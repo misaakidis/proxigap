@@ -14,6 +14,8 @@ Claims encoded (tags as in the note):
   R4.2 [T]  exact-zero law: q_m >= 5  ==>  e_m = 0.
   R5   [T]  five-point bounds min_S V_S <= v <= max_S V_S at every non-degenerate rung below the horizon, and at the horizon for every
             configuration except the two near-certificates at 64 (v = 212, 196 > 188).
+  R5.1 [T]  on the lifts of the failing fold {1,17,33,49,5,37,9} at 64:  v > max_S V_S = 188  iff  v != w_0  (16 of the 128 lifts here;
+            all 128 in the scratch run fold.py: 64 and 64).
 Runs: the six configurations of the drafts at 64, a 1-in-8 subsample of the full 32-census (n1 = 7) and 1-in-16 (n1 = 5), 20 random
 configurations at 64 (n1 = 7) and 8 (n1 = 9).  Runtime about 2 minutes.  The full census numbers quoted in the note come from the
 scratch runs census.py census32 {5,7} and census.py sample ... (notes/o026_scripts/refl4_rigidity_20261004/*.json), not re-run here.
@@ -106,6 +108,18 @@ def main():
         for _ in range(N):
             ks = [l + 64 * rng.randint(0, 1) for l in rng.sample(labels, n1)]
             check_configuration(ks, 64, stats, near)
+    # --- R5.1: the failing fold, every eighth lift
+    base = [1, 17, 33, 49, 5, 37, 9]; dich = Counter()
+    for lift in list(itertools.product((0, 1), repeat=7))[::8]:
+        ks = [k + 64 * l for k, l in zip(base, lift)]
+        f = phi(ks); v = val_rung(f, 64)
+        lo = min(f); odd = [e - lo for e, g in f.items() if g % 2]
+        w0 = next(j for j in range(max(odd) + 1) if sum(1 for E in odd if E & j == j) % 2)
+        hi = five_bounds(ks, 64, list(range(7)))[1]
+        assert hi == 188 and ((v > hi) == (v != w0)), (ks, v, w0, hi)
+        dich[v != w0] += 1
+    assert dich[True] == dich[False] == 8, dich
+    stats['fold lifts'] = 16
     print("o026ga OK:", dict(stats))
 
 if __name__ == "__main__":

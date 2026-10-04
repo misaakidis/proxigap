@@ -148,7 +148,10 @@ reduced configurations with coincident points included).
 valuation and different units, and their sum keeps the valuation iff the units do not add to `0` modulo `π_m`; with `d_s/m` odd and
 `c_{i_j}^2/c_{i_s}^2` a unit times `π^0`, the residue of each term is a product of the residues of its pair factors `(σ_a + σ_b)/π^{\min(M,m)}` —
 a Boolean quantity of the configuration modulo `2m` that I have not reduced to a formula. The all-dead case: the next order's
-coefficient contains both explicit repeated-index terms and the double-wall Hessian of `Φ_7` (R6), and `e_m − k_0 ∈ \{1, 2\}` is measured only.
+coefficient contains both explicit repeated-index terms and the double-wall Hessian of `Φ_7` (R6), and `e_m − k_0 ∈ \{1, 2\}` is measured only;
+by class profile `(a_x, b_x)` at the rung it is `2` when the surviving point is alone in its class (`((2,2),(1,0))`, `((3,3),(1,0))`, `((4,2),(1,0))`:
+`260/260`) and `1` when it shares a class with merged pairs (`((2,1),(1,1))`, `((2,1),(2,0))`, `((3,1),(2,1))`, `((3,2),…)`, `((2,1),(2,1),(1,0))`
+at rung `16`: `1606/1606`), with `((2,2),(2,1))` giving `1` on `1054` rows and `2` on `2` `[M]`.
 
 ---
 
@@ -166,8 +169,15 @@ deep-hole factors of the discarded pairs — except when it has an attached root
 (L9.1: a block of `64` roots on the horizon circle, or `96` beyond it). So the bound `v ≤ \max_S V_S` is the quantitative form of
 "no attached root at the horizon", a horizon-free statement in the ultrametric alone; and since it fails exactly on the near-certificates,
 **the attached roots are exactly the excess of the certificate over its explicit degenerations**, i.e. the non-explicit terms of R2.1
-cancelling the explicit one — the double-wall Hessian again. The lower bound `v ≥ \min_S V_S` held on every row. A test on all `1024`
-configurations of the failing fold at `64` is in `fold.py` (R5.1 below when complete).
+cancelling the explicit one — the double-wall Hessian again. The lower bound `v ≥ \min_S V_S` held on every row.
+
+**R5.1 The failing fold, all lifts** `[T]` (`fold.py`, the `128` lifts `k_i + 64ℓ_i` of the fold `\{1, 17, 33, 49, 5, 37, 9\}` of Γ3/L9.1, one
+Galois representative of the `1024`; `\max_S V_S = 188` for every lift). Exactly `64` lifts have `v = w_0` — all with `v = 164 ≤ 188` — and
+exactly `64` have `v ≠ w_0`, **every one of them with `v > 188`**: `(v, w_0) = (196, 212)` on `16`, `(196, 220)` on `8`, `(196, 228)` on `4`,
+`(196, 244)` on `2`, `(196, 252)` on `2`, `(212, 196)` on `16`, `(220, 196)` on `8`, `(228, 196)` on `8`. So on this family
+> **`v > \max_S V_S ⟺ v ≠ w_0`:** a configuration exceeds its deepest five-point degeneration exactly when it has roots on or beyond the horizon circle.
+The near-certificates with `v < w_0` (a block beyond the horizon, L9.1) are also above the five-point bound, so the bound detects the
+*presence* of horizon roots, not their side of the circle.
 
 ---
 

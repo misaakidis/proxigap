@@ -1,11 +1,12 @@
-import sys, os, json, itertools; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import sys, os, json, itertools, time; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from rigid import *
-sys.path.insert(0, os.path.join(HERE, '..', 'refl4_20261002')); from resid import x_coeffs
 from analyse import five_bounds
-n = 64; base = [1, 17, 33, 49, 5, 37, 9]; rows = []
+n = 64; base = [1, 17, 33, 49, 5, 37, 9]; rows = []; t0 = time.time()
 for lift in itertools.product((0, 1), repeat=7):
     ks = [k + 64 * l for k, l in zip(base, lift)]
-    f = phi(ks); v = val_rung(f, n); c = x_coeffs(f); w0 = next(j for j in range(len(c)) if c[j] % 2)
+    f = phi(ks); v = val_rung(f, n)
+    lo = min(f); odd = [e - lo for e, g in f.items() if g % 2]          # Lucas: c_j odd iff #{odd g_e : j subset of bits of E} is odd
+    w0 = next(j for j in range(max(odd) + 1) if sum(1 for E in odd if E & j == j) % 2)
     lo, hi = five_bounds(ks, n, list(range(7)))
     rows.append((ks, v, w0, lo, hi))
 from collections import Counter
