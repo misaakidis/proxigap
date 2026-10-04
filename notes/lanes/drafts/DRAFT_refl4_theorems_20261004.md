@@ -1542,3 +1542,34 @@ expansion). (ii) The shadow law of Θ26.1(v) reads: `s_ε(k) ≥ 1 ⟺ T(t^{k}) 
 content left in it. (iii) On a torsion coset `(Λ, χ)`, the first condition for a vanishing datum is `T ≡ 0 \bmod ε` on the coset: `T` is the `ε`-reduction of the fold, so the Hodge bound
 Θ26.3 and the chamber lemma Θ28.1 apply to `T` with the faces of `𝒩(T) ⊂ 𝒩(G'')`. The content-one shadow (the next digit) is obtained by carrying the same expansion to `O(ε^4)`.
 **The prize is not proved.**
+
+---
+
+## Θ34. The shadow does not vanish on any two-point coset: rank-one lattices are shallow for every `n_1` `[P]` (2026-10-04, last; general, no cases)
+
+**Θ34.1 Theorem** `[P]`. Let `Λ = ℤγ` with `γ = qe_{c'} − pe_c` a two-point relation whose coset does not force `y_{c'} = y_c` (i.e. `(p, q) ≠ ±(1, ±1)`: every root relation, every couple,
+every deeper collision), with any character `χ`. Then the shadow `T` of Θ33.2 (equivalently `G'' \bmod ε`) is **not identically zero on the coset**, for every odd `n_1 ≥ 5`. Consequently every
+configuration whose small `4`-torsion lattice is `ℤγ` has content `s_ε = 0` and `v(G''(P_k)) = 4n_1 + \operatorname{ord}_{t=1}T(t^{k}) < n/2`; in particular `(ℤγ, χ)` is not a vanishing datum.
+This is Θ5.3 and Θ28.2 made unconditional and uniform in `n_1`, with the valuation attached.
+
+*Proof.* Modulo `ε` the character is invisible (`μ_4 ↦ 1`) and the antipode is the identity, so the fold of `G''` along `(ℤγ, χ)` reduces to `S := e_{n_1}^2T` on the `𝔽_2`-coset
+`σ_{c'}^{q} = σ_c^{p}`, with the other `n_1 − 2` points free. *Merge descent:* by the merge rule reduced modulo `ε`, `S_{n_1}(…, σ_a, σ_a, …) = c_a^2\,S_{n_1−2}` as polynomials over `𝔽_2`, and
+`c_a^2 ≠ 0` in the (integral) coordinate ring of the coset, so `S_{n_1} ≡ 0` on the coset forces `S_{n_1−2} ≡ 0` on the coset with two fewer free points; descend to five points: `c, c'` and
+three free points `3, 4, 5`. *Toric limits:* for five points `A = e_3e_4 + e_2e_5`, `Q_T = e_1e_4 + e_5`. In `y_3` both have degree two with top coefficients `e_2'e_3' + e_1'e_4'` and `e_3'`
+(primes: symmetric functions of the other four), and `σ_3∂_3` lowers the degree, so the coefficient of `σ_3^4` in `S_5` is `L := Σ_{i≠3}σ_i∂_i\big[(e_2'e_3' + e_1'e_4')e_3'\big]`. Writing
+`e_3' = e_4'p'`, `p' = Σ'1/y_i`, and using `∂_i(e_4'^2) ≡ 0`, `∂_ip' ≡ y_i^{−2}`, `e_k^{(i)} = e_k' − y_ie_{k−1}^{(i)}`, `σy = σ^2 + 1`, `Σσ_iy_i ≡ P_1'^2`:
+> `L = e_4'^2\big[e_1'p'^2P_1' + p'^2P_1'^2 + p'P_1' + e_1'H'\big]`,  `H' := Σ'σ_i^3/(σ_i^4 + 1) = Σ'σ_i/y_i^2`.
+Letting `σ_4 → ∞`: the `σ_4^2` terms of the bracket cancel (characteristic two), and the coefficient of `σ_4` is `C_1 := p''^2P_{−1}'' + p'' + H''` over the three points `c, c', 5`
+(using `e_1'' + P_1'' = P_{−1}''`). Letting `σ_5 → ∞`: `C_1 = \big[p_2^2P_{−1,2} + p_2 + H_2\big] + σ_5^{−1}p_2^2 + O(σ_5^{−2})`, where the subscript `2` means the bound pair `\{c, c'\}`.
+So `S_5 ≡ 0` on the coset would force `p_2^2 = (1/y_c + 1/y_{c'})^2 ≡ 0`, i.e. `y_c = y_{c'}` on the coset, which the relation excludes (for the root relation `σ_{c'} = σ_c^{−3}`,
+`y_{c'} = y_c^3 + y_c` over `𝔽_2`). ∎
+
+**Θ34.2 The principle, and the general necessary condition** `[P]`/`[D]`. The proof is a template: *a vanishing datum with bound set `B` (the support of `Λ`) and free points must kill
+the shadow after the free points are merged in pairs and the remaining ones are sent to the toric boundary one at a time*; each limit replaces `T` on `m + 1` points by an explicit
+`𝔽_2`-function on `m` points, and the chain obtained here is
+> `m = 4`: `e_1p^2P_1 + p^2P_1^2 + pP_1 + e_1H`;  `m = 3`: `p^2P_{−1} + p + H`;  `m = 2`: `p^2`  (each up to the unit `e_m^2`),
+with `p = Σ1/y_i`, `H = Σσ_i/y_i^2`, `P_{±1} = Σσ_i^{±1}` over the bound points. Hence a datum whose lattice has support `B` is a vanishing datum only if the corresponding
+functional of the bound points vanishes identically on the coset over `𝔽_2` — the shadow's form of the chamber lemma, with the boundary of the Newton polytope replaced by the toric
+boundary of the free coordinates. For `|B| = 2` the functional is `(1/y_c + 1/y_{c'})^2`, which is the content of Θ34.1; for `|B| = 3, 4` the functionals above are the next objects, and
+the property-S lattices of Θ29.2 (every pair a collision, a root relation or linked) are exactly those where every one of these functionals must vanish simultaneously. The `𝔽_2`
+identities are far smaller than the `ℤ[i]` ones, and `H = Σσ_i/y_i^2` is the only place the deep holes enter. **The prize is not proved.**
