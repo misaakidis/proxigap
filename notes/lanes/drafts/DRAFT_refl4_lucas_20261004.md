@@ -459,6 +459,27 @@ One inequality on the fold decides all `2^{n_1−1}` admissible configurations a
 
 **L20.6 Status.** New and proved: L20.1–L20.3 and L20.5. What they buy: the induction on the horizon can be run on folds, and one strict inequality among `2^{n_1−1}` first-digit quantities of the fold certifies (Core₂) for all its lifts; near-certificates are tied components over degenerate folds. What they do not buy: the unique-minimum property is not proved for non-degenerate folds, and for degenerate folds the non-cancellation of tied components is the second-digit problem again, one fold down. **The prize is not proved.**
 
+## L21. The Pell point: the needed value as `e_3/e_1` of the completed configuration, and the two-point step in closed form `[P]` (2026-10-04, later; symbolic, nothing run)
+
+*The 2-adic lane (its §100) writes the ladders as the Pell coordinates of one product; this section takes that form and derives the step. Notation of L18: `𝔏_± = b ± \sqrt2a = ∏_i(±\sqrt2 − y_i)`, `e_k = e_k(y)`, `m := n_1 + 1`.*
+
+**L21.1 The completed configuration** `[P]`. Put **`y_0 := b/a`** (the *Pell point*; `−y_0 = R` is the relativistic sum of 7.2, `y_0 = −1/Σ_i y_i^{−1} + O(2)` 2-adically, so `v(y_0) = 2` like the points) and `\hat y := \{y_1, …, y_{n_1}, y_0\}`. Then `e_1(\hat y) = Q_1/a`, `e_3(\hat y) = Q_2/a`, hence
+> **`𝒞^*(C) = n_1 − 1 + \dfrac{Q_2}{Q_1} = (m − 2) + \dfrac{e_3(\hat y)}{e_1(\hat y)}`,**
+one universal expression in the completed set alone, and `n_1 = 3` gives `𝒞^* ≡ 0` at once. The Pell point is characterised by **`b(\hat y) = 0`**: the even part of the chord polynomial `∏_{\hat y}(Y − y)` vanishes at `Y^2 = 2`, i.e. `∏_{\hat y}(\sqrt2 − y) = −∏_{\hat y}(\sqrt2 + y)` — the completed configuration has equal chord products (up to sign) to the two deep holes of one class. The certificate condition `𝒞^*(𝐜) + 𝒞^*(𝐬) = 0` becomes, with `\hat w = \{w_i\} ∪ \{τy_0\}` the completed sine configuration,
+> **`\dfrac{e_3(\hat y)}{e_1(\hat y)} + \dfrac{e_3(\hat w)}{e_1(\hat w)} = −2(m − 2)`:** *the third-to-first symmetric-function ratios of the completed cosine and sine configurations sum to `−2(n_1 − 1)`.*
+
+**L21.2 How the Pell point moves when two points are added** `[P]`. Adding `η, η'` with `p = η + η'`, `q = ηη'` (L18.3), `(a'', b'') = ((q+2)a − pb,\ (q+2)b − 2pa)`, so the new Pell point is the Möbius image
+> **`y_0'' = \dfrac{(q+2)\,y_0 − 2p}{(q+2) − p\,y_0}`, with displacement `δ := y_0'' − y_0 = \dfrac{p\,(y_0^2 − 2)}{(q+2) − p\,y_0}`.**
+The displacement is proportional to the **antipodality defect** `p = η + η' = 4\cos\tfrac{θ+θ'}2\cos\tfrac{θ−θ'}2` of the pair, vanishing exactly for an antipodal pair (the Pell point is merge-invariant, as it must be: a full orbit multiplies `𝔏_±` by the scalar `2 − η^2`). 2-adically `v(p) = M_{\text{pair}} + 2` (`η + η' = (σ+σ')(1 + (σσ')^{−1})`, `v(σ + σ') = M`, `v(1 + (σσ')^{−1}) = 2`), `v(y_0^2 − 2) = 4`, `v(q + 2 − py_0) = 4`, so **`v(δ) = M_{\text{pair}} + 2`**: a pair that collides at the rung `M` moves the Pell point by `π^{M+2}`.
+
+**L21.3 The step** `[P]`. With `E_k := e_k(\hat y)` and the completed set after the step `\hat y'' = C ∪ \{η, η'\} ∪ \{y_0''\}`:
+> `E_1'' = e_1 + p + y_0''`, `E_3'' = e_3 + pe_2 + qe_1 + y_0''(e_2 + pe_1 + q)`, `𝒞^*(C'') = m + E_3''/E_1''`,
+and, since the step is the identity `𝒞^* ↦ 𝒞^* − c_η` when `p = 0` for every `q`, the correction is divisible by the defect:
+> **`Ψ(C ⊔ \{η,η'\}) − Ψ(C) = Δ = p·Δ_1(C; p, q)`**, `Δ_1` a rational function of `(y_0, e_1, e_2, e_3; p, q)` and their quarter turns, explicit from the formulas above.
+This is the closed form the two-point addition formula of L18.5 was missing, and it is the rigidity lane's telescoping identity read through the Pell point: their `ε_s = y_{l_s} + y_{i_s}` is this `p`, with `v = M + 2`, and their divided differences `Δ_s` are the `Δ_1` of successive steps. The induction on `n_1` is therefore: *the defect-weighted correction `p·Δ_1` never returns `Ψ` to zero*, i.e. `v(p\,Δ_1) ≠ v(Ψ(C))` or no cancellation when equal — the tie problem, now with `v(p) = M + 2` explicit and `Δ_1` an explicit rational function; what is not controlled is `v(Δ_1)`, which is the five-point data of the rigidity lane's bracket.
+
+**L21.4 Status.** L21.1–L21.3 are algebra, proved. They do not prove `Δ ≠ −Ψ(C)`. **The prize is not proved.**
+
 ## L5. Status
 
 - Proved here: the dictionary L0 (chords are differences of `V`'s, products of half-index `U`'s; `𝔏_ε` is `π^{2n_1}` times a unit); the a-ladder as multiplication by `\sqrt2 − η`
