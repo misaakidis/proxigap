@@ -1908,3 +1908,29 @@ all hole sums of the other `n_1 − 1` points with prefactors in their first thr
 `\cosh`- and `\sinh`-type functions of the two units of the remaining points, with coefficients the pair correlation and the first moments `e_1' ± ẽ_1'`; they vanish together, and
 they vanish identically on a coset of the other points only if that coset forces a linear relation among `C_1 − C_3, S_1, S_3` with those coefficients — the quantitative content of
 the receded-vertex and root-edge statements of Θ24 in the one-point frame. **The prize is not proved.**
+
+---
+
+## Θ48. The certificate in one point as a form in the hyperbolic functions of the other points' two units, and its two-adic leading structure `[P]` (2026-10-05; general, no cases)
+
+**Θ48.1 Hyperbolic form** `[P]`. Grouping the four corners by the two independent units `ρ_1, ρ_3` of the other points (`ρ_5 = ρ_1^{−1}`, `ρ_7 = ρ_3^{−1}`; `C_j = ρ_j + ρ_j^{−1}`, `S_j = ρ_j − ρ_j^{−1}`):
+> **`(σ^4 + 1)\,H = −\tfrac12\Big[(σ^2 + i)\big(C_1E_1^+ + S_1E_1^−\big) + (σ^2 − i)\big(C_3E_3^+ + S_3E_3^−\big)\Big]`,  `E_j^{±} := W_{h_j}(h_j − σ)^2 ± W_{−h_j}(h_j + σ)^2`,**
+`h_1 = ζ_8`, `h_3 = ζ_8^3`, `W_{−h}` the prefactor with `(s_h, s'_h) ↦ (−s_h, −s'_h)`. Each `E_j^±` is a Laurent polynomial in `σ` of degree range `[−2, 4]` (Θ47.1), so this exhibits the nine
+coefficients of Θ47.2 as `ℤ[ζ_8]`-linear forms in `(C_1, C_3, S_1, S_3)`. The quarter turn rotates the hole square, `ρ_1 ↦ ρ_3^{−1}`, `ρ_3 ↦ ρ_1`, i.e. `(C_1, C_3, S_1, S_3) ↦ (C_3, C_1, −S_3, S_1)`,
+and the `τ`-invariance of `H` is the compatibility of this with the exchange of `y`- and `z`-moments in the `E`'s.
+
+**Θ48.2 The facets of the Newton polytope** `[P]`. The coefficient of `σ_i^4` in `Φ` — the facet `α_i = 4` of `𝒩(Φ)`, which carries the receded vertex `(4, 3, 2, …, 1, 0)` — is
+> **`Φ_{[σ_i^4]} = −\dfrac{i^{n_1+1}}{8}\Big(∏_{j≠i}c_j\Big)\Big[(β'' + β̃'')(C_1 − C_3) + \sqrt2(e_1' − ẽ_1')S_1 + \sqrt2(e_1' + ẽ_1')S_3\Big]`** (from Θ47.3),
+a Laurent polynomial in the other `n_1 − 1` points (the `∏c_j` clears the denominators of the units); the facet `α_i = −4` is the same. So every facet of the Newton polytope is a
+three-term hyperbolic form of one point fewer, with the pair correlation and the first moments as coefficients — the explicit face polynomials that the chamber lemma Θ28 asks for,
+at the top dimension.
+
+**Θ48.3 Two-adic size of the hyperbolic functions** `[P]`. For `σ_l` of order `2n` and `h ∈ μ_8`, `ω := σ_l/h` has order `2n`, and `\dfrac{h − σ_l}{h + σ_l} = \dfrac{1 − ω}{1 + ω} = −\Big(1 − \dfrac{2}{1 − ω}\Big)^{−1} ≡ −1 \pmod{π^{n−1}}`.
+Hence for the `(n_1 − 1)`-point cocycle (an even number of factors) `ρ^{(i)}(h) = 1 + 2x_h + O(π^{2n−2})` with **`x_h := Σ_{l≠i}\dfrac{h}{h − σ_l}`**, `v(x_h) ≥ −1`, and
+> **`C_j = 2 + O(π^{2n−2})`,  `S_j = 4x_{h_j} + O(π^{2n−2})`,  `v(S_j) ≥ 2n − 1`.**
+The leading two-adic structure of the one-point certificate is therefore
+> **`(σ^4 + 1)H = −Σ_{h^4=−1}(σ^2 + h^2)(h − σ)^2\,W_h\;−\;2Σ_{j=1,3}(σ^2 + h_j^2)\,x_{h_j}E_j^− + O(π^{2n−2})`:**
+a **moment-only hole sum** `Λ_0(σ) := Σ_h(σ^2 + h^2)(h − σ)^2W_h`, which sees the other points only through their first three moments, plus one fold deeper the chord sums `x_{h_j}` of the
+other points to the holes against the antisymmetric prefactors `E_j^−`. This is the law of scales (Θ25.3) in the one-point frame: the zeroth layer is `Λ_0`, the first layer carries
+the chords. Since `W_h` is merge-stable (Θ45.2) so is `Λ_0`, and since `x_h` is merge-stable too (an antipodal pair contributes `h/(h−σ) + h/(h+σ) = 2h^2/(h^2 − σ^2)`, which is `O(2)`, i.e.
+invisible at this order), the whole expansion is merge-covariant order by order. **The prize is not proved.**
