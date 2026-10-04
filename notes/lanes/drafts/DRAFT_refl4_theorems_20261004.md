@@ -1346,3 +1346,30 @@ which is the rung series of Θ6.2, the valuation accumulating the zeros rung by 
 over the near-horizon data, which is the Hodge bound Θ26.3: the content is at most the minimum, over directions orthogonal to the lattice, of the content of the exposed face folded along the
 coset. The mathematics that the dictionary adds is Θ27.1's identity: the hole coordinates are Fermi factors and the corner holonomies are products of `\tanh`'s, so every statement of the
 law of scales is a statement about a free-fermion partition function at imaginary temperature, with `2` as the fugacity and the folds as the Matsubara halvings. **The prize is not proved.**
+
+---
+
+## Θ28. The chamber lemma: which faces the Hodge bound sees, and the exact rank-one criterion `[P]`/`[D]` (2026-10-04, last; general, no cases)
+
+**Θ28.1 Chamber lemma** `[P]`. Let `Λ` be the small lattice of a configuration (Θ26.0), `V := Λ^⊥ ⊂ ℝ^{n_1}`, and `ℓ ∈ V` generic (outside the finitely many lower-dimensional cones
+`V ∩ N(F)` with `\dim(V ∩ N(F)) < \dim V`). Then the face `F_ℓ` of `𝒩(G'')` exposed by `ℓ` has `N(F_ℓ) ⊇` an open subset of `V`, so the linear space `D_{F_ℓ}^⊥ ⊇ N(F_ℓ)` contains `V`:
+> **`D_{F_ℓ} ⊂ Λ_ℝ`,  hence `\dim F_ℓ ≤ \operatorname{rank}Λ`,**
+and the fold of `G''_{F_ℓ}` along `(Λ, χ)` is the evaluation of the face polynomial on the finitely many `Λ`-cosets of `F_ℓ ∩ ℤ^{n_1}` — a single number `G''_{F}(χ) := Σ_{α∈F}G''_α\,χ(α − α_0)`
+when `Λ ∩ D_F` is saturated in `D_F ∩ ℤ^{n_1}`. The Hodge bound Θ26.3 therefore reads: **`s_ε(Λ, χ) ≤ \min_{\text{chambers}} v_ε\big(G''_{F_ℓ}(χ)\big)`**, a minimum over the chambers of `V`
+of face values of faces of dimension at most the rank, and `(Λ, χ)` is a vanishing datum only if every chamber face of `𝒩(G'')` vanishes at `χ`. For `\operatorname{rank}Λ = 1` the chamber faces
+are vertices and edges parallel to the generator; for rank two, vertices, edges in `Λ`-directions and `2`-faces with direction plane `Λ_ℝ`. These are the explicit objects of Θ23–Θ24.
+
+**Θ28.2 The rank-one criterion** `[P]`. Let `Λ = ℤγ`, `V = γ^⊥`. A vertex `v` is exposed by some `ℓ ∈ V` iff `V` meets the open normal cone `N(v) = \operatorname{int}(T_v^∘)`, `T_v` the
+tangent cone of `𝒩(G'')` at `v`; by Farkas this fails iff `γ ∈ T_v` or `−γ ∈ T_v`. Hence
+> **`ℤγ` is face-blocked iff `±γ ∈ T_v` for every vertex `v` of `𝒩(G'')`;**
+otherwise some vertex is a chamber face and `s_ε(ℤγ, χ) = 0` (the configuration is as shallow as a relation-free one, Θ26.1(iii)). When it is face-blocked, every chamber face is an edge `E ∥ γ`
+and `s_ε(ℤγ, χ) ≤ \min_{E ∥ γ}v_ε\big(G''_E(χ)\big)`, `G''_E(u)` the edge polynomial; so a rank-one vanishing datum needs **every** edge parallel to `γ` to vanish at `u = χ(γ)`. By Θ24 the edge
+zeros are `u = −1` on pair edges and `u = +1` on root edges: a rank-one vanishing datum is a merge (`χ = −1` on a pair direction, inadmissible) or a root relation `σ_{c'} = σ_c^{−3}` with
+`χ = 1` on **all** edges in that direction — the two blocking relations of Θ21, now with the quantifier "all `γ`-edges" attached. The earlier remark "rank-one root lattices still have vertex
+directions" (Θ24.3) is the case `±γ ∉ T_v` for some `v`; the criterion says exactly when it applies.
+
+**Θ28.3 What decides the blocked case** `[D]`. On a face-blocked `(ℤγ, χ)` with all `γ`-edges vanishing, the non-generic `ℓ ∈ V` expose `2`-faces `F ⊃ E`; folding `G''_F` along `ℤγ` at `χ` sums
+each lattice line of `F` parallel to `γ` with the weights `χ^j`; the two boundary lines are the vanishing edges, and the interior lines are not faces, so their sums are unconstrained by Θ24 —
+the fold of a `2`-face can be nonzero even when both of its `γ`-edges vanish. The rank-one residue is therefore: the root-direction `2`-faces of `𝒩(G'')`, their interior line sums at
+`u = 1`, explicit from Θ23. The same chamber structure handles higher rank: a rank-`r` lattice is face-blocked iff `Λ^⊥` is covered by normal cones of faces of dimension `≤ r` with direction
+space inside `Λ_ℝ`, and the decision is the fold of those faces. **The prize is not proved.**
