@@ -1,5 +1,13 @@
 # Current state and next action (handoff)
 
+**2026-10-04 (theorems lane, session proxigap-0b) — the Newton-polytope route to (Refl) at level 4.** Note `notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md`
+(Θ0–Θ14, handoff block at its top). (Core₂) is reduced to merge rigidity of the universal certificate's torsion cosets; the face lemma plus the Pell face formula prove it,
+for every `n_1`, on every block-balanced lattice whose couple partition has a pair or two singletons, with Lemma E (elementary symmetric functions of Klein-free subsets
+of `μ_{16}` never vanish) proved by hand; the remaining finite steps are the receded faces of killed directions (`4+3`, `3+3+1` at seven pairs) and the lattices whose linked
+relations fix the block order. Verified on the exact support of `Φ_7` by the Galois lane (Γ14, Γ14.5). Four lanes ran in parallel this day (2-adic §§66–100, Lucas L0–L17,
+Galois Γ0–Γ14, rigidity R1–R5); all cite each other by section number. The prize is not proved.
+
+
 *Snapshot of the Proximity Prize campaign at its live frontier, written after O026 §§77–171.
 Read `LANDING.md` for the problem as the field states it, `PRIZE_GRAPH.md` for the scoreboard,
 `notes/PRIZE_PROOF_O026_20260902.md` for the round's numbered results (every claim tagged
