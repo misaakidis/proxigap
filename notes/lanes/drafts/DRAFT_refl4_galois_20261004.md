@@ -239,7 +239,7 @@ derivative has order `≥ w_0 − n_0`. Not proved.
 `t·ζ^M`, `M = \{0, 4, 8, 12\} ∪ \{1, 9\} ∪ \{2\} ⊂ ℤ/32`, the sheets adding `16` to an `m`. The **square** `\{tω^j\}_{j<4}` (with signs) is a transversal of the
 antipodal pairs of the subgroup `4ℤ/32 ≅ ℤ/8`; the **couple** is a transversal of the pairs of the coset `1 + 8ℤ/32`; the lone point one of `2 + 16ℤ/32`.
 Collisions: at rung `32` (`t ↦ t^2`) the square becomes two antipodal pairs and the couple one — the Klein completions of 68.4, reduced multiset `[1]`;
-at rung `16` the square's four points land on `±t^4 = ±ζ_8`, **the deep holes**, and cancel (`a = b = 2`), the couple coincides (`[2]`), reduced `[2, 1]`.
+at rung `16` (`t ↦ t^4`) the square's four points become two coincident antipodal pairs `±ζ_{32}` and cancel (`a = b = 2`), the couple coincides (`[2]`), reduced `[2, 1]`.
 Both classes fold to the same thing; the sheets are invisible below the horizon.
 
 **Γ8.2 What the parity is** `[P]`. The square's signed points are `ε_jtω^j`, `P = ∏ε_j`. The quarter turn `τ` (`t ↦ it`, `u_j ↦ u_{j+2}`, `u_{j+4} = −u_j`) sends the
@@ -283,6 +283,69 @@ half-octagon of antipodes, and the odd class is the removal whose remaining squa
 by `2`; (ii) in the sign expansion (`signalg.py`) the certificate value is **not** a function of few sign-monomials — its Walsh coefficients have valuation
 `68` while every value has valuation `≥ 164` — so the law is a statement about the values on the sheet cube, not about a coefficient. Nothing here changes
 the status of Γ3: the odd class is a near-certificate by the width of one tie, and no certificate.
+
+## Γ9. The general mechanism and the law behind it: one point against the rest, half-fold couples, the inherited three-pair identity, and the spin of a transversal `[P]`/`[T]`/`[C]` (`wronsk.py`, `law_test.py`)
+
+*Asked for the general mechanism and law, symbolically. What follows is proved in Γ9.1–Γ9.4, measured in Γ9.5–Γ9.6, and conjectured in Γ9.7.
+Notation as in Γ8; for a configuration `ℍ` of `n_1 = 2m + 1` points and one of its points with value `y`, primes denote the other `2m` points:
+`A' := Σ_{j≤m}2^{m−j}e'_{2j}`, `B' := Σ_{j<m}2^{m−1−j}e'_{2j+1}` (so `A' ∓ \sqrt2B' = P'(±\sqrt2)`, the remainder's chord products from the two deep holes).*
+
+**Γ9.1 One point against the rest** `[P]`. Exactly, for every configuration and every one of its points:
+> **`Q_1 = B'(y^2 − 2) + e'_1(B'y + A')`,  `Q_2 = e'_2B'(y^2 − 2) + e'_3(B'y + A') − e'_1\,y\,(A'y + 2B')`,**
+quadratics in `y` whose coefficients are the remainder's data; the sheet flip is `y ↦ −y`. The Wronskian of the two quadratics factors:
+> **`Q_1\,∂_yQ_2 − Q_2\,∂_yQ_1 = Δ'·(B'y^2 + 2A'y + 2B')`,  `Δ' := (s'_{21} + 2e'_1)B' − e'_1{}^2A'`,**
+so `dr/dy = Δ'(B'y^2 + 2A'y + 2B')/Q_1^2` for `r = Q_2/Q_1`, and the exact effect of a flip is
+> **`r(−y) − r(y) = 2y(2 − y^2)\,B'Δ'\,/\,\big(Q_1(y)Q_1(−y)\big)`:**
+the chord factor `2 − y^2` of the point, the remainder's odd chord sum `B'`, and `Δ'`. `Δ'` is the obstruction to `r` being independent of the point:
+`Δ' = 0` for a remainder of two points (`r = −2`, the three-pair identity), `Δ' = ∏_{i<j}(y_i + y_j)` for four (it vanishes exactly at an antipodal pair, the
+merge), and `Δ'_{2m} ↦ (2 − y^2)Δ'_{2m−2}` when the remainder merges a pair. `[T]` all identities exactly on every point of four configurations.
+
+**Γ9.2 The digit count of the tie** `[P]`. `G = N(Q_1)[\mathrm{Tr}(r) + 2(n_1 − 1)]` and `v(2(n_1 − 1)) = (1 + v_2(n_1 − 1))\,v(2)`: a tie of the trace against the constant
+needs `r^+ ≡ 0 \pmod{2^{v_2(n_1−1)}}`, **one digit iff `n_1 ≡ 3 \pmod 4`** (`n_1 = 7, 11, 15, …`), two for `n_1 = 5, 13`, three for `9`. Modulo `4` every certificate
+quantity is affine in the sheet bits (Γ8.4), so for a fixed fold the lifts on which the one-digit tie holds form an **affine subspace of the sheet cube**; for
+`n_1 ≡ 1 \pmod 4` the condition is quadratic in the sheets and correspondingly rare (`[T]` no tie on any five-pair configuration of the census, Γ3.1).
+
+**Γ9.3 Couples are antipodal pairs to half a fold** `[P]`. A quarter-turn couple `\{σ, εiσ\}` (the lift of an antipodal pair of the `n_0`-gon) has
+`e_1 = (1 + εi)(σ − εi/σ) ∈ (1 + i)𝒪` and `e_2 = εi(σ^2 − σ^{−2})`, so `(Y − y)(Y − εiz) ≡ Y^2 + e_2 \pmod{(1+i)}`: **modulo `(1 + i)`, half a fold, a couple is an
+antipodal pair and merges**. A configuration of `c` couples and `l` lone points is therefore, to half a fold, the configuration of its `l` lone points, and its
+`Q_1, Q_2` are correspondingly small: for the three couples of Γ8, `A' = ∏_c(2 + e_2(c)) + O(e_1{}^2)` and `B' = −Σ_c e_1(c)∏_{c'≠c}(2 + e_2(c')) + O(e_1{}^3)`
+(`[T]`: agreement to `136` and `106` digits), `v(e_1(c)) = 34`, `v(B') = 42`, which is why `v(Q_1) = 54` against a generic `30`. The orientations `ε_c` are invisible
+in `e_1(c)` up to a unit and in `e_2(c)` modulo `2`; they enter at the next half-digit. Collisions one fold down are thus the first source of near-certificates,
+and the sheets (orientations) are the data that decide the digit after.
+
+**Γ9.4 The three-pair identity and what it survives** `[P]`. For three pairs `Q_2 = −2Q_1`, `r = −2`, `\mathrm{Tr}(r) = −4 = −2(n_1 − 1)` exactly. Full orbits with
+vanishing cosine sum (`Σ_𝔽c = 0`) are invisible (`𝒞^*` changes by `−Σc`, 7.5), so **any configuration of the form "three points plus balanced full orbits" has
+`r = −2` exactly**. The balanced sets that occur here: a square `σμ_4` (two orbits, `c_σ + c_{iσ} = 0`) and the odd `16`-gon around a point, `σζ_{16}μ_8` (four orbits,
+`Σ_{j\ \mathrm{odd}}ζ_8^j = 0`). A configuration with `n_1 = 7` is obtained from such an `11`-point one by keeping **one point of each antipodal pair** of the four orbits —
+a transversal `T` — and the question becomes which transversals keep the first digit of `r = −2`.
+
+**Γ9.5 The law for seven pairs: the spin of the transversal relative to the lone point** `[T]`. Let `ℍ = \{σ_L, p, q\} ∪ T`, `T` a transversal of `σ_Lζ_{16}μ_8`
+(one of `\{σ_Lζ_{16}^{j}, −σ_Lζ_{16}^{j}\}` for `j = 1, 3, 5, 7`), and write `∏T = ±σ_L^4` (the product of the four kept points is always `±σ_L^4`). Then, with `p, q` in
+general position:
+> **the first digit of the even half holds — `\mathrm{Tr}(Q_2/Q_1) ≡ 0 \pmod 4`, `v(\mathrm{Tr}\,r) ≥ 128 = v(12)` — iff `∏T = +σ_L^4`** (even spin; the symmetric
+> transversals `\{ζ_{16}^{±1}, ζ_{16}^{±3}\}` and their antipode belong to it).
+This contains Γ3.3: the square `\{1,17,33,49\}` with lone `9` or `25` is `σ_L^{−1}`-transversal `\{ζ_{16}^{−1,1,3,5}\}` (odd) or `\{ζ_{16}^{±1,±3}\}` (even), and the sheet
+parity `P` of Γ3.3 is this spin re-based at the square's own corner (`σ_L^4 = ∓iσ_A^4`). Checked: lone on the axis of the square with the couple at `5, 13, 21, 29`
+(both orientations, `v(\mathrm{Tr}\,r) = 128, 136`, tie), lone off the axis (`88`, no tie), and `17` of `24` random `(p, q)` with `σ_L ∈ \{5, 13, 21, 37, 45, 61\}` and
+both `D_±`. **Exceptions** (all `7` non-ties): one of `p, q` is a quarter turn `±iσ_L` of the lone point (`v = 96`–`112`), or `\{p, q\} = \{σ_Lζ_8^{±1}\}` is a second
+symmetric pair about it (the couple `(9, 41)` with lone `25`: `v = 72, 96`) — a second structure based at the same point destroys the tie. A couple alone symmetric
+about a lone point (the `4`-gon version of the splitting) does not tie (`3` of `4`); the decorated point with six further points (`n_1 = 11`) does not either
+(`v = 72`): the inheritance is from the three-pair identity and needs exactly two points beside the core.
+
+**Γ9.6 From the tie to the near roots** `[T]`. On the folds "square + couple + lone" the second-digit position `h_2 = 132` is independent of the sheets; the tie
+raises the Boolean order `w_0` from its baseline `164` to `172, 188` or `≥ 196` according to where the couple sits (`13, 29`: `+8`; `5` with lone `25` or `21` with lone `9`:
+`+24`; `5` with lone `9` or `21` with lone `25`: `+32` — the couple at the midpoint of the lone point and the adjacent transversal point, with the matching
+orientation). (Steep) fails exactly when the raise reaches one fold, `w_0 ≥ h_2 + n_0`. So the mechanism of Γ3 in general terms: **collisions one fold down make the
+configuration degenerate to half a fold (Γ9.3); an even-spin splitting of balanced orbits about a core point inherits the three-pair identity one digit further
+(Γ9.5) and lifts the first digit of the certificate; the second digit stays with the fold; when the lift is a whole fold the horizon circle acquires attached
+roots.** The two failing folds found this way (`\{1,17,33,49\} + (5,37) + 9` odd and `+ (21,53) + 25` even) are one fold of the `64`-gon up to Galois, `(1,5,9,17,33,37,49)`,
+as the census requires.
+
+**Γ9.7 The general law, as a conjecture** `[C]`. *For `n_1 ≡ 3 \pmod 4`, the first digit of the even half holds on a lift iff the configuration is a three-point core
+with balanced full orbits, split into transversals of even spin relative to a core point, with no second symmetric structure based at that point; the near roots at the
+horizon are those lifts for which the tie's lift of the Boolean order reaches one fold above the fold's second digit.* What is proved toward it: Γ9.1–Γ9.4 (the
+algebra, the half-fold merge, the inherited identity, the digit count). What is not: that the even-spin transversal is exactly the condition (a two-digit identity in
+`W_2(𝔽_2)[C_{2n_0}]`, the same one as Γ8.5), and the general-position clause. Nothing here changes the status of (Refl-4): every tie found is a near-certificate, none a certificate.
 
 ## Γ7. What the group does and does not decide `[D]`
 

@@ -26,6 +26,10 @@ Exact arithmetic over Z[i] except where stated; the folded census works modulo 2
  (g) [T] the symbolic reduction of the failing fold (draft Gamma8): the trace Q2 tauQ1 + tauQ2 Q1 has valuation 228 (even sheet parity of the
      square) or 236 (odd) against 236 for the constant term 12 Q1 tauQ1, so the odd class ties and cancels; one flip of a square point sends the
      K2-component of Q2/Q1 to 0 mod 2 while couple/lone flips leave it; e_4(square) = i (t^-4 - t^4).
+ (h) [P]+[T] the general mechanism (draft Gamma9): on every point of a configuration Q1 Q2' - Q2 Q1' = Delta' (B' y^2 + 2A' y + 2B') with
+     Delta' = (s21' + 2 e1') B' - e1'^2 A' (primes: the other points); a quarter-turn couple has e_1 in (1+i) (v = 34); the spin law: the
+     decorated point {s} u s zeta_16^{+-1,+-3} plus two points in general position has v(Tr(Q2/Q1)) >= 128 (the tie), not when a point is a
+     quarter turn of s or the lone point is off the axis.
 
 Nothing here bounds anything at the prize parameters.  The prize is not proved.
 """
@@ -371,6 +375,75 @@ def main():
         return out
     assert red128(e4) == red128(eta), "e_4(square) formula (as a value at zeta_128)"
     print(f"(g) failing fold: v(Q1), v(Q2) = 54, 90; v(Tr) = 228 (even) / 236 (odd) against v(12 N(Q1)) = 236; one square flip sends r^+ to 0 mod 2, couple/lone flips do not; e_4(square) = i(t^-4 - t^4)   [{time.time()-t0:.0f}s]")
+    # (h) the general mechanism (draft Gamma9): the Wronskian factorisation Q1 Q2' - Q2 Q1' = Delta' (B' y^2 + 2 A' y + 2 B') on every point of one
+    #     configuration; a quarter-turn couple has e_1 in (1+i) (v >= 32); the spin law: decorated point {s} u s*zeta_16^{+-1,+-3} plus two points ties
+    #     (v(Tr r) >= 128) unless a point is a quarter turn of s
+    def red(f): return red128(f)
+    def ring_mul(f, g):
+        out = [0] * 64
+        for i, x in enumerate(f):
+            if x:
+                for j, y in enumerate(g):
+                    if y:
+                        k = i + j
+                        if k < 64: out[k] += x * y
+                        else: out[k - 64] -= x * y
+        return out
+    def ring_add(f, g, s=1): return [x + s * y for x, y in zip(f, g)]
+    def ring_val(f):               # canonical pi-expansion valuation, v(2) = 64, as in o026fm / psi.py
+        if not any(f): return None
+        best = None
+        for j in range(64):
+            c = sum(a * comb(k, j) for k, a in enumerate(f) if a and k >= j)
+            if c:
+                w = j + 64 * ((c & -c).bit_length() - 1)
+                if best is None or w < best: best = w
+        return best
+    def rmono(k):
+        f = [0] * 64; k %= 128
+        if k < 64: f[k] = 1
+        else: f[k - 64] = -1
+        return f
+    def resym(ys):
+        e = [[1] + [0] * 63]
+        for y in ys:
+            e = [e[0]] + [ring_add(e[k], ring_mul(e[k - 1], y)) for k in range(1, len(e))] + [ring_mul(e[-1], y)]
+        return e
+    ks = [61, 53, 13, -39, -31, 5, -27]; ys = [ring_add(rmono(k), rmono(-k)) for k in ks]
+    for idx in range(7):
+        y = ys[idx]; others = ys[:idx] + ys[idx + 1:]; ep = resym(others); A = [0] * 64; B = [0] * 64
+        for j in range(4): A = ring_add(A, [c * 2 ** (3 - j) for c in ep[2 * j]])
+        for j in range(3): B = ring_add(B, [c * 2 ** (2 - j) for c in ep[2 * j + 1]])
+        y2 = ring_mul(y, y)
+        alpha = ring_add(ring_mul(ep[2], B), ring_mul(ep[1], A), -1); beta = ring_mul(ring_add(ep[3], [-2 * c for c in ep[1]]), B)
+        Q1 = ring_add(ring_add(ring_mul(B, y2), ring_mul(ring_mul(ep[1], B), y)), ring_add(ring_mul(ep[1], A), [-2 * c for c in B]))
+        Q2 = ring_add(ring_add(ring_mul(alpha, y2), ring_mul(beta, y)), ring_add(ring_mul(ep[3], A), [-2 * c for c in ring_mul(ep[2], B)]))
+        DQ1 = ring_add([2 * c for c in ring_mul(B, y2)], ring_mul(ring_mul(ep[1], B), y)); DQ2 = ring_add([2 * c for c in ring_mul(alpha, y2)], ring_mul(beta, y))
+        W = ring_add(ring_mul(Q1, DQ2), ring_mul(Q2, DQ1), -1)
+        s21 = ring_add(ring_mul(ep[1], ep[2]), ep[3], -1)
+        Delta = ring_add(ring_mul(ring_add(s21, [2 * c for c in ep[1]]), B), ring_mul(ring_mul(ep[1], ep[1]), A), -1)
+        quad = ring_add(ring_add(ring_mul(B, y2), [2 * c for c in ring_mul(A, y)]), [2 * c for c in B])
+        assert W == ring_mul(ring_mul(y, Delta), quad), ("Wronskian", ks[idx])
+    e1c = ring_add(ring_add(rmono(5), rmono(-5)), ring_add(ring_mul(rmono(32), rmono(5)), ring_mul(rmono(32), rmono(-5)), -1))   # y + i z of the couple {t^5, i t^5}
+    assert ring_val(e1c) == 34, ring_val(e1c)
+    def vtrace(ks):
+        ys = [ring_add(rmono(k), rmono(-k)) for k in ks]; e = resym(ys); a = [0] * 64; b = [0] * 64
+        for j in range(4): a = ring_add(a, [c * 2 ** (3 - j) for c in e[2 * j]]); b = ring_add(b, [-c * 2 ** (3 - j) for c in e[2 * j + 1]])
+        Q1 = ring_add(ring_mul(e[1], a), b); Q2 = ring_add(ring_mul(e[3], a), ring_mul(e[2], b))
+        def rtau(f):
+            h = [0] * 64
+            for k, c in enumerate(f):
+                if c:
+                    mm = (k * 33) % 128
+                    if mm < 64: h[mm] += c
+                    else: h[mm - 64] -= c
+            return h
+        tQ1 = rtau(Q1); tQ2 = rtau(Q2)
+        return ring_val(ring_add(ring_mul(Q2, tQ1), ring_mul(tQ2, Q1))) - ring_val(ring_mul(Q1, tQ1))
+    for ks, tie in (([25, 33, 17, 49, 1, 5, 37], True), ([9, 17, 1, 33, -15, 5, 37], True), ([5, 13, -3, 29, -19, 65, 113], True), ([13, 21, 5, 37, -11, 113, 1], True),
+                    ([1, 17, 33, -15, 5, 37, 13], False), ([5, 13, -3, 29, -19, 101, 25], False), ([37, 45, 29, 61, 13, 89, 69], False)):
+        v = vtrace(ks); assert (v >= 128) == tie, (ks, v)
+    print(f"(h) Wronskian factorisation on all seven points; couple e_1 in (1+i): v = 34; spin law on 4 ties and 3 non-ties   [{time.time()-t0:.0f}s]")
     print("O026fz: all checks passed. Nothing here bounds anything at the prize parameters; the prize is not proved.")
 
 if __name__ == "__main__":
