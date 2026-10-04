@@ -1827,3 +1827,26 @@ is decided by the moments alone; off it, `u ↦ Ψ` is a nondegenerate Möbius m
 to equal an explicit rational function of the other unit and the moments. The `2`-adic version is Θ26–Θ37; the archimedean version is the toral zero hypersurface. The proof
 pattern of Θ38 and the displacement series of Θ42–Θ43 are the expansion of this one relation around the merge locus, where `u, ũ, K` and `Ψ` are all exactly merge-invariant.
 **The prize is not proved.**
+
+---
+
+## Θ45. The hole sum is merge-invariant and quarter-turn invariant: `H = Σ_hW_hρ(h)` is the certificate on the quotient, and `W_h` splits into two edge ratios `[P]` (2026-10-05; general, no cases)
+
+**Θ45.1 The prefactor splits** `[P]`. With `V_h := (\sqrt2 + s_hê_1)(\sqrt2 + s'_hẽ_1)` (the one-point prefactor: `Q_1 = \tfrac1{2\sqrt2}Σ_s(\sqrt2 + se_1)L_s`) and the **edge ratios**
+`w_s := \dfrac{sα + \sqrt2β}{\sqrt2 + se_1}` (cosine side), `w̃_{s'} := \dfrac{s'α̃ + \sqrt2β̃}{\sqrt2 + s'ẽ_1}` (sine side) — the coefficient of `L_s` in `F` over its coefficient in `Q_1` —
+> **`W_h = V_h\,\big(w_{s_h} + w̃_{s'_h}\big)`,**  and  **`w_+ − w_- = −\dfrac{2\sqrt2\,K}{2 − e_1^2}`,  `K = e_1e_2 − e_3`.**
+So `F/Q_1` is the `(\sqrt2 ± e_1)L_±`-weighted average of the two edge ratios `w_±`, which differ by the collision form over `2 − e_1^2` (the determinant of Θ44.1 again), and the
+certificate is the `V_hρ(h)`-weighted sum over the corners of `w_{s_h} + w̃_{s'_h}`.
+
+**Θ45.2 `W_h` is exactly merge-stable** `[P]`. At an antipodal merge `(y, −y)`: `ê_1, ẽ_1` are unchanged, `α ↦ α_r − ce_1`, `β ↦ β_r − c`, `α̃ ↦ α̃_r + cẽ_1`, `β̃ ↦ β̃_r + c` (`c̃ = −c`), and the two
+corrections `−c(se_1 + \sqrt2)(\sqrt2 + s'ẽ_1) + c(s'ẽ_1 + \sqrt2)(\sqrt2 + se_1)` cancel identically: **`W_h(…, y, −y, …) = W_h(\text{rest})`.** Since `ρ(h)` is merge-stable too (Θ30.1(iii)),
+> **`H := Σ_{h^4=−1}W_h\,ρ(h)`  satisfies  `H_{n_1}(…, σ, −σ, …) = H_{n_1−2}(\text{rest})`  exactly,**
+consistent with `Φ = −\tfrac{i^{n_1}}8(∏c_i)H` and the merge rule (`i^{n_1}c^2∏c_r·H|_m = c^2\,i^{n_1−2}∏c_r·H_r` gives `H|_m = H_r`). `H` is also `τ`-invariant (`Φ` and `∏c_i` are both
+`τ`-anti-invariant, `n_1` odd), and `H_3 ≡ 0` (`W_h ≡ 0` for `n_1 = 3`, Θ17). `Ψ = \tfrac{i^{n_1}}{16}\,\dfrac{∏c_i}{Q_1τQ_1}\,H`, and `(Core₂) ⟺ H ≠ 0` at every admissible point.
+
+**Θ45.3 Why `H` rather than `Ψ`** `[D]`. `H` is a merge-invariant, quarter-turn-invariant function with no denominator beyond the unit chords `h + σ_i`, built from merge-stable
+pieces only: the four corner holonomies `ρ(h)` and the prefactors `W_h = V_h(w_s + w̃_{s'})`. Its displacement series around a merge, `H_{n_1} = H_{n_1−2}(\text{rest}) + η\,∂_ηH + O(η^2)`,
+has the smaller hole sum as its exact constant term and derivatives of merge-stable objects as its coefficients: the cleanest form of the induction on `n_1`, with the base `H_5`
+(Θ29.1, `v(𝒮) = 20`) and `H_3 = 0`. The chord contents of the collision blocks (Θ26.4–26.5, Θ39) are all in the prefactor `∏c_i`, the content law applies to `H` with the
+denominators `h + σ_i` of valuation one absorbed, and the shadow of `H` is the shadow of Θ33 divided by the Frobenius square `e_{n_1}^2` of Θ33.2 — i.e. `T` itself: **the
+shadow `T` of Θ33.2 is the shadow of the merge-invariant hole sum.** The displaced term `∂_ηH` is Θ43.3 without the `c` and `Q^2` denominators. **The prize is not proved.**
