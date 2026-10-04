@@ -1276,6 +1276,24 @@
   "summary": "The demand side: which code, which agreement property, which radius, which field, for each of Aurora, Brakedown, Blaze, Ligerito, ARC, TensorSwitch, Binius, ECFFT II. Three exposure tiers, code-switching's indirection, and TensorSwitch's lambda/(-log(1-delta^2)) -- the best published answer to 'what is a larger delta worth?'",
   "verdict": "FOUND"
  },
+ "L.poonen_rubinstein_polygon_diagonals": {
+  "about": [
+   "O.domain",
+   "C.incidence"
+  ],
+  "as_of": "2026-09-20",
+  "found": "Poonen and Rubinstein, 'The number of intersection points made by the diagonals of a regular polygon', SIAM J. Discrete Math. 11 (1998): for n even with 6 not dividing n at most 3 diagonals meet at a non-central interior point; the interior triple-point count a_3(n) = n(n-4)(5n-28)/48 for 4 | n, 6 not dividing n.",
+  "provenance": [
+   {
+    "commit": "b6cf218b",
+    "date": "2026-09-20",
+    "file": "notes/THE_ORTHOCENTRE_THEOREM_20260918.md"
+   }
+  ],
+  "scope": "Is the classification and census of concurrent chords of the 2^m-gon (Theorem O) known, and does the literature prove the multiplicity bound (Inv')?",
+  "summary": "FOUND for the census: a_3(n) = Alt/4 + Mir/2 identically in n (8, 208, 2464 at n = 8, 16, 32), the quarter being the acute scalene triangles and the half [D]. NOT a proof of (Inv'): their theorem is about interior points only, structurally (positive solutions of a trigonometric equation), so it audits Theorem O's census and covers neither exterior points nor the field F_r. First quoted from memory, then opened at source by Lane I (I19).",
+  "verdict": "PARTIAL"
+ },
  "L.prime_power_tiling": {
   "about": [
    "C.tiling_rigidity",

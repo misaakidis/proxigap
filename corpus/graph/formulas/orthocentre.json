@@ -1,0 +1,265 @@
+{
+ "M.halasz_mobius_step_energy": {
+  "area": "orthocentre",
+  "edges": [
+   {
+    "fence": "the same Halasz layer cake fed by a fourth-moment energy on two different curves: July's moment curve (a, a^2), where the energy is diagonal-exact (two power sums determine two points), and September's Mobius step, where it is not (Theta(n'^3) altitude concurrences) but is <= 10 nu^2, enough for the layer cake up to a constant. Two months apart, the later one not citing the earlier.",
+    "kind": "kin",
+    "provenance": [
+     {
+      "commit": "b6cf218b",
+      "date": "2026-09-20",
+      "file": "notes/THE_ORTHOCENTRE_THEOREM_20260918.md"
+     }
+    ],
+    "to": "M.halasz_w2_bound"
+   }
+  ],
+  "expr": "(Inv') through a point that is neither the centre, a vertex, nor a dihedral point at infinity pass at most three chords;  hence off (E1):  R_2 = sum_A N(A)^2 <= 8 sum_A N(A) + 2 nu^2 = 10 nu^2,  N(A) = #{(y,y') in Omega^2 : lambda(y) lambda(y') = A},  lambda(y) = (u_1 - y)/(u_2 - y)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "Omega = mu_nu the polygon (single-polygon setting, the one Halasz uses). Characteristic 0: by Theorem O, nothing else. Over F_r: by (Transfer), under the single inequality r^{4/nu} > 144 (249.74 at nu = 128). Exactness R_2 = D_2 holds iff k_A + t_A <= 1 for every A (chords plus tangents), NOT iff (Inv); the Halasz step loses only the constant, 10 nu^2 for 2 nu^2. (Mult-2), chords AND tangents <= 3, would give 8 nu^2",
+  "kind": "INEQUALITY",
+  "payoff": "The September analogue of the July Halasz input: on the Mobius step the energy is NOT diagonal-exact (Theta(n'^3) altitude loci) but is bounded by a constant multiple of the diagonal, which is all the Halasz layer cake needs -- (Loc-1 sharp) = G10.3 at d = 2 survives in both fields.",
+  "provenance": [
+   {
+    "commit": "b6cf218b",
+    "date": "2026-09-20",
+    "file": "notes/THE_ORTHOCENTRE_THEOREM_20260918.md"
+   },
+   {
+    "anchor": "> **`r^{4/ν} > 144`** *(instantiation: `249.74 > 144` at `ν = 128`).*",
+    "commit": "3f434c69",
+    "date": "2026-09-20",
+    "file": "notes/THE_ORTHOCENTRE_THEOREM_20260918.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "Omega": "O.domain",
+   "R_2": {
+    "range": "integers",
+    "role": "Mobius-step additive energy"
+   },
+   "nu": {
+    "range": "2-powers",
+    "role": "polygon size n'"
+   },
+   "r": {
+    "range": "primes = 1 mod nu",
+    "role": "field characteristic"
+   },
+   "u_1": {
+    "range": "mu_nu",
+    "role": "node"
+   },
+   "u_2": {
+    "range": "mu_nu",
+    "role": "node"
+   }
+  },
+  "verified_how": "orthocentre note 252 items 3 and 5 (Theorem O in char 0; the three-line argument plus the transfer over F_r), with the F_r conditional replaced by r^{4/nu} > 144 in section 253 item 3 (reviewer R16). The (E3) constant 8 - 16/nu derived exactly against O026 section 171's table (252 item 6)."
+ },
+ "M.halasz_w2_bound": {
+  "area": "orthocentre",
+  "edges": [
+   {
+    "fence": "both read safety as anticoncentration of a signed sum on the smooth domain: the August claim names the extremal (the crystal, Erdos/Sperner), the July theorem bounds the signed concentration polynomially. Different models (Boolean lattice vs moment curve over F_p); no deduction between them.",
+    "kind": "kin",
+    "provenance": [
+     {
+      "commit": "bd5f7c8b",
+      "date": "2026-07-19",
+      "file": "notes/halasz_w2_proof.md"
+     }
+    ],
+    "to": "K.combinatorics.crystal_is_the_littlewood_offord_extremal"
+   }
+  ],
+  "expr": "rho_pm = max_z Pr_eps[ sum_{a in mu_s} eps_a (a, a^2) = z ]  <=  S/p^2  <=  32/s^2 + e^{-s/8},   S = sum_{xi in F_p^2} prod_a |cos(2 pi xi.v_a / p)|;  the only arithmetic input: R_2 = #{a+b=c+d, a^2+b^2=c^2+d^2 in mu_s^4} = 2s^2 - s (diagonal-exact)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "p odd prime, s | p-1, s >= 3, mu_s the order-s subgroup of F_p^x, eps iid uniform signs; signed (+-1-cube) model, not constant weight (the decoupling to constant weight is a separate step). Layer cake: the 4th moment of the moment-curve exponential sum is p^2 R_2, Markov on |P| >= s - 4 lambda. General w: R_w diagonal-exact because w power sums determine w points (char 0 or > w)",
+  "kind": "INEQUALITY",
+  "payoff": "The sqrt(p) wall that Cauchy-Schwarz, additive energy and MacWilliams leave open does not appear: the same energy that is useless through Cauchy-Schwarz closes the problem through the Halasz layer cake. It was absent from the corpus until 2026-10-04 and uncited by the September orthocentre lane, which needed exactly its Mobius-step analogue (section 248, 251).",
+  "provenance": [
+   {
+    "anchor": "ρ_±  ≤  S/p²  ≤  32/s² + e^{−s/8}",
+    "commit": "bd5f7c8b",
+    "date": "2026-07-19",
+    "file": "notes/halasz_w2_proof.md"
+   },
+   {
+    "anchor": "theorem card_momentPairs",
+    "commit": "5ebd6816",
+    "date": "2026-07-19",
+    "file": "Proxigap/DiagonalEnergy.lean"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "R_2": {
+    "range": "2s^2 - s",
+    "role": "moment-curve additive energy"
+   },
+   "S": {
+    "range": "R_+",
+    "role": "Halasz L^1 Fourier sum"
+   },
+   "p": {
+    "range": "primes",
+    "role": "odd prime"
+   },
+   "rho_pm": {
+    "range": "[0,1]",
+    "role": "signed concentration"
+   },
+   "s": {
+    "range": "s | p - 1, s >= 3",
+    "role": "subgroup order"
+   }
+  },
+  "verified_how": "elementary proof in notes/halasz_w2_proof.md (bd5f7c8b, 2026-07-19), verified numerically by experiments/verify_halasz_w2_bound.py; the load-bearing input R_2 = 2s^2 - s is machine-checked in Lean, Proxigap/DiagonalEnergy.lean (card_momentPairs, standard axioms, 0 sorry, 5ebd6816), and its general-w heart in Proxigap/PowerSumRigidity.lean (psum_determines_multiset, a8f1260c)."
+ },
+ "M.inv_no_three_incidences": {
+  "area": "orthocentre",
+  "expr": "(Inv)  no record-ratio (Mobius) involution has three incidences in Omega^2 off the dihedral cases      [FALSE in both characteristics]",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "proposed by the geometry lane (G18) and carried by orthocentre sections 236, 241 and 251 as the general-line half of the safety side ('closes over F_r', 'the first proved instance of (K)', 'residue 165 pairings'). Recorded as a tombstone",
+  "killed_by": "b6cf218b",
+  "kind": "EQUATION",
+  "provenance": [
+   {
+    "anchor": "**2. `[X]` `⟨0⟩` and `⟨r⟩` (Inv) — \"no record-ratio involution has three incidences off the dihedral cases\" — is false.**",
+    "commit": "b6cf218b",
+    "date": "2026-09-20",
+    "file": "notes/THE_ORTHOCENTRE_THEOREM_20260918.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "REFUTED",
+  "status": "CONJ",
+  "symbols": {
+   "Omega": "O.domain",
+   "sigma": {
+    "range": "PGL_2",
+    "role": "a Mobius involution of the record ratio"
+   }
+  },
+  "verified_how": "refuted symbolically (the circle lemma) with exact witnesses, orthocentre note 252 item 2 (geometry lane G27, reviewer R14).",
+  "why_closed": "A Mobius involution with three incidences on the unit circle is real, hence the Fregier involution of a point P: its pairs are the chords through P, so 'three incidences' = 'three concurrent chords' = the hypothesis of Theorem O, whose census contains the altitude and mirror families, Theta(n'^3) loci. Explicit witnesses in mu_16, chords (0,12),(1,10),(3,6) and (0,8),(1,4),(15,12), with the twelve-term determinant vanishing exactly in Z[zeta_16]; the relations are monomial, so they reduce modulo every prime. What is true is the multiplicity bound (Inv')."
+ },
+ "M.theorem_O": {
+  "area": "orthocentre",
+  "evidence": [
+   {
+    "commit": "f19aa25f",
+    "file": "experiments/ns1006c_orthocentre.py",
+    "kind": "COMPUTATION",
+    "measures": "concurrent chord triples of the 2^m-gon against the classification and census",
+    "null": "the closed census n(n-4)(n-8)/6 + n(n-4)^2/8 and 'no fourth chord'",
+    "scale": "harness checks O1-O7 (~10 s)",
+    "verdict": "PASS O1-O7"
+   }
+  ],
+  "expr": "three chords of the 2^m-gon through a point P that is neither the centre nor a vertex  =>  exactly one of: (altitudes) they are the altitudes of a unique inscribed triangle, P = x_1 + x_2 + x_3 its orthocentre, x_i' = -x_j x_l / x_i;  (mirror) one is a diameter and the other two mirror images across it.  No fourth chord passes through P.  #triple points = n(n-4)(n-8)/6 + n(n-4)^2/8",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "n = 2^m, vertices mu_n. Proof by the six-sine lemma ('real Lam-Leung at 2^m': sin(pi k/n), 1 <= k <= n/2, are Q-independent, so a vanishing signed sum of sines cancels in pairs, each pair a coincidence (N) or a half-turn (Pi)); off the centre, circle and infinity only right angles are left. Census 16, 544, 6720, 64640 at n = 8..64; Theta(n^3) triple points, none symmetric",
+  "kind": "EQUATION",
+  "payoff": "The 'unexplained syzygies' (concurrent chords) are orthocentres: Theta(n^3) non-symmetric triple points, each a pencil of exactly three. Two days later it turned out to classify the configurations (Inv) had declared impossible -- the multiplicity statement the programme needed was here from the first section.",
+  "provenance": [
+   {
+    "anchor": "> **Theorem O.** Let `P` be a point of the plane that is not the centre and not a vertex",
+    "commit": "f19aa25f",
+    "date": "2026-09-18",
+    "file": "notes/THE_ORTHOCENTRE_THEOREM_20260918.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "P": {
+    "range": "C minus {0} minus mu_n",
+    "role": "a point of the plane"
+   },
+   "n": "O.domain",
+   "x_i": {
+    "range": "mu_n",
+    "role": "vertex of an inscribed triangle"
+   }
+  },
+  "verified_how": "symbolic proof (orthocentre note sections 0-2) with harness ns1006c PASS O1-O7; externally audited 2026-09-20 against Poonen-Rubinstein (SIAM J. Discrete Math. 11, 1998), read at source by Lane I: their interior triple-point count a_3(n) = n(n-4)(5n-28)/48 equals Alt/4 + Mir/2 identically for 4 | n, 6 does not divide n."
+ },
+ "M.transfer_mass_floor": {
+  "area": "orthocentre",
+  "evidence": [
+   {
+    "commit": "3f434c69",
+    "file": "notes/THE_ORTHOCENTRE_THEOREM_20260918.md",
+    "kind": "COMPUTATION",
+    "measures": "accidental concurrences (twelve-term determinants vanishing mod a prime, not in Z[zeta]) at N = 16",
+    "null": "the floor: no accident above it",
+    "scale": "p = 97, 193 and six larger primes 4129 ... 26874017 (a list, not a range)",
+    "verdict": "384 accidents at p = 97, 32 at 193, none at the six larger primes -- the threshold is real on both sides"
+   }
+  ],
+  "expr": "alpha = sum_{i<h} c_i zeta^i != 0 in the intersection of |J| degree-one primes above r  =>  mu(alpha) = sum c_i^2 >= r^{2|J|/phi(N)};  (Transfer) 'reduction adds no loci' holds for D whenever mu(D) < r^{2/phi(N_D)}",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "N = 2^k a conductor, h = phi(N) = N/2; from Tr(zeta^d) = 0 for 0 < |d| < h (sum over conjugates of |sigma alpha|^2 = h mu(alpha)), AM-GM, and r^{|J|} | N(alpha). N_D the least conductor holding all monomials of D in one coset. The sheet-parity DESCENT (splitting D = D_0 + zeta D_1 and gating the parts one conductor down) is INVALID over F_r: modulo a prime the split is one congruence, not two (1 + 2 zeta_16 has norm 257, parts of mass 1 and 4)",
+  "kind": "INEQUALITY",
+  "payoff": "The exact form of (K) for one family: a twelve-term relation transfers, a twenty-term one does not, and reduction adds no loci below the mass floor. The same norm-gate as the programme's earlier 'size' input (one of the four characteristic-zero inputs the barrier allows).",
+  "provenance": [
+   {
+    "anchor": "> **(Transfer) holds for `D` whenever `μ(D) < r^{2/φ(N_D)}`.**",
+    "commit": "3f434c69",
+    "date": "2026-09-20",
+    "file": "notes/THE_ORTHOCENTRE_THEOREM_20260918.md"
+   },
+   {
+    "anchor": "**2. `[X]` `⟨r⟩` The descent is invalid.**",
+    "commit": "3f434c69",
+    "date": "2026-09-20",
+    "file": "notes/THE_ORTHOCENTRE_THEOREM_20260918.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "J": {
+    "range": "subsets",
+    "role": "set of primes above r containing alpha"
+   },
+   "N": {
+    "range": "2-powers",
+    "role": "conductor"
+   },
+   "alpha": {
+    "range": "nonzero",
+    "role": "an element of Z[zeta_N]"
+   },
+   "mu": {
+    "range": "positive integers",
+    "role": "mass (sum of squared coordinates)"
+   },
+   "r": {
+    "range": "r = 1 mod N",
+    "role": "prime"
+   }
+  },
+  "verified_how": "symbolic (orthocentre note 253 item 1, correcting 252 item 4 within the day); the descent's refutation is the explicit element 1 + 2 zeta_16."
+ }
+}

@@ -2,15 +2,16 @@
  "_comment": "The cursor. A resuming session reads corpus/PLAN.md IN FULL, then corpus/APPROACH.md (what the first build measured, and the four changes that follow), then this file, then the tail of LOG.md, then the four registries. Before writing about any subject, call `dossier` on it.",
  "backfill": {
   "_comment": "GAP BACKFILL 5, OPEN. 466 non-merge commits from 7f575a03 (2026-09-18) to the head (cdec00dc at the close of batch 87; the head moves while batches run). The gap is concentrated in a few growing notes, so it is walked BY NOTE, newest lane first, each note read at its last blob (which carries every in-text [X]) and each node provenanced to the commit that introduced its section. Lanes in backward order: Refl-4 (2026-10-02..04) DONE in batch 87; next the image note s79-s91 + master plan + lanes round 6 (2026-09-25..27), the phase matrix (09-25), then the image note's earlier half and the orthocentre theorem with its frames and handoffs (09-18..21), then the six lane files A/C/G/I/R/S.",
-  "batches": 4,
+  "batches": 5,
   "lanes_done": [
    "refl4: DRAFT_refl4_20261002 (s1-98), DRAFT_refl4_lucas (L0-L17), DRAFT_refl4_galois, DRAFT_refl4_theorems, REFL4_WHAT_TO_PROVE",
    "image note s88-s91 + MASTER_PLAN_20260927 + FINAL_IDEAS_20260927 (2026-09-27)",
    "THE_PHASE_MATRIX_20260925 + image note s48-s78 (2026-09-25)",
-   "image note s1-s47 (2026-09-20/21) + census correction 35a0b98f"
+   "image note s1-s47 (2026-09-20/21) + census correction 35a0b98f",
+   "orthocentre s0-s2, s246-s253 + HANDOFF_20260920_DECONV + July halasz_w2_proof (2026-09-20)"
   ],
   "commits_total": 466,
-  "cursor": "c0b77ef5",
+  "cursor": "02508f7c",
   "started_from_head": "70a30e7d",
   "head_at_last_batch": "cdec00dc",
   "target": "7f575a03",
@@ -56,7 +57,7 @@
    "target": "6437fbe5"
   }
  },
- "batch": 90,
+ "batch": 91,
  "batch_size_ceiling": {
   "commits": 25,
   "substantive_notes": 8
@@ -107,7 +108,7 @@
  "saturation": {
   "consecutive_dry_batches": 0,
   "new_claims_last_batch": 3,
-  "note": "batch 90: 3 claims, 4 formulas (1 tombstone), 1 supersession, 1 domain, 1 concept, 1 bridge, 1 question answered; note-bounded."
+  "note": "batch 91: 3 claims, 5 formulas (1 tombstone), 1 literature, 1 bridge; a July Lean theorem banked that the corpus never held."
  },
  "watermark": "7f575a03",
  "workflow": {

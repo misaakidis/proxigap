@@ -1254,6 +1254,51 @@
   "status": "PROVED",
   "verified_how": "read at source in the [Hab25] entry, against its Thm 2 and Remark 3"
  },
+ "K.coding.classical_deconvolution_dies_at_unique_decoding": {
+  "concepts": [
+   "C.list_decoding",
+   "C.aliasing"
+  ],
+  "domains": [
+   "D.coding",
+   "D.signal"
+  ],
+  "evidence": [
+   {
+    "commit": "856a9e8e",
+    "file": "experiments/ns1010_deconv_law.py",
+    "kind": "COMPUTATION",
+    "measures": "the pointwise deconvolution law against the excess law, deg A = q exactly, window strictly interior",
+    "null": "the pointwise law (section 245.4)",
+    "scale": "n = 8 and n = 16, both primes",
+    "verdict": "pointwise refuted 315/635 at n = 8, 6302/81920 at n = 16; excess form zero violations (154 of 175 equality cases at n = 8 have aperiodic T) -- a non-falsification over n <= 16 is weak evidence"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.T",
+  "payoff": "Closes deconvolution as a route at the radius that matters and names the surviving variable; the memory of this lane (pointwise deconvolution dead, residue (Loc)) is this node.",
+  "provenance": [
+   {
+    "anchor": "everything classical dies **exactly at the unique-decoding radius**",
+    "commit": "02508f7c",
+    "date": "2026-09-20",
+    "file": "notes/THE_ORTHOCENTRE_THEOREM_20260918.md"
+   },
+   {
+    "commit": "856a9e8e",
+    "date": "2026-09-20",
+    "file": "notes/HANDOFF_20260920_DECONV.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Every classical deconvolution tool (lacunary series, minimal filters, Padé and linear-complexity arguments) dies exactly at the unique-decoding radius, which is where the census begins; the pointwise form is false because a filter of degree exactly a exists for every split locator. What survives is a law in the excess e = L - q, a Toeplitz rank deficiency.",
+  "states": "M.transfer_mass_floor",
+  "status": "PROVED",
+  "verified_how": "the minimal-filter lemma (orthocentre 246.2a, symbolic) refutes 245.4; the harness was first wrong (counted 'the polynomial ended' as a gap) and was fixed before the verdict above (handoff section 4)."
+ },
  "K.coding.combinatorial_packing_route_is_dead": {
   "concepts": [
    "C.sphere_packing",

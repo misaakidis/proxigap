@@ -6581,5 +6581,27 @@
   "via": [
    "C.fold"
   ]
+ },
+ {
+  "from": [
+   "M.theorem_O",
+   "M.transfer_mass_floor"
+  ],
+  "introduces_hypothesis": "over F_r: r^{4/nu} > 144, single-polygon setting",
+  "provenance": [
+   {
+    "anchor": "> **(Transfer) holds for `D` whenever `μ(D) < r^{2/φ(N_D)}`.**",
+    "commit": "3f434c69",
+    "date": "2026-09-20",
+    "file": "notes/THE_ORTHOCENTRE_THEOREM_20260918.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.halasz_mobius_step_energy",
+  "verified_how": "a real Mobius involution with three circle incidences is a Fregier involution (chords through a point); Theorem O caps the chords at 3 off the dihedral points, giving N(A) <= 8; the transfer carries it to F_r below the mass floor (orthocentre 252 items 1, 3, 5; 253 item 3)",
+  "via": [
+   "C.incidence",
+   "C.vanishing_sums"
+  ]
  }
 ]

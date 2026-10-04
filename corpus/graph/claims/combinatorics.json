@@ -126,6 +126,12 @@
     "commit": "fa7cb3c1",
     "date": "2026-09-25",
     "file": "notes/THE_PHASE_MATRIX_20260925.md"
+   },
+   {
+    "anchor": "**Lemma (real Lam–Leung at `2^m`).**",
+    "commit": "f19aa25f",
+    "date": "2026-09-18",
+    "file": "notes/THE_ORTHOCENTRE_THEOREM_20260918.md"
    }
   ],
   "read_depth": "COMMIT",
@@ -879,5 +885,87 @@
   "statement": "The pencils split three ways: half dead (j even, family empty), a quarter pinned (j = 1 mod 4, family exactly the torsion locus), a quarter free (j = 3 mod 4). The capacity is decided in the free quarter.",
   "status": "MEASURED",
   "verified_how": "verified at n = 16, 32; the pinned converse is open (R418-F)"
+ },
+ "K.method.rigidity_is_not_multiplicity": {
+  "concepts": [
+   "C.incidence",
+   "C.rigidity",
+   "C.falsifier_run"
+  ],
+  "domains": [
+   "D.combinatorics",
+   "D.coding"
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.domain",
+  "payoff": "A check that applies across the corpus: the October symmetry conjectures (Q.symmetry_conjecture_I, Q.no_accident_in_characteristic_zero) and K.coding.only_symmetries_are_deck_and_one_mirror are all 'only symmetric solutions' statements, and each should say whether it bounds existence or multiplicity.",
+  "provenance": [
+   {
+    "anchor": "**9. `[D]` The slip, named, because it will recur.**",
+    "commit": "b6cf218b",
+    "date": "2026-09-20",
+    "file": "notes/THE_ORTHOCENTRE_THEOREM_20260918.md"
+   },
+   {
+    "commit": "3f434c69",
+    "date": "2026-09-20",
+    "file": "notes/THE_ORTHOCENTRE_THEOREM_20260918.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "(Inv) asserted rigidity -- no such configuration -- where the truth was multiplicity: few through each point, Theta(n'^3) in total; and the same slip was found a second time within hours, in a proof-by-contradiction's step count. Standing check adopted: re-audit every 'only dihedral / fold / mirror solutions' claim for whether it bounds existence or only multiplicity.",
+  "states": "M.inv_no_three_incidences",
+  "status": "DERIV",
+  "verified_how": "orthocentre note 252 item 9 (named) and 253 item 6 (found again in section 236's 'five of seven steps proved', now four); the refutation itself is exact (M.inv_no_three_incidences)."
+ },
+ "K.method.vocabulary_misses_are_retrieval_failures": {
+  "concepts": [
+   "C.naming_guard",
+   "C.littlewood_offord",
+   "C.incidence"
+  ],
+  "domains": [
+   "D.combinatorics",
+   "D.coding"
+  ],
+  "evidence": [
+   {
+    "commit": "856a9e8e",
+    "file": "notes/HANDOFF_20260920_DECONV.md",
+    "kind": "COMPUTATION",
+    "measures": "occurrences of 'Halasz' in the orthocentre note and lane files; of 'Fregier' in the repository",
+    "null": "a proved result in the corpus is found when its subject is searched",
+    "scale": "the whole repository at 2026-09-20; the July Halasz files at 1.3-1.5% corpus coverage",
+    "verdict": "zero occurrences of both; the July theorem and Theorem O's section 3 were each re-derived or missed"
+   }
+  ],
+  "holds_in": [
+   "G.general"
+  ],
+  "object": "O.domain",
+  "payoff": "The failure this corpus exists to prevent, measured twice in one week; M.halasz_w2_bound and M.theorem_O are now banked under both vocabularies (anticoncentration / energy; chords / record-ratio involutions).",
+  "provenance": [
+   {
+    "anchor": "`[S]` **A retrieval failure worth recording.**",
+    "commit": "856a9e8e",
+    "date": "2026-09-20",
+    "file": "notes/HANDOFF_20260920_DECONV.md"
+   },
+   {
+    "anchor": "*The miss was vocabulary — \"record ratio\" against \"chord\" — the same kind of retrieval failure as the one recorded for Halász in the handoff.*",
+    "commit": "b6cf218b",
+    "date": "2026-09-20",
+    "file": "notes/THE_ORTHOCENTRE_THEOREM_20260918.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Two proved results were missed in September because they were filed under another word: a Lean-checked Halasz anticoncentration theorem from July had zero occurrences in the orthocentre note and every lane file, and Theorem O's multiplicity statement was not recognised because the lanes said 'record ratio' where the note said 'chord' ('Fregier' had zero occurrences in the repository).",
+  "states": "M.halasz_w2_bound",
+  "status": "MEASURED",
+  "verified_how": "recorded by the orchestrating session in the deconvolution handoff and by the reviewer in orthocentre 252 item 1; this corpus confirmed the first half on 2026-10-04: the Halasz theorem had no node until batch 91."
  }
 }

@@ -624,6 +624,27 @@
   "type": "ANALOGY",
   "what": "Sparse recovery (JL / RIP) should bound the sparse arithmetic object."
  },
+ "B.combinatorics.signal.sheet_signs_are_littlewood_offord_signs": {
+  "domains": [
+   "D.combinatorics",
+   "D.signal"
+  ],
+  "on_proof_path": false,
+  "provenance": [
+   {
+    "commit": "de566782",
+    "date": "2026-09-20",
+    "file": "notes/THE_ORTHOCENTRE_THEOREM_20260918.md"
+   },
+   {
+    "commit": "856a9e8e",
+    "date": "2026-09-20",
+    "file": "notes/HANDOFF_20260920_DECONV.md"
+   }
+  ],
+  "type": "SHARED-MECHANISM",
+  "what": "The central-limit reading of the orthocentre lane: the Littlewood-Offord signs of the anticoncentration problem ARE the sheet variables of the fold (which of +-sqrt(y) lies in the set over each horizon point), and the mass gate (norm floor) and the Halasz sum are one moment method at two dual groups that partition the obligations. The obstruction in both vocabularies is one: line-dependent coefficients have no height for the gate and no energy for Halasz -- later resolved into a node count (WE), not an energy. Ties C.littlewood_offord and C.esseen to the sheet of K.coding.fold_is_faithful_on_locators_and_lossy_on_sets."
+ },
  "B.cyclotomic.combinatorics.certificate_is_a_matching": {
   "domains": [
    "D.cyclotomic",

@@ -5326,3 +5326,39 @@ cyclotomic where they were banked.
 **Not banked.** §§1–23 (Theorem L, momenta, the window/Padé reading: superseded as load-bearing by §47's collapse to
 (O2Z)); §§28–32 (the (Gen)/(HT)/(Inc′) attempts, each a vocabulary of the one wall); §§37–38, 40–41, 43–44 (the ground
 truth's intermediate states and the sheet ℤ/2 multiplicity, off the critical path per §47).
+
+---
+
+## Batch 91 — 2026-10-04: the orthocentre note's close (§§246–253) and its namesake — and a July theorem the corpus never held
+
+**Bound: notes.** `THE_ORTHOCENTRE_THEOREM_20260918.md` §0–§2 and §§246, 252–253 in full, §§247–251 by their summaries in
+§252–253 and the handoff; `HANDOFF_20260920_DECONV.md` whole; `notes/halasz_w2_proof.md` (2026-07-19) and
+`Proxigap/DiagonalEnergy.lean`. ~10 commits of 2026-09-20 plus the July ones the handoff names.
+
+**Banked.** `M.theorem_O` (the orthocentre theorem: at most three chords through a non-central, non-vertex point; the
+altitude and mirror families; census `n(n−4)(n−8)/6 + n(n−4)²/8`); `M.inv_no_three_incidences` **as a REFUTED tombstone**
+(killed by `b6cf218b`: three incidences of a real Möbius involution are three concurrent chords — Theorem O's own
+families, `Θ(n'^3)` of them); `M.halasz_mobius_step_energy` (`R_2 ≤ 10ν²`, both fields, the latter under `r^{4/ν} > 144`);
+`M.transfer_mass_floor` (the floor `μ ≥ r^{2|J|/φ(N)}`; the sheet-parity descent refuted by `1 + 2ζ_16`, norm 257);
+`M.halasz_w2_bound` (July). Claims `K.method.rigidity_is_not_multiplicity`,
+`K.method.vocabulary_misses_are_retrieval_failures`, `K.coding.classical_deconvolution_dies_at_unique_decoding`;
+literature `L.poonen_rubinstein_polygon_diagonals` (PARTIAL: audits the census, interior points only); one
+SHARED-MECHANISM bridge (the Littlewood–Offord signs are the sheet variables). Lam–Leung attested a **fifth** time — the
+six-sine lemma is "real Lam–Leung at `2^m`".
+
+**The retrieval failure, confirmed from inside the corpus.** The handoff of 2026-09-20 recorded that a proved, Lean-checked
+Halász theorem from July had zero occurrences in the orthocentre lane while that lane was asking for exactly its Möbius
+analogue. Checking the corpus for this batch: **it had no node either** — `ask` on "Halász anticoncentration" returned
+Esseen and Littlewood–Offord concepts and nothing else. Now banked, with the Lean theorem as its `verified_how`, and linked
+`kin` to the Möbius-step version (diagonal-exact on the moment curve; within a constant of the diagonal on the Möbius step,
+which is all the layer cake needs). The second miss of that week, Frégier/"record ratio" against "chord", is the other half
+of `K.method.vocabulary_misses_are_retrieval_failures`. Theorem O is now banked under both vocabularies.
+
+**Lam–Leung's five uses, one theorem.** 416-A (even pencils, R426), 281-A/§124 (the wall criterion `N_a = N_{a+h}`),
+Theorem O's six-sine lemma (concurrent chords, 09-18), the phase-matrix integrality (281-A, 09-25), and the reflection
+certificate's matching theorem (10-04). Each re-derived it in its own coordinates; `K.combinatorics.416A_is_lam_leung` now
+carries all five attestations, and the bridge `B.cyclotomic.combinatorics.certificate_is_a_matching` names the principle:
+*"−1 is the only non-trivial thing a vanishing sum of 2-power roots of unity knows about"* (Theorem O §2).
+
+**Not banked.** §§247–251 in detail (the McMillan-degree fold descent, the anchored structure theorem §249, (WE) §250 —
+owed: (WE) is a node-count hypothesis the handoff calls the arithmetic half of the safety side).
