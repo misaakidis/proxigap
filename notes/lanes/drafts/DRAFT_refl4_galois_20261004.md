@@ -143,6 +143,14 @@ The couple's orientation, the lone point's sheet and the absolute sheets do not 
 sheet-independent. **A `ℤ/2`-torsor decides** — the spin of the four points of the square — which is the third role of `ℤ/2` beside the parity and the
 mirror (the torsion of Γ0.2'), here acting on the second digit at the horizon.
 
+**Γ3.3' The full table of the failing fold, and a pinning law** `[T]`. Over all `64` failing lifts (`× 16` Galois-conjugate folds), `(w_0, h_2, v_{64}(G''(ζ_{128})), m^* = w_0 − h_2)`:
+`(196, 132, 212, 64)` on `16`, `(196, 132, 220, 64)` on `8`, `(196, 132, 228, 64)` on `8`, `(212, 132, 196, 80)` on `16`, `(220, 132, 196, 88)` on `8`, `(228, 132, 196, 96)` on `4`,
+`(244, 132, 196, 112)` on `2`, `(252, 132, 196, 120)` on `2`. Hence **`\min(w_0, v_{64}(G'')) = h_2 + n = 196` on every failing lift**: regime 2 (attached roots on the
+horizon circle) pins the Boolean order at `h_2 + n` and the horizon value floats above it by `16, 24, 32`; regime 3 (roots beyond the horizon) pins the horizon
+value at `h_2 + n` and the Boolean order floats above it by `16, 24, 32, 48, 56`. The horizon value never exceeds `h_2 + 3n/2`, and `m^* ≤ 120 = 2n − 8` on the
+failing lifts, `< n` on the other `50\,096` orbits: **the annulus `0 < ν ≤ 1/2n` is zero-free on every configuration tested at horizon `64`** (the peer lane's
+proposed replacement for (Steep): the Tower Lemma stabilises within one rung above the horizon).
+
 **Γ3.4 What does not fail** `[T]`. Every other fold of the shape "square + couple + lone" at horizon `64` (`11` Galois classes: couple at `5, 9, 13 \pmod{32}`,
 lone elsewhere) passes with `w_0 ∈ \{148, 156, 164, 172, 188\}`, as do the shapes "square + lone" (`n_1 = 5`), "square + two couples + lone" and "two squares
 + lone" (`n_1 = 9`), and the analogous folds `\{1,33,65,97\} + (5,69) + 9`, `+ (9,73) + 5`, `+ (5,69) + 13` and `\{1,65\}+\{5,69\}+\{9,73\}+13` at horizon `128`
@@ -401,6 +409,54 @@ The spin law is the single statement
 and its failure for the uncentred dressing. It is a two-digit congruence for one explicit rational function of three variables under the involution
 `(y, y') ↦ (y', −y)`; the proof has to track the `2`-adic sizes of `y` (`v = 2`), `α` (`v = 16`), `\sqrt2` (`v = 32`) and the denominators `Q_1` (`v = 54`), which is
 the digit bookkeeping of §66–§69 applied to this one family. Not done. Everything above it is exact.
+
+## Γ11. Three ideas toward the general proof: the moment-closure form, the Manin–Mumford shape, and the half-fold expansion around the degenerate shadow `[P]`/`[D]`/`[C]`
+
+*Asked to contribute ideas toward the one general proof and to say what the next intuitive step is. Each idea rests on an exact identity (given), and
+each says what it would prove and what it still needs.*
+
+**Γ11.1 The certificate is a moment closure** `[P]`. With `R := −b/a` the relativistic sum of the unpaired projections at light speed `\sqrt2` (7.2, 14.1), define the
+**three-moment formula** `ρ := (e_3 + (n_1 − 1)e_1)/(e_2 + n_1 − 1)`. Then, exactly,
+> **`𝒞^* = (e_2 + n_1 − 1)\,\dfrac{ρ − R}{e_1 − R}`**  (`𝒞^*Q_1 = Q_2 + (n_1−1)Q_1 = a(e_3 + (n_1−1)e_1) + b(e_2 + n_1 − 1)` and `Q_1 = a(e_1 − R)`),
+so the certificate at the horizon (`n_2 = 0`) is **`R = ρ`**: the true composition of `n_1` velocities, `v_R = \tanh(Σ\operatorname{artanh} v_i) = (Σ_{k\ \mathrm{odd}}e_k)/(Σ_{k\ \mathrm{even}}e_k)`
+in units `c = \sqrt2`, must equal the three-body formula `(me_1 + e_3)/(m + e_2)` (`m = (n_1−1)/2`), which is exact for three velocities and otherwise a closure of the
+composition by its first three moments. The even half is `\mathrm{Tr}_{K_1/K_2}` of this. The three-pair identity is `R = ρ` for `m = 1`; §4's five-pair theorem is the
+case where the constant `2(n_1 − 1) = 8` sits two folds below everything so no tie is possible; the seven-pair ties are where the constant `12 = 4·3` sits one fold
+down. In this form the statement is a **moment-closure impossibility**: a configuration of `n_1 ≥ 5` velocities on a `2`-power polygon cannot have its full composition
+determined by its first three moments through the three-body law — unless it is degenerate, where it does so by merging.
+
+**Γ11.2 The shape of the theorem is Manin–Mumford for the torus** `[P]` (Laurent's theorem) / `[D]`. The configuration is a point `(σ_1, …, σ_{n_1}) ∈ 𝔾_m^{n_1}`, torsion of
+`2`-power order, and the even half `\mathrm{Tr}(𝒞^*) = 0` is a subvariety `V`. By Laurent's theorem (Lang's conjecture for tori) the torsion points of `V` lie in finitely
+many torsion cosets of subtori contained in `V`. The subtori we know in `V` are the merge cosets `\{σ_l = −σ_i, σ_r = −σ_q, …\}` down to three points, where `𝒞^*`
+reduces by 7.5 and the trace of a cosine vanishes. **So the theorem to prove has exactly the shape "the only torsion cosets in `V` are the merge cosets": no isolated
+exceptional coset.** Laurent's theorem is a finiteness statement, not an exclusion; the `2`-adic tower is what can exclude: the `2`-power torsion points accumulate
+at `1` in the `2`-adic disc, the certificate function is analytic there (§23), and an exceptional coset would be a `2`-adically isolated zero of a function whose
+zeros we count by the Boolean order and place by the carries. The near-certificates of Γ3 are the torsion points of `V`'s complement closest to it, and they are
+the lifts of merge cosets one fold down — consistent with "no exceptional coset": they sit next to the known subtori, not elsewhere.
+
+**Γ11.3 The next intuitive step: expand around the degenerate shadow in half-fold units** `[P]` (structure) / `[C]`. Every near-certificate found is a configuration
+of quarter-turn couples plus a lone point, i.e. a lift of a fold that is merge-degenerate (Γ9.3). Let `D_0` be the degenerate configuration obtained by replacing
+each couple `\{σ_c, ε_ciσ_c\}` by the antipodal pair `\{σ_c, −σ_c\}`; there `Q_1 ≡ 0` and `G'' ≡ 0` identically (three merges leave one point, for which `Q_1 = 0`).
+The deformation from `D_0` to `ℍ` moves the second point of each couple from `−σ_c` to `ε_ciσ_c`, and in the `y`- and `z`-coordinates the displacements are
+> **`δ_c = e_1(c) = (1 + ε_ci)(σ_c − ε_ci/σ_c)`,  `δ'_c = i(1 + ε_ci)(σ_c + ε_ci/σ_c)`,  both `∈ (1 + i)𝒪`, `v = 34`:**
+half a fold plus one chord. Hence `G''(ℍ) = Σ_{|α| ≥ 2} (δ, δ')^α ∂^αG''|_{D_0}/α!`, a **Taylor expansion of the certificate around its degenerate shadow whose
+successive orders are separated by half a fold** (`v ≥ 34|α|`), with coefficients that are derivatives at a merge-degenerate configuration, where every quantity
+is explicit by merge invariance (the first order of `Q_1` along one couple is `∏_{c'≠c}(2 − y_{c'}^2)·(y_L^2 − y_c^2)·δ_c`, the three-point `s_{21}`). The
+orientations enter only through the units `1 + ε_ci`, and **the square's parity is the phase of the cross term of its two couples**: `(1 + ε_Ai)(1 + ε_Ci) = ±2i`
+for even spin, `2` for odd — a quarter-turn phase on the leading mixed derivative, which is exactly the kind of datum a `τ`-trace sees. Two consequences, if the
+expansion is as clean as its first terms: **(i) the excess of the horizon value over the Boolean order is bounded by half a fold per couple**, because a tie
+between consecutive orders needs the Boolean coefficients to differ by a half-fold coincidence (on the failing fold the excess is `≤ 32 = n/2` per regime and
+`≤ 64 = n` in all, with two couples in the square); **(ii) an exact certificate would need every order to cancel**, i.e. all derivatives at `D_0` along the
+couple deformations to vanish, which is a polynomial condition on the degenerate shadow alone and can be checked there. This is the quantitative form of "no
+coincidence without symmetry": the only way to cancel many digits is to be close to a symmetric configuration, closeness is measured in half-folds by the
+couples, and a non-degenerate configuration is at a positive distance.
+
+**Γ11.4 What to do next, concretely** `[D]`. (a) Compute the first two non-vanishing orders of the expansion of Γ11.3 for the fold of Γ3 symbolically (the
+derivatives at `D_0` are three-point quantities) and check that they reproduce `164` (even) and `196` (odd) with the parity as the phase `±2i` against `2`. (b) Prove
+the general bound (i) by showing the order-`k` coefficient at `D_0` has Boolean valuation at least that of the order-`(k+1)` coefficient minus half a fold — a
+statement about merge-degenerate configurations only. (c) Combine with Γ11.2: the merge cosets are the known subtori, the half-fold expansion is the local
+structure of `V` near them, and a theorem "no torsion point of `V` outside the merge cosets" would follow from (ii) at every degenerate shadow. The prize is not
+proved.
 
 ## Γ7. What the group does and does not decide `[D]`
 
