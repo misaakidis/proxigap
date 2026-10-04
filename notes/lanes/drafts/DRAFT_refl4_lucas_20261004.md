@@ -242,6 +242,24 @@ Realisability of a fixed pattern is a system of linear congruences `(α−α')·
 
 **L10.5 What this does not do.** It does not classify the vanishing patterns of `Φ_7`; it does not bound `n_1`; it does not touch the prime. **The prize is not proved.**
 
+## L11. The reduced imbalance vector: an exact, tie-free formula for the horizon valuation, and the digit count `s(k)` `[P]`/`[T]` (2026-10-04, later; three evaluations at horizon `64`)
+
+*Prompted by the 2-adic lane's imbalance-vector form of L10 (its draft §95). Notation: `n = 2^M` the horizon, `v(2) = n`, `G'' = i·f` with `f ∈ ℤ[t^{±1}]` the integer certificate (`resid.py`).*
+
+**L11.1 Antisymmetry and the sine form** `[P]`; `[T]`. `G'' = (1 − ι)P` (2-adic lane, fact 1) gives `f_{−e} = −f_e` for every exponent — checked on three configurations — so
+> `G''(ζ) = i\,Σ_{e>0} f_e\,(ζ^e − ζ^{−e}) = i\,Σ_{e>0} f_e\,ζ^{−e}(ζ^{2e} − 1)`,
+a sum of sines. Every exponent of `f` is `≡ 2 \pmod 4` (63.1), so every term has valuation exactly `4` (`v(ζ^{2e} − 1) = 2^{v_2(2e)} = 4`), and the whole content of the valuation is the cancellation among `422` (resp. `354`, `124`) terms of equal size: a stratification by `v_2(e)` is empty, the structure is the sub-mask one of §19 (`ζ^{2e} − 1 ≡ Σ_{j ⊆ 2e}π^j \pmod 2`).
+
+**L11.2 The reduced imbalance vector and the exact formula** `[P]`; `[T]`. For `r ∈ [0, n)` put `C_r := Σ_{e ≡ r \ (2n)} f_e` and **`D_r := C_r − C_{r+n}`** (the class imbalance of L10.2, one representative per antipodal pair). Then `G''(ζ)/i = Σ_{r<n}D_rζ^r` with `\{ζ^r\}_{r<n}` a `ℤ`-basis, so `G''(ζ) = 0 ⟺ D = 0` (L10.1), and with `ζ = 1 + π`,
+> **`v\big(G''(ζ_{2n})\big) = \min_{0 ≤ j < n}\big(j + n·v_2(c^{red}_j)\big)`, `c^{red}_j := Σ_{r<n} D_r\binom rj`,**
+**exactly and with no tie**: two indices `j ≠ j'` below `n` have `j + n v_2(c_j) ≢ j' + n v_2(c_{j'}) \pmod n`, so the minimum is attained once and Lemma 9.2 applies with one least term. `[T]`: `212 = 20 + 64·3`, `196 = 4 + 64·3`, `108 = 44 + 64·1` on the three configurations of L9.1. The tie inequality of the 2-adic lane (its §95.2: after a tie of the first two digits the excess is at most half a fold unless a second tie) is the unreduced form of the same computation — reducing `t^{r+n}` to `−t^r` through `ζ^n = −1` is exactly what replaces the pair `c_{w_0}π^{w_0} + 2c_{w_0−n}π^{w_0−n}` by the single reduced coefficient; in the reduced form there is nothing left to tie.
+
+**L11.3 The digit count and the content of (Core₂)** `[P]`. Let `s(k) := \max\{s : D ≡ 0 \pmod{2^s}\}` (`∞` iff `D = 0`). Then `v(G''(ζ)) ≥ s(k)·n`, `v < (s(k)+1)n`, and
+> **(Core₂) ⟺ `s(k) < ∞`; `s(k) ≥ 1 ⟺ w_0 ≥ n`** (the reduction of `f` to the `n`-gon is `D \bmod 2`, and its vanishing is the first digit vanishing below `n`, i.e. L7.1).
+On the three configurations `s = 3, 3, 1`: the two near-certificates of L9.1 have imbalance vectors divisible by `8` and the generic one by `2` only; the horizon valuation is `s·n` plus the position of the first coefficient of `D/2^s` that is odd, read through the binomial transform (`20`, `4`, `44`). The 2-adic lane's proposal "an admissible pattern balances to at most `L` digits" is **`s(k) ≤ L(n_1)` uniformly in the horizon**, which implies (Core₂) with `v ≤ L n + n`; on everything known for `n_1 = 7`, `L = 3`. The digit machinery of §§66–88 is the computation of `D \bmod 2^s`; what is needed is a reason that `D \bmod 2^{L+1}` is never zero for admissible `k` — an identity in `(ℤ/2^{L+1})[C_n]` for the imbalance vector, with `L + 1 = 4` on present evidence.
+
+**L11.4 Status.** L11.2 is the cleanest exact statement of the horizon valuation in this lane; it adds no new bound. **The prize is not proved.**
+
 ## L5. Status
 
 - Proved here: the dictionary L0 (chords are differences of `V`'s, products of half-index `U`'s; `𝔏_ε` is `π^{2n_1}` times a unit); the a-ladder as multiplication by `\sqrt2 − η`
