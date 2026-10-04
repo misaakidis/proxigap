@@ -6,7 +6,7 @@ Claims encoded (tags as in the note):
             term has valuation V_S = sum_{pairs in S} M + 20 + 8(r-1) for the five-point subset S kept (checked as v(Phi_5(S)) law).
   R2.3 [T]  L14.2 (Lucas note) fails as stated: for [1,5,9,13,17] at horizon 32 the oriented first-order bound for the pair (1,9) kept at 1
             is 92 while v(Phi) = 84.
-  R3.2 [T]  R~_5 := Phi_5 / prod (sigma_a + sigma_b) has valuation 0 at admissible, singly antipodal and double-wall five-point
+  R3.2 [T]  R~_5 := Phi_5 / prod (sigma_a + sigma_b) has valuation exactly 20 (ten +2's) at admissible, singly antipodal and double-wall five-point
             configurations at the rungs 8, 16, 32, 64 (dual-number wall coefficients), whenever the coefficient is not identically zero.
   R4.1 [P]/[T]  at a degenerate rung (q in {1,3}) with a unique minimum among the live explicit terms, e_m = k_0 = (5-q)/2 and
             v_m(Q) = min + 8(r-1) exactly; with a tie, e_m = k_0 and v_m(Q) >= min (rungs >= 16; strict on the whole census, equality
@@ -15,6 +15,8 @@ Claims encoded (tags as in the note):
   R4.4 [P]  parity rule for ties (residue field F_2): with j minimal live terms, v_m(Q) = min + 8(r-1) iff j is odd (rungs >= 16).
   R5   [T]  five-point bounds min_S V_S <= v <= max_S V_S at every non-degenerate rung below the horizon, and at the horizon for every
             configuration except the two near-certificates at 64 (v = 212, 196 > 188).
+  R6.1 [P]  the wall value R~_5(s1, -s1, f) specialised at k = (101; 37, 61, 89): 74 terms, coefficients {+-1: 29, +-2: 7, +-3: 1}, invariant
+            under sigma_1 -> -sigma_1, not under a free point's sign flip.
   R5.1 [T]  on the lifts of the failing fold {1,17,33,49,5,37,9} at 64:  v > max_S V_S = 188  iff  v != w_0  (16 of the 128 lifts here;
             all 128 in the scratch run fold.py: 64 and 64).
 Runs: the six configurations of the drafts at 64, a 1-in-8 subsample of the full 32-census (n1 = 7) and 1-in-16 (n1 = 5), 20 random
@@ -27,6 +29,7 @@ sys.path.insert(0, os.path.join(HERE, '..', 'notes', 'o026_scripts', 'refl4_rigi
 from rigid import (phi, val_rung, exact_order_and_cofactor, rung_data, leading_prediction, M, mn, vA_first, vA_second,
                    wall_coefficient, phi_signed)
 from collections import Counter
+from r5spec import R5wall
 
 def V_S(ks, m, S):
     r = (len(ks) - 3) // 2
@@ -83,6 +86,11 @@ def main():
                 if pred is not None:
                     assert vD == 4 + pred, (m, ks, vD, pred); seen += 1
         stats['R5 rung %d' % m] = seen
+    # --- R6.1: the wall value of R~_5 by specialisation
+    R0 = R5wall(101, 1, (37, 61, 89))
+    assert len(R0) == 74 and dict(Counter(abs(c) for c in R0.values())) == {1: 58, 2: 14, 3: 2}, (len(R0), Counter(R0.values()))
+    assert R5wall(101, -1, (37, 61, 89)) == R0 and R5wall(101, 1, (37, 61, 89), (-1, 1, 1)) != R0
+    stats['R5 wall'] = 1
     # --- R2.3: the L14.2 counterexample
     ks = [1, 5, 9, 13, 17]; n = 32
     v = val_rung(phi(ks), n); assert v == 84 == sum(M(a, b) for a, b in itertools.combinations(ks, 2)) + 20

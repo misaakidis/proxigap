@@ -95,16 +95,16 @@ derivatives of `Φ_5` (the `A_s`), for `q_m = 1` the second mixed derivatives ar
 `Φ_5 = ∏_{a<b}(σ_a + σ_b)\,R̃_5` (`R̃_5 ∈ ℤ[σ^{±1}]`, exact since each wall factor divides `Φ_5` by the merge rule),
 > `A_s = ∏_{j≠s}(−c_{i_j}^2)·∏_{\text{9 pairs of } S_s \text{ other than } P_s}(σ_a + σ_b)·R̃_5(i_s, −i_s, f)`, `S_s = \{i_s, l_s, f_1, f_2, f_3\}`;
 > `Ã_{sj} = ∏_{j'≠s,j}(−c^2)·∏_{\text{8 pairs of } \{i_s, l_s, i_j, l_j, f\} \text{ other than } P_s, P_j}(σ_a + σ_b)·R̃_5(i_s, −i_s, i_j, −i_j, f)`.
-With R1.1: **`v_m(A_s) = 8(r−1) + Σ_{\text{9 pairs}}\min(M, m) + v_m(R̃_5)`**, in which only `2Σ_f\min(M_{fP_s}, m)` depends on `s`
+With R1.1: **`v_m(A_s) = 8(r−1) + Σ_{\text{9 pairs}}\min(M, m) + v_m(R̃_5)`**, `v_m(R̃_5) = 20` (R3.2), in which only `2Σ_f\min(M_{fP_s}, m)` depends on `s`
 (`M_{f i_s} = M_{f l_s}` when `f` is not in the class of the pair); **`v_m(Ã_{sj}) = 8(r−1) + 4\min(M_{P_sP_j}, m) + 2\min(M_{fP_s}, m) + 2\min(M_{fP_j}, m) + v_m(R̃_5)`**.
 A coefficient vanishes identically exactly when one of its pair factors is `0`: a free point in the class modulo `m` of a pair (`σ_f = ±σ_i`),
 or two merged pairs in one class. Call such a term *dead*.
 
-**R3.2 `R̃_5` is a unit at every antipodal configuration** `[T]`, `[P]` via §4. `v_m(R̃_5) = 0` — i.e. `v(Φ_5(S)) = Σ_{a<b}\min(M_{ab}, m) + 20`
-with the ten `+2`'s of R1.1 — at every admissible five-point configuration, every singly antipodal one `(σ, −σ, f_1, f_2, f_3)` and every
+**R3.2 `R̃_5` has valuation exactly `20` at every antipodal configuration** `[T]`, `[P]` via §4. `v_m(R̃_5) = 20` — i.e. `v(Φ_5(S)) = Σ_{a<b}\min(M_{ab}, m) + 20`,
+the ten `+2`'s of R1.1 being `v(1 + σ_a^{−1}σ_b^{−1})` and `R̃_5/∏(1 + σ_a^{−1}σ_b^{−1})` the unit (normalisation corrected 2026-10-04, later; the numbers were always these) — at every admissible five-point configuration, every singly antipodal one `(σ, −σ, f_1, f_2, f_3)` and every
 double wall `(σ, −σ, σ', −σ', f)`, at every rung `m = 8, 16, 32, 64, 128`, coincident points allowed (`t2.py`: `40` samples per rung, the
 wall values computed as the coefficient of `ε` resp. `εε'` by dual numbers through the construction, `wall_coefficient` in `rigid.py`;
-every nonzero case gave exactly `0`, the zero cases are the dead terms). This is what the 2-adic and theorems lanes argued from the
+every nonzero case gave exactly `20`, the zero cases are the dead terms). This is what the 2-adic and theorems lanes argued from the
 proof of §4 — the Taylor argument only uses `σ_i = t(1 + δ_i)`, `v(δ_i) ≥ 4`, and the antipode has `δ' = −2 − δ` of the same valuation
 — and what the Lucas lane called the gap of L14 ("`v(𝒮_5)` at antipodal configurations is not controlled"). It is controlled: **the only
 way a wall coefficient fails is to vanish identically.**
@@ -214,13 +214,34 @@ properties of that Hessian; this is the same object the 2-adic lane (§94, "the 
 
 ---
 
+**R6.1 The wall value of `R̃_5`, exactly** `[P]` (`r5spec.py`, `r5recover.py`, `R5wall_poly.json`: recovered as a four-variable Laurent
+polynomial from one specialisation `σ_i = t^{101^i}`, all exponents `≡ 1 \pmod 4`, unique balanced-base-`101` decomposition). Centred by
+its middle monomial, `R̃_5(σ_1, −σ_1, σ_3, σ_4, σ_5)` has **`94` terms with coefficients in `\{±1, ±2\}` (`88` odd), exponents of `σ_1` in
+`\{−4, −2, 0, 2, 4\}` and of each free point in `[−2, 2]`**; it is symmetric in the free points, even in `σ_1` (invariant under `σ_1 ↦ −σ_1`,
+the whole pair flipped), **anti-symmetric under the total inversion `σ ↦ σ^{−1}`**, and *not* invariant under `σ_1 ↦ σ_1^{−1}` alone — so it
+is **not** a function of the pair through `c_1 = σ_1^2 + σ_1^{−2}` only (the theorems lane's guess): it involves `σ_1^2 − σ_1^{−2}` as well, the
+quarter-turn-odd datum of the pair. At the coincident configuration (all five points at `x`) it is
+> `R̃_5(x, −x, x, x, x) = x^{−6}(x^4 − 1)(c_x + 2)(c_x − 18)`, `c_x = x^4 + x^{−4}`,
+of valuation `4 + 4 + 8 = 16` at a root of unity — below the `20` of every admissible or antipodal point, as `𝒮(x,…,x) = (x^4−1)^3(x^8 − 62x^4 + 1)`
+of §4 is in its normalisation. The second digit of a tie (R4.3) is the difference of two such values at `(i_1, −i_1, f)` and `(i_2, −i_2, f)`;
+with the polynomial in hand that is a finite computation not yet done. (Specialisation facts asserted in the harness: `74` terms at
+`k = (101; 37, 61, 89)`, coefficient histogram `\{±1: 29, ±2: 7, ±3: 1\}`, `σ_1 ↦ −σ_1` invariance.)
+
+**R6.2 Handoff (2026-10-04, end of session).** Pending: the per-rung analysis of the Galois lane's `5216` equality orbits (`eqrun.py` → `eq64.json`,
+then `analyse.py eq64.json`; prediction: unique or odd explicit minimum at every degenerate rung, no even tie without a third wall `8` above).
+Next: (i) the second digit of an even tie from R6.1, i.e. `v_m` of `d_1c_{i_2}^2A_1 − d_2c_{i_1}^2A_2` beyond the minimum as a function of the
+configuration modulo `2m`; (ii) the five-point upper bound R5 as a theorem — by R2.1 it is `v(Σ_{s<r}ε_s∏(−c^2)Δ_s) ≥ V_S` for the maximising `S`,
+a statement about the point derivative `Δ_s` of a seven-point certificate; (iii) the theorems lane's Θ14 receded-face steps are the same two
+items in the face language. The user's thesis (rung series, `0` when summed `2`-adically, exact collision count when truncated at the prize
+prime, PNT in progressions for the statistics) should organise (i)–(ii): write every rung count as a term of `Σ_m m·(\cdot)`.
+
 ## R7. Status
 
 - Proved: R1 (collision data in the ultrametric, the `⌊f(n_1)/r⌋` bound on degenerate rungs), R2.1–R2.2 (the exact telescoping and the
   rigorous inequality), R3.1 (every leading wall coefficient is a five-point datum with explicit valuation), R4.1 (the leading
   coefficient at a degenerate rung; `e_m = k_0` under a unique explicit minimum, with the cofactor valuation), R4.4 (an odd tie keeps the
   valuation, an even tie sinks: the residue field is `𝔽_2`).
-- Computed: R3.2 (`R̃_5` a unit at antipodal and double-wall configurations, rungs `8`–`128`), R4.2 (the census: unique ⟹ exact, tie ⟹
+- Computed: R3.2 (`v(R̃_5) = 20` at antipodal and double-wall configurations, rungs `8`–`128`), R6.1 (the wall polynomial, exact), R4.2 (the census: unique ⟹ exact, tie ⟹
   no cancellation at `m ≥ 16`, excess only when every term is dead), R5 (the five-point bounds, with the near-certificates as the only
   exceptions), R2.3 (L14.2 fails as stated; counterexample at `n_1 = 5`).
 - Not proved: how deep an even tie sinks and why never to infinity at `m ≥ 16` (R4.3), the excess in the all-dead case, the five-point upper bound (R5) as a theorem — which would
