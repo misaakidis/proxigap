@@ -1473,3 +1473,39 @@ rule: which depth patterns `(d_i)` make two minimal-content terms collide, and t
 higher order) and the near-certificates live. The five-pair proof is steps (i)–(iii) with the Vandermonde removed first (`𝒮(x,…,x) = (x^4−1)^3(x^8 − 62x^4 + 1)`, content `0`, fine digit `20`,
 orders `1`–`3` even, orders `≥ 6` beyond `24`). Done uniformly in `n_1`, this is a proof of `(Core₂)` at every horizon above an explicit bound, with the diagonal as the attractor (Θ27.1)
 and the depths as the charges. **The prize is not proved.**
+
+---
+
+## Θ32. The diagonal is deep: closed forms of the diagonal Pell numerators, the shadow set, and why five pairs obey an exact pair-sum law `[P]`/`[D]` (2026-10-04, last; general)
+
+**Θ32.0 Precision on Θ31.1** `[X]`/`[P]`. The expansion is finite only after multiplying `Φ` by the unit monomial `∏_iσ_i^4` (negative exponents give infinite, `2`-adically convergent,
+binomial series otherwise); with that, `0 ≤ m_i ≤ 8` and `|m| ≤ 8n_1`. The fine-digit bound `m^*_m ≤ 8n_1` and the valuation formula of Θ31.1 are unchanged.
+
+**Θ32.1 The diagonal Pell numerators** `[P]`. On the diagonal `y_i = w` for all `i`, `(\sqrt2 − w)^{n_1} = b + \sqrt2a` gives `b = −Σ_j\binom{n_1}{2j}2^jw^{n_1−2j}`,
+`a = Σ_j\binom{n_1}{2j+1}2^jw^{n_1−2j−1}`, hence
+> **`Q_1^{d}(w) = (n_1 + 1)\,Σ_{j≥0}\,2^j\binom{n_1}{2j}\dfrac{n_1 − 2j − 1}{2j+1}\,w^{n_1−2j}`,**  leading term `(n_1^2 − 1)w^{n_1}`,
+and `F^{d} = (n_1 − 3)Q_1^{d} + R^{d}` with `R^{d}(w) = Σ_j2^jw^{n_1−2j}\big[\binom{n_1}{2j+1}(\binom{n_1}{3}w^2 + 2n_1) − \binom{n_1}{2j}(\binom{n_1}{2}w^2 + 2)\big]`, whose `j = 0` term is
+`\tfrac{n_1(n_1−1)(n_1−3)(n_1+1)}{6}w^{n_1+2} + 2(n_1^2−1)w^{n_1}`. Every coefficient of `Q_1^{d}` has `v_2 ≥ 3` (`n_1 + 1` and `n_1 − 2j − 1` are even, `n_1^2 − 1 ≡ 0 \bmod 8`), and every
+coefficient of `F^{d}` has `v_2 ≥ 1`. Therefore the diagonal certificate `M_0 = F^{d}(y)Q_1^{d}(z) + F^{d}(z)Q_1^{d}(y)` (with `y = x + x^{−1}`, `z = i(x − x^{−1})`, `y^2 + z^2 = 4`) has
+**content at least `2^4`, i.e. `v(M_0(t)) ≥ 4n`**: the diagonal term of Θ31.1 sits at or above the deepest valuation the lanes ever observed and never decides a relation-free or
+shallow configuration. The diagonal is the deepest structured family, as it should be: the total collision.
+
+**Θ32.2 The shadow set** `[P]`. Let `𝔖 := \{m : M_m ≢ 0 \bmod ε\}` (multi-indices of content `0` for `G''`), a finite set depending on `n_1` only, symmetric under `S_{n_1}`, with `0 ∉ 𝔖`
+(Θ32.1). For a configuration whose small lattice is trivial the valuation is `< n/2` (Θ26.1(iii)), so it is attained inside `𝔖`:
+> **`v(G''(P_k)) = \min_{m ∈ 𝔖}\big[m^*_m + Σ_im_id_i\big]`** whenever this minimum is attained once,
+`d_i = 2^{v_2(k_i−1)}` the depths. This is the Lucas digit formula of Θ26.1(iii) rewritten in the depths: the fine digit of a relation-free configuration is a minimum of fixed offsets
+`m^*_m ≤ 8n_1` plus depth sums over the shadow set. Ties (two `m ∈ 𝔖` with equal value) are the carries; the first tie rule is that `𝔖` is permutation-symmetric, so two points of equal
+depth produce a tie between `m` and its transposition, resolved by the next digit of `M_m + M_{m'}`.
+
+**Θ32.3 Why five pairs obey an exact pair-sum law, and seven do not** `[P]`/`[D]`. `Φ_3 ≡ 0` (Θ27.0(a)), so for `n_1 = 5` every merge divisor is a factor: `G_5 = 2∏_{i<l}(σ_i + σ_l)·𝒮` (main
+draft §4). In the diagonal expansion `σ_i + σ_l = t(2 + δ_i + δ_l)`, and the only content-`0` term of `∏_{i<l}(2 + δ_i + δ_l)` is `∏_{i<l}(δ_i + δ_l)`, of order `\binom52 = 10`; so for five
+pairs the shadow set is the single orbit of the pair product and the law is `v = Σ_{i<l}v(δ_i + δ_l) + v(𝒮(t)) = Σ_{i<l}2^{v_2(k_i−k_l)} + 20` exactly, with `20 = m^*(𝒮)` the fine digit of
+the stripped diagonal. For `n_1 ≥ 7`, `Φ_{n_1−2} ≢ 0`, the merge product no longer divides, `𝔖` contains multi-indices of order `< \binom{n_1}{2}` with smaller depth cost, and the pair-sum
+law degrades to an inequality in the direction the Galois lane measured (`v ≤ P − 4` at seven pairs): **the pair-sum law is the `n_1 = 5` shadow set, and the general shadow set is
+the object that replaces it.** Since `|m| ≤ 8n_1 < \binom{n_1}{2}` for `n_1 ≥ 17`, the pair product is not even a term of the expansion for large `n_1`.
+
+**Θ32.4 What decides `(Core₂)` in this frame** `[D]`. For a structured configuration (small lattice `Λ ≠ 0`) the content `s_ε(Λ, χ) ≥ 1` and the competition moves to the multi-indices
+of content `s_ε`; the shadow set of level `s` is `𝔖_s := \{m : v_ε(M_m) = s\}`, and the valuation is `\tfrac n2s + \min_{𝔖_s}(m^*_m + Σm_id_i)` with the same tie rules. A vanishing
+coset is one on which every level ties out to all orders; the property-S lattices of Θ29.2 are those whose depth patterns (`d_i = d_l` for a collision, `d` tied to a hole for a root
+relation) force the ties. The uniform statement to prove is therefore: *on every property-S depth pattern some level `s` has a unique minimum over `𝔖_s`* — the diagonal expansion's
+form of merge rigidity. **The prize is not proved.**
