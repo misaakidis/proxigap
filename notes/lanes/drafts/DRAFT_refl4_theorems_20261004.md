@@ -692,3 +692,50 @@ couples-plus-lone-point family on all its sign cosets — came out as the Pell p
 object that could have carried a sporadic family, the near-certificate lattice, is excluded by Kronecker on a block of five. The proof is the Newton–Ostrowski initial-form
 principle applied to one explicit polynomial, closed by Kronecker's theorem and the antipodal structure of vanishing sums of `2`-power roots of unity; what remains is to write
 the second-layer constants. **The prize is not proved.**
+
+## Θ16. Step 5 in general: the Pell product form, the character-balanced expansion, and the receded layers `[P]` (identities) / `[D]` (programme) (2026-10-04, later)
+
+**Θ16.1 The product form** `[P]`. With `L_± = b ± √2a = ∏_i(±√2 − y_i)` and `L̃_± = ∏_i(±√2 − z_i)` (the quarter-turned chord products), `F = αa + βb` and `Q_1 = e_1a + b`
+(`α = e_3 + (n_1−1)e_1`, `β = e_2 + n_1 − 1`, Θ13) give
+> **`Π = F·τQ_1 = \tfrac18Σ_{s,s' = ±}P_{ss'}\,L_sL̃_{s'}`, `P_{ss'} := (sα + √2β)(√2 + s'ẽ_1) = 2β + s√2α + s'√2βẽ_1 + ss'αẽ_1`,**
+and `L_sL̃_{s'} = ∏_i(s√2 − y_i)(s'√2 − z_i)` is a product over the points. In the direction coordinates (`u_i = σ_i^{ε_i}`, all weights positive; here all `ε_i = +`),
+`y_i = u_i + u_i^{−1}`, `z_i = i(u_i − u_i^{−1})`, and each point factor is `iu_i^2·g_{ss'}(u_i^{−1})` with the **deep-hole generating polynomial**
+> **`g_{ss'}(x) = −(x^2 − s√2x + 1)(x^2 − is'√2x − 1) = 1 + r_1x + r_2x^2 + r_3x^3 + r_4x^4`, `r_1 = √2(is' − s)`, `r_2 = −2iss'`, `r_3 = √2(s + is')`, `r_4 = −1`,**
+whose roots are the four primitive eighth roots of unity split into two pairs by `(s, s')`. Decompose `g_{ss'} = A + sB + s'C + ss'D` with `A = 1 − x^4`,
+`B = √2x(x^2 − 1)`, `C = i√2x(x^2 + 1)`, `D = −2ix^2`, and likewise `P = P^1 + sP^s + s'P^{s'} + ss'P^{ss'}` with `P^1 = 2β`, `P^s = √2α`, `P^{s'} = √2βẽ_1`, `P^{ss'} = αẽ_1`.
+Summing over the signs kills every unbalanced character:
+> **`Π = \tfrac12\,i^{n_1}u^{2}\,Σ_{χ_0∏_Tχ_T = 1}P^{χ_0}\,∏_{T}G_T^{χ_T}(u_T^{−1})`,**  `G_T^{χ}` the `χ`-component of `∏_{m∈T}(A + sB + s'C + ss'D)(x_m)`,
+the sum over blocks `T` of the direction and characters `χ ∈ \{1, s, s', ss'\}` whose product with `χ_0` is trivial. **Every layer of the Newton polytope is a finite sum of
+products of a component of `P` and block polynomials `G_T^χ|_d` (degree `d` in `x = u^{−1}`), each an explicit symmetric function of the block.**
+
+**Θ16.2 The block polynomials** `[P]` (`e_k, p_k` of `x_T`; `[d]` = degree `d` part):
+`G^1[0] = 1`; `G^s[1] = −√2e_1`, `G^{s'}[1] = i√2e_1`, `G^1[1] = G^{ss'}[1] = 0`;
+`G^{ss'}[2] = −2i e_1^2`, `G^1[2] = G^s[2] = G^{s'}[2] = 0`;
+`G^s[3] = √2(e_1^3 − 2e_1e_2 + 4e_3)`, `G^{s'}[3] = i√2(e_1^3 − e_1e_2 + e_3)`, `G^1[3] = G^{ss'}[3] = 0`;
+`G^{ss'}[4] = 0` (the pair terms `B_1C_3 + B_3C_1` cancel by antisymmetry and `B_1^3C_1 + B_1C_1^3 = (−4i + 4i)∏x`), `G^1[4] = −p_4 − 4Σ_{m≠m'}x_mx_{m'}^3 − 4e_2(x^2) − 24e_4 − 8Σ_mx_m^2e_2(x_{∖m})`.
+*Check.* The top face: `χ_0 = ss'` at its top `i\,e_3^{top}(u)e_1(u_{T_{max}})`, the bottom block at `G^{ss'}[2] = −2ie_1(u_{T_{min}}^{−1})^2`, every other block at `G^1[0] = 1`:
+`Π_F = \tfrac12 i^{n_1}u^2·i e_3^{top}e_1^{top}·(−2i)e_1(u_{T_{min}}^{−1})^2 = i^{n_1}u^2e_3^{top}e_1(u_{T_{max}})e_1(u_{T_{min}}^{−1})^2` — Θ14.2 recovered, with the correct
+ratio `1 : 2` between `Σu_m^{−2}` and `2Σu_m^{−1}u_{m'}^{−1}`.
+
+**Θ16.3 The receded layer, and why it recedes twice** `[P]`/`[D]`. In a killed direction (total degree `2n_1 + 2 ≡ 0`) the face of `𝒩(Φ)` is the `ℓ`-maximal layer of degree
+`2n_1`, i.e. two more units of drop. Because **`G^{ss'}[4] = 0` and `G^1[2] = 0`**, the natural candidates — the top `P^{ss'}` with four drops in the bottom block, or two in
+the bottom block and two in another — vanish identically (this is the systematic cancellation seen on the exact support: `(4,3,3,2,2,1,−1)` and `(4,3,3,2,1,1,0)` absent).
+The first surviving candidates are:
+- `χ_0 = ss'` (top `i e_3^{top}e_1(u_{T_{max}})`), bottom block at degree `3` and the next block `T'` at degree `1`, characters `(s, s')` or `(s', s)`: the block polynomial is
+  `G^s_{T_{min}}[3]G^{s'}_{T'}[1] + G^{s'}_{T_{min}}[3]G^s_{T'}[1] =` **`2i\,e_1(x_{T'})\,(3e_3 − e_1e_2)(x_{T_{min}})`**, cost `3w_{min} + w_{min'}`; it vanishes for a singleton
+  bottom block (then the roles swap: `2i\,x_{min}(3e_3 − e_1e_2)(x_{T'})` at cost `w_{min} + 3w_{min'}`);
+- `χ_0 = s` or `s'` (`√2e_3^{top}`, `i√2e_2^{top}e_1^{top}`) with the bottom block at degree `3`, and `P^{ss'}[2]` (the degree-`2` part `i[e_3^{(1)}e_1 − e_3e_1(u^{−1}) + (n_1−1)e_1^2]`,
+  one point inverted) with the bottom block at `G^{ss'}[2]`.
+Which is `ℓ`-maximal depends on the weight profile of the direction, which is ours to choose inside `Λ^⊥`. For the shape `(n_1 − 1) + 1` with the lone point lightest, the
+three candidates of the second kind tie at value `3w_T − 3w_{lone}` and sum to
+`i^{n_1}u^2x_l^3[(e_3 − e_1e_2) + (e_1e_2 − e_3)](u_T) = 0`: **the face recedes a second time**, exactly as the Galois lane's point-at-infinity data show (its face is a certificate-like
+object with the two-pair threshold). So the receded faces are deeper than one layer in general, but each layer is a finite combination of the block polynomials above and of the
+components of `P`, and the cancellations are identities of the product form, not accidents.
+
+**Θ16.4 What this gives for step 5** `[D]`. The complete second-layer polynomial for a given block partition and weight profile is now a mechanical expansion: list the
+`(χ_0, (χ_T, d_T))` assignments with `χ_0∏χ_T = 1`, `Σd_T = \deg P^{χ_0} − 2n_1 + 2n_1 …` (total degree `2n_1`), compute the `ℓ`-value, keep the maximal surviving ones,
+and multiply the block polynomials. On a component every block polynomial is a symmetric function (`e_1, e_2, e_3, p_3, p_4, e_4`, and `3e_3 − e_1e_2`) of a Klein-free
+subset of `μ_{16}`, so the vanishing of the receded face is a root-of-unity statement decided by the matching method of Θ14.6 — e.g. `(3e_3 − e_1e_2)(ω) = 0` on a Klein-free
+set is a six-term antipodal matching for three points, and `(e_3 − e_1e_2)(ω)` likewise. What is not done: the enumeration of the surviving layer for the killed shapes (for
+seven pairs: `4+3`, `3+3+1`, `6+1` with its second recession) and the proof that it never vanishes; the Galois lane's exact support can confirm each formula directly, and the
+expansion above predicts them. **The prize is not proved.**
