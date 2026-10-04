@@ -1402,3 +1402,40 @@ directions of Θ14 and Θ24, and every collision and linked vector is a pair-typ
 (Lemma E), both nonzero; the only vanishing face values come from root directions at `u = 1`. (iv) Hence the final step is: *a property-S lattice all of whose chamber faces are
 root-direction faces does not exist for admissible characters*, equivalently the interior line sums of Θ28.3 are nonzero. This is one explicit polytope statement for every `n_1`,
 and it is the whole residue. **The prize is not proved.**
+
+---
+
+## Θ30. The unified object: the Cayley cocycle of the configuration, the fold tower as a Kummer tower, and the poles/holes/Fourier/Laplace dictionary `[P]`/`[D]` (2026-10-04, last)
+
+**Θ30.1 The object** `[P]`. Let `B_σ(z) := ∏_i(z − σ_i)` (the configuration polynomial) and
+> **`R_σ(z) := ∏_i \dfrac{z − σ_i}{z + σ_i} = (−1)^{n_1}\dfrac{B_σ(z)}{B_σ(−z)}`,**
+so that `ρ(h) = R_σ(h)` (Θ17, Θ25). Its identities, all immediate: (i) **cocycle** `R_σ(z)R_σ(−z) = 1` (hence `ρ(−h) = ρ(h)^{−1}`, the two independent units of Θ25.2); (ii) **rotation**
+`R_{iσ}(z) = R_σ(−iz)` (the quarter turn of the points is the quarter turn of the hole square); (iii) **merge invisibility** `R_{σ ∪ \{a, −a\}} = R_σ` (an antipodal pair cancels in `R`;
+the merge rule `Φ ↦ −c_a^2Φ_{n_1−2}` is this plus the moments); (iv) **norm along the tower** `B_{σ^2}(z^2) = (−1)^{n_1}B_σ(z)B_σ(−z)`: the fold `σ ↦ σ^2` is the norm for the double
+cover `z ↦ z^2` with deck transformation the antipode, and `R_σ = ±B_σ/B_σ^{g}` is the Hilbert-90 cocycle of that cover; the quarter turn is the deck group of `z ↦ z^4`, and the deep
+holes `h^4 = −1` are the fibre of that cover over the antipode of the bottom. On the unit circle `R_σ ∈ i^{n_1}ℝ` (`(e^{iφ} − e^{iθ})/(e^{iφ} + e^{iθ}) = i\tan\tfrac{φ−θ}{2}`): `R_σ` is a
+product of tangents, the real form of the Fermi factors of Θ27.1. The certificate is
+> **`Φ_{n_1} = −\tfrac{i^{n_1}}{8}\Big(∏_ic_i\Big)\,Σ_{h^4 = −1}W[p_1, p_2, p_3](h)\,R_σ(h)`,**
+`W` a Laurent polynomial of degree two in `h` whose coefficients are quadratic in the first three power sums of the points (the first three Fourier coefficients of the empirical measure
+`Σ_iδ_{σ_i}`, via `e_1, e_2, e_3` of `y` and `z`). So the certificate couples the **low Fourier modes** of the configuration (through `W`) with its **full Cayley cocycle** (through `R`),
+sampled at the four holes.
+
+**Θ30.2 Poles and holes are Fourier-dual** `[P]`. For any `g` meromorphic on the sphere, `Σ_{h^4=−1}g(h) = Σ_h\operatorname{Res}_{z=h}\dfrac{4z^3g(z)}{z^4+1} = −Σ_{p ∉ μ_8}\operatorname{Res}_{z=p}\dfrac{4z^3g(z)}{z^4+1}`.
+With `g = h^fR_σ` the other poles are the antipodes `z = −σ_i` (and `0, ∞`), so **the hole sum equals minus the sum over the points' antipodes of the residues of `4z^{f+3}R_σ(z)/(z^4+1)`**:
+this is the first layer `T_1 = 4Σ_i(Bσ_i^4 + Ωσ_i − Ω'σ_i^3 − iΞ_2σ_i^2)/(σ_i^4+1)` of Θ25.3 (the residue at `−σ_i` carries `σ_i^4 + 1 = σ_i^2c_i`), the residue identity of the main draft §9.3,
+and the deep-hole divisor lemma of Θ18 (a point at a hole is a zero of `R` at `h` and a pole at `−h`). The four holes and the `n_1` antipodes are the two sides of one residue theorem — the
+discrete Fourier (Poisson) duality between a sum over the roots of `z^4 + 1` and a sum over the poles of the summand.
+
+**Θ30.3 Dictionary** `[D]`. *Fourier:* the coefficient array `Φ_α` is the Fourier transform of `Φ` on the torus; evaluation at a torsion point is sampling; the quarter-fold of Θ26.0 is
+**aliasing** modulo `n/2`, the relation lattice is the aliasing lattice, and a vanishing datum is an aliased spectrum that cancels — the failure of the uncertainty principle at composite
+order (Θ1). *Laplace, archimedean:* the Newton polytope is the tropical limit `\log|Φ(e^{x})| ∼ h_{𝒩}(x)`; the faces are the saddle points, and the face lemma is Laplace's method at the
+toric boundary. *Laplace, `2`-adic:* the Newton polygon of Θ26.1 is the Legendre dual of the valuations, Dwork's picture; the Hodge bound Θ26.3 is its lower envelope from the faces.
+*Mellin/thermal:* the fugacity expansion of Θ25.3/Θ27.1 is the Laplace transform in the particle number. *Residues:* Θ30.2. *The tower:* `z ↦ z^2` is the Kummer tower of the `z`-line,
+`B_σ` is norm-compatible along it, `R_σ` is its Hilbert-90 cocycle, and the folds of the `2`-adic lanes are the norms.
+
+**Θ30.4 The mechanism for the induction, in this object** `[D]`. Induction on `n_1` is merge invisibility (iii): a pair `\{a, −a\}` leaves `R` unchanged and enters only through
+`∏c` and the three low modes in `W`; the slicing induction Θ5.2/Θ29.2 is the statement that `W` with two points merged is `W` of the rest up to the `c_a^2` factor. Induction on the horizon is
+the norm (iv): a configuration one fold down is the norm of the configuration, and the shadow law Θ22/Θ26.1(v) is `R_{σ^2}(z^2) ≡ R_σ(z)^2 \pmod 2`. The twist is (ii): the quarter turn
+rotates the hole square and acts on the certificate's value by `−1` (Θ26.2). Property S (Θ29.2) says that on a vanishing coset every pair is invisible (collision), tangent to a hole
+(root relation: the pair's chord passes through a pole of `R`), or linked through another pair; the residue identity Θ30.2 moves the whole statement from the four holes to the `n_1`
+antipodes, where it reads: *the sum over the points of the residues of `W·R/(z^4+1)` at their antipodes never vanishes on an admissible torsion configuration.* **The prize is not proved.**
