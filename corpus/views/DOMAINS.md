@@ -3,17 +3,23 @@
 # Domains, regimes and the bridges between them
 
 
+## `D.alggeom` — algebraic geometry
+
+curves, divisors, Riemann-Roch, Brill-Noether, Prym varieties, isogenies and torsion points on subvarieties of tori (Manin-Mumford / Lang-Laurent). Reached for from 2026-09-20 when the census was read as speciality of a divisor and certificates as torsion points on a hypersurface.
+
+- 2 claim(s)
+
 ## `D.coding` — coding theory
 
 Reed-Solomon codes, list decoding, proximity gaps, FRI. The program's home domain and where the prize is posed.
 
-- 315 claim(s)
+- 331 claim(s)
 
 ## `D.combinatorics` — combinatorics
 
 binomial parity (Lucas, Kummer), symmetric functions, vanishing sums of roots of unity, subset counting.
 
-- 80 claim(s)
+- 84 claim(s)
 
 ## `D.complexity` — computational complexity
 
@@ -25,13 +31,13 @@ NP membership, decidability, genericity-vs-hardness.
 
 Z[zeta_n], ramification, valuations, ideal factorisation. Supplies the metric the program actually lives in.
 
-- 118 claim(s)
+- 126 claim(s)
 
 ## `D.dynamics` — dynamical systems / arithmetic chaos
 
 shifts, power maps, attractors, parameter problems. Reached for when asking what kind of map the fold is.
 
-- 4 claim(s)
+- 5 claim(s)
 
 ## `D.graph` — extremal combinatorics
 
@@ -49,7 +55,7 @@ ideal lattices, Ring-SIS, SWIFFT, short-vector questions.
 
 q-adic valuation, the ultrametric, digit expansions, the tree.
 
-- 104 claim(s)
+- 106 claim(s)
 
 ## `D.physics` — statistical physics
 
@@ -67,7 +73,7 @@ QFT, Shor, bond dimension, tensor-network states. Reached for in rounds 306-316 
 
 Nyquist sampling, mutual coherence, RIP, sparse recovery. Reached for when asking what an arithmetic accident looks like as a measurement failure.
 
-- 13 claim(s)
+- 15 claim(s)
 
 ## Regimes
 
@@ -75,6 +81,7 @@ Nyquist sampling, mutual coherence, RIP, sparse recovery. Reached for when askin
 |---|---|---|---|
 | G.general | any code, any domain | {"scope": "unrestricted \u2014 any code, any domain, any characteristic"} |  |
 | G.prize | the prize instance | {"allowance": "2^127", "eps_star": "2^-128", "field": "~2^255 (a 255-bit prime)", "kappa": 128, "m": 126, "n": 256, "ring": "Z[zeta_256], v(2) = 128", "rung_a": 2, "s": 130} | G.rate_half |
+| G.prize_deployed | the prize instance at its deployed block length | {"C_1": "binom(127,62) = 2^123.126", "M_h": 8192, "N": "2^19 (rate 1/2)", "a*": "8193 (= n/128 + 1)", "budget": "eps*\|F\| = 2^126.857 = 13.28 C_1", "eps_star": "2^-128", "field": "~2^255 (BLS12-381 scalar field)", "k'": 64, "n": "2^20", "n'": "128 (the horizon mu_128)"} | G.rate_half |
 | G.rate_half | rate 1/2 | {"kappa": "n/2", "m": "n/2 - 2", "rho": "1/2"} | G.smooth |
 | G.smooth | smooth domain | {"D": "mu_n", "condition": "n \| \|F^x\|", "n": "2^k"} | G.general |
 
@@ -82,10 +89,12 @@ Nyquist sampling, mutual coherence, RIP, sparse recovery. Reached for when askin
 
 | id | type | domains | what crosses | fence |
 |---|---|---|---|---|
+| B.alggeom.coding.code_is_a_riemann_roch_space | ISOMORPHISM | D.alggeom ↔ D.coding | RS[mu_n, N] = L((N-1) inf) on P^1, so Riemann-Roch gives the dimension N; a certificate is a divisor condition whose transverse count is the Euler characteristic chi = h^0 - h^1 (exact on the genus-0 polygon), and the census excess over the transverse count ~n' is the speciality h^1. The fold z -> z^2 is the isogeny [2] on G_m with kernel mu_2; on certificate incidence curves it is a double cover splitting H^1 into base plus Prym, the Prym being the mirror eigenspace. Clifford's special divisors are exactly the symmetric strata (fold/mirror hyperelliptic, comb degenerate). |  |
 | B.coding.combinatorics.ekr_anchor | SHARED-MECHANISM | D.coding ↔ D.combinatorics | the alive lines live on an induced Kneser subgraph of the shadow's disjointness relation, so join confinement's extreme case is the shadow being an intersecting family -- Erdos-Ko-Rado territory, whose canonical maximal form is the star. The star's centre is the programme's own anchor, so the anchor law is the EKR-extremal face of join confinement | a frame that opens a toolbox, not an imported theorem: EKR has not been applied to close anything here, and the identification of the star's centre with the anchor is stated at the level of shape. The EKR step is named as an owed theorem |
 | B.coding.combinatorics.escape_is_coset_leader | SHARED-MECHANISM | D.coding ↔ D.combinatorics | the escape depth is a coset-leader depth against the rank-2 code V_6; a dark member would be a codeword, and the odd circles are never in the code. The configurations are Prouhet-Tarry-Escott-like antichains under negation, and the Frobenius doubles depth | a reading of the same algebra in coding language; it is what makes the born bound look like a covering-radius statement, but no coding theorem is imported to prove it |
 | B.coding.graph.matching_parity | SHARED-MECHANISM | D.coding ↔ D.graph | mod 2 the determinant is matching parity, the ultrametric echelon is the greedy leading matching and the isosceles law is its uniqueness; so a unique matching gives an odd permanent and the certificate exists. Safety becomes: some gap minor has odd matching parity, and the sporadics are the double-matching locus | Lindstrom-Gessel-Viennot mod 2 is used as a dictionary; the identification of the double-matching locus with the collision locus is derived, but no graph-theoretic theorem is invoked to prove safety, and the criterion remains an equivalent restatement |
 | B.coding.physics.carry_is_holonomy | SHARED-MECHANISM | D.coding ↔ D.physics | the escape of a phase member is a holonomy: the fold is a square-zero extension, phase is the first-order cancellation at the origin and the carry is the second-order term. Going once around a circle under multiplication by 3 picks up a quantised odd winding on its own orbit, and because the orbits are independent coordinates of the coinvariants, windings never cancel across circles | intuition only: the holonomy reading explains WHY the odd circles cannot be cancelled, but every proof in the arc runs on the algebra of the coinvariants, not on the physical picture |
+| B.coding.physics.lost_bit_is_a_spin_structure | ANALOGY | D.coding ↔ D.physics | Closing-round fresh-eyes readings of Conjecture I's one bit, four lanes: the fibre is a ring of M cells whose phases are crystal momenta and the word is antiperiodic along it, so the one bit is the choice between the ring's two spin structures (G) -- the same object as B.coding.physics.word_is_a_spinor's fold double cover, met from the list side; a certificate is alias cancellation in an M-channel filter bank on the fibre and the conjecture allows at most two channels, DC and Nyquist (R); Clifford theory, a constituent extends or is induced (A); the mirror fails to commute with the rotations by one bit (C). | readings only: none was turned into a statement, and every lane's mechanism explains why ONE bit can be lost while none explains why two cannot (FINAL_IDEAS section 1). Barred from proof paths. |
 | B.coding.physics.music_dictionary | ANALOGY | D.coding ↔ D.physics | the trigonometric Klein group as an involution inventory -- antipode = antiphase, conjugate = same cosine, supplement = same sine with the quarter-turns as fixed points; the octave is the fold, persistence is octaves of audibility, and the sampler's harmonic lattice misses exactly the antiphase, a dyadic Pythagorean comma. The domain is a self-dual Dirac comb and the two-digit system is a CIC decimation chain | DECORATION. Barred from every proof path: it is a naming scheme that made the antiphase datum easy to point at, and nothing in it is load-bearing. Its one testable reading -- that the sought invariant is the antiphase datum the harmonics cannot reach -- restates the open problem rather than constraining it |
 | B.coding.physics.triorthogonal_towers | SHARED-MECHANISM | D.coding ↔ D.physics | v(e_1) >= 2^J iff the first J bit-columns of the support are J-orthogonal, and phase iff the triple-sum bit-columns are totally orthogonal -- the triorthogonal matrices of magic-state distillation. Haah's towers are the lift tower, and the born bound is a no-go statement for born towers | a dictionary, not an import: the orthogonality conditions match term for term, but no distillation theorem is used to prove anything here and no bound here is claimed for distillation |
 | B.coding.physics.word_is_a_spinor | SHARED-MECHANISM | D.coding ↔ D.physics | the degree of freedom IS the spin: the word is a spinor on the fold double cover (a full base turn is -1), pair-freeness is the absence of filled orbitals -- maximally spin-polarized fermionic states -- the sign word is the spin word, kernel moves are spin-flip strings, and the open core is a spin-parity superselection statement whose mod-8 quantization meets the Fidkowski-Kitaev Z/8 | the dictionary is exact and it produced a genuinely new state invariant, so this is more than decoration -- but the invariant it produced is measured ORTHOGONAL to the detection question, so nothing on the proof path may rest on it. The Z/8 match is a coincidence of shape until a map is exhibited |
@@ -116,6 +125,7 @@ Nyquist sampling, mutual coherence, RIP, sparse recovery. Reached for when askin
 | B.coding_quantum.fri_is_qft | ANALOGY | D.coding ↔ D.quantum | The code is a one-qubit projector and FRI is the de-entangled QFT. | EXPLORATORY. The reading is exact enough to compute bond dimensions, but the divergence it opened returned one channel and a mis-aimed flagship (K.quantum.divergence_returned_almost_nothing). Not a proof route. |
 | B.coding_signal.aliasing | SHARED-MECHANISM | D.coding ↔ D.signal | Mutual coherence is zero and Nyquist is exact, so an arithmetic accident is ALIASING rather than noise -- and accidents read as undetected errors. |  |
 | B.coding_signal.rip | ANALOGY | D.coding ↔ D.signal | Sparse recovery (JL / RIP) should bound the sparse arithmetic object. | WRONG AXIS. JL and RIP constrain the geometry of the measurement matrix; the difficulty here is arithmetic, on an axis they do not address. Ruled out explicitly rather than left as a plausible import. |
+| B.combinatorics.signal.sheet_signs_are_littlewood_offord_signs | SHARED-MECHANISM | D.combinatorics ↔ D.signal | The central-limit reading of the orthocentre lane: the Littlewood-Offord signs of the anticoncentration problem ARE the sheet variables of the fold (which of +-sqrt(y) lies in the set over each horizon point), and the mass gate (norm floor) and the Halasz sum are one moment method at two dual groups that partition the obligations. The obstruction in both vocabularies is one: line-dependent coefficients have no height for the gate and no energy for Halasz -- later resolved into a node count (WE), not an energy. Ties C.littlewood_offord and C.esseen to the sheet of K.coding.fold_is_faithful_on_locators_and_lossy_on_sets. |  |
 | B.cyclotomic.combinatorics.certificate_is_a_matching | ISOMORPHISM | D.cyclotomic ↔ D.combinatorics | At 2-power conductor a torsion zero of the universal reflection certificate is exactly an antipodal matching of its monomials (Lam-Leung at prime-power order, K.combinatorics.416A_is_lam_leung, applied to the certificate's monomials), and the matching writes down the torsion coset on which it vanishes -- Lang-Laurent with no finiteness theorem. Over Z[zeta] every cancellation is symmetric (the user's thesis 'no non-symmetric coincidences in characteristic zero' is the basis statement verbatim); over F_p the powers of zeta are dependent and non-symmetric cancellations occur at rate n/p^f -- the accidents. The same Lam-Leung step closed the even pencils (416-A, R426) and gave the wall-pair criterion N_a = N_{a+h} (NS1003 section 124): three uses, one theorem. |  |
 | B.cyclotomic_dynamics.equidistribution | SHARED-MECHANISM | D.cyclotomic ↔ D.dynamics | Both completions of the Siegel-unit group are the Chambert-Loir adelic equidistribution setting, so the arithmetic chain terminates in a dynamical statement. |  |
 | B.dynamics.cyclotomic.lucas_lehmer_fold | ISOMORPHISM | D.dynamics ↔ D.cyclotomic | On the real horizon coordinate c = t^4 + t^-4 = 2cos 4phi the fold t -> t^2 IS the Lucas-Lehmer / Chebyshev map T(c) = c^2 - 2 (2cos a -> 2cos 2a): the squaring map of B.coding_dynamics.power_map seen through the Joukowski quotient (C.joukowski). The tower of rungs is the backward orbit 2 <- 2 <- -2 <- 0 <- sqrt2 <- ... <- c_n of the fixed point 2, the horizon field is the field of Viete's nested radical, the minimal polynomial of c_n is the iterate T^{log2 n - 3} (Eisenstein at 2), and the certificate's rung values are one integer polynomial P_k along that orbit. Mod 2, T is the Frobenius (C.frobenius: the fold law Z' = Z^2); mod 4 its deviation from Frobenius is the derivative; at an odd prime the orbit is a finite dyadic tree with m/8 points per rung. |  |

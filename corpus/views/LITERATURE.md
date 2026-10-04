@@ -30,7 +30,7 @@
 | L.delvaux_vanbarel_fourier_prime_power | O.e_j, C.vanishing_sums, Q.keystone.K1 | Is there a known characterisation of singular submatrices of the DFT matrix of prime-power order that settles (K1_p)? | FOUND | 2026-09-08 |
 | L.dg25_random_words | O.delta_star, C.prime_selection, M.lit.dg25_deficit | What is the second refutation of the capacity conjecture, and how far does its mechanism reach? | FOUND | 2026-08-26 |
 | L.dougherty_bliss_elizalde_necklaces | O.e_j, C.vanishing_sums, C.lucas | Is there a closed form or a 2-adically graded recursion for the subset-sum counts N_j(u)? | FOUND | 2026-09-08 |
-| L.dvornicich_zannier | C.vanishing_sums, O.TIV, O.K_kernel | Is the ternary criterion a known problem? | FOUND | 2026-08-16 |
+| L.dvornicich_zannier | C.vanishing_sums, O.TIV, O.K_kernel, C.manin_mumford | Is the ternary criterion a known problem? | PARTIAL | 2026-09-20 |
 | L.effective_manin_mumford_for_the_prize | O.delta_star, O.family, C.manin_mumford, O.refl_certificate | Is effective Manin-Mumford on Sym^m(G_m) strong enough to bound the certificate count at the prize's parameters? Asked because a revival of that route turned on the literature status of the effective bound, which had been recollection rather than verified. | NOT-FOUND | 2026-09-16 |
 | L.extreme_values_resonance | O.harith, C.almost_periodic | Do extreme-value / resonance methods reach the wall? | NOT-FOUND | 2026-08-03 |
 | L.fast_decoding_smooth | O.domain, M.lit.smooth_is_fft_friendly | What does 'smooth' mean in the decoding literature, and what does char 2 buy? | FOUND | 2026-08-26 |
@@ -73,6 +73,7 @@
 | L.mmp_singularities | O.crystal, C.semistability | Do MMP / minimal-model singularities bear on the prize? | NOT-FOUND | 2026-08-16 |
 | L.padic_newton_polygon_sweep | C.total_ramification, O.Exc | Does a p-adic Newton-polygon method apply to the excess? | NOT-FOUND | 2026-07-25 |
 | L.pcs_ring | C.exposure_tier, O.code, M.lit.query_floor, M.lit.tensorswitch_query | Which deployed commitment schemes actually depend on a past-Johnson proximity statement? | FOUND | 2026-08-26 |
+| L.poonen_rubinstein_polygon_diagonals | O.domain, C.incidence | Is the classification and census of concurrent chords of the 2^m-gon (Theorem O) known, and does the literature prove the multiplicity bound (Inv')? | PARTIAL | 2026-09-20 |
 | L.prime_power_tiling | C.tiling_rigidity, C.vanishing_sums, O.e_j | Does a classification of vanishing sums / tilings at prime-power order n = p^k exist in the literature, matching the fold ladder? | FOUND | 2026-08-20 |
 | L.prime_selection_lit | C.prime_selection | What prime-distribution theorems do the two refutations actually need? | FOUND | 2026-08-26 |
 | L.quantum_security_ring | C.fiat_shamir, M.lit.qrom_cubic | Does the quantum scope round survive the published QROM bounds? | MIXED | 2026-08-26 |
