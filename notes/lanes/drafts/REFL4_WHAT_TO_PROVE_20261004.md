@@ -42,11 +42,11 @@ This implies `G(ζ_{2n}) ≠ 0` (a zero at `ζ_{2n}` would sit on the horizon ci
 
 **Folding.** The map `t ↦ t^2` sends circle `2m` onto circle `m`. On circle `m` the polynomial sees only the configuration **folded to the `2m`-gon**: the positions `k_i \bmod 2m` (`G \bmod (t^{2m} − 1)`, §66.1). Two points of the folded configuration may land on antipodal corners `x` and `x + m` of the `2m`-gon: a **collision** (they complete each other to a full Klein orbit and drop out; §68.4 defines the *reduced* folded multiset, multiplicities `|a − b|`).
 
-**Collision ⟹ zero** `[P]`. Merging an antipodal pair multiplies `G` by `−c^2`, `c = y^2 − 2` (§7.5; Lucas note L3.1), and `c = 0` exactly when the pair sits on the deep-hole fibre of its rung. Hence a configuration that collides on the `2m`-gon has `G = 0` at every primitive `2m`-th root of unity: `m` zeros, all on circle `m`, all *at* roots of unity. These are the **exact zeros**; their orders `e_m` are read off the reduced multiset (`e_m > 0 ⟺` the reduced multiset has `≤ 3` points or is a single point, `[T]` 90/90 rung-rows at horizon `64`).
+**Degeneration ⟹ zero** `[P]`. Merging an antipodal pair multiplies `G` by `−c^2 G_{n_1−2}(\text{rest})`, `c = y^2 − 2` (§7.5; Lucas note L3.1). At a primitive `2m`-th root of unity with `m ≥ 8` the factor `c` is a unit, so **one collision alone is not a zero for `n_1 ≥ 7`**: the zero appears when the collisions reduce the configuration to at most three points, where `G_{≤3} ≡ 0` identically. (At rung `4`, `c = 0` on the deep-hole fibre, so there any antipodal pair is a zero.) Checked at horizon `64` (Lucas note L7.5): one pair antipodal on the `64`-gon with five separated points gives `e_{32} = 0`; two pairs give `e_{32} = 1`; three give `e_{32} = 2`. So the **exact zeros** at circle `m ≥ 8` are the *degenerations* — reductions to `≤ 3` points — not the single collisions; for `n_1 = 5` the two notions coincide (one pair leaves three points), which is why the pair factors appear there. The orders `e_m` are read off the reduced multiset and the velocities (`e_m > 0 ⟺` the reduced multiset has `≤ 3` points or is a single point, `[T]` 90/90 rung-rows at horizon `64`).
 
 **Admissibility = no collision at the horizon.** `k_i ≢ ±k_l \pmod n` says precisely that the configuration folded to the `2n`-gon has no collision. So the horizon circle carries no exact zero. What (Steep) adds is that it carries no **near zero** either: no zero of `G` on the horizon circle that is not a root of unity.
 
-> **So the theorem is the converse: every zero of `G` in the disc is a collision — exact, or a near zero hanging on an exact one on a lower circle.**
+> **So the theorem is the converse: every zero of `G` in the disc is a degeneration — exact, or a near zero hanging on an exact one on a lower circle.**
 
 ## 4. The fundamental case `n_1 = 5`, where everything is visible `[P]`/`[T]`
 
@@ -63,13 +63,13 @@ Each factor `σ_i + σ_l = t^{k_l}(t^{k_i − k_l} + 1)` vanishes exactly where 
 
 For seven or more pairs `G` does **not** factor (§7.5; Lucas note L3: no exact step-down other than the antipodal one), so the zeros cannot be located factor by factor. They are located **circle by circle**, from the centre outward, one fold per step.
 
-**Hypothesis `H(m)`.** *Every zero of `G` on or inside circle `m` is either a bottom zero (the fixed `3 + 3 + 6` at `t = 1, −1, ±i`) or sits on the circle `m' ≤ m` of a collision of the configuration folded to the `2m'`-gon: exact zeros at the roots of unity, in number `m'·e_{m'}`, plus near zeros only where `e_{m'} > 0`.*
+**Hypothesis `H(m)`.** *Every zero of `G` on or inside circle `m` is either a bottom zero (the fixed `3 + 3 + 6` at `t = 1, −1, ±i`) or sits on the circle `m' ≤ m` of a degeneration of the configuration folded to the `2m'`-gon: exact zeros at the roots of unity, in number `m'·e_{m'}`, plus near zeros only where `e_{m'} > 0`.*
 
 **Base.** Circles `1` and `2`: the bottom zeros, from the three vanishing moments `[P]`. Circle `4`: every configuration folds to the deep-hole fibre (`k_i ≡ 1 \pmod 4` puts every point at `±ζ_8`), so circle `4` is always a collision circle; its zeros are those of the coincident model (Lucas note L4: all at `ν = 1/4`, attached at distances `3/4 … 3/2` from the deep holes) deformed, `[T]`.
 
 **Step `H(m) ⟹ H(2m)`.** The fold law `[P]` (§66.1, Kummer: `(1+x)^{2m} − 1 ≡ x^{2m} + 2x^m \pmod 4`) says the first two `2`-adic digits of `c_j` for `j < m` are those of the configuration **folded to the `2m`-gon**. So the zeros already placed up to circle `m` are inherited unchanged, and whatever is new lives on circle `2m` and is a property of the configuration modulo `4m`. Two things must hold on circle `2m`:
-- *(a)* if the configuration collides on the `4m`-gon, the exact zeros are there with their order `e_{2m}` (**proved**, §3 above), and the near zeros, if any, are accounted for by that collision;
-- *(b)* **if the configuration does not collide on the `4m`-gon, circle `2m` carries no zero at all.**
+- *(a)* if the configuration degenerates on the `4m`-gon, the exact zeros are there with their order `e_{2m}` (**proved**, §3 above), and the near zeros, if any, are accounted for by that degeneration;
+- *(b)* **if the configuration does not collide on the `4m`-gon, circle `2m` carries no zero at all.** (Lucas note L7 proves (b) in the shallow regime `w_0(C^{(2m)}) < 4m` from the induction hypothesis and the fold law, and reduces the deep regime to a bound on the derivatives of the certificate along its points.)
 
 At the horizon the configuration never collides (§3), so `H(n)` is (Steep).
 
