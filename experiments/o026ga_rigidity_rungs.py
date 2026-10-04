@@ -12,6 +12,7 @@ Claims encoded (tags as in the note):
             v_m(Q) = min + 8(r-1) exactly; with a tie, e_m = k_0 and v_m(Q) >= min (rungs >= 16; strict on the whole census, equality
             occurs: a nine-point configuration at rung 16 in the random sample below); with every term dead, e_m > k_0.
   R4.2 [T]  exact-zero law: q_m >= 5  ==>  e_m = 0.
+  R4.4 [P]  parity rule for ties (residue field F_2): with j minimal live terms, v_m(Q) = min + 8(r-1) iff j is odd (rungs >= 16).
   R5   [T]  five-point bounds min_S V_S <= v <= max_S V_S at every non-degenerate rung below the horizon, and at the horizon for every
             configuration except the two near-certificates at 64 (v = 212, 196 > 188).
   R5.1 [T]  on the lifts of the failing fold {1,17,33,49,5,37,9} at 64:  v > max_S V_S = 188  iff  v != w_0  (16 of the 128 lifts here;
@@ -47,8 +48,9 @@ def check_configuration(ks, n, stats, near_certificates):
             elif unique:
                 assert e == k0 and vQ == pred, (ks, m, e, k0, vQ, pred); stats['unique'] += 1
             else:
-                if m >= 16: assert e == k0 and vQ >= pred, (ks, m, e, k0, vQ, pred)
-                stats['tie'] += 1; stats['tie, v(Q) = min'] += (vQ == pred)
+                live = [c for c in cands if c is not None]; j = live.count(min(live))
+                if m >= 16: assert e == k0 and (vQ == pred) == (j % 2 == 1), (ks, m, e, k0, vQ, pred, j)
+                stats['tie'] += 1; stats['tie, odd'] += (j % 2 == 1)
         else:
             assert e == 0, (ks, m, e)
             lo, hi = five_bounds(ks, m, rd['free'] if m < n else list(range(len(ks))))

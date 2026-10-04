@@ -153,6 +153,14 @@ by class profile `(a_x, b_x)` at the rung it is `2` when the surviving point is 
 `260/260`) and `1` when it shares a class with merged pairs (`((2,1),(1,1))`, `((2,1),(2,0))`, `((3,1),(2,1))`, `((3,2),…)`, `((2,1),(2,1),(1,0))`
 at rung `16`: `1606/1606`), with `((2,2),(2,1))` giving `1` on `1054` rows and `2` on `2` `[M]`.
 
+**R4.4 The parity rule for ties** `[P]`/`[T]`. The residue field of `K_m = ℚ(ζ_{2m})` at `2` is `𝔽_2`, so every element of valuation `V`
+has residue `1` after division by `π_m^V`: **a tie of `j` minimal explicit terms keeps the valuation iff `j` is odd; for `j` even the leading
+coefficient is strictly deeper than the minimum.** This is the whole first digit of R4.3: the "units" cannot be chosen, they are all `1`.
+`[T]` every tie in the census is a two-term tie and raised the cofactor valuation (`1057` rows at rung `16`, `11` at `32`, `7` at `8`); the one
+equality case, `[41,109,117,101,29,21,69,65,17]` at rung `16`, is a three-term tie (`56, 56, 56`), as the rule requires. What the rule does
+not say is how much deeper an even tie goes — that is the second digit, the Boolean function of the configuration modulo `2m` of R4.3 — and
+in particular whether it can go to infinity (it did once, at rung `8`, never at `m ≥ 16`).
+
 ---
 
 ## R5. The five-point bounds at every rung: the certificate against its deepest degeneration `[T]`/`[D]`
@@ -198,10 +206,11 @@ properties of that Hessian; this is the same object the 2-adic lane (§94, "the 
 
 - Proved: R1 (collision data in the ultrametric, the `⌊f(n_1)/r⌋` bound on degenerate rungs), R2.1–R2.2 (the exact telescoping and the
   rigorous inequality), R3.1 (every leading wall coefficient is a five-point datum with explicit valuation), R4.1 (the leading
-  coefficient at a degenerate rung; `e_m = k_0` under a unique explicit minimum, with the cofactor valuation).
+  coefficient at a degenerate rung; `e_m = k_0` under a unique explicit minimum, with the cofactor valuation), R4.4 (an odd tie keeps the
+  valuation, an even tie sinks: the residue field is `𝔽_2`).
 - Computed: R3.2 (`R̃_5` a unit at antipodal and double-wall configurations, rungs `8`–`128`), R4.2 (the census: unique ⟹ exact, tie ⟹
   no cancellation at `m ≥ 16`, excess only when every term is dead), R5 (the five-point bounds, with the near-certificates as the only
   exceptions), R2.3 (L14.2 fails as stated; counterexample at `n_1 = 5`).
-- Not proved: why ties never cancel (R4.3), the excess in the all-dead case, the five-point upper bound (R5) as a theorem — which would
+- Not proved: how deep an even tie sinks and why never to infinity at `m ≥ 16` (R4.3), the excess in the all-dead case, the five-point upper bound (R5) as a theorem — which would
   be (Core₂) with a number — and anything about the double-wall Hessian (R6). **Nothing here bounds anything at the prize parameters.
   The prize is not proved.**
