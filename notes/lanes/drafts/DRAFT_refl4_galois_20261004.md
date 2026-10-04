@@ -499,6 +499,46 @@ statement about merge-degenerate configurations only. (c) Combine with Γ11.2: t
 structure of `V` near them, and a theorem "no torsion point of `V` outside the merge cosets" would follow from (ii) at every degenerate shadow. The prize is not
 proved.
 
+## Γ12. The Boolean resonance by Lucas: the shadow is a square, its order is a balance count on one set of integers, and the flip moves the first imbalance up one bit `[P]`/`[T]` (`lucas1.py`, `lucas2.py`, `lucas3.py`)
+
+*Asked to prove the Boolean resonance identity of Γ11.5 symbolically by Lucas. Work in `𝔽_2[t]/(t^{256} + 1) = 𝔽_2[x]/(x^{256})`, `t = 1 + x`, horizon `64`,
+balanced lifts in `(−64, 64]` unless stated; `\operatorname{ord}` is the `x`-adic order. Lucas: `t^k = Σ_{a ⊆ k}x^a` (bitwise sub-masks of `k \bmod 256`), so the
+coefficient of `x^a` in a `0/1` Laurent polynomial is the parity of the number of its exponents containing the mask `a`.*
+
+**Γ12.1 The shadow is a perfect square** `[P]`. All exponents of `G''` are `≡ 2 \pmod 4` (§63, `G'' = t^2H(t^4)`) and `G''(1/t) = −G''(t)`, so over `𝔽_2` the shadow is
+mirror-symmetric with exponents `2m`, `m` odd, and by Frobenius
+> **`\bar G = Y^2`, `Y := Σ_{m ∈ M}t^m ∈ 𝔽_2[t]/(t^{128} + 1)`, `M` a mirror-symmetric set of odd residues mod `128`;  `\operatorname{ord}\bar G = 2\operatorname{ord} Y`.**
+When `w_0 ≥ 128` the shadow is also `≡ 0 \pmod{1 + t^{128}} = x^{128}` (its fold to the `128`-gon vanishes), `M = M_0 ∪ (64 − M_0) ∪ (64 + M_0) ∪ (128 − M_0)`, and
+`Y = x^{64}·Σ_{m_0 ∈ M_0}y_{m_0}` with `y_m := t^m + t^{−m}`: **the square root of the shadow is a sum of `y`-values at a small set of odd exponents.** For the fold of Γ3:
+`M_0 = \{7, 9, 11, 13, 17, 19, 27, 31\}` (even lift, `|M| = 32`) and `\{5, 9, 11, 13, 15, 17, 19, 21, 23, 27\}` (odd lift, `−15` for `49`; `|M| = 40`).
+
+**Γ12.2 The order is a balance count** `[P]`. Pair `t^m` with `t^{128−m}`: for odd `m`, the bits `1 … 6` of `128 − m` are the complement of those of `m` and bit `0` is
+`1`. Hence `[a ⊆ m] + [a ⊆ 128 − m] = [α ⊆ j] + [α ∩ j = ∅]` with `j := (m − 1)/2` (bits `0 … 5` of `j` are bits `1 … 6` of `m`) and `α := ⌊a/2⌋`, and bit `0` of `a`
+is irrelevant. With `J := \{(m − 1)/2 : m ∈ M, m < 64\}` and
+> **`N_J(α) := \#\{j ∈ J : j\ \text{is constant on the mask } α\}`** (all ones or all zeros on the bits of `α`),  **`\operatorname{ord}\bar G = 4·α_{\min}(J)`, `α_{\min} := \min\{α : N_J(α)\ \text{odd}\}`.**
+`[T]`: on the base lift and all seven single flips of the fold, and on the generic `[61,53,13,−39,−31,5,−27]` (`92 = 4·23`), the formula is exact; with the `x^{128}`
+factor `J = J_0 ∪ (31 − J_0)`, `J_0 = \{(m_0 − 1)/2\}`, and `α_{\min}` carries bit `5`.
+
+**Γ12.3 The proof for the fold, and the resonance** `[T]` (the balance tables are the proof). Even lift (`+49`): `J_0 = \{3,4,5,6,8,9,13,15\}`; `N_J(α)` is even for every
+`α < 41` and `N_J(41) = 5`: `\operatorname{ord}\bar G = 164`. Odd lift (`+113`): `J_0 = \{0, 3, 6, 9, 12, 15\}` — the multiples of three — `N_J(α)` even for every `α < 49`,
+`N_J(49) = 5`: `\operatorname{ord}\bar G = 196`. (In the balanced convention `−15`, `J_0 = \{2,4,5,6,7,8,9,10,11,13\}`, `α_{\min}(J_0) = 17`, same order; the exponent set depends
+on the lift modulo `256`, the order does not.) The other square flips: `J = \{2,5,10,13,18,21,26,29\}`, `α_{\min} = 57` (`228`); `\{0,2,3,12,13,15,…\}`, `49` (`196`);
+flipping `1` gives `53` (`212`); the couple's and the lone point's flips leave `α_{\min} = 41`. Reading: `α_{\min} = 41 = 101001` for the even lift has bit `3`, the quarter-exponent
+`8` of the square's second couple; the odd lift is **balanced on every mask through bit `3`** and its first imbalance `49 = 110001` sits at bit `4`, the sheet bit
+(`k ↦ k + 64` is `κ ↦ κ + 16` on the quarter-exponents `κ = (k−1)/4`). **The resonance is the first imbalance of the derived set `J` moving from the fold's own bits
+to the sheet's bit, one octave up**: `4·(49 − 41) = 32 = 196 − 164`. In the peer lane's words: the imbalance vector balances one further binary digit.
+
+**Γ12.4 The ladders modulo `2`, in closed form** `[P]` (checked exactly). With `c_i := y_i^2 = t^{2k_i} + t^{−2k_i}` (the point one fold down; Frobenius),
+> **`\bar Q_1 = Σ_i c_i\,e_5(\hat y_i)`,  `\bar Q_2 = Σ_{|A| = 3}c_A\,e_3(\hat y_A)`,  `\bar G = Σ_{i, A}c_ic_A\,⟨e_5^{(i)}, e_3^{(A)}⟩`,  `⟨f, g⟩ := f_{[1]}g_{[1]} + f_{[3]}g_{[3]}`,**
+(`e_1e_6 = e_7Σ_{i,j}y_i/y_j` and `7 ≡ 1`; `e_3e_6 = e_7(5e_2 + Σ_{A, j∉A}∏_Ay/y_j)`), so modulo `2` the certificate is a sum over a point and a triple of the folded
+point times the folded triple times the Boolean class product of the complementary elementary functions, and its root is `S = Σ_{i,A}y_iy_A\sqrt{⟨e_5^{(i)}, e_3^{(A)}⟩}`.
+The decomposition does not localise the leading mask: the root terms have orders `22 … 58` against `\operatorname{ord} S = 82`, and `137` of the `245` terms carry it; the
+balance is a global cancellation among them.
+
+**Γ12.5 Status.** Proved: Γ12.1, Γ12.2, Γ12.4 for every configuration; Γ12.3 for this fold by the exhibited tables (a finite, inspectable proof). Not done: a closed form of
+`J` (equivalently of `\sqrt{\bar G}`) from the quarter-exponents `κ_i`, which would make Γ12.3 a theorem for every lift of every fold; the natural route is the root
+`S = Σ y_iy_A\sqrt{⟨…⟩}` with the `c_i` as Frobenius images of the configuration. The prize is not proved.
+
 ## Γ7. What the group does and does not decide `[D]`
 
 Does: the tie (Γ0.4), the shadow (Γ1), the eigen-type of the certificate value and of the full-orbit sums (Γ0.6), the uniqueness of the full part

@@ -36,6 +36,10 @@ Exact arithmetic over Z[i] except where stated; the folded census works modulo 2
  (j) [T] the half-fold expansion (draft Gamma11.3'): the certificate expanded around its degenerate shadow (couples -> antipodal pairs) in the
      displacements delta_c in (1+i) vanishes to second order, its orders have valuations 244,228,268,284,316,... (even sheet parity) and
      228,228,268,284,316,... (odd): the parity acts at the second order only, and the odd lift's near roots are the tie of orders 2 and 3.
+ (k) [P]+[T] Lucas (draft Gamma12): over F_2 the shadow is a perfect square Y^2 of a mirror-symmetric sum of t^m (m odd), and its order is
+     4 alpha_min(J), J = {(m-1)/2 : m < 64}, alpha_min the smallest bit-mask on which an odd number of elements of J are constant (all ones or
+     all zeros); 164 = 4*41 (even lift), 196 = 4*49 (lift +113), 92 = 4*23 (generic). The ladders mod 2 are Q1 = sum_i c_i e_5(others) and
+     Q2 = sum_{|A|=3} c_A e_3(others) with c = y^2 the folded point.
 
 Nothing here bounds anything at the prize parameters.  The prize is not proved.
 """
@@ -518,6 +522,41 @@ def main():
     assert expansion((1, 1, 1)) == [None, None, 244, 228, 268, 284, 316, 356, 396, 412, 444], expansion((1, 1, 1))
     assert expansion((1, -1, 1)) == [None, None, 228, 228, 268, 284, 316, 356, 396, 412, 444], expansion((1, -1, 1))
     print(f"(j) half-fold expansion around the degenerate shadow: orders 0,1 vanish, v(G_k) = 244,228,268,284,... (even) and 228,228,268,284,... (odd): the parity acts at order 2 only   [{time.time()-t0:.0f}s]")
+    # (k) Lucas (draft Gamma12): the shadow is a square Y^2, ord Gbar = 4 alpha_min(J) with J = {(m-1)/2 : t^m in Y, m < 64} and alpha_min the smallest
+    #     mask on which an odd number of j in J are constant; even lift alpha = 41 (164), lift +113 alpha = 49 (196); ladders mod 2 in closed form
+    def f2mul(A, B):
+        h = {}
+        for e1 in A:
+            for e2 in B: h[(e1 + e2) % 256] = h.get((e1 + e2) % 256, 0) ^ 1
+        return {e_ for e_, c in h.items() if c}
+    def f2esym(ys):
+        e = [{0}]
+        for y in ys: e = [e[0]] + [e[k] ^ f2mul(e[k - 1], y) for k in range(1, len(e))] + [f2mul(e[-1], y)]
+        return e
+    def f2cls(A, r): return {e_ for e_ in A if e_ % 4 == r}
+    def f2shadow(ks):
+        ys = [{k % 256, (-k) % 256} for k in ks]; e = f2esym(ys)
+        Q1 = f2mul(e[1], e[6]) ^ e[7]; Q2 = f2mul(e[3], e[6]) ^ f2mul(e[2], e[7])
+        return f2mul(f2cls(Q1, 1), f2cls(Q2, 1)) ^ f2mul(f2cls(Q1, 3), f2cls(Q2, 3)), Q1, Q2, ys, e
+    def f2ord(A):
+        for a_ in range(256):
+            if sum(1 for e_ in A if a_ & e_ == a_) % 2: return a_
+    def alpha_min(G):
+        J = sorted(((e_ // 2) % 128 - 1) // 2 for e_ in G if (e_ // 2) % 128 < 64)
+        for a_ in range(64):
+            if sum(1 for j in J if (j & a_) == a_ or (j & a_) == 0) % 2: return a_, J
+    for ks, w0_, a_exp in (([1, 17, 33, 49, 5, 37, 9], 164, 41), ([1, 17, 33, 113, 5, 37, 9], 196, 49), ([61, 53, 13, -39, -31, 5, -27], 92, 23)):
+        G, Q1, Q2, ys, e = f2shadow(ks); assert all(e_ % 4 == 2 for e_ in G) and G == {(-e_) % 256 for e_ in G}
+        a_, J = alpha_min(G); assert f2ord(G) == w0_ == 4 * a_ and a_ == a_exp, (ks, f2ord(G), a_)
+    G, Q1, Q2, ys, e = f2shadow([1, 17, 33, 49, 5, 37, 9]); cs = [{(2 * k) % 256, (-2 * k) % 256} for k in [1, 17, 33, 49, 5, 37, 9]]
+    p1 = set(); p2 = set()
+    for i_ in range(7): p1 ^= f2mul(cs[i_], f2esym(ys[:i_] + ys[i_ + 1:])[5])
+    for A in itertools.combinations(range(7), 3):
+        cA = {0}
+        for a_ in A: cA = f2mul(cA, cs[a_])
+        p2 ^= f2mul(cA, f2esym([ys[l] for l in range(7) if l not in A])[3])
+    assert p1 == Q1 and p2 == Q2, "ladders mod 2"
+    print(f"(k) Lucas: the shadow is a square and ord Gbar = 4 alpha_min(J): 164 = 4*41, 196 = 4*49, 92 = 4*23; ladders mod 2 Q1 = sum c_i e_5(others), Q2 = sum c_A e_3(others)   [{time.time()-t0:.0f}s]")
     print("O026fz: all checks passed. Nothing here bounds anything at the prize parameters; the prize is not proved.")
 
 if __name__ == "__main__":
