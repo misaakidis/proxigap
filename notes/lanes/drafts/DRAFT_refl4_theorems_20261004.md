@@ -1773,3 +1773,29 @@ the smooth domain of the brief: merges are not singular for `Ψ`, they are the g
 hence `Ψ ≠ 0` with `v(Ψ_{n_1}) = v(Ψ_{n'})` for the merge-free core `n'`. What the lanes' near-certificates show is that ties do occur in `Φ`; the question this section poses is whether
 they survive the removal of the chord factors — Θ26.4 says a merge shifts `v(Φ)` by exactly `8`, so a tie in `Φ` at valuation `8 + v(Φ_{n_1−2})` is a tie in `Ψ` only if the displaced
 term is shifted by the same `8`, which is a statement about `∂_ηΨ` that the expansion of Θ37 can decide. **The prize is not proved.**
+
+---
+
+## Θ43. The first displaced term of the merge-invariant certificate, in closed form `[P]` (2026-10-05; general)
+
+**Θ43.1 The displacement rotates** `[P]`. Write a near-merged pair as `σ_i = σ`, `σ_l = −σ(1 + η)`. Then to first order `(y_l, z_l) = −(y, z) + iη\,(z, −y) + O(η^2)`: the displacement of the
+merged point is `iη` times the quarter turn `τ(y, z) = (z, −y)` of its coordinates (moving along the circle is the infinitesimal quarter turn).
+
+**Θ43.2 The merge rule for the excess numerator** `[P]`. Removing an antipodal pair `(y, −y)`: `e_1 ↦ e_1`, `e_2 ↦ e_2 − y^2`, `e_3 ↦ e_3 − y^2e_1`, `(a, b) ↦ −c(a, b)` (`c = y^2 − 2`), so
+`R ↦ −c\,(R_r − y^2Q_r)`, `Q_1 ↦ −cQ_r`, hence `ψ = R/Q_1 ↦ ψ_r − y^2` and `τψ ↦ τψ_r − z^2`, and `ψ + τψ` drops by `y^2 + z^2 = 4` (Θ42.1 again). Also `∂_{y_l}(a, b) = −(a^{+}, b^{+})`, the
+Pell vector of the configuration without `l`, which at the merge is the ladder step `(a^+, b^+) = (b_r − ya_r,\ 2a_r − yb_r)`.
+
+**Θ43.3 The first derivative** `[P]`. With all unsubscripted symbols referring to the rest (`a, b, e_k, Q := e_1a + b, R_r := (e_3 + 2e_1)a + (e_2 + 2)b, K := e_1e_2 − e_3`), at the merge
+> `∂_{y_l}Q_1 = yQ − y^2a − e_1b`,  `∂_{y_l}R = yR_r − e_3b − y^2e_2a − 2y(y^2 − 1)Q`,
+> `∂_{y_l}ψ = \dfrac{N(y)}{c\,Q^2}`,  **`N(y) = aQ\,y^4 + Q^2\,y^3 + \big[(K − 2e_1)a^2 + (e_1^2 − 2)ab + e_1b^2\big]y^2 − 2Q^2\,y + \big[−(K + 2e_1)b^2 − 2e_1^2ab\big]`,**
+and therefore, since `τ` exchanges the `y`- and `z`-data and `c_z = −c`,
+> **`∂_ηΨ\big|_{η=0} = −\dfrac{i}{2c}\Big[\dfrac{z\,N_y(y)}{Q_y^2} + \dfrac{y\,N_z(z)}{Q_z^2}\Big]`,**
+`N_y` with the rest's cosine Pell data and `N_z` with its sine data (`Q_z = τQ_r`). The displacement series of Θ42.2 is `Ψ_{n_1} = Ψ_{n_1−2}(\text{rest}) + η\,∂_ηΨ + O(η^2)` with
+`Ψ_{n_1−2}(\text{rest}) = −Φ_{n_1−2}/(2Q_yQ_z)`, so a tie between the merge value and the first displaced term is the explicit condition
+> `v(η) = v(Φ_{n_1−2}) + 4 + v(Q_yQ_z) − v\big(zN_yQ_z^2 + yN_zQ_y^2\big)`,
+with `v(η) = 2^{v_2(k_i − k_l)}` the pair's chord. The collision form `K = e_1e_2 − e_3` of Θ27.0(b) and Θ33.2 is the coefficient that distinguishes the `y^2` and constant terms of `N`:
+the first displaced term sees the rest through its Pell vector, its first moment, and `K`.
+
+**Θ43.4 Reading** `[D]`. The near-certificates are the configurations satisfying the tie condition with the deepest chord `v(η) = n/2` (a couple); for them the deciding quantity is the
+next order, `η^2∂_η^2Ψ/2`, which the same calculus gives. Peeling couples one at a time with this series is the exact form of the induction on `n_1` for the deep families of Θ40–Θ41,
+and the one-variable polynomial `𝒬` of Θ40 is the result of summing the series over all couples. **The prize is not proved.**
