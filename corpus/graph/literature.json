@@ -477,8 +477,14 @@
    "O.K_kernel",
    "C.manin_mumford"
   ],
-  "as_of": "2026-09-20",
+  "as_of": "2026-10-04",
   "provenance": [
+   {
+    "anchor": "**It is the second form.**",
+    "commit": "97cae7c0",
+    "date": "2026-10-04",
+    "file": "notes/LIT_DVORNICICH_ZANNIER_20261004.md"
+   },
    {
     "anchor": "and the Dvornicich–Zannier statement was not obtained at all",
     "commit": "cb6edad8",
@@ -492,8 +498,8 @@
    }
   ],
   "scope": "Is the ternary criterion a known problem?",
-  "summary": "CORRECTED 2026-10-04 (batch 93). The reference was FOUND (Dvornicich & Zannier, Arch. Math. 79 (2002) 104-108: sums of roots of unity vanishing modulo a prime -- verbatim the programme's ternary criterion), but its STATEMENT was never obtained: the 2026-08-16 note says 'the Dvornicich-Zannier statement was not obtained at all -- recorded as an action, not an input', and the earlier summary here ('R96 reads them') overstated that. The same paper was sought again on 2026-09-20 and was again paywalled. The decisive question (RANKCORE handoff section 3): does the modular Conway-Jones inequality adjoin the prime l to the divisors of N, giving k >= l at N = 2^m -- then no vanishing sum of fewer than r 2-power roots of unity is 0 mod a prime above r, every bounded-length (Match) instance transfers, and the mass gate is unnecessary -- or is it length against {p | N} only (vacuous at N = 2^m)? A MathSciNet/zbMATH review settles it in one line; called 'the single highest-value unresolved item in the safety half'. Asked twice, five weeks apart, not done.",
-  "verdict": "PARTIAL"
+  "summary": "OBTAINED 2026-10-04 (notes/LIT_DVORNICICH_ZANNIER_20261004.md), from the zbMATH review (Zbl 1007.11062, Lettl) and Kedlaya-Kolpakov-Poonen-Rubinstein arXiv:2011.14232: if a rational-coefficient sum of distinct roots of unity, with no vanishing proper subsum, is congruent to 0 modulo a RATIONAL prime l (in Z[mu]/(l), i.e. modulo every prime above l), then the Conway-Jones conclusion holds unchanged: Q squarefree and sum_{p|Q}(p-2) <= k-2 -- l is NOT adjoined. At N = 2^m minimal relations stay antipodal pairs. Answers the 2026-09-20 question in the vacuous direction: no k >= l bound, the mass gate is still needed, and the statement is about all primes above l, not the single split prime above r that (K) concerns. Earlier entries: sought 2026-08-16 (not obtained; 'R96 reads them' overstated) and 2026-09-20 (paywalled).",
+  "verdict": "FOUND"
  },
  "L.effective_manin_mumford_for_the_prize": {
   "about": [
