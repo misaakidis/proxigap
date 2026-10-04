@@ -1879,3 +1879,32 @@ coefficient vector of `(σ^4 + 1)H` in `σ` cannot be antipodally matched by the
 \bmod n/2` with `|m| ≤ 8`, impossible for `n > 32`. So **on every slice the fold is injective at large horizons and the certificate vanishes in the last point only if all nine
 coefficients of `(σ^4 + 1)H` vanish at the fixed `n_1 − 1` points** — i.e. `(Core₂)` is equivalent to the simultaneous nonvanishing, on admissible `(n_1 − 1)`-configurations, of the nine
 coefficient functions of Θ46.1, each a merge-stable function of `n_1 − 1` points with explicit hole-residue and polynomial parts. **The prize is not proved.**
+
+---
+
+## Θ47. The nine coefficient functions of the certificate in one point, and its top coefficient as hyperbolic functions of the two units `[P]`/`[X]` (2026-10-05; general, no cases)
+
+**Θ47.0 Correction to Θ46.3** `[X]`. The sentence "the fold along one coordinate is injective … the certificate vanishes in the last point only if all nine coefficients vanish" is
+wrong: the coefficient functions take values in `ℤ[ζ]`, not `ℤ[i]`, so `Σ_mG_mσ_i^m = 0` is a relation in `ℤ[ζ]` and not a fold; two monomials of `Φ` differing in several coordinates can
+collide without `k_im ≡ 0`. What is true is only that the slice polynomial has at most eight roots and that `(Core₂)` says none of them is admissible. Θ46.1–46.2 stand.
+
+**Θ47.1 The prefactor in one point** `[P]`. With primes for the other points and `α'' := e_3' + (n_1−1)e_1'`, `β'' := e_2' + n_1 − 1` (same `n_1`), `A_s := sα'' + \sqrt2β''`,
+`B_s := sβ'' + \sqrt2e_1'`, `C_{s'} := \sqrt2 + s'ẽ_1'`, and the sine twins `Ã_{s'}, B̃_{s'}, C̃_s`:
+> **`W_h = W^0_h + y\,W^y_h + z\,W^z_h + yz\,W^{yz}_h`,**  `W^0 = A_sC_{s'} + Ã_{s'}C̃_s`, `W^y = B_sC_{s'} + sÃ_{s'}`, `W^z = s'A_s + B̃_{s'}C̃_s`, `W^{yz} = s'B_s + sB̃_{s'}`,
+where `(y, z)` are the peeled point's coordinates and `(s, s') = (s_h, s'_h)`. In `σ`: `W_h = W^0 + (W^y + iW^z)σ + (W^y − iW^z)σ^{−1} + iW^{yz}σ^2 − iW^{yz}σ^{−2}`.
+
+**Θ47.2 The nine coefficients** `[P]`. With `κ_h(σ) := (h − σ)(σ^4 + 1)/(h + σ) = −σ^4 + 2hσ^3 − 2h^2σ^2 + 2h^3σ + 1`,
+`(σ^4 + 1)H = Σ_hρ^{(i)}(h)W_h(σ)κ_h(σ) = Σ_{m=−2}^{6}G_mσ^m` with
+> `G_6 = G_{−2} = −iΣ_hρ^{(i)}W^{yz}`,  `G_5 = Σ_hρ^{(i)}[2ihW^{yz} − (W^y + iW^z)]`,  `G_{−1} = Σ_hρ^{(i)}[(W^y − iW^z) − 2ih^3W^{yz}]`,
+> `G_4 = Σ_hρ^{(i)}[−2ih^2W^{yz} + 2h(W^y + iW^z) − W^0]`,  `G_0 = Σ_hρ^{(i)}[W^0 + 2h^3(W^y − iW^z) + 2ih^2W^{yz}]`,
+> `G_3 = Σ_hρ^{(i)}[2ih^3W^{yz} − 2h^2(W^y + iW^z) + 2hW^0 − (W^y − iW^z)]`,  `G_1 = Σ_hρ^{(i)}[(W^y + iW^z) + 2h^3W^0 − 2h^2(W^y − iW^z) − 2ihW^{yz}]`,
+> `G_2 = Σ_hρ^{(i)}[2iW^{yz} + 2h^3(W^y + iW^z) − 2h^2W^0 + 2h(W^y − iW^z)]`,
+all hole sums of the other `n_1 − 1` points with prefactors in their first three moments.
+
+**Θ47.3 The top coefficient in hyperbolic form** `[P]`. Using `s_h = (h + h^{−1})/\sqrt2`, `s'_h = i(h − h^{−1})/\sqrt2`, `s_hs'_h = ih^2`, and the two independent units `ρ_1 = ρ(ζ_8)`,
+`ρ_3 = ρ(ζ_8^3)` of the other points (`ρ_5 = ρ_1^{−1}`, `ρ_7 = ρ_3^{−1}`), with `C_j := ρ_j + ρ_j^{−1}`, `S_j := ρ_j − ρ_j^{−1}`:
+> **`G_6 = G_{−2} = i\Big[(β'' + β̃'')(C_1 − C_3) + \sqrt2(e_1' − ẽ_1')S_1 + \sqrt2(e_1' + ẽ_1')S_3\Big]`,**
+`β'' + β̃'' = e_2' + ẽ_2' + 2(n_1 − 1) = 2|p_1'|^2 + 2n_1 − 4` (Θ25.3). So the leading and trailing coefficients of the certificate in any one point are the same linear combination of
+`\cosh`- and `\sinh`-type functions of the two units of the remaining points, with coefficients the pair correlation and the first moments `e_1' ± ẽ_1'`; they vanish together, and
+they vanish identically on a coset of the other points only if that coset forces a linear relation among `C_1 − C_3, S_1, S_3` with those coefficients — the quantitative content of
+the receded-vertex and root-edge statements of Θ24 in the one-point frame. **The prize is not proved.**
