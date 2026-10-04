@@ -1749,3 +1749,27 @@ the induction on `n_1` for `(Ł)`; the exceptions are the **ties**, where the me
 families, and precisely the configurations on which the third digit `R` of Θ37 is the deciding object. So the two remaining residues of the handoff are one: on a deep family the
 merge value and the first displaced term tie, and `(Core₂)` is the statement that the tie resolves at a bounded digit. The rotation derivatives of Θ38 are the terms of this series
 and the Pell blocks of Θ27.0(a) are its coefficients. **The prize is not proved.**
+
+---
+
+## Θ42. The smart move: the merge-invariant certificate `Ψ = −(n_1 − 3) − (ψ + τψ)/2`, with `ψ = R/Q_1` `[P]`/`[D]` (2026-10-05; general)
+
+**Θ42.1 Exact merge invariance** `[P]`. Put `Ψ := −G/(2Q_1τQ_1)` (the main draft's `G = −2Q_1τQ_1Ψ`, §12–15). Then `Ψ = −(r + τr)/2` with `r := F/Q_1 = (n_1 − 3) + ψ`, `ψ := R/Q_1`,
+`R` the three-point numerator of Θ27.0(a); so
+> **`Ψ = −(n_1 − 3) − \tfrac12\big(ψ + τψ\big)`,  `ψ = \dfrac{(e_3 + 2e_1)ρ + (e_2 + 2)}{e_1ρ + 1}`,  `ρ := a/b = \dfrac{1 − u}{\sqrt2(1 + u)}`,  `u := L_−/L_+`,**
+a Möbius function of the Pell ratio `u` (itself `ρ_3/ρ_1` up to constants, Θ25.2) with coefficients in the first three moments. At an antipodal merge `(y, −y)`: `G ↦ −c^2G_{n_1−2}`,
+`(a, b) ↦ −c(a, b)_{\text{rest}}`, `e_1` unchanged, so `Q_1 ↦ −cQ_1^{\text{rest}}`, `τQ_1 ↦ +cτQ_1^{\text{rest}}` (`c̃ = −c`), and
+> **`Ψ_{n_1}(…, y, −y, …) = Ψ_{n_1−2}(\text{rest})`  exactly;  equivalently `(ψ + τψ)` drops by `4` per merged pair.**
+`(Core₂) ⟺ Ψ ≠ 0 ⟺ ψ(σ) + ψ(iσ) ≠ 6 − 2n_1` at every admissible point (where `Q_1τQ_1 ≠ 0`; `Ψ_3 ≡ 0` since `R_3 = 0`, consistent with `Φ_3 ≡ 0`): *the quarter-turn average of
+the excess ratio `R/Q_1` never equals `3 − n_1`.* This is the main draft's `𝒞^*(ℍ) + τ𝒞^*(ℍ) = 0` (§3–4) in the normalisation where the merge rule has no chord factor.
+
+**Θ42.2 Why this is the right coordinate** `[D]`. In `Φ` every merge carries `−c^2` (valuation `8`) and every couple `c_a` (valuation `4`), so the displacement series of Θ41.3 shifts by
+chord contents at each step and the ties are between a shifted merge value and a displaced term. In `Ψ` the merge value is `Ψ_{n_1−2}(\text{rest})` with no shift: the displacement
+series around a merge is `Ψ_{n_1} = Ψ_{n_1−2}(\text{rest}) + η\,∂_ηΨ + O(η^2)`, the constant term independent of the merged pair and the first derivative depending on it. The induction
+on `n_1` is then literally the ultrametric rule for this series: `v(Ψ_{n_1}) = v(Ψ_{n_1−2}(\text{rest}))` unless `v(η\,∂_ηΨ) ≤ v(Ψ_{n_1−2}(\text{rest}))`, and a tie needs the merged pair's
+displacement `η` (a chord, valuation `2^{v_2(k_i−k_l)}`) to be exactly as small as the rest's certificate is deep. `Ψ` is the function on the **merge quotient** of configuration space —
+the smooth domain of the brief: merges are not singular for `Ψ`, they are the gluing maps between the strata `n_1` and `n_1 − 2`. The elegant proof, if it exists in these terms, is a
+**unique-leading-term theorem for `Ψ`**: in the displacement coordinates around the nearest merge configuration, the leading term of `Ψ` is unique for every admissible torsion point,
+hence `Ψ ≠ 0` with `v(Ψ_{n_1}) = v(Ψ_{n'})` for the merge-free core `n'`. What the lanes' near-certificates show is that ties do occur in `Φ`; the question this section poses is whether
+they survive the removal of the chord factors — Θ26.4 says a merge shifts `v(Φ)` by exactly `8`, so a tie in `Φ` at valuation `8 + v(Φ_{n_1−2})` is a tie in `Ψ` only if the displaced
+term is shifted by the same `8`, which is a statement about `∂_ηΨ` that the expansion of Θ37 can decide. **The prize is not proved.**
