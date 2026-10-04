@@ -230,6 +230,60 @@ appears at level `4` and nowhere lower (10.3).
 multiplies `y_i` by `t^{n_0} ≡ 1 + x^{n_0}`, so `\bar G` changes by `x^{n_0}` times a velocity derivative of `\bar G`; invariance of `w_0` says that
 derivative has order `≥ w_0 − n_0`. Not proved.
 
+## Γ8. The failing fold worked out symbolically: a tie against `2(n_1 − 1)`, the square's parity as a flip-derivative law, and the one identity left `[P]`/`[T]` (`interm.py`, `ratio.py`, `symb_checks.py`, `signalg.py`)
+
+*Asked to work out the Γ3 failures symbolically instead of by census. Setting: horizon `64`, `t = ζ_{128}`, `v(1 − t) = 1`, `v(2) = 64`; the fold
+`\{1,17,33,49\} + (5,37) + 9` with sheet bits `b_k ∈ \{0,1\}` (`k ↦ k + 64b_k`), `n_1 = 7`, `2(n_1 − 1) = 12`.*
+
+**Γ8.1 The shape of the fold** `[P]`. Every point is `t` times a `32`-nd root of unity: with `ζ := t^4 = ζ_{32}` and `ω := t^{16} = ζ_8`, the configuration is
+`t·ζ^M`, `M = \{0, 4, 8, 12\} ∪ \{1, 9\} ∪ \{2\} ⊂ ℤ/32`, the sheets adding `16` to an `m`. The **square** `\{tω^j\}_{j<4}` (with signs) is a transversal of the
+antipodal pairs of the subgroup `4ℤ/32 ≅ ℤ/8`; the **couple** is a transversal of the pairs of the coset `1 + 8ℤ/32`; the lone point one of `2 + 16ℤ/32`.
+Collisions: at rung `32` (`t ↦ t^2`) the square becomes two antipodal pairs and the couple one — the Klein completions of 68.4, reduced multiset `[1]`;
+at rung `16` the square's four points land on `±t^4 = ±ζ_8`, **the deep holes**, and cancel (`a = b = 2`), the couple coincides (`[2]`), reduced `[2, 1]`.
+Both classes fold to the same thing; the sheets are invisible below the horizon.
+
+**Γ8.2 What the parity is** `[P]`. The square's signed points are `ε_jtω^j`, `P = ∏ε_j`. The quarter turn `τ` (`t ↦ it`, `u_j ↦ u_{j+2}`, `u_{j+4} = −u_j`) sends the
+sign vector `(ε_0, ε_1, ε_2, ε_3)` to `(−ε_2, −ε_3, ε_0, ε_1)`, so **`P` is the unique non-trivial character of the square's sheet group `(ℤ/2)^4` fixed by the quarter
+turn** — the only sheet datum a `τ`-trace can see. Concretely, with `s_j = ε_j(u_j + u_j^{−1})`:
+> **`e_4(s) = ∏_j s_j = P·i\,(t^{−4} − t^4)`**  (`∏u_j = −it^4`, `∏(u_j^2 + 1) = ∏_{j<4}(1 + i^jt^2) = 1 − t^8`),  and  **`∏_j(Y^2 − s_j^2) = V_8(Y) − (t^8 + t^{−8})`**
+(`V_8(v + 1/v) = v^8 + v^{−8}`; the eight points `tμ_8` are the roots of `u^8 = t^8`): the square's squared `y`-values are sign-free and the parity is the only
+sign datum in `e_4`; `e_1, e_3` carry single signs, `e_2` pairs. The product of the four points is `−iP\,t^4`; `P = +1` contains the half-octagon
+`\{θ + jπ/4\}_{j<4}` and `P = −1` the other half-octagon through `θ`, `\{θ − jπ/4\}`. `[T]` both identities on all `16` sign patterns.
+
+**Γ8.3 Where the parity enters: a tie against the constant** `[P]`+`[T]`. With `r := Q_2/Q_1` (so `𝒞^* = n_1 − 1 + r`),
+> **`G = N(Q_1)·\big[\mathrm{Tr}_{K_1/K_2}(r) + 2(n_1 − 1)\big]`,  `v(2(n_1 − 1)) = v(12) = v(4) = 128`.**
+Every ingredient has a parity-free valuation (`interm.py`, twelve lifts): `v(e_k) = 2k`, `v(a) = 12`, `v(b) = 14`, `v(Q_1) = 54`, `v(Q_2) = 90`, `v(s_{21}) = 46`,
+`v(Λ_σ) = 40`, `v(Q_2τQ_1) = v(τQ_2Q_1) = 144`, `v(12\,Q_1τQ_1) = 236`. The trace `Q_2τQ_1 + τQ_2Q_1` cancels from `144` to **`228` (even) or `236` (odd)**, i.e.
+`v(\mathrm{Tr}\,r) = 120` or `128 = v(12)`: **in the odd class the trace of the ratio has exactly the valuation of the constant `2(n_1 − 1)`, the two least
+terms tie, and by the parity lemma of 9.2 (`4·\text{unit} + 4·3`, both units `≡ 1 \bmod π`) they cancel further**: `v(G) ≥ 237`, in fact `260, 276, 284`
+(`v(G'') = 196, 212, 220`). In the even class `v(\mathrm{Tr}\,r) = 120 < 128` and nothing cancels: `v(G) = 228`, `v(G'') = 164`. Since `\mathrm{Tr}(r) = 2r^+`:
+> **odd parity ⟺ `r^+ ≡ 0 \pmod 2` ⟺ `τr ≡ −r \pmod 4` ⟺ the digits of `r \bmod 2` pair up (13.2) through the last pair** — the ratio `Q_2/Q_1` is anti-invariant
+> under the quarter turn to two `2`-adic digits, as it is identically (`r = −2`) for three pairs.
+`v(r) = 36`, `v(r − τr) = 100` in both classes, `v(r^+) = 56` (even) / `64` (odd): `r` is nearly `τ`-odd in both classes, and the odd class reaches the one digit
+the constant sits at. The excess `v(G'') − 164 = 32, 48, 56` is then `64 + v(r^+ + 6) − 2v(Q_1) − 164`: the near roots of Γ3 are the depth to which
+`r^+ + 2(n_1 − 1)/2` vanishes beyond the first digit.
+
+**Γ8.4 The parity law in differential form** `[P]`+`[T]`. A sheet flip multiplies `y_k` by `1 − 2b_k`, so modulo `4` every polynomial in the `y`'s is **linear
+in the sheet bits**: `Q(b) ≡ Q + 2Σ_k b_k D_kQ \pmod 4`, `D_k := y_k∂/∂y_k` the Euler operator of one point (`D_ke_j = e_j − e_j^{(k)}`, the part of `e_j` through
+`y_k`). Hence `r(b) ≡ r + 2Σ_k b_k D_kr \pmod{4/Q_1}` with `D_kr = (D_kQ_2 − r\,D_kQ_1)/Q_1`, and the total Euler operator gives the sum rule
+`Σ_k D_kr = (\deg Q_2 − \deg Q_1)\,r + O(4/Q_1) = 2r + O(4/Q_1)` (`Q_1, Q_2` are homogeneous of degrees `7, 9` when `\sqrt2` has degree `1`, and `\sqrt2\,∂_{\sqrt2}`
+of `a, b` is divisible by `4`). `[T]`: second differences of `r` have `v ≥ 84 > 74`; `v(Σ_k(r(e_k) − r) − 4r) = 180`. Projecting to `K_2` modulo `2`, the parity
+law of Γ3.3 is exactly:
+> **for each point `k` of the square, `2(D_kr)^+ ≡ −r^+ \pmod 2`; for the couple and the lone point, `2(D_kr)^+ ≡ 0 \pmod 2`.**
+`[T]`: `v(r(e_k)^+) = 64` and `v(r(e_k)^+ − r^+) = 56` for `k ∈ \{1, 17, 33, 49\}`; `v(r(e_k)^+ − r^+) = 88, 88, 136` for `k = 5, 37, 9`. So one square flip
+negates the `K_2`-component of the ratio modulo `2`, a second restores it, and the couple's and the lone point's sheets never reach it: the function
+`b ↦ r(b)^+ \bmod 2` is `r^+·[P(b) = +1]`. Consistent with the sum rule: `4·(−r^+) + 0 ≡ 4r^+ ≡ 0 \pmod 2`.
+
+**Γ8.5 What is proved and what is not.** Proved: the fold's shape and collisions (Γ8.1); the parity as the `τ`-fixed sheet character and the two closed forms
+(Γ8.2); the exact reduction of the failure to the single digit `r^+ \bmod 2` through the tie against `2(n_1 − 1)` (Γ8.3); the linearisation and the sum rule
+(Γ8.4). Measured, not derived: the flip-derivative identity `2(D_kr)^+ ≡ −r^+ \pmod 2` for a point of the square — a two-digit statement in `W_2(𝔽_2)[C_{128}]`
+about `Q_1, Q_2 \bmod 4`, which is where the proof would have to go. Two readings of it that are exact: (i) the eleven-point configuration (square, its
+antipodes, couple, lone) has `r = −2` identically (merge, 7.5, with `Σ_{j<4}(u_j^2 + u_j^{−2}) = Σ_j i^jt^2 + \overline{\ } = 0`); the seven-point one removes a
+half-octagon of antipodes, and the odd class is the removal whose remaining square is `τ`-related to the removed one in the way that keeps `r^+` divisible
+by `2`; (ii) in the sign expansion (`signalg.py`) the certificate value is **not** a function of few sign-monomials — its Walsh coefficients have valuation
+`68` while every value has valuation `≥ 164` — so the law is a statement about the values on the sheet cube, not about a coefficient. Nothing here changes
+the status of Γ3: the odd class is a near-certificate by the width of one tie, and no certificate.
+
 ## Γ7. What the group does and does not decide `[D]`
 
 Does: the tie (Γ0.4), the shadow (Γ1), the eigen-type of the certificate value and of the full-orbit sums (Γ0.6), the uniqueness of the full part

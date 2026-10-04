@@ -23,6 +23,9 @@ Exact arithmetic over Z[i] except where stated; the folded census works modulo 2
      NOT certificates: v_64(G''(zeta_128)) = 212 (64 attached roots at nu = 1/64) or 196 with w0 = 228 (96 roots at nu = 1/96), exactly.
  (f) [T] Galois groups of the folded cores: S_3 for [1,5,9,13,17] at n = 32, C_2 (S = Phi_3) for [-31,29,25,9,-27,-15,-19] at n = 32,
      S_11 for [61,53,13,-39,-31,5,-27] at n = 64.
+ (g) [T] the symbolic reduction of the failing fold (draft Gamma8): the trace Q2 tauQ1 + tauQ2 Q1 has valuation 228 (even sheet parity of the
+     square) or 236 (odd) against 236 for the constant term 12 Q1 tauQ1, so the odd class ties and cancels; one flip of a square point sends the
+     K2-component of Q2/Q1 to 0 mod 2 while couple/lone flips leave it; e_4(square) = i (t^-4 - t^4).
 
 Nothing here bounds anything at the prize parameters.  The prize is not proved.
 """
@@ -340,6 +343,34 @@ def main():
     assert (g1, g2, g3) == ("S_3", "C_2", "S_11") and len(S) == 12, (g1, g2, g3, len(S))
     assert v_core([-31, 29, 25, 9, -27, -15, -19], 32) == [1, 1, 1]
     print(f"(f) core Galois groups: S_3, C_2 (S = v^2+v+1), S_11   [{time.time()-t0:.0f}s]")
+    # (g) the symbolic reduction of the failing fold (draft Gamma8): e_4(square) = P i (t^-4 - t^4); the tie v(Tr r) = 120 (even) / 128 (odd) = v(12);
+    #     the flip-derivative law: one square flip sends r^+ to 0 mod 2 (v 56 -> 64), a couple/lone flip leaves it (v(diff) >= 88)
+    from o026fo_tower_lemma import val_level as _vl
+    def ring_quants(ks):
+        Q1, Q2, G = build(ks); tQ1 = lp_sub_it(Q1); tQ2 = lp_sub_it(Q2)
+        tr = lp_add(lp_mul(Q2, tQ1), lp_mul(tQ2, Q1)); N = lp_mul(Q1, tQ1)
+        return Q1, Q2, tr, N
+    fold = [1, 17, 33, 49, 5, 37, 9]
+    base = ring_quants(fold); vQ1 = val_level(base[0], 64); vN = val_level(base[3], 64)
+    assert (vQ1, val_level(base[1], 64), vN) == (54, 90, 108), (vQ1, val_level(base[1], 64), vN)
+    assert val_level(base[2], 64) == 228 and val_level(lp_scal(base[3], 12), 64) == 236
+    for i, k in enumerate(fold):
+        ks = fold[:]; ks[i] = k + 64; q = ring_quants(ks); vtr = val_level(q[2], 64)
+        diff = lp_add(lp_mul(q[2], base[3]), lp_mul(base[2], q[3]), -1)          # 2 N N' (r'^+ - r^+)
+        vd = val_level(diff, 64) - 64 - vN - val_level(q[3], 64)
+        if i < 4: assert vtr == 236 and vd == 56, (k, vtr, vd)
+        else: assert vtr == 228 and vd >= 88, (k, vtr, vd)
+    ys = [{k: (1, 0), -k: (1, 0)} for k in [1, 17, 33, 49]]; e4 = esym(ys)[4]
+    eta = {-4: (0, 1), 4: (0, -1)}                                              # i (t^-4 - t^4)
+    def red128(f):                                                           # value in Z[zeta_128] = Z[t]/(t^64 + 1), with i = t^32
+        out = [0] * 64
+        for e_, (x, y) in f.items():
+            for ee, c in ((e_ % 128, x), ((e_ + 32) % 128, y)):
+                if ee < 64: out[ee] += c
+                else: out[ee - 64] -= c
+        return out
+    assert red128(e4) == red128(eta), "e_4(square) formula (as a value at zeta_128)"
+    print(f"(g) failing fold: v(Q1), v(Q2) = 54, 90; v(Tr) = 228 (even) / 236 (odd) against v(12 N(Q1)) = 236; one square flip sends r^+ to 0 mod 2, couple/lone flips do not; e_4(square) = i(t^-4 - t^4)   [{time.time()-t0:.0f}s]")
     print("O026fz: all checks passed. Nothing here bounds anything at the prize parameters; the prize is not proved.")
 
 if __name__ == "__main__":
