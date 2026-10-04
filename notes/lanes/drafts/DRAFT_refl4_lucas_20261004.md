@@ -124,6 +124,33 @@ Since `k_i ≡ 1 \pmod 4` makes every admissible configuration fold at rung `4` 
 `n_1 = 7`), never roots of unity (archimedean: `|Λ| > 2`; `2`-adic: `Λ ≡ −2 \pmod{2^{11/2}}`, attached). The Lucas-sequence step-down `V_{2k} = V_k^2 − 2` says that the
 configuration folded twice, `Λ = V_4(y)`, is the only variable the coincident certificate sees — the quarter-turn and reflection symmetries quotiented out, as in 63.1.
 
+## L6. The series that gives the accident mass exactly, and the series that gives it in expectation `[P]`/`[T]` (2026-10-04; `budget_series.py`, about a minute)
+
+*Asked which geometric or infinite series gives the budget and the accidents exactly.* Two series, one per side of the norm identity 28.1.
+
+**L6.1 Exact, per configuration (the archimedean side)** `[P]`; `[T]`. With `c = ±1` (checked on four configurations) the resultant formula 29.1 splits by the modulus of the roots:
+> **`Σ_p a_p(C)\log p = n\,m(G''_C) − w_0\log 2 + Σ_{|α|>1}\log|1 + α^{−n}| + Σ_{|α|<1}\log|1 + α^{n}| + Σ_{|α|=1}\log|2\cos(nφ_α/2)|`,**
+`m(G'') = Σ_{|α|>1}\log|α|` (Jensen), `α = e^{iφ_α}` on the circle. Expanding `\log(1 + x) = Σ_{k≥1}(−1)^{k−1}x^k/k`: the roots off the circle give the **geometric-type series
+`Σ_k(−1)^{k−1}P_{nk}/k`** in their waves (`P_j` the power sums of the roots or their reciprocals inside the disc), the roots on the circle give the **Fourier series
+`Σ_k(−1)^{k−1}\cos(nkφ)/k`** of `\log|2\cos(nφ/2)|`. `[T]` (`n = 32, 64, 128`, four configurations, twelve cases): the identity holds to five decimals against the exact factored norms.
+Sizes for `[1,5,9,13,17]`: Mahler term `23.0, 46.0, 92.1`; `−w_0\log 2 = −58.2`; off-circle waves `35.1, 34.2, 32.3` (bounded, converging slowly: partial sums `50.2, 26.0, 30.4, 33.0, 34.4`
+at `K = 1, 2, 4, 8, 16` for `n = 32`, because the inside roots reach `|β| = 1.0000`); circle term `36.7, 28.9, 15.3`; accident mass `36.6 = 8\log 97`, `50.9 = 8\log 577`, `81.5 = 8\log 26497`.
+**Most roots lie on the unit circle and many are not roots of unity** (`200` of `260`, of which `56` are not roots of unity; `624` of `708`, `380`; `293` of `468`, `181`; `304` of `492`, `140`):
+their Fourier term is what moves from rung to rung (`[1,37,9,13,17]`: `−4.8, 63.1, 15.6` against accidents `∅, 641^{16}, 2113^8·248447^8`). The circle term is *not* `\log 2` times a count
+of `2`-power roots (`36.7` vs `11.1`), and the off-circle roots do *not* pair exactly as `α ↔ 1/\bar α`. So the series is exact, its leading term is the Mahler measure, its correction is
+bounded in `n` but oscillating, and it is geometric only in the off-circle part.
+
+**L6.2 In expectation, per prime (the non-archimedean side)** `[P]` for the identities, `[C]` for the model. `a_p = Σ_{𝔭|p}f·Σ_{j≥1}\mathbf 1[𝔭^j \mid G''(ζ)]` (Legendre's form). Under one
+draw per prime ideal with equidistribution at every level `𝔭^j` (Conjecture IV, all levels), **`E[a_p] = n\,Σ_{j≥1}p^{−fj} = n/(p^f − 1)`** — the geometric series in `1/N𝔭`, which
+corrects 70.3's `n/p^f` by the higher multiplicities. Summed with weight `\log p`, the expected mass is the logarithmic derivative of the Dedekind zeta function of `ℚ(ζ_{2n})`,
+`Σ_𝔭\log N𝔭\,Σ_jN𝔭^{−js} = −ζ_K'/ζ_K(s)`, at `s = 1` — divergent, and cut off by the height: a prime can divide `G''(ζ)` only if `N𝔭 ≤ H_C := |N_C|/2^{w_0}`, and Mertens for `K` gives
+`Σ_{N𝔭≤H}\log N𝔭/(N𝔭 − 1) = \log H + O(1) = n\,m(G'') − w_0\log 2 + O(1)`: **Mertens on the prime side equals Jensen on the archimedean side**; the two series agree on the conserved
+total and on nothing finer. The prize prime's term is one Euler factor, `n\log q/(q − 1)` per configuration, i.e. `B_q ≈ |𝒞|\,n/(q − 1)`; the `−1` is the geometric series of the
+multiplicities. What is not in either series is the *distribution* over primes for a given configuration (the Frobenius orbits of `8` of 35.2 make the accidents come in packets of
+`8\log p`), which is the content of Conjecture IV.
+
+**Nothing here bounds anything at the prize parameters. The prize is not proved.**
+
 ## L5. Status
 
 - Proved here: the dictionary L0 (chords are differences of `V`'s, products of half-index `U`'s; `𝔏_ε` is `π^{2n_1}` times a unit); the a-ladder as multiplication by `\sqrt2 − η`
