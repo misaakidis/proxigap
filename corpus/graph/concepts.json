@@ -320,7 +320,7 @@
   "name": "the moment planes"
  },
  "C.manin_mumford": {
-  "gloss": "the torsion points of a subvariety of G_m^N lie on finitely many torsion cosets of subtori contained in it. Here: a certificate is a 2-power torsion point on the hypersurface {Phi_{n_1} = 0}; at 2-power order Lam-Leung writes the coset down (the collision pattern), the degenerate cosets are the merge rule, and Lang's classical descent P -> P^2 is the fold. The generic EFFECTIVE bounds are doubly-exponentially too weak at the prize (L.effective_manin_mumford_for_the_prize); the structure-specific classification is untouched by that negative",
+  "gloss": "the torsion points of a subvariety of G_m^N lie on finitely many torsion cosets of subtori contained in it. Here: a certificate is a 2-power torsion point on the hypersurface {Phi_{n_1} = 0}; at 2-power order Lam-Leung writes the coset down (the collision pattern), the degenerate cosets are the merge rule, and Lang's classical descent P -> P^2 is the fold. Its p-adic companion is Tate-Voloch (torsion points off the variety are p-adically far from it), and (K) -- reduction mod r adds no certificates -- was named in September as a uniform EFFECTIVE Tate-Voloch bound over the family of certificate schemes (a theorem for tori, but ineffective). The generic effective Manin-Mumford bounds are doubly-exponentially too weak at the prize (L.effective_manin_mumford_for_the_prize); structure-specific classification is untouched by that negative",
   "name": "torsion cosets (Lang / Manin-Mumford / Laurent)"
  },
  "C.markov_prime_counting": {

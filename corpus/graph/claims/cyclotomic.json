@@ -871,6 +871,55 @@
   "status": "MEASURED",
   "verified_how": "exact arithmetic (o026fe (c)); image note 88.3, after Lane R's review R18 retracted 'accidents stop' as a reading. Proved alongside: alpha = -c^2 x^{m'} zeta^j conj(alpha) for every set, so q^2 | N(alpha) for a completely split q."
  },
+ "K.cyclotomic.smoothness_is_what_kills_transfer": {
+  "concepts": [
+   "C.total_ramification",
+   "C.ramification_breaks",
+   "C.manin_mumford",
+   "C.vanishing_sums"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.padic"
+  ],
+  "edges": [
+   {
+    "fence": "one fact in two frames a month apart: modulo the 2-adic place every admissible prime is the same element (August, TIV); at the admissible prime the 2-adic machinery has nothing to act on (September, certificates). Neither cites the other.",
+    "kind": "kin",
+    "provenance": [
+     {
+      "commit": "936b62cd",
+      "date": "2026-09-20",
+      "file": "notes/HANDOFF_20260920_RANKCORE.md"
+     }
+    ],
+    "to": "K.coding.safety_cannot_be_domain_only_for_all_primes"
+   },
+   {
+    "kind": "about",
+    "to": "B.coding_lattice.same_condition"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.domain",
+  "payoff": "The same fact found three times in three frames: August (modulo the prime above 2 every admissible p is one element, K.coding.safety_cannot_be_domain_only_for_all_primes), September (this), October (two is the only prime with structure, K.cyclotomic.two_is_the_only_prime_with_structure) -- and B.coding_lattice.same_condition names the condition: n | r - 1 is what FRI and SWIFFT both need.",
+  "provenance": [
+   {
+    "anchor": "**Rigidity versus threshold is Galois versus height**",
+    "commit": "936b62cd",
+    "date": "2026-09-20",
+    "file": "notes/HANDOFF_20260920_RANKCORE.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "(Rank-core) is rigidity in Z[zeta] and (K) is its survival at one prime. At r = 1 mod n the polynomial X^n - 1 splits completely and the matching criterion has no content over F_r: at 2 the uniformiser's ramification filtration is the fold tower, at r it is a unit. The condition that removes the valuation to induct on, n | r - 1, is the smooth-domain condition itself.",
+  "states": "M.transfer_mass_floor",
+  "status": "DERIV",
+  "verified_how": "orthocentre section 240 as summarised in the RANKCORE handoff section 3 (the factorisation (Rank-core)_r <=> (Rank-core)_0 on the stratum and no alias cores; the alias term is the second summand of (Match)_r); the name of (K) as a uniform effective Tate-Voloch bound for G_m^N is [S]."
+ },
  "K.cyclotomic.the_atom_generates_every_ground": {
   "concepts": [
    "C.fold",
@@ -1480,6 +1529,20 @@
   "domains": [
    "D.cyclotomic",
    "D.padic"
+  ],
+  "edges": [
+   {
+    "fence": "the October reflection-lane statement (the fold is the Frobenius only in characteristic 2) is the same diagnosis as September's (at r the uniformiser is a unit), reached on a different certificate; no deduction between them.",
+    "kind": "kin",
+    "provenance": [
+     {
+      "commit": "0434f463",
+      "date": "2026-10-04",
+      "file": "notes/lanes/drafts/DRAFT_refl4_20261002.md"
+     }
+    ],
+    "to": "K.cyclotomic.smoothness_is_what_kills_transfer"
+   }
   ],
   "holds_in": [
    "G.smooth"

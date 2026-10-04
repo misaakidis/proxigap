@@ -474,19 +474,26 @@
   "about": [
    "C.vanishing_sums",
    "O.TIV",
-   "O.K_kernel"
+   "O.K_kernel",
+   "C.manin_mumford"
   ],
-  "as_of": "2026-08-16",
+  "as_of": "2026-09-20",
   "provenance": [
    {
+    "anchor": "and the Dvornicich–Zannier statement was not obtained at all",
     "commit": "cb6edad8",
     "date": "2026-08-16",
     "file": "notes/LITSEARCH_TERNARY_CRITERION_20260816.md"
+   },
+   {
+    "commit": "936b62cd",
+    "date": "2026-09-20",
+    "file": "notes/HANDOFF_20260920_RANKCORE.md"
    }
   ],
   "scope": "Is the ternary criterion a known problem?",
-  "summary": "It IS the classical problem of sums of roots of unity vanishing modulo a prime (Dvornicich-Zannier). R96 reads them and finds the gap STRUCTURAL and doubly forced by the prize's own hypotheses -- so the literature names the object but does not close it.",
-  "verdict": "FOUND"
+  "summary": "CORRECTED 2026-10-04 (batch 93). The reference was FOUND (Dvornicich & Zannier, Arch. Math. 79 (2002) 104-108: sums of roots of unity vanishing modulo a prime -- verbatim the programme's ternary criterion), but its STATEMENT was never obtained: the 2026-08-16 note says 'the Dvornicich-Zannier statement was not obtained at all -- recorded as an action, not an input', and the earlier summary here ('R96 reads them') overstated that. The same paper was sought again on 2026-09-20 and was again paywalled. The decisive question (RANKCORE handoff section 3): does the modular Conway-Jones inequality adjoin the prime l to the divisors of N, giving k >= l at N = 2^m -- then no vanishing sum of fewer than r 2-power roots of unity is 0 mod a prime above r, every bounded-length (Match) instance transfers, and the mass gate is unnecessary -- or is it length against {p | N} only (vacuous at N = 2^m)? A MathSciNet/zbMATH review settles it in one line; called 'the single highest-value unresolved item in the safety half'. Asked twice, five weeks apart, not done.",
+  "verdict": "PARTIAL"
  },
  "L.effective_manin_mumford_for_the_prize": {
   "about": [

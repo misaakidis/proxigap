@@ -5398,3 +5398,35 @@ Hölder cut, run started 2026-09-20, result not banked), `Q.fold_loses_nothing_a
 the error side as (Core₂)/Conjecture I and, the day after, as `h¹ = 0` off symmetry — the corpus now holds all three with
 cross-pointers, so the next lane meets one statement, not three. `Q.reduction_adds_nothing_K` points at the one family where
 (K) is proved (the concurrency transfer below the mass floor) and at Conjecture IV, its October form.
+
+---
+
+## Batch 93 — 2026-10-04: orthocentre §§205–240 through the RANKCORE and LANES handoffs — a literature record corrected, and my own batch-90 figure superseded
+
+**Bound: notes.** `HANDOFF_20260920_RANKCORE.md` and `HANDOFF_20260920_LANES.md` (whole), orthocentre §207's (Q), §216 and
+§225.10 at their commits, and the August literature note `LITSEARCH_TERNARY_CRITERION_20260816.md` §1–§4. ~40 commits.
+
+**Correction of this backfill's own work (batch 90).** Batch 90 answered the margin question with Lane A's `2.74 C_1`
+(2.28 bits) from the proof chain note's `[X]` marker — and missed a **second** `[X]` marker on the same line, because the
+reading was truncated at 900 characters: orthocentre §225.10 (`e1229a20`, same day) counts the free base layer every pencil
+carries, which makes the **π-pencil** the known extremal, `3.97 C_1 = 2^125.09`, **margin 3.35× = 1.74 bits**.
+`M.answer_point_margin_hole_placed` is superseded by `M.answer_point_margin_pi_pencil` (filed under `G.prize_deployed`), the
+question's answer is rewritten with both steps, and the cause is recorded here: *a truncated read of a line that carries two
+corrections reads only the first.* Rule for the rest of this backfill: lines carrying `[X]` are read whole.
+
+**A literature record corrected.** `L.dvornicich_zannier` (banked 2026-08-16, verdict FOUND, *"R96 reads them"*) overstated
+its source: the August note says *"the Dvornicich–Zannier statement was not obtained at all — recorded as an action, not an
+input."* On 2026-09-20 the RANKCORE handoff sought the same paper again, hit the same paywall, and called it *"the single
+highest-value unresolved item in the safety half"*: whether the modular Conway–Jones inequality gives `k ≥ ℓ` at `N = 2^m`
+(then every bounded-length matching transfers and the mass gate is unnecessary). Verdict → PARTIAL, the decisive question
+written into the record, `about` extended to `C.manin_mumford`. **Asked twice, five weeks apart, never done** — the corpus
+now says so where the next lane will look.
+
+**Synthesis.** `K.cyclotomic.smoothness_is_what_kills_transfer` (Sep 20: at `r ≡ 1 mod n` the uniformiser is a unit and the
+matching has no content over `F_r`; the condition is the smooth-domain condition) is linked to its August and October twins —
+**the same diagnosis three times in three frames** (TIV, certificates, the reflection certificate) — and `about` the
+existing bridge `B.coding_lattice.same_condition` (FRI's `n | p−1` is SWIFFT's condition). `C.manin_mumford` now carries
+Tate–Voloch, under which (K) was named. Lam–Leung's claim gets its attribution precision: the matching form is
+Rédei–de Bruijn–Schoenberg (orthocentre §232's correction), the counting form Lam–Leung/Conway–Jones.
+`M.capacity_minus_symmetry` (§216) is linked `equivalent-to` the canonical answer point, so it cannot be counted as a second
+derivation. `Q.no_accident_in_characteristic_zero` names its first costume, §207's (Q).

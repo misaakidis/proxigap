@@ -205,6 +205,7 @@
    "G.prize_deployed"
   ],
   "holds_when": "rate 1/2, one field (A = 126.857), the answer point a* = 8193; the 2.740 C_1 family is the five-set pencil with a carrier root in every clique, GIVEN DISTINCTNESS of its certificates (1.348 C_1 with one carrier root, 1.643 C_1 with the root on the lifted five-set). A lower bound that can only move up as families are found; the safety half needs the matching upper bound (Step B: K_L <= 13.28 - E_F/C_1)",
+  "killed_by": "e1229a20",
   "kind": "INEQUALITY",
   "payoff": "Settles which number binds: 2.28 bits of room at the answer point on the families known by 2026-09-20, against which any new extremal family must be priced -- and explains the corpus's 3.8-vs-2.78 discrepancy as two census units, not two measurements.",
   "provenance": [
@@ -222,8 +223,9 @@
    }
   ],
   "read_depth": "NOTE",
-  "standing": "LIVE",
+  "standing": "SUPERSEDED",
   "status": "MEASURED",
+  "superseded_by": "M.answer_point_margin_pi_pencil",
   "symbols": {
    "C_1": {
     "range": "2^123.126 at the prize",
@@ -240,7 +242,57 @@
     "role": "horizon"
    }
   },
-  "verified_how": "Lane A A5.3, verified by hand by the orchestrating session (commit 35a0b98f, chain note section 3, marked [X] at the chain note, the chain handoff and orthocentre 207.4); the census-unit convention fixed in image note 46.0 (e2e42805), which identifies C(128,62) = 2^124.08 with margin 2.78 as 'a different convention, off by one bit = 26% of the margin'."
+  "verified_how": "Lane A A5.3, verified by hand by the orchestrating session (commit 35a0b98f, chain note section 3, marked [X] at the chain note, the chain handoff and orthocentre 207.4); the census-unit convention fixed in image note 46.0 (e2e42805), which identifies C(128,62) = 2^124.08 with margin 2.78 as 'a different convention, off by one bit = 26% of the margin'.",
+  "why_closed": "Superseded the same day it was established: orthocentre 225.10 (Lane A's audit) counts the free base layer every pencil carries, which makes the pi-pencil, not the five-set pencil, the known extremal at 3.97 C_1 = 2^125.09, margin 3.35x = 1.74 bits. Banked in batch 90 from the chain note's first [X] marker; the second marker, on the same line, was missed because the reading was truncated -- corrected in batch 93."
+ },
+ "M.answer_point_margin_pi_pencil": {
+  "area": "census",
+  "evidence": [
+   {
+    "commit": "e1229a20",
+    "file": "notes/THE_ORTHOCENTRE_THEOREM_20260918.md",
+    "kind": "COMPUTATION",
+    "measures": "the census of the pi-pencil at a* = 8193 with the free base layer counted",
+    "null": "the budget 13.28 C_1 = 6.54 C_0; the earlier five-set-pencil figure 2.74 C_1 counted the base layer as negligible",
+    "scale": "the prize instance n' = 128; closed forms from O026 162-164 with Lane A's audit",
+    "verdict": "3.97 C_1 = 2^125.09 known; margin 3.35x = 1.74 bits, room 9.31 C_1"
+   }
+  ],
+  "expr": "at a* = 8193: a pencil's census is C_0 (1 + sum_j lambda_j), the leading 1 the FREE base layer of every line; the pi-pencil (lambda_2 = 0.953, 5 lambda_2 = 0.317, lambda_3 = 0.031, C_0/C_1 = n'/(n'-r) = 2.0317) is the known extremal: 1.953 C_0 = 3.97 C_1 = 2^125.09;  budget B = 6.54 C_0 = 13.28 C_1;  margin B/1.953 C_0 = 3.35x = 2^1.74, room 9.31 C_1",
+  "holds_in": [
+   "G.prize_deployed"
+  ],
+  "holds_when": "rate 1/2, one field (A = 126.857), n' = 128, k' = 62 in the base-layer convention of section 225.10; a known LOWER bound on the extremal census (it can only rise as families are found); the safety half needs Step B's upper bound (the twisted layer), the base layer being free for every line",
+  "kind": "INEQUALITY",
+  "payoff": "The binding figure at the answer point as of 2026-09-20: 1.74 bits. Anything that raises the extremal census by a factor 3.35 refutes safety at 8193 -- the image note's ground-truth extrapolation of twists (4.8 C_1 at n' = 128, not evidence) already sits inside this window.",
+  "provenance": [
+   {
+    "anchor": "Known lower bound `1.953\\,C_0 = 3.97\\,C_1 = 2^{125.09}`, not `2.74\\,C_1`; margin `B/1.953 = 3.35× = 2^{1.74}`",
+    "commit": "e1229a20",
+    "date": "2026-09-20",
+    "file": "notes/THE_ORTHOCENTRE_THEOREM_20260918.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "MEASURED",
+  "symbols": {
+   "C_0": {
+    "range": "2.0317 C_1 at the prize",
+    "role": "free base-layer census of a pencil"
+   },
+   "C_1": {
+    "range": "2^123.126",
+    "role": "census unit binom(127,62)"
+   },
+   "a*": "O.rung",
+   "eps*": "O.eps_star",
+   "lambda_j": {
+    "range": "[0,1]",
+    "role": "layer weights of a pencil"
+   }
+  },
+  "verified_how": "Lane A's audit confirmed in orthocentre 225.10 (commit e1229a20, same day as A5.3); propagated as [X] markers into the chain note section 3, orthocentre 207 and the LANES handoff; image note 42.2 calls the pi-pencil 'the known extremal line' at 3.97 C_1."
  },
  "M.answer_point_margin_trajectory": {
   "area": "census",

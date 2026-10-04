@@ -1,4 +1,59 @@
 {
+ "M.capacity_minus_symmetry": {
+  "area": "orthocentre",
+  "edges": [
+   {
+    "kind": "equivalent-to",
+    "provenance": [
+     {
+      "commit": "4226d7a2",
+      "date": "2026-09-20",
+      "file": "notes/THE_ORTHOCENTRE_THEOREM_20260918.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.answer_point_corrected",
+    "verified_how": "a* = n/[G:H*] + 1 with [G:H*] = 128 gives delta* = 1 - rho - a*/n; a restatement, never an independent confirmation"
+   }
+  ],
+  "expr": "delta* = (1 - rho) - 1/[G : H*] - 1/n;  at the prize H* = mu_8192 (index 128 in the rotation group mu_{2^20}), delta* = 1/2 - 1/128 - 2^-20",
+  "holds_in": [
+   "G.prize_deployed"
+  ],
+  "holds_when": "given the staircase (M.staircase_junction) and its open inputs ((star)/(F), Step B, (K), (star')); H* the critical subgroup of the rotation group -- the largest whose clique census still fits the budget; '[P] given the staircase', the identification of the subtracted term as one over an index plus one point is the reading",
+  "kind": "IDENTITY",
+  "payoff": "Turns the slogan into a formula: the answer point sits one critical-subgroup index plus one point below capacity, and the index 128 is the fixed horizon mu_128 of M.answer_point_horizon_is_fixed -- the same number from the symmetry side.",
+  "provenance": [
+   {
+    "commit": "4226d7a2",
+    "date": "2026-09-20",
+    "file": "notes/THE_ORTHOCENTRE_THEOREM_20260918.md"
+   }
+  ],
+  "read_depth": "COMMIT",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "G": {
+    "range": "mu_n",
+    "role": "rotation group of the domain"
+   },
+   "H*": {
+    "range": "mu_{n/128} at the prize",
+    "role": "critical subgroup"
+   },
+   "delta*": "O.delta_star",
+   "n": {
+    "range": "2^20 at the prize",
+    "role": "block length"
+   },
+   "rho": {
+    "range": "1/2 at the prize",
+    "role": "rate"
+   }
+  },
+  "verified_how": "orthocentre 216 (4226d7a2), conditional on the staircase; it is M.answer_point_corrected (a* = 8193 = n/128 + 1) rewritten as 'capacity minus symmetry'."
+ },
  "M.contracted_two_term_lines": {
   "area": "orthocentre",
   "expr": "Theorem A: line l_D with syndrome series S_gamma(z) = (1 + gamma z^M) Lambda_D(z), |D| = s <= M - 1; at rung a = M + s its certificates are exactly T' = pi^{-1}(Y) minus D with Y containing pi(D), |Y| = N/M - 1, and gamma = -L_t / L_{t-M} read on Lambda_{pi^{-1}(Y)} = G(z^M)",

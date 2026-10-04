@@ -109,6 +109,7 @@
    "G.smooth"
   ],
   "object": "O.e_j",
+  "precise": "Attestations across frames: 416-A even pencils (R426, 2026-08-20); the wall-pair criterion N_a = N_{a+h} (NS1003 124); Theorem O's six-sine lemma, 'real Lam-Leung at 2^m' (2026-09-18); the phase matrix integrality, 'the half-polygon is a Z-basis' (281-A, 2026-09-25); the reflection certificate's matching theorem (Lucas L10.1, 2026-10-04). At 2-power order the content is elementary: {1, zeta, ..., zeta^{2^M - 1}} is a Q-basis because the minimal polynomial is X^{2^M} + 1. ATTRIBUTION (orthocentre 232, corrected twice): the structural matching form for signed sums -- a vanishing signed sum is a fixed-point-free involution pairing antipodal terms -- is Redei-de Bruijn-Schoenberg, not Lam-Leung, whose Remark 5.3 declines it; the counting statement k = sum a_j p_j is Lam-Leung / Conway-Jones.",
   "provenance": [
    {
     "commit": "dc98856e",
