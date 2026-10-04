@@ -1687,3 +1687,28 @@ valuation is **the sum over collision blocks of their chord valuations plus a bo
 configuration's distance from the merge locus, up to a constant depending only on `n_1`*; and the proof pattern is to run the digit ladder of Θ37 block by block, each rung a
 rotation derivative, until the first block whose rotation derivative does not fold to zero, which exists because the core's shadow does not vanish. What is not yet done is the
 bookkeeping that the block contributions never interfere (the carries between blocks), the content of Θ32.4. **The prize is not proved.**
+
+---
+
+## Θ39. The collapse law: a configuration is deep only if at most three points survive the collapse of its collision blocks `[P]` (2026-10-05; general, no cases)
+
+**Θ39.1 Setting** `[P]`. Let `Λ = Λ^{(4),sm}_k` and write its collision part as blocks `B` (classes of the relations `m(e_l − e_i) ∈ Λ`, `m` a power of two, any depths and characters) and
+its remaining generators as root-type relations among block representatives. Modulo `ε` the character and the depth are invisible: the `𝔽_2`-ideal of the coset is
+`I_Λ = (σ^γ − 1)_{γ∈Λ} ∋ (σ_l − σ_i)^{m}` for every collision pair, so `I_Λ` is contained in the ideal of the **collapsed locus** where every block is coincident. The fold of `G''` along
+`(Λ, χ)` is `≡ 0 \bmod ε` (content `≥ 2`, Θ36.2) iff `S ∈ I_Λ`; by the merge rule reduced modulo `ε`, `S_{n_1}(…, σ, σ, …) = c_σ^2S_{n_1−2}`, so on the collapsed locus
+> `S = ∏_B c_{σ_B}^{2⌊|B|/2⌋}·S_{n'}(\text{one representative per odd block, the free points})`,  `n' := \#\{\text{free points}\} + \#\{\text{odd blocks}\}` (odd).
+
+**Θ39.2 Theorem** `[P]`. `S_{n'} ≡ 0` for `n' ∈ \{1, 3\}` (`A_1 = A_3 = 0`) and `S_{n'} ≠ 0` for every odd `n' ≥ 5` (the receded vertex has a unit coefficient, Θ24.1). Hence:
+> **If the collapse leaves `n' ≥ 5` representatives and they satisfy no root relation on which `S_{n'}` vanishes, the content is `0` and `v(G''(P_k)) < n/2`. A configuration with
+> `v(G''(P_k)) ≥ n` (content `≥ 2`) therefore has `n' ≤ 3` — all but at most three of its points lie in even collision blocks — or its `n' ≥ 5` representatives form a root-blocked
+> configuration in the sense of Θ34–Θ35 (at least two root relations, or a curve satisfying the odd-cyclotomic pole conditions).**
+In particular a single couple, a single deeper collision, two couples with five free points, or any collision pattern covering at most `n_1 − 5` points, is shallow for every `n_1`.
+The near-certificate families (two blocks, `n' = 1`) and the pure-couple families with one free point (`n' = 1`) are exactly the deep ones the lanes see. This is the structural half
+of the pair-sum law: depth needs collisions that cover the configuration.
+
+**Θ39.3 What the carries must do** `[D]`. On a deep coset (`n' ≤ 3`) the first two digits of `−iG''` vanish on the coset and the third is `C + \text{fold}(R)` (Θ37.2), where `C` is the
+carry of the integer shadow and `R` the explicit second-rung polynomial. For couples the coset is not the merge locus, so the reduction of `R` to the coset goes through the couple
+chord law (Θ26.5, the factor `c_a` and the deformed bilinear form `B`), not the merge rule. The bookkeeping between blocks that Θ38.4 asked for is therefore confined to configurations
+with `n' ≤ 3`: the carries of at most three free representatives against the chord contents of the blocks. For `n' ≤ 3` the free representatives cannot by themselves make `S_{n'}`
+nonzero, so the content is decided by the block structure alone — the regime of Θ14 (block faces as products, Lemma E), now with the digit ladder of Θ37 as the tool for the
+partitions Θ14.7 left open. **The prize is not proved.**
