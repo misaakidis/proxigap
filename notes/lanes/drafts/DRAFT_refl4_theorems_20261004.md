@@ -1509,3 +1509,36 @@ of content `s_ε`; the shadow set of level `s` is `𝔖_s := \{m : v_ε(M_m) = s
 coset is one on which every level ties out to all orders; the property-S lattices of Θ29.2 are those whose depth patterns (`d_i = d_l` for a collision, `d` tied to a hole for a root
 relation) force the ties. The uniform statement to prove is therefore: *on every property-S depth pattern some level `s` has a unique minimum over `𝔖_s`* — the diagonal expansion's
 form of merge rigidity. **The prize is not proved.**
+
+---
+
+## Θ33. The shadow of the certificate in closed form: `G''` modulo `1 + i` for every `n_1` `[P]` (2026-10-04, last; general, no cases)
+
+**Θ33.1 Theorem** `[P]`. Let `ε = 1 + i`, `y_i = σ_i + σ_i^{−1}`, `e_k = e_k(y)`, and
+> `A := e_3e_{n_1−1} + e_2e_{n_1}`,  `Q_T := e_1e_{n_1−1} + e_{n_1}`  (the top blocks of `F` and `Q_1`, Θ27.0(a)).
+Then, in `𝔽_2[σ^{±1}] = ℤ[i][σ^{±1}]/(ε)`,
+> **`G'' ≡ Σ_{i=1}^{n_1} σ_i\,\dfrac{∂}{∂y_i}\big(A·Q_T\big) \pmod{1 + i}`.**
+*Proof.* `z_i = y_i + ε\,v_i` with `v_i = iσ_i − σ_i^{−1} = y_i + iε(σ_i + εσ_i^{−1})` (from `i − 1 = iε`, `−2 = iε^2`). Taylor-expand `Q_1(z) = Q_1(y + εv)` and `F(z)` to second order;
+the coefficients are integral because `F, Q_1` have degree `≤ 2` in each `y_i` (`∂_i^2` is even, mixed terms occur twice). With `D = Σv_i∂_i`, `D_2 = \tfrac12Σv_iv_j∂_i∂_j`:
+`G = 2FQ_1 + εD(FQ_1) + ε^2(F\,D_2Q_1 + Q_1\,D_2F) + O(ε^3)`, and `G'' = G/2 = iG/ε^2 = FQ_1 + iD(FQ_1)/ε − Σσ_i∂_i(FQ_1) + i(FD_2Q_1 + Q_1D_2F) + O(ε)`.
+Now `F ≡ A \bmod 2` and `Q_1 ≡ Q_T \bmod 2` (every lower block carries a power of `2`, Θ27.0(a)), `A` is homogeneous of `y`-degree `n_1 + 2` and `Q_T` of degree `n_1`; `D ≡ E := Σy_i∂_i`
+and `D_2 ≡ E_2 := \tfrac12(E^2 − E)` modulo `ε`; `E(FQ_1) ≡ (2n_1+2)AQ_T + (n_1−1)2n_1Q_T^2 ≡ 0 \bmod 2`, so `iE(FQ_1)/ε ≡ 0 \bmod ε`; and
+`F E_2Q_1 + Q_1E_2F ≡ \big[\tbinom{n_1}{2} + \tbinom{n_1+2}{2}\big]AQ_T = (n_1^2 + n_1 + 1)AQ_T ≡ AQ_T`. Collecting modulo `ε` (where `i ≡ 1`): `G'' ≡ AQ_T + Σσ_i∂_i(AQ_T) + AQ_T ≡ Σσ_i∂_i(AQ_T)`. ∎
+*Checks.* Inversion: `G''(σ^{−1}) = −G''(σ)` requires `Σ(σ_i − σ_i^{−1})∂_i(AQ_T) ≡ Σy_i∂_i(AQ_T) = (2n_1+2)AQ_T ≡ 0` ✓. The receded vertex `σ_1^4σ_2^3σ_3^2⋯σ_{n_1−2}^2σ_{n_1−1}σ_{n_1}^0`
+(unit coefficient, Θ24.1) can only come from the `y`-monomial `y_1^4y_2^3y_3^2⋯y_{n_1−2}^2y_{n_1−1}^3` of `AQ_T` (degree `2n_1 + 2` ✓) under `σ_2∂_2`, consistent with degrees.
+`n_1 = 1, 3`: `A = Q_T = 0` identically? no — for `n_1 = 3`, `A = e_3e_2 + e_2e_3 = 0` ✓ (`G_3 ≡ 0`).
+
+**Θ33.2 The deep-hole content splits off** `[P]`. With `e_{n_1−1} = e_{n_1}p`, `p := Σ_i y_i^{−1}`: `AQ_T = e_{n_1}^2(e_3p + e_2)(e_1p + 1)`, `∂_i(e_{n_1}^2) ≡ 0`, hence
+> **`G'' ≡ e_{n_1}^2·T`,  `T := Σ_iσ_i\,∂_i\big[(e_3p + e_2)(e_1p + 1)\big]`,**  and, with `P_m := Σ_iσ_i^m` and `σy = σ^2 + 1`, `σy^2 = σ^3 + σ^{−1}`, `σy^{−2} = σ^3/(σ^4 + 1)` over `𝔽_2`,
+> `T = (e_3 + e_1e_2)\,p^2P_1 + e_1^2p^2(P_1^2 + 1) + (e_1p^2 + p)(P_3 + P_{−1}) + e_1^2pP_1 + (e_3 + e_1e_2)Σ_i\dfrac{σ_i^3}{σ_i^4 + 1} + e_1P_1 + P_1^2 + 1`.
+Over `𝔽_2[t]/(t^n+1)` at an admissible point, `\operatorname{ord}_{t=1}y_i = 2` (`t^k + 1 = (t+1)(1 + ⋯ + t^{k−1})`, `k` odd), so `\operatorname{ord}(e_{n_1}^2) = 4n_1`: **the deep-hole
+content `v(∏c_i) = 4n_1` of the four-hole law is the Frobenius square `e_{n_1}^2 = e_{n_1}(σ^2)` in the shadow.** The initial form `e_1e_2 − e_3` of the collision (Θ27.0(b)) reappears as
+the coefficient of the hole term `Σσ_i^3/(σ_i^4+1)`.
+
+**Θ33.3 Consequences** `[P]`. (i) For every configuration with trivial small lattice,
+> **`v\big(G''(P_k)\big) = 4n_1 + \operatorname{ord}_{t=1}T(t^{k_1}, …, t^{k_{n_1}})`,**
+the exact valuation as the `(t+1)`-adic order of one explicit `𝔽_2`-rational function (Θ26.1(iii) in closed form; the shadow set `𝔖` of Θ32.2 is the support of `T` in the diagonal
+expansion). (ii) The shadow law of Θ26.1(v) reads: `s_ε(k) ≥ 1 ⟺ T(t^{k}) ≡ 0` in `𝔽_2[t]/(t^n + 1)` — one polynomial identity over `𝔽_2` per configuration, with no `2`-power
+content left in it. (iii) On a torsion coset `(Λ, χ)`, the first condition for a vanishing datum is `T ≡ 0 \bmod ε` on the coset: `T` is the `ε`-reduction of the fold, so the Hodge bound
+Θ26.3 and the chamber lemma Θ28.1 apply to `T` with the faces of `𝒩(T) ⊂ 𝒩(G'')`. The content-one shadow (the next digit) is obtained by carrying the same expansion to `O(ε^4)`.
+**The prize is not proved.**
