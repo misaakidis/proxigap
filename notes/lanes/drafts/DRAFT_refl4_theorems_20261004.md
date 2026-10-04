@@ -1,0 +1,254 @@
+# (Refl) at level 4 — the theorem map, the relation lattice, and the structural mechanism (lane Θ)
+
+*2026-10-04, lane proxigap-0b (sections Θ0–Θ9). Written beside the main draft `DRAFT_refl4_20261002.md` (§§1–97), the Lucas note
+`DRAFT_refl4_lucas_20261004.md` (L0–L13) and the Galois note `DRAFT_refl4_galois_20261004.md` (Γ0–Γ12); it writes to none of them.
+Brief: identify the known theorems that bear on the core problem, work in the most general mechanism, extend every subcase by
+induction, and take the limit at the prime as a series. **Symbolic only; nothing here is computed; no census.** Tags `[P] [T] [M] [C] [D] [X]`.
+**The prize is not proved.***
+
+---
+
+## Θ0. The core problem in one sentence, and the intuition `[P]`
+
+Fix the odd number `n_1 ≥ 5` of unpaired reflection pairs. The **universal certificate** `Φ = Φ_{n_1} ∈ ℤ[i][σ_1^{±1}, …, σ_{n_1}^{±1}]` is
+`G = Q_2\,τQ_1 + τQ_2\,Q_1 + 2(n_1−1)\,Q_1\,τQ_1` with `y_i = σ_i + σ_i^{−1}`, `τ: σ_i ↦ iσ_i`, `Q_1 = e_1a + b`, `Q_2 = e_3a + e_2b`, `(a, b)` the Pell
+vector of `∏_i(Y − y_i) = Y a(Y^2) + b(Y^2)` at `Y^2 = 2` (main draft §3, §5; Lucas L0–L2; normalisation of `lucas_ladder.py`). A **configuration**
+at horizon `n = 2^M` is `k ∈ K_n := \{k ∈ (ℤ/2n)^{n_1} : k_i ≡ 1 \pmod 4\}`, **admissible** iff `k_i ≢ k_l \pmod n` for `i ≠ l` (distinct Klein
+classes; `k_i + k_l ≡ 2 \pmod 4` makes `k_i ≡ −k_l` impossible). With `P_k := (ζ^{k_i})_i`, `ζ = ζ_{2n}`:
+
+> **(Core₂)**  `Φ_{n_1}(P_k) ≠ 0` for every admissible `k` at every horizon `n ≥ 32`.
+
+*Intuition.* `Φ(P_k) = Σ_{α ∈ 𝒜} Φ_α ζ^{α·k}` is a sum of roots of unity of `2`-power order with **fixed** integer coefficients and **moving**
+exponents. At `2`-power order the only vanishing sums are antipodal pairs (Lucas L10.1), so a certificate is an **antipodal matching of the
+monomials of `Φ`** by the exponent map `α ↦ α·k`. Two monomials can only be matched if their exponents collide, and a collision is a
+**linear relation among the positions `k_i` with small integer coefficients** (the difference `α − α'` of two exponent vectors of `Φ`). So:
+a configuration whose positions satisfy no small linear relation cannot be a certificate (Θ3); one that satisfies a few lies on a
+**structured family** — a torsion coset of the torus cut out by its own relations — on which `Φ` must vanish identically, and the family is the
+same at every horizon (Θ4); one that satisfies a full set of relations is pinned to a **bounded horizon** (Θ4). The whole problem is therefore the
+classification of the structured families of one fixed polynomial — and the conjecture is that the only ones are the **merge families**
+(antipodal pairs, `Φ_{n_1}(…, y, −y) = −(y^2−2)^2Φ_{n_1−2}`, down to `Φ_3 ≡ 0`), which admissibility forbids (Θ5). The `2`-adic machinery of the
+three lanes is the same statement read digit by digit: a relation at the horizon is an exact collision, a relation one fold down is a collision of
+the fold, and the content `s(k)` counts how many folds down the configuration is structured (Θ6–Θ7).
+
+---
+
+## Θ1. The theorem map `[P]` (standard results) / `[D]` (their fit)
+
+| known result | what it says here | gives | does not give |
+|---|---|---|---|
+| **Conway–Jones / Mann / Lenstra** (vanishing sums of roots of unity) | at conductor `2^{M+1}` every vanishing sum is antipodally balanced: Lucas L10.1 is the `p = 2` case (`Σ(p−2) = 0`) | the matching theorem L10.2, the reduced imbalance vector L11 | nothing about *which* matchings a fixed `Φ` admits |
+| **Lang–Laurent** (Manin–Mumford for `𝔾_m^N`; Laurent 1984, proofs via Galois descent `P ↦ P^ℓ`) | torsion points of `X = \{Φ = 0\}` lie in finitely many torsion cosets of subtori inside `X`; the `2`-power descent is the fold | finiteness of the structured families per `n_1` (§93, L9.3); the fold law is its Frobenius congruence `Φ(P)^2 ≡ Φ^{(2)}(P^2) \pmod 2` | the list of the cosets, and any bound |
+| **Schinzel** (cyclotomic factors of `F(x^{k_1}, …, x^{k_N})`), **Filaseta–Granville–Schinzel 2008**, **Dvornicich–Zannier 2007** | the dual statement: the `k` for which `f_k(t) := Φ(t^{k_1}, …, t^{k_{n_1}})` has a cyclotomic factor lie in finitely many sublattice cosets computable from the support of `Φ`; FGS is an algorithm | the finite "pattern types" of L10.3 are these cosets; the recursion "impose one small relation, restrict, recurse" is their algorithm specialised to `2`-power order (Θ4) | a proof that the list is the merge list |
+| **Beukers–Smyth 2002** (curves), **Aliev–Smyth 2012** (hypersurfaces) | isolated torsion points have order bounded in the degree | the shape of Θ4(ii); their bounds are Bézout-type and (corpus `L.effective_manin_mumford_for_the_prize`, Martinez) hopeless at the prize's ambient dimension | — ; Θ4 gives an elementary order bound for `2`-power torsion that needs no Bézout |
+| **Minkowski / Hadamard** (geometry of numbers) | the relation lattice `Λ_k` has index `n`; small vectors in it are rare for large `n`, and `n` divides the index of any full-rank sublattice of small vectors | the counting inequalities of Θ3, the order bound of Θ4 | — |
+| **Kummer / Lucas / Legendre** (carries) | digits of `\binom{e}{j}`; the fold law `(1+x)^{2m} ≡ 1 + 2x^m + x^{2m} \pmod 4` | the digit ladder (§66–§69), the Boolean order | the second digit at a non-colliding fold |
+| **Hensel / Newton polygon / Krasner** | `w_0` zeros in the disc; near roots live in ramified extensions | the zero accounting (L7–L9), §62–§63 | `e_n = 0` |
+| **Galois (cyclic `(ℤ/2n)^×`), Hilbert 90, normal basis** | the deck group `D_M`, isotypic components, `G'' = 2\cos(2π/n)·Z`, `Z ∈ ℚ(\cos 4π/n)` | Γ0–Γ2, L12–L13, §89, §97 | an inequality on `Z` (Γ7) |
+| **Chebotarev / Stickelberger** | which primes can divide `Z`: the completely split ones `p ≡ ±1 \pmod{n/2}` dominate | L12.3, §70 | characteristic `0` |
+| **Jensen / Mahler / Lawton; product formula** | `\log|N(G'')| = Σ_a \log|G''(P^a)| ≈ n·m(f_k) → n·m(Φ)`; `2^{v_π} ∣ N` | L6, §97.5 (= Θ6): `s ≤ \log_2 \max|σ(Z)|` for every non-certificate | nonvanishing |
+| **Bilu equidistribution** | Galois orbits of torsion points equidistribute on the subtorus they generate | the orbit `\{P^a\}` is the odd coset `P⟨P^2⟩` of the cyclic group on the monomial curve `T_k` (Θ2.4) | nothing: `T_k` moves with `k`, and `f_k` has degree `≈ 4dn ≫ n` |
+| **Weil / Bourgain–Glibichuk–Konyagin** | equidistribution of `Φ` on `μ_{2n}^{n_1} ⊂ 𝔽_q^{×n_1}` | the generic count at the prime (Θ7.2) | uniformity in `n_1` (L12.6) |
+
+The honest summary: every finiteness statement is known, every *identification* is open, and the identification is the algebra of one
+polynomial's monomial support (Θ4–Θ5), not a `2`-adic estimate.
+
+---
+
+## Θ2. The relation lattice: the matching theorem in lattice form `[P]`
+
+**Θ2.1 Support, degree, homogeneity.** Let `𝒜 := \{α : Φ_α ≠ 0\} ⊂ ℤ^{n_1}` and `d := \max_{α ∈ 𝒜, i}|α_i|`.
+(i) **`d ≤ 4`.** `(a, b)` are multilinear in `y` (each Pell step `(a,b) ↦ (b − ηa, 2a − ηb)` multiplies by one `y_j`), so `Q_1, Q_2` have degree `≤ 2`
+in each `y_i`, hence `≤ 2` in each `σ_i`; `τQ_1, τQ_2` likewise (`z_i = i(σ_i − σ_i^{−1})`); `G` is bilinear, so `≤ 4`.
+(ii) **`τΦ = −Φ`, hence `Σ_iα_i ≡ 2 \pmod 4` for every `α ∈ 𝒜`.** Under `τ`, `(y, z) ↦ (z, −y)`; `Q_1, Q_2` are odd in `y` (`a ↦ a`, `b ↦ −b` under
+`y ↦ −y`), so `Q_j ↦ τQ_j ↦ −Q_j` and `G ↦ −G`. Since `τ` multiplies `σ^α` by `i^{Σα_i}`, every monomial has `i^{Σα} = −1`. (This is "every
+exponent of `G''` is `2 \bmod 4`" of §63.1/§96.3 for all `n_1` at once.) Likewise `ι: σ ↦ σ^{−1}` gives `Φ_{−α} = −Φ_α`.
+(iii) Every difference `γ = α − α'` (`α, α' ∈ 𝒜`) lies in the **box** `B := [−2d, 2d]^{n_1}` and has `Σ_iγ_i ≡ 0 \pmod 4`.
+
+**Θ2.2 The relation lattice and its sign.** For `k ∈ K_n` put
+> `Λ_k := \{γ ∈ ℤ^{n_1} : γ·k ≡ 0 \pmod n\}`, `χ_k : Λ_k → \{±1\}`, `χ_k(γ) := (−1)^{(γ·k)/n}`.
+`Λ_k ⊇ nℤ^{n_1}` has index exactly `n` (the `k_i` are odd, so `γ ↦ γ·k \bmod n` is onto), and `χ_k` is a character. Since `(α − α')·k ≡ 0 \pmod n`
+means `ζ^{α·k} = χ_k(α−α')ζ^{α'·k}`, the matching theorem reads:
+> **`Φ(P_k) = Σ_{[α] ∈ 𝒜/Λ_k} \Big(Σ_{α' ∈ [α]} Φ_{α'}\,χ_k(α' − α)\Big)\,ζ^{α·k}`, with the `ζ^{α·k}` of distinct classes linearly independent over `ℚ`**
+(they are, up to sign, distinct elements of the basis `\{ζ^r\}_{0 ≤ r < n}` of `ℚ(ζ_{2n})`). Hence **`Φ(P_k) = 0` iff every twisted class sum vanishes.**
+This is L10.2 with the two relations `∼`, `⊥` replaced by one lattice and one character.
+
+**Θ2.3 The small lattice.** Let `Λ_k^{sm} := ⟨Λ_k ∩ B⟩` (the sublattice generated by the relations with coefficients in the box) and
+`j(k) := \operatorname{rank} Λ_k^{sm}` — the **depth** of the configuration. Two monomials are in the same class iff `α − α' ∈ Λ_k ∩ B ⊂ Λ_k^{sm}`, and
+conversely `Λ_k^{sm} ⊂ Λ_k`; so **the classes of `𝒜` modulo `Λ_k` are the classes modulo `Λ_k^{sm}`, and the twisted class sums depend only on the finite
+datum `(Λ_k^{sm}, χ_k|_{Λ_k^{sm}})`.** The set of such data (a lattice generated by vectors of `B`, with a character) is finite and independent of `n`: these
+are the "pattern types" of L10.3, and Schinzel's sublattice cosets.
+
+**Θ2.4 The Galois orbit is the odd coset.** For `a` odd, `P_k^a = P_k·(P_k^2)^{(a−1)/2}`, so the Galois orbit of `P_k` is `P_k⟨P_k^2⟩`, the odd half of the
+cyclic group `⟨P_k⟩ = T_k[2n]` on the monomial curve `T_k = \{(t^{k_i})_i\}`; `f_k(t) = Φ|_{T_k}` and `(Core₂)` is `t^n + 1 ∤ f_k`. The orbit is where
+the norm lives (Θ6); it never leaves the curve, which is why equidistribution gives nothing (Θ1).
+
+---
+
+## Θ3. The base case and its extension: relation-free configurations, and the strata `[P]`
+
+**Θ3.1 Relation-free theorem** `[P]`. *If `Λ_k ∩ (𝒜 − 𝒜) = \{0\}` — no two monomials of `Φ` collide or are antipodal under `k` — then `Φ(P_k) ≠ 0`,
+and the reduced imbalance vector of L11 is a signed copy of the coefficient vector of `Φ`: every `D_r` is a single `±Φ_α` or `0`.* Proof: every class is a
+singleton with no antipodal partner, and `Φ_α ≠ 0` on `𝒜`. ∎ Consequently the content is `s(k) = 0` (the content of `G''` is `1`: its shadow is nonzero), so
+`v(G''(ζ)) < n` — the relation-free configurations are inside the shallow regime of L7.1, with the shallowness now read off `k` and the support of `Φ`
+alone. *(Answer to the 2-adic lane's question (i): yes — in the `t`-basis every reduced coefficient is one coefficient of `Φ`; in the Chebyshev basis of
+§97 the coefficients of `P_k` are the Dirichlet partial sums of those, and `(Core₂)` is then literally "`Φ ≢ 0`".)*
+
+**Θ3.2 How rare a relation is** `[P]` (Minkowski-type count). Fix `γ ∈ B ∖ \{0\}` with `Σγ_i ≡ 0 \pmod 4`, write `k_i = 1 + 4κ_i`, `κ ∈ (ℤ/\tfrac n2)^{n_1}`,
+`Σγ_i = 4s`. Then `γ·k ≡ 0 \pmod n ⟺ γ·κ ≡ −s \pmod{n/4}`, and the map `κ ↦ γ·κ \bmod n/4` has image `g'·ℤ/(n/4)` with `g' = \gcd(γ_1, …, γ_{n_1}, n/4) ≤ 2d`
+and fibres of size `|K_n|·4g'/n`. Hence
+> **`\#\{k ∈ K_n : γ ∈ Λ_k\} ≤ |K_n|·\dfrac{8d}{n}`,  and  `\#\{k ∈ K_n : Λ_k ∩ (𝒜−𝒜) ≠ \{0\}\} ≤ |K_n|·\dfrac{4d\,|(𝒜−𝒜)∖0|}{n} ≤ |K_n|·\dfrac{4d\,((4d+1)^{n_1}−1)}{n}`.**
+So the relation-free configurations are a positive fraction of `K_n` as soon as `n > 4d\,|(𝒜−𝒜)∖0|`; with the crude box in place of the true difference set
+this threshold is `≈ 16·17^7 ≈ 2^{32.6}` for `n_1 = 7`, i.e. **the horizon `64` of every census is deep inside the structured regime** (each configuration
+there carries on the order of `|𝒜−𝒜|/n` small relations — this is why near-certificates exist at `64` and why no census there sees the generic regime), and
+**the prize horizon `n ≈ 2^{31}` sits at the crossover**: how much of `K_n` is trivially safe there is decided by the true size of `𝒜 − 𝒜`, a property of the
+support of `Φ_7` (not computed here; see Θ9).
+
+**Θ3.3 The strata and their geometric decay** `[P]` (the induction to all depths). For `j ≥ 1`, `j(k) ≥ j` needs `j` linearly independent vectors
+`γ^{(1)}, …, γ^{(j)} ∈ Λ_k ∩ B`. For a fixed independent `j`-tuple, the map `κ ↦ (γ^{(i)}·κ)_i \bmod n/4` has image containing `D·(ℤ/\tfrac n4)^j`, `D` the
+gcd of the `j × j` minors, so its fibres have size `≤ |K_n|·(4D/n)^j ≤ |K_n|·(8d\sqrt j/n)^j` (Hadamard). With at most `|B|^j` tuples,
+> **`\#\{k : j(k) ≥ j\} ≤ |K_n|·ρ_n^{\,j}`, `ρ_n := 8d\sqrt{n_1}\,|B|/n`:** the depth strata decay geometrically, uniformly in the horizon.
+This is the "extend the subcase to infinity" of the brief: the base case (`j = 0`, Θ3.1) is the whole of `K_n` up to a geometric tail, and the tail is where
+the problem lives.
+
+**Θ3.4 On a stratum the problem is the same problem in fewer variables** `[P]`. For `k` of depth `j` with datum `(Λ, χ)`, let `𝕋_{Λ,χ} := \{σ : σ^γ = χ(γ)\ ∀γ ∈ Λ\}`,
+a torsion coset of a subtorus of dimension `n_1 − j`, and `Φ_{Λ,χ} := Φ|_{𝕋_{Λ,χ}}`, whose monomials are the classes and whose coefficients are the twisted
+class sums. Then `P_k ∈ 𝕋_{Λ,χ}`, `Φ(P_k) = Φ_{Λ,χ}(P_k)`, and **`P_k` is relation-free for `Φ_{Λ,χ}`** (its remaining relations are not in the box, by
+definition of `Λ^{sm}`; the class structure modulo `Λ_k` and modulo `Λ` coincide by Θ2.3). Hence, by Θ3.1 applied on the coset torus:
+> **`Φ(P_k) = 0 ⟺ Φ_{Λ,χ} ≡ 0`, i.e. `𝕋_{Λ,χ} ⊂ X`.**
+*(Answer to the 2-adic lane's question (ii): yes, the recursion "impose a small relation, restrict" terminates in one step once all small relations are
+imposed at once, and the only two outcomes are a relation-free restriction with `Φ_{Λ,χ} ≢ 0` — no certificate — or a torsion coset inside `X`. The merge
+cosets are the known cosets of the second kind; the theorem to prove is that there is no other kind meeting the admissible locus (Θ5). No `2`-adics enter.)*
+
+---
+
+## Θ4. The dichotomy: structured family or bounded horizon `[P]`
+
+**Θ4.1 Admissibility in lattice terms** `[P]`. `k` is admissible iff `e_l − e_i ∉ Λ_k` for all `i ≠ l`; since `e_l − e_i ∈ B`, iff **`e_l − e_i ∉ Λ_k^{sm}`**. (A
+relation `e_l − e_i` with `χ = +1` is a coincidence `σ_l = σ_i`, with `χ = −1` an antipodal pair `σ_l = −σ_i`; both are the same Klein class.)
+
+**Θ4.2 The dichotomy** `[P]`. Let `k` be an admissible certificate at horizon `n`. Then one of:
+> **(a)** `j(k) < n_1`: `P_k` lies on the **positive-dimensional** torsion coset `𝕋_{Λ_k^{sm}, χ_k} ⊂ X` (Θ3.4), a structured family cut out by relations with
+> coefficients in `B`, containing no `e_l − e_i` (Θ4.1); the family is independent of `n` and meets the admissible locus at every horizon from its conductor on.
+> **(b)** `j(k) = n_1`: `Λ_k^{sm}` has full rank, so `[ℤ^{n_1} : Λ_k^{sm}]` is finite and, because `Λ_k^{sm} ⊂ Λ_k` and `[ℤ^{n_1} : Λ_k] = n`,
+> **`n \mid [ℤ^{n_1} : Λ_k^{sm}] = \gcd(\text{maximal minors of a generating matrix}) ≤ (2d)^{n_1}\,n_1^{n_1/2}`.**
+*Proof of (b).* The index of a lattice is multiplicative in a chain, and the index of a full-rank lattice generated by vectors with entries `≤ 2d` is the gcd
+of its maximal minors, each bounded by Hadamard. ∎ *This is an elementary effective Lang–Laurent for `2`-power torsion: the isolated torsion zeros of `Φ_{n_1}`
+have order at most `2(2d)^{n_1}n_1^{n_1/2}`, with no Bézout, no height, no `2`-adics.* For `n_1 = 7`, `d = 4` the crude value is `8^7·7^{3.5} ≈ 2^{30.8}`; the
+true index of a lattice of small relations (entries mostly `0, ±1`) is far smaller, and the merge lattice (disjoint `e_l − e_i`) has index `2^{(n_1−3)/2}`,
+conductor `8`. So **at every horizon beyond the index bound, every certificate is on a structured family**, and the families are finitely many (Lang–Laurent,
+or directly: finitely many data `(Λ, χ)` with generators in `B`).
+
+**Θ4.3 What a census can and cannot see** `[D]`. A structured family `(Λ, χ)` is visible at horizon `n'` iff the congruences `γ·k' ≡ n'·[χ(γ) = −1] \pmod{2n'}`
+(`γ` over generators) have an admissible solution; this fails below a conductor that divides `8·(\text{exponent of the torsion of } ℤ^{n_1}/Λ)`. The merge
+families have conductor `8`; a sporadic family with a generator of coefficient `2d` could first appear at `n' ≈ 2d·8`. The exhaustive census at `64` (Γ3) and the
+samples at `128` (§84) therefore exclude sporadic families of conductor `≤ 128` and isolated points of order `≤ 128`; they say nothing about families of higher
+conductor or isolated points of order up to the index bound. **This is why the prize needs the classification, not a census** — and why the classification is
+a finite, horizon-free question about the support of `Φ_{n_1}`.
+
+---
+
+## Θ5. The structural mechanism: merge rigidity, and the induction on `n_1` by slicing `[C]`/`[P]` (rank one)/`[D]`
+
+**Θ5.1 The conjecture.** **(MR_{n_1})** *Every datum `(Λ, χ)` with `Λ` generated by vectors of `B` and `Φ_{Λ,χ} ≡ 0` has `e_l − e_i ∈ Λ` for some pair `i ≠ l`.*
+By Θ3–Θ4, **(MR_{n_1}) ⟹ (Core₂) at every horizon**, with the isolated points covered by Θ4.2(b) at full rank. It is the user's thesis "no non-symmetric
+coincidence in characteristic zero" as a statement about one polynomial: *the only torsion cosets of `X_{n_1}` that avoid the diagonals `σ_l = ±σ_i` are empty.*
+Known: `(MR_3)` (`Φ_3 ≡ 0`, vacuous), `(MR_5)` (the factorisation `Φ_5 = ∏(σ_i + σ_l)·𝒮` with `v(𝒮) = 20` constant: a coset in `X_5` avoiding the diagonals
+would lie in `\{𝒮 = 0\}`, whose `2`-power torsion points all have `v(𝒮) = 20 < ∞`; main draft §4), and codimension one for every `n_1` whose folded cores
+are irreducible with symmetric Galois group (Γ5): a codimension-one torsion coset is a binomial factor `σ^γ − ε` of `Φ`, which would split every
+specialisation `f_k` — so **sporadic cosets have codimension `≥ 2`** `[D]`.
+
+**Θ5.2 The slicing induction** `[P]` (the step), `[D]` (what it yields). Let `(Λ, χ)` be a datum for `Φ_{n_1}` with `Φ_{Λ,χ} ≡ 0` and `e_l − e_i ∉ Λ` for all pairs.
+Slice the coset `𝕋 = 𝕋_{Λ,χ}` by the merge hyperplane `H_{il} = \{σ_l = −σ_i\}`: `𝕋 ∩ H_{il}` is the coset of `Λ' := Λ + ℤ(e_l − e_i)` with `χ'(e_l − e_i) = −1`
+(nonempty and well defined when `ℚ(e_l − e_i) ∩ Λ = 0`; otherwise the pair is *linked at a lower fold*, see Θ5.4). On it, by the merge rule,
+`0 ≡ Φ_{n_1} = −c_i^2\,Φ_{n_1−2}(\text{the other } n_1 − 2 \text{ points})`. Two cases.
+- **Deep-hole case:** `c_i ≡ 0` on `𝕋 ∩ H_{il}`, i.e. `σ_i^4 = −1` there: `4e_i ∈ Λ'` with `χ'(4e_i) = −1`, so `Λ ∋ (4 + m)e_i − m\,e_l` for some `m`.
+- **Generic case:** `Φ_{n_1−2} ≡ 0` on the projection of `𝕋 ∩ H_{il}` to the other coordinates, a torsion coset with datum `(Λ' ∩ ℤ^{S}, χ')`,
+  `S = [n_1] ∖ \{i, l\}`. By `(MR_{n_1−2})` it contains some `e_{l'} − e_{i'}`, `\{i', l'\} ⊂ S`; hence
+  > **`Λ ∋ u_{il} := (e_{l'} − e_{i'}) − m\,(e_l − e_i)` for some integer `m ≠ 0`** (`m = 0` would contradict admissibility).
+So **`(MR_{n_1−2})` implies: for every pair `(i, l)`, an admissible vanishing lattice `Λ` of `Φ_{n_1}` contains either a deep-hole vector `(4+m)e_i − m e_l` or a
+linked vector `u_{il}` joining `(i, l)` to a disjoint pair.** The induction is exact (polynomial identities on cosets), uses no valuation, and is
+uniform in the horizon. What remains is a finite **lattice problem per `n_1`**: show that no lattice `Λ ⊂ ℤ^{n_1}` generated by vectors of `B`, free of all
+`e_l − e_i`, can carry a deep-hole or linked vector for *every* one of the `\binom{n_1}{2}` pairs.
+
+**Θ5.3 Rank one is settled by this** `[P]`. If `Λ = ℤw`, a linked vector for the pair `(i, l)` forces `w ∝ (e_{l'} − e_{i'}) − m(e_l − e_i)`, support exactly
+`\{i, l, i', l'\}`; a deep-hole vector forces support `\{i, l\}` (or `\{i\}`). Since `n_1 ≥ 5`, choose a pair `(a, b)` disjoint from `\operatorname{supp} w`: its
+own vector must contain `\{a, b\}` in its support, a contradiction. ∎ (Agrees with Γ5, by a different route.)
+
+**Θ5.4 Rank `≥ 2` and the two things to settle** `[D]`. (i) *The linking graph.* For `Λ` of rank `r`, the `\binom{n_1}{2}` vectors `u_{il}` all lie in the
+`r`-dimensional space `V = Λ ⊗ ℚ`, each with support of size `4` containing its own pair; for `r = 2` and `n_1 = 7` three pairwise disjoint pairs give three
+vectors with pairwise different `2`-coordinate "heads" in a `2`-dimensional space — a finite linear-algebra statement that I expect to close by hand (the
+Galois lane's brief). For `r ≥ 3` the dimension count alone is not enough and the character `χ` must be used (the signs of the merged coefficients). (ii) *The
+linked-at-a-lower-fold pairs* `ℚ(e_l − e_i) ∩ Λ ≠ 0`, i.e. `m(e_l − e_i) ∈ Λ`: on `𝕋` the points `i, l` collide `\log_2 m` folds down — these are exactly the
+**quarter-turn couples** of the near-certificates (Γ9–Γ11: `σ_l = ±iσ_i^{±1}`, `2(e_l ∓ e_i) ∈ Λ`), and the deep-hole case is their rung-`4` shadow. The
+slicing gives nothing for such a pair; the induction must slice by a pair that is *not* a couple, and a configuration all of whose pairs are couples has
+at most two Klein classes, hence is inadmissible for `n_1 ≥ 5`. **So the sporadic lattices to exclude are those in which every pair is either a couple
+(linked below the horizon) or linked through a disjoint pair — the exact lattice shape of a near-certificate, and the shape the `2`-adic lanes meet as
+"the only way to cancel many digits is to be close to a symmetric configuration" (Γ11.3).** The two pictures are the same object: a near-certificate is a
+configuration whose small lattice *almost* satisfies `(MR)`'s hypothesis.
+
+---
+
+## Θ6. The inequality: content is bounded by the size of `Φ`, and the rung series `[P]`/`[D]`
+
+**Θ6.1 Product formula** `[P]` (recorded by the 2-adic lane as §97.5 in the horizon-field form, independently). `N_{K/ℚ}(G''(ζ)) = ∏_{a \text{ odd}} G''(P_k^a)` is a
+nonzero integer when `G''(ζ) ≠ 0`; the prime above `2` is totally ramified of degree `n`, so `2^{v_π(G''(ζ))} \mid N`; and `|G''(P^a)| ≤ \|Φ\|_∞ := \sup_{(S^1)^{n_1}}|Φ|`
+in every real embedding. Hence **`v_π(G''(ζ)) ≤ n\log_2\|Φ\|_∞`, i.e. `s(k) ≤ \log_2\|Φ_{n_1}\|_∞` for every non-certificate.** The uniform target
+"`s(k) ≤ L(n_1)`" of §96.2 / L11.3 is therefore **equivalent** to `(Core₂)`, with `L = \log_2\|Φ\|_∞` (a number of order `n_1\log n_1`, the log of the sum of
+the `|Φ_α|`); it is a restatement of nonvanishing, not an extra hypothesis — and Jensen–Lawton (L6) say the norm is `≈ e^{n\,m(Φ)}` with almost all of it at odd
+primes: the `2`-part is the small structured piece.
+
+**Θ6.2 The rung series** `[D]`. In the zero accounting (L7–L9) the horizon valuation is
+> `v_π(G''(ζ)) = Σ_{m < n} φ(2m)\,e_m + (\text{attached and outside roots}) + \infty·[e_n > 0]`,
+a series over the fold tower `m = 1, 2, 4, …, n/2` whose `m`-th term is the number of exact zeros on rung `m` — for `n_1 = 5` exactly `m·\#\{(i,l) : 2^{v_2(k_i−k_l)} = m\}`
+plus the fixed bottom `20`. In the lattice language the rung-`m` zeros are the relations of the **fold tower** `Λ_k^{(r)} := \{γ : γ·k ≡ 0 \pmod{n/2^r}\}`,
+`Λ_k = Λ_k^{(0)} ⊂ Λ_k^{(1)} ⊂ ⋯`: a pair `e_l ∓ e_i ∈ Λ_k^{(r)} ∖ Λ_k^{(r−1)}` is a collision `r` folds down, worth `n/2^r` zeros. Summing the geometric series,
+`Σ_{m<n} m\,e_m ≤ \binom{n_1}{2}·\tfrac n2 + \text{bottom}`, so the pair-collision part of the content is at most `\binom{n_1}{2}/2` — the same order as Θ6.1 —
+and the whole difficulty is the top term: **`e_n = 0` is the statement that `Λ_k^{(0)} ∩ B` carries no vanishing datum**, Θ3–Θ5 again. The "block law" of §66.4 (each
+rung fires at most one block of its own size, so the carries of all lower rungs sum to `1 + 2 + ⋯ + n/2 < n` and cannot reach the horizon column) is the
+`2`-adic form of the same series; it fails as stated (the near-certificates have `v > 3n`) because a rung can fire several blocks — one per collision — and
+because couples (Θ5.4) fire half-fold blocks.
+
+---
+
+## Θ7. The limit at the prime `[D]`/`[C]`
+
+**Θ7.1 At the prime `2`** (the only prime with structure, L12.4). The series Θ6.2 is the count of zeros of `f_k` inside the horizon disc, rung by rung; the
+induction over rungs is the fold induction `H(m) ⟹ H(2m)` of `REFL4_WHAT_TO_PROVE` §5, and its top term is the lattice statement. Nothing new here beyond the
+identification; the two lanes' digit machinery computes exactly this series.
+
+**Θ7.2 At an odd prize prime** `q ≡ 1 \pmod{2n}`, `𝔮 \mid q` of degree one. Write `E_q := \#\{k ∈ K_n \text{ admissible} : Φ(P_k) ≡ 0 \pmod 𝔮\}`, the count the
+prize needs for the reflection family (the layer-2 safety residue of the scoreboard). Stratify by depth:
+> **`E_q = Σ_{j ≥ 0} Σ_{k ∈ S_j} \big[Φ_{Λ_k^{sm},χ_k}(P_k) ≡ 0 \bmod 𝔮\big]`, `|S_j| ≤ |K_n|ρ_n^{\,j}`.**
+On `S_0` the value is a sparse polynomial in `ζ` with all exponents distinct modulo `n` evaluated in `𝔽_q`: no cancellation is structural, and the expected
+count is `|S_0|/q` (this is Conjecture IV restricted to the relation-free stratum, where it is most plausible — the monomials are independent characters of
+the group `μ_{2n}`); on `S_j` the restricted polynomial has fewer monomials and the same heuristic gives `|S_j|/q` unless `Φ_{Λ,χ} ≡ 0`, which `(MR)` forbids on
+admissible data. Hence, under `(MR_{n_1})` and per-stratum equidistribution,
+> **`E_q ≈ \dfrac{|K_n|}{q}\,Σ_j \dfrac{|S_j|}{|K_n|} = \dfrac{|K_n|}{q}`**, with the structured strata contributing a geometrically decaying correction
+> `≤ |K_n|ρ_n^{\,j}/q` at depth `j` — **a geometric series whose sum is the generic count and whose terms are the only places where a characteristic-zero certificate
+> could hide** (and, by Θ4, only at depth `j ≥ 2` and, beyond the index bound, only on a structured family).
+This is L12.6's `B_q` with the configuration space cut into the strata of Θ3.3; the accidents of a *given* configuration (L6, L12.3: primes `p ≡ ±1 \pmod{n/2}`
+dividing `Z`) are the fibres of the same sum over `q`. What it needs: `(MR_{n_1})` (Θ5) and the per-stratum equidistribution, uniform in `n_1` — the latter is
+the sum–product regime of L12.6 and is not addressed here.
+
+---
+
+## Θ8. What this lane proposes to the three lanes `[D]`
+
+- **2-adic lane (§§66–97):** the relation-free stratum is the clean form of the shallow regime (Θ3.1); the content bound is equivalent to `(Core₂)` (Θ6.1, your
+  §97.5); the near-certificates are configurations whose small lattice has every pair either a couple or linked (Θ5.4) — a lattice-shape statement that might
+  replace the cascade bound of Γ11.5(c).
+- **Lucas lane (L0–L13):** Θ2.2 is L10.2 with one lattice and one character; Θ4.2(b) sharpens L10.3's "isolated points of bounded order" to `n \mid [ℤ^{n_1}:Λ_k^{sm}]`
+  with the Hadamard bound; the rung series Θ6.2 is your zero accounting in lattice form.
+- **Galois lane (Γ0–Γ12):** Θ5.2–Θ5.4 is a finite problem in your brief (abstract algebra, no `2`-adics): classify the lattices `Λ ⊂ ℤ^7` generated by vectors
+  of `[−8, 8]^7`, free of all `e_l − e_i`, in which every pair `(i, l)` carries a deep-hole vector `(4+m)e_i − m e_l`, a couple vector `m(e_l ∓ e_i)`, or a linked
+  vector `(e_{l'} − e_{i'}) − m(e_l − e_i)`; rank one is Θ5.3, rank two is three vectors in a plane. Any such lattice is a candidate sporadic family and must be
+  tested against `Φ_7` symbolically (the merged coefficients); none, and `(MR_7)` follows from `(MR_5)`.
+
+## Θ9. Status
+
+Proved here: Θ2 (lattice form of the matching theorem, `d ≤ 4`, `Σα ≡ 2 \bmod 4` for every `n_1`), Θ3.1–Θ3.4 (relation-free theorem, the counting
+inequalities, the one-step reduction on a stratum), Θ4.1–Θ4.2 (the dichotomy and the elementary order bound), Θ5.2 (the slicing step), Θ5.3 (rank one),
+Θ6.1 (the content bound, also §97.5). Conjectured: `(MR_{n_1})` (Θ5.1); the per-stratum equidistribution (Θ7.2). Not done: the support `𝒜` of `Φ_7` and
+the true sizes of `𝒜 − 𝒜` and of the lattice indices (all crude bounds above are at the prize scale, `2^{31}`–`2^{33}`, and the true values are expected far
+below — this is the one place where a symbolic computation of the support would sharpen a theorem); the rank-`≥ 2` case of Θ5.4.
+**Nothing here bounds anything at the prize parameters. The prize is not proved.**
