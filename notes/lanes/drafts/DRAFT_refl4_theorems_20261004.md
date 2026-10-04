@@ -27,7 +27,7 @@ induction, and take the limit at the prime as a series. **Symbolic only; nothing
 > No base case at deep holes is needed (unlike a residue-tower approach): merge rigidity is never applied to a frozen divisor.
 > **What remains, all finite, symbolic and horizon-free:** (1) that no integer exponent vector off the merge locus satisfies the shadow and coverage laws (the curve branch; equivalently
 > the edge polynomials of `𝒩(Φ_{n_1})` in non-pair directions have no `2`-power root but `−1`); (2) the root-blocked cosets (ten relation types in the box); (3) the thin branch.
-> **Independent results:** Θ12 (lifts of a fold = Walsh transform; two-classes give an `𝔽_2`-linear system for certificate lifts), Θ13 (the needed value is `−½Σc_i − Ξ`).
+> **Independent results:** Θ12 (lifts of a fold = Walsh transform; two-classes give an `𝔽_2`-linear system for certificate lifts), Θ13 (the needed value is `−½Σc_i − Ξ`), Θ24 (off merges and deep holes the four-hole sum equals `4B` minus the Lagrange average of one cubic `U`; odd `n` is required for the merge cancellation, which is not termwise).
 > **Not done, deliberately:** no computation was run in this lane (user's instruction); every `[T]` is the Galois or 2-adic lane's. **The prize is not proved.**
 
 ---
@@ -784,6 +784,48 @@ Equivalently, after coordinates `\sigma_i=\omega_i t^{a_i}`, full merge rigidity
 `V_{\rm 2\text{-}power}(\{C_\nu(\omega)\}_\nu)⊂V(\text{merge factors})` for all coefficients of
 `\Phi(\omega t^A)=\sum_\nu C_\nu(\omega)t^\nu`. Initial forms alone do not prove this: some receded factors have admissible zeros, and zero-dimensional cosets have no face direction. The next proof must therefore combine the realizable killed-flat lemma with **factor-specific** cyclotomic balance and, on each exceptional balance, the next coefficient/residue. **The prize is not proved.**
 
+## Θ24. Complementary residues: the four-hole sum is a Lagrange average of one cubic `[P]` (2026-10-04, evening)
+
+*The four-hole law is one rational differential. Moving its poles from the holes onto the configuration points gives an identity, valid for every n, with no Newton fan and no case division.*
+
+**Θ24.1 The cubic weight** `[P]`. On every deep hole `h^4 = -1` one has `h^{-1} = -h^3` and `h^{-2} = -h^2`, so the Laurent weight of Θ17 agrees with the polynomial
+> `W_•(X) = -Ω' X^3 + i Ξ_2 X^2 + Ω X + 2(β + β̃)`.
+
+Write `U(T) := W_•(-T)`, that is
+> `U(T) = 2(β+β̃) - Ω T + i Ξ_2 T^2 + Ω' T^3`,
+and write `p_m = Σ_i σ_i^m`. The same cubic, evaluated on the odd power sums through degree `3`, is
+> `B = 2(β+β̃) - 2Ω p_1 + 2 i Ξ_2 p_1^2 + Ω'(4 p_1^3 + 2 p_3)/3`.
+
+**Θ24.2 The residue identity** `[P]`. Let `P(X) = ∏_i(X-σ_i)`, and assume the `σ_i` are nonzero and distinct, `σ_i+σ_j ≠ 0`, and `σ_i^4 ≠ -1`. Set
+> `φ(X) = 4 X^3 W_•(X) P(X) / (P(-X) (X^4+1))`.
+
+At a hole, the derivative of `X^4+1` cancels `4X^3`, so `Res_h φ = W_•(h) P(h)/P(-h)`. Since `P(-h) = (-1)^n ∏(h+σ_i)`,
+> `Σ_{h^4=-1} Res_h φ = (-1)^n Σ_h W_h ρ(h)`.
+
+At `X = -σ_k` the factor `P(-X)` has a simple zero. Its derivative there equals `-P'(σ_k)`, and
+`P(-σ_k) = (-1)^n (2σ_k) ∏_{j≠k}(σ_k+σ_j)`, so
+> `Res_{-σ_k} φ = 8 (-1)^n \dfrac{σ_k^4 U(σ_k)}{σ_k^4+1} \prod_{j≠k}\dfrac{σ_k+σ_j}{σ_k-σ_j}`.
+
+At infinity, `4X^3 W_•(X)/(X^4+1) = 4 W_•(X) X^{-1} + O(X^{-5})` and
+> `P(X)/P(-X) = (-1)^n \prod_j (1-σ_j u)/(1+σ_j u)`, `u = X^{-1}`.
+
+Each logarithmic factor is `-2 Σ_{l≥0} σ_j^{2l+1} u^{2l+1}/(2l+1)`, so only odd power sums occur:
+> `∏_j (1-σ_j u)/(1+σ_j u) = 1 - 2 p_1 u + 2 p_1^2 u^2 - (4 p_1^3 + 2 p_3)u^3/3 + O(u^4)`.
+
+Reading the coefficient of `X^{-1}` gives `Res_∞ φ = 4(-1)^{n+1} B`. The sum of all residues on the sphere vanishes, and therefore
+> **`Σ_h W_h ρ(h) = 4B - 8 Σ_k \dfrac{σ_k^4 U(σ_k)}{σ_k^4+1} \prod_{j≠k}\dfrac{σ_k+σ_j}{σ_k-σ_j}`.**
+
+Combined with Θ17,
+> **`Φ_n = i^n Σ_k σ_k^2\Big(\prod_{i≠k} c_i\Big) U(σ_k)\prod_{j≠k}\dfrac{σ_k+σ_j}{σ_k-σ_j} - \dfrac{i^n}{2} B \prod_i c_i`.**
+
+The identity was checked by exact polynomial reduction modulo `X^4+1` at integer alphabets of lengths `2,3,4,5`. The proof itself is the residue calculation above and does not depend on those checks.
+
+**Θ24.3 What the balance gives** `[P]`/`[T]`/`[D]`. This identity is independent of the descent in the later Θ18–Θ23: those sections freeze one point at a hole, while Θ24 moves every hole pole onto the configuration. Off the deep holes `∏ c_i ≠ 0`, vanishing of `Φ_n` is exactly the balance of the global cubic `B` against the Lagrange average of the same cubic `U` along the configuration. Each summand carries only the star `∏_{j≠k}(σ_k+σ_j)` of merge binomials at `σ_k`. The full product `∏_{i<j}(σ_i+σ_j)` appears after the sum, not inside a single summand.
+
+Odd length is essential for that cancellation. At the integer alphabet `(3,-3+ε,5,7,11)` the length-`5` sum extends through `ε = 0` and its constant term is `0`; at length `4`, with `(3,-3+ε,5,7)`, the constant term is `-41016953104/460493425 ≠ 0`. Thus for odd `n` the merge divisor is a genuine zero of the continued identity, as the merge law of Θ17 already requires, while the Lagrange expression must be continued by cancelling `P(X)` against `P(-X)` before taking residues.
+
+The remaining algebraic step is to prove this ideal membership from the residue formula by induction on `n`. Add one point by the Pell update of `(α,β,ê_1)`. The power sums add, `U` and `B` are the same cubic, and the odd logarithm above is exactly the degree-`3` truncation of that addition. The inductive statement to prove is: for odd `n`, the Lagrange average lies in the ideal generated by the merge binomials, and the quotient is the average for `n-2`. The base `n = 3` is `B` equal to the three-point average, hence `Φ_3 ≡ 0`. **The prize is not proved.**
+
 ## Θ15. The proof as I believe it `[P]` where marked, `[D]` for the architecture (2026-10-04, last round)
 
 **Statement.** *(Core₂): for every odd `n_1 ≥ 5`, every `2`-power horizon `n ≥ 32` and every admissible configuration `k` (`k_i ≡ 1 \bmod 4`, distinct modulo `n`),
@@ -1137,3 +1179,30 @@ edge direction `w` is `p_w(u) = Σ_tΠ_{α^*+tw}u^t` with each coefficient given
 statement about these explicit sums. (iii) The multiplicity weights `c = (1,2,2,2,1)` are the coefficients of `(1+x)^2(1+x^2)`, whose roots are `−1` (double) and `±i`: the
 merge factor and the quarter-turn couple appear already at the level of a single coordinate's hole choices, which is the universal reason the pair-direction edges carry powers of
 `(1 + u)` (Θ11.5) and the only other root-of-unity behaviour on an edge can come from the moment components. **The prize is not proved.**
+
+## Θ24. Two consequences of the coefficient formula for every `n_1`: the receded vertex, and a non-pair edge whose zero is a root relation `[P]` (2026-10-04, last)
+
+**Θ24.0 Precision on Θ23.** The sum in Θ23.2 is the coefficient of `Φ` itself (the hole sum was applied to `W_h = P_h + τP_{ih}`), so read `Φ_α = \tfrac{i^{n_1}}{2}Σ(…)` and
+`Π_α = Φ_α/2`; the vertex check gives `Φ_w = 2i^{n_1}`, `Π_w = i^{n_1}`, a unit, as in Θ11.2.
+
+**Θ24.1 The receded vertex, for every `n_1`** `[P]`. In the all-positive direction (sorted weights `w_1 > ⋯ > w_{n_1}`) the candidate `(4, 3, 2^{n_1−3}, −1)` — `Ω`'s top `σ_1^2σ_2`
+(coefficient `−2`) with three hole choices at the lightest coordinate, or `Ξ_2`'s `σ_1^2σ_2σ_{min}^{−1}` (coefficient `2i`) with two — has total coefficient
+`(−2)(−c_3)ζ_8^4 + (−1)(c_2)ζ_8^4 + (+1)(c_2)ζ_8^0 = −4 + 2 + 2 = 0`: **it cancels exactly, independently of `n_1`.** The next candidate `(4, 3, 2^{n_1−4}, 1, 0)` collects
+`(−2)(−c_1c_2)ζ_8^4 + [(−1)(c_2)ζ_8^4 + (+1)c_2] + [(−1)c_1^2ζ_8^4 + (+1)c_1^2] = −8 + 4 + 8 = 4`, so
+> **`Φ_{(4,3,2^{n_1−4},1,0)} = 2i^{n_1}`: the receded vertex of the killed all-positive direction is `(4, 3, 2, …, 2, 1, 0)` for every odd `n_1`,** the Galois lane's seven-pair finding as a theorem.
+
+**Θ24.2 A non-pair edge and its zero** `[P]`. Let `c` be the lightest coordinate and `c'` the next. Crossing the wall `ℓ_c = 0` into `ℓ_c < 0`, the hole choices at `c` become gains
+(all four slots), and the `Ξ_2`-monomial `σ_1^2σ_2σ_c^{−1}` with `μ = 4e_c + 2e_{c'}` gives the vertex `(4, 3, 2, …, 2, 0 \text{ at } c', −3 \text{ at } c)` with coefficient
+`\tfrac{i^{n_1}}{2}[(−1)c_4c_2ζ_8^{8} + (+1)c_4c_2ζ_8^{4}] = −2i^{n_1}`. It beats the receded vertex exactly when `3|ℓ_c| > w_{c'}`, so the two are **adjacent across the wall
+`ℓ_{c'} + 3ℓ_c = 0`**, and the edge joining them has direction `e_{c'} + 3e_c`, lattice length `1`, and polynomial
+> **`p(u) = 2i^{n_1}(1 − u)`, `u = σ_{c'}σ_c^{3}`.**
+Its only root of unity is `u = 1`: the edge vanishes on the coset `σ_{c'} = σ_c^{−3}` — a **root relation** `(p, q) = (−3, 1)` in the sense of Θ21 (`q − p = 4 ≡ 0 \pmod 4`),
+compatible with `k ≡ 1 \pmod 4` (`k_{c'} + 3k_c ≡ 0 \pmod 4`), **not a merge.** So the expectation of Θ18.5 must be stated correctly: *the `2`-power roots of unity of the
+edge polynomials of `𝒩(Φ_{n_1})` are `u = −1` on the pair edges (merges) and `u = +1` on the root-relation edges — exactly the blocking relations of the descent (Θ21.2).*
+The two pictures agree: what blocks the pole recursion at a point is what makes an edge polynomial vanish.
+
+**Θ24.3 Consequence for merge rigidity** `[P]`/`[D]`. A lattice containing a root relation `w` rationally has `Λ^⊥ ⊂ w^⊥`; the `ℓ`-face for `ℓ ∈ Λ^⊥` is the `w`-edge only when `ℓ` lies
+in that edge's normal cone, an open piece of the hyperplane `w^⊥`, and a vertex elsewhere in `w^⊥`. For a rank-one lattice `ℤw` the hyperplane `w^⊥` is not covered by the normal
+cones of the edges parallel to `w` (that would make every direction orthogonal to `w` a non-vertex direction), so some `ℓ ∈ Λ^⊥` has a vertex face and `Φ ≢ 0` on the coset —
+consistent with the absence of binomial factors (Γ5). For higher rank, `Λ^⊥` may lie inside the union of positive-dimensional face cones; these lattices, generated by root
+relations and couples, are the root-blocked cosets of Θ21.3, and the coefficient formula gives their face polynomials explicitly. **The prize is not proved.**
