@@ -1,0 +1,346 @@
+#!/usr/bin/env python3
+r"""O026fz -- THE GALOIS READING of (Refl) at level 4: the Galois group <5> = Gal(Q(zeta_2n)/Q(i)) acts freely on configurations with
+G''_{cC}(t) = G''_C(t^c), so every 2-adic local invariant of the certificate polynomial is an orbit invariant; the certificate polynomial is the norm
+of the velocity-defect polynomial times the trace defect, G'' = -Q1(t) Q1(it) Psi; the sunk 3/8 block is the velocity defect's and the deep-hole factor
+a has all its small roots on the 8-gon circle; (Steep) holds on every orbit at horizon 64 with five pairs and FAILS on 32 of the 45760 orbits with seven pairs, without a certificate; the folded cores of generic
+configurations have full symmetric Galois groups.
+
+Draft notes/lanes/drafts/DRAFT_refl4_galois_20261004.md, sections Gamma1-Gamma5.  Runtime ~2 min on 8 cores (the census uses multiprocessing).
+Exact arithmetic over Z[i] except where stated; the folded census works modulo 2^24, which is exact for the digits it reads (draft 68.1).
+
+ (a) [P]+[T] free action and orbit counts: horizon 32 -> 1792 + 1024 configurations (sets of pairs; the main draft's 896 + 512 count them
+     modulo the global antipode, which is the Galois element 1 + n) = 112 + 64 orbits of 16; horizon 64, five pairs -> 139776 configurations = 4368 orbits of 32.
+ (b) [T] orbit invariance: (w0, Steep verdict) constant on all 176 orbits at horizon 32 (folded digits; the digit positions h_r themselves
+     are not invariant); (w0, M, Newton polygon, exact multiplicities) constant on two full orbits (exact, unfolded).
+ (c) [T] G'' = -Q1 tauQ1 Psi as Laurent polynomials, i.e. 2Q1 tauQ1 Psi = -2G'' (the H of psi.py), on three configurations.
+ (d) [T] factor polygons at horizon 64: a has the single segment (1/4, 12, 3); b has (1/2, 2, 1), (1/4, 12, 3); Q1 and s21 both carry the block
+     (3/8, 8, 3) and G'' carries one such block for [61,53,13,-39,-31,5,-27]; for [-7,-31,-47,1,49,21,29] the 32 attached roots at 1/32 are in
+     G'' and not in Q1.
+ (e) [T] exhaustive orbit census of (Steep) (68.2 form, fold to the 512-gon): n0 = 64, n1 = 5: 4368 orbits, 0 failures, max w0 = 180;
+     n1 = 7: 45760 orbits, 32 FAIL (scratch run census64.py 64 7, 2026-10-04, 731 s on 8 cores): all 1024 failing configurations are sheet
+     lifts of the Galois orbit of one fold of the 64-gon, {1,17,33,49} + (5,37) + 9, and a lift fails iff the sheet parity of the square
+     {1,17,33,49} is odd (64 of 128 lifts; checked here exhaustively on that fold); 200 random orbits re-checked; the failing configurations are
+     NOT certificates: v_64(G''(zeta_128)) = 212 (64 attached roots at nu = 1/64) or 196 with w0 = 228 (96 roots at nu = 1/96), exactly.
+ (f) [T] Galois groups of the folded cores: S_3 for [1,5,9,13,17] at n = 32, C_2 (S = Phi_3) for [-31,29,25,9,-27,-15,-19] at n = 32,
+     S_11 for [61,53,13,-39,-31,5,-27] at n = 64.
+
+Nothing here bounds anything at the prize parameters.  The prize is not proved.
+"""
+import sys, os, itertools, random, time
+from math import comb, gcd as igcd
+from fractions import Fraction
+from collections import Counter
+import numpy as np
+from multiprocessing import Pool
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from o026fo_tower_lemma import build, lp_mul, lp_add, lp_scal, lp_sub_it, esym, mod_1pi, val_level
+
+# ---------- exact 2-adic data of a Laurent polynomial over Z[i] ----------
+def gi_val(z):
+    a, b = z
+    if a == 0 and b == 0: return None
+    cnt = 0
+    while (a + b) % 2 == 0: a, b = (a + b) // 2, (b - a) // 2; cnt += 1
+    return cnt
+def ord_at_1(A):
+    if not A: return None
+    lo = min(A); P = [0] * (max(A) - lo + 1)
+    for e in A: P[e - lo] = 1
+    w = 0
+    while True:
+        if sum(P) % 2: return w
+        Qp = [0] * (len(P) - 1); c = 0
+        for j in range(len(P) - 1): c ^= P[j]; Qp[j] = c
+        P = Qp; w += 1
+def taylor_vals(f):
+    lo = min(f); g = {e - lo: c for e, c in f.items()}; deg = max(g); out = []
+    for j in range(deg + 1):
+        ca = sum(a * comb(k, j) for k, (a, b) in g.items() if k >= j); cb = sum(b * comb(k, j) for k, (a, b) in g.items() if k >= j)
+        c = gi_val((ca, cb)); out.append(None if c is None else Fraction(c, 2))
+    return out
+def newton(vals):
+    pts = [(j, v) for j, v in enumerate(vals) if v is not None]; hull = []
+    for p in pts:
+        while len(hull) >= 2:
+            (x1, y1), (x2, y2) = hull[-2], hull[-1]
+            if (y2 - y1) * (p[0] - x1) >= (p[1] - y1) * (x2 - x1): hull.pop()
+            else: break
+        hull.append(p)
+    return [(Fraction(y1 - y2, x2 - x1), x2 - x1, int(y1 - y2)) for (x1, y1), (x2, y2) in zip(hull, hull[1:]) if y2 < y1]
+def gdiv(a, b):
+    (x, y), (u, v) = a, b; nb = u * u + v * v; re = x * u + y * v; im = y * u - x * v
+    if re % nb or im % nb: return None
+    return (re // nb, im // nb)
+def poly_div_exact(P, D):
+    P = list(P); dD = len(D) - 1; q = [(0, 0)] * (len(P) - dD); lead = D[-1]
+    for e in range(len(P) - dD - 1, -1, -1):
+        c = gdiv(P[e + dD], lead)
+        if c is None: return None
+        q[e] = c
+        for j, d in enumerate(D): P[e + j] = (P[e + j][0] - c[0] * d[0] + c[1] * d[1], P[e + j][1] - c[0] * d[1] - c[1] * d[0])
+    return None if any(c != (0, 0) for c in P) else q
+def exact_content(f, n0):
+    lo = min(f); P = [(0, 0)] * (max(f) - lo + 1)
+    for e, c in f.items(): P[e - lo] = c
+    es = {}; M = 0; m = n0
+    while m >= 1:
+        D = [(1, 0)] + [(0, 0)] * (m - 1) + [(1, 0)]; e = 0
+        while True:
+            q = poly_div_exact(P, D)
+            if q is None: break
+            P = q; e += 1
+        es[m] = e; M += m * e; m //= 2
+    e = 0
+    while True:
+        q = poly_div_exact(P, [(-1, 0), (1, 0)])
+        if q is None: break
+        P = q; e += 1
+    es[0] = e; M += e
+    return es, M
+def polygon(f, n0):
+    w0 = ord_at_1(mod_1pi(f)); segs = tuple((str(s), L, h) for s, L, h in newton(taylor_vals(f)) if s <= 1); es, M = exact_content(f, n0)
+    return w0, M, segs, tuple(sorted((m, e) for m, e in es.items() if e))
+def build_abs(ks):
+    n1 = len(ks); m = (n1 - 1) // 2; e = esym([{k: (1, 0), -k: (1, 0)} for k in ks]); a = {}; b = {}
+    for j in range(m + 1):
+        a = lp_add(a, lp_scal(e[2 * j], 2 ** (m - j))); b = lp_add(b, lp_scal(e[2 * j + 1], -(2 ** (m - j))))
+    return a, b, lp_add(lp_mul(e[1], e[2]), e[3], -1), e
+
+# ---------- orbits ----------
+def canon(ks, n0):
+    out = []
+    for k in ks:
+        k %= 2 * n0
+        if k % 4 == 3: k = (-k) % (2 * n0)
+        if k > n0: k -= 2 * n0
+        out.append(k)
+    return tuple(sorted(out))
+def orbit(ks, n0): return {canon([c * k for k in ks], n0) for c in range(1, 2 * n0, 4)}
+def all_configs(n0, n1):
+    labels = [1 + 4 * j for j in range(n0 // 2)]; out = set()
+    for labs in itertools.combinations(labels, n1):
+        if any((x + n0) % (2 * n0) in labs for x in labs): continue
+        out.add(canon(labs, n0))
+    return out
+def orbits_of(configs, n0):
+    seen = set(); orbs = []
+    for c in sorted(configs):
+        if c in seen: continue
+        o = orbit(c, n0); orbs.append(o); seen |= o
+    return orbs
+
+# ---------- folded census (draft 66.2 / 68.1 / 68.2) ----------
+MOD = 1 << 24
+def folded_digits(ks, n0):
+    n1 = len(ks); M = 8 * n0; m = (n1 - 1) // 2
+    def mul(f, g):
+        h = np.convolve(f, g) % MOD; out = h[:M].copy()
+        for s in range(M, len(h), M):
+            seg = h[s:s + M]; out[:len(seg)] = (out[:len(seg)] + seg) % MOD
+        return out
+    def mono(k):
+        f = np.zeros(M, dtype=np.int64); f[k % M] = 1; return f
+    ys = [(mono(k) + mono(-k)) % MOD for k in ks]; e = [np.zeros(M, dtype=np.int64)]; e[0][0] = 1
+    for y in ys: e = [e[0]] + [(e[k] + mul(e[k - 1], y)) % MOD for k in range(1, len(e))] + [mul(e[-1], y)]
+    a = np.zeros(M, dtype=np.int64); b = np.zeros(M, dtype=np.int64)
+    for j in range(m + 1): a = (a + (2 ** (m - j)) * e[2 * j]) % MOD; b = (b - (2 ** (m - j)) * e[2 * j + 1]) % MOD
+    Q1 = (mul(e[1], a) + b) % MOD; Q2 = (mul(e[3], a) + mul(e[2], b)) % MOD; cls = np.arange(M) % 4
+    def twist(Q):
+        T = Q.copy(); T[cls == 3] = (-T[cls == 3]) % MOD; T[(cls == 0) | (cls == 2)] = 0; return T
+    Gi = (mul(Q2, twist(Q1)) + mul(twist(Q2), Q1) + 2 * (n1 - 1) * mul(Q1, twist(Q1))) % MOD
+    assert not np.any(Gi % 2); f = (Gi // 2) % MOD; c = []
+    for j in range(4 * n0 + 2):
+        c0 = int(f.sum() % MOD); c.append(c0); f[0] = (f[0] - c0) % MOD; f = (np.cumsum(f[::-1])[::-1] - f) % MOD
+    vs = [99 if x == 0 else (x & -x).bit_length() - 1 for x in c]
+    w0 = next(j for j, v in enumerate(vs) if v == 0); assert w0 < 4 * n0, (ks, w0)
+    h = {r: next((j for j, v in enumerate(vs) if v < r), None) for r in (2, 3, 4, 5)}
+    steep = all((h[r] is None) or (h[r] > w0 - (r - 1) * n0) for r in (2, 3, 4, 5))
+    return w0, h[2], h[3], steep
+def _census_worker(args):
+    ks, n0 = args; return folded_digits(list(ks), n0)
+
+# ---------- cores and their Galois groups ----------
+def is_prime(n):
+    if n < 2: return False
+    for q in (2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37):
+        if n % q == 0: return n == q
+    d = n - 1; s = 0
+    while d % 2 == 0: d //= 2; s += 1
+    for a in (2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37):
+        x = pow(a, d, n)
+        if x in (1, n - 1): continue
+        for _ in range(s - 1):
+            x = x * x % n
+            if x == n - 1: break
+        else: return False
+    return True
+def zdiv(P, D):
+    P = P[:]; dD = len(D) - 1; q = [0] * (len(P) - dD)
+    for e in range(len(P) - dD - 1, -1, -1):
+        c = P[e + dD]; q[e] = c
+        for j, d in enumerate(D): P[e + j] -= c * d
+    return None if any(P) else q
+def v_core(ks, n):
+    Q1, Q2, G = build(ks); f = [0] * (2 * n)
+    for e, (a, b) in G.items(): assert a % 2 == 0 and b % 2 == 0; f[e % (2 * n)] += b // 2
+    while f[-1] == 0: f.pop()
+    assert f[0] == 0 and f[1] == 0; f = f[2:]; m = n
+    while m >= 1:
+        while True:
+            q = zdiv(f, [1] + [0] * (m - 1) + [1])
+            if q is None: break
+            f = q
+        m //= 2
+    while True:
+        q = zdiv(f, [-1, 1])
+        if q is None: break
+        f = q
+    c = 0
+    for x in f: c = igcd(c, abs(x))
+    f = [x // c for x in f]
+    if f[-1] < 0: f = [-x for x in f]
+    assert all(f[k] == 0 for k in range(len(f)) if k % 4) and f[::4] == f[::4][::-1]
+    R = f[::4]; d = (len(R) - 1) // 2; V = [[2], [0, 1]]
+    for k in range(2, d + 1):
+        nxt = [0] + V[-1]; V.append([x - (V[-2][i] if i < len(V[-2]) else 0) for i, x in enumerate(nxt)])
+    S = [0] * (d + 1); S[0] += R[d]
+    for k in range(1, d + 1):
+        for i, x in enumerate(V[k]): S[i] += R[d + k] * x
+    return S
+def pm_mod(a, b, p):
+    a = a[:]; db = len(b) - 1; inv = pow(b[-1], p - 2, p)
+    while a and len(a) - 1 >= db:
+        c = a[-1] * inv % p; k = len(a) - 1 - db
+        for j, bj in enumerate(b): a[k + j] = (a[k + j] - c * bj) % p
+        while a and a[-1] == 0: a.pop()
+    return a
+def pm_mul(a, b, p):
+    h = [0] * (len(a) + len(b) - 1)
+    for i, x in enumerate(a):
+        if x:
+            for j, y in enumerate(b): h[i + j] = (h[i + j] + x * y) % p
+    return h
+def pm_gcd(a, b, p):
+    a = a[:]; b = b[:]
+    while a and a[-1] == 0: a.pop()
+    while b and b[-1] == 0: b.pop()
+    while b: a, b = b, pm_mod(a, b, p)
+    return a
+def pm_powmod(base, e, f, p):
+    res = [1]; base = pm_mod(base, f, p)
+    while e:
+        if e & 1: res = pm_mod(pm_mul(res, base, p), f, p)
+        base = pm_mod(pm_mul(base, base, p), f, p); e >>= 1
+    return res
+def frob_type(f, p):
+    f = [x % p for x in f]
+    if f[-1] == 0: return None
+    inv = pow(f[-1], p - 2, p); f = [x * inv % p for x in f]
+    if len(pm_gcd(f, [(i * x) % p for i, x in enumerate(f)][1:], p)) > 1: return None
+    typ = []; g = f[:]; xp = [0, 1]; i = 1
+    while len(g) - 1 >= 2 * i:
+        xp = pm_powmod(xp, p, g, p); diff = xp[:] + [0] * max(0, 2 - len(xp)); diff[1] = (diff[1] - 1) % p
+        while diff and diff[-1] == 0: diff.pop()
+        h = pm_gcd(g, diff, p) if diff else g[:]
+        if len(h) > 1:
+            typ += [i] * ((len(h) - 1) // i); gg = g[:]; dh = len(h) - 1; invh = pow(h[-1], p - 2, p); qq = [0] * (len(gg) - dh)
+            for e in range(len(gg) - dh - 1, -1, -1):
+                c = gg[e + dh] * invh % p; qq[e] = c
+                for j, hj in enumerate(h): gg[e + j] = (gg[e + j] - c * hj) % p
+            g = qq
+            if len(g) > 1: xp = pm_mod(xp, g, p)
+        i += 1
+    if len(g) > 1: typ.append(len(g) - 1)
+    return tuple(sorted(typ, reverse=True))
+def galois_group(S, nprimes=200):
+    d = len(S) - 1; types = Counter(); p = 1000003; count = 0
+    while count < nprimes:
+        p += 2
+        if not is_prime(p): continue
+        t = frob_type(S, p)
+        if t is None: continue
+        types[t] += 1; count += 1
+    if d == 2: return "C_2" if (2,) in types else "reducible", types
+    if d == 3: return ("S_3" if ((3,) in types and (2, 1) in types) else "other"), types
+    odd = any(sum(x - 1 for x in t) % 2 for t in types)
+    jordan = any(is_prime(x) and x <= d - 3 and t.count(x) == 1 and all(y % x for y in t if y != x) for t in types for x in set(t))
+    transitive = (d,) in types; primitive = transitive and (is_prime(d) or (d - 1, 1) in types)
+    return (("S_%d" % d) if (primitive and jordan and odd) else "other"), types
+
+def main():
+    t0 = time.time()
+    # (a) orbits and free action
+    C5, C7 = all_configs(32, 5), all_configs(32, 7); O5, O7 = orbits_of(C5, 32), orbits_of(C7, 32)
+    assert (len(C5), len(C7)) == (1792, 1024) and (len(O5), len(O7)) == (112, 64), (len(C5), len(C7), len(O5), len(O7))
+    assert all(len(o) == 16 for o in O5 + O7)
+    C64 = all_configs(64, 5); O64 = orbits_of(C64, 64)
+    assert len(C64) == 139776 and len(O64) == 4368 and all(len(o) == 32 for o in O64), (len(C64), len(O64))
+    print(f"(a) orbits: 1792+1024 -> 112+64 of 16 at horizon 32; 139776 -> 4368 of 32 at horizon 64, five pairs   [{time.time()-t0:.0f}s]")
+    # (b) orbit invariance
+    bad = 0
+    for o in O5 + O7:                      # w0 and the (Steep) verdict are orbit invariants; the digit positions h_r are not (a unit substitution moves them)
+        if len({(d[0], d[3]) for d in (folded_digits(list(c), 32) for c in o)}) != 1: bad += 1
+    assert bad == 0, bad
+    for o in (O5[3], O7[5]):
+        vals = {polygon({e: (a // 2, b // 2) for e, (a, b) in build(list(c))[2].items()}, 32) for c in o}
+        assert len(vals) == 1, vals
+    print(f"(b) (w0, Steep) constant on all 176 orbits at 32; exact (w0, M, polygon, e_m) constant on two full orbits   [{time.time()-t0:.0f}s]")
+    # (c) G'' = -Q1 tauQ1 Psi
+    n = 32
+    for ks in ([-23, -15, -31, -3, 21], [1, 5, 9, 45, 49], [-31, 29, 25, 9, -27, -15, -19]):
+        Q1, Q2, G = build(ks); a, b, s21, e = build_abs(ks); tQ1 = lp_sub_it(Q1); tsa = lp_sub_it(lp_mul(s21, a))
+        S1 = {}; iS1 = {}
+        for k in ks: S1 = lp_add(S1, {k: (1, 0)}); iS1 = lp_add(iS1, {-k: (1, 0)})
+        Lsig = lp_add(lp_mul(S1, iS1), {0: (1, 0)}, -1)
+        H = lp_add(lp_add(lp_mul(lp_mul(s21, a), tQ1), lp_mul(tsa, Q1)), lp_scal(lp_mul(Lsig, lp_mul(Q1, tQ1)), 2), -1)   # 2 Q1 tauQ1 Psi
+        assert lp_add(H, G) == {}, ks       # H = -G = -2G''
+    print(f"(c) 2 Q1 tauQ1 Psi = -2G'' exactly on three configurations   [{time.time()-t0:.0f}s]")
+    # (d) factor polygons at horizon 64
+    ks = [61, 53, 13, -39, -31, 5, -27]; Q1, Q2, G = build(ks); a, b, s21, e = build_abs(ks)
+    G2 = {e_: (x // 2, y // 2) for e_, (x, y) in G.items()}
+    pa, pb, pq, ps, pg = (polygon(f, 64) for f in (a, b, Q1, s21, G2))
+    assert pa[0] == 12 and pa[2] == (('1/4', 12, 3),), pa
+    assert pb[2] == (('1/2', 2, 1), ('1/4', 12, 3)), pb
+    assert ('3/8', 8, 3) in pq[2] and ('3/8', 8, 3) in ps[2] and ('3/8', 8, 3) in pg[2], (pq, ps, pg)
+    assert pg[0] - 2 * pq[0] == 32 and pg[0] - pg[1] == 8 and pq[0] - pq[1] == 8, (pg, pq)
+    ks = [-7, -31, -47, 1, 49, 21, 29]; Q1, Q2, G = build(ks); G2 = {e_: (x // 2, y // 2) for e_, (x, y) in G.items()}
+    pq, pg = polygon(Q1, 64), polygon(G2, 64)
+    assert ('1/32', 64, 2) in pg[2] and dict(pg[3])[32] == 1 and not any(s == '1/32' for s, L, h in pq[2]), (pg, pq)
+    print(f"(d) factor polygons: a on the 8-gon circle, b at +-i and the 8-gon, the 3/8 block shared by Q1 and s21, one copy in G''; the 32 attached roots at 1/32 are Psi's   [{time.time()-t0:.0f}s]")
+    # (e) census at 64
+    reps5 = sorted(min(o) for o in O64)
+    with Pool(min(8, os.cpu_count() or 1)) as pool: res = pool.map(_census_worker, [(r, 64) for r in reps5], chunksize=16)
+    assert len(res) == 4368 and all(r[3] for r in res) and max(r[0] for r in res) == 180, (len(res), max(r[0] for r in res))
+    assert Counter(r[0] for r in res) == Counter({84: 1024, 92: 512, 100: 768, 108: 512, 116: 512, 124: 768, 132: 64, 140: 64, 148: 64, 164: 64, 180: 16})
+    rng = random.Random(7); labels = [1 + 4 * j for j in range(32)]; sample = []
+    while len(sample) < 200:
+        labs = rng.sample(labels, 7)
+        if any((x + 64) % 128 in labs for x in labs): continue
+        sample.append(min(orbit(labs, 64)))
+    with Pool(min(8, os.cpu_count() or 1)) as pool: res7 = pool.map(_census_worker, [(r, 64) for r in sample], chunksize=8)
+    assert all(r[3] for r in res7)
+    for ks, w0h2 in (([61, 53, 13, -39, -31, 5, -27], (92, 76)), ([45, 61, 29, 9, 33, -23, -63], (140, 138)), ([33, -19, 21, 49, 57, 41, -3], (108, 100))):
+        assert folded_digits(ks, 64)[:2] == w0h2, (ks, folded_digits(ks, 64))
+    # the failures: the 128 sheet lifts of the fold {1,17,33,49} + (5,37) + 9; a lift fails iff the sheet parity of the square is odd
+    fold = [1, 33, 5, 37, 17, 49, 9]; nfail = 0; w0s = Counter()
+    for bits in itertools.product((0, 1), repeat=7):
+        ks = canon([k + 64 * b for k, b in zip(fold, bits)], 64); w0, h2, h3, steep = folded_digits(list(ks), 64)
+        parity = (bits[0] + bits[1] + bits[4] + bits[5]) % 2
+        assert steep == (parity == 0), (bits, w0, h2, steep)
+        assert (w0 == 164) if steep else (h2 == 132 and w0 >= 196), (bits, w0, h2)
+        nfail += not steep; w0s[w0] += 1
+    assert nfail == 64 and w0s == Counter({164: 64, 196: 32, 212: 16, 220: 8, 228: 4, 244: 2, 252: 2}), (nfail, w0s)
+    # exact horizon valuations (unfolded G'', canonical pi-expansion at zeta_128 and zeta_256)
+    for ks, v64, v128 in (([-63, -59, -55, -47, -31, -27, 49], 212, 196), ([1, 5, 9, 17, 33, 37, 49], 164, 164), ([-63, -59, -55, -31, -27, -15, 17], 196, 228)):
+        Q1, Q2, G = build(ks); G2 = {e_: (x // 2, y // 2) for e_, (x, y) in G.items()}
+        assert (val_level(G2, 64), val_level(G2, 128)) == (v64, v128) and ord_at_1(mod_1pi(G2)) == (196 if v64 == 212 else 164 if v64 == 164 else 228), (ks, val_level(G2, 64), val_level(G2, 128))
+    print(f"(e) (Steep) on all 4368 orbits (139776 configurations) at horizon 64 with five pairs; 200 random seven-pair orbits pass; the fold {{1,17,33,49}}+(5,37)+9 has 64 failing lifts of 128, by the sheet parity of the square; horizon values 212/196/164 reproduced   [{time.time()-t0:.0f}s]")
+    # (f) Galois groups of the folded cores
+    g1, _ = galois_group(v_core([1, 5, 9, 13, 17], 32)); g2, _ = galois_group(v_core([-31, 29, 25, 9, -27, -15, -19], 32)); S = v_core([61, 53, 13, -39, -31, 5, -27], 64); g3, _ = galois_group(S)
+    assert (g1, g2, g3) == ("S_3", "C_2", "S_11") and len(S) == 12, (g1, g2, g3, len(S))
+    assert v_core([-31, 29, 25, 9, -27, -15, -19], 32) == [1, 1, 1]
+    print(f"(f) core Galois groups: S_3, C_2 (S = v^2+v+1), S_11   [{time.time()-t0:.0f}s]")
+    print("O026fz: all checks passed. Nothing here bounds anything at the prize parameters; the prize is not proved.")
+
+if __name__ == "__main__":
+    main()

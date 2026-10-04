@@ -1,0 +1,246 @@
+# DRAFT for the gate — (Refl) at level 4: the Galois reading (one group, its ramification filtration, a norm times a trace, free orbits, and the cores' Galois groups)
+
+*Session of 2026-10-04, a third lane in parallel with the main draft `DRAFT_refl4_20261002.md` (§§1–73, whose notation and numbering this
+note uses and does not touch) and the Lucas-sequence note. Brief: abstract algebra, group theory, Galois theory. **Ungated; no lane has read it.** Main result: Γ3 (the zero-free annulus (Steep) is false at horizon `64`, on one fold and one sheet parity, without a certificate). Tags are the author's own estimate. Scripts: `notes/o026_scripts/refl4_galois_20261004/` (`galois1.py` factor-by-factor Newton polygons,
+`galois1b.py` the factors `a, b, s_{21}`, `galois2.py` orbit invariance, `galois3.py` gcd degrees, `galois4.py`/`galois5.py` Galois groups of the
+folded cores, `census64.py` the orbit census of (Steep)); harness `experiments/o026fz_galois_orbit.py` (letter `fz`, chosen away from the two
+other lanes' sequences). `K = ℚ(ζ_{2n})`, `t = ζ_{2n}`, `s = t^2`, `K_1 = ℚ(s) = ℚ(ζ_n)`, `K_2 = ℚ(t^4) = ℚ(ζ_{n/2})` (one and two folds down),
+`σ_i = t^{k_i}`, `k_i ≡ 1 \pmod 4`; `v` has `v(1 − t) = 1`, `v(2) = n`; `ν` has `ν(2) = 1`. **The prize is not proved.***
+
+---
+
+## Γ0. The dictionary: the fold tower is the ramification filtration `[P]` (standard facts, assembled for this problem)
+
+**Γ0.1 The group.** `Γ := \mathrm{Gal}(K/ℚ) = (ℤ/2n)^× ≅ \{±1\} × ⟨5⟩`, abelian and not cyclic. `−1` is the mirror `z ↦ 1/z`; `⟨5⟩ = \{c ≡ 1 \pmod 4\} =
+\mathrm{Gal}(K/ℚ(i))`, cyclic of order `n/2`; `τ := 1 + n/2` is the quarter turn (`τ(t) = it`), `τ^2 = 1 + n` the antipode (`t ↦ −t`). On a
+configuration (a set of reflection pairs `\{±k_i\}`) the element `c` acts by `k ↦ ck`; `c` and `−c` act identically on pairs, so the group that
+acts is `Γ/\{±1\} ≅ ⟨5⟩`; `τ` acts as `k ↦ k + n/2` (since `k ≡ 1 \pmod 4`) and `τ^2` as the global antipode `k ↦ k + n`.
+
+**Γ0.2 The filtration.** `v(t^c − t) = 2^{v_2(c−1)}`, so the lower ramification groups are `Γ_u = \{c ≡ 1 \pmod{2^j}\}` for `2^{j−1} ≤ u < 2^j`, with
+jumps at `u = 2^j − 1`. Write `Γ_{(j)} := \{c ≡ 1 \pmod{2^j}\} = \mathrm{Gal}(K/ℚ(ζ_{2^j}))`: **the group of the tower above the rung `2^{j−1}`**. The fold
+`t ↦ t^2` is the quotient by the last group `Γ_{(K−1)} = ⟨τ^2⟩` (`2n = 2^K`), two folds by `Γ_{(K−2)} = ⟨τ⟩`. The deeper the subgroup the *smaller*
+its motion: the antipode `−t` is the Galois conjugate `2`-adically nearest to `t` (`v = n`), the mirror `1/t` is among the farthest (`v = 2`) — the
+`2`-adic reversal of the archimedean picture that §71.1 describes as "distance = coarseness".
+
+**Γ0.2' The torsion.** In the whole tower `\mathrm{Gal}(ℚ(μ_{2^∞})/ℚ) = ℤ_2^× = \{±1\} × (1 + 4ℤ_2) ≅ Δ × ℤ_2`: the mirror `−1` is **the torsion
+subgroup** `Δ`, the same element at every level, moving `t` by the same amount `v(t^{−1} − t) = 2` at every rung; the antipodes and quarter turns
+of the successive levels, `1 + 2^{K−1}, 1 + 2^{K−2}, …`, are elements of the torsion-free part `1 + 4ℤ_2 ≅ ℤ_2` (`5 ↦ 1`) **converging to the
+identity** — which is why they move `t` the least. The `2`-adic logarithm `1 + 4ℤ_2 → 4ℤ_2` is an isomorphism carrying the ramification filtration
+`1 + 2^jℤ_2` onto the divisibility filtration `2^jℤ_2`, i.e. multiplicative depth onto additive depth (the fold's), and it kills the torsion
+(`\log_2(−1) = 0`, 18.3): the mirror has no `2`-adic angle. The reflection class of the whole draft — codewords fixed by `z ↦ 1/z`, polynomials in
+`X = (z + 1/z)/2` — is the `Δ`-invariant part, the real subfield `ℚ(ζ_{2n})^+`, over which the tower is the cyclotomic `ℤ_2`-extension of Iwasawa
+theory (23.1's `λ = w_0`, `μ = 0`): **the campaign has already quotiented out the torsion; what is left is a pro-cyclic `ℤ_2` of folds.**
+
+**Γ0.3 Pairs, tree levels, collisions.** For two unpaired points the Galois element `c = k_l/k_i` has depth `v_2(c − 1) = v_2(k_l − k_i) = ℓ`, the
+pair's tree level (§25.1): **the tree level of a pair is the ramification depth of the element carrying one point to the other.** At the rung
+`2^ℓ` that element is the rung's own antipode (the pair merges, 15.3), below it the identity (the points coincide), above it they are separated.
+Admissible at horizon `n_0` ⟺ no ratio `k_l/k_i` lies in `Γ_{(K−1)} = \{1, 1 + n_0\}`.
+
+**Γ0.4 The different: one factor of `2` per fold.** `K_1 = K_2(s)`, `s^2 = ζ_{n/2}`, `𝒪_{K_1} = 𝒪_{K_2}[s]`, so the relative different is
+`(2s) = (2)` and **`\mathrm{Tr}_{K_1/K_2}(a + bs) = 2a`: a trace down one fold is always even**; by transitivity `\mathrm{Tr}_{K/K_j}(𝒪_K) = 2^{K−j}𝒪_{K_j}`,
+which is Hilbert's formula `v_π(𝔇_{K/ℚ}) = Σ_u(|Γ_u| − 1) = n(K − 1)` read fold by fold. Hence `\tfrac12\mathrm{Tr}_{K_1/K_2}` is the projection onto
+the `K_2`-component, and "the second digit" of a trace is that component modulo `2` (13.2 in these words).
+
+**Γ0.5 The first digit is Galois-blind.** `K/ℚ_2` is totally ramified, so `Γ` acts trivially on `𝔽_2 = 𝒪/𝔭` and on every `𝔭^j/𝔭^{j+1}`; the
+action is first visible one digit down (`τ ≡ \mathrm{id} \pmod 2`, 13.2). This is why every first-digit statement of the main draft (Lucas,
+sub-masks, the count `w_0`) is a statement about the configuration's bits with no group in it, and why the group enters exactly where the
+carries do (Kummer, the second digit).
+
+**Γ0.6 The `ℤ/4` grading.** `K = ⊕_{j=0}^3 t^jK_2` is the eigenspace decomposition of `τ` (eigenvalue `i^j`), i.e. the exponent class modulo `4`.
+The odd elements `Q_1, Q_2, s_{21}, b` lie in `tK_2 ⊕ t^3K_2` (the classes `[1], [3]` of 17.4), `a, e_2(y), Λ_σ` in `K_2 ⊕ t^2K_2`, and both the
+full-orbit sum `𝒞_𝔽` (`c_l = s^l + s^{−l}`, `l` odd) and the certificate value `G''(t)` (`G''(it) = −G''(t)`, §63) lie in the `−1` eigenspace `t^2K_2`.
+
+## Γ1. The certificate polynomial is a norm times a trace `[P]` (symbolic; `[T]` identity checked in the harness)
+
+With `Q_j = t\,q_j(s)` (`q_j ∈ ℤ[s, s^{−1}]`) and `τ` acting on `K_1` as `s ↦ −s`:
+> **`G = is\,\big[\mathrm{Tr}_{K_1/K_2}(q_2\,τq_1) + 2(n_1 − 1)\,N_{K_1/K_2}(q_1)\big]`,  `G'' = −N(Q_1)·Ψ`,  `Ψ = −\tfrac12\mathrm{Tr}_{K_1/K_2}(𝒞^*)`,**
+> and two folds down `H/i = \tfrac12 N_{K_1/K_2}(q_1)·\mathrm{Tr}_{K_1/K_2}(𝒞^*)` (`G'' = t^2H(t^4)`, §63), `𝒞^* = n_1 − 1 + q_2/q_1`.
+
+In the eigen-components `A_j := Q_{j,[1]}`, `B_j := Q_{j,[3]}`: `G'' = i\,[A_1A_2 − B_1B_2 + (n_1 − 1)(A_1^2 − B_1^2)]`, the polarisation of the
+norm form `N(q) = (q^+)^2 − (q^-)^2` of the quadratic extension `K_1/K_2`. Consequences, each a known fact of the main draft with its reason named:
+- the **tie** `G ≡ 0 \pmod 2` (7.4) is the relative different `(2)` of one fold (Γ0.4): the trace of the integer `q_2τq_1` is even;
+- the **shadow** `\bar G = Q_{1,[1]}Q_{2,[1]} + Q_{1,[3]}Q_{2,[3]}` (17.4) is the `K_2`-component of `q_2τq_1` modulo `2`; the `(n_1 − 1)N(q_1)` term dies
+  because `n_1 − 1` is even;
+- `G'' = −N(Q_1)Ψ` is 16.1's `G = −2Q_1τQ_1Ψ`, now read as: **the certificate polynomial is the norm of the velocity-defect polynomial times the
+  Galois-descent defect of the required cosine sum**; its zeros in the `2`-adic disc are the zeros of `N(Q_1)` not cancelled by poles of `Ψ`, plus the
+  zeros of `Ψ` (Γ3 locates them);
+- **(Refl-4), `κ^2 = −x`, `n_1 ≥ 5`** ⟺ `\mathrm{Tr}_{K_1/K_2}(𝒞^*(ℍ)) ≠ 0` ⟺ `τ𝒞^* ≠ −𝒞^*` ⟺ **`𝒞^*(ℍ) ∉ ζ_n·ℚ(ζ_{n/2})`**: the cosine sum that the
+  full orbits would have to supply is never of the eigen-type that every actual full-orbit sum has. (For `n_1 = 3`: `q_2 = −2q_1` identically,
+  `\mathrm{Tr}(q_2/q_1) = −4`, and the condition is empty, 3.1.)
+- If ever `τ𝒞^* = −𝒞^*`, then `𝒞^*/s ∈ ℤ[ζ_{n/2}]` would have to be a sum of `n_2` pairs `ζ_{n/2}^{j} + ζ_{n/2}^{−j−1}`; since the only `ℤ`-relations
+  among `2`-power roots of unity are the antipodal ones (281-A, Lam–Leung for a prime-power conductor), that representation is unique: **the full
+  part of a certificate is a function of its unpaired part.** So the two halves of 12.4 are of two kinds: (τ) is a Galois-eigenspace statement, (odd)
+  is a group-ring statement in the abelian group `μ_{2n}`, and the second is rigid by itself.
+
+**Γ1.1 The trace is the fibre sum, and the bottom is blind** `[P]`. `\mathrm{Tr}_{K/K_j}(G''(t)) = Σ_{ξ^{2^{K−j}} = 1} G''(ξt)`, the sum over the fibre of the
+`(K − j)`-fold fold; in exponents it keeps only `e ≡ 0 \pmod{2n/2^j}` (`\mathrm{Tr}_{K/K_j}(t^e) = 2^{K−j}t^e` or `0`): **Galois trace = decimation of the
+coefficient sequence = aliasing of the values, the Fourier dual of the fold.** Since `G''(it) = −G''(t)`, `\mathrm{Tr}_{K/K_2}(G''(t)) = 0` and every
+lower trace vanishes: no norm or trace to a lower rung carries the horizon's information — 12.3's "blind bottom" is the statement that `G''(t)`
+sits in a non-trivial eigenspace of the two-fold group.
+
+## Γ2. The Galois group acts freely on configurations, and every local invariant is an orbit invariant `[P]`/`[T]` (`galois2.py`, `census64.py`)
+
+**Γ2.1** `[P]`. For `c ∈ ⟨5⟩`: `y_i(t) ↦ y_i(t^c)`, `Q_j(it) ↦ Q_j(i\,t^c)` (`i^c = i`), hence **`G''_{cC}(t) = G''_C(t^c)`**. The map `x ↦ (1+x)^c − 1` is an
+automorphism of the open disc preserving `ν` (`c` is a unit), so the roots of `G''_{cC}(1 + x)` are the images of those of `G''_C(1 + x)` with the
+same valuations and the same residues (`U^L` changes by `c^{−L}(1 + O(π_L))^L ≡ 1`): **`w_0`, the Newton polygon, the exact multiplicities
+`e_m`, `M`, the near count `w_K`, `m^*`, the residue polynomials and the near heights are constant on the orbit**; so are the band resultant and the
+accident primes (`∏_c G''_C(ζ^c)` is the orbit product). The folded *core polynomial* of 73.2 is not (it transforms by the ring automorphism
+`t ↦ t^c` of `ℤ[C_{2n}]`), but its Galois group is a property of the orbit's configuration only up to that twist.
+
+**Γ2.2 Free action** `[P]`. If `c ∈ ⟨5⟩` fixes a configuration of `n_1` pairs, it permutes an odd number of pairs by an element of `2`-power order,
+so it fixes a pair: `ck ≡ ±k \pmod{2n}`, i.e. `c ≡ ±1`; `c ≡ 1 \pmod 4` forces `c = 1`. **Every orbit has exactly `n_0/2` configurations** at horizon
+`n_0` (conductor `2n_0`), and contains the four quarter turns and the global antipode of each member. A census of configurations is therefore a
+census of orbits, `n_0/2` times smaller, with nothing lost.
+`[T]`: at `n_0 = 32` the `1408` configurations of 16.1–16.2 (`n_1 = 5, 7`) are `56 + 32 = 88` orbits of `16`; at `n_0 = 64`, `n_1 = 5`: `139\,776`
+configurations, `4368` orbits of `32`; `n_1 = 7`: `1\,464\,320` configurations, `45\,760` orbits of `32`.
+
+**Γ2.3 Invariance checked** `[T]` (`galois2.py`, exact Taylor expansion and exact cyclotomic division of the unfolded `G''`): on every one of the
+`112 + 64 = 176` orbits at `n_0 = 32` (the `896 + 512` configurations of 16.1–16.2 are `1792 + 1024` as sets of pairs, the global antipode being
+the Galois element `1 + n`), `(w_0, M, \text{polygon}, (e_m))` is constant over all `16` members (`1656` s and `2214` s). Five pairs: `w_0 = 84, 92, 100`
+on `64, 32, 16` orbits, near count `0` throughout; seven pairs: `w_0 = 108` and near count `0` on all `64` orbits.
+
+**Γ2.4 Why a proof has to be equivariant** `[D]`. `Ψ(cC) = σ_c(Ψ(C))`, so a configuration fails (Refl) together with its whole orbit; any argument
+that singles out one member (a smallest exponent, a particular lift) is secretly using a non-invariant, which is why the lifts and representatives
+of §17.5 could be chosen freely and why no "extremal configuration" argument has appeared.
+
+## Γ3. The exhaustive orbit census of (Steep) at horizon `64`: five pairs pass, seven pairs fail on one fold `[T]`/`[P]` (`census64.py`, 8 cores: `64` s for `n_1 = 5`, `731` s for `n_1 = 7`; `verify_fail.py`, `psi.py`)
+
+(Steep) in its finite form (68.2): `h_r > w_0 − (r − 1)n_0` for every `r ≥ 2`, `h_r = \min\{j : c_j ≢ 0 \pmod{2^r}\}`, computed in the fold to the
+`8n_0`-gon, where by 68.1 the digit `r` of `c_j` is exact for `j < 8n_0/2^{r−1}`; this covers every `j ≤ w_0 − (r−1)n_0` as long as `w_0 < 4n_0`, which is
+asserted. One representative per orbit (Γ2.2), representatives generated as the orbit minimum.
+
+**Γ3.1 Five pairs** `[T]`. **`4368` orbits = all `139\,776` configurations, (Steep) holds on every one.** `w_0 ∈ \{84, 92, 100, 108, 116, 124, 132, 140, 148, 164, 180\}`
+(`1024, 512, 768, 512, 512, 768, 64, 64, 64, 64, 16` orbits), `\max w_0 = 180 < 256`; the second digit sits `w_0 − h_2 ∈ \{2, 16, 32\}` below the first
+(`1104, 1024, 2240` orbits); the last segment of the polygon has slope `1/16` (`1536` orbits), `1/32` (`2496`) or, read with truncated digits, `≥ 3/116`
+(`336`): the horizon circle `1/64` is never approached closer than `1/32`.
+
+**Γ3.2 Seven pairs: `32` of `45\,760` orbits fail** `[T]`. `w_0` ranges over `92 … 252` (all `≡ 4 \pmod 8`, Γ6); `w_0 − h_2 ∈ \{2, 8, 16, 24, 32, 40, 48, 56\}` on
+`45\,728` orbits and `\{64, 80, 88, 96, 120\}` on `16 + 8 + 4 + 2 + 2 = 32` orbits, where the point `(h_2, 1) = (132, 1)` of the Newton polygon lies **on or below
+the line of slope `1/n_0`** through `(w_0, 0)`. Exact verification on the unfolded `G''` (`verify_fail.py`; independently `psi.py`'s canonical
+`π`-expansion in `ℤ[t]/(t^{64} + 1)`):
+> `[−63,−59,−55,−47,−31,−27,49]`: `w_0 = 196`, `M = 124`, `e_m = (3,3,3,8,0,1,2)` at `m = 0,1,2,4,8,16,32`, **no exact root at the horizon**, polygon
+> `(1,3,3), (1/2,6,3), (3/8,8,3), (1/4,32,8), (1/16,16,1), (1/32,64,2), (1/64, 64, 1)`: **`64` attached roots on the horizon circle, one per primitive
+> `128`-th root of unity**, `m^*(G'') = 64 = n_0`, `v_{64}(G''(ζ_{128})) = 212 > w_0 = 196` (each attached root at distance `5/256` from its root of unity),
+> `v_{128} = v_{256} = 196` generic. `[−63,−59,−55,−47,−15,33,37]`: the same with `v_{64} = 220`.
+> `[−63,−59,−55,−31,−27,−15,17]`: `w_0 = 228`, same `M` and `e_m`, last segment **`(1/96, 96, 1)`: `96` roots at `ν = 1/96`, beyond the horizon circle**,
+> `m^* = 96`, `v_{64}(G''(ζ_{128})) = 196 < w_0` (the outer roots count `64/96` each), `v_{128} = v_{256} = 228`.
+So **(Steep) — the zero-free annulus `0 < ν ≤ 1/n_0` of 17.6/22.4/23.2 — is false at horizon `64`**, and so are its consequences as stated: the collision law
+68.5 (near roots only at exact-zero rungs: here the separated horizon rung carries `64`), the sufficient condition `w_K < n_0` of 72.3 (`w_K = 72 … 128`),
+and 66.4's hope that the near count stays below one fold. **(Refl-4) itself survives on every failing configuration**: `v_{64}(G''(ζ_{128}))` is finite,
+so none is a certificate (the even half `\mathrm{Tr}(𝒞^*) ≠ 0` still holds), and §5's conjecture `G ≠ 0` stands; by the Tower Lemma each is a certificate
+on no rung at all (`m^* ≤ 96`). What fails is the uniform `2`-adic mechanism, not the statement.
+
+**Γ3.3 Where the failures live** `[T]`/`[P]`. All `1024` failing configurations are sheet lifts of the Galois orbit (`16` folds, `⟨5⟩ \bmod 64`) of **one** fold of
+the `64`-gon: the **square** `\{1, 17, 33, 49\}` (a coset of the subgroup of order `4`), the **couple** `(5, 37)` (an antipodal pair of the `64`-gon, a
+quarter-turn pair `\{σ, i^{±1}σ\}` of the `128`-gon), and the **lone point** `9`. Its collisions: rung `32`: three Klein completions, reduced multiset `[1]`
+(`e_{32} = 2`); rung `16`: the square cancels (`a = b = 2`), reduced `[2, 1]` (`e_{16} = 1`); rung `4`: `[3]` (`e_4 = 8`). Of its `128` sheet lifts exactly
+`64` fail (`32` orbits), and the rule is exact (`128/128`, `galois` search over all affine `𝔽_2`-rules on the seven sheet bits):
+> **a lift fails iff the sheet parity of the square is odd**, `b_1 + b_{17} + b_{33} + b_{49} ≡ 1 \pmod 2`; equivalently iff the two quarter-turn couples
+> `(1,33)` and `(17,49)` that make up the square have **opposite orientations** (`\{σ, iσ\}` against `\{σ', i^{−1}σ'\}`); equivalently iff the product of the
+> four points of the square is `+i\,σ^4` rather than `−i\,σ^4` (`σ = ζ_{128}`).
+The couple's orientation, the lone point's sheet and the absolute sheets do not matter for failure; they set `w_0 ∈ \{196, 212, 220, 228, 244, 252\}`
+(`32, 16, 8, 4, 2, 2` lifts) and hence the outer block's length `w_0 − 132 ∈ \{64, 80, 88, 96, 112, 120\}` and slope. The passing half has `w_0 = 164`,
+sheet-independent. **A `ℤ/2`-torsor decides** — the spin of the four points of the square — which is the third role of `ℤ/2` beside the parity and the
+mirror (the torsion of Γ0.2'), here acting on the second digit at the horizon.
+
+**Γ3.4 What does not fail** `[T]`. Every other fold of the shape "square + couple + lone" at horizon `64` (`11` Galois classes: couple at `5, 9, 13 \pmod{32}`,
+lone elsewhere) passes with `w_0 ∈ \{148, 156, 164, 172, 188\}`, as do the shapes "square + lone" (`n_1 = 5`), "square + two couples + lone" and "two squares
++ lone" (`n_1 = 9`), and the analogous folds `\{1,33,65,97\} + (5,69) + 9`, `+ (9,73) + 5`, `+ (5,69) + 13` and `\{1,65\}+\{5,69\}+\{9,73\}+13` at horizon `128`
+(`w_0 = 228, 236, 228, 204`, constant over the `128` lifts). The failing fold is the one whose square, couple and lone point sit at three **consecutive**
+classes `1, 5, 9` of the circle — archimedean adjacency, the coarsest tree level — on top of its two fine collisions. No census was run at horizon `128`.
+
+**Γ3.5 Status.** (Steep) `[X]` as a universal statement (this section is its refutation; the main draft's 17.6, 22.4, 23.2, 68.5, 72.3 are to be re-tagged
+by that lane). (Refl-4) at horizon `64`: the even half `G''(ζ_{128}) ≠ 0` now holds on **every** configuration with five pairs and on every configuration with
+seven pairs — exhaustively, by the census plus the exact values on the failing fold — which, with §1's exhaustive search of the agreement sets, is consistent.
+The mechanism that must replace (Steep) has to allow a near count above one fold and still forbid the exact zero; the failing fold shows what it must handle:
+a configuration one sheet-parity away from a doubly collided one.
+
+## Γ4. Where the small roots live, factor by factor `[T]` (`galois1.py`, `galois1b.py`, `galois3.py`; seven configurations at `64`, two at `32`)
+
+Newton polygons of `G''(1+x)`, `Q_1`, `τQ_1 = Q_1(it)`, `a`, `b`, `s_{21}` (slopes = root valuations `ν`, lengths, heights), exact cyclotomic
+contents `M` and near counts `w_0 − M`:
+- **`a`** (the divided difference of the two deep-hole chord products, `a = (𝔏_+ − 𝔏_−)/2\sqrt2`): `w_0 = 2(n_1 − 1) = 12` on every configuration, **one
+  segment `(1/4, 12, 3)`** — all its small roots on the `8`-gon circle, `e_4(a) ∈ \{1, 2, 3\}` of them exact, the rest attached there. Reason: `𝔏_±(t)`
+  vanish in the disc only where `t^{k_i} = ±ω^{±1}`, i.e. at `2n_1` points of the `8`-gon circle each (`t^{k_i} = ω` forces `t = ω^{k_i^{−1}}·ζ_{k_i}^j`
+  and only `j = 0` is in the disc); their difference loses two.
+- **`b`** `= (𝔏_+ + 𝔏_−)/2`: segments `(1/2, 2, 1), (1/4, 12, 3)` always.
+- **`Q_1` and `s_{21}`** share every non-dyadic block and every fine exact rung: the sunk block `(3/8, 8, 3)` of 68.3 (five of seven configurations),
+  the block `(1/12, 12, 1)` of `[45, 61, 29, 9, 33, −23, −63]` — **tame ramification of degree `3`** in `Q_1` where `G''` shows the unramified `𝔽_4`
+  residue (68.3): the third overtone enters the velocity-defect polynomial as a cube root and the certificate as a cube root of unity — and the
+  exact zeros at `m = 8, 16, 32`. (`Q_1 = 2^{m−1}s_{21} + …` in hook Schur functions, 8.3; the difference is `8`-gon material.)
+- **`G''` against `N(Q_1) = Q_1τQ_1`**: `w_0(G'') − 2w_0(Q_1) = w_Ψ ∈ \{8, 16, 32, 80\}` (the generic `v(Ψ)` of 16.2); where `N(Q_1)` has two sunk
+  blocks at `3/8` (one from each factor) `G''` has **one**: `Ψ` has `8` poles at `3/8`. The attached roots at the finest rung — `32` at `1/32` for
+  `[−7, −31, −47, 1, 49, 21, 29]`, the only configuration of the seven with near roots above the `8`-gon — belong to **`Ψ`**, not to `N(Q_1)`; `Q_1`'s
+  own near roots are all at `ν ≥ 1/8`. gcd degrees modulo a large prime: `\deg\gcd(G'', Q_1) = \deg\gcd(Q_1, s_{21}) + \deg\gcd(Q_1, a)` in three of
+  four cases (`186 = 122 + 64`, `42 = 10 + 32`, `42 = 22 + 20`; `90` against `50 + 44` in the fourth).
+**Reading.** The velocity-defect polynomial satisfies (Steep) with room (`w_K(Q_1) ≤ 16`, all at coarse rungs); the deep-hole factors `a, b` live at
+the bottom; **the statement is about the zeros of the trace `Ψ = −\tfrac12\mathrm{Tr}(𝒞^*)` alone**, and `Ψ` is not a polynomial: it has poles at the
+sunk roots of the velocity defect and of its quarter turn. The sunk block is where `e_1(y) = R` (the velocity sum equals the relativistic sum)
+at a `2`-adic point `1 + 2^{3/8}u` between the `8`-gon and the `4`-gon.
+
+## Γ5. The Galois groups of the folded cores `[T]` (`galois4.py`, `galois5.py`; Frobenius cycle types at `150`–`200` primes, Jordan's criterion)
+
+The folded certificate `G''^{(n)} = c\,t^2\,∏Φ·\mathrm{Core}` (73.2) with `\mathrm{Core}(t) = R(t^4)`, `R` reciprocal of degree `2d`, `R(u) = u^dS(u + 1/u)`;
+`\mathrm{Gal}(S/ℚ)` is identified from the factorisation types of `S` modulo primes `p > 10^6` (a `d`-cycle ⟹ transitive; `d` prime or a `(d−1)`-cycle
+⟹ primitive; a `p`-cycle with `p ≤ d − 3` prime ⟹ `⊇ A_d` by Jordan; an odd type ⟹ `S_d`); frequencies agree with Chebotarev.
+- `n = 32`, `n_1 = 5`: `[1,5,9,13,17]`, `[1,5,9,45,49]`, `[−23,−15,−31,−3,21]`: `S` is a cubic with **`\mathrm{Gal} = S_3`** (types `(2,1) : (3) : (1^3)` ≈ `1/2 : 1/3 : 1/6`).
+- `n = 32`, `n_1 = 7`: `[−31,29,25,9,−27,−15,−19]` (`e_8 = 4`): `S = v^2 + v + 1 = Φ_3(v)`, **`\mathrm{Gal} = C_2`**; the core is `u^4 + u^3 + 3u^2 + u + 1` in `u = t^4`
+  (not cyclotomic), and `\mathrm{Core}(t)` has only `2`-power cycle types: a `2`-group core over `ℚ(ζ_3)`, the small-configuration case of 73.5.
+- `n = 64`: the generic configurations `[61,53,13,−39,−31,5,−27]`, `[33,−19,21,49,57,41,−3]`, `[21,53,9,−47,−3,13,−31]` have `d = 11` and
+  **`\mathrm{Gal}(S) = S_{11}`**; the configurations with an exact zero at the rung `n_0/2` (`e_{32} = 1`: `[−43,…]`, `[17,…]`, `[29,…]`, `[−11,…]`) or at the
+  `16`-gon twice (`[45,…]`) have smaller cores, `d = 8, 7, 8, 9, 7`, with `\mathrm{Gal} = S_8, S_6, S_8, S_9, S_7`; for `[17,−31,57,−23,−55,−39,5]` `S` has
+  the rational root `v = −1`, i.e. the folded certificate keeps the factor `t^8 + t^4 + 1 = Φ_3Φ_6Φ_{12}` — an odd-frequency collision (73.4) that
+  survives the fold and never lands in the band.
+**Reading.** For a generic configuration the landing of a core root in the band at a prime `q` is the splitting behaviour of `q` in a field whose
+Galois group surjects onto `S_{11}` — non-abelian, no congruence condition on `q` describes it (class field theory: congruence conditions ⟺ abelian).
+This is the exact sense of 73.5's "chance": **the accident at `q` is a Chebotarev event in an `S_d`-extension, and the only configurations for which it
+is a law are the degenerate ones whose cores shrink (and, at `n = 32`, become `2`-group or cyclotomic).** It supports Conjecture IV's independence
+heuristically (different configurations have different, generically linearly disjoint, `S_d`-fields) and proves nothing about the budget at one prime.
+
+## Γ6. The dihedral symmetry of the certificate and the parities it forces `[P]`/`[T]` (symbolic; census of Γ3)
+
+**Γ6.1 The symmetry** `[P]`. The mirror and the quarter turn generate a dihedral group `D_4 = ⟨t ↦ 1/t,\ t ↦ it⟩` of order `8` acting on the disc
+(73.3's "symmetry group of order `8`"), and the certificate polynomial transforms by its sign character:
+> **`G''(1/t) = −G''(t)` (the `y_i` are mirror-invariant and `Q_1, Q_2` are odd, so `Q_j(i/t) = −Q_j(it)`),  `G''(it) = −G''(t)` (§63),  `G''(−t) = G''(t)`.**
+Its four reflections are `t ↦ ±1/t` — the reflections of the circle in the real and the imaginary axis, the polygon's own symmetry axes — under
+which `G''` is **odd**, and `t ↦ ±i/t` — the reflections in the two **deep-hole axes** through `ζ_8^{±1}` — under which `G''` is **even**. `[T]` the
+three identities on `[−23,−15,−31,−3,21]`, `[−31,29,25,9,−27,−15,−19]`, `[61,53,13,−39,−31,5,−27]`; all exponents of `G''` are `≡ 2 \pmod 4`.
+
+**Γ6.2 The forced parities** `[P]`. A function odd under a reflection vanishes to odd order at the reflection's fixed points, an even one to even order.
+The fixed points in the disc are: `t = ±1` for `t ↦ 1/t`, `t = ±i` for `t ↦ −1/t` (the `4`-gon, rungs `1, 2`), and the primitive `8`-th roots of unity for
+`t ↦ ±i/t` (the `8`-gon, rung `4`); every other point of the disc has a free `D_4`-orbit of eight. Hence, for every configuration:
+> **`e_0, e_1, e_2` are odd (the forced `3, 3, 3` of 12.2/§50 are odd by symmetry; that they are exactly `3` is §50), `e_4` is even, every near block
+> and every `e_m` with `m ≥ 8` enters `w_0` as a multiple of `8`, and therefore `w_0 ≡ 4 \pmod 8` and `M ≡ 4 \pmod 8`.**
+In the variable `u = t^4`, `G'' = t^2H(t^4)` with `H` anti-reciprocal of odd degree (`H(1/u) = −uH(u)`): its small roots pair off as `\{u, 1/u\}` except
+`u = 1` (odd multiplicity) and `u = −1` (even multiplicity), so `H` has an **odd** number of small roots, `w_0 = 4·\#\{\text{small roots of } H\}`.
+`[T]`: `w_0 ≡ 4 \pmod 8` on all `4368 + 45\,760` orbits of Γ3 (`w_0 ∈ 84 + 8ℤ` throughout) and on the `176` orbits at horizon `32`; `e_4 ∈ \{8, 10\}` and
+`e_0 = e_1 = e_2 = 3` on every configuration of Γ4; the folded certificate's `Φ_8^2` of 73.2 is this parity (the fold keeps `G''(ζ_8) = 0`, the symmetry
+keeps the multiplicity even).
+
+**Γ6.3 Reading.** The two reflections that are **Galois** (`t ↦ 1/t` is `−1 ∈ Γ`, the torsion; `t ↦ −1/t` is `−τ^2`) act on `G''` by `−1`; the two that are
+**not** Galois (`t ↦ ±i/t`, which send `ζ_{2n}` to `i^{±1}ζ_{2n}^{−1}`, conjugates over `ℚ` but not automorphisms of the Laurent polynomial's variable in the
+same sense — they are the mirror composed with the quarter turn) act by `+1`. The deep holes are the fixed points of the non-Galois reflections:
+**the deep-hole fibre is where the symmetry of the problem is not a symmetry of the field**, which is one more way to say why the condition
+appears at level `4` and nowhere lower (10.3).
+
+**Γ6.4 The sheets** `[M]`. Flipping one point to its antipodal lift (`k_i ↦ k_i ± n_0`, the sheet variable of the fold) leaves `(w_0, h_2)` unchanged on
+`[61,53,13,−39,−31,5,−27]` for each of the seven flips, and in the census of Γ3 the number of orbits with a given `w_0` is a multiple of `2^{n_1−1}`
+(`16` for five pairs, `64` for seven) for every value up to `w_0 = 172`, and not beyond (`188: 96`, `196: 16`, `212: 8`, `220: 4`, `228: 2`, `252: 2`):
+**the first digit of the certificate is a function of the folded configuration alone, until `w_0` is about three folds deep** — and the exceptions are exactly the failing lifts of Γ3.3, whose first digit is the sheet parity of the square. Mod `2`, a flip
+multiplies `y_i` by `t^{n_0} ≡ 1 + x^{n_0}`, so `\bar G` changes by `x^{n_0}` times a velocity derivative of `\bar G`; invariance of `w_0` says that
+derivative has order `≥ w_0 − n_0`. Not proved.
+
+## Γ7. What the group does and does not decide `[D]`
+
+Does: the tie (Γ0.4), the shadow (Γ1), the eigen-type of the certificate value and of the full-orbit sums (Γ0.6), the uniqueness of the full part
+(Γ1), the orbit structure and the `n_0/2`-fold reduction of every census (Γ2–Γ3), the location of the sunk roots in the velocity defect (Γ4), and the
+non-abelian nature of the accident condition (Γ5).
+Does not: bound the near count `w_K` or the second digit. The three reasons are structural: the group acts trivially on every first digit (Γ0.5);
+the orbit fails or passes as a whole, so no member is distinguished (Γ2.4); every trace or norm to a lower rung is blind (Γ1.1). The content of
+(Steep) is in the second digit of the `K_2`-component of `q_2τq_1`, on which `Γ` acts through the carries, and no Galois-module argument gives an
+inequality there. The one place where the group might still bite: the near roots at the finest rungs are zeros of `Ψ = −\tfrac12\mathrm{Tr}(𝒞^*)`
+(Γ4), a trace of a rational function whose numerator and denominator are both odd elements; an attached root of `Ψ` at `ζ_{2m}` is a point
+of `ℚ_2(ζ_{2m})`-closeness at which `𝒞^*` is `τ`-odd to first order — a statement about the quadratic extension `K_1/K_2` at that rung alone.
+Not pursued.
+
+**Nothing here bounds anything at the prize parameters. The prize is not proved.**
