@@ -1115,3 +1115,25 @@ moments at that point; vanishing on the whole coset `\{t^{a_i} = h_0/ω_i\}` is 
 and the coverage law (a gcd inequality from the four holes). Together with the extremal lemma (the point of largest `|a_i|` is root-blocked or gives a tie) they are the general
 replacement for the edge-polynomial enumeration of Θ18.5; what is not proved is that no exponent vector satisfies all of them off the merge locus. The thin branch (dimension
 `≤ 3`) obeys the same two laws applied to each of its free parameters. **The prize is not proved.**
+
+## Θ23. The coefficient formula: every coefficient of the universal certificate in closed form `[P]` (2026-10-04, last)
+
+**Θ23.1 Hole multiplicities** `[P]`. In `D(h)^2D(ih)D(−ih) = ∏_i(h − σ_i)^2(ih − σ_i)(−ih − σ_i)`, a coordinate `i` has four slots; choosing the hole in `μ_i` of them contributes
+`σ_i^{4 − μ_i}` with the generating polynomial `(1 + x)^2(1 + ix)(1 − ix) = (1 + x)^2(1 + x^2) = 1 + 2x + 2x^2 + 2x^3 + x^4` in the hole-count variable (the phases `±i` of the
+neighbouring holes cancel at odd counts: **a single hole choice at a coordinate can only come from the doubled hole**). So the `D`-part contributes, for a multiplicity vector
+`μ ∈ \{0,…,4\}^{n_1}`, the coefficient `c_μ := ∏_ic_{μ_i}`, `c = (1, 2, 2, 2, 1)`, times `(−1)^{|μ|}h^{|μ|}`, on the monomial `σ^{4·1 − μ}`.
+
+**Θ23.2 The formula** `[P]`. With `W_h = Σ_{f=−2}^{2}W^{(f)}h^{f}` (`W^{(0)} = 2(β + β̃)`, `W^{(1)} = Ω`, `W^{(−1)} = Ω'`, `W^{(±2)} = ±\tfrac i2Ξ_2`) and `W^{(f)} = Σ_mW^{(f)}_mσ^m`,
+> **`Π_α = \dfrac{i^{n_1}}{2}\,Σ_{f=−2}^{2}\;Σ_{m}\;W^{(f)}_m\;(−1)^{|μ|}\,c_μ\;ζ_8^{|μ|+f}\,\big[\,|μ| + f ≡ 0 \pmod 4\,\big]`,  `μ := m + 2·1 − α`, `0 ≤ μ_i ≤ 4`,**
+and `Φ_α = 2Π_α` for `|α| ≡ 2 \pmod 4`, `0` otherwise. (The factor `4ζ_8^{|μ|+f}` is the hole sum `Σ_hh^{|μ|+f}`; `i^{n_1}/8 · 4 = i^{n_1}/2`.) Every coefficient of `Φ_{n_1}` is thus a finite
+sum over the monomials of the five moment components whose exponent exceeds `α − 2·1` by a vector with entries in `\{0,…,4\}`, weighted by `c_μ` and a sign — a formula with no
+`n_1`-dependence beyond the components themselves. *Check:* at the surviving top vertex `α = (4, 3, −3, 2, …, 2, 0)` the only contributing `m` is `σ_1^2σ_2σ_3^{−1}` with `μ = 2e_{min}`,
+`W^{(±2)}_m = ∓1` (the `Ξ_2`-coefficient `i(s_j − s_J) = 2i`), giving `Π_α = \tfrac{i^{n_1}}{2}·2·[(−1)ζ_8^{4} + (1)ζ_8^{0}] = 2i^{n_1}`, a unit times `2` — the vertex coefficient.
+
+**Θ23.3 What the formula settles** `[P]`/`[D]`. (i) The exact cancellations of Θ16.3 and Θ20.3 are the coincidences `m + 2·1 − μ = m' + 2·1 − μ'` between different `(f, m, μ)` with
+opposite sign-weights; they are computable monomial by monomial, so **the support, the vertices, the edges and the edge polynomials of `𝒩(Φ_{n_1})` are determined for every `n_1`
+by this one formula**, with the moment components `β + β̃`, `Ω`, `Ξ_2` written out as elementary symmetric functions (Θ17.2). (ii) In particular the edge polynomial along any
+edge direction `w` is `p_w(u) = Σ_tΠ_{α^*+tw}u^t` with each coefficient given by the formula, and the curve-branch statement of Θ18.5 — no `2`-power root of unity but `−1` — is a
+statement about these explicit sums. (iii) The multiplicity weights `c = (1,2,2,2,1)` are the coefficients of `(1+x)^2(1+x^2)`, whose roots are `−1` (double) and `±i`: the
+merge factor and the quarter-turn couple appear already at the level of a single coordinate's hole choices, which is the universal reason the pair-direction edges carry powers of
+`(1 + u)` (Θ11.5) and the only other root-of-unity behaviour on an edge can come from the moment components. **The prize is not proved.**
