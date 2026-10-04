@@ -1799,3 +1799,31 @@ the first displaced term sees the rest through its Pell vector, its first moment
 **Θ43.4 Reading** `[D]`. The near-certificates are the configurations satisfying the tie condition with the deepest chord `v(η) = n/2` (a couple); for them the deciding quantity is the
 next order, `η^2∂_η^2Ψ/2`, which the same calculus gives. Peeling couples one at a time with this series is the exact form of the induction on `n_1` for the deep families of Θ40–Θ41,
 and the one-variable polynomial `𝒬` of Θ40 is the result of summing the series over all couples. **The prize is not proved.**
+
+---
+
+## Θ44. The certificate as a sum of two Möbius transforms of the Pell units, with Jacobian the collision form `[P]` (2026-10-05; general, no cases)
+
+**Θ44.1 Möbius form of the excess ratio** `[P]`. With `u := L_−/L_+ = −∏_i\dfrac{\sqrt2 + y_i}{\sqrt2 − y_i}` (the Pell unit; `u = ρ_3ρ_5` up to a constant, Θ25.2), `ρ = a/b = \dfrac{1 − u}{\sqrt2(1 + u)}`, and
+`X := e_3 + 2e_1`, `Y := \sqrt2(e_2 + 2)`, `P := X + Y`, `P' := Y − X`, `q := e_1 + \sqrt2`, `q' := \sqrt2 − e_1`:
+> **`ψ = \dfrac{R}{Q_1} = M(u) := \dfrac{P + P'u}{q + q'u}`,  with  `\det\begin{pmatrix}P' & P\\ q' & q\end{pmatrix} = P'q − Pq' = 2\sqrt2\,(e_1e_2 − e_3) = 2\sqrt2\,K`.**
+So the excess ratio is a Möbius transformation of the Pell unit whose determinant is the **collision form** `K = e_1e_2 − e_3`: `dψ/du = 2\sqrt2K/(q + q'u)^2`. This is why `K` is the
+initial form at the total collision (Θ27.0(b)), the coefficient of the hole term in the shadow (Θ33.2) and the separating coefficient of the first displaced term (Θ43.3): it is the
+Jacobian of the certificate's dependence on the unit. `K` is merge-invariant (`K(\text{rest} ∪ \{y, −y\}) = K(\text{rest})`, from `e_2 ↦ e_2 − y^2`, `e_3 ↦ e_3 − y^2e_1`), with `K_1 = 0`
+and `K_3 = (y_1 + y_2)(y_2 + y_3)(y_3 + y_1)`.
+
+**Θ44.2 The merge-invariant certificate on the `ℤ/4`-orbit of units** `[P]`. The quarter turn acts on the units by `u ↦ ũ := L̃_−/L̃_+ ↦ 1/u ↦ 1/ũ ↦ u` (since `L_±(−y) = −L_∓(y)`), and on the
+moments by `τe_k(z) = (−1)^ke_k(y)`, which sends `M̃` (the Möbius map with sine moments) to `v ↦ (Pv + P')/(qv + q')`, so that `τM̃(1/u) = M(u)`. Hence
+> **`Ψ = −(n_1 − 3) − \tfrac12\big(M(u) + M̃(ũ)\big)`**  is `τ`-invariant (weight `0`): a function on the quotient of configuration space by the quarter turn and by merges.
+Clearing denominators, `Ψ = 0 ⟺ A_0 + A_1u + A_2ũ + A_3uũ = 0` with `A_0 = 2(n_1−3)qq̃ + Pq̃ + P̃q`, `A_1 = 2(n_1−3)q'q̃ + P'q̃ + P̃q'`, `A_2 = 2(n_1−3)qq̃' + Pq̃' + P̃'q`,
+`A_3 = 2(n_1−3)q'q̃' + P'q̃' + P̃'q'`, all in `ℤ[\sqrt2][e_1, e_2, e_3, ẽ_1, ẽ_2, ẽ_3]`, and the bilinear form factors:
+> **`(Core₂) ⟺ (A_3u + A_2)(A_3ũ + A_1) ≠ A_1A_2 − A_0A_3 =: Δ`**  at every admissible point,
+a product of two shifted units never equal to the discriminant `Δ` of the moment form. The units `u, ũ` are products of `n_1` cotangent factors
+`(\sqrt2 + y_i)/(\sqrt2 − y_i) = \cot\tfrac{θ_i + π/4}{2}\cot\tfrac{θ_i − π/4}{2}`, i.e. the full configuration, while `A_j, Δ` see only the first three moments of each projection.
+
+**Θ44.3 What this says about the proof** `[D]`. The certificate is now a statement about a single algebraic relation between two cyclotomic units built from the whole
+configuration and six moments built from its first three Fourier modes. The degenerate locus of the Möbius map is `K = 0`, where `ψ` no longer depends on `u` and the certificate
+is decided by the moments alone; off it, `u ↦ Ψ` is a nondegenerate Möbius map for fixed moments and `Ψ = 0` pins `u` to one value `u^*(\text{moments}, ũ)` — the unit `u` would have
+to equal an explicit rational function of the other unit and the moments. The `2`-adic version is Θ26–Θ37; the archimedean version is the toral zero hypersurface. The proof
+pattern of Θ38 and the displacement series of Θ42–Θ43 are the expansion of this one relation around the merge locus, where `u, ũ, K` and `Ψ` are all exactly merge-invariant.
+**The prize is not proved.**
