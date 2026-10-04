@@ -6,6 +6,26 @@ Brief: identify the known theorems that bear on the core problem, work in the mo
 induction, and take the limit at the prime as a series. **Symbolic only; nothing here is computed; no census.** Tags `[P] [T] [M] [C] [D] [X]`.
 **The prize is not proved.***
 
+
+> ## Handoff (2026-10-04, end of the theorems lane's session) — read this first
+>
+> **Chain.** (Core₂) ⟺ no admissible configuration is a zero of the universal certificate `Φ_{n_1}` at `2`-power torsion ⟺ (Θ2–Θ3) no admissible relation lattice
+> `Λ_k = \{γ : γ·k ≡ 0 \bmod n\}` with its sign character is a *vanishing datum* (`Φ ≡ 0` on the torsion coset it cuts out). **Merge rigidity (MR)** = every vanishing datum
+> is a merge/collision component. (MR) ⟹ (Core₂) at every horizon; the horizon only enters through the isolated-point bound `n \mid [ℤ^{n_1} : Λ_k^{sm}]` (Θ4.2).
+> **Tool.** The face lemma (Θ11.1): `Φ ≡ 0` on a coset ⟹ every face polynomial of the Newton polytope in a direction orthogonal to the lattice vanishes there. The face
+> polynomials are explicit from the Pell expansions and factor into block symmetric functions (Θ14.2); their zeros at roots of unity are listed by the antipodal theorem
+> and Kronecker (Θ11.9, Θ14.6). **Proved, for every odd `n_1`:** pure couple families (Θ11.5), two-block families (Θ11.7, 11.9), and every block-balanced lattice whose
+> couple partition contains a pair or two singletons (Θ14.7); Lemma E — `e_1, e_2, e_3` never vanish on Klein-free subsets of `μ_{16}`, the only blocks that can occur (Θ14.6).
+> **Verified on the exact support of `Φ_7`** by the Galois lane (Γ14, Γ14.5): the vertex structure and kill rule (Θ11.2, 11.6), the two-block face `2(1+u)(1+u')^2`, the
+> three-dimensional couples-plus-lone-point family nonzero on all `32` sign cosets.
+> **Remaining for (MR), both finite and symbolic, on the same Pell expansions:** (a) the *receded face* in a killed direction — needed for partitions with no pair and at most
+> one singleton (for `n_1 = 7`: `4+3`, `3+3+1`; `6+1` is settled by the point-at-infinity face [T]); the Galois lane's killed-tie extractions all gave merge factors, so the
+> expectation is that the second layer is again a product of merge factors and block `e_k`'s with `k ≤ 4`, which Lemma E's method decides; (b) lattices with
+> `\dim Λ^⊥ <` number of blocks (linked relations fix the block order and signs), where the same two formulas apply with no choice. With (a) and (b), (MR_{n_1}) holds for
+> every `n_1` and every lattice, and (Core₂) at every horizon follows. **Independent of all this:** Θ12 (the lifts of a fold are a Walsh transform; two-element monomial
+> classes give a linear system over `𝔽_2` for certificate lifts) and Θ13 (the needed value is `−½Σc_i − Ξ`; (Refl‑4) ⟺ `Ξ(y)+Ξ(z) ≠ 0`).
+> **Not done, deliberately:** no computation was run in this lane (user's instruction); every `[T]` above is the Galois or 2-adic lane's. **The prize is not proved.**
+
 ---
 
 ## Θ0. The core problem in one sentence, and the intuition `[P]`
