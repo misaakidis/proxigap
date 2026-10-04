@@ -483,3 +483,42 @@ Status of Θ11 after calibration: Θ11.1 (face lemma) and Θ11.5 (edge factors, 
 vertex; the next faces to read off the exact support are the two-pair faces (top pair + bottom pair: predicted `(1 + u_{top})(1 + u_{bot})^2`; a pair at positions `(2),(3)`: the
 receded face, unpredicted) and the five-fold-tie face of the near-certificate direction `(a,a,a,a,a,b,b)`, whose cyclotomic factors in the point ratios decide that family at
 every conductor. **The prize is not proved.**
+
+**Θ11.7 Block faces: the face polynomial of a two-block direction in closed form, and the near-certificate family is never a vanishing datum** `[P]` (by hand, 2026-10-04,
+later; Newton's initial forms × Newton's identities × the antipodal theorem).
+
+*Setting.* A direction `ℓ` with two **blocks**: a pair `T_2 = \{p, q\}` of weight `b` and a block `T_5` of the other five points of weight `a`, `|b| > |a|`, signs `ε_b, ε_a`.
+This is the only kind of direction orthogonal to the near-certificate lattice of Γ3 (`Λ^⊥ = \{(a,a,a,a,a,b,b)\}`: the eighth-turn orbit plus the lone point tied by
+`e_1 + e_{33} + e_{17} + e_{49} − 4e_9`, and the `τ`-pair), and more generally of every lattice `Λ ⊂ \{γ : Σ_{T_5}γ_j = 0,\ γ_p + γ_q = 0\}`. Write `u_j := σ_j^{ε_a}` on `T_5`,
+`σ_{T_5} := ∏_{T_5}σ_j`.
+*The face of `𝒩(Q_2)`.* The monomials maximising `b(α_p + α_q) + aΣ_{T_5}α_j` are, from `e_3·a` with the triple `(p, q, j)` and the missing coordinate `m`, `j ≠ m ∈ T_5`
+(value `4b + 5a`, coefficient `(−1)^{n_1−1} = 1`), the five with `j = m` together with `e_2·b`'s `(p,q)·∏y` (same monomial `σ_p^2σ_q^2σ_{T_5}`, coefficient `5·1 + (−1)^{n_1} = 4`);
+every other type has smaller value (`3b + 6a`, `2b + 7a`, …). So, with `ε_a = ε_b = +`,
+> `(Q_2)_F = σ_p^2σ_q^2\,σ_{T_5}\Big[Σ_{j ≠ m}\frac{σ_j}{σ_m} + 4\Big] = σ_p^2σ_q^2\,σ_{T_5}\big[e_1(u)\,e_1(u^{−1}) − 1\big]`.
+*The face of `𝒩(Q_1)`.* From `e_1·a` with `j ∈ \{p,q\}` and `m ∈ T_5` (value `3b + 4a`):
+> `(Q_1)_F = σ_pσ_q(σ_p + σ_q)\,σ_{T_5}\,e_1(u^{−1})`.
+*The face of `Φ`.* `(F)_F = (Q_2)_F` (its value `4b + 5a` beats `3b + 4a`), `τ` multiplies each face by a common phase (all its monomials have one total degree), and
+`Φ_F = (1 − i^{|w|})Π_F` with `|w| = 7ε_b + 9ε_a`: **the face survives iff `ε_a = −ε_b`** (then `|w| ≡ 2`); with `ε_b = +, ε_a = −` the same formulas hold with `u_j = σ_j^{−1}`. Hence
+> **`Φ_F ∝ (σ_p + σ_q)\,\big[e_1(u)e_1(u^{−1}) − 1\big]\,e_1(u^{∓1})·(\text{monomial})`.**
+*On a component* of `𝕋_{Λ,χ}` the block points are `σ_j = ω_jσ_0` with `ω_j` roots of unity (of order `≤ 16` for box relations) and `σ_q = ω'σ_p`, so
+`e_1(u)e_1(u^{−1}) = |Σ_{T_5}ω_j|^2` and `e_1(u^{−1}) = σ_0^{−1}\overline{e_1(ω)}`; `e_1(ω) ≠ 0` because five roots of unity of `2`-power order never sum to zero (the
+antipodal theorem: a vanishing sum has even length). Therefore, by the face lemma Θ11.1:
+> **a two-block family is a vanishing datum on a component only if the pair merges (`ω' = −1`) or `|Σ_{j ∈ T_5}ω_j| = 1`.**
+*The near-certificate family.* Its components have `ω_{33} = ε_1 i`, `ω_{17} = ζ_8^{a}` (`a` odd), `ω_{49} = ε_2 iζ_8^{a}`, `ω_9 ∈ μ_{16}`, `ω' = ±i`, so
+`Σ_{T_5}ω = v + ω_9` with `v = √2(ζ_8^{ε_1} + ζ_8^{a+ε_2})`, `|v|^2 = 4 ± 2√2`, and `|v + ω_9|^2 = 1` would need `\mathrm{Re}(\bar vω_9) = −2 ∓ √2`, i.e.
+`\cos φ_1 + \cos φ_2 = −√2 ∓ 1` for two multiples `φ_1, φ_2` of `π/8`; the `+` case is below `−2`, and in the `−` case `1 − √2` is not a sum of two numbers from
+`\{0, ±1, ±√2/2\}` while the `\cos(π/8), \sin(π/8)` terms are irrational over `ℚ(√2)` and can only cancel to `0`. **So no component of the near-certificate family, at any
+conductor and for any sign character, is a vanishing datum: `(MR_7)` holds on that family** — the family on which the `2`-adic lanes' near-certificates sit and the only
+family of Θ5.6′ exhibited so far. (Hypotheses: the hand computation above, to be checked by the Galois lane on the exact support; and that `Λ^⊥` contains a direction with
+the pair strictly above the block and opposite signs, true when `Λ` has rank `≤ 5` — the rank of the lattice read off by the 2-adic lane.)
+
+**Θ11.8 The block-factor program** `[D]`. The computation generalises verbatim: for a direction with blocks `T_1 > T_2 > ⋯` of tied weights, the face of `𝒩(Q_1)` and
+of `𝒩(Q_2)` is determined by where the doubled coordinates (`1` for `Q_1`, `3` for `Q_2`) and the zero coordinate fall, and **the face polynomial of `Φ` is a product of block
+factors**: `e_1(u_T)` or `e_1(u_T^{−1})` for a block carrying one doubled or the zero coordinate, `e_3(u_T)` for a block carrying all three doubled coordinates,
+`|e_1(ω_T)|^2 − 1`-type factors when a block carries both a doubled and the zero coordinate, and the merge factor `1 + u` for a pair at the top or bottom (Θ11.5) — times
+`(1 − i^{|w|})`, which the choice of block signs makes `2` whenever there are at least two blocks. On a component every factor is an explicit symmetric function of the
+block's roots of unity, and its vanishing is a vanishing-sum statement decided by the antipodal theorem: `e_1 = 0` and `e_{t−1} = 0` mean antipodal pairs in the block (merges),
+`e_3 = e_t\overline{e_{t−3}}` reduces to `e_1` for `t = 4` and to `e_2 = 0 ⟺ e_1^2 = p_2` for `t = 5`, and `|e_1|^2 = 1` is the modulus-one condition above. **`(MR_{n_1})` is
+therefore reduced to a finite list of block-factor equations in roots of unity of order `≤ 16`, one per block type**, with no `2`-adics, no horizon and no census; the
+remaining work is to write the factor table for all block types (a symbolic computation on the Pell expansions) and to treat the exceptional root-of-unity patterns that solve
+a modulus-one equation by a second direction. **The prize is not proved.**
