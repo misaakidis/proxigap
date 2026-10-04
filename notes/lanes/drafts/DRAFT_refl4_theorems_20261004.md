@@ -1573,3 +1573,30 @@ functional of the bound points vanishes identically on the coset over `𝔽_2` �
 boundary of the free coordinates. For `|B| = 2` the functional is `(1/y_c + 1/y_{c'})^2`, which is the content of Θ34.1; for `|B| = 3, 4` the functionals above are the next objects, and
 the property-S lattices of Θ29.2 (every pair a collision, a root relation or linked) are exactly those where every one of these functionals must vanish simultaneously. The `𝔽_2`
 identities are far smaller than the `ℤ[i]` ones, and `H = Σσ_i/y_i^2` is the only place the deep holes enter. **The prize is not proved.**
+
+---
+
+## Θ35. The poles of the shadow are at odd-order roots of unity: the curve branch over `𝔽_2` `[P]`/`[D]` (2026-10-04, last; general)
+
+**Θ35.1 Where the shadow has poles** `[P]`. In `T` (Θ33.2) the only denominators are `y_i` (through `p = Σ1/y_i`) and `y_i^2` (through `H = Σσ_i/y_i^2`); over `𝔽_2`, `1/y_i = σ_i/(σ_i + 1)^2`
+and `σ_i/y_i^2 = σ_i^3/(σ_i + 1)^4`. On a coset whose free part is a monomial curve `σ_i = t^{a_i}` (the torsion part is invisible modulo `ε`), `T(t^{a})` is a rational function of `t`
+over `𝔽_2` whose poles lie at the roots of `t^{a_i} + 1`, i.e. **at roots of unity of odd order** `d \mid a_i` (the `2`-power part of every exponent is invisible in characteristic two):
+order `≤ 2` from `p`, order `≤ 4` from `p^2` and `H`. At a primitive `d`-th root `ζ`, with `I_ζ := \{i : d \mid a_i\}` and `N_ζ := |I_ζ|`, every `1/y_i^2` and every `σ_i/y_i^2` with `i ∈ I_ζ` has
+leading part `ζ^4/(t − ζ)^4` (as `a_i` is odd and `ζ^{a_i} = 1`), so the `(t − ζ)^{−4}` coefficient of `T` is
+> **`N_ζ\,ζ^4\,Ψ(ζ)`,  `Ψ := (e_3 + e_1e_2)(P_1 + 1) + e_1^2(P_1^2 + 1) + e_1(P_3 + P_{−1})`,**
+the symmetric functions evaluated at `t = ζ` (`y_i(ζ) = ζ^{a_i} + ζ^{−a_i}`, finite). Hence `T ≡ 0` on the curve requires `Ψ(ζ) = 0` at every odd-order root of unity `ζ` whose index
+`N_ζ` is odd, besides the lower-order pole conditions and the vanishing of the polynomial part. This is the coverage law of Θ22 in its natural form: a Frobenius-dual, odd-cyclotomic
+condition on the exponent vector, with `Ψ` a fixed cubic expression in the first three moments at `ζ` — Lemma E transplanted from `μ_{16}` to the odd roots of unity of `\bar𝔽_2`.
+
+**Θ35.2 The three-point functional in closed form** `[P]`. With `f_a := 1/y_a = x^a/(x^a+1)^2` and `f_a^2y_a = f_a`, the functional of Θ34.2 for three bound points simplifies:
+> **`Θ_3 = p^2P_{−1} + p + H = Σ_{a ≠ b} f_a^2\,x^{−b}`,**
+and its `(x − ζ)^{−4}` coefficient at a primitive `d`-th root `ζ` (`d` odd, `d \mid` some exponent) is `ζ^4N_d\big(P_{−1}(ζ) + 1\big)`. So three bound points with exponents `(a, b, c)` can
+kill `Θ_3` only if for every odd `d` dividing one of them either an even number of the exponents is divisible by `d` or `ζ_d^{−a} + ζ_d^{−b} + ζ_d^{−c} = 1`. Example: the root chain
+`(1, −3, 5)` fails at `d = 3` (`ω^2 + 1 + ω = 0 ≠ 1`), so `Θ_3 ≠ 0` there.
+
+**Θ35.3 Status** `[D]`. Two kinds of structured families are now separated by the shadow. *Root-type* lattices (two-point relations with distinct `y`'s) have content zero in rank one
+(Θ34) and are governed on curves by the odd-cyclotomic pole conditions of Θ35.1. *Collision-type* lattices (couples and deeper collisions, `y_l ≡ y_i` modulo `ε`) are the ones on which
+the shadow can vanish identically — there the merge rule modulo `ε` turns the coset into a coincident configuration and the content climbs; these are the block-balanced lattices of
+Θ14, where `(MR)` is proved by block faces for partitions with a pair or two singletons, and where the next `ε`-digit of the fold is the object. The near-certificate families are of the
+second kind. A final proof in this frame has two legs: the odd-cyclotomic pole conditions for root-type curves (one identity per odd divisor), and the digit ladder of the fold on
+collision-type block lattices, both uniform in `n_1`. **The prize is not proved.**
