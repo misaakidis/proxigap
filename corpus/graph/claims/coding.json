@@ -1263,6 +1263,13 @@
    "D.coding",
    "D.signal"
   ],
+  "edges": [
+   {
+    "fence": "deconvolution is one more route that stops at the same place -- the unique-decoding radius is where the census and the wall begin; the orthocentre lane reached it a day before the image note listed the six vocabularies. Reading, not deduction.",
+    "kind": "kin",
+    "to": "K.alggeom.six_vocabularies_for_one_wall"
+   }
+  ],
   "evidence": [
    {
     "commit": "856a9e8e",
@@ -2913,6 +2920,12 @@
    "D.coding",
    "D.signal"
   ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "Q.core2"
+   }
+  ],
   "holds_in": [
    "G.rate_half"
   ],
@@ -4079,6 +4092,12 @@
    "D.coding",
    "D.cyclotomic"
   ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "Q.symmetry_conjecture_I"
+   }
+  ],
   "evidence": [
    {
     "commit": "005fbf3b",
@@ -5192,6 +5211,12 @@
   "domains": [
    "D.coding",
    "D.cyclotomic"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "Q.rich_lines_conjecture_III"
+   }
   ],
   "evidence": [
    {
@@ -6718,6 +6743,12 @@
   "domains": [
    "D.coding",
    "D.cyclotomic"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "Q.symmetry_conjecture_I"
+   }
   ],
   "evidence": [
    {
@@ -8396,6 +8427,12 @@
   "domains": [
    "D.coding"
   ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "Q.symmetry_conjecture_I"
+   }
+  ],
   "evidence": [
    {
     "commit": "ed797774",
@@ -9100,6 +9137,12 @@
    "D.coding",
    "D.cyclotomic"
   ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "Q.core2"
+   }
+  ],
   "evidence": [
    {
     "commit": "72934763",
@@ -9575,6 +9618,13 @@
   "domains": [
    "D.coding"
   ],
+  "edges": [
+   {
+    "fence": "the rigidity slip was found in, and the gate record measured on, the same 2026-09-20 sections: the ungated stretch is where the slip lived",
+    "kind": "kin",
+    "to": "K.method.rigidity_is_not_multiplicity"
+   }
+  ],
   "evidence": [
    {
     "commit": "b6cf218b",
@@ -9694,6 +9744,12 @@
    "D.coding",
    "D.combinatorics"
   ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.window_theorem"
+   }
+  ],
   "holds_in": [
    "G.smooth"
   ],
@@ -9719,6 +9775,46 @@
   "status": "PROVED",
   "verified_how": "found by the corpus's id-collision refusal on 2026-10-04 (batch 94): minting the September theorem under M.window_theorem was refused because SAFETY.md's statement already held the id; both texts read."
  },
+ "K.method.two_results_are_called_theorem_A": {
+  "concepts": [
+   "C.naming_guard"
+  ],
+  "domains": [
+   "D.coding",
+   "D.combinatorics"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.theorem_A_halves"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.e_j",
+  "payoff": "Fourth overloaded name in the corpus this backfill ('window theorem', 'horizon', 'Theorem A'); each corpus node now carries the disambiguation in its NOT/holds_when.",
+  "provenance": [
+   {
+    "anchor": "safety(`j−1`) holds, then `|A|, |B| ≥ 3`",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   },
+   {
+    "anchor": "**Theorem A — contracted two-term lines**",
+    "commit": "7523d387",
+    "date": "2026-09-20",
+    "file": "notes/THE_PROOF_CHAIN_20260920.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "'Theorem A' names two unrelated results: O026's (2026-09-05), that at a rung j with safety(j-1) both halves of a minimal-conductor zero have at least three points, and the proof chain's (2026-09-20), that contracted two-term lines have exactly the fold-shaped certificates at every rung M < a <= 2M - 1. Both are cited bare in later sections.",
+  "states": "M.contracted_two_term_lines",
+  "status": "PROVED",
+  "verified_how": "both statements read at source (O026 via M.theorem_A_halves's anchor; the proof chain note section 4); found while linking orthocentre 51 to O026's Theorem A in batch 97."
+ },
  "K.method.two_sizes_are_not_a_trend": {
   "concepts": [
    "C.falsifier_run",
@@ -9726,6 +9822,12 @@
   ],
   "domains": [
    "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.answer_point_margin_pi_pencil"
+   }
   ],
   "holds_in": [
    "G.rate_half"

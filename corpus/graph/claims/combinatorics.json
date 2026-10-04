@@ -897,6 +897,12 @@
    "D.combinatorics",
    "D.coding"
   ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "Q.symmetry_conjecture_I"
+   }
+  ],
   "holds_in": [
    "G.smooth"
   ],
@@ -931,6 +937,12 @@
   "domains": [
    "D.combinatorics",
    "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.theorem_O"
+   }
   ],
   "evidence": [
    {

@@ -9,6 +9,12 @@
    "D.alggeom",
    "D.coding"
   ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "Q.fold_loses_nothing_and_step_B"
+   }
+  ],
   "holds_in": [
    "G.rate_half"
   ],

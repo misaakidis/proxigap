@@ -382,6 +382,12 @@
    "D.cyclotomic",
    "D.padic"
   ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "Q.core2"
+   }
+  ],
   "holds_in": [
    "G.smooth"
   ],
@@ -439,6 +445,63 @@
   "states": "M.total_ramification",
   "status": "PROVED",
   "verified_how": "follows from total ramification and F_2^x = {1}"
+ },
+ "K.cyclotomic.five_point_bound_detects_horizon_roots": {
+  "concepts": [
+   "C.rigidity",
+   "C.ultrametric",
+   "C.newton_polygon"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.padic"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "Q.core2"
+   },
+   {
+    "fence": "the census that refuted the zero-free annulus (1024 near-certificates at horizon 64) and the five-point bound that singles out exactly those configurations: one set of objects seen from the annulus and from the degenerations",
+    "kind": "kin",
+    "to": "K.cyclotomic.refl4_target_is_the_point_not_the_annulus"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "86fd3c92",
+    "file": "experiments/o026ga_rigidity_rungs.py",
+    "kind": "COMPUTATION",
+    "measures": "v_m(certificate) against the five-point valuations V_S = sum_{a<b in S} min(M_ab, m) + 20 + 8(r-1) at every rung",
+    "null": "the five-point bound min_S V_S <= v <= max_S V_S",
+    "scale": "all 2816 configurations at horizon 32; 123 rows at 64/128; all 128 lifts of the failing fold {1,17,33,49,5,37,9} at 64 (harness 61 s, 16 lifts)",
+    "verdict": "bound holds on every row below the horizon; at the horizon it fails exactly on the near-certificates; on the 128 lifts the 64 with v = w_0 (all 164) respect 188 and the 64 with v != w_0 (196..228) exceed it"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.refl_certificate",
+  "payoff": "Turns 'no attached root at the horizon' into a horizon-free ultrametric inequality, and locates the near-certificates' excess in the non-explicit terms of the telescoping -- the double-wall Hessian of Phi_7, the same object the 2-adic lane (expansion about the degenerate shadow) and the Galois lane (Gamma11.3) found.",
+  "provenance": [
+   {
+    "anchor": "> **`v > \\max_S V_S ⟺ v ≠ w_0`:** a configuration exceeds its deepest five-point degeneration exactly when it has roots on or beyond the horizon circle.",
+    "commit": "86fd3c92",
+    "date": "2026-10-04",
+    "file": "notes/lanes/drafts/DRAFT_refl4_rigidity_20261004.md"
+   },
+   {
+    "commit": "487a76b8",
+    "date": "2026-10-04",
+    "file": "notes/lanes/drafts/DRAFT_refl4_rigidity_20261004.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The reflection certificate is never deeper than its deepest five-point degeneration times the deep-hole factors of the discarded pairs, v <= max_S V_S, on every rung below the horizon and at the horizon on every configuration except exactly the near-certificates; on all 128 lifts of the failing fold, v > max_S V_S iff v != w_0, iff there are roots on or beyond the horizon circle.",
+  "states": "M.telescoping_rigidity_form",
+  "status": "MEASURED",
+  "verified_how": "rigidity lane R5 and R5.1 (487a76b8, 86fd3c92), harness experiments/o026ga_rigidity_rungs.py; the upper bound as a theorem would be (Core_2) with a number and is not proved."
  },
  "K.cyclotomic.four_corner_depth_models_are_dead": {
   "concepts": [
@@ -728,6 +791,12 @@
    "D.cyclotomic",
    "D.padic"
   ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "Q.core2"
+   }
+  ],
   "evidence": [
    {
     "commit": "b1688462",
@@ -840,6 +909,12 @@
   "domains": [
    "D.cyclotomic",
    "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "Q.accident_budget_conjecture_IV"
+   }
   ],
   "evidence": [
    {

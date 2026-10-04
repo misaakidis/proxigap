@@ -300,6 +300,12 @@
  },
  "M.rung_is_one_phase": {
   "area": "image",
+  "edges": [
+   {
+    "kind": "uses",
+    "to": "M.phase_matrix_certificate_equation"
+   }
+  ],
   "expr": "(H v_{T u {s}})_k = (H v_T)_{k+1} - s (H v_T)_k;  on phases Q_q <- Q_{q-1} - s Q_q with Q_{-1} = y Q_{M-1}:  one added point moves one phase across the reading boundary, so rung a (<= M) constrains the top a phases to one hyperplane H'_gamma = {Q : Q(x) + gamma(Q_0 + zeta^j Q_{m'}) = 0}",
   "holds_in": [
    "G.rate_half"

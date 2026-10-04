@@ -148,6 +148,63 @@
   },
   "verified_how": "symbolic proof in the proof chain note section 4 with a hand check at (16, 8, 2, 1) matching the toy hole family of orthocentre 190/198."
  },
+ "M.e2_h2_nonzero_mod4": {
+  "area": "orthocentre",
+  "edges": [
+   {
+    "kind": "substitutes-into",
+    "provenance": [
+     {
+      "commit": "1bff9c04",
+      "date": "2026-09-19",
+      "file": "notes/THE_ORTHOCENTRE_THEOREM_20260918.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.theorem_A_halves",
+    "verified_how": "O026's Theorem A at rung j needs safety(j-1); at j = 3 that is e_2(T) != 0 on pair-free sets, which orthocentre 51 proves for every m (indeed mod 4)"
+   }
+  ],
+  "expr": "for every m and every pair-free T in mu_{2^m} with |T| >= 2:  odd part of h_2(T) = odd part of e_2(T) = (sum_{x in X} x)(sum_{y in X'} y) (the product of the centres of gravity of the two colour classes);  v_pi(odd part) = u + s <= 2g - 2 < 2g = v_pi(4), hence e_2(T), h_2(T) != 0 mod 4",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "T = X u X' split by the parity of exponents at the first level n' where both colours occur, g = n'/4, pi = 1 - eta, eta = zeta^2; Z[zeta] = Z[eta] + zeta Z[eta] is Z/2-graded by the fold, so even and odd directions cannot cancel. Uses only that a pair-free set's centre of gravity is non-zero mod 2 (distinct exponents mod g)",
+  "kind": "INEQUALITY",
+  "payoff": "safety(2) for every m by one graded-ring argument -- the fold's Z/2-grading makes the cross term a product -- and, with safety(3), all records of sets of size <= 7: the small-j end of Q.safety_j.",
+  "provenance": [
+   {
+    "anchor": "## 51. The second digit of `h_2`, proved for every `m`",
+    "commit": "1bff9c04",
+    "date": "2026-09-19",
+    "file": "notes/THE_ORTHOCENTRE_THEOREM_20260918.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "T": "O.T",
+   "X": {
+    "range": "subset of T",
+    "role": "even-colour class"
+   },
+   "X'": {
+    "range": "subset of T",
+    "role": "odd-colour class"
+   },
+   "e_2": "O.e_j",
+   "h_2": {
+    "range": "Z[zeta]",
+    "role": "second complete homogeneous symmetric function"
+   },
+   "m": {
+    "range": "positive integers",
+    "role": "log2 of the conductor"
+   }
+  },
+  "verified_how": "symbolic proof (orthocentre 51, commit 1bff9c04); exhaustively h_2(T) != 0 for every pair-free T in mu_64 (Schur-(K1) for lambda = (2)). With O026 79 (e_3 != 0) and the mirror law: no record vanishes for |T| <= 7. The stronger 'no record = 0 mod 4' holds through h = 16 and FAILS at h = 32 (wall family, j = 15, orthocentre 107)."
+ },
  "M.halasz_mobius_step_energy": {
   "area": "orthocentre",
   "edges": [

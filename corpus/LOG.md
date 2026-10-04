@@ -5500,3 +5500,54 @@ September locator/set claim — the lost sheet bit becomes a transform coordinat
 Φ₇ computed exactly (442,514 monomials), merge rigidity proved through rank two for seven pairs, rank three open.
 
 **Lint with `--anchors`: 0 problems.**
+
+---
+
+## Batch 97 — 2026-10-04: GAP BACKFILL 5 COMPLETE — the 2026-09-19 sessions, the head's last commit, and a wiring pass
+
+**Bound: the remainder.** `HANDOFF_20260919_EVENING.md` (the index of orthocentre §51–§159), orthocentre §51 at `1bff9c04`,
+and the newest head commit `c27aef4a` (theorems lane Θ11). Then a connectivity pass over everything banked in batches 87–97.
+
+**Banked.** `M.e2_h2_nonzero_mod4` (orthocentre §51: the fold's ℤ/2-grading makes the odd part of `e_2` a product of two
+centres of gravity, so `e_2, h_2 ≢ 0 mod 4` on every pair-free set, every `m`) — linked `substitutes-into` O026's Theorem A,
+which needs exactly safety(2) at rung 3; `M.newton_polytope_face_lemma` (Θ11: merge rigidity fails only through an edge
+direction of the certificate's Newton polytope). `K.method.two_results_are_called_theorem_A` — the fourth overloaded name met
+in this backfill (horizon, window theorem, Theorem A; weight floor and N were older).
+
+**Wiring.** The linter's isolation count stood at 123 claims / 55 formulas / 18 questions; 37 of the isolated nodes were this
+backfill's. Every new question now points `about` the formula it would settle, the open statements are chained `kin` in their
+costume order — `Q.fold_loses_nothing_and_step_B` (09-20) → `Q.core2` (09-27) → `Q.symmetry_conjecture_I` (09-27);
+`Q.no_accident_in_characteristic_zero` → `Q.vanishing_patterns_of_phi7`; `Q.reduction_adds_nothing_K` →
+`Q.accident_budget_conjecture_IV`, `Q.K3_cleanness`; `Q.star_prime_ternary_lattice` → `Q.tiv` — and every new claim points at
+the question it bears on. After: **106 / 50 / 5**, all remaining isolated nodes pre-date the gap.
+
+### The synthesis, in one list — the same mechanism under several names, now linked
+
+| mechanism | its costumes in the corpus (date, frame) | link |
+|---|---|---|
+| vanishing sums at 2-power order are antipodal (Lam–Leung / Rédei–de Bruijn–Schoenberg) | 416-A even pencils (08-20); wall criterion `N_a = N_{a+h}` (09-10); Theorem O's six-sine lemma (09-18); phase-matrix integrality (09-25); reflection matching theorem (10-04) | 5 attestations on `K.combinatorics.416A_is_lam_leung`; bridge `certificate_is_a_matching` |
+| its multiplicative twin | Lemma U, chord products factor uniquely (09-27) | `kin` to Lam–Leung |
+| the fold as one map | power map (Aug), Graeffe, Frobenius, Lucas–Lehmer `c ↦ c² − 2` (10-04); exponents vs points (Aug); locators vs sets (09-25); sheet–Hadamard (10-04) | bridge `lucas_lehmer_fold`; `two_maps_share_the_name_fold` ↔ `fold_is_faithful_on_locators_and_lossy_on_sets` ↔ `exact_fold_sheet_hadamard` |
+| the tie-free valuation `min(j + n·v₂(c_j))` | wall-pair records (09-08, superseded for a tie across octaves); slice polynomial's Newton polygon (09-11); reflection certificate, reduced (10-04) | `kin` ×2, `Q.does_reduction_cure_the_wall_pair_tie` |
+| only the prime 2 has structure; `n | r−1` kills transfer | TIV, all admissible primes one element mod the prime above 2 (08-20); (K) and the unit uniformiser (09-20); the fold is Frobenius only in char 2 (10-04) | `kin` chain; `about` the FRI/SWIFFT same-condition bridge |
+| a field-free proof cannot exist | E4 false over `F_97`, `F_193` (09-27); geometry silent off the symmetric strata (09-21); Galois blind to the second digit (10-04) | `kin` triangle |
+| one wall, many vocabularies | `h¹ = 0` off symmetry, (Trans), (Inc), (★)/(F), (Loc), (D′₂-dom′) (09-21); (O2Z), E4, (Core₂), Conjecture I (09-25..27) | `K.alggeom.six_vocabularies_for_one_wall`; the question chain above |
+| Pell structure over `Q(√2)` | the odd tower's Pell conics (08-27); the two ladders as Pell coordinates (10-04) | `kin` |
+| Halász layer cake on a fourth-moment energy | moment curve, diagonal-exact, Lean-checked (07-19); Möbius step, within `10ν²` (09-20) | `kin`; the July theorem banked for the first time |
+| Manin–Mumford / Tate–Voloch | effective Manin–Mumford dead generically (09-16 literature); Lang's descent = the fold, the coset written down by matching (10-04); (K) as effective Tate–Voloch (09-20); elementary effective Lang–Laurent (10-04) | `C.manin_mumford`, literature `about` extended |
+
+**GAP BACKFILL 5 COMPLETE.** 11 batches (87–97) over the 466 commits from `7f575a03` to `c27aef4a`, walked by note from the
+head. Totals moved from `{claims 406, formulas 645, questions 30, bridges 39, objects 50, concepts 149, domains 11, regimes 4}`
+at batch 87's first lint to `{claims 424, formulas 676, steps 345, questions 38, bridges 42, objects 50, concepts 150, domains 12, regimes 5, literature 83, closed 76}`. Two of this backfill's own rows were corrected inside it (batch 93: the margin;
+batch 96: the wall inequality) and both corrections are logged with their cause. `STATE.json` → mode incremental, watermark
+`c27aef4a`.
+
+**Addendum before closing (same batch).** Six more Refl-4 commits landed between batch 96's head and the close
+(`083282bb`, `487a76b8`, `b5c164c2`, `c27aef4a`, `2f1b8a06`, `86fd3c92`), among them a fifth lane's new note
+(`DRAFT_refl4_rigidity_20261004.md`, R1–R7, the session that retracted L14.2). Read and banked: the telescoping form attested from
+its source (rigidity R2); the Pell coordinates attested from Lucas L21 and draft §100.6; and
+`K.cyclotomic.five_point_bound_detects_horizon_roots` — the certificate never exceeds its deepest five-point degeneration except
+exactly on the near-certificates, which locates their excess in the double-wall Hessian of Φ₇, the object the 2-adic and Galois
+lanes reached from their own sides. Watermark moved to `86fd3c92`. During the close a concurrent commit by another session in this
+worktree made `git pull` report the branch moving under the fetch; nothing was lost (HEAD equal to `origin/main`, the worktree
+holding only corpus changes), and the commit was retried after verifying that.

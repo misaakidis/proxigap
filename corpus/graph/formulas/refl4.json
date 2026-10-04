@@ -570,6 +570,18 @@
     "commit": "1ef353b8",
     "date": "2026-10-04",
     "file": "notes/lanes/drafts/DRAFT_refl4_20261002.md"
+   },
+   {
+    "anchor": "## L21. The Pell point: the needed value as `e_3/e_1` of the completed configuration, and the two-point step in closed form `[P]`",
+    "commit": "b5c164c2",
+    "date": "2026-10-04",
+    "file": "notes/lanes/drafts/DRAFT_refl4_lucas_20261004.md"
+   },
+   {
+    "anchor": "**100.6 One point at a time** `[P]`.",
+    "commit": "2f1b8a06",
+    "date": "2026-10-04",
+    "file": "notes/lanes/drafts/DRAFT_refl4_20261002.md"
    }
   ],
   "read_depth": "NOTE",
@@ -669,6 +681,17 @@
  },
  "M.lucas_lehmer_tower_identity": {
   "area": "refl4",
+  "edges": [
+   {
+    "fence": "both are identities of the one map T(c) = c^2 - 2 on the backward orbit of 2: the fold law propagates values down the orbit, the tower identity spends the valuation of 2 along it",
+    "kind": "kin",
+    "to": "M.lucas_lehmer_fold_law"
+   },
+   {
+    "kind": "uses",
+    "to": "M.refl4_lucas_lehmer_form"
+   }
+  ],
   "expr": "(c_n - 2) * prod_{m = 16, 32, ..., n} (c_m + 2) = -2;   in L: n/8 = 1 + sum_{m=16..n} n/m = 1 + (1 + 2 + 4 + ... + n/16)",
   "holds_in": [
    "G.smooth"
@@ -703,6 +726,58 @@
    }
   },
   "verified_how": "symbolic, a telescoping product; Lucas note L15.3. It is draft 66.4's binary geometric series 1 + 2 + ... + n/2 = n - 1 read in the horizon field (divide by 8)."
+ },
+ "M.newton_polytope_face_lemma": {
+  "area": "refl4",
+  "edges": [
+   {
+    "kind": "refines",
+    "provenance": [
+     {
+      "commit": "c27aef4a",
+      "date": "2026-10-04",
+      "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.relation_lattice_dichotomy",
+    "verified_how": "Theta11 restricts which data (Lambda, chi) of the dichotomy's case (a) can vanish: only those whose lattice contains an edge direction of the Newton polytope"
+   }
+  ],
+  "expr": "if Phi_{n_1} vanishes identically on a torsion coset T_{Lambda,chi}, every face polynomial of its Newton polytope N in a direction orthogonal to Lambda vanishes there too; hence (MR) holds for every lattice Lambda unless Lambda tensor Q contains an edge direction of N; and a couple or linked relation of depth m kills Phi only through an edge whose edge polynomial p satisfies (u^m - eps) | p(u), so m <= the edge length L",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the universal reflection certificate, every n_1; edge directions of the product polytope are e_i and e_i +- e_l, linked vectors appearing only as edges joining neighbours of killed vertices. Remaining programme: the edge and two-face polynomials, uniform in n_1",
+  "kind": "EQUATION",
+  "payoff": "Reduces merge rigidity (Q.vanishing_patterns_of_phi7) to the boundary of the certificate's Newton polytope: only lattices containing an edge direction can carry a sporadic coset. The torus analogue of C.newton_polygon (faces of the polytope instead of slopes of the polygon).",
+  "provenance": [
+   {
+    "anchor": "> **`(MR)` holds for every lattice `Λ` unless `Λ^⊥` lies inside a wall of the normal fan of `𝒩`, i.e. unless `Λ ⊗ ℚ` contains an edge direction of `𝒩`.**",
+    "commit": "c27aef4a",
+    "date": "2026-10-04",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "Lambda": {
+    "range": "sublattices of Z^{n_1}",
+    "role": "relation lattice of a torsion coset"
+   },
+   "N": {
+    "range": "lattice polytope in R^{n_1}",
+    "role": "Newton polytope of the universal certificate"
+   },
+   "Phi_{n_1}": "O.refl_certificate",
+   "m": {
+    "range": "positive integers",
+    "role": "depth of a couple / linked relation"
+   }
+  },
+  "verified_how": "symbolic, theorems lane Theta11 (c27aef4a), nothing computed; the vertices of the Pell polytopes of Q_1, Q_2 derived by hand there."
  },
  "M.refl4_closed_form": {
   "area": "refl4",
@@ -1016,6 +1091,12 @@
  },
  "M.telescoping_rigidity_form": {
   "area": "refl4",
+  "edges": [
+   {
+    "kind": "uses",
+    "to": "M.five_pair_factorisation"
+   }
+  ],
   "expr": "Phi(C) = sum_{s=1..r} eps_s prod_{j<s}(-c_{i_j}^2) Delta_s,  Delta_s the divided difference of Phi_{n_1-2s+2} in y_{l_s} between -y_{i_s} and y_{l_s}, evaluated at C (not on the wall);  last term explicit: Delta_r = prod_f (y_f + y_{i_r})(y_f + y_{l_r}) prod_{a<b}(y_{f_a} + y_{f_b}) S_5(S), of valuation v(Phi_5(S)) + 8(r-1)",
   "holds_in": [
    "G.smooth"
@@ -1029,6 +1110,12 @@
     "commit": "ca540d67",
     "date": "2026-10-04",
     "file": "notes/lanes/drafts/DRAFT_refl4_lucas_20261004.md"
+   },
+   {
+    "anchor": "## R2. The merge rule telescopes: the exact wall expansion `[P]`, and L14.2 corrected `[P]`/`[T]`",
+    "commit": "487a76b8",
+    "date": "2026-10-04",
+    "file": "notes/lanes/drafts/DRAFT_refl4_rigidity_20261004.md"
    }
   ],
   "read_depth": "NOTE",

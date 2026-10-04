@@ -1,8 +1,8 @@
 {
  "_comment": "The cursor. A resuming session reads corpus/PLAN.md IN FULL, then corpus/APPROACH.md (what the first build measured, and the four changes that follow), then this file, then the tail of LOG.md, then the four registries. Before writing about any subject, call `dossier` on it.",
  "backfill": {
-  "_comment": "GAP BACKFILL 5, OPEN. 466 non-merge commits from 7f575a03 (2026-09-18) to the head (cdec00dc at the close of batch 87; the head moves while batches run). The gap is concentrated in a few growing notes, so it is walked BY NOTE, newest lane first, each note read at its last blob (which carries every in-text [X]) and each node provenanced to the commit that introduced its section. Lanes in backward order: Refl-4 (2026-10-02..04) DONE in batch 87; next the image note s79-s91 + master plan + lanes round 6 (2026-09-25..27), the phase matrix (09-25), then the image note's earlier half and the orthocentre theorem with its frames and handoffs (09-18..21), then the six lane files A/C/G/I/R/S.",
-  "batches": 10,
+  "_comment": "GAP BACKFILL 5, COMPLETE. 466 non-merge commits from 7f575a03 (2026-09-18) to 86fd3c92 (2026-10-04), walked BY NOTE from the head in batches 87-97 (the head moved six times while the backfill ran; each increment was read before closing). Lanes in order: Refl-4 (drafts, Lucas, Galois, theorems), image note s88-91 + master plan + final ideas, phase matrix + image s48-78, image s1-47, orthocentre s246-253 + deconv handoff, proof chain (+ SPINE-REVISION 2), orthocentre s205-240 via handoffs, s4-204 via handoffs + frames, lane files (selective), new head increments. Two of the backfill's own rows were corrected inside it (batch 93 margin; batch 96 wall inequality). Open questions it opened or answered are listed in LOG.md batch 97's synthesis table.",
+  "batches": 11,
   "lanes_done": [
    "refl4: DRAFT_refl4_20261002 (s1-98), DRAFT_refl4_lucas (L0-L17), DRAFT_refl4_galois, DRAFT_refl4_theorems, REFL4_WHAT_TO_PROVE",
    "image note s88-s91 + MASTER_PLAN_20260927 + FINAL_IDEAS_20260927 (2026-09-27)",
@@ -18,9 +18,9 @@
   "commits_total": 466,
   "cursor": "7f575a03",
   "started_from_head": "70a30e7d",
-  "head_at_last_batch": "1ef353b8",
+  "head_at_last_batch": "86fd3c92",
   "target": "7f575a03",
-  "completed": false,
+  "completed": true,
   "prior_backfill": {
    "_comment": "GAP BACKFILL 4, COMPLETE. The 60 prize commits from a1d49811 (HEAD) down to 88a3b01d, all dated 2026-09-11, were walked BACKWARDS in batches 70-77 -- so every correction was read before the thing it corrects. The other 17 commits above the watermark 6437fbe5 are corpus batches 52-69 themselves and carry no mathematics. The backwards order paid five times: it superseded M.tie_free_coordinates, banked PROVED three days earlier, whose own holds_when confines its tie-freeness argument to i in [0,h) while the tie sits at i = 10 and i' = 42 = 10 + h; it dated the parity rule to M.assignment_lemma and found the merge rule, the singles parity and the proved parity dichotomy to be one fact in four coordinate systems, none citing another; it read the (K1++) refutation before the commit that flagged the contradiction and could not settle it because a hill climb returned 148, below that cell's own ground of 154; it read the correction that the general line IS owned before the audit it corrects; and it repriced the residue, since binding at the ramified place already holds unconditionally at 3 log_2 h digits, so what is open there is efficiency and not security. Two contradictions were recorded rather than resolved: the corner diagonal clause and the answer-point margin. See LOG.md batches 70-77.",
    "batches": 8,
@@ -62,25 +62,25 @@
    "target": "6437fbe5"
   }
  },
- "batch": 96,
+ "batch": 97,
  "batch_size_ceiling": {
   "commits": 25,
   "substantive_notes": 8
  },
  "checkpoint_after_batch": "PASSED at batch 10 of the first backfill. NEXT: after 5 gap batches, on PLAN Part VI's questions plus one -- what fraction of new nodes are at read_depth NOTE with a pinned anchor? If not near 1, the tools were not the cause.",
  "counts": {
-  "bridges": 39,
-  "claims": 406,
-  "closed": 69,
-  "concepts": 149,
-  "domains": 11,
-  "formulas": 645,
-  "literature": 82,
+  "bridges": 42,
+  "claims": 425,
+  "closed": 76,
+  "concepts": 150,
+  "domains": 12,
+  "formulas": 676,
+  "literature": 83,
   "objects": 50,
   "quarantined": 3,
-  "questions": 30,
+  "questions": 38,
   "regimes": 5,
-  "steps": 339
+  "steps": 345
  },
  "deferred": [
   {
@@ -97,11 +97,10 @@
   }
  ],
  "incremental": {
-  "_comment": "SUSPENDED while GAP BACKFILL 5 runs (see backfill). Take the next batch number from the last '## Batch' heading in corpus/LOG.md.",
-  "backfill_threshold_commits": 50,
-  "cursor": "5a7e3374",
-  "watermark": "a1d49811",
-  "watermark_date": "2026-09-11"
+  "_comment": "ACTIVE again after GAP BACKFILL 5 (batches 87-97). An increment over ~50 commits is a backfill and is walked backwards, by note when a stretch is concentrated in a few growing notes. Take the next batch number from the last '## Batch' heading in corpus/LOG.md. When the head moves during a batch, read the new commits before closing -- the newest section is the least reviewed (batch 96).",
+  "watermark": "86fd3c92",
+  "watermark_date": "2026-10-04",
+  "backfill_threshold_commits": 50
  },
  "mode": "incremental",
  "next_coherence_sweep_after_batch": 10,
@@ -112,10 +111,10 @@
  "phase": "3-gate-0-repair",
  "saturation": {
   "consecutive_dry_batches": 0,
-  "new_claims_last_batch": 0,
-  "note": "batch 96: 0 claims, 5 formulas, 1 refutation and 1 supersession of batch-87 rows (head moved while the backfill ran)."
+  "new_claims_last_batch": 1,
+  "note": "batch 97: closing batch; 1 claim, 2 formulas, ~40 edges wiring the backfill's nodes into the graph."
  },
- "watermark": "7f575a03",
+ "watermark": "86fd3c92",
  "workflow": {
   "before_writing_about_a_subject": "dossier(<id>)  /  python3 corpus/build.py --dossier <id>",
   "pin_the_anchor": "python3 corpus/batch.py anchor <sha> <file> <text>",

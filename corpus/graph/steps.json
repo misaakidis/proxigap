@@ -6624,5 +6624,25 @@
    "C.fold",
    "C.vanishing_sums"
   ]
+ },
+ {
+  "from": [
+   "M.lucas_lehmer_fold_law"
+  ],
+  "provenance": [
+   {
+    "anchor": "**`Z_{\\text{fold}(k)} ≡ Z_k² \\pmod 2`**",
+    "commit": "0434f463",
+    "date": "2026-10-04",
+    "file": "notes/lanes/drafts/DRAFT_refl4_20261002.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.boolean_resonance_balance",
+  "verified_how": "mod 2 the shadow is y^2 Pbar_k(y)^4 = Y^2 with Y = y Pbar_k(y^2), so the Galois lane's perfect square is the Frobenius fold law and J is the support of P_k mod 2 (draft 97.3); w_0 = 4 + 8 ord Pbar_k matches 4 alpha_min with alpha_min = 1 + 2 ord Pbar_k",
+  "via": [
+   "C.frobenius",
+   "C.lucas"
+  ]
  }
 ]
