@@ -1373,3 +1373,32 @@ each lattice line of `F` parallel to `γ` with the weights `χ^j`; the two bound
 the fold of a `2`-face can be nonzero even when both of its `γ`-edges vanish. The rank-one residue is therefore: the root-direction `2`-faces of `𝒩(G'')`, their interior line sums at
 `u = 1`, explicit from Θ23. The same chamber structure handles higher rank: a rank-`r` lattice is face-blocked iff `Λ^⊥` is covered by normal cones of faces of dimension `≤ r` with direction
 space inside `Λ_ℝ`, and the decision is the fold of those faces. **The prize is not proved.**
+
+---
+
+## Θ29. Backtracking from the final proof: the base case is proved, the slicing induction is unconditional at seven, and the deep-hole vectors are the root edges `[P]`/`[D]` (2026-10-04, last)
+
+**Θ29.0 Correction to Θ24.3** `[X]`. The sentence "for a rank-one lattice `ℤw` the hyperplane `w^⊥` is not covered by the normal cones of the edges parallel to `w`" is not justified in
+general (a `w`-prism is covered); the exact criterion is Θ28.2 (`±w ∈ T_v` for every vertex). Nothing downstream used the sentence; Θ5.3 and Γ5 stand on their own routes.
+
+**Θ29.1 The base case** `[P]` (main draft §4, `[P]` there for every `n ≥ 32`). For `n_1 = 5` the certificate factors as `G = 2∏_{i<l}(σ_i + σ_l)·𝒮` with `v(𝒮) = 20` at every
+admissible point, so **`(Core₂)_5` holds**, equivalently `(MR_5)`: `Φ_5` has no admissible vanishing datum at any horizon. In the language of Θ26, `s_ε` is bounded for five pairs by
+an exact formula.
+
+**Θ29.2 The slicing induction is unconditional at seven** `[P]`. Θ5.2 needs `(MR_{n_1−2})` only in its generic case; with Θ29.1 it applies to `n_1 = 7` as stated: *every admissible
+vanishing datum `(Λ, χ)` of `Φ_7` contains, for every pair `(i, l)`, a collision `m(e_l − e_i)`, a deep-hole vector `(4+m)e_i − m\,e_l`, or a linked vector `(e_b − e_a) − m(e_l − e_i)`*
+(property **S**). In general `(Core₂)_{n_1−2} ⟹` every admissible vanishing datum of `Φ_{n_1}` has property S, and `(Core₂)_{n_1}` follows once property-S lattices carry no admissible
+vanishing datum — the finite lattice problem per `n_1` of Θ5.2, now with a proved bottom. The induction to infinity the brief asks for is this ladder, and its only open rung is the
+property-S problem, uniformly in `n_1`.
+
+**Θ29.3 Deep-hole vectors are the root edges** `[P]`. The deep-hole case of Θ5.2 is `σ_i^4 = −1` on the merge slice, i.e. `(4+m)e_i − m\,e_l ∈ Λ`: a two-point relation `σ_i^{4+m} = ±σ_l^{m}`
+with `(p, q) = (4+m, m)`, `p − q = 4`. Θ24.2's edge direction `e_{c'} + 3e_c` is the case `m = −3`, and Θ21's root relations `p ≡ q \pmod 4` contain all of them. So the three pictures
+coincide: what blocks the merge slice at a pair (the slice sits on a deep-hole divisor) is what makes a Newton-polytope edge vanish at `u = 1`, is what blocks the pole recursion.
+On such a pair the coset is tangent to the deep-hole divisor `σ_i^4 = −1`, and the chord `σ_i − h` of Θ25.3 is no longer of valuation one: the zeroth law of Θ27.1 fails exactly there.
+
+**Θ29.4 The shape of the final proof** `[D]`. (i) Base `(Core₂)_5` (Θ29.1). (ii) Step: property S at `n_1` (Θ29.2). (iii) A property-S lattice is, by the chamber lemma, decided by faces of
+dimension `≤ \operatorname{rank}Λ` with direction space in `Λ_ℝ`; its two-point vectors (collisions and root relations) and four-point vectors (linked) are the edge and block-face
+directions of Θ14 and Θ24, and every collision and linked vector is a pair-type direction whose face values are powers of `(1 + u)` at `u ∈ \{±i\}` (couples) or block symmetric functions
+(Lemma E), both nonzero; the only vanishing face values come from root directions at `u = 1`. (iv) Hence the final step is: *a property-S lattice all of whose chamber faces are
+root-direction faces does not exist for admissible characters*, equivalently the interior line sums of Θ28.3 are nonzero. This is one explicit polytope statement for every `n_1`,
+and it is the whole residue. **The prize is not proved.**
