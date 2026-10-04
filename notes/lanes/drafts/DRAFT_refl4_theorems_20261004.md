@@ -1850,3 +1850,32 @@ has the smaller hole sum as its exact constant term and derivatives of merge-sta
 (Θ29.1, `v(𝒮) = 20`) and `H_3 = 0`. The chord contents of the collision blocks (Θ26.4–26.5, Θ39) are all in the prefactor `∏c_i`, the content law applies to `H` with the
 denominators `h + σ_i` of valuation one absorbed, and the shadow of `H` is the shadow of Θ33 divided by the Frobenius square `e_{n_1}^2` of Θ33.2 — i.e. `T` itself: **the
 shadow `T` of Θ33.2 is the shadow of the merge-invariant hole sum.** The displaced term `∂_ηH` is Θ43.3 without the `c` and `Q^2` denominators. **The prize is not proved.**
+
+---
+
+## Θ46. The merge-invariant hole sum in one variable: four simple poles at the holes, explicit residues, and the one-point peeling recursion `[P]` (2026-10-05; general, no cases)
+
+**Θ46.1 Poles and residues** `[P]`. Fix all points but `σ := σ_i`, and write `ρ^{(i)}` for the cocycle of the others. Since `\dfrac{h − σ}{h + σ} = −1 + \dfrac{2h}{h + σ}`,
+> **`H = −Σ_hW_h\,ρ^{(i)}(h) + Σ_h\dfrac{2h\,W_h\,ρ^{(i)}(h)}{h + σ}`,**
+and `W_h` is a Laurent polynomial of degree range `[−2, 2]` in `σ` (through `y_i, z_i`, linearly in `α, β, ê_1, ẽ_1`). Hence, as a function of `σ`, **`H` has exactly four simple poles, at
+the deep holes `σ = −h` (`h^4 = −1`), with residues**
+> **`r_h = 2h\,W_h\big|_{σ = −h}\,ρ^{(i)}(h)`,**
+and a Laurent-polynomial part `P_i(σ) = −Σ_hW_hρ^{(i)}(h) + Σ_h 2hρ^{(i)}(h)\,\dfrac{W_h(σ) − W_h(−h)}{h + σ}` of degree range `[−2, 2]`. Clearing the poles, `(σ^4 + 1)H` is a Laurent
+polynomial in `σ` of span at most eight — the nine-coefficient structure of `Φ` in each variable (`Φ_α` has `|α_i| ≤ 4`) seen from the quotient. The residue `r_h` is the moment
+prefactor of a configuration with the point `i` sitting at the hole `−h` (`y_i = s_h\sqrt2`-type values), times the `(n_1 − 1)`-point holonomy at the opposite corner: this is the deep-hole
+divisor lemma of Θ18 in residue form, and it is the lower-order object the pole recursion descends to.
+
+**Θ46.2 The peeling recursion** `[P]`. Writing `W_h = W_h^{(i)} + δ_hW` with `W_h^{(i)}` the prefactor of the other points and `δ_hW` the point's contribution (linear in `y_i, z_i` through
+the first three moments),
+> **`H_{n_1}(σ; \text{rest}) = −Σ_h\big(W_h^{(i)} + δ_hW\big)ρ^{(i)}(h) + Σ_h\dfrac{2h\,W_h\,ρ^{(i)}(h)}{h + σ}`:**
+the hole sum of `n_1` points is minus the hole sum of the other `n_1 − 1` with the moments deformed by the peeled point, plus the four-pole term. On the merge locus (`σ` antipodal
+to another point) the peeled point and its partner cancel in `ρ^{(i)}`-type products and `H` returns to `H_{n_1−2}` (Θ45.2); the recursion is therefore exact in both directions,
+`n_1 → n_1 − 1` by peeling and `n_1 → n_1 − 2` by merging, and the two commute.
+
+**Θ46.3 Consequence for the core** `[D]`. For a fixed admissible configuration of the other points, the certificate in the last point is a Laurent polynomial of span `≤ 8` with
+coefficients in `ℤ[ζ]`: it has at most eight zeros on the circle, and `(Core₂)` says none of them is an admissible torsion point of the same horizon. Together with the content law
+this is a one-variable statement per slice — the quarter-fold of a span-eight polynomial along one coordinate — and the matching theorem on a slice is the statement that the
+coefficient vector of `(σ^4 + 1)H` in `σ` cannot be antipodally matched by the single functional `α_i ↦ k_iα_i`, which for `|α_i| ≤ 4` and `k_i` odd is a relation of the form `k_i·m ≡ 0
+\bmod n/2` with `|m| ≤ 8`, impossible for `n > 32`. So **on every slice the fold is injective at large horizons and the certificate vanishes in the last point only if all nine
+coefficients of `(σ^4 + 1)H` vanish at the fixed `n_1 − 1` points** — i.e. `(Core₂)` is equivalent to the simultaneous nonvanishing, on admissible `(n_1 − 1)`-configurations, of the nine
+coefficient functions of Θ46.1, each a merge-stable function of `n_1 − 1` points with explicit hole-residue and polynomial parts. **The prize is not proved.**
