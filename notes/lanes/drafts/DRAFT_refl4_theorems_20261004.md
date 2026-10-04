@@ -1655,3 +1655,35 @@ the content is `≥ 3` iff **`C + \text{fold}(R) ≡ 0 \pmod ε`**, with `C` the
 datum is `C + \text{fold}(R) ≡ 0`, one more identity over `𝔽_2`, with `R` explicit above. The same expansion gives every further digit (`O(ε^{k})` for the `k`-th), each a fixed
 `𝔽_2`-polynomial in the blocks `A, Q_T, A', Q', …` and the operators `D_σ^k/k!`; the ladder is therefore a *finite recursion with explicit rungs*, uniform in `n_1`, and the horizon enters
 only through how many rungs the content can climb (`≤ 2\log_2\|Φ\|_∞`, Θ6.1). **The prize is not proved.**
+
+---
+
+## Θ38. The pattern: the quarter turn minus one is the uniformiser, and the digits are rotation derivatives of the Pell blocks `[P]`/`[D]` (2026-10-05; general)
+
+**Θ38.1 The certificate is the `τ`-commutator of the Padé pair** `[P]`. With `τ` the quarter turn and `F, Q_1` odd under `τ^2`,
+> **`Φ = (1 + τ)(FQ_1) − (τ − 1)F·(τ − 1)Q_1`,**
+since `F(z)Q_1(y) + F(y)Q_1(z) = FQ_1(y) + FQ_1(z) − (F(z) − F(y))(Q_1(z) − Q_1(y))`. In `τ`-weights (`F = F_1 + F_3`, `Q_1 = Q_{1,1} + Q_{1,3}`): `(1+τ)(FQ_1) = 2[FQ_1]_0`,
+`(τ − 1)F = ε(iF_1 − F_3)`, and the product term is `−Φ + 2[FQ_1]_0` with `Φ = 2i(F_1Q_{1,1} − F_3Q_{1,3})` (Θ25.1).
+
+**Θ38.2 `τ − 1` is `ε`** `[P]`. On a `τ`-weight-`w` component, `τ − 1` acts by `i^w − 1`: `iε` on weight `1`, `−ε` on weight `3`, `iε^2 = −2` on weight `2`, `0` on weight `0`. So the
+`ε`-adic expansion of Θ33–Θ37 **is the `(τ − 1)`-adic expansion**: the digits of the certificate are its successive derivatives in the Galois direction `g_{1+n/2} = τ` (Θ26.2), the way the
+variable `T = γ − 1` of an Iwasawa algebra records derivatives along the tower. The fold `σ ↦ σ^2` (norm, Θ30), the quarter turn (deck group of `z ↦ z^4`), and the uniformiser
+`ε = 1 + i = (τ − 1)|_{\text{weight }1}/i` are one operator seen at three depths; the toric boundary (faces), the hole square (poles) and the `2`-adic digits are its three readings.
+
+**Θ38.3 The digits are rotation derivatives** `[P]`. `D_σ = Σ_iσ_i∂_{y_i}` is the holomorphic half of the rotation generator: `Σ_iz_i∂_{y_i} = i(D_σ − D_{σ^{−1}})` (as `z_i = i(σ_i − σ_i^{−1})`),
+and modulo `ε` the two halves agree on the top product (Θ36: `D_σ(AQ_T) ≡ D_{σ^{−1}}(AQ_T)`). The digits found so far:
+> digit `0`: `S = D_σ(A·Q_T)`;  digit `1`: `0`;  digit `2`: `R = (1 + D_σ)(AQ' + A'Q_T) + \big[A\tfrac{D_σ^2}{2}Q_T + Q_T\tfrac{D_σ^2}{2}A\big] + W_3 + [n_1 ≡ 3]Q_T^2`,
+with `A, Q_T` the top Pell blocks and `A', Q'` the second (weight `2` in the ladder of Θ27.0(a)). Reading: *the `k`-th digit is an `𝔽_2`-polynomial in the rotation derivatives
+`D_σ^m/m!` of the products of Pell blocks, the ladder weight of the blocks plus the order of the derivative accounting for the digit* — the Pell ladder supplies the `2`-adic weight and
+the rotation supplies the `ε`-adic one. The chirality `n_1 \bmod 4` enters through `i^{n_1}`, the quarter turn of the hole square.
+
+**Θ38.4 The pattern for the proof** `[D]`. Three facts organise everything proved in Θ26–Θ37. *(i) Leibniz over blocks:* on a block-balanced coset the Cayley cocycle factorises over
+blocks and the rotation derivative obeys `D_σ(∏_BP_B) = Σ_B(D_σP_B)∏_{B'≠B}P_{B'}`, so the digits on a collision-type coset are sums over blocks of block digits times the other
+blocks' values; with merge invisibility (Θ30.1(iii)) this is the inductive mechanism in `n_1`. *(ii) Additivity of the deep-hole content:* every block contributes the valuation of its
+chord product (merges `8`, couples `4`, Θ26.4–26.5), which is the pair sum `Σ_{i<l}2^{v_2(k_i−k_l)}` of Θ10.1 block by block. *(iii) The core is shallow:* on the merge-free, collision-free
+part the shadow decides, with the two-point obstruction `(1/y_c + 1/y_{c'})^2` (Θ34) and the odd-cyclotomic pole conditions on curves (Θ35). Put together they say that the
+valuation is **the sum over collision blocks of their chord valuations plus a bounded remainder from the shadow of the core**, i.e. exactly the Łojasiewicz inequality `(Ł)` of Θ10 —
+`v(G''(P_k)) ≤ v(∏_{i<l}(σ_i + σ_l)) + B(n_1)` — with the ties of Θ32 as its equality cases. The elegant statement is therefore: *the certificate's distance from zero is the
+configuration's distance from the merge locus, up to a constant depending only on `n_1`*; and the proof pattern is to run the digit ladder of Θ37 block by block, each rung a
+rotation derivative, until the first block whose rotation derivative does not fold to zero, which exists because the core's shadow does not vanish. What is not yet done is the
+bookkeeping that the block contributions never interfere (the carries between blocks), the content of Θ32.4. **The prize is not proved.**
