@@ -673,10 +673,28 @@ predicts. So the induction "send one point to infinity" does not lower the thres
 (ii) *No corner.* `F_{12} := [σ_1^4σ_2^{−4}]Φ_7 = 0`: the directions `e_1 ± e_2` expose faces of maximum `7`, not `8`, i.e. the polytope recedes from the cube's corner
 exactly along the pair directions — the "receding past killed vertices" that the theorems lane reads as the Łojasiewicz constant.
 
+**Γ14.5 Faces extracted, and the near-certificate family excluded at every conductor** `[T]` (`faces7b.py`; the directions are the theorems lane's Θ11.5
+requests). Faces of `𝒩(Φ_7)` exposed by lattice directions `ℓ`, written relative to their base monomial, `u_{il} := σ_i/σ_l`:
+- `ℓ = (6,6,−5,3,2,1,1)` (a tied top pair, a third point of opposite sign, a tied bottom pair): `6` monomials, **`2(1 + u_{12})(1 + u_{67})^2`** times a monomial — exactly
+  the predicted shape; the only cyclotomic factor is `u = −1`, the antipodal relation. The same with the bottom pair negative (`ℓ_6 = ℓ_7 = −1`), coefficients `−2, −4, −2`.
+- `ℓ = (6,6,−5,3,2,−2,−2)`: `8` monomials, **`2(1 + u_{12})\,(1 − σ_5^2(σ_6 + σ_7)^2)`** — a `2`-face whose second factor is *not* a binomial in a character: it vanishes
+  only where `σ_5(σ_6 + σ_7) = ±1`, i.e. `|σ_6 + σ_7| = 1` on the unit circle, which forces `σ_7/σ_6` to be a primitive cube root of unity. **`2`-power torsion can never
+  satisfy it**: the Mann–Conway–Jones principle appearing inside one face.
+- The "killed tie" directions (`ℓ_2 = ℓ_3` with equal signs): `ℓ = (6,4,4,2,1,−1,−3)`: `4` monomials, `−2(1 + u_{23})(1 − σ_5^2σ_6^2)`, whose second factor has the roots
+  `σ_6 = ±σ_5^{−1}` — the mirror relation, impossible for `k_i ≡ 1 \pmod 4` (it would need `k_6 ≡ 3 \pmod 4`); `ℓ = (6,4,4,2,2,−1,−3)`: `2` monomials, `2(1 + u_{23})`, an edge of
+  length `1`; `ℓ = (6,4,4,2,1,−3,−3)`: `−2(1 + u_{23})(1 + u_{67})`; `ℓ = (6,4,4,−1,−1,−2,−3)`: `2(1 + u_{23})(1 + u_{45})^2`. Every face met so far is a product of antipodal
+  binomials, an impossible mirror binomial, or the cube-root factor above; none vanishes on a couple `σ_l = ±iσ_i` (checked numerically on each).
+- **The near-certificate torus.** With the variables `(1, 17, 33, 49, 5, 37, 9)` of the failing fold, its subtorus is `σ_{17} = ζ_8^{\text{odd}}σ_1`, `σ_{33} = ±iσ_1`,
+  `σ_{49} = ±iσ_{17}`, `σ_{37} = ±iσ_5`, with `σ_1, σ_5, σ_9` free (dimension `3`, `4·2·2·2 = 32` sign cosets). **`Φ_7` is nonzero on every one of the `32` cosets** (the smallest
+  value at random points of a coset is `0.13`, the largest `10^4`), and so is every face polynomial exposed by the family's orthogonal directions `(a,a,a,a,b,b,c)` (faces of
+  `96, 40, 312, 32, 40, 8, 48` monomials, none vanishing on any coset). Hence **no coset of the near-certificate torus lies in the certificate hypersurface: the family of
+  couples-plus-lone-point is not a certificate family at any conductor**, for every sign pattern — the census at `64` showed this for the patterns realised there, this
+  shows it for all of them at once, and the face lemma would have given it from a face of `8` monomials.
+
 **Γ14.4 What this does and does not do** `[D]`. It replaces "no structured family" by a finite list: the edges and `2`-faces of `𝒩(Φ_7)` whose polynomials have a
 cyclotomic factor of `2`-power order, each giving a candidate lattice to test symbolically against `Φ_7` (the merged coefficients), with the prediction that every
 candidate contains a merge direction. The support is in hand (`phi7_coeffs.npy`, `4.8·10^6` entries), so the enumeration is a computation, not a conjecture; it has not
-been run. It does not touch the sporadic points above horizon `64`, for which the two routes are the index bound made effective from the support (the vertices
+been run. The near-certificate family is now excluded at every conductor (Γ14.5). It does not touch the sporadic points above horizon `64`, for which the two routes are the index bound made effective from the support (the vertices
 have few partners, so a full-rank pairing lattice must contain short vectors and have small index) or the census at `128`. And it is per `n_1`; the uniform statement
 needs the polytope of `Φ_{n_1}` in general, whose vertex ladder above is the obvious guess. **The prize is not proved.**
 

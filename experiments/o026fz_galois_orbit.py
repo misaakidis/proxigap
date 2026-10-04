@@ -47,7 +47,10 @@ Exact arithmetic over Z[i] except where stated; the folded census works modulo 2
      vanishes on 5 of 112 five-pair orbits at 32 (exact), 59 of 4368 at 64, 68 of 45760 seven-pair orbits at 64: the trace is not a criterion.
  (m) [T] the Newton polytope (draft Gamma14): the universal certificate Phi_7 has 442514 monomials with Sum alpha = 2 mod 4, degree range [-14, 14],
      2325 of degree 14; the e_1-face has 17898 monomials and vanishes iff the other six points contain two antipodal pairs (Phi_5: 452, one pair);
-     no monomial has (alpha_1, alpha_2) = (4, -4); the vertices exposed by descending directions are the twelve types (4,3,2,2,2,1,0), ..., and negatives.
+     no monomial has (alpha_1, alpha_2) = (4, -4); the vertices exposed by descending directions are the twelve types (4,3,2,2,2,1,0), ..., and negatives;
+     faces: (6,6,-5,3,2,1,1) exposes 2(1+u12)(1+u67)^2, (6,6,-5,3,2,-2,-2) exposes 2(1+u12)(1 - s5^2(s6+s7)^2) (a cube-root factor, never 2-power
+     torsion), the killed tie (6,4,4,2,1,-1,-3) exposes -2(1+u23)(1 - s5^2 s6^2); Phi_7 is nonzero on all 32 sign cosets of the near-certificate torus,
+     so the couples-plus-lone-point family is not a certificate family at any conductor.
 Nothing here bounds anything at the prize parameters.  The prize is not proved.
 """
 import sys, os, itertools, random, time
@@ -637,6 +640,23 @@ def main():
     P5 = universal(5); A5 = np.argwhere(P5 != 0) - 4; assert len(A5) == 8602 and np.count_nonzero(P5[8]) == 452
     s4 = rnd_(4); s4b = s4.copy(); s4b[2] = -s4b[1]; assert face_val(P5[8], s4) > 1e-3 and face_val(P5[8], s4b) < 1e-8
     print(f"(m) Newton polytope: Phi_7 has 442514 monomials, degrees [-14,14], e_1-face 17898 monomials vanishing with two antipodal pairs, twelve exposed vertex types; Phi_5: 8602, e_1-face 452 vanishing with one pair   [{time.time()-t0:.0f}s]")
+    # faces (draft Gamma14.5): l = (6,6,-5,3,2,1,1) exposes 2(1+u_12)(1+u_67)^2, l = (6,6,-5,3,2,-2,-2) exposes 2(1+u_12)(1 - s5^2 (s6+s7)^2),
+    # l = (6,4,4,2,1,-1,-3) exposes -2(1+u_23)(1 - s5^2 s6^2); Phi_7 is nonzero on all 32 sign cosets of the near-certificate torus
+    def face_(l_):
+        v_ = A7 @ np.asarray(l_); idx = np.flatnonzero(v_ == v_.max()); return A7[idx], P7[tuple((A7[idx] + 4).T)]
+    def relset(l_):
+        Al, cl = face_(l_); base = Al[np.lexsort(Al.T[::-1])][0]
+        return {tuple(int(x) for x in (r_ - base)): int(c_.imag) for r_, c_ in zip(Al, cl)}
+    assert relset((6, 6, -5, 3, 2, 1, 1)) == {(0,)*7: 2, (0,0,0,0,0,1,-1): 4, (0,0,0,0,0,2,-2): 2, (1,-1,0,0,0,0,0): 2, (1,-1,0,0,0,1,-1): 4, (1,-1,0,0,0,2,-2): 2}
+    assert relset((6, 6, -5, 3, 2, -2, -2)) == {(0,)*7: 2, (0,0,0,0,2,0,2): -2, (0,0,0,0,2,1,1): -4, (0,0,0,0,2,2,0): -2, (1,-1,0,0,0,0,0): 2, (1,-1,0,0,2,0,2): -2, (1,-1,0,0,2,1,1): -4, (1,-1,0,0,2,2,0): -2}
+    assert relset((6, 4, 4, 2, 1, -1, -3)) == {(0,)*7: -2, (0,0,0,0,2,2,0): 2, (0,1,-1,0,0,0,0): -2, (0,1,-1,0,2,2,0): 2}
+    z8_ = np.exp(1j * np.pi / 4); mins_ = []
+    for j_, e33, e49, e37 in itertools.product((1, 3, 5, 7), (1, -1), (1, -1), (1, -1)):
+        f_ = rnd_(3); s_ = np.zeros(7, dtype=complex)
+        s_[0] = f_[0]; s_[1] = z8_ ** j_ * f_[0]; s_[2] = e33 * 1j * f_[0]; s_[3] = e49 * 1j * s_[1]; s_[4] = f_[1]; s_[5] = e37 * 1j * f_[1]; s_[6] = f_[2]
+        mins_.append(face_val(P7, s_))
+    assert min(mins_) > 1e-3, min(mins_)
+    print(f"(m') faces: (6,6,-5,3,2,1,1) -> 2(1+u12)(1+u67)^2; (6,6,-5,3,2,-2,-2) -> 2(1+u12)(1 - s5^2(s6+s7)^2); killed tie -> -2(1+u23)(1 - s5^2 s6^2); Phi_7 nonzero on all 32 cosets of the near-certificate torus   [{time.time()-t0:.0f}s]")
     print("O026fz: all checks passed. Nothing here bounds anything at the prize parameters; the prize is not proved.")
 
 if __name__ == "__main__":
