@@ -543,3 +543,50 @@ family at any conductor for any sign pattern `[T]`, which is Θ11.7's conclusion
 two-block families, the near-certificate family included (Θ11.7 + Θ11.9, verified Γ14.5). Remaining, both finite and symbolic: lattices whose rational span contains a
 linked edge direction of `𝒩(Φ_7)` — the edge polynomial along it must be divisible by `u^m − ε`, which the edge list of the exact support decides — and the general block
 structures of Θ11.8, each a product of block factors with the antipodal theorem listing their zeros. **The prize is not proved.**
+
+## Θ14. The universal case: the face formula for every direction and every `n_1`, and the one lemma it leaves `[P]`/`[C]` (2026-10-04, later; symbolic)
+
+*Asked to work in the general universal case and stop studying subcases. Everything below is for every odd `n_1 ≥ 5` and every lattice at once.*
+
+**Θ14.1 Setting.** A direction `ℓ ∈ ℝ^{n_1}` with all `ℓ_i ≠ 0` and no anti-ties (`|ℓ_i| = |ℓ_j| ⟹ ℓ_i = ℓ_j`; anti-ties `e_i + e_j ∈ Λ⊗ℚ` need `k_i + k_j ≡ 0 \pmod{n/8}`,
+impossible with `k ≡ 1 \pmod 4` for `n ≥ 16`) partitions the points into **blocks** of equal weight; `T_{max}`, `T_{min}` are the top and bottom blocks, `ε_T` the sign of a block,
+`u_i := σ_i^{ε_i}`, `σ^ε := ∏σ_i^{ε_i}`, and `e_3^{top}(u) := Σu_J` over the `3`-subsets `J` of maximal weight — a product of block functions: `e_3(u_{T_1})` if `|T_1| ≥ 3`,
+`u_{T_1}e_1(u_{T_2})` if `|T_1| = 2`, `u_{T_1}e_2(u_{T_2})` if `|T_1| = 1 ≤ |T_2| − 1`, `u_{T_1}u_{T_2}e_1(u_{T_3})` if `|T_1| = |T_2| = 1`. On a torsion coset component the points of a
+block are `σ_j = ω_jσ_T` with `ω_j` roots of unity; since every relation has coefficients `≤ 2d = 8` (Θ2.1), **`ω_j ∈ μ_{16}`, and a block is Klein-free (`ω_j ≠ ±ω_k`) on every
+admissible component, hence of size at most `8`.** This bound is uniform in `n_1`.
+
+**Θ14.2 The face formula** `[P]` (the computation of Θ11.7 for an arbitrary direction). *Case A: the third-largest weight exceeds the minimum.* The `ℓ`-maximal monomials of
+`Q_1 = e_1a + b` come from `e_1·a` with `S = \{m\}`, `m ∈ T_{min}`, and the doubled point `j ∈ T_{max}`; those of `Q_2 = e_3a + e_2b` from `e_3·a` with `S = \{m\}` and a
+maximal-weight triple; `b` and `e_2b` fall short. Hence
+> **`(Q_1)_F = (−1)^{n_1−1}σ^ε\,e_1(u_{T_{max}})\,e_1(u_{T_{min}}^{−1})`, `(Q_2)_F = (−1)^{n_1−1}σ^ε\,e_3^{top}(u)\,e_1(u_{T_{min}}^{−1})`,**
+> **`Φ_F = (1 − i^{|w|})\,i^{φ}\,σ^{2ε}\;e_3^{top}(u)\;e_1(u_{T_{max}})\;e_1(u_{T_{min}}^{−1})^2`,**
+`|w| = 2Σ_iε_i + Σ_{J}ε − 2ε_{T_{min}} + ε_{T_{max}}` (so the face **survives iff `|w| ≡ 2 \pmod 4`**, a condition on the block signs only). *Case B: at most two
+coordinates lie above the bottom block.* Then `e_2b` ties with `e_3a` and the bottom-block factor becomes a bracket: `u_{T_1}\big[e_1(u_{T_{min}})e_1(u_{T_{min}}^{−1}) − 1\big]`
+for one or two points above (`|T_1| ∈ \{1,2\}` with `T_{min}` the rest; Θ11.7), `u_1\big[e_2(u_T)e_1(u_T^{−1}) − e_1(u_T)\big]` for one point above one block `T`, and
+`e_3(u)e_1(u^{−1}) − e_2(u)` for a single block (inadmissible for `n_1 ≥ 3`). All of this is the product rule for initial forms applied to the Pell expansions; nothing else enters.
+
+**Θ14.3 The universal reduction** `[P]`. Let `Λ` be admissible, `𝕋` a component of `𝕋_{Λ,χ}`, and `ℓ ∈ Λ^⊥` a direction with `|w| ≡ 2 \pmod 4`. By the face lemma, `Φ ≡ 0`
+on `𝕋` forces the face polynomial to vanish on `𝕋`, i.e. **some block factor vanishes at the component's root-of-unity pattern**: `e_1(ω_{T_{max}}) = 0`, `e_1(ω_{T_{min}}) = 0`,
+a factor of `e_3^{top}` (an `e_1`, `e_2` or `e_3` of a block), or a case-B bracket. Now: `e_1(ω_T) = 0` is a vanishing sum of `2`-power roots of unity, antipodally balanced, so `T`
+contains an antipodal pair — a merge component, excluded; the brackets `|e_1(ω_T)|^2 = 1` and `e_2(ω_T)\overline{e_1(ω_T)} = e_1(ω_T)` give, by Kronecker (Θ11.9), that `e_1(ω_T)`
+resp. `e_2(ω_T)` is a root of unity, i.e. a vanishing sum of `|T| + 1` resp. `\binom{|T|}{2} + 1` roots of unity. Therefore:
+> **Merge rigidity `(MR_{n_1})` holds, for every `n_1`, on every lattice admitting a surviving direction, as soon as Lemma E below holds for the blocks that the direction puts in
+> the top three positions and in the brackets.** The choice of direction is free when `Λ^⊥ = \operatorname{span}\{1_T\}` (block-balanced lattices: `\dim Λ^⊥ =` number of blocks);
+> one then puts the smallest block on top, which makes `e_3^{top}` a product of `e_1`'s, `e_2` of a block of size `≤ 3`, or `e_3` of a block of size `3` or `4` — all nonvanishing — unless
+> every block has size `≥ 5` or the partition is `(n_1 − 1) + 1`.
+
+**Θ14.4 Lemma E** (the universal residual). *For a Klein-free set `ω_1, …, ω_t ∈ μ_{16}` (`ω_j ≠ ±ω_k`), `t ≤ 8`: (i) `e_1(ω) ≠ 0`; (ii) `e_2(ω) ≠ 0` for `t ≥ 3`; (iii) `e_3(ω) ≠ 0`
+for `t ≥ 4`; (iv) `e_2(ω)` is not a root of unity for `t ≥ 3`.* Proved parts `[P]`: (i) by the antipodal theorem (odd `t`: parity; even `t`: a matching is a merge). (ii)–(iii) for
+`t ≤ 4`: `e_2 = e_3\overline{e_1}` at `t = 3`; at `t = 4`, `e_2 = 0` forces the complementary matching `ω_1ω_2 = −ω_3ω_4`, `ω_1ω_3 = −ω_2ω_4`, whose quotient gives `ω_2^2 = ω_3^2`, a Klein
+coincidence, and `e_3 = e_4\overline{e_1}`. (ii)–(iii) whenever `\binom tk` is odd: all `ω_j ≡ 1` modulo the prime above `2`, so `e_k(ω) ≡ \binom tk \pmod π` — by Lucas this covers
+`t = 7` (`21, 35`) and `e_2` at `t = 6` (`15`). **Open `[C]`: `e_2` at `t ∈ \{5, 8\}`, `e_3` at `t ∈ \{5, 6, 8\}`, and (iv) at `t ∈ \{6, 8\}`** — where the first digit is even
+(`10, 28; 10, 20, 56`) and the statement is a second-digit one on the simplest possible object, a single elementary symmetric function of at most eight sixteenth roots of unity:
+a finite check (at most `\binom 8t2^t ≤ 1792` sign patterns per size), and the natural target for the lanes' digit methods or for a direct antipodal-matching argument on
+`k`-subset sums in `ℤ/16`.
+
+**Θ14.5 What is universal and what remains** `[P]`/`[D]`. *Universal and proved:* the face formula Θ14.2 for every `n_1` and every direction; the reduction Θ14.3; and hence, for
+every `n_1`, merge rigidity on every block-balanced lattice whose partition is not `(n_1−1)+1` with `n_1 − 1 ∈ \{6, 8\}` and not all-blocks-`≥ 5` with a smallest block of size
+`5`, `6` or `8` — in particular **for `n_1 = 7` every block-balanced lattice except the shape `6 + 1`, and for `n_1 = 9` every one except `8 + 1`**, with no census and no `2`-adics.
+*Remaining, both independent of `n_1`:* (a) Lemma E's open cases — one finite table; (b) lattices with `\dim Λ^⊥ <` number of blocks (linked relations that constrain the block
+weights), where the direction's order and signs are not free and a killed direction needs the receded face, whose formula is the sub-maximal terms of the same Pell expansions
+(not computed here); the one-dimensional case (`\operatorname{rank}Λ = n_1 − 1`) is the only one where no freedom at all is left. **The prize is not proved.**
