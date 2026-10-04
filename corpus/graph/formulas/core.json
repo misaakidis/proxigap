@@ -1,4 +1,45 @@
 {
+ "M.E0_mca_is_the_certificate_census": {
+  "area": "core",
+  "expr": "eps_mca(C, 1 - rho - a/n) = max_l |Cert_a(l)| / |F|   EXACTLY;   Cert_{a'} subset of Cert_a for a' >= a;   with Cert_a(l) = #{gamma : some t-set T has u + gamma w in W_T and l not in W_T}",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "any field and any line l = {u + gamma w} of the RS code on the smooth domain; an equality, not a bound -- no square-root loss as in [GCXK25], no union bound, no residual quantifier over larger agreement sets. Monotone in the rung (a deletion argument: at most one deletion is correlated), so a* = min{a : every line is safe at a} is well defined",
+  "kind": "IDENTITY",
+  "payoff": "The prize IS the census of one linear form on the pierced family, two-sided by construction: delta* is where max_l |Cert_a(l)| crosses the field budget, with both inequalities from one equality. Every census figure in the corpus (C_1, the margins, Step B) is a value of this right-hand side. It had no node until batch 94.",
+  "provenance": [
+   {
+    "anchor": "(i) `ε_{mca}(𝒞, 1 − ρ − a/n) = \\max_ℓ|\\mathrm{Cert}_a(ℓ)|/|𝔽|` exactly",
+    "commit": "8e24121a",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_NS1001_20260906.md"
+   },
+   {
+    "commit": "bb96b091",
+    "date": "2026-09-18",
+    "file": "notes/THE_STATEMENT_20260918.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "C": "O.code",
+   "Cert_a": {
+    "range": "subsets of F",
+    "role": "set of bad parameters (certificates) of a line at rung a"
+   },
+   "a": "O.rung",
+   "eps_mca": "O.eps_mca",
+   "l": "O.line",
+   "rho": {
+    "range": "(0,1)",
+    "role": "rate"
+   }
+  },
+  "verified_how": "NS1001 section 6(c)(i) (statement introduced at 8e24121a, 2026-09-06); restated as the necessary-and-sufficient problem in THE_STATEMENT section 0 and THE_SECTION_FREE_FRAME section 1 (2026-09-18) and as the certificate definition of the proof chain note; monotonicity proved there."
+ },
  "M.answer_point": {
   "area": "core",
   "canonical": true,

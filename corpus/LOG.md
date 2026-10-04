@@ -5430,3 +5430,23 @@ Tate–Voloch, under which (K) was named. Lam–Leung's claim gets its attributi
 Rédei–de Bruijn–Schoenberg (orthocentre §232's correction), the counting form Lam–Leung/Conway–Jones.
 `M.capacity_minus_symmetry` (§216) is linked `equivalent-to` the canonical answer point, so it cannot be counted as a second
 derivation. `Q.no_accident_in_characteristic_zero` names its first costume, §207's (Q).
+
+---
+
+## Batch 94 — 2026-10-04: the opening of the gap (2026-09-18/19) — the master equality the corpus never held, and a name collision caught by the tool
+
+**Bound: notes.** `HANDOFF_20260920_CHAIN.md` (the index of orthocentre §183–§204), orthocentre §183, §184, §192, §198
+statements, `THE_STATEMENT_20260918.md` §0, `THE_TOTAL_DEPTH_LAW_20260918.md` §3½, and NS1001 §6(c) for (E0)'s source.
+~120 commits, almost all orthocentre sections already summarised by the handoffs and the proof chain.
+
+**Banked.** `M.E0_mca_is_the_certificate_census` — `ε_mca(C, 1−ρ−a/n) = max_ℓ |Cert_a(ℓ)| / |F|` *exactly* (NS1001 §6,
+2026-09-06): **the corpus had no node for the equality every census figure in it is a value of.** Provenance first written to
+the note's creating commit, where the anchor does not resolve; re-pinned to `8e24121a`, where the sentence was introduced.
+`M.theorem_R_rich_pencils_are_folds` (k ≤ 14(1 − |Γ|/M): the fold is the only rich pencil), linked `kin` to NS1002's
+affine-branch block rigidity; `M.orthocentre_window_theorem`; `M.butterfly_subadditivity_BF` **as a REFUTED tombstone**
+(T ⊂ ℤ/64 with D = 74 > 72), linked to the locator/set claim that explains why set-side butterfly inductions fail.
+
+**A collision caught by the tool, not by a reader.** Minting the September window theorem as `M.window_theorem` was refused:
+the id holds SAFETY.md's 2026-09-05 *"the Boolean phase is the pair mod 2"*. Per APPROACH rule 7 the newcomer is banked under
+its own id and `K.method.two_results_are_called_the_window_theorem` records the overload — the third such name in the corpus
+after "weight floor" and "N".

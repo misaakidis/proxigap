@@ -1,4 +1,56 @@
 {
+ "M.butterfly_subadditivity_BF": {
+  "area": "orthocentre",
+  "edges": [
+   {
+    "fence": "an early failure of induction along the butterfly on the set side (2026-09-19), a week before the phase-matrix note named why: the fold is faithful on locators and lossy on sets, so inductions must run along the rung. Reading, not deduction.",
+    "kind": "kin",
+    "provenance": [
+     {
+      "commit": "7459a3e4",
+      "date": "2026-09-19",
+      "file": "notes/THE_TOTAL_DEPTH_LAW_20260918.md"
+     }
+    ],
+    "to": "K.coding.fold_is_faithful_on_locators_and_lossy_on_sets"
+   }
+  ],
+  "expr": "(BF)  D(S u U) <= D(S) + D(U) + |S| |U|  for the radix-2 split T = S u U (even / odd exponents, E_T = E_S E_U)      [FALSE at conductor 64]",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "proposed 2026-09-18 as the inductive form of the total-depth law (TD): (BF) at every node of the binary tree of T would give (TD) by induction, since Omega(S u U) = Omega(S) + Omega(U) + |S||U|. Recorded as a tombstone; (TD) itself is not violated by the counterexample, and the note's Theorems 1 and 2 remain true",
+  "killed_by": "7459a3e4",
+  "kind": "INEQUALITY",
+  "provenance": [
+   {
+    "anchor": "**`[X]` 2026-09-19: (BF) is FALSE.**",
+    "commit": "7459a3e4",
+    "date": "2026-09-19",
+    "file": "notes/THE_TOTAL_DEPTH_LAW_20260918.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "REFUTED",
+  "status": "CONJ",
+  "symbols": {
+   "D": {
+    "range": "non-negative integers",
+    "role": "total depth of a set's records"
+   },
+   "S": {
+    "range": "subsets of Z/2h",
+    "role": "even-exponent half"
+   },
+   "T": "O.T",
+   "U": {
+    "range": "subsets of Z/2h",
+    "role": "odd-exponent half"
+   }
+  },
+  "verified_how": "refuted by one explicit set, harness ns1006bp_bf_refuted.py (7459a3e4).",
+  "why_closed": "T = {4,7,8,12,18,26,28,34,47,54} in Z/64 has D(T) = 74 > 48 + 8 + 16; first failure at conductor 64 (n = 32 with |U| = 2 exhaustively clean). Harness experiments/ns1006bp_bf_refuted.py; orthocentre 91."
+ },
  "M.capacity_minus_symmetry": {
   "area": "orthocentre",
   "edges": [
@@ -254,8 +306,56 @@
   "verified_how": "refuted symbolically (the circle lemma) with exact witnesses, orthocentre note 252 item 2 (geometry lane G27, reviewer R14).",
   "why_closed": "A Mobius involution with three incidences on the unit circle is real, hence the Fregier involution of a point P: its pairs are the chords through P, so 'three incidences' = 'three concurrent chords' = the hypothesis of Theorem O, whose census contains the altitude and mirror families, Theta(n'^3) loci. Explicit witnesses in mu_16, chords (0,12),(1,10),(3,6) and (0,8),(1,4),(15,12), with the twelve-term determinant vanishing exactly in Z[zeta_16]; the relations are monomial, so they reduce modulo every prime. What is true is the multiplicity bound (Inv')."
  },
+ "M.orthocentre_window_theorem": {
+  "area": "orthocentre",
+  "expr": "e_d(T) != 0, e_i(T) = 0 for d < i < d + a', a' > 2d  =>  T = D u P, P a union of cosets of mu_M (M the power of two >= d + a'), D exactly d islands in cosets P does not meet, d = t mod M;  hence every certificate of the two-term line at a rung 2M/3 < a <= M is (M - a) islands plus cosets of mu_M",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "characteristic 0. Proof by four mechanisms: low harmonics of T equal those of its head; the 3-twist plus Kronecker make the head torsion; parity (e_j(T) = binom(t,j) mod pi, t the bitwise complement of a - 1) makes it 2-power torsion and fixes d; Poisson on Z/n spreads the agreement. NEVER applies at a rung 2^j + 1 (the prize rung): there d >= a/2 -- Theorem A covers that rung instead. NOT M.window_theorem (SAFETY.md's 'the Boolean phase is the pair mod 2')",
+  "kind": "EQUATION",
+  "payoff": "Through a low-pass filter of width d + a' the set looks like d points and the rest is wound: (SPLIT''') with equality for the two-term line, with no hypothesis on T. Its failure at the prize rung is exactly why Theorem A was needed.",
+  "provenance": [
+   {
+    "anchor": "> **`T = D ⊔ P`: `P` a union of cosets of `μ_M`, `D` a set of exactly `d` points (islands) lying in cosets that `P` does not meet; and `d = t \\bmod M`.**",
+    "commit": "ba0fc231",
+    "date": "2026-09-19",
+    "file": "notes/THE_ORTHOCENTRE_THEOREM_20260918.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "M": {
+    "range": "2-powers",
+    "role": "period"
+   },
+   "T": "O.T",
+   "a'": {
+    "range": "> 2d",
+    "role": "length of the run of vanishing records"
+   },
+   "d": {
+    "range": "non-negative integers",
+    "role": "head length / number of islands"
+   },
+   "e_i": "O.e_j",
+   "t": {
+    "range": "N - a",
+    "role": "|T|"
+   }
+  },
+  "verified_how": "orthocentre 192 (ba0fc231) with the parity theorem of 198; restated as T1 in the proof chain note."
+ },
  "M.staircase_junction": {
   "area": "orthocentre",
+  "edges": [
+   {
+    "kind": "uses",
+    "to": "M.E0_mca_is_the_certificate_census"
+   }
+  ],
   "expr": "per octave M = 2^j three levels L1(M) = K_L C_1(M) on rungs [M+1, 2M-1], L2(M) at rung 2M, with L1(M) > L2(M) > L1(2M);  a*(B) = M + 1 iff L1(M) <= B < L2(M/2), and a*(B) = 2M iff L2(M) <= B < L1(M);  delta* = 1 - N/n - a*/n",
   "holds_in": [
    "G.rate_half"
@@ -335,6 +435,61 @@
    }
   },
   "verified_how": "symbolic proof (orthocentre note sections 0-2) with harness ns1006c PASS O1-O7; externally audited 2026-09-20 against Poonen-Rubinstein (SIAM J. Discrete Math. 11, 1998), read at source by Lane I: their interior triple-point count a_3(n) = n(n-4)(5n-28)/48 equals Alt/4 + Mir/2 identically for 4 | n, 6 does not divide n."
+ },
+ "M.theorem_R_rich_pencils_are_folds": {
+  "area": "orthocentre",
+  "edges": [
+   {
+    "fence": "both force a pencil's blocks to be cosets by a Galois-dilation / half-turn descent: NS1002 (2026-09-06) in the affine branch at the deployed parameters, orthocentre 183 (2026-09-19) for every degree and m with the constant 14. The September note's own handoff lists four re-derivations of banked results in that session; whether this is one of them is not stated.",
+    "kind": "kin",
+    "provenance": [
+     {
+      "commit": "acc20e94",
+      "date": "2026-09-19",
+      "file": "notes/THE_ORTHOCENTRE_THEOREM_20260918.md"
+     }
+    ],
+    "to": "K.cyclotomic.block_rigidity_is_proved_in_the_affine_branch"
+   }
+  ],
+  "expr": "a degree-M rational function rho with k full polygon fibres has k <= 14 (1 - |Gamma|/M); so either k < 14, or |Gamma| = M and up to Mobius rho = X^M (fibres = cosets of mu_M) or rho = X^{M/2} + omega X^{-M/2} (fibres = mirror pairs of cosets of mu_{M/2});  (R') a rational family of degree g has < 14 g^2 split members or is cliques moving monomially;  (R+) non-constant horizon and FOUR polygon fibres force B_0(X)(X^M - c lambda)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "characteristic 0, the 2^m-gon; Gamma the group of the fibres; proof by the half-turn descent (the correspondence curve of a rich pencil is the geometric series) and, for R+, Lang / Ihara-Serre-Tate with the 3-twist alone. Level principle: torsion points of order < 2^r of a curve over Q(zeta_{2^{r-1}}) lie on f_0 = f_1 = 0; above the coefficient level the only way to be rich is to be a fold",
+  "kind": "INEQUALITY",
+  "payoff": "'The fold is the only rich pencil': symmetry is forced by richness above a constant, every degree, every m. It is the geometric form of the September conviction that every coincidence is a symmetry -- proved for pencils and rational families, open for general lines (Q.fold_loses_nothing_and_step_B).",
+  "provenance": [
+   {
+    "anchor": "> **`k ≤ 14\\,(1 − |Γ|/M)`.**",
+    "commit": "acc20e94",
+    "date": "2026-09-19",
+    "file": "notes/THE_ORTHOCENTRE_THEOREM_20260918.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "Gamma": {
+    "range": "subgroups of Aut(P^1)",
+    "role": "fibre group"
+   },
+   "M": {
+    "range": "positive integers",
+    "role": "degree"
+   },
+   "k": {
+    "range": "non-negative integers",
+    "role": "number of full polygon fibres"
+   },
+   "n": "O.domain",
+   "rho": {
+    "range": "degree M",
+    "role": "a rational function (a pencil's parameter map)"
+   }
+  },
+  "verified_how": "orthocentre 183 (Theorem R, R'), 193 (R+), symbolic; closes NS1001 15(d)/19(e); the chain note lists it as T3(e). Ungated by the review lane (the lanes began 2026-09-20)."
  },
  "M.transfer_mass_floor": {
   "area": "orthocentre",

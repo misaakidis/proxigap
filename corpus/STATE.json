@@ -2,7 +2,7 @@
  "_comment": "The cursor. A resuming session reads corpus/PLAN.md IN FULL, then corpus/APPROACH.md (what the first build measured, and the four changes that follow), then this file, then the tail of LOG.md, then the four registries. Before writing about any subject, call `dossier` on it.",
  "backfill": {
   "_comment": "GAP BACKFILL 5, OPEN. 466 non-merge commits from 7f575a03 (2026-09-18) to the head (cdec00dc at the close of batch 87; the head moves while batches run). The gap is concentrated in a few growing notes, so it is walked BY NOTE, newest lane first, each note read at its last blob (which carries every in-text [X]) and each node provenanced to the commit that introduced its section. Lanes in backward order: Refl-4 (2026-10-02..04) DONE in batch 87; next the image note s79-s91 + master plan + lanes round 6 (2026-09-25..27), the phase matrix (09-25), then the image note's earlier half and the orthocentre theorem with its frames and handoffs (09-18..21), then the six lane files A/C/G/I/R/S.",
-  "batches": 7,
+  "batches": 8,
   "lanes_done": [
    "refl4: DRAFT_refl4_20261002 (s1-98), DRAFT_refl4_lucas (L0-L17), DRAFT_refl4_galois, DRAFT_refl4_theorems, REFL4_WHAT_TO_PROVE",
    "image note s88-s91 + MASTER_PLAN_20260927 + FINAL_IDEAS_20260927 (2026-09-27)",
@@ -10,10 +10,11 @@
    "image note s1-s47 (2026-09-20/21) + census correction 35a0b98f",
    "orthocentre s0-s2, s246-s253 + HANDOFF_20260920_DECONV + July halasz_w2_proof (2026-09-20)",
    "THE_PROOF_CHAIN_20260920 (+ SPINE-REVISION 2)",
-   "orthocentre s205-s240 via HANDOFF_20260920_RANKCORE + _LANES; L.dvornicich_zannier corrected"
+   "orthocentre s205-s240 via HANDOFF_20260920_RANKCORE + _LANES; L.dvornicich_zannier corrected",
+   "orthocentre s4-s204 via HANDOFF_20260920_CHAIN + THE_STATEMENT/TOTAL_DEPTH/SECTION_FREE frames (2026-09-18/19); E0 banked"
   ],
   "commits_total": 466,
-  "cursor": "43a42d28",
+  "cursor": "f19aa25f",
   "started_from_head": "70a30e7d",
   "head_at_last_batch": "cdec00dc",
   "target": "7f575a03",
@@ -59,7 +60,7 @@
    "target": "6437fbe5"
   }
  },
- "batch": 93,
+ "batch": 94,
  "batch_size_ceiling": {
   "commits": 25,
   "substantive_notes": 8
@@ -110,7 +111,7 @@
  "saturation": {
   "consecutive_dry_batches": 0,
   "new_claims_last_batch": 1,
-  "note": "batch 93: 1 claim, 2 formulas, 1 supersession of this backfill's own batch-90 node, 1 literature record corrected."
+  "note": "batch 94: 1 claim, 5 formulas (1 tombstone); E0 banked; an id collision caught by the mint refusal."
  },
  "watermark": "7f575a03",
  "workflow": {
@@ -119,7 +120,7 @@
   "read_the_note": "python3 corpus/batch.py read <sha>",
   "the_commit_message": "python3 corpus/batch.py body <sha> -- a POINTER, never a source"
  },
- "open_contradictions_note": "batch 89: 'fold entropy: nilpotent (R62) vs full shift (R348)' removed -- resolved by K.dynamics.two_maps_share_the_name_fold (exponents vs points); this line had been stale. batch 90: 'the answer-point MARGIN' removed -- answered by M.answer_point_margin_hole_placed (two census units; binding 2.74 C_1, 2.28 bits).",
+ "open_contradictions_note": "batch 89: 'fold entropy: nilpotent (R62) vs full shift (R348)' removed -- resolved by K.dynamics.two_maps_share_the_name_fold (exponents vs points); this line had been stale. batch 90: 'the answer-point MARGIN' removed -- answered by M.answer_point_margin_hole_placed (two census units; binding as of batch 93: the pi-pencil 3.97 C_1, 1.74 bits, M.answer_point_margin_pi_pencil).",
  "spine_revisions": [
   "1 (2026-08-20): G.prize n = 2^20 -> 256",
   "2 (2026-10-04, batch 92): G.prize is the BASE of the tower (conductor 256, rung 2); the deployed instance n = 2^20, a* = 8193 is G.prize_deployed; Q.which_level_does_G_prize_describe holds the per-node re-check"

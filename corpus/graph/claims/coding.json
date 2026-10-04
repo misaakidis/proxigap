@@ -2053,6 +2053,18 @@
     ],
     "standing": "LIVE",
     "to": "M.census_map"
+   },
+   {
+    "fence": "August's eps_ca-as-pigeonhole (two good z with one agreement set give correlated agreement, so the census constant is L) is the CA-side ancestor of September's exact MCA equality; same census reading, different error notion (CA vs MCA); no deduction recorded between them.",
+    "kind": "kin",
+    "provenance": [
+     {
+      "commit": "8e24121a",
+      "date": "2026-09-06",
+      "file": "notes/PRIZE_PROOF_NS1001_20260906.md"
+     }
+    ],
+    "to": "M.E0_mca_is_the_certificate_census"
    }
   ],
   "holds_in": [
@@ -9628,6 +9640,39 @@
   "statement": "The method is two rules. MECHANISM FIRST: every identity is an instance of a move, a symmetry or a valuation, and a manipulation that names no mechanism is not a finished proof. TWO PLACES: route sums, averages, residues and products to the complex place; route rigidity, ties and classification to the q-adic place.",
   "status": "PROVED",
   "verified_how": "[L] stated as the spine document's own method, and every part of that document is filed under it"
+ },
+ "K.method.two_results_are_called_the_window_theorem": {
+  "concepts": [
+   "C.naming_guard"
+  ],
+  "domains": [
+   "D.coding",
+   "D.combinatorics"
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.e_j",
+  "payoff": "One more instance of the programme's signature error (two objects, one name), caught mechanically rather than by a reader -- the third such registry ('weight floor', 'N', now 'window theorem').",
+  "provenance": [
+   {
+    "anchor": "**Window theorem**: the Boolean phase is the pair mod 2, one object",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   },
+   {
+    "commit": "ba0fc231",
+    "date": "2026-09-19",
+    "file": "notes/THE_ORTHOCENTRE_THEOREM_20260918.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "'The window theorem' names two different results two weeks apart: SAFETY.md's (2026-09-05) says the Boolean phase is the pair mod 2, one object; the orthocentre note's (2026-09-19) says a run of vanishing records longer than twice its head forces islands plus cosets. A citation of 'the window theorem' must say which.",
+  "states": "M.orthocentre_window_theorem",
+  "status": "PROVED",
+  "verified_how": "found by the corpus's id-collision refusal on 2026-10-04 (batch 94): minting the September theorem under M.window_theorem was refused because SAFETY.md's statement already held the id; both texts read."
  },
  "K.method.two_sizes_are_not_a_trend": {
   "concepts": [
