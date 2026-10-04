@@ -646,6 +646,140 @@ the block order and signs and the same two formulas (top face or receded face) a
 and every lattice; the elementary symmetric functions that can appear in a receded face are `e_k` with `k ≤ 4` of blocks of size `≤ 8`, so Lemma E's method decides them.
 **The prize is not proved.**
 
+## Θ18. The uniform symbolic core: the receded face is one Schur character, the block expansion separates, and merge rigidity becomes pole descent on the four holes `[P]`/`[T]`/`[D]` (2026-10-04, evening)
+
+*Worked from the desired last line backwards. The face tables of Θ14–Θ16 are coefficients of two general identities, not separate phenomena. First, the first face surviving the quarter-turn kill in the all-positive direction is one Schur polynomial for every odd `n_1`. Second, the four-character block polynomial of Θ16 factors into two one-character parity polynomials. Combined with the four-hole law Θ17, this turns the remaining classification into a precise pole-descent lemma.*
+
+**Θ18.1 The receded Schur face** `[P]`. Put `n := n_1 = 2m+1`, scale all points by
+`σ_i = T x_i`, and write `δ := Σ_i x_i^{-1}∂_{x_i}`. Set
+> `A := e_1e_{n-1} − e_n`, `A_- := e_1e_{n-3} − e_{n-2}`,  
+> `B := e_3e_{n-1} − e_2e_n`, `C := e_3e_{n-3} − e_2e_{n-2}`
+
+in the alphabet `x = (x_1,…,x_n)`. Directly from the Pell sums
+`a = Σ_j2^{m-j}e_{2j}`, `b = −Σ_j2^{m-j}e_{2j+1}`, with
+`Q_1 = e_1a+b` and `F = (e_3+(n−1)e_1)a+(e_2+n−1)b`,
+> `Q_1(y) = T^nA + T^{n-2}q + O(T^{n-4})`, `q := δA + 2A_-`,  
+> `F(y) = T^{n+2}B + T^nf + O(T^{n-2})`, `f := δB + 2C + (n−1)A`.
+
+For `z_i = i(Tx_i−T^{-1}x_i^{-1})`, homogeneity gives
+`Q_1(z) = i^n(T^nA−T^{n-2}q+…)` and
+`F(z) = i^n(−T^{n+2}B+T^nf+…)`. Therefore the `T^{2n+2}` term of
+`Φ = F(y)Q_1(z)+Q_1(y)F(z)` cancels and
+> **`[T^{2n}]Φ(Tx) = 2i^nH_n(x)`, `H_n := Af−Bq`.**
+
+The derivation terms cancel by the elementary identities for `δe_k`, and dual Jacobi–Trudi gives
+> **`H_n = s_{\lambda_n}(x)`, `λ_n := (4,3,2^{\,n-4},1,0)`,**
+> **`s_{\lambda_n} = det\!\begin{pmatrix}
+e_{n-1}&e_n&0&0\\
+e_{n-3}&e_{n-2}&e_{n-1}&e_n\\
+1&e_1&e_2&e_3\\
+0&0&1&e_1
+\end{pmatrix}`.**
+
+Thus the receded face is a single irreducible `GL_n` character, not an unexplained `442\,514`-term cloud. Its Weyl numerator is the alternant with exponent set
+> **`E_n = \{0,2,4,5,…,n−1,n+1,n+3\} = \{0,…,n+3\}\setminus\{1,3,n,n+2\}`.**
+
+Equivalently, away from coincidences,
+`H_n(x)=0` iff the `n×n` generalized Vandermonde
+`det(x_i^e)_{i,e∈E_n}` vanishes, iff there is a nonzero polynomial supported on `E_n` that vanishes at all `x_i`. This is the completed-configuration statement in one determinant: multiplying `∏(X−x_i)` by one cubic and killing the four missing coefficients `1,3,n,n+2`.
+
+`[T]` Exact support checks: for `n=5`, `H_5 = ∏_{i<j}(x_i+x_j)` (`291` terms), the known five-point factor; for `n=7`, `H_7` has exactly the `2325` monomials of the total-degree-`14` face of `Φ_7`, coefficient for coefficient, with multiplier `2i^7 = −2i`. Exact evaluations at two integer alphabets verify the same identity for `n=9,11`; those evaluations are checks, while the Pell/Jacobi–Trudi derivation is uniform.
+
+**Θ18.2 The unit-circle norm form** `[P]`. If all `x_i` lie on the unit circle and `E := e_n(x)`, then `e_{n-k}=E\,\overline{e_k}`. Factoring `E` from the first two rows of the determinant above yields
+> **`H_n/E^2 = |e_3−e_1e_2|^2 − (|e_1|^2−1)^2`.**
+
+So the universal receded face is exactly the difference of the two squared quantities that occur throughout the certificate:
+the three-body hook `s_{21}=e_1e_2−e_3` and the pair correlation `|e_1|^2−1`. The face equation is the norm-one equation
+`|(e_3−e_1e_2)/(|e_1|^2−1)|=1`; this explains why Kronecker closes the four-point residuals in Θ16.6, and why a purely archimedean inequality cannot close the general case.
+
+**Θ18.3 Block Fourier separation** `[P]`. The character-balanced block polynomial of Θ16 factorises further. For a block `T` and `x_i=u_i^{-1}`, define
+> `A_{s,T}:=∏_{i∈T}(x_i^2−s√2x_i+1)`,  
+> `B_{s',T}:=∏_{i∈T}(x_i^2−is'√2x_i−1)`,
+> `U_T^a:=\frac12Σ_{s=±1}s^aA_{s,T}`, `V_T^b:=\frac12Σ_{s'=±1}s'^bB_{s',T}` (`a,b∈\{0,1\}`).
+
+Since `g_{ss'}(x)=−(x^2−s√2x+1)(x^2−is'√2x−1)`,
+> **`G_T^{\,s^a{s'}^b}(x_T) = (−1)^{|T|}U_T^a(x_T)V_T^b(x_T)`.**
+
+Moreover
+> `U_T^0 = Σ_{j even}2^{j/2}Σ_{|J|=j}x_J∏_{i∉J}(1+x_i^2)`,  
+> `U_T^1 = −Σ_{j odd}2^{j/2}Σ_{|J|=j}x_J∏_{i∉J}(1+x_i^2)`,
+
+and analogously `V_T^b` with `1+x_i^2` replaced by `x_i^2−1` and coefficient `(-i√2)^j`. Thus every face and every receded layer is a product of two parity parts of one chord polynomial; the four-character bookkeeping of Θ16 is two independent two-character bookkeepings. This is the symbolic source of the Schur determinants, the merge binomials and the Kronecker norm-one brackets.
+
+**Θ18.4 The unique-pole lemma** `[P]`. Let `Ω⊂μ_{16}` be Klein-free. Join `ω` to `±iω`; because `Ω` contains no antipodal pair, every connected component of this graph has one or two vertices. If `|Ω|` is odd, one component is a singleton: there is `ω∈Ω` with
+`iω,−iω∉Ω`. For the block Cayley products of Θ17,
+`ρ_T(h)=∏_{\eta∈Ω}(h\eta^{-1}−σ_T)/(h\eta^{-1}+σ_T)`,
+the pole `σ_T=−hω^{-1}` then occurs in the `h`-summand and in no other `h'∈μ_8^{prim}` summand. Since the total number of points is odd, every block partition has an odd block, hence every block-balanced putative vanishing family has such a unique pole.
+
+At that pole one point is `σ_i=−h`, so `(y_i,z_i)=(−√2,\sqrt2)` after deck normalisation. If the remaining `N=n−1` points have first and third moments
+`a=e_1(y_r), c=e_3(y_r), A=e_1(z_r), C=e_3(z_r)`, direct substitution into the moment prefactor of Θ17 gives the residue coefficient
+> **`W_h|_{\sigma_i=−h} = −\big(Ac+Ca+2(N−2)aA\big)`.**
+
+For `N=2` this is identically zero (`Φ_3≡0`). For `N=4` it factors, up to a monomial and `2i`, as
+> **`∏_{i<j}(σ_i+σ_j)\,(\prod_iσ_i−1)`.**
+
+Hence a unique pole either exposes a merge immediately or descends to one explicit lower moment relation; it cannot disappear by an unspecified cancellation among the other three holes.
+
+**Θ18.5 The final proof, reduced to one symbolic lemma** `[D]`. The complete merge-rigidity proof now has the following case-free target.
+
+> **Hole-rigidity lemma.** Let a torsion coset be parameterised by characters `m_i` and `2`-power phases `ω_i`, with no identity `σ_j=−σ_i`. If  
+> `Σ_{h∈μ_8^{prim}}W_h∏_i(h−σ_i)/(h+σ_i) ≡ 0`  
+> in its Laurent function field, then one block contains an antipodal pair.
+
+The proof should be a pole induction. A generic direction gives a unique Newton vertex and is impossible. Ties group equal characters into root-of-unity blocks. An odd block supplies a unique pole (Θ18.4); its residue is the lower moment relation above. Repeating at the remaining poles either produces a merge factor or reaches the four-row Schur determinant Θ18.1. The only delicate case is a chain of quarter-turn couples, where every non-unique pole is shared by exactly two adjacent holes; there the two residues are the two parity factors `U_T^a,V_T^b` of Θ18.3, and their equality is a Kronecker norm-one equation. Proving that this chain terminates in a merge is exactly the symbolic replacement for the `42`- and `652`-term probes and simultaneously handles linked lattices.
+
+What is proved here is the uniform Schur identity, the unit-circle norm form, the complete block Fourier separation, the unique-pole lemma and the residue formula. What is **not** proved is the last sentence of the pole induction for an arbitrary linked chain of quarter-turn couples. Until that hole-rigidity lemma is proved, `(MR)` and `(Core₂)` remain open; isolated full-rank torsion points also still require the index/census branch of Θ4.2. **The prize is not proved.**
+
+### Θ18.6 Corrections: arbitrary conductor, factor-specific balance, and the realizable killed-flat target `[X]`/`[P]`/`[D]` (2026-10-04, latest)
+
+Three shortcuts used above or in Θ14–Θ16 are false in the required generality.
+
+1. **Bounded relation generators do not bound block torsion by `16`** `[X]`. Put `b_i=e_i-e_t` and
+   `Λ_t=\langle 2b_i-b_{i+1}\ (1≤i<t-1),\,2b_{t-1}\rangle`. Every generator has coefficients in
+   `\{-2,-1,0,1,2\}`, but `Λ_t^{sat}/Λ_t≅ℤ/2^{t-1}`. The component with ratios
+   `r_t=1`, `r_i=\zeta_{2^t}^{\,2^{i-1}}` satisfies `r_i^2=r_{i+1}`, `r_{t-1}^2=-1`, is Klein-free, and has
+   conductor `2^t`. Thus the `μ_{16}` reduction in Θ14.1 and every use of it as a general linked-lattice theorem are retracted. The correct invariant is the
+   `2`-part of the exponent of `Λ^{sat}/Λ`.
+
+2. **Klein-free does not imply that every receded symmetric factor is nonzero** `[X]`. For
+   `X=\{1,\rho,\rho^3\}`, `\rho=\zeta_8`, one has
+   `3e_3-e_1e_2=0`; its six monomial values pair antipodally although no two variables do. Also
+   `e_1^3-2e_1e_2+4e_3=0` on `\{1,i\}`. Therefore Θ16.4's proposed blanket block-factor argument and the corresponding blanket parity-factor sentence in Θ18.5 are retracted. Later coefficients or a different face direction are genuinely necessary.
+
+3. **Slicing coverage does not force a merge-or-block-balanced matroid dichotomy** `[X]`. In seven variables the exact support differences admit a merge-free linked flat with
+   `Λ_\mathbb Q=c^\perp`, `c=(1,1,2,2,4,4,5)`, all available directions killed. It is not `K_n`-realisable: its generators imply
+   `4(2e_1+e_3-e_5)∈Λ`, contradicting the following augmentation invariant. Realisable non-block-balanced flats nevertheless exist, so block balance itself is not the missing theorem.
+
+The correct conductor-uniform replacement for (2) is the **cyclotomic-balance criterion** `[P]`. If `q=2^m`, `x_i=\zeta_q^{a_i}`,
+`P=\sum_\alpha c_\alpha X^\alpha`, and
+`A_r=\sum_{\alpha\cdot a\equiv r\pmod q}c_\alpha`, then
+> **`P(x)=0` iff `A_r=A_{r+q/2}` for every `0≤r<q/2`.**
+
+Indeed, after collecting exponents modulo `q`, vanishing at `\zeta_q` is divisibility by
+`\Phi_q(T)=T^{q/2}+1`. Thus antipodal matching applies to **monomial values**, not necessarily to the variables. Consequences proved uniformly at every `2`-power conductor:
+- a polynomial of odd total mass `P(1,\ldots,1)` cannot vanish;
+- `e_1` and odd power sums do not vanish on Klein-free sets;
+- the two cubic character components of odd block size have odd mass and do not vanish;
+- for four Klein-free points, neither `e_1e_2-e_3` nor `e_2e_3-e_1e_4` vanishes. The last assertion is the Kronecker argument of Θ16.6.2 with each displayed `⇔ |e_2|=1` corrected to the sufficient implication `⇒ |e_2|=1`; it is valid at arbitrary `2`-power conductor.
+
+Consequently the strongest present uniform face theorem is `[P]`: a block-balanced component is not contained in `Φ=0`, outside merges, if its partition contains a block of size `2` or at least two singleton blocks. For `n_1=7`, the exact faces and the four-point lemma also settle block-balanced `4+3` at arbitrary conductor; the displayed face
+`-2(\sigma_4+\sigma_5)(\sigma_4+\sigma_6)(\sigma_5+\sigma_6)e_1(\sigma_1,\sigma_2,\sigma_3)`
+already settles block-balanced `3+3+1`, so its opposite-sign faces are irrelevant.
+
+The extra arithmetic available for linked flats is the **augmentation lemma** `[P]`:
+> If `16|n`, `k_i≡1 (mod 4)`, and `4v∈Λ_k`, then `Σ_iv_i≡0 (mod 4)`.
+
+This follows from `0≡(4v)\cdot k≡4Σ_iv_i (mod 16)`. The revised linked-lattice target is:
+> **Realisable killed-flat lemma** `[C]`. Let `Λ⊂Λ_k` be support-generated, merge-free, and satisfy the slicing coverage. Let `\mathcal P` be its rational couple partition and
+> `R(\mathcal P)=\bigoplus_{B∈\mathcal P}\{x:\operatorname{supp}x⊂B,\ Σ_{i∈B}x_i=0\}`. Then either  
+> (i) `Λ_\mathbb Q=R(\mathcal P)` is block-balanced; or  
+> (ii) `Λ^\perp` contains a Θ14.2-surviving face direction; or  
+> (iii) `Λ` contains `4v` violating the augmentation lemma.
+
+Equivalently, after coordinates `\sigma_i=\omega_i t^{a_i}`, full merge rigidity is the common-zero statement
+`V_{\rm 2\text{-}power}(\{C_\nu(\omega)\}_\nu)⊂V(\text{merge factors})` for all coefficients of
+`\Phi(\omega t^A)=\sum_\nu C_\nu(\omega)t^\nu`. Initial forms alone do not prove this: some receded factors have admissible zeros, and zero-dimensional cosets have no face direction. The next proof must therefore combine the realizable killed-flat lemma with **factor-specific** cyclotomic balance and, on each exceptional balance, the next coefficient/residue. **The prize is not proved.**
+
 ## Θ15. The proof as I believe it `[P]` where marked, `[D]` for the architecture (2026-10-04, last round)
 
 **Statement.** *(Core₂): for every odd `n_1 ≥ 5`, every `2`-power horizon `n ≥ 32` and every admissible configuration `k` (`k_i ≡ 1 \bmod 4`, distinct modulo `n`),
@@ -754,11 +888,11 @@ complete for couples of depth `≤ 4` (depth `8` needs order `16`). Together wit
 probed orders `[T]`; what remains there is the symbolic form of the probe — the antipodal theorem applied to the monomial structure of the `42`- and `652`-term factors — and
 the non-block-balanced lattices. **The prize is not proved.**
 
-## Θ17. Step 5 closed for same-sign `4+3`: the residual factors are `e_1e_2 − e_3` and `e_2e_3 − e_1e_4`, both nonvanishing on Klein-free `μ_{16}` by Kronecker `[P]`/`[T]` (2026-10-04, evening; exact support `phi7_coeffs.npy`)
+## Θ16.6 Step 5 closed for same-sign `4+3`: the residual factors are `e_1e_2 − e_3` and `e_2e_3 − e_1e_4`, both nonvanishing on Klein-free `μ_{16}` by Kronecker `[P]`/`[T]` (2026-10-04, evening; exact support `phi7_coeffs.npy`)
 
 *Worked from the finished proof backwards: (Core₂) ⟺ (MR); (MR) on block-balanced lattices with a pair or two singletons is Θ14.7; the remaining same-sign shapes for seven pairs are `4+3` and `3+3+1`. The face lemma forces the face polynomial to vanish; what was missing was the identity of the residual factor and a hand nonvanishing. Both for `4+3` are now exact.*
 
-**Θ17.1 The two same-sign faces, factored** `[T]`. Regenerating the support (`newt.py 7`, `442\,514` monomials) and factoring:
+**Θ16.6.1 The two same-sign faces, factored** `[T]`. Regenerating the support (`newt.py 7`, `442\,514` monomials) and factoring:
 - **Heavy `4`-block** `ℓ = (2,2,2,2,1,1,1)`: face of `112` monomials =
   `−2\,(σ_5+σ_6)(σ_5+σ_7)(σ_6+σ_7)\;(e_1e_2 − e_3)(σ_1,σ_2,σ_3,σ_4)`.
 - **Heavy `3`-block** `ℓ = (3,3,3,1,1,1,1)`: face of `112` monomials =
@@ -767,14 +901,14 @@ The second factor is Θ15's cleared bracket with **`c = 2`, `c' = 1`**:
 `(c − 3c')e_1e_4 + c'e_2e_3 = −e_1e_4 + e_2e_3`. The first is the homogeneous identity
 `e_1e_2 − e_3 = \tfrac13(e_1^3 − p_3)`, not the form guessed in Θ15 for this weight profile. Direction `(1,1,1,1,0,0,0)` carries both the three bottom merges and the same `e_1e_2 − e_3` on the `4`-block (plus a `16`-term factor on the `3`-block). Opposite-sign faces stay the irreducible `42`/`652`/`15`-term factors of Θ16.5.
 
-**Θ17.2 Nonvanishing on Klein-free `μ_{16}`** `[P]`. Let `ω_1,…,ω_4 ∈ μ_{16}` be Klein-free (distinct residues mod `8`). On the unit circle `e_3 = e_4\overline{e_1}` and `|e_4| = 1`, so:
+**Θ16.6.2 Nonvanishing on Klein-free `μ_{16}`** `[P]`. Let `ω_1,…,ω_4 ∈ μ_{16}` be Klein-free (distinct residues mod `8`). On the unit circle `e_3 = e_4\overline{e_1}` and `|e_4| = 1`, so:
 - `e_1e_2 − e_3 = 0` ⟺ `e_1e_2 = e_4\overline{e_1}` ⟺ `|e_2| = 1` (since `e_1 ≠ 0` by Lemma E);
 - `e_2e_3 − e_1e_4 = 0` ⟺ `e_4(e_2\overline{e_1} − e_1) = 0` ⟺ `|e_2| = 1` again.
 Every Galois conjugate `ζ ↦ ζ^k` (`k` odd) sends a Klein-free `4`-set to a Klein-free `4`-set, so `|σ(e_2)| = 1` for every embedding of `ℚ(ζ_{16})`. By Kronecker, `e_2` is a root of unity `η`. Then `e_2 − η = 0` is a vanishing sum of `\binom42 + 1 = 7` roots of unity of `2`-power order. Odd length cannot be antipodally balanced (Lam–Leung / L10.1). Contradiction. Hence **neither residual vanishes on any Klein-free `4`-subset of `μ_{16}`**. `[T]` exhaustive: `0/1120` zeros for both polynomials; `|e_2| = 1` never occurs.
 
-**Θ17.3 Merge rigidity for every same-sign `4+3` lattice** `[P]`. A block-balanced lattice of type `4+3` has `Λ^⊥ = \operatorname{span}\{1_{T_4}, 1_{T_3}\}`. Choose the surviving or receded direction with equal signs inside each block (Θ14.7's kill rule forces recession when all signs agree; the face lemma still applies to the second layer, which is exactly the face computed above). On every admissible component the block points are Klein-free in `μ_{16}`, so the residual is nonzero, and the face vanishes only through a merge binomial — a merge component, excluded by admissibility. Therefore **no same-sign `4+3` vanishing datum exists**. Combined with Θ14.7 (partitions with a pair or two singletons) and the point-at-infinity settlement of `6+1` (Θ14.8/`[T]`), the only remaining block-balanced shape for seven pairs is **`3+3+1`** (same-sign faces already merge×symmetric by Θ16.5; opposite-sign faces need the antipodal reading of the `42`-term factor) and the **non-block-balanced / linked lattices**.
+**Θ16.6.3 Merge rigidity for every same-sign `4+3` lattice** `[P]`. A block-balanced lattice of type `4+3` has `Λ^⊥ = \operatorname{span}\{1_{T_4}, 1_{T_3}\}`. Choose the surviving or receded direction with equal signs inside each block (Θ14.7's kill rule forces recession when all signs agree; the face lemma still applies to the second layer, which is exactly the face computed above). On every admissible component the block points are Klein-free in `μ_{16}`, so the residual is nonzero, and the face vanishes only through a merge binomial — a merge component, excluded by admissibility. Therefore **no same-sign `4+3` vanishing datum exists**. Combined with Θ14.7 (partitions with a pair or two singletons) and the point-at-infinity settlement of `6+1` (Θ14.8/`[T]`), the only remaining block-balanced shape for seven pairs is **`3+3+1`** (same-sign faces already merge×symmetric by Θ16.5; opposite-sign faces need the antipodal reading of the `42`-term factor) and the **non-block-balanced / linked lattices**.
 
-**Θ17.4 How the final proof looks, and the backtrack** `[D]`.
+**Θ16.6.4 How the final proof looks, and the backtrack** `[D]`.
 1. *Finished form.* A certificate is a vanishing datum `(Λ, χ)` (Θ2–Θ3). Face lemma → a face polynomial vanishes (Θ11.1). Pell product rule → that polynomial is merges times block symmetric residuals (Θ14, Θ16). Antipodal theorem + Kronecker + Lemma E → residuals never vanish on admissible components. Hence every vanishing datum is a merge. Admissibility forbids merges. (Core₂).
 2. *Backtrack to now.* Steps 1–4 of Θ15 are proved. Step 5 for same-sign `4+3` is proved here (constants `c=2, c'=1`; both residuals = the single condition `|e_2|=1`). Still open for (MR₇): opposite-sign / irreducible faces of `3+3+1` and `4+3` (symbolic antipodal form of the `42`- and `652`-term factors — the probe of Θ16.5 already says zero admissible zeros), and linked lattices (`\dim Λ^⊥ <` #blocks). Then the horizon index bound (Θ4.2) finishes (Core₂) at every `n`. The budget at the prize prime remains Conjecture IV.
 
@@ -819,3 +953,49 @@ never balanced against the moments; the face lemma reads the top of this rationa
 **Θ17.5 Covariance** `[P]`. The deck group acts on the hole square: `τ` (`σ ↦ iσ`) sends `h ↦ −ih` and `(α, β, ê_1) ↦ (α̃, β̃, ẽ_1) ↦ (−α, β, −ê_1)`; `ι` (`σ ↦ σ^{−1}`) sends
 `ρ(h) ↦ ρ(h^{−1})^{(−1)^{n_1}}·…` and `h ↦ \bar h`; the four-term sum is `τ`-odd and `ι`-odd, which is L12.1 (`G'' = 2\cos(2π/n)·Z`, `Z` in the horizon field) seen from the holes.
 **The prize is not proved.**
+
+## Θ18. The pole recursion: the deep-hole divisor lemma, monomial ties, and the descent to monomial curves `[P]`/`[D]` (2026-10-04, last; general, no cases)
+
+*Continuation of Θ17 in the direction proposed by another agent's plan (replace face enumeration by poles of the four-hole form). Everything below is for every odd
+`n_1` and every lattice; the only objects are the four deep holes, the moment prefactor `W_h`, and the edges of one polytope.*
+
+**Θ18.1 The deep-hole divisor lemma** `[P]`. Let `Φ_{n_1} ≡ 0` on an irreducible torsion coset `𝕋` of dimension `d ≥ 1`, and let the point `i` be non-constant on `𝕋`. For
+each deep hole `h_0 ∈ μ_8^{prim}` the locus `Z = Z_{i,h_0} := 𝕋 ∩ \{σ_i = h_0\}` is a nonempty torsion coset of dimension `d − 1`. In the four-hole form
+`Φ ∝ Σ_hW_hD(h)^2D(ih)D(−ih)`, the factor `D(h_0)` vanishes on `Z` and occurs in the three terms `h ∈ \{h_0, ih_0, −ih_0\}`; the fourth term survives alone, so on every
+component of `Z`:
+> **`W_{−h_0}·D(−h_0)^2·D(ih_0)·D(−ih_0) ≡ 0`, i.e. some other point satisfies `σ_j = −σ_i` (a merge) or `σ_j = ±iσ_i` (a quarter-turn couple) on that component, or the antipodal
+> moment prefactor `W_{−h_0}` vanishes identically on it.** ∎
+
+**Θ18.2 Monomial ties** `[P]`. A relation `σ_j = cσ_i` (`c ∈ \{−1, ±i\}`) holding on a component of the divisor `Z ⊂ 𝕋` means the binomial `σ_j − cσ_i`, a unit times `1 − c'χ_{ji}(t)`
+with `χ_{ji} = (e_j − e_i)|_T`, vanishes on the divisor cut by `χ_i = e_i|_T`. If `χ_{ji}` is trivial on `T` (a couple), the relation holds on all of `𝕋`: a merge, or a quarter-turn
+couple `σ_j = ±iσ_i` on `𝕋`. Otherwise two codimension-one sub-cosets of `𝕋` share a component, so their characters have the same kernel and are proportional:
+> **`e_j ≡ λ\,e_i \pmod{Λ ⊗ ℚ}` for some `λ ∈ ℚ`** — the point `j` is a *monomial function of the point `i`* on `𝕋` (`λ = 0`: `j` is pinned, a bounded-horizon family).
+So the lemma says: **on a merge-free vanishing coset, every moving point `i` is, for each of the four holes, either monomially tied to another point or sits on a divisor where
+`W_{−h_0}` vanishes identically.**
+
+**Θ18.3 When can `W_h` vanish on a torsion coset?** `[P]`/`[D]`. `W_h = s_hs'_h\,αẽ_1 + s_h√2α + s'_h√2βẽ_1 + 2β` is a single polynomial, not a sign sum: **it has no kill rule.**
+In any direction with positive weights its face is the face of `αẽ_1 = i(e_3(y) + (n_1−1)e_1(y))\,e_1(z)`, i.e. `±i\,e_3^{top}(u)·e_1(u_{T_{max}})` on the moving blocks, with the
+pinned points entering only at lower `ℓ`-value. By the face lemma and Lemma E (Θ14.6), `W_h ≢ 0` on every torsion coset whose moving blocks are Klein-free and whose top
+three weight positions are moving points. The exceptional branches are the cosets with at most two moving points in the top positions, where the face of `W_h`
+is `u_{T_1}u_{T_2}·(Σ_{\text{pinned}}y_p)`-type and the pinned values can cancel — these are the "residue tower" branches of the plan, and they are low-dimensional by construction.
+
+**Θ18.4 The descent** `[P]`/`[D]`. Combining Θ18.1–18.3: on a merge-free vanishing coset with enough moving points, every moving point is monomially tied to another; the
+ties generate proportionality classes of the exponent vectors `a_i ∈ ℤ^d` of the parametrisation `σ_i = ω_it^{a_i}`, and iterating the lemma inside each class drives the
+dimension down until **every point is a monomial function of one parameter: `𝕋` is a monomial curve `σ_i = ω_it^{a_i}`, `a_i ∈ ℤ ∖ \{0\}`.** This is the exact content of
+"cancellation imposes another independent relation, lowering the torus dimension": each application of the lemma either exhibits a merge, or a quarter-turn couple
+(handled by Θ11.5–11.9), or a new rational relation `e_j − λe_i ∈ Λ ⊗ ℚ`, or lands on an exceptional low-dimensional branch of Θ18.3.
+
+**Θ18.5 Monomial curves and the edge polynomials** `[P]`. On a curve `σ_i = ω_it^{a_i}`, `Φ|_𝕋 = Σ_αΦ_αω^αt^{α·a}` is a Laurent polynomial in one variable, and it vanishes iff
+every exact fibre of the integer functional `α ↦ α·a` has vanishing `ω`-twisted sum. The extreme fibres are the `±a`-faces of `𝒩(Φ)`: by the face lemma they must be
+positive-dimensional (a vertex would contribute `Φ_{α^*}ω^{α^*} ≠ 0`), so `a` is orthogonal to an edge direction `w`, and the edge polynomial `p_F(u) = Σ_tΦ_{α^*+tw}u^t` must
+vanish at `u = ω^w`, a root of unity of `2`-power order. Since `𝒩(Φ)` is centrally symmetric (`Φ_{−α} = −Φ_α`), the `−a`-face carries the reversed polynomial with the same roots.
+Hence:
+> **(MR) on one-dimensional cosets ⟸ every edge polynomial of `𝒩(Φ_{n_1})` has no root of `2`-power order other than `u = −1`** (the merge). For the pair directions
+> `e_i ± e_l` this is Θ11.5 (`(1+u)` and `(1+u)^2`); the remaining edge directions are those joining neighbours of killed vertices, whose polynomials the selection law of
+> Θ17.3 produces (a layer with `k` substitutions carries the frequency `−k \bmod 4` of `W_h` times an elementary symmetric sum over the substituted coordinates).
+
+**Θ18.6 Status of the recursion** `[D]`. Proved: the divisor lemma, the monomial-tie dichotomy, the non-vanishing of `W_h` away from the exceptional branches, the reduction of
+one-dimensional cosets to edge polynomials. Not done: (a) the edge polynomials of `𝒩(Φ_{n_1})` in the non-pair directions, from the selection law; (b) the exceptional
+branches of Θ18.3 (few moving points), which are the plan's residue tower and need the base case of Φ_5 at cosets with points frozen at deep holes — the five-pair theorem is
+proved only at positions `≡ 1 \bmod 4`; (c) the bookkeeping that the proportionality classes close up into a single parameter without passing through an exceptional branch.
+With (a)–(c), the four-hole law proves merge rigidity for every `n_1` by descent on `(n_1, \dim 𝕋)`, and (Core₂) follows at every horizon through Θ4.2. **The prize is not proved.**
