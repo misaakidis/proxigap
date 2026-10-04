@@ -1,4 +1,46 @@
 {
+ "M.contracted_two_term_lines": {
+  "area": "orthocentre",
+  "expr": "Theorem A: line l_D with syndrome series S_gamma(z) = (1 + gamma z^M) Lambda_D(z), |D| = s <= M - 1; at rung a = M + s its certificates are exactly T' = pi^{-1}(Y) minus D with Y containing pi(D), |Y| = N/M - 1, and gamma = -L_t / L_{t-M} read on Lambda_{pi^{-1}(Y)} = G(z^M)",
+  "holds_in": [
+   "G.rate_half"
+  ],
+  "holds_when": "characteristic 0; M = 2^j | N; every rung M < a <= 2M - 1, including the prize rung a = 8193 (M = 8192, D = {x_0}: sixty-three cliques with one hole, |T'| = t*). Proof: the certificate conditions L_j + gamma L_{j-M} = 0 are termwise with one term already zero, so p_k = 0 for M not dividing k (Newton, the twist M3), and Poisson on Z/n (M2) makes 1_{T'} + 1_D constant on cosets of mu_M. Hand check (16, 8, 2, 1): 21 certificates per hole",
+  "kind": "EQUATION",
+  "payoff": "The first proved case of the fold statement (F) at a rung of the form 2^j + 1 -- the window theorem never applies there. Scope: ternary-bounded gamma; not the census-bearing class (whose envelopes are general).",
+  "provenance": [
+   {
+    "anchor": "**Theorem A — contracted two-term lines**",
+    "commit": "7523d387",
+    "date": "2026-09-20",
+    "file": "notes/THE_PROOF_CHAIN_20260920.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "D": {
+    "range": "subsets of mu_n of size s <= M - 1",
+    "role": "the hole set"
+   },
+   "M": {
+    "range": "2-powers dividing N",
+    "role": "hole period"
+   },
+   "T'": "O.T",
+   "Y": {
+    "range": "subsets of mu_{n/M}",
+    "role": "set of labels on the folded polygon"
+   },
+   "a": "O.rung",
+   "gamma": {
+    "range": "F",
+    "role": "parameter of the line"
+   }
+  },
+  "verified_how": "symbolic proof in the proof chain note section 4 with a hand check at (16, 8, 2, 1) matching the toy hole family of orthocentre 190/198."
+ },
  "M.halasz_mobius_step_energy": {
   "area": "orthocentre",
   "edges": [
@@ -156,6 +198,44 @@
   },
   "verified_how": "refuted symbolically (the circle lemma) with exact witnesses, orthocentre note 252 item 2 (geometry lane G27, reviewer R14).",
   "why_closed": "A Mobius involution with three incidences on the unit circle is real, hence the Fregier involution of a point P: its pairs are the chords through P, so 'three incidences' = 'three concurrent chords' = the hypothesis of Theorem O, whose census contains the altitude and mirror families, Theta(n'^3) loci. Explicit witnesses in mu_16, chords (0,12),(1,10),(3,6) and (0,8),(1,4),(15,12), with the twelve-term determinant vanishing exactly in Z[zeta_16]; the relations are monomial, so they reduce modulo every prime. What is true is the multiplicity bound (Inv')."
+ },
+ "M.staircase_junction": {
+  "area": "orthocentre",
+  "expr": "per octave M = 2^j three levels L1(M) = K_L C_1(M) on rungs [M+1, 2M-1], L2(M) at rung 2M, with L1(M) > L2(M) > L1(2M);  a*(B) = M + 1 iff L1(M) <= B < L2(M/2), and a*(B) = 2M iff L2(M) <= B < L1(M);  delta* = 1 - N/n - a*/n",
+  "holds_in": [
+   "G.rate_half"
+  ],
+  "holds_when": "characteristic 0, given (star)/(F) (the fold loses nothing) and Step B (the folded maximum K_L); monotonicity of badness in the rung is proved over any field. At the prize: L2(4096) >= 2^129.96 > B = 2^126.857 >= 2^124.58 = known L1(8192), so a* = 8193 iff Step B holds with K_L C_1 + E_F <= B. The prize = this junction + (K) + (star') over F_r",
+  "kind": "EQUATION",
+  "payoff": "States the whole prize as a Y: an attack branch (rung one free -> transport -> rung two on the quotient -> (star')) and a safety branch (fold -> (star)/(F) -> Step B -> (K)) meeting at one staircase; every open link is named.",
+  "provenance": [
+   {
+    "anchor": "**Junction — the staircase**",
+    "commit": "7523d387",
+    "date": "2026-09-20",
+    "file": "notes/THE_PROOF_CHAIN_20260920.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "B": {
+    "range": "2^126.857 at the prize",
+    "role": "budget eps* |F|"
+   },
+   "C_1": {
+    "range": "positive integers",
+    "role": "census unit binom(n'-1, k'-2)"
+   },
+   "K_L": {
+    "range": "<= 13.28 - E_F/C_1 needed",
+    "role": "the constant of Step B"
+   },
+   "a*": "O.rung",
+   "delta*": "O.delta_star"
+  },
+  "verified_how": "proof chain note section 3, conditional on the two named open statements; the attack-side numbers are O026's (2^129.96 from 3^82 ternary vectors, O026 157) and Lane A's corrected 2.74 C_1."
  },
  "M.theorem_O": {
   "area": "orthocentre",

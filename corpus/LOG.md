@@ -5362,3 +5362,39 @@ carries all five attestations, and the bridge `B.cyclotomic.combinatorics.certif
 
 **Not banked.** §§247–251 in detail (the McMillan-degree fold descent, the anchored structure theorem §249, (WE) §250 —
 owed: (WE) is a node-count hypothesis the handoff calls the arithmetic half of the safety side).
+
+---
+
+## Batch 92 — 2026-10-04: the proof chain of 2026-09-20 — and SPINE-REVISION 2 (`G.prize` is the base of the tower)
+
+**Bound: notes.** `THE_PROOF_CHAIN_20260920.md` (whole, at its creation `7523d387` and with the census correction
+`35a0b98f`), the `(★′)` run's README, and `PRIZE_GRAPH.md`'s statement of the prize parameters. ~6 commits.
+
+### SPINE-REVISION 2 — `G.prize` is the base of the tower, and the deployed instance gets its own regime
+
+**What changed.** SPINE-REVISION 1 (2026-08-20) set `G.prize` to `n = 256` and rejected `n = 2^20` as *"imported from the
+`μ_{2^20}` KKH coset family, not from this program's prize instance."* The proof chain's parameter table, the scoreboard
+(`PRIZE_GRAPH`: *"at the prize `n = 2^{20}`, `M = 2^{13}`"*) and image note §91.7 all state `n = 2^{20}`, `N = 2^{19}`,
+`a* = 8193` as the prize; and O026 locates `256` as *"the tower ends at conductor 256 … `2` at the base (conductor 256)"*.
+So Revision 1's values are right **as the base level** (conductor `2n' = 256`, horizon `μ_128`, rung 2) and its reason for
+rejecting `2^20` does not survive. **One instance, two levels.**
+
+**Action, per `PLAN.md` Part VI's protocol.** Not a silent edit: `G.prize`'s note now carries the re-reading; a new regime
+`G.prize_deployed` (`n = 2^20`, `a* = 8193`, `C_1 = C(127,62)`, budget `13.28 C_1`) holds deployed-level facts; the one new
+deployed-level node (`M.answer_point_margin_hole_placed`) is re-filed there; batch 88's sentence in
+`M.answer_point_horizon_is_fixed` that read `n = 256` as a block length is replaced in place with the reason. **Re-check of
+what was judged against it:** `regime(G.prize)` lists ~85 nodes; a mechanical marker pass (recorded in
+`Q.which_level_does_G_prize_describe`) finds 5 deployed-only, 6 base-only, 2 both and ~73 level-free (mostly named-prime
+statements). None is re-filed blind — a marker is not a scope — so the question stays open with the pass as its first step.
+
+### Banked
+
+`M.contracted_two_term_lines` (Theorem A: the first proved case of the fold statement at a rung `2^j + 1`, the prize rung
+included), `M.staircase_junction` (the Y: `a* = M + 1` iff `L1(M) ≤ B < L2(M/2)`; prize = junction + (K) + (★′)), with a
+step between them; questions `Q.star_prime_ternary_lattice` (a TIV-type short-vector enumeration, ~2^39 nodes after a
+Hölder cut, run started 2026-09-20, result not banked), `Q.fold_loses_nothing_and_step_B`, `Q.reduction_adds_nothing_K`.
+
+**Synthesis.** `Q.fold_loses_nothing_and_step_B` records that the safety branch's open statement reappears a week later on
+the error side as (Core₂)/Conjecture I and, the day after, as `h¹ = 0` off symmetry — the corpus now holds all three with
+cross-pointers, so the next lane meets one statement, not three. `Q.reduction_adds_nothing_K` points at the one family where
+(K) is proved (the concurrency transfer below the mass floor) and at Conjecture IV, its October form.

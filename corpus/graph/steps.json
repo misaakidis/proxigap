@@ -6603,5 +6603,26 @@
    "C.incidence",
    "C.vanishing_sums"
   ]
+ },
+ {
+  "from": [
+   "M.contracted_two_term_lines"
+  ],
+  "introduces_hypothesis": "(star)/(F) and Step B for all lines, not only contracted two-term ones",
+  "provenance": [
+   {
+    "anchor": "**Junction — the staircase**",
+    "commit": "7523d387",
+    "date": "2026-09-20",
+    "file": "notes/THE_PROOF_CHAIN_20260920.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.staircase_junction",
+  "verified_how": "Theorem A supplies (F) with equality on one family at every rung M < a <= 2M - 1; the junction needs it for every line (proof chain note sections 3-5)",
+  "via": [
+   "C.fold",
+   "C.vanishing_sums"
+  ]
  }
 ]

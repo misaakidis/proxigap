@@ -299,6 +299,24 @@
   "settled_by": "reading R62's and R348's definitions of the fold and of entropy against B.dynamics.cyclotomic.lucas_lehmer_fold and K.coding.fold_is_faithful_on_locators_and_lossy_on_sets: if they differ in place or in side, the contradiction resolves as that split; otherwise it stands.",
   "status_note": "Answered by a claim the corpus already held: 'the fold' names two maps -- on exponents r -> 2r mod n (nilpotent, entropy 0, a 2-adic contraction) and on points z -> z^2 (full 2-shift, entropy log 2). The STATE.json 'open contradiction' line was stale. The October material places itself on that split: the Lucas-Lehmer map T(c) = c^2 - 2 is the POINTS map on the real coordinate (its 2-adic derivative 2c in 2Z_2 is the exponent side's contraction seen at 2), and the locator/set split of K.coding.fold_is_faithful_on_locators_and_lossy_on_sets is a third reading of the same distinction. Kept as a record of the re-asking, not as an open item."
  },
+ "Q.fold_loses_nothing_and_step_B": {
+  "about": [
+   "O.rung",
+   "O.line",
+   "O.close_codeword"
+  ],
+  "asks": "(star)/(F) and Step B, characteristic 0: for every line, are the bad gamma at rung a without a certificate of the fold's shape (cliques of the hole period, or a dihedral quotient, minus the error polynomials' polygon roots, plus a pair-free twist of bounded size one level down) at most E_F, and is the folded maximum K_L with K_L C_1 + E_F <= B = 13.28 C_1? Known K_L >= 2.74.",
+  "buys": "the safety branch of the junction: a* = 8193 at the prize given (K) and (star').",
+  "provenance": [
+   {
+    "anchor": "> **(★)/(F)** `⟨0⟩` `[C]` — *the fold loses nothing.*",
+    "commit": "7523d387",
+    "date": "2026-09-20",
+    "file": "notes/THE_PROOF_CHAIN_20260920.md"
+   }
+  ],
+  "settled_by": "proved for two-term lines at 2M_i/3 < a <= M_i (window theorem), contracted two-term lines at every M < a <= 2M - 1 (M.contracted_two_term_lines), pencils, rational families, coverings and small-span flats; open in general. By 2026-09-27 the same statement reappears on the error side as (Core_2) / Conjecture I (Q.core2) and as (O2Z); by 2026-09-21 as h^1 = 0 off symmetry (K.alggeom.six_vocabularies_for_one_wall)."
+ },
  "Q.keystone": {
   "about": [
    "O.family",
@@ -581,6 +599,24 @@
   ],
   "settled_by": "a proof, or a counterexample at n = 64"
  },
+ "Q.reduction_adds_nothing_K": {
+  "about": [
+   "O.harith",
+   "O.TIV",
+   "O.line"
+  ],
+  "asks": "(K) over F_r: does reduction modulo the named prime add no certificates at the worst line -- every certificate of an F_r-line lifts to characteristic 0? Sub-goal (K-a): any bound <= 2^100 on certificates of an F_r-line that do not lift together (first moment ~257).",
+  "buys": "the field half of the prize: with the junction and (star'), the prize. Same family as Q.K3_cleanness and Q.tiv (a structured element of small mass lying in a prime above r).",
+  "provenance": [
+   {
+    "anchor": "> **(K)** `⟨r⟩` open — *reduction mod `r` adds nothing at the worst line.*",
+    "commit": "7523d387",
+    "date": "2026-09-20",
+    "file": "notes/THE_PROOF_CHAIN_20260920.md"
+   }
+  ],
+  "settled_by": "proved pieces: no alias below the gates ||c||_2^2 < r^{2/h_v} (249.7 on the 128-gon), elementary defects are units, all p > P_0 (ineffective, NS1001 9(b)); for the concurrency family the transfer is proved below the mass floor (M.transfer_mass_floor, r^{4/nu} > 144) and fails above it (384 accidents at p = 97). Nothing tagged characteristic-0 transfers by itself: the Frobenius of r is the identity on the polygon. The October form is Conjecture IV's per-equation rate (Q.accident_budget_conjecture_IV)."
+ },
  "Q.refl4_trace_never_vanishes": {
   "about": [
    "O.horizon_field",
@@ -667,6 +703,23 @@
    }
   ],
   "what_would_settle_it": "an endgame at |A| >= 5, where both equations of the split are trinomials. The mass bound generalises (|T| <= C(j) with C(j) independent of h, empirically about 8, 24, 45, 80 at j = 3,4,5,6); for j = 4 the ground left is (4,4) at mass 8 -- nothing at h = 16 by exhaustive search -- and masses 10, 11, 16 up to C(4)"
+ },
+ "Q.star_prime_ternary_lattice": {
+  "about": [
+   "O.TIV",
+   "O.rung"
+  ],
+  "asks": "(star') over F_r: does the rank-84 lattice {(d, delta') in Z^82 x Z^2 : sum d_a g^a + delta'_1 g^127 + delta'_2 g^126 = 0 mod r} have a non-zero vector in the box {-2..2}^82 x {-1,0,1}^2? Its absence certifies that the 3^82 = 2^129.96 ternary certificates at rung 8192 are distinct mod r, i.e. that rung 8192 is attacked at the named prime.",
+  "buys": "the attack side of the answer point at the named prime (a* >= 8193 there), finite and checkable -- the same species as Q.tiv (a short vector in an ideal lattice of determinant r).",
+  "provenance": [
+   {
+    "anchor": "> **(★′)** `⟨r⟩` — *the rank-`84` lattice",
+    "commit": "7523d387",
+    "date": "2026-09-20",
+    "file": "notes/THE_PROOF_CHAIN_20260920.md"
+   }
+  ],
+  "settled_by": "one exact box enumeration (~2^55 nodes; a rigorous Hoelder cut brings it to ~2^39, orthocentre 214; resumable run in notes/o026_scripts/star/, started 2026-09-20, result not banked); expected count 2^-61."
  },
  "Q.symmetry_conjecture_I": {
   "about": [
@@ -849,6 +902,29 @@
   ],
   "what_would_settle_it": "read the round that stated the bracket and identify what the 'modulo' was; then grep the chain for other nodes carrying it",
   "why_it_matters": "a floor that the exact answer violates is either a wrong proof or an undischarged hypothesis, and the corpus cannot tell which from the documents it has. Anything else resting on the same hypothesis is currently unaudited"
+ },
+ "Q.which_level_does_G_prize_describe": {
+  "about": [
+   "O.rung",
+   "O.domain",
+   "O.delta_star"
+  ],
+  "asks": "Since SPINE-REVISION 2, G.prize (n = 256, rung 2) is the base of the prize's fold tower and G.prize_deployed (n = 2^20, a* = 8193) is the deployed instance. For each of the ~85 nodes filed under G.prize, is it a base-level statement (conductor 256, horizon mu_128) or a deployed-level one (block length 2^20, rung 8193, margins in C_1 = binom(127,62))?",
+  "buys": "removes a level conflation from the corpus's most-queried regime: 'what holds at the prize?' currently mixes the base problem and the deployed instance.",
+  "provenance": [
+   {
+    "commit": "7523d387",
+    "date": "2026-09-20",
+    "file": "notes/THE_PROOF_CHAIN_20260920.md"
+   },
+   {
+    "commit": "61373eef",
+    "date": "2026-09-27",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   }
+  ],
+  "settled_by": "reading each node's own holds_when and expr for its block length: those quoting a* = 8193, 2^20, 2^126.857 against C(127,62)/C(128,62) or the rung 8192/8193 move to G.prize_deployed (e.g. M.answer_point_margin_trajectory, K.coding.the_live_risk_is_that_safety_at_8193_may_be_false); those quoting Z[zeta_256], m = 126, rung 2 stay. A mechanical first pass is a grep of each node for '8193' and '2^20'.",
+  "status_note": "First mechanical pass run 2026-10-04 (grep of each node's statement/expr/holds_when for deployed markers 8193, 8192, 2^20, C(127,62), 126.857 and base markers Z[zeta_256], conductor 256, m = 126, rung 2): 5 deployed-only (K.lattice.the_lower_half_is_proved_at_the_named_prime, K.cyclotomic.three_quarters_of_every_wall_closes_by_one_formula, M.lit.kkh26_instantiation, M.answer_point_margin_trajectory, M.mod4_law), 6 base-only, 2 both, ~73 with neither -- most of these are statements about the named prime, independent of the level. Not re-filed: a marker is not a scope (e.g. 'h = 2^20' inside a wall-pair statement is a parameter, not the deployed instance), so each move needs the node read. Only the new M.answer_point_margin_hole_placed was filed under G.prize_deployed at birth."
  },
  "Q.which_margin_holds_at_the_answer_point": {
   "about": [

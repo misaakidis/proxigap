@@ -202,7 +202,7 @@
   ],
   "expr": "at a* = 8193 (n' = 128, k' = 64): census unit C_1 = C(127,62) = 2^123.126, budget eps*|F| = 2^126.857 = 13.28 C_1 (3.73 bits);  known lower bound on the extremal census with the hole's clique label reserved: 2.740 C_1 = C(128,63) + 5 C(124,61) + C(123,60) = 2^124.58;  room 10.54 C_1, a factor 4.85 (2.28 bits)",
   "holds_in": [
-   "G.rate_half"
+   "G.prize_deployed"
   ],
   "holds_when": "rate 1/2, one field (A = 126.857), the answer point a* = 8193; the 2.740 C_1 family is the five-set pencil with a carrier root in every clique, GIVEN DISTINCTNESS of its certificates (1.348 C_1 with one carrier root, 1.643 C_1 with the root on the lifted five-set). A lower bound that can only move up as families are found; the safety half needs the matching upper bound (Step B: K_L <= 13.28 - E_F/C_1)",
   "kind": "INEQUALITY",

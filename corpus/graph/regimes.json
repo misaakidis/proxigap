@@ -7,7 +7,7 @@
  },
  "G.prize": {
   "name": "the prize instance",
-  "note": "CORRECTED 2026-08-20 (SPINE-REVISION 1). An earlier draft of this regime said n = 2^20, kappa = 524288 -- imported from the mu_{2^20} KKH coset family, not from this program's prize instance. R429's pinned dictionary (Z[zeta_256], m = 126) and R424's octave theorem (the undecided band contains exactly one power of two, 256) both give n = 256.",
+  "note": "CORRECTED 2026-08-20 (SPINE-REVISION 1): n = 256, from R429's pinned dictionary (Z[zeta_256], m = 126) and R424's octave theorem. RE-READ 2026-10-04 (SPINE-REVISION 2): Revision 1's reason for rejecting n = 2^20 ('imported from the KKH coset family, not this program's prize instance') does not survive -- the scoreboard and the September proof chain state n = 2^20, N = 2^19, a* = 8193 as the prize parameters (registered as G.prize_deployed). The n = 256 recorded here is the conductor 2n' of the base of that instance's fold tower over the horizon mu_128 (rung 2 at the base), which is where the folded statements live. Revision 1's values stand AS the base level; what changes is that a node stating a block-length, rung or margin fact at the deployed size belongs to G.prize_deployed. Which existing G.prize nodes are base-level and which deployed-level is Q.which_level_does_G_prize_describe.",
   "params": {
    "allowance": "2^127",
    "eps_star": "2^-128",
@@ -18,6 +18,23 @@
    "ring": "Z[zeta_256], v(2) = 128",
    "rung_a": 2,
    "s": 130
+  },
+  "parent": "G.rate_half"
+ },
+ "G.prize_deployed": {
+  "name": "the prize instance at its deployed block length",
+  "note": "SPINE-REVISION 2 (2026-10-04). The scoreboard (PRIZE_GRAPH 'at the prize n = 2^20, M = 2^13'), the September proof chain's parameter table and image note 91.7 all put the deployed block length at n = 2^20. G.prize (n = 256, ring Z[zeta_256], rung 2) is the BASE of the same instance's fold tower -- conductor 256 = 2n', horizon mu_128, rung 2 at the base (O026: 'the tower ends at conductor 256', 'every twist at level k has u >= floor(h_k/2) + 1: 4097 at the top level, 2 at the base (conductor 256)'). One instance, two levels.",
+  "params": {
+   "C_1": "binom(127,62) = 2^123.126",
+   "M_h": 8192,
+   "N": "2^19 (rate 1/2)",
+   "a*": "8193 (= n/128 + 1)",
+   "budget": "eps*|F| = 2^126.857 = 13.28 C_1",
+   "eps_star": "2^-128",
+   "field": "~2^255 (BLS12-381 scalar field)",
+   "k'": 64,
+   "n": "2^20",
+   "n'": "128 (the horizon mu_128)"
   },
   "parent": "G.rate_half"
  },

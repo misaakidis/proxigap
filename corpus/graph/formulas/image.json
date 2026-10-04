@@ -11,7 +11,7 @@
   "holds_in": [
    "G.rate_half"
   ],
-  "holds_when": "three hypotheses: rate 1/2 (at rate 1/16 the scoreboard has a* = 4097); A fixed (one field, one eps*), cn/A = n/160.08; and the answer point itself, a* = 2^{s*} + 1, which the scoreboard calls bracketed until (O5). M >= 2m' = 126 from n = 2^14 on. At the corpus's G.prize instance n = 256 this gives M = 2: level 2 over mu_128, the stratum where (Core_2) says nothing",
+  "holds_when": "three hypotheses: rate 1/2 (at rate 1/16 the scoreboard has a* = 4097); A fixed (one field, one eps*), cn/A = n/160.08; and the answer point itself, a* = 2^{s*} + 1, which the scoreboard calls bracketed until (O5). M >= 2m' = 126 from n = 2^14 on. At the deployed size n = 2^20 (G.prize_deployed) the level is M = 8192; the BASE of the same tower is the level-2 problem at conductor 256 over mu_128 -- which is what G.prize (n = 256, rung 2) records (SPINE-REVISION 2, batch 92; batch 88's phrasing 'at G.prize n = 256 this gives M = 2' read n = 256 as a block length and is replaced by this sentence) -- and level 2 is where (Core_2) says nothing.",
   "kind": "IDENTITY",
   "payoff": "As n -> infinity the prize climbs ONE tower over a fixed horizon mu_128: if (Core) holds the list at every level is the pull-back of the level-2 list, a fixed finite problem at conductor 256. Its hard places are level 2 and the levels 4..64 (regime M < 2m').",
   "provenance": [
