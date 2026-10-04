@@ -412,3 +412,55 @@ Minkowski sum of the top edge, the bottom edge (if a pair is at the bottom) and 
 What survives for `(MR_7)` are the lattices that force ties *across* blocks — linked vectors and the lone-point relation of the near-certificate, whose `Λ^⊥` is
 `\{(a,a,a,a,a,b,b)\}`: there the face is the top-homogeneous part of `Q_2`, `Q_1` in the tied block, i.e. **the certificate of the tied sub-configuration**, and the face
 lemma recurses to it. The one-point structure `Q_1 = e_1'S + cS'`, `F = (e_3' + (n_1−3)e_1')S + c(⋯)` of the 2-adic lane is the tool for that recursion. The prize is not proved.
+
+## Θ12. The hypercube of lifts: the certificate on the lifts of a fold is a Walsh transform, and the two-element classes give a linear system over `𝔽_2` `[P]` (2026-10-04, later; symbolic)
+
+*Asked for a smart idea from a new angle. Fix the fold — the configuration modulo `n`, `k_0 ∈ (ℤ/n)^{n_1}` — and look at all its lifts at once.*
+
+**Θ12.1 Lifts are sign patterns, and the value is a Walsh transform** `[P]`. The lifts of `k_0` to the horizon are `k(b) = k_0 + n\,b`, `b ∈ 𝔽_2^{n_1}`, i.e. `P_{k(b)} = (−1)^b·P_{k_0}`
+(coordinatewise signs). Hence, with the **parity classes** `Φ^{(p)} := Σ_{α ≡ p \ (2)}Φ_ασ^α` (`p ∈ 𝔽_2^{n_1}`) and `W_p := Φ^{(p)}(P_{k_0})`,
+> **`Z(b) := Φ(P_{k(b)}) = Σ_{p}W_p\,(−1)^{p·b}`** — the Walsh–Hadamard transform of the fold's parity-class vector `(W_p)_p`;
+`W_p = 0` for odd-weight `p` (`Φ` is even under the global flip), the `W_p` are real (averages of the real values `Z(b)`), and `Σ_bZ(b)^2 = 2^{n_1}Σ_pW_p^2` (Parseval,
+no conjugation). Consequences read off at once: `Z(b) = Z(0) − 2S_b` with `S_b := Σ_{p·b = 1}W_p`, so the lift values are **affine modulo `4`** and
+`Z(b) + Z(b') − Z(b + b') − Z(0) = −4Σ_{p·b = p·b' = 1}W_p` (quadratic modulo `8`, and so on): the sheet-linearity of Γ8.4 / Γ11.5(b) is the Walsh structure.
+A lift is a certificate iff the fold's parity vector is **balanced across the hyperplane `p·b = 0 / 1`**: `Σ_{p·b=0}W_p = Σ_{p·b=1}W_p`.
+
+**Θ12.2 The relation lattice is a fold invariant; the lifts move the sign character** `[P]`. `Λ_{k(b)} = \{γ : γ·k(b) ≡ 0 \ (n)\} = Λ_{k_0}` for every `b`, while
+`χ_{k(b)}(γ) = χ_{k_0}(γ)·(−1)^{γ·b}`. So the `2^{n_1}` lifts of a fold are the data `(Λ, χ_0·(−1)^{⟨·,b⟩})`: **(Core₂) for all lifts of a fold ⟺ none of the characters
+`χ_0(−1)^{⟨·,b⟩}` makes the fold's small lattice a vanishing datum** — merge rigidity, fold by fold.
+
+**Θ12.3 The class polynomials and the linear system** `[P]`. For a class `[α]` of `𝒜` modulo `Λ` put `w_{[α]}(b) := Σ_{α' ∈ [α]}Φ_{α'}χ_0(α' − α)(−1)^{(α'−α)·b}`. By the
+matching theorem (Θ2.2), **`b` is a certificate lift iff `w_{[α]}(b) = 0` for every class.** Hence:
+- a **singleton class** (`w ≡ Φ_α ≠ 0`) makes every lift of the fold safe;
+- a **two-element class** `\{α, α + γ\}`, `γ ∈ Λ ∩ B`: `w(b) = Φ_α + Φ_{α+γ}χ_0(γ)(−1)^{γ·b}`. If `Φ_{α+γ} ≠ ±Φ_α`, every lift is safe. If `Φ_{α+γ} = ±Φ_α`: for `γ` even
+  (all coordinates) the class vanishes on all lifts or on none; for `γ` odd it vanishes exactly on the affine hyperplane `γ·b ≡ c_γ \pmod 2`;
+- classes of size `≥ 3` give Walsh polynomials of higher degree in `b`.
+> **Therefore the certificate lifts of a fold lie in the affine subspace `A := \{b : γ·b ≡ c_γ\ \text{for every cancelling two-class with odd } γ\}`, which is empty as soon
+> as the system is inconsistent or any two-class fails to cancel.** The global flip `b ↦ b + 1` fixes `A` (every `γ ∈ 𝒜 − 𝒜` has `Σγ_i ≡ 0 \pmod 4`, so `γ·1 = 0`), as it must,
+since `b` and `b + 1` are the same configuration.
+*Reading.* A two-class cancels only if the relation `γ` carries a monomial of `Φ` to one with the **same coefficient up to sign** — in practice a monomial related to it by the
+symmetry of `Φ` (a transposition of two points, the merge or couple relations) — because the coefficients of `Φ` (hundreds of distinct values, up to `30208` for seven
+pairs by the 2-adic lane's count) make accidental equality rare. So the folds that survive Θ12.3 are those all of whose small relations are **symmetry-shaped**; this is
+the user's "no non-symmetric coincidence" at the level of a single fold and a single pair of monomials, and it is a finite linear-algebra test per fold (over `n/8`-fold fewer
+objects than configurations, by Γ2). It is also exactly why the near-certificates are lifts of *symmetric* folds (the eighth-turn orbit of Γ3): only there do all the
+two-classes cancel on some lifts, and the question is handed to the larger classes.
+
+**Θ12.4 What this does and does not give.** Exact and new as an organising principle; it proves `(Core₂)` for every fold with a singleton or a non-cancelling two-class, which
+is the relation-free regime and well beyond it, with no `2`-adics; it reduces the rest to a finite system per fold. It does not bound the larger classes, which is where
+`(MR)` lives. **The prize is not proved.**
+
+## Θ13. Second-moment pinning: the needed value is minus half the unpaired cosine sum minus a defect, and `(Refl-4)` is `Ξ(y) + Ξ(z) ≠ 0` `[P]` (2026-10-04, later; symbolic)
+
+**Θ13.1** `[P]`. From §8.3, `𝒞^* = e_2(y) + n_1 − 1 − s_{21}(y)\,a/Q_1 = e_2 + n_1 − 1 − s_{21}/δ`, `δ := e_1 − R = Q_1/a` the velocity defect. Put
+> **`Ξ(y) := \dfrac{s_{21}(y)}{e_1(y) − R(y)} − \dfrac{e_1(y)^2}{2} + 1`.**  Then, since `e_2 − e_1^2/2 = −p_2/2` and `p_2(y) = Σ_i y_i^2 = Σ_ic_i + 2n_1`,
+> **`𝒞^*(ℍ) = −\tfrac12Σ_{i∈ℍ}c_i − Ξ(y)`.**
+So the certificate `𝒞_𝔽 = 𝒞^*(ℍ)` reads `Σ_{𝔽}c_j + \tfrac12Σ_{ℍ}c_i = −Ξ(y)`: **a certificate pins the cosine sum over all reflection pairs of the error set (full orbits
+counted twice, unpaired once), i.e. the second power sum of the whole error set, to a function of the unpaired part alone.** For `n_1 = 3`: `Q_1 = s_{21}`, `a = 2 + e_2`,
+`Ξ = 3 − p_2/2 = −\tfrac12Σc_i`, `𝒞^* = 0` — the known case.
+
+**Θ13.2** `[P]`. With `z = τy`: `p_2(y) + p_2(z) = 4n_1` and `e_1(y)^2 + e_1(z)^2 = 4|e_1(σ)|^2` (`σ_i = (y_i − iz_i)/2`), so `Ξ(y) + Ξ(z) = −\mathrm{Tr}_τ(𝒞^*)` and
+> **`(Refl‑4) ⟺ Ξ(y) + Ξ(z) ≠ 0 ⟺ \dfrac{s_{21}(y)}{δ(y)} + \dfrac{s_{21}(z)}{δ(z)} ≠ 2\big(|e_1(σ)|^2 − 1\big)`,**
+the right side being the pair-correlation of the configuration: `2(|Σ_iσ_i|^2 − 1) = 2(n_1^2 − 1) − 2Σ_{i<l}ζ^{−d_{il}}(ζ^{d_{il}} − 1)^2`, `d_{il} = k_i − k_l`, of valuation
+`n + 2\min_{i<l}2^{v_2(d_{il})}` when the minimal rung is attained once (§8.7's `2(λ_1μ_1 − 1)` with its valuation made explicit). This is the sharpest "one real equation"
+form I know: the two defect ratios of the cosine and sine projections must add up to the pair-correlation of the points. Nothing here bounds either side. **The prize is
+not proved.**
