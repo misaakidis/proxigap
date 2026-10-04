@@ -739,3 +739,17 @@ subset of `μ_{16}`, so the vanishing of the receded face is a root-of-unity sta
 set is a six-term antipodal matching for three points, and `(e_3 − e_1e_2)(ω)` likewise. What is not done: the enumeration of the surviving layer for the killed shapes (for
 seven pairs: `4+3`, `3+3+1`, `6+1` with its second recession) and the proof that it never vanishes; the Galois lane's exact support can confirm each formula directly, and the
 expansion above predicts them. **The prize is not proved.**
+
+**Θ16.5 The block-balanced faces of `𝒩(Φ_7)`, factored exactly** `[T]` (Galois lane, Γ14.6, scripts `faces7c/d/e_adm.py`, by message). Same-sign `3+3+1`: products of merge
+binomials and block symmetric functions as Θ16 predicts — `(2,2,2,1,1,1,3) = −2(σ_4+σ_5)(σ_4+σ_6)(σ_5+σ_6)e_1(σ_1,σ_2,σ_3)`, `(3,3,3,1,1,1,2) = −2·(\text{all six merge binomials})`,
+`(2,2,2,1,1,1,0) = −2(\text{top merges})e_2(\text{bottom})`, `(2,2,2,1,1,1,−3) = 2(\text{top merges})e_2(\text{bottom})^2`, `(2,2,2,−1,−1,−1,3) = −2(\text{bottom merges})e_1(\text{top})e_1(\text{bottom})`.
+Same-sign `4+3`: always the three bottom merges times irreducible factors of `16` terms (degrees `3, 5, 8, 9`; the degree-`3` one on the `4`-block is the `[c\,e_1 + c'\,Σu_i^{−1}e_2(u_{∖i})]`
+of Θ15) or a `276`-term irreducible in the `(0,±1)` directions. Opposite signs: `(1,1,1,−1,−1,−1,0)` one irreducible `42`-term factor of degree `8`; `(1,1,1,1,−1,−1,−1)` one irreducible
+`652`-term factor of degree `18`; `(2,2,2,−1,−1,−1,1)` = top merges times a `15`-term irreducible. **Probe of every irreducible factor on root-of-unity families** (one free scale
+per block, points differing by `16`th roots of unity — `8`th for the `652`-term factor — blocks independent or tied by `ω, ω^3`): each factor vanishes on many patterns
+(`97{,}200` of `3·16^5` for the `42`-term one, `161{,}280` of `3·8^6` for the `652`-term one), and **every vanishing pattern contains two coincident points or an antipodal pair**: zero
+admissible vanishing patterns for all six factors. Since relation coefficients are `≤ 8` (Θ2.1), block patterns of order `≤ 16` are all that can occur, so **on the block-balanced
+faces of seven pairs the only root-of-unity families in the zero set are merge families** — complete for the factors probed at order `16`, and for the `652`-term factor
+complete for couples of depth `≤ 4` (depth `8` needs order `16`). Together with Θ14.7 this settles merge rigidity for every block-balanced lattice of seven pairs within the
+probed orders `[T]`; what remains there is the symbolic form of the probe — the antipodal theorem applied to the monomial structure of the `42`- and `652`-term factors — and
+the non-block-balanced lattices. **The prize is not proved.**
