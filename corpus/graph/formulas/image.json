@@ -93,6 +93,123 @@
   },
   "verified_how": "Lane R's fold lemma (R20.5), re-derived in image note 90.4; on every set certificate at n = 32, M = 4, 8 the codeword is a polynomial in z^{M/2} [T]. Step 3 of the master plan's chain, signed by four lanes."
  },
+ "M.horizon_lemma_subperiod_shape": {
+  "area": "image",
+  "edges": [
+   {
+    "fence": "the same 'support symmetric under mu_P iff the object descends' principle on the set side (sub-period shape vs its base) and on the codeword side (support a union of mu_P cosets iff c in F[z^P]); both <any>-field statements",
+    "kind": "kin",
+    "provenance": [
+     {
+      "commit": "cff6382e",
+      "date": "2026-09-27",
+      "file": "notes/lanes/LANE_C_ARITHMETIC.md"
+     }
+    ],
+    "to": "M.fold_on_the_error_side"
+   }
+  ],
+  "expr": "S = pi_{M/2}^{-1}(B) u K, B subset of mu_{2n/M}, |K| < M, K containing no coset of mu_{M/2}:  rank m_S = rank m_B^flat over F, so S is a certificate with parameter gamma over F iff rank m_B^flat = 1 with the same gamma -- for every K at once",
+  "holds_in": [
+   "G.rate_half"
+  ],
+  "holds_when": "ANY field containing mu_n; level M >= 4, period M' = M/2, rung a = M; m_B^flat the matrix of the two functionals l(Q) = Q(x), l'(Q) = Q_0 + zeta^j Q_{m'} on the even/odd parts of the locator of B (and yG^o when |K| >= M/2). So a sub-period-shaped set is a certificate over a field iff its base one level down is",
+  "kind": "EQUATION",
+  "payoff": "Makes 'accidents are events of the base' a theorem for sub-period shapes: an accident one level down is inherited, with the same gamma, by everything padded over it -- the structural half of Conjecture IV's bookkeeping.",
+  "provenance": [
+   {
+    "anchor": "**C26.2 The horizon lemma** `[P]` `⟨any⟩`",
+    "commit": "cff6382e",
+    "date": "2026-09-27",
+    "file": "notes/lanes/LANE_C_ARITHMETIC.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "B": {
+    "range": "subsets of mu_{2n/M}",
+    "role": "base set one level down"
+   },
+   "K": {
+    "range": "|K| < M, no full coset of mu_{M/2}",
+    "role": "defect"
+   },
+   "M": {
+    "range": "2-powers >= 4",
+    "role": "level"
+   },
+   "S": "O.T",
+   "gamma": {
+    "range": "F",
+    "role": "parameter of the line"
+   }
+  },
+  "verified_how": "Lane C, C26.2 (cff6382e, 2026-09-27), checked by the review lane in R20.2 (image note 88.2: 'Period M/2: [P] on the whole shape'); consistent with the barrier census, where every small-field extra that passes the twist test has sub-period shape (image note 89.3)."
+ },
+ "M.lemma_U_chord_products_factor_uniquely": {
+  "area": "image",
+  "edges": [
+   {
+    "fence": "the additive and multiplicative halves of 'matching' (Conjecture II): sums of 2-power roots of unity vanish only by antipodal pairs (Lam-Leung, additive), chord products from a deep hole agree only chord against chord (Lemma U, multiplicative, via cyclotomic units). Both true in characteristic 0 and false modulo primes; different theorems, one principle.",
+    "kind": "kin",
+    "provenance": [
+     {
+      "commit": "cff6382e",
+      "date": "2026-09-27",
+      "file": "notes/lanes/LANE_A_ALGEBRA.md"
+     }
+    ],
+    "to": "K.combinatorics.416A_is_lam_leung"
+   },
+   {
+    "fence": "Lemma U is one of the inputs true in Z[zeta] and false at small primes that the barrier requires; it is not shown to suffice",
+    "kind": "kin",
+    "provenance": [
+     {
+      "commit": "cff6382e",
+      "date": "2026-09-27",
+      "file": "notes/lanes/LANE_A_ALGEBRA.md"
+     }
+    ],
+    "to": "K.coding.e4_needs_a_characteristic_zero_input"
+   }
+  ],
+  "expr": "chi_k = |1 - theta^k| = 2|sin(pi k / 2n)| for odd k mod 2n, indexed by classes kappa = +-k:  prod_kappa chi_kappa^{w(kappa)} = 1 with w integer  =>  w = 0",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "characteristic 0, every conductor 2^e n; proof from the cyclotomic units xi_k = theta^{(1-k)/2}(1 - theta^k)/(1 - theta), which generate a finite-index subgroup of the units of Q(theta)^+ (the classical independence of cyclotomic units, cited [S]) plus the norm 2 of chi_1^2. FALSE over every finite field: in F_q^x the relations among the n/2 chords form a full-rank lattice of index dividing q - 1. Companion Lemma M: |P_f| is constant on a deep-hole fibre iff f is mu_{M/2}-periodic (plus a mirror clause)",
+  "kind": "EQUATION",
+  "payoff": "The multiplicative twin of the vanishing-sum principle: distances from a deep hole determine a polygon multiset up to point-by-point reflection in the diameter through it. It is true in Z[zeta] and false modulo every prime -- exactly the kind of input the barrier (K.coding.e4_needs_a_characteristic_zero_input) says a proof must use.",
+  "provenance": [
+   {
+    "anchor": "**A30.1 Lemma U (unique factorisation of chord products)**",
+    "commit": "cff6382e",
+    "date": "2026-09-27",
+    "file": "notes/lanes/LANE_A_ALGEBRA.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "chi_k": {
+    "range": "real units up to the factor chi_1",
+    "role": "chord length from the point 1 to a polygon vertex"
+   },
+   "theta": {
+    "range": "mu_{2n}",
+    "role": "primitive 2n-th root of unity"
+   },
+   "w": {
+    "range": "Z^{n/2}",
+    "role": "integer exponent vector on chord classes"
+   }
+  },
+  "verified_how": "Lane A, A30.1 (cff6382e, 2026-09-27), proved given the classical independence of cyclotomic units; reviewed by Lane R (R19: stands, [P] given that classical statement). One of the three characteristic-zero inputs of the master plan (the multiplicative one)."
+ },
  "M.orbit_principle": {
   "area": "image",
   "edges": [

@@ -2,7 +2,7 @@
  "_comment": "The cursor. A resuming session reads corpus/PLAN.md IN FULL, then corpus/APPROACH.md (what the first build measured, and the four changes that follow), then this file, then the tail of LOG.md, then the four registries. Before writing about any subject, call `dossier` on it.",
  "backfill": {
   "_comment": "GAP BACKFILL 5, OPEN. 466 non-merge commits from 7f575a03 (2026-09-18) to the head (cdec00dc at the close of batch 87; the head moves while batches run). The gap is concentrated in a few growing notes, so it is walked BY NOTE, newest lane first, each note read at its last blob (which carries every in-text [X]) and each node provenanced to the commit that introduced its section. Lanes in backward order: Refl-4 (2026-10-02..04) DONE in batch 87; next the image note s79-s91 + master plan + lanes round 6 (2026-09-25..27), the phase matrix (09-25), then the image note's earlier half and the orthocentre theorem with its frames and handoffs (09-18..21), then the six lane files A/C/G/I/R/S.",
-  "batches": 8,
+  "batches": 9,
   "lanes_done": [
    "refl4: DRAFT_refl4_20261002 (s1-98), DRAFT_refl4_lucas (L0-L17), DRAFT_refl4_galois, DRAFT_refl4_theorems, REFL4_WHAT_TO_PROVE",
    "image note s88-s91 + MASTER_PLAN_20260927 + FINAL_IDEAS_20260927 (2026-09-27)",
@@ -11,10 +11,11 @@
    "orthocentre s0-s2, s246-s253 + HANDOFF_20260920_DECONV + July halasz_w2_proof (2026-09-20)",
    "THE_PROOF_CHAIN_20260920 (+ SPINE-REVISION 2)",
    "orthocentre s205-s240 via HANDOFF_20260920_RANKCORE + _LANES; L.dvornicich_zannier corrected",
-   "orthocentre s4-s204 via HANDOFF_20260920_CHAIN + THE_STATEMENT/TOTAL_DEPTH/SECTION_FREE frames (2026-09-18/19); E0 banked"
+   "orthocentre s4-s204 via HANDOFF_20260920_CHAIN + THE_STATEMENT/TOTAL_DEPTH/SECTION_FREE frames (2026-09-18/19); E0 banked",
+   "lane files A/C/G/I/R/S (selective: Lemma U, horizon lemma, gate record)"
   ],
   "commits_total": 466,
-  "cursor": "f19aa25f",
+  "cursor": "7f575a03",
   "started_from_head": "70a30e7d",
   "head_at_last_batch": "cdec00dc",
   "target": "7f575a03",
@@ -60,7 +61,7 @@
    "target": "6437fbe5"
   }
  },
- "batch": 94,
+ "batch": 95,
  "batch_size_ceiling": {
   "commits": 25,
   "substantive_notes": 8
@@ -111,7 +112,7 @@
  "saturation": {
   "consecutive_dry_batches": 0,
   "new_claims_last_batch": 1,
-  "note": "batch 94: 1 claim, 5 formulas (1 tombstone); E0 banked; an id collision caught by the mint refusal."
+  "note": "batch 95: 1 claim, 2 formulas; selective by design."
  },
  "watermark": "7f575a03",
  "workflow": {

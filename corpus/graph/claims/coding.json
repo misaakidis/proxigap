@@ -9567,6 +9567,51 @@
   "status": "PROVED",
   "verified_how": "[L] stated in the spine document's own header, which names the two files that do carry the history"
  },
+ "K.method.the_review_gate_was_right_each_time": {
+  "concepts": [
+   "C.adversarial_judging",
+   "C.falsifier_run"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "evidence": [
+   {
+    "commit": "b6cf218b",
+    "file": "notes/HANDOFF_20260920_DECONV.md",
+    "kind": "COMPUTATION",
+    "measures": "drafts blocked by the commit gate and whether the block was right",
+    "null": "a gate that blocks at random",
+    "scale": "one round (four drafts) and the following round (lane A's A25)",
+    "verdict": "3 of 4 blocked, all three correct; A25's (PA1)/(SST) refused and refuted by 34,042 exact sets, 33,272 with no known mechanism"
+   }
+  ],
+  "holds_in": [
+   "G.general"
+  ],
+  "object": "O.domain",
+  "payoff": "Evidence for C.adversarial_judging at the scale of a working day, with its negative control: the ungated sections carried the week's two worst errors.",
+  "provenance": [
+   {
+    "anchor": "it blocked three of this round's four drafts",
+    "commit": "856a9e8e",
+    "date": "2026-09-20",
+    "file": "notes/HANDOFF_20260920_DECONV.md"
+   },
+   {
+    "anchor": "34,042 exact sets",
+    "commit": "b6cf218b",
+    "date": "2026-09-20",
+    "file": "notes/HANDOFF_20260920_DECONV.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "In the September lane round with a standing gate (the scout's fold test twice, a reviewer, then commit) the gate blocked three of four drafts and was right each time; the next round it refused a lane's conjectures, which 34,042 exact sets at n = 32 then refuted. The sections that bypassed it (orthocentre 230-245) are where the dangling citations and the rigidity slip were found.",
+  "states": "M.inv_no_three_incidences",
+  "status": "MEASURED",
+  "verified_how": "the orchestrating session's own record (deconvolution handoff section 6 at 856a9e8e, with its round-14 addendum at b6cf218b); the ungated stretch's defects are orthocentre 252 item 8 and 253 items 5-7."
+ },
  "K.method.the_rules_that_worked": {
   "concepts": [
    "C.adversarial_judging",

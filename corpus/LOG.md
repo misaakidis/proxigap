@@ -5450,3 +5450,25 @@ affine-branch block rigidity; `M.orthocentre_window_theorem`; `M.butterfly_subad
 the id holds SAFETY.md's 2026-09-05 *"the Boolean phase is the pair mod 2"*. Per APPROACH rule 7 the newcomer is banked under
 its own id and `K.method.two_results_are_called_the_window_theorem` records the overload — the third such name in the corpus
 after "weight floor" and "N".
+
+---
+
+## Batch 95 — 2026-10-04: the lane files (A, C, G, I, R, S; 2026-09-20..27) — only what the plan rests on
+
+**Bound: notes, selectively.** The six lane files total ~1.3 MB of working entries, mostly ungated, each summarised into the
+image note, the master plan or a handoff that earlier batches read. Read here: Lane A's A30.1–A30.2 (Lemma U, Lemma M), Lane
+C's C26.2 (the horizon lemma), and the gate record of the deconvolution handoff. ~60 commits touch the lane files.
+
+**Banked.** `M.lemma_U_chord_products_factor_uniquely` (chord products from a deep hole factor uniquely — the multiplicative
+input of the master plan, true in `Z[ζ]` by the independence of cyclotomic units, false over every finite field) linked `kin`
+to Lam–Leung as **the multiplicative half of matching** and to the barrier as one of the inputs it demands;
+`M.horizon_lemma_subperiod_shape` (a sub-period-shaped set is a certificate over any field iff its base is — "accidents are
+events of the base" as a theorem), linked to the fold on the error side; `K.method.the_review_gate_was_right_each_time` (3/4
+blocked, all correct; the ungated stretch carried the week's worst errors).
+
+**Not banked, deliberately.** Lane entries superseded by later gated statements (most of G1–G55, A1–A48, C1–C42, R1–R24, I1–I19,
+S-entries) — the gated forms are banked from the image note, the master plan and the orthocentre note. Lane G's G28 survives
+only as the tombstone `M.answer_point_16385_candidate`; A25's (PA1)/(SST) are recorded through the gate claim. A per-entry pass
+of the lane files would belong to the P4 dossier sweep, not to this backfill.
+
+**Lint with `--anchors`: 0 problems** — every anchor pinned in batches 87–95 resolves in its blob.
