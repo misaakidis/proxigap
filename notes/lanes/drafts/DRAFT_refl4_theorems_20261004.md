@@ -753,3 +753,69 @@ faces of seven pairs the only root-of-unity families in the zero set are merge f
 complete for couples of depth `≤ 4` (depth `8` needs order `16`). Together with Θ14.7 this settles merge rigidity for every block-balanced lattice of seven pairs within the
 probed orders `[T]`; what remains there is the symbolic form of the probe — the antipodal theorem applied to the monomial structure of the `42`- and `652`-term factors — and
 the non-block-balanced lattices. **The prize is not proved.**
+
+## Θ17. Step 5 closed for same-sign `4+3`: the residual factors are `e_1e_2 − e_3` and `e_2e_3 − e_1e_4`, both nonvanishing on Klein-free `μ_{16}` by Kronecker `[P]`/`[T]` (2026-10-04, evening; exact support `phi7_coeffs.npy`)
+
+*Worked from the finished proof backwards: (Core₂) ⟺ (MR); (MR) on block-balanced lattices with a pair or two singletons is Θ14.7; the remaining same-sign shapes for seven pairs are `4+3` and `3+3+1`. The face lemma forces the face polynomial to vanish; what was missing was the identity of the residual factor and a hand nonvanishing. Both for `4+3` are now exact.*
+
+**Θ17.1 The two same-sign faces, factored** `[T]`. Regenerating the support (`newt.py 7`, `442\,514` monomials) and factoring:
+- **Heavy `4`-block** `ℓ = (2,2,2,2,1,1,1)`: face of `112` monomials =
+  `−2\,(σ_5+σ_6)(σ_5+σ_7)(σ_6+σ_7)\;(e_1e_2 − e_3)(σ_1,σ_2,σ_3,σ_4)`.
+- **Heavy `3`-block** `ℓ = (3,3,3,1,1,1,1)`: face of `112` monomials =
+  `−2\,(σ_1+σ_2)(σ_1+σ_3)(σ_2+σ_3)\;(e_2e_3 − e_1e_4)(σ_4,σ_5,σ_6,σ_7)`.
+The second factor is Θ15's cleared bracket with **`c = 2`, `c' = 1`**:
+`(c − 3c')e_1e_4 + c'e_2e_3 = −e_1e_4 + e_2e_3`. The first is the homogeneous identity
+`e_1e_2 − e_3 = \tfrac13(e_1^3 − p_3)`, not the form guessed in Θ15 for this weight profile. Direction `(1,1,1,1,0,0,0)` carries both the three bottom merges and the same `e_1e_2 − e_3` on the `4`-block (plus a `16`-term factor on the `3`-block). Opposite-sign faces stay the irreducible `42`/`652`/`15`-term factors of Θ16.5.
+
+**Θ17.2 Nonvanishing on Klein-free `μ_{16}`** `[P]`. Let `ω_1,…,ω_4 ∈ μ_{16}` be Klein-free (distinct residues mod `8`). On the unit circle `e_3 = e_4\overline{e_1}` and `|e_4| = 1`, so:
+- `e_1e_2 − e_3 = 0` ⟺ `e_1e_2 = e_4\overline{e_1}` ⟺ `|e_2| = 1` (since `e_1 ≠ 0` by Lemma E);
+- `e_2e_3 − e_1e_4 = 0` ⟺ `e_4(e_2\overline{e_1} − e_1) = 0` ⟺ `|e_2| = 1` again.
+Every Galois conjugate `ζ ↦ ζ^k` (`k` odd) sends a Klein-free `4`-set to a Klein-free `4`-set, so `|σ(e_2)| = 1` for every embedding of `ℚ(ζ_{16})`. By Kronecker, `e_2` is a root of unity `η`. Then `e_2 − η = 0` is a vanishing sum of `\binom42 + 1 = 7` roots of unity of `2`-power order. Odd length cannot be antipodally balanced (Lam–Leung / L10.1). Contradiction. Hence **neither residual vanishes on any Klein-free `4`-subset of `μ_{16}`**. `[T]` exhaustive: `0/1120` zeros for both polynomials; `|e_2| = 1` never occurs.
+
+**Θ17.3 Merge rigidity for every same-sign `4+3` lattice** `[P]`. A block-balanced lattice of type `4+3` has `Λ^⊥ = \operatorname{span}\{1_{T_4}, 1_{T_3}\}`. Choose the surviving or receded direction with equal signs inside each block (Θ14.7's kill rule forces recession when all signs agree; the face lemma still applies to the second layer, which is exactly the face computed above). On every admissible component the block points are Klein-free in `μ_{16}`, so the residual is nonzero, and the face vanishes only through a merge binomial — a merge component, excluded by admissibility. Therefore **no same-sign `4+3` vanishing datum exists**. Combined with Θ14.7 (partitions with a pair or two singletons) and the point-at-infinity settlement of `6+1` (Θ14.8/`[T]`), the only remaining block-balanced shape for seven pairs is **`3+3+1`** (same-sign faces already merge×symmetric by Θ16.5; opposite-sign faces need the antipodal reading of the `42`-term factor) and the **non-block-balanced / linked lattices**.
+
+**Θ17.4 How the final proof looks, and the backtrack** `[D]`.
+1. *Finished form.* A certificate is a vanishing datum `(Λ, χ)` (Θ2–Θ3). Face lemma → a face polynomial vanishes (Θ11.1). Pell product rule → that polynomial is merges times block symmetric residuals (Θ14, Θ16). Antipodal theorem + Kronecker + Lemma E → residuals never vanish on admissible components. Hence every vanishing datum is a merge. Admissibility forbids merges. (Core₂).
+2. *Backtrack to now.* Steps 1–4 of Θ15 are proved. Step 5 for same-sign `4+3` is proved here (constants `c=2, c'=1`; both residuals = the single condition `|e_2|=1`). Still open for (MR₇): opposite-sign / irreducible faces of `3+3+1` and `4+3` (symbolic antipodal form of the `42`- and `652`-term factors — the probe of Θ16.5 already says zero admissible zeros), and linked lattices (`\dim Λ^⊥ <` #blocks). Then the horizon index bound (Θ4.2) finishes (Core₂) at every `n`. The budget at the prize prime remains Conjecture IV.
+
+**Nothing here bounds anything at the prize parameters. The prize is not proved.**
+
+## Θ17. The four-hole law: the universal certificate as a sum over the deep holes of moment-weighted Cayley products `[P]` (2026-10-04, last; general, no cases)
+
+**Θ17.1 The chord products at the deep holes** `[P]`. For a point `σ` with `y = σ + σ^{−1}`, `z = i(σ − σ^{−1})` and signs `s, s' = ±`:
+`(s√2 − y)(s'√2 − z) = iσ^{−2}(σ − h_0)^2(σ − ih_0)(σ + ih_0)`, where `h_0 = h_0(s,s')` is the primitive eighth root of unity with `s = \operatorname{sgn}\operatorname{Re}h_0`,
+`s' = −\operatorname{sgn}\operatorname{Im}h_0`; as `(s,s')` runs over the four sign pairs, `h_0` runs over the four deep holes. (The `y`-factor vanishes at `sζ_8^{±1}`, the `z`-factor at
+`−is'ζ_8^{±1}`; one hole is common and appears twice, its two neighbours once, its antipode never.) With `D(h) := ∏_i(h − σ_i)` the chord product from the hole `h` to the
+configuration, `L_sL̃_{s'} = ∏_i(s√2 − y_i)(s'√2 − z_i) = i^{n_1}σ^{−2}D(h_0)^2D(ih_0)D(−ih_0)`.
+
+**Θ17.2 The law** `[P]`. From `Π = F·τQ_1 = \tfrac18Σ_{s,s'}(sα + √2β)(√2 + s'ẽ_1)L_sL̃_{s'}` (Θ16.1) and `Φ = Π − τΠ`, with `τ` rotating holes by `−i` (`τD(h) = i^{n_1}D(−ih)`),
+> **`Φ_{n_1} = −\dfrac{i^{n_1}}{8}\Big(∏_{i}c_i\Big)\,Σ_{h ∈ μ_8^{prim}} W_h\,ρ(h)`,  `ρ(h) := \dfrac{D(h)}{D(−h)} = ∏_{i=1}^{n_1}\dfrac{h − σ_i}{h + σ_i}`,  `ρ(−h) = ρ(h)^{−1}`,**
+where `c_i = σ_i^2 + σ_i^{−2}` (`∏_hD(h) = ∏_i(1 + σ_i^4) = σ^{2}∏c_i`, the deep-hole content, nonzero at every admissible point) and the **moment prefactor** is
+> **`W_h = 2(β + β̃) + Ω\,h + Ω'\,h^{−1} + \tfrac i2\,Ξ_2\,(h^2 − h^{−2})`,**
+> `α = e_3(y) + (n_1−1)e_1(y)`, `β = e_2(y) + n_1 − 1`, `ê_1 = e_1(y)`; `α̃, β̃, ẽ_1` the same in `z`;
+> `Ω = α + β̃ê_1 + i(α̃ + βẽ_1)`, `Ω' = α + β̃ê_1 − i(α̃ + βẽ_1)`, `Ξ_2 = αẽ_1 + α̃ê_1`.
+*Derivation.* `W_h = (s_hα + √2β)(√2 + s'_hẽ_1) + (s'_hα̃ + √2β̃)(√2 + s_hê_1)` is the prefactor of `Π` plus that of `−τΠ` at the rotated hole, and on the hole square the sign
+characters are the first harmonics: `s_h = (h + h^{−1})/√2`, `s'_h = i(h − h^{−1})/√2`, `s_hs'_h = \tfrac i2(h^2 − h^{−2})`. Then `D(h)^2D(ih)D(−ih) = ∏_{h'}D(h')·D(h)/D(−h)`.
+In angles `σ_j = e^{iθ_j}`, `h = e^{iφ}`: **`ρ(h) = (−i)^{n_1}∏_j\tan\tfrac{θ_j − φ}{2}`** — the certificate is a four-term combination, with moment weights, of the products of the
+half-angle tangents from the four deep holes `φ ∈ \{π/4, 3π/4, 5π/4, 7π/4\}`, and the antipodal holes give reciprocal products. Checks: `n_1 = 1, 3` give `W_h ≡ 0`
+(`F ≡ 0`); the degree-`2n_1` part of `Φ` is `−2i^{n_1}σ^{2}(Σ_{i≠l}σ_i/σ_l + n_1 − 1)` times lower terms, the pair correlation `2(λ_1μ_1 − 1)` of §8.7 and Θ13.
+
+**Θ17.3 The selection law** `[P]`. Expanding every chord product in hole substitutions (`∏_i(h − σ_i) = Σ_S h^{|S|}(−1)^{n_1−|S|}σ^{1_{S^c}}`), a layer of `Φ` with `k` substitutions
+carries `h^{k}` (with a phase `i^{b−c}` from the neighbours), and
+> `Σ_{h∈μ_8^{prim}}h^{m} = 4ζ_8^{m}·[m ≡ 0 \pmod 4]`,
+so **a `k`-substitution layer pairs only with the hole-frequency `−k \bmod 4` of `W_h`: `k ≡ 0` with `2(β + β̃)`, `k ≡ ±1` with `Ω, Ω'`, `k ≡ 2` with `Ξ_2`.** This single rule is
+the quarter-turn kill (`Σα ≡ 2 \bmod 4`), the vanishing of the top and first sub-layers in every direction, the survival at two substitutions with `Ξ_2 = αẽ_1 + α̃ê_1` (the
+`e_3^{top}e_1` of Θ14.2), and the identities `G^{ss'}[4] = 0`, `G^1[2] = 0` of Θ16 — with no case distinction: the layer at cost `Σ_{i∈S}w_i` (the substituted coordinates) exists
+iff `|S| ≡ −(\text{frequency}) \pmod 4` for some nonvanishing frequency component, and its polynomial is that component times the elementary symmetric function
+`e_{|S|}`-type sum over the substituted coordinates with the neighbour phases.
+
+**Θ17.4 The merge law and the torsion-coset law** `[P]`. An antipodal pair `σ_l = −σ_i` drops out of every `ρ(h)` (`(h−σ)(h+σ)/((h+σ)(h−σ)) = 1`) and contributes `c_i^2` to the
+content: `Φ_{n_1}|_{σ_l = −σ_i} = −c_i^2Φ_{n_1−2}` is the law read off at once. On a torsion coset with blocks `T` and patterns `ω` (`σ_i = ω_iσ_T`), `ρ(h) = ∏_Tρ_T(h)` with
+> **`ρ_T(h) = ∏_{i∈T}\dfrac{h\,ω_i^{−1} − σ_T}{h\,ω_i^{−1} + σ_T}`:** each hole is replaced, block by block, by the **rotated hole family `h·ω_T^{−1}`**, and `Φ|_𝕋` is a rational
+function of the free block variables `σ_T` whose vanishing means that the four rotated hole families, weighted by the moment prefactors, cancel identically. Merge rigidity is
+the statement that this cancellation forces an antipodal pair inside a block — i.e. that a Klein-free rotation of the hole square by a pattern of sixteenth roots of unity is
+never balanced against the moments; the face lemma reads the top of this rational function in any direction, and Θ14–Θ16 are its layers.
+
+**Θ17.5 Covariance** `[P]`. The deck group acts on the hole square: `τ` (`σ ↦ iσ`) sends `h ↦ −ih` and `(α, β, ê_1) ↦ (α̃, β̃, ẽ_1) ↦ (−α, β, −ê_1)`; `ι` (`σ ↦ σ^{−1}`) sends
+`ρ(h) ↦ ρ(h^{−1})^{(−1)^{n_1}}·…` and `h ↦ \bar h`; the four-term sum is `τ`-odd and `ι`-odd, which is L12.1 (`G'' = 2\cos(2π/n)·Z`, `Z` in the horizon field) seen from the holes.
+**The prize is not proved.**
