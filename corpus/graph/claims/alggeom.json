@@ -1,0 +1,99 @@
+{
+ "K.alggeom.six_vocabularies_for_one_wall": {
+  "concepts": [
+   "C.speciality",
+   "C.fold",
+   "C.joukowski"
+  ],
+  "domains": [
+   "D.alggeom",
+   "D.coding"
+  ],
+  "holds_in": [
+   "G.rate_half"
+  ],
+  "object": "O.line",
+  "payoff": "The corpus's own thesis in one node: the same wall under six names. A lane proposing a seventh vocabulary should first show which of the six it is; the fold-Prym split says why no octave induction alone can cross it.",
+  "provenance": [
+   {
+    "anchor": "are **six vocabularies for it, and each",
+    "commit": "338ba312",
+    "date": "2026-09-21",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   },
+   {
+    "anchor": "*The induction across octaves is self-referential: it does not",
+    "commit": "338ba312",
+    "date": "2026-09-21",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Every route of the image note reaches one statement, h^1 = 0 off the symmetric strata (the certificate divisor of a trivial-stabiliser line is non-special), equivalently (Trans), (Inc), (star)/(F), (Loc), (D'2-dom'). Records, momenta, scroll, Jacobian, dimension count and Riemann-Roch are six vocabularies for it; each octave induction relabels it, the fold's Prym being the mirror eigenspace.",
+  "states": "M.fold_on_the_error_side",
+  "status": "DERIV",
+  "verified_how": "image note 33-34: RR on P^1 ([P], standard); the fold double cover splits H^1 = pi^*H^1(base) + Prym ([P], standard double-cover homology); that the routes are equivalent forms of one statement is the note's reading [C]/[D], ungated."
+ },
+ "K.alggeom.the_core_is_arithmetic_not_geometric": {
+  "concepts": [
+   "C.speciality",
+   "C.blindness"
+  ],
+  "domains": [
+   "D.alggeom",
+   "D.cyclotomic"
+  ],
+  "edges": [
+   {
+    "fence": "three independent negative verdicts on structural tools, two weeks apart and in three frames: equivariant Brill-Noether is vacuous off the symmetric strata (09-21), the Galois group of the reflection certificate cannot see the second digit (10-04), and no field-free argument proves E4 (09-27). Same shape -- symmetry handles the symmetric part and is silent on the rest -- different objects; no deduction runs between them.",
+    "kind": "kin",
+    "provenance": [
+     {
+      "commit": "a0a31b5c",
+      "date": "2026-09-21",
+      "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+     }
+    ],
+    "to": "K.cyclotomic.galois_group_cannot_see_the_second_digit"
+   },
+   {
+    "fence": "both locate the open core outside a whole class of methods (geometry; field-free algebra); shared conclusion, no deduction",
+    "kind": "kin",
+    "provenance": [
+     {
+      "commit": "934623fe",
+      "date": "2026-09-27",
+      "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+     }
+    ],
+    "to": "K.coding.e4_needs_a_characteristic_zero_input"
+   }
+  ],
+  "holds_in": [
+   "G.rate_half"
+  ],
+  "object": "O.line",
+  "payoff": "Closes the algebraic-geometry route as a complete answer: geometry handles every symmetric stratum and nothing else, the same division the barrier (K.coding.e4_needs_a_characteristic_zero_input) and the Galois-blindness claim reach from other sides.",
+  "provenance": [
+   {
+    "anchor": "**36.3 The core is arithmetic, not geometric** `[C]`.",
+    "commit": "a0a31b5c",
+    "date": "2026-09-21",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   },
+   {
+    "anchor": "> **(Trans) `⟸` the cyclotomic Pryms of the fold tower are Brill–Noether–general (`ρ_P < 0` bites).**",
+    "commit": "617bb8e1",
+    "date": "2026-09-21",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Brill-Noether proves transversality on the hyperelliptic (fold/mirror) locus for all divisors, and its equivariant refinement by the cyclotomic automorphisms is exactly the stabiliser trichotomy, provably vacuous on automorphism-free lines. What remains there is a Stepanov-type point count of the certificate curve in a small subgroup over F_r: arithmetic, not geometric.",
+  "states": "M.fold_on_the_error_side",
+  "status": "DERIV",
+  "verified_how": "image note 35-36: the hyperelliptic classification is [P as cited] (ACGH; Hartshorne IV.5); the trichotomy identification and the vacuity on regime (a) are [D]/[C], ungated."
+ }
+}

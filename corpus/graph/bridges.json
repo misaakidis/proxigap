@@ -1,4 +1,26 @@
 {
+ "B.alggeom.coding.code_is_a_riemann_roch_space": {
+  "domains": [
+   "D.alggeom",
+   "D.coding"
+  ],
+  "on_proof_path": true,
+  "provenance": [
+   {
+    "anchor": "**33.1 The code is `L(D)`** `[P]`.",
+    "commit": "a1dd2aa1",
+    "date": "2026-09-21",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   },
+   {
+    "commit": "338ba312",
+    "date": "2026-09-21",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   }
+  ],
+  "type": "ISOMORPHISM",
+  "what": "RS[mu_n, N] = L((N-1) inf) on P^1, so Riemann-Roch gives the dimension N; a certificate is a divisor condition whose transverse count is the Euler characteristic chi = h^0 - h^1 (exact on the genus-0 polygon), and the census excess over the transverse count ~n' is the speciality h^1. The fold z -> z^2 is the isogeny [2] on G_m with kernel mu_2; on certificate incidence curves it is a double cover splitting H^1 into base plus Prym, the Prym being the mirror eigenspace. Clifford's special divisors are exactly the symmetric strata (fold/mirror hyperelliptic, comb degenerate)."
+ },
  "B.coding.combinatorics.ekr_anchor": {
   "domains": [
    "D.coding",

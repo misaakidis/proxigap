@@ -6541,5 +6541,45 @@
    "C.fold",
    "C.gram_convexity"
   ]
+ },
+ {
+  "from": [
+   "M.answer_point_leading_exponent_crossing"
+  ],
+  "introduces_hypothesis": "attack side only: the leading term of #Bad is C_1 (O026 section 123); the safety side needs (O2Z)",
+  "provenance": [
+   {
+    "anchor": "> **`a^* = n/n'^{*} + 1`, where `n'^{*}` is the largest octave with `\\log_2 C_1(n') ≤ A`; `δ^* = 1 − ρ − a^*/n`.**",
+    "commit": "df303324",
+    "date": "2026-09-21",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.answer_point_corrected",
+  "verified_how": "log2 C_1 = 59.6, 123.1, 250.7 at n' = 64, 128, 256 against A = 126.857: unique crossing at n' = 128, a* = n/128 + 1 = 8193 at n = 2^20 (image note 45.1, corrected in 46.1)",
+  "via": [
+   "C.entropy_census"
+  ]
+ },
+ {
+  "from": [
+   "M.answer_point_corrected"
+  ],
+  "introduces_hypothesis": "rate 1/2, one field and one eps*, the answer point as bracketed",
+  "provenance": [
+   {
+    "anchor": "**at the answer point\n`M = n/128` and the horizon is `μ_{128}`, `m' = 63`, whatever `n`.**",
+    "commit": "61373eef",
+    "date": "2026-09-27",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.answer_point_horizon_is_fixed",
+  "verified_how": "2^{s*} = n/128 for every n = 2^m, m >= 8, from cn/A = n/160.08 (image note 91.7)",
+  "via": [
+   "C.fold"
+  ]
  }
 ]

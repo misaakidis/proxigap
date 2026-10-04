@@ -5290,3 +5290,39 @@ file did not say it was resolved — caught by reading the shard before writing.
 equation and the selection of symmetries), §§57's selection rule `j ≡ e' (mod M)` (owed — a `[P]` rule of the pinned
 stratum), the retractions (Dark), (Pin) and the lift lemma (recorded in the phase note's fences; nothing in the corpus rests
 on them).
+
+---
+
+## Batch 90 — 2026-10-04: the image note's first half (§§1–47, 2026-09-20/21) — an open contradiction answered, a refutation of the answer point withdrawn
+
+**Bound: notes.** `THE_IMAGE_AND_THE_INDUCTION_20260920.md` §§24, 26–27, 33–36, 39, 42, 45–47 read in full; the rest by
+heading; the census correction `35a0b98f` (Lane A A5.3) read in its diff of `THE_PROOF_CHAIN_20260920.md`. ~55 commits.
+
+**The row that mattered: `Q.which_margin_holds_at_the_answer_point`, open since batch 76, answered from sources.** The
+3.8-bit and 2.78-bit margins are the same rung in two census units — `C(127,62) = 2^123.126` (3.73 bits) and
+`C(128,62) = 2^124.08` (2.78) — which image note §46.0 states outright ("a different convention, off by one bit = 26% of
+the margin"). Neither binds: Lane A's A5.3, verified by hand the day before, shows the `C(128,62)`-unit rows never reserve
+the label of the hole's clique ("the census of no line"); with the hole placed the known extremal is
+`2.740 C_1 = 2^124.58`, **room 2.28 bits**. `M.answer_point_margin_trajectory` is superseded by the new
+`M.answer_point_margin_hole_placed`, the question is marked answered, the 3.8-bit claim kept for its scope point and
+linked as refined. The second listed open contradiction in `STATE.json` is removed with the first (batch 89).
+
+**A refutation of the answer point, withdrawn — banked once, as a tombstone.** `M.answer_point_16385_candidate`
+(`a* = 16385`, from Lane G's G28 reflection-stratum closed form) was accepted on 09-21 morning (§27) and withdrawn by
+evening (§39–§42): the closed form over-counts exact ground truth at both measurable conductors and its growth factor
+itself grows — a leading-term change, the type error §45.2 names. Read from the head, the withdrawal arrives first.
+With it: `M.answer_point_leading_exponent_crossing` (attack side only, per §46's correction) and a derivation step into
+`M.answer_point_corrected` — the answer point's derivation DAG had **zero** steps until this batch. And
+`K.method.two_sizes_are_not_a_trend`, the rule the note adopted and then applied against its own side.
+
+**New domain `D.alggeom`** (the twelfth, within budget) and concept `C.speciality`: the code is `L((N−1)∞)` on `P¹`, the
+census excess is `h¹`, the fold's Prym is the mirror eigenspace. Bridge `B.alggeom.coding.code_is_a_riemann_roch_space`.
+Claims `K.alggeom.six_vocabularies_for_one_wall` (one wall, six names — the corpus's thesis in the programme's own words)
+and `K.alggeom.the_core_is_arithmetic_not_geometric`, linked `kin` to the September 27 barrier and the October Galois
+verdict: **three negative verdicts on structural tools in three frames over two weeks — symmetry handles the symmetric
+part and is silent on the rest.** The October `C.manin_mumford` belongs to this domain too; its claims are filed under
+cyclotomic where they were banked.
+
+**Not banked.** §§1–23 (Theorem L, momenta, the window/Padé reading: superseded as load-bearing by §47's collapse to
+(O2Z)); §§28–32 (the (Gen)/(HT)/(Inc′) attempts, each a vocabulary of the one wall); §§37–38, 40–41, 43–44 (the ground
+truth's intermediate states and the sheet ℤ/2 multiplicity, off the critical path per §47).

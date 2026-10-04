@@ -9584,6 +9584,39 @@
   "status": "PROVED",
   "verified_how": "[L] stated as the spine document's own method, and every part of that document is filed under it"
  },
+ "K.method.two_sizes_are_not_a_trend": {
+  "concepts": [
+   "C.falsifier_run",
+   "C.census_mass_horizon"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "holds_in": [
+   "G.rate_half"
+  ],
+  "object": "O.rung",
+  "payoff": "A standing guard on every census-based statement at the answer point: two conductors can neither confirm nor refute a growth rate, so the critical path is a closed form validated against both ground-truth points, not an extrapolation.",
+  "provenance": [
+   {
+    "anchor": "*Rule adopted: nothing is called stable on two sizes, and a sum is never reported as one of its terms.*",
+    "commit": "19c9ae49",
+    "date": "2026-09-21",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   },
+   {
+    "commit": "1fd0baae",
+    "date": "2026-09-21",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Nothing is called stable on two sizes, and a sum is never reported as one of its terms: a 'stable 0.25 C_1' twist term was a rising curve crossing a falling one at n' = 8, 16, and the candidate refutation of a* = 8193 rested on a closed form fitted where its growth rate could not be seen. The third point, (64,32,3), is out of reach by enumeration.",
+  "states": "M.answer_point_16385_candidate",
+  "status": "DERIV",
+  "verified_how": "rule adopted in image note 26.1(i) after the net excess (#Bad - C_1)/C_1 was read as the twist term (10/21 = 0.476 and 4241/5005 = 0.847 at n' = 8, 16 while layer one fell 0.762 -> 0.406); applied against the conjecture's own side in 42.3 (two-point extrapolation is not evidence for n' = 128)."
+ },
  "K.programme.state": {
   "concepts": [],
   "domains": [

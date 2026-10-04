@@ -857,6 +857,8 @@
    "O.safety",
    "O.rung"
   ],
+  "answered": true,
+  "answered_by": "M.answer_point_margin_hole_placed",
   "asks": "Is the margin at the answer point a* = 8193 equal to 3.8 bits or to 2.78 bits before the later families, and what accounts for the difference? The banked claim gives 3.8 bits from the counts 2^254, 2^195 and 2^124.2 at the menu rungs; the 2026-09-11 reproduction gives 1.00 x C(128,62) = 2^124.08 against 2^126.857, i.e. 2.78 bits, at section 123 and says it matches the scoreboard to rounding.",
   "buys": "The margin is the number that decides whether the answer point survives. A bit and a half of discrepancy is a third of the remaining slack, and the trajectory 2.78 to 2.34 means the difference between the two figures is larger than everything the last three rounds of family-finding consumed.",
   "provenance": [
@@ -867,6 +869,7 @@
     "file": "THE_OCTAVE_CHAIN.md"
    }
   ],
-  "settled_by": "Recompute the extremal census and the budget at a* = 8193 from the scoreboard's own figures, stating which rung each count belongs to. The two statements may be measuring different rungs of the menu rather than disagreeing; if so, say which rung binds. If they disagree at the same rung, the later reproduction wins and the 3.8 figure is superseded."
+  "settled_by": "Recompute the extremal census and the budget at a* = 8193 from the scoreboard's own figures, stating which rung each count belongs to. The two statements may be measuring different rungs of the menu rather than disagreeing; if so, say which rung binds. If they disagree at the same rung, the later reproduction wins and the 3.8 figure is superseded.",
+  "status_note": "Answered from two later sources (batch 90). The 3.8 and 2.78 figures are the same rung (a* = 8193) in two census units: C_1 = C(127,62) = 2^123.126 gives 3.73 bits, C(128,62) = 2^124.08 gives 2.78 -- image note 46.0 fixes the convention and calls the second 'off by one bit = 26% of the margin'. Neither is the binding count: Lane A's A5.3 (35a0b98f) shows the C(128,62)-unit rows never reserve the hole clique's label (the census of no line); with the hole placed the known extremal is 2.740 C_1 = 2^124.58, leaving 2.28 bits. M.answer_point_margin_trajectory is superseded by that node. The banked claim K.coding.the_answer_point_has_3_8_bits_of_margin_not_33 keeps its scope point (pairs, not words) but its 3.8 is a C_1-unit margin on an extremal that was later raised."
  }
 }

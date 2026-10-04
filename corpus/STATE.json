@@ -2,14 +2,15 @@
  "_comment": "The cursor. A resuming session reads corpus/PLAN.md IN FULL, then corpus/APPROACH.md (what the first build measured, and the four changes that follow), then this file, then the tail of LOG.md, then the four registries. Before writing about any subject, call `dossier` on it.",
  "backfill": {
   "_comment": "GAP BACKFILL 5, OPEN. 466 non-merge commits from 7f575a03 (2026-09-18) to the head (cdec00dc at the close of batch 87; the head moves while batches run). The gap is concentrated in a few growing notes, so it is walked BY NOTE, newest lane first, each note read at its last blob (which carries every in-text [X]) and each node provenanced to the commit that introduced its section. Lanes in backward order: Refl-4 (2026-10-02..04) DONE in batch 87; next the image note s79-s91 + master plan + lanes round 6 (2026-09-25..27), the phase matrix (09-25), then the image note's earlier half and the orthocentre theorem with its frames and handoffs (09-18..21), then the six lane files A/C/G/I/R/S.",
-  "batches": 3,
+  "batches": 4,
   "lanes_done": [
    "refl4: DRAFT_refl4_20261002 (s1-98), DRAFT_refl4_lucas (L0-L17), DRAFT_refl4_galois, DRAFT_refl4_theorems, REFL4_WHAT_TO_PROVE",
    "image note s88-s91 + MASTER_PLAN_20260927 + FINAL_IDEAS_20260927 (2026-09-27)",
-   "THE_PHASE_MATRIX_20260925 + image note s48-s78 (2026-09-25)"
+   "THE_PHASE_MATRIX_20260925 + image note s48-s78 (2026-09-25)",
+   "image note s1-s47 (2026-09-20/21) + census correction 35a0b98f"
   ],
   "commits_total": 466,
-  "cursor": "8abd72bc",
+  "cursor": "c0b77ef5",
   "started_from_head": "70a30e7d",
   "head_at_last_batch": "cdec00dc",
   "target": "7f575a03",
@@ -55,7 +56,7 @@
    "target": "6437fbe5"
   }
  },
- "batch": 89,
+ "batch": 90,
  "batch_size_ceiling": {
   "commits": 25,
   "substantive_notes": 8
@@ -100,14 +101,13 @@
  "next_coherence_sweep_after_batch": 10,
  "open_contradictions": [
   "round-number collision: prize track and harith track both number R254-289 - reading warning, batch 14",
-  "the corner DIAGONAL: L14's table (to h=128) disagrees with section 114's diagonal clause on 5 of 8 cells while agreeing with its off-diagonal law on all 21 - Q.the_corner_diagonal_clause, batch 75; the clause's wording admits two readings that coincide on exactly the three agreeing cells, so this is a reconciliation and not a retraction",
-  "the answer-point MARGIN: the banked claim gives 3.8 bits at the menu rungs while the 2026-09-11 reproduction gives 2.78 at section 123 and says it matches the scoreboard to rounding - Q.which_margin_holds_at_the_answer_point, batch 76; they may be measuring different rungs, and the difference is larger than everything three rounds of family-finding consumed"
+  "the corner DIAGONAL: L14's table (to h=128) disagrees with section 114's diagonal clause on 5 of 8 cells while agreeing with its off-diagonal law on all 21 - Q.the_corner_diagonal_clause, batch 75; the clause's wording admits two readings that coincide on exactly the three agreeing cells, so this is a reconciliation and not a retraction"
  ],
  "phase": "3-gate-0-repair",
  "saturation": {
   "consecutive_dry_batches": 0,
-  "new_claims_last_batch": 4,
-  "note": "batch 89: 4 claims, 2 formulas over ~45 commits; note-bounded; one stale contradiction closed."
+  "new_claims_last_batch": 3,
+  "note": "batch 90: 3 claims, 4 formulas (1 tombstone), 1 supersession, 1 domain, 1 concept, 1 bridge, 1 question answered; note-bounded."
  },
  "watermark": "7f575a03",
  "workflow": {
@@ -116,5 +116,5 @@
   "read_the_note": "python3 corpus/batch.py read <sha>",
   "the_commit_message": "python3 corpus/batch.py body <sha> -- a POINTER, never a source"
  },
- "open_contradictions_note": "batch 89: 'fold entropy: nilpotent (R62) vs full shift (R348)' removed -- resolved by K.dynamics.two_maps_share_the_name_fold (exponents vs points); this line had been stale."
+ "open_contradictions_note": "batch 89: 'fold entropy: nilpotent (R62) vs full shift (R348)' removed -- resolved by K.dynamics.two_maps_share_the_name_fold (exponents vs points); this line had been stale. batch 90: 'the answer-point MARGIN' removed -- answered by M.answer_point_margin_hole_placed (two census units; binding 2.74 C_1, 2.28 bits)."
 }

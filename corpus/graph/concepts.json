@@ -495,6 +495,10 @@
   "gloss": "one function s(a) = 1 - zeta^a under three laws -- lowbit valuation, sines norming to sines, and odds acting by index multiplication. The whole apparatus of the odd tower compiles into it",
   "name": "the sine calculus"
  },
+ "C.speciality": {
+  "gloss": "the code is L((N-1) inf) on P^1, the transverse certificate count is the Euler characteristic chi = h^0 - h^1, and the census excess is the speciality h^1 of the certificate divisor; Clifford names the special divisors as the hyperelliptic (fold/mirror) and degenerate (comb) ones. The fold double cover splits H^1 into the pull-back of the base plus the Prym, and the Prym is the mirror eigenspace -- so induction across octaves relabels h^1 = 0 rather than proving it",
+  "name": "speciality h^1 and the fold-Prym split"
+ },
  "C.spectral_gap": {
   "gloss": "solvability on a support read as a gap of prescribed length in an explicit Fourier window",
   "name": "the spectral gap of a Fourier window"
