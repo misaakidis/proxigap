@@ -1773,6 +1773,61 @@
   "status": "PROVED",
   "verified_how": "the FRI deployment benchmark; Judge A reproduced the spine"
  },
+ "K.coding.e4_needs_a_characteristic_zero_input": {
+  "concepts": [
+   "C.blindness",
+   "C.vanishing_sums",
+   "C.siegel_units"
+  ],
+  "domains": [
+   "D.coding",
+   "D.cyclotomic"
+  ],
+  "edges": [
+   {
+    "fence": "two halves of one division of labour, five weeks and two frames apart, neither citing the other: August -- modulo the prime above 2 every admissible p is the same element, so the 2-adic (digital) machinery cannot tell primes apart; September 27 -- the structure theorem fails over F_97, F_193, so no field-uniform argument proves it. Together they force the master plan's split: a characteristic-zero structure theorem (Core, needing an input false at small primes) plus a per-prime accident budget (Conjecture IV). Shared conclusion, different objects (TIV vs close codewords); no deduction runs between them.",
+    "kind": "kin",
+    "provenance": [
+     {
+      "commit": "934623fe",
+      "date": "2026-09-27",
+      "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+     }
+    ],
+    "to": "K.coding.safety_cannot_be_domain_only_for_all_primes"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "934623fe",
+    "file": "experiments/o026fe_barrier_and_twist.py",
+    "kind": "COMPUTATION",
+    "measures": "certificate censuses of level-4 lines (32,16), holes 0,1,2, at small primes against the census at q_0 = 1179649 (taken as the characteristic-zero census, [T] by agreement at two primes)",
+    "null": "every certificate at q_0 has defect_4 <= 7 or defect_2 <= 3 (the E4 shape)",
+    "scale": "r = 97, 193, 257, 353, 449, 577; lines j = 3, 4, 6, rungs 4-5; harness ~10 min",
+    "verdict": "extras at every listed prime (e.g. 322, 140, 25 at j = 6 rung 4), reaching defect_2 = 14, with sets having no antipodal pair -- E4 false over F_97 and F_193; at M = 8 rung 9 no extra"
+   }
+  ],
+  "holds_in": [
+   "G.rate_half"
+  ],
+  "object": "O.close_codeword",
+  "payoff": "Sorts every proposed proof of the core in advance: a field-free argument is excluded, and the four characteristic-zero inputs (vanishing sums, size, mirror, twist) are the whole toolbox. The same barrier as C.blindness one level up: the digital side sees no field, so it cannot be the whole proof.",
+  "provenance": [
+   {
+    "anchor": "> **E4 is false over `𝔽_{97}` and over `𝔽_{193}`. No argument valid over every field containing `μ_{2n}` — in particular no argument of",
+    "commit": "934623fe",
+    "date": "2026-09-27",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The structure theorem E4 is false over F_97 and F_193: there the census contains the characteristic-zero one plus extra certificates, some with no antipodal pair. So no argument valid over every field containing mu_{2n} -- no linear algebra or Fourier analysis over a field -- can prove it; a proof must use an input true in Z[zeta] and false modulo small primes.",
+  "states": "M.fold_on_the_error_side",
+  "status": "MEASURED",
+  "verified_how": "harness o026fe (image note 89.1); predicted by Lane C (C3.7: '(Rank_2) cannot have a characteristic-free proof') and measured there at the same primes (C23.4). The admissible inputs named: the vanishing-sum principle, the norm gate, the mirror, the twist."
+ },
  "K.coding.elementary_routes_priced_and_closed": {
   "concepts": [
    "C.second_moment"
@@ -2720,6 +2775,36 @@
   "statement": "[GYXK26] proves a lower bound for a code C' that differs from C in at most one evaluation point, so it does not bound the prize's code and does not claim to. That single-point perturbation is also the OPPORTUNITY: a version whose perturbation stays inside the smooth-domain family would run the converse where it matters.",
   "status": "PROVED",
   "verified_how": "[L] limitation L1 and the Thm 2 construction both read at source"
+ },
+ "K.coding.horizon_to_infinity_is_the_hard_direction": {
+  "concepts": [
+   "C.aliasing",
+   "C.fold",
+   "C.list_decoding"
+  ],
+  "domains": [
+   "D.coding",
+   "D.signal"
+  ],
+  "holds_in": [
+   "G.rate_half"
+  ],
+  "object": "O.close_codeword",
+  "payoff": "Combined with M.answer_point_horizon_is_fixed it says where the prize's difficulty sits: not at large n (the tower direction, where tools strengthen) but at the bottom of one tower over mu_128 -- level 2 and the levels 4..64.",
+  "provenance": [
+   {
+    "anchor": "**The excess is `M`,\n  bounded, while the density tends to `1/2`, the Nyquist threshold**",
+    "commit": "61373eef",
+    "date": "2026-09-27",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Along the tower (fibre to infinity, horizon fixed) every tool strengthens: the free orbit has M members and the octave group has order M/2. Horizon to infinity at fixed level is the hard direction: the excess is the bounded M while the density tends to 1/2, the Nyquist threshold, so no argument that sees densities sees the statement.",
+  "states": "M.answer_point_horizon_is_fixed",
+  "status": "DERIV",
+  "verified_how": "reading [D] in image note 91.8, resting on 91.5 (the pair count fails by ~M^2 m'), 91.6 (fails below M = 2m') and the barrier 89.1; (32, 4) is the smallest member and the only conductor with data."
  },
  "K.coding.identities_pin_but_never_refute": {
   "concepts": [
@@ -6418,6 +6503,46 @@
   "status": "DERIV",
   "verified_how": "stated as the rethink's own conclusion, with the three remaining fronts ordered"
  },
+ "K.coding.the_lost_bit_is_not_tied_to_reflections": {
+  "concepts": [
+   "C.vanishing_sums",
+   "C.falsifier_run"
+  ],
+  "domains": [
+   "D.coding",
+   "D.cyclotomic"
+  ],
+  "evidence": [
+   {
+    "commit": "ed797774",
+    "file": "notes/lanes/FINAL_IDEAS_20260927.md",
+    "kind": "COMPUTATION",
+    "measures": "cores that lose the bit, sorted by whether their line has inversions and whether an inversion fixes them",
+    "null": "Lane C's direction C2: the bit is lost only on a line with inversions, and then the codeword is fixed by a whole class of them",
+    "scale": "q = 1179649, level 4 at n = 32, rungs 4-5 (scratch run axis_test.py)",
+    "verdict": "2 at rung 5 and 9 at rung 4 on one line without inversions, 21 at rung 4 on the other; on the line with inversions 1 and 5 fixed by no inversion -- refuted the same evening"
+   }
+  ],
+  "holds_in": [
+   "G.rate_half"
+  ],
+  "object": "O.close_codeword",
+  "payoff": "Removes one of the two competing mechanisms for Conjecture I's one bit; the surviving invariant (cores are unions of antipodal pairs) is the additive matching principle again.",
+  "provenance": [
+   {
+    "anchor": "**The two kinds of axes (C, direction 2) — refuted.**",
+    "commit": "ed797774",
+    "date": "2026-09-27",
+    "file": "notes/lanes/FINAL_IDEAS_20260927.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Cores that lose the one bit (no full period, six or seven antipodal pairs) occur on lines WITHOUT inversions, and on the line with inversions some are fixed by no inversion -- so Lane C's 'two kinds of axes' (the bit is lost only on lines with inversions) is refuted. What held on every core computed: it is a union of antipodal pairs.",
+  "states": "M.orbit_principle",
+  "status": "MEASURED",
+  "verified_how": "scratch run axis_test.py, recorded in the closing-round list (FINAL_IDEAS section 2); no harness committed."
+ },
  "K.coding.the_margin_at_delta_star_is_under_five_bits": {
   "concepts": [
    "C.retraction_ledger",
@@ -8055,6 +8180,44 @@
   "states": "M.parity_imbalance_rectangle",
   "status": "PROVED",
   "verified_how": "Proved by the parity-imbalance rectangle, with 13 of 13 exhibited counterexamples at h = 16, 32, 64 producing the lacunary product directly. The fencing is checked: Q = 1 inside the rectangle forces m = h, whose parity split is h/2 : h/2, a contradiction, so (K1) cannot be reached; and every family the campaign closed is parity-balanced, so the 62 704 and 138 128 minor scans at n = 16 are not contradicted. Harness experiments/ns1003cr_toe_refuted.py (3 s), write-up notes/TOE_REFUTED_20260911.md."
+ },
+ "K.coding.tower_invariance_refutable_half_holds": {
+  "concepts": [
+   "C.fold",
+   "C.falsifier_run"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "evidence": [
+   {
+    "commit": "ed797774",
+    "file": "notes/lanes/FINAL_IDEAS_20260927.md",
+    "kind": "COMPUTATION",
+    "measures": "bad gamma at level 4 (n = 32) against bad gamma at level 2 (n = 16), same folded point, twist and horizon of eight points",
+    "null": "Lane A's tower invariance [C]: no parameter at level 4 that level 2 lacks",
+    "scale": "q = 1179649; six hole triples above, five holes below (not all hole sets); three twists (scratch run tower_test.py)",
+    "verdict": "32/32, 64 and 57 of 99, 47 and 45 of 49 found at level 2; none at level 4 absent from level 2; equal on the twist-condition line"
+   }
+  ],
+  "holds_in": [
+   "G.rate_half"
+  ],
+  "object": "O.close_codeword",
+  "provenance": [
+   {
+    "anchor": "**Tower invariance (A, direction 2) — the refutable half holds.**",
+    "commit": "ed797774",
+    "date": "2026-09-27",
+    "file": "notes/lanes/FINAL_IDEAS_20260927.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Over a fixed horizon, folded point and twist, every bad parameter found at level 4 on the 32-gon (rungs 4, 5) is a bad parameter of level 2 on the 16-gon at rung 2, on three twists; on the twist-condition line the two sets are equal. The refutable half of tower invariance -- the list of every gamma is the same at every level -- holds where tested.",
+  "states": "M.fold_on_the_error_side",
+  "status": "MEASURED",
+  "verified_how": "scratch run tower_test.py (FINAL_IDEAS section 2); the converse inclusion is [P]; incomplete hole-set collection explains the unmatched counts."
  },
  "K.coding.twelve_mechanisms_and_one_gate": {
   "concepts": [

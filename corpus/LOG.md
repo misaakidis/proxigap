@@ -5227,3 +5227,37 @@ and in the questions); Lucas L0–L8 (dictionary and the shallow-regime theorem 
 statement that limits where (Steep) could fail).
 
 **Lint:** 0 problems. `STATE.json` → backfill 5 open, cursor at the Refl-4 lane's first commit `72934763`.
+
+---
+
+## Batch 88 — 2026-10-04: the image note's close (§§88–91), the master plan and the lanes' closing round (2026-09-27)
+
+**Bound: notes.** `THE_IMAGE_AND_THE_INDUCTION_20260920.md` §§88–91 (read in full at `61373eef`), `MASTER_PLAN_20260927.md`
+(whole, all four commits), `FINAL_IDEAS_20260927.md` (whole). ~12 commits of 2026-09-27; the discussion and lane files of that
+day are pointers into the same content and were not re-read. All nodes `read_depth: NOTE`, anchors verified.
+
+**Banked.** Formulas (new shard `image`): `M.fold_on_the_error_side` (support stable under `μ_P` ⟺ codeword in `F[z^P]`),
+`M.orbit_principle` (a non-even close codeword has a free deck orbit), `M.singularity_tower` (every close codeword even at
+`n' = 4`, every level, every field), `M.twist_defect_is_the_phase_angle`, `M.answer_point_horizon_is_fixed` (`M = n/128`,
+horizon `μ_128` for every `n`). Claims: `K.coding.e4_needs_a_characteristic_zero_input` (the barrier),
+`K.coding.horizon_to_infinity_is_the_hard_direction`, `K.cyclotomic.rung2_census_is_the_characteristic_zero_census`,
+`K.coding.the_lost_bit_is_not_tied_to_reflections` (Lane C's two-axes mechanism refuted the evening it was proposed),
+`K.coding.tower_invariance_refutable_half_holds`. Questions for Conjectures I, II, III, IV (I is the uniform form of which
+`Q.core2` is one level). One ANALOGY bridge (the lost bit as a spin structure), fenced off proof paths.
+
+**Synthesis.**
+1. *The barrier has an August twin.* `K.coding.e4_needs_a_characteristic_zero_input` (E4 false over `F_97`, `F_193`) and
+   `K.coding.safety_cannot_be_domain_only_for_all_primes` (2026-08-20: modulo the prime above 2 all admissible primes are
+   one element) are the two halves of the same division of labour — a characteristic-zero structure theorem plus a
+   per-prime budget — reached five weeks and two frames apart, neither citing the other. Linked `kin`.
+2. *The answer point meets the new frame.* `M.answer_point_horizon_is_fixed` uses `M.answer_point_corrected`
+   (`a* = 2^{s*} + 1`): at the answer point the level is `a* − 1`. At the corpus's own `G.prize` instance (`n = 256`) this is
+   **level 2 over `μ_128`** — exactly the stratum where (Core₂) says nothing and the dense cores have no closed form. Recorded
+   in `holds_when`, not as a new claim.
+3. *Conjecture II is the Refl-4 lane's thesis.* `Q.no_accident_in_characteristic_zero` points at Lam–Leung and at
+   `M.certificate_matching_theorem`, where the additive half is already exact for one certificate; Conjecture IV points at
+   the Lucas lane's dyadic rung series. Read backwards, the October lanes are the September conjectures being attacked.
+
+**Not banked.** §§79–87 (their status is §88's erratum: mostly re-derivations, attributions corrected; the surviving
+statements are §88.5's mirror closure and §88.3, the latter banked); §89.3–89.4 (the twist test: a filter, per Lane A not a
+proof); §91.9 (one stabiliser measurement, superseded as evidence by Conjecture IV's `[T]` against).

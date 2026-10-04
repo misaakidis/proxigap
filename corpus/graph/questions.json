@@ -140,6 +140,30 @@
   ],
   "what_would_settle_it": "the mechanism is that certificate fibres are TIES of the length-2 mid-index window, and anchor transport classifies the anchored ties -- the mid-index pair is the open case. First targets: the fibre-8 structure at depth 4 and above, and the image asymmetry between two named pencils"
  },
+ "Q.accident_budget_conjecture_IV": {
+  "about": [
+   "O.harith",
+   "O.close_codeword",
+   "O.refl_certificate"
+  ],
+  "asks": "Conjecture IV, over a prime field: do the certificates that do not hold in Z[zeta] occur at rate q^{-s}, one independent draw per equation left to the base after the symmetries of the line act (equations tied by a symmetry are one draw), with an accident of a base inherited by everything padded over it or rotated from it?",
+  "buys": "the counted budget B_1 of step 7 (assembly #Bad <= B_0 + B_1): the number, not the structure.",
+  "provenance": [
+   {
+    "anchor": "> **IV (the accident budget).** `[C]⟨r⟩`",
+    "commit": "5b97b2aa",
+    "date": "2026-09-27",
+    "file": "notes/MASTER_PLAN_20260927.md"
+   },
+   {
+    "anchor": "**in characteristic zero the rung geometric series bounds the degenerations below the horizon; at the prime it distributes the accidents over the rungs.**",
+    "commit": "f11ba3b4",
+    "date": "2026-10-04",
+    "file": "notes/lanes/drafts/DRAFT_refl4_lucas_20261004.md"
+   }
+  ],
+  "settled_by": "[T] for, on the line without reflections at (32, 4); [T] AGAINST on the line with reflections (j = 6 at rung 4 exceeds candidates/q^3 several times at the larger primes) unless the count of equations is taken after the reflections act. The reflection lane's form: the roots of the core are equidistributed in F_q^x, and the dyadic rung series m/2^V distributes them (Lucas L14.4, L15.4); at the prize this is an exponential sum over a multiplicative subgroup of size ~q^{1/4}, the Bourgain-Glibichuk-Konyagin regime."
+ },
  "Q.answer_point_independence": {
   "about": [
    "O.delta_star",
@@ -460,6 +484,23 @@
   ],
   "settled_by": "the conjunction of Q.keystone and Q.tiv at that one instance. The octave theorem says eps* = 2^-128 over a sub-2^256 field is exactly the ratio making the undecided band ONE OCTAVE wide, so there is exactly one power of two inside it."
  },
+ "Q.no_accident_in_characteristic_zero": {
+  "about": [
+   "O.close_codeword",
+   "O.refl_certificate"
+  ],
+  "asks": "Conjecture II: is every equation satisfied by a certificate satisfied by matching -- sums term against antipodal term, chord products chord against chord -- with what matching leaves an identity between two roots of unity or the certificate equation of the base one level down? (The user's thesis 'no non-symmetric coincidences in characteristic zero'.)",
+  "buys": "the reduction of every certificate to structural identities plus base certificates, so that the only characteristic-dependent content is the accident budget (Conjecture IV).",
+  "provenance": [
+   {
+    "anchor": "> **II (no accident in characteristic zero).** `[C]⟨0⟩`",
+    "commit": "5b97b2aa",
+    "date": "2026-09-27",
+    "file": "notes/MASTER_PLAN_20260927.md"
+   }
+  ],
+  "settled_by": "for sums at 2-power order the additive half is Lam-Leung (K.combinatorics.416A_is_lam_leung) and is exact for the reflection certificate (M.certificate_matching_theorem); the multiplicative half is Lane A's Lemma U (chord products from a deep hole factor uniquely, from the independence of cyclotomic units). Open: that matching exhausts the equations at the bottom of a tower for the dense stratum."
+ },
  "Q.orbit_count_of_L_32": {
   "about": [
    "M.locus_L_h",
@@ -554,6 +595,27 @@
   ],
   "settled_by": "the one-integer test over the Galois lane's exhaustive census at horizon 64 (all 1,464,320 seven-pair configurations, o026fz), requested in draft 98.3; a proof would need a reason the alternating band sum is never zero."
  },
+ "Q.rich_lines_conjecture_III": {
+  "about": [
+   "O.line",
+   "O.close_codeword"
+  ],
+  "asks": "Conjecture III: is a line with many bad parameters a pull-back (proved above the count thresholds G3_Omega, G4, G5), and does its horizon pencil lie in an eigenspace of its linear stabiliser? Lane G's form: a line is rich only by symmetry; its bad parameters come in layers, one per polygon symmetry mapping the pencil to itself by a scalar; rotations give the pull-back, each reflection adds an equal layer.",
+  "buys": "step 6 of the chain (all lines), so the structure theorem on structured lines covers every rich line, including the non-carrier lines that the budget B_1 must count.",
+  "provenance": [
+   {
+    "commit": "53ffa5f8",
+    "date": "2026-09-27",
+    "file": "notes/MASTER_PLAN_20260927.md"
+   },
+   {
+    "commit": "934623fe",
+    "date": "2026-09-27",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   }
+  ],
+  "settled_by": "the step-0 residue: (0-i) the non-clique bad parameters of a line not rank one on any coordinate flat; (0-ii) a general carrier line with an arbitrary horizon pencil. Every rank-one lemma concludes a general carrier line, never the chain's lines (G35.4)."
+ },
  "Q.s9_rate_independence": {
   "about": [
    "O.delta_star",
@@ -602,6 +664,28 @@
    }
   ],
   "what_would_settle_it": "an endgame at |A| >= 5, where both equations of the split are trinomials. The mass bound generalises (|T| <= C(j) with C(j) independent of h, empirically about 8, 24, 45, 80 at j = 3,4,5,6); for j = 4 the ground left is (4,4) at mass 8 -- nothing at h = 16 by exhaustive search -- and masses 10, 11, 16 up to C(4)"
+ },
+ "Q.symmetry_conjecture_I": {
+  "about": [
+   "O.close_codeword",
+   "O.deck_group"
+  ],
+  "asks": "Conjecture I (symmetry), characteristic zero: does the stabiliser of a close codeword meet the rotations of the word in index at most two -- equivalently (Lane A), does a close codeword carry only the real characters of the rotation group (trivial and sign)? Says nothing where the deck group has order 2; one level up it is (Core_2); with the fold it is E4 at every level. Lane R: 'index <= 2 in the larger group' is false (mu_{M/2} of index 4 occurs), the rotation form is the right one.",
+  "buys": "the structure theorem uniformly in the level; with Conjectures III-V the counted budget.",
+  "provenance": [
+   {
+    "anchor": "> **Conjecture I (the symmetry conjecture)** `[C]⟨0⟩`.",
+    "commit": "53ffa5f8",
+    "date": "2026-09-27",
+    "file": "notes/MASTER_PLAN_20260927.md"
+   },
+   {
+    "commit": "5b97b2aa",
+    "date": "2026-09-27",
+    "file": "notes/MASTER_PLAN_20260927.md"
+   }
+  ],
+  "settled_by": "a mechanism for the one bit. Two competing proposals, both unproved: the mirror pairs character k with -k and a deep-hole modulus sees only self-paired characters (Lane A, proved for constant bulk modulus by Lemma M); or the index is bounded by the number of centres of the word (Lane C, (Bit)). They agree at rate 1/2 and differ at rate 1/4 -- a test between them. No lane explains why index 4 never occurs."
  },
  "Q.the_corner_diagonal_clause": {
   "about": [

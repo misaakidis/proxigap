@@ -1,0 +1,226 @@
+{
+ "M.answer_point_horizon_is_fixed": {
+  "area": "image",
+  "edges": [
+   {
+    "kind": "uses",
+    "to": "M.answer_point_corrected"
+   }
+  ],
+  "expr": "at the answer point: 2^{s*} = n/128 for every n = 2^m, m >= 8, so the level is M = n/128 and the horizon is mu_128 (m' = 63) whatever n;  in general the horizon is 2^{floor(log2(A/c))}, c = log2(3)/2, A = log2(eps* |F|)",
+  "holds_in": [
+   "G.rate_half"
+  ],
+  "holds_when": "three hypotheses: rate 1/2 (at rate 1/16 the scoreboard has a* = 4097); A fixed (one field, one eps*), cn/A = n/160.08; and the answer point itself, a* = 2^{s*} + 1, which the scoreboard calls bracketed until (O5). M >= 2m' = 126 from n = 2^14 on. At the corpus's G.prize instance n = 256 this gives M = 2: level 2 over mu_128, the stratum where (Core_2) says nothing",
+  "kind": "IDENTITY",
+  "payoff": "As n -> infinity the prize climbs ONE tower over a fixed horizon mu_128: if (Core) holds the list at every level is the pull-back of the level-2 list, a fixed finite problem at conductor 256. Its hard places are level 2 and the levels 4..64 (regime M < 2m').",
+  "provenance": [
+   {
+    "anchor": "**at the answer point\n`M = n/128` and the horizon is `μ_{128}`, `m' = 63`, whatever `n`.**",
+    "commit": "61373eef",
+    "date": "2026-09-27",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "A": {
+    "range": "log2(eps* |F|)",
+    "role": "bits of soundness budget"
+   },
+   "M": {
+    "range": "n/128",
+    "role": "level"
+   },
+   "eps*": "O.eps_star",
+   "n": {
+    "range": "2^m, m >= 8",
+    "role": "block length"
+   },
+   "s*": {
+    "range": "positive integers",
+    "role": "log2 of the answer-point bracket"
+   }
+  },
+  "verified_how": "arithmetic from the scoreboard's formula (PRIZE_GRAPH a* = 2^{s*} + 1, s* = ceil(log2(cn/A))), image note 91.7; the note records that 'the horizon is fixed for every n' was not found stated before."
+ },
+ "M.fold_on_the_error_side": {
+  "area": "image",
+  "expr": "P | M, deg c <= N - M, error support E of c against r_gamma = pi^* rho_gamma with |E| <= N - 1:   E is a union of cosets of mu_P  <=>  c in F[z^P];  then c = c'(z^P) with c' a close codeword at (n/P, M/P) against the same horizon pencil, error support E^P",
+  "holds_in": [
+   "G.rate_half"
+  ],
+  "holds_when": "any field containing the roots of unity used, char != 2 (field tag <any>); a hole-completed structured (carrier) line at rate 1/2, its holes absorbed and outside the certificate; radius N - 1. The fold carries (Core_2) down a tower only while the twist stays in the class at each level",
+  "kind": "EQUATION",
+  "payoff": "Symmetry of the support is algebra of the codeword: (Core_2) at every level of a tower gives c in F[z^{M/2}], so the whole structure theorem reduces to one statement, 'every close codeword is even'.",
+  "provenance": [
+   {
+    "anchor": "> **(Fold on the error side)** `[P]` `⟨any⟩`, `\\mathrm{char} ≠ 2` (Lane R, R20.5; re-derived here).",
+    "commit": "934623fe",
+    "date": "2026-09-27",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   },
+   {
+    "commit": "70905ece",
+    "date": "2026-09-27",
+    "file": "notes/MASTER_PLAN_20260927.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "E": "O.T",
+   "M": {
+    "range": "2-power",
+    "role": "level"
+   },
+   "N": {
+    "range": "n/2",
+    "role": "half the domain"
+   },
+   "P": {
+    "range": "2-power",
+    "role": "a period dividing M"
+   },
+   "c": "O.close_codeword",
+   "r_gamma": {
+    "range": "functions on mu_n constant on fibres of z -> z^M",
+    "role": "word of the line, pulled back from the horizon"
+   }
+  },
+  "verified_how": "Lane R's fold lemma (R20.5), re-derived in image note 90.4; on every set certificate at n = 32, M = 4, 8 the codeword is a polynomial in z^{M/2} [T]. Step 3 of the master plan's chain, signed by four lanes."
+ },
+ "M.orbit_principle": {
+  "area": "image",
+  "edges": [
+   {
+    "kind": "uses",
+    "to": "M.fold_on_the_error_side"
+   }
+  ],
+  "expr": "c close and not even  =>  Stab(c) trivial and c(eta z), eta in mu_M, are M distinct close codewords of the same word;  (Core_2) <=> the deck group has no free orbit on any list;  a list bound Lambda gives c in F[z^P] with P >= M/Lambda",
+  "holds_in": [
+   "G.rate_half"
+  ],
+  "holds_when": "every field containing mu_n (field tag <any>); the word is constant on deck orbits, so the deck group acts on the list of close codewords",
+  "kind": "EQUATION",
+  "payoff": "Turns (Core_2) into a list-size statement: any list bound below the order of the deck group proves the corresponding part of the symmetry conjecture at every level.",
+  "provenance": [
+   {
+    "anchor": "> **a close codeword that is not even has trivial stabiliser: its `M` rotations `c(ηz)`, `η ∈ μ_M`, are `M` distinct close codewords",
+    "commit": "61373eef",
+    "date": "2026-09-27",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "Lambda": {
+    "range": "positive integers",
+    "role": "list size bound"
+   },
+   "M": {
+    "range": "2-power",
+    "role": "level"
+   },
+   "c": "O.close_codeword",
+   "eta": "O.deck_group"
+  },
+  "verified_how": "image note 91.2, found independently by three lanes (image note, Lane A A40, Lane C C37)."
+ },
+ "M.singularity_tower": {
+  "area": "image",
+  "expr": "at the singularity n' = 4 (N = 2M, m' = 1): every close codeword is even, at every level M >= 2, over every field containing mu_n;  above it (m' >= 3) the pair count reverses by ~ M^2 m'/2",
+  "holds_in": [
+   "G.rate_half"
+  ],
+  "holds_when": "refined overlap sum_y a_y(a_y - 1) <= (M-1)(N-M-2) for a non-even close codeword against convexity M(M-1) at n' = 4; induction down the tower by the fold on the error side. The singularity is the last radius inside the Johnson radius of the hole-completed code (rate 1/4); at m' = 3 the Johnson radius is 0.388 n and the count cannot close",
+  "kind": "EQUATION",
+  "payoff": "The base of the 'induction from the singularity': the absence of small-field extras at (32, 8) becomes a theorem. It is the closed Johnson route used at its very edge -- which is also why it cannot be pushed one horizon further.",
+  "provenance": [
+   {
+    "anchor": "**at the singularity every close codeword is even, at every level `M ≥ 2`, over every field containing `μ_n`.**",
+    "commit": "61373eef",
+    "date": "2026-09-27",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "M": {
+    "range": "2-power >= 2",
+    "role": "level"
+   },
+   "c": "O.close_codeword",
+   "m'": {
+    "range": "odd",
+    "role": "n'/2 - 1"
+   },
+   "n'": {
+    "range": "n/M",
+    "role": "horizon size"
+   }
+  },
+  "verified_how": "image note 91.4 (convexity against the refined pair count), re-proving section 62.1 on the error side; [T] no small-field extra at six primes at (32, 8) (o026fe), every core one full fibre (o026fg)."
+ },
+ "M.twist_defect_is_the_phase_angle": {
+  "area": "image",
+  "expr": "theta := j - m'e';  A_{c,k}: Cert(e', j) -> Cert(ke' + cM, kj + cMm'), gamma -> sigma_k gamma, and with the folded point fixed theta -> k theta;  gamma / conj(gamma) = x^{m'} zeta^{-j} = zeta^{-theta}",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "affine maps s -> zeta^c s^k of the holomorph acting on the certificates of a line over a folded point x = zeta^{e'}, twist zeta^j; characteristic zero for the action on certificates that hold in Z[zeta]. Reflections exist iff 2 theta = 0 (the reflection is k = -1 of the same group); k = +-1 act linearly over every field, the others semilinearly",
+  "kind": "IDENTITY",
+  "payoff": "One invariant of a line replaces a case split over twists: it is the angle of the phase law, decides which reflections exist, and is multiplied by odd numbers under the octave -- the master plan's mechanisms speak in theta, not in j.",
+  "provenance": [
+   {
+    "anchor": "> **`γ/\\barγ = x^{m'}ζ^{−j} = ζ^{−θ}`: the twist defect is the angle of the phase law.**",
+    "commit": "934623fe",
+    "date": "2026-09-27",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   },
+   {
+    "commit": "5b97b2aa",
+    "date": "2026-09-27",
+    "file": "notes/MASTER_PLAN_20260927.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "e'": {
+    "range": "(M/2) e, e odd",
+    "role": "exponent of the folded point"
+   },
+   "gamma": {
+    "range": "F",
+    "role": "bad parameter of the line"
+   },
+   "j": {
+    "range": "Z/2n",
+    "role": "twist exponent"
+   },
+   "k": {
+    "range": "(Z/2n)^x",
+    "role": "odd multiplier (octave)"
+   },
+   "m'": {
+    "range": "odd",
+    "role": "n'/2 - 1"
+   },
+   "theta": {
+    "range": "Z / 2n",
+    "role": "the twist defect of a line"
+   }
+  },
+  "verified_how": "image note 90.5 (symbolic); Lane C adds that v_2(theta) is the number of fold steps a pencil survives, Lane G that the reflection and the octave are one group acting by theta -> k theta (master plan sections 8-9)."
+ }
+}

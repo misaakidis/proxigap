@@ -832,6 +832,45 @@
   "status": "PROVED",
   "verified_how": "Proved from section 115 plus section 123's Blaschke step; exhaustive at h = 8 (all 256 transversals share one profile), sampled to h = 64, in experiments/ns1003cm_tower.py."
  },
+ "K.cyclotomic.rung2_census_is_the_characteristic_zero_census": {
+  "concepts": [
+   "C.vanishing_sums",
+   "C.census_mass_horizon"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.coding"
+  ],
+  "evidence": [
+   {
+    "commit": "934623fe",
+    "file": "experiments/o026fe_barrier_and_twist.py",
+    "kind": "COMPUTATION",
+    "measures": "the minor alpha of every rung-2 certificate of the level-2 line, computed exactly in Z[zeta_32] (check (c))",
+    "null": "an accident rate ~ r x accidents ~ 2.1e8 / q, predicting ~0.8 accidents at q = 268435649",
+    "scale": "all 543,512 rung-2 certificates, n = 32",
+    "verdict": "alpha = 0 on 543,321 and alpha != 0 on 191; the census at 268435649 has exactly 543,321 certificates"
+   }
+  ],
+  "holds_in": [
+   "G.rate_half"
+  ],
+  "object": "O.close_codeword",
+  "provenance": [
+   {
+    "anchor": "**\"Structural `=` identity in `ℤ[ζ]`\" is now `[T]`, exact**",
+    "commit": "934623fe",
+    "date": "2026-09-27",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "On the level-2 line at rung 2 every one of the 543,512 certificates was decided exactly in Z[zeta_32]: 543,321 are identities in characteristic zero and 191 are accidents, so the census at the prime 268435649 is exactly the characteristic-zero census. That accidents stop at larger primes is a reading, not evidence: the law predicts about 0.8 at that prime.",
+  "states": "M.twist_defect_is_the_phase_angle",
+  "status": "MEASURED",
+  "verified_how": "exact arithmetic (o026fe (c)); image note 88.3, after Lane R's review R18 retracted 'accidents stop' as a reading. Proved alongside: alpha = -c^2 x^{m'} zeta^j conj(alpha) for every set, so q^2 | N(alpha) for a completely split q."
+ },
  "K.cyclotomic.the_atom_generates_every_ground": {
   "concepts": [
    "C.fold",

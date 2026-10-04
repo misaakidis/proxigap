@@ -6521,5 +6521,25 @@
    "C.newton_polygon",
    "C.kummer"
   ]
+ },
+ {
+  "from": [
+   "M.fold_on_the_error_side"
+  ],
+  "provenance": [
+   {
+    "anchor": "**at the singularity every close codeword is even, at every level `M ≥ 2`, over every field containing `μ_n`.**",
+    "commit": "61373eef",
+    "date": "2026-09-27",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.singularity_tower",
+  "verified_how": "convexity of the agreement counts against the refined pair count at n' = 4 gives evenness at one level; the fold on the error side carries it down; image note 91.4",
+  "via": [
+   "C.fold",
+   "C.gram_convexity"
+  ]
  }
 ]

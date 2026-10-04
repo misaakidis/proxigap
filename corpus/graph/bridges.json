@@ -84,6 +84,24 @@
   ],
   "what": "the escape of a phase member is a holonomy: the fold is a square-zero extension, phase is the first-order cancellation at the origin and the carry is the second-order term. Going once around a circle under multiplication by 3 picks up a quantised odd winding on its own orbit, and because the orbits are independent coordinates of the coinvariants, windings never cancel across circles"
  },
+ "B.coding.physics.lost_bit_is_a_spin_structure": {
+  "domains": [
+   "D.coding",
+   "D.physics"
+  ],
+  "fence": "readings only: none was turned into a statement, and every lane's mechanism explains why ONE bit can be lost while none explains why two cannot (FINAL_IDEAS section 1). Barred from proof paths.",
+  "on_proof_path": false,
+  "provenance": [
+   {
+    "anchor": "**Fresh-eyes readings (round 8).**",
+    "commit": "ed797774",
+    "date": "2026-09-27",
+    "file": "notes/lanes/FINAL_IDEAS_20260927.md"
+   }
+  ],
+  "type": "ANALOGY",
+  "what": "Closing-round fresh-eyes readings of Conjecture I's one bit, four lanes: the fibre is a ring of M cells whose phases are crystal momenta and the word is antiperiodic along it, so the one bit is the choice between the ring's two spin structures (G) -- the same object as B.coding.physics.word_is_a_spinor's fold double cover, met from the list side; a certificate is alias cancellation in an M-channel filter bank on the fibre and the conjecture allows at most two channels, DC and Nyquist (R); Clifford theory, a constituent extends or is induced (A); the mirror fails to commute with the rotations by one bit (C)."
+ },
  "B.coding.physics.music_dictionary": {
   "domains": [
    "D.coding",
