@@ -347,6 +347,61 @@ horizon are those lifts for which the tie's lift of the Boolean order reaches on
 algebra, the half-fold merge, the inherited identity, the digit count). What is not: that the even-spin transversal is exactly the condition (a two-digit identity in
 `W_2(𝔽_2)[C_{2n_0}]`, the same one as Γ8.5), and the general-position clause. Nothing here changes the status of (Refl-4): every tie found is a near-certificate, none a certificate.
 
+## Γ10. The fundamental mechanism, one level deeper: the chord-ratio unit factors into Cayley transforms, the spin is the axis of a dressing, and the law is "the dressing must be centred on a point of the configuration" `[P]`/`[T]`/`[C]` (`cayley.py`)
+
+*Continuing Γ9 symbolically. `σ` is the core point, `ζ := ζ_{16}`, `ω := ζ_8 = ζ^2`, `α := ζ + ζ^{−1} = 2\cos(π/8)`, `α' := ζ^3 + ζ^{−3}`, `αα' = \sqrt2`; the odd
+`16`-gon around `σ` is `σζ^{j}`, `j` odd, and a transversal `T` keeps one of `±σζ^{j}` for `j = 1, 3, 5, 7`.*
+
+**Γ10.1 Everything is a `\sqrt2`-component of a chord product** `[P]`. With `𝔏_± := P(±\sqrt2) = ∏_i(±\sqrt2 − y_i)` (the chord products from the two
+deep-hole pairs), `a = (𝔏_+ − 𝔏_−)/2\sqrt2`, `b = (𝔏_+ + 𝔏_−)/2`, and
+> `Q_1 = [(e_1 + \sqrt2)𝔏_+]_{\sqrt2}`,  `Q_2 = [(e_3 + \sqrt2e_2)𝔏_+]_{\sqrt2}`,  `𝒞^*·Q_1 = [((e_3 + 2me_1) + \sqrt2(e_2 + 2m))𝔏_+]_{\sqrt2}`,
+the `\sqrt2`-component meaning the formal coefficient of `\sqrt2` in a polynomial in the `e_k` and `\sqrt2`. Hence `r = Q_2/Q_1` and `𝒞^*` are Möbius functions of
+the **unit** `u := 𝔏_+/𝔏_− = ∏_i ρ(y_i)`, `ρ(y) := (y − \sqrt2)/(y + \sqrt2)` (the Lucas lane's unit equation, L2.1), with coefficients the three ends `e_1, e_2, e_3`:
+`𝒞^* = [Λ'_+u − Λ'_−]/[(e_1 + \sqrt2)u − (e_1 − \sqrt2)]`, `Λ'_± := (e_3 + 2me_1) ± \sqrt2(e_2 + 2m)`. `u` is multiplicative over points, a sheet flip inverts the
+point's factor (`ρ(−y) = 1/ρ(y)`), so an antipodal pair contributes `1`: **balanced or not, full orbits are invisible in `u`**; they are visible in the ends only
+through `e_2`. For three points `Λ'_± = ∏(y_i ± \sqrt2)` and `𝒞^* = 0` is the tautology `u = 𝔏_+/𝔏_−`.
+
+**Γ10.2 The chord ratio of a `16`-gon point is a product of two Cayley transforms** `[P]`. With `ψ(k) := (σζ^k − 1)/(σζ^k + 1)` (the Cayley transform of the point
+`σζ^k`; `ψ(k + 8) = 1/ψ(k)`), for the point `σζ^j`:
+> **`ρ(y(σζ^j)) = ψ(j − 2)\,ψ(j + 2)`** — the two neighbours at `±π/4`, the deep-hole rotations of the point.
+Hence for a transversal `T = \{ε_jσζ^j\}`, `u(T) = ψ(7)^{ε_5−ε_1}ψ(1)^{ε_3−ε_7}ψ(3)^{ε_1+ε_5}ψ(5)^{ε_3+ε_7}`, **a perfect square for every transversal**, and the spin
+`∏ε_j` is `+1` iff the non-zero exponents sit on `\{3, 5\}` or `\{7, 1\}` (`k + k' ≡ 0 \pmod 8`), `−1` iff on `\{1, 3\}` or `\{5, 7\}` (`k + k' ≡ 4`). With
+`ψ(k)ψ(−k) = (y_σ − 2\cos(kπ/8))/(y_σ + 2\cos(kπ/8))` this gives the closed forms (`[T]` exactly):
+> even, symmetric about `σ`: `u(T) = \big((y_σ − α)/(y_σ + α)\big)^2`;  even, symmetric about `iσ`: `u(T) = \big((τy_σ − α)/(τy_σ + α)\big)^2`;
+> odd (symmetric about `ωσ`): `u(T) = \big((y(ωσ) − α)/(y(ωσ) + α)\big)^2`.
+So **every transversal is the symmetric dressing of exactly one of the four points `σ, iσ` (even spin) or `ω^{±1}σ` (odd spin)**, and its unit is the square of
+the `16`-gon Cayley transform `(y − α)/(y + α)` of that point (the chord ratio to `ζ_{16}^{±1}`, one fold above the deep holes). The spin is the choice between the
+axes of the Galois reflections (`t ↦ ±1/t`, through `σ` and `iσ`) and those of the deep-hole reflections (`t ↦ ±i/t`, Γ6.3). All these units are `≡ 1
+\pmod{π^{142}}`, `48` digits closer to `1` than a generic four-point unit (`π^{94}`): the dressing is nearly invisible in `u` for both spins, and the distinction
+lives in the ends.
+
+**Γ10.3 The dressed point is a one-parameter family** `[P]`. The symmetric dressing `D(σ) = σ·\{1, ζ^{±1}, ζ^{±3}\}` has
+> `P_D(Y) = (Y − y)(Y^2 − αyY + y^2 − 2 + \sqrt2)(Y^2 − α'yY + y^2 − 2 − \sqrt2)`,  `y = y_σ`,
+(a mirror pair `\{σw, σ/w\}` contributes `Y^2 − y\,y(w)\,Y + c_σ + c_w`), so its symmetric functions are polynomials in `y` with coefficients in `ℤ[ζ_{16}]^+`:
+`e_1 = (α + α')y`, `e_2 = (2 + \sqrt2)y^2 − 4`, `e_4 = y^4 − 4y^2 + 2 = σ^4 + σ^{−4}`; and `τ` fixes `ℤ[ζ_{16}]` and sends `y ↦ τy = i(σ − 1/σ)`, so
+**`τP_D(Y; y) = P_D(Y; τy)`: the family is quarter-turn-equivariant**, and `τ` on the pair `(y, τy)` is `(y, y') ↦ (y', −y)`, `y^2 + y'^2 = 4`. The `16`-gon's
+cosines satisfy `∏_j(c − c_j) = c^4 − 4c^2 + 2 + κ`, `κ = σ^8 + σ^{−8}`, and `e_4(T) = s·(σ^4 + σ^{−4})` with `s` the spin, for every transversal `[T]`.
+
+**Γ10.4 The law restated, and its exceptions explained** `[T]`/`[P]`. A configuration `\{σ, p, q\} ∪ T` with `T` a transversal of the `16`-gon around `σ` is, by Γ10.2,
+either `\{p, q\} ∪ D(σ)` or `\{p, q\} ∪ D(iσ)` (even spin: **a centred dressing**, the centre `σ` resp. its quarter turn carried by the core) or `\{σ, p, q\} ∪ T(ωσ)` (odd spin:
+**an uncentred dressing**, centred on a point absent from the configuration, with the configuration's own point `σ` off its axis). Γ9.5 says: the centred dressing
+ties, the uncentred one does not. The partners that broke the tie (Γ9.5) all lie in the fibre `σμ_{16}` of the fold to the `8`-gon that the dressing leaves out —
+`D(σ) ∪ −D(σ) = σ(\{±1\} ∪ ζμ_8)` misses exactly `σ\{±i\}` and `σζ_8^{±1,±3}` — and the data say: a partner at `±iσ` always breaks it (`7` of `7`), both
+deep-hole rotations `σζ_8^{±1}` together break it, a single one need not (`D(5,−)` with `117 = σζ_8^{−1}`: tie). So the general-position clause is: **the partners
+stay out of the quarter turns of the centre**, and the dressing is the only structure in the `16`-gon fibre of its centre.
+
+**Γ10.5 The level-point form** `[P]`. With `c = Y^2 − 2` and `P = Y\,a(c) + b(c)`, `𝒞^* = −Σγ_k` over the roots `γ_k ≠ 0` of `a(c)b(0) − a(0)b(c)`, i.e.
+`𝒞^* = (a_{m−1}b_0 − a_0b_{m−1})/(a_mb_0 − a_0b_m)` in the coefficients of `a, b` in `c`; for `C ∪ T` these are `a = a_CS_e − b_CS_o`, `b = b_CS_e − (c+2)a_CS_o`
+with `S_T(Y) = S_e(c) − YS_o(c)`, `S_e^2 − (c+2)S_o^2 = c^4 − 4c^2 + 2 + κ`, `a_C = c + 2 + e_2(C)`, `b_C = −e_1(C)(c + 2) − e_3(C)`. For `m = 3` the two level points
+`γ_1, γ_2` of the `[3/3]` interpolant are explicit in the data of Γ10.3, and the tie is `(γ_1 + γ_2) + τ(γ_1 + γ_2) ≡ 0 \pmod 4`.
+
+**Γ10.6 What remains, in its sharpest form** `[C]`. Let `Φ(y, y_p, y_q) := 𝒞^*(D(y) ∪ \{p, q\})`, a rational function with coefficients in `ℤ[ζ_{16}]^+` (Γ10.3, Γ10.5).
+The spin law is the single statement
+> **`Φ(y, y_p, y_q) + Φ(y', y'_p, y'_q) ≡ 0 \pmod 4`** for `y'_i = τy_i` (`y_i^2 + y_i'^2 = 4`), the centre `y` admissible and `p, q` outside its quarter turns,
+and its failure for the uncentred dressing. It is a two-digit congruence for one explicit rational function of three variables under the involution
+`(y, y') ↦ (y', −y)`; the proof has to track the `2`-adic sizes of `y` (`v = 2`), `α` (`v = 16`), `\sqrt2` (`v = 32`) and the denominators `Q_1` (`v = 54`), which is
+the digit bookkeeping of §66–§69 applied to this one family. Not done. Everything above it is exact.
+
 ## Γ7. What the group does and does not decide `[D]`
 
 Does: the tie (Γ0.4), the shadow (Γ1), the eigen-type of the certificate value and of the full-orbit sums (Γ0.6), the uniqueness of the full part

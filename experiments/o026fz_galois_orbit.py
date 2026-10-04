@@ -30,6 +30,9 @@ Exact arithmetic over Z[i] except where stated; the folded census works modulo 2
      Delta' = (s21' + 2 e1') B' - e1'^2 A' (primes: the other points); a quarter-turn couple has e_1 in (1+i) (v = 34); the spin law: the
      decorated point {s} u s zeta_16^{+-1,+-3} plus two points in general position has v(Tr(Q2/Q1)) >= 128 (the tie), not when a point is a
      quarter turn of s or the lone point is off the axis.
+ (i) [P]+[T] the Cayley structure (draft Gamma10): the chord ratio of a 16-gon point around s is the product of the Cayley transforms of its two
+     neighbours at +-pi/4; the unit u = L+/L- of every transversal is a perfect square, equal to ((y - alpha)/(y + alpha))^2 at y = y(s)
+     (symmetric dressing of s), at tau y (dressing of i s) or at y(omega s) (odd spin); the 16-gon cosines satisfy prod (c - c_j) = c^4 - 4c^2 + 2 + kappa.
 
 Nothing here bounds anything at the prize parameters.  The prize is not proved.
 """
@@ -444,6 +447,39 @@ def main():
                     ([1, 17, 33, -15, 5, 37, 13], False), ([5, 13, -3, 29, -19, 101, 25], False), ([37, 45, 29, 61, 13, 89, 69], False)):
         v = vtrace(ks); assert (v >= 128) == tie, (ks, v)
     print(f"(h) Wronskian factorisation on all seven points; couple e_1 in (1+i): v = 34; spin law on 4 ties and 3 non-ties   [{time.time()-t0:.0f}s]")
+    # (i) the Cayley structure of the dressing (draft Gamma10): rho(y(sigma zeta^j)) = psi(j-2) psi(j+2); u(T) = ((y - alpha)/(y + alpha))^2 for the
+    #     symmetric dressing of sigma, the same at tau y for the dressing of i sigma, at y(omega sigma) for an odd transversal; W(c) = c^4 - 4c^2 + 2 + kappa
+    s_ = rmono(25); sinv = rmono(-25); om = rmono(16); ominv = rmono(-16); ONE64 = [1] + [0] * 63
+    def pt(j): return ring_mul(s_, rmono((8 * j) % 128))
+    def ptinv(j): return ring_mul(sinv, rmono((-8 * j) % 128))
+    alpha_ = ring_add(rmono(8), rmono(-8))
+    def rho_frac(pp): return ring_mul(ring_add(pp, om, -1), ring_add(pp, ominv, -1)), ring_mul(ring_add(pp, om), ring_add(pp, ominv))
+    for j in (1, 3, 5, 7):
+        num, den = rho_frac(pt(j)); pm, pp_ = pt(j - 2), pt(j + 2)
+        pnum = ring_mul(ring_add(pm, ONE64, -1), ring_add(pp_, ONE64, -1)); pden = ring_mul(ring_add(pm, ONE64), ring_add(pp_, ONE64))
+        assert ring_mul(num, pden) == ring_mul(pnum, den), ("Cayley", j)
+    def u_of(js):
+        N = ONE64; Dd = ONE64
+        for j in js:
+            a_, b_ = rho_frac(pt(j)); N = ring_mul(N, a_); Dd = ring_mul(Dd, b_)
+        return N, Dd
+    def rtau(f):
+        h = [0] * 64
+        for k, c in enumerate(f):
+            if c:
+                mm = (k * 33) % 128
+                if mm < 64: h[mm] += c
+                else: h[mm - 64] -= c
+        return h
+    y_ = ring_add(s_, sinv); yt_ = rtau(y_); yom = ring_add(ring_mul(om, s_), ring_mul(ominv, sinv))
+    def csq(yy):
+        a_ = ring_add(yy, alpha_, -1); b_ = ring_add(yy, alpha_); return ring_mul(a_, a_), ring_mul(b_, b_)
+    for js, yy in (([-3, -1, 1, 3], y_), ([1, 3, 5, 7], yt_), ([-1, 1, 3, 5], yom)):
+        N, Dd = u_of(js); a_, b_ = csq(yy); assert ring_mul(N, b_) == ring_mul(a_, Dd), ("unit", js)
+    cs = [ring_add(ring_mul(ring_mul(s_, s_), rmono(16 * j)), ring_mul(ring_mul(sinv, sinv), rmono(-16 * j))) for j in (1, 3, 5, 7)]
+    Ec = resym(cs); kappa = ring_add(rmono(200), rmono(-200))
+    assert not any(Ec[1]) and Ec[2] == [-4] + [0] * 63 and not any(Ec[3]) and Ec[4] == ring_add([2] + [0] * 63, kappa), "W(c)"
+    print(f"(i) rho(sigma zeta^j) = psi(j-2) psi(j+2); u(T) is the square of the 16-gon Cayley transform at sigma, i sigma or omega sigma; W(c) = c^4 - 4c^2 + 2 + kappa   [{time.time()-t0:.0f}s]")
     print("O026fz: all checks passed. Nothing here bounds anything at the prize parameters; the prize is not proved.")
 
 if __name__ == "__main__":
