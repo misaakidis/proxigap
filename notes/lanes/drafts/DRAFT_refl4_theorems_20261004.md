@@ -1723,3 +1723,29 @@ degree `≤ 4` in the free angle whose coefficients are functions of the couples
 **Θ40.2** `[D]`. The same iteration on any family with `n' ≤ 3` leaves a polynomial in the `n'` free representatives of degree `≤ 4 + 2(n'−1)`-ish with coefficients in the blocks; so
 every deep family (Θ39) is *explicitly* the product of its blocks' chord contents and a bounded-degree polynomial in at most three free points — the finite object whose nonvanishing
 is the deep half of `(Core₂)`, and whose valuation is the bounded remainder `B(n_1)` of the Łojasiewicz form Θ38.4. **The prize is not proved.**
+
+---
+
+## Θ41. Deep families are displaced merges: the certificate of a collision family as the merge value plus a displacement series `[P]`/`[D]` (2026-10-05; general)
+
+**Θ41.1 Every collision is a merge displaced by its chord** `[P]`. Write a collision pair as `σ_l = −σ_i(1 + η_{il})`. Then `η_{il} = −(σ_i + σ_l)/σ_i` and `v(η_{il}) = v(σ_i + σ_l) = 2^{v_2(k_i − k_l)}`,
+the pair's term in the pair sum of Θ10.1: a couple (`σ_l = iσ_i`) is the merge displaced by `η = −ε`, `v = n/2`; a `ζ_8`-collision by `η = −(1 + ζ_8)`, `v = n/4`; a generic admissible pair by a
+displacement of valuation `4`. The merge locus is the `η = 0` locus, and `(Ł)` reads: *the valuation of the certificate is at most the sum of the valuations of the displacements, plus a
+constant.* The couples' first moments are displacement-divisible: `y_a + z_a = ε(σ_a − iσ_a^{−1})`, `z_a − y_a = −iε(σ_a + iσ_a^{−1})`: a couple is invisible to the odd moments modulo `ε`, which
+is why the shadow of a couple family is the shadow of its collapse (Θ39.1).
+
+**Θ41.2 The pure-couple certificate as a twisted one-point hole sum** `[P]`. For a couple, `(h − iσ)/(h + iσ) = 1/ρ_σ(ih) = ρ_σ(−ih)`, so with `R_B := ∏_{a}ρ_{σ_a}` the cocycle of the
+couples' base points (Θ30.1),
+> **`Φ\big|_{\text{pure couples}} = −\dfrac{i^{n_1}}{8}\Big(∏_ic_i\Big)\,Σ_{h^4=−1}W_h\,ρ_{σ_0}(h)\,\dfrac{R_B(h)}{R_B(ih)}`,**
+the one-point hole sum of the free point twisted by the **quarter-turn ratio** of the base cocycle, with `W_h` the full configuration's moment prefactor. Since `ih ≡ h` modulo `ε`,
+`R_B(h)/R_B(ih) ≡ 1`, and the leading term `Σ_hW_hρ_{σ_0}(h)` is the hole sum of a one-point certificate with deformed moments; `Φ_1 ≡ 0` makes it vanish when the couples' contributions
+to `W` are dropped, so the whole value is a difference of two small quantities — the mechanism of depth on this family, and the reason its polynomial `𝒬` (Θ40) is where the
+content sits.
+
+**Θ41.3 The displacement series and the induction** `[D]`. Expanding the certificate in the displacements `η` of a collision pattern, the constant term is the merge value
+`−c_i^2Φ_{n_1−2}` (Θ26.4), exact at `η = 0`, and the series in `η` has coefficients that are derivatives of `Φ` across the merge hyperplane — the `(τ−1)`-direction derivatives of
+Θ38 again, since `τ` moves a point along its chord. The ultrametric rule gives `v(Φ_{n_1}) = 8 + v(Φ_{n_1−2}(\text{rest}))` whenever this is smaller than every displaced term, which is
+the induction on `n_1` for `(Ł)`; the exceptions are the **ties**, where the merge value and a displaced term have equal valuation and cancel to the next digit — the near-certificate
+families, and precisely the configurations on which the third digit `R` of Θ37 is the deciding object. So the two remaining residues of the handoff are one: on a deep family the
+merge value and the first displaced term tie, and `(Core₂)` is the statement that the tie resolves at a bounded digit. The rotation derivatives of Θ38 are the terms of this series
+and the Pell blocks of Θ27.0(a) are its coefficients. **The prize is not proved.**
