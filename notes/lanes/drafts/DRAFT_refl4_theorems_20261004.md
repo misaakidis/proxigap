@@ -336,3 +336,58 @@ ideal statement (for `n_1 ≥ 7` the merge divisors are not factors), so (Ł) is
 slice by a pair, write `Φ_{n_1} = −c_i^2Φ_{n_1−2} + (σ_i + σ_l)R_{il}`, and show the two terms cannot cancel beyond `B` levels below the lighter one, which is a tie
 inequality of the kind the 2-adic lane tested on the failing fold (§95); the Lucas lane's wall expansion L14 is the same decomposition at a maximal degeneration with
 equality off ties. Nothing here proves it. **The prize is not proved.**
+
+## Θ11. The Newton polytope: a face lemma that reduces merge rigidity to the boundary of the certificate `[P]`/`[D]` (2026-10-04, later; symbolic, nothing computed)
+
+*Asked for a smart idea for the proof. The idea: a torsion coset inside `X = \{Φ = 0\}` forces every **face polynomial** of `Φ` (in a direction orthogonal to
+the coset's lattice) to vanish on the coset as well, and the face polynomials are the certificate's degenerate limits — far simpler than `Φ`, explicit from the Pell
+structure, and uniform in `n_1`. This is Newton's and Ostrowski's initial-form argument (the engine of Schinzel's theorem on cyclotomic factors), applied to
+the one polynomial `Φ_{n_1}`. It attacks exactly the structured families of Θ4–Θ5, with no `2`-adics, no horizon, no census.*
+
+**Θ11.1 The face lemma** `[P]`. Let `𝕋 = 𝕋_{Λ,χ}` be a torsion coset (Θ3.4), `M := ℤ^{n_1}/Λ_{sat}` the character lattice of its subtorus, and `ℓ ∈ Λ^⊥ ⊗ ℝ`
+a functional on `M`. Let `F_ℓ` be the face of the Newton polytope `𝒩 := \operatorname{conv}(𝒜)` of `Φ` maximising `ℓ`, and `Φ_{F_ℓ} := Σ_{α ∈ F_ℓ}Φ_ασ^α` the face
+polynomial. **If `Φ ≡ 0` on `𝕋` then `Φ_{F_ℓ} ≡ 0` on `𝕋`.** *Proof.* `Φ|_𝕋 = Σ_{[α] ∈ M}\big(Σ_{α' ∈ [α]}Φ_{α'}χ(α' − α)\big)χ_{[α]}`; `ℓ` is constant on classes, so
+the classes of maximal `ℓ`-value meet `𝒜` only inside `F_ℓ`, and their merged coefficients are those of `Φ_{F_ℓ}|_𝕋`; all merged coefficients vanish by
+hypothesis. ∎ **Corollary.** *If `F_ℓ` is a vertex `\{α^*\}`, then `Φ ≢ 0` on `𝕋`* (the class of `α^*` meets `F_ℓ` only in `α^*`, coefficient `Φ_{α^*} ≠ 0`). Hence:
+> **`(MR)` holds for every lattice `Λ` unless `Λ^⊥` lies inside a wall of the normal fan of `𝒩`, i.e. unless `Λ ⊗ ℚ` contains an edge direction of `𝒩`.**
+(A subspace inside a finite union of hyperplanes lies inside one of them; the walls are `\{ℓ ⊥ w\}` for the edge directions `w`.) When `Λ ⊗ ℚ` does contain an edge
+direction `w`, choose `ℓ ∈ Λ^⊥` whose face is that edge `\{α^* + tw : 0 ≤ t ≤ L\}` and write the **edge polynomial** `p(u) := Σ_{t=0}^{L}Φ_{α^*+tw}u^t`. If
+`m w ∈ Λ` with `χ(mw) = ε` (and `m` minimal), the edge's monomials collapse modulo `u^m − ε`, so
+> **`Φ ≡ 0` on `𝕋` ⟹ `(u^m − ε) \mid p(u)`, in particular `m ≤ L` (the edge length).**
+A couple `m(e_l − e_i) ∈ Λ` can therefore kill `Φ` only if `𝒩` has an edge of lattice length `≥ m` in direction `e_l − e_i` whose edge polynomial is divisible by
+`u^m ∓ 1`; a linked vector likewise through its own edge. Faces of dimension `≥ 2` (several edge directions in `Λ ⊗ ℚ`) are handled by the same lemma recursively on
+the face polynomial, which has a smaller support. **So `(MR_{n_1})` is a finite statement about the faces of `𝒩` and their polynomials.**
+
+**Θ11.2 The vertices of the Pell polytopes** `[P]` (by hand). Write `L_± = ∏_i(±\sqrt2 − y_i) = Σ_S(±\sqrt2)^{|S|}(−1)^{n_1−|S|}∏_{i∉S}y_i`, so
+`a = Σ_{|S| \text{ odd}}2^{(|S|−1)/2}(−1)^{n_1−|S|}∏_{i∉S}y_i` and `b = Σ_{|S| \text{ even}}2^{|S|/2}(−1)^{n_1−|S|}∏_{i∉S}y_i`. In `σ` (`y_i = σ_i + σ_i^{−1}`,
+`y_i^2 = σ_i^2 + 2 + σ_i^{−2}`), with `|ℓ|_{(1)} ≥ |ℓ|_{(2)} ≥ ⋯` the sorted absolute values of a direction `ℓ` and `ε_i = \operatorname{sign}ℓ_i`:
+- `𝒩(Q_1)`, `Q_1 = e_1a + b`: support function `h(ℓ) = Σ_i|ℓ_i| + |ℓ|_{(1)} − |ℓ|_{(n_1)}`; for distinct `|ℓ_i|` the maximising vertex is unique,
+  **`v_1(ℓ) = 2ε e_{(1)} + Σ_{2 ≤ r ≤ n_1−1}ε e_{(r)} + 0·e_{(n_1)}`** (one coordinate doubled, the smallest one absent), with coefficient `(−1)^{n_1−1}` (from `e_1·a`, `S = \{(n_1)\}`; `b` never reaches it).
+- `𝒩(Q_2)`, `Q_2 = e_3a + e_2b`: two vertex types, **A** `= 2ε e_{(1)} + 2ε e_{(2)} + 2ε e_{(3)} + Σ_{4 ≤ r ≤ n_1−1}ε e_{(r)} + 0·e_{(n_1)}` (coefficient `(−1)^{n_1−1}`, from `e_3a`)
+  and **B** `= 2εe_{(1)} + 2εe_{(2)} + Σ_{r ≥ 3}ε e_{(r)}` (coefficient `(−1)^{n_1}(3 − n_1)`: `n_1 − 2` contributions from `e_3a` and one from `e_2b` — it vanishes exactly at
+  `n_1 = 3`, where `Φ_3 ≡ 0`); `h(ℓ) = Σ|ℓ_i| + |ℓ|_{(1)} + |ℓ|_{(2)} + \max(0, |ℓ|_{(3)} − |ℓ|_{(n_1)})`, so type A wins for generic `ℓ`. `𝒩(Q_1) ⊂ 𝒩(Q_2)`, hence
+  `𝒩(F) = 𝒩(Q_2)` for `F = Q_2 + (n_1−1)Q_1`.
+- `Q_1, Q_2` have only monomials of odd total degree `|α|` (odd `y`-degree), so `Π := F·τQ_1` has even `|α|`, and **`Φ = Π − τΠ` kills every monomial of `Π` with
+  `|α| ≡ 0 \pmod 4` and doubles those with `|α| ≡ 2`** (Θ2.1(ii) again). `𝒩(Π) = 𝒩(Q_2) + 𝒩(Q_1)`, whose generic vertex is
+  **`w(ℓ) = 4εe_{(1)} + 3εe_{(2)} + 3εe_{(3)} + 2Σ_{4 ≤ r ≤ n_1−1}εe_{(r)} + 0·e_{(n_1)}`**, and its coefficient in `Φ` is
+  `c_1c_2\,(i^{|v_1|} + i^{|v_2|}) = c_1c_2\,i^{|v_1|}\big(1 + i^{ε_{(2)}+ε_{(3)}}\big)`: **`w(ℓ)` is a vertex of `𝒩(Φ)` iff the second and third largest coordinates of `ℓ` have
+  opposite signs**; otherwise it is killed and `𝒩(Φ)` recedes to the next layer in that direction.
+
+**Θ11.3 Consequences for merge rigidity** `[P]`/`[D]`. (i) For every `Λ` whose orthogonal space contains a direction `ℓ` with pairwise distinct `|ℓ_i|` and
+`ε_{(2)} = −ε_{(3)}`, `Φ ≢ 0` on `𝕋_{Λ,χ}`: `(MR)` holds. (ii) The edge directions of `𝒩(Π)` are those of its summands: `e_i` (sign flips) and `e_i ± e_l` (transpositions
+of adjacent sorted positions; the `0 ↔ 2` swap at the bottom gives `e_i ± e_l` with lattice length `2`), so **a lattice avoiding `e_i`, `e_i ± e_l` rationally — no
+pinned point, no couple, no anti-couple — is excluded at the level of `𝒩(Π)`**; the killing of the `|α| ≡ 0 \pmod 4` vertices can add edges of `𝒩(Φ)` joining
+neighbours of a killed vertex, i.e. directions `(e_a ∓ e_b) − (e_c ∓ e_d)` — precisely the **linked vectors** of Θ5.2′ with `m = 1` — and `2e_i ± e_l`-type
+directions; these are the only new cases, and for each the edge polynomial criterion of Θ11.1 applies. (iii) Couples: `m(e_l − e_i) ∈ Λ` needs an edge of `𝒩(Φ)` of length
+`≥ m` in direction `e_l − e_i`; the lengths are bounded by the box (`≤ 8`), and for the Pell polytopes the `e_i − e_l` edges have lattice length `1` or `2`
+(Θ11.2), so **couples of depth `m ≥ 4` cannot be vanishing data through a single edge** — they need a `2`-face whose polynomial collapses, a recursion one level down.
+This is the Newton-polytope reading of the near-certificates (couples of depth `2, 4` with the sign character on them, Γ3, Θ5.6′). (iv) What is left to do, all symbolic:
+list the edges of `𝒩(Φ_{n_1})` with their lengths and edge polynomials (from the vertex structure above, the neighbours of each killed vertex), and the `2`-faces spanned
+by two edge directions in a common lattice; check the divisibility `(u^m − ε) \mid p` on each. The vertex coefficients found so far (`(−1)^{n_1−1}`, `(−1)^{n_1}(3−n_1)`,
+the `τ`-kill rule) are uniform in `n_1`, which is the sign that the whole list is.
+
+**Θ11.4 Why this is the right place to look** `[D]`. A face polynomial `Φ_F` is the limit of the certificate when the points escape along a direction `ℓ`
+(`σ_i ∼ λ^{ℓ_i}`, `λ → ∞`): the configuration degenerates to the ends of the torus, and the surviving terms are the chord products with the escaping points
+removed — the degenerations that the merge rule, the slicing induction and the `2`-adic ladders all see from the inside are seen here from the boundary, where
+they are linear algebra on a few monomials. The lemma says a sporadic family must survive every such degeneration, and the Pell structure says it cannot survive
+the generic one. **The prize is not proved.**
