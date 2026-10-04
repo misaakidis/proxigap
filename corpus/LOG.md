@@ -5472,3 +5472,31 @@ only as the tombstone `M.answer_point_16385_candidate`; A25's (PA1)/(SST) are re
 of the lane files would belong to the P4 dossier sweep, not to this backfill.
 
 **Lint with `--anchors`: 0 problems** — every anchor pinned in batches 87–95 resolves in its blob.
+
+---
+
+## Batch 96 — 2026-10-04: the head moved again (ten Refl-4 commits) — one of batch 87's PROVED rows refuted, one normalised
+
+**Bound: the new head.** `cbb70385` … `1ef353b8`: draft §§99–100, Lucas L17.5–L20 and the L14.2 retraction, theorems lane
+Θ5.2′–Θ5.6′ and Θ10. Read from their blobs at their commits.
+
+**A PROVED row from this backfill, refuted.** `M.wall_expansion_inequality` (batch 87, from Lucas L14.2) is **false as stated**
+(`ca540d67`, after the rigidity lane — a new session, proxigap-21 — checked every configuration of the 32-gon):
+`[1,5,9,13,17]` at horizon 32 has `v = 84` while the wall bound gives 92; on the wall a factor `(σ_f + σ_l)` becomes
+`(σ_f − σ_i)` and the coefficient is deeper than the true cofactor. Refuted, `downstream` empty (nothing had rested on it),
+successor content banked as `M.telescoping_rigidity_form` (exact, evaluated at `C`). Batch 87's log line "a certificate needs a
+tie" was the payoff of the refuted node; the tie reading survives through the near-certificates and L18.5, not through it.
+*Forward risk of a backfill opened on a moving head: the newest section is the least reviewed. Batch 87 banked L14.2 four hours
+after it was written.*
+
+**A constant normalised.** `M.refl4_trace_criterion` carried draft 98.3's factor-2 slip (corrected in 99.4); superseded by
+`M.refl4_trace_criterion_normalised`, nonvanishing unaffected.
+
+**Banked.** `M.ladders_are_pell_coordinates` (§100: both ladders are the Pell coordinates of `∏(√2 + y_i)`; the configuration
+polynomial at the diagonal eighth roots) linked `kin` to the August odd tower's `M.pell_conic_tower` — **the Pell structure
+over `Q(√2)` found twice, five weeks apart, neither citing the other**; `M.exact_fold_sheet_hadamard` (L20: sheet lifts are the
+Walsh–Hadamard transform of the certificate's components, a unique dominant component certifies every lift) linked to the
+September locator/set claim — the lost sheet bit becomes a transform coordinate. `Q.vanishing_patterns_of_phi7` updated:
+Φ₇ computed exactly (442,514 monomials), merge rigidity proved through rank two for seven pairs, rank three open.
+
+**Lint with `--anchors`: 0 problems.**

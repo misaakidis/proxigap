@@ -281,6 +281,58 @@
   },
   "verified_how": "the equivalence is symbolic (Lucas note L9.3, draft 93.1); with the matching theorem the coset of any 2-power torsion zero is written down explicitly (L10.2). The classical proof of Lang's theorem for tori is the descent P -> P^2, i.e. the fold."
  },
+ "M.exact_fold_sheet_hadamard": {
+  "area": "refl4",
+  "edges": [
+   {
+    "fence": "the September statement that the set-side fold loses exactly the sheet, and the October decomposition that makes the sheet the Walsh-Hadamard variable of the certificate's components: the lost bit becomes a transform coordinate, and the lifts of one fold are certified together when one component dominates. Reading, not deduction.",
+    "kind": "kin",
+    "provenance": [
+     {
+      "commit": "3fe09101",
+      "date": "2026-10-04",
+      "file": "notes/lanes/drafts/DRAFT_refl4_lucas_20261004.md"
+     }
+    ],
+    "to": "K.coding.fold_is_faithful_on_locators_and_lossy_on_sets"
+   }
+  ],
+  "expr": "Phi(sigma) = sum_{eps in {0,1}^{n_1}, |eps| even} sigma^eps Phihat_eps(sigma^2);  the 2^{n_1-1} sheet lifts s of a Klein configuration have Z(s) = Phi((-1)^s sigma) = sum_eps (-1)^{s.eps} X_eps, the Walsh-Hadamard transform of the component vector X_eps = sigma^eps Phihat_eps(sigma^2);  a unique minimal-valuation component => every lift has v(Z(s)) = v(X_{eps_0}) and no lift is a certificate",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the universal certificate has degree <= 4 in each point and an even number of odd exponents, so Phihat_eps has degree <= 2 in each folded point x_i = sigma_i^2. Deep lifts need a tie among components, forced when the fold is degenerate (coincident or antipodal folded points) -- which explains the sheet-parity selection of the horizon-64 near-certificates. Also: Bezout in one point gives at most 8 bad completions of any rest; real sign form G^2 = G_o^2 + 4 F Q_1 tauF tauQ_1, (Core_2) <=> Tr(Psi^2) > 0",
+  "kind": "IDENTITY",
+  "payoff": "An exact algebraic form of the fold: one strict inequality on the fold certifies (Core_2) for all 2^{n_1-1} lifts at once, so the induction on the horizon should run on folds. It is the butterfly (C.anf_transform / Walsh-Hadamard) acting on sheet bits -- the locator side's faithful fold, with the sheet as the transform variable.",
+  "provenance": [
+   {
+    "anchor": "> **If the minimum of `v(\\widehat Φ_ε(σ^2))` over the `2^{n_1−1}` components is attained by exactly one `ε_0`, then every sheet lift has `v(Z(s)) = v(X_{ε_0})`; in particular no lift of that Klein configuration is a certificate.**",
+    "commit": "3fe09101",
+    "date": "2026-10-04",
+    "file": "notes/lanes/drafts/DRAFT_refl4_lucas_20261004.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "Phi": "O.refl_certificate",
+   "X_eps": {
+    "range": "Z[i][zeta]",
+    "role": "component of the certificate"
+   },
+   "eps": {
+    "range": "{0,1}^{n_1}, even weight",
+    "role": "parity pattern of odd exponents"
+   },
+   "s": {
+    "range": "{0,1}^{n_1}",
+    "role": "sheet lift"
+   },
+   "sigma": "O.refl_configuration"
+  },
+  "verified_how": "symbolic, Lucas note L20 (3fe09101), nothing run."
+ },
  "M.five_pair_factorisation": {
   "area": "refl4",
   "expr": "n_1 = 5:  det[c sigma, c/sigma, 1, c, c^2]_{i=1..5} = prod_{i<l}(sigma_i - sigma_l) * S(sigma) * (monomial),  v(S(sigma)) = 20;  w_0 = sum_{i<l} 2^{v_2(k_i - k_l)} + 20;  no five-pair set is a certificate in Z[zeta]",
@@ -488,6 +540,65 @@
    }
   },
   "verified_how": "symbolic (ultrametric minimum attained once); checked 212 = 20 + 3*64, 196 = 4 + 3*64, 108 = 44 + 64 on three configurations (Lucas note L11.2) and v_L(Z) = 8s + omega_L on six configurations at horizon 64 (draft 97.1, periods.py). Adopted as draft section 96 (296634a3)."
+ },
+ "M.ladders_are_pell_coordinates": {
+  "area": "refl4",
+  "edges": [
+   {
+    "fence": "the Pell structure over Z[sqrt2] met twice, five weeks apart, neither citing the other: the August odd tower (the circular family is a tower of Pell conics over the base, norms telescoping as Pell forms) and the October reflection case (both ladders are the Pell coordinates of one product prod(sqrt2 + y_i), Pell norm = product of the folded points). Same field Q(sqrt2) = the fixed field of <9,-1> (C.galois_fixed_field) and of the eighth turn; different objects, no deduction between them.",
+    "kind": "kin",
+    "provenance": [
+     {
+      "commit": "1ef353b8",
+      "date": "2026-10-04",
+      "file": "notes/lanes/drafts/DRAFT_refl4_20261002.md"
+     }
+    ],
+    "to": "M.pell_conic_tower"
+   }
+  ],
+  "expr": "prod_i (sqrt2 + y_i) = R + sqrt2 S:  Q_1 = e_1 S - R,  Q_2 = e_3 S - e_2 R,  F = (e_3 + (n_1-1) e_1) S - (e_2 + n_1 - 1) R;  Pell norm R^2 - 2S^2 = product of the folded points;  R + sqrt2 S = C D / prod sigma_i, R - sqrt2 S = A B / prod sigma_i, ABCD = Res(P, x^4 + 1), P(x) = prod (x - sigma_i)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "every n_1, every n; A, B, C, D the configuration polynomial at the four diagonal eighth roots of unity; the quarter turn cycles the four values and exchanges the x-axis pairing with the y-axis pairing, so a certificate is Phi(x-projection) = -Phi(y-projection); the needed value is (n_1 - 1) + e_3/e_1 of the configuration completed by its Pell point -R/S",
+  "kind": "IDENTITY",
+  "payoff": "One product carries both ladders; merge invariance makes the certificate a function on configurations modulo antipodal pairs, every full orbit of a 2-power rotation group is invisible, and the near-certificates are lifts of unions of full orbits -- the mechanism to prove is that partial symmetry cannot cancel all digits because the horizon has no antipodal pair.",
+  "provenance": [
+   {
+    "anchor": "> **`Q_1 = e_1S − R`, `Q_2 = e_3S − e_2R`, `F = (e_3 + (n_1−1)e_1)S − (e_2 + n_1 − 1)R`,**",
+    "commit": "1ef353b8",
+    "date": "2026-10-04",
+    "file": "notes/lanes/drafts/DRAFT_refl4_20261002.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "P": "O.refl_configuration",
+   "Q_1": {
+    "range": "Z[zeta]",
+    "role": "ladder"
+   },
+   "Q_2": {
+    "range": "Z[zeta]",
+    "role": "ladder"
+   },
+   "R": {
+    "range": "Z[zeta]",
+    "role": "rational Pell coordinate"
+   },
+   "S": {
+    "range": "Z[zeta]",
+    "role": "sqrt2 Pell coordinate"
+   },
+   "y_i": {
+    "range": "Z[zeta]",
+    "role": "folded coordinate sigma_i + 1/sigma_i"
+   }
+  },
+  "verified_how": "symbolic, draft section 100 (1ef353b8); the Pell structure of the chord vector was first seen in draft 52 ('the chord vector is a Pell vector with norm the product of the unpaired doubled cosines')."
  },
  "M.lucas_lehmer_fold_law": {
   "area": "refl4",
@@ -707,6 +818,7 @@
    "G.smooth"
   ],
   "holds_when": "level 4; the all-even leaf of the dyadic tree is the trace (Tr_{L_m/L_{m/2}} P(c_m) = 2 P_0(c_{m/2})); the right side is the alternating band sum of the certificate's sine coefficients over bands of length n (a square wave sampled on the spectrum). SUFFICIENT, not necessary: codimension one in the N-dimensional imbalance space",
+  "killed_by": "21788e8d",
   "kind": "IDENTITY",
   "payoff": "If the trace never vanishes, (Core_2) reduces to one alternating sum of the coefficients of G'' -- no horizon field, no digits. A single vanishing trace kills the reduction but not (Core_2).",
   "provenance": [
@@ -715,6 +827,62 @@
     "commit": "787cd0f8",
     "date": "2026-10-04",
     "file": "notes/lanes/drafts/DRAFT_refl4_20261002.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "SUPERSEDED",
+  "status": "PROVED",
+  "superseded_by": "M.refl4_trace_criterion_normalised",
+  "symbols": {
+   "D_r": "O.reduced_imbalance",
+   "N": {
+    "range": "n/8",
+    "role": "degree of the horizon field"
+   },
+   "Z": "O.horizon_field",
+   "g_e": {
+    "range": "Z",
+    "role": "sine coefficient of the certificate"
+   },
+   "n": {
+    "range": "2-power >= 32",
+    "role": "the horizon"
+   }
+  },
+  "verified_how": "the identity is symbolic (draft 98.3); its nonvanishing is [M] only -- 328 sampled configurations; a one-integer test over the Galois lane's exhaustive census was requested and is not reported.",
+  "why_closed": "Normalisation slip in draft 98.3, corrected in 99.4: the alternating band sum runs over all exponents e, (N/2) sum_e = N sum_{e>0}; the banked form had (N/2) sum_{e>0}, a factor 2. Nonvanishing -- the criterion's content -- is unaffected; the evenness of the all-even leaf was re-proved via P(2) = 0 (65b49edd)."
+ },
+ "M.refl4_trace_criterion_normalised": {
+  "area": "refl4",
+  "evidence": [
+   {
+    "commit": "21788e8d",
+    "file": "notes/lanes/drafts/DRAFT_refl4_20261002.md",
+    "kind": "COMPUTATION",
+    "measures": "the trace as a chamber function of real ratios k/n, and on lattice configurations",
+    "null": "codimension-one condition; three lanes agree a zero cell is to be expected",
+    "scale": "4000 random real points; all sampled lattice configurations; plus 328 configurations at horizons 32-256 (draft 98.3)",
+    "verdict": "nonzero everywhere sampled -- recorded as measurement only"
+   }
+  ],
+  "expr": "Tr_{L/Q}(Z) = N z_0 = (N/2) sum_{r<n} D_r = (N/2) sum_e g_e (-1)^{floor(e/n)} = N sum_{e>0} g_e (-1)^{floor(e/n)};   Tr(Z) != 0  =>  (Core_2)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "level 4; the all-even leaf of the dyadic tree is the trace, equal to the correlation of the exponent function with the Rademacher square wave of half-period n; it is always even (minus twice the odd-band mass, via the vanishing first moment P(2) = 0). SUFFICIENT, not necessary. In real-ratio form (draft 99) the trace is n/16 times a chamber function of k/n, constant on the cells of a finite horizon-independent hyperplane arrangement",
+  "kind": "IDENTITY",
+  "payoff": "If the trace never vanishes, (Core_2) reduces to one alternating sum of coefficients; the chamber form says where to look for a zero (a cell of a finite arrangement), and three lanes expect one.",
+  "provenance": [
+   {
+    "anchor": "[the sum over all `e` — corrected in 99.4]",
+    "commit": "21788e8d",
+    "date": "2026-10-04",
+    "file": "notes/lanes/drafts/DRAFT_refl4_20261002.md"
+   },
+   {
+    "commit": "cbb70385",
+    "date": "2026-10-04",
+    "file": "notes/lanes/drafts/DRAFT_refl4_lucas_20261004.md"
    }
   ],
   "read_depth": "NOTE",
@@ -732,11 +900,11 @@
     "role": "sine coefficient of the certificate"
    },
    "n": {
-    "range": "2-power >= 32",
+    "range": "2-powers >= 32",
     "role": "the horizon"
    }
   },
-  "verified_how": "the identity is symbolic (draft 98.3); its nonvanishing is [M] only -- 328 sampled configurations; a one-integer test over the Galois lane's exhaustive census was requested and is not reported."
+  "verified_how": "identity symbolic (draft 98.3 with the normalisation corrected in 99.4; Lucas L17.5 with the evenness proof corrected in 65b49edd)."
  },
  "M.relation_lattice_dichotomy": {
   "area": "refl4",
@@ -846,6 +1014,44 @@
   "verified_how": "refuted by exhaustive census (Galois lane Gamma3, harness experiments/o026fz_galois_orbit.py); two failures re-checked independently in Lucas note L9.1 by zero accounting.",
   "why_closed": "The Galois lane's exhaustive orbit census of all 1,464,320 seven-pair configurations at horizon 64 (45,760 Galois orbits, two code paths) finds 1024 configurations in 32 orbits with v_64(G''(zeta_128)) != w_0: e.g. [-63,-59,-55,-47,-31,-27,49] has w_0 = 196, valuation 212 (64 attached roots on the horizon circle), and [-63,-59,-55,-31,-27,-15,17] has w_0 = 228, valuation 196 (96 roots at nu = 1/96 beyond the horizon). All are sheet lifts of one fold {1,17,33,49} + (5,37) + 9 with odd sheet parity. None is a certificate, so (Core_2) survives; the target is the point, not the annulus."
  },
+ "M.telescoping_rigidity_form": {
+  "area": "refl4",
+  "expr": "Phi(C) = sum_{s=1..r} eps_s prod_{j<s}(-c_{i_j}^2) Delta_s,  Delta_s the divided difference of Phi_{n_1-2s+2} in y_{l_s} between -y_{i_s} and y_{l_s}, evaluated at C (not on the wall);  last term explicit: Delta_r = prod_f (y_f + y_{i_r})(y_f + y_{l_r}) prod_{a<b}(y_{f_a} + y_{f_b}) S_5(S), of valuation v(Phi_5(S)) + 8(r-1)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "n_1 = 2r + 3, a choice of r disjoint pairs (i_s, l_s), eps_s the relative distance to the wall {sigma_l = -sigma_i}; exact (no O(eps^2)). The wall-evaluated first-order form is exact only at a degenerate rung (L14.1); v(S_5) = 20 measured at every exactly antipodal five-point configuration and at double walls, rungs 8..128",
+  "kind": "IDENTITY",
+  "payoff": "The exact replacement for the retracted wall inequality: what is missing is a universal lower bound on v(Psi(C) + Delta) -- an upper bound on how many digits a two-point extension can tie -- whose tree form is 'one leaf integer stays nonzero'.",
+  "provenance": [
+   {
+    "anchor": "> **Retraction** `[X]` (after the rigidity lane, proxigap-21, which checked it on every configuration of the `32`-gon).",
+    "commit": "ca540d67",
+    "date": "2026-10-04",
+    "file": "notes/lanes/drafts/DRAFT_refl4_lucas_20261004.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "C": "O.refl_configuration",
+   "Delta_s": {
+    "range": "Z[zeta]",
+    "role": "divided difference of a smaller certificate"
+   },
+   "Phi": "O.refl_certificate",
+   "c_i": {
+    "range": "v = 4",
+    "role": "deep-hole factor y_i^2 - 2"
+   },
+   "eps_s": {
+    "range": "2-adic",
+    "role": "relative distance to the s-th wall"
+   }
+  },
+  "verified_how": "the rigidity lane (proxigap-21), recorded in Lucas note L14.2's retraction (ca540d67); checked on every configuration of the 32-gon."
+ },
  "M.wall_expansion_inequality": {
   "area": "refl4",
   "expr": "Phi_{n_1}(C) = sum_{j=1..r} eps_j A_j + O(eps^2);   v(Phi_{n_1}(C)) >= min_j ( M_{P_j} + v(A_j) ), with equality when the minimum is attained once and the second order is deeper",
@@ -853,6 +1059,7 @@
    "G.smooth"
   ],
   "holds_when": "n_1 = 2r + 3; a maximal degeneration = r disjoint pairs P_j plus three free points; eps_j the relative distance to the wall {sigma_l = -sigma_i}, v(eps_j) = M_{P_j} = 2^{v_2(k_i - k_l)}; A_j explicit products of deep-hole factors c_i (v = 4), two-point factors and the universal cofactor S_5 at an antipodal five-point configuration. Exact (no O(eps^2)) for r = 1. Uniform along the tower",
+  "killed_by": "ca540d67",
   "kind": "INEQUALITY",
   "payoff": "A certificate needs a tie: it cannot vanish by being close to one degeneration, only by being equidistant from two (the rigidity). The near-certificates at horizon 64 are such ties.",
   "provenance": [
@@ -864,7 +1071,7 @@
    }
   ],
   "read_depth": "NOTE",
-  "standing": "LIVE",
+  "standing": "REFUTED",
   "status": "PROVED",
   "symbols": {
    "A_j": {
@@ -886,6 +1093,7 @@
     "role": "number of pairs"
    }
   },
-  "verified_how": "symbolic, by induction on the number of pairs through the merge rule Phi(...,sigma,-sigma,...) = -c^2 Phi_{n_1 - 2} and the n_1 = 5 factorisation (Lucas note L14.1-L14.2). Equality off ties as a general theorem is NOT proved (needs v(S_5) at antipodal configurations and the second order)."
+  "verified_how": "symbolic, by induction on the number of pairs through the merge rule Phi(...,sigma,-sigma,...) = -c^2 Phi_{n_1 - 2} and the n_1 = 5 factorisation (Lucas note L14.1-L14.2). Equality off ties as a general theorem is NOT proved (needs v(S_5) at antipodal configurations and the second order).",
+  "why_closed": "False as stated (Lucas note L14.2 retraction, after the rigidity lane checked every configuration of the 32-gon): for n_1 = 5, [1,5,9,13,17] at horizon 32 has v = 84, but the pair (1,9) kept at 1 gives M_P + v(A) = 92 > 84. On the wall the factor (sigma_f + sigma_l) becomes (sigma_f - sigma_i), so the wall-evaluated coefficient A is DEEPER than the true cofactor whenever M_{f,l} != M_{f,i}, and the 'second-order' terms are then leading. What survives: the first-order expansion at a degenerate rung (L14.1) and the exact telescoping form, M.telescoping_rigidity_form. Banked in batch 87 as PROVED from L14.2; nothing rested on it."
  }
 }
