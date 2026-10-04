@@ -645,3 +645,50 @@ point-at-infinity face has the two-antipodal-pair threshold, which settles `6+1`
 the block order and signs and the same two formulas (top face or receded face) apply with no choice. With (a) and (b) in hand the face lemma proves `(MR_{n_1})` for every `n_1`
 and every lattice; the elementary symmetric functions that can appear in a receded face are `e_k` with `k ≤ 4` of blocks of size `≤ 8`, so Lemma E's method decides them.
 **The prize is not proved.**
+
+## Θ15. The proof as I believe it `[P]` where marked, `[D]` for the architecture (2026-10-04, last round)
+
+**Statement.** *(Core₂): for every odd `n_1 ≥ 5`, every `2`-power horizon `n ≥ 32` and every admissible configuration `k` (`k_i ≡ 1 \bmod 4`, distinct modulo `n`),
+`Φ_{n_1}(ζ_{2n}^{k}) ≠ 0`.* Equivalently (§5) the needed cosine sum is never odd under the quarter turn; equivalently (image note) every reflection-fixed close codeword at level `4`
+is even.
+
+**Step 1 — algebraisation (proved).** `Φ_{n_1}(P_k) = Σ_αΦ_αζ^{α·k}` is a sum of `2`-power roots of unity with fixed coefficients; it vanishes iff the twisted class sums over the
+relation lattice `Λ_k = \{γ : γ·k ≡ 0 \bmod n\}` all vanish (Θ2.2, from the antipodal theorem), iff `Φ ≡ 0` on the torsion coset cut out by the small lattice
+`Λ_k^{sm}` and the sign character (Θ3.4). So a certificate is a **vanishing datum** `(Λ, χ)`, a horizon-free algebraic object; admissibility says `Λ` contains no
+`e_l − e_i` (Θ4.1). **Merge rigidity (MR_{n_1})**: *every vanishing datum of `Φ_{n_1}` is a merge/collision component.* `(MR_{n_1}) ⟹` (Core₂) at every horizon.
+
+**Step 2 — the face lemma (proved).** If `Φ ≡ 0` on a coset, every face polynomial of its Newton polytope in a direction orthogonal to the lattice vanishes on the coset
+(Θ11.1). The relation coefficients are bounded by `8` (Θ2.1), so on an admissible component every tied block is a Klein-free subset of `μ_{16}`, of size `≤ 8` (Θ14.1).
+
+**Step 3 — the face formula (proved).** Initial forms multiply; the Pell expansions `L_± = Σ_S(±√2)^{|S|}(−1)^{n_1−|S|}∏_{i∉S}y_i` give the `ℓ`-faces of `Q_1 = e_1a + b` and
+`Q_2 = e_3a + e_2b` as products of block symmetric functions, and the quarter turn kills every monomial of total degree `≡ 0 \bmod 4` (Θ11.2, Θ14.2). In a surviving direction
+`Φ_F ∝ e_3^{top}(u)\,e_1(u_{T_{max}})\,e_1(u_{T_{min}}^{−1})^2` (case A) or a bracket form (case B).
+
+**Step 4 — the block factors never vanish (proved).** `e_1, e_2, e_3` of a Klein-free subset of `μ_{16}` are nonzero (Lemma E, Θ14.6: antipodal theorem, complementary pairs,
+sign systems, odd binomials), and the brackets reduce by Kronecker to vanishing sums of roots of unity, hence to merges (Θ11.9). Consequences already in hand: pure couple
+families (Θ11.5), two-block families (Θ11.7), every block-balanced lattice whose couple partition has a pair or two singletons (Θ14.7) — for every `n_1`, and verified on the
+exact `Φ_7` by the Galois lane.
+
+**Step 5 — the receded face (the one open step; mechanism found, constants not computed).** When every available direction is killed (couple partitions with no pair and at
+most one singleton, and lattices whose linked relations fix the order and signs), the face lemma applies to the second layer of `𝒩(Π)`. Its structure, worked by hand on
+the direction `(b,b,b,a,a,a,a)`, `|b| ≫ |a|`, for the partition `4+3`: the cheapest parity-flipping drops are the `|S| = 3` terms of the Pell expansion inside the receding
+block `T_4` (coefficient `2`, exponents `(1,0,0,0)`) and the internal drops `σ_i^{1} ↦ σ_i^{−1}` there (exponents `(−1,1,1,0)`), each of cost `2a`; every second-layer
+monomial carries the same `T_3`-part `σ_{T_3}^3e_1(σ_{T_3})` and a `T_4`-part of degree `4`, so
+> **`Φ_F^{(2)} ∝ σ_{T_3}^3\,e_1(σ_{T_3})\;e_3(u_{T_4})\;\big[c\,e_1(u_{T_4}) + c'\,Σ_{i}u_i^{−1}e_2(u_{T_4∖i})\big]`, and `Σ_iu_i^{−1}e_2(u_{T_4∖i}) = e_2(u)\,e_1(u^{−1}) − 3e_1(u)`,**
+with `c, c' ∈ ℤ[i]` the explicit sums of the Pell coefficients `2(−1)^{n_1−3}`, `(−1)^{n_1−1}` and the `τ`-phases `i^{\deg}` over the decompositions (the same bookkeeping that
+produces the Galois lane's receded vertex `(4,3,2,2,2,1,0)` with coefficient `−4i`: three `|S| = 3` contributions against one). On a component `u_j = ω_jσ_0` this is
+`e_3(ω)\,\big[(c − 3c')e_1(ω) + c'e_2(ω)\overline{e_1(ω)}\big]` times a monomial: `e_3(ω) ≠ 0` and `e_1(ω) ≠ 0` by Lemma E, and the bracket vanishes only if `e_2(ω)` has every conjugate
+of modulus `|(c − 3c')/c'|` — a root-of-unity statement (Kronecker when the modulus is `1`, where it is a seven-term vanishing sum, impossible; a norm equation otherwise),
+decided by the antipodal theorem once `c, c'` are written down. **I believe this is the general shape: the receded face is the top face of the rigid part times a linear
+combination of `e_1`, `e_2\bar e_1` (and, for larger receding blocks, `e_k\bar e_{k'}`) of the receding block, so that every killed direction reduces to the same finite
+root-of-unity lemma as the surviving ones.** The constants are a half-page of bookkeeping per block type; the Galois lane's array can confirm each formula against the exact
+support.
+
+**Step 6 — the horizon (proved).** Once `(MR_{n_1})` holds, an admissible certificate would be an isolated torsion point, whose horizon divides the index of a full-rank lattice of
+small relations (Θ4.2(b)); below that bound the Galois lane's exhaustive census at `64` and the structured-family argument cover the rest, and above it there is nothing.
+
+**Why I believe it.** Every piece that has been computed exactly — the vertex structure, the kill rule, the two-block face, the receded faces of killed ties, the
+couples-plus-lone-point family on all its sign cosets — came out as the Pell product rule predicts, with merge factors and block symmetric functions and nothing else; the one
+object that could have carried a sporadic family, the near-certificate lattice, is excluded by Kronecker on a block of five. The proof is the Newton–Ostrowski initial-form
+principle applied to one explicit polynomial, closed by Kronecker's theorem and the antipodal structure of vanishing sums of `2`-power roots of unity; what remains is to write
+the second-layer constants. **The prize is not proved.**
