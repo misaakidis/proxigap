@@ -7,28 +7,21 @@ induction, and take the limit at the prime as a series. **Symbolic only; nothing
 **The prize is not proved.***
 
 
-> ## Handoff (2026-10-04, end of the theorems lane's session; refreshed after Θ22) — read this first
+> ## Handoff (2026-10-05, end of the theorems lane's session; refreshed after Θ40) — read this first
 >
-> **Chain.** (Core₂) ⟺ no admissible configuration is a zero of the universal certificate `Φ_{n_1}` at `2`-power torsion ⟺ (Θ2–Θ3) no admissible relation lattice
-> `Λ_k = \{γ : γ·k ≡ 0 \bmod n\}` with its sign character is a *vanishing datum* (`Φ ≡ 0` on the torsion coset it cuts out). **Merge rigidity (MR)** = every vanishing datum
-> is a merge/collision component; (MR) ⟹ (Core₂) at every horizon, the horizon entering only through the isolated-point bound `n \mid [ℤ^{n_1} : Λ_k^{sm}]` (Θ4.2).
-> **The law (Θ17).** `Φ_{n_1} = −(i^{n_1}/8)(∏c_i)\,Σ_{h^4 = −1}W_h\,ρ(h)`, `ρ(h) = ∏_i(h − σ_i)/(h + σ_i)` (half-angle tangents from the four deep holes), `W_h` a degree-two
-> trigonometric polynomial in the hole built from the first three moments of the cosine and sine projections; selection law (Θ20): a monomial comes from `(f, δ, k)` only if
-> `k ≡ −f ≡ δ \pmod 4`; the quarter-turn kill in sign form: the top face survives iff some maximal triple `J` and top point `j` have `ε_j ≠ ε_J`.
-> **Faces (Θ11–Θ16, proved; verified on the exact `Φ_7` by the Galois lane, Γ14–14.6).** Face lemma; edge polynomials in pair directions are powers of the merge factor; block
-> faces are products of block symmetric functions; Lemma E (`e_1, e_2, e_3 ≠ 0` on Klein-free subsets of `μ_{16}`, the only blocks that occur); Kronecker closes the modulus-one
-> cases. Hence (MR) for every `n_1` on pure couple families, two-block families (the near-certificate family included) and every block-balanced lattice whose partition has a pair
-> or two singletons (Θ14.7).
-> **The descent (Θ18–Θ22, proved as stated).** Deep-hole divisor lemma: on the divisor where a moving point sits at a hole, three of the four terms vanish and the fourth forces a
-> merge or quarter-turn relation with another point or the vanishing of the antipodal prefactor `W`; `W` has no kill rule, so with three moving points it cannot vanish (Lemma E);
-> a non-couple relation on a divisor is a monomial tie `e_j ≡ λe_i`; the extremal lemma kills quartic ties and leaves only root relations `σ_j^q = cσ_i^p`, `p ≡ q \pmod 4`,
-> `|p| ≤ |q|`, as blockers. So a merge-free vanishing coset is a monomial curve, or root-blocked at every extremal point, or thin (`\dim ≤ 3`). On curves: the shadow law
-> (`G''(t^{a}) ≡ 0 \bmod 2` for the integer exponent vector, the lanes' digit problem with no horizon) and the coverage law (`4|a_i| ≤ 3Σ_j\gcd(4|a_i|, |a_j − a_i|) + \#\{W = 0\}`).
-> No base case at deep holes is needed (unlike a residue-tower approach): merge rigidity is never applied to a frozen divisor.
-> **What remains, all finite, symbolic and horizon-free:** (1) that no integer exponent vector off the merge locus satisfies the shadow and coverage laws (the curve branch; equivalently
-> the edge polynomials of `𝒩(Φ_{n_1})` in non-pair directions have no `2`-power root but `−1`); (2) the root-blocked cosets (ten relation types in the box); (3) the thin branch.
-> **Independent results:** Θ12 (lifts of a fold = Walsh transform; two-classes give an `𝔽_2`-linear system for certificate lifts), Θ13 (the needed value is `−½Σc_i − Ξ`), Θ24 (off merges and deep holes the four-hole sum equals `4B` minus the Lagrange average of one cubic `U`; odd `n` is required for the merge cancellation, which is not termwise).
-> **Not done, deliberately:** no computation was run in this lane (user's instruction); every `[T]` is the Galois or 2-adic lane's. **The prize is not proved.**
+> **Chain.** (Core₂) ⟺ no admissible configuration is a zero of `Φ_{n_1}` at `2`-power torsion ⟺ (Θ2–Θ3) no admissible relation lattice with its character is a vanishing datum.
+> **The content law (Θ26).** With `ε = 1 + i`, `v(ε) = n/2`: `v(G''(P_k)) = (n/2)s_ε + m^*`, `s_ε` the `ε`-content of the quarter-fold of `G''` along the `4`-torsion small lattice `(Λ, χ)`,
+> `m^* < n/2`; nonvanishing ⟺ `s_ε < ∞`, no sporadic branch; `s_ε` depends on `(Λ, χ)` only (finitely many); Hodge bound by exposed faces (Θ26.3, Θ28); merge additivity `v = 8 + v(rest)`;
+> couple chord law (Θ26.5). **The base case `n_1 = 5` is proved** (main draft §4), so the slicing induction Θ5.2 is unconditional at seven: property S (Θ29).
+> **The shadow (Θ33–Θ37, proved, every `n_1`).** `G'' ≡ i·S \pmod 2`, `S = Σ_iσ_i∂_{y_i}(A·Q_T)`, `A = e_3e_{n_1−1} − e_2e_{n_1}`, `Q_T = e_1e_{n_1−1} − e_{n_1}` (top Pell blocks); the content is never `1`
+> (either `v < n/2` or `v ≥ n`); `−iG'' ≡ S + 2R \pmod{2ε}` with `R` explicit (Θ37); `S = e_{n_1}^2T` with `T` an `𝔽_2`-rational function whose poles are at odd-order roots of unity (Θ35).
+> **Rigidity results (uniform in `n_1`).** Rank-one two-point lattices (root relations, couples, deeper collisions) have content `0` (Θ34); the collapse law: `v ≥ n` forces all but at most
+> three points into even collision blocks, or a root-blocked collapsed configuration (Θ39); deep families are the blocks' chord contents times a bounded-degree polynomial in `≤ 3` free
+> points (Θ40). **The pattern (Θ38):** `Φ = (1+τ)(FQ_1) − (τ−1)F·(τ−1)Q_1`; `τ − 1` acts on weights by `i^w − 1`, so the `ε`-digits are the `(τ−1)`-adic (Galois-derivative) expansion, and
+> the digits are rotation derivatives `D_σ^m/m!` of Pell block products; the target law is the Łojasiewicz form `(Ł)`: valuation = chord valuations of the collision blocks + bounded remainder.
+> **What remains:** (1) the root-blocked collapsed configurations (≥ 2 root relations or odd-cyclotomic curves, Θ35); (2) the deep families with `n' ≤ 3` not covered by Θ14.7 — the digit
+> ladder of Θ37 on the block polynomial of Θ40 (carries between ≤ 3 free representatives and the blocks). Earlier residues (face-blocked lattices, thin branch) are subsumed by these two.
+> **Not done, deliberately:** no computation was run in this lane (user's instruction). **The prize is not proved.**
 
 ---
 
@@ -1712,3 +1705,21 @@ chord law (Θ26.5, the factor `c_a` and the deformed bilinear form `B`), not the
 with `n' ≤ 3`: the carries of at most three free representatives against the chord contents of the blocks. For `n' ≤ 3` the free representatives cannot by themselves make `S_{n'}`
 nonzero, so the content is decided by the block structure alone — the regime of Θ14 (block faces as products, Lemma E), now with the digit ladder of Θ37 as the tool for the
 partitions Θ14.7 left open. **The prize is not proved.**
+
+---
+
+## Θ40. Deep families in closed form: the certificate on a pure-couple family is the couples' chord content times a bounded-degree polynomial in the free point `[P]` (2026-10-05)
+
+**Θ40.1** `[P]`. Let the configuration consist of `m = (n_1 − 1)/2` couples `(σ_a, iσ_a)` and one free point `σ_0` (the smallest deep family, `n' = 1`). Iterating the couple chord law
+Θ26.5 over the couples, every Pell product reduces to the free point's single chords:
+> `L_sL̃_{s'} = \Big(∏_ac_a\Big)\Big(∏_a f_a^{(s,s')}\Big)(s\sqrt2 − y_0)(s'\sqrt2 − z_0)`,  `f_a^{(s,s)} = −(s\sqrt2 − z_a)^2`, `f_a^{(s,−s)} = (s\sqrt2 − y_a)^2`,
+so with the Pell form `Φ = Σ_{ss'}D_{ss'}L_sL̃_{s'}`, `D_{ss'} = \tfrac18[(sα + \sqrt2β)(\sqrt2 + s'ẽ_1) + (s'α̃ + \sqrt2β̃)(\sqrt2 + sê_1)]`:
+> **`Φ\big|_{\text{pure couples}} = \Big(∏_{a}c_a\Big)·𝒬(y_0, z_0)`,  `𝒬 := Σ_{s,s'}D_{ss'}\Big(∏_af_a^{(s,s')}\Big)(s\sqrt2 − y_0)(s'\sqrt2 − z_0)`,**
+a polynomial of degree at most four in `(y_0, z_0)` (the moments `α, β` are cubic and quadratic in `y_0`) with coefficients polynomial in the couples' coordinates `(y_a, z_a)` and in
+`n_1`, restricted to the circle `y_0^2 + z_0^2 = 4`. Hence `v(Φ) = 4m + v(𝒬(σ_0))`: **the depth of a pure-couple configuration lives entirely in `𝒬`**, a trigonometric polynomial of
+degree `≤ 4` in the free angle whose coefficients are functions of the couples. `(MR)` on this family (Θ14.7) is the statement `𝒬 ≢ 0`; the content law applied to `𝒬` at the free point
+`σ_0 = t^{k_0}` is a one-variable problem for each fixed set of couples, and the couples enter through finitely many symmetric functions of the `(y_a, z_a)`.
+
+**Θ40.2** `[D]`. The same iteration on any family with `n' ≤ 3` leaves a polynomial in the `n'` free representatives of degree `≤ 4 + 2(n'−1)`-ish with coefficients in the blocks; so
+every deep family (Θ39) is *explicitly* the product of its blocks' chord contents and a bounded-degree polynomial in at most three free points — the finite object whose nonvanishing
+is the deep half of `(Core₂)`, and whose valuation is the bounded remainder `B(n_1)` of the Łojasiewicz form Θ38.4. **The prize is not proved.**

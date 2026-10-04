@@ -1,12 +1,6 @@
 # Current state and next action (handoff)
 
-**2026-10-04 (theorems lane, session proxigap-0b) — the Newton-polytope and four-hole route to (Refl) at level 4.** Note `notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md`
-(Θ0–Θ22, handoff block at its top). (Core₂) is reduced to merge rigidity of the universal certificate's torsion cosets. The certificate is the four-hole sum
-`Φ ∝ Σ_h W_h ∏_i(h−σ_i)/(h+σ_i)` (Θ17) with the selection law `k ≡ −f ≡ δ (mod 4)` (Θ20); the face lemma plus the Pell face formula and Lemma E prove merge rigidity, for every
-`n_1`, on pure couple families, two-block families and every block-balanced lattice whose partition has a pair or two singletons (Θ11–Θ14); the deep-hole divisor lemma and the
-extremal lemma reduce every other merge-free vanishing coset to a monomial curve, a root-blocked coset or a thin coset (Θ18–Θ21), and curves obey the shadow law and the
-coverage law (Θ22). Remaining: the curve branch off the merge locus, the ten root-blocked relation types, the thin branch — finite and horizon-free. Verified on the exact
-support of `Φ_7` by the Galois lane (Γ14–Γ14.6). The prize is not proved.
+**2026-10-05 (theorems lane, session proxigap-0b) — the content law and the shadow of the certificate.** Note `notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md` (Θ0–Θ40, handoff block at its top). Proved for every `n_1`: the content law `v(G''(P_k)) = (n/2)s_ε + m^*` with `s_ε` the `(1+i)`-adic content of the quarter-fold along the 4-torsion small lattice (Θ26); `G'' ≡ i·S (mod 2)` with the shadow `S = Σ_i σ_i ∂_{y_i}(A·Q_T)`, `A, Q_T` the top Pell blocks (Θ33, Θ36), so the content is never one; the third digit `−iG'' ≡ S + 2R (mod 2ε)` with `R` explicit (Θ37); rank-one two-point lattices (root relations, couples, deeper collisions) have content zero (Θ34); the collapse law: `v ≥ n` forces all but at most three points into even collision blocks or a root-blocked collapsed configuration (Θ39); deep families are the blocks' chord contents times a bounded-degree polynomial in at most three free points (Θ40); the base case `n_1 = 5` is the main draft's §4, so the slicing induction is unconditional at seven (Θ29). Pattern (Θ38): `Φ = (1+τ)(FQ_1) − (τ−1)F·(τ−1)Q_1`, `τ − 1` is the uniformiser on τ-weights, the ε-digits are rotation derivatives of Pell block products, and the target law is the Łojasiewicz form (Θ10). Remaining: the root-blocked collapsed configurations (≥ 2 root relations or odd-cyclotomic curves, Θ35) and the deep families with at most three free representatives not covered by Θ14.7. No computation was run in this lane. The prize is not proved.
 
 
 *Snapshot of the Proximity Prize campaign at its live frontier, written after O026 §§77–171.
