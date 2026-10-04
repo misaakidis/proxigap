@@ -451,6 +451,25 @@ couple deformations to vanish, which is a polynomial condition on the degenerate
 coincidence without symmetry": the only way to cancel many digits is to be close to a symmetric configuration, closeness is measured in half-folds by the
 couples, and a non-degenerate configuration is at a positive distance.
 
+**Γ11.3' The expansion computed** `[T]` (`expand.py`: the certificate `G = Q_2(y)Q_1(w) + Q_2(w)Q_1(y) + 12Q_1(y)Q_1(w)`, `w = iz = τy`, expanded in a formal
+scale `λ` on the displacements, exactly, in `ℤ[ζ_{128}]`). On the fold of Γ3: `G_0 = G_1 = 0`; `v(Q_{1,k}) = 54, 82, 118, 146` and `v(Q_{2,k}) = 90, 110, 122, 150, 186, 214`
+for `k = 1, 2, …` (orders spaced by `28`–`36`, half a fold); and
+> `v(G_k)`, `k = 2 … 10`: **even lift: `244, 228, 268, 284, 316, 356, 396, 412, 444`; odd lift: `228, 228, 268, 284, 316, 356, 396, 412, 444`.**
+So the parity acts on the **second order only** (`v(G_2(even) ∓ G_2(odd)) = 228`, all higher orders agree to `252` and beyond): even parity has an internal
+cancellation of `G_2` to `244`, odd parity does not, and then `G_2` ties with `G_3` at `228`, the pair cancels to the level `268` of `G_4`, ties again, and the sum
+stops at `276 = v(G'') + 64`. Flipping couple `B`, or both `A` and `C`, changes nothing. **The near-certificate is a two-stage tie between consecutive orders of the
+half-fold expansion**, and an exact certificate would need the cascade to run through all nine orders. Since `Q_1(D_0) = Q_2(D_0) = 0`, the pure second derivatives
+vanish and `G_2 = Σ_{c,c'}M_{cc'}δ_cδ'_{c'}` with `M_{cc'} = p_cq'_{c'} + p'_{c'}q_c + 12q_cq'_{c'}` in the first derivatives `q_c = ∂Q_1/∂(\text{second point of } c)|_{D_0}
+= (2 − y_{c'}^2)(2 − y_{c''}^2)(y_L^2 − y_c^2)` (checked) and `p_c = ∂Q_2|_{D_0}`, primes on the sine side: a `3 × 3` bilinear form in the couples' displacements whose
+entries are three-point quantities.
+
+**Γ11.3'' Where the parity sits in `G_2`** `[T]` (`second.py`). The bilinear form reproduces `v(G_2) = 244 / 228` exactly. Its diagonal vanishes identically
+(`M_{cc}δ_cδ'_c = 0` for every couple: a shadow identity), the square's own cross terms `(A, C) + (C, A)` have valuation `252` in **both** parities, and the four
+terms coupling the square to the third couple `B`, each of valuation `128`, sum to `244` (even) or `228` (odd). So the parity is not the phase of the square's cross
+term (that was my guess in Γ11.3); it is **the relative phase of the two square couples' couplings to the rest of the configuration**: `δ_C/δ_A` is the eighth
+turn `ω` for equal orientations and `ω^{−1}` for opposite ones (`(1 + ε_Ci)/(1 + ε_Ai) ∈ \{1, −i\}` and `σ_C = ωσ_A`), a mirror image, which is the centred/uncentred
+distinction of Γ10.4 seen from the shadow. The first derivatives at `D_0` have `v(q_A, p_A) = (28, 40) = v(q_C, p_C)`, `v(q_B, p_B) = (20, 56)`, equal on the sine side.
+
 **Γ11.4 What to do next, concretely** `[D]`. (a) Compute the first two non-vanishing orders of the expansion of Γ11.3 for the fold of Γ3 symbolically (the
 derivatives at `D_0` are three-point quantities) and check that they reproduce `164` (even) and `196` (odd) with the parity as the phase `±2i` against `2`. (b) Prove
 the general bound (i) by showing the order-`k` coefficient at `D_0` has Boolean valuation at least that of the order-`(k+1)` coefficient minus half a fold — a

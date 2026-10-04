@@ -33,6 +33,9 @@ Exact arithmetic over Z[i] except where stated; the folded census works modulo 2
  (i) [P]+[T] the Cayley structure (draft Gamma10): the chord ratio of a 16-gon point around s is the product of the Cayley transforms of its two
      neighbours at +-pi/4; the unit u = L+/L- of every transversal is a perfect square, equal to ((y - alpha)/(y + alpha))^2 at y = y(s)
      (symmetric dressing of s), at tau y (dressing of i s) or at y(omega s) (odd spin); the 16-gon cosines satisfy prod (c - c_j) = c^4 - 4c^2 + 2 + kappa.
+ (j) [T] the half-fold expansion (draft Gamma11.3'): the certificate expanded around its degenerate shadow (couples -> antipodal pairs) in the
+     displacements delta_c in (1+i) vanishes to second order, its orders have valuations 244,228,268,284,316,... (even sheet parity) and
+     228,228,268,284,316,... (odd): the parity acts at the second order only, and the odd lift's near roots are the tie of orders 2 and 3.
 
 Nothing here bounds anything at the prize parameters.  The prize is not proved.
 """
@@ -480,6 +483,41 @@ def main():
     Ec = resym(cs); kappa = ring_add(rmono(200), rmono(-200))
     assert not any(Ec[1]) and Ec[2] == [-4] + [0] * 63 and not any(Ec[3]) and Ec[4] == ring_add([2] + [0] * 63, kappa), "W(c)"
     print(f"(i) rho(sigma zeta^j) = psi(j-2) psi(j+2); u(T) is the square of the 16-gon Cayley transform at sigma, i sigma or omega sigma; W(c) = c^4 - 4c^2 + 2 + kappa   [{time.time()-t0:.0f}s]")
+    # (j) the half-fold expansion (draft Gamma11.3'): G expanded around the degenerate shadow in a formal scale on the displacements delta_c = y_c + eps_c w_c,
+    #     delta'_c = w_c - eps_c y_c (w = i z): orders 0, 1 vanish; v(G_k) = 244,228,268,... (even) and 228,228,268,... (odd); parity only at order 2
+    DEG = 10
+    def P_(c): return [c] + [[0] * 64] * DEG
+    def padd(f, g, s_=1): return [ring_add(a_, b_, s_) for a_, b_ in zip(f, g)]
+    def pmul(f, g):
+        h = [[0] * 64 for _ in range(DEG + 1)]
+        for i_, a_ in enumerate(f):
+            if not any(a_): continue
+            for j_, b_ in enumerate(g):
+                if i_ + j_ > DEG: break
+                if any(b_): h[i_ + j_] = ring_add(h[i_ + j_], ring_mul(a_, b_))
+        return h
+    def pscal(f, c): return [[c * x for x in a_] for a_ in f]
+    def pesym(xs):
+        e = [P_([1] + [0] * 63)]
+        for x in xs: e = [e[0]] + [padd(e[k], pmul(e[k - 1], x)) for k in range(1, len(e))] + [pmul(e[-1], x)]
+        return e
+    def pQs(xs):
+        e = pesym(xs); a_ = P_([0] * 64); b_ = P_([0] * 64)
+        for j_ in range(4): a_ = padd(a_, pscal(e[2 * j_], 2 ** (3 - j_))); b_ = padd(b_, pscal(e[2 * j_ + 1], -(2 ** (3 - j_))))
+        return padd(pmul(e[1], a_), b_), padd(pmul(e[3], a_), pmul(e[2], b_))
+    def yz(k): return ring_add(rmono(k), rmono(-k)), ring_add(rmono(k + 32), rmono(32 - k), -1)
+    def expansion(eps):
+        ys = []; ws = []
+        for k, e_ in zip((1, 17, 5), eps):
+            y_, w_ = yz(k); dy = ring_add(y_, w_, e_); dw = ring_add(w_, y_, -e_)
+            ys += [P_(y_), [[-c for c in y_], dy] + [[0] * 64] * (DEG - 1)]; ws += [P_(w_), [[-c for c in w_], dw] + [[0] * 64] * (DEG - 1)]
+        y_, w_ = yz(9); ys.append(P_(y_)); ws.append(P_(w_))
+        Q1y, Q2y = pQs(ys); Q1w, Q2w = pQs(ws)
+        G_ = padd(padd(pmul(Q2y, Q1w), pmul(Q2w, Q1y)), pscal(pmul(Q1y, Q1w), 12))
+        return [ring_val(c) for c in G_]
+    assert expansion((1, 1, 1)) == [None, None, 244, 228, 268, 284, 316, 356, 396, 412, 444], expansion((1, 1, 1))
+    assert expansion((1, -1, 1)) == [None, None, 228, 228, 268, 284, 316, 356, 396, 412, 444], expansion((1, -1, 1))
+    print(f"(j) half-fold expansion around the degenerate shadow: orders 0,1 vanish, v(G_k) = 244,228,268,284,... (even) and 228,228,268,284,... (odd): the parity acts at order 2 only   [{time.time()-t0:.0f}s]")
     print("O026fz: all checks passed. Nothing here bounds anything at the prize parameters; the prize is not proved.")
 
 if __name__ == "__main__":
