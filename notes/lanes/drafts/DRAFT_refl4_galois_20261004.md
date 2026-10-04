@@ -805,7 +805,7 @@ of the `64`-gon, which is (Core₂) there in one more form. **The prize is not p
 
 **Γ7.2 Open steps, in the order I would take them.**
 1. *Block-balanced faces of `𝒩(Φ_7)`* (theorems lane Θ14, done in Γ14.6 as far as a probe goes): the same-sign faces are products of merge binomials and block
-   symmetric functions; the opposite-sign faces carry irreducible factors (`42`, `652` terms) with no admissible root-of-unity family of order `≤ 16` in their zero sets.
+   symmetric functions; the opposite-sign faces carry irreducible factors (`42`, `652` terms) with no admissible root-of-unity family in their zero sets up to order `16` for the `42`-term factor and only up to order `8` for the `652`-term one (depth-`8` couples on the `(1,1,1,1,−1,−1,−1)` face are not yet covered; a `16`-th-root probe of that factor is `3·16^6` patterns, about half an hour).
    Remaining: the general subtorus case for those factors (the antipodal theorem applied to their monomial structure), and Θ15's `c, c'` from the degree-`3` factor.
 2. *Edges of `𝒩(Φ_7)`*: expose with lattice directions, record lattice length and edge polynomial, check divisibility by `u^m − ε` for `m ≤` length; the only
    uncovered lattices are those whose rational span contains a non-pair edge direction.
