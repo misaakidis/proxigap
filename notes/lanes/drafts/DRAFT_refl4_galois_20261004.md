@@ -470,6 +470,28 @@ term (that was my guess in Γ11.3); it is **the relative phase of the two square
 turn `ω` for equal orientations and `ω^{−1}` for opposite ones (`(1 + ε_Ci)/(1 + ε_Ai) ∈ \{1, −i\}` and `σ_C = ωσ_A`), a mirror image, which is the centred/uncentred
 distinction of Γ10.4 seen from the shadow. The first derivatives at `D_0` have `v(q_A, p_A) = (28, 40) = v(q_C, p_C)`, `v(q_B, p_B) = (20, 56)`, equal on the sine side.
 
+**Γ11.5 Octaves and induction: what holds and what does not** `[T]`/`[P]`/`[X]` (`induct.py`). *Asked to attempt octaves and recursion.* Two inductions
+were tried.
+(a) **Induction on the number of pairs through the zeroth order** `[X]`. Since `G''(D_0) = ∏_c(−c_c^2)·G''(ℍ')` exactly (`ℍ'` the reduction, `c_c` the merged
+cosines), one hopes `v(G''(ℍ' ∪ \text{couple})) = 8 + v(G''(ℍ'))` when `ℍ'` is non-degenerate. False: on eight random five-point `ℍ'` plus a couple at horizon `64`
+the difference is `8, 8, 8, −16, −8, 0, 32, 40`. The zeroth order (`8c + v(G''(ℍ'))`) and the first order (`34 + v(∂G''(D_0))`, with `Q_1(w)(D_0) ≠ 0` now) are of
+the same size and mix; the expansion separates orders cleanly only when the reduction is degenerate (`n_1' ≤ 3`), which is the family of the near-certificates.
+The orientation of the added couple does not matter (`92` both ways).
+(b) **The octave law for the sheets on the first digit** `[P]`+`[T]`. Modulo `2` a sheet flip multiplies `y_i` by `t^n = (1 + x)^n ≡ 1 + x^n`, hence
+> **`\bar G(b) ≡ \bar G_0 + x^n Σ_i b_i\,\bar D_i\bar G_0 \pmod{x^{2n}}`**, `D_i = y_i∂/∂y_i`, the same Euler operators as in the mod-`4` law of Γ8.4
+(and modulo `4` the flip is `1 + 2x^{n/2}·u + x^n`: the same correction enters digit `r` at degree `n/2^{r−1}`, one octave lower per digit — the staircase of
+68.1 as a statement about one polynomial). So the first digit at degrees `[n, 2n)` is the fold's shadow plus one octave times the sheet derivatives. On the fold of
+Γ3: `\operatorname{ord}\bar G_0 = 164`; `\operatorname{ord}(\bar D_i\bar G_0) = 100` for each of the four square points, `132` for the couple's two, `180` for the lone
+point; flipping a square point gives `\operatorname{ord}\bar G(e_i) = 212, 228, 196, 196`, the others leave `164`. **The Boolean form of the parity law:
+`x^n\bar D_i\bar G_0 ≡ \bar G_0 \pmod{x^{h_2 + n}}` for every point of the square** — the Euler derivative of the shadow along a square point, shifted by one octave,
+reproduces the shadow to `32` digits beyond its order (`196 = h_2 + n`), and the odd lifts' Boolean order is pinned at or above `h_2 + n` because of it. This is
+the first-digit shadow of Γ8.4's `2(D_kr)^+ ≡ −r^+`, now a purely Boolean (Lucas) identity in `𝔽_2[x]` about one fold, and the natural object for an octave
+induction: the sheet-correction polynomial `\bar D_i\bar G_0` is a property of the fold, and a tie at horizon `n` is the resonance `\operatorname{ord}\bar D_i\bar G_0 = w_0 − n`.
+(c) **Bounding the cascade (peer lane's idea, recorded)** `[D]`. Two lattices of orders meet in a tie: the displacement orders of Γ11.3' (spacing `≈ n/2 + 2`) and
+the universal half-fold digits of `2/π^n = −1 + aπ^{n/2} + bπ^{5n/4} + …` (spacing `3n/4, n/2, 3n/8, …`); the `+2` drifts the configuration's orders off the universal
+ones by two per stage, so coincidences at consecutive stages can only persist for a bounded number of stages. Making it precise on the closed form of `M_{cc'}`
+is the finite check per stage that would bound the cascade length `L` in `v(G'') ≤ w_0 + L·n/2`.
+
 **Γ11.4 What to do next, concretely** `[D]`. (a) Compute the first two non-vanishing orders of the expansion of Γ11.3 for the fold of Γ3 symbolically (the
 derivatives at `D_0` are three-point quantities) and check that they reproduce `164` (even) and `196` (odd) with the parity as the phase `±2i` against `2`. (b) Prove
 the general bound (i) by showing the order-`k` coefficient at `D_0` has Boolean valuation at least that of the order-`(k+1)` coefficient minus half a fold — a
