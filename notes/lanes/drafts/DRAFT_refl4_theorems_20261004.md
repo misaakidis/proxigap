@@ -1626,3 +1626,32 @@ the tie-free formula `v = ns + ω` of L11: the first fold is all or nothing. (ii
 **Θ36.3 Reading** `[D]`. The natural object is `−iG''`, whose first two digits are integers: the certificate is, modulo `2`, the unit `i` times an integer polynomial. The
 collision-type lattices of Θ35.3 are those on which the shadow folds to zero, and there the content jumps straight to two; the near-certificates (`v > 3n`) sit at content six or more.
 **The prize is not proved.**
+
+---
+
+## Θ37. The third digit: `−iG'' ≡ S + 2R \pmod{2ε}` with `R` explicit `[P]` (2026-10-05; general, no cases)
+
+**Θ37.0 Signed blocks.** Keep the integer signs now: `A := e_3e_{n_1−1} − e_2e_{n_1}`, `Q_T := e_1e_{n_1−1} − e_{n_1}` (top blocks), `A' := e_3e_{n_1−3} − e_2e_{n_1−2}`, `Q' := e_1e_{n_1−3} − e_{n_1−2}`
+(second blocks), so that `F ≡ A + (n_1−1)Q_T + 2A'` and `Q_1 ≡ Q_T + 2Q' \pmod 4` (Θ27.0(a)); `S := Σ_iσ_i∂_{y_i}(AQ_T) ∈ ℤ[σ^{±1}]` the integer shadow; `D_σ := Σ_iσ_i∂_{y_i}`.
+
+**Θ37.1 Theorem** `[P]`. Modulo `2ε = ε^3`,
+> **`−i\,G'' ≡ S + 2R`,  `R := (1 + D_σ)(AQ' + A'Q_T) + W_2 + W_3 + [n_1 ≡ 3 \ (4)]\,Q_T^2 \pmod 2`,**
+> `W_2 := A·\tfrac{D_σ^2}{2}Q_T + Q_T·\tfrac{D_σ^2}{2}A`,  `W_3 := [n_1 ≡ 1\ (4)]\,Q_T·D_σA + [n_1 ≡ 3\ (4)]\,A·D_σQ_T`.
+*Proof.* The expansion of Θ36.1 to `O(ε^3)`, with `v_i = y_i + iεσ_i + iε^2σ_i^{−1}` exact and `D_k = E_k + iεE_k' + ε^2E_k'' + …`. Integer polynomials are reduced modulo `4`
+(`(ε^3) ∩ ℤ = 4ℤ`), and in `ℤ[i]/ε^3`: `2 ≡ ε^2`, `−1 ≡ 1 + ε^2`, `i ≡ 1 + ε + ε^2`. Term by term: `FQ_1 ≡ AQ_T + (n_1−1)Q_T^2 + 2(AQ' + A'Q_T)`;
+`iD_1(FQ_1)/ε ≡ −S − 2D_σ(AQ' + A'Q_T) − εS''` (`εX ≡ 0` as in Θ36, `S'' ≡ S \bmod 2`); `i(FD_2Q_1 + Q_1D_2F) ≡ i\,c_1AQ_T + ε^2W_2` with `c_1 = n_1^2 + n_1 + 1 \bmod 4`, the
+`E_2'`-term and the `Σσ_i^{−1}y_j∂_i∂_j`-term being even (coefficients `n_1 ∓ 1`) and `E_2'' = iΣσ_i^{−1}y_j∂_i∂_j − D_σ^2/2`; `iε(FD_3Q_1 + Q_1D_3F) ≡ (ε^2 − ε)AQ_T + ε^2W_3`, from
+`E_3 = \binom d3` and `E_3' = \binom{d−1}{2}D_σ` (the derivative of `D_3` in `v_j` is `D_2∂_j`), the parities of `\binom{n_1∓1}{2}` giving the two cases of `W_3`; `iε^2(FD_4Q_1 + Q_1D_4F) ≡ ε^2[n_1 ≡ 3]AQ_T`
+(`\binom{n_1}{4} + \binom{n_1+2}{4} ≡ \binom{n_1}{2}`). The `AQ_T`-coefficient `1 + ic_1 + ε^2 − ε + ε^2[n_1≡3]` is `≡ 0 \bmod ε^3` in both residue classes of `n_1 \bmod 4`; `−S − εS'' ≡ (ε − 1)S = iS`;
+and `(n_1−1)Q_T^2 ≡ ε^2[n_1 ≡ 3]Q_T^2`. Hence `G'' ≡ iS + ε^2R`, and `−iε^2 = 2`. ∎
+
+**Θ37.2 Consequences** `[P]`. (i) The first three `ε`-digits of `−iG''` are `(S, 0, R)` modulo the carries of `S`: on a coset where the integer shadow folds to `2C` (content `≥ 2`),
+the content is `≥ 3` iff **`C + \text{fold}(R) ≡ 0 \pmod ε`**, with `C` the vector of half coset sums of `S`. (ii) `R` is built from the same two blocks as `S` plus the second blocks
+`A', Q'` (the next `2`-adic layer of the Pell ladder, Θ27.0(a)), and from the second-order operator `D_σ^2/2 = Σ_{i<j}σ_iσ_j∂_i∂_j + Σ_iσ_i^2\tfrac{∂_i^2}{2}` — the collision term
+`Σ_{i<j}σ_iσ_j∂_i∂_j` is the first place in the digit expansion where two points interact beyond the symmetric functions. (iii) The dependence on `n_1 \bmod 4` enters only through
+`W_3` and the `Q_T^2` term, i.e. through the quarter turn of the hole square (`i^{n_1}`): the two residue classes are the two chiralities of Θ27.1.
+
+**Θ37.3 Where this leaves the collision-type leg** `[D]`. On a collision-type coset (Θ35.3) the shadow folds to zero and `S = 2C` with `C` the carry; the next condition for a vanishing
+datum is `C + \text{fold}(R) ≡ 0`, one more identity over `𝔽_2`, with `R` explicit above. The same expansion gives every further digit (`O(ε^{k})` for the `k`-th), each a fixed
+`𝔽_2`-polynomial in the blocks `A, Q_T, A', Q', …` and the operators `D_σ^k/k!`; the ladder is therefore a *finite recursion with explicit rungs*, uniform in `n_1`, and the horizon enters
+only through how many rungs the content can climb (`≤ 2\log_2\|Φ\|_∞`, Θ6.1). **The prize is not proved.**
