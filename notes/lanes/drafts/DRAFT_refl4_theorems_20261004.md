@@ -1035,3 +1035,25 @@ branch: cosets where every moving point satisfies `σ_jσ_k = σ_i^4` with other
 of Θ14 applies to it directly (the near-certificate family is its first instance, closed by Θ11.7 and 11.9). (c) The thin branch: dimension `≤ 3`, at most two free points; here the
 four-hole law is a rational identity in `≤ 3` variables whose denominators are explicit, and the pole argument of Θ18.1 applied to the free points reduces it to curves. Each of
 (a)–(c) is a finite symbolic statement independent of the horizon; (b) and (c) are also independent of `n_1` beyond the block sizes `≤ 8`. **The prize is not proved.**
+
+## Θ20. The complete selection law, and the kill in sign form `[P]` (2026-10-04, last)
+
+**Θ20.1 Hole choices and the two congruences** `[P]`. Expand each factor of `D(h)^2D(ih)D(−ih)` as `(h' − σ_i)`: a monomial of `Π` chooses, in each of the `4n_1` slots, either
+`−σ_i` (degree `1`) or the hole (`h`, `ih` or `−ih`: one power of `h` and a phase `±i`). With `k` hole choices and a prefactor monomial of hole-frequency `f` and signed degree
+`δ`, the `σ`-degree of the product is `δ + 2n_1 − k` (after `σ^{−2}`), the hole sum is `Σ_hh^{k+f} = 4ζ_8^{k+f}[k + f ≡ 0 \ (4)]`, and `Φ = Π − τΠ` keeps degree `≡ 2 \pmod 4`. Hence
+> **a monomial of `Φ` arises from `(f, δ, k)` only if `k ≡ −f ≡ δ \pmod 4`:** the number of hole choices, the negative hole-frequency and the signed degree of the prefactor monomial
+> agree modulo `4`.
+Consequences: of `Ξ_2 = αẽ_1 + α̃ê_1` (`f = ±2`) only the monomials of signed degree `≡ 2 \pmod 4` ever contribute; of `Ω` (`f = +1`) only those of degree `≡ 3`, of `Ω'` (`f = −1`) only
+degree `≡ 1`; of `2(β + β̃) = 4(Σ_{i≠j}σ_i/σ_j + n_1 − 1)` (`f = 0`) everything, with `k ≡ 0 \pmod 4` hole choices.
+
+**Θ20.2 The kill in sign form** `[P]`. In a direction with signs `ε`, the top monomials of `Ξ_2` are `u_Ju_j` over maximal-weight triples `J` and top points `j`, with coefficient
+`i\,(ε_j − ε_J)`, `ε_J := ∏_{j'∈J}ε_{j'}` (from `e_3(y)^{top}e_1(z)^{top} − e_3(z)^{top}e_1(y)^{top}` with `z^{top} = iεu`). Their signed degree is `Σ_Jε + ε_j`, which is `≡ 2 \pmod 4` exactly when
+`ε_j ≠ ε_J`. So **the top face of `Φ` in a direction survives iff some maximal triple `J` and top point `j` have `ε_j ≠ ε_J`** — for a single top block of size `≥ 3`, `J ⊂ T_1 ∋ j`
+gives `ε_J = ε_j`, killed; for a top pair `T_1 = \{j, j'\}` and third point `j''`, `ε_J = ε_{j''}` against `ε_j`: survives iff the pair and the third point have opposite signs; for
+three singletons, iff the second and third have opposite signs — Θ14.7 in one line, with the all-positive direction always killed.
+
+**Θ20.3 What the law determines** `[D]`. The support of `Φ` is the set of exponents `m_W + 2·1 − \text{mult}(S)` over admissible `(f, δ, k)` with the hole-choice multiset `S`, minus the
+exact cancellations between choices sharing an exponent (the pair-swap cancellations of Θ16.3, which are the phases `i^{|S_3| − |S_4|}` and the two copies of `D(h)`); its vertices
+and edges in any direction, and the receded layers of killed directions, are read off by ranking the admissible `(f, δ, k)` by `ℓ`-value — the generic all-positive receded
+vertex is `Ω`'s top `u_1^2u_2` (degree `3`, `f = 1`) with `k = 3` hole choices at the two lightest coordinates, i.e. `(4,3,2,…,2,1,0)`, as found on the exact support. This is the
+general-purpose replacement for every face computation of Θ11–Θ16 and the input for the edge polynomials of Θ18.5. **The prize is not proved.**
