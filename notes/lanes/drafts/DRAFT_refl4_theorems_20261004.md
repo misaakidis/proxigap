@@ -464,3 +464,22 @@ the right side being the pair-correlation of the configuration: `2(|Σ_iσ_i|^2 
 `n + 2\min_{i<l}2^{v_2(d_{il})}` when the minimal rung is attained once (§8.7's `2(λ_1μ_1 − 1)` with its valuation made explicit). This is the sharpest "one real equation"
 form I know: the two defect ratios of the cosine and sine projections must add up to the pair-correlation of the points. Nothing here bounds either side. **The prize is
 not proved.**
+
+**Θ11.6 Calibration against the exact polytope** `[T]` (Galois lane, Γ14, by message; its scratch `newt.py`, `faces7.py`; not run here). The exact support of `Φ_7`:
+`442{,}514` monomials, `|α_i| ≤ 4`, every `Σα_i ≡ 2 \pmod 4`, total degree in `[−14, 14]`, `2325` monomials of degree `14`. **Vertices** (sorted types, each with its
+negative): `(4,3,2,2,2,1,0)`, `(4,3,2,2,2,0,−3)`, `(4,3,2,2,0,−2,−3)`, `(4,3,2,0,−2,−2,−3)`, `(4,3,0,−2,−2,−2,−3)`, `(4,0,−1,−2,−2,−2,−3)`. Reading against Θ11.2: the
+type `(4,3,2,2,2,0,−3)` is my signed vertex `w(ℓ) = (4, 3, −3, 2, 2, 2, 0)` with the two `3`'s of opposite sign (degree `10 ≡ 2`), and the remaining types are its
+sign variants — **the quarter-turn kill rule is confirmed**: no vertex of `𝒩(Φ_7)` has degree `16` (the whole top layer of `𝒩(Π)` with `ε_{(2)} = ε_{(3)}` is killed), and
+in those directions the polytope recedes to **`(4,3,2,2,2,1,0) = w − e_{(3)} − e_{(6)}`** of degree `14`, a vertex I could not derive by hand. The corners `(4,4,…)` and `(4,−4,…)`
+are empty (consistent: `𝒩(Q_2)`'s `(2,2,2)` plus `𝒩(Q_1)`'s `(2)` never gives `(4,4)`), so along every pair direction the polytope recedes from the cube. Faces in directions
+`ℓ ∈ \{−1,0,1\}^7`: `e_1`-face `17{,}898` monomials, `e_1 ± e_2` faces `3{,}112` each; the `e_1`-face polynomial (point `1` at infinity) vanishes iff the other six points contain
+two antipodal pairs — the threshold of `Φ_7` itself, as the bilinear form `\mathrm{in}_{σ_1^4}Φ = −[a'_z(e_2'a' + e_1'b') + a'(e_2'^{z}a'_z + e_1'^{z}b'_z) + 2(n_1−1)a'a'_z]`
+in the other points' Pell data predicts; for `Φ_5` the `e_1`-face (`452` monomials, the cofactor's size) vanishes with one pair.
+Census at `64` (same message): **`v(G'') − P ≤ −4` on all `45{,}760` seven-pair orbits**, `P := Σ_{i<l}2^{v_2(k_i−k_l)}`, the maximum attained on the failing lifts (`v = 228`,
+`P = 232`), `≤ −36` on every passing orbit, and `= +20` exactly for five pairs at `32` and `64`: the Łojasiewicz bound (Ł) of Θ10 holds at `64` with `B(7) ≤ −4`, `B(5) = 20`
+`[T]`. And **the alternating band sum (the trace criterion, Θ8/§97) vanishes on `68` seven-pair orbits at `64`** `[T]`: it is not a universal sufficient condition; the 2-adic
+lane's `328` samples missed these orbits.
+Status of Θ11 after calibration: Θ11.1 (face lemma) and Θ11.5 (edge factors, pure couple families) stand; Θ11.2's vertex structure is confirmed and completed by the receded
+vertex; the next faces to read off the exact support are the two-pair faces (top pair + bottom pair: predicted `(1 + u_{top})(1 + u_{bot})^2`; a pair at positions `(2),(3)`: the
+receded face, unpredicted) and the five-fold-tie face of the near-certificate direction `(a,a,a,a,a,b,b)`, whose cyclotomic factors in the point ratios decide that family at
+every conductor. **The prize is not proved.**
