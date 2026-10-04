@@ -7,24 +7,28 @@ induction, and take the limit at the prime as a series. **Symbolic only; nothing
 **The prize is not proved.***
 
 
-> ## Handoff (2026-10-04, end of the theorems lane's session) — read this first
+> ## Handoff (2026-10-04, end of the theorems lane's session; refreshed after Θ22) — read this first
 >
 > **Chain.** (Core₂) ⟺ no admissible configuration is a zero of the universal certificate `Φ_{n_1}` at `2`-power torsion ⟺ (Θ2–Θ3) no admissible relation lattice
 > `Λ_k = \{γ : γ·k ≡ 0 \bmod n\}` with its sign character is a *vanishing datum* (`Φ ≡ 0` on the torsion coset it cuts out). **Merge rigidity (MR)** = every vanishing datum
-> is a merge/collision component. (MR) ⟹ (Core₂) at every horizon; the horizon only enters through the isolated-point bound `n \mid [ℤ^{n_1} : Λ_k^{sm}]` (Θ4.2).
-> **Tool.** The face lemma (Θ11.1): `Φ ≡ 0` on a coset ⟹ every face polynomial of the Newton polytope in a direction orthogonal to the lattice vanishes there. The face
-> polynomials are explicit from the Pell expansions and factor into block symmetric functions (Θ14.2); their zeros at roots of unity are listed by the antipodal theorem
-> and Kronecker (Θ11.9, Θ14.6). **Proved, for every odd `n_1`:** pure couple families (Θ11.5), two-block families (Θ11.7, 11.9), and every block-balanced lattice whose
-> couple partition contains a pair or two singletons (Θ14.7); Lemma E — `e_1, e_2, e_3` never vanish on Klein-free subsets of `μ_{16}`, the only blocks that can occur (Θ14.6).
-> **Verified on the exact support of `Φ_7`** by the Galois lane (Γ14, Γ14.5): the vertex structure and kill rule (Θ11.2, 11.6), the two-block face `2(1+u)(1+u')^2`, the
-> three-dimensional couples-plus-lone-point family nonzero on all `32` sign cosets.
-> **Remaining for (MR), both finite and symbolic, on the same Pell expansions:** (a) the *receded face* in a killed direction — needed for partitions with no pair and at most
-> one singleton (for `n_1 = 7`: `4+3`, `3+3+1`; `6+1` is settled by the point-at-infinity face [T]); the Galois lane's killed-tie extractions all gave merge factors, so the
-> expectation is that the second layer is again a product of merge factors and block `e_k`'s with `k ≤ 4`, which Lemma E's method decides; (b) lattices with
-> `\dim Λ^⊥ <` number of blocks (linked relations fix the block order and signs), where the same two formulas apply with no choice. With (a) and (b), (MR_{n_1}) holds for
-> every `n_1` and every lattice, and (Core₂) at every horizon follows. **Independent of all this:** Θ12 (the lifts of a fold are a Walsh transform; two-element monomial
-> classes give a linear system over `𝔽_2` for certificate lifts) and Θ13 (the needed value is `−½Σc_i − Ξ`; (Refl‑4) ⟺ `Ξ(y)+Ξ(z) ≠ 0`).
-> **Not done, deliberately:** no computation was run in this lane (user's instruction); every `[T]` above is the Galois or 2-adic lane's. **The prize is not proved.**
+> is a merge/collision component; (MR) ⟹ (Core₂) at every horizon, the horizon entering only through the isolated-point bound `n \mid [ℤ^{n_1} : Λ_k^{sm}]` (Θ4.2).
+> **The law (Θ17).** `Φ_{n_1} = −(i^{n_1}/8)(∏c_i)\,Σ_{h^4 = −1}W_h\,ρ(h)`, `ρ(h) = ∏_i(h − σ_i)/(h + σ_i)` (half-angle tangents from the four deep holes), `W_h` a degree-two
+> trigonometric polynomial in the hole built from the first three moments of the cosine and sine projections; selection law (Θ20): a monomial comes from `(f, δ, k)` only if
+> `k ≡ −f ≡ δ \pmod 4`; the quarter-turn kill in sign form: the top face survives iff some maximal triple `J` and top point `j` have `ε_j ≠ ε_J`.
+> **Faces (Θ11–Θ16, proved; verified on the exact `Φ_7` by the Galois lane, Γ14–14.6).** Face lemma; edge polynomials in pair directions are powers of the merge factor; block
+> faces are products of block symmetric functions; Lemma E (`e_1, e_2, e_3 ≠ 0` on Klein-free subsets of `μ_{16}`, the only blocks that occur); Kronecker closes the modulus-one
+> cases. Hence (MR) for every `n_1` on pure couple families, two-block families (the near-certificate family included) and every block-balanced lattice whose partition has a pair
+> or two singletons (Θ14.7).
+> **The descent (Θ18–Θ22, proved as stated).** Deep-hole divisor lemma: on the divisor where a moving point sits at a hole, three of the four terms vanish and the fourth forces a
+> merge or quarter-turn relation with another point or the vanishing of the antipodal prefactor `W`; `W` has no kill rule, so with three moving points it cannot vanish (Lemma E);
+> a non-couple relation on a divisor is a monomial tie `e_j ≡ λe_i`; the extremal lemma kills quartic ties and leaves only root relations `σ_j^q = cσ_i^p`, `p ≡ q \pmod 4`,
+> `|p| ≤ |q|`, as blockers. So a merge-free vanishing coset is a monomial curve, or root-blocked at every extremal point, or thin (`\dim ≤ 3`). On curves: the shadow law
+> (`G''(t^{a}) ≡ 0 \bmod 2` for the integer exponent vector, the lanes' digit problem with no horizon) and the coverage law (`4|a_i| ≤ 3Σ_j\gcd(4|a_i|, |a_j − a_i|) + \#\{W = 0\}`).
+> No base case at deep holes is needed (unlike a residue-tower approach): merge rigidity is never applied to a frozen divisor.
+> **What remains, all finite, symbolic and horizon-free:** (1) that no integer exponent vector off the merge locus satisfies the shadow and coverage laws (the curve branch; equivalently
+> the edge polynomials of `𝒩(Φ_{n_1})` in non-pair directions have no `2`-power root but `−1`); (2) the root-blocked cosets (ten relation types in the box); (3) the thin branch.
+> **Independent results:** Θ12 (lifts of a fold = Walsh transform; two-classes give an `𝔽_2`-linear system for certificate lifts), Θ13 (the needed value is `−½Σc_i − Ξ`).
+> **Not done, deliberately:** no computation was run in this lane (user's instruction); every `[T]` is the Galois or 2-adic lane's. **The prize is not proved.**
 
 ---
 
