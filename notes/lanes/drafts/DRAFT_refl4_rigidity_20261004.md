@@ -157,7 +157,11 @@ at rung `16`: `1606/1606`), with `((2,2),(2,1))` giving `1` on `1054` rows and `
 has residue `1` after division by `π_m^V`: **a tie of `j` minimal explicit terms keeps the valuation iff `j` is odd; for `j` even the leading
 coefficient is strictly deeper than the minimum.** This is the whole first digit of R4.3: the "units" cannot be chosen, they are all `1`.
 `[T]` every tie in the census is a two-term tie and raised the cofactor valuation (`1057` rows at rung `16`, `11` at `32`, `7` at `8`); the one
-equality case, `[41,109,117,101,29,21,69,65,17]` at rung `16`, is a three-term tie (`56, 56, 56`), as the rule requires. What the rule does
+equality case, `[41,109,117,101,29,21,69,65,17]` at rung `16`, is a three-term tie (`56, 56, 56`), as the rule requires. `[M]` How far an even tie sinks (every even tie of the census, rungs `≥ 16`, `1077` rows): when a third live term sits `g` above the tie
+with `g = 8`, the excess `v_m(Q) − \min − 8(r−1)` is exactly `g` on `1044/1044` rows — the sunk pair hands the valuation to the next explicit
+wall (Lemma 9.2 again), so the second digit is not even visible; when the gap is `≥ 40` or there is no third term, the excess is a genuine
+second-digit quantity, `16` on `9` rows (all with the two tied pairs separated at rung `16`), and `16, 24, 32, 40, 48, 56` scattered on
+`17` rows with the tied pairs separated at rung `8` — no function of the ultrametric alone. What the rule does
 not say is how much deeper an even tie goes — that is the second digit, the Boolean function of the configuration modulo `2m` of R4.3 — and
 in particular whether it can go to infinity (it did once, at rung `8`, never at `m ≥ 16`).
 
