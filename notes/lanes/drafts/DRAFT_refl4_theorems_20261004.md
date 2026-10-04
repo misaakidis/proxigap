@@ -999,3 +999,39 @@ one-dimensional cosets to edge polynomials. Not done: (a) the edge polynomials o
 branches of Θ18.3 (few moving points), which are the plan's residue tower and need the base case of Φ_5 at cosets with points frozen at deep holes — the five-pair theorem is
 proved only at positions `≡ 1 \bmod 4`; (c) the bookkeeping that the proportionality classes close up into a single parameter without passing through an exceptional branch.
 With (a)–(c), the four-hole law proves merge rigidity for every `n_1` by descent on `(n_1, \dim 𝕋)`, and (Core₂) follows at every horizon through Θ4.2. **The prize is not proved.**
+
+## Θ19. Closing the descent: when the prefactor alternative is excluded, and the shape of the exceptional branches `[P]`/`[D]` (2026-10-04, last)
+
+**Θ19.1 Weights on a frozen divisor** `[P]`. On `Z = Z_{i,h_0}` the lattice is `Λ + ℤe_i`, so the admissible directions are `ℓ ∈ Λ^⊥` with `ℓ_i = 0`. A point `j` is *pinned on `Z`*
+iff `e_j ∈ Λ⊗ℚ + ℚe_i` (a monomial function of `σ_i`, hence constant on `Z`) and then `ℓ_j = 0` for every such `ℓ`; a *moving* point has `ℓ_j ≠ 0` for generic `ℓ`. Two moving
+points have equal weight iff `e_k − e_j ∈ Λ⊗ℚ` (a couple of `𝕋`) and opposite weight iff `e_k + e_j ∈ Λ⊗ℚ + ℚe_i`, i.e. `σ_kσ_j = c\,σ_i^{ν}` on `𝕋`; in the direction
+coordinates `u = σ^{ε}` the latter is a tie with pattern ratio `u_k/u_j = c\,h_0^{ν}`, a root of unity.
+
+**Θ19.2 Exclusion of the prefactor alternative** `[P]`. In any direction with positive weights the face of `W_{−h_0}` is `±i\,e_3^{top}(u)\,e_1(u_{T_{max}})` over the moving blocks
+(Θ18.3); pinned points have weight `0` and never reach the top three positions. Hence, **if at least three points move on `Z`, the top three positions are moving points, and
+`W_{−h_0} ≡ 0` on `Z` forces a block factor `e_1`, `e_2` or `e_3` of a moving block to vanish at its pattern.** By Lemma E this cannot happen for a Klein-free block of size `≤ 8`;
+the only way a block of `Z` fails to be Klein-free is a pattern ratio `−1` inside it, i.e. a couple of `𝕋` with `σ_k = −σ_j` (a merge, excluded) or a **mirror pair**
+`σ_kσ_j = c\,σ_i^{ν}` with `c\,h_0^{ν} = −1`. So:
+> **On a merge-free vanishing coset, for every moving point `i` and hole `h_0` such that at least three points move on `Z_{i,h_0}` and no mirror pair closes at `h_0`, point `i` is
+> monomially tied to another point: `e_j ≡ λe_i \pmod{Λ⊗ℚ}`.**
+
+**Θ19.3 The mirror condition over the four holes** `[P]`. A relation `e_k + e_j − νe_i ∈ Λ` with sign `c` closes a mirror pair at the hole `h_0` iff `h_0^{ν} = −c^{−1}`. As `h_0` runs over
+`μ_8^{prim}`: for `ν` odd at most one hole; for `ν ≡ 2 \pmod 4` at most two; **for `ν ≡ 4 \pmod 8` all four holes when `c = 1`, i.e. the relation `σ_kσ_j = σ_i^{4}` (`4e_i − e_j − e_k ∈ Λ`,
+sign `+`)** — the lone-point relation of the near-certificate lattice (`e_1 + e_{33} + e_{17} + e_{49} − 4e_9`) is of this type, which is why that family had to be settled by a block face
+(Θ11.7) rather than by freezing the lone point. Since the lemma may be applied at any of the four holes and to any moving point, a merge-free vanishing coset escapes Θ19.2
+only if **every** moving point is blocked at **every** hole, i.e. only through relations `4e_i − e_j − e_k ∈ Λ` (with the points `j, k` moving) or through having at most two moving
+points on all its frozen divisors.
+
+**Θ19.4 The descent theorem** `[P]` modulo the two named items. Let `𝕋` be a merge-free torsion coset on which `Φ_{n_1} ≡ 0`, realisable by admissible points. Then either
+(i) `𝕋` is a **monomial curve** `σ_i = ω_it^{a_i}` with all `a_i ≠ 0`, where Θ18.5 applies: an edge polynomial of `𝒩(Φ_{n_1})` orthogonal to `a` has a root of unity of `2`-power
+order other than `−1`; or (ii) `𝕋` contains a relation `4e_i − e_j − e_k ∈ Λ` for every moving `i` (the **quartic-tie branch**), or (iii) `𝕋` has at most two moving points on every
+frozen divisor, hence dimension `≤ 3` with all other points monomial in two of them (the **thin branch**). *Proof.* Iterate Θ19.2: each application either exhibits a monomial tie,
+which reduces the number of proportionality classes of the exponent vectors `a_i`, or lands in (ii) or (iii); when one class remains, `𝕋` is a curve. ∎
+The base case of the other agent's residue tower (`Φ_5` at cosets with points frozen at deep holes) is **not needed**: the recursion never applies merge rigidity to the frozen
+divisor, only the face lemma for the fixed polynomial `W_h` and Lemma E.
+
+**Θ19.5 What is left, exactly** `[D]`. (a) The edge polynomials of `𝒩(Φ_{n_1})` in the non-pair directions (for the curve branch), from the selection law Θ17.3. (b) The quartic-tie
+branch: cosets where every moving point satisfies `σ_jσ_k = σ_i^4` with others — a lattice containing, for each `i`, a vector `4e_i − e_j − e_k`; the face lemma with the block faces
+of Θ14 applies to it directly (the near-certificate family is its first instance, closed by Θ11.7 and 11.9). (c) The thin branch: dimension `≤ 3`, at most two free points; here the
+four-hole law is a rational identity in `≤ 3` variables whose denominators are explicit, and the pole argument of Θ18.1 applied to the free points reduces it to curves. Each of
+(a)–(c) is a finite symbolic statement independent of the horizon; (b) and (c) are also independent of `n_1` beyond the block sizes `≤ 8`. **The prize is not proved.**
