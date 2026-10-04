@@ -1600,3 +1600,29 @@ the shadow can vanish identically — there the merge rule modulo `ε` turns the
 Θ14, where `(MR)` is proved by block faces for partitions with a pair or two singletons, and where the next `ε`-digit of the fold is the object. The near-certificate families are of the
 second kind. A final proof in this frame has two legs: the odd-cyclotomic pole conditions for root-type curves (one identity per odd divisor), and the digit ladder of the fold on
 collision-type block lattices, both uniform in `n_1`. **The prize is not proved.**
+
+---
+
+## Θ36. The second digit is the first: `G'' ≡ i·S \pmod 2`, so the content is never one `[P]` (2026-10-04, last; general, no cases)
+
+**Θ36.1 Theorem** `[P]`. With `S := Σ_iσ_i∂_{y_i}(A·Q_T)` the shadow of Θ33.1 (an integer Laurent polynomial),
+> **`G'' ≡ i·S \pmod{2ℤ[i][σ^{±1}]}`,**  equivalently `−iG''` has coefficients in `ℤ + 2ℤ[i]` and its reduction modulo `2` is the shadow.
+*Proof.* Continue the expansion of Θ33.1 one order further, modulo `ε^2 = 2i`, i.e. modulo `2`. With `v_i = y_i + iεσ_i + iε^2σ_i^{−1}` exactly, `D_k := Σ_{|a|=k}∏_i(v_i^{a_i}/a_i!)∂_i^{a_i}`
+(integral, as `F, Q_1` have degree `≤ 2` in each `y_i`), and `E_k := D_k|_{v=y}` acting on homogeneous degree `d` by `\binom dk`:
+`G'' = FQ_1 + iD_1(FQ_1)/ε + i(FD_2Q_1 + Q_1D_2F) + iε(FD_3Q_1 + Q_1D_3F) + O(ε^2)`. Now (i) `FQ_1 ≡ AQ_T`; (ii) `iD_1(FQ_1)/ε = εX − Σσ_i∂_i(FQ_1) − εΣσ_i^{−1}∂_i(FQ_1)` with
+`E(FQ_1) = 2X`, `X = Σ_d\tfrac d2(FQ_1)_d`, and `X ≡ 0 \bmod 2` because `AQ_T` has degree `2n_1 + 2 ≡ 0 \pmod 4` and all other parts of `FQ_1` are even; (iii) `D_2 = E_2 + iεE_2' + O(ε^2)`
+with `E_2' := Σ_{i,j}σ_iy_j∂_i∂_j`, and `E_2'P = (d−1)Σσ_i∂_iP` on degree `d`, so `AE_2'Q_T + Q_TE_2'A ≡ (n_1−1)(…) + (n_1+1)(…) ≡ 0`; `FE_2Q_1 + Q_1E_2F ≡ (n_1^2+n_1+1)AQ_T ≡ AQ_T`, and
+`i·AQ_T ≡ (1 + ε)AQ_T`; (iv) `iε(FE_3Q_1 + Q_1E_3F) ≡ ε[\binom{n_1}{3} + \binom{n_1+2}{3}]AQ_T ≡ εAQ_T` (the bracket is `≡ n_1^2 ≡ 1`). Summing modulo `2`:
+`G'' ≡ AQ_T + Σσ_i∂_i(AQ_T) + εΣσ_i^{−1}∂_i(AQ_T) + AQ_T + εAQ_T + εAQ_T ≡ Σ_i(σ_i + εσ_i^{−1})∂_i(AQ_T)`. Finally `Σ(σ_i + σ_i^{−1})∂_i(AQ_T) = E(AQ_T) = (2n_1+2)AQ_T ≡ 0 \bmod 2`,
+so `Σσ_i^{−1}∂_i(AQ_T) ≡ S` and `G'' ≡ (1 + ε)S = iS \pmod 2`. ∎  (Checks: inversion `G''(σ^{−1}) = −G''(σ)` and the quarter turn `G''(iσ) = −G''(σ)` both reduce to `E(AQ_T) ≡ 0`; the
+receded vertex `i^{n_1}` and its root-edge partner `−i^{n_1}` are `i` times integers, as required.)
+
+**Θ36.2 Consequences** `[P]`. (i) **The `ε`-content of the fold is never `1`:** for every configuration, `s_ε(k) ∈ \{0\} ∪ \{2, 3, …\}`; equivalently, in the content law Θ26.1,
+either `v(G''(P_k)) < n/2` (the shadow decides, Θ33.3) or `v(G''(P_k)) ≥ n` (one full fold). This is why the lanes see structured valuations starting at `n`, and it is the digit form of
+the tie-free formula `v = ns + ω` of L11: the first fold is all or nothing. (ii) The first two `ε`-digits of the fold of `G''` along any `(Λ, χ)` are both the fold of the shadow `S`
+(the second multiplied by the unit `i`), so everything proved for the shadow — Θ34 (two-point cosets), Θ35 (odd-cyclotomic poles on curves) — holds verbatim for `G'' \bmod 2`.
+(iii) A vanishing datum needs `S ≡ 0` on its coset; on such a coset the next object is `(G'' − iS)/2 \bmod 2`, the third digit, obtained from the same expansion carried to `O(ε^4)`.
+
+**Θ36.3 Reading** `[D]`. The natural object is `−iG''`, whose first two digits are integers: the certificate is, modulo `2`, the unit `i` times an integer polynomial. The
+collision-type lattices of Θ35.3 are those on which the shadow folds to zero, and there the content jumps straight to two; the near-certificates (`v > 3n`) sit at content six or more.
+**The prize is not proved.**
