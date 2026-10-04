@@ -4,6 +4,8 @@
 
 ---
 
+> **Correction (2026-10-04, later)** `[X]`. The boxed statement of §2 below — (Steep), "all `w_0` zeros strictly inside the horizon circle" — **is false in general**: the Galois lane's exhaustive census at horizon `64` found `1024` configurations with horizon valuation `≠ w_0` (attached roots on the horizon circle, or a block of `96` roots at `ν = 1/96` beyond it), two of them re-checked in the Lucas note L9.1. **None of them is a certificate.** The statement to prove is the weaker (Core₂): *the certificate has no exact zero at the primitive `2n`-th roots of unity*, `e_n = 0`; zeros elsewhere on or beyond the horizon circle are allowed and only shift the valuation. Everything below that is a *lemma* (the picture, the zero accounting, the proved half of §3, the `n_1 = 5` case, the fold law, the shallow-regime step) stands; what is retracted is the target, and with it the collision law at a separated rung and "circle `n` carries no zero" in §5–§6. See the Lucas note L9 for the target in three equivalent forms (`e_n = 0`; the trace of `Q_2/Q_1` down one fold never equals `−2(n_1 − 1)`; no sporadic torsion coset of the universal certificate meets the admissible locus).
+
 ## 1. The object: one integer polynomial per configuration
 
 A **configuration** is a set of `n_1` corners of a `2n`-gon (`n` a power of two, `n_1` odd, `n_1 ≥ 5`): positions `k_1, …, k_{n_1}` with every `k_i ≡ 1 \pmod 4` and no two in the same Klein orbit (`k_i ≢ ±k_l \pmod n`). These are the *unpaired reflection pairs* of a candidate error set; the full orbits have already been eliminated (§3–§5).
@@ -34,7 +36,7 @@ Write `G(1 + x) = Σ_j c_j x^j` (the **collapse expansion**; integers `c_j`). Tw
 - `c_0 = c_1 = c_2 = 0` and `c_3 ≠ 0`: `G` vanishes to order exactly `3` at the collapse (the three vanishing moments, §50–52).
 - Let `w_0 := \min\{j : c_j \text{ odd}\}`. Then **`G` has exactly `w_0` zeros in the open unit disc around `1`** (Newton polygon; `w_0` is computable by Lucas' theorem as a count of sub-masks, §19, §26).
 
-> **The statement to prove — (Steep).** *All `w_0` zeros of `G` lie strictly inside the horizon circle: none on the circle `ν = 1/n` and none beyond it.*
+> **The statement to prove — (Steep).** *All `w_0` zeros of `G` lie strictly inside the horizon circle: none on the circle `ν = 1/n` and none beyond it.* `[X]` **False in general** (see the correction above); the true target is `e_n = 0`, no *exact* zero at the horizon points.
 
 This implies `G(ζ_{2n}) ≠ 0` (a zero at `ζ_{2n}` would sit on the horizon circle) and is equivalent to "`G(ζ_{2n})` has the generic valuation `w_0`" (§27). It has been checked on every configuration of the `32`-gon (`n_1 = 5, 7`) and on `290` samples at `64` and `128` (`1698` of `1698`).
 
