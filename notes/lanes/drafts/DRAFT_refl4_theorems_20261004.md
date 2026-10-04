@@ -230,6 +230,20 @@ too: it forces every non-couple pair to carry a deep-hole or linked vector, whic
 couples, and a configuration all of whose pairs are couples or fractionally linked collapses to at most two Klein classes after `\log_2(2d)` folds, hence is
 inadmissible — so the induction always has a pair to slice by.
 
+**Θ5.6′ Correction and calibration** `[X]`/`[P]`/`[T]` (2026-10-04, later). The space of Θ5.6 has dimension `4`, not `3` (three independent linear conditions
+on `ℚ^7`): it is the `ℚ`-span of **rank-`4`** lattices, i.e. of three-dimensional families — e.g. `Λ = ⟨2(e_1−e_2), 2(e_3−e_4), 2(e_5−e_6), e_5+e_6−2e_7⟩`, coset
+`σ_1^2 = ±σ_2^2`, `σ_3^2 = ±σ_4^2`, `σ_5^2 = ±σ_6^2`, `σ_5σ_6 = ±σ_7^2`: three quarter-turn couples and the seventh point at the geometric mean of the third — which is
+the near-certificate family of Γ3 as the 2-adic lane read it off the exponents (couples on the eighth-turn orbit, the `τ`-pair, the lone point). Since the
+near-certificates lie on it and are not certificates, that datum with those signs is **not** a vanishing datum, and the exhaustive census at `64` (Γ3) excludes every
+datum of any rank realisable at `64` with any sign character. So the statement "rank `≥ 3` passes every support constraint" is retracted for rank `3`: **rank `3` is
+open** (neither a proof by support counting nor an example), and the sentence of Θ5.6 holds for rank `4`. What remains for `(MR_7)`: rank `3` at every conductor; ranks
+`4`–`5` with sign patterns of conductor `> 128`; ranks `6`–`7` at horizons between `128` and the index bound of Θ4.2(b).
+Calibration from the 2-adic lane's explicit `Φ_7` `[T]` (its scratch `universal.py`, reported by message; to be banked by that lane): `|𝒜| = 442{,}514` monomials, the
+box `[−4,4]^7` attained (so `d = 4` in Θ2.1 is sharp), every exponent sum `≡ 2 \pmod 4` and `Φ_{−α} = −Φ_α` (Θ2.1(ii) confirmed), `\max|Φ_α| = 30208`, `\|Φ_7\|_1 = 3·2^{26}`,
+`53{,}760` odd coefficients. Hence `𝒜 − 𝒜` fills essentially the whole box `[−8,8]^7` (`≈ 4.1·10^8` vectors), the threshold of Θ3.2 stays at `n > 4d|𝒜−𝒜| ≈ 2^{32.6}`, the
+Poisson heuristic gives `≈ 0.4` small relations per configuration at `n = 2^{31}` (about two thirds relation-free, one third structured — a calibration, not a bound),
+and Θ6.1 gives the a priori content bound `s ≤ \log_2\sup_{\text{torus}}|Φ_7| ≤ \log_2\|Φ_7\|_1 ≈ 27.6` for every non-certificate.
+
 ---
 
 ## Θ6. The inequality: content is bounded by the size of `Φ`, and the rung series `[P]`/`[D]`
@@ -292,7 +306,33 @@ the sum–product regime of L12.6 and is not addressed here.
 
 Proved here: Θ2 (lattice form of the matching theorem, `d ≤ 4`, `Σα ≡ 2 \bmod 4` for every `n_1`), Θ3.1–Θ3.4 (relation-free theorem, the counting
 inequalities, the one-step reduction on a stratum), Θ4.1–Θ4.2 (the dichotomy and the elementary order bound), Θ5.2–Θ5.2′ (the slicing step, `(MR_5)^K`),
-Θ5.3 (rank one), Θ5.5 (rank two for seven pairs, under the realisability of the chosen slice component), Θ6.1 (the content bound, also §97.5). Conjectured: `(MR_{n_1})` (Θ5.1); the per-stratum equidistribution (Θ7.2). Not done: the support `𝒜` of `Φ_7` and
+Θ5.3 (rank one), Θ5.5 (rank two for seven pairs, under the realisability of the chosen slice component), Θ6.1 (the content bound, also §97.5). Conjectured: `(MR_{n_1})` (Θ5.1); the per-stratum equidistribution (Θ7.2); the Łojasiewicz bound (Ł) of Θ10. Not done: the support `𝒜` of `Φ_7` and
 the true sizes of `𝒜 − 𝒜` and of the lattice indices (all crude bounds above are at the prize scale, `2^{31}`–`2^{33}`, and the true values are expected far
-below — this is the one place where a symbolic computation of the support would sharpen a theorem); the rank-`≥ 3` case for `n_1 = 7` (Θ5.6) and the realisability lemma of Θ5.2′(iii).
+below — this is the one place where a symbolic computation of the support would sharpen a theorem); the rank-`3` case for `n_1 = 7` (Θ5.6′), ranks `4`–`7` beyond conductor `128`, and the realisability lemma of Θ5.2′(iii).
 **Nothing here bounds anything at the prize parameters. The prize is not proved.**
+
+## Θ10. The inequality form: a `2`-adic Łojasiewicz bound against the merge divisors `[P]` (identity) / `[C]` (bound) (2026-10-04, later; from the Galois lane's proposal)
+
+**Θ10.1 The pair sum is the valuation of the merge product** `[P]`. With `v(π) = 1`, `v(σ_i + σ_l) = v(1 + ζ^{k_l−k_i}) = 2^{v_2(k_l−k_i)}` (as `v_2(k_l − k_i) < M`), so
+> `Σ_{i<l} 2^{v_2(k_i−k_l)} = v\Big(∏_{i<l}(σ_i + σ_l)(P_k)\Big) = Σ_{i<l} n/m_{il}`, `m_{il} := \min\{m = 2^r : m(e_l − e_i) ∈ Λ_k\}` the couple depth of the pair.
+For `n_1 = 5` the five-pair law of §4 is `v(G''(ζ)) = v(∏(σ_i+σ_l)) + 20` exactly. The Galois lane's proposal (by message, to be tested by that lane at `64` — not here)
+is the **universal upper bound**
+> **(Ł)**  `v(G''(ζ)) ≤ v\Big(∏_{i<l}(σ_i + σ_l)(P_k)\Big) + B(n_1)` for every admissible `k` at every horizon,
+a `2`-adic Łojasiewicz inequality with exponent one relative to the merge divisors: *the torsion points approach the zero set of `Φ` no faster than they approach the
+merge hyperplanes.* It implies `(Core₂)` at every horizon and is the quantitative form of `(MR)` (Θ5.1); it says that only couples carry content, `n/m` each, and that
+the non-pair small relations (the linked vectors of Θ5.2′) never add more than `B`. The pair sum is a fold invariant (sheet lifts do not change `v_2(k_l − k_i)`), so (Ł)
+is a statement per fold and per Galois orbit (Γ2).
+
+**Θ10.2 Consistency with the strata** `[P]`/`[D]`. For a typical configuration `v_2(k_l − k_i) = 2` on half the pairs, `3` on a quarter, …, so the pair sum is
+`≈ 2\binom{n_1}{2}\log_2 n ≪ n` and (Ł) predicts `s = 0`, `v < n` — the shallow regime, which Θ3.1–Θ3.2 derive from the absence of small relations. The maximal admissible
+pair sum is attained on transversals of the tower (seven of the eight eighth-turn positions: `≈ 4.5n`), so (Ł) allows `s ≤ 4` only there; the failing lifts of Γ3 have
+pair sum `232` against `v = 212` (and `w_0 = 228`), `s = 3`, and the generic configurations at `64` (`v = 108`, pair sum `≥ 84`) need `B ≳ 24` — the bottom of the coincident
+configuration. In the tie-free formula `v = ns + ω` (L11), (Ł) is a bound on the content `s(k) ≤ Σ_{i<l} 1/m_{il} + B/n`: **the content of the twisted class sums is at most
+the sum of the inverse couple depths.** The two gaps it would close are exactly the two blind spots of the slicing induction (Θ5.4): the couples (bounded by their
+depth) and the sign character on the couples (bounded by `B`).
+
+**Θ10.3 What would prove (Ł)** `[D]`. A statement of the form `Φ_{n_1} ∈ (∏_{i<l}(σ_i + σ_l))·𝒪 + \text{(terms of valuation} ≥ v(∏) + B)` at every torsion point is false as an
+ideal statement (for `n_1 ≥ 7` the merge divisors are not factors), so (Ł) is a genuinely metric inequality; its natural proof is the induction of Θ5.2 made quantitative —
+slice by a pair, write `Φ_{n_1} = −c_i^2Φ_{n_1−2} + (σ_i + σ_l)R_{il}`, and show the two terms cannot cancel beyond `B` levels below the lighter one, which is a tie
+inequality of the kind the 2-adic lane tested on the failing fold (§95); the Lucas lane's wall expansion L14 is the same decomposition at a maximal degeneration with
+equality off ties. Nothing here proves it. **The prize is not proved.**
