@@ -191,6 +191,14 @@ exactly `64` have `v ≠ w_0`, **every one of them with `v > 188`**: `(v, w_0) =
 The near-certificates with `v < w_0` (a block beyond the horizon, L9.1) are also above the five-point bound, so the bound detects the
 *presence* of horizon roots, not their side of the circle.
 
+**R5.2 The whole `64`-gon** `[T]` (Galois lane, Γ13.5, on its exhaustive orbit census: `45,760` orbits, all `1,464,320` seven-pair configurations;
+their run used the constant `36`, i.e. `8(r−1)` with `r = 3`, so their margins are shifted by `8` from the ones below, which use `28`). On the
+`45,728` passing orbits (`v = w_0`) the bound holds everywhere, with margin `\max_S V_S − v ∈ \{0, 8, 16, 24, 32, 40, 48, 56, 64\}` on
+`5216, 2944, 2624, 9472, 640, 14592, 1024, 3072, 6144` orbits — equality on `5216`. On the `32` failing orbits `\max_S V_S = 188` and every
+lift exceeds it (`v ∈ \{196, 212, 220, 228\}`). So on the entire `64`-gon
+> **`v(G''(ζ_{128})) > \max_S V_S ⟺ v ≠ w_0`,** and `\min_S V_S ≤ v ≤ \max_S V_S` on all `1,463,296` configurations with `v = w_0`.
+The crude all-pairs bound `v ≤ Σ_{\text{all pairs}}M + 20` also holds there, and the five-point bound is sharper by `8` to `72`.
+
 ---
 
 ## R6. One order beyond: the first datum that is not five-point `[P]`/`[D]`
