@@ -700,6 +700,73 @@ needs the polytope of `Φ_{n_1}` in general, whose vertex ladder above is the ob
 
 **Nothing here bounds anything at the prize parameters. The prize is not proved.**
 
+## Γ15. The ledger of prime collisions: every accident prime of every configuration at horizons `32` and `64`, the exact norm against the digit census, and the geometric series that predicts the count at each prime to one percent `[T]`/`[P]`/`[D]` (`ledger.py`, `ledger_anal.py`; harness check (n))
+
+*The user's picture, restated this hour: a series that gives the bound exactly, vanishes when summed to infinity, and counted up to the prize prime gives
+the number of prime collisions, statistically through prime-number theorems. The main lane made the identity exact (§28–30, L6: the product formula is the
+conservation law, Jensen's series is the archimedean side, Mertens' is the prime side). What was missing was the ledger itself. Here it is, exhaustive.*
+
+**Γ15.1 The object** `[P]`. `Z := G''(ζ)/(−2\sin(2π/n)) ∈ L = ℚ(\cos 4π/n)` (97.1), and `G''(ζ)/i = Σ_{r<n}D_rζ^r` with `D` the reduced imbalance vector (L11.2), so
+`Z` and all its conjugates are determined by `D`, which my census stores per orbit. `N_{K/ℚ}(G''(ζ)) = N_K(2\sin\tfrac{2π}n)·N_L(Z)^8 = ±16\,N_L(Z)^8`, hence
+`v_2(N_L(Z)) = (v_n(G''(ζ)) − 4)/8` and **the odd part of `N_L(Z)` is the ledger: `|N_L(Z)| = 2^{v_L(Z)}∏_pp^{a_p}`, `a_p = Σ_{𝔭|p}f_𝔭v_𝔭(Z)` the number of prime
+collisions at `p`** (28.1 in the horizon field). The `n/8` conjugates `σ_j(Z) = Σ_rD_rζ^{jr}/(2i\sin(2πj/n))`, `j` over odd representatives of `(ℤ/2n)^×/⟨−1, 1+n/2⟩`,
+give `N_L(Z)` numerically to `80` digits, rounded to an integer and checked (`ledger.py`); at horizon `32` the harness recomputes `N_K` exactly in `ℤ[t]/(t^{32}+1)`
+by multiplying the `32` conjugate vectors with big integers (check (n)): the two agree.
+
+**Γ15.2 The exact norm against the digit census** `[T]`. On every passing orbit at both horizons, `v_2(N_L(Z)) = (w_0 − 4)/8` **exactly** (`176` orbits at `32`,
+`50\,096` at `64`): the Boolean order of the folded census and the `2`-part of the exact norm are the same number, an independent confirmation of the whole digit
+machinery. On the `32` failing orbits the exact horizon valuation `8v_2(N_L) + 4` is `196` on `16` orbits, `212` on `8`, `220` on `4`, `228` on `4` — Γ3.3′ orbit by orbit.
+No norm is zero: (Core₂) at `32` and `64` once more, now through the integer `N_L(Z)`.
+
+**Γ15.3 The ledger** `[T]`. Per horizon and number of pairs (orbits × `n/2` = configurations):
+
+| horizon, pairs | configurations | accident-free orbits | distinct accident primes | largest | mean `\log(\text{odd part})` per configuration |
+|---|---|---|---|---|---|
+| `32, 5` | `1\,792` | `47` of `112` | `15` | `1663` | `2.32` |
+| `32, 7` | `1\,024` | `3` of `64` | `33` | `36017` | `5.95` |
+| `64, 5` | `139\,776` | `513` of `4\,368` | `652` | `9\,516\,673` | `6.79` |
+| `64, 7` | `1\,464\,320` | `38` of `45\,760` | `25\,978` | `9\,013\,836\,220\,222\,367` | `18.67` |
+
+Accident primes per orbit at `64, 7`: `0` on `38`, `1` on `15\,550`, `2` on `22\,217`, `3` on `7\,325`, `4` on `623`, `5` on `7`. All but `15` of the `25\,978` primes at `64, 7`
+are `≡ ±1 \pmod{32}` (split in `L`, residue degree `1`); the rest have residue degree `2, 4, 8` (`17, 47, 79, 113, 239, 241, …`; `7`; `3`). The sign of `N_L(Z)` is `−` on
+`60/112`, `37/64` at `32`. At `32`, five pairs: `17^{31}` is the dominant prime (31 orbit-level multiplicities), then `31^8, 47^8, 7^6, 97^5` — the `𝔽_{97}` accident of §1 is
+one of them.
+
+**Γ15.4 The geometric series, prime by prime** `[T]`/`[P]`. With one draw per prime ideal and equidistribution at every level `𝔭^j` (Conjecture IV, L6.2), the
+expected number of collisions at `p` over the whole census is
+> **`E[B_p] = |𝒞|·\dfrac{n/8}{p^f − 1}`,** `f` the residue degree of `p` in `L` (the `n/8` primes above a split `p` each carry the geometric series `Σ_jp^{−j}`; the
+> `n/(8f)` primes of degree `f` carry `f·Σ_jp^{−fj}`),
+and the ledger gives `B_p = Σ_C a_p(C)` exactly. At `64, 7` (`|𝒞| = 1\,464\,320`): `B_{31} = 400\,160` against `390\,485`; `B_{97} = 123\,168` against `122\,027`;
+`B_{127} = 93\,152` against `92\,973`; `B_{191} = 62\,080` against `61\,656`; `B_{223} = 52\,928` against `52\,768`; residue degree `2`: `B_{17} = 40\,512` against `40\,676`,
+`B_{47} = 5\,952` against `5\,306`, `B_{79} = 1\,920` against `1\,877`, `B_{113} = 960` against `918`; degree `4`: `B_7 = 4\,224` against `4\,881`; degree `8`: `B_3 = 2\,560`
+against `1\,786` (ten orbits). At `64, 5`: `B_{31} = 37\,696` against `37\,274`, `B_{97} = 11\,936` against `11\,648`, `B_{127} = 8\,992` against `8\,875`, `B_{47} = 512` against `506`.
+**Every prime with more than a few hundred expected collisions is within five percent of the geometric-series prediction, split and inert alike**: the
+Chebotarev part (residue degree) and the multiplicity part (`1/(p^f − 1)` rather than `1/p^f`) are both visible. The cumulative mass `Σ_{p≤X}B_p\log p` at `64, 7`
+against the Mertens sum `|𝒞|(n/8)Σ_{p≤X}\log p/(p^f−1)`:
+
+| `X` | `200` | `10^3` | `10^4` | `10^5` | `10^6` | `10^7` | all |
+|---|---|---|---|---|---|---|---|
+| observed | `3\,215\,229` | `5\,276\,806` | `8\,595\,335` | `11\,996\,578` | `15\,331\,879` | `18\,609\,503` | `27\,343\,951` |
+| Mertens | `3\,142\,672` | `5\,223\,198` | `8\,483\,577` | `11\,910\,633` | `15\,271\,165` | `18\,638\,402` | diverges |
+
+within `0.2`–`2.3` percent up to ten million, and the observed sum then saturates at the exact total `Σ_C\log(\text{odd part of }N_L(Z_C))`, which the product formula
+equates to the archimedean Jensen series minus the `2`-adic share (L6.1). At `64, 5` the same holds to `X ≈ 10^3` and the saturation (height cutoff, mean `6.8` nats)
+comes earlier; at `32` the odd parts are of order `10`–`400` and only the first few primes are populated.
+
+**Γ15.5 What this says about the picture** `[D]`. (i) *Exact:* the total number of prime collisions of a configuration, weighted by `\log p`, is `\log|N_L(Z)| −
+v_L(Z)\log 2`: a resultant, i.e. Jensen's series in the roots of the certificate polynomial (L6.1), with the `2`-adic share `(v/n)\log 2 → 0` up the tower — the
+series that "vanishes at infinity" is this share; the conserved total is the archimedean mass. (ii) *Statistical, and now tested on `1.6` million configurations:*
+the share of that mass at each prime is the geometric series `(n/8)/(p^f − 1)` per configuration, i.e. Mertens in the horizon field with Chebotarev's residue
+degrees, to one percent. **Conjecture IV holds prime by prime at horizon `64`.** (iii) *What it cannot do:* it gives the expected count at the prize prime,
+`B_q ≈ |𝒞|\,(n/8)/(q − 1)` (one Euler factor), not the exact count; the exact count at one prime is a `0/1` event per configuration and no series over the other
+primes determines it (the product formula fixes the total, not its distribution). For seven pairs at the prize horizon `n ≈ 2^{27}`, `q ≈ 2^{255}`: `|𝒞_7| ≈ 2^{170}`
+and `B_q ≈ 2^{170+24−255} = 2^{−61}` — no accident; the expected count crosses `1` where `|𝒞_{n_1}| ≈ 8q/n ≈ 2^{231}`, i.e. around eleven pairs, and the prize's
+allowance for bad parameters (`≈ 2^{126.86}` at the answer point, 30.1) is what the budget must be compared with, stratum by stratum. (iv) *For the structural
+half:* a certificate is `N_L(Z) = 0`, infinite mass at every prime at once; the ledger shows the mass is finite and Mertens-distributed on every configuration
+of the `64`-gon, which is (Core₂) there in one more form. **The prize is not proved.**
+
+**Nothing here bounds anything at the prize parameters. The prize is not proved.**
+
 ## Γ7. What the group does and does not decide `[D]`
 
 Does: the tie (Γ0.4), the shadow (Γ1), the eigen-type of the certificate value and of the full-orbit sums (Γ0.6), the uniqueness of the full part

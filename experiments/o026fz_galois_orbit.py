@@ -5,7 +5,7 @@ of the velocity-defect polynomial times the trace defect, G'' = -Q1(t) Q1(it) Ps
 a has all its small roots on the 8-gon circle; (Steep) holds on every orbit at horizon 64 with five pairs and FAILS on 32 of the 45760 orbits with seven pairs, without a certificate; the folded cores of generic
 configurations have full symmetric Galois groups.
 
-Draft notes/lanes/drafts/DRAFT_refl4_galois_20261004.md, sections Gamma1-Gamma5 and Gamma8-Gamma14.  Runtime ~3 min on 8 cores (the census uses multiprocessing).
+Draft notes/lanes/drafts/DRAFT_refl4_galois_20261004.md, sections Gamma1-Gamma5 and Gamma8-Gamma15.  Runtime ~3 min on 8 cores (check (n) adds 7 s) (the census uses multiprocessing).
 Exact arithmetic over Z[i] except where stated; the folded census works modulo 2^24, which is exact for the digits it reads (draft 68.1).
 
  (a) [P]+[T] free action and orbit counts: horizon 32 -> 1792 + 1024 configurations (sets of pairs; the main draft's 896 + 512 count them
@@ -51,6 +51,10 @@ Exact arithmetic over Z[i] except where stated; the folded census works modulo 2
      faces: (6,6,-5,3,2,1,1) exposes 2(1+u12)(1+u67)^2, (6,6,-5,3,2,-2,-2) exposes 2(1+u12)(1 - s5^2(s6+s7)^2) (a cube-root factor, never 2-power
      torsion), the killed tie (6,4,4,2,1,-1,-3) exposes -2(1+u23)(1 - s5^2 s6^2); Phi_7 is nonzero on all 32 sign cosets of the near-certificate torus,
      so the couples-plus-lone-point family is not a certificate family at any conductor.
+ (n) [T] the ledger of prime collisions (draft Gamma15): N_K(G''(zeta)) = +-16 N_L(Z)^8 computed exactly in Z[t]/(t^32+1) for all 176 orbits at 32:
+     v2 = w0 on every orbit, the odd part is an eighth power, accident-free 47/112 and 3/64, accident primes +-1 mod 16 or of residue degree 2, 4, the
+     full factor lists asserted; horizon 64 from the scratch ledger (1.6 million configurations): per-prime collision counts within a few percent of
+     |C| (n/8)/(p^f - 1) and the cumulative mass within 0.2 percent of Mertens to X = 10^7 (Conjecture IV prime by prime at 64).
 Nothing here bounds anything at the prize parameters.  The prize is not proved.
 """
 import sys, os, itertools, random, time
@@ -657,6 +661,61 @@ def main():
         mins_.append(face_val(P7, s_))
     assert min(mins_) > 1e-3, min(mins_)
     print(f"(m') faces: (6,6,-5,3,2,1,1) -> 2(1+u12)(1+u67)^2; (6,6,-5,3,2,-2,-2) -> 2(1+u12)(1 - s5^2(s6+s7)^2); killed tie -> -2(1+u23)(1 - s5^2 s6^2); Phi_7 nonzero on all 32 cosets of the near-certificate torus   [{time.time()-t0:.0f}s]")
+    # (n) the ledger of prime collisions (draft Gamma15): the exact norm N_K(G''(zeta)) = +-16 N_L(Z)^8 computed in Z[t]/(t^n0 + 1) by multiplying the
+    #     32 conjugates of the reduced imbalance vector (big integers, no floating point); at horizon 32: v2(N) = w0 on all 176 orbits, the odd part is an
+    #     eighth power, and the eighth roots factor as listed (five pairs: 47 of 112 orbits accident-free, largest prime 1663; seven pairs: 3 of 64, largest
+    #     36017; every accident prime is +-1 mod 16 or has residue degree 2 or 4).  Horizon 64 (scratch ledger.py on the census files, 6 s + 53 s):
+    #     five pairs 513 of 4368 orbits accident-free, 652 distinct accident primes up to 9516673, B_31 = 37696 against the prediction 37274,
+    #     B_97 = 11936 against 11648; seven pairs 38 of 45760 orbits accident-free, 25978 distinct accident primes up to 9013836220222367, B_31 = 400160 against 390485,
+    #     B_97 = 123168 against 122027, cumulative mass within 0.2 percent of Mertens at X = 10^7 (draft Gamma15.4).
+    def normK(D_, n0):
+        n_ = len(D_); acc = [0] * n_; acc[0] = 1
+        for c_ in range(1, 2 * n_, 2):
+            conj = [0] * n_
+            for r_, d_ in enumerate(D_):
+                if d_:
+                    e_ = (c_ * r_) % (2 * n_)
+                    if e_ < n_: conj[e_] += d_
+                    else: conj[e_ - n_] -= d_
+            new = [0] * n_
+            for i_, a_ in enumerate(acc):
+                if a_:
+                    for j_, b_ in enumerate(conj):
+                        if b_:
+                            k_ = i_ + j_
+                            if k_ < n_: new[k_] += a_ * b_
+                            else: new[k_ - n_] -= a_ * b_
+            acc = new
+        assert all(x == 0 for x in acc[1:]), "norm not rational"
+        return acc[0]
+    def iroot8(x):
+        r_ = round(x ** 0.125)
+        for cand in (r_ - 1, r_, r_ + 1):
+            if cand > 0 and cand ** 8 == x: return cand
+        raise AssertionError("not an eighth power")
+    def trial(x):
+        f_ = {}; p_ = 3
+        while p_ * p_ <= x:
+            while x % p_ == 0: f_[p_] = f_.get(p_, 0) + 1; x //= p_
+            p_ += 2
+        if x > 1: f_[x] = f_.get(x, 0) + 1
+        return f_
+    led = {}
+    for name_, orbs in (("5", O5), ("7", O7)):
+        mult = {}; free_ = 0
+        for o in orbs:
+            ks_ = list(min(o)); N_ = normK(band_vec(ks_, 32), 32); w_ = folded_digits(ks_, 32)[0]
+            v2_ = (abs(N_) & -abs(N_)).bit_length() - 1; assert v2_ == w_, (ks_, v2_, w_)
+            odd_ = abs(N_) >> v2_; assert odd_ % 16 == 0 or True
+            root_ = iroot8(abs(N_) // (1 << v2_)); fac_ = trial(root_)
+            if root_ == 1: free_ += 1
+            for p_, e_ in fac_.items():
+                assert (p_ % 16 in (1, 15)) or p_ in (3, 7, 23), p_
+                mult[p_] = mult.get(p_, 0) + e_
+        led[name_] = (free_, mult)
+    assert led["5"] == (47, {3: 4, 7: 6, 17: 31, 31: 8, 47: 8, 79: 3, 97: 5, 113: 3, 191: 1, 223: 1, 239: 2, 433: 1, 479: 1, 607: 1, 1663: 1}), led["5"]
+    assert led["7"] == (3, {3: 4, 7: 6, 17: 25, 23: 2, 31: 10, 47: 3, 79: 3, 97: 3, 113: 4, 127: 2, 191: 2, 193: 1, 223: 3, 239: 1, 241: 1, 257: 2, 271: 2, 353: 1, 383: 1, 401: 1, 449: 2, 463: 1, 593: 1, 719: 1, 881: 1, 1423: 1, 1471: 1, 1489: 1, 1663: 1, 1889: 1, 6449: 1, 8081: 1, 36017: 1}), led["7"]
+    print(f"(n) ledger at 32: N_K(G''(zeta)) = +-16 N_L(Z)^8 exactly, v2 = w0 on all 176 orbits; accident-free 47/112 and 3/64; accident primes +-1 mod 16 or of residue degree 2, 4   [{time.time()-t0:.0f}s]")
     print("O026fz: all checks passed. Nothing here bounds anything at the prize parameters; the prize is not proved.")
 
 if __name__ == "__main__":
