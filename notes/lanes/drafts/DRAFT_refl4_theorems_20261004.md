@@ -1057,3 +1057,27 @@ exact cancellations between choices sharing an exponent (the pair-swap cancellat
 and edges in any direction, and the receded layers of killed directions, are read off by ranking the admissible `(f, δ, k)` by `ℓ`-value — the generic all-positive receded
 vertex is `Ω`'s top `u_1^2u_2` (degree `3`, `f = 1`) with `k = 3` hole choices at the two lightest coordinates, i.e. `(4,3,2,…,2,1,0)`, as found on the exact support. This is the
 general-purpose replacement for every face computation of Θ11–Θ16 and the input for the edge polynomials of Θ18.5. **The prize is not proved.**
+
+## Θ21. The extremal lemma: the quartic-tie branch is empty, and the only blocking relations are root relations `[P]` (2026-10-04, last)
+
+**Θ21.1 Extremal points** `[P]`. Parametrise the coset by `σ_i = ω_it^{a_i}`, `a_i ∈ ℤ^d`, and fix a linear functional `ℓ` on `ℤ^d` with `ℓ(a_i) ≠ 0` for every moving point. Let `i`
+be **extremal**: `|ℓ(a_i)| = \max_j|ℓ(a_j)| =: M > 0`. A relation `νe_i − e_j − e_k ∈ Λ⊗ℚ` means `νa_i = a_j + a_k`, so `|ν|M ≤ |ℓ(a_j)| + |ℓ(a_k)| ≤ 2M`, hence **`|ν| ≤ 2`**: no
+extremal point carries a relation `νe_i ≡ e_j + e_k` with `|ν| ≥ 3`, in particular no quartic tie (`ν ≡ 4 \pmod 8`). Likewise a two-point relation `qe_j − pe_i ∈ Λ⊗ℚ`
+(`σ_j^q = cσ_i^p`) at an extremal `i` has `|p|M = |q||ℓ(a_j)| ≤ |q|M`, so **`|p| ≤ |q|`**.
+
+**Θ21.2 Which relations block the four holes** `[P]`. At the frozen divisor `Z_{i,h_0}` the lemma Θ18.1 gives a relation `σ_j = c'σ_i` with `c' ∈ \{−1, ±i\}` on `Z` for some `j`, or
+`W_{−h_0} ≡ 0`. If `j` is already in the proportionality class of `i` through `σ_j^q = cσ_i^p`, the relation on `Z` is the constant identity `(c'h_0)^q = c\,h_0^{p}`, i.e.
+`h_0^{\,p−q} = c\,c'^{−q}`: it can hold at **one** hole if `p − q` is odd, at **two** if `p − q ≡ 2 \pmod 4`, and at **all four** iff `p − q ≡ 0 \pmod 4` (with the matching constant).
+A quartic tie `νe_i ≡ e_j + e_k` closes at all four holes iff `ν ≡ 4 \pmod 8` (Θ19.3) and is excluded at extremal points by Θ21.1. Therefore:
+> **At an extremal point `i`, the descent is blocked at all four holes only by root relations `σ_j^q = c\,σ_i^{p}` with `p ≡ q \pmod 4` and `|p| ≤ |q|` (a point `j` that is a
+> `q`-th root of a `p`-th power of `i`, `q ≡ p \pmod 4`), or by several such relations whose closing holes cover the square.** For box-generated lattices (`|p|, |q| ≤ 8`) the
+> primitive pairs are `(p, q) ∈ \{(1,5), (1,−3), (−1,3), (1,−7), (−1,7), (3,7), (3,−5), (−3,5), (5,−7), (−5,7)\}` up to sign.
+
+**Θ21.3 The descent theorem, sharpened** `[P]` modulo Θ18.6(a). Let `𝕋` be merge-free, realisable, with `Φ_{n_1} ≡ 0` on it and at least three moving points on every frozen
+divisor used. Then either `𝕋` is a monomial curve, or every extremal point of `𝕋` (for every generic functional) is root-blocked in the sense of Θ21.2. *Proof.* The
+quartic branch is empty (Θ21.1); at an unblocked hole of an extremal point the lemma gives a tie to a new class (a same-class tie would close the hole), reducing the number of
+proportionality classes; iterate. ∎ Root-blocking is a strong constraint: the extremal point `i` must have, in its own class, a companion `j` with `a_j = (p/q)a_i`, `|p/q| < 1`,
+`p ≡ q \pmod 4`, for enough `(p, q)` to cover the four holes with the matching constants — and this for every extremal point of every generic functional, i.e. for every
+vertex of the convex hull of the exponent vectors. For a coset whose exponent vectors are in general position this fails, and for a curve it is the statement that the curve's
+exponents `a_i ∈ ℤ` contain, next to each extremal exponent `a`, the exponents `pa/q`: a lattice-of-exponents condition inside one line, which is where Θ18.5's edge polynomials
+take over. **The thin branch (dimension `≤ 3`) and the edge polynomials are now the only places where a sporadic family could live. The prize is not proved.**
