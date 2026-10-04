@@ -120,6 +120,12 @@
     "commit": "f2a05a6c",
     "date": "2026-10-04",
     "file": "notes/lanes/drafts/DRAFT_refl4_lucas_20261004.md"
+   },
+   {
+    "anchor": "the half-polygon is a `ℤ`-basis",
+    "commit": "fa7cb3c1",
+    "date": "2026-09-25",
+    "file": "notes/THE_PHASE_MATRIX_20260925.md"
    }
   ],
   "read_depth": "COMMIT",

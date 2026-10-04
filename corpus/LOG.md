@@ -5261,3 +5261,32 @@ horizon `μ_128` for every `n`). Claims: `K.coding.e4_needs_a_characteristic_zer
 **Not banked.** §§79–87 (their status is §88's erratum: mostly re-derivations, attributions corrected; the surviving
 statements are §88.5's mirror closure and §88.3, the latter banked); §89.3–89.4 (the twist test: a filter, per Lane A not a
 proof); §91.9 (one stabiliser measurement, superseded as evidence by Conjecture IV's `[T]` against).
+
+---
+
+## Batch 89 — 2026-10-04: the phase matrix and the image note's September 25 sections (§§48–78)
+
+**Bound: notes.** `THE_PHASE_MATRIX_20260925.md` (§§0–3, 7–8, 15–16 and the fences, read in full at its last blob) and the image
+note §§54, 57 for the measured census; §§48–78 otherwise by heading and the phase note's status table, which is their own
+summary. ~45 commits of 2026-09-25. Nodes at `NOTE` depth, anchors verified.
+
+**Banked.** `M.phase_matrix_certificate_equation` (the locator's deck-isotypic rows, `Φξ = −γΦη`, the reshape law),
+`M.rung_is_one_phase` (the shift identity: one added point moves one phase), claims
+`K.coding.fold_is_faithful_on_locators_and_lossy_on_sets`, `K.coding.superpositions_break_field_freeness` ((K) fails:
+5024 vs 5005), `K.coding.only_symmetries_are_deck_and_one_mirror` (one productive axis, 5992/5992). Lam–Leung attested a
+fourth time (281-A: "the half-polygon is a ℤ-basis", the only place an identity ever produced set structure). `Q.core2`
+now names its three earlier costumes — E4, (O2Z) in phase-matrix form, Conjecture I one level up — so a lane meeting any of
+them finds the others.
+
+**A stale contradiction found closed.** `STATE.json` has listed *"fold entropy: nilpotent (R62) vs full shift (R348)"* as
+open since batch 11. Batch 87 opened `Q.fold_entropy_is_place_dependent` on it; reading the dynamics shard for this batch
+showed `K.dynamics.two_maps_share_the_name_fold` already resolves it (exponents `r ↦ 2r` vs points `z ↦ z²`). The question is
+marked answered by that claim, kept as a record of the re-asking, and the stale line is removed from `STATE.json`. The
+October Lucas–Lehmer map sits on the points side; the September locator/set split is a third reading of the same
+distinction (linked `kin`, fenced). This is the corpus's own failure mode — a resolved item re-asked because the cursor
+file did not say it was resolved — caught by reading the shard before writing.
+
+**Not banked.** The toy censuses of §§73, 76–77 (per-twist counts at `n = 32`; their mechanism is banked through the phase
+equation and the selection of symmetries), §§57's selection rule `j ≡ e' (mod M)` (owed — a `[P]` rule of the pinned
+stratum), the retractions (Dark), (Pin) and the lift lemma (recorded in the phase note's fences; nothing in the corpus rests
+on them).

@@ -2543,6 +2543,76 @@
   "status": "DERIV",
   "verified_how": "Each route is followed to the precise step where it stops, and the stopping step is named rather than the route merely being abandoned. A companion result adds that every algebraic-geometric count of this kind is at least a million bits off, local linear-algebraic structure saving only a constant factor."
  },
+ "K.coding.fold_is_faithful_on_locators_and_lossy_on_sets": {
+  "concepts": [
+   "C.butterfly",
+   "C.graeffe",
+   "C.fold",
+   "C.power_map"
+  ],
+  "domains": [
+   "D.coding",
+   "D.dynamics"
+  ],
+  "edges": [
+   {
+    "kind": "refines",
+    "provenance": [
+     {
+      "commit": "fa7cb3c1",
+      "date": "2026-09-25",
+      "file": "notes/THE_PHASE_MATRIX_20260925.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "B.coding_dynamics.power_map",
+    "verified_how": "the bridge's 'lossless' holds on locators (restriction of the deck representation); on sets the fold is the norm with the sheet as kernel"
+   },
+   {
+    "fence": "both say one name covers two operations with opposite information behaviour; the August split is exponents (contracting) vs points (full shift), the September split is locators (faithful) vs sets (lossy, sheet kernel). Related, not identical: the set-side norm is root-squaring on points, but its kernel is a choice of square roots, not an exponent contraction.",
+    "kind": "kin",
+    "provenance": [
+     {
+      "commit": "fa7cb3c1",
+      "date": "2026-09-25",
+      "file": "notes/THE_PHASE_MATRIX_20260925.md"
+     }
+    ],
+    "to": "K.dynamics.two_maps_share_the_name_fold"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.T",
+  "payoff": "Reconciles two old readings of the fold: 'lossless power map' (B.coding_dynamics.power_map) is the locator side, the Graeffe root-squaring (C.graeffe) is the set side, and the information lost is exactly the sheet -- the one bit of Conjecture I per horizon point.",
+  "provenance": [
+   {
+    "anchor": "**On the locator side nothing is lost**",
+    "commit": "fa7cb3c1",
+    "date": "2026-09-25",
+    "file": "notes/THE_PHASE_MATRIX_20260925.md"
+   },
+   {
+    "anchor": "**On the set side the fold is the\nnorm**",
+    "commit": "fa7cb3c1",
+    "date": "2026-09-25",
+    "file": "notes/THE_PHASE_MATRIX_20260925.md"
+   },
+   {
+    "anchor": "**Retracted** `[X]`: the lift lemma along the fold (§14), false by the sheet counterexample",
+    "commit": "7be4a4ba",
+    "date": "2026-09-25",
+    "file": "notes/THE_PHASE_MATRIX_20260925.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "On the locator the fold is restriction of representations along the cyclic tower (Clifford theory, the butterfly) and is faithful: the two upper rows are the even and odd parts. On the set it is the norm P_S(z)P_S(-z) = +-P_{S^2}(z^2), root-squaring S -> S^2, and is lossy, its kernel the sheet (2^{n/2} choices). Hence the induction runs along the rung, not along the fold.",
+  "states": "M.phase_matrix_certificate_equation",
+  "status": "PROVED",
+  "verified_how": "symbolic (phase matrix note 16, the Clifford paragraph, lane 19 with lane 05 reviewing); the lift lemma along the fold was retracted by the sheet counterexample in the same note (section 14/15), which is the lossy side made concrete."
+ },
  "K.coding.four_claims_retracted_in_one_session": {
   "concepts": [
    "C.retraction_ledger",
@@ -3943,6 +4013,46 @@
   "status": "PROVED",
   "verified_how": "[L] all three read at source, with the rebuttal of the first quoted"
  },
+ "K.coding.only_symmetries_are_deck_and_one_mirror": {
+  "concepts": [
+   "C.fold",
+   "C.galois_fixed_field"
+  ],
+  "domains": [
+   "D.coding",
+   "D.cyclotomic"
+  ],
+  "evidence": [
+   {
+    "commit": "005fbf3b",
+    "file": "experiments/o026dn_symmetry_census.py",
+    "kind": "COMPUTATION",
+    "measures": "stabilisers in D_32 (rotations, reflections) and in (Z/32)^x of every certificate",
+    "null": "every symmetry of the polygon or Galois group could be productive",
+    "scale": "(32,16,3), hole 0, e = 1: all 50,687 certificates with the hole outside T (~3 min)",
+    "verdict": "rotation order 2 (deck involution) or 1, never >= 4; one productive odd axis c = 17 = e' + n/2 (5992/5992), empty for the other fifteen; Galois moves the evaluation point, a symmetry of the family of lines, not of one line"
+   }
+  ],
+  "holds_in": [
+   "G.rate_half"
+  ],
+  "object": "O.close_codeword",
+  "payoff": "The empirical root of the master plan's mechanism list: rotation (deck) and one reflection are all the symmetry a line uses -- and it is the same mirror that becomes, at level 4 in October, the reflection case (Refl) and its real form.",
+  "provenance": [
+   {
+    "anchor": "**54.2 One productive axis** `[T]`.",
+    "commit": "005fbf3b",
+    "date": "2026-09-25",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Exhaustively over the dihedral group D_32 and the Galois group, the certificates of the structured line at (32,16,3) carry only the deck involution and one productive reflection axis -- the one through the antipode of the folded point, c = e' + n/2, met by 5992 of 5992 -- and nothing else; the other fifteen odd axes and all even axes give nothing.",
+  "states": "M.phase_matrix_certificate_equation",
+  "status": "MEASURED",
+  "verified_how": "harness o026dn (image note 54); the toy conductor only, as the phase matrix note's fences state."
+ },
  "K.coding.p_as_marked_is_not_p_written": {
   "concepts": [
    "C.retraction_ledger",
@@ -5016,6 +5126,46 @@
   "statement": "StarkWare's own whitepaper conjectures in print that prime fields may be different, naming THE ABSENCE OF NON-TRIVIAL ADDITIVE SUBGROUPS as the mechanism -- the closest published third-party statement to s3's thesis anywhere in this corpus. Same direction, DIFFERENT mechanism, and it is a SAFETY conjecture, so it must not be presented as endorsing a construction.",
   "status": "PROVED",
   "verified_how": "[L] quoted verbatim from [CGHLL26] Appendix A.5"
+ },
+ "K.coding.superpositions_break_field_freeness": {
+  "concepts": [
+   "C.vanishing_sums",
+   "C.blindness"
+  ],
+  "domains": [
+   "D.coding",
+   "D.cyclotomic"
+  ],
+  "evidence": [
+   {
+    "commit": "aa9d8654",
+    "file": "experiments/o026eb_superposition.py",
+    "kind": "COMPUTATION",
+    "measures": "certificate censuses of superposition lines (sums of evaluation atoms) at two primes",
+    "null": "(K): the census is field-free, identical at every admissible prime",
+    "scale": "toy conductors n = 16, 32 (image note 68, phase matrix note 11)",
+    "verdict": "census 5024 vs 5005 at two primes; accidental pins at rate ~1/q; rotation survives, reflection dies, no third mechanism"
+   }
+  ],
+  "holds_in": [
+   "G.rate_half"
+  ],
+  "object": "O.line",
+  "payoff": "Makes step 0 (the extremal lines are carrier lines, Conjecture III) load-bearing: with it the field enters at one minor only, without it everywhere.",
+  "provenance": [
+   {
+    "anchor": "**(K) fails on superpositions** `[T]`.",
+    "commit": "aa9d8654",
+    "date": "2026-09-25",
+    "file": "notes/THE_PHASE_MATRIX_20260925.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "On superpositions of evaluation atoms the rotation mechanism survives (with a new pin, the weighted centroid of the atoms) and the reflection mechanism dies, with no third mechanism; but field-freeness (K) fails: accidental pins occur at rate 1/q and the census differs between primes (5024 against 5005). The field enters everywhere unless the extremal lines are carrier lines (step 0).",
+  "states": "M.phase_matrix_certificate_equation",
+  "status": "MEASURED",
+  "verified_how": "harness o026eb (image note 68); recorded as the later statement winning over the phase matrix note's earlier 'field-freeness [P] given 2'."
  },
  "K.coding.superseded_is_not_wrong": {
   "concepts": [

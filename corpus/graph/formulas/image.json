@@ -133,6 +133,101 @@
   },
   "verified_how": "image note 91.2, found independently by three lanes (image note, Lane A A40, Lane C C37)."
  },
+ "M.phase_matrix_certificate_equation": {
+  "area": "image",
+  "expr": "Phi_M(S)[q, i] = P_{q + M i}  (row q = the omega -> omega^q isotypic component of the hole-completed locator P = c V_T under the deck group);  certificate:  Phi xi = -gamma Phi eta  row by row,  xi = (x^i), eta = e_0 + zeta^j e_{m'};  reshape: Q'_q(y') = Q_q(y'^2) + y' Q_{q+M/2}(y'^2)",
+  "holds_in": [
+   "G.rate_half"
+  ],
+  "holds_when": "structured carrier lines of the ns1011 T2 form (evaluation word, two-term twist word, carrier of one or three holes), folded point x = zeta^{e'}, e' = (M/2)e; rung a reads rows(q) = floor((a+q)/M) rows of phase q. Def. 4.3 is (H_u + gamma H_w) v_T = 0, block-diagonal in phase coordinates (one folded Hankel matrix per phase). Checked on every certificate of (32,16,3..5)",
+  "kind": "EQUATION",
+  "payoff": "One state object for every certificate: the polyphase (Cooley-Tukey) decomposition of the locator under the deck group, with the certificate as 'every read row points at one base point'. Rotation symmetry makes it rank one, reflection gives a palindromic pairing; the open question is whether anything else can.",
+  "provenance": [
+   {
+    "anchor": "> **`Φ·ξ = −γ\\,Φ·η`** row by row",
+    "commit": "af68855a",
+    "date": "2026-09-25",
+    "file": "notes/THE_PHASE_MATRIX_20260925.md"
+   },
+   {
+    "anchor": "*Reshape law* `[P]` (§50.1, §61.2)",
+    "commit": "af68855a",
+    "date": "2026-09-25",
+    "file": "notes/THE_PHASE_MATRIX_20260925.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "M": "O.deck_group",
+   "P": {
+    "range": "polynomials of degree D - 2",
+    "role": "hole-completed locator c V_T"
+   },
+   "Phi_M": {
+    "range": "matrices over Z[zeta]",
+    "role": "the phase matrix, M x (m'+1)"
+   },
+   "S": "O.T",
+   "gamma": {
+    "range": "F",
+    "role": "parameter of the line"
+   },
+   "x": {
+    "range": "zeta^{e'}",
+    "role": "folded point, a half-point of the horizon"
+   }
+  },
+  "verified_how": "symbolic (image note 50.1, 53.2, 55, 61.2); harnesses o026do, o026dp, o026du on every certificate of the toy lines at rungs 3-5 and 9 (phase matrix note section 8)."
+ },
+ "M.rung_is_one_phase": {
+  "area": "image",
+  "expr": "(H v_{T u {s}})_k = (H v_T)_{k+1} - s (H v_T)_k;  on phases Q_q <- Q_{q-1} - s Q_q with Q_{-1} = y Q_{M-1}:  one added point moves one phase across the reading boundary, so rung a (<= M) constrains the top a phases to one hyperplane H'_gamma = {Q : Q(x) + gamma(Q_0 + zeta^j Q_{m'}) = 0}",
+  "holds_in": [
+   "G.rate_half"
+  ],
+  "holds_when": "one line, one gamma; exact in both directions (the certificates of rung a are the intersections of pairs of rung-(a-1) certificates differing in one point); rung M reads every phase once, rung M + k re-reads the top k (the wrap)",
+  "kind": "RECURRENCE",
+  "payoff": "The rung induction is the filtration by deck characters within one level: one rung = one more character constrained. It is why the induction runs along the rung and not along the fold.",
+  "provenance": [
+   {
+    "anchor": "**One added point moves one phase across the reading\nboundary; one rung is one phase.**",
+    "commit": "7be4a4ba",
+    "date": "2026-09-25",
+    "file": "notes/THE_PHASE_MATRIX_20260925.md"
+   },
+   {
+    "commit": "74247259",
+    "date": "2026-09-25",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "H": {
+    "range": "a x (t+1)",
+    "role": "Hankel matrix of the line's syndromes"
+   },
+   "Q_q": {
+    "range": "F[y]_{<= m'}",
+    "role": "phase q of the locator"
+   },
+   "T": "O.T",
+   "a": "O.rung",
+   "gamma": {
+    "range": "F",
+    "role": "parameter of the line"
+   },
+   "s": {
+    "range": "mu_n",
+    "role": "an added domain point"
+   }
+  },
+  "verified_how": "symbolic shift identity (image note 72), adopted as THE CHAIN second form by two lanes (phase matrix note 15, harness o026ee for E2)."
+ },
  "M.singularity_tower": {
   "area": "image",
   "expr": "at the singularity n' = 4 (N = 2M, m' = 1): every close codeword is even, at every level M >= 2, over every field containing mu_n;  above it (m' >= 3) the pair count reverses by ~ M^2 m'/2",

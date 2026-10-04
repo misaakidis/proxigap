@@ -211,7 +211,7 @@
    "O.deck_group",
    "O.horizon_field"
   ],
-  "asks": "(Core_2): for M >= 4 in characteristic zero, is every close codeword of a structured line even -- equivalently, does the deck group have no free orbit on any list? Its reflection case at level 4 is V_{n/8}(c) not dividing P_k(c) for every admissible configuration (M.core2_lucas_lehmer); its free case is open separately.",
+  "asks": "(Core_2): for M >= 4 in characteristic zero, is every close codeword of a structured line even -- equivalently, does the deck group have no free orbit on any list? Same question in three earlier costumes: E4 (a rank drop of the phase matrix only through a periodic part), (O2Z) as restated in the phase matrix note ('can a Phi with neither rotation nor reflection signature satisfy Phi xi || Phi eta?'), and Conjecture I one level up. Its reflection case at level 4 is V_{n/8}(c) not dividing P_k(c) for every admissible configuration (M.core2_lucas_lehmer); its free case is open separately.",
   "buys": "step 4 of the master plan's seven-step chain (the mathematics); with the fold (step 3) it gives c in F[z^{M/2}] at every level of a tower, the structure theorem (E4) at every level. Steps 5-7 (base of the tower, all lines, field budget) are still needed for the prize number.",
   "provenance": [
    {
@@ -285,7 +285,9 @@
    "O.horizon_field",
    "O.refl_certificate"
   ],
-  "asks": "The quarantined contradiction 'fold entropy: nilpotent (R62) vs full shift (R348)' (batch 11) may be a place-dependence. In the Lucas-Lehmer form the fold is T(c) = c^2 - 2: at the archimedean place the classical Chebyshev map on [-2,2] (the power map of B.coding_dynamics.power_map), while 2-adically T'(c) = 2c lies in 2Z_2 and mod 2 T is the Frobenius. Do R62 and R348 measure the same map at different places?",
+  "answered": true,
+  "answered_by": "K.dynamics.two_maps_share_the_name_fold",
+  "asks": "The quarantined contradiction 'fold entropy: nilpotent (R62) vs full shift (R348)' (batch 11) may dissolve in either of two splits now in the corpus. (a) By place: in the Lucas-Lehmer form the fold is T(c) = c^2 - 2, the classical Chebyshev map at the archimedean place, while 2-adically T'(c) = 2c lies in 2Z_2 and mod 2 T is the Frobenius. (b) By side: K.coding.fold_is_faithful_on_locators_and_lossy_on_sets -- restriction on locators is faithful (lossless), the norm S -> S^2 on sets is lossy with the sheet as kernel. Do R62 and R348 measure the same map at different places or on different sides?",
   "buys": "resolution of one of the corpus's oldest open contradictions, and a clean statement of what kind of dynamical system the fold is at each place.",
   "provenance": [
    {
@@ -294,7 +296,8 @@
     "file": "notes/lanes/drafts/DRAFT_refl4_20261002.md"
    }
   ],
-  "settled_by": "reading R62's and R348's definitions of the fold and of entropy against B.dynamics.cyclotomic.lucas_lehmer_fold: if R62 works modulo 2 or 2-adically and R348 archimedeanly (or on the domain as a set), the contradiction resolves as a place split; otherwise it stands."
+  "settled_by": "reading R62's and R348's definitions of the fold and of entropy against B.dynamics.cyclotomic.lucas_lehmer_fold and K.coding.fold_is_faithful_on_locators_and_lossy_on_sets: if they differ in place or in side, the contradiction resolves as that split; otherwise it stands.",
+  "status_note": "Answered by a claim the corpus already held: 'the fold' names two maps -- on exponents r -> 2r mod n (nilpotent, entropy 0, a 2-adic contraction) and on points z -> z^2 (full 2-shift, entropy log 2). The STATE.json 'open contradiction' line was stale. The October material places itself on that split: the Lucas-Lehmer map T(c) = c^2 - 2 is the POINTS map on the real coordinate (its 2-adic derivative 2c in 2Z_2 is the exponent side's contraction seen at 2), and the locator/set split of K.coding.fold_is_faithful_on_locators_and_lossy_on_sets is a third reading of the same distinction. Kept as a record of the re-asking, not as an open item."
  },
  "Q.keystone": {
   "about": [
