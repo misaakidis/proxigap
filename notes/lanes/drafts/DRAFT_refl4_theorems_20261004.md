@@ -2286,3 +2286,33 @@ a real cosine series (the chord energy of the configuration to the hole), while 
 two positive magnitudes (the tangent products to the two diagonals), two parities (the counts across the two diagonals, mod `2`), and the four moment prefactors. The Pell logarithms are `\operatorname{Re}\,ℓ = \log(T_3/T_1) = 2(E_1 − E_3)`, `\operatorname{Re}\,ℓ̃ = \log(T_1T_3) = −2(E_1 + E_3)`, their imaginary parts the parities: the two `L`-values of Θ64.2 have real parts the energy difference and the energy sum of the two diagonals, and imaginary parts two bits. (Core₂): *for admissible `2`-power configurations the two energies, the two bits and the three moments never satisfy `(−1)^{N_1}(T_1W_1 − W_5/T_1) = −(−1)^{N_3}(T_3W_3 − W_7/T_3)`.* At torsion points every `T_h` is a `2`-adic unit (a ratio of chords of equal valuation), so the `2`-adic content of `H` sits entirely in the moment prefactors and in the cancellation between the two brackets — which is the content law again, now read as the interference of two real exponentials with signs.
 
 **Θ66.3 From infinity toward zero in the horizon** `[P]`. The same phrase in the tower: at infinite horizon with the exponents `k` fixed the relation lattice is `k^⊥ ∩ ℤ^{n_1}`, the coset is the curve `t ↦ t^k`, the orbit sum is an integral along it, and the certificate is the one-variable polynomial `F(t) = Φ(t^k) = Σ_wc_wt^w`, `c_w = Σ_{α·k = w}Φ_α` (the exact-resonance fold, no modulus), which is nonzero for every configuration whose curve is not in `Z(Φ)`. Descending from infinity to the horizon `n` is the folding kernel `1/(1 + t^n) = Σ_{j≥0}(−1)^jt^{jn}`: `F(ζ_{2n}) = Σ_{r<n}ζ^r\,Σ_{j}(−1)^jc_{r+jn}`, the fold of the exact fold with the parity sign, and each halving of the horizon is one Graeffe step (Θ58.1) down to the hole `i`. From infinity the statement is trivial; the difficulty is entirely in the finitely many folds between the curve and the horizon, i.e. in the resonances `n \mid α·k` of the configuration's own exponents, which is the relation lattice once more. **The prize is not proved.**
+
+---
+
+## Θ67. Dictionary: the smooth domain translated into the relation lattice (Pontryagin duality `𝕋^{n_1} ↔ ℤ^{n_1}`) `[P]`/`[D]` (2026-10-05; general, no cases)
+
+The torus `𝕋^{n_1}` is the character group of `ℤ^{n_1}`; a function on the torus is its coefficient array on `ℤ^{n_1}`; every smooth-domain notion used in this note has a lattice translation. `𝒩 ⊂ ℤ^{n_1}` is the support (Newton polytope) of `Φ_{n_1}`, `|α_j| ≤ 4`.
+
+| smooth domain | relation lattice |
+|---|---|
+| the torus `𝕋^{n_1}` | `ℤ^{n_1}` (its character group) |
+| a torsion coset `C = \{σ^α = χ(α)\}` | a sublattice `Λ` with a character `χ: Λ → μ_4`; `\dim C = n_1 − \operatorname{rank}Λ`, Haar mass of `C` `= 1/[ℤ^{n_1}:Λ]` |
+| the Galois orbit of a configuration `k`, its Zariski closure | `Λ(k) = \{α : α·k ≡ 0 \bmod n/2\}`, `χ_k`; orbit size `= [ℤ^{n_1}:Λ(k)] = n/2` |
+| the diagonal `\{(t, …, t)\}`; the curve `t ↦ t^k` | `Λ = \{|α| = 0\}`; `Λ = k^⊥` (horizon `∞`) |
+| restriction `Φ|_C` | the fold `Φ_α ↦ a'_{[α]} = Σ_{β ∈ α + Λ}χ(β − α)Φ_β` on `ℤ^{n_1}/Λ` |
+| `Φ|_C ≡ 0` (coset in the zero set) | `Φ ∈ \ker(\mathrm{fold}_Λ)`: finitely many linear conditions on the coefficient array |
+| value `Φ(k)` | `Σ_{[α]}a'_{[α]}ζ^{[α]·k}`; (Core₂) `⟺` `\mathrm{fold}_{Λ(k)}Φ ≠ 0` (Θ26, Θ60) |
+| the quarter turn `τ` (translation by `(i,…,i)`); the half turn; conjugation `σ ↦ σ^{−1}` | the character `α ↦ i^{|α|}` (weight); `α ↦ (−1)^{|α|}`; `α ↦ −α` (Hermitian symmetry `Φ_{−α} = \bar Φ_α`, `Φ` real) |
+| admissibility (no coincident or antipodal pair) | `e_j − e_l ∈ Λ` only with `χ = ±i` (couples allowed) |
+| the merge locus `σ_l = −σ_j` and the merge rule | `⟨e_j − e_l⟩`, `χ = −1`; `\mathrm{fold}_{⟨e_j−e_l⟩,−1}(Φ_{n_1}) = −c^2 ⊗ Φ_{n_1−2}`, a recursion between folds of different dimension |
+| derivatives `σ_j∂_{σ_j}`; the Galois derivative `τ − 1`; the shadow derivation | multiplication by `α_j`; by `i^{|α|} − 1`; by a weighted degree |
+| Lipschitz constant on the torus | `Σ_α|Φ_α|\,|α|_1` |
+| the diagonal value at the hole, `−\tfrac43 8^{n_1−1}(n_1−1)^2(n_1+1)(n_1−3)` | `Σ_wζ_8^{w}\,Σ_{|α|=w}Φ_α` |
+| equidistribution of the Galois orbit; its deviations | `Λ(k) ∩ [−A, A]^{n_1} = \{0\}`; the short vectors of `Λ(k)` (the stone, Θ61.1) |
+| mean square over the orbit | `Q_k = Σ_{α ∈ Λ(k)}χ(α)A(α)`, `A` the autocorrelation (Θ63) |
+| the one-point certificate's `≤ 8` zeros; its Newton polygon at a displacement | the width `[−2, 6]` of `𝒩` in the direction `e_l`; the slices of `𝒩` transverse to the merge lattice (Θ51) |
+| the normal fan of `𝒩`; a face exposed by `ℓ` | tropical limits along one-parameter subgroups `t ↦ t^v`; the dominant part of `Φ` on `C_Λ` in direction `ℓ ∈ Λ^⊥` (Θ28) |
+| aliasing of the hole-angle curve at frequency `4` | the sublattice `4ℤ` in the hole exponent (Θ65.4) |
+| Kummer tower `σ ↦ σ^2`; Graeffe | `ℤ^{n_1} ↦ 2ℤ^{n_1}` (coarsening of the lattice, halving of the horizon) |
+
+**Θ67.1 What the dictionary says about the open part** `[D]`. "The zero hypersurface contains no admissible torsion coset" (Θ60) reads: *for every admissible pair `(Λ, χ)`, the fold of the fixed finite array `Φ_{n_1}` along `Λ` with twist `χ` is not identically zero.* This is a finite linear-algebra statement per lattice — `Φ_{n_1}` not in the kernel of a specified linear map — with no horizon, no valuation, and the smooth domain reduced to its character group. The "no hidden symmetry" expectation of Θ60.2 reads: *the only lattices in whose kernel `Φ_{n_1}` lies are the inadmissible ones* (at `n_1 = 5`, the antipodal lattices, forced by `Φ_3 ≡ 0`). The collapse of Θ65 is the observation that for lattices admitting a `μ_8`-supported point with one vanishing chord per side, the fold's nonvanishing is witnessed by a single evaluation, the corner prefactor `W_h`. **The prize is not proved.**
