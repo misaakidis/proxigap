@@ -1468,3 +1468,99 @@ mechanisms. Reviewed by the parallel lane before banking. `[M]` = scratch checks
   and with many points other points also sit near holes, so the holonomy ratios can themselves be of order `n`. Not proved.
 
 *The prize is not proved.*
+
+### H15. When can the deep-hole character be real? Flat cosets never; only short uncharged relations allow it `[P]` / `[M]` / `[C]`
+
+*Joint split (2026-10-06): this lane takes the moving half (slices of moving mechanisms), the other lane the rigid half (§21). Setting: `r`
+points `x_1, …, x_r` on the unit circle and `s := s_{(2,1,0^{r−3},−1)}`, the deep-hole character of H1–H2. By H2, an accident type has
+`\mathrm{Im}\,s(\text{rest}) ≡ 0` on every hole slice of every moving point. The question is when `s` can be real-valued on a coset.*
+
+**H15.1 Two formulas** `[P]`, `[M]`.
+- On the circle, **`s = \tfrac13\big[(|P_1|^2 − 3)P_1^2 − \bar P_1P_3\big]`** (from `𝔇 = P_1^2 − \bar P_1δ`, H1). The other lane checked it by bialternants for
+  `r = 4, …, 10`.
+- Its weights and multiplicities:
+  > **`s = Σ_{i,j,l\ \mathrm{distinct}}x_i^2x_j\bar x_l + 2Σ_{i<j<k,\ l ∉ \{i,j,k\}}x_ix_jx_k\bar x_l + (r − 2)Σ_ix_i^2 + 2(r − 2)Σ_{i<j}x_ix_j`.**
+
+  Four weight types: `(2,1,0,…,0,−1)` (multiplicity `1`), `(1,1,1,0,…,0,−1)` (`2`), `(2,0,…,0)` (`r − 2`), `(1,1,0,…,0)` (`2(r − 2)`).
+  For `r ≥ 5` the four multiplicities are distinct. At `r = 4` the second and third coincide (`2 = r − 2`). Every weight has charge `2`.
+
+**H15.2 Folding and Hermitian symmetry** `[P]`. Let `S = c·T` be a connected coset (`T` a subtorus) with relation lattice
+`Λ = \{γ ∈ ℤ^r : t^γ = 1 \text{ on } T\}`, saturated because `T` is connected. Write `π: ℤ^r → X^*(T) = ℤ^r/Λ`. Then
+`s(ct) = Σ_χS_χt^χ` with folded coefficients `S_χ = Σ_{π(ν) = χ}K_νc^ν`. Since characters of `T` are linearly independent,
+> **`s` is real on `S` ⟺ `S_{−χ} = \overline{S_χ}` for every `χ`.**
+
+**H15.3 Theorem (flat cosets are never real)** `[P]`. Call `S` *flat* if `Λ` contains no difference `ν − ν'` of two distinct weights of `s`.
+**If `r ≥ 5` and `S` is flat, then `s` is not real-valued on `S`.**
+
+*Proof.*
+1. Flatness means folding is injective on weights, so `S_{π(ν)} = K_νc^ν ≠ 0` for every weight `ν`. Hermitian symmetry gives a unique weight
+   `ν'` with `π(ν') = −π(ν)`, i.e. `ν + ν' ∈ Λ`, and `K_{ν'}c^{ν'} = K_ν\bar c^{ν}`. The multiplicities are positive integers and `|c^ν| = 1`, so
+   `K_{ν'} = K_ν` and `c^{ν+ν'} = 1`. (A self-paired weight, `π(ν) = 0`, has `ν' = ν` and `2ν ∈ Λ`.)
+2. For `r ≥ 5` only the type `(2,0,…,0)` has multiplicity `r − 2`. So the partner of `2e_i` is some `2e_{p(i)}`, and `2(e_i + e_{p(i)}) ∈ Λ`.
+   Saturation gives `e_i + e_{p(i)} ∈ Λ`. When `p(i) = i` the condition reads `4e_i ∈ Λ`, so `e_i ∈ Λ` by saturation and `2e_i ∈ Λ`.
+3. The map `p` is an involution, and its orbits have size at most `2`. With `r ≥ 3`, pick `i, j` in different orbits. Put `w_i := e_i + e_{p(i)}`,
+   which is the weight `2e_i` when `p(i) = i`, and likewise `w_j`. They are distinct weights and both lie in `Λ`, so their difference is a
+   difference of two distinct weights lying in `Λ`. This contradicts flatness. ∎
+
+**H15.4 Consequences** `[P]` / `[D]`.
+- **Only uncharged relations can make the deep-hole character real.** Differences of weights have charge `0`, with entries in `[−4, 4]`:
+  `e_a − e_b`, `2e_a − e_b − e_c`, `e_a + e_b − e_c − e_d`, `2e_a + e_b − e_c − e_d − e_f`, and so on. A slice whose relation lattice contains no short
+  uncharged vector is flat. In particular, a slice whose only short relation is one four-speed quartic `e_a + e_b + e_c + e_d` (§18.5, H14.2) is
+  flat, so that quartic can never make `s` real. (Several charged relations together can generate an uncharged one, for example
+  `(e_1 + e_2 + e_3 + e_4) − (e_1 + e_2 + e_5 + e_6)`, so flatness is a property of the whole lattice.) **This closes the four-speed-balance residue on every
+  flat slice.**
+- **`r = 4` is exactly the multiplicity collision.** With `2 = r − 2`, step 2 may pair `2e_i` with `e_j + e_k + e_l − e_i`. The relation becomes
+  `e_1 + e_2 + e_3 + e_4 ∈ Λ` with value `1`, which is the flat family `x_1x_2x_3x_4 = 1` (H2, H15.6). It is real, as H2 found.
+- **Route A, sharpened.** An admissible type is safe as soon as some moving point has a positive-dimensional hole slice whose relations among
+  the remaining points contain no short uncharged relation. Here the slice's relations are the mechanism's relations `γ' + q e_j`, with `γ'`
+  read on the rest.
+- **What remains of Route A** is mechanisms in which every moving point's hole slices carry a short uncharged relation among the remaining
+  points (or are rigid rotations, H15.6). Θ77.4 is the opposite extreme: types whose short relations are all uncharged are safe by the
+  uniform spin. So the residue needs charged relations, to block the spin, together with uncharged ones on every slice.
+
+**H15.5 One-motion slices: the first layer** `[P]`, `[M]`.
+- A slice with a single motion `x_i = c_iλ^{w_i}` has a relation lattice of rank `r − 1`. With small speeds it always contains short
+  uncharged vectors, so H15.3 does not apply, and the motion is analysed directly.
+- *Hypothesis:* the lockstep blocks `B_k` (speeds `v_1 > ⋯ > v_s`) consist of distinct `2`-power roots of unity with no antipodal pair. Write
+  `a_k = e_1(B_k)` and `δ_k = s_{(2,1)}(B_k)`.
+- Extreme coefficients of the Laurent polynomial `s(λ)`:
+
+  | fastest block | top frequency | top coefficient |
+  |---|---|---|
+  | `\|B_1\| ≥ 2` | `3v_1 − v_s` | `δ_1\bar a_s` |
+  | `\|B_1\| = 1`, `s ≥ 3` | `2v_1 + v_2 − v_s` | `a_1^2a_2\bar a_s` |
+  | `\|B_1\| = 1`, `s = 2` | `2v_1` | `a_1^2(\|a_2\|^2 − 1)` |
+
+  The bottom coefficient is the mirror image. In the last row `|B_2| = r − 1 ≥ 2`. `|e_1(B)|^2 ≠ 1` (Θ77.4) holds for every block of at least two
+  distinct antipode-free `2`-power points: the coefficient of `1` in `|e_1|^2 − 1` is `|B| − 1 ≥ 1`, and nothing can balance it.
+- `[M]` checked on `300` random motions with `2`-power phases. The only `4` mismatches had an antipodal pair inside a block, outside the
+  hypothesis.
+- All the coefficients are products of the three rigidity characters `e_1(B)` (vanishing sums), `|e_1(B)|^2 − 1` (Θ77.4) and `s_{(2,1)}(B)` (§19.4).
+  These are nonzero under the hypothesis. **Hence `\mathrm{Im}\,s ≡ 0` along the motion forces a speed balance of the extreme blocks and one phase
+  identity**: for example `v_1 + v_2 + v_{s−1} + v_s = 0` with `c_1c_2c_{s−1}c_s = 1` for singleton extremes, or `v_1 + v_s = 0` with
+  `δ_1\bar a_s = a_1\bar δ_s` for larger extreme blocks.
+
+**H15.6 The deep-hole character never vanishes for `r ≥ 6`** `[P]`, `[M]`.
+- **Claim:** for `r ≥ 6` distinct `2`-power roots of unity with no antipodal pair, `s ≠ 0`. For `r = 4`, `s = ∏_{a<b}(x_a + x_b)/e_4 ≠ 0`.
+- *Proof*, by the §19.4 template:
+  1. A zero is an identity with rational coefficients, so it holds at every Galois dilation.
+  2. At each dilation, `|P_1|·\big||P_1|^2 − 3\big| = |P_3| ≤ r`, so `|P_1|^2 ≤ \max(3, y_0^2)` with `y_0^3 − 3y_0 = r`.
+  3. Flatness makes the mean of `|P_1|^2` exactly `r`.
+  4. `\max(3, y_0^2) < r` once `r ≥ 6` (`y_0^2 ≈ 5.55` at `r = 6`). ∎
+- *Scope.* This proves `s ≠ 0`, not `\mathrm{Im}\,s ≠ 0`. It settles rotation-only slices, because `s(e^{iφ}X) = e^{2iφ}s(X)` (charge `2`): `\mathrm{Im}\,s`
+  vanishing along the rotation forces `s = 0`.
+
+**H15.7 Evidence** `[M]`, one line. Vanishing one-motion slices found numerically at `r = 6` are axis-symmetric, merge-reduced, or have a
+degenerate block character. On `19` flat `2`–`3`-dimensional cosets no real-valued coset was found, while a mirror-symmetric control finds them
+at every start.
+
+**H15.8 Status** `[C]`.
+- **Proved:** the flat-coset theorem, the first layer for one-motion slices, and the nonvanishing of `s` for `r ≥ 6`.
+- **Open on the moving side:** mechanisms whose every hole slice carries a short uncharged relation among the remaining points. This is a
+  finite list of relation shapes with entries in `[−4, 4]`.
+- **Global step.** Axis-symmetric slices do occur for one moving point. Example at `n = 64`: `\{1, 5, 29, 9, 25, 13, 21\}`, with the relations
+  `σ_aσ_b = iσ_1^2` for the pairs `(5, 29)`, `(9, 25)`, `(13, 21)`, puts the rest on the imaginary axis when `σ_1 = ζ_8`. So some moving point must
+  have a slice outside the list above.
+- The rigid half is §21's.
+
+*The prize is not proved.*
