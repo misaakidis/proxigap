@@ -1467,6 +1467,27 @@ mechanisms. Reviewed by the parallel lane before banking. `[M]` = scratch checks
   `|W_{±ih}ρ_{X'}(±ih)| < 4\,|\mathrm{Re}\,𝔇(Y_j)|\cot(π/2n)\,|ρ_{X'}(−h)|`, including the remaining terms. The weights `W_{±ih}` are not `O(1)` a priori,
   and with many points other points also sit near holes, so the holonomy ratios can themselves be of order `n`. Not proved.
 
+**21.5 The template on the real part** `[P]` / `[M]`. *Reviewed by the parallel lane.*
+- **Link to 21.4.** There the deep-hole weight is `−\mathrm{Re}\,𝔇(Y_j) = \mathrm{Re}\,s_{μ'}(Y_j)`. So the nonvanishing this item gives is exactly the
+  one Galois parking needs.
+- **The bound** `[P]`. Let `Y` be `r ≥ 6` distinct antipode-free `2`-power points. `\mathrm{Re}\,s_{μ'}(Y) = 0` is Galois-invariant, since complex
+  conjugation is `σ_{−1}` and commutes with every `σ_u`. By H15.1 it reads `(|P_1|^2 − 3)\,\mathrm{Re}(P_1^2) = \mathrm{Re}(\bar P_1P_3)` at every odd
+  dilation. With `x = |P_1|^2` and `|P_3| ≤ r`, this gives `\mathrm{Re}(P_1^2)^2 ≤ \min\big(x^2,\ xr^2/(x − 3)^2\big) ≤ \max(9, y_0^4)`, where
+  `y_0^3 − 3y_0 = r`. The crossover is at `\sqrt x\,(x − 3) = r`, so the bound is about `r^{4/3}`.
+- **The mean** `[P]` (Ramanujan sums over odd dilations), `[M]` verified.
+  > **`E_4(Y) := ⟨\mathrm{Re}(P_1^2)^2⟩_{\text{Galois}} = r^2 − r/2 + Q_4/2`,**
+
+  where `Q_4` is the signed count of ordered quartic relations: nontrivial `σ_aσ_b = ±σ_cσ_d`, and `σ_aσ_bσ_cσ_d = ±1`, each counted with its sign.
+- **Hence** `[P]`: **`\mathrm{Re}\,s_{μ'}(Y) ≠ 0` whenever `E_4(Y) > \max(9, y_0^4)`.** Generically `E_4 ≈ r^2 ≫ r^{4/3}`.
+- **The mirror reading** `[P]`, `[M]`. For chiral `Y`, `\mathrm{Re}(P_1^2)` never vanishes: `v(P_1^2 + \bar P_1^2) = 2v(P_1) + 4` exactly (20.2; exact check
+  in `ℤ[ζ_{2n}]`). So the residue `E_4 ≲ r^{4/3}` means that `P_1^2` is nearly imaginary across the orbit. The quartic relations would have to
+  imitate a hole-diagonal mirror symmetry, which chirality forbids exactly (20.1).
+- `[M]` The template fails mainly for few points or low horizons: about half the samples at `r = 6`, rarely by `r = 10`–`12`, and never in the
+  samples with `r ≥ 16` (`n = 128, 256`). Many points is exactly the rigid regime, so 21.5 covers it except for quartic-rich `Y_j`.
+- **Reading** `[C]`. Both halves' residues now lie in the quartic relation lattice: short uncharged relations on slices (H15) and a
+  strongly negative signed quartic count here. The two-place input still missing for the rigid half is a lower bound on `E_4` for chiral
+  sets. The `2`-adic exactness of `\mathrm{Re}(P_1^2)` with the product formula gives only `\mathrm{GM}\,|\cos 2\arg P_1| ≥ 1/(2r)`, which is too weak.
+
 *The prize is not proved.*
 
 ### H15. When can the deep-hole character be real? Flat cosets never; only short uncharged relations allow it `[P]` / `[M]` / `[C]`
