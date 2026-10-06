@@ -688,3 +688,143 @@ the quarter turn is `(𝔲_y, 𝔲_z) ↦ (𝔲_z, 1/𝔲_y)`; in log coordinate
   the facing dipole is the lever.
 
 The geometry is a square, a rotation and a hyperbola. *The prize is not proved.*
+
+---
+
+## H (continued). Positivity at the archimedean places: the energy plane, the tropical cross and the edge law `[P]` / `[M]` / `[C]` (2026-10-06)
+
+*Continues H1–H8, after §§15–16, and uses §16's Pell plane. Notation as in H: `E_h = \tfrac12Σ_j\mathrm{artanh}\cos(θ_j − φ_h)` (H6),
+`T_h = ∏_j|\tan\tfrac{θ_j − φ_h}2| = e^{−2E_h}`, `T_{−h} = 1/T_h`, `𝔇 = P_1^2 − \bar P_1δ` (H1). The mechanism comes first and is general.
+`[M]` items are evidence only, from scratch runs that are not committed.*
+
+### H9. Positivity: one corner wins at some embedding `[P]` / `[C]`
+
+**H9.1 Two places, one principle** `[P]`.
+- `G(σ) ≠ 0` iff `G` is nonzero at one embedding of `K`, since the conjugates are `G(σ^u)`, `u ∈ (ℤ/2n)^×`.
+- At the place `2`, the four-hole sum is nonzero when one term has strictly the least valuation (the tie-free valuation, main draft
+  §§96–97, L11).
+- At an archimedean place, it is nonzero when one term's modulus exceeds the sum of the other three (triangle inequality).
+- The configuration chooses its place among the `n` embeddings, i.e. among its Galois conjugates. Θ88.4's same-sign witness and §16.5's
+  sign criterion are witnesses of the same kind, read at one embedding.
+
+**H9.2 The energy plane** `[P]`. The four terms of `H` have moduli `|W_{h_1}|e^{−2E_1}`, `|W_{h_5}|e^{2E_1}`, `|W_{h_3}|e^{−2E_3}`,
+`|W_{h_7}|e^{2E_3}`. Their sizes are therefore set by the four moment weights and by one point of the plane,
+> **`𝐄(C) := (E_1, E_3) = Σ_j𝐞(θ_j)`,  `𝐞(θ) := \tfrac12\big(\mathrm{artanh}\cos(θ − \tfrac π4),\ \mathrm{artanh}\cos(θ − \tfrac{3π}4)\big)`:**
+
+a sum of one rapidity vector per point.
+- `𝐞(θ)` becomes infinite exactly at the holes, along the four half-axes. At `θ = φ_h + ε`, `𝐞 ≈ \tfrac12\log(2/|ε|)` times the unit vector of
+  `h`'s half-axis (`h_1 ↦ +e_1`, `h_3 ↦ +e_3`, `h_5 ↦ −e_1`, `h_7 ↦ −e_3`).
+- The quarter turn rotates every vector by `90°`: `𝐞(θ + \tfrac π2) = R𝐞(θ)`, so `𝐄(τC) = R𝐄(C)`.
+- The energy plane is the logarithm of §16's square. The shadow rapidities are `(\mathrm{Re}\,ℓ_y, \mathrm{Re}\,ℓ_z) = 2(E_3 − E_1,\ E_1 + E_3)`
+  (H6), so the half-axes go to the four corners and the diagonals go to the four lines through the sides. The parities `N_h` (H6) select
+  the arm.
+
+**H9.3 The tropical cross** `[P]`.
+- In logarithms the four terms are the affine functions `2E_1 + \log|W_{h_5}|`, `−2E_1 + \log|W_{h_1}|`, `2E_3 + \log|W_{h_7}|`,
+  `−2E_3 + \log|W_{h_3}|`.
+- One term exceeds the sum of the others everywhere except on a neighbourhood, of width at most `\log 3`, of the tropical curve where two of
+  these four maxima meet. That curve is four rays along the diagonals of the plane, issuing from a small central box placed by the moment
+  weights.
+- **Off this thickened cross, one corner dominates the four-hole sum and `G ≠ 0`.**
+- Far out along `h`'s half-axis the winning corner is the one of `−h`. If a point `σ_j → h`, its weight `W_{−h} → 4\,\mathrm{Re}(h^2𝔇(X ∖ σ_j))`:
+  H2's deep-hole character of the other points.
+- In §16's square this is the corner limit of the bilinear interpolation (§16.3). As the Pell point approaches a corner, that corner's
+  Lagrange weight `(1 + s_yt_y)(1 + s_zt_z)/4` tends to `1`, the adjacent ones are `O(\text{dist})` and the opposite one is `O(\text{dist}^2)`.
+
+**H9.4 At the place `2` every configuration sits at the centre** `[P]` / `[D]`.
+- The holonomies `ρ(h)` are `2`-adic units (Θ71.3). So the four holonomy factors have equal `2`-adic size, and `2`-adically the energy
+  point is the origin: inside the central box, where all four terms are comparable.
+- The place `2` can never break the four-hole tie through the holonomies. It has to go to the digits of the weights, which is Θ71.5's forced
+  eight-term cancellation and the source of every `2`-adic tie (Θ115 (β)).
+- The archimedean places spread the Galois orbit across the plane, and a single orbit point off the cross decides (Core₂). **This is why
+  positivity is the characteristic-`0` input:** over `𝔽_{97}` and `𝔽_{193}` the same group, holes and tower exist but there is no absolute
+  value, and the analogue fails (§1).
+
+**H9.5 Galois reaches the half-axes** `[P]`.
+- The Galois group acts simply transitively on the primitive roots. So for each point `σ_j` and each hole `h` there is exactly one embedding
+  that places `σ_j` at angle `π/n` past `h`. There `𝐞(θ_j)` has length `\tfrac12\log\cot\tfrac π{2n} ≈ \tfrac12\log\tfrac{2n}π` along `h`'s half-axis.
+- The other points are then placed by the Galois-invariant ratios `k_l/k_j \pmod{2n}`. A companion `σ_l = cσ_j^q` (`c^4 = 1`, `q ≡ 1 \bmod 4`,
+  `|q|` small) lands at angle `qπ/n` past the hole `c(−1)^{(q−1)/4}h`. Its vector, of length `≈ \tfrac12\log\tfrac{2n}{|q|π}`, lies on that hole's
+  half-axis:
+  - **same half-axis** (`c(−1)^{(q−1)/4} = 1`): the two vectors add and push further into the corner;
+  - **opposite half-axis** (`= −1`, e.g. `σ_j^5`, `σ_j^{−3}`): they cancel to `O(\log|q|)`, a dipole;
+  - **adjacent half-axis** (`c = ±i`): their sum runs along a diagonal, onto the cross; for a couple (`q = 1`) exactly onto it.
+- Points with no small companion contribute bounded vectors.
+
+**H9.6 Witness, reduction, conjecture.**
+- *Witness* `[P]`. If at some embedding the energy point lies off the thickened cross (computed with that embedding's weights), then
+  `G ≠ 0` and (Core₂) holds for the configuration. By H9.3 and H9.5 this happens at the embedding isolating `σ_j` whenever both hold:
+  - `σ_j` has no cancelling or splitting companion;
+  - the deep-hole character of the other points at that embedding is not `O(1/n)`-small against the other weights.
+- *Reduction* `[P]`, for `n` large compared with the companion exponents. A companion relation with `|q| ≥ 3` is one-way: the reverse exponent
+  `q^{−1} \bmod 2n` is of size comparable to `n`. A cycle of companions would need `∏q ≡ 1 \pmod{n/2}`, impossible once `n/2` exceeds the product,
+  except along couples. So following companions ends at a *terminal* point with no companion of `|q| ≥ 3`, and isolating it, the only
+  possible balancing companion is a couple partner. **By dominance every configuration is safe unless each terminal point lies in a couple
+  or a deep-hole character is small at the isolating embedding.** The residue is the couple: H10.
+- *Conjecture* (archimedean positivity) `[C]`. Every admissible configuration has an embedding at which its energy point lies off the
+  thickened cross. This is stronger than (Core₂), and its only tie set is the one H10 isolates.
+
+**H9.7 Evidence** `[M]`.
+- Every configuration at `n = 32` with the first lift fixed (896 with five points, 512 with seven) has a dominant embedding, with worst
+  margins `1.41` and `1.47`.
+- Random seven-point configurations at `n = 64, 128, 256` have worst margins `1.6`, `18`, `110`.
+- Structured families at `n ≤ 256` (`×5` and `×(−3)` chains, couples with a lone point, a half eighth-turn orbit with a couple and a lone
+  point, a charged relation, an arithmetic progression) are always dominated, with margins from `12` to `6·10^5`.
+- For the chains, the best embedding is not an isolating one: the orbit leaves the cross through many moderate vectors at once. So the
+  conjecture is wider than the isolation mechanism.
+
+*The prize is not proved.*
+
+### H10. The edge law: a couple in two adjacent holes leaves a two-hole law on the other `n_1 − 2` points `[P]` / `[M]` / `[C]`
+
+**H10.1 Couples run along the cross** `[P]`. For a couple `σ_b = iσ_a`, `𝐞(θ_b) = R𝐞(θ_a)`, so the couple contributes `(I + R)𝐞(θ_a)`:
+`\sqrt2` times `𝐞(θ_a)` turned by `45°`. When `σ_a` approaches a hole, the couple's vector runs along a diagonal, onto the cross, and the Pell
+point goes to a line through a side of §16's square instead of to a corner. Couples are the blind direction of archimedean positivity, as
+they are of slicing (Θ5) and of the `2`-adic digits (the near-certificates are couples with a lone point).
+
+**H10.2 The edge residue** `[P]` (H2's identity applied to both members), `[M]`. Let `Y` be the other `n_1 − 2` points and put
+`σ_a = he^{iδ}`, `σ_b = ihe^{iδ}`. As `δ → 0` only the corners of `−h` and `−ih` grow, and
+> **`H = −\dfrac8δ\,E_h(Y) + O(1)`,  `E_h(Y) := \mathrm{Re}\big(h^2𝔇(Y ∪ \{ih\})\big)\,ρ_Y(−h) + \mathrm{Re}\big(h^2𝔇(Y ∪ \{h\})\big)\,ρ_Y(−ih)`.**
+
+*Derivation.*
+- `(−h − σ_a)/(−h + σ_a) = i\cot\tfrac δ2` and `(−h − σ_b)/(−h + σ_b) → i`, so `ρ_X(−h) ≈ −\cot\tfrac δ2\,ρ_Y(−h)`; likewise
+  `ρ_X(−ih) ≈ \cot\tfrac δ2\,ρ_Y(−ih)`.
+- By H2, `W_{−h}(X) → 4\,\mathrm{Re}(h^2𝔇(Y ∪ \{ih\}))` and `W_{−ih}(X) → −4\,\mathrm{Re}(h^2𝔇(Y ∪ \{h\}))`.
+
+*Reading.*
+- **Each member of the couple fills its partner's hole, and each filled character is read from the hole opposite its own member.**
+- `E_h` is a two-hole law on `n_1 − 2` points, of the same shape as the four-hole law: characters of hole-filled configurations times unit
+  holonomies.
+- In §16's square, `E_h` is the leading coefficient of the side value: on the edge, `G` is the linear interpolation of that side's two
+  corners (§16.5).
+- It is Θ18.5's pole shared by two adjacent holes, in closed form.
+
+**H10.3 Small case** `[P]`. For `n_1 = 3`, `Y` is one point, `𝔇` of two points vanishes and `E_h ≡ 0`: `Φ_3 ≡ 0` once more.
+
+**H10.4 The couple witness** `[P]`, given Θ63/Θ75.
+- If a type's coset contains a moving couple, it contains the curves `σ_a = he^{iδ}`, `σ_b = iσ_a` approaching the couple's hole slice.
+- Near the slice `c_ac_b = O(δ^2)`, so `G = −\tfrac{i^{n_1}}8∏c·H ≈ \mathrm{const}·δ·E_h(Y)∏_{Y}c`.
+- If `E_h` of the other points is nonzero at one point of that slice where no other point sits at a hole, then `G ≢ 0` on the coset, and
+  the type is not an accident.
+
+This is the twin of H2's hole-wall witness, one level down.
+
+**H10.5 The descent** `[C]`.
+- Positivity (H9) reduces every configuration to its terminal points. Terminal points in couples reduce, along the couple's edge, to the
+  two-hole law `E_h` on `n_1 − 2` points (H10.2).
+- `E_h` is again characters times unit holonomies, so the same isolation applies one level down, with two holes instead of four, and its own
+  couples peel off two more points.
+- Because `n_1` is odd and admissible configurations are free (§2), the peeling cannot consume every point: a lone point remains at every
+  level.
+- In this language the residue of (MR) is: **the edge laws never vanish identically along every couple slice of an admissible coset, at
+  every level of the peeling.**
+- At `n_1 = 3` every corner and edge residue vanishes identically (H3, H10.3), so the induction starts from `n_1 = 5` (main draft §4).
+- Not proved: that some level always offers a nonvanishing corner or edge.
+
+**H10.6 Evidence** `[M]`.
+- `δ·H/(−8E_h) = 1 − O(δ)` for `n_1 = 5, 7, 9` and for `h = ζ_8, ζ_8^3`. At `δ = 10^{−3}, 10^{−4}, 10^{−5}` the ratio lies in `[0.88, 1.003]`,
+  `[0.988, 1.0001]` and `[0.9988, 1.00001]`.
+- At an embedding isolating a couple member at `n = 1024` (a couple and five random points, four trials), the two large corners match
+  `(8n/π)` times the moduli of the two terms of `E_h` to within `3\%`, and the other two corners are `O(1)`.
+
+*The prize is not proved.*
