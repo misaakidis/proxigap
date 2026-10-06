@@ -1415,3 +1415,56 @@ Further facts:
   is nontrivial.
 
 Neither is proved. *The prize is not proved.*
+
+## 21. The rigid half: scope, flatness on mechanisms, why no pointwise template certifies `G`, and Galois parking `[P]` / `[M]` / `[C]`
+
+*Joint split (2026-10-06): the parallel lane takes the motion-rigidity descent (H14.2 onward), this section takes the rigid (isolated)
+mechanisms. Reviewed by the parallel lane before banking. `[M]` = scratch checks, not committed.*
+
+**21.1 Isolated means many points** `[P]` / `[D]`.
+- A type is isolated (H14.5) when its relations of height `≤ H` (the height `G` sees) have full rank. They then generate a sublattice of
+  `Λ^{(n)}_k = \{γ : γ·k ≡ 0 \bmod n\}`, whose determinant is `n`.
+- By Hadamard, that sublattice has determinant at most `(H\sqrt{n_1})^{n_1}`. So **isolated ⟹ `n ≤ (H\sqrt{n_1})^{n_1}`** `[P]`, which is H14.5's
+  horizon bound.
+- Conversely, by Minkowski the successive minima of `Λ^{(n)}_k` are about `n^{1/n_1}`. So for `n_1 ≫ \log n/\log H`, configurations are isolated
+  generically `[D]`.
+- The split is therefore few points (moving) against many points (rigid), not a finite residue.
+- The small-relation coset of a rigid type is a finite set that contains the Galois orbit and may be larger. For `G` it is equivalent to
+  the orbit by the Parseval property (Θ63, Θ75, Θ97): the Galois mean of any function with frequencies in the box equals its mean over the
+  coset. A rigid type has no motion, so its witness must be found among these finitely many torsion points.
+
+**21.2 Flatness on every mechanism** `[P]`. For odd `m` and any admissible mechanism `M`, the `M`-mean of `|P_m|^2` is exactly `n_1`.
+- *Reason.* A cross term `σ_j^mσ_l^{−m}` survives only on a relation `σ_j^m = ±σ_l^m`. For odd `m` and `2`-power points this means `σ_j = ±σ_l`,
+  which is excluded.
+- So §19.4's flatness holds on mechanisms, not only on Galois orbits. Even `m` fails, because couples and merges enter.
+- `[M]` The Galois mean of `|P_3|^2` is `n_1` to machine precision at `n = 64, 128, 256`.
+
+**21.3 No pointwise template certifies `G`** `[P]`.
+- **Every rotation circle meets the wall.** `G(iC) = −G(C)` (§8), so every circle `\{e^{iφ}C\}` meets `Z(G)`. `[M]` Every tested circle changes
+  sign within a quarter turn.
+- **Consequence.** For any rotation-invariant `f`, the supremum of `f` over `Z(G)` equals its supremum over the torus, which is at least its
+  orbit mean.
+- So an argument of the form "`G = 0` on the orbit ⟹ `f ≤ B` there, but `\mathrm{mean}\,f > B`" cannot work with a rotation-invariant `f`. In
+  particular it cannot work with the `|P_m|^2`, the quantities 21.2 makes exactly flat.
+- **Why §19.4 and the parallel lane's `s_{μ'}` succeed.** They apply to single-charge characters. Such a character grows like `P_1^c` at large
+  `|P_1|`, so its zero set avoids large `|P_1|`.
+- **Reading** `[D]`.
+  - `G` must first become a single-charge character. Parking does this on moving mechanisms: at a hole `G ∝ \mathrm{Im}\,s_{μ'}`, and on a
+    rotation-only slice `\mathrm{Im}\,s_{μ'} ≡ 0 ⟺ s_{μ'} = 0`, excluded for `r ≥ 6`.
+  - Rigid mechanisms cannot park. There the input must be arithmetic beyond the zero set: the leading `2`-adic digit (§20 shows that the
+    valuation parity is not enough), or positivity at one chosen embedding (H14.3).
+
+**21.4 Galois parking** `[P]` / `[C]`.
+- **Normalise one point** `[P]`. By Galois (H9), take `k_j = 1`. The eight conjugates `u = ±(1 + rn/4)`, `r` odd, put `σ_j` at angle `π/n` from the
+  hole `ζ_8^{±r}`.
+- **The expansion** `[P]`. With `σ_j = h e^{iε}` the reading factors at `−h, ih, −ih, h` are `i\cot(ε/2)`, `i + O(ε)`, `−i + O(ε)` and `−i\tan(ε/2)`. So
+  `H = i\cot(ε/2)\,W_{−h}ρ_{X'}(−h) + (i + O(ε))\,W_{ih}ρ_{X'}(ih) + (−i + O(ε))\,W_{−ih}ρ_{X'}(−ih) + O(ε)\,W_hρ_{X'}(h)`,
+  and `W_{−h}(X) → 4\,\mathrm{Re}(h^2𝔇(X'))` as `ε → 0`, since `𝔇` is merge-invariant.
+- **One weight per point** `[P]`. At all eight parking conjugates the deep-hole weight is the same, `−\mathrm{Re}\,𝔇(Y_j)`. Here `Y_j` is the rest
+  (normalised to `k_j = 1`) with its class `k ≡ 5 \pmod 8` negated, because the parking conjugates act on the rest as `ζ_8^r` on the class `1` and
+  `−ζ_8^r` on the class `5`. This is H2's "same at all four holes" for Galois parking. `[M]` Checked to `10^{−12}`.
+- **The crowd condition** `[C]`. The rigid core follows if, for some `j`, the deep-hole term dominates:
+  `|W_{±ih}ρ_{X'}(±ih)| < 4\,|\mathrm{Re}\,𝔇(Y_j)|\cot(π/2n)\,|ρ_{X'}(−h)|`, including the remaining terms. The weights `W_{±ih}` are not `O(1)` a priori,
+  and with many points other points also sit near holes, so the holonomy ratios can themselves be of order `n`. Not proved.
+
+*The prize is not proved.*
