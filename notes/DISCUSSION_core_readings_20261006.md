@@ -595,3 +595,96 @@ hole slice of every moving coordinate unless a merge or a hole-locked cluster is
 relation). (iii) The Pick condition for the rotation pencil, which would locate its zeros between consecutive hole crossings.
 
 **Unchanged:** Θ115's (α), (β), (γ) are the residue; nothing here bounds anything at the prize parameters. **The prize is not proved.**
+
+---
+
+## 15. Option (iii) of the polar lemma is never enough: the quarter-turn sign argument `[P]`
+
+**15.1 The τ-odd product.** `Q_1∘τ = Q̃_1` and `Q_1∘τ² = −Q_1` give `(Q_1Q̃_1)∘τ = −Q_1Q̃_1`. With `G` and the hole contents `c_j`, the product
+`Q_1Q̃_1` is a third real `τ`-odd section of the quarter-turn line bundle `ℒ` on `𝕋^{n_1}/τ` (H4). Its sign-change locus is its `ℤ/2`-cycle,
+Poincaré dual to `w_1(ℒ) ≠ 0`, and so homologous to the wall `Z(G)` and to every hole wall. On a quarter-turn-stable component of an
+admissible type's coset, `Q_1Q̃_1 ≢ 0` (Θ57). So there are hypersurfaces `Σ` across which it changes sign, i.e. along which the
+vanishing orders `o_1 = \mathrm{ord}_ΣQ_1` and `o_2 = \mathrm{ord}_ΣQ̃_1` have odd sum.
+
+**15.2 The order count.** Write `A_1 := α^y a` and `A_2 := α^z ã`. Along `Σ` the terms of `G = (B/2)Q_1Q̃_1 + A_1Q̃_1 + A_2Q_1` have orders
+`≥ o_1 + o_2`, `\mathrm{ord}A_1 + o_2` and `\mathrm{ord}A_2 + o_1`. If neither `A_1` nor `A_2` vanished on `Σ`, the last two would have the distinct
+orders `o_2 ≠ o_1`, both below `o_1 + o_2`, and the lowest order would be attained once. Hence:
+
+> **For an accident type, every hypersurface across which `Q_1Q̃_1` changes sign lies in the polar locus of one shadow, and on it that
+> shadow's skewness vanishes (i) or it sits on the double-hole set `a = b = 0` (ii).** Such hypersurfaces exist by 15.1.
+
+Applying `τ` to a hypersurface where only `Q̃_1` changes sign gives one where `Q_1` changes sign and `Q̃_1 ≠ 0`. So option (iii) can
+never cover the polar locus, and every accident needs (i) or (ii). The common zeros of the two pole functions where both change sign
+are invisible to `Q_1Q̃_1` and play no role.
+
+**15.3 One statement, two witnesses.** The `τ`-invariant ratios `H = G/(−\tfrac{i^{n_1}}8∏_jc_j)` (H4) and
+`s = G/(Q_1Q̃_1) = B/2 + α^ya/Q_1 + α^zã/Q̃_1` (13.3) have poles on the hole walls and on the polar locus respectively. Each denominator is a
+section of `ℒ`, so topology forces these poles to exist. An accident type must cancel every forced pole of both. For `H` the residue is the
+deep-hole character (H2). For `s`, cancellation is (i) or (ii). The two exceptional sets meet in the double-hole set, a second point
+reaching a hole. (Framing from H2 and H4.)
+
+**15.4 Reading** `[C]`. (MR) becomes one statement about a forced divisor. On an admissible coset, the sign-change hypersurfaces of the
+`τ`-odd function `Q_1Q̃_1` are never all contained in the zero-skewness or double-hole hypersurfaces of the shadows. In (i) the polar
+locus collapses onto the skewness. In (ii) a second point reaches a hole together with the first. *The prize is not proved.*
+
+## 16. The Pell plane: the wrapped picture, the certificate as bilinear interpolation over the hole square, and a sign criterion `[P]` / `[C]`
+
+*Convention Θ0. For each shadow, `t := √2·a/b = \tanh(ℓ/2)`, `ℓ` the log-holonomy (`𝔲 = e^ℓ = L_+/L_−`). A configuration is the point
+`p_C = (t_y, t_z)` of `ℝℙ^1 × ℝℙ^1`: each shadow's real line closed by its point at infinity. The identities below were checked
+numerically.*
+
+**16.1 The deck group acts linearly** `[P]`. The quarter turn is the rotation `(t_y, t_z) ↦ (t_z, −t_y)` and the inversion the reflection
+`(t_y, t_z) ↦ (t_y, −t_z)`. Both follow from: the `z`-shadow of `τC` is minus the `y`-shadow of `C`, and `w(−x) = 1/w(x)`. In holonomy coordinates
+the quarter turn is `(𝔲_y, 𝔲_z) ↦ (𝔲_z, 1/𝔲_y)`; in log coordinates it is a rotation by `90°`.
+
+**16.2 The hole square and the arms** `[P]`.
+- A point at a hole sends `p_C` to a corner of the square `[−1, 1]²`: `ζ_8 ↦ (−1, 1)`, `ζ_8^3 ↦ (1, 1)`, `ζ_8^5 ↦ (1, −1)`, `ζ_8^7 ↦ (−1, −1)`.
+- The two shadows have opposite Pell types (Θ88.3), so exactly one of `|t_y|`, `|t_z|` exceeds `1`. So `p_C` lies in the horizontal arms
+  `\{|t_y| > 1 ≥ |t_z|\}` or the vertical arms `\{|t_z| > 1 ≥ |t_y|\}`, and these meet only at the corners.
+- Passing from one kind of arm to the other means passing a corner, i.e. a point crossing a hole. The quarter turn exchanges the two
+  kinds of arm, so a path from `C` to `τC` passes corners an odd number of times (H4's forced hole crossing, in the plane).
+- The origin (`a = ã = 0`, both Pell poles at infinity) lies inside the square; there the accident reduces to `|P_1| = 1`, which is
+  excluded (Θ110.4).
+
+**16.3 The certificate is bilinear interpolation over the hole square** `[P]`.
+- `Q_1 = (b/√2)(e_1t + √2)` and `F = (b/√2)(αt + √2β)`, hence
+  > **`G = \tfrac12\,b\tilde b\;Γ(p_C)`, with `Γ(t_y, t_z) = Ξ_2t_yt_z + √2(At_y + Ãt_z) + B` and `B := 2(β + β̃)`,**
+
+  the corner form in Pell-ratio coordinates. Equivalently `Γ = (αt_y + √2β)(ẽ_1t_z + √2) + (α̃t_z + √2β̃)(e_1t_y + √2)`.
+- `Γ` is bilinear, so it is fixed by its four values at the corners. Since `b(1 + st) = L_s`, interpolating over `[−1, 1]²` gives
+  `G = \tfrac18Σ_{s_y, s_z = ±1}Γ(s_y, s_z)\,L_{s_y}(y)L_{s_z}(z)`.
+- So **the four-hole law is bilinear interpolation over the hole square.** The corner values are the four hole weights, and the Pell
+  product form (Θ16) is this identity.
+- The corner values are the Fourier transform on the square of `(B, √2A, √2Ã, Ξ_2)`: their sum is `4B`, their `s_y`-, `s_z`- and
+  `s_ys_z`-weighted sums are `4√2A`, `4√2Ã` and `4Ξ_2`.
+
+**16.4 The accident hyperbola** `[P]`.
+- By 13.3, `Ξ_2Γ = (Ξ_2t_y + √2Ã)(Ξ_2t_z + √2A) − 2α^yα^z`. So the zero set of `Γ` is the rectangular hyperbola
+  `(t_y − c_y)(t_z − c_z) = 2α^yα^z/Ξ_2²` with centre `c = −(√2/Ξ_2)(Ã, A)`.
+- It degenerates to a cross exactly when a skewness vanishes. It separates the corners of positive weight from those of negative weight.
+- It always passes through `P_∞ = (−√2/e_1^y, −√2/e_1^z)`, where both rapidities are infinite (the polar lines of §14), and through
+  `P_0 = (−√2β^y/α^y, −√2β^z/α^z)`, where both vanish.
+- **An accident is the configuration's Pell point lying on its own hyperbola.** The quarter turn rotates point and hyperbola together
+  and flips the sign of the area.
+
+**16.5 Sign criterion** `[P]`.
+- In a horizontal arm, `Γ(p_C) = \tfrac12[(1 + t_y)Γ(1, t_z) + (1 − t_y)Γ(−1, t_z)]`. For `|t_z| ≤ 1`, each side value `Γ(±1, t_z)` is a convex
+  combination of that side's two corner values.
+- If the corner values on the side `t_y = 1` and those on `t_y = −1` have opposite signs, this linear function of `t_y` vanishes inside
+  `(−1, 1)`, so `G(C) ≠ 0` for `|t_y| > 1`. The same holds in the vertical arms with the sides `t_z = ±1`.
+- An accident therefore needs the two sides facing its arm to carry weights of the same sign. The point then lies beyond the weaker side,
+  at `t = (g_+ + g_−)/(g_− − g_+)` with `g_±` the side values.
+- In Fourier terms, a configuration in a horizontal arm is safe when the dipole `√2A` dominates, and one in a vertical arm when `√2Ã`
+  does. The quarter turn exchanges the two cases.
+
+**16.6 Reading** `[C]`.
+- The point is built from the whole odd spectrum, through the holonomies. The hyperbola is built from low moments only: the corner
+  weights depend only on `P_1` and `P_3` (H1).
+- An accident is the full spectrum landing, along a whole coset, on the curve drawn by two moments. It passes the corners exactly where
+  the hyperbola does (the deep-hole condition, H2) and crosses the polar lines only where they are absorbed (§14–15).
+- By the witness principle, (Core₂) for a type follows from one configuration of its coset whose Pell point lies in an arm with
+  opposite-sign facing sides.
+- Conjecture: such a configuration exists on every admissible coset. The quarter turn forces the point through both kinds of arm, and
+  the facing dipole is the lever.
+
+The geometry is a square, a rotation and a hyperbola. *The prize is not proved.*
