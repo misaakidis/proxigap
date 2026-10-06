@@ -1094,3 +1094,54 @@ statement below is proved by those means, or is an explicitly marked check. The 
   cancellation in the crowd, not a sharper metric estimate.
 
 *The prize is not proved.*
+
+---
+
+## 19. The speeds across the folds, and the cube identity: every lockstep block's character is nonzero `[P]` / `[C]`
+
+**19.1 Speeds are dual to relations** `[P]`. A motion inside a type turns point `j` at an integer speed `w_j`. It respects every relation
+of the type: `σ^γ = \text{const}` forces `γ·w = 0`.
+- **Two points.** `σ_l^t = cσ_j^s` forces `t\,w_l = s\,w_j`: the speed ratio is the relation's slope.
+- **Many points.** The speed space at a rung is the orthogonal complement of the short relations of `\{γ : γ·k ≡ 0 \bmod n\}`.
+
+**19.2 Folding shrinks the speed space** `[P]`. One fold enlarges the relation lattice by index `2`. The new relations are exactly those
+that read `±i` one rung up: quarter relations, which become `−1`. So the speed spaces decrease,
+`W_n ⊇ W_{n/2} ⊇ ⋯ ⊇ ℝ(1, …, 1)`, ending with the uniform spin alone at the hole axis (§17.2).
+- Speed vectors keep their direction under the fold; only the time doubles.
+- For a pair of points, the forced speed ratio at each rung is the slope of the shortest vector of the seating lattice `Λ_{jl}` (H11).
+  Across the folds these slopes are the successive `2`-adic rational reconstructions (convergents) of the position ratio `k_l/k_j`. They
+  end at `1`, lockstep, at the rung where the two points collide, set by the `2`-adic distance of their positions.
+
+**19.3 Lockstep blocks are merges in waiting** `[P]` / `[D]`.
+- A pair with constant `c` of order `2^r` becomes antipodal after `r − 1` folds: couples after one, eighth-turn pairs after two,
+  sixteenth-turn pairs after three. With short two-point relations, as in Θ14's block structure, top-rung blocks are rotated antipode-free
+  subsets of `μ_{16}`.
+- 19.4 makes that restriction unnecessary.
+
+**19.4 The cube identity** `[P]`. Newton gives `s_{(2,1)} = e_1e_2 − e_3 = (P_1^3 − P_3)/3`, with `P_1 = Σx` the resultant and `P_3 = Σx^3` the
+resultant of the tripled points. So `s_{(2,1)} = 0` says the resultant, cubed, equals the resultant of the tripled points.
+> **Theorem.** If `X` consists of `n ≥ 2` distinct `2`-power roots of unity, no two antipodal, then `(Σ_{x∈X}x)^3 ≠ Σ_{x∈X}x^3`, i.e.
+> `s_{(2,1)}(X) ≠ 0`.
+
+*Proof.* Suppose the identity holds. It has rational coefficients, so it holds at every odd dilation `x ↦ x^c` (Galois). There
+`|P_3| ≤ n` (triangle inequality), so `|P_1|^2 ≤ n^{2/3}` at every dilation. By the law of cosines, `|P_1|^2 = n + 2Σ_{s<t}\cos(θ_s − θ_t)`. For a
+difference that is neither `0` nor antipodal, `Σ_{c\ \mathrm{odd}}ω^c = 0` (`ω` of order `≥ 4`), so the mean of `|P_1|^2` over the dilations is
+exactly `n`: flatness, as in THE_GEOMETRIC_PROOF, tool 1. Hence `n ≤ n^{2/3}`, which is impossible for `n ≥ 2`. ∎
+
+In words: the resultant of an antipode-free configuration behaves like a random walk of `n` unit steps, so it is `√n` long on average. An
+exact cube identity would keep it shorter than `n^{1/3}` at every dilation.
+
+The same mechanism rules out any identity "`P_1^k` equals a sum of `N` unit vectors" once `N^{2/k} < n`. For `e_3` the extra term
+`3P_1P_2` is why Step 1 of THE_GEOMETRIC_PROOF stops at `n ≤ 12`; here the identity is exact and the argument closes at once.
+
+Sanity checks: random antipode-free sets in `μ_8, …, μ_{256}` give `\min|s_{(2,1)}| ≈ 0.033`, and the mean `|P_1|^2` equals `n` to `10^{−12}`. The
+parallel thread's exhaustive finite check in `μ_{16}` (sizes `4`–`8`, `\min|s_{(2,1)}| = 0.0476`) agrees and is now superseded.
+
+**19.5 Consequences for §18** `[P]` / `[C]`.
+- Every block character in 18.3 is nonzero by a general argument: `e_1` of a block and the pair correlation `|e_1|^2 − 1` by rigidity, and
+  `s_{(2,1)}` of any lockstep block, of any size and phase order, by 19.4.
+- So **the large-block residue of 18.5 is empty**, with no enumeration and no `μ_{16}` reduction.
+- What remains of §18's residue: the four-speed balance, i.e. the charged quartic relation `σ_aσ_bσ_cσ_d = \text{const}` among the two
+  fastest and two slowest points, at which the two leading monomials can cancel (H2, Θ18), and slices with no motion.
+
+*The prize is not proved.*
