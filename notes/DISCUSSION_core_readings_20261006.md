@@ -914,3 +914,98 @@ about the energy point of H9 and the embeddings that move it. `[M]` items are ev
 - Open: the crowd lemma of H11.4, and the couple descent of H10.5.
 
 *The prize is not proved.*
+
+---
+
+## 17. The octave tree: the smooth domain is the backward orbit of the hole axis `[P]` / `[D]`
+
+**17.1 The octave is a double wrapping** `[P]`. The octave `σ ↦ σ²` wraps the circle twice around itself. On each shadow it is the
+Lucas–Lehmer map `y ↦ y² − 2`, which folds `[−2, 2]` in half at `0`: `±y` coincide, both ends go to `2`, the middle to `−2`.
+
+**17.2 The smooth domain is the backward orbit of the holes** `[P]`. Let `σ = ζ_{2n}^k` with `n = 2^M` and `k ≡ 1 (mod 4)`. Then
+`σ^{n/4} = ζ_8^k ∈ \{ζ_8, ζ_8^5\}`: after `M − 2` octaves every admissible point sits on the hole axis through `ζ_8` and `ζ_8^5`.
+- The admissible positions are the top leaves of the binary tree rooted at that axis: the `16`th roots over the holes, then the `32`nd,
+  and so on. The binary digits of `k` are the address.
+- The quarter turn maps this tree onto the tree over the other axis `\{ζ_8^3, ζ_8^7\}`.
+- At the bottom there are two outcomes. If all points land on one hole, the value is the explicit nonzero integer of Θ62.2 and the Pell
+  point is at a corner (§16.2). If the points land on both holes, they merge at the light cone, `G = 0`, and the configuration sits on the
+  double-hole set, where holes and poles coincide.
+
+**17.3 The holes climb as the configuration descends** `[P]`. In the coordinates of `C`, the holes of `C^{2^j}` are the primitive
+`2^{j+3}`-th roots of unity. So the hole square of each octave is the preimage of the hole square one octave below.
+
+**17.4 Each octave is a norm** `[P]`.
+- Graeffe's identity, `P_C(Y)P_C(−Y) = (−1)^{n_1}P_{C²}(Y² − 2)`, gives `L_±(C²) = ±P_C(c)P_C(−c)` with `c² = 2 ± √2`. So the folded
+  configuration's Pell coordinates are the original's Pell norms at the two conjugate levels above, `2\cos(π/8)` and `2\cos(3π/8)`. Checked
+  numerically.
+- In pictures, each octave wraps the two conjugate Pell planes of a level into the single Pell plane one octave down.
+- In arithmetic, the octave is the norm map of the quadratic extension `c_{2m}² = 2 + c_m`, whose involution is the eighth turn (§97.2).
+
+**17.5 The certificate unwraps the same way** `[P]`. At each rung `Z = E + c·O` is two-sheeted over the rung below, and it vanishes only if
+both sheets vanish there (§97.2). Unwrapping every octave down to the hole level splits `Z` into `n/8` integer leaves (L16–L17): its
+coordinates in the nested-radical basis, equivalent to the reduced imbalance vector. An accident is every leaf of the octave tree vanishing.
+
+**17.6 Reading** `[D]`.
+- The configuration descends the tree to the hole axis, where its value is either explicitly nonzero or a merge.
+- The leaves record that descent. The Pell plane of each octave is the wrapping of the two planes above it.
+- The core says that a descent from an admissible top cannot make every leaf cancel. This is the `2`-adic face (β) of Θ115, seen as the
+  octave tree.
+
+*The prize is not proved.*
+
+## 18. Parking a point at a hole: the certificate becomes one character with a single leading monomial `[P]` / `[C]`
+
+**18.1 Parking removes the parity kill** `[P]` (H2; checked numerically, the ratio is exactly `4`). On a positive-dimensional coset some
+point `σ_j` moves, and it meets every one of its hole walls (H2). With `σ_j = h` and `X'` the remaining points,
+> **`G = 4\,i^{n_1+1}\,\mathrm{Im}\,s_{μ'}(X')\,∏_{σ∈X'}c_σ\;ρ_{X'}(−h)`,  `μ' = (2, 1, 0, …, 0, −1)`.**
+
+The four lighthouse terms collapse to one character, the same at all four holes. Expanding the unparked certificate at infinity gives no
+clean layer: along motions on which every point escapes, `\log ρ(h) = iπN_+ + hM + \bar hM'` (odd powers of `h` reduce to `±h^{±1}` on the
+hole square). So the readings become waves `ρ(h) = ±\exp(hM + \bar hM')`, and the four corner weights enter at the same order.
+
+**18.2 The leading monomial** `[P]`. Move the remaining points inside the hole slice, `x_j = c_jλ^{w_j}`. The terms of `s_{μ'}` are its
+weights `ν`, and the largest `⟨ν, w⟩` is attained at an extremal weight, which has multiplicity one (Kostka). With distinct speeds
+`w_{(1)} > w_{(2)} > ⋯ > w_{(m)}`:
+> **`s_{μ'} ≈ λ^F\,c_{(1)}^2c_{(2)}c_{(m)}^{−1}`,  `F = 2w_{(1)} + w_{(2)} − w_{(m)}`**
+
+(checked numerically at high precision). The conjugate `\bar s_{μ'}` has the mirror leading monomial, at `F' = w_{(1)} − 2w_{(m)} − w_{(m−1)}`.
+So `\mathrm{Im}\,s_{μ'}` has a single nonzero leading term unless `F = F'`, i.e. unless the four extreme speeds balance:
+`w_{(1)} + w_{(2)} + w_{(m−1)} + w_{(m)} = 0`.
+
+**18.3 Equal speeds** `[P]`. For lockstep blocks the leading coefficient is a product of block characters:
+- a fastest block of one point gives `c_{(1)}^2·e_1(\text{next block})`;
+- a fastest block of two or more gives `s_{(2,1)}(\text{block})`, which for three points is the product of the three pair sums;
+- the slowest block gives `e_1` of its inverse phases;
+- with only two speed levels, and the `1` and the `−1` in one block, it gives that block's pair correlation `|e_1|² − 1`.
+
+Each of these except `s_{(2,1)}` of a block of four or more vanishes identically on the slice only when the block carries antipodal pairs
+moving at equal speed, i.e. a merge on the slice. This is rigidity at the slice's `2`-power torsion points, which are dense for saturated
+lattices; a fixed pairing then holds on an open set and hence identically.
+
+**18.4 Result** `[P]`, given H2's witness. An admissible type is safe as soon as its coset has a moving point whose hole slice carries a
+motion of the remaining points that avoids the four-speed balance and has at most three points in its fastest and in its slowest block.
+This assumes a saturated lattice and no second point locked to a hole on the slice.
+
+**18.5 What is left** `[C]` / `[D]`.
+- **The four-speed balance.** It is forced by a charged relation tying the two fastest and the two slowest points. The two leading monomials
+  cancel exactly when the four extreme phases multiply to `1`: H2's `σ_1σ_2σ_3σ_4 = 1` at five points, Θ18's quartic tie in general.
+- **Large lockstep blocks.** Four or more points at an extreme speed with `s_{(2,1)}` of their phases vanishing: a vanishing sum of triple
+  products of rose phases.
+- **Slices with no motion.** These are single rose configurations, to be checked directly.
+
+All three are short vectors of H11's seating lattices, so this is H11's "heads block only along short vectors", with the reason. In the
+language of §§16–17: at infinity, along the leading term of a motion, the problem is straightforward, and discreteness returns only through
+ties between speeds.
+
+**18.6 Subharmonics** `[P]` / `[D]`.
+- The quarter turn is the only rotation that acts uniformly on every admissible configuration: `k ≡ 1 (mod 4)` gives `i^{k_j} = i`.
+- The finer turns act as Galois symmetries. `ζ ↦ ζ^{1+n/4}` turns point `j` by `k_j/8` of a turn: `1/8` or `5/8`, by the third binary digit
+  of `k_j`. On `L` it is `c_n ↦ −c_n`, the involution of the top octave (§97.2), and it splits the certificate into its two sheets.
+- `ζ ↦ ζ^{1+n/8}` has the eighth turn as its square. In general `ζ ↦ ζ^{1+2n/2^r}` (the `1/2^r` turn, by digits) generates
+  `\mathrm{Gal}(L_n/L_{n/2^{r−2}})`, cyclic of order `2^{r−2}`: the Galois group of the top `r − 2` octaves. The joint decomposition under
+  all of them is the `n/8` leaves of 17.5.
+- At higher levels `M`, the `1/M` turn becomes the uniform deck rotation, the holes move to the primitive `2M`-th roots, and the obstruction
+  has `M/2 − 1` components (Lucas L13). Level `4` is the first rung of that hierarchy.
+- No subharmonic kill occurs in the parked-point character: it is a plain unitary character, and only ties between speeds matter.
+
+*The prize is not proved.*
