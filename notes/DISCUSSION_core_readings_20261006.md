@@ -309,3 +309,79 @@ the Talbot missing images as solved miniatures.
 of Θ88.4; the isolation-near-a-hole argument for points not in a lockstep cluster; the pole-matching induction on lockstep families.
 
 **Unchanged:** the residue is Θ115's (α), (β), (γ); the transfer to the prize prime is untouched; no bound moves. **The prize is not proved.**
+
+---
+
+## 13. The Gross–Koblitz attempt on `Ψ`: no product formula, but an exact three-term form `[P]` / `[M]` / `[D]` (2026-10-06, later)
+
+*Convention: Θ0's, `∏(Y − y_i) = Y\,a(Y²) + b(Y²)`, `v_0 = −b/a`; Θ110–Θ113 write the Pell pole with the opposite sign of `b`. All identities
+below hold for every configuration on the circle; `[M]` = checked on 200 random configurations, `n_1 ∈ \{5, 7, 9, 11\}`, error `≤ 4·10^{−11}`
+(scratch `gk_checks.py`, not committed).*
+
+**13.1 What Gross–Koblitz does.** A Gauss sum (a sum over a group) equals `π^{s(a)}` times a product of `p`-adic Gamma values along a
+Frobenius orbit, so its valuation is a digit sum (Stickelberger) and nothing can tie. The archimedean twin is Gauss's product of sines
+that fixed the sign of the quadratic Gauss sum *(lit., to verify)*.
+
+**13.2 What already is a product** `[P]`, `[M]`. The hole readings, `ρ(h) = P_C(h)²/P_{C²}(h²) = ∏_j(1 − 2σ_j/(σ_j + h))`, a Dwork-type
+splitting (each reading is a `1`-unit); the holonomies, `𝔲_y = ρ(ζ_8)/ρ(ζ_8^3)` and `𝔲_z = 1/(ρ(ζ_8)ρ(ζ_8^3))` `[M]`; the Pell norms (hole
+content); the chords. The four hole Gauss sums `Σ_h h^fρ(h)`: frequencies `0, 2` factor, `(ρ_1 + ρ_3)(1 + 1/(ρ_1ρ_3))` and
+`(ρ_1 − ρ_3)(1 − 1/(ρ_1ρ_3))` (the Pell products `bb̃`, `aã`); frequencies `±1` do not. Equivalently `G` is a `2 × 2` bilinear form in the two
+Pell vectors, a product iff of rank one, with determinant `−α^yα^z`, `α_1 := e_3 − e_1e_2`.
+
+**13.3 The exact decomposition** `[P]` (algebra), `[M]`.
+- `F − βQ_1 = α_1a`, hence **`ψ = F/Q_1 = β + α_1\,a/Q_1`**.
+- **`G = (B/2)\,Q_1Q̃_1 + α^y\,a\,Q̃_1 + α^z\,ã\,Q_1`**, `B/2 = β + β̃ = 2(|P_1|² − 1)`, `P_m := Σ_jσ_j^m`.
+- **Accident ⟺ `2(|P_1|² − 1) + α^y/(e_1^y − v_0^y) + α^z/(e_1^z − v_0^z) = 0`**: the pair correlation plus, on each side, the skewness over the
+  centroid-to-Pell-pole distance.
+- Product minus product: `(B/2)·G = (F + β̃Q_1)(F̃ + βQ̃_1) − α^yα^z·aã`.
+- Corner discriminant: `AÃ − (B/2)Ξ_2 = α^yα^z`, so Θ113's area is `κ = α^yα^z/(B/2)²`.
+- The skewnesses: `α_1 = [Σ_jV_3(y_j) − V_3(Σ_jy_j)]/3` (the defect of additivity of the Chebyshev cube `V_3(x) = x³ − 3x`), and
+  **`α^y + iα^z = \tfrac23[P_3 − P_1^3 − 3\bar P_1(|P_1|² − 1)] =: ς`**, one complex skewness; the corner discriminant is `\tfrac12\mathrm{Im}(ς²)`.
+
+**13.4 Consequences** `[P]` / `[D]`.
+- *Slice.* If `ς = 0` then `G = (B/2)Q_1Q̃_1`, nonzero at admissible points (`Q_1 ≠ 0` by Θ57, `|P_1| ≠ 1` by Θ77.4): configurations with zero
+  complex skewness are never accidents. Whether this slice meets admissible torsion points is not checked.
+- If one skewness vanishes, the accident is a one-sided condition `e_1 − v_0 = −α/(B/2)` on the other side.
+- The non-product content is exactly three things: the pair correlation (exact valuation `n + 2d_{\min}`, Θ113.4), the complex skewness `ς`,
+  and the centroid-to-pole distances (Möbius in the holonomy, whose logarithm is a linear form in `2`-adic logarithms of cyclotomic units).
+
+**13.5 Why it cannot finish** `[D]`. The two skewness terms tie at first order for every configuration (the universal reversal, Θ112), so exact
+valuations of the pieces do not decide; the question is whether their reversal defect has valuation exactly `n + 2d_{\min}` with the matching
+unit, a Gauss-sign-type question (size known, phase hard). *The prize is not proved.*
+
+## 14. The Gauss-style twin: the polar-divisor lemma `[P]` / `[M]` / `[C]`
+
+**14.1 Every coset is quarter-turn stable** `[P]`. Admissible positions have `k_i ≡ 1 (mod 4)` and `4 | n`, so every relation `γ ∈ Λ_k` has
+`|γ| ≡ 0 (mod 4)` and `τ`, `τ²` map each type's coset to itself. If the relation lattice is saturated, `−C` and `τC` lie in the component of
+`C`: solve `γ·m = −|γ|/2` (resp. `−|γ|/4`) for `m ∈ ℤ^{n_1}` and rotate along `w = π(\mathbf 1 + 2m)` (resp. `\tfrac π2(\mathbf 1 + 4m)`), a motion at
+integer speeds inside the coset.
+
+**14.2 Parities under the half-turn** `[P]`, `[M]`. `Q_1, b, α_1, F` are odd; `a, β, B, G` are even.
+
+**14.3 The polar locus exists** `[P]`. On every positive-dimensional saturated coset `Q_1` changes sign (it is half-turn odd), so its zero set
+`Z_1` is a hypersurface of the coset: there the `x`-shadow's rapidity `ψ^y` is infinite, its Pell pole meeting its centroid (the Lucas lane's
+"relativistic sum of the velocities equals the plain sum"). The `z`-side's polar locus is `τ^{−1}Z_1`.
+
+**14.4 Product formula at the poles** `[P]`, `[M]`. From 13.3: **on `Z_1`, `G = α^y·a·Q̃_1`; on `τ^{−1}Z_1`, `G = α^z·ã·Q_1`.**
+
+**14.5 Witness lemma** `[P]`. If some sign-change component of `Z_1` is not contained in `\{α^y = 0\} ∪ \{a = 0\} ∪ τ^{−1}Z_1`, then `G ≢ 0` on the
+coset and the type is not an accident: (Core₂) holds for every configuration of that type (Θ90.1). Near such a component `ψ^y` runs
+through `±∞` while `ψ^z` stays finite, so there are points where the two rapidities have the same sign: Θ88.4's sign witness, constructed.
+
+**14.6 What an accident needs** `[P]`. Every sign-change component of the `x`-shadow's polar hypersurface lies in (i) the zero-skewness set
+`α^y = 0` (one-sided); (ii) `a = 0`, which on `Z_1` means `a = b = 0`, a point at a right hole and a point at a left hole at the same moment
+(a hypersurface only for lockstep clusters); or (iii) the quarter-turned polar locus (simultaneity of the two shadows' polar events), with
+the residue identity `α^y a\,∂Q̃_1 + α^z ã\,∂Q_1 = 0` on the common component.
+
+**14.7 Consistency** `[M]`. Merge families `\{σ_1, −σ_1, σ_2, −σ_2, \text{three others}\}`: the skewness is merge-invariant and
+`Q_1 = −(2 − y_1²)(2 − y_2²)·α_1`, so the polar locus is the zero-skewness set, option (i), the three-point identity at work (`Q_1 = −α_1` for
+three points); `G = 0`. A generic one-parameter mechanism (seven points, random integer speeds): `Q_1` changes sign 32 times per period
+and at every zero tested `G = α^y a Q̃_1 ≠ 0` (scratch `polar_checks.py`).
+
+**14.8 Reading and limits** `[D]` / `[C]`. (MR) in this language: for admissible types the `x`-shadow's polar hypersurface is never swallowed by
+the zero-skewness set, the double-hole set or its own quarter turn. New relative to Θ18: the divisor is the rapidity's own pole (always
+present, by the sign argument), on which `G` is a product of three one-sided factors. Limits: saturated lattices (otherwise per component,
+where `Q_1` may keep one sign); positive-dimensional cosets (above the threshold horizon, L4); nothing excludes (i)–(iii) yet. Next step:
+(i) is one-sided; since `a` and `b` are coprime, it essentially asks whether `Q_1` can divide `α_1` on a coset, impossible on the full torus
+(degrees `n_1` against `3`), so it needs a degree collapse as on merge families: prove that on an admissible coset `Q_1` never collapses onto
+the skewness. *The prize is not proved.*
