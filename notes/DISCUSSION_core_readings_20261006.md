@@ -385,3 +385,213 @@ where `Q_1` may keep one sign); positive-dimensional cosets (above the threshold
 (i) is one-sided; since `a` and `b` are coprime, it essentially asks whether `Q_1` can divide `α_1` on a coset, impossible on the full torus
 (degrees `n_1` against `3`), so it needs a degree collapse as on merge families: prove that on an admissible coset `Q_1` never collapses onto
 the skewness. *The prize is not proved.*
+
+---
+
+## H. The holes: geometry, topology, energy, folds, dynamics, trigonometry `[P]` / `[M]` / `[D]` / `[C]` (2026-10-06, parallel thread)
+
+*Lettered `H1`–`H8` so that the numbered sections can continue independently. Notation as in §§5, 11 and Θ17, Θ64, Θ66: holes
+`h_r = ζ_8^r` (`r = 1, 3, 5, 7`), `ρ_X(h) = ∏_{σ∈X}(h − σ)/(h + σ)`, `c_j = σ_j^2 + σ_j^{−2}` (the Pell norm = hole content of a point),
+`G = −(i^{n_1}/8)∏_jc_j·H`, `H = Σ_hW_hρ(h)` (Θ17); `P_m := Σ_jσ_j^m`, `m := |P_1|^2 − 1` (pair correlation), `δ := (P_1^3 − P_3)/3 = e_1e_2 − e_3`
+of the `σ_j` (the complex three-body hook); the characters mod `8` on the holes: `χ_{−4} = (1, −1, 1, −1)`, `χ_8 = (1, −1, −1, 1)`,
+`χ_{−8} = (1, 1, −1, −1)` at `r = 1, 3, 5, 7`. `[M]` = scratch `holes/*.py` (not committed): random configurations, `n_1 = 3, …, 13`,
+relative errors `≤ 10^{−12}`. The Pell pole is in Θ0's convention, `v_0 = −b/a`, as in §13.*
+
+### H1. The corners are the hole-filled configuration `[P]` / `[M]`
+
+- **Closed form** `[P]` (symbolic expansion of Θ17.2's definitions in power sums), `[M]`. On the hole square the corner weights depend on `P_1` and `P_3`
+  only, with no `P_2` and no `n_1`:
+  > **`W_h = 4m\,\big(1 + \mathrm{Re}(P_1\bar h)\big) − 4\,\mathrm{Re}\big(δ\,h^2\,\overline{(P_1 + h)}\big)`.**
+
+  In the characters mod `8` `[P]`, `[M]`: **`W_h = B − χ_{−4}(h)Ξ_2 + \sqrt2\,\big(χ_8(h)A − χ_{−8}(h)Ã\big)`**, while
+  **`\log ρ(h) = \tfrac12\big(χ_{−8}(h)\,ℓ̃ − χ_8(h)\,ℓ\big)`** (`ℓ = \log(L_−/L_+)`, `ℓ̃` its `z`-twin; Θ64.2). The holonomy lives on
+  the primitive characters `χ_{±8}` (it is odd under `×5`, the antipode of the holes); the prefactor puts `B`, `Ξ_2` on the imprimitive
+  ones `χ_0`, `χ_{−4}` and `A`, `Ã` on the primitive ones.
+- **Hole filling** `[P]`. Put `𝔇(Y) := P_1^2 − \bar P_1δ` for a configuration `Y` with an even number `r` of points. Then
+  > **`W_h(X) = 4\,\mathrm{Re}\big(h^2\,𝔇(X ∪ \{h\})\big) = −4\,χ_{−4}(h)\,\mathrm{Im}\,𝔇(X ∪ \{h\})`:**
+
+  the corner weight at `h` is one universal form evaluated at the configuration with a virtual point placed **in** the hole.
+- **It is a character** `[P]` (dual Jacobi–Trudi with `λ' = (r − 1, 2, 1)`), `[M]` (`r = 4, …, 10`): `e_r(Y)\,𝔇(Y) = −s_{(3,2,1^{r−3})}(Y)`, so on
+  the circle **`𝔇 = −s_μ`, `μ = (2, 1, 0, …, 0, −1)`**, an irreducible `U(r)`-character. `𝔇 ≡ 0` at `r = 2`; at `r = 4`,
+  `𝔇 = −∏_{a<b}(σ_a + σ_b)/e_4` (the staircase, Θ18.1's five-point factor).
+- **Branching** `[P]`. Restricting `U(n_1 + 1) → U(n_1) × U(1)` (eight interlacing patterns, collected by Pieri):
+  > **`s_μ(X ∪ \{h\}) = δ\,\overline{(P_1 + h)} + m\,h\,(P_1 + h)`:**
+
+  the two characters of `X` that enter are the adjoint one, `m = s_{(1,0,…,0,−1)}` (the pair correlation of Θ77.4), and the hook
+  `δ = s_{(2,1)}` (the skewness), glued by the hole through `P_1 + h`, the vector sum of the filled configuration. §13's complex skewness is
+  `ς = −2(δ + \bar P_1m)` and Θ18.2's receded face is `|δ|^2 − m^2`: the same two characters throughout.
+- **The four-hole law in this language** `[P]`, `[M]`:
+  > **`H(X) = 4\,Σ_{h}\,χ_{−4}(h)\;\mathrm{Im}\,s_μ\big(X ∪ \{h\}\big)\;ρ_X(h)`.**
+
+  *Fill each hole in turn with a virtual point; read the imaginary part of one character of the filled configuration; weight it by what
+  the configuration looks like from that hole; add with the sign of `χ_{−4}` (own-class holes `+`, conjugate-class holes `−`).* `W_h` and
+  `ρ` depend only on the odd spectrum, so `H` is a universal function of `(P_1, P_3, P_5, …)`, independent of `n_1`; all of `n_1` sits in
+  `i^{n_1}∏c_j`. This is the merge rule in closed form.
+
+*The prize is not proved.*
+
+### H2. Emptying a hole: where the zero wall meets the hole walls `[P]` / `[M]`
+
+- **Deep-hole value** `[P]` (Θ18's surviving corner, with H1), `[M]`. For a point placed at a hole, `X = X' ∪ \{h\}`:
+  > **`G(X' ∪ \{h\}) = 4\,i^{n_1}h^2\,\mathrm{Re}\big(h^2𝔇(X')\big)\,∏_{σ∈X'}c_σ\;ρ_{X'}(−h) = 4\,i^{n_1+1}\,\mathrm{Im}\,s_{μ'}(X')\,∏_{σ∈X'}c_σ\;ρ_{X'}(−h)`,**
+
+  `μ' = (2, 1, 0, …, 0, −1)` of length `n_1 − 1`. This is Θ18.4's residue formula `−(Ac + Ca + 2(N − 2)aA)` written as one character; what
+  the character form adds is that **the factor is the same at all four holes**. So off the double-hole set (a second point at a hole),
+  the zero wall `Z(G)` meets all four hole walls of point `j` along one real hypersurface of the rest, `\{\mathrm{Im}\,s_{μ'}(X ∖ σ_j) = 0\}`.
+- **Small cases** `[P]`, `[M]`. `n_1 = 3`: `s_{μ'} ≡ 0`, so `G` vanishes on every hole wall, as `Φ_3 ≡ 0` requires. `n_1 = 5`:
+  `∏_{a<b}(σ_a + σ_b) = ∏_{a<b}2\cos\tfrac{θ_a − θ_b}2·e_4^{3/2}`, so the wall crosses the hole wall of `σ_5` exactly where
+  **`σ_1σ_2σ_3σ_4 = 1`** (or at a merge), Θ18.4's factor `∏σ_i − 1`. In lattice terms `[D]` this is the charged relation
+  `e_1 + e_2 + e_3 + e_4` with value `1`: at five points the zero wall reaches a hole exactly along a relation of Θ77.5's charged class.
+- **Corners and deep-hole values are one function** `[D]`. Filling a hole gives a corner weight (`s_μ` at `n_1 + 1` points); emptying a
+  configuration into a hole gives a deep-hole value (`s_{μ'}` at `n_1 − 1` points). The four-hole law writes the certificate of `X` through
+  its four filled configurations, and the pole descent of Θ18.5 runs through the emptied ones.
+- **Hole-wall witness** `[P]`, given Θ63/Θ75 (Parseval on the type's coset: an accident type has `G ≡ 0` on the whole coset). If a
+  coordinate `σ_j` moves on the coset `C_T` of an admissible type, then `σ_j^4` sweeps the circle on that component, so `C_T` meets every hole
+  wall of `j`. If at some such point no second coordinate sits at a hole and `\mathrm{Im}\,s_{μ'}(X ∖ σ_j) ≠ 0`, the type is not an accident.
+  So an accident type needs, for **every** moving coordinate, `\mathrm{Im}\,s_{μ'}` of the rest to vanish identically on its hole slices,
+  or a second coordinate locked to a hole there: §6's "lockstep clusters around the hole square", now with the explicit character. This is
+  the twin of §14.5's polar witness, with the hole walls (always met) in place of the polar locus (always present); neither case is closed.
+
+*The prize is not proved.*
+
+### H3. The three-point identity is the Pell norm vanishing at the holes `[P]` / `[M]`
+
+- For `n_1 = 3` every filled configuration has four points, `s_μ = ∏_{a<b}(σ_a + σ_b)/e_4`, and with `(h − σ)/(h + σ) = −i\tan\frac{θ − φ_h}{2}`:
+  > **`H(X) = 256\,i\,∏_{a<b}\cos\tfrac{θ_a − θ_b}2·S`,  `S := Σ_hχ_{−4}(h)\,∏_{a=1}^{3}\sin\tfrac{θ_a − φ_h}2\;\sin\tfrac{θ_1 + θ_2 + θ_3 + φ_h}2`.**
+
+  Expand the four sines into exponentials: the term with sign pattern `ε` has frequency `(ε_4 − ε_1 − ε_2 − ε_3)/2` in `φ_h`, and
+  `Σ_hχ_{−4}(h)h^f ≠ 0` only for `f ≡ 2 \pmod 4`. The surviving patterns are `ε = ±(−1, −1, −1, 1)`, whose `θ`-dependence cancels, and they
+  sum to `−\tfrac18\cos 2φ_h`. **`\cos 2φ_h = 0` at every hole**: it is the Pell norm `c = 2\cos 2θ` of the hole itself (§11.1). Hence
+  `S ≡ 0` and `Φ_3 ≡ 0` `[P]`.
+- **Rotating the square** `[P]`, `[M]`. With the hole square turned by `η`, the same sum is the `θ`-free constant `S = \tfrac12\sin 2η`; the
+  three-point hole sum vanishes exactly when the turned square is the hole square (`η ≡ 0 \bmod π/2`). The spectral form is Θ106.2's factor `2 − u = −2\cos 2φ` of `𝒢_3`.
+- **Reading.** §5 called the three-point identity "the one known zero without a geometric explanation". It has one: *three points and a
+  hole make four half-angle sines; the only part that survives the hole sum is the balanced harmonic, which does not see the points and
+  is the Pell norm of the hole, zero by definition of a hole.* §5's coincidence `n_1 − 1 = 2` is that three points and one hole fill a
+  four-point configuration, the only size at which `s_μ` is a product (the staircase). At `n_1 ≥ 5` the filled configuration's character
+  is not a product and no harmonic is forced.
+
+*The prize is not proved.*
+
+### H4. Topology: the holes carry the forced part of the wall `[P]` / `[M]`
+
+- **The line bundle** `[P]`. `τ: σ ↦ iσ` acts freely on `𝕋^{n_1}`; `\bar X = 𝕋^{n_1}/τ` is a torus with
+  `π_1 = ℤ^{n_1} + ℤ·\tfrac14(1, …, 1)` (in full turns). `G` is real and `τ`-odd, so it is a section of the real line bundle `ℒ` with
+  `w_1(ℒ)(m + s·\tfrac14\mathbf 1) = s \bmod 2`. Every hole content `c_j` is also a `τ`-odd real section, vanishing transversally exactly on
+  the hole wall `Y_j = \{σ_j^4 = −1\}`. Hence
+  > **`[Z(G)] = [Y_j] = \mathrm{PD}\,w_1(ℒ)` in `H_{n_1−1}(\bar X; ℤ/2)`, for every `j`:**
+
+  the wall of §8 is homologous to the hole wall of any single point.
+- **`H` is a function with poles at the holes** `[P]`. Since `n_1` is odd, `∏_jc_j` is `τ`-odd and `H = G/(−\tfrac{i^{n_1}}8∏c_j)` is
+  `τ`-invariant (Θ64.3): a genuine function on `\bar X`, real up to `i^{n_1}`, with simple poles along the hole walls (residues = the
+  deep-hole values of H2). So `Z(G) = Z(H)` off the hole walls, and `Z(H) ∪ ⋃_jY_j` bounds `\{i^{n_1}H > 0\}`. A generic path from `C` to
+  `τC` in the class `m + \tfrac14\mathbf 1` crosses the hole walls `Σ_j(4m_j + 1) ≡ n_1 ≡ 1 \pmod 2` times, each a sign flip through `∞`, so it
+  crosses `Z(H)` an odd number of times. **The forced zeros of the
+  certificate are the hole walls, pushed off the holes by the four-hole sum.**
+- **The Gray clock** `[P]`, `[M]`. The parity bits `p_h = N_h \bmod 2` of the two diagonals (Θ66) obey `τ: (p_1, p_3) ↦ (1 + p_3, p_1)`, a
+  4-cycle: Gray-coded, `(0,0) → (1,0) → (1,1) → (0,1)` is a `ℤ/4` counter which the quarter turn advances by one and each hole-wall crossing
+  moves by `±1`. It is the discrete shadow of `w_1`, and it fixes the four signs of `ρ(h) = (−i)^{n_1}(−1)^{N_h}T_h`.
+- **The tower of twists** `[P]`. With Θ70's parity components `Φ(σ) = Σ_ρσ^ρΦ_ρ(σ^2)`, `τ`-oddness gives
+  `Φ_ρ(−s) = −(−1)^{|ρ|/2}Φ_ρ(s)`: components with `|ρ| ≡ 0 \pmod 4` carry the twist one level down, as sections odd under the parent
+  antipode, whose walls are the parent holes `s = ±i` (zeros of `s + s^{−1}`); one more fold and the group is trivial. **Twisting group
+  `ℤ/4 → ℤ/2 → 1`, walls `μ_8 ∖ μ_4 → \{±i\} → \{−1\}`**: the fold forgets the twist in two steps.
+
+*The prize is not proved.*
+
+### H5. Dynamics: the rotation pencil, the fold onto the holes, the two ends of the Galois filtration `[P]` / `[M]`
+
+- **Rotation pencil** `[P]`, `[M]`. Along the rigid rotation `X ↦ e^{iφ}X`, `H` is `τ`-invariant, hence a function of `w = e^{4iφ}`, and
+  from `Φ(e^{iφ}σ) = Σ_dc_de^{idφ}` (`d ≡ 2 \bmod 4`, `|d| ≤ 2n_1`):
+  > **`H(e^{iφ}X) = N(w)\big/∏_j(1 + σ_j^4w)`,  `\deg N ≤ n_1`:**
+
+  a real rational function of degree `≤ n_1` on `|w| = 1` whose poles are the `n_1` hole crossings of one quarter turn (all `n_1` of them
+  when no deep-hole value vanishes). Its zeros on the
+  circle are odd in number and at most `n_1` (observed `3, 5, 7` for `n_1 = 5, …, 11` `[M]`); they interlace with the poles only when all
+  residues have one sign (a Pick-type condition), which fails in general `[M]`. On the admissible grid `w ∈ μ_{n/8}` (the `n/8` rigid
+  rotations inside the class, the dimension of `L`), the poles `−σ_j^{−4}` are primitive `n/2`-th roots, never on the grid; Θ77.4's top
+  harmonic is the leading coefficient of `N`. **An accident of the rotation family is a zero of `N` on `μ_{n/8}`; the holes are its poles.**
+- **The fold lands on the holes** `[P]`. `σ_j^{n/4} = ζ_8^{k_j} ∈ \{ζ_8, −ζ_8\}`: after `\log_2 n − 2` squarings every admissible point sits
+  on an **own-class hole**, which one decided by the label `b_j = (k_j − 1)/4 \bmod 2` (two points share a label iff `d_{jl} ≥ 3`). The
+  admissible circle is the fibre `\{σ^{n/2} = i\}` over the parent hole `i`; the own-class holes are the same fibre at the base rung
+  `n = 4`, `\{σ^2 = i\}`, and the conjugate-class holes `\{σ^2 = −i\}` the fibre of the other class. Conversely the admissible points are
+  holes of level `n`, `σ^n = −1`. The four-hole law compares the configuration at the top rung with its own image at the bottom rung.
+- **Top bits, bottom bits** `[P]`. In `k ∈ ℤ/2n` the hole-bounded arc containing `σ` (`\mathrm{round}(2k/n) \bmod 4`) is read off the top
+  bits (archimedean position), the label off bit `2` (`2`-adic fold target). Filter the class's Galois group by `G_j = \{u ≡ 1 \bmod 2^j\}`:
+  `G_j` fixes the lowest `j` bits. The last two steps are `G_{M−1} = \{u ≡ 1 \bmod n/2\} = ⟨τ⟩ ⊃ G_M = ⟨τ^2⟩`, `τ = ×(1 + n/2)`: they move
+  only the top two bits (`τ`: arc `+1`; `τ^2`: the antipode, arc `+2`) and fix the label. The first step, `×5` modulo `G_3`, flips every
+  label (`ζ_8 ↔ −ζ_8`; on the holes it is the antipode `h ↦ h^5 = −h`) and scrambles the top. **The hole square is seen at both ends of
+  the `2`-adic filtration**: by the first step (which hole a point folds onto) and by the last two (which arc between holes it lies in).
+  `[D]`: the quarter turn lives at the bottom of the ramification filtration and acts only on the archimedean position; the label is
+  purely `2`-adic.
+
+*The prize is not proved.*
+
+### H6. Trigonometry and energy: light speed, rapidities, silver points, a pure power of `2` `[P]` / `[M]`
+
+- **Rapidities** `[P]`. `\mathrm{artanh}(\cos x) = \log|\cot\tfrac x2|`, so Θ66's hole energy is
+  > **`E_h = \tfrac12Σ_j\mathrm{artanh}\big(\cos(θ_j − φ_h)\big)`:**
+
+  half the total rapidity of the projections of the points on the hole's diameter, light speed = radius; a point at a hole has infinite
+  rapidity (the Cayley coordinate is the tanh of half the rapidity; the Gudermannian). Per point, with `β_1 = \cos(θ − \tfrac π4)`,
+  `β_3 = \cos(θ − \tfrac{3π}4)` (`β_1^2 + β_3^2 = 1`) and `(a, b) = (\mathrm{artanh}\,β_1, \mathrm{artanh}\,β_3)`:
+  **`a − b = 2\,\mathrm{artanh}(y/\sqrt2)`, `a + b = −2\,\mathrm{artanh}(z/\sqrt2)`** (real parts) `[P]`, `[M]`. The two hole diagonals are the
+  light-cone axes of the shadow rapidities; on each shadow light speed is the hole shadow `\sqrt2`. Pell multiplication is velocity
+  addition, `y_1 ⊕ y_2 = 2(y_1 + y_2)/(2 + y_1y_2)`, and **the Pell pole is the relativistic sum `v_0 = ⊕_jy_j`** `[P]`, `[M]` (the Lucas lane's
+  reading, used in §14.3). The parities `N_h` (Θ64.1) are the imaginary parts: the number of points with positive velocity along the
+  neighbouring diagonal, that of `ih`.
+- **Silver points** `[P]`. In the centre chart `t = \tan(θ/2)` (the Cayley chart from the `2`-adic centre `1`, at `t = 0`) the mirrors `μ_4` are the rational
+  points `\{0, 1, ∞, −1\}` and the holes are **`±(\sqrt2 ± 1)`, the norm-`(−1)` units of `ℤ[\sqrt2]`**: own-class `\{\sqrt2 − 1, −\sqrt2 − 1\}`
+  (roots of `t^2 + 2t − 1`), conjugate-class `\{1 ± \sqrt2\}` (roots of `t^2 − 2t − 1`). Antipodal holes are Pell conjugates (`t ↦ −1/t` is
+  `\sqrt2 ↦ −\sqrt2`, i.e. `×5`). The doubling `t ↦ 2t/(1 − t^2)` sends the four holes to `±1` (because `(1 + \sqrt2) − (\sqrt2 − 1) = 2`), then
+  to `∞`, then to `0`: the fold `hole → ±i → −1 → 1` in silver arithmetic.
+- **The hole content is a pure power of `2`** `[P]`, `[M]` (`n = 64`, seven points: `\log_2|N| = 28`). `σ^4` is a primitive `n/2`-th root
+  and `N_{ℚ(ζ_{n/2})/ℚ}(1 + ζ_{n/2}) = Φ_{n/2}(−1) = 2`, so `N_{K/ℚ}(c_j) = ±16` and **`N(∏_jc_j) = ±2^{4n_1}`**: an `\{2, ∞\}`-unit. Its archimedean
+  energy over the Galois orbit equals its `2`-adic depth `4n_1` (Θ71.5), and it carries no odd prime; the `ρ(h)` are units. In the one budget
+  of §1, with `v_π(G) = 4n_1 − 3n + v_π(H)` (Θ71.5), **every odd-prime accident and all the depth not carried by the hole content and the
+  normalising `8` live in `H`**, i.e. in the characters of H1 weighted by unit holonomies.
+- **Isolation scale.** A Galois conjugate with a point at angle `π/n` from a hole gives that hole a rapidity `≈ \log(2n/π)`: §6's factor
+  `2n/π`, now a rapidity.
+
+*The prize is not proved.*
+
+### H7. The hole is the Fresnel phase `[P]` / `[D]`
+
+- **The Gauss sum is a two-hole sum** `[P]`, `[M]` (`N ≤ 12`). With `h = ζ_8`, **`Σ_{j<N}e^{2πij^2/N} = \sqrt{N/2}\,(h + τ^{−N}h)`**. Its
+  only accident, `N ≡ 2 \pmod 4`, is the antipodal hole pair: §7's miniature is literally (MR) on two holes.
+- **Reciprocity's constant** *(lit., to verify)*. The Landsberg–Schaar constant `e^{iπ/4}`, the theta multiplier `\sqrt{1/i}` and the
+  Fresnel integral `∫e^{iπx^2}dx = ζ_8` are holes. In Weil's form of quadratic reciprocity the local indices of `x^2` are `γ_ℝ = ζ_8`,
+  `γ_2 = ζ_8^{−1}`, `γ_p = 1` (`p` odd), with product `1` *(Weil 1964)*: the hole is the phase exchanged between the infinite place and the
+  place `2`, and the odd places do not see it. This matches §1 (`2` is the prime of the fold) and H6 (the hole content is invisible to odd
+  primes).
+- **Two Fourier analyses on the hole square** `[P]`. The holes form a torsor for `ℤ/4` (the quarter turn: frequencies `f`, §11.3) and for
+  `(ℤ/8)^× ≅ (ℤ/2)^2` (Galois: `χ_0, χ_{−4}, χ_8, χ_{−8}`, the Pell signs of Θ71.1). The change of basis is given by the Gauss sums of
+  conductor `8`: `ζ_8^r = \tfrac{\sqrt2}2(χ_8(r) + iχ_{−8}(r))`, `Σ_hχ_8(h)h = 2\sqrt2 = G(χ_8)`, `Σ_hχ_{−8}(h)h = 2\sqrt2\,i = G(χ_{−8})`. Even
+  frequencies go to the imprimitive characters and odd ones to the primitive characters. The Pell constants `\sqrt2`, `i\sqrt2` are signed
+  sums over the hole square, and the certificate (H1) pairs a `ℤ/4`-graded prefactor with a `(ℤ/2)^2`-graded holonomy.
+
+*The prize is not proved.*
+
+### H8. What the holes are, and what this block adds
+
+| question | answer | where |
+|---|---|---|
+| geometry | the four filled configurations `X ∪ \{h\}`; the light-cone axes of the shadow rapidities | H1, H6 |
+| topology | the forced wall: `[Z(G)] = [Y_j] = \mathrm{PD}\,w_1`; the poles of the `τ`-invariant `H`; a Gray-coded `ℤ/4` clock | H4 |
+| energy | an `\{2, ∞\}`-unit of depth `4n_1`; rapidities `\mathrm{artanh}\cos`; every odd prime is in `H` | H6 |
+| rungs and folds | admissible points fold onto own-class holes; holes = admissible points of the base rung; twists `ℤ/4 → ℤ/2 → 1` | H4, H5 |
+| dynamics | the poles of the rotation pencil; the first and last steps of the Galois filtration | H5 |
+| trigonometry | four half-angle sines and `\cos 2φ_h = 0` (`Φ_3 ≡ 0`); silver units; the Fresnel and Weil phase | H3, H6, H7 |
+
+**New here, unbanked:** the `P_1, P_3` closed form of the corners and their independence of `P_2` and `n_1`; corners = `U(n_1 + 1)`-character
+`s_{(2,1,0,…,0,−1)}` of the hole-filled configuration, with branching through the pair correlation and the hook; the deep-hole factor as
+the same character, equal at the four holes (Θ18.4 in character form) and the hole-wall witness; the geometric proof of `Φ_3 ≡ 0`; the
+line-bundle form of the wall; the Gray clock; the tower of twists; the rotation pencil; the two ends of the filtration; the silver points;
+the `\{2, ∞\}`-unit; the Gauss sum as a two-hole sum.
+
+**Directions** `[C]`. (i) A Cauchy/Littlewood-type identity for `Σ_hχ_{−4}(h)s_μ(X ∪ \{h\})∏_j(…)` that writes `G` as a single character sum:
+the receded face (Θ18.1) and the corners are both characters, the holonomy is a product, and branching is the only gluing used so far.
+(ii) The hole-wall witness on the charged types of Θ77.5: show that `\mathrm{Im}\,s_{μ'}` of the rest cannot vanish identically on every
+hole slice of every moving coordinate unless a merge or a hole-locked cluster is present (at `n_1 = 5` this is `e_4 = 1`, a charged
+relation). (iii) The Pick condition for the rotation pencil, which would locate its zeros between consecutive hole crossings.
+
+**Unchanged:** Θ115's (α), (β), (γ) are the residue; nothing here bounds anything at the prize parameters. **The prize is not proved.**
