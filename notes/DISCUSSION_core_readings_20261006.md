@@ -828,3 +828,89 @@ This is the twin of H2's hole-wall witness, one level down.
   `(8n/π)` times the moduli of the two terms of `E_h` to within `3\%`, and the other two corners are `O(1)`.
 
 *The prize is not proved.*
+
+### H11. The amphitheater: rows of the `2`-adic tree, the seating lattice, the silver staggering, the octave spiral `[P]` / `[M]` / `[C]`
+
+*The picture: observers seated so that each sees its antipode, and the corner, past the heads in front. Every item below is a statement
+about the energy point of H9 and the embeddings that move it. `[M]` items are evidence only.*
+
+**H11.1 The rows** `[P]`.
+- Seat row `m` with the primitive `2^m`-th roots of unity. Each row sits exactly in the gaps of all lower rows, and one fold removes the top
+  row: an octave.
+- The admissible observers sit in the top row (primitive `2n`-th roots). An observer's sightline to its antipode is the diameter at angle
+  `πk/n`, `k` odd. It passes between all heads of all lower rows, with clearance exactly `π/n` from the row just below.
+- The holes are the heads of row `3`. The reading `ρ(h)` records, for each observer–antipode pair, on which side (the parity `N_h`) and how
+  closely (the rapidity, H6) its sightline passes the hole's head. An admissible observer never sits exactly behind a hole, since holes are a
+  different row (§11.4).
+- After `\log_2n − 2` folds every observer lands on an own-class hole (H5): the holes are where the top row is seated, `\log_2n − 2` octaves
+  down.
+
+**H11.2 The seating lattice** `[P]`.
+- Put `σ_j` at hole-distance `tπ/n` by an embedding (`t` odd, `|t| < n/4`; one embedding per `(j, t, \text{hole})`, by transitivity).
+- Every other observer `σ_l` then sits at hole-distance `‖t\,r_{jl}‖\,π/n`, where `r_{jl} := k_lk_j^{−1} \bmod 2n` (Galois-invariant) and `‖x‖` is the
+  distance from `x` to `(n/2)ℤ`. Indeed `u k_l ≡ (n/4 + t)\,r_{jl} = (n/4)r_{jl} + t\,r_{jl}`, and `(n/4)r_{jl}` is a hole position.
+- So the pair `(j, l)` is described by the lattice
+  > **`Λ_{jl} = \{(t, s) ∈ ℤ^2 : s ≡ t\,r_{jl} \pmod{n/2}\}`,  covolume `n/2`,  `(t, s) ∈ Λ_{jl} ⟺ σ_l^{\,t} = c\,σ_j^{\,s}` with `c^4 = 1`**
+
+  (from `s k_j ≡ t k_l \pmod{n/2}`, i.e. `σ_j^{4s} = σ_l^{4t}`).
+- **A head blocks `j`'s view only from a short vector**: `l` is as close to a hole as `j` when `|s| ≲ |t|`. That is a root relation
+  `σ_l^t = cσ_j^s` with `|s| ≤ |t|`, which is the shape of Θ21's blocking relations. H9.5's companions are the row `t = 1`.
+- By Minkowski every `Λ_{jl}` has a nonzero vector with `|t|, |s| ≤ \sqrt{n/2}`. Heads in line always exist at the scale `\sqrt n`; the question
+  is only whether one exists at small scale.
+
+**H11.3 The staggering law and the silver ratio** `[P]`, `[P]`/lit.
+- The short vectors of `Λ_{jl}` are the continued-fraction convergents of `r_{jl}/(n/2)`, and a small partial quotient is a head in line. If
+  all partial quotients are at most `K`, every nonzero vector with `t ≢ 0 \pmod{n/2}` has `|t|·|s| ≥ (n/2)/(K + 2)`: the rows are staggered.
+- The best possible staggering constants are the Hurwitz–Markov ones: `\sqrt5` for the golden ratio `[1; 1, 1, …]`, then `\sqrt8` for the silver
+  ratio `[2; 2, 2, …]` *(Hurwitz 1891, Markov; lit., to verify)*.
+- `\sqrt8 = 2\sqrt2 = |G(χ_8)|` (H7). In the centre chart the holes are the silver units `±(\sqrt2 ± 1)` (H6), and conductor `8` is the hole row.
+  **The second-best staggering law of all lives at the holes.**
+- The Pell numbers are the silver convergents. The hole aisle in the centre chart has slope `\tan\tfrac π8 = \sqrt2 − 1 = [0; 2, 2, …]`, and the
+  lattice seats nearest to it are `(P_{k+1}, P_k)`.
+  - Consecutive Pell numbers are coprime, so in Euclid's orchard every one of these seats is visible from the stage.
+  - Their distances to the aisle shrink by the factor `δ_S = 1 + \sqrt2` per row, alternating sides.
+  - The Pell boost `t ↦ δ_S^2t` of the centre chart fixes the mirrors `±1` and sends hole `ζ_8 ↦ ζ_8^3` and `ζ_8^7 ↦ ζ_8^5`. Its orbit through
+    `ζ_8` has Cayley coordinates `(1 + \sqrt2)^{2k+1} = H_{2k+1} + P_{2k+1}\sqrt2`: rows of observers converging to `−1`.
+
+**H11.4 The view is the vector sum, not the head count** `[P]` / `[M]`.
+- What decides is the energy point (H9.2), the vector sum of all observers' rapidity vectors.
+  - An observer at angular distance `δ ≤ π/4` from its nearest hole contributes `\tfrac12\log\cot\tfrac δ2` along that hole's half-axis, and at
+    most `\tfrac12\mathrm{artanh}\tfrac1{\sqrt2} = \tfrac12\log(1 + \sqrt2)` along the other axis (the silver ratio again: an observer midway
+    between two holes contributes `\tfrac12\log δ_S` to each axis).
+  - Near observers (on short vectors of their lattices) contribute long vectors; far observers contribute bounded ones.
+- *Crude sufficient condition* `[P]`. If at the embedding `(j, t)` every other observer is at hole-distance `≥ Dπ/n`, then the margin of the
+  winning corner is at least `\tfrac12\log\cot\tfrac{tπ}{2n} − (n_1 − 1)\big(\tfrac12\log^+\cot\tfrac{Dπ}{2n} + \tfrac12\log δ_S\big) − \tfrac12\log(3w)`, with `w` the
+  ratio of the largest weight to the winning one. This needs `n ≫ C^{n_1}`, the relation-free threshold.
+- The crude bound is honest but weak. It adds the far observers' vectors without their directions, and for seven points at `n ≤ 256` it
+  predicts no margin, while the best true log-margins are at least `2.66` (`n = 128`) and `4.98` (`n = 256`). **The far observers point in different directions and largely cancel, so the
+  operative quantity is the vector sum itself.** A "crowd lemma" (the far observers' vectors do not conspire along the Galois orbit) is an
+  equidistribution statement on the type's coset (Θ61, Θ97) and is not proved.
+- *Evidence* `[M]`, with the weights switched off (all `|W_h| = 1`, pure geometry):
+  - Across the `n` embeddings, the pure-geometry margin correlates with the true margin: median `0.76` at `n = 128`, `0.83` at `n = 256`
+    (forty random seven-point configurations each).
+  - **The embedding with the best pure-geometry margin is dominant for the true four-hole sum in every case**: log-margin `≥ 1.82` and
+    `≥ 2.90`.
+  - In the structured families (`×5` and `×(−3)` chains, three couples with a lone point, a half eighth-turn orbit with a couple and a lone
+    point, an arithmetic progression; `n = 128, 256`) the same holds, log-margin `≥ 2.04`. Correlations there range from `0.15` to `0.94`:
+    the weights matter more for lockstep chains but never overturn the geometric choice.
+  - So the amphitheater's geometry alone picks a winning seat, and the moment weights act as a bounded perturbation.
+
+**H11.5 The octave spiral** `[P]`.
+- The golden and silver spirals grow by `φ` and `δ_S` per quarter turn. The octave spiral is `(1 + i)^k`: it grows by `2` per quarter turn
+  (`(1 + i)^2 = 2i`), and its first eighth turn is the hole direction, `1 + i = \sqrt2\,ζ_8`.
+- `1 + i` is the prime above `2`. Along the spiral `|(1 + i)^k|_∞ = 2^{k/2}` and `|(1 + i)^k|_2 = 2^{−k/2}`, so `|·|_∞|·|_2 = 1`: the product
+  formula, drawn as a curve.
+- In the amphitheater, one octave (`n ↦ 2n`) lets an observer be seated twice as close to a hole. Its rapidity grows by `\tfrac12\log2`, and the
+  winning corner's term doubles, before the crowd. The quarter turn rotates the energy plane by `90°`. A silver row is gained every
+  `\log_2(1 + \sqrt2) ≈ 1.27` octaves.
+
+**H11.6 Reading and conjecture** `[C]`.
+- *The amphitheater conjecture*: every admissible configuration has a seat (an embedding) from which one corner is seen unobstructed, i.e.
+  its energy point lies off the thickened cross (H9).
+- Heads can block only along short vectors of the seating lattices, which are root relations `σ_l^t = cσ_j^s` with `|s| ≤ |t|`. Couples
+  (H10) are the one arrangement in which two heads share a view.
+- In one sentence: **relation-free configurations are well-staggered amphitheaters, structured types are amphitheaters with heads in
+  line, and couples are two heads sharing one view.**
+- Open: the crowd lemma of H11.4, and the couple descent of H10.5.
+
+*The prize is not proved.*
