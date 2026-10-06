@@ -1009,3 +1009,88 @@ ties between speeds.
 - No subharmonic kill occurs in the parked-point character: it is a plain unitary character, and only ties between speeds matter.
 
 *The prize is not proved.*
+
+### H12. What Euclid proves, and where Euclid stops `[P]` / `[M]` / `[C]`
+
+*Euclidean geometry here means inscribed angles, Thales, chords and the regular square, with the ruler and compass as instruments. Every
+statement below is proved by those means, or is an explicitly marked check. The prize is not proved.*
+
+**H12.1 Thales' lemma: the hole readings are leg ratios** `[P]`.
+- For a hole `h` and an observer `σ` on the circle, the triangle `(h, σ, −h)` stands on the diameter, so it is right-angled at `σ` (Thales).
+- Its angle at `−h` is inscribed on the arc `hσ`, hence equal to half the central angle `|θ − φ_h|` (inscribed angle theorem). Therefore
+  > **`|σ − h|\,/\,|σ + h| = |\tan\tfrac{θ − φ_h}2|`,  so `T_h = ∏_j|σ_j − h|/|σ_j + h|` is the product of the leg ratios of the right triangles
+  > that the observers form with the hole diameter.**
+- Exchanging `h` and `−h` swaps the legs, so `T_{−h} = 1/T_h`. On which side of the diameter `σ` lies is the parity `N_h`.
+- So the holonomy, the hole energy and the corner sizes of H9 are all products of leg ratios of right triangles: a point near `h` makes a very
+  flat triangle with legs in ratio `\cot\tfrac δ2` in favour of `−h`.
+
+**H12.2 The three-point identity from three properties of the square** `[P]`.
+- Let `A_1, A_2, A_3` be on the unit circle at angles `θ_1, θ_2, θ_3`, and add `A_4` at `θ_4 := −(θ_1 + θ_2 + θ_3)`, so the four angles sum to `0`.
+- For `X` on the circle at angle `φ`, `X − A_a = e^{i(θ_a + φ)/2}·2i\sin\tfrac{φ − θ_a}2`, so
+  > **`q(X) := X^{−2}∏_{a=1}^4(X − A_a) = 16∏_{a=1}^4\sin\tfrac{θ_a − φ}2`,  and  `q(X) = X^2 + X^{−2} − e_1X − e_3X^{−1} + e_2`**
+
+  with `e_k` the elementary symmetric functions of the `A_a`, using `e_4 = 1`. `|q(X)|` is the product of the four chords from `X`.
+- Three properties of the hole square kill the three parts of `q` in the alternating sum `Σ_hχ_{−4}(h)q(h)`:
+  1. every vertex has `h^2 + h^{−2} = 2\cos2φ_h = 0` (its doubled angle is a right angle);
+  2. `Σ_hχ_{−4}(h)h = Σ_hχ_{−4}(h)h^{−1} = 0`, because opposite vertices carry the same sign and cancel as vectors (the diagonals bisect each
+     other at the centre);
+  3. `Σ_hχ_{−4}(h) = 0` (two signs `+`, two `−`).
+- Hence `Σ_hχ_{−4}(h)\,q(h) = 0` for every three points.
+- By H3, the three-point four-hole sum is `H = 256\,i∏_{a<b}\cos\tfrac{θ_a − θ_b}2·S` with `S = −\tfrac1{16}Σ_hχ_{−4}(h)q(h)` (the factor
+  `\sin\tfrac{θ_1 + θ_2 + θ_3 + φ}2` is the fourth chord). So **`Φ_3 ≡ 0` is the statement that the product of four chords to points of zero
+  angle sum, summed alternately over a square, vanishes.**
+- Turning the square by `η` leaves 2 and 3 intact but breaks 1: the alternating sum becomes `−8\sin2η`, matching H3's `S = \tfrac12\sin2η`.
+
+**H12.3 The seat lemma** `[P]` (inscribed angles), `[M]` (2000 random checks, worst ratio `0.94 ≤ 1`).
+- At a given embedding, let `σ_j` be at angular distance `δ_0 < π/4` from a hole `h`, and let every other observer `σ_l` be at angular distance
+  `≥ δ_l` from every hole (`δ_l ≤ π/4`). Each observer sees each hole diameter under an inscribed angle in `[δ_l/2, π/2 − δ_l/2]`.
+- So by H12.1 each factor `\tan(α/2)` lies in `[\tan\tfrac{δ_l}2, \cot\tfrac{δ_l}2]`, and for every hole `h' ≠ −h`
+  > **`\dfrac{|\text{corner}(h')|}{|\text{corner}(−h)|} ≤ \dfrac{|W_{h'}|}{|W_{−h}|}\;\tan\tfrac{δ_0}2\,\tan\big(\tfrac π4 + \tfrac{δ_0}2\big)\;∏_{l≠j}\cot^2\tfrac{δ_l}2`**
+
+  (for `h' = h` the factor `\tan(\tfrac π4 + \tfrac{δ_0}2)` improves to `\tan\tfrac{δ_0}2`).
+- If three times the right side is `< 1`, one corner dominates and `G ≠ 0` at that embedding, hence everywhere.
+- **Even the farthest observer costs a factor `δ_S^2 = (1 + \sqrt2)^2` in this bound.** The bound `\cot^2\tfrac{δ_l}2` is smallest on an axis
+  (a mirror point, `δ_l = π/4`), where the observer sees the two hole diameters under the angles `π/8` and `3π/8`, whose tangents are the
+  silver units.
+- With `δ_0 = π/n` (placing `σ_j` next to a hole is always possible, H9.5), the lemma proves (Core₂) for the configuration as soon as
+  `n > \tfrac{3π}2\,w\,∏_{l≠j}\cot^2\tfrac{δ_l}2·(1 + o(1))`, with `w` the weight ratio.
+- For typical seats (`δ_l` uniform on `[0, π/4]`), `\log\cot^2\tfrac{δ_l}2` has mean `3.83`, so the threshold is about `2^{24.4}w`, `2^{35.4}w` and
+  `2^{46.5}w` for `n_1 = 5, 7, 9`. For seven points this is above the prize horizon `2^{31}`. **The seat lemma alone is too weak there**: it charges
+  every far observer its worst direction, whereas the vector sum of H11.4 lets them cancel.
+
+**H12.4 Why Euclid alone cannot reach the core** `[P]`.
+- The quarter turn exchanges the two shadows of the figure with a sign, so `G(τC) = −G(C)`. Turning `C` rigidly to `τC` is a continuous
+  motion of the figure, and by the intermediate value theorem `G` vanishes somewhere on the way (the wall, §8, H4).
+- So every inequality that holds for all configurations on the circle fails somewhere: **no purely metric statement proves (Core₂).**
+- The seat lemma escapes this only because the seat is chosen by Galois (H9), i.e. because the points are bisection points. The extra input
+  is where the figure sits in the ruler-and-compass construction, not its shape.
+
+**H12.5 Euclid's two instruments** `[P]`.
+- *Ruler.* `G`, the Pell coordinates, the moments and the characters of H1 are ruler expressions (sums, differences, products, quotients) in
+  the coordinates `y_j, z_j`.
+- *Compass.* Bisecting an angle is `2\cos\tfrac α2 = \sqrt{2 + 2\cos α}`: one octave of §17. The admissible observers are exactly the points
+  obtained from the own-class holes `±ζ_8` by `\log_2n − 2` angle bisections (§17.2).
+- The `n/2` positions an observer can take under Galois are the `n/2` ways of redoing its bisection choices: which hole to start from, then
+  one of the two points where the bisector meets the circle, at each step. Choosing a seat (H9) is choosing a pattern of bisections; the other observers follow through the
+  seating lattice (H11.2).
+- *The compass is genuinely new at each octave* (degree `2` at every octave; Gauss–Wantzel): the new root `\sqrt{2 + c}` is not a ruler expression of the previous
+  level. So a value splits as `a + b\sqrt{2 + c}` and vanishes only if both sheets vanish (§17.5). Down to the square this is the `n/8`
+  leaves.
+- **The core in Euclid's words: a ruler expression in a figure built by `\log_2n − 2` bisections from the hole square never cancels on every
+  sheet of the construction.**
+
+**H12.6 Ledger** `[D]` / `[C]`.
+- *Proved by Euclid:*
+  - the hole readings as leg ratios (H12.1);
+  - `Φ_3 ≡ 0` from the square (H12.2);
+  - the seat lemma, with explicit constants and the silver ratio as the worst single obstruction (H12.3);
+  - the impossibility of a purely metric proof (H12.4).
+- *Not Euclidean, and open:*
+  - the crowd lemma (H11.4), an equidistribution statement for the seats along the Galois orbit;
+  - a lower bound for the winning weight `|W_{−h}|` at one seat, an arithmetic statement about one value of the character of H1;
+  - the couple descent (H10.5);
+  - the leaves of the octave tree (§17.5).
+- The seat lemma reaches the generic regime only beyond the prize horizon for seven points. What would bring it below is directional
+  cancellation in the crowd, not a sharper metric estimate.
+
+*The prize is not proved.*
