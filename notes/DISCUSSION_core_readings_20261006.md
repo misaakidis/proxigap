@@ -1145,3 +1145,179 @@ parallel thread's exhaustive finite check in `μ_{16}` (sizes `4`–`8`, `\min|s
   fastest and two slowest points, at which the two leading monomials can cancel (H2, Θ18), and slices with no motion.
 
 *The prize is not proved.*
+
+### H13. The 2-power angles: the elementary question, the nested radicals, the two digit trees `[P]` / `[M]` / `[C]`
+
+*`[M]` items are evidence from scratch runs that are not committed.*
+
+**H13.1 The elementary question** `[P]` (§13.3), `[M]`.
+- For a list of reals `x_1, …, x_m` put
+  > **`ψ(x) := e_2 + m − 1 + \dfrac{e_3 − e_1e_2}{e_1 − (x_1 ⊕ x_2 ⊕ ⋯ ⊕ x_m)}`,  `u ⊕ w := \dfrac{u + w}{1 + uw/2}`**
+
+  the pair term plus the skewness over the gap between the plain sum and the relativistic sum (light speed `\sqrt2`). The relativistic sum
+  is the Pell pole (H6).
+- Then **`G = Q_1Q̃_1\,[\,ψ(2\cos θ_j) + ψ(−2\sin θ_j)\,]`** (checked at `n_1 = 5, 7, 9` to machine precision). `ψ` is even for odd `m`, so the sign
+  of the sine list is immaterial.
+- **The elementary question:** for admissible `2`-power angles and `m ≥ 5`, can the real rapidity `ψ(\text{cosines})` and the imaginary
+  rapidity `ψ(\text{sines})` be exact opposites? Equivalently, can the complex rapidity `ψ(\cos) + iψ(\sin)` point along the anti-diagonal,
+  the direction of the holes `ζ_8^3`, `ζ_8^7`?
+  - For three points the answer is always yes, by identity (H3).
+  - The polar case is §14–15.
+- **Even and odd, real and imaginary** `[P]`, `[M]`. Write `C_m = Σ_j\cos mθ_j` and `S_m = Σ_j\sin mθ_j`. Then
+  `\mathrm{Re}\,ℓ_y = −2\sqrt2Σ_{m\,\text{odd}}χ_8(m)C_m/m`, the cosine series with the even character, whose Gauss sum is `2\sqrt2`. And
+  `\mathrm{Re}\,ℓ_z = 2\sqrt2Σ_{m\,\text{odd}}χ_{−8}(m)S_m/m`, the sine series with the odd character, whose Gauss sum is `2\sqrt2\,i`.
+- The pair terms share evenly: `β(\cos) + β(\sin) = 2(|P_1|^2 − 1)`. Only the skewness corrections can produce a cancellation.
+- No sign law `[M]`: `ψ(\cos) + ψ(\sin)` is positive in about `60\%` and negative in `40\%` of samples (random points and admissible points,
+  `n = 64, 128`). Neither the real/imaginary majority nor its parity predicts `\mathrm{sign}\,G` (agreement `0.50 ± 0.02` over `3000`
+  configurations each at `n = 64, 128, 256`, `n_1 = 5, 7`).
+
+**H13.2 The nested radicals** `[P]`, `[M]` (all admissible `k` at `n = 64`).
+- For `θ = πk/2^M`:
+  > **`2\cos θ = ε_0\sqrt{2 + ε_1\sqrt{2 + ⋯ + ε_{M−2}\sqrt2}}`,  `ε_i = \mathrm{sign}\cos(2^iθ) = (−1)^{b_{M−i} ⊕ b_{M−i−1}}`**
+
+  the Gray code of the binary digits `b` of `k`.
+- The layers:
+  - `ε_0` is the left or right half of the circle.
+  - **`ε_1 = \mathrm{sign}\cos2θ` says whether the point is nearer the real axis (`+`) or the imaginary axis (`−`).**
+  - `ε_{M−2}` is the hole label (H5). The class `k ≡ 1 \pmod 4` is the level below it: `σ^{n/2} = i`.
+- With `c = 2\cos2θ`, `2\cos θ = ±\sqrt{2 + c}` and `2\sin θ = ±\sqrt{2 − c}`. **The sine is the same radical with the second sign flipped**, and
+  every deeper layer is identical.
+  - The holes are where the two branches meet (`c = 0`).
+  - The Pell norms of the two sides are `c` and `−c`, which are §16.2's opposite types.
+- **The Galois group is the layer structure** `[P]`, `[M]` (all admissible `k`, `M = 7`). The element `1 + 2^{M−i}`, of order `2^{i+1}`, flips
+  layer `i` and keeps every deeper layer, at every admissible point at once:
+  - the antipode (order `2`) flips the outermost layer;
+  - the quarter turn (order `4`) flips the second, i.e. `\cos ↔ \sin`;
+  - `×5` flips the innermost `\sqrt2`, i.e. the hole label.
+- **One fold down, real and imaginary are antipodes.** The cosine and the sine of `θ` are the two square roots over `c` and over `−c`. The
+  quarter turn has become the antipode, so the real/imaginary question at rung `n` is an antipodal question at rung `n/2`.
+
+**H13.3 The question at 2-power angles is a half-period antisymmetry** `[P]`.
+- For admissible `σ`, `iσ = σ^{1+n/2}`, so the sine list is the Galois image of the cosine list: **`ψ(\text{sines}) = τ\big(ψ(\text{cosines})\big)`**.
+- `ψ` is even, so `x := ψ(\cos)` lies in the fixed field of the antipode. Its Galois group is cyclic of order `n/4`, and `τ` is its unique
+  involution.
+- **An accident is `τx = −x`.** Equivalently, listing `x`'s conjugates around the `×5` cycle, `x_{j+n/8} = −x_j` for all `j`: a half-period
+  antisymmetry, the mechanism of the vanishing Gauss sum at `N ≡ 2 \pmod 4` (§7, H7). That is `n/8` conditions, the leaves of §17.5. `G`'s own
+  Galois list is always half-period antisymmetric, since `G` is `τ`-odd.
+- `2`-adically every `2`-power angle is infinitesimal: `σ ≡ 1` and `v_π(2\cos θ − 2) = v_π(2\sin θ) = 2`. The real side sits at `2` and the
+  imaginary side at `0`: this is the tie at the place `2` (H9.4).
+
+**H13.4 Conjugation is the bit `1` versus `3 = 2^2 − 1` (mod 4)** `[P]`, `[M]`.
+- Admissible points have `σ^{n/2} = +i`; the class `k ≡ 3 \pmod 4` has `σ^{n/2} = −i`. The reflection `θ ↦ −θ` swaps the two classes, fixes
+  the cosines and negates the sines, so **the sine side carries the class bit.**
+- `G(\bar σ) = −G(σ)` and `G(−\bar σ) = −G(σ)` `[M]` (`n_1 = 5, 7, 9`). With the quarter turn, every monomial of `G` in `(y, z)` has odd degree in
+  the cosines and odd degree in the sines, with coefficients symmetric under `y ↔ z`. `G` is odd under the reflections through the axes and
+  even under those through the holes (§2).
+- **At primes `q ≡ −1 \pmod{2n}`** the `2`-power circle sits in `𝔽_q(i)` exactly as the unit circle sits in `ℂ`: cosines and sines lie in `𝔽_q`,
+  and Frobenius is complex conjugation.
+- **Mersenne primes** `q = 2^p − 1` are the extreme case: the norm-one circle has order `2^p`. In Lucas–Lehmer, `ω = 2 + \sqrt3`
+  (`\sqrt3 = \sqrt{2^2 − 1}` is imaginary mod `q`) folds onto the hole level after `p − 2` folds, `ω^{2^{p−2}} = ±i`, exactly when `q` is prime.
+  This is the admissibility condition. `[M]`: `q = 7, 31, 127, 8191` land; `2047 = 23·89` does not.
+- **The imaginary does not protect** `[M]`. At `n = 32` with seven points (all `1024` configurations):
+
+  | `q` | `q \bmod 64` | accidents | `1024/q` |
+  |---|---|---|---|
+  | `127` | `−1` | `8` | `8.1` |
+  | `383` | `−1` | `4` | `2.7` |
+  | `1663` | `−1` | `4` | `0.6` |
+  | `193` | `+1` | `4` | `5.3` |
+  | `257` | `+1` | `8` | `4.0` |
+  | `449` | `+1` | `8` | `2.3` |
+
+  The other tested primes in both classes had none. The reason `[P]`: the certificate lies in `L = ℚ(\cos 4π/n)`, where conjugation and the
+  quarter turn are divided out, and both kinds of prime split completely in `L`. What protects in characteristic `0` is the absolute value
+  and the antipodal-only vanishing sums, and neither survives mod `p`.
+- At the prime `2` itself `i ≡ 1`. There `2^2 − 1 = 3` is the order of `𝔽_4^×`, the unramified direction `ℚ_2(\sqrt{−3})`, which the totally
+  ramified tower never uses.
+
+**H13.5 The two digit trees** `[P]`.
+- At horizon `n = 2^M`, digit `j` of `k` carries the angle `π2^j/n`:
+  - the top digit is the antipode (`π`);
+  - the next is the quarter turn (`π/2`);
+  - digit `2` is the hole label;
+  - digits `1, 0` read `01` (admissibility).
+- One octave up halves every angle and adds a free top digit per point. All `2^{n_1}` siblings are admissible, and the certificate is a Walsh
+  polynomial in them (Θ94). The fold forgets the top digit.
+- **`2`-adic sizes are powers of the first differing digit:** `v_π(σ_a − σ_b) = 2^{d_{ab}}`. Chord and anti-chord are equal except when the strings
+  differ only in the top digit (a merge). `v(2) = 2^M = n`: `2 = 1 − (−1)` is a top-digit difference, and the depth `s` of L11 counts them.
+- **Two orders on one string:** the real place reads from the top, the `2`-adic place from the bottom.
+- **Quotient and torsor.** `v_2(uk_a − uk_b) = v_2(k_a − k_b)`, so the low-digit (collision) tree is Galois-invariant. `G_j = \{u ≡ 1 \bmod 2^j\}`
+  fixes the low `j` digits and acts simply transitively on the high-digit completions of each low-digit class. Folding `j` times passes to
+  the fixed field of the deepest subgroups.
+- In digits:
+  - a point is near a hole when its digits below the quarter-turn digit read `10…0` or `01…1`, a carry boundary;
+  - H9's seat is a choice of top digits;
+  - H11's heads in line are points whose top digits are tied to the chosen one by a short relation;
+  - merges differ only in the top digit, couples only in the quarter-turn digit.
+
+**H13.6 The ω-circulant duality between the trees** `[P]`, `[M]`.
+- Fix a level `j`: `F_j = ℚ(ζ_{2^j})`, `d = 2n/2^j`, `ω = ζ^d`. In the basis `1, ζ, …, ζ^{d−1}` of `K` over `F_j`, multiplication by `G` is the
+  `ω`-circulant `C_j`:
+  - **entries ("leaves")** `g_t = Σ_sc_{t+sd}\,ω^s`, indexed by the low digits `t` of the exponent, with the high digits folded into powers of `ω`;
+  - **eigenvalues** the conjugates `G(ζ^u)` with `u ≡ 1 \pmod{2^j}`, indexed by the high digits of `u`;
+  - **the size-`d` discrete Fourier transform diagonalizes `C_j`.**
+
+  The FFT stages are the octaves: leaves `t` and `t + d/2` are paired through `\sqrt ω`, which gives the two sheets of §17.5. The FFT's
+  bit-reversal is the swap of digit order.
+- **The fold is a determinant:** `\det C_j = N_{K/F_j}(G)`. At `j = 2` this is the Graeffe iterate at the hole `i` (Θ58.1).
+- **Plancherel:**
+  > **`Σ_{u ≡ 1 \bmod 2^j}|G(ζ^u)|^2 = d\,Σ_t|g_t|^2`**
+
+  The archimedean sizes along the high tree equal the squared leaves along the low tree. At `j = 2` the leaves are Gaussian integers and
+  this is Θ63's Parseval integer.
+- `F_j[x]/(x^d − ω)` is a field, so `C_j` is either zero or invertible. At `j = 1` the leaves are §9's integer vector `D`.
+- *Checked* `[M]` at `n = 64` with seven points (`k = 1, 5, 13, 29, 37, 45, 61`), levels `j = 2, …, 5`:
+  - the eigenvalues equal the conjugates to machine precision;
+  - Plancherel gives `1.73·10^9` on both sides;
+  - `D` is integral with `16` of its `64` entries nonzero (only `r ≡ 2 \bmod 4` can be, §9).
+
+  The conjugates for `u ≡ 3 \pmod 4` must also send `i ↦ −i`.
+- **The leverage.** Integrality lives on the leaf side and positivity on the eigenvalue side. The configuration enters only through the
+  leaves: leaf `t` collects the monomials with `α·k ≡ t \pmod d`, weighted by `2^j`-th roots of unity.
+  - A leaf holding a single monomial is that monomial's coefficient, nonzero: this is the face lemma.
+  - Cancellation inside a leaf needs a relation mod `d`.
+  - *Proof shape* `[C]`: go to the level where the relations stop mixing the extremal monomials. Structured configurations stay mixed down to
+    the finest level, leaving a short vanishing-sum problem in `ℤ[ζ_{2^j}]`, which is Route A's charged relations (H14).
+
+*The prize is not proved.*
+
+### H14. The simplest equivalent core, and three routes `[P]` / `[C]`
+
+**H14.1 Mechanism rigidity** `[P]` (Θ60; Θ63, Θ75, Θ97).
+- (Core₂) holds if and only if **no mechanism through an admissible configuration lies inside the zero wall**. A mechanism is the
+  small-relation coset: the points turning at integer speeds while every relation stays true.
+- **One witness per mechanism.** The Galois mean of `|G|^2` equals its integral over the mechanism. So one point anywhere on the mechanism,
+  torsion or not, where `G ≠ 0` settles the whole type.
+- **Finite list.** The statement is horizon-free, and there are finitely many mechanisms for each `n_1`.
+- **All `n_1` at once.** `G = −\tfrac{i^{n_1}}8∏c_j·H`, the hole contents never vanish identically on a mechanism, and `H` depends only on the odd
+  spectrum (H1). So the core for every `n_1` reads: **`H` is not identically zero on any admissible mechanism, except on reductions to three or
+  fewer points** (Lucas L18).
+
+**H14.2 Route A: parking, horizon-free, for mechanisms that move** `[P]` / `[C]`.
+1. A moving point reaches all four of its holes. There `G ∝ \mathrm{Im}\,s_{(2,1,0,…,0,−1)}(\text{rest})`, the same at all four holes (H2, §18.1).
+2. Moving the rest at distinct speeds gives a single leading monomial (§18.2), except at a four-speed balance. The lockstep-block case is
+   empty by §19.4.
+3. By branching (H1), every further parking turns the leading coefficient into an explicit expression in only `m = |P_1|^2 − 1` and
+   `δ = (P_1^3 − P_3)/3` of the free points, plus the hole positions. So the whole induction lives in the moment space of `P_1`, `P_3` and their
+   conjugates.
+4. **What is left:** the charged quartic relations `σ_aσ_bσ_cσ_d = \text{const}` whose phase makes the two leading monomials cancel, and slices
+   with no motion.
+5. **Next computation:** the next-order coefficient at a four-speed balance. The target is to show it is a product of the two characters
+   known never to vanish on antipode-free sets, `|P_1|^2 − 1` (Θ77.4) and `P_1^3 − P_3` (§19.4).
+
+**H14.3 Route B: positivity at a chosen embedding, for every configuration** `[P]` / `[C]` (H9–H12).
+- **Proved:** the one-embedding witness and the seat lemma.
+- **Missing:** a crowd lemma (an equidistribution statement) and a lower bound for the winning weight. The natural template is §19.4: an
+  algebraic zero is Galois-invariant, it forces a small bound at every embedding, and flatness makes the mean exactly large.
+- **Residue:** couples (the edge law, H10).
+
+**H14.4 Route C: the leaves** `[P]`. Some leaf of the octave tree is nonzero (§17.5, H13.6). This is equivalent to the core, but every leaf
+ties at the place `2` (H9.4), so I'd use it only as bookkeeping.
+
+**H14.5 Isolated points** `[D]`.
+- Types with a full-rank small-relation lattice cannot move. They are finitely many per `n_1`, with horizon bounded by the lattice index.
+- For seven points the crude bound is `2^{30.8}`, below the prize horizon `2^{31}`, but the comparison is fragile. For larger `n_1` the bound
+  exceeds `2^{31}`, and Route B or a computation must cover them.
+- Recommended order: Route A for moving mechanisms, and a finite computation for the isolated points.
+
+*The prize is not proved.*
