@@ -1321,3 +1321,97 @@ ties at the place `2` (H9.4), so I'd use it only as bookkeeping.
 - Recommended order: Route A for moving mechanisms, and a finite computation for the isolated points.
 
 *The prize is not proved.*
+
+## 20. The mirror and the two places: the chiral grid, the parity of mirrors, the square class of the certificate `[P]` / `[M]` / `[C]`
+
+*Convention: `σ = ζ_{2n}^k`, `N := n/2`, `Λ = 1 − ζ_{2n}` (so `v_Λ(2) = n`), `λ = 1 − ζ_N`, `L = ℚ(\cos 4π/n)`, `L' = ℚ(\cos 2π/n) = L(w)` with
+`w = 2\cos(2π/n) = \sqrt{2 + 2\cos(4π/n)}`, and `u_0 = 1 + n/2`, the quarter turn as a Galois element on admissible points (H13.3). `[M]` =
+exact arithmetic in `ℤ[ζ_{2n}]` at `2n = 64, 128, 256`, or torus sampling (scratch, not committed).*
+
+**20.1 The chiral grid** `[P]`. With `k = 1 + 4κ`, `σ = ζ_{4N}·ζ_N^κ`. So an admissible configuration is an antipode-free set `D ⊂ μ_N`
+turned by a quarter of the grid step.
+- A reflection of the hole square through the line at angle `β ∈ \tfrac π4ℤ` sends the grid at offset `φ` to the grid at `2β − φ`. It
+  preserves the offsets `0` and `\tfrac12` (in grid steps) and swaps `\tfrac14` with `\tfrac34`.
+- The quarter turn and the Galois elements `u ≡ 1 \pmod 4` keep the offset. H13.4 reads the same bit on `k`.
+
+> **(Core₂)** For every antipode-free `D ⊂ μ_N` with `|D| = n_1` odd `≥ 5`: `G(ζ_{4N}D) ≠ 0`. A function odd under the quarter turn and under
+> the mirror never vanishes on the one grid position that no reflection of the hole square preserves.
+
+**20.2 The parity of mirrors** `[P]`. Let `N = 2^a ≥ 4` and let `x ≠ 0` in `ℚ(ζ_N)` lie on a mirror line of the regular `N`-gon, i.e.
+`x/\bar x = ζ_N^e`. Then **`v_λ(x) ≡ e \pmod 2`**: vertex mirrors (`e` even) carry even valuations, edge mirrors (`e` odd) odd ones.
+
+*Proof.* We have `λ/\bar λ = −ζ_N`, so `y = x/λ^v` is a `λ`-unit with `y/\bar y = ζ_N^{e − v(1 + N/2)}`. The residue field is `𝔽_2` and
+`\bar λ ≡ λ \pmod{λ^2}`, so `y ≡ \bar y \pmod{λ^2}`. On the other hand `ζ_N^f ≡ 1 − fλ \pmod{λ^2}`. Hence `e − v` is even. ∎
+- The real axis, the imaginary axis and both hole diagonals are vertex mirrors (`N ≥ 8`). In the real/imaginary reading of this note,
+  cosines and sines are both `2`-adically even.
+- `G(C) = ζ_{2N}·Y` with `Y ∈ ℚ(ζ_N)` on the half-step (edge) mirror, so **`v_Λ(G) ≡ 4 \pmod 8` whenever `G ≠ 0`** `[P]`, `[M]`. On that line
+  valuations are odd and move in steps of `2`. The line is spanned over the real field `ℚ(\cos 2π/N)` by an element of valuation `1`: this is
+  the discreteness mod `2`.
+
+**20.3 The two places swap step and turn** `[P]`.
+- At `∞` the quarter *step* (`π/n`) is the smallest move and the quarter *turn* a large one.
+- At `2` it is the reverse:
+  - `v_Λ(ζ_{4N} − 1) = 1`, the farthest a root of unity gets from `1`, while `v_Λ(i − 1) = n/2`.
+  - The mirror `u = −1` is the largest Galois move, while `u_0` generates `\{u ≡ 1 \bmod n/2\}`, the deepest cyclic subgroup of order `4`.
+- The chiral grid is one `2`-adic ball around the `n_1`-fold point at `ζ_{4N}` (all of `μ_N` is `≡ 1 \bmod λ`), and the four offsets are four
+  balls. This is H13.3's "every `2`-power angle is infinitesimal at `2`" seen from the offsets.
+
+**20.4 The certificate is a Galois difference** `[P]`. Put `X := Q_1F̃ ∈ L'`. Then `G = X − u_0X` and `𝒲 = X + u_0X` (H13.3 seen from `X`).
+> **accident ⟺ `X ∈ L` ⟺ `ψ/w ∈ L`,** with `ψ = F/Q_1` the cosine rapidity of H13.1.
+
+In the nested radicals of H13.2, `L' = L(\sqrt{2 + c})`, and an accident is `ψ` purely odd over the top radical.
+
+*Parity criteria* `[P]`.
+- `v_Λ(Q_1) + v_Λ(F) ≡ 4 \pmod 8` implies `G ≠ 0`.
+- More generally, for any packing `G = \mathrm{Im}\,Z` with `Z` in the `u_0`-eigenvalue `−1` line, `v_Λ(Z) ≡ 0 \pmod 8` implies `G ≠ 0`.
+  Examples are `Z = 𝒬ℱ` and `Z = 𝒬(m𝒬 + 𝒜)`, with `𝒬 = Q_1 + iQ̃_1`, `ℱ = F + iF̃`, `𝒜 = α^ya + iα^zã`, `m = |P_1|^2 − 1`.
+- `[M]` These criteria almost never fire, for the reason in 20.5.
+
+**20.5 The two places see opposite halves** `[P]` / `[M]`.
+- **The certificate against the Wronskian.** At `∞` the certificate dominates: on the torus `⟨G^2⟩/⟨𝒲^2⟩ ≈ 15`–`23` for `n_1 = 5, …, 13` `[M]`.
+  At `2` the Wronskian dominates: `v(G) > v(𝒲)` in nearly all exact checks `[M]`.
+- **The pair term.** It is large at `∞`, with orbit mean `n_1 − 1` by flatness. It is deep at `2`: `P_1 ≡ n_1` is a unit, so
+  `|P_1|^2 ≡ 1` (Θ113.4).
+- **The skewness term.** At `2`, `𝒜𝒬` beats `m𝒬^2` in every exact check `[M]`.
+- **Reading.** An accident asks the part of `X` that is large at `∞` to vanish, and at `2` that is a deep cancellation. Each place alone sees
+  one half.
+
+**20.6 The square class of the certificate** `[P]`. Lagrange (Θ111) gives `Δ := 𝒲^2 − G^2 = −4N_{L'/L}(Q_1F)`, and `Δ = 𝒲^2` if `G = 0`. By
+Hilbert 90 (using `N_{L'/L}(w) = −(2 + c)` and `Q_1Q̃_1 ∈ wL`):
+> **`Δ ∈ L^{×2}` ⟺ `ψ/w ∈ L^×L'^{×2}`,** while **accident ⟺ `ψ/w ∈ L^×`.**
+
+So the square class of `Δ` is the accident condition read modulo squares of `L'`, and `G ≠ 0` as soon as `Δ` is a local non-square at one
+place:
+- **at `∞`:** a Galois conjugate where the two rapidities have the same sign, `ψψ̃ > 0`;
+- **at `2`:** for `G ≠ 0` this happens exactly when `v(G) < v(𝒲) + v(2)`. Then either `v_L(Δ)` is odd, or `Δ/𝒲^2 = 1 − T` with `v_L(T)` odd
+  and `< 2v_L(2)`.
+
+Further facts:
+- `[M]` In the exact checks the two certificates were never both silent. The archimedean one is missing mostly at the lowest horizon (few
+  conjugates), the `2`-adic one mostly at higher horizons.
+- *Sizes* `[P]`. If both are silent and `G ≠ 0`, the odd part of `N_{L/ℚ}(𝒲^2)` exceeds that of `N_{L/ℚ}(G^2)` by a factor of more than
+  `2^{n/4}`.
+- *Limit* `[P]`. At an accident both are silent, since `Δ = 𝒲^2`. A proof must compute the class of `ψ/w` at one place without passing through
+  `G`.
+
+**20.7 The checkerboard** `[P]`. In the Pell plane each rapidity is a Möbius function of one coordinate:
+`ψ = (αt_y + \sqrt2β)/(e_1t_y + \sqrt2)`.
+- Their zero and pole lines are the vertical and horizontal lines through `P_0` and `P_∞` (16.4). They cut the configuration's own `3 × 3`
+  checkerboard, on which `\mathrm{sign}(ψψ̃)` alternates.
+- The accident hyperbola runs only through the cells with `ψψ̃ ≤ 0`, and through the grid crossings `P_0` and `P_∞`.
+- Since `G^2 ≥ 4Q_1Q̃_1FF̃`, H14.1 makes a type safe as soon as `ψψ̃ > 0` at one point of its mechanism.
+- `[M]` The positive cells cover `30`–`44\%` of the torus.
+
+**20.8 Parseval read mod 2** `[P]`. Scale the sine series of `G` to coprime integers `g_α`. Over the `n/8` free coordinates of §9,
+`‖D(k)‖^2 ≡ \#\{\text{mirror pairs } \{α, −α\} \text{ with } g_α \text{ odd}\} \pmod 2`, independently of `k`.
+- *Reason.* Each pair lands in exactly one class `\{±r, ±(n − r)\}`, and collisions contribute `2g_αg_β`.
+- For `n_1 = 5` the count is `960 ≡ 0 \pmod 4` `[M]`, so parity decides nothing.
+- One step further, the question becomes whether some class receives an odd number of odd monomials, which is the digit problem of
+  §96–97. The archimedean mean, read `2`-adically, lands on the known statement.
+
+**20.9 Reading** `[C]`. The two-place architecture leaves one statement to prove, at one of the two places:
+- **at `∞`:** every moving mechanism reaches `ψψ̃ > 0` somewhere (a sign form of Route B, H14.3);
+- **at `2`:** on the isolated points of H14.5, the class of `ψ/w` in `L'^×/L^×L'^{×2}` at the prime above `2` is fixed by the binary tree and
+  is nontrivial.
+
+Neither is proved. *The prize is not proved.*
