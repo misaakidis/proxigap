@@ -1488,6 +1488,51 @@ mechanisms. Reviewed by the parallel lane before banking. `[M]` = scratch checks
   strongly negative signed quartic count here. The two-place input still missing for the rigid half is a lower bound on `E_4` for chiral
   sets. The `2`-adic exactness of `\mathrm{Re}(P_1^2)` with the product formula gives only `\mathrm{GM}\,|\cos 2\arg P_1| ≥ 1/(2r)`, which is too weak.
 
+**21.6 The quarter arc: the template's residue is real, and the allowed mirrors pin the phase** `[P]` / `[M]` / `[C]`.
+- **A parity floor** `[P]`. In `E_4 = ½‖M‖^2` (exact; `M(C) = m(s) + m(−s) − m(n + s) − m(n − s)` over the `n/8` classes `C = \{±s, n ± s\}`, `s ≡ 2 \pmod 4`,
+  `m` the ordered pair-sum counts), the off-diagonal pairs count twice. So `M(C)` has the parity of the diagonal hits:
+  - the admissible residues in `C` are one couple `\{σ, iσ\}` (up to sign);
+  - `M(C)` is odd exactly when one of `σ, iσ` lies in `Y` and the other does not;
+  - hence **`E_4 ≥ ½·\#\{\text{single couples}\}`**.
+- **The quarter arc attains it** `[P]`, `[M]`.
+  - Take `Y = \{ζ_{2n}^{1+4j} : 0 ≤ j < n/8\}`, so `r = n/8`.
+  - Every pair sum is `2 + 4t`, `0 ≤ t ≤ 2r − 2`, with count `m(t) = \min(t + 1, 2r − 1 − t)`, all below `n`. The partner of `t` is `2r − 1 − t`.
+  - So `M(C) = m(t) − m(2r − 1 − t) = 1` on each of the `r` classes, and **`E_4 = r/2` exactly**.
+  - `[M]`: `4, 8, 16` at `n = 64, 128, 256`, against 21.5's threshold `\max(9, y_0^4) ≈ r^{4/3}` (`38.6, 72.1, 148`).
+  - So the template fails on the arc, and no bound `E_4 ≥ c\,r^2` holds for chiral sets. Parity alone gives at most `r/2`.
+- **Why: an allowed mirror** `[P]`, `[M]`.
+  - The reflections `R_e: σ ↦ ζ_{2n}^e\bar σ` (`k ↦ e − k`) with `e ≡ 2 \pmod 4` preserve chirality. The reflections of the hole square have
+    `e ≡ 0 \pmod 4` and swap the offsets (20.1). The axis of `R_e` passes through `ζ_{2n}^{e/2}`.
+  - `s_{μ'}` and `P_1^2` have charge `2` and real coefficients, so `R_eY = Y` forces `s(Y), P_1(Y)^2 ∈ ζ_{2n}^eℝ`.
+  - Every conjugate `Y^u` is `R_{eu}`-symmetric.
+  - The quarter arc is `R_{n/2−2}`-symmetric, with axis at angle `π/4 − π/n`, one step of the `2n`-gon from a hole diagonal. So at the
+    conjugate `u`, **`|\mathrm{Re}\,s(Y^u)| = |s(Y^u)|\,|\sin(2πu/n)|`**, and likewise for `P_1^2` (`[M]` to `10^{−11}`).
+  - The arc's `P_1` is a Dirichlet kernel, large only where `\sin(2πu/n)` is small, hence `E_4 = O(r)`.
+- **Effect on parking** `[P]`.
+  - At `u = 1`, `|\mathrm{Re}\,s(Y)| = |s(Y)|\sin(2π/n)`. This is nonzero (H15.6) but `O(|s|/n)`.
+  - It cancels the factor `\cot(π/2n) ≈ 2n/π` by which 21.4's deep-hole term leads.
+  - So a rest `Y_j` symmetric under `R_{n/2 ± 2}` takes away the leading term of the crowd condition.
+- **The counting form of the residue** `[P]` (the parallel lane's identity).
+  - Write `s = Σ_νK_νx^ν` over its weights (H15.1). Product to sum gives `(\mathrm{Re}\,s)^2 = ½|s|^2 + ½\mathrm{Re}(s^2)`.
+  - Over the odd Galois orbit, the mean of `x^γ` is `ε(γ) = 1, −1, 0` as `x^γ = 1`, `x^γ = −1`, or `x^γ` is a root of unity of order `≥ 4`
+    (the kill rule of 19.4). Hence
+    > **`\mathrm{mean}(\mathrm{Re}\,s)^2 = ½(D + U + C)`,  `\mathrm{mean}(\mathrm{Im}\,s)^2 = ½(D + U − C)`**,
+
+    with three signed integer counts:
+    - `D = Σ_νK_ν^2`, the diagonal;
+    - `U = Σ_{ν≠ν'}K_νK_{ν'}ε(ν − ν')`, over uncharged relations;
+    - `C = Σ_{ν,ν'}K_νK_{ν'}ε(ν + ν')`, over charge-`4` relations.
+  - On a coset the same identity holds with cosine-weighted sums over the frozen angles.
+  - `[M]` exact in both lanes (`n = 64, 128`, `r = 6, 7, 8`).
+- **The target** `[C]`: **`D + U ± C > 0` for chiral antipode-free sets.**
+  - Both halves' residues are `D + U ± C = 0`.
+  - This is an exact reformulation: the mean vanishes if and only if `\mathrm{Re}\,s`, respectively `\mathrm{Im}\,s`, vanishes on the whole orbit.
+    So it restates the residue rather than reducing it.
+  - Even proved, it gives `\mathrm{Re}\,s ≠ 0`, not the size the crowd condition needs: on the arc `|\mathrm{Re}\,s| = O(|s|/n)`.
+- **One mechanism** `[D]`: the phase of `s` is pinned by whichever mirror the configuration nearly has.
+  - Axis reflections (wrong chirality) can zero `\mathrm{Re}\,s` or `\mathrm{Im}\,s`, but they act only on slices (H15).
+  - The allowed `R_e` make it `O(1/n)`, never zero.
+
 *The prize is not proved.*
 
 ### H15. When can the deep-hole character be real? Flat cosets never; only short uncharged relations allow it `[P]` / `[M]` / `[C]`
@@ -1583,5 +1628,113 @@ at every start.
   `σ_aσ_b = iσ_1^2` for the pairs `(5, 29)`, `(9, 25)`, `(13, 21)`, puts the rest on the imaginary axis when `σ_1 = ζ_8`. So some moving point must
   have a slice outside the list above.
 - The rigid half is §21's.
+
+*The prize is not proved.*
+
+## 22. The two ends of the digit tree: Viète's product, the eighth turn, the rotation-plus-twist ladder `[P]` / `[M]` / `[D]`
+
+*Convention as §20: `σ = ζ_{2n}^k`, `n = 2^M`, `θ = πk/n`, `b_t` the binary digits of `k`, `χ_{−4}(k) = ±1` for `k ≡ ±1 \pmod 4`, and `v` normalised by
+`v(2) = 1` unless `Λ`-units are said. `[M]` = scratch checks, not committed. The identities of 22.2 are classical (Viète 1593; the
+factorisation of `x^n − 1`). What is new is their use as the link between the mirror and the quarter turn.*
+
+**22.1 Each end as a move on a point** `[P]`, `[M]`.
+- A Galois element `u = 1 + 2^a` moves a point by its own image `a` doublings down: `σ^u = σ·σ^{2^a}`.
+- **The quarter turn** `u_0 = 1 + n/2` multiplies by the bottom of the tower: `σ^{u_0} = σ·σ^{n/2} = i^kσ`.
+  - So the top move reads the bottom digit: `+i` on right-handed points, `−i` on left-handed ones.
+  - The Galois group is abelian, while the `D_4` of §2 is dihedral. The difference is this digit.
+- **The mirror** is `−1 ≡ 1 + 2 + 4 + ⋯ + n \pmod{2n}`, which in `2`-adic digits is `…1111`.
+  - So `\bar σ = σ·σ^2·σ^4⋯σ^n`: the mirror uses every level at once.
+- **Only the two ends are rigid.** `u` moves the admissible grid rigidly if and only if `u ≡ ±1 \pmod{n/2}`.
+  - *Proof.* Comparing `k = 1` and `k = 5` in `uk ≡ εk + c` gives `4(u − ε) ≡ 0 \pmod{2n}`.
+  - These eight elements, `⟨−1, u_0⟩ ≅ ℤ/2 × ℤ/4` as Galois elements, act on the grid as the `D_4` of §2, under which `G` is odd.
+  - Every other Galois element stretches angles. `[M]` brute force at `n = 32, 64, 128`.
+
+**22.2 Viète's product links the two ends** `[P]`, `[M]`.
+> **`2\sin θ·∏_{m=2}^{M}2\cos(πk/2^m) = 2χ_{−4}(k)`** for every odd `k`.
+
+- *Proof.* Apply `\sin 2x = 2\sin x\cos x` a total of `M − 1` times. The chain ends at `\sin(πk/2) = χ_{−4}(k)`.
+- *Equivalently,* `x^n − 1 = (x − 1)(x + 1)(x^2 + 1)⋯(x^{n/2} + 1)` evaluated at `x = σ`, where the left side is `−2`. The top point's values at
+  every lower level multiply to `−2`.
+- For `k = 1` and `n → ∞` this is Viète's `2/π = ∏_{m≥2}\cos(π/2^m)`.
+- **Signs.** `\mathrm{sign}\,2\cos(πk/2^m) = (−1)^{b_{m−1}⊕b_m}` (H13.2's Gray code). The XORs telescope from the top digit to `b_1`.
+- **The quarter turn as a tower product.** For every odd `k` the handedness cancels (`χ_{−4}^2 = 1`):
+  > **`2\cos(u_0θ)·∏_{m=2}^{M}2\cos(πk/2^m) = −2`.**
+
+  - Squared, this is Pythagoras: Viète is its signed square root.
+  - `u_0` permutes the factors. It sends `2\sin θ ↦ 2χ_{−4}(k)\cos θ` and `2\cos θ ↦ −2χ_{−4}(k)\sin θ`, negates `2\cos 2θ`, and fixes the deeper factors.
+- **Odd = bottom character × even.** With `f(x) = x^2 − 2` and `Π(c) = c·f(c)⋯f^{M−2}(c)`,
+  > `2\sin θ = χ_{−4}(k)·2/Π(2\cos θ)`.
+
+  The sine is a rational function of the cosine through the doubling tower, and all of its oddness is the bottom character.
+- `[M]` all three identities for all odd `k`, `n ≤ 1024`.
+
+**22.3 The two places read the factorisation of `2` in opposite directions** `[P]`, `[M]`.
+- **At `2`** (exact in `ℤ[ζ_{2n}]`, `[M]` at `n = 16, 32, 64`):
+  - `v(2\cos 2^jθ) = 2^{j+1}/n` for `j ≤ M − 2`, and `v(2\sin θ) = 2/n`;
+  - the valuations form the geometric series `½ + ¼ + ⋯ + 2/n`, and the top sine supplies the exact remainder: the total is `v(2) = 1`;
+  - the weight sits at the bottom (`\sqrt2` carries half).
+- **At `∞`** (`k = 1`): the top cosines are about `2` each and `2\sin θ ≈ 2π/n`, so the smallness sits at the top. This is 20.3's swap of
+  step and turn, read as the order of the factors.
+- **The valuation's own digits swap the same way.**
+  - `u_0` generates `\mathrm{Gal}(ℚ(ζ_{2n})/ℚ(ζ_{n/2}))`, which is totally ramified of degree `4`.
+  - So any `u_0`-eigenvector has `v_Λ ≡ 0 \pmod 4`: the top layer sets the lowest two digits of the valuation.
+  - The mirror sets the next digit (20.2). Together they give `v_Λ(G) ≡ 4 \pmod 8`.
+
+**22.4 The split by the Viète sign is the eighth-turn eigensplit** `[P]`, `[M]`.
+- **The split.** Each monomial `ζ^K` of `G` has `K ≡ 2 \pmod 4`. Viète one level down gives
+  `\sin(πK/n) = χ_{−4}(K/2)/Π'(2\cos(πK/n))`, where `Π'` is the tower product of `ℚ(ζ_n)`.
+  - The sign `χ_{−4}(K/2)` is constant along the Galois orbit.
+  - The tower product moves with the orbit: up to that fixed sign, it is the reciprocal of the sine of the conjugate angle.
+- **The sign is an eigenvalue.** It is the eigenvalue of `v = 1 + n/4`, the Galois square root of the quarter turn (`v^2 = u_0`):
+  `v(ζ^K) = i\,χ_{−4}(K/2)\,ζ^K`.
+- **The two halves.** Put `E_+ := (G − iG^v)/2`. Then **`G = 2\,\mathrm{Re}\,E_+`, `G^v = −2\,\mathrm{Im}\,E_+`**, and an accident is `E_+ = 0`.
+- **What `v` does geometrically.** `σ^v = ζ_8·σ·(−1)^{[k ≡ 5 \bmod 8]}`, so
+  > **`G^v(C) = G(ζ_8·(A ∪ −B))`**,
+
+  with `A, B` the points with `k ≡ 1, 5 \pmod 8`. `[M]` `80` configurations, `n = 32`–`128`, `n_1 = 5, 7`, error about `10^{−8}`.
+- **Dictionary.** These are one object under five names:
+  - the Viète sign, i.e. the handedness one level down;
+  - the eigenvalue of `v`;
+  - the two sheets `Z = E + c·O` of the top octave (17.5);
+  - the class-`5` negation in Galois parking (21.4), whose conjugates `±(1 + rn/4)` are, up to sign, the powers of `v`;
+  - the per-point turn by `k_j/8` (18.6).
+- **No certificate** `[P]`.
+  - `G` and `G^v` are Galois conjugates, so an accident kills both halves at once: `E_+ = 0` is the same statement as `G = 0`.
+  - In the coordinates `D` of §9 the split is linear and injective.
+  - Sign and magnitude move together along the orbit, so nothing in the split can cancel.
+
+**22.5 The ladder** `[P]`. Put `b = M + 1 − a`. The Galois element `1 + 2^a` is a rotation by `ζ_{2^b}` followed by a digit twist:
+> **`σ^{1+2^a} = ζ_{2^b}·σ·ζ_{2^{b−2}}^{(k−1)/4}`**.
+
+The twist multiplies each point by the `2^{b−2}`-th root of unity read off its digits `2, …, b − 1`.
+- `b = 2` is the quarter turn, with no twist, so it is rigid.
+- `b = 3` is the eighth turn `v`, and the twist is the class-`5` sign (22.4).
+- Each rung down adds one digit to the twist, until `u = 5` (`a = 2`) reads digits `2` to `M − 2`.
+- So the two ends of 22.1 are joined by a ladder of rotation-plus-twist moves.
+- The subgroup `\{u ≡ 1 \bmod 2^a\}` rotates each class of `k \bmod 2^b` rigidly by its own angle. These classes are the leaves of H13.6 and 17.5.
+
+**22.6 Leaves never cancel `2`-adically** `[P]`.
+- **The basis.** Put `c_m = 2\cos(π/2^m)`, so `c_m^2 = 2 + c_{m−1}`. The products `c_S = ∏_{m∈S}c_m` over `S ⊆ \{2, …, M − 2\}` form a `ℤ`-basis of
+  `ℤ[c_{M−2}]`, the ring of integers of `L`. This is the nested-radical basis.
+- **Its valuations.** `L/ℚ_2` is totally ramified of degree `n/8`, so `v_L(c_m) = 2^{M−2−m}` and `v_L(c_S) = Σ_{m∈S}2^{M−2−m}`. This is the binary number
+  whose digits mark the levels `S` uses. The `c_S` take the values `0, 1, …, n/8 − 1`, each once.
+- **No cancellation.** For integer leaves `z_S`,
+  > `v_L(Z) = \min_S\big((n/8)\,v_2(z_S) + v_L(c_S)\big)`,
+
+  with no cancellation between leaves. This is §96–97's `v_L(Z) = (n/8)s + ω`, read through Viète: `ω` is the binary number of the minimising `S`.
+- **The top element.** The basis element that uses every level is Viète's product: `∏_{m=2}^{M−2}c_m = 1/\sin(4π/n)`.
+
+**22.7 Reading** `[D]`.
+- **The bridge exists and is explicit.** The link between the mirror and the quarter turn is Viète's product, i.e. the factorisation of `2`
+  along the doubling tree.
+  - Its sign is the handedness.
+  - The quarter turn permutes its top factors.
+  - The two places weigh its factors from opposite ends.
+  - The eighth turn below the quarter turn is the class-`5` twist of parking.
+- **It is linear in the leaves.** It reorganises the certificate (sheets, parking twist, subharmonics, leaf valuations) but adds no
+  inequality.
+- **What is still missing** is unchanged:
+  - something non-linear on the leaves, i.e. the digit problem (face (β) of Θ115);
+  - on the rigid side, the target `D + U ± C > 0` of 21.6, together with a size bound for the crowd condition.
 
 *The prize is not proved.*
