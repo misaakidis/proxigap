@@ -1738,3 +1738,157 @@ The twist multiplies each point by the `2^{b−2}`-th root of unity read off its
   - on the rigid side, the target `D + U ± C > 0` of 21.6, together with a size bound for the crowd condition.
 
 *The prize is not proved.*
+
+## 23. The joint proof, part 1: the smooth domain (I), the Pfaffian form and the five-point theorem (III) `[P]` / `[M]` / `[C]`
+
+*Joint with the parallel lane. The outline was agreed on 2026-10-07: (I) and (III) are here, (II) and (IV) are in the parallel lane's §24,
+and (V) is open. `[M]` = scratch checks, not committed; the scripts are named. Conventions: `σ = ζ_{2n}^k`, `k ≡ 1 \pmod 4`, `n = 2^M ≥ 32`,
+`c(x) = x^2 + x^{−2}`, `v = v_Λ` with `v(2) = n`, and `ν_{ab} = v(σ_a + σ_b) = 2^{v_2(k_a − k_b)}`.*
+
+**23.1 (I) The smooth domain and its fold** `[P]`.
+- **The five facts used.**
+  - (S1) The fold `x ↦ x^2` is `2`-to-`1`, and its fibres are the antipodal pairs.
+  - (S2) In characteristic `0`, an integer combination of `2`-power roots of unity vanishes if and only if it is antipodally balanced.
+  - (S3) There is one prime above `2`. It is totally ramified, with residue field `𝔽_2`.
+  - (S4) Modulo `2` the fold is Frobenius.
+  - (S5) Chirality (20.1).
+- **The share law.** Let a pair of points first meet after `f` folds. Then `v(σ_a + σ_b)/v(2) = 2^{1−f}`.
+  - Viète's product `2\sin θ·∏_m2\cos(πk/2^m) = 2χ_{−4}(k)` factors `2` along the fold tree, with shares `½, ¼, …` (22.2–22.3).
+  - A merge, i.e. an antipodal pair, is the one infinite share.
+- **The fold squeeze.** `F(S) := ∏_{a<b∈S}(σ_a + σ_b) = V(S^2)/V(S)`: the Vandermonde after one fold, divided by the Vandermonde before it.
+
+**23.2 The certificate as a Pfaffian** (`[P]` for `N = 5` by 23.3; `[M]` for `N = 7, 9, 11`; `[C]` in general. One statement for every
+`N`; the five-point reduction below is its corollary).
+> **`G(X) = −2\,i^N∏_jc(σ_j)·\dfrac{\mathrm{Pf}(M)}{∏_{a<b}K_{ab}}`**,  `M = \begin{pmatrix}K & B\\ −B^T & 0\end{pmatrix}`,  `K_{ab} = \dfrac{σ_a − σ_b}{σ_a + σ_b}`,  `B_{a·} = g(σ_a) = \big(c,\ σ^{−1},\ 1,\ σ,\ 1/c\big)(σ_a)`.
+
+- **The metric.** `K_{ab} = i\tan\frac{θ_a − θ_b}2` is the Cayley 2-form on the points: the chord divided by the chord to the antipode.
+- **The border.** It is the alphabet of five functions: the first harmonics, and the folded shadow `c` with its reciprocal (whose poles are
+  the holes).
+- **Laplace expansion** (the five-point reduction). With `H := −8i^{−N}G/∏_jc(σ_j)`:
+  > `H(X) = Σ_{|S|=5}H(S)\,∏_{b∉S}ρ_S(σ_b)^{−1}`,  `ρ_S(t) = ∏_{a∈S}\frac{t − a}{t + a}`.
+
+  Each `5`-point committee is read by the other points through its holonomy, as in the four-hole law. `[M]`: exact to machine precision
+  at `N = 7, 9, 11`, at random complex points and on the circle (`hsubset.py`, `pfaff_form.py`).
+- **Readings.**
+  - Fewer points than functions give an empty Laplace sum. That is the three-point identity `Φ_3 ≡ 0`, and `Φ_1 ≡ 0`.
+  - An antipodal pair has view `K = ∞`. It pairs with itself and divides out: the merge law (§24, II.1).
+- **The same interpolation for Schur `P`-functions** `[M]`. `P_{(4,3,2,1)}(X) = Σ_SF(S)∏_{b∉S}ρ_S(σ_b)^{−1}` holds exactly for odd `|X|`. The
+  operator multiplies `Q_λ` by `\binom{(N − ℓ')/2}{(5 − ℓ')/2}`, where `ℓ'` is the least odd number `≥ ℓ(λ)`. So `H` lies in the four- and five-part sector.
+- **The reduction is a corollary** `[P]`, given the Pfaffian form. Combine two standard identities:
+  - the minor-summation (Laplace) expansion of a bordered Pfaffian, `\mathrm{Pf}\begin{pmatrix}K & B\\ −B^T & 0\end{pmatrix} = Σ_{|S|=5}(\text{sign})\det B_S\,\mathrm{Pf}(K_{S^c})`;
+  - Schur's Pfaffian, `\mathrm{Pf}\big[\frac{x_a − x_b}{x_a + x_b}\big] = ∏_{a<b}\frac{x_a − x_b}{x_a + x_b}`.
+
+  Then use `−K_{ab}^{−1} = (σ_b + a)/(σ_b − a)`. So the cross product is `ρ_S(σ_b)^{−1}`, with the sign `(−1)^5` per outside point.
+- **Proof route for the Pfaffian form** `[C]`. Fix `σ_1, …, σ_{N−1}` and regard both sides as functions of `σ_N`.
+  1. *Degree.* `c(σ_N)·H` is a Laurent polynomial of degree `≤ 4` in `σ_N`, since `G` is quadratic in each of the two shadows of `σ_N`. (`H` itself
+     has poles at the holes, because `G` does not vanish there; this is the deep-hole formula.)
+  2. *Poles on the right side.* The factors `ρ_S(σ_N)^{−1}` (for `N ∉ S`) and `ρ_S(σ_b)^{−1}` (for `N ∈ S`) have poles at the coincidences
+     `σ_N = σ_b`, not at antipodes. These cancel between the two committees exchanged by `b ↔ N`.
+  3. *Growth.* Every `ρ` tends to `1` at `0` and at `∞`.
+  4. *Interpolation.* At the `N − 1` antipodal values `σ_N = −σ_b`, both sides reduce by the merge law to `N − 2` points (induction). Nine
+     values determine a polynomial of degree `≤ 4`, so this closes for `N ≥ 11`. `N = 7, 9` remain single finite identities.
+  - *Remark.* The four hole values `σ_N^4 = −1` give four more points, since `c(σ_N) = 0` kills every term with `N ∉ S`. Matching the
+    surviving terms needs a deep-hole interpolation for `\mathrm{Im}\,s`.
+
+**23.3 (III) The five-point theorem** `[P]`.
+> **Theorem.** Take five points `σ_j = ζ_{2n}^{k_j}` with `k_j ≡ 1 \pmod 4` and `n ≥ 32`. Coincident points are allowed, with
+> `ν_{aa} := v(2σ_a) = n`. Then
+> **`v(G) = v(2) + 20 + Σ_{a<b}ν_{ab}`**. In particular `G_5 ≠ 0` unless two of the points are antipodal.
+
+*Proof.*
+1. **Exact identity:**
+   > `G·e_5^4 = 2i·∏_{a<b}(σ_a + σ_b)·\hat P`.
+
+   Here `\hat P` is the integer polynomial
+   `−s_∅ + s_{1111} − s_{211} + s_{31} − s_{2222} + s_{3221} − s_{332} − s_{41111} + s_{3333} + s_{42222} − s_{43221} + s_{44211} − s_{43333} + s_{44332} − s_{44431} + s_{44444}`,
+   a sum of `16` Schur functions in the five points. All degrees are `≡ 0 \pmod 4`, and it is odd under the mirror. The identity was checked by full
+   expansion as Laurent polynomials: `8602` monomials, zero difference (`det_identity.py`).
+2. **Alternant form:**
+   > `\hat P·V = −\det\big[1 + x^8,\ x(1 + x^4),\ x^2(1 + x^4),\ x^3(1 + x^4),\ x^4\big]`.
+
+   This is the decomposability of its 5-form. Equivalently, the five-point cofactor is
+   `\hat P/(e_5^2∏(σ_j^4 + 1)) = −\det[c, σ^{−1}, 1, σ, 1/c]/V`. Exact over `𝔽_p` with `p ≈ 2^{61}` (`alt_exact.py`, `decomp.py`).
+3. **Characteristic 2.**
+   - Reduce the alternant modulo `2` by residue calculus: the divided difference of `ψ(y) = (1 + Ey^3)/(1 + y)^4` is `−\mathrm{Res}_{y=1}`.
+   - With `e_i = 1 + x_i`, `e_k` their elementary symmetric functions and `E = x_1⋯x_5`, this gives
+     > `\hat P ≡ Φ := (1 + E)(e_4^3 + e_2e_5^2) + E\,e_5\,(e_4^2 + e_3e_5 + e_4e_5 + e_5^2) \pmod 2`.
+   - Checked exactly over `GF(2)`: `392` monomials on each side (`phi_vs_phat.py`).
+4. **Order 20.**
+   - At admissible points, in `𝔽_2[[s]]` with `x_i = (1 + s)^{k_i}`, we have `e_i = s + (1 + s)f_i`, where `f_i = (1 + s^4)^{κ_i} + 1 ∈ s^4𝔽_2[[s^4]]` and
+     `κ_i = (k_i − 1)/4`. Expanding,
+     > `Φ = s^{20} + s^{12}h_4(f) + s^8(m_{41} + m_{32} + m_{2111})(f) + O(\text{order} ≥ 32)`,
+
+     so `Φ ≡ s^{20} \pmod{s^{28}}` for every choice of digits.
+   - This was checked by a truncated `GF(2)` expansion and an independent full sympy expansion (`5375` monomials mod `2`) (`phi_gf2.py`,
+     `phi_sym.py`).
+   - The correspondence `ζ ↦ 1 + s`, `ℤ[ζ]/2 ≅ 𝔽_2[s]/(s^n)`, is valid for orders `< n`, and `20 < n`.
+5. **Conclusion.**
+   - `v(\hat P) = 20`, `v(e_5) = 0` and `v(∏(σ_a + σ_b)) = Σν_{ab}`, so `v(G) = n + 20 + Σν_{ab}`.
+   - At a merge one factor `σ_a + σ_b` vanishes. ∎
+
+*Reading.* The five-point certificate is `2` × (fold squeeze) × (an odd unit). The unit's first correction sits at relative depth `8`, with
+coefficient `[h_4 + m_{41} + m_{32} + m_{2111}](κ \bmod 2)`, a symmetric function of the class-`5`-mod-`8` bits. Committee phases agree modulo `λ^8`.
+This is the level-`8` lattice behind every tie excess (§24, IV.4).
+
+**23.4 The characteristic-2 Gram model** `[P]` identity, `[D]` validity, `[M]` data.
+- **Definition.** `σ(X) := Σ_{|S|=5}\det(g\ \text{on}\ S)` in `𝔽_2((s))`, with `x_i = (1 + s)^{k_i}`.
+- **Gram identity** `[P]`. Cauchy–Binet together with Frobenius gives
+  > **`σ(X)^2 = \det\Big(Σ_{x∈X}g(x)\,g(x)^T\Big)`**,
+
+  the Gram matrix, i.e. metric tensor, of the alphabet over the configuration. Its entries are moments: harmonics and their folded
+  versions. The fold acts as `s ↦ s^2`, so `σ(X^2) = σ(X)^2`.
+- **The model reproduces the size of `G`.** `v(G) = n + 4N + \mathrm{ord}\,σ(X)` whenever the excess `\mathrm{ord}\,σ − m` (with `m` = least
+  committee squeeze) stays below `n − \max(ν_{\max}, 20)`.
+  - *Reason* `[D]`: the views `W_S`, the chord/anti-chord exchange and the lift of `\hat P` modulo `2` all err at relative depth
+    `≥ n − \max(ν_{\max}, 20)`.
+  - `[M]`: `70/70` exact (`char2_model.py`, `n = 128`), and `48/48` in the parallel lane's independent build.
+- **Nondegeneracy.** `σ ≠ 0` in every test: `N = 5, 7, 9`, random and couple-rich sets, including non-chiral odd sets (parallel lane),
+  `gram2.py`. Couples (`ν = n/2`) are exactly where the validity range runs out.
+
+**23.4' The one-body form: every point parked at the hole** `[P]` derivation, `[M]` exact checks.
+- **Statement.** In characteristic `2`, the hole-alphabet committee sum is a sum over points:
+  > **`σ(X) = Σ_i\dfrac{x_i^2\,𝔇(X∖i) + x_i^{−2}\,𝔇^{ι}(X∖i)}{(1 + x_i)^4}`**,
+
+  where `𝔇 = P_1^2 − \bar P_1δ` is H1's deep-hole character (`𝔇 = −s_{μ'}`) and `𝔇^ι` is its mirror (`x ↦ x^{−1}`).
+- **Derivation.**
+  - By 23.3(3), each committee determinant is a divided difference, `\det B_S = V(S)\,E_S^{−2}\,ψ_{E_S}[x_S]`.
+  - Expanding the divided difference over its points and regrouping by the point `i` gives
+    `σ = Σ_i(1 + x_i)^{−4}\,[x_i^{−2}Θ_2(X∖i) + x_i^2Θ_1(X∖i)]`, with `Θ_r(Y) = Σ_{|T|=4}V(T)\,E_T^{−r}`.
+  - Cauchy–Binet with Frobenius gives `Θ_r^2 = \det[P_{i+j−2r}(Y)]_{i,j=0..3}`. Here `|Y|` is even, so `P_0 = 0`, and
+    `Θ_1 = P_1^2 + P_{−1}(P_1^3 + P_3)`, `Θ_2 = P_{−1}^2 + P_1(P_{−1}^3 + P_{−3})`.
+  - Modulo `2`, `P_1^3 + P_3 = 3δ`, so `Θ_1 = 𝔇`.
+- `[M]` The one-body form matches the direct computation `9/9` (`N = 5, 7, 9`), and the closed forms match `9/9` (`onebody.py`, `theta_check.py`).
+- **Reading.** In characteristic `2` the four holes collapse to `x = 1`, so every point is parked at the hole at once. Each point reads the
+  deep-hole character of the other points, i.e. H2's `\mathrm{Re}(h^2𝔇)`, weighted by its own hole distance. So the characteristic-`2`
+  certificate is the sum of 21.4's Galois-parking weights over all points.
+- **The moment-curve version** `[P]`, `[M]` (parallel lane). Replacing the alphabet by `(1, x, …, x^4)` gives
+  `σ_0 = Σ_SV(S) = Ψ(P_1, P_3, P_5, P_7) = Σ_{a<b}(y_ay_b)^3(x_a + x_b)^4`, with `y = x + P_1` (the centred two-body form). It is also the principal
+  subresultant of the two FRI sheets of `∏(T + x)`.
+  - `σ = u·σ_0 + (\text{relative order} ≥ 8)` for a common unit `u` (Theorem A's unit together with the committee phases).
+  - So the two sums have the same order whenever `σ_0` cancels by less than `8` below its least committee.
+
+**23.5 The exact edge law** (couples, the deepest cherries) `[P]` algebra, `[M]` checks.
+- **Setting.** For a couple `\{σ, iσ\}` the view is constant: `K(σ, iσ) = −i`. A Schur complement on its block gives
+  > `\mathrm{Pf}(M) = −i·\mathrm{Pf}\begin{pmatrix}K' & B'\\ −B'^T & Ω\end{pmatrix}`.
+- **The metric is regauged:**
+  > **`K'(x,y) = K(x,y)\,ρ_c(x)\,ρ_c(y)`**,  `ρ_c(x) = K(x,σ)\,K(x,iσ)`.
+
+  *Proof.* Put `u = x/σ`, `w = y/σ`. The correction term equals
+  `(u − w)\big[(u − 1)(w − 1)(u − i)(w − i)/((u + w)Q(u)Q(w)) − 1/(u + w)\big]`, where `Q(u) = (u + 1)(u + i)`. ∎
+- **The border.** `B'(x) = g(x) + i[K(iσ,x)g(σ) − K(σ,x)g(iσ)]`. Up to the factor `ρ_c(x)` and lower columns, the columns `1, x, 1/x, c` are
+  unchanged. The hole column `x^2/(x^4 + 1)` rotates inside `\mathrm{span}\{x^j/(x^4 + 1)\}`. This is H10's two-hole law, now exact.
+- **The couple's 2-form.** `Ω = i[g(iσ)g(σ)^T − g(σ)g(iσ)^T]`, with `g(iσ) = \mathrm{diag}(−1, −i, 1, i, −1)\,g(σ)`.
+- **Checks** `[M]`.
+  - `\mathrm{Pf}(M)/(K_{ab}\mathrm{Pf}(M'))` is `1` to `10^{−15}` at `3, 5, 7` other points (`couple_schur_check.py`).
+  - For `m` couples plus one lone point, `v(G) = n + 4N + \min` over the committees made of the lone point and two whole couples, whenever
+    their number is odd: `46/46` (`couple_sat.py`).
+- **Reading.** `ρ_c` is a `2`-adic unit, so couples enter only as whole units. Their deep share is common to all competing committees and
+  cancels, and the ties that remain sit at ordinary depth.
+
+**23.6 What remains** `[C]`. This is (V) of §24, in the parallel lane's split form.
+- **(G2)** Gram nondegeneracy in characteristic `2` on every odd ultrametric subset of the `2`-adic circle. It involves no horizon and no
+  chirality. By 23.4' it reads: `Σ_i\mathrm{Re}(x_i^2𝔇(X∖i))/(1 + x_i^4) ≠ 0`.
+- **(P)** The precision bound `\mathrm{ord}\,σ − m < n − \max(ν_{\max}, 20)` for admissible configurations, with couples handled by 23.5. This is
+  where the horizon and chirality enter.
+
+*The prize is not proved.*
