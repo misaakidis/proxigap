@@ -3089,3 +3089,106 @@ The first kind is now proved in general. The second is the content of (Core₂).
   What remains is to show that the root-level cross part never cancels `\mathfrak P` completely: in the anomalies the cancellation stops `24` to `56` deeper.
 
 *The prize is not proved.*
+
+## 36. How the bound enters: the fold law, carries, and the Eisenstein unit as the quarter turn `[P]` / `[M]` / `[C]`
+
+*This lane, 2026-10-08. Level `n = 2^M`, `ζ = ζ_{2n}`, `π = 1 − ζ`, chord units with `v(2) = n`. Tones `t_m = 1 − ζ^m` and q-integers `[m] = (ζ^m − 1)/(ζ − 1)`
+(§31, §33.1). `[M]` = exact scratch checks, not committed (inline, using `parity2.py`).*
+
+The bound (the prize parameter `n`) enters the certificate only through binomial divisibility. This section states that precisely and uses it to
+locate the resonance of §26.5.
+
+**36.0 The certificate is a quadrupole of the square** `[P]` / `[M]`.
+- `G` transforms under the symmetry group `D_4` of the square (the holes are its vertices) by a one-dimensional character:
+
+  | operation | `G ↦` |
+  |---|---|
+  | quarter turn `x ↦ ix` | `−G` |
+  | half turn `x ↦ −x` | `+G` |
+  | real-axis mirror `x ↦ 1/x` | `−G` |
+  | imaginary-axis mirror `x ↦ −1/x` | `−G` |
+  | diagonal mirrors `x ↦ ±i/x` | `+G` |
+
+  - *Proof* `[P]` (the parallel lane's). By §28.5, `G = Q_2(Y)Q_1(W) + Q_1(Y)Q_2(W) + 2(N−1)Q_1(Y)Q_1(W)`, with `Q_1, Q_2` odd and `G` symmetric
+    under `Y ↔ W`. The operations act on the two projections as follows:
+    - `x ↦ 1/x` sends `(Y, W) ↦ (Y, −W)`, so `G ↦ −G`;
+    - `x ↦ −1/x` sends `(Y, W) ↦ (−Y, W)`, so `G ↦ −G`;
+    - `x ↦ ±i/x` sends `(Y, W) ↦ (∓W, ∓Y)`, so `G ↦ +G`;
+    - `x ↦ ix` sends `(Y, W) ↦ (W, −Y)`, so `G ↦ −G` (§27.1); hence `x ↦ −x` gives `+G`.
+  - `[M]` Also exact at generic complex points, `N = 5, 7, 9`.
+- This is the symmetry type of `xy` (a `d_{xy}` quadrupole, the representation `B_2` with the axes as `σ_v`).
+- **Curie's principle as a selection rule.** A quantity that is odd under a symmetry vanishes on configurations that the symmetry preserves.
+  - `G` is odd under the axis mirrors. That is why axis-mirror pairings force zeros, which is the dimension count of §34.1, the version for "symmetric up
+    to one point", needed because `N` is odd.
+  - `G` is even under the diagonal mirrors and the half turn, which therefore force nothing. That is why `±i` mirrors and antipodal pairs (the merge law)
+    never kill it.
+- **Chirality** means that no point's axis-mirror image is in the set, since mirroring changes the class mod `4`. So no mirror under which `G` is odd fits
+  the configuration.
+- The quarter turn, under which `G` is also odd, can never preserve an admissible odd set: invariant sets are unions of the `4`-point orbits
+  `\{x, ix, −x, −ix\}`, which contain antipodes.
+- **Couples** `\{a, ia\}` are half-orbits of the quarter turn: local, approximate `C_4`-symmetry. Sets rich in couples are nearly quarter-turn symmetric, and
+  `G`'s oddness then forces deep cancellation of leading digits. These are the anomalies of §26.5, and the resonance condition of 36.4 ("carry = first row
+  turned by `i`") is the same selection rule read at the level of digits.
+
+**36.1 The fold law** `[P]`.
+- Let `r` be a ratio of q-integers with `\mathrm{ord}(r − 1) = d`; by §33.1, `d = 2^{v_2(m′ − m)} − 1`. Then `\mathrm{ord}(r^{2^f} − 1)` is obtained by iterating
+  > **`d ↦ \min(2d,\ d + n)`**, `f` times.
+- *Proof.* `(1 + x)^{2^f} − 1 = Σ_{j≥1}\binom{2^f}{j}x^j`, and `v_2\binom{2^f}{2^i} = f − i` (Kummer), so the depth is `\min_i((f − i)n + 2^id)`. Terms with `j` not a
+  power of `2` are strictly worse. A tie `(f−i)n + 2^id = (f−i′)n + 2^{i′}d` needs `(i′ − i)n = 2^i(2^{i′−i} − 1)d`. For odd `d` the right side has `v_2 = i` and
+  the left side `v_2 ≥ \log_2n`, so ties occur only at or past the horizon (the parallel lane's sharpening). ∎
+- `[M]` `344/344` exact at `n = 16, 32, 64`, `f ≤ 4`.
+- **Reading.** Folding doubles the `2`-adic closeness to `1` until it reaches the horizon `v(2) = n`. Past that, every fold adds exactly one factor of `2`,
+  a carry. This is the only way the level `n` enters.
+
+**36.2 The three tones of a chiral certificate** `[P]`.
+- Every chord in the certificate factors into the following tones, which differ only in their fold count:
+
+  | tone | geometry | folds | depth of a ratio (displacement level `v`) |
+  |---|---|---|---|
+  | difference `t_{k_a − k_b}` | direct distance (the digit tree) | `0` | `2^v − 1 ≤ n − 1` |
+  | sum `t_{k_a + k_b} = t_{(k_a+k_b)/2}^2` | mirror distance (half-sum) | `1` | `2^{v+1} − 2 ≤ n − 2` |
+  | hole `t_{4k} = t_k^4` | distance to the square's vertices | `2` | `4(2^v − 1) ≤ n − 4` for `v ≤ M − 2`; for `v = M − 1` (a couple) the ratio is exactly `1`, since `x^4` is constant on a couple |
+
+  In the sum-tone row, `v` is the level of the half-sum displacement.
+- **Consequences.**
+  - A tie broken by a mirror (sum-tone) factor always resolves strictly before one factor of `2`, at every level.
+  - A **couple** displacement (`v = M − 1`) never breaks a tie through its hole factors. They are exactly equal (the fourth powers coincide), and
+    couple terms vanish identically in the parallel lane's pair form of the hole correction (§35).
+  - The hole correction is therefore carried by the SHALLOWEST pairs. `[M]` (§35): the root-level pairs (`ν = 4`) carry it, at depth `4·4 − 4 = 12`,
+    in agreement with the fold law.
+  - Couples act elsewhere. They make the hole-free part `P_{\rm mono} = 2i[|s_{21}|^2 − E_2^2]` unusually small, through a deep cancellation of `|s_{21}|^2`
+    against `E_2^2`. A resonance (§26.5) is then `P_{\rm mono}` meeting the root-level hole term.
+- **Past the horizon a tie is a carry.** If two tied terms `T, T′` have `\mathrm{ord}(T′/T − 1) > n`, then `T + T′ = 2T(1 + O(π^{\mathrm{ord} − n}))`. The pair does not
+  cancel: it doubles into the next `2`-adic digit row. This is consistent with the parallel lane's observation that the second row starts at exactly
+  twice the tied minimal fat term (§26.5). Whether that doubling is such a carry or comes from the couples' own chord factors `(1 + i)^2 = 2i` is
+  decided by the fat-term ratio, which §35 factorises.
+
+**36.3 The Eisenstein unit is the quarter turn** `[P]`.
+- **`(ζ_{2n} − 1)^n = −2i\,(1 + O(π^{n/2}))`**. Equivalently, `ε := π^n/(−2) = i(1 + O(π^{n/2}))`.
+- *Proof.* `(1 + s)^n + 1 = s^n + Σ_{0<j<n}\binom njs^j + 2`, and `\binom nj/2` is odd only for `j = n/2`. So `ε ≡ 1 + s^{n/2} ≡ (1 + s)^{n/2} = ζ^{n/2} = i` modulo `2`.
+  Sharper: `[M]` `v((ζ − 1)^n + 2i) = 5n/2` exactly for `n = 8, …, 128`.
+- **Reading.** In the `s`-expansion, one factor of `2` is the `n`-th power of the chord turned by a quarter turn.
+
+**36.4 The resonance comparison** `[P]` derivation, `[C]` criterion.
+- At a configuration's coarsest level `n_0`, take a resonance between the first digit row (leading unit `u`, at `s`-order `j_0`) and the carry row (unit
+  `w`, at `j_2 = j_0 − n_0`). By 36.3:
+  > **`G ∝ 4π^{j_2}\,\big[\,w − i\,u\,(1 + O(π^{n_0/2}))\,\big]`**.
+- So **a resonance cancels completely only if the carry equals the first row turned by a quarter turn**, through relative order `n_0/2`.
+  - The two mixed zeros of §27.1 satisfy this to all orders (mirror-paired, hole-driven).
+  - `[M]` In the chiral anomalies `w/(iu)` deviates from `1` at depth `24` and `16`, exactly the observed excesses, below `n_0/2 = 32`. The one case with excess
+    `32` sits exactly at the Eisenstein correction.
+- **What is compared** `[M]` (§35). In the anomalies the two tied objects are:
+  - the hole-free part `P_{\rm mono}`;
+  - the root-level hole term `−π^{12}\,(C(A,B) − C(B,A))`, the antisymmetric cross-kernel between the two root clusters `A, B`.
+
+  So (U) asks that the leading unit of `P_{\rm mono}`, made small by the couples, never matches the root cross-kernel through relative order `n_0/2`.
+- **Criterion** `[C]`. If the first deviation between the two is a mirror (sum-tone) factor at displacement level `v ≤ M − 2`, then by 36.1–36.2 it lies at
+  depth `≤ n_0/2 − 2`, before the Eisenstein correction, and `G ≠ 0`. `P_{\rm mono}` is a power-sum quantity rather than a tone product, so this needs its
+  leading unit in tone form, which is the next step.
+
+**36.5 Status** `[D]`.
+- **Proved.** The fold law and its carry (36.1). The fold count of each tone (36.2). The Eisenstein unit equals the quarter turn (36.3). The resonance
+  comparison in this form (36.4).
+- **Open.** The criterion of 36.4 for chiral sets. It needs the leading unit of `P_{\rm mono}` in tone form, compared with the root cross-kernel (§35).
+
+*The prize is not proved.*
