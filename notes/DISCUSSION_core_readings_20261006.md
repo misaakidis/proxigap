@@ -3524,3 +3524,98 @@ section supplies skeleton step 2.5.*
   - The prize level must be carried by the cascade itself.
 
 *The prize is not proved.*
+
+## 40. The couple calculus: a couple is a quarter-turn difference `[P]` / `[T]` / `[C]`
+
+*This lane, 2026-10-08, gated by the parallel lane. Chiral `X`, `n = 2^M ≥ 32`. A **couple** is `\{a, ia\}`, two points a quarter turn apart. Its
+separation `v(a − ia) = v(1 − i) = n/2` is the deepest one admissibility allows. The border alphabet is `r(x) = (c, 1/x, 1, x, 1/c)` with `c = x^2 + x^{−2}`, and
+`T_S` is the committee term of §38.4. A **product family** is a set of committees `S_0 ∪ \{\text{one choice per slot}\}`. Harness:
+`experiments/o026gg_couple_calculus.py` (about `2` s). `[T]` = exact scratch runs in `\mathbb Z[ζ_{128}]`, not committed: `couple_val.py`. This section
+supplies the couple part of skeleton step 2.5.*
+
+**40.1 Bookkeeping: a couple slot enters as a difference** `[P]`.
+- For a couple swap `S = S_0 ∪ \{a\} → S′ = S_0 ∪ \{ia\}`:
+  > `T_{S′}/T_S = −\dfrac{\det B_{S′}}{\det B_S}\prod_{u∉S∪S′}\dfrac{K(a,u)}{K(ia,u)}`.
+  
+  `[T]` Checked to `10^{−14}`.
+  - The factors `K` between `S_0` and the couple cancel exactly, because `K(ia,t)/K(t,ia)·K(t,a)/K(a,t) = (−1)(−1)`.
+  - The twin's own weight gives the sign, since `K(a, ia) = −i` and `K(ia, a) = i`.
+  - The outsider ratios are `1 + O(π^{n + n/2 − ν_{au} − ν_{ia,u}})`, and this exponent is at least `n` because `ν_{au} ≤ n/4`. So they matter only at the carry level.
+- Hence, by multilinearity, **the family sum over a couple slot is the determinant with the row `r(a) − r(ia)` in that slot**, up to corrections at the carry level
+  relative to the single committee terms.
+- *Picture.* A couple is half an orbit of the quarter turn `τ: x ↦ ix`, and it acts on its row as the difference `1 − τ`.
+
+**40.2 The couple row law** `[P]` (exact).
+> **`r(a) − r(ia) = \big(2c,\ (1+i)/a,\ 0,\ (1−i)a,\ 2/c\big) = (1 − i)\,o_a + (1 − i)^2\,e_a`**,
+> with `o_a = (0,\ i/a,\ 0,\ a,\ 0)` and `e_a = i\,(c,\ 0,\ 0,\ 0,\ 1/c)`.
+
+- Read column by column through the quarter turn, `1 − τ` multiplies each column by `1 −` (its quarter-turn eigenvalue):
+  - the **constant** (mode `0`) is killed exactly;
+  - the **dipole** columns `1/x, x` (modes `∓1`) come in at a half-carry, `1 ± i`, of valuation `n/2`;
+  - the **quadrupole** columns `c, 1/c` (the `B_1` harmonic, which flips under the quarter turn) come in at a full carry, `2`, of valuation `n`.
+- *Jet reading.* `r(a) − r(ia) = −Σ_kε^ka^kD^{(k)}r(a)`, with `ε = i − 1` and `ε^2 = −2i`. At first order this is the swap law (§39.2), with excess
+  `n/2 − ν_{\rm near}`. The jet basis gives valuations, and the mode basis above gives exact vanishing and factorisations.
+
+**40.3 The pigeonhole** `[P]`.
+- Expand the family determinant multilinearly in the couple rows. A term with `#o` rows of type `o` and `#e` rows of type `e` carries `(1 − i)^{\#o + 2\#e}`.
+- Its reduced determinant vanishes unless three conditions hold:
+  - `#o ≤ 2`, because the `o`'s span only `\{1/x, x\}`;
+  - `#e ≤ 2`, because the `e`'s span only `\{c, 1/c\}`;
+  - the constant column is covered by a slot that is not a couple.
+- **Consequences.**
+  - A family whose five slots are all couples vanishes identically, up to the carry-level corrections of 40.1.
+  - For `j = 1, 2, 3, 4` couple slots the cost is at least `\tfrac n2·\{1, 2, 4, 6\}`. This is a valuation bound once the rows are made integral by
+    scaling `r` with `x^2(1 + x^4)`.
+  - Stacking couples is superadditive past two: the third couple costs a full carry, because the dipole modes are used up.
+  - Two couple slots land exactly on the carry level `n`, so **every even family with two couple slots is a horizon event** (parallel lane's
+    observation).
+  - `[T]`/`[C]` In every known case the resonance of §36.4 occurs in a family with two couple rows: couple slots, or whole couples by 40.5.
+
+**40.4 Two couples decouple** `[P]` (exact; `[T]` numeric check to `10^{−15}`).
+- *Picture first.* Two couples talk to each other through one kind of mode and hear the other members through the complementary kind:
+  - couple dipole ↔ quadrupole of the others;
+  - couple quadrupole ↔ positions of the others.
+- For couple slots `a_1, a_2` and any further members `x_3, x_4, x_5`:
+  > `\det[r(a_1) − r(ia_1),\ r(a_2) − r(ia_2),\ r(x_3),\ r(x_4),\ r(x_5)] = (1−i)^2\,Δ_{oo} + (1−i)^3\,Δ_{oe} + (1−i)^4\,Δ_{ee}`, with
+  > - `Δ_{oo} = i\,\big(a_2/a_1 − a_1/a_2\big)\,\dfrac{V(c_3, c_4, c_5)}{c_3c_4c_5}`,
+  > - `Δ_{ee} = \dfrac{c_4(a_1) − c_4(a_2)}{c(a_1)\,c(a_2)}·\dfrac{V(x_3, x_4, x_5)}{x_3x_4x_5}`,
+  > - and `Δ_{oe}` the mixed term (computed, no closed form yet),
+>
+> where `V(t_3, t_4, t_5) = (t_4 − t_3)(t_5 − t_3)(t_5 − t_4)`.
+- **A duality.** The terms pair modes across the two groups:
+  - in `Δ_{oo}`, the couples talk through their **dipoles**, `a_2/a_1 − a_1/a_2 = (a_2^2 − a_1^2)/(a_1a_2)` of valuation `2ν_{12}`, while the others are heard only
+    through their **quadrupole** values `c = 2\cos 2θ`;
+  - in `Δ_{ee}`, the couples talk through their **quadrupoles**, `c_4(a_1) − c_4(a_2)`, the dihedral chord of §37.2 of valuation `4ν_{12} + 8`, while the
+    others are heard through their plain positions.
+- **The forced zeros reappear.** `c_s − c_t = −4\sin(θ_s + θ_t)\sin(θ_s − θ_t)` vanishes exactly on axis mirror pairs. So `V(c_3, c_4, c_5)` is the
+  forced-zero mechanism of (Z) (§28.5, §34.1). Chirality keeps each factor at valuation `2ν_{st} + 4`, so the forced zeros sit in the part of `X` without
+  couples.
+- **Valuations.** `v((1−i)^2Δ_{oo}) = n + 2ν_{12} + 2Σ_{345}`, with `Σ_{345} = ν_{34} + ν_{35} + ν_{45}`. And `v((1−i)^4Δ_{ee}) = 2n + 4ν_{12} + Σ_{345}`.
+- `[T]` Exact, `n = 64`, `12` random two-couple families:
+  - the `(o,o)` law gives the valuation exactly in `7`;
+  - it is deeper in `3` (the `(o,o)` term ties with the `(1−i)^3` term);
+  - it is shallower in `2`. Both of those have a couple among `x_3, x_4, x_5`, which makes `Σ_{345} ≥ 40`.
+
+**40.5 Whole couples are double points with a couple row** `[P]`.
+- A committee containing the whole couple has `\det[…, r(a), r(ia), …] = −\det[…, r(a),\ (1−i)o_a + (1−i)^2e_a, …]`. So the whole couple behaves as
+  `a` together with its couple row.
+- All of 40.2–40.4 applies. The two kinds of `(1 − i)` must be kept apart:
+  - for a **whole couple**, the factor `(1 − i)` is the couple's own chord, already counted in the tree energy `E(S)` (`ν = n/2`);
+  - for a **couple slot**, the factor `(1 − i)` is a genuine excess of the family sum over the single committees.
+- **The anomalies** (§35, §37.4) are families of this kind (parallel lane's note). Their two cheapest committees `\{x_0\} ∪ A ∪ B` and `\{x_0\} ∪ C ∪ B`
+  differ by swapping the whole couple `A` for its sibling whole couple `C`.
+  - `[D]` The `A ↔ C` tie is the difference of two determinants of the form of 40.4: couple rows `(a, b)` with plain rows `x_0, a, b`, against couple rows
+    `(c, b)` with plain rows `x_0, c, b`.
+  - The sibling couples are an eighth turn apart, `c = ζ_8^ma` with `m` odd. So `c(ζ_8^ma) = ±i\,s(a)`, with `s = x^2 − x^{−2}`: the swap trades the couple's
+    plus-shape quadrupole `2\cos 2θ` for its cross-shape one `2\sin 2θ`.
+  - So the anomaly compares `V(c(x_0), c(a), c(b))` with `V(c(x_0), ±i\,s(a), c(b))`. This is two-couple type, and §36.4's comparison "carry against the first
+    row turned by `i`" takes place inside 40.4's window.
+
+**40.6 What remains** `[C]`.
+- The two-couple window has to be decided. That means the order of `(1−i)^2Δ_{oo}`, `(1−i)^3Δ_{oe}` and `(1−i)^4Δ_{ee}` against the outsider ratios
+  of 40.1, which sit at `≥ n` relative to the single terms, and against the whole-couple families of 40.5.
+- The aim is to show that the two-couple sum never cancels completely below the depth where the swap of `A` for `C` is resolved. The plus-shape against
+  cross-shape comparison of 40.5 looks like the cleanest handle.
+- Couple-free even families belong to the parallel lane (skeleton item 1).
+
+*The prize is not proved.*
