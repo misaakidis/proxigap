@@ -2347,3 +2347,151 @@ identities in the points. The bound enters only through the divisibility of 27.4
   - 27.1 is where chirality must enter: mixed sets vanish at resonance only when both of their beat classes vanish.
 
 *The prize is not proved.*
+
+## 28. Mechanisms at the horizon: the unit Wronskian, the Frobenius tangent and the cancellation cascade `[P]` / `[T]` / `[C]`
+
+*This lane, 2026-10-08, with the parallel lane's contributions marked. Char 2 unless stated. `[T]` = exact scratch computations, not
+committed: `tiepieces.py`, `tie5.py`, `escan.py`, `escan2.py`, `escan3.py`, `esample.py`, `ecensus.py`, `rsplit.py`, `gmod.py`, `sqsearch.py`.
+Notation of §26: `e = j_0 − j_2` is the inverse slope of the last Newton-polygon edge; (E) is `e < 2n_0`.*
+
+**28.1 The unit Wronskian** `[P]` (both lanes: the parallel lane found the reduced minor `x_0^{−10}` for `\{u^2, u, x, u^{−2}\}`).
+- Let `J_j = D^{(j)}g` be the Hasse derivatives in `x` of the alphabet `g = (c, x^{−1}, 1, x, 1/c)`, with `c = (x + 1/x)^2` and `1/c = x^2/(1+x)^4`. Then:
+  - `J_1 = (0,\ x^{−2},\ 0,\ 1,\ 0)`;
+  - `J_2 = \big((1+x)^4/x^4,\ x^{−3},\ 0,\ 0,\ (1+x)^{−4}\big)`;
+  - `J_3 = (0,\ x^{−4},\ 0,\ 0,\ 0)`;
+  - `J_4 = \big(x^{−6},\ x^{−5},\ 0,\ 0,\ x^2(1+x)^{−8}\big)`.
+- **`\det[J_0, J_1, J_2, J_3, J_4] = x^{−10}`, a unit.**
+  - Proof: expand along the constant column, then along the column `x`. What remains is `x^{−4}` times a `2×2` minor equal to `x^{−6}`.
+- *Reading.* In char 2 the alphabet curve is classical: its osculating flag is full at every point and it has no inflection. In jet coordinates at any
+  point, a committee is a Vandermonde of displacements times this unit, plus higher generalized Vandermondes:
+  > `σ(X) = x_a^{−10}\big[Ψ(X) + Σ_{J ≠ \{0,…,4\}}c_J(a)\,S_J(X − a)\big]`.
+
+  This is the structural form of `σ = u·σ_0 + (\text{higher})` (§23.4′).
+
+**28.2 A couple is a tangent, and the tangent is a function of `x^2`** `[P]`.
+- A couple `\{a, a'\}` with `h = a' − a` contributes the 2-form `ω = g(a)∧g(a') = h\,g∧J_1 + h^2\,g∧J_2 + ⋯`.
+- The six coordinates of `Θ := g∧J_1` are `c\,x^{−2}`, `c`, `x^{−2}`, `1`, `x^{−2}/c` and `1/c`. The `e_2∧e_4` coordinate is `x^{−1} + x^{−1} = 0`.
+- **All six are functions of `y = x^2`**: `c = y + 1/y` and `1/c = y/(1+y)^2`. So the osculating line of the curve is Frobenius-invariant.
+- *Consequence.* Moving a couple's base point by `ε` changes `Θ` only through `ε^2`:
+  > `Θ\big((a+ε)^2\big) − Θ(a^2) = Σ_{k≥1}ε^{2k}D_y^{(k)}Θ(a^2)`.
+
+  There are no odd powers. A swap of sibling couples, with `\mathrm{ord}\,ε = ν'`, therefore cancels at least to relative order `2ν'` at the level of the
+  tangent terms. For sibling couples of depth `d`, `ν' = ν_{\max}/2`, which explains the floor `e ≥ ν_{\max}` observed in the three-couple shape (28.3).
+- *Frequencies in char 0.* `1/c(aw) − 1/c(a) = a^2(w^2 − 1)(1 − a^4w^2)/\big((1+a^4)(1+a^4w^4)\big)`. The numerator moves with `w^2 − 1`, and `w^4`
+  enters only through the hole distance `1 + b^4`, i.e. `Φ_8(b/a)`. In char 2, `1 + x^4 = (1 + x^2)^2` and the alphabet has frequencies `1` and `2` only.
+
+**28.3 The cancellation cascade** `[P]` decomposition, `[T]` cascade.
+- **Shape.** Three couples `A, B, C` (with `A, C` siblings) and a lone point `x_0`. Write `Q = A ∪ C`, `δ_P = g(p) + g(p')` and `ω_P = g(p)∧g(p')`.
+- **Decomposition** `[P]`. `σ = [Ω(x_0)Ω(B)Ω(Q)]_5 = T_1 + T_2 + T_3 + T_4 + T_5`, where:
+  - `T_1 = [x_0, B, A]` and `T_2 = [x_0, B, C]` are the tied fat committees;
+  - `T_3 = [x_0, A, C]`;
+  - `T_4 = g(x_0)∧ω_B∧δ_A∧δ_C`;
+  - `T_5 = (g(x_0) + g(b) + g(a))∧δ_B∧δ_A∧(g(c) + g(a))∧δ_C`.
+
+  Proof: the cluster formula `Ω(Q) = ∏(1 + d_x)(1 + g_0∧D)`, with `e_2(Q) = ω_A + ω_C + δ_A∧δ_C`. Exact to precision on every set tested.
+- **The orders are fixed by the tree** `[T]`. Relative to `m_{\rm fat}`, for every digit choice:
+
+  | `d` (`n_0 = 2^{d+1}`) | `T_3` | `T_4` | `T_5` |
+  |---|---|---|---|
+  | `5` (`64`) | `+56` | **`+64 = n_0`** | `+104` |
+  | `6` (`128`) | `+136` | **`+128 = n_0`** | `+216` |
+  | `7` (`256`) | `+296` | **`+256 = n_0`** | `+440` |
+
+- **The cascade** `[T]`. Scans at `d = 5`:
+  - every chiral `a \bmod 32` with every sign pattern (`128` sets);
+  - the deepest branch, with `a \bmod 64` and couple widths up to `63` (`1024` sets).
+  - The bare tie `T_1 + T_2` cancels to about `2ν' = ν_{\max}`, plus multiples of `8`.
+  - If the digits allow, the partial sum then locks onto the next piece at exactly that piece's order and cancels it.
+  - Observed chains: `T_1 + T_2 → 160 (= T_3) → 168 (= T_4) → 200`, or `→ 208 (= T_5) → 216`.
+  - Each further step happens for exactly half of the remaining digit choices. On the deepest branch the counts of `e = 32, 64, 88, 96, 112` are
+    `512, 256, 128, 64, 64` of `1024`.
+  - The chain cannot run past the last piece by more than its remainder. Maximum `e = 112 = 3.5ν_{\max} < 2n_0 = 128`.
+- **Resonance is the lock on `T_4`.**
+  - `T_4`, the two sibling couples' difference vectors wedged together, sits at relative order exactly `n_0` at every `d`.
+  - So `e = n_0` is the cascade stopping on `T_4`. This is the parallel lane's virtual couple at `n_0`, now an explicit 5-form.
+- At `d ≥ 6` the bare tie (`ν_{\max} + 8k`) stops the chain before `T_3, T_4`. Observed: `e ∈ \{64, 72, 88, 96\}` at `d = 6` and `e = 128 = ν_{\max}` at `d = 7`.
+- `[T]` Census, for scale. About `3000` configurations (random, couple-rich, `N = 5`–`11`, `n_0 = 32`–`128`).
+  - The fat sieve is exact in char 2 whenever the count is odd.
+  - The worst `e/ν_{\max}` is `3.5`, in the cascade above. The worst outside it is `3.0`.
+  - Every `e` is a multiple of `8` and below `4ν_{\max}`.
+  - In `41` of `42` inspected cases, the binary digits of `e/4` sit at levels `ν` present in the tree, or at `2` (the depth-`8` unit correction of `\hat P`).
+
+**28.4 Why the ladder stops** `[C]`, with a `[P]` step.
+- Read 28.2 at `k = 1, 2, 3`: `e = 2kν' + r_k`, where `r_k` is the relative order of `D_y^{(k)}W(a^2)` and `W` is the linear functional of `Θ` that the tie sees.
+- *Degree step* `[P]`. `W(y)` is rational, with numerator of degree `≤ 4` over the denominator `y^2(1+y)^2`. If `D^{(1)}W`, `D^{(2)}W` and `D^{(3)}W` all vanish,
+  then `W ∈ \mathbb F(y^4)`, and with this denominator that forces `W` constant.
+  - Over the perfect closure, `\mathrm{div}(W) ∈ 4\,\mathrm{Div}`. The pole orders `2 − \mathrm{ord}_0N` and `2 − \mathrm{ord}_1N` must then be `≡ 0 \pmod 4`,
+    so `N = \text{const}·y^2(1+y)^2` and `W` is constant (parallel lane's phrasing).
+- So some `k ≤ 3` survives, and `e ≤ 6ν' + r_k = 3ν_{\max} + r_k`. Then (E) follows from `r_k < ν_{\max}`.
+- *Open.*
+  - That the tie is captured by one such `W`.
+  - The bound `r_k < ν_{\max}`. `r_k` measures how close `a^2` is to a zero of `D^{(k)}W`. Chirality should keep it bounded if those zeros are at
+    anti-chiral (mirror) positions, as in 28.5.
+
+**28.5 The zeros of the certificate: square mirrors, axis symmetry, and the split** `[P]` / `[T]` / `[C]`.
+- **(SQ)** (the parallel lane's conjecture). If `G_n(X) = 0`, then some pair satisfies `x_ax_b ∈ μ_4`, i.e. `k_a + k_b ≡ 0 \pmod{n/2}`.
+  - Chiral sets have no such pair, since `k_a + k_b ≡ 2 \pmod 4`. So (SQ) at every level implies (Core₂) without any exactness statement.
+- *Falsification search* `[T]`.
+  - Setup: mixed configurations (both classes mod 4), admissible, tested at `n_0`, `2n_0` and `4n_0` up to `n = 256`; `N = 5, 7, 9`; random and
+    couple-rich trees.
+  - Exact zero test: `G` in `\mathbb F_p[x]/(x^n + 1)` for two primes near `2^{20}`, validated against exact arithmetic (`30/30`).
+  - **`236` zeros, every one with a mirror pair**; `67` of them at non-coarsest levels.
+  - **About `12,200` mirror-free level evaluations, no zero.**
+- The parallel lane's independent search: `3800` mixed mirror-free sets (`N = 5, 7`, `n = 32, 64`, random and couple-rich), no zero.
+- **The sharper form (Z)** `[C]` (this lane), with every zero found as evidence (`432` in all, at `N = 5, 7, 9`):
+  > `G_n(X) = 0` if and only if `X` minus one point splits into `(N−1)/2` pairs mirrored in the **real axis** (`x_ax_b = 1`), or all into
+  > pairs mirrored in the **imaginary axis** (`x_ax_b = −1`).
+
+  Diagonal mirrors (`x_ax_b = ±i`) occur in zeros only on top of a full axis pairing.
+- **The "if" direction** `[P]`. Write `q(Y) = (Q_1(Y), Q_2(Y))`, so that `G = q(Y)^TMq(W)` with `M = \begin{pmatrix}2(N−1) & 1\\ 1 & 0\end{pmatrix}`.
+  - *The ± pair law.* Adding a pair `\{t, −t\}` to a multiset acts by
+    > `q(Y ∪ \{t, −t\}) = (2 − t^2)\begin{pmatrix}1 & 0\\ −t^2 & 1\end{pmatrix}q(Y)`.
+
+    Proof: `P_Y` gains the factor `T^2 − t^2 ≡ 2 − t^2 \pmod{T^2 − 2}`; `e_1` is unchanged, `e_2 ↦ e_2 − t^2` and `e_3 ↦ e_3 − t^2e_1`.
+  - *A single point.* `q(\{w\}) = (e_1 − e_1,\ e_3 − e_2e_1) = (0, 0)`.
+  - A real-axis pair `(x, 1/x)` gives `w`-values `±w`, so `q(W) = 0`. An imaginary-axis pair `(x, −1/x)` gives `y`-values `±y`, so `q(Y) = 0`.
+    Either way `G = 0`.
+  - The conjugate-couple identity of §27 is the case `N = 5`: `\{x, 1/x\}` and `\{ix, −i/x\}` are two real-axis pairs.
+- **The split** `[T]` (`15,600` level evaluations, `N = 5, 7, 9`, no exception).
+  - (Z1) If `G = 0`, then `q(Y) = 0` (`133` cases) or `q(W) = 0` (`63` cases).
+  - (Z2) A vanishing `q` comes only from a full axis pairing.
+  - Over `\mathbb C` both statements fail for dimension reasons: `\{q = 0\}` has codimension `2`, while the paired locus has codimension
+    `(N−1)/2`. So both must use the arithmetic of `2`-power roots of unity.
+- **(Z2) is a cube identity** `[P]`.
+  - Put `α = P_Y(\sqrt2)` and `β = P_Y(−\sqrt2)`, the four-hole products, nonzero since no point sits on a hole. Then
+    `2\sqrt2\,Q_1 = \sqrt2(α + β) + e_1(α − β)` and `2\sqrt2\,Q_2 = \sqrt2\,e_2(α + β) + e_3(α − β)`.
+  - So `q(Y) = 0` forces `e_1e_2 − e_3 = s_{21}(Y) = 0`, i.e. the trigonometric cube identity
+    > `\big(Σ_j2\cos θ_j\big)^3 − 3Σ_j2\cos θ_j = Σ_j2\cos 3θ_j`,
+
+    and for `W` its sine version `S_1^3 − 3S_1 + S_3 = 0`.
+  - `[T]` `s_{21}(Y)` and `s_{21}(W)` never vanished on `1148` chiral sets, nor on axis-pair-free mixed sets.
+  - `s_{21} = P_{(2,1)}` has a three-committee reduction with clean product terms, since `y_a ± y_b = (x_a ± x_b)(1 ± 1/(x_ax_b))`.
+    `[T]` An odd count gives `v(s_{21}) = m_3 + 6` exactly (`95/95`). Even counts give ties, the same phenomenon one size down.
+- **What the split does and does not do** `[D]`.
+  - It explains the zeros of mixed sets completely: axis symmetry up to one point.
+  - For chiral sets, `G = Q_1(Y)Q_1(W)\,\big(R(Y) + R(W) + 2(N−1)\big)` with `R = Q_2/Q_1`. So (Core₂) is exactly (Z1) on chiral sets.
+  - `[T]` `R(Y)` and `R(W)` are small but cancel by exactly `v(2)` at leading order (`W ≡ Y \bmod (1 − i)`), and the `2(N−1)` term is deeper still.
+  - The content is the char-2 model of the quarter-turn trace `R(Y) + R(W)`.
+- **The Galois form of what remains** `[P]` (parallel lane).
+  - For chiral `X`, the Galois element `τ_0: ζ ↦ ζ^{1+n/2}` fixes `i` and multiplies every point by `i^{k} = i`. So it is the rotation:
+    `Y^{τ_0} = W`, `W^{τ_0} = −Y`, `q(W) = q(Y)^{τ_0}` and `q^{τ_0^2} = −q`.
+  - Hence `G = q^TMq^{τ_0}`, a form pairing the hole vector with its own Galois twist.
+  - With `T = Q_1Q_2^{τ_0}` and `S = Q_1Q_1^{τ_0}` (so `τ_0S = −S`):
+    > **`G = (1 − τ_0)T + 2(N−1)S`**.
+  - **(Core₂) is equivalent to this twisted form being anisotropic on the hole vectors of chiral cosine multisets.**
+  - `τ_0` has ramification break `n/2`, since `v(ζ^{τ_0} − ζ) = v(i − 1) = v(2)/2`. The cancellation of `R(Y) + R(W)` by `v(2)` noted above is the
+    `1 − τ_0` cancellation of `T`, because `W ≡ Y \bmod (1 − i)`.
+
+**28.6 Status** `[D]`.
+- **Proved.**
+  - The unit Wronskian.
+  - The Frobenius-invariant tangent: sibling swaps act through even powers only.
+  - The five-piece decomposition of the three-couple tie, and the degree step.
+  - The ± pair law and the "if" direction of (Z).
+  - The cube-identity form of (Z2).
+- **Measured.** The cascade and its cap `e ≤ 3.5ν_{\max}`. (SQ) and (Z) at every level tested.
+- **Open.**
+  - (E) through the bound on `r_k`.
+  - (Z1) and (Z2) as theorems. (Z1) on chiral sets is (Core₂) itself; that proof attempt is the parallel lane's.
+
+*The prize is not proved.*
