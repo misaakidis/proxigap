@@ -2234,3 +2234,116 @@ checks, not committed: `beats.py`, `beats_hole_check.py` (this lane), `beats_hol
   coarsest level enters.
 
 *The prize is not proved.*
+
+## 27. The pair law, chirality as one beat class, and the Cauchy–Gram form `[P]` / `[M]` / `[D]`
+
+*This lane, with the parallel lane's contributions marked. Points `σ_j = ζ_{2n}^{k_j}`, `K_ab = (σ_a − σ_b)/(σ_a + σ_b)`, border
+`g = (1, c, σ^{−1}, σ, 1/c)` with `c = σ^2 + σ^{−2}`, and `G = −2i^N∏c·\mathrm{Pf}(M)/∏_{a<b}K_ab` with `M = [[K, B], [−B^T, 0]]` (§23.2).
+`[M]` = scratch checks, not committed: `fold_descent2.py`, `newton_annulus.py`, `tree_matching.py`, `fixed_sieve.py`, `conj_couples.py`.*
+
+This is the companion to §26, the parallel lane's Newton-polygon form of the horizon. It gives the exact algebra underneath: what a pair
+contributes, where chirality enters, and the certificate as a Gram matrix in the Cauchy kernel. All of it holds at infinity, i.e. as
+identities in the points. The bound enters only through the divisibility of 27.4.
+
+**27.1 Chirality is one beat class** `[P]`.
+- *Identity.* For every odd `N` and all points, **`G(iX) = −G(X)`**.
+  - Rotation by `i` multiplies the border columns by `(1, −1, −i, i, −1)`, whose product is `1`.
+  - `K` is homogeneous of degree `0`.
+  - `∏c ↦ (−1)^N∏c = −∏c`.
+- Hence every monomial `∏σ_j^{e_j}` of `G` has total degree `Σe_j ≡ 2 \pmod 4`.
+- *Chiral sets* (`k_j ≡ 1 \pmod 4`): every beat `E = Σe_jk_j` is `≡ 2 \pmod 4`. So
+  > **`G_n(X) = ζ_n·H(ζ_{n/2})`**, an element of `ζ_n·\mathbb Q(ζ_{n/2})`.
+
+  - The certificate at level `n` is a number two levels down, twisted by `ζ_n`.
+  - As a power series, `f(s) = (1+s)^2·h([4](s))` with `[4](s) = (1+s)^4 − 1`, i.e. `f` factors through the isogeny `[4]`.
+- *Mixed sets*: the beats fall into the two classes `0` and `2 \pmod 4`. Then `G = H_0 + ζ_nH_2` with `H_0, H_2 ∈ \mathbb Q(ζ_{n/2})`.
+  - `\{1, ζ_n\}` is a basis of `\mathbb Q(ζ_n)` over `\mathbb Q(ζ_{n/2})`, so `G = 0 ⟺ H_0 = H_2 = 0`.
+  - `[M]` Mixed configurations with `G = 0` exist at their coarsest level, e.g. `[277, 463, 223, 497, 289]` (`n = 32`) and
+    `[37, 69, 123, 155, 89, 121, 71]` (`n = 64`).
+  - No chiral vanishing was found.
+- *The two axis projections* `[P]`. Write `y_j = σ_j + σ_j^{−1} = 2\cos θ_j` and `w_j = i(σ_j − σ_j^{−1}) = −2\sin θ_j`. `G` is a polynomial
+  in these (the two sides of §23).
+  - Rotation by `i` acts as `(y, w) ↦ (w, −y)`.
+  - For a chiral set, the `2N` numbers `±y_j, ±w_j` are pairwise distinct, except that a couple `\{σ, ±iσ\}` swaps `y` and `±w`.
+    - `y_a = ±y_b` forces `k_a ≡ −k_b` or `n − k_b` (both class `3`), or an antipode.
+    - `w_a = ±w_b` has the same four solutions, so it forces the same (completed by the parallel lane).
+    - `y_a = ±w_b` forces `k_a ≡ k_b ± n/2` (a couple) or a class-`3` partner.
+  - A mixed set can repeat a projection: a conjugate pair `σ, \bar σ` shares its cosine.
+- *The conjugate-couple identity* `[P]`: a symbolic identity in `x` and `y`, verified with sympy from the two-sided formula of §23. It also holds at generic
+  complex points to relative size `10^{−14}`.
+  > `G(x, ix, 1/x, −i/x, y) = G(x, ix, −1/x, i/x, y) = 0` for all `x, y`.
+
+  - A couple together with its conjugate couple, or with the conjugate's antipode, kills the five-point certificate. A single
+    reciprocal pair `x, 1/x` does not.
+  - This is the `N = 5` mixed vanishing above: `X = \{15, 31\} ∪ \{49, 33\} ∪ \{21\}` mod `64`, with `\{49, 33\} = \overline{\{15, 31\}}` (`k ↦ −k`).
+  - In the `N = 7` mixed vanishing the couple `\{123, 27\}` is `−\overline{\{37, 69\}}`, so by the five-point reduction every committee
+    containing both couples vanishes. The remaining terms cancel at a resonance of §26.5 `[M]`.
+  - A chiral set never contains a couple and its conjugate, since conjugation changes the class mod 4. This is the first concrete place
+    where chirality removes a mechanism of vanishing.
+
+**27.2 The pair law: Schur's four-point identity** `[P]`.
+- Eliminate any pair `\{a, b\}`, not only a couple, by the Schur complement of its `2×2` block, with `κ = K_ab`:
+  > `\mathrm{Pf}(M) = K_ab·∏_pρ_p·\mathrm{Pf}\begin{pmatrix}K_{X∖ab} & \tilde B\\ −\tilde B^T & Ω_{ab}\end{pmatrix}`, where
+  > - `ρ_p = K_apK_bp`;
+  > - `\tilde B(p) = [g(p) + (K_bpg(a) − K_apg(b))/κ]/ρ_p`;
+  > - `Ω_{ab} = g(b)∧g(a)/κ`.
+- *Proof.* The Schur complement of the `K`-block is `K_pq + (K_bpK_aq − K_apK_bq)/K_ab`. Schur's Pfaffian on the four points `\{a, b, p, q\}`
+  reads
+  > `K_abK_pq − K_apK_bq + K_aqK_bp = K_abK_apK_aqK_bpK_bqK_pq`.
+
+  Dividing by `K_ab` turns the complement into **`K_pqρ_pρ_q`**: a gauge transformation of the same kernel. The diagonal gauge is pulled out
+  of the Pfaffian. ∎
+- §23.5's edge law is the case `b = ia`, where `κ = −i`.
+- In words: eliminating a pair leaves the Cauchy kernel unchanged up to gauge. The pair survives only as a rank-2 form on the five
+  border functions and as first-order shifts of the other rows.
+
+**27.3 The matching expansion and the Cauchy–Gram form** `[P]`.
+- *Matching expansion.* Iterate 27.2 along a perfect matching `\mathcal P` of `X ∖ x_0`. What remains is a `6×6` Pfaffian, so
+  > `G ∝ \tilde b(x_0) ∧ Ω ∧ Ω`, with `Ω = Σ_{P∈\mathcal P}\hatΩ_P` and each `\hatΩ_P` of rank 2.
+
+  So `G` is a sum over **fat committees** `\{x_0\} ∪ P ∪ P′`: one point and two matched pairs.
+- *Cauchy–Gram form.* With `\tilde K = [[K, 1], [−1^T, 0]]` (the border `1` is the point `x = 0`, since `K(x, 0) = 1`):
+  > **`G = ±2i^N∏_jc(σ_j)·\mathrm{Pf}_4(W)`**, with `W(f, g) = Σ_{a,b}f(σ_a)\,\dfrac{K_{ab}}{κ_aκ_b}\,g(σ_b)` and `κ_a = ∏_{c≠a}K_{ac}`.
+
+  Here `\mathrm{Pf}_4(W) = W(c,σ^{−1})W(σ,c^{−1}) − W(c,σ)W(σ^{−1},c^{−1}) + W(c,c^{−1})W(σ^{−1},σ)`.
+  - *Proof.*
+    - `\mathrm{Pf}\begin{pmatrix}\tilde K & B′\\ −B′^T & 0\end{pmatrix} = \mathrm{Pf}(\tilde K)\,\mathrm{Pf}(B′^T\tilde K^{−1}B′)` for an invertible `\tilde K`.
+    - `\mathrm{Pf}(\tilde K) = ±∏K` by Schur.
+    - The entries of `\tilde K^{−1}` are Pfaffian cofactor ratios, and both Pfaffians are Schur products, which gives
+      `(\tilde K^{−1})_{ab} = ±K_{ab}/(κ_aκ_b)` (the parallel lane's closed form).
+    - `[M]` Checked at `N = 5, 7, 9, 11` on random complex points. ∎
+  - *Residue reading.* `κ_a = 2σ_aρ_X′(σ_a)`, with `ρ_X(t) = ∏_j(t − σ_j)/(t + σ_j)`. So `W` is a double residue sum of
+    `f(t)g(u)/(ρ_X(t)ρ_X(u))·(t − u)/(t + u)` at the points. Moving the residues to the poles of `f` and `g` (the holes, `0` and `∞`) returns
+    the four-hole law.
+- *Literature* `[D]`.
+  - `G/∏c` is Okada's generalized Schur `P`-function with the Laurent border `(1, c, σ^{−1}, σ, 1/c)`
+    (arXiv 1904.03386, Def. 1.2, a Nimmo-type Pfaffian). The Cauchy–Gram form is its Schur-type Pfaffian formula, and the matching expansion
+    is a Józefiak–Pragacz–Nimmo-type expansion.
+  - Littlewood's core–quotient theorem (a Schur function on an alphabet closed under `μ_t` vanishes unless the `t`-core is empty, and
+    otherwise factors in the variables `x^t`) is the symmetric-function form of the fold. The merge law is its `t = 2` case.
+
+**27.4 The bound is divisibility; the tree-matching sieve** `[P]` / `[M]`.
+- §26 reads every level from one series `𝒢(s)`. In this language, the bound adds only one relation.
+  - `ℤ_2[ζ_{2n}] = ℤ_2[s]/((1+s)^n + 1)`, and `(1+s)^n + 1 = s^n + Σ_{0<j<n}\binom nj s^j + 2`, with `v_2\binom nj = \log_2 n − v_2(j)`.
+  - So the level-`n` value differs from infinity only through **`s^n ≈ −2`**: Kummer's carries in the binomials of `n`.
+  - `𝒢` has `μ = 1` and `λ = 4N + \mathrm{ord}\,σ`. The fold is the isogeny `[2](s) = (1+s)^2 − 1`, so `𝒢_{X^2} = 𝒢_X∘[2]`.
+- *The edge.* The coarsest admissible level `n_0` of a configuration is where its closest pairs are couples. One fold makes them antipodal
+  (the merge law); two folds make them coincide. So `n_0` is the configuration's own horizon. It is the only admissible level at which the closest pairs carry half of `v(2)`: a couple's
+  chord is `1 − i` up to a unit, with `v(1 − i) = v(2)/2` (correction by the parallel lane).
+- *Tree-matching sieve* `[M]`.
+  - Use 27.3 with the digit-tree matching: siblings paired deepest first, `x_0` the odd-spine leaf.
+  - Whenever the cheapest fat committee is attained an odd number of times, `v(G) = n + 4N + \min_{\rm fat}` exactly: 270/270 at `N = 7, 9` and `n = 64, 128`.
+  - The count is odd in 67–89% of configurations, against about 27% for the plain committee sieve. The rest are swaps of two sibling pairs, the same structure one level up.
+- `[M]` The number of cheapest Aut-fixed 5-sets (unions of tree-automorphism orbits) was odd in 330/330 cases. This is not a valuation law: it held with equality in 300/330.
+
+**27.5 Status** `[D]`.
+- **Proved.**
+  - Chirality confines `G` to one beat class (27.1).
+  - Eliminating any pair is a gauge transformation of the Cauchy kernel (27.2).
+  - `G` is the Pfaffian of a `4×4` Gram matrix in that kernel (27.3).
+  - The bound adds only the divisibility `s^n ≈ −2` (27.4). With §26's single series, its Iwasawa invariants are `μ = 1` and `λ = 4N + \mathrm{ord}\,σ`.
+- **Open.** As in §26.6: (R2), (E) and (U).
+  - This lane takes (U), the resonance at the edge.
+  - 27.1 is where chirality must enter: mixed sets vanish at resonance only when both of their beat classes vanish.
+
+*The prize is not proved.*
