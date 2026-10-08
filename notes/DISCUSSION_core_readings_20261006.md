@@ -3331,3 +3331,125 @@ step are theirs). Uses §32 (`G = i^{N+1}∏c\,\mathrm{Pf}_4(W)`, `W(y, w) = −
     family does not degenerate.
 
 *The prize is not proved.*
+
+## 38. Coins and chords: the five-point chord product, the five-point lemma and the parity law `[P]` / `[T]`
+
+*This lane, 2026-10-08, gated by the parallel lane. Chiral `X`, `n = 2^M ≥ 32`, `ζ = ζ_{2n}`, `π = 1 − ζ`, `v(π) = 1`, `v(2) = n`. For chiral points
+`ν_{st} := v(x_s − x_t) = v(x_s + x_t) = 2^{v_2(k_s − k_t)}`, and the **tree energy** of a set is `E(S) := Σ_{s<t∈S}ν_{st}`. Harness:
+`experiments/o026ge_committee_parity.py` (about `5` s). `[T]` = exact scratch runs in `\mathbb Z[ζ_{128}]`, not committed: `committee_parity.py`,
+`committee_G.py`. The organising skeleton (smooth layer, then grid layer) is `notes/CORE2_SHAPE_PROOF_20261008.md`; this section supplies its steps
+1.3, 1.6 and 2.1–2.4.*
+
+**38.1 The circle alone cannot finish** `[P]`.
+- On `|x| = 1`, `G` is real: the projections `y = 2\cos θ` and `w = −2\sin θ` are real, and the Pell form has integer coefficients.
+- `G(1/X) = −G(X)` (§36.0). So every path on the torus from `X` to its mirror image `\bar X` crosses `G = 0`. The real zero set is a wall that separates
+  every configuration from its mirror image.
+- As `n → ∞` the chiral admissible grid points become dense in the torus, so they come arbitrarily close to the wall. Hence:
+  - no bound `|G| ≥ c > 0` holds uniformly in `n`;
+  - no argument that survives small changes of the angles can prove (Core₂).
+- The mirror shapes are exactly the zeros forced by symmetry (§34.1). Every other point of the wall is excluded only on the grid, which means by
+  divisibility.
+
+**38.2 The `2`-adic ruler** `[P]`.
+- **One prime.** `π` is the only prime above `2`, totally ramified: `(2) = (π)^n`. Every chord is a unit times a power of `π`: `x_s − x_t = \text{unit}·π^{ν_{st}}`.
+- **The balls are the inscribed regular polygons.** `\{y ∈ μ_{2n} : v(x − y) ≥ 2^j\} = x·μ_{2n/2^j}`, the regular `2n/2^j`-gon through `x`, nested from
+  the deepest outwards:
+  - the diameter `\{x, −x\}` at `v(2) = n` (the longest chord in the plane is the shortest one `2`-adically);
+  - the inscribed square through `x`, at `n/2` (couples);
+  - the octagon, at `n/4`.
+- **Where things sit.** A chiral set lies in one ball, `ζμ_{n/2}`, at mutual distance `≥ 4`. Its mirror images lie in another ball. The holes, the
+  square's corners `ζ_8^{\rm odd}`, sit at distance `1` from every chiral point.
+- **The bridge to the plane** (product formula). The Euclidean lengths of a chord's Galois conjugates multiply to its `2`-adic size. For example,
+  `∏_{u\ \mathrm{odd} \bmod 2^j}|1 − ζ_{2^j}^u| = Φ_{2^j}(1) = 2`.
+- **Coins.** The residue field is `\mathbb F_2`, so every unit is `≡ 1 \pmod π`. Terms of equal valuation look alike at the leading digit, so an odd
+  number of them cannot cancel.
+
+**38.3 The five-point chord product** `[P]` (sympy, as an identity in five free variables).
+> **`s_{21}(X)\,s_{21}(1/X) − (P_1P_{−1} − 1)^2 = \dfrac{∏_{i<j}(x_i + x_j)}{∏_ix_i^2}`**  for five points.
+
+- Equivalently, in Schur functions of five variables: `s_{21}\,s_{22210} − s_{2111}^2 = s_{4321}`.
+- So the hole-free Pfaffian of five points (§35.3) is
+  > `P_{\rm mono}(S) = 2i\,∏_{s<t}(x_s + x_t)/∏x_s^2 = 2i\,∏_{s<t}2\cos\tfrac{θ_s − θ_t}2`.
+- Four readings of one formula:
+  - *trigonometric*: a product of half-angle cosines;
+  - *geometric*: the ten chords from each point to the point opposite another, so it is `0` only at an antipodal pair, which admissibility excludes;
+  - *cyclotomic*: it generates exactly the ideal `π^{n + E(S)}`;
+  - *`2`-adic*: `v = n + E(S)`.
+
+**38.4 The committee form** `[P]`.
+> **`G(X) = i^{N−5}\sum_{|S|=5}G(S)\prod_{t∉S}c(x_t)\prod_{s∈S,\,t∉S}\dfrac{x_s + x_t}{x_s − x_t}`**,
+> and the same with `P_{\rm mono}` in place of `G` and the factors `c(x_t)` and `i^{N−5}` dropped.
+
+- *Proof.* Laplace-expand the bordered Pfaffian (§23.2) along its five border columns: `\mathrm{Pf}(M) = Σ_{|S|=5}±\det(B_S)\,\mathrm{Pf}(K_{X∖S})`.
+  Schur's Pfaffian applies to the even complement, and dividing by `∏K` leaves `∏_{S×S^c}1/K`.
+- This is §32's five-point reduction, with its sign now fixed. `[T]` Checked numerically at `N = 7, 9`.
+- The weights `(x_s + x_t)/(x_s − x_t) = −i\cot\frac{θ_s − θ_t}2` are cyclotomic units, `≡ 1 \pmod{π^{n − ν_{st}}}`. The outsiders' factors `c(x_t)` have
+  valuation `4`.
+- **§35's vanishing facts, explained.**
+  - Three points have no five-point committee, so the sum is empty.
+  - An antipodal pair `\{a, −a\}` is invisible to `P_{\rm mono}`:
+    - a committee containing both has the chord factor `a + (−a) = 0`;
+    - a committee containing one of them has the weight `(a + (−a))/(a − (−a)) = 0`;
+    - for a committee containing neither, the two outsiders' weights cancel, since `\frac{x_s − a}{x_s + a}·\frac{x_s + a}{x_s − a} = 1`.
+
+    So `P_{\rm mono}(X ∪ \{a, −a\}) = P_{\rm mono}(X)`, which is the merge law.
+
+**38.5 The five-point lemma: the huddle does not see the corners** `[P]`.
+- **Statement.** For every chiral five-point `S` at every level `n ≥ 32`:
+  > **`v(G(S)) = 20 + n + E(S)`**.
+
+  That is, the holes do not change the leading coin of a committee.
+- **Reduction.**
+  - `G(S)/∏c = ±R(S)\,P_{\rm mono}(S)`, where `R(S) := \det[c, 1/x, 1, x, 1/c]_S / \det[x^{−2}, …, x^2]_S`.
+  - Scaling rows, `R(S) = N(S)/∏_s(1 + x_s^4)`, with
+    `N(S) := \det[(1+x^4)^2,\ x(1+x^4),\ x^2(1+x^4),\ x^3(1+x^4),\ x^4]_S / V(S)`.
+    This is a symmetric polynomial with integer coefficients, of degree `20`.
+  - The lemma is equivalent to `v(N(S)) = 20 = v(∏(1 + x_s^4))`.
+- **Expansion around the huddle.** Put `x_s = x_0(1 + z_s)` with `x_0` a point of `S`. Expanding the sixteen nonzero monomial terms of the alternant gives
+  > `N = Σ_μ C_μ(x_0)\,s_μ(z)`,  `C_μ = Σ_λ ε_λ\,x_0^{|λ|}\det\big[\binom{λ_i + 5 − i}{μ_j + 5 − j}\big]`
+  
+  (the binomial expansion of `s_λ(1 + z)`). `[T]` Checked against the direct ratio, over all `μ`, to `10^{−13}`.
+- **Sizes.**
+  - The points huddle: `v(z_s) ≥ 4`, so `v(s_μ(z)) ≥ 4|μ|`.
+  - Each `C_μ` is a polynomial in `X = x_0^4`, because every `λ` in the sum has `|λ| = Σe − 10 ≡ 0 + 1 + 2 + 3 + 4 − 10 ≡ 0 \pmod 4`, as the exponents
+    are `e ∈ \{0, 8\} × \{1, 5\} × \{2, 6\} × \{3, 7\} × \{4\}`. For `g ∈ \mathbb Z[X]` at a chiral point,
+    `v(g) = 4·(\text{multiplicity of } X = 1 \text{ in } g \bmod 2)` when this is below `n`, and `v(g) ≥ n·v_2(\mathrm{content})` otherwise. Both
+    `X − 1` and `X + 1` have valuation exactly `4`.
+  - The diagonal term is `C_0 = −(X − 1)^3(X^2 − 62X + 1) ≡ (X + 1)^5 \pmod 2`, so `v(C_0) = 20`.
+  - Every `1 ≤ |μ| ≤ 5` has `v(C_μ) > 20 − 4|μ|`:
+    - the lower bounds for `|μ| = 4` are `12, 16, 16, 16`, and one coefficient has content `4`;
+    - for `|μ| = 5`, `C_{(5)} = 0`, `C_{(4,1)}` gives `8`, and the rest have even content;
+    - for `|μ| ≤ 3` the content is even, so `v ≥ n`.
+  - For `|μ| ≥ 6` the bound `v ≥ 24` is automatic. ∎
+- **Smooth reading.** `C_0/(1 + X)^5 = u^3(16u^2 − 15)`, with `u = (1 − X)/(1 + X) = −i\tan 2θ` the Cayley coordinate of §37.3. This is the hole factor
+  of five points merged at angle `θ`:
+  - it has a cubic zero on the mirror axes (`x^4 = 1`), which is Curie's principle at the level of jets;
+  - it has a pole at the square's corners;
+  - `2`-adically it is a unit `≡ 1 \pmod{π^{n−4}}`, since `u ≡ 1` there (`u = 1 − 2X/(1+X)`) and `16u^2 − 15 ≡ 1`. This holds because the
+    huddle is far from the corners and the corners look the same from every point.
+- `[T]` Agrees with the exact valuations: `12/12` chiral five-point sets at `n = 64`.
+
+**38.6 The parity law** `[P]`.
+> **For every chiral admissible `X` at every level `n ≥ 32`: `v(G) ≥ 4N + n + E_{\min}`, with equality, and so `G ≠ 0`, whenever the number of
+> minimum-energy five-point committees is odd.**
+
+- *Proof.*
+  - By 38.4, 38.5 and the unit weights, the committee term of `S` is `π^{4N + n + E(S)}·u_S` with `u_S` a unit.
+  - By 38.2 every `u_S ≡ 1 \pmod π`. So the cheapest terms sum to `π^{4N + n + E_{\min}}·(\#\text{cheapest} + O(π))`, and every other term is deeper. ∎
+- The same law, without the `4N`, holds for `P_{\rm mono}`. That case uses 38.3 and not 38.5.
+- The number of cheapest committees counts choices of points inside subtrees of the digit tree, so its parity is read from the subtree sizes.
+- `[T]` Exact checks at `n = 64`: `30/30` for `P_{\rm mono}` and `12/12` for `G` (`N = 5, 7, 9`), plus three sets in the harness. Where the count is even,
+  the excess is `8` to `56`.
+
+**38.7 Even counts, and what remains** `[D]` / `[C]`.
+- With an even count the cheapest coins cancel in pairs. The next digit comes from swapping one committee member for its sibling in the tree. The
+  committee term changes by `∏_{t∈S∖s}(x_{s′} + x_t)/(x_s + x_t)`, each factor being `1 + (x_{s′} − x_s)/(x_s + x_t)`, of depth `ν_{ss′} − ν_{st}`. This is the
+  depth lemma's geometric series again. The parallel lane's swap law (§39) says when this step already breaks the tie: when an odd number of the other
+  members sit at the level nearest to `s`.
+- The level `n` enters only when this cascade passes `n − ν_{\max}`, where the weights stop being `≡ 1`. That threshold is `n/2` when the set contains a
+  couple. The anomalies of §35–§37 are exactly such cascades; §37.5 places them on `×5` overlaps.
+- **Open** (skeleton items 1 and 2):
+  - the even-count cascade in general, especially with couples (the parallel lane);
+  - the many-dial version of the twin argument (§37.5).
+
+*The prize is not proved.*
