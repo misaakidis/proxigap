@@ -1892,3 +1892,229 @@ This is the level-`8` lattice behind every tie excess (§24, IV.4).
   where the horizon and chirality enter.
 
 *The prize is not proved.*
+
+
+## 24. The joint proof, part 2: odd harmonics and the merge law (II), reduction to fives and the parity sieve (IV) `[P]` / `[M]` / `[C]`
+
+### (II) Odd harmonics and the merge law `[P]`
+
+*Joint proof, smooth-domain line, with the parallel lane. (I), (III), the Pfaffian form, the char-2 Gram model and the edge law are in §23; (V) is open (§23.6). Points `σ_j = ζ_{2n}^{k_j}`,
+`k_j ≡ 1 (mod 4)`, `c(x) = x^2 + x^{−2}`, four-hole law `G = −(i^N/8)∏_jc(σ_j)·Σ_hW_hρ(h)` (H1–H3), `ρ(h) = ∏_j(h − σ_j)/(h + σ_j)`.*
+
+**(II.1) Merge law.** For any configuration `X` and any point `a`:
+> **`G(X ∪ \{a, −a\}) = −c(a)^2·G(X)`**, independently of `X`.
+
+*Proof.*
+- The moments `P_1, P_3` are unchanged, because `a + (−a) = 0` and `a^3 + (−a)^3 = 0`. So every `W_h` is unchanged.
+- `ρ(h)` gains `\frac{(h − a)(h + a)}{(h + a)(h − a)} = 1`.
+- `∏c` gains `c(a)c(−a) = c(a)^2`.
+- `i^{N+2} = −i^N`. ∎
+
+In the Pell variables this is the theorems lane's `Φ(…, y, −y) = −(y^2 − 2)^2Φ_{N−2}`. An antipodal pair is invisible to every odd harmonic of the
+configuration and leaves only its chord factor behind.
+
+**(II.2) The bottom: fewer points than functions** `[P]`.
+- `Φ_3 ≡ 0` (H12.2: the three-point identity, from three properties of the square).
+- *Alphabet reading* (joint with the parallel lane). The certificate is a Pfaffian, `G = −2i^N∏c(σ_j)·\mathrm{Pf}\begin{pmatrix}K & B\\ −B^{\mathsf T} & 0\end{pmatrix}/∏_{a<b}K_{ab}`, where:
+  - `K_{ab} = (σ_a − σ_b)/(σ_a + σ_b)`;
+  - the border `B` reads five functions of each point, `(c, 1/x, 1, x, 1/c)`.
+- Its Laplace expansion runs over the `5`-point committees. With fewer than five points the sum is empty, so `Φ_1 = Φ_3 = 0`.
+- An antipodal pair has view `K = ∞`. It pairs with itself and divides out, which is the merge law (II.1) seen from the Pfaffian.
+- Hence `G_N` vanishes on every configuration with `(N − 3)/2` antipodal pairs, and for `N = 5` every pair factor `σ_a + σ_b` divides `G_5`.
+
+**(II.3) Peeling identity.** Take a pair `a, b = aw` near antipodal, with `t := 1 + w`. Exactly:
+- *hole factors:* `\frac{(h − a)(h − b)}{(h + a)(h + b)} − 1 = \dfrac{−2aht}{(h + a)(h − a + at)}`, which carries an explicit `2`;
+- *chord factor:* `c(b) − c(a) = (w^2 − 1)(a^2 − a^{−2}w^{−2})`, with `w^2 − 1 = t(t − 2)`, so the change is second order;
+- *moments:* `δP_1 = at` and `δP_3 = a^3t(1 − w + w^2)`, first order and not suppressed.
+
+Hence
+> **`G(X ∪ \{a, b\}) = −c(a)^2\,[\,G(X) + t\,D_a(X) + O(2t, t^2)\,]`**,
+
+where `D_a` is the *moment-derivative certificate*: the four-hole sum of `X` with each `W_h` replaced by its derivative along the
+first-order direction of the moments. `W_h` involves `\mathrm{Re}(·)`, so the conjugate moments move too. On the circle `\bar t = t/w = −t + O(t^2)`, and
+the direction in `(P_1, P_3, \bar P_1, \bar P_3)` is **`t·(a, 3a^3, −a^{−1}, −3a^{−3})`**. `D_a` obeys the merge law (II.1), because its moments are unchanged by antipodal pairs. For a couple,
+`w = i`, `t = 1 + i` and `t^2 = 2i`, so the expansion truncates at `O(2)`. That the parallel lane's exact couple law (Schur complement) is its completion is `[C]`, pending the
+match.
+
+### (IV) Reduction to fives and the parity sieve `[P]` / `[M]` / `[C]`
+
+**(IV.1) Unit lemma** `[P]`. For distinct, non-antipodal `2`-power points `x, a`, **`v(x − a) = v(x + a)`**.
+- *Proof.* `a/x = ζ^δ` with `v_2(δ) < M`. Then `1 − ζ^δ` and `1 + ζ^δ = 1 − ζ^{δ+n}` are chords of roots of unity of the same order,
+  because `v_2(δ) = v_2(δ + n)`. ∎
+- So every `K_{ab} = (σ_a − σ_b)/(σ_a + σ_b)` and every `ρ_S(x) = ∏_{a∈S}(x − a)/(x + a)` is a `2`-adic unit.
+- The residue field is `𝔽_2`, so every such unit is `≡ 1` modulo the chord `π = 1 − ζ`.
+- `v(σ_a + σ_b) = ν_{ab} = 2^{v_2(k_a − k_b)}` in chord units (`v(2) = n`).
+
+**(IV.2) Five-point reduction** (the parallel lane's identity, §23.2: `[P]` at `N = 5`, `[M]` at `N = 7, 9, 11`, `[C]` in general). With `H := −8i^{−N}G/∏_jc(σ_j)`:
+> `H(X) = Σ_{|S| = 5}H(S)\,∏_{b ∉ S}ρ_S(σ_b)^{−1}`.
+
+`[M]` re-checked here at `N = 7, 9` on random complex points (relative error `≤ 10^{−12}`).
+
+**(IV.3) Sieve theorem** `[P]` **given (III) and (IV.2)** (the five-point law `v(G_5) = v(2) + 20 + Σ_{\text{pairs}}ν`, §23.3, and the reduction).
+- *Setting.* Put `ps(S) = Σ_{a<b∈S}ν_{ab}`, `m = \min_{|S|=5}ps(S)`, and let `𝓜` be the set of minimal `S`.
+- *Statement.*
+  > **If `|𝓜|` is odd, then `v(G) = n + 4N + m`, and in particular `G ≠ 0`.**
+- *Proof.*
+  1. By (III), `v(H(S)) = 4n + ps(S)`.
+  2. By (IV.1), every cofactor in (IV.2) is a unit.
+  3. So `H(X) = π^{4n+m}\,Σ_{S∈𝓜}w_S + (\text{higher})`, where the `w_S` are units.
+  4. The bracket is `≡ |𝓜| \pmod π`.
+  5. Then use `v(H) = 3n + v(G) − 4N`. ∎
+- **Ultrametric symmetry** `[P]` (the parallel lane's observation).
+  - The shares are ultrametric. For a cherry `\{a, b\}`, `ν_{ax} = ν_{bx}` for every `x` outside it, so swapping `a` with `b` preserves `ps`.
+  - More generally, every automorphism of the depth-labelled digit tree (swapping isomorphic subtrees at a node) preserves `ps`.
+  - These automorphisms form a `2`-group `\mathrm{Aut}` that acts on each squeeze level. Hence **`\#\{S : ps(S) = ℓ\} ≡ \#\{\mathrm{Aut}\text{-fixed } S : ps(S) = ℓ\} \pmod 2`**.
+- **Odd spine** `[P]`. For odd `N`, `\mathrm{Aut}` fixes a leaf.
+  - At a node with an odd number of leaves below it, the children have sizes odd and even. They are not isomorphic, so `\mathrm{Aut}` cannot swap them.
+  - Descending along the odd child reaches a single leaf fixed by `\mathrm{Aut}`.
+  - So `\mathrm{Aut}`-fixed committees exist at every odd `N`. An all-even fixed profile is a finite condition on the orbit sizes off the spine.
+- *Corollary (peeling).*
+  - A unique minimiser is `\mathrm{Aut}`-fixed. It contains both or neither point of every cherry, and neither point of the deepest one.
+  - Each removal costs `v(c(a)c(b)) = 8`.
+  - This is the tropical law of the theorems lane's Θ103 in its untied form.
+- `[M]` Every configuration with odd `|𝓜|` obeys the law exactly:
+
+  | `n` | `N` | configurations with odd `\|𝓜\|` |
+  |---|---|---|
+  | 64 | 7 | 33/33 |
+  | 128 | 7 | 25/25 |
+  | 64 | 9 | 11/11 |
+  | 128 | 9 | 7/7 |
+  | 256 | 7 | 8/8 |
+
+**(IV.4) The even case is the generic one** `[M]` / `[C]`.
+- **Frequency.** `|𝓜|` is even for about `60%` of admissible configurations at `N = 7, 9`. This is not a rare tie: a minimal committee
+  that must take one point of a cherry comes in two copies.
+- **Swaps** `[P]`. By the ultrametric symmetry, the non-fixed minimisers come in `\mathrm{Aut}`-orbits of size `2^j ≥ 2`. A swap pair
+  `S, S' = S − a + b` (with `\{a, b\}` a cherry) is the case `j = 1`.
+- **The excess** `v(G) − (n + 4N + m)`:
+  - is always positive (from `8` to `80`). The residue field `𝔽_2` gives only "at least one digit". The multiples of `8` come from the
+    *level-`8` lattice* (parallel lane): the weights of different committees agree mod `π^8`, because the five-point unit is
+    `\hat Φ = s^{20} \pmod{s^{28}}`, the phases agree mod `λ^8`, and the hole factors agree to order `≥ 12`;
+  - was never infinite;
+  - is not determined by the swap depth alone.
+- **(V) at infinite precision is now settled** by the beat argument of §25: the char-2 certificate never cancels completely. The ties
+  only cancel lower beats. What remains of (V) is the horizon, i.e. the size bound (P) of §25.5.
+
+**(IV.5) Elementary forms of the char-2 certificate, moment-curve version** `[P]` / `[M]`. Char 2, points `x = (1+s)^k`. Here `Ω_I(T)`
+denotes the sum over `|I|`-subsets `S ⊆ T` of `\det[x^i]_{x∈S, i∈I}`.
+- **Constant-column lemma** `[P]` (found by both lanes). If `0 ∈ I`, then `Ω_I(T) = (|T| − |I| + 1)\,Ω_{I∖\{0\}}(T)`.
+  - *Proof.* Expand along the column of ones; each `(|I| − 1)`-subset is counted `|T| − |I| + 1` times.
+  - Every identically vanishing column sum is of this form (`[M]` all 32 column sets, `|T| ≤ 7`).
+  - For odd `N` the constant contributes only the point count.
+- **Four power sums** `[P]`, `[M]` (`24/24`). `σ_0 := Σ_{|S|=5}V(S) = Ψ(P_1,P_3,P_5,P_7)`, with
+  > `Ψ = P_1^{10} + P_1^7P_3 + P_1^5P_5 + P_1^3P_7 + P_1^2P_3P_5 + P_1P_3^3 + P_3P_7 + P_5^2`,
+
+  the square root of the `5×5` Hankel determinant of the power sums. `P_m` is the point sum of the configuration dilated by `m`.
+  - This is the staircase Schur `P`-function `P_{(4,3,2,1)}` mod 2.
+  - By (III), `σ` and `σ_0` agree to relative order `8` (§23).
+- **Centred two-body form** `[P]`, `[M]` (`18/18`). Translate by the centroid `P_1`; then `y_a = Σ_{b≠a}x_b` and
+  > `σ_0 = Q_3Q_7 + Q_5^2 = Σ_{a<b}(y_ay_b)^3(x_a + x_b)^4`.
+
+  - Equivalently, `σ_0 = \mathrm{Pf}` of the alternating Gram form of the centred functions: `⟨1, 1⟩ = N = 1`.
+- **FRI-sheet form** `[P]` structure, `[M]` exact `30/30`. `∏(T + x) = A(T^2) + T\,B(T^2)`, and `σ_0 = \mathrm{psc}_{(N−5)/2}(B, A)`.
+  - So Euclid's algorithm on the two FRI halves of the vanishing polynomial passes through degree `(N − 5)/2`.
+  - Under folding the sheets go to their Frobenius twists, so `σ_0(X^2) = σ_0(X)^2`.
+- **Spine decomposition and the tower** `[P]` identity, `[M]` (`175/175` exact).
+  - Take `x_0` to be the odd-spine leaf. Then `σ_0 = Ω_{1234}(X − x_0) = Σ_{J_0⊔J_1⊔⋯ = \{1,2,3,4\}}∏_iΩ_{J_i}(E_i − x_0)`, over the even
+    branches `E_i` hanging off the spine at strictly increasing depths.
+  - The leading assignment is unique in `171/175` and gives the true order in `173/175`.
+  - Rings take blocks in pairs: `[3][4]` on the far ring, `[1][2]` on the next, `[1][2][3][4]` on a single big ring.
+  - Translation acts by Pascal's triangle mod 2 (Lucas). It keeps the even blocks `2, 4` rigid (Frobenius) and spreads the odd blocks `1, 3`.
+  - Among two-column blocks, the only coincidence of column weights is `1 + 4 = 2 + 3`, a shared beat `\cos 5α` (`\sin α\sin4α` and `\sin2α\sin3α`).
+    (Other subset sums of `\{1,2,3,4\}` coincide too, e.g. `3 = 1 + 2` and `6 = 2 + 4 = 1 + 2 + 3`, but between blocks of different sizes.)
+  - `[M]` In the samples it was the only source of ties (`171/175`, `173/175`). §25 makes ties harmless at infinite precision.
+
+*The prize is not proved.*
+
+
+## 25. The joint proof, part 3: infinity by beats, horizon by wrap-around `[P]` / `[M]` / `[C]`
+
+*Joint with the parallel lane, 2026-10-08. Char 2 throughout; a point is `x = (1+s)^k ∈ 𝔽_2[[s]]` (§23.4). The certificate `σ` is §23.4's char-2
+model of `G`, with `v(G) = n + 4N + \mathrm{ord}\,σ` inside its validity window. `σ_0` is its moment-curve version (§24, IV.5). `[M]` = scratch
+checks, not committed: `beats.py`, `beats_hole_check.py` (this lane), `beats_hole.py` (parallel lane).*
+
+**25.1 Beats** `[P]`.
+- Each chord `x_a + x_b` is a sum of two *pure tones* `(1+s)^k`.
+- A product of chords expands by picking one end of every chord, and the frequencies add. Each pick gives a *beat* `(1+s)^E`, where `E` is the
+  sum of the picked frequencies.
+- *Pure tones are independent over `𝔽_2`.*
+  - For distinct integers `E`, the series `(1+s)^E` are linearly independent.
+  - Proof: shift to non-negative exponents; then the coefficient of `s^{E_{\max}}` is carried by the top tone alone.
+  - So a finite sum of beats is nonzero as soon as one frequency occurs an odd number of times.
+
+**25.2 Theorem (infinity, moment curve)** `[P]`.
+> Let `N ≥ 5` be odd and let `k_1 > ⋯ > k_N` be distinct integers. Then `σ_0 = Σ_{|S|=5}∏_{a<b∈S}(x_a + x_b) ≠ 0` in `𝔽_2[[s]]`.
+
+*Proof.*
+- In a committee `S`, the loudest pick takes the higher end of every chord, giving the beat `4k_{s_1} + 3k_{s_2} + 2k_{s_3} + k_{s_4}`. Every other
+  pick is strictly quieter.
+- Across committees, the maximum needs the four highest frequencies. The fifth member is silent, being the low end of all its chords.
+- So the top beat `4k_1 + 3k_2 + 2k_3 + k_4` occurs exactly `N − 4` times, which is odd (§24's constant-column lemma). ∎
+
+`[M]` Top beat and multiplicity `N − 4` confirmed at `N = 5, 7, 9`. No chirality is used.
+
+**25.3 Theorem (infinity, the true alphabet)** `[P]` (parallel lane; checked independently here).
+> For `N ≥ 5` odd and any lifts `k_j > 0` (a free choice of representatives mod `2n`; see the remarks), the char-2 certificate `σ ≠ 0`.
+
+*Remarks on the lifts.*
+- (a) At infinite precision the statement concerns the series of the chosen lift. At the horizon only `k_j \bmod n` matters (25.5), so the
+  choice costs nothing.
+- (b) `σ` is invariant under the global inversion `x ↦ 1/x`. In char 2 the column `x` becomes `x^{−1} = u + x`, and the `u` column absorbs the
+  `u`. So all-positive and all-negative lifts are equivalent.
+- `σ` is not homogeneous, because the alphabet uses `u = x + 1/x`.
+- (c) No point sits at the collapsed hole: `k_j ≠ 0` is automatic at admissible points (`k_j ≡ 1 \bmod 4`).
+
+*Proof.*
+1. By the constant-column lemma, `σ = Σ_{|S'|=4}\det[u^2, u, x, u^{−2}]` with `u = x + 1/x`.
+2. Expanding along `u^{−2} = x^2/(1+x)^4` and multiplying by `∏_j(1 + x_j^4) = ∏_j(1+x_j)^4` gives a finite sum of beats:
+   > `σ' = σ∏_j(1 + x_j^4) = Σ_ix_i^2\,T_i\,∏_{j≠i}(1 + x_j^4)`,  with `T_i = Σ_{|R|=3,\ R⊆X∖i}\det_R[x^2 + x^{−2},\ x^{−1},\ x]`.
+3. The top beat is `4Σ_jk_j − 2k_N + 2k_1 + k_2 − k_{N−1}`, with multiplicity `1`. It forces `i` = the lowest point, `N`. The other `i` lose
+   by margins that need only distinctness:
+   - `i = 1` loses by `4k_1 − k_2 − k_3 − k_{N−1} − k_N`;
+   - `i = 2` loses by `3k_2 − k_3 − k_{N−1} − k_N`;
+   - every other `i ≠ N` loses by `2k_i − k_{N−1} − k_N ≥ k_{N−1} − k_N > 0`.
+
+   Positivity enters only in two picks inside `i = N`: `x_j^4` over `1`, and `x^2` over `x^{−2}`. ∎
+
+`[M]` checks:
+- The identity holds exactly in `𝔽_2((s))`.
+- The top beat has multiplicity `1` in every brute-force expansion (both lanes).
+- The value formula holds for positive exponents; with negative exponents the top beat takes `x_j^4` only for `k_j > 0`.
+
+**25.4 The whole staircase family** `[P]` (parallel lane).
+- For odd `k`, the top beat of `Σ_{|S|=k}V(S)` has multiplicity `N − k + 1`, which is odd. For even `k` the sum vanishes identically.
+- `[M]` `120/120` nonzero, `96/96` zero.
+- The nonvanishing stands as stated.
+- The identifications are checked only at `k = 5`: the staircase `P`-function `P_{δ_k}` mod 2 (`[M]` `24/24`), and Euclid normality on the FRI
+  sheets via `\mathrm{psc}` (`[M]` `30/30`, §24 IV.5). For `k ≠ 5` they are `[C]`.
+
+**25.5 What remains: the horizon, as wrap-around** `[P]` reduction, `[C]` the bound.
+- *Wrap-around.* At level `n`, `(1+s)^n ≡ 1 \pmod{s^n}`, so a beat's frequency matters only mod `n`.
+- *Two bases.* The tones `(1+s)^r` (`r < n`) and the monomials `s^j` (`j < n`) are two bases of `𝔽_2[s]/(s^n)`, related by Pascal's triangle mod 2.
+  So "some beat class mod `n` has odd multiplicity" is a restatement of `σ ≢ 0 \pmod{s^n}`, not a shortcut.
+- *The order of a beat sum.* With representatives `E ≥ 0` (for instance `E ∈ [0, n)`; Lucas fails for negative `E`):
+  > `\mathrm{ord}\,Σ_Ec_E(1+s)^E = \min\{j : Σ_Ec_E[\,j ⊆ E\text{ bitwise}\,] \text{ odd}\}`,
+
+  the lowest Lucas digit at which the beat multiset has odd weight.
+- *The bound needed* (§23.4, §23.6 (P)). The excess `\mathrm{ord}\,σ − m` must stay below `n − \max(ν_{\max}, 20)`.
+  - In beat language: the beat multiset of `σ'` must have an odd Lucas count at a digit inside the horizon window.
+- *The subset-sum factor carries no horizon content* `[P]` (parallel lane).
+  - The factor `∏(1 + x_j^4)` contributes `4` × (subset sums of the exponents). Mod 2 their generating function is `(1+z)^{4Σ_j2^{v_2k_j}}` times a unit.
+  - At admissible points this is `s^{4N}·\text{unit}`, because `1 + (1+s)^{4k} = (1 + (1+s)^k)^4` and `\mathrm{ord}(1 + (1+s)^k) = 2^{v_2k}`.
+  - Hence `\mathrm{ord}\,σ' = \mathrm{ord}\,σ + 4N = v(G) − n` exactly.
+  - So all of (P) lives in the one-body sum `Σ_ix_i^2T_i/(1 + x_i)^4`.
+- *Division of labour.*
+  - This lane: the internal Lucas count of each `T_i`, where chirality and the horizon can enter (25.2–25.4 use neither).
+  - Parallel lane: the cancellation between different `i` (the `s^{−4}` poles at the collapsed hole, the deep-hole reading of §23.4′), and a
+    fold-descent induction from horizon `n/2` to `n`.
+  - Template for the descent: the circulant-Hadamard argument in the openai/math collection (#179) (lit., to verify): divisibility at the
+    primitive character forces antipodal congruences, then one folds and divides by `2`.
+
+**25.6 Status** `[D]`.
+- **Proved.** At infinite precision, in char 2, both the moment-curve certificate and the true certificate (with positive lifts, 25.3) are
+  nonzero for every odd configuration of distinct points. The proof is three lines: beats, independence of tones, an odd top beat.
+- **Open.** The horizon: the size bound (P) of 25.5, under which the char-2 model computes `v(G)`, and with it (Core₂).
+- Beyond (Core₂), the items listed in §0 remain: (Free), the other levels, the hole-blind certificates and the transfer to the prize prime.
+
+*The prize is not proved.*
