@@ -2731,3 +2731,19 @@ The section reads the zero set (Z) of §28.5 as one geometric statement about th
   - Bounding the depth of the decisive ratio below `n` in general. Every case computed has it below `2ν_{\max}`.
 
 *The prize is not proved.*
+
+**31.3′ Correction** `[X]` / `[T]` (this lane, 2026-10-08; supersedes the baseline of 31.3).
+- `[X]` The formula "excess `= 2ν(u, \text{quad}) − 4`" of 31.3 measures the excess from the **virtual** thin value `\mathrm{ord}(α^2η)` of `V_5`. It does not
+  measure it from the least thin committee `N_P = s_{21}(u, a, b)` of the original configuration. Both baselines were called "excess", and the
+  claim that `4, 12, 28` are "every quad-tie excess in §29" rests on a coincidence of numbers between them.
+- **Corrected statement.** In the consecutive case, `\mathrm{ord}(α^2η) − \mathrm{ord}\,N_P = 2^l`. So, measured from the least thin committee,
+  > **excess `= 2^l + (2^l − 4) = 4ν(u, \text{quad}) − 4`**.
+
+  `[T]` `120/120` at `ν(u, \text{quad}) = 4, 8, 16, 32`, giving `12, 28, 60, 124`. The §29 values `12` and `28` are of this form.
+- **Unchanged.** The tie never cancels, and the excess stays below the level:
+  > `4ν(u, \text{quad}) − 4 < 2^{l+1} ≤ 2^p = ν_{\{a,b\}} ≤ ν_{\max} < n_0`.
+- **The seven-point ties** `[T]`. In the shape `2(3(x_0, 4(e, f)),\ 3(4(a, b), 4(c, d)))` (`67/67`), the quad tie `N_{ab} + N_{cd}` resolves at `+12 = 4·4 − 4`.
+  - The pair node `N_{ef}` of the remaining triple sits at `+8` and is unique, so `s_{21}` takes its order.
+  - So the seven-point excesses `8` and `12` of 31.4 are "next node" and "quad law" respectively.
+
+*The prize is not proved.*
