@@ -2815,3 +2815,88 @@ What remains of (Core₂) is unchanged: (Z1) on chiral sets, i.e. that this Pfaf
 The tie mechanism of §31 is the tool in hand.
 
 *The prize is not proved.*
+
+## 33. The quarter turn: the depth lemma at every level, the four holes as one Galois orbit, the rotation polynomial `[P]` / `[M]` / `[C]`
+
+*This lane, 2026-10-08, with the parallel lane's contributions marked. Chiral `X`, `σ_j = ζ^{k_j}` with `ζ = ζ_{2n}` and `k_j ≡ 1 \pmod 4`. The Pell form
+`G = q(Y)^TMq(W)` (§28.5) and the q-integers `[m]_ζ = (ζ^m − 1)/(ζ − 1)` (§31). `[M]` = scratch checks, not committed: `fourhole.py`, `rot_spec.py`,
+`rot_newton.py`, `twist_split.py`. Valuations in chord units, `v(2) = n`.*
+
+**33.1 The depth lemma holds exactly at every level** `[P]`.
+- For odd `m ≠ m′ \pmod{2n}`:
+  > `v\big([m′]_ζ/[m]_ζ − 1\big) = v(ζ^{m′} − ζ^m) − 1 = 2^{v_2(m′ − m)} − 1`,
+
+  the same formula as §31.1 in characteristic `2`.
+  - Proof: `[m]_ζ` is a unit for odd `m`, `[m′] − [m] = ζ^m[m′ − m]`, and `ζ^{M}` is a primitive `2n/2^{v_2M}`-th root.
+- It holds until `2^{v_2(m′ − m)}` reaches `2n` (aliasing). `[M]` `119/119` at `n = 32, 64, 128`.
+- **Consequence.** A tie whose two terms differ by a single q-integer ratio resolves at depth `≤ n − 1 < v(2)`, at every level. A resonance (§26.5)
+  therefore needs a product of several ratios, or a non-tone factor.
+
+**33.2 The four holes are one orbit of the quarter turn** `[P]`.
+- *The four-hole expansion.* Write `P_Y(t) = ∏_j(t − y_j)` and `P_W(t) = ∏_j(t − w_j)`. Then `G = \frac18Σ_{α,β=±}T_{αβ}` with
+  > `T_{αβ} = C_{αβ}\,P_Y(α\sqrt2)\,P_W(β\sqrt2)`,
+
+  where `C_{αβ} = 2(N−1)(\sqrt2 + αe_1)(\sqrt2 + βe′_1) + (\sqrt2 + αe_1)(\sqrt2e′_2 + βe′_3) + (\sqrt2e_2 + αe_3)(\sqrt2 + βe′_1)`. Here `e = e(Y)` and
+  `e′ = e(W)`.
+  - Each `P(±\sqrt2)` is a product of hole chords. `P_Y(\sqrt2)P_Y(−\sqrt2) = ±∏c`, so each hole product is a square root of the `∏c` prefactor.
+- *The orbit.* For chiral `X` and `n ≥ 16`, the quarter turn `τ_0: ζ ↦ ζ^{1+n/2}` sends `σ_j ↦ iσ_j` and fixes `i` and `\sqrt2 = ζ_8 + ζ_8^{−1}`. Hence `Y ↦ W` and `W ↦ −Y`.
+  - Since `M` is symmetric, `C_{αβ}(W, −Y) = C_{−β, α}(Y, W)`.
+  - For odd `N`, `P_{−Y}(β\sqrt2) = −P_Y(−β\sqrt2)`.
+  - Therefore **`τ_0(T_{αβ}) = −T_{−β, α}`**, and with `T := T_{++}`:
+  > **`8G = (1 − τ_0)(1 + τ_0^2)\,T`**.
+
+  `[M]` Exact on `6/6` chiral sets, anomalies included.
+- **Reading.**
+  - `G` is half the `χ`-isotypic part (`χ(τ_0) = −1`) of the single hole term `T`. Equivalently it is the `ζ^2`-coordinate of `T` in
+    `\mathbb Q(ζ) = ⊕_{j<4}\mathbb Q(ζ_{n/2})ζ^j`, which recovers `G ∈ ζ_n\mathbb Q(ζ_{n/2})` (§27.1).
+  - Put `S(X) := T(X) + T(−X)`. Then **`(\mathrm{Core}_2) ⟺ S(iX) ≠ S(X)`**: the antipodally symmetrised one-hole term is not invariant under the
+    quarter turn of the configuration.
+- `[M]` Sizes:
+  - the four `T`'s have equal valuation, and `1 + τ_0^2` cancels by exactly `v(2)`;
+  - `1 − τ_0` then cancels by `172`–`188` in normal sets and `252`–`276` in the anomalies, at `n = 64`, far beyond the ramification break `n/2`;
+  - in q-terms the quarter turn moves hole chords at depth `n/2 − 1`, sum tones (`1 + ζ^m ↦ 1 − ζ^m`) at depth `n − 2`, and moments at depth `n/2`.
+- `[M]` *A negative.* The naive split `G ≈ 2Q_1[Q_2 + (N−1)Q_1]`, i.e. the quarter turn acting trivially on `q`, fails. The main term and the twist
+  correction tie in `25/28` sets, with `v(τ_0Q − Q) = v(Q) + n/2` exactly.
+
+**33.3 The rotation polynomial** `[P]` degree bound, `[M]` exact spectrum.
+- *The degree bound* `[P]` (parallel lane's proof). For any configuration `Ω`, write `G(λΩ) = Σ_dλ^dG_d(Ω)`.
+  - With `P_Y(T) = A(T^2) + TB(T^2)`, the hole data `A(2)` and `B(2)` have total degree `≤ N` and `≤ N − 1` in the `y`'s.
+  - So `\deg Q_1 ≤ N` and `\deg Q_2 ≤ N + 2`, likewise in the `w`'s, and `|d| ≤ 2N + 2`.
+  - Every monomial has degree `≡ 2 \pmod 4` (§27.1). This excludes `2N + 2 ≡ 0 \pmod 4` for odd `N`.
+  - Hence `d ∈ \{±2, ±6, …, ±2N\}` and
+  > `G(λΩ) = λ^{−2N}p_Ω(λ^4)`, with `\deg p_Ω ≤ N`.
+- `[M]` All `N + 1` frequencies actually occur (FFT over the global rotation, `N = 5, 7, 9`).
+- **Chirality is one evaluation.** A chiral `X` is `ζ·Ω` with `Ω ⊂ μ_{n/2}` (`κ_j = (k_j − 1)/4`; `Ω` is distinct and non-antipodal, couples stay couples). So
+  > `(\mathrm{Core}_2) ⟺ p_Ω(ζ_{n/2}) ≠ 0`.
+- *At most `N` zeros per chiral rotation orbit* `[P]` (parallel lane), whenever `p_Ω ≢ 0`. Rotating `X` by `ζ^{4m}` keeps it chiral and moves `t` over
+  primitive roots, and `p_Ω` has at most `N` roots.
+- `[M]` *Shape.*
+  - All `N + 1` coefficients have equal valuation.
+  - In normal sets `v(G) = v(\text{coeff}) + 4N`: the leading shape is `g(1 + t)^N`, the `∏c` factor (parallel lane), with `v(1 + ζ_{n/2}) = 4`.
+  - *Newton polygon of `p_Ω(1 + u)`* at the slope of `u = ζ_{n/2} − 1`.
+    - Normal sets: one dominant term, the top coefficient (`4/4`).
+    - The three anomalies: an edge of length `2` at exactly the critical slope, a tie between the `u^5` and `u^7` terms. So `p_Ω` has two roots on the
+      chiral circle, and `G = 0` would need one of them to equal `ζ_{n/2} − 1`.
+
+**33.4 The two-term form** `[P]` structure, `[M]` data.
+- By §32, `\mathrm{Pf}_4 = S_A + S_B + S_C`, where:
+  - `S_A = −2i(P_1P_{−1} − 1)W(c, 1/c)`;
+  - `S_B = −i\,s_{21}(W)W(w, 1/c)`;
+  - `S_C = i\,s_{21}(Y)W(y, 1/c)`.
+- For chiral `X`, `τ_0(S_C) = S_B` and `τ_0(S_A) = S_A`. So
+  > **`\mathrm{Pf}_4 = S_A + (1 + τ_0)S_C`**,
+
+  an invariant term plus the quarter-turn trace of one product.
+- `[M]` (`n = 64`, `N = 7`, `7` chiral sets).
+  - The twins `S_B, S_C` always have equal valuation, and their sum cancels by `76`–`100`.
+  - The three anomalies are exactly a tie `v(S_A) = v((1 + τ_0)S_C) = 184`; two normal sets tie the same way.
+  - In the rest the trace is shallower and dominates.
+
+**33.5 What remains** `[C]`.
+- (Core₂) is now `S_A ≠ −(1 + τ_0)S_C`, a two-term non-cancellation between an invariant term and the trace of one product. Equivalent forms:
+  `S(iX) ≠ S(X)` (33.2) and `p_Ω(ζ_{n/2}) ≠ 0` (33.3).
+- In both forms the leading digits cancel across several factors at once: hole chords, sum tones and moments.
+- What closes it is identifying the surviving q-integer combination. By 33.1, if that combination is a single ratio of chiral half-sums, the
+  cancellation stops before `v(2)`, and the tie theory of §31 applies.
+
+*The prize is not proved.*
