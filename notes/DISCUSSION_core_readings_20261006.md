@@ -4104,3 +4104,57 @@ re-centred one level up (§46).
 - What remains is the sum rule itself.
 
 *The prize is not proved.*
+
+## 48. The root read-out: the root needs mass, dipole, quadrupole and two overtones `[P]` / `[T]`
+
+*This lane, 2026-10-08, gated by the parallel lane. It supplies the root read-out of the sum rule (organising note, "The induction"; the edge transfer is the
+parallel lane's `T_{J→P} = \det[[m_i ⊆ p_l]]`). Harness: `experiments/o026go_root_readout.py` (about `20` s). Full tables (Hasse orders `≤ 12`) are in scratch
+`topoct/readout_*.json`, not committed.*
+
+**48.1 Routes end at the root** `[P]`.
+- In the jet recursion each route delivers five Hasse rows `ρ_{m_1}, …, ρ_{m_5}` at the root.
+- The committee sum then reads them through the Hasse–Wronskian `W_J = \det[D^{(m_j)}r_i(x)]` of the alphabet, with `J = \{m_1 < … < m_5\}`.
+- So the route cost is the sum of three things: the merge costs along the tree, `n·v_2(\text{binomial})` for each binomial used (a binomial divisible
+  by `4` costs `2n`), and `v(W_J)`.
+
+**48.2 Hole-free alphabet: the acceptance rule** `[P]`.
+- For `r_0 = (x^{−2}, x^{−1}, 1, x, x^2)`: `W_J = x^{Σe − ΣJ}\det[\binom{e_i}{m_j}]`, with `e ∈ \{−2, …, 2\}`. So `W_J` is either a unit or carries at least one factor `2`.
+- By Lucas on the `2`-adic integers `e` (with `−2 = …110` and `−1 = …111`), `\binom em \bmod 2 = [m ⊆ e]`. The column of `m` therefore depends only on its type:
+  - `m = 0` gives `(1,1,1,1,1)`;
+  - `m = 1` gives `(0,1,0,1,0)`;
+  - `m = 2` gives `(1,1,0,0,1)`;
+  - `m` odd `≥ 3` gives `(0,1,0,0,0)`;
+  - `m` even `≥ 4` gives `(1,1,0,0,0)`.
+- The five types are independent mod `2` (row reduction; checked by the parallel lane by hand). Hence
+  > **`W_J` is a unit iff `J = \{0, 1, 2, a, b\}` with `a` odd `≥ 3` and `b` even `≥ 4`.**
+  
+  Every other `J` costs at least one carry. `[T]` Checked exhaustively for `J ⊂ \{0, …, 15\}`: `42` such `J`.
+- *Reading* (parallel lane). The root needs the mass, the dipole, the quadrupole, and one odd and one even overtone.
+- *Consequence.* An order-`1` row, such as a twin slot, yields only odd orders at unit cost, because `K_1` consists of even `k` (§46). So at most two order-`1`
+  rows can be read out without an extra raise: the dipole `1` and the odd overtone. Further twins must enter whole, or through carries.
+  - `[T]` Check (parallel lane's tree-organised jet computation, scratch `dp/jets.py`). In the extremal couple-free set
+    `[49, 77, 133, 145, 157, 173, 253]` (`n = 128`, excess `96 = 3ν_{\max}`), the root merge's bidegree `(2, 3)` is exactly "whole pair + lone point + two
+    slots". It ties at `188` with `(0, 5)`, two whole pairs and the lone point, and the tie breaks `24` deeper. So that excess comes partly from an allocation
+    tie at the root merge, not from the slots alone.
+
+**48.3 The hole alphabet** `[T]`.
+- For `r = (c, 1/x, 1, x, 1/c)`, unnormalised as in the committee form, the rows of `1/c` have Hasse derivatives carrying `(1 + x^4)^{−(m+1)}`. So high orders are
+  cheaper at the root.
+- Relative to `W_{01234}`, `60` sets `J ⊂ \{0, …, 10\}` lie within one carry. The cheapest sit at `−12`, for example `J = (0, 1, 2, 4, 8)`.
+- The routes have to deliver those orders and pay for them. Only the total along the route is meaningful.
+
+**48.4 Normalisation** `[P]`.
+- The read-out depends on how the rows are normalised. Scaling a point's row by `f(x)` mixes the Hasse rows triangularly. For example, with
+  `(1, x, …, x^4) = x^2r_0` only `J = \{0, …, 4\}` is nonzero.
+- The committee sum's valuation does not depend on this choice, but its split into routes does. So the route expansion and the read-out table must use the
+  same rows; the committee form's unnormalised `r` is the natural choice.
+
+**48.5 Status** `[C]`.
+- Proved:
+  - the root acceptance rule for the hole-free alphabet;
+  - the edge transfer (parallel lane);
+  - the merge rules of §45–§47.
+- Tabled: the hole read-out.
+- Open: the sum rule, i.e. the route DP and the tone comparison of tied routes, toward (R′).
+
+*The prize is not proved.*
