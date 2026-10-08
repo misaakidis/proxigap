@@ -63,6 +63,35 @@ points to the section that holds it.*
 - The quantitative form to prove: **a nonzero digit within one carry**, i.e. an excess `≤ n` above the parity baseline. §42 exhibits this exactly in the
   anomaly family.
 
+**The universal equation** `[P]` identities, `[D]` reading (both lanes, answering the user's "trigonometry + power series over all mod powers").
+- **One trigonometric polynomial per shape.** For a pattern `K = (k_1, …, k_N)` put `g_K(z) := G(z^{k_1}, …, z^{k_N}) = Σ_mα_mz^m`, with `α_m ∈ \mathbb Z[i]` the
+  same at every level. On the circle, `T_K(θ) = g_K(e^{iθ})` is the certificate along the curve that carries all Galois twins of the configuration.
+- **Each level is a fold with a quarter-turn twist.** At level `n`, `ζ_{2n}^{n/2} = i`, so
+  > `G_n(K) = Σ_{e \bmod n/2}A_eζ^e`, with `A_e = Σ_ji^j\,α_{e + jn/2}`.
+  
+  The comb that does the folding is the geometric series `1/(1 − iz^{n/2})`.
+- **All accidents.** `z^{n/2} − i` is the minimal polynomial of `ζ_{2n}` over `\mathbb Q(i)`. So
+  > **`G_n(K) = 0 \iff (z^{n/2} − i) \mid g_K(z) \iff \mathrm{Res}_z\big(g_K(z),\ z^{n/2} − i\big) = 0`**.
+  
+  Equivalently, some root `ρ` of `g_K` satisfies `ρ^{n/2} = i`. For a fixed shape this lists every accident level at once: one level per `2`-power root of
+  unity among the roots of `g_K`, finitely many. With the symmetric lift (a mirror pair written `k_b = −k_a`, or `n − k_a` for the imaginary axis), the forced (mirror) zeros are the shapes with `g_K ≡ 0`.
+- **The same equation measures sizes.** `\mathrm{Res}_z(g_K, z^{n/2} − i) = c^{n/2}∏_ρ(ρ^{n/2} − i)` (with `c` the leading coefficient) is, up to a unit, the
+  product of `G` over the twins, i.e. the norm to `\mathbb Q(i)`.
+  - *Trigonometric side.* `(2/n)\log|\mathrm{Res}|` is a Riemann sum of `\log|T_K|` at the clock angles. It tends to the Mahler measure `∫\log|T_K|\,dθ/2π`,
+    the smooth value at infinity, and the corrections at level `n` are aliased Fourier coefficients of `\log|T_K|` (Poisson), geometric series in the
+    roots off the unit circle. Roots on the circle make `\log|T_K|` singular: the limit still holds (Jensen), but those corrections are not geometric.
+  - *`2`-adic side.* `v(\mathrm{Res}) = Σ_ρv(ρ^{n/2} − i)`. Each root contributes its own fold ladder (repeated squaring, `\min(2d, d + n)`). Since `L/\mathbb Q(i)` is
+    totally ramified of degree `n/2` with `f = 1`, `v_{(1+i)}(\mathrm{Res}) = v_n(G)` exactly, leading-coefficient factors aside: every section has been computing the
+    `(1+i)`-adic size of this one resultant.
+- **Reading.**
+  - The Galois twins are the clock positions on the curve, and the DFT buckets are the twisted folds `A_e` (Parseval: the twins' energy is `Σ|A_e|^2`).
+  - The spin polynomial of §43 is the same equation along the rotation curve.
+  - Bounded families are clear at infinity because the folds stop wrapping once `n/2` exceeds the degree span of `g_K` (crude, §44.4). The `2`-adic envelope is the sharp form.
+- **What remains.** At the prize each shape sits at its own smallest level. Every monomial of `G` has exponent in `[−4, 4]` per point, so the degree span of `g_K` is
+  `≤ 8Σ_j|k_j| ≈ 8Nn`, and the folds wrap about `16N` times per bucket, which is `≈ 4n` at `N \sim n/4`. (Core₂) reads `\mathrm{Res}_z(g_K, z^{n/2} − i) ≠ 0` for every chiral admissible `K`, which is (R) of §44.5 in resultant form.
+- Across all shapes of a fixed size `N`, Laurent's theorem (Manin–Mumford for tori) puts the torsion points of `V(G)` on finitely many torsion cosets,
+  among them the forced mirror families. The prize needs every `N`, which is why the cascade is still needed.
+
 *The prize is not proved.*
 
 ## Layer 1: the smooth circle (every `n` at once)
