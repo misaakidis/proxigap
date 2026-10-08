@@ -3863,3 +3863,69 @@ coefficients of `p_X` at `t = 1`, the coset point. Harness: `experiments/o026gj_
   - If this holds for every anomaly family, the cascade closes as "non-dyadic splitting of the limit roots".
 
 *The prize is not proved.*
+
+## 44. Clear at infinity: level-free valuations, and the first family closed at every level `[P]` / `[T]` / `[C]`
+
+*This lane, 2026-10-08, with the parallel lane's asymptotic framing, couple-free data, rigor check and census marked. Shape and notation as in §42–§43.
+Harness: `experiments/o026gk_level_free.py` (about `30` s). Scratch run, not committed: `profile/run_all.sh` and `analyze.py`, for all `16` classes.*
+
+**44.1 On the coset family the certificate is one fixed polynomial** `[P]`.
+- Rotate a coset configuration by `λ` and put `U = λa` and `W = λa^{−3}`. The five points of `x_0, A, C` are fixed `ζ_{16}`-multiples of `U`, and the two
+  points of `B` are fixed `ζ_{16}`-multiples of `W`. So
+  > **`G = Ψ(U, W)`, one Laurent polynomial over `\mathbb Z[ζ_{16}]`, the same at every level `n`**.
+- The level enters only through the embedding `ζ_{16} = ζ_{2n}^{n/8}`.
+- The spin is `t = λ^4 = U^3W`, with coset point `t = 1`. So `p(t) = Σ_kt^kP_{4k−14}(a)`, and the Taylor coefficients `c_j(a)` of `p` at `t = 1` are fixed
+  Laurent polynomials in `a` over `\mathbb Z[ζ_{16}]`.
+- `[T]` Computed exactly: exponents `U ∈ [−13, 13]` and `W ∈ [−7, 7]`, coefficients below `2^{15}`. It agrees with the exact certificate at `n = 128`.
+
+**44.2 The level-free valuation lemma** `[P]`.
+- Write `c_j(a) = a^e\sum_{r ≤ D}δ_r(a − 1)^r` with `δ_r ∈ \mathbb Z[ζ_{16}]`. This is a finite and exact expansion, because `a^{−e}c_j` is a polynomial;
+  `D ≤ 60` here.
+- For a primitive `2n`-th root `a`, `v_n(a − 1) = 1`, and `v_n = \tfrac n8v_{16}` on `\mathbb Q(ζ_{16})`. Hence
+  > **`v_n(c_j(a)) = \min_r\big(\tfrac n8\,v_{16}(δ_r) + r\big)`** whenever the minimum is attained once,
+  
+  the same for every `a`.
+- Every term is a line in `n`, and the list of lines is complete. Pairs of lines cross only at `n^* = 8Δr/Δw`, and here `n^* ≤ 400` (parallel lane's rigor
+  check, met because the expansion is finite). So the lower envelope is fixed for `n ≥ 512`.
+
+**44.3 The coarsest anomaly family is zero-free at every level** `[P]` (exact computer algebra) with `[T]` at `n = 64`.
+- **The classes.** `σ_c` with `c ≡ 1 \pmod 4` maps shape `(q, m)` to `(cq, cm)` and preserves valuations. That leaves `8` classes, each with `2`
+  orientations of `B`, so `16` polynomials `Ψ`.
+- **Root depths at the coset point**, verified for `n = 2^8, …, 2^{16}` and fixed beyond `n^*`:
+  - **with H2** (`(1,3), (1,7), (3,1), (3,5)`): one pair at depth `n/8 + 4`, which is non-dyadic for `n ≥ 64`; all other depths are `≤ 4`;
+  - **without H2** (`(1,1), (1,5), (3,3), (3,7)`): all depths `≤ 4`.
+- Admissible spins sit at dyadic depths `≥ 8` from the coset point (§43.3). So **no configuration is a zero at any level `n ≥ 256`**.
+- The remaining levels:
+  - `n = 128`: the exact complete check of §43.3′ (`256/256`; the level-free minima tie there for the classes without H2);
+  - `n = 64`: the parallel lane's exhaustive census (`16384` sets, §37.5), with no zero;
+  - `n = 32`: the shape does not exist, since the lone point's offset `n/8 = 4` would sit at root level.
+- **This is the first family of configurations closed at every level.**
+
+**44.4 Clear at infinity, then the bound: bounded families in general** `[D]`, with the lemma `[P]` (parallel lane's framing).
+- **The family's polynomial.** In any family with a bounded description, the certificate is one fixed Laurent polynomial over `\mathbb Z[ζ_{2^J}]`. A bounded
+  description means:
+  - fixed `2`-adic digits of a base exponent;
+  - fixed small offsets;
+  - rung offsets `q·n/2^j` with `j ≤ J`.
+- **Its valuation is a lower envelope.** Each term of its expansion at the bin is a line `\tfrac n{2^{J−1}}w + t`, where `w` is the content measured by the rung field's
+  uniformiser and `t` is the tree weight. `v_n(G)` is the lower envelope wherever the minimum is unique.
+  - So `v_n(G)` is eventually affine in `n`: **clear at infinity**.
+  - Within the family, `G = 0` at large `n` only on loci where the whole leading layer vanishes.
+- **Collisions are crossings.** Two lines can tie only at a crossing level `n^*`. Since `n` is a power of `2`, a crossing matters only if `n^*` is one. That is the
+  "accident by divisibility", and it is necessary but not sufficient: the units must also match.
+  - For the anomaly family the crossings sit at `n = 64`, and none cancels.
+- **A crude version for a fixed pattern** (parallel lane). `g_K(z) = G(z^{k_1}, …, z^{k_N})` is a Laurent polynomial over `\mathbb Z[i]`, and `ζ_{2n}` has degree
+  `n/2` over `\mathbb Q(i)` (minimal polynomial `z^{n/2} − i`). So if `n/2` exceeds the degree span of `g_K`, then `G_n = 0` forces `g_K ≡ 0`, i.e. a
+  forced family. The envelope is the sharp form of this degree bound.
+- **Couple-free families** are the case `J = 2`, with coefficients in `\mathbb Z[i]`. `[T]` (parallel lane): for fixed exponent patterns at `n = 128, …, 1024`,
+  `v_n(G) = n + \mathrm{const}`. The excess is a shape invariant `e_∞(K)`: `96`, `64`, `72` and `0` on four patterns, from `n = 128` on.
+
+**44.5 What remains: unbounded families** `[C]`.
+- The prize regime is not a bounded family. At `N \sim n/4` the number of dials and offset types grows with the level.
+- Both lanes' results reduce to one statement (parallel lane):
+  > **(R)** For every chiral admissible pattern `K` at its level `n`, the excess satisfies `e_n(K) ≤ n − ν_{\max}(K)`, and at equality the carry row does not cancel.
+- Here `e_n(K) = e_∞(K)` from the last crossing on. The deepest couple-free tie found sits exactly at equality (`e = 96 = 128 − 32`). The anomaly family
+  reaches it exactly on the coset (§42: excess `n`, one carry), and does not cancel.
+- (R) says that a shape's cascade never outruns the resolution budget of its own level.
+
+*The prize is not proved.*
