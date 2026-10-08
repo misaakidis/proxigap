@@ -2495,3 +2495,93 @@ Notation of §26: `e = j_0 − j_2` is the inverse slope of the last Newton-poly
   - (Z1) and (Z2) as theorems. (Z1) on chiral sets is (Core₂) itself; that proof attempt is the parallel lane's.
 
 *The prize is not proved.*
+
+## 29. The cube identity as a model case: peeling, the tree formula and sibling ties `[P]` / `[T]` / `[C]`
+
+*This lane, 2026-10-08. The model for (Z2) of §28.5: for chiral `X`, `q(Y) ≠ 0` follows from `s_{21}(Y) = e_1e_2 − e_3 ≠ 0` (the cube identity fails).
+`s_{21} = P_{(2,1)}` is the three-point staircase, the smallest relative of the certificate, and it has the same anatomy. `[T]` = exact scratch
+computations, not committed: `thin.py`, `thinrec.py`, `quadtie.py`, `spine21.py`, `rg21.py`, `vtri.py`, `s21test.py`, `s21val.py`. Valuations in units `v(2) = n`.*
+
+**29.1 The peeling identity** `[P]`.
+- For any multiset `Y'` and any `t, t'`, over any commutative ring:
+  > **`s_{21}(Y' ∪ \{t, t'\}) = s_{21}(Y') + (t + t')\,(e_1(Y') + t)\,(e_1(Y') + t')`**.
+
+  Proof: `e_1 ↦ e_1 + σ`, `e_2 ↦ e_2 + σe_1 + tt'` and `e_3 ↦ e_3 + σe_2 + tt'e_1`, with `σ = t + t'`. Expand.
+- *Corollaries.*
+  - The cancellation property `s_{21}(Y ∪ \{t, −t\}) = s_{21}(Y)`.
+  - `s_{21}` vanishes on `\{y_0\}` together with `±` pairs: the "if" half of (Z2′).
+  - For three points, `s_{21} = (y_0 + t)(y_0 + t')(t + t')`.
+
+**29.2 Thin committees and a sieve valid at every level** `[P]`.
+- Iterate 29.1 along a perfect matching `P_1, …, P_m` of `Y ∖ \{y_0\}`:
+  > `s_{21}(Y) = Σ_iT_i`,  `T_i = (y_{a_i} + y_{b_i})(S_i − y_{a_i})(S_i − y_{b_i})`,  `S_i = y_0 + Σ_{j≥i}(y_{a_j} + y_{b_j})`.
+- *Exact valuations* (chiral `X`, admissible level `n`).
+  - `y_a ± y_b = (x_a ± x_b)(1 ± 1/(x_ax_b))`, and `v(1 ± ζ^{−(k_a+k_b)}) = 2` because `k_a + k_b ≡ 2 \pmod 4`. So `v(y_a ± y_b) = ν_{ab} + 2`.
+  - If the order satisfies `\max(ν(x_0, a_i), ν(x_0, b_i)) < ν_{P_j}` for all `j > i`, then `v(S_i − y_{a_i}) = ν(x_0, b_i) + 2`. Hence:
+    > `v(T_i) = ν_{P_i} + ν(x_0, a_i) + ν(x_0, b_i) + 6`, the squeeze of the thin committee `\{x_0\} ∪ P_i`, plus `6`.
+- **Thin sieve theorem.**
+  > If the least thin value is attained by an odd number of the `T_i`, then `v_n(s_{21}(Y)) = 6 + \min_i\mathrm{thin}(P_i)` at **every** admissible `n`.
+
+  - The residue field is `\mathbb F_2`, so every leading unit is `1`.
+  - The terms are exact products in characteristic `0`, so there is no precision window.
+  - *Which order.* `P_1` is peeled first, from the full set, so `S_i` contains the pairs `j ≥ i`. The tree matching (siblings deepest-first, `x_0` the
+    odd-spine leaf), peeled **farthest from `x_0` first** (increasing `ν(x_0, P)`), satisfies the order condition.
+    - Proof: `x_0` lies outside the node of every matched pair (the nodes on its path keep a leftover and form no pair), so
+      `ν(x_0, a) = ν(x_0, b) = ν(x_0, P) < ν_P`.
+    - Then for `j > i`: `ν(x_0, P_i) ≤ ν(x_0, P_j) < ν_{P_j}`.
+    - `[T]` `1736/1736` random chiral sets, `N = 5`–`13`.
+- `[T]` Choosing `x_0`, the matching and the order freely, an odd certificate exists in about `90%` of chiral sets (`85%` of those where the plain
+  three-committee sieve is even). The recursive version also certifies about `90%`: some pair has a term whose valuation differs from that of
+  `s_{21}(Y ∖ \text{pair})`.
+
+**29.3 The tree formula in characteristic 2** `[P]`.
+- In char 2, for `N` odd, `s_{21} = P_1^3 + P_3` is translation invariant, and over the digit tree
+  > **`s_{21}(Y) = Σ_{\text{nodes }v}P_1(L_v)\,P_1(R_v)\,P_1(L_v ∪ R_v) = Σ_vV\big(\{0,\ P_1(L_v),\ P_1(R_v)\}\big)`**.
+
+  Here `L_v, R_v` are the child clusters of `v` and `P_1` is a cluster sum. Each node contributes the Vandermonde of the triangle
+  `\{0, P_1(L), P_1(R)\}`.
+  - Proof: `s_{21}(A ⊔ B) = s_{21}(A) + s_{21}(B) + P_1(A)P_1(B)P_1(A ⊔ B)`, and `s_{21}` vanishes on a single point.
+  - `[T]` Exact on every set tested.
+- *Centred form.* With `c = P_1(Y)`: `s_{21}(Y) = Σ_j(y_j + c)^3 = e_3(Z)` for the zero-sum multiset `z_j = y_j + c`.
+- `[T]` With origin at the odd-spine leaf, the least node contribution is unique, or odd in number, in `327/365` cases.
+  - Every tie is a pair of sibling nodes, with excess `8, 12` or `16` (once `28`).
+  - The spine nodes never carry the minimum, so "carried by the spine" is false.
+
+**29.4 Sibling ties are virtual triangles** `[P]` rigid part, `[T]` full.
+- Let `P` and `P'` be sibling clusters with `P' = P + ε` rigidly. In char 2, odd clusters shift by `ε` and even clusters are unchanged. Then:
+  - if `P` splits as (odd, odd), `N_P + N_{P'} = P_1(P)\,ε\,(P_1(P) + ε) = V(\{0, ε, P_1(P)\})`;
+  - if `P` splits as (odd, even), `N_P + N_{P'} = V(\{0, ε, P_1(R)\})`, with `R` the even child.
+
+  Each is a product of nonzero factors: a **virtual triangle** whose vertices are a displacement and a cluster sum.
+- The non-rigid part has the same size. With `η` the difference of the two children's displacements, the tie of a lone point and a symmetric quad
+  is, after translating the origin to the lone point,
+  > `s_{21} = V(\{0, ε, σ\}) + V(\{0, a' + ε, η\}) + V(\{0, σ, η\})`,
+
+  a sum of three virtual triangles.
+- `[T]` Validation of 29.2 in characteristic `0`: whenever an odd certificate exists, `v_n(s_{21}) = 6 + \min\mathrm{thin}` at `n_0` and at `2n_0`,
+  in `208/208` cases.
+- `[T]` In real ties the rigid triangle and the non-rigid correction meet at the same order and partly cancel. The resulting excess is `12` or `16`.
+  In the quad ties of `N = 5` in characteristic `0`, the bracket `s_{21}(u,a,b) + s_{21}(u,c,d)` strictly dominates, at `+12`.
+
+**29.5 The hole vector under a general pair** `[P]`.
+- Adding `\{t, t'\}` (`σ = t + t'`, `π_2 = tt'`) to the cosine multiset, with hole data `(a, b) = (B(2), A(2))`:
+  - `Q_1' = (2 + π_2)Q_1 + σ(π_2a − e_1b) − σ^2b`;
+  - `Q_2' = (2 + π_2)(Q_2 + π_2Q_1) + σ(π_2e_2a + 2e_1b − e_3b − 2π_2a) − σ^2(e_2b + 2e_1a)`.
+- *The merge law is the case `σ_Y = σ_W = 0`.*
+  - `y^2 + w^2 = 4` gives `\begin{pmatrix}1 & −y^2\\ 0 & 1\end{pmatrix}M_{N+2}\begin{pmatrix}1 & 0\\ −w^2 & 1\end{pmatrix} = M_N`.
+  - The prefactor is `(2 − y^2)(2 − w^2) = −c^2`.
+  - So `G(X ∪ \{a, −a\}) = −c(a)^2G(X)` falls out of the hole-vector calculus.
+- For a general pair the main term is `(2 + y_ay_b)(2 + w_aw_b)\big[G(X') + \tfrac{2(x_a + x_b)^2}{x_ax_b}Q_1(Y')Q_1(W')\big]`, plus terms linear and quadratic in `σ_Y, σ_W`.
+
+**29.6 Reading** `[D]`.
+- The three-point model has the full anatomy of the certificate:
+  - an exact expansion into product terms, valid at every level (29.1–29.2);
+  - a sieve that is a theorem;
+  - a tree formula in characteristic 2 (29.3);
+  - ties only between sibling clusters, which resolve into virtual configurations built from displacements and cluster sums (29.4).
+- What closes the model is a **sibling-tie lemma**: the virtual triangles produced by a tie never cancel completely, and their excess stays below
+  `n`. `[T]` In the data the excess is at most `28`, far below `n ≥ 32`, so no resonance occurred.
+- The same lemma, with virtual five-point committees, is what (Z1) and (E) need for the certificate itself.
+- `[T]` `s_{21}(Y)` and `s_{21}(W)` were nonzero on all `1148` chiral sets tested, and `v(s_{21}(Y)) = v(s_{21}(W))` throughout (`τ_0`-conjugate).
+
+*The prize is not proved.*
