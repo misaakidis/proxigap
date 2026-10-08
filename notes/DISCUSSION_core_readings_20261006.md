@@ -3929,3 +3929,71 @@ Harness: `experiments/o026gk_level_free.py` (about `30` s). Scratch run, not com
 - (R) says that a shape's cascade never outruns the resolution budget of its own level.
 
 *The prize is not proved.*
+
+## 45. Exterior jets: the couple law, the pigeonhole, and the Lucas stacking rule `[P]` / `[T]` / `[X]`
+
+*This lane, 2026-10-08, with the parallel lane's (R′) data, stacked-twin observation and gate. This section supplies the top-octave pieces of the
+induction of the organising note, "The induction". Harness: `experiments/o026gl_exterior_jets.py` (about `1` s).*
+
+**45.0 Correction to §44.5** `[X]`.
+- As stated, (R) (`e_n(K) ≤ n − ν_{\max}`) fails for configurations with two or more couples. In exact scans at `n = 64` and `128` the excess passes
+  `n − ν_{\max}` by up to `72`, and passes `n` by up to `16`:
+  - `[41, 69, 73, 85, 101, 117, 125]` at `n = 64` has excess `n + 16`;
+  - `[41, 53, 57, 65, 69, 105, 121, 133, 245]` at `n = 128` has excess `n + 8`;
+  - `G ≠ 0` in every case.
+- With at most one couple, (R) holds in every case and equality is attained.
+- The corrected target (parallel lane, `[T]` with negative slack in every exact case at `n = 64` and `128`, including couple-rich sets) is
+  > **(R′)** `v(G) ≤ 4N + n + E_{\min} + κ(j) + (n − ν′_{\max})`.
+  - `κ(j) = \tfrac n2·\{0, 1, 2, 4, 6\}[j]` is the pigeonhole cost of the couple slots (§40.3, and 45.2 below). Here `j` is the minimum, over the cheapest
+    committees, of the number of couples a committee splits (one member in, its partner out).
+  - `ν′_{\max}` is the deepest pair that is not a couple.
+  - (R′) implies `G ≠ 0`.
+
+**45.1 The exterior jet** `[P]`.
+- For a cluster `L` put `E(L) := \bigwedge_{x∈L}(1 + r(x)) ∈ Λ(\mathbb C^5)`, with `r = (c, 1/x, 1, x, 1/c)`.
+- Its degree-`5` part is the committee sum with every weight set to `1`: `Λ^5E(X) = Σ_{|S|=5}\det(B_S)·\mathrm{vol}`.
+- **Merging is a wedge:** `E(L ∪ R) = E(L) ∧ E(R)`, with `L` ordered before `R`. The allocations of committee members between the children are the bidegrees, so
+  allocation ties need no separate treatment.
+- At a cluster centre `c`, with Hasse rows `ρ_m = D^{(m)}r(c)`, the `Λ^j` coefficients of `E(L)` are subset sums of alternants. Their leading digits are the counts of
+  minimal-energy `j`-subsets mod `2` (for `j = 1`, the mass `|L|`), products of binomial coefficients over the subtree (Lucas).
+  - For example, the coefficient of `ρ_0 ∧ ρ_1` is `Σ_{s<t}(z_t − z_s)`, and different subsets sit at different depths.
+- This is the exterior version of `∏(1 + tx) = Σe_jt^j` (parallel lane).
+
+**45.2 The couple law and the pigeonhole** `[P]`.
+- With `ε = 1 − i` (a half-carry), `o_a = (0, i/a, 0, a, 0)` and `e_a = i(c, 0, 0, 0, 1/c)`:
+  > **`(1 + r(a)) ∧ (1 + r(ia)) = 1 − ε\,(1 + r(a)) ∧ o_a − ε^2\big[(1 + r(a)) ∧ e_a − i\,r(a)\big]`**.
+- A couple costs one half-carry, and carries its dipole `o_a`, whether it supplies one member (`Λ^1`) or both (`Λ^2`). At a full carry `ε^2 = −2i` it
+  carries its quadrupole `e_a` and the term `i r(a) = 2r(a)/ε^2`.
+- **Pairs.** `o_a ∧ o_c = i(c/a − a/c)\,e_{1/x} ∧ e_x`, of valuation `2ν(a, c)`. This is §40.4's `Δ_{oo}`.
+- **Triples.** Any three dipoles wedge to `0`, and so do any three quadrupoles, since each spans a `2`-plane. So the third couple pays `ε^2` and the fifth
+  pays the carry term. That gives `κ(j)`.
+- *Kid version.* A couple is "one, minus half a carry times its dipole, minus a whole carry times its quadrupole and itself". Only two dipoles fit in the plane.
+
+**45.3 Eighth-turn siblings** `[P]` identity, `[D]` reading.
+- For `c = ζ_8^ma` (`m` odd), `c/a − a/c = ζ_8^m − ζ_8^{−m}` has valuation `n/2`. So the dipoles of sibling couples are parallel to order `ε`, and wedging them costs
+  one more half-carry.
+- *Reading* of §42's `3n/4`: the whole-couple committees cost `n/4` more than the cheapest, and the siblings' parallel dipoles add `n/2`. The window H1/H2 sits on top of that.
+
+**45.4 The Lucas stacking rule** `[P]`.
+- **Hasse translation:** `ρ_m(c_2) = Σ_k\binom{m+k}k h^kρ_{m+k}(c_1)`, with `h = c_2 − c_1`. Hence
+  > `ρ_m(c_1) ∧ ρ_m(c_2) = Σ_{k≥1}\binom{m+k}k\,h^k\,ρ_m ∧ ρ_{m+k}`.
+- By Lucas, `\binom{m+k}k` is odd iff `k \,\&\, m = 0`, so the first odd term is at **`k = 2^{v_2(m+1)}`**, the lowest zero bit of `m`. The even terms before it carry a
+  factor `2` and sit at `n + kν` or deeper.
+- So **two twins stacked at Hasse order `m` cost `2^{v_2(m+1)}·ν`**, while `2^{v_2(m+1)}ν < n + ν`:
+  - `m = 0` costs `ν` (the swap law, §39.2);
+  - `m = 1` costs `2ν` (the parallel lane's mutual-pull cancellation, `−1/d^2 + 1/d^2 = 0`);
+  - `m = 2` costs `ν`, and `m = 3` costs `4ν`.
+- This is the candidate one-line form of the local merge lemma (L): **the cost of a merge is the chord times the lowest zero bit of the Hasse order.**
+
+**45.5 Status** `[C]`.
+- **Proved.**
+  - The exterior jet and its wedge merge (45.1).
+  - The couple law and the pigeonhole (45.2).
+  - The siblings' parallel dipoles (45.3).
+  - The Lucas stacking rule (45.4).
+- **Open.**
+  - (R′) as a theorem: that the merge costs, summed over the tree with `κ(j)` for the couples, stay below `n − ν′_{\max}`, and that at equality the carry does
+    not cancel.
+  - The window at the top octaves, for families beyond the coarsest anomaly shape (§44).
+
+*The prize is not proved.*
