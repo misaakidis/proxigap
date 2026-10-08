@@ -3453,3 +3453,74 @@ step are theirs). Uses §32 (`G = i^{N+1}∏c\,\mathrm{Pf}_4(W)`, `W(y, w) = −
   - the many-dial version of the twin argument (§37.5).
 
 *The prize is not proved.*
+
+## 39. Twins and seats: the merge law for `G`, and the swap law for tied committees `[P]` / `[T]` / `[C]`
+
+*This lane, 2026-10-08. The merge law is credited to both lanes, and the parallel lane's moment reading and couple weights are marked. Uses the committee form
+and the five-point lemma of §38. Harness: `experiments/o026gf_swap_law.py`, about `2` s. It asserts (1) numerically at `N = 1, …, 9`, and (2) and (3)
+exactly in `\mathbb Z[ζ_{128}]` on four sets at `n = 64`. `[T]` = exact scratch runs, not committed: `swap/swaplaw.py`, `pull2.py`, `chordlaw.py`. This
+section supplies skeleton step 2.5.*
+
+**39.1 The merge law for `G`: an antipodal pair spins freely** `[P]` (both lanes).
+> **`G(X ∪ \{a, −a\}) = −(a^2 + a^{−2})^2\,G(X)`** for every `N`.
+
+- *Proof.*
+  - For an antipodal pair, `y_{−a} = −y_a` and `w_{−a} = −w_a`.
+  - The `±` pair law of the Pell ladder (§28) gives `q(Y ∪ \{±a\}) = (2 − y^2)L(y^2)q(Y)` with `L(t) = \begin{pmatrix}1&0\\−t&1\end{pmatrix}`, and the same with `w`.
+  - The middle matrix moves from `M_N` to `M_{N+2}`: `M_N = \begin{pmatrix}2(N−1)&1\\1&0\end{pmatrix}`, and
+    `L(y^2)^TM_{N+2}L(w^2) = \begin{pmatrix}2(N+1) − y^2 − w^2&1\\1&0\end{pmatrix} = M_N`, because **`y^2 + w^2 = 4`**.
+  - Hence `G' = (2 − y^2)(2 − w^2)G = (y^2w^2 − 4)G = −(a^2 + a^{−2})^2G`. ∎
+- *Reading.*
+  - `y^2 + w^2 = 4` is Pythagoras for the pair's two projections (`2\cos θ`, `−2\sin θ`).
+  - The pair can be turned to any angle and `G` changes only by the factor `−(2\cos2θ_a)^2`.
+  - At `N = 3`, `G ≡ 0`, so every five-point set containing an antipodal pair is a zero. This is one reason admissibility excludes antipodes.
+- The committee form of §38 does not see this law for `G`: a committee containing both `a` and `−a` has `G(S) ≠ 0`, and the vanishing is collective. The Pell form
+  sees it at once.
+
+**39.2 The swap law: twin committees differ by one member's distance polynomial** `[P]` / `[T]`.
+- **Setting.** Take `S = S_0 ∪ \{s\}` and `S′ = S_0 ∪ \{s′\}`, two cheapest committees, where `s′` is the **twin seat** of `s`: `ν_{ss′} > ν_{st}` for every
+  `t ∈ S_0`. Then `E(S) = E(S′)`. Let
+  > `f(z) := ∏_{t∈S_0}(z − x_t)`, the distance polynomial of the other four members, and `e := v\big(f(x_{s′}) − f(x_s)\big) − v\big(f(x_s)\big)`.
+- **Statement.** If `e < \min(ν_{ss′},\ n − ν_{\max})`, then the pair's leading coins cancel and leave exactly `e`:
+  > **`v(T_S ± T_{S′}) = v(T_S) + e`** for either sign.
+- *Proof.*
+  - In the committee term of §38.4, write `G(S) = ±R(S)P_{\rm mono}(S)∏_Sc` with `P_{\rm mono}(S) = 2i∏_{S}(x + x)/∏_Sx^2`.
+  - Collect the chords. The `+`-chords touching `S` change only through the outsiders, and the `−`-chords of `S × S^c` give `f`. Hence
+    > `T_{S′}/T_S = ±\dfrac{f(x_{s′})}{f(x_s)}·\dfrac{R(S′)}{R(S)}·\Big(\dfrac{x_s}{x_{s′}}\Big)^2·∏_{u∉S∪S′}\dfrac{K(s, u)}{K(s′, u)}`.
+  - Then bound each factor:
+    - `K(s,u)/K(s′,u) − 1 = 2x_u(x_s − x_{s′})/\big((x_s + x_u)(x_{s′} − x_u)\big)` has valuation `n + ν_{ss′} − ν_{su} − ν_{s′u} ≥ n − ν_{\max}`;
+      the bound holds in all three ultrametric cases, including an outsider `u` closer to `s` than `s′` is;
+    - `(x_s/x_{s′})^2 − 1` has valuation `≥ 2ν_{ss′}`;
+    - for `R = N/∏(1 + x^4)`, the hole factor moves by `π^{4ν_{ss′} − 4}`. Expanding `N` around a member of `S_0` (§38.5),
+      `s_μ(z′) − s_μ(z)` has valuation `≥ ν_{ss′} + 4(|μ| − 1)`, and `v(C_μ) ≥ 24 − 4|μ|`. So `R` moves by at least `π^{ν_{ss′}}`.
+  - So `T_{S′}/T_S = ±(1 + δ)(1 + O(π^{\min(ν_{ss′}, n − ν_{\max})}))` with `v(δ) = e`. Since `e < n`, both `1 − (1 + δ)` and `1 + (1 + δ)` have valuation `e`. ∎
+- **The first-order case** `[P]`.
+  - If an odd number of the other members sit at the nearest level `ν_{\rm near}(s)` from `s`, then `e = ν_{ss′} − ν_{\rm near}(s)`.
+  - *Proof.* `f(x_{s′})/f(x_s) = ∏_t(1 + ε/(x_s − x_t))` with `ε = x_{s′} − x_s`. The nearest terms are `π^{ν_{ss′} − ν_{\rm near}}` times units `≡ 1`, and there is an odd number of them.
+  - Since `ν_{ss′} − ν_{\rm near} ≤ ν_{\max} − 4 < n − ν_{\max}`, the condition of the statement holds.
+- **Picture.** Slide one committee member to its twin seat. The tie breaks by how much that member's product of distances to the other four
+  changes, and at first order this is its displacement times the pull `Σ_t1/(x_s − x_t)` of the nearest members.
+- `[T]` Beyond the proved range the same formula holds exactly on every non-couple twin swap (`116/116` at `n = 64`) and every twin swap at `n = 32`
+  (`420/420`). On couple swaps at `n = 64` it holds `142/152`; the `10` misses predict `48`–`64`, past the weights' horizon `n − ν`.
+- **Moments** (parallel lane). `\deg f = 4`, so a member's alternative seats in a subtree `L` are seen only through the first four moments of `L` about its centre:
+  `Σ_{ℓ∈L}f(x_ℓ) = Σ_{m≤4}D^{(m)}f(x_c)\,p_m(L − x_c)`. An even count kills `m = 0`. If the moments `p_1, …, p_4` of `L` all cancel deeply, only the `m = 0` term `|L|·f(x_c)` remains: a carry of valuation `n·v_2|L| + v(f)`.
+- **Couples at the horizon** (parallel lane). For a couple, `K(a, ia) = −i` exactly. So the twin committees `S ∋ a` and `S′ ∋ ia` carry the couple weights
+  `+i` and `−i`, and their ratio is exactly `−1`.
+  - A couple swap is therefore a quarter-turn difference `T(a) − T(ia)`.
+  - Two of them give `(1 − i)^2 = −2i`, one carry: the Eisenstein identity of §36.3, met committee by committee.
+
+**39.3 The cascade, and what remains** `[D]` / `[C]`.
+- An even number of cheapest committees comes from independent seat choices, one member among the leaves of a subtree. Summing over one choice is
+  a finite difference of that member's `f`, and the swap law gives its excess.
+- Two competitions remain:
+  - stacked choices across several members, where the excesses add while they stay below the horizon;
+  - the next-cheapest committees, which enter at `E_{\rm next} − E_{\min}`.
+- **Corollary** `[P]`. If the cheapest committees are a single twin pair in the first-order case, and every other committee costs more than `E_{\min} + e`,
+  then `v(G) = 4N + n + E_{\min} + e`. In particular `G ≠ 0`.
+- **Open** (skeleton item 1).
+  - Bound the stacked excess below `n − ν_{\max}`, or else locate it on a twin overlap.
+  - The couple calculus at the horizon is the parallel lane's next step. The twin count of §37.5 is the layer at infinity for each fixed coarse shape
+    (parallel lane's reframing).
+  - The prize level must be carried by the cascade itself.
+
+*The prize is not proved.*
