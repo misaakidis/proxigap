@@ -3724,3 +3724,61 @@ supplies the couple part of skeleton step 2.5.*
   i.e. the leading coefficient over the relevant subfield approaches its torsion cosets only to bounded depth.
 
 *The prize is not proved.*
+
+## 42. The coset law of the anomalies: the cascade stops at one carry `[T]` / `[P]` / `[C]`
+
+*This lane, 2026-10-08, gated by the parallel lane, whose H1/H2 table of §41.7 this section explains. Coarsest anomaly shape:
+- sibling couples `A = \{a, ia\}` and `C = \{c, ic\}` with `c = ζ_8^ma`;
+- lone point `x_0 = ζ_{16}^qa` (`q, m` odd);
+- root couple `B = \{b, ib\}`;
+- `N = 7`.
+
+*Excess* means `v(G) − (4N + n + E_{\min})`. Harness: `experiments/o026gi_coset_law.py` (about `5` s). `[T]` = exact scratch runs in `\mathbb Z[ζ_{2n}]`, not committed:
+`coset/coset_tail.py`, `tie_only.py`, `tie_parts.py`, `oo_symbolic.py`.*
+
+**42.1 H1 is a torsion coset** `[P]`.
+- `k_B − k_0 ≡ 12 \pmod{16}` ⇔ `k_B + 3k_0 ≡ 0 \pmod{16}`, since `4k_0 ≡ 4`. Equivalently, `b·x_0^3 ∈ μ_{n/8}`.
+- For this shape `v := v_2(k_B + 3k_0) ≥ 3` always. So `ℓ := v(b x_0^3 − 1) = 2^v` measures how close the root couple is to the coset `b = x_0^{−3}`,
+  and H1 is the statement `ℓ ≥ 16`.
+- This removes the "moving multiplier" of §41.7. Measured against `a` instead of `x_0`, the same coset looks like `×5` at `n = 64` (where
+  `k_0 ≡ k_A + 8 \pmod{16}`) and like `×13 ≡ ×(−3)` at `n = 128` (where `k_0 ≡ k_A`).
+
+**42.2 The coset law** `[T]`. Exact on `50` configurations: `n = 128, 256, 512`, the three H2 shapes `(q, m) = (9, 7), (3, 1), (5, 3)` and the non-H2
+control `(9, 1)`, with `v` from `3` to the exact coset. The excess is
+> **`3n/4 + [\mathrm{H2}]·\min(2ℓ − 8,\ n/4)`**.
+
+- At `v = 3` (H2 without H1) this gives `+8`, the parallel lane's middle entry.
+- The tie then deepens by twice the closeness to the coset, minus `8`, until the total excess reaches `n`, one carry. There it stops.
+- On the exact coset the excess is exactly `n` and `G ≠ 0`. That coset is one dial with `ψ ≢ 0`, so §37.5's twin count also closes it for every large
+  `n`. The two routes are consistent.
+- The law fails at `n = 64`, where the rungs (`n/8 = 8`) are too short to separate the terms; §41.7's table covers `n = 64`.
+
+**42.3 Anatomy** `[T]`.
+1. **The `A ↔ C` tie alone carries the excess.** For `N = 7` it is exactly `\det B_{S_A} + \det B_{S_C}` (§40.5). Its excess equals that of `G` in every case
+   tested.
+   - Every five-point committee contains at least one whole couple (checked by hand, parallel lane).
+   - The cheapest committees, with `E = n + 24`, are the whole couple `B`, one point of `A`, one point of `C` and `x_0`. They form the family with two
+     couple slots.
+   - The tied committees `\{x_0\} ∪ A ∪ B` and `\{x_0\} ∪ C ∪ B` cost `n + n/4 + 24`, that is `n/4` more.
+   - **So the anomaly is a next-cheapest family competing with a cheapest family that is pinned at the carry.**
+2. **Two of the parts of §40.4 meet.**
+   - The `(1−i)^2Δ_{oo}` and `(1−i)^3Δ_{oe}` parts of the tie each sit at `3n/4`.
+   - Under H2 they meet and cancel down to `2ℓ − 8`.
+   - Without H2, the `oo` part carries `2ℓ − 8` on its own, but the `oe` part sits alone at `3n/4`, so the total stays `3n/4`.
+3. **The saturation at `n` is the two-slot family.** The family that takes one point from each of `A` and `C`, with two couple slots, sits exactly at the
+   carry level, as the pigeonhole of §40.3 predicts. It takes over when `2ℓ − 8` reaches `n/4`.
+4. **The coset is not an exact zero.** Symbolically, the `oo` tie has no factor `y − 1`, with `y = b x_0^3`. The `2ℓ − 8` is a `2`-adic near-double root: the
+   constant and linear Taylor terms at `y = 1` are `2`-adically deep, and only the quadratic one is shallow.
+
+**42.4 Reading** `[D]` / `[C]`.
+- At infinity (the char-`2` limit) the torsion coset `b x_0^3 = 1` behaves as a double zero of the leading form, so there the tail would grow without
+  bound, like `2ℓ`.
+- At the bound, two things stop it: the rung corrections (the eighth-turn rung `n/4`) and the two-slot family at one carry.
+- `[T]` So in this family (`n = 128`–`512`, three shapes) the cascade never passes one carry. This is §36.4's resonance seen exactly: the carry row never equals the first row turned by `i`.
+- `[C]` The general claim one would want: **the cascade stops at the carry**, with the excess at most `n`.
+
+**42.5 Open** `[C]`.
+- A proof of the law: the Taylor coefficients of the tie at `y = 1`, as elements of `\mathbb Q(ζ_{16})[a]`, together with their valuations.
+- The general statement: in every shape the tie is bounded by one carry, the depth at which a family with two couple slots enters.
+
+*The prize is not proved.*
