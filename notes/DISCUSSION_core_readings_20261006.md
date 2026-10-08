@@ -3192,3 +3192,142 @@ locate the resonance of §26.5.
 - **Open.** The criterion of 36.4 for chiral sets. It needs the leading unit of `P_{\rm mono}` in tone form, compared with the root cross-kernel (§35).
 
 *The prize is not proved.*
+
+## 37. The two-point reduction: the certificate as a pair sum, and the holes as one coordinate `[P]` / `[T]` / `[C]`
+
+*This lane, 2026-10-08, reviewed by the parallel lane (proof of 37.1 in Cauchy–Binet form, zero row sums, the `D_4` table, the wall caveat and the twin
+step are theirs). Uses §32 (`G = i^{N+1}∏c\,\mathrm{Pf}_4(W)`, `W(y, w) = −2iE_2`) and §35.*
+
+*Notation.*
+- `E_2(Y) := P_1(Y)P_{−1}(Y) − 1 = |Σ_{y∈Y}y|^2 − 1` is the centroid excess.
+- `R = DKD` is the alternating matrix of §30, with entries `R_{ab} = K_{ab}/(κ_aκ_b)`, so that `W(f, g) = f^TRg`.
+- `X_a := x_a^4` and `T_a = 1 + X_a`.
+
+*Checks.*
+- Harness: `experiments/o026gd_two_point.py`, about `30` s. It asserts the identities numerically at `N = 5, 7, 9` and exactly in `\mathbb Z[ζ_{64}]`, and
+  re-runs one slice of the census of 37.5.
+- `[T]` = exact scratch computations in `\mathbb Z[ζ]`, not committed: `forces.py`, `levels2.py`, `nodes.py`, `nodepairs.py`, `famscan.py` (`11` min).
+
+**37.1 The two-point reduction** `[P]`.
+> **`G = 2i^N\sum_{a<b}R_{ab}\,E_2(X∖\{a,b\})\,\big(c_4(x_a) − c_4(x_b)\big)\prod_{j≠a,b}c(x_j)`**,  `c_4 = x^4 + x^{−4}`.
+
+- *Proof* (the Cauchy–Binet form is the parallel lane's).
+  - `\mathrm{Pf}_4` is bilinear in its `c` and `1/c` borders. So `\mathrm{Pf}_4(c, 1/c, y, w) = Σ_{a,b}c_a(1/c)_b\,\mathrm{Pf}_4(δ_a, δ_b, y, w)`.
+  - By the Pfaffian Cauchy–Binet formula, `\mathrm{Pf}_4(V^TRV) = Σ_{|S|=4}\det(V_S)\,\mathrm{Pf}(R_S)`. With `V = (δ_a, δ_b, y, w)` only `S = \{a, b, c, d\}`
+    survives, and `\det V_S = y_cw_d − y_dw_c`.
+  - Schur's Pfaffian gives `\mathrm{Pf}(K_S) = ∏_{S}K`. Splitting `κ_c = κ'_cK_{ca}K_{cb}`, with `κ'` taken in `X∖\{a,b\}`, gives
+    `\mathrm{Pf}(R_S) = R_{ab}\,R'_{cd}`. The sign is `+1`: `K_{ac}/K_{ca} = −1` occurs twice.
+  - Hence `\mathrm{Pf}_4(δ_a, δ_b, y, w) = R_{ab}\,W_{X∖ab}(y, w)`.
+  - `X∖\{a,b\}` has an odd number of points, so §32 gives `W_{X∖ab}(y, w) = −2iE_2(X∖ab)`.
+  - Finally `c_a/c_b − c_b/c_a = (c_a^2 − c_b^2)/(c_ac_b)` and `c^2 − 2 = c_4`. ∎
+- `[T]` Checks.
+  - The ratio to the Pell-ladder `G` is `1` to `10^{−13}` at `N = 5, 7, 9`.
+  - The parallel lane's independent check: `≤ 5·10^{−11}` at `N = 5, …, 11`, with generic points off the circle.
+  - The reduction reproduces `v(\mathrm{Pf}_4)` exactly in `\mathbb Z[ζ]` on four sets.
+- **Zero row sums** `[P]` (parallel lane). For odd `N`, `Σ_{b≠a}R_{ab} = 0` for every `a`.
+  - *Proof.* `Σ_{b≠a}K_{ab}/κ_b` is the sum of the residues at the `x_b` of `f(t) = (x_a − t)/\big((x_a + t)\,2t\,ρ(t)\big)`.
+  - At `t = −x_a` the pole is cancelled by the zero of `1/ρ`, and at `t = x_a` there is no residue.
+  - At the ends, `ρ(0) = −1` and `ρ(∞) = 1`, so `\mathrm{Res}_0f = −\frac12` and `\mathrm{Res}_∞f = +\frac12`.
+  - So the sum is `−(\mathrm{Res}_0 + \mathrm{Res}_∞) = 0`. ∎
+  - Consequently a pair function of gradient form `g_a − g_b` is invisible, and the pair sum is a difference operator.
+  - This is why the pair terms (valuation about `100`) cancel down to `\mathrm{Pf}_4` (about `200`): the `2`-adic leading term is a higher difference, not
+    a single pair.
+- **Trigonometric form.** For `x = e^{iθ}`, each pair contributes three factors, and the remaining `\prod_{j≠a,b}2\cos2θ_j` are the hole factors of the
+  other points:
+  - its Cauchy weight `R_{ab}`, built from `K_{ab} = i\tan\frac{θ_a − θ_b}2` and the same tangents to the other points;
+  - the centroid excess `|Σ_{j≠a,b}e^{iθ_j}|^2 − 1` of the other points;
+  - `2(\cos4θ_a − \cos4θ_b)`.
+- This is the first step of the Laplace expansion behind the five-point reduction (§32.4), taken along the hole borders instead of all four.
+
+**37.2 Which pairs count: the dihedral chord** `[P]`.
+- `c_4(x_a) − c_4(x_b) = (X_a − X_b)(1 − 1/(X_aX_b))`. It vanishes exactly when `x_b` lies in the `D_4`-orbit of `x_a`.
+  - `X_a = X_b` is a rotation partner. For chiral sets this is a **couple** `\{x, ±ix\}`.
+  - `X_aX_b = 1` is a **mirror pair** `x_b = ε/x_a` with `ε ∈ μ_4`: the real and imaginary axes and both diagonals.
+- So the certificate is a sum over pairs of points in **different** `D_4`-orbits. `\cos4θ` is the basic invariant of the square, and it weights each pair by
+  its chord.
+- *The `D_4` character, factor by factor* (parallel lane).
+  - `R_{ab}` is `A_2`: invariant under the quarter turn and odd under every reflection.
+  - `E_2` and `c_4(x_a) − c_4(x_b)` are `A_1`.
+  - `∏_{j≠a,b}c(x_j)` is a product of `N − 2` copies of the `B_1` function `2\cos2θ`, an odd number, so it is `B_1`.
+  - So every pair term carries `B_1 ⊗ A_2 = B_2`, the character of §36.0, and the selection rule holds pair by pair.
+- For chiral sets there are no mirror pairs, and couples are the only pairs that drop out.
+  - The sum tone `t_{k_a+k_b}` has valuation `2`.
+  - `1 − X_aX_b` is its fourth power, folded twice (`2 → 8`, the hole row of §36.2), so it has valuation exactly `8` for every pair.
+
+**37.3 The holes enter through one coordinate** `[P]`.
+- Set `𝔓_{ab} := 2iR_{ab}E_2(X∖ab)\,(x_a^2/x_b^2 − x_b^2/x_a^2)`. It is symmetric in `a, b`, and is the `λ → ∞` limit of the pair term.
+  - **The hole-free Pfaffian of §35.3 is a pair sum: `𝔓 = Σ_{a<b}𝔓_{ab}`**, each pair carrying the centroid excess of the other `N − 2` points.
+- Let `u := (1 − x^4)/(1 + x^4) = −i\tan2θ`, the Cayley coordinate of the fourth power. Then the hole factor of a pair is
+  `(1 − X_aX_b)/(T_aT_b) = (u_a + u_b)/2`, and
+  > **`\mathrm{Pf}_4 = Σ_{a<b}𝔓_{ab}\,\dfrac{u_a + u_b}2 = \tfrac12Σ_au_aσ_a`**,  `σ_a := Σ_{b≠a}𝔓_{ab}`,  while  `𝔓 = \tfrac12Σ_aσ_a`.
+
+  The hole-free part is the total of the pair "forces" `σ_a`. The certificate is their moment in the coordinate `u`.
+  - Seen from the hole `X = −1`, `u` is the shadow of the point `X` cast on a fixed line. So `\mathrm{Pf}_4 = 0` exactly when the force-weighted mean
+    shadow sits at the foot `u = 0` (when `𝔓 ≠ 0`).
+- *Symmetry.* `u` is invariant under the quarter turn and odd under every reflection `x ↦ ε/x`. This is the sign character of `D_4`, and it is why mirror pairs drop out.
+- *Equivalent forms.*
+  - `\mathrm{Pf}_4 = Σ_aσ_a/T_a − 𝔓`.
+  - Since `1/T(x) = −\frac14Σ_hh/(x − h)`, this is `\mathrm{Pf}_4 = −\frac14Σ_hh\,Φ(h) − 𝔓`, where `Φ(z) = Σ_aσ_a/(x_a − z)`. The four holes read the
+    Cauchy potential of the forces.
+  - `[T]` All checked to `10^{−13}`.
+- **The rotation polynomial, explicitly.**
+  - `𝔓_{ab}` and `σ_a` are rotation invariant, and `u_a(μX) = (λ − X_a)/(λ + X_a)` with `λ = μ^{−4}`. So `\mathrm{Pf}_4(μX) = F_X(μ^{−4})` with
+    > `F_X(λ) = 𝔓 − Σ_aσ_a\,\dfrac{X_a}{λ + X_a}`,
+
+    which equals the certificate with the holes moved to `x^4 = −λ` (`[T]` `10^{−15}`). With `∏c` restored, this is §33.3's `p_Ω`.
+  - Couples share `X`, so `F` has one pole per **fourth-power node**. Grouping by nodes, `\mathrm{Pf}_4 = \frac12Σ_Ju_Js_J`, where `s_J` is the force on node
+    `J`. Pairs inside a node contribute nothing (`𝔓_{ab} = 0` for a couple).
+  - For `m` couples and a lone point, `N = 2m + 1` points give only `m + 1` nodes, the fewest possible. These maximally coupled sets are where the anomalies
+    of §26.5 live.
+
+**37.4 The anomaly in node form** `[T]` (`nodes.py`, `nodepairs.py`; the two anomalies of §35.5, `n = 64`).
+- **Shape.** Siblings `A, C`, the lone point `x_0`, and the root couple `B` give four nodes.
+- **Node-pair interactions** `𝔓_{JL} = Σ_{a∈J,b∈L}𝔓_{ab}` (relative valuations, the same in both sets):
+  - `𝔓_{AB} = 𝔓_{CB}` at `152` (each the sum of four pair terms at `96`);
+  - `𝔓_{A0} = 𝔓_{C0} = 𝔓_{B0}` at `168`;
+  - `𝔓_{AC}` at `224`.
+- **The cascade.** Write `\mathrm{Pf}_4 + 𝔓 = Σ_{J<L}w_{JL}𝔓_{JL}`, with `w_{JL} = 1/T_J + 1/T_L` of valuation `4ν_{JL} − 8`.
+  - The two root terms `w_{AB}𝔓_{AB}` and `w_{CB}𝔓_{CB}` tie at `160` and cancel.
+  - What is left meets `w_{0B}𝔓_{0B}` at `176`, then the sibling terms `w_{A0}𝔓_{A0}` and `w_{C0}𝔓_{C0}` at `192`, then `𝔓` at `200`.
+  - The whole sum cancels to `\mathrm{Pf}_4` at `256` and `232`.
+  - Every tie is between two terms exchanged by the sibling swap `A ↔ C`, or is a step where a weight becomes uniform. This is §26.5's pair of fat committees
+    `\{x_0\} ∪ A ∪ B` and `\{x_0\} ∪ C ∪ B`, now as edges of a four-node graph.
+
+**37.5 Where the accidents come from: overlap with the `×5` image** `[P]` structure, `[T]` census, `[C]` the general claim.
+- **The coarsest anomaly family has two dials.**
+  - In §26.5's shape at level `n`, the sibling couples sit inside `αμ_8` and the lone point inside `αμ_{16}`, because their offsets are `n/4` and `n/8` in the
+    exponent. The root couple is `αβ\{1, ±i\}` with `β` a primitive `n/2`-th root.
+  - So `X = α(Ω_0 ∪ β\{1, ±i\})`, where `Ω_0` comes from a finite list that does not depend on `n`.
+  - By the degree bound of §33.3 (degree `≤ N` in `α^4`) and the exponent range `[−4, 4]` of every `x_j` in `G`,
+    > `G = α^{−2N}\,Φ_{Ω_0}(β, α^4)`, with `Φ_{Ω_0}` a fixed Laurent polynomial over `\mathbb Q(ζ_{16})`.
+- `[T]` **Exhaustive census at `n = 64`** (`16384` sets of this shape, `famscan.py`).
+  - Every deep tie (excess `≥ 24` over the leading law of §35.4) has `B = ±J^5` for a sibling couple `J`, up to the couple's quarter turn: the root couple is
+    the `×5` Galois image of a sibling couple.
+  - That coset carries all `4096` deep ties, with excess `24, 32, 48, 56, 64` in proportions `8 : 4 : 2 : 1 : 1`. No deep tie lies off it.
+  - `×5` fixes `i`, so it fixes the coefficients of `G`, and it sends each hole to its antipode. An anomaly is a configuration that overlaps its own
+    hole-swapped twin.
+- **On the overlap coset there is one dial**, and the collision argument closes it `[P]`.
+  - The coset is `β ∈ εα^4`, with `ε ∈ μ_8` fixed by `Ω_0` and the couple's orientation. So `G = α^{−2N}ψ(t)` with `t = α^4` and `ψ(t) = Φ_{Ω_0}(εt, t)`.
+  - `ψ ≢ 0`, since the valuations are finite.
+  - Its exponents span at most `N + 16`: `t` enters with degree `≤ N`, and `β` enters only through the two root-couple points, each with exponents in `[−4, 4]`.
+  - If `ψ(t) = 0` at a primitive `m`-th root, every conjugate `t^c` with `c ≡ 1 \pmod{16}` is a root too, since these fix `Ω_0` and `ε`. That gives `m/16`
+    distinct roots, so `m ≤ 16(N + 16)`.
+  - So for `N = 7` the coset is zero-free at every level `n ≥ 1024`. The levels `64, …, 512` are a finite check (`64` is done).
+  - In words: a fixed polynomial cannot vanish on a whole Galois orbit of twins once the orbit outnumbers its degree.
+- **The whole two-dial family** `[C]`, a route (parallel lane): the Tate / Beukers–Smyth step.
+  - Take `c = 1 + m/2`. It is `≡ 1 \pmod{16}` once `n ≥ 64`, and `σ_c(β, t) = (−β, −t)`.
+  - So the `m/16` twins lie on both `Φ(β, t) = 0` and `Φ(−β, −t) = 0`.
+  - If the two curves share no component, Bernstein–Kushnirenko bounds their intersection by `2\,\mathrm{Area}(\mathrm{Newt}\,Φ) ≤ 32N`. Hence `m ≤ 512N`,
+    and the rest is a finite check.
+  - If they do share a component, repeat with `c = 1 + m/4`, which acts as `(±iβ, ±it)`.
+  - In words: a curve and its half-turned copy meet in few points, while Galois produces too many twins.
+- **Reading** `[C]`.
+  - *The circle alone cannot finish* (parallel lane, §38). On the circle `G` is real up to a fixed phase and odd under `x ↦ 1/x`, so it vanishes on a whole
+    real hypersurface, and chiral grid points approach it as `n` grows.
+  - The mirror shapes are only the zeros forced by symmetry. Excluding every other zero is arithmetic.
+  - The prize level folds the waves of `G` onto `n` directions, so an accidental zero needs a whole Galois orbit of twins to fold together. With few dials
+    that cannot happen at large `n`.
+  - **What remains** is to show that deep collisions occur only on low-dimensional overlap cosets, i.e. that off them the char-`2` leading term of the
+    family does not degenerate.
+
+*The prize is not proved.*
