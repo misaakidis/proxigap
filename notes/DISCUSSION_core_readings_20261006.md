@@ -2900,3 +2900,85 @@ The tie mechanism of §31 is the tool in hand.
   cancellation stops before `v(2)`, and the tie theory of §31 applies.
 
 *The prize is not proved.*
+
+## 34. Forced zeros and accidental zeros: the dimension count, and what is left for chiral sets `[P]` / `[M]` / `[C]`
+
+*This lane, 2026-10-08, with the parallel lane's contributions marked. The bordered Cauchy matrix `M = [[K, B], [−B^T, 0]]` of §23.2. `N` points;
+the border has `5` functions spanning a space `V`. The Gram form `W` and its blocks `E_y = \{c, 1/c, y\}` and `E_w = \{c, 1/c, w\}` are those of §30.
+`[M]` = scratch checks, not committed: `alphabets.py` and `alphabets_if.py` (exact zero tests modulo two primes `p ≡ 1 \pmod{2n}`, `ζ` an
+element of order `2n`), and `three_summands.py`.*
+
+The zeros of the certificate split into two kinds:
+- **forced**, by a reflection symmetry, which is linear algebra valid at all complex points;
+- **accidental**, which is arithmetic and would need the points to be special.
+
+The first kind is now proved in general. The second is the content of (Core₂).
+
+**34.1 Forced zeros: a dimension count** `[P]`.
+- Let `ι` be a reflection of the circle, `x ↦ ε/x` with `ε ∈ μ_4`. For all four of them the Cauchy kernel is odd: `K(ιa, ιb) = −K(a, b)`.
+- Suppose `ι` maps the span `V` to itself, and split `V = V_+ ⊕ V_−` into even and odd parts.
+- **Theorem.** If all points but one form `ι`-pairs `\{a, ιa\}` and `\dim V_+ − \dim V_− − 1 > 0`, then `M` is singular with corank `≥ 2`, so
+  `\mathrm{Pf}(M) = 0`. With `5` border functions this means `\dim V_− ≤ 1`.
+- *Proof.* Look for kernel vectors `(u, β)` with:
+  - `u` odd across each pair (`u_{ιa} = −u_a`) and `0` at the lone point, giving `(N−1)/2` unknowns;
+  - `β` a border combination with `φ = Bβ ∈ V_+`, giving `\dim V_+` unknowns.
+
+  The equations are:
+  - `Σ_au_af(a) = 0` for `f ∈ V`. It is automatic for even `f`, so it gives `\dim V_−` equations.
+  - `(Ku)_x + φ(x) = 0` at every point. Since `K` is odd and `u` is odd, `(Ku)_{ιa} = (Ku)_a`, and `φ` is even. So the two equations of each pair
+    coincide, which gives `(N−1)/2` equations, plus one at the lone point.
+
+  The excess of unknowns over equations is `\dim V_+ − \dim V_− − 1`. A nonzero solution is a kernel vector of `M` (if `u = 0` then `Bβ = 0` on `X`,
+  so `β = 0` for `N ≥ 5`). An antisymmetric matrix of even size has even corank. ∎
+- **For our alphabet** `(c, 1/x, 1, x, 1/c)`:
+  - the real-axis reflection `x ↦ 1/x` has `V_− = ⟨w⟩` and the imaginary-axis reflection `x ↦ −1/x` has `V_− = ⟨y⟩`, both of dimension `1`. So these
+    pairings force `G = 0`: this is the "if" half of (Z), §28.5, now a counting statement;
+  - the diagonal reflections `x ↦ ±i/x` have `V_− = \{c, 1/c, x ∓ i/x\}`, of dimension `3`. So they never force anything, which explains why `±i`
+    mirrors never sufficed (§28.5).
+- `[M]` *Generalisation across alphabets* (`n = 32`, `N = 5`, `30` paired sets each, exact mod two primes).
+  - Vanish `30/30` on both pairings: `(c, 1/x, 1, x, 1/c)`, `(c, 1/x, 1, x, c^2)` and `(1/c, 1/x, 1, x, 1/c^2)`, all with `\dim V_− = 1`.
+  - Never vanish: `(x^2, 1/x, 1, x, x^{−2})` and `(x^3 + x^{−3}, 1/x, 1, x, x^3 − x^{−3})`, both with `\dim V_− = 2` and so excess `0`, and a control
+    without the dihedral symmetry.
+- The kernel this produces has an even border part, which is the reflection-invariant radical observed at the actual zeros (§30.3).
+
+**34.2 Accidental zeros: the arithmetic statement** `[D]`.
+- Over `\mathbb C` the zero set of `G` is a hypersurface, and most of its points have no symmetry. So "only mirror pairings give zeros" cannot be
+  linear algebra. It must use that the points are `2`-power roots of unity (§2's barrier).
+- This is the shape of Chebotarev's theorem. For prime-order DFT matrices there are no forced zeros and no accidental ones (Frenkel's descent mod
+  `1 − ω`). At `2`-powers forced zeros exist (cosets, mirrors), and (Core₂) is **"no accidental zeros"**.
+- Frenkel's derivative lemma fails in characteristic `2` exactly on the binomials `1 + x^{2^j} = (1 + x)^{2^j}` (the fold). The Lucas order formula and
+  the depth lemma (§25.5, §31.1, §33.1) are its replacements.
+
+**34.3 For chiral sets a block zero forces the cube identity** `[P]`.
+- Let `X` be chiral, and suppose `W` is singular with radical `R` (a `2`-plane in the span of `\{c, 1/c, y, w\}`).
+- Apply the quarter turn `τ_0` to the radical equations, using `W_{iX}(g, h) = W_X(g∘i, h∘i)`. Then `R` is stable under the `τ_0`-semilinear map
+  > `Θ: αc + β/c + γy + δw ↦ −τ_0(α)c − τ_0(β)/c − τ_0(δ)y + τ_0(γ)w`,
+
+  and `Θ` maps `E_y` into `E_w`.
+- So **if `R ⊂ E_y`, then `R = Θ(R) ⊂ E_y ∩ E_w = \mathrm{span}\{c, 1/c\}`**, and `R` is that plane.
+  - Then `W(c, ·) = 0`, and in particular `W(c, w) = −i\,s_{21}(Y) = 0` (§32): the cube identity holds.
+  - The same follows if `R ⊂ E_w`.
+- The parallel lane's (Z2′), `s_{21}(Y) ≠ 0` for chiral sets, is proved where the thin sieve is odd and in the solved tie classes (§29, §31), and
+  `[C]` in general.
+- Hence, for chiral sets, a zero of `G` must have a **straddling radical**: one that is neither in `E_y` nor in `E_w`. By Galois descent along `Θ` (Speiser's lemma, i.e. Hilbert 90 for the
+  `τ_0`-semilinear action of the cyclic group `⟨τ_0⟩` on `\mathbb Q(ζ)^4`) it is spanned by vectors `αc + β/c + γy + τ_0(γ)w` with `τ_0(α) = −α`, `τ_0(β) = −β`, `τ_0^2(γ) = −γ` and `γ ≠ 0`.
+
+**34.4 The two summands at leading order** `[M]` (`n = 64`, `N = 7`, `7` chiral sets).
+- With `\mathrm{Pf}_4 = S_A + (1 + τ_0)S_C` (§33.4):
+  - the parallel lane finds `S_A = 2iE_2^3(1 + O(π^8))` with `E_2 = |P_1|^2 − 1`, so `v(S_A) = n + 3v(E_2)`;
+  - in non-anomalous sets `v((1 + τ_0)S_C) = n + 4 + 2v(s_{21})` (`4/4`). The `4` is `v(c) = v(1 − ζ_{n/2})`.
+- At leading order both summands come from the hole-free Pfaffian `2i[s_{21}(X)s_{21}(X^{−1}) − E_2^2]` (the parallel lane, §35). `S_A` is its
+  `E_2` part, and the trace is the tone-perturbed version of its cross terms.
+- So the tie condition is **`3v(E_2) = 2v(s_{21}) + 4`**. It predicts exactly which sets tie: two non-anomalous sets (`16·3 = 22·2 + 4`) and the
+  three anomalies, where the trace sits `24` deeper.
+
+**34.5 Status** `[C]`.
+- **Proved.** Forced zeros come from a reflection with a one-dimensional odd part (34.1). For chiral sets, a block-isotropic zero would force the cube
+  identity (34.3).
+- **Open.** (Core₂) for chiral sets is:
+  - `s_{21}(Y) ≠ 0`, the parallel lane's (Z2′): proved where the thin sieve is odd and in the solved tie classes, `[C]` in general;
+  - **no straddling radical**, i.e. no accidental zero.
+- The natural tool for the second is a Frenkel-type descent mod `1 − ζ`, with the depth lemma in place of the derivative lemma, applied to the kernel
+  written as a rational function: the Cauchy transform of a charge on `X` plus a border function, vanishing on `X`.
+
+*The prize is not proved.*
