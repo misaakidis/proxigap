@@ -2652,3 +2652,82 @@ The section reads the zero set (Z) of §28.5 as one geometric statement about th
 - In this language a zero is a **selection rule**: a reflection of the square that fixes the radical. Chirality removes every such reflection.
 
 *The prize is not proved.*
+
+## 31. Ties resolve on q-integers: the tone calculus and the exact quad tie `[P]` / `[T]` / `[C]`
+
+*Both lanes, 2026-10-08: (A) and (B) are the parallel lane's, the depth lemma and the quad tie are this lane's. Char 2, `q = 1 + s`,
+`t_m := 1 + q^m` (a tone difference) and `[m]_q := (q^m − 1)/s = 1 + q + ⋯ + q^{m−1}`. `[T]` = exact scratch checks, not committed: `qdepth.py`,
+`tonetest.py`, `rgstep.py`, `virt.py`.*
+
+**31.1 The tone calculus** `[P]`.
+- **Factorisation.**
+  - `t_m = s\,[m]_q` for odd `m`.
+  - `t_{2^vm'} = t_{m'}^{2^v}` (Frobenius).
+  - `[m]_q` is a `1`-unit with `[m]_q ≡ 1 + \binom m2 s \pmod{s^2}`.
+- **(A) Independence** (parallel lane). `1 + q^{m'} = ∏_{d∣m'}Φ_d(q)`, and for odd `d` the `Φ_d` are pairwise coprime mod `2` (`q^{\rm odd} − 1` is separable).
+  - So a product `∏(1 + q^{m_i})^{e_i}` equals `1` if and only if, for every odd `m'`, `Σ_{m_i' = m'}e_i2^{v_2m_i} = 0`.
+  - There are no hidden multiplicative relations among tone differences.
+- **(B) Coordinates** (parallel lane). The `1`-units of `\mathbb F_2[[s]]` form a free `\mathbb Z_2`-module on `\{1 + s^j : j \text{ odd}\}`. So `\mathrm{ord}(u − 1)` is read
+  off the summed coordinates of a product.
+- **The depth lemma** (this lane). For odd `m ≠ m'`:
+  > **`\mathrm{ord}\big([m']_q/[m]_q − 1\big) = 2^{v_2(m' − m)} − 1`**.
+
+  - Proof: `[m'] − [m] = q^m[m' − m]_q`, and `\mathrm{ord}[M]_q = \mathrm{ord}\,t_M − 1 = 2^{v_2M} − 1`.
+  - `[T]` `299/299`.
+  - Note: `[m]_q` is a geometric series, and so is the depth `2^v − 1 = 1 + 2 + ⋯ + 2^{v−1}`.
+
+**31.2 Pair sums of cosines are products of a difference tone and a sum tone** `[P]`.
+- In char 2: `y_a + y_b = (x_a + x_b)(1 + x_ax_b)/(x_ax_b) = t_{k_b − k_a}\,t_{k_a + k_b}/x_b`, since `x_a + x_b = x_at_{k_b − k_a}` (parallel lane's correction).
+- For chiral `X`, `k_a + k_b ≡ 2 \pmod 4`, so the sum tone is `t_{k_a+k_b} = s^2[(k_a + k_b)/2]_q^2` with `(k_a + k_b)/2` odd.
+- In char 0 the same factorisation gives `v(y_a ± y_b) = ν_{ab} + 2` (§29.2).
+- *Where mirrors enter.* The cosine sum `y_a + y_b` vanishes exactly at an antipode or an imaginary-axis mirror pair (`x_ax_b = −1`); the difference
+  `y_a − y_b` vanishes exactly at a real-axis mirror pair (`x_ax_b = 1`). These are the zeros of (Z) (§28.5). Chirality keeps every sum tone a
+  `1`-unit square, at order `2`.
+
+**31.3 The quad tie, solved** `[P]` derivation, `[T]` `120/120`.
+- **Setting.** The total ties of the cube identity at `N = 5` (§29.2) are a lone point `u` together with a symmetric quad: sibling pairs `\{a, b\}`, `\{c, d\}`
+  at level `2^p`, joined at level `2^l`, with `ν(u, \text{quad}) = 2^{ν_0}`.
+  - If `l > ν_0 + 1`, the virtual configuration below has distinct thin values. One step then resolves the tie, and its odd certificate gives
+    `\mathrm{ord}\,s_{21}` (`[T]` `18/18`).
+  - The remaining case is the consecutive one, `l = ν_0 + 1` (`[T]` `42/42` have no odd certificate after one step). It is treated next.
+- **One renormalisation step** `[T]` (`60/60`, `rgstep.py`).
+  - Put the origin at `u`, and let `α = y_a + y_u`, `ε = y_c + y_a`, `σ = y_a + y_b` and `η` the quad sum. Then
+    > `s_{21} = s_{21}(V_5) + V(0, σ, σ + η)`,  with the **virtual configuration** `V_5 = \{0,\ α,\ α + η,\ ε + η,\ ε + σ\}`.
+  - The tail is deeper.
+  - At the level of orders the step is a fixed point: `V_5` has the same tie relation. So the tie must be resolved by unit digits.
+- **The resolution.**
+  - The tie in `V_5` is the bracket `α^2η + ε^2σ`. Every other term lies at least `2^l` deeper.
+  - So the excess is `\mathrm{ord}(R − 1)`, with `R = (α/ε)^2(η/σ)`, a `1`-unit (`[T]` `80/80`).
+- **The factors of `R`**, by 31.1 and 31.2:
+  - powers of `[U']_q`, `[D']_q` and of `q`, each `≡ 1 \pmod{s^{2^l}}`;
+  - the unit part of `η/σ = (1 + σ'/σ)/s^{2^l}`, of depth `≥ 2^l − 2`;
+  - **the sum-tone factor** `\big([(k_a + k_u)/2]_q/[k_a + (k_c − k_a)/2]_q\big)^4`. By the depth lemma its depth is `4(2^{v_2((U − D)/2)} − 1) = 4(2^{ν_0 − 1} − 1)`, where
+    `U = k_u − k_a` and `D = k_c − k_a`.
+- The sum-tone factor is the unique shallowest, so:
+  > **excess `= 2\,ν(u, \text{quad}) − 4`**.
+
+  `[T]` `120/120` at `ν(u, \text{quad}) = 4, 8, 16`, giving excesses `4, 12, 28`: every quad-tie excess in §29.
+- **Consequences** for the cube identity at `N = 5`.
+  - The tie never cancels completely: by (A), the sum-tone ratio is not `1`.
+  - Its excess stays below the level:
+    > `\text{excess} < 2ν(u, \text{quad}) = 2^l < 2^p = ν_{\{a,b\}} ≤ ν_{\max} = n_0/2 < n_0 ≤ n`.
+
+    Here `u` lies outside the quad's node: the quad is the subtree joined at level `2^l`, and `u` attaches to it at the shallower level
+    `2^{ν_0} = 2^{l−1}`. So `ν(u, \text{quad}) = 2^{l−1}`. The quad's pairs sit at `2^p > 2^l`.
+  - So no resonance occurs at any admissible level, and `s_{21}(Y) ≠ 0` for every chiral five-point set of this shape. Together with the thin sieve
+    (§29.2) and its odd certificates, this covers every chiral five-point set in the data.
+
+**31.4 What this says in general** `[C]`.
+- A tie resolves at the first digit where a ratio of tone products differs from `1`.
+- By (A) such a ratio is never `1` unless trivially balanced. By the depth lemma and (B), its depth is a finite sum of terms `2^v − 1` set by the
+  `2`-adic valuations of differences of half-sums `(k_a + k_b)/2` and of differences `k_a − k_b`, i.e. by the tree.
+- Chirality makes every half-sum odd, so every sum tone is a `1`-unit square. A mirror pair would instead put a sum tone at the level.
+  So (E), (U) and (Z) meet at the sum tones.
+- `[T]` At `N = 7` the total ties are about `15%` of sets, and `44` of `58` contain a symmetric quad with the rest attached shallower. Their excess is
+  `8` or `12` (and `16, 24, 28` occasionally). This is not the five-point value `2ν − 4`, because the rest is a cluster, not a point.
+- **Open.**
+  - The general renormalisation step for `s_{21}`, then for the certificate. The pair factors `x_a + x_b = x_at_{k_b − k_a}` and the hole factors
+    `c(x) = x^{−2}t_{4k}` of `G` are tone products too.
+  - Bounding the depth of the decisive ratio below `n` in general. Every case computed has it below `2ν_{\max}`.
+
+*The prize is not proved.*
