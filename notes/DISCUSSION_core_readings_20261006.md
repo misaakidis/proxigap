@@ -2982,3 +2982,110 @@ The first kind is now proved in general. The second is the content of (Core₂).
   written as a rational function: the Cauchy transform of a charge on `X` plus a border function, vanishing on `X`.
 
 *The prize is not proved.*
+
+## 35. The geometry of the certificate: holes at infinity, the hole-free Pfaffian, and exact hole-free expansions `[P]` / `[T]` / `[C]`
+
+*This lane, 2026-10-08. Uses §32 (`G = i^{N+1}∏c\,\mathrm{Pf}_4(W)`). `[T]` = exact scratch computations in `\mathbb Z[ζ]`, not committed: `qgram.py`,
+`series.py`, `newton_nodes.py`, `orders.py`, `pairlevels.py`, `mono.py`, `sa*.py`. Valuations in units `v(2) = n`.*
+
+**35.1 The geometric picture** `[P]`.
+- On the `2`-adic circle the roots of unity form a binary tree by the digits of their exponents.
+- Chiral points (`k ≡ 1 \pmod 4`) share their two lowest digits: one cluster, with `v(x_a − x_b) = ν_{ab} ≥ 4`.
+- The four holes `h^4 = −1` have even exponents and sit across the root: `v(x − h) = 1` for every point and every hole.
+- So the hole factor `T(x) = x^4 + 1 = ∏_h(x − h)` has the same size at every chiral point and varies only through `x^4`. By the depth lemma (§31, §33),
+  `T(x_a)/T(x_b)` is a tone ratio with `v(T(x_a)/T(x_b) − 1) = 4ν_{ab} − 4`.
+- **Gauge.** `c = x^{−2}T` and `1/c = x^2/T`. Each term of `\mathrm{Pf}_4` holds exactly one `c` and one `1/c`, so `\mathrm{Pf}_4` is invariant under `T ↦ λT`.
+  A constant hole factor drops out.
+
+**35.2 The hole-free Gram pairing** `[P]`.
+- Let `q_k(X)` be Schur's `q`-functions, defined by `∏_j(1 + x_jz)/(1 − x_jz) = Σ_kq_kz^k`, and `\tilde q_k = q_k(X^{−1})`.
+- Then `1/ρ = Σ_kq_kt^{−k}` at `∞` and `1/ρ = −Σ_k\tilde q_kt^k` at `0`. For monomials, with `R_a(u) = Σ_ir_iu^i`:
+  - `a ≥ 1`: `r_0 = −q_a/2` and `r_j = −(−1)^jq_{a−j}` for `j = 1, …, a`;
+  - `a = −A ≤ −1`: `r_0 = \tilde q_A/2` and `r_{−j} = (−1)^j\tilde q_{A−j}`;
+  > `W(x^a, x^b) = −\tfrac12\big[Σ_ir_i\tilde q_{−b−i} + Σ_ir_iq_{i+b}\big]`
+
+  (omitting negative indices). This is the residue formula of §32 with no hole terms. `[T]` Checked exactly.
+- **Closed forms.** With `E_2 := P_1P_{−1} − 1 = |P_1|^2 − 1`:
+  - `W(x^{−2}, x^2) = −E_2^2`;
+  - `W(x^{−1}, x) = −E_2`, `W(x^{−2}, x) = −P_{−1}E_2` and `W(x^{−1}, x^2) = −P_1E_2`;
+  - `W(c, x^2) = −E_2^2`.
+
+**35.3 The hole-free Pfaffian** `[P]`.
+> **`\mathfrak P := \mathrm{Pf}_4(x^{−2}, x^2, y, w) = 2i\big[s_{21}(X)\,s_{21}(X^{−1}) − (P_1P_{−1} − 1)^2\big]`**,  with `s_{21}(X) = (P_1^3 − P_3)/3`.
+
+- On the unit circle, `\mathfrak P = 2i\big(|s_{21}(X)|^2 − (|P_1|^2 − 1)^2\big)`: the squared cube defect of the points against the squared centroid excess.
+- **The three-point law.** For three points on the circle, `e_2 = e_3\bar e_1`, so `s_{21} = e_1e_2 − e_3 = e_3(|e_1|^2 − 1)` and `\mathfrak P ≡ 0`.
+  This is `Φ_3 ≡ 0` in hole-free form.
+- Adding an antipodal pair leaves `P_{±1}, P_{±3}` unchanged. So `\mathfrak P` vanishes on "three points plus antipodal pairs" (the hole-free merge law),
+  and measures the distance from that shape.
+- `[T]` `\mathfrak P ≠ 0` on generic sets. It is also nonzero on the axis-mirror configurations of §28.5 (parallel lane's independent check:
+  `|\mathfrak P| ∼ 10^3` there, while `\mathrm{Pf}_4 ∼ 10^{−13}`). So the zeros (Z) of mixed sets are hole phenomena. By the dimension count of §34.1, the hole-free
+  alphabet has a `2`-dimensional odd part under `x ↦ 1/x`; it is the `c ↔ 1/c` structure of the holes that makes the odd part `1`-dimensional.
+
+**35.4 The leading law and the anomalies** `[T]`.
+- On normal chiral sets (`8/8`):
+  > **`G = i^{N+1}\,∏c\,\mathfrak P\,(1 + O(π^8))`**.
+
+  The invariant summand of §34 is `S_A = W(y,w)W(c,1/c) = 2iE_2^3(1 + O(π^8))`, with `W(c, 1/c) = −E_2^2(1 + O(π^8))`.
+- **The anomalies** (`3/3`): `v(∏c\,\mathfrak P) = 228`, while `v(G) = 284, 276, 260`. The hole correction cancels `\mathfrak P` at leading order.
+
+**35.5 Two exact hole-free expansions of `G`** `[P]`.
+- **Multipole series** (holes at infinity). Fix a cluster point `x_0` and put `T_0 = x_0^4 + 1` and `D = x^4 − x_0^4`. Then
+  `1/c = (x^2/T_0)Σ_m(−D/T_0)^m`, which converges `2`-adically since `v(D/T_0) = 4ν − 4 > 0`. With `c = x^{−2}(T_0 + D)`:
+  > `\mathrm{Pf} = \mathfrak P + Σ_{m≥1}(−1)^mT_0^{−m}(A_m − B_{m−1})`,  `A_m = \mathrm{Pf}(x^{−2}, x^2D^m)`, `B_m = \mathrm{Pf}(x^{−2}D, x^2D^m)`,
+
+  every term hole-free. `[T]` The partial sums converge to `G` (valuation of the remainder `180 → 204` on a normal set, `228 → 244` on the anomalies).
+  The terms decay slowly: in the anomalies `\mathfrak P` and the `m = 2` term tie.
+- **Newton-node formula** (finite, exact).
+  - The Gram form uses only the values at the points, and `1/T` is interpolated exactly through the distinct fourth powers `X_j = x_j^4`. The divided
+    differences are `f[X_1, …, X_k] = (−1)^{k−1}/∏_{j≤k}T_j`. Hence:
+  > **`G = i^{N+1}∏_{x∈X}x^{−2}·Σ_k(−1)^{k−1}\dfrac{∏_{x∈X}T(x)}{∏_{j≤k}T_j}\,\mathrm{Pf}\big(c,\ x^2N_k(x^4),\ y,\ w\big)`**,  `N_k = ∏_{j<k}(x^4 − X_j)`.
+
+  - Here `∏c = ∏_{x∈X}x^{−2}T(x)` runs over points, with couples counted twice. `T_1, …, T_k` are the hole factors of the first `k` distinct nodes.
+
+  - There are no denominators and no hole values; every Pfaffian is a hole-free power-sum polynomial.
+  - At the coarsest level the two points of a couple share their fourth power (`i^4 = 1`): **couples are fibres of the fourth-power map**, and they merge
+    into one node.
+  - `[T]` Equal to `G` exactly in `\mathbb Z[ζ]` (`6/6` sets, anomalies included).
+- **The pair form** `[P]` (deformed holes).
+  - Replace `T` by `T_λ = x^4 + λ`. By gauge invariance, `\mathrm{Pf} = Σ_{a,b}C_{ab}T_a/T_b` with the hole-free kernel
+    `C_{ab} = x_a^{−2}x_b^2\big[M_{ab}W(y, w) − (My)_a(Mw)_b + (Mw)_a(My)_b\big]`, where `M = DKD`. As a function of `λ` it has simple poles at `λ = −x_b^4`.
+  - Hence
+    > **`\mathrm{Pf}(c, 1/c, y, w) = \mathfrak P + Σ_{a,b}C_{ab}\,\dfrac{x_a^4 − x_b^4}{T_b}`**.
+
+    `[T]` Exact to `10^{−16}` at generic points.
+  - The hole correction is a pair sum, weighted by the fourth-power chord `x_a^4 − x_b^4` (`v = 4ν_{ab}`) over the hole distance `T_b` (`v = 4`).
+  - **Couples drop out exactly** at the coarsest level, since `x^4` is constant on a couple.
+- **Which pairs carry the correction** `[T]` (exact, denominators cleared by `\prod_a\prod_{c\ne a}(x_a − x_c)·\prod_{a<b}(x_a + x_b)` and `∏T`; relative valuations):
+
+  | set | `\mathfrak P` | root pairs (`ν = 4`) | `ν = 8` | `ν = 16` | couples | `\mathfrak P` + correction |
+  |---|---|---|---|---|---|---|
+  | anomaly `[69,…,13]` | `200` | **`200`** | `208` | `280` | `0` exactly | `256` |
+  | anomaly `[21,…,125]` | `200` | **`200`** | `208` | `280` | `0` exactly | `232` |
+  | normal `[25,61,77,101,121]` | `152` | `160` | `176` | `224` | `0` | `152` |
+  | normal `[13,57,69,73,93]` | `104` | `112` | `128` | — | — | `104` |
+
+  - The correction is carried by the **root-level pairs**, the shallowest ones, which have the largest fourth-power chords.
+  - In normal sets it sits `8` below `\mathfrak P`. In the anomalies `\mathfrak P` is unusually small and meets it exactly, and the two cancel.
+  - At leading order, the root correction is `π^{12}`-scaled times the antisymmetric cross part `C(A, B) − C(B, A)` of the kernel between the two root
+    clusters. Here `C(A, B) = Σ_{a∈A, b∈B}C_{ab}`, and `\mathfrak P = Σ_{\text{all}}C_{ab}`.
+  - So an anomaly is the near-equality `\mathfrak P ≈ −π^{12}(C(A, B) − C(B, A))` at leading order.
+  - `[T]` **The first two node terms tie in every node order** (all orders, three sets). The reason is that all chiral fourth powers equal `−1` at leading
+    order, so the first hole correction always meets the hole-free term. The effective leading term is their sum.
+
+**35.6 Reading and status** `[D]`.
+- **Geometrically.** Chirality makes the configuration one `2`-adic cluster, and the holes see it as a lump. Up to the tone variation the certificate is
+  the hole-free `\mathfrak P`, the defect from the three-point law. The anomalies are where that defect is small and the holes' first-order
+  influence decides.
+- The hole influence enters only through `x^4`, i.e. through the fourth-power image of the cluster, in which couples are double points. This matches the
+  parallel lane's fold law (§36): hole tones fold twice, and pass the horizon only at couple level.
+- **Proved.**
+  - The hole-free Gram table and `\mathfrak P`'s closed form.
+  - The three-point law and antipodal invariance.
+  - Gauge invariance.
+  - The two exact hole-free expansions.
+- **Measured.** The leading law on normal sets, and the anomaly cancellation.
+- **Open.** (Z1) on chiral sets is now `\mathfrak P + Σ_{a,b}C_{ab}(x_a^4 − x_b^4)/T_b ≠ 0`, with every ingredient hole-free apart from the tone weights.
+  What remains is to show that the root-level cross part never cancels `\mathfrak P` completely: in the anomalies the cancellation stops `24` to `56` deeper.
+
+*The prize is not proved.*
