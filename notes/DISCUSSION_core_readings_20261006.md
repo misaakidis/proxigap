@@ -3782,3 +3782,84 @@ control `(9, 1)`, with `v` from `3` to the exact coset. The excess is
 - The general statement: in every shape the tie is bounded by one carry, the depth at which a family with two couple slots enters.
 
 *The prize is not proved.*
+
+## 43. The anomaly as a split double root: two zeros between the rungs `[T]` / `[P]` / `[C]`
+
+*This lane, 2026-10-08, gated by the parallel lane. The shape is that of §42. `X` lies on the exact coset `b·x_0^3 = 1`. The rotation polynomial (§33.3)
+is `G(λX) = λ^{−2N}p_X(λ^4)`, with `N = 7` and `\deg p_X ≤ 7`. Its coefficients are extracted exactly by rotating `X` by `ζ_{32}^j`; these sample rotations
+serve only to extract the coefficients. `c_j` are the Taylor
+coefficients of `p_X` at `t = 1`, the coset point. Harness: `experiments/o026gj_split_root.py` (about `2` s).*
+
+**43.1 Spinning the shape** `[P]`.
+- Rotating `X` by `λ` multiplies `b x_0^3` by `t = λ^4`. So along a rotation orbit the closeness `ℓ` of §42 is the closeness of the spin `t` to the
+  coset point `t^* = (b x_0^3)^{−1}`.
+- The coset law is therefore a statement about the one-variable polynomial `p_X(t)` near `t^*`.
+- **The essential input is the profile below, in particular `c_0 = p_X(1) = G(X) ≠ 0` at the exact coset.** Divisibility then extends non-vanishing to the
+  whole rotation family.
+
+**43.2 The Newton profile** `[T]`. Exact at `n = 128` and `256`, for `(q, m) = (9, 7)` and `(3, 1)`.
+- The valuations `v(c_j) − v(c_2)`, for `j = 0, …, 7`, are
+  > **`[\,n/4 + 8,\ n/4 + 4,\ 0,\ −4,\ 8,\ 4,\ −16,\ −20\,]`**.
+- So the Newton polygon of `p_X(1 + u)` has two edges:
+  - one of length `2` and slope `n/8 + 4`: **two zeros at `2`-adic depth `n/8 + 4` from the coset point**;
+  - one of length `5` and slope `4`: five zeros at root level.
+- This is the "edge of length `2` at the critical slope" seen in §33.3, now located.
+- Control `(9, 1)` (without H2): `[4, 0, 0, 8, −12, −16, −16, \ast]`, with no deep pair.
+- At `n = 64` the profile starts `[56 \text{ or } 64,\ 40,\ 0, …]`: the pair sits at depth `28` or `32`, and the law of §42 fails there. The exhaustive
+  `n = 64` census of §37.5 covers that level.
+
+**43.3 Why the grid misses them** `[P]`, given 43.2.
+- The admissible spins are dyadic. Every `ω ∈ μ_{2n}` has `v(1 − ω) = 2n/\mathrm{ord}(ω)`, a power of `2`. So `v(t − t^*)` is dyadic for any spins
+  `t, t^*` of `2`-power order, chiral or not (parallel lane).
+  - For configurations with odd exponents the rotations are `λ = ζ^{2j}`, so `v(t − t^*) ≥ 8`.
+  - The rotations that keep chirality are `λ = ζ^{4j}`, with `t ∈ μ_{n/8}`.
+- The pair is not. Its depth `n/8 + 4` is not a power of `2` for `n ≥ 64`. At `n = 32` it is `8`, but the shape needs `n ≥ 64`, since the lone point's
+  offset `n/8` must lie below the root level; and the profile is claimed only for `n ≥ 128`.
+- Hence, by the ultrametric inequality, `v(t − t_i) = \min(v(t − t^*), n/8 + 4)` for both zeros of the pair.
+- The five root-level zeros give `v(t − t_i) = 4`, because in this family `v(t − t^*) ≥ 8`.
+- So `v(p_X(t)) = v(c_2) + 2\min(ℓ, n/8 + 4) + \text{const}`, which is finite. This is exactly the coset law of §42:
+  `2\min(ℓ, n/8 + 4) − 8 = \min(2ℓ − 8, n/4)`.
+- **Conclusion.** A configuration of the shape is not a zero whenever the coset configuration on its rotation orbit has the profile 43.2.
+  - Every configuration of the shape has such an orbit.
+  - When `v = 3`, the coset point corresponds to the mirror image, an anti-chiral configuration. The profile there is the same by the mirror symmetry
+    of §36.0.
+  - The profile itself is `[T]` on the sampled coset configurations.
+
+**43.3′ Galois reduction and the complete check at `n = 128`** `[P]` / `[T]`.
+- `σ_c` with `c ≡ 1 \pmod{16}` fixes `ζ_{16}`. It therefore maps coset configurations of a shape to coset configurations of the same shape
+  (`k_A ↦ ck_A`), and it preserves every valuation.
+  - So the coset configurations of a shape form `4` Galois classes, `k_A \bmod 16`.
+  - This is also why H1 and H2 read only residues mod `16`.
+- Mirror images (the anti-chiral coset points of `v = 3` orbits) are the coset configurations of the mirrored shape `(−q, −m)`, with the same root
+  depths, since `p_{1/X}(t) = −t^Np_X(1/t)`.
+- `[T]` **Complete at `n = 128`** (harness, claim 4):
+  - checked over all `32` shapes (`q \bmod 16`, `m \bmod 8`), the `4` classes and both bases of `B`, `256` checks in all;
+  - `c_0 ≠ 0` in every check;
+  - every root depth near the coset point is `≤ 4` or non-dyadic;
+  - the deepest depth is `4` without H2 and `n/8 + 4 = 20` with H2.
+- Since odd-exponent spins sit at dyadic depths `≥ 8`, **no configuration of the coarsest anomaly family is a zero at `n = 128`.** The same complete check at
+  `n = 256` (scratch `coset/all_classes.py`, not committed) gives `256/256`, with deepest depths `4` and `n/8 + 4 = 36`: **zero-free at `n = 256` too.**
+
+**43.4 Reading** `[D]`.
+- At infinity the pair is a double zero exactly at the torsion point `t^*`. A grid point would land on it: that is the accident.
+- At the bound the pair is split apart by one sixteenth-rung `n/8` plus one root step `4`, to a depth that falls between two rungs of the dyadic
+  ladder. The grid only lives on the rungs, so it can come arbitrarily close to the pair but never land on it.
+- This is the divisibility mechanism in its plainest form. A collision would need the bound's split to be a power of `2`.
+- *For a school kid:* spin the shape, and the certificate becomes a polynomial in the spin. Two of its zeros sit right beside the special spin, at a
+  distance that is not a power of two. The allowed spins only sit at power-of-two distances, so they come close but never land on a zero.
+
+**43.5 Open** `[C]`.
+- A proof of the profile 43.2 for every level: the valuations of `c_0`, `c_1` and `c_2` as elements of `\mathbb Q(ζ_{16})[a]`. At each level the check is
+  finite (43.3′).
+- `n = 64` is exactly the level where the split is dyadic: the pair sits at depth `32` in some classes. The exhaustive census there (§37.5) shows no
+  zero.
+- *Suggestion* (parallel lane): the deep pair is the split of a char-`2` double root, so the discriminant `c_1^2 − 4c_0c_2` of the local quadratic should
+  have valuation `2(n/8 + 4) + 2v(c_2)`. That may be easier to prove than `c_0` and `c_1` separately.
+- **The general principle.**
+  - Grid spins sit only at dyadic depths `2^e` from any grid point.
+  - A zero would need a root of the rotation polynomial at a dyadic depth from the configuration's own spin, with a matching leading digit.
+  - Claim: the level splits each double root that exists at infinity by a non-dyadic amount (here one sixteenth-rung plus one root step), so the grid
+    cannot hit it; the only alternative is landing on a forced (mirror) zero.
+  - If this holds for every anomaly family, the cascade closes as "non-dyadic splitting of the limit roots".
+
+*The prize is not proved.*
