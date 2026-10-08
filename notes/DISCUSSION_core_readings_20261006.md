@@ -3997,3 +3997,59 @@ induction of the organising note, "The induction". Harness: `experiments/o026gl_
   - The window at the top octaves, for families beyond the coarsest anomaly shape (§44).
 
 *The prize is not proved.*
+
+## 46. The fold inside the merge: the Lucas rule for `r` stacked twins `[P]` / `[D]` / `[C]`
+
+*This lane, 2026-10-08, gated by the parallel lane, whose two-twin rule (§45.4) this extends and whose caveat on the leading term is built in. It supplies
+the equal-order case of (L) at a general octave (organising note, "The induction"). Harness: `experiments/o026gm_lucas_stack.py` (about `2` s).*
+
+**46.1 The identity** `[P]`.
+- With Hasse rows `ρ_m`, re-centring at `c` (§45.4), and `h_a = c_a − c`:
+  > **`\bigwedge_{a=1}^rρ_m(c_a) = \sum_{k_1<\dots<k_r}\Big[\prod_j\binom{m+k_j}{m}\Big]\det\big[h_a^{k_j}\big]\;ρ_{m+k_1}∧\dots∧ρ_{m+k_r}`**.
+- *Proof.* Expand each `ρ_m(c_a) = Σ_k\binom{m+k}{k}h_a^kρ_{m+k}(c)` and use multilinearity. In each column the binomial depends only on the column's
+  exponent, so it factors out of the determinant. ∎
+- `[T]` Checked for `r = 2, 3, 4`, `m = 0, …, 7` and every exponent set up to `7`.
+
+**46.2 Which exponents survive: the zero bits of `m`** `[P]`.
+- By Lucas, `\binom{m+k}{m}` is odd iff `k \,\&\, m = 0`. So the terms with a unit coefficient have every `k_j` in
+  > `K_m := \{k : k \,\&\, m = 0\}`, the numbers whose binary digits avoid those of `m`.
+- Every other term carries a factor `2` and sits at the carry level.
+- Examples:
+  - `m = 0`: `K = 0, 1, 2, 3, …`, the ordinary Vandermonde of points.
+  - `m = 1`: `K = 0, 2, 4, …`, a Vandermonde in `h^2`.
+  - `m = 3`: `K = 0, 4, 8, …`, a Vandermonde in `h^4`.
+  - `m = 2`: `K = 0, 1, 4, 5, 8, 9, …`, lacunary.
+  - In general `m = 2^t − 1` gives `K_m = 2^t\mathbb N`, and the first `r` exponents give `\det[h_a^{2^t(j−1)}] = ∏_{a<b}(h_b^{2^t} − h_a^{2^t})`. That is a Vandermonde in
+    the `t`-fold folded offsets, a product with no cancellation `[P]`.
+
+**46.3 The leading term** `[P]`, with the parallel lane's caveat.
+- The leading term of the `r`-twin wedge is the minimum, over `r`-subsets `\{k_j\} ⊂ K_m`, of `v(\det[h_a^{k_j}])`. Its unit digit is the parity of the number of
+  subsets that attain it.
+- **Typically** the first `r` elements of `K_m` win, since they have the least total degree. This holds when the offsets `h_a` have comparable valuations
+  and the lacunary Vandermonde `\det = V(h)\,s_λ(h)` does not cancel.
+- In a deep cluster, with offsets at very different depths, a later subset can tie with them or win, and then the Schur factor `s_λ(h)` decides.
+- For `m = 2^t − 1` the first-`r` claim always holds, strictly (parallel lane). Every `K_m`-subset is `\{2^tk′_j\}`, so its determinant is `V(H)\,s_λ(H)` in
+  `H = h^{2^t}`. Inside a cluster the offsets have positive valuation, so `v(s_λ(H)) ≥ |λ|\min v(H) > 0` for `λ ≠ 0`.
+- Two twins (`r = 2`, `K_m = \{0, 2^{v_2(m+1)}\}`) give back §45.4: cost `2^{v_2(m+1)}·ν`.
+
+**46.4 Mixed orders** `[P]` formula, `[P]` pattern, `[C]` leading term.
+- The coefficient of `ρ_{p_1}∧\dots∧ρ_{p_r}` in `\bigwedge_aρ_{m_a}(c_a)` is `\det\big[\binom{p_j}{m_a}h_a^{p_j−m_a}\big]`.
+- Modulo `2` each binomial is the Lucas indicator `[m_a ⊆ p_j]` (bitwise). So the leading term is a `0/1`-patterned Vandermonde. The formula and the pattern
+  are `[P]` by the same multilinearity, and the harness checks both numerically.
+- Its general leading term is open. It is the next step of (L) at a general octave.
+
+**46.5 Reading** `[D]`.
+- **The fold appears inside the merge.** A twin seen at Hasse order `m` hears the other twins only through the binary octaves that `m` leaves free. At order
+  `1` that is squared distances; at order `3`, fourth powers; at order `2^t − 1`, the `t`-fold folded configuration.
+- So the octaves of the tree and the orders of the jets are the same binary digits, matched by Lucas.
+- *For a school kid:* twins seen at a higher order only hear each other's squares, or fourth powers; each extra `1` in the order's binary digits folds the
+  picture once more.
+
+**46.6 Status** `[C]`.
+- (L) at a general octave:
+  - the equal-order case is proved: the identity and its Lucas exponent sets;
+  - the leading term is the minimal `K_m`-subset;
+  - the mixed-order leading term is open.
+- The sum rule (both lanes) is still open: the costs add along the tree, with no conspiracy across octaves below one carry.
+
+*The prize is not proved.*
