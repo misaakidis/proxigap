@@ -117,10 +117,76 @@ points to the section that holds it.*
 | 2.5 Even counts | The coins cancel in pairs. Twin committees differ by sliding one member `s` to its twin seat `s′`, and the tie breaks at `e = v(f(x_{s′}) − f(x_s)) − v(f(x_s))`, where `f` is that member's product of distances to the other four. At first order (an odd number of nearest members) this is `e = ν_{ss′} − ν_{\rm near}`. The level `n` enters only past `n − ν_{\max}`. That threshold is `n/2` with couples, whose weights are exactly `±i`, so that a couple swap is a quarter-turn difference. | `[P]` swap law §39.2 (when `e < \min(ν_{ss′}, n − ν_{\max})`); **open** stacked excess |
 | 2.6 Twins: the layer at infinity | A Galois twin is the same shape with each `2`-adic cluster turned by its own fixed angle (an eighth, a sixteenth, … turn). For each fixed coarse shape, a fixed polynomial cannot vanish on more twins than its degree, so zeros are excluded beyond an effective `n` (§37.5, Tate/Laurent). In the coarsest anomaly shape at `n = 64` (exhaustive, `16384` sets), the deep cancellations sit exactly on `×5` twin overlaps. `[X]` (2026-10-08, the parallel lane's slices at `n = 128`) The reading "accidents are `×5` twins" is level-specific. At `n = 128` the exact `×5` coset is shallow, and the deep ties sit on `k_B/k_A ≡ 13 \pmod{16}`. The `n = 64` census itself stands. The level-free form (§42): the deep ties sit near the torsion coset `b·x_0^3 = 1`, the same at every level; the cascade deepens by `2ℓ − 8` with the closeness `ℓ` and stops at one carry. At the prize rate `N \sim n/4` the number of dials grows with `n`, so the prize level must be carried by the cascade (2.5). | `[P]` one dial (§37.5); `[T]` census at `n = 64`; `[X]` the `×5` reading; `[D]` the reframing |
 
-**Open.** The cascade (2.5), which carries the prize level:
-1. the stacked excess across several members' seat choices;
-2. the competition with the next-cheapest committees (explained for the anomaly family by §42: there the next-cheapest family's tie competes with a cheapest family pinned at the carry);
-3. the couple calculus at the horizon: each couple acts as a quarter-turn difference, two of them make one carry `(1 − i)^2 = −2i`, and the comparison must never match exactly.
+## The induction: build the configuration up the binary tree `[D]` skeleton with `[P]` pieces (both lanes)
+
+*The exterior-jet form, the couple law and the Lucas rule for stacked twins are the parallel lane's; the tree renormalisation, the swap law and (R′) are
+this lane's. One sentence: **sibling clusters merge; an odd crowd counts as itself, an even crowd only through its spread; each octave is one rotation, and
+octaves talk only through carries.***
+
+**The objects.**
+- Every point gives a row `r(x) = (c,\ 1/x,\ 1,\ x,\ 1/c)` in the `5`-dimensional alphabet space `V` (§23.2, §40).
+- A cluster `L`, the points of `X` inside a `2`-adic ball (an inscribed polygon; full polygons are the special, invisible case), carries its **exterior jet**
+  > `E(L) := ∧_{x∈L}(1 + r(x)) ∈ Λ(V)` (points in increasing order),
+  
+  the exterior form of the generating function `∏(1 + tx)` of the elementary symmetric functions.
+- The degree-`5` part `Λ^5E(X) = Σ_{|S|=5}\det B_S·\mathrm{vol}` is the committee sum of §38.4 with every weight set to `1`.
+- The exact certificate is the bordered Pfaffian, the top coefficient of `\exp\big(ω_K + Σ_xe_x ∧ r(x)\big)` in `Λ(\mathbb C^N ⊕ V)`, with `e_x` the point's basis
+  vector and `ω_K = Σ_{a<b}K_{ab}e_a ∧ e_b`. Equivalently (Laplace), `\mathrm{Pf}(M) = Σ_S±\det(B_S)\,\mathrm{Pf}(K_{S^c})`.
+  - Replacing `K` by its leading form changes each `\mathrm{Pf}(K_{S^c})` only by a sign and a factor `≡ 1 \pmod{π^{n−ν}}`.
+  - Signs are invisible below the carry, since `2 = π^n` up to a unit.
+  - So `Λ^5E(X)` is the certificate **to relative depth `n − ν_{\max}`**.
+
+**The induction** `[P]`.
+- **Merge.** `E(L ∪ R) = E(L) ∧ E(R)` exactly. Build `E(X)` from the leaves to the root, one octave at a time. Equal-cost allocations ("how many members from each
+  child") are just bidegrees of the wedge, so allocation ties need no separate treatment.
+- **Jets.** About a cluster centre `c`, with Hasse rows `ρ_m = D^{(m)}r(c)`:
+  > `E(L) = Σ_jΣ_{m_1<…<m_j}\big(Σ_{S⊂L,\,|S|=j}\det(z_s^{m_i})\big)\,ρ_{m_1}∧…∧ρ_{m_j}`.
+  
+  The coefficients are tree energy times a Schur function of the offsets `z`. Moving to the parent centre is the unipotent Hasse translation
+  `ρ_m(c′) = Σ_kC(m+k,\,k)\,h^kρ_{m+k}(c)` with `h = c′ − c`.
+- **Leading digits.** The residue field is `\mathbb F_2`, so every unit is `≡ 1`. The leading digit of each component is the number of its cheapest subsets mod `2`.
+  When those subsets are choices inside subtrees, it is a binomial coefficient mod `2` (Lucas). For `j = 1` it is the mass `|L| \bmod 2`.
+
+**The local rule (L)** `[P]`, piece by piece.
+- **Odd crowd: it counts as itself.** The mass row survives. This is the parity law (§38).
+- **Even crowd: only its spread.** The mass row is a carry, and the first moment leads. This is the swap law (§39.2).
+- **Stacked twins at Hasse order `m`.**
+  - `ρ_m(c_1) ∧ ρ_m(c_2) = Σ_{k≥1}C(m+k,\,k)\,h^k\,ρ_m∧ρ_{m+k}`.
+  - `C(m+k, k)` is odd iff `k \,\&\, m = 0` (Lucas), so the first surviving term is `k = 2^{v_2(m+1)}`, the lowest zero bit of `m`.
+  - **Cost: chord × the lowest zero bit of the Hasse order.** That gives `ν` at `m = 0` (the swap law), `2ν` at `m = 1` (the mutual pulls cancel), `ν` at
+    `m = 2`, and `4ν` at `m = 3`.
+  - The even terms before it sit at the carry level, `n + kν`.
+- **Couples.**
+  - With `ε = 1 − i`: `(1 + r(a)) ∧ (1 + r(ia)) = 1 − ε(1 + r(a))∧o_a − ε^2\big[(1 + r(a))∧e_a − i\,r(a)\big]` `[P]`, checked to `10^{−15}`.
+  - A couple costs one half-carry, whether it supplies one member or both.
+  - Dipoles span `\{1/x, x\}` and quadrupoles span `\{c, 1/c\}`, so at most two couples can use each. This exterior pigeonhole is the cost
+    `κ(j) = \tfrac n2\{0, 1, 2, 4, 6\}[j]` of §40.3.
+- **Eighth-turn siblings.** `ζ_8^m − ζ_8^{−m}` has valuation `n/2`, so sibling couples' dipoles are parallel to order `ε`, which costs one more half-carry.
+  - So the coset law's `3n/4` is `n/4 + n/2` (§42).
+  - The window is non-dyadic and is closed at every level for the coarsest anomaly family (§43–§44).
+- **Full polygons** wedge to zero in the odd modes. This is the merge law (§39.1, and the preface).
+- **Holes** never change a committee's leading coin (the five-point lemma, §38.5). They enter only in deep ties, through the `c` and `1/c` columns.
+
+**The target** `[C]`, `[T]`.
+> **(R′)** `v(G) ≤ 4N + n + E_{\min} + κ(j) + (n − ν′_{\max})`,
+
+- Here `j` is the minimum, over the cheapest committees, of the number of couples a committee splits, and `ν′_{\max}` is the deepest pair that is not a couple.
+- The right-hand side is finite, so (R′) implies (Core₂).
+- The first form, without `κ` (excess `≤ n − ν_{\max}`), fails once there are two or more couples (parallel lane's scan: up to one carry past it). The
+  pigeonhole cost repairs it.
+- `[T]` Exact at `n = 64` (`≈ 820` sets) and `n = 128` (`≈ 370` sets), with `N = 5, 7, 9` and up to `4` forced couples. The slack is `≤ −32` in every case. Scratch
+  runs, not committed: `res/rprime.py`, `res/rprime2.py`.
+
+**What a proof needs** (this replaces the open list below).
+1. **(L) at a general octave** (this lane). Every merge costs "chord × the first odd binomial". This is proved for two stacked twins; open for mixed orders and
+   for three or more twins.
+2. **(L) at the top octaves** (parallel lane). Couples, eighth-turn siblings and the window, stated exactly.
+3. **The sum rule** (both lanes). The merge costs add along the tree, with no conspiracy across octaves below one carry. At one carry the carry row does
+   not cancel; §42–§44 settle that for the coarsest anomaly family.
+
+*The prize is not proved.*
+
+**Open.** See "What a proof needs" in the induction section above: (L) at a general octave, (L) at the top octaves, and the sum rule.
 
 **For a school kid.**
 - Points on a clock face and the four corners of a square.
