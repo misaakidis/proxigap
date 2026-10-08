@@ -2118,3 +2118,119 @@ checks, not committed: `beats.py`, `beats_hole_check.py` (this lane), `beats_hol
 - Beyond (Core₂), the items listed in §0 remain: (Free), the other levels, the hole-blind certificates and the transfer to the prize prime.
 
 *The prize is not proved.*
+
+## 26. The horizon as a Newton polygon: one series, all levels `[P]` / `[T]` / `[C]`
+
+*Joint with the parallel lane, 2026-10-08. Supersedes the window form of the precision bound (§23.4, §25.5) as the statement of what remains.
+`[T]` = exact scratch computations, not committed: `newton.py` (the series and its polygon, coefficients mod `2^{20}`), `newton_batch.py`,
+`newton_couples.py`, `efat.py`, `np_detail.py`; exact values at roots of unity from `gexact.py`. Normalisation in this section: `v(2) = 1`.*
+
+**26.1 One series** `[P]`.
+- Fix integer exponents `k_1, …, k_N` and put
+  > **`𝒢(s) := G\big((1+s)^{k_1}, …, (1+s)^{k_N}\big)`**,
+
+  with `i` a constant. Up to a power of `z = 1 + s`, which is a unit, this is a polynomial in `s` over `ℤ[i]`.
+- At level `n` the configuration is `x_j = ζ_{2n}^{k_j}`, so
+  > **`G_n(X) = 𝒢(π_n)`**,  `π_n = ζ_{2n} − 1`,  `v(π_n) = 1/n`.
+
+  The constant `i = ζ_{2n}^{n/2}` is the same element at every level.
+- So all levels of one exponent set are evaluations of one series at the uniformizers of the tower. Admissibility is `n ≥ n_0`.
+- *The level is a radius.* `n ↦ 1/n` is the radius at which the series is read.
+
+**26.2 Gauss norm, Newton polygon, ties** `[P]` (standard non-archimedean analysis).
+- *Gauss norm.* `V(λ) := \min_j\big(v(g_j) + jλ\big)`, where `𝒢 = Σ_jg_js^j`.
+  - `V` is multiplicative and ultrametric, i.e. a valuation on the series converging on the circle `v(s) = λ`.
+  - `V` is concave and piecewise linear, and it is the Legendre dual of the Newton polygon `NP(𝒢)` (the lower hull of the points `(j, v(g_j))`).
+- *Evaluation.* `v(𝒢(α)) ≥ V(v(α))`. Equality holds when the minimum defining `V(v(α))` is attained at a single vertex.
+- *Roots are edges.* The roots of `𝒢` of valuation `λ` correspond to the edge of slope `−λ`, and their number is its horizontal length.
+- **Consequence.** `G_n(X)` can vanish only at a level `n` such that `NP(𝒢)` has an edge of slope exactly `−1/n`.
+  - At every other level, `v_n(G) = n·V(1/n)` (back in the units `v(2) = n`), read off one vertex.
+  - (EXACT) at level `n` means that this vertex is `(j_0, 1)`, with `j_0 = 4N + \mathrm{ord}\,σ` (`σ` = the char-2 model of §23.4).
+  - Indeed, mod `2` the series is `2σ'` with `\mathrm{ord}\,σ' = j_0` (§25.5), and every coefficient is even.
+- *The generic point.* Let `z` be a principal unit with `v(z − 1) = λ`.
+  - Then `v(z^{k_a} − z^{k_b}) = ν_{ab}λ` as long as `ν_{ab}λ < 2`, by `v(w^2 − 1) = 2v(w − 1)` for `v(w − 1) < 1`, and `v(w^t − 1) = v(w − 1)` for odd `t`.
+  - So `z^K` has the same ultrametric shape as level `1/λ`.
+  - "No edge of slope `−λ`" says that `G(z^K) ≠ 0` at every such `z`. Roots of unity are not special there; they matter only on an edge.
+- *Chiral sets* (§27.1, parallel lane). Every beat is `≡ 2 \pmod 4`, so `𝒢(s) = (1+s)^2h([4](s))` with `[4](s) = (1+s)^4 − 1`. For `λ < 1/4`
+  the reduction of `[4](s)` on the circle is `s^4`, so `V_𝒢(λ) = V_h(4λ)`: the polygon of `𝒢` is that of `h` stretched by `4`, and every
+  vertex below has `j ≡ 0 \pmod 4`.
+
+**26.3 The five-point theorem as a Minkowski sum** `[P]`.
+- By §23.3, `G_5 = 2i∏_{a<b}(x_a + x_b)\hat P/e_5^4`. So `NP(𝒢_5)` is the Minkowski sum of the following pieces:
+  - the shift by `1` (from the factor `2`);
+  - for each pair, the segment `(0,1)–(ν_{ab}, 0)`;
+  - `NP(\hat P)`, which lies in `[0, 20]`;
+  - `e_5`, a unit.
+- *Why each pair is one segment.* `1 + (1+s)^{ν t} = 0` with `t` odd and `1+s` principal forces `(1+s)^ν = −1`, so all `ν` roots have valuation `1/ν`.
+- *Why `\hat P` fits.* `\hat P ≡ s^{20} \pmod{2, s^{28}}`, so its polygon lies in `[0, 20]`.
+- `[T]` `[1,5,13,21,29]`: the edges have inverse slopes `1, 2, 4, 8, 16`. These are the pair edges at `ν ∈ \{4, 8, 16\}` plus `\hat P`.
+- **Reading.** The window `n > \max(ν_{\max}, 20)` of §23 is the largest inverse slope of this polygon.
+
+**26.4 The sieve at every radius** `[P]`, given the five-point reduction (§23.2).
+- **The terms.** By §23.2, `G(X) = i^{N−5}Σ_{|S|=5}T_S`, with
+  > `T_S = G(S)\,∏_{b∉S}c(x_b)\,ρ_S(x_b)^{−1}`.
+
+  Every factor is clean on `0 < λ < λ_* := 1/\max(ν_{\max}, 20)`:
+  - the pair factors (26.3);
+  - `\hat P`;
+  - `c(x) = x^{−2}(1 + x^4)`, with roots of valuation `1/4`;
+  - `ρ_S^{−1}`, whose zeros have valuation `1/ν` and whose poles have valuation `≥ 2/ν` or sit at `s = 0`.
+- **One term.** Hence `V_{T_S}(λ) = 1 + (4N + m_S)λ` on `(0, λ_*)`, and the leading form of `T_S` there is `s^{4N + m_S}` modulo `(1 + i)`.
+- **The sum.** Leading forms of equal Gauss value add in the graded reduction. So the leading form of `𝒢` is `|M_{\min}|·s^{4N+m}`.
+- **Theorem.**
+  > If the most-squeezed committees are odd in number, then `V_𝒢(λ) = 1 + (4N + m)λ` on all of `(0, λ_*)`. So `𝒢` has no root of valuation
+  > `< λ_*`, and `v_n(G) = n + 4N + m` at every admissible level, `n_0 = 2ν_{\max}` included.
+- `[T]` On `78` random chiral sets (`N = 5, 7, 9`), every edge has inverse slope `≤ ν_{\max} = n_0/2`. The same holds on `62` of `64` couple-rich
+  sets (`n_0 = 32, 64`). The two exceptions have the shape of 26.5, with inverse slopes `40` and `96`.
+
+**26.5 Ties: two digit rows** `[T]` data, `[C]` general.
+- **The shape.** The parallel lane's coarsest anomalies have three couples and a lone point `x_0`.
+  - `A`, `C` are sibling couples: `v_2(A − C) = d − 1`, with couples at depth `d`.
+  - `x_0` sits at depth `d − 2` from them, and `B` sits at depth `2`.
+  - The two minimal fat committees `\{x_0\} ∪ A ∪ B` and `\{x_0\} ∪ C ∪ B` are exchanged by the tree automorphism `A ↔ C`.
+- **Survey.** `65` sets, every digit randomised, at `n_0 = 64` (`40`) and `n_0 = 128` (`25`). In every case:
+  - `𝒢 = 2\tilde σ + 4\tilde τ + ⋯`;
+  - the row `v = 1` starts at `j_0`;
+  - **the row `v = 2` starts exactly at `j_2 = 4N + m_{\rm fat}`**: twice the tied minimal fat term, with equal `2`-adic phases;
+  - in the three sets inspected point by point, no coefficient of valuation `3/2` occurs in `[100, j_0]`;
+  - in all `65`, the exact values at `n_0` and `2n_0` are the ones this two-row picture predicts.
+- So the last edge is `(j_2, 2)–(j_0, 1)`, and its inverse slope is the fat excess `e := j_0 − j_2`.
+
+| `e` vs `n_0` | level `n_0` | count |
+|---|---|---|
+| `e < n_0` | the formal vertex wins: `v = n_0 + j_0` (exact) | `n_0 = 64`: `35`; `n_0 = 128`: `25` |
+| `e = n_0` | **resonance**: a genuine tie | `1` (nonzero, excess `32`); also the parallel lane's chiral anomalies `[69,101,89,121,53,85,13]` and `[53,85,5,37,57,89,45]` at `64` (nonzero, excess `24` and `16`) |
+| `n_0 < e < 2n_0` | the row-2 vertex wins: `v = 2n_0 + j_2 ≠ 0`, no tie | `4` (`e = 80, 88, 96`) |
+
+- At `2n_0` all `65` are exact.
+- `e` takes the values `\{32, 40, 56, 64, 80, 88, 96\}` at `n_0 = 64` and `\{64, 72, 88, 96\}` at `n_0 = 128`. So `e = ν_{\max} + r` with
+  `r ∈ \{0, 8, 24, 32, 48, 56, 64\}`, and the range of `r` does not grow with `n_0`.
+- **Consequences.**
+  - The window `\mathrm{ord}\,σ − m < n − \max(ν_{\max}, 20)` is far from necessary. `[21,53,105,137,5,37,125]` has formal excess
+    `\mathrm{ord}\,σ − m = 112 = 3.5ν_{\max}`, yet it is exact at `2n_0`. Its true constraint is `e = 96 < 128`.
+  - That set is not a failure of (C0) either: at `n_0` the row-2 vertex gives `v = 260`, which `gexact` confirms.
+  - Two more witnesses at `n_0 = 64`, where the old window allows an excess of only `32` (parallel lane): `[253,241,57,13,157,197,173]`
+    has excess `64` and is exact at `64` and `128` (`v = 220, 284`); `[221,129,225,233,5,201,173]` has excess `48` and is exact (`204, 268`).
+- **Mechanism** `[C]` (heuristic, char 2).
+  - A couple `\{a, a(1 + s^ν)^t\}` contributes the 2-form `δ\,g∧D^{(1)}g + δ^2g∧D^{(2)}g + ⋯`, with Hasse derivatives
+    `D^{(1)}g = (0, a^{−2}, 0, 1, 0)` (the columns `c`, `1/c` have no first derivative in char 2) and `D^{(2)}c = (1 + a)^4/a^4`.
+  - The swap `A ↔ C` moves a couple by `ε` of order `ν/2`. The data say that the first order in `ε` always cancels (`e ≥ ν_{\max}`).
+  - Caution `[T]` (`fatchar2.py`). In char 2 the fat committees through `x_0` do not add up to `σ`: for `[69,101,89,121,53,85,13]` their sum has
+    order `176` against `\mathrm{ord}\,σ = 168`. The regauging cross terms `g(x_0)∧g(b)∧δ_A∧δ_B∧δ_C` (with `δ_P` the sum of the pair's two
+    alphabet vectors) contribute. So `e` belongs to the whole sum, not to the tied pair alone.
+
+**26.6 What remains, restated** `[C]`.
+- In place of the window (P), the horizon is three level-free statements about the first two `2`-adic digit rows of `𝒢`:
+  - **(R2)** The second row starts at `4N + m_{\rm fat}`.
+  - **(E)** `e < 2n_0`. Equivalently, `𝒢` has no root of valuation `≤ 1/(2n_0)`; this is (P-a), exactness at every `n ≥ 2n_0`.
+  - **(U)** At a resonance `e = n_0`, the tie does not cancel to all orders: `w ≢ u·ε_{n_0}`, where `ε_{n_0} := π^{n_0}/(−2) = 1 + π^{n_0/2} + ⋯`
+    is the Eisenstein unit of the level.
+    - At `n_0`, `2uπ^{j_0} + 4wπ^{j_2} = 4π^{j_2}\big(w − u·ε_{n_0}\big)`, with `u` the formal unit of row 1 and `w` that of row 2.
+    - A coincidence of `u` and `w` alone does not decide it: in the resonance with excess `32 = n_0/2`, `u ≡ w \pmod{s^{n_0/2}}`, and the
+      Eisenstein term `π^{n_0/2}` breaks the tie (parallel lane).
+    - The chiral excesses `16`, `24`, `32` are the depths of the first disagreement. In the parallel lane's two mixed failures there is none,
+      and `G_{n_0} = 0`.
+- (R2) and (E) are statements in characteristic `2` and its second digit, and involve no root of unity. (U) is the only place where the
+  coarsest level enters.
+
+*The prize is not proved.*
