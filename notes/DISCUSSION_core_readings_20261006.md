@@ -4053,3 +4053,54 @@ the equal-order case of (L) at a general octave (organising note, "The induction
 - The sum rule (both lanes) is still open: the costs add along the tree, with no conspiracy across octaves below one carry.
 
 *The prize is not proved.*
+
+## 47. The top-octave table: the costs of rung-scale clusters `[P]` / `[T]`
+
+*This lane, 2026-10-08, gated by the parallel lane. It supplies the rung-scale input to the induction (organising note, "The induction", item 2); below
+the rung scale the parallel lane's `K_m` rule (§46) takes over. Harness: `experiments/o026gn_top_octave.py` (about `4` s).*
+
+**47.1 Rung-scale clusters are fixed patterns** `[P]`.
+- A rung-scale cluster is a set `P` of points of one `16`-gon `x·μ_{16}` with no antipodal pair: at most one point from each of its `8` antipodal pairs.
+- In Hasse rows at `x`, its exterior jet (§45.1) is `\bigwedge_{e∈P}\big(1 + Σ_mw_e^mf_m\big)`, with `w_e = ζ_{16}^e − 1`.
+- The coefficient of `f_{m_1}∧…∧f_{m_j}` is `x^{Σm}·Σ_{S⊂P,\,|S|=j}\det[w_s^{m_i}]`, an element of `\mathbb Z[ζ_{16}]`.
+- **So the cost of the cluster in degree `j` is `\tfrac n8` times the least `v_{16}` of its `Λ^j` coefficients**, independent of `x` and of the level `n` (§44.2). The
+  top of the tree is a finite, level-free lookup.
+
+**47.2 The table** `[T]` (exact; `69` classes up to rotation by `μ_{16}` and Galois `(\mathbb Z/16)^*`; Hasse orders `m ≤ 8`, degrees `j ≤ 5`).
+
+The least `v_{16}` per degree `j = 1, 2, …`; multiply by `n/8` for level units. The harness also prints the Hasse orders `J` that attain each minimum, per
+class and degree. The sum rule needs them: components of equal cost but different `J` pick up different binomials `\binom{m+k}k` and offset powers when
+re-centred one level up (§46).
+
+| `\|P\|` | cost profiles |
+|---|---|
+| `1` | `(0)` |
+| `2` | `(1,1)`, `(2,2)`, `(4,4)` |
+| `3` | `(0,4,4)`, `(0,6,6)`, `(0,8,8)` |
+| `4` | `(1,1,11,11)`, `(2,2,10,10)`, `(3,3,8,8)`, `(5,5,12,12)`, `(6,6,16,16)` |
+| `5` | `(0,4,4,16,16)`, `(0,6,6,18,18)`, `(0,9,10,19,20)`, `(0,10,10,20,20)` |
+| `6` | `(1,1,12,12,25)`, `(2,2,12,12,24)`, `(4,4,14,14,26)`, `(4,4,14,14,28)` |
+| `7` | `(0,8,8,20,20)` |
+| `8` | `(7,7,16,16,29)`, `(7,7,16,16,31)` |
+
+**47.3 What the table says** `[D]`.
+- **It contains the earlier laws.**
+  - A single point costs `0`.
+  - A pair at `e = 1, 2, 4` costs `1, 2, 4`, i.e. `n/8`, `n/4`, `n/2`. This is the swap law, ending in the couple's half-carry (§45.2).
+  - An odd crowd costs `0` in degree `1`, which is the parity law.
+- **Costs come in pairs of degrees.**
+  - An odd crowd has its mass row as a unit. So `Λ^{2t+1}` costs what `Λ^{2t}` costs whenever the cheapest `Λ^{2t}` component avoids the mass row.
+  - An even crowd's mass row is a carry, so its pairs are `(Λ^{2t−1}, Λ^{2t})`.
+  - The exceptions (`(0, 9, 10, …)`, for `P = \{0, 1, 2, 4, 6\}` and its class) are exactly the patterns whose cheapest `Λ^2` component uses the mass row.
+- **Every cost is finite** `[P]`.
+  - For `|P| ≤ 9` the vectors `(w_s^m)_{m ≤ 8}` are linearly independent: they form a Vandermonde in the distinct `w_s`.
+  - So the wedges over different `j`-subsets are independent, and their sum cannot cancel.
+- **The fullest patterns are the most expensive.** Eight points with one from each antipodal pair cost `7n/8` already in degree `1`; for example
+  `Σ_{e<8}ζ_{16}^e = 2/(1 − ζ_{16})` has `v_{16} = 7`.
+
+**47.4 Role in the induction** `[C]`.
+- The sum rule combines these level-free top costs with the `K_m` costs below the rung scale (§46) and the read-out at the root (the parity and five-point
+  lemmas of §38). The target is (R′) (§45.0).
+- What remains is the sum rule itself.
+
+*The prize is not proved.*
