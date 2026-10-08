@@ -2747,3 +2747,71 @@ The section reads the zero set (Z) of §28.5 as one geometric statement about th
   - So the seven-point excesses `8` and `12` of 31.4 are "next node" and "quad law" respectively.
 
 *The prize is not proved.*
+
+## 32. The Pfaffian form for every odd N, by residue calculus `[P]`
+
+*Both lanes, 2026-10-08 (co-signed): the residue proof is this lane's, the linear algebra of §27.3 the parallel lane's. Harness: `experiments/o026gc_pfaffian_form.py` (sympy, about 20 seconds),
+which asserts the symbolic identity below for both residues of `N \bmod 4`. This closes the gap left open in §23.2 (proved there only at `N = 5`,
+`[M]` at `N = 7, 9, 11`), so the five-point reduction and every sieve that rests on it are now unconditional.*
+
+**32.1 Statement.** For odd `N` and points `x_1, …, x_N`, write `y = x + 1/x`, `w = i(x − 1/x)` and `c = x^2 + x^{−2}`, and let
+`G = Q_2(Y)Q_1(W) + Q_1(Y)Q_2(W) + 2(N−1)Q_1(Y)Q_1(W)` be the Pell-ladder certificate. With `K_{ab} = (x_a − x_b)/(x_a + x_b)`,
+`κ_a = ∏_{c≠a}K_{ac}` and the Cauchy–Gram form `W(f, g) = Σ_{a≠b}f(x_a)K_{ab}g(x_b)/(κ_aκ_b)` (§27.3):
+> **`G = i^{N+1}\,∏_jc(x_j)\,\mathrm{Pf}_4(W)`**,  `\mathrm{Pf}_4` in the basis `(c, 1/c, y, w)`.
+
+With §27.3 this is the bordered form of §23.2, **`G = −2i^N∏c\,\mathrm{Pf}(M)/∏_{a<b}K_{ab}`, for every odd `N`**.
+
+**32.2 Step 1: the Gram entries by residues** `[P]`.
+- Put `ρ(t) = ∏_j(t − x_j)/(t + x_j)`. Then `1/κ_a = \mathrm{Res}_{t=x_a}\,1/(2tρ(t))`, since `ρ'(x_a) = κ_a/(2x_a)`.
+- The residue theorem in `t`: the extra pole at `t = −u` contributes `f(−u)ρ(u)`, which has no residue at the points. Applying it once more in `u` gives
+  > `W(f, g) = Σ_{p∈\{0,\,∞,\,\text{poles of }g\}}\mathrm{Res}_{u=p}\,\dfrac{g(u)R_f(u)}{2uρ(u)}`,  `R_f(u) = (\mathrm{Res}_{t=0} + \mathrm{Res}_{t=∞})\,\dfrac{f(t)(t − u)}{(t + u)\,2t\,ρ(t)}`.
+
+  (Put `1/c` as the second argument; then only `f ∈ \{c, y, w\}` occurs in `R_f`.)
+- *The inputs.* `1/ρ = \exp\big(2Σ_{m\text{ odd}}P_m/(mt^m)\big)` at `∞`, and `1/ρ = −\exp\big(2Σ_{m\text{ odd}}P_{−m}t^m/m\big)` at `0` (`N` odd). At the four holes `h^4 = −1`
+  only the values `ρ(h)` enter.
+- `[T]` Agrees with the direct double sum to `10^{−10}` at `N = 5, 7`.
+- **Closed forms.**
+  - `W(y, w) = −2i(P_1P_{−1} − 1)`.
+  - **`W(c, y) = −i\,s_{21}(W)`** and **`W(c, w) = −i\,s_{21}(Y)`**: the cube identities of §28.5 and §29 are Gram entries, each block read by the
+    other side.
+  - `W(c, 1/c)`, `W(y, 1/c)` and `W(w, 1/c)` are linear in the hole values `ρ(h)^{±1}`.
+
+**32.3 Step 2: one identity in independent generators** `[P]`.
+- *The generators.* `P_{±1}, P_{±3}`, `X = ∏x_j`, and the four hole products `H_h = ∏_j(h − x_j)`. In these:
+  - `ρ(h) = −H_h/H_{−h}`;
+  - `∏c = ∏_hH_h/X^2`;
+  - `P_Y(\sqrt2) = −H_ζH_{\bar ζ}/X` and `P_Y(−\sqrt2) = −H_{−ζ}H_{−\bar ζ}/X`;
+  - `P_W(\sqrt2) = (−i)^NH_{\bar ζ}H_{−ζ}/X` and `P_W(−\sqrt2) = (−i)^NH_ζH_{−\bar ζ}/X`;
+  - `e_k(Y)` and `e_k(W)` come from the power sums by Newton's identities.
+- The difference `G − i^{N+1}∏c\,\mathrm{Pf}_4(W)` expands to `0`, once the eighth roots of unity are written in `\mathbb Q(i, \sqrt2)`. This holds separately for
+  `N ≡ 1` and `N ≡ 3 \pmod 4`. The even power sums `P_{±2}` and `N`, which the Pell side carries, cancel.
+- **Why two cases cover every odd `N`.** Both sides are polynomials in one fixed finite set of free symbols: `P_{±1}`, `P_{±3}`, `X` and the four `H_h`.
+  Once `P_{±2}` and `N` cancel, `N` enters only through `i^N` and `(−1)^N`. A polynomial identity in free symbols survives every specialisation, so the
+  two symbolic cases `N ≡ 1` and `N ≡ 3 \pmod 4` cover all odd `N`. The substitution of the true symmetric functions of the points then gives the
+  identity for every configuration (generic first, then all by continuity).
+- `[T]` The constant `i^{N+1}` is confirmed at `N = 5, …, 13`, and the bordered normalisation at `N = 5, 7, 9`. At `N = 3` both sides vanish (`Φ_3 ≡ 0`).
+
+**32.3′ The bordered constant, derived** `[P]` (parallel lane's linear algebra, §27.3).
+- Moving the constant border column next to `K` is two adjacent swaps, so the sign is `+1`. This gives `M' = \begin{pmatrix}\tilde K & \tilde B\\ −\tilde B^T & 0\end{pmatrix}`,
+  where `\tilde K` is the Schur matrix of `X ∪ \{0\}` (`K(x, 0) = 1`).
+- Schur complement: `\mathrm{Pf}(M) = \mathrm{Pf}(\tilde K)\,\mathrm{Pf}(\tilde B^T\tilde K^{−1}\tilde B)`, with `\mathrm{Pf}(\tilde K) = ∏_{a<b}K_{ab}` (Schur; the point `0` last).
+- `\tilde K^{−1} = DKD` on the points, with `D = \mathrm{diag}(1/κ_a)` (Pfaffian cofactors; a uniform sign would cancel in a `4×4` Pfaffian, and the
+  harness checks that the sign is `+1`). So `\tilde B^T\tilde K^{−1}\tilde B` is `W` in the basis `(c, 1/σ, σ, 1/c)`.
+- The change of basis to `(c, 1/c, y, w)` has determinant `2i`.
+- Hence `G = i^{N+1}∏c·2i·\mathrm{Pf}(M)/∏K = −2i^N∏c\,\mathrm{Pf}(M)/∏K`. The checks at `N = 5, 7, 9` are now confirmations.
+
+**32.4 Consequences** `[P]`.
+- **The five-point reduction holds for every odd `N`**: `H(X) = Σ_{|S|=5}H(S)∏_{b∉S}ρ_S(σ_b)^{−1}`. This is the Laplace expansion of the bordered Pfaffian
+  together with Schur's Pfaffian (§23.2).
+- The results previously stated "given the five-point reduction" become unconditional:
+  - the parity sieve of §24 (IV);
+  - the sieve at every radius of §26.4;
+  - the fat and thin expansions built on the Pfaffian (§27.2–27.3), whose linear algebra was already `[P]`.
+- The cube-identity entries make the split of §28.5 explicit. `W(c, y) = −i\,s_{21}(W)` and `W(c, w) = −i\,s_{21}(Y)` are exactly the determinants
+  `\det Λ ∝ s_{21}` of the hole-to-`q` transfer.
+
+**32.5 Status** `[D]`. The certificate is now an explicit `4 × 4` Pfaffian, whose entries are power-sum polynomials and four hole values, at every `N`.
+What remains of (Core₂) is unchanged: (Z1) on chiral sets, i.e. that this Pfaffian has no radical straddling the cosine and sine halves (§30).
+The tie mechanism of §31 is the tool in hand.
+
+*The prize is not proved.*
