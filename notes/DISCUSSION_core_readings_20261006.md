@@ -3619,3 +3619,108 @@ supplies the couple part of skeleton step 2.5.*
 - Couple-free even families belong to the parallel lane (skeleton item 1).
 
 *The prize is not proved.*
+
+## 41. The Galois tower: the square's symmetries as automorphisms, the real field, quantisation, ramification and twins `[P]` / `[T]` / `[C]`
+
+*This lane, 2026-10-08, gated by the parallel lane, whose corrections and data are marked. `L = \mathbb Q(ζ)`, `ζ = ζ_{2n}`, `n = 2^M ≥ 32`,
+`\mathrm{Gal}(L/\mathbb Q) = (\mathbb Z/2n)^*` with `σ_u(ζ) = ζ^u`. `X` is chiral, `x_j = ζ^{k_j}` with `k_j ≡ 1 \pmod 4`. Harness: `experiments/o026gh_galois_tower.py`
+(about `3` s, exact in `\mathbb Z[ζ]` plus numerical checks of the term-by-term statements).*
+
+**41.1 The square's eight symmetries are the eight automorphisms over `\mathbb Q(\cos 4π/n)`** `[P]`.
+- Let `H = \{u ≡ ±1 \pmod{n/2}\} = \mathrm{Gal}(L/K)`, with `K = \mathbb Q(\cos(4π/n))`. On a chiral configuration its eight elements act as the eight
+  symmetries of the square:
+  - quarter, half and three-quarter turns: `u = 1 + n/2`, `1 + n`, `1 + 3n/2`, giving `x ↦ ix`, `−x`, `−ix`;
+  - axis mirrors: `u = −1` (`x ↦ 1/x`) and `u = n − 1` (`x ↦ −1/x`);
+  - diagonal mirrors: `u = n/2 − 1` (`x ↦ i/x`) and `u = 3n/2 − 1` (`x ↦ −i/x`).
+- As a group, `H ≅ C_2 × C_4` is abelian, not `D_4`.
+  - The reason: `σ_{1+n/2}` multiplies `ζ^k` by `i^k`. That is `+i` on chiral points but `−i` on anti-chiral ones, so after a mirror the "same" Galois element turns the other way.
+  - So the eight maps agree with the square's symmetries on the orbit of each chiral set, but they compose differently.
+- So **the orbit of `X` under the square's symmetries is exactly its set of Galois conjugates over `K`**. Curie's principle (§36.0) is the
+  statement that an `H`-character kills `H`-invariant data.
+
+**41.2 The certificate lives in the real field `K`** `[P]`.
+- For `u ∈ H`, `σ_u(G(X)) = χ(u)\,G(X)`, where `χ` is the character of `c(ζ) = ζ^2 + ζ^{−2}`:
+  - `−1` on the quarter turns and the diagonal mirrors;
+  - `+1` on the half turn and the axis mirrors.
+
+  This is the `\cos 2θ` (`B_1`) pattern, not the geometric `d_{xy}` (`B_2`) of §36.0, because the mirrors also conjugate the coefficient `i`. `[T]` Exact
+  at `n = 32` and `64`.
+- Hence **`g(X) := G(X)/c(ζ) ∈ K`**:
+  - `K` is a totally real field of degree `n/8` in which `2` is totally ramified;
+  - its uniformiser `ϖ = 2 − 2\cos(4π/n) = 4\sin^2(2π/n)` is the squared chord of the chiral grid;
+  - (Core₂) is a statement about one real number in `\mathbb Q(\cos 4π/n)`, the field of the earlier target `P_k(2\cos 4π/n)`.
+- **Every term descends** `[P]` (`[T]` numerically, `10^{−12}`). Each committee term of §38.4 and each pair term of §37.1 is `χ`-isotypic on its own;
+  couple pair terms are exactly `0`. So the parity law, the swap law and the couple calculus all run inside `c(ζ)·K`.
+
+**41.3 Quantisation: sizes come in steps of `8`** `[P]`.
+- `e(L/K) = |H| = 8`, and `v(c(ζ)) = 4`. So **`v(G(X)) ≡ 4 \pmod 8` whenever `G(X) ≠ 0`**. `[T]` Exact on six sets at `n = 32, 64`.
+- So every cancellation beyond the parity law costs a multiple of `8`, one quantum for the eight symmetries.
+- This accounts for every excess table so far (§37–§40 and 41.7). It also accounts for `E_{\min} ≡ 0 \pmod 8` in §38: a five-point committee splits
+  `p + (5 − p)` at the root, and `p(5 − p) ∈ \{0, 4, 6\}` is even.
+
+**41.4 Ramification is the depth lemma** `[P]`.
+- The ramification number of `σ_u` is `i(σ_u) := v(σ_u(π) − π) = 2^{v_2(u−1)}`. This is the depth lemma of §33.1 with `m = 1` and `m′ = u`, and the
+  lower jumps are at `2^j − 1`.
+- Hilbert's formula (valid because `O_L = O_K[1 − ζ]` is monogenic over `O_K`) gives the different of `L/K`:
+  > `d(L/K) = \sum_{h ≠ 1}i(σ_h) = \big(\tfrac n2 + n + \tfrac n2\big) + 4·2 = 2n + 8`.
+- *Reading.* These numbers are the cancellations that the symmetry forces:
+  - the half turn has `i = n`, and this is exactly the "`1 + τ_0^2` cancels by exactly `v(2)`" of §33.2;
+  - each quarter turn forces `n/2`;
+  - each mirror forces `2`.
+
+  The quarter-turn cancellation measured in §33.2 (`172`–`188` at `n = 64`) far exceeds its forced `n/2`. That excess is structural, not Galois.
+- **The fold ladder** relates successive rungs, with `ε_j := ζ_{2^j} − 1`:
+  > `ε_{j+1}^2 = ε_j − 2ε_{j+1}`.
+  
+  - Two eighth turns make a quarter turn, up to a carry.
+  - This is the fold law of §36.1 written on the roots themselves, and §36.3's `(ζ − 1)^n = −2i(1 + …)` is the whole ladder.
+
+**41.5 Twins: Galois over the cyclotomic subfields** `[P]`.
+- For `u ≡ 1 \pmod{2^j}`, i.e. over `\mathbb Q(ζ_{2^j})`, `σ_u(ζ^k) = ζ^k·ζ^{(u−1)k}`. The angle depends only on `k \bmod 2^{M+1−j}`, so each inscribed
+  regular `2^j`-gon `x·μ_{2^j}`, which is a `2`-adic ball (§38.2), turns rigidly by its own angle.
+- Galois preserves `v` and the `2`-adic tree. So `v(G)` is constant on Galois orbits, and zeros come in whole orbits of up to `n/8` configurations
+  (up to the square's symmetries).
+- The one-dial twin count of §37.5 is this action restricted to one family.
+
+**41.6 The rung expansion, stated correctly** `[P]` / `[D]`.
+- Over a subfield `F = \mathbb Q(ζ_{2^j})`, `L` is totally ramified of degree `e = n/2^{j−1}`. For `γ_r ∈ F` and an Eisenstein uniformiser `π`:
+  > `v_L\big(\sum_{r<e}γ_rπ^r\big) = \min_r\big(e\,v_F(γ_r) + r\big)` exactly,
+  
+  because the values are distinct mod `e`.
+- The coefficients must lie in `F`. If they lie in `L`, as with coefficients that are functions of the points `a, b`, the powers are not independent and
+  terms can tie (parallel lane's correction of the rung picture).
+- `[D]` The `γ_r` are coordinates in the basis `π^r`, so `γ_r = \mathrm{Tr}_{L/F}(G·θ_r)` against the dual basis `θ_r`: twisted averages of `G` over the twins of 41.5. So the expansion pushes a tie in `L` down to the valuation of a twin
+  average in the smaller field `F`.
+
+**41.7 The anomaly selectors are Galois data** `[T]` (parallel lane) / `[P]`.
+- `[T]` In the coarsest anomaly shape (siblings `A, C`, lone point `x_0`, root couple `B`), at `n = 64` and `128`, the excess over the parity baseline
+  `4N + n + E_{\min}` is decided by two level-free binary conditions:
+  - **H1**: `k_B − k_0 ≡ 12 \pmod{16}`;
+  - **H2**: `x_0^4 = a·(ia)·c·(ic)`, with `a, c` canonical bases of the sibling couples.
+
+  | | not H2 | H2 |
+  |---|---|---|
+  | not H1 | `3n/4` | `3n/4 + 8` |
+  | H1 | `3n/4` | `3n/4 +` a bounded tail (`24`–`64` at `n = 64`, `24`–`32` at `n = 128`) |
+
+  All entries are multiples of `8` (41.3). The `n = 64` census of §37.5 (all deep ties on the `×5` coset) is the case `k_0 − k_A ≡ 8 \pmod{16}` of H1. The
+  `×5` reading is `[X]` (organising note, 2.6).
+- `[P]` *Galois readings.*
+  - **H1 is the direction of a twist.** For `Δ = k_B − k_0 ≡ 4 \pmod 8`, `σ_{1+n/8}(b/x_0) = ζ_{16}^{Δ}·(b/x_0)`, i.e. `+i` when `Δ ≡ 4` and `−i` when
+    `Δ ≡ 12 \pmod{16}`. So the sixteenth-level Galois twin turns the chord from the root couple to the lone point by `−i` exactly when H1 holds. Equivalently,
+    `\binom{Δ/4}2` is odd.
+  - **H2 is a torsion coset:** a multiplicative relation among five of the points.
+
+**41.8 What Galois theory does and does not do** `[D]` / `[C]`.
+- It supplies:
+  - the symmetry, the square's orbit as conjugates over `K` (41.1);
+  - the field, `g ∈ \mathbb Q(\cos 4π/n)` (41.2);
+  - the quantum `8` (41.3);
+  - the forced cancellations, i.e. the different (41.4);
+  - the twins, i.e. differential rotations (41.5);
+  - the language of the selectors (41.7).
+- It does not by itself exclude accidental zeros: they would come in whole Galois orbits, and Galois preserves every `2`-adic size.
+- `[C]` The open step is the cascade at the horizon, run in `K`. The deep tail (H1 ∧ H2 and its analogues in other shapes) must be shown to stay bounded,
+  i.e. the leading coefficient over the relevant subfield approaches its torsion cosets only to bounded depth.
+
+*The prize is not proved.*
