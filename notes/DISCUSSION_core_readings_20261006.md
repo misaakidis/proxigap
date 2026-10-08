@@ -2585,3 +2585,70 @@ computations, not committed: `thin.py`, `thinrec.py`, `quadtie.py`, `spine21.py`
 - `[T]` `s_{21}(Y)` and `s_{21}(W)` were nonzero on all `1148` chiral sets tested, and `v(s_{21}(Y)) = v(s_{21}(W))` throughout (`τ_0`-conjugate).
 
 *The prize is not proved.*
+
+## 30. The zeros as block-isotropy of the Cauchy–Gram matrix `[P]` / `[M]` / `[C]`
+
+*This lane, 2026-10-08, with the parallel lane's contributions marked. The Cauchy–Gram form of §27.3:
+`G = ±2i^N∏c·\mathrm{Pf}_4(W)` with `W(f, g) = Σ_{a,b}f(σ_a)\,K_{ab}\,g(σ_b)/(κ_aκ_b)` and `κ_a = ∏_{c≠a}K_{ac}`. The closed form of the metric is the
+parallel lane's. `[M]` = scratch checks, not committed: `radical.py` (inline) and the sympy check below.*
+
+The section reads the zero set (Z) of §28.5 as one geometric statement about this `4×4` Gram matrix.
+
+**30.0 The two halves of the border space.**
+- Write the four non-constant border functions in the basis `\{c, 1/c, y, w\}`, with `y = σ + σ^{−1} = 2\cos θ` and `w = i(σ − σ^{−1}) = −2\sin θ`.
+  This is a linear change from `\{σ^{−1}, σ\}`.
+- The two halves are:
+  - the **cosine functions** `E_y = \mathrm{span}\{c, 1/c, y\}`, all functions of `y`, since `c = y^2 − 2`;
+  - the **sine functions** `E_w = \mathrm{span}\{c, 1/c, w\}`, all functions of `w`, since `c = 2 − w^2`.
+- They share the even part `\{c, 1/c\}`. The reflections `x ↦ 1/x` and `x ↦ −1/x` of the square fix `E_y` and `E_w` respectively, pointwise.
+
+**30.1 The certificate passes through one block** `[P]`.
+- In the basis `(c, 1/c, y, w)`:
+  > `\mathrm{Pf}_4(W) = W(c, 1/c)\,W(y, w) − W(c, y)\,W(1/c, w) + W(c, w)\,W(1/c, y)`.
+- Every term contains exactly one entry of the `3×3` block `W|_{E_y}`. So
+  > `G ∝ ⟨★W|_{E_y},\ W(·, w)|_{E_y}⟩`,
+
+  a dot product of two `3`-vectors. The same holds with the roles of `y` and `w` exchanged.
+- **Consequence.** If `W|_{E_y} ≡ 0` or `W|_{E_w} ≡ 0`, i.e. one block is isotropic, then `G = 0`.
+
+**30.2 Mirror pairing makes a block isotropic** `[P]` at `N = 5`, `[M]` at `N = 7, 9`.
+- If all points but one form pairs `\{x, 1/x\}` (mirrored in the real axis), then `W|_{E_y} ≡ 0`.
+- If they form pairs `\{x, −1/x\}` (mirrored in the imaginary axis), then `W|_{E_w} ≡ 0`.
+- *Evidence.*
+  - `N = 5`: symbolic, sympy. All three entries of the relevant block simplify to `0` for `\{x_0, p, 1/p, r, 1/r\}`, and likewise for `\{x_0, p, −1/p, r, −1/r\}`.
+  - `N = 7, 9`: generic complex points, relative size `10^{−15}`. A generic configuration has neither block isotropic.
+- *Reading.*
+  - A cosine function cannot tell the two points of a real-axis pair apart, since they share their cosine, and the kernel is antisymmetric.
+  - This is the Gram form of the hole-vector pair law (§28.5). The cosine block is governed by the sine side's hole vector, and vice versa: real-axis
+    pairing gives `q(W) = 0` and `W|_{E_y} = 0` together.
+
+**30.3 At the actual zeros the radical is reflection-even** `[M]`.
+- At the two mixed zeros of §27.1 (exact roots of unity), `W` has rank `2`, and its `2`-dimensional radical is exactly invariant under one reflection
+  of the square, with eigenvalues `(1, 1)`:
+  - `[277, 463, 223, 497, 289]` (`n = 32`, real-axis pairs): invariant under `x ↦ 1/x`, so the radical lies in `E_y`;
+  - `[37, 69, 123, 155, 89, 121, 71]` (`n = 64`, imaginary-axis pairs): invariant under `x ↦ −1/x`, so the radical lies in `E_w`.
+- At the nonzero chiral anomaly `[69, 101, 89, 121, 53, 85, 13]`, `W` has rank `4`, and neither reflection preserves any `2`-plane of small singular
+  values.
+- So the zeros found are exactly block-isotropy.
+
+**30.4 For chiral sets the two blocks are Galois twins** `[P]`.
+- For chiral `X` the quarter turn `τ_0: ζ ↦ ζ^{1+n/2}` acts as `σ_j ↦ iσ_j` (§27.1). It sends:
+  - `c ↦ −c`, `1/c ↦ −1/c`, `y ↦ w`, `w ↦ −y`;
+  - and it fixes `K` and `κ`.
+- Hence `τ_0(W(f, g)) = W(τ_0f, τ_0g)`. In particular `τ_0(W(c, y)) = −W(c, w)`, `τ_0(W(1/c, y)) = −W(1/c, w)`, and `W(c, 1/c)` is fixed.
+- **The sine block is the Galois image of the cosine block.** Their entries have equal valuations, and one vanishes if and only if the other does.
+- For mixed sets `τ_0` is not a rotation of the configuration, and the two blocks are independent. That is why one of them can vanish alone.
+
+**30.5 Reading and what remains** `[C]`.
+- **Isotropic block ⟺ radical in the block** `[P]`.
+  - If the radical `R` (two-dimensional when `G = 0`) lies in `E_y`, then `E_y = R + ⟨v⟩` and `W(v, v) = 0`, so `W|_{E_y} = 0`.
+  - Conversely, if `E_y` is isotropic, then `\dim E_y^{⊥} = 1 + \dim(E_y ∩ R) ≥ 3`, since a three-dimensional isotropic subspace caps the
+    rank at `2`, and this forces `R ⊂ E_y` (completed by the parallel lane).
+- **(Z) in Gram form.** `G = 0` if and only if one projection block of the Cauchy–Gram matrix is isotropic.
+- The two halves of the conjecture become:
+  - **(Z2) Isotropy only by pairing.** `W|_{E_y} ≡ 0` forces all points but one to pair off in the real axis, and likewise for `E_w`.
+  - **(Z1) No straddling.** If `W` is singular, its radical lies in `E_y` or in `E_w`. It never mixes the cosine and sine halves.
+- For chiral sets there are no mirror pairs, and by 30.4 the two blocks are twins. Then (Z2) means `W|_{E_y} ≠ 0`, and (Z1) is exactly (Core₂).
+- In this language a zero is a **selection rule**: a reflection of the square that fixes the radical. Chirality removes every such reflection.
+
+*The prize is not proved.*
