@@ -470,4 +470,42 @@ same moves made in our domain.*
   exclusion of the zero is an equality-case statement, and inequalities do not decide their own equality cases; the identity needed is the cascade
   lemma of §17. **The prize is not proved.**
 
+## 20. The cascade lemma: charges, exact copies, and what remains `[P]` identities / `[D]` / `[C]`
+
+*Continuing §17. The exterior-jet language of the framework note (§F45): a point `x` gives `r(x) ∈ V`, the window; the jet of a cluster is
+`E(L) = ∧_{x∈L}(1 + r(x)) ∈ Λ(V)`; sibling clusters merge by `E(L ∪ R) = E(L) ∧ E(R)`; an allocation is a bidegree. Hole-free window
+`V = \mathrm{span}(x^{−2}, …, x^{2})` unless said otherwise.*
+
+- **The natural group on the window is rotation, and it is diagonal in charges** `[P]`. Translation does not preserve a span of Laurent monomials;
+  rotation `x ↦ ux` does: `r(ux) = \mathrm{diag}(u^k)\,r(x)`. On `Λ(V)` the induced operator is diagonal in the monomial basis `e_K`, `K` a set of
+  modes, with eigenvalue `u^{Q(K)}`, `Q(K) = Σ_{k∈K}k` the **charge** of the mode set. So `E(uL) = Λ(u)E(L)` exactly, with `Λ(u)e_K = u^{Q(K)}e_K`.
+  The charge is the dual of the Hasse order: Hasse orders are digits of positions, charges are sums of mode indices, and the two Lucas phenomena of
+  §F46 (cost = chord × lowest zero bit of the Hasse order) and below (cost = chord × lowest set bit of the charge) are the same phenomenon in the two
+  dual variables.
+- **The merge of a cluster with an exact rotated copy is explicit** `[P]`. Let `R = uL` with `u = ζ^Δ`, `v(u − 1) = ν_0` the split scale. Writing
+  `E(L) = Σ_Ka_Ke_K` over all mode sets, the top-degree part of `E(L) ∧ E(uL)` is `Σ_{K ⊔ K' = \text{all}}(−1)^{|K||K'|}a_Ka_{K'}u^{Q(K')}`. Pairing `K`
+  with its complement `K^c`, and using `|K||K^c|` even for `|K| + |K^c| = 5` and `Q(K) + Q(K^c) = 0` for the symmetric window,
+  > **the pair `(K, K^c)` contributes `a_Ka_{K^c}\,u^{−Q}\,(1 + u^{2Q})`, `Q = Q(K)`, of valuation `v(a_K) + v(a_{K^c}) + \min\big(2^{1 + v_2(Q)}\,ν_0,\ n\big)`,**
+  
+  by the uniform interference rule `v(1 + ζ^m) = 2^{v_2(m + n)}` of §F1 with `m = 2QΔ`. Pairs of charge `0` contribute `2a_Ka_{K^c}`, a full carry.
+  So an allocation tie between a cluster and its rotated copy never cancels to the next digit by parity: it resolves at an order fixed by the charge,
+  `2ν_0` for odd charge, `4ν_0` for charge `±2`, `8ν_0` for `±4`, and a carry for charge `0`. For the window of `2^s + 1` modes the charges have at most
+  `s + 1` distinct lowest set bits, so **the cascade for exact copies has depth at most `s + 1` before reaching a full carry**: bounded by the window,
+  uniformly in the cluster size. This is the swap law and the stacked-twin rule of §F46 in one formula, and it is proved.
+- **Hole windows are rotation-covariant only to first order** `[P]`. With `c = x^{−2} + x^2`, `c(ux) − c(x)` has valuation `2ν_0` while `c(x)` has
+  valuation `4`, so the hole columns are covariant up to relative corrections of order `2ν_0 − 4`: the holes enter the cascade at the first
+  resolution order and not before, which is §F38's "holes never move the leading coin, they enter in deep ties".
+- **The general congruent sibling is a fine deformation of a rotated copy** `[D]`. Admissible siblings `L, R` with congruent trees satisfy `R = u·L'`
+  with `L'` the same tree as `L` and positions differing from `L` by amounts of valuation at least `2ν_0`. So `E(R) = Λ(u)(E(L) + δ)` with `v(δ)`
+  at least `2ν_0` above the baseline, and the merge is the exact-copy expression plus `E(L) ∧ Λ(u)δ`. The deformation enters at order `2ν_0`, the
+  same order as the first charge resolution, and `δ` is itself built from the children of `L` and `R` one scale down: this is where the recursion and
+  the two-digit hypothesis of §17 enter. **The cascade lemma therefore reduces to:** at each order `2^tν_0`, the explicit charge-class sum
+  `Σ_{K : v_2(Q(K)) = t−1}a_Ka_{K^c}` plus the deformation data of that order does not vanish for more than the window's number of charge classes.
+  Finitely many classes, each a finite-dimensional statement about the children's jets.
+- **Status.** The charge diagonalisation, the exact-copy merge formula and its depth bound are identities and proved. The reduction of the general
+  case to charge-class sums plus deformation data is exact. What is not proved is that the deformation data cannot cancel the charge-class sums at
+  every order up to the carry; the structural reason to expect this is that the charge-class sums are products of the children's leading units (known
+  to the carried precision) while the deformation data are the children's second-order jets, and a cancellation at every charge class would be a
+  symmetry of the children's jets under the level turn. **The prize is not proved.**
+
 *Status: toolkit and programme. Nothing here changes an open link. **The prize is not proved.***
