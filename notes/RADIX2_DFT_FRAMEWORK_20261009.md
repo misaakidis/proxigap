@@ -1951,5 +1951,52 @@ with the fold plane's rotation as the "momentum". The chiral configuration is a 
 applied to the field. But there is no fermionic Hilbert space and no vacuum here, so "supersymmetry breaking" is a borrowed phrase: what the
 forbidden relation breaks, and keeps broken by a uniform gap, is the quarter-turn (chiral) symmetry, as above. **The prize is not proved.**
 
+## 44. The trigonometric fold calculus: the radius of the holes, running the configuration through the fold, the forbidden symmetries of cosines and sines `[P]` classical / `[D]`
+
+**The radius of a hole, in the three coordinates** `[P]`. On the frequency circle a hole sits at angle `1/8` (an odd eighth); on the depth
+helix it sits at a quarter turn from `1`, `v(ζ_8 − 1) = n/4` (the gear ratio two of §29: half the angle, double the depth); and from every
+chiral point it is at distance exactly one digit, `v(ζ^k − ζ_8^m) = 2^{v_2(k − mn/4)} = 1` because `k` is odd and `mn/4` is even. So the chiral class is
+the sphere of radius one digit around each hole, no admissible point is nearer, and that is why the hole term of the energy is the constant
+`4` per point (one digit per hole, four holes): the equipotential of §23. On the helix the holes are deep zeros of the hole factor (§22),
+each worth one digit at every level. The link to the prize is through this constancy and through level `4`: chirality is the digit at `4`,
+the holes are the digit at `8`, and the certificate is built from the two (§37).
+
+**The trigonometric fold is the Chebyshev map** `[P]`. In the real coordinate `η = 2cos θ` the fold `θ ↦ 2θ` is `T_2(η) = η² − 2`, and the whole
+multiplicative structure of the frequency circle is the composition semigroup of Chebyshev polynomials, `T_a ∘ T_b = T_{ab}`: `T_{2^j}` is
+`j` ticks of time, `T_m` for odd `m` is the Galois symmetry `σ_m`, and the two commute because `ab = ba`. This is the time–symmetry split of §23
+as an identity of polynomials. The Pell polynomial `Y² − 2` *is* `T_2(Y)`, so the Pell norm identity `b² − 2a² = ∏ T_2(η_i)` (§38) is the
+resultant of the characteristic polynomial with the fold, and the hole `√2` is the preimage of the quarter point `0 = η(±i)` under one
+fold: `T_2(√2) = 0`.
+
+**Running the configuration** `[P]`. Iterating `T_2` on the real coordinates: `2cos(πk/n) ↦ 2cos(2πk/n) ↦ … ↦ 2cos(πk) = −2` after `M` ticks (all
+chiral points reach `−1` together), then `2` forever (the fixed point `T_2(2) = 2`). The holes run `√2 → 0 → −2 → 2`: three ticks, the
+conductor-`8` lifetime. The Pell data of one tick is the quarter-point data of the next: `∏(√2 − η_i)` at tick `t` has norm `∏ η_i^{(n)}`, the
+potential at `0` at tick `t + 1`, and that in turn is `AB = ∏(x⁴ + 1)`, so the certificate `G = A𝒜 − Bℬ` (§40) is built from ticks `t` (the edges
+of the hole square) and `t + 1` (its diagonals). Backwards in time, the nested radical `2cos(πk/2^M) = ±√(2 ± √(2 ± … ± √2))` is the
+configuration point written as its own fold history, one radical per tick, the signs being the Gray code of the binary digits of `k`:
+**time is peeling radicals, and the digits are the signs.** The fold strips the outermost radical; the uniformiser is the innermost
+difference.
+
+**Sum to product is the virtual antipode** `[P]`. `η_a − η_b = −4 sin((α + β)/2) sin((α − β)/2)`: the difference of two cosines is the product
+of the sines of the half-sum and the half-difference. The half-difference carries the chord level `ν_{ab}`; the half-sum has `k_a + k_b ≡ 2
+mod 4` and always carries depth `2`, the cross-chirality digit of §29. So `v(η_a − η_b) = 2 + ν_{ab}` is the sum-to-product formula read
+`2`-adically, and the virtual-antipode factorisation of §13 and §23 is the same formula on the circle.
+
+**The forbidden symmetries of cosines and sines** `[P]`. A configuration symmetric under `σ_m` has its cosine set invariant under `T_m`. Since
+cosine is even, every cosine set is invariant under `T_{−1} = T_1`, so the real form is blind to the reflection (hence the `2` per pair). For
+`m ∈ Γ` with `m ≠ 1`, the cyclic group `⟨m⟩` contains the half turn `1 + n`, so a `T_m`-invariant cosine set contains an antipodal pair:
+**an admissible cosine set is invariant under no Chebyshev map other than `T_{±1}`.** This is the free action of toolkit §34 in
+trigonometric form. The quarter turn in particular is `cos θ ↦ −sin θ`: the forbidden symmetry the certificate tests is *the cosine set
+equalling the sine set*, and `G` vanishes identically exactly then (§42). The forbidden-rotation hypothesis in these words: an admissible
+set of cosines is never nearly mapped to itself by a Chebyshev map, beyond one carry; and the dynamics in which this lives is the
+Chebyshev map on `[−2, 2]`, whose Julia set is the whole interval and whose periodic points are the torsion configurations, exactly the
+excluded ones.
+
+**Other things the form gives** `[P]`/`[D]`. The hole factor `x⁴ + 1 = T_4`-related: `∏(x_i⁴ + 1)` is the potential at `η = 0` two ticks down;
+the holes of conductor `2^j` are the backward orbit `T_2^{−(j−2)}(0)`, the nested radicals `√(2 ± √(2 ± …))`, and a configuration's hole terms
+at all conductors are its values along this backward orbit. The Chebyshev expansion of the error locator (framework §10, the aliasing
+form of the certificate in the top four Chebyshev coefficients against the Pell vector at `±1/√2`) is the same object: `±1/√2 = cos(π/4),
+cos(3π/4)` are the holes in the Chebyshev variable, and the "four" is the conductor. **The prize is not proved.**
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
