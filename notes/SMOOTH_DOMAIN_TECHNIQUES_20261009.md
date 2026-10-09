@@ -717,4 +717,51 @@ product formula, with one finite computation; Level 5 is bookkeeping. The single
 forbidden-rotation hypothesis of §21, because it closes (Refl) at every level at once and Level 3 then follows for the whole tower.
 **The prize is not proved.**
 
+## 26. The fundamental problem, and the named conjectures that are exactly this question `[D]`
+
+**The problem in one sentence.** *An arithmetic function built from a dynamical system, evaluated at the special points of that system,
+vanishes only for structural reasons: the zeros that symmetry forces, and no others.* Here the function is the certificate, the special points
+are the torsion points of the squaring map, the structural zeros are the merge and mirror families, and the demand is uniformity in the number
+of points. Every framework of this note touched this one sentence because the sentence is the common form of several of the central conjectures of
+mathematics. The same question, in five languages, each exact:
+
+- **Diophantine geometry: Lang's conjecture (Laurent's theorem) for the certificate hypersurface, uniformly in the dimension.** Torsion points on
+  `V(G_N) ⊂ \mathbb G_m^N` lie on finitely many torsion cosets contained in `V(G_N)`; the structural cosets are the merge and mirror families; the
+  statement that there are no others, *for every `N` at once*, is a uniform Manin–Mumford statement in a family of growing dimension, the
+  Zilber–Pink frontier. For fixed `N` this is a theorem (Laurent); the prize lives where the number of points is comparable to the horizon, which is
+  the critical dimension where the per-variety theorems stop (§24, §F19).
+- **Arithmetic dynamics: dynamical Manin–Mumford (Zhang) for `z ↦ z^2`.** The preperiodic points of the squaring map are the roots of unity; the
+  subvariety is cut out by the character of the covering with the critical fibre as holes; the conjecture is that preperiodic points lie on it only
+  along the dynamically forced loci. Baker–DeMarco-type unlikely intersections are the proved cases for pairs of maps; ours is one map and a
+  subvariety defined by the map itself.
+- **Harmonic analysis: Chebotarev at composite order (Tao's problem).** At prime order every minor of the DFT matrix is nonzero and the uncertainty
+  principle is sharp; at composite, in particular `2`-power, order the classification of vanishing minors is open. (Core₂) is the nonvanishing of one
+  specific linear combination of `5 × 5` minors with chiral rows (§F14, §9), the restricted uncertainty principle of §F17.
+- **Polynomials: cyclotomic factors of structured integer polynomials (Schinzel, Filaseta, Mann).** The shape polynomial `g_K(z) = Φ(z^{k_1}, …, z^{k_N})`
+  is divisible by `z^n + 1 = Φ_{2n}(z)` exactly at an accident. Mann's and Schinzel's theorems bound cyclotomic factors by the *number of terms*, useless
+  here (about `9^N` terms); the lever is the composition structure, and the question "when does a composition `Φ∘(z^{k})` acquire a `2`-power cyclotomic
+  factor" is the problem in its most elementary polynomial form (§F1, §14).
+- **`L`-functions: a nonvanishing theorem for special values, in the shape of Chowla, the Siegel zero, and Birch–Swinnerton-Dyer.** The odd-harmonic
+  generating function of a configuration is the ratio `ζ_X(z)/ζ_X(−z)` of its Artin–Mazur zeta function (§8); the Pell ratios are its values at the
+  eighth roots of unity, the exponentials of the twisted series `Σ_{k\ \rm odd}χ_8(k)p_k(X)/k` and its `χ_{−8}` partner (§12), special values at `s = 1`
+  of twisted zeta functions of the configuration; and the certificate is a finite Pfaffian in the Taylor coefficients of the same function (§6, §8).
+  **The certificate vanishes exactly when a close codeword exists**: a special value vanishing exactly when an arithmetic object exists, which is the
+  shape of Birch–Swinnerton-Dyer, and the conjecture that it never vanishes beyond the forced solutions is the shape of Chowla's nonvanishing of
+  `L(1, χ)` and of the absence of Siegel zeros. Gross–Zagier, special values against heights of special points, is the shape of the product-formula
+  budget that ties the `2`-adic depth to the norm (§18).
+
+**Which of these is "Riemann-hypothesis style".** Two of them, in two senses. (i) *Zero-free region:* the Riemann hypothesis asserts a function has
+no zeros off a locus; the **Lee–Yang theorem** is its statistical-mechanics form (zeros of the Ising partition function lie on the unit circle),
+**Heilmann–Lieb** its matching form (zeros of the matching polynomial are real), and the certificate is a matching (Pfaffian) partition function of
+free fermions (§F12, §22). The exact analogue here is a **`2`-adic half-plane property**: the certificate has no zeros when all points lie in the chiral
+`2`-adic ball, as Lee–Yang polynomials have none when all variables lie in a half-plane. Borcea–Brändén's theory of stable polynomials is the
+archimedean machinery for such statements; its `2`-adic counterpart is the ultrametric dominance of §17. (ii) *Nonvanishing of a special value:*
+the `L`-function form above, with the configuration's zeta function in the role of `L(s, χ)` and the hole corners in the role of the central point.
+
+**The honest comparison.** These conjectures are not analogies but the same statement in different categories, with one difference each: Lang is
+proved per variety but not uniformly; dynamical Manin–Mumford is proved for pairs of maps but not for a map against its own character; Chebotarev
+is proved at primes but not at `2`-powers; Schinzel bounds by terms, not by composition; BSD and Chowla are about global `L`-functions, ours is a
+finite one whose "analytic continuation" is the `2`-adic tower. The programme's theorem, if proved, would be the first case of each of these in its
+missing direction, for the simplest possible instance: the squaring map, the multiplicative group, the prime `2`. **The prize is not proved.**
+
 *Status: toolkit and programme. Nothing here changes an open link. **The prize is not proved.***
