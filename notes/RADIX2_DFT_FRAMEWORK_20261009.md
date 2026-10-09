@@ -1910,5 +1910,46 @@ beyond one carry. In the smooth domain the two diagonals are equivalent, the dif
 certificate lives in the next digits: this is why its content is one turn and its order is read at the second layer (§30). **The prize is
 not proved.**
 
+## 43. Holes on the fold plane, how they resolve the duality, and the broken symmetry the certificate measures `[P]` elementary / `[D]` analogy marked
+
+**Where the holes sit on the fold plane** `[P]`. At the bottom rung, the plane `Q(ζ_8)` over `Q(i)` with basis `{1, ζ_8}`, the holes `ζ_8^{odd}` and the
+Pell direction `√2 = ζ_8(1 − i)` all lie on the *odd axis* (`A = 0`), and the quarter points `±1, ±i` on the *even axis*. One rung up and
+beyond, `ζ_8 ∈ Q(ζ_{n/2})` for `n ≥ 16`, so the holes are scalars of every higher fold plane: the fold moves the holes from the detail channel to
+the approximation channel in one tick, and the folded holes `±i` are even-axis points thereafter. The odd axis is the `−1`-eigenline of the
+reflection `σ` (the fold unit's eigenline, §28) and the kernel of the trace: `Tr(A + ζ_nB) = 2A`. So the holes are, at their own rung, exactly
+the direction the fold kills.
+
+**The fold plane's own holes** `[P]`. The metric `N(A + ζ_nB) = A² − ζ_{n/2}B² = (A − ζ_nB)(A + ζ_nB)` is anisotropic over the base: no nonzero
+element of one rung has norm zero. Its isotropic lines `A = ±ζ_nB` exist only after adjoining `ζ_n`, i.e. at the next rung; they are the
+eigenlines of the two-point transform (the Hadamard eigenvectors), the balanced states with equal weight in both channels, and the tie
+condition of §30 (`g_m = g_{m+1}`) is the first-digit shadow of lying on them. In one sentence: a rung has no holes over its own base field;
+its holes appear when the next uniformiser is adjoined. This is "no accident at infinite level, accidents at truncation" at the scale of one
+rung.
+
+**How the holes resolve the duality** `[P]`. The frequency half-unit `i − 1` (the chord to the quarter point) and the depth half-unit `√2` (the
+Pell direction) differ by the hole, `ζ_8 = (1 + i)/√2` (§26): the hole is the unit that converts the two realisations of half a turn. The
+hole square is invariant under both sides of the duality, the quarter turn of the configuration (frequency side, §42) and the Pell
+conjugation `√2 ↦ −√2` (`σ_5`, depth side, which permutes the square's vertices). And the hole potentials are the transform between the two
+sides: the Pell factors are chord products to the holes (frequency data) and the Pell coordinates are their `√2`-parts (depth data), so
+`G = A𝒜 − Bℬ` writes the depth object in frequency chords. Any structure invariant under both sides must be built from the holes, and the
+certificate is.
+
+**Which symmetry is broken** `[P]` for the dictionary, `[D]` for the names. Grade the field by frequency modulo two: even frequencies
+(`Q(ζ_n)`, periodic, "bosonic") and odd (`ζ·Q(ζ_n)`, antiperiodic, "fermionic", §23). The half turn `σ = (−1)^{frequency}` is the fermion parity
+`(−1)^F`; the quarter turn `τ = i^{frequency}` is its square root. The Pell coordinates `Q_1, Q_2` have odd frequency (§25): fermionic. The
+certificate `G = Q_2·τQ_1 + τQ_2·Q_1 + …` is a bilinear in two fermionic objects, bosonic, with `τG = −G`: it carries charge two under the
+quarter turn, a fermion pair, the paired wavefunction of toolkit §22. A configuration invariant under the quarter turn has `G = 0`
+identically (§42); admissibility, no whole Klein class, is the statement that the configuration *breaks* the quarter-turn symmetry; and the
+certificate is the order parameter of that breaking, nonzero exactly when the symmetry is broken, with its depth measuring how nearly the
+symmetry is restored. In these words the forbidden-rotation hypothesis (toolkit §21) is a **gap**: an admissible configuration never
+restores the quarter-turn symmetry to within more than one carry, so the order parameter never becomes smaller than the energy allows.
+The right physical name is chiral-symmetry breaking by a fermion-bilinear condensate, with `τ` the chiral rotation, not supersymmetry.
+
+**Where a supercharge does appear** `[D]`. Multiplication by `ζ` exchanges the two gradings (odd ↔ even frequency) and squares to `ζ_n`, the
+fundamental translation one rung down, the fold plane's quarter turn (§41): `Q = ζ`, `Q² = P`. That is the algebraic shape of a supercharge,
+with the fold plane's rotation as the "momentum". The chiral configuration is a state in the fermionic grading; the fold is the map `Q²`
+applied to the field. But there is no fermionic Hilbert space and no vacuum here, so "supersymmetry breaking" is a borrowed phrase: what the
+forbidden relation breaks, and keeps broken by a uniform gap, is the quarter-turn (chiral) symmetry, as above. **The prize is not proved.**
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
