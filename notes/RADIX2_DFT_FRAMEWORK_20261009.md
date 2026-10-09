@@ -1394,5 +1394,56 @@ theorem (the pairing holds for every admissible configuration) and bounding the 
 sharpest form yet: **the first broken digit pair of the normalised Pell product occurs at position at most `(E_min + 4N − [v(z) − v(z')])/2`
 plus a bounded amount, uniformly.** Everything else in `v(G)` is now an identity. **The prize is not proved.**
 
+## 31. The class tower `1 mod 4, 8, 16, …` as the energy digits, accidents as carries, orientation, and the `2`-adic Euler formulas `[P]` elementary / `[D]`
+
+**`5` and the class tower.** `5 = 1 + 4` generates the principal units `Γ = 1 + 4Z_2` (§29). Its `2`-adic logarithm has depth two:
+`log 5 = 4 − 8 + 64/3 − … `, `v_2(log 5) = 2`. So `1 mod 4` is the fundamental angle of the Galois circle, and `1 mod 8, 16, 32, …` are its
+octaves: `k ≡ 1 mod 2^{j+2}` iff `k = 5^s` with `2^j | s`. The classes are nested like the subgroups of a cyclic group, a chain, and a pair of
+chiral points separates at exactly one level of the chain: the level `j` of the finest class `1 mod 2^{j+2}` containing both. Its energy is
+`2^{v_2(k_a − k_b)} = 2^{j+2}`, a single binary digit at position `j + 2`. **The class tower is the set of energy digits**: a pair at the class
+`1 mod 4` level has energy `4`, at the `1 mod 8` level `8`, and so on. The committee energy is the binary sum of these digits.
+
+**Accidents are carries, in a precise sense** `[P]` via §30. Two kinds of carry occur.
+- *Carries among positions* (the energy sum): two pairs separating at the same class level give `2^{j} + 2^{j} = 2^{j+1}`, one digit at the
+  next level, the elementary coincidence in the tree (two chords of equal length); the couple merge is this carry at the top.
+- *Carries between layers* (the trace): the digit-fold identity `(Tr)_j / 2 ≡ g_j + g_{j+1}` adds two adjacent digits of the Pell product;
+  when both are `1` the sum is `2`, zero in the first half-turn layer with a carry into the next. An intact pair `11` is exactly a carry.
+  The depth of the certificate is the position of the first pair that does *not* carry; a first layer that carries throughout pushes
+  the question to the next half-turn layer, where the carried digits are added to that layer's own digits, a carry chain across layers.
+So the accidents, in the sense of a certificate deeper than the energy predicts, are runs of carries in the trace's addition of adjacent
+digit pairs, and the missing theorem (§30) is that the carry chain across layers stops within one turn, i.e. within two half-turn layers.
+The digit array has two axes: positions (`u`-digits, the energy levels, the class tower) and layers (half-turn digits of the `Z[i]`
+coefficients, the turns of the helix). The trace folds positions in pairs and carries upward in layers.
+
+**Clockwise and counterclockwise** `[P]`. The two orientations appear once on each axis and once in the symmetry group, always as a sign
+that depth cannot see and chirality can:
+- on the circle: `ζ` against `ζ^{−1}`, the DFT with `e^{−iφ}` against the inverse with `e^{+iφ}`; the uniformisers `ζ − 1` and `ζ^{−1} − 1`
+  differ by the unit `−ζ^{−1}`, so energy is orientation-blind;
+- in the symmetry group: `5` against `5^{−1}`, translation `s ↦ s + 1` against `s ↦ s − 1` in the logarithmic coordinate;
+- for the configuration: the class `1 mod 4` against its mirror `3 mod 4 = −1 mod 4`; complex conjugation `k ↦ −k` maps the admissible world
+  to its mirror image, whose certificate is the complex conjugate with the same depth. The problem is posed in one orientation; `i`
+  against `−i` is the same choice one level up (§29), and the certificate's quarter-turn oddness is its handedness.
+- on the depth axis: the sign `(−1)^m` on the depth index, which is the inverse Pascal transform (`P^{−1} = DPD`, §28) and the first-order
+  action of the half turn (§30). Inverse equals orientation reversal on both axes: archimedean `F^{−1} = F̄/n = RF/n` (reflection of the
+  frequency index), `2`-adic `P^{−1} = DPD` (sign of the depth index).
+
+**The `2`-adic Euler formulas** `[P]`. Archimedean: `e^{iφ} = cos φ + i sin φ`, `e^{iπ} + 1 = 0`, the DFT `X_k = Σ_e x_e e^{−iπek/n}` with inverse
+`x_e = (1/2n) Σ_k X_k e^{+iπek/n}`, and the radix-2 step `X_k = E_k + e^{−iπk/n} O_k`, `X_{k+n} = E_k − e^{−iπk/n} O_k`, whose sign is
+`e^{−iπ} = −1`: Euler's identity *is* the fold unit, the half turn of the twiddle. The `2`-adic counterparts, one for each exponential:
+- *the fundamental angle*: `ζ = e^{iπ/n} = 1 + π`, so `π = ζ − 1 ≈ iπ_{arch}/n`: the uniformiser is the fundamental angle, to first order;
+- *Euler's identity*: `(1 + π)^n + 1 = 0`, the Eisenstein relation, the pitch of the helix (§22); expanding it, `π^n = −2 − Σ_{0<m<n} C(n, m) π^m`,
+  one turn is `−2` plus lower terms;
+- *Euler's formula*: `ζ^k = (1 + π)^k = Σ_m C(k, m) π^m`, Mahler's binomial series in place of the exponential series, the Pascal
+  triangle in place of `1/m!`; its real and imaginary parts are the real coordinate and its quarter turn, `x = (η − i·τη)/2` with
+  `η = x + 1/x = 2 cos φ` and `τη = i(x − 1/x) = −2 sin φ`: cosine is the real coordinate, sine is its quarter-turn translate, and the quarter
+  turn `τ` is the shift `φ ↦ φ + π/2` that turns one into the other;
+- *the Galois circle*: `k = 5^s = (1 + 4)^s = Σ_m C(s, m) 4^m`, the exponential of the `2`-adic angle `s`; chirality is the condition that `k`
+  lies in the image of this exponential; the Iwasawa isomorphism `5 ↦ 1 + T` is the Euler formula of the character variable, so the Galois
+  DFT (Dirichlet characters, Gauss sums, §16) is the Mellin transform of Iwasawa theory;
+- *the configuration point*: `ζ^{5^s}`, an exponential of an exponential: angle `s` (symmetry) to exponent `k` (frequency) to position
+  (the circle). Two transforms live on it, the circle DFT in `k` and the Galois DFT in `s`; the fold (squaring) acts on both at once, and
+  the digit-fold identity of §30 is the circle DFT's radix-2 step written in the depth variable with the sign on the depth index as its
+  twiddle. **The prize is not proved.**
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
