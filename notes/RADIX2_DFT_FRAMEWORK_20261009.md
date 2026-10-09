@@ -2089,5 +2089,45 @@ diagonal and the off-diagonal of the product `(cos + i sin)(cos + i sin)`. One r
 odd channel is the cross term carrying the factor two, the carry (§38). The Galois plane (the logarithmic coordinate `s`) is not one of the
 three; it is the symmetry that acts on all of them, by translation. **The prize is not proved.**
 
+## 47. The certificate as the fold-plane inner product, the Pythagorean identity, and the excess as the depth of a cosine `[P]` / `[T]` harness `o026gv` / `[C]`
+
+**Setting.** The fold plane of §41: `Q(ζ_n)` over `Q(ζ_{n/2})`, `x = A + ζ_nB`, norm `N(x) = x·σx = A² − dB²` with `d = ζ_{n/2}`, polar form
+`⟨x, y⟩ = (x·σy + y·σx)/2 = A_xA_y − dB_xB_y`. The Pell coordinates one rung down, `q_j = Q_j/ζ`, have channels `(A_j, B_j)`.
+
+**Inner-product form** `[P]` (§25 rewritten). `Tr(q_2·σq_1) = 2⟨q_1, q_2⟩`, hence
+
+`G = 2u·⟨q_1, q̃_2⟩`,  `q̃_2 = q_2 + (N − 1)q_1`,  `u = ζ_n^{1 + n/4}`:
+
+**the certificate is twice the fold-plane inner product of the two Pell coordinates**, and it vanishes iff they are orthogonal in the
+fold plane's metric, the Pell form `X² − ζ_{n/2}Y²`. The right angle of §41 is this statement made exact.
+
+**Pythagorean (Lagrange) identity** `[P]`, exact. With `det = A_1B_2 − A_2B_1` (the odd channel of `q_2·σq_1`, the anti-certificate up to `2ζ_n`):
+
+`⟨q_1, q_2⟩² = N(q_1)·N(q_2) + ζ_{n/2}·det²`.
+
+This is Lagrange's identity for the binary form, `⟨x, y⟩² − N(x)N(y) = d·det(x, y)²`, i.e. `cos²φ − 1 = −sin²φ` in the fold plane. It is the
+"certificate as the Pythagorean relation of the two axis projections" of the earlier real-form notes, with the exact objects named.
+
+**The depth law** `[P]`/`[T]` (`o026gv`, levels `32`, `64`, five and seven points, with two named level-`64` cases). Always `v(N(q_1)N(q_2)) = 2w`,
+`w = v(q_1) + v(q_2)`, and always `v(ζ_{n/2}det²) ≥ 2w`: **the odd channel is never shallower than the norms** (this is §25's "the shallower
+channel sits exactly one turn above the tie" in the new coordinates). Two cases:
+- *tie*, `v(ζ_{n/2}det²) = 2w`: put `U = −ζ_{n/2}det²/(N(q_1)N(q_2))`, a unit; then `⟨q_1, q_2⟩² = N(q_1)N(q_2)(1 − U)` and in the regular regime
+  (constant term deeper than the trace) `v(G) = n + w + ½·v(1 − U)`;
+- *no tie*, `v(ζ_{n/2}det²) > 2w`: then `v(⟨q_1, q_2⟩) = w` and `v(G) = n + w`, zero excess over the tie (the odd channel is deep, the two Pell
+  coordinates are far from orthogonal); e.g. `(25, 33, 53, 65, 85, 113, 121)` at level `64`.
+In the fold plane `U = sin²φ`, `1 − U = cos²φ`: **the excess of the certificate over the tie is the depth of the cosine of the angle between
+the two Pell coordinates**, zero when the cosine is a unit. The exceptional regime (§25 claim 4), e.g. `(5, 29, 77, 81, 85, 109, 125)` at level
+`64`, is where the constant term `2(N − 1)N(q_1)` is shallower than the trace and sets `v(G)` instead.
+
+**The unit** `[P]`. `−ζ_{n/2}det² = N(ζ_n·det)` (`det` is two rungs down, `σζ_n = −ζ_n`), so `U = N(ρ)` for the explicit unit (in the tie case)
+
+`ρ = ζ_n·det(q_1, q_2) / (q_1 q_2)`,
+
+the sine of the fold-plane angle up to a norm-one factor. An accident is `N(ρ) ≡ 1` to high depth: `ρ` nearly of norm one, nearly a
+rotation `x/σx` of the fold plane (Hilbert 90, §41); equivalently `N(q_1q_2)` nearly the square of the odd-channel element `ζ_n·det`. The
+missing theorem in this form `[C]`: *for an admissible configuration in the tie case, `v(N(ρ) − 1) ≤ 2(E_min + 4N − w) + 2c` uniformly*; the
+sine of the angle between the two Pell coordinates is never a norm-one unit to within more than the energy allows. One unit, one torus,
+one depth: the sharpest single form of the forbidden-rotation hypothesis so far. **The prize is not proved.**
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
