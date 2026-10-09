@@ -891,5 +891,91 @@ fold sum `s_k` over an up-set of frequencies. It does not bound the accidents: t
 `Φ_N` over the monomials whose winding contains a bit pattern, and whether they can be even at the energy depth beyond one carry is the
 excess bound (R′), untouched. **The prize is not proved.**
 
+## 22. The Pascal triangle as a helix: the depth helix at one level, the solenoid over all levels, and the Iwasawa element `[P]` / `[D]`
+
+**The depth helix at one level** `[P]`. The field `Q(ζ_{2n})` is totally ramified at `2`: the minimal polynomial of `π = ζ − 1` is
+`(1 + π)^n + 1`, an Eisenstein polynomial, so `π^n = −2·(unit)`. The depth basis `π^k` therefore has only `n` elements and depth `n` is
+not a new depth but one more factor of `2`: the depth axis is a helix over the circle `Z/n` with pitch `n`, and the `2`-adic valuation
+`v(G) = n·c + ord` of Theorem C is a point on it, `c` the number of turns (content), `ord ∈ [0, n)` the angle. The Pascal triangle, whose
+row `e` is `ζ^e` written in depths, is rolled onto this cylinder: rows are periodic (`ζ^{e + 2n} = ζ^e`) and a column `k ≥ n` wraps to
+`k mod n` one turn up, `C(e, k) π^k = C(e, k) (−2u)^{⌊k/n⌋} π^{k mod n}`. Kummer's carries are the triangle's own height on the helix:
+`C(e, k) = 2^{carries}·odd`. Row `2^j − 1` is flat (all odd); the Frobenius row `2^j` has `C(2^j, 2^i)` at height `j − i`, which is the
+statement `ζ^{2^j} − 1 = π^{2^j} + (terms at least one turn higher)`: the chord of lag `2^j` is depth `2^j`, frequency scale and depth
+scale are the same number. The wild ramification is the helix's deck group acting by shears, not rotations: `σ_m π = (1 + π)^m − 1 ≡ π`
+modulo `π²` for odd `m`, trivial on the first graded piece, unlike the tame helix `w = z^{1/n}` whose deck group rotates the sheets.
+
+**The frequency helix** `[P]`. The monomials of `Φ_N` have integer windings `w = Σ α_i k_i ∈ Z`; evaluation at `ζ` wraps them onto the
+circle `Z/2n` with the half-turn sign `ζ^{e + n} = −ζ^e`, so the wound counts are twisted fold sums along the fibre,
+`c_e = Σ_t (−1)^t a_{e + tn}`. Content accidents live here (a whole fibre cancelling); depth accidents live on the depth helix. The two
+helices are related by the Pascal (Sierpinski) shear of §21.
+
+**The two circles at `p`** `[P]` classical. At the prize prime the depth helix is flat: `π ↦ ω_j − 1` is a unit, depth has no height,
+and the ring is `n` disjoint sheets `Z_p`, one per twin. The frequency circle is realised as the subgroup of order `2n` of the cyclic
+group `F_p^×`. The Pascal triangle modulo `p` is flat below the horizon (Lucas at `p` has period `p > n`, its first fold is the Frobenius
+row `p`, and `ζ^p = ζ` since `p ≡ 1 mod 2n`: the Frobenius row returns to row one). Going up the tower, the prize prime splits completely
+in `Q(ζ_{2^j})` exactly while `2^j` divides `p − 1`: the `p`-cut has its own depth in the tower, `v_2(p − 1) ≥ M + 1`, and is frozen
+beyond it.
+
+**All levels at once: the solenoid** `[P]` classical. The frequency circles `Z/2^{j+1}` of all levels form a tower of double covers,
+`ζ_{4n} ↦ ζ_{4n}² = ζ_{2n}`, whose inverse limit is `Z_2`: a configuration at all levels (a compatible choice of lifts `k_i ∈ Z_2`) is a
+point of the dyadic solenoid, the natural extension of the squaring map (the Smale–Williams attractor: a solid torus wound twice into
+itself at each step). The Galois group of the tower, `Z_2^×`, acts as the odometer. The subfield tower (decimation in time, §18) is the
+squaring map; the quotient flag (decimation in frequency) is the depth filtration. The user's "all powers of two, both up and down" is
+this object: up is the double cover, down is the squaring.
+
+**The Iwasawa element** `[P]`. Fix a solenoid configuration `k = (k_1, …, k_N) ∈ Z_2^N`, admissible at some level (distinct modulo `2n`,
+`≡ 1 mod 4`); it stays admissible at every higher level. Mahler's binomial series `(1 + T)^a = Σ_j C(a, j) T^j` lies in `Z_2[[T]]` for every
+`a ∈ Z_2` (negative `a` included), so
+
+`F_k(T) = Φ_N((1 + T)^{k_1}, …, (1 + T)^{k_N}) ∈ Z_2[i][[T]]`
+
+is one power series, and the certificate at level `n` is its value at the level-`n` uniformiser: `G_n = F_k(ζ_{2n} − 1)`. The Pascal
+triangle at infinite level is Mahler's basis; the Iwasawa isomorphism `Z_2[[Γ]] ≅ Z_2[[T]]`, `γ ↦ 1 + T`, is the Pascal change of basis
+with `e ∈ Z_2`. The certificate over all generations is one element of the Iwasawa algebra of the cyclotomic `Z_2`-extension.
+
+**Theorem C at infinite level is Weierstrass preparation** `[P]`. Write `F_k = 2^μ·P(T)·U(T)` with `P` distinguished of degree `λ` and
+`U` a unit. Then `μ` is the content and `λ` is the first index with a unit coefficient of `F_k / 2^μ`, i.e. the first odd Pascal
+coordinate; `λ` also equals the number of zeros of `F_k` in the open unit disc `|T| < 1` of `C_2` (Strassmann). In level-`n` units
+(`v(π_n) = 1`, `v(2) = n`),
+
+`v(G_n) = μ·n + Σ_α v(π_n − α)`, sum over the zeros `α` of `P`,
+
+and `v(π_n − α) = 1` for every zero deeper than the level-`n` shell (`v_2(α) > 1/n`), `= n·v_2(α) < 1` for shallow zeros, and `≥ 1`
+for zeros on the shell `v_2(α) = 1/n`, with equality unless `α` is closer to `π_n` than a generic point of the shell. Consequences:
+- for a fixed solenoid configuration, `v(G_{n'}) = μ n' + λ` exactly for every level `n'` large enough that all zeros are deep: the
+  valuation grows linearly in the level with slope the universal content and intercept the number of `2`-adic zeros of the certificate
+  function. This is the "everything is fine at infinity" statement, a theorem;
+- an accident at level `n` is a zero of `F_k` on the level-`n` shell closer to `ζ_{2n} − 1` than a generic shell point; `G_n = 0` is a
+  zero exactly at `ζ_{2n} − 1`, i.e. a point of the one-dimensional subtorus `z ↦ (z^{k_i})` on the certificate hypersurface `Φ_N = 0`
+  at a `2`-power torsion point of the residue disc of `1`. This is the fundamental question of the toolkit (§§24–26) stated inside
+  `Z_2[[T]]`: the zeros of `F_k` in the open disc, and their distance from torsion;
+- the generic value on the shell is the Newton polygon of `F_k` at slope `1/n`, `min_k (k + n·v_2(F_{k}))`, which is Theorem C with the
+  unwrapped coefficients; the level-`n` fold sums are the wrapped ones, `s_{k'} = Σ_t F_{k' + tn} (−2u)^t`, so **a finite-level accident is a
+  cancellation between different turns of the helix**: a coefficient at depth `k` and one at depth `k + n` one turn later with a factor
+  `2`, interfering. At infinite level each depth is its own slope and nothing can interfere; truncation to the horizon rolls the depth
+  axis into a cylinder and lets turns meet. This is the exact content of the sentence "fine at infinity, accidents when truncated".
+
+**The energy is a count of torsion zeros** `[P]`. A chord `z^m − 1`, `m = 2^v·odd`, has `μ = 0` and its zeros in the open disc around `1`
+are the roots of unity of `2`-power order dividing `m`: exactly `2^v = 2^{v_2 m}` of them, each at depth `> 1/n` for `v ≤ M`. So the
+chord valuation is the number of `2`-power torsion points the chord kills, and the tree energy of a committee is the number of torsion
+zeros of its chord product. A hole factor `z^{4k} + 1` (`k` odd) has exactly the four primitive eighth roots of unity as its zeros in the
+disc: the `4N` of the energy formula is the conductor-`8` characters of toolkit §12, four torsion zeros per point. The parity-law
+prediction `4N + n + E_min` is therefore: one turn of universal content plus the torsion-zero count of the cheapest committee. The
+certificate is a *sum* over committees, not a product, so its own zeros are not the committee zeros; the parity law is the statement that
+the Newton polygon of the sum is that of its cheapest term when the cheapest terms are odd in number, and the "even number of cheapest
+committees" accident is already an accident of `F_k` at infinite level (extra zeros in the disc), not a wrap.
+
+**Reading of the censuses** `[D]`. In the level-`32` seven-point census (§19, harness `o026gr`) the constant decomposes as one turn of
+universal content plus an order larger than the horizon, `140 = 32 + 108` with `108 = 3·32 + 12`; the finite level reads the three extra
+wraps as content `4` and the residue as angle `12`. The saturation constant at level `64` decomposes the same way, `268 = 64 + 204`,
+`204 = 3·64 + 12`. So the finite-level content of §21 is the universal content plus the wraps of an order beyond the horizon, and the
+dichotomy of §21 is refined: content accidents at finite level are either frequency-level cancellations in `Φ_N` (the universal `μ`) or
+order wrapping; depth accidents are the residual angle. Which of the two the excess is, and whether the order of `F_k` is bounded by the
+torsion-zero count of the cheapest committee plus a constant uniformly in the solenoid configuration, is the open statement (R′). Two
+model theorems for the shape of such a bound: Ferrero–Washington (`μ = 0` for abelian fields, proved by a non-vanishing of `p`-adic digits)
+and Sinnott's algebraic-independence proof of it; the content bound here is of that type, the order bound is a zero-count of a
+one-variable `2`-adic analytic function restricted to a subtorus (Lang–Laurent in one variable, where it is elementary, but uniformly in
+the exponents). **The prize is not proved.**
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
