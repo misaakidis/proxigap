@@ -692,5 +692,47 @@ hole-free certificate; `m = 2^s + 1` is the natural alphabet of the reflection p
   level with a level-free description, it is the candidate for the one-line proof; if none exists below the carry, that is the proof that
   the second digit is unavoidable. **The prize is not proved.**
 
+## 18. The fold as an elementary linear transformation in the smooth domain `[P]` elementary / `[D]`
+
+*Setting of the main draft §2: nodes `x = \cos θ`, the roots of `T_N`; the half turn `x ↦ −x`; the fold `C = T_2(x) = 2x^2 − 1`, which is
+angle doubling and sends the `N` nodes two-to-one onto the `N/2` roots of `T_{N/2}`; `H = N/2`; the code is `\{p : \deg p ≤ H − 2\}`; a close
+codeword agrees with `ϱ_γ = T_H(x)/T_2(x) + 2γT_{H+2}(x)` on `H + 1` nodes `K`; the holes are the roots `±1/\sqrt2` of `T_2`.*
+
+- **The fold is a Haar butterfly per Klein pair.** On functions of the nodes, `f ↦ (f_e, f_o)` with `f(x) = f_e(C) + x\,f_o(C)`,
+  `f_e(C) = (f(x) + f(−x))/2`, `f_o(C) = (f(x) − f(−x))/(2x)`. This is the first decimation-in-time stage of the FFT, written on the smooth
+  circle: one `2 × 2` butterfly for each pair `\{x, −x\}`, with the half turn as the twiddle. It is multiplicative in the norm-form way,
+  `(fg)_e = f_eg_e + \tfrac{1+C}{2}f_og_o`, `(fg)_o = f_eg_o + f_og_e`, because `x^2 = (1 + C)/2`: the unfolded circle is the quadratic
+  extension of the folded one by `x = \sqrt{(1+C)/2}`, and the **Pell vector** of the campaign is this even/odd split evaluated at the hole,
+  where `x = ±1/\sqrt2` (so `W(1/\sqrt2) = W_e(0) + W_o(0)/\sqrt2 = b + \sqrt2\,a` up to normalisation).
+- **The code splits, the target does not.** `T_H(x) = T_{H/2}(C)` and `T_{H+2}(x) = T_{H/2+1}(C)`, so the target `ϱ_γ` is a pullback from the
+  folded circle: purely even. The code splits as `\{p_e : \deg ≤ H/2 − 1\} ⊕ x·\{p_o : \deg ≤ H/2 − 2\}`, two folded codes. **A codeword is even
+  iff its odd part vanishes**; the certificate is the condition that a non-even codeword can be close.
+- **What the agreement set does, pair by pair.** A Klein pair with both members in `K` gives two equations whose butterfly is
+  `p_e(C) = ϱ_γ(C)` and `p_o(C) = 0`: complete butterflies decouple, and force the odd part to vanish at the paired folded points `P`. A pair
+  with one member in `K` (an unpaired pair, sheet `s_u = ±1`) gives the single equation `p_e(C_u) + s_ux_u\,p_o(C_u) = ϱ_γ(C_u)`: an incomplete
+  butterfly, in which the sheet couples the even and odd parts. **The unpaired pairs are exactly the incomplete butterflies of the first FFT
+  stage**, and the campaign's descent through the full orbits is the elimination of the complete ones.
+- **An elementary count** `[P]`. The odd part of a non-even close codeword is a nonzero polynomial of degree `≤ H/2 − 2` in `C` vanishing on the
+  `e` paired folded points, so it has at most `H/2 − 2 − e = (n_1 − 5)/2` further zeros (using `2e + n_1 = H + 1`). Hence the odd part is
+  active, `p_o(C_u) ≠ 0`, at **at least `(n_1 + 5)/2` of the `n_1` unpaired points**, and at each of them the even function `ϱ_γ − p_e` must equal
+  `−s_ux_up_o(C_u)` with the configuration's own sheet. For `n_1 = 5` all five are active and `p_o = λW_P`, the main draft's §4.
+- **The certificate is a sum over even/odd assignments** `[P]` (Laplace expansion). After eliminating `P` and dividing each row by `W_P(C_u)`
+  the system on the unpaired points is the `n_1 × n_1` alternant
+  > `\big[\;C_u^j\ (j < \tfrac{n_1−1}{2})\ \big|\ s_ux_uC_u^j\ (j < \tfrac{n_1−3}{2})\ \big|\ Q(C_u)\ \big|\ R(C_u)\;\big]_{u ∈ U}`,
+  
+  with `Q` the quotient of `T_{H/2+1}` by `W_P` (the `γ` column) and `R` the data. Expanding along the even columns,
+  > **`G = Σ_{A ⊔ B = U,\ |A| = (n_1−1)/2} ±\ \mathrm{Vand}_C(A)\ ·\ \det\big[s_ux_uC_u^j\ |\ Q\ |\ R\big]_{u∈B}`:**
+  
+  the unpaired points are assigned even or odd roles; an even committee `A` contributes the Vandermonde of its **folded** coordinates,
+  `∏_{a<a'∈A}(C_a − C_{a'}) = 2^{\binom{|A|}2}∏(x_a − x_{a'})(x_a + x_{a'})`, chord times antichord, i.e. the chords of the next octave; an odd
+  committee `B` contributes the sheet-weighted block. This is the committee structure of §1 with the fold made explicit: decimation in time
+  assigns each point to the even or the odd half of the alphabet.
+- **What this does and does not give.** It gives the even/odd mechanism of every tie in elementary terms, the origin of the Pell vector,
+  the lower bound `(n_1 + 5)/2` on active sheets, and the folded Vandermonde as the weight of the next octave, with `v(C_a − C_{a'}) = 2ν_{aa'} + n`
+  (the fold doubles the chord and adds the carry). It does **not** close a recursion down the tower: the odd block `[s x C^j | Q | R]_B` is not
+  the folded problem for `B` (its two data columns are not the folded target and parameter), so "a non-even close codeword at one level
+  yields one at the level below" is not a consequence of this expansion. Closing that is the structural version of the sum rule.
+  **The prize is not proved.**
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
