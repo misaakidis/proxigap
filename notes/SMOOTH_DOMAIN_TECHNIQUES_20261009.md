@@ -957,4 +957,48 @@ finer lattice of elements, i.e. that the unit ratio of tied terms is not deep ne
 modular-lattice framing does not prove it, but it says precisely what kind of object violates it (a cyclotomic unit near `−1`, a
 pentagon of elements) and precisely which smooth-domain theory governs that object (Coleman–Iwasawa). **The prize is not proved.**
 
+## 31. `e`, `2`, `p`: one accident formula at three places `[P]` classical / `[D]`
+
+**The observation.** At the archimedean place the base is `e`: the exponential `e^{iφ}`, the natural logarithm, Stirling's `(N/e)^N`. At the
+`2`-adic place the base is `2`: one turn of the helix, the base of the digits, `log_2` is depth. At the prize prime the base is `p`: one
+snapshot, `log_p` counts phases. Each place has an exponential, an Euler identity, a kernel (its periodicity accidents), a truncation
+theorem (its finite-budget accidents) and a zero-counting formula, and the three zero-counting formulas are glued into one identity by
+the product formula. That identity is the formula asked for.
+
+**The dictionary.**
+| | archimedean, base `e` | `2`-adic, base `2` | prize prime, base `p` |
+|---|---|---|---|
+| exponential | `e^{iφ} = Σ (iφ)^m/m!` | `(1 + π)^k = Σ C(k, m) π^m` (Mahler; Pascal for `1/m!`) | `ω^k` on the twins; Teichmüller lift |
+| Euler's identity | `e^{iπ} + 1 = 0` | `(1 + π)^n + 1 = 0` (Eisenstein, the helix pitch) | `ω^n + 1 ≡ 0` (the twins are the roots of `x^n = −1`) |
+| the natural series equals | `e = Σ 1/m!` | `−1 = Σ 2^m` (the fold unit; all octaves summed) | `0 = Σ_{a ∈ F_p} a` (all residues summed) |
+| kernel of the exponential | `2πZ` | `2nZ` at horizon `2n`; **`0` at infinite level** | `(p − 1)Z` (Fermat): every unit is torsion |
+| truncation accidents | zeros of `Σ_{m ≤ N} z^m/m!` on the Szegő curve `|z e^{1−z}| = 1` at radius `~N/e` | zeros of the Iwasawa element on the shell `v = 1/n` (Kapranov: a Newton-polygon slope `−1/n`) | phases at which the snapshot vanishes |
+| zero counting | Jensen: `log|f(0)| = Σ_α log(r/|α|) + mean of log|f| on the circle` | Newton polygon / Weierstrass–Strassmann: `v(f(x)) = min_m (v(f_m) + m·v(x))` off the shells, zeros at the corners | Lagrange / Schwartz–Zippel: vanishing phases `≤ v_p(N(G))` |
+
+**The one formula.** For the certificate `G ≠ 0`, Jensen's formula summed over the Galois orbit at the archimedean place, the depth at `2`,
+and the vanishing count at `p` are the three local terms of the product formula:
+
+`Σ_{m odd} log |σ_m G| = v(G)·log 2 + #(vanishing phases)·log p + (other primes)`,
+
+i.e. (toolkit §29) `log_2 |N(G)| = v(G) + log_2 (odd part)`. The left side is the archimedean Jensen count (the size of `G` over its Galois
+orbit, the base `e`), the first term on the right is the `2`-adic Jensen count (the depth, the base `2`), the second is the `p`-adic Jensen
+count (the base `p`). Replacing `e` by `2` and by `p` in "the accident formula" is replacing the natural logarithm by `log_2` and `log_p`
+in Jensen's formula; the product formula says the three counts are one count.
+
+**Where the thesis sits in the table** `[D]`. The row "kernel of the exponential" is the thesis "fine at infinity, accidents when
+truncated": at infinite level the `2`-adic exponential `k ↦ (1 + T)^k` on `Z_2` has trivial kernel (no periodicity, no aliasing, no
+accident), at horizon `2n` its kernel is `2nZ` (aliasing), and at `p` the kernel is forced by Fermat (everything is torsion, the snapshot).
+The row "truncation accidents" is the same thesis for a function: `e^z` has no zeros, its truncation at budget `N` has `N` zeros, all near
+a curve at the scale set by the budget; the Iwasawa element has its zeros distributed over shells, and only the shell at the scale set by
+the horizon can produce an accident at that horizon (framework §27). Szegő's curve is the archimedean shell.
+
+**The exponential-sum reading** `[D]`. `ζ(s) = Σ_n e^{−s·log n}` is an exponential sum over the logarithms of the integers; the certificate
+`G = Σ_w a_w ζ^w` is an exponential sum over the windings, with `ζ = 1 + π` in the role of `e^{−s}` and the windings in the role of `log n`
+(framework §22). The zeros of the first are the famous accidents of `e`; the accidents of the second are the zeros of `F_k`. The
+Riemann hypothesis places the zeros of `ζ` on one line; the `2`-adic counterpart places the zeros of `F_k` on the shells given by the
+corners of its Newton polygon, and the uniform core statement says the shell at the horizon carries none at the torsion point. The
+Kubota–Leopoldt `2`-adic `L`-function is the literal replacement of `e` by `2` in `ζ`, its Weierstrass degree `λ` is its count of
+accidents, and Ferrero–Washington (`μ = 0`) is the statement that it has no content accident; this is the model theorem named in §25.
+**The prize is not proved.**
+
 *Status: toolkit and programme. Nothing here changes an open link. **The prize is not proved.***
