@@ -1201,4 +1201,55 @@ coprime to the prize prime, no short vector in the prime ideal at the twin; the 
 `2`. The budget theorem (§29) is the product formula that ties the two: what is not spent at `2` is available at `p`, and flatness is the
 equality case in which nothing is wasted. **The prize is not proved.**
 
+## 36. Conservation and smoothness at infinity, proved; and the Euclidean geometry of the discrete modulus a power of two `[P]` / `[D]`
+
+**Setting.** A configuration at infinity is a point `k = (k_1, …, k_N)` of the solenoid `Z_2^N` with `k_i ≡ 1 mod 4`, admissible at some horizon
+(then at every finer one). Its certificate function is `F_k(T) = Φ_N((1 + T)^{k_1}, …, (1 + T)^{k_N}) ∈ Z_2[i][[T]]` and its certificate at horizon
+`2n` is `G_n = F_k(π_n)`, `π_n = ζ_{2n} − 1` (framework §22).
+
+**Theorem 1 (smoothness: the invariants are locally constant)** `[P]`. The map `k ↦ F_k` is continuous from `Z_2^N` to `Z_2[i][[T]]` with the
+coefficientwise topology: each coefficient of `(1 + T)^{k}` is a binomial coefficient `C(k, m)`, a continuous (indeed polynomial) function of
+`k ∈ Z_2`, and `Φ_N` is a finite combination. Hence every coefficient of `F_k` is a continuous function of `k`, so its `2`-adic valuation is
+locally constant where finite. Consequently the content `μ(k)` and the order `λ(k)` (the first unit coefficient of `F_k/2^μ`), being
+determined by finitely many coefficients, are locally constant on the open set where `F_k ≠ 0`; and for each fixed horizon the depth
+`v(G_n(k))` depends only on `k mod 2n` and is locally constant. In the `2`-adic world locally constant is the meaning of smooth: **at infinity
+the content and the order are smooth functions of the configuration.**
+
+**Theorem 2 (no accidents at infinity; conservation of the order)** `[P]`. Let `F_k ≠ 0` (true as soon as `G_n ≠ 0` at a single horizon).
+Weierstrass preparation gives `F_k = 2^μ·P·U` with `P` a distinguished polynomial of degree `λ` and `U` a unit; `P` has exactly `λ` zeros in the
+open disc, all of positive depth. The uniformiser `π_n` has depth `1/n`, which is smaller than the depth of every zero once `n` is large, so
+for `n ≥ n_0(k)`: `G_n ≠ 0` and `v(G_n) = μ·n + λ` (level units). So **for each configuration there are no accidents beyond a finite horizon,
+and the quantity `v(G_n) − μn` is conserved along the tower from that horizon on: the order is the conserved charge of the fold at
+infinity**, and the depth grows by exactly the content per tick. The accidents of a configuration, if any, are confined to finitely many
+small horizons: the `λ` zeros, each on one shell (framework §27).
+
+**Theorem 3 (the other conservation laws at infinity)** `[P]` (framework §23, restated). The norm down one rung conserves depth in level units;
+the energy of a surviving pair is conserved by the fold in level units (the virtual-antipode factorisation); the `2`-adic sup norm of the
+wound counts (the content) is conserved by every butterfly stage (unimodularity); energy and depth are Galois-invariant, functions on
+orbits of `Z_2^×`; the first fold sum is conserved by all intra-level stages. Each is a Noether law for a symmetry of the fold: the half turn,
+the virtual antipode, the lattice automorphisms, the Galois group, the translation.
+
+**Where uniformity fails, exactly** `[D]`, precise. The excess `λ(k) − E_min(k) − 4N` is locally constant on the admissible set (both terms are).
+On the compact subsets where the finest chord level is bounded (`v_2(k_a − k_b) ≤ L` for all pairs) a locally constant function takes finitely
+many values, so **the excess is bounded on every such compact piece**; the admissible set is their increasing union and is not compact only
+in one direction, two points approaching each other `2`-adically (a chord level going to infinity, the energy with it). So the uniform
+excess bound (R′) is a statement about the collision direction alone: along a sequence of configurations in which one pair merges, the
+excess stays bounded. That is the merge law and the exact-copy cascade of §20, and the forbidden-rotation hypothesis of §21 is its
+quantitative core. Smoothness and conservation are theorems at infinity; what is missing is the behaviour at the boundary of the
+admissible set, where a pair collides.
+
+**The Euclidean geometry of the discrete modulus `2^M`** `[P]` classical. The ring `Z[ζ_{2n}]` under the trace form is the cubic lattice `√n·Z^n`
+(§29): the Euclidean geometry of the discrete modulus is the cube. Its frequency points are the vertices of the regular `2n`-gon, whose
+discriminant `∏_{a<b} |ζ^a − ζ^b|² = n^n = 2^{nM}` is a pure power of the fold's prime: all of the polygon's Euclidean energy sits at `2`,
+reciprocally to its `2`-adic tree energy (framework §21, `v(det) = nM/2` turns), with nothing at any other prime: the regular power-of-two
+polygon is the flattest configuration there is (§35). Projected onto a diameter the vertices are the Chebyshev nodes `2cos(πk/n)`, the
+Gauss–Chebyshev quadrature points, distributed by the arcsine law, which is the equilibrium measure of the interval for the logarithmic
+potential: the Euclidean Fekete configuration, every node at the same potential, the Euclidean counterpart of the `2`-adic Fekete problem
+of the cheapest committee (framework §23). The `2`-adic flag inside the cube is a chain of checkerboards: `πL = {c : Σ c_e even}` is the root
+lattice `D_n`, and `π^kL` imposes the first `k` Sierpinski fold sums even, each step a further parity condition of index two. The two
+distances on the polygon are opposed: the Euclidean chord `2 sin(πm/2n)` is small when the lag `m` is small, the `2`-adic depth `2^{v_2 m}` is
+large when `m` is divisible by a high power of two; the antipodal pair (`m = n`) is the Euclidean-farthest and the `2`-adically closest, the
+fold's kernel sitting where the two geometries are most opposed. The Euclidean geometry is the circle and the cube; the `2`-adic geometry is
+the tree and the flag; the polygon of power-of-two order is the one object on which both are regular. **The prize is not proved.**
+
 *Status: toolkit and programme. Nothing here changes an open link. **The prize is not proved.***
