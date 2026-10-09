@@ -2205,6 +2205,13 @@ the certificate factors through the two distances of the odd channel `D` from `�
 square case is where the accidents can live; it is the statement `N(ζ_n q_1 q_2) ∈ (Q(ζ_{n/2})^×)²`, equivalently, by Hilbert 90, that `ζ_n q_1 q_2`
 is a scalar two rungs down times a rotation `x/σx` of the fold plane.
 
+**Frequency of the square case** `[M]` (scratch probe, sixty random configurations per cell). At level `32` the excess over the tie never
+exceeds one turn (values `4, 20, 28` for five points, always `4` for seven points), so no forced square case appears there; at level `64` it
+exceeds one turn in `5` of `60` five-point samples (excess `68`) and `1` of `53` tied seven-point samples (excess `84`), with `7` of `60`
+seven-point samples in the no-tie regime (odd channel deeper, excess zero). In every tied sample the excess over the tie is `≡ 4 mod 8`:
+the two Pell coordinates always cancel by at least four digits and by an odd number of four-digit blocks. So the square case is a minority
+that grows with the level, and the one-turn bound applies to the rest unconditionally once the non-square status is certified.
+
 **What the identity has done, and what is left** `[C]`. The missing theorem now splits:
 1. *Square-class question*: for which admissible configurations is `−N(q_1)N(q_2)/ζ_{n/2}` a square in `Q_2(ζ_{n/2})`? If never for `N ≥ 7`
    (or for some identifiable class), Hensel's bound settles those cases outright. For `N = 5` the data says often; the five-point lemma
