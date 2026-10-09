@@ -533,5 +533,40 @@ the sixteen shapes are the strict partitions inside `δ = (4,3,2,1)`, the subset
   chiral admissible antipode, which is (Core₂) itself one size down plus the second digit of the tie. What the recursion contributes
   is uniformity: the same quartic, the same four characters, at every `N`. **The prize is not proved.**
 
+## 14. The problem in linear algebra `[D]`
+
+- **Three subspaces of `\mathbb C^N`** (the code picture, main draft §2, §10.1). The code `C` (polynomials of degree `≤ H − 2` on the `N`
+  Chebyshev nodes, dimension `H − 1`), the error coordinate space `C_E` (functions supported on the `H − 1` error nodes), and the
+  target line `Π = \{ϱ_0 + γϱ_1\}` (the family `ϱ_γ`). `C ∩ C_E = 0` (degree `≤ H − 2` cannot vanish on `H + 1` nodes), so `C ⊕ C_E` has
+  codimension `2`; a close codeword exists iff `Π` meets `C ⊕ C_E`, two conditions against one parameter: one determinant, the
+  certificate. Dually, `(C ⊕ C_E)^⊥` is the two-dimensional space of dual codewords vanishing on `E`, `\{W_E·s\}` with the low Chebyshev
+  modes removed, and the certificate is the `2 × 2` Gram determinant of `ϱ_0, ϱ_1` against it. Dimension counting says a `2`-plane and a
+  codimension-`2` subspace meet trivially in general position; the whole content is that the Klein-structured node sets never put them
+  in special position. That is why the problem is Diophantine and not linear.
+- **A bordered skew form** (§27, §30, §45). On `\mathbb C^N` take the Cauchy skew form `K_{ab} = (x_a − x_b)/(x_a + x_b)`. Because `N` is
+  odd the form is degenerate with a kernel line `κ`, `κ_a = ∏_{b≠a}(x_a + x_b)/(x_a − x_b)` (Schur). Border it by the five harmonic
+  vectors `(c, 1/x, 1, x, 1/c)` sampled at the points. The certificate is the Pfaffian of the bordered form on `\mathbb C^{N+5}`, and it
+  vanishes exactly when the five harmonics, together with the kernel line, span a subspace that is **isotropic** for the form
+  (block-isotropy, §30). Wick's theorem is the Laplace expansion into `5 × 5` minors `\det(V_S)` weighted by the Schur Pfaffians of the
+  complements. In the fermion reading, isotropy is screening.
+- **DFT minors.** With `x_s = ζ^{k_s}` the alternant `[x_s^m]` is the submatrix of the `2n`-point DFT matrix with rows the chiral
+  exponents and columns five consecutive modes. Chebotarev's theorem (every minor of a prime-order DFT matrix is nonzero) fails at
+  `2`-power order because antipodal rows agree on even columns; our minors are Vandermondes in consecutive modes and never vanish;
+  the issue is their weighted sum. (Core₂) is a Chebotarev-type statement for one specific linear combination of minors.
+- **Over the valuation ring: lattices and Smith form.** Over `\mathbb Z_2[ζ]` a determinant is a lattice index, `v(\det) = Σ` of the
+  elementary divisors. The dyadic tree is a sequence of **unipotent column operations**: Taylor expansion at a cluster centre replaces
+  point columns by Hasse-derivative columns without changing the determinant (§45), and makes the alternant block-triangular, cluster by
+  cluster, with diagonal blocks the Wronskians of the five harmonics at the cluster's Hasse orders (§48). Lucas decides which blocks are
+  units. For a single committee (a `5 × 5` alternant) this gives `v = Σ_{s<t}ν_{st}` exactly: the Smith normal form of a Vandermonde over
+  a DVR is read off the chord valuations. For the Pfaffian, a sum of such determinants, the question is the Smith form of the
+  **compressed** object, the `5 × 5` Gram–Pfaffian of the harmonics against `K` on `κ^⊥`, and (R′) is the statement that its elementary
+  divisors exceed the committee prediction by at most one carry.
+- **What "the hard case" is, in these terms.** The matrix is tall and thin: `N` rows, five effective columns after the kernel. Many
+  points means many clusters competing for the same five Hasse-order columns (the pigeonhole of §45, §48). A tie is two clusters
+  whose leading Hasse columns have equal valuation, a rank deficiency modulo `π^k` that is resolved only at the next Hasse order.
+  Linear algebra over a field says the matrix is nonsingular in general position; linear algebra over the valuation ring says it is
+  *nearly* singular, with elementary divisors summing to the tree energy, and asks exactly how nearly. An accident is exact
+  singularity; (R′) is the bound on the near-singularity, uniform in the number of rows.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
