@@ -656,4 +656,65 @@ must use the one fact torsion adds, that vanishing is antipodal balance. The the
 which is the renormalisation of the covering with the cascade lemma as its only open step (§17, §20, §21). If the programme succeeds, the theorem
 it proves is a uniform dynamical Manin–Mumford theorem for the simplest chaotic map, and the prize is a corollary. **The prize is not proved.**
 
+## 25. The conjectures that prove the prize, as a dependency list `[D]` (statuses from `PRIZE_GRAPH.md`, `MASTER_PLAN_20260927.md`, this session)
+
+**The prize** (`PRIZE_GRAPH.md` §1): both Grand Challenges of ePrint 2026/680, two-sided, at `ε^* = 2^{−128}`, every menu row. It splits into a
+**safety half** (an upper bound on the number of bad lines or on the list size at `δ^*`) and an **attack half** (constructions reaching `δ^*`,
+the menu, interleaving). Nothing below touches the attack half except where noted.
+
+**Level 0. Proved ground** `[P]`. The object (a structured line is the pull-back of a horizon pencil; certificates are close codewords); the
+symmetry (the deck group `μ_M`, the reflections, the mirror, the affine maps); the fold (error supports are coset unions iff the codeword is a
+polynomial in `z^P`, so (Core₂) at every level gives the full structure theorem, under the twist hypothesis); the singular case `n' = 4` at
+every level; the orbit principle; `(O1)` safety(3) over `\mathbb Z` (`e_3 ≠ 0` for pair-free sets).
+
+**Level 1. The characteristic-zero core.**
+- **(Core₂)** `[C]⟨0⟩`: for `M ≥ 4`, every close codeword is even; equivalently the deck group has no free orbit on any list. Decomposed by the
+  stabiliser of the codeword in the dihedral group:
+  - **(Refl, M)**: no close codeword with exactly one reflection, for `M ≥ 4`. **(Refl, 4)** is this note's object: the certificate
+    `Φ_{n_1}(P_k) ≠ 0` for every admissible chiral `k`, every odd `n_1 ≥ 5`, every horizon. Proved for `n_1 = 5` (the chord product) and
+    exhaustively at horizon `32`; open beyond.
+  - **(Free)**: no free orbit, by the rung step one moved point at a time. Open.
+  - **(HB)**: hole-blind certificates, no close element with a pole at the hole, `M ≥ 4`. Open.
+- **(Refl, M) for all `M = 2^s`** is the parametric family `T(s, N, n)` of §F15 and §F20: alphabet `2^s + 1`, level turn `ζ_{2^s}`, holes
+  `x^{2^s} = −1`. Diagonal `N = 2^s + 1` and first rung `s = 0` proved; the rest open.
+
+**Level 2. What implies (Refl, 4), from this session** (each line implies the one above it).
+- **(R′) bounded excess** `[C]`: `v(G) ≤ 4N + n + E_{\min} + κ(j) + (n − ν'_{\max})`, exact with negative slack at `n = 64, 128`. Any uniform bound
+  `v(G) ≤ E_{\min} + C(d)\,n` suffices for nonvanishing (§F20, §17).
+- **The cascade lemma** `[C]`: at every merge of sibling clusters the cascade of cancellations has depth bounded by the window; with it the
+  self-financing budget of §17 closes and gives bounded excess. Proved for exact rotated copies (§20: depth `≤ s + 1` by the charges); the general
+  sibling reduces to charge-class sums against deformation data.
+- **The forbidden-rotation hypothesis** `[C]` (§21): the roots of the merge polynomial `P_{L,L'}(t) = M(L, tL')` of any sibling pair lie at bounded
+  `2`-adic distance from the roots of unity, uniformly in `N`; torsion roots are handled by the torsion gap (one carry, proved); non-torsion roots
+  in the coarse field are the open case. Together with the identification of the fold-covariant family and the prize family on shallow
+  configurations up to a unit, and the merge law for deep pairs (§F15), this closes the renormalisation.
+- **Equivalent restatements of (Refl, 4)**, useful as targets, not as reductions: the trace condition `R + τR ≠ −2(n_1 − 1)` (trace framing);
+  non-reducibility, no chiral antipode-free configuration is hole-square-equivalent to three charges (§12); the four-corner trace (§13); the
+  restricted uncertainty principle (§F17); the `2`-adic Rayleigh criterion (§7). The spin-character statement for the ordinary `P_{(4,3,2,1)}` is a
+  cousin with the same leading structure and different deep digits (§F12 correction), not a reduction.
+
+**Level 3. From the core to the structure theorem.** (Core₂) at every level of the tower, on twist-stable lines or stated for twists of higher
+order, gives `c ∈ F[z^{M/2}]` (step 3, proved under that hypothesis). Open: **step 5**, the base of the tower (the level-2 list over the horizon
+and its census in closed form, `[T]` at `n = 32`); **step 6**, all lines (a rich line is a general carrier line, proved above the count
+thresholds; the sub-period layer of a general horizon pencil is within budget unless the pencil lies in an eigenspace of its stabiliser, `[C]`).
+
+**Level 4. The statistical half, at the prize prime.** (Core₂) gives `N(G) ≠ 0`, not nonvanishing modulo `p`; Θ89 shows accidents modulo `p`
+are expected (`≈ n^{n_1}/p` of them) and the prize needs a **fraction bound**, fed by the budget `v_p(N) ≤ (n\log_2‖Φ‖_1 − v_π)/\log_2 p` (§23).
+- **(O2)** the uniform bound in its two parts: **(O2ℤ)** the gap theorem for augmented multisets (an `(a−1)`-gap forces periodicity up to a
+  census-free defect; `[C]`, verified at conductor `16`), and **(O2𝔭)** per-line record-window equidistribution modulo `p` (`[C]`, residue `≈ 1`
+  per line at the answer rung). In this note's language (O2𝔭) is the equidistribution of the odd part of the resultant modulo `p` (§18, §23).
+- **(O3)** cleanness (TIV) at the named prime: no ternary vector of weight `≤ 64` in the prime ideal `(p, ζ_{256} − g)`; weight `≤ 15` certified;
+  the rest a `2^{84}`-node enumeration. Finite per prime.
+- **(O4)** distinctness ★ at the named prime: instant on Goldilocks, an `N_2`-certificate on BLS12-381 `r`.
+- **Step 7** assembly: `\#\mathrm{Bad} ≤ B_0 + B_1`, `B_1` the counted accident budget `[C]⟨r⟩`.
+
+**Level 5. The number.** **(O5)** the menu (`a^*(ρ)` per row, `a^* = 2^{s^*} + 1`, `ρ = 1/16` fix, `ρ = ½` hypothesis) and **(O6)** interleaving
+`C^{≡m}`. Bookkeeping plus attack instantiations; open.
+
+**Reading.** The prize is proved iff Levels 1–5 are proved. Level 1 is one mathematical theorem, Curie's principle made exact for one
+covering (§24); Levels 2 are its proof plan with one open lemma; Level 3 is structure, mostly proved; Level 4 is a count fed by Level 1 through the
+product formula, with one finite computation; Level 5 is bookkeeping. The single statement whose proof would move everything is the
+forbidden-rotation hypothesis of §21, because it closes (Refl) at every level at once and Level 3 then follows for the whole tower.
+**The prize is not proved.**
+
 *Status: toolkit and programme. Nothing here changes an open link. **The prize is not proved.***
