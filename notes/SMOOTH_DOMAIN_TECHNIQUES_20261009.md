@@ -398,4 +398,45 @@ same moves made in our domain.*
   probability `1/p`. The two primes are the two extremes of ultrametric geometry: maximal hierarchy at `2`, where ties are forced but countable and the
   budget above applies; no hierarchy at `p`, where nothing is forced and the question is a count. **The prize is not proved.**
 
+## 18. The connection between `2` and the prize prime, seen from the smooth circle `[P]` classical / `[D]`
+
+- **One group, three fibres.** The smooth circle is the complex points of the multiplicative group, and the roots of unity are the torsion of the
+  group scheme `μ_{2n}` over `\mathbb Z`. Its fibres: over `\mathbb C` the smooth circle; over `\mathbb F_p` with `p ≡ 1 \pmod{2n}` a *discrete circle*, the
+  cyclic subgroup `μ_{2n} ⊂ \mathbb F_p^×`, étale, good reduction; over `\mathbb F_2` a *fat point*, `\mathbb F_2[x]/(x − 1)^{2n}`, connected, the collapse of
+  §14. The prize prime is where the circle survives as a set; `2` is where it collapses to its own identity with multiplicity. Everything said
+  about "hierarchy at `2`, star at `p`" (§17) is this one fact about reduction types.
+- **The DFT is Cartier duality.** The pairing `(ζ, c) ↦ ζ^c` between `μ_{2n}` and the constant group `\mathbb Z/2n` is Cartier duality, and the DFT
+  matrix is its matrix. At `p` both sides are étale and the pairing is perfect over `\mathbb F_p` (the number-theoretic transform). At `2` one side is
+  connected and the pairing degenerates to the all-ones matrix (§F16): the unipotence of the DFT at `2` is the degeneration of Cartier duality at
+  the connected prime. This is the algebraic-geometric name for "2-adically every root of unity is `1`".
+- **The twins are Frobenii.** By Chebotarev's density theorem, every residue class `c ∈ (\mathbb Z/2n)^×` is the Frobenius of infinitely many
+  primes `q ≡ c \pmod{2n}`, and `Frob_q` acts on the configuration as the dilation `x ↦ x^c`, the twin `c`. The prize primes are the primes with
+  trivial Frobenius at the level, `p ≡ 1 \pmod{2n}`: `2`-adically they are the units closest to `1`, `v_2(p − 1) ≥ M + 1`, and the horizon is the
+  `2`-adic closeness of `p` to `1`. So the Galois statement "an accident at one chiral twin is an accident at all" is the statement that an accident
+  is invariant under every Frobenius, and the norm `N(G)`, the resultant of §F0, is the Frobenius-invariant integer that records all twins at once.
+- **The product formula is the budget between the three fibres** `[P]`. `\log|N(G)| = \tfrac{v(G)}{2}\log 2 + Σ_{p\ \rm odd}v_p(N(G))\log p`, and the left
+  side is at most the archimedean size of the twins, `≤ \tfrac n2\log‖Φ‖_1`. Hence: **the deeper the `2`-adic valuation of a configuration's
+  certificate, the smaller the odd part of its norm, the fewer primes at which it can be an accident.** `2`-adic depth protects against `p`-adic
+  accidents, and the statistical half of the prize is the distribution of the odd part of `N(G)` over shapes; its equidistribution modulo `p` is a
+  Weil–Deligne-type question about one integer-valued Galois-invariant function of the shape.
+- **Frameworks that live on exactly this interplay.**
+  - *Dieudonné–Fontaine theory and `p`-divisible groups.* Our tower is the `2`-divisible group `μ_{2^∞}` with Tate module `\mathbb Z_2(1)`, the
+    cyclotomic character is the turn, and the connected–étale dichotomy at the bad prime is the collapse. The hierarchy of the tree is the
+    filtration of the connected group by its torsion levels.
+  - *Stickelberger and Gross–Koblitz.* The `p`-adic valuations of Gauss sums, the eigenvalues of the DFT (§F16), are **base-`p` digit sums** of
+    the character index. On the `2` side the valuations of chords and binomials are base-`2` digit statements (Lucas, Kummer). The same theorem,
+    valuation equals digit sum, governs the Fourier eigenvalues at `p` and the Fourier coefficients at `2`.
+  - *Gross–Zagier on singular moduli.* The norm of a difference of special values factors into primes determined by the geometry, with the local
+    exponents computed as counts of coincidences modulo `p`. Our norm `N(G)` is the analogue: a product of chords whose odd prime factors are the
+    accident primes, and `v_p(N(G))` counts the twins that coincide with the `\mathbb F_p`-structure. The method, compute the archimedean size and the
+    local exponents from the same geometric data and compare through the product formula, is the one budget argument available to the prize.
+  - *Iwasawa theory.* The `\mathbb Z_2`-tower, the Iwasawa algebra as the ring of the fat point, Weierstrass preparation as the Newton polygon (§F1,
+    §26 of the discussion note), and the `μ`- and `λ`-invariants as the content and the number of accident levels of a shape.
+  - *Chebotarev density and Weil.* Twins as Frobenii; equidistribution of Frobenius as equidistribution of twins; the Weil bound as the limit on
+    `p`-adic cancellation, which is the statistical half.
+- **What the connection does and does not give the proof.** For the deterministic half, the theorem at `2`, it gives the clean name of every
+  object and the reason the prime `2` is the hard one (connected reduction). For the statistical half it gives the right statement, the odd part of
+  the resultant equidistributed modulo `p`, and the trade-off that depth at `2` buys safety at `p`. It does not replace the cascade lemma of §17.
+  **The prize is not proved.**
+
 *Status: toolkit and programme. Nothing here changes an open link. **The prize is not proved.***
