@@ -2129,5 +2129,46 @@ missing theorem in this form `[C]`: *for an admissible configuration in the tie 
 sine of the angle between the two Pell coordinates is never a norm-one unit to within more than the energy allows. One unit, one torus,
 one depth: the sharpest single form of the forbidden-rotation hypothesis so far. **The prize is not proved.**
 
+## 48. The quarter turn as tangent and cotangent, its eigenvectors, and how it meets the zeta function `[P]` classical / `[D]`
+
+**Tangent and cotangent** `[P]`. On the real coordinate `η = 2cos θ` the quarter turn gives `τη = −2 sin θ`, so `τη/η = −tan θ`, and `τ² η = −η`.
+On the plane spanned by `η` and `τη` the quarter turn is the rotation `[[0, −1], [1, 0]]`; its eigenvectors are `η − i·τη = 2x` and
+`η + i·τη = 2/x`, with eigenvalues `i` and `−i`: **the eigenvectors of the quarter turn are the point and its reflection, the two
+chiralities**, and cosine and sine are their even and odd combinations under reflection. The tangent is the fold composed with the Cayley
+transform: `tan θ = −i·(x² − 1)/(x² + 1) = −i·(y − 1)/(y + 1)` with `y = x²` the folded point, the chord to the fixed point over the chord to
+the fold unit, a `2`-adic unit for every chiral point (both chords have depth two). The quarter turn exchanges tangent and cotangent
+(`tan(θ + π/2) = −cot θ`), and the certificate `Q_2(cos)Q_1(sin) + Q_2(sin)Q_1(cos) + …` is odd under that exchange (§25): it is the odd part
+under tangent–cotangent. In the fold plane (§41) the cotangent of the angle between the channels is the effective point `A/B`, and the
+mirror relation `r_1 r_2 = ζ_n²` is "the two Pell coordinates have cotangents a quarter turn apart".
+
+**Splitting evens and odds** `[P]`. On frequencies `τ = i^{e}`: even `e` get real eigenvalues `±1` (the level-`n` field, split by the half turn
+into the two channels of the fold plane, `A ↦ +`, `ζ_nB ↦ −`), odd `e` get imaginary eigenvalues `±i` (the two chiralities `k ≡ ±1 mod 4`). So
+the quarter turn splits the frequency lattice into even and odd by the reality of its eigenvalue, and each half by sign: the `Z/4` grading,
+the charge of §25, the four eigenspaces of the DFT (§29).
+
+**Where the zeta function enters** `[P]` classical. Three exact meeting points.
+- *The Fourier transform is the quarter turn of the time–frequency plane* (`F² = reflection`, `F⁴ = 1`), and Tate's proof of the functional
+  equation of `ζ(s)` is Poisson summation, i.e. `F²`: the reflection `s ↦ 1 − s` is the square of the quarter turn. The eigenvalues of the
+  Fourier transform on a Dirichlet character's Gauss sum are its root number, the sign in the functional equation of `L(s, χ)`: **the
+  quarter-turn charge of a character is its root number**; for the chirality character `χ_{−4}` the Gauss sum is `2i`, the quarter turn
+  itself.
+- *The Dedekind zeta function of the tower factors along the Galois DFT*: `ζ_{Q(ζ_{2n})}(s) = ∏_{χ mod 2n} L(s, χ)`, one `L`-function per character
+  of the symmetry group, the Fourier decomposition of the field along its Galois circle (§31); for the bottom rung, `ζ_{Q(i)} = ζ(s)·L(s, χ_{−4})`:
+  the quarter-turn field's zeta is the Riemann zeta twisted by chirality. The Euler factor of the Riemann zeta function at `2`,
+  `(1 − 2^{−s})^{−1}`, is the series of torsion sites of the fold (§46), and `2` is totally ramified in the tower (one prime, residue field
+  `F_2`), while the prize prime splits into `n` Euler factors, the snapshots.
+- *The values at `s = 1` are the Galois transforms of the chord logarithms*: `L(1, χ) = −τ(χ)^{−1} Σ_a χ̄(a) log|1 − ζ_{2n}^a|` (Dirichlet's class
+  number formula): the logarithms of the chord lengths, our energies in archimedean form, are the Galois-Fourier coefficients of the
+  `L`-values; `2`-adically (Leopoldt), the `2`-adic logarithms of the cyclotomic units are the Galois-Fourier coefficients of the
+  Kubota–Leopoldt `L_2(1, χ)`. This is why the forbidden-rotation hypothesis, a linear form in `2`-adic logarithms of chord ratios (toolkit
+  §30), is a statement about `2`-adic `L`-values, and why Ferrero–Washington (`μ = 0` for `L_2`) is the model for the content bound.
+
+**What the two zetas are.** `ζ_n` is a point: the primitive `n`-th root of unity `e^{2πi/n}`, a step of the frequency circle, the generator of
+the fold plane's rotation at rung `n`. `ζ(s) = Σ n^{−s} = ∏_p (1 − p^{−s})^{−1}` is a function: the Euler product over all primes, the exponential
+sum over the logarithms of the integers (§35). They share a letter by tradition, and one bridge: the Kubota–Leopoldt `2`-adic zeta function
+is an element of the Iwasawa algebra `Z_2[[Γ]]` (§31), a power series on the Galois circle, while `ζ_n` is a point of the frequency circle;
+the configuration point `ζ^{5^s}` carries both circles (§31), and the certificate series (§46) lives in the same algebra as the `2`-adic zeta
+function. **The prize is not proved.**
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
