@@ -1629,7 +1629,7 @@ chord products from the configuration to the two pairs of holes, and `η_i = x_i
 points. With `H_m = ∏_i (x_i − ζ_8^m)`: `P ∝ H_1H_7`, `P̄ ∝ H_3H_5`, `e_N ∝ H_2H_6`; the quarter turn shifts the hole index by two. The Pell
 vector is the hole potential (toolkit §12) in this exact form.
 
-**The leading forms are committee sums** `[P]` algebra / `[T]` `o026gu` (levels `32`, `64`, five and seven points, twelve samples).
+**The leading forms are committee sums** `[P]` algebra / `[T]` `o026gu` (levels `32`, `64`, five and seven points, sixteen samples).
 `Q_1 = e_N(N − 1 + Σ_{i≠j} η_i/η_j) + 2(…)` and `Σ_{i≠j} η_i/η_j = Σ_{i<j}(η_i + η_j)²/(η_iη_j) − N(N − 1)`, with `N − 1` and `N(N − 1)` even, give
 
 `Q_1 = Σ_{|S|=2} e_1(S)²·η_{S^c} + (deeper)`,   and likewise   `Q_2 = Σ_{|S|=4} e_3(S)²·η_{S^c} + (deeper)`
@@ -1640,7 +1640,7 @@ second a sum over four-point committees; the certificate's five-point committees
 `v(η_i + η_j) = v(η_i − η_j) = 2 + ν_{ij}` (one cross-chirality digit plus the chord level, §29), so the pair term has depth `2N + 2ν_{ij}`.
 
 **The parity law one level down** `[T]`/`[M]`. `v(Q_1) = 2N + 2ν*`, with `ν*` the smallest chord level occurring an odd number of times
-among the pairs, in ten of twelve samples; at level `32` with five points the number of level-`4` pairs is `p(5 − p)` for the split `(p, 5 − p)`
+among the pairs, in eleven of the sixteen harness samples; at level `32` with five points the number of level-`4` pairs is `p(5 − p)` for the split `(p, 5 − p)`
 of the points between the two classes modulo `8`, always even, so the level-`4` terms always tie and cancel. The two exceptions are tie
 resolutions: the even count of equal-level terms cancels only to a finite depth (`34` instead of `42`, `62` instead of `78` at level `64`),
 exactly the mechanism of §20 inside one Pell coordinate.
