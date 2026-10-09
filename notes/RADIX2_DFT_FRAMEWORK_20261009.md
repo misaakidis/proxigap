@@ -291,5 +291,34 @@ coincidence. That is the sum rule in the language of this note.
   create their merge time, degeneracy lifting creates at most one blur, nothing else creates anything; the induction runs over
   folds, the even bins, with the symmetry test deciding each blur.
 
+## 7. Norms and convexity `[D]`
+
+- **Three norms, one budget.** The `2`-adic norm is the depth, read along the fold tower. The Euclidean norm over the twins is
+  Parseval (§1), the imbalance of the wound wheel as a vector. The field norm is the product of the twins, the resultant
+  `\mathrm{Res}_z(g_K, z^{n/2} − i)` of the organising note. The product formula ties them: `\log|N|` is the depth times `\log 2` plus
+  the odd-prime parts, bounded by the twins' Euclidean sizes (Θ89.1's one budget). It is an uncertainty principle across places:
+  deep `2`-adic cancellation forces Euclidean-large twins, and the odd primes get what the `2`-part leaves. Norms cannot prove
+  nonvanishing (every such inequality assumes `N ≠ 0`; the Liouville route is on the do-not-repeat list); Jensen gives the right
+  limit, Mahler measure `≥ \log 2` from the content, but the twins are a Riemann sum with too few points and its error is the
+  aliasing.
+- **Three convex objects.** (i) The exponent polytope of `Φ_N`: the extreme monomial in the direction of the sorted positions is
+  the vertex `(4, 3, 2, 1, 0, …)`, the Weyl vector of five points; the five-point chord product is a Vandermonde in antipodal form,
+  a Weyl denominator, and the committee sum is its alternating extension through `Λ^5` (§45). The beats theorem (§25) is the
+  statement that the top vertex is simple. This convexity is archimedean and dies on the clock: a cycle has no extreme point,
+  which is exactly what the level does; products survive the wrap because they do not care about order, sums do not. (ii) The
+  Newton polygon in depth (§26): products are Minkowski sums, a committee's polygon is a zonotope whose vertices are the fold
+  stages, a sum's polygon is the lower hull of the union, and the hull loses a vertex only where two summands share one with
+  equal valuation. Convexity localises all cancellation to shared vertices; the sum rule says the hull keeps its vertex at the
+  prize slope up to one carry. (iii) The tree, the tree of discs of the `2`-adic unit disc: committee energy is additive over
+  pairs, the ground state is a dispersion problem (five points in distinct deepest subtrees) and its degeneracy is a product of
+  subtree choices, which is where the binomials and Lucas come from.
+- **The chamber.** The chiral class is the interior of a chamber for the hole square's group, the mirrors are its walls, and the
+  certificate is an anti-invariant. A pure denominator vanishes exactly on the walls (five points). For more points the
+  certificate is denominator times a character-like sum, and (Core₂) says that sum has no zero at an interior lattice point.
+- **For the proof.** Look only at shared vertices; away from a tie convexity decides. Treat the committee sum as a Plücker
+  volume of five harmonic columns sampled at the configuration (the Cauchy–Gram form of §27, §30): an accident is a dependence
+  among the harmonics in the Pfaffian sense, and volume bounds are the kind of statement norms give without assuming
+  nonvanishing. Use the budget for the prize prime, not for the zero.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
