@@ -16,8 +16,9 @@ Q_2 = e_2 b + e_3 a (o026gi), and eta_S = prod_{l in S} eta_l:
                P_+ = prod(sqrt2 - eta_i) = (-1)^N X^{-1} H_1 H_7,  P_- = prod(-sqrt2 - eta_i) = (-1)^N X^{-1} H_3 H_5;  tau fixes sqrt2 and
                tau(H_m) = i^N H_{m-2};  with A = H_1 H_5 = prod(x_i^2 - i), B = H_3 H_7 = prod(x_i^2 + i) (the folded hole chords, A B = prod(x^4+1)
                of depth 4N) and the unit u = X^{-1} tau(X^{-1}):  P_+ tau P_+ = u H_7^2 A,  P_+ tau P_- = u H_1^2 B,  P_- tau P_+ = u H_5^2 B,
-               P_- tau P_- = u H_3^2 A.  Hence, with L_1^{+-} = e_1 +- sqrt2, L_2^{+-} = e_3 +- e_2 sqrt2 and Q_j = (P_+ L_j^+ - P_- L_j^-)/(2 sqrt2),
-               8 G = u [ A (H_7^2 S_7 + H_3^2 S_3) - B (H_1^2 S_1 + H_5^2 S_5) ]  with the bilinear forms
+               P_- tau P_- = u H_3^2 A, each with the sign (-1)^N in front (the first committed version, 93cd4b75, omitted it and was
+               not gated; corrected here).  Hence, with L_1^{+-} = e_1 +- sqrt2, L_2^{+-} = e_3 +- e_2 sqrt2 and Q_j = (P_+ L_j^+ - P_- L_j^-)/(2 sqrt2),
+               8 G = (-1)^N u [ A (H_7^2 S_7 + H_3^2 S_3) - B (H_1^2 S_1 + H_5^2 S_5) ]  with the bilinear forms
                S_7 = L_2^+ tL_1^+ + tL_2^+ L_1^+ + 2(N-1) L_1^+ tL_1^+,   S_3 = L_2^- tL_1^- + tL_2^- L_1^- + 2(N-1) L_1^- tL_1^-,
                S_1 = L_2^+ tL_1^- + tL_2^- L_1^+ + 2(N-1) L_1^+ tL_1^-,   S_5 = L_2^- tL_1^+ + tL_2^+ L_1^- + 2(N-1) L_1^- tL_1^+   (tL = tau L).
 Runtime: seconds.
@@ -114,7 +115,7 @@ def check_holes(C, ks):
     A, B = C.mul(Hm[1], Hm[5]), C.mul(Hm[3], Hm[7])
     assert A == prod(C, [C.sub(C.mul(x, x), I) for x in X]) and B == prod(C, [C.add(C.mul(x, x), I) for x in X])
     assert C.val(C.mul(A, B)) == 4 * N
-    u = C.mul(Xinv, tau(Xinv))
+    u = C.scal((-1) ** N, C.mul(Xinv, tau(Xinv)))     # the common factor (-1)^N X^{-1} tau(X^{-1})
     tPp, tPm = tau(Pp), tau(Pm)
     assert C.mul(Pp, tPp) == C.mul(u, C.mul(C.mul(Hm[7], Hm[7]), A))
     assert C.mul(Pp, tPm) == C.mul(u, C.mul(C.mul(Hm[1], Hm[1]), B))
