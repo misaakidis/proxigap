@@ -1309,4 +1309,58 @@ the three chiralities (framework §37) are its three nontrivial values. In this 
 cocycle of the Fourier transform, the accidents are caustics, and the excess bound is the statement that the caustics of the admissible
 family are simple. **The prize is not proved.**
 
+## 38. Geometrical and Hamiltonian optics applied: rays, the eikonal, caustics, transfer matrices, Fourier optics `[P]` classical / `[D]` dictionary
+
+**Transfer matrices: the configuration is a layered medium** `[P]` classical / `[D]`. A layer of phase thickness `θ` propagates a ray by the
+`SL_2` matrix `diag(e^{iθ}, e^{−iθ})`, whose trace is `2cos θ = η`: **the real coordinate of a point is the trace of its ray-transfer matrix.**
+For any unimodular matrix `tr(M²) = tr(M)² − 2`, so squaring the layer (doubling its thickness) sends `η ↦ η² − 2`: the Chebyshev fold of
+framework §44 and the Pell norm identity of §38 are the trace identity of `SL_2`. The Pell recursion `M(η) = J − ηI`, `J = [[0, 1], [2, 0]]`,
+`J² = 2`, is the transfer-matrix method of a stack of layers coupled through the `√2` medium; its determinant `η² − 2` is the folded
+coordinate, so the Pell matrices are the unimodular transfer matrices up to the scalar `√(η² − 2)`, and the Pell vector `(a, b)` is the
+pair of output amplitudes of the stack. For a periodic stack Bloch's condition is `cos(K·period) = tr/2`: band edges at `|tr| = 2`, i.e. at
+the fold's fixed points `x = ±1`; the quarter-wave condition `tr = 0` at the quarter points `±i`, the design point of the perfect Bragg
+mirror; and the holes `η = ±√2` are the eighth-wave layers whose doubled layer is quarter-wave, `tr(M²) = η² − 2 = 0`. The folded hole chords
+`A, B` of framework §40 are the configuration's response at the two quarter-wave points, and the certificate `A𝒜 − Bℬ` is a Bragg-type
+interference condition: an accident is a resonance of the stack at the design frequency of the mirror.
+
+**Fermat, Huygens, the eikonal** `[D]`. Committees are ray paths, the energy is the optical length, and Fermat's principle selects the
+cheapest committee as the actual ray (toolkit §37: exact, by the ultrametric inequality). Wavefronts are the level sets of the depth function;
+Huygens' construction, each point of a wavefront emitting a wavelet whose envelope is the next wavefront, is the branching rule of the
+committee expansion (framework §13). The eikonal equation `∂S/∂t = n` (optical length accumulated per unit time equals the refractive index)
+is `v(G_t) − v(G_{t−1}) = μ` at infinity (toolkit §36): **the content is the refractive index of the smooth domain**, the medium is homogeneous
+and the rays are straight; the horizon is where the medium ends.
+
+**Caustics are ties, and the simplest caustic is the fold** `[P]` classical / `[D]`. A caustic is where neighbouring rays cross, the envelope of
+the ray family, where the ray map to position space degenerates and the geometrical amplitude diverges. In Arnold's classification the
+simplest caustic, two rays merging and then becoming complex, is the **fold** `A_2`; the next, three rays, is the cusp `A_3`. Here a caustic
+is a tie, two committees of equal optical length, and the merge of two points (framework §52) is literally the fold caustic. At a caustic
+geometrical optics fails and the wave correction, Airy's function, gives the finite amplitude with its universal scaling; in the fold
+calculus the corresponding correction is the second layer, the universal staircase injections (framework §32), and the excess is the
+caustic's Airy exponent. Crossing a fold caustic shifts the WKB phase by `π/2`, the Maslov index increments by one: **the quarter turn is the
+Maslov phase of the fold caustic**, and the certificate's quarter-turn oddness (`τG = −G`, Maslov index two modulo four) says it has crossed
+two fold caustics, the two translates of §25. The Maslov–Weil cocycle's eighth roots (toolkit §37) are the holes.
+
+**Aliasing is a mirror with a hard reflection** `[D]`. Frequencies above the Nyquist limit fold back as if reflected at the horizon, and the
+aliasing sign `ζ^{e+n} = −ζ^e` is the `π` phase shift of a wave reflected from a fixed end: the antiperiodic, fermionic boundary condition of
+framework §23. The horizon is the cavity, the twins at the prize prime are its modes, and the snapshot's field is the detector's quantisation.
+
+**Fourier optics and nonlinear optics** `[P]` classical / `[D]`. A lens performs the Fourier transform at its focal plane; propagation through a
+graded-index medium performs the fractional Fourier transform, a rotation of phase space by the propagation angle, with the full transform at
+a quarter period: **the quarter turn is the focal plane**, which is framework §48's "the Fourier transform is the quarter turn" realised in
+glass. The fold itself, `θ ↦ 2θ`, is second-harmonic generation, the `χ^{(2)}` nonlinearity doubling the frequency; the tower of folds is cascaded
+harmonic generation, the octaves of §23; and the odd overtones that the fold cannot produce are the symmetry direction.
+
+**Hamiltonian optics: phase space and étendue** `[D]`. A ray is a point `(q, p)` of phase space, position on the circle and direction, here
+frequency angle and depth angle (framework §26); Hamilton's equations are the fold on both coordinates; the Lagrange invariant (étendue,
+Liouville's conserved phase-space volume) is the number of modes, the Gabor cells. Going down, the fold halves the modes (an aperture stop,
+one bit lost per cell, the lift); in level units the étendue is conserved, and its logarithm, the number of ticks, is time. The symplectic
+`2 × 2` ABCD matrices of paraxial optics are the unimodular transfer matrices above; the DFT butterfly is the beam splitter (a `50:50`
+splitter is the Hadamard matrix), and the Pascal butterfly is the same splitter with its difference port attenuated by the chord.
+
+**The missing theorem in optical words** `[C]`. The field of the admissible family at any caustic is bounded by the Airy scaling of a simple
+fold: no caustic of higher degeneracy than the catastrophe hierarchy allows at one carry. A perfect focus, all rays meeting at a point, is a
+continuous symmetry of the ray family, and the only such symmetries are the Klein and Galois rotations, which admissibility excludes
+(toolkit §34): the forbidden-rotation hypothesis is "the admissible stack has no perfect focus other than the excluded ones". **The prize is
+not proved.**
+
 *Status: toolkit and programme. Nothing here changes an open link. **The prize is not proved.***
