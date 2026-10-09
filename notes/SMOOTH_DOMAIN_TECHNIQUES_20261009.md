@@ -1050,4 +1050,51 @@ rigidity of framework §19 (`140` at level `32`, saturation `268` at level `64`)
 exact statement the statistical half consumes. It is a computation, not a proof; the proof is the uniform bound, which the parameters
 do not change. **The prize is not proved.**
 
+## 33. Johnson, Elias, Singleton and capacity: the classical bounds as the places of the product formula `[P]` classical / `[D]` dictionary
+
+**The thresholds, as the linter states them** (`linter/stark_lint.py`): the deep regime `δ < (1 − ρ)/3` (Lean, error `(n + 1)/|𝔽|`), the Johnson
+radius `1 − √ρ` with the Lean list bound `K = (1 − δ)/((1 − δ)² − ρ)`, capacity `1 − ρ`, and the amber band `[1 − √ρ, 1 − ρ)` as the open kernel,
+inside which the answer point `δ* = 1 − ρ − a*/n` sits. Unique decoding is `(1 − ρ)/2`, the Singleton distance of the code is `1 − ρ + 1/n`.
+
+**Johnson is the archimedean place** `[P]` classical / `[D]`. The Johnson bound is a Euclidean argument: codewords in a ball of radius `δ`,
+embedded as unit vectors, are pairwise at angle fixed by the distance `1 − ρ`, and Cauchy–Schwarz (equivalently Rankin's sphere packing)
+bounds how many such vectors fit; the square root in `1 − √ρ` is the geometric mean of the arithmetic–geometric mean step. This is the same
+inequality as the Minkowski budget of §29 (`|N(G)| ≤ (Σ|σG|²/n)^{n/2}`): the Johnson radius is where the archimedean budget alone is exhausted.
+The Lean theorem `listChallenge_holds_interleaved` is this place's statement.
+
+**Capacity is the counting place** `[P]` classical / `[D]`. A codeword agreeing with the received word on `m = (1 − δ)n` positions is fixed by `k`
+of them, so the remaining `w = m − k = (1 − ρ − δ)n` agreements are independent conditions, each of probability `1/|𝔽|`: the expected number
+of accidental codewords is `C(n, m)·|𝔽|^{−w}`, and the linter's "average fibre" `log_2 C(n, m) − w·log_2 p` is its logarithm. Capacity `1 − ρ`
+is where `w = 0`; the unsafe floor `δ_x` is where the fibre is `1`; the answer point is where it is `2^{−128}`. Each excess agreement costs
+`log_2 p` bits, the snapshot's quantisation (§28): capacity-type bounds are the entropy of the sampling budget against the quantisation
+budget, the `p`-adic place. The list-decoding capacity theorem (random codes decodable to `1 − ρ − ε` with list `O(1/ε)`) is this count with
+list size `n/w`; the prize allows lists up to `ε*|𝔽|`, so its answer is a counting statement with a `128`-bit margin.
+
+**Elias is the product** `[P]` classical / `[D]`. The Elias–Bassalygo argument multiplies the two: Johnson inside one ball (archimedean),
+counting of balls (entropy). That is the product formula's two factors standing side by side, `Π_v |·|_v = 1` with the `2`-adic factor
+absent. Every classical bound on the amber band uses these two places and no third.
+
+**Singleton is the uncertainty principle, exact at prime length, leaky at power-of-two length** `[P]` classical / `[D]`. The code itself is MDS
+at every length (Vandermonde minors with consecutive frequency rows never vanish). The uncertainty principle for *arbitrary* frequency
+subsets is Chebotarev's theorem: at prime length every minor of the DFT matrix is nonzero (Tao's `|supp x| + |supp x̂| ≥ p + 1`), and at
+composite length minors can vanish, the indicator of a subgroup being the standard example (support `n/d`, transform support `d`). The
+prize's domain is a power of two by design (FFT-friendliness), so the uncertainty principle is leaky, and §24 (de Bruijn) says through what:
+at a power-of-two conductor the only vanishing sums are antipodal, so the leaks are the fold-symmetric, Klein-class configurations, which
+are exactly those admissibility excludes. The core statement `(Refl, 4)` is Chebotarev at composite order for the certificate's minors
+(toolkit §26): the leak of the information-theoretic bound at power-of-two length is confined to the excluded symmetric configurations.
+The FFT-friendliness that makes the protocol fast is what makes the bound leaky, and the core theorem is the statement that the leak is
+only the symmetric one.
+
+**What decides the band: the third place** `[D]`. Between Johnson and capacity neither classical place decides, and the answer point is set
+by the `2`-adic structure: the excess over capacity is `a* = 2^{s*} + 1`, a power of two plus one, one carry plus a digit (§32); and the
+census that meets the budget at the answer point is the count of *balanced* configurations, the extremal families at conductor `256`
+(`≥ 1.35·C(128, 62) ≈ 2^{124.5}` against the budget `2^{126.86}`, PRIZE_GRAPH §§146, 162–164): the balanced states are the isotropic lines of the
+fold plane (framework §43), the tie condition of the digit-fold identity, half the odd residues in each channel. So at the answer point the
+carries fill the `128`-bit budget to within about two bits. The deep regime `(1 − ρ)/3` is where one snapshot (one line) suffices and no
+census is needed; the band is where the census of ties is needed; capacity is where the census would have to be empty.
+
+**In one line.** Johnson is the archimedean place, capacity the `p`-adic place, Elias their product, Singleton the uncertainty principle
+that power-of-two length makes leaky through fold-symmetric configurations, and the prize's answer point is the `2`-adic place's
+contribution: the count of ties against the budget, with the excess over capacity having the shape of one carry. **The prize is not proved.**
+
 *Status: toolkit and programme. Nothing here changes an open link. **The prize is not proved.***
