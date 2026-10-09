@@ -1097,4 +1097,57 @@ census is needed; the band is where the census of ties is needed; capacity is wh
 that power-of-two length makes leaky through fold-symmetric configurations, and the prize's answer point is the `2`-adic place's
 contribution: the count of ties against the budget, with the excess over capacity having the shape of one carry. **The prize is not proved.**
 
+## 34. How one proves a symmetry is not broken, and what the symmetry of the smooth domain is `[P]` classical / `[D]` dictionary
+
+**The symmetry of the smooth domain** `[P]`. The configuration space at all horizons is the set of chiral points of the dyadic solenoid; its
+symmetry group is the Galois group of the whole tower, `Z_2^× = {±1} × Γ`, `Γ = 1 + 4Z_2`: the reflection (the sign, exchanging the two
+chiralities) and the translations `s ↦ s + t` of the Galois logarithm (framework §29), with the Klein four-group as its finite shadow (§37)
+and the fold plane's rotation and reflection as its action on one rung (§41). Time, the fold, is not in the group; it commutes with it (§23).
+The duality of the fold (§28) is a second symmetry, of the framework rather than of the configuration space: the exchange of frequency and
+depth. Every invariant of a configuration, energy and depth, is a function on Galois orbits, and the certificate is equivariant,
+`G(σK) = σ(G(K))` for `σ ∈ Γ` (which fixes `i`). **Admissibility is the statement that the symmetry acts freely**: a configuration fixed by a
+nontrivial element of `Γ` is a union of orbits of a cyclic subgroup, every nontrivial cyclic subgroup of `Γ` contains the element of order
+two (the half turn `1 + n`), so a fixed configuration contains an antipodal pair, which is exactly what admissibility forbids. The quarter
+turn is `5^{n/8} ∈ Γ`. So the admissible configurations are the free points of the action, the "symmetry is broken" condition of framework
+§43, and the forbidden-rotation hypothesis is its quantitative form: no element of `Γ` moves an admissible configuration by less than one
+carry in the certificate's metric, the orbits are uniformly discrete.
+
+**How mathematicians prove a symmetry is unbroken, and where each method sits here.**
+1. *A conserved charge (Noether).* Exhibit the invariant and show the evolution preserves it. Here: depth is conserved by the norm down the
+   tower (framework §23), energy by the fold in level units. These prove the symmetry of the *field element* under time; they do not
+   decide the certificate's depth.
+2. *Isotypic decomposition (Schur).* Decompose under the group and show the non-invariant components vanish. Here: the trace is the
+   projector onto the even channel, an element is even iff its odd part vanishes, and the certificate *is* the projection of the Pell
+   product (§25, §30). The method computes the order parameter; it does not bound it.
+3. *Descent and cohomology (Galois descent, Hilbert 90).* The obstruction to a symmetry is a cohomology class; prove it vanishes. Here:
+   `H^1(⟨σ⟩, K^×)` is trivial by Hilbert 90, which is why every rotation of the fold plane is a ratio `x/σx` (framework §41) and why the
+   Pell ratios have the shape they have. The method classifies twisted forms; the question is quantitative, not a classification.
+4. *Transport by the group plus a counting bound (Ihara–Serre–Tate, the proofs of Lang's conjecture for curves).* If an accident happens at
+   one point of an orbit it happens on the whole orbit, by equivariance; the orbit is large; an object of bounded degree cannot vanish on
+   a large orbit unless it vanishes on the symmetric closure. Here: a zero of the Iwasawa element at `ζ_{2n} − 1` is a zero at every
+   `ζ_{2n}^m − 1`, `m ∈ Γ`, so an accident at level `n` costs `n/2` zeros on the shell at once. `[D]` The census excess of exactly `n/2` at
+   level `32` for every seven-point configuration (framework §19) has this size: a tie resolved costs one chiral orbit. The counting side
+   needs a bound on the total number of zeros better than the degree bound (framework §24, toolkit §29), which is the open statement.
+5. *Positivity and uniqueness of the ground state (Perron–Frobenius, Lee–Yang).* A positive operator has a unique, hence symmetric, ground
+   state; a symmetry can only "break" through degeneracy. Here: the parity law is exactly this, a non-degenerate ground state (an odd number
+   of cheapest committees) gives the energy and no accident; all accidents are degeneracies (ties). The method proves the unbroken case; the
+   degenerate case is the whole difficulty.
+6. *Elitzur's theorem: a gauge symmetry cannot break.* Here the lift is a gauge (framework §23); the depth is gauge-invariant on couple-free
+   configurations (`o026gr`) and gauge-dependent exactly at merges. The gauge is unbroken away from collisions, and the collisions are
+   where the merge law (toolkit §20) does the bookkeeping.
+7. *Non-resonance: KAM, Siegel, Brjuno, Yoccoz.* A symmetry (an invariant torus, a linearisation) survives a perturbation iff the frequency
+   avoids resonances quantitatively, a Diophantine condition on the rotation number; resonance is where symmetry breaks. In the
+   non-archimedean setting (Herman–Yoccoz) small divisors are controlled, `|λ^k − 1|_p ≥ |k|_p·|λ − 1|_p` for `λ` a principal unit, so the
+   only true resonances are the roots of unity. Here this is exact: the resonances are the torsion configurations (Klein classes), the
+   non-archimedean small-divisor bound is the torsion gap and the exact-copy formula (toolkit §§20–21), and **the forbidden-rotation
+   hypothesis is the Diophantine condition**: products of boundedly many chord ratios (toolkit §30) stay at least one carry away from `−1`.
+   The smooth domain is where small divisors are tame; the finite horizon is where the wrapped turns can resonate (framework §27).
+8. *Local-to-global (Hasse, Chebotarev).* Symmetry at almost every place implies symmetry everywhere. Here the needed direction is the
+   reverse: from the smooth domain to every prize prime, through the budget (§§28–29).
+
+**In one sentence.** The symmetry of the smooth domain is the Galois group of the tower acting on the solenoid; admissibility says it acts
+freely; the certificate is the order parameter of that freeness (framework §43); and the method that fits the open statement is the
+non-resonance method, in the form the non-archimedean world makes elementary except at torsion, where the finite horizon reintroduces
+the resonance through wrapping. **The prize is not proved.**
+
 *Status: toolkit and programme. Nothing here changes an open link. **The prize is not proved.***
