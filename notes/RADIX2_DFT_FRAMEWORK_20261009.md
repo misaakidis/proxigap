@@ -1445,5 +1445,52 @@ that depth cannot see and chirality can:
   the digit-fold identity of §30 is the circle DFT's radix-2 step written in the depth variable with the sign on the depth index as its
   twiddle. **The prize is not proved.**
 
+## 32. The staircase theorem: what the fold algebra proves about the carry chain, and a correction to §31 `[P]` / `[X]` partial / `[C]`
+
+**Correction** `[X]` to the sentence in §31 "the missing theorem is that the carry chain across layers stops within one turn". The trace
+depth `v(A')` is not the excess: `v(G) = c_z + n + v(A')` with `c_z + v(A') = 4N + E_min + excess` (§30), so part of the chain's length is
+energy. At level `32` with five points, `c_z = 48` and `v(A') = 36 > n` with excess zero: the chain ran one full turn and that turn was
+energy. The missing theorem bounds the chain *relative to the committee prediction*, i.e. the digits of the Pell product against the
+energy, not the chain's length by itself. What follows is what the fold algebra proves about the chain unconditionally.
+
+**The staircase** `[P]`. Write `z' = Σ_j g_j u^j` (`j < n/4`, `g_j ∈ Z[i]`) and `A' = Tr(z')/2 = Σ_m a_m u^m`. From `σu = −2 − u`,
+
+`a_m = [m even]·g_m − (−1)^{m+1}(m + 1)·g_{m+1} + Σ_{j ≥ m+2} (−1)^j C(j, m) 2^{j−m−1} g_j`.
+
+A digit at position `j` reaches position `m < j` with the coefficient `2^{j−m−1} C(j, m)`, whose `2`-adic valuation is `(j − m − 1)` turns plus
+the Kummer carries of `C(j, m)` (the carries in adding `m` and `j − m` in binary). So carries move strictly downward in position and
+upward in layers, at a cost of one turn per position step beyond the first, plus the Pascal triangle's own carries. The carry chain
+across layers is governed by the carries across positions of the Pascal matrix: the two carry structures are one object.
+
+**Three consequences** `[P]`.
+1. *Odd leading position: no chain.* If the first unit digit of `z'` is at an odd position `j_0`, then `a_{j_0 − 1} = ±j_0·g_{j_0} + 2(…)` is a
+   unit and `v(A') = 2(j_0 − 1)` exactly: the trace channel is one position shallower than the Pell product and there is no accident. (In
+   every sample of `o026gt` the leading position is even, as the pairing `z' ≡ ζ_n·(two rungs down)` forces; so this case does not occur
+   for admissible configurations, which is itself a statement about the Pell product.)
+2. *The first turn is pure matching.* For `j_0` even with the pair `(j_0, j_0 + 1)` intact, the leading coefficient is
+   `a_{j_0} = [g_{j_0} − g_{j_0+1}] − j_0·g_{j_0+1} + (j_0 + 1)(j_0 + 2)·g_{j_0+2} − …`. The bracket is the difference of the adjacent pair; the
+   next two terms have valuation at least two layers (`j_0` even, `j_0 + 2` even). So **through the first two half-turn layers, one turn,
+   the trace channel at the leading position is exactly the two-layer difference of the adjacent digit pair**: the chain continues
+   through the first turn iff the pair matches in both layers, `g_{j_0} ≡ g_{j_0+1} mod 2`. No Pascal coefficient enters.
+3. *Beyond one turn the injections are universal.* From the third layer on, the terms `j_0·g_{j_0+1}` and `(j_0 + 1)(j_0 + 2)·g_{j_0+2}` enter,
+   with coefficients that depend only on the position, not on the configuration, and with valuations `2v_2(j_0)` and `2 + 2v_2(j_0 + 2)`
+   layers. A chain longer than one turn therefore requires the deeper digits of the Pell product to cancel these universal injections
+   exactly: `g_{j_0} − g_{j_0+1} ≡ j_0·g_{j_0+1} − (j_0 + 1)(j_0 + 2)·g_{j_0+2} + … mod (1 + i)^{ℓ}` for the chain to reach layer `ℓ`.
+
+**What this does and does not prove.** It proves that the first turn of the chain is matching and nothing else, that the chain's
+continuation beyond one turn is a cancellation of the Pell product's deeper digits against a universal Pascal operator, and that the
+cost of resurfacing at lower positions is Kummer's carry count. It does not bound the chain: the digits of the Pell product are
+configuration-dependent and the fold algebra does not compute them. The missing theorem in this language `[C]`: *the deeper digits of the
+normalised Pell product of an admissible configuration do not reproduce the universal Pascal injections beyond the layer the energy
+accounts for.* This is the forbidden-rotation hypothesis in digits: a configuration whose Pell product cancels a universal,
+configuration-independent operator to high order is one with a hidden symmetry, and admissibility is meant to exclude it. The fold
+algebra has reduced the hypothesis to a non-degeneracy of one element against one universal operator; it has not proved it.
+
+**On the two intuitions.** The fold is the mechanism of octaves and orbits in this exact sense: the fold generates the time direction
+(octaves, the powers of two in an overtone) and the Galois group generates the orbits (the odd part of the overtone), and the two
+commute (§23). The Fourier transform is the operation of the gauge in this exact sense: the gauge acts on amplitudes by local signs,
+multiplication by `(−1)^e` in frequency, and the transform conjugates it to the half turn in position, `F·(sign)·F^{−1} = shift by n`; under
+the transform the gauge becomes geometry. **The prize is not proved.**
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
