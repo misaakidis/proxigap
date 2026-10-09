@@ -1834,5 +1834,45 @@ Pell product `Q_2·τQ_1` keeps this shape after the cancellations among its fou
 decide it: the proof still has to pass through the leading cancellation (§36), now with the terms explicit. In one line: proving the
 mirror relation is proving that `𝒜/ℬ` is, to leading order, `B/A` times a square times an even-channel unit. **The prize is not proved.**
 
+## 41. Trigonometry of the fold plane: its cosine and sine, its circle, its rotation, and the mirror relation as a right angle `[P]` classical / `[D]`
+
+**The fold plane.** One rung of the tower, `Q(ζ_n)` over `Q(ζ_{n/2})`, is a plane over the lower field with basis `{1, ζ_n}`: every element is
+`A + ζ_n B` with `A, B` two rungs down (§33, the even and odd channels). The two axes are the even channel and the odd channel. The
+plane's **quarter turn** is multiplication by `ζ_n`: `(A, B) ↦ (ζ_{n/2}B, A)`, since `ζ_n(A + ζ_nB) = ζ_{n/2}B + ζ_n A`; its square is multiplication
+by `ζ_{n/2}`, which is therefore the plane's `−1` (modulo `2`, `ζ_{n/2} ≡ 1 + w`, so at the deepest digit the plane's `−1` is `1`: §28 again).
+The plane's **reflection** is the half turn `σ`: `(A, B) ↦ (A, −B)`, conjugation in the plane. The plane's **metric** is the relative norm
+`N(A + ζ_nB) = A² − ζ_{n/2}B²`, a Pell form with `ζ_{n/2}` in place of `2`; at the bottom rung (`Q(√2)/Q`) it is the Pell form `X² − 2Y²` itself.
+So the Pell structure of the certificate is the metric of the bottom fold plane.
+
+**Cosine, sine, angle.** In the frequency plane the unit vector is `x = cos θ + i sin θ`. In the fold plane the "unit vector" is an element of
+norm one, `A² − ζ_{n/2}B² = 1`; its cosine is the even channel `A`, its sine the odd channel `B`, its angle the ratio `B/A`, equivalently the
+effective point `r = A/B` of §33 is the cotangent. Hilbert 90 parametrises the circle: every norm-one element is `x/σ(x)`, so the rotations
+of the fold plane are the ratios of an element to its half-turn conjugate, which is exactly the shape of the Pell ratios of §25
+(`r + σr`, `q/σq`). The rational points of the conic are given by the tangent half-angle, `(A, B) = ((1 + dt²)/(1 − dt²), 2t/(1 − dt²))` with
+`d = ζ_{n/2}`; at the bottom rung (`d = 2`) the integer points are the Pell numbers, `(1 + √2)^m = X_m + Y_m√2`, the hyperbolic cosine and sine in
+the base `1 + √2`: the Pell numbers are the integer-angle rotations of the bottom fold plane, and `1 + √2` is its fundamental angle.
+
+**Mod `2`: the axis is parity** `[P]`. At the first digit the fold plane's angle is a single bit: even channel or odd channel, i.e. frequency
+parity under `σ`; dually (§30) depth-digit parity, the pairing of positions `m, m + 1`. The quarter turn `ζ_n` advances the parity by one,
+`even → odd → even·ζ_{n/2}`. So yes: the axis of the fold plane modulo `2` is the even/odd split, and the full angle (the effective point, an
+element two rungs down with many digits) refines that single bit.
+
+**The mirror relation is a right angle** `[D]`, exact rephrasing of §33/§36. Multiplication by an even-channel element (a function of `w`) is a
+scalar of the fold plane and does not rotate; multiplication by `ζ_n` rotates by a quarter. The relation `R = Q_2/Q_1 ≡ ζ_n·(square)·(even
+unit)` therefore says: **to leading order, the second Pell coordinate is the first rotated by a quarter turn of the fold plane**,
+`Q_2 ⊥ Q_1`. The two Pell coordinates are the cosine and sine of the fold plane. The effective points `r_1 r_2 = ζ_n²` are cotangents differing
+by a quarter turn (`cot(θ + 90°) = −tan θ`, with the plane's `−1 = ζ_{n/2} = ζ_n²`). And the certificate, `G ∝ N(q_1)·Tr(Q_2/Q_1 + N − 1)`, is the
+trace of the tangent of the angle between the two coordinates: the trace of an odd-channel element is two turns deep
+(`Tr(ζ_nS²) = ζ_n(S − σS)(S + σS) = 4ζ_n S_odd S_even`), which is the first-order pairing of §30, and the certificate's depth measures how far
+the two Pell coordinates are from exactly perpendicular. An accident is exact orthogonality to high order.
+
+**"Co-"** `[D]`. Every notion has its co-notion by the fold's self-duality (§28, §35), which exchanges the two axes of the fold plane and the two
+circles of §26: cosine ↔ sine, even ↔ odd, `Q_1 ↔ Q_2`, frequency parity ↔ depth parity, aliasing ↔ wrapping, decimation in time ↔ in
+frequency, sign ↔ bit, mod `0` ↔ mod `1`. Coefficient ↔ co-efficient: the wound counts (frequency coefficients) and the depth digits (Hasse
+derivatives) are exchanged by the Pascal/Sierpinski transform, which is its own inverse modulo `2`. Co-prime: the `2`-adic flag and the
+prize-prime hyperplanes are complements in the modular lattice (toolkit §29), coprimality as transversality; in the fold plane, an element
+with channels `A, B` having no common factor two rungs down is primitive, and the effective point `A/B` is then in lowest terms, which is
+the condition for the digit-fold formula of §30 to read the depth from the first broken pair. **The prize is not proved.**
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
