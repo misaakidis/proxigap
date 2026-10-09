@@ -359,4 +359,43 @@ same moves made in our domain.*
   vanishing-sum descent to guarantee that cancellations are symmetries. The step none of the classical proofs had to make, because each has a
   single centre or a single prime, is the combination rule across centres below one carry. **The prize is not proved.**
 
+## 17. A proof by the triangle inequality: the self-financing precision budget `[P]` pieces / `[C]` the cascade lemma
+
+*An attempt using only the ultrametric triangle inequality and the geometry it implies, at `2` and at the prize prime.*
+
+- **Ultrametric geometry in one breath** `[P]`. In a non-archimedean field every triangle is isosceles with the two longer sides equal, and balls
+  are nested or disjoint, so the points of a configuration form a rooted tree whose balls are the clusters. A ball of scale `ν_0` splits into
+  children at scale `ν_1 ≥ 2ν_0`: any two points in different children are at distance exactly `ν_0`, any two in the same child at distance at
+  least `2ν_0`. The strong triangle inequality `v(Σ) ≥ \min v` is an equality unless the minimum is attained at least twice.
+- **The merge, by the triangle inequality alone** `[P]`. For sibling clusters `L, R` at scale `ν_0`, every cross chord has valuation exactly `ν_0`
+  and leading digit `1` (Lucas: `\binom{Δ}{ν}` is odd at the lowest set bit). So the committee sum over `L ∪ R` is, to leading order, a sum over
+  allocations `i + (j − i)`: `Σ_iπ^{i(j−i)ν_0}E_i(L)E_{j−i}(R)`, the exterior-jet merge (§F45). Its valuation is the least allocation cost
+  unless two allocations tie, and tied leading units cancel by the residue field.
+- **Ties are congruences, and the swap costs the split scale** `[P]`. The allocation `(i, j − i)` and its mirror `(j − i, i)` have equal cost
+  whenever `L` and `R` are congruent as trees. The mirrored terms differ through unit ratios of corresponding chords, and one line of ultrametric
+  arithmetic gives `(x_a − x_b)/(x_{a'} − x_{b'}) ≡ 1 \pmod{π^{ν_0}}` with the congruence failing at order exactly `ν_0`: the tie is broken at a
+  cost equal to the scale of the split. This is the swap law as pure geometry: a symmetry of the tree costs the scale at which the symmetry fails
+  to be a symmetry of the configuration.
+- **The precision budget is self-financing** `[P]`, given the cascade lemma below. Say a cluster `L` with parent split scale `ν_0` is *known to
+  depth `D·2ν_0`* if the valuation of each `E_j(L)` is known and its leading unit modulo `π^{D·2ν_0}`. At the merge of `L`'s children (scale
+  `ν_L ≥ 2ν_0`), each tie resolution consumes `ν_L` digits of the children's precision; if the cascade of successive cancellations at one merge has
+  depth at most `D`, the merge consumes at most `D·ν_L`. The children arrive known to depth `D·2ν_L`; after the merge `L` is known to depth at least
+  `D·2ν_L − D·ν_L = D·ν_L ≥ D·2ν_0`, exactly what `L`'s own parent requires. **Each level consumes at most half of what its children deliver, because
+  scales at least double down the tree.** The induction therefore closes, from the leaves (units known exactly) to the root, and the total excess over
+  the ground state along any root path is at most `D·Σ_{\rm scales}ν ≤ 2D·ν_{\max}`, the geometric series.
+- **The conditional theorem** `[P]` modulo the lemma. *If at every merge the cascade of cancellations has depth at most `D`, then
+  `v(G) ≤ E_{\min} + 2D·ν_{\max} ≤ E_{\min} + D·n`, uniformly in `N` and in the horizon; in particular `G ≠ 0`.* Nothing in the proof but the triangle
+  inequality, the isosceles property, Lucas for the leading digit of a chord, and the doubling of scales.
+- **The cascade lemma** `[C]`. At one merge the tied allocations form a vector of coefficients annihilating the leading units; the cascade continues
+  to order `m` iff the same vector annihilates the children's Hasse jets of orders `< m`. Jets at distinct Hasse orders of a window of dimension `d`
+  have a Wronskian that is a unit (hole-free window, §F48) or of bounded valuation (hole window, §F48.3), so a nonzero vector cannot annihilate more
+  than `D` consecutive orders with `D ≤ d + 1` plus the Wronskian's valuation in units of the scale. This is the one statement the argument needs
+  and does not prove here; it is finite-dimensional linear algebra over the valuation ring, uniform in `N` because the window is.
+- **At the prize prime the same geometry is trivial, and that is the statistical half** `[P]`. For `p ≡ 1 \pmod{2n}` every chord is a `p`-adic
+  unit (its norm is a power of `2`), so the `p`-adic tree of any configuration is a star: all points at distance `1`, no hierarchy, no isosceles
+  structure beyond "all equal". The triangle inequality gives `|G|_p ≤ 1` with every committee term of the same size: every term ties, and the tie is
+  decided not by parity in `\mathbb F_2` but by the actual residues in the large field `\mathbb F_p`, where cancellation is unforced and heuristically has
+  probability `1/p`. The two primes are the two extremes of ultrametric geometry: maximal hierarchy at `2`, where ties are forced but countable and the
+  budget above applies; no hierarchy at `p`, where nothing is forced and the question is a count. **The prize is not proved.**
+
 *Status: toolkit and programme. Nothing here changes an open link. **The prize is not proved.***
