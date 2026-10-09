@@ -247,4 +247,43 @@ quantity of the certificate is a projection.*
   which the forced tie is the Galois symmetry of the hole square and the deciding quantities are the dipole energy and the cube identity, both
   of which have closed forms in the power sums. **The prize is not proved.**
 
+## 14. Is there an alternative end-to-end route from the smooth domain? `[D]`
+
+*Answering the question directly: restart from the smooth domain and elementary DFT facts, treat the infinite case, then bound by the prize
+parameters. The conclusion is that there is exactly one such route, that it is forced, and that it is the Newton-polygon route of the
+discussion note §26 with one layer added. The reasons are structural and are recorded here so they are not rediscovered.*
+
+- **The one smooth object.** For a shape `K` the certificate along the spirograph curve is `T_K(θ) = Φ(e^{ik_1θ}, …, e^{ik_Nθ})`, a
+  trigonometric polynomial with frequencies `≡ 2 \pmod 4`. Its Fourier coefficients are the level-free wound counts; sampling it at `θ_c = cπ/n`
+  gives the twins (odd `c`) and the lower levels (even `c`); the fold is `T_K(2θ) = T_{2K}(θ)`. **All levels of one shape are the values of one
+  smooth function at the dyadic times `2^sπ/n`, the backward orbit of the fixed point under angle doubling**, and the far end `θ = π` is the
+  total collision, where `T_K` vanishes to order three.
+- **Why the prize point is not a perturbation of the collision archimedeanly.** The Taylor series of `T_K` at `θ = 0` has coefficients
+  `μ_j = (k·∇)^jΦ(1)/j!`, the directional derivatives of the fixed polynomial along the winding vector; for fixed `K` and large `n` the cubic term
+  dominates at `θ = π/n` and the shape is clear at infinity (the level-free theorem). At the prize rate `|k_j| ∼ n`, so `μ_j(π/n)^j` is of order
+  `(8πN)^j/j!` and the series is useless until `j ∼ 25N`: the configuration winds too fast for `π/n` to be small.
+- **Why it is a perturbation of the collision `2`-adically.** `ζ − 1` is small whatever the windings, because the `2`-adic metric sees merging
+  time, not speed. Sharper: in characteristic `2` the whole clock collapses, `y^{2n} − 1 = (y − 1)^{2n}`, so **wrapping the infinite signal modulo
+  `2n` is, modulo `2`, truncating its Taylor series at the collision at order `2n`**, and antipodal balance modulo `2` is vanishing to order `n` there.
+  The `2`-adic world treats the prize point as a perturbation of the collapse because, to first order, it *is* the collapse. Higher digits
+  (`\mathbb Z/4`, `\mathbb Z/8`) are the deformations of this fat point, which is where the fold law lives (§8 of this note: the mod-`4` identity).
+- **What the smooth domain contributes exactly.** Taylor's theorem for the polynomial `Φ` at any centre is exact and finite: `G = Σ_λ J_λ\,m_λ(X − c)`
+  with `J_λ` the jet coefficients of `Φ` at the centre `c` by partition type, a finite list, and `m_λ` the monomial symmetric functions of the chords
+  from the points to the centre. The choice of centre is everything. At the collision or at the holes every chord has valuation `1` and the sum
+  cancels maximally; at the configuration's own cluster centres the chords are the tree's and the expansion is the exterior jet of §F45, where
+  the leading term is one committee. The smooth domain supplies the expansion machinery (Taylor, Hasse, the binomial series `(1 + s)^k`); the
+  ultrametric supplies the dominance.
+- **Why every smooth route lands in the same place.** Any proof must use torsion (§F17: near zeros exist on the horizon circle). Torsion in
+  characteristic `2` is the fat point. The fat point's first layer, the `\mathbb F_2` Taylor data, is already balanced for generic shapes at the
+  prize rate (the content is `2` or more), so the first layer proves nothing there. The proof must read the second layer, `\mathbb Z/4`, whose
+  structure is the fold law `Π_X ≡ Π_{X^2}(z^2) + 2C_XH_{X^2}(z^2)`. Chebotarev's theorem at prime order is this same argument with the first
+  layer sufficient because the factorials are units; at `2` they are not, and the second layer is unavoidable. This is not a failure of
+  imagination but the shape of the problem.
+- **The minimal end-to-end route, then.** (1) Smooth: the finite Taylor data of `Φ` at the cluster centres (the Hasse jets), exact. (2) Infinite
+  case: the first-layer leading term is the cheapest committee, with odd multiplicity when it is unique, by Lucas on the unit alphabet (§F8): the
+  parity law, proved. (3) Truncation: the `\mathbb Z/4` layer is the fold law, exact and parametric (§8, §F20). (4) The step that remains: the
+  leading term of the second layer, uniformly in `N`, i.e. that the committees tied in the first layer are separated in the second by one chord
+  and that this does not stack beyond one carry. Everything in (1)–(3) is established; (4) is the crux in its minimal form, and no route that
+  uses only smooth properties can replace it, for the reasons above. **The prize is not proved.**
+
 *Status: toolkit and programme. Nothing here changes an open link. **The prize is not proved.***
