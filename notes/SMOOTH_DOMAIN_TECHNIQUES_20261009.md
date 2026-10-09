@@ -163,4 +163,49 @@ domain can prove but that cannot by itself exclude equality, because the wall ex
 rigidity statement is the single sentence in which the smooth magnitudes and the arithmetic phases have to be combined, and it is uniform
 in `N` because every ingredient is.
 
+## 12. The rigidity statement translated: hole-square potentials, the characters of conductor `8`, and three effective charges `[P]` / `[D]` / `[C]`
+
+*Working directly on the rigidity statement of §11, after the descent through the full orbits (main draft §3, §F10, §F18). `U` is the set of
+`n_1` unpaired error nodes, chiral, no two in one Klein class; `z_u = e^{iθ_u}` on the circle, `y_u = 2\cos θ_u`; `p_k(U) = Σ_uz_u^k`; the four holes
+are the corners `ζ_8^j`, `j ∈ \{1, 3, 5, 7\}`, of the hole square.*
+
+- **The four hole potentials and the square's characters** `[P]`. Put `ψ_j := Σ_u\log(ζ_8^j − z_u)`, the potential of the unpaired charge at
+  corner `j`. Expanding the logarithm, `ψ_j = \text{const} − Σ_{k≥1}ζ_8^{−jk}p_k(U)/k`. Under the rotation group of the square the four
+  values `(ψ_1, ψ_3, ψ_5, ψ_7)` split into mass, two dipoles and the `d_{xy}` quadrupole, and these are exactly the four Dirichlet
+  characters modulo `8` acting on the index `k`: the mass sees `k ≡ 0 \pmod 4`, the quadrupole `k ≡ 2 \pmod 4`, and the two dipoles the odd `k`
+  through the two real primitive characters of conductor `8`,
+  > `ψ_1 + ψ_7 − ψ_3 − ψ_5 = −2\sqrt2\;Σ_{k\ \rm odd}χ_8(k)\,p_k(U)/k`, `ψ_5 + ψ_7 − ψ_1 − ψ_3 = −2\sqrt2\;Σ_{k\ \rm odd}χ_{−8}(k)\,p_k(U)/k`,
+  
+  with `χ_8` the character of `\mathbb Q(\sqrt2)` (`+1` at `±1`, `−1` at `±3` mod `8`) and `χ_{−8}` that of `\mathbb Q(\sqrt{−2})`. **The Pell ratio is the
+  exponential of a twisted `L`-series of the configuration:** `λ(U) = F_U(\sqrt2)/F_U(−\sqrt2) = c_1c_7/(c_3c_5) = \exp\big(−2\sqrt2\,L(U, χ_8)\big)` with
+  `L(U, χ) := Σ_{k\ \rm odd}χ(k)p_k(U)/k`, and the quarter-turned configuration has `λ(iU) = \exp(−2\sqrt2\,i\,L(U, χ_{−8}))`, because
+  `i^k χ_8(k) = i\,χ_{−8}(k)` for odd `k`. The `\sqrt2` of the Pell vector is the Gauss sum of `χ_8`; the holes' pairing by real part reads `χ_8`,
+  by imaginary part `χ_{−8}`; the certificate's own `d_{xy}` symmetry is the fourth character.
+- **The certificate ratio is a Möbius function of the Pell ratio** `[P]`. With `(a, b)` the Pell vector, `ρ := a/b = (λ − 1)/(\sqrt2(λ + 1))`, and
+  `e_1, e_2, e_3` the elementary symmetric functions of the `y_u`,
+  > `R(U) = Q_2/Q_1 = (e_2 + e_3ρ)/(1 + e_1ρ)`,
+  
+  since `Q_1 = b + e_1a` and `Q_2 = e_2b + e_3a` (§F-trace framing, 2026-10-09). So `R` depends on the configuration through its **first
+  three moments** and through **one twisted `L`-value**. The certificate condition after the descent is `R(U) + R(iU) = −2(n_1 − 1)`.
+- **Reading: three effective charges** `[D]`. The first three moments `e_1, e_2, e_3` determine a unique configuration `V` of three charges
+  (Newton). The relation says: the dipole fields of `U` at the hole square, read through `χ_8` and `χ_{−8}`, are those that three charges with
+  the same first three moments would produce. **`U` lies on the wall iff, as seen from the four holes in the two dipole channels, it is
+  indistinguishable from its own three-charge effective configuration.** This is why the certificate vanishes identically for `n_1 ≤ 3`
+  (`G_{≤3} ≡ 0`: three charges are their own effective configuration), why an antipodal pair is invisible (it has no odd moments and no
+  dipole potential), and why mirror sets are forced zeros (both sides vanish by symmetry). The rigidity statement becomes:
+  > **Non-reducibility.** *No chiral antipode-free torsion configuration of `n_1 ≥ 5` points is hole-square-equivalent to three charges.*
+- **What the smooth domain can attack in this form** `[D]`. The difference between `U` and its effective `V` at the hole square is the tail of the
+  twisted series: `Σ_{k\ \rm odd,\ k ≥ 5}χ(k)\,(p_k(U) − p_k(V))/k`, for `χ = χ_8` and `χ_{−8}` (the first three moments agree by construction, and
+  `k = 4` is invisible to the dipoles). The moments of `V` obey a linear recurrence of order three, so their generating function is a rational
+  function of degree three, and the tail is the error of a degree-three Padé-type approximant to the generating function of `U` evaluated at
+  the hole corners: Hermite's error formula gives it as a contour integral of `∏_v(w − z_v)/∏_u(w − z_u)` against the kernel of the hole. The
+  moments of `U` are sums of `2`-power roots of unity: bounded and, for admissible `U`, never conspiring to an exact relation except an
+  antipodal one. The three effective points `z_v` are algebraic over `\mathbb Z[ζ]` of degree at most three and are not torsion in general. So
+  the rigidity statement is the assertion that a torsion tail and a cubic-recurrence tail are never equal at the two hole channels. The smooth
+  domain supplies the error formula and the growth of both tails; torsion supplies the exactness through antipodal balance; the two meet in
+  the valuation of the Padé error at the holes.
+- **Status.** The decomposition into the four characters, the `L`-series form of the Pell ratio and the Möbius form of `R` are identities. The
+  three-charge reading is exact. Non-reducibility is the rigidity statement itself, now with a classical shape (a Padé error at two points
+  never vanishing), and it is not proved. **The prize is not proved.**
+
 *Status: toolkit and programme. Nothing here changes an open link. **The prize is not proved.***
