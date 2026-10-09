@@ -286,4 +286,29 @@ discussion note §26 with one layer added. The reasons are structural and are re
   and that this does not stack beyond one carry. Everything in (1)–(3) is established; (4) is the crux in its minimal form, and no route that
   uses only smooth properties can replace it, for the reasons above. **The prize is not proved.**
 
+## 15. Truncation by enumeration: what the two places allow `[P]` / `[D]`
+
+- **Archimedean truncation has no dominant term.** The level-`n` value is `T_K(π/n) = Σ_mα_me^{imπ/n}`, a sum of unit-modulus phasors; the
+  wrapped counts are `u_e = Σ_ℓα_{e+2nℓ}` (Poisson). Every term has the same size, so no inequality isolates one of them. The uniform
+  archimedean inequalities available are Parseval and Erdős–Turán, statements about magnitudes of moments; and the content of a nonzero
+  integer vector is at most `\log_2` of its sup norm, which bounds the depth of a *nonzero* certificate (`c ≤ \log_2‖Φ_N‖_1`, of order `N`) but cannot
+  exclude the zero vector. Trigonometric enumeration (Parseval on the clock) expresses the binomial moments `B_j = Σ_ec_e\binom ej` of the stage-`0`
+  vector as explicit combinations of the twins `T_K(cπ/n)` with square-wave kernels: exact identities, no valuations.
+- **`2`-adic truncation is an enumeration in which the largest term wins.** `v(Σt) ≥ \min v(t)`, with equality unless the minimum is attained
+  more than once. Enumerating the committees by energy level `ℓ = E(S)`: each level's partial sum has valuation `ℓ` exactly when its count is
+  odd, and more when even. So `v(G) ≥ E_{\min}` for free (the lower bound), `v(G) = E_{\min}` when the cheapest level has odd count (the parity
+  law), and in general `v(G)` is read from the first odd level corrected by *resonances*: an even level whose excess lands exactly on another
+  level cancels with it, by the residue field, and pushes deeper. The digit rule (§F3, Theorem B) is the exact bookkeeping of these resonances.
+  The enumeration is therefore exact and algorithmic, not a closed form, and the one inequality it lacks is the upper bound on the excess.
+- **The geometric-series inequality, conditional.** Resolving a resonance costs one chord of the scale at which the tied committees differ;
+  chords halve along the tree; so if at most `d` resolutions occur at each scale, the total excess is at most `d` times a geometric series,
+  `≤ 2d·ν_{\max}`, which is at most `d` carries for admissible sets. This is the inequality asked for, and it rests on the two lemmas of §F20:
+  resolutions descend the tree and number at most the window's dimension per scale (the unit Wronskian), and accidental ties are counted by
+  the window and cost at most one carry each (the torsion gap). The ultrametric supplies the convergence of the series; it does not supply the
+  multiplicities.
+- **Is it easier `2`-adically? Yes, in a precise sense.** At `2` the truncation is a maximum, the whole difficulty is concentrated in ties, and ties
+  are forced by the residue field, so they are structured and countable. Archimedeanly there are no ties but also no dominance, so there is nothing
+  to enumerate. Chebotarev at prime order is the case where the maximum has no ties at all because the factorials are units. **The prize is not
+  proved.**
+
 *Status: toolkit and programme. Nothing here changes an open link. **The prize is not proved.***
