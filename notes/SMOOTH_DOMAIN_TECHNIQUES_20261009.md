@@ -621,4 +621,39 @@ levels and rotating `L`'s class by `u`, `v(u − 1) = ν_0`, `u ∈ F`; `x_0 ∈
   and the statistical half is the question whether the odd part of the resultant is equidistributed modulo `p` over the admissible shapes. **The prize
   is not proved.**
 
+## 24. The fundamental question of the programme `[D]`
+
+*A synthesis, written as the author's considered view after the twenty-three sections above and the framework note.*
+
+Every object in the programme is a feature of one dynamical system, angle doubling on the circle, the quadratic Chebyshev map. The dyadic
+grid is the backward orbit of its fixed point. The hole polygon of generation `s` is the `s`-th backward image of its critical point. The chiral
+class is a sheet of the iterated covering. The Galois group is the deck group. The certificate is the character of the deck group of the hole
+generation, a spin character in Schur's sense, equal to the Weyl denominator when the number of points equals the window and to a genuine
+character beyond. The prime `2` is the degree of the map, and that is why the tree is binary, the residue field has one nonzero element, the tower
+is quadratic and the only relation among the roots is the antipode. The smooth circle is the generic fibre, where everything is simple because a
+covering is a covering; the prize prime is the étale fibre, where the circle survives as a set and nothing is forced; `2` is the connected fibre,
+where the circle collapses to its identity and every degeneracy that symmetry can force is forced.
+
+The fundamental question is therefore a question about **intersections between two dynamically defined objects**: the zero set of the character of
+the covering, and the backward orbit of the critical point. In the language of arithmetic dynamics it is an unlikely-intersection problem, a
+dynamical Manin–Mumford statement for the squaring map in which the subvariety is itself cut out by the dynamics. The forced intersections are
+known and are the symmetries of the fold: antipodal pairs, which are the fibres of one fold (the merge law), and mirror configurations, which are
+the reflections of the deck group (Curie). The programme conjectures that these are the only intersections, and it needs this **uniformly in the
+number of points**, at the critical dimension where the count of integer conditions equals the count of free positions, which is exactly where the
+per-variety theorems of Laurent and Zhang stop.
+
+Read from the ramified prime, the same question is this: **can degeneracies that the connected fibre forces locally at every scale accumulate into
+an exact zero at a torsion point that the symmetry of the covering does not force?** Every tie in the committee sum is a symmetry of the tree at
+some scale; every resolution of a tie costs the chord of that scale and is itself a symmetry statement one scale deeper; admissibility denies the
+one symmetry that remains at the last scale, the level turn. The conjecture is that forced local degeneracy never sums to global exact
+symmetry. That is Curie's principle made exact for one character of one covering at the torsion points of its own dynamics.
+
+Why this is the right question and not merely a restatement: it says what the proof must use and what it may not. It may not use smooth
+properties alone, because the wall exists and torsion points have no height to repel them from it (§22). It may not use the étale prime, where
+nothing is forced and the question is a count (§23). It must use the connected prime, where the structure is forced and therefore countable, and it
+must use the one fact torsion adds, that vanishing is antipodal balance. The theorems that fit this description already exist for a single centre
+(Frenkel's proof of Chebotarev) and for a single scale (the swap law, the charge formula of §20); the question is their composition across scales,
+which is the renormalisation of the covering with the cascade lemma as its only open step (§17, §20, §21). If the programme succeeds, the theorem
+it proves is a uniform dynamical Manin–Mumford theorem for the simplest chaotic map, and the prize is a corollary. **The prize is not proved.**
+
 *Status: toolkit and programme. Nothing here changes an open link. **The prize is not proved.***
