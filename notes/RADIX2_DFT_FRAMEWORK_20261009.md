@@ -1529,5 +1529,43 @@ coordinates (`e_j` has degree `−j` in `ζ`, `b` degree `−N`, `a` degree `−
 configuration `[C]`. The missing theorem is then entirely about the deeper layers: the first broken pair against the energy (§30), i.e.
 the deeper digits against the universal Pascal injections (§32). **The prize is not proved.**
 
+## 34. Phase and scale: "mod `π`" and "mod `e`", and how the fold wraps one into the other `[P]` elementary / `[D]`
+
+**The two coordinates.** Archimedean polar form `z = e^{s}·e^{iφ}`: a scale `s = log|z|` (measured in `e`-folds, "mod `e`" is `s mod 1`) and a
+phase `φ` ("mod `π`": angles modulo the half turn, the resolution at which the sign is invisible). They are independent: the plane is a
+cylinder `R × S¹`, the phase wraps and the scale does not. The `2`-adic form `x = π^{v}·u`: a depth `v` (scale: turns are factors of `2`,
+"mod `2`" is depth modulo one turn) and a unit `u` (phase: the digits after the first; "mod `π`" is reduction modulo the uniformiser, the
+first digit, the residue field `F_2` where every point of the circle is `1`). They are *not* independent: `π^n = −2·unit` (the helix) says
+that `n` steps of phase-depth are one factor of scale together with the sign. The `2`-adic world has one coordinate, the digit string;
+scale is the position of its first `1`, phase is everything after.
+
+**Where they meet.** In both worlds the two coordinates meet at `−1`: archimedean, `e^{iπ} = −1`, the half turn of phase is the sign of the
+scale; `2`-adic, `(1 + π)^n = −1`, `n` phase steps are one turn with the sign. The fold unit is the junction of phase and scale (§28), and
+the gear ratio of the junction is the radix.
+
+**How the fold transforms them** `[P]`. Squaring:
+- archimedean: `(s, φ) ↦ (2s, 2φ mod 2π)`: scale doubles without wrapping, phase doubles and wraps, forgetting the half turn (`φ` and
+  `φ + π` have the same double): the sign is the kernel;
+- `2`-adic: `(v, u) ↦ (2v, u²)`: depth doubles in absolute units (conserved in level units, §23), and the unit squares,
+  `u = ±(1 + πa) ↦ 1 + 2πa + π²a²`: the sign is forgotten (the same kernel), the first phase digit `a` moves to depth two (Frobenius: digit
+  positions double), and the cross term `2πa` is a *carry into the next turn*. That carry is the wrap of the scale coordinate, which the
+  archimedean world does not have: because `2 = π^n·unit`, phase digits that overflow become a scale digit. In level units, the depth of
+  a chord is conserved and its digit pattern is Frobenius-shifted; in absolute units every digit moves one octave down the helix.
+
+**The exact law of the wrap: the trace** `[P]` (§30). The half-turn trace `1 + σ` is the fold's projection. Archimedean: `f(φ) + f(φ + π) = 2·(even
+harmonics of f)`, the trace folds the frequency index modulo two and produces the factor `2`. `2`-adic, in the depth variable `u` of the
+level-`n` field: `(Tr f)_m / 2 ≡ f_m + f_{m+1} mod (1 + i)` at even `m`, zero at odd `m`: the trace folds the *depth digits in adjacent pairs*
+and produces the factor `2`. The two are Pontryagin dual (the sign character on frequency is depth parity to first order, §30). Reading the
+`2`-adic law as the wrap: two adjacent "mod `π`" digits are added; if both are `1` their sum is `2`, one "mod `e`" unit, a carry into the next
+half-turn layer; if one is `1` the sum is a unit digit at that depth and the carry chain stops. So **"mod `π`" wraps into "mod `2`" exactly
+through the digit-fold identity: pairs of phase digits become scale carries**, and the depth of the certificate (§30) is the position of the
+first pair that does not wrap.
+
+**In the problem.** Modulo `π` the configuration collapses to the point `1` (the end of time, §23); modulo `π²` the real coordinates vanish
+(`v(η) = 2`); the hole field sits at depth `4`; the Pell coordinates have depth in the tens; the trace channel of the Pell product is where
+the adjacent-digit wraps are read, and the certificate is one turn (the factor `2` of the trace: "mod `e`" made visible) plus the position
+of the first non-wrapping pair ("mod `π`" read to the first failure). The content of the Pell product is its accumulated scale, its digit
+pattern its phase; the fold carries phase into scale one pair at a time. **The prize is not proved.**
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
