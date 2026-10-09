@@ -208,4 +208,43 @@ are the corners `ζ_8^j`, `j ∈ \{1, 3, 5, 7\}`, of the hole square.*
   three-charge reading is exact. Non-reducibility is the rigidity statement itself, now with a classical shape (a Padé error at two points
   never vanishing), and it is not proved. **The prize is not proved.**
 
+## 13. The non-reducibility proof, attempted: the plane of the hole square and the four-corner trace `[P]` identities / `[D]` / `[C]`
+
+*Attempting the rigidity statement of §12 directly. The unpaired configuration is placed in the plane of the hole square, where every
+quantity of the certificate is a projection.*
+
+- **The plane** `[P]`. Write each unpaired point as `w_u = 2e^{−iθ_u} = (y_u, y'_u)` with `y_u = 2\cos θ_u`, `y'_u = −2\sin θ_u`: the configuration
+  lies on the circle of radius `2`, the four holes are the corners `(±\sqrt2, ±\sqrt2)` of the inscribed square, and the quarter turn is the
+  rotation of the plane by a right angle. **Admissibility is the statement that the `n_1` points have pairwise distinct `|y_u|`** (equivalently
+  distinct `|y'_u|`): two points with the same `|y|` are related by an axis reflection, i.e. lie in one Klein class. So the `x`-locator
+  `F(Y) = ∏(Y − y_u)` has roots of distinct absolute value, and the folded locator `∏(C − y_u^2)` has simple roots: the fold has no collisions.
+- **Everything is a projection** `[P]`. The Pell vector of `U` is `(F(\sqrt2), F(−\sqrt2))`, the products of the `x`-distances from the points to the
+  two hole *columns*; the Pell vector of `iU` is the same for the `y`-projection and the two hole *rows*. The point matrices of the Pell ladder
+  `(a, b) ↦ (b − ya, 2a − yb)` are diagonal in the hole basis with eigenvalues `±\sqrt2 − y` and determinant `y^2 − 2 = 2\cos 2θ`, the hole factor
+  `c`: the campaign's `∏c` is the determinant of the product of point matrices. The certificate is the bilinear pairing of the two projected
+  Pell vectors through the moment matrix,
+  > `G = π(U)^T\,E^T M\,E'\,π(iU)`, `E = \begin{pmatrix}1 & e_1\\ e_2 & e_3\end{pmatrix}`, `M = \begin{pmatrix}2(n_1−1) & 1\\ 1 & 0\end{pmatrix}`,
+  
+  so `G = 0` says the `y`-projected Pell vector is `B`-orthogonal to the `x`-projected one, `B = E^TME'`.
+- **The four-corner expansion** `[P]`. In the hole basis the pairing becomes a sum over the four corners `(s\sqrt2, t\sqrt2)`:
+  > `G = \tfrac18 Σ_{s,t=±}\;\tilde L_s(U)\,\tilde L'_t(iU)\;\big[\,2(|p_1|^2 − 1)\; −\; s_{21}(y)/(\sqrt2 s + e_1)\; −\; s_{21}(y')/(\sqrt2 t + e'_1)\,\big]`,
+  
+  where `\tilde L_s = ∏_{u ∈ U ∪ \{−e_1\}}(s\sqrt2 − y_u)` is the `x`-locator of the configuration *centred* by its virtual point `−e_1` (so that
+  `Σy = 0`), `\tilde L'_t` the same for the `y`-projection, `|p_1|^2 − 1 = E_2` the dipole energy of the discussion note §35, and
+  `s_{21} = e_1e_2 − e_3 = (p_1^3 − p_3)/3` the cube identity of §19.4 and §29. The product `\tilde L_s\tilde L'_t` is, up to the virtual points, the
+  product over the configuration of the areas of the axis-parallel rectangles spanned by each point and the corner `(s\sqrt2, t\sqrt2)`. The four
+  corners are the Galois orbit of `\mathbb Q(ζ_8)`, so **the certificate is the trace over the hole square's Galois group of a single corner
+  term**: the centred rectangle-area product at one corner, weighted by the dipole energy and the two cube identities.
+- **The base `n_1 = 5`** `[P]`. The four-corner trace collapses to the product of the ten antichords times `∏c` (the five-point theorem), the
+  one case where a trace of corner terms is a product.
+- **Where the attempt stands** `[C]`. All four corner terms have the same valuation to leading order, because every chord from a chiral point to
+  a hole has valuation `1`: the four-way tie is forced by the square's symmetry, exactly as the tree's siblings force the committee ties. The
+  tie is decided by the coefficients, `E_2` and the two cube identities, which are the first two tie-breaking quantities of the campaign (the
+  dipole energy and `s_{21}`), and then by the second digits of the centred locators, which are the jets. So non-reducibility reduces, in
+  this form, to: **the trace over the four corners of the centred rectangle-area products, weighted by `2E_2 − s_{21}/(\sqrt2s + e_1) − s'_{21}/(\sqrt2t + e'_1)`,
+  never vanishes at a chiral torsion configuration with distinct `|y_u|`.** Real analysis cannot decide it (the wall exists); the
+  half-turn and quarter-turn symmetries are already used (half turn automatic, quarter turn is the descent). What is gained is a form in
+  which the forced tie is the Galois symmetry of the hole square and the deciding quantities are the dipole energy and the cube identity, both
+  of which have closed forms in the power sums. **The prize is not proved.**
+
 *Status: toolkit and programme. Nothing here changes an open link. **The prize is not proved.***
