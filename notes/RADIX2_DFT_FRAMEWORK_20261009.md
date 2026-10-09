@@ -1694,5 +1694,55 @@ and the Pell direction `√2` is tied to the Galois generator `5` for this reaso
 `(Z/2^j)^×` are no longer quadratic, so the chiralities stop at three: the class tower `1 mod 4, 8, 16, …` (§31) continues as digits but only
 its first two digits are signs. **The prize is not proved.**
 
+## 38. The fold between sine and cosine; mod `i`, `2i`, `−1`; mod `3`, `5`, `7` `[P]` elementary / classical / `[D]`
+
+**The fold connects sine and cosine by the double angle, which is complex squaring** `[P]`. `(cos θ + i sin θ)² = (cos²θ − sin²θ) + i(2 sin θ cos θ)`:
+the approximation channel of the fold is `cos 2θ = cos²θ − sin²θ`, a difference of squares, and the detail channel is `sin 2θ = 2 sin θ cos θ`,
+the cross term carrying the factor `2`, one turn. In the problem's variables, `η = x + 1/x = 2cos θ` and `τη = i(x − 1/x) = −2 sin θ`:
+
+`η² = η_n + 2`,  `(τη)² = 2 − η_n`,  `η² + (τη)² = 4`,  `η·τη = −2·(τ_nη_n)/…` (the cross term is one turn deep),
+
+with `η_n = ζ_n^k + ζ_n^{−k}` the real coordinate one rung down. The half-angle formulas `cos²θ = (1 + cos 2θ)/2`, `sin²θ = (1 − cos 2θ)/2` are
+these identities, and the constant `2` is the carry: the square of a coordinate at one rung is the coordinate at the next rung plus one
+turn. `2`-adically, cosine and sine are nearly equal (`i ≡ 1` modulo the half-unit): `v(η − τη) = n/2 + 2`, so the two coordinates agree to
+half a turn and their squares to a full turn, which is why the difference of squares `η² − (τη)² = 2η_n` is one turn deeper than either square.
+The fold squares the symmetry too: `τ² = σ`, so the quarter turn that exchanges cosine and sine at one rung becomes the sign at the next:
+the cosine/sine chirality of §37 is what the fold turns into the fold unit. Cosine is the trace of `x` under reflection and `i`·sine the
+anti-trace, so cosine and sine are the two channels of the *reflection* fold, while even and odd frequency are the channels of the
+*half-turn* fold; the identity `(x + 1/x)² = (x² + 1/x²) + 2` is how the two folds compose, with the `2` as the carry.
+
+**The Pell norm identity is the fold** `[P]`. Since `η² − 2 = x² + 1/x²` exactly, the Pell norm is
+
+`b² − 2a² = ∏_i (η_i² − 2) = ∏_i η_i^{(n)} = e_N(folded configuration)`,
+
+the top symmetric function of the configuration one rung down, of depth `4N` (each folded coordinate has depth `4`): the hole term of the
+energy formula is the depth of the Pell norm. The Pell value `P = ∏(√2 − η_i)` is thus a square root of the folded `e_N` in `Q(√2)`, a half
+step down the helix, exactly as `√2` is the half step from `1` to `2`. (This sharpens §36, where the identity was used only as a constraint
+on `(a, b)`.)
+
+**Mod `i`, `2i`, `−1`** `[P]`. Two readings, both exact.
+- *As ideals*: `(i) = (−1) = (1)`, units, no reduction; `(1 + i)` is the half-unit, half a turn, residue field `F_2`; `(2i) = (2)`, one turn,
+  `Z[ζ]/2 = F_2[T]/(T^n)`, the fat point of §22 where all parity structure (Sierpinski, pairing, digit-fold) lives.
+- *As symmetries*: "mod `−1`" identifies `x` with `−x`, the half turn, one rung down (`Q(ζ_n)`, frequencies modulo `n`, the fold); "mod `i`"
+  identifies `x` with `ix`, the quarter turn, two rungs down (`Q(ζ_{n/2})`, the `τ`-fixed field in which the certificate's non-unit part lives,
+  §25); "mod `2i`": `2i = (1 + i)²` is the square of the half-unit, so it is one turn, and the sign in it is invisible.
+
+**Mod `3`, `5`, `7`** `[P]` classical. An odd prime `q` is unramified in the tower; its Frobenius is the Galois rotation `ζ ↦ ζ^q`, so "mod `q`"
+is a snapshot in which the twins are grouped into Frobenius orbits of size the order of `q` modulo `2n`, and the configuration is seen
+modulo the rotation by `q`. The first three odd primes represent the three nontrivial classes modulo `8`, i.e. the three nontrivial elements
+of the Klein group of §37, and each keeps exactly one of the three chiralities `i`, `√2`, `√−2`:
+| `q` | `q mod 8` | `χ_{−4}` (`i`) | `χ_8` (`√2`) | `χ_{−8}` (`√−2`) | what survives |
+|---|---|---|---|---|---|
+| `3` | `3` | `−` | `−` | `+` | `√−2 ≡ 1`; `i` and `√2` need `F_9` |
+| `5` | `5` | `+` | `−` | `−` | `i ≡ 2`; Frobenius is the Galois generator, each chiral class one orbit |
+| `7` | `7` | `−` | `+` | `−` | `√2 ≡ 3`; Frobenius is conjugation-like, the real direction survives |
+| `p ≡ 1 mod 2n` | `1` | `+` | `+` | `+` | everything: the full snapshot of §28 |
+Mod `5` is the Galois circle itself: the Frobenius at `5` is the clockwise step `s ↦ s + 1` of §31, the chiral points form a single orbit, and
+the quarter turn exists as the residue `2`. Mod `7` the Pell direction survives and the quarter turn does not. Mod `3` only the product
+chirality survives. Odd moduli also mark where the radix-2 smoothness would end: a conductor divisible by `3` admits the triangle relation
+`1 + ω + ω² = 0`, the first vanishing sum beyond the antipodal one (§24), and tame ramification with depths in thirds (§27); the prize's
+tower has none of this, so odd primes enter only as snapshots with a Galois rotation for Frobenius, never as depth. **The prize is not
+proved.**
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
