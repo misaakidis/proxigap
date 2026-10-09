@@ -2047,5 +2047,47 @@ energy allows** — the number of times it can be inverse-folded (written as a s
 cheapest committee's digits plus one turn. That bound is what remains unproved; the automaton makes the statement finite and local, and
 the census at conductor `256` (toolkit §32) is its exhaustive check at the prize's horizon for five points. **The prize is not proved.**
 
+## 46. The series of accidents and committees and its number-theoretic counterpart; leaves and root; the fold plane as the diagonal product `[P]` classical / `[D]`
+
+**The two series.** There are two power series in the fold plane, and both have classical names.
+- *The committee series by depth* is the Iwasawa element `F_k(T) = Φ_N((1 + T)^{k_i})` (§22): its coefficients collect the committee terms by
+  depth, its zeros in the disc are the accidents, its Weierstrass content and degree are the content and order of the certificate. The
+  number-theoretic counterpart is the **characteristic power series of a Galois module** in Iwasawa theory, the `p`-adic `L`-function
+  (Kubota–Leopoldt, toolkit §31), the characteristic series of the symmetry group `Γ = 1 + 4Z_2` acting on the tower. In Mazur's dictionary
+  of primes and knots the cyclotomic `Z_2`-tower is the infinite cyclic cover of a knot complement and this series is the **Alexander
+  polynomial**: the characteristic polynomial of the deck transformation, i.e. of the symmetry, on the cover's homology. Zeros at roots of
+  unity are torsion in the finite covers; here, accidents at finite levels. The series of accidents is the characteristic series of the
+  symmetry.
+- *The series of torsion sites* is the **Artin–Mazur (Lefschetz) zeta function of the fold.** The doubling map has `2^m − 1` fixed points of
+  `f^m`, so `ζ_f(t) = exp Σ (2^m − 1) t^m/m = (1 − t)/(1 − 2t)`: rational, with the geometric series `1/(1 − 2t) = Σ 2^m t^m` as its only pole.
+  Its periodic points are the roots of unity of *odd* order (`z^{2^m − 1} = 1`): the symmetry direction, the odd overtones (§23). Its
+  preperiodic points, the roots of unity of `2`-power order, are the backward orbit of the fixed point `1`: the sites of all accidents, the
+  hole tree (§42), the nested radicals (§44), counted level by level by `Σ 2^j t^j = 1/(1 − 2t)`, the **Euler factor at the prime `2`**
+  (`(1 − 2^{−s})^{−1}` with `t = 2^{−s}`). Summed `2`-adically to infinity (`t = 1`), it is `Σ 2^j = −1`: the fold unit (§28), the Euler factor
+  `(1 − 2)^{−1}` at `s = −1`. The geometric-series thesis is this line: the whole backward tree of the fold weighs minus one, and the
+  truncation at the horizon weighs `2n − 1 ≡ −1`, the aliasing sign.
+
+**Leaves and root: the two decimations are the two ends of the digit string** `[P]` classical / `[D]`. Decimation in time splits on the *least*
+significant bit of the index (even and odd samples: the leaves of the binary tree, combined first) and outputs in bit-reversed order;
+decimation in frequency splits on the *most* significant bit (first half against second half: the root). In the framework these are the
+tree induction (subfield tower, squaring, §18) and the fold induction (quotient flag, aliasing). Pontryagin duality exchanges them: time's
+LSB is frequency's MSB, which is exactly why the FFT's natural output is bit-reversed, and why the forward transform in one decimation
+composed with the inverse in the other needs no reordering. The inverse transform is the forward one with the index negated, and `−e` in
+binary is two's complement, every bit flipped plus a carry started at the LSB and run to the MSB (§28): so the intuition is exact in this
+form, the forward transform reads the digits, the inverse rebuilds them from the leaf by a carry chain to the root. On the depth axis the
+same two ends are the finest digit (position one, the horizon) and the turn (content); the Sierpinski matrix (§21) treats all bits alike,
+so no reversal appears there.
+
+**The fold plane is the product of the other two planes** `[P]`. The three quadratic subfields of §37 over the real field one rung down have
+discriminants `d_1 = η_n² − 4` (the even plane, `ζ_n`), `d_2 = η_n + 2` (cosine), `d_3 = η_n − 2` (sine), with `d_1 = d_2 d_3`: the fold plane's
+direction is the product of the cosine direction and the sine direction, `ζ_n − ζ_n^{−1} = (ζ + ζ^{−1})(ζ − ζ^{−1})`, the double-angle formula
+`sin 2θ = 2 sin θ cos θ` (§38). The same relation holds for the characters (`χ_{−8} = χ_{−4}·χ_8` at the bottom rung) and in the Klein group
+(`σ = c·(σc)`: the half turn is the reflection times the antipodal reflection): each of the three planes is the product of the other two.
+And "diagonal" is the right word: the fold is the diagonal of multiplication, `z² = z·z`, so the fold plane is the symmetric square of the
+frequency plane: in the coordinates `(cos θ, sin θ)` its two channels are the quadratic monomials `cos² − sin²` and `2 cos·sin`, the
+diagonal and the off-diagonal of the product `(cos + i sin)(cos + i sin)`. One rung down, the even channel is what survives the fold and the
+odd channel is the cross term carrying the factor two, the carry (§38). The Galois plane (the logarithmic coordinate `s`) is not one of the
+three; it is the symmetry that acts on all of them, by translation. **The prize is not proved.**
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
