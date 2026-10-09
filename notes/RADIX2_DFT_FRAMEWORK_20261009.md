@@ -661,5 +661,36 @@ hole-free certificate; `m = 2^s + 1` is the natural alphabet of the reflection p
   theorem; the `p`-adic half is a count. In the eigenbasis the theorem says: the wound counts of an admissible configuration always
   have a primitive component. In the clock basis it says: they are never half-turn symmetric. These are the same sentence.
 
+## 17. Constraints on a simple proof `[D]`, from two facts already banked
+
+- **Any proof must use that `ζ` is a root of unity.** The Galois lane's exhaustive census at horizon `64` (`REFL4_WHAT_TO_PROVE`,
+  correction of 2026-10-04; Lucas note L9) found admissible configurations whose one-variable certificate `g_K(t)` has roots **on the
+  horizon circle** `v(t − 1) = 1/n`, not at roots of unity, and none of them is a certificate. So the smooth statement "no zero of `g_K`
+  on the prize circle" is false, and every argument that treats `ζ_{2n}` as a generic point of its `2`-adic circle (Newton polygon
+  alone, Gauss norm alone, the ultrametric inequality alone, Mahler measure, level-free valuations) cannot finish. The proof must use
+  the one extra fact torsion provides: a vanishing sum of `2`-power roots of unity with integer weights is antipodally balanced
+  (Lam–Leung). In the language of §1, the proof is about the integer vector of wound counts on the clock, and the `2`-adic machinery is
+  only the instrument that measures its near-symmetry.
+- **The elegant prime-order proof exists and fails at `2` for exactly our reason.** At prime order Tao's uncertainty principle,
+  `|\mathrm{supp} f| + |\mathrm{supp}\hat f| ≥ p + 1`, is equivalent to Chebotarev's theorem that every DFT minor is nonzero, and it is proved
+  in a few lines. A function supported on the corners `≡ 2 \pmod 4`, as the wound counts are, has support at most a quarter of the clock, so
+  at prime order its transform could not vanish on half the frequencies and the analogue of (Core₂) would be immediate. At `2`-power order
+  the uncertainty principle (Meshulam's form) has extremal functions that are indicators of subgroup cosets, i.e. functions periodic under
+  a subgroup, and periodicity under the half turn is antipodal balance. So (Core₂) is a **restricted uncertainty principle**: the wound
+  counts of an admissible configuration never belong to the extremal class. Any simple proof is a proof that configurations without Klein
+  coincidences cannot produce subgroup-periodic wound counts, which is a statement about the map from configurations to counts, not about
+  Fourier analysis in general.
+- **The simplest exact form of what is left.** By §13 and §15 the certificate for `N` points is `P_{321}(X')` times a monic quartic in the
+  last point whose constant term is a unit and whose other coefficients are small; by §3 Theorem C the valuation of any such object is
+  content plus the Lucas order of its odd pattern; by the parity law the content and the pattern are those of the cheapest committees
+  whenever their number is odd. The single statement that no simple argument has yet produced is that **when the number of cheapest
+  committees is even, the regress of ties ends before the wound counts become half-turn symmetric**, uniformly in `N`. Every framing of this
+  note (butterfly, zonotopes, branching, virtual antipodes, eigenbasis) restates it; none removes it.
+- **What to try that is cheap and in the spirit of a simple proof.** Search the exhaustive censuses (`n = 32`, all `2816` admissible sets
+  with `N = 5, 7`; the `N = 5` slice at `n = 64`) for a *single integer statistic* of the wound counts that is never antipodally balanced: a
+  corner, a coset sum, a binomial moment of fixed small order, a Dirichlet-character moment of fixed conductor. If one exists at every
+  level with a level-free description, it is the candidate for the one-line proof; if none exists below the carry, that is the proof that
+  the second digit is unavoidable. **The prize is not proved.**
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
