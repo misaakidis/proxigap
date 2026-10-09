@@ -229,6 +229,48 @@ All of the following are the same statement, (R′), with `c` an absolute consta
 The technique has reduced the problem to this one statement and shown where it cannot be attacked by counting (§XII), where it lives
 (§VII, §IX), and which classical theorems have its shape (Ferrero–Washington for the content, one-variable Lang–Laurent for the order).
 
+## XIII-bis. The missing theorem in words, using the smooth-domain properties `[C]`
+
+**The setting in the smooth domain.** A configuration is given at every horizon at once: points on the circle with compatible angles under
+the squaring map (a point of the solenoid), chiral, admissible at some horizon and therefore at every finer one. Its certificate is a
+single analytic function of one variable, the position on the circle measured from the collapse point, the one place where every
+torsion point of power-of-two order falls together. The cheapest five-point committee of the configuration has an energy: the number of
+torsion points met by its chords and holes.
+
+**The theorem.** *The certificate function of an admissible configuration vanishes near the collapse point exactly as often as the cheapest
+committee meets torsion, up to a bounded number of extra zeros, and never at a torsion point itself.*
+
+**The same theorem in time.** *As the horizon is refined tick by tick, the depth of the certificate grows by exactly the universal content
+per tick once the configuration is resolved; at the configuration's own horizon it exceeds the ground-state energy by at most one carry.*
+
+**The same theorem as a symmetry statement.** *A cancellation in the certificate that survives a full turn of depth would make the
+configuration symmetric under the level turn; admissibility is the absence of that symmetry; so no cancellation survives a full turn.*
+
+**Which smooth-domain properties the statement uses, and for what.**
+- *Compatibility across horizons* (the solenoid): one function serves all horizons, so "accident" means a zero of a fixed analytic
+  function on a shell, not a coincidence at one level (§VII).
+- *Linearity at infinity* (Weierstrass): the depth is linear in the level once all zeros are deep, so the only question is the count of
+  zeros near the collapse point (§VII).
+- *Energy as a torsion count* (§V): the ground state is a number of torsion points, not an estimate; the theorem compares two counts.
+- *Normality of the fold* (Frobenius is a ring map in characteristic two, §VI): the parity structure is a tensor product of identical
+  butterflies, so a tie at one scale is resolved one chord deeper by the same rule at every scale; there is no special scale.
+- *Conservation* (Noether for the half turn, §VI): depth is carried through time without loss until a collision, so the excess is created
+  only at collisions, and collisions are resolved by the merge law within one turn.
+- *The single relation* (§III): the only way two frequencies can cancel is antipodally, so the only coincidence available to the
+  certificate is the level turn itself.
+- *The torsion gap* (no root of unity is closer to `1` than one turn, with equality only for the half turn): an element that agrees with
+  its own rotation beyond one turn is equal to it. This is why the constant is one carry: approximate symmetry beyond a turn is exact
+  symmetry, and exact symmetry is excluded.
+
+**The constant.** One carry, i.e. one turn of the depth helix, i.e. the torsion gap. The census at level `32` (§19 of the framework) shows
+the excess reaching half a turn for every seven-point configuration; the theorem says it never reaches a full one.
+
+**What is proved of it.** The identities (§§I, II, IV, V, VI, IX), the linear growth at infinity (§VII), the parity case (§VIII), the
+single-tie resolution within one carry (framework §20), the exact-copy cascade for antipodal collisions (toolkit §20), and the census
+rigidity at the two smallest horizons (§19). **What is not.** That ties do not stack across generations beyond one carry, equivalently
+the forbidden-rotation hypothesis (toolkit §21): roots of the merge polynomial stay a bounded distance from roots of unity. **The prize
+is not proved.**
+
 ## XIV. How the technique is used, step by step
 
 1. Write the configuration with compatible lifts as a point of the solenoid; form the Iwasawa element `F_k` (§VII).
