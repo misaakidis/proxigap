@@ -1172,5 +1172,46 @@ trade: when the trace is shallow the norm is deep. The renormalisation question 
 of `z = q_2 σq_1` (an element of `Z[ζ_{n/2}]`) itself a fold-norm times a fold-trace one rung further down? If so the step repeats and the
 fixed point is the collapsed configuration two ticks before the end (§23). Not shown. **The prize is not proved.**
 
+## 26. The axis of the fold: depth as a binary decimal modulo one turn, and the (frequency, depth) torus `[P]` elementary / `[D]`
+
+**The axis.** Normalise the valuation so that `v(2) = 1`. Then the depth of an element of the tower is `c + θ` with `c ∈ Z` the number of
+turns (content) and `θ ∈ [0, 1)` the angle on the helix of §22: `θ = ord/n` at horizon `2n`. The angle is a binary decimal with `M` digits;
+going up one level adds one digit, going down (one fold, one tick) removes one. Over the whole tower the angles are exactly the dyadic
+rationals, dense in `[0, 1)`: the valuation group of `Q_2(ζ_{2^∞})` is `Z[1/2]`. Odd denominators do not occur: roots of unity of odd order
+are unramified at `2`, so they carry symmetry (Galois) and no depth. "Mod 1" is "modulo one turn", i.e. modulo one factor of `2`; the
+integer part is content, the fractional part is the angle. The radix-2 of the fold is the binary expansion of depth.
+
+**The half-unit, and why `i` and `√2` look alike.** The elements `i − 1` and `√2 = ζ_8 + ζ_8^{−1}` both have depth `1/2`: `(i − 1)² = −2i`,
+`(√2)² = 2`. They are two bases of the same half-turn, and their ratio is the unit `ζ_8 = (1 + i)/√2`, a hole. So the holes `x⁴ = −1` are
+precisely the units that relate the quarter-turn realisation of the half-unit (the chord from `1` to the quarter-turn point) to the Pell
+realisation (the real one). Down the axis: `ζ_8 − 1` has depth `1/4`, `ζ_{16} − 1` depth `1/8`, …, and the uniformiser `π = ζ_{2n} − 1` has
+depth `1/n`, the least significant digit at the horizon. The Pell decomposition `a + b√2` is the fold decomposition of the last rung
+`Q(√2)/Q`: `a` is the whole-turn channel (depth an integer), `b√2` the half-turn channel (depth an integer plus one half); they never tie,
+which is the orthogonality of §21 at the bottom of the tower. That is why the certificate is built from Pell coordinates: they are the
+two channels of the last fold.
+
+**Where everything falls on the axis** `[P]`.
+- *Coefficients* (integers, or `Z[i]`): depth an integer, angle `0`. Coefficients contribute whole turns only, never angles: they are
+  the content.
+- *The configuration*: its points are units, depth `0`. Its pairs are the chords, and a chord is a single binary digit of depth: the pair
+  with lag `m` sits at angle `2^{v_2 m}/n = 1/(n·|m|_2)`, one digit in position `M − v_2 m`. A committee's energy is the binary sum of its
+  chords' digits, with carries: two equal chords make the next digit (`2^j + 2^j = 2^{j+1}`), which is the merge of a couple. The hole field
+  puts every chiral point at angle `4/n`, two fixed low digits.
+- *The certificate*: depth `c + θ`, `θ` the angle of the first odd fold sum. The parity-law value is one turn (the trace's `2`) plus the
+  binary sum of the cheapest committee's digits.
+- *Accidents*: carries. A tie is two terms at the same angle; their cancellation moves the certificate to the next odd digit; an
+  angle sum that passes `1` becomes a turn (order wrapping into content, §22). A content accident is a carry out of the top digit;
+  a depth accident is a carry among the decimals. The missing theorem (technique note §XIII) says the carries never run more than one
+  turn.
+
+**The torus** `[D]`. Frequency is also a binary decimal modulo one: the archimedean angle `e/2n` on the circle. So the problem lives on a
+torus with two circle coordinates, frequency angle and depth angle, both dyadic, and the fold is the doubling map on both at once: each
+tick removes the last binary digit of each. The Sierpinski pairing of §21 (`k ⊆ e`) says which depth digits a frequency digit pattern can
+feed: the fold sum at depth `k` is over the frequencies whose digit pattern contains that of `k`. The two coordinates are Pontryagin dual
+(§28) and are the two absolute values of one integer lag, `|m|_∞` on the frequency circle and `|m|_2` on the depth circle; the lags that
+are pure powers of two are the self-dual ones, one digit in each coordinate. The prize prime sees the frequency circle whole (all its
+points are twins) and the depth circle flat (every chord is a unit modulo `p`): the snapshot keeps one coordinate and discards the other.
+**The prize is not proved.**
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
