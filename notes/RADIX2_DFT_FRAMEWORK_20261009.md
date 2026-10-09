@@ -339,8 +339,10 @@ coincidence. That is the sum rule in the language of this note.
   orbits) a product factor appears as a forced cancellation; the `2`-adic size of the certificate is a product phenomenon, the
   accident question is an additive one, and the committee sum is the single additive layer over a multiplicative core. Nothing
   more additive than that should be introduced.
-- For `N = 7` the unit orbits of `Φ_7` are being listed (scratch `orbits7.py`); the expectation is Weyl on a five-subset plus
-  outsider entries, which would make the unit alphabet uniform in `N` `[C]`.
+- **`N = 7`** `[T]` (scratch `orbits7.py`, about 10 min, not committed): `Φ_7` has `624` orbits and exactly `32` with unit content,
+  every one of them a hole-shifted Weyl five-pattern (`t_1 = t_5`) plus **two outsider entries from `\{+2, −2\}`**, the outsider
+  weight `2\cos 2θ = x^2 + x^{−2}` of the committee form (§32). Coefficients `2i × ` odd. So the unit alphabet is uniform in `N` `[C]`:
+  Weyl on a committee, `±2` on every outsider, which is the committee sum read mod `4`.
 
 ## 9. A proof attempt from the smooth domain, with its gap marked `[D]` / `[C]`
 
@@ -384,6 +386,34 @@ to the same Hasse order with equal total cost tie again, and that second-level d
 of §48.5. If such route ties can stack to a full carry, (R′) could fail by one carry and the argument would need the next digit.
 The exact data say they do not stack, and the symmetry test of Theorem B says a stacked tie would need the leading pattern to be
 invariant under a turn that admissibility forbids. That is the one statement to prove. **The prize is not proved.**
+
+## 10. The classical form: the certificate is the aliasing of four Chebyshev coefficients `[P]` identities, `[M]` check
+
+*Setting as in the main draft §2 and §10.1 (`DRAFT_refl4_20261002.md`): nodes `x_k = \cos θ_k`, `θ_k = (2k+1)π/2N`, the roots of
+`T_N`, `16 \mid N`, `H = N/2`; agreement set `K` of `H + 1` nodes, error set `E` its complement, `|E| = H − 1`; the sheet
+`σ = \operatorname{sign}T_H` on the nodes; `J_K` the interpolant of `σT_4` on `K`, degree `≤ H`; `K` is a certificate iff
+`J_K(c_0) = J_K(−c_0)`, `c_0 = \cos π/4` (§10.1). Scratch check `aliasing.py`; harness claim 9.*
+
+- **The sheet is a polynomial on the nodes.** `T_H(x_k) = \cos((2k+1)π/4) = ±1/\sqrt2`, so `σ = \sqrt2\,T_H` exactly on the nodes.
+- **Interpolating on `K` is interpolating on everything.** With `W_E` the error locator, `ℓ^K_x = ℓ^{\rm all}_x·W_E(x)/W_E(X)`, and
+  `σT_4W_E` vanishes on `E`, so `J_K = I[\sqrt2\,T_HT_4W_E]/W_E` with `I` the full-set interpolant of degree `≤ N − 1`.
+- **The full-set interpolant is reduction modulo `T_N`.** `F := \sqrt2\,T_HT_4W_E` has degree `N + 3`, so `I[F] = F − T_N·q` with `q`
+  a cubic. By `T_{N+j} = 2T_jT_N − T_{N−j}` and `T_HT_4 = (T_{H+4} + T_{H−4})/2`, only the four top Chebyshev coefficients
+  `w_{H−4}, …, w_{H−1}` of `W_E` overflow:
+  > `q = \tfrac{\sqrt2}{4}\big[w_{H−4} + 2w_{H−3}T_1 + 2w_{H−2}T_2 + 2w_{H−1}T_3\big]`.
+- **At the holes** `T_N = T_H = 1`, `T_4 = −1`, `T_2 = 0`, so `J_K(±c_0) = −\sqrt2 − q(±c_0)/W_E(±c_0)`, and with `P_± := W_E(±c_0)`:
+  > **certificate `⟺` `q(c_0)/P_+ = q(−c_0)/P_−` `⟺` `w_{H−4}\,(P_+ − P_−) = \sqrt2\,(w_{H−3} − w_{H−1})\,(P_+ + P_−)`.**
+  
+  Writing `P_± = b ± \sqrt2\,a` (the Pell vector of the error locator at the holes): **`w_{H−4}\,a = (w_{H−3} − w_{H−1})\,b`.**
+  `[M]` `200` random error sets at `N = 32`, relative error `< 10^{−6}` against the direct interpolant.
+- **Reading.** The level enters only as Chebyshev aliasing: four modes of degrees `N, …, N + 3` fold back onto degrees `N − 3, …, N`,
+  and `T_2(c_0) = 0` silences one of them, leaving three, the alphabet's trio. The products `P_±` are the chords from the error
+  nodes to the two deep holes, and the full polygon's product is `W_{\rm all}(±c_0) = T_N(c_0)/2^{N−1} = 2^{1−N}`, a pure power of
+  `2`: `P_±(E)·P_±(K) = 2^{1−N}`. That is the origin of the whole `2`-adic rigidity in one line. The main draft's descent (§3)
+  removes the full orbits from this relation and leaves the unpaired pairs, where `Q_1 = e_1a + b` and `Q_2 = e_3a + e_2b` are
+  the images of the two sides.
+- **Status.** The identities are `[P]`; the exact property needed is that the relation never holds for a non-even `K`, and this
+  note does not prove it. **The prize is not proved.**
 
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*

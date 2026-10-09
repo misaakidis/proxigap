@@ -23,6 +23,10 @@ Claims.
           G = 2i * sum_T m_T(X) mod 4, with m_T the monomial symmetric functions (the shadow S of the theorems note, Theta33).
           Each m_T(S) is a Vandermonde mod 2: v(m_T(S)) = E(S) for every T when E(S) < n, and then v(G) = n + E(S) + 20: the hole
           energy 20 is the forced cancellation among the 16 unit orbits (n = 128, 20 random admissible 5-sets with E < n).
+  (9) [M] Classical form (note section 10).  With K the agreement set of H + 1 Chebyshev nodes of T_N (N = 32, H = 16), sigma =
+          sign T_H = sqrt2 T_H on the nodes, J_K the interpolant of sigma T_4 on K, W_E the error locator with Chebyshev
+          coefficients w_j and P+- = W_E(+-cos pi/4):  J_K(c0) - J_K(-c0) = q(-c0)/P- - q(c0)/P+ with
+          q = (sqrt2/4)[w_{H-4} + 2 w_{H-3} T_1 + 2 w_{H-2} T_2 + 2 w_{H-1} T_3]  (100 random error sets, relative error < 1e-4).
 Runtime: about 10 s.
 """
 import itertools
@@ -304,6 +308,32 @@ def claim_7(n=32):
     return done
 
 
+def claim_9(N=32, trials=100):
+    import numpy as np
+    from numpy.polynomial import chebyshev as Ch, polynomial as Pl
+    H = N // 2
+    th = (2 * np.arange(N) + 1) * np.pi / (2 * N)
+    x = np.cos(th)
+    sigma = np.sign(np.cos(H * th))
+    assert np.allclose(sigma, np.sqrt(2) * np.cos(H * th))
+    c0 = np.cos(np.pi / 4)
+    rng = random.Random(2)
+    worst = 0.0
+    for _ in range(trials):
+        E = sorted(rng.sample(range(N), H - 1))
+        K = [i for i in range(N) if i not in E]
+        coef = np.linalg.solve(Ch.chebvander(x[K], H), sigma[K] * np.cos(4 * th[K]))
+        lhs = Ch.chebval(c0, coef) - Ch.chebval(-c0, coef)
+        WE = Pl.polyfromroots(x[E])
+        w = Ch.poly2cheb(WE)
+        Pp, Pm = Pl.polyval(c0, WE), Pl.polyval(-c0, WE)
+        q = lambda t: (np.sqrt(2) / 4) * (w[H - 4] + 2 * w[H - 3] * t + 2 * w[H - 2] * (2 * t * t - 1) + 2 * w[H - 1] * (4 * t**3 - 3 * t))
+        rhs = q(-c0) / Pm - q(c0) / Pp
+        worst = max(worst, abs(lhs - rhs) / (abs(lhs) + 1e-300))
+    assert worst < 1e-4, worst
+    return worst
+
+
 if __name__ == "__main__":
     import time
     t0 = time.time()
@@ -315,4 +345,5 @@ if __name__ == "__main__":
     print(f"(8) unit alphabet: {nu} hole-shifted Weyl orbits with t1 = t5; G = 2i sum m_T mod 4; v(m_T) = E and v(G) = n + E + 20 on {nsets} sets at n = 128")
     print(f"(6) v(1 + zeta^m) = 2^v2(m + n) for all m != n at n = 64: {claim_6()}")
     print(f"(7) even bins are the lower level, inverse DFT exact: {claim_7()} sets at n = 32")
+    print(f"(9) classical form: Chebyshev aliasing of four coefficients, relative error {claim_9():.1e} on 100 sets at N = 32")
     print(f"runtime {time.time() - t0:.0f} s. The prize is not proved.")
