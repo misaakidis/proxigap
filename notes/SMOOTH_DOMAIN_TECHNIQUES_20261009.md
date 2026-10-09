@@ -508,4 +508,45 @@ same moves made in our domain.*
   to the carried precision) while the deformation data are the children's second-order jets, and a cancellation at every charge class would be a
   symmetry of the children's jets under the level turn. **The prize is not proved.**
 
+## 21. Galois theory on the cascade: jets are eigenvectors of the level turn, the merge is a polynomial in the turn `[P]` / `[D]` / `[C]`
+
+*Continuing §20. `L, R` sibling clusters at split scale `ν_0`; `τ` the level turn, the Galois automorphism fixing the field `F` of the coarser
+levels and rotating `L`'s class by `u`, `v(u − 1) = ν_0`, `u ∈ F`; `x_0 ∈ L` a base point; `R = u·L'` with `L'` in `L`'s class.*
+
+- **Jets are eigenvectors of the level turn, with the charge as eigenvalue** `[P]`. `τ(a_K(L)) = a_K(τL) = a_K(uL) = u^{Q(K)}a_K(L)`. So the jet
+  coefficient of charge `Q` lies in the `u^Q`-eigenspace of `τ` on `\mathbb Q(ζ_{2n})`, which is the line `x_0^Q·F` (Kummer theory for the cyclic
+  extension `\mathbb Q(ζ_{2n})/F`, with `x_0^Q` a generator since `τ(x_0^Q) = u^Qx_0^Q`). Hence
+  > `a_K(L) = x_0^{Q(K)}\,f_K(L)`, `f_K(L) ∈ F`:
+  
+  **relative to its base point, every jet of a cluster lives in the field of the coarser levels.** Concretely `f_K(L) = Σ_S\det[y_s^k]` with
+  `y_s = x_s/x_0`, roots of unity of lower order. All the Galois action of the fine level sits in the base point.
+- **The merge is a Laurent polynomial in the turn, over the coarse field** `[P]`. Since `Q(K) + Q(K^c) = 0`, the base points cancel and
+  > `M(L, R) = Σ_K ±\,f_K(L)\,f_{K^c}(L')\,u^{−Q(K)} = P_{L,L'}(u)`, `P_{L,L'}(t) := Σ_K ± f_K(L)f_{K^c}(L')\,t^{−Q(K)} ∈ F[t, t^{−1}]`,
+  
+  a Laurent polynomial of degree at most `4` (at most `2^{s−1}` for the window of generation `s`), with coefficients the products of the children's
+  coarse-field jets. `P_{L,L'}(t) = M(L, tL')` is the merge as a function of the relative rotation; its roots are the **forbidden rotations** of the
+  pair, the cluster-level virtual antipodes of §F13. For the exact copy `L' = L` it is palindromic, `P(t) = P(1/t)`, and §20 is its explicit form.
+- **The cascade is the Newton polygon of `P` at `t = 1`, plus the closeness of `u` to a forbidden rotation** `[P]`. Expanding at `t = 1`,
+  `P(u) = Σ_kP^{(k)}(1)\,(u − 1)^k` with at most `9` Hasse coefficients `P^{(k)}(1) = Σ_K ± \binom{−Q(K)}{k}f_K(L)f_{K^c}(L')`, the charge-weighted
+  merges. So `v(M) ≥ \min_k\big(v(P^{(k)}(1)) + kν_0\big)`, with equality unless the minimum is attained twice, and the polygon has at most `9` vertices:
+  **the cascade through the polygon has depth at most `8` scales**, uniformly, whatever the clusters. Any excess beyond the polygon means `u − 1` sits
+  on an edge, i.e. `u` is `2`-adically close to a root `r` of `P`: the excess equals the closeness `v(u − r) − ν_0` to the nearest forbidden
+  rotation, in units of the scale. (With the sum over `k` the depth of the exact-copy case of §20 is recovered: there the polygon's vertices are at
+  `k = 2^{1+v_2 Q}` and the charge classes are the only vertices.)
+- **Galois pushes a close forbidden rotation onto all its conjugates** `[P]`. The prime above `2` is unique in every `2`-power cyclotomic field, so
+  every Galois automorphism preserves the valuation. If `r ∉ F` and `v(u − r) = ν_0 + e` with `u ∈ F`, then `v(u − σr) = ν_0 + e` for every
+  `F`-conjugate `σr`, hence `v(r − σr) ≥ ν_0 + e` for all `σ`: the forbidden rotations of the pair cluster together `2`-adically, the discriminant of
+  the factor of `P` through `r` is divisible by `π^{d(d−1)(ν_0 + e)}`, and **a cancellation beyond the polygon is a near-degeneracy of `P`, a near
+  multiple root of the forbidden-rotation polynomial**, which is a near-symmetry of the children's coarse jets `f_K(L), f_K(L')` under the turn:
+  this is the precise sense in which "cancellation in every charge class is a symmetry under the level turn".
+- **If the forbidden rotation is torsion, the torsion gap bounds the excess by one carry** `[P]`. If `r ∈ F` is a root of unity, `u − r` is a chord,
+  `v(u − r) = 2^{v_2(Δ − Δ_r)} ≤ n` unless `u = r` (which is `P(u) = 0` exactly, the accident), so `e ≤ n/ν_0` scales: at most one carry. This is the
+  "accidental ties cost at most one carry" of §F20 with its mechanism exhibited.
+- **What remains, now in one sentence** `[C]`. A forbidden rotation `r ∈ F` that is *not* torsion and is `2`-adically closer to the root of unity
+  `u` than a bounded number of scales. Since `P_{L,L'}(t) = M(L, tL')` is the merge of the clusters at relative rotation `t`, a non-torsion forbidden
+  rotation close to a torsion `u` is a near-accident of the pair `(L, tL')` one level down; so the residual statement is exactly the induction
+  hypothesis of §17 strengthened to: *the forbidden rotations of any sibling pair lie at bounded `2`-adic distance from the roots of unity, uniformly
+  in `N`.* That is the form of the hypothesis that makes the renormalisation of §F20 and the budget of §17 close, and it is the statement to prove.
+  **The prize is not proved.**
+
 *Status: toolkit and programme. Nothing here changes an open link. **The prize is not proved.***
