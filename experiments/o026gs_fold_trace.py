@@ -14,7 +14,7 @@ Claims (levels 32 and 64, N = 5, 7, random admissible chiral configurations; one
       cases and in most seven-point cases, but the seven-point configurations (25, 77, 81, 97, 101, 105, 109) at level 64
       (v(G) = w + n = 172, v(A) = 176) and (9, 13, 53, 89, 197, 201, 221) at level 128 (v(G) = 236, v(A) = 248) have the
       anti-certificate deeper.  The typical picture (Pell product nearly fold-odd) is not universal.
-Runtime: about 3 min.
+Runtime: a few seconds (the certificate is computed from its pieces; levels 32, 64 and one configuration at 128).
 """
 import itertools
 import random
