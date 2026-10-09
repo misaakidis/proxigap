@@ -18,7 +18,12 @@ Claims.
           Delta = k_s - k_t, of valuation 2^v2(d Delta + n) (infinite when d Delta = n mod 2n).  Checked for every m: v(1 + zeta^m).
   (7) [P] Inverse and lower levels: the even bins of the length-2n DFT are the certificates of the same shape at level n/2
           (bin 2 at level n equals the level-n/2 certificate), and the folded counts are recovered from all 2n bins divided by 2n.
-Runtime: about 5 s.
+  (8) [T]/[P] The unit alphabet.  The 16 orbits of Phi_5 with unit content are exactly the hole shifts rho - 4*1_T of the Weyl
+          vector rho = (4, 3, 2, 1, 0) with t_1 = t_5 (the entries 4 and 0 move together), coefficients 2i times +-1, +-5, +-25; so
+          G = 2i * sum_T m_T(X) mod 4, with m_T the monomial symmetric functions (the shadow S of the theorems note, Theta33).
+          Each m_T(S) is a Vandermonde mod 2: v(m_T(S)) = E(S) for every T when E(S) < n, and then v(G) = n + E(S) + 20: the hole
+          energy 20 is the forced cancellation among the 16 unit orbits (n = 128, 20 random admissible 5-sets with E < n).
+Runtime: about 10 s.
 """
 import itertools
 import math
@@ -193,7 +198,59 @@ def claim_5():
             b = list(a)
             b[0], b[i] = b[i], b[0]
             assert coeffs.get(tuple(b)) == ab, "(5) not symmetric"
-    return len(coeffs)
+    return coeffs
+
+
+def claim_8(coeffs, n=128):
+    veps = lambda ab: v2(ab[0] ** 2 + ab[1] ** 2)
+    orbits = {}
+    for a, ab in coeffs.items():
+        orbits[tuple(sorted(a, reverse=True))] = ab
+    assert len(orbits) == 178, len(orbits)
+    units = {k: ab for k, ab in orbits.items() if veps(ab) == 2}
+    rho = (4, 3, 2, 1, 0)
+    expected = {}
+    for T in itertools.product((0, 1), repeat=5):
+        if T[0] == T[4]:
+            expected[tuple(sorted((r - 4 * t for r, t in zip(rho, T)), reverse=True))] = T
+    assert set(units) == set(expected), "(8) unit orbits are not the t1 = t5 hole shifts of rho"
+    assert all(a == 0 and abs(b) in (2, 10, 50) for (a, b) in units.values()), "(8) coefficients"
+    C = Cyc(n)
+    I_vec = C.mono(n // 2)
+    rng = random.Random(21)
+    ks_all = [k for k in range(1, 2 * n, 4)]
+
+    def m_orbit(key, ks):
+        hist = Counter()
+        for perm in set(itertools.permutations(key)):
+            hist[sum(p * k for p, k in zip(perm, ks)) % (2 * n)] += 1
+        v = [0] * n
+        for e, c in hist.items():
+            if e < n:
+                v[e] += c
+            else:
+                v[e - n] -= c
+        return v
+
+    done = 0
+    while done < 20:
+        S = rng.sample(ks_all, 5)
+        if not admissible(S, n):
+            continue
+        E = sum(2 ** v2((a - b) % (2 * n)) for a, b in itertools.combinations(S, 2))
+        if E >= n:
+            continue
+        G = C.G(S)
+        tot = [0] * n
+        for k in units:
+            mv = m_orbit(k, S)
+            assert C.val(mv) == E, ("(8) v(m_T) != E", S, k)
+            tot = C.add(tot, mv)
+        diff = C.sub(G, C.scal(2, C.mul(I_vec, tot)))
+        assert all(x % 4 == 0 for x in diff), "(8) G != 2i S mod 4"
+        assert C.val(G) == n + E + 20, ("(8) v(G)", S, C.val(G), n + E + 20)
+        done += 1
+    return len(units), done
 
 
 def claim_6(n=64):
@@ -252,7 +309,10 @@ if __name__ == "__main__":
     t0 = time.time()
     ncases, contents = claims_1_to_4()
     print(f"(1)-(4) butterfly = certificate, truncation, digit rule, v(G) = n c + ord: {ncases} sets at n = 64; contents {contents}")
-    print(f"(5) Phi_5: {claim_5()} monomials, content 2, exponent sums = 2 mod 4, symmetric")
+    coeffs = claim_5()
+    print(f"(5) Phi_5: {len(coeffs)} monomials, content 2, exponent sums = 2 mod 4, symmetric")
+    nu, nsets = claim_8(coeffs)
+    print(f"(8) unit alphabet: {nu} hole-shifted Weyl orbits with t1 = t5; G = 2i sum m_T mod 4; v(m_T) = E and v(G) = n + E + 20 on {nsets} sets at n = 128")
     print(f"(6) v(1 + zeta^m) = 2^v2(m + n) for all m != n at n = 64: {claim_6()}")
     print(f"(7) even bins are the lower level, inverse DFT exact: {claim_7()} sets at n = 32")
     print(f"runtime {time.time() - t0:.0f} s. The prize is not proved.")

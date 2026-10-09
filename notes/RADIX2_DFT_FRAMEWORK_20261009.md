@@ -320,5 +320,70 @@ coincidence. That is the sum rule in the language of this note.
   among the harmonics in the Pfaffian sense, and volume bounds are the kind of statement norms give without assuming
   nonvanishing. Use the budget for the prize prime, not for the zero.
 
+## 8. The unit alphabet: the shadow is a sum of hole-shifted Weyl vectors `[T]` / `[P]` / `[X]`
+
+*Harness claim 8 (`n = 128`, 20 random admissible 5-sets with `E < n`). Scratch: `orbits.py`, `weyl.py`, not committed.*
+
+- **Orbits.** `Φ_5` has `178` orbits of exponent patterns under the symmetric group; `g_K = Σ_{[α]}Φ_{[α]}m_{[α]}(X)` with `m_{[α]}` the
+  monomial symmetric functions. Exactly `16` orbits have unit content (coefficient `2 × ` unit of `\mathbb Z[i]`), and they are
+  > **the hole shifts `ρ − 4·1_T` of the Weyl vector `ρ = (4, 3, 2, 1, 0)` with `t_1 = t_5`** (the entries `4` and `0` move together),
+  
+  with coefficients `2i × (±1, ±5, ±25)`. So `G ≡ 2i·Σ_Tm_T(X) \pmod 4`: the theorems lane's shadow `S` (Θ33) is the sum of the
+  sixteen hole-shifted Weyl monomial symmetric functions. The other `32 − 16` hole shifts (`t_1 ≠ t_5`) do not occur.
+- **Each unit orbit is a Vandermonde mod 2.** `m_T(S) ≡ \det(x_s^{ρ_j − 4t_j}) \pmod 2` (permanent and determinant agree mod `2`), so
+  `v(m_T(S)) = E(S)` for every `T` as long as `E(S) < n`; `[T]` all `16 × 20` cases. Then `v(G) = n + E(S) + 20`: the hole energy `20`
+  is the **forced cancellation among the sixteen unit orbits**, the expansion of `∏_j(1 + x_j^{−4})` into monomials.
+- **Above one fold the orbit basis fails** `[X]` as a basis for the leading term. When `E(S) ≥ n` the permanent's odd half,
+  `m_T = \det + 2·(\text{odd permutations})`, enters and `v(m_T) ≠ E` (`15` of `25` sets at `n = 64`); the leading orbits then mix unit
+  and non-unit patterns and the cancellation among them is no longer `20`. **Lesson:** in any additive basis (clock bins, monomial
+  orbits) a product factor appears as a forced cancellation; the `2`-adic size of the certificate is a product phenomenon, the
+  accident question is an additive one, and the committee sum is the single additive layer over a multiplicative core. Nothing
+  more additive than that should be introduced.
+- For `N = 7` the unit orbits of `Φ_7` are being listed (scratch `orbits7.py`); the expectation is Weyl on a five-subset plus
+  outsider entries, which would make the unit alphabet uniform in `N` `[C]`.
+
+## 9. A proof attempt from the smooth domain, with its gap marked `[D]` / `[C]`
+
+*Written on request: the straightforward proof, and why it is believed; the one unproved step is named.*
+
+**The picture.** On the smooth torus the certificate is a polynomial of degree at most four in each point, built from five
+harmonics, the alphabet `(c, 1/x, 1, x, 1/c)`. Everything about it is smooth and symmetric: it is the `d_{xy}` tilt of the hole
+square, it factors into chords for five points, and for more points it is the Laplace expansion of a five-form over committees.
+The dyadic grid is where this smooth object is sampled, and sampling a bounded-degree polynomial at a tree of clusters is
+Taylor expansion at the cluster centres: the Hasse jets of §45–§48. Accidents are conspiracies among Taylor coefficients, and a
+bounded-degree polynomial can only conspire boundedly deep.
+
+**The proof in five steps.**
+1. *Locality* `[P]`. `G = Σ_{|S|=5}(\text{five-point chord product of } S) × (\text{outsider weights})`, exactly (§32, §38).
+2. *Each term's size is exact* `[P]`. The term of `S` has valuation `4N + n + E(S)`, the baseline plus the tree energy, the sum of
+   the pairwise merge times of `S` (the five-point lemma, §38).
+3. *Equal terms cancel by law* `[P]`. The residue field is `\mathbb F_2`: an odd number of cheapest committees gives
+   `v(G) = 4N + n + E_{\min}` and `G ≠ 0` (parity law); an even number cancels the leading coin exactly.
+4. *A tie is a finite difference, and finite differences of a bounded-degree polynomial terminate* `[P]` in pieces, `[C]` in general.
+   Cheapest committees come in families that differ by sliding one member to a twin seat. Their difference is the divided difference
+   of the committee term along the tree, costing the chord between the seats (swap law, §39.2; stacked twins, §46). Iterating, the
+   `k`-th difference is the `k`-th Hasse derivative of the term in the sliding member. The alphabet is five-dimensional, so after
+   at most five differences one reaches the Wronskian of the five harmonics at distinct Hasse orders, which is a unit for the
+   hole-free alphabet exactly when the orders are `0, 1, 2`, one odd and one even (§48). The regress of ties ends there, at a
+   definite nonzero quantity. Nothing is left to cancel.
+5. *The costs add and stay below one carry* `[C]`. The total excess over the baseline is the sum of the chord costs of the
+   differences taken, at most five chords at distinct tree depths, plus the couple half-carries, which the exterior pigeonhole
+   caps at `κ(j)`. Below one full fold chords retain their angular identity and costs from different depths cannot cancel against
+   one another, so the sum is honest. This gives (R′): `v(G) ≤ 4N + n + E_{\min} + κ(j) + (n − ν′_{\max})`, hence `G ≠ 0`.
+
+**Why it is believed.** Steps 1–3 are theorems. Step 4 is the mechanism of every tie-break found so far, each proved as a
+Lucas rule, and its endpoint, the unit Wronskian at the root, is proved for the hole-free alphabet. Step 5 is exact with
+negative slack in every case checked at `n = 64` and `128`, including couple-rich sets, and its mechanism, identity preserved
+below the carry, is the uniform interference rule of §1. The smooth reason behind the whole thing is the one in the picture:
+bounded degree bounds the depth of any conspiracy, and the configuration has no symmetry that could force one at the carry.
+
+**Where it is not a proof.** Two places. (a) Step 4 for mixed Hasse orders and three or more twins is a reading, not a theorem;
+and for the hole alphabet the root Wronskian is not a unit (§48.3), so the regress may end one carry deeper than the hole-free
+count. (b) Step 5 assumes the costs of successive differences add without a tie *between routes*: two different ways of sliding
+to the same Hasse order with equal total cost tie again, and that second-level degeneracy is exactly the open route comparison
+of §48.5. If such route ties can stack to a full carry, (R′) could fail by one carry and the argument would need the next digit.
+The exact data say they do not stack, and the symmetry test of Theorem B says a stacked tie would need the leading pattern to be
+invariant under a turn that admissibility forbids. That is the one statement to prove. **The prize is not proved.**
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
