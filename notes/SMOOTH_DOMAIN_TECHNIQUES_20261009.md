@@ -583,4 +583,42 @@ levels and rotating `L`'s class by `u`, `v(u − 1) = ν_0`, `u ∈ F`; `x_0 ∈
   the picture of the gauge: the two conserved charges, mode charge and the square's `\mathbb Z/4`, are exactly the two symmetries whose eigenvector
   decompositions (§20, §21) organise the cascade. **The prize is not proved.**
 
+## 23. The `2`-adic objects reduced modulo the prize prime `[P]` / `[D]`
+
+*`p ≡ 1 \pmod{2n}` an odd prime, `𝔭 | p` the prime of `\mathbb Z[ζ]` fixed by the deployed generator, `γ ∈ \mathbb Z` a lift of the `2n`-th root of unity
+`ζ \bmod 𝔭` (so `γ^n ≡ −1`). Reduction modulo `𝔭` sends `\mathbb Z[ζ] → \mathbb F_p`, `ζ ↦ γ`.*
+
+- **Every `2`-adic quantity is a unit modulo `p`, so the tree is invisible pointwise.** Chords `ζ^a − ζ^b`, hole factors `x^4 + 1`, the Pell vector,
+  the uniformiser `π = ζ − 1`, the content `2^c`: all have norms that are powers of `2`, hence are units in `\mathbb F_p`. Distinct torsion points stay
+  distinct (the reduction is étale); the holes are four ordinary points of the discrete circle with no special distance to anything; "closeness"
+  has no meaning. `[P]`
+- **The tree survives modulo `p` only through norms** `[P]`. `N_{\mathbb Q(ζ_{2n})/\mathbb Q}(1 − ζ^m) = 2^{ν}` with `ν = 2^{v_2(m)}` the chord's `2`-adic
+  valuation. So the product of a chord over all its twins is `2^ν`, and reduced modulo `p` it is the element `2^ν ∈ \mathbb F_p`: **the `2`-adic depth of a
+  chord becomes the exponent of `2` in a residue class**; a committee's energy `E(S)` becomes `2^{E(S)} \bmod p`. In particular
+  `∏_{c\ \rm odd}(1 − γ^c) ≡ 2 \pmod p`: the product of the odd chords from `1` on the discrete circle is `2`.
+- **Torsion modulo `p`** `[P]`. The `2`-power roots of unity of `\mathbb F_p` form the Sylow `2`-subgroup of the cyclic group `\mathbb F_p^×`, of order
+  `2^{v_2(p−1)}`; the admissible horizons are `n ≤ 2^{v_2(p−1)−1}`. For the Goldilocks prime `2^{64} − 2^{32} + 1`, `v_2(p − 1) = 32`; for BabyBear
+  `2^{31} − 2^{27} + 1`, `27`. The odd part of `\mathbb F_p^×` is torsion of odd order, roots of unity that are `2`-adic units and play no role in the code.
+- **Twins modulo `p` are not conjugate** `[P]`. The Frobenius of `\mathbb F_p` is trivial on `μ_{2n}`, so the twins `G(ζ^c)` reduce to `n/2` unrelated
+  elements of `\mathbb F_p`. An accident at one twin does not force the others, unlike in characteristic `0`. The event `p \mid N(G)` is "some twin vanishes
+  modulo `𝔭`", the union of `n/2` events of heuristic probability `1/p` each; the prize's event (statement (p) of the discussion note §1) is the single
+  twin at the deployed generator.
+- **The quarter turn modulo `p` is a polynomial symmetry, not a field automorphism.** `G(iX) = −G(X)` survives as a polynomial identity, but the
+  descent of the main draft §3, which applies `τ` as a Galois automorphism to a certificate equation, has no analogue: modulo `p` the factorisation
+  `G = Q_1·τQ_1·(R + τR + 2(n_1 − 1))` can vanish through any factor, so there are more kinds of accident at `p` than in characteristic `0`.
+- **The two accidents are the same sentence in two rings** `[P]`. Let `C(z) = Σ_ec_ez^e` be the integer stage-`0` polynomial. The `2`-adic accident is
+  `C(ζ) = 0`, i.e. `z^n + 1 \mid C(z)` in `\mathbb Z[z]`, which by Lam–Leung is antipodal balance; the `p`-adic accident is `C(γ) ≡ 0 \pmod p`, i.e. `C`
+  vanishes at a root of `z^n + 1` in `\mathbb F_p`. Over `\mathbb F_p` the roots of unity have a minimal polynomial of degree one, so there is no
+  "only relation is the antipode": vanishing sums are unconstrained, the uncertainty principle fails completely, and an accident is a single linear
+  condition on the integer vector `(c_e)`, a hyperplane coincidence.
+- **How the `2`-adic depth appears modulo `p`** `[P]`. Writing `G = π^{v(G)}u` with `u` a `2`-adic unit, `G ≡ (γ − 1)^{v(G)}·\bar u \pmod 𝔭`, and
+  `(γ − 1)^{v(G)}` is a unit of `\mathbb F_p`. So the depth does not affect divisibility by `p` directly; the residue is that of the unit `u`. The only
+  coupling is the budget: `N(G) = 2^{v(G)/2}·(\text{odd part})`, the odd part is at most `‖Φ_N‖_1^{n/2}/2^{v(G)/2}` in size, and its prime factors are the
+  accident primes of the configuration, at most `\big(\tfrac n2\log‖Φ_N‖_1 − \tfrac{v(G)}2\log 2\big)/\log p` of them. Since `v(G) ≥ 4N + n + E_{\min}`
+  unconditionally, every configuration has an explicit upper bound on its number of accident primes.
+- **Reading.** Modulo `p` the `2`-adic world flattens to units and the only memory of the tree is multiplicative, powers of `2` in `\mathbb F_p`. The
+  deterministic half (no accident in characteristic `0`) and the statistical half (few accidents modulo `p`) are coupled by the product formula alone,
+  and the statistical half is the question whether the odd part of the resultant is equidistributed modulo `p` over the admissible shapes. **The prize
+  is not proved.**
+
 *Status: toolkit and programme. Nothing here changes an open link. **The prize is not proved.***
