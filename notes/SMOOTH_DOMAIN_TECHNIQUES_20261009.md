@@ -900,4 +900,61 @@ statement, and the `2`-adic depth they bound is the one thing the modular lattic
 bound must come from the `2`-adic side itself (framework §§VII, IX): the lattice proof fixes the shape, linear in the horizon with a
 constant, and the missing theorem is the identification of that constant with the energy. **The prize is not proved.**
 
+## 30. The modular-lattice framing: what the fundamental theorem should say in the hard case `[P]` classical / `[D]` / `[C]`
+
+**The lattice is Dedekind's own.** Dedekind introduced modular lattices ("dual groups", 1897) for the ideals and modules of a number
+field: the lattice of submodules of a module is modular, `a ∨ (x ∧ b) = (a ∨ x) ∧ b` for `a ≤ b`. Our lattice is the lattice of
+sublattices (ideals) of `Z[ζ]`; it is distributive, hence modular, self-dual (the modular law is its own dual), and graded with rank
+`ρ(A) = log_2 [L : A]`, which satisfies the modular rank identity `ρ(A) + ρ(B) = ρ(A + B) + ρ(A ∩ B)`. In this lattice depth is a rank: `π^k L`
+has rank `k`, and the depth of a vector is the rank of the smallest flag member containing it. Three classical facts become three
+properties the user named:
+- *dual*: the diamond isomorphism `[A ∩ B, B] ≅ [A, A + B]` via `X ↦ X + A` and `Y ↦ Y ∩ B` is the second isomorphism theorem,
+  `(A + B)/A ≅ B/(A ∩ B)`: what `B` contributes beyond its overlap with `A` is exactly what the sum has beyond `A`; the Pontryagin
+  self-duality of the fold (§28) is this isomorphism for the pair (even frequencies, half turn);
+- *flat*: the rank identity has no correction term, so depth is inclusion–exclusion exact on sublattices; the two chains, the `2`-adic
+  flag and the prize-prime hyperplanes, are complements (`π^k L + 𝔭_j = L`), and the index law `[L : π^k L ∩ ⋂𝔭_j] = 2^k p^{|J|}` is the
+  budget of §29;
+- *normal / continuous*: every maximal chain between `L` and `2L = π^n L` has length `n` (the graded property), each step a copy of `F_2`
+  (§27), so the fold network's output does not depend on the order of folds: decimation in time and in frequency agree, which is
+  Theorem A read as the Jordan–Dedekind chain condition; Dilworth's theorem (as many join-irreducibles as meet-irreducibles) is the
+  symmetry of the flag under reversal, atoms against coatoms.
+
+**Where the pentagon is.** The forbidden sublattice of modularity is the pentagon `N_5`: two chains between the same two elements of
+different lengths, a shortcut. The lattice of sublattices has none. The accident lives one level finer, in the lattice of elements: two
+shallow vectors `x`, `y` whose rank-two sublattice `Zx + Zy` contains a deep vector `x + y`. Modularity of the sublattice lattice says
+exactly how this can happen: the image of `Zx + Zy` in `L / π^k L` has rank one, i.e. `x ≡ u·y` modulo `π^k` for a unit `u`; when `y` is the
+image of `x` under a symmetry (`y = τx`), this is `x/τx ≡ 1` modulo `π^k`, approximate invariance. So the hard case is not a failure of
+modularity; it is a modular pair in the sublattice lattice hiding a near-dependence of two elements. The torsion gap (no root of unity
+within one turn of `1` except the half turn) is the statement that *exact* symmetry is detected within one turn.
+
+**The hard case made exact** `[P]` for single ratios / `[D]` for products. The ratio of two tied committee terms is a product of ratios of
+chords of equal valuation, each a cyclotomic unit. A single ratio is at an exact tree distance from `1`:
+
+`v( (ζ^a − 1)/(ζ^b − 1) − 1 ) = v( (ζ^a − ζ^b)/(ζ^b − 1) ) = 2^{v_2(a − b)} − 2^{v_2 a}`  (for `v_2 a = v_2 b`),
+
+smooth and symmetric, read off the tree. The accident is a *product* of such units `u = ∏ u_i^{b_i}` (bounded exponents, boundedly many
+factors) lying close to `−1`: `v(u + 1)` large. Since `log(−1) = 0` in the `2`-adic logarithm, this is a linear form `Σ b_i log u_i` in `2`-adic
+logarithms of cyclotomic units being small. In the smooth domain (framework §VII) each `u_i` is a unit power series
+`((1 + T)^{a_i} − 1)/((1 + T)^{b_i} − 1)` of the Iwasawa algebra, holomorphic and nonvanishing on the open disc (numerator and
+denominator share the same torsion zeros), and `u + 1` has a Weierstrass content and degree: the cancellation depth at level `n` is
+`μ(u + 1)·n + λ(u + 1)` for large `n`, turns plus angle. Modulo `2` the ratios are Frobenius powers of odd chords,
+`(h_{a'}/h_{b'})^{2^j}` with `h_u = (1 + T)^u − 1 = ∏_{d | u} Φ_d(1 + T)`, so `μ(u + 1) ≥ 1` iff the odd parts of the beat lags satisfy a
+balanced divisibility coincidence (a condition in the divisor lattice, which is distributive): a content accident of a tie is an
+arithmetic coincidence among odd parts, i.e. in the symmetry direction of §23, and `λ(u + 1)` counts the points of the disc where the
+unit product takes the value `−1`. This is the forbidden-rotation hypothesis (§21) in the language of cyclotomic units: *products of
+boundedly many chord ratios do not approach `−1` beyond one turn plus a constant.* Baker–Yu gives a bound of this shape but with a
+dependence on the degree `n` far too weak; the cyclotomic structure (Coleman power series, the Iwasawa main conjecture for cyclotomic
+units, Ferrero–Washington for the content) is the smooth-domain tool whose uniform version is needed.
+
+**The fundamental theorem, as the user framed it** `[C]`, with what is proved marked. *In the hard case, a tie between the two channels of
+the fold (or between two committees), the smooth domain stays what it is: the pair of channels is a modular pair with respect to the
+flag, so depth remains a rank (graded, path-independent), the fold remains self-dual (the diamond isomorphism between the detail channel
+beyond the overlap and the sum beyond the approximation), Galois-symmetric (rank is Galois-invariant), continuous in the level (linear
+growth of the depth at infinity) and flat (the rank identity without correction).* Proved: modularity, self-duality and the rank identity
+for the sublattice lattice (Dedekind); the Jordan–Dedekind form of Theorem A; Galois invariance of depth; linear growth at infinity
+(Weierstrass, framework §VII); the exact tree distance of a single chord ratio from `1`. Open: that the pair of channels is modular in the
+finer lattice of elements, i.e. that the unit ratio of tied terms is not deep near `−1`, which is the forbidden-rotation hypothesis. The
+modular-lattice framing does not prove it, but it says precisely what kind of object violates it (a cyclotomic unit near `−1`, a
+pentagon of elements) and precisely which smooth-domain theory governs that object (Coleman–Iwasawa). **The prize is not proved.**
+
 *Status: toolkit and programme. Nothing here changes an open link. **The prize is not proved.***
