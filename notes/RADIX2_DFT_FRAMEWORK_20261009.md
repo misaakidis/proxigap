@@ -2222,5 +2222,43 @@ The square-class question is decidable by a finite Hensel test (lift a square ro
 quadratic condition at depth `2e` decides), and it is the natural next computation across the census configurations: if the non-square case
 is the rule for seven points, the one-turn bound is a theorem on that set. **The prize is not proved.**
 
+## 50. Tangent and cotangent: the circle seen from above, the fold as Newton's method, the infinities as the Klein group, and perpendicular slopes `[P]` classical / `[D]`
+
+**From the side and from above.** Cosine and sine are the circle seen from the side: the orthogonal projections of the point onto the two
+axes. Tangent and cotangent are the circle seen from above: the central (gnomonic) projection from the centre onto the tangent line at `1`
+or at `i`, i.e. the slope of the line through the centre and the point. The slope lives on the projective line, and the two infinities of
+the projective line are where the view from above fails: `tan` touches infinity where `cos = 0`, at the quarter points `±i`; `cot` touches
+infinity where `sin = 0`, at `±1`, the fold's fixed point and the fold unit. **The four infinities of tangent and cotangent are the Klein
+group `{±1, ±i}`** (§37), and the holes are where the two views agree, `tan = cot = ±1`, the fixed points of the quarter turn's exchange of
+tangent and cotangent (`tan(θ + π/2) = −cot θ`): the odd eighth roots, equidistant from the four infinities.
+
+**The fold in the view from above is Newton's method** `[P]` classical. `tan 2θ = 2t/(1 − t²)` and `cot 2θ = (c − 1/c)/2 = c − (c² + 1)/(2c)`:
+in the cotangent coordinate the fold is exactly Newton's iteration for `z² + 1 = 0`, the equation of the quarter points. Its fixed points in
+`cot` are `±i` (in the `x`-plane the centre and the point at infinity), its Julia set is the real line (the circle), and on the circle it is
+the doubling map, chaotic; the configuration folds "toward the quarter points" without ever reaching them. The hole tree in the tangent
+coordinate is `±1 → ∞ → 0 → 0`: the holes fold to the pole of the tangent, the pole to the fixed point `0`, three ticks (§42, §44).
+`2`-adically the whole unit circle is Julia set: there are no attractors, every unit stays a unit, which is the smooth domain's chaos (§44).
+
+**The tangent of a chiral point** `[P]`. `tan θ = −i(y − 1)/(y + 1)` with `y = x²` (§48), and `tan θ − 1 = −(1 + i)(y − i)/(y + 1)`, so
+`v(tan θ − 1) = n/2 + v(y − i) − v(y + 1) = n/2`, and likewise `v(tan θ + 1) = n/2`: **the tangent of every chiral point is the hole's tangent `±1`
+to exactly half a turn.** The view from above magnifies the one-digit hole radius of §44 into a half turn, through the factor `1 + i` of the
+Cayley transform; the folded holes `±i`, the poles of the tangent, are the points `y` where `η = y + 1/y = 0`, and the folded hole chords
+`A = ∏(x_i² − i)`, `B = ∏(x_i² + i)` of §40 are the distances of the folded configuration from the two poles of the tangent. The certificate
+`G = A𝒜 − Bℬ` is the weighted difference of the configuration's distances to the two infinities of the tangent.
+
+**In the fold plane: perpendicular slopes** `[P]`. The effective point `r = A/B` of §33 is the cotangent of the fold-plane angle (§41), the slope
+of the element seen from above in the plane with axes the even and odd channels. The two axes are the infinities: the even axis (`B = 0`) is
+`cot = ∞`, the odd axis (`A = 0`) is `tan = ∞`. The mirror relation `r_1 r_2 = ζ_n²` is the rule that **perpendicular lines have slopes whose
+product is the plane's `−1`**, here `ζ_n² = ζ_{n/2}` (§41, the plane's `−1`): `cot φ_1·cot φ_2 = −1_{fold}`. The certificate is the cosine of the
+angle between the two Pell coordinates (§47), the anti-certificate the sine, and an accident is the pole of the tangent: the Pell product
+purely odd, `cos = 0`, the second coordinate perpendicular to the first. The Pythagorean identity `T² − ζ_{n/2}D² = N(q_1)N(q_2)` is
+`cos² + sin² = 1` in the Pell metric, and the square-class dichotomy of §49 says: the two slopes can multiply to exactly `−1_{fold}` only when
+the norm product is a square, and otherwise they miss by at least one turn.
+
+**Summary of the geometry.** Seen from the side the fold is the double angle (§38), seen from above it is Newton's method for the quarter
+points; the infinities of the view from above are the Klein group, the holes are the fixed points of the tangent–cotangent exchange, the
+chiral points are half a turn from the holes in that view, and the certificate is a cosine in the fold plane whose vanishing is a pole of
+the tangent. **The prize is not proved.**
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
