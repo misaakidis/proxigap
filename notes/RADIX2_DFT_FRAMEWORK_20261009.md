@@ -1607,5 +1607,55 @@ coefficients at a dyadic angle, i.e. a cyclotomic factor of power-of-two conduct
 accidents at mod `2n`" is the statement that the Fourier transform of `a` is a nonzero function whose zeros at dyadic angles are the ones
 the finite circle forces. **The prize is not proved.**
 
+## 36. Toward the mirror relation: what the Pell norm identity gives, the leading forms of the Pell coordinates, and what is still missing `[P]` / `[T]` harness `o026gu` / `[C]`
+
+**Why the norm identity alone cannot do it.** The mirror relation (§33) is a statement about the *leading digits* of `Q_1` and `Q_2`, and
+each coordinate is a deep cancellation of its own terms: `Q_1 = b + e_1 a` has `v(e_N) = 2N` for both terms and `v(Q_1)` in the tens, so
+the leading form is not read off `b` and `a` separately; the identity `b² − 2a² = ∏(η_i² − 2)` constrains `(a, b)` but not the direction of
+the cancellation. The proof has to pass through the cancellation. Here is what does come out exactly.
+
+**The Pell coordinates as `√2`-parts** `[P]`. With `P = b + a√2 = ∏(√2 − η_i)` and the truncated Pell values `P_1 = √2 − e_1`,
+`P_3 = 2√2 − 2e_1 + e_2√2 − e_3` (the degree-one and degree-three truncations of the characteristic polynomial, at `Y = √2`),
+
+`Q_1 = −[P·P̄_1]_{√2}`,  `Q_2 + 2Q_1 = −[P·P̄_3]_{√2}`,
+
+the `√2`-parts of `P` against the conjugates of its truncations (`[·]_{√2}` the coefficient of `√2`, bar the conjugate `√2 ↦ −√2`, which is the
+restriction of the Galois generator `σ_5`). The constant can be absorbed: `G = Q̃_2·τQ_1 + τQ̃_2·Q_1` with `Q̃_2 = Q_2 + (N − 1)Q_1`, no
+constant term, and `r̃ = Q̃_2 / Q_1` is the shifted Pell ratio of §25. For `N = 3`, `Q_2 = −2Q_1` identically, so `G ≡ 0`: the certificate
+needs five points because three give the degenerate ratio `−2`, which is a square (`−2 = i(1 + i)²`) and sits in the even channel.
+
+**Hole potentials.** `√2 − η_i = −x_i^{−1}(x_i − ζ_8)(x_i − ζ_8^{7})` and `−√2 − η_i = −x_i^{−1}(x_i − ζ_8^3)(x_i − ζ_8^5)`, so `P` and `P̄` are the
+chord products from the configuration to the two pairs of holes, and `η_i = x_i^{−1}(x_i − ζ_8²)(x_i − ζ_8⁶)` the chords to the quarter
+points. With `H_m = ∏_i (x_i − ζ_8^m)`: `P ∝ H_1H_7`, `P̄ ∝ H_3H_5`, `e_N ∝ H_2H_6`; the quarter turn shifts the hole index by two. The Pell
+vector is the hole potential (toolkit §12) in this exact form.
+
+**The leading forms are committee sums** `[P]` algebra / `[T]` `o026gu` (levels `32`, `64`, five and seven points, twelve samples).
+`Q_1 = e_N(N − 1 + Σ_{i≠j} η_i/η_j) + 2(…)` and `Σ_{i≠j} η_i/η_j = Σ_{i<j}(η_i + η_j)²/(η_iη_j) − N(N − 1)`, with `N − 1` and `N(N − 1)` even, give
+
+`Q_1 = Σ_{|S|=2} e_1(S)²·η_{S^c} + (deeper)`,   and likewise   `Q_2 = Σ_{|S|=4} e_3(S)²·η_{S^c} + (deeper)`
+
+(`η_{S^c}` the product over the complement). Measured: the remainders are deeper than `v(Q_j)` by about a turn, and `v(pair sum) = v(Q_1)`
+exactly. So the first Pell coordinate is a sum over two-point committees of the squared real chord times the complementary product, the
+second a sum over four-point committees; the certificate's five-point committees arise from their products. The real chord has depth
+`v(η_i + η_j) = v(η_i − η_j) = 2 + ν_{ij}` (one cross-chirality digit plus the chord level, §29), so the pair term has depth `2N + 2ν_{ij}`.
+
+**The parity law one level down** `[T]`/`[M]`. `v(Q_1) = 2N + 2ν*`, with `ν*` the smallest chord level occurring an odd number of times
+among the pairs, in ten of twelve samples; at level `32` with five points the number of level-`4` pairs is `p(5 − p)` for the split `(p, 5 − p)`
+of the points between the two classes modulo `8`, always even, so the level-`4` terms always tie and cancel. The two exceptions are tie
+resolutions: the even count of equal-level terms cancels only to a finite depth (`34` instead of `42`, `62` instead of `78` at level `64`),
+exactly the mechanism of §20 inside one Pell coordinate.
+
+**The chirality form of the real coordinate** `[P]`. Exactly, `η_i = ζ^{−1}(c_i + ζ_n c_i^{−1})` with `c_i = ζ_{n/2}^{−(k_i − 1)/4}`, a root of
+unity two rungs down; the exponent is an integer because `k_i ≡ 1 mod 4`. So each real coordinate is a unit times `(ζ_n + c_i²)`: a chord
+from `ζ_n` to the effective point `c_i² = ζ_n^{1 − k_i}`, and the mirror of that effective point about `ζ_n` is the effective point of the
+reflected exponent `−k_i`. Complex conjugation acts on `q_j = Q_j/ζ` by `c(q_j) = ζ_n q_j`, which mirrors effective points, so every Pell
+coordinate's effective point is unitary: `c(r_j) = 1/r_j`.
+
+**What remains** `[C]`. In the fold channels (§33) the mirror relation reads `r(q_2) = ζ_n² / r(q_1)`, equivalently that the leading forms of
+`Σ_{|S|=4} e_3(S)²η_{S^c}` and `Σ_{|S|=2} e_1(S)²η_{S^c}` have the same effective point modulo `2`, with every `η_l = B_l(ζ_n + c_l²)` explicit.
+Reality gives one relation (`c(r_j) = 1/r_j`); the mirror relation is a second, between the two coordinates, and it has not been derived. It
+is now an identity in the group ring of the roots of unity two rungs down, modulo `2`, in the explicit variables `c_l`: finite, concrete,
+and open. **The prize is not proved.**
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
