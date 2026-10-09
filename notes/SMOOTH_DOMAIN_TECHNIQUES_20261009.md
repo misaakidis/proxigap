@@ -1252,4 +1252,61 @@ large when `m` is divisible by a high power of two; the antipodal pair (`m = n`)
 fold's kernel sitting where the two geometries are most opposed. The Euclidean geometry is the circle and the cube; the `2`-adic geometry is
 the tree and the flag; the polygon of power-of-two order is the one object on which both are regular. **The prize is not proved.**
 
+## 37. Lagrangian mechanics applied: action, least action, Euler–Lagrange, Noether, Hamilton–Jacobi, one loop, localisation, and the Lagrangian Grassmannian `[P]` classical / `[D]` dictionary
+
+**Action and least action** `[P]` for the mechanism, `[D]` for the names. The certificate is a sum over committees (five-point histories) of
+terms of `2`-adic size `2^{−E(S)/n}` with fermionic signs (framework §§15, 23): a path integral `Σ_paths e^{−S/ℏ}` with the **energy as the
+action** and the horizon as `ℏ`. Hamilton's principle holds *exactly*: by the ultrametric inequality the sum has the valuation of its
+least-action term whenever the minimum is attained an odd number of times. The classical path is the cheapest committee, the `2`-adic
+Laplace method has no corrections, and the parity law is the statement that stationary phase is exact. Degenerate minima, several
+classical paths of equal action, interfere through the fermionic signs: that is an accident.
+
+**Euler–Lagrange** `[P]`. Stationarity of the action under a variation of the path is exchange stability of the committee: for every member
+`i ∈ S` and non-member `j`, `E(S − i + j) ≥ E(S)`, i.e. `Σ_{l ∈ S∖i} (ν_{jl} − ν_{il}) ≥ 0`: the `2`-adic Coulomb forces on each member balance.
+The cheapest committee is a critical point of the energy functional on five-subsets, the discrete Euler–Lagrange equation.
+
+**Noether's table** `[P]` (framework §23 organised by symmetry).
+| symmetry of the action | conserved charge |
+|---|---|
+| time translation (the fold) | energy, in level units; depth under the norm |
+| translation of the circle (`k_i ↦ k_i + c`; the energy depends on differences only) | total momentum `Q = Σ k_i`, the charge of the exact-copy formula (§20) |
+| dilation by the Galois group (`k ↦ mk`, `m` odd; the energy depends on `v_2` of differences only) | the Galois character, the root number, the charge class (framework §§16, 48) |
+| reflection (`k ↦ −k`) | chirality (framework §29) |
+| half turn (`k ↦ k + n`) | fermion parity (framework §43) |
+| the lift gauge | no observable charge (Elitzur, §34 item 6) |
+
+**Legendre transform and Hamilton–Jacobi** `[D]`. Position is frequency and momentum is depth; the Pascal–Sierpinski transform between the
+frequency basis and the depth basis is the position–momentum transform, the Fourier transform of §35 (framework). The Hamilton–Jacobi
+principal function `S(q, t)` is the depth `v(G_n(k))` as a function of configuration and horizon; at infinity `∂S/∂t = μ`, the content, and
+`S − μt = λ`, the order, is the conserved Hamilton–Jacobi constant of §36 (Theorem 2). The phase space is the torus of frequency angle and
+depth angle (framework §26); the fold doubles both coordinates, so in absolute units it is expanding (entropy one bit per cell per tick),
+and in level units it is conservative: the renormalisation-group clock.
+
+**One loop and the missing theorem** `[D]`. Beyond the classical term, Laplace's method brings the fluctuation determinant, the Hessian of
+the action at the critical point. In the fold calculus this is the second layer: the staircase of framework §32, whose coefficients are
+universal Pascal injections independent of the configuration, exactly as a one-loop determinant is a universal factor. The excess bound is
+the statement that the Hessian is non-degenerate: no flat direction of the action at the ground state beyond one carry. A flat direction is
+a continuous symmetry (Goldstone), and the only symmetries available are the Klein and Galois rotations, excluded by admissibility: so the
+forbidden-rotation hypothesis (§21) is, in these words, "the action has no flat directions on the admissible set", the non-degeneracy of
+the Hessian, a Morse-theoretic gap.
+
+**Localisation** `[D]`, classical in its models. Duistermaat–Heckman and Atiyah–Bott: for a torus action the stationary-phase approximation
+is exact, the integral localising to the fixed points with the inverse product of weights as denominators. Schur functions are such
+localisation sums (the Weyl character formula is Atiyah–Bott for the flag variety), and the committee expansion of the certificate, a
+Schur `P`-function with chords as weights (framework §12), has this shape: the committees are the fixed-point contributions and the chords
+the equivariant weights. The ultrametric exactness of Hamilton's principle above is the `2`-adic shadow of this exactness.
+
+**The Lagrangian Grassmannian and the Maslov index** `[P]` classical / `[D]`. The Schur `P` and `Q` functions are the Schubert classes of the
+Lagrangian Grassmannian `LG(n, 2n)` (Pragacz), the space of Lagrangian subspaces of a symplectic space, the space of generating functions
+of canonical transformations: the certificate is built from the cohomology of the space of Lagrangian submanifolds. The Maslov index of a
+path of Lagrangians counts its caustics (degenerations of the projection to position space), and the Maslov–Wall–Kashiwara index of a
+triple of Lagrangians, the cocycle of the Weil (metaplectic) representation, takes values in the eighth roots of unity through the Weil
+index `γ(q) = e^{2πi·sig(q)/8}`, a normalised Gauss sum. The finite Fourier transform is the Weil representation's image of the symplectic
+quarter turn `[[0, 1], [−1, 0]]` (framework §48), its square the reflection, and its projective ambiguity is an eighth root of unity: **the
+holes `x⁴ = −1`, the primitive eighth roots, are the possible values of the Maslov–Weil anomaly of the quantised fold.** The hole
+`ζ_8 = (1 + i)/√2` relating the two half-units (framework §26) is the Weil index of the one-dimensional quadratic form, and the Gauss sums of
+the three chiralities (framework §37) are its three nontrivial values. In this dictionary the certificate's hole structure is the Maslov
+cocycle of the Fourier transform, the accidents are caustics, and the excess bound is the statement that the caustics of the admissible
+family are simple. **The prize is not proved.**
+
 *Status: toolkit and programme. Nothing here changes an open link. **The prize is not proved.***
