@@ -415,5 +415,39 @@ invariant under a turn that admissibility forbids. That is the one statement to 
 - **Status.** The identities are `[P]`; the exact property needed is that the relation never holds for a non-even `K`, and this
   note does not prove it. **The prize is not proved.**
 
+## 11. Norm spaces, the Newton polygon as the tower, zonotopes `[D]` with `[P]` facts
+
+- **Two norm spaces.** (i) Archimedean: the clock signal in `ℓ^p`. `p = 1` is the budget (`|G| ≤ ‖Φ‖_1`), `p = 2` is Parseval,
+  Hausdorff–Young sits between. Over the twins the power means form a convex family in `p`, and the `2`-adic depth is the
+  `p → 0` member: `2^{v(G)/n}` is the geometric mean of the twins' sizes when no odd prime divides the norm. Jensen's chain
+  geometric `≤` quadratic `≤` max is the product formula; it bounds the depth of a nonzero certificate and never excludes zero.
+  (ii) Non-archimedean: the Gauss norm `V_λ(f) = \min_j(v(f_j) + jλ)` on series is a valuation (Gauss's lemma): products are
+  exact Minkowski sums of polygons, sums obey the ultrametric triangle inequality `V(f+g) ≥ \min` with equality off ties. Every
+  inequality in the problem is sharp except at ties, and because the residue field is `\mathbb F_2` equal-size terms always tie.
+  **The problem lives in the equality case of the ultrametric inequality**, which no inequality decides; an identity must.
+- **The polygon is the tower.** For one shape `K` the series `𝒢(s) = g_K(1+s)` is fixed and the level is the slope: level `n` is
+  slope `−1/n`, the collapse is `λ → ∞`, infinity is `λ → 0`. `[P]` An edge of slope `−1/n` joins `(j, v)` to `(j + kn, v − k)`:
+  an accident is two coefficients `n` apart in index and one carry apart in valuation, aliasing as a carry. Admissible `K` at
+  level `n` is admissible at every level `≥ n`, so (Core₂) for `K` is one of a chain of statements at slopes `−1/n, −1/2n, …`,
+  true at `λ → 0` (bottom edge at height `1`, the beats theorem) and for all small `λ` (level-free). Truncating to the prize is
+  walking the polygon from the bottom edge back to slope `−1/n`.
+- **Committees are zonotopes, and admissibility makes them flat at the prize.** `[P]` A chord series `1 + (1+s)^Δ` has one edge, of
+  slope `−1/ν`, `ν = 2^{v_2Δ}`; a committee's polygon is the Minkowski sum of ten chord segments, five hole segments of slope
+  `−1/4`, and the content; all its edges are at dyadic slopes, and admissibility (`ν ≤ n/2` for every pair) makes them all
+  steeper than `−1/n`. So the lower hull of the union of committee polygons has **no edge at any slope in `[−2/n, 0)`**: every
+  committee, and their hull, is clean at every level `≥ n`. The certificate's polygon is the polygon of the **sum**, which lies
+  above that hull wherever leading coefficients cancel. (Core₂) says the sum's polygon acquires no edge of slope `−1/n`; (R′) says
+  it stays within one carry above the hull there.
+- **The swap law is one line of convex geometry.** Two committees that differ by one seat swap have zonotopes that differ in one
+  segment; their leading coefficients are equal mod `π`, so the sum follows the shared vertices and rises by exactly the length of
+  the differing segment, the chord between the twin seats (§39.2). For `k` independent swaps the `2^k` committees sum to the
+  hull shifted by the Minkowski sum of the `k` difference segments: excess `= Σ` of the `k` chords, which is the sum rule for
+  independent swaps. Products never tie; the remaining case is dependent swaps, where the difference segments themselves have
+  equal length and the second-order differences tie, which is the Lucas rule of §46 and the open mixed-order case.
+- **Induction.** Over the tree, by Minkowski sums (exact). Over `N`, by Laplace expansion along a new pair (three families:
+  zero, one or two new members in the committee), which is the slicing induction of the theorems lane. The one statement left
+  in this language: at slope `−1/n` the sum's polygon rises above the hull by less than one carry plus the couple cost, i.e. the
+  parity at the hull's vertex becomes odd before the index has moved by `n`.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
