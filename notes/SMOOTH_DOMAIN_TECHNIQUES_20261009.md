@@ -439,4 +439,35 @@ same moves made in our domain.*
   the resultant equidistributed modulo `p`, and the trade-off that depth at `2` buys safety at `p`. It does not replace the cascade lemma of §17.
   **The prize is not proved.**
 
+## 19. What the convexity of norms can and cannot prove here `[P]` / `[D]`
+
+- **Archimedean convexity bounds from above, or bounds averages.** Hadamard's inequality bounds the Pfaffian by the product of the norms of
+  its rows; Hausdorff–Young and Riesz–Thorin bound the transform of the wound counts from above in `ℓ^q`; Jensen and the plurisubharmonicity of
+  `\log|G|` give the Mahler measure, so the *average* of `\log|G|` over the configuration torus is at least `\log 2`. None of these says anything about
+  `G` at one point. The twins are a discrete sample of the torus along the rotation curve, and the average of `\log|G|` over the sample is
+  `(2/n)\log|N(G)|`; because `\log|G|` has logarithmic singularities along the wall, no smoothness controls the sample average by the continuous one,
+  and an accident is exactly a sample landing on the singularity. Combined with the product formula these inequalities bound the `2`-adic depth of
+  a *nonzero* certificate (§15), which is the depth bound, not an exclusion.
+- **Non-archimedean convexity: the three-circles inequality across the tower** `[P]`. The Gauss norm `V(λ) = \min_j(v(g_j) + jλ)` is concave in the
+  radius (Hadamard's three-circles theorem holds for non-archimedean sup norms), and the levels are the radii `λ_s = 2^s/n`. Concavity puts `V` below
+  its tangents: with `j_0` the dominant index at the finer level `2n`,
+  > `V(1/n) ≤ V(1/2n) + j_0/(2n)`,
+  
+  the Gauss norm at the prize level is at most the Gauss norm one level closer to infinity plus the dominant index times the radius step. This is
+  "truncation from infinity by convexity", and it is sharp off the kinks. But `v(G_n) = V(1/n)` only when the vertex at slope `−1/n` is unique; an
+  accident is a kink exactly there, where the value jumps above the Gauss norm. Convexity bounds the generic value and counts the kinks (finitely
+  many per shape, at most the number of distinct coefficient valuations), which is finiteness of accident levels per shape and not exclusion.
+- **Tropical convexity: why ties are forced** `[P]`. Re-centred at the cluster centres, the committee sum tropicalises to `E_{\min}(\text{tree}) =
+  \min_S Σ_{\rm pairs}ν`, a concave piecewise-linear function of the edge lengths of the tree, and `v(G) ≥ E_{\min}` with equality off the corner locus,
+  the tropical hypersurface where the minimum is attained twice. For generic real edge lengths the corner locus has codimension one and a
+  configuration avoids it, so `v(G) = E_{\min}` generically. Our edge lengths are powers of `2`, and equalities between sums of ten powers of two are
+  common, not rare: **the quantisation of `2`-adic distances puts configurations on the tropical hypersurface**, which is the isosceles sibling
+  structure in convex language. Convexity thus explains the ties and gives the lower bound; the excess above the hypersurface is outside its reach.
+- **Geometry of numbers goes the wrong way.** Minkowski's theorem and Siegel's lemma produce lattice points in convex bodies; the accident lattice
+  `\{u : u_e = u_{e+n}\}` is a sublattice and we want to show the wound-count vector avoids it. Existence theorems cannot do that.
+- **Summary.** Convexity of norms yields three true statements, each one-directional: an upper bound on the generic value across levels, a lower bound
+  `v(G) ≥ E_{\min}` with the ties as the corner locus, and an upper bound on the depth of a nonzero certificate through the product formula. The
+  exclusion of the zero is an equality-case statement, and inequalities do not decide their own equality cases; the identity needed is the cascade
+  lemma of §17. **The prize is not proved.**
+
 *Status: toolkit and programme. Nothing here changes an open link. **The prize is not proved.***
