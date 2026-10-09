@@ -798,4 +798,60 @@ missing direction, for the simplest possible instance: the squaring map, the mul
   eigenvalues carry no depth information. That degeneration is the residue field `\mathbb F_2` once more, and it is why the deterministic half (depth in
   the flag) and the statistical half (which hyperplanes) are coupled only by the covolume. **The prize is not proved.**
 
+## 28. The fold as the source of the duality, the snapshot at the prize prime, and where the prize parameters sit `[P]` classical / `[D]`
+
+**How the fold causes the duality** `[P]`. The duality is Pontryagin's (Cartier's for the group scheme): the circle of roots of unity against
+the lattice of frequencies. The fold is the one endomorphism that is its own dual. On the circle it is the squaring `ζ ↦ ζ²`, the Frobenius
+at `2`; on the frequency lattice it is doubling `e ↦ 2e`, the shift of the binary digits (the Verschiebung side), and the two compose to
+multiplication by `2`, one turn of the depth helix (framework §22): a fold followed by a digit shift is one carry. Its kernel on the circle
+is the half turn, the antipodal pair, which by Rédei–de Bruijn–Schoenberg is the only relation among `2`-power roots of unity (framework
+§24); its cokernel on the frequencies is the parity of the index, the even/odd split. Kernel and cokernel are exchanged by the duality:
+the exact sequence "even frequencies inside all frequencies, quotient the parity" is dual to "half turn inside the circle, quotient the
+half circle". Decimation in time (keep the even samples, the subfield tower, the tree induction) and decimation in frequency (identify
+`e` with `e + n`, the aliasing, the quotient flag) are the two sides of this one sequence, and the Cooley–Tukey factorisation of the
+transform exists because the fold filters the group. In characteristic `2` the fold is a ring homomorphism (Frobenius), which is why the
+Pascal matrix modulo `2` is a tensor product of identical butterflies with no twiddles; in characteristic `p` it is only a group
+homomorphism, which is why the fold at the prize prime needs a unit twiddle, the random combination of the even and odd parts. The two
+faces of the shift operator, unipotent at `2` (Pascal) and semisimple at `p` (Vandermonde), are its Jordan decomposition (framework §21).
+
+**How it connects `2` and `p`** `[P]` / `[D]`. The same fold acts at both places: at `2` as a shear whose second output is divided by the
+chord (depth is created), at `p` as a rotation with a unit twiddle (nothing is created, Parseval holds). The Frobenius at `2` is the fold
+and is time; the Frobenius at `p` is `ζ ↦ ζ^p = ζ`, the identity on the circle: the prize prime is a stationary observer, time frozen, a
+snapshot. The prime's own position on the helix is `v_2(p − 1)`: it splits completely exactly that many levels up the tower (framework
+§22), so the horizon must satisfy `2n | p − 1`; the sampling budget is bounded by the `2`-adic depth of the quantisation budget, which is
+the FFT-friendliness of the field. The only quantitative coupling is the product formula, read as follows: the norm of the certificate is
+the product of its snapshots over all `n` sampling phases (the twins), and it equals a power of `2` fixed by the depth times an odd
+integer. A snapshot that vanishes modulo `p` at some phase contributes a factor `p` to the odd part, so the number of vanishing phases is
+at most the leftover budget, archimedean size to the `n` divided by the depth's power of two, measured in units of `log p`. The deeper the
+certificate `2`-adically, the smoother and more degenerate the wave, the fewer phases at which its snapshot can vanish. Depth is spent at
+`2`, the remainder is available at `p`, the archimedean size is the total (§27). Chebotarev places the prime's Frobenius class, i.e. the
+sampling phase, uniformly; the prize prime is chosen in the trivial class so that every phase is available.
+
+**The snapshot** `[P]` classical. The smooth domain is the continuous circle (all levels at once: the solenoid). The configuration's wave is
+a trigonometric polynomial with the points as its frequencies. Sampling it at `2n` equally spaced points restricts it to the `2n`-th roots
+of unity, and the sampling theorem (Nyquist–Shannon, Poisson summation) says what this does: frequencies above the horizon fold back onto
+frequencies below it, the aliasing, and the sampled coefficients are the Poisson sums along the fibres, here twisted by the half-turn
+sign, which are exactly the wound counts of framework §21. The fold is aliasing; the `2`-adic structure arises because the sampling rate is
+a power of two, so the aliasing is radix-2 and the dual filtration is the `2`-adic one. The prize prime is the second budget: each sample is
+a residue, so the field size is the number of distinguishable amplitudes, the quantisation, and the twins are the choice of sampling
+phase. Two budgets, two kinds of accident: aliasing accidents are frequency collisions under the fold (`2`-adic); quantisation accidents
+are two distinct smooth values indistinguishable modulo `p`, the hyperplane coincidences of §27 (`p`-adic). Over a finite field this
+dictionary is the theory of Reed–Solomon codes: a codeword is a sampled band-limited signal, the rate is the bandwidth fraction (the
+oversampling factor is its inverse), interpolation is reconstruction, and the fundamental theorem of algebra (Schwartz–Zippel) is the
+statement that a nonzero band-limited signal vanishes on at most degree-many samples; the number-theoretic transform is the DFT over
+the `2`-adic subgroup of the field.
+
+**Where the prize parameters sit** `[D]` (named, not valued). The field: the quantisation budget and the number of sampling phases; its
+`2`-adic depth caps the horizon. The domain size, a power of two: the sampling budget, the horizon `2n`, the depth of fold time. The
+rate: the fraction of the circle's harmonics a codeword may occupy, the band limit. The proximity parameter: the fraction of corrupted
+samples, with the classical thresholds (unique decoding, Johnson, capacity) as the regimes. The folding factor two and the number of
+rounds: the radix and the length of fold time, the rounds being the logarithm of the domain. The folding challenge: the unit twiddle at
+`p`, a random `p`-adic unit combining even and odd parts; the bad challenges are `p`-accidents. The repetitions and the list size:
+statistical confidence and the number of codewords a corrupted snapshot can be close to. The programme's division of labour (§25)
+follows: the core statement is the smooth-domain fact that the certificate is a nonzero algebraic integer (no accidents at infinity,
+framework §22: linear growth of the valuation in the level); its `2`-adic depth is the part of the budget the fold has already spent; the
+snapshot at the prize prime can vanish at no more phases than the leftover budget allows, which is the statistical half (O2)–(O4). A
+proximity gap, in these words, is the statement that the accidents created by truncation to the two budgets are rare, in proportion to the
+leftover budget over the field size. **The prize is not proved.**
+
 *Status: toolkit and programme. Nothing here changes an open link. **The prize is not proved.***
