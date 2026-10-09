@@ -1,0 +1,166 @@
+# The smooth-domain toolkit: the techniques, their intuition, and what each gives the certificate
+
+*2026-10-09. A companion to `RADIX2_DFT_FRAMEWORK_20261009.md` (sections 1–20 of that note are cited as §F1–§F20). Written in words:
+each technique is stated with the intuition that makes it work, then applied to the problem on the smooth domain, where every
+object is classical. No computation was run for this note. Tags: `[P]` a classical theorem or an identity; `[D]` a reading; `[C]` a
+conjecture. The nodes are the roots of `T_N`, `x = \cos θ`, the fold is `C = T_2(x) = 2x^2 − 1`, the holes are `±1/\sqrt2`, the code is
+degree `≤ H − 2` with `H = N/2`, and `E` is the error set of a close codeword (`|E| = H − 1`), `K` its agreement set (`|K| = H + 1`).
+**The prize is not proved.***
+
+---
+
+## 0. The division of labour `[D]`
+
+Two facts already banked fix what the smooth domain can and cannot do (§F17). The certificate vanishes along a wall on the smooth
+torus, and the Galois lane's census found admissible shapes whose one-variable certificate has roots on the horizon circle that are not
+roots of unity. So no smooth argument can exclude a zero by itself. What the smooth domain can do is everything that is a *magnitude*
+or an *inequality*, uniformly in the number of points: equilibrium, quadrature, discrepancy, the locality of potentials, the conditioning
+of Vandermonde systems. What torsion adds is one fact, Lam–Leung: an exact equality between integer combinations of `2`-power roots of
+unity is an antipodal balance. The programme of this note is to let the smooth domain carry the magnitudes and let torsion carry the
+phases, and to state exactly the rigidity statement at which they must meet.
+
+## 1. The dictionary: circle, interval, equilibrium `[P]`
+
+- **Joukowski.** `x = \cos θ = (z + 1/z)/2` folds the unit circle onto the interval. Fourier analysis on the circle is Chebyshev analysis on
+  the interval: `T_k(\cos θ) = \cos kθ`, the DFT at the `2N` corners is the discrete Chebyshev transform at the `N` nodes, and the Klein pair
+  `\{z, 1/z, −z, −1/z\}` is the pair `\{x, −x\}`.
+- **The nodes are Fekete points.** The roots of `T_N` minimise the logarithmic energy of `N` charges on the interval, and their counting
+  measure converges to the equilibrium measure `dx/(π\sqrt{1 − x^2})`, which is the uniform measure on the circle pulled back. Every
+  statement about a subset of the nodes is a statement about a deviation from equilibrium.
+- **The fold is the Chebyshev map.** `T_2(x) = 2x^2 − 1` is angle doubling; `T_{2^s}` is the `s`-fold; the critical point is `0`, its image is
+  `−1`, and the holes `±1/\sqrt2` are the first preimages of the critical point. The hole polygon of level `s` is the `s`-th preimage of the
+  critical point (§F12, the parametric construction). The semigroup `T_2∘T_{2^s} = T_{2^{s+1}}` is the tower.
+
+## 2. Gauss–Chebyshev quadrature: the full set is a perfect sampler `[P]`
+
+**Intuition.** The `N` Chebyshev nodes integrate every polynomial of degree below `2N` exactly against the equilibrium weight: the
+discrete node measure and the continuous equilibrium measure agree on all low moments. A sampler that is exact to twice its size.
+
+**Application.** (i) The full node set has vanishing moments of every order `1 ≤ k < 2N` in the Chebyshev basis: this is the smooth form of
+"the full polygon is invisible", the merge law's reason. (ii) For a subset `E` and its complement `K`, the moments of `E` are minus the
+moments of `K` for all these orders: complementarity, which is why the descent through the full orbits works and why the certificate can
+be written on `E` or on `K` indifferently. (iii) The code has dimension `H − 1` and the agreement set `H + 1` nodes: the two extra agreements
+are the first two moments beyond what the code can absorb, and the certificate is the condition that the pencil parameter `γ` absorbs one
+of them and the other vanishes. In equilibrium language, a close codeword exists iff the error charge has a specific relation between
+its first moments beyond exactness and its potential at the holes (§4).
+
+## 3. Aliasing: undersampling folds the high modes `[P]`
+
+**Intuition (Shannon).** Sampling below twice the bandwidth folds frequency `N + j` onto `N − j` with a sign. Here `T_{N+j} ≡ −T_{N−j}` on the
+nodes. A polynomial of degree `N + 3` seen at the `N` nodes is its reduction modulo `T_N`, and only its top four coefficients fold.
+
+**Application (§F10).** Interpolating the sheet-weighted data on `K` is the same as interpolating `\sqrt2\,T_HT_4W_E` on all nodes and
+dividing by the error locator `W_E`; the latter has degree `N + 3`; so the certificate is the aliasing of exactly four Chebyshev coefficients
+of the locator, `w_{H−4}, …, w_{H−1}`, read at the holes, where `T_2 = 0` silences one of them. **The level enters the problem in no other
+place.** Shannon's picture says why there is a finite-horizon effect at all; it says nothing about why the folded sum is nonzero, because
+for an arbitrary signal it would vanish for some sample set. The structure that forbids this is arithmetic (§0).
+
+## 4. Potential theory: the locator is a potential, the Pell vector is its value at the holes `[P]` / `[D]`
+
+**Intuition.** `\log|W_E(x)| = Σ_{y∈E}\log|x − y|` is the logarithmic potential of unit charges at the error nodes. It is a smooth function off
+`E`, harmonic there, dominated near a point by the charges near that point, and it depends on the far charges only through a smooth kernel.
+
+**Application.** `W_E(±1/\sqrt2) = b ± \sqrt2\,a` is the Pell vector (§F10, §F18): the Pell vector is the potential of the error charge at the two
+holes, with a phase. The Pell ratio `P_+/P_−` is the exponential of the potential *difference* between the holes. In the fold picture (§F18)
+the hole values are the even and odd parts of the locator at the critical fibre. So the certificate condition
+> `w_{H−4}\,(P_+ − P_−) = \sqrt2\,(w_{H−3} − w_{H−1})\,(P_+ + P_−)`
+
+reads: **the asymmetry of the error charge between the two holes, measured locally by its potential there, equals its asymmetry measured
+globally by its first few moments** (the aliased coefficients are Newton functions of the first four power sums of the error nodes). A
+mirror-symmetric error set has both asymmetries zero: the even codewords. The theorem is that for an error set with no Klein coincidence
+the two asymmetries are never in this ratio unless both vanish.
+
+## 5. Discrepancy: a half-density set has a large low moment `[P]`
+
+**Intuition (Erdős–Turán).** The discrepancy of a point set from the equilibrium measure is bounded by a weighted sum of its first `K`
+Fourier coefficients, for any `K`: a set cannot be badly distributed and have all its low moments small. Conversely a set of density one half
+has discrepancy of order one, so for every fixed `K` some moment of order `≤ K` is large, with a constant independent of `N`.
+
+**Application.** The error set is about half the nodes. Taking `K` the size of the window, the Erdős–Turán inequality gives: one of the
+first few moments of `E` is of order `N/K`, uniformly in `N`. This is the smooth statement that **the aliased coefficients cannot all be
+small**, and it is uniform in the number of points because it is about density. It is the archimedean shadow of the parity law: the
+cheapest committee is the most spread set, and spreading is low-moment mass.
+
+## 6. Prony, Hankel, Kronecker: minors are Schur functions `[P]`
+
+**Intuition.** Samples of `Σ_jc_jx_j^k` fill a Hankel matrix whose rank is the number of distinct sources; Kronecker's theorem says the Hankel
+minors of a rational function vanish only in blocks fixed by its degree; a table of minors is *normal* when none vanishes. For sources at
+the points of a configuration the Hankel minors of the complete symmetric functions are Schur functions (Jacobi–Trudi), and the Pfaffian
+minors of the odd-harmonic series `∏(1 + xz)/(1 − xz)` are Schur `P`-functions (Schur's Pfaffian formula, §F12, §F15).
+
+**Application.** The certificate is a low-order Pfaffian minor of the Prony data of the configuration. Its vanishing is a non-normality of
+the Pfaffian table at the staircase. For the full window (`d = N`) the minor is the Weyl denominator and non-normality is exactly a
+cancelled zero–pole pair of the rational function, an antipodal pair: lowest terms. For a window smaller than the configuration, the
+classical theory says non-normal configurations form a proper algebraic subset; the theorem says the chiral torsion configurations avoid it.
+
+## 7. Super-resolution and Vandermonde conditioning: the Rayleigh limit `[P]` / `[D]`
+
+**Intuition.** A window of `d` low modes resolves point sources on the circle exactly when their minimum separation exceeds a constant over
+`d` (the Rayleigh limit); below it the Vandermonde system is ill-conditioned (Moitra's theorem, proved with Beurling–Selberg extremal
+functions). Dual certificates in super-resolution are trigonometric polynomials that interpolate signs at the sources: smooth objects.
+
+**Application.** With `d = 5` modes the archimedean theory resolves at most a handful of sources; for `N` comparable to the horizon the
+window is hopelessly small, which is why the campaign's hard case is the prize rate. But the certificate is not a recovery problem, it is a
+single minor, and in the `2`-adic metric separation is the depth of merging under the fold. **The theorem is a `2`-adic Rayleigh criterion:**
+a window of `2^s + 1` modes resolves any number of sources as long as no two are antipodal, because at `2` the window sees chords, not
+counts (§F15, §F20). The proof of the archimedean criterion through extremal functions is the kind of proof to imitate, with the
+equilibrium measure in the role of the uniform measure and the `2`-adic chord in the role of angular separation.
+
+## 8. Generating functions and the binary identity: the tower inside the subharmonics `[P]`
+
+**Intuition.** `1/(1 − u) = ∏_{s≥0}(1 + u^{2^s})` is the binary expansion. Applied to each point it factors the complete generating function of
+a configuration over its folds.
+
+**Application.** With `E_Y(w) = ∏(1 + yw)` and `H_Y(w) = ∏(1 − yw)^{−1}`,
+> `H_X(z) = ∏_{s ≥ 0}E_{X^{2^s}}(z^{2^s})`, hence `Π_X(z) := ∏\frac{1 + xz}{1 − xz} = E_X(z)\,H_X(z) = E_X(z)^2\,H_{X^2}(z^2)`.
+
+The odd-harmonic series of `X` (the BKP times, the coefficients `q_k` in which the certificate is a Pfaffian) is the square of the
+elementary data of `X` times the complete data of the fold. Since `E_X(z)^2 = E_{X^2}(z^2) + 2C_X(z)` with `C_X` the cross terms,
+> `Π_X(z) ≡ Π_{X^2}(z^2) + 2\,C_X(z)\,H_{X^2}(z^2) \pmod 4`:
+
+the first `2`-adic digit of the odd-harmonic data is the data of the fold, the second is a cross term times the fold's complete data. This
+is the mod-`4` fold law and the two-digit structure (§F20) derived in one line, and it holds at every generation. The infinite sequence of
+subharmonics is the union over the tower of the elementary data of the folds, each generation in its own variable `z^{2^s}`.
+
+## 9. Chebotarev and the uncertainty principle: which accidents a `2`-power horizon permits `[P]`
+
+**Intuition.** At prime order every DFT minor is nonzero and `|\mathrm{supp}f| + |\mathrm{supp}\hat f| ≥ p + 1` (Tao); at `2`-power order both fail,
+and the extremal functions of the uncertainty principle (Meshulam) are indicators of subgroup cosets.
+
+**Application.** The wound counts of the certificate are supported on a quarter of the clock; at prime order their transform could not vanish
+on half the frequencies and the theorem would be immediate. At `2`-power order the only permitted accidents are subgroup-periodic
+functions, and periodicity under the half turn is antipodal balance. The theorem is a *restricted* uncertainty principle: configurations
+without Klein coincidences never produce subgroup-periodic wound counts (§F17).
+
+## 10. The bounded-excess theorem, the general statement all of this serves `[C]`
+
+For a window of dimension `d`, the valuation of the committee sum exceeds its ground state (the most spread committee) by at most `C(d)`
+carries, uniformly in `N` and in the horizon; hence the certificate is nonzero for every generation `s` (`d = 2^s + 1`), every odd `N`, every
+horizon, and every window of bounded dimension including the hole windows. Mechanism (§F20 and the discussion of 2026-10-09): ties are
+local, from the sibling symmetry of the tree, costing one chord each and summing to a geometric series over scales with coefficients
+bounded by `d`; or accidental, from near-relations among positions, each costing at most one carry by the torsion gap (`v(ζ^m − 1)` is a
+power of two at most `n`, or infinite), and counted by `d`. Two lemmas remain: local resolutions descend the tree and number at most `d`
+per scale, ending at the unit Wronskian of the window; accidental ties are counted by the window. At odd primes the local source is
+switched off and the same statement is the statistical half of the prize.
+
+## 11. The smooth-domain programme, and the rigidity statement at which it meets torsion `[D]` / `[C]`
+
+1. **Equilibrium** (§2). Measure the error set against the equilibrium measure; its moments are minus those of the agreement set.
+2. **Discrepancy** (§5). The error set has density one half, so one of its first few moments is of order `N/K`, uniformly in `N`: the
+   aliased coefficients are not all small.
+3. **Locality of the potential** (§4). The Pell vector is the potential of the error charge at the holes, dominated by the charges near
+   the hole polygon; the aliased coefficients are global moments. The certificate equates a local asymmetry to a global one.
+4. **Torsion closes the phases** (§0, §9). All quantities are integer combinations of `2`-power roots of unity; an exact equality is an
+   antipodal balance; so agreement of the two asymmetries is a symmetry, and admissibility is the absence of the only available one.
+
+The statement at which the four steps meet, and which this note does not prove:
+
+> **Rigidity.** *For a subset `E` of the Chebyshev nodes of density one half with no Klein coincidence, the odd-to-even ratio of its potential at
+> the two holes and the odd-to-even ratio of its first three surviving aliased moments are never equal unless both vanish.*
+
+Steps 1, 2 and 4 are theorems. Step 3 is a smooth inequality (how much of the hole potential comes from near the holes) that the smooth
+domain can prove but that cannot by itself exclude equality, because the wall exists; the exclusion must come from the phases. The
+rigidity statement is the single sentence in which the smooth magnitudes and the arithmetic phases have to be combined, and it is uniform
+in `N` because every ingredient is.
+
+*Status: toolkit and programme. Nothing here changes an open link. **The prize is not proved.***
