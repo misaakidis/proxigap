@@ -2260,5 +2260,44 @@ points; the infinities of the view from above are the Klein group, the holes are
 chiral points are half a turn from the holes in that view, and the certificate is a cosine in the fold plane whose vanishing is a pole of
 the tangent. **The prize is not proved.**
 
+## 51. The collision direction is the Fourier duality: digit depth against beat denominator, and the tangent identity that writes it `[P]` elementary / `[D]`
+
+**The duality.** Two points `k_a, k_b` approach each other `2`-adically when their lag `m = k_a − k_b` is divisible by a high power of two: they
+agree in their first `j` binary digits. Under the Pontryagin duality of §35 (digit strings against dyadic angles) this is a statement about
+the pair's *beat*: the two-point signal `δ_{k_a} + δ_{k_b}` has spectrum `1 + ζ^{mt}`, and the beat angle `m/2n` has denominator `2^{M+1−j}`, a *coarse*
+harmonic. So **deep agreement in digits is coarseness of the beat**: the pair generates the small subgroup `2^jZ/2n` of the frequency group,
+its beat is a low-order root of unity, and it is resolved by few folds (the collision time `M + 1 − j`, §23). The collision direction of
+toolkit §36 (chord level to infinity) is the direction in which the beat becomes a torsion angle of low order, `1/2, 1/4, …`: the pair
+becomes Klein-related, the boundary of admissibility, and the fold-symmetric leak of the uncertainty principle (toolkit §33). In one
+line: the collision is the pair's spectrum collapsing onto a subgroup.
+
+**The tangent identity** `[P]`. Seen from above (§50), the chord between two points is
+
+`tan a − tan b = sin(a − b) / (cos a·cos b)`,  and  `tan a + tan b = sin(a + b) / (cos a·cos b)`:
+
+the beat's sine over the two pole distances, and the virtual antipode's sine over the same. The denominators are the distances of the two
+points from the pole of the tangent (the quarter point, the folded hole); the numerators are the beat and the virtual antipode. For chiral
+points, `2`-adically: `v(cos a) = v(η_a) − v(2) = 2 − n`, a constant (the hole radius of §44 is pinned on the whole chiral class); `v(sin(a − b)) =
+v(ζ^{2m} − 1) − n = 2ν_{ab} − n` with `ν_{ab} = 2^{v_2 m}` the chord level; and `v(sin(a + b)) = 4 − n` since `k_a + k_b ≡ 2 mod 4`. Hence
+
+`v(tan a − tan b) = 2ν_{ab} + n − 4`,   `v(tan a + tan b) = n`  exactly, for every chiral pair.
+
+So in the view from above the pair energy appears *doubled* (the tangent is a function of the folded point `x²`, §48, so it sees the
+configuration one tick later, where every chord has twice the depth), the pole distances contribute only a constant, and the sum of any
+two chiral tangents is exactly one turn: all chiral tangents are congruent modulo one turn and differ beyond it by twice their pair energy.
+
+**Why only the collision is a boundary** `[P]`. In `tan a − tan b = sin(a − b)/(cos a cos b)` there are two ways to infinity: the numerator
+vanishing (the beat angle becoming torsion, the pair colliding) and a denominator vanishing (a point reaching the pole, the quarter point).
+On the chiral class the second is impossible, the pole distance is exactly constant, so the only variable in the chord seen from above is
+the beat's sine. This is toolkit §36's statement that the admissible set is non-compact in exactly one direction, now visible in the
+tangent: the chiral condition fixes the denominators and leaves the numerators, the beats, as the only degrees of freedom that can go to
+zero. Cotangent tells the same story with sines in the denominator (`cot a − cot b = −sin(a − b)/(sin a sin b)`), the pole now at the fold's
+fixed points `±1`, also at fixed distance from every chiral point.
+
+**Reading.** The Fourier duality "close in digits, coarse in beat" is the sum-to-product formula read `2`-adically (§44); the tangent packages
+the chord as beat over pole distances; and the collision direction, the only place where uniformity is not yet proved, is the direction in
+which the beat's sine vanishes, i.e. the pair's spectrum collapses to a subgroup. In the fold plane the same collision is the pair's two
+effective points (§36, `c_i² = ζ_n^{1 − k_i}`) merging, and the merge law of toolkit §20 is its bookkeeping. **The prize is not proved.**
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
