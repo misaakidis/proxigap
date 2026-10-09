@@ -1567,5 +1567,45 @@ the adjacent-digit wraps are read, and the certificate is one turn (the factor `
 of the first non-wrapping pair ("mod `π`" read to the first failure). The content of the Pell product is its accumulated scale, its digit
 pattern its phase; the fold carries phase into scale one pair at a time. **The prize is not proved.**
 
+## 35. Fourier as multiplication, and the two ends of the tower: mod `0` and mod `1` `[P]` classical / `[D]`
+
+**Fourier is the exponential: additive made multiplicative.** Complex multiplication adds logarithms and phases: `e^{s_1 + iφ_1}·e^{s_2 + iφ_2}
+= e^{(s_1 + s_2) + i(φ_1 + φ_2)}`. The Fourier transform does the same for functions: convolution (addition of positions) becomes
+pointwise multiplication, translation by `a` becomes multiplication by the phase `e^{−iωa}`, and the characters `e^{iωt}` are exactly the
+functions that turn addition into multiplication. The DFT matrix `ω^{ek}` is the exponential map `Z/2n → μ_{2n} ⊂ C^×` written out: the
+transform is polynomial evaluation at the circle, `X(ω^k) = Σ_e x_e ω^{ek}`. In the ring `Z[ζ]` the two structures are both present and the
+transform is the bridge: multiplying two elements is the (negacyclic) convolution of their wound-count vectors, and at the twins or the
+Galois embeddings it is pointwise multiplication; the norm is the product of the transform's values. The chord product `∏(ζ^a − ζ^b)` is a
+convolution of two-tap filters, which is why the fold network computes it (§21). The `2`-adic form of the same statement is Mahler's
+`ζ^k = (1 + π)^k = Σ C(k, m) π^m`: the Pascal matrix is the exponential written out, and in the chord basis multiplication adds depth
+indices with carries (`t_b² = t_{b+1} − 2t_b`: the square of a chord is the next chord, minus one turn times the chord), the `2`-adic
+"addition of logarithms". So the intuition is exact: Fourier is to translation and convolution what the exponential is to addition; it is
+the operation that makes the group law of the circle, complex multiplication of units, into the pointwise product.
+
+**Mod `0` and mod `1`** `[P]` classical. They are the two ends of the tower of moduli and they are Pontryagin dual.
+- Mod `0` is no reduction: `Z` (or `Z_2`, or the field of characteristic zero): the smooth domain, where the exponential `k ↦ (1 + T)^k` has
+  trivial kernel, nothing aliases, no accident exists, and the depth is the exact Weierstrass count (§22). For the configuration it is the
+  description by digit strings: compatible lifts `k ∈ Z_2`, the solenoid coordinate, time-like.
+- Mod `1` for a real quantity is the fractional part: `R/Z`, the circle. For the configuration it is the description by angles
+  `θ ∈ Z[1/2]/Z`, the dyadic fractions modulo one (§26); for depth it is the helix angle, depth modulo one turn, with the integer part
+  ("div `1`") the content. (Mod `1` for an integer is total collapse, the zero ring: the end of time, every point at `1`, the universal values
+  `Φ_N(1, …, 1)`; this is the other reading and it is the terminal object of the tower.)
+- The duality: `Ẑ = R/Z` and, `2`-adically, `(Z_2)^ = Q_2/Z_2 = Z[1/2]/Z`. The pairing is `(k, θ) ↦ e^{2πikθ} = ζ^k`, well defined for a `2`-adic
+  integer `k` and a dyadic angle `θ` because `2^j θ ∈ Z` for large `j` and `k mod 2^j` decides the value. **The two descriptions of the
+  configuration, digit strings (mod `0`) and dyadic angles (mod `1`), are Fourier dual, and the pairing between them is the complex
+  exponential `ζ^k`, whose `2`-adic expansion is Mahler's series.** This is the precise content of "Fourier is multiplication": the
+  character that pairs the two coordinates is a product of a `2`-adic integer and a dyadic fraction in the exponent.
+- Every actual modulus sits between the two ends: mod `π` (one digit, the residue field), mod `2` (one turn), mod `2^j` (the horizon, the
+  self-dual finite circle `Z/2^j`), mod `p` (the snapshot). The tower `Z/2^j` has dual the Prüfer group of dyadic angles, and the limits
+  are the two ends.
+
+**The certificate in these terms.** With windings `w ∈ Z` (mod `0`) and coefficients `a_w` of `Φ_N` grouped by winding, `G = Σ_w a_w ζ^w` is the
+Fourier transform of the integer sequence `a` evaluated at the fundamental angle `θ = 1/2n` (mod `1`); the wound counts are its aliasing to
+the finite circle (mod `2n`), and the snapshots its values at the twins (mod `p`). An accident is a zero of a Fourier series with integer
+coefficients at a dyadic angle, i.e. a cyclotomic factor of power-of-two conductor in the Laurent polynomial `Σ a_w z^w`; by de Bruijn
+(§24) such factors come only from the antipodal relation, so every accident is an aliasing cancellation. The thesis "fine at mod `0`,
+accidents at mod `2n`" is the statement that the Fourier transform of `a` is a nonzero function whose zeros at dyadic angles are the ones
+the finite circle forces. **The prize is not proved.**
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
