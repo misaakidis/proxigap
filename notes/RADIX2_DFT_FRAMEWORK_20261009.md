@@ -499,5 +499,39 @@ takes the hole-free case to its classical name and reads "`5` is just odd" from 
   about one classical symmetric function at torsion points, with the Weyl-denominator case (`N = 5`) as its base and the
   branching rule as its induction. **The prize is not proved.**
 
+## 13. The branching recursion: every even configuration is four virtual antipodes `[T]` / `[D]`
+
+*Harness `experiments/o026gq_schur_p_branching.py` (a few seconds): Schur `Q`-functions from Schur's Pfaffian in two-row `Q`'s, `P = Q/2^ℓ`;
+the sixteen shapes are the strict partitions inside `δ = (4,3,2,1)`, the subsets of `\{1,2,3,4\}`, which are the sixteen unit orbits of §8.*
+
+- **The staircase branches with unit coefficients** `[T]` (polynomial identity to `10^{−12}`):
+  > **`P_δ(X ∪ y) = P_δ(X) + y\,P_{432}(X) + y^2P_{431}(X) + y^3P_{421}(X) + y^4P_{321}(X)`,**
+  
+  the sum over the staircase with one part removed. (The general one-variable branching coefficients inside the staircase are `1, 2, 4`,
+  recovered numerically; only the staircase itself has all coefficients `1`.) Also `[T]` **`P_{421} = e_1·P_{321}`** exactly, in any
+  number of variables.
+- **The new point is heard only through ties** `[P]` from the identity. `y^j` is a unit, so the five candidate valuations for
+  `P_δ(X ∪ y)` are those of the five sub-staircase functions of `X` and do not depend on `y`. If the minimum were attained an odd
+  number of times, `v(P_δ(X ∪ y))` would be independent of where the new point sits. It is not (the tree energy depends on every
+  chord), so the minimum is always attained an even number of times, and the entire dependence on the new point enters through
+  the second digit of an even tie. `[T]` In every case computed the tie is even: at even `|X|`, `v(P_δ(X)) = v(P_{321}(X))` (12 of 12
+  sets at `n = 64`, `|X| = 4, 6, 8`); at odd `|X|`, the four removed-part shapes tie (35 of 36 scratch cases).
+- **Virtual antipodes.** Dividing by `P_{321}(X)` at even `|X|`:
+  > `P_δ(X ∪ y) = P_{321}(X)\,\big(y^4 + e_1(X)\,y^3 + b_2\,y^2 + b_1\,y + a_0\big)`, `a_0 = P_δ/P_{321}` a unit, `b_1 = P_{432}/P_{321}`, `b_2 = P_{431}/P_{321}` of positive valuation.
+  
+  The quartic is monic with unit constant term, so its four roots `−z_1, …, −z_4` are the **virtual antipodes** of `X`: the next point
+  is forbidden exactly when it is antipodal to a virtual point. The virtual quadruple `Z(X)` has `e_1(Z) = e_1(X)`, `e_4(Z) = a_0`,
+  `e_2(Z) = b_2`, `e_3(Z) = b_1`. For `|X| = 4` it is `X` itself (`P_δ(X∪y) = ∏_{a<b}(x_a + x_b)∏_a(y + x_a)`), which is the five-point
+  theorem; for `|X| ≥ 6` the virtual points are algebraic over `\mathbb Q(ζ)` with denominators dividing `P_{321}(X)`.
+  > **(Core₂), hole-free, in this language:** *no admissible chiral point is the antipode of a virtual point of an admissible even
+  > configuration.*
+- **Why this is the fundamental form of the one-point reduction** (§37). The certificate has degree four in each point because the
+  staircase has four removable parts; the quartic's coefficients are the four sub-staircase characters; and the induction on `N` is
+  literally the branching rule. The whole configuration `X` is summarised, for the purpose of placing one more point, by four
+  numbers, and admissibility of the new point is a statement about those four numbers against the clock.
+- **The gap.** Locating `Z(X)`: for `|X| = 4` the virtual points are the points; for `|X| ≥ 6` one needs that `Z(X)` never contains a
+  chiral admissible antipode, which is (Core₂) itself one size down plus the second digit of the tie. What the recursion contributes
+  is uniformity: the same quartic, the same four characters, at every `N`. **The prize is not proved.**
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
