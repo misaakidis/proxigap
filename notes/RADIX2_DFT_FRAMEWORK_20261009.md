@@ -1120,5 +1120,57 @@ frequencies is the half turn: there are no exotic vanishing sums (no regular-pol
 fold is the whole mechanism, and `G = 0` is exactly "every wound count is zero", as §21 stated. Every accident is an aliasing cancellation
 of wound counts, nothing else. This is the structural reason the problem is a pure radix-2 problem. **The prize is not proved.**
 
+## 25. The certificate is the fold-trace of the Pell product `[P]` identities / `[T]` harness `o026gs` / `[D]` readings
+
+**The definition, read in the fold language.** The harness `o026gi` defines `G = Q_2·τQ_1 + τQ_2·Q_1 + 2(N − 1)·Q_1·τQ_1`, where `Q_1`,
+`Q_2` are the Pell coordinates built from the real coordinates `η_i = x_i + 1/x_i` (`Q_1 = b + e_1 a`, `Q_2 = e_2 b + e_3 a`, `(a, b)` the
+Pell vector of `∏(Y − η_i)` at `Y² = 2`, `e_j` the elementary symmetric functions of the `η_i`) and `τ` is the quarter turn `x ↦ ix`, which
+sends `η` to `i(x − 1/x)`, i.e. shifts every point by a quarter turn.
+- `[P]` `Q_1, Q_2` have odd degree in the `η_i` (Pell parity: the rational part of `∏(√2 − η_i)` has degree `≡ N`, the `√2`-part degree
+  `≡ N + 1`, and `N` is odd), hence only odd frequencies; write `Q_j = ζ·q_j` with `q_j ∈ Z[ζ_n]`, one rung down.
+- `[P]` On `Q(ζ_n)` the quarter turn restricts to the half turn `σ: ζ_n ↦ −ζ_n`, the deck transformation of the fold
+  `Q(ζ_n)/Q(ζ_{n/2})` (§23, Noether). Also `τ²Q_j = −Q_j`.
+- `[P]` **Identity.** With `z = q_2·σq_1` and `r = Q_2/Q_1 = q_2/q_1`,
+
+  `G = ζ_n^{1 + n/4} · ( Tr_σ z + 2(N − 1)·N_σ q_1 ) = ζ_n^{1 + n/4} · N_σ(q_1) · Tr_σ( r + (N − 1) )`,
+
+  `Tr_σ` and `N_σ` the trace and norm of the one-rung fold. The anti-certificate `Q_2 τQ_1 − τQ_2 Q_1 = ζ_n^{1 + n/4}(z − σz)` is the
+  odd channel of the same element. So the certificate is, up to a root of unity, the fold-norm of one Pell coordinate times the
+  fold-trace of the shifted Pell ratio: **the approximation channel of the last fold applied to the Pell product**, the anti-certificate
+  being the detail channel. (This is the Pell ratio and the four-corner trace of toolkit §§12–13 in fold language.)
+- `[P]` Consequences: `G` is `τ`-odd, its frequencies are `≡ 2 mod 4`, `G ∈ ζ_n^{1+n/4}·Z[ζ_{n/2}]` lives two rungs down, so `v(G)` is a
+  multiple of four; the factor `2` of the trace is the one turn of universal content (`μ = 1`, §22); and
+  `v(G) = 2·v(Q_1) + v(Tr_σ(r + N − 1))`: all configuration dependence beyond the norm sits in the depth of the trace of the shifted
+  Pell ratio.
+
+**The quarter turn on the real coordinates** `[P]`. Exactly, `η' = i(x − 1/x) = i·η − 2i/x`. So to relative depth `n − 2` the quarter
+turn multiplies every real coordinate by `i`; on a polynomial in the `η_i` it acts by `i^{degree}` to that depth: the charge of toolkit
+§20 (the rotation diagonal) is the degree modulo `4`, and chirality is what makes exponent class and degree class coincide. On the
+product the fold-trace therefore kills the charge-off-diagonal pairs and keeps the diagonal ones with the factor `2`:
+`G ≈ 2i(Q_2^{(1)}Q_1^{(1)} − Q_2^{(3)}Q_1^{(3)}) + 2(N − 1)(…)`, superscripts the degree class modulo `4`, plus the corrections from
+the displacement `−2i/x`, which carry their own factor `2` and so compete with the leading term at the same depth. The certificate's
+depth beyond `v(Q_1 Q_2) + n` is the cancellation between the charge-diagonal product and these displacement jets (the Hasse jets along
+the tree of the earlier notes). `[D]` The Euler reading of the measured half turn below: `τQ − Q = (i − 1)·Σ_j j·Q^{(j)} + …` with every
+`j` odd, so `v(τQ − Q) = v(Q) + n/2` exactly unless the two charge sectors of `Q` cancel at leading order.
+
+**Measured** `[T]` (`o026gs`; levels `32`, `64`, `N = 5, 7`, sampled; named cases at `64` and `128`):
+- `v(τQ_j − Q_j) = v(Q_j) + n/2` exactly, for both coordinates and every sample: the quarter turn moves each Pell coordinate by exactly
+  half a turn, i.e. the two charge sectors of `Q_j` never cancel at leading order in the sample.
+- The two translates tie, `v(Q_2 τQ_1) = v(τQ_2 Q_1) = v(Q_1) + v(Q_2) =: w`; and `min(v(trace channel), v(odd channel)) = w + n`
+  exactly (`[P]`: if `x`, `y` have valuation `w` and `x + y` is deeper than `w + n`, then `x − y = 2x − (x + y)` has valuation exactly
+  `w + n`, and symmetrically). The constant term `2(N − 1)Q_1τQ_1` is deeper still.
+- Which channel is the deeper one depends on the configuration. In every five-point sample and most seven-point samples the certificate
+  is deeper than the anti-certificate, by `4` to `84` beyond `w + n`; but the seven-point configurations `(25, 77, 81, 97, 101, 105, 109)`
+  at level `64` and `(9, 13, 53, 89, 197, 201, 221)` at level `128` have `v(G) = w + n` exactly and the anti-certificate deeper. So the
+  Pell product is *typically*, not always, nearly fold-odd; when it is not, the certificate sits exactly one turn above the tie and
+  the energy excess is carried by `w = v(Q_1) + v(Q_2)` itself.
+
+**What this changes** `[D]`. The core statement is: the shifted Pell ratio `r + (N − 1)` of an admissible configuration is never exactly
+odd under the last fold (its trace is nonzero). The excess bound (R′) is a lower bound on the even channel of that one element, or, in
+the exceptional regime, an upper bound on `w`. The valuation splits as norm plus trace, `v(G) = 2v(Q_1) + v(Tr)`, and the two pieces
+trade: when the trace is shallow the norm is deep. The renormalisation question of §20 now has an exact form: is the even channel `A`
+of `z = q_2 σq_1` (an element of `Z[ζ_{n/2}]`) itself a fold-norm times a fold-trace one rung further down? If so the step repeats and the
+fixed point is the collapsed configuration two ticks before the end (§23). Not shown. **The prize is not proved.**
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
