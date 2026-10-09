@@ -854,4 +854,50 @@ snapshot at the prize prime can vanish at no more phases than the leftover budge
 proximity gap, in these words, is the statement that the accidents created by truncation to the two budgets are rare, in proportion to the
 leftover budget over the field size. **The prize is not proved.**
 
+## 29. The modular lattice proof of the budget, and why it stops where it stops `[P]` / `[M]` scratch run / `[D]`
+
+**The modular lattice.** The lattice in question is the lattice of ideals (sublattices) of `Z[ζ]`, which is distributive, hence modular:
+for ideals `A ⊆ C`, `A + (B ∩ C) = (A + B) ∩ C`, and the index law `[L : A ∩ B]·[L : A + B] = [L : A]·[L : B]`. Two chains sit in it: the `2`-adic
+flag `L ⊃ πL ⊃ π²L ⊃ …`, a chain of index two at each step with all maximal chains between `L` and `2L = π^n L` of the same length `n`
+(Jordan–Dedekind), and the `n` prize-prime hyperplanes `𝔭_j`, each of index `p`. The chains are complementary: `π^k L + 𝔭_j = L` (Chinese
+remainder), so the index law gives `[L : π^k L ∩ ⋂_{j∈J} 𝔭_j] = 2^k·p^{|J|}`. The chord-product basis of framework §21 is a basis of `L`
+adapted to the flag (`t^{(j)} ∈ π^j L`, and `π^k L = {Σ s_j t^{(j)} : j + n·v_2(s_j) ≥ k}`): it diagonalises the `2`-adic chain exactly as the
+twins' eigenbasis diagonalises the `p`-adic one; the two bases are incompatible, one over `Z`, the other only over `Z_p`.
+
+**The ambient lattice is orthogonal.** Under the trace form `⟨x, y⟩ = Tr(x ȳ)`, the frequency basis is orthogonal with `⟨ζ^e, ζ^e⟩ = n`
+(`Tr(ζ^m) = 0` for `m ≢ 0 mod n`), so `L ≅ √n·Z^n`: this is the unitarity of the DFT as a lattice statement, and `‖G‖² = n·Σ_e c_e²`
+for integer wound counts `c_e`.
+
+**The budget theorem** `[P]`. For `G ≠ 0` in `L` with wound counts `c_e`, and `J` the set of twins at which `G` vanishes modulo `p`,
+
+`v(G) + |J|·log_2 p ≤ log_2 |N(G)| ≤ (n/2)·log_2 ( Σ_e c_e² ) ≤ n·log_2 ‖Φ_N‖_1`,
+
+with equality in the middle step iff all Galois conjugates of `G` have the same absolute value (`G` spectrally flat). *Proof.* `N(G)` is a
+nonzero integer divisible by `2^{v(G)}` and by `p^{|J|}`; `|N(G)| = ∏_m |σ_m G|` and the arithmetic–geometric mean inequality with
+`Σ_m |σ_m G|² = ‖G‖² = n Σ c_e²` (Parseval) gives the middle bound; the aliasing is a signed sum of the coefficients of `Φ_N`, so
+`Σ_e |c_e| ≤ ‖Φ_N‖_1`. Exactly, `v(G) = log_2 |N(G)| − log_2 (odd part of N(G))`: the depth is the sum of the log-sizes of `G` over its
+Galois orbit minus the odd part of its norm, the product formula written out.
+
+**What it proves** `[P]`. The excess bound with a weak constant: `v(G) ≤ n·log_2 ‖Φ_N‖_1` for every admissible configuration at every
+horizon, linear in the horizon with a constant depending on `N` alone (the log of the `ℓ¹` size of the universal polynomial). This is
+uniform in the horizon but not in `N`, and the constant is far from the energy: the target `n + 4N + E_min + c` has an `N`-independent
+coefficient of `n` (the energy of a five-point committee is at most a few horizons), while `log_2 ‖Φ_N‖_1` grows with `N`. It also proves
+the phase count: the number of sampling phases at which the snapshot vanishes is at most `[(n/2) log_2 Σ c_e² − v(G)] / log_2 p`.
+
+**Measured slack** `[M]` (scratch run, levels `32` and `64`, five and seven points, nine configurations). The budget `(n/2) log_2 Σ c_e²`
+exceeds `v(G)` by a factor between about two and six. Both slacks are large: the flatness gap (budget minus `log_2 |N(G)|`) ranges from
+about forty to several hundred, and the odd part of the norm from zero to about `270` in `log_2`. The wound counts themselves grow with the
+configuration (largest entries from tens to tens of thousands), so `Σ c_e²` is not small. One five-point configuration at level `32`
+(`17, 25, 33, 45, 53`, reflection-symmetric about its centre) has `N(G) = ±2^{v(G)}` exactly: its certificate is a unit times a power of
+the uniformiser, so it vanishes at no phase modulo any odd prime; whether reflection symmetry forces this is not examined.
+
+**Why lattice methods stop here** `[D]`. Theta series refine the count: the number of vectors of `π^k L` in a ball is the coefficient of a
+modular form of weight `n/2`, main term volume over covolume, cusp part bounded by Deligne. But the certificates form a thin algebraic
+family inside the ball, not an equidistributed set, so counting lattice points can at best reproduce the Minkowski threshold, which is the
+budget above. Sharpening to the energy needs the two slacks: the flatness gap is a statement about the archimedean sizes of `G` over the
+Galois orbit (the certificate at the rotated configurations), the odd part about the primes dividing the norm. Neither is a `2`-adic
+statement, and the `2`-adic depth they bound is the one thing the modular lattice sees only through the covolume. The uniform-in-`N`
+bound must come from the `2`-adic side itself (framework §§VII, IX): the lattice proof fixes the shape, linear in the horizon with a
+constant, and the missing theorem is the identification of that constant with the energy. **The prize is not proved.**
+
 *Status: toolkit and programme. Nothing here changes an open link. **The prize is not proved.***
