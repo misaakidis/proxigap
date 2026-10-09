@@ -977,5 +977,92 @@ and Sinnott's algebraic-independence proof of it; the content bound here is of t
 one-variable `2`-adic analytic function restricted to a subtorus (Lang–Laurent in one variable, where it is elementary, but uniformly in
 the exponents). **The prize is not proved.**
 
+## 23. The fold as time: frequency, harmonics, energy, switching, conservation laws `[P]` elementary / `[D]` readings
+
+**Time.** One tick of time is one fold: the squaring map `ζ_{2n} ↦ ζ_{2n}² = ζ_n`, the configuration `k mod 2n ↦ k mod n`, the level
+`M + 1 ↦ M`. Time runs from the horizon (the finest circle, where the prize lives) toward the trivial level, and is the renormalisation
+time of §20: one tick is one octave. The inverse tick is multivalued (two lifts per point), so the fold is irreversible with entropy one
+bit per particle per tick (the doubling map has entropy `log 2`); the lifts are the gauge of the next paragraph.
+
+**Frequency and harmonics** `[P]`. The points are the frequencies, the fundamental is one step of the finest circle, and the Nyquist
+frequency halves at each tick: frequencies `k` and `k + n` alias, which is a collision of a couple. The overtone series factorises along
+`m = 2^{v_2 m}·u`, `u` odd: the even part is `v_2 m` octaves, i.e. time; the odd part is a Galois rotation `ζ ↦ ζ^u`, i.e. symmetry. The
+fold is the time part of the multiplicative structure of the frequency circle and the Galois group is its symmetry part; the two commute
+and together they are the whole multiplicative monoid of `Z/2n`. A character of conductor `2^f` (equivalently a point of order `2^f`)
+lives exactly `f` ticks before it folds to the trivial character. The holes `x⁴ = −1` have conductor `8` and live three ticks; the quarter
+turn is the last nontrivial tick; chirality `k ≡ 1 mod 4` means every point has the same conductor-`4` phase, so an admissible
+configuration collapses to a single point two ticks before the end of time. This is the structural reason the quarter turn and the
+five-point window kept appearing: they are the end of time, not a special mechanism. Every tick is the same fold.
+
+**Energy** `[P]`. The pair energy is the chord valuation `ν_{ab} = 2^{v_2(k_a − k_b)} = 1 / |k_a − k_b|_2`: the inverse `2`-adic distance of
+the two frequencies, a Coulomb law on the index circle; equivalently `2n·2^{−τ}` with `τ` the number of ticks until the pair collides, so
+the logarithm of the energy is the collision time (energy is `2^{scale}`, time is the scale, as in every renormalisation group). The
+pair's beat frequency is `k_a − k_b` and its energy is the inverse `2`-adic size of the beat. Energy depends only on the octave part of the
+beat, hence is Galois-invariant: `v(G(σK)) = v(G(K))`, the valuation is a function on Galois orbits of configurations. The external field
+is the hole potential: `v(ζ^{4k} + 1) = 4` for every chiral `k` (the four primitive eighth roots of unity are the sources), so the chiral
+class is one equipotential of the hole field and the `4N` of the energy formula is `N` particles on that equipotential. Admissibility is
+therefore: particles on one equipotential, with a hard core at the top energy (no antipodes). The committee energy is
+`E(S) = Σ_{a<b ∈ S} ν_{ab} + 4|S|`, the ground state `E_min` over five-point committees is a `2`-adic Fekete problem (spread the five
+points over the tree), and, by §22, `E(S)` is the number of `2`-power torsion points killed by the committee's chord-and-hole product.
+
+**Energy through time** `[P]`. The folded chord factorises through the virtual antipode (§13), `ζ^{2a} − ζ^{2b} = (ζ^a − ζ^b)(ζ^a + ζ^b)`,
+so in level-adapted units (`v(π_level) = 1`) the energy of a surviving pair is conserved by the fold, and in absolute units (`v(2) = 1`) it
+doubles at every tick: the self-financing budget of §20. A pair that collides leaves the system at its collision time, releasing its
+energy into the content (the merge law below). Content is the energy stored in whole turns of the depth helix (§22).
+
+**Switching energies and fields** `[P]` identities / `[D]` reading. The gauge is the choice of lift `k` or `k + n` at each point, a `Z/2`
+sign gauge: the lift multiplies the particle's amplitude by `−1` because `ζ^n = −1`. The relation `ζ^n = −1` itself is antiperiodicity
+under the half turn, a `π`-flux through the circle; the chiral points `k` odd are the half-integer modes, the fermionic sector, and the
+Pfaffian form of the certificate (§12) is its free-fermion expression. The valuation is gauge-invariant on couple-free configurations
+(`o026gr`, claim 3) and gauge-dependent exactly when couples are present (claim 4): the switching events are the merges. The switching
+energy of a merge is the valuation of the factor `(1 + u^{2Q})` in the exact-copy formula of toolkit §20, `min(2^{1 + v_2 Q}·ν_0, n)`,
+set by the total momentum `Q` of the merging committee and capped at one turn. The switching field is the level turn: it maps a committee
+to another of the same energy (energy is Galois-invariant), so Galois orbits of committees are degenerate multiplets, a forced
+degeneracy; a tie between committees not related by the symmetry is an accidental degeneracy in the physicist's sense. The hole field
+has two channels, the characters of conductor `8` (toolkit §12), and the quarter turn exchanges them: it is the dipole flip. In fold time
+the switching field itself decays: the quarter turn becomes the half turn after one tick and the identity after two.
+
+**Statistical mechanics of the certificate** `[D]`. The certificate is a signed sum over committees of chord-and-hole products times
+units, `G = Σ_S ±2^{E(S)/n}·(unit)` in `2`-adic size: a fermionic partition function in which the committees are five-fermion states and
+the sign is the fermionic sign `(−1)^{Σ s}` (§15). The valuation is the ground-state energy plus one turn of universal content whenever
+the ground state is odd-fold degenerate: that is the parity law. An accident is an even-fold degenerate ground state whose signs cancel,
+a fermionic sign cancellation, after which the valuation moves to the first odd level above. The excess bound (R′) says the cancellation
+cannot propagate beyond one carry: the energy gap to the next odd level is at most one turn.
+
+**Conservation laws.**
+- *Noether for the half turn* `[P]`: the deck transformation `σ: ζ ↦ −ζ` of the double cover generates the norm `N(G) = G·σ(G)`, and
+  the norm conserves the valuation in level-adapted units, `v_n(N G) = v_{2n}(G)`. Energy is conserved by the time evolution of the field
+  element; what is not conserved is the configuration, which coarsens.
+- *Parseval twice* `[P]`: at the archimedean and prize places the butterfly is unitary and conserves `Σ|c_e|²`; at `2` the Pascal
+  butterfly is unimodular and conserves the `2`-adic sup norm of the wound counts, i.e. the content, at every stage.
+- *The product formula* `[P]`: the global conservation law across all places, `Π_v |G|_v = 1`; it says the `2`-adic ground-state energy is
+  paid for by archimedean size and `p`-adic residues, and its quantitative form is the Minkowski budget of toolkit §27. It is the only
+  law that couples the places.
+- *Momentum* `[P]`: the charge `Q(K)` of toolkit §20 is the total momentum of a committee under the level turn; the certificate
+  decomposes into momentum sectors, the Galois eigenspaces of §16 (Gauss sums), and the cascade lemma's reduction is the selection rule
+  that a cancellation in every sector would make the level turn a symmetry of the configuration.
+- *Fermion-number parity and particle–hole symmetry* `[P]`: the parity law is conservation of fermion-number parity; the exact-copy
+  formula pairs a committee with its complement.
+- *Gauss's law* `[P]`: the first fold sum `s_0 = Σ_e c_e` is preserved by every intra-level fold stage, and modulo `2` it is `G mod π`,
+  the universal number `Φ_N(1, …, 1) mod 2`, independent of the configuration.
+- *Gauge invariance below the first collision* `[T]`: the valuation is a function of the folded configuration until a couple forms.
+- *The ultrametric law* `[P]`: `v(x + y) ≥ min(v(x), v(y))` with equality off resonance, and the geometric series `Σ_{j<J} 2^j = 2^J − 1 < 2^J`:
+  all lower harmonics together cannot reach the next harmonic, so there is no interference across scales, only at resonance, i.e. at a
+  tie. Two equal energies at one scale make the next scale (`2^j + 2^j = 2^{j+1}`): a carry is a resonance, a merge is a carry.
+
+**Lee–Yang picture in fold time** `[P]` via §22. The level-`n` uniformiser squares, to leading order, into the level-`n/2` one, so the fold
+moves the evaluation point of the Iwasawa element radially inward in the `2`-adic disc, one octave per tick. The valuation at a level is
+the counting function of the zeros of the certificate function inside the current shell (Jensen's formula is the Newton polygon). Each
+zero is a switching event: it counts fractionally while shallow and fully once the shell passes it; a torsion zero of order `2^i`
+switches on exactly at level `2^{i−1}`, which is the collision time of the pair that forced it. Shell zeros, those on the current circle
+near the torsion point, are the accidents; the uniform statement is that none sits on the torsion point.
+
+**The formulas at the heart**, in the order the mechanism uses them: the ultrametric inequality with its resonance clause; the Coulomb
+law `v(ζ^m − 1) = 1/|m|_2` and its torsion-zero reading; the Eisenstein relation `π^n = −2·unit` (helix pitch, content as stored turns);
+the half-turn Noether law `v_n(N G) = v_{2n}(G)` and the virtual-antipode factorisation; the radix-2 binomial theorem (Sierpinski =
+lifting wavelet packets, §21); Weierstrass preparation and Jensen (§22); the exact-copy formula (switching energy); the Galois
+eigen-decomposition (momentum sectors) with Kummer theory for the jets; the Pfaffian (fermionic signs, parity law); the product formula
+(the budget). None of them bounds the resonances beyond one carry. **The prize is not proved.**
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
