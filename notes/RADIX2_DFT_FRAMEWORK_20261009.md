@@ -458,11 +458,20 @@ takes the hole-free case to its classical name and reads "`5` is just odd" from 
 - **Nimmo's Pfaffian formula** (lit., to verify; Macdonald III.8, Nimmo 1990). For a strict partition `λ` padded with zeros to `ℓ ≡ N \pmod 2`,
   > `\mathrm{Pf}\begin{pmatrix}\big(\tfrac{x_i − x_j}{x_i + x_j}\big) & (x_i^{λ_k})\\ −(x_i^{λ_k})^T & 0\end{pmatrix} = ∏_{i<j}\tfrac{x_i − x_j}{x_i + x_j}\;P_λ(x_1, …, x_N)`,
   
-  `P_λ` the Schur `P`-function. The hole-free alphabet `(x^{−2}, x^{−1}, 1, x, x^2)` is, after the gauge `x^2`, the border
-  `(x^4, x^3, x^2, x, 1)`, i.e. `λ = (4, 3, 2, 1, 0)`, the **staircase `δ_5`**. So
-  > **the hole-free certificate is, up to the Schur Pfaffian product and a monomial, `P_{(4,3,2,1)}(x_1, …, x_N)`,**
+  `P_λ` the Schur `P`-function. The hole-free alphabet is the symmetric window `(x^{−2}, x^{−1}, 1, x, x^2)`.
+  `[X]` (2026-10-09, later the same day) The first version of this section claimed that the gauge `x^2` turns this into the border
+  `(x^4, …, 1)` and hence that the hole-free certificate is `P_{(4,3,2,1)}` up to a monomial. That is true only for `N = 5`, where the
+  border is square and the Pfaffian is a determinant; for `N = 7` the ratio of the two bordered Pfaffians is not constant (scratch
+  `laurent.py`: `0.027 + 0.002i` at a random point). Scaling rows of a non-square border is not a factor of a Pfaffian. The correct
+  statement is:
+  > **the hole-free certificate is, up to the Schur Pfaffian product, Okada's generalised Schur `P`-function with the Laurent
+  > staircase border `(x^{−2}, x^{−1}, 1, x, x^2)`**, written `P^L_δ` below (§27.3 of the discussion note has the hole-ful version),
   
-  one fixed symmetric function, in which `N` is only the number of variables.
+  one fixed symmetric Laurent polynomial in which `N` is only the number of variables. `[T]` At chiral configurations the ordinary
+  cousin `P_{(4,3,2,1)}` and `P^L_δ` have equal valuations in `32` of `33` sets computed (`N = 5, 7, 9`, `n = 64`), and differ on the
+  two-couple set `(73, 61, 113, 57, 105, 89, 53)`: `v(P^L_δ) = 144`, `v(P_{(4,3,2,1)}) = 160`, both with `E_{\min} = 64` and four cheapest
+  committees. So the cousin shares the leading structure (parity law) but not the deep tie-breaking; the valuation facts of §13 are
+  about the cousin until recomputed for `P^L_δ`. The branching rule does transfer (§15).
 - **Why `5`, why odd.** `[P]` A bordered skew matrix `\begin{pmatrix}K & V\\ −V^T & 0\end{pmatrix}` with `V` square has Pfaffian `±\det V`
   whatever `K` is. With `N = 5` points the border is square, so `P_{δ_5}(x_1..x_5) = ±\det(x_i^{4−j})/∏\tfrac{x_i−x_j}{x_i+x_j} = ∏_{i<j}(x_i + x_j)`:
   the five-point chord-to-antipode product is the staircase Schur `P`-function in exactly as many variables as rows. The `5` is
@@ -500,6 +509,10 @@ takes the hole-free case to its classical name and reads "`5` is just odd" from 
   branching rule as its induction. **The prize is not proved.**
 
 ## 13. The branching recursion: every even configuration is four virtual antipodes `[T]` / `[D]`
+
+*Computed for the ordinary staircase `P_{(4,3,2,1)}` (see the correction in §12). The branching identity below holds verbatim for the
+Laurent certificate `P^L_δ` with all coefficients `+1` (§15, `[T]` to `10^{−15}`), and the valuations of the two agree in every case
+computed, so the structural reading applies to the certificate itself.*
 
 *Harness `experiments/o026gq_schur_p_branching.py` (a few seconds): Schur `Q`-functions from Schur's Pfaffian in two-row `Q`'s, `P = Q/2^ℓ`;
 the sixteen shapes are the strict partitions inside `δ = (4,3,2,1)`, the subsets of `\{1,2,3,4\}`, which are the sixteen unit orbits of §8.*
@@ -567,6 +580,43 @@ the sixteen shapes are the strict partitions inside `δ = (4,3,2,1)`, the subset
   Linear algebra over a field says the matrix is nonsingular in general position; linear algebra over the valuation ring says it is
   *nearly* singular, with elementary divisors summing to the tree energy, and asks exactly how nearly. An accident is exact
   singularity; (R′) is the bound on the near-singularity, uniform in the number of rows.
+
+## 15. The ladder of odd alphabets: `5` is one rung `[T]` / `[P]` identities / `[C]`
+
+*For odd `m = 2r + 1` let `G_m(X) := \mathrm{Pf}\begin{pmatrix}K & V_m\\ −V_m^T & 0\end{pmatrix}` with `K` the Schur kernel and `V_m = (x^j)_{j=−r..r}`
+the symmetric window of `m` modes, and `P_m(X) := G_m(X)/∏_{a<b}\tfrac{x_a − x_b}{x_a + x_b}`, a symmetric Laurent polynomial. `m = 5` is the
+hole-free certificate; `m = 2^s + 1` is the natural alphabet of the reflection problem at level `2^s`. Scratch `ladder.py`,
+`laurent.py`, `laurent_exact.py`; harness `o026gq` claims 5–8.*
+
+- **The diagonal is the Weyl denominator.** For `m = N` the border is square and `P_N(X) = ∏_{a<b}(x_a + x_b)·∏x_a^{−r}`: nonzero iff no
+  antipodes. Every odd `N` has this base; `5` is not special here either.
+- **The first rung is the constant `1`** `[T]`, `[P]` by a classical identity: `P_1(X) = Σ_a∏_{b≠a}(x_a + x_b)/(x_a − x_b) = 1` for `N` odd
+  (the signs of the Pfaffian expansion cancel against the ordering signs of the kernel product). So the ladder starts at a function
+  that never vanishes, for every `N`.
+- **The pair recursion** `[T]` (relative error `10^{−15}`, `N = 7`, `m = 1 → 3 → 5`), by Laplace expansion of the Pfaffian along the two
+  outermost border columns:
+  > **`G_{m+2}(X) = Σ_{a<b}(−1)^{a+b}\,\big(x_a^{r+1}x_b^{−(r+1)} − x_b^{r+1}x_a^{−(r+1)}\big)\,G_m(X ∖ \{a, b\})`,**
+  
+  equivalently `P_{m+2}(X) = Σ_{a<b}u_{ab}\,w^{(r+1)}_{ab}\,P_m(X ∖ \{a,b\})` with `u_{ab}` unit cross-ratios and
+  `w^{(r+1)}_{ab} = (x_a^{2(r+1)} − x_b^{2(r+1)})/(x_ax_b)^{r+1}` the chord at the `2(r+1)`-th harmonic, of valuation
+  `2^{1 + v_2(r+1)}·ν_{ab}` (capped at the carry). Climbing the ladder `1 → 3 → 5 → 7 → 9` uses harmonics `2, 4, 6, 8` with `2`-adic
+  weights `2ν, 4ν, 2ν, 8ν`: the Kummer pattern of the lowest set bit is built into the ladder, not imposed on it. Unrolled, `P_{2r+1}`
+  is a sum over partial matchings of `r` pairs labelled by the harmonics `1..r`, each term a product of harmonic chords times a unit;
+  like the symmetrisation formula of §13 this is an additive basis in which the ultrametric sibling symmetry forces cancellations, so
+  it is a mechanism, not a leading-term basis.
+- **The branching in `N` holds for the Laurent certificate with all coefficients `+1`** `[T]`:
+  `P^L_δ(X ∪ y) = Σ_{j=−2}^{2}y^j\,P^L_{δ∖j}(X)` (relative error `10^{−15}`), where `P^L_{δ∖j}` is the generalised `P` with the window
+  missing mode `j`. So everything in §13 (candidate valuations independent of the new point, information carried by even ties, four
+  virtual antipodes) is a statement about the certificate.
+- **Committee expansion sign** `[T]`: `\mathrm{Pf} = Σ_{|S|=m}(−1)^{Σ_{s∈S}s}\det(V_S)\,\mathrm{Pf}(K_{S^c})` with `0`-indexed positions, which
+  gives the exact hole-free certificate in `\mathbb Z[ζ]` after clearing the denominators `∏(x_a + x_b)`.
+- **The statement for all odds** `[C]`:
+  > **`T(m, N)`: for odd `m ≤ N` and every chiral antipode-free configuration `X` of `N` points of `2`-power order, `P_m(X) ≠ 0`.**
+  
+  `T(N, N)` is admissibility, `T(1, N)` is the identity `P_1 = 1`, `T(5, N)` is hole-free (Core₂). The two recursions move in the
+  plane: branching changes `N` by one, the pair recursion changes `(m, N)` by `(2, 2)` along lines of constant `N − m`. The proof the
+  user is asking for would be an induction in which the base is a whole line (`m = 1`) or the diagonal (`m = N`), both trivial, and
+  the step is one of these two recursions with the parity law as the only arithmetic input. **The prize is not proved.**
 
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
