@@ -549,4 +549,38 @@ levels and rotating `L`'s class by `u`, `v(u − 1) = ν_0`, `u ∈ F`; `x_0 ∈
   in `N`.* That is the form of the hypothesis that makes the renormalisation of §F20 and the budget of §17 close, and it is the statement to prove.
   **The prize is not proved.**
 
+## 22. "Closer to": shadowing, the two repulsions, and the certificate as a paired wavefunction `[P]` / `[D]`
+
+- **What `2`-adic closeness is in the smooth domain** `[P]`. Two angles are `2`-adically close when the binary digits of their exponents agree to
+  high order, i.e. when their forward orbits under angle doubling coincide for many steps: closeness is **shadowing under the fold**, not spatial
+  proximity. Antipodes are maximally close (`v(u − (−u)) = v(2) = n`) and spatially opposite; neighbours on the clock are spatially closest and
+  `2`-adically farthest. So "the rotation `u` is close to a forbidden rotation `r`" (§21) means the actual relative rotation of two sibling clusters
+  and a zero of their merge polynomial fold together for a long time.
+- **There is no smooth tension pulling torsion toward the wall, and no smooth tension keeping it away** `[P]`. The archimedean force that governs
+  how close algebraic points can come to a variety is the height (Liouville, Bogomolov–Zhang): a point of height `h` and degree `d` cannot be closer
+  to a variety not containing it than `\exp(−C\,d\,h)`. Torsion points have height zero, so the smooth domain exerts no repulsion on them, and by
+  Bilu's equidistribution the twins of a configuration spread uniformly along the rotation curve, arbitrarily near the wall in the archimedean sense.
+  The only repulsions are `2`-adic: (i) **the torsion hard core**, distinct `2`-power roots of unity are never `2`-adically closer than `|2|`,
+  `v(u − r) ≤ n`, a Pauli-like exclusion that is the torsion gap of §21; (ii) **height repulsion against non-torsion algebraic numbers**, a forbidden
+  rotation `r` of height `h(r)` (the logarithmic size of the children's jets, polynomial in the cluster size) satisfies `v(u − r) ≤ C\,n\,[F:\mathbb Q]\,h(r)`,
+  finite but not uniform in `N`. The electrostatics of the smooth domain, Fekete points and the equilibrium measure (§1–§5), is a field among the points
+  and the holes, not between a configuration and the wall.
+- **The certificate is a paired wavefunction with quasiholes** `[D]`, literature attributions to verify. The Pfaffian of the Schur kernel bordered by
+  the window is, by Wick's theorem, a free-fermion correlator; the kernel `(x − y)/(x + y) = i\tan(½∠)` is the periodic (Ramond) fermion propagator
+  between `x` and the antipode of `y`; the generating function `Σ_T\mathrm{Pf}(K_T)e_T = \exp(Σ_{a<b}K_{ab}e_ae_b)` is a Gaussian pairing (BCS) state with
+  pairing amplitude the Schur kernel; and the Nimmo identification (§F12) with Schur `P`-functions is the BKP neutral-fermion structure. In the
+  language of the fractional quantum Hall effect this is the shape of the **Moore–Read Pfaffian state**, `\mathrm{Pf}[1/(z_i − z_j)]` times a Jastrow
+  factor, with the hole polynomial `x^4 + 1 = ∏_h(x − h)` the insertion of **four quasiholes at the corners of the hole square**; Schur `Q`-functions
+  and the BKP hierarchy are known to appear in the expansion of Pfaffian states (to verify). The window is a truncation to five edge modes, the gauge is
+  the `U(1)` of the mode charge (§20) broken by the quasiholes to the square's `\mathbb Z/4`, and the quarter-turn anti-invariance is the braiding phase
+  of the quasiholes. **An accident is a zero of the many-body wavefunction at the configuration**: an off-particle zero of a paired state landing on an
+  equally spaced edge lattice. The virtual antipodes of §F13 are the off-particle zeros as a function of one particle; the forbidden rotations of §21
+  are the zeros of the wavefunction as a function of the relative rotation of two groups of particles; the cascade is how those zeros move as a group is
+  rotated. The pigeonhole "two couples per plane" (§F45) has the numerology of the two-dimensional fusion space of four Ising quasiholes (to verify).
+- **Is it easier there?** The physics supplies intuition and a literature: off-particle zeros of paired states are repelled from the particles and bound
+  in pairs, their braiding is non-abelian, and their positions are studied numerically. It does not supply a proof of a Diophantine statement, and the
+  question "can a vortex of the paired state sit exactly on a torsion lattice point" is as hard in that language as in ours. What it does change is
+  the picture of the gauge: the two conserved charges, mode charge and the square's `\mathbb Z/4`, are exactly the two symmetries whose eigenvector
+  decompositions (§20, §21) organise the cascade. **The prize is not proved.**
+
 *Status: toolkit and programme. Nothing here changes an open link. **The prize is not proved.***
