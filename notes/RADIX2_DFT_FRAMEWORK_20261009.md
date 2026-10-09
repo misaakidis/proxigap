@@ -747,8 +747,11 @@ Scratch: `census_fast.py`, `dense.py`, `lifts.py`, `lifts2.py`.*
   choice of lifts (`16 × 12` samples): excess `80 = n + 16` over the baseline `4N + n + E_{\min} = 188`, the maximal excess seen in the
   organising note's data, now as a constant. Galois conjugation permutes the missing classes transitively, which explains the
   class-independence; the lift-independence is the content.
-- **The valuation depends only on the classes mod `n`, i.e. on the fold `X^2`, for every sparse set tested.** For `N = 5, 7, 9` at `n = 64`,
-  all `2^N` lifts of a class set give the same `v(G)` (`18` class sets); the same for `N = 11` in most samples and for `N = 7` at `n = 32`.
+- **The valuation depends only on the classes mod `n`, i.e. on the fold `X^2`, for every couple-free set tested, and for most others.**
+  `[X]` The first version of this bullet claimed lift-independence for all sparse sets; the harness caught a two-couple `7`-set at `n = 64`,
+  `(5, 21, 25, 33, 37, 53, 61)`, with values `204` and `228`. Corrected statement: for `N = 5, 7, 9` at `n = 64`, every couple-free class set
+  tested gives one value of `v(G)` over all `2^N` lifts; sets with couples are lift-independent in most samples (`N = 5`: all `40`; `N = 7`:
+  `39` of `40`; `N = 9`: all `40`) and lift-dependent in a few couple-rich ones.
   Reading: flipping a lift sends `x_a ↦ −x_a` and changes `G` by `2G_o(x_a)` (twice the odd part in that point), so `v(G)` is lift-independent
   exactly when `v(G) < n + v(G_o)`: the odd part in each point sits at least one carry minus the depth below the whole. All of the tree
   energy, the parity count and (R′)'s right-hand side are functions of the classes alone, so this is the statement that the second digit
@@ -762,6 +765,49 @@ Scratch: `census_fast.py`, `dense.py`, `lifts.py`, `lifts2.py`.*
   difficulty is in the middle, in couple-rich sets that are neither sparse nor saturated. A structural proof should therefore aim at the
   statement "`v(G)` is a function of the fold `X^2` up to the couple cost", which is an induction down the tower by the even/odd butterfly of
   §18 with the couples as the only carried data; the saturated case is its base, and it is a constant. **The prize is not proved.**
+
+## 20. The renormalisation proof, attempted in words, parametric in the generation `[D]` / `[P]` pieces / `[C]` the closure
+
+*Objects as in §15 and the parametric construction: generation `s`, horizon `n = 2^M`, hole polynomial `T_s = x^{2^s} + 1` with `T_{s+1} = T_s∘φ`,
+`φ(x) = x^2`, kernel `K_s = K_0∘φ^s` (Schur kernel of the `s`-fold), window `W_s` of `2^s + 1` modes, `G̃_s = \mathrm{Pf}[K_s | W_s]`. The level turn
+`ζ_{2^s}` is the deck transformation of generation `s`. Every statement below is made for all `s`, `N`, `n` at once.*
+
+- **The renormalisation step** `[P]`. `G̃_{s+1}(X) = Σ_{|S| = 2^s}ε(S)\,A_S(X)\,G̃_s((X ∖ S)^2)`: the odd modes choose a committee at the current
+  generation, the even modes are the whole problem one generation down on the folded complement, and `A_S` is a Vandermonde of the
+  folded committee, a product of chords. This is exact, and it is the only operation the proof uses.
+- **The fixed point** `[P]`. `G̃_0` is the Schur Pfaffian bordered by the single mode `1`, which is the kernel product times the constant `1`.
+  It is a product of unit ratios, nonzero on every configuration without antipodes, and its unit is known to all orders.
+- **The renormalised hypothesis** `H(s)`. For every configuration `Y` in the domain of generation `s` (no pair deeper than its horizon over
+  `2^s`): the valuation of `G̃_s(Y)` is the least chord energy of a nested committee, the leading unit is known modulo one carry, and the
+  same two facts hold for the Hasse jets of `G̃_s` along the tree of `Y` up to order `2^s + 1`, the dimension of the window. In words: the
+  certificate and its derivatives along the tree are known to two digits, size and leading unit modulo one carry.
+- **The step from `H(s)` to `H(s+1)`.** Each term of the renormalisation step has valuation the chord energy of `S` plus the valuation of the
+  folded complement, both known; the least is attained by the cheapest committees. *Odd count:* the leading units add to a unit (the residue
+  field has one nonzero element), so `H(s+1)` holds with the unit read off. *Even count:* the leading units cancel. The cheapest committees
+  then come in sibling families, differing by points of one deep cluster, and the difference of two sibling terms is a divided difference
+  along the tree: of `A_S`, which is explicit, and of `G̃_s` on the folded complement, which is a Hasse jet covered by `H(s)`. So the first
+  surviving digit after an even tie is the leading digit of a jet one order higher, at a cost equal to the chord between the siblings, and
+  the recursion closes at this order provided the jets of order up to `2^s + 1` suffice, which is the pigeonhole on the window: a function
+  of the window's dimension has no independent jets beyond that order, and the Wronskian of the window at distinct Hasse orders is a unit
+  by Lucas (§48 for `s = 2`). Each tie resolution costs one chord of the current generation, each chord of the current generation is below
+  one carry of the folded horizon, and `H(s)` carries exactly one carry of precision. So **one tie is resolved inside the hypothesis**.
+- **The closure, which is the crux** `[C]`. The step closes if the ties of generation `s + 1` are resolved by the jets of generation `s` within the
+  one carry that `H(s)` carries; i.e. if the total cost of resolving all ties at one generation stays below one carry. A single tie costs one
+  chord; the question is whether ties can stack across generations so that the resolution of a tie at generation `s + 1` needs a digit of
+  generation `s` that `H(s)` does not carry. This is the locality of the renormalisation step: no interaction between generations below one
+  carry. The structural reason to expect it: a tie is a symmetry of the leading pattern (Theorem B), the symmetries available at generation
+  `s + 1` are those of the tree at that generation, each is broken one chord deeper, and a cancellation that survives a full carry would need
+  a symmetry of the configuration under the level turn `ζ_{2^{s+1}}`, which admissibility at generation `s + 1` is precisely the absence of.
+  The couple pigeonhole (§45) is the one quantitative instance in hand: the pairs that fold to antipodes at the next generation are the
+  only ones that cost a half carry, and the window has room for two of them per plane.
+- **Deep pairs** `[C]`. A pair deeper than the horizon over `2^s` becomes antipodal within `s` folds, where `K_s` is singular. In the prize's
+  own family (kernel `K_0`, holes in the border) such a pair is removed exactly by the merge law at the generation where it becomes antipodal,
+  a product factor; the identification of the prize family with the fold-covariant family on shallow configurations, up to a unit, is the
+  remaining structural conjecture (§15, last bullet).
+- **What is proved.** The step and the fixed point are identities; the parity case of the induction is a theorem at every generation; the
+  single-tie resolution is a theorem at every generation given the jet hypothesis. **What is not.** That ties do not stack across generations
+  beyond one carry, and the identification with the prize family across deep pairs. Both are single statements with `s` free.
+  **The prize is not proved.**
 
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
