@@ -128,7 +128,7 @@ if __name__ == "__main__":
     rng = random.Random(17)
     print(f"(1) n = 32: all 1024 admissible 7-sets have v(G) = 140; 5-sets obey the five-point lemma with v in {claim_1()}")
     print(f"(2) n = 64, N = 15: v(G) = {claim_2(rng)} for every missing class and lift")
-    print(f"(3) n = 64, N = 5, 7, 9, couple-free: v(G) independent of the lifts on {claim_3(rng)} class sets (all 2^N lifts each)")
+    print(f"(3) n = 64, N = 5, 7, couple-free: v(G) independent of the lifts on {claim_3(rng)} class sets (all 2^N lifts each)")
     v7, v13 = claim_4(rng)
     print(f"(4) n = 64 couple-rich: 7 classes with two couples take {v7}; 13 classes with six couples take {v13}")
     print(f"runtime {time.time() - t0:.0f} s. The prize is not proved.")
