@@ -809,5 +809,87 @@ Scratch: `census_fast.py`, `dense.py`, `lifts.py`, `lifts2.py`.*
   beyond one carry, and the identification with the prize family across deep pairs. Both are single statements with `s` free.
   **The prize is not proved.**
 
+## 21. The Pascal matrix: what an accident is on it, its `2`-adic and `p`-adic faces, and how it folds `[P]` identities / `[D]` readings
+
+**The matrix and the two bases.** Write `ζ = ζ_{2n}`, `π = ζ − 1`, and a certificate in the frequency basis, `G = Σ_e c_e ζ^e` with `e < n`
+(the wound counts, stage 0 of the butterfly). The binomial theorem `ζ^e = (1 + π)^e = Σ_k C(e, k) π^k` rewrites `G` in the depth basis
+`π^k`, with coordinates `g_k = Σ_e C(e, k) c_e`: the Pascal matrix is the change of basis from frequencies to depths, and `g_k` is the
+`k`-th Hasse derivative of the Laurent polynomial `Σ c_e z^e` at `z = 1`. This is the whole `2`-adic representation of an element: modulo
+`π` every `2`-power root of unity is `1`, the fibre over `2` is a single totally ramified point, so the frequencies collapse to one point
+and the information that was spread over `n` values is spread instead over `n` orders of contact at that one point. Depth is order of
+vanishing at `z = 1`. The `p`-adic representation is the other interpolation: at the prize prime `p ≡ 1 mod 2n` the frequencies are `n`
+distinct points `ω_j` of `F_p` (the twins), and `G mod 𝔭_j = Σ_e c_e ω_j^e` is one row of the Vandermonde (DFT) matrix. Taylor at one
+node against Lagrange at `n` nodes: the Pascal matrix is the fully confluent Vandermonde, the limit of the DFT matrix when all its nodes
+coalesce, with divided differences becoming derivatives.
+
+**The exact form that has no cancellation: the chord-product basis.** `[P]` The radix-2 binomial theorem,
+`x^e = ∏_{b ∈ e} x^{2^b} = ∏_{b ∈ e} (1 + (x^{2^b} − 1)) = Σ_{k ⊆ e} ∏_{b ∈ k} (x^{2^b} − 1)` (bits of `e`, subsets `k` of those bits),
+expands every frequency in the basis `t^{(k)} = ∏_{b ∈ k} (ζ^{2^b} − 1)`, the product of the radix-2 chords over the bits of `k`.
+The change of basis is the `0/1` Sierpinski matrix `S_{ek} = [k ⊆ e]` over `Z`, not merely modulo `2`, and the coordinates are the fold
+sums `s_k = Σ_{e ⊇ k} c_e` (the number of wound counts, with sign, whose frequency contains the bit pattern `k`). Each basis element has
+exact valuation `v(t^{(k)}) = Σ_{b ∈ k} 2^b = k` (chord valuations, §1), so the `n` terms `s_k t^{(k)}` have valuations `k + n·v_2(s_k)`
+that are pairwise distinct (they are distinct modulo `n`). Hence the strong triangle inequality is an equality:
+
+`v(G) = min_k ( k + n·v_2(s_k) )`, exactly, with no interference between depths.
+
+This is Theorem C in its intrinsic form (`v(G) = n·c + min{k : s_k / 2^c odd}` follows at once: the content `c = min v_2(c_e) = min v_2(s_k)`
+because `S` is unimodular). The chord-product basis is an orthogonal basis in the non-archimedean sense: the `2`-adic size of a sum is
+the largest size of a term, the ultrametric Parseval. The Taylor basis `π^k` differs from it by a unitriangular matrix congruent to the
+identity modulo `2` (`t^{(k)} = π^k + 2·(lower terms)`, since the inner binomial coefficients of `(1 + π)^{2^b}` are even), which is why
+the Pascal matrix and the Sierpinski matrix agree modulo `2` (Lucas) and why the higher `2`-adic digits of the Pascal matrix, Kummer's
+carries `v_2 C(e, k) = #carries in k + (e − k)`, play no role in the valuation: they are an artefact of the Taylor basis that the chord
+basis removes. `[D]` Granville's theorem says `C(e, k) mod 2^j` is determined by sliding windows of `j` binary digits: the Pascal matrix
+is a transducer on digits with `j − 1` bits of carry memory, whose memoryless fixed point is the Sierpinski matrix. The renormalised
+two-digit hypothesis of §20 is the statement that one bit of memory suffices for the certificate's jets.
+
+**What an accident is on the Pascal matrix.** `[D]` Since `v(G)` is the first depth `k` at which the fold sum `s_k` is odd (after the
+content), and the chord basis has no cancellation, every accident is upstream, inside a fold sum: an accident at depth `k` is
+`Σ_{e ⊇ k} c_e ≡ 0 mod 2` where the committee count predicts odd. The parity law (§6) is the statement that at the energy depth the fold
+sum is the number of cheapest committees; an accident is an even number of them (the level-32 seven-point census of §19, where every set
+has excess `n/2`, is this accident uniformly: two cheapest committees). The fold sum at depth `k` runs over the up-set of `k` in the
+Boolean cube, `2^{M − popcount(k)}` frequencies, so deep sums are sparse and the deepest, `s_{n−1} = c_{n−1}`, is a single wound count.
+Two structural consequences, both `[P]`: (i) there is no total accident within a content level, because `S` is invertible modulo `2`, so
+some `s_k` is odd and `v(G) < n(c + 1)`; an accident moves the depth within one carry, never across it, and `G = 0` would need infinite
+content, i.e. every wound count zero; (ii) the content is basis-free (preserved by the unimodular `S`), so the two kinds of accident are
+different in nature: a content accident is a cancellation at the frequency level (all aliased wound counts `c_e = Σ_{α ↦ e} ±Φ_α` even
+together), a depth accident is a cancellation in a fold sum of odd wound counts. The excess bound (R′) is a bound on the first kind plus
+at most one carry of the second.
+
+**The `p`-adic face of the same matrix.** `[P]` classical. Lucas at `p` says `C(e, k) mod p` is a product over base-`p` digits; below the
+horizon every index `e, k < n < p` is a single digit, so the Pascal matrix modulo `p` has no self-similarity and no zero: it is a generic
+unipotent matrix, invisible to `p`. Conversely the DFT matrix modulo `π` is the all-ones matrix of rank one. The two faces are glued by
+one factorisation: `V = T·Sᵀ`, the DFT matrix `V_{ek} = ζ^{ek}` equals the generalised Vandermonde in the nested chords
+`T_{em} = ∏_{b ∈ m} (ζ^{e·2^b} − 1)` times the Sierpinski matrix. All the `2`-adic weight of the DFT is in `T` (its determinant is the
+product of the chords, the tree energy of the full frequency set), none in `S` (determinant one): this is the Jordan decomposition of the
+transform into a semisimple factor that degenerates at `2` and a unipotent factor that is the `2`-adic skeleton. Reduced at a twin,
+`G mod 𝔭_j = Σ_k s_k ∏_{b ∈ k} (ω_j^{2^b} − 1)`: the same fold coordinates `s_k`, evaluated on chords that are now units. At `2` the
+chord basis is orthogonal and no two terms can collide; at `p` it is in general position and a `p`-accident (a hyperplane coincidence,
+§27 of the toolkit) is a genuine linear coincidence among `n` unit-sized terms with no term dominating. The two kinds of zero of a
+polynomial: order of vanishing at one node (`2`), value at a distinct node (`p`).
+
+**How it folds.** `[P]` `S_n = [[1, 1], [0, 1]]^{⊗ M}` over `Z`: the Sierpinski matrix is an `M`-stage radix-2 network with no
+twiddles, one butterfly per bit, `(x_0, x_1) ↦ (x_0 + x_1, x_1)`: fold the frequencies with bit `b` set onto those without and keep the
+upper half. Over the field this is `G = A + ζ^{2^b} B = (A + B) + (ζ^{2^b} − 1) B`: the sum output is the fold, the second output is the
+difference divided by the chord, and the chord carries the valuation `2^b`. Compare the Hadamard butterfly `(x_0 + w x_1, x_0 − w x_1)`
+of the FFT, which at `w ≡ 1` degenerates to rank one; the Pascal butterfly is its unipotent regularisation, the difference recovered by
+dividing by the chord. Since every bit is the same butterfly and only its weight `2^b` differs, no bit is special: the quarter turn and
+the five-point window enter only through the Galois action `e ↦ me`, which mixes bits by carries and is the one thing the fold does not
+see. Three readings of the self-similarity, all the same tensor structure:
+- top bit (decimation in frequency, the quotient flag): the depths `k < n` of a level-`2n` element are the depths of the aliased vector
+  `c_low + c_high` at level `n`, i.e. of `G` modulo the deepest chord `ζ^n − 1`, and the depths `k ≥ n` are those of `c_high`, the
+  quotient by that chord; in signal terms, reduction modulo `π^{2^j}` identifies frequencies modulo `2^j`, so the depth filtration is
+  the aliasing filtration, `ζ^{2^j} ≡ 1 mod π^{2^j}`;
+- bottom bit (decimation in time, the subfield tower): `C(2e, 2k) ≡ C(e, k)`, the even-even subgrid of the Sierpinski triangle is the
+  triangle itself; in the field, `ζ² − 1 = 2π + π²`, depth doubles when frequency halves, and the relative norm `G·σG` down one rung
+  with `σζ = −ζ` is the even/odd split `A(ζ²)² − ζ² B(ζ²)²`, which is the Pell form of the certificate;
+- the one-parameter group: the Pascal matrix is the translation `z ↦ z + 1`, `Pᵗ` has entries `C(e, k) tᵉ⁻ᵏ`, and `P^{2^j} ≡ I mod 2^j`;
+  the DFT is a rotation of order four, the Pascal a shear of infinite order. Rotation against shear is the Galois group acting
+  semisimply at `p` (permuting twins) and unipotently at `2` (`σ_m` acts on the `k`-th graded piece by `m^k ≡ 1 mod 2`).
+
+**What this gives and does not give.** It gives the valuation as a visible position with no interference, and places every accident in a
+fold sum `s_k` over an up-set of frequencies. It does not bound the accidents: the fold sums are sums of the universal coefficients of
+`Φ_N` over the monomials whose winding contains a bit pattern, and whether they can be even at the energy depth beyond one carry is the
+excess bound (R′), untouched. **The prize is not proved.**
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
