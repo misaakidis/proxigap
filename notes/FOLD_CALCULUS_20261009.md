@@ -280,5 +280,35 @@ is not proved.**
 5. Truncate to the horizon: evaluate at the level-`n` uniformiser; wraps convert order beyond the horizon into content (§IV, §VII).
 6. Snapshot at the prize prime: the vanishing phases are bounded by the leftover budget (§X, §XI).
 
+## XV. Glossary: committee, cheapest committee, energy, tie, excess
+
+- **Committee.** A five-point subset `S` of the configuration. The certificate is a signed sum over committees (the committee expansion,
+  framework §15: Pfaffian / Schur-`P` structure, sign `(−1)^{Σs}`), each term a product of the chords and hole factors of `S` times a unit and a
+  complementary factor. Five is the first nondegenerate odd size: for three points `Q_2 = −2Q_1` and the certificate vanishes identically
+  (framework §36); the Pell parity forces odd sizes; the staircase `(4, 3, 2, 1)` has ten cells, the ten pairs of five points. For `N = 5` the
+  certificate *is* its single committee and the five-point lemma `v(G) = 4N + n + E(S)` is exact. The two Pell coordinates are themselves
+  committee sums of sizes two and four (framework §36), and the five-point committees of the certificate arise from their products.
+- **Energy (cost) of a committee.** `E(S) = Σ_{a<b ∈ S} 2^{v_2(k_a − k_b)} + 4·|S|`: the sum over its ten pairs of the inverse `2`-adic distance of
+  the two exponents (how early the binary expansions of `k_a` and `k_b` separate: a pair agreeing to `j` binary digits costs `2^j`), plus one
+  digit per hole per point. It is the `2`-adic depth of the committee's term, the number of torsion zeros its chords and holes kill
+  (framework §22), and the binary sum of single digits with carries (§31). Cheap means shallow, hence dominant: a committee of energy `E`
+  has `2`-adic size `2^{−E/n}`; the sum is a partition function dominated by its ground state.
+- **Cheapest committee.** The committee of least energy, the ground state: the five points that are most spread in the tree, separating
+  earliest in their binary digits (a `2`-adic Fekete problem). For five chiral points the floor is `E = 64 + 20` at every horizon `≥ 32`,
+  because chirality leaves two classes modulo `8` and five points in two classes force four same-class pairs (framework §19 census: the
+  level-`32` five-point depths are `116, 124, 132` = `32 + 20 + {64, 72, 80}`).
+- **Parity law.** `v(G) = n + E_min` plus the hole term when the number of cheapest committees is odd (their leading units sum to a unit);
+  the one turn `n` is the trace's factor two (framework §25). In automaton words (§45): the leading pair does not carry.
+- **Tie, degeneracy, accident.** An even number of cheapest committees: their leading terms cancel and the depth moves to the first odd
+  level above. Forced ties come from symmetry (Galois multiplets of committees of equal energy: energy is Galois-invariant); accidental
+  ties from committees not related by the symmetry. At level `32` every seven-point configuration has an even number of cheapest
+  committees (framework §19), so its excess is always half a turn.
+- **Excess.** `v(G) − (4N + n + E_min)`: how far the depth exceeds the ground-state prediction; always a multiple of four (framework §25); zero
+  when the parity law applies; bounded by one carry is the open statement (R′) (§XIII). The census at conductor `256` (toolkit §32) measures
+  it exhaustively for five points and by sampling for seven.
+- **Expensive committee.** Any committee of energy above the minimum: deep, negligible in the sum unless the cheaper ones cancel; it
+  decides the depth only after a tie, at the first level above `E_min` where an odd number of committees sit, with the staircase corrections
+  of framework §32.
+
 *Status: technique note. §§I, II, IV, V, VIII (given §15), IX are the technique's own theorems; §§III, VI, VII, X, XI, XII are classical
 theorems placed in it; §XIII is the open statement. **The prize is not proved.***
