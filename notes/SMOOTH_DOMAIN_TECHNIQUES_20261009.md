@@ -1150,4 +1150,55 @@ freely; the certificate is the order parameter of that freeness (framework §43)
 non-resonance method, in the form the non-archimedean world makes elementary except at torsion, where the finite horizon reintroduces
 the resonance through wrapping. **The prize is not proved.**
 
+## 35. The Riemann hypothesis transferred to the fold calculus: the half line as half-divisibility, flatness, and the product formula `[P]` classical / `[D]`
+
+**What "on the half line" means for an algebraic number.** A zero `ρ = 1/2 + it` of `ζ(s)` corresponds, in the function-field and
+Weil-number setting, to an algebraic integer `α = q^{1/2}·e^{iφ}`: its *scale* (§34 of the framework: the log of the size) is exactly half the
+conductor `q`, and its *phase* `φ`, the imaginary part, is free. So "the zeros fall on the half line in the real and the imaginary" says:
+no freedom in scale, all the information in phase. In the fold calculus the shell of elements of depth exactly half a turn is the
+half-unit shell, `(1 + i)·(units)`, `√2·(units)` (framework §26): the half line is the half-unit shell, the real part `1/2` is the depth, the
+imaginary part is the position on the shell (the Galois conjugate's angle).
+
+**Why the half: divisibility, coprimality, flatness, product formula** `[P]`. Three conditions put an algebraic integer `α` on the half line.
+1. *Divisibility at the fold's prime*: `α` is divisible by exactly half of the conductor at the ramified prime, `v_2(α) = ½ v_2(q)`: `α` is a
+   power of the half-unit times a unit. This is the user's "totally ramified huge prime": at the bottom rung `2 = −i(1 + i)²`, and the
+   half-unit `1 + i` is the uniformiser of the ramified quadratic extension `Q(i)`; in the supersingular case of Weil's theorem the Frobenius
+   is `√−p`, a totally ramified prime, of depth exactly `1/2` at `p`.
+2. *Coprimality everywhere else*: `α` is a unit at every prime not dividing `q`; in particular at the prize prime: the snapshot never sees it
+   vanish.
+3. *Flatness*: every Galois conjugate of `α` has the same archimedean size. This is the equality case of the arithmetic–geometric mean step
+   in the Minkowski budget (§29): spectral flatness.
+Given 1–3, the product formula forces `|α|_∞ = q^{1/2}`: the archimedean half line is the `2`-adic half-divisibility read through `Π_v |α|_v = 1`.
+So **the Riemann hypothesis, for the numbers to which it applies, is: flat, half-divisible at the ramified prime, coprime to everything
+else.** The hard part, in every proof that exists, is flatness (purity of weight); divisibility and coprimality are integrality.
+
+**Where it holds in the fold calculus, and why.**
+- *The eigenvalues of the fold's transform.* `F·F̄ = n`, so the DFT is `√n` times a unitary and its eigenvalues are `√n·i^k = (1 + i)^M·(root of
+  unity)`: powers of the half-unit. Flat (all of size `√n`), half-divisible at `2` (depth `M/2` turns of a conductor of depth `M`), units at every
+  odd prime: on the half line at every place. This is the Riemann hypothesis for the DFT, true by Parseval twice (framework §23): an
+  energy-conserving transform has eigenvalues of fixed modulus, which is the Hilbert–Pólya mechanism realised.
+- *Gauss sums.* `g(χ)g(χ̄) = ±(conductor)`, so `|g(χ)| = √q` (Weil: the Riemann hypothesis for Fermat curves and Hecke characters is literally
+  this), and `2`-adically (Stickelberger, Gross–Koblitz) the depths of `g(χ)` and `g(χ̄)` are `λ` and `1 − λ` in units of the conductor: the
+  functional equation as depth symmetry `λ ↔ 1 − λ`, with the self-dual (quadratic) characters at exactly `λ = 1/2`. The three chiralities
+  `χ_{−4}, χ_8, χ_{−8}` (framework §37) have Gauss sums `2i, 2√2, 2√−2`, half-unit powers of orders `2, 3, 3`.
+- *Weil's theorem for curves*: Frobenius eigenvalues on `H¹` are `√q·(unitary)` by the Weil pairing and positivity (Castelnuovo–Severi, the
+  Hodge index theorem); `p`-adically the slopes of the Newton polygon of the zeta function lie in `[0, 1]` symmetric about `1/2` and above
+  the Hodge polygon (Katz, Mazur), with the supersingular case all slopes `1/2`: the `p`-adic Riemann hypothesis is the Newton polygon
+  sitting on its own half line.
+
+**What is the analogue for the certificate, and what is open** `[D]`. The certificate's own "zeta" is its Iwasawa element (framework §46), and
+the Riemann-hypothesis-shaped statements about it are of two kinds. The first is a line statement and is false as stated: the torsion zeros
+of the chords sit at depths `1/2^{i−1}`, on every shell, not on one. The second is a zero-free region and is the open statement: the zeros
+of the certificate function avoid the torsion point on the horizon's shell by at least one carry (the Lee–Yang form of §26), and the
+square-class dichotomy (framework §49) is a weight statement of exactly this type: when the norm product is not a square, the excess is
+bounded by Hensel; when it is a square, the question is the closeness of the odd channel to a root. The positivity that proves Weil's
+theorem has no ultrametric counterpart (no positive inner product), which is why the `2`-adic side offers Newton-above-Hodge and Hensel
+rather than Castelnuovo; the fold calculus's substitute for positivity is the parity law (a non-degenerate ground state, §34 item 5).
+
+**Divisibility to the prime and its coprime, for the prize** `[D]`. On the half line means: divisible by the half-unit power of the conductor
+at the fold's prime and coprime to every other prime. For the prize the second clause is (O3) in PRIZE_GRAPH: the certificates must be
+coprime to the prize prime, no short vector in the prime ideal at the twin; the first clause is the content and order of §22, the depth at
+`2`. The budget theorem (§29) is the product formula that ties the two: what is not spent at `2` is available at `p`, and flatness is the
+equality case in which nothing is wasted. **The prize is not proved.**
+
 *Status: toolkit and programme. Nothing here changes an open link. **The prize is not proved.***
