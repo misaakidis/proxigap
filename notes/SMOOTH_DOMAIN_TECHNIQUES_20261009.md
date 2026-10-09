@@ -1001,4 +1001,53 @@ Kubota–Leopoldt `2`-adic `L`-function is the literal replacement of `e` by `2`
 accidents, and Ferrero–Washington (`μ = 0`) is the statement that it has no content accident; this is the model theorem named in §25.
 **The prize is not proved.**
 
+## 32. The prize parameters on the framework `[P]` / `[D]` readings / `[C]`
+
+**What is clear at infinity, and what is not.** Proved at infinite level (framework §§22–42): for a fixed solenoid configuration the
+certificate's depth grows linearly in the level with slope the universal content (Weierstrass); the exponential `k ↦ (1 + T)^k` has
+trivial kernel, so there is no aliasing and no accident at infinite level; the energy is a count of torsion zeros; the certificate is the
+fold-trace of the Pell product, the difference of the two diagonals of the hole square, quarter-turn odd and vanishing on quarter-turn
+symmetric configurations; the digit-fold identity reads its depth from the first broken digit pair; the only relation among power-of-two
+roots of unity is the antipodal one. Not proved: the uniform bound on the order (the first broken pair against the energy), equivalently
+the mirror relation's leading cancellation and the forbidden-rotation hypothesis. That is the single statement the parameters below are
+truncating.
+
+**The Grand Challenge constants** (PRIZE_GRAPH §1): two-sided MCA and List at `ε* = 2^{−128}`, degree `k ≤ 2^{40}`, `|𝔽| < 2^{256}`, rate
+`ρ ∈ {1/2, 1/4, 1/8, 1/16}`; answer point `δ* = 1 − ρ − a*/n`, `a* = 2^{s*} + 1`, `s* = ⌈log_2(c·n/A)⌉`, `c = log_2 3 / 2`, `A = log_2(ε*|𝔽|)`.
+Fields (`linter/stark_lint.py`): KoalaBear `2^{31} − 2^{24} + 1` (`v_2(p−1) = 24`, line field `p^6`), BabyBear `2^{31} − 2^{27} + 1` (`27`, `p^6`),
+Goldilocks `2^{64} − 2^{32} + 1` (`32`, `p^2`), Mersenne-31 `2^{31} − 1` (`v_2(p−1) = 1`, `p^4`); the admissible 255-bit prime of (O3) has
+`256 | p − 1` (BLS12-381 `r`, `v_2(r−1) = 32`).
+
+**The dictionary, with the values.**
+| prize parameter | framework object | value and reading |
+|---|---|---|
+| `A = log_2(ε*|𝔽|)` | the leftover budget of §§28–29: `log_2` of the number of phases a snapshot may vanish at | at `|𝔽| = 2^{256}`: `A = 128` bits |
+| conductor of (O3), (IB) | the horizon of the core, `2n = 256`, `n = 128`, `M = 7` | **the horizon in digits equals the budget in bits**, `n = A`; the depth helix of the core has pitch `128`; our level-`128` harnesses run at the prize's conductor |
+| `v_2(p − 1)` | the prime's own depth on the helix (§22): the number of ticks it splits completely | KoalaBear `24`, BabyBear `27`, Goldilocks and BLS `r` `32`: all `≥ 8`, so the conductor-`256` twins exist in `𝔽_p`; Mersenne-31: `1`, no twins in `𝔽_p` |
+| Mersenne-31's circle | the fold plane's unit circle `A² − dB² = 1` with `d = −1` (framework §41), the norm-one group of `𝔽_{p²}/𝔽_p` of order `p + 1 = 2^{31}` | the circle STARK *is* the fold plane; its fold `(x, y) ↦ (x² − y², 2xy)` is the double-angle map of framework §38 |
+| `log_2 p`, line field `p^{ext}` | quantisation per sample; the unit twiddle at `p` is drawn from the line field | `p^6 ≈ 2^{186}` (KoalaBear), `p^2 = 2^{128}` (Goldilocks), `p^4 ≈ 2^{124}` (M31) |
+| `ε* = 2^{−128}` | accident probability: `#vanishing phases / |𝔽| ≤ ε*` ⟺ `log_2 #phases ≤ A` | the snapshot may waste at most `A` bits on accidents |
+| (O3) floor "weight `≤ 15` certified by Minkowski" | the budget theorem of §29 on the `p`-adic hyperplane: a ternary vector of weight `w` in the prime ideal of conductor `256` has `128·w = ‖x‖² ≥ 128·|N(x)|^{1/64} ≥ 128·p^{1/64}` | `p^{1/64} ≈ 2^{255/64} ≈ 15.8`, so `w ≥ 16`: **the (O3) floor is the budget theorem**; the gap to weight `64` (Gaussian `λ_1² ≈ 118`) is the SVP computation of cost `2^{84}`, exactly where §29 said lattice methods stop |
+| `ρ`, `1 − ρ`, `(1 − ρ)/3`, `1 − √ρ` | band limit, capacity, the Lean-proved deep regime, the Lean-proved Johnson regime | the amber band `[Johnson, capacity)` is the open kernel |
+| `a* = 2^{s*} + 1` | the excess over capacity at the answer point: a power of two plus one | **one carry plus one digit**: the statistical half's answer has the shape of the excess bound (one carry) in the number of agreements; `s* = ⌈log_2(cn/A)⌉` ties it to the budget |
+| `log_2 n ∈ [21, 24]` (FRI domain) | the length of fold time; the core's `M + 1 = 8` ticks are the last eight | the first `13`–`16` folds are far above the budget; the certificate's digits are counted against the `128`-bit budget in the last `8` ticks, conductor `256` |
+| `k ≤ 2^{40}` | the degree, the number of frequencies a codeword may occupy | the band-limited signal of §28 |
+| (IB) at conductor `256`: `2^{128} − C(128, 62)` hyperplanes, twisted `124`-subsets | the census objects of the statistical half at the core's horizon: subsets of the `128` odd residues modulo `256` (both chiralities), their even/odd planes (the fold channels), hyperplanes = `p`-adic accidents | `128 = 2n/2` odd residues, `124 = 128 − 4` (one Klein class removed), `62 ≈ 128/2 − 2` |
+
+**How the core enters** `[D]` (toolkit §25, levels 2–4). The core `(Refl, 4)` is the characteristic-zero statement at the conductor the budget
+selects: every admissible chiral configuration at `n = 128` has a nonzero certificate of bounded depth. It feeds the statistical half only
+through the product formula: `v(G) + #phases·log_2 p ≤ log_2 |N(G)|`. At `n = 128` the archimedean term is a few thousand bits
+(`(n/2) log_2 Σ c_e²` with `log_2 Σ c_e² ≈ 20`–`35`, toolkit §29), so the depth is not needed for the *phase count* of a single certificate; it
+is needed for the *census*: how many admissible configurations have a vanishing snapshot at the deployed twin, which is the hyperplane
+count of (IB) and the ternary-vector question of (O3). There the `2`-adic side contributes the structure of the configurations (Klein
+classes, chiral classes, the fold channels = the even/odd planes of (IB)), and the archimedean side the Minkowski floor.
+
+**What the parameters make finite** `[D]`. At the prize's conductor the core is a finite statement: `64` chiral residues modulo `256`, two
+lifts each, `N ≤ 32` points, depth computable per configuration in milliseconds by the digit-fold formula (framework §30, `o026gt` at level
+`128` in seconds). The five-point census at conductor `256` is `C(64, 5) ≈ 7.6·10^6` class sets times lifts, a background job of days at the
+current speed, and lift-independence on couple-free sets (`o026gr`) cuts the lifts. This is the natural next computation: the census
+rigidity of framework §19 (`140` at level `32`, saturation `268` at level `64`) carried to the prize's own horizon, where it becomes the
+exact statement the statistical half consumes. It is a computation, not a proof; the proof is the uniform bound, which the parameters
+do not change. **The prize is not proved.**
+
 *Status: toolkit and programme. Nothing here changes an open link. **The prize is not proved.***
