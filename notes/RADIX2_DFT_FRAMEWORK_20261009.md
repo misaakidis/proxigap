@@ -1998,5 +1998,54 @@ at all conductors are its values along this backward orbit. The Chebyshev expans
 form of the certificate in the top four Chebyshev coefficients against the Pell vector at `±1/√2`) is the same object: `±1/√2 = cos(π/4),
 cos(3π/4)` are the holes in the Chebyshev variable, and the "four" is the conductor. **The prize is not proved.**
 
+## 45. The fold as a cellular automaton: rule 60 is the shift, rule 90 is the real coordinate, the fold is the decimated step, carries are the layers `[P]` / `[D]`
+
+**Cells and states.** A cell row is the digit string of an element of one rung modulo the half-unit: `g = Σ_m g_m u^m ∈ F_2[u]/(u^{n/4})`, cell `m`
+holding the digit at depth `m`. A second coordinate, the layer `ℓ`, holds the `(1 + i)`-adic digit of the coefficient: the full state is the
+two-dimensional array `g_{m,ℓ}` of §32, positions across, layers up; one turn is two layers.
+
+**The rules** `[P]`.
+- *Shift (rule 60).* Multiplication by `ζ_n = 1 + u` is `g ↦ (1 + u)g`, i.e. `cell_m ← cell_m ⊕ cell_{m−1}`: Wolfram's rule 60 (XOR with the left
+  neighbour). Its orbit from the seed `1` is Pascal's triangle modulo `2`, the Sierpinski gasket: the digit rows of `ζ_n^e`. It is reversible
+  (its own inverse modulo `2`: `(1 + u)² = 1 + u²`, and `(1 + u)^{n/4} ≡ 1`), self-similar (`2^j` steps are rule 60 at scale `2^j`: XOR with the cell
+  `2^j` to the left), and periodic with period the horizon. The sign is invisible to it.
+- *Real coordinate (rule 90).* Multiplication by `η = ζ + ζ^{−1}` is, up to a unit, `g ↦ (T^{−1} + T)g`: `cell ← left ⊕ right`, rule 90, whose
+  space-time diagram from a seed is the Sierpinski gasket. The committee products `e_N = ∏η_i` are iterates of it.
+- *Galois (substitution).* `σ_m: ζ ↦ ζ^m` acts on rows by `u ↦ (1 + u)^m − 1`, a nonlinear relabelling of positions with carries: the automaton's
+  symmetry group. Its fixed rows are the symmetric elements.
+- *Fold (decimated rule 60 with carries).* By the digit-fold identity (§30), the row of `Tr(g)/2` modulo the half-unit is
+  `a_{2i} = g_{2i} ⊕ g_{2i+1}`, `a_{odd} = 0`: **one step of rule 60, then keep the odd cells and re-index** (`((1 + u)g)_{2i+1} = g_{2i} + g_{2i+1}`). The fold is
+  the radix-2 decimation of the Pascal automaton. Over the integers the XOR is binary addition: a pair `(1, 1)` gives `0` and a carry into the
+  next layer; carries move up in layers and, by the staircase (§32), down in positions at one turn per step.
+- *Half turn.* `σ: u ↦ −2 − u` is the identity on the first layer and acts from the second layer on: Hilbert 90's rotations `x/σx` are all `≡ 1`
+  at the first digit, and at the second layer `(A + ζ_nB)/(A − ζ_nB) ≡ 1 + 2ζ_nB/A`: the fold plane's angle (§41) is a second-layer quantity. The
+  automaton needs two layers to see a rotation; one layer sees only pairing.
+
+**The mechanism, proved at the automaton level** `[P]` (restating §§30, 32 in these words).
+1. *Carry theorem.* The depth of the trace channel is `2 j*`, `j*` the first even position whose pair `(g_{j*}, g_{j*+1})` does not carry (has
+   odd sum). Proof: the fold is the decimated rule-60 step, so the first unit cell of the output is the first non-carrying pair; by
+   orthogonality (§30) the first unit cell gives the depth.
+2. *Accident theorem.* The first-layer output is empty iff every pair carries iff `g = (1 + u)·h(u²)` for some row `h`, i.e. **iff the row is
+   itself the output of a shift applied to a dilated row**: an accident at the first layer is a row that looks already folded once. Proof:
+   all odd cells of `(1 + u)g` vanish iff `(1 + u)g` is a function of `u²` iff `g = (1 + u)^{−1}·k(u²) = (1 + u)·k(u²)/(1 + u²)`, and `1/(1 + u²) = 1/(1 + u)²`
+   is a function of `u²`.
+3. *First turn is matching.* Through two layers the output at the leading position is the two-layer difference of the leading pair and no
+   staircase coefficient enters (§32); from the third layer the universal Pascal injections appear. So the automaton computing the depth
+   within one turn is the two-layer pair-matching automaton: a `2 × 2` block rule.
+4. *Reversibility and entropy.* The shift is reversible; the fold halves the cells and is not: it loses one bit per cell per tick, the lift
+   bit of §23. The smooth domain's automaton is reversible; the only irreversible step is the fold.
+5. *Light cone.* Information moves down in position and up in layers (the staircase), never up in position: a digit at position `j`
+   influences positions `m < j` at layer `≥ 2(j − m − 1) + 2·(carries of C(j, m))`. The accident's propagation is confined to this cone.
+
+**The configuration in the automaton** `[D]`. The chiral point `ζ^k` is the row of `(1 + T)^k`: the `k`-th row of Pascal's triangle, i.e. `k` steps
+of rule 60 from the seed; its Gray-code nested-radical form (§44) is the same row read as signs. The Pell product's row is the input of
+the fold; the certificate's depth is the automaton's output; the parity law is the carry theorem applied to the leading pair (odd number
+of cheapest committees = non-carrying pair); the mirror relation (§33) is the statement that the leading row of the Pell product is
+`(1 + u)·(dilated row)`, i.e. is fold-shaped, so that the first layer always carries and the depth is decided at the second layer. The
+forbidden-rotation hypothesis in automaton words: **the Pell row of an admissible configuration cannot look already folded more than the
+energy allows** — the number of times it can be inverse-folded (written as a shift of a dilated row, layer by layer) is bounded by the
+cheapest committee's digits plus one turn. That bound is what remains unproved; the automaton makes the statement finite and local, and
+the census at conductor `256` (toolkit §32) is its exhaustive check at the prize's horizon for five points. **The prize is not proved.**
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
