@@ -449,5 +449,55 @@ invariant under a turn that admissibility forbids. That is the one statement to 
   in this language: at slope `−1/n` the sum's polygon rises above the hull by less than one carry plus the couple cost, i.e. the
   parity at the hull's vertex becomes odd before the index has moved by `n`.
 
+## 12. The fundamental object: a spin character of a fixed staircase, in any odd number of variables `[D]` with `[P]` identities
+
+*Literature attributions marked (lit., to verify) are quoted from memory, as the discussion note's convention requires. §27.3 of the
+discussion note already identifies `G/∏c` as Okada's generalised Schur `P`-function with the border `(1, c, σ^{−1}, σ, 1/c)`; this section
+takes the hole-free case to its classical name and reads "`5` is just odd" from it.*
+
+- **Nimmo's Pfaffian formula** (lit., to verify; Macdonald III.8, Nimmo 1990). For a strict partition `λ` padded with zeros to `ℓ ≡ N \pmod 2`,
+  > `\mathrm{Pf}\begin{pmatrix}\big(\tfrac{x_i − x_j}{x_i + x_j}\big) & (x_i^{λ_k})\\ −(x_i^{λ_k})^T & 0\end{pmatrix} = ∏_{i<j}\tfrac{x_i − x_j}{x_i + x_j}\;P_λ(x_1, …, x_N)`,
+  
+  `P_λ` the Schur `P`-function. The hole-free alphabet `(x^{−2}, x^{−1}, 1, x, x^2)` is, after the gauge `x^2`, the border
+  `(x^4, x^3, x^2, x, 1)`, i.e. `λ = (4, 3, 2, 1, 0)`, the **staircase `δ_5`**. So
+  > **the hole-free certificate is, up to the Schur Pfaffian product and a monomial, `P_{(4,3,2,1)}(x_1, …, x_N)`,**
+  
+  one fixed symmetric function, in which `N` is only the number of variables.
+- **Why `5`, why odd.** `[P]` A bordered skew matrix `\begin{pmatrix}K & V\\ −V^T & 0\end{pmatrix}` with `V` square has Pfaffian `±\det V`
+  whatever `K` is. With `N = 5` points the border is square, so `P_{δ_5}(x_1..x_5) = ±\det(x_i^{4−j})/∏\tfrac{x_i−x_j}{x_i+x_j} = ∏_{i<j}(x_i + x_j)`:
+  the five-point chord-to-antipode product is the staircase Schur `P`-function in exactly as many variables as rows. The `5` is
+  the number of rows of the staircase, which is the number of modes `−2, …, 2` of the quadrupole, and the border must have the
+  parity of `N` for the skew matrix to have a Pfaffian at all. So "`5` is just odd" is exact: `N` is any odd number of variables,
+  `5` is the fixed height of the staircase.
+- **Free fermions.** A Pfaffian is a sum over perfect matchings. Here: choose five points to pair with the five letters (the
+  committee) and match the remaining `N − 5` points among themselves with the propagator `(x_a − x_b)/(x_a + x_b) = i\tan(½∠_{ab})`.
+  Wick's theorem is the committee expansion `\mathrm{Pf} = Σ_S ± \det(B_S)\,\mathrm{Pf}(K_{S^c})`, and Schur's Pfaffian evaluates the
+  outsider matching as `∏_{a<b∉S}(x_a − x_b)/(x_a + x_b)`. The certificate is a five-point correlation function of free fermions on
+  the configuration. Modulo `2` the propagator is `1` and `\mathrm{Pf}` of the all-ones skew matrix is `1`, so the shadow is
+  `Σ_{|S|=5}\det(B_S)`: the exterior jet of §45, now from first principles.
+- **Hall–Littlewood at `t = −1`.** `P_λ(x) = P_λ(x; −1)` (lit., to verify). The antipode is the parameter: the Schur kernel is
+  `∏(x_i + x_j)/(x_i − x_j)`, the Hall–Littlewood kernel at `t = −1`. Schur `P`- and `Q`-functions are the spin characters of
+  Schur's 1911 theory of the projective representations of `S_N`, which live on the double cover; the quarter turn, a square root of
+  the half turn, is the spin structure, and chirality is the choice of lift.
+- **Tableaux.** `P_{δ_5}(x_1..x_N)` is the generating function of shifted semistandard tableaux of shape `(4, 3, 2, 1)` with entries in
+  `[N]`: a polynomial of degree `10`, every exponent in `[0, 4]`, positive integer coefficients. These are the hole-free universal
+  monomials with their weights, which explains the exponent box `[−4, 4]` of §1 and makes the wound counts of §1 the clock
+  histogram of tableau weights. An accident is an antipodally balanced histogram of shifted tableaux.
+- **Branching is the induction on `N`.** `P_λ(x_1..x_N) = Σ_μ 2^{a(λ/μ)}\,…\,P_μ(x_1..x_{N−1})x_N^{|λ/μ|}` over shifted horizontal strips
+  (lit., to verify): adding a point is the branching rule, and **the powers of `2` in the branching coefficients are the carries**.
+  The slicing induction of the theorems lane (Θ5.2) is this rule applied twice.
+- **(Core₂), hole-free, in one sentence** `[C]`:
+  > **the staircase spin character `P_{(4,3,2,1)}` does not vanish at any chiral, antipode-free configuration of `2`-power roots of unity.**
+  
+  For `N = 5` it is the antipodal Weyl denominator and the statement is admissibility itself. For larger `N` it is a character,
+  not a denominator, and characters do vanish at some elements of finite order; the claim is that this one does not at chiral
+  ones. The holes deform two columns of the border (`c = x^{−2}(x^4 + 1)` and `1/c`), which is Okada's generalisation (§27.3), and
+  §38 shows the deformation does not move the leading coin.
+- **Why this is the fundamental framing.** Nothing in it mentions a level, a digit, a family or a census. The level enters only as
+  the field the variables live in; the `2`-adic structure enters only through the branching coefficients and the antipode
+  parameter `t = −1`; and the whole committee machinery is Wick's theorem for one Pfaffian. The question becomes a question
+  about one classical symmetric function at torsion points, with the Weyl-denominator case (`N = 5`) as its base and the
+  branching rule as its induction. **The prize is not proved.**
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
