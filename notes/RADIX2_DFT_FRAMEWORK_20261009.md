@@ -618,5 +618,48 @@ hole-free certificate; `m = 2^s + 1` is the natural alphabet of the reflection p
   user is asking for would be an induction in which the base is a whole line (`m = 1`) or the diagonal (`m = N`), both trivial, and
   the step is one of these two recursions with the parity law as the only arithmetic input. **The prize is not proved.**
 
+## 16. Eigenvectors and eigenvalues: `2`-adic against the prize prime `[P]` classical / `[T]` / `[D]`
+
+*Scratch `gauss.py` (`n = 64`): the DFT restricted to functions on the odd residues of `\mathbb Z/n` is diagonal in the Dirichlet characters,
+`F\chi = g(\chi)\,\bar\chi` with `|g(\chi)|^2 = n` for the `16` primitive characters, and `F\chi = 0` for the `16` imprimitive ones.*
+
+- **The operators.** On functions on the clock: the shift `T` (rotate the configuration), the modulation `M` (multiply by `ζ^e`), the
+  DFT `F` (with `FTF^{−1} = M`), the Galois dilations `D_c: e ↦ ce` for units `c`, and the fold `Φ: e ↦ 2e` (squaring). `F` and `D_c`
+  commute up to `c ↦ c^{−1}`; the fold commutes with the dilations. The certificate's wound counts live on the corners `≡ 2 \pmod 4`
+  of the `2n`-clock, i.e. after halving on the **units** of `\mathbb Z/n`, and the twins are the values of their DFT at unit frequencies.
+- **Eigenvectors of the DFT on units: Dirichlet characters.** For `\chi` modulo `n = 2^M`: `F\chi = g(\chi)\bar\chi` if `\chi` is
+  primitive, with `g(\chi)^2 = \chi(−1)\,n`; and `F\chi = 0` if `\chi` is imprimitive, because the inner sum over a coset of `1 + 2^j\mathbb Z`
+  is a full sum of `2^{M−j}`-th roots of unity. So the unit-DFT has rank `n/4`, its image is spanned by the primitive characters, and
+  > **its kernel is the span of the imprimitive characters, which is exactly the space of functions invariant under `m ↦ m + n/2`: the
+  > accident space.** An accident is the wound counts having no primitive component.
+  
+  Equivalently, the twin-function `c ↦ G(ζ^c)` is `Σ_{\chi\ \rm prim}\hat u(\chi)g(\chi)\bar\chi(c)`, a Lagrange resolvent expansion: the
+  resolvents `\hat u(\chi)` are the Galois eigencoordinates of the certificate, and `G` vanishes at one chiral twin iff all of them vanish.
+- **Eigenvalues of the full DFT.** `F^2 = 2n·R` (`R` the reversal) and `F^4 = (2n)^2`, so the eigenvalues of `F/\sqrt{2n}` are the four
+  quarter turns `±1, ±i`, with the classical multiplicities. The Fourier transform *is* a quarter turn of the time–frequency plane;
+  the quarter turn of the configuration (`x ↦ ix`, a shift by `n/2` on the clock) is conjugate under `F` to the modulation by `i^c`.
+- **The fold is nilpotent.** On frequencies `c ↦ 2c` sends every odd bin down its band `c, 2c, 4c, …, 0`: one Jordan chain of length
+  `M + 1` per odd bin, eigenvalue `0`. The odd bins are the generators of the chains, the even bins their images, the levels are the
+  rungs. The certificate reads the generators, the detail coefficients of §1.
+- **Changing the prime.** The wound counts are one integer vector; the three places read it through three different matrices.
+  - *Over `\mathbb C`:* `F/\sqrt{2n}` is unitary, Parseval holds, and the accident space is the kernel above.
+  - *Over `\mathbb F_p`, `p ≡ 1 \pmod{2n}` (the prize prime):* `ζ ∈ \mathbb F_p`, the matrix is the number-theoretic transform, the same
+    identities hold (`F F^* = 2n`, Gauss sums `g(\chi)^2 = ±n ≠ 0`), so `F` is **semisimple and nonsingular on the primitive part**. An
+    accident at `p` for a fixed configuration is one linear condition modulo `p` on the primitive part of an integer vector that is not
+    identically zero: a hyperplane coincidence in a large field, of heuristic probability `1/p`. That is the statistical half of the
+    prize, statement (p) of the discussion note §1, and the one-budget inequality says how many such coincidences the `2`-part leaves room for.
+  - *Over `\mathbb Z_2[ζ]`:* every root of unity is `≡ 1 \pmod π`, so `F ≡ J` (all ones), rank one, **unipotent**; `\det F` has valuation
+    `n^2(M+1)` with a symmetric Smith form (`d_i + d_{2n+1−i} = n(M+1)`), and all eigenvalues `±\sqrt{2n}, ±i\sqrt{2n}` have the *same*
+    valuation `n(M+1)/2`. Nothing is visible in the eigenvalues; everything is in the digits, i.e. the Smith form and the Lucas pattern
+    of the digit matrices `[\binom{ce}{j} \bmod 2]`. The Gauss sums too all have valuation `nM/2`, so the character basis is as degenerate
+    `2`-adically as the clock basis (every character is `≡ 1 \pmod π`). Accidents at `2` are **structural**, decided by the ultrametric,
+    not statistical.
+- **Inverse.** `F^{−1} = F^*/2n`. Over `\mathbb F_p` it is harmless; over `\mathbb Z_2` it costs one halving per butterfly stage, and the
+  integrality of the counts becomes a system of congruences modulo `2n` on the twins (trace conditions). That is the content of
+  unitarity at `2`.
+- **Reading.** The prize has two halves because one matrix has two natures: generic at `p`, unipotent at `2`. The `2`-adic half is the
+  theorem; the `p`-adic half is a count. In the eigenbasis the theorem says: the wound counts of an admissible configuration always
+  have a primitive component. In the clock basis it says: they are never half-turn symmetric. These are the same sentence.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
