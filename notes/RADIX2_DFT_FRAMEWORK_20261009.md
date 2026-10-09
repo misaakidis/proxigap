@@ -1213,5 +1213,56 @@ are pure powers of two are the self-dual ones, one digit in each coordinate. The
 points are twins) and the depth circle flat (every chord is a unit modulo `p`): the snapshot keeps one coordinate and discards the other.
 **The prize is not proved.**
 
+## 27. Fractions in the `2`-adic: depth as turns plus digits, and which zeros a level can see `[P]` elementary / `[D]`
+
+**Two kinds of fraction, two directions.** With `v(2) = 1`, depths are dyadic rationals: terminating binary expansions, power-of-two
+denominators, the time direction (§26). The symmetry direction has the other fractions: an odd ratio `a'/b' ∈ Z_2^×` has a *periodic*
+binary expansion, with period the order of `2` modulo `b'`, which is also the degree of the irreducible factors of the odd chord
+`(1 + T)^{b'} − 1` over `F_2` (toolkit §30). Terminating expansions are time, periodic expansions are symmetry; the overtone factorisation
+`m = 2^{v_2 m}·u` of §23 is the split of a `2`-adic number into its terminating and periodic parts. The ratio of two chords of equal
+depth is the binomial series with a `2`-adic fractional exponent: `((1 + S)^{a'/b'} − 1)/S` with `S = (1 + T)^{b} − 1`, whose coefficients
+`C(a'/b', j)` are `2`-adic integers (Mahler). Division by odd numbers is free in `Z_2`; division by `2` is a turn.
+
+**The energy without a horizon** `[P]`. Give the points as dyadic angles `θ_i ∈ Z[1/2]/Z`. Then the depth of a pair is
+
+`depth(θ_a, θ_b) = 2 / |θ_a − θ_b|_2 = 2^{1 − s}`, where `2^s` is the reduced denominator of `θ_a − θ_b`,
+
+with no horizon in the formula (at horizon `2n`, `θ = k/2n`, this is `2^{v_2(k_a − k_b)}/n`). The committee energy is the binary sum of these
+digits, with carries. The hole term is `N` points at depth `4/n` from the four odd eighths `1/8, 3/8, 5/8, 7/8` (the holes are the odd
+eighths), and chirality is the condition that the two least significant digits of `θ` are `0, 1`: both are statements about the finest
+digits at the horizon, the end of time (§23), and both vanish in the smooth domain. The parity-law value in mixed numbers is
+
+`depth(G) = 1 + Σ_{cheapest committee} 2^{1 − s_ab} + 4N/n`:  one turn, the chord digits, the hole digits.
+
+The census constants read as mixed numbers (harnesses `o026gr`, `o026gs`): at horizon `32` every seven-point configuration has depth
+`4 + 3/8`; the five-point values are `3 + 5/8`, `3 + 7/8`, `4 + 1/8`; at horizon `64` the saturation constant is `4 + 3/16`. The turns above
+the universal one are wrapped digits (§22).
+
+**Which zeros a level can see** `[P]` from §22. Put the Weierstrass formula in level units (`v(π_n) = 1`): `v(G_n) = μ n + Σ_α v(π_n − α)`
+over the zeros `α` of the certificate function in the open disc. Three kinds of zero, by their depth relative to the level-`n` shell:
+- *deep* (`v(α) > 1`, closer to the centre than the shell): each contributes exactly `1`, one finest digit, *however deep it is*; the
+  torsion zeros of the chords are of this kind, and this is why a chord's depth is its torsion count;
+- *on the shell* (`v(α) = 1`): contributes `v(π_n − α) ≥ 1`, more than one digit exactly when `α` is closer to the torsion point `π_n`
+  than a generic shell point; these are the accidents of level `n`, and a shell zero belongs to one level only (at level `2n` it is
+  shallow, at level `n/2` it is deep);
+- *shallow* (`v(α) < 1`): contributes `v(α)`, a fraction of a digit; shallow zeros come in Galois-conjugate groups whose contributions
+  sum to whole digits.
+So depth is: turns, plus one digit per deep zero, plus the shell excess, plus the shallow fractions. The energy is the deep count; the
+accident is the shell excess; the missing theorem (technique note §XIII) is that the shell excess at any level is less than one turn.
+
+**Consequence: deep coincidences are harmless** `[P]`. A tie between two committees has ratio a unit power series `u(T)`, and its constant
+term `u(0)` is a rational number built from odd parts of lags, of height at most about `(2n)^{10}`. It can be `2`-adically very close to
+`−1` (a congruence among products of odd parts modulo a high power of two, up to a few dozen turns by Liouville). One might fear that
+such a coincidence produces a deep accident. It does not: a deep value `u(0) + 1` means `u + 1` has a zero near the centre, and a zero
+near the centre contributes exactly one digit at level `n` (the evaluation point is on the shell, far from the centre in the ultrametric
+sense). Only zeros of `u + 1` *on the shell*, near the torsion point itself, produce the extra digits; and the Newton polygon of `u + 1`
+puts zeros on the shell only along a segment of slope exactly `−1/n` (Kapranov, §24). The forbidden-rotation hypothesis is therefore not a
+statement about rational coincidences among odd parts, which are allowed and cost one digit each; it is a statement about the slopes of
+one Newton polygon at one level.
+
+**In one sentence.** Depth is a mixed number: whole turns, plus a binary fraction whose digits are the deep zeros of the certificate
+function, one digit each; the finite horizon adds a shell, and only what sits on that shell near the torsion point can be an accident.
+**The prize is not proved.**
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
