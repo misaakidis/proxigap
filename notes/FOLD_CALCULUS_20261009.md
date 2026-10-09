@@ -1,0 +1,242 @@
+# The fold calculus: fundamental theorems of the radix-2 valuation technique
+
+*A self-contained presentation of the technique built in `RADIX2_DFT_FRAMEWORK_20261009.md` (§§0–25) and
+`SMOOTH_DOMAIN_TECHNIQUES_20261009.md` (§§0–28). Each theorem is given with its statement, its meaning, how it works, and what it is
+about in the programme. Status tags as in `AGENTS.md`: `[P]` proved (classical theorems are marked so), `[T]` computed exactly with the
+harness named, `[D]` reading, `[C]` conjecture. Nothing here closes an open link. **The prize is not proved.***
+
+## 0. What the technique is about
+
+A configuration of `N` points on the circle at horizon `2n` (`n = 2^M`), chiral (`k ≡ 1 mod 4`) and admissible (no two in one Klein
+class), has a certificate `G = Φ_N(ζ^{k_1}, …, ζ^{k_N}) ∈ Z[i][ζ_{2n}]`. The core statement is that `G ≠ 0`, with its `2`-adic depth
+bounded by the configuration's energy plus a constant, uniformly in `N` and the horizon. The technique treats the depth of `G` as the
+output of a radix-2 fold network run on the configuration, and treats the fold as time. It has one object (the certificate as a
+`2`-adic analytic function of one variable), one operation (the fold), one quantity (depth, read on a helix), and one coupling to the
+prize prime (the budget). Its theorems say exactly what the fold does to depth, what it conserves, where accidents can and cannot hide,
+and what the single remaining statement is.
+
+## I. The fold theorem (the butterfly is the valuation) `[P]`
+
+**Statement.** Run the radix-2 butterfly on the wound counts of `G` (its coordinates in the frequency basis). The minimum of the stage-`j`
+outputs is the valuation of `G` truncated to multiples of `n/2^j`; a carry occurs at a stage exactly when the set of minimal bins is
+invariant under the stage's shift; and `v(G) = n·c + min{k : #{e ∈ M : k ⊆ e} odd}`, with `c` the content of the wound counts, `M` the
+set of frequencies whose reduced count is odd, and `k ⊆ e` bitwise inclusion.
+
+**Meaning.** The `2`-adic valuation is not a global quantity to be estimated; it is computed stage by stage by the same even/odd split
+that computes a DFT. Depth is a sum of digit-level decisions, and a carry is a resonance (two equal energies at one scale).
+
+**How it works.** Multiplication by a chord `1 ± ζ^{n/2^j}` has valuation `n/2^j`; the fold at stage `j` is this multiplication on
+half the frequencies and a sum on the other half; the truncation of the valuation at each stage follows from the ultrametric inequality
+with equality off ties, and ties are exactly shift-invariant minimal sets. The closed form is Lucas's theorem applied to the Pascal
+change of basis.
+
+**What it is about.** It locates every accident at stage zero: the only input the butterfly cannot predict is the parity pattern `M`.
+
+## II. The orthogonality theorem (the chord-product basis) `[P]`
+
+**Statement.** `ζ^e = Σ_{k ⊆ e} t^{(k)}` with `t^{(k)} = ∏_{b ∈ k} (ζ^{2^b} − 1)` (the radix-2 binomial theorem). The change of basis is the
+`0/1` Sierpinski matrix over `Z`; the coordinates are the fold sums `s_k = Σ_{e ⊇ k} c_e`; `v(t^{(k)}) = k`; and
+
+`v(G) = min_k ( k + n·v_2(s_k) )`, exactly, with no interference between depths.
+
+**Meaning.** There is a basis in which the `2`-adic norm is a maximum norm: the size of a sum is the size of its largest term. This is the
+`2`-adic Parseval. Every accident is upstream of this basis, inside a fold sum over an up-set of frequencies.
+
+**How it works.** The terms `s_k t^{(k)}` have valuations `k + n·v_2(s_k)` which are distinct modulo `n`, so the strong triangle
+inequality is an equality. The Pascal (Taylor) basis `π^k` differs by a unitriangular matrix congruent to the identity modulo `2`, so
+Kummer's carries in the Pascal matrix are an artefact of the Taylor basis.
+
+**What it is about.** It separates the two kinds of accident: content accidents (the whole vector even, a frequency-level cancellation,
+basis-free) and depth accidents (an even fold sum where the committee count predicts odd). It also gives the Jordan decomposition of
+the transform: `DFT = (Vandermonde in the chords) × Sierpinski`, semisimple times unipotent, degenerate at `2` and at `p` respectively.
+
+## III. The relation theorem (only the half turn) `[P]` classical (Rédei–de Bruijn–Schoenberg)
+
+**Statement.** A vanishing integer combination of roots of unity of power-of-two order is an integer combination of antipodal pairs
+`ζ^a + ζ^{a + n}`.
+
+**Meaning.** At a power-of-two horizon the complete relation module of the frequencies is the half turn. There are no regular-polygon
+relations, no exotic vanishing sums. `G = 0` means every wound count is zero, and every accident is an aliasing cancellation.
+
+**How it works.** The prime cosets that generate vanishing sums at conductor `n` are indexed by the primes dividing `n`; here there is one
+prime.
+
+**What it is about.** It is the structural reason the problem is a pure radix-2 problem: the fold is the whole mechanism, and the duality
+of §VI has a one-element kernel.
+
+## IV. The helix theorem (depth is a helix of pitch `n`) `[P]`
+
+**Statement.** `Q(ζ_{2n})` is totally ramified at `2` with Eisenstein uniformiser `π = ζ − 1` and `π^n = −2·(unit)`. Hence depth lives on a
+helix over the circle `Z/n`: `v(G) = n·c + ord`, `c` the number of turns (content), `ord ∈ [0, n)` the angle; within one turn there is no
+total accident, because the Sierpinski matrix is invertible modulo `2`.
+
+**Meaning.** Going once around the depths is the same as acquiring one factor of `2`. Content is energy stored in whole turns; order is
+the angle. An order larger than the horizon wraps into content: finite-level content is the universal content plus the wraps.
+
+**How it works.** The Eisenstein relation identifies `π^n` with `2` up to a unit; the Pascal triangle rolled on this cylinder has Kummer's
+carries as its height and the Frobenius rows tying frequency scale to depth scale; the wild deck group acts by shears.
+
+**What it is about.** It is the geometry in which truncation to the horizon creates accidents: at infinite level each depth is its own
+slope, at finite level turns can meet (see §VII).
+
+## V. The energy theorem (energy is a torsion count) `[P]`
+
+**Statement.** `v(ζ^m − 1) = 2^{v_2 m} = 1/|m|_2`, and this equals the number of roots of unity of `2`-power order dividing `m`, i.e. the
+number of zeros of the chord `z^m − 1` in the open `2`-adic unit disc around `1`. The hole factor `z^{4k} + 1` (`k` odd) has exactly the
+four primitive eighth roots of unity as its zeros there. The committee energy `E(S) = Σ_{a<b} 2^{v_2(k_a − k_b)} + 4|S|` is the number of
+`2`-power torsion points killed by the committee's chord-and-hole product. Energy is Galois-invariant, conserved by the fold in level
+units (`ζ^{2a} − ζ^{2b} = (ζ^a − ζ^b)(ζ^a + ζ^b)`, the virtual antipode) and doubled in absolute units at each tick.
+
+**Meaning.** Pair energy is the inverse `2`-adic size of the beat frequency, a Coulomb law on the index circle; equivalently `2n·2^{−τ}` with
+`τ` the ticks until the pair collides. The chiral class is an equipotential of the hole field (`v(ζ^{4k} + 1) = 4` for every chiral `k`).
+The `5`-committee ground state is a `2`-adic Fekete problem.
+
+**How it works.** A chord's zeros are roots of unity; those in the residue disc of `1` are exactly those of `2`-power order; odd-order
+roots are units away from `1`.
+
+**What it is about.** It turns the parity-law prediction `4N + n + E_min` into: one turn of universal content plus a count of torsion zeros.
+It also gives the comparison with the archimedean energy (§XII).
+
+## VI. The duality theorem (the fold is its own dual; Noether for the half turn) `[P]` classical
+
+**Statement.** Under Pontryagin duality (circle of roots of unity against lattice of frequencies) the fold is self-dual: squaring on the
+circle (Frobenius at `2`), doubling on the lattice (digit shift), composing to multiplication by `2`, one turn of the helix. Its kernel
+on the circle is the half turn; its cokernel on the lattice is the parity of the index; duality exchanges them, so decimation in time
+(subfield tower) and decimation in frequency (aliasing, quotient flag) are the two sides of one exact sequence. The deck transformation
+`σ: ζ ↦ −ζ` generates the norm, and the norm conserves valuation in level units: `v_n(N G) = v_{2n}(G)`.
+
+**Meaning.** Cooley–Tukey factors because the fold filters the group; the Pascal matrix modulo `2` is a tensor product of identical
+butterflies without twiddles because the fold is a ring map in characteristic `2`; at `p` it is only a group map, so the fold there needs
+a unit twiddle (the random combination of even and odd parts). The symmetry of the fold (the half turn) is what makes depth a
+conserved quantity of the time evolution.
+
+**What it is about.** It is the dictionary between the two inductions of the framework and the reason the two faces of the shift operator
+(unipotent at `2`, semisimple at `p`) are one object.
+
+## VII. The infinite-level theorem (one power series for all horizons) `[P]` via Mahler, Weierstrass, Strassmann, Kapranov
+
+**Statement.** Fix compatible lifts `k ∈ Z_2^N` (a point of the dyadic solenoid). Then `F_k(T) = Φ_N((1 + T)^{k_1}, …, (1 + T)^{k_N})` is one
+element of `Z_2[i][[T]]`, and the certificate at level `n` is its value at the level-`n` uniformiser, `G_n = F_k(ζ_{2n} − 1)`. Writing
+`F_k = 2^μ·P·U` (Weierstrass), `μ` is the content, `λ = deg P` is the first odd Pascal coordinate and the number of zeros of `F_k` in the
+open unit disc, and in level-`n` units `v(G_n) = μ n + Σ_α v(π_n − α)`. Consequently `v(G_n) = μ n + λ` exactly for every level large
+enough that all zeros are deeper than the level's shell; an accident at level `n` is a zero on the level-`n` shell closer to the torsion
+point than a generic shell point; and (Kapranov) an accident at level `n` requires the Newton polygon of `F_k` to contain a segment of
+slope exactly `−1/n`.
+
+**Meaning.** "Everything is fine at infinity" is a theorem: the valuation grows linearly in the level with slope the universal content.
+"Accidents when truncated" is the wrapping of §IV: the level-`n` fold sums are the unwrapped coefficients summed along the turns, so a
+finite-level accident is a cancellation between different turns of the helix, impossible at infinite level where each depth is its own
+slope. The Iwasawa isomorphism `γ ↦ 1 + T` is the Pascal change of basis with a `2`-adic row index.
+
+**How it works.** Mahler's binomial series makes `(1 + T)^a` a power series for any `2`-adic `a`; Weierstrass preparation and Strassmann's
+theorem read content and order off the coefficients and count zeros; the fundamental theorem of tropical geometry places the zeros'
+valuations at the corners of the Newton polygon.
+
+**What it is about.** It is the object on which the uniform statement must be proved: the certificate hypersurface meets the
+one-parameter subtorus through the configuration at a `2`-power torsion point only in the ways admissibility excludes.
+
+## VIII. The parity theorem (the ground state decides unless it is doubly degenerate) `[P]` given the committee expansion (`[T]`, framework §15)
+
+**Statement.** `G` is a signed sum over five-point committees of chord-and-hole products times units, in `2`-adic size
+`Σ_S ± 2^{E(S)/n}·(unit)`. Its valuation is the ground-state energy `E_min` plus one turn of universal content whenever the number of
+cheapest committees is odd; otherwise it is the first odd level above. Modulo `2` the fermionic signs vanish and the chords become
+Vandermonde differences.
+
+**Meaning.** The certificate is a fermionic partition function; depth is the ground-state energy; an accident is an even-fold
+degenerate ground state whose signs cancel. Degeneracy forced by symmetry (Galois multiplets, since energy is Galois-invariant) is
+distinguished from accidental degeneracy (ties not related by the level turn).
+
+**How it works.** §II: the leading unit of each committee sits at depth `E(S)`; the sum of the leading units at `E_min` is odd exactly when
+the count is odd.
+
+**What it is about.** It is the mechanism of the excess: the excess bound says the degeneracy cannot propagate beyond one carry.
+
+## IX. The fold-trace theorem (the certificate is the approximation channel of the last fold) `[P]` identity / `[T]` harness `o026gs`
+
+**Statement.** With `Q_1, Q_2` the Pell coordinates (odd degree in the real coordinates `η_i = x_i + 1/x_i`, hence odd frequencies),
+`Q_j = ζ q_j`, and `σ` the half turn one rung down (the restriction of the quarter turn `τ`):
+
+`G = ζ_n^{1 + n/4} · N_σ(q_1) · Tr_σ( Q_2/Q_1 + (N − 1) )`,
+
+and the anti-certificate `Q_2 τQ_1 − τQ_2 Q_1` is the odd channel of the same element. Exactly, `τη = iη − 2i/x`, so the quarter turn is the
+scalar `i` on real coordinates to relative depth `n − 2`, and the charge is the degree modulo `4`. Measured: the quarter turn moves each
+Pell coordinate by exactly half a turn; the two translates tie and the shallower channel sits exactly one turn above the tie; the
+certificate is typically but not always the deeper channel (named seven-point exceptions at levels `64` and `128`).
+
+**Meaning.** The certificate is a fold applied to the Pell product: its even channel. `G` is quarter-turn odd, lives two rungs down, its
+valuation is a multiple of four, the trace's factor `2` is the universal turn of content, and `v(G) = 2 v(Q_1) + v(Tr)`: norm plus trace,
+the two trading against each other.
+
+**How it works.** Pell parity fixes the degree parity of the coordinates; the quarter turn squares to the sign; the definition is then
+the polarisation identity `Q_2 τQ_1 + τQ_2 Q_1 = N(q_1)·(r + σr)` up to the root of unity.
+
+**What it is about.** It restates the core: the shifted Pell ratio of an admissible configuration is never exactly odd under the last fold;
+the excess bound is a lower bound on its even channel (or, in the exceptional regime, an upper bound on `v(Q_1) + v(Q_2)`). It is the
+exact form in which the renormalisation step should repeat one rung down.
+
+## X. The budget theorem (the only coupling to the prize prime) `[P]` classical (product formula, Minkowski)
+
+**Statement.** The norm of `G` is the product of its snapshots over the `n` sampling phases (the twins) and equals `2^{v(G)}` times an
+odd integer; a snapshot vanishing modulo `p` at a phase contributes a factor `p` to the odd part; so the number of vanishing phases is
+at most the leftover budget (archimedean size to the `n`, divided by the depth's power of two, in units of `log p`).
+
+**Meaning.** Depth is spent at `2`, the remainder is available at `p`, the archimedean size is the total. The `2`-adic structure (a flag,
+unipotent Galois) and the `p`-adic structure (`n` hyperplanes, semisimple Galois) cut transversally and in proportion `1/p`; they are
+coupled by nothing else. Frobenius at `2` is the fold and is time; Frobenius at `p` is the identity, a frozen snapshot; the prime splits
+completely exactly up to its own helix depth `v_2(p − 1)`, which caps the horizon.
+
+**What it is about.** It is how the deterministic half (depth) feeds the statistical half (which hyperplanes), and it is the shape of a
+proximity gap: accidents created by truncation to the two budgets are rare in proportion to leftover budget over field size.
+
+## XI. The snapshot theorem (sampling) `[P]` classical (Nyquist–Shannon, Poisson)
+
+**Statement.** Sampling the configuration's wave (a trigonometric polynomial with the points as frequencies) at `2n` equally spaced
+points aliases frequencies above the horizon onto frequencies below it; the sampled coefficients are the Poisson sums along the fibres
+twisted by the half-turn sign, which are the wound counts. The field is the second budget: each sample is a residue, the field size the
+number of distinguishable amplitudes, the twins the sampling phase.
+
+**Meaning.** The fold is aliasing. Two budgets give two kinds of accident: frequency collisions under the fold (`2`-adic) and two distinct
+smooth values indistinguishable modulo `p` (hyperplane coincidences). Over a finite field this is Reed–Solomon coding.
+
+**What it is about.** It places the prize parameters: field (quantisation and phases), domain size (sampling budget and length of fold
+time), rate (band limit), proximity (corrupted fraction), folding factor and rounds (radix and ticks), challenge (unit twiddle at `p`),
+repetitions and list size (confidence and multiplicity).
+
+## XII. The subtorus theorem (toric and arithmetic) `[P]` classical (Kushnirenko–Bernstein, Laurent) / `[C]` identification
+
+**Statement.** Restricting `Φ_N` to the one-parameter subtorus `z ↦ (z^{k_i})` projects its Newton polytope along `k`; the exponents of
+the restriction are the windings; the total number of zeros in the torus is the lattice width of the polytope in direction `k`, which for
+the chord product is the archimedean pair energy `Σ |k_a − k_b|`, while the count in the residue disc of `1` is the `2`-adic energy (§V).
+Laurent's theorem organises the torsion points of the certificate hypersurface into finitely many torsion cosets of subtori.
+
+**Meaning.** The zeros of the certificate function are partitioned by residue disc and the local counts sum to the Kushnirenko total;
+the needed statement is a discrepancy bound for one disc. The accident configurations come in families (the anomaly families); the
+core says these are exactly the excluded ones, uniformly in `N`.
+
+**What it is about.** It names the classical theorem the core statement refines (Laurent, uniformly in the dimension) and shows that
+counting alone cannot work: the archimedean energy is the right order of magnitude but the wrong quantity.
+
+## XIII. The missing theorem (the excess bound), stated in the technique's language `[C]`
+
+All of the following are the same statement, (R′), with `c` an absolute constant and everything uniform in `N` and the horizon:
+- the order `λ` of the Iwasawa element `F_k` is at most the torsion-zero count of the cheapest committee plus `c`;
+- the odd-winding multiset of `Φ_N` at `k` is unbalanced modulo `2^i` as soon as `2^i` exceeds that count plus `c` (equivalently, the
+  multiplicity of the root `1` of the sparse polynomial `Φ̄(z^{k_1}, …, z^{k_N}) ∈ F_2[z]` is at most that count plus `c`);
+- cancellation between turns of the helix never exceeds one carry;
+- the even channel of the Pell product under the last fold has depth at most `v(Q_1 Q_2) + n + E + 4N − v(Q_1 Q_2) + c` (and in the
+  exceptional regime `v(Q_1) + v(Q_2)` is bounded by the energy plus `c`);
+- a tie at one generation is resolved by the jets of the previous generation within one carry (framework §20).
+The technique has reduced the problem to this one statement and shown where it cannot be attacked by counting (§XII), where it lives
+(§VII, §IX), and which classical theorems have its shape (Ferrero–Washington for the content, one-variable Lang–Laurent for the order).
+
+## XIV. How the technique is used, step by step
+
+1. Write the configuration with compatible lifts as a point of the solenoid; form the Iwasawa element `F_k` (§VII).
+2. Fold: compute the fold sums (Sierpinski) or, equivalently, the Newton polygon of `F_k` in the shifted variable (§II, §VII).
+3. Read the depth as a point on the helix: turns from the content, angle from the first odd fold sum (§I, §IV).
+4. Compare with the ground state: the torsion-zero count of the cheapest committee plus one turn (§V, §VIII); the difference is the excess.
+5. Truncate to the horizon: evaluate at the level-`n` uniformiser; wraps convert order beyond the horizon into content (§IV, §VII).
+6. Snapshot at the prize prime: the vanishing phases are bounded by the leftover budget (§X, §XI).
+
+*Status: technique note. §§I, II, IV, V, VIII (given §15), IX are the technique's own theorems; §§III, VI, VII, X, XI, XII are classical
+theorems placed in it; §XIII is the open statement. **The prize is not proved.***
