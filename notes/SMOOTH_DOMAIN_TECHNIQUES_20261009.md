@@ -1363,4 +1363,54 @@ continuous symmetry of the ray family, and the only such symmetries are the Klei
 (toolkit §34): the forbidden-rotation hypothesis is "the admissible stack has no perfect focus other than the excluded ones". **The prize is
 not proved.**
 
+## 39. Derivatives and integrals of the fold calculus `[P]` classical / `[D]` dictionary
+
+**The derivative is the finite difference, which is multiplication by the uniformiser** `[P]`. On the frequency side, multiplying `Σ c_e ζ^e` by
+`π = ζ − 1` gives `Σ (c_{e−1} − c_e) ζ^e`, the backward difference of the wound-count sequence; on the depth side it is the shift of the digit
+string by one place. So `π` is the derivative `Δ`, division by `π` is the integral (summation), and depth is the order of differentiability
+in reverse: an element of depth `k` is a `k`-fold sum, its wound counts have `k` vanishing moments (`Σ_e c_e e^j = 0` for `j < k`), the
+Strang–Fix condition of wavelet theory. Stokes' theorem on the circle is "a derivative has no constant term": `Σ_e (πf)_e = 0`, i.e.
+differentiating raises depth by one, which is the first digit of Theorem C.
+
+**The digits are the derivatives at the collapse point** `[P]`. The Pascal transform `f_m = Σ_e C(e, m) c_e` is Newton's forward-difference
+formula: `f_m = (Δ^m f)(0)` up to sign, the `m`-th iterated difference of the frequency function at the collapse point; equivalently the
+`m`-th Hasse derivative of `Σ c_e z^e` at `z = 1` (framework §21). The fold calculus is Taylor's theorem with the uniformiser as the increment,
+and Leibniz's rule for Hasse derivatives, `D^{(m)}(fg) = Σ_i D^{(i)}f·D^{(m−i)}g`, is the convolution of digit strings with the carries of
+framework §21 (`t_b² = t_{b+1} − 2t_b`).
+
+**The Euler operator is the frequency operator** `[P]`. `ϑ = (1 + T)·d/dT` has `ϑ(1 + T)^k = k(1 + T)^k`: the points are its eigenvectors and the
+frequencies its eigenvalues. A configuration is chiral iff `ϑ` is a unit on it (odd eigenvalues), the Galois group acts on the spectrum of
+`ϑ` by dilation `k ↦ mk`, and the fold squares the eigenvectors while doubling nothing in `ϑ`: time and symmetry act on the spectrum of
+the derivative. The gradient of the certificate with respect to a point's position, moving `k_i` by one step, multiplies that coordinate by
+`ζ`; the resulting force balance is the exchange stability of toolkit §37.
+
+**The logarithmic derivative, the argument principle, and the fundamental theorem** `[P]` classical (Robert, Koblitz). For the Iwasawa element
+`F = 2^μ P U`, `dF/F = P'/P + U'/U`, and `P'/P = Σ_α 1/(T − α)` has a simple pole at every accident. The `2`-adic argument principle says the
+number of zeros inside a shell is read from the Newton polygon (Kapranov, framework §24): the "contour integral" of `dF/F` is the slope
+count. Jensen's formula is the fundamental theorem of the fold calculus: **depth is the integral of the zero count over scale, and the
+zero count is the derivative of depth.** In level units, `v(G_n) = μ n + Σ_α v_n(π_n − α)` (framework §27): the slope of depth against the
+level is the content plus the number of deep zeros, each shell with zeros is a corner of the Newton polygon where the slope jumps, and the
+second derivative of depth is the zero density, a sum of deltas on the shells. The content is the derivative at infinity, the refractive
+index of toolkit §38.
+
+**The integral over the fold's fibre is the trace; the multiplicative integral is the norm** `[P]`. The fold is a two-to-one cover and its fibre
+is the pair of lifts; the pushforward of a function along the fibre is `Tr_σ = Σ_{fibre}`, and the multiplicative pushforward is `N_σ = ∏_{fibre}`.
+The certificate is the fibre integral of the Pell product (framework §25, `G ∝ Tr_σ(q_2 σq_1)`), the Pell norm identity is the fibre product,
+and the digit-fold identity (framework §30) is the fibre integral written on digits.
+
+**The integral over the whole solenoid is the Volkenborn integral, and its values are the zeta values** `[P]` classical. On `Z_2` the
+translation-invariant integral is Volkenborn's, `∫ f = lim 2^{−N} Σ_{k < 2^N} f(k)`, and `∫ x^m = B_m`, the Bernoulli numbers, so the Kubota–Leopoldt
+`2`-adic zeta function is the Mellin transform of the fold calculus's integral: `ζ_2(1 − m) = −(1 − 2^{m−1}) B_m/m`, with the Euler factor at `2`,
+the fold's own zeta (framework §46), in front. **The integrals of the frequency powers over the solenoid are the zeta values.** Summation of
+a frequency power up to a bound is Faulhaber's formula, `Σ_{j<x} j^m = (B_{m+1}(x) − B_{m+1})/(m + 1)`: the Bernoulli polynomials are the
+antiderivatives and the Bernoulli numbers the integration constants. This closes the loop of framework §§46, 48: the certificate series
+and the `2`-adic zeta function live in the same algebra because both are integrals over the same solenoid, one of the committee weights and
+one of the frequency powers.
+
+**The time derivative** `[D]`. Under the fold a point's angle doubles per tick, `θ̇ = θ·log 2` in continuous time: exponential separation, the
+Lyapunov exponent `log 2`, the entropy of toolkit §38's aperture stop. The derivative of the certificate's depth with respect to time is the
+content plus the deep zero count (above); its derivative with respect to a point's position is the force; its derivative with respect to the
+Galois angle `s` (framework §29) is the Galois charge. The three derivatives of the fold calculus are time, position and symmetry, the three
+directions of the whole framework. **The prize is not proved.**
+
 *Status: toolkit and programme. Nothing here changes an open link. **The prize is not proved.***
