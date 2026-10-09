@@ -2299,5 +2299,47 @@ the chord as beat over pole distances; and the collision direction, the only pla
 which the beat's sine vanishes, i.e. the pair's spectrum collapses to a subgroup. In the fold plane the same collision is the pair's two
 effective points (§36, `c_i² = ζ_n^{1 − k_i}`) merging, and the merge law of toolkit §20 is its bookkeeping. **The prize is not proved.**
 
+## 52. The merge law in tangent and cotangent: a couple is `(t, −1/t)`, the two lifts of one folded point; forward and inverse at every rung `[P]` elementary / `[D]`
+
+**A couple is tangent and minus cotangent.** A couple (harness `o026gr`: two classes differing by `n/2`, i.e. `x_b = ±i·x_a`, a point and its
+quarter turn) has `θ_b = θ_a + π/2`, so `tan θ_b = −cot θ_a`: the pair of tangents is `(t, −1/t)`. Since the tangent is a function of the folded
+point `x²` (§48), the couple seen from above is an antipodal pair one rung down, `y_b = −y_a`, which is the pair of lifts of a single point
+two rungs down. **Tangent and cotangent are the two lifts**: `tan` is the forward view (the folded point's slope), `−cot` is the other square
+root. That is the sense in which the transform and its inverse act at every rung at once: the fold `x ↦ x²` identifies the two lifts, the
+lifting `y ↦ ±√y` separates them, and a couple is the configuration in which both lifts of one folded point are occupied.
+
+**The addition formulas are the beat and the virtual antipode** `[P]`.
+
+`tan(a − b) = (tan a − tan b)/(1 + tan a·tan b)`,   `tan(a + b) = (tan a + tan b)/(1 − tan a·tan b)`.
+
+The beat's tangent has numerator the chord seen from above (§51) and denominator `1 + t_a t_b = cos(a − b)/(cos a cos b)`. Its zero is the
+*collision* (`t_a = t_b`, beat angle `0` or `π`); its pole is the *couple* (`1 + t_a t_b = 0`, beat angle `±π/2`). One fold doubles the beat and the
+double-angle formula `tan 2φ = 2 tan φ/(1 − tan² φ)` sends the pole to the zero: **the couple at one rung is the collision at the next.** This
+is the merge law as a statement about the beat seen from above: the pair's spectrum (§51) passes through the pole of its tangent one tick
+before it collapses.
+
+**What the merge costs** `[P]`. At a couple the two chords of the pair are the two half-units times the point:
+
+`x_a + x_b = x_a(1 ± i)`,  `x_a − x_b = x_a(1 ∓ i)`,  depth `n/2` each, product `2x_a²`, depth `n`.
+
+The committee chord (the Schur-`P` chord `x_a + x_b`, §12) is a half-unit, so a committee containing a couple sits half a turn deeper than
+its tree energy would say, and after the fold the chord dies (`y_a + y_b = 0`) while the virtual antipode becomes `2y_a`: the pair merges
+into a double point whose only trace is one turn of content. The exact-copy factor `1 + u^{2Q}` of toolkit §20 is `1 + (−1)^Q ∈ {0, 2}`: zero
+when the charge `Q` is odd (the chord form, the pair annihilates), one turn when it is even (the antipode form, the pair contributes `2`); in
+the addition formulas these are the two denominators `1 ∓ t_a t_b` evaluated at the couple. So the merge law reads: **the two lifts of a
+point have chords `1 + i` and `1 − i`, their product is the fold unit's `2`, and the merge pays exactly one turn or nothing according to the
+parity of the charge**, which is the cap `min(2^{1 + v_2 Q} ν_0, n) ≤ n` of the cascade lemma in its smallest case.
+
+**The tangent chord of a couple** `[P]`. From §51 with `ν = n/2`: `v(tan a − tan b) = 2n − 4`; directly, `tan a − tan b = t + 1/t = 2/sin 2a`, the
+reciprocal of the folded point's sine, and `tan a + tan b = t − 1/t = −2 cot 2a`, the folded point's cotangent: **the difference and sum of
+the two lifts' tangents are the fold's sine and cotangent, each carrying the factor two.** The couple's data at this rung is the single
+folded point's data at the next, times one turn, which is the merge law once more, now in the view from above.
+
+**Reading** `[D]`. The admissible set's one non-compact direction (toolkit §36, §51) is the beat's tangent moving toward its pole: pairs
+becoming couples, then colliding one tick later. The merge law is the local rule at that boundary: half-unit chords, one turn of
+content, charge parity deciding zero or two. Both faces of the transform are present in it, `tan` as the forward fold and `cot` as the
+inverse lift, and the certificate itself uses the two faces as its two worlds, the cosine world of the configuration and the sine world of
+its quarter turn (§37, §40). **The prize is not proved.**
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
