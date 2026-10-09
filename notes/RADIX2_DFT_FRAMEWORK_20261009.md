@@ -734,5 +734,34 @@ codeword agrees with `ϱ_γ = T_H(x)/T_2(x) + 2γT_{H+2}(x)` on `H + 1` nodes `K
   yields one at the level below" is not a consequence of this expansion. Closing that is the structural version of the sum rule.
   **The prize is not proved.**
 
+## 19. Rigidity: the valuation mostly sees only the fold, and saturation is completely rigid `[T]` / `[D]`
+
+*Harness `experiments/o026gr_lift_rigidity.py` (about a minute). `G` exact in `\mathbb Z[ζ_{2n}]`; `v(G) = n·c + \mathrm{ord}` by Theorem C.
+Scratch: `census_fast.py`, `dense.py`, `lifts.py`, `lifts2.py`.*
+
+- **The level-32 census is rigid for seven points.** All `1024` admissible `7`-sets at `n = 32` have `v(G) = 140`: content `4`, Lucas order
+  `12`, odd pattern of size `4`, `E_{\min} = 64`, an even number of cheapest committees, excess exactly `16 = n/2`. At `n = 32` seven points
+  occupy seven of the eight chiral classes, the prize rate in miniature, and the certificate's size is a constant. (The `1792` five-point
+  sets obey the five-point lemma with `v ∈ \{116, 124, 132\}`, as they must.)
+- **Saturation at level 64 is rigid.** With `N = 15` of the `16` chiral classes occupied, `v(G) = 268` for every missing class and every
+  choice of lifts (`16 × 12` samples): excess `80 = n + 16` over the baseline `4N + n + E_{\min} = 188`, the maximal excess seen in the
+  organising note's data, now as a constant. Galois conjugation permutes the missing classes transitively, which explains the
+  class-independence; the lift-independence is the content.
+- **The valuation depends only on the classes mod `n`, i.e. on the fold `X^2`, for every sparse set tested.** For `N = 5, 7, 9` at `n = 64`,
+  all `2^N` lifts of a class set give the same `v(G)` (`18` class sets); the same for `N = 11` in most samples and for `N = 7` at `n = 32`.
+  Reading: flipping a lift sends `x_a ↦ −x_a` and changes `G` by `2G_o(x_a)` (twice the odd part in that point), so `v(G)` is lift-independent
+  exactly when `v(G) < n + v(G_o)`: the odd part in each point sits at least one carry minus the depth below the whole. All of the tree
+  energy, the parity count and (R′)'s right-hand side are functions of the classes alone, so this is the statement that the second digit
+  usually is too.
+- **The exceptions are couple-rich.** At `n = 64`, `N = 13`, the class set `(1, 5, 9, 13, 21, 25, 29, 33, 37, 41, 45, 53, 61)` (six couples,
+  ten eighth-turn pairs) takes the values `252, 268, 276` over the lifts; other six-couple sets range up to `308`; at `N = 11` the lift-dependent
+  sets all have four couples and eight eighth-turn pairs. Lifts enter only through the deepest ties, the couple slots, consistent with the
+  couple cost `κ(j)` of (R′) being the only lift-sensitive term. Saturation, with seven couples, is rigid again because every couple slot is full.
+- **Why this matters for a simple proof.** The hard case was supposed to be the prize rate, `N ∼ n/4`. At the two ends tested, `N = 7` of `8`
+  at `n = 32` and `N = 15` of `16` at `n = 64`, the certificate's valuation is a single number, independent of everything but `n` and `N`. The
+  difficulty is in the middle, in couple-rich sets that are neither sparse nor saturated. A structural proof should therefore aim at the
+  statement "`v(G)` is a function of the fold `X^2` up to the couple cost", which is an induction down the tower by the even/odd butterfly of
+  §18 with the couples as the only carried data; the saturated case is its base, and it is a constant. **The prize is not proved.**
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
