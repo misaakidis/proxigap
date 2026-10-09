@@ -1874,5 +1874,41 @@ prize-prime hyperplanes are complements in the modular lattice (toolkit §29), c
 with channels `A, B` having no common factor two rungs down is primitive, and the effective point `A/B` is then in lowest terms, which is
 the condition for the digit-fold formula of §30 to read the depth from the first broken pair. **The prize is not proved.**
 
+## 42. The hole square: edges are the Pell factors, diagonals are the folded hole chords, and the certificate is the difference of the diagonals `[P]` from §40 / `[D]`
+
+**Two quarter turns, not one** `[P]`. The quarter turn of the fold plane (§41) is multiplication by `ζ_n`, which alternates the even and odd
+channels: the fundamental frequency shift of the lower rung. The quarter turn `τ` of the circle (`ζ ↦ iζ`) restricts to the level-`n` field as
+the half turn `σ`, which in the fold plane is the *reflection* `(A, B) ↦ (A, −B)`, not the rotation. So "a quarter rotation alternates the real
+and the imaginary" is right for the fold plane's own rotation `ζ_n`; the configuration's quarter turn is the fold plane's conjugation.
+
+**The hole square** `[P]`. The four holes `ζ_8^{1,3,5,7}` are the vertices of a square (the eighth roots at odd positions, the square rotated by
+`45°` against the quarter points `±1, ±i`). The quarter turn of the configuration fixes the square as a set and relabels its vertices
+(`τH_m = i^N H_{m−2}`, §40): rotating the configuration by a quarter is rotating the holes back by a quarter. That is the sense in which "the
+holes are the symmetry of the holes": the hole set is the orbit of one hole under the quarter turn, and because it is invariant, the
+quarter turn of the configuration is a relabelling of holes. (The Galois group of `Q(ζ_8)`, the Klein group, acts on the square by its
+reflections and half turn; the quarter turn is a rotation of the configuration relative to the holes, not a Galois automorphism of `Q(ζ_8)`.)
+
+**Edges and diagonals** `[P]` (the identities of §40 read on the square). The six pairings of the four vertices split as four edges and two
+diagonals:
+- the four *edges* `{1,7}, {3,5}, {5,7}, {1,3}` are the four Pell factors `P_+ ∝ H_1H_7`, `P_− ∝ H_3H_5`, `τP_+ ∝ H_5H_7`, `τP_− ∝ H_1H_3`; the quarter
+  turn rotates the edges into one another;
+- the two *diagonals* `{1,5}, {3,7}` are the folded hole chords `A = ∏(x² − i)`, `B = ∏(x² + i)`: a diagonal joins two antipodal holes, and the
+  fold (`x ↦ x²`) merges its two endpoints into one folded hole, `ζ_8, ζ_8^5 ↦ i` and `ζ_8^3, ζ_8^7 ↦ −i`. This is "two antipodal leaves merge":
+  the hole tree is `4 → 2 → 1 → 1` (`ζ_8^{odd} → ±i → −1 → 1`), three ticks, the conductor-`8` lifetime of §23.
+- *adjacent edges share a vertex, and their product is the diagonal through the other two vertices times the shared vertex squared*:
+  `P_+·τP_+ = u·H_7²·A` is `{1,7}·{5,7} = {1,5}·{7}²`. All four identities of §40 are this one sentence.
+- *opposite edges multiply to the whole square*: `P_+P_− = b² − 2a² ∝ H_1H_3H_5H_7 = AB = ∏(x⁴ + 1)`, the Pell norm identity (§38): the product of
+  opposite edges equals the product of the diagonals, both being the product of all four vertex potentials.
+
+**The certificate is the difference of the two diagonals** `[P]` from §40 / `[D]`. `8G = u[A·𝒜 − B·ℬ]`: the configuration's potential at the
+folded hole `i` weighted by `𝒜` minus its potential at `−i` weighted by `ℬ`. The quarter turn exchanges the diagonals (`A ↔ (−1)^N B`), so `G`
+is `τ`-odd: it vanishes identically on a configuration symmetric under the quarter turn, and such configurations are excluded by
+admissibility (they contain whole Klein classes). The certificate is therefore the dipole moment of the configuration with respect to the
+two folded holes, and its depth measures how close the configuration comes to quarter-turn symmetry as seen from the holes: the
+forbidden-rotation hypothesis (toolkit §21) is the statement that an admissible configuration is never nearly symmetric in this sense
+beyond one carry. In the smooth domain the two diagonals are equivalent, the difference is zero at leading order by symmetry, and the
+certificate lives in the next digits: this is why its content is one turn and its order is read at the second layer (§30). **The prize is
+not proved.**
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
