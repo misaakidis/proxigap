@@ -1786,5 +1786,53 @@ signature `(2, 2)`, not `(3, 1)`: the field is a stack of planes, one per tick, 
 real picture of that stack. What the fold preserves across all ticks, the base direction `1` of the deepest block, is the fully folded
 datum: the configuration collapsed to a point (§23). **The prize is not proved.**
 
+## 40. The certificate as a combination of the two folded hole chords: what the `2 × 2` product gives exactly, and what it leaves `[P]` / `[T]` harness `o026gu` claim 6 / `[C]`
+
+*(Bookkeeping: commits 93cd4b75 and 52469951 carry this section's title in their messages but contain only the harness; a broken gate let
+the first of them through with a sign error in claim 6, corrected in the second. The section itself lands here.)*
+
+**Splitting the Pell algebra.** The companion matrix `J = [[0, 1], [2, 0]]` has `J² = 2`, and `√2 ∈ Q(ζ)` for `n ≥ 8`, so the formal algebra
+`Q(ζ)[J]` splits: `J ↦ ±√2`. The Pell vector `(a, b)` is the pair of coordinates of the two values `P_± = ∏_i (±√2 − η_i) = b ± a√2`, and the
+coordinates are `Q_j = (P_+ L_j^+ − P_− L_j^−)/(2√2)` with `L_1^± = e_1 ± √2`, `L_2^± = e_3 ± e_2√2`. The `2 × 2` product of §39 is this
+splitting; it turns the Pell structure into two chord products.
+
+**Hole chords** `[P]` (verified exactly, `o026gu` claim 6, levels `32` and `64`). With `H_m = ∏_i (x_i − ζ_8^m)` the potential at the hole `ζ_8^m`
+and `X = ∏ x_i`:
+
+`P_+ = (−1)^N X^{−1} H_1 H_7`,  `P_− = (−1)^N X^{−1} H_3 H_5`.
+
+The quarter turn fixes `√2` (for `n ≥ 16`, since `τζ_8 = i^{n/4}ζ_8 = ζ_8`) and shifts the hole index by two, `τH_m = i^N H_{m−2}`, so
+`τP_+ = τ(X^{−1}) H_5H_7` and `τP_− = τ(X^{−1}) H_1H_3`. The four Pell factors are the four non-antipodal pairings of the four holes; the two
+antipodal pairings are the *folded* hole chords
+
+`A = H_1H_5 = ∏ (x_i² − i)`,  `B = H_3H_7 = ∏ (x_i² + i)`,  `AB = ∏ (x_i⁴ + 1)` of depth `4N`,
+
+the chords from the configuration one rung down (`y_i = x_i²`) to the quarter points `±i`, whose product is the hole term of the energy.
+Then, with the unit `u = (−1)^N X^{−1}·τ(X^{−1})`,
+
+`P_+·τP_+ = u·H_7²·A`,  `P_+·τP_− = u·H_1²·B`,  `P_−·τP_+ = u·H_5²·B`,  `P_−·τP_− = u·H_3²·A`:
+
+**every product of a Pell factor with a quarter-turned Pell factor is a folded hole chord times a perfect square**, up to the unit `u`.
+This is the mirror-times-square structure of §33 at the level of the Pell factors, exact, the "two rungs down" element being the folded
+chord and the square a hole potential squared.
+
+**The certificate as `A𝒜 − Bℬ`** `[P]` (verified exactly). Multiplying out `Q_2·τQ_1 + τQ_2·Q_1 + 2(N − 1)Q_1·τQ_1`:
+
+`8G = u·[ A·(H_7² S_7 + H_3² S_3) − B·(H_1² S_1 + H_5² S_5) ]`,
+
+with the bilinear forms `S_7 = L_2^+τL_1^+ + τL_2^+L_1^+ + 2(N − 1)L_1^+τL_1^+`, `S_3` the same with the minus values, and `S_1`, `S_5` the mixed
+ones (listed in the harness docstring). So the certificate is a combination of the two folded hole chords with coefficients that are hole
+potentials squared times bilinear forms in the truncated Pell values: `G = A𝒜 − Bℬ`. The quarter turn exchanges `A ↔ (−1)^N B`, which is the
+`τ`-oddness of §25 seen termwise, and `A`, `B` are the two effective charges at the quarter points of the folded configuration: the dipole of
+toolkit §12 in exact form.
+
+**What this proves and what it leaves** `[C]`. It proves that the mirror structure is present *termwise*: each of the four terms of `8G` is
+(level-`n` chord product) × (level-`2n` square) × (bilinear form). The mirror relation of §33 is the statement that the *leading form* of the
+Pell product `Q_2·τQ_1` keeps this shape after the cancellations among its four terms, i.e. that the leading forms of `H_7²A·L_2^+τL_1^+`,
+`H_1²B·L_2^+τL_1^−`, `H_5²B·L_2^−τL_1^+`, `H_3²A·L_2^−τL_1^−` combine without an even-channel residue. The four terms have equal depth
+(`v(H_m) = N`, `v(A) = v(B) = 2N`, and `L_j^± ≡ e_{2j−1}` to leading order), so this is a cancellation statement, and the `2 × 2` product does not
+decide it: the proof still has to pass through the leading cancellation (§36), now with the terms explicit. In one line: proving the
+mirror relation is proving that `𝒜/ℬ` is, to leading order, `B/A` times a square times an even-channel unit. **The prize is not proved.**
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
