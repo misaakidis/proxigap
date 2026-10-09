@@ -252,5 +252,44 @@ can be symmetric under at most one turn beyond the tree's own symmetries, which 
 already make plausible, and that a symmetry forced at stage `j` cannot be inherited at stage `j + 1` without a Klein-class
 coincidence. That is the sum rule in the language of this note.
 
+## 6. The heart, without digits `[D]`
+
+*A reading in pictures, written on request; every sentence corresponds to a tagged statement above or in the organising note.*
+
+- **The fold is the whole physics.** Doubling the angle folds the circle in half, and every dyadic corner falls under repeated
+  folding onto the fixed point `1`. The `2`-adic tree is the merging history of the configuration under this fold: points are
+  `2`-adically close when they merge after few folds. Admissibility says no two points merge at the first fold; a couple
+  merges at the second, eighth-turn siblings at the third. The number `2` is one full fold; the quarter turn is the square root
+  of the half turn, so a couple is half a fold from an antipodal pair, which is the half-carry.
+- **The certificate is the wobble the fold destroys.** It is the quadrupole tilt of the configuration against the hole
+  square, and it hears only the odd harmonics, the part of a signal the first fold annihilates. Antipodal pairs pass through
+  it as a fixed factor; mirror shapes cannot tilt the square and are forced zeros; on the smooth circle the tilt changes sign
+  across a wall. The theorem is that the wall never passes through a corner of the dyadic clock.
+- **Winding makes a loaded wheel.** The universal certificate is a gear train: planets driven from the point shafts through
+  integer gear ratios in `[−4, 4]`, each with a fixed weight. A configuration places every planet on a corner; the certificate is
+  the fundamental wobble; an accident is a wheel balanced under the half turn. At infinite resolution nothing wraps and the
+  wheel cannot balance; the level is the finite wheel, and every accident is a wrapping coincidence.
+- **Interference is counted in folds until antipodality.** Two planets exchanged by swapping two points sit a fixed angle
+  apart with the same weight; their `2`-adic interference is the number of folds before they become antipodal. One rule for the
+  half, quarter, eighth and deepest turns. Five points are a product of ten such interferences; more points are a sum over
+  committees, and sums are where cancellation lives.
+- **The `2`-adic world is fermionic.** All planets point the same way to first order, and the residue field has one nonzero
+  element, so two contributions of equal size cancel at leading order by law, not by chance. The committee sum is a partition
+  function whose ground state is the most spread five points; an even degeneracy annihilates the ground state exactly and
+  pushes the value to the swaps. At an odd prime ground states cancel only by chance; at `2` every tie is forced and every tie
+  breaking is a definite gap set by the tree.
+- **The carry is the loss of identity.** Below one full fold a chord remembers its angular class and chords of different classes
+  cannot cancel. At one full fold every chord is `2` times something that looks like `1`, histories blur, unrelated pairs can
+  interfere, and only parity is left. The sum rule is identity preserved up to the blur; the second digit is the blurred regime.
+- **Degeneracy comes from symmetry; admissibility removes it.** A forced tie is a fixed point of a turn on the leading pattern.
+  The tree supplies level-free symmetries, which are the local rules of §45–§48. At the fold the only symmetry on offer is the
+  quarter turn, and admissibility is the absence of quarter-turn coincidences. Accidental symmetry is bounded by the square:
+  two dipole axes and two quadrupole axes, so at most two couples act independently (the pigeonhole of §45).
+- **What would prove it.** A conservation law for content along the fold tower: the universal weights have content `2`, content is
+  created only when planets merge, by the interference rule, and admissible configurations have no merge at the top fold. An
+  accident at level `n` doubles the content at level `n/2` without a merge. The proof is a bound on content creation: merges
+  create their merge time, degeneracy lifting creates at most one blur, nothing else creates anything; the induction runs over
+  folds, the even bins, with the symmetry test deciding each blur.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
