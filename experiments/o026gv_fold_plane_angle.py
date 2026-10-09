@@ -11,6 +11,12 @@ Claims (levels 32, 64; N = 5, 7; random admissible configurations):
               cancellation case) and to n + w exactly when d det^2 is strictly deeper (U non-unit, cos of the angle a unit, zero excess over the
               tie: e.g. (25, 33, 53, 65, 85, 113, 121) at level 64, v(N N) = 264 < v(d det^2) = 288, v(G) = 196 = 64 + 132).  In the exceptional
               regime v(G) < n + v(T) (e.g. (5, 29, 77, 81, 85, 109, 125) at level 64: v(G) = 204 < 212).
+  (4) [P]/[T] the square-class dichotomy (section 49).  With M = -N(q_1)N(q_2)/zeta_{n/2}, the identity reads T^2 = -zeta_{n/2}(M - det^2), so the
+              excess over the tie, v(G) - n - w, is half the relative depth of M - det^2.  In K = Q_2(zeta_{n/2}) (ramification e = n/4) a unit that
+              is not a square is at relative depth at most 2e in K-units, i.e. at most 2n in level units, from every square (Hensel: U^(2e+1) consists
+              of squares); hence if the unit part of M is not a square in K the excess is at most n, one turn.  Conversely an excess above n forces M
+              to be a square: the five-point configurations (5, 21, 25, 93, 117) and (13, 25, 65, 105, 121) at level 64 have excess 68 > 64, so
+              there M is a 2-adic square.  Both cases occur.
 Runtime: seconds.
 """
 import random
@@ -98,8 +104,14 @@ if __name__ == "__main__":
                 reg += regular
                 exc += not regular
                 ties += tie
+    C64 = Cyc(64)
+    for ks in ([5, 21, 25, 93, 117], [13, 25, 65, 105, 121]):
+        q1, q2 = pell_coords(C64, ks)
+        w = C64.val(q1) + C64.val(q2)
+        assert C64.val(C64.G(ks)) - 64 - w == 68, ("claim 4", ks)
     for ks, vexp in (([25, 33, 53, 65, 85, 113, 121], 196), ([5, 29, 77, 81, 85, 109, 125], 204)):
         assert Cyc(64).val(Cyc(64).G(ks)) == vexp
         check(Cyc(64), ks)
+    print(f"claim 4: two level-64 five-point configurations have excess 68 over the tie, above one turn, so M is a square there")
     print(f"claims 1-3 hold on {reg + exc} configurations at levels 32 and 64 ({reg} regular, {exc} exceptional, {ties} with the two Pythagorean terms tied); the two named level-64 cases confirmed")
     print(f"runtime {time.time() - t0:.0f} s. The prize is not proved.")

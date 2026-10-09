@@ -2170,5 +2170,50 @@ is an element of the Iwasawa algebra `Z_2[[Γ]]` (§31), a power series on the G
 the configuration point `ζ^{5^s}` carries both circles (§31), and the certificate series (§46) lives in the same algebra as the `2`-adic zeta
 function. **The prize is not proved.**
 
+## 49. Using the Pythagorean identity: the square-class dichotomy, a one-turn bound in the non-square case `[P]` / `[T]` harness `o026gv` claim 4 / `[C]`
+
+**The identity rearranged.** With `T = ⟨q_1, q_2⟩`, `D = det(q_1, q_2)` and `M := −N(q_1)N(q_2)/ζ_{n/2} ∈ Q(ζ_{n/2})`, §47's identity is
+
+`T² = −ζ_{n/2}·(M − D²)`,
+
+so in the tie case (`v(D²) = v(M) = 2w`) the excess of the certificate over the tie is half the relative depth of `M − D²`:
+`v(G) − n − w = ½·[v(M − D²) − v(M)]`. The certificate measures how close `M` is to the particular square `D²`. (Multiplicativity of the norm
+makes the identity tautological, `N(q_2σq_1) = N(q_1)N(q_2)`; its use is that it names the three quantities.)
+
+**Hensel's bound** `[P]`. Let `K = Q_2(ζ_{n/2})`, totally ramified of degree `e = n/4`, so `v_K(2) = e` and one level-`2n` unit of depth is a quarter of a
+`K`-unit. For `p = 2`, `1 + x` is a square whenever `v_K(x) > 2e` (Newton's iteration for `y² + 2y = x` converges), so `U^{(2e+1)} ⊂ K^{×2}`. Hence a
+unit `u` that is not a square satisfies `v_K(u − s²) ≤ 2e` for every square `s²` (otherwise `u/s² ∈ U^{(2e+1)}` would be a square): **a non-square
+unit lies within two turns of every square, and no closer.** Applied to the unit part of `M` (its depth `2w` is a multiple of eight in every
+sample, so it is an even power of the `K`-uniformiser times a unit):
+
+*Theorem.* If the unit part of `M = −N(q_1)N(q_2)/ζ_{n/2}` is not a square in `Q_2(ζ_{n/2})`, then in the tie case `v(G) − n − w ≤ n`: the excess
+over the tie is at most one turn, uniformly in `N` and the horizon.
+
+This is the first uniform bound of the right shape obtained from the structure rather than from the archimedean budget (toolkit §29),
+and it is the statement "the carry chain stops within one turn" (§§31–32) in the case it applies: the carries stop because a non-square
+cannot be approximated by squares beyond the Hensel threshold.
+
+**The dichotomy, and the data** `[T]` (`o026gv` claim 4). The converse of Hensel's bound is that an excess above one turn forces `M` to be a
+square. The five-point configurations `(5, 21, 25, 93, 117)` and `(13, 25, 65, 105, 121)` at level `64` have excess `68 > 64` over the tie,
+so for them `M` is a `2`-adic square; at level `32` all sampled excesses are below one turn. So **both cases occur**, and for five points the
+square case is common. In the square case write `M = m²` with `m ∈ K` (a `2`-adic root, not necessarily in the number field); then
+
+`T² = −ζ_{n/2}·(m − D)(m + D)`,
+
+the certificate factors through the two distances of the odd channel `D` from `±m`, and if `v(m − D) = v(m) + δ` (relative closeness `δ`),
+`v(m + D) = v(m) + min(δ, n)`, so the excess is `δ` for `δ ≤ n` and `(δ + n)/2` beyond: unbounded a priori, and `G = 0` iff `D = ±m` exactly. The
+square case is where the accidents can live; it is the statement `N(ζ_n q_1 q_2) ∈ (Q(ζ_{n/2})^×)²`, equivalently, by Hilbert 90, that `ζ_n q_1 q_2`
+is a scalar two rungs down times a rotation `x/σx` of the fold plane.
+
+**What the identity has done, and what is left** `[C]`. The missing theorem now splits:
+1. *Square-class question*: for which admissible configurations is `−N(q_1)N(q_2)/ζ_{n/2}` a square in `Q_2(ζ_{n/2})`? If never for `N ≥ 7`
+   (or for some identifiable class), Hensel's bound settles those cases outright. For `N = 5` the data says often; the five-point lemma
+   (a product formula, no cancellation) covers that case by a different route, so the square case there is harmless.
+2. *Root-approximation question*: in the square case, how close can the odd channel `D` of the Pell product come to the `2`-adic square root
+   `±√M`? This is the forbidden-rotation hypothesis in its final form: a unit `D/√M` near `±1`.
+The square-class question is decidable by a finite Hensel test (lift a square root of the unit part of `M` digit by digit in `K`; the one
+quadratic condition at depth `2e` decides), and it is the natural next computation across the census configurations: if the non-square case
+is the rule for seven points, the one-turn bound is a theorem on that set. **The prize is not proved.**
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
