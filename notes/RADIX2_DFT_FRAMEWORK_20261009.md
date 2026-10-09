@@ -1492,5 +1492,42 @@ commute (§23). The Fourier transform is the operation of the gauge in this exac
 multiplication by `(−1)^e` in frequency, and the transform conjugates it to the half turn in position, `F·(sign)·F^{−1} = shift by n`; under
 the transform the gauge becomes geometry. **The prize is not proved.**
 
+## 33. Why the digits pair: the two Pell coordinates are mirror images about `ζ_n` `[T]` harness `o026gt` claim 5 / `[P]` reductions / `[C]`
+
+**Fold channels of a level-`n` element modulo the half-unit.** In `F_2[u]/(u^{n/4})` (the level-`n` ring modulo `1 + i`), every element is
+`A(w) + (1 + u)·B(w)` with `w = u²` and `A, B ∈ F_2[w]`: `A` is the even channel (a function of `w ≡ ζ_{n/2} − 1`, two rungs down), `(1 + u)B`
+the odd channel (`1 + u ≡ ζ_n`). In digits: the odd positions carry `B`, the even positions carry `A + B`. "Paired digits" (§30) means
+`A = 0`: the element is `ζ_n` times something two rungs down.
+
+**The pairing of the product reduced to one relation** `[P]`. For the normalised Pell coordinates `q_j' = A_j + (1 + u)B_j`,
+
+`q_1' q_2' = [A_1A_2 + (1 + w)B_1B_2] + (1 + u)[A_1B_2 + A_2B_1]`  (char `2`, `(1 + u)² = 1 + w`),
+
+so the product's digits pair iff `A_1 A_2 = (1 + w) B_1 B_2`.
+
+**Measured** `[T]` (`o026gt` claim 5; levels `32`, `64`, `128`, five and seven points, every sample): `A_1 A_2 = (1 + w) B_1 B_2` holds, with
+the two coordinates individually *not* paired and not squares (patterns such as `01101011`, `0001010000111011`). Where in addition
+`A_1B_2 + A_2B_1 = 0` the first-layer product vanishes and the pairing question moves one half-turn layer deeper.
+
+**Reading: mirror images about `ζ_n`** `[P]` given the relation. Write `r_j = A_j / B_j` (an element of `F_2((w))`, two rungs down). Then
+`q_j' = B_j·(r_j + ζ_n)` and the relation says `r_1 r_2 = (1 + w) = ζ_n²`. So the two effective points `r_1, r_2` are exchanged by the
+inversion `X ↦ ζ_n²/X`, the reflection of the circle through the point `ζ_n`: **modulo the half-unit, the second Pell coordinate is, up to
+a unit two rungs down, the mirror image of the first about `ζ_n`**. Consequently
+
+`q_1' q_2' = B_1 B_2 (ζ_n + r_1)(ζ_n + ζ_n²/r_1) = ζ_n · (B_1 B_2 / r_1) · (ζ_n + r_1)²`,
+
+`ζ_n` times a unit two rungs down times a perfect square: that is the pairing, and it is the same mechanism as the virtual-antipode
+factorisation `ζ^{2a} − ζ^{2b} = (ζ^a − ζ^b)(ζ^a + ζ^b)` (§13, §23): a chord times its mirror chord is a unit times a square. The effective
+points `r_j` are the "effective charges" of toolkit §12 (there `R = (e_2 + e_3 ρ)/(1 + e_1 ρ)` in terms of the Pell ratio `ρ = a/b`) seen in
+digits, and the mirror relation is the first-order form of the non-reducibility structure.
+
+**What this gives.** The pairing, and hence the §30 depth formula's first-layer input, is explained by one relation between the two Pell
+coordinates, which has a geometric meaning (mirror images about the generator of the last fold) and a plausible algebraic source: the
+Pell norm identity `a² − 2b² = ∏_i (η_i² − 2)` together with chirality, which fixes the `ζ`-degree of every symmetric function of the real
+coordinates (`e_j` has degree `−j` in `ζ`, `b` degree `−N`, `a` degree `−(N − 1)`, so `ρ = a/b` is `ζ` times a level-`n` element). Proving
+`r_1 r_2 = ζ_n²` from these is the next step and would make the first layer of the digit-fold formula a theorem for every admissible
+configuration `[C]`. The missing theorem is then entirely about the deeper layers: the first broken pair against the energy (§30), i.e.
+the deeper digits against the universal Pascal injections (§32). **The prize is not proved.**
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*

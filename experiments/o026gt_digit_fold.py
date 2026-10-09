@@ -11,6 +11,10 @@ Claims (levels 32 and 64, N = 5, 7, sampled; two configurations at level 128).
       v(G) = (v(z) - v(z')) + n + v(A')  (content of the Pell product, one turn, the trace channel), the constant term being deeper.
   (4) [T] the unit digits of z' come in adjacent pairs at even positions (the Pell product is fold-odd to first order); when no pair is
       broken below n/4, A' has half-turn content (v(A') >= n/2) and the depth is decided one half-turn layer deeper.
+  (5) [T] the mirror relation behind the pairing (section 33): write the normalised Pell coordinates modulo (1+i) in fold channels,
+      q_j' = A_j(w) + (1+u) B_j(w) with w = u^2 (A_j, B_j in F_2[w], truncated at degree n/8).  Then A_1 A_2 = (1 + w) B_1 B_2 in every
+      sample, i.e. q_j' = B_j (zeta_n + r_j) with r_1 r_2 = zeta_n^2: the two effective points are mirror images about zeta_n, so the
+      product is zeta_n times a unit times a square and its digits pair.
 Runtime: under a minute.
 """
 import random
@@ -111,6 +115,63 @@ def check(C, ks):
     return jstar, paired, "".join("1" if d else "0" for d in dg)
 
 
+def pell_coords(C, ks):
+    n = C.n
+    H = n // 2
+    X = [C.mono(k) for k in ks]
+    Xi = [C.mono(-k) for k in ks]
+
+    def esym(vs, m):
+        e = [C.mono(0)] + [[0] * n for _ in range(m)]
+        for v in vs:
+            for r in range(m, 0, -1):
+                e[r] = C.add(e[r], C.mul(v, e[r - 1]))
+        return e
+
+    def qs(vs):
+        a, b = [0] * n, C.mono(0)
+        for eta in vs:
+            a, b = C.sub(b, C.mul(eta, a)), C.sub(C.scal(2, a), C.mul(eta, b))
+        e = esym(vs, 3)
+        return C.add(C.mul(e[1], a), b), C.add(C.mul(e[3], a), C.mul(e[2], b))
+
+    Q1, Q2 = qs([C.add(p, q) for p, q in zip(X, Xi)])
+    zinv = C.mono(2 * n - 1)
+    return C.mul(Q1, zinv), C.mul(Q2, zinv)
+
+
+def normalise(C, v):
+    n = C.n
+    val = C.val(v)
+    t, r = divmod(val, n)
+    h = r // (n // 2)
+    for _ in range(t):
+        v = div2(v)
+    for _ in range(h):
+        v = div1pi(C, v)
+    return v
+
+
+def polymul(p, q, L):
+    r = [0] * L
+    for i, a in enumerate(p):
+        if a:
+            for j, b in enumerate(q):
+                if b and i + j < L:
+                    r[i + j] ^= 1
+    return r
+
+
+def check_mirror(C, ks):
+    n = C.n
+    L = n // 8
+    q1, q2 = pell_coords(C, ks)
+    d = [[1 if v1pi(*x) == 0 else 0 for x in u_coeffs(C, normalise(C, q))] for q in (q1, q2)]
+    A = [[dd[2 * i] ^ dd[2 * i + 1] for i in range(L)] for dd in d]
+    B = [[dd[2 * i + 1] for i in range(L)] for dd in d]
+    assert polymul(A[0], A[1], L) == polymul(polymul(B[0], B[1], L), [1, 1], L), ("claim 5", ks)
+
+
 if __name__ == "__main__":
     import time
 
@@ -127,10 +188,11 @@ if __name__ == "__main__":
                     if len({k % n for k in ks}) == N:
                         break
                 jstar, paired, pattern = check(C, ks)
+                check_mirror(C, ks)
                 if jstar is None:
                     unbroken += 1
                 else:
                     broken += 1
                 print(f"n={n} N={N} ks={ks}: digits {pattern} first broken pair {jstar}")
-    print(f"claims 1-3 hold on all {broken + unbroken} configurations; {broken} with a broken pair (depth predicted exactly), {unbroken} fully paired (depth decided one layer deeper)")
+    print(f"claims 1-3 and 5 hold on all {broken + unbroken} configurations; {broken} with a broken pair (depth predicted exactly), {unbroken} fully paired (depth decided one layer deeper)")
     print(f"runtime {time.time() - t0:.0f} s. The prize is not proved.")
