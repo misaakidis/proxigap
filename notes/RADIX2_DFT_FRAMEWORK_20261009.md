@@ -1657,5 +1657,42 @@ Reality gives one relation (`c(r_j) = 1/r_j`); the mirror relation is a second, 
 is now an identity in the group ring of the roots of unity two rungs down, modulo `2`, in the explicit variables `c_l`: finite, concrete,
 and open. **The prize is not proved.**
 
+## 37. Cosine, sine and the third chirality: the Klein four-group, `a + bi + cj`, and its reading in mod and log `[P]` classical / `[D]`
+
+**Cosine transform, sine transform.** `e^{−iωt} = cos ωt − i sin ωt`: the DFT splits into the discrete cosine transform on reflection-even
+signals and the discrete sine transform on reflection-odd ones. Reflection is `c: ζ ↦ ζ^{−1}` (`k ↦ −k`, complex conjugation, the
+orientation reversal of §29). The fold's own split, even against odd frequencies, is the other involution `σ: ζ ↦ −ζ` (`k ↦ k + n`, the half
+turn). The two commute and generate the Klein four-group `V = {1, σ, c, σc}`, whose third nontrivial element `σc: k ↦ n − k` is the antipodal
+reflection. Admissibility's "no two points in one Klein class" is exactly: no two exponents in one orbit of `V`. So the third chirality the
+user senses is real: a signal has a parity under each of three involutions, frequency parity (`σ`), reflection parity (`c`), and their
+product, and the DCT/DST split is the `c`-parity while the radix-2 split is the `σ`-parity.
+
+**The three quadratic subfields** `[P]` classical. Over the fixed field of `V`, the real subfield `F = Q(ζ_n)^+` one rung down, the field
+`Q(ζ_{2n})` is biquadratic with three intermediate fields: `K_1 = Q(ζ_n)` (even frequencies, fixed by `σ`), `K_2 = Q(ζ_{2n})^+ = F(η)` (the real
+coordinates, cosine, fixed by `c`), and `K_3 = F(ζ − ζ^{−1})` (sine, fixed by `σc`). With `η_n = ζ_n + ζ_n^{−1} ∈ F`: `K_1 = F(√(η_n² − 4))`, `K_2 =
+F(√(η_n + 2))`, `K_3 = F(√(η_n − 2))`, the half-angle formulas for sine and cosine, and `ζ_n − ζ_n^{−1} = (ζ + ζ^{−1})(ζ − ζ^{−1})`: **cosine
+times sine at level `2n` is sine at level `n`**, the double-angle formula. That is the multiplication rule of the three chiralities, and
+it is the fold: going down one rung multiplies the two half-angle chiralities into the lower one. The algebra is commutative (biquadratic),
+not quaternionic: `i² , j², k² ∈ F` and `ij ∝ k`.
+
+**`a + bi + cj (+ dk)`.** Decomposing an element over `F` into its four `V`-isotypic parts is the Fourier transform on the Klein group, the
+Walsh matrix of order four, `H ⊗ H` (§28). At the bottom of the tower (`n = 4`, `Q(ζ_8)` over `Q`) the three nontrivial components are
+literally `i`, `√2`, `√−2`: the three quadratic subfields `Q(i)`, `Q(√2)`, `Q(√−2)` of the eighth cyclotomic field, with characters `χ_{−4}`,
+`χ_8`, `χ_{−8}`, and the hole `ζ_8 = (1 + i)/√2` relates them. The certificate uses exactly these: the quarter turn `τ` (`i`), the Pell vector
+(`√2`), and their product (`√−2`, the second dipole channel of toolkit §12). In the construction, `Q_j(η)` lives in the cosine world, `τQ_j`
+in the sine world (`τ` turns cosine into sine, §31), and their product lands in the even world `K_1 = Q(ζ_n)`: `G ∈ Q(ζ_n)` (§25). The
+certificate is cosine times sine, the double-angle fold applied to the Pell coordinates.
+
+**Mod and log** `[P]`. The Klein group is the subgroup `{±1} × {1, 1 + n}` of the units modulo `2n`: `c` is the sign (the torsion component
+of `Z_2^× = {±1} × Γ`, the chirality digit at `4`), `σ` is multiplication by `1 + n`, the element of order two in `Γ`, the *top digit* of the
+Galois logarithm (`s ↦ s + n/4` in the coordinate `k = 5^s`), and `σc` is both. The logarithm kills `c` (`log(−1) = 0`) and reads `σ` as its
+last place. In "mod" terms, `c` is reduction modulo the sign (orientation), `σ` is reduction modulo `n` (aliasing), `σc` modulo both. At the
+bottom rung the three characters are read off `k mod 8`: `χ_{−4}` is the digit at `4` (chirality), `χ_8` distinguishes `k ≡ ±1` from `±3 mod 8`,
+the digit at `8`, which is the *first* digit of the Galois logarithm (`s mod 2`, since `5 ≡ 5 mod 8` and `log 5` has depth two, §31), and
+`χ_{−8}` is their product. So in `a + bi + cj`: `b` reads the torsion the logarithm cannot see, `c` reads the first digit of the logarithm,
+and the Pell direction `√2` is tied to the Galois generator `5` for this reason (`σ_5` conjugates `√2`, §36). Beyond `8` the characters of
+`(Z/2^j)^×` are no longer quadratic, so the chiralities stop at three: the class tower `1 mod 4, 8, 16, …` (§31) continues as digits but only
+its first two digits are signs. **The prize is not proved.**
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
