@@ -1744,5 +1744,47 @@ chirality survives. Odd moduli also mark where the radix-2 smoothness would end:
 tower has none of this, so odd primes enter only as snapshots with a Galois rotation for Frobenius, never as depth. **The prize is not
 proved.**
 
+## 39. Linear algebra for the product, and whether the field is the fourth dimension `[P]` elementary / `[D]`
+
+**Multiplication is a matrix: the circulant.** Multiplication by an element `G` of `Z[ζ]` on the frequency basis is the negacyclic circulant
+of its wound counts (`ζ^n = −1` supplies the sign at the wrap). Its eigenvalues are the DFT values of `G` at the conjugates, its
+determinant is the norm, its trace is the field trace; the Cooley–Tukey permutation writes it in `2 × 2` blocks, which is the fold as block
+linear algebra (§18). Multiplication by `ζ` itself is Weyl's shift, the clock–shift pair being diagonalised by the DFT. In the chord basis
+(§21) the same matrices are triangular with respect to the depth filtration, and multiplication by `π` is the shift with carries.
+
+**The Pell recursion is a product of `2 × 2` matrices** `[P]`. In the basis (`√2`-part, rational part) of `Q(√2)`, multiplication by `√2 − η` is
+`M(η) = [[−η, 1], [2, −η]]`, the companion matrix of `Y² − 2` shifted by `η`, and the harness recursion `(a, b) ↦ (b − ηa, 2a − ηb)` is exactly this
+matrix. So the Pell vector is a matrix product applied to the unit vector,
+
+`(a, b)ᵀ = M(η_N) ⋯ M(η_1) (0, 1)ᵀ`,   with   `det M(η_i) = η_i² − 2 = η_i^{(n)}`,
+
+the folded coordinate: the Pell norm identity of §38, `b² − 2a² = ∏ η_i^{(n)}`, is `det` of the product. The Pell coordinates are linear forms
+in this vector, `Q_1 = ℓ_1·(a, b)` with `ℓ_1 = (e_1, 1)` and `Q_2 = ℓ_2·(a, b)` with `ℓ_2 = (e_3, e_2)`.
+
+**The certificate is a bilinear form between the two chiralities** `[P]`. With `v = (a, b)` the Pell vector of the cosine world and `τv` its
+quarter-turn image (the Pell vector of the sine world, §37),
+
+`G = vᵀ · [ ℓ_2 (τℓ_1)ᵀ + ℓ_1 (τℓ_2)ᵀ + 2(N − 1)·ℓ_1 (τℓ_1)ᵀ ] · τv`,
+
+a `2 × 2` bilinear form pairing cosine-world against sine-world data, whose value lands in the even world (`G ∈ Q(ζ_n)`, §25). To half a turn
+`τ` is the identity (`i ≡ 1`), the form is symmetric and `τv ≡ v`, so `G ≡ 2·vᵀ ℓ_1 ℓ_2ᵀ v = 2 Q_1 Q_2`: the monopole channel and its factor `2`
+(§25) are the symmetrisation of the bilinear form. The dipole channel is the antisymmetric remainder.
+
+**The four-dimensional block is diagonalised by the Klein transform** `[P]`. Over the real subfield `F` one rung down, the field is the
+commutative algebra `F ⊕ F√d_1 ⊕ F√d_2 ⊕ F√d_3` with `√d_2 √d_3 = √d_1`, `√d_1 √d_2 = d_2 √d_3`, `√d_1 √d_3 = d_3 √d_2` (§37). Multiplication by an
+element is a `4 × 4` matrix over `F`, and the Walsh matrix of order four (the characters of the Klein group) diagonalises it: the four
+components become the four Galois conjugates and the product becomes componentwise. This is "Fourier is multiplication" (§35) at the scale
+of two ticks.
+
+**Is the field the fourth dimension, time?** `[D]` No axis of it is; time is its logarithm. Each tick (one fold, one squaring) is one quadratic
+extension, so the dimension of the field over `Q` is `2^{ticks}`: `n = 2^M` for `M` ticks from the horizon to the quarter-turn point. The
+four-dimensional block over `F` is two ticks. Inside it, two of the four directions, `1` and `√d_1 = ζ_n − ζ_n^{−1}`, span the next tick's field
+`Q(ζ_n)` (its real and imaginary parts), and the other two, cosine and sine at the current tick, span the current half-angle data. The fold
+maps the current plane onto the next plane by squaring (the double angle, §38): time is the map between the two planes, not a coordinate
+in either. The real embedding gives the squares of the four directions the signs `+, −, +, −` (`1` and `√d_2` real, `√d_1` and `√d_3` imaginary),
+signature `(2, 2)`, not `(3, 1)`: the field is a stack of planes, one per tick, and the Minkowski space of toolkit §27 is the `n`-dimensional
+real picture of that stack. What the fold preserves across all ticks, the base direction `1` of the deepest block, is the fully folded
+datum: the configuration collapsed to a point (§23). **The prize is not proved.**
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
