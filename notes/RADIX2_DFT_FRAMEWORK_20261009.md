@@ -1,0 +1,256 @@
+# The certificate as a radix-2 DFT: a framework note `[D]` with `[P]` theorems and a `[T]` harness
+
+*2026-10-09. A framework note, written to think in signal-processing terms about (Core₂) rather than to bank a step of the
+proof. Intuition first, the exact statements and proofs after. Harness: `experiments/o026gp_radix2_butterfly.py` (about 5 s).
+Tags as in the campaign: `[P]` proved here, `[T]` computed exactly by the harness, `[D]` reading, `[C]` conjecture.
+The object is the one of `CORE2_SHAPE_PROOF_20261008.md`: `N` odd points `x_j = ζ^{k_j}` on the `2n`-gon, `ζ = ζ_{2n}`, `n = 2^M`,
+`k_j ≡ 1 \pmod 4`, no two in the same Klein class; the certificate `G = Φ_N(x_1, …, x_N)` with `Φ_N` the universal polynomial of
+the theorems note Θ0. **The prize is not proved.***
+
+---
+
+## 0. The picture in one paragraph `[D]`
+
+The universal certificate `Φ_N` is a fixed filter: a few hundred thousand monomials with fixed Gaussian-integer weights, every
+monomial winding each point at most four times forward or backward. A configuration is a set of `N` phasors on a clock with `2n`
+corners. Applying the filter means winding every monomial onto the clock: the monomial `α` lands on corner `α·k` with weight `Φ_α`.
+The result is an integer signal on the clock, the **wound counts**. The certificate is the **fundamental Fourier coefficient** of
+that signal, and an **accident** is the statement that the wound signal has no fundamental: it is symmetric under the half turn,
+every weight landing on a corner is matched by the same weight on the opposite corner. At infinite level nothing wraps, the wound
+counts are the filter's own coefficients, and there is no accident; the level `n` is the finite clock, and every accident is a
+wrapping coincidence, a small linear relation among the positions. The `2`-adic size of the certificate is the depth to which
+the wound signal is *nearly* symmetric, and the radix-2 butterfly reads that depth one binary digit per turn.
+
+## 1. The dictionary `[D]`, with the `[P]` identities it rests on
+
+**Time domain.** The exponents. A corner `e ∈ \mathbb Z/2n` of the clock is a time sample. The signal is the wound count
+`u_e = Σ_{α·k ≡ e} Φ_α`, after the Gaussian unit `i` is itself written as a quarter-turn delay `z^{n/2}`. Multiplying
+points is adding exponents, so a monomial is a convolution of the point indicators (a point raised to a negative power is the
+time-reversed indicator). The whole certificate polynomial `g_K(z) = Φ_N(z^{k_1}, …, z^{k_N}) = Σ_mα_mz^m` is the level-free
+time signal of the shape `K`; the wound counts are its fold modulo `2n`. `[P]` the harness builds `g_K` exactly over `\mathbb Z[i]`.
+
+**Frequency domain.** The bins. Bin `c` of the length-`2n` DFT is `g_K(ζ^c)`. Bin `1` is the certificate at level `n`. The odd
+bins `c ≡ 1 \pmod 4` are the Galois twins, the same shape with each `2`-adic cluster turned by its own angle; the odd bins
+`c ≡ 3 \pmod 4` are the mirror images, where the certificate changes sign (the hole square's character); the even bins are
+the **lower levels**: bin `2c′` at length `2n` is bin `c′` at length `n`, the certificate of the squared configuration `X^2`
+at level `n/2`. `[P]` (harness claim 7). So one DFT of one level-free signal contains every level up to `n` and every twin.
+
+**The fundamental frequency** is one turn per `2n` samples, `ζ_{2n} = e^{iπ/n}`. The certificate listens at the fundamental.
+The configuration itself, as a signal (its indicator on the clock), has DFT the power sums `P_c = Σ_jx_j^c`, and its
+fundamental is the centroid `P_1`. The certificate is a nonlinear functional of the configuration but a *linear* reading, one
+Fourier coefficient, of the wound signal. That is the whole point of the time domain: the nonlinearity (products of points) has
+become convolution, and the certificate's value is one bin.
+
+**Points, coefficients, phases, magnitudes.** A point is a pure phase, a phasor at angle `k_jπ/n`; its binary digits are its
+address in the dyadic tree (the low digits are the coarse address, the `2^s`-gon it sits on; the high digits are the fine
+position). The filter's weights `Φ_α` are the magnitudes. The certificate's value is the superposition of all the wound
+phasors, `G = Σ_αΦ_αζ^{α·k}`, and an accident is this superposition vanishing exactly.
+
+**The `2`-adic lens.** In the `2`-adic metric every `2`-power root of unity is close to `1`: `ζ = 1 + π` with `π` small. So all
+the wound phasors point in the same direction to first order, and the superposition is, to first order, the sum of the
+weights. Cancellation is not a matter of angles but of *how many binary digits deep the weights agree*. The valuation
+`v(G)` is the alignment depth. `[P]` `G = Σ_ec_eζ^e` with integer `c_e`, and the coefficient of `π^j` in the expansion is
+the binomial moment `Σ_ec_e\binom ej`; `v(G) = \min_j\big(j + n\,v_2(Σ_ec_e\binom ej)\big)`. Lucas says `\binom ej` is odd iff the
+binary digits of `j` sit inside those of `e`, so the digits of `G` are subset-parities of the wound pattern.
+
+**Unitarity.** The DFT matrix `F_{ce} = ζ^{ce}` satisfies `FF^* = 2n·I`: Parseval. In our problem it says
+> `Σ_{c\ \rm odd}|g_K(ζ^c)|^2 = n·Σ_{e<n}|u_e − u_{e+n}|^2`,
+
+the total Euclidean energy of the certificate over all twins and mirrors equals `n` times the squared norm of the
+**antisymmetric part** of the wound counts (odd harmonics see only the antisymmetric part; even harmonics see the symmetric
+part, which is the lower levels). So a chiral accident, which by Galois and the mirror kills every odd bin, means the wound
+signal is `n`-periodic: the whole energy of the wound counts moved into the lower levels. Unitarity also says the inverse
+DFT divides by `2n`: `u_e = (2n)^{−1}Σ_cg_K(ζ^c)ζ^{−ce}`. Reading the signal back from its spectrum costs `M + 1` halvings,
+one per butterfly stage. `[P]` (harness claim 7, exact in `\mathbb Z[ζ]`).
+
+**Why `2` is the prime of accidents, read off the DFT matrix.** Modulo the prime `π` of `\mathbb Z[ζ]` every entry of `F` is `1`:
+the DFT matrix at `2`-power length is the all-ones matrix to first order, rank one. The characters are all trivial to first
+order and the information unfolds digit by digit, the `j`-th digit matrix being `[\binom{ce}{j} \bmod 2]`, a Lucas pattern in the
+product `ce`. The inverse having denominator `2^{M+1}` is the same fact seen from the other side. At an odd prime the DFT
+matrix is invertible modulo the prime and this structure does not exist. This is the DFT-side statement of "`2` is the only
+ramified prime" in the organising note.
+
+**Aliasing.** The exponents `α·k` range over about `8Σ_j|k_j| ≈ 8Nn` integers; the clock has `2n` corners. The time signal
+wraps about `4N` times. Monomials whose exponents differ by a multiple of `2n` land on the same corner and are indistinguishable
+to every harmonic. Monomials differing by `n` land on antipodes and cancel in every odd bin. Monomials differing by `2n/2^j`
+land on bins a `1/2^j` turn apart and interfere through the stage-`j` twiddle. The level is the wrap; no wrap, no accident
+(the beats theorem, discussion note §25: distinct exponents are independent).
+
+**Interference.** Two wound phasors interfere according to their angular separation. The uniform rule is `[P]` (harness claim 6):
+> `v(1 + ζ^m) = 2^{v_2(m + n)}`, infinite exactly when `m ≡ n \pmod{2n}`.
+
+Opposite phasors (`m = n`) cancel exactly; a quarter turn apart (`m = n/2`) they combine to `1 + i`, a half-carry of
+valuation `n/2`; an eighth turn apart, valuation `n/4`; in general the valuation is the chord from `ζ^m` to the antipode. The
+half turn, quarter turn, eighth turn and all finer turns obey this one formula; the quarter turn is special only because the
+filter itself has the symmetry of the hole square (invariant under the half turn, sign under the quarter turn), which forces
+the first two butterfly stages.
+
+**The group ring and convolution.** Multiplying points adds exponents, so the wound signal is `Φ_N` evaluated in the group ring
+`\mathbb Z[\mathbb Z/2n]`, the convolution algebra of the clock, with `x_j` the delta at `k_j` and `x_j^{−1}` its time reversal. The
+certificate at level `n` is the image of that element under the character `z ↦ ζ`, whose kernel is the ideal `(z^n + 1)`. So an
+accident is divisibility by `z^n + 1` in the group ring, which is half-turn periodicity. For five points the certificate is a
+product of ten chord elements `1 + z^Δ` times a unit, and the content of a product is the sum of the contents: that is why five
+points are clean. For seven or more points it is a sum of such products, and the content of a sum is the problem.
+
+**Decimation in time and decimation in frequency: the two inductions.** The radix-2 split can be made on the time index or on
+the bin index.
+- *Time.* Split the corners by their lowest bit, then recursively. The bit of a wound exponent `α·k` at scale `s` is a linear
+  function of the positions' bits at that scale plus the Kummer carries from below. So decimation in time reads the
+  configuration's dyadic tree from the root class down. For admissible shapes the first two splits are trivial: every exponent
+  sum of `Φ_N` is `≡ 2 \pmod 4` and every position is `≡ 1 \pmod 4`, so every wound exponent is `≡ 2 \pmod 4` (the hole square's
+  symmetry, `[T]` claim 5). The third split sees the positions modulo `8`, the root split `|A| − |B|` of the tree. This is the
+  campaign's tree induction (`CORE2_SHAPE_PROOF`, "The induction").
+- *Frequency.* Split the bins by parity. The even bins are the lower levels (bin `2c′` is the level-`n/2` certificate of `X^2`,
+  claim 7). This is the fold induction on the level.
+The FFT is fast because one butterfly is reused at every scale; the gain for a proof is the same, one local rule at every turn
+instead of a table per octave, and the sum rule becomes the statement that the two factorisations of one transform agree.
+
+**Bit reversal.** The FFT's data movement is the bit-reversal permutation, which sends the clock index to the dyadic tree
+address, low bits first. The shuffle network of the FFT is the `2`-adic tree of the campaign; the intermediate stage data are
+the Hasse rows at the cluster centres (§45–§46). Time's low bits are frequency's high bits: a pair at tree depth `r` interferes
+through the turn of order `n/2^r`, which is the swap factor of §3 below.
+
+**Diffusion and harmonics.** The change of basis from clock corners `ζ^e` to powers of `π = ζ − 1` is the Pascal matrix, and
+Pascal's triangle is the heat kernel of discrete diffusion on the line; modulo `2` it is the Sierpiński gasket, which is Lucas.
+So `v(G)` is the first time at which the diffused wound signal has odd total mass, equivalently the number of vanishing binomial
+moments of the wound signal at DC. In wavelet language the certificate is a detail coefficient, and a signal with many vanishing
+moments is `2`-adically small at the fundamental; the tree energy counts the vanishing moments that the chord product forces.
+
+## 2. The butterfly as the induction over turns `[P]`
+
+**The stages.** Stage `0` folds the wound counts by the half turn, `c_e = u_e − u_{e+n}` for `e < n`: integers. Stage `j + 1`
+folds by the next turn with the twiddle `ω_{j+1} = ζ^{n/2^{j+1}}`, a root of unity of order `2^{j+2}`:
+> `A^{(j+1)}_e = A^{(j)}_e + ω_{j+1}A^{(j)}_{e + n/2^{j+1}}`, `e < n/2^{j+1}`.
+
+After `M + 1` stages one bin remains, and it is `G`. Each stage is one step of the Galois tower
+`\mathbb Q(i) ⊂ \mathbb Q(ζ_8) ⊂ … ⊂ \mathbb Q(ζ_{2n})`, and the bins of stage `j` are the coordinates of `G` in the basis `ζ^e`
+over the subring `\mathbb Z[ω_j]`. `[P]` (harness claim 1: the butterfly equals the certificate computed directly).
+
+**Theorem A (truncation): turns measure, they do not decide.** Let `D_j` be the least valuation among the bins of stage `j`.
+Then `D_j` is `v(G)` rounded down to a multiple of `n/2^j`. In particular `G = 0` iff the stage-`0` integer vector is zero, i.e.
+iff the wound counts are antipodally balanced; no later stage can create or destroy a zero.
+
+*Proof.* The bins of stage `j` are the coordinates `A_e` of `G = Σ_{e<d}A_eζ^e`, `d = n/2^j`, over `R_j = \mathbb Z[ω_j]`, whose
+prime has valuation `d`. Change to the basis `π^e`: `ζ^e = Σ_k\binom ek\pi^k` and `π^k = Σ_e(−1)^{k−e}\binom ke\zeta^e`, both
+integral, so the coordinate vectors `(A_e)` and `(B_k)` in the two bases have the same minimum valuation. In the `π`-basis,
+`v(B_k) ≡ 0 \pmod d` and `0 ≤ k < d`, so the values `v(B_k) + k` are pairwise distinct and `v(G) = \min_k(v(B_k) + k)` exactly. Hence
+`\min_eA_e = \min_kv(B_k) ≤ v(G) < \min_kv(B_k) + d`. ∎ `[T]` checked on every stage of 12 sets at `n = 64`.
+
+**Theorem B (the digit rule): a carry is a symmetry of the leading pattern.** Call a bin *minimal* if its valuation is `D_j`.
+The carry digit at stage `j + 1` is `1` iff the set of minimal bins at stage `j` is invariant under the half shift
+`e ↦ e + n/2^{j+1}`. After a carry the minimal set is the set of pairs (it halves); after a non-carry it is the set of
+unpaired bins. Non-minimal bins never become minimal.
+
+*Proof.* Write `h = n/2^{j+1}`, `D = D_j`, `ω = ω_{j+1}`, `v(ω − 1) = h`. The residue field is `\mathbb F_2`, so two elements of the
+same valuation have equal leading digits and their sum is deeper. Invariant: at stage `j` all valuations are multiples of
+`2h`, so the non-minimal bins have valuation `≥ D + 2h`. A butterfly `A + ωB = (A + B) + (ω − 1)B` with both `A, B` minimal has
+`v(A + B) ≥ D + 2h` and `v((ω − 1)B) = D + h` exactly, so the result has valuation exactly `D + h`; with exactly one of them
+minimal the result has valuation exactly `D`; with neither, at least `D + 2h`. If the minimal set is shift-invariant every
+minimal bin is in a minimal pair, the new minimum is `D + h`, attained exactly at the pairs, and the invariant holds again
+(non-minimal `≥ D + 2h = (D + h) + h`). Otherwise some minimal bin has a non-minimal partner, the new minimum is `D`, attained
+exactly at the unpaired bins, and the invariant holds. ∎ `[T]` checked at every stage, including the identity of the new
+minimal set.
+
+**Theorem C (content plus order).** Let `c = v_2(\gcd_ec_e)` be the content of the stage-`0` vector and
+`M = \{e < n : c_e/2^c \text{ odd}\}` its odd pattern. Then
+> **`v(G) = n·c + \min\{k : \#\{e ∈ M : \text{digits}(k) ⊆ \text{digits}(e)\} \text{ is odd}\}`,**
+
+and the second term is `< n`: it is the order of vanishing at `y = 1` of the `\mathbb F_2`-polynomial `Σ_{e∈M}y^e`.
+
+*Proof.* `B_k = Σ_ec_e\binom ek = 2^cΣ_ec′_e\binom ek` with `Σ_ec′_e\binom ek ≡ \#\{e ∈ M : k ⊆ e\} \pmod 2` by Lucas. The terms of
+`\min_k(k + n\,v_2B_k)` with the count odd are `k + nc`, the others at least `k + n(c + 1)`. The count is odd for some `k < n`
+because `Σ_{e∈M}(1 + π)^e` is a nonzero element of `\mathbb F_2[π]/π^n` (distinct `e < n`). ∎ `[T]` 12 of 12 sets at `n = 64`.
+
+**What the three theorems say together.** The accident question is entirely at stage `0`, in the time domain: are the wound
+counts half-turn symmetric. Everything finer, the quarter, eighth, sixteenth turns, reads the size of a nonzero certificate,
+and it does so by one rule: a carry at a turn is a symmetry of the leading pattern under that turn. The theorems lane's content
+law Θ26 (`v = (n/2)s_ε + m^*`) is Theorem A at stage `1`, and the parity law of §38 is Theorem C with `|M|` odd.
+
+## 3. The mechanism of the costs, in the time domain `[D]` with `[P]` identities
+
+**Symmetry of the filter.** `Φ_N` is symmetric under permuting the points. `[T]` `Φ_5` has `8602` monomials, exponents in
+`[−4, 4]`, content exactly `2` (every coefficient in `2\mathbb Z[i]`, not all in `(1 + i)^3`), every exponent sum `≡ 2 \pmod 4`, and it
+is invariant under every transposition (harness claim 5). So the monomials come in orbits of the symmetric group, and
+`g_K = Σ_αΦ_α\,m_α(z^{k_1}, …, z^{k_N})` is a fixed combination of monomial symmetric functions of the points.
+
+**The swap factor.** Take two points `s, t` with `Δ = k_s − k_t` and a monomial `α` with `α_s − α_t = d ≠ 0`. The monomial and its
+transposed partner land `dΔ` apart on the clock and carry the same weight, so together they contribute
+`Φ_αζ^{α·k}(1 + ζ^{dΔ})`, of valuation `2^{v_2(dΔ + n)}` by the interference rule. Read this at every depth of the tree at once:
+- `Δ = n` (an antipodal pair): `1 + (−1)^d`, zero for odd `d`, a full carry `2` for even `d`. The surviving terms are the merge
+  law's `−c(a)^2`.
+- `Δ = n/2` (a couple): `1 + i^d`, a half-carry for odd `d`, zero for `d ≡ 2`, a full carry for `d ≡ 0 \pmod 4`. This is why a
+  couple is a quarter-turn difference (§40) and why its cost is `n/2` whatever else happens.
+- `Δ = n/4` (eighth-turn siblings): `1 + ζ_8^d`, valuation `n/4` for odd `d`, `n/2` for `d ≡ 2 \pmod 4` (the second half-carry of
+  §42's `3n/4`), `n` for `d ≡ 4 \pmod 8`.
+- `Δ = 2^r·\text{odd}` with `r < M − 1` (a pair at tree depth `r`): valuation `2^r·2^{v_2d}` as long as this is below `n`. For odd `d`
+  it is the chord `ν_{st}`. This is the tree energy at the level of monomials: the committee product of ten chords to the
+  antipodes (`2\cos½∠` is `|1 + ζ^Δ|`) is the swap factor for the alternating pairs of a five-point determinant.
+
+The one formula covers every turn; the top turns are special only because `2^r·2^{v_2d}` reaches `n` there, the carry. This is
+the uniform "induction over turns" the campaign has been building octave by octave in §45–§47.
+
+**Content is collision depth.** At infinite level the wound counts are the filter's own coefficients, content exactly `2`. The
+content rises only when wound monomials collide and their weights cancel to depth. `[T]` at `n = 64` the content is `2` for
+every generic set tested and `2` or `3` for sets with couples; the couple's half-carry is not a fixed content shift but a
+rearrangement of the pair `(c, M)`. The parity law says the cheapest committee's collisions set the content and the odd pattern
+exactly when the number of cheapest committees is odd.
+
+## 4. What the two framings give, and the tricks they suggest `[D]`
+
+**Time gives exactness.** Accidents are an integer statement (antipodal balance, the Lam–Leung criterion for `2`-powers). The
+valuation is a statement about binomial moments of an integer vector, computed by the digit rule. Nothing is approximate.
+
+**Frequency gives structure.** The twins are bins; the lower levels are the even bins; Parseval ties all of them to one
+norm; Galois acts by permuting bins. The induction on the level that the campaign kept reaching for is literally bin `2`: the
+level-`n/2` certificate of `X^2` sits inside the level-`n` DFT of the same signal.
+
+**Tricks.**
+1. **Symmetry test instead of tie-breaking.** By Theorem B a carry is a symmetry of the leading pattern under a turn. The
+   leading pattern at stage `0` is the odd pattern `M` of the cheapest committees. Instead of breaking ties committee by
+   committee, ask which turns `M` can be symmetric under. Admissibility is exactly the absence of Klein-class coincidences, so
+   `M` cannot be invariant under the quarter turn by a symmetry of the configuration; the couple pigeonhole of §45 is the
+   statement that at most a bounded part of `M` can be symmetric by accident. Target form: **the number of carries beyond the
+   parity baseline is bounded by the number of turn-symmetries the leading pattern can have, and admissibility caps that at one.**
+2. **Fold the accident into the lower level.** If the wound signal is `n`-periodic (an accident at level `n`), its fold to
+   level `n/2` is twice the restriction, so the level-`n/2` reading of `X^2` is `2` times a sum over the first half. An accident at
+   `n` is an excess of content at `n/2`. If an upper bound on content ((R′) of the organising note, content `≤` baseline plus
+   one carry) is known at level `n/2` for `X^2`, the accident at `n` is excluded. `X^2` is admissible when `X` has no couples;
+   couples are exactly the pairs that become antipodal after one fold, which is why they carry a separate cost `κ`.
+3. **Energy across twins.** Parseval with integer counts of content `2`: the chiral twins' Euclidean energies sum to at least
+   `4n`. This cannot exclude an exact zero (the energy may sit in the lower levels), but it bounds how many twins can be
+   deep at once, which is the archimedean side of the sum rule.
+4. **Monomial symmetric functions as the alphabet.** `g_K = Σ_αΦ_αm_α(X)`, and `m_α(X)` at level `n` is a sum of roots of unity with
+   `0/1` weights whose own content and odd pattern are read by Theorem C. The certificate's `(c, M)` is a fixed `\mathbb Z[i]`
+   combination of the `(c, M)` of a few hundred monomial symmetric functions, each of which is a plain combinatorial object
+   (arrangements of exponents on positions). This is where a uniform-in-`N` statement should be sought.
+
+**Laplace.** The classical Laplace transform is the DFT at a complex frequency, i.e. `g_K(z)` off the unit circle. Its
+archimedean form is the Mahler measure and Jensen's formula; it measures a nonzero certificate but cannot exclude a zero on
+the circle, because `G` genuinely vanishes along the wall (organising note 1.6). Its **`2`-adic form is the one that matters**:
+`g_K(1 + T)` as a power series in the open `2`-adic disc, read at the radius `|T| = 2^{−1/n}`. The Newton polygon of §26 is the
+`2`-adic Bode plot: log-magnitude against log-radius, piecewise linear, and an accident level is a corner. Poles and zeros in
+the `s`-plane become roots of `g_K` in the disc, and "a root on the circle of radius `2^{−1/n}` on the chiral coset" is exactly
+"accident at level `n`". So the Laplace picture is already in the campaign under the name Newton polygon; what the DFT adds is
+the clock, where the counts are integers and the butterfly is exact.
+
+## 5. The core problem, restated, and what will give the proof `[D]`
+
+**Core.** A fixed symmetric filter with content `2`, wound by `N` free positions onto a clock of `2n` corners, never produces a
+half-turn-symmetric signal, for every odd `N ≤ n/4` and every `n`. Equivalently the chiral fundamental of the wound signal never
+vanishes.
+
+**Hard part.** The filter has about `9^N` monomials and the clock `2n ≈ 8N` corners, so every corner receives an astronomical
+number of weights, and cancellation is the norm. What keeps the content at `2` generically is that the leading `2`-adic digit is
+*local*: it is decided by five-point committees (the chord product) and their count mod `2`. The second digit is where
+committees interfere, and the interference is organised by the turns: Theorem B says each carry is a symmetry of the leading
+pattern. Uniformity in `N` is the hard part because the number of committees grows, while the clock, the turns and the
+symmetries available do not.
+
+**What will give the proof.** A bound on the content, proved by induction over the levels through the even bins (trick 2),
+with each carry controlled by the symmetry test (trick 1). Concretely: show that the leading pattern of the cheapest committees
+can be symmetric under at most one turn beyond the tree's own symmetries, which admissibility and the couple pigeonhole
+already make plausible, and that a symmetry forced at stage `j` cannot be inherited at stage `j + 1` without a Klein-class
+coincidence. That is the sum rule in the language of this note.
+
+*Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
+it. No open link of the organising note changes. The prize is not proved.*
