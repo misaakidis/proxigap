@@ -1345,5 +1345,54 @@ turn acts on the real coordinates by `i^{degree}`), and the Gauss sums of §16 a
 odd, sits in the class of eigenvalue `−1`. Chirality enters once more here: the certificate's definition uses the quarter turn, not the
 half turn, because the sign has two square roots and the certificate distinguishes them. **The prize is not proved.**
 
+## 30. The digit-fold theorem: `(−1)^e` transposed to depth, and the certificate's depth from the digits of the Pell product `[P]` / `[T]` harness `o026gt` / `[D]`
+
+**The sign character on depth.** On the level-`n` field the half turn is `σ: ζ_n ↦ −ζ_n`, i.e. the sign character `(−1)^{e'}` on the
+frequencies `ζ_n^{e'}`; in the level-`2n` coordinate this is the quarter turn `ζ ↦ iζ` (the mistake to avoid: it is not `ζ ↦ −ζ`). In the
+level-`n` depth variable `u = ζ_n − 1` (depth `2` in level-`2n` units) it is the involution `u ↦ −2 − u` of the disc, exchanging the centre
+with the point one turn deep. On a `u`-expansion `f = Σ_j f_j u^j` with coefficients in `Z[i]`,
+
+`(σf)_m = Σ_{j ≥ m} (−1)^j C(j, m) 2^{j − m} f_j`,
+
+so to first order `σ` acts on the depth index by the sign `(−1)^m`: the frequency sign character becomes the depth parity, with Pascal
+corrections one turn deeper per step. This is the self-duality of the fold unit (§28) made operational, and it is what `(−1)^e` does at
+infinite level: the trace `1 + σ` projects onto even depths and the first correction brings in the neighbouring digit.
+
+**The digit-fold identity** `[P]`. Dividing the trace by `2`,
+
+`(Tr f)_m / 2 = [m even]·f_m − (−1)^{m+1}(m + 1) f_{m+1} + 2(…)`, hence `(Tr f)_m / 2 ≡ [m even]·(f_m + f_{m+1}) mod (1 + i)`.
+
+Modulo the half-unit, the trace channel at even depth `m` is the sum of the two consecutive digits `m, m + 1` of the input, and at odd
+depth it vanishes: the trace is the radix-2 fold of the depth digits in adjacent pairs. (Proof: the `j = m` term gives `(1 + (−1)^m) f_m`,
+the `j = m + 1` term gives `2(m + 1) f_{m+1}` up to sign, and all further terms carry `2^{j−m} ≡ 0 mod 2`; `(m + 1)` is odd for `m` even.)
+
+**The depth formula** `[P]` given §25 and Theorem C over `Z_2[i]`. Let `z = q_2·σq_1` be the Pell product, `z' = z / (2^t (1 + i)^h)` its
+normalisation with `v(z') < n/2`, `g_j` the `u`-digits of `z'` and `A' = Tr(z')/2`. The terms `a_j u^j` of `A'` have valuations `2j + v(a_j)`
+with `v(a_j) ∈ (n/2)Z`, pairwise distinct for `j < n/4`, so `v(A')` is read off its first unit digit. Therefore, with `j*` the first even
+position at which the digits `g_{j*}, g_{j*+1}` differ in unit status:
+
+`v(A') = 2 j*`,   and   `v(G) = [v(z) − v(z')] + n + v(A')`:
+
+**the depth of the certificate is the content of the Pell product, plus one turn (the trace's factor two), plus twice the position of the
+first broken digit pair of the normalised Pell product.** When no pair is broken below `n/4`, `A'` has half-turn content, `v(A') ≥ n/2`,
+and the depth is decided one half-turn layer deeper by the same mechanism applied to the next digit layer.
+
+**Measured** `[T]` (`o026gt`; levels `32`, `64`, `128`; five and seven points). Claims (1)–(3) hold in every sample, with the constant term
+`2(N − 1)N(q_1)` always deeper. The unit digits of `z'` come in adjacent pairs at even positions (patterns such as `00001100`,
+`0000110000110000`, `00001100110011000011001111000010`): **the Pell product is fold-odd to first order**, `z' ≡ ζ_n·(an element two rungs
+down) mod (1 + i)`, which is the pairing `z̄' = (1 + u)·S(u²)`. The certificate measures the first broken pair. At level `32` every
+five-point sample is fully paired through the first quarter horizon (so its depth is decided one layer deeper), and every seven-point
+sample has the pattern `00001110`, broken at position `6`, giving `v(A') = 12` and the census constant `140 = (104 − 8) + 32 + 12` digit by
+digit. At level `64` and `128` both regimes occur.
+
+**Why the digits pair** `[D]`. Each real coordinate is `η_i = ζ^{−k_i}(ζ_n^{k_i} + 1) ≡ ζ^{−1}·ζ_{n/2}^{−(k_i − 1)/4}·((1 + u)^{k_i} − 1) mod 2`,
+the exponent `(k_i − 1)/4` being an integer *because of chirality*; and for `k ≡ 1 mod 4`, `(1 + u)^k − 1 ≡ u·P(u⁴) + u⁴·R(u⁴) mod 2` with
+`P(0) = 1`, so the odd chord's digits sit at positions `≡ 0, 1 mod 4` only. The Pell coordinates are odd-degree polynomials in the `η_i`
+with Pell weights, so `q_j = Q_j/ζ` is, modulo `2`, a combination of products of such chords with level-`n/2` unit prefactors; the pairing
+of the product's digits is the statement that these combinations lie in `ζ_n` times the level-`n/2` ring to first order. Making this a
+theorem (the pairing holds for every admissible configuration) and bounding the first break by the energy is the missing theorem in its
+sharpest form yet: **the first broken digit pair of the normalised Pell product occurs at position at most `(E_min + 4N − [v(z) − v(z')])/2`
+plus a bounded amount, uniformly.** Everything else in `v(G)` is now an identity. **The prize is not proved.**
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
