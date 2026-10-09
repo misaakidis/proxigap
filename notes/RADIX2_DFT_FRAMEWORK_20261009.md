@@ -1264,5 +1264,42 @@ one Newton polygon at one level.
 function, one digit each; the finite horizon adds a shell, and only what sits on that shell near the torsion point can be an accident.
 **The prize is not proved.**
 
+## 28. The fold unit `−1`: sign against bit, its place on the Pascal triangle, and its own matrix `[P]` elementary / `[D]`
+
+**The fold unit.** The kernel of the fold is `{1, −1}`: the half turn `ζ^n = −1`, the aliasing sign of the wound counts, the deck
+transformation of §23, the only relation of §24. As a `2`-adic number, `−1 = …1111 = Σ_{j ≥ 0} 2^j`: the geometric series of all octaves summed
+to infinity *is* the sign. Truncated at the horizon it is `1 + 2 + … + 2^M = 2n − 1 ≡ −1 mod 2n`, which is why aliasing at the horizon
+carries the sign. Negation is two's complement, complement every digit then add one: a carry chain. And `1 + (−1) = 0`: the series to
+infinity plus one is zero, truncated it is `2n`, one carry out of the top. This is the geometric-series thesis in one line.
+
+**`−1` and `1` against `0` and `1`** `[P]`. They are dual, not equal. The bits `{0, 1}` are the additive group `F_2`, the digit, depth; the
+signs `{1, −1}` are the multiplicative group `μ_2`, the half turn, frequency. The map `x ↦ (−1)^x` is Pontryagin duality of `Z/2` with
+itself, the smallest instance of the frequency–depth duality of §28 (toolkit). Modulo `2` they coincide: `−1 ≡ 1`, the sign is invisible,
+because `v(−1 − 1) = v(−2) = n`: the sign is one turn. In the unit group `Z_2^× = {±1} × (1 + 4Z_2)` the sign is the torsion part, the one
+piece the `2`-adic logarithm kills (`log(−1) = 0`), the obstruction between additive digits and multiplicative units. On the helix, `1`
+sits at the centre (`π = 0`) and `−1` at depth exactly one turn (`π = −2`); the chord between them is `−2`.
+
+**On the Pascal triangle** `[P]`. Row `e` evaluated at the two ends of the turn: at `π = 0` (the point `1`) it is the trivial character,
+`Σ_k C(e, k) = 2^e`; at `π = −2` (the point `−1`) it is the sign character, `Σ_k C(e, k)(−2)^k = (−1)^e`. The sign is the inverse: `P^{−1} = DPD`
+with `D = diag((−1)^k)`, the signed Pascal triangle, Möbius inversion of the subset sum. Modulo `2`, `P^{−1} ≡ P`: inversion equals
+application, the sign is the bit. Over `Z` the sign splits the triangle into its even and odd depth columns, `(P ± DPD)/2`: the fold
+applied to the depth axis itself, at its lowest digit.
+
+**Its own matrix** `[P]`. The two-point DFT `H = [[1, 1], [1, −1]]`: `H² = 2` (the fold squared is one turn), eigenvalues `±√2` (the
+half-unit of §26), determinant `−2` (the sign times a turn). It factors as `H = [[1, 0], [1, 1]] · [[1, 1], [0, −2]]`: the Pascal butterfly
+followed by multiplication of the detail channel by the chord `−2`, which is §21's "the Hadamard butterfly with its difference divided by
+the chord" in two-by-two form. Its triangle is the Kronecker power `H^{⊗M}`, the Sylvester–Walsh–Hadamard matrix `(−1)^{|e ∧ k|}`: the
+character table of the elementary abelian group `(Z/2)^M`, the Boolean cube. Walsh relates to Sierpinski by
+`H^{⊗M} = S · (triangular with diagonal (−2)^{popcount k})`: the Walsh coefficients are the fold sums reweighted by one turn per bit.
+
+**Two worlds** `[D]`. Walsh is the carry-free world: `(Z/2)^M`, where every fold costs one full turn, all scales have equal weight, depth is
+the popcount, and addition has no carries; modulo `2` the whole matrix is the all-ones matrix of rank one, the sign world has no shadow.
+Sierpinski–Pascal is the cyclic ramified world: `Z/2^M`, where the fold at scale `b` costs `2^b`, depth is the weighted sum `Σ_{b∈k} 2^b`,
+addition carries, and the matrix survives modulo `2` as the gasket. The two worlds share exactly one object, the Sierpinski gasket, and
+differ by the weights of the folds: the helix of §22 is what the cyclic group adds to the Boolean cube. In the certificate the fold unit
+appears three times: as the aliasing sign of the wound counts (frequency), as the quarter turn acting on `G` by `−1` (§25, `G` is `τ`-odd:
+the certificate is a sign-eigenvector of the switching field), and as the factor `2` of the trace (one turn of content: the sign made
+visible). **The prize is not proved.**
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
