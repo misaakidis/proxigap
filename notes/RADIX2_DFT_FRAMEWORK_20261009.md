@@ -5402,5 +5402,13 @@ link is the mirror relation's depth beyond one turn, and its second is whether `
 the campaign's old open statement, here with an explicit object to compute: the mirror pairs `(ξ·∂q_2·p_1, iη·∂p_2·q_1)` at an antipodal
 configuration. **The prize is not proved.**
 
+**Addendum: the mirror is the quarter turn** `[P]`/`[T]` (claim 4). With `σ: ζ ↦ ζ^{1+n/2}`, the `iξ`-side Pell coordinates are exactly
+`p_j = σ(q_j)` (the alphabet identity `iξ = σ(η)` of §94 carried through the recursion), and in each bracket the second term is `−σ(first)`:
+`B = Z − σ(Z)` with `Z = ξ·∂q_2·p_1` (resp. `ξ·p_2·∂q_1`). `Z` is fixed by the half turn, so it lies in the fold plane's field `L = Q(ζ_n)`, `σ` acts on
+it as the plane's conjugation `κ`, and `B = 2ζ_n·perp(Z)`: **the mirror cancellation is one turn plus the depth of the perpendicular
+component of an explicit element**, which is why it is always at least a turn. The tie is *not* decided by which component of `Z` leads
+(`40` seeds: the parallel component leads in `18` of `22` ties and in `26` of `60` non-ties). So the gradient's depth is a fold-plane
+chirality quantity, `n + v(perp(ξ·∂q_2·σ(q_1)))`, and lemma (U) asks how deep that perpendicular component can be relative to `h_0`.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*

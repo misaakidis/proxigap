@@ -18,7 +18,12 @@ Claims.
           tendency); in tied cases h_0 + u h_1 cancels by 8, 16 or 24 beyond v(h_0), never more (22/22), and v(G) exceeds that only when
           u^2 h_2 sits at the same depth.  On the three maximal classes of section 122 every same-class pair gives the chain
           "tie, cancel by exactly 24 = n/2 - 8, u^2 h_2 at exactly +24".
-Runtime: about 45 s.
+  (4) [P]/[T] the mirror is the quarter turn: with sigma: zeta -> zeta^(1 + n/2), the i xi-side Pell coordinates are exactly p_j = sigma(q_j),
+          and in each bracket the second term is -sigma(first), so B = Z - sigma(Z) with Z = xi dq2 p1 (resp. xi p2 dq1); Z is fixed by the
+          half turn, so it lies in the fold plane's field L = Q(zeta_n), sigma acts as the plane's conjugation, and B = 2 zeta_n * perp(Z):
+          v(B) = n + v(perp Z).  The tie is NOT decided by which component of Z leads (40 seeds: parallel leads in 18 of 22 ties and in 26 of
+          60 non-ties).
+Runtime: about 50 s.
 """
 import itertools
 import random
@@ -29,6 +34,7 @@ from math import comb
 
 sys.path.insert(0, __file__.rsplit("/", 1)[0])
 from o026gi_coset_law import Cyc  # noqa: E402
+from o026ij_gram_skeleton import galois  # noqa: E402
 
 n = 64
 N2 = 2 * n
@@ -106,6 +112,20 @@ if __name__ == "__main__":
             u = C.sub(C.mono(shift), C.mono(0))
             chain[(tuple(ks), ks[a], ks[b])] = (v0, v1, C.val(C.add(h[0], C.mul(u, h[1]))) - v0, C.val(h[2]) + n - v0, C.val(C.G(ks)) - v0)
     assert checks == 12 and min(mirror) >= n and max(mirror) <= 2 * n - 20, (checks, mirror)
+    for ks in named[:2]:
+        for a, b in [(i, j) for i, j in itertools.combinations(range(7), 2) if (ks[j] - ks[i]) % n == n // 2][:2]:
+            order = [i for i in range(7) if i not in (a, b)] + [a, b]
+            eta = {i: C.add(C.mono(ks[i]), C.mono(-ks[i])) for i in range(7)}
+            xi = {i: C.sub(C.mono(ks[i]), C.mono(-ks[i])) for i in range(7)}
+            q1, q2, dq1, dq2 = side([eta[i] for i in order[:-1]] + [C.scal(-1, eta[a])])
+            p1, p2, dp1, dp2 = side([C.mul(I, xi[i]) for i in order[:-1]] + [C.mul(I, C.scal(-1, xi[a]))])
+            assert p1 == galois(C, q1, 1 + n // 2) and p2 == galois(C, q2, 1 + n // 2), ("claim 4 sigma", ks)
+            Z = C.mul(xi[a], C.mul(dq2, p1))
+            M = C.mul(eta[a], C.mul(I, C.mul(dp2, q1)))
+            sZ = galois(C, Z, 1 + n // 2)
+            assert M == C.scal(-1, sZ) and galois(C, Z, 1 + n) == Z, ("claim 4 bracket", ks)
+            assert C.val(C.sub(Z, sZ)) == n + (C.val(C.sub(Z, sZ)) - n)
+    print("(4) p_j = sigma(q_j) exactly; each bracket is Z - sigma(Z) with Z in the fold plane's field: v(B) = n + v(perp Z)")
     for ks in named[:3]:
         for a, b in [(i, j) for i, j in itertools.combinations(range(7), 2) if (ks[j] - ks[i]) % n == n // 2 and ks[i] % 8 == 1]:
             v0, v1, c01, c2, cG = chain[(tuple(ks), ks[a], ks[b])]
