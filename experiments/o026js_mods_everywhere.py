@@ -9,6 +9,9 @@
 (3) [P] Fractional rows (unfolds): v_2(C(2^-j, k)) = s_2(k) - k(j + 1) for j >= 1, so (1 + x)^(1/2^j) converges 2-adically iff v_2(x) >= j + 2
     (the square root iff x = 0 mod 8, section 65's square class; each further unfold costs one octave); for odd d the exponent 1/d lies in Z_2,
     the row C(1/d, k) is 2-integral and the root converges at one tick (unramified).
+(4) [P] Rational exponents a/b: for b = 2^j the valuation law s_2(k) - k(j+1) holds for every odd a (the numerator is invisible); for odd b the
+    exponent is a 2-adic integer with a periodic binary expansion of period ord_b(2), and Lucas, Kummer and Davis-Webb hold verbatim on those digits
+    (alpha = 1/3, 1/5, 2/7, -1/3, 5/3, 1/9, 1/257; periods 2, 4, 3, 6, 16 for 1/257, 64 for 1/641).
 """
 from fractions import Fraction as Fr
 from math import comb
@@ -93,4 +96,47 @@ for j in range(1, 5):
     assert min(s2(k) - k * (j + 1) + k * thr for k in range(1, 60)) >= 1 and max(s2(k) - k * (j + 1) + k * (thr - 1) for k in range(1, 60)) <= 6
 assert all(vq(genbinom(Fr(1, d), k)) >= 0 for d in (3, 5, 7, 9) for k in range(1, 40))
 print("(3) v2(C(2^-j, k)) = s2(k) - k(j+1); the j-th unfold converges iff v2(x) >= j + 2; odd roots are 2-integral")
+
+# (4) addendum: rational exponents.  2-power denominators: the odd numerator is invisible; odd denominators: Lucas, Kummer and Davis-Webb on the
+# 2-adic digits of alpha, whose expansion is periodic with period ord_b(2).
+M = 60
+
+
+def adic(alpha):
+    a, b = alpha.numerator, alpha.denominator
+    return (a * pow(b, -1, 2 ** M)) % (2 ** M)
+
+
+def carries_bits(a, b):
+    c, cnt = 0, 0
+    for i in range(M):
+        s = (a >> i & 1) + (b >> i & 1) + c
+        c = 1 if s >= 2 else 0
+        cnt += c
+    return cnt
+
+
+def dw_bits(n, k):
+    return (-1) ** sum(1 for i in range(M - 1) if (n >> i) & 1 and (n >> (i + 1)) & 1 and ((k >> i) & 1) != ((k >> (i + 1)) & 1))
+
+
+assert all(vq(genbinom(Fr(a, 2 ** j), k)) == s2(k) - k * (j + 1) for j in range(1, 4) for a in (1, 3, 5, -1, -7, 11) for k in range(1, 30))
+for alpha in (Fr(1, 3), Fr(1, 5), Fr(2, 7), Fr(-1, 3), Fr(5, 3), Fr(1, 9), Fr(1, 257)):
+    A = adic(alpha)
+    for k in range(1, 40):
+        c = genbinom(alpha, k)
+        v = vq(c)
+        ci = (c.numerator * pow(c.denominator, -1, 2 ** M)) % (2 ** M)
+        assert v >= 0 and (ci % 2 == 1) == (k & ~A == 0) and v == carries_bits(k, (A - k) % (2 ** M))
+        if v == 0:
+            assert ci % 4 == dw_bits(A, k) % 4
+# period of the 2-adic digits of 1/b equals ord_b(2)
+for b in (3, 5, 7, 9, 257, 641):
+    bits = adic(Fr(1, b))
+    ordb = next(t for t in range(1, 2000) if pow(2, t, b) == 1)
+    if ordb < 30:
+        assert all(((bits >> i) & 1) == ((bits >> (i + ordb)) & 1) for i in range(4, M - 2 * ordb))   # periodic after the preperiod
+    assert ordb == {3: 2, 5: 4, 7: 3, 9: 6, 257: 16, 641: 64}[b]
+print("(4) rational exponents: odd numerators invisible for 2-power denominators; Lucas, Kummer, Davis-Webb hold on the 2-adic digits of odd-denominator"
+      " exponents (period ord_b(2): 2, 4, 3, 6; 16 for 1/257, 64 for 1/641)")
 print("o026js OK")

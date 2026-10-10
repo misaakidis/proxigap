@@ -5728,5 +5728,15 @@ depth). In the certificate: the `2`-adic digits are the folds (`j`-th digit, `j`
 the collapsed diagonal (§126), and the unfold `k ↦ 2k − 1` of §107 is the fractional row `1/2` applied to the configuration, defined because the chords of a
 chiral configuration are at least the square-class depth. The prize is not proved.
 
+**Addendum: rational coefficients** `[P]` (claim 4). A rational exponent `a/b` splits 2-adically like a modulus. If `b = 2^j`, the row is an unfold row and
+the odd numerator is invisible: `v₂ C(a/2^j, k) = s₂(k) − k(j + 1)` for every odd `a`, so all the rows `1/2^j, 3/2^j, 5/2^j, …` share one convergence region,
+`v₂(x) ≥ j + 2`. If `b` is odd, `a/b` is a 2-adic integer with an *eventually periodic* binary expansion of period `ord_b(2)`, and the row `C(a/b, k)` is an ordinary
+integer row of Pascal with infinitely many digits: Lucas (parity iff `k ⊂ a/b` bitwise), Kummer (valuation = carries in `k + (a/b − k)`) and the Davis–Webb
+window rule mod `4` hold verbatim on those digits, checked for `1/3, 1/5, 2/7, −1/3, 5/3, 1/9, 1/257` (`1/3 = …0101011`, period `2`; `1/5` period `4`; `1/7` period
+`3`; `1/9` period `6`). For a prize prime the period of `1/p` is `ord_p(2)`, `16` for `257` and `64` for `641`, the same number §128 met as the period of
+`2^v mod p`: **the reciprocal of the prize prime is a periodic octave pattern in the exponent**, and its Pascal row is read by Lucas on that pattern. So the
+whole extended triangle is one object: integer and odd-denominator rows are digit strings (finite or periodic) read octave by octave with the window
+rules, and `2`-power-denominator rows are the unfolds, defined one octave deeper per inverse fold. The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
