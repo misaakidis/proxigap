@@ -4400,5 +4400,60 @@ quotients, and the fold is the second of them. The doubly glued chart is the dih
 plus the excess deep in the fold plane by Pythagoras, and the excess is exactly what the fold plane adds to the circle's fair bit. The prize is
 not proved.
 
+## 100. The prize, the two primes, the powers of two and the rate: the sampling/budget dictionary `[P]` / `[T]` harness `o026ip` / `[D]`
+
+**Intuition.** The prize lives between two primes. The prime `2` is the smooth domain: the horizon `n = 2^M`, the `M` folds of the FFT, the
+ticks, clicks and turns of this note. The prize prime `p` is the field: it pays for every sample in bits, `log₂ p` of them. The two are linked by
+one number, the 2-adicity of `p ∓ 1`, which says how many octaves the field has room for; the rate says how many of those octaves the code
+gives away; the Johnson radius is half of them and capacity all of them; and the budget is the entropy of the agreement pattern against the
+bits the field pays per excess sample. In the certificate's own arithmetic the same budget appears as the product formula: the bits of its norm
+are spent either 2-adically (depth, the geometry) or at odd primes (the accidents the prize prime could be one of). `[D]`
+
+**The two primes** `[P]` (claim 1). The smooth domain of `2^M` points exists in `F_p` iff `2^M | p − 1` (multiplicative) or `2^M | p + 1` (the circle, the
+norm-one torus of `F_{p²}`, which is the fold plane's rotation group of §55 reduced mod `p`). The menu:
+
+    Goldilocks  2^64 − 2^32 + 1   v₂(p−1) = 32      BabyBear  2^31 − 2^27 + 1   27      KoalaBear  2^31 − 2^24 + 1   24
+    BLS12-381 r                   v₂(r−1) = 32      Mersenne31  2^31 − 1        v₂(p+1) = 31, p ≡ 7 mod 8: the circle has exactly 2^31 points.
+
+So the horizon is capped at `M ≤ 32, 27, 24, 32, 31` octaves: **the number of FFT stages is the 2-adicity of the field**, and every statement of this
+note "for all `n = 2^M`" is used at `M` up to that cap. The Mersenne case is the fold plane itself: `p ≡ 7 mod 8` makes `−1` a non-square, the
+plane `F_p(i)` has a circle of `p + 1 = 2^31` points, and the doubling map `(x, y) ↦ (2x² − 1, 2xy)` is the fold.
+
+**The rate in octaves** `[P]` (claim 2). With `ρ = 2^{−r}` the code puts `r` folds between dimension and domain. The Johnson radius `1 − √ρ` is
+agreement `√ρ = 2^{−r/2}`: **half the octaves**. Capacity `1 − ρ` is agreement `2^{−r}`: all of them. The prize asks for the four rates `r = 1, 2, 3, 4`
+(scoreboard note), i.e. **to close the second half of the octaves**, from `r/2` to `r`; the excess dictionary's `w/n = capacity − δ` is the agreement
+beyond `k` in units of the horizon, the part of the second half that is being claimed.
+
+**The budget** `[T]` (claim 3). The linter's floor is a pigeonhole: `log₂ C(n, m) + budget > (w + ext) log₂ p` means more agreement patterns than
+the field can tell apart, and then the list predicate fails. In words: **each excess sample `w = m − k` pays `log₂ p` bits, against the entropy
+`n·H₂(1 − δ)` of the agreement pattern.** At the menu (reproduced): unsafe agreement `8,650,567` at Goldilocks `n = 2^{24}, ρ = ½`; `1,142,637` at
+`ρ = 1/16`; `291,051` at BabyBear `2^{20}, ρ = ¼`; `302,418` at KoalaBear `2^{21}, ρ = ⅛`. The certified reserve below capacity is
+`H₂(1 − δ)/log₂ q`, between `2^{−7.5}` and `2^{−5}`: the field's bits per sample, divided into the pattern entropy, is the width of the strip
+below capacity that no argument can claim. The band between Johnson and this floor is the prize's territory, the linter's amber.
+
+**One budget, three norms, in the certificate** `[T]` (claim 4). For `G ∈ Z[ζ_{2n}]` the product formula reads `log₂|Norm G| = v(G) + log₂(odd part)`,
+and since `v_L(2) = n = [L : Q₂]`, **a tick of the certificate is a bit of its norm**. Twelve generic seven-point certificates at level `64`:
+
+    total 337 … 581 bits  =  172 two-adic bits (n + 4N + E_min + 16, the same in all twelve)  +  165 … 409 odd bits.
+
+The 2-adic part is the geometry, fixed by horizon, size, energy and the generic excess; the odd part is the room for accidents at odd primes,
+`5` to `13` primes of `31` bits' worth, and none of the five menu primes divides any of the twelve norms (an accident at `p` is a coincidence of
+probability about `n/p`, §86). **One turn of 2-adic excess costs the odd part exactly `n` bits**: at level `64` that is one Goldilocks prime. This is the
+"three norms, one budget" of §9 made numerical, and it says what the prize's depth bound buys and does not buy: it fixes the 2-adic share of the
+budget to within a turn, leaving the odd share, where the prize prime lives, to the counting of (O2) and the residue at the named prime (O3).
+
+**The sampling/budget dictionary** `[D]`.
+
+    sampling grid        the 2^M roots of unity in F_p (or the circle)      — exists iff M ≤ v₂(p ∓ 1)
+    stages / horizon     M folds, each a decimation by 2                      — ticks: 1, clicks: n/2, turns: n
+    rate                 r octaves between k and n                            — Johnson = r/2 octaves, capacity = r
+    sample budget        log₂ p bits per excess sample w = m − k              — against entropy n·H₂(1 − δ)
+    reserve              H₂(1 − δ)/log₂ q below capacity (2^{−5}…2^{−7.5})      — the strip nobody can claim
+    certificate budget   log₂|Norm G| = v(G) + log₂ odd                      — ticks of G = bits of Norm G
+    2-adic share         n + 4N + E_min + excess                              — the geometry; the prize bounds the last term
+    odd share            the rest                                             — where an accident at p would have to live
+
+The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
