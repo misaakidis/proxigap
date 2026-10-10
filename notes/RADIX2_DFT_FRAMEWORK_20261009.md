@@ -3305,5 +3305,48 @@ congruence of §67 is arithmetic (true at the roots of unity), not a polynomial 
 
 The prize is not proved.
 
+## 75. The fold-plane angle doubled: the excess is the 2-adic logarithm of the doubled rotation beyond one turn `[P]` / `[T]` harness `o026hp` / `[D]`
+
+(§74 / `o026ho` is reserved for the peer session.)
+
+**The angle exists after one fold.** The fold-plane angle `φ` of `Z = T + ζ_n D` (certificate and anti-certificate, §54) is defined through the
+rotation `ρ = Z/√N(Z)`, which needs the hypotenuse in the base field, the split case of §57. The *doubled* angle needs nothing: `ρ² = Z²/N(Z)` is a
+norm-one element of the fold plane for every configuration. This is §73's Weierstrass principle in the fold plane: **the doubled angle is
+rational in the slope, so the fold makes the angle exist.**
+
+**Cosine a unit, sine one turn plus the excess** `[P]`/`[T]` (claim 1). `cos 2φ = (T² + dD²)/N(Z)` and `sin 2φ = 2TD/N(Z)`. By the parity law of §66,
+`v_K(T)` and `v_K(D)` have opposite parity, so `T²` and `dD²` never tie and `cos 2φ` is a unit; and `v(sin 2φ) = n + exc_T + exc_D` with
+`exc_T = v(T) − w̃`, `exc_D = v(D) − w̃` the excesses of the two legs over the tie (one of them zero, the other `4·odd`). So `ρ² ≡ ε` modulo depth
+`n + exc` with `ε = −1` when the certificate is the deep leg and `+1` when the anti-certificate is: **the doubled rotation sits at the pole of the
+cotangent (`2φ ≈ π`) exactly when the certificate has an excess**, which is §62's "an accident at one rung is the pole at the next" made
+quantitative. Under further octaves the sine gains exactly one turn per doubling while the cosine stays a unit, `v(sin 2^jφ) = (j − 1)n + v(sin 2φ)`
+(checked for `j = 2, 3`): the fold-plane angle flows to the axis, one turn per octave, from the initial depth `n + exc`.
+
+**The 2-adic angle** `[P]`/`[T]` (claim 2). Since `v(ερ² − 1) ≥ n > n/2`, the 2-adic logarithm converges, and norm one forces trace zero, so
+`Θ := log_L(ερ²)` lies in the odd channel `ζ_n·K` and
+
+`v(Θ) = v(sin 2φ) = n + exc_T + exc_D`.
+
+**The excess over the tie is the depth of the 2-adic angle of the doubled rotation beyond one turn**, for every configuration, with no square-class
+condition. Checked with exact rational arithmetic (log series to `13` terms; the even channel of the log vanishes to the truncation depth) on
+five- and seven-point configurations at levels `32` and `64`. In the split case this recovers §57 (`excess = v(sin ρ)`); in the ramified case it is
+the statement that `ρ` has no angle but `ρ²` does, and its angle is `2φ` with `v = n + 2(δ − 1)`, the defect of §65 read as an angle.
+
+**The fold-plane angle is never at a hole** `[P]` (claim 3). The glued wave of §70 applied to the fold-plane angle, `W(φ) =` (deeper leg)/(shallower
+leg), has depth `|v(T) − v(D)| = 4·odd ≥ 4`: by the parity law the two legs are on opposite rungs of the parity ladder, so the angle is never
+within a click of the gluing circle `|tan φ| = 1`. An accident is `W(φ)` deep in the *cotangent* chart; the parity law says it starts at least one
+`K`-digit into that chart.
+
+**What the trigonometric route now says about the missing theorem** `[D]`. The bound to prove is `v(Θ) ≤ 2n + c` for the 2-adic angle of the
+doubled rotation `−Z²/N(Z)` (tie case, `c` the constant): *the doubled Pell rotation never comes within `n + c` of `−1`.* Equivalently, by one
+more fold, `ρ⁴ = Z⁴/N(Z)²` never comes within `2n + c` of `+1`. This is a statement about one norm-one element of the fold plane built from
+the configuration by two folds, and it is where the committee descent (§58), the square-class tree (§65) and the Witt congruence of the tower
+(toolkit §42) all meet: the depth of a 2-adic logarithm is additive under products, and `Z` is built multiplicatively from the two Pell vectors,
+so the angle `Θ` is the sum of the angles of `q̃_2` and `σq_1` relative to the quarter turn `ζ_n`. The trigonometric route ends in the angle
+addition formula of the fold plane: **the certificate's excess is the failure of two Pell angles to cancel**, and the committee expansion says each
+Pell angle is a sum over committees. That is the form in which the descent bound should be attacked next.
+
+The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
