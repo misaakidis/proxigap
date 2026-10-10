@@ -4940,5 +4940,49 @@ orbit it is `3` on `64` lifts and `4` on the other `64`.
 committee expansion; by the self-similarity of §108 the second digit of the points should obey the same law one layer deeper, which is the
 resolution table for every digit. **The prize is not proved.**
 
+## 112. The odd part of the certificate in one point is two turns plus a constant deep: the mechanism of level independence, of the transients, and of the lift threshold `[T]` / `[D]` harness `o026jb`
+
+**Intuition.** Lifting one point is `x_a ↦ −x_a`, the half turn applied to one phasor. Split the certificate into its even and odd parts in `x_a`;
+the lift keeps the even part and negates the odd part, so everything a lift can do is carried by `D_a = G − G^{(a)}`, twice the odd part. The
+law is simple: **the odd part is two turns plus a constant deep, while the certificate is one turn plus a constant deep.** A lift therefore acts
+one turn below the certificate, with a margin that grows by a turn per octave. That is why the depth is level independent (toolkit §42),
+why the exceptions are birth-level transients (§79, §109), and why the top digit of the points is invisible to the shallow digits of the
+signal (§111): the three are one statement. The tie of §110 is the case of zero margin, where the lift cancels the certificate's leading term
+at equal depth. `[D]`
+
+**Two turns plus a constant** `[T]` (claim 1). `v(D_a) = 2n + c_a` with `c_a` independent of the level: `(1, 37, 85, 93, 113, 117, 121)` has
+`min_a v(D_a) = 204, 332, 588` at levels `64, 128, 256` (`c = 76`); `(1, 5, 13, 21, 29, 45, 61)`: `220, 348, 604` (`c = 92`); `(21, 45, 61, 69, 77, 97, 101)`:
+`228, 356, 612` (`c = 100`). With `v(G) = n + c′`, the margin `v(D_a) − v(G) = n + (c_a − c′)` grows by one turn per octave.
+
+**The five-point odd-part lemma** `[T]` (claim 2). For one committee,
+
+    v(G_5 − G_5^{(a)}) = v(G_5) + n − e*(a),
+
+where `e*(a)` is the largest pair energy of `a` that occurs an *odd* number of times among its four chords; when every multiplicity is even
+the right-hand side is a lower bound (a tie, `≥ 0` beyond it). Exact in `480 + 200` cases at levels `64` and `128`, `≥` in the `120 + 50` even
+cases. The residue field is `F_2`: equally deep chords of the same point cancel in pairs, and the deepest surviving chord sets the depth,
+the single-point form of "odd tiers never cancel" (§79).
+
+**Seven points** `[T]` (claim 3). The committee expansion gives `v(D_a) ≥ 2n + 4N + min_{S ∋ a} (E(S) − e*_S(a))`, holding in all `595` cases at
+levels `64` and `128`, with equality in `150` and a gap that is a multiple of `8`. So the margin is
+
+    v(D_a) − v(G) ≥ n − excess + [min_{S ∋ a}(E(S) − e*_S(a)) − E_min],
+
+one turn minus the excess, corrected by a committee term that is at least `−(deepest chord of a)`. **A lift can move the depth only when
+the excess is within a chord of one turn.** Checked (claim 4): on `114` lifts of six random level-`64` class sets the margin is `40` or `48`, never
+`≤ 0`; on the tying orbit of §110, `min_a v(D_a) = 228` on all `128` lifts, `v(G) = 228` on the `64` untied lifts and `> 228` on the `64` tied: the
+tie is the cancellation of `G` against `D_a` at equal depth.
+
+**The lift threshold, corrected** `[X]` on §111 (claim 5). The first layer in which the lift bits appear is `⌊(2n + c_min)/n⌋ = 2 + ⌊c_min/n⌋`, with
+`c_min = 84` in the samples (`76` at level `128`): `4, 3, 2, 2` at levels `32, 64, 128, 256`; the reading `log₂(512/n)` of §111 fitted three levels by
+accident and fails at `256`, where the degrees are `0, 1, 2, 4` at layers `1 … 4`. The doubling itself is explained `[D]` (claim 6): a lift multiplies
+each monomial by `(−1)^{parity of a's exponent}`, so a wound count is `c_e(0) − 2·Σ Φ_mono·χ_mono(l)` with `χ_mono` an XOR of lift bits, an
+integer combination of affine Boolean functions, and the `k`-th binary digit of a sum of Boolean variables has algebraic degree `2^k`: the
+doubling is the carry structure of addition, one carry per layer.
+
+**Reading** `[D]`. Level independence, the transients and the lift-degree law are consequences of one depth statement about the odd part,
+which for five points is a lemma with an explicit formula. The content bound of §109 for seeds is the remaining statement: it says the
+certificate never reaches the odd part's depth by more than the chord allowance. **The prize is not proved.**
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
