@@ -4366,5 +4366,39 @@ The prize's bound splits accordingly: a combinatorial bound on the skeleton over
 points) and a bound on the dart, which by the no-small-rotations lemma (§91) can only be at the boundary or beyond a turn. The prize is
 not proved.
 
+## 99. The second glue, hole to pole: the doubled angle is the glue, the harmonic is the glued chart, and its depth is one turn plus the excess on both faces `[P]` / `[T]` harness `o026io` / `[D]`
+
+**Intuition.** The first glue (§83) joined tan to cot at the diagonal `tan = 1` and gave the wave `W = min(|tan|, |cot|)`, with a kink at the diagonal
+and zeros at both the hole and the pole. The second glue the user asks for joins those two zeros, `0` with `∞`. That is what the doubling
+`θ ↦ 2θ` does: `θ = 0` and `θ = π/2` land on the same hole of the doubled angle. **The second glue is the fold.** And the doubly glued function
+is not a new invention: it is the dihedral harmonic `sin 2θ` of §96, smooth where `W` had its kink. `[D]`
+
+**The glue is exact** `[P]` (claim 1). The half-sum and half-difference of tan and cot are the doubled angle's cosecant and cotangent:
+
+    (tan θ + cot θ)/2 = csc 2θ,    (cot θ − tan θ)/2 = cot 2θ,    csc² 2θ − cot² 2θ = tan θ · cot θ = 1.
+
+The Pythagorean identity of the doubled angle is the statement `tan · cot = 1`; the fold series `cot θ − 2cot 2θ = tan θ` of §83 is the second
+formula rearranged. The doubly glued chart is `sin 2θ = 2/(tan θ + cot θ)`, the harmonic mean of tan and cot up to the factor two, and `csc 2θ` is
+their arithmetic mean: **the inequality `|sin 2θ| ≤ 1` is AM–GM for the pair (tan, cot)**, whose geometric mean is `1`, with equality exactly on the
+diagonal. On the value circle (the projective line, `0` and `∞` antipodal) the dihedral group acts by `t ↦ ±t, ±1/t`, and the quarter turn
+`t ↦ −1/t`, which swaps `0` and `∞`, is the one the doubling quotients out.
+
+**Its depth on the archimedean face** `[P]` (claim 2). Jensen's formula gives the mean of `log₂|sin 2θ|` over the circle as exactly `−1`: the doubly glued
+chart sits **one bit down on average**, the bit being the `2` in `sin 2θ = (z² − z̄²)/2i`. Its area over a quarter turn is exactly `1`. The accident zone
+`{|sin 2θ| < ε}` has angular measure `2 arcsin ε = 2ε + ε³/3 + …` per half turn, linear in the threshold like the fold-plane cross of §98 (the area
+*under* the tangent of §91 was quadratic; the measure of angles is linear).
+
+**Its depth on the fold-plane face** `[P]` §55 / `[T]` (claim 3). In the fold plane the doubly glued chart is `sin 2φ = 2TD/N(Z)`, and §55 gave
+`v(sin 2φ) = n + excess`: **one turn plus the excess**, the turn being the same `2`. Over the Galois orbit the product formula turns this into an
+archimedean statement: the 2-part of `Norm(2TD)/Norm(N(Z))` is exactly `2^{n + excess}` (eight configurations at level `64`), and the mean over the
+`n` embeddings of `log₂|σ(sin 2φ)|` is exactly `1 + excess/n + (odd accidents)/n`. So on both faces the glued chart carries one bit by construction;
+on the circle that is all (Jensen, `−1`), in the fold plane the excess is added to it, and on the oscilloscope the odd accidents swamp everything
+(the orbit mean ranged from `−1.2` to `+1.6` bits), as §90 found.
+
+**Reading** `[D]`. Glue once and you fold the plot into the wedge (§96); glue twice and you double the angle (§75): the glues are the dihedral
+quotients, and the fold is the second of them. The doubly glued chart is the dihedral harmonic, one bit down on the circle by Jensen, one turn
+plus the excess deep in the fold plane by Pythagoras, and the excess is exactly what the fold plane adds to the circle's fair bit. The prize is
+not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
