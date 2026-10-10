@@ -4844,5 +4844,42 @@ half a turn of energy above the cheapest, invisible one level down because the p
 whether this accident tier can cancel against the inherited tiers to the depth of an extra turn (§79's ties). The direct argument for seeds is
 the open step; its object is `P̃` of claim 1. **The prize is not proved.**
 
+## 109. The content bound: the certificate's content is at most one turn above the floor's turns, exhaustively on the level-64 tail up to one family of birth-level ties `[T]` / `[D]` harness `o026iy`
+
+**Intuition.** §105 split the depth into turns and a position, and §108 showed that every excess beyond half a turn is a newborn and that the
+induction over digits needs one statement about seeds. Here is the statement the data supports, found by asking the odometer directly: **the
+turn count of the certificate never exceeds the floor's turn count by more than one.** In the language of §0, the wound signal is never half-turn
+symmetric two bits deeper than its floor allows. The one-turn bound "excess `≤ n + c`" is false in the `E_min` normalisation (§79 [X], §103); the
+content bound is its correct replacement, and it is a congruence on an integer signal, not a `2`-adic estimate. `[D]`
+
+**The bound** `[T]` (claims 1–3). With `v(G) = n·m + j*`, `0 ≤ j* < n`, and `floor = 4N + n + E_min`:
+
+    m ≤ ⌊floor/n⌋ + 1,   equivalently   excess < 2n − (floor mod n),
+
+between `n + 4` and `2n`, "two turns minus the floor's residue". It holds on `1,172` random configurations at levels `32`, `64`, `128`, `256` with
+seven and nine points, on the complete level-`64` shape tables of §94 (`17 + 28 + 28` shapes), and on the exhaustive level-`64` tail of §94
+(`194,560` seven-point configurations, every shape with det excess `≥ 64`, scratch run `content_bound.py`) **except for exactly `1,024`
+configurations, all with `E_min = 88`** (bound `76`): excess `80` (`512`), `96` (`256`), `104` (`128`), `112` (`128`). These are the birth-level
+transients of §79 (claim 6 of `o026ht`), the family whose ties the birth level cannot resolve: **every one of them is within the bound at level
+`128`** (excess `80`–`136` against `140`), and the deepest keep their level-`128` excess at `256` (`112`, `128`, `136` on `38 + 12 + 10` followed).
+Named, excess at `64, 128, 256`: `(1, 9, 25, 41, 57, 61, 93)`: `80, 96, 96`; `(9, 25, 57, 77, 105, 109, 113)`: `80, 136, 136`; `(1, 5, 37, 81, 97, 105, 113)`:
+`96, 80, 80`; `(1, 5, 9, 17, 37, 49, 97)`: `112, 80, 80`. The rise `80 → 136` (`+56`) exceeds the `+48` of `o026ht` claim 6, which was the largest in
+that scan only; and a lift at level `128` with excess `136 = n + 8`, stable at `256`, is a second witness that "one turn plus a constant" is not
+the law.
+
+**The content is a class-set invariant** `[T]` (claim 4). Over `16` random level-`64` seven-point class sets, all `128` lifts of each have the same
+content (`16/16`), and the parity polynomial at the content layer, `G mod 2^{m+1}`, is the same for every lift in `15` of `16` (the exception
+`(1, 9, 13, 17, 25, 33, 41)`, content `3`, where the lifts move the position). So the lift bits, the top digit of every point, act on the position
+and not on the turns: the content bound is a statement about class sets, i.e. about the configuration one level down, which is the form an
+induction over digits wants. The full cube of `2^{20}` bit patterns of five points at level `32` (scratch run `triangular.py`) says the same in
+Boolean form: at the universal content layer the Hasse coefficients `f_j` are nonzero only for even `j = 20 … 30`, have algebraic degree `5` or `6`
+in the `15` non-lift bits and never involve a lift bit. None is affine in a fresh bit, so the triangular (fair-dart) structure hoped for in the
+counting idea of §106 does not hold on the cube; the counting route needs the admissible subset and the degree, not triangularity.
+
+**Reading** `[D]`. The induction of §108 now has its target: *a seed's content is at most one turn above its floor's turns*, with birth-level ties
+the only known exceptions, each erased by one octave of resolution. The accident is the content jumping two turns, which in §0's terms is the
+wound signal respecting Euler's relation `x^n + 1 = 0` two bits deeper than its energy pays for; the deep tier of the quarter-turn pair is the
+only place that can happen, and the ties of §79 are its mechanism. **The prize is not proved.**
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
