@@ -5490,6 +5490,13 @@ along a pair (§123: depth `n + v(perp Z)` with `Z` in the fold plane's field) p
 neither is proved. For (S) the proof must bound a multi-order cancellation over the two dyadic trees of a seed; the finite objects per level are the
 `74` Galois classes of events at `64` and the `14,560` three-pair seeds at `128`, and the dilation carries each level's table up. The prize is not proved.
 
+**Addendum: the gradient along a pair does not determine the skeleton** `[T]` (claim 3). The peer's §§123, 125 give the gradient of the certificate
+along a quarter-turn pair in closed form, with leading part `B₁` of depth `n + v(perp Z₁)` and a tie when `v(h₁) = v(G₀) − 32`. Over the `74` event classes:
+on every maximal class `min_pairs v(B₁) − n = E_min + 12` and exactly the two same-class pairs tie; but the same `E_min + 12` occurs on classes of skeleton
+`24` and `32`, other classes have `+4, +28, +36`, and four event classes (three pairs, `E_min = 88`, carry `4`) have no tying pair at all. So neither
+`v(perp Z₁)` nor the tie count determines the skeleton or the carry: the lift-side chain (U) and the class-set-side content event (S) are different
+coordinates of the depth, each multi-order on its own side, and no pair gradient bridges them. The prize is not proved.
+
 ## 125. The polar form of the chords: every pair contributes two subharmonics, a difference angle and a sum angle, each read modulo every power of two; the orientation tie is the half-turn bit of the sum angles `[P]` / `[T]` / `[D]` harness `o026jo`
 
 **Intuition.** The user asked to read the structure in polar form and to account for every modulus that contributes a subharmonic. The
