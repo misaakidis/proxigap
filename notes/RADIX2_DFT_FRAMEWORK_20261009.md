@@ -4908,5 +4908,37 @@ parity of their orientations, the quantity the fold forgets. This is what the bi
 every one of the `1,024` is within the bound at `128`). For the seed bound the exceptions are therefore of a known type: chirality coincidences
 between Euler pairs, affine in the lift bits, with the excess beyond the bound at most `36` in this family. **The prize is not proved.**
 
+## 111. The lift bits enter the wound signal one layer at a time with doubling degree: the top digit's resolution law `[T]` / `[C]` harness `o026ja`
+
+**Intuition.** The user asked how the powers of `2` set the resolution. Here is the answer for the top digit of the points. A class set at level `n`
+has `2^N` lifts, one top bit per point (`x ↦ −x`, the half turn), and flipping all of them fixes `G`, so there are `N − 1` effective bits. Ask, layer
+by layer, how the bit `L` of every wound count depends on those lift bits, as a Boolean function. **Below a threshold layer it does not depend on
+them at all; at the threshold it is affine; and then the degree doubles with every layer** until all `N − 1` bits are involved. The top digit of
+the points is invisible to the shallow digits of the signal, enters the first visible digit linearly, and reaches full nonlinearity after
+`log₂(N − 1)` more layers. This is the digit calculus of §28 quantified: a digit of the input is resolved by a digit of the output with a delay,
+and the Frobenius doubles the degree per fold. `[D]`
+
+**The law** `[T]` (claim 1). With `d(L)` the largest algebraic degree in the lift bits over the `n` coefficients of `G mod 2^{L+1}`:
+
+    d(L) = 0 for L ≤ L0,   d(L0 + 1) = 1,   d(L0 + 2) = 2,   d(L0 + 3) = 4,   d(L0 + 4) = 8, …   capped at N − 1,   with  L0 + 1 = log₂(512/n).
+
+Seven points: level `32`, layers `4, 5, 6, 7` have degrees `1, 2, 4, 6`; level `64`, layers `2 … 6` have `0, 1, 2, 4, 6`; level `128`, layers `1 … 5`
+have `0, 1, 2, 4, 6`. Nine points at level `64`: layers `2 … 6` have `0, 1, 2, 4, 8`. Three class sets per level and two nine-point class sets, the
+law independent of the class set's content (a content-`2` class set at level `128` simply has its layer `1` empty). The first lift-dependent
+layer is `log₂(512/n)`: `4, 3, 2` at levels `32, 64, 128`.
+
+**Consequences** `[T]` (claim 2). The lifts of a class set whose content exceeds `L0 + 1` are the common zeros of affine functions of the lift bits,
+an affine subspace, so **at most half of the lifts of any class set can tie at the first lift-dependent layer**; the tying orbit of §110 has
+exactly half, and its tie condition `rel(A) ⊕ rel(B) = c` is that affine function. One layer deeper the condition is quadratic, then quartic: the
+deep lifts of a class set are a variety of doubling degree, which is the counting structure the fair-darts idea of §106 was looking for,
+found in the top digit rather than in all digits at once (§109: the full cube is not triangular). `[X]`-precision of §109 claim 4: the content
+is *not* a class-set invariant in general; it is constant across the lifts exactly when no lift reaches the affine layer, and on the tying
+orbit it is `3` on `64` lifts and `4` on the other `64`.
+
+**Open** `[C]`. The threshold `512 = 2^9` and the doubling are measured, not derived. The doubling should be the Frobenius of the digit calculus
+(the lift bit is squared once per fold, §101, §107), and `512/n` should be a layer count built from `4N + 20` and the spectator weights in the
+committee expansion; by the self-similarity of §108 the second digit of the points should obey the same law one layer deeper, which is the
+resolution table for every digit. **The prize is not proved.**
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
