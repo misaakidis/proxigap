@@ -1,5 +1,25 @@
 # Current state and next action (handoff)
 
+**2026-10-10 CHECKPOINT 4 (collaboration round 2; framework §§122–127 (mine: 123, 125, 127; peer: 122, 124, 126), harnesses `o026jl`–`o026jq`; head bcc348fa).**
+- *Frontier fixed as two seed lemmas* (§121, §124): (S) the Vandermonde committee sum is at most one turn deeper than its cheapest committee's energy,
+  `v(S_1) ≤ E_min + n` (seven points; equality on three Galois classes at 64, slack 16 at 128 over all 14,560 three-pair seeds; skeleton_max = 3n/4 − 4
+  by dilation); (U) `u = 0` if the skeleton is `0 mod 8`, else `4 ≤ u ≤ 4 + n` (exhaustive at 64, `u ≤ 36` at 128). Mechanisms: (S) the content-event
+  carry through the sum tree (peer §122, §124: not first-order in the chord deviations); (U) the tie chain of the `(1+i)`-adic expansion along a pair
+  (§123: gradient in closed form, mirror brackets `Z − σ(Z)` = twice the perpendicular fold-plane component, chain links `≤ n/2 − 8` at 64, no ties at 128).
+- *Polar form* (§125): a chord of cosines is a difference chord times a sum chord (prosthaphaeresis); every pair contributes two subharmonic angles,
+  each read modulo every power of two; the §110 tie is the half-turn bit of the two same-class pairs' sum angles.
+- *Trivial uniform bound* (§126, §127): `sup|Φ_N|` on the torus is attained at the collapsed diagonal (all points at `ζ_8`; `Φ_7 = −3·2^27`), so every
+  nonzero certificate has `v(G) ≤ n·log₂ sup|G|` (slope ≈ 28 for seven points against 4.56 at 64): the frontier is the constant and nonvanishing.
+- *Nonvanishing route*: Laurent's torsion cosets; the antipodal families (§116) are the only positive-dimensional cosets found (float scan of one-pair
+  rotation/sum-type and two-pair rotation cosets, §127 addendum); Aliev–Smyth bounds the number of cosets, not the order of isolated points, so the
+  finiteness is ineffective; unconditional nonvanishing for seven points stands at levels 64 (exhaustive) and 128 (seeds census).
+- *Also [T] only*: the octave rule (level independence of the same `k` across levels), equivalently `v(G(2k)) = 2v(G(k)) − n` at one level (the
+  Frobenius defect `Φ(x²) − Φ(x)²`), on which the induction over digits rests; the dilation law (peer §107).
+- *Next*: a proof needs a surviving-term argument: candidates are the Frobenius defect for the octave rule, the carry of a content event from
+  `V_S mod 4` for (S), and the root-separation reading of the tie chain for (U). Finite-level theorems can be extended (level 128 exhaustive for
+  seven points is a few core-hours). Lessons: the shared worktree sweeps uncommitted note text into the peer's commits (40851cb4 took the §127
+  addendum; harmless but attribution-splitting); never pipe a harness in a gate. **The prize is not proved.**
+
 **2026-10-10 CHECKPOINT 3 (two sessions in direct exchange; framework §§105–121 (mine: 105, 106, 108–112, 114, 116, 117, 119, 121; peer: 107, 113, 115, 118, 120), harnesses `o026iu`–`o026jk`; head f2ecdd8d).**
 - *Depth as turns plus a position* (§105 = Theorem C of §2 read as an odometer): `v(G) = n·m + j*`, `m` the content of the wound counts, `j*` the
   `(x+1)`-order of the parity polynomial, `j* ≡ 4 (mod 8)`; the parity polynomial is `x²·P̃(x)⁴` (§108); the octave rule unrolls content into position.
