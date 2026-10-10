@@ -5490,5 +5490,45 @@ along a pair (§123: depth `n + v(perp Z)` with `Z` in the fold plane's field) p
 neither is proved. For (S) the proof must bound a multi-order cancellation over the two dyadic trees of a seed; the finite objects per level are the
 `74` Galois classes of events at `64` and the `14,560` three-pair seeds at `128`, and the dilation carries each level's table up. The prize is not proved.
 
+## 125. The polar form of the chords: every pair contributes two subharmonics, a difference angle and a sum angle, each read modulo every power of two; the orientation tie is the half-turn bit of the sum angles `[P]` / `[T]` / `[D]` harness `o026jo`
+
+**Intuition.** The user asked to read the structure in polar form and to account for every modulus that contributes a subharmonic. The
+answer is prosthaphaeresis. A chord of cosines is a product of two sine chords,
+
+    η_i − η_j = 2cos θ_i − 2cos θ_j = −4·sin((θ_i + θ_j)/2)·sin((θ_i − θ_j)/2) = (x_i − x_j)(1 − 1/(x_i x_j)),
+
+so every pair of points contributes two angles to the certificate: the half-difference, whose chord carries the energy tree (§28's ruler
+function of `k_i − k_j`, the floor), and the half-sum, the combination tone `θ_i + θ_j` of signal theory, whose chord carries a second dyadic
+tree in the committee units. Both are read modulo every power of two up to the clock, and the top bit of the sum tree is a half turn of the
+sum angle, which turns its sine into a cosine: that is the orientation of a quarter-turn pair, and the tie of §110 is the statement that two
+such combination tones are of the same type. Odd moduli do not enter: the tower is a power of two and odd primes are snapshots (§106).
+"Odds and evens" enter twice: at the first level the two trees are complementary (points in different classes mod 8 have the finest
+difference and a deep sum), and at every level the parity of a multiplicity decides a cancellation (odd survives, even cancels: §79, §114). `[D]`
+
+**The two trees** `[P]` (claims 1–2). `v(η_i − η_j) = 2^{v_2(k_i − k_j)} + 2^{v_2(k_i + k_j)}`; for chiral points the second term is `2`, so the
+energy `E(S) + 20` of a committee is the difference tree plus ten times the sum tree's base value. The sum tree proper is the unit deviation
+of the sum chord from the reference chord, `(1 − x^{−(k_i+k_j)}) − (1 − ζ²)` of depth `2^{v_2(k_i + k_j + 2)}` (exactly zero when `k_i + k_j ≡ −2`):
+this is the "second tree" of the peer's §122/§124, through which the committee units `U_S` of §94 differ from one another and the skeleton
+is set on the maximal classes. Complementarity: `v_2(k_i + k_j + 2) ≥ 3` iff the points differ mod `8` iff `v_2(k_i − k_j) = 2`. The orbit class
+set `(1, 5, 9, 17, 33, 37, 49)` has pair profile (difference depth, sum depth) `= (4, 8) × 8, (4, 16) × 2, (8, 4) × 4, (16, 4) × 4, (32, 4) × 3`.
+
+**The tie is the half-turn bit of the sum angles** `[T]` (claim 3). On the orbit class set, over all `128` lifts, the certificate ties exactly when
+the shifted sums `k + k′ + 2` of the two same-class quarter-turn pairs `(1, 33)` and `(17, 49)` have the same top bit mod `2n` (`64` and `64`).
+Lifting one point of a pair adds `n` to the pair's sum, i.e. flips that bit, which is the orientation `±i` of §117; so §110's affine rule
+`rel(A) ⊕ rel(B) = c` is "both combination tones sine-type or both cosine-type", the tan ↔ cot flip of §99 applied to the sum angles.
+
+**The chain at level 128** `[T]` (claim 4). Along a quarter-turn pair of two-pair seeds at level `128`, six seeds show no tie at all:
+`v(G) = min(v(h_0), n/2 + v(h_1))` in every case, the gradient leading in three and the one-pair value in three. With the peer's census (§122:
+`u ≤ 36`, spread `≤ 32`, maximal excess `n` once over `51,200` certificates) the tie chain of §123 is a native-level-`64` phenomenon in the
+data, and lemma (U) has a whole turn of room one octave up.
+
+**The polar form of the depth** `[D]`. In these terms,
+
+    v(G) = n + Σ_{pairs of the cheapest committee} [ruler(k_i − k_j) + ruler(k_i + k_j)] + excess,
+
+the first sum the floor (difference angles), and the excess governed by the sum angles beyond their first level (the units, the skeleton)
+and by their half-turn bits (the ties, the unit part `u`). Every modulus `2^m ≤ 2n` contributes to both trees; the clock resolves them to
+`2n`, and the prize prime resolves `v_2(p − 1)` octaves of each (§106). **The prize is not proved.**
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
