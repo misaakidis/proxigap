@@ -2967,5 +2967,92 @@ never be exchanged by the quarter turn without the plane's `−1`.
 
 The prize is not proved.
 
+## 67. Cauchy's Basel proof as a template: the lighthouse theorem of the fold, `G² = 2c·G_fold + 4R`, and the minimum rule `[P]` / `[T]` harness `o026hg` / `[D]`
+
+**The template.** Cauchy's proof of `Σ1/k² = π²/6` has three moves: an exact identity over all the roots (`Σcot²(kπ/(2m+1)) = m(2m−1)/3`, Vieta on the
+polynomial of `cot²`), a squeeze (`cot²x < 1/x² < 1 + cot²x`), and a limit. The lighthouse version replaces the squeeze by geometry: doubling
+the circle splits every lighthouse into two antipodal ones, and the inverse Pythagorean theorem `1/a² + 1/b² = 1/h²` (right angle by Thales)
+keeps the total inverse-square illumination invariant. In the fold calculus each move has a counterpart `[D]`:
+- *Vieta over the roots* is the norm, `v(G) = v_2(Norm G)` (totally ramified, `f = 1`), with Newton's identities turning the norm into the power
+  sums `Tr(G^j)`, which are Parseval quantities of the coefficient vector; and Theorem C (§3), `v(G) = n·content + Lucas order`, is the exact 2-adic
+  Vieta: the valuation of the resultant `Res(x^n + 1, g)` read off the coefficients through Lucas's theorem. Over the Galois orbit the chord
+  norms are powers of two, `Norm(η_i − η_j) = ±2^{E_ij + 2}` (the trigonometric product formula of §63 in Vieta form).
+- *Doubling the circle* is the fold `x ↦ x²`; the two preimages of a point are antipodal (`x`, `−x`), the **lifts** of §19; Thales' right angle is the
+  chord factorisation `v(x² − p²) = v(x − p) + v(x + p)`, additive where the Euclidean inverse Pythagoras is additive in `1/d²`, and it says the energy
+  doubles per fold.
+- *The squeeze* has no archimedean counterpart (toolkit §41): 2-adically it must be the ultrametric isosceles law, i.e. the parity and digit
+  structure of the coefficients.
+
+**The lighthouse identity** `[P]`/`[T]` (claims 1, 2). The certificate is *even*, `G_n(−x) = G_n(x)` `[P]` (the Pell series `Q_1`, `Q_2` are odd in the
+alphabet, both factors of the determinant form flip), so it lies in `Z[ζ_n]` and the norm down one rung is its square. For couple-free
+configurations (the fold admissible)
+
+`G_n(x)² = 2c·G_{n/2}(x²) + 4R`, `c ∈ {±1, ±i}`,
+
+with the two sides agreeing to a relative depth of at least `3n/4` (observed `n − 4` to `n − 16` at level `64`, `n − 16` to `n − 32` at `128`): **the
+square of the certificate is twice the certificate of the fold, to within a turn.** This is the nested-radical law `(2cos(θ/2))² = 2 + 2cos θ` of §44
+for the certificate itself: folding halves the angle and takes a square root. In depth, `v(G_n) − n = v(G_{n/2}(x²)) − n/2` whenever the first
+term dominates, i.e. **the excess over the energy floor is a fold invariant** in that regime.
+
+**The minimum rule** `[T]` (claim 3). With `e_f` the excess of the fold and `e_R` the excess the term `4R` alone would give,
+`v(G_n²) = min(v(2G_fold), v(4R))`, so `excess_n = min(e_f, e_R)` whenever the two differ. Typically `e_R` exceeds `e_f` by `40` to `56` at level `128`
+and the excess is inherited exactly (`49` random couple-free seven-point configurations with excesses `0` to `48`, all preserved; `64 → 32`: `60`
+configurations, all `16`). But the deepest level-`64` configurations are *capped* on lifting: `(13, 17, 37, 61, 93, 237, 241)` at level `128` has
+excess `80` while its fold at `64` has excess `96` (`e_R = 80`). **A deep accident of the fold is not inherited by the lift: the correction term caps
+it.** This is the first mechanism seen that *reduces* an excess when the horizon grows, and it is the shape the final bound needs: carries do not
+propagate up the rungs beyond what the correction allows. What `R` is algebraically (it is divisible by `4`, a few digits shallower than `4G_fold`,
+and not a multiple of `G_fold` or `G_fold²`) is the next identity to find from the Pell series.
+
+**Where the tail lives** `[T]` (claim 4, scratch `dist64.py`). The complete level-`64` scan of all `11440` seven-point class sets: every one of the
+`1024` couple-free sets has excess exactly `16` (their fold is at level `32`, where all seven-point configurations have excess `16`, §19), and the
+entire tail, excesses `24` to `112 = n + 48`, lives in class sets with couples (a quarter-turn pair, `E_max = n/2`), where the depth depends on the
+lift. At conductor `256` a seven-point configuration with all pair energies `≤ 16` folds twice to level `32` and has excess exactly `16` (`30` checked).
+So **the excess of a configuration is decided at its own horizon `n_0 = 4E_max`**, the level at which its closest pair becomes a quarter-turn
+couple, subject to the caps of the minimum rule on the way up; the primitive configurations (couples) are the collision direction of §36, the
+one place where uniformity was already known to fail. The census constant of toolkit §40 (`144 = n + 16` at `128`, one lift) is therefore not
+final: with couples the lift matters, and level `64` already reaches `n + 48` over all lifts.
+
+The prize is not proved.
+
+## 68. Apotome and binomial, quadratic irrationals, and the tangent numbers: Kummer's carries make the tangent the fold sum modulo 2 `[P]` classical / `[T]` harness `o026hh` / `[D]`
+
+**Euclid's Book X is the fold tower.** The apotome `√2 − 1` is `tan(π/8)` and the binomial `√2 + 1 = cot(π/8)` is the fundamental Pell unit of
+`Z[√2]`, `[T]` exact in `Z[ζ_16]`. The second-order binomial `cot(π/16) = 1 + √2 + √(4 + 2√2)` is the first nested radical, and the cotangents of
+the chiral angles `kπ/n` are Euclid's irrational lines of order `log_2 n − 2`: his classification by orders of medial, binomial and apotome is the
+rung structure of §44, and the fold series of §62 (`cot θ = Σ 2^j tan 2^jθ`, digits `±1` per rung) is its signed-binary expansion. The Pell
+coordinates `(b, a)` of a configuration are a quadratic irrational `b + a√2` whose norm is the hole product `∏(2 − η_i²)` (§55); its ratio `b/a` is close
+to `√2` exactly when the vector is near the light cone, i.e. near a convergent `(1 + √2)^m` of the periodic continued fraction of `√2`: the Pell
+unit is the step of that fraction, and the hole is its limit.
+
+**The tangent numbers count carries** `[P]` classical (von Staudt–Clausen and Kummer) / `[T]` (claim 2). With `tan x = Σ_m t_m x^{2m−1}`,
+`t_m = (−1)^{m−1}4^m(4^m − 1)B_{2m}/(2m)!`, the 2-adic valuation is
+
+`v_2(t_m) = s_2(m) − 1`,
+
+the binary digit sum of `m` minus one (checked `m ≤ 24`; the cotangent coefficients `c_m = t_m/(1 − 4^m)` have the same valuations). So `t_m` is a unit
+exactly when `m` is a power of two, and
+
+`tan x ≡ x + x³ + x⁷ + x^{15} + ⋯ (mod 2)`, i.e. `x·tan x ≡ F(x²)`, `F(y) = y + y² + y⁴ + y⁸ + ⋯`,
+
+the **fold sum**, which satisfies the fold equation `F(y²) = F(y) − y`. Likewise `x·cot x ≡ 1 + F(x²)`, so `cot x − tan x ≡ 1/x (mod 2)`, consistent with
+the exact rung identity `cot x − tan x = 2cot 2x` of §62. **Modulo 2 the tangent is the sum of the folds of its argument**, one term per rung, and the
+2-adic depth of every coefficient is Kummer's carry count: the tangent's Taylor series is the Pascal triangle of §21 read along the odd diagonal,
+the same staircase as §32 (first turn pure matching, then Pascal injections). The term of degree `2m − 1` has depth `(2m − 1)v(x) + (s_2(m) − 1)n`:
+the powers of two sit at zero extra turns, every other `m` at least one turn down. That is the counting the user asked for: **a coefficient costs
+one turn per carry in `m`**, and within one turn only the fold terms are visible, which is the horizon statement of §62 again.
+
+**Lambert's continued fraction** `[P]` classical / `[T]` (claim 3): `tan x = x/(1 − x²/(3 − x²/(5 − ⋯)))` has odd partial denominators, the odd
+overtones of the Galois direction (§23), so every convergent is a 2-adically integral rational function (checked to the `12`-th level); the
+fraction is a chain of Möbius maps in the slope (§53), one per odd overtone, and its 2-adic integrality is why the tangent of a chiral point is a
+unit `≡ ±1` to half a turn (§50).
+
+**Use for bounds** `[D]`. In the fold plane the tangent is `tan_d φ = Σ (−d)^{m−1}t_m φ^{2m−1}`, the same coefficients with the plane's `−1` inserted,
+and the exponential chart exists only for rotations `ρ ≡ 1` modulo `2π_L` (convergence `v_K(φ) > e`). In the split case the accident is the
+*small-angle* regime of the rotation `ρ = Z/√M̃` (§57: `Z` nearly in `K`), where `sin_d φ = φ·(unit)` and the excess is exactly `v_K(log_L ρ)`, the
+2-adic logarithm of the normalised cross-product. The carry count of the tangent numbers governs the first turn of digits of that logarithm, which
+is where the committee descent (§58 (D)) is decided.
+
+The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
