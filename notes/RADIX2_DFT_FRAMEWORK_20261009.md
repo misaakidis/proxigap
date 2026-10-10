@@ -3824,5 +3824,50 @@ needs the next digit, which is the configuration's, not the plane's.
 
 The prize is not proved.
 
+## 86. Mirror and flip: the chiral orbit folds into a quarter, the plot into an eighth, and the integrals of the quarter `[P]` / `[T]` harness `o026ib` / `[D]`
+
+**The symmetry is the square's.** The glued wave `W` (§70) has the dihedral group of the square (order `8`): the quarter turn `θ ↦ θ + π/2`
+(`W ↦ −W`), the mirror `θ ↦ −θ` (`W ↦ −W`), and the mirror in the hole `θ ↦ π/2 − θ` (`W ↦ W`). On the frequencies these are `k ↦ k + n/2`, `k ↦ −k`,
+`k ↦ n/2 − k`. **The quarter turn preserves chirality** (`n/2 ≡ 0 mod 4`), **the mirrors reverse it** (`−k ≡ 3 mod 4`) `[P]`/`[T]` (claim 1). So:
+- the *plot* folds into an eighth, `[0, π/4]`, one half-tooth from an axis to a hole, under all eight symmetries;
+- the *chiral orbit* folds only into a quarter, `[0, π/2)`: it is the union of the four quarter-turn rotations of its `n/8` points there, and the
+  four rotations of its eighth-part (`n/16` points) do *not* generate it;
+- the mirror image of the chiral orbit is the anti-chiral orbit: "chiral" is literal, the configuration family is not mirror-symmetric, and its
+  mirror is the other chirality (§81: the two antipodal pairs of holes).
+So "mirror and flipped" is exactly right: the flip (`W ↦ −W` by the quarter turn) is a symmetry of the chiral family, the mirror is not, and the
+plot of `W` cannot see chirality because `W(π/2 − θ) = W(θ)` gives a chiral point and its anti-chiral mirror the same value. Under the fold the
+quarter unfolds: doubling the angle sends the quarter of level `n` onto the half of level `n/2`, so folding the plot into a quarter is undoing one
+octave, and the fundamental domain grows by a factor `2` per fold.
+
+**The integrals of the quarter are exact** `[P]` classical / `[T]` (claim 2):
+
+`∫_0^{π/2} W dθ = log 2`, `∫_0^{π/4} tan θ dθ = ½ log 2`, `∫_0^{π/2} W² dθ = 2 − π/2`, `∫_0^{π/4} log tan θ dθ = −G` (Catalan).
+
+**The area under one tooth of the glued wave is one e-folding, `log 2`, one turn** (toolkit §43): the quarter of the circle, which is the fundamental
+domain of the chiral orbit, has area exactly the fold's unit of time. The energy `2 − π/2` is Parseval with the Leibniz coefficients of §70
+(`Σ w_m²·π/4 = 2 − π/2`), and the Catalan integral is the log chart of §84 over the eighth, the number the peer's §74 found in the tangent
+products.
+
+**The orbit sums are exact: Cauchy on the chiral orbit** `[P]` classical / `[T]` (claim 3). `Σ_{chiral k} W(kπ/n) = 0` by the quarter-turn antisymmetry,
+and
+
+`Σ_{k ≡ 1 mod 4, 0 < k < 2n} cot²(kπ/n) = Σ_{chiral} tan²(kπ/n) = n(n − 2)/4`,
+
+from Cauchy's identity `Σ_{k=1}^{m−1} cot²(kπ/m) = (m − 1)(m − 2)/3` (the identity behind his Basel proof, §67) by removing the even `k` (the folded
+orbit) and halving by the mirror. This is the Vieta identity of the chiral family, the sum over the orbit of a chart-independent quantity
+(`cot²` and `tan²` give the same number: the quarter turn exchanges them), and its value `n(n − 2)/4` has 2-adic depth `log_2 n − 1` turns: **the
+orbit sum of the squared cotangent is deep**, the conjugates cancel to `M − 1` turns. The quarter Riemann sum of `W` over the chiral points
+approaches `(n/4π)·log 2`, the midpoint rule for the area of the tooth.
+
+**Reading** `[D]`. The three ways of integrating in this calculus coincide on the chiral orbit: the archimedean integral over the quarter
+(`log 2`, the turn), the orbit sum (Vieta, the trace: `n(n − 2)/4`), and the 2-adic depth of that trace (`M − 1` turns of cancellation). The chiral
+family is the quarter of the circle with its three rotations; its mirror is the other family; the fold doubles the domain; and the one
+quantity that is the same on both charts, `cot² = tan²` summed, is Cauchy's. For the certificate, the committee expansion (§58) is the orbit
+sum of five-point certificates with spectator weights, and the tier law is its parity: the Cauchy identity of the certificate, the sum over
+committees that would evaluate exactly, is what the five-point lemma is for the five-point committee (`v(G_5) = n + v(Vand)`), and what the
+missing theorem would be for the family.
+
+The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
