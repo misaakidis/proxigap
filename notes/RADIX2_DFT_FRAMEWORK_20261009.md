@@ -3348,5 +3348,44 @@ Pell angle is a sum over committees. That is the form in which the descent bound
 
 The prize is not proved.
 
+## 76. Do tangent and cotangent converge, and what do they do to digits and carries? `[P]` classical / `[T]` harness `o026hq` / `[D]`
+
+**Convergence** `[P]`/`[T]` (claim 1). The tangent coefficients have `v_2(t_m) = v_2(C(2m, m)) − 1`: **one turn per carry in the binary addition
+`m + m`, beyond the first** (Kummer). They are units exactly at `m = 2^j`, so `tan x = Σ t_m x^{2m−1}` and `cot x = 1/x − Σ c_m x^{2m−1}` (same
+valuations) converge exactly for `v(x) > 0` and diverge at every unit: the terms `t_{2^j}x^{2^{j+1}−1}` do not tend to zero there. 2-adically the
+"poles" of the tangent are not isolated points but the whole unit circle, the fold sum `x + x³ + x⁷ + ⋯` (§68) being the obstruction. So the
+tangent and cotangent of a *chiral angle* or *slope* (units, §72) do not converge, while the tangent of the *doubled fold-plane angle* (depth
+`≥ n`, §75) converges with room to spare: **the fold is what brings the angle inside the disc of convergence.**
+
+**The operation on digits** `[P]`. The angle is a 2-adic number; the fold doubles it, which 2-adically is a *shift* of its digits with no carry
+(archimedean the wrap modulo `2π` drops the top digit, §56). On the slope the same shift is the Möbius map `t ↦ 2t/(1 − t²)`, Newton's step for
+`z² + 1` (§50), and the *addition* of angles is the Möbius law `(a + b)/(1 − ab)` whose denominator is the carry: the sum overflows the quadrant
+exactly when `ab ≈ 1`, the pole crossing. The cotangent's fold series (§62) writes the angle's bits into its turn-digits, bit-reversed, as signs
+`±1`, a signed-binary expansion that converts to binary without carries (`Σ(1 − 2b_j)2^j = 2^M − 1 − 2·rev`). So tangent and cotangent transport
+the digit arithmetic of angles to the slope: shift for the fold, Möbius for addition, with the pole as the carry.
+
+**The squaring carry is displaced by exactly one turn** `[P]`/`[T]` (claim 2). In `K = Q_2(ζ_{n/2})`, for a unit `a` and `u = 1 + π^j a`,
+`u² = 1 + π^{2j}a² + 2π^j a`, so `v_K(u² − 1) = min(2j, e + j)`: Frobenius shifts the digit from `j` to `2j`, and the cross term `2π^ja` is the carry, at
+`e + j`, one turn down. The shifted digit and the carry meet at `j = e`, which is the boundary of the square-class dichotomy (§§65, 66, 71) and the
+reason Hensel's bound is `2e`. **In the fold calculus a carry is a displacement by one turn**, and every "one turn plus a constant" in this
+programme is a carry reaching one rung down.
+
+**The certificate's digit operation: subtraction of two angles** `[P]`/`[T]` (claims 3, 4). Every Pell vector `q = A + ζ_nB` has **equal channel
+depths** `v(A) = v(B)` (all `2816` configurations at level `32`, samples at `64`) and cancels between its channels by exactly `2` at level `32`
+(`v(q) = v(A) + 2`): the Pell vector sits on the diagonal of the fold plane, its own hole, one tick-pair from the gluing circle. Hence
+`u = q/σq − 1 = 2ζ_nB/σq` has depth `n − 2 < n`, the logarithm's leading term is `u²/2`, and the doubled Pell angle `Θ(q) = log(εq/σq)` has depth
+`2(n − 2) − n = n − 4`. Now `Z/σZ = −(q̃_2/σq̃_2)(σq_1/q_1)`, logarithms add and torsion has logarithm zero, so
+
+`Θ(Z) = Θ(q̃_2) − Θ(q_1)`, and by §75: `n + excess = v(Θ(q̃_2) − Θ(q_1))`.
+
+**The excess over the tie is the number of digits beyond the first turn in which the two Pell angles agree.** Each angle is `n − 4` deep; the
+certificate reads their difference; the carry of the certificate is the cancellation of the equal leading digits of two 2-adic angles. This is the
+mirror relation of §33 (equal channel gaps, equal leading digits) stated as angle subtraction, and the missing theorem in this language is:
+*two Pell angles, each built as a sum over committees (§58), cannot agree beyond `2n + c` digits.* The committee expansion makes each angle a
+sum of five-point angles with spectator weights; the tier law (§58) is the parity of that sum; and the carries of the committee descent are
+the carries of adding 2-adic angles, one turn per carry, exactly as in the tangent numbers.
+
+The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
