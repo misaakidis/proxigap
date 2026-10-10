@@ -6061,5 +6061,37 @@ the depth of the certificate reads one line of the spectrum, the half-turn, and 
 first fold with two disjoint antipodal pairs. The prize's seeds are the words whose half-turn power is at least `2` pairs; their depth is the question. The
 prize is not proved.
 
+## 141. The depth as a periodic distribution: Fourier–Schwartz on the necklace, translation covariance of the certificate, and the Dirac comb of the excess `[T]` / `[P]` / `[D]` harness `o026ke`
+
+**The user's remark**: the depth is periodic too, and periodic distributions have Fourier–Schwartz expansions with polynomially growing coefficients
+whose transform is a Dirac comb. Both halves of that dictionary apply, and the second gives a new symmetry. `[D]`
+
+**Fourier–Schwartz on the necklace** `[T]` (claim 1). The skeleton is a function on the `16`-bit words of §139 invariant under rotation, a periodic
+distribution on `Z/16`. Its Walsh coefficients vanish at singletons (rotation invariance) and at pairs are dominated by the antipodal distance, `2.56`
+against `−0.25` (odd distance), `−0.20` (`≡ 2 mod 4`), `+0.12` (`≡ 4 mod 8`), over all `11,440` words. But the whole degree-two, rotation-invariant part, the
+least-squares fit on the eight autocorrelations, explains only `R² = 0.34` of the variance (rms residual `10` ticks): **the skeleton is a high-degree function
+on the cube**, a distribution in the Schwartz sense, whose coefficients do not decay with the degree. That is why no linear tree statistic predicts it (peer
+§94) and why §139 needed the parity pattern on top of the profile: the low harmonics carry the half-turn, the shape lives in the high ones.
+
+**Translation covariance: the depth is constant under every chiral rotation of the polygon** `[T]` (claim 2). Rotate all points by a common chiral step `t ≡ 0 mod
+4` (multiplication of the configuration by `ζ^t`). Then `G(ks + t)` is a root of unity times `G(ks)` to depth beyond `v(G) + 8` in `914` of `930` cases (`30`
+configurations × `31` rotations, every multiple of `16` without exception), so the depth is invariant and the spectrum of `t ↦ v(G(ks + t))` is pure DC. The `16`
+exceptions are one two-pair configuration at skeleton `44` whose excess drops `72 → 64` under every `t ≡ 4 mod 8`: an exact tie resolved one byte differently,
+the rotation acting on the orientation parity of §110. For `t ≡ 2 mod 4` the image is anti-chiral (`k ≡ 3 mod 4`) and the depth is still preserved except at
+the same tie; for odd `t` the points move to even residues and the depth changes. So besides the Galois rotation of the necklace (§139) the depth has a second,
+*geometric* symmetry: the rotation group of the clock acts on certificates by roots of unity, up to ties. This is the periodicity the user named: the depth
+is a periodic function of the polygon's position on the clock, with period one chiral step.
+
+**The Dirac comb of the excess** `[P]` (claim 3). The excess takes values in `8Z` (the unit part in `8Z + 4` and `0`, §§113, 135), so the distribution of excess
+over configurations is a Dirac comb on `8Z`, and its characteristic function `φ(θ) = ⟨e^{iθ·excess}⟩` is exactly `2π/8`-periodic. The comb and the periodic
+transform are the two faces of the quantization: the Laplace transform of §135 is this `φ` on the imaginary axis, with the fair-dart pole at `s = −1`
+becoming the comb's slow decay. The user's pasted dictionary (periodic distribution ↔ Dirac comb at integer frequencies weighted by the coefficients)
+is exact here with the byte as the unit frequency.
+
+**Reading** `[D]`. Three periodicities now sit side by side: the necklace rotation (Galois, §139), the clock rotation (geometric, this section, a root of
+unity on the certificate), and the comb of the excess (quantization). None of them is the fold, which is self-similar rather than periodic (§132). The
+skeleton's Fourier–Schwartz spectrum says the shape dependence is high-degree, so a proof of (S) must handle the whole word, not its low harmonics. The
+prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
