@@ -2809,5 +2809,81 @@ terms) was attempted and abandoned after fifty minutes.
 
 The prize is not proved.
 
+## 64. The quadratic defect decides the excess: one turn minus twice the conductor of the Pell norm product `[P]` / `[T]` harness `o026hd` / `[D]` / `[C]`
+
+**The picture.** §49 asked whether `M̃` is a square. The classical theory of quadratic forms over dyadic fields asks the finer question *how
+close* to a square, and answers with one number, the quadratic defect. The data of §57 were already this number: in every non-square case
+the odd channel `D` of the Pell product is exactly one digit short of the best square approximation of `M̃`. So below `n − 4` the excess over
+the tie is not a property of the angle between the two Pell coordinates: it is read off the norms alone, from the ramification of the
+quadratic extension `K(√M̃)/K`.
+
+**The classical tool** `[P]` classical (O'Meara, *Introduction to Quadratic Forms*, §63A). In a dyadic local field `K` with `v_K(2) = e` the
+quadratic defect of `a` is `𝔡(a) = ∩_x (a − x²)O_K`; write `δ(a) = sup_x v_K(a − x²) − v_K(a)` for its relative depth. For `a` of even valuation,
+`δ(a)` is `∞` (a square), `2e` (`K(√a)/K` unramified) or an odd number `< 2e` (`K(√a)/K` ramified). The lifting chain of `o026gw` computes it:
+it stops at the first odd depth or at `2e`. §49's Hensel bound is O'Meara's local square theorem (63:5). Here `K = Q_2(ζ_{n/2})`, `e = n/4`, and
+one `K`-digit is four level units.
+
+**The theorem** `[P]`. Let `r = v_K(M̃ − D²) − v_K(M̃)`; by §49 the excess over the tie is `2r`.
+- `M̃ − D² = −T̃²/ζ_{n/2}` (§57), so `r` is even, and `r = 0` when there is no tie.
+- *If `r < 2e − 2` then `δ(M̃) = r + 1`.* Put `x = D + T̃ ∈ K`: `M̃ − x² = −T̃²(1 + ζ_{n/2})/ζ_{n/2} − 2DT̃`. Since `−1 = ζ_{n/2}^{n/4}`, `−ζ_{n/2}` is again
+  a primitive root of order `n/2` and `v_K(1 + ζ_{n/2}) = 1`; the two terms have relative depths `r + 1` and `e + r/2`, and for `r < 2e − 2` the first
+  is smaller, so `x` reaches the odd depth `r + 1 < 2e`. No `x′` does better: `x′² − x² = (x′ − x)(x′ + x)` has the even relative depth `2v_K(x′ − x) − 2v_K(x)`
+  when `v_K(x′ − x) < e + v_K(x)` and relative depth at least `2e` otherwise, so it never cancels an odd depth below `2e`.
+- *No tie:* `M̃ = −ζ_{n/2}^{−1}T̃²(1 + O(π_K²))`, `−1` is a square in `K` and `ζ_{n/2} = 1 + π_K` has defect `1`, so `δ = 1` and `r = 0`.
+- *Boundary:* at `r = 2e − 2` the two terms tie at depth `2e − 1` and, the residue field being `F_2`, cancel: `M̃` is a square or unramified. At
+  `r = 2e`, `M̃/D² = 1 + 4c` with `c` a unit and `X² + X + 1` irreducible over `F_2`: unramified. At `r > 2e`: a square.
+
+Hence
+
+> **the excess over the tie is `2(δ(M̃) − 1)` whenever `K(√M̃)/K` is ramified, and this is exactly the range `excess < n − 4`.**
+
+Consequences `[P]`: `δ = 2e − 1` never occurs; a square `M̃` has excess `≥ n − 4` (one half of §57's "square iff excess `≥ n − 4`", now proved).
+With the mod-`8` law of §57 (`r ≡ 2 mod 4` in the tie case, `[T]`), the two `[M]` regularities of §57 reduce to one digit: ramified defects are
+`≡ 3 mod 4` and at most `2e − 3 ≡ 1 mod 4`, hence at most `2e − 5`, so **non-squares stop at excess `2(2e − 6) = n − 12`**; and `r = 2e` is excluded,
+so the other half of "square iff excess `≥ n − 4`" is exactly the statement that the boundary `r = 2e − 2` is never unramified `[C]`.
+
+**The discriminant reading** `[P]`. For `δ` odd `< 2e` write `M̃ = x²(1 + π_K^δ u)` and `√(1 + π_K^δ u) = 1 + y`. Then `y² + 2y = π_K^δ u`, the
+element `y/π_K^{(δ−1)/2}` is a uniformiser of `K(√M̃)` with Eisenstein polynomial `X² + 2π_K^{−(δ−1)/2}X − π_K u`, and its derivative gives the
+different: `v_K(disc K(√M̃)/K) = 2e + 1 − δ`, ramification break `t = 2e − δ` (check: `Q_2(√3)`, `Q_2(√−1)`, `Q_2(√7)` have `δ = 1` and discriminant
+exponent `2`). With `n = 4e`:
+
+> **excess over the tie `= n − 2·v_K(disc K(√M̃)/K)`: one turn minus twice the conductor of the quadratic character of the Pell norm product.**
+
+Hensel's one-turn bound (§49) is "the conductor is nonnegative", the unramified class would sit at exactly one turn, and the accident region is
+the split class.
+
+**The data** `[T]` (`o026hd`, 61 s). Level `32`, all `2816` five- and seven-point configurations: `(δ, excess) = (3, 4)` ×256, `(11, 20)` ×512 and
+square at `28` ×1024 for five points, `(3, 4)` ×1024 for seven. Level `64` (`o026gw`'s `150 + 150` samples and `60` nine-point ones): ramified
+defects `1, 3, 7, …, 27`, squares at excess `60, 68, 76`. Level `128` (`200` random configurations each of `N = 5, 7, 9`): defects up to `59`, excess
+up to `116 = n − 12`, squares at `124, 132, 140, 148`. Every non-square obeys `excess = 2(δ − 1)` and `r = δ − 1`; the unramified class never occurs.
+
+**What changes** `[D]`. Below `n − 4` the angle drops out: `δ(M̃)` depends only on `M̃ = −N(q_1)N(q̃_2)/ζ_{n/2}`, the hypotenuse, so the depth of
+the cosine is fixed by the two norms. For five points with `M̃` a non-square the conservation law of §57 becomes `E = w̃ + 2δ(M̃) − 22`. In the
+ramified range the target `w̃ + excess ≤ 4N + E_min + c` of §57 is a lower bound on the conductor, `v_K(disc K(√M̃)/K) ≥ 2e − (4N + E_min + c −
+w̃)/2` (the bracket in level units): the Pell norm product must stay far from the squares. The square class is where accidents can live, and the tie excess there is not
+the energy excess (§57), so that case still needs the coupling with `w̃`.
+
+**Three classical tools that read the conductor** `[P]` classical / `[C]` leads, none computed here.
+1. *Hilbert symbols.* The conductor of `χ_{M̃}` is the least `f` with `(M̃, u)_K = 1` for all `u ∈ U_K^{(f)}` (local class field theory). Since
+   `−ζ_{n/2}M̃ = N_{L/K}(q_1q̃_2)` with `L = Q_2(ζ_n)` the fold plane, the projection formula `(N_{L/K}z, b)_K = (z, b)_L` gives
+   `(M̃, b)_K = (−ζ_{n/2}^{−1}, b)_K·(q_1q̃_2, b)_L` for `b ∈ K^×`: the conductor at rung `K` is read from symbols one rung up, a candidate induction
+   along the tower.
+2. *Hilbert reciprocity.* `Q(ζ_{n/2})` is totally complex, so for a `2`-unit `b` (`ζ_{n/2}`, the cyclotomic units)
+   `(M̃, b)_2 = ∏_{odd 𝔭 | M̃} (b/𝔭)^{v_𝔭(M̃)}`: the conductor at `2` is constrained by the quadratic residue symbols of cyclotomic units at the odd
+   primes dividing the Pell norms. This couples `2` to the odd primes by parity, beside the size coupling of the product formula. Caution: the
+   CM-blindness note (`CM_BLINDNESS_20260917.md`) found place-based instruments blind on conjugation-symmetric data; a symbol is a character, not
+   a size, but this must be checked before use.
+3. *The norm on the unit filtration* (Serre, *Local Fields*, V §3). For a ramified quadratic extension with break `t` the norm acts on the graded
+   pieces of the unit filtration by squaring below `t`, linearly above `t`, and by an Artin–Schreier map with kernel `F_2` at `t`. The boundary
+   case `r = 2e − 2` above is that kernel, the one depth where two units cancel because the residue field is `F_2`. With `t = 2e − δ` the theorem
+   reads `excess = n − 2(t + 1)` `[D]`.
+
+**Classical names for the fold plane** `[P]` classical. The fold plane is the quadratic extension `L/K` with its norm form; the Pythagorean
+identity of §47 is Brahmagupta's identity (multiplicativity of the norm); the rotations `x/σx` are Hilbert 90; `U` and `1 − U` of §47 are the
+spread and cross of rational trigonometry (Wildberger); §49's bound is the local square theorem; the square class of §57 is the class of
+`K(√M̃)/K` in `K^×/K^{×2}`; this section adds its conductor.
+
+The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
