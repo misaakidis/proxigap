@@ -3987,5 +3987,40 @@ coefficient pattern reads off directly.
 
 The prize is not proved.
 
+## 90. Exploring the oscilloscope: the hole concentration retracted, the product formula on screen, and an envelope carried by the unit `[X]` / `[P]` / `[T]` harness `o026if` / `[D]`
+
+**Correction** `[X]`. §89 said both traces in the figure "are wave packets concentrated at the four holes". With four configurations instead of
+two, the peak of the real trace `Σc_e cos(eθ)` sits near the holes for `(5, 21, 29, 33, 41)` and `(1, 5, 13, 21, 29, 49, 57)`, near the *axes* for
+`(1, 5, 9, 13, 17)`, and in between for `(5, 13, 17, 29, 33, 53, 57)` (claim 1). The concentration at the holes was an artefact of the two examples,
+and the real part is in any case basis-dependent (it changes with the choice of which root of unity is `e^{iθ}`). What the screen honestly shows
+is the envelope `|G(θ)|`, whose values at the odd grid points are the sizes of the Galois conjugates, the certificates of the configurations
+`a·{k_i}`.
+
+**The product formula on screen** `[P]`/`[T]` (claim 2). The mean of `log_2|G|` over the odd grid points is
+
+`Σ_{a odd} log_2|σ_aG| = v(G) + log_2(odd part of Norm G)`,
+
+exactly (eight configurations at level `32`, against the exact norms of §77); for a 2-unit certificate it is `v(G)` itself. So an analogue
+oscilloscope, read in decibels and averaged over the Galois orbit, displays the depth plus the odd accidents: the depth is recoverable from the
+screen only when there are no odd accidents, and §77 showed those are the rule. The dead bits of the digital view (§89) are the only direct
+reading.
+
+**The envelope is carried by the unit, not by the chords** `[T]` (claim 3). One would expect the certificate to be large where the rotated
+configuration is spread out, since `G_5 = 2·Vand(η)·U` and the Vandermonde is a product of chords. The opposite holds: the correlation of
+`log|σ_aG|` with `log|Vand(η(a·config))|` over the odd rotations `a` is between `−0.25` and `−0.81` on all eight configurations, and the ratio
+`|G|/|Vand|` ranges over several orders of magnitude. **The certificate is loud where the rotated points cluster.** The antisymmetric unit `U`
+(§59) has product `1` over the orbit but is huge on the conjugates where the Vandermonde is tiny: the archimedean energy of the certificate is
+the unit's, and the chords only decide the 2-adic depth. This is the archimedean face of §88's split: the skeleton (chords, Vandermondes,
+energies) stays within a turn 2-adically and is quiet archimedean; the unit crosses the octave boundary 2-adically and dominates the screen.
+An oscilloscope therefore shows almost exactly the part of the certificate that the prize bound is *not* about, and hides the part it is.
+
+**Reading** `[D]`. The product formula ties the two faces: `Σ_a log_2|σ_aG| = v(G) + Σ_𝔭 v_𝔭 log_2 N𝔭`, and over the orbit `Σ_a log|σ_aU| = 0`, so the
+unit's loudness on one conjugate is paid by its quietness on another, while the chords' sizes are governed by the archimedean energy of the
+rotated configuration (small Vandermonde where points cluster). The certificate's envelope is the quotient of the two, inverted. The
+oscilloscope insight that survives is the digital one: the depth is the number of dead low bits in the integer coefficients, and the analogue
+trace is the unit's voice. The 2-adic problem is a digital problem.
+
+The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
