@@ -3940,5 +3940,52 @@ hard half, and §§76, 85 located it in the second-order terms of the Pell devia
 
 The prize is not proved.
 
+## 89. The signal-processing dictionary: square wave, polygons, sampling, resolution, budget, horizon, and what an oscilloscope shows `[P]` classical / `[T]` harness `o026ie` / `[D]`
+
+Figure: `notes/figures/oscilloscope_20261010.png`.
+
+**The square is a square wave, and its quadrature is the log chart** `[P]`/`[T]` (claim 1). The square wave `sq(t) = (4/π)Σ_{k odd} sin(kt)/k` has
+exactly the odd harmonics with coefficients `1/k`, and so does the log chart of the glued wave (§84), `log|tan(t/2)| = −2Σ_{k odd} cos(kt)/k`:
+**they are a Hilbert pair**, `H[sq] = −(2/π)·log|tan(t/2)|`. The square wave is the sign, the chirality digit (§§28, 72); its quadrature is the
+Mercator chart; and the analytic signal `sq + iH[sq]` is `(4i/π)·artanh(e^{it})`-like, the function whose 2-adic version gives the angle `Θ = 2·artanh`
+(§84). The square (the hole square, §42) is the signal with only the sign; the polygons are the sampling grids.
+
+**Polygons are sampling grids; the fold is decimation** `[P]`/`[T]` (claim 3). The `2n`-gon is the sample grid of level `n`; the chiral points are a
+decimated grid (every fourth sample, offset `1`); the fold `x ↦ x²` is decimation by `2`, sending the `2n`-gon to the `n`-gon, and the two lifts
+`k, k + n` of a point are the two frequencies that **alias** under it (lift-independence of the depth for couple-free configurations, §19, is
+alias-invariance). The **horizon** `M = log_2 n` is the number of decimation stages of the radix-2 FFT, the depth of the butterfly network (§45),
+and the hole square is the last stage before the pole, the square wave's own grid. The **resolution** is the tick, `π/n` in angle and one bit in
+depth; the **sampling rate** is `2n` per circle; the **budget** `A = 128` bits is the bit depth of the converter (toolkit §32: horizon digits = budget
+bits), one turn (§72).
+
+**What an oscilloscope shows** `[T]` (claim 2). The certificate is a trigonometric polynomial with integer coefficients on the band `2 mod 4`, so its
+trace `G(t) = Σ c_e e^{iet}` is a waveform that repeats with a sign flip every quarter period, `G(t + π/2) = −G(t)`: the oscilloscope shows a
+`τ`-odd wave, one of the four interleaved sub-bands of the circle (the Klein group of characters, §37). Its samples at the grid points are the
+Galois conjugates, the certificates of the rotated configurations, all of the same 2-adic depth. The archimedean envelope on the screen is the
+size, which by the product formula is the depth *plus the odd accidents* (§77): **an archimedean oscilloscope cannot see the depth.** A digital
+oscilloscope can: the coefficients are integers, and an accident is **dead low bits**, the content being the number of trailing zero bits common
+to every coefficient (figure: the seven-point certificate with content `3` has its three low bits dead in all eight nonzero coefficients). The
+budget is the bit depth of the converter: an accident deeper than the budget has every bit dead and reads as exactly zero on the instrument.
+That is the prize's failure mode in one sentence: *the certificate is a signal that is nonzero but uses only bits below the converter's floor.*
+
+**Fourier for the floor, Walsh for the depth** `[P]`/`[T]` (claim 3). The DFT matrix is the chord Vandermonde times the Sierpinski matrix (§21), and
+the Sierpinski matrix is Pascal modulo `2`, a Kronecker power of the `2 × 2` fold block (§80): the square-wave basis, the Walsh/Hadamard transform
+over the digits. Theorem C's depth, `n·content + Lucas order`, reads in this language: the content is the number of dead low bits and the
+Lucas order is the **minimum of the support of the `F_2`-Möbius transform** (the Reed–Muller or algebraic normal form) of the odd coefficient
+pattern, checked on all `1792` five-point configurations at level `32`. So the floor (energies, chord depths, the frequencies of the committee
+terms) is a Fourier-domain quantity, and the excess (carries, parity, dead bits) is a Walsh-domain quantity: **sines carry the energy, square
+waves carry the accident**, and the fold calculus is the arithmetic that mixes the two bases, the fold being decimation in one and Frobenius in
+the other.
+
+**Intuitions that transfer** `[D]`. Nyquist: the certificate's band has `n/2` bins and the chiral grid has `n/2` points, critical sampling with no
+margin, which is why the family and the band have the same entropy (toolkit §43). Quantisation noise: the one-bit-per-digit-pair tail of
+toolkit §43 is the statistics of the low bits of a random integer signal, and the wall is where the signal stops being random (parity, tiers).
+Aliasing: the collision direction (couples) is the alias of two points under one decimation, the only place where the dead-bit count depends
+on the lift. Dynamic range: the budget. The oscilloscope's time base is the angle, its vertical scale is archimedean, and the quantity the
+prize asks about is the number of dead bits in the sample words, which no analogue screen displays and which the Walsh transform of the
+coefficient pattern reads off directly.
+
+The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
