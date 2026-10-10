@@ -262,7 +262,10 @@ configuration symmetric under the level turn; admissibility is the absence of th
   its own rotation beyond one turn is equal to it. This is why the constant is one carry: approximate symmetry beyond a turn is exact
   symmetry, and exact symmetry is excluded.
 
-**The constant.** One carry, i.e. one turn of the depth helix, i.e. the torsion gap. The census at level `32` (§19 of the framework) shows
+**The constant** `[X]` corrected 2026-10-10: not exactly one carry. The interim census at conductor `256` (toolkit §40) shows seven-point
+configurations with excess `144 = n + 16` over the energy prediction, so the bound reads *one turn plus a constant*, `c ≥ 16` at that
+conductor; the one-turn bound proved in framework §49 is over the tie `w + n`, not over the energy. Original text: One carry, i.e. one turn
+of the depth helix, i.e. the torsion gap. The census at level `32` (§19 of the framework) shows
 the excess reaching half a turn for every seven-point configuration; the theorem says it never reaches a full one.
 
 **What is proved of it.** The identities (§§I, II, IV, V, VI, IX), the linear growth at infinity (§VII), the parity case (§VIII), the

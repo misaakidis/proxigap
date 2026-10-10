@@ -1413,4 +1413,38 @@ content plus the deep zero count (above); its derivative with respect to a point
 Galois angle `s` (framework §29) is the Galois charge. The three derivatives of the fold calculus are time, position and symmetry, the three
 directions of the whole framework. **The prize is not proved.**
 
+## 40. The entropy formula at the horizon: the size of the admissible family, the tail of the excess, and the extreme excess `[P]` / `[M]` interim census at conductor `256` / `[X]` correction
+
+**The count of configurations** `[P]`. At horizon `2n` there are `n/4` chiral classes modulo `n`, and each is in one of three states, absent or
+one of its two lifts. So the admissible family has `3^{n/4}` members (less the empty one): `log_2 3` bits per class, a ternary alphabet. At the
+prize's conductor `256`: `3^{32} ≈ 2^{50.7}`. The family with exactly `N` points has `C(n/4, N)·2^N ≈ 2^{(n/4)H_2(4N/n) + N}` members by the entropy
+formula `log_2 C(a, b) ≈ a·H_2(b/a)`: at conductor `256`, seven points `≈ 2^{28.7}`, five points `≈ 2^{22.6}`. The constant `c = log_2 3 / 2` of the
+prize's answer point (§32) is this ternary entropy per pair of classes, and the "ternary vectors" of (O3) are the same alphabet. Since
+`3^{32} ≈ 2^{50.7} ≪ 2^{128}`, even if every admissible chiral configuration at the core's conductor had an accident at the deployed twin,
+the accidents would cost `51` of the `128` budget bits: the core's own family is small; the scoreboard's tight census (`C(128, 62) ≈ 2^{124.4}`)
+is the two-sided family of all odd residues, not this one.
+
+**The tail of the excess** `[M]` (interim: `950,000` of the `3,365,856` seven-point class sets at conductor `256`, one lift each; no zero
+certificate). The excess over the energy prediction `4N + n + E_min` is a multiple of `8` with the following tail:
+| excess ≥ | `0` | `8` | `16` | `24` | `32` | `48` | `64` | `80` | `96` | `112` | `128` | `136` | `144` |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| fraction | `1` | `.66` | `.56` | `.34` | `.23` | `.097` | `.032` | `.011` | `.0043` | `.00078` | `.00026` | `.00015` | `.00004` |
+Between `16` and `64` the tail is geometric with about `11.6` units of excess per bit (`P(excess ≥ x) ≈ 2^{−x/11.6}`, each block of `8` costing
+about `0.7` bits), then it steepens: from `104` on, each block of `8` costs about a bit or more. The largest excess observed is `144 = n + 16`
+(`40` class sets), with `107` at `136` and `97` at `128`.
+
+**The extreme by the entropy formula, and what the data says** `[M]`/`[D]`. If the geometric tail continued, the extreme excess of a
+population of size `P` would be where `P·2^{−x/11.6} = 1`, i.e. `x ≈ 11.6·log_2 P`: `231` for the sample so far, `333` for the full seven-point
+family at conductor `256`, far above one turn. The data cut the tail: the observed extreme is `144`, below the geometric prediction by
+nearly a turn, and the steepening begins near one turn. This is the entropy-formula count of accidents in the horizon: a geometric bulk
+with a cutoff, the cutoff being the content of the excess bound.
+
+**Correction** `[X]` to the phrasing of the missing theorem in `FOLD_CALCULUS_20261009.md` §XIII-bis and framework §§31–32 ("the excess never
+reaches a full turn", "the carry chain stops within one turn"). At conductor `256` the excess over the energy prediction reaches `144 = n + 16`
+for seven points, so the bound must carry a constant: *excess ≤ n + c* with `c ≥ 16`, and the census, when complete (and with all lifts),
+will give the interim value of `c` at this conductor. The Hensel bound of framework §49 is unaffected: it bounds the excess over the *tie*
+`w + n` by one turn in the non-square case, and the two excesses differ by `w − 4N − E_min`. The one-turn statement that remains conjectural
+is the one over the tie in the square case; the one over the energy has at least `16` of slack at the prize's conductor. **The prize is not
+proved.**
+
 *Status: toolkit and programme. Nothing here changes an open link. **The prize is not proved.***
