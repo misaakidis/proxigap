@@ -5738,5 +5738,41 @@ window rule mod `4` hold verbatim on those digits, checked for `1/3, 1/5, 2/7, �
 whole extended triangle is one object: integer and odd-denominator rows are digit strings (finite or periodic) read octave by octave with the window
 rules, and `2`-power-denominator rows are the unfolds, defined one octave deeper per inverse fold. The prize is not proved.
 
+## 132. The fold chain: the depth doubles per fold, the certificate dies at the first octave with two disjoint antipodal pairs, and the count is a slot clock, not a period `[T]` / `[D]` harness `o026jv`
+
+**Intuition (the user's question: a periodic count of accidents as we fold and unfold).** Follow one configuration down the tower by folding
+(`k ↦ 2k` on the same clock, §130's one-level reading of the lower level) and up by unfolding (`k ↦ 2k − 1`, §107). Two things move. The *depth*
+moves geometrically: unfolding doubles it minus the fixed `4N`, folding halves it, `v(G(2k)) = 2v(G(k)) − n`, so the depth beyond one turn is
+`2^{±j}` times what it was, never periodic. The *accident* of the fold is an exact zero, and it arrives at a deterministic octave: the first fold at
+which two of the configuration's points have become antipodal twice over. So the count the user asks for is not a period but a **slot clock**: after
+`j` folds the chiral points live in `n/2^{j+1}` slots forming `n/2^{j+2}` antipodal slot-pairs, and the certificate survives exactly until two of those
+pairs are both occupied. Unfolding never creates a zero; it only pushes the death one octave further away in the clock while keeping the same
+index, because a pair at the finest octave stays at the finest octave when the points and the clock double together. `[D]`
+
+**The death criterion is exact** `[T]` (claims 2, 3). The certificate of a multiset of points vanishes iff the multiset contains **two disjoint
+antipodal pairs**: `(x, −x, y, −y)` and `(x, x, −x, −x)` vanish, while `(x, x, −x)`, a triple `(x, x, x)`, `(x, x, x, −x)`, a single antipodal pair, a repeated
+point and `(x, x, x, x, −x)` do not (`15/15` each at seven points). This is §116's factorisation `G_N(x, −x, rest) = −(2 − η²)² G_{N−2}(rest)` used twice
+(`G₃ ≡ 0`) together with §126's finding that coincidences are not zeros. Consequently the **death fold** of a configuration, the first `j` with
+`G(2^j k) = 0`, equals the first `j` at which the folded multiset has two disjoint antipodal pairs: `60/60` random class sets at level `128`, with
+deaths at folds `1, 2, 3` and `4`. The naive pigeonhole ("seven points in eight slots force two antipodal pairs at fold `3`") is false, because folded
+points coincide and coincidences do not kill: a configuration can survive to fold `4` at level `128`.
+
+**Level 64 and the ladder** `[T]` (claim 1). At level `64` every seven-point class set dies at fold `1` if it has two or more quarter-turn pairs (the seeds)
+and at fold `2` otherwise (`300/300`; `1,500` in the scratch run), and along every surviving step the octave identity holds *exactly*:
+`v(G(2k)) = 2v(G(k)) − n` with no exception. So the depth ladder of a non-seed is one step long and exact, and a seed has no ladder at all: its first
+fold is the exact zero whose "square root" §108 and §116 discuss.
+
+**Dilation keeps the death index** `[T]` (claim 3). The dilated class sets `2k − 1` at level `128` die at the same fold index as their originals at `64`
+(`40/40`): the quarter-turn pairs `(k, k + 32)` become `(2k − 1, 2k + 63)`, a quarter-turn pair of the new clock. Along their surviving steps the octave
+identity holds in `98` of `105` steps, the `7` exceptions being deviations of exactly `−n`, a full turn shallower than predicted: the fold-side counterpart
+of the birth-level transients of §§109, 130.
+
+**Reading** `[D]`. The honest answer to "a periodic count of accidents as we fold and unfold" is: the depth is geometric in the octave (doubling), the
+exact zeros are a slot clock (the first octave with two doubly occupied antipodal slot-pairs), and dilation translates the whole picture up one octave
+without changing the death index. What *is* periodic is the clock itself: at fold `j` the slots are the `n/2^{j+1}`-gon of §102's windings, and
+the pattern of occupied slot-pairs is the configuration's dyadic tree read from the top. The seeds of §§108–122 are exactly the configurations that die
+at the first fold; the seed bound asks how deep a configuration can be whose next fold is zero, which this section shows is the only way a fold can
+be zero. The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
