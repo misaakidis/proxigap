@@ -3740,5 +3740,48 @@ but the square's symmetry keeps it from reaching the axis.
 
 The prize is not proved.
 
+## 84. The logarithmic chart: Mercator, the Gudermannian, the halved period, and the seamless 2-adic gluing of the accident zones `[P]` classical / `[T]` harness `o026hy` / `[D]`
+
+**What the exp/log shapes are.** Around each zero zone of the plot of §83 the farther chart rises like an exponential and the nearer one bends
+like a logarithm. That is the Gudermannian: `log tan(π/4 + t/2) = artanh(sin t) = asinh(tan t)` `[P]`/`[T]` (claim 1), the inverse Gudermannian,
+which is the **Mercator projection**. In the logarithmic coordinate `L = log|W| = −log|V|` the holes (`π/4`, the equator of Mercator) go to `0` and
+the axes (the poles of the sphere) go to `±∞`; the two charts become the two signs of one quantity, `log W = −log V`, the reflection `L ↦ −L`
+being the inversion `t ↦ 1/t`. The nearer chart is `tanh` of the rapidity and the farther chart `coth`: the band `|W| ≤ 1` is the range of `tanh`,
+and the corners `±1` are the light cone, at infinite rapidity. So the Euclidean picture (corners at the finite angle `π/4`) and the Minkowski
+picture (corners at infinite rapidity) are related by `gd`, which is the exchange of the two holes `±2` of §41 (Euclidean `−2`, Minkowski `+2`).
+
+**The `π`-axis symmetry.** `W` has period `π` and is antiperiodic under the quarter turn. In the log chart the sign disappears, so **the period
+halves to `π/2`**: `log|tan|` is odd about every hole, `log|tan(π/4 + t)| = −log|tan(π/4 − t)|`, and the frequency doubles. Halving the period of the
+phase is the fold (§73): the logarithmic chart has already folded once. Its Fourier series is `[P]`/`[T]` (claim 2)
+
+`log|tan θ| = −2 Σ_{k odd} cos(2kθ)/k`,
+
+frequencies `2 mod 4`, the certificate's class, with **2-adic unit coefficients `1/k`**, where the glued wave itself had coefficients involving `π`
+(§70). The logarithmic chart is the arithmetic chart: it is the one whose Fourier coefficients are 2-integral, and its frequency class is the
+certificate's.
+
+**Gluing the accident zones: yes, and 2-adically without a seam** `[P]`/`[T]` (claim 3). In the zero zones one chart goes to `0` and the other to `∞`; the
+logarithm glues them into one line, the rapidity, with the hole at `0`. In the fold plane the rapidity *is* the 2-adic angle of §75: with
+`ρ = (T + ζ_n D)/√N(Z)` and `x = ζ_n s/c` the fold-plane slope, `(1 + x)/(1 − x) = ρ²`, so
+
+`Θ = log(ερ²) = 2·artanh(T/(ζ_n D))` in the accident zone and `2·artanh(ζ_n D/T)` in the anti-accident zone,
+
+exactly, on five- and seven-point configurations at level `32`. Archimedean, `artanh x` and `artanh(1/x)` differ by `iπ/2`, the half-turn jump of
+the Mercator map at the pole; 2-adically that jump is `log(−1)/… = 0`, because **the sign is invisible to the 2-adic logarithm** (§§66, 72: `−1` is
+at depth one turn, and the logarithm kills torsion). So the tangent rapidity and the cotangent rapidity are the same 2-adic function,
+`2·artanh` of whichever chart is small, and the two accident zones are glued into one line through the forbidden corner: depth `−excess` on
+the tangent side, `+excess` on the cotangent side, `0` at the corner that parity never visits. **The valuation is the Mercator coordinate of
+the fold plane**: `v(W(φ)) = excess`, `v(V(φ)) = −excess`, the depth line is the rapidity line, and an accident is the rapidity reaching one
+turn plus the excess, the pole of Mercator being the pole of the cotangent at the next rung (§62).
+
+**Reading** `[D]`. In the archimedean world the exponential and the logarithm are the two directions of the Gudermannian, and the half-turn
+jump `iπ/2` keeps the two charts' rapidities apart at the pole. In the fold calculus the logarithm has no `iπ`: Euler's formula `ρ = exp(Θ/2)` holds
+in the fold plane with `Θ ∈ ζ_nK` and no `2πi` ambiguity, because the roots of unity are torsion and the log of torsion is zero. That is why the
+2-adic angle of the doubled rotation is single-valued, why the two zero zones glue seamlessly, and why the excess is one number, the depth of
+the rapidity beyond one turn, rather than a branch choice. The missing theorem is that this rapidity never exceeds two turns plus a constant
+(§77), i.e. that the Mercator coordinate of the configuration's Pell rotation stays within one strip of the map.
+
+The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
