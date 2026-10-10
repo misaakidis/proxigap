@@ -4455,5 +4455,44 @@ budget to within a turn, leaving the odd share, where the prize prime lives, to 
 
 The prize is not proved.
 
+## 101. The squares are the perpendicular axes wrapped inside one another: squaring is the fold, rung by rung `[P]` / `[T]` harness `o026iq` / `[D]`
+
+**Intuition.** Yes. Squaring a point of the circle doubles its angle, so it wraps the circle twice around itself: antipodes become one point, the
+`2^{k+1}`-gon lands two-to-one on the `2^k`-gon. Under that wrap the two perpendicular axes `{±1}` and `{±i}` land on the two *points* `1` and `−1` of a
+single axis, and the two diagonals (the odd eighth roots) land on the perpendicular axis `{±i}`. So the hole square of §40 at one rung is the
+axes-plus-diagonals of the next rung folded inside it, and the two holes `±1` are the square folded once more. The squares of the tower are
+nested wrappings: **every rung is the previous one wrapped twice, axes into points, diagonals into axes.** In the fold plane this is literal: the
+perpendicular axis is the parallel one times a square root of the plane's `−1`, and squaring sends it back to the parallel axis with that twist. `[D]`
+
+**On the circle** `[P]` (claim 1). `z ↦ z²` maps the `2m`-gon onto the `m`-gon two-to-one with `z` and `−z` identified; `(±1)² = 1`, `(±i)² = −1`, and the
+odd eighth roots square to `±i`. The hole square `μ₄` is the image of `μ₈`, and the two holes `μ₂` the image of `μ₄`: the squares are the squares.
+
+**In the fold plane** `[P]`/`[T]` (claim 2). `L = K(ζ_n)` with `ζ_n² = d`, the plane's `−1`: the perpendicular axis `ζ_n K` squares into the parallel axis,
+`(ζ_n D)² = dD²`, and for `Z = T + ζ_n D`
+
+    Z² = (T² + dD²) + ζ_n·(2TD),        N(Z) = T² − (ζ_n D)²,
+
+exactly as `|x + iy|² = x² − (iy)²` with `ζ_n` for `i` and `d` for `−1`. The squares of *both* axes land on the parallel axis and their product on the
+perpendicular one: squaring interleaves the axes, which is the doubled angle of §75 and the second glue of §99 (`T² + dD² ↔ cos 2φ`, `2TD ↔ sin 2φ`).
+Checked exactly on five certificates at level `64`.
+
+**The rungs wrap to one turn** `[P]`/`[T]` (claim 3). With `π = ζ_{2n} − 1` the uniformizer of a rung, `π² = (ζ_n − 1) − 2π`, so
+
+    v(π² − (ζ_n − 1)) = n + 1:
+
+**the square of a rung's uniformizer is the next rung's uniformizer up to one turn and a tick**, for `n = 8 … 128`. Likewise `(1 + π)² = 1 + π² + 2π`:
+squaring a 1-unit moves digit `j` to digit `2j` up to a turn, the Pascal digit matrix `u ↦ u² + 2u` of §76. This is the arithmetic form of "wrapped
+inside one another": the rungs of the tower are the successive squares, each exact to a turn, and the turn is the `2` of `2π` and `2TD`.
+
+**An accident is a perpendicular vector** `[T]` (claim 4). On the same certificates `v(T) − v(D) = excess > 0`: the vector hugs the perpendicular
+axis. Its square has perpendicular component `2TD` deeper than the parallel component `T² + dD²` by exactly `n + excess`, and its fourth power by
+`2n + excess` (§75): **after one squaring the accident sits on the parallel axis, and every further squaring buries it one turn deeper.** The fold
+hides the accident, which is why the lighthouse of §67 sees it only through the remainder and why fold invariance of the excess holds except at the
+caps: the square has folded the perpendicular axis into the parallel one.
+
+**Reading** `[D]`. The squares are the fold. The hole square is the next rung wrapped twice; the plane's `−1` is the square of the perpendicular unit;
+the uniformizers square into one another to a turn; and the accident, a vector along the perpendicular axis, is the one thing the square cannot
+show, because the square puts both axes on one line. The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
