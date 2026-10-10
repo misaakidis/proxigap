@@ -5928,5 +5928,46 @@ The mechanism says *what* an accident is, a coincidence of windows, and *where* 
 trees of `N` points on a `2^M`-clock cannot coincide across more than a turn of windows, and that is the statement the prize is about. The prize is not
 proved.
 
+## 137. The line in the tan–cot plot: the diagonal is the null line of the Pell form, the Pell norm of the Pell product is the fold, and the primes of Pell form `[P]` / `[T]` / `[D]` harness `o026ka`
+
+**The user's intuition.** The accident zone of the glued plot sits along a line; is it a zeta-and-primes property, divisibility by a "cosmological prime of
+Pell form" that we treat as infinity, and what is its trigonometry? **Answer.** Two lines appear in the plot: the hole/pole axis, where the accident zone
+`{|tan θ| < 2^{−k}}` of §91 lives, and the diagonal `tan θ = ±1`, the glue line of §§96, 99. The diagonal is the Pell line: it is the null line of the Pell
+form `2 − η²`, it folds to the hole, the certificate's archimedean maximum sits on it (§126), and its arithmetic is the arithmetic of `√2`. The
+"cosmological prime" the Pell form meets is `2` itself, and the only other place is infinity. `[D]`
+
+**The diagonal is the null line of the Pell form** `[P]` (claim 1). With `η = 2cos θ`,
+
+`2 − η² = (√2 − η)(√2 + η) = −η_{2θ} = −2cos 2θ`:
+
+the Pell form in `η` vanishes exactly where `η = ±√2`, i.e. `tan θ = ±1`, the diagonal, and equals minus the folded cosine, so **the diagonal is the preimage of
+the hole under one fold** (`cos 2θ = 0`). Its trigonometry is the half-angle formula read backwards: `tan θ = ±1 ⟺ cos 2θ = 0`. On the clock `√2 = η_{n/4}`
+exactly, with `v(η_{n/4}) = v(ξ_{n/4}) = n/2`: both legs of the diagonal point are half a turn deep and their ratio, the tangent, is a unit. The diagonal is the
+fixed line of the inverse flip (§96), the AM–GM equality line of §99, and the only line of the dihedral square that the fold plane's metric does not
+preserve (§135).
+
+**The Pell norm of the Pell product is the fold** `[P]`/`[T]` (claim 2). The Pell product `P(√2) = ∏_k(√2 − η_k)` (peer §116, the collapsed certificate's
+factor) has Pell norm
+
+`P(√2)·P(−√2) = ∏_k (η_k² − 2) = ∏_k η_{2k}`,
+
+the product of the folded cosines, exactly: each `η_{2k} = 2cos(2πk/n)` has depth exactly `4` (one `K`-digit, the "ASCII" of §107), so the Pell norm has depth
+`4N` and absolute norm exactly `2^{4N}`, **with no odd part at all**. The Pell form `x² − 2y²` evaluated on the certificate's Pell coordinates meets one prime
+only, `2`: that is the "cosmological prime of Pell form", and it is the clock's own prime, not a large one. The archimedean side of the same object is §126:
+`|Φ_N|` is maximal where `P(√2) = 0`, all points on the diagonal.
+
+**The subharmonic tangents are units** `[T]` (claim 3). At `θ = π/2^j` both legs have depth `n/2^{j−1}` and the tangent is a unit; `tan(π/8) = √2 − 1` is the Pell
+unit (`x² − 2y² = −1`, norm `1` in the clock's field), `cot(π/8) = 1 + √2` the fundamental unit whose logarithm is `√2·L(1, χ₈)` (§93). So the accident zone
+near the hole is cut, octave by octave, by unit tangents: archimedean they shrink like `2^{−j}` (one bit per octave), 2-adically they are all units. **The
+line of the accident zone is archimedean-only**: the 2-adic side of the tan–cot plot is flat, as the windings were (§102), and the depth of an accident is
+not where the point sits on the plot but how the digit windows of the configuration coincide (§136).
+
+**The primes of Pell form and infinity** `[P]` (claim 4). An odd prime is of Pell form `x² − 2y²` iff `p ≡ ±1 mod 8` iff `√2 ∈ F_p` iff the diagonal line exists in
+`F_p`; every prize prime (`≡ 1 mod 2^M`, `M ≥ 3`) is one, so the diagonal, the Pell unit and the collapsed maximum all reduce mod `p` (§128). The zeta function
+behind the line is the Dedekind zeta of `Q(√2)`, `ζ(s)L(s, χ₈)`, whose value at `1` is the logarithm of `cot(π/8)` (§93): the line's "zeta property" is the
+class number formula of the Pell field, and its "prime" is `2`, ramified in `Q(√2)` as in the whole tower. What is treated as infinity is the archimedean place,
+where the certificate's size is the collapsed-diagonal value `2^{4N}c_N` and the product formula pays it out to the finite primes (§100). The prize is not
+proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
