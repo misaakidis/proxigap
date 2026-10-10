@@ -4494,5 +4494,47 @@ caps: the square has folded the perpendicular axis into the parallel one.
 the uniformizers square into one another to a turn; and the accident, a vector along the perpendicular axis, is the one thing the square cannot
 show, because the square puts both axes on one line. The prize is not proved.
 
+## 102. FFT winding and the center of gravity of the polygon: the windings are flat 2-adically, octaves square into one another to a turn, and the nearly saturated polygon's center is the missing point `[P]` / `[T]` harness `o026ir` / `[D]`
+
+**Intuition.** FFT winding is the picture of the Fourier transform in which the signal is wrapped around the circle at frequency `m` and the
+coefficient is read off as the *center of gravity* of the wrapped curve. Our signal is a polygon, `N` unit masses at `ζ_{2n}^{k_i}`. Winding at
+frequency `m` sends each mass to `ζ^{mk_i}`, and the center of gravity of the wound polygon is
+
+`c_m = p_m / N`,   `p_m = Σ_i ζ^{m k_i}`,
+
+the `m`-th power sum, which is the DFT of the polygon's indicator. The octaves `m = 2^j` are the folds: the center of gravity of the `j`-times
+folded polygon. Newton's identities write the Pell coordinates `e_1, …, e_N` as polynomials in `p_1, …, p_N` (claim 1): **the certificate sees
+only the first `N` windings**, the subharmonics up to `N`, and everything about the polygon's higher windings is redundant. `[D]`/`[P]`
+
+**The 2-adic FFT of a chiral polygon is flat** `[P]`/`[T]` (claim 2). For odd `N`, every winding `p_m` is a sum of an odd number of units of the fold
+plane, hence a unit: `v(p_m) = 0` for every `m` (all `2n − 1` frequencies, ten polygons at level `64`). Archimedean, no winding ever vanishes
+either: a vanishing sum of `2`-power roots of unity is a sum of antipodal pairs (Lam–Leung), impossible for an odd number of points (sampled
+minimum `|p_m| = 0.24`). And the spectrum is antiperiodic, `p_{m+n} = −p_m`, the quarter-turn antiperiodicity of §89. **So no single winding is ever
+deep; the depth of the certificate is entirely the interference between windings**, the determinant of the moment tensor of §87: a Gram matrix
+of windings whose entries are all units and whose determinant is not.
+
+**Across octaves the centers square into one another to a turn** `[P]`/`[T]` (claim 3). `p_{2m} − p_m² = −2 e_2(wound polygon)`, so
+
+`v(p_{2m} − p_m²) = n + v(e_2(ζ^{mk}))`:
+
+exactly one turn when `C(N, 2)` is odd (`N = 7`: `630/630` cases), more than a turn when it is even (`N = 5`, every case). The center of gravity
+of the folded polygon is the square of the unfolded one, modulo a turn: the Frobenius digit map of §101 read on the spectrum. The sign of the
+correction is the `2` of `2e_2`, the same turn as in `2TD` and `2π`.
+
+**The octave track, and the missing point** `[P]`/`[T]` (claim 4). Write `2n = 2^M`. The lift of a point (`k` versus `k + n/2`) changes `ζ^{2^j k}` by
+`ζ^{2^{j−1} n} = (−1)^{2^{j−1}}`, so the lifts matter at `j = 0, 1` and **stop mattering from the second octave on**. The saturated polygon, one point
+in each of the `n/8` classes, is balanced at every octave `j ≥ 2` (its wound points fill a coset of a subgroup). Hence for `N = n/8 − 1`, seven of
+eight classes at level `64` or fifteen of sixteen at level `128`, the centre of gravity at every octave `2 ≤ j ≤ M − 3` is **exactly `1/N` in
+modulus: minus the missing point.** At `j = M − 3` the points sit at `±ζ_8` and the center is `(n_1 − n_5)/N = ±1/N`; at `j = M − 2` all points coincide
+at `i` and at `j = M − 1` at `−1`, `|c| = 1`: the chirality `k ≡ 1 mod 4` is the statement that the polygon winds to the single point `i` two octaves
+before the end. The first two octaves carry the lifts, the middle octaves carry the complement of the configuration, the last two carry only the
+chirality.
+
+**Reading** `[D]`. The windings are the centers of gravity, the octaves are the folds, and three facts organise them: flat 2-adically for odd `N`
+(no winding is an accident), squares of each other to one turn across octaves (the Frobenius), and a complement principle from the second octave
+on (the center of the wound polygon is minus the center of what is missing, lifts forgotten). The certificate's depth is none of these; it is the
+determinant of the first `N` windings, and the question of the prize is how deep a Gram determinant of flat windings can be. The prize is not
+proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
