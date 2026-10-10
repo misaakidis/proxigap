@@ -6249,5 +6249,49 @@ plane is the quantity to bound. The prime `p` plays no part in this: it only tru
 charts and their glue, the mechanism, and the census of all seven-point configurations at level `64` with the two lemmas (S), (U) exhaustive there and sampled at
 `128`. Not settled: the two lemmas as theorems, uniformity in `N`, and nonvanishing beyond the census. The prize is not proved.
 
+## 146. Handoff: the most promising directions, ranked, with first steps and the dead ends to avoid `[D]` (anchors re-checked by `o026jz`)
+
+**State.** Framework §§96–145 (this session) and §§94–95, 105–112, 114, 116–117, 119, 121, 123, 125, 127, 130 (the peer, with §131 pending its level-128 census)
+reduce the core (Core₂)/(Refl,4) to two lemmas about seeds plus uniformity in `N`: **(S)** `v(Σ_S Vand(η_S)) ≤ E_min + n` for seven points (skeleton `≤ n − 20`;
+exhaustive at `64`, equality on three Galois classes; `16` to spare at `128`; `3n/4 − 4` along dilations; per `N`, `19n/16` for nine), and **(U)** the lifts add at most
+`4 + n` (exhaustive at `64`, a quarter turn at `128`). Nonvanishing follows from any depth bound; uniformity in `N` is untouched.
+
+**Directions, most promising first.**
+
+1. **(S) as a 2-adic Carathéodory–Toeplitz theorem.** The honest moment determinant `det T₅ = Σ_S |Vand(x_S)|²` (§142) is archimedeanly positive and 2-adically
+   at least as deep as twice the skeleton, with equality generically. Its 2-adic Jordan decomposition has paired invariant factors `(0, a, a, b, b)` (§107), `a` a
+   pair-sum quantity and `b` the shape's hyperbolic plane. *First step*: tabulate `(a, b)` of `T₅` over the `25` profiles at `64` and the `207` shapes at `128`, conjecture
+   `b ≤ E_min + (n − 20)/…` in closed form, and prove it from the sum-of-squares structure `q(v) ≡ L(v)² mod 2` on the kernel of `L`. This bounds the skeleton from
+   above without touching the quarter turn.
+2. **The `F₂[t]` identity for content events, then the carry.** The committee sum mod `2` is an explicit signed sum of products of geometric-series units
+   `Γ_m(x)^{2^v}` (§143). *First step*: prove that it vanishes identically iff the word has two antipodal bit-pairs with even count at the cheapest position and, for
+   two pairs, equal parity (§§120, 122), by Lucas on the digit windows; then bound the carry `S₁/4 mod 2` through the Davis–Webb window rule (§129), where §122 found
+   the maximal carry exactly `20` ticks below the cheapest parity polynomial. This is (S) at level `64` as a finite identity, and the dilation Frobenius carries it up.
+3. **The dilation induction, made a theorem.** Skeleton`(2k − 1) = 2·skeleton(k) + {0, 4}` and `v(G_{2n}(2k − 1)) = 2v(G_n(k)) − 4N` (§§103, 107) are the Frobenius
+   `t ↦ t²` on the parity polynomial plus the fixed four ticks per point. *First step*: prove them from §143's formula (every factor `x^a − 1 ↦ x^{2a} − 1` squares mod
+   `2`, the `x^{−1}` per point is the `−4N`). With level invariance (§103) and the fold-death clock (§§132, 140) this reduces every level to seeds at birth (peer §108)
+   and makes the shape tables at `64` and `128` the whole finite content.
+4. **(U) through the orientation word.** The lift bits are a second word; the tie is the orientation parity of two same-class pairs (peer §110), the lift degrees double
+   per layer (peer §111), the unit part is `0` on byte-aligned skeletons and `8(m + ½)` otherwise (§§113, 135), and the chain cancels by at most `n/2 − 8` per link
+   (peer §§121, 125). *First step*: prove `u = 0` when the skeleton is `0 mod 8` from the parity law (the padding is forced only at a half-byte), then bound the chain to
+   three links from the five-point odd-part lemma (peer §114). This is the peer's track; the census gives the exact targets (`u ≤ 68` at `64`, `≤ 36` at `128`).
+5. **The closed form of the skeleton on words.** At `64` the skeleton is a function of the dyadic profile and parity pattern (§139), and the only harmonic it reads is
+   the half-turn (§§139–141). *First step*: fit the same function on the peer's level-`128` tables, find the rule in terms of (pairs at each dyadic distance, parity split
+   of the singles), and derive the `(N, n)` law of the maximum (`3n/4 − 4` at seven, `19n/16` at nine): the conjecture of §145, that the free points beyond the pairs
+   decide how many octaves the near-identity survives, is testable there.
+6. **The pair-sum normalisation by induction on `N`.** The visibility bound `v(G) ≤ n + P_all + 20` is exact at five points and has slack `≥ 66` at `64` (§104); removing one
+   point removes `N − 1` pair energies. *First step*: the one-variable Hasse-jet form of the five-point lemma (peer §121 idea 5), aiming at a step that loses at
+   most the removed point's chords. This is the only route in sight to uniformity in `N`.
+7. **Nonvanishing and the prime: nothing to do separately.** Any depth bound gives `G ≠ 0`; the torsion-coset route is ineffective (§126); the prize prime only
+   truncates and its accidents are fair darts in dihedral orbits of eight (§§128, 134). The counting half `ε*` is the peer's Boolean-function picture (§§109, 111).
+
+**Dead ends, to save others the time.** Linear statistics of the tree (peer §94, §141: the skeleton is high-degree); first-order expansion in the chord deviations
+(§124, fails at the maximum); two-committee or Galois-pair mechanisms (§104); archimedean or maximum-modulus bounds (§126, `28n`); effective Laurent (§126);
+the diagonal as the locus of accidents (§138); periodicity of the depth along the fold (§132: geometric, not periodic); a direct bridge between the pair gradient
+and the carry (§124 addendum).
+
+**Where the finite objects are.** `experiments/o026il … o026ki` (this session) and `o026ij … o026jt` (peer); scratch censuses in the session scratchpad are regenerable
+from the named scripts; the shape and lift tables at `64` are exhaustive, at `128` the peer's §131 will hold them. The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
