@@ -4322,5 +4322,49 @@ loses at most a constant plus the energy**, an effective positivity in a plane w
 have no zeros and flat depth across octaves; and the prize's content is the positivity Weil's criterion would give for free archimedeanly and the
 fold plane withholds. The prize is not proved.
 
+## 98. The area of interest and fair darts: accidents are not darts in the fold plane, the dart is the unit part on a deterministic skeleton, and the tail thins by four per octave `[P]` / `[T]` / `[M]` harness `o026in` / `[D]`
+
+**Intuition.** A fair dart is a point thrown uniformly into the fold plane. Every extra digit of agreement halves the area, so if accidents were fair
+darts the number of configurations with excess at least `e` would halve at every digit. The parity law allows only every other digit, so the fair
+prediction is one bit per `8` ticks, the tail rate §82 measured. The question is whether the census is fair, where it is not, and where the counts
+converge. `[D]`
+
+**The area of interest** `[P]`. The accident of excess `e` is the event that the certificate's vector lies within `e` ticks of the anti-certificate's
+axis, `v(T) − v(D) ≥ e` (§55, §96). For independent uniform legs on a line with residue field `F₂` the Haar measure of that cross is
+`Σ_j 2^{−j−1}·2^{−j−e} = (2/3)·2^{−e}` per digit: the region is a cross around the axes of thickness `2^{−e}`, and its area is linear in the threshold, as the
+angular measure of the archimedean accident zone is (§91), while the area *under the tangent* was quadratic. Fair darts simulated in the channel
+field `K` (`π_K = 4` ticks): the sum of an even number of random units has depth `0` or `4 mod 8` and loses one bit per `4` ticks; on the
+conjugation-twisted line `κx = −x/d` (§66) the depth is `4 mod 8` only and loses one bit per `8` ticks, `P(v ≥ 4 + 8j) = 2^{−j}` to within `0.02` on
+`20,000` darts (claim 1). So the fair-dart law the parity law permits is **one bit per eight ticks on the twisted line**.
+
+**The census** `[T]` (claims 2–4; excess `= v(G) − 4N − n − E_min`; level `32` exhaustive, `1,024`; level `64` `20,000` random; level `128` `3,000`; nine points at
+`64` `3,000`). Three things the darts do not predict:
+
+1. *The floor is a law, not a dart.* Every configuration with an odd number of cheapest committees has excess exactly `0`, every one with an even
+   number has excess at least `8`, without exception in all four censuses (`31%`, `38%`, `27%` odd at `64`, `128`, nine points). The bottom of the
+   distribution is the tier law of §79, deterministic.
+2. *The body is bumpy and heavy.* At level `64` the counts at excess `8, 16, …` are `2698, 6117, 2351, 991, 446, 802, 96, 170, 140, 5, 0, 2, 1, 2`: peaks at
+   `16` and `48`, then a **cliff after `72 = n + 8`**, beyond which lie `10` of `20,000`. At level `128`: `277, 618, 286, 244, 129, 150, 70, 50, 18, 16, 3, 8, 2, 1, 0, 1`
+   up to `128`, no cliff within one turn in `3,000` draws, decaying by about one bit per `12` ticks, slower than fair darts. The bumps are the
+   peer's §94: the skeleton depends only on the shape of the binary tree of the class set, so the body is the combinatorial distribution of
+   shapes, not a random depth.
+3. *The dart is the unit part.* With the skeleton `excess′` of the Cauchy–Binet determinant (§87), `u = excess − excess′` is `0` in `534/600` at level `64`
+   and `282/300` at level `128`, and otherwise in `{4, 12, 20, 28}` (in the full `3,000`: up to `52`, counts `133, 78, 20, 29, 1, 1`), always `4 mod 8`: the parity
+   law lives in `u`, and `u` decays by roughly a half per `8` ticks, as a fair dart on the twisted line should, with a cliff near half a turn. **The
+   excess is a deterministic skeleton plus a fair dart of a few digits**, and the dart is thrown only at ties (claim 5).
+
+**Where the counts converge** `[M]` (claim 4). Relative to the turn the tail thins with the level: `P(excess ≥ n/2) = 2655/20000 = 0.13` at `64` and
+`99/3000 = 0.033` at `128`, a factor four per octave; `P(excess ≥ n) = 320/20000 = 0.016` at `64` and `1/3000` at `128`. A fair-dart model is
+level-independent; the census is not. As the level grows, the fraction of configurations whose accident reaches a fixed fraction of a turn
+converges to zero, roughly as `4^{−octave}`: the deep accidents are a vanishing fraction, but the statement the prize needs is about the maximum,
+not the fraction, and the maximum in these samples sits at one turn (`112 = n + 48` at `64`, `128 = n` at `128`), where §88 placed it.
+
+**Reading** `[D]`. The area of interest is a thin cross of measure `(2/3)2^{−e}` around the axes; fair darts into it would give one bit per eight
+ticks, and that law does hold, but only for the unit part `u` on top of a skeleton that is a deterministic function of the tree shape. The
+accident is therefore mostly *shape*, read off a `5 × 5` determinant of moments, plus a dart of at most a few digits thrown when tiers tie.
+The prize's bound splits accordingly: a combinatorial bound on the skeleton over shapes (the peer finds it crossing one turn for nine
+points) and a bound on the dart, which by the no-small-rotations lemma (§91) can only be at the boundary or beyond a turn. The prize is
+not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
