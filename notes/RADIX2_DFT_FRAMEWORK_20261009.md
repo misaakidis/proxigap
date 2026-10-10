@@ -3252,5 +3252,58 @@ structure, if it holds, is a statement about the configuration, like the committ
 
 The prize is not proved.
 
+## 73. Connecting holes and poles: the chart-independent function of the slope is the fold, the Weierstrass substitution `[P]` / `[T]` harness `o026hn` / `[D]`
+
+**The definition.** Tangent and cotangent are the two charts of the slope circle `P¹`, exchanged by inversion `t ↦ 1/t` (§53). A function of
+the slope that *does not know which chart it was written in* must be invariant under inversion, and the simplest one is the harmonic mean
+
+`Φ(t) = 2/(t + 1/t) = 2t/(1 + t²)`, with companion `Ψ(t) = (1/t − t)/(1/t + t) = (1 − t²)/(1 + t²)`.
+
+Then `Φ(tan θ) = 2/(tan θ + cot θ) = sin 2θ` and `Ψ(tan θ) = cos 2θ`: **the chart-independent function of the slope is the doubled angle, the
+Weierstrass substitution, i.e. the fold.** It is continuous through the holes `t = ±1` (where tangent and cotangent were glued in §70), which
+become its maxima `±1`, and through the poles and zeros `t = ∞, 0`, which become its zeros: holes and poles are connected by one smooth
+periodic function, and that function is one octave of time. Applied to the glued wave `W` of §70,
+
+`2W/(1 + W²) = sin 2θ` exactly `[P]`/`[T]` (claim 1),
+
+whichever chart `W` is using at the moment: the corner of `W` at the hole becomes a smooth maximum, and all the overtones `m ≥ 3` of `W` (the Leibniz
+deficits) disappear. The fold is the nonlinear projection of the glued wave onto its fundamental. (The rational parametrisation of the circle by
+the slope, `(cos 2θ, sin 2θ) = ((1 − t²)/(1 + t²), 2t/(1 + t²))`, is also the source of the Pythagorean triples: the fold of a rational slope is a
+rational point of the circle.)
+
+**2-adically the chiral slope is on the light cone, not at the hole** `[P]`/`[T]` (claim 2). For the point `x = ζ^k`,
+`tan θ − i = −2i·x²/(x² + 1)`, so
+
+`v(tan θ − i) = n − v(x − i) − v(x + i)`,
+
+one turn minus the two chords of the point to the quarter-turn points. For a chiral point both chords are one tick, so `v(tan θ_k − i) = n − 2`:
+the chiral slope sits on the light cone `t = ±i` (the poles of the arctangent chart, §41) **to within two ticks of a full turn**, while it is only
+one click from the holes `±1` (§72). The hierarchy of 2-adic closeness is: light cone (one turn minus two ticks) ≫ hole (one click) ≫ the sign
+(one turn, where `1` and `−1` separate). So the "continuous connection of holes and poles" is, 2-adically, almost all pole: the chiral points live
+on the light cone, and the fold reads them there.
+
+**The fold's sine is the spectator weight** `[P]`/`[T]` (claim 3). `2 sin 2θ_k = −i(x_k² − x_k^{−2})`, the spectator weight of the committee expansion
+(§58), of depth exactly `4`: the two chords to `±i`, each one tick, doubled by the fold; and `2 cos 2θ_k = η(x_k²)`, the folded real coordinate. So
+`Φ` is not an analogy: evaluated on the configuration it is the object the certificate is made of, and `v(Φ) = 4 − n` (the `1/2` costs a turn) is
+why each spectator contributes `4` to the floor.
+
+**In the fold plane: the connecting function measures the accident** `[P]`/`[T]` (claim 4). For `Z = T + ζ_n D` (certificate `T`, anti-certificate `D`,
+plane's `−1 = d`, §54) the doubled angle has `sin 2φ = 2TD/(T² − dD²) = 2TD/N(Z)`, and
+
+`v(sin 2φ) = n + (v(T) − w̃) + (v(D) − w̃)`:
+
+**one turn plus the excesses of both legs over the tie.** The smooth connection of the two legs through the hypotenuse (§55's `sec·csc = 2/sin 2φ`)
+is deep exactly when one leg is, and the accident at one rung (`cot φ → 0`) is the doubled angle near `π` at the next (§62). Equivalently the
+folded Pell vector `Z²` is nearly real (odd channel `2TD` deep) exactly at an accident: the fold sends the right angle to the axis, as it sends
+the holes of the circle to the axes (§44).
+
+**Summary** `[D]`. One function, `Φ(t) = 2t/(1 + t²)`, connects holes and poles over tangent and cotangent; it is the fold, one octave of time,
+the Weierstrass substitution, the spectator weight when evaluated on the points, and the doubled fold-plane angle whose sine's depth is one turn
+plus the excess. The glued wave of §70 is its level-`n` shadow with corners; one fold later the corners are gone. **Status of `R`** `[T]`: the symbolic
+computation of §69 has finished for all four `c ∈ {±1, ±i}`: `G² − 2c·G_f` is never divisible by `4` as a polynomial in `η_i, ξ_i`, so the fold
+congruence of §67 is arithmetic (true at the roots of unity), not a polynomial identity, as recorded in §72.
+
+The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
