@@ -5570,5 +5570,50 @@ would imply and the trivial one assumes. Nonvanishing has its own route: by Laur
 set of `Φ_N` lie in finitely many torsion cosets, and §116 exhibits the antipodal-pair families as cosets of exact zeros; an effective version
 would give nonvanishing at every level beyond a computable one. **The prize is not proved.**
 
+## 126. The trivial uniform bound and the nonvanishing route: the maximum modulus sits at the collapsed diagonal and gives excess ≤ αn for free once G ≠ 0; the torsion-coset status, with coincidences struck from the zero families `[P]` / `[T]` / `[X]` / `[D]` harness `o026jp`
+
+**Intuition.** The peer's §127 observes that the certificate is one Laurent polynomial `Φ_N` for all levels, so its archimedean maximum on the torus does
+not depend on the level, and the product formula then bounds the depth of any *nonzero* certificate by a fixed multiple of the level. This section
+finds where that maximum sits, records the bound, and sets next to it the campaign's status on nonvanishing itself, the torsion-coset route of §24,
+sharpened by §116's identification of the structural cosets and corrected on one point. The point is what the frontier lemmas are really about:
+not the shape `excess ≤ αn`, which is free, but nonvanishing and the constant. `[D]`
+
+**The maximum is the collapsed diagonal** `[T]` (claim 1). The supremum of `|Φ_N|` on the torus is attained at the completely collapsed configuration
+with every point at `ζ₈`, the diagonal angle `π/4` of the dihedral fold (§96, `tan = 1`), where the Pell product `P(√2) = ∏(√2 − η_k)` vanishes. There
+the certificate is a rational integer, exactly
+
+`Φ₅ = −2^{20}`,  `Φ₇ = −3·2^{27}`,  `Φ₉ = −5·2^{34}`,  `Φ₁₁ = −25·2^{39}`
+
+(`2^{20.00}, 2^{28.58}, 2^{36.32}`, the peer's numerical suprema), with random torus points and refinement staying below. At the other dihedral fixed
+point, every point at the hole `i`, the certificate vanishes. So the archimedean size of the certificate is governed by the dihedral geometry of §96:
+largest where all points sit on the diagonal, zero where they all sit at the hole.
+
+**The bound** `[P]` (claim 1). Since a tick of `G` is a bit of its norm (§100) and `|Norm G| = ∏_σ|σG| ≤ sup^n` over the `n` conjugates,
+
+`G ≠ 0  ⟹  v(G) ≤ n·log₂ sup|Φ_N|`,  i.e.  `excess ≤ (log₂ sup − 1)·n − 4N − E_min`,
+
+with `α = log₂ sup − 1 ≈ 19, 27.6, 35.3` for `N = 5, 7, 9`, against the true `3n/4 − 4` plus a unit part (§§103, 122). **The depth bound in the form
+`excess ≤ αn` is a theorem for every `α ≥ 28` (seven points) as soon as `G ≠ 0`**, at every level; the content of the frontier lemmas (S), (U) is the
+constant, and before that nonvanishing itself. The slack between `28n` and the true `n`-ish is where all the 2-adic structure of this note lives:
+the archimedean sizes of the conjugates are spent on odd primes (§§90, 100), and the maximum modulus cannot see which.
+
+**Nonvanishing: the torsion-coset route, and a correction** `[P]` classical / `[T]` (claim 2) / `[X]` / `[D]`. The campaign's position (framework §24, the
+toolkit's Diophantine item, fold calculus §XII): the admissible configurations are torsion points of `2`-power order on the torus, `G = 0` means the
+point lies on the hypersurface `V(Φ_N)`, and Laurent's theorem (Lang's conjecture for tori) says the torsion points of `V(Φ_N)` lie in finitely many
+torsion cosets of subtori contained in it; the core statement is that these cosets are exactly the inadmissible families and there are no isolated
+torsion zeros of `2`-power order beyond a bounded level, *uniformly in `N`*. **Correction `[X]` to §24's list**: coincidences `x_a = x_b` are inadmissible
+but they are *not* zeros of `Φ_N`: five points with a repeated point, seven points with one or two repeats all give a nonzero certificate (`20/20`
+each). The structural zero families identified by §116 are the antipodal ones, checked here: `G_N(x, −x, rest) = −(2 − η²)²G_{N−2}(rest)`, so `{x_b = −x_a}`
+lies in `V(Φ₅)` (`G₃ ≡ 0`), two antipodal pairs lie in `V(Φ₇)`, and one antipodal pair with five generic points gives a *nonzero* `G₇` (`20/20`). For a
+fixed `N` the route is: an effective form of Laurent (bounds of Beukers–Smyth type for curves, Aliev–Smyth for hypersurfaces, on the order of isolated
+torsion points in terms of degree and dimension) gives a computable level beyond which every torsion zero lies in a positive-dimensional coset, and a
+finite algebraic check that the positive-dimensional cosets in `V(Φ_N)` are the antipodal families then gives `G ≠ 0` on admissible configurations at
+all higher levels; below that level the census decides (it has, at `64` and `128`, for seven points). What this does not give is uniformity in `N`: the
+effective bounds grow with the number of terms of `Φ_N`, and the prize's `N ≤ n/4` grows with the level, the Zilber–Pink frontier of the toolkit. `[D]`
+
+**Reading** `[D]`. Three statements, in decreasing freedom: `excess ≤ 28n` once `G ≠ 0` (free); `G ≠ 0` for each fixed `N` beyond a computable level (a
+route, not executed: Laurent made effective plus one finite check of cosets, now known to be the antipodal families); and the constant, which is (S)
+and (U). The prize needs all three uniformly in `N`. The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
