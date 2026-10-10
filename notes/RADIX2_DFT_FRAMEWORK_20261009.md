@@ -3911,5 +3911,34 @@ classical calculus of moments can be brought in.
 
 The prize is not proved.
 
+## 88. The skeleton stays within one turn; the defect is not the ties; the accident is not in a minor `[T]` harness `o026id` / `[D]`
+
+**The unit-free skeleton never crosses the octave boundary** `[T]` (claim 1). The excess of the Cauchy–Binet determinant `D_5` (§87), the
+cancellation inside the committee sum of Vandermonde products with no units, is at most `92 = n − 36` over `1500` seven-point class sets at level
+`128` (and `≤ n − 16` in the harness's `500`), while the certificate's excess reaches `144 = n + 16` in the census and more in the collision direction.
+At level `64` the deep tail (certificate excess `96` to `112`) has skeleton excess exactly `44 = n − 20`. So **the Vandermonde skeleton stays inside
+the first turn; the crossing of the octave boundary (content excess `1`, §82) is carried entirely by the units `U_S` of the five-point
+certificates.** The two halves of the accident now have names: the *energy-and-parity* half, which is a determinant of power sums and stays
+within a turn; and the *unit* half, which is the antisymmetric non-polynomial factor of §59 and which alone reaches the second turn.
+
+**The defect is not the tie phenomenon** `[T]` (claim 2). Of the configurations at level `64` with `δ = excess − excess′ > 0`, at most one has two tier
+sums tied at the minimal depth (peer's §79); the rest have no tie. So `δ` is not the stacking of ties; it is the units' own cancellation inside
+a single tier, invisible to the skeleton. The tier decomposition and the skeleton decomposition cut the accident differently: tiers by energy,
+skeleton by units, and the deep tail is deep in the second cut.
+
+**The accident is not localised in a minor** `[T]` (claim 3). The `1 × 1` minor of the moment matrix is `N`, a unit; the `2 × 2` and `3 × 3` leading minors
+vary with the configuration without tracking the excess; and the step from the `4 × 4` to the `5 × 5` minor takes several values at the same
+excess. The near-degeneracy of the Gram matrix (§87) is a property of the whole `5 × 5` system, not of a sub-block: five committee directions
+almost dependent together, none of them pairwise.
+
+**Reading** `[D]`. The programme's bound now reads, for the skeleton: *a `5 × 5` determinant of mixed power sums of `N` roots of unity cancels by
+at most one turn beyond its energy floor* (data: `n − 20` to `n − 36`), a classical-looking statement about moments of a discrete measure on the
+circle that may be provable by the theory of orthogonal polynomials on `N` points, 2-adically; and, for the units: *the antisymmetric units of
+the five-point certificates, summed over a tier with their spectator weights, add at most one further turn plus a constant.* The second is the
+hard half, and §§76, 85 located it in the second-order terms of the Pell deviations. The two halves add: the observed `n + 16` is skeleton
+`≤ n − 20` plus units `≤ 36`-ish at level `64`, and the question of the constant is the question of the units.
+
+The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
