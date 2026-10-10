@@ -5537,5 +5537,38 @@ the first sum the floor (difference angles), and the excess governed by the sum 
 and by their half-turn bits (the ties, the unit part `u`). Every modulus `2^m ≤ 2n` contributes to both trees; the clock resolves them to
 `2n`, and the prize prime resolves `v_2(p − 1)` octaves of each (§106). **The prize is not proved.**
 
+## 127. The maximum modulus principle and the product formula: every nonzero certificate has depth at most a fixed multiple of the level, so the frontier lemmas are the constant and nonvanishing `[M]` / `[P]` / `[D]` harness `o026jq`
+
+**Intuition.** The user asked whether the maximum modulus principle applies to the harmonics. Archimedean: yes, trivially and usefully.
+The certificate is a fixed Laurent polynomial in the phasors, so its modulus on the torus has a maximum that does not depend on the level,
+and the product formula converts that maximum into a `2`-adic depth bound that is linear in the level: **a nonzero certificate can never
+be deeper than `n·log₂ sup|G|`.** This is the "sampling budget" of §106 made into an inequality. It is far from sharp (slope about `28` turns
+per level for seven points against `4.56` at level `64` and about `1` to `2` above), but it fixes what the frontier is: not whether the depth is
+`O(n)`, which is free once `G ≠ 0`, but the constant and, through the constant, nonvanishing itself. `2`-adically the principle has a different
+face: all clock points lie in one residue disc around `1`, so the Gauss norm gives only the trivial floor and the information is in the Newton
+polygon of the expansion around an exact zero, which is the tie chain of §123; and a zero-free disc has constant modulus, so a tie is the
+quarter-turn point coming close to a zero of the pair-breaking polynomial (a root-separation statement). `[D]`
+
+**The archimedean maximum** `[M]` (claim 1). `sup |G_N|` over configurations of `N` unit phasors with arbitrary angles is about `2^{20.0}`,
+`2^{28.6}`, `2^{36.3}` for `N = 5, 7, 9` (random sampling with local refinement); chiral clock configurations at level `64` reach `2^{19.8}`, `2^{26.8}`,
+`2^{32.8}`. Level-independent by construction.
+
+**The bound** `[P]` (claim 2). For `G ≠ 0`: `v_π(G) = v_2(N(G))` (§106), `|N(G)| = ∏_{a} |σ_a(G)| ≤ (sup |G|)^n` over the `n` conjugates (each a
+certificate of a rotated configuration), and `N(G)` is a nonzero integer, so
+
+    v(G) ≤ n·log₂ sup|G|,   excess ≤ (log₂ sup|G| − 1)·n − 4N − E_min,   at every level.
+
+Checked against the exhaustive level-`64` maximum (`292 ≤ 1829`) and random configurations at `64` and `128`.
+
+**The harmonics** `[P]` (claim 3). The windings `p_m = Σ x_i^m` satisfy `|p_m| ≤ N` with equality only at a collapsed configuration (all `x_i^m`
+equal): the archimedean face of the accident is collapse. `2`-adically every winding of an odd polygon is a unit (§102): the `2`-adic FFT is
+flat, and the maximum principle on the clock says nothing about the certificate's cancellation.
+
+**Reading** `[D]` (claim 4). The depth bound `excess ≤ α·n` is a theorem for every `α ≥ log₂ sup|G| − 1` as soon as `G ≠ 0`. So lemmas (S) and (U)
+of §121 are statements about the constant (`2` in the data, against `28`), and nonvanishing is the real core statement, which the sharp bound
+would imply and the trivial one assumes. Nonvanishing has its own route: by Laurent's theorem (§24) the torsion configurations in the zero
+set of `Φ_N` lie in finitely many torsion cosets, and §116 exhibits the antipodal-pair families as cosets of exact zeros; an effective version
+would give nonvanishing at every level beyond a computable one. **The prize is not proved.**
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
