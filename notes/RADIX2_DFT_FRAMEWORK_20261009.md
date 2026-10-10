@@ -3783,5 +3783,46 @@ the rapidity beyond one turn, rather than a branch choice. The missing theorem i
 
 The prize is not proved.
 
+## 85. A proof attempt by periodicities: the two Pell deviations are half-turn images up to the certificate, and what that leaves open `[P]` / `[T]` harness `o026hz` / `[D]`
+
+**The request** was to prove the missing theorem (the rapidity of the Pell rotation stays within two turns plus a constant, §§77, 84) from the
+periodicities, octaves and harmonics. **The proof is not achieved.** What the periodicities give is one more exact and clarifying identity,
+recorded here, and a sharper statement of the residue.
+
+**The harmonic form of a Pell angle.** Under the quarter turn a Pell coordinate `Q` splits into its two harmonic classes, `e ≡ 1` and `e ≡ 3 mod 4`,
+which are the two channels `A`, `ζ_nB` of `q = Q/ζ` (§47); the doubled Pell rotation is `q/σq = (A + ζ_nB)/(A − ζ_nB)`, the ratio of the sum and the
+difference of the two harmonic classes, and the Pell angle is its logarithm (§76). Since the two channels have equal depth and cancel by `2`
+(§76), the deviation `u = q/σq − 1 = 2ζ_nB/σq` has depth `n − 2`, one turn minus a tick-pair, for every Pell vector of the family.
+
+**The two deviations are half-turn images up to the certificate** `[P]`/`[T]` (claims 1, 2). With `u_j = q_j/σq_j − 1`,
+
+`u_1 + u_2 + 2 = 2T/(σq_1·σq̃_2)`, `u_2 − u_1 = 2ζ_nD/(σq_1·σq̃_2)`,
+
+exactly: the sum of the two deviations, shifted by the half turn's `−2`, is the certificate, and their difference is the anti-certificate. In the
+digit language of §80, where the half turn is the substitution `S: u ↦ −2 − u`,
+
+`u_2 = S(u_1) + 2T/(σq_1·σq̃_2)`:
+
+**the second Pell deviation is the half-turn image of the first, corrected by the certificate**, and the excess over the tie is the depth beyond one
+turn of that correction: `v(u_2 − S(u_1)) = n + exc_T`, `v(u_2 − u_1) = n + exc_D` (levels `32`, `64`, five and seven points, exact). This is the sharpest
+periodicity statement of the problem: the symmetry of period `2`, the sign, relates the two Pell vectors to one turn exactly (both deviations
+have depth `n − 2`, their first-order agreement is `v(2) = n` with no configuration dependence), and the certificate is the second-order
+failure of that symmetry. The first order of the deviations never sees the excess (the table of `o026hz`: `v(u_2 ± u_1) = n` whatever the excess);
+the excess is a cancellation *between orders* of the logarithm, which is the carry across a turn of §76.
+
+**What the octaves add** `[P]`. Each fold of the plane multiplies the rapidity by `2` and adds exactly one turn to the depth of `sin 2^jφ` while the
+cosine stays a unit (§75, from the parity law): the octave structure is exact and gives no cancellation. The fold of the *configuration* (§67) is a
+different operation: it preserves the excess except for the cap, so the rapidity's strip is decided at the birth level, and the harmonics of the
+certificate (`2 mod 4`, the cosecant of the doubled angle, §78) are the odd overtones that the fold does not reach.
+
+**What is proved and what is not** `[D]`. Proved: the two identities above; the parity (one of `exc_T`, `exc_D` is `0`, the other `4·odd`); the
+ramified bound `exc ≤ n − 12` (§§65, 66, 71); the octave step. Not proved: that `u_2 − S(u_1)` cannot be deeper than `2n + c`. In the language of
+this section the missing theorem reads: *the half-turn symmetry between the two Pell vectors can fail only by the certificate, and the certificate
+cannot be deeper than two turns plus a constant.* The first clause is the identity; the second is the prize. The periodicities localise the
+statement to the sign (period `2`), the sign is one digit from `1` in the fold plane (§65), and that one digit proved the ramified half; the split half
+needs the next digit, which is the configuration's, not the plane's.
+
+The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
