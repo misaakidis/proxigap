@@ -5201,5 +5201,32 @@ resolve one octave up. The seed bound of §108, the statement the induction over
 `8`, the sum `Σ_S Vand(η_S)` is at most about a turn deeper than its cheapest term*, and for the one orbit that breaks it at birth the excess is
 `skeleton 44 + padding + dart` (§113). The prize is not proved.
 
+## 119. A single lift moves the depth by at most one turn, and the four orientations of two quarter-turn pairs are the signed sums of four explicit parts `[T]` / `[D]` harness `o026ji`
+
+**Intuition.** Flip the top bit of one point. §112 says the flip acts through the odd part, which sits a turn below the certificate with a
+margin that is usually positive; when the margin is zero the flip can deepen the certificate, and the question is by how much. The answer in
+the data is: **by at most one turn**, and exactly one turn only on the orbit of §110. So the content bound of §109, which allows one turn
+above the floor's turns, is at level `64` the statement that one flip can spend the whole allowance, and no sequence of flips spends more. `[D]`
+
+**One turn per lift** `[T]` (claim 1). Over the exhaustive level-`64` tail of §94 (`194,560` seven-point configurations, `1,361,920` ordered
+adjacent-lift pairs), `|v(G(l)) − v(G(l ⊕ e_a))|` takes the values `0` (`1,132,032`), `8` (`49,664`), `16` (`98,304`), `24` (`73,728`), `32` (`4,096`),
+`48` (`2,048`), `56` (`1,024`), `64` (`1,024`), never more. The `1,024` changes of exactly one turn are the `228 ↔ 292` partners of the §110 orbit.
+Re-checked on the orbit's class set and on `12` random class sets with all `128` lifts. The peer's census (§115) has been asked to confirm it
+over all `1,464,320` certificates.
+
+**The four orientations** `[T]` (claim 2). For two quarter-turn pairs with partners `x′, y′`, the Walsh transform over the two orientation
+bits writes `G(l) = G_∅ ± G_{x′} ± G_{y′} ± G_{x′y′}`, `G_T` the part odd exactly in `T`. On the orbit's class set `(1, 5, 9, 17, 33, 37, 49)` with the
+same-class partners `33, 49`: `v(G_∅) = v(G_{x′y′}) = 188`, `v(G_{x′}) = v(G_{y′}) = 164`, and the orientations are `228, 276, 292, 228`; the two
+shallow orientations sum to depth `276`, as do the two deep ones. With the different-class partners `33, 37` all four parts are at `132` and the
+orientations `228, 228, 292, 284`. The deep tail with partners `49, 97` has parts `188, 164, 164, 188` and orientations `292, 228, 228, 276`. So a
+deep seed is a cancellation among four explicit parts whose depths are set by the class set, the deepest orientation reaching two turns above
+the shallowest part; the earlier reading "`G_∅ ≡ −G_{x′y′}`" is withdrawn.
+
+**Reading** `[D]`. One turn per lift, if proved, gives the seed bound at the native level up to one turn: the affine law of §111 puts the deep
+lifts in a half-cube, every deep lift is adjacent to a shallow one (the orientation partner of §117), and the shallow lifts obey the content
+bound by the fold (§116, one-pair inheritance) or by the margin (§112). The proof would have to show that `G − G^{(a)}` and `G` cannot cancel
+beyond one turn, i.e. that the even and odd parts of the certificate in a point, when they tie, agree to at most a turn beyond the tie. **The
+prize is not proved.**
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
