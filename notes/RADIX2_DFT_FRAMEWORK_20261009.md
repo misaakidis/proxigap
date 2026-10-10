@@ -5810,5 +5810,37 @@ accidents at `p` are fair darts: no fold, no carry, no shape.
 `(X[k] + X[k + N/2])/2`. The twiddle `ζ^k` is a unit and adds no depth; the division by `2` is the carry: unfolding costs one turn, which is §129's statement that
 each inverse fold is defined one octave deeper. The prize is not proved.
 
+## 134. Do 3-adic carries contribute to the accidents? Not to the depth; to the odd part only through the shear coefficient, on isolated Galois orbits `[P]` / `[T]` / `[D]` harness `o026jx`
+
+**Intuition (the user's question).** Two things could be meant. The 3-adic carries inside the 2-adic depth: none, because 3 is coprime to the clock and
+multiplication by 3 is a Galois rotation that preserves depth exactly (§133). The 3-adic accidents of the certificate itself, `3 | Norm G`: these need
+`G` to lie in a prime above `3`, and `3` is nearly inert in the `2`-power tower (residue degree `2^{m−2}` at level `2^m`, `32` at level `64`), so by chance they
+would never happen. They do happen, on a few Galois orbits, and the reason is a genuine 3-adic carry inside the certificate's own formula: the shear
+coefficient `2(N − 1)` is divisible by `3` when `N ≡ 1 mod 3`. `[D]`
+
+**Residue-degree suppression** `[T]` (claim 2). The odd primes dividing certificate norms at level `64` have residue degree `1, 2` or `4` in `Q(ζ_{128})`
+(`31, 97` of degree `4`; `127, 193, 383, 449, 577, 1087` of degree `2`; the split primes of §128 of degree `1`), never more: an accident at a prime of degree
+`d` costs `p^d`, so only small `d` occur. At level `32` the degrees reach `16`, and `3` (degree `16` there) divides one norm in sixty; at `64` (degree `32`) it
+divides none. This is §86's "odd accidents on primes of small residue degree" with the degrees listed.
+
+**The structural 3-divisibility** `[T]`/`[P]` (claim 3). The certificate is exactly `G = q₂p₁ + p₂q₁ + 2(N − 1)·q₁p₁` in its own Pell coordinates (both
+sides, the `η` side and the `iξ` side). Coefficientwise `3 | G` happens on:
+
+- level `32`, `N = 7`: exactly one chiral Galois orbit of `16` configurations (of `1,024`), on which `q₂ ≡ p₂ ≡ 0 mod 3` on both sides and the shear term
+  `12·q₁p₁` vanishes mod `3` because `12` does: `v₃(Norm G) = 32`, the full residue degree twice;
+- level `32`, `N = 5`: exactly one chiral Galois orbit of `16` (of `1,792`), a three-term cancellation mod `3` with no piece vanishing (`2(N − 1) = 8`);
+- level `64`, `N = 7`: two class sets at lift `0` among `11,440`, `(1, 5, 9, 25, 29, 49, 57)` and `(1, 25, 33, 37, 41, 49, 61)`, two lifts each, where the cross
+  terms cancel mod `3` without vanishing and `12·q₁p₁ ≡ 0`;
+- level `64`, `N = 9`: none in `400` (`2(N − 1) = 16`).
+
+All of them are 2-adically unremarkable (excess `0` or `16`, one quarter-turn pair). So a 3-adic carry does enter the certificate: **the factor `3` of the shear
+coefficient `2(N − 1)` for `N ≡ 1 mod 3`**, which reduces `G mod 3` to the two cross terms and lets their cancellation produce an odd accident at `3`,
+structurally, on isolated Galois orbits. It never touches the depth. This is the first odd accident in the note that is *not* a fair dart (§128): a prime
+of large residue degree can be reached when the formula itself carries it.
+
+**Reading** `[D]`. The 2-adic depth is blind to `3` (coprime, §133); the odd part of the norm sees `3` only through the arithmetic of the formula's constants,
+the shear `2(N − 1)` being the one place where an odd prime enters the certificate's coefficients. In the mixed-radix clocks of the menu (Goldilocks' `3, 5,
+17, 257, 65537`) the same primes would also act as folds of their own towers; here they act only as constants. The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
