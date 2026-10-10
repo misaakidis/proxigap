@@ -5160,5 +5160,46 @@ exactly: no cancellation at all. The coefficient depths `v(c_e)` are symmetric i
 all cases seen). The quantity `a` is the average over the two lifts of one point; §111's affine law says the content jump at the first
 lift-dependent layer is affine in the lift bits, and here it is the single bit of this pair's orientation. **The prize is not proved.**
 
+## 115. The Vandermonde-sum law and the exhaustive content-bound census: the Gram determinant's content is the content of one element, and the content bound fails only on one orbit `[T]` / `[D]` harness `o026je`
+
+**Intuition.** Section 107 found that the moment form is a sum of `N` squares and that squares are Frobenius-faithful mod `2`. Pushed one step:
+the whole determinant should then behave like the square of the *plain sum* of its Vandermondes, with no weights, no quarter turn, no
+5 × 5 structure left. It does, and far beyond what the congruence promises. Separately, the peer's content bound (§109) was checked over every
+seven-point class set and every lift at level `64`: its only failures are the single Galois orbit of §110, exactly as predicted. `[D]`
+
+**The Vandermonde-sum law** `[T]` (claim 1). Let `S₁ := Σ_{|S|=5} Vand(η_S)`, the sum over all five-point committees of the Vandermonde of the
+cosines, a single element of the fold plane. Then
+
+`v(D₅) = 2·v(S₁)`,  i.e.  `skeleton = v(S₁) − 20 − E_min`,
+
+exactly, on `40` random configurations (seven and nine points, levels `64` and `128`) and on all the extremal shapes of §103 and their dilations
+(`44, 92, 188`; `76, 156`; `64`; `152, 304`): `216/216` with §103's scratch runs. The peer's identity `D₅ = −Σ_S N_{L/K}(Vand(η_S))`, with `N(x) = x·σ(x)` and
+`σ` the quarter turn, is exact (symbolically zero on `27` configurations). The mechanism: `σ(x) ≡ x mod (1 − i)`, so each norm is a square to half a
+turn, and `Σ x_S² ≡ (Σ x_S)² mod 2`; that guarantees the law only up to a quarter turn of skeleton, yet it holds at skeleton `152` with `n/4 = 32`, and
+`D₅ ≡ ±N(S₁)` to relative depth `≥ n` on `22` of `27` configurations (the cross terms are `2 ×` something), with the capped deep lift the exception
+(agreement `40`). **The Gram determinant's content is the content of one element**: the committee sum without weights, `21` products of ten chords
+for seven points, `126` for nine. The skeleton question of §103, "how deep can `b` sit", is now "how deep can `Σ_S Vand(η_S)` be below its cheapest
+term", a statement about one sum of products of chords, which is where the peer's characteristic-`2` picture (bits as factors, §108) applies
+directly.
+
+**What a pair does to `S₁`** `[T]` scratch (antipodal_S1.py). An antipodal pair `(x, −x)` added to five chiral points leaves `S₁` untouched at leading
+order, `v(S₁) = v(Vand(rest))` in `6/6`, while the certificate gains the peer's factor of depth `8` (§114): the committees containing the pair are
+deeper. Two antipodal pairs make the certificate vanish exactly but *not* `S₁` (`v = 140–180`): the law is a statement about admissible
+configurations, where `G` is not zero. A seed's `S₁` squared agrees with its fold's `S₁` only modulo `2·Vand`, margins `16–76` ticks, not a turn,
+because the fold multiplies a Vandermonde by `∏(η_i + η_j)` rather than squaring it; `v(S₁²) = v(S₁^{fold})` in `26/30` seeds.
+
+**The content-bound census** `[T]` (claim 2). The peer's bound `excess < 2n − (floor mod n)`, `floor = n + 4N + E_min`, over **all `11,440` seven-point
+class sets and all `128` lifts at level `64`** (`1,464,320` certificates, six cores, `39` minutes): exactly `1,024` violations, all in the `16` class sets of the
+orbit `a·(1, 5, 9, 17, 33, 37, 49) mod 64`, `64` lifts each, maximal excess `112`; the maximal excess outside the orbit is `72`. Over all `11,440` nine-point
+class sets with `16` random lifts each (`183,040` certificates): no violation, maximal excess `72`. The per-class-set maximal excess distribution at
+seven points: `0: 3584, 8: 1536, 16: 3456, 24: 1344, 32: 560, 40: 256, 48: 256, 56: 96, 64: 192, 72: 144, 112: 16`. The orbit is the one of §110
+(three quarter-turn pairs, the tie an orientation parity), and §104's minimal pair-sum slack `66` sits on it (`a = 53`).
+
+**Reading** `[D]`. Two reductions landed in one exchange. The determinant is gone: the skeleton is the depth of a plain committee sum of
+Vandermondes. And the content bound is exhaustively true at level `64` off one Galois orbit of birth transients, which the peer's §§108–110
+resolve one octave up. The seed bound of §108, the statement the induction over digits needs, is therefore: *for a newborn with both classes mod
+`8`, the sum `Σ_S Vand(η_S)` is at most about a turn deeper than its cheapest term*, and for the one orbit that breaks it at birth the excess is
+`skeleton 44 + padding + dart` (§113). The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
