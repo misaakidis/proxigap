@@ -5228,5 +5228,50 @@ bound by the fold (§116, one-pair inheritance) or by the margin (§112). The pr
 beyond one turn, i.e. that the even and odd parts of the certificate in a point, when they tie, agree to at most a turn beyond the tie. **The
 prize is not proved.**
 
+## 118. The Vandermonde sum is a class-set invariant, its parity parts are shallow, and its depth is an odometer: the deep orbit's skeleton is a content event plus a carry `[T]` / `[D]` harness `o026jh`
+
+**Intuition.** With the Vandermonde-sum law (§115) the skeleton is the depth of one element, `S₁ = Σ_S Vand(η_S)`. The peer asked (§117) whether the
+seed's depth is a congruence between the even and the doubly odd part of `S₁` in the two quarter-turn partners. It is not: `S₁` does not see the
+orientations at all. Its depth is a class-set invariant, exactly, and it reads as an odometer: for the deep orbit the cheapest committees' parity
+polynomials cancel *identically* mod `2`, a content event, and the skeleton is the twenty ticks that complete the turn plus the position of the
+carry. The skeleton half of the seed bound is therefore orientation-free, and it is a statement about a sum of products of chords in `F₂[t]`. `[D]`
+
+**Lift invariance** `[T]` (claim 1). `v(S₁)` is the same on all `128` lifts of a class set: `152` on the orbit class set `(1, 5, 9, 17, 33, 37, 49)`, `100` on
+a generic one, constant on twenty random class sets. So **the skeleton is a class-set invariant**, as the peer's enumeration (§94) and §104's lift
+scans found for the determinant, and the orientation bits of the partners act only on the unit part `u` (the padding and dart of §113): on the orbit
+class set the four orientations give certificate depths `228, 276, 292, 228` while `S₁` stays at `152`.
+
+**The parity parts are shallow** `[T]` (claim 2). Decomposing `S₁` by parity in `η_{x'}` and `η_{y'}` (`x' = 33`, `y' = 49`, Möbius over the four orientations),
+all four parts have depth `44`, while every orientation has depth `152`. The depth of `S₁` is a cancellation *between* the parity parts, not a property of
+any of them: the chord `η_{x'} − η_j` is deep and `η_{x'} + η_j` is not, so a Vandermonde's even and odd parts in one variable are each shallow and
+cancel to the Vandermonde's depth. The peer's analogous decomposition of the certificate has parts `188, 164, 164, 188` with the four orientations
+the four signed sums (its §119); for `S₁` the parity decomposition is simply not the right coordinate, which is consistent with §104's finding that
+the cancellation is not two-body.
+
+**The odometer** `[T]` (claim 3). Write `v = n·content + position`. On the orbit class set the `21` committees sit at `(E, content, position) = (88, 1, 44)`
+four times, `(104, 1, 60)` ten times, and `(120, 2, 12)`, `(144, 2, 36)`, `(160, 2, 52)` at content two. The parity polynomials `V_S/2 mod 2` of the fourteen
+content-one committees, elements of `F₂[x]/(x^{128} + 1)`, **sum to zero identically**: the four of order `44` and the ten of order `60` cancel exactly mod `2`.
+That is the content event of the peer's odometer (§105) in the Vandermonde frame; the carry `S₁/4 mod 2` has order `24` at `t = x + 1`, and
+`v(S₁) = 152 = (2, 24)`, so
+
+`skeleton 44 = (64 − 44) + 24`:  the ticks that complete the turn, plus the carry's position.
+
+On a generic class set the committees sit at `(64, 1, 20)` ×4, `(80, 1, 36)` ×5, `(96, 1, 52)` ×5, `(104, 1, 60)` ×4 and two tiers at content two; their parity
+polynomials sum to order `36`, no content event, skeleton `16 = 36 − 20`: the four cheapest parity polynomials of order `20` cancel to `36` and the five
+of order `36`, an odd number, stop the cancellation there (the tier law, §79, in `F₂[t]`). So the two regimes of §98 are: no content event, skeleton
+`=` the `t`-order of a sum of parity polynomials minus the cheapest order; content event, skeleton `=` turn completion `+` carry position.
+
+**Pairs** `[T]` (claim 4, from §115's scratch). An antipodal pair added to five chiral points is invisible to `S₁` at leading order (`v(S₁) = v(Vand(rest))`),
+while the certificate gains the peer's factor of depth `8` (§116); two antipodal pairs with three points make `G` vanish exactly and leave `S₁` nonzero.
+`S₁` and `G` agree in depth on admissible configurations (the law) and nowhere else: the law is about the certificate's committee structure, not an
+identity of elements.
+
+**Reading** `[D]`. The seed bound of §108 splits cleanly in this frame. Its skeleton half is orientation-free and reads: *the parity polynomials of
+the content-one committees of a seed either sum to a nonzero polynomial, whose order is the skeleton plus the cheapest order, or cancel identically,
+in which case the carry's order is the skeleton minus the turn completion*; bounding it means bounding the order of an explicit sum of products of
+chord polynomials `(1 + x + … + x^{m−1})^{2^v}` in `F₂[x]/(x^{2n} + 1)`, and the order of its carry. Its unit half is the peer's affine lift law (§§110, 119) and
+§113's alignment: `u = 0` when the skeleton is byte-aligned, and otherwise a half-byte of padding plus a dart that §119 bounds by one turn per lift.
+The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
