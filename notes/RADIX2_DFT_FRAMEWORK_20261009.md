@@ -5998,5 +5998,40 @@ The accidents live on the axes, the hole and the pole, where the tangent vanishe
 charts glue and the certificate is loud. On the plot the two lines are a quarter turn apart; in the fold plane they are separated by the depth of the
 hypotenuse, which never has an accident. The prize is not proved.
 
+## 139. Accidents as bitstrings: the 16-bit necklace, rotation as the symmetry, the half-turn as the only periodicity, and the skeleton as a function of the dyadic profile and parity `[P]` / `[T]` / `[D]` harness `o026kc`
+
+**The bitstring model** `[P]` (claim 1). Take the discrete logarithm base `5` of the chiral residues mod `64`: `k = 5^a`, `a ∈ Z/16`. A class set is a `16`-bit
+word of weight `N`, and everything 2-adic becomes bit-distance arithmetic: the chiral Galois group is *rotation* of the word (`k ↦ 5k` is `a ↦ a + 1`); the pair
+energy is `2^{v₂(k_i − k_j)} = 2^{2 + v₂(d)}` with `d` the necklace distance of the two bits (the lifting-the-exponent lemma, `v₂(5^d − 1) = 2 + v₂(d)`); a
+quarter-turn pair `(k, k + 32)` is two *antipodal* bits, distance `8`; the fold merges antipodal positions and halves the necklace; the exact zero of §132 is
+two antipodal bit-pairs both set. The deep orbit of §110 is the necklace
+
+`1100101011001000`   (positions `0, 1, 4, 6, 8, 9, 12`),
+
+one bit away from having period `8`, with three antipodal pairs: **the deepest accident is the most nearly periodic necklace** the weight allows (an odd
+weight cannot have period `8`). In this model the dyadic tree of the configuration is the 2-adic structure of the bit positions, the lifts are a second
+word of `N` orientation bits, and the whole census of §§98–120 is a function on words.
+
+**Symmetry: rotation; periodicity: the half-turn only** `[T]` (claim 3). The depth is rotation-invariant (Galois). Its correlation with the necklace's
+autocorrelation at shift `s` over all `11,440` class sets is `+0.577` at `s = 8` and below `0.09` in absolute value at `s = 1, …, 7`: the only periodicity the depth
+sees is the antipodal one, the number of quarter-turn pairs. Shifts `4` and `12` (the pairs of energy `18`) and all odd shifts carry no signal. This is
+§120's "deep iff `≥ 2` pairs" as a spectral statement: of the necklace's `8` autocorrelation coefficients, the depth reads one.
+
+**The skeleton is a function of profile and parity** `[T]` (claim 2). Let the *dyadic profile* of a word be the counts of pairs at odd distance, at distance
+`≡ 2 mod 4`, at `≡ 4 mod 8`, and at `8`. Over all `11,440` class sets there are `25` profiles, and the skeleton is constant on `22` of them (e.g. `(10, 4, 4, 3) ↦ 44`,
+`(12, 5, 3, 1) ↦ 0`, `(6, 9, 4, 2) ↦ 36`). The three others are split exactly by **position parity**, which in the necklace is the class mod `8`: two antipodal
+pairs at positions of equal parity give skeleton `16` (profile `(10, 6, 3, 2)`) or `36` (`(12, 6, 1, 2)`), of unequal parity `8` or `24`; with one antipodal pair
+(`(12, 6, 2, 1)`) the parity split of the five single bits decides, `3 : 2` giving `8` and `4 : 1` giving `16`. So at level `64` **the skeleton is a function of the
+dyadic profile and the parity pattern alone**, which is the explicit form of the peer's "skeleton is a function of the tree shape" (§94): profile = the tree's
+branching counts, parity = its top level. The maximal excess over the lifts is determined by the profile in fewer cases (`(10, 4, 4, 3)` carries `56, 72, 112`;
+`(10, 4, 5, 2)` carries `56, 64`), the lifts being the second word.
+
+**Reading** `[D]`. In bitstrings the accident has one symmetry, rotation, and one period, the half-turn; its depth is a function of how the set bits are
+distributed over the dyadic distance classes and the two parities. The seed lemmas of §§120–124 become statements about words: (S) says a weight-`7`
+word's committee sum cancels by at most a turn minus twenty, (U) that the orientation word adds at most a turn, and §132's death clock says the word
+dies at the first halving that creates two antipodal pairs. The necklace is the finite object the proof must handle; its length doubles with the level and
+the dilation `k ↦ 2k − 1` is `a ↦ a` into the longer necklace with the bits spread (the digit `5^a ↦ 2·5^a − 1`), which is why the skeleton doubles (§107). The
+prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
