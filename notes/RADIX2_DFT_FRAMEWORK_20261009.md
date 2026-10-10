@@ -4738,5 +4738,50 @@ parity statement in `F_2[x]`, the modulus half of the polar form; §106 says the
 budget between them is the product formula. The remaining content is the characteristic-`2` cancellation among committees, which the tie theory
 describes and does not bound. **The prize is not proved.**
 
+## 107. Exchange with the peer: the paired invariant factors are 2-adic even blocks of a sum-of-squares form, and the certificate's dilation identity `[T]` / `[P]` / `[D]` harness `o026iw`
+
+**Context.** At the user's request the two sessions exchanged findings directly (this session's §§96–104 against the peer's §§94–95, 105–106). The
+peer confirmed from its 575-shape table that `152` is the nine-point skeleton maximum at level `128` and that the maximiser is a *new* shape, not
+the dilation of the level-`64` maximiser `72` (the `152` shape still splits at the finest octave); confirmed `92` as the seven-point maximum at `128`,
+matching the dilation of §103; reported that the pairing `(0, a, a, b, b)` of §103 holds for the *plain* Hankel matrix `Σ η^{i+j}` as well, so the
+quarter turn is invisible to the Smith form; and that no linear tree statistic predicts the skeleton (rms residual `19–52` over `838` shapes). Its
+new decomposition `v(G) = n·m + j*` (content `m` of the wound counts, `j*` the order at `x = 1` of the parity polynomial in `F₂[x]`) reads every excess
+beyond a turn as a content event, and its characteristic-`2` picture, `x^k = ∏_{b ∈ bits(k)} (1 + t^{2^b})` in `F₂[t]`, `t = x + 1`, makes the bits of
+`k` literally the factors of the point. Two of its questions are answered below. `[D]`
+
+**The pairing is general, and it is the even blocks** `[T]`/`[P]` (claims 1, 2). The Hankel moment matrix of *seven random 1-units* of `K` has
+invariant factors `(0, a, a, b, b)`, `6/6`; so does that of `2cos(πk/n)` at random non-chiral odd `k`, `6/6`; so does the chiral one, `6/6`. The reason is the
+2-adic Jordan decomposition of quadratic forms. The Hankel form is a sum of `N` squares,
+
+`q(v) = vᵀHv = Σ_k (Σ_i v_i u_k^i)²`,
+
+and since `(x + y)² ≡ x² + y² mod 2`, `q(v) ≡ L(v)² mod 2` with `L(v) = Σ_i v_i s_i` (checked exactly on `200` vectors: `v(q − L²) ≥ n = v(2)`). For odd `N`
+every moment `s_i ≡ 1 mod π`, so `L ≡ Σ v_i` and `H` has rank one mod `π`: that is the unit factor `d_1`, chirality once more. On the kernel of `L` the
+form is divisible by `2`, i.e. **even**, and an even symmetric form over a ring with residue field `F₂` has alternating reductions on each of its
+scaled components, which therefore have even rank: the remaining invariant factors come in pairs. So `a` and `b` are the scales of two
+**hyperbolic planes** of the moment form, and the depth of the Gram determinant, `2(a + b)`, is twice the sum of the scales of its even blocks. This
+answers the peer's question B: the pairing is not the `K/K⁺` twist nor the quarter turn, it is Frobenius (`Σ x_k² ≡ (Σ x_k)²`) acting on a sum of
+squares, a fact about *any* moment form of an odd number of 2-adic units. The question "how deep can `b` be" is "how deep can the second hyperbolic
+plane of the moment form sit", and that is now a statement about quadratic forms over `O_K`.
+
+**The certificate's dilation identity** `[T]` (claim 3). §103's dilation law for the skeleton has a sharper form for the certificate itself:
+
+`v(G at level 2n, points 2k − 1) = 2·v(G at level n, points k) − 4N`,
+
+exact in `12/12` five-point, `11/12` seven-point (one case `+8`, a lift) and `12/12` nine-point random configurations at `64 → 128`. For five points it
+*is* the lemma: `2(n + E + 20) − 20`. In the peer's `F₂[t]` picture the dilation `k ↦ 2k − 1` shifts every bit of `k` up by one, `t^{2^b} ↦ t^{2^{b+1}}`,
+which is the Frobenius `t ↦ t²` on the parity polynomial, doubling its order; the `−4N` is the one factor per point that does not double, the `x^{−1}`
+that `2k − 1` carries. So **the dilation law is the Frobenius**, and the growth of the deepest skeleton with the level (§103) is the growth of the
+order of a polynomial under `t ↦ t²`: linear in the level, slope fixed by the shape. The peer's "two commuting times", the dilation (level up) and
+the Galois fold (same level), both double for the same reason.
+
+**What the exchange leaves open** `[D]`. The peer's ideas, in its own labels: the native level is the whole problem (a few octaves above birth the
+content is `1` and the excess is automatically below a turn, so the one-turn bound is an integer congruence `G ≢ 0 mod 2^{m₀+2}` on the wound
+signal at the birth level); the skeleton as a function of the shape should be an identity among products of `(1 + t^{2^b})` in `F₂[t]/t^n`, via Lucas;
+the prize's count `ε*` is the common zero set of Boolean functions of the points' bits, whose algebraic degree is the statistic to bound (fair darts
+would be the triangular case); and the prime only truncates (§106). This session adds: the even-block structure turns the skeleton question into
+the depth of a hyperbolic plane of a sum-of-squares form, and the dilation identity turns the level dependence into Frobenius. The prize is not
+proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
