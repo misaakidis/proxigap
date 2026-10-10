@@ -5037,5 +5037,45 @@ surrogate) and for the content bound (self-synchronisation within one unit). It 
 garbage by the *longest codeword*, and here the codewords are the pair energies, which grow with the level; the right ceiling remains the pair sum
 (§§103–104), i.e. the total codeword length of the stream. The prize is not proved.
 
+## 114. The five-point odd-part lemma, proved: a lift moves one committee's certificate at its depth plus one turn minus the point's deepest chord of odd multiplicity `[P]` / `[T]` harness `o026jd`
+
+**Statement.** Let `S` be a committee of five chiral points at level `n`, `G_5` its certificate, and `G_5^{(a)}` the certificate with point `a`
+lifted (`x_a ↦ −x_a`). Let `e*(a)` be the largest pair energy `2^{v_2(k_a − k_b)}` of `a` that occurs an odd number of times among its four
+chords. Then
+
+    v(G_5 − G_5^{(a)}) = v(G_5) + n − e*(a),
+
+and when every multiplicity is even, `v(G_5 − G_5^{(a)}) ≥ v(G_5) + n`.
+
+**Proof.** Write `V = Vand(η_S) = ∏_{b<c}(η_b − η_c)` and `G_5 = V·U`.
+
+1. *`U` is integral with `v(U) = n`* `[P]`. In the `2`-power cyclotomic field a chord `1 − ζ^d` is `π^{2^{v_2 d}}` times a unit (the odd part of `d`
+   gives a cyclotomic unit), so `V` is `π^{E(S)+20}` times a unit and divisibility is the inequality `v(G_5) = n + 20 + E(S) ≥ E(S) + 20` (§79).
+   Checked by solving `V·U = G_5` exactly on six committees at level `32`: `U` integral, `v(U) = n`, so `U` is `2` times a unit.
+2. *The lift is the identity modulo `2`* `[P]`. `−x_a = x_a + 2x_a`, so for any integral `F`, `F^{(a)} ≡ F (mod 2)`, and `v(U − U^{(a)}) ≥ v(U) + n = 2n`.
+   Checked on `550` point-committee pairs (equality occurs).
+3. *The lifted chord product* `[P]`. With `δ_b = η_a − η_b` for `b ≠ a` (depth `d_b = E(a,b) + 2`) and `V = V′·∏_b δ_b`, the lift sends `η_a − η_b` to
+   `−η_a − η_b = −(2η_a − δ_b)`, so
+
+       ∏_b(η_a − η_b) − ∏_b(−η_a − η_b) = ∏_b δ_b − ∏_b(2η_a − δ_b) = Σ_{k=0}^{3} (2η_a)^{4−k} (−1)^{k+1} e_k(δ).
+
+   For a chiral point `v(η_a) = v(ζ^{2k} + 1) = 2`, so the term `k` has depth `(4 − k)(n + 2) + v(e_k(δ))` and `k = 3`, the term `2η_a·e_3(δ)`,
+   is strictly the shallowest (`400/400`).
+4. *The depth of `e_3(δ)`* `[P]` for the leading digit, `[T]` for the even group. `e_3(δ)` is the sum over the four triples of chords; the triple
+   omitting chord `b` has depth `Σd − d_b`, so the shallowest triples omit a deepest chord. If the deepest depth has multiplicity `μ`, those `μ`
+   triples have equal depth and leading digit `1` in the residue field `F_2`, so their sum keeps that depth iff `μ` is odd; the surviving leading
+   term is then `v(e_3) = Σd − d_max`, i.e. `v(V − V^{(a)}) = v(V) + n − e*(a)`. When `μ` is even the top group cancels, and that it cancels
+   below the next odd group is measured (`320` exact, `80` all-even cases at level `64`).
+5. *Assembly.* `G_5 − G_5^{(a)} = (V − V^{(a)})U + V^{(a)}(U − U^{(a)})`: the first term has depth `v(G_5) + n − e*(a)`, the second at least
+   `v(G_5) + n` by step 2. With an odd multiplicity the first is strictly shallower and the lemma holds with equality (`400 + 150` cases at levels
+   `64`, `128`); with every multiplicity even both terms sit at depth `≥ v(G_5) + n` and only the bound survives (for `(41, 57, 61, 65, 101)` and
+   the point `65` the Vandermonde's excess beyond it is `4` and the certificate's `24`). ∎
+
+**What it gives** `[D]`. This is the single-committee source of §112: the odd part of the whole certificate in a point is the sum over the
+committees containing it of these terms times the even spectator weights, so `v(G − G^{(a)}) ≥ 2n + 4N + min_{S ∋ a}(E(S) − e*_S(a))` is now
+proved from the lemma, and level independence of the depth under lifts holds with margin `n − excess + [min_{S∋a}(E(S) − e*_S(a)) − E_min]`
+whenever that is positive. The residue-field cancellation rule of step 4 is the same mechanism as §79's "odd tiers never cancel", one chord
+at a time. **The prize is not proved.**
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
