@@ -3476,5 +3476,56 @@ unless the configuration is primitive at that level, where the lift decides (§6
 
 The prize is not proved.
 
+## 78. The glue as projective completion, `(y − D)(y + D)` as divisibility, the odd/even split of tangent and cotangent, and where the chiral points sit `[P]` / `[T]` harness `o026hs` / `[D]`
+
+**The glue is the projective line, and the budget is its line at infinity** `[D]`. Gluing tangent and cotangent by `t ↦ 1/t` (§70) completes
+the slope line to the circle `P¹`: the pole of one chart is an ordinary point of the other. In the smooth domain (infinite level) the two Pell
+angles of §76 are two "lines" that never meet: their difference `Θ(q̃_2) − Θ(q_1)` is a 2-adic number of finite depth `n + excess` (level
+independence, §67 and the peer's §42 census), and by the parity law (§66) the two legs of the right triangle are never equal in depth, so the
+certificate and the anti-certificate are parallels in the strict sense, at every level. **The prize parameters truncate the digits at the
+budget**: two angles agreeing in more digits than the budget are indistinguishable there, the parallels "meet at infinity" of the prize's affine
+chart, and that meeting is an accident. So yes: parallels stay parallel in the smooth domain and meet in the prize parameters, the budget
+being the line at infinity, and the fold series of §62 is the rung-by-rung completion from the chart to the projective closure.
+
+**`(y − D)(y + D)` is divisibility, at every prime** `[P]`. `T²/(−d) = D² − M̃ = (D − y)(D + y)` is the value of the polynomial `x² − M̃` at `x = D`. At
+the prime above `2` in the split extension `F(y)/F` (§77) the two factors are the two primes `𝔓, 𝔓'`, and the excess is the exponent of `𝔓` in
+the ideal `(D − y)`. At an odd prime `𝔭` of `F`, `𝔭 | T` iff `D² ≡ M̃ (mod 𝔭)`: **an accident at an odd prime is the anti-certificate being a square root
+of the norm product modulo that prime**, and the deep accident at `2` is the anti-certificate being a square root of the norm product to many
+2-adic digits. One polynomial, `x² − M̃`, evaluated at `D`, read at every place: that is what the certificate is globally, and §77's product
+formula is its factorisation into places.
+
+**Tangent and cotangent split around odds and evens** `[P]`/`[T]` (claim 1). The quarter turn multiplies the harmonic `sin 2kθ` by `(−1)^k`, so it
+splits every function of period `π` into a part with frequencies `0 mod 4` (even `k`) and a part with frequencies `2 mod 4` (odd `k`, the
+certificate's class, §25). For the cotangent the two parts are classical and exact:
+
+`cot θ = cot 2θ + csc 2θ`, `tan θ = csc 2θ − cot 2θ`,
+
+i.e. `(cot θ − cot(θ + π/2))/2 = csc 2θ` and `(cot θ + cot(θ + π/2))/2 = cot 2θ`. **The even part of the cotangent is the cotangent of the fold, and
+the odd part is the cosecant of the fold, the reciprocal of the spectator weight `2 sin 2θ` (§58).** Tangent and cotangent are the same two parts
+with opposite sign on the odd one; the glued wave `W` of §70 is `cot 2θ ± csc 2θ` with the sign chosen by the chart, and the Weierstrass map
+`sin 2θ = 1/csc 2θ` (§73) is the reciprocal of the odd part. So the certificate's frequency class is the class of the cosecant of the doubled
+angle: the certificate is "a cosecant", a reciprocal spectator weight, which is why spectators enter the committee expansion through
+`2 sin 2θ` and why the certificate's depth is measured against theirs. 2-adically, for a chiral point `v(2 sin 2θ_k) = 4`, so the odd part
+`csc 2θ_k = 2/(2 sin 2θ_k)` is one turn minus four ticks deep and `cot θ_k = cot 2θ_k + (n − 4 deep)` `[T]` (claim 2): **the cotangent of a chiral point
+is the cotangent of its fold, to one turn minus the spectator weight.** This is the first step of the fold series (§62) with the remainder named.
+
+**What the plot says** `[T]` (claim 3). On the chiral orbit of level `16` the glued wave takes the values `±tan(π/16)` and `±tan(3π/16)`, each twice,
+the two points of a value a quarter turn apart (`W(θ + π/2) = −W(θ)`): the configuration's values are the apotomes of the next rung (§68), and the
+quarter-turn pairs ("couples", `Δ = n/2`) are the pairs with opposite `W`. `W` is monotone on each tooth, so it orders the points of a tooth;
+the holes, where the teeth meet, are never occupied (`k` odd, `n/4` even), and the corners at the holes are the archimedean shadow of the fold,
+removed by one doubling (§73).
+
+**Where the chiral points sit on the fold trigonometry, and the energy orbits** `[P]`/`[T]` (claim 4). 2-adically every chiral point is one click
+from the holes (§72) and one turn minus two ticks from the light cone (§73); archimedean they are the odd multiples of `π/n`, spread over the
+teeth. Under time (the fold) a point moves `θ ↦ 2θ` along its orbit, reaching a hole at the second-last rung and the axis at the last. A *pair*
+with frequency difference `Δ` and energy `E = 2^{v_2(Δ)}` becomes a quarter-turn couple **exactly at level `2E`**, after `log_2(n/2E)` folds: **the
+energy of a pair is half the level at which it collides**, its time-to-collision read backwards, and high energy means early collision (the pair
+is 2-adically close). The cheapest committee is the five points that stay apart the longest, and `E_min` is the latest collision among all
+committees: the energy orbits are the doubling orbits of the points, and the floor `4N + n + E_min` is the certificate reading the latest
+collision of the configuration. The excess is what happens before that collision: a carry per turn of agreement between the two Pell
+angles (§76).
+
+The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
