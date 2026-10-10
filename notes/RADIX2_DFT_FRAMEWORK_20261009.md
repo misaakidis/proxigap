@@ -6130,5 +6130,39 @@ aliases its spectrum to the even harmonics, a rotation only modulates, and the a
 coefficients, which archimedean positivity forbids and the fold plane permits. The seed lemma (S) is a bound on that depth; the honest moment determinant
 bounds it from above, generically exactly, and by more on the deepest shapes. The prize is not proved.
 
+## 143. The general trigonometric formula: every 2-adic accident is the depth of one signed sum of products of sines of half-differences and half-sums at dyadic angles `[P]` / `[D]` harness `o026kg`
+
+**The user's conviction**: there should be a mathematical framework with one elegant general formula for all accidents, or a trigonometric definition.
+**Assessment**: the definition exists and is exact; what does not exist is the evaluation of its depth in closed form, and that gap is the prize. `[D]`
+
+**The formula** `[P]` (claims 1, 2). Let `x = ζ_{2n}` and `S₁ = Σ_S Vand(η_S)` be the committee sum whose depth is the skeleton (§§115, 118). Exactly, in `Z[ζ_{2n}]`,
+
+`S₁ = Σ_{|S|=5} x^{−w_S} · ∏_{i<j∈S} (x^{k_i − k_j} − 1)(x^{k_i + k_j} − 1)`,   `w_S = Σ_{i<j∈S} k_i`,
+
+and since `x^a − 1 = 2i·e^{iaθ/2}·sin(aθ/2)` at `x = e^{iθ}`, each committee term is a root of unity times a real product of sines,
+
+`Vand(η_S) = phase_S · ∏_{i<j∈S} 4 sin(π(k_i − k_j)/2n) · sin(π(k_i + k_j)/2n)`,
+
+the phase a root of unity making the term real. **The skeleton is the 2-adic depth, beyond its floor, of a signed sum of products of sines of
+half-differences and half-sums at the dyadic angles `πk/n`.** The certificate itself adds the lifts (a second sign per point, §139) and the weights of the
+committee expansion (§79); its depth is this sum's depth plus the unit part `u` of §113, so every 2-adic accident is read off this one trigonometric expression.
+
+**What the formula gives for free** `[P]` (claim 3). The 2-adic depth of each sine factor is `v(x^a − 1) = 2^{v₂(a)}`, a power of two read off the argument, so the
+depth of a committee term is `Σ_{pairs} [2^{v₂(d)} + 2^{v₂(s)}]` exactly and the floor of `S₁` is `20 + E_min`: the energy is the formula's leading order. The exact
+zeros of the sum are the classical vanishing sums of `2`-power roots of unity, which for this sum are the configurations with two disjoint antipodal pairs
+(§132): the trigonometric identities among sines at dyadic angles are known and few. The symmetries are the formula's: a common rotation multiplies each
+term by a root of unity (§141), the Galois group permutes the angles (§139), the fold doubles every argument and squares every factor up to the carry (§133).
+
+**The F₂ shadow** `[P]` (claim 4). Modulo `2`, with `t = x + 1`, every factor is `x^a − 1 = t^{2^v}·Γ_m(x)^{2^v}` for `a = 2^v·m`, `Γ_m = 1 + x + … + x^{m−1}` a unit: the
+sum becomes an explicit sum of products of geometric-series polynomials over `F₂`, and the skeleton below one turn is the `t`-order of that sum minus the
+floor, the Pascal digit windows of §§129, 136 made concrete. Beyond a turn the carries of the higher digits enter (§§118, 122).
+
+**Why the formula is not yet a theorem** `[D]`. The depth of a signed sum of such products is a question of how well a non-identity among sines at dyadic
+angles can be approximated 2-adically: a 2-adic Liouville-type statement for cyclotomic sums, the effective Leopoldt of §93. The general theory (Baker and
+Yu for linear forms in `p`-adic logarithms) gives constants astronomically weaker than the one turn the data show (§§103, 122, 124), exactly as the
+maximum-modulus bound of §126 gives `28n` where the truth is near `n`. So: there is one general trigonometric formula for all accidents; its floor, its exact
+zeros, its symmetries and its F₂ shadow are elementary; its depth beyond the floor is the open lemma (S), and the depth of the lifts the open lemma (U). The
+elegance the user expects is in the formula; the proof has to be in the digits. The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
