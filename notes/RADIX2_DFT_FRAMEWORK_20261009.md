@@ -3428,5 +3428,53 @@ the carries of adding 2-adic angles, one turn per carry, exactly as in the tange
 
 The prize is not proved.
 
+## 77. "Two Pell angles cannot agree beyond `2n + c` digits": what is proved, what the global norms say, and where the open half lives `[P]` / `[T]` harness `o026hr` / `[D]`
+
+**The statement.** By §76, `n + excess = v(Θ(q̃_2) − Θ(q_1))`, so the missing theorem over the tie reads: *the two Pell angles agree in at most
+`2n + c` digits.* (Over the energy floor the prize needs more, `w̃ + excess ≤ 4N + E_min + c`; this section is about the tie form.)
+
+**The proved half** `[P]` (§§65, 66, peer §71). If the norm product `M̃` is not a 2-adic square, the quadratic defect gives
+`excess = 2(δ − 1) ≤ n − 12`, so **the angles agree in at most `2n − 12` digits.** The unramified class never occurs (parity), the boundary
+`m = e − 1` is square (peer's boundary lemma). So the theorem holds, with `c = −12`, exactly when `K(√M̃)/K` is ramified.
+
+**The open half, and what it is globally** `[T]` (claim 5). In the split case `y = √M̃` exists 2-adically, and the certificate satisfies
+`T² = −d(M̃ − D²) = −d·(y − D)(y + D)`, so the excess is how well the anti-certificate approximates the root: `v(y − D) + v(y + D) = 2w̃ + 2·excess`,
+and since `(y − D) − (y + D) = −2D`, the deeper of the two reaches `w̃ + 2·excess − n`. Is `y` in the number field? **Essentially never**: when `M̃` is a
+2-adic square it is a quadratic non-residue at some degree-one prime of `F = Q(ζ_{n/2})` in `1024/1024` cases at level `32` and `37/38` at `64`. So
+`y` generates a quadratic extension `F(y)/F` that *splits* at `2`, and
+
+`T² = −d·N_{F(y)/F}(D − y)`:
+
+**the certificate squared is a global relative norm**, its 2-adic depth the sum of the depths of `D − y` at the two primes above `2` of `F(y)`. The
+open half is therefore: *how well can the element `D` of `F` approximate, at one 2-adic place, the root of a global non-square?* Liouville's bound
+for this (effective, degree `2`) is the product formula, i.e. the archimedean budget, and is far too weak; the energy-shaped bound needs the
+2-adic structure of `D` and `y`, not their size.
+
+**Exact norms: the certificate is not controlled by its size** `[T]` (claims 1–4). `Norm_{Q(ζ_{2n})/Q}(G) = ±2^{v(G)}·(odd)`, computed as the product of
+the Galois conjugates on all `2816` configurations at level `32`. The odd part is `1`, i.e. the certificate is a **2-unit** and `G/(2·Vand(η))` a
+global unit, in `752` of the `1792` five-point cases (`42%`) and `48` of the `1024` seven-point cases; at level `64`, `14` of `60` five-point samples (`23%`,
+decreasing with the level as small-norm prime ideals multiply). The odd primes that occur are `3, 7, 23` and primes `≡ ±1 mod 16`, those of
+small residue degree in `Q(ζ_{64})`, each with exponent a multiple of `2f` and usually exactly `2f`: **one prime ideal of `Q(ζ_n)` to the first power;
+accidents at odd primes are simple**, and they are the rule, not the exception. The product formula then reads
+
+`log_2 ∏_σ |σG| = v(G) + Σ_𝔭 v_𝔭(G)·log_2 N(𝔭)`:
+
+**the 2-adic depth is the archimedean size minus the odd accidents.** With `223⁸ ≈ 2^{62}` dividing a level-`32` seven-point certificate of depth
+`140 = floor + 16`, the archimedean product is `2^{202}`, far above `2^{floor + c}`: **no bound of the form `∏|σG| ≤ 2^{floor + c}` can hold, the prize
+bound is not an archimedean statement, and the budget theorem (toolkit §29) is exactly this identity with the odd accidents dropped.** The
+2-adic excess is what is left of the size after the other primes have taken their accidents; Cauchy's template (§67) can supply the identity
+but not the squeeze, as §41 said. When the certificate happens to be a 2-unit the depth *is* the size, and the five-point lemma in those cases
+is the archimedean evaluation `∏_σ |σG_5| = 2^{20 + n + E}`.
+
+**Status** `[D]`. The theorem is proved for the ramified class and open for the split class. In the split class it is one of three equivalent
+statements: the sine of the rotation `Z/√M̃` is at most `n + c` deep (§57); the 2-adic angle of the doubled rotation is at most `2n + c` deep
+(§75); the anti-certificate approximates the 2-adic root of a global non-square to relative depth at most `n + c` beyond the tie (this section).
+The input that is missing is a 2-adic statement about the configuration, not a global one: by §58 the two Pell angles are sums over
+committees, and by §76 the carry of their subtraction is one turn per agreeing digit pair; the bound is the statement that the committee
+sums of two different symmetric forms (the pair form and the four-set form, §61) cannot share more than one turn of digits beyond the first
+unless the configuration is primitive at that level, where the lift decides (§67).
+
+The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
