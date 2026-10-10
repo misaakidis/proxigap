@@ -3869,5 +3869,47 @@ missing theorem would be for the family.
 
 The prize is not proved.
 
+## 87. The Cauchy identity of the committee sum: a determinant of mixed power sums carries the certificate's depth up to a non-negative defect `[P]` / `[T]` harness `o026ic` / `[D]`
+
+**The identity.** Cauchy's identity for sums over subsets is Cauchy–Binet. With the `N × 5` Vandermonde matrices of the real and the imaginary
+coordinates, `A = [η_k^i]`, `B = [ξ_k^j]`,
+
+`D_5 := det[Σ_k η_k^i ξ_k^j]_{0≤i,j≤4} = Σ_{|S|=5} Vand(η_S)·Vand(ξ_S)` `[P]`/`[T]` (claim 1, exact):
+
+**the committee sum of the products of the two Vandermondes is a single `5 × 5` determinant of mixed power sums** `p_{ij} = Σ_k η_k^iξ_k^j`. Each
+committee term has depth `2E(S) + 40` (both Vandermondes have depth `E(S) + 20`, §59), so `D_5` is the committee sum of the *squares of the
+floors*, with no units and no spectators, and its depth is `40 + 2E_min + 2·excess′` where `excess′` is the cancellation inside the determinant.
+
+**The depth relation** `[T]` (claim 2). On every configuration checked,
+
+`v(G_N) = n + 4(N − 5) + ½·v(D_5) + δ`, `δ ≥ 0`, i.e. `excess′ ≤ excess`,
+
+with `δ = 0` on all `1792` five-point and all `1024` seven-point configurations at level `32`, and at levels `64` and `128` whenever the excess is at
+most `32` (and in most cases beyond: `270` of `300` seven-point samples at `64`); never `δ < 0`. For five points `D_5 = Vand(η)Vand(ξ)` and the relation is
+the five-point lemma. In the deep tail at level `64` (excess `96` to `112`) the determinant's excess is exactly `44 = n − 20` in every case: **the
+Vandermonde skeleton saturates at `n − 20`, and the rest of a deep accident is carried by the units `U_S` of the five-point certificates** (§59),
+which the determinant does not contain. The relation `v(G) ≥ n + 4(N − 5) + ½v(D_5)` is a lower bound on the depth, the wrong direction for the
+prize; its value is that it isolates, in one exactly computable object, the whole of the cancellation that comes from energies and parity, and
+leaves the remainder `δ` as the part the units add.
+
+**Why this is the Cauchy identity of §86.** There the orbit sum of the one chart-independent quantity, `Σ cot² = n(n − 2)/4`, evaluated exactly by
+Vieta. Here the committee sum of the chart-independent product `Vand(η_S)Vand(ξ_S)` (the real chart times the imaginary chart, the two
+Vandermondes exchanged by the quarter turn up to a product of unit cotangents, §63) evaluates exactly as a determinant of the mixed power sums,
+which are the Newton sums of the configuration: Vieta for committees. The lighthouse identity (§67) is what connects it to the certificate:
+`G_N² ≈ 2c·G_fold`, the squares of the committee terms sum to the fold's certificate, and `G_5(S)² = 4Vand(η_S)Vand(ξ_S)·(unit)`, so `D_5` is the
+unit-free shadow of `G_N²`, hence of `2c·G_fold`, hence (by the fold invariance of the excess, §67) of `G_N` itself: that is why its depth is twice
+the certificate's excess and why the relation fails only where the fold invariance fails, in the deep tail of the collision direction.
+
+**What it offers the proof** `[D]`. The missing bound splits once more: (i) the cancellation inside a `5 × 5` determinant of mixed power sums of
+`N` roots of unity, a Vieta/Newton object whose entries are traces of monomials over the configuration, and (ii) the defect `δ`, zero up to
+excess `32` and positive only in the collision direction. For (i) the determinant's depth is a question about Hankel-type determinants of
+power sums, where the classical theory (Heine's identity, orthogonal polynomials, the Christoffel–Darboux structure) applies: the power sums
+`p_{ij}` are the moments of the discrete measure on the configuration, and `D_5` is the Gram determinant of the first five monomials in the two
+coordinates against that measure. The accident is the near-degeneracy of that Gram matrix: five committee directions almost linearly dependent
+over the configuration's measure. That is a statement about orthogonal polynomials on `N` points of the circle, 2-adically, and it is where the
+classical calculus of moments can be brought in.
+
+The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
