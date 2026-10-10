@@ -2610,5 +2610,43 @@ over pairs and four-sets).
 
 The prize is not proved.
 
+## 59. The parity law at the prize's horizon, and the five-point lemma as a Vandermonde `[T]` harness `o026gy` / `[M]` / `[D]`
+
+**Excess zero is an odd cheapest tier.** At conductor `256` and seven points, on `300` random class sets the certificate sits exactly on the
+energy floor when the number of cheapest committees is odd and strictly above it when that number is even, without exception; over `50000`
+class sets the odd fraction is `0.34`, and the census of toolkit §40 (`1.2` million class sets) found excess zero on `0.3386` of them `[T]`/`[M]`.
+So at the prize's own horizon the tier law of §58 is not only a sufficient condition but the whole story of the excess-zero class: **the
+certificate is on its floor exactly when the cheapest committees are odd in number.** Every even cheapest tier cancels, by at least `4`
+(`v(G) ≡ 0 mod 4`, energies `≡ 0 mod 8`), and the census tail (`11.6` units per bit, cut off near one turn) is the distribution of the even-tier
+descent. The problem is now exactly (D) of §58: how far can an even tier descend.
+
+**The descent is collective.** Two cheapest committees differing by one swapped point cancel against each other by an amount that is not a
+function of the chord between the swapped points: at level `64`, pairs swapped at chord `4` cancel by `8`, `16`, `24`, `32`, `40` `[T]`. So the
+even-tier bound cannot be proved pair by pair; the leading units of the committee terms carry more of the configuration than the swapped
+chord.
+
+**The five-point lemma is a Vandermonde.** For five points `4N = 20 = 2·C(5, 2)`, and each factor of `Vand(η) = ∏_{i<j}(η_i − η_j)` has depth
+`E_ij + 2` (`η_i − η_j = (x_i − x_j)(1 − 1/x_ix_j)`, the second factor of depth `2` because `k_i + k_j ≡ 2 mod 4`; for a couple `η_j = −η_i` and the
+depth is `n + 2 = E_ij + 2` as well). Hence the five-point lemma reads
+
+`v(G_5) = n + v(Vand(η)) = n + v(Vand(ξ))` `[T]` (all `1792` configurations at level `32`),
+
+the depth of twice the Vandermonde of the real coordinates: the five-point certificate has the depth of a discriminant, `v(G_5²) = 2n + v(disc P)`
+with `P = ∏(Y − η_i)` the Pell polynomial. The quotient `G_5/(2·Vand(η))` is an element of `Z[ζ]`, real, with odd constant coefficient, hence a
+unit `[T]`. But it is antisymmetric in the five points, so **it is not a polynomial in the `x_i`** (an antisymmetric polynomial vanishes when two
+points coincide, and would be `≡ 0` modulo the uniformiser): integrality here is only the depth inequality at the prime above `2`, since the
+Vandermonde at roots of unity is a power of the uniformiser times a unit. The lemma is a statement about a unit, and its natural form is a
+quotient of alternants, Schur-like, not a polynomial identity. The symmetric pair-sum product has the right depth and gives the first digits,
+`G_5 = 2ζ^4·∏_{i<j}(η_i + η_j)·(1 + O(π^6))` exactly `[T]`, but it vanishes on couples where the certificate does not, so it is only the leading
+term of a series whose next coefficient (depth `6`, a cubic symmetric form) carries the couples.
+
+**Reading** `[D]`. The five-point floor `20 + n + E` is `v(2) + v(Vand(η))`: one turn for the fold-trace, and one chord plus a quarter-turn-chord
+(`x_ix_j − 1`, the chord of the pair to the hole at the origin of the pair's product) for every pair. The committee expansion (§58) then says
+the `N`-point certificate is a sum of `C(N, 5)` discriminant-depth terms with spectator weights, and (D) asks how far such a sum can cancel. The
+alternant form of the five-point certificate is the natural next target: a determinant whose entries are the Pell/hole data of the five points
+would make the leading units of §58 explicit and the even-tier descent computable.
+
+The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
