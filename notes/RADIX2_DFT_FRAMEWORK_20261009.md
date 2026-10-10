@@ -3193,5 +3193,64 @@ the rotation `q̃_2σq_1/(ζ_n√M̃)` comes to `±1` (§57), and, for the targe
 
 The prize is not proved.
 
+## 72. Ticks, clicks, turns, octaves: tangent, cotangent and arctangent with the fold as time, and the prize parameters as the limits `[P]` / `[T]` harness `o026hm` / `[D]`
+
+(§71 and harness `o026hl` are the peer session's boundary lemma, which closes the case `m = e − 1` of the square-class dichotomy: with §§64–66 the
+dichotomy is now complete. This section was written in parallel and renumbered.)
+
+**The units of time.** Four quantities measure depth, all powers of two apart:
+- a **tick** is `v(ζ_{2n} − 1) = 1`, the fundamental angle `π/n` (§53), one bit of the budget (toolkit §32);
+- a **click** is `v(1 + i) = n/2`, the uniformiser of the quarter turn's field `Q_2(i)`, half a turn;
+- a **turn** is `v(2) = n`, the fold's unit of time, one e-folding (toolkit §42);
+- an **octave** is one fold `x ↦ x²`, which halves the level: it does not change a depth, it changes the meaning of a tick.
+
+At the prize parameters (`n = 128`, conductor `256`): the budget `A = 128` bits is **one turn = two clicks = 128 ticks**, the horizon is `7` octaves.
+
+**Every chiral point is one click from the holes, at every octave** `[P]`/`[T]` (claim 1). For a chiral slope `t = tan(kπ/n)`,
+`tan θ − 1 = (2 sin θ − 2 cos θ)/(2 cos θ) = −(1 + i)ζ^{−k}(ζ^{2k} − i)/(2 cos θ)`, and `v(1 + i) = n/2`, `v(ζ^{2k} − i) = v(2 cos θ) = 2` (`2k ≡ 2`, `n/2 ≡ 0 mod 4`), so
+
+`v(tan θ_k − 1) = v(tan θ_k + 1) = n/2`, exactly, for every chiral `k`,
+
+and the same holds for every fold `2^jθ_k` up to the third-last rung (there `v(2cos) = 2^{j+1}` and the numerator keeps pace); at the second-last
+the slope is exactly `±1` (the point lands *on* a hole), at the last it is the pole (`tan(kπ/2)`). In the units of its own level a folded point is
+again exactly one click from the holes: **"one click from the hole" is an octave invariant.** This sharpens §50 (`tan ≡ ±1` to half a turn) to
+an equality, uniform over the family, with no configuration dependence at all: the configuration lives entirely in the digits *beyond* the
+first click.
+
+**The eighth roots collapse within a click** `[P]`/`[T]` (claim 2). `v(1 − i) = n/2`, `v(1 − ζ_8) = n/4`, `v(1 − (−1)) = n`. Modulo one click the four
+slopes `±1, ±i` are one point: the holes of the tangent chart (`±1`, where tangent and cotangent are glued, §70) and the poles of the
+arctangent chart (`±i`, the light cone of §41) *coincide* 2-adically to half a turn. That is "touching infinities" (§50) made exact. The sign
+`−1` separates from `1` only at one full turn, i.e. at the prize budget: **the budget is exactly the depth at which the sign becomes visible**,
+which is where chirality lives (§§28–29).
+
+**Why the arctangent does not read the angle 2-adically** `[P]` (claim 3). The subtraction law `tan(θ − π/4) = (t − 1)/(1 + t)` is exact, and
+for a chiral point its right side is a *unit* (numerator and denominator both one click deep). The 2-adic arctangent converges only on `2Z_2`
+(term depths `2k + 1` at `x = 2`), so it cannot be applied: 2-adically every chiral point *is* at the hole, and its angle is not a slope but the
+Galois coordinate `k = 5^s` of §56, read by the logarithm with base `5`, not by the arctangent. Archimedean, the arctangent's Gregory–Leibniz
+series `π/4 = 1 − 1/3 + 1/5 − ⋯` is exactly what the gluing at the hole produces (§70); 2-adically the same odd reciprocals are units and the
+series does not converge: the two worlds read the hole in opposite ways. Euler's accelerated series `arctan x = Σ_k 4^k k!²/(2k+1)!·x^{2k+1}/(1+x²)^{k+1}`
+has coefficient depths `2k − s_2(k)` `[T]` (claim 4): Kummer's carries once more, the same counting as the tangent numbers (§68).
+
+**The fold as time on the slope** `[D]`. The time-one map is the doubling `t ↦ 2t/(1 − t²)`, Newton's step for `z² + 1` (§50); its inverse, the
+half angle `t ↦ t/(1 + √(1 + t²))`, is the apotome map (`1 ↦ √2 − 1`, §68) with two branches, the two lifts. Along the orbit of a chiral slope the
+depth of `t − 1` is constant at one click, then jumps to the hole, then to the pole: the slope's history is flat for `M − 2` octaves and ends in
+two clicks. The cotangent's fold series `cot θ = Σ_j 2^j tan(2^jθ)` (§62) is the time-integral of that orbit, one term per octave, and its
+termination at the hole is the orbit reaching the hole.
+
+**The prize parameters as limits** `[D]`. In every series of this calculus the terms are spaced by turns (fold series, Artin–Hasse, the Pell
+series in `2`) or by clicks (the chiral slope's distance to the hole, the Pythagorean tie of §57), and the budget is one turn: so **the prize sees
+the first term of every turn-series and the first two of every click-series**, nothing more. Infinite level removes the pole from the cotangent
+and makes the Witt congruence of the certificate tower exact in the limit (toolkit §42); the prize truncates both at the first rung. The
+constant in the bound, measured as at least `16 = n/8` ticks at conductor `256` (one lift), is the part of the second click that the first term
+of the series does not see.
+
+**Correction and status of `R`** `[T]`. The symbolic computation of §69 (five points, `G` with `5591` monomials, the fold with `11597`, `G² − 2cG_f` with
+`203924`) shows that `G² − 2c·G_f` is **not** divisible by `4` as a polynomial in `η_i, ξ_i` for `c ∈ {1, −1, i}` (`c = −i` still running when this was
+written): the fold congruence of §67 is *arithmetic*, true at the roots of unity and not as a polynomial identity. So `R` is not a polynomial
+in the alphabet; it depends on the arithmetic of the points (the symmetric functions modulo powers of `2` at roots of unity), and the Witt
+structure, if it holds, is a statement about the configuration, like the committee parity law, not about the universal Pell series alone.
+
+The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
