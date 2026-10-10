@@ -1482,4 +1482,46 @@ theorem (technique note §§XIII, XVI (D)).
 
 The prize is not proved.
 
+## 42. Fold time in classical formulas: the excess does not depend on the level; Newton and Herbrand clocks `[P]` / `[T]` harness `o026hh` / `[D]` / `[C]`
+
+**The question.** One tick is one fold, one rung. Wherever a classical formula has an iteration count, a layer index, a round count or a scale,
+the tick can be put in its place. Three such formulas make predictions about our objects, and they are tested here.
+
+**Iwasawa growth: no transient** `[T]` (claims 1–2). Fix the configuration as `2`-adic integers (a point of the solenoid) and refine it rung by
+rung. Weierstrass preparation (fold calculus §VII) predicts `v(G_n) = μn + λ` "for every level large enough". Measured: it holds *exactly from the
+first level at which the configuration is admissible*, with `μ = 1`, so the excess over the energy floor `4N + n + E_min` (§40) is the same at
+every level. Scratch run: `600/600` configurations (`400` resolved at level `32` and followed to `1024`; `200` born at level `128`, a pair separating
+only there, followed to `1024`); harness: `120`. Named: `(377, 1173, 2233, 2313, 3017, 3213, 3537)` is born at level `128` with excess `136`, more
+than the turn there, and keeps `136` at `256`, `512` and `1024`. In the early-resolved sample every five-point excess is `0` and every seven-point
+excess is `16`; born at `128`, the seven-point excess ranges over `0, 8, …, 72` and `136`.
+
+*Reading* `[D]`. In §VII each zero `α` of the Iwasawa element `F_k` contributes `min(1, n·v_2(α))` to `v(G_n) − μn`. Constancy from the birth level
+`n_0` on means every zero has `v_2(α) ≥ 1/n_0`: no zero of `F_k` lies on a shell at or above the birth level, so refining never moves a zero across
+a shell. The excess is `λ − 4N − E_min`, the number of zeros of `F_k` beyond the torsion zeros of the cheapest committee (fold calculus §XIII,
+first bullet): a property of the `2`-adic configuration alone, present at infinite level, neither created nor removed by truncation. So the
+picture "fine at infinity, accidents when truncated" is not what refinement does with the lifts held fixed: the census of §40 at conductor
+`256` is inherited unchanged by every finer level, and what grows with the horizon is only the family (configurations born later). §40's extreme
+`n + 16` then reads as a statement about *birth time*: the largest excess of a configuration born at level `n_0` is about one turn of `n_0`
+plus a constant `[C]`, to be tested. The missing theorem moves entirely to infinite level: a bound on `λ(F_k) − 4N − E_min` by the birth level.
+
+**The Newton clock** `[P]`/`[T]` (claim 3). In the root-approximation question of framework §§49, 64 one Newton step is one fold:
+`x′ = (x + M̃/x)/2` gives `M̃ − x′² = −(M̃ − x²)²/(4x²)`, so the relative depth goes `r ↦ 2r − 2e`, i.e. the tie excess goes to
+`2·excess − n`, with fixed point one turn. Above one turn the clock runs forward (the local square theorem); below it runs backward. Started at
+`D` it converges only above one turn, so it misses the boundary squares at `n − 4` (all `1024` squares at level `32`) and, trivially, every
+ramified configuration; the fold-plane step `D + T̃` of framework §64 decides the class in one move in every case checked. Newton time is
+Hensel again; the useful first tick is the fold-plane step.
+
+**Herbrand time** `[T]`, negative (claim 4). The upper ramification breaks of the cyclotomic tower are at the integers, so upper numbering is
+rung time, and Herbrand's `φ` converts `K`'s lower numbering into it (lower depth `2^v − 1` is rung `v`). The excess of framework §64 is a
+lower break of `K(√M̃)/K`; to read it as a rung over `Q_2` the square class of `M̃` must be Galois-stable. It is stable under `σ_{−1}` (framework
+§66) but not under `σ_5` in `1280` of the `2816` level-`32` configurations (`161/180` at `64`, `119/120` at `128` in the scratch run), so in general
+`K(√M̃)/Q_2` is not Galois; the converted times are fractional (`2.5, 3.75, 4.125, …`), integral only in the no-tie case, at the top rung. No
+canonical rung time.
+
+**Not tested** `[D]`. FRI's round-by-round soundness (the commit-phase error is a sum over rounds of per-fold errors, corpus
+`L.hab22_fri_chain`), which is where per-rung statements become the prize statement; the fold-trace as the transfer operator of the doubling
+map; the per-tick product formula, a tautology.
+
+The prize is not proved.
+
 *Status: toolkit and programme. Nothing here changes an open link. **The prize is not proved.***
