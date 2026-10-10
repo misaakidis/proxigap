@@ -2648,5 +2648,44 @@ would make the leading units of §58 explicit and the even-tier descent computab
 
 The prize is not proved.
 
+## 60. Two alphabets, two holes: the certificate as the determinant of the Pell vectors, and the five-point depth law `[P]` / `[T]` harness `o026gz` / `[D]`
+
+**Intuition.** A configuration has two alphabets, the real coordinates `η_i = x_i + 1/x_i` and the imaginary ones `ξ_i = x_i − 1/x_i`, and the
+Pell polynomial has two holes, `Y² = 2` and `Y² = −2` (the quadratic subfields `χ_8` and `χ_{−8}` of §37). The quarter turn `x ↦ ix` sends
+`η_i ↦ iξ_i`, hence `e_m ↦ i^m e_m(ξ)`, and the Pell coordinates are power series in the turn (§58) whose terms carry `2^{(N−j)/2}` against `i^j`:
+the quarter turn **swaps the alphabet and swaps the hole**, `τQ_1 = ±i·Q_1^−(ξ)`, `τQ_2 = ∓i·Q_2^−(ξ)`, where `Q^−` is the same series with `2`
+replaced by `−2`. Written out `[P]`/`[T]` (`o026gz` claim 1, all `1792` five- and `1024` seven-point configurations at level `32`, `21` at `64` with
+`N = 5, 7, 9`):
+
+`G_N = i·(−1)^{(N−1)/2}·[Q̃_2(η)·Q_1^−(ξ) − Q̃_2^−(ξ)·Q_1(η)]`, `Q̃_2^− = Q_2^− − (N − 1)Q_1^−` (the shear reversed),
+
+i.e. `G_N/i = ±(det[[Q_2, Q_1], [Q_2^−, Q_1^−]] + 2(N − 1)Q_1Q_1^−)`: **the certificate is the area spanned by the two Pell vectors**, the real one at the
+hole `+2` and the imaginary one at the hole `−2`, plus the shear. It vanishes when the two vectors are parallel. The overall sign is the
+handedness `N mod 4` of §56. The inner-product form of §47 is this determinant after the quarter turn; the mirror relation of §33 is its
+leading cancellation; the Pell series are
+`Q_1 = Σ_{j odd} 2^{(N−j)/2}F_j`, `F_j = e_1e_{j−1} − e_j`, and `Q_2 = Σ_{m even} 2^{(N−1−m)/2}K_m`, `K_m = e_3e_m − e_2e_{m+1}`.
+
+**Five points in closed form** `[P]`/`[T]` (claim 2). With `u = F_5 = e_1e_4 − e_5` (the pair form), `v = F_3 = e_1e_2 − e_3` and `w = K_4 = e_3e_4 − e_2e_5`
+(the four-set form), `Q_1 = u + 2v`, `Q̃_2 = w + 4u + 4v`, and
+
+`G_5/i = det(w, u) + 12·det(v, u) − 2(w_ηv_ξ + w_ξv_η) + 8u_ηu_ξ − 16v_ηv_ξ`, `det(a, b) = a_ηb_ξ − a_ξb_η`.
+
+**The five-point depth law** `[T]` (all `1792` level-`32` configurations): `v(G_5) = min(v(det(w, u)), 2n + v(w) + v(v))`, the three other terms
+never matter; the determinant wins in `768` cases and the cross term in `1024`. Three exact regularities go with it: `v(v) = v(u) − 4`;
+`v(u_ξ − u_η) = v(u) + n − 2` and `v(w_ξ − w_η) = v(w) + n − 2`. The last two say what the imaginary alphabet is: `ξ_i = η_i − 2/η_i − …`, one
+turn minus a chord away from the real one, so `det(w, u) = w_η(u_ξ − u_η) − u_η(w_ξ − w_η)` is **a Wronskian along the quarter turn**, `−2·(w·Du − u·Dw)`
+to leading order with `D = Σ_i η_i^{−1}∂_{η_i}`, i.e. `−2u²·D(w/u)`: the derivative of the ratio of the four-set form to the pair form in the
+direction of the quarter turn. The five-point lemma `v(G_5) = n + E + 20` is therefore the statement that this Wronskian and the cross term
+`4wv` between them always reach exactly the Vandermonde depth `E + 20` plus one turn: in the cross regime `E = n + v(w) + v(v) − 20`, an identity
+between the total energy and the depths of two symmetric forms; in the Wronskian regime the internal cancellation of `w·Du − u·Dw` is what
+decides. Both are now statements about three explicit symmetric functions of five chiral points.
+
+**Correction to §59** `[X]`. The remark that the pair-sum product `∏(η_i + η_j)` "vanishes on couples where the certificate does not" is
+withdrawn: `η_i + η_j = 0` only for antipodal points, which are inadmissible, and the configuration on which it was observed was not
+admissible. On the admissible family `v(η_i + η_j) = E_ij + 2` everywhere (claim 3), so the pair-sum product is a legitimate candidate leading
+term on the whole family; its agreement with the certificate remains six digits.
+
+The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*

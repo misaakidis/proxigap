@@ -8,7 +8,7 @@ Claims.
           configurations at level 64.  Being antisymmetric in the five points, the quotient is not a polynomial in the x_i: the five-point lemma is a
           statement about a unit, not a polynomial identity.
   (2) [T] first digits of the five-point certificate: G_5 / (2 zeta^4 prod_{i<j}(eta_i + eta_j)) = 1 + O(pi^6) exactly (depth of the difference 6) on the
-          four couple-free level-32 configurations named in the code; the pair-sum product has the right depth E + 20 but vanishes on couples.
+          four couple-free level-32 configurations named in the code; the pair-sum product has the right depth E + 20.  (Correction, see o026gz claim 3: it vanishes only for antipodal points, which are inadmissible.)
   (3) [T] parity law at the prize's horizon (n = 128, conductor 256, N = 7): on 300 random class sets (one lift each), an odd number of cheapest
           committees gives excess 0 over the floor 4N + n + E_min, and an even number gives excess > 0, without exception.  Over 50000 random
           class sets the odd fraction is 0.34 +- 0.01; the scratch census (scratchpad/census256.py, 1.2 M class sets) found excess 0 on
