@@ -3103,5 +3103,46 @@ algebraic task, and the Witt structure of the tower is a theorem exactly when th
 
 The prize is not proved.
 
+## 70. The glued tangent–cotangent wave: one continuous graph from the two charts, with the certificate's symmetry and the arctangent's series as coefficients `[P]` / `[T]` harness `o026hk` / `[D]`
+
+**The gluing.** Tangent and cotangent are the two affine charts of the slope line, exchanged by inversion `t ↦ 1/t` (§53), and they meet on the
+unit circle of slopes, `|t| = 1`, which is the set of holes `θ = ±π/4, ±3π/4`. Take on every arc the *nearer chart*:
+
+`W(θ) = tan θ` where `|tan θ| ≤ 1`, `W(θ) = cot θ` where `|cot θ| ≤ 1`.
+
+The two agree at the holes (`tan = cot = ±1`), so `W` is continuous: a wave with tangent-shaped teeth, bounded by `1`, with corners of slope `±2` at
+the holes, zeros at the axes `0, π/2`, odd, of period `π`, symmetric about `π/4`, and **antiperiodic under the quarter turn**, `W(θ + π/2) = −W(θ)` `[P]`
+(claim 1). The figure `notes/figures/fold_wave_20261010.png` draws it with the two charts and the chiral points of level `16`.
+
+**It has exactly the certificate's symmetry.** `τ`-oddness forces a sine series in `sin(2mθ)` with `m` odd: frequencies `≡ 2 mod 4`, the frequency
+class of the certificate `G` (§25). `W` is the archetypal `τ`-odd function on the circle: continuous, unit-sized, with the holes as its extrema and the
+axes as its zeros; the certificate is a `τ`-odd element of `Z[ζ]`, and both see the circle through the same eight-fold symmetry (the Klein group of
+§37 acting on the two charts).
+
+**The coefficients are the Leibniz deficits of the arctangent** `[P]`/`[T]` (claim 2, exact for `m ≤ 11`):
+
+`W(θ) = Σ_{m odd} w_m·sin(2mθ)`, `w_m = 2 − (4/π)·(L_K + L_{K+1})`, `K = (m − 1)/2`, `L_K = Σ_{k=1}^K (−1)^{k−1}/(2k − 1)`.
+
+The `2` is the formal Fourier coefficient that tangent and cotangent share (`tan θ = 2Σ(−1)^{k−1}sin 2kθ`, `cot θ = 2Σ sin 2kθ` as distributions); the
+correction is a pair of partial sums of the Gregory–Leibniz series `π/4 = arctan 1 = 1 − 1/3 + 1/5 − ⋯`. **Gluing the two charts at the hole
+`θ = π/4 = arctan 1` makes the arctangent's series appear in the Fourier coefficients**, the inverse function of the glued function; the
+coefficients tend to zero like `(−1)^K/(4K²)` (the corner), and the partial Fourier sum to `m = 41` is within `0.015` of `W` (claim 4).
+Cauchy's Basel template (§67) is visible: a Fourier series whose coefficients are partial sums of an arctangent series, converging because of a
+corner at the hole.
+
+**2-adically** `[T]` (claim 3). At a chiral point both charts are units `≡ ±1` to half a turn (§50), so `W(θ_k)` is a unit `≡ ±1 (mod` half a turn`)`:
+the glued wave is flat on the chiral orbit to half a turn, and its sign digits are the bit-reversed digits of §62. The Leibniz partial sums
+`L_K` are 2-adic integers (odd denominators) but the series does not converge 2-adically, as `arctan` has radius `|x| < 1`: the coefficients
+`w_m` mix `π` and are archimedean objects; what transfers is the structure (`τ`-odd, holes as extrema, frequencies `2 mod 4`), not the numbers.
+
+**Reading** `[D]`. `W` is the function "distance to the nearer axis in the slope coordinate", the chordal metric of the slope sphere folded onto
+the circle. The certificate, in the right-triangle picture (§54), is the adjacent leg; its tangent `D/T` and cotangent `T/D` are the two charts of
+the fold-plane angle, and the glued `W` of that angle is `min(|tan φ|, |cot φ|)`, which is small exactly at an accident (`cot φ → 0`) and at the
+anti-accident (`tan φ → 0`): **the glued wave of the fold-plane angle is the certificate or the anti-certificate, whichever is the smaller, measured
+against the hypotenuse.** The quadratic-defect bound (§65) says that 2-adically this minimum cannot be arbitrarily small unless the hypotenuse's
+norm is a square.
+
+The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
