@@ -12,7 +12,13 @@ Claims.
           the archimedean face of the accident; 2-adically every winding of an odd polygon is a unit (section 102).
   (4) [D] hence the depth bound in the form excess <= alpha n is a theorem for every alpha >= log2 sup|G| - 1 (about 28 for seven
           points) as soon as G != 0; the content of lemmas (S) and (U) is the constant (2 in the data) and, through it, nonvanishing.
-Runtime: about 5 s.
+  (5) [T] the torsion-coset check for the simplest shapes, by float evaluation on random torus points of each coset: among the 128
+          rotation cosets x_2 = zeta_128^c x_1 and the 128 sum-type cosets x_2 = zeta_128^c / x_1 (other points free), only the antipodal
+          coset c = 64 lies in the zero set of Phi_5 and none in that of Phi_7; among the two-pair rotation cosets (c1, c2 in steps of 8)
+          only (64, 64) lies in the zero set of Phi_7, and no rotation + sum-type pair does.  The Aliev-Smyth bound on the number of maximal
+          torsion cosets of a hypersurface in n variables, c1(n) d^c2(n) with c2(7) = 9568, gives no bound on the order of isolated torsion
+          points, so Laurent's finiteness stays ineffective here.
+Runtime: about 25 s.
 """
 import cmath
 import itertools
@@ -75,4 +81,24 @@ if __name__ == "__main__":
         x0 = cmath.exp(2j * math.pi * random.random())
         assert abs(abs(sum((x0 * cmath.exp(2j * math.pi * k / 3)) ** 3 for k in range(3)) + 0) - 3) < 1e-9
     print("(3) |p_m| <= N with equality at a collapsed configuration")
+    random.seed(7)
+    M = 128
+
+    def in_zero_set(N, make):
+        for _ in range(8):
+            xs = [cmath.exp(2j * math.pi * random.random()) for _ in range(N)]
+            make(xs)
+            if abs(G_float(xs)) > 1e-4:
+                return False
+        return True
+
+    for N, expect in ((5, [64]), (7, [])):
+        rot = [c for c in range(M) if in_zero_set(N, lambda xs, c=c: xs.__setitem__(1, cmath.exp(2j * math.pi * c / M) * xs[0]))]
+        inv = [c for c in range(M) if in_zero_set(N, lambda xs, c=c: xs.__setitem__(1, cmath.exp(2j * math.pi * c / M) / xs[0]))]
+        assert rot == expect and inv == [], (N, rot, inv)
+    two = [(c1, c2) for c1 in range(0, M, 8) for c2 in range(0, M, 8)
+           if in_zero_set(7, lambda xs, c1=c1, c2=c2: (xs.__setitem__(1, cmath.exp(2j * math.pi * c1 / M) * xs[0]),
+                                                       xs.__setitem__(3, cmath.exp(2j * math.pi * c2 / M) * xs[2])))]
+    assert two == [(64, 64)], two
+    print(f"(5) torsion cosets in the zero set among one-pair rotation/sum cosets and two-pair rotation cosets: only the antipodal ones [{time.time() - t0:.0f} s]")
     print(f"runtime {time.time() - t0:.0f} s. The prize is not proved.")
