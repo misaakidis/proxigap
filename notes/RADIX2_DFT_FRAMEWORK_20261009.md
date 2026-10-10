@@ -5077,5 +5077,52 @@ proved from the lemma, and level independence of the depth under lifts holds wit
 whenever that is positive. The residue-field cancellation rule of step 4 is the same mechanism as §79's "odd tiers never cancel", one chord
 at a time. **The prize is not proved.**
 
+## 116. An antipodal pair factors out of the certificate: the exact zeros, the fold dichotomy, and the one-pair newborn in closed form `[P]` / `[T]` harness `o026jf`
+
+**Intuition.** The accident, Euler's relation `x^n + 1 = 0` at a pair of points, is not a small cancellation in the certificate: it is a factor.
+Put two antipodal points `x, −x` into any configuration and the certificate becomes an explicit scalar times the certificate of the other
+`N − 2` points. So the exact zeros of the certificate are the configurations with so many antipodal pairs that fewer than five points are left,
+and a deep configuration at level `n` is what the fold maps onto such a zero: a newborn with two quarter-turn pairs is a square root of an
+exact zero one level down. A newborn with a single quarter-turn pair is not: its fold is a nonzero certificate of the five other points, and
+the newborn inherits from it exactly as a lift inherits, which gives its excess in closed form. `[D]`
+
+**The matrix form of the Pell recursion** `[P]`. In the certificate's definition each point acts on the vector `(a, b)` by `(a, b) ↦ (b − ηa, 2a − ηb)`,
+the matrix `J − η` with `J = [[0, 1], [2, 0]]`, `J² = 2`. These commute, so after all points `(a, b) = P(J)(0, 1)` with `P(t) = ∏_k (t − η_k)`: writing
+`P(√2) = A + B√2`, `(a, b) = (B, A)` (the Pell vector of §28). Then `q_1 = e_1 B + A`, `q_2 = e_3 B + e_2 A`, the same on the `iξ` side gives `(p_1, p_2)`,
+and `G_N = q_2 p_1 + p_2 q_1 + 2(N − 1) q_1 p_1`.
+
+**The factorisation** `[P]` (claim 1). An antipodal pair contributes `(J − η)(J + η) = 2 − η² =: s` on the `η` side and `(J − iξ)(J + iξ) = 2 + ξ² = −s`
+on the `iξ` side (`ξ² = η² − 4`); `e_1` is unchanged, `e_2` gains `−η²` and `e_3` gains `−η² e_1`. Hence `q_1 = s q_1′`, `q_2 = s(q_2′ − η² q_1′)`,
+`p_1 = −s p_1′`, `p_2 = −s(p_2′ + ξ² p_1′)`, and
+
+    G_N(x, −x, rest) = −s² [q_2′p_1′ + p_2′q_1′ + (ξ² − η² + 2(N − 1)) q_1′p_1′] = −(2 − η_x²)² · G_{N−2}(rest),
+
+since `ξ² − η² + 2(N − 1) = 2(N − 3) = 2((N − 2) − 1)`. Exact on `48` configurations (`N = 5, 6, 7, 9`, levels `32`, `64`). The factor is
+`−(x² + x^{−2})² = −(x⁴ + 1)²/x⁴`, of depth `2·v(x⁴ + 1)`, which is `8` chords at every level for a chiral point.
+
+**The exact zeros** `[T]` (claim 2). `G_1 = G_3 = 0` identically while `G_2, G_4 ≠ 0`: the certificate needs five points. So for seven points two
+antipodal pairs leave three and the certificate vanishes exactly; one pair leaves a five-point certificate. In general the exact zeros are
+the configurations with more than `(N − 5)/2` antipodal pairs.
+
+**The fold dichotomy** `[T]` (claim 3). Level `64`, seven points, `500` random configurations and the named ones: a newborn with exactly one
+quarter-turn pair has a nonzero folded certificate `G_{n/2}(k mod n)` (`243/243`), and with two or three pairs the folded certificate is zero
+(`226/226`). **Every deep configuration is of the second kind**: the one-pair newborns have excess `0, 8, 16` only, the two-pair ones up to `72`
+and the three-pair ones (the §110 orbit among them) up to `112`.
+
+**The one-pair newborn in closed form** `[T]` (claim 4). For seven points with one quarter-turn pair,
+
+    excess = E(rest) − E_min,
+
+`rest` the five points outside the pair: `149/149` at level `64`, `24/26` at `128`, the two exceptions (`(105, 145, 153, 181, 185, 193, 245)` and
+`(5, 17, 53, 81, 109, 213, 221)`, excess `40` against `48`) having a birth defect of `n/2 − 8` instead of `n/2`. Mechanism: by the factorisation
+the fold has depth `8 + (n/2 + 20 + E(rest))` in its own units, and the newborn sits `n/2` above its fold (level independence across the birth,
+§112's margin), so `v(G_n) = n + 28 + E(rest)` and the excess is the energy of the five-point complement above the cheapest committee.
+
+**Reading** `[D]`. The induction over digits of §108 now has an algebraic base: the certificate of a folded newborn is either a scalar times a
+smaller certificate (one pair: inherited, excess in closed form) or exactly zero (two or more pairs: the seeds). The seed bound is the
+question of how deep a square root of an exact zero can be, and the quarter-turn pair does not factor with a scalar (the remainder of the
+same computation has sixty-one unit-coefficient terms), which is where the work remains. The Vandermonde-sum law of the peer (§115) and this
+factorisation should combine: an antipodal pair in a committee sum. **The prize is not proved.**
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
