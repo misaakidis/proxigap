@@ -2721,5 +2721,48 @@ the committee expansion (§58) reduces every `N` to these.
 
 The prize is not proved.
 
+## 62. The three series of tangent and cotangent, the fold series, and its limits at the prize parameters `[P]` classical / `[T]` harness `o026hb` / `[D]`
+
+**Three series, one object.** The cotangent has a *pole series* (Mittag-Leffler), `cot θ = Σ_{m∈Z} 1/(θ − mπ)`, poles at the half turns; a *power
+series* (Bernoulli), `cot θ = 1/θ + Σ_m c_mθ^{2m−1}`, `c_m = (−1)^m4^mB_{2m}/(2m)!`, and `tan θ = Σ_m t_mθ^{2m−1}` with `t_m = (−1)^{m−1}4^m(4^m − 1)B_{2m}/(2m)!`
+(the tangent numbers); and a *fold series*, from the one-rung identity `tan θ = cot θ − 2cot 2θ` telescoped over the rungs:
+
+`cot θ = Σ_{j<L} 2^j·tan(2^jθ) + 2^L·cot(2^Lθ)`.
+
+The fold series is the bridge between the other two. In poles: `2^jcot(2^jθ) = Σ_m 1/(θ − mπ/2^j)` is the cotangent with poles on the rung-`j`
+lattice, and `2^jtan(2^jθ)` is minus the sum over the *new* poles of rung `j + 1`, the odd ones: each term of the fold series is the set of holes
+that one fold adds. In coefficients: `Σ_j 2^j tan(2^jθ) = Σ_m t_mθ^{2m−1}·Σ_j 4^{mj}`, and `Σ_j 4^{mj} = 1/(1 − 4^m)` turns `t_m` into `c_m`,
+`c_m = t_m/(1 − 4^m)` `[T]` (claim 3): **the factor `4^m − 1` of the tangent numbers is exactly what the geometric fold series divides out.**
+Two limits: archimedean `|4^m| > 1`, the series is formal and the truncation leaves the pole term `2^Lcot(2^Lθ)`; 2-adically `|4^m| < 1`, the
+series converges, `2^Lcot(2^Lθ) → 1/θ`, and `cot θ − 1/θ = Σ_{j≥0}2^j tan(2^jθ)`: **at 2-adic infinity the fold series is the cotangent with its
+pole removed.** Archimedean the horizon hits the pole, 2-adically infinity removes it (§§50, 53).
+
+**For a chiral angle the series terminates at the horizon** `[P]`/`[T]` (claim 1). With `θ = kπ/n`, `k` odd, `n = 2^M`, the rung `M − 1` is the
+quarter turn, `2^{M−1}θ = kπ/2`, a *zero* of the cotangent, so the remainder vanishes identically:
+
+`cot(kπ/n) = Σ_{j=0}^{M−2} 2^j tan(2^j·kπ/n)`, exactly, in `Z[ζ_{2n}]` (`cot = iη/ξ`, `tan = −iξ/η`, folds `x^{2^j}`), all chiral `k` at levels `32`, `64`.
+
+Each term is exactly one turn deeper than the previous (`ξ` and `η` of a chiral point have equal depth), so the cotangent of a chiral point is a
+number written in turns, one digit per rung. The digits are signs: `tan(2^jθ)` is positive iff bit `M − 1 − j` of `k` is `0`, and since the tangent
+of a chiral point is `±1` to half a turn (§50), **the cotangent of a chiral point is, to half a turn per digit, the signed-binary number
+`(n/2 − 1) − 2·rev(k)`**, `rev` the bit reversal of the frequency `[T]` (claim 2). The fold series reads the Galois angle's bits from the top: the
+bit-reversal permutation of the FFT, the fold deleting the top digit (§56), "FFT from the leaves, inverse from the root" (§46).
+
+**The same series in the fold plane** `[P]`/`[T]` (claim 4). With the plane's `−1 = d = ζ_{n/2}`, a vector `T + ζ_nD` of angle `φ` (`tan φ = D/T`,
+§54) squares to `(T² + dD²) + ζ_n(2TD)`, so `cot 2φ = (T² + dD²)/(2TD)` and `cot φ − 2cot 2φ = −d·tan φ` exactly; hence
+`cot φ = −d·Σ_{j<L}2^j tan(2^jφ) + 2^Lcot(2^Lφ)`. The excess over the tie is `v(cot φ)` and an accident is `cot φ = 0`, the right angle: **an
+accident at one rung is the pole of the cotangent at the next**, `2φ = π`, and each further rung adds one turn to the pole. The square-class
+dichotomy (§§49, 57) is the statement about the denominator `T² + dD² = N(T + ζ_nD)` of the first fold.
+
+**The limits at the prize parameters** `[D]`. At conductor `256`, `n = 128 = 2^7`: six terms, at depths `0, n, 2n, …, 5n`; the horizon term is zero.
+The budget is one turn (`A = 128` bits `= n`, toolkit §32), so **within the budget the series is its first term**: `cot θ ≡ tan θ` modulo one turn,
+i.e. `tan²θ ≡ 1`, which is the chirality statement of §50; the second term, `2tan 2θ`, begins exactly at the budget's edge, and the bound
+"one turn plus a constant" is the statement that the certificate is determined to within the first fold. The infinite limits are the two
+readings of the cotangent's pole: the archimedean horizon reaches it (`tan(kπ/2) = ∞` at the last rung, "touching infinities", §50), the 2-adic
+infinity removes it. As the horizon grows with the budget (horizon digits `=` budget bits), the visible part of the series is always one rung:
+the snapshot (toolkit §28) sees one fold of the cotangent.
+
+The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
