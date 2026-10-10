@@ -1580,4 +1580,43 @@ but by the *operation* "one more fold costs one more factor of `2`", which is Ku
 
 The prize is not proved.
 
+## 43. Log and exp base 2 count and bound the accidents: what replacing `e` by `2` buys, exactly `[P]` classical / `[T]` harness `o026ia` / `[D]`
+
+**The valuation is the base-2 logarithm.** `|x|_2 = 2^{−v(x)}`, so `v = −log_2|·|_2` counts the factors of `2` with no approximation: **the accidents are
+counted by `log_2` exactly**, the depth of the certificate being the number of binary digits it loses. Every "`e`" of archimedean analysis that
+measures growth becomes a count of digits:
+- *Stirling* `n! ≈ (n/e)^n` becomes Legendre, `v_2(n!) = n − s_2(n)` `[P]`/`[T]`: the factorial loses one digit per unit of `n` minus one per binary
+  digit of `n`, which is the carry chain of framework §81; archimedean `log_2(128!) ≈ 716`, 2-adic depth `127`.
+- *Euler's identity* `e^{iπ} = −1` becomes `(1 + i)² = 2i` `[P]`: a click squared is a turn times `i` (framework §72), and `u^n = −2·unit` (§81).
+- *Continuous compounding* `(1 + 1/n)^n → e` becomes `3^{2^k} = 1 + 2^{k+2} + ⋯ → 1` `[T]`: **2-adically `e = 1`**; the fold contracts every
+  compounding to the identity, and the only exponential with a base is the Artin–Hasse exponential (§42), base "one fold per factor of `2`".
+- *The Euler factor at `2`* of the zeta function, `(1 − 2^{−s})^{−1} = Σ_k 2^{−ks}`, is the geometric fold series; the 2-adic `L`-function is the zeta
+  function with the fold series removed (framework §35).
+- *Growth*: `e^{x}` is linear depth, `v(2^x) = x` turns; exponential size archimedean is linear depth 2-adically, which is why the budget is a
+  depth (framework §72) and why the prize's `128` bits are `128` ticks.
+
+**Counting the accidents** `[T]` (claim 1). Over all `11440` seven-point class sets at level `64`, `log_2 N(excess ≥ k)` decreases by about one bit
+per `8` ticks from `k = 32` on: **the tail of the excess is a fair coin per digit pair**, each further pair of agreeing digits halving the count, which
+is the "`11.6` units per bit" of §40 at conductor `256` in the same units (one bit per `8` to `12` ticks). So `log_2` *counts* the accidents: the number
+of configurations with excess `≥ k` is about `2^{H − k/8}` with `H` the entropy of the family (`log_2 3^{n/4}` bits, §40).
+
+**Bounding them: where counting stops** `[T]`. The counting bound is where that number reaches `1`: at level `64` the extrapolation gives a maximum
+excess of `120` (one lift per class set) or `136` (four lifts), against the observed `112 = n + 48`; at conductor `256` it gives about `300` against the
+observed `144 = n + 16`. **The counting bound overshoots the truth, by a digit pair at level `64` and by more than a turn at the prize's horizon**:
+the tail is geometric until it hits a wall, and the wall is not entropy, it is the structure of §§79–82 (the minimum over tiers, the second
+crossing of the octave boundary costing the deepest step of the ruler). So replacing `e` by `2` gives the right *shape* of the tail, a coin per
+digit pair, and an honest but weak bound; the constant of the prize is set by the wall, which counting cannot see. This is the base-2 form of the
+budget theorem (§29): the product formula bounds the depth by size, the entropy bounds it by the number of configurations, and at the prize's
+horizon both are more than a turn above the actual maximum.
+
+**Implications** `[D]`. (i) The family has `(n/4)·log_2 3 ≈ 51` bits at conductor `256`, fewer than the `128`-bit budget: there are far fewer
+configurations than values the certificate could take within the budget, so an accident deeper than the budget would be a coincidence of
+`128 − 51 = 77` bits beyond the family's entropy; the wall at `n + 16` says the structure forbids even that. (ii) The one-bit-per-digit-pair decay
+is the parity law repeated: each digit pair is a coin because the residue field has two elements (framework §58), and the carries of §80 cost
+one turn per step, so the tail's slope is the ruler's first step. (iii) The two numbers that enter every bound of this programme, `n` and the
+constant, are the two places where `log_2` stops: `n` is the digit octave (one turn), the constant is the order excess inside the second turn
+(framework §82); counting sees the first and not the second.
+
+The prize is not proved.
+
 *Status: toolkit and programme. Nothing here changes an open link. **The prize is not proved.***
