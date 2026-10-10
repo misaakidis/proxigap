@@ -3701,5 +3701,44 @@ the deepest step of the ruler, which is why it is rare and why it is confined to
 
 The prize is not proved.
 
+## 83. The glued wave and its reciprocal: the overlap band, the zone between, where accidents fall, and the symmetry of the square `[P]` / `[T]` harness `o026hx` / `[D]`
+
+Figure: `notes/figures/fold_wave_inverse_20261010.png`.
+
+**The two zones of the plot.** The glued wave `W` of §70 is the *nearer chart*: tangent where `|tan| ≤ 1`, cotangent where `|cot| ≤ 1`. It lives in
+the band `|y| ≤ 1`. **The overlap zone is that band**: on each tooth exactly one of the two charts is drawn, the two charts meeting at the corners
+`y = ±1`, the holes `±π/4, ±3π/4`, where they are glued. **The zone in between the teeth, `|y| > 1`, is the other chart**: the *farther* chart
+`V = cot` where `|tan| ≤ 1` and `tan` where `|cot| ≤ 1`, and it is exactly the reciprocal, `V = 1/W` `[P]`/`[T]` (claim 1). So "the inverse of the
+graph" is the gluing map itself, `t ↦ 1/t`, applied pointwise: `W` and `V` are the same slope read in the two charts, `W` inside the band, `V` outside,
+touching at the corners and running to the poles at the axes `0, ±π/2, π`. Plotted together they tile the plane: the band and its complement
+are the two charts of `P¹` laid side by side, the corners the gluing circle `|t| = 1`.
+
+**The symmetry.** Both `W` and `V` are odd, antiperiodic under the quarter turn (`f(θ + π/2) = −f(θ)`), and symmetric about `π/4` (`f(π/2 − θ) = f(θ)`):
+the symmetry group of the plot is the **dihedral group of the square whose vertices are the holes**, the eighth roots of unity of the hole square
+(§42), with the axes as the midpoints of its sides. The reflection `θ ↦ π/2 − θ` swaps tangent and cotangent (complementary angles), the
+quarter turn swaps them with a sign, and `W ↦ V = 1/W` is the reflection of the slope sphere in its equator. The interesting symmetry is that
+these three are the same: **complement of the angle, quarter turn, and inversion of the slope all exchange the two charts**, and the glued
+graph is the orbit of one tooth under the square's symmetries.
+
+**Where accidents fall** `[T]` (claims 2, 3). For the fold-plane angle `φ` (`tan φ = D/T`, §54) the nearer chart is `W(φ) = (deeper leg)/(shallower leg)`,
+of depth `|v(T) − v(D)| = 4·odd ≥ 4` by the parity law (§66). So `φ` **never sits at a corner** (the holes, `|W| = 1` within a click): it is always at
+least one `K`-digit into a zero zone. There are two zero zones, and they are the two kinds of accident: at the zeros of the cotangent (the axes
+`±π/2`, poles of the tangent) `W = cot φ = T/D` is small, the certificate is the deep leg, **the accident zone**; at the zeros of the tangent (the axes
+`0, π`) `W = tan φ = D/T` is small, the anti-certificate is deep, **the anti-accident zone**. At level `64`, `200` random configurations each: five
+points always sit on the accident side; seven points `164` on the accident side and `36` on the anti-accident side (the no-tie configurations of
+§57). The depth of `W(φ)` *is* the excess of whichever leg is deep, and the quarter turn, which maps `W` to `−W`, carries the accident zone to the
+anti-accident zone: **accident and anti-accident are one phenomenon a quarter turn apart**, the exchange of certificate and anti-certificate
+(secant and cosecant, §55). The corners, where the two legs would tie, are forbidden to fold-plane angles by parity, and the chiral points of the
+circle sit, archimedean, spread along the teeth (green, level `16`) and, 2-adically, one click from the corners (§72): the configuration's points live
+near the corners and the configuration's angle lives in the zero zones, which is the whole asymmetry between the circle and the fold plane.
+
+**Reading** `[D]`. The band is the smooth domain's chart of the slope, the complement its inverse chart, the corners the line where the two are
+glued and where parity forbids the fold-plane angle to be; the prize's budget is the depth at which a point of a zero zone is distinguishable from
+the axis (§78). An accident is the angle approaching the axis along the cotangent's zero, the anti-accident along the tangent's zero, and the
+one-digit `−1` of the fold plane (§65) is what keeps the approach, in the ramified class, to less than one turn: the angle may enter the zone,
+but the square's symmetry keeps it from reaching the axis.
+
+The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
