@@ -5410,5 +5410,54 @@ component of an explicit element**, which is why it is always at least a turn. T
 (`40` seeds: the parallel component leads in `18` of `22` ties and in `26` of `60` non-ties). So the gradient's depth is a fold-plane
 chirality quantity, `n + v(perp(ξ·∂q_2·σ(q_1)))`, and lemma (U) asks how deep that perpendicular component can be relative to `h_0`.
 
+## 122. The carry lemma (S) in the Vandermonde-sum frame: the content-one Vandermondes cancel by exactly a turn minus twenty, the depth is set by the chord factors' unit parts through a second dyadic tree, and the seed lemmas hold at level 128 with room `[T]` / `[P]` / `[D]` harness `o026jl`
+
+**Intuition.** Section 120 left two lemmas for seeds: (S), the skeleton is at most `n − 20`, and (U), the lifts add at most `4 + n`. This section
+takes (S). In the Vandermonde-sum frame the skeleton is the depth of `S₁ = Σ_S Vand(η_S)`, and (S) says `v(S₁) ≤ E_min + n`: *the committee sum of
+Vandermondes is at most one turn deeper than its cheapest committee's energy*. Two things are found. At the maximum the carry after the content
+event is the second digit of the cancellation of the content-one Vandermondes, and that cancellation is exactly a turn minus twenty, the twenty
+being the ten chords' fixed parts. And every chord factors as a difference times a sum factor; the sum factors carry a second dyadic tree, of the
+pair sums, and on the maximal class sets it is the variation of these sum factors across committees, not the Vandermonde of the points, that
+sets the depth. At level `128`, over all three-pair seed class sets, (S) holds with sixteen ticks to spare and (U) with a quarter turn to spare. `[D]`
+
+**The carry at the maximum** `[T]` (claim 1). Write `S₁ = 2Σ_{C1}W_S + Σ_{C2}V_S` with `C1` the content-one committees, `W_S = V_S/2`, and at a content
+event `Σ_{C1}W_S = 2Z`; the carry is `Y = S₁/4 = Z + Q` with `Q = Σ_{C2}V_S/4`. On every one of the `28` Galois classes with the maximal skeleton `44 = n − 20`
+(`E_min = 64, 72, 88`), `Z` leads and
+
+`ord_t(Z mod 2) = E_min − 64 = (order of the cheapest content-one parity polynomial) − 20`:
+
+the content-one Vandermondes cancel by exactly `n − 20`, and the maximal skeleton is this cancellation. (The split (turn completion, carry) moves,
+`(44, 0), (36, 8), (20, 24)`, while the sum stays `44`.) Below the maximum the lead varies: at skeleton `36` the two pieces tie at order `4` and the
+sum has order `8`; at skeleton `32` either leads; at `24`, `Q`. The peer's gradient chains along the same-class pairs of these classes (§121:
+orders `0` and `1` tie and cancel by `24 = n/2 − 8`, order `2` lands there) see the same `44` from the lift side.
+
+**The chord factorisation and the second tree** `[P]`/`[T]` (claim 2). Exactly,
+
+`η_i − η_j = (x_i − x_j)·(1 − 1/(x_i x_j))`,  so  `Vand(η_S) = Vand(x_S)·U_S`,  `U_S = ∏_{i<j∈S}(1 − x_i^{−1}x_j^{−1})`,  `v(U_S) = 20`,
+
+the ten sum factors each of depth `2` at every level (`k_i + k_j ≡ 2 mod 4`): the dilation-invariant twenty of §107 and §113, committee by
+committee. Each sum factor deviates from the common `1 − ζ²` by `v((1 − x^{−(a+b)}) − (1 − ζ²)) = 2^{v₂(a+b+2)}`, zero exactly when `a + b ≡ −2 mod 2n`: **a
+second dyadic tree, of the pair sums shifted by two**, next to the tree of differences that gives the energies. Splitting `S₁ = (1 − ζ²)^{10}·Σ_S Vand(x_S) +
+Σ_S Vand(x_S)(U_S − (1 − ζ²)^{10})`: on the three maximal classes the main term is deeper (`72, 48, 64` beyond `E_min + 20`) and the depth of `S₁` is set by
+the correction, exactly `44` in each; on the generic class set the main term sets it (`16`) and the correction is deeper (`22`). So on the deep seeds
+the plain Vandermonde sum of the points cancels *more* than a turn and the sum factors, which agree across committees only to their leading digits,
+cut it back to `n − 20`: **(S) is a statement about the second tree.** The peer's tie condition for two-pair events, that the two same-class pairs'
+scalars agree mod `(1 + i)` (§121), is a statement about this tree: same class mod `8` is agreement of the pair sums `k + (k + n/2)` mod `8`.
+
+**Level 128, both lemmas** `[T]` (claims 3, 4). All `14,560` three-pair seed class sets (one lift, the skeleton being a class-set invariant): skeleton
+`32 ×1792, 40 ×512, 48 ×2176, 56 ×1280, 64 ×7392, 76 ×1024, 92 ×384`, maximum `92 = n − 36` (the peer's §94 maximum), never above `n − 20 = 108`, and
+`v(S₁) ≤ E_min + n` with `16` to spare everywhere; `1,088` content events with carries `≤ 36`. `6,000` random two-pair class sets: maximum `92`, same slack,
+`5,616` events (at `128` the cheapest committee of a two-pair seed is usually already at content zero), `13` of them with an odd *total* content-one count
+but an even count (`4`) at the cheapest position: **the parity clause of §120 is the tier law on the cheapest position**, not on the content. Lifts:
+`400` three-pair class sets × all `128` lifts: spread `0 ×388, 8 ×9, 24 ×2, 32 ×1`, maximum a quarter turn; unit part at the deepest lift at most `36 ≤ 4 + n`;
+maximal excess exactly `n` once. The sharper truth for the skeleton is the dilation family `3n/4 − 4` (§103: `44, 92, 188`), which lies below `n − 20`
+for `n ≥ 64` with equality at `64`.
+
+**Reading** `[D]`. (S) now has a mechanism and a uniform statement: `v(Σ_S Vand(η_S)) ≤ E_min + n`, equality at level `64` on three Galois classes,
+sixteen to spare at `128`, and the equality cases are exactly those where the content-one Vandermondes cancel by a turn minus the ten fixed chord
+parts. What is to prove is that the sum factors, which differ across committees by `2^{v₂(k_i+k_j+2)}`, cannot let the correction sum cancel beyond
+`n − 20`; the depth of the correction is governed by the pair-sum tree, a finite object per level like the difference tree. (U) at `128` is a quarter
+turn on the sample. The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
