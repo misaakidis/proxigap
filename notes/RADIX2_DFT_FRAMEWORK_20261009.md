@@ -3527,5 +3527,93 @@ angles (§76).
 
 The prize is not proved.
 
+## 79. The tier decomposition: tiers interact only at ties, so the tier law bounds the excess away from ties `[T]` harness `o026ht` / `[P]` given the data / `[D]` / `[C]`
+
+**The idea tested.** In second-harmonic generation the fold is frequency doubling, and a periodically poled crystal flips the sign of the
+nonlinearity every coherence length so that the harmonic grows instead of converting back. §71's chirality flips digit by digit, and the
+Galois-time measurements (toolkit §42, scratch) showed the excess doubling plus a frozen offset of `8`. The guess: each even tier of the
+committee expansion (§58) cancels by exactly one coherence length, `8` level units, and no more. Tested on the expansion itself: for a tier at
+energy `E` with `c` committees, `d_E = v(Σ_{S in tier} t_S) − (4N + n + E)` is the tier's own cancellation (`E′ = E − E_min`).
+
+**What the data say** `[T]` (`o026ht`; scratch run of `1000` configurations at levels `32`, `64` (`N = 7, 9`) and `128`, the expansion valid to the
+certificate's depth in every case).
+1. *Odd tiers never cancel*: `d_E = 0` whenever `c` is odd (`1740/1740`), the residue field `F_2` (§58's parity law).
+2. *Even tiers cancel by a multiple of `8`, but not by one step*: `d_E ∈ {8, 16, …, 200}`. `8` is the quantum, the coherence length, not the
+   step; tiers with `c ≡ 2 mod 4` mostly stop at `8–40`, tiers with `c ≡ 0 mod 4` go further. The strict guess is false.
+3. *Tiers interact only at ties*: whenever `min_E (E′ + d_E)` is attained by one tier, the excess equals it (`992/992`). Inside a tier,
+   back-conversion can run many coherence lengths; between tiers, interference happens only at exact phase matching.
+4. *Hence the tier law is an upper bound away from ties*: the first odd tier does not cancel, so `excess ≤ E′_odd`, the energy gap to the first
+   tier with an odd number of committees (no violation in `992`; vacuous for the nine-point configurations whose `126` committees fall into even
+   tiers only). This is the direction the core statement needs, and `E′_odd` is pure combinatorics of the dyadic tree of the configuration.
+5. *Ties are the only exceptions*: `8` of the `400` seven-point configurations at level `64` (none elsewhere in the run). The cheapest tier's
+   residue meets another tier sum at the same depth, they cancel, and the excess lies strictly deeper: at the next tier sum, or one quantum
+   below the tie. Named: `(21, 45, 61, 69, 77, 97, 101)`, tie at `32`, excess `48`; `(29, 49, 69, 73, 77, 109, 125)`, tie at `64`, excess `72`.
+   Their rate is consistent with the rate at which the tier law was exceeded in the earlier scratch census (`1–81` per `1500`), which is
+   not checked configuration by configuration.
+6. *Birth-level transients sit on ties*: all `20` transients of the birth-level-`64` scan (toolkit §42 correction; seven points, `E_min = 88`)
+   have a tie between tier sums at levels `64` and `128`; the `40` non-transient `E_min = 88` configurations have none; a tie does not force a
+   transient (`18` of `20` sampled configurations with stable excess `72` tie). The largest rise is `+48` in the tie excess (`52 → 100`), below one
+   turn of the birth level.
+
+**What this does to the missing theorem** `[D]`/`[C]`. The even-tier descent (D) of the technique note §XVI splits into two statements:
+(a) *the gap*: `E′_odd ≤ n + c` for every admissible configuration, a combinatorial statement about the dyadic tree, decidable without
+certificates; (b) *ties do not stack*: when tier sums tie, the cancellation moves the depth by a bounded number of quanta before a unique
+minimum takes over. With level independence away from the birth level (toolkit §42 and its correction) the proof shape proposed with the
+parallel lane reads: the excess is set at birth or one level above, by the tier law when there is no tie and by one further tie otherwise,
+and the bound reduces to (a) and (b). Note that the descent inside a tier is *not* bounded by one turn (`d_E` reaches `200` at level `128`); only
+the final excess is, because a deep intra-tier cancellation is overtaken by a shallower tier sum.
+
+**Caveat.** The committee expansion is certified only to more than one turn below the floor (§58); every configuration here lies inside that
+range, but an excess beyond `n + 32` would need the remainder.
+
+The prize is not proved.
+
+## 80. Digit, sign and carry as linear algebra: four substitution matrices, and how they fold `[P]` / `[T]` harness `o026hu` / `[D]`
+
+(§79 / `o026ht` is the peer session's tier decomposition.)
+
+**One idea: everything is a substitution in the uniformiser.** Write elements in the digit basis `u = ζ − 1`, `f = Σ g_j u^j`. The four operations
+of the calculus are substitutions `u ↦ p(u)`, and a substitution acts on digit vectors by a matrix whose entries are binomial coefficients
+times powers of the shift:
+
+| operation | substitution | matrix in the digit basis |
+|---|---|---|
+| digit (change of basis) | `ζ = 1 + u` | `B[e][j] = C(e, j)` (Pascal) |
+| sign (half turn one rung down, §30) | `u ↦ −2 − u` | `S[j][m] = (−1)^j C(j, m) 2^{j−m}`, `m ≤ j` |
+| quarter turn (`ζ ↦ iζ`) | `u ↦ iu + (i − 1)` | `T[j][m] = C(j, m) i^m (i − 1)^{j−m}` |
+| fold (`x ↦ x²`) | `u ↦ u² + 2u` | `F[j][j+m] = C(j, m) 2^{j−m}`, `0 ≤ m ≤ j` |
+
+`[P]`/`[T]` (claim 1, exact). `T² = S`, `S² = I`, `T⁴ = I`, and the substitutions compose: the quarter turn followed by the fold is the half turn of the
+lower level in the lower digit, `(iu + i − 1)² + 2(iu + i − 1) = −2 − (u² + 2u)` exactly. **The fold intertwines the turns one rung apart**, which
+is the statement that the half turn of level `n` is the quarter turn of level `2n` (§25), now as matrices.
+
+**The carry is the same matrix for the sign and for the fold, read in opposite directions** `[P]`/`[T]` (claim 2). Split each matrix into its
+"pure" part and its carry: `S = diag((−1)^j) + 2·C_S` with `C_S[j][m] = (−1)^j C(j, m) 2^{j−m−1}` for `m < j`, and `F = Frob + 2·C_F` with `Frob: j ↦ 2j`
+and `C_F[j][j+m] = C(j, m) 2^{j−m−1}` for `m < j`. The two carry matrices are **the same Pascal-with-2-powers matrix**: the sign's carries run *down*
+the digits (from `j` to `m < j`, because its shift is `−2`, a turn), the fold's carries run *up* (from `j` to `j + m < 2j`, because its shift is `2u`, a turn
+times a digit). A carry over a displacement `d` costs `2^d`, one turn per unit (§76): the "universal Pascal injections `2^{j−m}C(j, m)`" of the
+staircase theorem (§32) are the carry matrix of the sign, and the Witt congruence of the certificate tower (toolkit §42) is the statement that the
+certificate's digit vector commutes with `F` up to the carry matrix `C_F`.
+
+**Modulo one turn** `[P]`/`[T]` (claim 3). `S ≡ I`: the sign is invisible within a turn. `F ≡ Frob`: the fold is exactly Frobenius, the doubling of digit
+positions, with no carry. `T ≢ I`: the quarter turn's shift `i − 1` has norm `2`, it is a click, so the quarter turn is visible at half a turn. This is
+§72's hierarchy (click for `i`, turn for `−1`) as a statement about matrices, and it is why the certificate, a `τ`-odd object, lives at the click and
+has its sign at the turn.
+
+**How the digit matrix folds** `[P]` classical (Lucas) / `[T]` (claim 4). Modulo `2` Pascal is the Sierpinski matrix, and the Sierpinski matrix of
+`2^k` digits is the `k`-fold Kronecker product of the `2 × 2` fold block `[[1, 0], [1, 1]]`: **the digit matrix folds as a tensor power of one butterfly**,
+the radix-2 structure of §§21, 45, and the DFT is the chord Vandermonde times this. The trace operator of the digit-fold theorem (§30),
+`(I + S)/2`, is modulo `2` the *pairing matrix* `u^j ↦ u^j` for even `j` and `u^j ↦ u^{j−1}` for odd `j`: the fold pairs each odd digit onto its even
+partner, and the first broken pair is the depth (§30).
+
+**Reading** `[D]`. The three matrices the question names are one object. The digit matrix is Pascal; the sign matrix is Pascal with a turn in
+its shift; the carry matrix is Pascal with the turn's powers pushed one place; the fold is Pascal with the shift `2u`. They fold together because
+substitutions compose: fold of a sign is the sign of the fold, one rung down. The carries are where the arithmetic of the configuration enters:
+modulo one turn the sign is trivial and the fold is Frobenius, so the whole content of an accident is in the carry matrices, Pascal with
+powers of `2`, acting on the digit vector of the certificate. Bounding the excess is bounding how many times the carry matrix can be applied
+before a digit survives, and the tier law (§§58, 79) is the first application.
+
+The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
