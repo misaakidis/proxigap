@@ -2341,5 +2341,43 @@ content, charge parity deciding zero or two. Both faces of the transform are pre
 inverse lift, and the certificate itself uses the two faces as its two worlds, the cosine world of the configuration and the sine world of
 its quarter turn (§37, §40). **The prize is not proved.**
 
+## 53. The rung unit as the fundamental angle `θ_0`, depth as the order in `θ_0`, the horizon turn, and why tangent and cotangent are indefinite `[P]` classical / `[D]`
+
+**The rung unit** `[P]`. At horizon `2n` the fundamental angle is `θ_0 = π/n`, the angle of `ζ_{2n}`: one step between adjacent points of the
+polygon. The fold doubles it (`θ_0 ↦ 2θ_0`, half as many points, one rung down) and the lift halves it. The `2`-adic uniformiser is the
+fundamental angle to first order, `π = ζ − 1 = e^{iθ_0} − 1 ≈ iθ_0` (§31), so **depth is the order of vanishing in the fundamental angle**: an
+element of depth `d` is of order `θ_0^d`, and the fold calculus is perturbation theory in the small angle `θ_0`. One turn of the depth helix is
+`n` digits, i.e. `θ_0^n`, and `θ_0^n` is where the two worlds part: archimedean, `(π/n)^n` is negligible; `2`-adic, `(ζ − 1)^n = −2·(unit)`, one
+factor of two. **The turn is the horizon turn**: `n` digits are `n` fundamental angles, `n·θ_0 = π`, half the circle, the half turn `ζ^n = −1`
+(the gear ratio two of §29 in angle form). The excess bound's "one turn plus a constant" (toolkit §40) therefore reads: one half-circle of
+fundamental angles plus a bounded number of extra steps; the observed extremes are `n/2` at level `32`, at least `n + 20` at level `64` and
+`n + 16` so far at level `128`, so the constant is not yet pinned and the census must finish before it is.
+
+**Tangent and cotangent as Euclidean lengths, and why they are indefinite** `[P]` classical. On the unit circle `tan θ` is the length of the
+segment of the tangent line at `(1, 0)` cut off by the ray at angle `θ`, and `cot θ` the corresponding segment on the tangent line at `(0, 1)`
+(the tangent of the complementary angle). The segment is infinite when the ray is parallel to the tangent line: `θ = π/2` for the tangent,
+`θ = 0` for the cotangent. **This is the parallel postulate**: in Euclidean geometry two parallel lines do not meet, so the ray at the quarter
+turn has no tangent length; in projective geometry they meet at infinity and `tan(π/2) = ∞` is a point. Tangent and cotangent are the two
+affine charts of the circle as a conic `P¹`, each missing one point, glued by the transition function `t ↦ 1/t`: the pole of one chart is the
+origin of the other. **The holes are the fixed points of the transition function**, `t = 1/t`, `t² = 1`, `tan = cot = ±1`: the points where the
+two charts agree (§50). The two charts are the two faces of the fold at a rung, forward and inverse (§52).
+
+**Other fundamental ways in which they are indefinite** `[P]` classical / `[D]`.
+- *Algebraically*: given only the real coordinate `η = 2cos θ`, the tangent is determined up to sign, `tan θ = ±√(4 − η²)/η`: the sign is the
+  chirality (§29). The real form is blind to it, which is why cross-chirality chords cost the constant `2`.
+- *Analytically*: the tangent's Taylor series has radius of convergence `π/2`, the distance to its pole: `tan x = Σ B_{2k}(−4)^k(1 − 4^k)x^{2k−1}/(2k)!`,
+  with the Bernoulli numbers as coefficients (toolkit §39: the zeta values). The quarter turn is the radius of convergence of the tangent,
+  and the growth of the Bernoulli numbers, i.e. of the zeta values, is the measure of how far the pole is.
+- *Group-theoretically*: the angle is the additive coordinate on the circle group; the slope is a coordinate on the homogeneous space `P¹`,
+  on which the group acts by Möbius maps, `tan(a + b) = (t_a + t_b)/(1 − t_a t_b)`: the group law is rational, not polynomial, in the slope,
+  with the denominator vanishing at the couple (§52). No single rational coordinate carries the group law; two charts are needed.
+- *`2`-adically*: none of this bites. The algebraic tangent `tan θ = −i(y − 1)/(y + 1)` is defined wherever `y ≠ −1`, i.e. away from the quarter
+  points, and the chiral class stays at exactly constant distance from them (§51), so on the admissible configurations the tangent is a unit
+  congruent to the hole value to half a turn (§50). The Euclidean indefiniteness lives exactly at the excluded points.
+
+**In one line.** The rung unit is the fundamental angle; depth is its order; a turn is a half-circle of fundamental angles, which is why one
+turn is the horizon; and tangent and cotangent are the two charts of the circle, indefinite at each other's origin because Euclidean geometry
+has no points at infinity, with the holes as the points where the charts agree. **The prize is not proved.**
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
