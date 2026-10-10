@@ -19,6 +19,11 @@ Claims (every configuration checked has the expansion valid to the certificate's
           tie; a tie does not force a transient (18 of 20 sampled configurations with stable excess 72 tie).  The largest rise is +48 (52 -> 100
           in tie excess), below one turn of the birth level.  Named: (9, 25, 29, 41, 57, 61, 65) 80 -> 96, (29, 65, 77, 97, 109, 117, 125)
           96 -> 80, and (29, 33, 37, 41, 69, 85, 117) tying with excess 72 at both levels.
+  (7) [T] [X] on the reduction "(a) the gap E'_odd <= n + c" of section 79: the gap to the first odd tier is not one turn plus a constant.
+          (33, 77, 81, 129, 193, 197, 225), born at level 128: E'_odd = 224 (1.75 turns), excess 96, set by a two-committee even tier at
+          E' = 32 cancelling by 64.  (29, 33, 77, 157, 185, 349, 477), born at level 256: E'_odd = 448, excess 128, set by a two-committee
+          tier at E' = 64 cancelling by 64.  Scratch search (energies only): largest gaps 224 at level 128 and 480 (1.88 turns) at level 256.
+          The tier law is a valid bound away from ties but too weak; the excess is set by even tier sums.
 Samples here: 200 seven-point configurations at level 32, 200 seven- and 40 nine-point at level 64, 40 seven-point at level 128.
 Longer scratch run (2026-10-10, 111 s): 400 + 400 + 80 + 120 configurations, (1) in 1740/1740 odd tiers, (3) in 992/992 unique minima,
 (4) with no violation, ties in 8 of the 400 seven-point configurations at level 64 and nowhere else.
@@ -111,4 +116,11 @@ if __name__ == "__main__":
     assert tie_and_excess(C, [29, 33, 37, 41, 69, 85, 117]) == (72, True) and tie_and_excess(C128, [29, 33, 37, 41, 69, 85, 117]) == (72, True)
     print("(6) birth-level transients sit on ties: (9, 25, 29, 41, 57, 61, 65) 80 -> 96 and (29, 65, 77, 97, 109, 117, 125) 96 -> 80 tie at "
           "levels 64 and 128; (29, 33, 37, 41, 69, 85, 117) ties at both levels with excess 72 unchanged")
+    for n, ks, gap, ex, row in ((128, (33, 77, 81, 129, 193, 197, 225), 224, 96, (32, 2, 64)),
+                                (256, (29, 33, 77, 157, 185, 349, 477), 448, 128, (64, 2, 64))):
+        excess, rows = tiers_of(Cyc(n), ks)
+        assert min(E1 for E1, c, d in rows if c % 2) == gap and excess == ex and row in rows, ("claim 7", n, ks, excess, rows)
+        reach = [E1 + d for E1, c, d in rows]
+        assert reach.count(min(reach)) == 1 and min(reach) == ex
+    print("(7) [X] gap to the first odd tier is not n + c: 224 at level 128 (excess 96) and 448 at level 256 (excess 128), set by even tiers")
     print(f"runtime {time.time() - t0:.0f} s. The prize is not proved.")

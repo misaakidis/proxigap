@@ -3566,6 +3566,15 @@ the final excess is, because a deep intra-tier cancellation is overtaken by a sh
 **Caveat.** The committee expansion is certified only to more than one turn below the floor (§58); every configuration here lies inside that
 range, but an excess beyond `n + 32` would need the remainder.
 
+**Correction** `[X]` (same day, `o026ht` claim 7). Retracted: the reduction "(a) the gap: `E′_odd ≤ n + c`". Reason: the gap to the first odd
+tier is not one turn plus a constant. `(33, 77, 81, 129, 193, 197, 225)`, born at level `128`, has `E′_odd = 224` (`1.75` turns) and excess `96`;
+`(29, 33, 77, 157, 185, 349, 477)`, born at `256`, has `E′_odd = 448` and excess `128`; a scratch search over energies alone gives largest gaps
+`224` at level `128` and `480` (`1.88` turns) at `256`, while the census excesses stay near one turn. In these extremes the excess is set by an
+*even* tier sum: a two-committee tier at `E′ = 32` or `64` cancelling by `64`, and the cheapest tier (four committees) cancelling by about one turn.
+So the tier law is a valid bound away from ties but too weak, and (a) must be restated `[C]`: *some tier, even or odd, has `E′ + d_E ≤ n + c`*.
+For a two-committee tier, `d_E` is the depth of `1 + t_S′/t_S`, how close the ratio of two committee terms is to `−1`: the two-committee
+cancellation of technique note §XVI, now the place where the bound has to be proved.
+
 The prize is not proved.
 
 ## 80. Digit, sign and carry as linear algebra: four substitution matrices, and how they fold `[P]` / `[T]` harness `o026hu` / `[D]`
