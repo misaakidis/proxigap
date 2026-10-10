@@ -5969,5 +5969,34 @@ class number formula of the Pell field, and its "prime" is `2`, ramified in `Q(�
 where the certificate's size is the collapsed-diagonal value `2^{4N}c_N` and the product formula pays it out to the finite primes (§100). The prize is not
 proved.
 
+## 138. Do all accidents fall on the Pell line, and can the line be squeezed? No: the diagonal neither attracts nor repels accidents, they need a right angle, and in the fold plane they are a hypotenuse away from it `[T]` / `[P]` / `[D]` harness `o026kb`
+
+**The question** (the user's, after §137): do all accidents fall on the diagonal, and can we squeeze that line? **No, twice**, and the reasons are
+instructive. `[D]`
+
+**On the clock, the diagonal neither attracts nor repels** `[T]` (claim 1). The angular distance of a class set's nearest point (lines mod `π/2`) to the
+diagonal `θ = π/4` is a class-set function with five values: `0.049` radians (one clock step) for `8,008` of the `11,440` class sets, `0.147` for `2,640`, `0.245`
+for `672`, `0.344` for `112`, `0.442` for `8`, mean `0.086`. The deep orbit of §110 (`16` class sets, all `1,024` configurations of excess `≥ 80`) has `8` class sets at
+the minimum, `4` at `0.147`, `2` at `0.245`, `2` at `0.344`, mean `0.135`: half of the deepest configurations have a point one step from the diagonal, like
+`70%` of everything, and the other half sit farther than chance. The diagonal does not locate the accidents. It is where the Pell product vanishes and the
+certificate is archimedeanly largest (§126), a different thing.
+
+**What the accidents do have is a right angle** `[T]` (claim 2). Every deep configuration contains a quarter-turn pair, two points on perpendicular
+diameters, `1,024/1,024`; but so do `934` of `1,024` random ones. The right angle is **necessary and not sufficient**: it is the seed condition of §§108, 116,
+120 (the fold of a quarter-turn pair is an antipodal pair, two of them an exact zero), and the diagonal enters only as the *bisector* of the right angle,
+the axis of the reflection exchanging the pair's two lifts (§96). So the Pell line organises the accidents' symmetry, not their location.
+
+**In the fold plane the accidents are as far from the diagonal as possible** `[P]`/`[T]` (claim 3). The certificate vector `(T, D)` has, whenever its legs differ in
+depth, `v(T − D) = v(T + D) = min(v(T), v(D))`: its ultrametric distance to both Minkowski diagonals `T = ±D` is the shorter leg's depth, the hypotenuse depth
+(§55). An accident (`v(T) > v(D)`) hugs the `D`-axis and sits a full hypotenuse away from the diagonal; the no-tie type (`v(D) > v(T)`, anti-certificate excess
+`4` or `12` in the sample) hugs the `T`-axis, equally far. The metric `diag(1, −1) − π_K e_D⊗e_D` of §135 has its null directions one digit off the diagonals;
+no vector of the plane approaches them. **The line cannot be squeezed onto the accidents.** What *is* squeezed is the excess: `skeleton′ ≤ excess ≤ odd-tier
+gap` (§91), `v(S₁) ≤ E_min + n` (§124), the lift cube within a turn (§120).
+
+**Reading** `[D]`. §137 identified the diagonal as the Pell line, the fold preimage of the hole; this section says what it is *not*: the locus of accidents.
+The accidents live on the axes, the hole and the pole, where the tangent vanishes or blows up and the certificate is deep; the diagonal is where the two
+charts glue and the certificate is loud. On the plot the two lines are a quarter turn apart; in the fold plane they are separated by the depth of the
+hypotenuse, which never has an accident. The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
