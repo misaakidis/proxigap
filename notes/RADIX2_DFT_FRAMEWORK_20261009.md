@@ -2885,5 +2885,46 @@ spread and cross of rational trigonometry (Wildberger); §49's bound is the loca
 
 The prize is not proved.
 
+## 65. The quadratic defect in the fold plane: the plane's `−1` is one digit from `1`, and that proves the dichotomy `[P]` / `[T]` harness `o026he` / `[D]`
+
+(§64 and harness `o026hd` are a peer session's: the quadratic defect of `M̃` decides the excess, `excess = 2(δ − 1)` in the ramified case. This
+section gives the mechanism in the fold calculus and reproduces the result independently.)
+
+**The picture.** Fix the hypotenuse. In the fold plane the vectors `Z = D + ζ_n·s` with `N(Z) = D² − d·s² = M̃` form a "hyperbola" (the level set of the
+Pell form), the base field `K` is the horizontal axis (odd channel `s = 0`), and the certificate is the height `s = T/d` of the configuration's point
+`Z = q̃_2σq_1/ζ_n` above the axis (§57, §60). Euclid lets a leg be arbitrarily short for a given hypotenuse. 2-adically the hyperbola meets the axis
+iff `M̃` is a square, and otherwise stays at a definite distance from it: **the quadratic defect of `M̃` is the distance from the axis to the
+hyperbola of norm `M̃`**, `δ(M̃) = max_x v_K(M̃ − x²)` (O'Meara), and since `M̃ − D² = −T²/d`, `2v_K(T) − 2v_K(D) ≤ δ`: the excess over the tie is at most
+`2δ` in level units. The peer's theorem says the configuration's point always sits at the foot of that distance: the anti-certificate `D` is a
+best square approximant of `M̃` (up to one digit), `excess = 2(δ − 1)`.
+
+**Why: the plane's `−1` is one digit from `1`** `[P]` (claim 1). `d = ζ_{n/2} = 1 + π` with `π` the uniformiser of `K`, so the norm form is
+`X² − dY² = (X² − Y²) − πY²`: **Euclidean to one digit, ramified at the next.** In the tie case put `t = T/(dD) ∈ K`, `m = v_K(t) ≥ 1` (excess `4m`), and
+`M̃/D² = 1 − dt²`. Write `t = π^m t_0`. The even digit `2m` is killed by the square `(1 + π^m)²`, leaving `π^{2m}(1 − t_0²d) + 2π^m + …`; now
+`v(1 − t_0²) ≥ 2` (residue field `F_2`) while `v(d − 1) = 1`, so `v(1 − t_0²d) = 1` exactly, and `v(2π^m) = e + m > 2m + 1` when `m < e − 1`. So the
+unit `1 − dt²` has an odd digit at `2m + 1`, which no square can remove below `2e`: `δ = 2m + 1`, `K(√M̃)/K` ramified, and `excess = 4m = 2(δ − 1)`.
+The `−πY²` of the form is what plants the odd digit immediately after the even one: the odd channel is detected one digit after its square. At
+`m = 0` the quantity `1 − t²` is not a unit, which is why a tie never has excess `0` (§57: tie excess `≥ 4`). At `m = e − 1` the two competing terms
+have the same valuation `2e − 1` and cancel (both residues are `1`), so the chain runs on to `2e` or beyond: square, or the unramified class; at
+`m ≥ e` Hensel gives a square. Hence `[P]`/`[T]` (claim 2, all `1792` five- and `1024` seven-point configurations at level `32`, `200` at `64`):
+
+*ramified ⇔ excess ≤ n − 12 (with `excess = 2(δ − 1)`), square ⇔ excess ≥ n − 4, and the unramified class never occurs.*
+
+This is §57's observation "square iff excess `≥ n − 4`, non-squares stop at `n − 12`" turned into a theorem except for the boundary `m = e − 1`,
+where the data say square and the unramified class is never seen `[T]`. The "`4·odd`" law of §57 (`m` odd) is a further fact not explained here.
+
+**The tree of square classes** `[T]` (claim 3). `K^×/K^{×2}` is an `F_2`-vector space with the valuation parity, one generator `1 + π^k` per odd
+`k < 2e`, and one unramified generator; the Hensel chain reads a class off as a vector, multiplicatively. The class of the plane's `−1`, `−d`, is the
+first generator `1 + π`. The classes of the two Pell norms vary widely (`111` distinct classes of `N(q_1)` among `200` five-point configurations at
+level `64`), both always of odd valuation, and `δ(M̃)` is **the first odd position where the class vectors of `N(q̃_2)` and of `N(ζ_nq_1) = −dN(q_1)`
+differ**: the excess over the tie is twice the collision depth of the two Pell norms in the tree of square classes, minus two. The accident
+beyond one turn is a complete collision (same class), where the hyperbola meets the axis and the certificate is the sine of an honest rotation (§57).
+
+**What this leaves** `[D]`. In the two-vector picture the missing theorem is now exactly: *bound the collision depth of the square classes of
+`N(q̃_2)` and `N(ζ_nq_1)`, and in the split case bound the sine of the rotation.* Both norms are explicit; the five-point lemma says their
+collision depth plus the Pell depth `w̃` is `20 + E` (§57); the committee expansion (§58) says every `N` is a sum over such five-point pairs.
+
+The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
