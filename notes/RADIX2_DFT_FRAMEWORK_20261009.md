@@ -5774,5 +5774,41 @@ the pattern of occupied slot-pairs is the configuration's dyadic tree read from 
 at the first fold; the seed bound asks how deep a configuration can be whose next fold is zero, which this section shows is the only way a fold can
 be zero. The prize is not proved.
 
+## 133. The fold is the carry of the even and the odd: no carry at the chord level, a one-turn carry between committees; coprime multipliers carry nothing `[P]` / `[T]` / `[D]` harness `o026jw`
+
+**Intuition (the user's question).** Folding is squaring, and squaring a sum splits into the Frobenius part and the carry: `(a + b)² = a² + b² + 2ab`. The
+squares are the even part, each digit moved from `j` to `2j` (§101, §107); the cross term `2ab` is the carry, one full turn deeper because of the `2`. So the
+fold is "the even part plus the carry of the odd", and the question is where the carry actually appears in the certificate. Answer: nowhere at the level
+of a chord, and at exactly one turn between committees. For prime versus coprime: the `2`-power clock has one prime, `2`, and folding is multiplication by
+it; multiplying by anything coprime to the clock is a Galois rotation that preserves depth exactly and carries nothing; at the prize prime `2` is a unit,
+so there is no fold and no carry, only the fair darts of §128. `[D]`
+
+**No carry at the chord level** `[P]` (claim 1). `η_{2a} = η_a² − 2` (the Chebyshev double, §130), and the folded chord factors exactly,
+
+`η_{2a} − η_{2b} = (η_a − η_b)(η_a + η_b)`,
+
+the difference chord times the sum chord. For points in distinct classes the two have the *same* depth, `v(η_a ± η_b) = 2^{v₂(a−b)} + 2^{v₂(a+b)}` (the
+sum chord of two lifts of one class is zero, the lift being the sign of `η`), so a committee's energy doubles exactly under the fold, `E(2k) = 2E(k)`: the
+even part alone, no carry. The difference tree and the sum tree of §§122, 125 are the two factors of the folded chord: **the fold multiplies the difference
+tree by the sum tree**, and since they agree in depth the energy is the Frobenius of itself.
+
+**The carry sits between committees, at one turn** `[T]` (claim 2). For the committee sum, `Fold(S₁) − S₁²` is even and splits into two pieces: the cross
+term `2Σ_{S<T} V_S V_T`, whose depth is *exactly* `2v(S₁) + n` on all `40` class sets tested (the `2` is the turn, and `Σ_{S<T}V_SV_T` has exactly twice the depth of
+`S₁`), and the chord-sum discrepancy `Σ_S V_S(∏(η_i + η_j) − ∏(η_i − η_j))`, which lies `16` to `68` ticks below `2v(S₁)` when the folded sum has the depth of the
+square (`36` of `40` in the scratch run, all `39` nonzero folds in the harness sample: the octave identity for `S₁`) and `24` or `8` ticks *above* it where the folded
+sum is shallower than the square; on seeds the folded sum can vanish exactly, the folded configuration having two disjoint antipodal pairs (§132). So the
+carry of the fold has a universal part, the cross term at one turn, and a configuration-dependent part, the mismatch between sum and difference chords
+across committees, and the latter is what breaks the octave identity when it does.
+
+**Coprime multipliers carry nothing** `[P]` (claim 3). `v(G(ak)) = v(G(k))` for every odd `a` (`20` class sets, seven multipliers): multiplication by a unit of
+the clock is a Galois automorphism, and conjugates share their valuation. The only multiplier that folds is the clock's prime. In a mixed-radix clock
+(`p − 1 = 2^M·3^e·…`, the menu's Goldilocks has `3, 5, 17, 257, 65537`) the odd primes dividing the clock would fold their own towers, with the `3`-adic carry
+`(a + b)³ − a³ − b³ = 3ab(a + b)`; in the `2`-power clock they are coprime and inert, and at the prize prime `2` itself is coprime to `p`, which is why §128's
+accidents at `p` are fair darts: no fold, no carry, no shape.
+
+**The butterfly** `[P]` (claim 4). One radix-2 stage gives `X[k] = E[k] + ζ^k O[k]` and `X[k + N/2] = E[k] − ζ^k O[k]`; the even part is recovered as
+`(X[k] + X[k + N/2])/2`. The twiddle `ζ^k` is a unit and adds no depth; the division by `2` is the carry: unfolding costs one turn, which is §129's statement that
+each inverse fold is defined one octave deeper. The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
