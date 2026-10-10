@@ -4881,5 +4881,32 @@ the only known exceptions, each erased by one octave of resolution. The accident
 wound signal respecting Euler's relation `x^n + 1 = 0` two bits deeper than its energy pays for; the deep tier of the quarter-turn pair is the
 only place that can happen, and the ties of §79 are its mechanism. **The prize is not proved.**
 
+## 110. The exceptions to the content bound are one Galois orbit, and the tie is the orientation parity of two quarter-turn pairs `[T]` / `[D]` harness `o026iz`
+
+**Intuition.** §109 left `1,024` configurations at level `64` that break the content bound at their birth level and obey it one octave up. They are
+not a scatter: they are *one* Galois orbit of `16` class sets, and in each class set exactly half the lifts tie. The half is decided by a single
+parity. The class set has three quarter-turn pairs, two points `k, k + 32` each, and two of the three pairs share a class mod `8`. A quarter-turn
+pair has an orientation: its two lifts put it at `x_b = +i·x_a` or `−i·x_a`, the hole square's `i` or `−i`. **The tie happens exactly when the two
+same-class pairs have the same orientation parity.** Two Euler pairs (antipodal one fold down, a single point two folds down) whose chiralities
+agree: that is the accident of the induction of §108, and it is the birth level's blind spot because one fold down the orientation is gone. `[D]`
+
+**One orbit** `[T]` (claim 1). The `16` class sets are `a·(1, 5, 9, 17, 33, 37, 49) mod 64` for `a ≡ 1 (mod 4)`, of shape {a lone point and two
+quarter-turn pairs} on one side of the finest split and {one quarter-turn pair} on the other. Each has `64` tying lifts, excess `80` (`32` lifts),
+`96` (`16`), `104` (`8`), `112` (`8`), against excess `48` on the other `64`: `16 × 64 = 1,024`. In the tail data the `E_min = 88` class sets form `8`
+orbits of `16`, four of this shape with maximal excess `112, 72, 56, 56` and four of the other shape with maximal excess `32`; the same shape outside
+the orbit, `(1, 5, 9, 25, 37, 41, 57)`, has excess `48` or `56` on every lift. **The tie is an orbit property, not a shape property**: the shape fixes
+the skeleton (§94) and the orbit fixes the units.
+
+**Orientation parity** `[T]` (claim 2). Over the `7` lift bits the tie indicator is affine: with `A`, `B` the two pairs sharing a class mod `8` and
+`rel(·)` the XOR of a pair's two lift bits, *tie iff `rel(A) ⊕ rel(B) = c`*, `c ∈ {0, 1}` depending on the class set, on all `16`; the lifts of the
+third pair and of the lone point do not enter. Inside the tie the depth is not affine: the indicators of excess `96` and `112` have algebraic
+degree `3` and `4` in the lift bits (claim 3). So the first digit of the accident is linear in the chiralities and the deeper digits are not,
+the same two-layer structure as §79's ties (the tie itself, then the cancellation below it).
+
+**Reading** `[D]`. In the induction over digits the newborn pair is the accident; here two newborn pairs interfere, and the condition is the
+parity of their orientations, the quantity the fold forgets. This is what the birth level cannot resolve and the next octave can (§109 claim 3:
+every one of the `1,024` is within the bound at `128`). For the seed bound the exceptions are therefore of a known type: chirality coincidences
+between Euler pairs, affine in the lift bits, with the excess beyond the bound at most `36` in this family. **The prize is not proved.**
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
