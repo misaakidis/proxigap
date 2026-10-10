@@ -4536,5 +4536,57 @@ on (the center of the wound polygon is minus the center of what is missing, lift
 determinant of the first `N` windings, and the question of the prize is how deep a Gram determinant of flat windings can be. The prize is not
 proved.
 
+## 103. How deep can a Gram determinant of flat windings be? Paired invariant factors, level invariance, the dilation law, and the pair-sum ceiling `[T]` / `[D]` harness `o026is`
+
+**Intuition.** The moment determinant `D₅` of §87 is a determinant of flat windings (§102): every entry a unit-sum, the depth pure interference.
+Three structural facts answer "how deep". Its invariant factors come in pairs, so its depth is even and is twice a sum of two numbers, the first
+of which is a pair-energy quantity. Its excess over the floor, the skeleton, does not depend on the level at all, only on the shape of the dyadic
+tree of the points. And unfolding the tree one octave (`k ↦ 2k − 1`) doubles the skeleton. So the deepest skeleton is a *fixed fraction of a turn*,
+determined by the shape, preserved under unfolding, and growing linearly with the level: three quarters of a turn for seven points, nineteen
+sixteenths for nine, as far as the data reach. The one ceiling that is never approached is the full pair sum. `[D]`
+
+**Paired invariant factors** `[T]` (claim 1). Over the valuation ring the Smith normal form of `M` has invariant factors `d_1 | d_2 | … | d_5`, and
+`v(d_1 ⋯ d_r)` is the minimal valuation of an `r × r` minor. On `32` random configurations and on every extremal shape below,
+
+`(v(d_1), …, v(d_5)) = (0, a, a, b, b)`.
+
+`d_1` is a unit because `M_{00} = N` is odd (chirality again); `d_2 = d_3` and `d_4 = d_5` is the pairing of the plane's two-dimensional
+representation (§96): `ξ` is the quarter-turned `η`, and the factors come in conjugate pairs. So `v(D₅) = 2(a + b)`, and `a = v(d_2)` is the depth
+of the shallowest `2 × 2` minor, which by the Lagrange identity `M_{00}M_{11} − M_{01}M_{10} = Σ_{k<l}(η_k − η_l)(ξ_k − ξ_l)` is a sum over pairs: **the
+first half of the depth is pair energy, the second half, `b`, is where the shape acts.** Generic seven points at level `64`: `(0, 38, 38, 62, 62)`;
+the deep shape `[1, 9, 17, 49, 69, 97, 101]`: `(0, 46, 46, 106, 106)`; the deep nine-point shape at `128`: `(0, 110, 110, 182, 182)`.
+
+**Level invariance** `[T]` (claim 2). A configuration admissible at level `n` is admissible at every higher level, and its skeleton does not move:
+`44` at levels `64, 128, 256` for the deep seven-point shape, `76` and `152` at `128` and `256` for the extremal shapes found at `128`. The certificate's
+excess *does* move (the deep shape has excess `112` at `64`, its native level, and `80` at `128` and `256`): the extra `32` at level `64` was a cap, a
+tie of the unit part `u` (§98), not skeleton. **The skeleton is a function of the shape alone**, as the peer's §94 found by enumeration.
+
+**The dilation law** `[T]` (claim 3). Unfolding the tree one octave, `k ↦ 2k − 1` at level `2n`, doubles every pair energy exactly and doubles the
+skeleton up to `4`:
+
+    seven points   44 → 92 → 188 → 380   at levels 64 → 128 → 256 → 512   = 3n/4 − 4 at every level
+    nine points    152 → 304 → 608       at levels 128 → 256 → 512        = 19n/16 at every level
+    nine points    64 → 128 → 256        (the level-64 extremal of the search)
+    seven points   76 → 156              (the other level-128 shape)
+
+and the dilation of the level-`64` extremal, `92`, is exactly the exhaustive level-`128` maximum of §94: **the deepest shape at the next level is the
+unfolded deepest shape.** (A hill-climb over single swaps found `36, 64, 76, 152, 56, 240` at the six level/size pairs, below the dilation values at
+`256`: the search is weaker than the construction.) Consequently the deepest skeleton grows at least linearly with the level, and the statement
+"skeleton `≤` one turn `+` constant" is **false for nine points** in the `E_min` normalisation: `19n/16` exceeds a turn by `3n/16`, growing. For seven
+points the fraction `3/4` stays below a turn, by `n/4 + 4`.
+
+**The pair-sum ceiling** `[T]` (claim 4). Measured against the full pair sum `P_all = Σ_{all pairs} v(η_i − η_j)` instead of `E_min`, the slack
+`n + P_all + 20 − v(G)` lies between `98` and `146` on `25` random seven-point configurations at level `64` (minimum `98` at excess `16`; a configuration of
+excess `72` has slack `106`), is `66` on the capped deep shape at its native level (the smallest seen), `98` for the same shape at `128` and `256`, and
+`162, 226, 282, 328, 440, 600, 824` on the other extremal shapes and their dilations. **The deep skeleton is paid for by the extra pairs**: clustering,
+which deepens the Gram determinant, raises `P_all` faster. The visibility bound `v(G) ≤ n + P_all + 20` of the Galois lane holds with at least `66`
+ticks to spare on everything tested, and the dilations *increase* the slack.
+
+**Answer** `[D]`. A Gram determinant of flat windings can be as deep as a shape-determined fraction of a turn beyond its `E_min` floor, `3/4` for seven
+points and `19/16` for nine on the deepest shapes known, the fraction preserved by unfolding and the depth therefore unbounded in absolute terms as
+the level grows; its depth is `2(a + b)` with `a` pair energy and `b` the shape's contribution; and it never comes within `66` ticks of the full
+pair-sum ceiling. The right normalisation of the prize's depth bound is the pair sum, not the cheapest committee; in that normalisation the
+question becomes why `b` cannot exceed what the extra pairs pay for. The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
