@@ -4783,5 +4783,66 @@ would be the triangular case); and the prime only truncates (§106). This sessio
 the depth of a hyperbolic plane of a sum-of-squares form, and the dilation identity turns the level dependence into Frobenius. The prize is not
 proved.
 
+## 108. The parity polynomial is a fourth power two octaves down, the depth pattern unfolds one digit per octave, and the induction over digits reduces the bound to the newborn seeds `[P]` / `[T]` harness `o026ix` / `[D]`
+
+**Intuition.** Three things the exchange with the peer (§107) and the user's questions brought out. First, the parity polynomial of §105 is
+smaller than it looks: the certificate lives on the perpendicular axis of the fold plane, so modulo `2` it is `x²` times a *fourth power*, and
+the position `j*` is four times the depth of a polynomial of degree below `n/4` over `F_2`, two octaves down. Second, the depth is one binary
+pattern that the level resolves digit by digit: lifting one octave halves the turn count and, when a turn is left over, moves it into the
+position as a new top bit; the pattern itself never changes, and in the limit the depth is the single number `v(G_b) − n_b` fixed at birth.
+Third, the one-turn bound is symmetric with the next digit, so the natural proof is an induction over octaves. The induction works for the
+configurations inherited from below (lifts) and for those doubled from below (dilations), and reduces the theorem to the *seeds*: configurations
+born at the level, with a quarter-turn pair that becomes the Euler pair `x_a² + x_b² = 0` one fold down and a single point two folds down.
+The accident of the induction is that pair. `[D]`
+
+**The fourth power** `[P]`/`[T]` (claim 1). The wound counts sit on harmonics `e ≡ 2 (mod 4)`: `G = x² P(x⁴)`, i.e. `G = ζ_n·P(ζ_{n/2})` with
+`P ∈ Z[ζ_{n/2}]`, so `κG = −G` and `G` is on the perpendicular axis `ζ_n K` of §101. Modulo `2` Frobenius gives `H = x²·P̃(x)⁴` with `P̃ = P mod 2`
+of degree `< n/4`. Hence every irreducible factor of `H` other than `x` and `x + 1` has multiplicity a multiple of `4`, `j* = 4·ord_{x=1} P̃`, and the
+digit rule `j* ≡ 4 (mod 8)` of §105 says **`ord_{x=1} P̃` is odd**: the fold-plane coordinate's depth within its turn is odd. Named: the deepest
+level-`64` tail `(1, 9, 17, 49, 69, 97, 101)` has `H = x^{10}(x + 1)^{36}(x² + x + 1)⁴`, and `(21, 45, 61, 69, 77, 97, 101)` has `H = x^{18}(x + 1)^{28}`.
+Checked by factoring over `F_2` on the `28` seven-point shapes of §94 and three named configurations. The other factors look cyclotomic
+(`Φ_3, Φ_5`, the halves of `Φ_7, Φ_15, Φ_17, Φ_21`), but over `F_2` every irreducible divides some `x^d − 1`, so that carries no information. The
+object for a Boolean-function count is `P̃`: a degree-`15` polynomial at level `64`, not a degree-`63` one.
+
+**The Gram determinant's position** `[T]` (claim 2). The determinant of §94 has its own content and position; the position is `≡ 0 (mod 8)` on all
+`28` shapes, and its order minus twice the skeleton is `40 + 2E_min − n·(content)`. The "skeleton plus a constant" the peer asked for does not
+exist: the constant is the content-dependent floor.
+
+**The octave rule** `[T]` (claim 3). Level independence `v(G_{2n}) = v(G_n) + n` reads in the odometer `(m, j*)` as
+
+    (m, j*) ↦ ((m + 1)/2, j*)  if m is odd,    (m, j*) ↦ (m/2, n + j*)  if m is even.
+
+So the content unrolls into the top bits of the position, one per octave, and the limit pattern is `v(G_b) − n_b`. Checked `64 → 128 → 256`:
+`(1, 37, 85, 93, 113, 117, 121)`: `(2, 28) → (1, 92) → (1, 92)`; `(1, 5, 13, 21, 29, 45, 61)`: `(3, 12) → (2, 12) → (1, 140)`; `(21, 45, 61, 69, 77, 97, 101)`:
+`(3, 28) → (2, 28) → (1, 156)`. The tail `(1, 9, 17, 49, 69, 97, 101)` is a birth-level transient: `292` at `64` but `324`, not `356`, at `128`, then
+`452 = 324 + 128` at `256`, limit pattern `196`; its excess `112` at level `64` is a tie that one octave of resolution removes. **This is what "the
+level sets the resolution" means exactly**: the level `n = 2^M` resolves the bits of the depth pattern below `M`, folds the bits above into whole
+turns, and a tie at the birth level is a bit the birth level cannot resolve. The prize prime resolves `v_2(p − 1)` octaves and no modulus at all
+(§106).
+
+**Newborns carry the depth** `[T]` (claim 4). Call a configuration at level `n` a *lift* if it is admissible one level down (all pair energies
+`≤ n/4`) and a *newborn* otherwise: some pair has energy `n/2`, the two points a quarter turn apart on the clock, antipodal after one fold and
+equal after two. Random seven-point samples:
+
+    level 64  (600):  52 lifts, excess ≤ 16;   548 newborns, excess ≤ 72;  every excess ≥ 32 (63 cases) and ≥ 64 (5 cases) is a newborn
+    level 128 (120):  49 lifts, excess ≤ 48;    71 newborns, excess ≤ 72;  both excesses ≥ 64 are newborns
+
+and all four named deep configurations are newborns. A dilation (all points `≡ 1 (mod 8)`, the image of `k ↦ 2k − 1`, equally of the Galois
+square) is a newborn whose excess is twice its preimage's (§107).
+
+**The induction over digits** `[D]`. At level `n`:
+- *lifts* inherit their excess from the level below (toolkit §42), so the bound there gives `excess ≤ n/2 + c` here, a whole digit of slack; the
+  birth-level transients of §79 move a lift by at most `48`, inside that digit;
+- *dilations* double their preimage's excess exactly (one `+8` exception in `36`), so a proportional bound `excess ≤ α n` is inherited and an
+  additive constant is not: **the theorem's true shape is `excess ≤ α n`**, consistent with the skeleton laws `3n/4 − 4` and `19n/16` of §103;
+- *seeds*, newborns with points in both classes mod `8` (a finest-octave pair and the quarter-turn pair, both ends of the digit string active),
+  are reducible by neither map and are where every excess beyond one turn in the samples lives (about `1%` of level-`64` configurations).
+
+So the induction is sound where it applies, both laws being measured rather than proved, and it converts the prize's depth bound into one
+statement: *a seed at level `n` has excess `≤ α n`*. The accident of the induction is the quarter-turn pair: its committees are the deep tiers,
+half a turn of energy above the cheapest, invisible one level down because the pair has merged, and the excess beyond the inherited bound is
+whether this accident tier can cancel against the inherited tiers to the depth of an extra turn (§79's ties). The direct argument for seeds is
+the open step; its object is `P̃` of claim 1. **The prize is not proved.**
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
