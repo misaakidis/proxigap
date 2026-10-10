@@ -4147,5 +4147,138 @@ conjecture is the qualitative statement of the same kind for the cyclotomic part
 through Baker's theorem on linear forms in logarithms, 2-adically Yu's. So the natural name for the unit half of the bound is an *effective
 2-adic Leopoldt* statement for the committee units. That names the target; it does not reach it. The prize is not proved.
 
+## 94. The moment determinant as a 2-adic Gram determinant: the skeleton is the tree, the units are the tail `[P]` / `[T]` harness `o026ij` / `[M]` scratch / `[D]`
+
+**The picture.** In signal language the `N` points are sources, `η` and `ξ` their in-phase and quadrature readings, and the `5 × 5` moment
+matrix `M_ij = Σ_k η_k^i ξ_k^j` is the I/Q cross-moment matrix of the array (§87, §88). Cauchy–Binet writes its determinant as a sum over
+five-source subarrays, the committees. In the archimedean world such a Gram determinant `Σ_S |V_S|²` can never cancel, which is why classical
+conditioning depends only on the best-resolved subarray. The 2-adic version can cancel, and it does so only through one door.
+
+**The Gram structure** `[P]`/`[T]` (claim 1). With `σ` the quarter turn `ζ ↦ ζ^{1+n/2}`, `ξ = σ(η)/i`, so `Vand(ξ_S) = −σ(Vand(η_S))` for every
+five-point `S`; `Vand(η_S)` is fixed by the half turn `σ²`, hence lies in `L = Q(ζ_n)`, where `σ` is the fold plane's conjugation. So
+
+`det M = −Σ_S N_{L/K}(Vand(η_S))`,
+
+minus a sum of fold-plane norms. Norms can cancel 2-adically because `i ∈ K` and `N(i) = −1`: the failure of positivity, and with it every
+accident, passes through the quarter-turn relation between two subarrays.
+
+**Power against amplitude** `[T]` (claim 2). Each certificate term of §58 has depth `n + 4(N − 5) + (20 + E(S))` and each determinant term
+`40 + 2E(S)`: the certificate is a sum of amplitudes, the determinant a sum of powers. The depth relation of §87, `v(G) = n + 4(N − 5) + v(det)/2`,
+holds exactly whenever the excess is at most `32` (about `1100` configurations at levels `32`, `64`, `128`). Beyond, the determinant settles at
+values that do not depend on the level (`72` and `88` at both `64` and `128`); the threshold is not one turn of the level. Named:
+`(9, 25, 41, 97, 101, 109, 121)` at `64`, excess `64`, det excess `88`; `(81, 101, 125, 137, 169, 177, 205)` at `128`, excess `40`, det excess `72`.
+
+**The skeleton is the tree** `[T]` (claim 3). The skeleton (det excess`/2`) is a function of the binary-tree shape of the configuration alone:
+constant on every one of the `87` shapes with several configurations in the random samples, and the complete tables (one representative per
+shape) give
+
+| level | points | shapes | largest skeleton |
+|---|---|---|---|
+| `64` | `5 / 7 / 9` | `17 / 28 / 28` | `0 / 44 = n − 20 / 72 = n + 8` |
+| `128` | `7 / 9` | `207 / 575` | `92 = n − 36 / 152 = n + 24` |
+
+(the level-`128` tables are a scratch run; the two maxima are recomputed in the harness). This is the `2`-adic counterpart of the classical result
+that a Vandermonde system's conditioning depends only on how its nodes cluster. For nine points the unit-free skeleton itself crosses one turn.
+
+**The tail is skeleton plus units** `[T]`/`[M]` (claims 4–5). Write `excess = skeleton + u`. The scratch enumeration of all `194,560` seven-point
+configurations at level `64` (all class sets, all lifts) in shapes with det excess `≥ 64` gives:
+- `u ≥ 0` always (the lower squeeze of §91);
+- `u = 0` whenever the skeleton is a multiple of `8` (`71,680`): the excess sits on the skeleton;
+- `u ∈ {4, 12, 20, 28}` inside the band of the tier law when the skeleton is `≡ 4 mod 8` (`89,088`): the excess is a multiple of `8` (§40) and
+  the units must lift it at least `4`;
+- ties leave the band (`33,792`): inverted bands (skeleton `36` above the tier gap `32`, excess `40` or `48`), and the `1,024` configurations beyond
+  one turn (skeleton `44`, tier gap `72`, excess `80`, `96`, `104`, `112`, counts `512`, `256`, `128`, `128`).
+
+The maximum `112 = n + 48` is `(1, 9, 17, 49, 69, 97, 101)`, skeleton `44` plus `u = 68`. The units are the five-point units of §59: across the
+committees of `(1, 37, 85, 93, 113, 117, 121)` the ratios `G_S²/det_S` agree only to depth `8` (`12` after removing a phase `ζ^{−8}`, `ζ^{−16}` or the
+half turn), the five-point units `U_S²` vary at depth `8`, the spectator weights at `16`, and the rotations `Vand(η_S)/σ(Vand(η_S))` agree to
+`n + 4`.
+
+**What this does to the bound** `[D]`. The excess splits into a skeleton, finite combinatorics of the tree computable shape by shape, and a unit
+part `u` carried by the five-point units, which is where everything beyond one turn lives for seven points at level `64`. A uniform bound needs
+both: the largest skeleton per level (for nine points already `n + 24` at `128`) and a bound on `u`, the coherent correction (§93's effective
+`2`-adic Leopoldt target names the same unit half). The tail counts beyond one turn halve with each step of `8` (`512, 256, 128, 128`), which is
+the shape of a convergent integral over the population of the band, not yet a pointwise bound.
+
+The prize is not proved.
+
+## 95. The Weil index on the `2`-power clock: the Fourier transform of a chirp swaps the charts and lands on a hole `[P]` classical, trigonometric proof / `[T]` harness `o026ik` / `[D]`
+
+**The picture.** The Fourier transform is the quarter turn of the time–frequency plane (§48); on a chirp it sends the rate `c` to `−1/c`, the
+tangent chart to minus the cotangent chart (the metaplectic, or Weil, representation; over the reals Segal–Shale–Weil, over every local field
+Weil). On the clock `Z/2^m` the same transform does three things the fold calculus already met separately: it kills the odd harmonics (the half
+turn), it swaps the charts, and it multiplies by a phase that is a hole.
+
+**Theorem** `[P]`. Let `m ≥ 2`, `e(t) = e^{2πit}`, `a` odd, `χ(a) = ±1` for `a ≡ ±1 mod 4`, and `F(ξ) = Σ_{x mod 2^m} e((ax² − xξ)/2^m)`, the Fourier
+transform of the chirp `e(ax²/2^m)`, with `G(a, 2^m) = F(0)`.
+1. `F(ξ) = 0` for odd `ξ`.
+2. `F(2η) = G(a, 2^m)·e(−āη²/2^m)` with `ā = a^{−1} mod 2^m`: a chirp of rate `−1/a`.
+3. `G(a, 2^m) = 2^{m/2}(1 + i^a)(2/a)^m`; equivalently `Σ_x cos(2πax²/2^m) = 2^{m/2}(2/a)^m` and `Σ_x sin(2πax²/2^m) = χ(a)·2^{m/2}(2/a)^m`.
+
+*Proof, trigonometric.* (1) The half turn `x ↦ x + 2^{m−1}` fixes `ax²` modulo `2^m` (`a·2^m x + a·2^{2m−2} ≡ 0`) and multiplies the linear phase
+by `cos(πξ) = −1` for odd `ξ`: the sum equals its negative, `cos(θ + π) = −cos θ`. (2) `a(x − āη)² ≡ ax² − 2xη + āη²`, and the shift by `āη` permutes
+the clock; read as a slope, the rate `a ↦ −1/a` is `tan β ↦ tan(β + π/2) = −cot β`. (3) Two folds per step: for `k ≥ 4` write `x = u + 2^{k−1}v`, so
+`x² ≡ u²` and `G(a, 2^k) = 2Σ_{u mod 2^{k−1}} e(au²/2^k)`; the even `u = 2w` give `G(a, 2^{k−2})`; the odd `u` have squares `≡ 1 mod 8`, each
+residue `1 + 8j` hit twice, so they contribute `2e(a/2^k)Σ_{j mod 2^{k−3}} e(aj/2^{k−3}) = 0`, a full circle of phases whose cosines and sines sum to
+zero. Hence `G(a, 2^k) = 2G(a, 2^{k−2})`. At the bottom, `G(a, 4) = 2(1 + i^a)` and `1 + i^a = √2(cos π/4 + iχ(a) sin π/4)`, the hole of chirality
+`χ(a)`; and `G(a, 8) = 2 + 4ζ₈^a − 2 = 4ζ₈^a` with `ζ₈^a = ζ₈^{χ(a)}·e^{iπ(a − χ(a))/4}`, where `a − χ(a) ≡ 0` or `4 mod 8` and the factor is `(2/a)`.
+Climbing two rungs at a time from `4` or `8` gives the formula. ∎ Checked exactly in `Z[ζ_{2^m}]` (`o026ik`): (1)–(2) for `m ≤ 8`, (3) and the
+recursion for `m ≤ 10`, every odd `a`.
+
+**In the fold calculus** `[D]`.
+- *The holes are the Weil indices*: `G/|G| = ζ₈^{χ(a)}(2/a)^m`, the eighth root of unity where `tan = cot = ±1`, chosen by chirality.
+- *The fold sign is the rung dependence*: each rung multiplies `G` by `√2·(2/a)`, with `√2 = 2cos(π/4)` the hole's real coordinate, the point that
+  one fold sends to the quarter point (§44, `T₂(√2) = 0`); `(2/a)` is the sign of §74 and of the Talbot identity.
+- *The sign splits the chiral class*: classes `1` and `7 mod 8` keep their phase at every rung, classes `3` and `5` alternate it; the chiral class
+  `1 mod 4` splits into `1 mod 8` (fixed) and `5 mod 8` (alternating), the same split that forces the five-point energy floor (§19). For the
+  prize's primes `p ≡ 1 mod 8` the phase is `ζ₈` at every rung.
+- *Not proved*: that the fold plane's quarter turn on the Pell vectors (§71) is the Weil representation's `S`-element, or that §60's prefactor
+  `i·(−1)^{(N−1)/2} = i^N = ζ₈^{2N}` is the Weil phase of the `2N` coordinates `η, ξ` of the points `[C]`; that would need the certificate written as
+  a matrix coefficient of the Weil representation.
+
+The prize is not proved.
+
+## 96. The plot folds into one vector: the dihedral group of the square on the vector angle, and the fold plane's broken diagonal `[P]` / `[T]` harness `o026il` / `[D]`
+
+**Intuition.** Exp and log are mirror images across the diagonal `y = x`; so are tan and cot, with the fixed line `tan = 1` at the angle `π/4`,
+where one octave of the angle is one bit of the value (`tan α ≈ α` near the hole: in the log₂–log₂ chart the hole chart *is* the diagonal, and the
+pole chart the anti-diagonal). Section 85 folded the plot by the mirror and the sign flip into a quarter of the circle. Adding the diagonal flip
+completes the symmetry group of the hole square (§40), the dihedral group `D₄` of order eight, and the fundamental domain is the eighth-wedge
+`0 ≤ α ≤ π/4`: **every point of the plot is one vector in that wedge**, its folded angle and nothing else. Read on the vector angle `α`, the eight
+symmetries are the four rotations `α ↦ α + jπ/2` and the four reflections `α ↦ jπ/2 − α`: `j = 0` the sign flip, `j = 1` the diagonal flip
+(tan ↔ cot, the exp/log mirror), `j = 2` the mirror across the other axis, `j = 3` the anti-diagonal. `[D]`
+
+**Classes are orbits, chirality is orientation** `[P]` (claim 1). The Klein class `{±k + jn/2}` of a point `ζ_{2n}^k` is exactly the `D₄`-orbit of its
+line, and each class has one representative line in the wedge (one odd `k < n/4`): the `n/8` classes *are* the wedge. The chiral condition
+`k ≡ 1 mod 4` is a choice of orientation (the reflections send `1` to `3 mod 4`), and the two lifts of a class, `k` and `k + n/2`, are the quarter
+turn, multiplication by `i`. So an admissible configuration is `N` distinct vectors in the wedge plus `N` orientation bits: one `N × 2` tensor
+(the moment tensor `Σ_k η_k^i ξ_k^j` of §87 is built from exactly these vectors, the peer's `ξ = σ(η)/i` being the quarter-turned copy).
+
+**The glued wave is the invariant** `[P]` (claim 2). `W(α) = min(|tan α|, |cot α|)` is `D₄`-invariant: the glue of §83 is the fold into the wedge, and the
+folded coordinate is `d = |log₂ tan α|`, the octaves from the diagonal, infinite at the holes and poles, zero on the diagonal; the accident zone of
+threshold `2^{−k}` (§91) is `d ≥ k`. The invariant harmonics are `sin 2α = ±2W/(1 + W²)`, the Weierstrass map and spectator weight of §77, and
+`cos 4α = 1 − 8W²/(1 + W²)²`, the first harmonic the square allows. The pair `(tan α, cot α)` is not invariant but *covariant*: sign flip
+`(−tan, −cot)`, diagonal flip `(cot, tan)`, quarter turn `(−cot, −tan)`: it transforms in the two-dimensional representation of `D₄`, the
+representation of the plane itself. Checked for all wedge points at `n = 16 … 128`.
+
+**The fold plane breaks the diagonal** `[P]`/`[T]` (claims 3, 4). The certificate's vector is `Z = T + ζ_n D` with hypotenuse `N(Z) = T² − dD²`, `d = ζ_{n/2}`
+the plane's `−1` (§55). Swapping the legs sends the form to `D² − dT²`, not a multiple of itself: **the diagonal flip is not an isometry of the fold
+plane**, because the plane's `−1` is not `−1`. Accordingly the moves available on the points do not realise it: the quarter turn, global or on
+a single point (a change of lift), left `(exc_T, exc_D)` unchanged on forty configurations at level `64`, all of them tie cases, the certificate
+always the deep leg and the anti-certificate never (claim 3; §67's capped tail, where lifts change the excess, is not in a generic sample).
+What does realise the flip is the composition with the plane's conjugation `κ` (`d ↦ 1/d`, §66): `Z* = κD + ζ_n κT` satisfies
+
+`N(Z*) = −d · κ(N(Z))` exactly,
+
+a similarity, not an isometry, which swaps `v(sec)` and `v(csc)`, i.e. `exc_T ↔ exc_D` (claim 4). The `D₄`-invariant of the fold-plane vector angle
+is therefore the same as on the plot: `v(sin 2φ) − n = exc_T + exc_D = max(exc_T, exc_D)`, the excess (one leg always has excess zero by the
+ultrametric isosceles rule). **The excess is the depth of the dihedral invariant of the certificate's vector angle**, the fold-plane octaves from the
+diagonal, as `d = |log₂ tan α|` is on the oscilloscope.
+
+**Reading** `[D]`. The whole plot folds into one vector per point, and the certificate itself is one vector of the fold plane; the symmetries are the
+eight of the square acting on angles, the invariant is the glued wave, and the only symmetry the fold plane refuses is the diagonal, which it
+accepts only as a similarity through its conjugation. That refusal is the asymmetry between certificate and anti-certificate, tie and no-tie, and it
+is the plane's `−1` once more (§65, §91). The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
