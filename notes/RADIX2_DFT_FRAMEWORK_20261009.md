@@ -3615,5 +3615,44 @@ before a digit survives, and the tier law (§§58, 79) is the first application.
 
 The prize is not proved.
 
+## 81. Periodicities of digit, sign and carry: octaves, depth, and how things wrap `[P]` / `[T]` harness `o026hv` / `[D]`
+
+**Three periodicities, one rule.** The operations of §80 are periodic in three different senses, and in each case *period times depth is the
+full circle `2n`*.
+
+- **The digit axis is a helix of period `n`.** `u = ζ − 1` satisfies `u^n = −2·(unit)` `[P]`/`[T]` (claim 1): `n` digits deeper is exactly one turn. So
+  the digit position wraps modulo `n` with pitch one factor of `2`, the helix of §22: the digit octave is `n` ticks, depth beyond `n` is read as "one
+  turn plus the same digits again", and at the prize `n` digits is the budget (§72).
+- **The turns.** The `2^a`-th turn `ζ_{2^a}` has period `2^a` as an operation and its shift `ζ_{2^a} − 1` (the carry of the substitution
+  `u ↦ ζ_{2^a}u + (ζ_{2^a} − 1)`, §80) has depth `2n/2^a` `[P]`/`[T]` (claim 2): the sign (period `2`) at a turn, the quarter turn (period `4`) at a click,
+  the eighth turn (period `8`) at a quarter click, down to the generator `ζ_{2n}` (period `2n`) at one tick. **Period × depth = `2n` for every turn**: a
+  symmetry that repeats fast has a shallow shift and one that repeats slowly has a deep one; the sign, the slowest, is the deepest, which is why
+  it is the last thing the prize budget can see (§72) and the first thing the fold calculus loses (modulo one turn `S ≡ I`, §80).
+- **The carries follow the ruler.** In the carry matrix `C_S[j][m] = (−1)^j C(j, m)2^{j−m−1}` the adjacent carry `j → j − 1` has coefficient `±j`, so it
+  costs `v_2(j)` turns `[P]`/`[T]` (claim 3): nothing at odd positions, `a` turns at `j = 2^a·odd`. The carry cost along the digit axis is the **ruler
+  sequence** `0, 1, 0, 2, 0, 1, 0, 3, …`, periodic in every octave: a carry crossing a digit position that is a multiple of `2^a` pays `a` turns. A chain
+  of adjacent carries from digit `j` down to `0` costs `v_2(j!) = j − s_2(j)` turns, the depth of `1/j!`: **the exponential diverges 2-adically because
+  carrying a digit all the way down costs the factorial** (toolkit §42), while the Artin–Hasse exponential carries only along octaves, `x^{2^j}/2^j`,
+  paying `j` turns for the `j`-th octave. The direct carry `j → 0` costs `j − 1` turns, far more than the chain: carries propagate digit by digit, and
+  the ruler is their price list. The relation `S² = I` forces `C_S² = −(DC_S + C_SD)/2`: a double carry is minus the average of the carry's two
+  sign-twists, so iterated carries alternate with the sign rather than compounding freely.
+
+**How the fold wraps the family** `[P]`/`[T]` (claim 4). Every odd point `x = ζ^k` satisfies `x^{2^M} = −1` and `x^{2^{M+1}} = 1` (`n = 2^M`): **the fold has
+period `M + 1 = log_2(2n)` on the family**, with every point at the pole `−1` one step before the end. Along the way a point visits a hole, an
+eighth root of unity, exactly once, at fold `M − 2`, and **chirality decides which antipodal pair of holes**: `k ≡ 1 mod 4` lands on `±ζ_8`, `k ≡ 3 mod 4`
+on `±ζ_8³`. The fold's period is the horizon, the number of octaves between a tick and a full circle, `7` for conductor `256`. So the three
+periodicities are three ways of counting the same circle: in digits (`n` per turn), in turns (`2^a` per `2n/2^a`), in octaves (`log_2 2n` folds per
+circuit), and the two chiralities are the two halves of the hole square (§42) that the orbits pass through.
+
+**How deep things go** `[D]`. A quantity built from the configuration carries its digits in the helix; applying the sign costs nothing within a
+turn and a ruler carry beyond; applying the fold doubles every digit position (Frobenius) and adds ruler carries upward. The depth of the
+certificate is the floor (read by the latest collision, §78) plus the carries that survive: a carry over displacement `d` costs `2^d` (§80), so the
+cheapest carries are adjacent ones at odd positions, free, and the expensive ones cross octave boundaries. The data of §§59, 79 say the
+survivor is always one of the tier sums, a multiple of `8` deep: two K-digits, one adjacent carry across a position `≡ 2 mod 4`, the first
+non-free step of the ruler. The excess, in this picture, is the ruler cost of the carry chain that the tie structure forces, and the open
+bound is that the chain cannot cross more than one octave boundary of depth `n` plus a constant.
+
+The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
