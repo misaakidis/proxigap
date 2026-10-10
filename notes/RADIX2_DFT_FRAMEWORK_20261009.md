@@ -5570,6 +5570,16 @@ would imply and the trivial one assumes. Nonvanishing has its own route: by Laur
 set of `Φ_N` lie in finitely many torsion cosets, and §116 exhibits the antipodal-pair families as cosets of exact zeros; an effective version
 would give nonvanishing at every level beyond a computable one. **The prize is not proved.**
 
+**Addendum: the coset check and the effective bound** `[T]`/`[D]` (claim 5). The simplest positive-dimensional torsion cosets were tested by
+float evaluation on random torus points: among the `128` rotation cosets `x_2 = ζ_{128}^c x_1` and the `128` sum-type cosets `x_2 = ζ_{128}^c / x_1`
+(other points free), only the antipodal coset `c = 64` lies in the zero set of `Φ_5` and none in that of `Φ_7`; among the two-pair rotation
+cosets only the double antipodal pair lies in the zero set of `Φ_7`, and no rotation-plus-sum pair does. So for these shapes the antipodal
+families of §116 are the only cosets, in agreement with the peer's corrected list (§126: coincident points are inadmissible but not zeros).
+The explicit Aliev–Smyth bound (Forum Math. 24 (2012) 641–665, arXiv 0704.1747, Theorem 1.1) on the number of maximal torsion cosets of a
+hypersurface in `n` variables is `c_1(n)·d^{c_2(n)}` with `c_1(n) = n^{(3/2)(2+n)5^n}` and `c_2(n) = (49·5^{n−2} − 4n − 9)/16`, i.e. `c_2(7) = 9568`:
+of no numerical use, and the paper gives no bound on the order of an isolated torsion point. Laurent's finiteness therefore stays
+ineffective here, and the levels `64` and `128` censuses remain the only unconditional nonvanishing statements for seven points.
+
 ## 126. The trivial uniform bound and the nonvanishing route: the maximum modulus sits at the collapsed diagonal and gives excess ≤ αn for free once G ≠ 0; the torsion-coset status, with coincidences struck from the zero families `[P]` / `[T]` / `[X]` / `[D]` harness `o026jp`
 
 **Intuition.** The peer's §127 observes that the certificate is one Laurent polynomial `Φ_N` for all levels, so its archimedean maximum on the torus does
@@ -5614,6 +5624,16 @@ effective bounds grow with the number of terms of `Φ_N`, and the prize's `N ≤
 **Reading** `[D]`. Three statements, in decreasing freedom: `excess ≤ 28n` once `G ≠ 0` (free); `G ≠ 0` for each fixed `N` beyond a computable level (a
 route, not executed: Laurent made effective plus one finite check of cosets, now known to be the antipodal families); and the constant, which is (S)
 and (U). The prize needs all three uniformly in `N`. The prize is not proved.
+
+**Correction `[X]` (after the peer's literature check, §127).** The sentence above that an effective form of Laurent "gives a computable level beyond which
+every torsion zero lies in a positive-dimensional coset" overstates the available theorems. Aliev–Smyth (Forum Math. 24, 2012) bound the *number* of
+maximal torsion cosets of a hypersurface, `N_tor ≤ c₁(n) d^{c₂(n)}` with `c₂(7) = 9568` and `c₁(7) = 7^{1,054,688}`, and Beukers–Smyth bound the number of
+isolated torsion points of a plane curve; neither bounds the *order* of an isolated torsion point, and the paper states no such bound for
+hypersurfaces (only a conjecture). So Laurent gives, for fixed `N`, finitely many isolated torsion zeros, hence a level beyond which there are none,
+but that level is not computable from these theorems. What stands: the structural zero cosets are the antipodal families (claim 2), and the peer's
+float check of all rotation cosets `x₂ = ζ_{128}^c x₁`, sum-type cosets `x₂ = ζ_{128}^c/x₁` and two-pair rotation cosets finds no other
+positive-dimensional coset in `V(Φ₅)` or `V(Φ₇)` (higher-dimensional relations untested). The route to nonvanishing is therefore: Laurent (ineffective
+finiteness, per `N`) plus the census below the unknown level, and the prize's uniformity in `N` on top. The prize is not proved.
 
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
