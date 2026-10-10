@@ -5466,7 +5466,7 @@ turn on the sample. The prize is not proved.
 **(S)**  `v(Σ_{|S|=5} Vand(η_S)) ≤ E_min + n`,  equivalently  skeleton `≤ n − 20`:
 
 *the committee sum of Vandermondes of the cosines is at most one turn deeper than its cheapest committee's energy.* With the Vandermonde-sum law (§115)
-this is the skeleton half of the seed bound of §120; with the dilation Frontenius (§107) and the one-pair closed form (peer §121) it is needed only for
+this is the skeleton half of the seed bound of §120; with the dilation Frobenius (§107) and the one-pair closed form (peer §121) it is needed only for
 seeds, class sets with at least two quarter-turn pairs, at their native level. Evidence: exhaustive at level `64` over all `11,440` class sets, with
 equality exactly on the three Galois classes of `(1, 5, 9, 13, 17, 33, 49)`, `(1, 5, 9, 17, 21, 33, 49)` and `(1, 5, 9, 17, 33, 37, 49)` (§122); at level `128`
 over all `14,560` three-pair seed class sets and `6,000` two-pair ones with `16` ticks to spare (§122); the sharper truth along the dilation family is
