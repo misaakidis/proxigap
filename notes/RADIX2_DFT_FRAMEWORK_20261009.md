@@ -2445,5 +2445,51 @@ with small excess is the only genuine triangle. For five points the five-point l
 hypotenuse; the accident is the Euclidean impossibility `sec < 1`; the folded angle's sine carries one turn plus the excess; and the
 dichotomy of §49 is the ultrametric isosceles rule with its one exception, the tie. **The prize is not proved.**
 
+## 56. The angle `θ`: four angles, one object `[P]` elementary / `[D]`
+
+**The frequency angle is a `2`-adic integer.** A point of the configuration is `x = e^{iθ}` with `θ = k·θ_0`, `θ_0 = π/n` the fundamental angle (§53).
+Archimedean, `θ` is a rational multiple of `π`: every point of the tower is torsion, there are no irrational angles in the smooth domain.
+`2`-adically, `π` does not exist and the angle is the integer `k` in units of `θ_0`: at infinity a `2`-adic integer, the solenoid coordinate
+(§22), a digit string. **The circle of the smooth domain is a Cantor set**, totally disconnected, complete, with no continuum of angles,
+only digits. The digits of a chiral angle: the two least significant are fixed, `…01` (chirality, the digit at `4` being the sign, §29); the most
+significant is the lift, the gauge bit (§23); the middle digits are the Galois angle `s` written through the exponential `k = 5^s` with carries
+(`k ≡ 1 + 4s mod 16`, then `16·C(s, 2)` and higher, §31). The fold deletes the most significant digit (the horizon halves, the point is reduced
+modulo `n`), the lift appends one. So the angle's digits are its fold history read from the top, which is also the Gray code of its
+nested-radical cosine (§44).
+
+**Differences of angles are the energies** `[P]`. `|θ_a − θ_b|_2 = |k_a − k_b|_2` in units of `θ_0`, and the chord depth is `2/|Δθ|_2` (§27): a pair's
+energy is the inverse `2`-adic size of its angular separation, measured in fundamental angles. Two angles are `2`-adically close when they
+agree in their low digits, i.e. when their difference is a coarse beat (§51); archimedean closeness (small `|Δk|`) and `2`-adic closeness
+(`Δk` divisible by a high power of two) are opposite (toolkit §36), the antipode being the `2`-adically nearest and archimedean farthest.
+
+**The trigonometric functions of a chiral angle, `2`-adically** `[P]`. `η = 2cos θ` has depth `2` (nearly a unit), so `cos θ = η/2` has depth `2 − n`:
+every chiral cosine, and every chiral sine, has `2`-adic size about `2` (a half-integer's size); `tan θ` is a unit, `≡ ±1` to exactly half a turn
+(§50); `sec` and `csc` are the hypotenuse normalisations of §55. The archimedean trigonometric values are transcendental; the `2`-adic ones are
+algebraic integers of fixed depth, which is why the `2`-adic side can be computed digit by digit.
+
+**The total angle is the charge, and `N mod 4` is the configuration's handedness** `[P]`/`[D]`. The sum of the angles `Σθ_i = Q·θ_0` with `Q = Σk_i`
+the total momentum, the Noether charge of circle translation (toolkit §37) that enters the exact-copy factor (toolkit §20). For a chiral
+configuration `Q ≡ N mod 4`, so the quarter turn acts on the whole configuration's total angle by `i^N`: configurations with `N ≡ 1 mod 4` and
+`N ≡ 3 mod 4` have opposite handedness as wholes. This is visible in the certificate: the constant `N − 1` of §25 is `≡ 0 mod 4` for `N = 5, 9, …`
+(depth at least two turns, the constant term never dominates) and `≡ 2 mod 4` for `N = 7, 11, …` (depth one turn, the exceptional regime of §25
+claim 4 possible). The uniform ties of seven points at level `32` and their absence for five points (§19) are the two handednesses.
+
+**The Galois angle** `[P]`. `s`, with `k = 5^s`, is the additive coordinate on the symmetry group (§29): translation in `s` is the Galois
+rotation, the energy depends only on differences of `s` (`4/|Δs|_2`), and the fold drops its top digit. The frequency angle is the exponential
+of the Galois angle; the Galois DFT (Dirichlet characters) is the Fourier transform in `s`, the circle DFT the transform in `k` (§31).
+
+**The depth angle** `[P]`. On the helix (§26) depth modulo one turn is an angle in `[0, 1)` with `n` steps, dual to the frequency angle under the
+fold's self-duality (§28): the two angles are the two circles of the torus on which the fold is the doubling map in both coordinates.
+
+**The fold-plane angle `φ`** `[P]` from §§41, 47, 54. The angle between the two Pell coordinates in the Pell metric: `tan φ = D/T`, anti-certificate
+over certificate; `cot φ = r`, the effective point; `cos φ` carries the excess over the tie (`v(cos φ)` is the excess); `sin 2φ` has depth one
+turn plus the excess (§55); an accident is `φ` at a right angle. For five points `v(cos φ) = 4N + E_min − w` exactly: the fold-plane angle of a
+five-point configuration is fixed by its energy. The missing theorem (§49) is that `φ` is never within more than the energy's allowance of a
+right angle, i.e. that the norm product is rarely a square and, when it is, the odd channel stays away from the root.
+
+**One object.** Position (`θ`), symmetry (`s`), depth (the helix angle) and the certificate's own angle (`φ`) are four readings of one
+quantity, the angle: `θ` is the exponential of `s`; the helix angle is the Pontryagin dual of `θ`; and `φ` is the angle between the two
+projections of the configuration, cosine world and sine world, whose cosine is the certificate. **The prize is not proved.**
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
