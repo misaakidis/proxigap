@@ -5124,5 +5124,41 @@ question of how deep a square root of an exact zero can be, and the quarter-turn
 same computation has sixty-one unit-coefficient terms), which is where the work remains. The Vandermonde-sum law of the peer (§115) and this
 factorisation should combine: an antipodal pair in a committee sum. **The prize is not proved.**
 
+## 117. A seed is a Taylor expansion around an exact zero: the hole-square identity for the two orientations of a quarter-turn pair, and where the seed bound now sits `[P]` / `[T]` / `[D]` harness `o026jg`
+
+**Intuition.** Take a quarter-turn pair `(x, x′)` and let the partner `x′ = −x·w` run over the hole square `w ∈ {1, −1, i, −i}`. The four values of
+the certificate are: the antipodal configuration (`w = 1`, an explicit factor times a smaller certificate by §116), the double point (`w = −1`),
+and the two orientations of the quarter-turn pair (`w = ∓i`), which are the two lifts of `x′`. The certificate is a Laurent polynomial of
+degree `4` in `w`, and the four values are the four-point DFT of its coefficients aliased mod `4`. Because certificates are real, the two
+orientations are `a + b′` and `a − b′` with `a, b′` real, so **they sum to `2a`, and at most one of them can be deeper than `a` by more than one
+turn.** The deep tail of §94 and its lift partner in the §110 orbit are such a pair: `228 = v(a) + n` and `292 = v(a) + 2n`. A seed is the
+Taylor expansion of the certificate around the exact zero at `w = 1`, in powers of `u = w − 1` of depth `n/2`; along a tying pair the zeroth
+and first orders tie and the seed's excess is their cancellation. `[D]`
+
+**The hole-square identity** `[P]` (claim 1). With `F(w) = Φ(x, −xw, rest) = Σ_{e=−4}^{4} c_e w^e` and `S_r = Σ_{e ≡ r (4)} c_e`:
+`F(1) = S_0 + S_1 + S_2 + S_3`, `F(−1) = S_0 − S_1 + S_2 − S_3`, `F(∓i) = (S_0 − S_2) ∓ i(S_1 − S_3)`. Reality of `F(±i)` forces `a = S_0 − S_2` real and
+`b = S_1 − S_3 = i·b′` with `b′` real, so `G_+ = a + b′`, `G_− = a − b′`, `G_+ + G_− = 2a`, and
+
+    min(v(G_+), v(G_−)) ≤ v(a) + n.
+
+Checked by exact reconstruction on five pair expansions (the coefficients from the `2n`-point DFT over `w = ζ^m`, the Laurent degree `4`
+confirmed).
+
+**The data** `[T]` (claims 2–3). Along a tying pair of the §110 orbit (the two same-class pairs) and along every pair of the deep tail,
+`v(a) = v(b′) = 164` and the orientations are exactly `228 = v(a) + n` and `292 = v(a) + 2n`: the untied lift and the deep tail are each other's
+orientation partners. Along the orbit's non-tying pair `(5, 37)`, `v(a) = v(b′) = 196` and both orientations are `228 = v(a) + n/2`; a generic
+configuration has `140` and both at `172 = v(a) + n/2`. The Hasse expansion `G = Σ_j u^j h_j` with `h_j = Σ_e C(e + 4, j) c_e` (multiply by
+`w⁴ = 1`) has term depths `v(u^j h_j) = (196, 196, 220, 252, 276, 320, 344, 376, 396)` for `j = 0 … 8`, **the same for every lift of the orbit's
+class set and for the deep tail** along a tying pair: the one-pair value (`j = 0`, explicit by §116: `8 + n + 20 + E` of the five-point
+certificate with a quarter-turn pair) ties with the gradient (`j = 1`), and the seed's depth `228`, `276` or `292` is the depth of their
+cancellation, the deeper orders joining in. Along the non-tying pair the order-`1` term is the unique minimum and `v(G) = n/2 + v(h_1) = 228`
+exactly: no cancellation at all. The coefficient depths `v(c_e)` are symmetric in `e`.
+
+**Where the seed bound sits** `[D]` (claim 4). For the two orientations of any quarter-turn pair, one is within a turn of the lift-average
+`a`, the even part of `Φ` in that point. So the content bound for seeds reduces to a bound on `v(a)`, and then to the real structure of the pair:
+`a ± b′` with `a, b′` real of equal depth, whose cancellation is quantised in half turns of the real subfield (`v(G_±) − v(a) ∈ {n/2, n, 2n}` in
+all cases seen). The quantity `a` is the average over the two lifts of one point; §111's affine law says the content jump at the first
+lift-dependent layer is affine in the lift bits, and here it is the single bit of this pair's orientation. **The prize is not proved.**
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
