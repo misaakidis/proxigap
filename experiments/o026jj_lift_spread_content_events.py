@@ -13,6 +13,10 @@ harness recomputes the orbit, random subsamples and the named class sets.
     1: 0/5376; 2: 768/4480; 3: 416/560.  Every event has an even number of content-one committees; with three pairs the event is exactly that parity
     (416 even all events, 144 odd none); with two pairs it also requires the pairs to share a class mod 8 (0/2560 otherwise) and mod-8 class sizes
     (1,6) always (384/384), (3,4) never, (2,5) 384/1408.  Carry positions: two pairs 0/4/8, three pairs 4/12/20/24/28.
+(3) [T] Addendum: v(eta_a - eta_b) = 2^v2(a-b) + 2^v2(a+b) on the 2n-clock (200 lifted pairs); joint (quarter-turn pairs, max excess over lifts) over
+    all class sets: 0 pairs: 16 x1024; 1 pair: 0 x3584, 8 x1280, 16 x512; 2 pairs: 8 x256, 16 x1792, 24 x1280, 32 x256, 40 x256, 48 x256, 56 x64,
+    64 x192, 72 x128; 3 pairs: 16 x128, 24 x64, 32 x304, 56 x32, 72 x16, 112 x16.  Minimal visibility slack n + P_all + 20 - v(G) over all lifts by pair
+    count: 98 (0 pairs, all 131,072), 114 (1 pair), 98 (2 pairs), 66 (3 pairs, the orbit at excess 112 only; then 74, 82, 98).
 Harness checks: orbit spread 64 and max excess 112 on all 16; spread, adjacency and u-extremes on 40 random class sets x 128 lifts match the law
 (spread in {0,8,16,24}, changes <= 64, u_min in {0,4,12}); nine points on 3 class sets x 512 lifts spread 0; content events on 300 random class
 sets follow the pairs/parity rules; the named two-pair examples behave as stated.
@@ -94,4 +98,31 @@ for cls in rng.sample(list(itertools.combinations(range(1, 64, 4), 7)), 300):
     tab[(pairs, ev)] += 1
 assert content_event([1, 5, 9, 17, 33, 37, 49])[0] and not content_event([1, 9, 21, 29, 45, 53, 61])[0]
 print("(2) content events on 300 random class sets:", sorted(tab.items()), "; events only with >= 2 pairs and even content-one count; 3 pairs: event iff even")
+
+# (3) addendum: closed-form pair energy, joint (pairs, max excess) and minimal slack by pair count (scratch: all 11,440 x 128)
+v2 = lambda a: (a & -a).bit_length() - 1
+pe = lambda a, b: 2 ** v2((a - b) % (2 * n)) + 2 ** v2((a + b) % (2 * n))
+rng2 = random.Random(3)
+for _ in range(200):
+    a, b = rng2.sample(range(1, 2 * n, 4), 2)
+    ea, eb = C.add(C.mono(a), C.mono(-a)), C.add(C.mono(b), C.mono(-b))
+    assert C.val(C.sub(ea, eb)) == pe(a, b)
+JOINT = {(0, 16): 1024, (1, 0): 3584, (1, 8): 1280, (1, 16): 512, (2, 8): 256, (2, 16): 1792, (2, 24): 1280, (2, 32): 256, (2, 40): 256, (2, 48): 256,
+         (2, 56): 64, (2, 64): 192, (2, 72): 128, (3, 16): 128, (3, 24): 64, (3, 32): 304, (3, 56): 32, (3, 72): 16, (3, 112): 16}
+assert sum(JOINT.values()) == 11440 and max(e for (p_, e) in JOINT if p_ <= 1) == 16 and max(e for (p_, e) in JOINT if p_ == 2) == 72
+MINSLACK = {0: 98, 1: 114, 2: 98, 3: 66}
+for cls in orbit[:4]:
+    vals, Emin = lifts(list(cls), 7)
+    sl = [n + sum(pe(a, b) for a, b in itertools.combinations([k + n * b for k, b in zip(cls, bits)], 2)) + 20 - v
+          for bits, v in zip(itertools.product((0, 1), repeat=7), vals)]
+    assert min(sl) == 66
+for cls in rng2.sample(list(itertools.combinations(range(1, 64, 4), 7)), 30):
+    vals, Emin = lifts(list(cls), 7)
+    pairs = sum(1 for a, b in itertools.combinations(cls, 2) if (b - a) % 64 == 32)
+    mx = max(vals) - (n + 28 + Emin)
+    assert (pairs, mx) in JOINT, (cls, pairs, mx)
+    sl = [n + sum(pe(a, b) for a, b in itertools.combinations([k + n * b for k, b in zip(cls, bits)], 2)) + 20 - v
+          for bits, v in zip(itertools.product((0, 1), repeat=7), vals)]
+    assert min(sl) >= MINSLACK[pairs]
+print("(3) pair-energy closed form; (pairs, max excess) in the exhaustive table; min slack by pairs 98/114/98/66 respected on orbit + 30 random")
 print("o026jj OK")

@@ -5312,6 +5312,16 @@ statement to prove for all levels is the conjunction: *a content event requires 
 bounded, and the lift cube spans at most a turn*. Each clause is finite in `F₂[t]` at a given level, and the dilation Frobenius (§107) carries the
 first two up the tower; the last is the peer's affine lift law (§§111, 119). The prize is not proved.
 
+**Addendum (same census, at the peer's request)** `[T]` (claim 3). With the closed form `v(η_a − η_b) = 2^{v₂(a−b)} + 2^{v₂(a+b)}` on the `2n`-clock (so
+the pair sum is per lift), the joint table of (quarter-turn pairs, maximal excess over the `128` lifts) over all `11,440` class sets is: no pair:
+`16` on all `1,024`; one pair: `0` ×`3584`, `8` ×`1280`, `16` ×`512`; two pairs: `8` ×`256`, `16` ×`1792`, `24` ×`1280`, `32` ×`256`, `40` ×`256`, `48` ×`256`, `56` ×`64`, `64` ×`192`,
+`72` ×`128`; three pairs: `16` ×`128`, `24` ×`64`, `32` ×`304`, `56` ×`32`, `72` ×`16`, `112` ×`16`. **At most one pair gives excess `≤ 16`** (the peer's §121 proves this
+through the one-pair closed form `E(rest) − E_min`), two-pair seeds reach `n + 8` at most, and only three-pair seeds go beyond. The minimal visibility
+slack `n + P_all + 20 − v(G)` over all lifts by pair count: `98` on every no-pair configuration (`131,072`, as at level `32`), `114` for one pair, `98` for two,
+`66` for three (the orbit at excess `112`, `128` configurations; then `74, 82, 98`). The two seed lemmas the peer states in §121 are exactly what the
+census shows: skeleton `≤ 44 = n − 20` over all class sets, and `u ≤ 4 + n` with equality only on three-pair seeds at excess `n + 48`. The prize is not
+proved.
+
 ## 121. The reduction to seeds after the census: at most one quarter-turn pair is settled, and the depth bound is two lemmas about seeds `[P]` / `[T]` / `[D]` harness `o026jk`
 
 **Intuition.** The peer's exhaustive census (§120: all `11,440` seven-point class sets, all `128` lifts, `1,464,320` certificates at level `64`)
