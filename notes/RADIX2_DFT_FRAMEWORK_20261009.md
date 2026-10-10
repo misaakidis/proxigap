@@ -3305,6 +3305,47 @@ congruence of §67 is arithmetic (true at the roots of unity), not a polynomial 
 
 The prize is not proved.
 
+## 74. Why archimedean bounds stop at `√p`: `√p` is a tangent product, the residue of the two charts' cancellation, and the fold at `p` is the sign `(2/p)` `[P]` classical / `[T]` harness `o026ho` / `[D]`
+
+**The question.** Every archimedean route met by the campaign stops at the square root: the `√p` threshold of NS1003 §60 (a family of size
+`p^{0.498}` has difference radius equal to the Gaussian-heuristic `λ_1` of the prime ideal, so emptiness is marginal there), the Johnson radius
+`1 − √ρ` (toolkit §33), the Weil bound. Why, and what does the fold trigonometry of §§62–73 do there?
+
+**Why the square root** `[P]` classical / `[D]`. An archimedean argument sees sizes, and sizes are controlled in `L²` (Parseval, Cauchy–Schwarz,
+the arithmetic–geometric mean step of Minkowski); an `L²` argument certifies at best the root mean square, and flat objects sit exactly there.
+Gauss sums are flat (`|g(χ)| = √p`, the uncertainty principle at its balance point), so no size argument beats `√p` for a sum over all of `F_p`.
+Differences square the count: `M` certificates have about `M²` differences, and a volume or pigeonhole argument can exclude a collision modulo
+`p` only while `M² < p`, which is NS1003 §60's threshold. Johnson's `1 − √ρ` is the same Cauchy–Schwarz in coding form.
+
+**`√p` is a tangent product** `[P]` classical / `[T]` (claim 1). With `θ_k = kπ/p`, `k = 1, …, (p − 1)/2`:
+
+`∏ tan θ_k = √p`,  `∏ 2 sin θ_k = √p`,  `∏ 2 cos θ_k = 1`.
+
+The prime sits entirely in the sine and none of it in the cosine: the sines are the chords, whose product over all `k` is `Φ_p(1) = p`, the prime
+totally ramified in `Q(ζ_p)`; the cosines are the holes, units at `p` (`Φ_p(−1) = 1`). The Gauss sum is this half chord product up to a unit.
+
+**The two charts cancel to `√p`** `[P]` asymptotics / `[T]` (claim 2). The arc where `|tan| < 1` (the cotangent chart's side of the hole at `π/4`)
+contributes `log = −(G/π)p + O(log p)`, `G` Catalan's constant; the arc where `|cot| < 1` contributes `+(G/π)p + O(log p)`; only `½ log p` survives
+(`p = 65537`: `−19102.1` and `+19107.7`, net `5.545 = ½ log p`). The glued wave of §70, nearer chart everywhere, removes the cancellation:
+`log ∏ W = −(2G/π)p + O(log p)`, exponentially small. *Reading* `[D]`: a size bound sees only the net of the two charts, which the inversion
+`t ↦ 1/t` pins at `√p`; the exponentially large structure inside each chart, which the glued wave keeps, is invisible to it.
+
+**The fold at `p` is a sign** `[P]` classical (Gauss's lemma; Eisenstein's trigonometric proof of reciprocity) / `[T]` (claim 3). Doubling
+permutes the `p`-th grid up to sign, so the fold has no time at `p` (the frozen snapshot of the budget theorem, technique note §X) and acts on
+the tangent product by one sign: `∏ tan(2θ_k)/tan θ_k = (2/p)`, and likewise `(q/p)` for any `q`. For the prize's primes `8 | p − 1`, so the fold's
+sign is `+1`.
+
+**At `2` the tangent has no size** `[P]` classical / `[T]` (claim 4). On the `2`-power grid the chords and the holes both carry the prime
+(`Φ_{2n}(1) = 2 = Φ_{2n}(−1)`), so `∏_{k odd < n} tan(kπ/2n) = 1`, and the tangent of a chiral point is a `2`-adic unit (§70, claim 3). The
+archimedean place sees nothing on the smooth domain; all the information is in the `2`-adic digits.
+
+**Three places, one tangent product** `[D]`. Archimedean: the size `√p`, the net of two exponentially large charts. At `p`: a sign `(2/p)`, the
+fold as a permutation. At `2`: a unit with digits, the fold as time. A size argument can only reach the square root; below it one needs the
+digits, which only the `2`-adic and `p`-adic places carry. This is why the campaign's archimedean routes all end at `√p` and why the fold
+calculus is set at `2`.
+
+The prize is not proved.
+
 ## 75. The fold-plane angle doubled: the excess is the 2-adic logarithm of the doubled rotation beyond one turn `[P]` / `[T]` harness `o026hp` / `[D]`
 
 (§74 / `o026ho` is reserved for the peer session.)
