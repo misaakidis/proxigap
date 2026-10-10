@@ -5672,5 +5672,25 @@ probability `1/p`, their multiplicity is a multiple of `8`, and balanced winding
 except the symmetry group. This is why the prize's two primes separate cleanly (§100): the field pays `log₂ p` bits per sample and sees only chance;
 the smooth prime carries the geometry. The prize is not proved.
 
+## 130. The octave rule at one level: the certificate of the squared configuration is twice as deep minus one turn off seeds and zero on seeds; the squared alphabet is the Chebyshev double; the identity is 2-adic only `[P]` / `[T]` / `[X]` harness `o026jt`
+
+**Intuition.** Level independence (toolkit §42) compares the same integers `k` at two levels. Since `ζ_n = ζ_{2n}²`, the lower level's certificate
+is the current level's certificate of the *doubled* configuration `2k`, the points squared. So the octave rule is a statement at one level:
+**squaring the points doubles the depth and loses one turn**, `v(G(2k)) = 2·v(G(k)) − n`. Squaring is the fold (§101), and the squared
+alphabet is the Chebyshev double, `2cos 2θ = (2cos θ)² − 2`: `η ↦ η² − 2`, `iξ ↦ iηξ`. The natural explanation would be that `2·G(2k)` is the norm
+of `G(k)` under the quarter turn times a root of unity, which would prove the rule in one line; it is false. The identity holds in `2`-adic depth
+and not as an element, exactly as the snapshots at the prize prime (§106, §128) differ between `k` and `2k`. `[D]`
+
+**The identity** `[T]` (claims 1–2). On every class set with at most one quarter-turn pair, `v(G(2k)) = 2v(G(k)) − n` exactly: `20` random class
+sets here, `216/216` in the peer's scratch check at level `64` (`33` with no pair, `183` with one), and `50/52` non-seed configurations at level `128`,
+the two exceptions deeper by `16` (birth-level transients of their own level). On every class set with two or more pairs `G(2k) = 0` exactly, the
+fold zero of §116 (`10` here, `184/184` there). In the odometer of §105: content `2m − 1` and position `2j*`, the Frobenius `t ↦ t²` of §108 with one
+turn of content lost.
+
+**The refuted explanation** `[X]` (claim 3). With `σ: ζ ↦ ζ^{1+n/2}`, the ratio `2·G(2k) / (G(k)·σ(G(k)))` has the right depth (`0`) but is not integral
+on either named configuration; so there is no identity `2G(2k) = ζ^e·N_σ(G(k))`, and the Frobenius congruence `Φ(x²) ≡ Φ(x)² (mod 1 + i)` gives
+only half a turn against the `2v(G) − n` observed. The rule is a depth statement whose mechanism is still open; it and the dilation law (§107)
+are the two measured laws on which the induction over digits (§108, §121) rests. **The prize is not proved.**
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
