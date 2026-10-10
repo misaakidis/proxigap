@@ -2552,5 +2552,63 @@ the behaviour of the sine of `ρ` when the shadow lands on the right angle. Both
 
 The prize is not proved.
 
+## 58. The committee expansion and the tier law: the certificate is the sum over its five-point committees `[T]` harness `o026gx` / `[D]` mechanism / `[P]` conditional
+
+**Intuition.** The hole coordinate `Y = √2` is deep (`n/2`) and the real coordinates `η_i` are shallow (depth `2`). The Pell coordinates are the
+`Y`-coefficient of `P(Y)·L(Y)` reduced by `Y² = 2`, with `P(Y) = ∏(Y − η_i)` and `L` linear in `Y`:
+
+`Q_1 = [P·L_1]_Y`, `L_1 = Y + e_1`; `Q̃_2 = [P·L̃_2]_Y`, `L̃_2 = (e_2 + N − 1)Y + e_3 + (N − 1)e_1 = −T_3(−Y) + (N − 3)L_1(Y)`,
+
+where `T_3` is the cubic truncation of `P` (so for `N = 3`, `T_3 = P`, `Q̃_2 = [−P(Y)P(−Y)]_Y = [−N(P)]_Y = 0`: §57's empty certificate, explained).
+Expanding `P` in powers of `Y`, every `Y² = 2` costs one turn and the coefficients are elementary symmetric functions of *decreasing* degree:
+`[P·(αY + β)]_Y = (βe_{N−1} − αe_N) + 2(βe_{N−3} − αe_{N−2}) + 4(…)`. **The Pell coordinates are power series in the turn whose coefficients are
+symmetric forms, the leading one of top degree.** The leading forms are multilinear in the spectators: `e_1e_{N−1} − e_N = Σ_{pairs}(η_i² + η_j²)·η_{pair^c}`,
+and likewise for `Q̃_2` with triples and a fourth point (§36). Every term is a small committee times the product of all the other coordinates.
+The certificate `Q̃_2τQ_1 + τQ̃_2Q_1` multiplies a pair-expansion by a four-set-expansion in the other alphabet (`τη = iξ`), and the terms group
+by the union of the two committees: a pair and a four-set with one common point make a five-point committee, with the spectators contributing
+`η_kτη_k` each; unions of size four occur `N − 4` times in the committee sum and once in the certificate, and `N − 4` is odd, so the discrepancy
+is even, one turn deeper. That is the mechanism `[D]`; the exact statement is measured:
+
+**Committee expansion** `[T]` (`o026gx` claim 1; levels `32`, `64`, seven and nine points). With the spectator weight
+
+`w_k = x_k^{−2} − x_k² = i·η_k·τη_k` (the imaginary coordinate of the folded point `x_k²`, depth exactly `4`: one chord to each fourth root of unity),
+
+`G_N ≡ Σ_{|S|=5} G_5(S)·∏_{k∉S} w_k`, with `v(remainder) ≥ 4N + n + E_min + n + 32` in every checked case,
+
+while `v(G_N) ≤ 4N + n + E_min + 48` there. The remainder is more than one turn below the energy floor, so it is invisible to the depth of
+the certificate in all the data (the largest excess seen anywhere is `n + 16`, toolkit §40). The sign is forced by the weight: with `η_kτη_k`
+in place of `w_k` the coefficient is `(−1)^{(N−5)/2}`, `−1` at seven points and `+1` at nine.
+
+**Every committee term has depth exactly `4N + n + E(S)`** `[T]` (claim 2: the five-point lemma for `G_5(S)`, §19, plus `4` per spectator).
+So **the certificate of `N` points is, to within a turn and a half, a sum of `C(N, 5)` terms of known depth, and its excess over the energy floor
+is the cancellation in that sum.** The floor `v(G) ≥ 4N + n + E_min` is now immediate; the open direction, the upper bound, is a statement about
+cancellation among five-point certificates.
+
+**The tier law** `[P]` conditional / `[T]` (claim 3). Group the committees by energy into tiers. The residue field is `F_2`, so a tier with an
+*odd* number of committees sums to a term of exact depth: **if the cheapest tier is odd, the excess is zero** (given the expansion and the
+five-point lemma): `(29, 37, 49, 61, 89, 109, 117)` at level `64`, seven cheapest, `v(G) = 156 = floor`. An even tier cancels, and the data say
+by how much: at level `32`, `(21, 33, 41, 45, 49, 57, 61)` has tiers `64:12`, `72:6`, `80:3`; the twelve cheapest cancel by `56` (to depth `180`),
+the next six by `16` (to `148`), and the odd third tier sets `v(G) = 60 + 80 = 140`, the uniform excess `16` of §19 for seven points at level `32`.
+At level `64`, `(37, 41, 45, 65, 69, 73, 125)` has tiers `64:4`, `80:8`, `88:3`: the even tiers cancel to `212` and `228`, the odd tier at `88` sets
+`v(G) = 92 + 88 = 180`. In most cases the depth is the floor of the first odd tier, but not always: `(5, 13, 45, 61, 85, 117, 121)` has tiers
+`80:4`, `96:4`, `104:6`, `112:1`; the even tiers' residue lands at depth `204`, exactly the depth of the single committee at `112`, and cancels it
+to `v(G) = 220`. The cancellation of an even tier is not confined to the tier: it passes its residue down the energy ladder, and the excess is
+the result of the whole descent. Nine points at level `64` (claim 4): `126` committees, `24` cheapest, excess `24`.
+
+**Pascal.** The multiplicities with which sub-committees recur (`N − 4` for a four-set inside the five-sets, binomial coefficients in general)
+are the Pascal triangle of the expansion, read modulo `2` by the residue field: the committee expansion is the Pascal/Sierpinski structure of
+§§21, 45 acting on committees instead of frequencies, and the tier law is Lucas's theorem for it. The staircase of §32 (first turn pure
+matching, then universal injections) is the digit-level description of the same descent.
+
+**The shape of the general proof** `[D]`. (A) The committee expansion with a remainder more than one turn below the floor: an algebraic
+identity to be proved from the `Y`-expansion above. (B) The five-point lemma `v(G_5) = 20 + n + E`, equivalently §57's conservation law
+`w̃ + excess = 20 + E` for the right triangle of five points. (C) Parity: an odd cheapest tier gives the floor exactly, immediate from (A), (B).
+(D) The even-tier bound: the descent of an even tier's residue through the energy ladder cancels by at most one turn plus a constant. (D) is
+the whole remaining difficulty; it is now a statement about leading units of five-point certificates and spectator weights, finite in form
+for each `N`, and the Pythagorean/square-class picture of §§47–57 is its two-vector reading (`q_1` and `q̃_2` are themselves committee sums
+over pairs and four-sets).
+
+The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*

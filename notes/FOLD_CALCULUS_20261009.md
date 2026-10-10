@@ -313,5 +313,29 @@ is not proved.**
   decides the depth only after a tie, at the first level above `E_min` where an odd number of committees sit, with the staircase corrections
   of framework §32.
 
+## XVI. The committee theorem (the Pascal structure of the certificate) `[T]` harness `o026gx` / `[D]` mechanism / `[C]` as a theorem
+
+**Statement.** The certificate of `N` points is, to more than one turn below its energy floor, the sum over its five-point committees `S` of
+the five-point certificate of `S` times the spectator weight `∏_{k∉S}(x_k^{−2} − x_k²)`. Each term has depth exactly `4N + n + E(S)`. Hence the
+excess of the certificate over the energy floor is the cancellation in a finite sum of terms of known depth, and a tier of committees of equal
+energy with an odd number of members never cancels (residue field `F_2`), so an odd cheapest tier gives excess zero.
+
+**Meaning.** Energy is defined through committees of five (§XV) because the certificate *is* a sum over committees of five: the Pell
+coordinates are power series in the turn whose coefficients are symmetric forms of decreasing degree, the leading ones multilinear in the
+spectators, and the certificate's leading form is bilinear in a pair-expansion and a four-set-expansion, grouping into five-point unions.
+Spectators enter through the imaginary coordinate of their folded point, depth four each, which is the `4N` of the floor. The theorem turns
+"the certificate of a configuration" into "a sum of certificates of its committees", the way the DFT turns a transform of `n` points into
+transforms of halves (§I): it is the fold acting on committees.
+
+**How it works.** Group committees by energy into tiers. Odd tiers are exact. Even tiers cancel and pass a residue down the energy ladder,
+where it may meet and cancel a later tier. The excess is the result of the descent. Multiplicities of sub-committees are binomial
+coefficients read modulo `2`: the Pascal/Sierpinski structure (§II) on committees, with the tier law as Lucas's theorem.
+
+**What it is about.** It splits the missing theorem (§XIII) into four pieces: (A) the expansion with its remainder bound, algebraic;
+(B) the five-point lemma, the base case; (C) parity, immediate; (D) the even-tier descent bound, the whole remaining difficulty, now a finite
+statement about leading units of five-point certificates. The square-class dichotomy (framework §§49, 57) is (D) read on two vectors.
+
+The prize is not proved.
+
 *Status: technique note. §§I, II, IV, V, VIII (given §15), IX are the technique's own theorems; §§III, VI, VII, X, XI, XII are classical
 theorems placed in it; §XIII is the open statement. **The prize is not proved.***
