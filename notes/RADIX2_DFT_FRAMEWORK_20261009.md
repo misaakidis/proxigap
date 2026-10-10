@@ -5312,5 +5312,39 @@ statement to prove for all levels is the conjunction: *a content event requires 
 bounded, and the lift cube spans at most a turn*. Each clause is finite in `F₂[t]` at a given level, and the dilation Frobenius (§107) carries the
 first two up the tower; the last is the peer's affine lift law (§§111, 119). The prize is not proved.
 
+## 121. The reduction to seeds after the census: at most one quarter-turn pair is settled, and the depth bound is two lemmas about seeds `[P]` / `[T]` / `[D]` harness `o026jk`
+
+**Intuition.** The peer's exhaustive census (§120: all `11,440` seven-point class sets, all `128` lifts, `1,464,320` certificates at level `64`)
+confirmed every prediction of §§109–119: the lift cube of a class set spreads by at most one turn, by exactly one turn only on the §110
+orbit, and not at all unless the class set has two or more quarter-turn pairs; the unit part's minimum over lifts is `4` wherever it varies;
+nine points never move under lifts; and a content event of the committee sum needs the fold zero of §116 plus a parity condition. With
+§§112, 114, 116 this settles the configurations with at most one quarter-turn pair by proof, and leaves the depth bound as two statements
+about seeds. `[D]`
+
+**At most one quarter-turn pair** `[P]` given §112, §114, §116 and the octave rule (claims 1–2). *Zero pairs:* the class set is admissible at
+level `32`, where the `8` seven-point class sets form one Galois orbit and all `1,024` configurations have excess exactly `16`; the octave rule
+carries `16` up. *One pair:* excess `= E(rest) − E_min ≤ 16`, because the pair point's chords to the rest have energy `≤ 16` (a `32` would be a
+second pair). In both cases the committee bound of §112 gives the lift margin
+
+    min_a v(D_a) − v(G) ≥ n − excess + [min_{S ∋ a}(E(S) − e*_S(a)) − E_min] ≥ 64 − 16 − 32 = 16 > 0,
+
+so no lift moves the depth (measured margins `40` and `48` on `230` configurations). *Visibility* (claim 3): the slack `n + 20 + Σ_{pairs} E − v(G)`
+is `56` for zero pairs and, for one pair, the sum of the `11` outside pair energies minus `8`, at least `72` (add `42` for the pair-sum
+normalisation of §104, where the peer's exhaustive minimum is `66`, attained on the orbit).
+
+**What the census says about seeds** `[T]` (claim 4, cited from §120). Among class sets with two pairs the spread is `0, 8, 16, 24`; with three
+pairs `0, 8, 24, 64`; the spread needs maximal excess `≥ 56` and grows with it; where `u` varies its minimum is `4` and the lifts add `8 … 64`.
+Content events of the Vandermonde sum: none with `≤ 1` pair; with two pairs `768/4480`, requiring same-class pairs and an even number of
+content-one committees; with three pairs exactly the parity of that count (`416/560`). Skeletons: `≤ 44 = n − 20` for seeds.
+
+**The two seed lemmas** `[D]` (claim 5). At the native level `n`, for a class set with two or more quarter-turn pairs:
+
+    (S) skeleton ≤ n − 20,        (U) u ≤ 4 + n   (the unit part is the padding 4 plus at most one turn from the lifts).
+
+Together with the inheritance of lifts (§112), of dilations (§107) and of one-pair newborns (§116), (S) and (U) give the depth bound in the
+form `excess ≤ 2n − 16` at every level by the induction over digits of §108, and the visibility theorem with it. (S) lives in the content
+events of the committee sum, finite identities in `F_2[x]` tied to the exact zero of the fold; (U) lives in the hole-square structure of §117,
+where the orientation partners sum to `2a` and the deep one is at most two turns above `a`. Neither is proved. **The prize is not proved.**
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
