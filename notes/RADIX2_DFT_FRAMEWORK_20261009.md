@@ -3054,5 +3054,54 @@ is where the committee descent (§58 (D)) is decided.
 
 The prize is not proved.
 
+## 69. Towards `R`: the folded Pell polynomial is a norm, the imaginary alphabet is `η − 2/x`, the certificate is a finite series in turns, and symmetric functions fold by Frobenius `[P]` / `[T]` harness `o026hj` / `[D]`
+
+**What is proved here, and what is not.** The user asked for `R` in `G_n² = 2c·G_{n/2}(x²) + 4R` (§67) from the Pell series, and for the Witt
+structure. This section proves the three exact mechanisms that an identity for `R` must be built from, and the *coarse* Witt congruence; the
+*fine* congruence (relative depth `≥ n/2`, toolkit §42) and the closed form of `R` are not yet derived. A brute-force symbolic computation of `R` for
+five points (`G` has `5591` monomials in `η_i, ξ_i`, the fold `G_f` has `11597`) is running and is recorded in the scratch log `symR.log`.
+
+**1. The fold of the Pell polynomial is a norm** `[P]` (claim 1). With `η'_i = η_i² − 2` and `P(Y) = ∏(Y − η_i)`,
+
+`P'(Z² − 2) = (−1)^N·P(Z)·P(−Z)`,
+
+the pushforward of the divisor `Σ[x_i]` under `[2]: x ↦ x²` is the norm of its polynomial. Consequently the fold's Pell factor at the hole `√2` is
+the product of the original Pell factors at the two next-finer holes, `P'(√2) = (−1)^N P(c_1)P(−c_1)` with `c_1 = 2cos(π/8)`, and `P'(−√2)` likewise at
+`±2cos(3π/8)`: **the hole data of the fold at the eighth roots is the hole data of the configuration at the sixteenth roots** (the hole square of
+§42 one rung finer). This is the lighthouse splitting of §67 made exact for the Pell polynomial, and the reason the certificate tower is
+Frobenius-compatible at all.
+
+**2. The imaginary alphabet is exactly `η − 2/x`** `[P]` (claim 2). `ξ_i = x_i − 1/x_i = η_i − 2x_i^{−1}`, with no further terms. Hence for any polynomial
+`Q` in the alphabet, `Q(ξ) = Σ_k (−2)^k·D^{[k]}Q(η)`, a *finite* Taylor series along the operator `D = Σ_i x_i^{−1}∂/∂η_i` with the Hasse derivatives
+`D^{[k]} = D^k/k!` (integral on integer polynomials). The certificate is therefore an exact finite expansion in turns,
+
+`G = i(−1)^{(N−1)/2}·Σ_k (−2)^k·[Q̃_2(η)·D^{[k]}Q_1^−(η) − D^{[k]}Q̃_2^−(η)·Q_1(η)]`,
+
+the `k`-th term about `k` turns deep (at least `k` half-turns, typically one turn per order `[T]`), and to first order
+
+`G ≡ 2i(−1)^{(N−1)/2}·[Q_1·DQ_2 − Q_2·DQ_1 + (N − 1)Q_1²] (mod 4)` `[P]`/`[T]`:
+
+**the first turn of the certificate is the Wronskian of the two Pell coordinates along `D`, plus the shear.** This is §60's "determinant is a
+Wronskian along the quarter turn" made exact, with the vector field named: `D` is the derivative in the direction of the reciprocal points,
+the "`1/x`" of the fold-plane inversion (§61). Since `v(G) ≈ 4N + n + E` is two or three turns, the first-order term is not the whole leading
+behaviour: the orders `k ≤ 3` or `4` all contribute to the depth, and `R` lives in their interplay with the fold.
+
+**3. Symmetric functions fold by Frobenius** `[P]` (claim 3). For any integer polynomial `f` in the alphabet, `f(η)² ≡ f(η') (mod 2)`, because
+`η_i² = η'_i + 2` and squaring is additive modulo `2`; and `x_i^{−2}` is the `x^{−1}` of the folded point, so the operator `D` folds to `D'`. Hence
+`Q_1(η)² ≡ Q_1(η')`, `Q_2(η)² ≡ Q_2(η')` and, through the expansion above, the **coarse Witt congruence** `H(x)² ≡ c·H(x²) (mod 2)` for `H = G/2`.
+But this is weak: `v(H)` already exceeds one turn, so "modulo `2`" says nothing about the digits that matter. The *fine* congruence of toolkit §42,
+agreement to relative depth `≥ n/2` beyond `v(H²)`, is a statement about several turns of digits and is not a consequence of Frobenius alone. It is
+exactly what `R` measures: `R` is the failure of the certificate tower to be an honest Witt vector, and the data (§67) say that failure is small
+except where it caps a deep fold.
+
+**What `R` must be** `[D]`. In the turn expansion, `G²` is a double sum over orders `(k, l)` with weight `2^{k+l}`, and `G_f` is the same expansion for the
+folded alphabet with `D'`. By Frobenius the `(k, l) = (0, 0)` term of `G²` matches the order-`0` term of `G_f` modulo `2`, and the identity `G² = 2c·G_f + 4R`
+says the match persists through several further orders. So `R` is the first order at which the squared expansion and the folded expansion
+disagree, divided by `4`, and it is a polynomial in `η`, `x^{−1}` built from Hasse derivatives of the Pell coordinates. Its leading term is what
+decides the cap of the minimum rule. The symbolic computation, if it finishes, gives it for five points; a general derivation is the next
+algebraic task, and the Witt structure of the tower is a theorem exactly when that derivation shows `R` is one Witt rung deeper than `2c·G_f`.
+
+The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
