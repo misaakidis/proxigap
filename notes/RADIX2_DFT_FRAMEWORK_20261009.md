@@ -5692,5 +5692,41 @@ on either named configuration; so there is no identity `2G(2k) = ζ^e·N_σ(G(k)
 only half a turn against the `2v(G) − n` observed. The rule is a depth statement whose mechanism is still open; it and the dilation law (§107)
 are the two measured laws on which the induction over digits (§108, §121) rests. **The prize is not proved.**
 
+## 129. Mods everywhere: the Pascal triangle at every modulus, the j-th digit as the j-th octave, the fractional rows as unfolds, and the glue where no mod is defined `[P]` / `[D]` harness `o026js`
+
+**Intuition (the user's).** Mod `2` is the first digit, mod `2²` the second, mod `2^j` the `j`-th; the fractional exponents `1/2, 1/4, …` are the inverse folds; and
+recursion over `j` runs through the octaves. Extend "mod" complex-analysis style to every place where it is defined, and glue where it is not: the odd
+primes are the other finite places (Lucas again, glued across primes by the Chinese remainder theorem), the archimedean place has no mod and is glued
+by the product formula (§100), and the fractional rows are defined only where a root exists, the 2-adic radius of convergence of the binomial series.
+In the glued plot (§83, §99) the hole is the Taylor side (positive powers of the uniformiser), the pole the Laurent side (negative powers), and the
+certificate itself is a Laurent polynomial with windings `−4 … 4` (§102, peer §117), its "mod ∞" the product formula. `[D]`
+
+**Integer rows are folds** `[P]` (claim 1). Lucas: `C(n, k)` is odd iff the bits of `k` are among those of `n`, the Sierpinski gasket that is the digit
+matrix of §76; Kummer: `v₂ C(n, k)` is the number of carries in `k + (n − k)`; Lucas mod `3` reads the base-`3` digits, and mod `6` is the CRT glue of mod
+`2` and mod `3`. The first digit of Pascal is read one octave at a time; the valuation is read as the carries between octaves.
+
+**The second digit is an interaction of adjacent octaves** `[P]` (claim 2). For zero carries (`k ⊂ n` bitwise),
+
+`C(n, k) ≡ (−1)^N mod 4`,  `N = #{i : (n_i, n_{i+1}) = (1, 1), (k_i, k_{i+1}) ∈ {(0,1), (1,0)}}`,
+
+one carry gives `2 mod 4`, two or more give `0` (Davis–Webb; found here as the unique `GF(2)`-linear rule on adjacent digit pairs over all `n < 2048`).
+So mod `4` is determined by windows of two consecutive digits, mod `2^j` by windows of `j` (Granville's theorem), and **the `j`-th digit of Pascal lives on
+`j` adjacent octaves**: the fold unit `j` is the window length. The mod-`4` rule is the shape of the carry lemma (S) of §122: the second digit comes from
+a window where the upper octave is "full" (`n` has both bits) and the lower is half (`k` has one): the lift bit touching the deepest pair of the shape
+one octave below (§104, §113) is exactly such a window.
+
+**Fractional rows are unfolds** `[P]` (claim 3). For `j ≥ 1`, `v₂ C(2^{−j}, k) = s₂(k) − k(j + 1)`, so the binomial series `(1 + x)^{1/2^j}` converges 2-adically iff
+`v₂(x) ≥ j + 2`: the square root exists iff `x ≡ 0 mod 8`, §65's square class (`1 + x` a square iff `≡ 1 mod 8`), and **each further unfold costs one more
+octave of definition**. The negative-power rows of Pascal are where the fold is inverted, and they are defined only on the deep part of the plane, one
+octave deeper per unfold, two octaves for the first (the square class). For an odd `d` the exponent `1/d` lies in `Z₂`, the row `C(1/d, k)` is 2-integral, and the
+`d`-th root converges at one tick: odd roots are free (unramified), only the `2`-power roots are branch points of the fold plane. This is the 2-adic
+form of the branch structure of `x^{1/m}` in complex analysis: the fold tower is the ramified cover, the odd roots are trivial covers.
+
+**The glue** `[D]`. Where "mod" is defined it is a digit (finite place, integer row); where it is not, the two gluings are the product formula at `∞` (the
+archimedean size is the sum of all the finite depths, §§90, 100) and the convergence region at a fractional exponent (the root exists only below a
+depth). In the certificate: the `2`-adic digits are the folds (`j`-th digit, `j` octaves), the odd primes are fair darts (§128), the archimedean maximum is
+the collapsed diagonal (§126), and the unfold `k ↦ 2k − 1` of §107 is the fractional row `1/2` applied to the configuration, defined because the chords of a
+chiral configuration are at least the square-class depth. The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
