@@ -3663,5 +3663,43 @@ bound is that the chain cannot cross more than one octave boundary of depth `n` 
 
 The prize is not proved.
 
+## 82. One operation at every period, and the carry chain crossing one octave boundary `[P]` / `[T]` harness `o026hw` / `[D]`
+
+**It is one operation.** Every turn of §§80–81 is multiplication of `ζ` by a root of unity, `u ↦ a(u + 1) − 1`, and the fold is `ζ ↦ ζ²`. The
+period is the order of `a`, the depth is `v(a − 1)`, and the fold squares `a`, halving every period: **the fold moves every turn down one octave**,
+and the carries are what the single operation looks like once `ζ` is written in digits. The digit helix (`u^n = −2·unit`), the turns
+(`period × depth = 2n`), and the ruler of carries (`v_2(j)`) are the same multiplication read in digits, in turns, and in positions.
+
+**The octave boundary is the wrap of the digit helix.** By Theorem C, `v(G) = n·content + order` with `order < n`, and the floor `4N + n + E_min`
+splits the same way, so
+
+`excess = n·(content excess) + (order excess)`, order excess in `(−n, n)`.
+
+The content excess counts the wraps of the digit helix the carry chain survives, the octave boundaries crossed; the order excess is where
+the chain breaks inside the current turn. **"The carry chain crosses at most one octave boundary" means content excess `≤ 1`** `[T]` (claim 1): at
+level `128` (`1000` seven-point samples) the content excess is `0` or `1`, and whenever it is `1` the order excess is at most `8`, so the total
+excess is at most `n + 8` there; at level `64`, over all `11440` seven-point class sets (one lift), the content excess is `0` for `9776`, `1` for `1656`
+and `2` for `8`, the eight being the deep tail of total excess `80` to `112`, all containing a quarter-turn couple, while every one of the `1024`
+couple-free sets has content excess `0` (the collision direction, §§67, 78). So the chain crosses the boundary twice only in the collision
+direction at small levels, once at the prize's horizon, and the constant of the bound is an order excess, read inside the second turn.
+
+**The gap to the first odd tier is not the bound** `[T]` (claim 2). The tier law (§§58, 79) says the excess is at most the energy gap from the
+cheapest tier to the first tier with an odd committee count, whenever no two tier sums tie. That gap is a function of the dyadic tree alone,
+with no certificates, and it is large: maximum `96 = n + 32` at level `64` (all class sets), at least `200 = n + 72` at level `128` (`20000` samples), and
+`448 = n + 192` at `256` (scratch), while for nine points some class sets have *no* odd tier at all (`80` of `11440` at level `64`). The census
+maximum of the excess at conductor `256` is `144`. So the parity structure alone does not bound the excess: when the gap to the odd tier is large,
+the excess is realised by an even tier whose own cancellation `d_E` is small, through the peer's rule `excess = min over tiers of (E − E_min + d_E)`.
+**The open bound is a bound on the own cancellation of even tier sums**, not on the tree: `min_E (E − E_min + d_E) ≤ n + c`. Odd tiers give `d_E = 0`
+and hence the gap; the deep configurations are those where the first odd tier is far and every nearer even tier cancels deeply.
+
+**Reading** `[D]`. The carry chain of §81 crosses the octave boundary when every coefficient of the certificate above the floor's content is
+even, i.e. when the mod-`2` patterns of all the surviving committee terms cancel; it crosses a second boundary only if the mod-`4` patterns
+cancel as well. The parity law is the first statement (an odd number of equal patterns cannot cancel); the second is about the Pascal carries of
+§80 acting on the committee terms' second digits, which are configuration-dependent and not universal, and that is where the one-digit `−1` of
+the fold plane (§65) and the tie structure (§79) must do the work. The ruler of §81 says a second crossing costs a carry across the position `n`,
+the deepest step of the ruler, which is why it is rare and why it is confined to the collision direction.
+
+The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
