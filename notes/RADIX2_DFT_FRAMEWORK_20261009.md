@@ -2409,5 +2409,41 @@ its three terms in the second gives the dichotomy of §49: the two legs squared 
 do not (and the shorter leg's depth is the hypotenuse's). The problem's right triangle lives in the flat geometry, and the question is a
 depth, a question of the tree geometry, about one of its angles. **The prize is not proved.**
 
+## 55. Secant and cosecant: the hypotenuse never has an accident, and an accident is a hypotenuse shorter than a leg `[P]` from §§47, 49, 54 / `[D]`
+
+**The hypotenuse.** In the right triangle of §54 the hypotenuse squared is `N(z) = N(q_1)N(q_2)`, the product of the two Pell norms, the
+geometric mean of the two "lengths". It is a product, so its depth is exactly additive, `v(hyp) = w = v(q_1) + v(q_2)`: **the hypotenuse never
+cancels and never has an accident.** The legs are sums (the two channels of the Pell product) and can cancel; the hypotenuse cannot. In the
+hole square (§40) the hypotenuse squared is `Q_1τQ_1·Q_2τQ_2`, each factor an edge times an adjacent edge, i.e. a diagonal times a vertex squared.
+
+**Secant and cosecant** `[P]`. `sec φ = hyp/T` is the hypotenuse over the certificate, `csc φ = hyp/D` the hypotenuse over the anti-certificate,
+and the Pythagorean identities read, with the plane's `−1 = ζ_{n/2}`,
+
+`sec² = 1 − ζ_{n/2}·tan²`,  `csc² = cot² − ζ_{n/2}`,  `sec·csc = 2/sin 2φ`.
+
+Depths: `v(sec) = w − v(T) = −(excess over the tie)` and `v(csc) = w − v(D)`. In the tie case the cosecant is a unit and the secant has a *pole*
+of order the excess; in the no-tie case the secant is a unit and the cosecant has the pole. The product gives `v(sin 2φ) = n + (v(T) − w) +
+(v(D) − w)`: **the sine of the doubled fold-plane angle has depth one turn plus the excess** (the factor two is the turn, the cosine carries
+the excess), and its two zeros, `φ → 0` and `φ → π/2`, are the no-tie case and the accident, indistinguishable one tick down, exactly as the
+couple and the collision are one tick apart (§52).
+
+**Ultrametric Pythagoras** `[P]`. `hyp² = T² − ζ_{n/2}D²` is a sum of two terms; when their depths differ the depth of the sum is the smaller, so
+**the hypotenuse is exactly as deep as the shallower leg**: `|hyp| = max(|T|, |D|)`, the hypotenuse equals the longer leg, the triangle is
+degenerate in the ultrametric sense (every ultrametric triangle is isosceles). Then `sec = max(1, |tan|)` and `csc = max(1, |cot|)` in absolute
+value: the Euclidean `√(1 + tan²)` becomes the ultrametric `max(1, |tan|)`. Only when the two legs tie in depth can the hypotenuse be shorter
+than both, and that is the cancellation, the accident: **an accident is a right triangle whose hypotenuse is shorter than a leg, `|sec| < 1`,
+impossible in Euclidean geometry, possible `2`-adically only in the tie case, and by Hensel (§49) only up to one turn unless the norm product
+is a square.** The Euclidean inequality `sec ≥ 1` is the statement the smooth domain keeps and the finite horizon can break, and the square-
+class dichotomy says by how much.
+
+**Degenerate triangles** `[D]`. In the accident regime `sec² ≈ −ζ_{n/2}tan²`, `sec ≈ iζ_n·tan`: the hypotenuse is the opposite leg, the triangle has
+collapsed onto the anti-certificate; in the no-tie regime it has collapsed onto the certificate, `v(G) = n + w` exactly. The generic tie case
+with small excess is the only genuine triangle. For five points the five-point lemma says the collapse is exactly measured: `v(cos φ) =
+4N + E_min − w`, a value fixed by the energy, because the certificate is a product there.
+
+**Reading.** Secant and cosecant are the certificate and anti-certificate measured against the only side that is always honest, the
+hypotenuse; the accident is the Euclidean impossibility `sec < 1`; the folded angle's sine carries one turn plus the excess; and the
+dichotomy of §49 is the ultrametric isosceles rule with its one exception, the tie. **The prize is not proved.**
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
