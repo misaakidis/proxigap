@@ -6033,5 +6033,33 @@ dies at the first halving that creates two antipodal pairs. The necklace is the 
 the dilation `k ↦ 2k − 1` is `a ↦ a` into the longer necklace with the bits spread (the digit `5^a ↦ 2·5^a − 1`), which is why the skeleton doubles (§107). The
 prize is not proved.
 
+## 140. The harmonic of a configuration and when subharmonics collide: the dyadic power spectrum of the necklace, the collision clock of folding, and death as the first double antipodal collision `[P]` / `[T]` / `[D]` harness `o026kd`
+
+**The harmonic of a configuration** `[P]`/`[T]` (claim 1). In the necklace coordinates of §139 a configuration is a word on `Z/16`, and its harmonics are the
+Fourier modes `r` of `Z/16`, which come in dyadic octaves: the half-turn mode `r = 8` (period `2`), the modes `4, 12` (period `4`), the four modes of period `8`,
+the eight odd modes of period `16`, and the DC term `N²`. Define the **dyadic power spectrum** `P_t = Σ_{v₂(r) = t} |ŵ(r)|²`, `t = 0, …, 3`. By Wiener–Khinchin the
+autocorrelation of the word at a shift is the Fourier transform of its power, and summing over the dyadic classes of shifts gives the dyadic profile of §139;
+on all `11,440` class sets **the dyadic profile and the dyadic power spectrum determine each other** (`25` profiles, `25` spectra, a bijection). The skeleton is
+therefore a function of the configuration's harmonic content by octave plus the parity pattern (§139), and the only octave it correlates with is the
+half-turn mode. The deep orbit `(1, 5, 9, 17, 33, 37, 49)` has spectrum `(8, 20, 26, 9, 49)`: power `8` in the odd modes, `20` at period `8`, `26` at period `4`, `9` at
+the half-turn, `49 = 7²` at DC; the generic word spreads its power over the fine modes, the deep one concentrates it in the coarse ones. This is the
+"harmonic of a configuration": where on the dyadic ladder of periods its bits resonate.
+
+**When subharmonics collide** `[P]`/`[T]` (claim 2). Folding is `k ↦ 2k` on the `2n`-clock. Two bits at necklace distance `d` with `v₂(d) = t` are points `k, k·5^d`,
+and `5^d ≡ 1 mod 2^{t+2}` exactly (lifting the exponent), so they become **antipodal exactly after fold `4 − t`** and **coincident from fold `5 − t` on** (`300` class
+sets, every pair). The subharmonic of period `2^{4−t}` in the necklace collides at fold `5 − t`: the half-turn pairs (`t = 3`) are antipodal at fold `1` and
+coincide at fold `2`, the period-`4` pairs at folds `2, 3`, the period-`8` pairs at `3, 4`, the odd pairs at `4, 5`, where everything has collapsed onto the hole or
+the diagonal (§126). So the dyadic profile `(c₀, c₁, c₂, c₃)` is the **collision clock** of the configuration: `c_{5−s}` pairs collide at fold `s`.
+
+**Death is the first double antipodal collision** `[T]` (claim 3). The certificate's first exact zero along the fold chain (§132) is the first fold at which the
+folded multiset contains two *disjoint* antipodal pairs, predicted from the multiset's antipodal matching and equal to the measured death fold on `200/200`
+class sets: `c₃ ≥ 2` kills at fold `1` (the seeds), otherwise the first `s` with two disjoint pairs antipodal at `s`. A single antipodal collision never kills (§116:
+one antipodal pair factors out a scalar), two do (`G₃ ≡ 0`), and coincident collisions (same slot) do not count (§126: coincidences are not zeros).
+
+**Reading** `[D]`. The configuration's harmonic is its dyadic power spectrum; the subharmonics collide in order of period, finest last, one octave per fold;
+the depth of the certificate reads one line of the spectrum, the half-turn, and the death of the certificate reads one event of the collision clock, the
+first fold with two disjoint antipodal pairs. The prize's seeds are the words whose half-turn power is at least `2` pairs; their depth is the question. The
+prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
