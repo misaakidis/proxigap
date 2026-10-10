@@ -21,6 +21,10 @@ Claims.
   (4) [T] Herbrand rung time is not canonical: the square class of M~ is stable under sigma_{-1} always (framework section 66) but not under
           sigma_5 in 1280 of the 2816 level-32 configurations, so K(sqrt M~)/Q_2 is in general not Galois and the break of K(sqrt M~)/K has no
           rung time over Q_2.
+  (5) [T] [X] on (1) as a general statement: (13, 17, 37, 61, 93, 237, 241) is first admissible at level 64 (E_min = 88) with excess 96 there
+          and excess 80 at levels 128, 256, 512 (v(G_n) - n = 212, then 196): the birth level can carry a transient (a zero of the Iwasawa element
+          on the birth shell).  Counterexample from o026hg claim 3.  (1) stands for the samples it names; constancy from the first admissible
+          level is not a theorem and fails rarely, at the birth level only in every case checked.
 Runtime: about 50 s.
 """
 import itertools
@@ -138,4 +142,8 @@ if __name__ == "__main__":
     print(f"(3) Newton clock exact; (class, Newton from D converges): level 32 {dict(tab32)}, level 64 {dict(tab64)}")
     assert stab32 == Counter({(-1, True): 2816, (5, True): 1536, (5, False): 1280})
     print(f"(4) square class of M~ under sigma_a (a, stable): {dict(stab32)}")
+    ks = [13, 17, 37, 61, 93, 237, 241]
+    assert len({k % 64 for k in ks}) == 7 > len({k % 32 for k in ks}) and e_min(ks) == 88
+    assert excess_along(ks, (64, 128, 256, 512)) == [96, 80, 80, 80]
+    print("(5) [X] (13, 17, 37, 61, 93, 237, 241): excess 96 at its birth level 64, then 80 at 128, 256, 512 (a birth-level transient)")
     print(f"runtime {time.time() - t0:.0f} s. The prize is not proved.")

@@ -1522,6 +1522,22 @@ canonical rung time.
 `L.hab22_fri_chain`), which is where per-rung statements become the prize statement; the fold-trace as the transfer operator of the doubling
 map; the per-tick product formula, a tautology.
 
+**Correction** `[X]` (2026-10-10, harness `o026hh_level_independence` claim 5; counterexample from `o026hg` claim 3). Retracted as general
+statements: "it holds *exactly from the first level at which the configuration is admissible*", "no zero of `F_k` lies on a shell at or above the
+birth level", "neither created nor removed by truncation", and "the census of §40 at conductor `256` is inherited unchanged by every finer
+level". Reason: `(13, 17, 37, 61, 93, 237, 241)` is first admissible at level `64` (distinct mod `64`, not mod `32`, `E_min = 88`) with excess `96`
+there, and has excess `80` at levels `128`, `256` and `512`: `v(G_n) − n` is `212` at `64` and `196` from `128` on. So the birth level can carry a
+transient, a zero of `F_k` on the birth shell (the accident of fold calculus §VII, Kapranov), and truncation *can* add depth there. What
+survives `[T]`/`[M]`: the excess is constant from the first admissible level in all `600` random configurations of the scratch run and the `120`
+of the harness; when a transient occurs it is confined to the birth level in every case checked, and it is rare (`o026hg` claim 3: about `130`
+random couple-free pairs and a targeted scan of `3000` level-`64` sets give five failures, all with excess `96` at birth dropping to `80`;
+everything with excess `≤ 72` at birth is unchanged). In the language of framework §67 the drop is the cap of the `4R` term in
+`G_n(x)² = 2c·G_{n/2}(x²) + 4R` when the fold is deeper than its excess. The extreme tail of §40 (excess near one turn at birth) is exactly where
+such drops can occur, so "inherited unchanged" holds for the bulk but not for that tail. Side by side with the Galois fold: under the circle
+fold `x ↦ x²` (refinement read downward) the excess is invariant except for this cap; under the Galois fold `k ↦ k²` (one rung later, energies
+doubled) it doubles plus a frozen offset in `{0, 8}` from the second step on `[M]` (scratch run, `450` configurations through level `1024`, not
+banked).
+
 The prize is not proved.
 
 ## 42. Is `2` the `e` of the smooth domain? The Artin–Hasse exponential, Dwork's lemma, and the certificate tower as a Witt vector `[P]` classical / `[T]` harness `o026hi` / `[D]`
