@@ -5459,5 +5459,36 @@ parts. What is to prove is that the sum factors, which differ across committees 
 `n − 20`; the depth of the correction is governed by the pair-sum tree, a finite object per level like the difference tree. (U) at `128` is a quarter
 turn on the sample. The prize is not proved.
 
+## 124. Lemma (S) in its frontier form, and why it is not a first-order statement `[C]` / `[T]` / `[D]` harness `o026jn`
+
+**The statement** `[C]`. For seven chiral points at level `n`,
+
+**(S)**  `v(Σ_{|S|=5} Vand(η_S)) ≤ E_min + n`,  equivalently  skeleton `≤ n − 20`:
+
+*the committee sum of Vandermondes of the cosines is at most one turn deeper than its cheapest committee's energy.* With the Vandermonde-sum law (§115)
+this is the skeleton half of the seed bound of §120; with the dilation Frontenius (§107) and the one-pair closed form (peer §121) it is needed only for
+seeds, class sets with at least two quarter-turn pairs, at their native level. Evidence: exhaustive at level `64` over all `11,440` class sets, with
+equality exactly on the three Galois classes of `(1, 5, 9, 13, 17, 33, 49)`, `(1, 5, 9, 17, 21, 33, 49)` and `(1, 5, 9, 17, 33, 37, 49)` (§122); at level `128`
+over all `14,560` three-pair seed class sets and `6,000` two-pair ones with `16` ticks to spare (§122); the sharper truth along the dilation family is
+skeleton `= 3n/4 − 4` (§103), below `n − 20` for `n ≥ 64`. For nine points the analogous statement is false (`19n/16`, §103): (S) is per `N`.
+
+**The mechanism** `[T]` (§122, rechecked here). Every chord factors, `η_i − η_j = (x_i − x_j)(1 − 1/(x_i x_j))`; the ten sum factors of a committee have depth
+`2` each at every level, the dilation-invariant `20`; they deviate from the common `1 − ζ²` by `2^{v₂(k_i+k_j+2)}`, the pair-sum tree. On the maximal
+class sets the depth of `S₁` is set by the correction `Σ_S Vand(x_S)(U_S − (1 − ζ²)^{10})`, exactly `44`, while the plain Vandermonde sum of the points is
+deeper (`48` to `72`); on generic class sets the plain sum sets it.
+
+**Why (S) is not first order** `[T]` (claim 2). Expanding the correction to first order in the deviations `δ_{ij}` gives `(1 − ζ²)^9 Σ_{i<j} δ_{ij} T_{ij}` with
+`T_{ij} = Σ_{S ∋ i,j} Vand(x_S)`, the pair-restricted Vandermonde sums. On the three maximal classes this first-order term has depth `46` (relative to
+`E_min + 20`) while the correction has `44` and the remainder, the terms of order two and higher in the deviations, has `44`: **at the maximum the depth is
+set by products of two or more deviations**, the pair-sum tree at depth `8` and beyond interacting with the difference tree. On the generic class set
+the first-order term is exact (`22`, remainder `24`). Moreover the individual pair contributions `v(δ_{ij}) + v(T_{ij})` start `2` above the floor against a
+total of `44`: the `T_{ij}` cancel among themselves by about `40` before the deviations enter. So the two-tree mechanism is right about *where* the depth
+comes from and wrong as a one-step inequality; (S) at its equality cases is a genuinely multi-order cancellation. The peer's identity for the gradient
+along a pair (§123: depth `n + v(perp Z)` with `Z` in the fold plane's field) packages all orders at once and may be the better handle.
+
+**What is left** `[D]`. (S) and (U) (the peer's tie chain, §§121, 125) are the two open lemmas; both are exhaustive at `64`, sampled at `128` with room, and
+neither is proved. For (S) the proof must bound a multi-order cancellation over the two dyadic trees of a seed; the finite objects per level are the
+`74` Galois classes of events at `64` and the `14,560` three-pair seeds at `128`, and the dilation carries each level's table up. The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
