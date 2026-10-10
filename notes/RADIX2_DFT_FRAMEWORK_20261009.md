@@ -6164,5 +6164,43 @@ maximum-modulus bound of §126 gives `28n` where the truth is near `n`. So: ther
 zeros, its symmetries and its F₂ shadow are elementary; its depth beyond the floor is the open lemma (S), and the depth of the lifts the open lemma (U). The
 elegance the user expects is in the formula; the proof has to be in the digits. The prize is not proved.
 
+## 144. The harmonic formula of depth, with the fold as time: a harmonic's depth is the reciprocal of its 2-adic size, the committee phases are trivial, and in the fold plane the excess is the fold-invariant part of the certificate's phase `[P]` / `[T]` / `[D]` harness `o026kh`
+
+**The user's question**: a periodic, trigonometric, time-as-fold formula for the depth, possibly in the fold plane, and the role of phases. The answer has two
+faces, one on the configuration side and one in the fold plane, and the phases behave oppositely on the two. `[D]`
+
+**The depth of a harmonic** `[P]` (claim 1). With `x = ζ_{2n}` and `θ = π/n`, the `a`-th harmonic `x^a − 1 = 2i·e^{iaθ/2}·sin(aθ/2)` has
+
+`v(x^a − 1) = 2^{v₂(a)} = 1/|a|₂`:
+
+**the depth of a sine at a dyadic angle is the reciprocal of the 2-adic absolute value of its frequency.** Coarser harmonics are deeper, one doubling of depth per
+rung of frequency; the fold doubles every frequency and so doubles every depth (§133), which is "time as fold": one rung of fold time is one factor of two in
+depth. In the clock's own units: the harmonic of period `4n/a` has depth `2n/(odd part of its period)`.
+
+**The configuration side: no phases** `[P]` (claim 2). Prosthaphaeresis, `2cos θ_i − 2cos θ_j = −4 sin((θ_i + θ_j)/2) sin((θ_i − θ_j)/2)`, makes every committee term
+of §143 *exactly* a signed product of real sines, so the root-of-unity phases of §143 cancel identically (`phase_S = (i·i)^{10}·x^{−w_S}·x^{w_S} = 1`): the
+committee sum is a signed sum of sine products with no phase, its floor is `Σ_{pairs}(1/|d|₂ + 1/|s|₂)` over the cheapest committee, and the skeleton is the
+cancellation among real sine products. The Pell product is `P(√2) = ∏_k (−4) sin((π/4 + θ_k)/2) sin((π/4 − θ_k)/2)`, the sines of the half-angles from each point to
+the diagonal, which is why it vanishes on the collapsed diagonal (§§126, 137).
+
+**The fold-plane side: the depth is a phase** `[T]` (claim 3). The certificate is the vector `Z = T + ζ_n D` of the fold plane (§55), with `sin 2φ = 2TD/N(Z)` and
+
+`v(sin 2φ) = n + excess`,
+
+and the `2^j`-th harmonic of its rotation, `Z^{2^j} = par_j + ζ_n·perp_j`, has `v(perp_j) − v(par_j) = j·n + excess` for `j = 1, 2, 3` (`12` configurations; §75's law). So
+in the fold plane the depth of the certificate *is* a phase: the 2-adic angle `Θ = log(ρ²)` of the doubled rotation (§75) sits one turn deep plus the excess, the
+fold multiplies the angle by two and adds exactly one turn to its depth per rung, and **the excess is the fold-time-invariant part of the phase**, a constant of
+motion: `excess = v(2^j-th harmonic) − j·n` for every `j`. The phase lives in the odd channel `ζ_n K` and its depth is measured from the turn `n = v(2)`, the `2` of
+`sin 2φ`.
+
+**How the two faces fit** `[D]`. On the configuration side the phases are gone and the depth is arithmetic: a sum of products of real sines whose individual
+depths are `1/|a|₂` and whose cancellation is the skeleton. On the fold-plane side the depth *is* the phase of one vector, growing a turn per fold with the
+excess as its invariant. The two are the same number because the certificate's vector is built from the committee sum (§§55, 115): `v(T) − v(D) = excess`
+is the ultrametric angle of `(T, D)` and `v(S₁) − 20 − E_min` is the cancellation of the sines. The general formula the user asked for is therefore:
+
+`excess = v(sin 2φ) − n = v(Σ_S ∏_{i<j∈S} (−4) sin(π(k_i + k_j)/2n) sin(π(k_i − k_j)/2n)) − 20 − E_min + u`,
+
+with `u` the lift padding of §113. What is proved is every identity in it; what is open is the bound on the two cancellations. The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
