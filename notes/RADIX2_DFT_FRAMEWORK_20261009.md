@@ -4022,5 +4022,57 @@ trace is the unit's voice. The 2-adic problem is a digital problem.
 
 The prize is not proved.
 
+## 91. The squeeze theorem: the sandwich of the excess, the area of the accident zone, and the 2-adic cosine law `[P]` / `[T]` harness `o026ig` / `[D]`
+
+**The 2-adic squeeze.** Archimedean, the squeeze theorem traps a quantity between two that converge together. 2-adically the squeeze is the
+ultrametric principle: *if `v(a) < v(b)` then `v(a + b) = v(a)`*, the deeper term is invisible. It is why an odd tier never cancels (§58), why the
+cheapest tier decides unless it ties (§79), and why the one-digit `−1` of the fold plane decides the ramified class (§65): one term is strictly
+shallower and the sum is squeezed onto it. Cauchy's squeeze (§67) needed inequalities between a quantity and two neighbours; the fold
+calculus has the sharper version where the neighbours are the quantity itself.
+
+**The sandwich of the excess** `[T]` (claim 2). Two explicitly computable quantities, neither involving the certificate, trap the excess:
+
+`excess′ ≤ excess ≤ gap`,
+
+where `excess′` is the skeleton excess of the Cauchy–Binet determinant of mixed power sums (§87) and `gap` is the energy distance from the
+cheapest tier to the first tier with an odd committee count (§82). At level `32` the sandwich is **tight on all `1024` seven-point class sets**: the
+three numbers coincide, and the excess is read from a determinant of moments or from the dyadic tree alike. At level `64` the lower bound
+always holds, the upper bound fails *only* when two tier sums tie at the minimal depth (every failure checked is a tie, the peer's rule of §79),
+and the sandwich is tight in `1318` of `1500` class sets (`88%`), the width `gap − excess′` otherwise a multiple of `4` up to `52`. **Where the sandwich is
+tight the excess is pinned by two theorems-in-waiting**: the depth of a `5 × 5` determinant of power sums and a parity count on the tree; where it is
+loose, the certificate sits between, decided by the units (§88) and the ties.
+
+**The area of the accident zone** `[P]` classical / `[T]` (claim 3). On the folded plot (§§83, 86) the accident zone is the stretch of a tooth from the
+axis to the fold-plane angle `φ`, and its area is
+
+`∫_0^φ tan θ dθ = log sec φ`, squeezed between `φ²/2` and `(φ²/2)·sec²φ`.
+
+The zone of threshold `2^{−k}` (angles whose tangent is below `2^{−k}`) has area `½log(1 + 4^{−k})`, between `4^{−k}/2 − 4^{−2k}/4` and `4^{−k}/2`: the zones
+shrink by a factor `4` per bit, the square of the slope. The half-tooth has area `½log 2`, a click, and the tooth `log 2`, a turn (§86). **In the fold
+plane the secant is the hypotenuse over the certificate** (§55) and `v(sec φ) = −excess` over the tie: **the area of the accident zone, measured in
+bits, is the excess.** Archimedean the zone is tiny (`4^{−k}/2`); in the log chart (§84) it is `k` bits long; the two readings are the two sides of the
+product formula, size and depth.
+
+**The 2-adic cosine law, and no small rotations** `[P]`/`[T]` (claim 4). For a norm-one rotation `c + sζ_n` of the fold plane, the Pell identity
+`(c − 1)(c + 1) = ds²` with `v(2) = n` gives: if `v(s) < n`, `v(c − 1) = v(c + 1) = v(s)`, the rotation is within `v(s)` of *both* signs (`1 ≡ −1` modulo
+a turn); if `v(s) > n`, `{v(c − 1), v(c + 1)} = {2v(s) − n, n}`, a sign is chosen and approached quadratically, the exponential chart converges, and the
+area law `log sec φ = φ²/2` holds in depth. But a norm-one element needs `1 + ds²` to be a square in `K`, which by the defect lemma (§65) and the
+boundary lemma (peer §71) happens iff `v_K(s) ≥ e − 1`, with `v_K(s) = e` excluded by parity (§66): **every norm-one rotation of the fold plane has
+sine depth exactly `n − 4` or more than `n`, never in between** (checked on `400` random `ω/σω` at levels `32` and `64`: minimal sine depth `n − 4`,
+nothing in `(n − 4, n]`). The fold plane has no small rotations: the first available rotation is one click short of a turn… precisely one turn
+minus four ticks, and the next are beyond a turn. The "shallow regime" of the cosine law is a single point, `v(s) = n − 4`, where the rotation is
+equidistant from `1` and `−1`; above it the angle exists. This is §72's "one click from the hole" and §73's "on the light cone to a turn minus two
+ticks" for the rotations themselves, and it is why the excess over the tie, which is `v(sin ρ)` in the split case (§57), is either at the
+boundary `n − 4` or beyond `n`: the data of §57 (square iff excess `≥ n − 4`, then `n + 4`, `n + 12`, …) are the rotation group's own spectrum.
+
+**Reading** `[D]`. The three squeezes are one: the ultrametric principle traps the excess on the shallowest tier, the sandwich traps it between
+the skeleton and the odd gap, and the area law traps it between the square of the angle and the square times the secant. In each the two sides
+are computable without the certificate, and the open problem is the loose cases: ties, where the shallowest terms are two and cancel. The
+accident zone's area being the excess in bits says what an accident *is* on the picture: not a point but a stretch of the tooth from the axis,
+`4^{−k}` of the tooth's archimedean area and `k` bits of its logarithmic length; and the rotation group's gap between `n − 4` and `n` says that the
+first accident beyond the ramified class is a full turn deep, with nothing in between.
+
+The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
