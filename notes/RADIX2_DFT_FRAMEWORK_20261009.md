@@ -5635,5 +5635,42 @@ float check of all rotation cosets `x₂ = ζ_{128}^c x₁`, sum-type cosets `x�
 positive-dimensional coset in `V(Φ₅)` or `V(Φ₇)` (higher-dimensional relations untested). The route to nonvanishing is therefore: Laurent (ineffective
 finiteness, per `N`) plus the census below the unknown level, and the prize's uniformity in `N` on top. The prize is not proved.
 
+## 128. Quantization at the prize prime: the certificate in F_p, accidents at p are fair darts, the p-adic depth comes in bytes of eight, and windings vanish in quadruples `[T]` / `[P]` / `[D]` harness `o026jr`
+
+**Intuition.** Everything in this note was continuous or 2-adic: angles, areas, depths. Quantize it: put the clock into the finite field of a prize
+prime `p ≡ 1 mod 2^M`. The `2^M`-th roots of unity become a cyclic subgroup of `F_p^×`, the angle becomes a discrete logarithm, the 2-adic ruler `v₂(k)` is
+the only trace of depth, and the certificate becomes one residue `G(g) mod p`, the reduction of `G ∈ Z[ζ]` at the prime ideal `𝔭_g` of the embedding
+`ζ ↦ g`. An accident at `p` is `G(g) = 0`, a yes/no event; the graded quantity that replaces depth is `v_p(Norm G)`, which by Galois is the number of
+embeddings that hit zero. Three things happen, each the opposite of its 2-adic counterpart. `[D]`
+
+**Accidents at `p` are fair darts** `[T]` (claim 1). Over all `11,440` seven-point class sets at level `64`, for `p = 257, 641, 769, 1153, 1409, 2689`
+(all `≡ 1 mod 128`): the residue `G(g) mod p` is uniformly distributed (eight equal bins), and the number of class sets with `G(g) = 0` is
+
+    56, 14, 14, 8, 8, 5   against   11,440/p = 44.5, 17.8, 14.9, 9.9, 8.1, 4.3.
+
+The skeletons of the accident class sets are distributed like the population. So **at the prize prime the accidents are fair darts** (§98's null
+model), while the 2-adic accidents were not: the 2-adic depth is shape, the `p`-adic accident is chance. This is the quantized form of §86's
+"odd accidents are simple and random" and of §100's budget: the odd share of the norm is spent at random primes.
+
+**The `p`-adic depth is quantized in bytes** `[T]`/`[P]` (claim 2). For every accident, the set of Galois embeddings `a` (odd mod `128`) with `G(g^a) = 0` is a
+union of cosets of the subgroup `{±1 + 32j}` of order `8`: a global quarter turn (`a ↦ a + 32`) multiplies the certificate by a root of unity and
+complex conjugation (`a ↦ −a`) preserves zeros, so the dihedral group of §96 acts on the embeddings and the zero set is a union of its orbits. The hit
+count is `8` (`16` in two cases) and equals `v_p(Norm G)` exactly: the zeros are simple. Hence
+
+`v_p(Norm G) ∈ 8Z`  while  `v₂(Norm G) ≡ 4 mod 8`  (§113):
+
+the `p`-adic depth of an accident comes in whole bytes of eight, the dihedral orbit, and the 2-adic depth sits at the half-byte marker. The byte of
+§113 and the orbit of §96 are the same eight.
+
+**Quantized windings** `[P]`/`[T]` (claim 3). For chiral points `k ≡ 1 mod 4`, `p_{m+32} = Σ_k g^{(m+32)k} = i·p_m` exactly (`i^k = i`), so the windings of a
+polygon mod `p` vanish in quadruples `{m + 32j}`: per polygon `0, 4` or `8` zero windings, totals `2,960 / 1,344 / 864` at `p = 257 / 641 / 769`. Lam–Leung
+fails mod `p`: balanced windings of an odd polygon exist, at the fair-dart rate per quadruple. The 2-adic windings were flat (§102, all units); the
+quantized ones have zeros, in orbits of the quarter turn.
+
+**Reading** `[D]`. Quantization at the prize prime turns every graded 2-adic quantity into a dihedral-orbit count: accidents are chance events of
+probability `1/p`, their multiplicity is a multiple of `8`, and balanced windings come in fours. Nothing of the 2-adic shape survives the reduction
+except the symmetry group. This is why the prize's two primes separate cleanly (§100): the field pays `log₂ p` bits per sample and sees only chance;
+the smooth prime carries the geometry. The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
