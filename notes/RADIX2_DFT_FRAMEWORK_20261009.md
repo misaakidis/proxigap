@@ -2764,5 +2764,50 @@ the snapshot (toolkit §28) sees one fold of the cotangent.
 
 The prize is not proved.
 
+## 63. A trigonometric proof: what trigonometry gives, what it cannot, and where it would have to live `[P]` classical / `[T]` harness `o026hc` / `[D]`
+
+**The dictionary.** Angles `θ_k = kπ/n`, real coordinate `η = 2cos θ`, imaginary `ξ = 2i·sin θ`, quarter turn `θ ↦ θ + π/2` (`cos ↦ −sin`, `η ↦ iξ`),
+fold `θ ↦ 2θ` (`η ↦ η² − 2`). Chord: `x_i − x_j = 2i·sin(a_ij)·e^{i(θ_i+θ_j)/2}`, `a_ij = (θ_i − θ_j)/2` the half-difference, `v(2 sin a_ij) = E_ij`, the
+energy of the pair. Half-sums `b_ij = (θ_i + θ_j)/2` have `(k_i + k_j)/2` odd, so `v(2 sin b_ij) = v(2 cos b_ij) = 2`; and `v(2 cos a_ij) = E_ij` as
+well (`v_2(Δ + n) = v_2(Δ)`), so `tan a_ij`, `cot a_ij`, `tan b_ij`, `cot b_ij` are units `[T]`. Holes: the Pell factors `P(±√2) = ∏(2cos(π/4) − 2cos θ_i)` are
+products of sines of the half-angles to `±π/8`, each of depth `1`. Spectator weight (§58): `x^{−2} − x² = −2i·sin 2θ`, depth `4`. Cotangent of a
+chiral point: the fold series (§62).
+
+**What trigonometry gives: products.** Depth is additive on products, and the one trigonometric identity that turns a sum into a product is the
+product-to-sum formula itself, `2cos θ_i − 2cos θ_j = −4 sin a_ij sin b_ij`. Hence the Vandermonde of the real coordinates is a product of sines
+and the five-point floor `n + E + 20 = v(2) + Σ_{pairs}[v(2 sin a_ij) + v(2 sin b_ij)]` is literally the trigonometric product formula `[P]`: the
+floor is a theorem of trigonometry. So is the committee floor `4N + n + E_min` once the committee expansion is granted (each spectator a `sin 2θ`).
+
+**What it cannot give: the unit** `[T]` (claim 2). The certificate is a sum, `G_5 = 2·Vand(η)·U` with `U` an antisymmetric unit (§59), and `U` is not a
+trigonometric product: `G_5/(2·Vand(η)·c)` for `c` any of `∏tan a`, `∏cot a`, `∏tan b`, `∏cot b` or their mixed products agrees with a root of unity to
+exactly the same depth (`6`, `12` or `14` in the named cases) as `G_5/(2·Vand(η))` itself. All half-angle products are `≡ 1` to that depth and
+change nothing. The unit carries the configuration in a way no product of chords does, which is the same fact as §59's "not a polynomial".
+
+**The addition-formula shape.** `G = Q̃_2·τQ_1 + τQ̃_2·Q_1` has the shape of `sin(A + B) = sin A cos B + cos A sin B`, and in the fold plane it is
+exactly `G = 2u·|q_1|·|q̃_2|·cos φ` (§47): **the certificate is a hypotenuse times a cosine, and the whole problem is the depth of `cos φ`**, the angle
+between the two Pell vectors. Trigonometry in the fold plane needs the hypotenuse `√(N(q_1)N(q̃_2))` to lie in the base field, i.e. the
+square-class condition of §57: when it fails there is no angle in `K`, and Hensel's bound holds (one turn); when it holds, `cos φ` is the cosine of
+an honest rotation `ρ` (Hilbert 90) and the excess is `v(sin ρ)`. A trigonometric proof of the square case would bound how close the rotation
+`q̃_2σq_1/(ζ_n√M̃)` can come to `±1`, which is the open question in trigonometric clothing; the fold series of §62 applies to it rung by rung,
+an accident at one rung being the pole at the next.
+
+**Where a trigonometric proof would live: the Fourier side** `[T]` (claim 3). Theorem C reads the depth off the coefficients of `G` as a
+trigonometric polynomial: `v(G) = n·content + Lucas order of the odd coefficient pattern`. At level `32` the five-point patterns are tiny and
+are themselves products of chords: for `E = 64` (`1024` configurations) the odd pattern is `{±m} + {0, n/2}` with `m ∈ {2, 6}`, the support of
+`(1 + i)(ζ^m + ζ^{−m})`, two chords of depths `16` and `4`, order `20`; for `E = 72` (`512`) eight frequencies, order `28 = 16 + 4 + 8`; for `E = 80`
+(`256`) a single chord `{a, b}` with `v(1 + ζ^{b−a}) = 4` and content `4`. Modulo `2` every element of `Z[ζ]` is a power of the uniformiser `u = ζ + 1`
+times a unit, and `u^{ord} = ∏_{digits of ord}(1 + ζ^{2^j})`: so **modulo `2^{content+1}` the certificate is always a product of chords**, and the
+trigonometric proof of the depth is the computation of the certificate modulo `2^{content+1}`, i.e. of its leading digit layer. That is a finite
+computation for each configuration (the leading forms of §§36, 60, 61 do it term by term), and its uniformity over the family is the missing
+theorem. The only genuinely trigonometric input at that level is Pythagoras read by Frobenius: a sum of squares is a square of a sum modulo `2`
+(§61).
+
+**Summary** `[D]`. Trigonometry proves the floor (products of sines), names the problem (the depth of a cosine), and locates the proof (the
+certificate modulo `2^{content+1}` as a product of chords). It does not supply the unit, and a trigonometric identity that would, a closed form
+for `G_5` as a product, does not exist (the quotient is antisymmetric, §59). The symbolic factorisation of the five-point certificate (`8602`
+terms) was attempted and abandoned after fifty minutes.
+
+The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
