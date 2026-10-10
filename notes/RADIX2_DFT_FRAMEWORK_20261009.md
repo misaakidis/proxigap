@@ -2379,5 +2379,35 @@ two charts agree (§50). The two charts are the two faces of the fold at a rung,
 turn is the horizon; and tangent and cotangent are the two charts of the circle, indefinite at each other's origin because Euclidean geometry
 has no points at infinity, with the holes as the points where the charts agree. **The prize is not proved.**
 
+## 54. The right triangle of the fold plane: tangent is anti-certificate over certificate, cotangent its reciprocal `[P]` from §§41, 47 / `[D]`
+
+**The Euclidean statement, transferred.** In Euclidean geometry tangent and cotangent are the two ratios of the legs of a right triangle in a
+flat space, reciprocal to each other. The fold plane (§41) is a flat plane: its metric is the constant quadratic form `X² − ζ_{n/2}Y²`, the Pell
+form, with no curvature, and Pythagoras holds in it exactly as Lagrange's identity (§47), with the plane's own `−1 = ζ_{n/2}` in place of `−1`:
+`⟨x, y⟩² + (−ζ_{n/2})·det(x, y)² = N(x)·N(y)`.
+
+**The triangle of the problem** `[P]`. Take the Pell product `z = q_2·σq_1 = T + ζ_n·D` with `T = ⟨q_1, q_2⟩` (even channel) and `D = det(q_1, q_2)`
+(odd channel). Its right triangle has
+- hypotenuse squared `N(z) = N(q_1)N(q_2)`, the product of the two Pell norms;
+- adjacent leg `T`, the certificate up to the fixed unit `2u` (§47: `G = 2u·⟨q_1, q̃_2⟩`, the constant term aside);
+- opposite leg `D`, the anti-certificate up to the fixed unit `2ζ_n` (§33).
+So, exactly and with no extra unit, **the tangent of the fold-plane angle of the Pell product is the anti-certificate over the certificate,
+`tan φ = D/T`, and the cotangent is its reciprocal, `cot φ = T/D = r`, the effective point of §33.** The quarter turn of the fold plane
+(multiplication by `ζ_n`) sends `(T, D) ↦ (ζ_{n/2}D, T)`, i.e. `tan ↦ cot/ζ_{n/2}`: `tan(φ + 90°) = −cot φ` with the plane's `−1`; the reflection `σ`
+sends `D ↦ −D`: the triangle reflected in its adjacent leg; and the Hilbert 90 parametrisation (§41) is the plane's Euler formula
+`z = √N·(C(φ) + ζ_n S(φ))` with `C² − ζ_{n/2}S² = 1`.
+
+**Depth reading** `[P]`. In the tie case (§49) the two legs have equal depth `w` and the hypotenuse squared has depth `2w`; the excess of the
+certificate over the tie is `v(T) − v(D) = v(cot φ)`: **the excess is the depth of the cotangent of the fold-plane angle**, and an accident is
+the pole of the tangent (§50), the angle at a right angle, the adjacent leg vanishing. In the no-tie case the opposite leg is deeper and the
+cotangent is a unit: zero excess. The reciprocity `tan·cot = 1` is the exchange of the two channels, certificate against anti-certificate,
+by the fold's duality (§28, §41): the two legs of one triangle.
+
+**Two geometries on one plane** `[D]`. The Pell form is algebraic, flat and Pythagorean; the valuation is ultrametric, a tree in which every
+triangle is isosceles and no right angle exists. The Pythagorean identity is an exact algebraic statement about the first geometry; reading
+its three terms in the second gives the dichotomy of §49: the two legs squared either tie in depth (and may cancel, the square case) or
+do not (and the shorter leg's depth is the hypotenuse's). The problem's right triangle lives in the flat geometry, and the question is a
+depth, a question of the tree geometry, about one of its angles. **The prize is not proved.**
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
