@@ -5356,5 +5356,13 @@ form `excess ≤ 2n − 16` at every level by the induction over digits of §108
 events of the committee sum, finite identities in `F_2[x]` tied to the exact zero of the fold; (U) lives in the hole-square structure of §117,
 where the orientation partners sum to `2a` and the deep one is at most two turns above `a`. Neither is proved. **The prize is not proved.**
 
+**Addendum (the peer's exhaustive tables, §120 addendum)** `[T]`. Joint (quarter-turn pairs, maximal excess over the `128` lifts) over all
+`11,440` class sets: `0` pairs: `16` on all `1,024`; `1` pair: `0` (`3,584`), `8` (`1,280`), `16` (`512`); `2` pairs: `8 … 72` with maximum `72 = n + 8`
+(`128` class sets); `3` pairs: `16, 24, 32, 56, 72, 112`, the `112` on the `16` class sets of the orbit. Minimum visibility slack (pair-sum
+normalisation): `98` with zero pairs (exactly, on all `131,072` configurations), `114` with one pair, `98` with two, `66` with three (the orbit at
+excess `112`; next `74`, `82`, `98`). So the `≤ 1`-pair theorem above is exhaustive at level `64`, two-pair seeds never exceed one turn plus `8`, and
+only three-pair seeds go beyond. *Precision on §105:* its identity `v(G) = n·m + j*` is Theorem C of §2 (content plus order, by Lucas); §105 added
+the odometer reading, the rule `j* ≡ 4 (mod 8)`, the characteristic-`2` energy statement and the carry across octaves.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*

@@ -1,5 +1,28 @@
 # Current state and next action (handoff)
 
+**2026-10-10 CHECKPOINT 3 (two sessions in direct exchange; framework §§105–121 (mine: 105, 106, 108–112, 114, 116, 117, 119, 121; peer: 107, 113, 115, 118, 120), harnesses `o026iu`–`o026jk`; head f2ecdd8d).**
+- *Depth as turns plus a position* (§105 = Theorem C of §2 read as an odometer): `v(G) = n·m + j*`, `m` the content of the wound counts, `j*` the
+  `(x+1)`-order of the parity polynomial, `j* ≡ 4 (mod 8)`; the parity polynomial is `x²·P̃(x)⁴` (§108); the octave rule unrolls content into position.
+- *Content bound* (§109): `m ≤ ⌊floor/n⌋ + 1`, i.e. excess `< 2n − (floor mod n)`; exhaustive at level 64 (peer census §120, 1,464,320 certificates)
+  except one Galois orbit of 16 class sets (§110: three quarter-turn pairs, tie = orientation parity of the two same-class pairs, affine in the lift bits).
+- *Mechanism* (§§111, 112, 114): the odd part of `G` in one point is two turns plus a level-independent constant deep (five-point lemma proved:
+  `v(G_5 − G_5^{(a)}) = v(G_5) + n − e*(a)`, `e*` the deepest chord of odd multiplicity); hence level independence of lifts with an explicit margin,
+  the transients at zero margin, and the lift bits entering layer `2 + ⌊c/n⌋` with doubling degree (carries).
+- *Antipodal factorisation* (§116, proved from the Pell matrix form `J − η`, `J² = 2`): `G_N(x, −x, rest) = −(2 − η²)²·G_{N−2}(rest)`, `G_1 = G_3 = 0`;
+  the exact zeros are configurations with two antipodal pairs; a newborn with one quarter-turn pair has excess `E(rest) − E_min`; seeds (≥ 2 pairs)
+  are square roots of exact zeros. *Hole square* (§117): the two orientations of a pair are `a ± b′` (real), sum `2a`, one within a turn of `a`.
+- *Census facts* (§§119–121, peer §120): the lift cube of a class set spreads by at most one turn, only with three pairs, only on the orbit; lifts never
+  move the depth with ≤ 1 pair (proved via the margin, §121) nor with nine points; `u_min = 4` where `u` varies; skeleton is an exact class-set invariant
+  (peer §118), content events of the committee sum need the fold zero plus parity (peer §120).
+- *Frontier*: two lemmas about seeds at the native level, seven points: (S) skeleton `≤ n − 20` (carry position `≤ 28` at content events), (U) `u = 0` if
+  the skeleton is `0 mod 8`, else `4 ≤ u ≤ 4 + n`; with lifts (§112), dilations (§107) and one-pair newborns (§116) they give excess `≤ 2n − 16` at every
+  level by the induction over digits (§108). Nine points need their own (S) (skeleton `19n/16`).
+- *Next*: (S) via the carry of a content event computed from `V_S mod 4` committee by committee (chords mod 4 are explicit binomial products); (U) via the
+  even/odd parts of `G` in a partner's variable; finite-level theorems: level 64 exhaustive (done), level 128 by shapes plus a seed census.
+- *Lessons*: never pipe a harness into `tail` inside a commit gate (df122839 landed ungated; fixed in 0cd7a676); a shared worktree sweeps uncommitted
+  note text into the other session's commit (154d86c7); claim numbering with the peer before writing; "generic" test cases must satisfy the hypothesis
+  (a non-quarter-turn pair failed its own shift check). **The prize is not proved.**
+
 **2026-10-10 CHECKPOINT 2 (committee expansion; framework §§57–61, technique note §XVI, harnesses `o026gw`–`o026gz`, `o026ha`; head abf4f765).**
 - *Shear* (§57, `o026gw`): the certificate pairs `q_1` with `q~2 = q_2 + (N-1)q_1`; `v(G) = n + v(<q_1, q~2>)` is an identity, the regular/exceptional
   regime of `o026gv` is retracted `[X]`. Square class of `M~` = mod-squares shadow of the right angle (same norm class as the perpendicular `zeta_n q_1`);
