@@ -1447,4 +1447,39 @@ will give the interim value of `c` at this conductor. The Hensel bound of framew
 is the one over the tie in the square case; the one over the energy has at least `16` of slack at the prize's conductor. **The prize is not
 proved.**
 
+## 41. Which geometry can prove it: Euclid and Minkowski at the two holes, the product formula, and the tree `[D]` / `[P]` classical
+
+**Identities transfer, inequalities do not.** Flat geometry over an arbitrary field is a system of identities, and every one of them holds in the
+2-adic fold plane: Pythagoras as Lagrange's identity (framework §47), Hilbert 90 as "norm one is a rotation" (§57), the certificate as an inner
+product (§47) and as a determinant of Pell vectors (§60). Every geometric *inequality*, Cauchy–Schwarz, the triangle inequality, the reversed
+Cauchy–Schwarz of Minkowski space, rests on an ordered field, on squares being positive, and `Q_2(ζ)` has no order. So Euclidean and Minkowski
+geometry describe the certificate exactly and bound nothing 2-adically.
+
+**Two signatures, one per hole.** The hole `Y² = 2` is the real quadratic field `Q(√2)`, whose Pell form `b² − 2a²` has signature `(1, 1)`: the real
+alphabet `η` lives in a Minkowski plane, the certificate is a Lorentzian inner product, and the points at angle `45°`, `135°`, … (`η = ±√2`) are the
+light cone, which chiral points approach and never reach (`k` odd, `n/4` even). The hole `Y² = −2` is `Q(√−2)`, a Euclidean plane, where the
+imaginary alphabet `ξ` lives. The quarter turn exchanges alphabet and hole (§60), hence Minkowski and Euclid; `Q(i)` is the third field of §37.
+In Minkowski space two timelike vectors are never orthogonal (reversed Cauchy–Schwarz, equality iff parallel): that is the archimedean shadow of
+the non-vanishing of the certificate, "the two Pell vectors are never parallel", valid at a real place where both are timelike, and silent
+2-adically.
+
+**The one archimedean input: the product formula.** The only bridge from archimedean positivity to 2-adic depth is `v(G) = v_2(Norm G) ≤ log_2|Norm G|`:
+Minkowski's geometry of numbers, a lattice point of depth `v` has norm at least `2^v`, so small archimedean size caps the depth. This is the budget
+theorem (§29) and the Minkowski floor of the prize (§32). It proves non-vanishing with a bound of order `n·log(coefficient size)`, far above
+`4N + n + E_min + c`, and the flat picture does not see which committee is cheap. A purely Euclidean or Minkowski proof of the prize bound would
+have to sharpen the product formula with information it does not carry.
+
+**The geometry that carries inequalities 2-adically is the tree.** The ultrametric inequality (every triangle isosceles, framework §55) is the
+geometry of the Bruhat–Tits tree of `Q_2`, negatively curved, hyperbolic at its boundary. The objects are already there: the energy is
+`Σ_{pairs} 2^{(k_i|k_j)}` with the Gromov product `(k_i|k_j) = v_2(k_i − k_j)`, the depth of a chord is the height of the branching node, a committee
+is a five-leaf subtree, the family size `3^{n/4}` and the geometric tail of the excess (§40) are volume growth. The committee parity law
+(framework §§58–59) is a maximum principle in the residue field, and the even-tier descent is a *collision in the tree of units*: two committee
+units agreeing to many digits. The Riemannian proof, in this sense, is the statement that the committee-to-unit map has bounded collision depth
+beyond one turn, with a configuration-independent (Pascal) operator after the first turn (framework §32). That is the geometric form of the missing
+theorem (technique note §§XIII, XVI (D)).
+
+**Summary.** Flat identities at the two holes, the product formula as the single archimedean input, the tree for every inequality.
+
+The prize is not proved.
+
 *Status: toolkit and programme. Nothing here changes an open link. **The prize is not proved.***
