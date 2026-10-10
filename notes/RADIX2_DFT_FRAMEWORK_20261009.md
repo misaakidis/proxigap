@@ -4588,5 +4588,43 @@ the level grows; its depth is `2(a + b)` with `a` pair energy and `b` the shape'
 pair-sum ceiling. The right normalisation of the prize's depth bound is the pair sum, not the cheapest committee; in that normalisation the
 question becomes why `b` cannot exceed what the extra pairs pay for. The prize is not proved.
 
+## 104. The pair-sum ceiling, exhaustively: slack at least 66 over every seven-point class set at level 64, the cap is a native-level effect, and two cancellation mechanisms refuted `[T]` / `[X]`-grade negatives / `[D]` harness `o026it`
+
+**Intuition.** Section 103 moved the prize's depth bound to the pair-sum normalisation, `v(G) ≤ n + P_all + 20`, where the deep skeleton is paid by
+the extra pairs. This section asks how much room that ceiling leaves, over *all* class sets rather than samples, where its tightest case comes
+from, and whether the obvious mechanism for bounding the cancellation, that two committees can only agree as deeply as the points that
+distinguish them are close, is true. The room is at least `66` ticks at level `64`; the tightest case is a cap at the deep shape's native level,
+which disappears one octave up; and the obvious mechanism is false, twice. `[D]`
+
+**The exhaustive slack census** `[T]` (claim 1). With `slack = n + P_all + 20 − v(G)`, over every class set (one lift each):
+
+    level 32, N = 7      8 class sets       slack = 98 on all
+    level 64, N = 7      11,440 class sets  slack ≥ 66: one at 66, one at 74, two at 82, then 1,156 at 98; max 162
+    level 64, N = 9      11,440 class sets  slack ≥ 248 (1,152 at 248); max 328
+
+On the deep seven-point family (excess `≥ 80`) `slack = 178 − excess` exactly: all of the deep tail is **one shape**, `P_all − E_min = 186`, with the excess
+varying by lift. For nine points the ceiling is far away: `36` pairs pay for a skeleton that only reaches `19/16` of a turn. The slack therefore grows
+with `N` roughly like the energy of the spectator pairs, and the pair-sum bound, while safe on everything computed, is tight only at five points
+(where it is the five-point lemma, slack `0`) and loose by `66` to `248` beyond.
+
+**The cap is a native-level effect** `[T]` (claim 2). Over all `128` lifts of the deep shape at its native level `64` the excess is `48, 80, 96, 104, 112`
+(`64, 32, 16, 8, 8` lifts), `u = excess − skeleton` up to `68`, slack down to `66`. The *same* shape dilated to level `128` has `u ≤ 12` and slack `≥ 218`; the
+level-`128` extremal seven-point shape has `u ≤ 4`; the extremal nine-point shapes have `u = 0` on all `512` lifts at both levels. The lift bit is the
+top bit of the clock, and it interacts with the shape only when the shape's deepest pairs sit just below it: **the cap is the lift bit touching
+the shape**, and one octave up the two are separated and the unit part collapses. So the record `u = 68` is not the beginning of a growing
+tail; it is a boundary effect of the native level, which §67's "caps and transients" and §98's cliff saw from the other side.
+
+**Two mechanisms refuted** `[T]` negative (claim 3). Write `t_S = G₅(S)·w_S` for the committee terms (§79). The natural guess that two
+committees `S` and `S' = S − a + b` can cancel only as deep as `a` and `b` are close relative to `S` is false: on `40` random configurations at level `64`
+(`1,322` tied pairs) the gain `v(t_S ± t_{S'}) − v(t_S)` reaches `88` with `E(a, b) = 6 = min_c E(a, c)`, the swapped points as far apart as the clock
+allows. The second guess, that deep two-term agreements are Galois-conjugate committees (the degenerate multiplets of §38), is also false: of the
+`47` pairs with gain `≥ 48`, `7` are conjugate and `40` are not. **The cancellation between committee terms is not a two-body phenomenon**: it is not
+read off the swapped pair, nor off the Galois orbit, which is consistent with §94's finding that the skeleton is a function of the whole tree shape.
+
+**Reading** `[D]`. The pair-sum ceiling holds exhaustively at level `64` with room `66` for seven points and `248` for nine; its tightest case is a lift
+cap that one octave dissolves; and the way to prove it is not through pairs of committees. What is left is a statement about the shape: the
+cancellation depth `b` of §103 is a tree invariant, and the proof must read it off the tree as the peer's enumeration does, not off any two
+members. The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
