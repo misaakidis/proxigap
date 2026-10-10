@@ -5364,5 +5364,43 @@ excess `112`; next `74`, `82`, `98`). So the `≤ 1`-pair theorem above is exhau
 only three-pair seeds go beyond. *Precision on §105:* its identity `v(G) = n·m + j*` is Theorem C of §2 (content plus order, by Lucas); §105 added
 the odometer reading, the rule `j* ≡ 4 (mod 8)`, the characteristic-`2` energy statement and the carry across octaves.
 
+## 123. The gradient along a quarter-turn pair in closed form: a mirror-pair cancellation, and the tie chain of a seed `[P]` / `[T]` / `[D]` harness `o026jm`
+
+**Intuition.** §117 wrote a seed's certificate as `h_0 + u·h_1 + u²·h_2 + …` along one of its quarter-turn pairs, with `u` of depth `n/2`, `h_0` the
+one-pair value (explicit by §116), and the seed's depth a cancellation between `h_0` and the gradient `u·h_1`. The gradient is now explicit: the
+Pell recursion that defines the certificate is a product of commuting matrices `J − v`, so differentiating in the partner's value is one line
+per coordinate, and the gradient is the quarter-turn rotation `(η′, ξ′) ↦ −(ξ, η)` of the partner applied to those derivatives. Inside it, every
+term pairs with its quarter-turn mirror on the other alphabet, and **the two terms of a mirror pair agree to at least one full turn**: the
+mirror relation of toolkit §§33, 36, until now a conjectural leading cancellation, is the mechanism that sets the gradient's depth, and with
+it the tie. `[D]`
+
+**The closed form** `[P]` (claim 1). With the partner added last, the recursion `(a, b) ↦ (b − va, 2a − vb)`, `e_1 += v`, `e_2 += e_1 v`, `e_3 += e_2 v`
+has partner derivatives `∂q_1 = a − e_1 a_o − b_o`, `∂q_2 = e_{2,o} a + e_{1,o} b − e_3 a_o − e_2 b_o` (`o` = before the partner; the same on the
+`iξ` side), and since `x′ = −x(1 + u)` gives `dη′/du = −ξ_x`, `dξ′/du = −η_x`,
+
+    h_1 = −ξ_x·∂_{η′}G − η_x·i·∂_{t′}G   at the antipodal configuration,  t = iξ.
+
+Equal as an element to the DFT coefficient of §117 minus `4h_0` (that DFT expands `w⁴G`) on all `12` pair expansions of five named class sets.
+
+**The mirror brackets** `[T]` (claim 2). Expanding `G = q_2p_1 + p_2q_1 + 12q_1p_1`,
+
+    h_1 = −(B_1 + B_2 + B_3),  B_1 = ξ·∂q_2·p_1 + iη·∂p_2·q_1,  B_2 = ξ·p_2·∂q_1 + iη·q_2·∂p_1,  B_3 = 12(ξ·∂q_1·p_1 + iη·q_1·∂p_1).
+
+In every bracket the two terms have equal depth and their sum is deeper by `64, 68, 76, 84` or `92`: at least one turn. `B_3` carries a further
+turn. So `v(h_1)` is the smaller of `v(B_1)`, `v(B_2)` unless they tie, and the whole question of the gradient's depth is how far beyond one turn
+the mirror pairs agree.
+
+**The tie chain** `[T]` (claim 3). Off ties, `v(G) = min(v(h_0), n/2 + v(h_1))` on every pair expansion tested (`60` on `40` random seeds, `16`
+re-checked). The tie `v(h_1) = v(h_0) − n/2` coincides with an even multiplicity of the pair point's deepest chord among the other five in
+`73` of `82` cases, a tendency and not a law. In the tied cases `h_0 + u·h_1` cancels by `8`, `16` or `24 = n/2 − 8` beyond `v(h_0)`, never more, and
+`v(G)` goes beyond that only when `u²h_2` sits at the same depth. On the three maximal classes of the peer's §122 every same-class pair gives
+the identical chain: tie, cancellation by exactly `24`, `u²h_2` exactly at `+24`. So a seed's depth along a pair is a chain of ties between
+consecutive orders of the `(1 + i)`-adic expansion, each link bounded by `n/2 − 8` in the data; the orbit's `292 = 196 + 96` is three links.
+
+**Reading** `[D]`. Lemma (U) of §121 is now: *the tie chain has at most three links and each link cancels by at most `n/2 − 8`*; its first
+link is the mirror relation's depth beyond one turn, and its second is whether `h_2` lands on the first cancellation. The mirror relation is
+the campaign's old open statement, here with an explicit object to compute: the mirror pairs `(ξ·∂q_2·p_1, iη·∂p_2·q_1)` at an antipodal
+configuration. **The prize is not proved.**
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
