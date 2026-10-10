@@ -5842,5 +5842,44 @@ of large residue degree can be reached when the formula itself carries it.
 the shear `2(N − 1)` being the one place where an odd prime enters the certificate's coefficients. In the mixed-radix clocks of the menu (Goldilocks' `3, 5,
 17, 257, 65537`) the same primes would also act as folds of their own towers; here they act only as constants. The prize is not proved.
 
+## 135. The fold plane metric tensor, LS coupling, the oscillator ladder and the Laplace transform of the depth `[P]` / `[T]` / `[D]` harness `o026jy`
+
+**The metric tensor** `[P]`/`[T]` (claim 1). The fold plane is the plane `(T, D)` of the certificate and anti-certificate (§55) with the norm form
+`Q = T² − d·D²`, `d = ζ_{n/2}` the plane's `−1`. Its metric tensor is
+
+`g = diag(1, −d) = diag(1, −1) − π_K · e_D ⊗ e_D`,  exactly, with `π_K = d − 1` of depth one `K`-digit (`4` ticks):
+
+**Minkowski plus a one-digit perturbation.** `det g = −d` is a unit. The form is anisotropic (no isotropic vector in `K`, `d` not being a square), which is
+the ultrametric Pythagoras of §55, `v(Q) = 2 min(v(T), v(D))` when the legs differ; Minkowski's null vectors `T = ±D` are pushed exactly one digit off null,
+`v(Q(D, ±D)) = 4 + 2v(D)`: the light cone of the fold plane is destroyed by one digit, which is why the hypotenuse never has an accident. Modulo `π_K` the
+form degenerates to the rank-one `(T + D)²` (in the residue field `F₂`, where `+1 = −1`, Minkowski's two null lines coincide): the Frobenius of §107, whose
+higher digits are the even blocks `(0, a, a, b, b)`. The dihedral group of §96 acts by isometries except the diagonal flip, a similarity by `−d`. In the
+polar form of §125 the metric on configurations is the pair of ultrametric trees (differences and sums, §§122, 133), the fold multiplying one by the
+other. `[D]`
+
+**LS coupling** `[T]` (claim 2) `[D]`. The two Pell sides, the `η` side and the quarter-turned `iξ` side, are the two components of the square's two-dimensional
+representation (§96), the orbital and spin halves. The certificate is exactly their bilinear coupling, `G = q₂p₁ + p₂q₁ + 2(N − 1)q₁p₁`, the `L·S` term, and the
+hypotenuse identity `N(Z) = T² − dD²` is `J² = L² + S² + 2L·S` with `T` the coupling and `D` the cross product. The fine-structure splitting of a committee
+is the tier structure of §79: the "levels" `n + 4N + E` split by the coupling into the certificate's depth, and the parity law (odd multiplicity cannot
+cancel, §58) is the statement that an odd-fold degenerate level does not split to zero.
+
+**The oscillator ladder** `[T]` (claim 3). Over the full level-`64` census (`1,464,320` certificates) the unit part `u = excess − skeleton` is `0` on `1,341,440`
+and otherwise takes the values
+
+`4, 12, 20, 28, 36, 52, 60, 68 = 8(m + ½)`,   counts `61440, 38912, 12288, 9216, 512, 256, 128, 128`:
+
+**the harmonic oscillator's spectrum with quantum `ħω = 8` ticks, one byte, and zero-point energy `4`, the half-byte marker of §113** (`v(G) ≡ 4 mod 8`).
+The occupation is close to the fair-dart Boltzmann factor `½` per rung at the bottom (`0.63, 0.32`), i.e. the temperature at which one quantum halves the
+weight, partition function `2`, and it is not thermal above: the rung `44` is empty and the cliff `36 → 52` is the cap of §104. The orbit class set occupies
+`{4, 36, 52, 60, 68}` over its lifts. The ladder operators are the lifts (§119's chain, one byte per link); the fold is not a ladder operator, it is the
+Frobenius, doubling the quantum number rather than adding one.
+
+**The Laplace transform** `[T]` (claim 4). The partition function of the depth, `Z(s) = ⟨2^{−s·excess/8}⟩` over the census, is `0.4751, 0.6234, 1, 2.4633,
+16.0448, 453.2` at `s = 1, ½, 0, −½, −1, −3/2`. A fair-dart tail, one bit per byte, has its Igusa pole at `s = −1`; the empirical `Z(−1) = 16.04` is finite
+because the excess is capped at `112`: **the content bound is the convergence of the Laplace transform at the fair-dart pole.** The tail ratios
+`P(excess ≥ e + 8)/P(excess ≥ e)` lie between `0.10` and `0.80`, averaging near `½` with the cliff at `72 → 80`. In the Igusa reading, `Z(s)` is the local zeta
+function of the certificate over the admissible configuration space, and its poles are the rates of §98: the one at `−1` is chance, the deviations are
+shape. The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
