@@ -4984,5 +4984,58 @@ doubling is the carry structure of addition, one carry per layer.
 which for five points is a lemma with an explicit formula. The content bound of §109 for seeds is the remaining statement: it says the
 certificate never reaches the odd part's depth by more than the chord allowance. **The prize is not proved.**
 
+## 113. The problem as a variable-length encoding truncated at a code-unit boundary: the byte is eight ticks, the certificate carries a fixed half-byte marker, the unit part is padding, and the fold is a re-encoding `[P]` / `[T]` / `[D]` harness `o026jc`
+
+**Intuition.** The user's suggestion: read the accidents as encoding errors, the kind that appear when a UTF-16 stream is re-encoded as UTF-8 and
+cut at a byte count. The analogy is exact in more places than one would expect, because both objects are variable-length codes on a binary tree
+read from one end. UTF-8 announces a character's length in unary in its lead byte (`0`, `110`, `1110`, `11110`); the 2-adic ruler announces a pair's
+codeword length in unary too, as the trailing zeros of `k_i − k_j`, and the pair's energy `2 + 2^{v₂}` *is* its codeword length. Decoding a prefix
+code is the ultrametric principle: the shortest codeword decides, unless two of the same length collide; the tier law is the parity of such
+collisions. Re-encoding to a smaller unit is the fold. Truncation is the native level. And the garbage a decoder emits after a bad cut, until it
+resynchronises, is the excess. `[D]`
+
+**The code unit is eight ticks and the stream carries a marker** `[T]` (claim 2). On `900` fresh configurations (levels `64` and `128`) and the `4,500` of
+§98: `v(G) ≡ 4 mod 8` always, the excess `≡ 0 mod 8`, the skeleton `≡ 0` or `4 mod 8`, and
+
+`u = excess − skeleton = 0  ⟺  skeleton ≡ 0 mod 8;   otherwise u ≡ 4 mod 8, u ≥ 4.`
+
+In the encoding reading: the byte is `8` ticks (the digit of the twisted line of §98, `v(π_F) = 8`); the certificate's first nonzero digit always sits at
+offset `4` inside a byte, a **fixed half-byte marker** at the head of the stream (the `4·odd` law of §66 as a byte-order mark); the skeleton, a
+determinant, is either byte-aligned or exactly half a byte off; and when it is half off, **the unit part is the padding to the next boundary plus a
+fair dart** (§98), never anything when the skeleton is aligned. Section 87's observation that the defect vanished on all level-`32` configurations
+and whenever the excess was small is this law: those skeletons were aligned. So the unit half of the bound, §88's open "units carry the octave
+crossing", is a statement about *misaligned* skeletons only, and the dart is only ever thrown at a half-byte.
+
+**Re-encoding is the fold, and ASCII does not expand** `[P]`/`[T]` (claim 1). Converting UTF-16 to UTF-8 halves the code unit and lengthens every
+character except the ASCII range, which stays one byte. The dilation `k ↦ 2k − 1` (§107) halves the tick relative to the clock, doubles every
+pair's codeword length and the certificate's depth, except four ticks per point that do not double: `v(G_dil) = 2v(G) − 4N`, rechecked exact on
+twelve configurations. The `4N` are the ASCII of the stream, the per-point factor the re-encoding leaves alone. The peer's §108 reads the same way:
+the parity polynomial is a fourth power two octaves down, a character re-encoded twice.
+
+**Truncation and surrogates** `[T]` (claim 3) `[D]`. UTF-16 encodes a character outside its basic plane as a *surrogate pair*, two code units in reserved
+ranges that mean one character only together and in the right order; a stream cut between them leaves an unpaired surrogate, invalid until
+re-encoded. The quarter-turn couples are the surrogate pairs: two points `k, k + n/2` that become one after a fold (§13, §67), and the peer's §110
+finds that the birth-level tie is exactly the agreement in parity of the *orientations* of two such pairs, the order of the two units. The cut
+is the native level: the deep shape has `u` up to `68` over its `128` lifts at level `64`, `u ≤ 4` one octave up with the same residues and `u ≤ 12` for
+its dilation (§104), the damage local to the boundary and repaired by re-encoding. The peer's content bound (§109), "the turn count never exceeds
+the floor's by more than one" off the birth transients, is the self-synchronisation property of the code: **a bad cut costs at most one extra code
+unit of garbage**.
+
+**The dictionary** `[D]`.
+
+    code unit (byte)            8 ticks, the digit of the twisted line          lead byte (unary length)     the ruler v₂, pair energy 2 + 2^{v₂}
+    byte-order mark             v(G) ≡ 4 mod 8, the 4·odd law                     prefix decoding              the ultrametric principle
+    codeword collision          tie; tier law = parity of shortest codewords     surrogate pair               quarter-turn couple; orientation parity decides the tie (peer §110)
+    re-encoding (UTF-16→UTF-8)  the fold / dilation; v(G_dil) = 2v(G) − 4N       ASCII (does not expand)      the 4 ticks per point
+    truncation                  the native level; the lift bit is the cut        unpaired surrogate           the cap, u ≤ 68 at 64, ≤ 4 at 128
+    replacement run             the excess                                        resynchronisation            u = padding to the byte boundary + a fair dart
+    at most one unit of garbage the content bound (peer §109)                     double re-encoding           the parity polynomial a fourth power (peer §108)
+
+**What the analogy buys and does not** `[D]`. It buys the alignment law, which is new and exact: the defect between certificate and skeleton is zero
+exactly when the skeleton is byte-aligned, and otherwise a half-byte of padding plus a dart. It buys a name for the native-level cap (an unpaired
+surrogate) and for the content bound (self-synchronisation within one unit). It does not buy the bound itself: a self-synchronising code bounds the
+garbage by the *longest codeword*, and here the codewords are the pair energies, which grow with the level; the right ceiling remains the pair sum
+(§§103–104), i.e. the total codeword length of the stream. The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
