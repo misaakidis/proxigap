@@ -3144,5 +3144,54 @@ norm is a square.
 
 The prize is not proved.
 
+## 71. Chirality decides the boundary: the fold plane's unit is conjugation, digits alternate chirality, and the square-class dichotomy is a theorem `[P]` / `[T]` harness `o026hl` / `[D]`
+
+**The picture.** The fold plane's unit `ζ_n` goes around the circle, and seen one rung down it is half a step: `ζ_n = √d`. Complex conjugation `κ`
+turns it by `ζ_n^{−2} = d^{−1}`, one odd step of the lower circle, so every quarter turn of the plane flips chirality. On the Pell vectors
+this is not an analogy: conjugation *is* the plane's quarter turn. In the digit calculus the same odd step turns the `m`-th digit `m` times, so
+digits alternate chirality, and that alternation is what closes the last open case of the dichotomy of §§57, 64–66.
+
+**Conjugation is the plane's quarter turn** `[P]`/`[T]` (claim 1). The Pell coordinates are real polynomials in the real coordinates
+`η_i = x_i + 1/x_i` divided by `ζ_{2n}`, so `κq_j = ζ_n q_j`; in channels `κA = dB` (conjugation exchanges cosine and sine). Hence
+`κT̃ = −dT̃`, `κD = −d²D`, `κG = G` (the certificate is real) and, for `t = T̃/(dD)`, `κt = d·t`. The phases `−d` and `−d²` are one odd and one even
+step of the circle of `K`, which is §66's `4·odd` law: the two legs of the triangle differ by one chirality flip.
+
+**Digits alternate chirality** `[P]`. `κπ = −ζ^{−1}π` with `−ζ^{−1} = ζ^{n/4−1}` an odd power, so `κ` turns the `m`-th `π`-digit by `(−ζ^{−1})^m`:
+the conjugation phase advances one odd step per digit, reaches `−1` after one turn of depth and closes after two, and the chirality of digit
+`m` is `(−1)^m`. To first order `κ(π^m) ≡ π^m + mπ^{m+1}`: an odd digit carries into its successor. With §30 (the half turn `σ` acts on digit `m`
+by `(−1)^m`) the four symmetries `{1, σ, κ, σκ}` of the plane act on digit `m` by `m`-th powers of units on the circle: the digit index is the
+frequency of the plane's symmetries.
+
+**The digit form of the `4·odd` law** `[P]`/`[T]` (claim 2). The Pell product `z` of §30 has `κz = −ζ_n²z`. Modulo `1 + i`, in fold channels
+`z = A(w) + (1 + u)B(w)` (§33), this reads `A(w/(1 + w)) = (1 + w)A(w)` and `B(w/(1 + w)) = (1 + w)²B(w)`; comparing the coefficient after the
+lowest one, the lowest `w`-degree of `A` is odd and that of `B` even. The first broken digit pair sits at twice the lowest degree of `A`, so at a
+`u`-position `≡ 2 mod 4`, and `v(A′) = 2j* ≡ 4 mod 8`. The eigenspace modulo `1 + i` has dimension `n/8 + 1` and allows exactly these break
+positions; the data's breaks are `2, 6, 10, …, 30`. Chirality does *not* force the full pairing: fully paired elements are a small fraction of
+the eigenspace but common in the data, so the mirror relation of §33 is an extra fact.
+
+**The boundary lemma** `[P]` (claim 3). *For every real unit `τ` of `K`, `1 − d·π^{2e−2}τ²` is a square in `K`.* A real unit is `≡ 1 mod π²` (the real
+subfield has residue field `F_2` and a uniformiser of `K`-depth `2`), and `w = 2/π^e ≡ −1 mod π^{e/2}`, so `w ≡ 1 mod π²`. With `y = 1 + π^{e−1}τ`,
+`1 − dπ^{2e−2}τ² − y² = −π^{2e−1}τ(τ + w) − wπ^{3e−2}τ²` has depth `≥ 2e + 1`, and the local square theorem applies. For a general unit `τ ≡ 1 + π
+mod π²` the same computation stops at depth exactly `2e`: the unramified class. Measured: real units always give squares, general units square
+or unramified about half and half (levels `32, 64, 128`, `150` each).
+
+**The dichotomy is a theorem** `[P]` (claim 4). At the boundary `r = 2e − 2` of §64 one has `v_K(t) = e − 1`, and `κt = d·t` forces
+`t = π^{e−1}τ` with `κτ = d·(−ζ^{−1})^{1−e}·τ = −ζ^{e}τ = τ`: the unit part is real. So `M̃/D² = 1 − dt²` is a square by the lemma, and `Y = D + T̃/d`
+(`= D(1 + t)`) reaches `v(M̃ − Y²) − v(M̃) ≥ 2e + 1`. With `r = 2e` excluded (§66) and `r < 2e − 2` ramified with `δ = r + 1` (§64):
+
+> **`M̃` is a square iff the tie excess is `≥ n − 4`; otherwise `K(√M̃)/K` is ramified and the excess is `2(δ(M̃) − 1) ≤ n − 12`. The unramified
+> class never occurs.**
+
+The step `Y = D + T̃/d`, the fold-plane vector `Z = D + ζ_n·T̃/d` with the plane's unit set to `1`, is the better first tick than §64's `D + T̃`: it
+lands exactly on the defect in the ramified range and beyond `2e` in the square case. Data (`o026hl`, 29 s): all `1024` boundary configurations at
+level `32` and every boundary sample at `64` and `128` are squares with `v(M̃ − Y²) − v(M̃) ≥ 2e + 1`; in every ramified configuration
+`v(M̃ − Y²) − v(M̃) = r + 1 = δ`.
+
+**What this closes, and what it does not** `[D]`. §57's two `[M]` regularities ("square iff excess `≥ n − 4`", "non-squares stop at `n − 12`") are now
+theorems, as is §64's open boundary digit. The open question is unchanged in kind: in the square class (excess `≥ n − 4` over the tie) how close
+the rotation `q̃_2σq_1/(ζ_n√M̃)` comes to `±1` (§57), and, for the target over the energy, the coupling with `w̃`.
+
+The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
