@@ -6093,5 +6093,42 @@ unity on the certificate), and the comb of the excess (quantization). None of th
 skeleton's Fourier–Schwartz spectrum says the shape dependence is high-degree, so a proof of (S) must handle the whole word, not its low harmonics. The
 prize is not proved.
 
+## 142. Fourier series on the polygon: shift is modulation, the fold is aliasing, and the truncated trigonometric moment problem squeezes the skeleton from above `[P]` / `[T]` / `[D]` harness `o026kf`
+
+**The dictionary** `[P]` (claims 1, 2). The polygon is a Dirac comb `Σ_k δ_{θ_k}` on the circle and its Fourier coefficients are the windings `p_m = Σ_k ζ^{mk}`
+(§102). The classical rules then hold exactly in the fold plane:
+
+- *shift in time ↔ modulation in frequency*: a common rotation of the polygon by `t` gives `p_m(ks + t) = ζ^{tm}·p_m(ks)`, hence `e_j(ks + t) = ζ^{tj}·e_j(ks)` for
+  the Pell coordinates (Newton); this is the translation covariance of §141 at the level of the moments, and it says why the certificate, a polynomial in
+  the `e_j`, is a root of unity times itself up to deeper terms;
+- *decimation ↔ aliasing*: the fold is decimation by two in time, and `p_m(2k) = p_{2m}(k)` exactly: **the folded polygon keeps the even harmonics and
+  discards the odd ones**, which are the carry of §133; the fold-zero of §132 is the vanishing of the certificate built from the even harmonics alone;
+- *convolution*: the windings of a disjoint union add (the comb is linear), so the committee expansion of §79 is the expansion of the polygon's spectrum into
+  the spectra of its five-point sub-polygons, and the spectral theorem reads the polygon as the spectrum of the unitary "multiply by `x`" on its atomic measure.
+
+**The truncated trigonometric moment problem** `[P]`/`[T]` (claims 3, 4). Given the first `N` Fourier coefficients of a positive measure on the circle, the
+Toeplitz matrix `T_{ij} = p_{i−j}` is positive semidefinite, and Carathéodory's theorem says an `N`-atom measure is exactly one whose Toeplitz matrix has rank
+`N`: for our seven-point polygon `det T₈ = 0` identically (checked exactly), the Szegő polynomial `∏(z − x_k)` recovering the configuration from seven windings.
+The `5 × 5` Toeplitz determinant is, by Cauchy–Binet,
+
+`det T₅ = Σ_S Vand(x_S)·Vand(x_S^{−1}) = Σ_S |Vand(x_S)|²`,
+
+a sum of absolute squares, **archimedeanly positive** (`0.234` at a test configuration: Weil positivity, §97). It is the honest moment determinant; the
+certificate's Gram determinant `D₅` of §87 is the same construction with the quarter turn in place of complex conjugation, `Σ_S Vand(η_S)Vand(ξ_S) =
+−Σ_S N_{L/K}(Vand(η_S))`, which is where positivity is lost. 2-adically the honest one is deep too, and in a controlled way: on `203` class sets (`200` random
+and the three maximal) `v(det T₅) − 2E_min − 2·skeleton` is `0` on `182` and `8, 24, 40, 56, 72` on `21` deep shapes (skeleton `36` or `44`, the orbit of §110 at `+56`),
+**never negative**. So
+
+`skeleton ≤ ½·(v(det T₅) − 2E_min)`,  with equality generically:
+
+the truncated moment problem's own determinant squeezes the quarter-turn skeleton from above, and the 2-adic failure of positivity in the moment problem is
+at least the skeleton. The floor `2E_min` (no `+40`) is because `|Vand(x_S)|²` is built from the difference chords alone, without the ten sum factors that give
+`Vand(η_S)` its twenty.
+
+**Reading** `[D]`. In Fourier language the whole 2-adic story is: the polygon's spectrum is flat (§102), its moments determine it (Carathéodory), the fold
+aliases its spectrum to the even harmonics, a rotation only modulates, and the accident is the 2-adic depth of the Toeplitz determinant of its first nine
+coefficients, which archimedean positivity forbids and the fold plane permits. The seed lemma (S) is a bound on that depth; the honest moment determinant
+bounds it from above, generically exactly, and by more on the deepest shapes. The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
