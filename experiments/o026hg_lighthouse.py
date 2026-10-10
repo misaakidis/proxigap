@@ -8,7 +8,7 @@ Claims.
   (1) [P]/[T] G_n(-x) = G_n(x): the Pell series Q_1, Q_2 are odd in the alphabet (F_j for j odd, K_m for m even change sign under eta -> -eta), so both
           factors of the determinant form flip and the certificate is even; it lies in Z[zeta_n] (even frequencies).  All configurations at level 32.
   (2) [T] fold identity: for couple-free configurations G_n(x)^2 = 2 c G_{n/2}(x^2) + 4 R with c a fourth root of unity, the two sides agreeing to a
-          relative depth of at least 3n/4 (observed n - 4 to n - 16 at level 64, n - 16 to n - 32 at level 128); in particular
+          relative depth of at least n/2 (observed n - 4 to n - 16 at level 64, n - 16 to n - 48 at level 128; the agreement is 2(e_R - e_n), see claim 3); in particular
           v(G_n) - n = v(G_{n/2}(fold)) - n/2 exactly.
   (3) [T] hence the excess over the energy floor 4N + n + E_min is a fold invariant: 128 -> 64 (80 random couple-free seven-point configurations,
           excesses 0, 8, ..., 72 all preserved), 64 -> 32 (60 configurations, all excess 16).
@@ -83,7 +83,7 @@ def claim_2(n, N, reps, rng):
                 if d > best:
                     best, Rbest = d, R
         rel = best - C.val(G2)
-        assert all(x % 4 == 0 for x in Rbest) and rel >= 3 * n // 4, (n, ks, rel)
+        assert all(x % 4 == 0 for x in Rbest) and rel >= n // 2, (n, ks, rel)
         assert C.val(G) - n == Cf.val(Cf.G(sorted(k % n for k in ks))) - n // 2, (n, ks)
         worst = min(worst, rel)
     return worst

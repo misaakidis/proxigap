@@ -1524,4 +1524,44 @@ map; the per-tick product formula, a tautology.
 
 The prize is not proved.
 
+## 42. Is `2` the `e` of the smooth domain? The Artin–Hasse exponential, Dwork's lemma, and the certificate tower as a Witt vector `[P]` classical / `[T]` harness `o026hi` / `[D]`
+
+**The short answer.** As a *number*, no: `e = exp(1)` has no 2-adic value, because `v_2(1/n!) = −(n − s_2(n))` makes `exp(x)` converge only for
+`v_2(x) ≥ 2`, two folds in. As the *base of time*, yes, with a precise meaning: archimedean growth by `e` per unit of time is 2-adic shrinking by
+`|2|_2 = 1/2` per rung; **one fold is one e-folding**, the turn (`v(2) = n`) is the unit of time, and `e^{−t}` becomes `2^j` read 2-adically (framework §§53, 62:
+each term of the fold series one turn deeper). In the Galois direction (the angle, not time) the natural base is not `2` but `5 = 1 + 4`, the
+topological generator of `1 + 4Z_2`, and the log coordinate `k = 5^s` of framework §29 is the exponential of that direction.
+
+**Replacing `e^x` correctly: the Artin–Hasse exponential** `[P]` classical / `[T]` (claim 1). The 2-adic exponential in which time is the fold is
+
+`E(x) = exp( Σ_{j≥0} x^{2^j}/2^j ) = exp(x + x²/2 + x⁴/4 + x⁸/8 + ⋯)`,
+
+**exp of the fold series with one factor `1/2` per rung**, and it has 2-integral coefficients (`1, 1, 1, 2/3, 2/3, 7/15, 16/45, 67/315, …`, checked to
+degree `48`) where `exp(x)` has none. So the rule "replace `e` by `2` and time by the fold" is exactly: put the folds of the argument in the
+exponent, weighted by `2^{−j}`. The same fold sum `F(x) = Σ x^{2^j}` is what the tangent is modulo `2` (framework §68); the Artin–Hasse exponential
+is the generating function of Witt vectors, so every "replace `e` by `2`" statement is a statement about Witt vectors.
+
+**The fold criterion: Dwork's lemma** `[P]` classical / `[T]` (claim 2). A series `f ∈ 1 + xQ_2[[x]]` has 2-integral coefficients iff
+`f(x²)/f(x)² ∈ 1 + 2xZ_2[[x]]`: **the fold of `f` against its square is `1` modulo `2`.** This holds for `E` and fails for `exp` at the first coefficient. The
+fold `x ↦ x²` is the Frobenius lift, and Dwork's lemma is the statement that 2-integral analysis is Frobenius-compatible analysis: this is the
+reason the fold calculus works at all, and the content of "Fourier is the gauge, the fold is the mechanism" (framework §§23, 45).
+
+**The certificate tower is Dwork-compatible** `[T]` (claim 3). Framework §67's identity `G_n(x)² = 2c·G_{n/2}(x²) + 4R` reads, for `H_n = G_n/2`,
+
+`H_n(x)² = c·H_{n/2}(x²) + R`, `c` a fourth root of unity,
+
+the fold of `H` against its square a root of unity to a relative depth of at least `n/2` (observed `48` at level `64`, `80` to `112` at `128`;
+correction `[X]` to §67 and `o026hg`, which said `3n/4`: that was a sample artefact, the agreement is `2(e_R − e_n)` of the minimum rule and can be as
+low as `80` at level `128`). So **the certificates along the rungs behave like the ghost components of a Witt vector**: `w_j ≡ w_{j−1}∘Frobenius`
+modulo the appropriate power of `2`. The excess over the floor is the quantity the ghost congruence preserves, and the minimum rule (§67) is where
+the congruence's error term `R` takes over. The natural conjecture is that the tower `(H_{2^j})_j` *is* a Witt vector of the configuration, with `R`
+the next ghost correction; identifying `R` from the Pell series would make the fold invariance of the excess a theorem of Witt-vector arithmetic.
+
+**What transfers, what does not** `[D]`. Series in `e^{−t}` transfer as series in `2^j` (geometric, convergent, `Σ2^j = −1`): the fold series of §62 is
+the model. Derivatives transfer as the finite difference by the uniformiser (§39); `e^{iφ}` transfers as `E` in the fold plane with its own `−1`;
+`e^x` with a finite radius transfers only inside two folds. Inequalities do not transfer (§41). And `e` the number is replaced not by the number `2`
+but by the *operation* "one more fold costs one more factor of `2`", which is Kummer's carry count (framework §68) and the staircase (§32).
+
+The prize is not proved.
+
 *Status: toolkit and programme. Nothing here changes an open link. **The prize is not proved.***
