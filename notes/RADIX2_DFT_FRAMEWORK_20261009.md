@@ -2687,5 +2687,39 @@ term on the whole family; its agreement with the certificate remains six digits.
 
 The prize is not proved.
 
+## 61. Chords, the reciprocal alphabet, Frobenius, and the tie law: the five-point forms taken apart `[P]` / `[T]` harness `o026ha` / `[D]`
+
+**The pair form is a sum of squared chords** `[P]`. With `ρ_i = 1/η_i` the reciprocal alphabet (`e_m(ρ) = e_{5−m}/e_5`),
+`u = e_1e_4 − e_5 = e_5·(e_1(η)e_1(ρ) − 1) = e_5·(Σ_{i≠j}η_i/η_j + 4)`, and since `t + 1/t − 2 = (t − 1)²/t`,
+
+`u = 24e_5 + Σ_{i<j} (η_i − η_j)²·∏_{k≠i,j} η_k` `[T]` (all `1792` configurations at level `32`).
+
+Each chord term has depth `2(E_ij + 2) + 6 = 2E_ij + 10`, the constant `24e_5` is three turns down. So `v(u) = 10 + v(Σ_{i<j} d_ij²)` with
+`d_ij² = (η_i − η_j)²/(η_iη_j)` of depth exactly `2E_ij`: **the depth of the pair form is the depth of a sum of ten squares of chord ratios**, and
+the parity law of §36 (`v(Q_1) = 2N + 2ν*`) is this sum. Frobenius in the residue field: `Σ d² = (Σ d)² − 2Σ_{p<q}d_pd_q`, so to one turn a sum of
+squares is the square of a sum, and `ν* = v(Σ_p d_p)` is the depth of a sum of ten *chords*. An odd number of cheapest chords would give
+`ν* = E_min`; at level `32` the cheapest chords are always even in number (`ν* ∈ {8, 12, 18}`, never `4`) `[T]`. This is the committee parity law
+of §58 one storey down: committees of five against chords of two, the same mechanism, the same residue field.
+
+**The four-set form is the cubic form of the reciprocal alphabet** `[P]`: `w = e_3e_4 − e_2e_5 = e_5²·(e_1(ρ)e_2(ρ) − e_3(ρ)) = e_5²·v(ρ)` `[T]`.
+So the five-point certificate (§60) is built from one quadratic form `u` (chords) and one cubic form `v` evaluated on the alphabet and on its
+reciprocal, each then read on the real and on the imaginary coordinates: `G_5/i = det(e_5²v(ρ), u) + 12·det(v, u) − 2(w_ηv_ξ + w_ξv_η) + …`.
+The reciprocal alphabet is the inversion `η ↦ 1/η`, the fold-plane inversion of §53 (the transition function between the two charts); the
+certificate pairs a form on the configuration with the same form on its inverse configuration, across the quarter turn.
+
+**The tie law** `[T]` (level `64`, `400` configurations). When the two leading terms of §60, `det(w, u)` and `−2(w_ηv_ξ + w_ξv_η)`, have different
+depths, `v(G_5)` is their minimum (`323` determinant, `24` cross); when they tie (`53` cases) `v(G_5)` is *exactly `8` deeper* than both. In every case
+`v(G_5) = n + E + 20`. The constant `8` of the tie is two `K`-digits, the same `8` as the tie excess of §57 (`v(G) ≡ 0 mod 4` against energies
+`≡ 0 mod 8`): when two units of the fold plane cancel they cancel to the next even digit pair, never further, in this family. A proof of the
+tie law would be a proof of the five-point lemma in the tie regime.
+
+**Where the five-point lemma now stands** `[D]`. `v(G_5) = n + E + 20` is equivalent to three statements about `u`, `v`, `w` on five chiral points:
+in the cross regime `v(w) + v(v) = E + 20 − n` (a conservation law between the energy and the depths of the cubic forms of the alphabet and its
+reciprocal); in the Wronskian regime the internal cancellation of `w·Du − u·Dw` is `E + 22 − v(w) − v(u)`; in the tie regime the two leading units
+cancel by exactly `8`. All three are depth statements about sums of squares and cubes of chords, i.e. about the residue field and Frobenius, and
+the committee expansion (§58) reduces every `N` to these.
+
+The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
