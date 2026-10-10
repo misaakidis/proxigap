@@ -5881,5 +5881,52 @@ because the excess is capped at `112`: **the content bound is the convergence of
 function of the certificate over the admissible configuration space, and its poles are the rates of §98: the one at `−1` is chance, the deviations are
 shape. The prize is not proved.
 
+## 136. Synthesis: one mechanism for all accidents, in the fold plane and at every modulus; what is structural, what is configuration, and what is not proved `[D]` / `[T]` harness `o026jz`
+
+**The question** (the user's): is there a complete general explanation of all accidents, using the fold plane and all mods; are they structural or
+configurational; what is the common mechanism? **Answer:** there is one mechanism, it is both structural and configurational at different digits, and
+it is complete as a description but not as a theorem: the bound on how deep the mechanism can go, lemmas (S) and (U) of §§120–124, is exhaustive at
+level `64`, sampled at `128`, and unproved.
+
+**The mechanism: a Frobenius coincidence of digit windows.** At every place the certificate is a sum of terms that are products of chord factors: the
+committee expansion `G = Σ_S G₅(S)·w_S` (§79) with each five-point term exactly known (`v(G₅) = n + 20 + E`, a product of chords times a unit, §85), and
+for the skeleton the weightless sum `S₁ = Σ_S Vand(η_S)` (§115). A sum of products of chords is deeper than its cheapest term only if the cheapest terms
+cancel, and cancellation happens digit by digit:
+
+- *first digit*: the residue field is `F₂`, every unit has the same first digit, so `c` cheapest terms cancel iff `c` is even, the tier law (§§58, 79);
+- *higher digits*: a chord `η_i − η_j = (x_i − x_j)(1 − 1/(x_ix_j))` is a product of two cyclotomic factors, and a cyclotomic factor mod `2^j` is a Pascal
+  entry read on `j` adjacent octaves of the exponents (Lucas, Davis–Webb, Granville; §129). So the `j`-th digit of a committee term is a function of the
+  configuration's digits in windows of `j` octaves, and two committee terms agree to `j` digits exactly when their configurations' windows coincide, i.e.
+  when the configuration has coincidences at those octaves: points equal, antipodal, or in one class mod `2^j`.
+
+The depth of an accident is the number of digits through which this coincidence persists; the fold `k ↦ 2k` moves digit `j` to `2j` with a carry at exactly
+one turn (§133), so the coincidence doubles under unfolding (§§103, 107) and is cut at the first octave with two disjoint antipodal pairs, where the sum is
+exactly zero (§132). In the fold plane this is geometric: the certificate is the vector `(T, D)` in the plane with metric `diag(1, −1) − π_K e_D⊗e_D`
+(§135), an accident is the vector hugging the `D`-axis, the depth is the dihedral invariant of its angle (§96), and the sine of the doubled angle carries one
+turn plus the excess (§55).
+
+**Structural or configurational: both, by digit.**
+
+| piece | what decides it | nature |
+|---|---|---|
+| floor `n + 4N + E_min` | chord depths, five-point lemma | structural (algebra) |
+| skeleton (cheapest-tier cancellation) | the class set's dyadic tree shape (§§94, 118), two trees (§122) | configurational but deterministic: a shape invariant, `3n/4 − 4` on the deepest seven-point family, `19n/16` for nine (§103) |
+| content event (exact cancellation of parity polynomials) | `≥ 2` quarter-turn pairs and even count at the cheapest position (§§120, 122) | configurational, a tree condition |
+| unit part `u` (lifts) | orientation parity of two quarter-turn pairs (peer §110); `0` iff skeleton byte-aligned, else `8(m + ½)` (§§113, 135) | the only chance-like piece, a dart on one line, bounded by one turn (§120) |
+| odd accidents at split `p` | nothing: uniform residue, rate `1/p`, dihedral orbits of `8` (§128) | chance (fair darts) |
+| odd accidents at `3` | the shear coefficient `2(N − 1) ≡ 0 mod 3` for `N ≡ 1 mod 3` (§134) | structural, through a constant of the formula |
+| archimedean | the collapsed diagonal `Φ_N(ζ₈, …) = −2^{4N}c_N` (§126), the product formula (§100) | no accident: sizes spent on odd primes |
+
+So the 2-adic accidents are *not* chance: the floor and the skeleton are read off the configuration's tree, and even the dart is an orientation bit. The
+odd accidents *are* chance except where the formula's own constants carry an odd prime. The common thread at all places is the same: a sum of chord
+products cancels when the digit windows of its terms coincide, and the digit windows are the configuration's residues modulo `2^j`, `p`, or `3`.
+
+**What is not explained** `[D]`. Why the shape-determined cancellation of a seed stops at a fixed fraction of a turn ((S): `v(S₁) ≤ E_min + n` for seven
+points, equality on three Galois classes at `64`, `16` to spare at `128`, a second-order cancellation in the chord deviations at the maximum, §124); why the
+lift part is at most one turn ((U), the peer's tie chain, §§119, 121, 125); and nonvanishing uniformly in `N` (§126, Laurent made effective is not available).
+The mechanism says *what* an accident is, a coincidence of windows, and *where* its depth comes from, the two trees; the bound would have to say that two
+trees of `N` points on a `2^M`-clock cannot coincide across more than a turn of windows, and that is the statement the prize is about. The prize is not
+proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
