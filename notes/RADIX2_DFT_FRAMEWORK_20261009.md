@@ -2491,5 +2491,66 @@ right angle, i.e. that the norm product is rarely a square and, when it is, the 
 quantity, the angle: `θ` is the exponential of `s`; the helix angle is the Pontryagin dual of `θ`; and `φ` is the angle between the two
 projections of the configuration, cosine world and sine world, whose cosine is the certificate. **The prize is not proved.**
 
+## 57. The square class with the full second vector: the shear, the finite shadow of the accident, and data sharper than Hensel `[P]` / `[T]` harness `o026gw` / `[M]` / `[X]`
+
+**The shear.** The certificate does not pair `q_1` with `q_2`; it pairs it with `q̃_2 = q_2 + (N − 1)q_1`, the second Pell coordinate pushed
+along the first (§47, `G = 2u⟨q_1, q̃_2⟩`). In the fold plane this is a shear. A shear leaves the determinant alone, so the opposite leg of §54 is
+unchanged, `det(q_1, q̃_2) = det(q_1, q_2)`, and it moves only the adjacent leg, `T̃ = ⟨q_1, q̃_2⟩ = ⟨q_1, q_2⟩ + (N − 1)N(q_1)`. Once the triangle is
+drawn for the right pair the certificate *is* the adjacent leg and nothing else: `v(G) = n + v(T̃)` on every configuration `[P]`/`[T]`
+(`o026gw` claim 1, all `2816` five- and seven-point configurations at level `32`, `300` random ones at level `64`). The "regular / exceptional
+regime" of §25 claim 4 and §47 was the shadow of the shear: it compared the trace with a constant term that belongs inside the same inner
+product. `[X]` on §47's sentence "the exceptional regime … is where the constant term is shallower than the trace and sets `v(G)` instead" and on
+`o026gv`'s "in the exceptional regime `v(G) < n + v(T)`": the two terms can also tie and cancel, making the certificate *deeper* than either;
+`(5, 13, 45, 61, 85, 117, 121)` at level `64` has `v(G) = 220` while `n + v(⟨q_1, q_2⟩) = w + 108`. With `q̃_2` there is no case split, and
+§49's dichotomy is to be read with `M̃ = −N(q_1)N(q̃_2)/ζ_{n/2}`, the tie `w̃ = v(q_1) + v(q̃_2)` and the excess `v(G) − n − w̃`. For `N = 3`,
+`Q_2 = −2Q_1` (§36) gives `q̃_2 = 0` and `G ≡ 0` `[P]`/`[T]` (claim 6, all `448` three-point configurations at level `32`): below five points the
+certificate is empty, which is why the committees of the energy are committees of five.
+
+**The square class is the finite shadow of the accident** `[P]`. In the fold plane the perpendicular to `q_1` is `ζ_n q_1`: in channels
+`(A, B) ↦ (ζ_{n/2}B, A)` and `⟨q_1, ζ_n q_1⟩ = A·ζ_{n/2}B − ζ_{n/2}B·A = 0`, an identity. The certificate vanishes exactly when `q̃_2` is a
+`K`-multiple of that perpendicular (`K = Q(ζ_{n/2})`). Now `N(ζ_n) = ζ_n·(−ζ_n) = −ζ_{n/2}`, so
+
+`M̃ = N(q_1)N(q̃_2)/N(ζ_n) = N(q̃_2·σq_1/ζ_n)`,
+
+and `M̃` is a square in `K` iff `N(q̃_2) ≡ N(ζ_n q_1)` modulo squares: iff `q̃_2` has the *same norm class* as the perpendicular. A `K`-multiple has
+the same norm class, so the square condition is the accident read in the finite group `K^×/K^{×2}`, of order `2^{n/4+2}`: the mod-squares
+shadow of a right angle. Hensel's bound (§49) then says in words: **a configuration whose shadow misses the right angle stays at least one
+turn away from it.** The shadow is a finite invariant of the configuration, and the hard case is the configurations whose shadow lands on
+the right angle.
+
+**Hilbert 90 in the square case** `[P]`. If `M̃ = y²` with `y ∈ K` (a `2`-adic root), then `Z = q̃_2σq_1/ζ_n` has norm `y²`, so `Z = y·ρ` with `ρ` of
+norm one: a scalar times a rotation of the fold plane, `ρ = ω/σω` by Hilbert 90 (one may take `ω = y + Z`). The channels of `Z` are the
+channels of `q̃_2σq_1 = T̃ + ζ_n·det` divided by `ζ_n`, i.e. `(det, T̃/ζ_{n/2})`: the certificate is the *odd* channel of `Z`, the sine, and the
+anti-certificate its cosine. With `ρ = c + sζ_n`, `c² − ζ_{n/2}s² = 1`: `det = yc`, `T̃ = ζ_{n/2}·y·s`, and since `v(y) = w̃`,
+
+*the excess over the tie in the square case is exactly the depth of the sine of the rotation `ρ`.*
+
+A deep sine is a rotation close to `±1` (the cosine then sits within one turn of `±1` on the other side, since `c − 1` and `c + 1` differ by `2`):
+the normalised cross-product of the two Pell coordinates is almost in `K`, almost fixed by the half turn. This is §49's root-approximation
+question restated without the root: *how close to the identity can the rotation `q̃_2σq_1/(ζ_n√M̃)` come*, over the admissible family.
+
+**The data, sharper than Hensel** `[T]`/`[M]` (`o026gw` claims 2–4). Level `32`, every admissible configuration: five points (`1792`) split
+`256 : 512 : 1024` into excess `4`, `20`, `28` over the tie, the first two with `M̃` a non-square, the last with `M̃` a square; seven points (`1024`):
+all non-square, all excess `4`. Level `64`, `150` random configurations of each size: five points non-square at excess `4, 20, 28, 36, 44, 52`,
+square at `60, 68`; seven points non-square at `0, 4, 12, 20, 28, 36, 44, 52`, square at `60, 68, 76`. Three regularities beyond the theorem:
+- **square iff excess `≥ n − 4`** in every checked case; non-squares stop at `n − 12` although Hensel allows `n` `[M]`. In `K`-units the boundary is
+  depth `2e − 2`; the lifting step there passes through depth `2e − 1`, where the two competing units cancel *because the residue field is `F_2`*
+  (every unit is `≡ 1`), so the boundary case is decided by the second digit, and in the data that digit always lands on the square side.
+  The mechanism is not proved.
+- **every tie excess is four times an odd number**: the `K`-depth of the cotangent `T̃/det` of the fold-plane angle is odd `[T]`. The tie fails
+  only with excess `0`.
+- **five points: `w̃ + excess = 20 + E`** exactly, `E` the energy of the five points, on all `1792` configurations at `32` and the `150` at `64` `[T]`.
+  This is the five-point lemma `v(G) = 4N + n + E` (§19) read on the triangle: **the depth of the Pell coordinates and the Pythagorean
+  cancellation are complementary**, shallow coordinates cancel deeply and deep coordinates hardly at all, the sum fixed by the energy. The
+  tie excess can be `68` while the excess over the energy is `0`: the two excesses are different quantities, and the census of toolkit §40
+  measures the second.
+
+**What this does to the missing theorem** `[D]`. In this language the target `v(G) ≤ 4N + n + E_min + c` reads `w̃ + excess ≤ 4N + E_min + c`.
+Hensel caps the excess at one turn when the shadow misses; the leading forms of §36 govern `w̃` (`v(Q_1) = 2N + 2ν*` with tie exceptions);
+for five points the two are exactly complementary. What is missing is the coupling that makes them trade off for seven points and more, and
+the behaviour of the sine of `ρ` when the shadow lands on the right angle. Both are now statements about one rotation of the fold plane.
+
+The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
