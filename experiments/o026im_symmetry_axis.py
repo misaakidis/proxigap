@@ -95,10 +95,6 @@ def chars(f):
 
 
 # (1)
-M = 2 ** 40
-x, s, pw = 4, 0, 4
-for j in range(1, 60):
-    s = (s + (-1) ** (j + 1) * (pw // j if j & (j - 1) == 0 or True else 0)) if False else s
 # exact rational partial sums of log(1+4) = sum (-1)^{j+1} 4^j / j, valuation stabilises at 2
 acc = Fr(0)
 for j in range(1, 40):
