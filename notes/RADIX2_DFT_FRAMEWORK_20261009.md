@@ -4280,5 +4280,47 @@ eight of the square acting on angles, the invariant is the glued wave, and the o
 accepts only as a similarity through its conjugation. That refusal is the asymmetry between certificate and anti-certificate, tie and no-tie, and it
 is the plane's `−1` once more (§65, §91). The prize is not proved.
 
+## 97. Is this the Riemann hypothesis? The symmetry axis in both absolute values, base 5, no zeros in the tower, and positivity as what the prize replaces `[P]` / `[T]` harness `o026im` / `[D]`
+
+**A correction first.** The functional equation is the symmetry, a theorem; the Riemann hypothesis is the claim that the *zeros* sit on the
+symmetry axis `Re s = ½`. The base `e` enters through the Gamma factor, the archimedean place's share of the symmetry, not through a symmetry of
+exp and log. So the question "does our accident zone sit on the axis" splits into three: what is the axis and its base in the 2-adic face, what
+sits on it, and what plays the role of the zeros. `[D]`
+
+**The 2-adic base is 5, not 2** `[P]` (claim 1). Section 42 argued that `2` is the `e` of the fold as time (Artin–Hasse). For the exp/log *symmetry* the
+base is different: Iwasawa's variable for the prime `2` is `T = 5^s − 1`, because `5 = 1 + 4` is the topological generator of the units `1 + 4Z₂`
+(`v₂(log 5) = 2`, and the powers of `5` exhaust the residues `1 mod 4` at every level), so `5^s = exp(s log 5)` is the 2-adic exponential in its
+natural base. And `5` is the generator of the chiral Galois group `⟨5⟩` of §§57, 93: the chirality `k ≡ 1 mod 4` and the base of the 2-adic
+symmetry are one fact. The two faces of the functional equation have two bases, `e` and `5`, and the fold's `2` is the step between octaves, not
+the base of either exponential.
+
+**What sits on the axis: the DFT of a character** `[P]` (claim 2). The Gauss sum `τ(χ) = Σ_a χ(a) ζ_f^a`, the root number of the functional equation
+and the DFT of the harmonic `χ`, satisfies `τ(χ)τ(χ̄) = f` exactly, so `|τ| = √f` archimedean **and** `v(τ) = v(f)/2` 2-adic: it sits on the half-axis in
+both absolute values, for every harmonic at every octave (`f = 16, 32, 64`). This is the Riemann hypothesis for the simplest exponential sum, a
+Weil number of weight one, and the peer's §95 gives its phase on the circle. The cyclotomic orbits of §93 therefore do lie "on the axis" in the
+sense the user asked, but only their DFT does: the individual conjugates `1 − ζ^a` have varying sizes (§90), and so does the certificate.
+
+**What plays the role of the zeros: nothing** `[T]`/`[P]` (claim 3). The 2-adic L-functions of the even harmonics of the 2-power tower have **constant
+depth across all octaves of `s`**: `v(L₂(1 − k, χ)) = v(−B_{k,χ}/k)` is `4` at `f = 16` and `12` at `f = 32` for every even primitive `χ` and every even
+`k ≤ 32`. There are no zeros to place on an axis; the Iwasawa series of this tower are units up to a constant, which is the analytic face of
+Weber's theorem that the class numbers of `Q(ζ_{2^m})` are all odd (via the 2-adic class number formula). The only singularity in the whole tower is
+the pole of `ζ₂` itself at `s = 1`, `v₂(ζ₂(1 − k)) = −1 − v₂(k)`: the trivial harmonic, the hole. So in the 2-power cyclotomic world the
+Riemann-hypothesis question is vacuous, and the depth of every 2-adic L-value is flat across octaves: the "accidents across octaves and harmonics"
+the user asked about do not exist on the L-function side at all.
+
+**What the prize is instead: positivity** `[D]`/`[T]` (claim 4). Weil's criterion says the Riemann hypothesis is equivalent to the *positivity* of a
+quadratic form, and archimedean Gram determinants are sums of squares that cannot cancel. The fold plane has no such positivity: by the peer's
+§94 every Cauchy–Binet term of the moment determinant `D₅` is minus a fold-plane norm `N_{L/K}(Vand(η_S))`, and the norm form `T² − dD²` of §96
+is not positive because the plane's `−1` is `d`, so norms cancel and the cancellation is the accident. The archimedean face of the *same*
+21-term sum confirms that it is not a Gram determinant either: on forty seven-point configurations at level `64` the terms had mixed signs
+(`7` to `21` positive of `21`) and cancelled by under `3` bits in `39` cases, `8.4` bits in one, while the 2-adic skeleton excess was `16` in all forty.
+The two faces of the moment determinant are unrelated in size, as the product formula promises only for norms. **The statement that replaces
+the Riemann hypothesis in the fold plane is not "zeros on an axis" but "bounded cancellation": the sum of fold-plane norms over the committees
+loses at most a constant plus the energy**, an effective positivity in a plane whose `−1` is not `−1`.
+
+**Reading.** Base `e` becomes base `5`; the DFT of each harmonic sits exactly on the half-axis in both absolute values; the L-functions of the tower
+have no zeros and flat depth across octaves; and the prize's content is the positivity Weil's criterion would give for free archimedeanly and the
+fold plane withholds. The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
