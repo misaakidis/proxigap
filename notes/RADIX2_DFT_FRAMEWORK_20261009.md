@@ -2906,12 +2906,12 @@ unit `1 − dt²` has an odd digit at `2m + 1`, which no square can remove below
 The `−πY²` of the form is what plants the odd digit immediately after the even one: the odd channel is detected one digit after its square. At
 `m = 0` the quantity `1 − t²` is not a unit, which is why a tie never has excess `0` (§57: tie excess `≥ 4`). At `m = e − 1` the two competing terms
 have the same valuation `2e − 1` and cancel (both residues are `1`), so the chain runs on to `2e` or beyond: square, or the unramified class; at
-`m ≥ e` Hensel gives a square. Hence `[P]`/`[T]` (claim 2, all `1792` five- and `1024` seven-point configurations at level `32`, `200` at `64`):
+`m ≥ e` Hensel gives a square `[X]` (wrong at `m = e`: there `1 − dt² = 1 + 4w` with `w` a unit, Artin–Schreier, the *unramified* class, not a square; Hensel needs `m ≥ e + 1`; `m = e` is excluded by the parity law of §66; found by the peer session's direct check at levels `32`, `64`, `128`). Hence `[P]`/`[T]` (claim 2, all `1792` five- and `1024` seven-point configurations at level `32`, `200` at `64`):
 
 *ramified ⇔ excess ≤ n − 12 (with `excess = 2(δ − 1)`), square ⇔ excess ≥ n − 4, and the unramified class never occurs.*
 
 This is §57's observation "square iff excess `≥ n − 4`, non-squares stop at `n − 12`" turned into a theorem except for the boundary `m = e − 1`,
-where the data say square and the unramified class is never seen `[T]`. The "`4·odd`" law of §57 (`m` odd) is a further fact not explained here.
+where the data say square and the unramified class is never seen `[T]`. The "`4·odd`" law of §57 (`m` odd) is a further fact not explained here `[X]` (overstated: without the `4·odd` law the case `m = e`, excess exactly `n`, would be the unramified class; the law is proved in §66 and closes it).
 
 **The tree of square classes** `[T]` (claim 3). `K^×/K^{×2}` is an `F_2`-vector space with the valuation parity, one generator `1 + π^k` per odd
 `k < 2e`, and one unramified generator; the Hensel chain reads a class off as a vector, multiplicatively. The class of the plane's `−1`, `−d`, is the
@@ -2923,6 +2923,47 @@ beyond one turn is a complete collision (same class), where the hyperbola meets 
 **What this leaves** `[D]`. In the two-vector picture the missing theorem is now exactly: *bound the collision depth of the square classes of
 `N(q̃_2)` and `N(ζ_nq_1)`, and in the split case bound the sine of the rotation.* Both norms are explicit; the five-point lemma says their
 collision depth plus the Pell depth `w̃` is `20 + E` (§57); the committee expansion (§58) says every `N` is a sum over such five-point pairs.
+
+The prize is not proved.
+
+## 66. The `4·odd` law proved by complex conjugation: `v(G) ≡ 4 mod 8`, odd Pell norms, and the unramified class excluded `[P]` / `[T]` harness `o026hf`
+
+**Correction to §65** `[X]`. "At `m ≥ e` Hensel gives a square" is wrong at `m = e`: there `1 − dt² = 1 + 4w` with `w` a unit, which is the
+unramified class (Artin–Schreier `x² + x + 1` is irreducible over `F_2`), not a square; Hensel needs `m ≥ e + 1`. So §65 proved the dichotomy only
+with the case `m = e` (excess exactly `n`) left to the `4·odd` law, which it listed as unexplained. The law is proved here, and it closes that case.
+(The error was found by the peer session, who checked `1 − dπ^{2e}` directly at levels `32`, `64`, `128`.)
+
+**The mechanism: complex conjugation reads valuation parity.** Let `κ` be complex conjugation, `ζ ↦ ζ^{−1}`, and `K⁺` the real subfield of
+`K = Q_2(ζ_{n/2})`. `K/K⁺` is totally ramified of degree `2`, so **real elements have even `K`-valuation**, and `1 + ζ_{n/2}^{−1}` has `K`-valuation `1`.
+Hence the lemma `[P]`: *if `κx = ζ_{n/2}^j·x` then `v_K(x) ≡ j mod 2`* (for `j` even, `x = ζ^{−j/2}y` with `y` real; for `j` odd, `x = ζ^a(1 + ζ^{−1})y`). The
+exponent of the conjugation eigenvalue is the valuation parity: **conjugation is the parity of the fold.**
+
+**The eigenvalues of the certificate's parts** `[P]`/`[T]` (claim 1). The Pell coordinates are symmetric functions of the real coordinates
+`η_i = x_i + 1/x_i`, so `κQ_j = Q_j` and `κq_j = ζ_n q_j` for `q_j = Q_j/ζ`; and `κσ = σκ`. With `z = q̃_2·σq_1 = T + ζ_n D`: `κz = ζ_n q̃_2·(−ζ_n)σq_1 = −d·z`,
+so comparing channels,
+
+`κT = −d·T`, `κD = −d²·D`, `κN(q_j) = −d·N(q_j)`, `κM̃ = d⁴·M̃`, `d = ζ_{n/2}`.
+
+Now `−d = ζ_{n/2}^{1 + n/4}` has odd exponent and `−d² = ζ_{n/2}^{2 + n/4}` even (`n ≥ 8`). By the lemma: **`v_K(T)` is odd, `v_K(D)` is even, both Pell
+norms have odd `K`-valuation, and `v_K(M̃)` is even.** Checked exactly on all `2816` five- and seven-point configurations at level `32` and samples at
+`64`, `128` with `N = 5, 7, 9` (claim 3).
+
+**Consequences** `[P]`.
+- `v(G) = n + 4·v_K(T) ≡ 4 mod 8` for every admissible configuration: the certificate's depth is always `4` modulo `8`, sharpening `v(G) ≡ 0 mod 4`
+  (§25). The energy floor `4N + n + E_min` is also `≡ 4 mod 8` (`N` odd, energies `≡ 0 mod 8`), so **the excess over the floor is a multiple of `8`**,
+  as the census found (toolkit §40).
+- In a tie `m = v_K(T) − v_K(D)` is odd: the **`4·odd` law** of §57, `o026gw` claim 4, is a theorem.
+- `e = n/4` is even, so `m = e` is impossible: **the unramified class of `M̃` never occurs** (§65's observation, now proved), and the dichotomy of §65
+  reads: `m` odd `≤ e − 3` ⇒ ramified with `excess = 2(δ − 1) ≤ n − 12`; `m ≥ e + 1` ⇒ square with `excess ≥ n + 4`; the single remaining case is the
+  boundary `m = e − 1`, excess `n − 4`, square in all data `[T]`, decided by a digit cancellation that this argument does not reach.
+- The odd `K`-valuation of the Pell norms is the parity law of §36 (`v(Q_1) = 2N + 2ν*` with `ν*` even) read through conjugation.
+
+**Reading** `[D]`. Conjugation `x ↦ 1/x` is the reflection of the circle; the quarter turn `τ` fixes `K` and conjugation acts on `K` as the half
+turn of `K/K⁺`. The certificate is odd under the composite because it is a trace across the half turn `σ` of a product of two conjugation-eigen
+vectors: its eigenvalue `−d` is the plane's `−1`, an odd power of `ζ_{n/2}`, hence odd valuation; the anti-certificate carries `−d²`, even. The
+`4·odd` law is the statement that **the certificate and the anti-certificate sit on opposite rungs of the parity ladder of `K/K⁺`**: the right
+triangle of §54 has one leg of odd and one of even `K`-depth, always, which is why their tie (excess `0`) never happens and why the two legs can
+never be exchanged by the quarter turn without the plane's `−1`.
 
 The prize is not proved.
 

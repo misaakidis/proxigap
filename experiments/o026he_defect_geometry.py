@@ -9,7 +9,8 @@ Claims.
           v(2 pi^m) = e + m > 2m + 1.  An odd digit below 2e is the defect (O'Meara 63:2).  Checked on random t at levels 32, 64 (every case with m >= 1,
           m < e - 1 gives delta = 2m + 1; m = 0 is excluded because 1 - t^2 is then not a unit, which is why a tie always has excess >= 4).
   (2) [P]/[T] hence in the tie case: 1 <= m < e - 1 (excess 4 <= exc <= n - 12) => M~ is a non-square with K(sqrt M~)/K ramified of defect delta = 2m + 1,
-          i.e. excess = 2(delta - 1) (the formula of o026hd / section 64, reproduced independently); m >= e (excess >= n) => M~ a square (Hensel);
+          i.e. excess = 2(delta - 1) (the formula of o026hd / section 64, reproduced independently); m >= e + 1 (excess >= n + 4) => M~ a square (Hensel;
+          correction: at m = e the unit is 1 + 4w with w a unit, Artin-Schreier, unramified and not a square; m = e is excluded by the parity law of o026hf);
           m = e - 1 (excess n - 4) is the boundary, where the two competing units cancel and the data say square.  Checked on all 1792 five-point and
           1024 seven-point configurations at level 32 and 100 + 100 at level 64: ramified <=> excess <= n - 12, square <=> excess >= n - 4, the
           unramified class never occurs, and excess = 2(delta - 1) in every ramified case.
