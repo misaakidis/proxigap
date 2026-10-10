@@ -5273,5 +5273,44 @@ chord polynomials `(1 + x + … + x^{m−1})^{2^v}` in `F₂[x]/(x^{2n} + 1)`, a
 §113's alignment: `u = 0` when the skeleton is byte-aligned, and otherwise a half-byte of padding plus a dart that §119 bounds by one turn per lift.
 The prize is not proved.
 
+## 120. The lift cube of a class set is within one turn, exhaustively, and a content event needs the fold-zero plus a parity: the two halves of the seed bound at level 64 `[T]` / `[D]` harness `o026jj`
+
+**Intuition.** Sections 115–118 split the seed bound into a skeleton half, a class-set invariant read from the Vandermonde sum, and a unit half
+carried by the lifts. This section measures both halves over *every* seven-point class set and *every* lift at level `64`, `1,464,320` certificates,
+and over nine points with all `512` lifts on `300` class sets. The lift cube never spans more than one turn, and spans exactly one turn only on the
+peer's orbit; and the content event that makes a skeleton deep happens only when the fold is an exact zero *and* a parity is even. `[D]`
+
+**The lift cube is within one turn** `[T]` (claim 1). The spread `max_l v(G(l)) − min_l v(G(l))` over the `128` lifts of a class set is
+
+    0 on 10,992 class sets,  8 on 96,  16 on 192,  24 on 144,  64 on the 16 class sets of the orbit a·(1, 5, 9, 17, 33, 37, 49),
+
+nothing between `32` and `56`, nothing above a turn. A single lift (one bit flip) moves the depth by `0, 8, 16, 24, 32, 48, 56` or `64`, never more
+(`5,124,608` adjacent pairs; `512` moves of a full turn, all on the orbit). Spread needs a maximal excess of at least `56` and grows with it,
+`(8, 56), (16, 64), (24, 72), (64, 112)`: the one-turn spread does not appear at excess `80` or `96`, only at `112`. By quarter-turn pairs: class sets with
+`0` or `1` pair have spread `0` always; two pairs give `0, 8, 16, 24`; three pairs give `0, 8, 24, 64`. For the unit part, at the shallowest and deepest
+lift: `u = (0, 0)` on `10,480` class sets, `(4, 4)` on `256`, `(12, 12)` on `256`, and `(4, 12), (4, 20), (4, 28), (4, 68)` on `96, 192, 144, 16`: **wherever the lifts
+move the depth, the shallowest lift has `u = 4` exactly**, the half-byte padding of §113, and the lifts add `8` to `64` on top. Nine points: spread `0` on
+all `300` class sets with all `512` lifts. The peer's statement (§119) "the lifts are a one-turn correction to a class-set depth" is therefore
+exhaustively true at level `64`, sharp, and attained only on the orbit, where §110 identified the tie as an orientation parity.
+
+**A content event needs the fold-zero and a parity** `[T]` (claim 2). Over all `11,440` class sets, the content event of §118 (the content-one parity
+polynomials of `S₁` summing to zero mod `2`) occurs in
+
+    0 of 1,024 class sets with no quarter-turn pair,   0 of 5,376 with one,   768 of 4,480 with two,   416 of 560 with three.
+
+The peer's fold-zero (§116: two or more pairs make the fold an exact zero) is *necessary*: no event without it. It is not sufficient. Every event has
+an even number of content-one committees (the tier law of §79 in `F₂[t]`: an odd count cannot cancel). With three pairs the event is **exactly** that
+parity (`416` even, all events; `144` odd, none). With two pairs it also requires the two pairs to share a class mod `8` (no event among the `2,560`
+with different classes, the peer's same-class pairing of §110 at the class-set level), and then the mod-`8` class sizes decide: `(1, 6)` always
+(`384/384`), `(2, 5)` in `384` of `1,408`. The carry positions after an event are `0, 4, 8` for two pairs and `4, 12, 20, 24, 28` for three: the deeper
+exact zero (`G₁ = 0` after folding three pairs, against `G₃ = 0` for two) gives the deeper carry, as the peer predicted.
+
+**Reading** `[D]`. At level `64` both halves of the seed bound are now exhaustive facts. Skeleton half: the deep skeletons are content events, which
+need the fold to vanish exactly *and* the content-one committee count to be even, and then sit at turn completion plus a carry of at most `28`.
+Unit half: the lifts move the depth by at most one turn, exactly one on the orbit, and always starting from the half-byte padding `u = 4`. The
+statement to prove for all levels is the conjunction: *a content event requires an exact fold-zero of even content-one multiplicity, its carry is
+bounded, and the lift cube spans at most a turn*. Each clause is finite in `F₂[t]` at a given level, and the dilation Frobenius (§107) carries the
+first two up the tower; the last is the peer's affine lift law (§§111, 119). The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
