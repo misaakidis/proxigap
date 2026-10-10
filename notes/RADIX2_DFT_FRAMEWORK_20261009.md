@@ -4626,5 +4626,117 @@ cap that one octave dissolves; and the way to prove it is not through pairs of c
 cancellation depth `b` of §103 is a tree invariant, and the proof must read it off the tree as the peer's enumeration does, not off any two
 members. The prize is not proved.
 
+## 105. Harmonics and depth on one axis: the depth is whole turns plus a position on the clock, and the position is a characteristic-2 multiplicity `[P]` / `[T]` harness `o026iu` / `[D]`
+
+**Intuition.** Put the harmonics and the depth on the same plot. The horizontal axis is the position on the clock, `0 … n − 1`, a string of
+binary digits; the vertical axis is depth in turns. The harmonics are bars: at corner `e` the bar is the `2`-content of the wound count `c_e`.
+The chord expansion `G = Σ_j b_j π^j` of §28 is a cloud of dots at `(j, v_2(b_j) + j/n)`, and the lowest dot is the certificate's depth. What the
+plot shows is that **the depth is a number of whole turns plus a position on the clock**: the turns are the gcd of the bars, read off the
+harmonics alone, and the sub-turn part is a *position*, a set of octaves. "Mod powers of `2` is the position of the binary digit" is exact: the
+fractional turn of the certificate is a bit pattern on the harmonic axis. `[D]`
+
+**The identity** `[P]` (claim 1). Let `m = min_e v_2(c_e)` be the content (the wound signal of §0 is half-turn symmetric modulo `2^m`), `H = G/2^m`,
+and `j* = ord_{x=1}(H mod 2)` the multiplicity of `x = 1` in `H` reduced into `F_2[x]/(x + 1)^n = Z[ζ_{2n}]/2`, where every `2`-power root of unity is
+`1`. Then
+
+    v(G) = n·m + j*,   0 ≤ j* < n.
+
+Proof: `π^n = 2·unit`, so `v(H) < n` for a primitive `H`, and below one turn the `π`-adic valuation is computed in the residue ring. The Hasse
+derivative of order `j` at `1` is `Σ_e h_e C(e, j)`, and by Lucas `C(e, j)` is odd iff the bits of `j` lie in `e`: `j*` is the least `j` whose
+superset-sum parity `Σ_{e ⊇ j} h_e` is odd, the lowest monomial of the algebraic normal form of the parity pattern in the weight `Σ_{b ∈ j} 2^b`.
+In the chord-product basis of §28 the leading parity term of `H` is the product of the chords `ζ^{2^b} − 1` over the octaves `b` in `j*`, of depth
+`j*`. Checked on `420` random configurations at levels `32`, `64`, `128` (seven and nine points), with the multiplicity computed both by the
+Möbius transform and by division in `F_2[x]`.
+
+**The digit rule from the harmonic side** `[T]` (claim 2). `j* ≡ 4 (mod 8)` on all `420`: the bit pattern of `j*` always contains octave `2` and never
+octaves `0` or `1`. The leading parity term never uses the chords of the two finest clocks. This is the digit selection rule of the fold plane
+(§57, §64) seen from the wound counts.
+
+**The excess is an odometer** `[T]` (claim 3). `excess = (n·m − floor) + j*`. Level `64`, seven points: excess `0` is content `2` with `j* = 28` or
+`36` (the floor is `2` turns plus `28` or `36`); excess `8, 16, 24` keep the content and move `j*` up by `8`; at `j* = 60` the next step carries,
+`j* → 4` and the content gains a turn. Named: `(1, 37, 85, 93, 113, 117, 121) = (2 turns, 28)`, `(1, 5, 13, 21, 29, 45, 61) = (3, 12)`,
+`(21, 45, 61, 69, 77, 97, 101) = (3, 28)`, and the deepest tail configuration of §94, `(1, 9, 17, 49, 69, 97, 101) = (4, 36)`: four turns of
+content against a floor of `2.8` turns. **The tail beyond one turn is a content event**: the wound signal is half-turn symmetric one bit deeper
+than the floor allows, and the position only fills in the rest of the turn.
+
+**The floor is characteristic `2`** `[P]` (claim 4). In `F_2[x]`, `x^d + 1 = (x^{d'} + 1)^{2^v}` with `d = 2^v d'`, `d'` odd, and the odd-length
+geometric sum is a unit at `1`, so `ord_{x=1} ∏_{a<b} (x^{k_a} + x^{k_b}) = Σ 2^{v_2(k_a − k_b)} = E(S)`: **the energy is the multiplicity of `x = 1`
+in the Vandermonde reduced mod `2`.** Each spectator factor `x^{−2} − x^2` is `(x + 1)^4` up to a unit, which is the `4` per point. The five-point
+certificate has `v(G_5) = n + 20 + E(S)` exactly on the sample (the odd tier of §79), one turn of content plus a multiplicity. So the whole floor
+`4N + n + E_min` is one turn of content plus a characteristic-`2` multiplicity of the committee expansion's terms.
+
+**Above the birth level everything is mod `2`** `[D]`/`[T]` (claim 5). By level independence (toolkit §42) `v(G) − n` is constant up the tower while
+`2n` doubles, so a few octaves above birth the content is `1` and the excess is
+
+    excess = ord_{x=1}((G/2) mod 2) − 4N − E_min.
+
+Checked: `(1, 37, 85, 93, 113, 117, 121)` at level `128` has `v(G) = 220 = 128 + 92`, content `1`. The prize's depth bound at such a level is
+therefore a statement in `F_2[x]`: *some Hasse derivative of the parity polynomial `H mod 2` at `x = 1` of order at most `4N + E_min + n + c` is
+nonzero*, equivalently *some set `J` of octaves with `Σ_{b ∈ J} 2^b ≤ 4N + E_min + n + c` has an odd number of odd `h_e` among the harmonics
+`e ⊇ J`*. What this buys: the units, defects and logarithms of the fold plane disappear from the statement, which is about a Boolean function on
+the bit positions of the clock; the committee expansion gives `h_e mod 2` as a parity sum of characteristic-`2` products, and the cancellation
+that makes the excess is a parity cancellation among committees. What it costs: the wound counts are needed modulo `4`, not `2`, since
+`h_e = c_e/2`, and the tie theory of §64 and §79 is encoded in those parities, not removed. It is a reformulation, not a bound. **The prize is not
+proved.**
+
+## 106. The constants and the prize prime: Euler's identity is the clock's relation, reciprocity and the product formula are the bridges, and the polar form across mod bases `[P]` / `[T]` harness `o026iv` / `[D]`
+
+**Intuition.** Euler's identity `e^{iπ} + 1 = 0` is the defining relation `x^n + 1 = 0` of the clock ring, read at the half turn, and the only vanishing
+sum in the `2`-power tower (§24); an accident is this relation holding one bit deeper than it should. Each of `e, i, π, 1, 0, 2, ∞` is a feature of
+the smooth circle with a reading as a depth at `2` and as a residue at the prize prime `p`, and the prime is where the circle is a finite cyclic
+group that sees sizes and depths only through the product formula. The link between mod, fold, exp and log is one sentence: **the fold is
+squaring, squaring is de Moivre, de Moivre is a shift of the angle's binary digits; "mod" is the angle's half of the shift (the top digit is
+lost) and depth is the modulus's half (a digit is gained).** `[D]`
+
+**The dictionary** `[P]` classical / `[D]`.
+
+| constant | smooth circle (`∞`) | chord basis at `2` | prize prime `p` |
+|---|---|---|---|
+| `1` | the hole, the trivial harmonic, the modulus of every harmonic | chord `ζ^0 − 1 = 0`, depth `∞` | the trivial character; the product formula's right-hand side |
+| `0` | `e^{iπ} + 1 = 0`, the half-turn relation | the series over all rungs sums to `0` (§46) | `G(ω^j) = 0`, the collision |
+| `e` | base of `exp`, `e^{iθ} = Σ (iθ)^j/j!` | no `2`-adic `exp` of `π` (one chord is `1/n` turn, `exp` needs more than a turn); the base is `1 + π = ζ` and the series is binomial, `(1 + π)^x = Σ C(x, j) π^j` (Mahler) | the primitive root `g`, `ω = g^{(p−1)/2n}`, discrete exp and log |
+| `i` | the quarter turn | chord `i − 1` of depth half a turn, `(1 + i)^2 = 2i`; chirality is its sign | `√−1 ∈ F_p`; `G(iω) = −G(ω)` |
+| `π` | the period `2πi`, kernel of `exp` | the uniformiser `π = ζ − 1`, one chord = one digit; the `2`-adic `2πi` is the log of the solenoid point, at `∞` only (§29) | the Gauss sum: `τ² = ±p` is the discrete `Γ(1/2)² = π` (§74) |
+| `2` | the diameter `1 − e^{iπ} = 2`, the longest chord | one turn: `2 = π^n·unit`; the product of the `n` odd chords is `2` at both places | the fold sign `(2/p)` by `p mod 8` |
+| `∞` | the archimedean place, all octaves at once | the solenoid; the depth of the hole | the tower is cut at octave `v_2(p − 1)` (§100) |
+
+The two bases of §105 are connected by the `e` row: harmonic `ζ^e = (1 + π)^e`, so the change of basis is Pascal, and mod `2` Pascal is
+Sierpiński (Lucas); in the smooth world the same change is the Taylor series of `exp` with `1/j!` replaced by `C(e, j)`. The small-angle chart
+`sin x ≈ x` is where the two agree: the one-step chord has length `≈ π/n` and depth exactly `1/n` turn. At `p` the two bases coincide (`ω − 1` is a
+unit, Pascal is invertible); at `2` all frequencies collapse to `1` and only the chord basis sees anything.
+
+**Bridge 1: reciprocity** `[P]` (claim 1). The fold sign `(2/a)^m` of §95 at rate `a = p` is the Legendre symbol `(2^m/p)` (`15` primes, `m ≤ 6`),
+and the Landsberg–Schaar identity `(1/√p) Σ_{x mod p} e(x² 2^m/p) = (e^{iπ/4}/√2^{m+1}) Σ_{x mod 2^{m+1}} e(−x² p/2^{m+2})` holds, its clock side
+being `G(−p, 2^{m+2})/2` in the closed form of §95; the constant is the hole `ζ_8`. The per-rung sign of the smooth proof *is* the quadratic
+character of the prize prime. `τ(χ_2)² = p` for `p ≡ 1 (mod 4)`: the Gauss sum is the discrete `√π`.
+
+**Bridge 2: the product formula** `[P]`/`[T]` (claims 2–3). `N(G) = ∏_σ σ(G)` is a nonzero integer and `v_2(N(G)) = v_π(G)` exactly: the chord
+depth is the number of `2`s in the integer norm (`11` certificates at levels `32`, `64`). Its odd primes are the snapshots of §28 where the
+certificate vanishes, in `F_{p^f}` with `f` the order of `p mod 2n`; `f = 1` is the prize's accident in `F_p`. Named at level `64`: `(17, 33, 45, 53, 57)`
+has odd part `257^8 (f = 1)·5023^8 (f = 4)`; `(13, 25, 73, 81, 85, 105, 109)` has `31^8·127^8·193^8·641^8` with `641 ≡ 1 (mod 128)` (`641`, the
+Euler factor of `2^{32} + 1`). **One essential accident costs `p^8`**: in `F_{257}` and `F_{641}` exactly `8` of the `64` odd frequencies `j` have
+`G(ω^j) = 0`, one orbit under `j ↦ −j` (reality) and `j ↦ j + n/2` (the quarter turn: `G(iζ) = −G(ζ)` because the wound counts sit on harmonics
+`≡ 2 (mod 4)`), `{±3, ±29} + 32Z` and `{±11, ±21} + 32Z`. Reality times the hole square. The budget of §100 in this arithmetic: level `64`, seven
+points, `≈ 390–400` bits of norm, `156–172` spent at `2`, and one `F_{641}` accident takes `8·log_2 641 ≈ 75` of the rest.
+
+**Polar form across mod bases** `[P]` (claim 4) / `[D]`. A nonzero number of the tower has three polar coordinates, `x = π^v · ζ^a · exp(ℓ)`: the
+modulus `v` (depth), the discrete angle `a` (the corner, killed by `log`), and the continuous angle `ℓ` (the log of the principal-unit part,
+which exists only beyond one turn, toolkit §71). Under the fold all three double, `v ↦ 2v`, `a ↦ 2a (mod 2n)`, `ℓ ↦ 2ℓ`: on the corner the top
+digit is lost (mod), on the log a digit is gained (depth). For a plain `2`-adic unit, `u = ±5^s` with `s = log u / log 5` (the base `5` of §97):
+`u mod 2^m` is equivalent to `(sign, s mod 2^{m−2})`, the discrete log base `5` mod `2^m` is the truncated `2`-adic log, and squaring doubles `s`
+(`m = 4 … 12`). **The angle's clock is two bits below the number's clock** because `v_2(log 5) = 2`: the two bits are the hole square, the sign is
+the half turn and the lost bit the quarter turn, the part of the circle `exp` cannot reach. On `μ_{2n} ⊂ F_p` the angle is the discrete log
+divided by `(p − 1)/2n`, a residue mod `2n` with no shift (`p = 257, 641, 97`): at the prime the polar form has no modulus at all, and the only
+event is angle = hole. Linear algebra: the matrix of multiplication by `Z = D + T̃ζ_n` on the fold plane has determinant the norm and trace `2D`,
+is diagonalised by the two-point DFT with twiddle `ζ_n` (eigenvalues `Z`, `κZ`), and squaring it is §101's wrap with the tangent doubling
+`t ↦ 2t/(1 + t²)` in the plane's `−1`. **One butterfly is one polar decomposition and the radix-`2` FFT of size `2^M` is `M` nested ones, one per
+rung, each in a quadratic extension of the one below, the twiddles of rung `j` carrying the `j`-th digit of every angle.** Galois time (toolkit
+§42, `excess_t = 2·excess_{t−1} + c`) is de Moivre on the modulus side with a carry from the two angles. `[D]`
+
+**Can the radix-`2^m` view help the proof?** `[D]`. It changes the statement, not yet the bound. §105 turns the depth bound at high levels into a
+parity statement in `F_2[x]`, the modulus half of the polar form; §106 says the discrete side (the prize prime) sees only the angle, and the
+budget between them is the product formula. The remaining content is the characteristic-`2` cancellation among committees, which the tie theory
+describes and does not bound. **The prize is not proved.**
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
