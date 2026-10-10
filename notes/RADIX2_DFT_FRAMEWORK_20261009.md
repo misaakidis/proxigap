@@ -6202,5 +6202,52 @@ is the ultrametric angle of `(T, D)` and `v(S₁) − 20 − E_min` is the cance
 
 with `u` the lift padding of §113. What is proved is every identity in it; what is open is the bound on the two cancellations. The prize is not proved.
 
+## 145. The glue, and intuitions: one object in two charts, the fold as the clock, the excess as the action, and where a proof would have to look `[T]` / `[D]` / `[C]` harness `o026ki`
+
+**The glue** `[T]` (claims 1, 2). The two faces of §144 are one number seen in two charts. On the configuration side the depth is the cancellation of the sine
+sum, `v(S₁) = 20 + E_min + skeleton`; in the fold plane it is the phase of one vector, `v(sin 2φ) = n + excess`. They are joined exactly by
+
+`v(G) − v(S₁) = n + 4(N − 5) + u`,
+
+one turn (the `2` of `sin 2φ`, the carry of §133), four ticks per spectator (the "ASCII" weights, §107), and the lift padding `u` (§113), for five, seven and nine
+points alike. The energy floor `n + 4N + E_min` and the Pell tie `w = v(q₁) + v(q̃₂)` are two zero points for the same depth, offset by a configuration-dependent
+amount (`−20` to `+32` observed), and the identity above is what reconciles the committee chart with the phase chart. `[D]`
+
+**Intuition 1: time domain and frequency domain.** The configuration is the time domain: a comb of angles, the certificate a signed sum of products of real
+sines, every sine's depth the reciprocal of its frequency's 2-adic size (§144), the floor the energy, the accident a cancellation among sines. The fold plane is
+the frequency domain: the certificate is one vector `(T, D)` in the plane with metric Minkowski-minus-a-digit (§135), its depth a phase, the accident the vector
+hugging an axis. Shift is modulation, the fold is aliasing (§142), and the Toeplitz matrix of the polygon's first moments carries the same cancellation (§142):
+the whole dictionary of Fourier analysis transfers, with the one change that positivity is lost because the plane's `−1` is `d`, one digit from `−1`.
+
+**Intuition 2: the fold is the clock, and the excess is the action.** Each fold doubles every frequency on the time side and adds exactly one turn to the phase on
+the frequency side (§§75, 144). Nothing else moves: the excess is the fold-time invariant, a constant of motion, and the content bound of the peer's §109 says it
+is at most one extra turn above what the floor's turns dictate. Read as mechanics: the certificate is an oscillator whose phase advances a turn per tick of fold
+time, whose levels are quantized in bytes with zero point half a byte (§135), and whose "action" is the excess. The seeds are the configurations whose next
+tick lands on an exact zero (§132); their phase is where the invariant is tested.
+
+**Intuition 3: an accident is a near-identity among sines at dyadic angles.** The exact identities are known and few: two disjoint antipodal pairs (§132), the
+classical vanishing sums. Everything else is a *near*-identity, a signed sum of sine products agreeing with zero to some number of binary digits, and the depth
+is that number. §136's mechanism says the digits agree exactly when the configuration's digit windows coincide across committees, and §139–140 say which
+windows: the dyadic profile, the parity pattern, the half-turn harmonic. The question the prize asks is how long a near-identity can be sustained by a set of
+`N` dyadic angles that is not an identity. The data say: through three quarters of the octaves for seven points (`3n/4 − 4`), more for nine (`19n/16`), plus at most
+one turn from the orientation bits.
+
+**Intuition 4: where the three quarters might come from** `[C]`. A seven-point word on the necklace has three antipodal pairs at most (§139, the deep orbit); each
+pair is one coincidence of the half-turn window; the dilation shows the depth scales with the level, so the fraction `3/4` is a fraction of *octaves agreed*. A
+guess with the right shape: a configuration of `N` points can make the digit windows of its committees agree through the octaves where it still has a free point to
+play against the pairs, and with `N = 7` and three pairs there is one free point, which fails at one octave in four. Nine points with four pairs and one free point
+give more. This is a conjecture about words, testable on the shape tables, not a theorem.
+
+**Intuition 5: what a proof would have to be** `[D]`. Not an estimate from the general theory, which is weaker by orders of magnitude (§§126, 143), and not a
+first-order expansion, which fails at the maximum (§124). It would have to be a statement about the Pascal digit windows of a weight-`N` word on a `2^M`-clock:
+that the signed sum of the `C(N,5)` products of geometric-series units (§143's `F₂` shadow) and its carries cannot vanish through more than a fixed fraction of
+the octaves unless the word is an identity. The right objects are the two trees (differences and sums) and the half-turn harmonic; the right tool is probably
+the Carathéodory–Toeplitz structure of §142 made 2-adic, where positivity becomes the even-block decomposition of §107 and the depth of the second hyperbolic
+plane is the quantity to bound. The prime `p` plays no part in this: it only truncates (§§100, 128).
+
+**What is settled and what is not** `[D]`. Settled: the formula (§143), the floor, the exact zeros, the symmetries, the fold law, the quantization, the two
+charts and their glue, the mechanism, and the census of all seven-point configurations at level `64` with the two lemmas (S), (U) exhaustive there and sampled at
+`128`. Not settled: the two lemmas as theorems, uniformity in `N`, and nonvanishing beyond the census. The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
