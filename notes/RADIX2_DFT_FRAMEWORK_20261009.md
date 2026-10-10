@@ -4096,5 +4096,56 @@ Write `λ(s) = Σ_{m odd} m^{−s} = (1 − 2^{−s}) ζ(s)` for the odd zeta. T
 
 **What this does and does not give.** It identifies the accident area as a zeta series and ties the squeeze's lower bound to Basel; it does not bound the excess. The 2-adic reading of "area = excess" is through `v(sec φ)` (section 91), not through the series, whose terms `c_k (k_i/n)^{2k}` have valuations `s₂(k) − 2 − v₂(k) − 2kM` and do not converge 2-adically at a chiral angle: the chiral angle is not small in the fold plane. The functional equation is the bridge between the two faces, not a proof. The prize is not proved.
 
+## 93. The functional equation as the bridge: Dirichlet on one bank, Leopoldt on the other, the same logs of the same units `[P]` / `[T]` harness `o026ii` / `[D]`
+
+**Intuition.** Section 92 left the accident area with two faces, `ζ(2k)` on the oscilloscope and `ζ₂(1 − 2k)` in the fold, and the functional
+equation `s ↔ 1 − s` standing between them. The bridge is not a formula about the area alone; it is a formula about the *Galois orbit* of the
+area. At a chiral angle the accident area is the logarithm of a cyclotomic unit. Take its Fourier transform over the orbit, character by
+character: with the real logarithm you get Dirichlet's `L(1, χ)`; with the 2-adic logarithm you get Leopoldt's `L₂(1, χ)`. The two formulas
+have the same shape, the Gauss sum (the DFT of the character) in front and the same sum of logs of the same units behind; only the logarithm
+changes. And the 2-adic value is reached from the Bernoulli side, `s = 1 − 2^m → 1`, which is where the functional equation sends the
+oscilloscope's `s = 2k`. So the bridge is: *functional equation to the Bernoulli bank, 2-adic interpolation along it, one bit per octave.* `[D]`
+
+**The area is a cyclotomic log** `[P]`. `cos(πk/n) = e^{−iπk/n}(1 + e^{2iπk/n})/2`, so `log sec(πk/n) = log 2 − log|1 − ζ_n^{k + n/2}|`, and for odd `k`
+`k + n/2 ≡ k(1 + n/2) mod n`, with `1 + n/2 = 5^{n/8}` the quarter-turn of the Galois group. Over the chiral orbit (odd `k`) the areas sum to
+`(n/2 − 1) log 2`, because the `1 − ζ^a` over odd `a` multiply to `Norm(1 − ζ_n) = 2`; and the product of the secants has norm a pure power of
+`2`, valuation `n/2 − 1` in bits. **The orbit total of the archimedean area in bits equals its 2-adic depth exactly, with no odd accidents**
+(claim 3, `n = 8 … 128`): for cyclotomic units the product formula has only two places that matter, the oscilloscope and the fold.
+
+**The two banks** `[P]`/`[T]` (claims 1, 2, 4). For an even primitive character `χ` mod `f = 2^j` (the characters of `⟨5⟩` that are faithful; `χ(2) = 0`),
+with Gauss sum `τ(χ) = Σ_a χ(a) ζ_f^a`:
+
+    Dirichlet   Σ_a χ̄(a) log|1 − ζ^a|  = −(f/τ(χ)) L(1, χ)
+    Leopoldt    Σ_a χ̄(a) log₂(1 − ζ^a) = −(f/τ(χ)) L₂(1, χ)
+
+and the accident area's `χ`-component over the chiral orbit is `Σ_{k odd} χ(k) log|sec(πk/f)| = χ(1 + f/2) (f/τ(χ̄)) L(1, χ̄)`: the quarter-turn
+`1 + f/2` contributes its character value and nothing else. Dirichlet's formula and the area components were checked to `10^{−28}` for all even
+primitive characters at `f = 16` and `f = 32` (`L(1, χ)` from the digamma formula). Leopoldt's formula was checked *in the fold plane*: the left side
+with the 2-adic logarithm series of the units `(1 − ζ^a)/(1 − ζ)` in `Q(ζ_f)` with exact rational coefficients, the right side as the limit of
+`L₂(1 − 2^m, χ) = −B_{2^m, χ}/2^m` (generalized Bernoulli numbers, which is where the functional equation lands), and
+
+    v(L₂(1, χ) − L₂(1 − 2^m, χ)) = 8m + 16 at f = 16 (m ≤ 5),   16m + 40 at f = 32 (m ≤ 4)
+
+in `π`-units with `v(2) = f/2`: **one bit per octave of the step**, the Kummer congruence of §92 for the twisted values. The 2-adic values
+themselves are `v(L₂(1, χ)) = 4` at `f = 16` and `12` at `f = 32`, nonzero as Leopoldt's conjecture (Brumer's theorem for abelian fields) requires.
+
+**Proof in words of the bridge.** The log chart of the glued wave (§83) has the Fourier series `log|1 − e^{iθ}| = −Σ_m cos(mθ)/m`, the integral
+of the cot series. Twist by `χ̄(a)` and sum over the orbit: the inner sum `Σ_a χ̄(a) ζ^{am}` is the DFT of the character, `χ(m) τ(χ̄)`, and what is
+left is `−τ(χ̄) Σ_m χ(m)/m = −τ(χ̄) L(1, χ)`; `τ(χ)τ(χ̄) = f` for even `χ` gives Dirichlet. That is the archimedean bank: *the DFT of the log chart
+is the L-series.* The functional equation turns `L(s, χ)` at `s = 1 − k` into `−B_{k, χ}/k`, rational numbers in the character's field, and these
+are what a 2-adic function can interpolate (Kummer congruences, one bit per octave). Its value at `s = 1`, approached from `1 − 2^m`, is a 2-adic
+number that Leopoldt's theorem identifies with the *same* orbit sum of logs, read 2-adically. The bridge is therefore three moves: Fourier over
+the orbit, functional equation to the Bernoulli bank, 2-adic interpolation back to `s = 1`. `[P]` for the formulas (classical), `[T]` for the
+fold-plane check.
+
+**What this says about the certificate** `[D]`. For five points the certificate is `2`-power × Vandermonde × antisymmetric unit (§85), and the
+Vandermonde is a product of `η_i − η_j`, roots of unity times `1 − ζ^a`: so the Galois components of `log|G₅|` on the oscilloscope and of
+`log₂ G₅` in the fold split into a *cyclotomic* part, which the bridge above identifies with `L(1, χ)` and `L₂(1, χ)`, and the part carried by the
+unit, which §88 found to carry the octave crossing. The depth bound of the prize is a statement about the unit part of this 2-adic spectrum,
+and for `N ≥ 7` about the committee sum of such terms (§79): a lower bound on `|Σ_S 2^{E_S} u_S|_2` for explicit 2-adic units `u_S`. Leopoldt's
+conjecture is the qualitative statement of the same kind for the cyclotomic part, `L₂(1, χ) ≠ 0`, and its proof for abelian fields goes
+through Baker's theorem on linear forms in logarithms, 2-adically Yu's. So the natural name for the unit half of the bound is an *effective
+2-adic Leopoldt* statement for the committee units. That names the target; it does not reach it. The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
