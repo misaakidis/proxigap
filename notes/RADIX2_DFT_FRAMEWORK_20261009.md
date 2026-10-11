@@ -9189,5 +9189,51 @@ Every other opening is strictly dearer, and (a) and (b) never tie, because `c′
 
 The prize is not proved.
 
+## 198. The greater picture as a radix-2 spectrum: the certificate samples the cosine polynomial three octaves below DC, the Pell coordinates are the butterfly at the subharmonic pair ±√2, the fold climbs the octave ladder √2 → 0 → −2 → 2, and every result and open lemma sits on one rung `[P]` / `[T]` / `[D]` harness `o026ni`
+
+**The picture** `[D]`. A DFT reads a signal through its harmonics. Folding (decimation by two) sends each harmonic up an octave and merges each pair of subharmonics. Here:
+- the signal is the configuration's **cosine polynomial** `P_X(T) = Π_k (T − η_k)`, whose roots are the cosines of its points;
+- the certificate reads it at one frequency, the eighth turn `J = √2 = η(ζ₈)`;
+- each fold moves the reading point up one octave: eighth turn, quarter turn, Nyquist, DC.
+
+After three folds the reading is at DC, where only parity survives. The proof climbs this ladder. Each result, and each remaining lemma, is a statement about one rung or one step between rungs, and the ladder has the same three steps for every `N`.
+
+**(1) The Pell coordinates are a butterfly** `[P]`. `b = (P_X(J) + P_X(−J))/2` and `a = (P_X(J) − P_X(−J))/(2J)`. The Pell recursion of the certificate computes the sum and the difference of the cosine polynomial at the **subharmonic pair `±√2`**, the two square roots of the quarter point `0 = η(i)` under `T ↦ T² − 2`.
+
+**(2) The fold is Graeffe–Chebyshev** `[P]`. The double-angle formula `η(x²) = η(x)² − 2` gives
+
+`P_X(T)·P_X(−T) = (−1)^N·P_{X²}(T² − 2)`:
+
+the product of the two subharmonic samples is the folded configuration's sample one octave up. The reading point climbs `√2 → 0 → −2 → 2`, that is `η(ζ₈) → η(i) → η(−1) → η(1)`. This is the pencil Graeffe of §151 at a single point, and the fold vector's tour of §191.
+
+**(3) What each rung costs** `[P]`.
+- **Quarter rung.** The Pell norm `b² − 2a² = P_X(J)P_X(−J) = Π_k η(x_k²)` has depth exactly `4N`: each doubled cosine vanishes to order `4` at the quarter point. **The floor's `4N` is the Pell norm.**
+- **Nyquist rung.** `P_{X⁴}(−2) = (−1)^N Π_k η(x_k²)²` is the product of the antipodal hole factors of §116 (depth `8N`).
+- **The carries between rungs** are `1 − ζ₈`, `1 − i` and `2`, of depths `n/4`, `n/2` and `n`. Each is the product over its fibre (§191).
+
+**(4) The butterfly angle is universal** `[T]`. `v(aJ) − v(b) = n/2 − 2` on all `300` random configurations tested (`N = 5, 7, 9` at `64` and `128`). The two subharmonic samples always agree to the same depth, so the raw butterfly carries no configuration data at its leading digit. The configuration, and with it the excess, sits in the cancellation of the Wronskian `G = i^N·W` (§194), the second-order layer of the butterfly.
+
+**(5) The rung map** `[D]`.
+
+| rung or step | what lives there | status |
+|---|---|---|
+| DC (`η(1) = 2`) | parity: survivors (§182), odd ties (§§176, 187), the moment formula for every tie (§§190–196); positions read by square waves (§191) | proved in the square-wave model |
+| Nyquist → DC (`2`, depth `n`) | the turn of the floor (`G = 2H`); the antipodal holes; lifts invisible below a turn | proved |
+| quarter → Nyquist (`1 − i`, depth `n/2`) | the sine carry; each opened pair; the orientation cap (W\*) of half a turn past the fully open piece | (W\*) `[C]` (M25) |
+| quarter (`η(i) = 0`) | the Pell norm (the floor's `4N`); the twist `i^N` and the sign of `J²`, two turns (§194) | proved |
+| eighth (`η(ζ₈) = √2`) | the butterfly itself; the Wronskian; the octave lemma that its carry `2a²` never undercuts the first-order part | (O) `[C]` (proxigap-88) |
+| between differences | the mixed terms (`h_p·h_q`, each extra chord one quarter→Nyquist carry), the (D) side | char-2 (D): proxigap-0f, §197 |
+
+The two spectra meet through Lucas. The **positional** spectrum, `P_X mod (1 + t)^m`, its square-wave moments and its Mahler cube sums, lives at DC and handles every combinatorial question. The **value** spectrum, the cosine polynomial on the octave ladder, carries the depths. Binary digit `s` of a position is depth `2^s` of a value.
+
+**What this says about the remaining proof** `[D]`. Three statements are left, one per step of the ladder above DC:
+- (O) at the eighth rung, the butterfly carry;
+- (W\*) at the quarter→Nyquist step, the orientation;
+- (D) for the differences between openings.
+
+Each bounds one carry of fixed depth (`n/4`-scale, `n/2`, `n`), and none of them mentions `N`. If they hold, the excess is at most `(e(lead) − E_min) + τ_free + u`, which is linear in `n` with constants independent of `N` (§178 addendum).
+
+The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
