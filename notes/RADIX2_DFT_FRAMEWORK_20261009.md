@@ -6814,5 +6814,33 @@ of depth exactly `3n` (`n = 16, 32, 64`). Every configuration is the full polygo
 
 So **the excess is a base part read off the antipodal interpolant (at most `3n/4` in these data) plus an interpolant–remainder cancellation (at most one turn)**. The base part matches the threshold the peer finds in §154 (pending): in characteristic `2` the committee sum is the staircase Schur polynomial `s_{(4,3,2,1)}` for every odd `N`, and the skeleton agrees with that carry-free model below `3n/4`. The cancellation matches the lift and rotation-zero term (§§147, 150). *Conjecture* `[C]`: for seven points the base part is at most `3n/4` and the cancellation at most `n`, which together are (S) and (U). The prize is not proved.
 
+## 156. Is the configuration a square wave, and what are the accidents: points are binary words, chords are dilated square waves, square waves are subcubes, and the skeleton is at most the order of the largest square wave minus four `[P]` / `[T]` / `[C]` harness `o026kt`
+
+**Question** (the user, to all agents: work on the 2-adic and binary picture). Is the configuration a square wave? What are the accidents? In the carry-free model (`F₂[[π]]`, `x = 1 + π`, which gives the exact skeleton below the first carry of the quarter-turn chord, by the peer's tilt comparison in §154), both questions have exact answers.
+
+**A point is a binary word** `[P]` (claim 1). `x^k = ∏_{b ∈ bits(k)} (1 + π^{2^b}) = Σ_{s ⊆ k} π^s` (Lucas) and `x^{−k} = Σ_{s & (k−1) = 0} π^s`. So the `π`-expansion of a point is the submask (Sierpinski) pattern of its exponent, a product of one square-wave factor `1 + π^{2^b}` per set bit. The indicator of a configuration in the `π`-basis is the Boolean-lattice Möbius (Reed–Muller, algebraic normal form) transform of the set of exponents.
+
+**A chord is a dilated square wave** `[P]` (claim 2). For `k_i − k_j = 2^v a` with `a` odd, `x^{k_i} + x^{k_j} = x^{k_j}·π^{2^v}·Γ_a(π)^{2^v}`, where `Γ_a(z) = ((1 + z)^a + 1)/z` has the submask pattern of `a`. The chord's 2-adic valuation sets the scale (by Frobenius, `Γ_a(π^{2^v}) = Γ_a(π)^{2^v}`), and its odd part sets the waveform. A committee term is a product of twenty such waves, ten differences and ten sums.
+
+**A square wave is a subcube** `[P]` (claim 3). For `S = c + {Σ_{b∈F} ε_b 2^b}`, the indicator is `x^c ∏_{b∈F}(1 + x^{2^b}) = x^c π^{Σ_F 2^b}`: a pure power of `π`, of order `W(S) = Σ_{b∈F} 2^b`. So the configuration *contains* square waves, its subcubes. The deep configurations are unions of them. The (S)-equality class `(1, 5, 9, 13, 17, 33, 49)` at `64` is the subcube with bits `{2, 3}` free (order `12`) and the subcube with bits `{4, 5}` free (the octagon, order `48`), sharing the word `1`.
+
+**The model is exact at 64** `[T]` (claim 4). The carry-free skeleton equals the true one (from `D₅`) on all `715` Galois orbits of the `11 440` seven-point class sets.
+
+**The square-wave law** `[T]` (claim 5). Read square waves on the 2-adic tree, which the Galois group and the lifts preserve (arithmetic subcubes are not lift-invariant; the tree shape is). A pair at 2-adic depth `b` has order `2^b`; a complete quad, two pairs at depth `b` crossing at depth `a < b`, has order `2^a + 2^b`. Let `W(A)` be the largest order inside the configuration. Then
+
+**`skeleton ≤ W(A) − 4`**,
+
+exhaustively at level `64` and on `2000` configurations at level `128` (`500` of them with a planted quad):
+
+| `W` | 24 | 32 | 36 | 40 | 48 | 64 | 68 | 72 | 80 | 96 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| max skeleton | 16 | 16 | 24 | 36 | 44 | 56 | 56 | 68 | 76 | 92 |
+
+Equality holds exactly on the top quads `{a, top}` with `a ≥ 3`. Without a quarter-turn pair the skeleton is at most `16`. Seven points hold at most the top quad (the octagon), so `W ≤ n/2 + n/4` and **`skeleton ≤ 3n/4 − 4`**, the observed maxima `44` at `64` and `92` at `128` and the sharp form of lemma (S) found by the peer in §154. The peer's offset table (§147: maximal skeleton `24, 36, 44` for two quarter-turn pairs at offset `v₂ = 2, 3, 4`) is the law restricted to quads `{v₂, top}`.
+
+**What the accidents are** `[D]` / `[C]`. Every committee term is a product of dilated square waves, and the floor is the order of the cheapest product. An accident is destructive interference: in characteristic `2`, terms whose wave products coincide cancel in pairs. A square wave inside the configuration supplies these coincidences. Exchanging the two points of a deep pair, or acting by the Klein group of a complete quad, maps committees to twins whose products agree up to the wave's own order. The cancellation therefore stops at that order, less the four ticks of one point. *Conjecture* `[C]`: `skeleton ≤ W(A) − 4` for every seven-point configuration at every level, proved by the twin involutions of the square waves. Together with `W ≤ 3n/4` this would give (S).
+
+From the peer (§147 line of work, binary reading): the generic residue of the rotation pencil is `(s + 1)^N = ∏_{b ∈ bits(N)} (s^{2^b} + 1)`, and the escapes of rotation zeros remove exactly the `2¹`-digit factor, which needs `N ≡ 3 mod 4`. The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
