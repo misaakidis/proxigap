@@ -8418,5 +8418,61 @@ explicit up to the five-point law. This is the candidate birth bound for the cer
 
 The prize is not proved.
 
+## 187. The odd-tie law in the true model: with an odd number of cheapest openings the excess is exactly `e_open − E_min` at every lift, so the orientation term lives entirely on even ties `[P]` given (D) / `[T]` / `[D]` harness `o026mu`
+
+**Where this sits.** (U), the orientation term `u = excess − skeleton`, has been carried as a separate link of the chain (§§131, 163, 178; proxigap-f6's M18–M23). §182's five-point expansion says where it can come from. This section checks that it comes from nowhere else. `[D]`
+
+**The law** `[P]` given true-model (D) (claim 1). Write the seed's certificate as in §182 claim 7:
+
+`G(S) = ε Σ_{|I| = i₀} ε_I·Π_{j∉I} η(x_j⁴)·G₅(r ∪ P_I) + R`.
+
+Every term has depth `4N + n + e(r ∪ P_I)` **at every lift**, for two reasons:
+- the five-point lemma prices `G₅` exactly for any five points;
+- `η(x⁴) = x⁴ + x⁻⁴` is invariant under the lift `x ↦ −x` and has depth `8`.
+
+If the cheapest terms are odd in number, their residues add to `1` in `F₂`. Then `v(G) = 4N + n + e_open`, that is, `excess = e_open − E_min`, at every lift. No lift can act, and `u = 0`. This is the true-model form of §176's parity law, with the lift-independence made explicit.
+
+**The data** `[T]` (claim 2). Every seed orbit of two exhaustive censuses:
+
+| census | odd ties | `u` on odd ties | `u > 0` | even ties with `u = 0` |
+|---|---|---|---|---|
+| seven points, `128`, all lifts (§131, scratch `census128g.json`) | `8 676` | `0` at every lift, skeleton `= e_open − E_min` | `1 428` orbits, all even ties | `1 271` (skeleton deeper) |
+| nine points, `64`, all `512` lifts (scratch `census64_9.json`) | `184` (three pairs `176`, four pairs `8`) | `0` at every lift | `16` orbits, all even ties with three pairs | `115` |
+
+Named rows are re-checked on all lifts in the harness. They include `[1, 5, 29, 69, 81, 93, 113]` at `128`, an even tie with `u ∈ {52, 68}`; this is the two-pair maximum `n/2 + 4`.
+
+**What it does to the chain** `[D]` (claim 3).
+- **(U) is not a separate obligation.** It is the lift dependence of an even tie's cancellation.
+- proxigap-f6's M23 (`o026mt`) reaches the same statement from the exact zero.
+  - Closing every pair into a diameter gives an exact zero of order `e = (5 − |r|)/2 ∈ {1, 2}`.
+  - The order-`e` part is the signed sum of the minimal openings.
+  - The orientation of each right angle is the lift, and it enters only one order higher.
+  - Its conjectured bound `u ≤ e·n/2 + 4` at birth is uniform in `N`, since `e ≤ 2`. It reduces to one lemma (W): the orientation-dependent terms cannot cancel past order `2e + 1`.
+- **The seed step for every `N` is one statement.** An even tie of five-point certificates cancels by a bounded amount, and never completely. This contains:
+  - (E′), the resolution of even ties (proxigap-0f);
+  - (U), as (W);
+  - the newborn part of (O), "an even tie of openings never resolves below the survivors" (§182 addendum).
+
+**The shape of the proof, as it now stands** `[D]`.
+1. **The floor** `[P]`: `v(G) ≥ 4N + n + E_min`.
+2. **Survivors** `[P]` (§182). The fold chain is the reduction of `P_X` mod `(1 + t)^m` over `F₂`. Newborns peel antipodal pairs exactly (§116). The gaps telescope to `E_min(end) − E_min(X) ≤ 5n/4 − 64`. Seeds sit where the parity weight jumps over `5`.
+3. **The expansion** `[M]` (§182 claim 7). The certificate is a sum over non-split five-point committees, the survivors' committees and the openings, of true five-point certificates times quarter-turn factors `η(x⁴)`, plus a remainder.
+   - In characteristic `2` the remainder's mixed terms are squares:
+     - `δ²X²` for two pairs (§175);
+     - a degree-four square for three pairs (§185);
+     - the square of the collapsed five-point Pell coordinate for the certificate (§§183–184), whose own depth law is §186.
+   - (D) is proved for two pairs (§§175, 181) and three pairs (§185), up to corrections computed to `128`.
+4. **Pricing** `[P]`. The five-point lemma prices every term. An odd number of cheapest terms gives the excess exactly, `e(lead) − E_min(X)` (this section). Here the lead is the five survivors or the cheapest opening, and both have energy at most `5m/2` at their birth level `m`.
+5. **Even ties**, the one open statement. How far an even tie of five-point certificates cancels: (E′), (W), and the newborn part of (O).
+6. **Folds without collisions** (O): the carry-free law is `[P]` (§179); its transfer to the true certificate is proxigap-88's.
+
+So CORE2 for every `N` follows from two statements, (O)'s transfer and the even-tie bound. The bound on the excess is
+`n + (e(lead) − E_min(X)) + τ(n) ≤ n + (5n/2 − 64) + τ(n)`:
+- `n` is the octave allowance over a chain (§179);
+- the gaps and the seed's skeleton telescope together to `e(lead) − E_min(X)`, because `E_min` is fold-invariant;
+- `τ` is the even-tie cancellation, conjectured `≤ n + 4` by M23.
+
+The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
