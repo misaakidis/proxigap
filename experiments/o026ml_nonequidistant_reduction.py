@@ -23,6 +23,7 @@ Claims.
           64, 128 and 256 (all 1,051,680 two-pair seeds with pair a at class 0; scratch phi.py), with the same scale-free worst pattern.
   (4) [T] the corrections (all terms of M other than the square) lie strictly deeper than T_a + T_b on all non-equidistant two-pair seeds
           at 64 (minimum margin 10).
+  (5) [P] Phi >= 1 by nine type patterns (section 181 addendum); [T] the per-pattern minima at 64 and 128 (AAB, ABB: 2; AAA: 4).
   Consequence: the two-pair reduction lemma holds for equidistant (section 175) and swapped seeds as a theorem, and for unequal energies
   given Phi >= 1, a finite statement about five-point closeness trees.
 Runtime: about 3 minutes.
@@ -161,3 +162,38 @@ for m in (4, 5):
     if m == 4:
         assert corr_min >= 10
         print(f"(4) corrections deeper than T_a + T_b on all non-equidistant seeds at 64 (minimum margin {corr_min})")
+
+
+# (5) the nine-pattern proof of Phi >= 1 (unequal opening energies): per type pattern, inequalities (I), (II) >= 1 with the stated minima
+def check_phi_patterns(m):
+    M2, Q = 1 << m, 1 << (m - 2)
+
+    def cl(x, y):
+        return 1 << v2((x - y) % M2)
+    mins = {}
+    for b in range(1, 2 * Q):
+        S = cl(0, b)
+        others = [c for c in range(M2) if c % (2 * Q) not in (0, b % (2 * Q))]
+        for r in itertools.combinations(others, 3):
+            if len({c % (2 * Q) for c in r}) < 3:
+                continue
+            da = [cl(c, 0) for c in r]
+            db = [cl(c, b) for c in r]
+            if da == db or sum(da) == sum(db):
+                continue
+            types = ''.join(sorted('E' if x == y else ('A' if x > y else 'B') for x, y in zip(da, db)))
+            assert S <= Q // 2
+            er = sum(cl(x, y) for x, y in itertools.combinations(r, 2))
+            assert er <= 2 * Q
+            s0 = min(x + y for x, y in zip(da, db))
+            mm = min(sum(da), sum(db))
+            low = min(2 * Q + 2 * S + er - 2 * mm, 2 * Q + 4 * S + 2 * s0 - 2 * mm - er)
+            assert low >= 1
+            mins[types] = min(mins.get(types, 10 ** 9), low)
+    return mins
+
+
+for m in (4, 5):
+    mins = check_phi_patterns(m)
+    assert mins['AAB'] == mins['ABB'] == 2 and mins['AAA'] == 4
+    print(f"(5) level {4 << m}: Phi >= 1 on every unequal-energy pattern; minima {mins}")

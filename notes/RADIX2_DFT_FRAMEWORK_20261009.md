@@ -8189,5 +8189,25 @@ The remaining items for seven-point (S) in the square-wave model:
 
 The prize is not proved.
 
+**Addendum: `Φ ≥ 1` proved** `[P]` (harness `o026ml` claim 5). The inequality of claim 3 holds by a case analysis over the types of the three singles, using only the closeness rules:
+- E against E: the minimum if the closenesses differ, otherwise `≥ 2d` and `≤ Q`;
+- E against A or B: `d`;
+- A against B: `S`;
+- A against A: the minimum if different, otherwise `≥ 2D` and `≤ Q`.
+
+In addition, `S ≤ Q/2` whenever an A or B single exists, and `e(r) ≤ 2Q`. Write `Φ ≥ 1` as (I) `2Q + 2S + e(r) − 2m ≥ 1` and (II) `2Q + 4S + 2σ₀ − 2m − e(r) ≥ 1`.
+
+| pattern | `m` | (I) | (II) |
+|---|---|---|---|
+| E E A (`d₁, d₂`) | `d₁ + d₂ + S` | `2Q + c₁₂ − d₁ − d₂ > Q` | `≥ Q + S` (`d₁ = d₂`), `≥ 2Q − S` (`d₁ > d₂`) |
+| E A A | `d + 2S` | `2Q − 2S + c(A₁, A₂) > Q` | `2Q − c(A₁, A₂) ≥ Q` |
+| E A B, `D_A ≠ D_B` | `d + S + min D` | `2Q + S − 2 min D > Q` | the same |
+| A A A | `3S` | `2Q − 4S + e(r) > 0` | `≥ 4S` |
+| A A B | `≤ min(D₁ + D₂ + S, 2S + D₃)` | `≥ c(A₁, A₂) > 0` | `≥ min(D₁, D₂)` or `≥ Q` or `≥ 2S`, by sub-case |
+
+The mirror patterns follow by swapping `a` and `b`. In the last row, two A singles at the same depth have `D ≤ Q/2`, since otherwise they would differ by `2Q` and form a pair. The bound `min(D₁, D₂) ≥ 2S ≥ 2` is attained, by two A singles at depths `2, 4` and a B single at `4` with `S = 1`, at every level. This matches the computed minimum `Φ = 2`.
+
+So the two-pair reduction lemma is a theorem for all two-pair seeds, except for the correction terms, which are checked exactly to level `128`. The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
