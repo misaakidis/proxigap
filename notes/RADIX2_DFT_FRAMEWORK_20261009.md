@@ -10057,5 +10057,184 @@ seven collision-free samples and `0` (a tie, the fold dies) on the orbit's sign 
 
 The prize is not proved.
 
+## 210. The whole mechanism as one binary number: the series formula is exact off ties, in the monomial basis every digit is a cancellation, the Lucas layer is the Gram radii, the turns are the ladder positions, the fraction of a turn is the position's own bits, and the fold shifts the binary point `[P]` / `[T]` / `[D]` harness `o026nx`
+
+*The user asked whether the whole general mechanism is visible, with all the digits: the turns `mod 2, 4, 8, …` and the fractions of a turn
+`1/2, 1/4, …`. This section states what is exact, what is bookkeeping, and what is not seen.* `[D]`
+
+**One formula, exact off ties** `[P]` / `[T]` (claim 1). Along its ray `Ψ_k(t) = Σ_e p_e t^e` with integer coefficients (the wound counts). At level
+`n`, with `x = 1 + π`, `Ψ = Σ_j c_jπ^j` where `c_j = Σ_e p_e·C(e, j)` are the binomial moments, and
+
+**`v(Ψ) = min_j (n·v₂(c_j) + j)`,**
+
+exact unless two positions congruent modulo `n` tie at the minimum (a zero on the circle), where the true depth is strictly deeper: the orbit's
+sign pattern at `64` has formula `196` and depth `228`, §200's lift accident. The three kinds of binary digits are all in this formula:
+- `v₂(c_j)`, the height, is the turn count: `mod 2` is Lucas, `mod 4, 8, …` are the Kummer layers;
+- `j` is the position, and its own binary digits are the fractions of a turn: the bit `n/2` of `j` is the half turn, `n/4` the quarter turn,
+  the doublings of M28;
+- the fold `k ↦ 2k` sends `c_j` to `c′_{2j}` plus carries at height `≥ 2` (§209), so `D = v(Ψ) − n` is one integer along the chain wherever
+  the fold conserves, read as `(row, column) = divmod(D, m)` at level `m`: `164 = 1.36` at `128` and `2.36` at `64`; `92 = 0.92, 1.28, 2.28`
+  down to `32`. The top column bit becomes the lowest row bit: the fold shifts the binary point.
+
+**What the monomial basis does not see** `[T]` (claim 1, the negative half). Kummer bounds each term: `v₂(p_e·C(e, j)) = v₂(p_e) + κ(j, e − j)`
+with `κ` the number of carries in the binary addition `j + (e − j)`; so `v₂(c_j) ≥ h(j) = min_e [v₂(p_e) + κ]`, with equality when an odd number
+of terms attain it. But `min_j (n·h(j) + j)` is `0` on every configuration: `c₀ = Ψ(1) = 0`, `c₁ = c₂ = 0` exactly (the collapse at the diagonal,
+§205), so the minimal terms cancel completely. **In the monomial basis the whole depth, the floor included, is cancellation**; a chord
+`t^{k_a} + t^{k_b}` is already a tie of two odd terms. The carries of Kummer bound single terms and never the sum. The structured part of the
+cancellation is the chord basis (§21's Sierpinski matrix); the Lucas layer of it is exactly §208's Gram radii, `j₀ = 4N + a + b`; the Kummer
+layers are the positions `j_h` of the first coefficient of height `h`, which have no closed form here.
+
+**The vertices realised** `[T]` (claim 2). At `j₀` the odd coefficient is an odd number of carry-free odd terms (`19`, `83`, `37`, `153` of them on
+the samples). At the mod-`4` vertex `j₁*` the coefficient is `2 mod 4` while its minimal terms have height `0`: an even number of odd terms
+cancel to leave one `2` (cancellation exactly `1`) on all but two sets, where height-`1` terms (bit-plane `1` without carry, or bit-plane `0` with
+one Kummer carry) realise it with no cancellation. The H counterexample's cluster of `56` zeros and the orbit's cluster of `64` are each one
+digit of cancellation, at `j₁* = j₀ − 56` and `j₀ − 64`. The maximal cancellation below `j₀` is about `20` digits on every set, in the collapse
+region.
+
+**The whole mechanism, as far as it is seen** `[D]`.
+1. *Position (fraction of a turn).* The Lucas layer. Exact: the sum of all `5 × 5` minors of the harmonic matrix (§208), `j₀ = 4N + a + b`, the
+   radii being the precisions at which the configuration's second moments acquire rank `2` and `4`; the excess is the parity cascade of the
+   chord depths (§209). The bits of `j₀` are the rotation symmetries of the leading pattern.
+2. *Turns.* The Kummer layers `h = 1, 2, …`: the positions `j_h`, the carry ladder, the top zero level `max_h (j₀ − j_h)/h`. Along octaves
+   each `j_h` doubles (§209 claim 3); it is set once, at the seed level, by the digits of the Cauchy weights `1 − 2x_b/(x_a + x_b)` below the
+   horizon `n − ν_max` (§39.2, §209). Modulo `4` the second digit relative to the closed form is Frobenius-compatible, and the true Frobenius
+   defect is `δĝ + Ψ₁²`.
+3. *The fold.* Exact on all layers: Frobenius on the Lucas layer, the explicit carry formula on the Kummer layers, a shift of the binary point
+   on the depth; losses only through zeros between circles, deaths and lift accidents only through ties (§200, §209).
+4. *Not seen.* A closed form for `j₁*` (the first turn) in terms of the configuration, i.e. the base of the octave induction at the seed level.
+   That is the campaign's (W\*) and (D), and the series basis shows why it is hard: the quantity is a cancellation of one digit among tens of
+   terms whose individual heights are `0`, decided by the orientation bits of the quarter-turn pairs, not by any single term's carries.
+
+The prize is not proved.
+
+## 211. The fold plane on the radii: the carry-free order is two Pell orders plus one angle, the second radius is the second Pell coordinate plus the depth of the cosine, Hensel's square class sorts the accidents, and the angle lives one carry down on the Cayley coordinate `[P]` / `[T]` / `[D]` harness `o026ny`
+
+*The user asked to use the modular polar fold calculus and its unit and plane (§§41, 47, 49, 54, 57, 169–171). Everything below is computed in the
+rings: `q₁, q̃₂ ∈ Z[ζ_n]` one rung down, channels `A + ζ_nB` with `A, B ∈ Z[ζ_{n/2}] = Z[y]/(y^{n/4} + 1)`, `y = ζ_{n/2} = x⁴`, the Pell metric
+`N(q) = A² − yB²`, the certificate leg `T̃ = ⟨q₁, q̃₂⟩ = A₁A₂ − yB₁B₂`, the anti-certificate `D = A₁B₂ − A₂B₁`, `M̃ = −N(q₁)N(q̃₂)/y`. One `K`-unit of
+depth is four level-`n` units; `e = v_K(2) = n/4`.* `[D]`
+
+**The identities in the rings** `[P]` (claim 1). `T̃² = −y(M̃ − D²)` and `v(G) = n + 4v_K(T̃)` on every configuration (§§49, 57 recomputed).
+
+**The tie and the root approximation** `[T]` (claim 2). Every sample is in the tie case `v(yD²) = v(N(q₁)N(q̃₂))`, and the excess over the tie,
+`e_tie = v(T̃) − v(q₁) − v(q̃₂)`, equals half the relative depth of `M̃ − D²` exactly: the certificate measures how closely the anti-certificate
+squared approximates the norm product.
+
+**The carry-free order is two Pell orders plus one angle** `[P]` / `[T]` (claim 3). The Pell coordinates are carry-free, `v(q₁) = ord q̄₁` and
+`v(q̃₂) = ord q̃̄₂`, on every sample. So, with §208's `j₀ = 4N + a + b` and §209's `a = ord q̄₁ − (2N + 4)`,
+
+**`j₀ = ord q̄₁ + ord q̃̄₂ + e_cf`,  `b = ord q̃̄₂ − (2N − 4) + e_cf`,**
+
+where `e_cf = j₀ − ord q̄₁ − ord q̃̄₂` is the carry-free part of the angle's depth. The first radius is the first Pell coordinate; the second radius
+is the second Pell coordinate plus the depth of the cosine of the fold-plane angle. The true excess over the tie is `e_tie ≥ e_cf`, with
+`e_tie > e_cf` only in the square case: on the orbit's sign pattern at `64` the angle is `52` carry-free and `84` true, the lift accident of §200
+read on the plane as `32` extra digits of the cosine.
+
+**Hensel sorts the accidents** `[T]` (claim 4). The unit part of `M̃` is a 2-adic square exactly on the configurations with `e_tie > n` (the orbit's
+sign pattern, `84 > 64`; two five-point sets at `64` with `68 > 64`), and a non-square on every other sample, the Hensel peel stopping at an odd
+`K`-valuation below `2e` (`3, 7, 11, 35`). The H counterexample at `128` (`e_tie = 68 < 128`, top zero level `56`) is a non-square: its cluster is
+below the Hensel threshold, as §49 requires, and it needs no square to exist. So the square-class dichotomy and the digit picture agree:
+an excess over the tie beyond one turn, i.e. a cluster of zeros beyond the fold's circle together with a lift accident, needs `M̃` square,
+and the orbit is the only such sample.
+
+**The Cayley coordinate** `[P]` / `[T]` (claim 5). With `z = T̃ + ζ_nD` and `ρ = z/σz = 1 + 2a`, `min(v(ρ − 1), v(ρ + 1)) = n` and
+`max = n + |v(T̃) − v(D)|` (§171): in the tie case `v(ρ + 1) = n + e_tie`, and on the one no-tie sample the roles are exchanged (`64` and `76`).
+The fold-plane doubling `ρ ↦ ρ²` is the logistic map `a ↦ 2a(1 + a)`, exact in `Z[ζ_{2n}]`.
+
+**Reading** `[D]`. The plane gives the digit picture its two missing names. The two radii of the second-moment form are the two Pell
+coordinates, and the angle between them is what the second radius carries beyond the second coordinate: `j₀ = ord q̄₁ + ord q̃̄₂ + depth(cos φ)`.
+The accidents of §210 are now a statement about one unit: the angle `ρ` comes within more than one turn of the straight angle `−1` only when
+the norm product is a square, and then the extra digits are the root approximation `M̃ − D² = (m − D)(m + D)`. The first turn's position of
+§210, `j₁*`, is therefore governed by the square class of `M̃` and by how close `D` sits to `√M̃`: the base of the octave induction is a
+root-approximation statement in `Q₂(ζ_{n/2})`, which is §49's open "root-approximation question", not solved here. The prize is not proved.
+
+## 212. The root approximation on the orbit: the lift accidents are the square sign patterns, the anti-certificate sits within more than a turn of one square root with the other root at exactly one turn, the losses are non-squares one digit under Hensel, and the square class is affine in the orientation bits `[P]` / `[T]` / `[D]` harness `o026nz`
+
+*Continuation of §211: in the square case `M̃ = m²` and `T̃² = −y(m − D)(m + D)`, so the excess over the tie is the mean of the two distances of
+the anti-certificate to the two roots. The Hensel peel of `o026ny`, continued past `2e` by the correction `s ↦ s(1 + π^{v − e})`, constructs `m`
+to any precision. Test object: the §110 orbit `(1, 5, 9, 17, 33, 37, 49)` at `64`, three quarter-turn pairs `(1, 33)`, `(5, 37)`, `(17, 49)`, and its
+sixteen sign patterns, the lifts `(l₁, l₂, l₃, l₄)` of the last four points.* `[D]`
+
+**Three classes** `[T]` (claim 1).
+
+| lifts of `(17, 33, 37, 49)` | `v(G) − n` | carry-free `j₀` | `e_tie` | `M̃` square | `v(D ∓ m) − v(m)` |
+|---|---|---|---|---|---|
+| `l₁ = 0`, `l₂ ≠ l₄` (four) | `212, 212, 228, 220` | `196` | `68, 68, 84, 76` | yes | near `72, 72, 104, 88`; far `64` |
+| `l₁ = 1`, `l₂ = l₄` (four) | `196` | `228, 220, 212, 212` | `52` | no | — |
+| the other eight | `164` | `164` | `20` | no | — |
+
+The first class is §200's lift accidents (zeros on the circle, true depth above the carry-free order): they are exactly the squares, with
+the excess over the tie beyond one turn. The second class is §200's clusters beyond the circle (carry-free order above the depth, the fold's
+losses): non-squares with `e_tie = 52`, one digit under Hensel's bound of one turn. The third class is the plain case.
+
+**The far root is at exactly one turn** `[P]` (claim 2). In the square case `D + m = (D − m) + 2m`; when `v(D − m) > v(2m) = n + v(m)` the other
+distance is `v(D + m) = n + v(m)` exactly. So `e_tie = ½[(near) + n]`, i.e. **the near root's distance is `2e_tie − n`**: `72 = 2·68 − 64`,
+`104 = 2·84 − 64`, `88 = 2·76 − 64`. The certificate's excess beyond one turn over the tie is half the anti-certificate's closeness to one
+square root of the norm product beyond that turn; and the two roots can never both be close, since they differ by `2m`.
+
+**Orientation parity decides whether anything happens, translation decides what** `[T]` (claim 3). Write the pair orientations
+`o₁ = l₂` for `(1, 33)`, `o₃ = l₁ ⊕ l₄` for `(17, 49)` (the two pairs in the same class modulo `8`), and `l₁` for the half-turn translation of the
+pair `(17, 49)` as a whole; the third pair's orientation `l₃` never enters. Then: `o₁ ⊕ o₃ = 0` gives the plain class; `o₁ ⊕ o₃ = 1` with `l₁ = 0`
+gives the square, the accident; `o₁ ⊕ o₃ = 1` with `l₁ = 1` gives the loss. This is §110's law ("the tie is the orientation parity of the two
+same-class pairs") with its second bit named: **the orientation parity decides whether the certificate leaves its carry-free order, and the
+translation of the pair decides whether it goes up (a zero on the circle, `M̃` square) or down (a zero beyond it, `M̃` not a square)**. The
+square class is not an affine function of all four bits; it is affine on each slice `l₁ = const`.
+
+**Squares without a tie** `[T]` (claim 4). The five-point sets `(5, 21, 25, 93, 117)` and `(13, 25, 65, 105, 121)` at `64` are squares with
+`e_tie = 68`, distances `72` and `64`, and no accident: depth `= j₀ = 124`. A square is necessary for an excess over the tie beyond one turn, not
+sufficient for a lift accident; the accident is the square together with a zero on the circle.
+
+**Census** `[T]` (claim 5). On `192` random seven-point sets at `64` and `128` with `0, 1, 2, 3` quarter-turn pairs (`24` each; scratch run
+`census_sq.py`) and the harness's own `96`: `M̃` is a square on `4` sets, all two-pair seeds, with excess over the tie `n + 4` (three, scratch) and
+`n + 12` (one, harness), near-root distance `2e_tie − n`, and none with an accident; every
+non-square has excess over the tie at most `n − 12` (`52` at `64`, `116` at `128`); and the excess over the tie is `4·odd` on every tie-case set and `0`
+on the no-tie sets (§§47, 57). So the
+generic square case is a root approached by `8` or `24` beyond one turn without an accident; the accident needs the square together with a zero
+on the circle, which in the census only the orbit's three-pair structure supplies.
+
+**Reading** `[D]`. §49's root-approximation question now has its first exact instances: on the orbit the anti-certificate approaches a square
+root of the norm product to `72`, `88` or `104` level-`64` units (`8`, `24`, `40` beyond one turn), and which happens is decided by two orientation
+bits. The remaining question is the general bound: how close `D` can come to `√M̃`, uniformly in the configuration, when the shadow lands on
+the right angle. Hensel's peel gives `m` digit by digit from the Pell norms, and `D` is a determinant of the same Pell channels, so the distance
+`v(D − m)` is a carry chain on one coordinate of the fold plane; its closed form is the base of the octave induction and is not derived here.
+
+The prize is not proved.
+
+## 213. The square class belongs to the level: the depth of the cosine is conserved along the chain, Hensel makes the norm product a square wherever the turn is shorter than that depth, the seed level is where this first happens, and the accident is the extra root approximation there `[P]` / `[T]` / `[D]` harness `o026oa`
+
+*Continuation of §§211–212, reading the same integer exponent vectors one octave up.* `[D]`
+
+**Conservation of the angle** `[T]` (claim 1). For the orbit's sixteen sign patterns, the two five-point squares, the H counterexample and its
+excess-`72` cousin, the depth of the cosine read at `128` equals the carry-free angle `e_cf = j₀ − ord q̄₁ − ord q̃̄₂`, the same number at `64`
+and `128`, and the depth at `128` is the carry-free order on every set. This is §194's exact conservation in plane form: `v(G)` and the tie
+`v(q₁) + v(q̃₂)` are both Frobenius-stable, so the excess over the tie is one number along the chain, and every accident of level `64` has
+disappeared one octave up, the zeros on the `64`-circle lying inside the `128`-circle.
+
+**The square class is a property of the level** `[P]` / `[T]` (claim 2). Hensel's bound (§49) is `e_tie(n) ≤ n` unless `M̃` is a square in
+`Q₂(ζ_{n/2})`. The angle's depth is conserved down the chain while the turn halves, so **at every level `n < e_tie` in the tie case the norm
+product is forced to be a square**; a configuration is not "a square" or "a non-square", it becomes a square when it reaches the level whose
+turn is shorter than its angle. On every set here `M̃` is a square at `64` exactly when `e_tie ∈ {68, 76, 84} > 64`, and a non-square at `128`,
+where the same `e_tie` is below the turn. This is why §212's census found squares only on seeds: the seed level is the first level whose turn
+has shrunk below the angle, and the chain dies at the next fold.
+
+**The angle leaves its Lucas value only at the square level, in both directions** `[T]` (claim 3). At `64`, `e_tie = e_cf + acc` with
+`acc = v(G) − n − j₀`: `acc = 16, 16, 32, 24` on the four square sign patterns of the orbit (the lift accidents), `acc = −32, −24, −16, −16` on the four
+loss patterns (non-squares whose true angle is shallower than its Lucas value: the zeros beyond the circle of §200), `acc = 0` elsewhere and on
+every row at `128`. In the plane a positive `acc` is the near root's distance `2e_tie − n` exceeding its carry-free value `2e_cf − n` by `2·acc`:
+**a lift accident is the root approximation at the seed level going beyond its Lucas value, and it needs the square; a loss is the angle falling
+short of its Lucas value, and it happens only to non-squares.** Squares without an accident (the five-point sets, the H counterexample at `64`,
+the cousin) sit exactly at the Lucas value, near root `72 = 2·68 − 64`.
+
+**(W\*) in this language** `[D]` (claim 4). The orientation cap of the chain, `v(G) ≤ v(fully open piece) + n/2`, is here `|acc| ≤ n/2`: the near
+root is within `2e_cf` of the anti-certificate, and a loss is at most half a turn. The orbit attains `32 = n/2` in both directions. Measured on
+these sets, not derived.
+
+**What this gives the induction** `[D]`. The first turn now has a two-step description along the chain. Above the seed level the excess over the
+tie is the carry-free angle `e_cf`, a Lucas quantity (§211), conserved and below the turn, with `M̃` a non-square and Hensel's one-turn bound in
+force. At the seed level the turn has shrunk below `e_cf`, `M̃` is a square by necessity, and the only new digits are the root approximation
+`v(D − √M̃)` beyond its Lucas value, which is the accident. So the open base of the octave induction is one inequality at one level per
+configuration: **at the seed level, the anti-certificate approaches the Hensel root of the norm product by at most `n/2` beyond the carry-free
+angle.** The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
