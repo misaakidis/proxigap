@@ -6968,5 +6968,57 @@ prize prime is a bystander that can only absorb whole factors of `log₂ p`.
 
 The prize is not proved.
 
+## 159. The anatomy of the deepest accident: every point splits into the even and odd samples of its square pulse, the cross term of a quad is its two side cosines times the boxcar at the mean of the diagonal, and the octagon's cap `w − 1` is the mirror's Frobenius defect in that cross term `[P]` / `[T]` / `[C]` / `[D]` harness `o026kw`
+
+**The question.** §154 and the peer's §156 found the parallelogram law: in the square-wave model (characteristic `2`, where lemma (S) is decided below `3n/4`), the skeleton is at most `4w − 4`, with `w = 2^a + 2^b` the order of the cross term of the heaviest additive parallelogram (quad). Equality holds on the octagon, `w = 2^{m−1} + 2^{m−2}`, which gives `3n/4 − 4`. Where does the `−4` come from, and what stops the accident exactly there? `[D]`
+
+**Intuition.**
+- Sample a square pulse at the even and at the odd positions. The even samples are a pulse of half the width. The odd samples are two spikes at the ends, a cosine. In characteristic `2` this radix-2 decimation is the Frobenius split of the point into a square and `T` times a square.
+- A quad of classes is an `F₂`-affine plane up to its cross term (§154), and the cross term is again a product of square-wave spectra: the two side cosines times the boxcar at the mean frequency of the diagonal.
+- The committee sum, seen as a function of the quad's fourth point, is a polynomial of degree at most four. The square half of the cross term puts the configuration near one of its zeros: this is the accident, the tie chain of §§123, 147 in characteristic `2`.
+- The `T`-half, the mirror's share, is what keeps the configuration off the zero. It enters one tick below the cross term, because the cosine is `T` times a square, `η = T·Box²` (§154). That tick is the `−1` in `w − 1`, i.e. the `−4` in `3n/4 − 4`.
+
+**The Frobenius split of a point** `[P]` (claim 1). Over `F₂`, with `D_j = x^j + x^{−j}` the class cosine (a Dickson polynomial in `T`),
+
+`Box_{1+4j} = Box_{2j+1}² + T·(D_j/T)²`.
+
+*Proof*: `Σ_{|i|≤2j} x^i` splits into even `i`, giving `(Σ_{|i′|≤j} x^{i′})² = Box_{2j+1}²`, and odd `i`, giving `(x^{2j} + x^{−2j})/(x + x^{−1}) = D_j²/T`.
+- For even `j` this is the dilation identity `Box_{1+8j′} = Box_{1+4j′}² + D_{j′}⁴/T` (the peer takes the dilation law from it, §158).
+- On the bit coefficients it reads `a_{2i} = a_i² + T^{2i−1}D_i²`. The character model `(1 + T)^j` of §154 has `a_{2i} = a_i²` exactly, so **the Frobenius defect `T^{2i−1}D_i²` is the whole difference between a cosine and a bare point**.
+
+**The cross term of a quad** `[P]` (claim 2). For classes `{p, p + e₁, p + e₂, p + e₁ + e₂}`,
+
+`Box_{1+4p} + Box_{1+4(p+e₁)} + Box_{1+4(p+e₂)} + Box_{1+4(p+e₁+e₂)} = D_{e₁}·D_{e₂}·Box_{4p+2e₁+2e₂+1}`.
+
+That is the product of the two side cosines and the boxcar at the mean frequency of the diagonal, `(k_p + k_{p+e₁+e₂})/2`. Its order is `2^{v₂e₁} + 2^{v₂e₂} = w`. By claim 1 the boxcar splits again, so for `s = 2p + e₁ + e₂` even the cross term has
+
+`T`-half   `ε_T = D_{e₁}D_{e₂}D_{s/2}²/T`,   of order `w − 1 + 2^{v₂ s}`.
+
+Both are one-line consequences of `Box_w = (x^{(w+1)/2} + x^{−(w−1)/2})/(x + 1)`.
+
+**The defect sets the cap** `[T]` (claims 3, 4).
+- *Knockout.* On the deepest class sets at `64` and `128` (`skT = 11` and `23`, i.e. `3·2^{m−2} − 1`), remove the `T`-half of the octagon's cross coefficient `a_{3Q}` (`Q = 2^{m−2}`). The skeleton jumps past the cap, to `12, 14, 16` at `64` and to `26, 24, 24` at `128`. Removing the defect from `a_Q`, `a_{2Q}` or `a_{3Q/2}` changes nothing.
+- *Anatomy.* Let `q` be the quad's fourth point. The committee sum is a polynomial of degree `≤ 4` in `y_q` (`s_{4321}` has degree `4` in each variable). Write `F₀` for its value with `ε_T` removed from `y_q`, and `F₁ = ∂S/∂y_q`. On five deepest class sets at `64` and `128`:
+  - `ord F₁ = e_min − 2^a` (`2^a` the smaller side level), `ord ε_T = w − 1 + 2^a`, so `F₁ε_T` sits at exactly `e_min + w − 1`;
+  - `ord F₀ ≥ e_min + w`, and `ord(S − F₀) = ord S = e_min + w − 1`.
+
+  **The skeleton of the deepest accident is the defect term**: the derivative of the committee sum along the quad, times the mirror's share of the cross term. The `2^a` cancels between the two factors.
+- *Three levels.* At `256`, all `34 220` class sets through the top ball `{0, 16, 32, 48}` have `skT ∈ {32, 40, 44, 47}` (`28060`, `1536`, `2048`, `2576` class sets), i.e. skeleton `128, 160, 176, 188`. The maximum `188 = 3n/4 − 4` is again below the first carry `192`, so these are true skeletons by §154 claim 1. With `44` at `64` and `92` at `128`, the law `3n/4 − 4` is now visible at three levels.
+- *The law at 256* (scratch `para6.py`, `3000` random class sets through `0`): no violation of `skeleton ≤ max(4w − 4, n/2 − 8)`, with equality `w − 1` attained at `w = 34, 36, 40` (`skT = 33, 35, 39`). The largest value off heavy quads is `skT = 30 = 2^{m−1} − 2`, the generic term.
+
+**What a proof of the parallelogram law needs** `[D]` / `[C]`. Write `S = F(ε_T)` with `F(t) = F₀ + F₁t + F₂t² + F₃t³ + F₄t⁴`. The terms `F_rε_T^r` with `r ≥ 2` are far deeper. So:
+
+`S ≡ F₀ + F₁ε_T`   to beyond `e_min + w`,   `ord F₁ε_T = e_min + w − 1 + (2^{v₂ s} − 2^a) + (ord F₁ − e_min + 2^a)`.
+
+The upper bound `ord S ≤ e_min + w − 1` then needs two lemmas:
+- **(D1)** the derivative bound `ord ∂S/∂y_q ≤ e_min − 2^a`. This is a statement of the same kind as (S), about a sum over the committees through `q`, but with one chord removed from each term.
+- **(D2)** no tie between `F₀` and `F₁ε_T` at `e_min + w − 1`. In the data `F₀` is always at least a tick deeper. A natural route is the Frobenius halves: `ε_T` is `T` times a square, so if the leading term of `F₀` lies in the square half, the two cannot cancel (§154: `v(A² + TB²) = min(2v(A), 2v(B) + 1)`).
+
+Below the octagon level the same anatomy should hold for every quad, with `(D1)` at that quad's own side level. The generic term `n/2 − 8` belongs to configurations without a heavy quad, where the floor itself dominates. That is the zero-ISI regime of §149, and its bound is a separate, easier question.
+
+**Reading** `[D]`. Accidents in the square-wave model are near-zeros of a degree-four polynomial in the bend of a quad. The bare points (pure characters) would sit on the zero to at least the cross-term order. The cosine, a point plus its mirror, is pushed off by its odd samples, which are exactly the class cosine `D_j`, one tick below. So the prize's three-quarter-turn law is a statement about the odd samples of the square pulses: they are never all hidden. The mirror in the real axis is what makes the certificate finite.
+
+The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
