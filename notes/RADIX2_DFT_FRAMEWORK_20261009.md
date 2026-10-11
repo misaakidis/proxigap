@@ -8033,6 +8033,21 @@ With these, L4 gives the theorem for every `N` and every level. The parity law o
 a statement about one quad (two quarter-turn pairs and their singles), or about rounds of ties between such quads. Uniformity in `N` would
 follow from a birth bound independent of `N`; the nine-point data at `64` are below the seven-point ones. The prize is not proved.
 
+**Addendum (the octave rule in the carry-free model is a theorem, §179)** `[P]` / `[T]`.
+- The peer proxigap-88 proves the octave rule in the carry-free model. The fold squares every polynomial over `F₂` and commutes with the
+  derivative `D` along the conjugate points, while `I = i` stays fixed. So `F(X²) = I^N(A + I·B)²` exactly, where `F(X) = I^N(A + I²B)`, i.e.
+  `A + I²B` is the certificate (§177).
+- Hence `excess(X) − excess(X²) = min(δ, n) − min(δ, n/2) ∈ [0, n/2]` off the ties `δ = n/2, n`, with `δ = ord(A + B) − ord(B)`. Each fold hides at
+  most half a turn, a whole fold chain hides less than one turn, and there are no exception classes in that model (`480` configurations at
+  `64`, `128`, `256`; the bound `n/2` is attained at `128`).
+- This changes two entries of the chain.
+  - (O) becomes "carry-free octave law `[P]` (§179), plus transfer to the true certificate". The transfer is §165's exactness off equality
+    (`[T]`) together with the explicit carry corrections at equality: §116's birth defect `−8`, and the transients `≤ 24` at `128`, both within
+    `n/2`. The open part of (O) is that transfer, a (C)-type statement about carries at equality (proxigap-88).
+  - The safe form used in §166 becomes `excess(X) ≤ excess(X²) + n/2` per fold, so L4 reads `excess < (7/2)n + B(n)`. The bound is still linear,
+    and the induction is unchanged.
+- The nonvanishing direction at the two ties `δ = n/2, n` still has to be checked separately.
+
 ## 179. The carry-free octave law: the fold halves the quarter-turn twist, so the excess drops by at most half a turn under each fold `[P]` / `[T]` / `[D]` harness `o026mi`
 
 **Where this sits.** Obligation (O) of the proof chain (§178): the octave rule in the safe form. §§174, 177 reduced it to a criterion (`c < n/2`). This section replaces the criterion by an exact law, with no exception classes, in the carry-free model.
