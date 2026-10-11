@@ -43,6 +43,8 @@ Claims (each asserted below).
       not add ({0,8,16,24} has w = 24, {2,6,34,38} has w = 36, their union w = 24).
       [T] Second seventeen-point failure of W - 1: J = {0,4,...,28} + {3,7,...,31} + {1} has ord sigma_5 - e_C = 26 = W + 2 (e_C = 42),
       and W_even = 29, so ord sigma_5 <= e_C + W_even - 1.
+  (13) [P] Product-to-sum for cosines: T C_m C_l = D_(m+l+1) + D_(m-l) (multiply by (1+x)^2 = x T).  It drives the pair-sum law: the bracket
+      of two tied cherries is congruent to (number of its terms) C_(d/2) mod T^(2^(a-1)), so its parity decides the cancellation.
 Runtime: about 3 minutes.  The prize is not proved.
 """
 import itertools
@@ -315,9 +317,15 @@ def part12(rnd):
     check("(12) N = 17, two 3-cubes and a lone point: ord - e_C = 26 = W + 2, W_even = 29", (o - eC, eC, W, We) == (26, 42, 24, 29) and o <= eC + We - 1)
 
 
+def part13(rnd):
+    for _ in range(60):
+        m, l = rnd.randrange(-150, 150), rnd.randrange(-150, 150)
+        check("(13) T C_m C_l = D_(m+l+1) + D_(m-l)", same(mulT(mul(C(m), C(l))), D(m + l + 1) ^ D(m - l)))
+
+
 if __name__ == "__main__":
     t0 = time.time()
     rnd = random.Random(27)
-    part1(rnd); part2(rnd); part3(rnd); part4(rnd); part5(rnd); part6(rnd); part7(rnd); part8(rnd); part9(rnd); part10(); part11(rnd); part12(rnd)
+    part1(rnd); part2(rnd); part3(rnd); part4(rnd); part5(rnd); part6(rnd); part7(rnd); part8(rnd); part9(rnd); part10(); part11(rnd); part12(rnd); part13(rnd)
     for k in sorted(COUNT): print("%-110s %5d" % (k, COUNT[k]))
     print("ALL ASSERTS PASSED  %.0f s" % (time.time() - t0))

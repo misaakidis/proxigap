@@ -1835,6 +1835,27 @@ skeleton law directly from `σ_{N−2}`.
 left is to exclude an even coincidence of tangent moments. The only risky shape is a 2-cube of tied cherries with a deep odd outside level,
 which has never been observed.
 
+**Progress on (OC\*).**
+- **Pair-sum law, both branches `[P]`.** Take two cherries tied at the floor, with crossing bit `a`, and not at the depth edge. Let `c` be the
+  parity of 1 + the inside points + the points at depth `a − 1`. Then:
+  - if `c = 1`, the pair cancels by exactly `2^{a−1}`;
+  - if `c = 0` and some outside level below `a − 1` holds an odd count, it cancels by exactly `2^a − 2^{e*}` (a run of ones from digit `e*`
+    to `a − 1`), where `e*` is the deepest such level;
+  - otherwise it cancels by at least `2^a`.
+
+  The key is the product-to-sum identity `T·C_mC_l = D_{m+l+1} + D_{m−l}`. With it, every term of the bracket is congruent to the same
+  cosine, so the bracket is (number of terms) × that cosine.
+- **Base-choice lemma `[P]`.** (OC\*)(i) can fail only if every node at the global minimum is *balanced* (its two blocks have equal
+  order) and their number is even.
+- **Local parity rules `[P]`.** A cherry's jet has the parity of the opposite half-ball as its digit at the parent's bit. Two balanced
+  siblings then either drag their parent into the tie (a count of three) or leave it unbalanced (a free flip). So an even count never
+  survives locally.
+- **(OC\*) proved `[P]`** for low sets of at most three cherries and for the balanced four-cherry shape `((xx)(xx))`. This assumes the low
+  nodes are cherries, no depth edge, and a non-degenerate root, all of which held in every sample.
+- **Open:** a global parity argument for balanced nodes that are not siblings, and proofs of the three assumptions above. A failure of
+  (OC\*) would only remove the certificate; it would not falsify the dilation law.
+
+
 **Nine points `[P]`, under checkable conditions.**
 - Take a cherry `u₀ = {p₀, z₀}`. The near-square form writes `h = Δ(J)Δ(J∖u₀) + Δ(K)² + δ₀Δ(J)Δ(K)`, with `K = J∖z₀`.
 - Its fold is `φ(h) + (u² + u⁴)X² + R`, where `X` is the **sine area**: `h` with every cosine part replaced by its sine part.
