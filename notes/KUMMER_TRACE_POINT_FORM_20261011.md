@@ -1575,9 +1575,39 @@ summed over their two ends.
   `g ≤ Σ_{ab⊂B} max_S w(ab ∪ P_S)`. Collapsing a pair forgets its deepest digit. A chord gains only if the collapsed span contains an element
   of exactly its order, and then it gains one crossing digit.
 - **The floor is a code statement `[P]`.** `g ≥ e_C`.
-- **`g ≤ e_C + W − 1`.**
-  - `[P]` when one chord gains in the double collapse.
-  - `[T]` in general: all 32,662 cheapest closed committees of the nine-leaf tries with depths `< 7`, and 410 sets.
+- **Theorem 27.9 (code level at nine points) `[P]`.** `g ≤ e_C + W − 1` for every nine-point configuration.
+  - *Picture.* Collapsing a pair `P` of depth `β` identifies its two words, i.e. it forgets their digit `β`.
+    - A committee chord at the same depth `β`, in a different node, forms with `P` a balanced quad (Lemma 21.3(i)). It then gains exactly
+      one crossing digit `2^γ`, below its own digit.
+    - Cheapness of the committee forbids three committee points in a node at the excluded cherry's depth: two of them could be traded for
+      the cherry at lower energy. So at most two chords gain.
+    - The digits they gain fit inside one crossing pattern `2^β + 2^γ − 1 ≤ W − 1`.
+  - *Proof outline.* `B` is a cheapest closed committee and `C = K∖B`; the natural pairing of `C` takes its cherries, else the two
+    leftover points.
+    1. **Tree recursion.** For an even set split at the root into `A₀, A₁`:
+       - `w = 2^d` if both parts are odd;
+       - otherwise `w = min(w(A₀), w(A₁))` when these differ, and `ω < w ≤ ω + 2^d` when they are equal (`= ω`).
+    2. **Single-pair gains.** A parallel pair gains `2^γ`, inside a balanced quad of value `≤ W`. An interleaved pair gains at most the
+       nearest chord. Cherries never interleave.
+    3. **No joint gains for two pairs.** A cherry is never split at the root of `ab ∪ P₁ ∪ P₂`.
+    4. **Exchange lemma** (every `N`). A node at the depth of a cherry of `C` holds at most two points of `B`. Otherwise swapping two of
+       them for the cherry changes the energy by `≤ −4`.
+    5. **Complement structure.** `C` contains a cherry. The other two points form a cherry (case A), or are lone points of three
+       comb-like types (S1, S2, S3).
+       - In case A, the total gain is `2^{γ₁} + 2^{γ₂} ≤ (W − 2^{β₁}) + 2^{β₁−1}`.
+       - In S1–S3, swap inequalities put the lone points at least 2, 3 or 5 levels above the cherry, so their gains stay below `2^{b_u}`.
+  - All 123,296 cheapest closed committees of the nine-leaf tries with depths `< 8` satisfy every step (case A 119,125, S1 2,875, S2
+    1,290, S3 6), and the harness re-checks the bound on random sets.
+  - From `N = 11` on, three collapsed pairs can gain jointly. The joint gain is a product of crossing patterns, e.g. chord `{0, 32}` with
+    cherries `{4,36}, {1,33}, {5,37}` gains `4 + 1`. So the all-`N` statement needs a multi-digit (tensor) bound `[C]`.
+- **The Klein product law `[P]` / `[M]`.** Let a Klein square have quads `Q₁, Q₂` (crossings `a₁, a₂`) and tying committees `V_{ij}`. Then
+  `ΣV_{ij} = V_{ac}·[s₁s₂ + r₁r₂(1 + χ)]`:
+  - `s_i` is the quad unit of `Q_i`, whose first odd digit is `2^{a_i+1} − 1` (the quad defect);
+  - `χ` is the cross-ratio of the four cherries.
+  - Since `θ(fg) = Even(f)θ(g) + θ(f)Even(g)`, the first odd digit of the product is the smaller of `ε₁ + 2^{a₂+1} − 1` and
+    `ε₂ + 2^{a₁+1} − 1`, where the `ε_i` are the even digits. When the two are equal they cancel.
+  - With `ε_i = 2^{a_i}` and `a₁ < a₂` this is `2^{a₂} + 2^{a₁+1} − 1`, again a crossing pattern. `[P]`
+  - That the cross-ratio stays above, `ord(1 + χ) ≥ 2^{a₁+1} + 2^{a₂+1}`, is `[M]`: 400 of 400 fillings.
 - **The nine-point failures are generic `[T]`.** Both counterexamples of §24 have an odd minimal face, so `ord σ₅ = g`. The plain law fails
   already in the code.
 - **Quad defect `[P]`.** For a complete quad crossing at `a`, `θ log(V_b/V_a)` has order exactly `2^{a+1} − 1`. The two pairs' half-sums
@@ -1645,7 +1675,7 @@ The recursion is now: **facet law (jets) → condensation → excess adds → fl
 2. **Near-square ties.** Show that some admissible pair always separates (`P₁ ≠ P₂`). One sample set has `P₁ = P₂` for all 36 pairs.
 3. **The fold induction (depth).** The variation lemma ("the tangent is the uniformiser of angle variation") and its tail and Hankel
    versions.
-4. **The code-level bound** `g ≤ e_C + W − 1` when several chords gain.
+4. **The code level for `N ≥ 11`.** A multi-digit (tensor) version of Theorem 27.9; and the cross-ratio bound of the Klein law.
 
 **Status.** New `[P]`:
 - the fold lemma and ball factorisation;
@@ -1656,7 +1686,8 @@ The recursion is now: **facet law (jets) → condensation → excess adds → fl
 - the iterated-collapse floor;
 - the quad defect and the inside-pair lemma;
 - the Klein-square shape and value bound;
-- the condensation identity, the recursive floor (Theorem 27.8), excess-adds and the odd-decided spectator ties.
+- the condensation identity, the recursive floor (Theorem 27.8), excess-adds and the odd-decided spectator ties;
+- the code-level bound `g ≤ e_C + W − 1` at nine points (Theorem 27.9) and the Klein product digit rule.
 
 The nine-point upper half, uniformity in `N`, lemma (U) and the carries are open. **The prize is not proved.**
 

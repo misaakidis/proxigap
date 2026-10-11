@@ -25,6 +25,10 @@ Claims (each asserted below).
       nine-, eight- and seven-point sets.  Asserted after clearing denominators.
   (7) [P] Recursive floor (Theorem 27.8).  e_R = least energy left by a two-step cherry deletion (a cherry u of J, then a cherry of J - u); every area
       term is >= e_R, so ord sigma_5 >= e_R >= e_C, with equality exactly when the number N_R of two-step deletions at e_R is odd.
+  (8) [P] Code level at nine points (Theorem 27.9).  For every cheapest closed committee B (e(B) = e_C) and the natural pairing of its
+      complement (its cherries, else the two leftover points), the collapse bound
+      e~bar(B) = sum_(ab in B) max_(S in {0,1,2 pairs}) w(ab + P_S) satisfies e~bar(B) <= e_C + W - 1, so g <= e_C + W - 1 (Lemma 21.2
+      iterated).  Asserted on random nine-point sets over every cheapest closed committee.
 Runtime: about 1 minute.  The prize is not proved.
 """
 import itertools
@@ -203,9 +207,43 @@ def part7(rnd):
         check("(7) recursive floor: ord sigma_5 >= e_R >= e_C, equality iff N_R odd", o >= eR >= eC and ((o == eR) == (NR % 2 == 1)), (J, o, eR, NR, eC))
 
 
+def natural_pairing(K, Cset):
+    ch = [(p, q) for p, q, b in H.cherries(K) if p in Cset and q in Cset]
+    if len(ch) >= 2: return ch[:2]
+    if len(ch) == 1:
+        rest = [w for w in Cset if w not in ch[0]]
+        return [ch[0], tuple(rest)]
+    return None
+
+
+def part8(rnd):
+    n = 0
+    for _ in range(300):
+        K = tree_config(rnd, rnd.choice([5, 6, 7]), 9)
+        ch = H.cherries(K); W = H.W_of(K)
+        closed = []
+        for B in itertools.combinations(K, 5):
+            Bs = set(B)
+            if any(((p in Bs) + (q in Bs)) == 1 for p, q, b in ch): continue
+            closed.append((e_of(B), B))
+        eC = min(e for e, B in closed)
+        for e, B in closed:
+            if e != eC: continue
+            Cset = [w for w in K if w not in B]
+            pr = natural_pairing(K, Cset)
+            check("(8) the complement of a cheapest closed committee holds a cherry", pr is not None)
+            ebar = 0
+            for a, b in itertools.combinations(B, 2):
+                ebar += max(H.w_code([a, b]), H.w_code([a, b] + list(pr[0])), H.w_code([a, b] + list(pr[1])),
+                            H.w_code([a, b] + list(pr[0]) + list(pr[1])))
+            check("(8) collapse bound e~bar(B) <= e_C + W - 1", ebar <= eC + W - 1, (K, B, ebar, eC, W))
+            n += 1
+    check("(8) committees checked", n >= 300)
+
+
 if __name__ == "__main__":
     t0 = time.time()
     rnd = random.Random(27)
-    part1(rnd); part2(rnd); part3(rnd); part4(rnd); part5(rnd); part6(rnd); part7(rnd)
+    part1(rnd); part2(rnd); part3(rnd); part4(rnd); part5(rnd); part6(rnd); part7(rnd); part8(rnd)
     for k in sorted(COUNT): print("%-110s %5d" % (k, COUNT[k]))
     print("ALL ASSERTS PASSED  %.0f s" % (time.time() - t0))
