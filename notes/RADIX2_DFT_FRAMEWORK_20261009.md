@@ -7882,5 +7882,51 @@ Each inequality is checked on all `392` equidistant two-pair seeds through class
 
 The prize is not proved.
 
+## 176. The general-N seed step, a parity law of openings: in characteristic 2 a seed's lead is a sum of five-point Vandermondes, one per minimal opening, so an odd number of cheapest openings gives the exact skeleton and only even ties are accidents `[P]` / `[T]` / `[D]` harness `o026mf`
+
+**Where this sits.** The induction (§166) and the seed dichotomy (§173) leave the cancelling seeds at their birth level, for every `N`. This
+section reduces general `N` to ties between openings, in the square-wave model of §154. The model decides lemma (S) below `3n/4`, and peer
+proxigap-0f's §§172, 175 supply the openings and the two-pair tie formula. `[D]`
+
+**Intuition.**
+- In characteristic `2` a quarter-turn pair collapses to a double point, and a double point drops out of the committee sum (the restriction
+  rule `s_δ(y, t, t) = s_δ(y)`). So a configuration with five or more unpaired points is led by its singles' own committee sum: it is
+  newborn-type and handled by the level induction.
+- A seed has at most three singles. Its lead appears only after "opening" enough pairs to make five points.
+- Each such opening is one five-point Vandermonde. All of them have residue `1` mod `π`, so the cheapest ones add up mod `2`:
+  - an odd number of cheapest openings cannot cancel, and the seed is nonzero with its skeleton read off the cheapest opening's energy;
+  - an even number cancels, and only those are the accidents.
+
+This is the parity law of §59 (an odd cheapest tier gives excess `0`), lifted from committees to openings.
+
+**The statement** `[P]` given the inclusion–exclusion over opened pairs and the restriction rule (§172), with openings beyond `i₀` deeper
+(§§172, 175) (claim 1). Let the seed have singles `r`, `|r| ≤ 3`, and pairs `P`. The lead is
+
+`Σ_{|I| = i₀} Vand(r ∪ P_I)`,   `i₀ = (5 − |r|)/2`,
+
+with each opening `I` contributing one Vandermonde of depth exactly `20 + e_I` and residue `1`. So at the cheapest depth the residue of the lead
+is the number of cheapest openings mod `2`:
+- **odd**: `skeleton = e_cheapest − E_min`, and the seed is nonzero;
+- **even**: the leading digits cancel, and the two-pair tie formula decides, applied to pairs of tied openings (§§164, 172, 175).
+
+**Nine points, exhaustively at 64** `[T]` (claim 2; scratch `census64_9.py`, true-model skeletons on all `715` orbits).
+- A unique cheapest opening gives the exact skeleton on all `496` orbits: the `336` newborn-type orbits with two pairs and five singles, and
+  `160` seeds.
+- Three tied openings give it on all `24`.
+- Two or four tied openings are strictly deeper on all `131`, never shallower.
+- The two-octagons-plus-single maximum, skeleton `72`, is a four-way tie.
+
+The harness re-checks seven named rows, odd and even.
+
+**In the true model** `[T]` (claim 3; scratch `seeddom9.py`). The nine-point seeds at `64` that cancel in the sense of §173 (no one-pair value
+dominates) all contain an octagon or the `8`-ball, exactly as at seven points.
+
+**Consequence for the proof** `[D]` (claim 4). For every `N`, the seed step of the induction reduces to even ties between openings. Odd ties
+and unique openings are nonzero with explicit depth. Even ties are pairs, or sets of pairs, of tied openings, and the two-pair tie formula,
+proved for equidistant two-pair seeds in §175, is the tool for them.
+
+What remains for the square-wave form of (S) at every `N` is the tie formula for every even tie, not only for the two-pair seeds. For the
+true problem it is the transfer below `3n/4` (§154) together with the lift term (U). The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
