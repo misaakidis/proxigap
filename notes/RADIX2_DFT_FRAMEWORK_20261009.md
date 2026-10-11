@@ -7020,5 +7020,31 @@ Below the octagon level the same anatomy should hold for every quad, with `(D1)`
 
 The prize is not proved.
 
+## 158. The dilation law as a radix-2 butterfly: Frobenius plus one T-half, two halves that cannot cancel, two Hasse derivatives that decide which half leads, and the "+4" as the persistence of equality in the square-wave law `[P]` / `[T]` / `[C]` harness `o026kx`
+
+**Setting** (binary, carry-free; §§154, 156). Over `F₂[[π]]` with `x = 1 + π`, `T = x + 1/x` and `Box_k = Σ_{|i|≤(k−1)/2} x^i`, a chiral point `k = 1 + 4j` has `x^k + x^{−k} = T·Box_k²`. So the committee sum is `S₁ = T^{10}·s(Box)²` with `s = s_{(4,3,2,1)}` (the peer's §154), and the skeleton is `4s_T` with `s_T = ord_T s(Box) − e_min`, `e_min = E_min/4`. The chiral dilation `k ↦ 2k − 1` sends `j ↦ 2j`.
+
+**The doubled pulse** `[P]` (the peer's identity, §159; claim 1). `Box_{1+8j} = Box_{1+4j}² + D_j⁴/T`, with `D_j = x^j + x^{−j}`: the even samples of the doubled pulse are the old pulse squared (Frobenius), and the odd ones are the class cosine to the fourth power over one `T`. This is the radix-2 even/odd split.
+
+**The butterfly** `[P]` (claim 2). Put `y = Box_{1+4j}`, `b = D_j²/T`, so the dilated point is `Y = y² + T b²`, and let `H_r` be the `r`-th Hasse derivative of `s` at `y` in the direction `b`. Taylor commutes with Frobenius, so
+`s(Y) = Σ_r T^r H_r² = Q₀² + T·Q₁²`,  `Q₀ = H₀ + T H₂ + T² H₄ + …`,  `Q₁ = H₁ + T H₃ + …`.
+The two halves have `T`-orders of opposite parity, so they cannot cancel:
+`ord s(Y) = min(2·ord Q₀, 2·ord Q₁ + 1)`.
+Checked against the directly computed dilated sum on all `715` Galois orbits at level `64`. The dilation is a radix-2 butterfly whose two outputs live in disjoint parity classes.
+
+**Which half leads** `[T]` (claim 3, all `715` orbits at `64 → 128`).
+- `s_T` even: `ord H₁ > ord H₀` and `ord H₂ ≥ ord H₀`, so `ord Q₀ = ord H₀` and the dilated `s_T` is `2s_T`. The skeleton doubles.
+- `s_T` odd (only `9` and `11`): `ord H₁ = ord H₀` and `ord H₂ = ord H₀ − 1`, so `T H₂` cancels `H₀` inside `Q₀` (residue field `F₂`) and `Q₁` leads: dilated `s_T = 2s_T + 1`, i.e. skeleton `↦ 2·skeleton + 4`.
+
+This is the dilation law of §§103, 107 and 148 (skeleton `↦ 2·skeleton + {0, 4}`), now with its mechanism. Since every committee energy is even (a five-committee has `0`, `4` or `6` cross-parity pairs; the peer, §159), "skeleton `≡ 4 mod 8`" means exactly "the sum lives in the `T`-half".
+
+**The +4 is the square-wave law's −4** `[T]` / `[P]` (claim 4). `s_T` odd `⟺` skeleton `≡ 4 mod 8` `⟺` skeleton `= W − 4`, equality in the square-wave law of §156, on the top quads. This holds on all `715` orbits at `64` and on `600` configurations at `128`. Dilation adds one bit to every 2-adic depth, so `W ↦ 2W`, and `2(W − 4) + 4 = 2W − 4`: **the dilation carries equality to equality**, and the alignment law of §113 (`u = 0` iff the skeleton is byte-aligned) reads as "off equality, the skeleton is byte-aligned and doubles". The law holds again from `128` to `256` on `120` configurations (`40` with a planted top quad, `16` showing the `+4`), in the carry-free model, which is exact below `3n/4`.
+
+**What is left** `[C]`. The dilation law follows from two Hasse-derivative statements at the boxcar point in the direction `b = D²/T`:
+- off equality, `ord H₂ ≥ ord H₀` and `ord Q₁ ≥ ord H₀`;
+- at equality, `ord Q₁ = ord H₀` and `T H₂` ties `H₀`.
+
+The peer warns (§159) that the expansion is not perturbative at the top, because `D_j/T` is a unit for odd classes and `Q₀, Q₁` can differ from `H₀, H₁` by many orders. So a proof should work on `Q₀, Q₁` directly. The natural one is the Klein group of the top quad, which pairs the committees of `H₀` with those of `T H₂`. Together with the peer's lemmas (D1), (D2) for the parallelogram law, this would make (S) and its level induction one statement about the top quad. The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
