@@ -1525,3 +1525,120 @@ orientations cannot cancel past order `2e + 1`.
    data give `κn + c ≤ 2n − 16` for seven points and `72` for nine points at `64`.)
 
 The prize is not proved.
+
+---
+
+## M24. The seed between two octaves: the exact decomposition over open pairs, the rotation tie proved by levels up to one mixed wall, the octave dilation and the shallow base as a series over the rungs, and where the fold cannot reach `[P]` / `[T]` / `[D]` / `[C]` / `[X]` harness `o026my`
+
+*The user asked that the proof follow the fold (inductive, recursive, periodic), with the lanes reused and every result derived first. This section
+banks the lanes' third and fourth rounds. Notation as in M23: a seed has `p` quarter-turn pairs, `s` singles and order `e = (5 − s)/2`, and
+`u = fe − sk`.*
+
+**The decomposition over open pairs** `[P]` (claim 1; lane L3). For a set `J` of pairs let `G_J` be the certificate with the pairs outside `J` closed
+into diameters, and let `Δ_J = Σ_{K ⊆ J} (−1)^{|J∖K|} G_K`. Then:
+- `G = Σ_J Δ_J` exactly (inclusion–exclusion);
+- `Δ_J = 0` when `|J| < e` (M23);
+- `Δ_J` vanishes whenever a pair of `J` is closed, so it carries one opening, of depth `n/2`, for each open pair;
+- for `|J| = e`, `Δ_J = G_J` is the product of the closed pairs' `−h²` and one five-point certificate, at its exact depth `28 + n + E` at every
+  lift (the five-point lemma).
+
+Flipping the orientation of an open pair moves a minimal `Δ_J` by exactly `n/2`; flipping a closed pair does not move it (`384/384` on the orbit).
+**The right grading of the expansion around the exact zero is the number of open pairs, each worth half a turn**, not the Taylor degree.
+
+**The rotation tie, proved by levels** `[P]` given (R) (lane L2; scratch `finite_checks.py`, `confirm_theta.py`). For a two-pair octagon seed,
+- the first-order coefficient sits exactly `n/2` above the five-point certificate at every level;
+- the huddle ratio moves by `≥ n/2 + 20` under the eighth turn (from 38.5's coefficients, recomputed exactly);
+- a single at an edge midpoint cancels the weight to depth `n/2` (a finite check in `Q(ζ₁₆)`, so valid at every level);
+- two singles at equal distance cancel to `n/2`;
+- the quarter turn of a pair moves it by exactly `n/2`, read off 38.5 without §114's unproved step.
+
+Hence `ρ = n/4` when the number of midpoint singles is even, `ρ = n/2 − 2e_max` with one midpoint and the other two singles different, and
+`ρ ≥ n/2` otherwise. In the last case exactly one handedness stops at `n/2`.
+
+Given (R), the excess is `n/4 + ρ`. That is §164's octagon formula in the true model, together with the handedness switch. So the two-pair
+octagon seeds have skeleton `≤ 3n/4 − 4` at every level, given (R) and `u ≥ 0` (`[T]`): `n/4` from the cheapest committees plus `n/2` from the
+lift depth.
+- **(R)**, the mixed wall: `v(M) > floor + 3n/4`. In the committee form the four cheapest terms sit at `floor − n` in `K` and must cancel by
+  `3n/4 + 1`. Its characteristic-2 version is `2d > E_min + n/4` (`d` the depth of the folded five-point Pell coordinate), which is open. The
+  termwise transfer holds to `floor + min(7n/8, n − 16)`, which is enough for `n ≥ 128` and one tick short at `64`. A peer measures
+  `v(M) = 2n + 28 + 2d_l + 2d` on every seed with `d < n/2` (§189).
+- **The deep side of (W) for `e = 1`** `[C]`. The exact class sums show that the leading terms of `π²Ω` and `R₃` always cancel in `F₂`, so the
+  no-tie input cannot come from leading terms. It reduces to two statements:
+  - NT₁: the two same-handed values do not split at the cap;
+  - NT₂: the second-order bracket never stops at exactly half a turn while the third order sits at `η₁`.
+
+**The zero curve and the shallow base** (lanes L1, L3).
+- *Slope equation* `[P]`. Dividing `G = 0` by `t_A` gives `t_B/t_A = −h_B²Q_A(u)/(h_A²Q_B(w) + t_A K)`. At the double zero the slope depends on the
+  folded points only.
+- *The shallow base* `[P]`, given that orientation corrections inside `Q` and `K` lie deeper than `n/2`:
+  `u_shallow = n/2 + 4 − 2^{a+1}`, with `W = n/2 + 2^a`. This derives M22's `52`, `36`, `4` and level 64's `4`.
+- *The same base from the open-pair layers* `[D]`. The minimal openings sit at `mo = n − W` (an energy count, `[P]`). The shallow member sits at
+  `mo + n/2` (observed). And `sk = W − 4`.
+- *The base as a sum over rungs* `[P]` (claim 3):
+
+  `u_shallow = 4 + Σ_{j=1}^{d} n/2^{j+1}`,  `d = M − 2 − a`,
+
+  one term for each octave between the pairs' own scale and the quarter turn, a geometric series bounded by `n/2 + 4`.
+- *Why sizes are cascades* `[D]`. The contact is a product of chord units, whose binary digits are Lucas ANDs. Sums at one depth are XORs, and the
+  first nonzero digit is the size.
+- *Lemma (R) fails on cousins* `[T]`. There `v(K) − η₁` is `−8` at `64` and down to `−40` at `128`, so the mixed term enters at leading order.
+
+**The octave dilation** `[P]` / `[T]` (claim 2; lane L1). Let `D` send `k` at level `n` to `k² mod 4n` at level `2n` (classes `c ↦ c²`).
+- `D` doubles every chord valuation (`v₂(k² − k′²) = v₂(k − k′) + 1` for odd `k`, `k′`) and maps quarter-turn pairs to quarter-turn pairs with their
+  orientations.
+- On equality seeds `sk(DX) = 2sk(X) + 4` (`56/56` at `64`). The shallow base is homogeneous: `base(2n, a + 1) − 4 = 2(base(n, a) − 4)`. The
+  alignment half-byte is not scaled (M21), and the octagon base `4` is the fixed point.
+- Individual lift parts do not simply double; each octave brings a new sum-angle digit. The octagon `(9, 13, 29, 37, 45, 49, 61)` goes from
+  `{4, 28}` to `{4, 12}`; the cousins `(1, 5, 9, 29, 37, 57, 61)` and `(1, 9, 33, 37, 41, 45, 53)` go `12 → 4` and `4 → 20`. On all `24` level-`64`
+  octagons `D` swaps the deep and shallow handedness at every lift and gives `b = 1`.
+- Up to Galois, `D`'s image is exactly the configurations whose class differences are all divisible by `8` `[P]`. So the level-`128` maxima, which
+  have class distance `4`, are new at their level: **each octave has its own new seeds.**
+
+**Where the fold cannot reach a seed** (claim 4).
+- `[X]` The shortcut "a seed is the tie `A = I·B` of §179" is false. The model has no level relation (`xⁿ = 1 + πⁿ`). Measured: `ord(A + IB) − ord B`
+  is `n/2` on the octagons and the `W = 72` cousin, `22` on the orbit and `30` on a cousin.
+- `[P]` (lane L2, model). `ord(A + IB) − ord B = n/2 + ½[ord(T_Y + B_Y) − ord B_Y]`, where `T_Y` is the folded seed's first-order opening term. The
+  doubled-letter factorisation `A + B = σ_p²·Φ(singles)` (checked `1200/1200`) is §116 in characteristic `2`. It vanishes for one or three
+  singles, which re-derives `e`.
+- `[P]` In the true ring the fold of a seed is an exact zero, so the octave law gives no recursion at a seed. Over `Z₂`, `G(X)² = G(X²) −
+  (1 + i)G₁(X²) + 2Δ(X)`; at a seed both `G₀(X²)` and `G₁(X²)` vanish, and the identity is empty (lane L3). The obstruction is that `±i` is not a
+  Teichmüller point (`v(i² − i) = n/2`): no Frobenius lift fixes the right angle, so a seed's excess has to come from the expansion at its birth
+  level.
+
+**The induction along the fold** `[D]` (lane L4).
+
+`P(n)`: every admissible `X` at level `n` has `G(X) ≠ 0` and
+
+`ex(X) ≤ [E_min(T(X)) − E_min(X)] + H_n(X) + B(n_T)`,
+
+where:
+- `T(X)` is the end of the fold chain: the first seed, at its birth level `n_T`, or five points;
+- the energy bracket telescopes to at most `5n/4 − 64` (§182);
+- `H_n < n` is the excess hidden by the folds, half a turn per level (§179, carry-free);
+- `B` is the seed birth bound, the only place `N` enters.
+
+The dilation gives `B(n) ≤ max(2B(n/2) + 4, B_new(n))`, so **only the seeds new at their level need a direct bound**. The lane recommends running
+the induction in `Z[ζ_{2n}]/4`:
+- lifts are visible there;
+- seeds fold to honest zeros;
+- the octave law gains a single carry term;
+- a binomial count suggests the length-`2` model is exact below `13n/8` `[D]`. The orbit at `64` (`112 > 104`) is covered by the exhaustive census.
+
+The single open statement is the even-tie bound at seeds new at their level, together with the model–truth transfer there: (ET) + (TS).
+Peer §190 gives the tie's combinatorics: an even tie of openings is resolved by the `(1 + z)`-adic order of its generating polynomial over `F₂`,
+whose Lucas digits are the cube moves.
+
+**Status.** Proved at every level:
+- the open-pair grading;
+- the order of the zero;
+- the rotation tie up to (R);
+- the octave dilation's action;
+- the periodicity of the shallow base.
+
+Open:
+- (R) (model inequality `2d > E_min + n/4`);
+- NT₁ and NT₂ (deep side);
+- the three-pair lead;
+- (ET) + (TS) at seeds new at their level.
+
+The prize is not proved.
