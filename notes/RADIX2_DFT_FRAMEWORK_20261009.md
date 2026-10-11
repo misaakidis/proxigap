@@ -10172,14 +10172,25 @@ distance is `v(D + m) = n + v(m)` exactly. So `e_tie = ½[(near) + n]`, i.e. **t
 `104 = 2·84 − 64`, `88 = 2·76 − 64`. The certificate's excess beyond one turn over the tie is half the anti-certificate's closeness to one
 square root of the norm product beyond that turn; and the two roots can never both be close, since they differ by `2m`.
 
-**The square class is affine in the orientation bits** `[T]` (claim 3). On the orbit, `M̃` is a square iff `l₁ = 0` and `l₂ ⊕ l₄ = 1`; the loss
-class is `l₁ = 1` and `l₂ = l₄`. This is §110's law ("the tie is the orientation parity of the two same-class pairs, affine in the lift bits"),
-now read as §57's mod-squares shadow of the right angle: flipping the orientation of a quarter-turn pair moves `M̃` across a square class, and
-the accident needs the two same-class pairs' orientations to disagree while the third pair's partner keeps its lift.
+**Orientation parity decides whether anything happens, translation decides what** `[T]` (claim 3). Write the pair orientations
+`o₁ = l₂` for `(1, 33)`, `o₃ = l₁ ⊕ l₄` for `(17, 49)` (the two pairs in the same class modulo `8`), and `l₁` for the half-turn translation of the
+pair `(17, 49)` as a whole; the third pair's orientation `l₃` never enters. Then: `o₁ ⊕ o₃ = 0` gives the plain class; `o₁ ⊕ o₃ = 1` with `l₁ = 0`
+gives the square, the accident; `o₁ ⊕ o₃ = 1` with `l₁ = 1` gives the loss. This is §110's law ("the tie is the orientation parity of the two
+same-class pairs") with its second bit named: **the orientation parity decides whether the certificate leaves its carry-free order, and the
+translation of the pair decides whether it goes up (a zero on the circle, `M̃` square) or down (a zero beyond it, `M̃` not a square)**. The
+square class is not an affine function of all four bits; it is affine on each slice `l₁ = const`.
 
 **Squares without a tie** `[T]` (claim 4). The five-point sets `(5, 21, 25, 93, 117)` and `(13, 25, 65, 105, 121)` at `64` are squares with
 `e_tie = 68`, distances `72` and `64`, and no accident: depth `= j₀ = 124`. A square is necessary for an excess over the tie beyond one turn, not
 sufficient for a lift accident; the accident is the square together with a zero on the circle.
+
+**Census** `[T]` (claim 5). On `192` random seven-point sets at `64` and `128` with `0, 1, 2, 3` quarter-turn pairs (`24` each; scratch run
+`census_sq.py`) and the harness's own `96`: `M̃` is a square on `4` sets, all two-pair seeds, with excess over the tie `n + 4` (three, scratch) and
+`n + 12` (one, harness), near-root distance `2e_tie − n`, and none with an accident; every
+non-square has excess over the tie at most `n − 12` (`52` at `64`, `116` at `128`); and the excess over the tie is `4·odd` on every tie-case set and `0`
+on the no-tie sets (§§47, 57). So the
+generic square case is a root approached by `8` or `24` beyond one turn without an accident; the accident needs the square together with a zero
+on the circle, which in the census only the orbit's three-pair structure supplies.
 
 **Reading** `[D]`. §49's root-approximation question now has its first exact instances: on the orbit the anti-certificate approaches a square
 root of the norm product to `72`, `88` or `104` level-`64` units (`8`, `24`, `40` beyond one turn), and which happens is decided by two orientation

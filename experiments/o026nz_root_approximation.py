@@ -16,11 +16,15 @@ Claims.
           = j0, e_tie = 20, non-squares.
   (2) [P] in the square case e_tie = [v(D - m) + v(D + m)]/2 - v(m) exactly, and the far root is at one turn exactly because D + m = (D - m) + 2m
           with v(D - m) > v(2m); the near root's distance is e_tie + (e_tie - n): 72 = 68 + 4, 104 = 84 + 20, 88 = 76 + 12.
-  (3) [T] the square class is affine in the orientation bits: square iff l1 = 0 and l2 xor l4 = 1 (section 110's law, here as the mod-squares
-          shadow of the right angle of section 57); loss iff l1 = 1 and l2 = l4.
+  (3) [T] with o1 = l2 and o3 = l1 xor l4 the orientations of the two same-class pairs (1, 33) and (17, 49), and l1 the half-turn translation
+          of the pair (17, 49): o1 xor o3 = 0 is the plain class; o1 xor o3 = 1 is the square (accident) when l1 = 0 and the loss when l1 = 1
+          (section 110's orientation-parity law with its second bit named); l3 never enters.
   (4) [T] the two five-point squares at 64, (5, 21, 25, 93, 117) and (13, 25, 65, 105, 121): e_tie = 68, distances 72 and 64, no accident
           (depth = j0 = 124): a square without a tie, the root approximation being the whole excess.
-Runtime: about 2 s.
+  (5) [T] census: on 96 random seven-point sets at 64 and 128 with 0..3 quarter-turn pairs (12 each) the squares are two-pair seeds with
+          e_tie = n + 4 (three) or n + 12 (one), near-root distance 2 e_tie - n, and no accident (depth = j0); non-squares have e_tie <= n - 12;
+          e_tie is 4 mod 8 in the tie case and 0 in the no-tie case.
+Runtime: about 1 min.
 """
 import itertools
 import sys
@@ -97,4 +101,28 @@ if __name__ == "__main__":
         r = analyse_root(n, ks)
         assert r['square'] and r['e_tie'] == 68 and {r['v(D-m)'], r['v(D+m)']} == {72, 64} and r['vG'] - n == r['j0'] == 124, (ks, r)
     print("claim 4: the five-point squares at 64 have e_tie = 68 with distances 72 and 64 and no tie")
+    import random
+    rng = random.Random(212)
+    v2 = lambda x: (x & -x).bit_length() - 1
+    tally = []
+    for n2 in (64, 128):
+        for pairs in (0, 1, 2, 3):
+            got = 0
+            while got < 12:
+                ks = sorted(rng.sample(range(1, 2 * n2, 4), 7))
+                if len({k % n2 for k in ks}) < 7:
+                    continue
+                if sum(1 for a, b in itertools.combinations(ks, 2) if 2 ** v2(a - b) == n2 // 2) != pairs:
+                    continue
+                got += 1
+                r = analyse_root(n2, ks)
+                assert r['e_tie'] == 0 or r['e_tie'] % 8 == 4, (ks, r)   # 4 odd in the tie case, 0 in the no-tie case
+                if r['square']:
+                    near = max(r['v(D-m)'], r['v(D+m)'])
+                    assert pairs == 2 and r['e_tie'] > n2 and near == 2 * r['e_tie'] - n2 and r['vG'] - n2 == r['j0'], (ks, r)
+                    tally.append((n2, ks, r['e_tie'] - n2))
+                else:
+                    assert r['e_tie'] <= n2 - 12, (ks, r)
+    assert tally
+    print(f"claim 5: census of 96 sets: squares (n, ks, e_tie - n) = {tally}, all two-pair seeds, near root 2 e_tie - n, no accident; non-squares <= n - 12; e_tie = 4 mod 8 or 0")
     print("o026nz: all claims hold. The prize is not proved.")
