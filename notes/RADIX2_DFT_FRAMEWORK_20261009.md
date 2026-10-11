@@ -7360,5 +7360,80 @@ So the certificate's leading digit is the one-carry term, and off equality every
 
 Off equality there are no conflicts at all. **Carries cause every conflict, and only at equality**, where the square-wave law is sharp and lifts act (§§162–163). There the second Hilbert carry collides with the first. Lemma (U) is then a bound on that collision: two carry layers can cancel by at most one turn. The prize is not proved.
 
+## 166. The induction over digits and over N, made explicit: the excess is a sum of newborn gaps plus one seed's birth excess; the gaps form a geometric series, so any linear birth bound propagates to every N and every level `[P]` / `[T]` / `[D]` harness `o026lp`
+
+**Headline** `[P]`, conditional. Let `B(n)` be a bound for the excess of seeds at their birth level `n`, increasing in `n`. Suppose the octave rule
+holds in its safe form: under a fold the excess does not increase unless the fold lands on a seed, in which case it is at most `B(n)`; and a
+nonzero fold has a nonzero preimage. Then **for every `N` and every level `n`, every non-seed configuration has `excess < (5/2)n + B(n)` and a
+nonzero certificate.** The seven-point data give `B(n) = 2n − 16`, hence `excess < 4.5n`. The number of points enters only through `B`. So
+uniformity in `N`, missing until now, reduces to a birth bound for seeds that is uniform in `N`. `[D]`
+
+**Intuition.** Fold the configuration again and again, i.e. square all points.
+- Nothing happens to the excess while no two points are a quarter turn apart (the octave rule; the fold is Frobenius on the carry-free
+  layer, §165).
+- When exactly one quarter-turn pair appears, the next fold makes it antipodal. An antipodal pair is a scalar factor (§116), so the pair is
+  peeled off, `N` drops by two, and the excess changes by an explicit energy *gap*.
+- When two pairs appear at once, the configuration is a seed and its next fold is an exact zero: the chain ends, and what remains is that
+  seed's birth excess.
+- Five points end the chain with excess `0` (the five-point lemma).
+
+Each fold halves the level, so the gaps live at levels `n, n/2, n/4, …` and add up like a geometric series. The level runs out long before the
+gaps can accumulate, which is the geometric-series picture made into an induction.
+
+**Newborn recursion** `[P]` (claim 1). If `X` has exactly one quarter-turn pair at level `n`, its fold `X²` (the same exponents mod `n`, at level
+`n/2`) has exactly one antipodal pair, and `G_{n/2}(X²) = −(2 − η²)²·G_{N−2}(rest²)` exactly. Hence
+
+`excess_{n/2}(X²) = gap + excess_{N−2}(rest²)`,   `gap = E_min(rest²) − E_min(X²) ≥ 0`.
+
+For seven points the five-point remainder has excess `0`, which is §116's newborn law. The harness checks the factorisation and the identity on
+a named row.
+
+**The gaps are a geometric series** `[P]` (claim 2). Replace the pair points of a cheapest committee of `X²` by points of the rest; this is
+possible for `N ≥ 7`. At most seven chords change, each non-antipodal and so of energy `≤ n/4` at the fold level, and the antipodal chord
+disappears when both pair points were present. Hence `0 ≤ gap ≤ 5n/4`. Newborns along one chain happen at distinct levels, so
+`Σ gap_j < (5/2)n`.
+
+Measured maxima are far smaller:
+- `56` at level `128` for seven points, over all `48,048` one-pair representatives of the §131 census (where the newborn law also holds
+  exactly on `47,280`, and on the other `768` the excess is `8` lower);
+- `24` for nine points, sampled.
+
+**The octave rule, exhaustively at 128** `[T]` (claim 3; scratch `octave128.py`). This covers all `93,808` representatives with at most one pair,
+at lift `0`. The excess is preserved under the fold on `92,977` of them. The exceptions sit exactly where the peer's §165 puts the active carry
+layers:
+- one-pair rows whose folded rest has quarter-turn pairs lose a byte (`768`);
+- zero-pair rows whose fold is the level-`64` three-pair orbit deviate on `32` of `2,239`. In `30` of those the excess at `128` equals another
+  lift of the fold seed. In `2` it exceeds the seed's maximum over lifts, by `16` and `24` (the transients of §131).
+
+So the rule holds in the safe form used above.
+
+**The recursion predicts the excess** `[T]` (claim 4; scratch `induction.py`). On random non-seed configurations, predicted = actual on:
+
+| points | level | exact | otherwise |
+|---|---|---|---|
+| `7` | `128` | `268` of `270` | `2` lower by `8` |
+| `9` | `128` | `102` of `103` | `1` lower by `16` |
+| `11` | `128` | `25` of `25` | — |
+| `9` | `256` | `14` of `14` | — |
+
+All deviations are negative. The chains end as `(newborn, five)`, `(seed)`, `(newborn, seed)` or `(newborn, newborn, five)`.
+
+**The proof** `[P]` (claim 5). Follow the fold chain:
+- fold steps do not increase the excess, or are bounded by `B(n)` when they land on a seed;
+- each newborn adds `gap_j` and lowers `N` by two;
+- the chain ends at five points (excess `0`, `G ≠ 0` by the five-point lemma) or at a seed (excess `≤ B(n_b) ≤ B(n)`, `G ≠ 0` there by finiteness).
+
+Nonvanishing travels back up the chain through the octave rule's nonvanishing direction and through the factorisation at newborns. Summing,
+`excess < (5/2)n + B(n)`.
+
+**What is left** `[D]`.
+- (O) The octave rule as a theorem in its safe form, including its nonvanishing direction. This is the Graeffe defect lemma (§§151, 163, 165);
+  its two exception classes are carry-active and bounded by data.
+- (B) The seed birth bound at every level. For seven points it is (S), skeleton `≤ W_tree − 4 ≤ 3n/4 − 4` (§§131, 156, 164, with the
+  peer's closed octagon formula), and (U), the rotation-zero closeness `≤ n/2 + 4` (§§150, 163).
+- (B) uniform in `N`. Seeds with more points have more quarter-turn pairs; the data at nine points stay within `2n − 16` on the samples so far.
+
+With (O) and (B) the prize's core statement, nonvanishing for every `N` and every level, follows from this section. The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
