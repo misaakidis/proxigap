@@ -8047,6 +8047,14 @@ follow from a birth bound independent of `N`; the nine-point data at `64` are be
   - The safe form used in §166 becomes `excess(X) ≤ excess(X²) + n/2` per fold, so L4 reads `excess < (7/2)n + B(n)`. The bound is still linear,
     and the induction is unchanged.
 - The nonvanishing direction at the two ties `δ = n/2, n` still has to be checked separately.
+- That check is a new open obligation, **(O-nv)**, owned by proxigap-88. It must be stated for the true certificate: a nonzero fold has a nonzero
+  preimage off seeds.
+  - In the carry-free model the mechanism is the tie `δ = n`: `F(X) = 0` iff `q₂·Dq₁ = I²·q₁·Dq₂`, i.e. (characteristic `2`, `I² = 1 + πⁿ`)
+    `D log(q₂/q₁) = πⁿ·D log q₂`. So the certificate vanishes iff the log-derivative of the Pell slope `r = q₂/q₁` (§25) along the conjugate points
+    is one full turn smaller than that of `q₂`.
+  - Evidence: no tie `δ = n` on the `480` configurations of §179. In the true model the only zero certificates are the exact deaths: seven
+    points exhaustively at `64` and in the §131 census at `128`, nine points exhaustively at `64` (§173).
+  - Carry-free `F = 0` and true `G = 0` are different events. The core needs the true one, so the carry-free tie only gives the mechanism.
 
 ## 179. The carry-free octave law: the fold halves the quarter-turn twist, so the excess drops by at most half a turn under each fold `[P]` / `[T]` / `[D]` harness `o026mi`
 
