@@ -8140,5 +8140,52 @@ The perfect-square structure of §175 (`δ²X²`) is the natural tool for each i
 
 The prize is not proved.
 
+## 181. The reduction lemma for non-equidistant two-pair seeds: swapped seeds by the Moore determinant, unequal openings by a closeness inequality `[P]` / `[T]` / `[D]` harness `o026ml`
+
+**Where this sits.** §175 proved link (D) of §178 for two-pair seeds whose singles are equidistant from both pairs: the mixed term is `hk·δ²X² +` corrections and lies deeper than the openings `T_a + T_b`. This section treats the other two-pair seeds. It is item 1 of the open list for seven-point (S) in the square-wave model. `[D]`
+
+**The types of singles** `[P]` (claim 1). By the ultrametric inequality a single `c` is of one of three types:
+- **equidistant (E):** `d(c, a) = d(c, b) = d < S`;
+- **closer to `a` (A):** `d(c, a) = D > S`, `d(c, b) = S`;
+- **closer to `b` (B):** the mirror case.
+
+Equal opening energies with a non-equidistant single force exactly one E, one A and one B with the same `D`. Otherwise `D₁ + D₂ − S` would have to be a power of two. Checked on every two-pair seed at `64` and `128`.
+
+**Swapped seeds: the Moore determinant** `[P]` (claim 2). Shift so that `y_E = 0`, and let `Δ(u, v) = uv(u + v)`, the Moore determinant of `u, v` over `F₂`.
+- Exactly, the singles' Vandermonde is `V_r = Δ(y_A, y_B)`, and the field term of the equidistant single is `δ·y_a·y_b = Δ(y_a, y_b)`. These are the two terms of `X` that §175 had to treat as a tie.
+- In characteristic `2`, `Δ` is additive in each argument. With `y_A = y_a + ε_A` and `y_B = y_b + ε_B` (`ε` of order `D`), the tie cancels exactly:
+
+`X = Δ(ε_A, y_b) + Δ(y_a, ε_B) + Δ(ε_A, ε_B) + δ[ε_A(δ + ε_A) + ε_B(δ + ε_B)]`,   so `ord X ≥ D + 2d`.
+
+- The singles have energy `e(r) = 2d + S`, and `π_a = d + D + S`. With `ord(T_a + T_b) ≤ e(T_a) + 2S − 1`, the square term is at least `2Q − 3S + 1 ≥ Q/2 + 1` deeper, because `S ≤ Q/2` when `D > S`.
+- Checked on all `112` swapped seeds through class `0` at `64` and all `2576` at `128`: the Moore identities hold exactly, `ord X − (D + 2d) ≥ 3`, and the margins are at least `9` and `16`.
+
+**Why this works** `[D]`. A swapped pair is two singles that see the two pairs in mirror image. Their Vandermonde is the Moore determinant of their positions relative to the equidistant single, and so is the field term of the pairs. The Moore determinant is the elementary `F₂`-bilinear object, so moving each single by its offset from the corresponding pair changes it additively. This is the same mechanism that makes swapped pairs cancel in the two-pair formula (§172).
+
+**Unequal opening energies: a closeness inequality** `[P]` given the inequality / `[T]` (claim 3).
+- Here `ord(T_a + T_b) = min(e_a, e_b)` exactly.
+- Let `m = min(π_a, π_b)` and `σ₀ = min_c(d(c, a) + d(c, b))`. With `ord X ≥ min(e(r), S + σ₀)`, the square term is deeper by at least
+
+`Φ = 2Q + 2S − 2m + min(e(r), 2S + 2σ₀ − e(r))`,
+
+which depends only on the closeness tree of the five anchors.
+- `min Φ = 2` on every unequal-energy two-pair seed through class `0` at levels `64`, `128` and `256` (`1 051 680` seeds; scratch `phi.py`). The worst pattern is the same at every level.
+
+**The corrections** `[T]` (claim 4). Every term of `M` other than the square lies strictly deeper than `T_a + T_b` on all non-equidistant two-pair seeds at `64`, by at least `10`; at `128` by at least `18` (§175 scratch).
+
+**Status of the two-pair reduction lemma** `[D]`.
+- **Equidistant:** proved (§175).
+- **Swapped:** proved here, by the Moore determinant.
+- **Unequal energies:** proved given `Φ ≥ 1`, a finite statement about five-point closeness trees, checked to level `256`.
+- **Corrections:** computed exactly to level `128`.
+
+The remaining items for seven-point (S) in the square-wave model:
+1. `Φ ≥ 1` written out over the closeness-tree types.
+2. A general bound on the corrections.
+3. The three-pair reduction (margin `≥ 9` at `64`).
+4. The newborn no-tie statement (§180).
+
+The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
