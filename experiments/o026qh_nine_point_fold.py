@@ -38,7 +38,12 @@ Claims (each asserted below).
       (the sixteen even classes), so ord sigma_5 <= e_C + W_even - 1 holds there.
   (11) [P] Dilation theorem (five and seven points; framework section 158, claim 3).  For the facet sum sigma_(N-2) of N = 5 or 7 classes,
       skeleton(2J) = 2 skeleton(J) + (skeleton(J) mod 2): one fold doubles the skeleton and adds one exactly when the sine half decides.
-Runtime: about 2 minutes.  The prize is not proved.
+  (12) [P] Code weights of sumsets add: w(S_1 + ... + S_k) = sum w(S_i) for even multisets counted mod 2 (the generating series
+      factors); a perfect tree of 2^j cherries at depth b with levels d_1 < ... < d_j (twists allowed) has w = 2^b + sum 2^(d_i); unions do
+      not add ({0,8,16,24} has w = 24, {2,6,34,38} has w = 36, their union w = 24).
+      [T] Second seventeen-point failure of W - 1: J = {0,4,...,28} + {3,7,...,31} + {1} has ord sigma_5 - e_C = 26 = W + 2 (e_C = 42),
+      and W_even = 29, so ord sigma_5 <= e_C + W_even - 1.
+Runtime: about 3 minutes.  The prize is not proved.
 """
 import itertools
 import random
@@ -282,9 +287,37 @@ def part11(rnd):
             check("(11) dilation: skeleton(2J) = 2 skeleton(J) + (skeleton(J) mod 2) (N = %d)" % N, sk2 == 2 * sk + (sk % 2), (J, sk, sk2))
 
 
+def sumset(*sets):
+    out = collections.Counter({0: 1})
+    for S_ in sets:
+        new = collections.Counter()
+        for a, ca in out.items():
+            for b in S_: new[a + b] += ca
+        out = new
+    return [v for v, c in out.items() if c % 2]
+
+
+def part12(rnd):
+    for _ in range(60):
+        k = rnd.choice([2, 3])
+        sets = []
+        for _i in range(k):
+            a = rnd.randrange(0, 16); e = (1 << rnd.randrange(0, 6)) * (2 * rnd.randrange(0, 4) + 1)
+            sets.append([a, a + e])
+        ss = sumset(*sets)
+        if not ss: continue
+        check("(12) code weights of sumsets add", H.w_code(ss) == sum(H.w_code(S_) for S_ in sets), (sets, ss))
+    check("(12) twisted perfect tree {0,4,16,20} + {2,14,18,30}: w = 16 + 4 + 2", H.w_code([0, 4, 16, 20, 2, 14, 18, 30]) == 22)
+    check("(12) unions do not add", H.w_code([0, 8, 16, 24]) == 24 and H.w_code([2, 6, 34, 38]) == 36 and H.w_code([0, 8, 16, 24, 2, 6, 34, 38]) == 24)
+    J = sorted(list(range(0, 32, 4)) + list(range(3, 32, 4)) + [1])
+    o = tord(sigma(J, 5)); eC, n0 = H.closed_floor(J, 5); W = H.W_of(J)
+    We = max(H.w_code([J[i] for i in range(17) if m >> i & 1]) for m in range(1, 1 << 17) if bin(m).count('1') % 2 == 0)
+    check("(12) N = 17, two 3-cubes and a lone point: ord - e_C = 26 = W + 2, W_even = 29", (o - eC, eC, W, We) == (26, 42, 24, 29) and o <= eC + We - 1)
+
+
 if __name__ == "__main__":
     t0 = time.time()
     rnd = random.Random(27)
-    part1(rnd); part2(rnd); part3(rnd); part4(rnd); part5(rnd); part6(rnd); part7(rnd); part8(rnd); part9(rnd); part10(); part11(rnd)
+    part1(rnd); part2(rnd); part3(rnd); part4(rnd); part5(rnd); part6(rnd); part7(rnd); part8(rnd); part9(rnd); part10(); part11(rnd); part12(rnd)
     for k in sorted(COUNT): print("%-110s %5d" % (k, COUNT[k]))
     print("ALL ASSERTS PASSED  %.0f s" % (time.time() - t0))

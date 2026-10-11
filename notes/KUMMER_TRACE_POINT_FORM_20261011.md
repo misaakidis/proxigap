@@ -613,7 +613,7 @@ Neither is proved here. (S-univ) involves only universal objects and is the natu
 # Addendum 4: the fold in Frobenius halves, and the square-wave law for seven points
 
 *Harnesses `experiments/o026qe_fold_halves.py` (about 2 min; sections 18–24), `experiments/o026qf_seven_point_law.py` (4 to 6 min;
-section 25), `experiments/o026qg_square_root_jets.py` (about 2 min; section 26) and `experiments/o026qh_nine_point_fold.py` (about 2 min;
+section 25), `experiments/o026qg_square_root_jets.py` (about 2 min; section 26) and `experiments/o026qh_nine_point_fold.py` (about 3 min;
 section 27). The model is that of addenda 2–3: `x = 1 + π` over `F₂[[π]]`, `T = x + 1/x`, all
 orders are `T`-orders, `y(j) = Box_{1+4j}`, `S = s_{4321}(y)`, skeleton `= ord S − e_min`, `W` = the largest 2- or 4-sum order (§16). New notation:
 `C_m = Box_{2m+1}` (with `C_{−1−m} = C_m`), `D_m = x^m + x^{−m}`, `S_m = D_m/T` (the sine), `parent(j) = j/2` for even `j` and `(−1−j)/2` for odd `j`,
@@ -1410,7 +1410,7 @@ The square root folds each point one level up. Splitting it along the trie makes
 
 ## 27. Nine points and the fold: dipoles, areas, and a tie lemma on the 2-adic tree `[P]` / `[T]`
 
-*Harness `experiments/o026qh_nine_point_fold.py` (about 2 min). This section works toward the upper half of the cherry floor (§24) at
+*Harness `experiments/o026qh_nine_point_fold.py` (about 3 min). This section works toward the upper half of the cherry floor (§24) at
 `N ≥ 9`. It leads with the geometric and binary picture; the numerics are sanity checks. The prize is not proved.*
 
 ### 27.0 The picture
@@ -1885,6 +1885,50 @@ and the max-`κ` cherries are exactly the `2^{m−1}` cherries along `δ_m`.
 `[T]` 103 cubes for the direction orders and pairwise cross terms, 40 four-cubes for three-direction cross terms, and 115 cubes for the
 screening.
 
+### 27.5f The uniform law: one crossing digit per binary choice `[P]` / `[T]` / `[C]`
+
+**Picture.** A committee slot that can hold any one of `2^j` equivalent cherries sits in a perfect binary tree of cherries, with levels
+`d₁ < … < d_j` under the cherry depth `β`. Each level is one independent binary choice, and each contributes one crossing digit `2^{d_i}`
+to the face's excess (the tensor law). The tree's own code weight is `2^β + Σ 2^{d_i}`, so it already contains all those digits. A second
+slot's digits all lie below its own cherry digit, which is at most the deepest slot's. So they fit in the room left under `2^β`. `W` sees
+only one quad, `2^β + 2^{d₁}`, and two slots with two levels each fill it exactly; that is the seventeen-point failure.
+
+**Code weights `[P]`.**
+- **Sumsets add.** `w(S₁ + ⋯ + S_k) = Σ w(S_i)` for even multisets counted mod 2, because the generating series factors.
+- **Unions do not add.** If two separated sets have different weights, their union has the smaller one. (Example: `{0, 8, 16, 24}` has
+  weight 24, `{2, 6, 34, 38}` has 36, and their union has 24.)
+- **Perfect trees of cherries**, twists allowed, have `w = 2^β + Σ_i 2^{d_i}`.
+
+**Tensor excess lemma `[P]`.** For a pure tensor face with generic factors, the excess is `Σ_v Σ_{a∈D_v} 2^a ≤ w(C_{v*}) − 1 ≤ W_even − 1`. Here
+`C_{v*}` is the deepest slot's tree, and `W_even` is the largest code weight of an even sub-configuration.
+
+**Code level `[P]`, when the complement of a cheapest closed committee is a union of cherries, for every `N`.**
+- *Path lemma.* Along the path up from a chord's meeting node, its weight can only stay, drop to a minimum, or tie and add a crossing digit.
+  A drop below the chord's own digit never recovers.
+- *Exchange lemma.* At most two chords gain.
+- *Conclusion.* `g ≤ e_C + w(A*) − 1 ≤ e_C + W_even − 1`, where `A*` is the deepest gaining chord together with the cherries that realise its
+  gain. Complements with lone points are only tested beyond nine points.
+
+**Where `W − 1` first fails `[T]`.**
+- It holds on every try with node depths `≤ 5` at `N = 11` (21,631), `13` (81,756) and `15` (264,895). At `N = 17` with depths `≤ 4`, exactly
+  two of 2,546 tries fail.
+- `[P]` A pure two-slot face needs at least eight cherries plus a point to reach `W`, so `N ≥ 17` for faces of that kind.
+- The second seventeen-point failure is `{0, 4, …, 28} ∪ {3, 7, …, 31} ∪ {1}`, with `ord σ₅ − e_C = 26 = W + 2` and `W_even = 29` (harness).
+
+**`[C]` The uniform law.**
+
+> `ord σ₅ ≤ ẽ + W_even − 1 ≤ e_C + W_even − 1`.
+
+- `[T]` It held on about 2,900 adversarial configurations up to `N = 21`, with smallest slack 2: lone-point sweeps over cube templates,
+  4-cubes, two 3-cubes, cubes with quads and cherries, and compact random tries. Over the same configurations the `W` law fails 462 times.
+- At `N ≤ 9` the proved `W` law (Theorems U and 27.9) is the stronger one.
+- The proofs use a smaller set than `W_even`: one chord plus a perfect tree of cherries. A sharper candidate is therefore
+  `W ≤ W_cube ≤ W_even`.
+- Not proved:
+  - the `σ₅` level when odd-led factors (a lone point at a midpoint depth) leave the face;
+  - faces built from lone-point swap pairs;
+  - code-level complements with lone points.
+
 ### 27.6 What remains for `N ≥ 9`
 
 The recursion is now: **facet law (jets) → condensation → excess adds → floors as iterated cherry deletions.** Since independent ties add
@@ -1915,7 +1959,9 @@ pattern. What it still needs:
 - the Klein cross-ratio bound and the tensor-tie law (§27.5d);
 - **the dilation theorem for five and seven points (Theorem 27.10)**: one fold doubles the skeleton, plus one when the sine half decides.
 
-New `[X]`: the cherry-floor law with `W − 1` fails at seventeen points (§27.5d); the candidate repair uses `W_even` `[C]`.
+New `[X]`: the cherry-floor law with `W − 1` fails at seventeen points (§27.5d), and seventeen is the first size where it fails `[T]`.
+New `[C]`: the uniform law `ord σ₅ ≤ ẽ + W_even − 1` (§27.5f). It is proved at the code level for complements made of cherries and for
+pure tensor faces, and tested on about 2,900 adversarial configurations up to twenty-one points.
 
 The nine-point upper half, uniformity in `N`, lemma (U) and the carries are open. **The prize is not proved.**
 
