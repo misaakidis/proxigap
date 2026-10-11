@@ -6385,6 +6385,11 @@ five-point lemma.
 
 The prize is not proved.
 
+**Addendum (after §150)** `[T]`. The list `ρ ∈ {0, 8, 16, 24, 48}` above is what the `1,100` sampled configurations show, not a bound: the peer's
+Lagrange inversion (§150) finds `ρ ∈ {32, 56, 64}` as well, from a conjugate pair of rotation zeros approaching together, with `ρ = 64 = n` on the
+extremal `[1, 9, 17, 49, 69, 97, 101]`. The structural statements (two residues only, `κ ∈ 8Z`, `κ − skeleton ∈ {0, 4, 12}`, `ρ = −8` exactly on escape)
+are unaffected.
+
 ## 148. The heart of the problem across mathematics and physics: the committee sum as one Pfaffian and as the area of a closed polygon, the floor as a tropical q-binomial and a weighted dyadic spectrum, the three Nyquist bins, the dilation towers as Weierstrass preparation, and a literature map `[P]` / `[T]` / `[D]` / `[C]` harness `o026kk`
 
 **Question.** Which theorems, lemmas, techniques and conjectures in mathematics and physics describe the heart of the problem, and how do the DFT, the modulus, the Nyquist bins and congruences enter? The heart is lemma (S): the sum of the twenty-one committee Vandermondes `S₁ = Σ_{|B|=5} Vand(η_B)` does not cancel more than `n − 20` beyond its floor `20 + E_min` (§§103–107, 146). This section adds two exact identities that make (S) one object for every `N`, a closed form of the floor, the Nyquist reading, a structural law of the dilation towers, and the map of what exists in the literature. The section and harness numbers were agreed with the peer, who holds §131 (level-128 census) and §147 (seed expansion).
@@ -6481,6 +6486,81 @@ The largest closeness is `36 = n/2 + 4`, so `ρ ≤ 64 = n`: **lemma (U)'s equal
 **Interpolation: a fair share** `[P]` (claim 4). For `N + 1` nodes `s_j` with `δ_j = Σ_{i≠j} v(s_j − s_i)` and any `z` with residue `≠ 1` (where `v(P(z)) = μ`, §147), Lagrange's formula `P(z) = Σ_j P(s_j)∏_{i≠j}(z − s_i)/(s_j − s_i)` gives `min_j(v(P(s_j)) − δ_j) ≤ μ`. So **among any `N + 1` consecutive chiral translates at least one has `ρ ≤ δ − 4N`**, with `δ = 16a·2^{a−1}` for `N + 1 = 2^a` nodes (`192`, so `ρ ≤ 164` for `N = 7`). The bound is independent of `n`, and it holds unconditionally: accidents cannot be deep at all translates at once. On the `33` configurations the least `ρ` over the translates is at most `24`. What Lagrange cannot do alone is pin the configuration itself, because a zero inside its sub-ball is invisible to the other translates (claim 3).
 
 **Lemma (U) as a closeness bound** `[C]`. With §147's split `u = (κ − skeleton) + ρ` and `ρ = Σ_i (c_i − 4)`, lemma (U) asks that the rotation zeros approach the configuration by at most one turn in total: `Σ_i (c_i − 4)_+ ≤ n` (up to the padding), with equality at a conjugate pair at `π_{n/4}√2`. A route to a proof: an antipodal pair puts the double root `s = −x_a^{−4}` into the pencil (§147 claim 5); a quarter-turn pair deforms it by `i − 1` (depth `n/2`). The double root then splits into a conjugate pair at distance about the square root of the deformation, which gives a closeness of order `n/2` above the position of `−x_a^{−4}` relative to `s₀`. Both are explicit in `k_a`, so the bound would follow from where the double root sits and how far one quarter-turn deformation can split it. The prize is not proved.
+
+## 151. The fold polar: the fold is the parent map of the rotation tree, it acts on the rotation pencil as Graeffe root-squaring, and the reduced certificate squares in 2-adic polar form, `H(x²) = ωH(x)²` to many digits `[P]` / `[T]` / `[D]` harness `o026kn`
+
+**Intuition.** Squaring a complex number squares its modulus and doubles its angle. The fold squares every point of the configuration. On
+the rotation circle of §147, that sends the rotation `t` to `t²`, so the pencil variable `s = t⁴` goes to `u = s²`. In the `2`-adic metric the
+rotations form a binary tree: the configuration is the node `s = 1`, and its eighth-turn rotation `ζ₈x` is the node `s = −1`. These two are
+siblings at distance `n`, one turn. The fold is the **parent map**: it identifies the two siblings. What it does to the certificate is what
+squaring does to a complex number:
+- the folded pencil is the *norm* of the pencil over the sibling pair, `P(s)P(−s)` (Graeffe root-squaring);
+- the folded certificate is, to many digits, the square of the certificate divided by `2`.
+
+So the fold polar is literally `z ↦ z²` in `2`-adic polar form: the modulus squares, the unit part squares, and every relative quantity is
+invariant. The excess, the content, the residue and the closeness of the rotation zeros are all invariant. The one exception is a seed,
+where squaring lands on the zero locus. `[D]`
+
+**The geometry: the rotation tree** `[P]` (claim 1).
+- Rotating `x` by `a` clock steps is the node `s = ζ^{4a}`, at distance `v(ζ^{4a} − 1) = 4·2^{v₂(a)}` from the configuration. The chiral
+  translates sit at `16·2^{v₂(a/4)}`, the anti-chiral (mirror) rotations at `8`, the rotations by an odd number of steps (even
+  exponents) at `4`, and the eighth turn `a = n/4` at `n`.
+- The rotation zeros sit in this tree at the closenesses `c_i` of §150, and the depth at any node is the content plus their potential, by
+  §150's profile formula.
+- The fold `t ↦ t²` maps the tree to its parent tree (`s ↦ s²`) and doubles every distance below one turn:
+  `v(s² − 1) = v(s − 1) + v(s + 1) = 2v(s − 1)` for `v(s − 1) < n`. In the folded level's own units (half the valuation) every distance
+  below a turn is preserved. Distances of a turn or more are where the siblings `±s` are told apart.
+
+**The DFT reading: one butterfly and a norm** `[P]` (claim 2).
+- Split the pencil by parity of its coefficients, `P(s) = E(s²) + sO(s²)`: this is the decimation of one radix-2 butterfly. Then
+  `Q(u) = P(s)P(−s) = E(u)² − uO(u)²` is the hyperbolic norm of the (even, odd) pair in the metric `diag(1, −u)`, the fold-plane metric of
+  §135 with the pencil variable as its digit.
+- Gauss's lemma gives `content(Q) = 2μ` exactly, because the residue `P̄(s)P̄(−s) = P̄(s)²` is not zero.
+- Frobenius in `F₂[s]` gives `P̄(s)² = P̄(s²)`, so **the residue polynomial of `Q` is `P̄` itself**: `(s+1)^N` stays `(u+1)^N`, and the escape
+  residue `s(s+1)⁵` stays `u(u+1)⁵`.
+
+**The fold is Graeffe on the pencil** `[T]` (claim 3).
+- `2P_fold(u) = ωQ(u)` to leading order, coefficient by coefficient, with `ω` a fourth root of unity (`±1` on the level-`64` rows, `±i` at
+  `128`).
+- All `N + 1` coefficients have the same depth on both sides, and the defect is `48`, `56` (level `64`) and `96` (level `128`) ticks deeper
+  on the named configurations.
+- At a seed `P_fold ≡ 0` while `Q` has content `2μ`: the defect is the whole main term.
+
+A caution on what is new. With residue field `F₂`, agreement of the leading digit is automatic once the depths agree. So the leading-order
+statement is exactly the octave rule (§130), now for every rotation of the configuration at once. The substance is the pencil form and the
+*margin*: the fold squares the certificate to dozens of digits, not to one.
+
+**The fold polar at the configuration** `[T]` (claim 4; scratch run `foldsq.py`).
+- `2G(x²) = ω·G(x)²`, with `ω ∈ {−1, −i}` in the samples, to relative depth `48`–`60` at level `64` (`22` non-seeds) and `16`–`124` at `128`
+  (`20` non-seeds). The margins `16` and `32` occur only with one quarter-turn pair.
+- The sibling satisfies `G(ζ₈x) = −i·G(x)` to relative depth exactly `n − 4`. Generic rotation zeros sit at closeness `4` and the sibling at
+  distance `n`, so the ratio is `1` modulo `π^{n−4}`.
+- With the reduced certificate `H = G/2` (the floor without its turn, depth `4N + E_min + excess`):
+
+  `H(x²) = ω·H(x)²,   |H(x²)|₂ = |H(x)|₂²`,
+
+  so in `2`-adic polar form the modulus squares and the unit part squares: **the fold is `z ↦ z²`**. The octave rule
+  `v(G(x²)) = 2v(G(x)) − n` is the modulus part of this, and its `−n` is the `2` that `G` carries and `H` does not.
+
+**What is fold-invariant** `[P]` given claim 3 for the content and the residue, `[D]` for the zeros, which follow the squares only to the
+precision of the margin (claim 5). The folded pencil has:
+- content `2μ − n` in level-`n` units, `μ − n/2` in its own: the content excess `κ` of §147 is invariant;
+- residue `P̄`: escapes persist, consistent with §148's `λ = 20` family surviving the dilations;
+- zeros equal to the squares of the zeros, so each closeness `c < n` is preserved in own units and `ρ` is invariant.
+
+So the whole split `excess = κ + ρ` is carried down the fold chain unchanged. Off seeds, the polar law can break only if a rotation zero lies
+within one turn of the configuration (`c ≥ n`). Then the configuration and its eighth-turn sibling differ (§150, claim 3 at distance `n`), and
+the fold no longer sees two equal halves.
+
+**Reading: why seeds are special** `[D]`. On the tree, the fold multiplies the two siblings and halves the product. Iterating, the certificate
+at a node `j` levels up is `2^{−(2^j−1)}` times the product of its `2^j` descendants: a multiplicative cascade on the binary tree. The depth is
+additive over the leaves, and the excess is the same at every node. A seed is a node whose parent configuration has two antipodal pairs.
+There the product of the two children is nonzero but the parent is exactly zero, and the cascade is cut. In polar language: squaring sends
+the configuration onto the zero locus, the angle doubling lands on a forbidden direction (two antipodal pairs), and the modulus has nowhere
+to go. That is why the depth bound is a statement about seeds at birth (§§108, 121), and why its two lemmas are about the content and the
+zeros of the pencil at the birth level. The defect lemma (the defect strictly deeper than the main term off seeds) is the octave rule; the
+peer takes it as a theorem, starting from the exact Chebyshev–Graeffe identity of the Pell products,
+`ω_fold(Z² − 2) = (−1)^N ω(Z)ω(−Z)` for `ω(Y) = ∏(Y − η_i)`. The prize is not proved.
 
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
