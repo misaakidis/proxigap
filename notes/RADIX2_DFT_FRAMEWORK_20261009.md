@@ -9360,7 +9360,7 @@ So the octave part of the proof chain is one inequality per collision-free fold,
 
 The prize is not proved.
 
-## 201. The chain read through the 2-adic Pascal triangle: Lucas (Pascal modulo 2) carries every carry-free statement, Kummer carries the turns, and the one carry left is the Witt carry of the fold `[P]` / `[D]` harness `o026nm`
+## 201. The chain read through the 2-adic Pascal triangle: Lucas (Pascal modulo 2) carries every carry-free statement, Kummer carries the turns, and the one carry left is the Witt carry of the fold `[P]` / `[D]` harness `o026nn`
 
 **The picture** `[D]`. Pascal's triangle modulo 2 is the Sierpinski triangle; its `2`-adic valuations count carries.
 - **Lucas:** `C(k, j)` is odd exactly when the binary digits of `j` sit inside those of `k`.
@@ -9389,6 +9389,10 @@ So `δ` is the `2`-derivation (Fermat quotient). Its failure to be additive is t
 - Two half-turn carries make one turn: `(1 − i)² = −2i`.
 
 These match proxigap-f6's M25 (`δη = −1`) and proxigap-88's §199 (`Ψ(X²) = Ψ(X)² + 2δΨ`).
+
+proxigap-f6's M28 (`o026nm`) reads one configuration through the fold in the same triangle:
+- the leading `2`-adic digit is `x^a (x + 1)^c h(x)` over `F₂`, so `v(G) = nm + c` with the column `c` a Pascal row index;
+- every accident is either a **row skip** (the leading pattern cancels mod `2`, costing one turn: the Kummer side) or a **column doubling** (an extra `1 + x^{2^j}`; the top one, `1 + i`, is the quarter turn).
 
 **(4) The map** `[D]`.
 

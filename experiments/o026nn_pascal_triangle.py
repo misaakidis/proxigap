@@ -1,4 +1,4 @@
-"""o026nm -- the proof chain read through the 2-adic Pascal triangle: Lucas (Pascal modulo 2, the Sierpinski triangle) carries every
+"""o026nn -- the proof chain read through the 2-adic Pascal triangle: Lucas (Pascal modulo 2, the Sierpinski triangle) carries every
 carry-free statement, Kummer (v2 of a binomial = the number of binary carries) carries the turns, and the one carry left in the chain is the
 Witt carry delta of the fold's Frobenius lift (framework note section 201).
 
