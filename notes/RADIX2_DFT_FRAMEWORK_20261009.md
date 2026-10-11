@@ -8827,5 +8827,73 @@ proxigap-0f proves this law in the main regime (§192). The closed opening is an
 
 The prize is not proved.
 
+## 192. The cube law in the main regime is a theorem: an opening is an odd Laurent polynomial in the doubled angle up to n/2, so the cross-ratio of a tied square is a square that starts at the square of the larger move, and every increment is a pole `[P]` / `[T]` / `[D]` harness `o026nb`
+
+**Where this sits.** §188 reduced the cube law to the square lemma `ord(K − 1) > f_a + f_b`, and §§190–191 need the cube law for uniformity in `N`. This section writes one-pair openings in closed form. In that form the lemma becomes a statement about poles. It is proved when every single is closer than the smallest move (regime (i), 93% of the tied squares at `256`) and checked on the rest.
+
+**The picture** `[D]`.
+- An opening is a product of chords, and a chord is a product of two sines, of the half-sum and the half-difference angle. So the opening is a trigonometric polynomial in the doubled angle `z = x^{2p}`.
+- Its pair is a double point up to half a turn. Closing it makes the polynomial `z·H(z)²`, which is odd.
+- In characteristic `2` an odd polynomial is an eigenvector of `z d/dz`. That kills the first-order part of every mixed difference, and what remains is a square at least as deep as the larger move squared.
+- The increments are a 2-adic Taylor expansion in which the move `1/ε` competes with the poles of the log-derivative, one pole per root:
+  - the nearest single decides;
+  - midpoints cancel the move by parity;
+  - the three chords to the points `2c + 1` always leave a pole `ϖ⁻²`. That is why no increment exceeds `2S − 1`.
+
+**The exact form** `[P]` (claim 1). Work in `F₂((ϖ))` with `u = 1 + ϖ`, `x = u² = 1 + π` (`π = ϖ²`) and `T = x + 1/x = ϖ⁴/x`, so `ord_ϖ = 4·ord_T` is the tick count. Then:
+- `Box_{4j+1} = (x^{2j+1} + x^{−2j})/(x + 1) = u·Φ(4j + 1)/(x + 1)`, with `Φ(m) = u^m + u^{−m}`;
+- `Φ(A) + Φ(B) = Φ((A+B)/2)·Φ((A−B)/2)`;
+- `Φ(m) = u^{−m}(1 + u^{2m})`.
+
+For singles `r` and the pair `{p, p + 2Q}` this gives
+
+`φ_r(p) = C_r · u^{−28p} · Π_{i=1}^{14} (1 + u^{4p + m_i})`,   `m_i ∈ {4Q + 1 (twice), 4c + 2, 4c + 2 + 8Q, −4c, −4c + 8Q : c ∈ r}`.
+
+So `φ ∝ R(z) = z^{−7} Π (1 + X_i z)` with `z = x^{2p}`, a Laurent polynomial. A move by `S = 2^s` classes multiplies `z` by `1 + a`, where `a = π^{2S}` has order `α = 4S` ticks.
+- Checked as a cross-multiplied identity between every two pair classes: all configurations through `0` at `64`, and `40` at `128`.
+
+**The poles** `[P]` (claim 2). Each `1/(1 + u^e)` has an exact polar part, with no other negative powers:
+- `ϖ^{−1}` for `e` odd (the pair's own chord);
+- `ϖ^{−2}` for `e ≡ 2 mod 4` (the chords to `2c + 1`);
+- `ϖ^{−4cl}` for the chord to the single `c`, where `cl = cl(p, c)`.
+
+The reason: `1 + u^{2^v o} = (1 + u^o)^{2^v} = ϖ^{2^v}(1 + C(o,2)ϖ + …)^{2^v}`, and the unit's first correction is `2^v` deep.
+
+**The odd skeleton** `[P]` (claim 3).
+- The two partners `X` and `X·u^{8Q}` differ by `u^{8Q} = 1 + π^{4Q}`, which is `n/2` deep. Closing each near-pair into a double root gives `R° = z·H(z)²`, with `H = z^{−4}(1 + X₀z) Π_c (1 + X_c⁺z)(1 + X_c⁻z)`.
+- `R°` has only odd powers of `z`. With `J(Z) = H(z₀Z)/H(z₀)` this gives `R°(z₀Z)/R°(z₀) = Z·J(Z)²`. `Z` is multiplicative on the cube, so **`K_T(R°) = K_T(J)²`** for every mixed multiplicative difference.
+- **One linear factor.** For a factor `1 + YZ`,
+  `K_{a,b} − 1 = Yab / ((1 + YZ_a)(1 + YZ_b))`
+  exactly. In general `ord(K_T − 1) ≥ Σ_{s∈T} (α_s − d)` with `d = ord(1 + Y) < min α_s`. Each monomial of `K_T − 1` contains every `a_s`, `s ∈ T`, since `K_T = 1` when any of them vanishes. Each building block `a^U/(1 + Y)` costs at least `Σ_U α − d`.
+
+**Regime (i)** `[P]` (claim 3, continued). Take a cube `x₀ + span{2^s : s ∈ D}` with smallest move `S`, where every single has `cl(x₀, c) < S`. Then the moves leave every closeness unchanged: all corners are tied, and `d ≤ 2S = α/2` for the seven roots of `H`.
+- **The increments.** Write `μ_s = (1 + a)J(1 + a)² − 1 = a + (1 + a)(J(1 + a) − 1)²` and `J(1 + a) − 1 = h₁a + E`, with `h₁ = Σ_k L_k`, `L_k = Y_k/(1 + Y_k)` and `ord E ≥ α`. Over `F₂`, `(h₁a + E)² = h₁²a² + E²`. With `a = ε²`, `ε = π^S`,
+  `μ_s = a·(1 + h₁ε)² + O(ϖ^{2α})`.
+  Since `L = 1 + 1/(1 + Y)`, claim 2 gives `polar(h₁ + 1/ε) = ϖ^{−1} + ϖ^{−2} + Σ_c ϖ^{−4cl_c} + ϖ^{−2S}`. Three cases:
+  - An even number of midpoints (`cl = S/2`): the pole `ϖ^{−2S}` survives, `1 + h₁ε` is a unit, and `f = α`, i.e. `S` T-units.
+  - An odd number of midpoints: `ϖ^{−2S}` cancels. The leading pole is `ϖ^{−D}`, with `D = max(2, 4cl over closeness values that occur an odd number of times among the other singles)`. Then `f = 2α − 2D`, i.e. **`2S − 1` or `2S − 2cl`**. This is §172's two-pair formula, now derived. The pole `ϖ^{−2}` (three chords, an odd count) always survives, so **`f ≤ 2S − 1`**.
+  - Every larger digit `S′ ≥ 2S` has no midpoints, since `S′/2 ≥ S > cl`. So `f = S′` exactly: in regime (i) only the lowest digit of a cube can carry a cancellation.
+- **The cube law.** By claim 3, `ord(K_T(R°) − 1) ≥ 2Σ_T α_s − 2|T|·d_max ≥ 2Σ_T α_s − |T|·α_min`. This exceeds `Σ_T f_s ≤ Σ_T α_s + α_min − 4` for every `T` with `|T| ≥ 2`, because `Σ_T α_s ≥ (2^{|T|} − 1)α_min`. So by §188 claim 2 **the cube sum lies at exactly `e + Σ_s f_s`**.
+  - On a square, `ord(K − 1) = 2S′` exactly when the midpoints are odd, and `> 2S′` otherwise. So the margin is `S′ − f_min ≥ 1`, sharp iff `S′ = 2S` and `f_min = 2S − 1`. These are §188's margin-1 squares in regime (i).
+- **The near pairs** (a routine bound, sketched). `R/R° = Π_j (1 + τ·L_j(z))` with `τ = π^{4Q}`. Its effect on `μ_s` is at least `8Q` ticks deep, and on `K − 1` at least `β + 8Q − α` (`β` the larger move). Both lie below what the bounds use, since `α ≤ 2Q`.
+- `[T]`: every regime-(i) cube through `0`.
+  - `128` (asserted): `3840` edges, `996` squares, `84` three-cubes.
+  - `256` (scratch `regime1.py`): `59 520` edges, `27 012` squares, `5556` three-cubes, `420` four-cubes.
+  - All exact: the increment formula, `f = S` above the lowest digit, the cube law, and `ord(K − 1)` against `2S′`.
+
+**Regime (ii)** `[T]` (claim 4). Here some single's closeness changes along a move. A swapped pair `c, c′` has `cl(x₀, c) = cl(x₀ + S, c′) = D′ > S` and `cl(x₀, c′) = cl(x₀ + S, c) = S`. Its two roots form a dipole straddling the move.
+- `[D]` The two single-factor cross-ratios of the dipole have the same order `β − 4D′ < β`, each with leading coefficient `1`, so they cancel at leading order. `[T]`: on every tied regime-(ii) square, `ord(K − 1) ≥ 2S′` and `f_s + f_t ≤ 2S′ − 1`, so the square lemma holds. That is `96` squares at `128` (asserted) and `2016` at `256` (scratch `regimes.py`).
+- The larger move takes the values `S′`, `2S′ − 4` and `2S′ − 8` there, never `2S′ − 1`.
+- What a proof needs: the dipole's cancellation to depth `4D′`, `ord(κ_c + κ_{c′}) ≥ β`. To leading order this is `b(η + η′)/(ηη′)`, with `η = Y_c − 1` and `η′ = Y_{c′}Z_a − 1`, so it involves the third single and the next-order terms. §191's reading of the moves as carries is a natural frame for it.
+
+**What this gives** `[D]`.
+- The cube law (§188) is a theorem for one-pair openings in regime (i), with the increment bound `f ≤ 2S − 1` as part of it. With §§190–191 this bounds the orientation-free depth of every tied regime-(i) cube of one-pair openings, uniformly in `N`, by the lowest move's `2S − 1` plus the sum of the higher moves.
+- Open:
+  - regime (ii) (the dipole lemma);
+  - the two-variable (pair-of-pairs) openings, whose cross chords are factors in `z_x z_y` and `z_x/z_y`, so the same single-factor bound applies with `d = 4·cl(P_x, P_y)`;
+  - tie sets that are not cubes (§190's rounds).
+
+The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
