@@ -1925,3 +1925,105 @@ Open:
 - uniformity in `N`.
 
 The prize is not proved.
+
+---
+
+## M28. One configuration through the fold, and the certificate's whole binary as a Pascal row: the tree never changes and only the waterline drops; the depth is one binary number the fold re-wraps; every accident is a row skip or a column doubling `[P]` / `[T]` / `[D]` / `[C]` harness `o026nm`
+
+*At the user's request: follow a realistic configuration as it folds and watch its bitstrings, its tree and its certificate's bits; then read
+the whole binary of the certificate, which looks like Pascal's triangle, and identify the accidents in it. Also the lanes' rounds 8–9.*
+
+**The configuration.** Seven points at level `256` whose second fold is the §110 orbit at its deepest lift:
+`(129, 389, 265, 145, 353, 37, 49)`, folded `256 → 128 → 64 → 32` (`k ↦ k mod n`, i.e. **the fold drops the top bit**). A generic random seven-point
+set behaves the same way.
+
+**The tree never changes; the fold lowers a waterline** `[P]` (claim 1).
+- The branching depth of two points, `v₂(k_i − k_j)`, is the depth of their last common ancestor in the binary tree of the low bits. The fold
+  removes only the top bit, so it never changes, except when two points merge.
+- **The branching matrix of a configuration is the same at every level.** What changes is the waterline `M` (`n = 2^M`) it is read against. A
+  branching at depth `M − 2` is an eighth-turn chord, `M − 1` a quarter turn, `M` a diameter.
+- In the chain, three branchings at depth `5` are ordinary chords at `256`, eighth turns at `128`, quarter turns at `64` (the orbit, a seed) and
+  diameters at `32` (an exact zero).
+- **A seed is the moment the waterline reaches the deepest branchings of the tree.** The next fold closes them.
+
+**The certificate is one binary number the fold re-wraps** `[T]` (claim 2). Write the depth as `v(G) = n·row + column`, the bit matrix of M20.
+Then `D = v(G) − n = 4N + E_min + excess`. `E_min` is a tree quantity and does not change, so where the excess is conserved `D` is the same number
+at every level, and the fold only halves the row length: each fold moves the top column bit into the turn count.
+
+| level | orbit chain: excess, `D` | generic chain: excess, `D` |
+|---|---|---|
+| `256` | `80`, `196 = 11000100₂` | `16`, `108 = 1101100₂` |
+| `128` | `80`, `196` | `16`, `108` |
+| `64` | **`112`, `228 = 11100100₂`** (birth of the orbit) | `16`, `108` (a lift-free seed) |
+| `32` | exact zero | exact zero |
+
+**At its birth level the orbit's accident sets exactly bit `5 = 32 = n/2`, the half-turn bit.** Unfolding seeds one level up (random square roots),
+two-pair seeds keep their excess at every lift and unfold, so for them the excess is decided at birth and frozen above. The orbit does not keep
+it: lifts with `80` at `64` show `96`–`136` one level up and vice versa. These are the eight exceptions of §194.
+
+**The whole binary is a Pascal row** `[P]` (claim 3). Let `m` be the content (the first nonzero row) and let `f(x) = Σ x^e` over the exponents where
+`G/2^m` is odd, a polynomial over `F₂`. Then
+
+`f(x) = x^a·(x + 1)^c·h(x)`,  `h(1) = 1`,  and  `v(G) = n·m + c`  whenever `c < n`
+
+(`h(ζ)` is a unit, and the next 2-adic digits are a turn deeper). Mod `2`, `(x + 1)^c` is **row `c` of Pascal's triangle**. By Lucas it is the cube
+`∏_{2^j ∈ bits(c)} (1 + x^{2^j})`, and its subset transform is the Sierpiński pattern seen in the fold coordinates (M20). **The bit matrix's column
+is a Pascal row index, and its binary digits are the doublings**: one rotation symmetry `x ↦ x·ζ^{2^j}` of the leading pattern per bit.
+
+**The accidents, read off** `[T]` (claim 4). The floor predicts a cell `(m₀, c₀)`; an accident is anything that moves the first `1` past it.
+
+| configuration | floor cell | first 1 | excess | leading pattern |
+|---|---|---|---|---|
+| generic `(1, 13, 41, 57, 85, 101, 117)` | `2.28` | `2.28` | `0` | `x²(x + 1)^28·h` |
+| cluster `(1, 5, …, 25)` | `2.28` | `2.44` | `16` | `x^10(1 + x⁴)(1 + x⁸)(1 + x^32)`: doubling `16` replaced by `32 = n/2` |
+| octagon `(9, 13, 29, …)` | `2.28` | `3.12` | `48` | one row skip, then column `12` |
+| orbit, lift `0` | `2.52` | `3.36` | `48` | one row skip, column `36 = 100100₂` |
+| orbit, deepest lift | `2.52` | `4.36` | `112` | `x^10(1 + x^12)(1 + x^32) = {10, 22, 42, 54}`: two row skips |
+| `W = 72` cousin at `128`, two lifts | `1.124` | `2.116` / `3.4` | `120` / `136` | one or two row skips |
+
+Only two kinds of accident occur:
+1. **Row skip.** The whole leading Pascal pattern cancels mod `2` (an even number of equal patterns, i.e. the parity law fails). Each skip costs
+   one turn.
+2. **Column doubling.** The pattern acquires an extra factor `1 + x^{2^j}`, so it becomes symmetric under the rotation by `2^j` clicks. The top
+   doubling `1 + x^{n/2} = 1 + i` is the quarter turn, worth half a turn of depth.
+
+On the orbit's deepest lift the pattern is invariant under multiplication by `i`. Every Pascal column without the top bit cancels in pairs
+(`10 ↔ 42`, `22 ↔ 54`), which is why the column is `36 = 32 + 4`. **Between lift `0` and the deepest lift the column is the same and one more
+whole row cancels**: the lift part `u` is a row skip, the second 2-adic layer of M17 and M25 seen literally. In this language the parity law is
+the first row skip and M16's Lucas rule is the column within a row. (W*) says that past the fully open piece's row at most the `n/2` doubling can
+be added; the orbit's `112` is that case.
+
+**The mixed term through the twist-free model** (lane L1, round 9).
+- `[P]` §194's congruence `G ≡ −2i^N(q₂Dq₁ − q₁Dq₂) mod 4` holds for every configuration. So the mixed term of a two-pair seed, an integer
+  combination of four certificates, satisfies `M/2 ≡ i^N·M♭ mod 2`, where `M♭` is the carry-free second difference of `D(q₁q₂)` over the four
+  open/closed corners. All committee types are inside `M♭` at once, so the cousins' committees holding both pairs whole need no separate
+  transfer.
+- `[T]` `v(M) = n + ord M♭` and `ord M♭ = n + 28 + 2d_l + 2d` hold on all `112` rows at `64` and all `2,768` at `128` (cousins and octagons).
+- (M5) now rests on one statement `[C]`: **(T194²) half the mixed term is carry-free**, §194's open transfer applied to `M`. The δ-ring calculus
+  gives each chord's carry exactly (`δ(x_s + x_t) = −x_s x_t`, varying with orientation no faster than the chord) but does not close (E2) for
+  octagons at `128`.
+
+**The orbit's deepest lift as the mirror half** (lane L3, round 8).
+- `[T]` No pairing of corners keeps depth on the orbit. M21's cascade explains it `[P]`: the lift part reads `λ₃₃ ⊕ λ₁₇ ⊕ λ₄₉`, `λ₁₇`, `λ₃₃` and
+  `λ₅ ⊕ λ₃₇`, and no orientation flip preserves all of these.
+- `[P]` In the frame where the deepest corner has every orientation `u = i`, `G(F) + G(F^c) = (1 − i)·Δ_ABT + R_F` exactly.
+- `[T]` On all `8` deepest lifts, `G(F) − (1 − i)Δ_ABT` lies at `120`, past `G` at `112`. **The deepest certificate is the mirror half of the
+  fully open piece**, which is why its excess is exactly `v(Δ_ABT) + n/2`.
+- The `40`-tick cancellation between the complement and `R_F` is not derived. It is the three-pair form of the single residue of M25.
+
+**Status.** Proved:
+- the fold-invariance of the tree;
+- the waterline classification;
+- the depth as a Pascal row index, `v(G) = n·m + c`.
+
+Measured:
+- the binary number `D` conserved across levels;
+- the accidents as row skips and column doublings;
+- (T194²) at `64` and `128`.
+
+Open:
+- why a row skip happens (the even tie of minimal openings, the cube law of §§190–196);
+- (W*): at most the `n/2` doubling past the fully open piece;
+- (T194²).
+
+The prize is not proved.
