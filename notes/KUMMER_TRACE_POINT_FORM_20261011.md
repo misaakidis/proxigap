@@ -612,7 +612,7 @@ Neither is proved here. (S-univ) involves only universal objects and is the natu
 
 # Addendum 4: the fold in Frobenius halves, and the square-wave law for seven points
 
-*Harness `experiments/o026qe_fold_halves.py` (about 2 min); sections 18–24. The model is that of addenda 2–3: `x = 1 + π` over `F₂[[π]]`, `T = x + 1/x`, all
+*Harnesses `experiments/o026qe_fold_halves.py` (about 2 min; sections 18–24) and `experiments/o026qf_seven_point_law.py` (4 to 6 min; section 25). The model is that of addenda 2–3: `x = 1 + π` over `F₂[[π]]`, `T = x + 1/x`, all
 orders are `T`-orders, `y(j) = Box_{1+4j}`, `S = s_{4321}(y)`, skeleton `= ord S − e_min`, `W` = the largest 2- or 4-sum order (§16). New notation:
 `C_m = Box_{2m+1}` (with `C_{−1−m} = C_m`), `D_m = x^m + x^{−m}`, `S_m = D_m/T` (the sine), `parent(j) = j/2` for even `j` and `(−1−j)/2` for odd `j`,
 `φ(m) = x^m/(1 + x^m)`, and `θ = x·d/dx`. The results come from three lines of attack run in parallel on a scratch workbench: the generic order
@@ -910,16 +910,303 @@ skeleton depends only on the shape).
 
 The two-half shape of §23 holds at `N = 5` (1500/1500) and `N = 7` (1000/1000) and fails at `N = 9` together with the law.
 
-**Status of addendum 4 (so far).**
+## 25. Seven points: Theorem U, the square-wave law `[P]` (computer-assisted)
+
+*Harness `experiments/o026qf_seven_point_law.py` (4 to 6 minutes on one core). Model as in §§18–22: characteristic 2, carry-free. The
+certificates C1 and C\*r are those of §22, the five-point law is Theorem 20.2, and the quad lemma is Lemma 20.1. The proof was assembled from
+the fold-certificate line of attack and then re-implemented and audited independently. The audit added the second parity case of the
+stabilisation audit and a proof of Theorem A for every depth. The prize is not proved.*
+
+### Setting and statement
+
+- **Variables.** `x = 1 + π` over `F₂[[π]]` and `T = x + 1/x`. All orders are `T`-orders.
+- **Points.** A configuration is a set `J` of seven distinct classes (integers `≥ 0`). Class `j` gives the point `y(j) = Box_{1+4j}(x)`, a polynomial in `T` that is `≡ 1 mod T`.
+- **Committee sum.** `S(J) = Σ_{|B|=5} V(B)`, where `V(B) = ∏_{a<b∈B}(y_a + y_b)`.
+- **Chords.** `c(u,v) = 2^{v₂(u−v)}`. A committee's energy `e(B)` is its chord sum, and `e_min` is the least energy.
+- **Trie.** The 2-adic trie of `J` splits the classes by their binary digits. A pair at depth `s` has chord `2^s`.
+- **Square-wave order.** `W` is the largest order of a sum of 2 or 4 points:
+  - one deepest pair, at depth `b`: `W = 2^b`;
+  - two or three deepest pairs: `W = 2^b + 2^{a*}`, where `a*` is the largest depth at which two of them meet (Lemma 4.1).
+
+> **Theorem U.** For every seven-point configuration, `ord S(J) ≤ e_min(J) + W(J) − 1`. Equivalently, skeleton ≤ `W − 1`.
+
+The proof is computer-assisted.
+1. Three certificates (§3) and Theorem A (§5: by hand, plus two tree inequalities checked on a finite set) handle every trie except two two-parameter families and one three-parameter family. Those are proved by hand for all parameters (§§6–7).
+2. A stabilisation lemma (§8) reduces the infinitely many tries to the finite set `C₅`. `C₅` is enumerated exhaustively (§9).
+
+Every certificate uses only data that the trie fixes, so each one holds for every digit filling of its trie.
+
+### 25.1 Tools `[P]`
+
+1. **Halves (L0).**
+   - `θ = x d/dx` satisfies `θT = T`, hence `θ(Tᵏ) = k·Tᵏ`. So on `F₂((T))`, `θ` is the projection onto odd powers ("odd half").
+   - Write `f = Tⁿu` with `u` a unit, and note `θ log u = θu/u`.
+     - If `n` is odd: the odd half starts exactly at `n`, and the even half at `≥ n+1`.
+     - If `n` is even: the even half starts exactly at `n`, and the odd half at `n + ord θ log u`.
+   - In both cases `ord f ≤` the order of either half.
+   - **Halves certificate.** Let `F = Σ A_i` and normalise by `A_0`. Suppose that in one half the least order `m` is attained by an odd number of terms whose half-order is known exactly, and lies strictly below every lower bound of the other terms. Then `ord F ≤ ord A_0 + m`. (The projection is `F₂((T²))`-linear, and every leading coefficient is 1.)
+2. **Chord rule (L1).** For `u > v`:
+   - `y_u + y_v = D_{u−v}·Box_{2(u+v)+1} = x^{−2u}(1 + x^{2(u−v)})(1 + x^{2(u+v)+1})/π`, where `D_e = x^e + x^{−e}`;
+   - hence `ord(y_u + y_v) = c(u,v)`;
+   - and `θ log(y_u + y_v) = φ(2(u+v)+1) + φ(1)`, where `φ(m) = x^m/(1 + x^m)`.
+3. **Pair rule (L2).** For odd `m, m′`, `φ(m) + φ(m′) = (x^m + x^{m′})/((1+x^m)(1+x^{m′}))` has order `2^{v₂((m−m′)/2)} − 1`.
+4. **Parallelogram rule (L3).**
+   - For `f(X) = X/(1+X)`: `f(X) + f(Xu) + f(Xv) + f(Xuv) = X(1+u)(1+v)(1+X²uv) / ∏(1 + ·)`.
+   - With exponents `m`, `m+2h₁`, `m+2h₂`, `m+2h₁+2h₂` the order is `2^{v₂h₁} + 2^{v₂h₂} + 2^{ν} − 2`, with `ν = v₂(σ_j + σ_k + 1)` and `σ = (m′−1)/2` for the two middle exponents `m′`.
+   - A near-parallelogram, whose fourth exponent is off by `2δ`, adds one pair of order `2^{v₂δ} − 1`.
+5. **Forced valuations (L4).**
+   - A filling of a trie is the canonical filling (all free digits 0) plus free terms: the common bits below the root, the orientation bit of every node (`+1` on one child, `−1` on the other), the bits shared along each edge, and each leaf's tail.
+   - For an integer form `L = Σ mᵢjᵢ + c`, let `K` be its canonical value and `d_free = min (d + v₂ C)` over the free terms with coefficient `C ≠ 0`.
+   - If `v₂K < d_free` then `v₂L = v₂K` for every filling. Otherwise `v₂L ≥ d_free`.
+6. **Even energies (L5).** A five-point committee has `k(5−k) ∈ {0, 4, 6}` chords of order 1, and every other chord is even. So every committee energy is even.
+
+### 25.2 Identities `[P]`
+
+1. **Twin product (I1).** For `x ≠ y`: `S·V(J∖{x,y}) = Σ_{z∉{x,y}} V(J∖{x,z})·V(J∖{y,z})`.
+   - Proof: both sides have degree `≤ 4` in `y_x` and agree at the six other nodes (restriction rule, and Lemma A on six points).
+2. **Lagrange expansion with `|Z| = 4`.** `S·V(Z)/V(J) = Σ_{w∉Z} λ′_w²·σ₃(Z+w)/ω_Z(y_w)`, where `λ′_w = 1/ω′_{J∖Z}(y_w)`.
+   - Proof: Newton remainder of `√Y` on the nodes `Z`.
+3. **Nine committees (N).** For any two disjoint pairs `P_a, P_b`, with `R₃` the other three points and `Q = P_a ∪ P_b`:
+   `S = V_a + V_b + X₄ + Σ_{s∈R₃} V(Q+s)`.
+   - Here `V_a = V(R₃+P_a)`, `V_b = V(R₃+P_b)`, and `X₄` is the sum of the four cross committees `R₃ + {x,z}`.
+   - Proof: for each pair `{s₁, s₂} ⊂ R₃`, `σ₅` of the six points `{s₁, s₂} ∪ Q` vanishes (Lemma A). Summing over the three pairs cancels the twelve committees that contain two singles.
+   - The harness verifies (N) symbolically over GF(2).
+4. **Closed form (G).** With `y_p = 0`, `h = y_{p′}`, `C = y_q`, `k = y_q + y_{q′}`, `E = h + k`, and `e_i` the elementary symmetric functions of the three singles:
+   `X₄ = V(R₃)·h·k·Γ`, where
+   `Γ = C(C+k)[V(R₃) + k F[0,h] + e₁h(h+e₁)] + E[F[0,h] F[C,C+k] + e₃(E+e₁)]`,
+   `F[0,h] = h² + e₁h + e₂` and `F[C,C+k] = C² + Ck + k² + e₁k + e₂`. Verified symbolically over GF(2).
+   - The termwise orders give a lower bound `lb_X4` that uses only trie data.
+5. **Grouped pair.** `V(Q+s) + V(Q+s′) = V(Q)(y_s + y_{s′})·L_Q[y_s, y_{s′}]`, where `L_Q(Y) = ∏_{z∈Q}(Y + y_z)`. Its divided difference is `Σ_{k≥1} δ^{k−1} e_{4−k}(y_s + y_z)`.
+6. **Five-point identity.** For points `{u,v} ∪ W₃`, write `ŵ` for the sum of `W₃`. Then `σ₃ = V(W₃) + V(u, v, ŵ)`.
+
+### 25.3 The three certificates `[P]`
+
+Write `κ(a,b) = deg a + deg b − c(a,b)`. Then `e(J∖{a,b}) = e(J) − κ(a,b)` and `e_min = e(J) − κ_max`.
+
+**C1.** In (I1), the term `z` has order `2e(J) − κ(x,z) − κ(y,z)`, with leading coefficient 1.
+- If `Ψ(z) = κ(x,z) + κ(y,z)` has an odd number of maximisers, the order is exact: `ord S = e(J) + κ(x,y) − max Ψ`.
+- This uses chord orders only.
+
+**C\*r.** Divide (I1) by the term of any reference `z₁`.
+1. The ratio for `z` is
+   `R_z = [∏_{w ∉ {x,y,z,z₁}} (y_w + y_{z₁})/(y_w + y_z)]² · (y_x + y_{z₁})(y_y + y_{z₁}) / ((y_x + y_z)(y_y + y_z))`.
+2. Its order `n_z` is even (L5). By L1, `θ log R_z` is the four-term parallelogram of the exponents `2(x+z₁)+1, 2(y+z₁)+1, 2(x+z)+1, 2(y+z)+1`.
+3. By L3 its order is `c(x,y) + c(z₁,z) + 2^{v₂(x+y+z₁+z+1)} − 2`.
+4. By L0, the odd half of `R_z` starts:
+   - exactly at `n_z + c(x,y) + c(z₁,z) − 1` when `x+y+z₁+z` is even;
+   - at `≥ n_z + c(x,y) + c(z₁,z)` otherwise.
+5. **The trie fixes that parity.**
+   - If the root depth is 0, the parity is the number of the four points on the odd side of the root split. A global swap of sides does not change it, because there are four points.
+   - Otherwise all classes share bit 0, and the sum is even.
+6. The halves certificate on the odd half (the reference term has no odd half) gives an upper bound on `ord S`.
+
+**Z4.** Use the Lagrange expansion with `|Z| = 4`. Each of its three terms has an order fixed by the trie: chord orders together with `ord σ₃(Z+w)`, which the exact 5-point law below supplies. An odd number of minimal terms makes the order exact.
+
+**Five-point law (exact) `[P]`.** For five classes `K`, let `φ` be the least triple energy and `sk₅ = ord σ₃(K) − φ`.
+
+- **Unique deepest pair `P`.** Take the five-point identity with `{u,v} = P`.
+  - `ord V(R) = e(R) ≤ 2^b`.
+  - The other term has order `≥ 2^b + 2`.
+  - So `sk₅ = e(K∖P) − φ`.
+- **Two deepest pairs forming a quad.** Pairs at depth `b`, crossing at `a`, and the single `r` at depth `s` from `Q` (`s ≠ a`, `s ≤ b−1`). Then
+  `σ₃ = σ_Q(Ω + Z² + σ_Q Z)`, with `Z = y_r + y_p` and `Ω = V(p′,q,q′)/σ_Q`.
+  - **Quad lemma.** `ord Ω = 2^a`, and the odd half of `Ω` starts exactly at `2^{a+1} − 1`.
+    - For an exact parallelogram, `Ω = D_{e−ε}·y(j₁)y(j₂)`, and `y(j₁)y(j₂) = Box_{2(j₁+j₂)+1}² + T(D_{j₁−j₂}/T)²`.
+    - Other complete quads move `Ω` only at order `≥ 2^b`.
+  - The three cases:
+
+    | Position of the single | Which term decides | `sk₅` |
+    |---|---|---|
+    | far, `s ≤ a−2` | `Z²` alone | `2^b` |
+    | inside, `s ≥ a+1` | `Ω` alone | `2^b − 2^s` |
+    | midpoint, `s = a−1` | odd half, exactly `2^{a+1} − 1` (quad lemma); the even half is `≥ 2^{a+1}` (below) | `W − 1` |
+
+    For the midpoint case: `Even(Ω) = E′²` with `E′ = D_{(e−ε)/2}·Box_{4p+3(e+ε)+1}`, and `Z = D_{r−p}·Box_{2(r+p)+1}`.
+    - The two `D` factors have order `2^{a−1}` and agree modulo `T^{2^{a−1}+2^a}`.
+    - The two boxes differ by a shift `f` with `v₂f ≥ a`, so by the box-ratio formula of §6 their difference has order `≥ 2^{a−1}`.
+    - Hence `ord(E′ + Z) ≥ 2^a`, so `Even(B) = (E′+Z)² + Even(σ_Q Z)` has order `≥ 2^{a+1}`.
+
+The harness checks the exact law on 1,500 five-point sets with random orientations. Scratch runs added 8,633 more, all exact.
+
+### 25.4 Case split `[P]`
+
+1. **Lemma 4.1.**
+   - The deepest pairs are disjoint cherries at depth `b`, so there are 1, 2 or 3 of them. Any two meet at some depth `a < b`.
+   - A quad of two pairs at the same depth `s`, split at different nodes that meet at depth `s′`, has `w = 2^s + 2^{s′}`. (Exactly one of the four classes contains both bits `s` and `s′`.)
+   - Every other 2- or 4-sum has order `≤ 2^b`. This gives the formula for `W`.
+2. **Where the leftover classes sit.**
+   - One deepest pair: R1, R2.
+   - Two deepest pairs: Theorem A, shape O.
+   - Three deepest pairs: Theorem A, shape O, and X2.
+
+### 25.5 Theorem A, shape O `[P]`
+
+**Hypotheses.**
+- `P_a = {p,p′}` and `P_b = {q,q′}` are deepest pairs at depth `b`, meeting at depth `a ≥ 1`.
+- The three other points `s` lie outside the quad: `v₂(s − p) ≤ a − 1`.
+- Sub-case X is excluded: the three singles at one depth, two of them a depth-`b` pair, the third meeting that pair at depth `≥ a`.
+
+**Claim.** `ord S ≤ e_min + 2^a + 2^b − 1 ≤ e_min + W − 1`.
+
+**Proof.**
+1. Apply (N) and normalise by `V_a`. Outside singles see all four quad points at one chord `c(s,p)`. Hence `e(V_a) = e(V_b)`, and every cross committee has energy `e(V_a) − 2^b + 2^a`.
+2. **(D)** `θ log(V_b/V_a)` has order exactly `2^{a+1} − 1`. The 14 chords that `V_a` and `V_b` do not share split into blocks:
+   - `{(p,p′),(q,q′)}`: the σ-difference is `2(q−p) + (q′−q) − (p′−p)`. The last two terms differ by a multiple of `2^{b+1}`, so `v₂ = a+1` is forced. By L2 the block order is `2^{a+1} − 1`.
+   - For each single `s`, `{(s,p),(s,p′) | (s,q),(s,q′)}` is a near-parallelogram with `h₁ = q−p` and `h₂ = p′−p`. Here `ν = 0`, because `a ≥ 1` puts all quad points at one parity. The correction has `v₂ ≥ b+1`. So the block order is `≥ 2^a + 2^b − 1 > 2^{a+1} − 1`.
+3. **(E)** `e_min` equals the cross energy, so `e(V_a) = e_min + 2^b − 2^a`.
+4. **(R)** `e(Q+s) ≥ e(V_a) + 2^{a+1}` for every single, and `lb_X4 ≥ e(V_a) + 2^{a+1}`.
+5. **Conclusion.** In the odd half of `S/V_a`:
+   - `V_a` contributes nothing;
+   - `V_b` contributes exactly `2^{a+1} − 1`, by (D);
+   - the rest contribute `≥ 2^{a+1}`, by (R).
+
+   So `ord S ≤ e(V_a) + 2^{a+1} − 1 = e_min + 2^a + 2^b − 1`. The quad's pairs are deepest pairs, so `W ≥ 2^b + 2^a`. ∎
+6. **How (E) and (R) are proved.** They are linear inequalities in the node depths, and their stabilisation audit (§8) has largest low mass 12, so they are stable for gaps `≥ 4`. They hold on all 14,080 shape-O instances in `C₄` (17 order types), hence at every depth. Sub-case X is exactly where (E) fails.
+
+### 25.6 X2, the face law and the residues `[P]`
+
+**X2.** The trie is `((r ·a· P₁) ·d₀· (P₂ ·a· P₃))` with `0 ≤ d₀ < a < b`: `P₂` and `P₃` form the quad `Q`, and `R₃ = P₁ + r` lies at depth `d₀` from `Q`.
+
+**Lemma F (face law).** Let `Q` be a complete quad (pairs at depth `b`, crossing at `a ≥ 1`) whose three other points lie outside it, at depths `d_s ≤ a−1`. Let `R = V(R₃+P_b)/V(R₃+P_a)`. Then
+`Even(1+R) ≡ (η + Σ_s ζ_s)²  mod T^{2^{a+1}}`, where `η² = Even(E/h)` (`ord η = 2^{a−1}`) and `ζ_s = C/σ_s` (`ord = 2^a − 2^{d_s}`).
+
+*Proof.*
+1. With `y_p = 0`: `R = (1 + E/h)·∏_s(1 + u_s)`, where `u_s = E/(σ_s+h) + C(C+k)/(σ_s(σ_s+h))`.
+2. Orders: `E/h` has order `2^a`, and `E/(σ_s+h)` has order `≥ 2^{a+1}`.
+3. `C(C+k)/(σ_s(σ_s+h)) = ζ_s²(1+k/C)/(1+h/σ_s)`. Since `ord(k/C) = 2^b − 2^a ≥ 2^a` and `ord ζ_s² ≥ 2^a`, this is `≡ ζ_s² mod T^{2^{a+1}}`.
+4. All products of two small terms have order `≥ 2^{a+1}`. So `1 + R ≡ E/h + Σ ζ_s²`.
+5. Take even halves. Squares are even, and `(η + Σζ)² = η² + Σζ²`. ∎
+
+**Residue lemmas.**
+- **Same depth.** If `d_s = d_{s′}`, then `ζ_s + ζ_{s′} = C(σ_s + σ_{s′})/(σ_sσ_{s′})` has order `≥ 2^a`.
+- **Midpoint.** If `d_r = a − 1`, then `ord(η + ζ_r) ≥ 2^a`. The proof, for an exact parallelogram `e₁ = q−p`, `e₂ = p′−p` (other complete quads move `η²` only at order `≥ 2^b ≥ 2^{a+1}`):
+  1. `D_{e₁}` is a square of order `2^a`, so `Even(E/h) = D_{e₁}·X²` with `X = Box_{4p+e₁+2e₂+1}/Box_{4p+2e₂+1}`. This uses `Box_{1+4j} = Box_{2j+1}² + T(D_j/T)²` and `Box_{2j₁+1}Box_{2j₂+1} + D_{j₁}D_{j₂}/T = Box_{2(j₁+j₂)+1}`.
+  2. `ζ_r² = D_{e₁}·(D_{e₁}/D_{2(r−p)})·Y²`, with `Y = Box_{4p+2e₁+1}/Box_{2(r+p)+1}` and `D_{e₁}/D_{2(r−p)} ≡ 1 mod T^{2^{a+1}}`.
+  3. `Box_{m+2f}/Box_m − 1 = (x^{−f} − 1) + x^{m−f}(1 + x^{2f})/(1 + x^m)`. `X` and `Y` have shifts `f = e₁/2` and `f′ = p − r + e₁`, both with `v₂ = a−1`, and `v₂(f−f′) ≥ a`.
+  4. So `x^{−f} + x^{−f′}` has π-order `≥ 2^a`, and the two π-order-`(2^a − 1)` terms cancel. Hence `ord(X+Y) ≥ 2^{a−1}`, and `ord(η² + ζ_r²) ≥ 2^a + 2^a = 2^{a+1}`. ∎
+
+**X2 theorem.** `skeleton ≤ 2^b ≤ W − 1`.
+
+*Proof.*
+1. Apply (N) to `Q` and normalise by `V_a = V(R₃+P₂)`. In closed form:
+   - `e_min = 2^b + 3·2^a + 6·2^{d₀}`;
+   - `e(V_a) − e_min = 2^b − 2^a`;
+   - each `V(Q+s)` sits at relative order `2^{a+1} − 2^{d₀+1}`;
+   - `lb_X4` sits at relative order `2^{b+1} + 2^a − 2^{d₀+1}`.
+2. **If `d₀ < a−1`.** There is no midpoint. `Z = η + Σζ` has order `2^{a−1}`, so `Even(1+R)` has order exactly `2^a`, and every other even contribution is larger.
+3. **If `d₀ = a−1`.** All three singles are midpoints. The two residue lemmas give `Z ≥ 2^a`, hence `Even(1+R) ≥ 2^{a+1}`. The three `V(Q+s)` terms sit at exactly `2^a`, and three is odd.
+4. Either way the even half of `S/V_a` has order `2^a`, so `ord S ≤ e_min + 2^b`. ∎
+
+The engine gives `sk = 2^b` for every `b ≤ 6`.
+
+### 25.7 The residual families R1, R2 `[P]`
+
+These are condensed from the hand proof in the fold work, re-derived step by step. `R1` and `R2` have one deepest pair `P = {p,p′}` at depth `b`, so `W = B := 2^b`. `Q′ = {q,q̄} ∪ {t,t̄}` is a complete quad: pairs at `b−1`, crossing at `b−2`. Write `D = 2^{d₀}`, `A = 2^{d₁}`, and `d₁ = d₀ + g`.
+
+**R1 = `r | (P | Q′)`**, with `b = d₁ + 4`.
+1. `κ_max = 2D + 2B + 5A`, attained exactly on the 8 pairs `P × Q′`. So `e_min = 4D + B + 3A`.
+2. Apply (N) with `P_a = P`, `P_b = {q,q̄}` and `R₃ = {r,t,t̄}`. Energies: `e(V_a) = e_min + B/2 + A`, and `e(V_b) = e(V_a) + B/4`.
+3. The odd half of `V_b/V_a`:
+   - block `{(p,p′),(q,q̄)}`: `v₂ = d₁+1`, order `2A − 1`;
+   - every other block has order `≥ B/2 − 1`;
+   - so the odd half starts exactly at `B/4 + 2A − 1 = 3B/8 − 1`.
+4. The other terms:
+   - `V(Q+r)` starts at `B/2 − 1`;
+   - `V(Q+t)` and `V(Q+t̄)` are at `≥ B/2`;
+   - `lb_X4 = e(V_a) + 7B/8`.
+5. Unique minimum, so `skeleton ≤ B − A − 1`.
+6. The engine finds `2^b − 2^{d₁} − 1` for `g = 1` and `7B/8` for `g ≥ 2`.
+
+**R2 = `P | (r | Q′)`**, with `b = d₁ + 3`.
+1. `κ_max = 2B + 6D + A` on `P × Q′`. So `e_min = B + 4D + 3A`.
+2. **Case `g ≥ 2`.** Same `I2` setup as R1.
+   - `V(Q+r)` has relative order 0, and its odd half starts exactly at `B/2 − 1`:
+     - pair block `{(q,q̄),(t,t̄)}` of order `B/2 − 1`;
+     - three near-parallelogram blocks of order `≥ 3B/4 − 1`.
+   - `V_b` is at `B/2 + 2A − 6D`, `V(Q+t)` at `≥ 3B/4 − 1`, and `X₄` at `≥ B − 2D`.
+   - Result: `skeleton ≤ B − 1 − A + 2D`.
+3. **Case `g = 1`.** Apply (N) on `Q′` itself, with `R₃ = {p,p′,r}`.
+   - `r` is a midpoint of `Q′`, and `p, p′` sit at equal depth.
+   - The face law and both residue lemmas give `Even(1 + V_b/V_a) ≥ B/2`.
+   - `V(Q′+r)` sits at exactly `3B/8` (even).
+   - The grouped pair `{p,p′}` is at `≥ B + D`, and `X₄` at `≥ B`.
+   - Result: `skeleton ≤ B − 2D`.
+4. The engine finds equality with these bounds.
+
+Every numbered quantity is asserted for `d₀, g ≤ 16`, with block valuations computed by L4. The engine confirms the skeletons for `b ≤ 10`. Scratch FFT runs confirmed all `d₀ + g ≤ 12`, plus six cases with `b = 17, 18`.
+
+### 25.8 Stabilisation `[P]` lemma, `[T]` audit
+
+**The objects.** Let `D₀ < D₁ < …` be the distinct node depths of a trie. Every quantity the certificates compare has the form `Σ_r m_r 2^{D_r} + c`: chord sums, `κ`, `Ψ`, the C\*r entries, the Z4 terms, `e_min`, and the target `e(B) + W − 1`.
+
+**Lemma.** Suppose the gap `g = D_i − D_{i−1}` (or the root depth `D₀`, for `i = 0`) is stretched. The comparison keeps its sign and its (non)equality if the high part `H = Σ_{r≥i} m_r 2^{D_r}` is nonzero and the low mass `Σ_{r<i}|m_r| + |c|` is `< 2^g`. If `H = 0`, the value does not change at all.
+
+*Proof.* `|H| ≥ 2^{D_i}`, while the low part has size at most (low mass)`·2^{D_{i−1}} < 2^{D_i}`. ∎
+
+**The audit.** It covers all 163 packed order types and every comparison made by C1, C\*r (every reference `z₁`), Z4 (every 5-point branch), `e_min` and the target. It is run in **both parity cases**:
+- root depth 0, where the C\*r parities come from the root split;
+- root depth `≥ 1`, where every class has the same parity.
+
+The largest low mass is 20 in each case, so **`G = 5`**. The 5-point-law branches depend on gaps of exactly 1 or 2, which are never stretched.
+
+**Consequence.** Every trie arises by stretching gaps `≥ 5` from a trie in `C₅` (root depth `≤ 5`, every gap `≤ 5`). The stretch keeps:
+- the C1, C\*r and Z4 verdicts;
+- the Theorem-A shape-O hypotheses, which are order relations together with `a ≥ 1`;
+- membership in X2, R1 and R2, whose remaining gaps are fixed small values: 4, 2, 1, 1 for R1 and 1, 1, 1 for R2.
+
+### 25.9 Enumeration `[T]` and conclusion
+
+| Set | Tries | C1 | C\*r | Z4 | none | none = O + X2 + R1 + R2 |
+|---|---|---|---|---|---|---|
+| depths `< 10` | 37,374 | 32,039 | 4,284 | 713 | 338 | 182 + 120 + 15 + 21 |
+| depths `< 14` | 361,725 | 328,658 | 28,226 | 3,442 | 1,399 | 935 + 364 + 45 + 55 |
+| `C₅` | 1,450,650 | 1,404,630 | 42,380 | 2,560 | 1,080 | 870 + 150 + 30 + 30 |
+
+**Conclusion.**
+1. Take any trie and compress it to `C₅` (§8).
+2. Its representative is certified by C1, C\*r or Z4, or it lies in one of the classes Theorem-A shape O, X2, R1 or R2. Stretching back preserves both facts.
+3. §§5–7 prove those four classes at every depth. ∎
+
+**Engine corroboration.** Deep fillings with random orientation at every node:
+- 600 seven-point fillings: C1 exact 514/514, Z4 exact 571/571, C\*r bound 590/590, law 600/600;
+- 1,500 five-point sets.
+
+### Status
+
+- **Theorem U (`N = 7`) `[P]`, computer-assisted.**
+- **Proved by hand, for every depth.**
+  - The tools L0–L5 and the identities (I1, the `|Z| = 4` expansion, (N), (G), the grouped pair). (N) and (G) are also verified symbolically.
+  - The validity of C1, C\*r and Z4 for every digit filling, and the 5-point law.
+  - Theorem A's steps (N), (D) and its conclusion.
+  - The face law and the two residue lemmas, and X2.
+  - R1 and R2 for every `d₀ ≥ 0, g ≥ 1`.
+  - The stabilisation lemma.
+- **Resting on finite enumeration.**
+  - The stabilisation audit: 163 order types, both parity cases, giving `G = 5`; Theorem A's (E) and (R) give `G_A = 4`.
+  - The coverage of `C₅`: 1,450,650 tries.
+  - Theorem A's (E) and (R) on the 14,080 shape-O instances in `C₄` (root depth `≤ 4`, every gap `≤ 4`).
+- **Not covered.**
+  - Odd `N ≥ 9`. §24 shows that the square-wave law fails at nine points, so Theorem U is specific to `N = 7`.
+  - Lemma (U) and the carry part of the certificate.
+- **The prize is not proved.**
+
+**Status of addendum 4.**
 - *New `[P]`:*
-  - the fold in closed form: a point is its parent squared plus `T` times a sine squared; the chord law `y_a + y_b = D_{a−b}·y(parent(a+b))`;
-    the product law (even half at the sum, odd half at the difference);
-  - the `θ`-calculus with the cascade `def = 2·def + 1` and the parallelogram rule;
-  - the quad lemma and the exact five-point law (equality iff quad plus midpoint single);
-  - the generic-order theorem: skeleton `≤ W − 1` on every GP configuration;
-  - the twin-product identity, the certificates C1 and C\*r, and Theorem 22.2 for non-accidental configurations.
+  - The fold in closed form: a point is its parent squared plus `T` times a sine squared. The chord law `y_a + y_b = D_{a−b}·y(parent(a+b))`.
+    The product law (even half at the sum, odd half at the difference).
+  - The `θ`-calculus, with the cascade `def = 2·def + 1` and the parallelogram rule.
+  - The quad lemma, and the exact five-point law (equality iff quad plus midpoint single).
+  - The generic-order theorem: skeleton `≤ W − 1` on every GP configuration.
+  - The twin-product identity, the certificates C1 and C\*r, and Theorem 22.2.
+  - The restriction ideal (Lemma 24.1), and the lower half of the cherry floor for every number of points (Theorem 24.2).
+  - **Theorem U: the square-wave law for seven points (§25).** It is computer-assisted:
+    - by hand for every depth: all tools, certificates and leftover classes;
+    - by finite enumeration: the stabilisation audit and the 1,450,650 compressed tries.
+- *New `[T]`:* the square-wave law fails at `N = 9` (explicit counterexamples, §24). So lemma (S) is per `N`, and seven is the last case where
+  the plain law holds.
 - *New `[M]`:* the two-half shape of the law at `N = 5, 7` (§23).
-- *New `[T]`/`[P]`:* the square-wave law fails at `N = 9` (explicit counterexamples), and the restriction ideal (Lemma 24.1) explains why seven is the last good case.
-- *New `[P]`:* the lower half of the cherry floor for every `|K|` and `r` (Theorem 24.2). The upper half `ord σ_r ≤ ẽ + W − 1` is `[T]` on all samples and is the uniform-in-`N` statement that remains.
-- *Not proved here:* the square-wave law on non-GP accidental seven-point configurations (a computer-assisted fold-certificate proof is under
-  independent verification and will be recorded with its status), uniformity in `N`, (S), (U). **The prize is not proved.**
+- *Open:*
+  - the upper half of the cherry floor for `N ≥ 9`;
+  - a hand proof of Theorem U without enumeration (one candidate, a tree-jet expansion of `Δ = [√]`, is being refereed);
+  - lemma (U) and the carries.
+- **The prize is not proved.**
