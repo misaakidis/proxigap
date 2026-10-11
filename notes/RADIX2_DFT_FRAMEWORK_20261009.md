@@ -8539,5 +8539,61 @@ So the octave transfer of newborn folds, the seed lead, and the even ties are al
 
 The prize is not proved.
 
+## 190. The tie polynomial: an even tie is resolved by the (1 + z)-adic order of its generating polynomial over F₂, the binary digits of the order are the moves of a cube, and the orientation-free tie depth is below n for every N `[P]` / `[T]` / `[D]` harness `o026mx`
+
+**Where this sits.** (ET) (§178 addendum) has an orientation-free part: how far the `S1` lead of an even tie cancels.
+- proxigap-0f closed ties of two openings (§§164, 172, 175, 181). Their landing is `S`, `2S − 1` or `2S − 2d₁`.
+- 0f's rounds (§188) show that ties compose: a square of tied openings costs the sum of its two increments.
+- This section gives the bookkeeping that makes the composition finite and uniform in `N`. `[D]`
+
+**The picture.** Draw the tied openings as points of the 2-adic tree of pair positions. An even tie cancels its leading digit, and what survives is a difference: the openings differ by moving a pair. Over `F₂` that is the same move the fold makes in §182, read in the other direction. The fold reduces a configuration mod `(1 + t)^m`; a tie is measured by how many factors `1 + z` divide it. Lucas's theorem turns that count into a cube of moves, one move per binary digit. `[D]`
+
+**The algebra** `[P]` (claim 1). Number the pair positions `t = (a − 1)/4 ∈ Z/M`, `M = n/8`, and let `T` be the set of positions of the cheapest openings. In `F₂[z]/(z^M − 1) = F₂[z]/(1 + z)^M`,
+
+`T(z) = Σ_{t∈T} z^t = (1 + z)^k U(z)`,   `U(1) = 1`,   `(1 + z)^k = Π_{s ∈ bits k} (1 + z^{2^s})`   (Lucas).
+
+So for any function `φ` of the position, modulo `2`,
+
+`Σ_{t∈T} φ(t) = Σ_t U_t·(Δ_{2^{s₁}} ⋯ Δ_{2^{s_j}} φ)(t)`,   `Δ_d φ(t) = φ(t + d) + φ(t)`,   `j = popcount(k)`.
+
+This is an odd number of `j`-th differences along the moves `2^{s_i}`. A move by `2^s` positions rotates the pair by `4·2^s` clock steps, at depth `2^{s+2}`.
+- `k = 0` (`|T|` odd) is the parity law of §176.
+- In the true model the identity holds modulo one turn.
+
+Checked on random sets (the factorisation and Lucas). With `φ` the true five-point cosine Vandermonde of the opening:
+- the identity is exact on a named tie that is itself a `1`-cube;
+- on the non-cube `T = {0, 1, 3, 4} = (1 + z)²(1 + z + z²)` it has defect exactly `2φ(2)`, one turn deeper.
+
+**The order sets the scale** `[T]` (claim 2). Every even tie with three singles of the seven-point census at `128` (§131, scratch `tiepoly.py`), with `τ` the tie depth (skeleton minus `e_open − E_min`):
+
+| `k` | move | `τ` |
+|---|---|---|
+| `2` | `8` | `12` on all `768` |
+| `4` | `16` | `16` or `28` |
+| `8` | `32` | `32`, `48` or `60` |
+
+That is, the move, `2·move − 4`, or in between: 0f's landings `S`, `2S − 1`, `2S − 2d₁` in ticks.
+- Eleven points at `64`, the four-way tie of pairs `1, 9, 17, 25`: `k = 6`, moves `8` and `16`, `τ = 28 = 12 + 16`. This is the cube law of §188, one increment per digit.
+- At nine points and `64`, `k = 4` also shows `τ = 8`. There the third opening is cheaper than the tie's landing and takes over (0f's round rule).
+
+**Uniformity** `[D]` given the cube law (claim 3). A cube's moves sit at distinct binary digits of `k`. So with each increment at most `2·move − 4`,
+
+`τ ≤ Σ_{s ∈ bits k} (2^{s+3} − 4) < 8k ≤ n − 8`
+
+for openings with one pair (three singles), **whatever `N` and `p`**: the moves form a geometric series below the pair modulus. For openings with two pairs (one single) the tie polynomial has two variables, `T(z₁, z₂) = Σ c_{ab}(1 + z₁)^a(1 + z₂)^b`. The lead is its cheapest monomial, and the same count gives `τ < 2n`. Equal-cost monomials can tie again (the next round). Each round needs strictly finer digits, so the bound is the same one level down.
+
+The data are far inside these bounds. The orientation-free skeleton, maximised over `N`, is `5n/4` at `64` and at `128` (§178 addendum).
+
+**The binary skeleton of the proof** `[D]` (claim 4). Two `(1 + t)`-adic expansions over `F₂` carry the whole combinatorics:
+- the reduction of the configuration, `P_X mod (1 + t)^m`, gives the survivors, the newborn gaps and the seeds (§182);
+- the order of the tie set, `ord_{(1+z)} T`, gives which differences of the five-point certificates lead (this section).
+
+The five-point lemma prices every term. What is left of (ET):
+- the cube law as a theorem: each increment at most `2·move − 4`, and the increments add (§188);
+- the two-variable version for one-single seeds;
+- the orientation-dependent part (W) (M23).
+
+The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
