@@ -8183,6 +8183,26 @@ This is linear in `n` and uniform in `N`, given (O)'s carry lemma, (W\*), and th
 
 The prize is not proved.
 
+**Addendum: the chain as the zeros of one power series (§200), and the three open statements restated** `[D]`.
+
+proxigap-88's §200 puts the whole fold chain of a configuration into one series:
+- `g_k(π) = Ψ((1 + π)^{k₁}, …) ∈ Z[[π]]`, read along the exponent ray `k`;
+- level `m` is `g` evaluated at the fold point `π_t = ζ^{2^t} − 1`, with `v₂(π_t) = 1/m`;
+- the depth is a count of zeros by radius, `v_m = j_min + Σ_ρ min(1, m/m_ρ)` (Newton polygon, exact off ties).
+
+The two layers of §201 are this series' two parts:
+- **Lucas (mod 2):** `j₀`, the first odd coefficient, is the Weierstrass degree and equals the carry-free order `ord D(q₁q₂)` of §194.
+- **Kummer:** the Newton polygon below `j₀`, built from the coefficients divisible by `2`, places the zeros. Each segment is a carry; the last is the last coefficient `≡ 2 mod 4` before `j₀` (88).
+
+The fold points are the carries of §191: `π_t = −(1 − ζ^{2^t})`, the product of `(1 − x)` over the fibre. So **the depth at level `m` counts the zeros of `g` that lie closer to `0` than the carry at that level, and the certificate vanishes iff a zero of `g` sits exactly on a carry.** This answers "the roots of unity of the carries" from the certificate's side.
+
+The open statements, restated in zero language:
+1. **(O)** at a collision-free fold: no zero of `g` between the configuration's circle and the fold's. Measured margins `≥ 48` at `64` and `≥ 16` at `128` (§199). Off ties the fold never gains, and it loses at most `1/2` per zero beyond the fold's circle (§200). This settles §182 claim 6 as `[P]`; the `24` newborn loss at `256` is `152` zeros at level `152`.
+2. **The birth bound (ET):** a seed's non-floor zeros inside its circle are at most `κn + c`, uniformly in `N`. The orientation-free part is proved in the square-wave model (§§190–196). The orientation part is (W\*), now a carry-free inequality in `F₂[[π]]` (§198 addendum).
+3. **(D) and the nonvanishing:** no zero sits exactly on a fold point. Deaths are exactly such zeros (§200), and 0f's §197 shows the mixed terms lie deeper than the lead in characteristic `2`.
+
+The prize is not proved.
+
 ## 179. The carry-free octave law: the fold halves the quarter-turn twist, so the excess drops by at most half a turn under each fold `[P]` / `[T]` / `[D]` harness `o026mi`
 
 **Where this sits.** Obligation (O) of the proof chain (§178): the octave rule in the safe form. §§174, 177 reduced it to a criterion (`c < n/2`). This section replaces the criterion by an exact law, with no exception classes, in the carry-free model.
