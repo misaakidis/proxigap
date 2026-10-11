@@ -6690,5 +6690,32 @@ is a laminar convex function, hence M♮-convex in Murota's discrete convex anal
 `v(G(A + [Y])) = max_J min_{j∈J}[8 + v(G(A ∖ c_j)) + Σ_{i∈J∖j}(v(Y + x_i) − v(x_j − x_i))]`.
 Uniformity in `N` would reduce to base cases plus the tropical recursion. In a tie-free set containing a twin `j₀` of `Y`, adding `Y` and removing `j₀` costs `8` plus the local chord difference, which is the step §146 item 6 asked for. Seven points are below the range (`6 < 9` nodes). There the extra data must come from the Pell coordinates (the `Y^{±4}` coefficients) or from the seed expansion of §147. The prize is not proved.
 
+## 155. All points at once: why nine coefficients, the antipodal arrangement of the whole horizon, the full horizon polygon, and the seven-point excess as a base part plus one cancellation `[P]` / `[T]` / `[C]` harness `o026kr`
+
+**The objections.** Why nine coefficients in the Hahn–Banach step of §152, and what happens in the general case, where the number of coefficients might change along the induction? And is it fair to start with all the points of the horizon and look at their polygon all together? Both questions have exact answers, and they point the same way.
+
+**Why nine** `[P]` / `[T]` (claim 1). The certificate is a bilinear form `q₂p₁ + p₂q₁ + 2(N − 1)q₁p₁` in two Pell vectors. Each Pell vector is quadratic in the alphabet of each point: the recursion `(a, b) ↦ (J − η)(a, b)` is linear in `η`, and the weights `e_j` are multilinear. So the certificate has **span 8 in every variable**, Laurent exponents `−4, …, 4`, for every `N` (checked by the DFT over all positions of one point, `N = 5, 7, 9, 11`). The number of coefficients per point is a property of the certificate's window (the two Pell vectors and `e₁, e₂, e₃`), not of `N`, and it does not grow along the induction. What grows is the data: each variable sees `N − 1` antipodal hyperplanes `x_i + x_j = 0`, on each of which the certificate is known exactly. The problem is oversampled by `(N − 1)/8` per variable, and that is why the tie-free share of §152 rises with `N`.
+
+**The antipodal arrangement** `[P]` (claim 3). On `x_j = −x_i` the certificate is `−(x_i² + x_i^{−2})²·G_{N−2}(rest)` (§116), and `∏_{i<j}(x_i + x_j)` has span `N − 1` in every variable. So, taking all points together,
+`G_N = I_N + ∏_{i<j}(x_i + x_j)·H_N`,
+with `I_N` interpolated from the `(N − 2)`-point certificates on the arrangement and `H_N` of span `9 − N` per variable. The general case therefore has a *decreasing* number of free coefficients:
+- `N ≥ 10`: none, and the certificate is determined by the arrangement (§152's exact recursion);
+- `N = 9`: span `0`;
+- `N = 7`: span `2`;
+- `N = 5`: since `G₃ = 0`, the whole certificate is a remainder, `G₅ = ∏(x_i + x_j)·H₅`. On `300` random five-point configurations at levels `64` and `128`, `v(H₅) = n + 20` exactly: **the five-point lemma says the quotient by the antipodal Vandermonde has constant depth `n + 20`**, and the pair sum over all pairs, the quantity in the visibility bound of §104, is the depth of `∏(x_i + x_j)`.
+
+The recursion runs along odd `N` (`5 → 7 → 9 → 11 → …`, two points per antipodal pair), the parity the rotation pencil requires.
+
+**All points at the horizon** `[P]` / `[T]` (claim 2). Yes, it is fair, and the start is explicit. The `n/2` chiral points of the horizon form `n/4` antipodal pairs, and §116 applied `n/4` times with `G₀ = −2` gives
+`G(full horizon) = −2·∏_{classes}(−(x² + x^{−2})²)`,
+of depth exactly `3n` (`n = 16, 32, 64`). Every configuration is the full polygon with points removed, and every certificate is tied to its neighbours on the arrangement by explicit factors of depth `8` per pair. All the information that is not explicit lives in the small remainders `H₅, H₇, H₉`, and lemmas (S) and (U) are statements about them.
+
+**Seven points: a base part plus one cancellation** `[T]` (claim 4). Add one point `Y` to six: `Y⁴G(A + [Y]) = I(Y) + R(Y)`, with `I` the Lagrange interpolant through the six antipodal nodes (five-point certificates, which have no accidents) and `R = ∏_c (Y + x_c)·Q(Y)`, `deg Q ≤ 2`.
+- At level `64` (the §110 orbit with `20` lifts and `40` random configurations), `I` and `R` never tie when the excess is `≤ 48`, and then `v(G) = min(v(I), v(R))` for every choice of the added point. With a unique minimal interpolant term, that is an explicit depth from five-point certificates and chords.
+- For excess `≥ 64` (all octagons) `I` and `R` tie for every choice and cancel by at most `excess − 48`, which reaches `64 = n`.
+- At level `128` (lifts of the violator `(1, 5, 13, 17, 33, 65, 97)` and random) the largest cancellation is `40`, and excess minus cancellation is at most `96`.
+
+So **the excess is a base part read off the antipodal interpolant (at most `3n/4` in these data) plus an interpolant–remainder cancellation (at most one turn)**. The base part matches the threshold the peer finds in §154 (pending): in characteristic `2` the committee sum is the staircase Schur polynomial `s_{(4,3,2,1)}` for every odd `N`, and the skeleton agrees with that carry-free model below `3n/4`. The cancellation matches the lift and rotation-zero term (§§147, 150). *Conjecture* `[C]`: for seven points the base part is at most `3n/4` and the cancellation at most `n`, which together are (S) and (U). The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
