@@ -9999,5 +9999,63 @@ one turn) are not in this picture: there `G` must be replaced by the Pell pairin
 
 The prize is not proved.
 
+## 209. What causes the excess and the accidents, and the first turn by octaves: the radii are the parity cascade, the second digit relative to the closed form is Frobenius-compatible, the fold's carry is explicit on the coefficient side, and the octave inequality is measured at the ring level `[P]` / `[T]` / `[D]` harness `o026nw`
+
+*The user asked whether the cause of the excess and of the accidents is visible, and to continue with the turns by induction over octaves.
+Notation: `Ψ_k(t)` the integer halved certificate along the ray, `ĝ_k(t)` the integer lift of §204's closed form (the four-tuple sum with
+integer coefficients), `Ψ = ĝ + 2Ψ₁`, and `δf = (f(t²) − f(t)²)/2` the Frobenius lift `x ↦ x²`.* `[D]`
+
+**The excess, modulo 2: the parity cascade on the two radii** `[P]` / `[T]` (claim 1). §208 put the carry-free order at `j₀ = 4N + a + b`, with the
+smaller radius `a = ord q̄₁ − (2N + 4)`. Now `q̄₁ = Σ_{pairs}(η_s + η_t)²·η_rest` has exactly one term of order `2^{b+1} + 2N` per chord of
+depth `2^b`, all with leading coefficient `1`. So the radius is decided by the parity of the chord counts, depth by depth from the shallowest:
+an odd count at depth `d` sets `a = 2d − 4`; an even count cancels and leaves a residue whose position is set by finer structure (§39.2's swap
+law). Five chiral points always have an even number of depth-`4` chords (`p(5 − p)`), so the cascade starts at `8`; on `80` random five-point sets
+at `64` and `128`, with `d*` the shallowest depth of odd count: `a = 2d* − 4` on `40`, a pure residue (`≥ 20`, all counts even) on `28`, and on `12`
+the residue of a shallower even cancellation lands at or above the `d*` term and moves `a` (the same chord multiset gives `a = 28` and `a = 36`).
+**The excess is born exactly here: an even number of leading terms at a depth is a cancellation, and what it leaves is deeper than the
+energy says.** The larger radius `b` carries the same cascade for the rank-4 digit, and `j₀ − 4N − E_min = (a + b) − E_min` is the sum of the
+two displacements beyond the cheapest committee.
+
+**The second digit along octaves** `[P]` (claim 2). The substitution `t ↦ t²` commutes with taking digits, so `Ψ₁(2k) = Ψ₁(k)²` modulo `2`:
+relative to the closed form the second digit is Frobenius-compatible along the whole octave tower, with no new carries in the monomial basis.
+The content is in the Frobenius defect: `δ(a + 2b) ≡ δa + b²`, hence
+
+**`δΨ ≡ δĝ + Ψ₁²  (mod 2)`:**
+
+the true certificate's defect is the closed form's defect plus the square of the second digit. On the five named sets (the excess-`16`, `0`, `72`
+sets of §205, the orbit's sign pattern, and one more at `128`) `ord δĝ = 2·ord Ψ₁` with the leading terms cancelling, so `δΨ` is deeper than
+either; a random set at `128` has `168` against `188`, so this is not general, and the three orders are recorded.
+
+**The fold's carry on the coefficient side** `[P]` (claim 3). `g_{2k}(π) = g_k(2π + π²)` gives, exactly,
+
+**`c′_{j′} = Σ_j C(j, 2j − j′)·2^{2j − j′}·c_j`:**
+
+the Frobenius `c_j ↦ c′_{2j}`, the first carry `2j·c_j` at position `2j − 1`, and deeper carries. Since `j₀ ≡ 4 mod 8` is even, the leading
+coefficient makes no carry; every point of height `h` moves to twice its position at the same height, and the new points sit at height `≥ 2`.
+So under `k ↦ 2k` every zero's level doubles and no zero is created in own units: §200's "the fold never gains" read off the coefficients, and
+the carry ladder of §203 with its carries written down. Checked coefficient by coefficient on the series of `k` and `2k`.
+
+**The top zero level is the carry ladder** `[P]` (claim 4). With `j_h` the first coefficient of 2-adic valuation exactly `h` below `j₀`, the lower
+convex hull gives top zero level `= max_h (j₀ − j_h)/h`. On the samples it is `j₀ − j₁*` (the mod-`4` position) on most sets, and `(j₀ − j₂*)/2`
+where the mod-`4` point lies above the hull (two sets with `j₀ − j₁* = 8` and top level `16`). **The accidents are the sets whose mod-4 position
+sits more than half a turn below the Lucas order:** `j₀ − j₁* = 56` on the H counterexample (`n/2 = 64`, so the fold `128 → 64` still conserves),
+`64` on the orbit's sign pattern at `64` (`= n`, a tie, a lift accident with true depth `228 > 196`).
+
+**The octave inequality at the ring level** `[T]` (claim 5). Computing `Ψ`, `Ψ(X²)` and `δΨ` as elements of `Z[ζ_{2n}]` and their own-unit
+valuations by Theorem C: the fold `n → n/2` conserves the depth iff `v(δΨ) > 2v(Ψ) − n` (§199), with margins `48, 16, 96, 64, 64, 64, 64` on the
+seven collision-free samples and `0` (a tie, the fold dies) on the orbit's sign pattern.
+
+**What causes what** `[D]`.
+- *Excess*: even ties in the parity cascade of the chord depths, seen as the displacement of the two radii of the second-moment form beyond the
+  cheapest committee's. It is a Lucas-layer phenomenon, decided by counts of chords modulo `2`, and it is conserved exactly under the fold.
+- *Accidents*: a shallow second digit. The Newton polygon's height-`1` (or height-`h`) vertex sits more than half a turn below `j₀`, which puts a
+  zero beyond the fold's circle (a loss) or on it (a lift accident, a death). Along the octave tower this position only doubles (claim 3), so
+  it is set once, at the level where the configuration is a seed, by the digits of the Cauchy weights `1 − 2x_b/(x_a + x_b)` below the horizon
+  `n − ν_max`: the orientation of the quarter-turn pairs.
+- *The induction*: `Ψ₁(2k) = Ψ₁(k)²` and the explicit carry formula make the octave step on the digits a theorem; what the induction does not
+  supply is the base, the second digit at the seed level, which is the campaign's (W*) and (D) and is not derived here.
+
+The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
