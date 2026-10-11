@@ -609,3 +609,218 @@ Neither is proved here. (S-univ) involves only universal objects and is the natu
 - *New `[T]`:* `W` as the maximal 2- or 4-sum order; the skeleton as a function of the code; the classification of accidents into combinatorial
   ones (below `W − 1`) and universal ones (equality).
 - *Not proved:* the square-wave law, (S), (U), uniformity in `N`. **The prize is not proved.**
+
+# Addendum 4: the fold in Frobenius halves, and the square-wave law for seven points
+
+*Harness `experiments/o026qe_fold_halves.py` (about 1 min); sections 18–23. The model is that of addenda 2–3: `x = 1 + π` over `F₂[[π]]`, `T = x + 1/x`, all
+orders are `T`-orders, `y(j) = Box_{1+4j}`, `S = s_{4321}(y)`, skeleton `= ord S − e_min`, `W` = the largest 2- or 4-sum order (§16). New notation:
+`C_m = Box_{2m+1}` (with `C_{−1−m} = C_m`), `D_m = x^m + x^{−m}`, `S_m = D_m/T` (the sine), `parent(j) = j/2` for even `j` and `(−1−j)/2` for odd `j`,
+`φ(m) = x^m/(1 + x^m)`, and `θ = x·d/dx`. The results come from three lines of attack run in parallel on a scratch workbench: the generic order
+of the code, twin products, and fold certificates. Each one is restated here with its proof, and the harness checks it. **The prize is not
+proved.***
+
+## 18. One fold in closed form `[P]`
+
+**Theorem 18.1.**
+1. *(A point is its parent squared plus a sine.)* `y(j) = C_j² + T·S_j²` and `C_j = y(parent j)`. So `√y(j) = y(parent j) + √T·S_j`.
+2. *(Chord law.)* `y_a + y_b = D_{a−b}·y(parent(a + b))`.
+3. *(Addition laws.)* For all integers `j₁, j₂`: `C_{j₁}D_{j₂} + C_{j₂}D_{j₁} = D_{j₁−j₂}` and `C_{j₁}C_{j₂} + D_{j₁}D_{j₂}/T = C_{j₁+j₂}`.
+4. *(Product law.)* `y(j₁)·y(j₂) = C_{j₁+j₂}² + T·S_{j₁−j₂}²`. The even half is the boxcar at the **sum**; the odd half is the sine of the
+   **difference**.
+
+*Proof.*
+1. `T·C_j(x)² = (x + x^{−1})Σ_{|i|≤j}x^{2i}` telescopes to `D_{2j+1}`. Also `T·y(j) = (x + x^{−1})Σ_{|i|≤2j}x^i = D_{2j+1} + D_{2j}`. Since
+   `D_{2j} = D_j²`, this gives `T·y(j) = T·C_j² + D_j²`. If `j = 2c`, then `C_j = Box_{4c+1} = y(c)`. If `j = −1 − 2c`, then `C_j = C_{2c} = y(c)` by
+   the mirror `C_{−1−m} = C_m`.
+2. `(1 + x)(y_a + y_b) = x^{2a+1} + x^{−2a} + x^{2b+1} + x^{−2b} = (x^{a−b} + x^{b−a})(x^{a+b+1} + x^{−a−b}) = D_{a−b}·(1 + x)·C_{a+b}`, and by
+   item 1, `C_{a+b} = y(parent(a + b))`.
+3. Multiply by `1 + x`, respectively `(1 + x)² = xT`, and expand. The terms in `x^{±(j₁+j₂)}`, respectively `x^{±(j₁−j₂)}`, cancel in pairs.
+4. `(A₁² + TB₁²)(A₂² + TB₂²) = (A₁A₂ + TB₁B₂)² + T(A₁B₂ + A₂B₁)²`. Apply item 1 and then item 3. ∎
+
+So a committee's Vandermonde is a type-`BC` Weyl denominator:
+
+> `V(B) = ∏_{a<b} D_{a−b} · ∏_{a<b} y(parent(a + b))`.
+
+The differences carry the orders; the folded sums carry the units. In the `√T`-world, `√y(j) = C_j + √T·S_j` behaves like a cosine plus `i`
+times a sine. The cosine `C` is the Dirichlet kernel, which is the parent point.
+
+## 19. The Frobenius halves and the θ-calculus: the cascade `def = 2·def + 1` `[P]`
+
+On `F₂((T))` we have `θ = x·d/dx = T·d/dT`, so `θT^k = k·T^k`. Hence `θ` kills squares, and for `f = A² + T·B²` it returns `θf = T·B²`, the
+**odd half**. Put `def f = ord θf` (the Frobenius defect). Then `ord f = min(2 ord A, def f)`: the two halves never cancel. Also `θ log` is
+additive, so the defect of a product of units is the order of a sum of `θ`-logs.
+
+**Lemma 19.1 (chord angles).** `θ log(y_a + y_b) = φ(2(a + b) + 1) + φ(1)`.
+
+*Proof.* By Theorem 18.1(2), the chord is `D_{a−b}·C_{a+b}`.
+- `θ log D_m = m mod 2`.
+- `(1 + x)C_m = x^{m+1} + x^{−m}`, so `θ log C_m = φ(2m + 1) + φ(1) + (m mod 2)`.
+- Since `a − b ≡ a + b (mod 2)`, the two parity terms cancel. ∎
+
+**Lemma 19.2 (pair rule; the cascade).** For odd `m ≠ m'`, `φ(m) + φ(m') = x^{m'}(1 + x^{m−m'})/((1 + x^m)(1 + x^{m'}))` has order
+`o(k) = 2^k − 1`, where `k = v₂((m − m')/2)`. Hence `o(k + 1) = 2·o(k) + 1`.
+
+*Proof.* `ord_π(1 + x^e) = 2^{v₂ e}` by Lucas. The numerator contributes `2^{k+1}` and the two denominators `1` each, all in `π`-units, so the
+`T`-order is `(2^{k+1} − 2)/2`. ∎
+
+The same law, read along the fold, is the **fold cascade**. For `v₂ f = a ≥ 1`:
+- `C_{m+f} = C_m + D_{f/2}·C_{m+f/2}` (multiply by `1 + x`).
+- So `R(f) = C_{m+f}/C_m` satisfies `R(f) = 1 + D_{f/2}·R(f/2)`.
+- For `a ≥ 2`, `D_{f/2} = D_{f/4}²` is a square of order `2^{a−1}`, so `def R(f) = 2^{a−1} + def R(f/2)`.
+- For `a = 1`, `def R(f) = ord D_{f/2} = 1`.
+- Hence `def R(f) = 2^{a−1} + 2^{a−2} + … + 1 = 2^a − 1`.
+
+**Each fold doubles the defect (Frobenius) and adds one (the new `√T`).** This is the binary all-ones string behind every "`−1`" of the
+square-wave law.
+
+**Lemma 19.3 (parallelogram rule).** For `f(X) = X/(1 + X)`:
+
+`f(X) + f(Xu) + f(Xv) + f(Xuv) = X(1 + u)(1 + v)(1 + X²uv)/[(1 + X)(1 + Xu)(1 + Xv)(1 + Xuv)]`,
+
+checked by expanding in characteristic 2. Hence, for classes `x, y, z₁, z`, the four-angle sum
+`φ(2(x+z₁)+1) + φ(2(y+z₁)+1) + φ(2(x+z)+1) + φ(2(y+z)+1)` has order exactly
+
+`c(x, y) + c(z₁, z) + 2^{v₂(x+y+z₁+z+1)} − 2`.
+
+When `x + y + z₁ + z` is even, this is `c(x, y) + c(z₁, z) − 1`. ∎
+
+## 20. Where the "−1" comes from: the quad lemma and the five-point law `[P]`
+
+**Lemma 20.1 (quad lemma).** Take a complete quad `p, p' = p + e, q = p + ε, q' = p + ε + e + f` with `v₂ e = b > v₂ ε = a ≥ 1` and
+`v₂ f ≥ b + 1`. Then `Ω = V(y_{p'}, y_q, y_{q'})/σ_Q`, with `σ_Q` the quad sum, has order `2^a`, and its odd half starts **exactly** at
+`2^{a+1} − 1`.
+
+*Proof.* Take `f = 0` first.
+- By the chord law, `σ_Q = D_ε D_e·C_{2p+e+ε}`.
+- After cancelling, `Ω = D_{e−ε}·y(j₁)y(j₂)` with `j₁ = p + ε + e/2` and `j₂ = p + e + ε/2`.
+- `D_{e−ε}` is a square. By the product law, the odd half of `y(j₁)y(j₂)` is `T·S_{j₁−j₂}²`, with `v₂(j₁ − j₂) = a − 1`, so its order is
+  `1 + 2(2^{a−1} − 1)`.
+- So `Odd(Ω) = D_{(e−ε)/2}⁴/T`, of order `2^{a+1} − 1`.
+
+For `f ≠ 0`, `y_{q'}` moves by an element of order `≥ 2^{b+1}`, which changes `Ω` only at orders `≥ 2^b > 2^{a+1} − 1`. ∎
+
+**Theorem 20.2 (five-point facet law, exact).** For five classes `K`, set `sk₅ = ord σ₃(K) − min_{|B|=3} e(B)`.
+- *One deepest pair `P` (`W = 2^b`):* `sk₅ = e(K∖P) − min ≤ 2^b − 2`.
+- *A complete quad `(a, b)` plus a single `r` at depth `s = max_z v₂(r − z)`:*
+  - `sk₅ = 2^b` if `s ≤ a − 2`;
+  - `sk₅ = W − 1` if `s = a − 1`;
+  - `sk₅ = 2^b − 2^s` if `a + 1 ≤ s ≤ b − 1`.
+
+So `sk₅ ≤ W − 1`, with equality iff `K` is a complete quad plus a single at the midpoint depth `a − 1`.
+
+*Proof.*
+1. *Five-point identity.* For any split `{u, v} ∪ W₃`, `σ₃ = V(W₃) + V(u, v, ŵ)`, where `ŵ` is the fourth point of the affine plane of `W₃`. This
+   follows from `σ₃ = e₁e₂ + e₃` in characteristic 2.
+2. With base point `p ∈ Q`, it reads `σ₃ = σ_Q·(Ω + Z² + σ_Q·Z)`, with `Z = y_r + y_p`.
+3. *Far single.* `Z²` is the unique minimum.
+4. *Inside single.* `Ω` is the unique minimum.
+5. *Midpoint single.* By the addition laws, the even halves of `Ω` and `Z²` cancel to order `≥ 2^a`. The odd half of `Ω` stands alone at
+   `2^{a+1} − 1` (Lemma 20.1), because `Z²` is a square and `σ_Q·Z` sits higher. The two halves cannot cancel. ∎
+
+This is the whole mechanism of equality, in five points. A single at the midpoint depth cancels the quad's even half. It can never touch the
+odd half, because a square has none, and the odd half is the cascade `2^{a+1} − 1` of the crossing.
+
+## 21. The generic order: the code alone gives `≤ W − 1` unless its leading face cancels `[P]`
+
+Let `u₁, …, u₆` be an orthogonal basis of the `F₂`-span of the differences `y_a − y_0`, with distinct orders `t₁ < … < t₆`. Such a basis exists
+because the residue field is `F₂`. Write `y_a − y_0 = Σ M_{ai}u_i` and `P_M(X) = s_{4321}(0, MX) ∈ F₂[X₁, …, X₆]`. Let `g = min ⟨α, t⟩` over the
+support of `P_M`, and let the minimal face be the set of support monomials attaining `g`.
+
+**Lemma 21.1 (generic order).** `ord S ≥ g`, with equality iff the minimal face has odd size (call this GP). `g` and the face depend only on the
+valuated code.
+
+*Proof.* `S = Σ_α T^{⟨α,t⟩}v^α` with units `v_i ≡ 1`. A change of orthogonal basis is weight-unipotent, so it fixes the initial form. ∎
+
+**Lemma 21.2 (collapse a pair).** For every pair `{p, q}`:
+
+`g ≤ B_{pq} = Σ_{ab ⊂ J∖{p,q}} max(w(ab), w(abpq))`.
+
+*Proof.* Substitute so that `σ = y_p + y_q` is a basis vector. The initial form is unchanged. Setting that coordinate to `0` only deletes
+monomials, and it turns `s_{4321}` into the single Vandermonde `V(J∖{p, q})` of the quotient code, by the restriction rule. `trop` of a product
+is the sum of the `trop`s, and the order of `y_a + y_b` in `V/⟨σ⟩` is `max(w(ab), w(abpq))`. ∎
+
+**Lemma 21.3 (tree lemmas).**
+- (i) A balanced quad, i.e. two pairs at depth `s` splitting at `s' < s` (not necessarily complete), has `w = 2^s + 2^{s'}`.
+- (ii) A leaf of maximal degree `E_x = Σ_y c(x, y)` has a single leaf as its sibling (it sits in a cherry `u`).
+- (iii) Every other node at the depth of `u` is a cherry.
+- (iv) `B_u ≤ e_min + W − 1`.
+
+*Proof.*
+- (i) Use the code formula of §16 with `i = 2^s + 2^{s'}`.
+- (ii) Moving `x` to the smaller side of a larger sibling subtree raises the degree.
+- (iii) A finite comparison of degrees.
+- (iv) Write `B_u − e_min = (κ_max − κ_u) + Σ` beats with same-depth cherries, where `κ_max − κ_u ≤ ω(u) − 1`. Then cases on the 0, 1 or 2
+  depth-mates, using (i).
+- The harness checks (ii) and (iv) on every 7-leaf trie with node depths `< 7`; the scratch run covers depths `< 10` (37,374 tries). ∎
+
+**Theorem 21.4.** On every GP configuration, skeleton `= g − e_min ≤ B_u − e_min ≤ W − 1`. This holds for every `F₂[[T]]`-realization of
+the code.
+
+**Measured `[T]`.**
+- GP holds on about 93% of deep configurations, and every equality case found is non-GP.
+- The bare realization `(1 + T)^j` has the same code and the same face, yet it **violates** the law on 12 of 19 non-GP test configurations.
+
+So the code cannot prove the law: the boxcar digits, i.e. the odd halves of §§19–20, are what stop the cancellation at `W − 1`.
+
+## 22. Twin products and two certificates `[P]`
+
+**Lemma 22.1 (twin products, N = 7).** For all `x ≠ y`:
+
+`S·V(J∖{x, y}) = Σ_{z ∉ {x,y}} V(J∖{x, z})·V(J∖{y, z})`.
+
+Equivalently `M² = S·M` for `M_{ab} = V(J∖{a, b})`.
+
+*Proof.* Both sides have degree `≤ 4` in `y_x`, and they agree at the six other nodes:
+- at `y_y`, by the restriction rule and `σ₅(J∖x) = 0` (Lemma A);
+- at `y_z`, every other term has a double point. ∎
+
+The `z`-term has order `2e(J) − κ(x, z) − κ(y, z)`, where `κ(a, b) = deg a + deg b − c(a, b)`. Set
+`Ψ(z) = 2 deg z + c(x, y) − c(x, z) − c(y, z)`.
+
+**C1.** If `Ψ` has an odd number of maximisers, then `ord S = e(J) − Ψ_max` exactly.
+
+**C\*r.** Otherwise normalise by a maximiser `z₁`.
+- The ratio of term `z` to term `z₁` is a square times `chord(x, z₁)chord(y, z₁)/(chord(x, z)chord(y, z))`. All other chords appear twice.
+- Its relative order `n_z` is even (committee energies are even: `k(5 − k)` cross-parity chords).
+- By Lemmas 19.1 and 19.3, its odd half starts at `n_z + c(x, y) + c(z₁, z) − 1`, exactly when `x + y + z₁ + z` is even, and at
+  `n_z + c(x, y) + c(z₁, z) + 2^{v₂(x+y+z₁+z+1)} − 2` otherwise.
+- If the minimum over `z` is attained an odd number of times, then `ord S ≤ e(J) − Ψ_max + min`.
+
+**Theorem 22.2 (non-accidental configurations).** Suppose `x, y` lie in a cheapest committee and `Ψ` has a unique maximiser. Then the
+skeleton is `κ_max − Ψ_max ≤ 2^{b_max} − 1 ≤ W − 1`.
+
+*Proof.* Use the four-point property of 2-adic chords: among the three pairing sums of four classes, the two smallest are equal. ∎
+
+This covers 86% of deep configurations.
+
+## 23. Two halves, and what `N ≥ 9` needs `[P]` / `[M]`
+
+By Lemma A and Frobenius, `S_N = V(J)·g_N²` for every odd `N`, where `g_N` is the divided difference of `√Y` at the nodes. With
+`√y_a = C_{j_a} + √T·S_{j_a}` (Theorem 18.1), the fold splits it into a parent half and a sine half. For `N = 7`:
+
+> `S·V(J) = H₀² + T·H₁²`,  `H₀ = Σ_a C_{j_a}·V(J∖a)`,  `H₁ = Σ_a S_{j_a}·V(J∖a)`,
+
+so `ord S = min(2 ord H₀, 1 + 2 ord H₁) − e(J)`. Write `sk₀ = 2 ord H₀ − e(J) − e_min` (the parent half) and `sk₁ = sk₀`'s odd counterpart
+`2 ord H₁ + 1 − e(J) − e_min`.
+
+**Measured `[M]`** (300 deep configurations at `M = 5..7`, scratch `halves2.py`).
+- `sk₀` is always even.
+- When the skeleton is `< W − 1`, the parent half `sk₀` attains it, except on one configuration where the sine half does, still below `W − 1`.
+- In all 24 equality cases, `sk₀ ≥ W` and `sk₁ = W − 1`.
+- Neither half alone is bounded: `sk₁ < W − 1` on 80 of 300, and `sk₁ > W − 1` on many others.
+
+So the measured law has **two halves**: either `sk₀ ≤ W − 2`, or `sk₁ = W − 1`. For `N ≥ 9` the facet ratios in §22 involve the halves `g⁰, g¹`
+of the `(N − 2)`-point facets, not just chords. An induction on `N` therefore needs this two-half law, with exactness flags, and not just
+`sk ≤ W − 1`. This is the open step toward uniformity in `N`.
+
+**Status of addendum 4 (so far).**
+- *New `[P]`:*
+  - the fold in closed form: a point is its parent squared plus `T` times a sine squared; the chord law `y_a + y_b = D_{a−b}·y(parent(a+b))`;
+    the product law (even half at the sum, odd half at the difference);
+  - the `θ`-calculus with the cascade `def = 2·def + 1` and the parallelogram rule;
+  - the quad lemma and the exact five-point law (equality iff quad plus midpoint single);
+  - the generic-order theorem: skeleton `≤ W − 1` on every GP configuration;
+  - the twin-product identity, the certificates C1 and C\*r, and Theorem 22.2 for non-accidental configurations.
+- *New `[M]`:* the two-half shape of the law (§23).
+- *Not proved here:* the square-wave law on non-GP accidental seven-point configurations (a computer-assisted fold-certificate proof is under
+  independent verification and will be recorded with its status), uniformity in `N`, (S), (U). **The prize is not proved.**
