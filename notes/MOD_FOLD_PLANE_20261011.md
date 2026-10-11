@@ -681,3 +681,51 @@ The excess (`8 … 112`, always in bytes) is then how far the carry born there c
   carry can cross with every neighbouring subtree full. `[C]`
 
 The prize is not proved.
+
+---
+
+## M12. The accidents identified: tree accidents climb by the tree's own arithmetic, digit accidents are exactly the top quads `[T]` / `[D]` harness `o026ln`
+
+*The user's request: identify the accidents using the tree-adder framing of M11.*
+
+**The census** `[T]` (claim 1; scratch `accidents.py`, all `11,440` seven-class sets at level `64`, lift `0`). There are `7,856` accidents (floor excess
+`> 0`), exactly the sets whose root count of cheapest committees is even (M11). Every one is born at the bottom two digits of the tile tree. For
+each, compare three numbers:
+- the *first odd tier*: the least committee energy, above the floor, at which the tree's generating function
+  `F(v, m) = Σ_j F(l, j)·F(r, m − j)·q^{2^s j(m − j)}` has an odd count. This is what the tree's integer arithmetic predicts if every committee's
+  unit were `1`;
+- the *skeleton*: the class set's actual cancellation;
+- the *floor excess* itself (skeleton plus the lift part `u`).
+
+**Two kinds of accident** `[T]` (claims 2, 3).
+
+| kind | sets | what climbs | excess | lift part | where |
+|---|---|---|---|---|---|
+| **tree accident** | `6,480` (`82%`) | the tree's integer arithmetic: skeleton `=` first odd tier `=` excess | `8, 16, 24, 32` | `0` | every accident with `W ≤ 36`; `W = 40` below equality; `16` octagon sets |
+| **digit accident** | `1,376` (`18%`) | counts stay even up to a deep tier (`32` to `96`), but the skeleton is `32, 36` or `44` | `32 … 112` | `0 … 68` | exactly the top quads: all `512` `W = 40` equality sets and `864` of the `880` octagon sets |
+
+- *Tree accidents.* A cancellation born at the leaves (two interchangeable siblings, `1 ⊕ 1 = 0`) climbs to the first tier where the number of
+  cheapest committees is odd, and stops there. It is computed by counting on the tile tree, needs no digit of any certificate, and does not
+  depend on the lifts. Examples: the pair-free sets (born between sibling tiles, excess `16`); one-pair sets (`8` or `16`); two-pair sets
+  without a top quad (`8, 16, 24`).
+- *Digit accidents.* With a top quad, two full tiles whose common ancestor is the cousin level (`W = 40`) or the sibling level (`W = 48`,
+  the octagon), the committee counts stay even for a long way: the tree alone would let the carry climb `32`–`96`. The actual carry is
+  stopped early by the *second digit of the cross units*, the quarter-turn chord's unit, which is M10's carry from digit `3` into digit `4`.
+  At `W = 40` it instead lands on the first odd tier and shifts it by `+4`. Only here does the lift part appear, the orientation of the
+  quarter-turn pairs (§§110, 131).
+- *The deep end is all digit accidents.* Every accident deeper than `32` at level `64` is a digit accident. So are the `388` square-class sets
+  (M7), the excess-`112` maximum of the §110 orbit, and all lift dependence.
+
+**Reading** `[D]`.
+- *What an accident is.* In the tree-adder picture an accident is a carry. It is born at the bottom of the tile tree, where two siblings
+  (the two classes of a full tile, or two sibling tiles) are interchangeable for the cheapest committees. It climbs while the counts above
+  stay even.
+  - When the climb is decided by the counts alone, the accident is a *tree accident*: shallow (`≤ 32` at level `64`), lift-free, and
+    computable.
+  - When two full tiles sit in a top quad, the counts stay even too long and the next digit of the units takes over. That is a *digit
+    accident*: the deep ones, the square class, the lift dependence.
+- *What a proof needs.* The tree accidents are a finite combinatorial statement about counts on a binary tree; their bound is the bound
+  on the first odd tier. The digit accidents need one more digit: the units of the cross chords between two full tiles of a top quad. That is
+  a two-digit window above the split, M10's carry, and lemmas (S) and (U) concentrate entirely there at level `64`. `[C]`
+
+The prize is not proved.
