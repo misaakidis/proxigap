@@ -7460,5 +7460,62 @@ of claim 3 and `300` regular rows at `128`.
 
 This is a statement about the defect, the carry layer of §165, and not about the rotation zeros.
 
+## 167. Two-adic epicycles: every point is a sum of circles whose radii shrink exactly with their speed, the deepest accident is created by one beat circle, and the skeleton is decided by the square waves and the beats of the configuration's quads `[P]` / `[T]` / `[D]` harness `o026lq`
+
+**The question** (the user's): in Fourier epicycle drawings, the extra circles that bring the curve closer to the target rotate faster. Does the same happen here? `[D]`
+
+**Intuition.**
+- In an epicycle drawing a closed curve is a chain of circles. Circle `k` turns `k` times per period, and for a smooth curve its radius shrinks with `k`. Adding faster circles corrects finer and finer details.
+- The square-wave model has the exact `2`-adic counterpart. The Mahler (Lucas) expansion writes the point of class `j` as `y_j = Σ_{i⊆j} a_i`. Circle `i` enters through the product of the square waves of the bits of `i`, so it "turns" with the square wave of its top bit and has radius `T^i`.
+- So the faster circles are exactly the smaller ones, with perfectly geometric decay. The curve `j ↦ y_j` is as smooth as a `2`-adic curve can be.
+- **Here the target is zero.** The accident is the committee sum nearly vanishing, and its depth is how close to zero the circles bring it.
+- Faster circles do matter, but in a very economical way:
+  - in most configurations the slowest circles, the square waves themselves, already decide the depth;
+  - in most of the rest, one beat circle does: the product of two square waves, rotating faster than either;
+  - **the deepest accident of the problem is created by a single beat circle**, that of the octagon's two top square waves (the quarter turn and the eighth turn).
+- Unlike an archimedean epicycle, a faster circle can also move the sum *away* from zero. That happens when the square waves alone fake a deeper accident.
+
+**The radius law** `[P]` (claim 1). `ord_T a_i = i` exactly: for bare points `a_i = T^i`, and for cosines §154 claim 3. Lucas says `[i ⊆ j] = ∏_{b∈i} r_b(j)` with `r_b` the `b`-th square wave, so circle `i` is the product of the square waves of its bits. A circle of weight `w` (`w` bits) is a `w`-fold beat.
+
+**One circle makes the octagon accident** `[T]` (claim 2). Start from the square waves (the circles `a_{2^b}`) and add the beat circles in order of speed:
+- On the deep octagon set `(0, 1, 2, 3, 4, 8, 12)` at `64`, the depth above the floor stays at `8` through `a_3, a_5, a_6, a_7, a_9, a_10, a_11`. It jumps at `a_12 = a_{3Q}`, the beat of bits `2` and `3`, to `12` (bare points) or `11` (cosines), and stays there through `a_13, a_14, a_15`.
+- At `128`, on `(0, 8, 16, 24, 28, 29, 31)`, it stays at `16` until `a_24 = a_{3Q}`, then becomes `28` or `23`.
+- On the shallow octagon `(0, 1, 2, 4, 5, 9, 13)` the same circle moves the depth the other way, `10 → 8`: the square waves alone fake a deeper accident and the beat breaks it.
+
+This is §164 in epicycle language. The beat circle is the octagon's cross term, of radius `T^{3Q} = T^Q·T^{2Q}`, the product of the two top radii. In the cosine model it carries a still faster sub-circle, the mirror's Frobenius defect of radius `T^{4Q−1}` (§159), which takes the last digit back: `3Q − 1`, i.e. `3n/4 − 4`.
+
+**The hierarchy** `[T]` (claim 3). Over all `5005` class sets through class `0` at level `64` (cosine model):
+
+| circles needed to get the exact skeleton | class sets | share |
+|---|---|---|
+| square waves only (weight 1) | 3892 | 78% |
+| plus one beat circle (weight 2) | 965 | 19% |
+| weight 3 | 120 | 2.4% |
+| weight 4 | 28 | 0.6% |
+
+- In every one of the `965` weight-`2` cases a single beat circle suffices, and it is always the bit pattern of one of the configuration's own quads.
+- The weight-`3` and weight-`4` cases include quads not anchored at class `0`. The first weight-`4` example, `(0, 1, 2, 3, 7, 11, 15)`, is an octagon anchored at class `3`. Its beat is one circle in its own frame but spreads over `a_12, …, a_15` in the frame anchored at `0`.
+- At `128` (`1500` random class sets) the square waves alone decide `1330` and one more weight decides `1475` (scratch `beats.py`).
+
+**A quad's beat is one circle in its own frame** `[P]` (claim 4). `Box_{1+4p} + Box_{1+4(p+e₁)} + Box_{1+4(p+e₂)} + Box_{1+4(p+e₁+e₂)} = D_{e₁}D_{e₂}·Box_{4p+2e₁+2e₂+1}` (§159). Anchored at `0` with power-of-two sides it is the single circle `a_{2^a+2^b}`. So the frame-independent statement behind claim 3 is that the depth is decided by the first differences (chords: the square waves) and the second differences over the configuration's quads (the beats).
+
+**Addendum to §164** `[T]` (peer test on the §131 census at `128`). The octagon formula holds on every octagon-seed orbit at `128`:
+- all `728` two-pair orbits;
+- the three-pair seeds whose third pair is formed by two singles;
+- with `d₁` the larger closeness of the two other singles.
+
+The only extension is that three singles at edge midpoints give `2Q`. So the rule is "`2Q` whenever the number of midpoint singles is not exactly one".
+
+**What this gives for the proof** `[D]`. The epicycle hierarchy suggests a proof by order of beats:
+1. **The square-wave (linear) model**, where the points are an `F₂`-affine image of the bit cube. Its committee sums are governed by Reed–Muller duality and Moore-type identities (§154 claim 6).
+2. **One beat circle per quad**, added as a perturbation. §164 is the worked case, for the top quad.
+3. **A lemma that higher beats are invisible in a frame adapted to the configuration's quads.**
+
+The radius law guarantees the ordering: a circle of weight `w` and index `i` cannot affect digits before `i`.
+
+**Reading** `[D]`. Yes, the extra circles that bring the committee sum closer to zero rotate faster. They are the beats of the configuration's own square waves, and the deepest one is a single circle at the speed of the octagon's two top frequencies combined. The analogy with Fourier drawings is exact in the radius law. It differs in one respect: here the faster circles act through single-digit ties in `F₂`, not through gradual convergence, so each one either completes a cancellation or breaks it.
+
+The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
