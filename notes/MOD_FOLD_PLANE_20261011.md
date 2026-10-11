@@ -1165,7 +1165,7 @@ lifts.
 - The proof chain, written link by link with statuses by the review lane, is folded into framework §178 (its assembly). There (U) is the one
   link of this lane, `[T]` at `64` and `128` only.
 - At a seven-point birth, (S) and (U) give `excess ≤ (3n/4 − 4) + (n + 4) = 7n/4`, attained at `64` (`112` on the orbit).
-- The lemma above recasts (U). Since `u ≥ 0` at every lift, `u(L) ≤ [v(G(x_a)G(−x_a)) − 2(floor + skeleton)] − u(L ⊕ a)` for every point `a`.
+- The lemma above recasts (U). Since `u ≥ 0` at every lift (that is `[T]`, not proved; review, M23), `u(L) ≤ [v(G(x_a)G(−x_a)) − 2(floor + skeleton)] − u(L ⊕ a)` for every point `a`.
   So `u ≤ n + 4` follows from `v(G(x_a)G(−x_a)) − 2(floor + skeleton) ≤ n + 8` for one pair point `a`, with the shallow member at
   `u ≥ 4`. The orbit attains it (`72 − 4 = 68`) `[C]`.
 - The fiber norm is a function of the folded point, which is where the octave rule (§§177, 179) lives.
@@ -1205,7 +1205,8 @@ marker as an eigenspace statement. `[T]` stronger: `u = 0` at every lift wheneve
 **How a lift moves the depth** `[P]` (claim 3). Write `G′ = G − 2O_D` for a lift of the set `D` (M20).
 - *Trichotomy.* Either `v(2O_D) > v(G)` (nothing moves), or `<` (the depth drops to `v(2O_D)`), or `=`, a tie in `F₂` that deepens `G`. From a
   lift of minimal depth over the lift cube the second case cannot occur.
-- *The lift-change lemma* (given §114). For every lift `L` and point `a`,
+- *The lift-change lemma* (given §114; review M23: §114's step 2 applies a mod-`2` argument to `U = G₅/Vand`, which §59 shows is not a
+  polynomial, so that step is `[T]` and the lemma is `[P]` only given it). For every lift `L` and point `a`,
 
   `v(G^L − G^{L⊕a}) ≥ 4N + 2n + min(E_min, min_{S∋a}(E(S) − ν_max(a; S)))`,  `ν_max(a; S) = max_{b∈S} 2^{v₂(k_a − k_b)}`.
 
@@ -1250,7 +1251,7 @@ primitive; `ψ(ℓ) = G₅(ℓ, iℓ, r)` with the three singles `r`; `h_y = 2 �
   exactly (`6,144/6,144` at `64`, `40/40` at `128`).
 - **Dichotomy** `[P]`. If the rotation tie is below `n/2` it is the same for both handednesses: the seed is lift-free with `fe = n/4 + ρ_θ`.
   Otherwise, reading the residues at depth `v(ψ) + n/2` in `F₂`, exactly one handedness has `ρ_θ = n/2`. Its fe is `n/4 + n/2 = 3n/4`, so
-  `u = 4` on the skeleton `3n/4 − 4`. The other has `ρ_θ > n/2`. Always `min ρ_θ ≤ n/2`. This holds modulo `(R)`: the mixed term stays
+  `u = 4` on the skeleton `3n/4 − 4` (review M23: that the skeleton is then exactly `3n/4 − 4` is `[M]`, `40/40`). The other has `ρ_θ > n/2`. Always `min ρ_θ ≤ n/2`. This holds modulo `(R)`: the mixed term stays
   deeper, `[T]` at `64` (`3,072`) and on `40` samples at `128`.
 - **The ceiling of (S) is where the handedness switches on** `[M]`. At `128` the shallow rotation tie matches §164's octagon formula on `40/40`:
   `ρ_θ = n/4`, `n/2 − 8d₁` or `n/2`. So `n/4 + ρ_θ` is §164's skeleton, and its ceiling `3n/4 − 4` is the point where the rotation tie reaches
@@ -1268,7 +1269,9 @@ primitive; `ψ(ℓ) = G₅(ℓ, iℓ, r)` with the three singles `r`; `h_y = 2 �
   `[s_u ≠ s_w] = [the first-order tie cancels exactly n/2]`. One handedness is shallow, with `u = 4`. The other cancels at second order, and
   **`b` is the byte depth of that second-order cancellation**, `b = min(v(Λ), v(H₁₁))/8` plus one byte at the tie `16 = 16`, with `Λ` the line
   part (`[T]`, M18's three shapes). The handedness bit is "does the first-order tie stop at exactly half a turn". The third-order wall (T4) caps
-  the deep member at half a turn above the shallow one: **`u ≤ n/2 + 4` for two-pair octagons, given (T1)–(T4)**.
+  the deep member at half a turn above the shallow one: **`u ≤ n/2 + 4` for two-pair octagons, given (T1)–(T4)**. [X] (review, M23: if
+  `v(Ω) = η₁ + n/2`, then `π²Ω` and `R₃` tie and can cancel, so the cap needs a fifth input, no tie at the wall; and (T1)–(T4) are `[T]` at
+  `64` only.)
 - **Bridge to M20.** `O_{a′} = iH₁₀ + i(w − 1)H₁₁ + π²H₂₀ + …`: the odd part in an octagon point is `i` times the one-pair gradient, at depth
   `η₁ = floor − n/4` on every lift. So the shallow member of every flip sits at `n + v(O_a) = floor + 3n/4`.
 
@@ -1282,10 +1285,13 @@ set is at most `n`. `u = 0` whenever `sk ≡ 0 mod 8`. Sorted by the number `p` 
 | `64`: sets, max `u` | `64`, `0` | `336`, `0` | `280`, `28` | `35`, `68` |
 | `128`: sets, max `u` | `1,085`, `28` | `1,136`, `0` | `5,679`, `60` (`68` exhaustive, M22) | `376`, `36` |
 
-At `128` the sets without a pair carry a lift-independent padding, `u ∈ {4, 12, 20, 28}` on skeletons `36`, `44`. It is `≡ 4 mod 8` as the
-alignment law forces, like the cousins' padding at `64`. These sets are not seeds; the induction covers them.
+At `128` the sets without a pair carry a lift-independent padding, `u ∈ {4, 12, 20, 28}` on skeletons `36`, `44`. [X] (review, M23: a sample
+statement; the §131 zero-pair transients `(1, 5, 17, 41, 49, 97, 101)` and `(1, 5, 9, 33, 37, 49, 81)` have skeleton `44` and `u = 68 / 92`, `68 / 84`
+by the lift, `o026mt` claim 4.) It is `≡ 4 mod 8` as the alignment law forces, like the cousins' padding at `64`. These sets are not seeds; the
+induction covers them.
 
-**The law this suggests** `[C]`. On seeds (`p ≥ 2` for `N = 7`),
+**The law this suggests** `[C]` [X] (review, M23: extrapolated from two maxima; at `N = 9` the four-pair seeds have `u = 0`, and a bound growing
+with `p` is not uniform in `N`; replaced by M23's `u ≤ e·n/2 + 4`, `e = (5 − s)/2`). On seeds (`p ≥ 2` for `N = 7`),
 
 `u ≤ (p − 1)·n/2 + 4`.
 
@@ -1383,7 +1389,7 @@ certificates of `600` random class sets with random lifts (none mismatched). The
   `t = 6` (the two types `t = 2, 6` merge into one at `64`) with an eighth-turn pair among the singles (`(1, 5, 9, 37, 53, 65, 73)`: `52 / 68`; `(1, 5, 9, 21, 37, 65, 73)`: `52 / 60`).
   The bit that switches the padding on (the parity of the midpoint singles' `e`-digit `1`, M13's `P₃`) is unchanged. On the one-midpoint
   shapes the size is unchanged too, while three midpoints grow from one byte to two to four.
-- *Under the octave dilation* `e ↦ 2e`, the level-`64` octagons become the level-`128` octagons with singles at class distance `8`. All of
+- *Under the octave dilation* `e ↦ 2e` [X] (review, M23: `e ↦ 2e` squares the classes in log coordinates; it is not M4's dilation `k ↦ 2k − 1`), the level-`64` octagons become the level-`128` octagons with singles at class distance `8`. All of
   them have `b = 1` and the opposite deep handedness. The large sizes (`b` up to `6`) are carried by singles at class distance `4`, which
   only exist from `128` on. The level-`64` cousins dilate into the `W = 80` band. On `(μ, 8, 12)` the value is unchanged (`12 / 4`); on
   three midpoints deep and shallow swap and the deep value grows (`12 → 20`).
@@ -1395,5 +1401,116 @@ certificates of `600` random class sets with random lifts (none mismatched). The
 - every equality seed carries a padding `4 + 8β`;
 - β is a short cascade read off the folded singles in log coordinates.
 
-The bound `u ≤ n/2 + 4` is attained, and it is exactly M21's conjectured `(p − 1)·n/2 + 4` for `p = 2` pairs, with room against lemma (U)'s `n + 4`; M21's second-order expansion explains it for octagons as the third-order wall, given (T1)–(T4). Whether the cascades have a closed generating rule at every level
+The bound `u ≤ n/2 + 4` is attained, and it is exactly M21's conjectured `(p − 1)·n/2 + 4` for `p = 2` pairs, with room against lemma (U)'s `n + 4`; M21's second-order expansion explains it for octagons as the third-order wall, given (T1)–(T4) (review M23: the `128` maximum is on a `W = 72`
+cousin, not an octagon, and the wall argument is `[C]`, M21). Whether the cascades have a closed generating rule at every level
 (the octave map does not preserve them) is open. So is a proof of the switch bit `[C]`. The prize is not proved.
+
+---
+
+## M23. The common mechanism: a seed is a small opening of an exact zero. Closing its quarter-turn pairs into diameters kills the certificate, each pair opens by a right angle worth half a turn, the right angle's orientation is the lift, and the lift part measures how closely the opened seed stays to the zero `[P]` / `[D]` / `[C]` / `[X]` harness `o026mt`
+
+*At the user's request the four lanes stopped computing and each wrote its intuition: the mechanism as a picture, the law it believes, the one
+lemma, and what is guesswork. The four pictures are one picture. This section states it, with the pieces that are derived, and applies the
+second review's corrections to M20–M22 (marked inline "review, M23").*
+
+**The picture** `[D]`. A seed has more than `(N − 5)/2` quarter-turn pairs and `s ≤ 3` singles (§§176, 182). Swing the second point of each
+pair back by a quarter turn and it lands on the antipode of the first, so the pair becomes a diameter. The certificate cannot see a diameter
+except through its hole factor `h = 2 − η² = −η(x²)` (§116). Once enough pairs are diameters, the certificate is exactly zero. **The seed is
+that exact zero with each pair opened from a straight angle to a right angle.**
+
+**The order of the zero** `[P]` (claim 1).
+- By §116, `G_N(x, −x, rest) = −h²G_{N−2}(rest)`, and `G_m = 0` for odd `m < 5`, since there are no committees. So closing `m` pairs leaves
+  `G_{N−2m}`, and `G` vanishes iff at most `e − 1` pairs stay open, where
+  `e = (5 − s)/2`: `e = 1` with three singles, `e = 2` with one single, for every `N` and `p`.
+- In the opening variables `t_j = u_j − 1`, a polynomial that vanishes whenever at most `e − 1` of the `t_j` are nonzero has only monomials in
+  at least `e` distinct `t_j`. So `G` vanishes to order `≥ e`.
+- Its order-`e` part is the signed sum over the `C(p, e)` minimal openings (§176). Each term is the five-point certificate of the singles and
+  `e` opened pairs, weighted by the quarter-turn factors `η(x⁴)` of the closed pairs. A peer measured that the remainder is deeper than this
+  sum on `131` of `135` random seeds (§182 claim 7, `[M]`).
+- The skeleton is this order. The parity law of openings is its `F₂` count.
+
+**A right angle is half a turn, and its orientation is the lift** `[P]` (claim 2).
+- At `u = −i` or `u = i` the opening is `t = −π + s_uπ²`, with `π = 1 − i` and `v(π) = n/2`.
+- Lifting one point of the pair turns the right angle over (§114: `{x, ix} ↦ {−x, ix}`), and that flips `s_u`.
+- The two orientations differ by `2i`, which has depth `n`, so they agree to first order in `π`. Hence the orientation enters one order
+  above the leading part. This is why the lift part sits on top of the skeleton, and why lifts act only through the relative orientation of
+  the pairs (the handedness, §131, M18).
+- It also explains the alignment (M21): the shallow orientation lands one order up, plus the half-byte.
+
+**The octagon: Pythagoras and the folded eighth turn** `[P]` / `[D]` (claim 3).
+- Pairs an eighth turn apart have `b⁴ = −a⁴`. So `η(a⁴) + η(b⁴) = 0`, i.e. `h_A² + h_B² = 4`: the hole factors are the two legs of one right
+  triangle. The two minimal openings tie, and their difference is the rotation tie of M21: the five-point certificate compared with itself
+  after an eighth turn of its pair.
+- At the diameter the five-point certificate sees the pair `{y, −y}` only through the folded point `Y = y²`, apart from a weight `y⁻⁷`. So an
+  eighth turn of the pair is a quarter turn of `Y`.
+- Lane L2 derives the rotation tie as a parity count by levels `[D]`. It is a derivation in the first two cases for `n ≥ 64`, confirmed
+  `60/60` at `64` and `30/30` at `128`, but not yet written out here:
+  - at depth `n/4` the count is `1 + (number of singles at edge midpoints)`. If it is odd, the tie stops there: skeleton `8Q`;
+  - if exactly one single is a midpoint, the count moves to `n/2 − 2e_max`: skeleton `12Q − 8d₁`;
+  - if the remaining two singles are equal, it reaches `n/2`. That is the depth of the quarter turn, i.e. of the lift, and exactly one
+    handedness stops there.
+
+  So §164's octagon formula and the handedness switch are one count. The ceiling `3n/4 − 4` of (S) is where the rotation tie meets the lift
+  depth.
+
+**The lift part as contact with the zero** `[D]` (lane L1). Draw the two openings `(u, w)` around the double zero `(1, 1)`.
+- `v(G)` at a corner `(±i, ±i)` is the corner's 2-adic distance from the zero curve of the opened family `F(u, w)`.
+- *The skeleton* is how far the diagonal (the swap of the two openings) is tangent to that curve.
+- *The handedness* decides which corner sits on the curve's side at second order.
+- *The size `b`* is the number of further bytes for which the curve keeps following the corner. The corner's coordinates `−π + sπ²` have no
+  digits past `π²`, so any further contact must come from the curve itself. A first disagreement is a valuation, so `b` is a **cascade**
+  (a base plus byte steps, each switched by an AND of digit conditions). The XOR formulas of M13 and M18 are its first one or two steps,
+  which is all that fits at `64`.
+- Moving a single by a quarter turn perturbs the curve beyond the cascade's reach, so `b` depends on the folded singles. The eighth-turn
+  exception of M22 is a pair among the folded singles, i.e. the lift-change lemma one level down.
+
+**What in this lane is fitting, not mechanism** `[D]` (all four lanes agree):
+- the XOR formulas of M13 and M18 (truncated cascades);
+- M19's per-family constants;
+- the values of the orbit's cascade (M21's frame is proved, its table is read off data);
+- every residue list of M22 (valuation tables written as conditions in a chosen frame);
+- the octagon `h*` rule (it flips under the squaring of classes);
+- the inputs (T1)–(T4) and (R) of M21;
+- M21's `(p − 1)n/2 + 4` `[X]`.
+
+**The law, by derivation** `[C]`. The orientation enters at order `e + 1`, and the deep orientation can cancel only as far as the opened family
+can follow the zero. If that room is `e` orders, the wall is at order `2e + 1`.
+- For two pairs the wall sits at order `3` (M21, at `64`).
+- On the orbit lane L3's three-variable expansion has the `u = 68` lifts cancelling through Hasse order `5`. Its remainders are not graded by
+  `n/2` per Hasse order, though, so the right grading (`π`-adic in `t = −π + sπ²`) is still open.
+
+The count of orders gives
+
+`u ≤ e·n/2 + 4`  at a seed's birth,  with `e = (5 − s)/2 ∈ {1, 2}`.
+
+Since `e ≤ 2` for every seed of every `N`, this is lemma (U), `u ≤ n + 4`, **uniformly in `N`**. It is not a bound that grows with the number of
+pairs: the order of the zero depends only on how many singles are left.
+
+| `e` | `N = 7` at `64` | `N = 7` at `128` | `N = 9` at `64` |
+|---|---|---|---|
+| `1` (`s = 3`) | max `u = 28` | max `u = 68 = n/2 + 4` (M22, a `W = 72` cousin) | max `u = 12` |
+| `2` (`s = 1`) | max `u = 68 = n + 4` (the orbit) | max `u = 36` (M21's sample) | max `u = 0` |
+
+The `N = 9` column is a peer's exhaustive census (§182). The zero-pair transients of claim 4 (`u` up to `92` at `128`) are not seeds; the
+induction carries them.
+
+**The one lemma** `[C]`. **(W) The wall at the exact zero.** In the expansion of a seed around its exact zero, the terms that depend on the
+orientations cannot cancel past order `2e + 1`.
+- For two pairs (`e = 1`) this is (R) (the mixed second derivative `∂_u∂_wG` at the zero is deeper than `floor + 3n/4`), together with the
+  absence of a tie at order `3`.
+- Why (R) should hold (lane L2). In characteristic `2`, `∂_u∂_wG` at the exact zero is a Frobenius square `δ²X²` with `X` a five-point Pell
+  coordinate (§§175, 184, 186), and a square cannot be shallow. (R) is the transfer of that identity to precision `3n/4 + 1`, just past the
+  carry-free range of §154.
+- Lane L3 proposes the same statement in another form: a fold-norm lemma. The product of a pair point's two lifts sees that point only
+  folded. There the pair is antipodal, and §116 factorises the certificate exactly.
+
+**The proof, in five steps** `[D]` (lane L4).
+1. The depth frame: the fold law and the exact committee expansion.
+2. The zeroth order: the five-point lemma and the parity law.
+3. The exact zero and its openings. The certificate is a Taylor series in the openings, read in `F₂`: order `e` is the skeleton, the orders
+   above it are the lift part.
+4. The octave rule, which carries everything across levels (§§177, 179).
+5. The bounded-order lemma (W) at the exact zero, uniformly in `N` and `n`. This is the true obstacle; (S) past `3n/4` and (U) are both this
+   one statement.
+
+The prize is not proved.
