@@ -47,6 +47,11 @@ Claims (all [P] unless marked; each is asserted below).
       type (full / half-open cherries, singles) have one energy; the sum over the half-open choices is a multiple finite difference whose
       surviving terms trade a chord at each u_i for the opening delta_i; a swap B -> B - u_j + p_i at a closest half-open pair lowers e~
       and completes a cherry.  [T] Upper half ord sigma_r <= e~ + W - 1 on the samples (N = 7, 9).
+  (10) [P] Closed floor (every |K| and r with |K| - r even).  Q-identity: for every Q in K, the committees meeting Q in |Q| - 1 points sum
+      to 0 (sum sigma_r(Q + R) = 0 over R, |Q + R| = r + 1, and count).  Hence the committees with an odd number of half-open cherries sum
+      to 0, and a pair-closing move at a closest half-open pair puts every committee with an even number >= 2 of half-open cherries
+      strictly above e_C = the least energy of a committee holding every cherry fully or not at all.  So ord sigma_r >= e_C >= e~ >= e*,
+      and ord sigma_r = e_C exactly when the number n0 of closed committees at e_C is odd.
 Runtime: about 2 minutes.  The prize is not proved.
 """
 import itertools
@@ -524,6 +529,39 @@ def part9(rnd):
         check("(9) [T] cherry floor upper half: ord sigma_r <= e~ + W - 1", o <= et + W - 1, (K, r, o, et, W))
 
 
+def closed_floor(K, r):
+    ch = cherries(K); best = None; n0 = 0
+    for B in itertools.combinations(K, r):
+        Bs = set(B)
+        if any(((p in Bs) + (q in Bs)) == 1 for p, q, b in ch): continue
+        e = e_of(B)
+        if best is None or e < best: best, n0 = e, 1
+        elif e == best: n0 += 1
+    return best, n0
+
+
+def part10(rnd):
+    sets = [(tree_config(rnd, M, 9), 5) for M in (5, 6) for _ in range(6)] + [(tree_config(rnd, M), 5) for M in (5, 6) for _ in range(10)]
+    sets += [(tree_config(rnd, 6, 8), 6) for _ in range(4)] + [(tree_config(rnd, 6, 9), 3) for _ in range(4)]
+    for K, r in sets:
+        ch = cherries(K)
+        # Q-identity for Q = a cherry, a random triple and a random 4-set
+        for Q in [ch[0][:2]] + [tuple(rnd.sample(K, 3)), tuple(rnd.sample(K, 4))]:
+            tot = 0
+            for B in itertools.combinations(K, r):
+                if len(set(B) & set(Q)) == len(Q) - 1: tot ^= VJ(B)
+            check("(10) Q-identity: committees meeting Q in |Q| - 1 points sum to 0", same(tot, 0))
+        odd = 0; even = 0
+        for B in itertools.combinations(K, r):
+            Bs = set(B); h = sum(1 for p, q, b in ch if ((p in Bs) + (q in Bs)) == 1)
+            if h % 2: odd ^= VJ(B)
+            else: even ^= VJ(B)
+        check("(10) odd-H committees sum to 0", same(odd, 0))
+        eC, n0 = closed_floor(K, r); o = tord(even); et, es, t = floors(K, r)
+        check("(10) closed floor: ord sigma_r >= e_C >= e~ >= e*", o >= eC >= et >= es, (K, r, o, eC, et, es))
+        check("(10) ord sigma_r = e_C iff n0 odd", (o == eC) == (n0 % 2 == 1), (K, r, o, eC, n0))
+
+
 if __name__ == "__main__":
     t0 = time.time()
     rnd = random.Random(20261011)
@@ -536,5 +574,6 @@ if __name__ == "__main__":
     part7(configs + eqs)
     part8()
     part9(rnd)
+    part10(rnd)
     for k in sorted(COUNT): print("%-80s %6d" % (k, COUNT[k]))
     print("ALL ASSERTS PASSED  %.0f s" % (time.time() - t0))

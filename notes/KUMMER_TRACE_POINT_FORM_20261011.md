@@ -877,6 +877,49 @@ point `w` outside cherry `i` has `c(w, p_i) = c(w, p_i')`.
 This is the twin and Klein mechanism of §§20–22 made uniform. The committees that hold one point of a cherry cancel in finite differences, and
 each cancellation costs the cherry's opening less the point's closest chord.
 
+**Theorem 24.3 (the closed floor; every `|K|` and `r` with `|K| − r` even) `[P]`.** Let `e_C` be the least energy of an `r`-subset that holds
+every cherry fully or not at all, and let `n₀` be the number of such subsets at `e_C`. Then
+
+> `ord σ_r(K) ≥ e_C ≥ ẽ ≥ e*`, and `ord σ_r(K) = e_C` exactly when `n₀` is odd.
+
+*Proof.*
+1. *Q-identity.* For every `Q ⊆ K`, the `r`-subsets meeting `Q` in `|Q| − 1` points sum to `0`.
+   - For each `R ⊆ K∖Q` with `|Q ∪ R| = r + 1`, Lemma A gives `σ_r(Q ∪ R) = 0`. So `Σ_{x∈Q} V(Q∖x ∪ R) = Σ_{z∈R} V(Q ∪ R∖z)`.
+   - Sum over `R`. The left side is the claimed sum. The right side counts every `B ⊇ Q` exactly `|K| − r` times, which is even.
+2. *Odd half-open count vanishes.* Take `Q` = each cherry and add: `Σ_B |H(B)|·V(B) = 0`. So
+   `σ_r = Σ_{|H(B)| even} V(B)`.
+3. *Pair closing.* Let `B` have an even number `≥ 2` of half-open cherries, and take a closest half-open pair `(u_i, u_j)`.
+   - The two moves `B − u_j + u_i'` and `B − u_i + u_j'` each close two cherries.
+   - The `ẽ`-values of the two moves sum to at most `2ẽ(B) − 2c(u_i, u_j) − (2^{b_i} − 2γ_i) − (2^{b_j} − 2γ_j)`. No other gain grows, because
+     `c(u_k, u_i) = c(u_k, u_j)` for every other half-open `u_k`.
+   - So one of the moves lowers `ẽ` by at least `c(u_i, u_j) ≥ 1`. Iterating ends at a closed subset.
+   - Hence every type with an even number `≥ 2` of half-open cherries has `ẽ`-value `> e_C`. By step 3 of Theorem 24.2 its sum lies strictly
+     above `e_C`.
+4. The closed subsets at `e_C` contribute `n₀` leading coefficients `1`. ∎
+
+This sharpens Theorem 24.2 (strictly on "sub-floor" configurations, about 0.1–0.2% of random sets). It turns the twin cancellation into a
+parity statement on closed committees: the committees that split a cherry either cancel exactly (odd count) or sit strictly above the
+closed floor (even count).
+
+**The general-`N` recursion for `r = 5` `[D]`, with its proved steps.**
+- *(0) Contraction.* Peeling a pair gives `σ₅(K) = σ₅(K∖c) + Σ_{B⊇c} V(B)` exactly `[P]`. Closing all cherries at once gives the even-`H` form.
+- *(1) Level 0.* `n₀` odd gives `ord σ₅ = e_C` (Theorem 24.3).
+- *(2) Level 1.* If `n₀` is even, group the committees into orbits under twin swaps.
+  - Cherry swaps, with their quad blocks: `2^a`, or `2^{a+1} − 1` at a midpoint.
+  - Single swaps: a pairing rule from the four-point lemma, `ord(y_s + y_{s'} + y_x + y_{x'}) = 2^a + 2^d` `[P]`.
+  - Klein products, with an explicit cross factor.
+  - The order is the least orbit value attained an odd number of times.
+- *(3) Jets.* An open type enters only through its exact first-order jet. Every second-order term is at least one gain higher `[P]`; this is
+  a Hasse–Leibniz bound over injective assignments of derivatives to chords.
+- *(4) Next level.* If the minima tie evenly, recurse.
+
+Coverage:
+- With exact atoms (closed committees plus first-order jets), the leading level is certified on 960/960 sets.
+- With closed forms for every orbit value, it is certified on 924 of 964 sets (95.9%, 0 wrong). These are the 160 nine-point violators and
+  fresh deep `N = 9, 11` sets.
+- What is not proved: closed forms for the remaining orbit types; cross-orbit cancellation (4 of 964); and a proof that the recursion
+  always ends in an odd minimum below `ẽ + W − 1`. That is the whole remaining content of the upper half.
+
 **Upper half `[T]`.** `ord σ_r ≤ ẽ + W − 1` (hence `≤ e* + W − 1`) on all scratch samples, with no failures:
 - `σ₅` at `N = 7, 9, 11`;
 - facet sums `σ_{n−2}` for `n = 5, …, 9`;
@@ -1198,7 +1241,9 @@ The largest low mass is 20 in each case, so **`G = 5`**. The 5-point-law branche
   - The quad lemma, and the exact five-point law (equality iff quad plus midpoint single).
   - The generic-order theorem: skeleton `≤ W − 1` on every GP configuration.
   - The twin-product identity, the certificates C1 and C\*r, and Theorem 22.2.
-  - The restriction ideal (Lemma 24.1), and the lower half of the cherry floor for every number of points (Theorem 24.2).
+  - The restriction ideal (Lemma 24.1), the lower half of the cherry floor for every number of points (Theorem 24.2), and its sharp form: the
+    committees splitting an odd number of cherries cancel exactly, and `ord σ_r ≥ e_C` with equality iff the closed count `n₀` is odd
+    (Theorem 24.3).
   - **Theorem U: the square-wave law for seven points (§25).** It is computer-assisted:
     - by hand for every depth: all tools, certificates and leftover classes;
     - by finite enumeration: the stabilisation audit and the 1,450,650 compressed tries.
