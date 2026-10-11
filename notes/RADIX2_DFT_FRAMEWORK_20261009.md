@@ -7654,5 +7654,26 @@ The angle is equidistributed in the circle, and the fair darts of §128 are exac
 
 Lemmas (S) and (U) cap the 2-adic share, the prize counts how often a fixed prime `p` takes a share, and the fair-dart rate `1/(p − 1)` is the equidistribution of the angle in the split circle. The prize is not proved.
 
+## 171. Where the angle leads: at 2 it is a one-carry object with a logistic fold dynamics, and at the prize primes it is a uniform random angle, so the counting half of the prize becomes a character-sum bound `[P]` / `[T]` / `[D]` / `[C]` harness `o026lx`
+
+**At 2 the angle lives one carry down** `[P]` / `[T]` (claim 1). From §170, `ρ − 1 = 2ζ_n D/σ(z)` and `ρ + 1 = 2T/σ(z)`, and `v(z) = min(v(T), v(D))` because the legs never tie (§149). So `min(v(ρ − 1), v(ρ + 1)) = n` exactly and `max = n + |v(T) − v(D)|` (the peer's identity, §169). On `100` configurations at `64`, the nearest `2`-power root of unity to `ρ` (among all `64` in `Q(ζ_n)`) is always `+1` or `−1`, never one of higher order. In characteristic `2` the angle is `1` (cosine and sine coincide below one turn, §149). Its information is the next digit and beyond. [X-type note: a guess that seeds would have angles near `±i`, one doubling from `−1`, is false.]
+
+**The fold acts on the carry as a logistic map** `[P]` (claim 2). Writing `ρ = 1 + 2a` (`a = ζ_n D/σ(z)`), the 2-adic doubling `ρ ↦ ρ²` of §§151, 169 is `a ↦ 2a(1 + a)`, a logistic map over `Z₂`. An accident is `a` near `−1`. This is the fold-time dynamics of §168 written on the one coordinate that carries the angle.
+
+**At the prize primes the angle is a uniform random element** `[T]` (claim 3). Over all `11 440` seven-point class sets at level `64`, for `p = 641` and `3329` and every nontrivial multiplicative character `χ` of `F_p^×`:
+- the sums `S_χ = Σ_X χ(ρ(X))` have mean `|S_χ|/√M ≈ 0.90–0.92`, the random-walk value `√π/2 = 0.886`;
+- the maximum is `2.74` and `2.81`, about `√(log p)`, the maximum of `p − 2` independent Rayleigh variables;
+- there is no bias at characters of `2`-power order.
+
+The scratch run `charsums.py` gives the same at `p = 12289` (mean `0.89`, max `2.81`). The accident count is therefore `M/(p − 1) + O(√M)`: `14` against `17.8`, `6` against `3.4`.
+
+**Where this leads** `[D]` / `[C]`.
+- *The counting half of the prize is a character-sum bound.* Accidents at `p` are the level set `ρ(X) ≡ −1`, and
+  `#{X : ρ(X) ≡ −1} = (1/(p − 1))·Σ_χ χ(−1)·S_χ`.
+  So any bound `|S_χ| ≤ c√M` (or a power saving) for the angle over configurations of points in the FFT subgroup `H ⊂ F_p^×` (`|H| = 2n`) bounds the number of bad configurations by `M/(p − 1)` plus the error. The angle is a rational function of the points, so the natural tools are multiplicative character sums over products of a subgroup: Weil-type bounds where the configuration space is a variety, and sum–product bounds for subgroups (Bourgain–Glibichuk–Konyagin), which are nontrivial once `|H| ≥ p^δ`, as for FFT-friendly primes.
+- *The two halves meet in the product formula.* For each configuration, `log|N(T)|` is shared between the 2-adic depth (capped by (S), (U)) and the accident primes. Across configurations, the angle is equidistributed at every split prime. The 2-adic side is a dynamics problem (the logistic carry map and the collision schedule of §168). The prime side is an equidistribution problem.
+
+The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
