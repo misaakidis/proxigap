@@ -991,3 +991,42 @@ give M13's bitmasks their general frame. Until then the lift part has exact rule
 §131.
 
 The prize is not proved.
+
+---
+
+## M18. The lift law of the two-pair top quads at every lift: cousins carry a fixed padding, octagons switch on a size `b ∈ {1, 2, 3}` with one handedness bit, `b` an XOR of three relative digits `[T]` / `[D]` harness `o026mb`
+
+*Continuing M17. The peer lane's closed skeleton formula for every two-pair seed (§172) left the lift part `u` open. Here it is closed at level
+`64`, for every lift, for the two-pair top quads, the only two-pair seeds whose excess depends on more than counting.*
+
+**The law** `[T]` (claims 1, 2). Relative digits are read in the frames of M13. `h` is the handedness, the XOR of the two quarter-turn pairs'
+orientation bits on the lifted exponents (§§125, 131); `u` is the floor excess minus the skeleton.
+- **Cousins** (`W = 40`, skeleton `36`): `u = 12 − 8P₃` at every lift. It is lift-independent: the alignment padding of §147, set by one column parity.
+- **Octagons** with two pairs (skeleton `44`): `u = 4 + 8·b(S)·[h = h*(S)]`:
+
+| free residues mod `16` from `c₀` | size `b` | active handedness `h*` |
+|---|---|---|
+| `(8, 12, 12)` | `1` | `¬P₄` |
+| `(4, 4, 8)` | `2` | `¬P₄` |
+| `(4, 8, 12)` | `2 + (d₄(8) ⊕ d₄(12) ⊕ digit 2 of c₀)` | `¬d₄(8)` |
+
+One handedness leaves the minimal padding `4`; the other adds `b` bytes. This is the peer's §131 cascade made explicit: the handedness bit
+switches the dependence on, and the size is an XOR of three relative digits. Moving to the active handedness from the other one shifts the
+octagon's orientation-`0` pair by an eighth turn, which flips relative digit `4`. That is why `d₄(8)` enters the size.
+
+Exact on all `128` lifts of each of the `56` Galois representatives (`7,168` certificates; scratch `u_lifts.py`) and on `400` random class sets
+with random lifts (scratch `u_law.py`). The harness re-checks seven representatives at all lifts.
+
+**Every two-pair seed at level `64`, at every lift** `[D]` (claim 3). Two-pair seeds without a top quad are lift-free with `u = 0` (§147: lift
+dependence needs an octagon at `64`; M12: tree accidents have no lift part). So, with the closed skeleton formula of §172 (`skT` in its units, or
+M16's Lucas rule), the full floor excess of every two-pair seed at level `64` is a binary formula:
+
+`excess = 4·skT + u`,  `u = 0` (no top quad), `12 − 8P₃` (cousins), `4 + 8b[h = h*]` (octagons).
+
+**Reading** `[D]`.
+- *What the lift does.* Of all seven-point accidents with two quarter-turn pairs, only the octagon's depends on the lifts. It does so through a
+  single bit, whether the two pairs turn the same way relative to the octagon's own orientation. The rest is fixed by the class set's digits.
+- *What remains.* The three-pair seeds (the §110 orbit family: M15's cascade at lift `0`; all lifts open), and the same laws at level `128` and
+  beyond, where §172 has the skeleton and the lift part is still measured only by samples.
+
+The prize is not proved.
