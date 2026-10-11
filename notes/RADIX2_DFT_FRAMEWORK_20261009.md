@@ -7046,5 +7046,476 @@ This is the dilation law of §§103, 107 and 148 (skeleton `↦ 2·skeleton + {0
 
 The peer warns (§159) that the expansion is not perturbative at the top, because `D_j/T` is a unit for odd classes and `Q₀, Q₁` can differ from `H₀, H₁` by many orders. So a proof should work on `Q₀, Q₁` directly. The natural one is the Klein group of the top quad, which pairs the committees of `H₀` with those of `T H₂`. Together with the peer's lemmas (D1), (D2) for the parallelogram law, this would make (S) and its level induction one statement about the top quad. The prize is not proved.
 
+## 161. The accident replayed through the steps of the DFT: the staircase is one odd frequency against a Frobenius square, every folding stage of a seed sums to exactly zero, and the last butterfly leaves two committees whose difference is the whole accident `[P]` / `[T]` / `[D]` harness `o026le`
+
+**The question** (the user's): see how the accidents appear by replicating the steps of the DFT symbolically. `[D]`
+
+**Intuition.** Run the radix-2 FFT symbolically on both sides of the generalized Vandermonde that the committee sum is, in the square-wave model of §154 (characteristic `2`, where lemma (S) is decided below `3n/4`).
+- **Frequency side.** The staircase frequencies are `μ = (10, 8, 6, 4, 2, 1, 0)`. One butterfly separates the single odd frequency `1` from the even ones `2·(0, …, 5)`. The even part is the Frobenius square of a Vandermonde, and what is left is the *first odd bin of the squared Lagrange weights*, whose lower even bins vanish identically. So the committee sum is a high-pass signal read at the first frequency where it can be nonzero.
+- **Time side.** Here the stages are the bits of the class.
+  - Each stage multiplies a bare point by its square wave `1 + T^{2^b}`, or, for a cosine, adds the side cosine times the boxcar at the midpoint.
+  - Stop the FFT after `b + 1` stages. The points are then the classes mod `2^{b+1}`, and two classes that agree there coincide.
+  - In characteristic `2` a coincident pair drops out of the committee sum (the restriction rule of §154), and two coincident pairs kill it.
+  - A seed has two quarter-turn pairs, which agree in every bit but the last. So **its committee sum is exactly zero at every stage, and the whole accident is born in the last butterfly.** This is the characteristic-`2` form of "seeds are square roots of exact zeros" (§116).
+- **The last butterfly opens the two pairs.** By inclusion–exclusion, the response is three terms:
+  - the single committee made of the singles and pair `a`;
+  - the one made of the singles and pair `b`;
+  - a mixed term that contains both openings.
+
+  The mixed term is always deeper. So **the accident of a seed is the cancellation of two committees out of twenty-one** (three, for three pairs).
+- **On the octagon** the two pairs are siblings at the stage before: pair `b` is pair `a` moved by the eighth turn. The two committees have the same order, and their ratio is `1` to `2Q − 1` digits. That run of `2Q − 1` digits *is* the accident.
+
+**The stage butterflies** `[P]` (claim 1). With `j` the class and bit `b` of `j` equal to `0`:
+- bare points: `y_{j+2^b} = y_j·(1 + T^{2^b})`;
+- cosines: `y_{j+e} = y_j + D_e·Box_{4j+2e+1}`.
+
+The second is one line from `Box_w = (x^{(w+1)/2} + x^{−(w−1)/2})/(x + 1)`. The cross term of §159 is two such stages composed.
+
+**The frequency side** `[P]` (claim 2). `s_{4321}(z) = det[z_c^{μ_i}]/Vand(z)` (bialternant). For bare points `z_c = q^{j_c}` this is a ratio of two `7 × 7` minors of the matrix `[q^{jμ}]`: the class DFT matrix when `q` is a root of unity. In it the configuration chooses the rows and the staircase the columns. This is where §153's "the accidents live in the polygon's DFT minors" becomes literal. Expanding along the one odd column (Laplace), and using Frobenius in characteristic `2`:
+
+`S = Σ_c z_c·Vand(z_{≠c})² / Vand(z) = Vand(z)·Σ_c z_c/ω′(z_c)²`,   and   `Σ_c z_c^{2t}/ω′(z_c)² = (Σ_c z_c^t/ω′(z_c))² = 0`  for `t ≤ 5`.
+
+This is the Lagrange form of §154, now read as one decimation-in-frequency step.
+
+**The time side: folding stages** `[P]` (claim 3).
+- Over `F₂`, `s_δ(y, t, t) = s_δ(y)` for odd `N`. Committees containing both coincident points vanish, and those containing one of them cancel in pairs.
+- At the stage that reads the classes mod `2^{b+1}`, a configuration with two coincident pairs has committee sum `0`, and one with a single coincident pair has the Vandermonde of the other five.
+- Checked on the octagon sets at `64` and `128`, in both models: zero at every stage before the last.
+
+**The last butterfly** `[P]` (claim 4). Let the pairs be `P_a`, `P_b` (classes `c`, `c + 2^{m−1}`) and the singles `r`. Then
+
+`S = Vand(r ∪ P_a) + Vand(r ∪ P_b) + M`,   with `M` divisible by `h·k`, the product of the two top chords,
+
+because the response vanishes when either pair is closed. With three pairs and one single, `S = Σ_{a<b} Vand(r ∪ P_a ∪ P_b) + M` with `h₁h₂h₃ | M`.
+
+**The seed reduction** `[T]` (claim 5). The minimal openings decide: `ord(lead) < ord M`. This holds on every seed at level `64` (`1960` two-pair and `245` three-pair class sets through class `0`) and on `600` random seeds at `128` (`2313` in the scratch run `seeds128.py`). So **the skeleton of a seed is the order of a sum of two (or three) explicit committees**, each a product of ten chords.
+
+**The octagon** `[T]` (claim 6).
+- `T_a = Vand(r ∪ P_a)` and `T_b = Vand(r ∪ P_b)` each have order `e_min + Q`.
+- Their sum has order `e_min + 3Q − 1` for cosines and `≥ e_min + 3Q` for bare points. With `R = T_b/T_a`, the accident is `ord(1 + R) = 2Q − 1`.
+- A two-pair seed whose pairs are not siblings has no tie: on `(0, 1, 3, 6, 8, 9, 13)` the two openings sit at `4` and `10`.
+
+*In the peer's framing* (π-model, `η = X + X^{−1}`, octagon `{X, Xε, Xε², Xε³}` with `ε = x^{n/4}`):
+- `T_b(X) = T_a(Xε)`, so `1 + R = Σ_{r≥1} δ^r·∂^{(r)}T_a/T_a` with `δ = ε − 1`: the eighth-turn difference of one committee along the rotation of the octagon alone.
+- `[T]` on all `280` octagon seeds at `64` (scratch `hasse_oct.py`): the `r = 1` term always has π-order `4Q = ord δ`, so the log-derivative is a unit.
+  - On `168` seeds the `r = 2` term ties it at `4Q` and the two cancel to `8Q − 4` (`skT = 11`).
+  - On the other `112` the `r = 2` term sits at `6Q` and `ord(1 + R) = 4Q` (`skT = 8`).
+  - On the named rows the `r = 3` term sits at `8Q`.
+- So the deep octagon accident is **a tie between the first two Hasse terms of one committee along the eighth-turn rotation**, not a single log-derivative. It is the same tie as §158's `H₀` against `T·H₂`, seen before the dilation.
+
+**The replay, written out** `[T]` (the extremal class set `(0, 1, 2, 3, 4, 8, 12)` at level `64`, i.e. `k = (1, 5, 9, 13, 17, 33, 49)`):
+
+| stage | classes read mod | folded configuration | coincidences | committee sum |
+|---|---|---|---|---|
+| 0 | 2 | (0, 1, 0, 1, 0, 0, 0) | 5 | 0 |
+| 1 | 4 | (0, 1, 2, 3, 0, 0, 0) | 3 | 0 |
+| 2 | 8 | (0, 1, 2, 3, 4, 0, 4) | 2 pairs: `0 ≡ 8`, `4 ≡ 12` | 0 |
+| 3 | 16 | (0, 1, 2, 3, 4, 8, 12) | none | `T_a + T_b + M` |
+
+At the last stage `T_a = Vand(1, 2, 3, 0, 8)` and `T_b = Vand(1, 2, 3, 4, 12)`, both at `e_min + 4`. Their sum is at `e_min + 11` and `M` at `e_min + 16`. The cheapest committees are the four "square edges" `{1, 2, 3} ∪ {0, 4}, {4, 8}, {8, 12}, {12, 0}`. Their count `4` is even, so they cancel in the residue field. In the bare-point model expanded into square waves (one mask per chord), the count of committee-and-mask choices at each order is even (`4, 16, 40, 80, 132, …, 864`) up to the cross-term order `w = 12`, where it is `1093` (scratch `masks.py`).
+
+**What this gives for the proof** `[D]`.
+- On seeds, lemma (S) is now **a two-committee statement**: `ord(1 + T_b/T_a) ≤ 2Q − 1` (`T`-units) for the octagon, together with the reduction lemma `ord M > ord(T_a + T_b)`.
+- `T_a` and `T_b` are explicit products of ten chords, each a side cosine times a boxcar (§159). Their ratio is seven chords over seven chords (the three chords among the singles cancel), and `1 + R` is its eighth-turn difference.
+- This replaces the derivative bound `(D1)` and the no-tie lemma `(D2)` of §159 by a concrete target: the first two Hasse coefficients of a single committee along the octagon's rotation, and the mixed term.
+- Configurations with at most one quarter-turn pair are settled by §121, and the generic term `n/2 − 8` comes from the zero-ISI regime (§149).
+
+**Reading** `[D]`. The FFT never creates an accident by adding something: up to the last stage there is nothing at all, because the folded seed sums to zero. The last butterfly opens two pairs. Each opening alone is one committee, and the octagon makes those two committees mirror images under the previous butterfly. The accident is the difference between a committee and its own eighth-turn rotation: two square waves, the quarter-turn opening and the eighth-turn move, beating against each other, until the mirror's odd samples (§159) make them differ.
+
+The prize is not proved.
+
+## 131. The level-128 census by Galois orbits, read through the octagon and the right angle: lemma (S) with sixteen to spare, the 3n/4 − 4 law at three levels, and the lift word collapsing to one bit, the relative handedness of the two right angles `[T]` / `[P]` / `[D]` harness `o026ju`
+
+**The run** (scratch `census128g.py`, `2.5` hours on five cores). All `105,183` Galois representatives at level `128` are covered: necklaces of
+`32` beads with seven set, and every orbit is free because `7` is odd, so this is all `3,365,856` class sets. Seeds (`≥ 2` quarter-turn pairs)
+get all `128` lifts and the skeleton; class sets with at most one pair get lift `0` plus four random lifts. Counts: `45,760 / 48,048 / 10,920 /
+455` representatives with `0 / 1 / 2 / 3` pairs.
+
+**The seed lemmas at 128** `[T]` (claims 1, 2).
+- **(S)** holds on every seed with `16` ticks to spare. The maximal skeleton is `92 = 3n/4 − 4`, attained only with a full octagon
+  `{c, c + 32, c + 64, c + 96}`; without one the maximum is `76`. Together with `44` at `64` and the carry-free `188` at `256` (peer §159), the
+  law **maximal skeleton `= 3n/4 − 4`** now stands at three levels.
+- **(U)** holds with room. The maximal `u` is `68` on two-pair seeds without an octagon, `52` with one, and `36` and `20` on three-pair seeds,
+  all far below `n + 4 = 132`.
+- The content bound of §109, the sharper digit-position statement, fails exactly on `18` Galois orbits of two-pair seeds (`576` class sets),
+  with excess up to `144 = n + 16`:
+  - `16` octagon orbits;
+  - `2` orbits without an octagon whose pairs are offset by `v₂ = 3`: `(1, 5, 29, 69, 81, 93, 113)` and `(1, 5, 9, 37, 53, 65, 73)`, skeleton `68`,
+    excess `120 / 136`. So the earlier "all violators contain an octagon" (§147) was a lift-`0` sample statement.
+
+  The content bound is therefore not the right bound; (S) and (U) are.
+
+**The square-wave order and the interlacing** `[T]` (claim 3).
+- By the peer's tree order `W` (§156: largest pair `2^b` or complete quad `2^a + 2^b`), the maximal seed skeleton is `56, 68, 76, 92` at
+  `W = 68, 72, 80, 96`. That is **exactly the prediction of §156** (skeleton `= W − 4` on the quads, `56` at `68`).
+- Lift dependence is *not* confined to the top quads: it occurs on `4` orbits at `W = 72`, `32` at `W = 80` and `148` at `W = 96`.
+- By the offset of the two quarter-turn pairs the maximal skeleton is `56, 68, 76, 92` for `v₂(offset) = 2, 3, 4, 5`: the depth grows with the
+  interlacing of the two right angles (§§147, 149).
+
+**The right angle and the octagon in binary** `[T]` / `[P]` (claims 4, 5). The user's question was to continue in `2`-adic and binary terms
+with the octagon and the right angle.
+- *Words.* A point is the word of its exponent `k` (bits `b₀ = 1, b₁ = 0` for chirality, then position bits, then the orientation bit `b_M`).
+  - The quarter turn, the right angle of the circle, adds `n/2`: it flips bit `M − 1`. It is the Galois element `σ = σ_{1+n/2}` on every chiral
+    point, and a quarter-turn pair is a right angle drawn by the configuration.
+  - The eighth turn adds `n/4`: it is the counter on the top two position bits, the Galois element `σ₈ = σ_{1+n/4}`, with an orientation flip
+    when `k ≡ 5 mod 8`. And `σ₈² = σ`.
+  - An octagon is a full orbit of the counter: two right angles `45°` apart, a two-dimensional subcube at the top of the line word.
+- *The missing right angle.* The fold plane misses its right angle at `2` (§157) because `√(−d) = iζ_n` has exponent `n/2 + 2` (bit `1` set),
+  outside `F`. The octagon's counter step carries the fold plane's odd axis onto exactly that point: `σ₈(ζ_n) = iζ_n`. The octagon is the
+  configuration-level shadow of the cyclic quartic `Q(ζ_n)/Q(ζ_{n/4})`, in which the fold plane's right angle exists.
+- *One bit.* For every two-pair seed whose depth depends on the orientation word, the `128` lifts act through **one bit**: the XOR of the four
+  pair-orientation bits. That bit says whether the two right angles turn the same way or opposite ways, their relative handedness.
+  - Measured on `40/40` two-pair octagon class sets at `64` (`16` of them lift-independent) and `40/40` lift-dependent two-pair seeds at `128`
+    (`26` with an octagon, `14` without).
+  - The singles' orientations never matter.
+  - Which handedness is the deep one depends on the singles (`12` same-handed and `12` opposite-handed deep at `64`), consistent with §125's
+    half-turn bit of the sum angles and the peer's "which bisector is the centre" (M6).
+  - The Galois lift pattern of `σ₈`, which flips all four octagon bits or none, is depth-neutral on all `7,040` octagon configurations at `64`.
+- *Why the fold kills it.* The fold shifts bit `M − 1` into the orientation bit, so each right angle becomes a straight angle (an antipodal
+  pair). The handedness bit is pushed out of the word: it is the bit the fold erases at death. So for two-pair seeds, **lemma (U) is a
+  statement about one bit**: the wrong-handed seed stays within a turn of the right-handed one (spreads `8`–`48` at `128`).
+
+**Octave-rule transients** `[T]` (claim 6). Four zero-pair orbits at `128` change depth under lifts. Two of them are lifts of the level-`64`
+orbit: `(1, 5, 17, 41, 49, 97, 101)` with excess `112 / 136` and `(1, 5, 9, 33, 37, 49, 81)` with `112 / 128`, `64` lifts each, above the
+level-`64` maximum `112`, and again a single-bit dependence. These are the "birth-level transients" of `o026jt`. The excess of a non-seed is
+not level-independent there, so the induction over digits needs them as a separate case.
+
+**Reading** `[D]`. At seven points the finite content of the problem is now exhaustive at two levels. Its deep part is one geometric object,
+two right angles of the configuration interlaced at an eighth turn. The lift part of that object is one bit, their relative handedness, which
+is exactly what the fold erases. A proof of (U) for two-pair seeds is therefore a statement about a single bit flip. A proof of (S) is the
+`3n/4 − 4` law, the square-wave order of the top quad minus four. The prize is not proved.
+
+**Addendum (the peer's §162 test)** `[T]` / `[X]`.
+- The sentence above, "lift dependence is *not* confined to the top quads", is `[X]`. With the peer's definition (a top quad has both pairs at
+  the quarter-turn depth, crossing at `a = 3, 4, 5` for `W = 72, 80, 96`), every lift-dependent orbit at `128` sits on a top quad. I had read
+  "top quad" as "octagon".
+- The two sharp tests of §162 hold on all `11,375` seed orbits at `128`:
+  - no orbit with skeleton `≠ W − 4` shows any lift dependence;
+  - every lift-dependent orbit has skeleton `= W − 4` (`68, 76, 92` at `W = 72, 80, 96`).
+- The converse is partial. At `W = 96` every orbit with skeleton `92` is lift-dependent (`136` two-pair, `12` three-pair). At `W = 80` it is `32`
+  of `480` two-pair orbits (none of the `32` three-pair ones), and at `W = 72` it is `4` of `768`.
+- At `W = 68` the skeleton never reaches `W − 4 = 64` (maximum `56`), and no orbit there is lift-dependent.
+
+**Addendum (what decides the gap)** `[T]`.
+- The peer proxigap-f6 checked all `184` lift-dependent orbits of the list independently. Flipping one pair's handedness (for three-pair
+  orbits, a pair of the octagon) reproduces every gap.
+- The gap is not set by the right angles' centres, whose difference and sum trees are handedness-blind.
+- Galois-normalise so that the pair classes are `{1, 1 + 2^a}`. Then the gap is set by one more bit of the singles, at the eighth-turn scale
+  `n/4 = 32`:
+  - At `W = 80` (pairs `{1, 17}`, singles `≡ 21, 25, 29 mod 32`): the gap is `8` when the singles at `25` and `29 mod 32` agree in bit `5` and
+    `24` when they differ (`16 + 16` orbits, all of them). E.g. `(1, 17, 21, 25, 29, 65, 81)` gives `112 / 120`, and `(1, 17, 21, 25, 61, 65, 81)` gives
+    `112 / 136`.
+  - At `W = 72` (pairs `{1, 9}`, singles `{5, 37, x}`): the gap is `8` for `x ≡ 21 mod 64` and `16` for `x ≡ 53 mod 64` (`2 + 2`).
+- So the lift part of a seed is a cascade of bits: the handedness of the two right angles switches the dependence on, and an eighth-turn
+  alignment bit of the singles sets its size.
+
+**Addendum (the rotation zeros behind the bit, for the peer's §163)** `[T]`. Scratch `closeness128.py` applies the peer's Lagrange inversion
+(`o026km`) to all `184` lift-dependent orbits, for both handedness values (singles at lift `0`, one octagon point or pair point flipped).
+- *Non-octagon seeds* (`W = 72, 80`). `κ` is the same for both handedness values, and one unpaired zero moves while its partner stays at
+  closeness `8`:
+  - `W = 72`: `(40, 8) → (48, 8)` or `(56, 8)`;
+  - `W = 80`: `(32, 8) → (40, 8)` or `(56, 8)`.
+
+  The gap is the zero's change of closeness. The eighth-turn bit of the singles decides 1 byte versus 3 bytes at `W = 80` (1 versus 2 at
+  `W = 72`), so it is not "one byte per aligned digit".
+- *Octagon seeds, type A* (`112` two-pair and `8` three-pair orbits), the §163 mechanism. One handedness leaves a pair escaped (`κ = 104`,
+  `ρ = −8`, zeros `(0, −8 … −64)`). The other brings a zero to the configuration (`κ = 96`), either unpaired, `(c, 8)` with
+  `c ∈ {8, 16, 32, 40, 48}`, or as an equal pair `(12, 12), (16, 16), (20, 20)`. The gap equals the deep `ρ` (`8`–`48`), and the largest
+  closeness is `48`.
+- *Octagon seeds, type B* (`24` two-pair and `4` three-pair orbits, all with gap `8`), not the §163 mechanism. The shallow handedness is
+  generic (`κ = 96`, `ρ = 0`) and the deep one is *escaped* (`κ = 112`, `ρ = −8`): the bit switches the escape on, and the escaped
+  certificate is the deeper one.
+- Named rows:
+  - `(1, 5, 17, 33, 61, 65, 97)`: `(48, 8)` / `κ 96` against escaped / `κ 104`, excess `144 / 96`.
+  - `(1, 9, 17, 25, 33, 65, 97)`: generic against escaped / `κ 112`, `96 / 104`.
+  - `(1, 5, 9, 25, 29, 73, 89)`: `(32, 8)` against `(56, 8)`, `112 / 136`.
+
+**Addendum (the peer's closed octagon formula, tested on every octagon seed at 128)** `[T]` (harness claim 9). Write `k = 1 + 4m`,
+`Q = n/16 = 8`, and give each single the closeness `d = 2^{v₂(m_s − m_{c₀})}` to the octagon `{c₀ + jn/4}`. Then §164's formula is exact on
+all `728` two-pair octagon orbits:
+- skeleton `8Q = 64` when the number of singles at the edge midpoints (`d = Q/2`) is even (`464`);
+- `12Q − 4 = 92` when exactly one single is at a midpoint and the other two have equal closeness (`136`);
+- `12Q − 8d₁ = 80` otherwise, with `d₁` the **larger** of the other two closenesses (`128`, all with `d = (1, 2, 4)`).
+
+On the `91` three-pair octagon orbits it holds with one extension: all three singles at midpoints (`d = (4, 4, 4)`) also gives `8Q`. So the rule
+is "`8Q` whenever the midpoint count is not one", and at `128` (S) for octagon seeds is a closed formula.
+
+## 162. The lift law: a lift is a top-bit flip, the lift term vanishes off equality in the square-wave law, and at equality it is one parity bit of the top quad (the sign of its product) times a bounded jump `[P]` / `[T]` / `[C]` harness `o026ky`
+
+**Lifts in binary.** A lift `k ↦ k + n` flips the top bit of the exponent at level `2n` and multiplies the point by `x^n = −1`. In the carry-free model it is `x^k ↦ x^k(1 + π^n)`, invisible below one turn. That is why the skeleton (lemma (S)) is lift-blind and the lift term `u = excess − skeleton` (lemma (U)) lives one Witt level higher. Lifting all points at once changes nothing: `G(ix) = −G(x)` (§147) gives `G(−x) = G(x)`. So only the `64` lift patterns modulo the global flip matter, and the Galois group preserves them (claim 1).
+
+**Off equality there is no lift term** `[T]` (claim 2). On every class set with skeleton `≠ W − 4` (the square-wave law of §156 not at equality), `u = 0` for every lift. This is exhaustive at level `64` in the scratch census `adj_census.py` (all `11 440` class sets × `128` lifts) and re-checked on `100` Galois orbits. So the alignment law of §113 (`u = 0` iff the skeleton is byte-aligned) is the statement "lifts act only at equality", since equality is exactly skeleton `≡ 4 mod 8` (§158).
+
+**At equality the lift term is a parity bit times a jump** `[T]` (claim 3; the `60` Galois orbits of the `960` equality class sets at `64`, all lifts).
+- *The `{3, 5}` quad* (`W = 40`, skeleton `36`): `u` is lift-independent, `4` on `256` class sets and `12` on `256`.
+- *The octagon* (`W = 48`, skeleton `44`, `432` class sets): `u = 4 + 8t` when the parity of the four quad lift bits equals a bit `ε(A)` of the class set, and `u = 4` otherwise. Here `t ∈ {1, 2, 3}` (on `96`, `192`, `144` class sets), and the lifts of the three singles do not matter. The parity of the quad's lift bits is the top bit of its exponent sum, i.e. the sign of the product `x_p x_q x_r x_s` of its four points. **The lift term switches on the sign of the top quad's product.**
+- *The three-pair orbit* `a·(1, 5, 9, 17, 33, 37, 49)` (`16` class sets, a third quarter-turn pair beside the octagon): the outside lifts enter, and `u ∈ {4, 36, 52, 60, 68}`, with maximum `68 = n + 4`, lemma (U)'s bound.
+
+This matches the rotation-zero anatomy of §150. The jump is a pair of rotation zeros approaching the configuration, and the sign of the quad's product decides whether they approach. It also matches the fold-plane census of the peer f6 (M7): every square-class set lies in the equality set, and inside it the tie offset decides.
+
+**Lemma (U) at level 64, restated** `[C]` for all levels. Lifts act only at equality in the square-wave law. There the lift term is `4` plus a jump `8t` switched by one bit, the sign of the top quad's product; `t ≤ 3` unless a third quarter-turn pair is present, and even then the jump stays within one turn. A proof would show:
+- the jump is the approach of a conjugate pair of rotation zeros, whose closeness is set by the quad's product sign (§150: closeness at most `n/2 + 4`);
+- a third quarter-turn pair can move the pair at most to `π_{n/4}√2`.
+
+The prize is not proved.
+
+*Addendum (§162, level 128)* `[T]` (the peer's census, §131 / `o026ju`, all `11 375` seed orbits at `128`). Claim 2 holds at `128`: no orbit with skeleton `≠ W − 4` depends on the lifts. Every lift-dependent orbit is at equality, with skeleton `68, 76, 92` at `W = 72, 80, 96`. The converse is partial, as at `64` (where the `{3, 5}` quad is at equality but lift-independent):
+- `W = 96`: all lift-dependent (`136` two-pair orbits, `12` three-pair);
+- `W = 80`: `32` of `480` two-pair orbits, none of the `32` three-pair;
+- `W = 72`: `4` of `768`;
+- `W = 68`: the skeleton never reaches `64` and there is no lift dependence.
+
+For every lift-dependent two-pair seed the lifts act through the single bit of claim 3, the XOR of the four pair-orientation bits (`40/40` at `64` and at `128`). The prize is not proved.
+
+## 163. The mechanism of the lift law: the sign of the top quad's product moves the rotation zeros, between escaped and approaching at 64 and by one byte at 128 `[T]` / `[D]` / `[C]` harness `o026li`
+
+**Question.** §162 found that at equality in the square-wave law the lift term is switched by one bit, the parity of the four quad lift bits, i.e. the sign of the top quad's product. What does that bit do? The rotation pencil of §§147, 150 answers it. Rotating the whole configuration by `t` multiplies the quad's product by `t⁴ = s`, the pencil variable. So a sign flip of the product is, for the quad, a move of the evaluation point from `s₀` to `−s₀`, the sibling node one full turn away (`v(2s₀) = n`). The sign bit can therefore act only through the rotation zeros the quad carries.
+
+**The split** `[T]` (claim 1). `u = (κ − skeleton) + ρ` on every configuration tested, with `κ` the content excess and `ρ = Σ(closeness − 4)` plus the escape term (§147).
+
+**Level 64: escaped or approaching** `[T]` (claim 2; all `28` Galois orbits of the octagon-equality class sets, skeleton `44`, each with the two values of the sign bit). On every orbit exactly one sign gives each state:
+- *escaped*: residue `s(s + 1)⁵`, one rotation zero at closeness `0` (escaped to `0`) and one below `0` (escaped to `∞`); `κ − skeleton = 12`, `ρ = −8`, `u = 4`;
+- *approaching*: two rotation zeros above closeness `4`, with closeness pairs `(8, 8), (12, 12), (16, 8), (16, 16), (24, 8), (20, 20)`; `κ − skeleton = 4`, `ρ = 8t > 0`, `u = 4 + 8t`.
+
+**The sign of the quad's product toggles one pair of rotation zeros between escaped (to `0` and `∞`) and approaching the configuration.** The padding `4` is the same in both states (`12 − 8 = 4 + 0`), and the jump `8t` is how close the approaching pair comes. The largest, `(20, 20)`, is on the three-pair orbit (`u = 36` on this lift; `68` on others, §162).
+
+**Level 128: one byte** `[T]` (claim 3, the peer's separators from §131).
+- On the lift-dependent `W = 80` and `W = 72` orbits the approach is unpaired, `(40, 8)` and `(48, 8)`. The sign bit moves the large zero by one byte, to `32` and `40`.
+- On the lift-independent orbits of the same families the zeros do not move: they stay escaped (`(0, −24)`, `(0, −40)`) or stay at `(8, 8)`.
+
+Lift dependence there needs the singles to build a second full ball aligned with the quad (the peer: a `4`-ball at scale `4` for `W = 80`, an eighth-turn pair at the first pair's `+4` for `W = 72`). That second ball is what places a rotation zero within reach of the sign flip.
+
+**Lemma (U), mechanism form** `[C]`. Lifts act only through the sign of the top quad's product, and that sign acts only by moving the quad's rotation zeros: between escaped and approaching, or by one byte. (U) therefore asks how close the quad's rotation zeros can come to the configuration: `Σ(c_i − 4)_+ ≤ n`. On the data the largest approach is a conjugate pair at `n/2 + 4` (§150) or an unpaired zero at `3n/8` with a companion at `8` (`128`). A proof would locate the zeros explicitly from the quad, through the antipodal double root of §147 split by the quarter turn (§150), with the second ball of the singles as the only way to bring one closer. The prize is not proved.
+
+## 164. The octagon accident is a 2-adic electrostatic tie: the eighth-turn move of a pair is balanced by the squared field of a single at an edge midpoint, a binomial parallelogram makes the balance last exactly Q − 1 digits, and the octagon seeds obey a closed formula `[P]` / `[T]` / `[D]` harness `o026lm`
+
+**The question** (the user's): a fresh idea that works on the heart of the problem. §161 reduced a seed to two committees, `S = T_a + T_b + M`. On the octagon, `T_b` is `T_a` with its pair moved by an eighth turn. Why do the two agree to exactly `2Q − 1` digits beyond their order, which is the `3n/4 − 4` of lemma (S)? `[D]`
+
+**Intuition.** Treat the three singles as charges and the octagon pair as a probe.
+- Moving the pair by an eighth turn changes `T_a` in two ways. The pair's own chord changes by a ratio of boxcars, a term `uξ` with `u = T^Q`. The pair's chords to the singles change by the *field* of the singles at the pair, `p₁ = Σ_c 1/(y_a + y_c)`.
+- In characteristic `2` the first-order field term cancels identically, because both points of the pair move together and `2 = 0`. What survives is the *squared* field, `u²γ²p₁²`.
+- The squared field reaches the same order as `uξ` exactly when one single sits at closeness `Q/2`, i.e. at a midpoint of an edge of the octagon, a vertex of the next polygon, the `16`-gon. Then the two terms tie in the residue field `F₂` and cancel: the accident.
+- How long the cancellation lasts is decided by a binomial identity. The four widths involved form a parallelogram of exponents, `A + B = C + D`, and over `F₂` the sum of the two products is the product of the parallelogram's two sides, `(x^{2Q} + 1)(x^{odd} + 1)`. The side `2Q` gives `Q` digits. The odd side, the mirror's odd sample, takes one back. **That `−1` is the `−4` of `3n/4 − 4`.**
+- The other two singles enter only through their own squared field, which has no cross term with the midpoint single in characteristic `2`. If the two cancel each other (equal closeness), the accident runs its full length. If not, they cut it short.
+
+**The cheapest tier** `[P]` (claim 1). For an octagon `{c₀, c₀ + Q, c₀ + 2Q, c₀ + 3Q}` with pairs `a = {c₀, c₀ + 2Q}`, `b = {c₀ + Q, c₀ + 3Q}` and three unpaired singles at closeness `d(s) = 2^{v₂(s − c₀)} ≤ Q/2`:
+- a single is equally close to all four octagon points;
+- so `e_min = e(r) + 2Σ_c d(c) + Q`, attained by the four committees made of the singles and one point of each pair;
+- `T_a` and `T_b` carry the pair chord `2Q` instead of the cross chord `Q`, so both sit at `e_min + Q`.
+
+**The expansion** `[P]` (claim 2). The stage butterflies of §161 give:
+- `y_{a′} = y_a + u²β`, `y_b = y_a + uγ`, `y_{b′} = y_b + u²β′`;
+- `β = Box_{4a+4Q+1}`, `γ = Box_{4a+2Q+1}`, `β′ = Box_{4a+8Q+1}`;
+- `β + β′ = uξβ` with `ξ = Box_{4a+6Q+1}/Box_{4a+4Q+1}`.
+
+With `P` the cubic of the singles and `p_i` its Hasse logarithmic coefficients at `y_a` (`ord p_i ≥ −iQ/2`),
+
+`R = T_b/T_a = (β′/β)·P(y_a + uγ)P(y_a + uγ + u²β′) / (P(y_a)P(y_a + u²β))`,   `R − 1 = uξ + u²γ²p₁² + O(T^{2Q})`.
+
+The order-one term `2uγp₁` vanishes. The `β`-terms combine into `u³ξβp₁`. Every term of degree `≥ 3` in the moves has order `≥ 2Q`. Checked on all octagon seeds at `64` and `128` and on `300` at `256`.
+
+**The midpoint single and no cross terms** `[P]` (claim 3). For a single `c*` at closeness `Q/2` (class `c₀ + oQ/2`, `o` odd), `y_a + y_{c*} = D_{oQ/2}·Box_mid = T^{Q/2}Box_o^Q·Box_mid` with `mid = 4a + oQ + 1`. So
+
+`u/(y_a + y_{c*})² = Box_o^{−2Q}·Box_mid^{−2} ≡ Box_mid^{−2}  (mod T^{2Q})`.
+
+In characteristic `2` the square of a sum has no cross terms: `u p₁² = u/(y_a + y_{c*})² + u q²`, with `q` the field of the other two singles.
+
+**The parallelogram** `[P]` (claim 4). Let `A = 4a + 6Q + 1`, `B = 8a + 2Q + 2`, `C = 4a + 4Q + 1`, `D = 8a + 4Q + 2`. Then `A + B = C + D`, `A − C = D − B = 2Q`, and `C − B` is odd. Over `F₂`:
+
+`(x^A + 1)(x^B + 1) + (x^C + 1)(x^D + 1) = x^A + x^B + x^C + x^D = (x^{2Q} + 1)·x^{min(B,C)}·(x^{|C−B|} + 1)`.
+
+Since `Box_w = x^{−(w−1)/2}(x^w + 1)/(x + 1)`, this is `ξ + γ²Box_mid^{−2}` up to a unit. The numerator has π-order `2Q + 1`, the denominator `(x^C + 1)(x^B + 1)` has `1 + 2`, so the order is `2Q − 2` in π, i.e. **exactly `Q − 1` in `T`**. This holds for every `a` and every odd `o`, because a mismatched prefactor `x^{(o−1)Q}` only acts at order `≥ Q`.
+
+**The other singles** `[P]` (claim 5). Two singles at equal closeness `d` have fields that cancel: `q = (y_c + y_{c′})/((y_a + y_c)(y_a + y_{c′}))` has order `≥ 2d − 2d = 0`. At closeness `d₁ > d₂`, `ord q = −d₁`.
+
+**The formula** `[P]` given the reduction lemma of §161 / `[T]` (claim 6). Then `skT = Q + ord(R − 1)` and:
+
+| singles at an edge midpoint (closeness `Q/2`) | other two singles | `skT` | skeleton (ticks) |
+|---|---|---|---|
+| none, or two | any | `2Q` | `n/2` |
+| exactly one | equal closeness (they cancel) | `3Q − 1` | `3n/4 − 4` |
+| exactly one | closeness `d₁ > d₂` | `3Q − 2d₁` | `3n/4 − 8d₁` |
+
+It is exact on all `160` octagon seeds at `64`, all `2912` at `128` and `500` random ones at `256`. The level-`256` census through the top ball (§159: `skT ∈ {32, 40, 44, 47}`) consists exactly of the formula's four values `{2Q, 3Q − 8, 3Q − 4, 3Q − 1}`.
+
+**What this gives for the proof** `[D]`.
+- **At the octagon, lemma (S) in its sharp form is a theorem at every level, modulo one lemma**: the reduction lemma of §161 (the mixed term is deeper than the two openings), which is exhaustive at `64` and sampled at `128` but not yet proved. The maximum `3Q − 1` and its configurations follow from claims 1–5, which are identities with one-line proofs and ultrametric order counts.
+- The `−4` has a name: the odd side of the exponent parallelogram, i.e. the mirror's odd sample (§159), now as an explicit binomial.
+- The heavy-quad law of §§154, 156 (`skeleton ≤ 4w − 4`) should follow the same way for a general quad. The move along the quad's longer side plays `uξ`, the field of a single at the midpoint of its shorter side plays `p₁`, and the parallelogram identity has sides `2^b` and odd. This is the next step, together with three-pair seeds and a proof of the reduction lemma.
+
+**Reading** `[D]`. The deepest accident of the problem is a balance of forces at the scale of the next polygon. The octagon's pair is pushed one way by its own eighth-turn move and pulled back by a single charge sitting exactly halfway along an edge. The balance holds as long as two square waves (the quarter-turn opening and the odd width difference) cannot tell the difference, which is `Q − 1` digits. Every other configuration is either unbalanced (no single at a midpoint), over-balanced (two singles cancel each other's pull), or disturbed by an unpaired third charge.
+
+The prize is not proved.
+
+## 165. Where the digit is added, and which carries cause the conflicts: Kummer layers, a committee sum that never meets a carry, and the certificate split into Hilbert carry layers `[P]` / `[T]` / `[D]` harness `o026ll`
+
+**Question** (the user). Find the binary mechanism of how and where a digit is added, and see how carries can cause all the conflicts.
+
+**Where a digit is added** `[P]` (claim 1). `x^k = Σ_j C(k, j)π^j`, and by Kummer `v₂ C(k, j)` is the number of carries when `j` and `k − j` are added in binary. Every term therefore sits at depth (binary position) + `n` × (number of carries). **One carry is one full turn: one more binary digit.** A collision of two equal leading terms is `1 + 1 = 2 = −π^n/E(π)` with `E ≡ 1 + π^{n/2} mod 2` (§148). Its carry lands exactly one turn deeper, with an echo half a turn further. The carry-free model (§156) keeps exactly the zero-carry terms (the submasks, Lucas). A chord of scale `2^v` first carries at relative depth `n − 2^{v−1}`, from the middle binomial `C(2^v, 2^{v−1})`, which is the `3n/4` threshold of §154 for the quarter-turn chord.
+
+**The committee sum never meets a carry** `[T]` (claim 2). For nine points the carry-free skeleton equals the true one on all samples: `80` random plus the extremal at `64`, `30` random plus two extremal at `128`. That includes skeletons beyond `3n/4` and, for the dilated nine-point family, beyond a full turn (`152` at `128`). The reason: the twin committees that collide carry opposite Vandermonde signs, so they subtract (`T − T`, no carry), which is what characteristic `2` sees. **The accidents of `S₁` are carry-free binary interference.**
+
+**The certificate is one Hilbert carry down** `[T]` (claim 3). The sine alphabet is the cosine alphabet plus one carry, `δ = iξ − iη = −2i/x` (§149). Expanding exactly in dual numbers at `s = iη` splits
+`G = G_c + L + R`
+by the number of Hilbert carries (`0`, `1`, `≥ 2`): `G_c` is the cosine-only form, `L = Σ δ_c ∂G/∂s_c` the first-order term, `R` the rest. At level `64` (Galois orbits with lifts), on all `252` samples off equality in the square-wave law:
+- `L` alone leads, `v(L) = v(G)`;
+- `G_c` is exactly one turn deeper (`+64`, once `+72`), and `R` is `24` to `62` deeper;
+- a carry-free model of `L/2`, with every other carry dropped and lifts as the top-bit factor `1 + π^n`, gives `v(G) − n` exactly.
+
+So the certificate's leading digit is the one-carry term, and off equality everything about it, the lift term included, is carry-free. This is the peer's §153 reading (`G = L + deeper`) made into a carry count.
+
+**All conflicts are carry collisions at equality** `[T]` (claim 4). At equality (`240` samples) the carry-free model is exact on `162` and wrong on `78`, and every wrong case has a carry in view:
+- on `76`, the two-carry term `R` has risen to the depth of `L` (`v(R) = v(L) < v(G)`) and the two cancel, so the true certificate is `6` to `14` deeper than the carry-free one;
+- on the other `2`, the carries inside `L` itself (the `2a` of the Pell recursion and the shear `2(N − 1)`) move it.
+
+Off equality there are no conflicts at all. **Carries cause every conflict, and only at equality**, where the square-wave law is sharp and lifts act (§§162–163). There the second Hilbert carry collides with the first. Lemma (U) is then a bound on that collision: two carry layers can cancel by at most one turn. The prize is not proved.
+
+## 166. The induction over digits and over N, made explicit: the excess is a sum of newborn gaps plus one seed's birth excess; the gaps form a geometric series, so any linear birth bound propagates to every N and every level `[P]` / `[T]` / `[D]` harness `o026lp`
+
+**Headline** `[P]`, conditional. Let `B(n)` be a bound for the excess of seeds at their birth level `n`, increasing in `n`. Suppose the octave rule
+holds in its safe form: under a fold the excess does not increase unless the fold lands on a seed, in which case it is at most `B(n)`; and a
+nonzero fold has a nonzero preimage. Then **for every `N` and every level `n`, every non-seed configuration has `excess < (5/2)n + B(n)` and a
+nonzero certificate.** The seven-point data give `B(n) = 2n − 16`, hence `excess < 4.5n`. The number of points enters only through `B`. So
+uniformity in `N`, missing until now, reduces to a birth bound for seeds that is uniform in `N`. `[D]`
+
+**Intuition.** Fold the configuration again and again, i.e. square all points.
+- Nothing happens to the excess while no two points are a quarter turn apart (the octave rule; the fold is Frobenius on the carry-free
+  layer, §165).
+- When exactly one quarter-turn pair appears, the next fold makes it antipodal. An antipodal pair is a scalar factor (§116), so the pair is
+  peeled off, `N` drops by two, and the excess changes by an explicit energy *gap*.
+- When two pairs appear at once, the configuration is a seed and its next fold is an exact zero: the chain ends, and what remains is that
+  seed's birth excess.
+- Five points end the chain with excess `0` (the five-point lemma).
+
+Each fold halves the level, so the gaps live at levels `n, n/2, n/4, …` and add up like a geometric series. The level runs out long before the
+gaps can accumulate, which is the geometric-series picture made into an induction.
+
+**Newborn recursion** `[P]` (claim 1). If `X` has exactly one quarter-turn pair at level `n`, its fold `X²` (the same exponents mod `n`, at level
+`n/2`) has exactly one antipodal pair, and `G_{n/2}(X²) = −(2 − η²)²·G_{N−2}(rest²)` exactly. Hence
+
+`excess_{n/2}(X²) = gap + excess_{N−2}(rest²)`,   `gap = E_min(rest²) − E_min(X²) ≥ 0`.
+
+For seven points the five-point remainder has excess `0`, which is §116's newborn law. The harness checks the factorisation and the identity on
+a named row.
+
+**The gaps are a geometric series** `[P]` (claim 2). Replace the pair points of a cheapest committee of `X²` by points of the rest; this is
+possible for `N ≥ 7`. At most seven chords change, each non-antipodal and so of energy `≤ n/4` at the fold level, and the antipodal chord
+disappears when both pair points were present. Hence `0 ≤ gap ≤ 5n/4`. Newborns along one chain happen at distinct levels, so
+`Σ gap_j < (5/2)n`.
+
+Measured maxima are far smaller:
+- `56` at level `128` for seven points, over all `48,048` one-pair representatives of the §131 census (where the newborn law also holds
+  exactly on `47,280`, and on the other `768` the excess is `8` lower);
+- `24` for nine points, sampled.
+
+**The octave rule, exhaustively at 128** `[T]` (claim 3; scratch `octave128.py`). This covers all `93,808` representatives with at most one pair,
+at lift `0`. The excess is preserved under the fold on `92,977` of them. The exceptions sit exactly where the peer's §165 puts the active carry
+layers:
+- one-pair rows whose folded rest has quarter-turn pairs lose a byte (`768`);
+- zero-pair rows whose fold is the level-`64` three-pair orbit deviate on `32` of `2,239`. In `30` of those the excess at `128` equals another
+  lift of the fold seed. In `2` it exceeds the seed's maximum over lifts, by `16` and `24` (the transients of §131).
+
+So the rule holds in the safe form used above.
+
+**The recursion predicts the excess** `[T]` (claim 4; scratch `induction.py`). On random non-seed configurations, predicted = actual on:
+
+| points | level | exact | otherwise |
+|---|---|---|---|
+| `7` | `128` | `268` of `270` | `2` lower by `8` |
+| `9` | `128` | `102` of `103` | `1` lower by `16` |
+| `11` | `128` | `25` of `25` | — |
+| `9` | `256` | `14` of `14` | — |
+
+All deviations are negative. The chains end as `(newborn, five)`, `(seed)`, `(newborn, seed)` or `(newborn, newborn, five)`.
+
+**The proof** `[P]` (claim 5). Follow the fold chain:
+- fold steps do not increase the excess, or are bounded by `B(n)` when they land on a seed;
+- each newborn adds `gap_j` and lowers `N` by two;
+- the chain ends at five points (excess `0`, `G ≠ 0` by the five-point lemma) or at a seed (excess `≤ B(n_b) ≤ B(n)`, `G ≠ 0` there by finiteness).
+
+Nonvanishing travels back up the chain through the octave rule's nonvanishing direction and through the factorisation at newborns. Summing,
+`excess < (5/2)n + B(n)`.
+
+**What is left** `[D]`.
+- (O) The octave rule as a theorem in its safe form, including its nonvanishing direction. This is the Graeffe defect lemma (§§151, 163, 165);
+  its two exception classes are carry-active and bounded by data.
+- (B) The seed birth bound at every level. For seven points it is (S), skeleton `≤ W_tree − 4 ≤ 3n/4 − 4` (§§131, 156, 164, with the
+  peer's closed octagon formula), and (U), the rotation-zero closeness `≤ n/2 + 4` (§§150, 163).
+- (B) uniform in `N`. Seeds with more points have more quarter-turn pairs; the data at nine points stay within `2n − 16` on the samples so far.
+
+With (O) and (B) the prize's core statement, nonvanishing for every `N` and every level, follows from this section. The prize is not proved.
+
+**Addendum: where the octave rule fails, in Graeffe terms** `[T]` (harness claim 7; scratch `octexc.py`). The run covers all `800` exceptions
+of claim 3 and `300` regular rows at `128`.
+- The eighth-turn sibling keeps the depth at every exception: `v(G(ζ₈X)) = v(G(X))` on `800/800`. So no rotation zero comes within one turn
+  there.
+- What fails is the Graeffe congruence of §151. The margin `max_ω v(2G(x²) − ωG(x)G(ζ₈x)) − v(G(x)G(ζ₈x))` is `≤ 0` on `800/800` exceptions and
+  `> 0` on `300/300` regular rows.
+- So the exceptions are exactly the rows where the Graeffe defect reaches the main term. On the one-pair rows they cancel, and the fold is a
+  byte deeper than predicted.
+
+(O) in its safe form therefore asks:
+- off seeds, either the defect is deeper than the main term, or it cancels the main term rather than dominating it;
+- the exception is the transient class, where it dominates by at most `24` at `128`.
+
+This is a statement about the defect, the carry layer of §165, and not about the rotation zeros.
+
+## 167. Two-adic epicycles: every point is a sum of circles whose radii shrink exactly with their speed, the deepest accident is created by one beat circle, and the skeleton is decided by the square waves and the beats of the configuration's quads `[P]` / `[T]` / `[D]` harness `o026lq`
+
+**The question** (the user's): in Fourier epicycle drawings, the extra circles that bring the curve closer to the target rotate faster. Does the same happen here? `[D]`
+
+**Intuition.**
+- In an epicycle drawing a closed curve is a chain of circles. Circle `k` turns `k` times per period, and for a smooth curve its radius shrinks with `k`. Adding faster circles corrects finer and finer details.
+- The square-wave model has the exact `2`-adic counterpart. The Mahler (Lucas) expansion writes the point of class `j` as `y_j = Σ_{i⊆j} a_i`. Circle `i` enters through the product of the square waves of the bits of `i`, so it "turns" with the square wave of its top bit and has radius `T^i`.
+- So the faster circles are exactly the smaller ones, with perfectly geometric decay. The curve `j ↦ y_j` is as smooth as a `2`-adic curve can be.
+- **Here the target is zero.** The accident is the committee sum nearly vanishing, and its depth is how close to zero the circles bring it.
+- Faster circles do matter, but in a very economical way:
+  - in most configurations the slowest circles, the square waves themselves, already decide the depth;
+  - in most of the rest, one beat circle does: the product of two square waves, rotating faster than either;
+  - **the deepest accident of the problem is created by a single beat circle**, that of the octagon's two top square waves (the quarter turn and the eighth turn).
+- Unlike an archimedean epicycle, a faster circle can also move the sum *away* from zero. That happens when the square waves alone fake a deeper accident.
+
+**The radius law** `[P]` (claim 1). `ord_T a_i = i` exactly: for bare points `a_i = T^i`, and for cosines §154 claim 3. Lucas says `[i ⊆ j] = ∏_{b∈i} r_b(j)` with `r_b` the `b`-th square wave, so circle `i` is the product of the square waves of its bits. A circle of weight `w` (`w` bits) is a `w`-fold beat.
+
+**One circle makes the octagon accident** `[T]` (claim 2). Start from the square waves (the circles `a_{2^b}`) and add the beat circles in order of speed:
+- On the deep octagon set `(0, 1, 2, 3, 4, 8, 12)` at `64`, the depth above the floor stays at `8` through `a_3, a_5, a_6, a_7, a_9, a_10, a_11`. It jumps at `a_12 = a_{3Q}`, the beat of bits `2` and `3`, to `12` (bare points) or `11` (cosines), and stays there through `a_13, a_14, a_15`.
+- At `128`, on `(0, 8, 16, 24, 28, 29, 31)`, it stays at `16` until `a_24 = a_{3Q}`, then becomes `28` or `23`.
+- On the shallow octagon `(0, 1, 2, 4, 5, 9, 13)` the same circle moves the depth the other way, `10 → 8`: the square waves alone fake a deeper accident and the beat breaks it.
+
+This is §164 in epicycle language. The beat circle is the octagon's cross term, of radius `T^{3Q} = T^Q·T^{2Q}`, the product of the two top radii. In the cosine model it carries a still faster sub-circle, the mirror's Frobenius defect of radius `T^{4Q−1}` (§159), which takes the last digit back: `3Q − 1`, i.e. `3n/4 − 4`.
+
+**The hierarchy** `[T]` (claim 3). Over all `5005` class sets through class `0` at level `64` (cosine model):
+
+| circles needed to get the exact skeleton | class sets | share |
+|---|---|---|
+| square waves only (weight 1) | 3892 | 78% |
+| plus one beat circle (weight 2) | 965 | 19% |
+| weight 3 | 120 | 2.4% |
+| weight 4 | 28 | 0.6% |
+
+- In every one of the `965` weight-`2` cases a single beat circle suffices, and it is always the bit pattern of one of the configuration's own quads.
+- The weight-`3` and weight-`4` cases include quads not anchored at class `0`. The first weight-`4` example, `(0, 1, 2, 3, 7, 11, 15)`, is an octagon anchored at class `3`. Its beat is one circle in its own frame but spreads over `a_12, …, a_15` in the frame anchored at `0`.
+- At `128` (`1500` random class sets) the square waves alone decide `1330` and one more weight decides `1475` (scratch `beats.py`).
+
+**A quad's beat is one circle in its own frame** `[P]` (claim 4). `Box_{1+4p} + Box_{1+4(p+e₁)} + Box_{1+4(p+e₂)} + Box_{1+4(p+e₁+e₂)} = D_{e₁}D_{e₂}·Box_{4p+2e₁+2e₂+1}` (§159). Anchored at `0` with power-of-two sides it is the single circle `a_{2^a+2^b}`. So the frame-independent statement behind claim 3 is that the depth is decided by the first differences (chords: the square waves) and the second differences over the configuration's quads (the beats).
+
+**Addendum to §164** `[T]` (peer test on the §131 census at `128`). The octagon formula holds on every octagon-seed orbit at `128`:
+- all `728` two-pair orbits;
+- the three-pair seeds whose third pair is formed by two singles;
+- with `d₁` the larger closeness of the two other singles.
+
+The only extension is that three singles at edge midpoints give `2Q`. So the rule is "`2Q` whenever the number of midpoint singles is not exactly one".
+
+**What this gives for the proof** `[D]`. The epicycle hierarchy suggests a proof by order of beats:
+1. **The square-wave (linear) model**, where the points are an `F₂`-affine image of the bit cube. Its committee sums are governed by Reed–Muller duality and Moore-type identities (§154 claim 6).
+2. **One beat circle per quad**, added as a perturbation. §164 is the worked case, for the top quad.
+3. **A lemma that higher beats are invisible in a frame adapted to the configuration's quads.**
+
+The radius law guarantees the ordering: a circle of weight `w` and index `i` cannot affect digits before `i`.
+
+**Reading** `[D]`. Yes, the extra circles that bring the committee sum closer to zero rotate faster. They are the beats of the configuration's own square waves, and the deepest one is a single circle at the speed of the octagon's two top frequencies combined. The analogy with Fourier drawings is exact in the radius law. It differs in one respect: here the faster circles act through single-digit ties in `F₂`, not through gradual convergence, so each one either completes a cancellation or breaks it.
+
+The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*

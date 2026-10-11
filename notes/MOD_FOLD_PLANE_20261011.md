@@ -447,3 +447,406 @@ tie passes one turn. In binary trigonometry (M6): a top quad is two hole splits 
 sixteenth turn (`W = 40`) apart, and the tie offset decides on which side of the hole the remaining points pull the Pell coordinates.
 
 The prize is not proved.
+
+---
+
+## M8. The rectangle in the rotating rectangle: the Klein rectangle and its quarter turn, the Tusi couple, the quarter-turn Lagrange resolvents of `Q(ζ_{2n})/Q(ζ_{n/2})`, and why the circle of the illusion is the fold `[P]` / `[D]` harness `o026lg`
+
+*The user's picture: a rectangle drawn inside a rectangle that turns by quarter turns; moving each rectangle up and down with a phase gives
+the visual impression of a circle. Is it a subfield / cyclotomic structure? Yes, exactly, and the circle is the fold.*
+
+**Intuition.** Draw a point `x` of the configuration together with its mirror `1/x` and their antipodes: four vertices of a rectangle centred
+at `0`, half-width the cosine `η`, half-height the sine `ξ`. That is the point's Klein class (§96). The quarter turn of the problem moves it to
+the rectangle rotated by `90°`, the sine rectangle, and together they are the eight-point orbit of the square's symmetry group. Now let
+each vertex move up and down along its own line with its own phase. One line motion is two counter-rotating circles added together (the
+Tusi couple), so the eye sees a circle rolling inside the big one. The points seen on that rolling circle are the configuration folded once,
+`x ↦ x²`. Quarter-turned rectangles weighted by phases `1, i, −1, −i` are the Lagrange resolvents of the cyclic quartic extension cut out by
+the quarter turn: they turn the up-and-down motion back into pure circles. The certificate is the up-and-down mode of the product of two
+such circles, and the anti-certificate is the still mode. `[D]`
+
+**The Klein rectangle and its quarter turn** `[P]` (claim 1). For a chiral `x` the Klein class is the rectangle `{±x, ±1/x}`. The quarter turn
+`σ = σ_{1+n/2}` sends `x ↦ ix` but `1/x ↦ −i/x`: the two families of vertices counter-rotate, and the rectangle as a set turns by `90°`.
+- On the coordinates: `σ(η) = iξ` and `σ(iξ) = −η`, so the width becomes the height. This is §153's "the sines are the Galois image of the cosines".
+- The rectangle and its quarter turn are the `D₄`-orbit of §96.
+
+**The Tusi couple and the resolvents** `[P]` (claim 2). Under the rigid rotation `x ↦ xt`, `η(xt) = xt + (xt)^{−1}`: the line motion of a vertex
+is the sum of two counter-rotating circles. Put `R_r(f) = ¼Σ_j i^{−rj}σ^j(f)` (four quarter-turned copies, each with phase `i^{−rj}`). Then
+`R₁(η) = x`, `R₃(η) = 1/x` and `R₀(η) = R₂(η) = 0`: the phased quarter turns recover the circles. Since `σ(ζ^e) = i^eζ^e`, in general
+`R_r(f) = f^{(r)}`, the exponents `≡ r mod 4`, and
+
+`Q(ζ_{2n}) = K ⊕ ζK ⊕ ζ²K ⊕ ζ³K`,  `K = Q(ζ_{n/2})` the field fixed by the quarter turn, `σ` acting by `1, i, −1, −i`.
+
+This is the Kummer decomposition of the cyclic quartic extension `Q(ζ_{2n})/K` ("two rungs down", §§25, 47). Under `σ`:
+- the weights `1, 3` move on circles (multiplied by `±i`);
+- the weight `2` moves up and down (multiplied by `−1`);
+- the weight `0` stands still.
+
+The fold plane `L = Q(ζ_n) = K ⊕ ζ²K` is the even part. M2's harmonic halves are `R₁` and `R₃`.
+
+**Certificate and anti-certificate as the two even modes of one product** `[P]` (claim 3). The Pell coordinates are pure circles (weights `1`
+and `3` only). The product `A = Q̃₂·σ(Q₁)`, the fold-plane vector up to a root of unity, has weights `0` and `2` only, and exactly
+
+`G = A − σA = 2R₂(A)`  (up and down),   `G⁻ = A + σA = 2R₀(A) ∈ K`  (still).
+
+**The certificate is the up-and-down mode of the product of two circles, and the anti-certificate is its still mode.** Under the rotation pencil
+(§147) a weight-`r` object has windings `≡ r mod 4`, which is why the certificate's pencil has degrees `≡ 2 mod 4`. Checked at levels `64` and `128`.
+
+**The circle of the illusion is the fold** `[P]` (claim 4). A point oscillating along the line of `x` with phase `θ` sits at
+`x·cos(t − θ) = (s + x²/s)/2` (`s = e^{it}`). Exactly in the cyclotomic ring:
+
+`x·η(s/x) = s + x²·s^{−1}`.
+
+So every oscillating point lies on the circle of half radius around `s/2` (Tusi), at the position of its folded point `x²`, carried backwards
+by `s^{−1}`.
+- *Antipodal points* (one line, phases `π` apart) give the same moving point: the kernel of the fold.
+- *A quarter-turn pair* (perpendicular lines, phases `π/2` apart) lands at opposite ends of a diameter: an antipodal pair one fold down. This is
+  exactly how seeds die under the fold (§132).
+- *The rectangle and its quarter turn* (eight points) fold to the four points `{±x², ±x^{−2}}`, the Klein rectangle one rung down.
+
+Checked exactly at level `64` for every chiral `x` and every clock position `s`.
+
+**Reading** `[D]`.
+- *The tower in the picture.* The picture is the three rungs of the problem: `Q(ζ_{2n})` (the points), `L = Q(ζ_n)` (the fold plane, the
+  half-turn quotient) and `K = Q(ζ_{n/2})` (fixed by the quarter turn). The rotating rectangles are the `σ`-orbit, and the phases are the
+  characters of `Gal(Q(ζ_{2n})/K) ≅ Z/4`.
+- *The circle you see is the next rung down.* The illusion folds the configuration, so the accident of a level (a quarter-turn pair, an
+  octagon) is visible in it as a diametral pair (an octagon as a square) on the rolling circle. This is the same statement as "seeds are
+  square roots of exact zeros" (§§116, 132) and as M6's "a quarter-turn pair is the hole split".
+- *Which subfield.* The rectangle is fixed by the reflection `κ` and the half turn: its invariants live in the real subfield of the fold
+  plane. The quarter turn generates the cyclic quartic over `K`. The certificate lives in `ζ²K`, the up-and-down eigenline, and the
+  anti-certificate in `K` itself.
+
+The prize is not proved.
+
+---
+
+## M9. The figure in the centre: the quarter turns of a point's rectangle cut out a square set by the hole factor, and the quarter turn of the configuration polygon is its mirror in the hole diagonal `[P]` / `[T]` / `[D]` harness `o026lh`
+
+*The user's question after M8: what is the rectangle or polygon created in the centre by the quarter turns of the configuration's rectangle or
+polygon?*
+
+**One point** `[P]` (claim 1). The Klein rectangle of `x = e^{iθ}` has corners `(±cos θ, ±sin θ)` and its quarter turn has `(±sin θ, ±cos θ)`.
+- *Inside:* they overlap in a square of half-side `m = min(|cos θ|, |sin θ|)`, its corners on the diagonals, the hole directions `ζ₈^{odd}`.
+- *Outside:* they span a square of half-side `M = max(|cos θ|, |sin θ|)`.
+
+With the hole factor `h = 2 − η² = −2cos 2θ`:
+
+`(2m)² = 2 − |h|`,  `(2M)² = 2 + |h|`,  `(2 − |h|)(2 + |h|) = (2 sin 2θ)² = (area of the rectangle)²`.
+
+Exactly in the cyclotomic ring, `η² = 2 + η(x²)` and `ξ² = η(x²) − 2`. The constant `2` is the still mode (weight `0` in M8's resolvents: the
+circle, `cos² + sin² = 1`) and `η(x²) = −h` is the up-and-down mode (weight `2`: the folded cosine). **The central square is the still part
+minus the size of the up-and-down part**, and the outer square is their sum.
+- `h = 0` means `x` sits at a hole: the rectangle is a square and equals its own quarter turn. This is the collapsed diagonal of §126, where
+  the certificate is archimedeanly largest.
+- `|h| = 2` means `x` sits on an axis: the central square shrinks to a point.
+- `h` is exactly the scalar an antipodal pair contributes (M3, §116).
+
+**The configuration** `[P]` (claim 2). Take the Klein hull `P = conv{±x_i^{±1}}`, the polygon of all the points' rectangles. It is symmetric
+under conjugation and the half turn, so its quarter turn equals its mirror image across the hole diagonal `y = x` (`iz̄` for `z ∈ P`). So
+**the central figure `P ∩ iP` is the largest sub-polygon of the configuration symmetric under the diagonal flip `tan ↔ cot`**. That is the
+element of the square's symmetry group (§96) that the fold plane refuses as an isometry and realises only as a similarity through `κ`.
+- *Its vertices* are crossings of an edge `pq` of `P` with a quarter-turned edge `(ic)(id)`:
+
+  `z = (i·pq(c + d) + cd(p + q))/(pq + cd)`.
+- *How nearly parallel the two edges are* is read 2-adically on the sum tree: `v(pq + cd) = 2^{v₂(k_c + k_d − k_p − k_q + n)}`.
+
+**Examples** `[T]` (claim 3; level `64`, floating point). The central figure of the `28`-vertex Klein hull is:
+- a `36`-gon for a generic set;
+- a `16`-gon for the square-class seed `[1, 5, 9, 17, 25, 49, 57]`;
+- a `24`-gon for the octagon set.
+
+In each case it covers `98`–`99%` of the hull's area, and its reach along the axes is the hull's `min(width, height)`. For one point it is the
+square of claim 1. Its reach along the diagonals is *not* the hull's in general (`0.982` against `0.989` for the generic set).
+
+**Reading** `[D]`.
+- *What the central figure is.* Archimedeanly a configuration is almost symmetric under the diagonal flip: the central figure is nearly the
+  whole hull. The asymmetry sits in thin slivers whose vertices are edge crossings governed by the sum tree.
+- *Where it meets the certificate.* For one point, the central square is fixed by the hole factor `h`, the folded cosine. That is the same
+  quantity that factors out of the certificate when the point's antipode is added (§116) and that M8 calls the up-and-down mode. So the
+  figure in the centre is the visible, archimedean shadow of the hole factor. The 2-adic question of the core, how deep the certificate can
+  be, lives in that same factor (two hole factors kill the certificate: two antipodal pairs).
+
+The prize is not proved.
+
+---
+
+## M10. The tiling in binary: a tile is the exponent with its top two digits forgotten, the tiles form a binary tree, and the square class is a rule on the tile word, with one carry for the octagon `[P]` / `[T]` / `[D]` harness `o026lj`
+
+*The user's request after M9 ("so it tiles the disk?") and its follow-up: study the tiling in binary.*
+
+**Intuition.** Write a point's exponent `k` in binary.
+- Forgetting the top digit (the antipode) gives its class, the Klein rectangle.
+- Forgetting the top two digits gives its tile: the rectangle together with its quarter turn.
+
+So the clock is tiled by the tiles exactly, and the tiles are the leaves of a binary tree on the remaining digits. In nested radicals a tile
+forgets the two outermost signs: it is one value of `2cos 4θ`, the point folded twice. The two classes inside a tile are the deepest siblings
+of the tree, 2-adically as close as two classes can be, while archimedeanly a quarter turn apart. A configuration is a word over the tiles:
+each tile empty, half or full. The deep accidents are rules on that word. `[D]`
+
+**The dictionary** `[P]` (claim 1). With `t = k mod n/2` (digits `2 … M − 2`):
+- *Tiles.* All eight points of a tile (quarter turns and mirror) share `η(x⁴) = 2cos 4θ`, and different tiles have different values: `n/8`
+  tiles.
+- *Distances.* The two classes of a tile differ in digit `M − 1` only (pair energy `n/2`). Tiles first differing at digit `s` carry pair
+  energy `2^s`.
+- *The fold* `k ↦ 2k` shifts the digits up. A full tile (a quarter-turn pair) becomes an antipodal pair, §116's factor, and two full tiles
+  become an exact zero.
+- *The disk.* The tiles' central squares (M9) are nested frames ordered by the distance `d = |t − n/4|` in clicks to the hole: half-side
+  `sin(π/4 − πd/n)`, one odd `d` per tile. These archimedean frames are invisible 2-adically, where every tile has the same hole factor.
+
+Checked at levels `32, 64, 128`.
+
+**Level `64`: the square class as a rule on the tile word** `[T]` (claim 2; scratch `census64.py` + `tilebin.py`, `tilebin2.py`, exhaustive at
+lift `0`). With two full tiles splitting at digit `s`, and the three half tiles recorded by their split digits from the full tiles, the tie
+offset is a function of the word in most cells (for `s = 2` the offsets `−4, −12, −20, −28` are read off directly). The square class:
+- *No octagon (`s = 3`).* Square `⟺` both sibling tiles (digit-`4` partners) of the full tiles are half, and the last point lies in the other
+  half of the tree (split digit `2`). That is `256` of the `3840` two-pair sets, no exception; their tie offset is `−28`. The same full tiles with
+  all three points in the other half have offset `+20` and are ramified. This is M7's split of the equality set, now in binary.
+  **It is a pure tree statement: only XOR of digits enters.**
+- *Octagon (`s = 4`, sibling full tiles).* Square `⟺` the two points in the other half differ in digit `3`, and the point in the cousin subtree
+  sits at `+n/8` clicks (not `−n/8`) from the orientation-`0` tile, i.e. its digit `4` equals digit `3` of that tile. That is `128` of `128`;
+  the other orientation is ramified at offset `4`. **This one needs a carry from digit `3` into digit `4`**: it is the §129 window of two
+  adjacent digits, and the orientation bit of M6 is what makes `+n/8` and `−n/8` differ.
+
+**Level `128`** `[T]` (claim 3; scratch samples `two128v.py`, `oct128.py`).
+- *The no-octagon rule generalises* to "full tiles split at digit `s ≥ 3`, both digit-`5` siblings half, last point outside the split
+  subtree". All `15` sampled sets of that shape are square (offset `−(n/2 − 4)`), covering `15` of the `16` sampled no-octagon square rows.
+- *The exception* is `[113, 177, 129, 193, 105, 77, 197]` (split digit `4`, offset `+4`, `excT = 132`). It carries the level-`64` octagon family's
+  tile pattern without an octagon.
+- *The octagon carry rule* is claimed at level `64`, lift `0` only. With random lifts at `128` it is not even necessary, and the lift-dependent
+  part is the §131 handedness cascade (peer: handedness bit plus an eighth-turn digit of the free points).
+
+**Reading** `[D]`.
+- *The tiling, in one sentence.* In binary the tiling is "forget the top two digits". Its tree is the 2-adic geometry of the problem. The
+  disk's nested frames are the archimedean shadow, ordered by distance to the hole.
+- *Accidents in binary.*
+  - Full tiles are the only source of deep accidents: they are the deepest siblings, and they fold onto antipodal pairs.
+  - The square class needs two full tiles plus a prescribed occupancy of the neighbouring tiles. Without an octagon that is a pure XOR (tree)
+    condition. With an octagon it needs one carry, the orientation.
+  - So the accidents are a digit-window phenomenon: one or two adjacent digits above the full tiles decide.
+
+The prize is not proved.
+
+---
+
+## M11. The tile tree as a 2-adic adder: building the tree bottom-up, sibling energies are added (the cross term is the carry of the counts) and leading digits are XOR'ed; the parity law is the root bit, and every cancellation is born at the bottom two digits `[P]` / `[T]` / `[D]` harness `o026lk`
+
+*The user's question: in the induction/recursion of the tiling as a binary tree, are sibling digits added or XOR'ed into the next level as we
+build the tree? Answer: both, and the two are exactly the two halves of binary addition. Depths add; leading bits XOR; when two leading bits
+cancel (`1 ⊕ 1 = 0`) a carry is born and climbs the tree. The excess of a certificate is how far it climbs.*
+
+**The recursion** `[P]` (claim 1). Order the chiral classes by a binary tree: the root splits at digit `2` (class mod `8`), and the deepest split,
+digit `M − 1`, separates the two classes of a tile (M10). A pair of points separates at exactly one node, its first different digit `s`, and pays
+`2^s`. So for a node `v` with children `l, r` and committee size `m`:
+
+`E(v, m) = min_j [E(l, j) + E(r, m − j) + 2^s·j(m − j)]`,  `N(v, m) = Σ_{minimising j} N(l, j)·N(r, m − j)`,
+
+and `E(root, 5) = E_min`, `N(root, 5)` is the number of cheapest committees.
+- *Energies combine by min-plus:* sibling depths are **added**.
+- *Counts combine by convolution, and modulo `2` by XOR of ANDs:* sibling leading bits are **XOR'ed**. This is Lucas's rule, restricted to the
+  cheapest splits.
+
+Checked against brute force on all `11,440` seven-point sets at level `64` (scratch `treeadd.py`; `200` in the harness).
+
+**The cross term is a carry** `[P]` (claim 2). `j_l·j_r = ((j_l + j_r)² − j_l² − j_r²)/2`, and `j_l j_r mod 2` is the AND of the two counts' lowest
+bits: the carry bit of adding the children's counts. So **the energy is the sum over the tree of the carries of the counts, each placed at its
+split digit `2^s`**. The floor is a carry count, which is why it is called the energy and why it is additive over the tree (the laminar form
+of §152).
+
+**The parity law is the root bit** `[T]` (claim 3). On all `11,440` sets at level `64` (lift `0`), floor excess `0 ⟺ N(root, 5)` odd: `3,584` odd, all
+at excess `0`; `7,856` even, all at excess `> 0`. The leading bit computed by XOR up the tree decides whether there is an accident at all.
+
+**Where the cancellation is born** `[T]` (claim 4; scratch `treebirth.py`). Descend from the root along the cheapest splits to the first node where
+two or more tied odd options XOR to `0`. It is always one of the bottom two digits:
+- **digit `M − 1` (inside a full tile):** the tile's two classes are interchangeable for the cheapest committees, `1 ⊕ 1 = 0`. This holds for
+  every set with two or three full tiles;
+- **digit `M − 2` (between two half sibling tiles):** the two siblings are interchangeable. This holds for every set without a full tile (all at
+  floor excess `16`);
+- either, for one full tile (excess `8` or `16`).
+
+The excess (`8 … 112`, always in bytes) is then how far the carry born there climbs before an odd contribution absorbs it.
+
+**Reading** `[D]`.
+- *Added or XOR'ed: both, as in binary addition.* Going up the tree, the depth of the parent is the sum of the children's depths plus the
+  carry of their counts at the split digit. The leading bit of the parent is the XOR of the children's leading bits. A cancellation is a
+  `1 ⊕ 1 = 0` of two interchangeable siblings; its carry is pushed up into the next digits.
+
+  The same pair of operations appears in the nested radicals: the signs are XORs of adjacent digits (the Gray code, discussion note H13.2),
+  while the angle is their sum with carries.
+- *Accidents are carries born at the leaves.* Every cancellation starts at the two deepest digits, where siblings are 2-adically closest.
+  That is either inside a full tile (a quarter-turn pair) or between sibling tiles (an eighth-turn pair of points). It then travels upward.
+  The square class (M10) is the case where the carry is not absorbed by the neighbouring tiles' occupancy for a turn or more.
+- *What the open lemmas say in these terms.* Lemmas (S) and (U), and bound (iii) of the fold plane, are all bounds on the length of a carry
+  chain that starts at the bottom of the tile tree. The carry's size at each step is set by the next digit of the cross units, a window of
+  one or two digits above the split, M10's carry from digit `3` into digit `4`. A proof would bound the chain by the number of tree levels the
+  carry can cross with every neighbouring subtree full. `[C]`
+
+The prize is not proved.
+
+---
+
+## M12. The accidents identified: tree accidents climb by the tree's own arithmetic, digit accidents are exactly the top quads `[T]` / `[D]` harness `o026ln`
+
+*The user's request: identify the accidents using the tree-adder framing of M11.*
+
+**The census** `[T]` (claim 1; scratch `accidents.py`, all `11,440` seven-class sets at level `64`, lift `0`). There are `7,856` accidents (floor excess
+`> 0`), exactly the sets whose root count of cheapest committees is even (M11). Every one is born at the bottom two digits of the tile tree. For
+each, compare three numbers:
+- the *first odd tier*: the least committee energy, above the floor, at which the tree's generating function
+  `F(v, m) = Σ_j F(l, j)·F(r, m − j)·q^{2^s j(m − j)}` has an odd count. This is what the tree's integer arithmetic predicts if every committee's
+  unit were `1`;
+- the *skeleton*: the class set's actual cancellation;
+- the *floor excess* itself (skeleton plus the lift part `u`).
+
+**Two kinds of accident** `[T]` (claims 2, 3).
+
+| kind | sets | what climbs | excess | lift part | where |
+|---|---|---|---|---|---|
+| **tree accident** | `6,480` (`82%`) | the tree's integer arithmetic: skeleton `=` first odd tier `=` excess | `8, 16, 24, 32` | `0` | every accident with `W ≤ 36`; `W = 40` below equality; `16` octagon sets |
+| **digit accident** | `1,376` (`18%`) | counts stay even up to a deep tier (`32` to `96`), but the skeleton is `32, 36` or `44` | `32 … 112` | `0 … 68` | exactly the top quads: all `512` `W = 40` equality sets and `864` of the `880` octagon sets |
+
+`[X]` (M13): the phrase "cut short by the second digit of the cross units" below is a misreading. Per §164 the top-quad skeleton is fixed by an exact
+characteristic-`2` parallelogram identity of boxcar widths, with no carry; the variable part of a digit accident is the lift part `u`, a bitmask (M13).
+
+- *Tree accidents.* A cancellation born at the leaves (two interchangeable siblings, `1 ⊕ 1 = 0`) climbs to the first tier where the number of
+  cheapest committees is odd, and stops there. It is computed by counting on the tile tree, needs no digit of any certificate, and does not
+  depend on the lifts. Examples: the pair-free sets (born between sibling tiles, excess `16`); one-pair sets (`8` or `16`); two-pair sets
+  without a top quad (`8, 16, 24`).
+- *Digit accidents.* With a top quad, two full tiles whose common ancestor is the cousin level (`W = 40`) or the sibling level (`W = 48`,
+  the octagon), the committee counts stay even for a long way: the tree alone would let the carry climb `32`–`96`. The actual carry is
+  stopped early by the *second digit of the cross units*, the quarter-turn chord's unit, which is M10's carry from digit `3` into digit `4`.
+  At `W = 40` it instead lands on the first odd tier and shifts it by `+4`. Only here does the lift part appear, the orientation of the
+  quarter-turn pairs (§§110, 131).
+- *The deep end is all digit accidents.* Every accident deeper than `32` at level `64` is a digit accident. So are the `388` square-class sets
+  (M7), the excess-`112` maximum of the §110 orbit, and all lift dependence.
+
+**Reading** `[D]`.
+- *What an accident is.* In the tree-adder picture an accident is a carry. It is born at the bottom of the tile tree, where two siblings
+  (the two classes of a full tile, or two sibling tiles) are interchangeable for the cheapest committees. It climbs while the counts above
+  stay even.
+  - When the climb is decided by the counts alone, the accident is a *tree accident*: shallow (`≤ 32` at level `64`), lift-free, and
+    computable.
+  - When two full tiles sit in a top quad, the counts stay even too long and the next digit of the units takes over. That is a *digit
+    accident*: the deep ones, the square class, the lift dependence.
+- *What a proof needs.* The tree accidents are a finite combinatorial statement about counts on a binary tree; their bound is the bound
+  on the first odd tier. The digit accidents need one more digit: the units of the cross chords between two full tiles of a top quad. That is
+  a two-digit window above the split, M10's carry, and lemmas (S) and (U) concentrate entirely there at level `64`. `[C]`
+
+The prize is not proved.
+
+---
+
+## M13. The digit accidents in binary: read in the top quad's frame, the depth is a bitmask, a base plus power-of-two steps switched by XORs of relative digits, and it is the lift part `u` that the bits set `[T]` / `[X]` / `[D]` harness `o026lo`
+
+*The user's request: study the digit accidents in binary, building the tree level by level, with the guess that accidents share a common
+bitmask whose digits give the depth. The guess holds, in the right coordinates.*
+
+**The coordinates** `[P]`. Raw digits of the exponents are not Galois-invariant, and their column parities decide nothing (checked: every
+parity cell of the raw digits `2…5` mixes depths). The digits of a *difference* `k − c` above its 2-adic valuation are invariant under `k ↦ ak`
+(`a ≡ 1 mod 4`). So the bits are read in the frame of the top quad: relative digits `j` of `k − c`, `c` a canonical point of the quad.
+
+**The rules** `[T]` (claims 1, 2; level `64`, lift `0`, all `896` two-pair digit accidents, no exception; scratch `colpar*.py`). Write `P_j` for the
+XOR over a set of points of relative digit `j`, and `d₄(r)` for relative digit `4` of the free point at relative residue `r mod 16`.
+- **Cousin top quads** (`W = 40`, skeleton `36`, `512` sets; frame `c` = the full tile from which the other sits at `+8 mod 32`):
+  `fe = 48 − 8·P₃`, `P₃` over all seven points. One column parity, digit `3`, switching a step of `2³`.
+- **Octagon top quads** (two pairs, skeleton `44`, `384` sets; frame `c₀` = the octagon point below `16`, the orientation-`0` pair at lift `0`), by
+  the residues of the three free points:
+
+| free residues mod `16` | depth `fe` |
+|---|---|
+| `(4, 4, 8)` | `64 − 16·P₄` (free points) |
+| `(8, 12, 12)` | `56 − 8·P₄` |
+| `(4, 8, 12)` | `48` if `d₄(8) = 1`, else `64 + 8·(d₄(12) ⊕ digit 2 of c₀)` |
+
+- Octagon sets with skeleton `32` have `fe = 32`; no bit enters. The three-pair orbit sets (`32`, `fe` up to `112`) depend on the lifts
+  (§§110, 131) and are not covered.
+
+**The bits set the lift part** `[T]`. Within each family the skeleton is constant (`36`, `44`), so the rules are rules for `u = fe − skeleton`, the
+lift part of lemma (U):
+- cousins: `u = 12 − 8P₃`;
+- octagons: `u = 20 − 16P₄`, `u = 12 − 8P₄`, or `u = 4` / `20 + 8(d₄(12) ⊕ c₀₂)`.
+
+Every value is `4 + 8·(bitmask)`, the alignment law (`u ≡ 4 mod 8` on skeletons `≡ 4 mod 8`, §113). **Lemma (U) at level `64`, lift `0`, for two
+pairs, is a bitmask law.** The bound `u ≤ 4 + n` is far from tight there: `u ≤ 28`.
+
+**Correction to M12** `[X]`. M12's reading said the top-quad skeleton is "cut short by the second digit of the cross units". The characteristic-`2`
+lane (§164, `31a4c010`) shows no carry is involved at the skeleton: the cut is an exact parallelogram identity among the boxcar widths, with
+skeleton `∈ {2Q, 3Q − 1, 3Q − 2d₁}` (`32, 44, 36` at `64`). The `C(n/2, n/4)` carry sits one digit further and, by §165, the committee sum never
+reaches it. So the digit accidents split into two parts:
+- a skeleton fixed by that identity, constant within a family;
+- a lift part `u` fixed by the bitmasks above.
+
+**Reading** `[D]`.
+- *Your guess, made precise.* Build the tree level by level from the top quad. The depth of a digit accident is a base plus power-of-two
+  steps, each step switched by the XOR of one or two relative digits: a common bitmask in the quad's frame.
+- *Digits as depths.* In three of the five rules the switching digit `j` carries exactly `2^j` of depth (digit `3` → `8`; digit `4` → `16` twice).
+  In the other two a digit-`4` bit switches a step of `8`. So "digits as the depth" holds up to one octave.
+- *Which digits.*
+  - For cousins it is the column parity of the digit just above the quad's split (digit `3`, the split of the two full tiles): every point
+    votes.
+  - For octagons it is digit `4`, the octagon's own split. There the vote is either a column parity (shapes `(4, 4, 8)`, `(8, 12, 12)`) or the
+    digit of a single free point, XOR'ed with the octagon's class mod `8` (shape `(4, 8, 12)`, M2's orientation rule in bits).
+
+The prize is not proved.
+
+---
+
+## M14. The configuration as a cellular automaton: the tree adder is a radix-2 butterfly on the row of classes, its parity layer computes the parity law, and the depth bits of the digit accidents are the second layer of the Walsh–Hadamard butterfly `[P]` / `[T]` / `[D]` harness `o026lr`
+
+*The user's request: explore as a cellular automaton. §45 read the fold as an automaton on the certificate's digit row (rule `60` the shift,
+rule `90` the real coordinate, the fold a decimated rule `60`, carries as layers, "an accident is a row that looks already folded"). This
+section runs the automaton on the configuration itself, the tile tree of M10–M13.*
+
+**Intuition.** Lay the chiral classes in a row in their natural order, one cell per class, and mark the occupied cells. The tile tree of M10
+combines a class with its quarter-turn partner, half a row away; then cells a quarter row apart; and so on down to neighbours. That is the
+wiring of a radix-2 FFT (decimation in frequency). So the tree adder of M11 is a cellular automaton with a butterfly neighbourhood: at each
+stage the row halves, two cells merge into one, depths add and parities XOR. The same wiring with plain `±1` arithmetic is the
+Walsh–Hadamard transform. Its first layer (the parity of each coefficient) is always the parity of the number of points. Its second layer
+(the coefficient mod `4`) is exactly the bit that M13 found switching the depth of a digit accident. `[D]`
+
+**The butterfly is the tree** `[P]` (claim 1). Cell `i` holds class `1 + 4i`, `i < L = n/4`. Stage `t` pairs cells `i` and `i + L/2^t` inside blocks of size
+`L/2^{t−1}`; these differ exactly in digit `M − t` of the class.
+- So stage `1` merges a tile's two classes (digit `M − 1`), and the last stage reaches the root (digit `2`, the class mod `8`).
+- The cell state is `(E(v, m), N(v, m))` for committee sizes `m = 0 … 5`, combined by M11's rule (min-plus with cross term `2^{digit}·j(m − j)`, count
+  convolution).
+
+The root's parity bit is the parity law. Checked against the tree recursion on `300` random sets and the parity law on `400` census rows.
+
+**Space-time diagrams of the parity layer** `[T]` (claim 2; state `= N(v, m) mod 2` for `m = 0 … 5`, level `64`). At stage `1`:
+- a full tile is `101000`, the `0` at `m = 1` being its two interchangeable classes, M11's XOR cancellation born at the leaves;
+- a half tile is `110000`;
+- an empty one is `100000`.
+
+```
+[1, 5, 9, 17, 25, 49, 57]  (square seed, floor excess 40)      [1, 13, 41, 57, 85, 101, 117]  (excess 0)
+ digit 5: 110000 110000 110000 100000 101000 100000 101000 100000    110000 110000 110000 110000 100000 101000 110000 100000
+ digit 4: 110100 110000 110100 100000                                 110000 110100 101000 110000
+ digit 3: 101000 110000                                               110100 101010
+ digit 2: 110100   (root: count 4, even -> accident)                  110101   (root: count 7, odd -> excess 0)
+```
+
+**The second layer is Walsh** `[P]`/`[T]` (claim 3). For a frame point `c` and a digit `j`, put `W_j(c) = Σ_k (−1)^{digit j of (k − c)}`, a Walsh–Hadamard
+(square-wave) coefficient of the occupancy row.
+- *First layer.* With seven points `W_j(c)` is odd: its first binary digit is the parity of `|S|`, the same for every configuration.
+- *Second layer.* M13's bit is its second digit, `P_j(c) = ((7 − W_j(c))/2) mod 2`. The cousin top quads' law `fe = 48 − 8P₃` reads:
+  `W₈(c) ≡ 3 mod 4 ⟹ fe = 48`, `W₈(c) ≡ 1 mod 4 ⟹ fe = 40` (`512` of `512`).
+
+The Walsh–Hadamard transform is the integer XOR-butterfly on the same row, so **the depth bit of a digit accident is a second-layer output of the
+second automaton**. This is §45's "one layer sees only pairing, the automaton needs two layers to see a rotation", now on the configuration:
+the lift part `u` is the rotation, and it lives in the second layer.
+
+**Reading** `[D]`.
+- *Two automata on one row, both FFTs.* The configuration's occupancy row is fed to two radix-2 butterfly automata with the same wiring:
+  - *the adder:* min-plus on depths, XOR of ANDs on parities. It computes the floor and decides whether there is an accident (its root bit)
+    and where the cancellation is born (stage `1` or `2`).
+  - *the Walsh butterfly:* `±1` sums. Its second layer carries the bits that set the lift part of a digit accident.
+
+  The tree accidents of M12 are outputs of the first automaton alone; the digit accidents need the second.
+- *Why an FFT.* The tile tree is the dyadic tree of the clock, so its natural evaluation order is the radix-2 decimation: the same reason
+  the certificate's own depth is computed by a butterfly (fold calculus I, §45). The configuration and the certificate are processed by the
+  same network, one on the points and one on the digits of the result.
+- *What a proof would look like here.* Bounding the depth of every accident means bounding how far a zero born at stage `1` or `2` of the
+  adder can propagate before an odd count stops it, and how many second-layer Walsh bits can switch on together. Both are statements
+  about a fixed finite network per level. The adder's stage count and the Walsh layer count grow with the level, and their interaction
+  across levels (the dilations of M4–M5) is the uniformity question. `[C]`
+
+The prize is not proved.
