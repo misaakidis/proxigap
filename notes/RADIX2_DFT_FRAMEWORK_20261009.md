@@ -8721,5 +8721,44 @@ The five-point lemma prices every term. What is left of (ET):
 
 The prize is not proved.
 
+**Addendum: what the cube law (§188) and the seed square (§189) do to claim 3, a correction, and the two caps on an even tie** `[X]` / `[P]` / `[T]` / `[D]`.
+
+*The correction* `[X]`. Claim 3 inferred `τ ≤ Σ_{s∈bits k}(2·move_s − 4)` for every tie set from the identity of claim 1. That inference is not valid in general (proxigap-0f). Two things break it:
+- **(i) Phantom corners.** The expansion `Σ_t U_t·Δ^{(k)}φ(t)` evaluates `φ` at positions outside `T`. Some of those are not cheapest, and some are absent: a pair that would collide with a single's class. Their terms can be shallower than the tie and must cancel among themselves, so the lead of the sum is not read off term by term.
+- **(ii) Equal costs at different base points.** Cube sums at different base points can have equal cost and cancel each other.
+
+Claim 1 (the algebra) and claim 2 (the data) stand. Claim 3 is replaced by the following.
+
+*What is proved, given the square lemma* `[P]` / `[T]`.
+- §188 states the cube law for **tied** cubes, cubes whose corners are all cheapest openings, with arbitrary additive moves `d_i`. Such a cube sums at exactly `e + Σ_i f(v₂(d_i))`, where `f_s` is uniform on parallel edges and at most `2·move − 4`.
+  - This holds on every tied cube through `256` (`29 028` squares, `5 940` three-cubes, `420` four-cubes; `3 006` product cubes for openings with two pairs).
+  - It reduces to one lemma, `ord(K − 1) > f_a + f_b` for squares. That lemma is sharp (margin exactly `1` on `7 044` squares) and open.
+- So **for a tie set that is a tied cube** the bound of claim 3 holds as stated, uniformly in `N`.
+- A cube with two moves at the same digit is a carry in position space: `(1 + z^{2^s})² = 1 + z^{2^{s+1}}`. Its cost is that of one move at the next digit. This is why the order `k` of claim 1 is the canonical normal form: the binary adder of the fold, read on the positions.
+
+*General tie sets* `[C]`. An even tie set is always a disjoint union of tied `1`-cubes (any two of its elements), so it resolves in rounds (§188's rule). The conjecture that the lead lands at `e + cost(k)` whenever the increments are uniform (claim 3 for every `T`) is now open. Its uniform form, `τ < n` for openings with one pair and `τ < 2n` for openings with two pairs, needs (i) and (ii) controlled. The data are consistent with it (claim 2 and §188).
+
+*An independent cap* `[T]` (proxigap-88, §189). For seven-point seeds the exact split is `G(S) = O_a + O_b + M`:
+- `M` is the second difference on the cube of pairs (§187 addendum), with `v(M) = 2n + 28 + 2dl + 2d`;
+- `M` is lift-independent;
+- `v(G) = min(v(O_a + O_b), v(M))` whenever the two differ.
+
+So an even tie can cancel at most down to the mixed term:
+
+`birth excess ≤ min(τ, μ)`,   `μ = n/2 + 3dl + 2d − E(folded)`.
+
+`μ` is a five-point quantity; its maximum is `56`, `152` and `312` at `64`, `128` and `256`, that is `≤ 5n/4 − 8`. The two caps are independent:
+- `τ` comes from the openings' differences (characteristic `2`, the cube law);
+- `μ` comes from the first mixed difference, a lift-independent square.
+
+The remaining risks are:
+- ties between the openings' sum and `M` (`12` of `1 000` at `64`, `2` of `200` at `128`; third order, proxigap-88's next item, the seed case of (O-nv));
+- the carries on folded top quads;
+- a proof of `μ ≤ 5n/4 − 8`.
+
+*For the chain* (§178 addendum, the (ET) row). At seven-point seeds, (ET) holds with `κn + c ≤ 5n/4 − 8` given three things: the five-point inequality for `μ`, no ties between the openings and `M`, and the transfer of §189 claim 2. Since `M` is lift-independent, this cap also bounds the orientation term there, whatever the lift. For general `N` the analogue of `M` is the set of differences `D_I` with `|I| = i₀ + 1` in §187's identity, which are squares in characteristic `2` (§§175, 183–185). Their sum can itself tie, which is the general form of the third-order risk.
+
+The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*

@@ -20,10 +20,11 @@ Claims.
       2 move - 4 or in between, the landings S, 2S - 1, 2S - 2d1 of sections 164, 172 in ticks.  Eleven points at 64, the four-way tie of
       pairs 1, 9, 17, 25: k = 6, moves 8 and 16, tau = 28 = 12 + 16, the cube law of section 188.  (Nine points at 64 with k = 4 also
       show tau = 8, where the third opening is cheaper than the tie's landing and takes over.)  Named rows re-checked.
-  (3) [D] Uniformity.  Given the cube law (a cube with moves at distinct digits costs the sum of its one-step increments, each at most
-      2 move - 4), tau <= sum_(s in bits k) (2^(s+3) - 4) < 8k <= n - 8 for one-pair openings, whatever N and p: the digits of k are
-      distinct, so the moves form a geometric series below the pair modulus.  For two-pair openings (one single) the tie polynomial has
-      two variables and the same count gives tau < 2n.
+  (3) [D] for tied cubes / [X] as stated for every tie set (section 190 addendum).  Given the cube law of section 188 (a tied cube sums at
+      the sum of its one-step increments, each at most 2 move - 4), a tie set that is a tied cube has tau <= sum_(s in bits k)
+      (2^(s+3) - 4) < 8k <= n - 8 for one-pair openings, whatever N and p.  For an arbitrary tie set the inference from claim 1 fails: the
+      expansion uses phantom corners outside T, and cube sums of equal cost at different base points can cancel; the general bound is
+      [C].
   (4) [D] With section 182 (the survivors are P_X mod (1 + t)^m) the combinatorial skeleton of the core statement is read from
       (1 + t)-adic expansions over F_2: the survivors from the reduction of the configuration, the lead of a tie from the order of the tie set.
 Runtime: about 2 s.  The prize is not proved.
