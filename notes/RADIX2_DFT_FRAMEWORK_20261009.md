@@ -9926,5 +9926,78 @@ core's configurations at the horizon are the full houses of the chiral classes, 
 is the certificate: a subset sum of roots of unity on the pencil side, the Wronskian pairing of §25 on the core side, and §206 identifies the
 latter as the even channel of the same butterfly. The prize is not proved.
 
+## 208. The digit mechanism in linear algebra: the mod-2 certificate is the sum of all 5 × 5 minors of the harmonic matrix, its square is a 5 × 5 Gram determinant of moments, its depth is the Smith form of that Gram matrix, and the excess is the two radii of the alternating second-moment form `[P]` / `[T]` / `[D]` harness `o026nv`
+
+*The user asked whether the general binary/digit mechanism is visible, and to use linear algebra. It is, and in characteristic `2` it is exact.
+The objects are §14's: the `N × 5` harmonic matrix `H` with rows `h(x_s) = (1/x, 1/c, x, c, 1)` at the points, `c = x² + x^{−2}` (modulo `2`, `c = η²`,
+`η = x + 1/x`), over the DVR `F₂[[π]]`, `x = 1 + π`. All computations are bit operations: `x^k = Π_{bits of k}(1 + π^{2^i})`, elimination over
+`F₂[[π]]` with a unit inverse `u^{−1} = u^{2^m − 1}`.* `[D]`
+
+**The certificate is the sum of all maximal minors** `[P]` (claim 1). §204's closed form is a sum over ordered four-tuples of distinct points of
+`x_a^{−1}η_a²·η_c³·η_d⁴·Π_{rest}η_e²`. A sum over injective assignments of four functions to four points is a sum of `4 × 4` permanents, and in
+characteristic `2` a permanent is a determinant; adding the all-ones row and expanding along it costs the odd factor `N − 4`. Hence, for odd `N`,
+
+**`Ψ̄_N = e_N²·Σ_{|S| = 5} det H_S = Σ_{|S| = 5} det(M_S)·Π_{s ∉ S}η_s²`,  `M = diag(c)·H`,**
+
+the sum of all `5 × 5` minors of the harmonic matrix, spectators weighted by `η²`; equivalently `Ψ̄_N/e_N²` is the coefficient of `e₁e₂e₃e₄` in
+`Π_s(1 + e₁/x_s + e₂/c_s + e₃η_s + e₄c_s)` with `e_i² = 0`, the top form of the product over points of `(1 + the point's harmonic vector)`.
+Checked against §204's form along rays, `N = 5, 7, 9`.
+
+**Every Pfaffian weight is 1 modulo 2** `[P]` (claim 2). §14 expands the certificate as `Σ_S det(V_S)·Pf(K_{S^c})` with the Cauchy kernel
+`K_{ab} = (x_a − x_b)/(x_a + x_b)`. Modulo `2`, `K_{ab} = 1` for every pair, and the Pfaffian of the all-ones skew matrix of even size is the number
+of perfect matchings of the complete graph, `(2m − 1)!!`, odd. So on the Lucas layer the Cauchy kernel is the complete graph and the expansion
+is the plain sum of minors of claim 1; the kernel's digits are carried entirely by the turns (Kummer), not by the positions.
+
+**One committee: the depth is the digit-by-digit corank** `[P]` (claim 3). Over a DVR the order of a determinant is the sum of the elementary
+divisors, and `#{i : e_i > j}` is the corank of the matrix modulo `π^{j+1}`. For five points the elementary divisors of `M_S` are computed by
+elimination and sum to `20 + E(S)` on every set; a typical profile is `(0, 8, 16, 20, 40)` at `E = 64`, `(0, 8, 24, 28, 64)` at `E = 104`,
+`(0, 8, 16, 28, 88)` at `E = 120`: the five harmonics become distinguishable on the five points one at a time at those precisions, and the depth
+is the area under the corank staircase.
+
+**The whole configuration: floor as a Smith form, excess as collective** `[T]` (claim 4). For the `N × 5` matrix `M` the fifth determinantal divisor
+is `D₅(M) = min_S ord det M_S = 20 + E_min`, the cheapest committee realising the gcd of the minors; so the floor `j₀ ≥ 4N + E_min` is
+`D₅(M) + 4(N − 5)`. The Smith form of `M` is `(0, 8, 16, 20, 40)` on every configuration with `E_min = 64` tested (seven points at `64` and
+`128`, the `31`-point full house at `128`) and does not see the excess (`16, 0, 72, 208` on those): the excess is the extra vanishing of the
+specific sum of minors, not of any minor.
+
+**The square of the certificate is a Gram determinant** `[P]` (claim 5). In characteristic `2` a sum squares termwise, so by Cauchy–Binet
+
+**`(Σ_S det H_S)² = Σ_S (det H_S)² = det(HᵀH)`,  hence  `Ψ̄_N² = e_N⁴·det G`,  `G_{ij} = Σ_s h_i(x_s)h_j(x_s)`:**
+
+the `5 × 5` Gram matrix of the five harmonics on the configuration, whose entries are power sums of the points (the syndromes of Diamantane,
+in the letters `x^{±1}`, `c^{±1}`). Therefore, with `e₁ ≤ … ≤ e₅` the elementary divisors of `G` over `F₂((π))`,
+
+**`2(j₀ − 4N) = e₁ + e₂ + e₃ + e₄ + e₅`.**
+
+The whole carry-free order, excess included, is the Smith form of one `5 × 5` moment matrix. Exact on `N = 5, 7, 9` at `64` and `128`, and on the
+excess `16`, `72` and `208` configurations: the divisors are `(−8, 16, 16, 52, 52)` at `E = 64` with excess `0`, `(−8, 32, 32, 52, 52)` with excess
+`16`, `(−8, 16, 16, 124, 124)` with excess `72`, and `(−8, 128, 128, 148, 148)` for the `31`-point full house with excess `208`.
+
+**The two radii** `[P]` / `[T]` (claim 6). The divisors pair up because `G = mmᵀ + A`: `m_i = Σ_s h_i(x_s)` are the first moments (`G_{ii} = m_i²`
+in characteristic `2`, and `m₅ = N` is a unit), and `A_{ij} = Σ_{s<t}(h_i(s)h_j(t) + h_i(t)h_j(s))`, the sum over pairs of points of `h(s) ∧ h(t)`, is
+alternating. An alternating `5 × 5` form has a kernel line `κ`, `κ_i = Pf(A_{î})`, and `det(A + mmᵀ) = ⟨m, κ⟩²`, so
+
+**`Ψ̄_N = e_N²·Σ_i m_i·Pf(A_{î})`:**
+
+the certificate modulo `2` is the pairing of the first-moment vector with the Pfaffian kernel of the second-moment form. `A` has elementary
+divisors `(a, a, b, b)`, two radii, the `π`-adic precisions at which the configuration's pairwise wedge products first span a plane and then a
+four-space in harmonic space; the moment term lifts the lower pair by `4` and supplies the unit divisor that cancels the pole of order `8` of the
+hole harmonic `1/c`. On every configuration tested
+
+**`j₀ = 4N + a + b`,**
+
+for five points `a + b = E` exactly (the energy splits into two radii, `a ∈ {12, 20, 28, 36, 60, …}`), and for every `N` the smaller radius is the first
+Pell coordinate: `a = ord q̄₁ − (2N + 4)`. The excess is therefore `(a + b) − E_min`: how far the two radii of the configuration's second-moment
+form exceed those of its cheapest committee. On the full house at `128`, `(a, b) = (124, 148)` against `E_min = 64`.
+
+**Reading** `[D]`. The binary mechanism in one sentence: the certificate's carry-free depth is the sum of the two precisions at which the error set's
+second moments, read in the five harmonics, acquire rank `2` and rank `4`, plus `4N`. The floor is the tree (collisions of points force low rank), the
+excess is any further alignment of the moments (the harmonics staying dependent on the configuration one digit longer than the collisions
+force), and the fold acts on the moment matrix by Frobenius. In FRI terms: the Gram matrix is the matrix of syndromes of the error set in the
+five directions pencil, code and hole; a bad challenge at depth is a near-singular Gram matrix. The turns (Kummer, the true certificate beyond
+one turn) are not in this picture: there `G` must be replaced by the Pell pairing of §25 and the Cauchy kernel reappears.
+
+The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
