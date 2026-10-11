@@ -9775,5 +9775,96 @@ violates it at the non-dyadic level `m = 112` while keeping it at the dyadic fol
 
 The prize is not proved.
 
+## 206. FRI and AIR as waves: the fold is one butterfly stage with the twiddle replaced by the challenge, the error tree and its waterline, bad challenges as Cayley phases, the cosine line, and the certificate as the even channel of the same butterfly `[P]` / `[T]` / `[D]` harness `o026nt`
+
+*At the user's request: explore the repository's FRI/AIR in bits, run it, and write the mechanism in the modular trigonometry of the fold
+calculus. The reference code is `rust/crystalline` (FRI tower, AIR with DEEP/OOD point) over BabyBear and Goldilocks; the toy is the
+same fold over `F_65537` where every challenge can be enumerated. M29 did the first pass (positions, bad challenges of merged classes); this
+section adds the frequency side, the trigonometric form, the real runs, and the identification of the certificate with the butterfly.*
+
+**The fold, read as a wave** `[P]` (claim 1). The prover holds a word `f` on the smooth domain `μ_m = ⟨ω⟩ ⊂ F_p`, i.e. a signal sampled at `m`
+equispaced phases `θ_i = 2πi/m` (modular: `x_i = ω^i`). A codeword is a band-limited signal, frequencies `0, …, k − 1`. The fold of
+`rust/crystalline/src/fri.rs`,
+
+`f′(x²) = (f(x) + f(−x))/2 + γ·(f(x) − f(−x))/(2x)`,
+
+is one radix-2 decimation-in-frequency butterfly whose twiddle `x` has been replaced by the constant challenge `γ`: in the frequency basis
+`f = Σ a_j x^j`, exactly **`a′_j = a_{2j} + γ·a_{2j+1}`**. The half-turn `σ: x ↦ −x` splits every signal into its even and odd overtones; the
+fold keeps the even part, rotates the odd part by the phase `γ` (in place of the carrier `x`), and resamples at the doubled angle `x²`.
+So the band edge halves with the domain (degree `< m/8` folds to degree `< m/16`) and the rate is conserved. Exact over `F_65537` on random
+words at `m = 64, 32, 16`.
+
+**Positions, the tree, the waterline** `[P]` (claim 2; M28–M29 in frequency and position at once). An error at index `i` lands at `i mod m/2`;
+the two points `x, −x` of a half-turn pair (indices `i`, `i + m/2`) merge. Two survivors branch where their parents did: the tree `v₂(i − j)`
+of an error set is invariant below the waterline `log₂ m − 1`, and the classes merged at a layer are exactly the survivors' chords at the
+waterline. On the §110 pattern `(1, 5, 9, 17, 33, 37, 49)` over `F_65537`, `n = 64`, degree `< 8`: tree `{2: 10, 3: 4, 4: 4, 5: 3}`; the
+positions fold `→ (1, 5, 9, 17) → (1, 5, 9) → (1, 5)`, three pairs merging at the first fold, one at the second, one at the third, which is
+the orbit's `k mod m` chain of M28 read on a prover's layers. The error's spectrum is white at every layer (all `v₂` shells of the frequency
+axis occupied: `32, 16, 8, 4, 2, 1` at `m = 64`) while the codeword's band edge drops `8 → 4 → 2`.
+
+**Bad challenges are Cayley phases** `[P]` (claim 3). At a merged class the folded error is `A + γB` with `A = (e(x) + e(−x))/2` and
+`B = (e(x) − e(−x))/(2x)`, so exactly one challenge erases it:
+
+**`γ* = −x·(1 + ρ)/(1 − ρ)`, `ρ = e(−x)/e(x)`,**
+
+the Cayley transform of the pair's half-turn ratio, carried by the position. A lone error (`ρ = 0`) is erased only by `γ* = −x`, the
+negative of its own carrier; equal values (`ρ = 1`) can never be erased, opposite values (`ρ = −1`) only by `γ = 0`. Exhaustively over all
+`65537` challenges, the class `{1, 33}` is erased by its one phase and the lone point `9` by `−ω⁹` and by nothing else; on `300` random
+challenges the erased classes are exactly those whose phase was hit. Real numbers: at the first fold of the §110 pattern the four classes have
+phases `514, 31801, 54106, 63139`; planting `γ = 31801` erases `{1, 33}` and leaves `(5, 9, 17)`. On the generic set `(1, 13, 21, 37, 41, 53, 57)`
+the six phases are `510, 2040, 23880, 32896, 57313, 65023`, the small ones being `−x` for lone errors at carriers `x = ±2^j` (`2` has order `32`
+in `F_65537`). This is the whole first-order mechanism of a proximity gap: **a far word folds to a close one only when the challenge equals
+the Cayley phase of one of its merged pairs**, so the bad set at one fold has at most as many points as the error set has classes, and
+after `r` folds a word is erased only if its survivors are few enough to be hit by `r` phases (M29's "at most two lone positions").
+
+**The cosine line** `[P]` (claim 4). With `η = x + 1/x` (reflection cosine) and `y = x − 1/x` (reflection sine) the half-turn negates both,
+and the doubled angle satisfies `η(x²) = η² − 2 = y² + 2`: the fold on the cosine line is `c ↦ c² − 2`, the Chebyshev map of §205. A word
+`g(η)` folds to `g_e(η(x²)) + γ·g_o/x`, its even part in `η` evaluated at the next cosine plus `γ` times its odd part de-rotated by the carrier.
+So the modular trigonometry of the fold calculus is the FRI fold restricted to reflection-symmetric words, and the reflection symmetry
+is broken by `γ ≠ 0` (the odd part is divided by `x`, not by `η`): the chain of the certificate lives on the cosine line because its
+parameter has been eliminated.
+
+**The certificate is the even channel of the same butterfly** `[P]` (claim 5). §25's identity reads, with `z = q₂·τq₁` the Pell product
+against its quarter-turn: `G = (even channel of z) + 2(N − 1)·q₁·τq₁` and the anti-certificate is the odd channel, `q₂τq₁ − τq₂q₁`.
+Checked on `Cyc(32)` for five and seven points. So **the certificate is the fold at `γ = 0` of the Pell product's pair and the
+anti-certificate its fold at `γ = ∞`**, and the Cayley phase of that pair is `−x·G/anti` up to the constant term: `G = 0` says the pair
+is erased by the pure even fold, and the 2-adic depth of `G` is how close the pair's phase is to `0`. In the prize's own words
+(DISCUSSION §14): the pencil `ϱ₀ + γϱ₁` is the fold line, a close codeword with error set `E` is a point of the line in `C ⊕ C_E`, and the
+certificate is the resultant that eliminates `γ`. The 2-adic chain of §§200–205 is this butterfly tower read at the ramified prime, where the
+carriers `x` collapse onto `1` and the whole tower sits in one disk.
+
+**The real runs** `[T]`.
+- `cargo run --release -p crystalline --bin crystalline-demo`: Goldilocks, rate `1/8`, `32` queries: `log n = 16` proves in `270` ms,
+  verifies in `7.7` ms, `274 272` bytes; `log n = 20` in `4.1` s / `12.7` ms / `428 256` bytes; a codeword corrupted at `4096` sites is rejected.
+- `cargo run --release -p crystalline --bin heatmap -- <dir> 10` (BabyBear, `n = 1024`, degree `< 128`): the honest word occupies the
+  frequency shells `v₂(r) = 0, 1, …, 6` with `64, 32, 16, 8, 4, 2, 1` lit lines (the band `r < 128` sorted by `2`-adic valuation) and after one
+  fold `32, 16, …, 1`; the corrupted word (`64` random sites) lights every shell fully, `512, 256, …`; the condensate word (the honest word
+  plus the indicator of one full coset of `μ_128`) adds energy only in the shells `r ≡ 0 mod 128` (`4 + 2 + 1 + 1` lines, energies `0.356`,
+  `0.000626`, `0.0156`, …), and **those four numbers reappear unchanged one shell lower at every layer**: a coset of `μ_{m/8}` folds to a
+  coset of `μ_{m/16}` with the same amplitudes. The condensate is the fold-invariant wave, the harmonic comb that the syndrome cannot see
+  (Diamantane's systematic absence) and the fold cannot erase: in the chain's language, the pattern all of whose chords are at the top
+  of the tree.
+- The AIR (`rust/crystalline/src/air.rs`): a multiply–accumulate trace on `μ_L`, three columns, transition `S(gx) − S(x) − A(x)B(x)` on
+  `H ∖ {g^{L−1}}`, two boundary rows, one out-of-domain point `z` drawn by Fiat–Shamir, DEEP quotients `(U(x) − U(z))/(x − z)` batched into
+  one word and folded by the identical rule; `cargo test --release -p crystalline -- air::tests` passes `honest_*`, the tampered-column,
+  tampered-path, tampered-OOD and wrong-claim rejections, and the Freivalds matvec/matmul tilings. In wave terms the constraint quotient is
+  the statement that the composition word has no energy at the trace lattice's own harmonics (`x^L − 1` divides it), and the DEEP quotient
+  moves the check to a phase `z` off the sampling lattice, where a wrong value shows as a pole, i.e. as full-band energy.
+
+**The mechanism, in one paragraph** `[D]`. A FRI is a tower of butterflies with random twiddles. An honest word is a band-limited wave and
+stays one, its band and its sampling lattice halving together. An error pattern is a set of carriers; the fold merges antipodal carriers
+and lowers the waterline of a tree it never changes. A merged pair disappears only at its Cayley phase, so the bad challenges of a word are
+the Cayley phases of its surviving pairs, finitely many per fold, and a proximity gap is the statement that these phases are few and
+generic. The prize's certificate is the resultant of this phase condition on a symmetric pencil, computed at the deep hole in cosine and
+sine letters; its 2-adic chain is the same tower seen at the prime where all carriers collapse. What the chain has to show, "no fold point
+is a zero of `P̃_k`" (§205), is in these words: **along the symmetric pencil no error pattern of the prize's shape ever has its Cayley phase
+exactly at the twiddle the pencil uses.**
+
+**Open** `[D]`. The second-order question, how the phases of different pairs align (two pairs erased by one challenge, the lane's "deep even
+ties"), is the campaign's (ET)/(W*) in this language and is not touched here. The identification of claim 5 is at the level of one pair;
+the certificate of `N` points is the pairing of two Pell vectors, and its depth beyond one turn is not a single Cayley phase.
+
+The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
