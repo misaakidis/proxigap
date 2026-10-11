@@ -7185,5 +7185,24 @@ two right angles of the configuration interlaced at an eighth turn. The lift par
 is exactly what the fold erases. A proof of (U) for two-pair seeds is therefore a statement about a single bit flip. A proof of (S) is the
 `3n/4 − 4` law, the square-wave order of the top quad minus four. The prize is not proved.
 
+## 162. The lift law: a lift is a top-bit flip, the lift term vanishes off equality in the square-wave law, and at equality it is one parity bit of the top quad (the sign of its product) times a bounded jump `[P]` / `[T]` / `[C]` harness `o026ky`
+
+**Lifts in binary.** A lift `k ↦ k + n` flips the top bit of the exponent at level `2n` and multiplies the point by `x^n = −1`. In the carry-free model it is `x^k ↦ x^k(1 + π^n)`, invisible below one turn. That is why the skeleton (lemma (S)) is lift-blind and the lift term `u = excess − skeleton` (lemma (U)) lives one Witt level higher. Lifting all points at once changes nothing: `G(ix) = −G(x)` (§147) gives `G(−x) = G(x)`. So only the `64` lift patterns modulo the global flip matter, and the Galois group preserves them (claim 1).
+
+**Off equality there is no lift term** `[T]` (claim 2). On every class set with skeleton `≠ W − 4` (the square-wave law of §156 not at equality), `u = 0` for every lift. This is exhaustive at level `64` in the scratch census `adj_census.py` (all `11 440` class sets × `128` lifts) and re-checked on `100` Galois orbits. So the alignment law of §113 (`u = 0` iff the skeleton is byte-aligned) is the statement "lifts act only at equality", since equality is exactly skeleton `≡ 4 mod 8` (§158).
+
+**At equality the lift term is a parity bit times a jump** `[T]` (claim 3; the `60` Galois orbits of the `960` equality class sets at `64`, all lifts).
+- *The `{3, 5}` quad* (`W = 40`, skeleton `36`): `u` is lift-independent, `4` on `256` class sets and `12` on `256`.
+- *The octagon* (`W = 48`, skeleton `44`, `432` class sets): `u = 4 + 8t` when the parity of the four quad lift bits equals a bit `ε(A)` of the class set, and `u = 4` otherwise. Here `t ∈ {1, 2, 3}` (on `96`, `192`, `144` class sets), and the lifts of the three singles do not matter. The parity of the quad's lift bits is the top bit of its exponent sum, i.e. the sign of the product `x_p x_q x_r x_s` of its four points. **The lift term switches on the sign of the top quad's product.**
+- *The three-pair orbit* `a·(1, 5, 9, 17, 33, 37, 49)` (`16` class sets, a third quarter-turn pair beside the octagon): the outside lifts enter, and `u ∈ {4, 36, 52, 60, 68}`, with maximum `68 = n + 4`, lemma (U)'s bound.
+
+This matches the rotation-zero anatomy of §150. The jump is a pair of rotation zeros approaching the configuration, and the sign of the quad's product decides whether they approach. It also matches the fold-plane census of the peer f6 (M7): every square-class set lies in the equality set, and inside it the tie offset decides.
+
+**Lemma (U) at level 64, restated** `[C]` for all levels. Lifts act only at equality in the square-wave law. There the lift term is `4` plus a jump `8t` switched by one bit, the sign of the top quad's product; `t ≤ 3` unless a third quarter-turn pair is present, and even then the jump stays within one turn. A proof would show:
+- the jump is the approach of a conjugate pair of rotation zeros, whose closeness is set by the quad's product sign (§150: closeness at most `n/2 + 4`);
+- a third quarter-turn pair can move the pair at most to `π_{n/4}√2`.
+
+The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
