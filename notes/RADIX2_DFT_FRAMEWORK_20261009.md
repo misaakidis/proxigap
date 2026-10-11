@@ -6293,6 +6293,98 @@ and the carry (§124 addendum).
 **Where the finite objects are.** `experiments/o026il … o026ki` (this session) and `o026ij … o026jt` (peer); scratch censuses in the session scratchpad are regenerable
 from the named scripts; the shape and lift tables at `64` are exhaustive, at `128` the peer's §131 will hold them. The prize is not proved.
 
+## 147. The rotation pencil: along its rotation circle the certificate is a polynomial of degree N in t⁴; the turns are a Gauss norm, the position is where N rotation zeros sit, and the octagon is the only source of the deepest accidents at 64 `[P]` / `[T]` / `[D]` harness `o026kj`
+
+**Intuition.** Turn the whole configuration rigidly by an angle `t`. The certificate becomes a trigonometric polynomial in `t`, and two
+symmetries pin its shape: a quarter turn flips its sign, and no point winds more than a bounded number of times. So it is `t^{−2N}` times a
+polynomial of degree `N` in `t⁴`, with **`N` rotation zeros**. In the `2`-adic metric the `N` zeros sit in a cluster next to the achiral base
+configuration `y = ζ^{−1}x` (one step back, exponents `≡ 0 mod 4`), and the chiral configuration is one chiral step away from the cluster.
+Each zero then contributes the same four ticks, and the overall size of the polynomial (its Gauss norm) carries the turns. **Depth = content
++ where the `N` zeros sit.** Accidents come in exactly two kinds:
+- the whole pencil is small: the content excess, which is byte-aligned;
+- a rotation zero moves: it wanders up to the configuration (the depth grows), or two zeros escape, one to `0` and one to `∞` (the depth
+  drops by a byte).
+
+The exact zeros of §132 are where the pencil vanishes identically, and seeds are its half-turn deformations. This is the peer's Weierstrass
+reading of the dilation towers (§148) seen from the rotation side, with `t = 1 + T`. `[D]`
+
+**The pencil** `[P]` (claim 1). For odd `N` the Pell coordinates `q₁, q₂` are *odd* functions of the alphabet: the element is `b + aJ`, and
+`∏(J + v) = (−1)^N σ(b + aJ)` with `σ: J ↦ −J`. The quarter turn sends the cosine alphabet to `iξ` and the sine alphabet to `−η`, so
+`G(ix) = −G(x)` and only total degrees `d ≡ 2 mod 4` occur. The formal degree of `G` in `x` is at most `2N + 2 ≡ 0 mod 4`, hence `|d| ≤ 2N` and
+
+`G(x t) = t^{−2N} P_x(t⁴),   deg P_x ≤ N,   P_x(1) = G(x)`,
+
+with the coefficients of `P_x` the homogeneous components of the universal polynomial at `x`. Checked exactly, by the DFT over all clock
+rotations, for `N = 5, 7, 9` at level `32` and `N = 7` at `64`.
+
+**Content and Weierstrass degree** `[P]` (claim 2). Let `μ = min_j v(c_j)` over the coefficients of the pencil, and let `P̄ ∈ F₂[s]` be the
+residue of `P/π^μ`. Since `(1 + T)⁴ − 1 ≡ T⁴ mod π`, the series `g(T)` of the dilation tower has Weierstrass degree
+
+`λ = 4·ord_{s=1} P̄ ≤ 4N`,
+
+with equality iff `P̄ = (s + 1)^N`, whose coefficient patterns are `110011` (`N = 5`), `11111111` (`N = 7`) and `1100000011` (`N = 9`). This proves
+the bound `λ ≤ 4N` behind the peer's `λ = 4N` (§148) and reduces equality to a residue statement. The content is a **Gauss norm**:
+`μ = v(G(ωx))` for any odd-order root of unity `ω` with `P̄(ω⁴) ≠ 0`, for instance a primitive cube root when `P̄ = (s+1)^N`. So the turns part
+of the depth is the certificate at an odd-order twist, where the residue field is `F₄` and `η ≡ 1` is a unit. On generic configurations
+`P̄ = (s + 1)^N` and `v(G) = μ + 4N` exactly (`N = 5, 7, 9`).
+
+**The split at level 64** `[T]` (claim 3; scratch run `pencil64.py`, `1,100` seven-point configurations: all `715` Galois representatives at
+lift `0`, plus `7` random lifts of each of the `55` octagon representatives). Write `excess = κ + ρ`, with `κ = μ − n − E_min` the content excess
+and `ρ = v(G) − μ − 4N` the rotation-zero term.
+- Only two residues occur: `(s + 1)⁷` on `984` configurations and `s(s + 1)⁵` on `116`, where one zero has escaped to `0` and one to `∞`.
+- `κ` is a multiple of `8` and at most `56 = n − 8`. `κ − skeleton` is `0` exactly when the skeleton is `0 mod 8`, and `4` or `12` otherwise.
+  So the content dominates the skeleton and rounds it up to a byte.
+- `ρ = −8` exactly on the escaped residue. Otherwise `ρ ∈ {0, 8, 16, 24, 48}`, and `ρ > 0` needs an octagon, except on `8` two-pair
+  configurations with `ρ = 8`.
+- Hence the unit part of §113 splits as `u = (κ − skeleton) + ρ`. The alignment padding is content; the rest of the lift effect is a rotation
+  zero approaching the configuration (`ρ = 48` on the §110 orbit at lift `98`, where the excess is `96`).
+
+**The octagon and interlacing at level 64** `[T]` (claim 4; scratch run `oct64.py`: all `280` two-pair and `35` three-pair representatives ×
+`128` lifts).
+- Skeleton `44 = n − 20` and *any* lift dependence occur only on class sets that contain a full octagon `{c, c + 16, c + 32, c + 48}`.
+- Without an octagon, every seed is lift-independent, with skeleton `≤ 36` and excess `≤ 48`.
+- By the offset of the two quarter-turn pairs, the maximal skeleton is `24, 36, 44` for `v₂(offset) = 2, 3, 4`. The skeleton grows with how
+  interlaced the two near-confluent samples are, with offset `n/4` (the octagon) worst, as the peer's Cheung–Marks reading of §149 predicts.
+
+At level `128` the same signature appears: all `37` content-bound violators met in the first `400,000` class sets of a lift-`0` scan contain an
+octagon `{c, c + 32, c + 64, c + 96}`, with skeleton `92 = 3n/4 − 4` and lemma (S) holding with `16` to spare (the full orbit census is §131).
+
+**Seeds deform the zero pencil** `[P]` (claim 5).
+- An antipodal pair `(x_a, −x_a)` puts the double root `s = −x_a^{−4}` into the pencil: the factor `(2 − η_a²)²` of §116, taken along the rotation.
+- Two disjoint antipodal pairs make the pencil vanish identically (`G₃ = 0`).
+
+A seed (two quarter-turn pairs) is a half-turn deformation of an identically-zero pencil. Its content excess measures how close the
+deformation stays to zero, and its residue says whether two zeros escaped.
+
+**The double expansion of a seed has a forced first-order tie** `[T]` (claim 6; scratch run `seedtaylor.py`, `16` seeds at `64`). Expand
+around the double antipodal coset, with `x_{a′} = −x_a u` and `x_{b′} = −x_b w` (`u, w ∈ {±i}`), and
+
+`G = (u − 1)h₁₀ + (w − 1)h₀₁ + O(2)`,   `h₁₀ = −(2 − η_b²)²·∂_u G₅(x_a, −x_a u, r)|_{u=1}`.
+
+The two first-order terms always have equal depth, so the residue field `F₂` forces a tie. They cancel by `16`–`40` ticks on octagons and
+`32`–`72` on the rest, and the second-order remainder leads in `10` of `16` seeds. The leading term of a seed is never first order, which
+confirms the tie chain of §123. What is exact is one-sided: `h₀ = −(2 − η_a²)²G₅(b, b′, r)` has depth `8 + n + 20 + E(b, b′, r)` by the
+five-point lemma.
+
+**Two small additions** `[P]` / `[D]`.
+- *A path form of the polygon area of §148.* By closure (`Σ_c 1/ω′_c = 0`), the sign-free Lévy area is
+  `Σ_{a<b}(y_b − y_a)/(ω′_aω′_b) = 2Σ_b P_b·y_b/ω′_b + Σ_a y_a/ω′_a²`, with `P_b = Σ_{a<b} 1/ω′_a` the path's abscissae.
+- *On the peer's `F₄` question (§149).* At the twist, every committee's leading residue is multiplied by the same factor, so the twist cannot
+  break an `F₂` tie at leading order. Consistently, `κ` equals the skeleton on every byte-aligned class set. What the twist does buy is that
+  `η` becomes a unit, which simplifies the Pell structure.
+
+**What this gives for the proof** `[D]`.
+- **(S) becomes a bound on a Gauss norm**: `κ ≤ n − 8` for the content of a degree-`N` pencil whose coefficients are the homogeneous components
+  at the base configuration. This is the `μ`-type nonvanishing of §148, and Sinnott's independence of rational functions in `(1 + T)^c − 1` is
+  the classical tool, here with `c = 4`.
+- **(U) becomes root approximation**: `ρ > 0` needs a rotation zero closer to the configuration than one chiral step. The chiral rotations
+  move the evaluation point among the `n/8` points `ζ_{n/2}^{1+4m}`, at mutual distance `≥ 16`, and the depth covariance of §141 (`[T]`, up to
+  ties) forbids a single zero from favouring one of them by more than that distance. This is a handle on (U), not a proof.
+- **The octagon is the whole problem at seven points**: it alone carries skeleton `n − 20`, lift dependence and positive `ρ` (all three up
+  to `8` exceptions), and among two-pair seeds the depth increases with the interlacing.
+
+The prize is not proved.
+
 ## 148. The heart of the problem across mathematics and physics: the committee sum as one Pfaffian and as the area of a closed polygon, the floor as a tropical q-binomial and a weighted dyadic spectrum, the three Nyquist bins, the dilation towers as Weierstrass preparation, and a literature map `[P]` / `[T]` / `[D]` / `[C]` harness `o026kk`
 
 **Question.** Which theorems, lemmas, techniques and conjectures in mathematics and physics describe the heart of the problem, and how do the DFT, the modulus, the Nyquist bins and congruences enter? The heart is lemma (S): the sum of the twenty-one committee Vandermondes `S₁ = Σ_{|B|=5} Vand(η_B)` does not cancel more than `n − 20` beyond its floor `20 + E_min` (§§103–107, 146). This section adds two exact identities that make (S) one object for every `N`, a closed form of the floor, the Nyquist reading, a structural law of the dilation towers, and the map of what exists in the literature. The section and harness numbers were agreed with the peer, who holds §131 (level-128 census) and §147 (seed expansion).
