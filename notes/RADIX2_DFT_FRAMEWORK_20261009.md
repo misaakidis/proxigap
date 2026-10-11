@@ -9775,5 +9775,287 @@ violates it at the non-dyadic level `m = 112` while keeping it at the dyadic fol
 
 The prize is not proved.
 
+## 206. FRI and AIR as waves: the fold is one butterfly stage with the twiddle replaced by the challenge, the error tree and its waterline, bad challenges as Cayley phases, the cosine line, and the certificate as the even channel of the same butterfly `[P]` / `[T]` / `[D]` harness `o026nt`
+
+*At the user's request: explore the repository's FRI/AIR in bits, run it, and write the mechanism in the modular trigonometry of the fold
+calculus. The reference code is `rust/crystalline` (FRI tower, AIR with DEEP/OOD point) over BabyBear and Goldilocks; the toy is the
+same fold over `F_65537` where every challenge can be enumerated. M29 did the first pass (positions, bad challenges of merged classes); this
+section adds the frequency side, the trigonometric form, the real runs, and the identification of the certificate with the butterfly.*
+
+**The fold, read as a wave** `[P]` (claim 1). The prover holds a word `f` on the smooth domain `μ_m = ⟨ω⟩ ⊂ F_p`, i.e. a signal sampled at `m`
+equispaced phases `θ_i = 2πi/m` (modular: `x_i = ω^i`). A codeword is a band-limited signal, frequencies `0, …, k − 1`. The fold of
+`rust/crystalline/src/fri.rs`,
+
+`f′(x²) = (f(x) + f(−x))/2 + γ·(f(x) − f(−x))/(2x)`,
+
+is one radix-2 decimation-in-frequency butterfly whose twiddle `x` has been replaced by the constant challenge `γ`: in the frequency basis
+`f = Σ a_j x^j`, exactly **`a′_j = a_{2j} + γ·a_{2j+1}`**. The half-turn `σ: x ↦ −x` splits every signal into its even and odd overtones; the
+fold keeps the even part, rotates the odd part by the phase `γ` (in place of the carrier `x`), and resamples at the doubled angle `x²`.
+So the band edge halves with the domain (degree `< m/8` folds to degree `< m/16`) and the rate is conserved. Exact over `F_65537` on random
+words at `m = 64, 32, 16`.
+
+**Positions, the tree, the waterline** `[P]` (claim 2; M28–M29 in frequency and position at once). An error at index `i` lands at `i mod m/2`;
+the two points `x, −x` of a half-turn pair (indices `i`, `i + m/2`) merge. Two survivors branch where their parents did: the tree `v₂(i − j)`
+of an error set is invariant below the waterline `log₂ m − 1`, and the classes merged at a layer are exactly the survivors' chords at the
+waterline. On the §110 pattern `(1, 5, 9, 17, 33, 37, 49)` over `F_65537`, `n = 64`, degree `< 8`: tree `{2: 10, 3: 4, 4: 4, 5: 3}`; the
+positions fold `→ (1, 5, 9, 17) → (1, 5, 9) → (1, 5)`, three pairs merging at the first fold, one at the second, one at the third, which is
+the orbit's `k mod m` chain of M28 read on a prover's layers. The error's spectrum is white at every layer (all `v₂` shells of the frequency
+axis occupied: `32, 16, 8, 4, 2, 1` at `m = 64`) while the codeword's band edge drops `8 → 4 → 2`.
+
+**Bad challenges are Cayley phases** `[P]` (claim 3). At a merged class the folded error is `A + γB` with `A = (e(x) + e(−x))/2` and
+`B = (e(x) − e(−x))/(2x)`, so exactly one challenge erases it:
+
+**`γ* = −x·(1 + ρ)/(1 − ρ)`, `ρ = e(−x)/e(x)`,**
+
+the Cayley transform of the pair's half-turn ratio, carried by the position. A lone error (`ρ = 0`) is erased only by `γ* = −x`, the
+negative of its own carrier; equal values (`ρ = 1`) can never be erased, opposite values (`ρ = −1`) only by `γ = 0`. Exhaustively over all
+`65537` challenges, the class `{1, 33}` is erased by its one phase and the lone point `9` by `−ω⁹` and by nothing else; on `300` random
+challenges the erased classes are exactly those whose phase was hit. Real numbers: at the first fold of the §110 pattern the four classes have
+phases `514, 31801, 54106, 63139`; planting `γ = 31801` erases `{1, 33}` and leaves `(5, 9, 17)`. On the generic set `(1, 13, 21, 37, 41, 53, 57)`
+the six phases are `510, 2040, 23880, 32896, 57313, 65023`, the small ones being `−x` for lone errors at carriers `x = ±2^j` (`2` has order `32`
+in `F_65537`). This is the whole first-order mechanism of a proximity gap: **a far word folds to a close one only when the challenge equals
+the Cayley phase of one of its merged pairs**, so the bad set at one fold has at most as many points as the error set has classes, and
+after `r` folds a word is erased only if its survivors are few enough to be hit by `r` phases (M29's "at most two lone positions").
+
+**The cosine line** `[P]` (claim 4). With `η = x + 1/x` (reflection cosine) and `y = x − 1/x` (reflection sine) the half-turn negates both,
+and the doubled angle satisfies `η(x²) = η² − 2 = y² + 2`: the fold on the cosine line is `c ↦ c² − 2`, the Chebyshev map of §205. A word
+`g(η)` folds to `g_e(η(x²)) + γ·g_o/x`, its even part in `η` evaluated at the next cosine plus `γ` times its odd part de-rotated by the carrier.
+So the modular trigonometry of the fold calculus is the FRI fold restricted to reflection-symmetric words, and the reflection symmetry
+is broken by `γ ≠ 0` (the odd part is divided by `x`, not by `η`): the chain of the certificate lives on the cosine line because its
+parameter has been eliminated.
+
+**The certificate is the even channel of the same butterfly** `[P]` (claim 5). §25's identity reads, with `z = q₂·τq₁` the Pell product
+against its quarter-turn: `G = (even channel of z) + 2(N − 1)·q₁·τq₁` and the anti-certificate is the odd channel, `q₂τq₁ − τq₂q₁`.
+Checked on `Cyc(32)` for five and seven points. So **the certificate is the fold at `γ = 0` of the Pell product's pair and the
+anti-certificate its fold at `γ = ∞`**, and the Cayley phase of that pair is `−x·G/anti` up to the constant term: `G = 0` says the pair
+is erased by the pure even fold, and the 2-adic depth of `G` is how close the pair's phase is to `0`. In the prize's own words
+(DISCUSSION §14): the pencil `ϱ₀ + γϱ₁` is the fold line, a close codeword with error set `E` is a point of the line in `C ⊕ C_E`, and the
+certificate is the resultant that eliminates `γ`. The 2-adic chain of §§200–205 is this butterfly tower read at the ramified prime, where the
+carriers `x` collapse onto `1` and the whole tower sits in one disk.
+
+**The real runs** `[T]`.
+- `cargo run --release -p crystalline --bin crystalline-demo`: Goldilocks, rate `1/8`, `32` queries: `log n = 16` proves in `270` ms,
+  verifies in `7.7` ms, `274 272` bytes; `log n = 20` in `4.1` s / `12.7` ms / `428 256` bytes; a codeword corrupted at `4096` sites is rejected.
+- `cargo run --release -p crystalline --bin heatmap -- <dir> 10` (BabyBear, `n = 1024`, degree `< 128`): the honest word occupies the
+  frequency shells `v₂(r) = 0, 1, …, 6` with `64, 32, 16, 8, 4, 2, 1` lit lines (the band `r < 128` sorted by `2`-adic valuation) and after one
+  fold `32, 16, …, 1`; the corrupted word (`64` random sites) lights every shell fully, `512, 256, …`; the condensate word (the honest word
+  plus the indicator of one full coset of `μ_128`) adds energy only in the shells `r ≡ 0 mod 128` (`4 + 2 + 1 + 1` lines, energies `0.356`,
+  `0.000626`, `0.0156`, …), and **those four numbers reappear unchanged one shell lower at every layer**: a coset of `μ_{m/8}` folds to a
+  coset of `μ_{m/16}` with the same amplitudes. The condensate is the fold-invariant wave, the harmonic comb that the syndrome cannot see
+  (Diamantane's systematic absence) and the fold cannot erase: in the chain's language, the pattern all of whose chords are at the top
+  of the tree.
+- The AIR (`rust/crystalline/src/air.rs`): a multiply–accumulate trace on `μ_L`, three columns, transition `S(gx) − S(x) − A(x)B(x)` on
+  `H ∖ {g^{L−1}}`, two boundary rows, one out-of-domain point `z` drawn by Fiat–Shamir, DEEP quotients `(U(x) − U(z))/(x − z)` batched into
+  one word and folded by the identical rule; `cargo test --release -p crystalline -- air::tests` passes `honest_*`, the tampered-column,
+  tampered-path, tampered-OOD and wrong-claim rejections, and the Freivalds matvec/matmul tilings. In wave terms the constraint quotient is
+  the statement that the composition word has no energy at the trace lattice's own harmonics (`x^L − 1` divides it), and the DEEP quotient
+  moves the check to a phase `z` off the sampling lattice, where a wrong value shows as a pole, i.e. as full-band energy.
+
+**The mechanism, in one paragraph** `[D]`. A FRI is a tower of butterflies with random twiddles. An honest word is a band-limited wave and
+stays one, its band and its sampling lattice halving together. An error pattern is a set of carriers; the fold merges antipodal carriers
+and lowers the waterline of a tree it never changes. A merged pair disappears only at its Cayley phase, so the bad challenges of a word are
+the Cayley phases of its surviving pairs, finitely many per fold, and a proximity gap is the statement that these phases are few and
+generic. The prize's certificate is the resultant of this phase condition on a symmetric pencil, computed at the deep hole in cosine and
+sine letters; its 2-adic chain is the same tower seen at the prime where all carriers collapse. What the chain has to show, "no fold point
+is a zero of `P̃_k`" (§205), is in these words: **along the symmetric pencil no error pattern of the prize's shape ever has its Cayley phase
+exactly at the twiddle the pencil uses.**
+
+**Open** `[D]`. The second-order question, how the phases of different pairs align (two pairs erased by one challenge, the lane's "deep even
+ties"), is the campaign's (ET)/(W*) in this language and is not touched here. The identification of claim 5 is at the level of one pair;
+the certificate of `N` points is the pairing of two Pell vectors, and its depth beyond one turn is not a single Cayley phase.
+
+The prize is not proved.
+
+## 207. At the rung, in binary: the two-term pencil at `a = 2M` on coset unions, its certificates as subset sums read on the bit matrix, the fold-invariance of the extremal patterns, and the core at the budget horizon with the maximal chiral configuration `[P]` / `[T]` / `[D]` harness `o026nu`
+
+*The user asked whether §206 started at the rung the campaign treats as its capacity bound, and whether it was implemented in binary. It did
+neither: the toy ran at `n = 64`, degree `< 8`, seven errors (`δ ≈ 0.11`), over `F_65537` with integer arithmetic. This section does both.
+The rung is the scoreboard's: `RS[μ_n, k]`, agreement `k + a`, the two-term pencil `x^{k+M} − x^{n−M}` against `x^k` reaching rung `a = 2M`
+on coset unions of `μ_M` (round note §115), the answer point `a* = 2M + 1 = 8193` at the menu. Binary means: every ring element is an
+integer vector in `Z[x]/(x^n + 1) = Z[ζ_{2n}]` (the wound counts), the fold drops the top bit of every index, the depth is Theorem C's Pascal
+transform (`Cyc.val`), and the carry-free layer is `F₂[π]/π^M` with `x^k = Π_{bits of k}(1 + π^{2^i})` (§204's closed form computed as
+bit operations).* `[D]`
+
+**The pencil at the rung, recomputed in `Z[ζ_64]`** `[P]` (claim 1). `n = 64`, `k = 32`, `M = 4` (rung `8`) and `M = 8` (rung `16`); `T` a
+union of `t/M` cosets of `μ_M`, `Y ⊂ μ_{n/M}` its base set. The `a − 1` upper syndrome rows of the line vanish on `T` iff
+`ζ^{ΣT} = (−1)^t` (the sign condition of §115 with `ε = −1`), and then the last row gives the certificate `γ = −(−1)^M e_M(T) = e₁(Y)`,
+because the generating function of a coset union is `Π_{y∈Y}(1 − (−1)^M z^M ζ^{My})`, so `e_M(T) = −(−1)^M e₁(Y)` exactly. Checked on `100`
+random coset unions at `M = 4` and all `28` at `M = 8`: pierced iff the sign condition, certificate `= e₁(Y)` as vectors in `Z[ζ_64]`.
+
+**In bits the extremal patterns are fold-invariant** `[P]` (claim 2). A coset union of `μ_M` in `μ_n` is the set of indices with prescribed
+low `log₂(n/M)` bits (`i ≡ y mod n/M`, `y ∈ Y`, the high `log₂ M` bits free). The fold drops the top bit, so it maps the pattern onto the
+coset union of `μ_{M/2}` with the same base set and half the size; the agreement set folds the same way and the rung halves, `2M → M`. Over
+`F_65537` with the `fri.rs` rule: every pencil word at rung `8` on `μ_64` (agreement exactly `k + 8` with a codeword of degree `< 32`) folds,
+under every challenge tried, to a word agreeing with a degree-`< 16` codeword on exactly `16 + 4` points of `μ_32`, and the folded word's
+spectrum is supported on `{k/2, k/2 + M/2, n/2 − M/2}`: again a two-term pencil word, one rung down. So the answer-point attack patterns are
+exactly §206's fold-invariant harmonic combs (the condensate cosets of Diamantane), and an attack at rung `2M` is an attack at every rung
+`≤ 2M` along the whole FRI tower, not only at the first layer: §115(d)'s monotonicity has a dynamical reason.
+
+**The certificates on the bit matrix** `[T]` (claim 3). The certificates at `M = 4` are the subset sums of `μ_16`, read in `Z[x]/(x⁸ + 1)`:
+`3⁸ = 6561` distinct values over all subsets (Lam–Leung), `254` nonempty proper subsets summing to `0` (the antipodally closed ones), and
+**every nonzero subset sum has depth at most `7 < 8 = one turn`** in units `v(1 − ζ_16) = 1`: a nonzero certificate of the two-term line has
+content `0`, its depth is the `(x + 1)`-order of the parity polynomial of `Y`, and a zero certificate is an antipodally closed `Y`. This is
+the Pascal row of `Y` (M28), and it is why "the reduction mod `2` of a record is strictly weaker than the record" (NS1003 §29): the record
+`e₁(Y)` is decided by its parity polynomial alone only when that is nonzero.
+
+**The core at the budget horizon, maximal chiral configurations** `[T]` (claim 4). `n = 128` (conductor `256`, the horizon the toolkit matches to
+the `128`-bit budget). The `32` chiral classes mod `128` allow at most `N = 31` admissible points. With one representative per class and random
+lifts:
+
+| `N` | `v(G)` | `j₀` (carry-free, `F₂[π]`) | `E_min` | excess | survivors at `64` |
+|---|---|---|---|---|---|
+| `31` | `524` | `396` | `64` | `208` | `1` |
+| `31` | `524` | `396` | `64` | `208` | `1` |
+| `29` | `452` | `324` | `64` | `144` | `3` |
+| `29` | `412` | `284` | `64` | `104` | `3` |
+| `27` | `348` | `220` | `64` | `48` | `3` |
+| `27` | `372` | `244` | `64` | `72` | `3` |
+
+- The twist-free law `v(G) = n + j₀` holds on all six: at the horizon's top the depth is the carry-free order, computable in `F₂[π]` by bit
+  operations (§204's derivative form, `1600` bits of precision, seconds).
+- The excess at `N = 31` is `208 = 13n/8`, above one turn, and the same on both lifts (the full house is rigid); at `N = 29` it is `104` and
+  `144`; at `N = 27`, `48` and `72`. The campaign's seven- and nine-point data stop at `5n/4 = 160`; the maximal configuration exceeds it.
+  This is within the conditional bound `5n/2 − 64 + …` of §178, but it is the number a birth bound uniform in `N` has to beat.
+- The fold to `64` leaves at most `32 − N` survivors (one at `N = 31`, three at `N = 29, 27` here), fewer than five, so the folded certificate is
+  zero: every such configuration is a seed, its chain is one step, and its whole excess is birth excess. The rung's configurations are
+  therefore exactly the seeds of the induction, with no collision-free folds above them.
+
+**Reading** `[D]`. At the capacity rung both halves of the problem are made of the same binary object. The attack side's extremal patterns
+are index sets fixed by their low bits, invariant under the fold, with certificates `e₁(Y)` whose depth is a Pascal row and never a turn. The
+core's configurations at the horizon are the full houses of the chiral classes, seeds at birth, with excess above a turn. What separates them
+is the certificate: a subset sum of roots of unity on the pencil side, the Wronskian pairing of §25 on the core side, and §206 identifies the
+latter as the even channel of the same butterfly. The prize is not proved.
+
+## 208. The digit mechanism in linear algebra: the mod-2 certificate is the sum of all 5 × 5 minors of the harmonic matrix, its square is a 5 × 5 Gram determinant of moments, its depth is the Smith form of that Gram matrix, and the excess is the two radii of the alternating second-moment form `[P]` / `[T]` / `[D]` harness `o026nv`
+
+*The user asked whether the general binary/digit mechanism is visible, and to use linear algebra. It is, and in characteristic `2` it is exact.
+The objects are §14's: the `N × 5` harmonic matrix `H` with rows `h(x_s) = (1/x, 1/c, x, c, 1)` at the points, `c = x² + x^{−2}` (modulo `2`, `c = η²`,
+`η = x + 1/x`), over the DVR `F₂[[π]]`, `x = 1 + π`. All computations are bit operations: `x^k = Π_{bits of k}(1 + π^{2^i})`, elimination over
+`F₂[[π]]` with a unit inverse `u^{−1} = u^{2^m − 1}`.* `[D]`
+
+**The certificate is the sum of all maximal minors** `[P]` (claim 1). §204's closed form is a sum over ordered four-tuples of distinct points of
+`x_a^{−1}η_a²·η_c³·η_d⁴·Π_{rest}η_e²`. A sum over injective assignments of four functions to four points is a sum of `4 × 4` permanents, and in
+characteristic `2` a permanent is a determinant; adding the all-ones row and expanding along it costs the odd factor `N − 4`. Hence, for odd `N`,
+
+**`Ψ̄_N = e_N²·Σ_{|S| = 5} det H_S = Σ_{|S| = 5} det(M_S)·Π_{s ∉ S}η_s²`,  `M = diag(c)·H`,**
+
+the sum of all `5 × 5` minors of the harmonic matrix, spectators weighted by `η²`; equivalently `Ψ̄_N/e_N²` is the coefficient of `e₁e₂e₃e₄` in
+`Π_s(1 + e₁/x_s + e₂/c_s + e₃η_s + e₄c_s)` with `e_i² = 0`, the top form of the product over points of `(1 + the point's harmonic vector)`.
+Checked against §204's form along rays, `N = 5, 7, 9`.
+
+**Every Pfaffian weight is 1 modulo 2** `[P]` (claim 2). §14 expands the certificate as `Σ_S det(V_S)·Pf(K_{S^c})` with the Cauchy kernel
+`K_{ab} = (x_a − x_b)/(x_a + x_b)`. Modulo `2`, `K_{ab} = 1` for every pair, and the Pfaffian of the all-ones skew matrix of even size is the number
+of perfect matchings of the complete graph, `(2m − 1)!!`, odd. So on the Lucas layer the Cauchy kernel is the complete graph and the expansion
+is the plain sum of minors of claim 1; the kernel's digits are carried entirely by the turns (Kummer), not by the positions.
+
+**One committee: the depth is the digit-by-digit corank** `[P]` (claim 3). Over a DVR the order of a determinant is the sum of the elementary
+divisors, and `#{i : e_i > j}` is the corank of the matrix modulo `π^{j+1}`. For five points the elementary divisors of `M_S` are computed by
+elimination and sum to `20 + E(S)` on every set; a typical profile is `(0, 8, 16, 20, 40)` at `E = 64`, `(0, 8, 24, 28, 64)` at `E = 104`,
+`(0, 8, 16, 28, 88)` at `E = 120`: the five harmonics become distinguishable on the five points one at a time at those precisions, and the depth
+is the area under the corank staircase.
+
+**The whole configuration: floor as a Smith form, excess as collective** `[T]` (claim 4). For the `N × 5` matrix `M` the fifth determinantal divisor
+is `D₅(M) = min_S ord det M_S = 20 + E_min`, the cheapest committee realising the gcd of the minors; so the floor `j₀ ≥ 4N + E_min` is
+`D₅(M) + 4(N − 5)`. The Smith form of `M` is `(0, 8, 16, 20, 40)` on every configuration with `E_min = 64` tested (seven points at `64` and
+`128`, the `31`-point full house at `128`) and does not see the excess (`16, 0, 72, 208` on those): the excess is the extra vanishing of the
+specific sum of minors, not of any minor.
+
+**The square of the certificate is a Gram determinant** `[P]` (claim 5). In characteristic `2` a sum squares termwise, so by Cauchy–Binet
+
+**`(Σ_S det H_S)² = Σ_S (det H_S)² = det(HᵀH)`,  hence  `Ψ̄_N² = e_N⁴·det G`,  `G_{ij} = Σ_s h_i(x_s)h_j(x_s)`:**
+
+the `5 × 5` Gram matrix of the five harmonics on the configuration, whose entries are power sums of the points (the syndromes of Diamantane,
+in the letters `x^{±1}`, `c^{±1}`). Therefore, with `e₁ ≤ … ≤ e₅` the elementary divisors of `G` over `F₂((π))`,
+
+**`2(j₀ − 4N) = e₁ + e₂ + e₃ + e₄ + e₅`.**
+
+The whole carry-free order, excess included, is the Smith form of one `5 × 5` moment matrix. Exact on `N = 5, 7, 9` at `64` and `128`, and on the
+excess `16`, `72` and `208` configurations: the divisors are `(−8, 16, 16, 52, 52)` at `E = 64` with excess `0`, `(−8, 32, 32, 52, 52)` with excess
+`16`, `(−8, 16, 16, 124, 124)` with excess `72`, and `(−8, 128, 128, 148, 148)` for the `31`-point full house with excess `208`.
+
+**The two radii** `[P]` / `[T]` (claim 6). The divisors pair up because `G = mmᵀ + A`: `m_i = Σ_s h_i(x_s)` are the first moments (`G_{ii} = m_i²`
+in characteristic `2`, and `m₅ = N` is a unit), and `A_{ij} = Σ_{s<t}(h_i(s)h_j(t) + h_i(t)h_j(s))`, the sum over pairs of points of `h(s) ∧ h(t)`, is
+alternating. An alternating `5 × 5` form has a kernel line `κ`, `κ_i = Pf(A_{î})`, and `det(A + mmᵀ) = ⟨m, κ⟩²`, so
+
+**`Ψ̄_N = e_N²·Σ_i m_i·Pf(A_{î})`:**
+
+the certificate modulo `2` is the pairing of the first-moment vector with the Pfaffian kernel of the second-moment form. `A` has elementary
+divisors `(a, a, b, b)`, two radii, the `π`-adic precisions at which the configuration's pairwise wedge products first span a plane and then a
+four-space in harmonic space; the moment term lifts the lower pair by `4` and supplies the unit divisor that cancels the pole of order `8` of the
+hole harmonic `1/c`. On every configuration tested
+
+**`j₀ = 4N + a + b`,**
+
+for five points `a + b = E` exactly (the energy splits into two radii, `a ∈ {12, 20, 28, 36, 60, …}`), and for every `N` the smaller radius is the first
+Pell coordinate: `a = ord q̄₁ − (2N + 4)`. The excess is therefore `(a + b) − E_min`: how far the two radii of the configuration's second-moment
+form exceed those of its cheapest committee. On the full house at `128`, `(a, b) = (124, 148)` against `E_min = 64`.
+
+**Reading** `[D]`. The binary mechanism in one sentence: the certificate's carry-free depth is the sum of the two precisions at which the error set's
+second moments, read in the five harmonics, acquire rank `2` and rank `4`, plus `4N`. The floor is the tree (collisions of points force low rank), the
+excess is any further alignment of the moments (the harmonics staying dependent on the configuration one digit longer than the collisions
+force), and the fold acts on the moment matrix by Frobenius. In FRI terms: the Gram matrix is the matrix of syndromes of the error set in the
+five directions pencil, code and hole; a bad challenge at depth is a near-singular Gram matrix. The turns (Kummer, the true certificate beyond
+one turn) are not in this picture: there `G` must be replaced by the Pell pairing of §25 and the Cauchy kernel reappears.
+
+The prize is not proved.
+
+## 209. What causes the excess and the accidents, and the first turn by octaves: the radii are the parity cascade, the second digit relative to the closed form is Frobenius-compatible, the fold's carry is explicit on the coefficient side, and the octave inequality is measured at the ring level `[P]` / `[T]` / `[D]` harness `o026nw`
+
+*The user asked whether the cause of the excess and of the accidents is visible, and to continue with the turns by induction over octaves.
+Notation: `Ψ_k(t)` the integer halved certificate along the ray, `ĝ_k(t)` the integer lift of §204's closed form (the four-tuple sum with
+integer coefficients), `Ψ = ĝ + 2Ψ₁`, and `δf = (f(t²) − f(t)²)/2` the Frobenius lift `x ↦ x²`.* `[D]`
+
+**The excess, modulo 2: the parity cascade on the two radii** `[P]` / `[T]` (claim 1). §208 put the carry-free order at `j₀ = 4N + a + b`, with the
+smaller radius `a = ord q̄₁ − (2N + 4)`. Now `q̄₁ = Σ_{pairs}(η_s + η_t)²·η_rest` has exactly one term of order `2^{b+1} + 2N` per chord of
+depth `2^b`, all with leading coefficient `1`. So the radius is decided by the parity of the chord counts, depth by depth from the shallowest:
+an odd count at depth `d` sets `a = 2d − 4`; an even count cancels and leaves a residue whose position is set by finer structure (§39.2's swap
+law). Five chiral points always have an even number of depth-`4` chords (`p(5 − p)`), so the cascade starts at `8`; on `80` random five-point sets
+at `64` and `128`, with `d*` the shallowest depth of odd count: `a = 2d* − 4` on `40`, a pure residue (`≥ 20`, all counts even) on `28`, and on `12`
+the residue of a shallower even cancellation lands at or above the `d*` term and moves `a` (the same chord multiset gives `a = 28` and `a = 36`).
+**The excess is born exactly here: an even number of leading terms at a depth is a cancellation, and what it leaves is deeper than the
+energy says.** The larger radius `b` carries the same cascade for the rank-4 digit, and `j₀ − 4N − E_min = (a + b) − E_min` is the sum of the
+two displacements beyond the cheapest committee.
+
+**The second digit along octaves** `[P]` (claim 2). The substitution `t ↦ t²` commutes with taking digits, so `Ψ₁(2k) = Ψ₁(k)²` modulo `2`:
+relative to the closed form the second digit is Frobenius-compatible along the whole octave tower, with no new carries in the monomial basis.
+The content is in the Frobenius defect: `δ(a + 2b) ≡ δa + b²`, hence
+
+**`δΨ ≡ δĝ + Ψ₁²  (mod 2)`:**
+
+the true certificate's defect is the closed form's defect plus the square of the second digit. On the five named sets (the excess-`16`, `0`, `72`
+sets of §205, the orbit's sign pattern, and one more at `128`) `ord δĝ = 2·ord Ψ₁` with the leading terms cancelling, so `δΨ` is deeper than
+either; a random set at `128` has `168` against `188`, so this is not general, and the three orders are recorded.
+
+**The fold's carry on the coefficient side** `[P]` (claim 3). `g_{2k}(π) = g_k(2π + π²)` gives, exactly,
+
+**`c′_{j′} = Σ_j C(j, 2j − j′)·2^{2j − j′}·c_j`:**
+
+the Frobenius `c_j ↦ c′_{2j}`, the first carry `2j·c_j` at position `2j − 1`, and deeper carries. Since `j₀ ≡ 4 mod 8` is even, the leading
+coefficient makes no carry; every point of height `h` moves to twice its position at the same height, and the new points sit at height `≥ 2`.
+So under `k ↦ 2k` every zero's level doubles and no zero is created in own units: §200's "the fold never gains" read off the coefficients, and
+the carry ladder of §203 with its carries written down. Checked coefficient by coefficient on the series of `k` and `2k`.
+
+**The top zero level is the carry ladder** `[P]` (claim 4). With `j_h` the first coefficient of 2-adic valuation exactly `h` below `j₀`, the lower
+convex hull gives top zero level `= max_h (j₀ − j_h)/h`. On the samples it is `j₀ − j₁*` (the mod-`4` position) on most sets, and `(j₀ − j₂*)/2`
+where the mod-`4` point lies above the hull (two sets with `j₀ − j₁* = 8` and top level `16`). **The accidents are the sets whose mod-4 position
+sits more than half a turn below the Lucas order:** `j₀ − j₁* = 56` on the H counterexample (`n/2 = 64`, so the fold `128 → 64` still conserves),
+`64` on the orbit's sign pattern at `64` (`= n`, a tie, a lift accident with true depth `228 > 196`).
+
+**The octave inequality at the ring level** `[T]` (claim 5). Computing `Ψ`, `Ψ(X²)` and `δΨ` as elements of `Z[ζ_{2n}]` and their own-unit
+valuations by Theorem C: the fold `n → n/2` conserves the depth iff `v(δΨ) > 2v(Ψ) − n` (§199), with margins `48, 16, 96, 64, 64, 64, 64` on the
+seven collision-free samples and `0` (a tie, the fold dies) on the orbit's sign pattern.
+
+**What causes what** `[D]`.
+- *Excess*: even ties in the parity cascade of the chord depths, seen as the displacement of the two radii of the second-moment form beyond the
+  cheapest committee's. It is a Lucas-layer phenomenon, decided by counts of chords modulo `2`, and it is conserved exactly under the fold.
+- *Accidents*: a shallow second digit. The Newton polygon's height-`1` (or height-`h`) vertex sits more than half a turn below `j₀`, which puts a
+  zero beyond the fold's circle (a loss) or on it (a lift accident, a death). Along the octave tower this position only doubles (claim 3), so
+  it is set once, at the level where the configuration is a seed, by the digits of the Cauchy weights `1 − 2x_b/(x_a + x_b)` below the horizon
+  `n − ν_max`: the orientation of the quarter-turn pairs.
+- *The induction*: `Ψ₁(2k) = Ψ₁(k)²` and the explicit carry formula make the octave step on the digits a theorem; what the induction does not
+  supply is the base, the second digit at the seed level, which is the campaign's (W*) and (D) and is not derived here.
+
+The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
