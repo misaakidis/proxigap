@@ -850,3 +850,57 @@ the lift part `u` is the rotation, and it lives in the second layer.
   across levels (the dilations of M4–M5) is the uniformity question. `[C]`
 
 The prize is not proved.
+
+---
+
+## M15. All accidents at level 64 computed in binary, and whose they are: the 2-adic accidents belong to the configuration's digits, read relative to the 2-power level; the prize prime contributes only fair darts `[T]` / `[D]` harness `o026lu`
+
+*The user's questions: can all accidents be computed this way? Are they characteristic of the prime (the field size) rather than of the
+configuration?*
+
+**All of them, at level `64`** `[T]` (claim 1; scratch `predictor.py`, exhaustive over the `11,440` lift-`0` class sets; the harness re-checks `300`
+random sets against the certificate). The floor excess of every configuration is produced without computing a certificate, a Pell
+coordinate or a skeleton: only the tile tree, its counts, and a handful of relative digits.
+1. **Is there an accident?** The tree adder's root bit (M11): `fe = 0` iff the number of cheapest committees is odd.
+2. **Tree accidents:** `fe` = the first odd tier of the tree's generating function (M12).
+3. **Cousin top quads:** `fe = 48 − 8P₃` (M13).
+4. **Octagon top quads with two pairs:** M13's bitmasks on the three free-residue shapes; otherwise `fe = 32`.
+5. **Octagon top quads with three pairs (the §110 orbit family).** The skeleton is `44` iff the free point sits at relative residue `8 mod 16` and
+   the third pair at `4` or `12 mod 16`; otherwise `fe = 32`. On skeleton `44` a cascade reads one bit per step and stops at the first `0`:
+
+| step | condition (relative digits in the octagon's frame, base `c₀`) | `fe` | sets |
+|---|---|---|---|
+| 1 | free point's digit `4 = 0` | `48` | `32` |
+| 2 | third pair at `12 mod 16` | `56` | `16` |
+| 3 | digit `2` of `c₀` = third pair's digit `4` | `72` | `8` |
+| 4 | free point's digit `5 = 1` | `80` | `4` |
+| 5 | digit `2` of `c₀ = 0` | `96` | `2` |
+| 6 | one more bit (digit `3` of `c₀` fits; one example each) | `104 / 112` | `1, 1` |
+
+Each step halves the population: **the deepest accidents at level `64` are a carry running through a string of ones in the configuration's
+relative digits**, the excess climbing by a byte or two per digit. `11,438` of `11,440` follow from the rules; the last two use the fitted bit.
+
+**Whose are they?** `[D]`/`[T]`
+- *The 2-adic accidents belong to the configuration.* Everything above is read off the configuration's binary digits: its tile word, its
+  counts, and digits of differences inside its top quad. There is no field size in it. Two configurations with the same tile word and the same
+  relative digits have the same accident.
+- *They are relative to the level, not to one level.* The digits are read relative to the clock `2n`: the top digits, the quad's frame. The
+  same patterns recur one octave up, scaled:
+  - the square-class tree rule at `128` (M3, M10);
+  - the tower depths as half-angle depths `n/2^j` (M5, M6).
+
+  So the *catalogue* of accident shapes is a property of the `2`-power tower, and *which* configurations realise them is configurational. In
+  that sense the accidents are characteristic of the prime `2` (the clock), not of the field.
+- *The prize prime `p` (the field size) adds a different kind.* At `p` the certificate is a residue in `F_p`. Its vanishing there is a fair dart:
+  uniform residues, rate `1/p`, in dihedral orbits of eight, with no configurational structure (§§128, 136). Those accidents are
+  characteristic of the field size and essentially independent of the configuration's shape. The only coupling between the two kinds is the
+  budget (§100, product formula): the `2`-adic depth computed here is spent before the odd primes take their share.
+- *So the answer is: both, at two different primes.* Deterministic, digit-level accidents at `2`, computable as above. Random, field-level
+  accidents at `p`, counted by `1/p`.
+
+**Reading** `[D]`. At level `64` the accident problem is solved as a finite binary computation: an adder's root bit, a tree count, and bitmask
+or carry-cascade rules in the top quad's frame. The prize needs the same uniformly in the level. That means the cascade's length must stay
+bounded relative to `n` as the tree grows; M5's towers show it grows linearly, `3n/4` at `256`. And the rule set must be the same finite
+list at every level, which M10 and M3 support for the square class at `128`. `[C]`
+
+The prize is not proved.
