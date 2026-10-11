@@ -7928,5 +7928,32 @@ proved for equidistant two-pair seeds in §175, is the tool for them.
 What remains for the square-wave form of (S) at every `N` is the tie formula for every even tie, not only for the two-pair seeds. For the
 true problem it is the transfer below `3n/4` (§154) together with the lift term (U). The prize is not proved.
 
+## 177. The octave theorem reduced to the product rule: in characteristic 2 the certificate is the derivative of the Pell product along the conjugate points, and the fold conserves it unless the two product-rule halves cancel by half a turn `[P]` / `[T]` / `[C]` harness `o026mg`
+
+**Where this sits.** Obligation (O) of the proof map (the peer, §166): the octave rule in the safe form. §174 reduced its regular piece to a twist bound in the carry-free model. This section computes the twist exactly.
+
+**The Pell collapse** `[P]` (claim 1). Without its carry, the Pell recursion `(a, b) ↦ (b + s·a, s·b)` is multiplication by `[[s, 1], [0, s]]`, so after all points `(a, b) = (e_{N−1}, e_N)`. The Pell coordinates become symmetric functions of the cosine alphabet:
+`q₁ = e₁e_{N−1} + e_N`,  `q₂ = e₃e_{N−1} + e₂e_N`.
+The sine alphabet is `s = Iη + ε·I·x̄` (the Hilbert carry, §165), so `e_k(s) = I^k e_k(η) + ε I^k D e_k(η)` with `D = Σ_c x̄_c ∂/∂η_c`. Hence, exactly,
+**`F(x, I) = I^N (q₂·Dq₁ + I²·q₁·Dq₂) = I^N (D(q₁q₂) + π^n·q₁·Dq₂)`**:
+**the carry-free certificate is the derivative of the cosine Pell product `q₁q₂` along the conjugate points**, up to a unit and one turn. This is the peer's dual-number form (§153) collapsed to one line. Exact on `70` configurations at `128` and `256`.
+
+**The octave criterion** `[P]` (claim 2). By Frobenius `F(x, I)² = F(x², I²)`, and the fold evaluates `F(x², I)`. The difference is exactly `π^n·q₁Dq₂(x²)` times a unit, because `I² − I⁴ = I²π^n`. So with
+`c = ord(q₂Dq₁ + I²q₁Dq₂) − ord(q₁Dq₂)`,
+the fold conserves the carry-free certificate iff `c < n/2`.
+
+**The halves always tie** `[T]` (claim 3). `ord(q₂Dq₁) = ord(q₁Dq₂)` on every configuration tested. The certificate is always a product-rule cancellation, and `c` is its depth, i.e. the accident read in these coordinates. The criterion predicts carry-free conservation on every configuration tested.
+
+**Margin** `[T]` (claim 4). With no quarter-turn pair and a fold that is not a seed (the conservation case of §168):
+
+| level | samples | largest `c` | margin below `n/2` |
+|---|---|---|---|
+| `128` | `139` | `22` | `≥ 42` |
+| `256` | `129` | `70` | `≥ 58` |
+
+With one quarter-turn pair (a collision at the next tick) `c` can exceed `n/2`, as it must, since that step is a collision event. Within the conservation case, `c` grows with the skeleton of the folded configuration one level down.
+
+**What remains for (O)** `[C]`. Prove `c < n/2` when the configuration has no quarter-turn pair and its fold is not a seed: the depth of the product-rule cancellation in `D(q₁q₂)`. Such a configuration reduces mod `n/2` to an admissible configuration one level down, and the data tie `c` to that configuration's accident. That suggests proving it by induction on the level with the accident bound one level down: the octave theorem at level `n` from the square-wave law at level `n/2`. The remaining exception classes are the explicit ones (§116 newborns with their birth defect, and the transients of §166). The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
