@@ -176,3 +176,274 @@ cancellation is between two non-torsion units, so Tate–Voloch-type statements 
   condition is the two-pair condition.
 
 The prize is not proved.
+
+---
+
+## M3. An antipodal pair is a perpendicular shear, a quarter-turn pair a near-shear; the square class is a seed's second-order regime at the shallowest Pell tie, and at level `128` it follows the same rule one octave up `[P]` / `[T]` / `[D]` harness `o026la`
+
+**Intuition.** Put two antipodal points into a configuration. Their factor in the Pell algebra is `Y² − η² ≡ 2 − η² = h`, a plain scalar: the
+hole factor of the point. Multiplying both Pell vectors by a scalar changes nothing about the angle between them. What the pair also does is
+shift the elementary symmetric functions, and that adds a multiple of the first Pell vector to the second: a *shear*. The shear goes along
+`h·q₁`, and because the quarter turn flips the sign of `h`, that direction is exactly perpendicular to `q₁` in the fold plane. So the inner
+product, the certificate, does not feel it (§116's factorisation), while the cross product, the anti-certificate, is pushed by the hole norm.
+Two antipodal pairs make the certificate vanish: in the fold plane the exact zero is a vector lying on the odd axis.
+
+Now turn one point of each pair by a quarter turn. The pair's factor stops being a pure scalar: it picks up a `Y`-term half a turn smaller
+(relatively). A seed is therefore an exact zero pushed off the odd axis by two half-turn-small perturbations. Its certificate is a
+two-variable expansion whose zeroth order vanishes. The two first-order terms always tie (residue field `F₂`), and the square class is the
+case where they cancel completely, so that the certificate sits at the second-order depth, **and** the Pell tie is at its shallowest. `[D]`
+
+**The shear** `[P]` (claim 1). Adding `(x, −x)` changes `e₁, e₂, e₃` by `0, −η², −η²e₁`, and the Pell factor is the scalar `h = 2 − η²`. So, exactly,
+
+`q₁(x, −x, r) = h·q₁(r)`,  `q̃₂(x, −x, r) = h·(q̃₂(r) + h·q₁(r))`,  `σh = −h`,
+
+`G(x, −x, r) = −h²·G(r)`,  `G⁻(x, −x, r) = −h²·(G⁻(r) + 2h·N(q₁(r)))`.
+
+Since `σh = −h`, `⟨q₁, hq₁⟩ = 0`: the shear is perpendicular to `q₁`. With two antipodal pairs on three points `G = 0` while `G⁻ ≠ 0`. Checked
+exactly at level `64`.
+
+**The near-shear** `[P]` (claim 2). For a quarter-turn pair `(x, ±ix)`,
+`(Y − η)(Y − η(±ix)) ≡ (2 ± iηξ) − (η ± iξ)Y mod (Y² − 2)`, with `η ± iξ = (1 ± i)(x ∓ i/x)` of depth `n/2 + 2` and a scalar part of depth `4`, like `h`.
+So a quarter-turn pair is an antipodal-type scalar plus a `Y`-term of relative depth `n/2 − 2`. Checked for every chiral `x` at levels `64` and `128`,
+both orientations.
+
+**The seed regime** `[T]` (claim 3; scratch `seedexp.py`). Method: the 2-D Laurent expansion of `G(a, −au, b, −bw, r)` in the two partners'
+rotations (DFT over `u, w ∈ μ₁₆`), then the Hasse expansion at the exact zero `u = w = 1`, on `40` seeds at level `64`.
+- The zeroth order vanishes.
+- *The square class.* The two first-order terms tie and cancel down to the second-order depth: `[113, 97, 81, 9, 25, 57, 53]` has first-order
+  depths `(196, 196)`, second order `212`, and `v(G) = 212`.
+- *The same regime off the square class.* `[53, 5, 13, 121, 33, 25, 1]` has `(180, 180)`, second order `204`, `v(G) = 204`, but `excT = 28`.
+- *What separates them* is the Pell tie `w = v(G) − n − excT`: `80` for the square row against `112`. The square class is the second-order
+  regime *at the shallowest Pell tie*. A seed whose first order leads (`[41, 73, 25, 61, 1, 5, 97]`, `v(G) = 172`) is not square-class anywhere in the sample.
+
+So the fold-plane accident is not a certificate that is unusually deep for its order. It is a certificate at its natural second-order depth
+measured against Pell coordinates that stay shallow.
+
+**The rule one octave up** `[T]` (claim 4; scratch `two128v.py`, `500` two-pair sets without an octagon at level `128`, pair offsets of
+`v₂ = 3, 4`). At the minimal tie offset `−60 = −(n/2 − 4)`:
+- pairs offset by `v₂ = 4 = log₂(n/8)` are square in `9` of `9` (`excT` `124, 140, 148`);
+- `v₂ = 3` splits between `108 = n − 20` (`7`) and the square class (`132, 140`; `4`);
+- `v₂ = 2` sits at `n − 12` (M2).
+
+So the level-`64` rule "`v₂ = 3`" is "`v₂ = log₂(n/8)`": an interlacing of the two pairs at an eighth of the half-clock. The largest `excT`
+seen is `148 = n + 20`, equal to the level-`64` maximum `84 = n + 20`.
+
+**Family maxima live in the square class** `[T]` (claim 5; scratch `census64.py`). At level `64` (lift `0`) the largest floor excess of each family
+is attained in the square class: `48` (two pairs, no octagon; tied by one ramified row), `72` (octagon), `112` (the three-pair orbit). Hence
+floor excess `≤` (family's minimal tie offset) `+` (largest `excT`), with equality on the orbit (`28 + 84`). Bounds (i) and (iii) of the
+§153 addendum are one bound read in two coordinates.
+
+**Reading** `[D]`.
+- *A mechanism for (ii).* An antipodal pair is invisible to the certificate because it shears along the perpendicular. A quarter-turn pair
+  is the same up to a half-turn-small `Y`-term, so the certificate of a two-pair seed starts at first order in the two `Y`-terms. Only if
+  that order cancels completely does it start at second order, about a turn below the exact zero. That cancellation together with a
+  shallow Pell tie is the square class.
+- *Why the interlacing.* An interlacing at `v₂ = log₂(n/8)` is plausibly what makes the two first-order terms cancel completely. They are
+  the gradients along the two pairs (§123), and when the pairs sit at an eighth of the half-clock the two gradients are related by an
+  eighth-turn rotation of the configuration, the sibling map of §151. `[C]`
+- *(iii) as a second-order statement.* Beyond the square threshold the excess is decided by the second-order terms `(Y_a², Y_aY_b, Y_b²)` and
+  the next. The observed ceiling `n + 20` at both levels says the second-order form never cancels by more than `24` ticks. Bounding that is
+  bounding the cancellation of a binary quadratic form in the two pairs' `Y`-terms: a finite question at each level, and the natural next
+  step. `[C]` `[X]` (M5): the ceiling is not a constant. On the dilation tower of `[1, 5, 9, 17, 25, 49, 57]` the excess over the tie is
+  `5n/4 − 12` (`n + 52` at level `256`), so the second-order cancellation grows with the level.
+
+The prize is not proved.
+
+---
+
+## M4. The fold plane under dilation: the hypotenuse dilates rigidly, the angle doubles except on octagons and the square class, and the deepest accidents of a level do not propagate `[T]` / `[D]` harness `o026lb`
+
+**Intuition.** The dilation `k ↦ 2k − 1` (the unfold of §107, the fractional row `1/2` of §129) takes a configuration one level up. Concretely it
+is the same configuration turned by a primitive `4n`-th root of unity. Under it each Pell coordinate behaves like a polynomial along its
+rotation pencil with all of its zeros in generic position: the depth doubles and loses two ticks per zero. The hypotenuse of the fold-plane
+triangle is the product of the two Pell coordinates, so it inherits an exact law. The angle is the certificate against the hypotenuse, and it
+inherits the certificate's dilation law, which has exceptions. So in the fold plane the dilation is rigid on the hypotenuse, and every
+exception sits in the angle. `[D]`
+
+**The Pell coordinates dilate by their full degree** `[T]` (claim 1; scratch `dilpell.py`, `250` random lift-`0` class sets, `64 → 128`).
+- `v(q̃₂) ↦ 2v(q̃₂) − (2N + 4)` on all `250`.
+- `v(q₁) ↦ 2v(q₁) − 2N` on all `220` tie cases. The exceptions, `2v(q₁) − (2N − 4)` (two escaped zeros), occur only without a tie (`excT = 0`,
+  `19` of `30`).
+
+So in the tie case the Pell tie dilates exactly, `w ↦ 2w − 4N − 4`, and
+
+`tie offset ↦ 2·(tie offset) − 4`.
+
+**The tie offset is therefore not bounded by a constant across levels:** `−28` at `64` maps to `−60` at `128` (the minimum observed there,
+M2–M3), and `+32` maps to `+60`. Bound (i) of the §153 addendum can only hold at birth, like lemma (S), with the induction over digits carrying
+it up.
+
+**The certificate's law fails exactly on octagons and the square class** `[T]` (claim 2). The dilation law `v(G) ↦ 2v(G) − 4N` (§107) holds on
+`229` of the `250` sets. It fails on `21`, every one of them with an octagon or in the square class: `13` at `−4N + 8`, `5` at `−4N − 16`, `1` at `−4N − 32`
+and `2` at `−4N − 48`. Off those, `excT ↦ 2·excT + 4`.
+
+The square class does not double. Named rows (level `64 → 128`, (tie offset, `excT`)):
+- *The octagon square rows leave the square class:* `(4, 68)` and `(4, 60)` both go to `(4, 92)`, and `92 < 128 − 4`.
+- *The three-pair orbit collapses:* `(28, 84) → (52, 44)`, certificate law `−156`, floor excess `112 → 96` instead of `224`.
+- *The no-octagon square class carries over:* `(−28, 68) → (−60, 148)`, with `148 = n + 20` the largest `excT` seen at `128`, and
+  `(−28, 76) → (−60, 140)`.
+- *The ramified maximum moves down a step:* `(−28, 52) → (−60, 108)`, the `n − 20` of M3's `v₂ = 3` rows.
+
+**Reading** `[D]`.
+- *The induction over digits, in the fold plane.* The hypotenuse is a product, and products dilate by their degree. So everything rigid in
+  the problem (the floor, the Pell tie, the generic angle) doubles under the unfold. A bound must then be proved where new structure is born:
+  at the seed's birth level, where the newborn two-pair configurations of `n − 12` (M2) and the no-octagon square class of `n + 4`, `n + 12`
+  appear.
+- *The deepest accidents are level-local.* The octagon's square class and the §110 orbit do not survive dilation. What survives is the
+  no-octagon square class, whose `excT` grows by at most `2·excT + 12` and stays at `n + 20` at both levels.
+
+  So a uniform statement plausibly needs only the newborn seeds at each level plus the one dilating square family. The census pattern says
+  that family's `excT − n` is `+4, +12` at birth and `+20` after one dilation. Whether it keeps growing along a dilation tower is the decisive
+  question for (iii) and the next computation (level `256` on the tower of `[1, 5, 9, 17, 25, 49, 57]`). `[C]`
+
+The prize is not proved.
+
+---
+
+## M5. Dilation towers at `64`, `128`, `256`: the no-octagon square class grows as `5n/4 − 12` over the tie, the octagon and the orbit heal once and then double, and every seed tower reaches about `3n/4` over the floor `[T]` / `[C]` / `[X]` harness `o026lc`
+
+**The question of M4, answered** `[T]` (claim 1). Does the no-octagon square class keep its excess over the tie at `n + 20`? No. Along the
+tower of `[1, 5, 9, 17, 25, 49, 57]` (`k ↦ 2k − 1` per level), (tie offset, `excT`) runs
+
+`(−28, 68) → (−60, 148) → (−124, 308)`   at `n = 64, 128, 256`,
+
+that is, tie offset `−(n/2 − 4)`, `excT = 5n/4 − 12`, floor excess `3n/4 − 8`. At each step the certificate gains `8` ticks over its dilation
+law (`excT ↦ 2·excT + 12`), so the excess over the tie is linear with slope `5/4`. **Bound (iii) is not "one turn plus a constant"; it is linear
+in the level, like every other piece.** `[X]` on M3's reading that the second-order form never cancels by more than `24` ticks. The floor
+excess `3n/4 − 8` is the framework's `3n/4` seven-point family (§§103, 146) seen in the fold plane.
+- The other no-octagon square row, `[1, 5, 13, 21, 29, 37, 45]`: `(−28, 76) → (−60, 140) → (−124, 284)`, generic doubling after birth.
+- The ramified-maximum row, `[1, 5, 9, 17, 33, 37, 53]`: `(−28, 52) → (−60, 108) → (−124, 220)`.
+
+**Octagons and the orbit heal once** `[T]` (claim 2).
+- `[1, 5, 9, 17, 29, 33, 49]`: `(4, 68) → (4, 92) → (4, 188)`.
+- The orbit `[5, 9, 21, 29, 37, 41, 53]`: `(28, 84) → (52, 44) → (100, 92)`.
+
+Floor excess `72 → 96 → 192` and `112 → 96 → 192`. The octagon's extra depth is a native-level effect (§104's "the cap is a native-level
+effect"). After one dilation the tower is generic and doubles. A generic tower doubles throughout: `[1, 13, 41, 57, 85, 101, 117]`
+`(−20, 20) → (−44, 44) → (−92, 92)`, floor excess `0`.
+
+**What the towers say in the fold plane** `[D]`.
+- *Every seed tower reaches about `3n/4` over the floor at `256`* (`184`, `192`, `192`), whatever its birth.
+- *The square class survives only on the no-octagon tower*, where the Pell tie stays at its minimum `−(n/2 − 4)` and the angle grows as
+  `5n/4 − 12`. The two coordinates of the fold-plane split diverge linearly in opposite directions while their sum stays `3n/4 − 8`. So
+  neither half can be bounded separately by anything better than a multiple of `n`. The right fold-plane statement of the core is a bound on
+  the sum, the floor excess, and its natural size along towers is `3n/4`.
+- *The Pell dilation laws of M4 as a pencil statement* `[C]`. Along its rotation pencil a Pell coordinate of formal degree `D` (`N` for `q₁`,
+  `N + 2` for `q̃₂`) is `t^{−D}R(t²)`. The dilation evaluates `R` one level up, at a point one tick from `s = 1`. So
+  `v(q(dil)) = 2v(q) − 2D` holds exactly when all `D` zeros of `R` sit at the generic closeness `2` from `s = 1`, the top coefficient being a
+  Schur function of the points themselves. The `q₁` exceptions (`−2N + 4`, only without a tie) would be two escaped zeros, as for the certificate's
+  residue `s(s + 1)⁵` in §147. A proof would be the Pell analogue of the peer's `λ = 4N` (§§147, 148).
+
+The prize is not proved.
+
+---
+
+## M6. Binary trigonometry in the fold plane: every pair is a half-angle split of its centre, a quarter-turn pair is the hole split, the orientation bit is a digit of the centre, fold and dilation are the two binary shifts, and the towers are half-angle depths `[P]` / `[T]` / `[D]` harness `o026ld`
+
+*Binary trigonometry here means the trigonometry of the `2`-power angles: nested radicals `2cos θ = ε₀√(2 + ε₁√(2 + ⋯ + ε_{M−2}√2))` with
+Gray-code signs, Viète's product, the half- and double-angle formulas, and the nested-radical basis (discussion note H13.2, §22). This
+section uses it on the objects of M1–M5.*
+
+**Intuition.** In binary trigonometry a configuration is a binary tree of angles. Two points are a centre split by a half-angle. The
+half-angle's cosine carries how early they separate in binary (the pair energy), and the centre's cosine carries their sum. The fold
+doubles every angle, which strips the outermost radical. The dilation inserts the same innermost radical under every point. The hole `√2` is
+the innermost radical itself, so the Pell coordinates, which read the polygon at `±√2`, read it at the bottom of every point's tower. A
+quarter-turn pair is the special split whose half-angle *is* the hole angle `π/4`. Its two hole values are the centre's cosine times two
+half-angle squares, so modulo squares the pair is invisible one level up. `[D]`
+
+**Every pair is a split** `[P]` (claim 1). For chiral `k_a, k_b` put `c = (k_a + k_b)/2` and `a = (k_b − k_a)/2` (both integers), with centre cosine
+`C = 2cos φ` and half-angle cosine `2cos α`. Then
+
+`e₁ = C·2cos α`,  `e₂ = C² − 2 + 2cos 2α`,  `(Y − η_a)(Y − η_b) ≡ (C² + 2cos 2α) − C·2cos α·Y mod (Y² − 2)`.
+
+These are prosthaphaeresis and its product companion. `v(2cos α) = 2^{v₂(k_b − k_a)}` is the pair energy (the difference tree of §125) and
+`v(C) = 2` (the sum tree's base). Antipodal pairs (`α = π/2`, `2cos α = 0`) are pure scalars, M3's perpendicular shear.
+
+**A quarter-turn pair is the hole split** `[P]` (claim 2). With `C` the cosine of its centre (the short-arc midpoint, `α = π/4`):
+
+`e₁ = √2·C`,  `e₂ = C² − 2`,  Pell factor `C(C − √2Y)`.
+
+Two quarter-turn pairs give the closed form `C_aC_b·[(C_aC_b + 4) − √2(C_a + C_b)Y] = 2C_aC_b·(Y − C_a/√2)(Y − C_b/√2) mod (Y² − 2)`.
+- *In the Pell algebra* each pair acts as one virtual point of cosine `C/√2 = √2 cos φ`.
+- *Its elementary symmetric data* are twice that: `e₁ = √2C = 2·(C/√2)`.
+
+So a seed is not a five-point object in disguise; the two descriptions differ by the factor `2`, one turn.
+- *The hole values* are `W_± = C(C ∓ 2)`. By the half-angle formulas, `C − 2 = (y − 1/y)²` and `C + 2 = (y + 1/y)²` with `y = ζ_{4n}^{centre}`
+  the half-angle point. So **a quarter-turn pair's hole ratio `W₋/W₊` is a perfect square one level up**, `−cot²(φ/2)`: the mod-squares shadow
+  of a pair is trivial in the half-angle field.
+
+Checked on `100` random clusters at level `64`, both orientations of each pair, and the half-angle squares in `Z[ζ₂₅₆]`.
+
+**The orientation bit is a digit of the centre** `[P]` (claim 3). §125's orientation of a quarter-turn pair (top bit of `k + k′ + 2 mod 2n`) is bit
+`M − 1` of `(centre + 1) mod n`: whether the centre, one click on, lies in the second quarter modulo `π`, i.e. `sin 2(θ_c + π/n) < 0`. Lifting one
+point of the pair moves the centre to the other bisector and flips the bit. M2's octagon rule therefore reads in centres:
+- in an octagon each pair's centre is a point of the other pair (`c₀ + 16` and `c₀ + 32`);
+- the square class needs the free point at an edge midpoint of the octagon, on the side of the pair whose doubled centre has positive sine.
+
+**Fold and dilation are the two binary shifts** `[P]` (claim 4).
+- *The fold* `2cos 2θ = (2cos θ)² − 2` strips the outermost radical, the top Gray layer.
+- *The dilation* `k ↦ 2k − 1` inserts a `0` at bit `2`: bits `≥ 2` move up one and bits `0, 1` stay `1, 0`. In radicals, every dilated point gets
+  the same innermost layer (the hole label of class `1 mod 8`) and the old layers move one level out.
+
+So a dilated configuration is bottom-aligned, and a newborn is a configuration that uses both hole labels, both classes mod `8` (the seeds of
+§108). This is why M4's dilation laws are rigid: dilation adds no new information at the bottom, where the hole reads the polygon.
+
+**The towers are half-angle depths** `[T]` (claim 5; data of M5). `v(2cos(π/2^j)) = n/2^{j−1}` for `j ≥ 2`. Along the no-octagon square tower:
+- tie offset `= −v(2cos π/4) + 4`;
+- `excT = 2v(2cos π/4) + 2v(2cos π/16) − 12`;
+- floor excess `= v(2cos π/4) + 2v(2cos π/16) − 8`.
+
+After healing, the octagon and orbit towers have floor excess `v(2cos π/4) + v(2cos π/8) = 3n/4`. Every quantity that scales is the depth of
+one of the special half-angle cosines of the configuration: the quarter-turn split `π/4`, the octagon `π/8`, the interlacing `π/16`. The
+constants `−12, −8, 0` are the only data that do not scale. Checked at `64, 128, 256`.
+
+**The binary ladder** `[T]` (scratch `ladder.py`, level `128`). Split one centre `y` by `π/4, π/8, π/16` at a fixed five-point rest. In most rows
+`v(G₇) = v(G₅(rest)) + 8`, the value of `−h²G₅(rest)` (§116). Every binary split acts on the certificate like an antipodal pair to leading
+order, and the deviations (`−8, +16, +24` in `6` rows) are the rows where the split's half-angle term reaches the leading digit. `[X]` (imprecise count): in `11` of the `17` splits computed (`6` centres, `j = 2 … 5`) `v(G₇) = v(G₅(rest)) + 8`; the
+other six differ from that value by `−16, −8, −8, +8, +16, +16`, five of them at the finest split `π/32`.
+
+**Reading** `[D]`.
+- *What binary trigonometry adds.* The configuration is a binary tree. Every node is a centre with a half-angle split, and every 2-adic
+  quantity seen in M1–M5 is a sum of half-angle depths plus a constant: the pair energies (`2cos α`), the sum tree (`C`), the floor, the tie
+  offset, the excess over the tie along towers. The hole is the bottom radical. A quarter-turn pair is the split whose half-angle equals
+  the hole angle, and that coincidence is what lets it pass through the Pell algebra as a single virtual point.
+- *For (ii).* A quarter-turn pair's hole ratio is a square one level up. Two pairs therefore leave the configuration's hole data unchanged
+  modulo squares, and the square class (M2: exactly two pairs plus one finer interlacing) is the case where the remaining hole data also
+  close up. Making "close up" precise, as a statement about the virtual points `C_a/√2, C_b/√2` and the rest at the level of the half-angle
+  field, is the binary-trigonometric form of (ii). `[C]`
+- *For the towers.* The constants `−12, −8` are where a proof would have to land. Everything else is a half-angle depth, fixed by the
+  configuration's binary tree and doubled by every dilation.
+
+The prize is not proved.
+
+---
+
+## M7. The square class sits inside the square-wave equality set: every square-class set has a top quad with skeleton `W − 4`, and inside that set the minimal tie offset decides `[T]` / `[D]` harness `o026lf`
+
+*A cross-check proposed by the peer lane of §§152–158: §156's square-wave law bounds the skeleton by `W − 4`, where `W` is the largest order of a
+pair or a quad of the class set (`W_tree` of `o026kt`). Its equality case, a top quad (two quarter-turn pairs at cross distance `≥ 3`, `W = 40` or
+`48` at level `64`), is where §158's dilation `+4` and `skeleton ≡ 4 mod 8` live. The peer predicted the square class to be inside it.*
+
+**The test** `[T]` (claim 1; scratch `census64.py` + `topquad.py`, all `11,440` class sets at level `64`, lift `0`).
+- *Every square-class set is a top quad at equality.* All `388` square-class sets have `W ∈ {40, 48}` and skeleton `= W − 4` (`36` or `44`,
+  `≡ 4 mod 8`).
+- *The inclusion is proper.* The equality set has `960` members (`512` at `W = 40`, `448` at `W = 48`). Inside it the tie offset decides:
+
+| `W`, skeleton | square class (tie offset, `excT`) | ramified (tie offset, `excT`) |
+|---|---|---|
+| `40`, `36` (no octagon) | `(−28, 68)`, `(−28, 76)`: `256` | `(20, 20)`, `(20, 28)`: `256` |
+| `48`, `44` (octagon) | `(4, 60)`, `(4, 68)`: `128`; orbit `(28, 68 … 84)`: `4` | `(4, 44)`: `128`; `(12, 36 … 52)`: `128`; three pairs `(28, 20 … 52)`: `60` |
+
+- *Off equality.* Top-quad sets below equality (skeleton `16, 24, 32`) have `excT ≤ 28`. The no-octagon rows of M2 at `excT = n − 12` have `W = 36`:
+  they are not top quads.
+
+**Reading** `[D]` (claim 2). The fold-plane square class (the Hensel regime of §§49, 65, 71) is the square-wave equality set cut by the
+minimal tie offset of its family. The two lanes see the two halves of one condition:
+- the skeleton side (characteristic `2`, square waves) sees the top quad, i.e. the cheapest committees cancel as far as the quad allows;
+- the Pell side sees whether the Pell tie sits at its floor, `−(n/2 − 4)` without an octagon, `4` with one.
+
+When both happen, the certificate is at its second-order depth against Pell coordinates at their shallowest (M3), and the excess over the
+tie passes one turn. In binary trigonometry (M6): a top quad is two hole splits whose centres are an eighth turn (`W = 48`, the octagon) or a
+sixteenth turn (`W = 40`) apart, and the tie offset decides on which side of the hole the remaining points pull the Pell coordinates.
+
+The prize is not proved.

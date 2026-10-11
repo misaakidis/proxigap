@@ -6905,5 +6905,146 @@ The product formula `|2|_∞·|2|₂·∏|2|_p = 1` is the bookkeeping. The fold
 So the whole quantitative content is how many binary digits a point of the `2`-adic fold circle can share with its missing right angle.
 `[D]` The prize is not proved.
 
+## 160. Fold time and the three exponentials: a root of unity is `e^{iπk/n}` at infinity, `(1 + π)^k` at `2` and `g^{k(p−1)/2n}` mod `p`; the angle's binary string is read from the top, from the bottom and not at all; and along fold time the product formula forces every chain to die `[P]` / `[T]` / `[M]` / `[D]` harness `o026kz`
+
+**The user's questions**: is time the number of folds, how do the angles plug in, and what is the relationship of mod `2`, mod the prime and
+mod infinity, the place that gives Euler's `e`? `[D]`
+
+**Intuition.**
+- *Time is the fold count.* One fold doubles every angle, `θ ↦ 2θ`. The trigonometric step is the double-angle formula:
+  `sin 2θ = 2 sin θ cos θ`, `cos 2θ = 2cos²θ − 1`, and in the fold plane `(c, s) ↦ (c² + ds², 2cs)` (§157).
+- Plugging in the angles means evaluating one trigonometric expression, the committee formula of §143 with the Pell factors, at the
+  configuration's angles `θ_i = πk_i/n`, and at fold time `j` at the angles `2^jθ_i`. Each place plugs them in with its own exponential:
+  - **at infinity** `ζ^k = e^{iπk/n}`, Euler's formula. The angle is a real number and its binary expansion is read from the top: the size
+    `|ζ^k − 1| = 2|sin(πk/2n)|` is set by the leading bits, and the fold forgets the top bit (the Bernoulli shift; `|2|_∞ = 2`, expanding);
+  - **at `2`** `ζ^k = (1 + π)^k = Σ_s C(k, s)π^s`, the binomial series with `π = ζ − 1`. This is the `2`-adic Euler formula: the exponent `k` is
+    the angle and the binomial series is the exponential. Mod `2` Lucas keeps exactly the `s ⊆ k`, the square waves of §§154, 156. The string
+    is read from the bottom: `v(ζ^k − 1) = 2^{v₂(k)}` is set by the lowest bit, and the fold appends a zero bit, doubling the depth (`|2|₂ = 1/2`,
+    contracting);
+  - **at the prize prime** `ζ^k = g^{k(p−1)/2n}` for a primitive root `g`, the discrete exponential. The string is not read at all: the fold is
+    squaring in `F_p^×`, a permutation of the odd part (`|2|_p = 1`), and there are no sizes, only zero or not zero.
+- *Euler's identity holds at all three*: `e^{iπ} = −1`, `(1 + π)^n = −1`, `g^{(p−1)/2} ≡ −1`.
+- *Euler's `e` itself.* The `2`-adic exponential converges only on `4Z₂`, and the `2`-adic logarithm kills every root of unity. So at `2` the
+  angle of a torsion point cannot be read through `log`; it has to be read through the exponent, which is why the binomial series (the Mahler
+  expansion) replaces `e`. In fold time the depth grows like `2^j = e^{j ln 2}`, and the product formula `|2|_∞·|2|₂ = e^{ln 2}·e^{−ln 2} = 1` is
+  where `e` and `2` meet.
+
+**Exact statements** `[P]` (claims 1, 2). The binomial identity `ζ^k = Σ_s C(k, s)π^s` holds in `Z[ζ]`. The three Euler identities hold, checked
+with `p = 257` at `n = 64`. And `v(ζ^k − 1) = 2^{v₂(k)}` with `v(ζ^{2k} − 1) = 2v(ζ^k − 1)` below one turn.
+
+**The relation of the three places is the product formula, read in fold time** `[T]` (claim 3). For the reduced certificate `H = G/2`, a
+nonzero algebraic integer,
+
+`log₂|N(H)|_∞ = v₂(N(H)) + Σ_{p odd} v_p(N(H))·log₂ p`:
+
+the archimedean size of the whole Galois orbit (mod infinity, Euclidean sines, Euler's `e`) equals the `2`-adic share (mod `2`, the depth)
+plus the odd primes (mod `p`, the prize prime among them, each accident there costing `log₂ p` bits). Run it along fold time:
+- **The `2`-adic share is conserved.** `V_j = v₂(N(H_j))` equals the own-level depth, which the octave rule keeps fixed.
+- **The archimedean budget halves.** The degree halves with each fold, while the average per conjugate stays bounded.
+
+On two level-`64` chains:
+
+| configuration | level `64` | level `32` | level `16` |
+|---|---|---|---|
+| `(21, 97, 41, 45, 49, 57, 125)` | `V = 108`, archimedean `452.66` (`7.07`/conjugate) | `V = 108`, archimedean `226.30` (`7.07`/conjugate) | death |
+| `(5, 13, 25, 97, 101, 53, 125)` | `V = 92`, archimedean `328.43` | `V = 92`, archimedean `124.70` | death |
+
+Three chains at `128` (scratch `foldtime.py`) conserve `V = 108, 92, 164` in the same way.
+
+**Every chain must die** `[P]` (claim 4). Since `|N(H_j)| ≥ 2^{V}` and `|N(H_j)|_∞ ≤ (sup|H|)^{n_j}`, the conserved share must fit in a budget that
+halves per fold: `V ≤ n_j·log₂ sup|H|` at every level the chain reaches. So every chain meets a seed (dies) by level `V/log₂ sup|H|`
+(`sup|G₇| ≈ 2^{28.6}`, §127). With the measured per-conjugate averages in place of the sup, the predicted death level matches the observed one on
+the samples (for the first chain `108/7.07 ≈ 15.3`, death at `16`). The Haar average of `log₂|G/2|` (the Mahler measure, the budget per conjugate
+of a generic orbit) is about `1.6` bits for five points and `4.5` for seven `[M]` (claim 5); chiral orbits sample cluster subtori and average more.
+
+**Reading** `[D]`. This is the geometric-series picture made exact. The archimedean side is a budget of `n + n/2 + n/4 + … = 2n` conjugate
+slots, Euclidean and equidistributed. The `2`-adic side is a conserved charge, the own-level depth, which per conjugate doubles each fold. The
+prize prime is a bystander that can only absorb whole factors of `log₂ p`.
+- The depth bound would follow from two facts: a bound on the archimedean average per conjugate along chiral orbits (a Mahler-measure
+  statement), and the fact that a chain lives down to its seed's birth level. That would be a linear bound with constant equal to the
+  per-conjugate average, about `4` to `11` bits at the levels measured. The conjectured constant is `2` per level in excess.
+- So the archimedean route by itself stays weaker than the truth. What it explains is *why* chains must die, and why only finitely many folds
+  separate any configuration from its seed.
+
+The prize is not proved.
+
+## 159. The anatomy of the deepest accident: every point splits into the even and odd samples of its square pulse, the cross term of a quad is its two side cosines times the boxcar at the mean of the diagonal, and the octagon's cap `w − 1` is the mirror's Frobenius defect in that cross term `[P]` / `[T]` / `[C]` / `[D]` harness `o026kw`
+
+**The question.** §154 and the peer's §156 found the parallelogram law: in the square-wave model (characteristic `2`, where lemma (S) is decided below `3n/4`), the skeleton is at most `4w − 4`, with `w = 2^a + 2^b` the order of the cross term of the heaviest additive parallelogram (quad). Equality holds on the octagon, `w = 2^{m−1} + 2^{m−2}`, which gives `3n/4 − 4`. Where does the `−4` come from, and what stops the accident exactly there? `[D]`
+
+**Intuition.**
+- Sample a square pulse at the even and at the odd positions. The even samples are a pulse of half the width. The odd samples are two spikes at the ends, a cosine. In characteristic `2` this radix-2 decimation is the Frobenius split of the point into a square and `T` times a square.
+- A quad of classes is an `F₂`-affine plane up to its cross term (§154), and the cross term is again a product of square-wave spectra: the two side cosines times the boxcar at the mean frequency of the diagonal.
+- The committee sum, seen as a function of the quad's fourth point, is a polynomial of degree at most four. The square half of the cross term puts the configuration near one of its zeros: this is the accident, the tie chain of §§123, 147 in characteristic `2`.
+- The `T`-half, the mirror's share, is what keeps the configuration off the zero. It enters one tick below the cross term, because the cosine is `T` times a square, `η = T·Box²` (§154). That tick is the `−1` in `w − 1`, i.e. the `−4` in `3n/4 − 4`.
+
+**The Frobenius split of a point** `[P]` (claim 1). Over `F₂`, with `D_j = x^j + x^{−j}` the class cosine (a Dickson polynomial in `T`),
+
+`Box_{1+4j} = Box_{2j+1}² + T·(D_j/T)²`.
+
+*Proof*: `Σ_{|i|≤2j} x^i` splits into even `i`, giving `(Σ_{|i′|≤j} x^{i′})² = Box_{2j+1}²`, and odd `i`, giving `(x^{2j} + x^{−2j})/(x + x^{−1}) = D_j²/T`.
+- For even `j` this is the dilation identity `Box_{1+8j′} = Box_{1+4j′}² + D_{j′}⁴/T` (the peer takes the dilation law from it, §158).
+- On the bit coefficients it reads `a_{2i} = a_i² + T^{2i−1}D_i²`. The character model `(1 + T)^j` of §154 has `a_{2i} = a_i²` exactly, so **the Frobenius defect `T^{2i−1}D_i²` is the whole difference between a cosine and a bare point**.
+
+**The cross term of a quad** `[P]` (claim 2). For classes `{p, p + e₁, p + e₂, p + e₁ + e₂}`,
+
+`Box_{1+4p} + Box_{1+4(p+e₁)} + Box_{1+4(p+e₂)} + Box_{1+4(p+e₁+e₂)} = D_{e₁}·D_{e₂}·Box_{4p+2e₁+2e₂+1}`.
+
+That is the product of the two side cosines and the boxcar at the mean frequency of the diagonal, `(k_p + k_{p+e₁+e₂})/2`. Its order is `2^{v₂e₁} + 2^{v₂e₂} = w`. By claim 1 the boxcar splits again, so for `s = 2p + e₁ + e₂` even the cross term has
+
+`T`-half   `ε_T = D_{e₁}D_{e₂}D_{s/2}²/T`,   of order `w − 1 + 2^{v₂ s}`.
+
+Both are one-line consequences of `Box_w = (x^{(w+1)/2} + x^{−(w−1)/2})/(x + 1)`.
+
+**The defect sets the cap** `[T]` (claims 3, 4).
+- *Knockout.* On the deepest class sets at `64` and `128` (`skT = 11` and `23`, i.e. `3·2^{m−2} − 1`), remove the `T`-half of the octagon's cross coefficient `a_{3Q}` (`Q = 2^{m−2}`). The skeleton jumps past the cap, to `12, 14, 16` at `64` and to `26, 24, 24` at `128`. Removing the defect from `a_Q`, `a_{2Q}` or `a_{3Q/2}` changes nothing.
+- *Anatomy.* Let `q` be the quad's fourth point. The committee sum is a polynomial of degree `≤ 4` in `y_q` (`s_{4321}` has degree `4` in each variable). Write `F₀` for its value with `ε_T` removed from `y_q`, and `F₁ = ∂S/∂y_q`. On five deepest class sets at `64` and `128`:
+  - `ord F₁ = e_min − 2^a` (`2^a` the smaller side level), `ord ε_T = w − 1 + 2^a`, so `F₁ε_T` sits at exactly `e_min + w − 1`;
+  - `ord F₀ ≥ e_min + w`, and `ord(S − F₀) = ord S = e_min + w − 1`.
+
+  **The skeleton of the deepest accident is the defect term**: the derivative of the committee sum along the quad, times the mirror's share of the cross term. The `2^a` cancels between the two factors.
+- *Three levels.* At `256`, all `34 220` class sets through the top ball `{0, 16, 32, 48}` have `skT ∈ {32, 40, 44, 47}` (`28060`, `1536`, `2048`, `2576` class sets), i.e. skeleton `128, 160, 176, 188`. The maximum `188 = 3n/4 − 4` is again below the first carry `192`, so these are true skeletons by §154 claim 1. With `44` at `64` and `92` at `128`, the law `3n/4 − 4` is now visible at three levels.
+- *The law at 256* (scratch `para6.py`, `3000` random class sets through `0`): no violation of `skeleton ≤ max(4w − 4, n/2 − 8)`, with equality `w − 1` attained at `w = 34, 36, 40` (`skT = 33, 35, 39`). The largest value off heavy quads is `skT = 30 = 2^{m−1} − 2`, the generic term.
+
+**What a proof of the parallelogram law needs** `[D]` / `[C]`. Write `S = F(ε_T)` with `F(t) = F₀ + F₁t + F₂t² + F₃t³ + F₄t⁴`. The terms `F_rε_T^r` with `r ≥ 2` are far deeper. So:
+
+`S ≡ F₀ + F₁ε_T`   to beyond `e_min + w`,   `ord F₁ε_T = e_min + w − 1 + (2^{v₂ s} − 2^a) + (ord F₁ − e_min + 2^a)`.
+
+The upper bound `ord S ≤ e_min + w − 1` then needs two lemmas:
+- **(D1)** the derivative bound `ord ∂S/∂y_q ≤ e_min − 2^a`. This is a statement of the same kind as (S), about a sum over the committees through `q`, but with one chord removed from each term.
+- **(D2)** no tie between `F₀` and `F₁ε_T` at `e_min + w − 1`. In the data `F₀` is always at least a tick deeper. A natural route is the Frobenius halves: `ε_T` is `T` times a square, so if the leading term of `F₀` lies in the square half, the two cannot cancel (§154: `v(A² + TB²) = min(2v(A), 2v(B) + 1)`).
+
+Below the octagon level the same anatomy should hold for every quad, with `(D1)` at that quad's own side level. The generic term `n/2 − 8` belongs to configurations without a heavy quad, where the floor itself dominates. That is the zero-ISI regime of §149, and its bound is a separate, easier question.
+
+**Reading** `[D]`. Accidents in the square-wave model are near-zeros of a degree-four polynomial in the bend of a quad. The bare points (pure characters) would sit on the zero to at least the cross-term order. The cosine, a point plus its mirror, is pushed off by its odd samples, which are exactly the class cosine `D_j`, one tick below. So the prize's three-quarter-turn law is a statement about the odd samples of the square pulses: they are never all hidden. The mirror in the real axis is what makes the certificate finite.
+
+The prize is not proved.
+
+## 158. The dilation law as a radix-2 butterfly: Frobenius plus one T-half, two halves that cannot cancel, two Hasse derivatives that decide which half leads, and the "+4" as the persistence of equality in the square-wave law `[P]` / `[T]` / `[C]` harness `o026kx`
+
+**Setting** (binary, carry-free; §§154, 156). Over `F₂[[π]]` with `x = 1 + π`, `T = x + 1/x` and `Box_k = Σ_{|i|≤(k−1)/2} x^i`, a chiral point `k = 1 + 4j` has `x^k + x^{−k} = T·Box_k²`. So the committee sum is `S₁ = T^{10}·s(Box)²` with `s = s_{(4,3,2,1)}` (the peer's §154), and the skeleton is `4s_T` with `s_T = ord_T s(Box) − e_min`, `e_min = E_min/4`. The chiral dilation `k ↦ 2k − 1` sends `j ↦ 2j`.
+
+**The doubled pulse** `[P]` (the peer's identity, §159; claim 1). `Box_{1+8j} = Box_{1+4j}² + D_j⁴/T`, with `D_j = x^j + x^{−j}`: the even samples of the doubled pulse are the old pulse squared (Frobenius), and the odd ones are the class cosine to the fourth power over one `T`. This is the radix-2 even/odd split.
+
+**The butterfly** `[P]` (claim 2). Put `y = Box_{1+4j}`, `b = D_j²/T`, so the dilated point is `Y = y² + T b²`, and let `H_r` be the `r`-th Hasse derivative of `s` at `y` in the direction `b`. Taylor commutes with Frobenius, so
+`s(Y) = Σ_r T^r H_r² = Q₀² + T·Q₁²`,  `Q₀ = H₀ + T H₂ + T² H₄ + …`,  `Q₁ = H₁ + T H₃ + …`.
+The two halves have `T`-orders of opposite parity, so they cannot cancel:
+`ord s(Y) = min(2·ord Q₀, 2·ord Q₁ + 1)`.
+Checked against the directly computed dilated sum on all `715` Galois orbits at level `64`. The dilation is a radix-2 butterfly whose two outputs live in disjoint parity classes.
+
+**Which half leads** `[T]` (claim 3, all `715` orbits at `64 → 128`).
+- `s_T` even: `ord H₁ > ord H₀` and `ord H₂ ≥ ord H₀`, so `ord Q₀ = ord H₀` and the dilated `s_T` is `2s_T`. The skeleton doubles.
+- `s_T` odd (only `9` and `11`): `ord H₁ = ord H₀` and `ord H₂ = ord H₀ − 1`, so `T H₂` cancels `H₀` inside `Q₀` (residue field `F₂`) and `Q₁` leads: dilated `s_T = 2s_T + 1`, i.e. skeleton `↦ 2·skeleton + 4`.
+
+This is the dilation law of §§103, 107 and 148 (skeleton `↦ 2·skeleton + {0, 4}`), now with its mechanism. Since every committee energy is even (a five-committee has `0`, `4` or `6` cross-parity pairs; the peer, §159), "skeleton `≡ 4 mod 8`" means exactly "the sum lives in the `T`-half".
+
+**The +4 is the square-wave law's −4** `[T]` / `[P]` (claim 4). `s_T` odd `⟺` skeleton `≡ 4 mod 8` `⟺` skeleton `= W − 4`, equality in the square-wave law of §156, on the top quads. This holds on all `715` orbits at `64` and on `600` configurations at `128`. Dilation adds one bit to every 2-adic depth, so `W ↦ 2W`, and `2(W − 4) + 4 = 2W − 4`: **the dilation carries equality to equality**, and the alignment law of §113 (`u = 0` iff the skeleton is byte-aligned) reads as "off equality, the skeleton is byte-aligned and doubles". The law holds again from `128` to `256` on `120` configurations (`40` with a planted top quad, `16` showing the `+4`), in the carry-free model, which is exact below `3n/4`.
+
+**What is left** `[C]`. The dilation law follows from two Hasse-derivative statements at the boxcar point in the direction `b = D²/T`:
+- off equality, `ord H₂ ≥ ord H₀` and `ord Q₁ ≥ ord H₀`;
+- at equality, `ord Q₁ = ord H₀` and `T H₂` ties `H₀`.
+
+The peer warns (§159) that the expansion is not perturbative at the top, because `D_j/T` is a unit for odd classes and `Q₀, Q₁` can differ from `H₀, H₁` by many orders. So a proof should work on `Q₀, Q₁` directly. The natural one is the Klein group of the top quad, which pairs the committees of `H₀` with those of `T H₂`. Together with the peer's lemmas (D1), (D2) for the parallelogram law, this would make (S) and its level induction one statement about the top quad. The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
