@@ -10107,5 +10107,46 @@ region.
 
 The prize is not proved.
 
+## 211. The fold plane on the radii: the carry-free order is two Pell orders plus one angle, the second radius is the second Pell coordinate plus the depth of the cosine, Hensel's square class sorts the accidents, and the angle lives one carry down on the Cayley coordinate `[P]` / `[T]` / `[D]` harness `o026ny`
+
+*The user asked to use the modular polar fold calculus and its unit and plane (§§41, 47, 49, 54, 57, 169–171). Everything below is computed in the
+rings: `q₁, q̃₂ ∈ Z[ζ_n]` one rung down, channels `A + ζ_nB` with `A, B ∈ Z[ζ_{n/2}] = Z[y]/(y^{n/4} + 1)`, `y = ζ_{n/2} = x⁴`, the Pell metric
+`N(q) = A² − yB²`, the certificate leg `T̃ = ⟨q₁, q̃₂⟩ = A₁A₂ − yB₁B₂`, the anti-certificate `D = A₁B₂ − A₂B₁`, `M̃ = −N(q₁)N(q̃₂)/y`. One `K`-unit of
+depth is four level-`n` units; `e = v_K(2) = n/4`.* `[D]`
+
+**The identities in the rings** `[P]` (claim 1). `T̃² = −y(M̃ − D²)` and `v(G) = n + 4v_K(T̃)` on every configuration (§§49, 57 recomputed).
+
+**The tie and the root approximation** `[T]` (claim 2). Every sample is in the tie case `v(yD²) = v(N(q₁)N(q̃₂))`, and the excess over the tie,
+`e_tie = v(T̃) − v(q₁) − v(q̃₂)`, equals half the relative depth of `M̃ − D²` exactly: the certificate measures how closely the anti-certificate
+squared approximates the norm product.
+
+**The carry-free order is two Pell orders plus one angle** `[P]` / `[T]` (claim 3). The Pell coordinates are carry-free, `v(q₁) = ord q̄₁` and
+`v(q̃₂) = ord q̃̄₂`, on every sample. So, with §208's `j₀ = 4N + a + b` and §209's `a = ord q̄₁ − (2N + 4)`,
+
+**`j₀ = ord q̄₁ + ord q̃̄₂ + e_cf`,  `b = ord q̃̄₂ − (2N − 4) + e_cf`,**
+
+where `e_cf = j₀ − ord q̄₁ − ord q̃̄₂` is the carry-free part of the angle's depth. The first radius is the first Pell coordinate; the second radius
+is the second Pell coordinate plus the depth of the cosine of the fold-plane angle. The true excess over the tie is `e_tie ≥ e_cf`, with
+`e_tie > e_cf` only in the square case: on the orbit's sign pattern at `64` the angle is `52` carry-free and `84` true, the lift accident of §200
+read on the plane as `32` extra digits of the cosine.
+
+**Hensel sorts the accidents** `[T]` (claim 4). The unit part of `M̃` is a 2-adic square exactly on the configurations with `e_tie > n` (the orbit's
+sign pattern, `84 > 64`; two five-point sets at `64` with `68 > 64`), and a non-square on every other sample, the Hensel peel stopping at an odd
+`K`-valuation below `2e` (`3, 7, 11, 35`). The H counterexample at `128` (`e_tie = 68 < 128`, top zero level `56`) is a non-square: its cluster is
+below the Hensel threshold, as §49 requires, and it needs no square to exist. So the square-class dichotomy and the digit picture agree:
+an excess over the tie beyond one turn, i.e. a cluster of zeros beyond the fold's circle together with a lift accident, needs `M̃` square,
+and the orbit is the only such sample.
+
+**The Cayley coordinate** `[P]` / `[T]` (claim 5). With `z = T̃ + ζ_nD` and `ρ = z/σz = 1 + 2a`, `min(v(ρ − 1), v(ρ + 1)) = n` and
+`max = n + |v(T̃) − v(D)|` (§171): in the tie case `v(ρ + 1) = n + e_tie`, and on the one no-tie sample the roles are exchanged (`64` and `76`).
+The fold-plane doubling `ρ ↦ ρ²` is the logistic map `a ↦ 2a(1 + a)`, exact in `Z[ζ_{2n}]`.
+
+**Reading** `[D]`. The plane gives the digit picture its two missing names. The two radii of the second-moment form are the two Pell
+coordinates, and the angle between them is what the second radius carries beyond the second coordinate: `j₀ = ord q̄₁ + ord q̃̄₂ + depth(cos φ)`.
+The accidents of §210 are now a statement about one unit: the angle `ρ` comes within more than one turn of the straight angle `−1` only when
+the norm product is a square, and then the extra digits are the root approximation `M̃ − D² = (m − D)(m + D)`. The first turn's position of
+§210, `j₁*`, is therefore governed by the square class of `M̃` and by how close `D` sits to `√M̃`: the base of the octave induction is a
+root-approximation statement in `Q₂(ζ_{n/2})`, which is §49's open "root-approximation question", not solved here. The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
