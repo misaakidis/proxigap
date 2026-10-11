@@ -7675,5 +7675,45 @@ The scratch run `charsums.py` gives the same at `p = 12289` (mean `0.89`, max `2
 
 The prize is not proved.
 
+## 173. Nine points exhaustively at 64, and the seed step of the induction: a seed is either dominated by one pair's one-pair value, and then nonzero by the induction on N, or its one-pair values cancel, and those are the accidents `[T]` / `[D]` harness `o026lz`
+
+**Why this section.** §166 reduces the core statement (nonvanishing for every `N` and every level) to two inputs: the octave rule, and the
+seeds at their birth level. This section generalises the seed data to nine points and splits the seed step itself into an inductive part
+and an accident part. `[D]`
+
+**Nine points at level 64, exhaustively** `[T]` (claim 1; scratch `census64_9.py`). The run covers all `715` free Galois orbits: `11,440` class
+sets × `512` lifts, i.e. `5,857,280` certificates.
+- **No certificate vanishes.**
+- The maximal excess is `72 = 9n/8`, below the seven-point `112 = 2n − 16`.
+  - It is attained on four-pair seeds made of *two full octagons* plus one single point, where the skeleton is `72` as well.
+  - The configuration with a full `8`-ball (sixteen directions) has `64`.
+- No nine-point class set depends on its lifts at all.
+- `u = excess − skeleton` is `0` except on three-pair seeds without an octagon, where it is at most `12`.
+
+So at `64` the nine-point birth bound is *smaller* than the seven-point one. The skeleton (`72 > n − 20`) does exceed the seven-point form of
+(S), as §146 anticipated (`19n/16` along dilations), but the excess does not. For the induction the excess is what counts.
+
+**The seed dichotomy** `[T]` (claim 2; scratch `seeddom.py`, `seeddom2.py`: all `315` seven-point seed orbits at `64` × `128` lifts). For a seed
+`X` and one of its quarter-turn pairs `(a, a′)`, the *one-pair value* is `h₀ = G(X with a′ moved to the antipode of a)`. By §116 this equals
+`−(2 − η_a²)²·G_{N−2}(X minus the pair)`, which is nonzero by the induction on `N`, with explicit depth `8 + v(G_{N−2})`. Then exactly one of two
+things happens:
+- **dominated**: some one-pair value strictly dominates, `v(G − h₀) > v(h₀)`, so `G ≠ 0` and `v(G) = v(h₀)`. This happens on `26,624` of `35,840`
+  two-pair configurations (`74%`) and `2,752` of `4,480` three-pair ones (`61%`). Example: `(1, 5, 25, 33, 37, 49, 61)` has `v(G) = v(h₀) = 172` and
+  `v(G − h₀) = 204`.
+- **cancelling**: the one-pair values cancel against the rest of the expansion, and `G` is strictly deeper than every one-pair value
+  (sampled every third lift: all `3,096` two-pair cases; three-pair cases deeper than at least two of the three pairs). Example:
+  `(1, 5, 9, 25, 33, 41, 49)` has `v(G) = 212` against `v(h₀) = 196` for both pairs. The cancelling seeds are the accidents: the octagons, the
+  equality cases of §§131, 162–164.
+
+In the peer's dynamic picture (§168), the dominating `h₀` is the collision jump and the cancelling seeds are the double collisions.
+
+**What this leaves** `[D]` (claim 3). With §166, the open part of the prize's core statement is now:
+- (O) the octave rule's nonvanishing direction, in its safe form, with its three classes (regular, §116 newborns, transients);
+- the nonvanishing of the cancelling seeds at their birth level, with a depth bound, for every `N`.
+
+Everything else is the induction on `N` and on the level, with the five-point lemma at the bottom. At seven points the cancelling seeds obey
+`excess ≤ 2n − 16` at `64` and `128` (exhaustive), and the octagon ones follow the closed formula of §164 (checked on all of them at `128`, §131).
+At nine points the seeds at `64` stay at `72`. The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
