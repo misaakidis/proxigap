@@ -7277,5 +7277,88 @@ Lift dependence there needs the singles to build a second full ball aligned with
 
 **Lemma (U), mechanism form** `[C]`. Lifts act only through the sign of the top quad's product, and that sign acts only by moving the quad's rotation zeros: between escaped and approaching, or by one byte. (U) therefore asks how close the quad's rotation zeros can come to the configuration: `Σ(c_i − 4)_+ ≤ n`. On the data the largest approach is a conjugate pair at `n/2 + 4` (§150) or an unpaired zero at `3n/8` with a companion at `8` (`128`). A proof would locate the zeros explicitly from the quad, through the antipodal double root of §147 split by the quarter turn (§150), with the second ball of the singles as the only way to bring one closer. The prize is not proved.
 
+## 164. The octagon accident is a 2-adic electrostatic tie: the eighth-turn move of a pair is balanced by the squared field of a single at an edge midpoint, a binomial parallelogram makes the balance last exactly Q − 1 digits, and the octagon seeds obey a closed formula `[P]` / `[T]` / `[D]` harness `o026lm`
+
+**The question** (the user's): a fresh idea that works on the heart of the problem. §161 reduced a seed to two committees, `S = T_a + T_b + M`. On the octagon, `T_b` is `T_a` with its pair moved by an eighth turn. Why do the two agree to exactly `2Q − 1` digits beyond their order, which is the `3n/4 − 4` of lemma (S)? `[D]`
+
+**Intuition.** Treat the three singles as charges and the octagon pair as a probe.
+- Moving the pair by an eighth turn changes `T_a` in two ways. The pair's own chord changes by a ratio of boxcars, a term `uξ` with `u = T^Q`. The pair's chords to the singles change by the *field* of the singles at the pair, `p₁ = Σ_c 1/(y_a + y_c)`.
+- In characteristic `2` the first-order field term cancels identically, because both points of the pair move together and `2 = 0`. What survives is the *squared* field, `u²γ²p₁²`.
+- The squared field reaches the same order as `uξ` exactly when one single sits at closeness `Q/2`, i.e. at a midpoint of an edge of the octagon, a vertex of the next polygon, the `16`-gon. Then the two terms tie in the residue field `F₂` and cancel: the accident.
+- How long the cancellation lasts is decided by a binomial identity. The four widths involved form a parallelogram of exponents, `A + B = C + D`, and over `F₂` the sum of the two products is the product of the parallelogram's two sides, `(x^{2Q} + 1)(x^{odd} + 1)`. The side `2Q` gives `Q` digits. The odd side, the mirror's odd sample, takes one back. **That `−1` is the `−4` of `3n/4 − 4`.**
+- The other two singles enter only through their own squared field, which has no cross term with the midpoint single in characteristic `2`. If the two cancel each other (equal closeness), the accident runs its full length. If not, they cut it short.
+
+**The cheapest tier** `[P]` (claim 1). For an octagon `{c₀, c₀ + Q, c₀ + 2Q, c₀ + 3Q}` with pairs `a = {c₀, c₀ + 2Q}`, `b = {c₀ + Q, c₀ + 3Q}` and three unpaired singles at closeness `d(s) = 2^{v₂(s − c₀)} ≤ Q/2`:
+- a single is equally close to all four octagon points;
+- so `e_min = e(r) + 2Σ_c d(c) + Q`, attained by the four committees made of the singles and one point of each pair;
+- `T_a` and `T_b` carry the pair chord `2Q` instead of the cross chord `Q`, so both sit at `e_min + Q`.
+
+**The expansion** `[P]` (claim 2). The stage butterflies of §161 give:
+- `y_{a′} = y_a + u²β`, `y_b = y_a + uγ`, `y_{b′} = y_b + u²β′`;
+- `β = Box_{4a+4Q+1}`, `γ = Box_{4a+2Q+1}`, `β′ = Box_{4a+8Q+1}`;
+- `β + β′ = uξβ` with `ξ = Box_{4a+6Q+1}/Box_{4a+4Q+1}`.
+
+With `P` the cubic of the singles and `p_i` its Hasse logarithmic coefficients at `y_a` (`ord p_i ≥ −iQ/2`),
+
+`R = T_b/T_a = (β′/β)·P(y_a + uγ)P(y_a + uγ + u²β′) / (P(y_a)P(y_a + u²β))`,   `R − 1 = uξ + u²γ²p₁² + O(T^{2Q})`.
+
+The order-one term `2uγp₁` vanishes. The `β`-terms combine into `u³ξβp₁`. Every term of degree `≥ 3` in the moves has order `≥ 2Q`. Checked on all octagon seeds at `64` and `128` and on `300` at `256`.
+
+**The midpoint single and no cross terms** `[P]` (claim 3). For a single `c*` at closeness `Q/2` (class `c₀ + oQ/2`, `o` odd), `y_a + y_{c*} = D_{oQ/2}·Box_mid = T^{Q/2}Box_o^Q·Box_mid` with `mid = 4a + oQ + 1`. So
+
+`u/(y_a + y_{c*})² = Box_o^{−2Q}·Box_mid^{−2} ≡ Box_mid^{−2}  (mod T^{2Q})`.
+
+In characteristic `2` the square of a sum has no cross terms: `u p₁² = u/(y_a + y_{c*})² + u q²`, with `q` the field of the other two singles.
+
+**The parallelogram** `[P]` (claim 4). Let `A = 4a + 6Q + 1`, `B = 8a + 2Q + 2`, `C = 4a + 4Q + 1`, `D = 8a + 4Q + 2`. Then `A + B = C + D`, `A − C = D − B = 2Q`, and `C − B` is odd. Over `F₂`:
+
+`(x^A + 1)(x^B + 1) + (x^C + 1)(x^D + 1) = x^A + x^B + x^C + x^D = (x^{2Q} + 1)·x^{min(B,C)}·(x^{|C−B|} + 1)`.
+
+Since `Box_w = x^{−(w−1)/2}(x^w + 1)/(x + 1)`, this is `ξ + γ²Box_mid^{−2}` up to a unit. The numerator has π-order `2Q + 1`, the denominator `(x^C + 1)(x^B + 1)` has `1 + 2`, so the order is `2Q − 2` in π, i.e. **exactly `Q − 1` in `T`**. This holds for every `a` and every odd `o`, because a mismatched prefactor `x^{(o−1)Q}` only acts at order `≥ Q`.
+
+**The other singles** `[P]` (claim 5). Two singles at equal closeness `d` have fields that cancel: `q = (y_c + y_{c′})/((y_a + y_c)(y_a + y_{c′}))` has order `≥ 2d − 2d = 0`. At closeness `d₁ > d₂`, `ord q = −d₁`.
+
+**The formula** `[P]` given the reduction lemma of §161 / `[T]` (claim 6). Then `skT = Q + ord(R − 1)` and:
+
+| singles at an edge midpoint (closeness `Q/2`) | other two singles | `skT` | skeleton (ticks) |
+|---|---|---|---|
+| none, or two | any | `2Q` | `n/2` |
+| exactly one | equal closeness (they cancel) | `3Q − 1` | `3n/4 − 4` |
+| exactly one | closeness `d₁ > d₂` | `3Q − 2d₁` | `3n/4 − 8d₁` |
+
+It is exact on all `160` octagon seeds at `64`, all `2912` at `128` and `500` random ones at `256`. The level-`256` census through the top ball (§159: `skT ∈ {32, 40, 44, 47}`) consists exactly of the formula's four values `{2Q, 3Q − 8, 3Q − 4, 3Q − 1}`.
+
+**What this gives for the proof** `[D]`.
+- **At the octagon, lemma (S) in its sharp form is a theorem at every level, modulo one lemma**: the reduction lemma of §161 (the mixed term is deeper than the two openings), which is exhaustive at `64` and sampled at `128` but not yet proved. The maximum `3Q − 1` and its configurations follow from claims 1–5, which are identities with one-line proofs and ultrametric order counts.
+- The `−4` has a name: the odd side of the exponent parallelogram, i.e. the mirror's odd sample (§159), now as an explicit binomial.
+- The heavy-quad law of §§154, 156 (`skeleton ≤ 4w − 4`) should follow the same way for a general quad. The move along the quad's longer side plays `uξ`, the field of a single at the midpoint of its shorter side plays `p₁`, and the parallelogram identity has sides `2^b` and odd. This is the next step, together with three-pair seeds and a proof of the reduction lemma.
+
+**Reading** `[D]`. The deepest accident of the problem is a balance of forces at the scale of the next polygon. The octagon's pair is pushed one way by its own eighth-turn move and pulled back by a single charge sitting exactly halfway along an edge. The balance holds as long as two square waves (the quarter-turn opening and the odd width difference) cannot tell the difference, which is `Q − 1` digits. Every other configuration is either unbalanced (no single at a midpoint), over-balanced (two singles cancel each other's pull), or disturbed by an unpaired third charge.
+
+The prize is not proved.
+
+## 165. Where the digit is added, and which carries cause the conflicts: Kummer layers, a committee sum that never meets a carry, and the certificate split into Hilbert carry layers `[P]` / `[T]` / `[D]` harness `o026ll`
+
+**Question** (the user). Find the binary mechanism of how and where a digit is added, and see how carries can cause all the conflicts.
+
+**Where a digit is added** `[P]` (claim 1). `x^k = Σ_j C(k, j)π^j`, and by Kummer `v₂ C(k, j)` is the number of carries when `j` and `k − j` are added in binary. Every term therefore sits at depth (binary position) + `n` × (number of carries). **One carry is one full turn: one more binary digit.** A collision of two equal leading terms is `1 + 1 = 2 = −π^n/E(π)` with `E ≡ 1 + π^{n/2} mod 2` (§148). Its carry lands exactly one turn deeper, with an echo half a turn further. The carry-free model (§156) keeps exactly the zero-carry terms (the submasks, Lucas). A chord of scale `2^v` first carries at relative depth `n − 2^{v−1}`, from the middle binomial `C(2^v, 2^{v−1})`, which is the `3n/4` threshold of §154 for the quarter-turn chord.
+
+**The committee sum never meets a carry** `[T]` (claim 2). For nine points the carry-free skeleton equals the true one on all samples: `80` random plus the extremal at `64`, `30` random plus two extremal at `128`. That includes skeletons beyond `3n/4` and, for the dilated nine-point family, beyond a full turn (`152` at `128`). The reason: the twin committees that collide carry opposite Vandermonde signs, so they subtract (`T − T`, no carry), which is what characteristic `2` sees. **The accidents of `S₁` are carry-free binary interference.**
+
+**The certificate is one Hilbert carry down** `[T]` (claim 3). The sine alphabet is the cosine alphabet plus one carry, `δ = iξ − iη = −2i/x` (§149). Expanding exactly in dual numbers at `s = iη` splits
+`G = G_c + L + R`
+by the number of Hilbert carries (`0`, `1`, `≥ 2`): `G_c` is the cosine-only form, `L = Σ δ_c ∂G/∂s_c` the first-order term, `R` the rest. At level `64` (Galois orbits with lifts), on all `252` samples off equality in the square-wave law:
+- `L` alone leads, `v(L) = v(G)`;
+- `G_c` is exactly one turn deeper (`+64`, once `+72`), and `R` is `24` to `62` deeper;
+- a carry-free model of `L/2`, with every other carry dropped and lifts as the top-bit factor `1 + π^n`, gives `v(G) − n` exactly.
+
+So the certificate's leading digit is the one-carry term, and off equality everything about it, the lift term included, is carry-free. This is the peer's §153 reading (`G = L + deeper`) made into a carry count.
+
+**All conflicts are carry collisions at equality** `[T]` (claim 4). At equality (`240` samples) the carry-free model is exact on `162` and wrong on `78`, and every wrong case has a carry in view:
+- on `76`, the two-carry term `R` has risen to the depth of `L` (`v(R) = v(L) < v(G)`) and the two cancel, so the true certificate is `6` to `14` deeper than the carry-free one;
+- on the other `2`, the carries inside `L` itself (the `2a` of the Pell recursion and the shear `2(N − 1)`) move it.
+
+Off equality there are no conflicts at all. **Carries cause every conflict, and only at equality**, where the square-wave law is sharp and lifts act (§§162–163). There the second Hilbert carry collides with the first. Lemma (U) is then a bound on that collision: two carry layers can cancel by at most one turn. The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
