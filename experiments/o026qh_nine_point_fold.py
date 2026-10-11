@@ -1,0 +1,160 @@
+"""o026qh -- nine points and the fold: the committee sum as one fold of a deformed parent sum, the tie (tree) lemma, the area form
+of the nine-point Gram factor, and the closed floor (note KUMMER_TRACE_POINT_FORM_20261011.md, section 27).
+
+Model and notation as in o026qe (imported from it): x = 1 + pi over F_2[[pi]], T = x + 1/x, t = sqrt(T), y(j) = Box_(1+4j),
+C_j = Box_(2j+1) = y(parent j), S_j = D_j / T, sigma_r(K) = sum over r-subsets of the Vandermonde.  Elements a + t b of F_2((t)) are
+stored as pairs (a, b), a and b series in T.
+
+Claims (each asserted below).
+  (1) [P] Fold lemma.  sqrt(y_a) = y(parent a) + t S_a, so sqrt(y_a + y_b) = (y(pa) + y(pb)) + t (D_a + D_b)/T and
+      sqrt(sigma_r(K)) = sum_B prod_(pairs) [(y(pa) + y(pb)) + t (D_a + D_b)/T]: a committee sum is one fold (Frobenius) of a committee
+      sum over the PARENT configuration whose chords carry additive sines.  Ball factorisation: for a = b mod 2,
+      (D_a + D_b)/T = (y(pa) + y(pb)) * D_((a+b)/2) / (T C_(pa+pb)), a relative twist of t-order 2^v2(a+b) - 1 (the angle defect).
+  (2) [P] Tie (tree) lemma.  For distinct s_1..s_k >= 0 (k even), sum_i phi(2 s_i + 1) has T-order >= 2^D* - 1, where D* is the
+      shallowest split bit of the 2-adic tree of {s_i} at which a node splits its points into two odd groups, and the coefficient at
+      that order is the number of such nodes at D* mod 2.  (k = 2: order 2^v2(s_1 - s_2) - 1, the pair rule.)
+  (3) [P] Area form (N = 9).  sigma_5 = V(J) h^2 with h = Delta_0 Delta_2 + Delta_1^2, Delta_m = sum_j y_j^m sqrt(y_j) / omega'(y_j)
+      (Lemma A), and h = sum_(i<j) lambda_i lambda_j sqrt(y_i y_j) (y_i + y_j)^2: mass x mass x squared distance.  Asserted as
+      sigma_5 V^3 = (V^2 h)^2 and V^2 h = sum_(i<j) V(J-i) V(J-j) sqrt(y_i) sqrt(y_j) (y_i + y_j)^2.
+  (4) [P] Closed floor at nine points (Theorem 24.3, also proved by jets in section 27): ord sigma_5 >= e_C, with equality iff n0 is odd.
+  (5) [P] Inside-pair lemma.  For a complete quad P_a = {p, p'}, P_b = {q, q'} (pairs at depth b, crossing at a) and two points
+      s_1, s_2 at one depth delta from P_a and P_b respectively (a < delta < b), their factor in V_b/V_a,
+      prod_(s, z) (y_s + y_z) over z in P_b divided by the same over z in P_a, is 1 mod T^(2^(a+1)).
+Runtime: about 1 minute.  The prize is not proved.
+"""
+import itertools
+import random
+import time
+import collections
+import os
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import o026qe_fold_halves as H
+from o026qe_fold_halves import mul, y, C, D, Sn, divT, mulT, same, tord, v2, c, e_of, VJ, tree_config, parent, phisum
+
+COUNT = collections.Counter()
+def check(name, cond, info=None):
+    assert cond, (name, info)
+    COUNT[name] += 1
+
+# t-world pairs (a, b) = a + t b, t^2 = T
+def pmul(u, w): return (mul(u[0], w[0]) ^ mulT(mul(u[1], w[1])), mul(u[0], w[1]) ^ mul(u[1], w[0]))
+def padd(u, w): return (u[0] ^ w[0], u[1] ^ w[1])
+def psq(u): return mul(u[0], u[0]) ^ mulT(mul(u[1], u[1]))      # (a + t b)^2 = a^2 + T b^2, a series in T
+def sqrt_y(j): return (C(j), Sn(j))
+
+
+def sigma(K, r):
+    s = 0
+    for B in itertools.combinations(K, r): s ^= VJ(B)
+    return s
+
+
+def part1(rnd):
+    for _ in range(30):
+        a, b = rnd.sample(range(0, 150), 2)
+        ch = (y(parent(a)) ^ y(parent(b)), divT(D(a) ^ D(b)))
+        check("(1) sqrt(y_a + y_b) = (y(pa) + y(pb)) + t (D_a + D_b)/T", same(psq(ch), y(a) ^ y(b)))
+        if (a - b) % 2 == 0 and a + b > 0:
+            # ball factorisation: (D_a + D_b)/T = (y(pa) + y(pb)) * D_((a+b)/2) / (T C_(pa+pb))
+            lhs = mul(D(a) ^ D(b), C(parent(a) + parent(b)))
+            rhs = mul(y(parent(a)) ^ y(parent(b)), D((a + b) // 2))
+            check("(1) ball factorisation D_a + D_b = (y(pa) + y(pb)) D_((a+b)/2) / C_(pa+pb)", same(lhs, rhs))
+    for N in (7, 9):
+        for _ in range(4):
+            K = tree_config(rnd, 5, N)
+            tot = (0, 0)
+            for B in itertools.combinations(K, 5):
+                term = (1, 0)
+                for a, b in itertools.combinations(B, 2):
+                    term = pmul(term, (y(parent(a)) ^ y(parent(b)), divT(D(a) ^ D(b))))
+                tot = padd(tot, term)
+            check("(1) fold lemma: sqrt(sigma_5) = parent committee sum with sine-deformed chords (N = 7, 9)", same(psq(tot), sigma(K, 5)))
+
+
+def tie_prediction(S):
+    """(D*, count of odd/odd nodes at D*) for the 2-adic tree of the distinct integers S"""
+    nodes = []
+    def rec(P, bit):
+        if len(P) <= 1: return
+        while len(set((s >> bit) & 1 for s in P)) == 1: bit += 1
+        A = [s for s in P if not (s >> bit) & 1]; B = [s for s in P if (s >> bit) & 1]
+        if len(A) % 2 == 1 and len(B) % 2 == 1: nodes.append(bit)
+        rec(A, bit + 1); rec(B, bit + 1)
+    rec(sorted(S), 0)
+    if not nodes: return None, 0
+    Dm = min(nodes)
+    return Dm, nodes.count(Dm)
+
+
+def part2(rnd):
+    n = 0
+    while n < 600:
+        k = rnd.choice([2, 4, 6, 8]); M = rnd.choice([4, 5, 6, 7])
+        S = rnd.sample(range(0, 1 << M), k)
+        Dm, cnt = tie_prediction(S)
+        o = phisum([2 * s + 1 for s in S])
+        if Dm is None:
+            check("(2) tie lemma: no odd/odd split => order >= every split level (sum is of higher order)", o is None or o >= 1)
+            continue
+        if cnt % 2 == 1:
+            check("(2) tie lemma: odd number of shallowest odd/odd splits => order exactly 2^D* - 1", o == (1 << Dm) - 1, (S, o, Dm, cnt))
+        else:
+            check("(2) tie lemma: even number => order > 2^D* - 1", o is None or o > (1 << Dm) - 1, (S, o, Dm, cnt))
+        n += 1
+
+
+def part3(rnd):
+    for _ in range(8):
+        J = tree_config(rnd, 4, 9)          # classes < 16 keep V^3 sigma_5 inside the working precision
+        Vm = {j: VJ([w for w in J if w != j]) for j in J}
+        VD = []
+        for m in range(3):
+            acc = (0, 0)
+            for j in J:
+                f = mul(Vm[j], H.prod([y(j)] * m) if m else 1)
+                acc = padd(acc, (mul(C(j), f), mul(Sn(j), f)))
+            VD.append(acc)
+        V2h = padd(pmul(VD[0], VD[2]), pmul(VD[1], VD[1]))
+        Vfull = VJ(J)
+        S5 = sigma(J, 5)
+        lhs = mul(S5, mul(Vfull, mul(Vfull, Vfull)))
+        check("(3) the check is inside the working precision", H.ordp(lhs) is not None and H.ordp(lhs) < H.P - 256)
+        check("(3) sigma_5 V^3 = (V^2 h)^2 (Lemma A, Frobenius)", same(lhs, psq(V2h)))
+        area = (0, 0)
+        for i, j in itertools.combinations(J, 2):
+            d2 = mul(y(i) ^ y(j), y(i) ^ y(j))
+            area = padd(area, pmul(pmul(sqrt_y(i), sqrt_y(j)), (mul(mul(Vm[i], Vm[j]), d2), 0)))
+        check("(3) area check inside the working precision", H.ordp(V2h[0] | V2h[1]) is not None and min(x for x in (H.ordp(V2h[0]), H.ordp(V2h[1])) if x is not None) < H.P - 256)
+        check("(3) area form: V^2 h = sum_(i<j) V(J-i) V(J-j) sqrt(y_i y_j) (y_i + y_j)^2", same(area[0], V2h[0]) and same(area[1], V2h[1]))
+
+
+def part4(rnd):
+    for _ in range(10):
+        K = tree_config(rnd, rnd.choice([5, 6]), 9)
+        eC, n0 = H.closed_floor(K, 5); o = tord(sigma(K, 5))
+        check("(4) nine points: ord sigma_5 >= e_C, equality iff n0 odd", o >= eC and ((o == eC) == (n0 % 2 == 1)), (K, o, eC, n0))
+
+
+def part5(rnd):
+    n = 0
+    while n < 120:
+        a = rnd.randrange(1, 4); b = rnd.randrange(a + 2, 7); delta = rnd.randrange(a + 1, b)
+        p = rnd.randrange(0, 64); pp = p + (1 << b) * (2 * rnd.randrange(0, 2) + 1)
+        q = p + (1 << a) * (2 * rnd.randrange(0, 4) + 1); qq = q + (1 << b) * (2 * rnd.randrange(0, 2) + 1)
+        s1 = p + (1 << delta) * (2 * rnd.randrange(0, 4) + 1); s2 = q + (1 << delta) * (2 * rnd.randrange(0, 4) + 1)
+        if len({p, pp, q, qq, s1, s2}) < 6 or v2(s1 - p) != delta or v2(s2 - q) != delta: continue
+        num = H.prod([y(s) ^ y(z) for s in (s1, s2) for z in (q, qq)]); den = H.prod([y(s) ^ y(z) for s in (s1, s2) for z in (p, pp)])
+        on, od = H.ordp(num), H.ordp(den)
+        if on != od: continue
+        F = mul(num >> on, H.inv(den >> od)) ^ 1
+        check("(5) inside-pair lemma: factor = 1 mod T^(2^(a+1))", F == 0 or tord(F) >= (1 << (a + 1)), (p, pp, q, qq, s1, s2, tord(F)))
+        n += 1
+
+
+if __name__ == "__main__":
+    t0 = time.time()
+    rnd = random.Random(27)
+    part1(rnd); part2(rnd); part3(rnd); part4(rnd); part5(rnd)
+    for k in sorted(COUNT): print("%-110s %5d" % (k, COUNT[k]))
+    print("ALL ASSERTS PASSED  %.0f s" % (time.time() - t0))

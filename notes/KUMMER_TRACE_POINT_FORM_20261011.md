@@ -613,7 +613,8 @@ Neither is proved here. (S-univ) involves only universal objects and is the natu
 # Addendum 4: the fold in Frobenius halves, and the square-wave law for seven points
 
 *Harnesses `experiments/o026qe_fold_halves.py` (about 2 min; sections 18–24), `experiments/o026qf_seven_point_law.py` (4 to 6 min;
-section 25) and `experiments/o026qg_square_root_jets.py` (about 2 min; section 26). The model is that of addenda 2–3: `x = 1 + π` over `F₂[[π]]`, `T = x + 1/x`, all
+section 25), `experiments/o026qg_square_root_jets.py` (about 2 min; section 26) and `experiments/o026qh_nine_point_fold.py` (about 1 min;
+section 27). The model is that of addenda 2–3: `x = 1 + π` over `F₂[[π]]`, `T = x + 1/x`, all
 orders are `T`-orders, `y(j) = Box_{1+4j}`, `S = s_{4321}(y)`, skeleton `= ord S − e_min`, `W` = the largest 2- or 4-sum order (§16). New notation:
 `C_m = Box_{2m+1}` (with `C_{−1−m} = C_m`), `D_m = x^m + x^{−m}`, `S_m = D_m/T` (the sine), `parent(j) = j/2` for even `j` and `(−1−j)/2` for odd `j`,
 `φ(m) = x^m/(1 + x^m)`, and `θ = x·d/dx`. The results come from three lines of attack run in parallel on a scratch workbench: the generic order
@@ -1407,6 +1408,208 @@ The square root folds each point one level up. Splitting it along the trie makes
   - the predicted value is `≤ W − 1` throughout;
   - it reaches `W − 1` only in T1 S2b (504), T1 S3 (210) and T2 (210).
 
+## 27. Nine points and the fold: dipoles, areas, and a tie lemma on the 2-adic tree `[P]` / `[T]`
+
+*Harness `experiments/o026qh_nine_point_fold.py` (about 1 min). This section works toward the upper half of the cherry floor (§24) at
+`N ≥ 9`. It leads with the geometric and binary picture; the numerics are sanity checks. The prize is not proved.*
+
+### 27.0 The picture
+
+- **Points on a circle.** The points are traces `y = x + 1/x` of points `x_j = ζ^{1+4j}` on the 2-adic unit circle. A chord factors as
+  `y_a + y_b = D_{a−b}·y(parent(a+b))` (Theorem 18.1), the 2-adic form of `cos α − cos β = −2 sin((α+β)/2) sin((α−β)/2)`:
+  - the half-difference sets the size, which is the depth at which the two binary words split;
+  - the half-sum sets the unit, which is the angle.
+- **One fold is one square root.** Squaring on the circle doubles the angle and moves every class to its parent. Since `√y = (parent point)
+  + √T·(sine)`, the square root of a committee sum is a committee sum over the parent configuration whose chords carry additive sines.
+- **A cherry is a dipole.** Its two words agree down to a deep digit `b`, and its moment `δ` has order `2^b`. Summing the committee sum
+  over the two ends is a finite difference, i.e. a derivative along the dipole. Since `√` is additive, the half-derivative across a dipole
+  is exactly `√δ`, the jet of §26.
+- **The committee sum is an area.** For nine points it is `V·h²`, with `h` the 2×2 Gram determinant of the `√`-measure. That measure has
+  no monopole, so every term of `h` is an area: dipole × dipole × (distance)².
+- **Why the floor rises.** A committee leaves out only `N − 5` words. With many cherries some dipoles must be complete, and each one costs
+  its full moment `2^b`; this is the closed floor `e_C` of Theorem 24.3. This already happens in the binary words alone (§27.5): the
+  nine-point failures of the plain law are code-level.
+- **Why ties stop at one angle level.** Tied terms differ by ratios of half-sum units. The first odd digit of a sum of such units is set by
+  the shallowest node of the half-sums' own 2-adic tree that splits them into two odd groups (the tie lemma, §27.2). For two twin
+  cherries that node sits at `a + 1`, which gives the cascade `2^{a+1} − 1 = 1 + 2 + … + 2^a`: one unit per fold below the crossing.
+- **In binary.** `W − 1 = 2^b + 2^a − 1` is one top digit at the deepest chord `b` plus a run of ones at levels `0, …, a − 1`. The digits
+  `a, …, b − 1` stay zero; they are the carry of the half-sum's `+1`.
+
+### 27.1 The fold of a committee sum `[P]`
+
+**Lemma 27.1 (fold).** For every configuration `K` and every `r`, in `F₂((t))` with `t² = T`:
+
+> `√σ_r(K) = Σ_{|B|=r} ∏_{a<b∈B} [ (y(pa) + y(pb)) + t·(D_a + D_b)/T ]`,  where `p` is the parent map.
+
+*Proof.* By Theorem 18.1(1), `y_a = (y(pa) + t·D_a/T)²`. So `V(B)` is the square of the product shown. Frobenius is additive. ∎
+
+**Ball factorisation `[P]`.** For `a ≡ b (mod 2)`:
+
+`(D_a + D_b)/T = (y(pa) + y(pb))·D_{(a+b)/2}/(T·C_{pa+pb})`,
+
+by `D_a + D_b = D_{(a+b)/2}D_{(a−b)/2}` and the chord law. So inside a ball, one fold multiplies each chord by
+`1 + t·(relative twist)`. The twist depends only on the half-sum, and its relative `t`-order is the angle defect `2^{v₂(a+b)} − 1` (Lemma
+L4 of §26).
+
+**Dilation `[T]`.** For `R = c + 2^d R′`, on 600 sets:
+- `skeleton(R) = 2^d·skeleton(R′)` when the even half decides (578);
+- `skeleton(R) = 2^d·skeleton(R′) + 2^d − 1` when the odd half decides (22).
+
+Over `d` folds at once the twist's even half also varies, at `2^{d−1}(2^{v−d+1} − 1)`. So the induction unit is the **single** fold.
+
+### 27.2 The tie lemma: the residue mass of points on the unit circle `[P]`
+
+**Lemma 27.2.** Let `s₁, …, s_k ≥ 0` be distinct with `k` even, and `m_i = 2s_i + 1`. Let `D*` be the shallowest split bit of the 2-adic
+tree of `{s_i}` at which a node splits its points into two **odd** groups. Then `Σ_i φ(m_i)` has `T`-order `≥ 2^{D*} − 1`, and its
+coefficient there is the number of such nodes at `D*`, mod 2.
+
+*Proof.*
+1. `φ(m) = x^m/(1 + x^m) = 1 + 1/Y` with `Y = 1 + x^m = π·u`, and `k` is even. So `Σφ(m_i) = Σ 1/Y_i`: the residue mass of `k` points.
+2. By Lucas, `ord_π(Y_i + Y_j) = 2^{1+v₂(s_i−s_j)}`.
+3. Recurse on the tree, using the isosceles property.
+   - At an odd/odd node the subtree sum is `1/Y_a + 1/Y_b + (higher) = (Y_a + Y_b)/(Y_aY_b) + …`, with leading coefficient 1 at `T`-order
+     `2^{d_v} − 1`.
+   - At an even/even node the subtree sum is the sum of the two children's, with nothing at the node's own level. ∎
+
+**Corollaries.**
+- `k = 2` is the pair rule (Lemma 19.2).
+- For two twin cherries the half-sums differ at `v₂ = a + 1`, which gives the cascade `2^{a+1} − 1`. This is the odd half of every tie in §§20,
+  25 and 26.
+
+**`[X]`.** "Distinct half-sums give a unique minimal defect" is false as stated. In `((s₁s₂)(s₃s₄))` with equal inner depths, the two minimal
+nodes cancel, and the parallelogram rule (Lemma 19.3) gives the next order. The right hypothesis is an odd number of minimal odd/odd splits.
+
+### 27.3 Nine points as areas `[P]`
+
+**Area form.** Lemma A gives `σ₅ = V(J)·(q₁q₅ + q₃²)` with `q_{2m+1} = Δ_m²` and `Δ_m = Σ_j y_j^m √y_j λ_j`. So `σ₅ = V·h²`, where
+`h = Δ₀Δ₂ + Δ₁²`. Expanding over ordered pairs gives
+
+> `h = Σ_{i<j} λ_iλ_j √(y_iy_j)·(y_i + y_j)²`
+
+because the diagonal and the `y_iy_j` cross terms cancel in characteristic 2.
+
+**Jets (dipole hierarchy).** Telescope `√y` down the trie: at each node `v`, the centres of its two children differ by `δ_v`. Since
+`Σ_j y_j^kλ_j = 0` for `k ≤ N − 2`,
+
+`Δ_m = Σ_v √δ_v·Λ_m(R_v)`, with `Λ_m(R) = Σ_{j∈R} y_j^m λ_j`.
+
+So `h = Σ_{v,w} A_{vw}`, with `A_{vw} = √(δ_vδ_w)·H(R_v, R_w)` and `H(R, R′) = Σ_{i∈R, j∈R′} λ_iλ_j(y_i − y_j)²`:
+
+> dipole × dipole × squared distance.
+
+A single dipole enters squared, as its full moment.
+
+**Lemma 27.3 (area bound).** `ord_t A_{vw} ≥ β_v + β_w + 4·2^{d(v∧w)}`, where:
+- `β_v = −2X_v − (2n_v − 3)·2^{d_v}`;
+- `n_v = |ball(v)|`, and `X_v` is the chord sum from `ball(v)` to the outside;
+- `v∧w` is the meeting node.
+
+*Proof.*
+1. `H = Λ₀(R)Λ₂^c(R′) + Λ₂^c(R)Λ₀(R′)` for any shift `c`.
+2. `Λ_m^c(R) = DD_R[(Y − c)^m/ω_{J∖R}]`.
+3. Expanding at `c ∈ R` gives `ord_T Λ_m^c ≥ −E_ext(R) − (r − 1 − m)·2^d`. This is the screened charge of L2(b) in §26: a ball of `r` points
+   seen from outside sits `(r − 1)·2^d` above any one of its points.
+4. Then use `chord(R, R′) ≤ 2^{min d}`. ∎
+
+**Lemma 27.4 (phantom dipoles; the floor).**
+- For every pair `P` inside `ball(v)`, `κ(P) + β_v ≥ 0`, with equality only when `v` is the cherry `P`. (The sum is explicit:
+  `Σ_{k∈ball(v)∖P}(c(x,k) + c(y,k) − 2^{d_v+1}) + (c(x,y) − 2^{d_v})`.)
+- Hence `β_v + β_w + 4·2^{d(v∧w)} ≥ −κ_C`, where `κ_C = e(J) − e_C`. Equality holds only in two cases:
+  - **E1:** two cherries `u, u′` with `κ(u ∪ u′) = κ_C`;
+  - **E2:** a caterpillar clade `(y | (x | u))` with `κ = κ_C`, in which closing the cherry `u` creates the new cherry `{x, y}`.
+
+*Proof.* For each configuration of `v, w`, choose a closed 4-set `D` and compare `κ(D)` with the bound:
+- `v, w` apart;
+- `w` below `v` with `n_v ≥ 4`;
+- `ball(v) = (a | w)`;
+- `v = w`.
+
+In each case the difference is a sum of non-negative chord excesses. It vanishes only in E1 or E2. ∎
+
+**Theorem 27.5 (the leading term at nine points).**
+1. Every area term is `≥ e_C`, so `ord σ₅ ≥ e_C`. This is a jet proof of the lower half of Theorem 24.3, independent of it.
+2. The terms at `e_C` are exactly the products of two cherry jets taken one fold up (E1), or a cherry jet times the cherry it creates (E2).
+3. Their number `N′` satisfies `N′ ≡ n₀ (mod 2)`.
+4. When it is odd, `ord σ₅ = e_C` exactly, and the skeleton is `e_C − e_min`, a tree formula:
+   - `κ(u ∪ u′) = κ(u) + κ(u′) − 4·2^{d(u∧u′)}`;
+   - `κ((y | (x | u))) = 4X_Q + 3·2^d + 2·2^{d₁} + 2^s`. ∎
+
+**Sanity checks `[T]`.**
+- 25,217 area terms on 800 sets: the bound holds, and it is exact at E1/E2.
+- 20,000 trees: E1/E2 are the only equality cases, and `N′ ≡ n₀`.
+- `ẽ = e_C` on all 1,280 sets checked.
+
+### 27.4 Induction on `N` by peeling a pair `[P]` / `[T]`
+
+**Lemma 27.6.** For any pair `c` and `L = K∖c`,
+
+`σ₅(K) = σ₅(L) + δ_c·σ₃^{ω_c}(L)`,
+
+where `σ₃^{ω_c}` is the weighted three-point committee sum with weights `ω_c(y) = (y + y_t)(y + y_{t′})`. The two terms cancel exactly when
+their orders are equal.
+- If they do not cancel, and `c` is *admissible* (the law bound of `L` is at most `e*(K) + W(K) − 1`), then the law for `L` gives the law
+  for `K`.
+- For `N = 9` the law for `L` is Theorem U, and every pair disjoint from an `e*`-minimiser is admissible.
+
+A non-cancelling admissible pair exists `[T]`:
+
+| Sets | With a non-cancelling admissible pair |
+|---|---|
+| deep | 250 of 250 |
+| random trees | 600 of 600 |
+| planted (3–4 cherries) | 586 of 600 |
+| violators | 153 of 160 |
+
+Every exception is a **Klein square**: four cherries plus a single, where the cheapest closed committees form a square under two cherry
+swaps.
+- `[P]` The two quads are complete and the single lies outside both.
+- `[P]` The product term has value `e_C + rel₁ + rel₂ ≤ e* + W − 1`, by a tree argument.
+- `[T]` `ord σ₅` is the least of the product term and the two diagonal committees, when that least is attained an odd number of times.
+
+The naive lower bound for the peeled term, which sums cherries that meet `c`, is **false** `[X]`. Only cherries disjoint from `c` can be
+summed over their two ends.
+
+### 27.5 The binary words alone: the generic order at nine points `[P]` / `[T]`
+
+- **Iterated collapse `[P]`.** For disjoint pairs `P₁, …, P_m`, `m = (N − r)/2`, and the rest `B`, Lemma 21.2 iterated gives
+  `g ≤ Σ_{ab⊂B} max_S w(ab ∪ P_S)`. Collapsing a pair forgets its deepest digit. A chord gains only if the collapsed span contains an element
+  of exactly its order, and then it gains one crossing digit.
+- **The floor is a code statement `[P]`.** `g ≥ e_C`.
+- **`g ≤ e_C + W − 1`.**
+  - `[P]` when one chord gains in the double collapse.
+  - `[T]` in general: all 32,662 cheapest closed committees of the nine-leaf tries with depths `< 7`, and 410 sets.
+- **The nine-point failures are generic `[T]`.** Both counterexamples of §24 have an odd minimal face, so `ord σ₅ = g`. The plain law fails
+  already in the code.
+- **Quad defect `[P]`.** For a complete quad crossing at `a`, `θ log(V_b/V_a)` has order exactly `2^{a+1} − 1`. The two pairs' half-sums
+  differ by twice the crossing vector, so `v₂ = a + 1`. This is Lemma 27.2 with `k = 2`.
+- **Inside-pair lemma `[P]`.** Two points at one depth `δ ∈ (a, b)` from the two pairs of a complete quad contribute a factor
+  `≡ 1 mod T^{2^{a+1}}` to `V_b/V_a`. Their order-`2^a` terms cancel each other, not the quad's term.
+
+### 27.6 What remains for `N ≥ 9`
+
+1. **Ties at nine points.** The geometry reduces them to seven points, but this is not yet proved.
+   - *Shared-dipole ties (158 of 189 even cases).* The spectator dipole's row is the seven-point `Δ` of the other points times a **square**
+     unit, which has no odd half. So the odd-half argument of §26 should transport verbatim.
+   - *Tensor ties (31).* These are products of two seven-point ties.
+   - *Absorbed floors (4).* No closed form yet.
+2. **`g ≤ e_C + W − 1` when several chords gain.** An exchange argument on a cheapest closed committee.
+3. **The fold induction.** These would close the induction on tree depth:
+   - one fold must not let the even (quadratic-in-sine) deformation reach the parent's leading level unless that level cancels;
+   - the root base case: the two root balls multiply, which needs the coupling bound for products;
+   - the law must be stated for the folded class (double points with sines).
+
+**Status.** New `[P]`:
+- the fold lemma and ball factorisation;
+- the tie lemma;
+- the area form;
+- Theorem 27.5 (the leading term at nine points);
+- the peeling step;
+- the iterated-collapse floor;
+- the quad defect and the inside-pair lemma;
+- the Klein-square shape and value bound.
+
+The nine-point upper half, uniformity in `N`, lemma (U) and the carries are open. **The prize is not proved.**
+
 **Status of addendum 4.**
 - *New `[P]`:*
   - The fold in closed form: a point is its parent squared plus `T` times a sine squared. The chord law `y_a + y_b = D_{a−b}·y(parent(a+b))`.
@@ -1424,7 +1627,9 @@ The square root folds each point one level up. Splitting it along the trie makes
 - *New `[T]`:* the square-wave law fails at `N = 9` (explicit counterexamples, §24). So lemma (S) is per `N`, and seven is the last case where
   the plain law holds.
 - *New `[M]`:* the two-half shape of the law at `N = 5, 7` (§23).
+- *New `[P]` (§27):* the fold lemma, the tie lemma on the 2-adic tree, the nine-point area form and its leading term (Theorem 27.5),
+  the peeling step, and the code-level floor at nine points.
 - *Open:*
-  - the upper half of the cherry floor for `N ≥ 9`;
+  - the upper half of the cherry floor for `N ≥ 9` (§27.6 lists the three remaining steps);
   - lemma (U) and the carries.
 - **The prize is not proved.**
