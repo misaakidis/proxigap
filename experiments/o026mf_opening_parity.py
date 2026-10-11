@@ -19,7 +19,10 @@ Claims.
   (4) [D] General N: a configuration with five or more singles is newborn-type (its lead is the singles' own committee sum, handled by the
           level induction); a seed has at most three singles, its lead is decided by the parity of its cheapest openings, and the accidents are
           exactly the even ties, which the two-pair tie formula (sections 164, 172, 175) has to resolve pairwise.
-Runtime: about 5 s.  The prize is not proved.
+  (5) [T] In the true model the skeleton equals v(sum over ALL minimal openings of Vand(eta of r cup P_I)) - 20 - E_min exactly, on all 11,375
+          seven-point seed orbits at 128 and all 651 nine-point orbits with at most five singles at 64 (scratch lead7.py, lead9.py): the
+          deeper-openings lemma holds there, and even ties resolve digit by digit (proxigap-0f).  Named rows: the four-way ties and a 128 seed.
+Runtime: about 10 s.  The prize is not proved.
 """
 import itertools
 import sys
@@ -80,4 +83,25 @@ if __name__ == "__main__":
         vd = C.mul(vd, C.sub(eta[i], eta[j]))
     assert C.val(vd) == 20 + energy(op, n)
     print(f"(1),(2) odd ties exact, even ties deeper on seven named rows; an opening Vandermonde sits at 20 + e [{time.time() - t0:.0f} s]")
+    def lead_skeleton(Cc, cs):
+        m = Cc.n
+        S = set(cs)
+        P = [(c, c + m // 2) for c in cs if c < m // 2 and c + m // 2 in S]
+        sing = [c for c in cs if c not in {x for pq in P for x in pq}]
+        i0 = (5 - len(sing)) // 2
+        lead = [0] * m
+        for I in itertools.combinations(P, i0):
+            pts = sorted(sing + [x for pq in I for x in pq])
+            eta = [Cc.add(Cc.mono(k), Cc.mono(-k)) for k in pts]
+            vd = Cc.mono(0)
+            for i, j in itertools.combinations(range(5), 2):
+                vd = Cc.mul(vd, Cc.sub(eta[i], eta[j]))
+            lead = Cc.add(lead, vd)
+        return Cc.val(lead) - 20 - min(energy(T, m) for T in itertools.combinations(cs, 5))
+    for cs, sk in (([1, 5, 17, 21, 25, 33, 37, 49, 53], 72), ([1, 5, 9, 17, 25, 33, 41, 49, 57], 64), ([1, 5, 17, 25, 29, 33, 37, 49, 61], 48)):
+        assert lead_skeleton(C, cs) == sk == skeleton(C, cs), cs
+    C128 = Cyc(128)
+    for cs in ([1, 5, 13, 17, 33, 65, 97], [1, 5, 29, 69, 81, 93, 113]):
+        assert lead_skeleton(C128, cs) == skeleton(C128, cs), cs
+    print(f"(5) the sum of all minimal openings gives the skeleton: four-way ties 72, 64, 48 at 64 and two seeds at 128 [{time.time() - t0:.0f} s]")
     print(f"runtime {time.time() - t0:.0f} s. The prize is not proved.")

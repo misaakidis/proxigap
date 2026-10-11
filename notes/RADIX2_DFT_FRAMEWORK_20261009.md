@@ -7928,6 +7928,24 @@ proved for equidistant two-pair seeds in §175, is the tool for them.
 What remains for the square-wave form of (S) at every `N` is the tie formula for every even tie, not only for the two-pair seeds. For the
 true problem it is the transfer below `3n/4` (§154) together with the lift term (U). The prize is not proved.
 
+**Addendum: the lead is the sum of all minimal openings, in the true model, and even ties resolve digit by digit** `[T]` (harness claim 5;
+scratch `lead9.py`, `lead7.py`).
+- In the true model (not only in characteristic `2`), the skeleton equals `v(Σ_{|I| = i₀} Vand(η_{r ∪ P_I})) − 20 − E_min` *exactly*, with every
+  minimal opening included, not only the cheapest ones:
+  - on all `11,375` seven-point seed orbits at `128` (two-pair: two Vandermondes; three-pair: three);
+  - on all `651` nine-point orbits with at most five singles at `64` (newborn-type: one Vandermonde; seeds: three or six).
+
+  So lemma (D), that the committees beyond the minimal openings are deeper, holds on all of them, and the skeleton of a seven-point two-pair
+  seed is the depth of the sum of two explicit five-point Vandermondes.
+- The peer proxigap-0f's resolution of the four-way ties is a digit-serial rule. Walk up the energy levels of the openings, carrying the
+  remainder of each even cancellation upward; the skeleton is the first level at which the accumulated count is odd. This is the parity law
+  of openings applied at every round, i.e. `2`-adic addition of the openings' leading terms with carries.
+  - The two-pair formula (§§164, 172, 175) is the closed form of one round: where the remainder of two tied openings lands.
+  - On the four-way-tie rows the cancelled four leave their remainder past the next opening, which then decides (two octagons plus a
+    single: `72`), or the remainder joins two openings at the next level to make three (the `8`-ball: `64`).
+- In §178's terms this resolves (E′) to one statement: the one-round closed form at every level, i.e. where the remainder of `k` tied openings
+  lands.
+
 ## 177. The octave theorem reduced to the product rule: in characteristic 2 the certificate is the derivative of the Pell product along the conjugate points, and the fold conserves it unless the two product-rule halves cancel by half a turn `[P]` / `[T]` / `[C]` harness `o026mg`
 
 **Where this sits.** Obligation (O) of the proof map (the peer, §166): the octave rule in the safe form. §174 reduced its regular piece to a twist bound in the carry-free model. This section computes the twist exactly.
