@@ -37,6 +37,9 @@ Claims (table numbers are those of the scratch run; the harness re-checks named 
           of type A switch between an escaped pair (kappa 104, rho -8) and an approaching zero or equal pair (kappa 96, rho = gap, closeness
           <= 48); octagon seeds of type B (28 orbits, gap 8) switch between generic (kappa 96, rho 0) and escaped (kappa 112, rho -8).
           Three named rows re-checked.
+  (9) [T] The closed octagon formula of section 164 on every octagon seed orbit at 128 (Q = n/16 = 8 in m-units, d = 2^v2(m_s - m_c0)): 8Q = 64
+          when the number of singles at the edge midpoints d = Q/2 is not one, 12Q - 4 = 92 when it is one and the other two closenesses agree,
+          12Q - 8 d1 = 80 otherwise with d1 the larger of the other two (728 two-pair and 91 three-pair orbits, no exception).  Named rows.
 Runtime: about 40 s.  The prize is not proved.
 """
 import itertools
@@ -114,4 +117,8 @@ if __name__ == "__main__":
     assert zeros([1, 9, 17, 25, 33, 65, 97], 0) == (96, 96, []) and zeros([1, 9, 17, 25, 33, 65, 97], 1) == (104, 112, [0, -16])
     assert zeros([1, 5, 9, 25, 29, 73, 89], 0) == (112, 80, [32, 8]) and zeros([1, 5, 9, 25, 29, 73, 89], 4) == (136, 80, [56, 8])
     print(f"(8) rotation zeros behind the bit: type A (escaped <-> (48,8)), type B (generic <-> escaped), W = 80 ((32,8) <-> (56,8)) [{time.time() - t0:.0f} s]")
+    for cs, sk in (([1, 5, 25, 37, 69, 101, 113], 64), ([1, 5, 25, 37, 53, 69, 101], 92), ([1, 5, 25, 33, 65, 97, 113], 80),
+                   ([1, 5, 33, 65, 81, 97, 113], 64), ([1, 33, 49, 65, 81, 97, 113], 64)):
+        assert skeleton(C, cs) == sk, cs
+    print(f"(9) the octagon formula: 64 / 92 / 80 / 64 / 64 on the named rows [{time.time() - t0:.0f} s]")
     print(f"runtime {time.time() - t0:.0f} s. The prize is not proved.")

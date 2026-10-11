@@ -7230,6 +7230,16 @@ is exactly what the fold erases. A proof of (U) for two-pair seeds is therefore 
   - `(1, 9, 17, 25, 33, 65, 97)`: generic against escaped / `κ 112`, `96 / 104`.
   - `(1, 5, 9, 25, 29, 73, 89)`: `(32, 8)` against `(56, 8)`, `112 / 136`.
 
+**Addendum (the peer's closed octagon formula, tested on every octagon seed at 128)** `[T]` (harness claim 9). Write `k = 1 + 4m`,
+`Q = n/16 = 8`, and give each single the closeness `d = 2^{v₂(m_s − m_{c₀})}` to the octagon `{c₀ + jn/4}`. Then §164's formula is exact on
+all `728` two-pair octagon orbits:
+- skeleton `8Q = 64` when the number of singles at the edge midpoints (`d = Q/2`) is even (`464`);
+- `12Q − 4 = 92` when exactly one single is at a midpoint and the other two have equal closeness (`136`);
+- `12Q − 8d₁ = 80` otherwise, with `d₁` the **larger** of the other two closenesses (`128`, all with `d = (1, 2, 4)`).
+
+On the `91` three-pair octagon orbits it holds with one extension: all three singles at midpoints (`d = (4, 4, 4)`) also gives `8Q`. So the rule
+is "`8Q` whenever the midpoint count is not one", and at `128` (S) for octagon seeds is a closed formula.
+
 ## 162. The lift law: a lift is a top-bit flip, the lift term vanishes off equality in the square-wave law, and at equality it is one parity bit of the top quad (the sign of its product) times a bounded jump `[P]` / `[T]` / `[C]` harness `o026ky`
 
 **Lifts in binary.** A lift `k ↦ k + n` flips the top bit of the exponent at level `2n` and multiplies the point by `x^n = −1`. In the carry-free model it is `x^k ↦ x^k(1 + π^n)`, invisible below one turn. That is why the skeleton (lemma (S)) is lift-blind and the lift term `u = excess − skeleton` (lemma (U)) lives one Witt level higher. Lifting all points at once changes nothing: `G(ix) = −G(x)` (§147) gives `G(−x) = G(x)`. So only the `64` lift patterns modulo the global flip matter, and the Galois group preserves them (claim 1).
