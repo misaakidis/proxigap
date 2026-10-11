@@ -9019,7 +9019,7 @@ Both identities are checked coordinatewise in `Z[ζ_{2n}]`.
 **The twist-free transfer** `[T]` (claim 2).
 
 **`v(G) = n + ord D(q₁q₂)`**, where `D(q₁q₂) = A + B` is computed in `F₂[[π]]` with the true exponents and lifts, with no `I`. This is §183's model, now with the true points.
-- Level `64`, every class set with a fixed random lift (scratch run `tf64.py`): exact on `11,431` of `11,440`. The `9` exceptions all have three quarter-turn pairs. The harness re-runs every twelfth set (`954`, all exact).
+- Level `64`, every class set with a fixed random lift (scratch run `tf64.py`): exact on `11,432` of `11,440`. The `8` exceptions all lie on the §110 orbit (the Galois orbit of `(1, 5, 9, 17, 33, 37, 49)`, three quarter-turn pairs), where lifts reach `n + 4`. The harness re-runs every twelfth set (`954`, all exact).
 - `1000` two-pair seeds at `64` and `128`, all exact, including the `51` where the product-rule halves cancel by more than a turn.
 - Random configurations, all exact:
   - seven points: `400` at `128` and `80` at `256`;
@@ -9036,13 +9036,13 @@ At `128` the harness takes `12` configurations with `n/2 ≤ δ < n` and no quar
 
 **Retraction** `[X]`. §179's "each fold hides at most half a turn" and the safe form `excess(X) ≤ excess(X²) + n/2` (§178 addendum, L4's `(7/2)n`) describe the twisted model, not the certificate. The theorem of §179 stands as a statement about that model.
 
-**Scope** `[T]` (claim 5). Claim 2 is for configurations without antipodal pairs. At an antipodal pair the certificate is §116's exact product, and it can be shallower than `F₀`. The newborn `(345, 13, 309, 357, 397, 149, 341)` at `256` is exact, but its fold, with one diameter, is `24` shallower than `F₀`; the scratch run has losses `24`, `56`, `72`. These are §182's newborn losses: the certificate jumps to the cheaper five-point rest. Off antipodal pairs, the only exceptions found have three or more quarter-turn pairs: the transients of §178.
+**Scope** `[T]` (claim 5). Claim 2 is for configurations without antipodal pairs. At an antipodal pair the certificate is §116's exact product, and it can be shallower than `F₀`. The newborn `(345, 13, 309, 357, 397, 149, 341)` at `256` is exact, but its fold, with one diameter, is `24` shallower than `F₀`; the scratch run has losses `24`, `56`, `72`. These are §182's newborn losses: the certificate jumps to the cheaper five-point rest. Off antipodal pairs, the only exceptions found have three or more quarter-turn pairs: at `64` exactly the §110 orbit, the target of the transients of §178.
 
 **What it gives** `[D]`.
 - **(O) for collision-free folds is one statement:** *the halved certificate `−G/(2i^N)` is carry-free*, i.e. its valuation equals the carry-free order of its reduction `D(q₁q₂)`.
   - Its first-order part is the Wronskian derivative `q₂Dq₁ − q₁Dq₂ = −q₁²·D(q₂/q₁)` of the Pell slope.
   - In it the two product-rule halves enter with **opposite signs**, so their cancellation is a difference and makes no carry (the twin mechanism of §§148, 165).
-  - What remains to prove is that the second-order terms (`4·…`) never undercut it off antipodal and three-pair configurations.
+  - The naive true lifts are not carry-free. `q₂Dq₁ − q₁Dq₂` and `D(q₁q₂)`, computed with the true Pell recursion, each miss the true depth on `41` of `600` configurations at `64` (by `−2` to `+16`; all exact on `160` at `128`). Only the full halved certificate is carry-free, so the `4·…` terms correct the carries of the naive lift; they do not merely sit below it. What remains to prove is that this correction is exact off antipodal and three-pair configurations.
 - With claim 4, the fold chain is exactly conservative between collisions. The excess of a configuration is decided where its chain first meets an antipodal pair (newborn, §§166, 182) or dies (seed, §§176, 189). L4 loses its `(7/2)n`: the bound becomes the newborn gaps plus the seed birth bound.
 - The seed analysis of §189 can use `D(q₁q₂)` directly. Its mixed term is §184's square, and claim 2 says that square is the true one even past `n/2`, wherever no third pair is present.
 

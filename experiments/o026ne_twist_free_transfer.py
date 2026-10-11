@@ -12,8 +12,8 @@ Claims.
           and the sign of J^2, which differs by 4 (two turns).  Since every Pell coordinate has degree <= 2 in each letter, the Taylor expansion in
           the shift -2 xbar gives G = -2 i^N (q2 Dq1 - q1 Dq2) mod 4.  Both checked exactly (coordinatewise) on 12 configurations.
   (2) [T] the twist-free transfer.  v(G) = n + ord F0 = n + ord D(q1 q2).
-          - level 64, every 12th class set with a fixed random lift (954; the scratch run over all 11,440 class sets has 11,431 exact, the 9
-            exceptions all with three quarter-turn pairs): exact on all 954 (83, 424, 391, 56 with 0, 1, 2, 3 quarter-turn pairs);
+          - level 64, every 12th class set with a fixed random lift (954; the scratch run over all 11,440 class sets has 11,432 exact, the 8
+            exceptions all on the section 110 orbit): exact on all 954 (83, 424, 391, 56 with 0, 1, 2, 3 quarter-turn pairs);
           - 200 two-pair seeds at 64, 60 seven-point and 30 nine-point configurations at 128, 10 at 256: all exact.
   (3) [T] the twist is the artifact.  The twisted model is exact iff delta < n, on every sample of (2): when the product-rule halves cancel by a
           full turn or more (13 of the 200 seeds), the true certificate is 6 or 14 deeper than the twisted model and exactly at the twist-free one.
