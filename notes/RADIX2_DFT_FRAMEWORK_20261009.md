@@ -7215,5 +7215,13 @@ This matches the rotation-zero anatomy of §150. The jump is a pair of rotation 
 
 The prize is not proved.
 
+*Addendum (§162, level 128)* `[T]` (the peer's census, §131 / `o026ju`, all `11 375` seed orbits at `128`). Claim 2 holds at `128`: no orbit with skeleton `≠ W − 4` depends on the lifts. Every lift-dependent orbit is at equality, with skeleton `68, 76, 92` at `W = 72, 80, 96`. The converse is partial, as at `64` (where the `{3, 5}` quad is at equality but lift-independent):
+- `W = 96`: all lift-dependent (`136` two-pair orbits, `12` three-pair);
+- `W = 80`: `32` of `480` two-pair orbits, none of the `32` three-pair;
+- `W = 72`: `4` of `768`;
+- `W = 68`: the skeleton never reaches `64` and there is no lift dependence.
+
+For every lift-dependent two-pair seed the lifts act through the single bit of claim 3, the XOR of the four pair-orientation bits (`40/40` at `64` and at `128`). The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
