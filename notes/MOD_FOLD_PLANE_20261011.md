@@ -567,3 +567,61 @@ square of claim 1. Its reach along the diagonals is *not* the hull's in general 
   be, lives in that same factor (two hole factors kill the certificate: two antipodal pairs).
 
 The prize is not proved.
+
+---
+
+## M10. The tiling in binary: a tile is the exponent with its top two digits forgotten, the tiles form a binary tree, and the square class is a rule on the tile word, with one carry for the octagon `[P]` / `[T]` / `[D]` harness `o026lj`
+
+*The user's request after M9 ("so it tiles the disk?") and its follow-up: study the tiling in binary.*
+
+**Intuition.** Write a point's exponent `k` in binary.
+- Forgetting the top digit (the antipode) gives its class, the Klein rectangle.
+- Forgetting the top two digits gives its tile: the rectangle together with its quarter turn.
+
+So the clock is tiled by the tiles exactly, and the tiles are the leaves of a binary tree on the remaining digits. In nested radicals a tile
+forgets the two outermost signs: it is one value of `2cos 4θ`, the point folded twice. The two classes inside a tile are the deepest siblings
+of the tree, 2-adically as close as two classes can be, while archimedeanly a quarter turn apart. A configuration is a word over the tiles:
+each tile empty, half or full. The deep accidents are rules on that word. `[D]`
+
+**The dictionary** `[P]` (claim 1). With `t = k mod n/2` (digits `2 … M − 2`):
+- *Tiles.* All eight points of a tile (quarter turns and mirror) share `η(x⁴) = 2cos 4θ`, and different tiles have different values: `n/8`
+  tiles.
+- *Distances.* The two classes of a tile differ in digit `M − 1` only (pair energy `n/2`). Tiles first differing at digit `s` carry pair
+  energy `2^s`.
+- *The fold* `k ↦ 2k` shifts the digits up. A full tile (a quarter-turn pair) becomes an antipodal pair, §116's factor, and two full tiles
+  become an exact zero.
+- *The disk.* The tiles' central squares (M9) are nested frames ordered by the distance `d = |t − n/4|` in clicks to the hole: half-side
+  `sin(π/4 − πd/n)`, one odd `d` per tile. These archimedean frames are invisible 2-adically, where every tile has the same hole factor.
+
+Checked at levels `32, 64, 128`.
+
+**Level `64`: the square class as a rule on the tile word** `[T]` (claim 2; scratch `census64.py` + `tilebin.py`, `tilebin2.py`, exhaustive at
+lift `0`). With two full tiles splitting at digit `s`, and the three half tiles recorded by their split digits from the full tiles, the tie
+offset is a function of the word in most cells (for `s = 2` the offsets `−4, −12, −20, −28` are read off directly). The square class:
+- *No octagon (`s = 3`).* Square `⟺` both sibling tiles (digit-`4` partners) of the full tiles are half, and the last point lies in the other
+  half of the tree (split digit `2`). That is `256` of the `3840` two-pair sets, no exception; their tie offset is `−28`. The same full tiles with
+  all three points in the other half have offset `+20` and are ramified. This is M7's split of the equality set, now in binary.
+  **It is a pure tree statement: only XOR of digits enters.**
+- *Octagon (`s = 4`, sibling full tiles).* Square `⟺` the two points in the other half differ in digit `3`, and the point in the cousin subtree
+  sits at `+n/8` clicks (not `−n/8`) from the orientation-`0` tile, i.e. its digit `4` equals digit `3` of that tile. That is `128` of `128`;
+  the other orientation is ramified at offset `4`. **This one needs a carry from digit `3` into digit `4`**: it is the §129 window of two
+  adjacent digits, and the orientation bit of M6 is what makes `+n/8` and `−n/8` differ.
+
+**Level `128`** `[T]` (claim 3; scratch samples `two128v.py`, `oct128.py`).
+- *The no-octagon rule generalises* to "full tiles split at digit `s ≥ 3`, both digit-`5` siblings half, last point outside the split
+  subtree". All `15` sampled sets of that shape are square (offset `−(n/2 − 4)`), covering `15` of the `16` sampled no-octagon square rows.
+- *The exception* is `[113, 177, 129, 193, 105, 77, 197]` (split digit `4`, offset `+4`, `excT = 132`). It carries the level-`64` octagon family's
+  tile pattern without an octagon.
+- *The octagon carry rule* is claimed at level `64`, lift `0` only. With random lifts at `128` it is not even necessary, and the lift-dependent
+  part is the §131 handedness cascade (peer: handedness bit plus an eighth-turn digit of the free points).
+
+**Reading** `[D]`.
+- *The tiling, in one sentence.* In binary the tiling is "forget the top two digits". Its tree is the 2-adic geometry of the problem. The
+  disk's nested frames are the archimedean shadow, ordered by distance to the hole.
+- *Accidents in binary.*
+  - Full tiles are the only source of deep accidents: they are the deepest siblings, and they fold onto antipodal pairs.
+  - The square class needs two full tiles plus a prescribed occupancy of the neighbouring tiles. Without an octagon that is a pure XOR (tree)
+    condition. With an octagon it needs one carry, the orientation.
+  - So the accidents are a digit-window phenomenon: one or two adjacent digits above the full tiles decide.
+
+The prize is not proved.
