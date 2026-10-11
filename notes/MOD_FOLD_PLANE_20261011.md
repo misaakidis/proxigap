@@ -447,3 +447,73 @@ tie passes one turn. In binary trigonometry (M6): a top quad is two hole splits 
 sixteenth turn (`W = 40`) apart, and the tie offset decides on which side of the hole the remaining points pull the Pell coordinates.
 
 The prize is not proved.
+
+---
+
+## M8. The rectangle in the rotating rectangle: the Klein rectangle and its quarter turn, the Tusi couple, the quarter-turn Lagrange resolvents of `Q(ζ_{2n})/Q(ζ_{n/2})`, and why the circle of the illusion is the fold `[P]` / `[D]` harness `o026lg`
+
+*The user's picture: a rectangle drawn inside a rectangle that turns by quarter turns; moving each rectangle up and down with a phase gives
+the visual impression of a circle. Is it a subfield / cyclotomic structure? Yes, exactly, and the circle is the fold.*
+
+**Intuition.** Draw a point `x` of the configuration together with its mirror `1/x` and their antipodes: four vertices of a rectangle centred
+at `0`, half-width the cosine `η`, half-height the sine `ξ`. That is the point's Klein class (§96). The quarter turn of the problem moves it to
+the rectangle rotated by `90°`, the sine rectangle, and together they are the eight-point orbit of the square's symmetry group. Now let
+each vertex move up and down along its own line with its own phase. One line motion is two counter-rotating circles added together (the
+Tusi couple), so the eye sees a circle rolling inside the big one. The points seen on that rolling circle are the configuration folded once,
+`x ↦ x²`. Quarter-turned rectangles weighted by phases `1, i, −1, −i` are the Lagrange resolvents of the cyclic quartic extension cut out by
+the quarter turn: they turn the up-and-down motion back into pure circles. The certificate is the up-and-down mode of the product of two
+such circles, and the anti-certificate is the still mode. `[D]`
+
+**The Klein rectangle and its quarter turn** `[P]` (claim 1). For a chiral `x` the Klein class is the rectangle `{±x, ±1/x}`. The quarter turn
+`σ = σ_{1+n/2}` sends `x ↦ ix` but `1/x ↦ −i/x`: the two families of vertices counter-rotate, and the rectangle as a set turns by `90°`.
+- On the coordinates: `σ(η) = iξ` and `σ(iξ) = −η`, so the width becomes the height. This is §153's "the sines are the Galois image of the cosines".
+- The rectangle and its quarter turn are the `D₄`-orbit of §96.
+
+**The Tusi couple and the resolvents** `[P]` (claim 2). Under the rigid rotation `x ↦ xt`, `η(xt) = xt + (xt)^{−1}`: the line motion of a vertex
+is the sum of two counter-rotating circles. Put `R_r(f) = ¼Σ_j i^{−rj}σ^j(f)` (four quarter-turned copies, each with phase `i^{−rj}`). Then
+`R₁(η) = x`, `R₃(η) = 1/x` and `R₀(η) = R₂(η) = 0`: the phased quarter turns recover the circles. Since `σ(ζ^e) = i^eζ^e`, in general
+`R_r(f) = f^{(r)}`, the exponents `≡ r mod 4`, and
+
+`Q(ζ_{2n}) = K ⊕ ζK ⊕ ζ²K ⊕ ζ³K`,  `K = Q(ζ_{n/2})` the field fixed by the quarter turn, `σ` acting by `1, i, −1, −i`.
+
+This is the Kummer decomposition of the cyclic quartic extension `Q(ζ_{2n})/K` ("two rungs down", §§25, 47). Under `σ`:
+- the weights `1, 3` move on circles (multiplied by `±i`);
+- the weight `2` moves up and down (multiplied by `−1`);
+- the weight `0` stands still.
+
+The fold plane `L = Q(ζ_n) = K ⊕ ζ²K` is the even part. M2's harmonic halves are `R₁` and `R₃`.
+
+**Certificate and anti-certificate as the two even modes of one product** `[P]` (claim 3). The Pell coordinates are pure circles (weights `1`
+and `3` only). The product `A = Q̃₂·σ(Q₁)`, the fold-plane vector up to a root of unity, has weights `0` and `2` only, and exactly
+
+`G = A − σA = 2R₂(A)`  (up and down),   `G⁻ = A + σA = 2R₀(A) ∈ K`  (still).
+
+**The certificate is the up-and-down mode of the product of two circles, and the anti-certificate is its still mode.** Under the rotation pencil
+(§147) a weight-`r` object has windings `≡ r mod 4`, which is why the certificate's pencil has degrees `≡ 2 mod 4`. Checked at levels `64` and `128`.
+
+**The circle of the illusion is the fold** `[P]` (claim 4). A point oscillating along the line of `x` with phase `θ` sits at
+`x·cos(t − θ) = (s + x²/s)/2` (`s = e^{it}`). Exactly in the cyclotomic ring:
+
+`x·η(s/x) = s + x²·s^{−1}`.
+
+So every oscillating point lies on the circle of half radius around `s/2` (Tusi), at the position of its folded point `x²`, carried backwards
+by `s^{−1}`.
+- *Antipodal points* (one line, phases `π` apart) give the same moving point: the kernel of the fold.
+- *A quarter-turn pair* (perpendicular lines, phases `π/2` apart) lands at opposite ends of a diameter: an antipodal pair one fold down. This is
+  exactly how seeds die under the fold (§132).
+- *The rectangle and its quarter turn* (eight points) fold to the four points `{±x², ±x^{−2}}`, the Klein rectangle one rung down.
+
+Checked exactly at level `64` for every chiral `x` and every clock position `s`.
+
+**Reading** `[D]`.
+- *The tower in the picture.* The picture is the three rungs of the problem: `Q(ζ_{2n})` (the points), `L = Q(ζ_n)` (the fold plane, the
+  half-turn quotient) and `K = Q(ζ_{n/2})` (fixed by the quarter turn). The rotating rectangles are the `σ`-orbit, and the phases are the
+  characters of `Gal(Q(ζ_{2n})/K) ≅ Z/4`.
+- *The circle you see is the next rung down.* The illusion folds the configuration, so the accident of a level (a quarter-turn pair, an
+  octagon) is visible in it as a diametral pair (an octagon as a square) on the rolling circle. This is the same statement as "seeds are
+  square roots of exact zeros" (§§116, 132) and as M6's "a quarter-turn pair is the hole split".
+- *Which subfield.* The rectangle is fixed by the reflection `κ` and the half turn: its invariants live in the real subfield of the fold
+  plane. The quarter turn generates the cyclic quartic over `K`. The certificate lives in `ζ²K`, the up-and-down eigenline, and the
+  anti-certificate in `K` itself.
+
+The prize is not proved.
