@@ -8760,5 +8760,17 @@ The remaining risks are:
 
 The prize is not proved.
 
+**Addendum: the deep orientation lives exactly on the ties between the openings and the mixed term, so (W) stays for two-pair seeds** `[X]` / `[T]` (proxigap-f6, with §189's split).
+
+`[X]` The previous addendum said that `M` being lift-independent lets the cap bound the orientation term at seven-point seeds whatever the lift. That holds only off the ties between `O_a + O_b` and `M`, and those ties are exactly where the deep orientation lives:
+- **M22's maximum row** `(1, 5, 9, 37, 53, 65, 73)` at `128`, skeleton `68`. On all `128` lifts, `v(O_a + O_b) = v(M)` (both `80` above the floor), and `G` lies `40` or `56` deeper (`u = 52` or `68`).
+- **The octagon** `(9, 13, 29, 37, 45, 49, 61)` at `64`, skeleton `44`.
+  - On the shallow lifts (`u = 4`) the openings lead (`48`) and `M` is deeper (`64`): no tie, and the cap holds.
+  - On the deep lifts (`u = 28`) the two tie at `64`, and `G` is `24` deeper.
+
+So `μ − skeleton` bounds only the shallow member. (W) is the bound on how far an O–M tie cancels, and it is needed already at two pairs. In the language of the adder: the openings' remainder is the sum digit and `M`, one turn plus a square, is the carry. A tie between them is a carry that propagates. (W) bounds how far it can propagate.
+
+The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
