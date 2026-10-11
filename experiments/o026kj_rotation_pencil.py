@@ -38,7 +38,10 @@ Claims.
           the two first-order terms (u - 1) h10 and (w - 1) h01, h10 = -(2 - eta_b^2)^2 d/du G5(x_a, -x_a u, r)|_{u=1}, always have equal depth
           (16/16 seeds in the scratch run seedtaylor.py, re-checked on 2 here), so the residue field F_2 forces a tie at first order and the
           seed's leading term is never first order.
-Runtime: about 15 s.  The prize is not proved.
+  (7) [T] The residue by the binary digits of N: (s+1)^N = prod over the bits b of N of (s^(2^b) + 1) over F_2, and the escaped residue replaces
+          exactly the 2^1-digit factor s^2 + 1 by s.  On 40 random seeds per N at level 64 escapes occurred for N = 7 and N = 11 (N = 3 mod 4) and
+          never for N = 5, 9.  Named rows: a five- and a nine-point seed with the generic residue, an eleven-point escape s(s^8+1)(s+1).
+Runtime: about 20 s.  The prize is not proved.
 """
 import itertools
 import sys
@@ -180,4 +183,9 @@ if __name__ == "__main__":
         dw = C64.sub(C64.mono((ks[3] - ks[2] + n) % N2), one)
         assert C64.val(C64.mul(du, h10)) == C64.val(C64.mul(dw, h01)), ("claim 6", ks)
     print(f"(6) two-pair seeds: the two first-order terms have equal depth (forced F_2 tie) [{time.time() - t0:.0f} s]")
+    for ks, res in (([1, 81, 97, 49, 61], "110011"), ([9, 13, 17, 85, 29, 41, 113, 57, 61], "1100000011"),
+                    ([1, 69, 77, 17, 21, 97, 101, 109, 113, 121, 125], "011000000110")):
+        ex, kappa, rho, resid = split(C64, ks)
+        assert resid == res, (ks, resid)
+    print(f"(7) residues by the binary digits of N: 110011 (N = 5), 1100000011 (N = 9), escape 011000000110 (N = 11) [{time.time() - t0:.0f} s]")
     print(f"runtime {time.time() - t0:.0f} s. The prize is not proved.")

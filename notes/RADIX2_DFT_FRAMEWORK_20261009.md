@@ -6390,6 +6390,17 @@ Lagrange inversion (§150) finds `ρ ∈ {32, 56, 64}` as well, from a conjugate
 extremal `[1, 9, 17, 49, 69, 97, 101]`. The structural statements (two residues only, `κ ∈ 8Z`, `κ − skeleton ∈ {0, 4, 12}`, `ρ = −8` exactly on escape)
 are unaffected.
 
+**Addendum (the residue by the binary digits of N)** `[T]` (harness claim 7).
+- Over `F₂`, `(s + 1)^N = ∏_{b ∈ bits(N)}(s^{2^b} + 1)` (Lucas). So the generic residue of the pencil is a product of Frobenius-iterated factors,
+  one per binary digit of `N`.
+- The escaped residue replaces exactly the `2¹`-digit factor `s² + 1` by `s`: `s(s⁴+1)(s+1) = 01100110` at `N = 7`, and
+  `s(s⁸+1)(s+1) = 011000000110` at `N = 11`.
+- On `40` random seeds per `N` at level `64` (random lifts), escapes occurred for `N = 7` (`4`) and `N = 11` (`1`), and never for `N = 5` or `N = 9`,
+  whose binary expansions lack the `2¹` digit.
+- So escapes need `N ≡ 3 mod 4`, and they lower the Weierstrass degree from `4N` to `4(N − 2)`.
+- The peer proxigap-0f reads this through the restriction rule `s_δ(y₁, …, y_{N−2}, t, t) = s_δ(y₁, …, y_{N−2})` over `F₂`: the `N → N − 2` step is
+  antipodal, and the `2¹` digit is the one a pair can toggle.
+
 ## 148. The heart of the problem across mathematics and physics: the committee sum as one Pfaffian and as the area of a closed polygon, the floor as a tropical q-binomial and a weighted dyadic spectrum, the three Nyquist bins, the dilation towers as Weierstrass preparation, and a literature map `[P]` / `[T]` / `[D]` / `[C]` harness `o026kk`
 
 **Question.** Which theorems, lemmas, techniques and conjectures in mathematics and physics describe the heart of the problem, and how do the DFT, the modulus, the Nyquist bins and congruences enter? The heart is lemma (S): the sum of the twenty-one committee Vandermondes `S₁ = Σ_{|B|=5} Vand(η_B)` does not cancel more than `n − 20` beyond its floor `20 + E_min` (§§103–107, 146). This section adds two exact identities that make (S) one object for every `N`, a closed form of the floor, the Nyquist reading, a structural law of the dilation towers, and the map of what exists in the literature. The section and harness numbers were agreed with the peer, who holds §131 (level-128 census) and §147 (seed expansion).
