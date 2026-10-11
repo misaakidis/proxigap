@@ -7185,6 +7185,17 @@ two right angles of the configuration interlaced at an eighth turn. The lift par
 is exactly what the fold erases. A proof of (U) for two-pair seeds is therefore a statement about a single bit flip. A proof of (S) is the
 `3n/4 − 4` law, the square-wave order of the top quad minus four. The prize is not proved.
 
+**Addendum (the peer's §162 test)** `[T]` / `[X]`.
+- The sentence above, "lift dependence is *not* confined to the top quads", is `[X]`. With the peer's definition (a top quad has both pairs at
+  the quarter-turn depth, crossing at `a = 3, 4, 5` for `W = 72, 80, 96`), every lift-dependent orbit at `128` sits on a top quad. I had read
+  "top quad" as "octagon".
+- The two sharp tests of §162 hold on all `11,375` seed orbits at `128`:
+  - no orbit with skeleton `≠ W − 4` shows any lift dependence;
+  - every lift-dependent orbit has skeleton `= W − 4` (`68, 76, 92` at `W = 72, 80, 96`).
+- The converse is partial. At `W = 96` every orbit with skeleton `92` is lift-dependent (`136` two-pair, `12` three-pair). At `W = 80` it is `32`
+  of `480` two-pair orbits (none of the `32` three-pair ones), and at `W = 72` it is `4` of `768`.
+- At `W = 68` the skeleton never reaches `W − 4 = 64` (maximum `56`), and no orbit there is lift-dependent.
+
 ## 162. The lift law: a lift is a top-bit flip, the lift term vanishes off equality in the square-wave law, and at equality it is one parity bit of the top quad (the sign of its product) times a bounded jump `[P]` / `[T]` / `[C]` harness `o026ky`
 
 **Lifts in binary.** A lift `k ↦ k + n` flips the top bit of the exponent at level `2n` and multiplies the point by `x^n = −1`. In the carry-free model it is `x^k ↦ x^k(1 + π^n)`, invisible below one turn. That is why the skeleton (lemma (S)) is lift-blind and the lift term `u = excess − skeleton` (lemma (U)) lives one Witt level higher. Lifting all points at once changes nothing: `G(ix) = −G(x)` (§147) gives `G(−x) = G(x)`. So only the `64` lift patterns modulo the global flip matter, and the Galois group preserves them (claim 1).

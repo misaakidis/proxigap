@@ -13,8 +13,9 @@ Claims (table numbers are those of the scratch run; the harness re-checks named 
           (excess up to 144 = n + 16) and 2 orbits without an octagon whose pairs are offset by v2 = 3, (1,5,29,69,81,93,113) and
           (1,5,9,37,53,65,73) (skeleton 68, excess 120 / 136).  No class set with <= 1 pair violates it on the sampled lifts.
   (3) [T] By the square-wave order W_tree of section 156 (largest pair 2^b or complete quad 2^a + 2^b on the 2-adic tree) the maximal seed
-          skeleton is 56, 68, 76, 92 at W = 68, 72, 80, 96: exactly section 156's prediction.  Lift dependence is not confined to the top quads:
-          4 orbits at W = 72, 32 at W = 80 and 148 at W = 96.  By the offset of the two quarter-turn pairs the maximal skeleton is 56, 68, 76, 92
+          skeleton is 56, 68, 76, 92 at W = 68, 72, 80, 96: exactly section 156's prediction; lift dependence occurs only on orbits with
+          skeleton = W - 4 on a top quad (both pairs at the quarter-turn depth; 4 orbits at W = 72, 32 at W = 80, 148 at W = 96), and no orbit with
+          skeleton != W - 4 depends on the lifts (the peer's section 162 at 128; an earlier phrasing "not confined to the top quads" is [X]).  By the offset of the two quarter-turn pairs the maximal skeleton is 56, 68, 76, 92
           for v2(offset) = 2, 3, 4, 5: the depth grows with the interlacing (Cheung-Marks, section 149).
   (4) [T] The right angle and the octagon in binary.  For every two-pair seed whose depth depends on the orientation word, the 128 lifts act
           through ONE bit: the XOR of the four pair-orientation bits, i.e. whether the two quarter turns (right angles) of the seed turn the
