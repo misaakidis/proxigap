@@ -75,4 +75,23 @@ of the script gave a byte-identical output file.
   certificate law `−4N` on 234. The note's counts (`220` / `30`, `229` / `21`) come from an unrecorded seed.
 - **`u_three_all.py`.** The script reads `h*` off lift 0 and fits `b` per family (review issue 8).
 
+## Section M21 (lanes L3 and L2, 2026-10-11): the byte form, the lift-change lemma, the orbit frame
+
+Committed harness: `experiments/o026mn_byte_form_lift_change.py` (about 15 s). The scripts below are the scratch runs behind its claims. Unlike
+the older scripts above, the L3 scripts read and write their data files next to themselves, not in the working directory.
+
+| script | claim | runtime | output (not committed) |
+|---|---|---|---|
+| `fastcyc.py`, `cyc2n.py`, `committee_exact.py` | helpers: numpy negacyclic arithmetic and the all-lift batch certificate (lane L1); the unreduced cyclic-ring certificate and the fold law; the exact committee form of DISCUSSION 38.4, cleared of denominators | — | — |
+| `census_lifts64.py` | M21 claim 5 at 64: all 715 Galois representatives × 128 lifts | 20–30 s | `census_lifts64.jsonl` (715 rows: `cs`, `E`, `vS1`, `sk`, `v` per lift) |
+| `census_lifts128.py` | M21 claim 5 at 128: 8,276 class sets × 128 lifts (all 3,276 through the octagon `{1, 33, 65, 97}`, 2,500 two-pair sets without an octagon, 2,500 random; seed 128) | 12 min | `census_lifts128.jsonl` (8,276 rows, same fields plus `kind`) |
+| `u_lane_checks.py` | M21 claims 1–3, 5: committee-term parities, fold law, binomial lift expansion, lift-change bound (17,920 differences at 64, 4,480 at 128), and the census numbers read from the two jsonl files | 8–11 s | stdout; needs both jsonl files |
+| `orbit_cascade.py`, `orbit_fiber.py`, `common.py` (lane L2) | M21 claim 4: the orbit's normal-form cascade, 2,048 / 2,048, against the naive M19 transfer, 1,376 / 2,048; `orbit_fiber.py` gives the even/odd split per point | 27 s; a few s | `orbit_u.json`; stdout |
+
+Regenerate with `python3 census_lifts64.py` and `python3 census_lifts128.py`, then run `python3 u_lane_checks.py`. The `census_lifts64.py` copy
+enumerates the 11,440 class sets itself rather than reading `acc64.jsonl`. Its orbit representatives therefore differ from the scratch run's,
+but on all 715 orbits `E`, `sk` and the multiset of `v(G)` over the 128 lifts are identical. The scratch counts for the lift-change lemma
+(320,320 single-lift differences at 64, equality on 76,800) came from a lane scratch run over `census_lifts64.jsonl` (`t4.py`, not copied). `u_lane_checks.py` re-checks
+a 40-set subset.
+
 The prize is not proved.
