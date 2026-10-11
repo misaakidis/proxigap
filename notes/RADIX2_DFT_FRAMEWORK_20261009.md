@@ -6390,6 +6390,17 @@ Lagrange inversion (§150) finds `ρ ∈ {32, 56, 64}` as well, from a conjugate
 extremal `[1, 9, 17, 49, 69, 97, 101]`. The structural statements (two residues only, `κ ∈ 8Z`, `κ − skeleton ∈ {0, 4, 12}`, `ρ = −8` exactly on escape)
 are unaffected.
 
+**Addendum (the residue by the binary digits of N)** `[T]` (harness claim 7).
+- Over `F₂`, `(s + 1)^N = ∏_{b ∈ bits(N)}(s^{2^b} + 1)` (Lucas). So the generic residue of the pencil is a product of Frobenius-iterated factors,
+  one per binary digit of `N`.
+- The escaped residue replaces exactly the `2¹`-digit factor `s² + 1` by `s`: `s(s⁴+1)(s+1) = 01100110` at `N = 7`, and
+  `s(s⁸+1)(s+1) = 011000000110` at `N = 11`.
+- On `40` random seeds per `N` at level `64` (random lifts), escapes occurred for `N = 7` (`4`) and `N = 11` (`1`), and never for `N = 5` or `N = 9`,
+  whose binary expansions lack the `2¹` digit.
+- So escapes need `N ≡ 3 mod 4`, and they lower the Weierstrass degree from `4N` to `4(N − 2)`.
+- The peer proxigap-0f reads this through the restriction rule `s_δ(y₁, …, y_{N−2}, t, t) = s_δ(y₁, …, y_{N−2})` over `F₂`: the `N → N − 2` step is
+  antipodal, and the `2¹` digit is the one a pair can toggle.
+
 ## 148. The heart of the problem across mathematics and physics: the committee sum as one Pfaffian and as the area of a closed polygon, the floor as a tropical q-binomial and a weighted dyadic spectrum, the three Nyquist bins, the dilation towers as Weierstrass preparation, and a literature map `[P]` / `[T]` / `[D]` / `[C]` harness `o026kk`
 
 **Question.** Which theorems, lemmas, techniques and conjectures in mathematics and physics describe the heart of the problem, and how do the DFT, the modulus, the Nyquist bins and congruences enter? The heart is lemma (S): the sum of the twenty-one committee Vandermondes `S₁ = Σ_{|B|=5} Vand(η_B)` does not cancel more than `n − 20` beyond its floor `20 + E_min` (§§103–107, 146). This section adds two exact identities that make (S) one object for every `N`, a closed form of the floor, the Nyquist reading, a structural law of the dilation towers, and the map of what exists in the literature. The section and harness numbers were agreed with the peer, who holds §131 (level-128 census) and §147 (seed expansion).
@@ -7653,6 +7664,1530 @@ The angle is equidistributed in the circle, and the fair darts of §128 are exac
 - `log|N(T)| = v₂-part·log 2 + Σ_{𝔭 ∤ 2} v_𝔭(T)·log N𝔭`.
 
 Lemmas (S) and (U) cap the 2-adic share, the prize counts how often a fixed prime `p` takes a share, and the fair-dart rate `1/(p − 1)` is the equidistribution of the angle in the split circle. The prize is not proved.
+
+## 171. Where the angle leads: at 2 it is a one-carry object with a logistic fold dynamics, and at the prize primes it is a uniform random angle, so the counting half of the prize becomes a character-sum bound `[P]` / `[T]` / `[D]` / `[C]` harness `o026lx`
+
+**At 2 the angle lives one carry down** `[P]` / `[T]` (claim 1). From §170, `ρ − 1 = 2ζ_n D/σ(z)` and `ρ + 1 = 2T/σ(z)`, and `v(z) = min(v(T), v(D))` because the legs never tie (§149). So `min(v(ρ − 1), v(ρ + 1)) = n` exactly and `max = n + |v(T) − v(D)|` (the peer's identity, §169). On `100` configurations at `64`, the nearest `2`-power root of unity to `ρ` (among all `64` in `Q(ζ_n)`) is always `+1` or `−1`, never one of higher order. In characteristic `2` the angle is `1` (cosine and sine coincide below one turn, §149). Its information is the next digit and beyond. [X-type note: a guess that seeds would have angles near `±i`, one doubling from `−1`, is false.]
+
+**The fold acts on the carry as a logistic map** `[P]` (claim 2). Writing `ρ = 1 + 2a` (`a = ζ_n D/σ(z)`), the 2-adic doubling `ρ ↦ ρ²` of §§151, 169 is `a ↦ 2a(1 + a)`, a logistic map over `Z₂`. An accident is `a` near `−1`. This is the fold-time dynamics of §168 written on the one coordinate that carries the angle.
+
+**At the prize primes the angle is a uniform random element** `[T]` (claim 3). Over all `11 440` seven-point class sets at level `64`, for `p = 641` and `3329` and every nontrivial multiplicative character `χ` of `F_p^×`:
+- the sums `S_χ = Σ_X χ(ρ(X))` have mean `|S_χ|/√M ≈ 0.90–0.92`, the random-walk value `√π/2 = 0.886`;
+- the maximum is `2.74` and `2.81`, about `√(log p)`, the maximum of `p − 2` independent Rayleigh variables;
+- there is no bias at characters of `2`-power order.
+
+The scratch run `charsums.py` gives the same at `p = 12289` (mean `0.89`, max `2.81`). The accident count is therefore `M/(p − 1) + O(√M)`: `14` against `17.8`, `6` against `3.4`.
+
+**Where this leads** `[D]` / `[C]`.
+- *The counting half of the prize is a character-sum bound.* Accidents at `p` are the level set `ρ(X) ≡ −1`, and
+  `#{X : ρ(X) ≡ −1} = (1/(p − 1))·Σ_χ χ(−1)·S_χ`.
+  So any bound `|S_χ| ≤ c√M` (or a power saving) for the angle over configurations of points in the FFT subgroup `H ⊂ F_p^×` (`|H| = 2n`) bounds the number of bad configurations by `M/(p − 1)` plus the error. The angle is a rational function of the points, so the natural tools are multiplicative character sums over products of a subgroup: Weil-type bounds where the configuration space is a variety, and sum–product bounds for subgroups (Bourgain–Glibichuk–Konyagin), which are nontrivial once `|H| ≥ p^δ`, as for FFT-friendly primes.
+- *The two halves meet in the product formula.* For each configuration, `log|N(T)|` is shared between the 2-adic depth (capped by (S), (U)) and the accident primes. Across configurations, the angle is equidistributed at every split prime. The 2-adic side is a dynamics problem (the logistic carry map and the collision schedule of §168). The prime side is an equidistribution problem.
+
+The prize is not proved.
+
+## 173. Nine points exhaustively at 64, and the seed step of the induction: a seed is either dominated by one pair's one-pair value, and then nonzero by the induction on N, or its one-pair values cancel, and those are the accidents `[T]` / `[D]` harness `o026lz`
+
+**Why this section.** §166 reduces the core statement (nonvanishing for every `N` and every level) to two inputs: the octave rule, and the
+seeds at their birth level. This section generalises the seed data to nine points and splits the seed step itself into an inductive part
+and an accident part. `[D]`
+
+**Nine points at level 64, exhaustively** `[T]` (claim 1; scratch `census64_9.py`). The run covers all `715` free Galois orbits: `11,440` class
+sets × `512` lifts, i.e. `5,857,280` certificates.
+- **No certificate vanishes.**
+- The maximal excess is `72 = 9n/8`, below the seven-point `112 = 2n − 16`.
+  - It is attained on four-pair seeds made of *two full octagons* plus one single point, where the skeleton is `72` as well.
+  - The configuration with a full `8`-ball (sixteen directions) has `64`.
+- No nine-point class set depends on its lifts at all.
+- `u = excess − skeleton` is `0` except on three-pair seeds without an octagon, where it is at most `12`.
+
+So at `64` the nine-point birth bound is *smaller* than the seven-point one. The skeleton (`72 > n − 20`) does exceed the seven-point form of
+(S), as §146 anticipated (`19n/16` along dilations), but the excess does not. For the induction the excess is what counts.
+
+**The seed dichotomy** `[T]` (claim 2; scratch `seeddom.py`, `seeddom2.py`: all `315` seven-point seed orbits at `64` × `128` lifts). For a seed
+`X` and one of its quarter-turn pairs `(a, a′)`, the *one-pair value* is `h₀ = G(X with a′ moved to the antipode of a)`. By §116 this equals
+`−(2 − η_a²)²·G_{N−2}(X minus the pair)`, which is nonzero by the induction on `N`, with explicit depth `8 + v(G_{N−2})`. Then exactly one of two
+things happens:
+- **dominated**: some one-pair value strictly dominates, `v(G − h₀) > v(h₀)`, so `G ≠ 0` and `v(G) = v(h₀)`. This happens on `26,624` of `35,840`
+  two-pair configurations (`74%`) and `2,752` of `4,480` three-pair ones (`61%`). Example: `(1, 5, 25, 33, 37, 49, 61)` has `v(G) = v(h₀) = 172` and
+  `v(G − h₀) = 204`.
+- **cancelling**: the one-pair values cancel against the rest of the expansion, and `G` is strictly deeper than every one-pair value
+  (sampled every third lift: all `3,096` two-pair cases; three-pair cases deeper than at least two of the three pairs). Example:
+  `(1, 5, 9, 25, 33, 41, 49)` has `v(G) = 212` against `v(h₀) = 196` for both pairs. The cancelling seeds are the accidents: the octagons, the
+  equality cases of §§131, 162–164.
+
+In the peer's dynamic picture (§168), the dominating `h₀` is the collision jump and the cancelling seeds are the double collisions.
+
+**What this leaves** `[D]` (claim 3). With §166, the open part of the prize's core statement is now:
+- (O) the octave rule's nonvanishing direction, in its safe form, with its three classes (regular, §116 newborns, transients);
+- the nonvanishing of the cancelling seeds at their birth level, with a depth bound, for every `N`.
+
+Everything else is the induction on `N` and on the level, with the five-point lemma at the bottom. At seven points the cancelling seeds obey
+`excess ≤ 2n − 16` at `64` and `128` (exhaustive), and the octagon ones follow the closed formula of §164 (checked on all of them at `128`, §131).
+At nine points the seeds at `64` stay at `72`. The prize is not proved.
+
+**Addendum: which seeds cancel** `[T]` (harness claim 4; scratch `cancel_struct.py` at `64`, `cancel128.py` at `128`). Sort the seeds by the
+square-wave order `W` of §156 (top quad `n/2 + 2^a`) and by whether the skeleton reaches its equality value `W − 4`.
+- At `64` (seven-point seed orbits, every eighth lift), the two-pair seeds:
+  - `W = 36`: always dominated;
+  - `W = 40`: dominated unless the skeleton is `W − 4 = 36`, then always cancelling;
+  - `W = 48` (the octagon): always cancelling.
+
+  The three-pair seeds: `W = 40` always dominated; the octagon mostly cancelling (`216` of `240`).
+- At `128` (all `11,375` seed orbits, three lifts each), the two-pair seeds:
+  - `W = 68`: always dominated (`17,472`);
+  - `W = 72`: dominated unless the skeleton is `68 = W − 4` (`2,304` cancelling);
+  - `W = 80`: cancelling at equality (`1,440`) and on part of the rest (`1,344` cancelling against `1,584` dominated);
+  - `W = 96` (octagons): always cancelling.
+
+So the accidents are the top-quad seeds with a deep crossing. Equality in the square-wave law always cancels, the octagon always cancels, and
+a shallow crossing (`a = 2`) never does. The cancelling seeds are exactly where the closed formulas are needed: the octagon formula of §164,
+and the peer's lift law for two-pair top quads (M18), which gives every two-pair seed at `64` a closed binary excess at every lift.
+
+## 172. Every seven-point configuration type in the square-wave model: the level induction, newborns, a closed formula for every two-pair seed, and three-pair seeds `[P]` / `[T]` / `[D]` harness `o026ly`
+
+**Where this sits.** In the square-wave model, which decides lemma (S) below `3n/4` (§154), every seven-point configuration falls into one of four types:
+- no quarter-turn pair;
+- one quarter-turn pair (a newborn);
+- two pairs;
+- three pairs.
+
+§164 settled the octagon seeds. This section finishes the classification, with the two-pair seeds given by one closed formula for every offset. `[D]`
+
+**The Lagrange split by content** `[P]` (claim 1).
+- For any seven points split as three plus four, the committees containing exactly three of the four sum to zero over `F₂`.
+- With `λ = 1/ω′`, and `Λ = Σλ`, `M = Σyλ` over each part, that sum is `Vand·(M_PΛ_r + Λ_PM_r)`.
+- Lagrange gives `Λ_r = Λ_P` and `M_r = M_P`, so the sum is `2M_PΛ_P = 0`.
+
+So the mixed term of a two-pair seed (§161) is just the four cheapest committees plus the three that contain both pairs.
+
+**The level induction** `[P]` (claim 2).
+- A configuration without a quarter-turn pair has its classes distinct mod `2^{m−1}`, so it is a configuration of the level below with the same integers.
+- The square-wave model is level-free (the points `Box_{1+4j}` depend only on the integers).
+- So its skeleton is bounded by the bound one level down, `3(n/2)/4 − 4`, which is smaller.
+
+**Newborns** `[T]` (claim 3). With exactly one quarter-turn pair and five singles `r₅`, `skT = e(r₅) − e_min`.
+- This holds on all `2352` newborns through class `0` at `64` and on `2445` of `2500` at `128` (scratch `newborn.py`); it is never exceeded.
+- The largest newborn value at `128` is `2Q − 2`.
+- All `55` exceptions have a pair among the five singles one fold down (two singles differing by `Q` mod `2Q`). This fits the peer's birth-defect class of §116. The converse fails: `1462` newborns with such a folded pair follow the rule.
+
+This is §116's newborn rule in characteristic `2`. By the restriction rule, folding the top bit leaves `Vand(r₅)`, and the last butterfly opens the single pair.
+
+**The two-pair formula** `[P]` given the reduction lemma / `[T]` (claim 4). Let the pairs be `a = {a, a + 2Q}` and `b = {b, b + 2Q}`, with offset scale `S = d(a, b) ≤ Q`, and let the openings be `T_a = Vand(r ∪ a)`, `T_b = Vand(r ∪ b)`.
+- **Unequal energies:** `skT = min(e_a, e_b) − e_min`. The two openings cannot cancel.
+- **Equal energies:** let `base = e_a − e_min`, which is `2Q − S` when the singles are equidistant from the two pairs. Count the singles equidistant at closeness `S/2`, the midpoints of the short side.
+
+| equidistant singles at `S/2` | the other two singles | `skT` |
+|---|---|---|
+| even number | any | `base + S` |
+| odd number | cancelling: equal closeness, or a swapped pair (as close to `a` as the other is to `b`) | `base + 2S − 1` |
+| odd number | closeness `d₁ > d₂` | `base + 2S − 2d₁` |
+
+This is exact on **all `1960` two-pair seeds through class `0` at `64` and all `76 440` at `128`** (scratch `twopair3.py`; the harness checks all of `64` and `1500` at `128`). For `S = Q` it is the octagon formula of §164.
+
+**The mechanism for every offset** `[P]` (claim 5). The derivation of §164 goes through with `Q` replaced by `S`:
+- the pairs are moved by `D_e` (`e = b − a`), of order `S`, which plays `u`;
+- the tie needs a single at closeness `S/2`;
+- the parallelogram of widths has sides `2e` and `4Q − 4a − 2e − 1` (odd), so
+
+`ord_T(ξ_S + γ_S² Box_mid^{−2}) = S − 1`,   with `ξ_S = Box_{4(a+Q)+2e+1}/Box_{4a+4Q+1}`, `γ_S = Box_{4a+2e+1}`, `mid = 4a + 2(c* − a) + 1`.
+
+This is checked for every offset scale `S`, every `a`, and every single `c*` at closeness `S/2`, at levels `64`, `128` and `256`.
+
+**Three-pair seeds** `[T]` (claim 6).
+- The sum of the three two-pair openings decides the skeleton; the mixed part is deeper. Checked on all `245` at `64` and `600` at `128`.
+- The maximum `3Q − 1` is reached only when two of the three pairs form an octagon.
+- The peer's census (§164 addendum) confirms the octagon three-pair seeds follow the octagon rule.
+
+**Consequence** `[T]` / `[D]`. In the square-wave model, the largest skeleton over all seven-point configurations at `64` and `128` is `3Q − 1`, i.e. `3n/4 − 4`. It is attained only by octagon structures with one single at an edge midpoint and the other two cancelling. All values come from one mechanism: a tie between the move of a pair and the squared field of a midpoint single, cut by an odd-sided binomial parallelogram.
+
+The proof of (S) in the square-wave model at every level has now been reduced to three proof obligations:
+1. **The reduction lemmas.** For two pairs, the four cheapest committees plus the three containing both pairs lie deeper than `T_a + T_b`. For three pairs, the analogous statement. Both are exhaustive at `64` and sampled at `128`. A route: the mixed term is `hk·G`, and the leading part of `G` is the mixed derivative `∂²S/∂y_{a′}∂y_{b′}` at the doubly coincident configuration. Its cheapest-type part sits at `e_min − d_a* − d_b* ≥ e_min − S`. In characteristic `2` the symmetric terms lose their leading order, as in §164 (`2PP′ = 0`).
+2. **The newborn rule.** It is the char-`2` form of §116's antipodal factorization plus the five-point lemma, with the birth defect as the one correction.
+3. **The swapped-pair cancellation**, by the symmetry of the two openings under exchanging the roles of the pairs.
+
+The transfer to the true problem is §154 claim 1 below `3n/4`. The peer's §165 finds no carry even beyond it.
+
+The prize is not proved.
+
+## 174. The octave theorem in carry-free form: the fold is Frobenius up to a quarter-turn twist, and the twist matters only one tick before a double collision `[P]` / `[T]` / `[D]` / `[C]` harness `o026mc`
+
+**Where this sits.** The fold-time picture (§168) rests on one conservation law: the excess is unchanged by a fold except at collision events. The peer split its proof into three pieces (§166 addendum): regular rows (a strict Graeffe margin), one-pair newborns (§116's closed form with its birth defect), and transients. This section reduces the regular piece to one carry-free inequality.
+
+**Frobenius and the twist** `[P]` (claim 1). The leading term of the reduced certificate `H = G/2` is the first-order Hilbert term `L/2`. Its carry-free model (§165, exact off equality) is a polynomial `F(x, I)` over `F₂` in the points and in the quarter-turn constant `I = i = x^{n/2} = 1 + π^{n/2}`, because the sine alphabet is `Iξ`. Since the coefficients lie in `F₂`,
+`F(x, I)² = F(x², I²)` exactly.
+The true fold, however, evaluates `F(x², I)`: the quarter-turn constant is the same element at the next level and is not squared. So the carry-free certificate is conserved by the fold (`ord F(x², I) = 2·ord F(x, I)`, i.e. conserved in own units) **iff the twist `F(x², I) − F(x², I²)` is strictly deeper than `F(x, I)²`**. The twist is driven by `I − I² = π^{n/2} + π^n`, the half-turn digit.
+
+**The twist matters only near a double collision** `[T]` (claim 2). On random seven-point configurations with lifts:
+
+| level | neither `X` nor its fold is a seed | `X` or its fold is a seed |
+|---|---|---|
+| `128` | twist deeper on `138/138` | twist reaches on `24/112` |
+| `256` | twist deeper on `72/72` | twist reaches on `1/8` |
+
+A seed means two quarter-turn pairs, at the level or at the next. At `64` every sampled configuration is a seed or folds to one (only `16` classes), and the twist reaches on `12/80`. Conservation of the carry-free certificate is therefore exact whenever no double collision is within two ticks.
+
+**What this gives** `[D]`. With §165 (the carry-free model is exact off equality, and equality configurations are seeds), this is the regular piece of the octave theorem. The excess is conserved under the fold except:
+- one tick from a double collision (seeds);
+- at the explicit collision events (§116, with the birth defect as the one carry correction);
+- on the transient class folding onto the three-pair orbit (§166).
+
+That is exactly the shape of the peer's exhaustive `128 → 64` census.
+
+**What remains** `[C]`. The twist bound as a theorem: the certificate's dependence on the quarter-turn constant is weak, its odd-in-`I` part deeper than `F(x, I)²` by more than the half-turn digit, unless two points differ by a quarter turn (`x′ = i·x`), i.e. unless a collision is one tick away. The mechanism to prove: `i` enters the certificate only through the sine alphabet, and it couples the two alphabets only when one point's cosine letter is `i` times another's sine letter, which is a quarter-turn pair. The prize is not proved.
+
+## 175. The two-pair reduction lemma: the mixed term is a perfect square times hk·δ² plus deeper corrections, so the two openings decide every two-pair seed `[P]` / `[T]` / `[D]` harness `o026me`
+
+**The question.** §161 reduced a two-pair seed to two committees, `S = T_a + T_b + M`, but assumed the *reduction lemma*: the mixed term `M` lies strictly deeper than `T_a + T_b`. §164 (octagon) and §172 (all offsets) rest on it. In the data, `M` is often made of two pieces that are each *shallower* than `T_a + T_b` and cancel each other. Why do they cancel, and why is the result always deeper? `[D]`
+
+**Intuition.** Open both pairs at once. To first order in the two pair chords `h` and `k`, the response is the mixed second derivative of the committee sum at the configuration where both pairs coincide.
+- In characteristic `2` that derivative is a **perfect square**, `δ²X²` (`δ = y_a + y_b`). Frobenius turns the sum of the two pieces into the square of their roots, `X = V_r + δΣ_c(y_a + y_c)(y_b + y_c)`.
+- So the apparent cancellation is a single square. Its depth is twice the depth of `X`, plus `4Q` from the two pair chords.
+- `X` is the singles' own Vandermonde plus `δ` times their "field at both pairs". It cannot be shallow enough to reach the openings, because the pair chords cost a full `4Q` and the openings sit at most `2Q + S − 1` above their own base.
+
+**The exact split** `[P]` (claim 1). Shift to `y_a = 0`. Let `c_i` be the chords from `a` to the singles, `P(z) = ∏(z + c_i)`, `A = zP`, `Δ_h f(z) = f(z) + f(z + h)`, and `e₁, e₂, e₃` the elementary symmetric functions of the `c_i`.
+- By §172 claim 1 the committees with three pair points cancel, so `M = G_cheap + G_full`.
+- The four cheapest committees: `G_cheap = V_r·[Δ_hA(0)·Δ_kP(δ) + Δ_hP(0)·Δ_kA(δ)]`.
+- The three committees with both pairs: `G_full = hk·δ(δ+h)(δ+k)(δ+h+k)·Σ_c(y_a+y_c)(y_a+y_c+h)(y_b+y_c)(y_b+y_c+k)`.
+- Here `V_r = e₃ + e₁e₂ = Vand(r)`, the singles' own Vandermonde, in characteristic `2`.
+- The `hk`-coefficient is `V_r·[e₃(δ² + e₂) + e₂(e₁δ² + e₃)] + δ⁴(Σ_c c(c + δ))² = δ²V_r² + δ⁴(Σ_c c(c+δ))²`, so
+
+`G(0,0) = δ²·X²`,   `X = V_r + δ·Σ_c (y_a + y_c)(y_b + y_c)`.
+
+All four statements are exact over `GF(2³¹)` on random field elements.
+
+**The lemma for equidistant seeds** `[P]` (claim 2). Let the singles sit at closeness `d₁ ≥ d₂ ≥ d₃ (≤ S/2)` from both pairs, with `σ = ord Σ_c(y_a+y_c)(y_b+y_c) ≥ 2d₃` and `e(r)` the singles' own energy.
+- `ord(T_a + T_b) = e(T_a) + f` with `f ≤ 2S − 1` (the two-pair formula), and `e(T_a) = e(r) + 2Σd + 2Q`.
+- The main term has order `4Q + 2S + 2·ord X`, and `ord X ≥ min(e(r), S + σ)`.
+- **If `e(r) ≤ S + σ`:** the margin is `≥ 2Q + 2S + e(r) − 2Σd − f ≥ 2Q + 2S − 2d₁ − d₂ − f ≥ 2Q − 3S/2 + 1 > 0`, by the ultrametric bound `e(r) ≥ d₂ + 2d₃`.
+- **If `e(r) > S + σ`:** three singles without a quarter-turn pair have `e(r) ≤ 2Q` (at most `{Q, Q/2, Q/2}`). Each pattern of `d`'s then gives margin `≥ 1`; for example, all three equal gives `4S − 2d − f ≥ S + 1`.
+- **Every correction term** (`h^ik^j` with `i + j ≥ 3` in `G_cheap`, or an `h` or `k` replacing a `δ` or a chord in `G_full`) carries an extra pair chord, and sits at least `Q + 1` deeper than `T_a + T_b`.
+
+Each inequality is checked on all `392` equidistant two-pair seeds through class `0` at `64` and all `14 392` at `128` (scratch `redproof.py`; the harness checks all of `64` and a sample at `128`). The minimum margins at `64` are `5` (first case), `3` (second case) and `9` (corrections).
+
+**The other two-pair seeds** `[T]` / `[D]` (claim 3).
+- When the opening energies are unequal, or the singles form a swapped pair, the same structure holds: the square term and the corrections both lie strictly deeper than `T_a + T_b`.
+- Checked on all `1568` such seeds at `64` and all `62 048` at `128` (scratch `redproof2.py`); the minimum margins are `4` and `10`.
+- The proof is the same with one more ultrametric fact: a single not equidistant from the two pairs sits at closeness `S` from one of them and `D > S` from the other. The inequalities stay positive in every pattern of `(d_a, d_b)` checked by hand, but are not yet written out in general.
+
+**What this gives** `[D]`.
+- With §164, **the octagon case of lemma (S) is a theorem at every level in the square-wave model.** All octagon seeds are equidistant. Their skeleton is `2Q`, `3Q − 1` or `3Q − 2d₁` exactly, so at most `3n/4 − 4`.
+- The two-pair formula of §172 now rests on a proved reduction for equidistant seeds, and on a checked one for the rest.
+- The remaining obligations for (S) in the square-wave model:
+  1. the reduction lemma for non-equidistant two-pair seeds, written out in general;
+  2. the three-pair reduction;
+  3. the newborn rule;
+  4. the swapped-pair cancellation.
+- The transfer to the true problem is §154 claim 1 below `3n/4`.
+
+The prize is not proved.
+
+## 176. The general-N seed step, a parity law of openings: in characteristic 2 a seed's lead is a sum of five-point Vandermondes, one per minimal opening, so an odd number of cheapest openings gives the exact skeleton and only even ties are accidents `[P]` / `[T]` / `[D]` harness `o026mf`
+
+**Where this sits.** The induction (§166) and the seed dichotomy (§173) leave the cancelling seeds at their birth level, for every `N`. This
+section reduces general `N` to ties between openings, in the square-wave model of §154. The model decides lemma (S) below `3n/4`, and peer
+proxigap-0f's §§172, 175 supply the openings and the two-pair tie formula. `[D]`
+
+**Intuition.**
+- In characteristic `2` a quarter-turn pair collapses to a double point, and a double point drops out of the committee sum (the restriction
+  rule `s_δ(y, t, t) = s_δ(y)`). So a configuration with five or more unpaired points is led by its singles' own committee sum: it is
+  newborn-type and handled by the level induction.
+- A seed has at most three singles. Its lead appears only after "opening" enough pairs to make five points.
+- Each such opening is one five-point Vandermonde. All of them have residue `1` mod `π`, so the cheapest ones add up mod `2`:
+  - an odd number of cheapest openings cannot cancel, and the seed is nonzero with its skeleton read off the cheapest opening's energy;
+  - an even number cancels, and only those are the accidents.
+
+This is the parity law of §59 (an odd cheapest tier gives excess `0`), lifted from committees to openings.
+
+**The statement** `[P]` given the inclusion–exclusion over opened pairs and the restriction rule (§172), with openings beyond `i₀` deeper
+(§§172, 175) (claim 1). Let the seed have singles `r`, `|r| ≤ 3`, and pairs `P`. The lead is
+
+`Σ_{|I| = i₀} Vand(r ∪ P_I)`,   `i₀ = (5 − |r|)/2`,
+
+with each opening `I` contributing one Vandermonde of depth exactly `20 + e_I` and residue `1`. So at the cheapest depth the residue of the lead
+is the number of cheapest openings mod `2`:
+- **odd**: `skeleton = e_cheapest − E_min`, and the seed is nonzero;
+- **even**: the leading digits cancel, and the two-pair tie formula decides, applied to pairs of tied openings (§§164, 172, 175).
+
+**Nine points, exhaustively at 64** `[T]` (claim 2; scratch `census64_9.py`, true-model skeletons on all `715` orbits).
+- A unique cheapest opening gives the exact skeleton on all `496` orbits: the `336` newborn-type orbits with two pairs and five singles, and
+  `160` seeds.
+- Three tied openings give it on all `24`.
+- Two or four tied openings are strictly deeper on all `131`, never shallower.
+- The two-octagons-plus-single maximum, skeleton `72`, is a four-way tie.
+
+The harness re-checks seven named rows, odd and even.
+
+**In the true model** `[T]` (claim 3; scratch `seeddom9.py`). The nine-point seeds at `64` that cancel in the sense of §173 (no one-pair value
+dominates) all contain an octagon or the `8`-ball, exactly as at seven points.
+
+**Consequence for the proof** `[D]` (claim 4). For every `N`, the seed step of the induction reduces to even ties between openings. Odd ties
+and unique openings are nonzero with explicit depth. Even ties are pairs, or sets of pairs, of tied openings, and the two-pair tie formula,
+proved for equidistant two-pair seeds in §175, is the tool for them.
+
+What remains for the square-wave form of (S) at every `N` is the tie formula for every even tie, not only for the two-pair seeds. For the
+true problem it is the transfer below `3n/4` (§154) together with the lift term (U). The prize is not proved.
+
+**Addendum: the lead is the sum of all minimal openings, in the true model, and even ties resolve digit by digit** `[T]` (harness claim 5;
+scratch `lead9.py`, `lead7.py`).
+- In the true model (not only in characteristic `2`), the skeleton equals `v(Σ_{|I| = i₀} Vand(η_{r ∪ P_I})) − 20 − E_min` *exactly*, with every
+  minimal opening included, not only the cheapest ones:
+  - on all `11,375` seven-point seed orbits at `128` (two-pair: two Vandermondes; three-pair: three);
+  - on all `651` nine-point orbits with at most five singles at `64` (newborn-type: one Vandermonde; seeds: three or six).
+
+  So lemma (D), that the committees beyond the minimal openings are deeper, holds on all of them, and the skeleton of a seven-point two-pair
+  seed is the depth of the sum of two explicit five-point Vandermondes.
+- The peer proxigap-0f's resolution of the four-way ties is a digit-serial rule. Walk up the energy levels of the openings, carrying the
+  remainder of each even cancellation upward; the skeleton is the first level at which the accumulated count is odd. This is the parity law
+  of openings applied at every round, i.e. `2`-adic addition of the openings' leading terms with carries.
+  - The two-pair formula (§§164, 172, 175) is the closed form of one round: where the remainder of two tied openings lands.
+  - On the four-way-tie rows the cancelled four leave their remainder past the next opening, which then decides (two octagons plus a
+    single: `72`), or the remainder joins two openings at the next level to make three (the `8`-ball: `64`).
+- In §178's terms this resolves (E′) to one statement: the one-round closed form at every level, i.e. where the remainder of `k` tied openings
+  lands.
+
+## 177. The octave theorem reduced to the product rule: in characteristic 2 the certificate is the derivative of the Pell product along the conjugate points, and the fold conserves it unless the two product-rule halves cancel by half a turn `[P]` / `[T]` / `[C]` harness `o026mg`
+
+**Where this sits.** Obligation (O) of the proof map (the peer, §166): the octave rule in the safe form. §174 reduced its regular piece to a twist bound in the carry-free model. This section computes the twist exactly.
+
+**The Pell collapse** `[P]` (claim 1). Without its carry, the Pell recursion `(a, b) ↦ (b + s·a, s·b)` is multiplication by `[[s, 1], [0, s]]`, so after all points `(a, b) = (e_{N−1}, e_N)`. The Pell coordinates become symmetric functions of the cosine alphabet:
+`q₁ = e₁e_{N−1} + e_N`,  `q₂ = e₃e_{N−1} + e₂e_N`.
+The sine alphabet is `s = Iη + ε·I·x̄` (the Hilbert carry, §165), so `e_k(s) = I^k e_k(η) + ε I^k D e_k(η)` with `D = Σ_c x̄_c ∂/∂η_c`. Hence, exactly,
+**`F(x, I) = I^N (q₂·Dq₁ + I²·q₁·Dq₂) = I^N (D(q₁q₂) + π^n·q₁·Dq₂)`**:
+**the carry-free certificate is the derivative of the cosine Pell product `q₁q₂` along the conjugate points**, up to a unit and one turn. This is the peer's dual-number form (§153) collapsed to one line. Exact on `70` configurations at `128` and `256`.
+
+**The octave criterion** `[P]` (claim 2). By Frobenius `F(x, I)² = F(x², I²)`, and the fold evaluates `F(x², I)`. The difference is exactly `π^n·q₁Dq₂(x²)` times a unit, because `I² − I⁴ = I²π^n`. So with
+`c = ord(q₂Dq₁ + I²q₁Dq₂) − ord(q₁Dq₂)`,
+the fold conserves the carry-free certificate iff `c < n/2`.
+
+**The halves always tie** `[T]` (claim 3). `ord(q₂Dq₁) = ord(q₁Dq₂)` on every configuration tested. The certificate is always a product-rule cancellation, and `c` is its depth, i.e. the accident read in these coordinates. The criterion predicts carry-free conservation on every configuration tested.
+
+**Margin** `[T]` (claim 4). With no quarter-turn pair and a fold that is not a seed (the conservation case of §168):
+
+| level | samples | largest `c` | margin below `n/2` |
+|---|---|---|---|
+| `128` | `139` | `22` | `≥ 42` |
+| `256` | `129` | `70` | `≥ 58` |
+
+With one quarter-turn pair (a collision at the next tick) `c` can exceed `n/2`, as it must, since that step is a collision event. Within the conservation case, `c` grows with the skeleton of the folded configuration one level down.
+
+**What remains for (O)** `[C]`. Prove `c < n/2` when the configuration has no quarter-turn pair and its fold is not a seed: the depth of the product-rule cancellation in `D(q₁q₂)`. Such a configuration reduces mod `n/2` to an admissible configuration one level down, and the data tie `c` to that configuration's accident. That suggests proving it by induction on the level with the accident bound one level down: the octave theorem at level `n` from the square-wave law at level `n/2`. The remaining exception classes are the explicit ones (§116 newborns with their birth defect, and the transients of §166). The prize is not proved.
+
+## 178. The proof chain of the core statement: one theorem, every link with its status and owner, and the remaining obligations `[D]` (anchors re-checked by `o026mh`)
+
+**The theorem** (CORE2). For every odd `N ≥ 5`, every level `n = 2^M ≥ 32` and every configuration of `N` chiral points (`k ≡ 1 mod 4`) with no
+two opposite, `G ≠ 0`. With it comes a depth bound `excess < (5/2)n + B(n)`, where `B` is the seed birth bound. The prize is not proved; this
+section records how far the chain reaches. `[D]`
+
+**The shape of the proof.** It is a descent with one mechanism repeated.
+- Fold the configuration until two points collide.
+- One collision peels off a scalar factor and lowers `N` by two.
+- Two collisions make a seed, and a seed is either dominated by one of its collisions or is an accident.
+
+At every stage the 2-adic question is a parity in `F₂`: of the cheapest committees (§59), of the cheapest openings (§176), and of the tied
+openings round by round (§§172, 175). The digits above one turn enter only twice:
+- as the orientation term `u` (one bit, the handedness, §§131, 162);
+- as the fold's quarter-turn twist (§§174, 177).
+
+**The links.**
+
+| link | statement | status | where | owner |
+|---|---|---|---|---|
+| L1 | five-point lemma, `v(G₅) = n + 20 + E` | `[P]` | Theorems note, §59 | — |
+| L2 | antipodal factorisation `G_N(x, −x, rest) = −(2 − η²)²G_{N−2}(rest)` | `[P]` | §116 | — |
+| L3 | newborn recursion `excess(X²) = gap + excess_{N−2}(rest²)`, `0 ≤ gap ≤ 5n/4` | `[P]` | §166 | — |
+| L4 | induction over digits and over `N`: (O) and (B) give `G ≠ 0` and `excess < (5/2)n + B(n)` for every `N` | `[P]` given (O), (B) | §166 | — |
+| (O) | octave rule, safe form plus nonvanishing direction | see below | §§116, 151, 166, 174, 177 | proxigap-88 |
+| (B1) | dominated seeds: a one-pair value dominates, so `G ≠ 0` with explicit depth | `[P]` given L2, L4 | §173 | — |
+| (B2) | cancelling seeds: parity law of openings (odd ties exact) | `[P]` given (D) | §176 | — |
+| (D) | openings beyond `i₀` are deeper | `[P]` for two pairs, equidistant (incl. octagons); `[T]` otherwise | §§172, 175 | proxigap-0f |
+| (E) | even ties: the two-pair tie formula, and its second round | two-pair `[P]` equidistant, `[T]` exhaustive at `64`, `128`; `N = 9`, `p = 3` two-ties `[T]` (`936` char 2, `104/104` true model) | §§164, 172, 175, 176 | proxigap-0f |
+| (E′) | higher even ties (four-way ties, nested rounds) | open: the bracket rule does not close at `N = 9`, `p = 4` | §176 | proxigap-0f |
+| (T) | transfer from the square-wave model below `3n/4` | `[P]` | §154 claim 1 | — |
+| (C) | `S₁` never meets a carry, needed for `N ≥ 9` beyond `3n/4` | (i) twins with opposite signs form a carry-free divided difference `[P]`; (ii) equal-sign twins leave carries at least a turn deep, sign-blind `[P]` (§148); (iii) past a turn the equal-sign carries cancel in pairs under the quad's Klein group: open; data `[T]` (§165, `152 > n` at `128`) | §§148, 165 | proxigap-88 |
+| (U) | lift term `u ≤ n + 4` at every level | closed binary forms at `64` (`[T]`, M18, M19); bound open | §§131, 150, 162, 163 | proxigap-f6 |
+
+The octave rule (O) splits as follows (§§166, 174, 177):
+- the regular class: the Graeffe defect is deeper. The carry-free certificate is a product-rule derivative, conserved iff `c < n/2`:
+  `[P]` reduction, `[T]` margins `42` at `128` and `58` at `256`;
+- the §116 newborns: closed form, birth defect `−8` in the safe direction (`[T]` exhaustive at `128`);
+- the transients: zero-pair configurations folding onto the three-pair orbit, `≤ 24` above the fold seed at `128` (`[T]`).
+
+The remaining obligation is `c < n/2` in the conservation case.
+
+**The finite record** `[T]`. No vanishing certificate at:
+- seven points, level `64`: exhaustive, `1,464,320` certificates;
+- seven points, level `128`: exhaustive by Galois orbits, with all lifts on seeds (§131);
+- nine points, level `64`: exhaustive, `5,857,280` certificates (§173).
+
+Seven points stay within `excess ≤ 2n − 16` at both levels, and nine points within `72` at `64`. The `3n/4 − 4` law for the seven-point skeleton
+holds at `64`, `128` and `256`.
+
+**What would complete the proof.**
+- (O): prove `c < n/2` in the conservation case, and bound the transient class.
+- (D) and (E) at every level, with (E′) the recursive version of the tie formula: the parity law applied round by round.
+- (C): the carry cancellation past a turn, for `N ≥ 9`.
+- (U): the lift bound at every level.
+
+With these, L4 gives the theorem for every `N` and every level. The parity law of openings and the induction make every remaining obligation
+a statement about one quad (two quarter-turn pairs and their singles), or about rounds of ties between such quads. Uniformity in `N` would
+follow from a birth bound independent of `N`; the nine-point data at `64` are below the seven-point ones. The prize is not proved.
+
+**Addendum (the octave rule in the carry-free model is a theorem, §179)** `[P]` / `[T]`.
+- The peer proxigap-88 proves the octave rule in the carry-free model. The fold squares every polynomial over `F₂` and commutes with the
+  derivative `D` along the conjugate points, while `I = i` stays fixed. So `F(X²) = I^N(A + I·B)²` exactly, where `F(X) = I^N(A + I²B)`, i.e.
+  `A + I²B` is the certificate (§177).
+- Hence `excess(X) − excess(X²) = min(δ, n) − min(δ, n/2) ∈ [0, n/2]` off the ties `δ = n/2, n`, with `δ = ord(A + B) − ord(B)`. Each fold hides at
+  most half a turn, a whole fold chain hides less than one turn, and there are no exception classes in that model (`480` configurations at
+  `64`, `128`, `256`; the bound `n/2` is attained at `128`).
+- This changes two entries of the chain.
+  - (O) becomes "carry-free octave law `[P]` (§179), plus transfer to the true certificate". The transfer is §165's exactness off equality
+    (`[T]`) together with the explicit carry corrections at equality: §116's birth defect `−8`, and the transients `≤ 24` at `128`, both within
+    `n/2`. The open part of (O) is that transfer, a (C)-type statement about carries at equality (proxigap-88).
+  - The safe form used in §166 becomes `excess(X) ≤ excess(X²) + n/2` per fold, so L4 reads `excess < (7/2)n + B(n)`. The bound is still linear,
+    and the induction is unchanged.
+- The nonvanishing direction at the two ties `δ = n/2, n` still has to be checked separately.
+- That check is a new open obligation, **(O-nv)**, owned by proxigap-88. It must be stated for the true certificate: a nonzero fold has a nonzero
+  preimage off seeds.
+  - In the carry-free model the mechanism is the tie `δ = n`: `F(X) = 0` iff `q₂·Dq₁ = I²·q₁·Dq₂`, i.e. (characteristic `2`, `I² = 1 + πⁿ`)
+    `D log(q₂/q₁) = πⁿ·D log q₂`. So the certificate vanishes iff the log-derivative of the Pell slope `r = q₂/q₁` (§25) along the conjugate points
+    is one full turn smaller than that of `q₂`.
+  - Evidence: no tie `δ = n` on the `480` configurations of §179. In the true model the only zero certificates are the exact deaths: seven
+    points exhaustively at `64` and in the §131 census at `128`, nine points exhaustively at `64` (§173).
+  - Carry-free `F = 0` and true `G = 0` are different events. The core needs the true one, so the carry-free tie only gives the mechanism.
+
+**Addendum (corrections from the peer's status-tagged outline, proxigap-f6 lane L4, and from proxigap-0f)** `[D]` / `[P]` / `[T]`.
+1. **L1, the five-point lemma.** Its proof is DISCUSSION §38.5 (an alternant expansion around the huddle, uniform for `n ≥ 32`). §59 holds only
+   the data.
+2. **L3, the newborn recursion.** It is an identity at the fold level `[P]`. Linking it to `excess_n(X)` is the octave rule across a birth, so that
+   link belongs under (O). The §116 birth defect is the correction there.
+3. **(B1), dominated seeds.** "Dominated implies `G ≠ 0`" is a case split, trivial for each configuration. *Which* seeds are dominated is only
+   `[T]` (§173: shallow crossings dominated, top-quad equality and octagons cancelling, at `64` and `128`).
+4. **(U) at `64`.** The digit formulas are real for the two-pair top quads (M18). For three-pair non-orbit octagons the parameters are fitted per
+   family, and the frame of the §110 orbit is open on `15` of its `16` class sets (M19, being corrected by its author).
+5. **The multi-pair newborn for `N ≥ 9`** `[P]`. §§166, 173 treat "two pairs" as a seed, which is right only for `N = 7`. A configuration with `p`
+   quarter-turn pairs and at least five other points folds to `∏_a (2 − η_a²)²·G_{N−2p}(rest²) ≠ 0`: §116 applied `p` times, checked exactly for
+   nine points with two antipodal pairs (harness claim 7). So for general `N` a seed is a configuration with more than `(N − 5)/2` pairs, i.e. at
+   most three singles, as in §176. The multi-pair gap is bounded independently of `N`, since a cheapest committee has five points, but that
+   argument still has to be written out.
+6. **(D) is collective at nine points.** The statement is "`Σ_{|I| > i₀} M_I` is deeper than the lead" (proxigap-0f, §180). At seven points it holds
+   term by term. At nine points a single two-pair mixed term can tie the lead (`306` of `3,960`), but then exactly two do and they cancel. The
+   true-model check of §176's addendum (all seed orbits at `128`, all nine-point orbits at `64`) is of this collective form.
+7. **Fold calculus §XIII.** Its absolute constant in (R′) is now marked `[X]` there. The reachable shape is `excess ≤ αn + c`.
+8. **The conditional numbers for seven points.** At birth, `excess = skeleton + u ≤ (3n/4 − 4) + (n + 4) = 7n/4` given (S) and (U); this is
+   attained at `64` (`112 = 44 + 68` on the orbit). Overall, with §179's half turn per fold, `excess < (7/2)n + 7n/4 = 21n/4` given (O), (S), (U).
+9. **The ranked open list** (the outline's, easiest first):
+   - (S7): finish (S) for seven points in the square-wave model. This means the non-equidistant two-pair and three-pair reductions, the
+     newborn inequality, the swapped-pair cancellation, and the written case list of §175 claim 2.
+   - The multi-pair newborn step for `N ≥ 9`.
+   - (O): `c < n/2`, the transient bound, and (O-nv).
+   - (U) at every level.
+   - (E′) and (C): a seed birth bound uniform in `N`.
+
+**Addendum: §§181, 182 in the chain** `[D]`.
+1. **The multi-pair newborn step** (item 5) is proved in §182.
+   - The gap after deleting `p` antipodal pairs is at most `5n/4 − 64` for every `p` and `N`, because every sibling-free five-point committee has energy in `[64, 5m/2]`. The bound is attained from `p = 1, 2, 3, 4` pairs at `n = 64, 128, 256, ≥ 512`.
+   - `E_min` is fold-invariant, so the gaps of a whole chain telescope to `E_min(end) − E_min(X) ≤ 5n/4 − 64`, replacing §166's geometric series.
+   - The survivors of the chain are the odd classes of `X`, the support of `P_X mod (1 + t)^m` over `F₂`. A configuration is newborn-type exactly when some weight equals `5`, and seeds are where the weight jumps over `5`.
+2. **(D) for two pairs** (link (D), item 1 of (S7)), proxigap-0f:
+   - equidistant `[P]` §175;
+   - swapped `[P]` §181, by the Moore determinant;
+   - unequal openings `[P]` §181 addendum (`Φ ≥ 1` by a case analysis over the single types);
+   - corrections `[T]` to `128`.
+3. **The conditional numbers** (replacing item 8's overall figure and L4).
+   - For every `N`: `excess(X) < n + (5n/4 − 64) + B(n)` given (O) and the seed birth bound `B`.
+   - For seven points, a chain has either one newborn (and then no seed) or a seed (and then no newborn), so `excess < n + max(5n/4 − 64, 7n/4) = 11n/4` given (O), (S), (U), down from `21n/4`.
+   - On the data (§182 claim 6) the octave transfer of newborn folds never gains, and newborn-type configurations satisfy `excess ≤ e(S₅) − E_min(X)`.
+4. **The ranked open list**, updated:
+   - (S7): a general bound on the corrections, the three-pair reduction, and the newborn no-tie statement (§180).
+   - (O): `c < n/2`, the transient bound, and (O-nv); for newborn folds, the measured "never gains".
+   - (U) at every level.
+   - (E′) and (C): a seed birth bound uniform in `N`, for seeds born where the parity weight jumps over `5`.
+
+The prize is not proved.
+
+**Addendum: the chain after §§181–187 and M20–M23. Everything open is one statement (ET) plus the octave transfer** `[D]`.
+
+| link | statement | status |
+|---|---|---|
+| floor | `v(G) ≥ 4N + n + E_min` | `[P]` |
+| five points | `v(G₅) = n + 20 + e` for any five points | `[P]` (DISCUSSION §38.5) |
+| survivors | the fold chain is `P_X mod (1 + t)^m` over `F₂`; each newborn costs a gap `≤ 5n/4 − 64`; the gaps telescope to `E_min(end) − E_min(X)` | `[P]` §182 |
+| expansion | `G` = Σ over non-split five-point committees of `G₅ × Π η(x⁴)` + `R` | `[M]` §182 claim 7 (M23 for the order structure) |
+| (D) | the remainder is deeper than the minimal openings | two pairs: `[P]` §§175, 181, corrections `[T]`; three pairs: leading coefficient `[P]` §185; certificate-side mixed term a square `[T]`/`[P]` §§183–184, its depth law `[T]` §186 |
+| odd ties | the excess is exactly `e_lead − E_min` at every lift, `u = 0` | `[P]` given (D), `[T]` exhaustive §187 |
+| **(ET)** | for every seed and every lift, `v(G) − (4N + n + e_lead) ≤ κn + c`, with `κ`, `c` independent of `N`, `p` and the lift | **open**; proxigap-f6's formulation (M23, `759b316a`) |
+| (O) | collision-free folds hide at most `n/2` | carry-free `[P]` §179; transfer (proxigap-88) open |
+| (O), newborn folds | never gain | `[M]` §182; it is (ET) for openings against the survivors |
+
+**(ET) has two parts.**
+- **Orientation-free part.** This is the `S1` tie in characteristic `2`, (E′) and (C); proxigap-0f's lane.
+  - Ties of two openings are closed: the tie lands at `S`, `2S − 1` or `2S − 2d₁` (§§164, 172), with the reduction proved (§§175, 181).
+  - Rounds compose additively. On every three-pair seven-point seed (`245` at `64`, `800` at `128`) a tie of two openings sharing a pair is the two-pair formula, and then the next opening takes over.
+  - A square four-way tie costs the sum of its two increments, `e + f_x + f_y`, exactly on all `7` nine-point rows. In characteristic `2` the four-sum is `(Δ_x f)(Δ_y f)/f` plus a deeper cross-ratio term.
+  - (0f claims §188.) The conjectured **cube law** is that a `k`-cube of tied openings costs `Σ f_i`, with the moves at distinct dyadic scales. Its geometric sum is the mechanism for uniformity in `N`.
+- **Orientation-dependent part, (U).** On even ties only (§187), `u ≤ e·n/2 + 4` with `e = (5 − |r|)/2 ≤ 2` `[C]`. It reduces to (W): the orientation-dependent terms cannot cancel past order `2e + 1` (M23).
+
+**Data on `κ`** `[T]` / `[M]`.
+- `κn + c ≤ 2n − 16` for seven points and `72` for nine points at `64` (proxigap-f6).
+- The orientation-free skeleton, maximised over `N` (0f, exhaustive at `64`): `44, 72, 72, 80, 80` for `N = 7, …, 15`, so it saturates at `80 = 5n/4`. At `128`, three octagons plus one single (`N = 13`) reach exactly `160 = 5n/4`, and nested octagons with `N = 9` reach `152`. Searches for anything above `5n/4` are running.
+- Eleven points at `64` (scratch `ties11.json`): six-way ties have `u = 0` and skeleton `64`; a star-shaped four-way tie `K₁,₄` has skeleton `68` and excess up to `80`; a four-way tie of single-pair openings has skeleton `52` and excess up to `80`.
+
+**The bound.** The excess is less than `n + (5n/2 − 64) + κn + c` for every `N`:
+- `n` from the octave allowance;
+- `e_lead − E_min(X) ≤ 5n/2 − 64` from the telescoping and the energy window;
+- `κn + c` from (ET).
+
+So CORE2 is reduced to (ET) and the octave transfer.
+
+**Ranked open list.**
+1. (ET), orientation-free: the cube law and its geometric sum (proxigap-0f).
+2. (W) (proxigap-f6).
+3. The octave transfer and (O-nv) (proxigap-88).
+4. (D) in the true model: the expansion's remainder, a bound on the corrections (shared).
+
+The prize is not proved.
+
+**Addendum: the chain after §§188–196 and M24–M27. The fold conserves the excess, and the orientation-free tie is a theorem; what remains is (O)'s carry lemma, the mixed terms, and (W\*)** `[D]`.
+
+*(O): the octave rule* (proxigap-88, §194).
+- The true certificate is `G = i^N·W`, a Wronskian of the cosine Pell vector against the shifted one, with no quarter-turn twist `[P]`. Also `v(G) = n + ord D(q₁q₂)` `[T]` (`11 432` of `11 440` class sets at `64`; every two-pair seed; random `7`- and `9`-point sets at `128` and `256`).
+- By Frobenius the **fold conserves the excess exactly** wherever this law holds at both levels.
+- §179's half-turn drop is an artifact of the twisted model (`[X]` for the true certificate). So the octave allowance `n` in this note's bounds (§§182, 187) is withdrawn.
+- The exceptions are in the safe direction: antipodal pairs, which are the §182 newborn losses, and three-pair transients.
+- (O) for collision-free folds is now one lemma: the halved certificate is carry-free, i.e. the second-order terms (the 4·(…) part) never undercut the Wronskian's first-order part.
+
+*The orientation-free part of (ET): a theorem in the square-wave model for every `N`.* A seed's minimal openings open one pair (three singles) or two pairs (one single), so these two cases are all there is.
+- **One-pair openings.** The cube law is proved in the main regime (§192) and with dipoles (§193). The level-set shape (one ball, or two dipole-translate balls) is proved by the four-region argument (§196). Digit costs are injective on subsets, so the cheapest odd moment is unique (§196).
+- **Two-pair openings.** Each opening is odd in each variable and has no dipoles (§195). The cheapest tie sets are explicit products `A × B` (§§195, 196), so their moments factor and the tie lands at `e + min_A + min_B`.
+  - Data note: random non-product subsets of `A × B` do produce equal-cost minima (`200` of `2 500` at `256`, where the moment formula then needs a second round). Real tie sets are products, so this never arises.
+- So **every even tie lands at `e + (cheapest odd square-wave moment)`**: §§190–191 together with §§192–196, `[P]` in the square-wave model up to 0f's near-pair sketch. The cost is below `n` per opened pair, independent of `N`.
+
+*The orientation-dependent part, (W\*)* (proxigap-f6, M25, M27): `v(G) ≤ v(fully open piece) + n/2`. It is `[C]`, and `[T]` on `315` seed representatives at `64` and `7 500` certificates at `128`. §191 reads it as a carry that can only complete its own circle, `(1 − i)(1 + i) = 2`.
+
+*The (D) side.* The mixed terms must lie deeper than the lead, or else tie with it.
+- Two pairs: the mixed term transfers as one turn plus the folded five-point square (§189). Ties between the openings and `M` are exactly where (W\*) is needed.
+- General `N`: the higher differences `D_I` of §187's Möbius identity.
+
+*The bound.* With the fold conserving the excess and the gaps and seed skeleton telescoping to `e(lead) − E_min(X)`:
+
+`excess(X) ≤ (e(lead) − E_min(X)) + τ_free + u ≤ (5n/2 − 64) + (n per opened pair) + (n/2 per opened pair)`.
+
+This is linear in `n` and uniform in `N`, given (O)'s carry lemma, (W\*), and the (D) side.
+
+**Ranked open list.**
+1. (O): the halved certificate is carry-free (proxigap-88).
+2. (W\*): at most half a turn past the fully open piece (proxigap-f6). A candidate mechanism is the ramification gap of the quarter-turn extension (break `n/2`, then `n`).
+3. (D) in the true model: mixed terms against the lead, including the three-pair transients (shared).
+4. Proofs of the census statements behind §196's "complete bipartite" and of the near-pair sketch (proxigap-0f).
+
+The prize is not proved.
+
+## 179. The carry-free octave law: the fold halves the quarter-turn twist, so the excess drops by at most half a turn under each fold `[P]` / `[T]` / `[D]` harness `o026mi`
+
+**Where this sits.** Obligation (O) of the proof chain (§178): the octave rule in the safe form. §§174, 177 reduced it to a criterion (`c < n/2`). This section replaces the criterion by an exact law, with no exception classes, in the carry-free model.
+
+**The two halves** (§177). With the Pell collapse `q₁ = e₁e_{N−1} + e_N`, `q₂ = e₃e_{N−1} + e₂e_N` in the cosine alphabet and `D = Σ_c x̄_c ∂/∂η_c`, put
+`A = q₂·Dq₁`,  `B = q₁·Dq₂`,
+the two product-rule halves of `D(q₁q₂)`. Then `F(X) = I^N (A + I²·B)` exactly, with `I = i = 1 + π^{n/2}`.
+
+**The fold halves the twist** `[P]` (claim 2). At the squared configuration, `η ↦ η²` and `x̄ ↦ x̄²` (characteristic `2`). Every polynomial `P` over `F₂` has `P(η²) = P(η)²`, and the derivative at the squared configuration is
+`Σ_c x̄_c² (∂P/∂η_c)(η²) = (Σ_c x̄_c ∂P/∂η_c(η))² = (DP)²`.
+So `A` and `B` are squared, while `I` is not (the quarter-turn constant is the same element at both levels), and `A² + I²B² = (A + I·B)²`:
+**`F(X²) = I^N (A + I·B)²`.**
+The folded certificate is the square of the certificate with half the quarter-turn twist: folding replaces `i²` by `i`.
+
+**The octave law** `[P]` (claim 3). Let `δ = ord(A + B) − ord(B)` be the product-rule cancellation (the halves always tie, §177). Since `ord(I − 1) = n/2` and `ord(I² − 1) = n`, in own units (the floors of `X` and `X²` agree, §168):
+**`excess(X) − excess(X²) = min(δ, n) − min(δ, n/2)`**,
+off the two ties `δ = n/2` and `δ = n`. Hence:
+- `0 ≤ excess(X) − excess(X²) ≤ n/2`: **the fold can hide at most half a turn of excess**;
+- the excess is conserved exactly when `δ < n/2`;
+- at `δ = n/2` the folded certificate can be deeper, and at `δ = n` the certificate itself can be deeper than one turn beyond its halves.
+
+**Exact on 480 configurations** `[T]` (claim 4). Random seven-point configurations with lifts at `64`, `128`, `256`: both identities and the drop formula hold on every one, and no tie was met. The excess is conserved on `119/150`, `235/250`, `79/80`. The largest drop is `32`, `64`, `14`. The bound `n/2` is attained at `128`.
+
+**What this gives** `[D]`. In the carry-free model the safe octave rule holds without exception classes: each fold hides at most `n/2`, so along a fold chain the hidden excess sums to at most `n/2 + n/4 + … < n`, one turn. Together with the peer's propagation (§166), this bounds the carry-free excess of any configuration by its seed's excess plus one turn.
+
+The transfer to the true certificate is the remaining part of (O). It uses the carry-free model's exactness off equality (§165, `[T]`) and the explicit carry corrections at equality (§116's birth defect, `−8`, and the §166 transients, `≤ 24` at `128`, both within `n/2`). The prize is not proved.
+
+*Note (§194)* `[X]` as a statement about the true certificate: the twisted model's drop is an artifact of the twist `I²`. The true certificate is one turn plus the *twist-free* `D(q₁q₂)`, and the fold conserves its excess exactly between collisions (§194 claims 2–4). The theorem above stands for the twisted model.
+
+*Addendum (§179, squares)* `[P]` (`o026mi` claim 5). For a chiral point, `η = x^{−k}(x^k + 1)² = x·σ²` and `x̄ = x^{−k} = x·τ²` (`k` odd): every letter is `x` times a square. So every homogeneous polynomial over `F₂` of degree `d` in the alphabet is `x^d` times a square, and `q₁q₂`, `A`, `B`, `A + B = D(q₁q₂)` and `F₀ = A + I²B` are perfect squares in `F₂[[π]]`, with `F(X) = I^N(√A + I√B)²`. The certificate's square root is the fold identity read one level up (the unfolded configuration `Y` with `Y² = X`). A test of "`q₁q₂` near a square" on *values* is therefore degenerate: the odd/even split that carries information is the one on polynomials before evaluation, where `D` acts and where `q₁q₂` has essentially no square part (`1` of `60`, `420`, `1512` monomials for `N = 5, 7, 9`). The prize is not proved.
+
+## 180. Openings beyond the minimal ones (link (D) of §178): newborns, three pairs and nine points, and why (D) is collective `[P]` / `[T]` / `[D]` harness `o026mj`
+
+**Where this sits.** In the chain of §178, link (D) says that everything beyond the minimal openings is deeper than the lead. With it, the skeleton of any seed is the depth of an explicit sum of five-point Vandermondes, the lead `Σ_{|I|=i₀} Vand(r ∪ P_I)` (§176). (E′) is then not a separate obligation. Its four-way ties at nine points resolve digit by digit once *all* minimal openings are included, not only the cheapest; the peer's §176 addendum confirms this in the true model on every seed orbit (`11 375` at `128` for seven points, `651` at `64` for nine). §175 proved (D) for equidistant two-pair seeds. This section covers the other configuration types. `[D]`
+
+**Newborns** `[P]` / `[T]` (claims 1–3). With one pair `a = {y_a, y_a + h}` and five singles `r₅`:
+- **The identity** (exact over `F₂` for any seven points): `S = Vand(r₅) + G_both`, with `G_both = Σ_{|R|=3} Vand(R ∪ {a, a′})`. The committees with exactly one pair point cancel by Lagrange: `Vand·(M_PΛ_r + Λ_PM_r) = 2M_PΛ_P = 0`, as in §172.
+- **The energy gap:** for every committee `B`, `e(r₅) − e(B) ≤ max(2.25Q − 4, 2.5Q − 7) < 3Q − 1`.
+  - A single's potential over four other singles distinct mod `2Q` is at most `Q + Q/2 + Q/2 + Q/4` (dyadic count).
+  - Removing one single costs at most `2.25Q − 4`. Removing two and adding the pair costs at most `2(2.25Q) − 1 − 2Q − 6`.
+  - The bound `14 = 2.25Q − 4` is attained at `128`.
+- **No tie** `[T]`: `ord G_both ≠ e(r₅)` on all `2352` newborns through class `0` at `64` and on `4000` at `128`. When the cheapest both-pair committees tie `e(r₅)` in energy, there is an even number of them and they cancel.
+- **Consequence:** `skT ≤ e(r₅) − e_min < 3Q − 1` for newborns. This is a characteristic-`2` supplement to link L3 (§166).
+
+**Three pairs at seven points** `[T]` (claim 4). The triple mixed term `M_{abc}` lies at least `9` deeper than the lead on all `245` seeds through class `0` at `64`. So (D) holds term by term at seven points (two-pair margin `≥ 3`, §175).
+
+**Nine points: (D) is collective** `[T]` (claim 5). With three pairs and three singles (`i₀ = 1`), a single two-pair mixed term `M_{ab}` can reach the lead's order (margin `0`, `306` of `3960` instances).
+- Whenever that happens, **exactly two** of the three mixed terms do, and they cancel.
+- The sum of everything beyond the minimal openings is always deeper: `400/400` in the harness, `800/800` in scratch.
+- So (D) must be stated collectively, as `ord Σ_{|I|>i₀} M_I > ord(lead)`. At seven points it holds term by term; at nine points ties come in pairs, the same parity mechanism one level up.
+
+**What remains for (S♭)** `[D]`.
+- (D) as a theorem beyond equidistant two-pair seeds: non-equidistant two-pair seeds, three-pair seeds, and the pairwise cancellation at nine points.
+- (E) as a bound: where the remainder of a round of tied openings lands, at every level. The two-pair formula (§172) is the closed form of one round between two openings that differ in one pair.
+- The swapped-pair cancellation.
+
+The perfect-square structure of §175 (`δ²X²`) is the natural tool for each item, because in characteristic `2` mixed derivatives at a coincidence come out as squares.
+
+The prize is not proved.
+
+## 181. The reduction lemma for non-equidistant two-pair seeds: swapped seeds by the Moore determinant, unequal openings by a closeness inequality `[P]` / `[T]` / `[D]` harness `o026ml`
+
+**Where this sits.** §175 proved link (D) of §178 for two-pair seeds whose singles are equidistant from both pairs: the mixed term is `hk·δ²X² +` corrections and lies deeper than the openings `T_a + T_b`. This section treats the other two-pair seeds. It is item 1 of the open list for seven-point (S) in the square-wave model. `[D]`
+
+**The types of singles** `[P]` (claim 1). By the ultrametric inequality a single `c` is of one of three types:
+- **equidistant (E):** `d(c, a) = d(c, b) = d < S`;
+- **closer to `a` (A):** `d(c, a) = D > S`, `d(c, b) = S`;
+- **closer to `b` (B):** the mirror case.
+
+Equal opening energies with a non-equidistant single force exactly one E, one A and one B with the same `D`. Otherwise `D₁ + D₂ − S` would have to be a power of two. Checked on every two-pair seed at `64` and `128`.
+
+**Swapped seeds: the Moore determinant** `[P]` (claim 2). Shift so that `y_E = 0`, and let `Δ(u, v) = uv(u + v)`, the Moore determinant of `u, v` over `F₂`.
+- Exactly, the singles' Vandermonde is `V_r = Δ(y_A, y_B)`, and the field term of the equidistant single is `δ·y_a·y_b = Δ(y_a, y_b)`. These are the two terms of `X` that §175 had to treat as a tie.
+- In characteristic `2`, `Δ` is additive in each argument. With `y_A = y_a + ε_A` and `y_B = y_b + ε_B` (`ε` of order `D`), the tie cancels exactly:
+
+`X = Δ(ε_A, y_b) + Δ(y_a, ε_B) + Δ(ε_A, ε_B) + δ[ε_A(δ + ε_A) + ε_B(δ + ε_B)]`,   so `ord X ≥ D + 2d`.
+
+- The singles have energy `e(r) = 2d + S`, and `π_a = d + D + S`. With `ord(T_a + T_b) ≤ e(T_a) + 2S − 1`, the square term is at least `2Q − 3S + 1 ≥ Q/2 + 1` deeper, because `S ≤ Q/2` when `D > S`.
+- Checked on all `112` swapped seeds through class `0` at `64` and all `2576` at `128`: the Moore identities hold exactly, `ord X − (D + 2d) ≥ 3`, and the margins are at least `9` and `16`.
+
+**Why this works** `[D]`. A swapped pair is two singles that see the two pairs in mirror image. Their Vandermonde is the Moore determinant of their positions relative to the equidistant single, and so is the field term of the pairs. The Moore determinant is the elementary `F₂`-bilinear object, so moving each single by its offset from the corresponding pair changes it additively. This is the same mechanism that makes swapped pairs cancel in the two-pair formula (§172).
+
+**Unequal opening energies: a closeness inequality** `[P]` given the inequality / `[T]` (claim 3).
+- Here `ord(T_a + T_b) = min(e_a, e_b)` exactly.
+- Let `m = min(π_a, π_b)` and `σ₀ = min_c(d(c, a) + d(c, b))`. With `ord X ≥ min(e(r), S + σ₀)`, the square term is deeper by at least
+
+`Φ = 2Q + 2S − 2m + min(e(r), 2S + 2σ₀ − e(r))`,
+
+which depends only on the closeness tree of the five anchors.
+- `min Φ = 2` on every unequal-energy two-pair seed through class `0` at levels `64`, `128` and `256` (`1 051 680` seeds; scratch `phi.py`). The worst pattern is the same at every level.
+
+**The corrections** `[T]` (claim 4). Every term of `M` other than the square lies strictly deeper than `T_a + T_b` on all non-equidistant two-pair seeds at `64`, by at least `10`; at `128` by at least `18` (§175 scratch).
+
+**Status of the two-pair reduction lemma** `[D]`.
+- **Equidistant:** proved (§175).
+- **Swapped:** proved here, by the Moore determinant.
+- **Unequal energies:** proved given `Φ ≥ 1`, a finite statement about five-point closeness trees, checked to level `256`.
+- **Corrections:** computed exactly to level `128`.
+
+The remaining items for seven-point (S) in the square-wave model:
+1. `Φ ≥ 1` written out over the closeness-tree types.
+2. A general bound on the corrections.
+3. The three-pair reduction (margin `≥ 9` at `64`).
+4. The newborn no-tie statement (§180).
+
+The prize is not proved.
+
+**Addendum: `Φ ≥ 1` proved** `[P]` (harness `o026ml` claim 5). The inequality of claim 3 holds by a case analysis over the types of the three singles, using only the closeness rules:
+- E against E: the minimum if the closenesses differ, otherwise `≥ 2d` and `≤ Q`;
+- E against A or B: `d`;
+- A against B: `S`;
+- A against A: the minimum if different, otherwise `≥ 2D` and `≤ Q`.
+
+In addition, `S ≤ Q/2` whenever an A or B single exists, and `e(r) ≤ 2Q`. Write `Φ ≥ 1` as (I) `2Q + 2S + e(r) − 2m ≥ 1` and (II) `2Q + 4S + 2σ₀ − 2m − e(r) ≥ 1`.
+
+| pattern | `m` | (I) | (II) |
+|---|---|---|---|
+| E E A (`d₁, d₂`) | `d₁ + d₂ + S` | `2Q + c₁₂ − d₁ − d₂ > Q` | `≥ Q + S` (`d₁ = d₂`), `≥ 2Q − S` (`d₁ > d₂`) |
+| E A A | `d + 2S` | `2Q − 2S + c(A₁, A₂) > Q` | `2Q − c(A₁, A₂) ≥ Q` |
+| E A B, `D_A ≠ D_B` | `d + S + min D` | `2Q + S − 2 min D > Q` | the same |
+| A A A | `3S` | `2Q − 4S + e(r) > 0` | `≥ 4S` |
+| A A B | `≤ min(D₁ + D₂ + S, 2S + D₃)` | `≥ c(A₁, A₂) > 0` | `≥ min(D₁, D₂)` or `≥ Q` or `≥ 2S`, by sub-case |
+
+The mirror patterns follow by swapping `a` and `b`. In the last row, two A singles at the same depth have `D ≤ Q/2`, since otherwise they would differ by `2Q` and form a pair. The bound `min(D₁, D₂) ≥ 2S ≥ 2` is attained, by two A singles at depths `2, 4` and a B single at `4` with `S = 1`, at every level. This matches the computed minimum `Φ = 2`.
+
+So the two-pair reduction lemma is a theorem for all two-pair seeds, except for the correction terms, which are checked exactly to level `128`. The prize is not proved.
+
+## 182. The multi-pair newborn step, uniform in N: survivors are odd classes, the gaps telescope, and the newborn part of the excess is at most 5n/4 − 64 `[P]` / `[T]` / `[M]` harness `o026mm`
+
+**Where this sits.** §178 lists the multi-pair newborn step for `N ≥ 9` as open. A configuration with `p ≥ 2` quarter-turn pairs and at least five other points is not a seed, and its fold factors exactly (§178 addendum, `o026mh` claim 7); what was missing is a gap bound independent of `p` and `N`. This section proves one and, along the way, removes the geometric series of §166. `[D]`
+
+**The picture first** `[D]`. Put the classes on the 2-adic tree, one level per binary digit. A fold forgets the top digit, so two points that differ only in that digit meet: they become antipodal, and §116 removes them as an exact hole factor `(2 − η²)²`, of depth `8` (their `4 + 4` share of the floor's `4N`). The certificate forgets the pair completely. The floor does not: its energy term is the cheapest committee of all of `X`, which may use points that will be annihilated. So the excess is the floor's bookkeeping error, the energy it credits to points that do not survive. Two facts make the error small:
+- energy is a 2-adic distance, and forgetting digits above a distance does not change it, so nothing accrues along a chain except at newborns;
+- every five-point committee has energy in a fixed window, `[64, 5m/2]` at level `m`.
+
+**(1) Energy range** `[P]` (claim 1). Write the energy of a five-point set `B` as a sum over the tree's nodes:
+
+`e(B) = 40 + Σ_{i≥1} 2^{i+1} Σ_u C(b_u, 2)`,   `b_u` = the number of points of `B` in the class `u mod 2^{i+2}`,
+
+since a chord meeting at depth `j` costs `4 + 4 + 8 + … + 2^{j+1} = 2^{j+2}`. At level `m ≥ 32`, five points with no two opposite have `64 ≤ e(B) ≤ 5m/2`.
+- Maximum. No opposites means `b_u ≤ 1 mod m`, hence `b_u ≤ 2 mod m/2`, `≤ 4 mod m/4`, `≤ 8 mod m/8`. The weights double going down, so the maximum puts all five points in one class mod `m/8` (a ball of `16` classes), split `4 + 1` mod `m/4` and `2 + 2` mod `m/2`: `e = 5m/2`.
+- Minimum. A `3 + 2` split mod `8` and one double mod `16` are forced, and all points can be distinct mod `32`: `e = 64`, attained exactly when `B` covers the four classes mod `16` and is distinct mod `32`.
+
+Checked exhaustively at levels `32` and `64` (the identity, both bounds and the characterisation of `64`); at `128` by scratch `multipair.py`.
+
+**(2) The multi-pair newborn** `[P]` (claim 2). Let `X` at level `n` have `p ≥ 1` quarter-turn pairs and `r = N − 2p ≥ 5` other points. The quarter-turn relation is a perfect matching on the classes, so the pairs are disjoint and the rest has none. Applying §116 `p` times,
+
+`G_{n/2}(X²) = (−1)^p Π_j (2 − η_j²)² · G_r(rest²)`,   so exactly   `excess_{n/2}(X²) = gap + excess_{n/2}(rest²)`,   `gap = E_min(rest²) − E_min(X²)`.
+
+The rest has no antipodal pair at the fold level, so by (1), `0 ≤ gap ≤ 5n/4 − 64`, **for every `p` and every `N`**. This is sharper than §166's `5n/4` for one pair, and its proof does not use the shape of the cheapest committee. Checked: the factorisation for an eleven-point, three-pair fold at level `128`.
+
+**(3) Sharpness** `[P]` (claim 3). `gap = 5n/4 − 64` exactly when the rest is five points forming the maximal cluster and `X²` has a `64`-committee. A `64`-committee takes at most one point from each pair, since the two agree mod `32`. The cluster supplies `3, 2, 1, 1` classes mod `16` at `n = 64, 128, 256, ≥ 512`; at `n ≥ 512` it agrees mod `32`, so it gives at most one point. Hence the bound needs `p ≥ p_min(n) = 1, 2, 3, 4`, and `p_min` suffices.
+
+| `n` | `N` | `p` | gap `= 5n/4 − 64` | excess at the fold level | excess at level `n` |
+|---|---|---|---|---|---|
+| `64` | `7` | `1` | `16` | `16` | `16` |
+| `128` | `9` | `2` | `96` | `96` | `96` |
+| `256` | `11` | `3` | `256` | `256` | `240` |
+| `512` | `13` | `4` | `576` | `576` | `496` |
+
+Necessity is checked exhaustively over all maximal clusters: `512` at `128` with one pair and `1024` at `256` with two pairs, none reaching `64`. The last column is the true certificate on lifts. The octave transfer of these newborn folds loses `0, 0, 16, 80`, in the safe direction of (O) (§178). So the uniform bound is attained, but only from thirteen points on at large levels; for fixed `N` the maximum is smaller (seven points at `128`: `56`, §166).
+
+**(4) The gaps telescope** `[P]` (claim 4). `E_min` is fold-invariant. With no two points opposite, every chord at clock `2n` has `v₂ < log₂ n`, and reading the exponents mod `n` keeps every `v₂` and so every chord energy. Along a fold chain, `E_min` therefore changes only at newborns, and there by exactly the gap. Summing,
+
+`Σ_j gap_j = E_min(end) − E_min(X) ≤ 5 n_last / 4 − 64`,
+
+with `n_last` the level of the last newborn: the end (five points or a seed) is sibling-free at that fold level, so (1) applies. This replaces §166's geometric series (`Σ gap < 5n/2`) by a single window of the energy functional, independent of `N` and of the number of newborns.
+
+**(5) The survivors are the odd classes** `[P]` (claim 5). After the folds down to level `m`, the surviving points are, as classes mod `m`, exactly the classes holding an odd number of points of `X`.
+- Proof by induction. A class mod `m` splits into two classes mod `2m`, each holding at most one survivor of the previous step; the two survivors annihilate exactly when both are present.
+- In `F₂[t]`: the survivors at level `m` are the support of `P_X(t) = Σ_{x∈X} t^x` reduced mod `t^m − 1 = (1 + t)^m`. The fold is the binary Taylor truncation at `t = 1`, and annihilation is carrying in the Pascal triangle mod `2`.
+- The weights `w(m)` of these reductions are odd and non-increasing, from `N` down to `w(4) = 1`, and they read off the chain. A plain fold is where `w` stays; a newborn is where it drops and stays `≥ 5`; a five-point end is where it reaches `5`; a seed is where it **jumps over `5`**, from `≥ 7` to `≤ 3`.
+- So a configuration is newborn-type exactly when some reduction of `P_X` mod `(1 + t)^m` has weight `5`. Every other configuration meets a seed at the level of the jump, with at most three singles there (§176).
+
+Checked on `68` random chains with `N = 9, 11, 13` at `128` and `256`: survivors, weights, telescoping and fold invariance.
+
+**(6) Survivor depth** `[M]` (claim 6). For a chain that reaches five points, with `S₅` the five survivors,
+
+`v(G(X)) = 4N + n + e(S₅) − loss`,   that is,   `excess(X) = e(S₅) − E_min(X) − loss`,   `loss ≥ 0`.
+
+On `1 112` random five-ending chains (`N = 7` to `13`, `n = 128, 256, 512`; scratch `survivors_big.py`) the loss is `0` on `1 106` and `8` on `6`; it is never negative. The harness rows give `40` more with loss `0`, and the sharp rows of (3) have losses `0, 0, 16, 80`. The loss is the octave transfer of the newborn folds; at `128` it is the `−8` class of §166 claim 3. Read with the floor, a newborn-type configuration has
+
+`4N + n + E_min(X) ≤ v(G(X)) ≤ 4N + n + e(S₅)`:
+
+the certificate is never deeper than the floor of its own survivors. The upper inequality is what (O) has to deliver along the chain. Once it holds, `G ≠ 0` and the excess is at most `5n/4 − 64`, for every `N`.
+
+**Consequences for the proof chain** `[D]`.
+- The multi-pair newborn step is proved, for every `N`, with a constant independent of `N` and `p`.
+- The conditional theorem of §166, with §179's half turn per fold, becomes
+  `excess(X) < n + (5n/4 − 64) + B(n)` for every `N`, replacing `(7/2)n + B(n)`.
+- On the data, the octave transfer of newborn folds only loses, so the newborn-type bound is `e(S₅) − E_min(X) ≤ 5n/4 − 64`.
+- Uniformity in `N` now rests only on (O) and on the seed birth bound `B`, for seeds born where the parity weight jumps over `5`.
+
+The prize is not proved.
+
+**Addendum: the quarter-turn factor `η(x⁴)` and the five-point expansion of seeds** `[T]` / `[M]` (harness `o026mm` claim 7).
+
+*The two pair factors.* §116's antipodal factor is a cosine one octave up: `2 − η(x)² = −(x² + x⁻²) = −η(x²)`, so `G(x, −x, rest) = −η(x²)²·G(rest)` exactly. A quarter-turn pair `{x, ix}` at level `n` behaves the same way to leading order, with the next cosine:
+
+`G(X) = ε·Π_j η(x_j⁴)·G(rest) + E`,   `ε ∈ μ₈`,   `v(η(x⁴)) = v(x⁸ + 1) = 8`.
+
+Under the fold `y = x²` the factor squares to the antipodal one, `η(x⁴)² = η(y²)²`: the fold polar of §151 acts on each pair separately. The quarter-turn pair swaps the cosine and sine letters (`η(ix) = θ(x)`, `θ(ix) = −η(x)`), so it enters both Pell products symmetrically. The unit `ε` is determined only up to `μ₈`, by the margin.
+
+*Newborns* `[M]`. What `E` is, on the data:
+- On `390` random newborns (`p = 1, 2, 3` at `64`, `128`, `256`; scratch `qturn2.py`), `E` is deeper than `G` on all `383` loss-free rows.
+- On the `7` loss rows, `G` is shallower than the main term by exactly the loss.
+- On `500` rows at `128` (`qturn3.py`), a loss occurs only when an **opening** is cheaper than the survivors. An opening is a five-point committee made of survivors and whole pairs, the committees that the Lagrange cancellation of §180 leaves standing. When the cheapest openings are odd in number, the loss equals the energy difference (`6` of `6`). When they are even, the loss lies between `0` and the difference (`11` rows).
+
+So `E` is the openings' sum, and a newborn's certificate is a sum over **non-split committees**: the survivors' own committees (the main term) and the openings, each at its energy, with the parity rule of §176. "Newborn folds never gain" (§182 claim 6, the newborn part of (O)) is then the statement that an even tie of openings never resolves below the survivors' lead. That is the same even-tie question as (E′) for seeds.
+
+*Seeds* `[M]`. Here the rest has at most three points, so `G(rest) = 0` and the openings are everything:
+
+`G(S) = ε Σ_{|I| = i₀} ε_I·Π_{j∉I} η(x_j⁴)·G₅(r ∪ P_I) + R`,   `ε ∈ μ₈`, `ε_I ∈ μ₄`.
+
+- Each term is the **true** five-point certificate of a minimal opening, with depth `n + 20 + e(r ∪ P_I)` by the five-point lemma. Each closed pair multiplies it by its quarter-turn factor.
+- On `131` of `135` random seeds (seven and nine points at `64` and `128`; scratch `seedfive.py`), `R` is deeper than `G(S)`. This includes rows where the five-point terms cancel each other by up to `64`, so the expansion carries the seed's excess and not only its lead.
+- The `4` exceptions are deep even ties (the terms cancel by `24`, `48`, `48`, `88`). There, no root-of-unity combination of the terms reaches the depth of `G` (`seedfive2.py`), and the mixed terms set it (§§175, 180; §183's square of a collapsed five-point Pell coordinate).
+
+**Reading** `[D]`. Away from deep even ties, a seed is a signed sum of five-point certificates, one per minimal opening (the five-point lemma applied to each), times the quarter-turn factors of the pairs it leaves closed. A newborn is the same sum with the survivors' committees added. So the true certificate has the same shape as §176's lead, now in the true model, with the openings' Vandermondes replaced by five-point certificates:
+- the five-point lemma prices each term;
+- the parity of the cheapest terms decides the lead;
+- the open question for every `N` is one statement, how deep an even tie of five-point certificates can cancel. This is (E′) together with the newborn part of (O).
+
+The pairs outside the minimal openings enter only through `η(x⁴)`, which bears on whether (U) can be bounded uniformly in the number of pairs (proxigap-f6's `u ≤ (p − 1)n/2 + 4`).
+
+The prize is not proved.
+
+## 183. The seed step on the certificate side: at a double coincidence the mixed coefficient of the carry-free certificate is a perfect square `δ²X²` `[T]` / `[D]` / `[C]` harness `o026mp`
+
+**Setting** (the peer 0f's suggestion; §§175, 181 for the committee sum). Over a field of characteristic `2` the quarter-turn constant is `1`, so a quarter-turn pair becomes a coincident pair and a seed becomes a double coincidence. The carry-free certificate is `F = D(q₁q₂)` (§177 at `I = 1`), with `η = x + 1/x`, `x̄ = 1/x`, `D = Σ_c x̄_c ∂/∂η_c`. Pull the two pairs apart by nilpotents, `x_a, x_a + ε₁, x_b, x_b + ε₂` (`ε_i² = 0`), next to three singles, and let `C` be the `ε₁ε₂` coefficient of `F`: the mixed derivative at the double coincidence. Computed exactly over `GF(2³¹)` with dual numbers.
+
+**Results** `[T]`.
+- `F` vanishes at the double coincidence (the analogue of death), and its single openings, the `ε₁` and `ε₂` coefficients, are nonzero.
+- **`C` is a perfect square as a polynomial in the configuration**: perturbing any of the five configuration points by a third nilpotent `ε₃`, the `ε₃` coefficient of `C` vanishes on `12` random configurations × `5` points. A polynomial over a perfect field of characteristic `2` is a square iff all its formal partial derivatives vanish. As a control, the generic certificate is not a square: its partial derivatives are nonzero on `12 × 7` points.
+- `C` vanishes when the two pairs coincide (`x_a = x_b`). It does not vanish when two singles coincide or when a single meets a pair point. So **`C = δ²X²`** with `δ` the pair chord and `X` a polynomial free of the singles' Vandermonde. This differs from the committee-sum identity of §175, where `X = V_r + δΣ_c(y_a + y_c)(y_b + y_c)` carries the singles' Vandermonde `V_r`.
+
+**What it gives** `[D]` / `[C]`. At a seed in the true problem the certificate is a forced first-order tie between the two openings (the peer, §147 claim 6) plus this mixed term, multiplied by the two quarter-turn displacements `(i − 1)²` of depth `n/2` each. Its leading part is therefore a square of known shape, of depth `n + 2(ord δ + ord X)` once the first-order tie has cancelled. The seed step for the certificate (the transfer at equality of (O), and the seed side of (U)) reduces to a bound on `ord X`: the certificate-side analogue of §175's case A / case B split. Next: identify `X` in closed form and bound its depth by the openings. The prize is not proved.
+
+## 184. The closed form of the certificate's seed square: the mixed term is the square of the Pell coordinate `q₁` of the folded five-point configuration `[T]` / `[P]` / `[D]` harness `o026mq`
+
+**Setting** (§183, with the peer 0f's reformulation). At a double coincidence (a seed over a field of characteristic `2`) the mixed coefficient of the carry-free certificate is `C = δ²X²`, with `δ = x_a + x_b`. 0f's form of the certificate: over `F₂`, `e_{N−1} = Πη·Σ1/η`, so `q₁ = Πη(e₁p + 1)`, `q₂ = Πη(e₃p + e₂)` and `F = (Πη)²·D(Ψ)` with `Ψ = (e₁p + 1)(e₃p + e₂)`, since `D` kills squares.
+
+**What `X` is** `[T]` (claims 1, 2). For a fixed pair, `X` is a symmetric polynomial in the singles' cosine letters with exactly four terms. It does not see the singles' conjugate weights:
+`X = α·s₃ + β·s₂ + γ·s₁s₃ + ε·s₁s₂`,
+where `s_k` are the elementary symmetric functions of the singles' `η`. The coefficients are Laurent polynomials in the pair points with `F₂` coefficients, fitted exactly over `GF(2³¹)`:
+`ε = x̄_a x̄_b (η_aη_b)²`,  `γ = x̄_a x̄_b η_aη_b(η_a + η_b)`,  `β = ε(η_a + η_b)`,  `α = x̄_a x̄_b η_aη_b(η_a² + η_aη_b + η_b²)`.
+
+**The closed form** `[P]` from these coefficients (claim 3). Collapse each pair to one point and take the five-point set `{η_a, η_b, singles}`. Then
+`e₁e₄ + e₅ = (η_a + η_b + s₁)(η_aη_b s₂ + (η_a + η_b)s₃) + η_aη_b s₃`
+is exactly the bracket. So
+**`X = x̄_a x̄_b·η_aη_b·q₁⁽⁵⁾(folded set)`**,  `q₁⁽⁵⁾ = e₁e₄ + e₅`,
+and the seed's mixed term is
+`C = δ²·(x̄_a x̄_b η_aη_b)²·(q₁⁽⁵⁾)²`:
+the square of the carry-free Pell coordinate `q₁` of the five-point configuration obtained by collapsing each pair, times explicit pair factors. Checked directly on `40` random seeds.
+
+**What it gives** `[D]`. This is the certificate-side counterpart of §175. At a seed the certificate is the forced first-order tie between the two openings plus this mixed term times the two quarter-turn displacements. Every factor of the mixed term is explicit (chords and letters of the pair) except `q₁⁽⁵⁾`, which is a five-point object. Five points carry no accidents (the five-point lemma, §155: `G₅/∏(x_i + x_j)` has constant depth `n + 20`). So the seed step on the certificate side is reduced to:
+- the depth of a five-point Pell coordinate, which is explicit by the five-point theory;
+- the comparison with the openings, which is the case A / case B split of §175.
+
+This feeds the transfer at equality of (O) and the seed side of (U). Remaining: the depth of `q₁⁽⁵⁾` in closed form, and the transfer of the carry-free identity to the true certificate at depth `n + 2(ord δ + ord X)`. The prize is not proved.
+
+## 185. The three-pair reduction: the triple mixed term begins at degree four in the pair chords, with a closed-form square coefficient `[P]` / `[T]` / `[D]` harness `o026mr`
+
+**Where this sits.** For a seven-point seed with three quarter-turn pairs and one single, the lead is the sum of the three two-pair openings. Link (D) of §178 needs the triple mixed term `M_abc = S − lead` to lie deeper (`≥ 9` at `64`, §180). This section finds its leading part in closed form, the three-pair analogue of §175's `δ²X²`. The peer's §§183–184 found the same square structure on the certificate side. `[D]`
+
+**The leading coefficient** `[P]` (claim 1, exact over `GF(2³¹)` with truncated nilpotents).
+- `M_abc` is divisible by `h_ah_bh_c` (inclusion–exclusion; the one-pair openings have only three points and vanish).
+- Its trilinear coefficient vanishes identically: `C₁₁₁ = 0`.
+- Its degree-four coefficients are perfect squares in closed form:
+
+`M_abc = h_a h_b h_c · Σ⁴ · [h_a(y_b + y_c)² + h_b(y_a + y_c)² + h_c(y_a + y_b)²] + (degree ≥ 5 in the h)`,   `Σ = y_s + y_a + y_b + y_c`.
+
+Each coefficient is a square polynomial: its formal derivatives, taken through a fourth nilpotent at every base point, vanish. So in characteristic `2`, a mixed term at a coincidence of pairs is a square, for two pairs (`δ²X²`, §175), for three pairs (here), and for the certificate (§§183–184). The new ingredient is that `C₁₁₁ = 0`. With three pairs and one single, the trilinear part of the committee sum cancels, and the first surviving term carries one pair chord squared. That is a full `2Q` more than the trilinear count.
+
+**Margins** `[T]` (claim 2).
+- The leading term lies at least `9` deeper than the lead on all `245` three-pair seeds through class `0` at `64`, and at least `17` deeper on `300` random three-pair seeds at `128`.
+- The remaining terms lie at least `17` and `33` deeper.
+- The margins roughly double with the level, as expected from the extra pair chord `h_i` (order `2Q`) in every term.
+
+**What a written bound needs** `[D]`. The order of the leading term is `6Q + 4·ord Σ + ord[h_a(y_b+y_c)² + …]`.
+- `ord Σ ≥ max` over the three pairings of `min` of the two closenesses, because `Σ = (y_s + y_a) + (y_b + y_c)` and so on.
+- The bracket is at least `2Q + 2·min(S_ab, S_ac, S_bc)`, up to cancellation among its three terms.
+- These must be compared with the cheapest opening, energy `4Q + 4S_ab + 2d_sa + 2d_sb`, plus the tie term. This is a closeness-tree case analysis of the same kind as the `Φ ≥ 1` proof of §181, over the four anchors `s, a, b, c`.
+
+**Status of link (D) at seven points** `[D]`.
+- **Two pairs:** proved, apart from the correction terms (§§175, 181).
+- **Three pairs:** closed-form square leading term (here); the margin is computed exactly on all data, and its written case analysis is open.
+- **Newborns:** identity and energy bound proved; no-tie computed exactly (§180).
+
+The prize is not proved.
+
+## 186. The five-point Pell law: the factor of the certificate's seed square obeys its own square-wave law, sharp on half of all five-point sets `[T]` / `[D]` harness `o026ms`
+
+**Why this is needed.** §184 found that at a seed the mixed term of the carry-free certificate is `C = δ²(x̄_a x̄_b η_aη_b)²·q₁⁽⁵⁾(folded)²`. Everything in it is an explicit pair factor except `q₁⁽⁵⁾ = e₁e₄ + e₅ = Πη·(e₁p + 1)` (`p = Σ1/η`, the peer 0f's form) of the folded five-point set. So the seed square's depth is governed by
+`d = ord(e₁p + 1) = ord q₁ − ord Πη`.
+
+**`q₁` has accidents of its own** `[T]` (claim 1). Unlike the five-point certificate, which has none (§155), the five-point Pell coordinate does: `d` ranges from `16` up to `76`, `108` and `136` at levels `64`, `128` and `256`. The naive term never decides. Five points split at the lowest free bit as `1 + 4` or `2 + 3`, which gives an even number (`4` or `6`) of most distant pairs, and their terms cancel in `F₂`.
+
+**The five-point Pell law** `[T]` (claim 2). Let `B` be the largest of:
+- `2^b` over pairs at 2-adic depth `b`;
+- `2^b + 3·2^a − 4` over complete quads (two pairs at depth `b` crossing at depth `a < b`).
+
+Then
+**`d ≤ B`**,
+exhaustively at level `64` (all `4368` five-point class sets) and on `3000` random sets at `128` and `1500` at `256`, with no violation. Equality holds on `2320`, `1192` and `509` sets, so the law is sharp. Compare the seven-point skeleton law `skeleton ≤ W − 4` (§156): there a quad counts `2^a + 2^b`, here `2^b + 3·2^a − 4`, the cross level counted three times.
+
+**What it gives** `[D]`. With §184, the mixed term of a seed's certificate has depth
+`2·ord δ + 2·ord(x̄_a x̄_b η_aη_b) + 2·ord Πη(folded) + 2d`,
+explicit up to the five-point law. This is the candidate birth bound for the certificate at seeds. Two things remain:
+- compare it with the pure second-order terms of the finite quarter-turn displacements (in the field model they are nilpotent);
+- prove the five-point law, which is a statement about five points only. That makes it the natural target for the five-point machinery that proved the five-point lemma.
+
+The prize is not proved.
+
+## 187. The odd-tie law in the true model: with an odd number of cheapest openings the excess is exactly `e_open − E_min` at every lift, so the orientation term lives entirely on even ties `[P]` given (D) / `[T]` / `[D]` harness `o026mu`
+
+**Where this sits.** (U), the orientation term `u = excess − skeleton`, has been carried as a separate link of the chain (§§131, 163, 178; proxigap-f6's M18–M23). §182's five-point expansion says where it can come from. This section checks that it comes from nowhere else. `[D]`
+
+**The law** `[P]` given true-model (D) (claim 1). Write the seed's certificate as in §182 claim 7:
+
+`G(S) = ε Σ_{|I| = i₀} ε_I·Π_{j∉I} η(x_j⁴)·G₅(r ∪ P_I) + R`.
+
+Every term has depth `4N + n + e(r ∪ P_I)` **at every lift**, for two reasons:
+- the five-point lemma prices `G₅` exactly for any five points;
+- `η(x⁴) = x⁴ + x⁻⁴` is invariant under the lift `x ↦ −x` and has depth `8`.
+
+If the cheapest terms are odd in number, their residues add to `1` in `F₂`. Then `v(G) = 4N + n + e_open`, that is, `excess = e_open − E_min`, at every lift. No lift can act, and `u = 0`. This is the true-model form of §176's parity law, with the lift-independence made explicit.
+
+**The data** `[T]` (claim 2). Every seed orbit of two exhaustive censuses:
+
+| census | odd ties | `u` on odd ties | `u > 0` | even ties with `u = 0` |
+|---|---|---|---|---|
+| seven points, `128`, all lifts (§131, scratch `census128g.json`) | `8 676` | `0` at every lift, skeleton `= e_open − E_min` | `1 428` orbits, all even ties | `1 271` (skeleton deeper) |
+| nine points, `64`, all `512` lifts (scratch `census64_9.json`) | `184` (three pairs `176`, four pairs `8`) | `0` at every lift | `16` orbits, all even ties with three pairs | `115` |
+
+Named rows are re-checked on all lifts in the harness. They include `[1, 5, 29, 69, 81, 93, 113]` at `128`, an even tie with `u ∈ {52, 68}`; this is the two-pair maximum `n/2 + 4`.
+
+**What it does to the chain** `[D]` (claim 3).
+- **(U) is not a separate obligation.** It is the lift dependence of an even tie's cancellation.
+- proxigap-f6's M23 (`o026mt`) reaches the same statement from the exact zero.
+  - Closing every pair into a diameter gives an exact zero of order `e = (5 − |r|)/2 ∈ {1, 2}`.
+  - The order-`e` part is the signed sum of the minimal openings.
+  - The orientation of each right angle is the lift, and it enters only one order higher.
+  - Its conjectured bound `u ≤ e·n/2 + 4` at birth is uniform in `N`, since `e ≤ 2`. It reduces to one lemma (W): the orientation-dependent terms cannot cancel past order `2e + 1`.
+- **The seed step for every `N` is one statement.** An even tie of five-point certificates cancels by a bounded amount, and never completely. This contains:
+  - (E′), the resolution of even ties (proxigap-0f);
+  - (U), as (W);
+  - the newborn part of (O), "an even tie of openings never resolves below the survivors" (§182 addendum).
+
+**The shape of the proof, as it now stands** `[D]`.
+1. **The floor** `[P]`: `v(G) ≥ 4N + n + E_min`.
+2. **Survivors** `[P]` (§182). The fold chain is the reduction of `P_X` mod `(1 + t)^m` over `F₂`. Newborns peel antipodal pairs exactly (§116). The gaps telescope to `E_min(end) − E_min(X) ≤ 5n/4 − 64`. Seeds sit where the parity weight jumps over `5`.
+3. **The expansion** `[M]` (§182 claim 7). The certificate is a sum over non-split five-point committees, the survivors' committees and the openings, of true five-point certificates times quarter-turn factors `η(x⁴)`, plus a remainder.
+   - In characteristic `2` the remainder's mixed terms are squares:
+     - `δ²X²` for two pairs (§175);
+     - a degree-four square for three pairs (§185);
+     - the square of the collapsed five-point Pell coordinate for the certificate (§§183–184), whose own depth law is §186.
+   - (D) is proved for two pairs (§§175, 181) and three pairs (§185), up to corrections computed to `128`.
+4. **Pricing** `[P]`. The five-point lemma prices every term. An odd number of cheapest terms gives the excess exactly, `e(lead) − E_min(X)` (this section). Here the lead is the five survivors or the cheapest opening, and both have energy at most `5m/2` at their birth level `m`.
+5. **Even ties**, the one open statement. How far an even tie of five-point certificates cancels: (E′), (W), and the newborn part of (O).
+6. **Folds without collisions** (O): the carry-free law is `[P]` (§179); its transfer to the true certificate is proxigap-88's.
+
+So CORE2 for every `N` follows from two statements, (O)'s transfer and the even-tie bound. The bound on the excess is
+`n + (e(lead) − E_min(X)) + τ(n) ≤ n + (5n/2 − 64) + τ(n)`:
+- `n` is the octave allowance over a chain (§179);
+- the gaps and the seed's skeleton telescope together to `e(lead) − E_min(X)`, because `E_min` is fold-invariant;
+- `τ` is the even-tie cancellation, conjectured `≤ n + 4` by M23.
+
+The prize is not proved.
+
+**Addendum: the five-point expansion is an exact identity, and (D) in the true model is a statement about differences on the cube of pairs** `[P]` / `[D]` (harness `o026mu` claim 4).
+
+For a configuration `S = r ∪ P` and any units `ε_j`, define two operators on functions of sub-configurations:
+- `C_j F(Y) = ε_j η(x_j⁴)·F(Y − P_j)`: remove pair `j` and scale by its quarter-turn factor;
+- `D_j = 1 − C_j`.
+
+The operators of different pairs commute, and `Π_j (C_j + D_j) = 1`. So
+
+`G(S) = Σ_{I ⊆ P} Π_{j∉I} ε_j η(x_j⁴) · D_I G(r ∪ P_I)`,   `D_I G(r ∪ P_I) = Σ_{K⊆I} (−1)^{|I∖K|} Π_{j∈I∖K} ε_j η(x_j⁴)·G(r ∪ P_K)`.
+
+This is Möbius inversion on the cube of sub-configurations `r ∪ P_K`. The certificate vanishes on one and three points, so the terms with `|r| + 2|I| < 5` vanish. For `|I| = i₀` the difference is exactly the five-point certificate `G₅(r ∪ P_I)`. Checked exactly on seeds with two and three pairs (arbitrary units) and on a newborn.
+
+What this changes `[D]`:
+- The expansion of §182 claim 7 is an **identity**; only its depth statement is measured. The precise form of (D) in the true model is: for a suitable choice of the units `ε_j`, the higher differences `D_I G(r ∪ P_I)` (`|I| > i₀`, the mixed terms) lie deeper than the cheapest minimal term.
+- In characteristic `2` these differences are the mixed terms that §§175, 183–185 found to be squares. `η(x⁴) ≡ −η(x²)²` mod `2` is why the removal operator and §116's closed pair agree there (proxigap-f6's remark in M23).
+- For a newborn (`i₀ = 0`):
+  - the `I = ∅` term is the survivors' `Π ε_j η(x_j⁴)·G(r)`;
+  - `D_j G(r ∪ P_j) = G(r ∪ P_j) − ε_j η(x_j⁴) G(r)` is the opening difference of pair `j`, whose depth §182 measured.
+
+So the octave transfer of newborn folds, the seed lead, and the even ties are all statements about one object: the finite differences of `K ↦ G(r ∪ P_K)` on the cube of pairs. (ET) asks how far they can cancel.
+
+The prize is not proved.
+
+## 189. The seed square in the true model: around the double diameter a seed is two openings plus a mixed term, and the mixed term has the depth of §184's char-2 square below half a turn `[P]` / `[T]` / `[D]` harness `o026mw`
+
+**Setting.** This is the picture of proxigap-f6's M23 and proxigap-56's §182 claim 7, made exact for seven points. A seed is `S = r ∪ {x_a, ix_a} ∪ {x_b, ix_b}`: three singles and two quarter-turn pairs, lifts allowed. Write the second point of each pair as `−u·x_a` and `−w·x_b`. Then `(u, w) = (1, 1)` is the double diameter, and the seed sits at a corner `u, w ∈ {i, −i}`. `h = 2 − η²` is the hole factor of §116. The **folded set** is the five-point set `{x_a, x_b} ∪ r`, each pair collapsed to one point. On it, `dl = ord(x_a − x_b) = 2^{v₂(k_a − k_b)}` is the pair chord, `d` is the five-point Pell depth of §186, and `E` is the sum of chord depths.
+
+**The exact split** `[P]` (claim 1). By §116 and `G₃ = 0`:
+- `G(u, 1) = −h_b²·G₅(r ∪ P_a)`;
+- `G(1, w) = −h_a²·G₅(r ∪ P_b)`;
+- `G(1, 1) = 0`.
+
+So **`G(S) = O_a + O_b + M`**, where `O_a`, `O_b` are these two true five-point certificates times hole factors, and `M` is the second difference of `G` in `(u, w)`, divisible by `(u − 1)(w − 1)`. The openings carry the first order of the opening of the exact zero; `M` carries everything mixed. Checked exactly on every seed: the double diameter is zero, and `v(O_a) = n + 28 + E(r ∪ P_a)` (the five-point lemma, plus `v(h²) = 8`).
+
+**The seed square transfers** `[T]` (claim 2).
+
+**`v(M) = 2n + 28 + 2·dl + 2d`.**
+
+Read it as one turn plus the depth of §184's square `δ²(x̄_a x̄_b η_aη_b)²(q₁⁽⁵⁾)²`, which is `2dl + 8 + 2(10 + d)`. The turn is the factor `2` of the certificate together with the two openings `u − 1`, `w − 1` of depth `n/2` each.
+- Exact on all `850` seeds with `d < n/2` among `1000` random seeds at `64`, and on all `200` random seeds at `128`.
+- The same value at all four corners of `101` seeds, so the mixed term is **lift-independent**.
+
+So the char-2 mixed term of §§183–184 *is* the true mixed term: at seeds the transfer of (O) holds with no carry correction, and the orientation does not touch it.
+
+**Where carries enter** `[T]`. `d ≥ n/2` happens only when the folded set holds a top quad (pairs at `n/4` crossing at `n/8`), where `d = 5n/8 − 4` is the sharp value of the five-point Pell law. There the true depth moves:
+- at `64`, by `−8`, `0`, `+8` for `dl = n/4, n/8, n/16`;
+- at `128`, by `−8` on a top quad with `dl = n/16`.
+
+A scratch run of `400` seeds at `128` found one exception below `n/2`. It is also a folded top quad, with `dl = n/4`, and its true mixed term is `24` deeper. Both rows are asserted. **Carries reach the seed square only on folded top quads**: the configurations where the square-wave law is sharp (§156) and lifts act (§162).
+
+**The mixed term caps the even tie** `[T]` (claim 3). Whenever `v(O_a + O_b) ≠ v(M)`:
+
+`v(G) = min(v(O_a + O_b), v(M))`.
+
+| level | dominated (unequal openings) | led by the openings' tie remainder | led by `M` | O–M tie (`G` deeper) |
+|---|---|---|---|---|
+| `64` (`1000` seeds) | `740` | `210` | `38` | `12` |
+| `128` (`200` seeds) | `157` | `41` | `0` | `2` |
+
+The cap `μ = v(M) − min(v(O_a), v(O_b))` is at most `n` at `64` and `n + 24` at `128`. The birth excess over the cheapest opening, orientation included, is at most `56` at `64` and `72` at `128`.
+
+**The cap is a five-point quantity** `[P]` (claim 4). A single `c` has the same chord to `x_a` and to `ix_a`, and `ord(x_a − ix_a) = n/2`. So
+- `E(r ∪ P_a) = E(r) + 2S_a + n/2`, with `S_a` the chord sum from the singles to `x_a`;
+- `E(folded) = E(r) + S_a + S_b + dl`;
+- the openings tie iff `S_a = S_b`.
+
+At an even tie, then,
+
+**`μ = n/2 + 3·dl + 2d − E(folded)`**,
+
+checked wherever claim 2 is exact.
+
+**The cap is linear** `[T]` (claim 5). Over the folded sets of even ties with `d < n/2`, the maximum of `μ` is:
+- `56` at `64` (all class sets);
+- `152` at `128` (`25,000` random sets);
+- `312` at `256` (`8,000` random sets).
+
+Scratch runs of `60,000` and `30,000` sets agree. So `μ ≤ 5n/4 − 8` for `n ≥ 128`, attained with the pair chord `dl = n/4`.
+
+**What it gives** `[D]`.
+- A seed's birth is an even tie of two true five-point certificates, capped by an explicit square: `excess over the cheapest opening ≤ min(τ, μ)`.
+  - `τ` is the openings' own tie: 0f's landings (§§175, 188), and 56's tie polynomial, `τ < n − 8` given the cube law (§190).
+  - `μ ≤ 5n/4 − 8` is the mixed cap, which needs no tie analysis at all.
+- The two bounds are independent. The cap is the safety net for deep even ties: the three exception rows named in §182 claim 7 are rows where `M` leads (`v(G) = v(M) = 220, 204, 220` against `v(O_a + O_b) = 244, 212, 236`).
+- The transfer of (O) at seven-point seeds is reduced to the folded top quads. Off them the char-2 square is exact in the true model, lift-independent, and given in closed form by §184.
+
+**Open.**
+- The O–M ties (`1.2%` at `64`, `1%` at `128`). There the openings' remainder meets the square and `G` goes one order deeper, to third order in the openings. This is where (O-nv) lives at seeds.
+- The carries on folded top quads (`±8`, `+24`).
+- A proof of `n/2 + 3dl + 2d − E(folded) ≤ 5n/4 − 8`. It is a statement about five points, i.e. the five-point Pell law of §186 weighed against the folded energy.
+
+The prize is not proved.
+
+## 188. Rounds of tied openings: a tie of two openings is decided by the two-pair formula, and a tied cube of openings lands at the sum of its one-step increments (the cube law), each at most `2·move − 4` `[P]` / `[T]` / `[D]` harness `o026mv`
+
+**Where this sits.** The parity law (§176) makes odd ties exact, and the two-pair formula (§172) closes a tie of two openings that differ in one pair. Every other even tie is a tie of several openings. This section resolves them in rounds and finds the law that §190 needs for uniformity in `N`. It is the orientation-free part of (ET) (§178 addendum), in the square-wave model.
+
+**The picture** `[D]`. Draw each opening as an epicycle: the circle's size is its order, and tied openings are circles of one size. A tie of two cancels the leading digit, and what survives is a difference: one pair moved by `2^s` classes, which costs the one-step increment `f_s`. A square of four tied openings leaves a second difference. For a smooth function the second difference is `f'·f'/f` times the two steps, the product of the two relative first differences, as if the openings were exponential in each binary digit of the pair position. The cube law says they are, to leading order: `φ(x₀ ⊕ ε) ≈ φ(x₀) Π_s (1 + μ_s)^{ε_s}`. The deviation is a cross-ratio of chords, and it lies deeper.
+
+**Seven points, three pairs** `[T]` (claim 1). The openings are `O(u, z)`, `O(w, z)`, `O(u, w)`.
+- A unique cheapest opening gives the skeleton.
+- Two tied openings always share a pair `z`. One round decides them: the two-pair formula for the pairs `u, w` with singles `s ∪ {z, z + 2Q}`. The shared pair acts as an equal-closeness cancelling pair. If the third opening is shallower than that landing, it takes over.
+- Exact on all `245` three-pair seeds through class `0` at `64` (`84` unique, `161` two-way) and on `400` at `128` (`800` in scratch `rounds7.py`). A three-way tie never occurs.
+
+**The second round as a product** `[P]` (claim 2). For four values in characteristic `2` with `f₀₀` invertible, expanding the product gives
+
+`f₀₀ + f₁₀ + f₀₁ + f₁₁ = (f₀₀ + f₁₀)(f₀₀ + f₀₁)/f₀₀ + (f₁₀f₀₁/f₀₀)(K − 1)`,   `K = f₀₀f₁₁/(f₁₀f₀₁)`.
+
+- For a square of two-pair openings `{u, w} × {p₁, p₂}`, write `f(x, y) = A(x)B(y)C(x, y)`, where `C` holds the four cross chords between `P_x` and `P_y`. Then `A` and `B` cancel from `K`, and `K = C(u,p₁)C(w,p₂)/(C(w,p₁)C(u,p₂))` is the cross-ratio of the cross chords.
+- The first term has order `e + f_x + f_y` exactly. So the square lands at `e + f_x + f_y` when `ord(K − 1) > f_x + f_y`, and at `e + ord(K − 1)` when `ord(K − 1) < f_x + f_y`.
+- **Cubes.** Write `φ(x₀ ⊕ ε) = φ(x₀) Π_{S ⊆ D} K_S^{ε_S}` (`ε_S = Π_{s∈S} ε_s`, multiplicative Möbius inversion, `K_{s} = 1 + μ_s`). Over `F₂`, `Σ_ε Π_s (1 + μ_s)^{ε_s} = Π_s μ_s`. Expanding each `K_S = 1 + κ_S` with `|S| ≥ 2`, a family `F` of such sets with union `U` contributes at order `e + Σ_{s∉U} f_s + Σ_{S∈F} ord κ_S`. Hence **if `ord(K_S − 1) > Σ_{s∈S} f_s` for every `S ⊆ D` with `|S| ≥ 2`, the cube sum is `φ(x₀) Π_{s∈D} μ_s` plus deeper terms**, at order exactly `e + Σ_{s∈D} f_s`.
+
+**Nine points at `64`** `[T]` (claim 3). All seven four-way ties of the peer's exhaustive nine-point census are squares. The four-sum lies exactly at `e + f_x + f_y`, the brackets of either grouping tie among themselves, and the cross-ratio term lies `6` to `11` deeper. The digit-serial rule then gives the skeletons `72, 72, 64, 48, 48, 48, 48` (ticks).
+
+**The cube law** `[T]` (claim 4). A one-pair opening `φ_r(x) = Vand(r ∪ P_x)` (three singles `r`) is a function of the pair class `x ∈ Z/2Q` alone, and a two-pair opening `φ_s(x, y) = Vand(s ∪ P_x ∪ P_y)` is a function of two classes. So the law can be tested on every cube, whatever the rest of the configuration.
+
+On every tied subcube `x₀ ⊕ span{2^s : s ∈ D}`, all of whose openings have one order `e` (for two variables, every product `C_x × C_y` of disjoint digit subcubes), the sum lies at exactly
+
+`e + Σ_{s∈D} f_s`,   `f_s = ord(φ(x) + φ(x ⊕ 2^s)) − e`,
+
+and `f_s` is the same on all parallel edges.
+
+| level | one-pair cubes | two-pair product cubes |
+|---|---|---|
+| `64` | `12` squares | `9` (up to `1 × 2`) |
+| `128` | `1092` squares, `84` three-cubes | `215` (up to `2 × 3`) |
+| `256` | `29 028` squares, `5940` three-cubes, `420` four-cubes | `3006` (up to `3 × 4`) |
+
+No exception. The `256` row is scratch `cubelaw1_256.py`, `cubelaw2_256.py` (about `20` minutes); the harness checks `64` and `128`.
+- The peer's eleven-point four-way tie (pairs `1, 9, 17, 25`, singles `5, 13, 21`, §190) is the square on digits `3, 4` (ticks) with `f = 3` and `4` T-units: `12 + 16 = 28` ticks above `e_open − E_min = 24`, skeleton `52`.
+
+**The increments** `[T]` (claim 5). With `S = 2^s` classes (move `4S` ticks), the one-step increments in T-units are:
+
+| openings | `f_s` at `S = 2, 4, 8, 16` |
+|---|---|
+| one pair | `{3}`, `{4, 7}`, `{8, 12, 15}`, `{16, 24, 28, 31}` |
+| two pairs | `{3}`, `{4, 7}`, `{8, 15}`, `{16, 31}` |
+
+That is `S`, `2S − 2d` or `2S − 1`, the landings of the two-pair formula (§172), so `f_s ≤ 2S − 1` T-units, which is `2·move − 4` ticks. Asserted at `64` and `128`; the `S = 16` column is scratch `fstats.py` at `256`.
+- **The cross-ratio margin.** By claim 2 the cube law on a square is `ord(K − 1) > f_a + f_b`. The margin `ord(K − 1) − f_a − f_b` is at least `1` on every tied one-pair square: `12` at `64`, `1092` at `128`, `29 028` at `256` (scratch `crossratio.py`). It is exactly `1` on `564` of `1092` at `128` and `7044` of `29 028` at `256`, so the inequality is sharp and a proof must be exact.
+- The triple cross-ratios `K_{abc}` of the three-cubes have margin at least `11` (`84` at `128`, `5940` at `256`, scratch `k3.py`). The pairwise cross-ratios are the binding condition.
+
+**What this gives** `[D]`.
+- With §190's tie polynomial, an even tie of one-pair openings is an odd sum of cube sums along distinct binary digits. With the cube law and `f_s ≤ 2S − 1`, each lands below `e + Σ_s (2^{s+3} − 4)` ticks `< e + n`, whatever `N`. The two-pair version is the product cube.
+- Two caveats on that step. The cube law here is for **tied** cubes (all corners at order `e`); the tie polynomial's cubes can pass through corners that are not cheapest, or not present. And equal-cost cube sums at different base points can cancel among themselves, which is the next round.
+- The lemma that would make the cube law a theorem is the square case: **`ord(K − 1) > f_a + f_b` for the multiplicative mixed difference of a tied square**, together with the increment bound `f_s ≤ 2S − 1` as a lemma (derived for one pair by §172's mechanism; the two-pair version is open). Since `K` is a product of cross-ratios of chords, one per factor of the Vandermonde, the statement is that the factors' cross-ratios cancel at least as far as their first differences do.
+
+The prize is not proved.
+
+## 190. The tie polynomial: an even tie is resolved by the (1 + z)-adic order of its generating polynomial over F₂, the binary digits of the order are the moves of a cube, and the orientation-free tie depth is below n for every N `[P]` / `[T]` / `[D]` harness `o026mx`
+
+**Where this sits.** (ET) (§178 addendum) has an orientation-free part: how far the `S1` lead of an even tie cancels.
+- proxigap-0f closed ties of two openings (§§164, 172, 175, 181). Their landing is `S`, `2S − 1` or `2S − 2d₁`.
+- 0f's rounds (§188) show that ties compose: a square of tied openings costs the sum of its two increments.
+- This section gives the bookkeeping that makes the composition finite and uniform in `N`. `[D]`
+
+**The picture.** Draw the tied openings as points of the 2-adic tree of pair positions. An even tie cancels its leading digit, and what survives is a difference: the openings differ by moving a pair. Over `F₂` that is the same move the fold makes in §182, read in the other direction. The fold reduces a configuration mod `(1 + t)^m`; a tie is measured by how many factors `1 + z` divide it. Lucas's theorem turns that count into a cube of moves, one move per binary digit. `[D]`
+
+**The algebra** `[P]` (claim 1). Number the pair positions `t = (a − 1)/4 ∈ Z/M`, `M = n/8`, and let `T` be the set of positions of the cheapest openings. In `F₂[z]/(z^M − 1) = F₂[z]/(1 + z)^M`,
+
+`T(z) = Σ_{t∈T} z^t = (1 + z)^k U(z)`,   `U(1) = 1`,   `(1 + z)^k = Π_{s ∈ bits k} (1 + z^{2^s})`   (Lucas).
+
+So for any function `φ` of the position, modulo `2`,
+
+`Σ_{t∈T} φ(t) = Σ_t U_t·(Δ_{2^{s₁}} ⋯ Δ_{2^{s_j}} φ)(t)`,   `Δ_d φ(t) = φ(t + d) + φ(t)`,   `j = popcount(k)`.
+
+This is an odd number of `j`-th differences along the moves `2^{s_i}`. A move by `2^s` positions rotates the pair by `4·2^s` clock steps, at depth `2^{s+2}`.
+- `k = 0` (`|T|` odd) is the parity law of §176.
+- In the true model the identity holds modulo one turn.
+
+Checked on random sets (the factorisation and Lucas). With `φ` the true five-point cosine Vandermonde of the opening:
+- the identity is exact on a named tie that is itself a `1`-cube;
+- on the non-cube `T = {0, 1, 3, 4} = (1 + z)²(1 + z + z²)` it has defect exactly `2φ(2)`, one turn deeper.
+
+**The order sets the scale** `[T]` (claim 2). Every even tie with three singles of the seven-point census at `128` (§131, scratch `tiepoly.py`), with `τ` the tie depth (skeleton minus `e_open − E_min`):
+
+| `k` | move | `τ` |
+|---|---|---|
+| `2` | `8` | `12` on all `768` |
+| `4` | `16` | `16` or `28` |
+| `8` | `32` | `32`, `48` or `60` |
+
+That is, the move, `2·move − 4`, or in between: 0f's landings `S`, `2S − 1`, `2S − 2d₁` in ticks.
+- Eleven points at `64`, the four-way tie of pairs `1, 9, 17, 25`: `k = 6`, moves `8` and `16`, `τ = 28 = 12 + 16`. This is the cube law of §188, one increment per digit.
+- At nine points and `64`, `k = 4` also shows `τ = 8`. There the third opening is cheaper than the tie's landing and takes over (0f's round rule).
+
+**Uniformity** `[D]` given the cube law (claim 3). A cube's moves sit at distinct binary digits of `k`. So with each increment at most `2·move − 4`,
+
+`τ ≤ Σ_{s ∈ bits k} (2^{s+3} − 4) < 8k ≤ n − 8`
+
+for openings with one pair (three singles), **whatever `N` and `p`**: the moves form a geometric series below the pair modulus. For openings with two pairs (one single) the tie polynomial has two variables, `T(z₁, z₂) = Σ c_{ab}(1 + z₁)^a(1 + z₂)^b`. The lead is its cheapest monomial, and the same count gives `τ < 2n`. Equal-cost monomials can tie again (the next round). Each round needs strictly finer digits, so the bound is the same one level down.
+
+The data are far inside these bounds. The orientation-free skeleton, maximised over `N`, is `5n/4` at `64` and at `128` (§178 addendum).
+
+**The binary skeleton of the proof** `[D]` (claim 4). Two `(1 + t)`-adic expansions over `F₂` carry the whole combinatorics:
+- the reduction of the configuration, `P_X mod (1 + t)^m`, gives the survivors, the newborn gaps and the seeds (§182);
+- the order of the tie set, `ord_{(1+z)} T`, gives which differences of the five-point certificates lead (this section).
+
+The five-point lemma prices every term. What is left of (ET):
+- the cube law as a theorem: each increment at most `2·move − 4`, and the increments add (§188);
+- the two-variable version for one-single seeds;
+- the orientation-dependent part (W) (M23).
+
+The prize is not proved.
+
+**Addendum: what the cube law (§188) and the seed square (§189) do to claim 3, a correction, and the two caps on an even tie** `[X]` / `[P]` / `[T]` / `[D]`.
+
+*The correction* `[X]`. Claim 3 inferred `τ ≤ Σ_{s∈bits k}(2·move_s − 4)` for every tie set from the identity of claim 1. That inference is not valid in general (proxigap-0f). Two things break it:
+- **(i) Phantom corners.** The expansion `Σ_t U_t·Δ^{(k)}φ(t)` evaluates `φ` at positions outside `T`. Some of those are not cheapest, and some are absent: a pair that would collide with a single's class. Their terms can be shallower than the tie and must cancel among themselves, so the lead of the sum is not read off term by term.
+- **(ii) Equal costs at different base points.** Cube sums at different base points can have equal cost and cancel each other.
+
+Claim 1 (the algebra) and claim 2 (the data) stand. Claim 3 is replaced by the following.
+
+*What is proved, given the square lemma* `[P]` / `[T]`.
+- §188 states the cube law for **tied** cubes, cubes whose corners are all cheapest openings, with arbitrary additive moves `d_i`. Such a cube sums at exactly `e + Σ_i f(v₂(d_i))`, where `f_s` is uniform on parallel edges and at most `2·move − 4`.
+  - This holds on every tied cube through `256` (`29 028` squares, `5 940` three-cubes, `420` four-cubes; `3 006` product cubes for openings with two pairs).
+  - It reduces to one lemma, `ord(K − 1) > f_a + f_b` for squares. That lemma is sharp (margin exactly `1` on `7 044` squares) and open.
+- So **for a tie set that is a tied cube** the bound of claim 3 holds as stated, uniformly in `N`.
+- A cube with two moves at the same digit is a carry in position space: `(1 + z^{2^s})² = 1 + z^{2^{s+1}}`. Its cost is that of one move at the next digit. This is why the order `k` of claim 1 is the canonical normal form: the binary adder of the fold, read on the positions.
+
+*General tie sets* `[C]`. An even tie set is always a disjoint union of tied `1`-cubes (any two of its elements), so it resolves in rounds (§188's rule). The conjecture that the lead lands at `e + cost(k)` whenever the increments are uniform (claim 3 for every `T`) is now open. Its uniform form, `τ < n` for openings with one pair and `τ < 2n` for openings with two pairs, needs (i) and (ii) controlled. The data are consistent with it (claim 2 and §188).
+
+*An independent cap* `[T]` (proxigap-88, §189). For seven-point seeds the exact split is `G(S) = O_a + O_b + M`:
+- `M` is the second difference on the cube of pairs (§187 addendum), with `v(M) = 2n + 28 + 2dl + 2d`;
+- `M` is lift-independent;
+- `v(G) = min(v(O_a + O_b), v(M))` whenever the two differ.
+
+So an even tie can cancel at most down to the mixed term:
+
+`birth excess ≤ min(τ, μ)`,   `μ = n/2 + 3dl + 2d − E(folded)`.
+
+`μ` is a five-point quantity; its maximum is `56`, `152` and `312` at `64`, `128` and `256`, that is `≤ 5n/4 − 8`. The two caps are independent:
+- `τ` comes from the openings' differences (characteristic `2`, the cube law);
+- `μ` comes from the first mixed difference, a lift-independent square.
+
+The remaining risks are:
+- ties between the openings' sum and `M` (`12` of `1 000` at `64`, `2` of `200` at `128`; third order, proxigap-88's next item, the seed case of (O-nv));
+- the carries on folded top quads;
+- a proof of `μ ≤ 5n/4 − 8`.
+
+*For the chain* (§178 addendum, the (ET) row). At seven-point seeds, (ET) holds with `κn + c ≤ 5n/4 − 8` given three things: the five-point inequality for `μ`, no ties between the openings and `M`, and the transfer of §189 claim 2. Since `M` is lift-independent, this cap also bounds the orientation term there, whatever the lift. For general `N` the analogue of `M` is the set of differences `D_I` with `|I| = i₀ + 1` in §187's identity, which are squares in characteristic `2` (§§175, 183–185). Their sum can itself tie, which is the general form of the third-order risk.
+
+The prize is not proved.
+
+**Addendum: the deep orientation lives exactly on the ties between the openings and the mixed term, so (W) stays for two-pair seeds** `[X]` / `[T]` (proxigap-f6, with §189's split).
+
+`[X]` The previous addendum said that `M` being lift-independent lets the cap bound the orientation term at seven-point seeds whatever the lift. That holds only off the ties between `O_a + O_b` and `M`, and those ties are exactly where the deep orientation lives:
+- **M22's maximum row** `(1, 5, 9, 37, 53, 65, 73)` at `128`, skeleton `68`. On all `128` lifts, `v(O_a + O_b) = v(M)` (both `80` above the floor), and `G` lies `40` or `56` deeper (`u = 52` or `68`).
+- **The octagon** `(9, 13, 29, 37, 45, 49, 61)` at `64`, skeleton `44`.
+  - On the shallow lifts (`u = 4`) the openings lead (`48`) and `M` is deeper (`64`): no tie, and the cap holds.
+  - On the deep lifts (`u = 28`) the two tie at `64`, and `G` is `24` deeper. `[X]` (proxigap-f6): `G` is `8` past the tie (`fe = 72`); `24` is `u_deep − u_shallow`. Across the three rows checked, the cancellation past `M` is `8`, `8` and `56`, against `n/2 = 32, 32, 64`.
+
+So `μ − skeleton` bounds only the shallow member. (W) is the bound on how far an O–M tie cancels, and it is needed already at two pairs. In the language of the adder: the openings' remainder is the sum digit and `M`, one turn plus a square, is the carry. A tie between them is a carry that propagates. (W) bounds how far it can propagate.
+
+The prize is not proved.
+
+**Addendum: general tie sets inside a tied ball, where the moment formula is exact and phantom corners are harmless** `[T]` / `[P]` given digit-multiplicativity (harness `o026mx` claim 5).
+
+Group the positions of equal opening order by their closeness profile to the singles. Positions that agree beyond the largest closeness have the same profile, so they form a **ball**, a coset of `2^{s₀}Z`, in which every position is tied, phantom positions included.
+
+On such a ball, the cube law at every base (§188; proved in the main regime in §192) makes the opening function multiplicative over the binary digits of the offset:
+
+`φ(y₀ + Σ_{s∈S} 2^s) = φ(y₀)·Π_{s∈S}(1 + μ_s)` up to deeper terms.
+
+To see this, flip one digit at a time; each flip is a carry-free move. So for any tie set `T` inside the ball,
+
+`Σ_{y∈T} φ(y) = φ(y₀)·Σ_S m_S(T − y₀)·Π_{s∈S} μ_s`,   `m_S = #{y ∈ T : the offset's digits contain S} mod 2`,
+
+the square-wave moments of §191. The tie lands at
+
+`e + min{ Σ_{s∈S} f_s : m_S odd }`,   `f_s = v(μ_s)` read from single moves,
+
+whenever that minimum is unique.
+- Exact on `960` random tie sets in tied balls at `256` and `512` (scratch `ballties.py`; `60` re-checked in the harness). The minimum was always unique, with per-digit costs such as `{28, 32, 64}`.
+
+What this does to the §190 addendum's caveats:
+- **(i) Phantom corners** are void inside a ball, because every position of the ball is tied and the cube law covers it.
+- **(ii) Equal costs** would need `Σ_{s∈S} f_s = Σ_{s∈S′} f_s` for two odd moments. This did not occur in the data. It is possible in principle (for example `f_a + f_b = f_c`), and it is then a next round of the same kind.
+
+**The general even tie** is therefore:
+- a sum over profile balls, each landing at its cheapest odd moment (`[P]` given the cube law, `[T]`);
+- plus ties **between balls of different profiles**. These are the swapped, dipole configurations: §181's Moore determinant for two openings, and §192's regime (ii) in general. This is the remaining open piece of the orientation-free part of (ET).
+
+The uniform bound of §190 claim 3 holds inside a ball: the cheapest odd moment costs at most `Σ_{s<log n} f_s < n`.
+
+The prize is not proved.
+
+**Addendum: every tie set of one-pair openings lands at its cheapest odd square-wave moment** `[T]` / `[P]` given the cube law of §§188, 192, 193 (harness `o026mx` claim 6).
+
+*The shape of a level set* `[T]`. Fix the three singles and look at all pair positions with one opening energy. Then:
+- each closeness profile is a ball;
+- a level set has at most two profiles;
+- when it has two, the balls have the same radius and are translates of each other by a move `d` below the balls' digits. Along `d` two singles swap closeness `S ↔ D′`: proxigap-0f's classification of tied edges (§193), a sum of powers of two that must balance.
+
+This holds on every level set of `600` random triples of singles at `256` and `512` (scratch `zstruct3.py`). For the cheapest energy the level set is always a single ball (`400` of `400` at each level). Two profiles appear only at the third-cheapest energy and above, which is where a seed's tie lands when its cheapest positions are unoccupied.
+
+*The moment formula across the two balls.* Use the extended digit system `{d} ∪ {2^s : s ≥ k}`. By the dipole cube law of §193 (`d` is the smallest move, and `D′` lies below every ball digit), the opening function is multiplicative on the union `B ∪ (B + d)`. So for every tie set `T` of one-pair openings,
+
+`Σ_{y∈T} φ(y) = φ(y₀)·Σ_S m_S(T)·Π_{s∈S} μ_s`,   the lead at `e + min{Σ_{s∈S} f_s : m_S odd}`.
+
+Exact on `3 720` random tie sets spread over two balls at `256` and `512` (scratch `crossties.py`), always with a unique minimum. Together with the in-ball check, that makes `4 680` tie sets.
+
+*Status of the orientation-free part of (ET)*, openings with one pair (three singles):
+- **The lead of every tie set** is given by the cheapest odd square-wave moment. This is `[P]` given the cube law, which is proved in regimes (i) and (ii) (§§192, 193), and the level-set shape above, which is `[T]` (a proof sketch is the ultrametric argument behind 0f's swap classification).
+- **Its depth** is bounded uniformly in `N`, by the sum of at most one cost per digit plus the dipole digit. That is below `n` plus one move.
+- **Still open:**
+  - equal costs between different odd moments, which never occurred in the data;
+  - openings with two pairs (one single), where the tie set lives in pairs of positions (0f's product cubes);
+  - the orientation-dependent part (W\*).
+
+The prize is not proved.
+
+## 191. Square-wave sampling of the certificate: DC is parity, AC is carried by square waves, the sine is the quadrature wave (cosine XOR carry), every carry factors over the fibre of the fold, and the cube law is the digit-multiplicativity of the opening function's Mahler expansion `[P]` / `[T]` / `[D]` harness `o026na`
+
+**The picture.** Read the configuration as samples of a signal on the circle of `2n` roots and the fold as decimation by two. Everything below then follows from two facts:
+- **modulo `2` every frequency aliases to DC**;
+- the only AC information that survives is carried by **square waves**, the binary digits of the position.
+
+The certificate's combinatorial skeleton is the square-wave content of the samples. Its depth is the order at which a square wave first reads an odd count. `[D]`
+
+**(1) Carries factor over fibres** `[P]`. For a root of unity `ω` on the fold tower,
+
+`1 − ω = Π_{x : x^{2^j} = ω} (1 − x)`,
+
+so the depth of a carry equals the number of its roots, the size of the subtree that folds onto `ω`.
+- The sine carry `1 − i` has the **chiral points** as its roots.
+- Its mirror `1 + i` has the anti-chiral points.
+- One full turn is `2 = (1 − i)(1 + i)`, the whole circle.
+
+Checked exactly at `32` and `64`, with the nodes `ζ₈` and `ζ₁₆`.
+
+**(2) DC and the aliasing cascade** `[P]`.
+- All `2`-power roots are `≡ 1 mod π`. A frequency `a` leaves DC at depth `2^{v₂(a)}`.
+- Decimation sends Nyquist (`−1`, the lift) to DC, and the quarter band (`±i`) to Nyquist and then to DC. This is the fold vector's single tour of the circle.
+- Every chiral point is a root of `t^{n/2} − i`: `x^{n/2} = i`, and `−i` for anti-chiral points. So chirality is where every orbit of the fold ends.
+
+**(3) Square-wave moments** `[P]`. From `t^y = Σ_j C(y, j)(1 + t)^j` and Lucas,
+
+`T(t) = Σ_j m_j (1 + t)^j`,   `m_j = #{y ∈ T : bits(j) ⊆ bits(y)} mod 2`,
+
+the moment of the tie set against the product of the square waves `bit_s(y)`, `s ∈ bits(j)`. So the order `k` of §190 is the **first odd square-wave moment**. The DC moment `m₀ = |T| mod 2` is the parity law of §176. The survivors of §182 are a low-pass, and a chord's energy is the half-period of the first square wave that separates its ends. Checked on `1 200` random sets.
+
+**(4) The sine is the quadrature square wave** `[P]`. `bit_s(y + 2^{s−1}) = y_s ⊕ y_{s−1}`: a square wave shifted by a quarter period is the wave XOR the carry from the digit below (the Gray code).
+- At the top digit, the sign of `ix` is the sign of `x` XOR the quarter-turn bit.
+- In value, `θ − η = (i − 1)(x + i/x)` has depth exactly `n/2 + 2`. The sine is the cosine plus a half-turn carry.
+- After one fold, `η((ix)²) = −η(x²)`: the sine has become minus the cosine. After two folds it is gone.
+
+**(5) The sampling formula** `[P]`. Modulo one turn the Mahler coefficients of any function are **Lucas cube sums**,
+
+`a_j = Δ^j φ(y₀) ≡ Σ_{i ⊆ j} φ(y₀ + i)`,
+
+because `C(j, i)` is odd exactly when `i` is a sub-mask of `j`, and an even binomial costs a turn. So a tie based at `y₀` is `Σ_j m_j(T − y₀)·a_j` modulo one turn: every odd square-wave moment contributes the cube sum along its digits. Checked exactly on the Mahler coefficients of the opening function `φ(y) = Vand(r ∪ {a, a + n/2})` for random singles at `128` and `256`.
+
+**(6) The cube law in Mahler form** `[T]`. On the tied digits (single moves that tie with the cheapest position), `v(a_j) − v(a₀)` is additive over the bits of `j`. The opening function is multiplicative over binary digits to the depth that matters, which is §188's `K ≈ 1`.
+- Additive on all `318` tied-digit indices, for `55` random triples of singles at `128` and `256` (scratch `mahler2.py`).
+- Three depth profiles occur. They are set by the closeness (`4` or `8`) of the cheapest pair position to the singles, with per-digit costs `12, 16, 28, 32, 64`: the move, or twice the move less `4`.
+
+proxigap-0f proves this law in the main regime (§192). The closed opening is an odd Laurent polynomial `R = zH(z)²`, so `K(R) = K(H)²` and `ord(K − 1) ≥ 2S′`.
+
+**(7) Readings** `[D]` / `[C]`.
+- **(W\*) of M25** (proxigap-f6): `v(G) ≤ v(fully open piece) + n/2`. Read through (1): past the fully open piece, a cancellation can absorb at most the mirror half `1 + i` of the fibre. Then `(1 − i)(1 + i) = 2` completes the circle, and the carry is a factor `2` belonging to the next turn. The data fit: `8, 8, 56 ≤ 32, 32, 64`, and the orbit `80 + 32`.
+- **The square lemma.** A pair is a squared point modulo half a turn (Frobenius), so the cross ratio is a square, and `ord(K − 1) ≥ 2·(bigger move)`. My first guess located the sharp margin wrongly (two cancelled increments). In fact the sharp margin `S′ − f_s = 1` comes from `S′ = 2S` and `f_s = 2S − 1` with an odd number of midpoints (proxigap-0f).
+
+**What it gives the chain** `[D]`. The cosine side of the proof, made of survivors, parity, ties and cubes, is the **square-wave content** of the configuration: moments and Lucas cube sums over `F₂`, independent of `N`. The sine side is a **Gray-code carry chain**. Its length past the fully open piece is (W\*), and (1) says why it should stop at half a turn: a carry can only complete its own circle.
+
+The prize is not proved.
+
+## 192. The cube law in the main regime is a theorem: an opening is an odd Laurent polynomial in the doubled angle up to n/2, so the cross-ratio of a tied square is a square that starts at the square of the larger move, and every increment is a pole `[P]` / `[T]` / `[D]` harness `o026nb`
+
+**Where this sits.** §188 reduced the cube law to the square lemma `ord(K − 1) > f_a + f_b`, and §§190–191 need the cube law for uniformity in `N`. This section writes one-pair openings in closed form. In that form the lemma becomes a statement about poles. It is proved when every single is closer than the smallest move (regime (i), 93% of the tied squares at `256`) and checked on the rest.
+
+**The picture** `[D]`.
+- An opening is a product of chords, and a chord is a product of two sines, of the half-sum and the half-difference angle. So the opening is a trigonometric polynomial in the doubled angle `z = x^{2p}`.
+- Its pair is a double point up to half a turn. Closing it makes the polynomial `z·H(z)²`, which is odd.
+- In characteristic `2` an odd polynomial is an eigenvector of `z d/dz`. That kills the first-order part of every mixed difference, and what remains is a square at least as deep as the larger move squared.
+- The increments are a 2-adic Taylor expansion in which the move `1/ε` competes with the poles of the log-derivative, one pole per root:
+  - the nearest single decides;
+  - midpoints cancel the move by parity;
+  - the three chords to the points `2c + 1` always leave a pole `ϖ⁻²`. That is why no increment exceeds `2S − 1`.
+
+**The exact form** `[P]` (claim 1). Work in `F₂((ϖ))` with `u = 1 + ϖ`, `x = u² = 1 + π` (`π = ϖ²`) and `T = x + 1/x = ϖ⁴/x`, so `ord_ϖ = 4·ord_T` is the tick count. Then:
+- `Box_{4j+1} = (x^{2j+1} + x^{−2j})/(x + 1) = u·Φ(4j + 1)/(x + 1)`, with `Φ(m) = u^m + u^{−m}`;
+- `Φ(A) + Φ(B) = Φ((A+B)/2)·Φ((A−B)/2)`;
+- `Φ(m) = u^{−m}(1 + u^{2m})`.
+
+For singles `r` and the pair `{p, p + 2Q}` this gives
+
+`φ_r(p) = C_r · u^{−28p} · Π_{i=1}^{14} (1 + u^{4p + m_i})`,   `m_i ∈ {4Q + 1 (twice), 4c + 2, 4c + 2 + 8Q, −4c, −4c + 8Q : c ∈ r}`.
+
+So `φ ∝ R(z) = z^{−7} Π (1 + X_i z)` with `z = x^{2p}`, a Laurent polynomial. A move by `S = 2^s` classes multiplies `z` by `1 + a`, where `a = π^{2S}` has order `α = 4S` ticks.
+- Checked as a cross-multiplied identity between every two pair classes: all configurations through `0` at `64`, and `40` at `128`.
+
+**The poles** `[P]` (claim 2). Each `1/(1 + u^e)` has an exact polar part, with no other negative powers:
+- `ϖ^{−1}` for `e` odd (the pair's own chord);
+- `ϖ^{−2}` for `e ≡ 2 mod 4` (the chords to `2c + 1`);
+- `ϖ^{−4cl}` for the chord to the single `c`, where `cl = cl(p, c)`.
+
+The reason: `1 + u^{2^v o} = (1 + u^o)^{2^v} = ϖ^{2^v}(1 + C(o,2)ϖ + …)^{2^v}`, and the unit's first correction is `2^v` deep.
+
+**The odd skeleton** `[P]` (claim 3).
+- The two partners `X` and `X·u^{8Q}` differ by `u^{8Q} = 1 + π^{4Q}`, which is `n/2` deep. Closing each near-pair into a double root gives `R° = z·H(z)²`, with `H = z^{−4}(1 + X₀z) Π_c (1 + X_c⁺z)(1 + X_c⁻z)`.
+- `R°` has only odd powers of `z`. With `J(Z) = H(z₀Z)/H(z₀)` this gives `R°(z₀Z)/R°(z₀) = Z·J(Z)²`. `Z` is multiplicative on the cube, so **`K_T(R°) = K_T(J)²`** for every mixed multiplicative difference.
+- **One linear factor.** For a factor `1 + YZ`,
+  `K_{a,b} − 1 = Yab / ((1 + YZ_a)(1 + YZ_b))`
+  exactly. In general `ord(K_T − 1) ≥ Σ_{s∈T} (α_s − d)` with `d = ord(1 + Y) < min α_s`. Each monomial of `K_T − 1` contains every `a_s`, `s ∈ T`, since `K_T = 1` when any of them vanishes. Each building block `a^U/(1 + Y)` costs at least `Σ_U α − d`.
+
+**Regime (i)** `[P]` (claim 3, continued). Take a cube `x₀ + span{2^s : s ∈ D}` with smallest move `S`, where every single has `cl(x₀, c) < S`. Then the moves leave every closeness unchanged: all corners are tied, and `d ≤ 2S = α/2` for the seven roots of `H`.
+- **The increments.** Write `μ_s = (1 + a)J(1 + a)² − 1 = a + (1 + a)(J(1 + a) − 1)²` and `J(1 + a) − 1 = h₁a + E`, with `h₁ = Σ_k L_k`, `L_k = Y_k/(1 + Y_k)` and `ord E ≥ α`. Over `F₂`, `(h₁a + E)² = h₁²a² + E²`. With `a = ε²`, `ε = π^S`,
+  `μ_s = a·(1 + h₁ε)² + O(ϖ^{2α})`.
+  Since `L = 1 + 1/(1 + Y)`, claim 2 gives `polar(h₁ + 1/ε) = ϖ^{−1} + ϖ^{−2} + Σ_c ϖ^{−4cl_c} + ϖ^{−2S}`. Three cases:
+  - An even number of midpoints (`cl = S/2`): the pole `ϖ^{−2S}` survives, `1 + h₁ε` is a unit, and `f = α`, i.e. `S` T-units.
+  - An odd number of midpoints: `ϖ^{−2S}` cancels. The leading pole is `ϖ^{−D}`, with `D = max(2, 4cl over closeness values that occur an odd number of times among the other singles)`. Then `f = 2α − 2D`, i.e. **`2S − 1` or `2S − 2cl`**. This is §172's two-pair formula, now derived. The pole `ϖ^{−2}` (three chords, an odd count) always survives, so **`f ≤ 2S − 1`**.
+  - Every larger digit `S′ ≥ 2S` has no midpoints, since `S′/2 ≥ S > cl`. So `f = S′` exactly: in regime (i) only the lowest digit of a cube can carry a cancellation.
+- **The cube law.** By claim 3, `ord(K_T(R°) − 1) ≥ 2Σ_T α_s − 2|T|·d_max ≥ 2Σ_T α_s − |T|·α_min`. This exceeds `Σ_T f_s ≤ Σ_T α_s + α_min − 4` for every `T` with `|T| ≥ 2`, because `Σ_T α_s ≥ (2^{|T|} − 1)α_min`. So by §188 claim 2 **the cube sum lies at exactly `e + Σ_s f_s`**.
+  - On a square, `ord(K − 1) = 2S′` exactly when the midpoints are odd, and `> 2S′` otherwise. So the margin is `S′ − f_min ≥ 1`, sharp iff `S′ = 2S` and `f_min = 2S − 1`. These are §188's margin-1 squares in regime (i).
+- **The near pairs** (a routine bound, sketched). `R/R° = Π_j (1 + τ·L_j(z))` with `τ = π^{4Q}`. Its effect on `μ_s` is at least `8Q` ticks deep, and on `K − 1` at least `β + 8Q − α` (`β` the larger move). Both lie below what the bounds use, since `α ≤ 2Q`.
+- `[T]`: every regime-(i) cube through `0`.
+  - `128` (asserted): `3840` edges, `996` squares, `84` three-cubes.
+  - `256` (scratch `regime1.py`): `59 520` edges, `27 012` squares, `5556` three-cubes, `420` four-cubes.
+  - All exact: the increment formula, `f = S` above the lowest digit, the cube law, and `ord(K − 1)` against `2S′`.
+
+**Regime (ii)** `[T]` (claim 4). Here some single's closeness changes along a move. A swapped pair `c, c′` has `cl(x₀, c) = cl(x₀ + S, c′) = D′ > S` and `cl(x₀, c′) = cl(x₀ + S, c) = S`. Its two roots form a dipole straddling the move.
+- `[D]` The two single-factor cross-ratios of the dipole have the same order `β − 4D′ < β`, each with leading coefficient `1`, so they cancel at leading order. `[T]`: on every tied regime-(ii) square, `ord(K − 1) ≥ 2S′` and `f_s + f_t ≤ 2S′ − 1`, so the square lemma holds. That is `96` squares at `128` (asserted) and `2016` at `256` (scratch `regimes.py`).
+- The larger move takes the values `S′`, `2S′ − 4` and `2S′ − 8` there, never `2S′ − 1`.
+- What a proof needs: the dipole's cancellation to depth `4D′`, `ord(κ_c + κ_{c′}) ≥ β`. To leading order this is `b(η + η′)/(ηη′)`, with `η = Y_c − 1` and `η′ = Y_{c′}Z_a − 1`, so it involves the third single and the next-order terms. §191's reading of the moves as carries is a natural frame for it.
+
+**What this gives** `[D]`.
+- The cube law (§188) is a theorem for one-pair openings in regime (i), with the increment bound `f ≤ 2S − 1` as part of it. With §§190–191 this bounds the orientation-free depth of every tied regime-(i) cube of one-pair openings, uniformly in `N`, by the lowest move's `2S − 1` plus the sum of the higher moves.
+- Open:
+  - regime (ii) (the dipole lemma);
+  - the two-variable (pair-of-pairs) openings, whose cross chords are factors in `z_x z_y` and `z_x/z_y`, so the same single-factor bound applies with `d = 4·cl(P_x, P_y)`;
+  - tie sets that are not cubes (§190's rounds).
+
+The prize is not proved.
+
+## 193. The dipole lemma: when the smallest move swaps the closeness of two singles, their two roots cancel in every mixed difference, so the cube law holds for every tied cube of one-pair openings `[P]` / `[T]` / `[D]` harness `o026nc`
+
+**Where this sits.** §192 proved the cube law when every single is closer than the smallest move (regime (i)). This section treats the other case, regime (ii), so the law covers every tied cube of one-pair openings. In §190's language: inside a ball the tie is settled, and ties between balls of different closeness profiles are exactly the cubes with a dipole.
+
+**The picture** `[D]`. A move that changes a closeness must be paid back: one single comes closer and another moves away by the same amount, a swap. The two roots then sit on either side of the move, a dipole. Each alone would make the cross-ratio shallow by the dipole's closeness. Since both closenesses are exactly `D′`, the two roots mirror each other to depth `2D′`, and their contributions cancel down to where every other root already is.
+
+**Classification** `[P]` (claim 1). Along a tied edge (move `S`), a single with `v₂(x₀ − c) < s` keeps its closeness, and one with `v₂(x₀ − c) ≥ s` switches between `S` and some `D > S`. The energy is `2Σ cl`, so the changes `±(D − S)` must sum to zero. With powers of two and three singles this forces **exactly two singles to swap `S ↔ D′`**, while the third stays below `S`. So every tied cube is one of:
+- regime (i): every single closer than the smallest move (§192);
+- regime (ii): one swapped dipole `c, c′` on the smallest move, with `cl(x₀, c) = cl(x₀ + S, c′) = S` and `cl(x₀, c′) = cl(x₀ + S, c) = D′`, and `D′` below every larger move. If `c′` alone changed along a larger move, that move would break the tie.
+
+`[T]`: every tied cube through `0` at `64` and `128` is one of the two.
+
+**The dipole cancellation** `[P]` (claim 2). In §192's notation, `Y_c = u^{4(x₀ − c)}`, the smallest move is `Z_a = 1 + a` (`ord a = α = 4S`), and the larger move is `b` (`ord b = β = 4S′`).
+- Both `x₀ + S − c` and `x₀ − c′` have 2-adic valuation exactly `log₂ D′`, so `S + c′ − c ≡ 0 mod 2D′`. Hence
+  `ord(Y_c Z_a + Y_{c′}) ≥ 8D′`,   `ord(Y_c + Y_{c′}) = 4S`,   `ord(Y_c + Y_{c′} Z_a) ≥ 8S`.
+- Each single-factor cross-ratio `κ_Y = Yab/((1 + YZ_a)(1 + YZ_b))` of the dipole has order `β − 4D′ < β`. Write `A = 1 + Y_cZ_a` and `A′ = 1 + Y_{c′}` (both of order `4D′`). Expanding gives
+  `κ_c + κ_{c′} = b(A + A′)/(AA′) + b(Y_c + Y_{c′})/(Y_cY_{c′}a) + O(b²/(aA), b²/A′², bA/(Y_c a)²)`.
+  Every term has order `≥ β`, using `S′ ≥ 2D′ ≥ 4S`. The other three roots of `H` are at distance `≤ α/2`, as in §192. So **`ord(K − 1) ≥ 2β = 2S′`** T-units on every regime-(ii) square, as in regime (i).
+- **Cubes.** For `T = {s} ∪ T′`, `K_T` is `K_{T′}` of the `s`-ratio `ρ_cρ_{c′}`. That ratio is a constant times two near-cancelling pairs of linear factors `(1 + λ₁W)/(1 + λ₂W)`:
+  - one at distance `4D′` with separation `≥ 8D′`;
+  - one at distance `α` with separation `≥ 8S`.
+  For such a pair, `ord(K_{T′} − 1) ≥ Σ_{T′} β − (|T′| − 1)·d`, by the covering count of §192. With `d = 4D′` this beats the increments of claim 3 for every `T`, so §188 claim 2 applies. For `T ∌ s` every root is within half the smallest move of `T`, which is the regime-(i) inequality.
+- `[T]`: the three valuations, each `κ` at exactly `β − 4D′`, and their sum at `≥ β`, on every regime-(ii) square at `128`.
+
+**The increments** `[P]` (claim 3).
+- **The dipole edge.** `J` enters `μ_s` squared, and the dipole's ratio `(A/A′)(B′/B)` (with `B = 1 + Y_c` and `B′ = 1 + Y_{c′}Z_a`) is `1 + O(ϖ^α)`. Here `B/B′` is a ratio of `4S`-th powers of units. So the dipole enters `μ_s` only at `O(ϖ^{2α})`, and the pole count of §192 runs over the other five roots: **`f = 2S − 1` if the third single is a midpoint (`cl = S/2`), else `S`**. This is §172's swapped row, derived.
+- **The next digit** `S′`. No closeness changes along it, so §192's edge formula applies at `x₀`. Its only possible midpoint is `c′`, and the other two singles have different closenesses `S` and `< S`. So **`f = 2S′ − 2S` if `D′ = S′/2`, else `S′`**.
+- **Every further digit** costs its move.
+- Hence `f_s + f_t ≤ (2S − 1) + max(S′, 2S′ − 2S) ≤ 2S′ − 1`, and the square margin is `≥ 1`.
+- `[T]`:
+  - at `128` (asserted): all regime-(ii) cubes, `312` edges and `96` squares, satisfy the increments and the cube law;
+  - at `256` (scratch `regime2.py`): `2904` edges, `2016` squares and `384` three-cubes, all exact.
+  - The regime-(ii) margin-1 squares of §188 have the third single at `S/2` and `D′ = S′/2`, where `f_s + f_t = 2S′ − 1` is attained, and `ord(K − 1) = 2S′` exactly. The same profile with a deeper cross-ratio gives margins `3` and `7`.
+
+**What this gives** `[D]`.
+- With §192, **the cube law (§188) is a theorem for every tied cube of one-pair openings**, in the square-wave model. The increments are explicit (`S`, `2S − 1`, `2S − 2cl`, `2S′ − 2S`), and each is at most `2·move − 4` ticks. The near-pair corrections are `n/2` deep, by §192's routine bound, which is sketched rather than written out.
+- So for one-pair openings, the orientation-free depth of a tied cube is uniformly bounded in `N`. That is §190's uniformity for tie sets that are cubes, in a ball or across balls.
+- What is left of the orientation-free (ET):
+  - the two-variable (pair-of-pairs) openings. Their cross chords give factors in `z_x z_y` and `z_x/z_y`, the same linear-factor bound applies, and a dipole there is a swap between the two pairs;
+  - tie sets that are not cubes and straddle balls (§190's rounds).
+
+The prize is not proved.
+
+## 194. The twist-free transfer: the true certificate is one turn plus the carry-free derivative `D(q₁q₂)` of the cosine Pell product, with no quarter-turn twist, so the fold conserves the excess exactly `[P]` / `[T]` / `[D]` / `[X]` harness `o026ne`
+
+**Question.** (O) asks for the octave rule on the true certificate. §179 proved it for the twisted carry-free model `F = I^N(A + I²B)`, with `A = q₂Dq₁`, `B = q₁Dq₂` and `I = 1 + π^{n/2}`, and left the transfer open. The question here: which carry-free model *is* the true certificate?
+
+**Where `i` goes** `[P]` (claim 1). Use `J² = 2` for the cosine Pell product and `K² = −2` for a second one. The sine letter is `s = i(x − 1/x) = i(η − 2x̄)`. Pulling `i` out of the sine Pell product turns `J` into `K` and gives exactly
+
+`p₁ = i^N·q₁⁻(y)`,   `p₂ = −i^N·q₂⁻(y)`,   `y = η − 2x̄`,
+
+with `q⁻` the Pell coordinates of the shifted alphabet `y` under `K² = −2`. So
+
+**`G = i^N·W`**,   `W = q̃₂(η)·q₁⁻(y) − q₁(η)·q̃₂⁻(y)`,   `q̃₂^± = q₂ ± (N − 1)q₁`,
+
+a Wronskian of the cosine Pell vector against the shifted one, with nothing else in it. The quarter-turn constant survives only as the unit `i^N` and as the sign of `J²`. That sign moves the Pell recursion by `4a`, i.e. **two turns**.
+
+Every Pell coordinate has degree at most `2` in each letter. So the Taylor expansion in the shift `−2x̄` gives
+
+`G ≡ −2i^N·(q₂Dq₁ − q₁Dq₂)  (mod 4)`.
+
+Both identities are checked coordinatewise in `Z[ζ_{2n}]`.
+
+**The twist-free transfer** `[T]` (claim 2).
+
+**`v(G) = n + ord D(q₁q₂)`**, where `D(q₁q₂) = A + B` is computed in `F₂[[π]]` with the true exponents and lifts, with no `I`. This is §183's model, now with the true points.
+- Level `64`, every class set with a fixed random lift (scratch run `tf64.py`): exact on `11,432` of `11,440`. The `8` exceptions all lie on the §110 orbit (the Galois orbit of `(1, 5, 9, 17, 33, 37, 49)`, three quarter-turn pairs), where lifts reach `n + 4`. The harness re-runs every twelfth set (`954`, all exact).
+- `1000` two-pair seeds at `64` and `128`, all exact, including the `51` where the product-rule halves cancel by more than a turn.
+- Random configurations, all exact:
+  - seven points: `400` at `128` and `80` at `256`;
+  - nine points: `400` at `64` and `150` at `128`.
+- Eleven points at `64`: `198` of `200` exact. The two exceptions have four quarter-turn pairs.
+
+**The twist is the artifact** `[T]` (claim 3). The twisted model of §§174–179 is exact **iff `δ = ord(A + B) − ord(B) < n`**, on every sample; there are no exceptions in either direction. When the halves cancel by a full turn or more, the twisted model keeps a spurious `πⁿB` one turn below the halves, and the true certificate is `6` or `14` deeper than it, exactly at the twist-free value. The true twist is the sign of `J²`, two turns down, and the carries cancel it at one turn. This is §165's "R–L collisions at equality" seen from the model side.
+
+**The octave law is exact conservation** `[P]` / `[T]` (claim 4). In characteristic `2` the fold squares every letter, and `D` commutes with the square. So `D(q₁q₂)(X²) = D(q₁q₂)(X)²`, and `ord F₀(X²) = ord F₀(X)` in own units (checked). Hence:
+
+**wherever claim 2 holds at `X` and at `X²`, `excess(X²) = excess(X)`.**
+
+At `128` the harness takes `12` configurations with `n/2 ≤ δ < n` and no quarter-turn pair. §179's twisted law predicts a drop of `6` or `14` on each; the true excess is conserved on all (a scratch run: `25` at `128` and `5` at `256`, the same). This is §168's conservation (`58/58`), now with a mechanism: **the Frobenius of the twist-free derivative.**
+
+**Retraction** `[X]`. §179's "each fold hides at most half a turn" and the safe form `excess(X) ≤ excess(X²) + n/2` (§178 addendum, L4's `(7/2)n`) describe the twisted model, not the certificate. The theorem of §179 stands as a statement about that model.
+
+**Scope** `[T]` (claim 5). Claim 2 is for configurations without antipodal pairs. At an antipodal pair the certificate is §116's exact product, and it can be shallower than `F₀`. The newborn `(345, 13, 309, 357, 397, 149, 341)` at `256` is exact, but its fold, with one diameter, is `24` shallower than `F₀`; the scratch run has losses `24`, `56`, `72`. These are §182's newborn losses: the certificate jumps to the cheaper five-point rest. Off antipodal pairs, the only exceptions found have three or more quarter-turn pairs: at `64` exactly the §110 orbit, the target of the transients of §178.
+
+**What it gives** `[D]`.
+- **(O) for collision-free folds is one statement:** *the halved certificate `−G/(2i^N)` is carry-free*, i.e. its valuation equals the carry-free order of its reduction `D(q₁q₂)`.
+  - Its first-order part is the Wronskian derivative `q₂Dq₁ − q₁Dq₂ = −q₁²·D(q₂/q₁)` of the Pell slope.
+  - In it the two product-rule halves enter with **opposite signs**, so their cancellation is a difference and makes no carry (the twin mechanism of §§148, 165).
+  - The naive true lifts are not carry-free. `q₂Dq₁ − q₁Dq₂` and `D(q₁q₂)`, computed with the true Pell recursion, each miss the true depth on `41` of `600` configurations at `64` (by `−2` to `+16`; all exact on `160` at `128`). Only the full halved certificate is carry-free, so the `4·…` terms correct the carries of the naive lift; they do not merely sit below it. What remains to prove is that this correction is exact off antipodal and three-pair configurations.
+- With claim 4, the fold chain is exactly conservative between collisions. The excess of a configuration is decided where its chain first meets an antipodal pair (newborn, §§166, 182) or dies (seed, §§176, 189). L4 loses its `(7/2)n`: the bound becomes the newborn gaps plus the seed birth bound.
+- The seed analysis of §189 can use `D(q₁q₂)` directly. Its mixed term is §184's square, and claim 2 says that square is the true one even past `n/2`, wherever no third pair is present.
+
+The prize is not proved.
+
+## 195. Two-pair openings: odd in each variable, no dipoles, the product cube law, and cheapest tie sets that are complete bipartite products, so the moment formula separates `[P]` / `[T]` / `[D]` harness `o026nf`
+
+**Where this sits.** §§192–193 proved the cube law for one-pair openings (three singles), and §190's moment formula then settles every one-pair tie set. Seeds with one single open two pairs at a time (`i₀ = 2`). This section carries the argument over: the opening is a function of two pair classes, and its tie sets are subsets of a product.
+
+**The picture** `[D]`. For the moves of one pair, the other pair is a double point. Its pole appears twice and cancels, and its closeness enters the energy with weight `4`, twice the single's. A swap would need `2(D − S) = 4(D′ − S)`, which no powers of two satisfy, so the two-pair world has no dipoles. Only the four cross chords feel both moves, and they come as fourth powers. Cheapest ties cannot form triangles or paths of length three, so they are products `A × B`, and the moments of a product factor.
+
+**The exact form** `[P]` (claim 1). Put the single at class `0`, the pairs at classes `p, q`, and write `p′ = p + 2Q`. With §192's chord identity over the ten oriented chords `(p,0), (p′,0), (q,0), (q′,0), (p,p′), (q,q′), (p,q), (p,q′), (p′,q), (p′,q′)`,
+
+`φ(p, q) = C · u^{−28p − 12q} · Π_{chords} (1 + u^{4j+4k+2})(1 + u^{4j−4k})`.
+
+- Close the near-pairs. The partners at `±8Q` are `n/2` deep; the partner of `2p + 2q + 1` at `+16Q` is `n` deep. What is left is `z_p z_q G(z_p, z_q)²`, with `z = u^{4p}, u^{4q}`, which is odd in each variable.
+- The cross chords enter as `(1 + u²z_pz_q)⁴ (1 + z_p/z_q)⁴`.
+- Checked as a cross-multiplied identity at `64` (all `(p, q)`) and at `128` (a grid).
+
+**No dipoles; increments** `[P]` (claim 2). The energy is `e = 4Q + 2cl(0,p) + 2cl(0,q) + 4cl(p,q)`.
+- Along a move of `p`, a closeness change of the single (`2(D − S)`) cannot balance one of the other pair (`4(D′ − S)`), since `2D′ − S` is not a power of two. So in every tied product cube `C_x × C_y`:
+  - `cl(p₀, 0)` and `cl(p₀, q₀)` lie below the smallest `p`-move;
+  - `cl(q₀, 0)` and `cl(p₀, q₀)` lie below the smallest `q`-move.
+  That is §192's regime (i) in each coordinate.
+- In `H` the other pair is a double root, so its pole cancels. The surviving poles are `ϖ^{−1}`, `ϖ^{−2}` (three of them: the single's chord to `2·0 + 1` and the two cross chords to `2p + 2q + 1`) and `ϖ^{−4cl(p,0)}`. So the lowest digit costs **`2S − 1` if the single is a midpoint (`cl(p₀, 0) = S/2`), else `S`**, and higher digits cost `S`. This is §188's two-pair spectrum `{S, 2S − 1}`, derived.
+- **The product cube law**: the sum over `C_x × C_y` lies at exactly `e + Σ f`. For mixed `p`–`q` sets `T` only the cross factors survive the multiplicative Möbius inversion, so `K_T(R°)` is a fourth power of linear-factor cross-ratios. Its order beats `Σ f` by §192's covering count, since `4cl(p₀, q₀)` is at most half of every move.
+
+**The cross-ratio** `[P]` (claim 3). On a square with one `p`-move and one `q`-move,
+
+`ord(K − 1) = min(4S_x + 4S_y − 8cl(p₀, q₀),  S_x + S_y + 4Q − 2cl(p₀, q₀))`.
+
+- The first term is the fourth power of the cross chords. The second is the `n`-shifted partner of `2p + 2q + 1`, which matters only at the top digit.
+- The margin over `f_x + f_y` is at least `2`.
+- `[T]` for claims 2–3: every tied product cube at `128` (asserted: `547` ordered cubes up to `3 × 2`, `166` squares with the minimum attained) and at `256` (scratch `twovar2.py`: `6402` ordered cubes up to `4 × 3`), all exact.
+
+**Cheapest tie sets are products** `[T]` / `[P]` (claim 4). Among the openings of any set of pairs, the cheapest ones form a complete bipartite graph `A × B`.
+- **Reduction** `[P]`. Restricting a cheapest tie set to three or four of its pairs gives the cheapest tie set of those pairs whenever it keeps an edge. Suppose every such 4-vertex restriction is `K₂`, `P₃`, `K_{1,3}` or `C₄`, and no three pairs give a triangle. Then the graph has no triangle, no induced `P₄` and no `2K₂`, so it is complete bipartite plus isolated vertices.
+- **Census** `[T]`.
+  - Three pairs never tie as a triangle.
+  - The 4-pair tie shapes are exactly `K₂, P₃, K_{1,3}, C₄`, at `128` and `256` over all subsets of classes. `C₄` is §188's square.
+  - All 5-pair sets at `128` are complete bipartite.
+  - In scratch: the 4-pair census at `512`, and `20 000` random sets for each of `5–8` pairs at `256` and `512`. All complete bipartite, with sides up to `4 × 4`.
+- For every level this is a sign question for linear forms in at most four powers of two, so it stabilises once the exponent gaps exceed a few units `[D]`. The census through `512` covers gaps up to `6`.
+
+**What this gives** `[D]`.
+- A cheapest tie set of two-pair openings is `A × B`. By claim 2 each side lies in one ball with respect to the single and the other side. With §190's moment formula in each coordinate and the product cube law, it lands at
+  `e + min{Σ_{S_A} f : m_{S_A}(A) odd} + min{Σ_{S_B} f : m_{S_B}(B) odd}`,
+  since the moments of a product factor. Each minimum is below `Σ_s (2^{s+3} − 4)` ticks `< n`, so the orientation-free tie depth of two-pair openings is below `2n` for every `N`.
+- With §§190–193 the orientation-free part of (ET) is reduced to two statements:
+  - equal-cost odd moments, never seen;
+  - the census and level-set-shape statements (§190's addendum, claim 4 here) written as proofs for all levels.
+- The orientation-dependent part (W) is separate (M23, §194).
+
+The prize is not proved.
+
+## 196. The moment formula is a theorem for one- and two-pair openings: every level set is one ball or two dipole balls, the cheapest two-pair ties are explicit products, and digit costs are injective on subsets, so every tie set lands at its unique cheapest odd moment `[P]` / `[T]` / `[D]` harness `o026ng`
+
+**Where this sits.** §190 (addendum, claims 5–6) gave the moment formula: a tie set `T` lands at `e + min{Σ_{s∈S} f_s : m_S(T) odd}`. It is exact given three inputs:
+- the cube law (now §§192–193, 195);
+- the shape of the level sets;
+- the uniqueness of the minimum, which was "never seen to fail".
+
+This section proves the last two for all levels. With it, the orientation-free part of (ET) holds for one- and two-pair openings in the square-wave model.
+
+**The picture** `[D]`. A position's energy is set by where it attaches to the binary tree of the singles. A binary tree has no equidistant triple, so the attachment points fall into four regions. Their energies are sums of distinct powers of two, so they never coincide. Only the two symmetric leaves of the closest pair share an energy, and they form the dipole. The costs of the digits are nearly powers of two, so every subset of digits has its own cost and nothing can cancel.
+
+**One-pair level sets** `[P]` (claim 1). Let `c₁, c₂` be the closest singles (closeness `α`) and `c₃` the third (closeness `β < α` to both). A position `x` lies in exactly one region, with sum of closenesses:
+
+| region | where | value |
+|---|---|---|
+| R4 | off the root, `cl = δ < β` to all | `3δ` |
+| R3 | near `c₃`, `cl(x, c₃) = γ > β` | `2β + γ` |
+| R2 | `cl(x, c₃) = β`, `cl(x, c₁) = cl(x, c₂) = ε < α` | `β + 2ε` |
+| R1 | near `c₁` or `c₂`, at `ζ > α` | `β + α + ζ` |
+
+No two regions or parameters share a value:
+- R3 = R2 needs `γ = 2ε − β`, which is not a power of two;
+- R2 = R1 needs `ζ = 2ε − α ≤ 0`;
+- R3 = R1 needs `β + γ = α + ζ`, impossible since two distinct powers of two have one binary sum;
+- R4 is `< 1.5β`, below the rest.
+
+So **every level set is one ball (R2, R3, R4) or two balls swapped by the dipole `c₁ ↔ c₂` (R1)**. The dipole move has valuation `log α`, below the ball digits. This is §190's observed shape, proved, and the R1 pair is §193's regime (ii) with `S = α`, `D′ = ζ` and `c₃` the third single.
+- A move by `d = α·odd` has the same polar part `ε_d^{−1} = π^{−α} + O(1)` as a move by `α`, so §193's increments apply to the translate.
+- `[T]`: all triples through `0` at `128`, `256` and `512` (scratch: also `1024`, `85 464` level sets).
+
+**Two-pair cheapest tie sets** `[P]` (claim 2). Write `c(x) = cl(0, x)`. Then `e(x, y) = 2c(x) + 2c(y) + 4cl(x, y)`, where `cl(x, y) = min(c(x), c(y))` if `c(x) ≠ c(y)`, and `≥ 2c` if they are equal. For a pair set with closeness classes `c_min < c′ < …`, the cheapest openings are exactly one of:
+- **(a)** `V_{c′} × V_{c_min}`, with value `2c′ + 6c_min`;
+- **(b)** the class `V_{c_min}` split at its first differing bit (closeness `cl_min`), with value `4c_min + 4cl_min`.
+
+Every other opening is strictly dearer, and (a) and (b) never tie, because `c′ = 2cl_min − c_min` is not a power of two. Both are complete bipartite, and each side is a ball. This proves §195 claim 4 for all levels, without the census.
+- `[T]`: all sets of `2–6` pairs at `128`, and `5000` random sets per size `2–8` at `256` (and at `512` in scratch `shapes.py`).
+
+**Injective costs** `[P]` (claim 3).
+- In a ball the digit costs are `f_low ∈ {S, 2S − 1, 2S − 2cl}` (`cl < S/2`) at the lowest digit and `S` above it (§§192, 195). Sums containing `f_low` are `≢ 0 mod 2S`, and sums without it are `≡ 0`; each kind is binary.
+- With a dipole the costs are `f_d ∈ {S_d, 2S_d − 1}`, then `f₁ ∈ {S₁, 2S₁ − 2S_d}` with `S₁ ≥ 4S_d`, then `S` above (§193). The four residues of `{0, f_d, f₁, f_d + f₁}` mod `2S₁` are distinct.
+- So **distinct digit subsets have distinct costs**, and the cheapest odd moment is unique. Expanding `Σ_{y∈T} φ(y)` multiplicatively, a term carrying mixed differences `K_U` has the moment of `S ∪ ⋃U` and order above that set's cost (§188 claim 2). Hence the moment formula is exact: **`Σ_T φ` has order `e + min{cost(S) : m_S(T) odd}`**.
+
+**The formula on actual openings** `[T]` (claim 4), at `128`:
+- **One-pair:** every subset of every level set of every triple through `0`, with the increments measured, `34 548` subsets in all. The minimum is unique and the order matches. The level sets are balls in the digits above the region's closeness, or two balls joined by the dipole translate.
+- **Two-pair:** `3000` random pair sets. The cheapest set is `A × B` and lands at `e + min_A + min_B`.
+
+**What this gives** `[D]`.
+- In the square-wave model the orientation-free lead of every even tie of minimal openings is explicit. For one or two pairs (one or three singles, every `N`) it is `e + (unique cheapest odd moment)`, which is `< n` for one-pair and `< 2n` for two-pair openings (§190 claim 3). The proofs are complete except for the near-pair corrections, which §192 sketched.
+- Zero-pair openings (five singles) have a single opening and no tie.
+- What remains of the depth bound past `3n/4`:
+  - **(D) in the weak form:** the mixed terms (openings beyond the minimal ones, §§175, 181, 185) must not cancel the lead exactly at its landing order. A mixed term shallower than the landing only lowers the depth. This is the open piece in the char-2 model; proxigap-88 is studying its ties (O–M ties, §189).
+  - **The orientation-dependent part (W)** (M23, §194).
+  - **The octave transfer** to the true model.
+
+The prize is not proved.
 
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*

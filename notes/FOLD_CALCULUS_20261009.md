@@ -229,6 +229,10 @@ All of the following are the same statement, (R′), with `c` an absolute consta
 The technique has reduced the problem to this one statement and shown where it cannot be attacked by counting (§XII), where it lives
 (§VII, §IX), and which classical theorems have its shape (Ferrero–Washington for the content, one-variable Lang–Laurent for the order).
 
+`[X]` (2026-10-11, recorded from the framework note's §178 addendum): an absolute constant `c` is refuted. The excess grows linearly in the
+level: dilation towers reach `3n/4 − 8` at `256` (mod-fold note M5), and the maxima are `2n − 16` at `64` and `n + 16` at `128` (framework
+§§121, 131). The statement the chain can reach has the shape `excess ≤ αn + c` (framework §108, §166, §178).
+
 ## XIII-bis. The missing theorem in words, using the smooth-domain properties `[C]`
 
 **The setting in the smooth domain.** A configuration is given at every horizon at once: points on the circle with compatible angles under

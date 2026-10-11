@@ -71,7 +71,8 @@ hook-plus-domino. The skeleton (the peer's characteristic-`2` lane, §154) is th
 
 since `ν_i − ν_j = η_i − η_j`. Checked as a polynomial identity for `N = 5, 7, 9`. For `N = 7` the constant `N² − 1 = 48` is four turns deep. To
 leading order, then, **the first Pell coordinate is the 2-adic Cauchy–Schwarz defect of the distances to the hole**: a sum over pairs of
-squared chords over hole factors, each term of depth `2^{v₂(k_i − k_j) + 1}`, twice the pair energy.
+squared chords over hole factors, each term of depth [X] `2^{v₂(k_i − k_j) + 1}` → `2^{v₂(k_i − k_j) + 1} + 2N` (review, M20: the hole factors
+add a common `2N`), twice the pair energy.
 - *The tier law is not enough* `[T]` (scratch `pairtier.py`, `300` random seven-point configurations at `64`). The first odd pair tier predicts
   the depth on `187` of them. On the other `113` the actual depth is shallower by `8` to `40`: the even tiers do not cancel cleanly and leave a
   carry, e.g. `[53, 45, 57, 5, 41, 77, 21]` at `24 < 32` and `[21, 65, 93, 89, 45, 49, 117]` at `24 < 64`.
@@ -86,7 +87,8 @@ squared chords over hole factors, each term of depth `2^{v₂(k_i − k_j) + 1}`
   (`excT = 52`) with `ρ = 16`. `[113, 97, 81, 9, 25, 57, 53]` is square-class (`excT = 68`) with `ρ = −8`, the escaped residue `s(s + 1)⁵`. So the
   Hensel bound of the ramified class does not transfer to `ρ` (lemma (U)), and the square class is not where rotation zeros live.
 - (c) *Small-level rigidity.* At level `64` every sampled set without a quarter-turn pair (`36` of `400`) has (tie offset, `excT`) = `(12, 4)`, and the
-  square class occurs only with exactly two pairs (`12` of `144`). At `128` this breaks: without a quarter-turn pair `excT` reaches `68` and the
+  square class occurs only with exactly two pairs (`12` of `144`). [X] (review, M20: a sample statement; M2's exhaustive census has `4`
+  three-pair square-class sets at lift `0`, the §110 orbit.) At `128` this breaks: without a quarter-turn pair `excT` reaches `68` and the
   tie offset ranges over `[−28, 32]`, and no square class appears in `150` samples (`excT ≤ 92 < n − 4`).
 
 **Reading** `[D]`.
@@ -124,7 +126,8 @@ The certificate is an imaginary part and the anti-certificate a cross term. Chec
 two-channel split of §85 and the tangent addition of §48, now written through `κ` instead of `σ`.)
 
 **Depths, and the square class as reality** `[P]`/`[T]` (claim 2). The two halves of a Pell coordinate tie and cancel by one fold-plane digit,
-so `v(Q^{(1)}) = v(Q) − 2` and `v(Π) = w − 4`. Hence
+so `v(Q^{(1)}) = v(Q) − 2` and `v(Π) = w − 4` (tag corrected to [T] for this depth relation, asserted on `13` named rows in `o026kv`;
+review M20). Hence
 
 `excT = v(Π − κΠ) − v(Π) − 4`,   square class `⟺ v(Π − κΠ) ≥ v(Π) + n`.
 
@@ -152,13 +155,14 @@ number from `1`**.
 - The square class is rare: `4` and `2` of `300`.
 - The no-octagon square rows have tie offset `−60 = −(n/2 − 4)`, as at `64`. At that offset, pairs offset by `v₂ = 2` sit exactly at
   `excT = n − 12 = 116` (`7` of `7`), as at `64`. With `v₂ ≥ 3` the class can be square (`124`, `132`) but need not be (`108`).
-- The largest `excT` seen is `140 = n + 12` (an octagon, floor excess `144 = n + 16`).
+- The largest `excT` seen is `140 = n + 12` (an octagon, floor excess `144 = n + 16`). [X] (review, M20: superseded by M3 claim 4, `148 = n + 20`
+  at `128`.)
 
 **A negative** `[T]` (claim 5). *The square class is not torsion approximation.* One might expect each Pell coordinate's harmonic ratio
 `Q^{(3)}/Q^{(1)}` (a unimodular number) to sit near a root of unity, with the two roots multiplying to `1`. For `[1, 5, 9, 17, 25, 49, 57]` (square,
 `excT = 68`) each ratio is only `24` ticks from the nearest root of unity of its coset, while the product is `72` ticks from `1`. The
 cancellation is between two non-torsion units, so Tate–Voloch-type statements about torsion points do not see it. The same holds across the
-`120` seeds of M1 (scratch `torsion64.py`: square-class rows with torsion depths `(24, 24)`).
+`120` seeds of M1 (scratch `torsion64.py`: square-class rows with torsion depths [X] `(24, 24)` → `(24, 24)`, `(40, 40)`, `(48, 48)`, `(56, 56)`, each below its row's `excT` (`60`–`76`), so the negative holds; review M20).
 
 **Reading** `[D]`.
 - *(ii) has a combinatorial answer at `64`.* The square class needs:
@@ -169,7 +173,8 @@ cancellation is between two non-torsion units, so Tate–Voloch-type statements 
   So the square class is the place where the configuration is closest to being invariant under the fold plane's involution, two octaves
   deep. The orientation bit is the half-turn bit of the sum tree, so the rule reads both of §125's trees.
 - *(iii) is small in the data.* Beyond the square threshold `n − 4` the excess over the tie climbs by at most `24` at `64` (`84 = n + 20`) and by
-  `16` in the `128` samples (`140 = n + 12`). The root approximation of §§49, 77 is a short tail, not a second turn.
+  `16` in the `128` samples (`140 = n + 12`). The root approximation of §§49, 77 is a short tail, not a second turn. [X] (review, M20:
+  superseded by M3 claim 4, `148 = n + 20` at `128`, and by M5, `excT = 308 = n + 52` at `256` on a dilation tower, growing with the level.)
 - *What a proof of (ii) would say.* "`κΠ/Π ≡ 1 mod 2` forces two quarter-turn pairs" is a statement about `Π` modulo one turn. That is the
   length-`2` Witt vector of the Pell coordinates: one turn above the characteristic-`2` model of the peer lane (§154), where `η = ξ` and the
   certificate model vanishes. The natural next step is to compute `Π mod 2Π` from the hook Schur functions of M1 and show that the reality
@@ -225,7 +230,9 @@ measured against Pell coordinates that stay shallow.
 - `v₂ = 3` splits between `108 = n − 20` (`7`) and the square class (`132, 140`; `4`);
 - `v₂ = 2` sits at `n − 12` (M2).
 
-So the level-`64` rule "`v₂ = 3`" is "`v₂ = log₂(n/8)`": an interlacing of the two pairs at an eighth of the half-clock. The largest `excT`
+So the level-`64` rule "`v₂ = 3`" is "`v₂ = log₂(n/8)`": an interlacing of the two pairs at an eighth of the half-clock. [X] (review, M20:
+overgeneralised; at `128`, rows with `v₂ = 3` also reach the square class (`132`, `140`; `4` of `11`), and M10 claim 3 states the `128` rule
+as split digit `s ≥ 3`; `v₂ = log₂(n/8)` was square on `9` of `9` sampled rows only.) The largest `excT`
 seen is `148 = n + 20`, equal to the level-`64` maximum `84 = n + 20`.
 
 **Family maxima live in the square class** `[T]` (claim 5; scratch `census64.py`). At level `64` (lift `0`) the largest floor excess of each family
@@ -260,7 +267,7 @@ triangle is the product of the two Pell coordinates, so it inherits an exact law
 inherits the certificate's dilation law, which has exceptions. So in the fold plane the dilation is rigid on the hypotenuse, and every
 exception sits in the angle. `[D]`
 
-**The Pell coordinates dilate by their full degree** `[T]` (claim 1; scratch `dilpell.py`, `250` random lift-`0` class sets, `64 → 128`).
+**The Pell coordinates dilate by their full degree** `[T]` (claim 1; scratch `dilpell.py`, `250` random lift-`0` class sets, `64 → 128`; review M20: the sample's random seed was not recorded, and seed `1` gives the same laws with `24` `q₁` exceptions and the certificate law on `234` of `250`).
 - `v(q̃₂) ↦ 2v(q̃₂) − (2N + 4)` on all `250`.
 - `v(q₁) ↦ 2v(q₁) − 2N` on all `220` tie cases. The exceptions, `2v(q₁) − (2N − 4)` (two escaped zeros), occur only without a tie (`excT = 0`,
   `19` of `30`).
@@ -279,7 +286,7 @@ and `2` at `−4N − 48`. Off those, `excT ↦ 2·excT + 4`.
 
 The square class does not double. Named rows (level `64 → 128`, (tie offset, `excT`)):
 - *The octagon square rows leave the square class:* `(4, 68)` and `(4, 60)` both go to `(4, 92)`, and `92 < 128 − 4`.
-- *The three-pair orbit collapses:* `(28, 84) → (52, 44)`, certificate law `−156`, floor excess `112 → 96` instead of `224`.
+- *The three-pair orbit collapses:* `(28, 84) → (52, 44)`, certificate law `−156` (that is `−4N − 128` in claim 2's notation; review M20), floor excess `112 → 96` instead of `224`.
 - *The no-octagon square class carries over:* `(−28, 68) → (−60, 148)`, with `148 = n + 20` the largest `excT` seen at `128`, and
   `(−28, 76) → (−60, 140)`.
 - *The ramified maximum moves down a step:* `(−28, 52) → (−60, 108)`, the `n − 20` of M3's `v₂ = 3` rows.
@@ -290,11 +297,13 @@ The square class does not double. Named rows (level `64 → 128`, (tie offset, `
   at the seed's birth level, where the newborn two-pair configurations of `n − 12` (M2) and the no-octagon square class of `n + 4`, `n + 12`
   appear.
 - *The deepest accidents are level-local.* The octagon's square class and the §110 orbit do not survive dilation. What survives is the
-  no-octagon square class, whose `excT` grows by at most `2·excT + 12` and stays at `n + 20` at both levels.
+  no-octagon square class, whose `excT` grows by at most `2·excT + 12` and stays at [X] `n + 20` at both levels → `n + 12` at `64` (`76`; `84 = n + 20` is the
+  three-pair orbit) and `n + 20` at `128` (review, M20).
 
   So a uniform statement plausibly needs only the newborn seeds at each level plus the one dilating square family. The census pattern says
   that family's `excT − n` is `+4, +12` at birth and `+20` after one dilation. Whether it keeps growing along a dilation tower is the decisive
-  question for (iii) and the next computation (level `256` on the tower of `[1, 5, 9, 17, 25, 49, 57]`). `[C]`
+  question for (iii) and the next computation (level `256` on the tower of `[1, 5, 9, 17, 25, 49, 57]`). `[C]` (Answered in M5: it keeps growing,
+  `excT = 5n/4 − 12`; review M20.)
 
 The prize is not proved.
 
@@ -309,7 +318,8 @@ tower of `[1, 5, 9, 17, 25, 49, 57]` (`k ↦ 2k − 1` per level), (tie offset, 
 
 that is, tie offset `−(n/2 − 4)`, `excT = 5n/4 − 12`, floor excess `3n/4 − 8`. At each step the certificate gains `8` ticks over its dilation
 law (`excT ↦ 2·excT + 12`), so the excess over the tie is linear with slope `5/4`. **Bound (iii) is not "one turn plus a constant"; it is linear
-in the level, like every other piece.** `[X]` on M3's reading that the second-order form never cancels by more than `24` ticks. The floor
+in the level, like every other piece.** (tag corrected to [T] for the refutation of `excT ≤ n + 20` at `256` and [C] for the
+linear law beyond `256`, one tower at three levels; review M20) `[X]` on M3's reading that the second-order form never cancels by more than `24` ticks. The floor
 excess `3n/4 − 8` is the framework's `3n/4` seven-point family (§§103, 146) seen in the fold plane.
 - The other no-octagon square row, `[1, 5, 13, 21, 29, 37, 45]`: `(−28, 76) → (−60, 140) → (−124, 284)`, generic doubling after birth.
 - The ramified-maximum row, `[1, 5, 9, 17, 33, 37, 53]`: `(−28, 52) → (−60, 108) → (−124, 220)`.
@@ -323,7 +333,9 @@ effect"). After one dilation the tower is generic and doubles. A generic tower d
 `(−20, 20) → (−44, 44) → (−92, 92)`, floor excess `0`.
 
 **What the towers say in the fold plane** `[D]`.
-- *Every seed tower reaches about `3n/4` over the floor at `256`* (`184`, `192`, `192`), whatever its birth.
+- *Every seed tower reaches about `3n/4` over the floor at `256`* (`184`, `192`, `192`), whatever its birth. [X] (review, M20: false by
+  claim 1's own towers: `[1, 5, 13, 21, 29, 37, 45]` reaches `160 = 5n/8` and `[1, 5, 9, 17, 33, 37, 53]` reaches `96 = 3n/8` at `256`; only the
+  three deepest towers reach about `3n/4`. The same holds for the section title.)
 - *The square class survives only on the no-octagon tower*, where the Pell tie stays at its minimum `−(n/2 − 4)` and the angle grows as
   `5n/4 − 12`. The two coordinates of the fold-plane split diverge linearly in opposite directions while their sum stays `3n/4 − 8`. So
   neither half can be bounded separately by anything better than a multiple of `n`. The right fold-plane statement of the core is a bound on
@@ -386,7 +398,8 @@ point of the pair moves the centre to the other bisector and flips the bit. M2's
   the same innermost layer (the hole label of class `1 mod 8`) and the old layers move one level out.
 
 So a dilated configuration is bottom-aligned, and a newborn is a configuration that uses both hole labels, both classes mod `8` (the seeds of
-§108). This is why M4's dilation laws are rigid: dilation adds no new information at the bottom, where the hole reads the polygon.
+§108). [X] (review, M20: conflates definitions; a newborn, a configuration with a quarter-turn pair (§108), needs both hole labels, but using
+both is not sufficient, since lifts do too, and seeds are a proper subclass of newborns.) This is why M4's dilation laws are rigid: dilation adds no new information at the bottom, where the hole reads the polygon.
 
 **The towers are half-angle depths** `[T]` (claim 5; data of M5). `v(2cos(π/2^j)) = n/2^{j−1}` for `j ≥ 2`. Along the no-octagon square tower:
 - tie offset `= −v(2cos π/4) + 4`;
@@ -394,8 +407,9 @@ So a dilated configuration is bottom-aligned, and a newborn is a configuration t
 - floor excess `= v(2cos π/4) + 2v(2cos π/16) − 8`.
 
 After healing, the octagon and orbit towers have floor excess `v(2cos π/4) + v(2cos π/8) = 3n/4`. Every quantity that scales is the depth of
-one of the special half-angle cosines of the configuration: the quarter-turn split `π/4`, the octagon `π/8`, the interlacing `π/16`. The
-constants `−12, −8, 0` are the only data that do not scale. Checked at `64, 128, 256`.
+one of the special half-angle cosines of the configuration: the quarter-turn split `π/4`, the octagon `π/8`, the interlacing `π/16` (tag
+corrected to [D] for this identification, review M20: the formulas are linear fits through three levels, and any linear function of `n` is a
+combination of `n/2, n/4, n/8`; the fits stay [T]). The constants `−12, −8, 0` are the only data that do not scale. Checked at `64, 128, 256`.
 
 **The binary ladder** `[T]` (scratch `ladder.py`, level `128`). Split one centre `y` by `π/4, π/8, π/16` at a fixed five-point rest. In most rows
 `v(G₇) = v(G₅(rest)) + 8`, the value of `−h²G₅(rest)` (§116). Every binary split acts on the certificate like an antipodal pair to leading
@@ -550,7 +564,7 @@ element of the square's symmetry group (§96) that the fold plane refuses as an 
   `z = (i·pq(c + d) + cd(p + q))/(pq + cd)`.
 - *How nearly parallel the two edges are* is read 2-adically on the sum tree: `v(pq + cd) = 2^{v₂(k_c + k_d − k_p − k_q + n)}`.
 
-**Examples** `[T]` (claim 3; level `64`, floating point). The central figure of the `28`-vertex Klein hull is:
+**Examples** `[T]` (claim 3; level `64`, floating point; tag corrected to [M], floating point, review M20). The central figure of the `28`-vertex Klein hull is:
 - a `36`-gon for a generic set;
 - a `16`-gon for the square-class seed `[1, 5, 9, 17, 25, 49, 57]`;
 - a `24`-gon for the octagon set.
@@ -609,7 +623,8 @@ offset is a function of the word in most cells (for `s = 2` the offsets `−4, �
 
 **Level `128`** `[T]` (claim 3; scratch samples `two128v.py`, `oct128.py`).
 - *The no-octagon rule generalises* to "full tiles split at digit `s ≥ 3`, both digit-`5` siblings half, last point outside the split
-  subtree". All `15` sampled sets of that shape are square (offset `−(n/2 − 4)`), covering `15` of the `16` sampled no-octagon square rows.
+  subtree". All `15` sampled sets of that shape are square (offset `−(n/2 − 4)`), covering `15` of the `16` sampled no-octagon square rows (tag corrected
+  to [M], a sample, review M20).
 - *The exception* is `[113, 177, 129, 193, 105, 77, 197]` (split digit `4`, offset `+4`, `excT = 132`). It carries the level-`64` octagon family's
   tile pattern without an octagon.
 - *The octagon carry rule* is claimed at level `64`, lift `0` only. With random lifts at `128` it is not even necessary, and the lift-dependent
@@ -649,7 +664,9 @@ Checked against brute force on all `11,440` seven-point sets at level `64` (scra
 
 **The cross term is a carry** `[P]` (claim 2). `j_l·j_r = ((j_l + j_r)² − j_l² − j_r²)/2`, and `j_l j_r mod 2` is the AND of the two counts' lowest
 bits: the carry bit of adding the children's counts. So **the energy is the sum over the tree of the carries of the counts, each placed at its
-split digit `2^s`**. The floor is a carry count, which is why it is called the energy and why it is additive over the tree (the laminar form
+split digit `2^s`**. [X] (review, M20: false; `j_l·j_r` is the number of cross pairs, not a carry count: `j = 1`, `m − j = 4` gives `4` with no
+carry in `1 + 4`. Only `j_l j_r mod 2 =` AND of the low bits holds; the next sentence and the title's "the cross term is the carry of the
+counts" fall with it.) The floor is a carry count, which is why it is called the energy and why it is additive over the tree (the laminar form
 of §152).
 
 **The parity law is the root bit** `[T]` (claim 3). On all `11,440` sets at level `64` (lift `0`), floor excess `0 ⟺ N(root, 5)` odd: `3,584` odd, all
@@ -725,11 +742,13 @@ characteristic-`2` parallelogram identity of boxcar widths, with no carry; the v
   stay even.
   - When the climb is decided by the counts alone, the accident is a *tree accident*: shallow (`≤ 32` at level `64`), lift-free, and
     computable.
-  - When two full tiles sit in a top quad, the counts stay even too long and the next digit of the units takes over. That is a *digit
-    accident*: the deep ones, the square class, the lift dependence.
+  - When two full tiles sit in a top quad, the counts stay even too long and the next digit of the units takes over. [X] (review, M20:
+    see M13; the skeleton of a digit accident is a carry-free parallelogram identity, §164, and only the lift part `u` is a second-layer
+    quantity.) That is a *digit accident*: the deep ones, the square class, the lift dependence.
 - *What a proof needs.* The tree accidents are a finite combinatorial statement about counts on a binary tree; their bound is the bound
   on the first odd tier. The digit accidents need one more digit: the units of the cross chords between two full tiles of a top quad. That is
-  a two-digit window above the split, M10's carry, and lemmas (S) and (U) concentrate entirely there at level `64`. `[C]`
+  a two-digit window above the split, M10's carry, and lemmas (S) and (U) concentrate entirely there at level `64`. `[C]` [X] (review, M20: same reason; at the top quads (S) is
+  carry-free, §§164, 175.)
 
 The prize is not proved.
 
@@ -742,7 +761,9 @@ bitmask whose digits give the depth. The guess holds, in the right coordinates.*
 
 **The coordinates** `[P]`. Raw digits of the exponents are not Galois-invariant, and their column parities decide nothing (checked: every
 parity cell of the raw digits `2…5` mixes depths). The digits of a *difference* `k − c` above its 2-adic valuation are invariant under `k ↦ ak`
-(`a ≡ 1 mod 4`). So the bits are read in the frame of the top quad: relative digits `j` of `k − c`, `c` a canonical point of the quad.
+(`a ≡ 1 mod 4`). [X] (review, M20: false as stated; `a = 1 + 4t` adds `4t(k − c)`, of valuation `≥ v + 2`, so only the digits at positions
+`≤ v + 1` are invariant, and the digit pattern above `v` changes in `256` of `480` (difference, multiplier) pairs at `64`. The rules below are
+invariant in combination: digit `3`; `P₄` over two free points at residue `4` (both flip); `d₄(8)`; `d₄(12) ⊕ digit 2 of c₀` (both flip).) So the bits are read in the frame of the top quad: relative digits `j` of `k − c`, `c` a canonical point of the quad.
 
 **The rules** `[T]` (claims 1, 2; level `64`, lift `0`, all `896` two-pair digit accidents, no exception; scratch `colpar*.py`). Write `P_j` for the
 XOR over a set of points of relative digit `j`, and `d₄(r)` for relative digit `4` of the free point at relative residue `r mod 16`.
@@ -758,7 +779,8 @@ XOR over a set of points of relative digit `j`, and `d₄(r)` for relative digit
 | `(4, 8, 12)` | `48` if `d₄(8) = 1`, else `64 + 8·(d₄(12) ⊕ digit 2 of c₀)` |
 
 - Octagon sets with skeleton `32` have `fe = 32`; no bit enters. The three-pair orbit sets (`32`, `fe` up to `112`) depend on the lifts
-  (§§110, 131) and are not covered.
+  (§§110, 131) and are not covered. [X] (review, M20: these `32` are the three-pair octagon sets with skeleton `44` and `fe ≥ 56` at lift `0`;
+  only `8` of them belong to the §110 orbit of `16` class sets, the rest to three other Galois families, M19.)
 
 **The bits set the lift part** `[T]`. Within each family the skeleton is constant (`36`, `44`), so the rules are rules for `u = fe − skeleton`, the
 lift part of lemma (U):
@@ -770,7 +792,8 @@ pairs, is a bitmask law.** The bound `u ≤ 4 + n` is far from tight there: `u �
 
 **Correction to M12** `[X]`. M12's reading said the top-quad skeleton is "cut short by the second digit of the cross units". The characteristic-`2`
 lane (§164, `31a4c010`) shows no carry is involved at the skeleton: the cut is an exact parallelogram identity among the boxcar widths, with
-skeleton `∈ {2Q, 3Q − 1, 3Q − 2d₁}` (`32, 44, 36` at `64`). The `C(n/2, n/4)` carry sits one digit further and, by §165, the committee sum never
+skeleton `∈ {2Q, 3Q − 1, 3Q − 2d₁}` ([X] `32, 44, 36` at `64` → `32, 44` at `64`, the row `3Q − 2d₁` being empty there; `36` is the cousin
+skeleton of §172's two-pair formula, `base + 2S − 1` with `S = Q/2`; review M20). The `C(n/2, n/4)` carry sits one digit further and, by §165, the committee sum never
 reaches it. So the digit accidents split into two parts:
 - a skeleton fixed by that identity, constant within a family;
 - a lift part `u` fixed by the bitmasks above.
@@ -825,13 +848,15 @@ The root's parity bit is the parity law. Checked against the tree recursion on `
 ```
 
 **The second layer is Walsh** `[P]`/`[T]` (claim 3). For a frame point `c` and a digit `j`, put `W_j(c) = Σ_k (−1)^{digit j of (k − c)}`, a Walsh–Hadamard
-(square-wave) coefficient of the occupancy row.
+(square-wave) coefficient of the occupancy row. [X] (review, M20: digit `j` of `k − c` carries borrows from the lower digits, so `W_j(c)` is the
+correlation with a square wave of phase `c`, a Walsh–Hadamard output only of the row translated by `c`; `W₈` below means `W₃`, not the
+square-wave order `W`.)
 - *First layer.* With seven points `W_j(c)` is odd: its first binary digit is the parity of `|S|`, the same for every configuration.
 - *Second layer.* M13's bit is its second digit, `P_j(c) = ((7 − W_j(c))/2) mod 2`. The cousin top quads' law `fe = 48 − 8P₃` reads:
   `W₈(c) ≡ 3 mod 4 ⟹ fe = 48`, `W₈(c) ≡ 1 mod 4 ⟹ fe = 40` (`512` of `512`).
 
 The Walsh–Hadamard transform is the integer XOR-butterfly on the same row, so **the depth bit of a digit accident is a second-layer output of the
-second automaton**. This is §45's "one layer sees only pairing, the automaton needs two layers to see a rotation", now on the configuration:
+second automaton**. [X] (review, M20: of the butterfly on the row translated by the frame point `c`, which depends on the configuration.) This is §45's "one layer sees only pairing, the automaton needs two layers to see a rotation", now on the configuration:
 the lift part `u` is the rotation, and it lives in the second layer.
 
 **Reading** `[D]`.
@@ -860,12 +885,14 @@ configuration?*
 
 **All of them, at level `64`** `[T]` (claim 1; scratch `predictor.py`, exhaustive over the `11,440` lift-`0` class sets; the harness re-checks `300`
 random sets against the certificate). The floor excess of every configuration is produced without computing a certificate, a Pell
-coordinate or a skeleton: only the tile tree, its counts, and a handful of relative digits.
+coordinate or a skeleton: only the tile tree, its counts, and a handful of relative digits. [X] (review, M20: every lift-`0` class set,
+`11,440` of them, not every configuration; the other lifts are in M18, M19.)
 1. **Is there an accident?** The tree adder's root bit (M11): `fe = 0` iff the number of cheapest committees is odd.
 2. **Tree accidents:** `fe` = the first odd tier of the tree's generating function (M12).
 3. **Cousin top quads:** `fe = 48 − 8P₃` (M13).
 4. **Octagon top quads with two pairs:** M13's bitmasks on the three free-residue shapes; otherwise `fe = 32`.
-5. **Octagon top quads with three pairs (the §110 orbit family).** The skeleton is `44` iff the free point sits at relative residue `8 mod 16` and
+5. **Octagon top quads with three pairs (the §110 orbit family).** [X] (review, M20: not one orbit; the §110 orbit is `16` class sets, beside three
+   other skeleton-`44` families and eleven skeleton-`32` families, M19.) The skeleton is `44` iff the free point sits at relative residue `8 mod 16` and
    the third pair at `4` or `12 mod 16`; otherwise `fe = 32`. On skeleton `44` a cascade reads one bit per step and stops at the first `0`:
 
 | step | condition (relative digits in the octagon's frame, base `c₀`) | `fe` | sets |
@@ -878,7 +905,8 @@ coordinate or a skeleton: only the tile tree, its counts, and a handful of relat
 | 6 | one more bit (digit `3` of `c₀` fits; one example each) | `104 / 112` | `1, 1` |
 
 Each step halves the population: **the deepest accidents at level `64` are a carry running through a string of ones in the configuration's
-relative digits**, the excess climbing by a byte or two per digit. `11,438` of `11,440` follow from the rules; the last two use the fitted bit.
+relative digits**, the excess climbing by a byte or two per digit. `11,438` of `11,440` follow from the rules; the last two use the fitted bit
+(tag corrected to [C] for step 6, fitted on its own two examples, review M20).
 
 **Whose are they?** `[D]`/`[T]`
 - *The 2-adic accidents belong to the configuration.* Everything above is read off the configuration's binary digits: its tile word, its
@@ -934,7 +962,8 @@ cyclotomic arithmetic.
 This is the characteristic-`2` model of the peer lane (§§154, 164) written as a digit rule. Its window of validity is the one stated there,
 `3n/4` above the floor, which contains every skeleton observed.
 
-**Everything earlier is a special case** `[P]` (claim 2).
+**Everything earlier is a special case** `[P]` (claim 2) (tag corrected to [D] for the second and third bullets, which describe rather than
+prove; the first bullet stays [P]; review M20).
 - *Is there an accident?* At `π⁰` every cheapest committee contributes `1` (all units are `1 mod π`). So the leading coefficient is the number
   of cheapest committees mod `2`, the root bit of M11 (the parity law).
 - *Tree accidents* (M12) are the cases where the first odd coefficient sits at an energy tier and only the lowest bit of every difference and
@@ -957,6 +986,942 @@ At level `64` its instances are the bitmask and cascade rules of M13 and M15. A 
   written relative to the clock `2n` (M15).
 - *What a proof of the core would need here.* A bound on the first odd coefficient of this binary convolution, uniform in `n` and `N`, together
   with the same for its mod-`4` layer. The tree's count already bounds where the leading coefficient can vanish (M11). The unit digits move the
-  first odd coefficient by at most the depth of the highest sub-bitmask that can pair up, the `3n/4 − 4` of the octagon family.
+  first odd coefficient by at most the depth of the highest sub-bitmask that can pair up, the `3n/4 − 4` of the octagon family (tag
+  corrected to [C], review M20).
+
+The prize is not proved.
+
+---
+
+## M17. Where the lift part lives: the committee expansion carries the whole depth, the five-point units are not phases, and lifts are invisible in characteristic 2 `[T]` / `[P]` / `[D]` harness `o026ma`
+
+*Continuing M16 toward a general rule for the lift part `u`.*
+
+**The committee expansion carries everything** `[T]` (claim 1; scratch `committee_u.py`). With `X = Σ_S G₅(S)·w_S`, `w_S = ∏_{k∉S}(x_k^{−2} − x_k²)` (§58), `v(X) = v(G)` on all `240`
+tested certificates at level `64`: `60` class sets, half of them with floor excess `≥ 40`, each at lift `0` and three random lift patterns. The
+remainder `G − X` lies `96` to `208` ticks above the floor. So the whole excess (skeleton and lift part) is decided by the `21` committee terms
+(review M20: on the data; the spectator-weight form has a remainder only `≥ floor + n + 32`, which cannot carry an excess above `96`, and the
+orbit has `112`; the exact Pfaffian committee form, DISCUSSION §38.4, makes the statement an identity; the harness asserts `4` named rows).
+
+**The five-point units are not phases** `[T]` (claim 2; scratch `fivepoint_phase.py`). Each committee term is `G₅(S) = Vand(η_S)·2U_S` with `U_S` a unit (the
+five-point lemma). If `U_S` were a root of unity to within one turn, every committee would carry just an angle, and `u` would be a phase
+count. It is not: the best agreement of `G₅(S)` with `±2ζ^a·Vand(η_S)` over all `a` is `6` ticks beyond the leading term on `47` of `60` random
+five-point sets (`12, 14` or `28` on the rest).
+
+**Lifts are invisible in characteristic `2`** `[P]` (claim 3). A lift `x ↦ −x` multiplies by `(1 + π)^n = −1 ≡ 1 mod 2`. So M16's binary rule cannot see lifts
+at all: it computes the skeleton, which is lift-independent (a class-set invariant, §118). Lifts act only through the five-point units' digits
+below one turn: a lift moves `G₅` at relative depth `n − e*`, `e*` the point's deepest chord of odd multiplicity (§114). That is why `u` is a
+second-layer quantity:
+- `u ≡ 4 mod 8` on skeletons `≡ 4 mod 8` (§113);
+- `u ≤` [X] `n` → `n + 4` in all data (attained, `68`, on the §110 orbit, §162, M19; review M20);
+- it is visible only when a quarter- or eighth-turn chord makes `e*` large.
+
+**Where the general rule for `u` will come from** `[D]`. It needs the units' digits below one turn: the Witt-length-`2` normalisation of
+`H = G/2`. Equivalently, it needs the first-order Hilbert defect (§153 claim 4, `H` as a derivative of a cosine-only object along `x̄_j`). These are
+the peer lanes of §§158, 165 and 172. The latter reports a full two-pair seed formula, exact on all `76,440` seeds at level `128`, which should
+give M13's bitmasks their general frame. [X] (review, M20: §172's formula is for the skeleton only and leaves the lift part `u` open, M18.) Until then the lift part has exact rules only at level `64` (M13, M15) and the handedness cascade of
+§131.
+
+The prize is not proved.
+
+---
+
+## M18. The lift law of the two-pair top quads at every lift: cousins carry a fixed padding, octagons switch on a size `b ∈ {1, 2, 3}` with one handedness bit, `b` an XOR of three relative digits `[T]` / `[D]` harness `o026mb`
+
+*Continuing M17. The peer lane's closed skeleton formula for every two-pair seed (§172) left the lift part `u` open. Here it is closed at level
+`64`, for every lift, for the two-pair top quads, the only two-pair seeds whose excess depends on more than counting.*
+
+**The law** `[T]` (claims 1, 2). Relative digits are read in the frames of M13. `h` is the handedness, the XOR of the two quarter-turn pairs'
+orientation bits on the lifted exponents (§§125, 131); `u` is the floor excess minus the skeleton.
+- **Cousins** (`W = 40`, skeleton `36`): `u = 12 − 8P₃` at every lift. It is lift-independent: the alignment padding of §147, set by one column parity.
+- **Octagons** with two pairs (skeleton `44`): `u = 4 + 8·b(S)·[h = h*(S)]`:
+
+| free residues mod `16` from `c₀` | size `b` | active handedness `h*` |
+|---|---|---|
+| `(8, 12, 12)` | `1` | `¬P₄` |
+| `(4, 4, 8)` | `2` | `¬P₄` |
+| `(4, 8, 12)` | `2 + (d₄(8) ⊕ d₄(12) ⊕ digit 2 of c₀)` | `¬d₄(8)` |
+
+One handedness leaves the minimal padding `4`; the other adds `b` bytes. This is the peer's §131 cascade made explicit: the handedness bit
+switches the dependence on, and the size is an XOR of three relative digits. Moving to the active handedness from the other one shifts the
+octagon's orientation-`0` pair by an eighth turn, which flips relative digit `4`. That is why `d₄(8)` enters the size.
+
+Exact on all `128` lifts of each of the `56` Galois representatives (`7,168` certificates; scratch `u_lifts.py`) and on `400` random class sets
+with random lifts (scratch `u_law.py`). The harness re-checks seven representatives at all lifts.
+
+**Every two-pair seed at level `64`, at every lift** `[D]` (claim 3). Two-pair seeds without a top quad are lift-free with `u = 0` (§147: lift
+dependence needs an octagon at `64`; M12: tree accidents have no lift part). [X] (review, M20: incomplete; every two-pair seed off equality
+in the square-wave law has `u = 0` at every lift, §162 claim 2, which also covers the top quads below equality, the `256` two-pair octagons
+off skeleton `44` and the `W = 40` sets below equality; §147 does not give `u = 0`, since cousins have `u ≠ 0`.) So, with the closed skeleton formula of §172 (`skT` in its units, or
+M16's Lucas rule), the full floor excess of every two-pair seed at level `64` is a binary formula:
+
+`excess = 4·skT + u`,  `u = 0` ([X] no top quad → off equality, §162 claim 2; review M20), `12 − 8P₃` (cousins), `4 + 8b[h = h*]` (octagons).
+
+**Reading** `[D]`.
+- *What the lift does.* Of all seven-point accidents with two quarter-turn pairs, only the octagon's depends on the lifts. It does so through a
+  single bit, whether the two pairs turn the same way relative to the octagon's own orientation. The rest is fixed by the class set's digits.
+- *What remains.* The three-pair seeds (the §110 orbit family: M15's cascade at lift `0`; all lifts open), and the same laws at level `128` and
+  beyond, where §172 has the skeleton and the lift part is still measured only by samples.
+
+The prize is not proved.
+
+---
+
+## M19. The three-pair octagons at every lift: skeleton-32 sets are lift-free, the other skeleton-44 families obey the handedness law, and the §110 orbit is a cascade of lift bits `[T]` / `[D]` harness `o026md`
+
+*Continuing M18 to the last family of seven-point accidents at level `64`.*
+
+**The law** `[T]`. Notation as in M18: `h` is the handedness of the octagon's two quarter-turn pairs, and `u` the excess minus the skeleton.
+- **Skeleton `32`** (`176` class sets, `11` Galois families): `u = 0` at every lift. Checked on all `11` representatives at all `128` lifts; scratch `u_three.py`.
+- **Skeleton `44` outside the orbit** (`48` class sets, `3` Galois families): the two-pair handedness law of M18, `u = 4 + 8b[h = h*]`, with `b = 3, 1, 1` per
+  family and `h*` read off lift `0` (review M20: `b` and `h*` are fitted per family, not predicted by a digit rule as in M18;
+  `o026md` reads `h*` off lift `0`). Exact on all `6,144` certificates; scratch `u_three_all.py`.
+- **The §110 orbit** (`16` class sets, `[1, 13, 29, 33, 45, 53, 61]`). On the representative `u` is a cascade of lift bits, at all `128` lifts:
+
+| condition | `u` |
+|---|---|
+| `h ≠ h*` | `4` |
+| `h = h*`, `g = 0` (`g` = relative sign of the octagon's two pairs, lift(13) ⊕ lift(29)) | `36` |
+| `h = h*`, `g = 1`, octagon orientation `0` | `52` |
+| `h = h*`, `g = 1`, octagon orientation `1`, third pair orientation `0` / `1` | `68` / `60` |
+
+On the other `15` class sets of the orbit the cascade has the same shape, but no simple frame for `g` found so far transfers. The best, a
+choice of two octagon points and one orientation, reaches `1,408` of `2,048`; scratch `orbit_frame.py`. The orbit's frame is open.
+
+**Where this leaves the level-`64` lift part** `[D]`. With M13, M15 and M18, every seven-point accident at level `64` has its lift part written as a
+binary law, at every lift, except the frame of the orbit's cascade. [X] (review, M20: for the three non-orbit skeleton-`44` families the law has
+fitted per-family `b` and `h*`, and the orbit's cascade is established on one of its `16` class sets: binary laws with fitted constants.) The law is always one of:
+- `0` (tree accidents, three-pair skeleton-`32` sets);
+- a fixed padding (cousins);
+- a handedness bit switching on a size (octagons);
+- a cascade of lift bits (the orbit).
+
+The orbit is a single Galois orbit at its native level, and it heals under dilation (M5). It is the one place where a carry runs through
+several lift bits in a row, which is why it holds the excess-`112` maximum.
+
+The prize is not proved.
+
+---
+
+## M20. The audit of M1–M19, and where a lift acts: the fold law is the depth frame, a lift moves the certificate inside its content layer, the shallower lift of a point is its odd part one turn up, and the handedness law of the octagons is a lift-blind fiber norm `[P]` / `[T]` / `[X]` / `[D]` harness `o026mk`
+
+*A review lane re-read M1–M19 against the framework note and re-ran all `19` harnesses (all pass, about `73 s` in total). Its issues are
+applied inline above, marked "(review, M20)"; this section records what changed and adds the facts about lifts that the review turned up.*
+
+**The audit.** `28` issues, `8` of them false statements or missing retractions, each now marked `[X]` where it stands:
+- M11 claim 2: the cross term `2^s·j_l·j_r` counts cross pairs; it is not a carry (`1 + 4` has none, `j_l j_r = 4`). Only its parity is a bit operation.
+- M13: relative digits are Galois-invariant only at positions `≤ v + 1` (claim 4 below); the rules of M13 and M18 survive because they use
+  invariant combinations.
+- M13: the skeleton `36` is the cousins' value from §172's two-pair formula, not from §164's octagon formula (whose third row is empty at `64`).
+- M17: the lift part reaches `u = 68 = n + 4` on the §110 orbit, so "`u ≤ n` in all data" was wrong.
+- M5: only the three deepest seed towers reach about `3n/4` at `256`; the others reach `160 = 5n/8` and `96 = 3n/8` (claim 5).
+- M2: its reading "(iii) is small" is superseded by M3 claim 4 and M5.
+- M12: its `[X]` now covers the Reading and the `o026ln` docstring too. Only `u` is a second-layer quantity; the skeleton is carry-free (§164).
+- M19: for the three non-orbit families `b` and `h*` are fitted per family, unlike M18's digit formulas.
+
+Tags were corrected where a claim was sampled, fitted or read rather than proved (M1–M6, M9, M10, M14–M18), and
+docstring runtimes were remeasured. The scratch scripts behind the exhaustive claims are now archived in `notes/o026_scripts/mod_fold_20261011/`
+(`34` files and a README naming each claim, runtime and output file; data files are named with their regeneration commands). The archive adds
+`predictor_full_check.py`, which reruns M15's predictor on all `11,440` lift-`0` sets.
+
+**The fold law is the depth frame** `[P]` (claim 1; this is fold calculus §II and framework §105 claim 1, restated). With `π_i = 1 − ζ^{2^i}` and
+`B_k = ∏_{i ∈ bits(k)} π_i`, `v(B_k) = k`, so `B_0, …, B_{n−1}` is an integral basis. Every `X = Σ c_e ζ^e` is `Σ_k (−1)^{|k|} s_k B_k` with the
+exact fold sums `s_k = Σ_{e ⊇ k} c_e`, and `v(X) = min_k (k + n·v₂(s_k)) = n·m + j*` (content `m`, position `j*`). Multiplication in this basis is
+binary addition with the carry `π_i² = 2π_i − π_{i+1}`, i.e. `π_{i+1} = π_i(2 − π_i)`, the fold `(1 − y)(1 + y) = 1 − y²`.
+
+**Two readings of it, retracted** `[X]`. Both were stated in this lane's messages and never banked; they are recorded so they are not repeated.
+- *"The skeleton is the first `k` with `s_k(G)` odd, so M16 is exact."* `G` has content `3` or `4` on the orbit and `S₁` has content `2`; the
+  skeleton is a content event plus a carry (§118). M16 computes the characteristic-`2` model, which is exact below `3n/4` (§154 claim 1).
+- *"A lift changes every `s_k` by an even amount, so the skeleton is lift-invariant and `u` lives one 2-adic digit up."* The evenness is true,
+  but at content `3` an even change sits in the same layer (claim 2). Lift-invariance of the skeleton holds below `3n/4`, by characteristic-`2`
+  lift-blindness and the carry lemma; `u` is set inside the first turn above the floor, at relative depth `n − e*(a)` (§114).
+
+**Lifts act inside the content layer** `[T]` (claim 2). On the orbit's class set `(1, 5, 9, 17, 33, 37, 49)` at `64`, `v(G) = 228 = 3n + 36`
+and every fold sum is divisible by `8`. Lifting an octagon point (`1`, `17`, `33`, `49`) moves `G` at margin `0` (`v(G′ − G) = 228`) and
+deepens it to `260`, `260`, `292`, `276`. Lifting `5`, `9` or `37` moves it at `260`, `308`, `260` and leaves the depth at `228`. The maximal floor
+excess, `112 = 44 + 68`, is at the lift of `33`.
+
+**The odd-part lemma** `[P]` (claim 3). Split `G = E_a + O_a` into its parts even and odd in `x_a`. The lift of `a` gives `E_a − O_a`, so
+
+`G(L) − G(L ⊕ a) = 2O_a`,   `v(G(L)) + v(G(L ⊕ a)) = v(G(x_a)·G(−x_a))`.
+
+If the two lifts of `a` differ in depth, the shallower sits exactly at `n + v(O_a)`; the deeper is a further cancellation of `E_a` against `O_a`.
+The sum of the two depths is the depth of the *one-point fiber norm* `G(x_a)G(−x_a)`, a function of `x_a²`, i.e. of the folded point.
+
+**The handedness law is a lift-blind fiber norm** `[T]` (claim 3). On two-pair octagons at `64`:
+- for each pair point the fiber norm has the same depth for all `64` lifts of the other points (`u(L) + u(L ⊕ a) = 8 + 8b`);
+- each free point is inert (`u(L ⊕ a) = u(L)`).
+
+So M18's law says that flipping a pair point toggles between the two members of a fixed fiber, with `u = 4` at the shallow member. On the
+orbit only the lone point `9` is inert. No pair point has a lift-blind fiber norm: depth sums minus twice the minimum are `{32, 48, 56, 64}` on
+the octagon and `{0, 64, 96, 120}` on the third pair. So the orbit's cascade is the dependence of the pair points' fiber norms on the other
+lifts.
+
+**Two review facts, checked** `[P]` / `[T]` (claims 4–5).
+- For `a ≡ 1 mod 4` and `v = v₂(d)`, `a·d` agrees with `d` in the digits `≤ v + 1`; above, the pattern changes on `256` of `480` pairs at `64`.
+- The M5 towers at `256` have floor excess `184, 160, 96` (no octagon), `192, 192` (octagon, orbit) and `0` (generic).
+
+**Where (U) stands** `[D]`.
+- The proof chain, written link by link with statuses by the review lane, is folded into framework §178 (its assembly). There (U) is the one
+  link of this lane, `[T]` at `64` and `128` only.
+- At a seven-point birth, (S) and (U) give `excess ≤ (3n/4 − 4) + (n + 4) = 7n/4`, attained at `64` (`112` on the orbit).
+- The lemma above recasts (U). Since `u ≥ 0` at every lift (that is `[T]`, not proved; review, M23), `u(L) ≤ [v(G(x_a)G(−x_a)) − 2(floor + skeleton)] − u(L ⊕ a)` for every point `a`.
+  So `u ≤ n + 4` follows from `v(G(x_a)G(−x_a)) − 2(floor + skeleton) ≤ n + 8` for one pair point `a`, with the shallow member at
+  `u ≥ 4`. The orbit attains it (`72 − 4 = 68`) `[C]`.
+- The fiber norm is a function of the folded point, which is where the octave rule (§§177, 179) lives.
+
+The prize is not proved.
+
+---
+
+## M21. The lift part at a seed's birth: the committee expansion in the byte field, the alignment law, the lift-change lemma, the frame of the orbit, and the handedness law as a parity count at second order around the exact zero `[P]` / `[T]` / `[C]` harness `o026mn`
+
+*Three lanes worked on (U) in parallel (frame of the orbit; handedness through the expansion at the exact zero; the lift part in fold
+coordinates and in the exact committee form). This section banks what survived the review. Notation as in M18–M20: `u = fe − sk`, `h` the
+handedness of two quarter-turn pairs, `ρ = σ_{1+n/2}` the quarter turn, `τ = σ_{1+n}` the lift of every point, `C = ∏_t c(x_t)`.*
+
+**The committee expansion lives in the byte field** `[P]` (claim 1). Take the exact Pfaffian committee form (DISCUSSION 38.4),
+`G = Σ_S T_S`, `T_S = i^{N−5} G(S) ∏_{t∉S} c(x_t) ∏_{s∈S, t∉S} K(s, t)`. Every `T_S` is real, `τ`-invariant and `ρ`-odd:
+- `G(S)(ix) = −G(S)(x)` and `c(ix) = −c(x)`, with two outsiders;
+- `K(is, it) = K(s, t)` and `σK = −K` over `|S × S^c| = 10` cross pairs.
+
+So `T_S ∈ (ζ_n + ζ_n^{−1})·Q₂(ζ_{n/2})⁺`, and
+
+`G = C·Γ`,  `Γ = Σ_S Γ_S`,  `Γ_S = T_S/C ∈ Q₂(ζ_{n/2})⁺`,  `v(Γ_S) = n + E(S)`.
+
+The real subfield of `Q₂(ζ_{n/2})` has ramification index `n/8`, so its valuations lie in `8Z`; this is the **byte field** of §113. `C` is
+lift-invariant with `v(C) = 4N`. So at every lift the certificate is a fixed factor of depth `4N` times a committee sum in the byte field. The
+congruence `v(G) ≡ 4 mod 8` is §66's `4·odd` law, proved there by complex conjugation; what is new is that it holds term by term. Since the
+cross pairs between classes `1` and `5 mod 8` in a committee number `a(5 − a) ∈ {0, 4, 6}`, `E(S) ≡ 0 mod 8`, and **`fe ∈ 8Z` at every lift**.
+
+**The alignment law** `[P]` (claim 2). `S₁ ∈ Q₂(ζ_n)⁺` splits as `S₁⁺ + S₁⁻` into `ρ`-eigenparts, with `v(S₁⁺) ∈ 8Z` and `v(S₁⁻) ∈ 4 + 8Z`
+(`ρS₁ = Σ_S Vand(ξ_S)`, the same sum in the sine alphabet). Since `sk = v(S₁) − 20 − E_min` and `fe ∈ 8Z`:
+
+`u ≡ −sk mod 8`,  and  `u ≡ 4 mod 8 ⟺ sk ≡ 4 mod 8 ⟺ S₁ is led by S₁⁺`.
+
+`G` is `ρ`-odd. When the skeleton is carried by the `ρ`-even part it cannot reproduce it and sits at least half a byte away: §113's half-byte
+marker as an eigenspace statement. `[T]` stronger: `u = 0` at every lift whenever `sk ≡ 0 mod 8` (census below).
+
+**How a lift moves the depth** `[P]` (claim 3). Write `G′ = G − 2O_D` for a lift of the set `D` (M20).
+- *Trichotomy.* Either `v(2O_D) > v(G)` (nothing moves), or `<` (the depth drops to `v(2O_D)`), or `=`, a tie in `F₂` that deepens `G`. From a
+  lift of minimal depth over the lift cube the second case cannot occur.
+- *The lift-change lemma* (given §114; review M23: §114's step 2 applies a mod-`2` argument to `U = G₅/Vand`, which §59 shows is not a
+  polynomial, so that step is `[T]` and the lemma is `[P]` only given it). For every lift `L` and point `a`,
+
+  `v(G^L − G^{L⊕a}) ≥ 4N + 2n + min(E_min, min_{S∋a}(E(S) − ν_max(a; S)))`,  `ν_max(a; S) = max_{b∈S} 2^{v₂(k_a − k_b)}`.
+
+  Lifting `a` inverts the cross weights at `a` (`K^{−2} − 1` has valuation `2n − 2ν ≥ n`) and moves `G(S)` for `S ∋ a` by relative depth
+  `≥ n − ν_max(a; S)` (§114).
+- *Corollary.* No lift changes `fe` while `fe < n/2`, and lifting a point without a quarter-turn partner changes nothing while `fe < 3n/4`.
+
+`[T]`: no violation on `320,320` single-lift differences at `64` (equality on `76,800`) and on `4,480` at `128`. At `64` every increase under a single
+lift is a tie. Increases of `8`, `16`, `24` keep the turn count; increases of `32`–`64` raise it by one, all on the orbit. The turn count
+never changes by more than one.
+
+**The frame of the orbit** `[T]`, and `[P]` across the orbit (claim 4). Every class set of the §110 orbit is `c·S₀ mod 64` with
+`S₀ = (1, 5, 9, 17, 33, 37, 49)` and a unique `c ≡ 1 mod 4`. Intrinsically, `c ≡ 2t − L` is the mirror of the lone point `L` through the third
+pair. Roles:
+- the octagon is `c, 17c, 33c, 49c`, with pairs `A = {x_c, x_{33c}}` and `B = {x_{17c}, x_{49c}}`;
+- the third pair is `T = {x_{5c}, x_{37c}}`;
+- the lone point is `x_{9c}`.
+
+The Galois element `σ_{k_c^{−1}}` sends `x_c` to `ζ` and the configuration to `S₀` with six lift bits `λ_j`, which are Galois invariants.
+Then:
+
+| normal form | `u` |
+|---|---|
+| `λ₃₃ = λ₁₇ ⊕ λ₄₉` | `4` |
+| otherwise, `λ₁₇ = 1` | `36` |
+| otherwise, `λ₁₇ = 0`, `λ₃₃ = 0` | `52` |
+| otherwise, `λ₁₇ = 0`, `λ₃₃ = 1`, `λ₅ = λ₃₇` / `λ₅ ≠ λ₃₇` | `68` / `60` |
+
+- Exact on all `16 × 128 = 2,048` certificates, computed directly; the frame M19 tried reaches `1,376`.
+- Since `v` is Galois-invariant and the normal form is a Galois image, the law on one class set gives it on the orbit.
+- In leader words: `u = 4` iff `(x_{lead B}/x_{lead A})² = i`, i.e. the active handedness has the leaders an eighth turn apart in the negative
+  sense. The cascade then reads `γ = [x_{17c} = x_c^{17}]`, the leader of `A` and the leader of `T`. The lone point never enters.
+- *In M20's fiber frame.* An octagon point has `v(O_a) = v(E_a) = floor − 16` on every lift, so the shallow member of each flip is pinned at
+  `fe = 48` and the deep member's gap is `32`, `48`, `64` or `56` by the cascade.
+
+**The handedness law of the two-pair octagons, from the exact zero** (claim 5). Octagon pairs `A`, `B` with leaders `ℓ_B = θℓ_A`, `θ⁸ = 1`
+primitive; `ψ(ℓ) = G₅(ℓ, iℓ, r)` with the three singles `r`; `h_y = 2 − η_y²`.
+- **Hole identity** `[P]`. `h_A² + h_B² = 4`, because `2θ_B = 2θ_A ± π/2`. So the one-pair values `P_A = −h_B²ψ(ℓ_A)` and `P_B = −h_A²ψ(ℓ_B)` sum to
+  `Σ = −h_B²(ψ(ℓ_A) − ψ(ℓ_B)) − 4ψ(ℓ_B)`. Their cancellation is the **rotation tie** `ρ_θ = v(ψ(ℓ_A) − ψ(θℓ_A)) − v(ψ)` of the five-point
+  certificate under an eighth turn of its pair.
+- **The quarter turn is a lift** `[P]` (§114). Turning the pair by `i` is the lift of its leader, at `e* = n/2`, so `v(ψ(ℓ) − ψ(iℓ)) = v(ψ) + n/2`
+  exactly (`6,144/6,144` at `64`, `40/40` at `128`).
+- **Dichotomy** `[P]`. If the rotation tie is below `n/2` it is the same for both handednesses: the seed is lift-free with `fe = n/4 + ρ_θ`.
+  Otherwise, reading the residues at depth `v(ψ) + n/2` in `F₂`, exactly one handedness has `ρ_θ = n/2`. Its fe is `n/4 + n/2 = 3n/4`, so
+  `u = 4` on the skeleton `3n/4 − 4` (review M23: that the skeleton is then exactly `3n/4 − 4` is `[M]`, `40/40`). The other has `ρ_θ > n/2`. Always `min ρ_θ ≤ n/2`. This holds modulo `(R)`: the mixed term stays
+  deeper, `[T]` at `64` (`3,072`) and on `40` samples at `128`.
+- **The ceiling of (S) is where the handedness switches on** `[M]`. At `128` the shallow rotation tie matches §164's octagon formula on `40/40`:
+  `ρ_θ = n/4`, `n/2 − 8d₁` or `n/2`. So `n/4 + ρ_θ` is §164's skeleton, and its ceiling `3n/4 − 4` is the point where the rotation tie reaches
+  the lift depth `n/2`.
+- **Second order** `[P]` given `[T]` inputs. Expand `F(u, w) = G(a, −au, b, −bw, r) = Σ (u − 1)^j (w − 1)^l H_{jl}` around the exact zero
+  `u = w = 1` (§116), with `π = 1 − i` (`v(π) = n/2`). For `u ∈ {±i}`, `u − 1 = −π + s_u π²` with `s_u = [u = −i]`. Then exactly
+  `G = π²Ω + R₃`, `Ω = −(H₁₀ + H₀₁)/π + (H₂₀ + H₀₂) + H₁₁ + s_uH₁₀ + s_wH₀₁`. Assume four facts, each `[T]` on all `24` representatives
+  at `64`:
+  - (T1) `v(H₁₀) = v(H₀₁) = η₁`;
+  - (T2) the first-order tie cancels at least `n/2`;
+  - (T3) `v(H₂₀ + H₀₂) = η₁`, with `H₁₁` deeper;
+  - (T4) the third order is a wall, `v(R₃) = η₁ + 3n/2`.
+
+  Then at depth `η₁` the bracket has at most three terms in `F₂`, and `v(Ω) = η₁` iff
+  `[s_u ≠ s_w] = [the first-order tie cancels exactly n/2]`. One handedness is shallow, with `u = 4`. The other cancels at second order, and
+  **`b` is the byte depth of that second-order cancellation**, `b = min(v(Λ), v(H₁₁))/8` plus one byte at the tie `16 = 16`, with `Λ` the line
+  part (`[T]`, M18's three shapes). The handedness bit is "does the first-order tie stop at exactly half a turn". The third-order wall (T4) caps
+  the deep member at half a turn above the shallow one: **`u ≤ n/2 + 4` for two-pair octagons, given (T1)–(T4)**. [X] (review, M23: if
+  `v(Ω) = η₁ + n/2`, then `π²Ω` and `R₃` tie and can cancel, so the cap needs a fifth input, no tie at the wall; and (T1)–(T4) are `[T]` at
+  `64` only.)
+- **Bridge to M20.** `O_{a′} = iH₁₀ + i(w − 1)H₁₁ + π²H₂₀ + …`: the odd part in an octagon point is `i` times the one-pair gradient, at depth
+  `η₁ = floor − n/4` on every lift. So the shallow member of every flip sits at `n + v(O_a) = floor + 3n/4`.
+
+**The census** `[T]` (claim 6; scratch `census_lifts64.py` with all `715` seven-point Galois representatives × `128` lifts at `64`, and
+`census_lifts128.py` with `8,276` class sets × `128` lifts at `128`). Across them, `0 ≤ u ≤ n + 4`. The maximum `68` is reached at `64` only on the
+orbit; the `128` sample reaches `60`, and the exhaustive two-pair census of M22 reaches `68 = n/2 + 4`. The spread of `v` over the lifts of a class
+set is at most `n`. `u = 0` whenever `sk ≡ 0 mod 8`. Sorted by the number `p` of quarter-turn pairs:
+
+| level | `p = 0` | `p = 1` | `p = 2` | `p = 3` |
+|---|---|---|---|---|
+| `64`: sets, max `u` | `64`, `0` | `336`, `0` | `280`, `28` | `35`, `68` |
+| `128`: sets, max `u` | `1,085`, `28` | `1,136`, `0` | `5,679`, `60` (`68` exhaustive, M22) | `376`, `36` |
+
+At `128` the sets without a pair carry a lift-independent padding, `u ∈ {4, 12, 20, 28}` on skeletons `36`, `44`. [X] (review, M23: a sample
+statement; the §131 zero-pair transients `(1, 5, 17, 41, 49, 97, 101)` and `(1, 5, 9, 33, 37, 49, 81)` have skeleton `44` and `u = 68 / 92`, `68 / 84`
+by the lift, `o026mt` claim 4.) It is `≡ 4 mod 8` as the alignment law forces, like the cousins' padding at `64`. These sets are not seeds; the
+induction covers them.
+
+**The law this suggests** `[C]` [X] (review, M23: extrapolated from two maxima; at `N = 9` the four-pair seeds have `u = 0`, and a bound growing
+with `p` is not uniform in `N`; replaced by M23's `u ≤ e·n/2 + 4`, `e = (5 − s)/2`). On seeds (`p ≥ 2` for `N = 7`),
+
+`u ≤ (p − 1)·n/2 + 4`.
+
+Each quarter-turn pair beyond the first buys at most one more order of the expansion around the exact zero, and every order is worth
+`v(π) = n/2`. The bound is attained at `128` with `p = 2` (`68`) and at `64` with `p = 3` (`68`, the orbit). For seven points `p ≤ 3`, so it gives
+lemma (U), `u ≤ n + 4`. Its proof is the order-`(p + 1)` wall at every level: for two pairs that is (T4), `v(R₃) = η₁ + 3n/2`. With (S), the
+bound at a seven-point birth would be `excess ≤ (3n/4 − 4) + (p − 1)n/2 + 4`.
+
+The prize is not proved.
+
+---
+
+## M22. The lift law of the two-pair seeds at level `128`, every lift: the handedness switch persists, the sizes become cascades, and the largest lift part is `n/2 + 4` `[T]` / `[D]` / `[C]` harness `o026mo`
+
+*Continuing M18 one octave up. M18 closed the lift part `u` of the two-pair top quads at level `64`: cousins carry a fixed padding
+`12 − 8P₃`, octagons switch on a size `b ∈ {1, 2, 3}` (an XOR of three relative digits) with one handedness bit. Here every two-pair seed at
+level `128` is computed at every lift and the lift part is written as a closed rule.*
+
+**The census** `[T]` (scratch `census2p.py`: all `10,920` two-pair Galois representatives × `128` lifts = `1,397,760` certificates, an
+exact numpy port of `Cyc.G`, checked against `Cyc` on random rows and on the M18 data at `64`, which it reproduces on all `7,168`
+certificates).
+- The lifts act only through the handedness `h` (§131's one bit), on every representative.
+- **Off equality, no lift part.** Every seed whose skeleton is not `W − 4` has `u = 0` at every lift (`9,536` representatives, every `W`).
+- **The equality bands** (skeleton `W − 4`):
+
+| band | representatives | lift-free | handedness-switched |
+|---|---|---|---|
+| `W = 72` (`a = 3`, skeleton `68`) | `768` | `764`, `u ∈ {4, 12, 20, 28, 36, 44}` | `4`, `u = 52 + 8b[h = h*]`, `b ∈ {1, 2}` |
+| `W = 80` (`a = 4`, skeleton `76`) | `480` | `448`, `u ∈ {4, 12, 20, 28}` | `32`, `u = 36 + 8b[h = h*]`, `b ∈ {1, 3}` |
+| `W = 96` (octagon, skeleton `92`) | `136` | none | `136`, `u = 4 + 8b[h = h*]`, `b ∈ {1, …, 6}` |
+
+- **The bound.** `max u = 68 = n/2 + 4` (on `W = 72`, e.g. `(1, 5, 9, 37, 53, 65, 73)`, excess `120 / 136`); at `64` it was
+  `28 = n/2 − 4`. The largest excess is `144 = n + 16` (octagon, `92 + 52`). On equality `u ≡ 4 mod 8`, elsewhere `u = 0`.
+- **The `W = 80` band** (scratch `w80_cancel.py`, `1,456` representatives × `3` lifts, §173's one-pair test). Dominated seeds are exactly
+  skeleton `32`; the cancelling non-equality seeds are exactly skeleton `64 = n/2`, all with `u = 0`; every equality seed cancels. So the
+  cancelling band carries a lift part only at equality.
+
+**Coordinates** `[P]`. Write every class as `c = 5^e mod n`, `e ∈ Z/32`. The Galois group (`a ≡ 1 mod 4`) acts by translation of `e`,
+multiplication by `i` (a quarter turn, exponent `+ n/2`) is translation by `16`, and `v₂(c − c′) = 2 + v₂(e − e′)`. A quarter-turn pair is
+`{e, e + 16}`; two pairs at class offset `v₂ = a` sit at `e`-offset `v₂ = a − 2`. Since translation by `16` flips both orientation bits, `h` is
+well defined in any frame fixed up to a quarter turn. Dictionary (class mod `64` of `e`): `0→1, 1→5, 2→25, 3→61, 4→49, 5→53, 6→9,
+7→45, 8→33, 9→37, 10→57, 11→29, 12→17, 13→21, 14→41, 15→13`.
+
+**The law** `[T]` (claims 1, 2; scratch `law128.py`, `verify128.py`). Below, singles are read **modulo a quarter turn** (`e mod 16`); the
+one exception is marked.
+
+*Octagons* (`W = 96`). Frame: `e(m) = 4`, `m` the edge-midpoint single (class offset `16 mod 32` from the octagon); the octagon sits at
+`e = 0, 8, 16, 24`; `e₁, e₂` the other two singles. Then `u = 4 + 8b·[h̃ = h̃*]` with the intrinsic handedness
+`h̃ = h ⊕ digit 5 of (m − c₀)`, `c₀` the octagon class below `32`.
+- singles at class distance `8` (`e ≡ 2 mod 4`): `b = 1`, `h̃* = [v₂(s₁ − s₂) = 5]`;
+- singles at class distance `4` (`e` odd): `h̃* = [v₂(s₁ − s₂) = 3]` (i.e. `e₁ ≢ e₂ mod 4`), and
+
+| `e₁, e₂ mod 4` | size `b` |
+|---|---|
+| both `1` | `1` |
+| both `3` | `2 + [{e₁, e₂} = {3, 11}] + 2·[{e₁, e₂} = {7, 15}]` |
+| `o₁ ≡ 1`, `o₃ ≡ 3` | `2` if `o₁ ≡ 5 mod 8`; else `4 + 2·[o₃ = 11] + [o₃ = 7]·(1 + [o₁ = 1])` |
+
+The handedness rule holds in the same intrinsic form at `64` (all `49,152` octagon certificates there) and `128` (all `557,056` class sets × lifts; scratch `oct_hand_check.py`, certificates computed once per Galois representative and carried along its orbit with the lifts).
+
+*Cousins one offset below the octagon* (`W = 80`). Frame: pair `P` at `e = 0`, `Q` at `e = 4 mod 16`; midpoints `μ ≡ 2 mod 4`.
+- three midpoints: `u = 20` if `{6, 14}` are among them, else `4`;
+- one midpoint and the swapped pair `{8, 12}`: `u = 12` if `μ ≡ 2 mod 8`, else `4`;
+- one midpoint and two odd singles `o₁, o₂`:
+  - `μ ≡ 2 mod 8`: `4` if `o₁ ≢ o₂ mod 4`; `12` if both `≡ 3 mod 4`; both `≡ 1 mod 4`: `28` if `o₁ − o₂ ≡ 4 mod 8`, else `20`;
+  - `μ ≡ 6 mod 8`: `4` if `o₁ ≡ o₂ mod 4`; otherwise, with `p₁ ≡ 1`, `p₃ ≡ 3 mod 4`: `20` if `p₃ ≡ 3 mod 8`, `28` if `p₁ ≡ 5 mod 8`, and
+    else **handedness-switched**, `u = 36 + 8b·[h = h*]`, `b = 1 + 2·[p₃ − μ ≡ 1 mod 16]`, `h* = [p₁ ≡ 9 mod 16]` (`h` read after
+    multiplying by `5^{−e(P)}`).
+
+*Cousins at the same offset* (`W = 72`). Frame: `P` at `e = 0`, `Q` at `t ∈ {2, 6} mod 16` (two Galois types at `128`, one at `64`);
+midpoints are the odd `e`.
+- one midpoint `o` (the other two singles cancelling): `u = 12` if `o ≡ t/2 mod 4`, else `4` (M13's bit, unchanged in size);
+- three midpoints, `n₁ = #{o ≡ 1 mod 4}`:
+  - `t = 2`: `4` if `n₁` odd; `n₁ = 0`: `20` if the missing class of `{3, 7, 11, 15}` is `≡ 7 mod 8`, else `28`; `n₁ = 2`: with `o₃ ≡ 3 mod 4`,
+    `20` if `o₃ ≡ 3 mod 8`, else `28 + 8·[the other two = {5, 13}]`;
+  - `t = 6`: `4` if `n₁` even; `n₁ = 1`: with `o₁ ≡ 1 mod 4`, `20` if `o₁ ≡ 5 mod 8`, else `28 + 8·[the other two = {7, 15}]`; `n₁ = 3`: `20`
+    if the missing class of `{1, 5, 9, 13}` is `≡ 1 mod 8`; else the singles at `1, 9 mod 16` form an eighth-turn pair and **its sign
+    decides** (the one exception to quarter-turn periodicity): `u = 44` if `e(9) − e(1) ≡ 8 mod 32`, and `u = 52 + 8b·[h = h*]` if
+    `≡ 24`, `(b, h*) = (2, 1)` / `(1, 0)` for the third single at `5` / `13 mod 16`.
+- Measured from the quad's centre `t/2` with `Q` placed at `+2 mod 8`, the two types obey the same rule on `70` of the `72` shared shapes;
+  they differ exactly on the eighth-turn-pair case (`28` against `44` / `52 + 8b`).
+
+Exact on all `1,397,760` census certificates, on `20,000` random Galois images (class set and lifts moved together), and on `2,400` fresh
+certificates of `600` random class sets with random lifts (none mismatched). The harness `o026mo` re-checks `22` named representatives, one per
+`(W, skeleton, u-values)` class, at all `128` lifts with the reference `Cyc` (`2,816` certificates, about `35 s`).
+
+**What persists from level `64`** `[T]` / `[D]` (claim 5).
+- *The handedness switch persists.* Lifts still act through one bit. The deep handedness is still one XOR. In a Galois-invariant form, valid at both levels for singles at class distance
+  `4`, it reads `h ⊕ d_{M−2}(m − c₀) = [v₂(s₁ − s₂) = 3]`.
+- *The sizes do not stay XORs.* At `128`, `b` (octagons) and the paddings (cousins) are **cascades**: a base plus byte steps, each switched by
+  an AND of digit conditions on one single. They are not affine, and not quadratic, in the relative digits. An `F₂`-rank test fails in
+  class and in log coordinates (scratch `bitmask_test.py`, `bitmask_cls.py`); the same test recovers M13's bitmask at `64`. This is §131's
+  "cascade of bits", now closed at `128`.
+- *Cousins are not all lift-free at `128`.* `4` of the `768` equality orbits at `W = 72` switch with the handedness, all on the quad type
+  `t = 6` (the two types `t = 2, 6` merge into one at `64`) with an eighth-turn pair among the singles (`(1, 5, 9, 37, 53, 65, 73)`: `52 / 68`; `(1, 5, 9, 21, 37, 65, 73)`: `52 / 60`).
+  The bit that switches the padding on (the parity of the midpoint singles' `e`-digit `1`, M13's `P₃`) is unchanged. On the one-midpoint
+  shapes the size is unchanged too, while three midpoints grow from one byte to two to four.
+- *Under the octave dilation* `e ↦ 2e` [X] (review, M23: `e ↦ 2e` squares the classes in log coordinates; it is not M4's dilation `k ↦ 2k − 1`), the level-`64` octagons become the level-`128` octagons with singles at class distance `8`. All of
+  them have `b = 1` and the opposite deep handedness. The large sizes (`b` up to `6`) are carried by singles at class distance `4`, which
+  only exist from `128` on. The level-`64` cousins dilate into the `W = 80` band. On `(μ, 8, 12)` the value is unchanged (`12 / 4`); on
+  three midpoints deep and shallow swap and the deep value grows (`12 → 20`).
+- *Quarter-turn invariance.* Moving a single by a quarter turn never changes `u`, except in the `W = 72` eighth-turn case. The lift part
+  is a function of the singles' classes mod `n/2`, i.e. of the folded singles.
+
+**Reading** `[D]`. At `128` the two-pair seeds behave as follows:
+- every lift dependence is the handedness bit;
+- every equality seed carries a padding `4 + 8β`;
+- β is a short cascade read off the folded singles in log coordinates.
+
+The bound `u ≤ n/2 + 4` is attained, and it is exactly M21's conjectured `(p − 1)·n/2 + 4` for `p = 2` pairs, with room against lemma (U)'s `n + 4`; M21's second-order expansion explains it for octagons as the third-order wall, given (T1)–(T4) (review M23: the `128` maximum is on a `W = 72`
+cousin, not an octagon, and the wall argument is `[C]`, M21). Whether the cascades have a closed generating rule at every level
+(the octave map does not preserve them) is open. So is a proof of the switch bit `[C]`. The prize is not proved.
+
+---
+
+## M23. The common mechanism: a seed is a small opening of an exact zero. Closing its quarter-turn pairs into diameters kills the certificate, each pair opens by a right angle worth half a turn, the right angle's orientation is the lift, and the lift part measures how closely the opened seed stays to the zero `[P]` / `[D]` / `[C]` / `[X]` harness `o026mt`
+
+*At the user's request the four lanes stopped computing and each wrote its intuition: the mechanism as a picture, the law it believes, the one
+lemma, and what is guesswork. The four pictures are one picture. This section states it, with the pieces that are derived, and applies the
+second review's corrections to M20–M22 (marked inline "review, M23").*
+
+**The picture** `[D]`. A seed has more than `(N − 5)/2` quarter-turn pairs and `s ≤ 3` singles (§§176, 182). Swing the second point of each
+pair back by a quarter turn and it lands on the antipode of the first, so the pair becomes a diameter. The certificate cannot see a diameter
+except through its hole factor `h = 2 − η² = −η(x²)` (§116). Once enough pairs are diameters, the certificate is exactly zero. **The seed is
+that exact zero with each pair opened from a straight angle to a right angle.**
+
+**The order of the zero** `[P]` (claim 1).
+- By §116, `G_N(x, −x, rest) = −h²G_{N−2}(rest)`, and `G_m = 0` for odd `m < 5`, since there are no committees. So closing `m` pairs leaves
+  `G_{N−2m}`, and `G` vanishes iff at most `e − 1` pairs stay open, where
+  `e = (5 − s)/2`: `e = 1` with three singles, `e = 2` with one single, for every `N` and `p`.
+- In the opening variables `t_j = u_j − 1`, a polynomial that vanishes whenever at most `e − 1` of the `t_j` are nonzero has only monomials in
+  at least `e` distinct `t_j`. So `G` vanishes to order `≥ e`.
+- Its order-`e` part is the signed sum over the `C(p, e)` minimal openings (§176). Each term is the five-point certificate of the singles and
+  `e` opened pairs, weighted by the quarter-turn factors `η(x⁴)` of the closed pairs. A peer measured that the remainder is deeper than this
+  sum on `131` of `135` random seeds (§182 claim 7, `[M]`). (Review 3: exactly, a closed pair contributes `−η(x²)²`, which agrees with `η(x⁴)`
+  only mod `2`, and the true `G₅` of an opening adds order-`e + 1` terms; the identification holds modulo order `e + 1`.)
+- The skeleton is this order. [X] (review 3: an order is not a depth, which is order × `n/2` plus the coefficient's valuation, and a higher
+  order with a cheaper coefficient can lead; that the order-`e` part leads is (D), proved for two and three pairs, so this is `[P]` given (D).)
+  The parity law of openings is its `F₂` count.
+
+**A right angle is half a turn, and its orientation is the lift** `[P]` (claim 2).
+- At `u = −i` or `u = i` the opening is `t = −π + s_uπ²`, with `π = 1 − i` and `v(π) = n/2`.
+- Lifting one point of the pair turns the right angle over (§114: `{x, ix} ↦ {−x, ix}`), and that flips `s_u`.
+- The two orientations differ by `2i`, which has depth `n`, so they agree to first order in `π`. Hence the orientation enters one order
+  above the leading part. This is why the lift part sits on top of the skeleton, and why lifts act only through the relative orientation of
+  the pairs (the handedness, §131, M18). (Review 3: proved only in the weak form, the orientation-dependent part lies `n/2` below the
+  order-`e` lower bound, not below `v(G)`; on odd ties that bound is attained, which is §187's `u = 0`; on even ties the strong reading is
+  (W) itself. And "only through the handedness" also needs the singles to be inert, which is `[T]` once `fe ≥ 3n/4`.)
+- It also explains the alignment (M21): the shallow orientation lands one order up, plus the half-byte.
+
+**The octagon: Pythagoras and the folded eighth turn** `[P]` / `[D]` (claim 3).
+- Pairs an eighth turn apart have `b⁴ = −a⁴`. So `η(a⁴) + η(b⁴) = 0`, i.e. `h_A² + h_B² = 4`: the hole factors are the two legs of one right
+  triangle. The two minimal openings tie, and their difference is the rotation tie of M21: the five-point certificate compared with itself
+  after an eighth turn of its pair.
+- At the diameter the five-point certificate sees the pair `{y, −y}` only through the folded point `Y = y²`, apart from a weight `y⁻⁷`. So an
+  eighth turn of the pair is a quarter turn of `Y`. (Review 3: stated by lane L2, not proved here; `[D]`.)
+- Lane L2 derives the rotation tie as a parity count by levels `[D]`. It is a derivation in the first two cases for `n ≥ 64`, confirmed
+  `60/60` at `64` and `30/30` at `128`, but not yet written out here:
+  - at depth `n/4` the count is `1 + (number of singles at edge midpoints)`. If it is odd, the tie stops there: skeleton `8Q`;
+  - if exactly one single is a midpoint, the count moves to `n/2 − 2e_max`: skeleton `12Q − 8d₁`;
+  - if the remaining two singles are equal, it reaches `n/2`. That is the depth of the quarter turn, i.e. of the lift, and exactly one
+    handedness stops there.
+
+  So §164's octagon formula and the handedness switch are one count. The ceiling `3n/4 − 4` of (S) is where the rotation tie meets the lift
+  depth.
+
+**The lift part as contact with the zero** `[D]` (lane L1). Draw the two openings `(u, w)` around the double zero `(1, 1)`.
+- `v(G)` at a corner `(±i, ±i)` is the corner's 2-adic distance from the zero curve of the opened family `F(u, w)`.
+- *The skeleton* is how far the diagonal (the swap of the two openings) is tangent to that curve.
+- *The handedness* decides which corner sits on the curve's side at second order.
+- *The size `b`* is the number of further bytes for which the curve keeps following the corner. The corner's coordinates `−π + sπ²` have no
+  digits past `π²`, so any further contact must come from the curve itself. A first disagreement is a valuation, so `b` is a **cascade**
+  (a base plus byte steps, each switched by an AND of digit conditions). The XOR formulas of M13 and M18 are its first one or two steps,
+  which is all that fits at `64`.
+- Moving a single by a quarter turn perturbs the curve beyond the cascade's reach, so `b` depends on the folded singles. The eighth-turn
+  exception of M22 is a pair among the folded singles, i.e. the lift-change lemma one level down.
+
+**What in this lane is fitting, not mechanism** `[D]` (all four lanes agree):
+- the XOR formulas of M13 and M18 (truncated cascades);
+- M19's per-family constants;
+- the values of the orbit's cascade (M21's frame is proved, its table is read off data);
+- every residue list of M22 (valuation tables written as conditions in a chosen frame);
+- the octagon `h*` rule (it flips under the squaring of classes);
+- the inputs (T1)–(T4) and (R) of M21;
+- M21's `(p − 1)n/2 + 4` `[X]`.
+
+**The law, by derivation** `[C]` (review 3: the count also assumes that whenever `u > 0` the shallow orientation sits at the order-`e + 1` level,
+which is M21's `[M]` observation; without it `u` could reach about `(e + 1)n/2`; and it concerns even ties only, since `u > 0` only on even ties
+of the minimal openings, §187). The orientation enters at order `e + 1`, and the deep orientation can cancel only as far as the opened family
+can follow the zero. If that room is `e` orders, the wall is at order `2e + 1`.
+- For two pairs the wall sits at order `3` (M21, at `64`).
+- On the orbit lane L3's three-variable expansion has the `u = 68` lifts cancelling through Hasse order `5` (lane L3's phrase; with a wall at order `5` its meaning is unclear until the grading is fixed). Its remainders are not graded by
+  `n/2` per Hasse order, though, so the right grading (`π`-adic in `t = −π + sπ²`) is still open.
+
+The count of orders gives
+
+`u ≤ e·n/2 + 4`  at a seed's birth,  with `e = (5 − s)/2 ∈ {1, 2}`.
+
+Since `e ≤ 2` for every seed of every `N`, this is lemma (U), `u ≤ n + 4`, **uniformly in `N`**. It is not a bound that grows with the number of
+pairs: the order of the zero depends only on how many singles are left.
+
+| `e` | `N = 7` at `64` | `N = 7` at `128` | `N = 9` at `64` |
+|---|---|---|---|
+| `1` (`s = 3`) | max `u = 28` | max `u = 68 = n/2 + 4` (M22, a `W = 72` cousin) | max `u = 12` |
+| `2` (`s = 1`) | max `u = 68 = n + 4` (the orbit) | max `u = 36` (§131, exhaustive) | max `u = 0` |
+
+The `N = 9` column is a peer's exhaustive census (§§173, 187; [X] §182). (In §187 the letter `e` names the opening's energy, not this order.) The zero-pair transients of claim 4 (`u` up to `92` at `128`) are not seeds; the
+induction carries them.
+
+**The one lemma** `[C]`. **(W) The wall at the exact zero.** In the expansion of a seed around its exact zero, the terms that depend on the
+orientations cannot cancel past order `2e + 1`.
+- For two pairs (`e = 1`) this is (R) (the mixed second derivative `∂_u∂_wG` at the zero is deeper than `floor + 3n/4`), together with the
+  absence of a tie at order `3`.
+- Why (R) should hold (lane L2). In characteristic `2`, `∂_u∂_wG` at the exact zero is a Frobenius square `δ²X²` with `X` a five-point Pell
+  coordinate (§§175, 184, 186), and a square cannot be shallow. (R) is the transfer of that identity to precision `3n/4 + 1`, just past the
+  carry-free range of §154.
+- Lane L3 proposes the same statement in another form: a fold-norm lemma. The product of a pair point's two lifts sees that point only
+  folded. There the pair is antipodal, and §116 factorises the certificate exactly.
+
+**The proof, in five steps** `[D]` (lane L4).
+1. The depth frame: the fold law and the exact committee expansion.
+2. The zeroth order: the five-point lemma and the parity law.
+3. The exact zero and its openings. The certificate is a Taylor series in the openings, read in `F₂`: order `e` is the skeleton, the orders
+   above it are the lift part.
+4. The octave rule, which carries everything across levels (§§177, 179).
+5. The bounded-order lemma (W) at the exact zero, uniformly in `N` and `n`. This is the true obstacle; (S) past `3n/4` and (U) are both this
+   one statement. [X] (review 3: (W) bounds only the orientation-dependent terms; (S) past `3n/4` is the orientation-free part of an even tie,
+   (E′) and (C) of §178, about which (W) says nothing. The minimal common form is the even-tie bound in depth, (ET): for every seed and lift,
+   `v(G) − (4N + n + e_lead) ≤ κn + c` with `κ`, `c` independent of `N`, `p` and the lift (`e_lead` the energy of the leading opening, §187). (ET)
+   gives the bound `B(n)` and hence nonvanishing; (S) past `3n/4` is its orientation-free part and (W)/(U) its orientation-dependent part. The
+   data give `κn + c ≤ 2n − 16` for seven points and `72` for nine points at `64`.)
+
+The prize is not proved.
+
+---
+
+## M24. The seed between two octaves: the exact decomposition over open pairs, the rotation tie proved by levels up to one mixed wall, the octave dilation and the shallow base as a series over the rungs, and where the fold cannot reach `[P]` / `[T]` / `[D]` / `[C]` / `[X]` harness `o026my`
+
+*The user asked that the proof follow the fold (inductive, recursive, periodic), with the lanes reused and every result derived first. This section
+banks the lanes' third and fourth rounds. Notation as in M23: a seed has `p` quarter-turn pairs, `s` singles and order `e = (5 − s)/2`, and
+`u = fe − sk`.*
+
+**The decomposition over open pairs** `[P]` (claim 1; lane L3). For a set `J` of pairs let `G_J` be the certificate with the pairs outside `J` closed
+into diameters, and let `Δ_J = Σ_{K ⊆ J} (−1)^{|J∖K|} G_K`. Then:
+- `G = Σ_J Δ_J` exactly (inclusion–exclusion);
+- `Δ_J = 0` when `|J| < e` (M23);
+- `Δ_J` vanishes whenever a pair of `J` is closed, so it carries one opening, of depth `n/2`, for each open pair;
+- for `|J| = e`, `Δ_J = G_J` is the product of the closed pairs' `−h²` and one five-point certificate, at its exact depth `28 + n + E` at every
+  lift (the five-point lemma).
+
+Flipping the orientation of an open pair moves a minimal `Δ_J` by exactly `n/2`; flipping a closed pair does not move it (`384/384` on the orbit).
+**The right grading of the expansion around the exact zero is the number of open pairs, each worth half a turn**, not the Taylor degree.
+
+**The rotation tie, proved by levels** `[P]` given (R) (lane L2; scratch `finite_checks.py`, `confirm_theta.py`). For a two-pair octagon seed,
+- the first-order coefficient sits exactly `n/2` above the five-point certificate at every level;
+- the huddle ratio moves by `≥ n/2 + 20` under the eighth turn (from 38.5's coefficients, recomputed exactly);
+- a single at an edge midpoint cancels the weight to depth `n/2` (a finite check in `Q(ζ₁₆)`, so valid at every level);
+- two singles at equal distance cancel to `n/2`;
+- the quarter turn of a pair moves it by exactly `n/2`, read off 38.5 without §114's unproved step.
+
+Hence `ρ = n/4` when the number of midpoint singles is even, `ρ = n/2 − 2e_max` with one midpoint and the other two singles different, and
+`ρ ≥ n/2` otherwise. In the last case exactly one handedness stops at `n/2`.
+
+Given (R), the excess is `n/4 + ρ`. That is §164's octagon formula in the true model, together with the handedness switch. So the two-pair
+octagon seeds have skeleton `≤ 3n/4 − 4` at every level, given (R) and `u ≥ 0` (`[T]`): `n/4` from the cheapest committees plus `n/2` from the
+lift depth.
+- **(R)**, the mixed wall: `v(M) > floor + 3n/4`. In the committee form the four cheapest terms sit at `floor − n` in `K` and must cancel by
+  `3n/4 + 1`. Its characteristic-2 version is `2d > E_min + n/4` (`d` the depth of the folded five-point Pell coordinate), which is open. The
+  termwise transfer holds to `floor + min(7n/8, n − 16)`, which is enough for `n ≥ 128` and one tick short at `64`. A peer measures
+  `v(M) = 2n + 28 + 2d_l + 2d` on every seed with `d < n/2` (§189).
+- **The deep side of (W) for `e = 1`** `[C]`. The exact class sums show that the leading terms of `π²Ω` and `R₃` always cancel in `F₂`, so the
+  no-tie input cannot come from leading terms. It reduces to two statements:
+  - NT₁: the two same-handed values do not split at the cap;
+  - NT₂: the second-order bracket never stops at exactly half a turn while the third order sits at `η₁`.
+
+**The zero curve and the shallow base** (lanes L1, L3).
+- *Slope equation* `[P]`. Dividing `G = 0` by `t_A` gives `t_B/t_A = −h_B²Q_A(u)/(h_A²Q_B(w) + t_A K)`. At the double zero the slope depends on the
+  folded points only.
+- *The shallow base* `[P]`, given that orientation corrections inside `Q` and `K` lie deeper than `n/2`:
+  `u_shallow = n/2 + 4 − 2^{a+1}`, with `W = n/2 + 2^a`. This derives M22's `52`, `36`, `4` and level 64's `4`.
+- *The same base from the open-pair layers* `[D]`. The minimal openings sit at `mo = n − W` (an energy count, `[P]`). The shallow member sits at
+  `mo + n/2` (observed). And `sk = W − 4`.
+- *The base as a sum over rungs* `[P]` (claim 3):
+
+  `u_shallow = 4 + Σ_{j=1}^{d} n/2^{j+1}`,  `d = M − 2 − a`,
+
+  one term for each octave between the pairs' own scale and the quarter turn, a geometric series bounded by `n/2 + 4`.
+- *Why sizes are cascades* `[D]`. The contact is a product of chord units, whose binary digits are Lucas ANDs. Sums at one depth are XORs, and the
+  first nonzero digit is the size.
+- *Lemma (R) fails on cousins* `[T]`. There `v(K) − η₁` is `−8` at `64` and down to `−40` at `128`, so the mixed term enters at leading order.
+
+**The octave dilation** `[P]` / `[T]` (claim 2; lane L1). Let `D` send `k` at level `n` to `k² mod 4n` at level `2n` (classes `c ↦ c²`).
+- `D` doubles every chord valuation (`v₂(k² − k′²) = v₂(k − k′) + 1` for odd `k`, `k′`) and maps quarter-turn pairs to quarter-turn pairs with their
+  orientations.
+- On equality seeds `sk(DX) = 2sk(X) + 4` (`56/56` at `64`). The shallow base is homogeneous: `base(2n, a + 1) − 4 = 2(base(n, a) − 4)`. The
+  alignment half-byte is not scaled (M21), and the octagon base `4` is the fixed point.
+- Individual lift parts do not simply double; each octave brings a new sum-angle digit. The octagon `(9, 13, 29, 37, 45, 49, 61)` goes from
+  `{4, 28}` to `{4, 12}`; the cousins `(1, 5, 9, 29, 37, 57, 61)` and `(1, 9, 33, 37, 41, 45, 53)` go `12 → 4` and `4 → 20`. On all `24` level-`64`
+  octagons `D` swaps the deep and shallow handedness at every lift and gives `b = 1`.
+- Up to Galois, `D`'s image is exactly the configurations whose class differences are all divisible by `8` `[P]`. So the level-`128` maxima, which
+  have class distance `4`, are new at their level: **each octave has its own new seeds.**
+
+**Where the fold cannot reach a seed** (claim 4).
+- `[X]` The shortcut "a seed is the tie `A = I·B` of §179" is false. The model has no level relation (`xⁿ = 1 + πⁿ`). Measured: `ord(A + IB) − ord B`
+  is `n/2` on the octagons and the `W = 72` cousin, `22` on the orbit and `30` on a cousin.
+- `[P]` (lane L2, model). `ord(A + IB) − ord B = n/2 + ½[ord(T_Y + B_Y) − ord B_Y]`, where `T_Y` is the folded seed's first-order opening term. The
+  doubled-letter factorisation `A + B = σ_p²·Φ(singles)` (checked `1200/1200`) is §116 in characteristic `2`. It vanishes for one or three
+  singles, which re-derives `e`.
+- `[P]` In the true ring the fold of a seed is an exact zero, so the octave law gives no recursion at a seed. Over `Z₂`, `G(X)² = G(X²) −
+  (1 + i)G₁(X²) + 2Δ(X)`; at a seed both `G₀(X²)` and `G₁(X²)` vanish, and the identity is empty (lane L3). The obstruction is that `±i` is not a
+  Teichmüller point (`v(i² − i) = n/2`): no Frobenius lift fixes the right angle, so a seed's excess has to come from the expansion at its birth
+  level.
+
+**The induction along the fold** `[D]` (lane L4).
+
+`P(n)`: every admissible `X` at level `n` has `G(X) ≠ 0` and
+
+`ex(X) ≤ [E_min(T(X)) − E_min(X)] + H_n(X) + B(n_T)`,
+
+where:
+- `T(X)` is the end of the fold chain: the first seed, at its birth level `n_T`, or five points;
+- the energy bracket telescopes to at most `5n/4 − 64` (§182);
+- `H_n < n` is the excess hidden by the folds, half a turn per level (§179, carry-free); [X] (§194: the half turn per fold is an artifact of the
+  twisted model; with the twist-free transfer `v(G) = n + ord D(q₁q₂)` the fold conserves the excess exactly wherever the transfer holds, so
+  `H_n = 0` there, `[T]` off three-pair configurations);
+- `B` is the seed birth bound, the only place `N` enters.
+
+The dilation gives `B(n) ≤ max(2B(n/2) + 4, B_new(n))`, so **only the seeds new at their level need a direct bound**. The lane recommends running
+the induction in `Z[ζ_{2n}]/4`:
+- lifts are visible there;
+- seeds fold to honest zeros;
+- the octave law gains a single carry term;
+- a binomial count suggests the length-`2` model is exact below `13n/8` `[D]`. The orbit at `64` (`112 > 104`) is covered by the exhaustive census.
+
+The single open statement is the even-tie bound at seeds new at their level, together with the model–truth transfer there: (ET) + (TS).
+Peer §190 gives the tie's combinatorics: an even tie of openings is resolved by the `(1 + z)`-adic order of its generating polynomial over `F₂`,
+whose Lucas digits are the cube moves.
+
+**Status.** Proved at every level:
+- the open-pair grading;
+- the order of the zero;
+- the rotation tie up to (R);
+- the octave dilation's action;
+- the periodicity of the shallow base.
+
+Open:
+- (R) (model inequality `2d > E_min + n/4`);
+- NT₁ and NT₂ (deep side);
+- the three-pair lead;
+- (ET) + (TS) at seeds new at their level.
+
+The prize is not proved.
+
+---
+
+## M25. The lift part as a carry of the fold, the seeds new at each level, and one remaining lemma: a seed's certificate is at most half a turn deeper than its fully open piece `[P]` / `[T]` / `[D]` / `[C]` / `[X]` harness `o026mz`
+
+*Rounds 5–7 of the four lanes, continuing the fold induction of M24.*
+
+**The fold is a Frobenius lift** `[P]` (claim 1). On Laurent polynomials in the points, `φ(x) = x²` is a Frobenius lift, `φ(P) = P² + 2δ(P)`. Its
+2-derivation `δ` is explicit on every letter:
+- `δη = −1`, because `η(x²) = η² − 2`. The fold's carry is the `−2` of the double-angle formula `2cos 2θ = (2cos θ)² − 2`.
+- `δx̄ = 0`, `δξ = ξx̄`, and a chord has `δ(x_s ± x_t) = ∓x_s x_t`, an exact unit.
+- Mod `2`, `δ(e_k) = Σ_{j≥1} e_{k−j}e_{k+j} + (N − k + 1)e_{k−1}²` for the elementary symmetric functions of the letters.
+
+**The octave law with one carry** `[P]` (claim 2; lane L4). With `H = G/2 = i(Π − κΠ)` (M2),
+
+`H(X²) = H·(Π + κΠ)(X) + 2i(δΠ − δκΠ)(X)`  exactly in `Z[ζ_{2n}]`.
+
+Mod `2` this is §179's carry-free law. At a seed `H(X²) = 0`, so `Π(X²) = κΠ(X²)` and `H·(Π + κΠ) = −2i(δΠ − δκΠ)`; this carry identity replaces the
+false tie `A = I·B` of M24. The floor excess is read off the carry, `excT = max((c + n)/2, c) − 4` with `c = v(δΠ − δκΠ) − 2v(Π)` (`[T]`, `12` seed
+rows), and the whole lift part sits inside `δΠ − δκΠ`.
+
+But at a seed `δP = (P(X²) − P²)/2 = −P²/2`, so the second Witt component carries nothing beyond the first. [X] The route "(Z4) as a
+characteristic-`2` statement about `δP₁`" fails for this reason: the second component's first digit sits at `2·ex`, beyond one turn at every seed
+tested. **The information sits in the committee units read to two binary digits** (lane L4):
+- the first layer is §154's square-wave sum, which gives the skeleton;
+- the second layer is the units' second digits, which give `u`.
+
+The lift-sensitive ones come from the cross weights `K = 1 + 2x_t/(x_s − x_t)`. Their second digit sits at relative depth `n − ν`, which is
+`n/2` for a quarter-turn partner, and flips sign when `x_t` is lifted. Both layers are committee sums over the same five-point sets, and both
+fold by squaring (`[C]` as a complete description, (ET₂)).
+
+**Two-pair seeds in committee terms** `[P]` / `[T]` (claim 3; lane L4; §189's split `G = O_a + O_b + M`).
+- Of the `21` committees, the four cheapest take one point of each pair and cancel as an even count. There is one opening per pair, six
+  committees with one whole pair, and three with both.
+- `O_a` is exactly the opening committee of pair `A` with pair `B` closed: closing `B` kills every committee that meets it.
+- `M` does not feel the lift up to `v(M) + n/2`, since every one of its monomials holds both openings. Flipping an opening moves it by exactly
+  `v(O) + n/2` (§114). So the shallow member sits at `v(O) + n/2`.
+- **Every deep lift is an O–M tie** `[T]`. The openings' tie remainder meets the lift-independent mixed term, and `G` cancels past it.
+  [X] (lane L1, all two-pair equality representatives at every lift: at `64` the deep lifts split `512` led by `M`, `512` led by the openings,
+  `512` O–M ties; at `128`, `1,024` / `7,680` / `2,304`, plus `256` shallow and `5,632` lift-free ties. The rows below are ties; the statement holds
+  on them, not on every deep lift.)
+  - On the octagon `(9, 13, 29, 37, 45, 49, 61)` at `64` the tie is at floor `+ 64` and `G` is `8` past it.
+  - On M22's maximum row `(1, 5, 9, 37, 53, 65, 73)` at `128` every lift ties at floor `+ 80`, and `G` is `40` or `56` past it.
+  - So §189's cap `μ − skeleton` bounds only the shallow member (corrected in §190's addendum).
+- [X] "The two deep corners agree up to a unit to depth `n/2 + v(M)`" (stated in lane messages, never banked) fails. On
+  `(1, 5, 9, 17, 29, 33, 49)` they agree only to floor `+ 80` (`84` at another lift of the singles), against `96`.
+
+**Three pairs: every value is a piece or a layer** `[P]` / `[T]` (lane L3, the orbit at `64`). The open-pair pieces sit at:
+- `Δ_AT` and `Δ_BT` at `16 = mo` (an opening trades the octagon's cross chord for a pair chord);
+- `Δ_AB` at `72`;
+- `Δ_ABT` at `80`.
+
+Flipping one open pair moves `Δ_AT` and `Δ_BT` by `n/2`, `Δ_AB` by `n/2`, and `Δ_ABT` by `n/4` (pairs `A`, `B`) or `n/2` (pair `T`). That gives
+orientation layers at `48`, `104`, `96` and `112`. **Every floor excess of the orbit, `48, 80, 96, 104, 112`, is one of these depths or layers**, and
+the wall `112` is the `T`-layer of the fully open piece. [X] "Each closing step costs exactly half a turn" fails: the pieces' depths beyond `|J| = e`
+are not pinned (`v(Δ_full) − mo` ranges over `16`–`64` for two pairs and `56`–`104` for three at `64`).
+
+**The seeds new at each level** `[P]` (lane L1).
+- Up to Galois, the octave dilation `D` (M24) reaches exactly the configurations whose class differences are all `≡ 0 mod 8`.
+- Folded down to the `8`-clock, an old seed lands on one of `ζ₈`, `−ζ₈`, while a new seed uses both and so contains a chord of `4` ticks.
+- Among two-pair seeds there is one new family per pair scale, `log₂ n − 4` in all.
+- Under pure dilation `fe(DX) = 2fe(X)` exactly: the half-byte `+4` of the skeleton and `−4` of the lift part cancel.
+- Given two caps that hold on all two-pair representatives at `64` and `128` but are not derived `[C]`, the new two-pair seeds have
+  `fe ≤ 9n/8` (`72` at `64`, `144` at `128`, attained by octagons). The octagons have `b ≤ 3n/64` (`3` at `64`, `6` at `128`, attained). The
+  caps are:
+  - `u ≤ n/2 + 4`;
+  - `contact ≤ n − ν_max`.
+
+  With `ε_D ≤ 0` (dilated seeds never exceed doubling, observed), the recurrence of M24 then gives `B(n) ≤ 9n/8` for two-pair seeds at every level
+  `[D]`. [X] (lane L1: per seed `ε_D ≤ 0` fails, `fe(DX) − 2fe(X) = +8` or `+16` on `2,560` of `35,840` dilations, exactly the classes with
+  `u = 4`; the max form holds, the largest dilated excess at `128` is `104 < 2B(64) = 144`, so the recurrence `B(n) ≤ max(2B(n/2), B_new(n))`
+  survives; per seed the data fit `fe(DX) ≤ 2fe(X) + 16·[u(X) = 4]` `[C]`.) Three-pair seeds go beyond it (the orbit's `112 = 7n/4` at `64`).
+
+**The remaining lemma** `[C]` (claim 4; lanes L3, L4). **(W*) A seed's certificate is at most half a turn deeper than its fully open piece:**
+
+`v(G) ≤ v(Δ_full) + n/2`,
+
+where `Δ_full` is `M` for two pairs and `Δ_ABT` for three. In words, the smaller pieces (certificates of the smaller seeds, one pair closed, §116)
+can cancel the fully open piece by at most half a turn.
+- `[T]` On all `315` seed representatives at `64` (`4,095` certificates, including each seed's deepest lift) and on `7,500` certificates of `1,500`
+  sampled seeds at `128`. For two pairs it holds exhaustively: on all `56 × 128 = 7,168` lifted equality seeds at `64` and all
+  `1,384 × 128 = 177,152` at `128` (lane L1), with `v(M) = 2n + 28 + 2d_l + 2d` exact on every representative and slack at least `24` (`64`) and
+  `8` (`128`) on the deep lifts. The cancellation past `M` at O–M ties is at most `56` (`W = 72`), `8` (`W = n/2 + 16`) and `16` (octagons) at `128`. It is tight on the orbit (`80 + 32 = 112`) and re-checked here on the orbit at all `128` lifts.
+- For two pairs the gap is one residue in `F₂` at depth `v(M) + n/2`: the openings' orientation-free third-order coefficient plus the
+  orientation digit at `n/2`. The lemma holds iff that residue is nonzero (lane L4). The deep cancellation past `M` is `8`, `8` and `56` on three
+  rows, against `n/2 = 32`, `32`, `64`.
+- With (W*) the seed's excess is the fully open piece plus at most half a turn. For two pairs the fully open piece is `M`, of depth
+  `2n + 28 + 2d_l + 2d` (§189): a five-point quantity of the **folded** set, read one level down. **That is the fold recursion for the lift
+  part: half a turn at the seed's own level, on top of a square of the folded configuration's five-point Pell depth.**
+
+**Status.** Proved:
+- the δ-ring structure of the fold, and the exact octave law with one carry;
+- the committee anatomy of two-pair seeds;
+- the classification of the seeds new at each level;
+- the exact doubling of the excess under dilation.
+
+Open:
+- (W*), at two pairs a single `F₂` residue;
+- the depth of the fully open piece at every level (§§184, 185, 189: proved in characteristic `2`, transfer measured);
+- the two caps for new seeds;
+- (ET) for ties of three or more openings.
+
+The prize is not proved.
+
+---
+
+## M26. The mixed term is a five-point square of the folded set: the folded Pell law by folding the pair into a doubled letter, the depth law of the mixed term, the floor as the folded set's energy, and what (W*) gives and does not give `[P]` / `[T]` / `[D]` / `[C]` harness `o026nd`
+
+*Rounds 5–7 of lanes L1–L3, continuing M25. The fold recursion now reaches its first base case: for seven points every depth in a two-pair seed is
+a quantity of one five-point set, the folded one.*
+
+**The folded Pell law, proved by folding** `[P]` in the carry-free model (claim 1; lane L2). Take the folded five-point set
+`F = {x_a, x_b} + r` (each quarter-turn pair collapsed to its leader). Folding `F` another `log₂(n/dl)` times brings `x_b = θx_a` onto `x_a`, so the
+pair becomes a doubled letter opened by `π^{dl}`. The doubled-letter factorisation (§116 in characteristic `2`, M24) and Frobenius then give
+
+`q₁(F) = η_a² q₁′(r) + π^{dl} η_a Σ η_jη_k(η_a + η_l)² + O(π^{2dl})`,
+
+so **`d ≥ min(E(r), dl + 2e_min, 2dl)`**, with equality `d = E(r)` when `E(r)` is the unique minimum. For octagons (`dl = n/4`) this proves M24's
+mixed wall (R) in the model, with margin `n/2 + 2d − 2S − E(r) ≥ 16`. In the true certificate (R) then rests only on §189's transfer identity
+(see the next paragraph). Lane L2 also corrects its own round-3 target by one turn: with `v(M) = 2n + 28 + 2d_l + 2d`, (R♭) is
+`2d_l + 2d > E_min − n/4`.
+
+**The depth of the mixed term** (claim 2; lane L1). **(M5):** on every seven-point two-pair seed at skeleton `W − 4`, at every lift,
+
+`v(M) = 2n + 28 + 2d_l(F) + 2d(F)`.
+
+- `[T]` Exact on all lifted equality seeds at `64` and `128`. §189's deviations `−8`, `+8`, `+24` come from non-equality seeds (where `u = 0`).
+  The only folded top quad that can occur at equality (`d_l = n/8`) has deviation `0`.
+- `[P]` The reduction:
+  - `M = −2(O_a + O_b) − O_a(κ_A − 1) − O_b(κ_B − 1) + Σ₁₉`, and in characteristic `2` the square `δ²X²` is carried by the mixed difference of the
+    four committees that take one point of each pair;
+  - these four have the same chord-level profile (`x_a′ = ±ix_a` has the same closeness to every other point), so §154's chord carries
+    multiply their mixed difference by one common factor and do not move its valuation.
+- Open: the same statement for the second digits of the cross weights `K(s, t)` (the worst is the lift digit `K(x_a, x_a′)` at `n/2`), of
+  `c(x)` and of `N(S)`.
+
+**The floor is the folded set's energy** `[P]` (claim 3; lane L3). A single has the same chord to `x_a` and to `ix_a`, so `E_min = E(F)`. Every
+depth in §189's split is then a five-point quantity of `F`, and (W*) reads
+
+`fe ≤ 3n/2 + 2d_l + 2d − E(F)`.
+
+**For seven points the fold recursion ends after one fold**, at a five-point set, where the five-point lemma leaves no accidents.
+
+**What (W*) gives, and what it does not** (claim 4; lane L3).
+- `[D]` The right side is maximal on a folded top quad: `9n/4 − 24 + c_n`, with `c_n` the top-quad carry of §189. At `64` this is `112`
+  (`c₆₄ = −8`), attained on `(13, 21, 29, 33, 37, 45, 61)`, whose own floor excess is only `32` (lift-free). So the closed form is about twice the
+  attained `72` (`64`) and `144` (`128`): (W*) is true but not sharp, because its maximisers are led by the openings.
+- `[D]` A sharp bound needs §189's three cases (opening-led, M-led, O–M tie) and M25's two caps.
+- `[P]` For three pairs, inclusion–exclusion gives `Δ_XYZ = M_XY(Z open) − M_XY(Z closed)`. In characteristic `2`, `M_XY` is a square, so the third
+  opening costs a full turn, which is §185's `C₁₁₁ = 0`. In the true ring the carry brings a linear term back. The orbit's `80` fits, but no
+  slope law is known.
+
+**The exact corner identity and the cousins** `[P]` (lane L2).
+- *Corner identity.* `G(s_a, s_b) = Σ₀ + s_aΛ_a + s_bΛ_b + π²i^{s_a+s_b}K`. The lift digits `Λ` sit exactly half a turn below the openings: a lift
+  multiplies the pair factor by `i`, a relative change `1 − i`, the chiral half of the fibre of `2`. So (W*) can fail only at an O–M tie
+  followed by cancellation past `v(M) + n/2`.
+- *The model cannot stop the carry.* In the carry-free model every component of the certificate is a square, so the stop must come from the true
+  field's half-fibre, where `1 − i` and `1 + i` differ (peer §191's reading).
+- *Cousins.* `O_a + O_b = −h_b²(φ_a − φ_b) − (h_a² + h_b²)φ_b`. The hole mismatch `h_a² + h_b²` sits at relative depth `4d_l` when `d_l ≤ n/8`;
+  Pythagoras is the octagon case `d_l = n/4`. Away from an O–M tie, `v(G) = V_P + min(ρ′, μ)`, so cousins have no wall to prove. Handedness can
+  enter only when `4d_l` reaches the lift depth `n/2`, i.e. at `d_l = n/8`, the `W = 72` and `W = 80` bands of M22.
+
+**What uniformity in `N` needs** `[D]` (lane L3). The folded set of a seed has `(N + s)/2` points, so it is five-point only for `(N, s) = (7, 3)`
+and `(9, 1)`. In general the recursion runs about `log₂ N` folds, and each extra opening of a square costs a full turn, so (W*) weakens with `N`.
+A uniform proof needs:
+- the minimal-opening tie bound `τ < n − 8` uniformly in `N` (§§188, 190, given the cube law);
+- **a tie lemma**: whenever two layers of the open-pair decomposition tie, the cancellation goes at most half a turn past the deeper one,
+  uniformly in `N` and `p`;
+- a bound on the number of tie steps.
+
+**Status.** Proved:
+- the folded Pell law (model);
+- the floor as the folded energy;
+- the corner identity;
+- the reduction of (M5) to the second digits of `K`, `c`, `N`.
+
+`[T]`: (M5) and (W*) for two pairs, exhaustively at `64` and `128`.
+
+Open:
+- the second digits (making (M5) a theorem);
+- the `F₂` residue of (W*) at two pairs (lane L2, in progress);
+- the tie lemma uniform in `N`.
+
+The prize is not proved.
+
+---
+
+## M27. The corners of a seven-point seed: half of two-pair (W*) proved, the lift digit invisible to the mixed term's main part, an exact identity between complementary corners, and the naive tie lemma refuted `[P]` / `[T]` / `[C]` / `[X]` harness `o026nh` (first pushed as `o026ng`, a letter a peer had just taken)
+
+*Lanes L1–L3, rounds 6–8, with the peer's twist-free transfer (§194). The two-pair lemma (W*) is now half proved; the other half and the
+three-pair case are isolated.*
+
+**The setting changed (§194).** The true depth is `v(G) = n + ord D(q₁q₂)`, the carry-free derivative of the cosine Pell product computed in
+`F₂[[π]]` with the true exponents and lifts and with no quarter-turn twist (`[T]`). It is exact on every two-pair class set at `64` and on all `1000`
+two-pair seeds. Its only misses off antipodal pairs are `8` class sets of the §110 orbit, at the lifts where `u` reaches `n + 4`. So:
+- the fold conserves the excess exactly wherever the transfer holds; M24's "half a turn per fold" carries an `[X]`;
+- the two-pair lift part is a characteristic-`2` computation in which a lift is `x ↦ x(1 + πⁿ)`. A new lane (L5) is working on the open half
+  below in that language.
+
+**Two-pair (W*): the same-handed half** `[P]` given (K) and the observed handedness law (lane L2).
+- *The difference identity.* From the exact corner identity (M26), the two deep corners differ by the lift digits' rotation tie:
+  - same-handed deep: `G₀₀ − G₁₁ = −(Λ_a + Λ_b) + π²(K(i,i) + K(−i,−i))`;
+  - opposite-handed deep: `G₀₁ − G₁₀ = (Λ_b − Λ_a) + π²i(K(i,−i) − K(−i,i))`.
+
+  In both, the `Λ`-part sits at `V_P + n/2 + τ_Λ`, where `τ_Λ` is the eighth-turn rotation tie of the lift digits `λ_y = iQ_y(−i) − Q_y(i)`.
+- *The count by levels* `[P]`. Exactly, `λ_b/λ_a = R(i)·ℓ(θy)/ℓ(y)` with `ℓ(y) = −π + iE(y)`. At relative depth `n/2` its residue gets:
+  - `1` from `R(i)` exactly when the same-handed class is shallow;
+  - `+1` from the edge-midpoint single;
+  - `0` from the other singles (`≥ 5n/8`);
+  - `0` from the huddle factor (`≥ n`).
+
+  So **`τ_Λ = n/2` exactly iff the deep class is same-handed**. The count that picks the shallow handedness (M24) also decides whether the deep
+  corners separate at half a turn.
+- *Conclusion.* On the same-handed-deep half the deep depth is at most `V_P + n`. At an O–M tie that is at most `n/2 − m_R` past `M`, below
+  half a turn by the margin `m_R ≥ 16` of (R) (M26). Input (K) is that `M`'s corner variation sits below that level; it is observed, and at least
+  `v(M) + 56` at `64`.
+- *The opposite-handed half is open* `[C]`. There `τ_Λ > n/2`, so the deep corners agree past `V_P + n`. The decisive object is the ratio
+  `R′ = iQ_b(−i)/Q_a(i)`: (W*) holds iff the digits of `h_b²(1 − R′)` and of `M` disagree within `n/2` after `v(M)`. Exactly,
+  `R′ − 1` splits into four pieces:
+  - `W′ − 1`, an explicit unit of `Q(ζ₁₆)` (the weight times the midpoint factor);
+  - the two equal singles;
+  - the huddle factor;
+  - a term at `7n/8`.
+
+  Its levels come in steps of `n/8`, the observed steps of `8` at `64`. The count there is finite and the same at every level, but not done.
+- *Cousins* (`d_l = n/8`) `[C]`. The cancellation past `M` is conjectured to be at most `n/2 − n/16`, where the weight's sixteenth-root phase
+  has its last digit (observed `56 = 64 − 8` at `128`).
+
+**The lift digit never reaches the mixed term's main part** `[P]` (claim 1; lane L1). The four committees taking one point of each pair carry
+`M` at leading order on octagons. In them the lift digit `K(x_a, x_a′)` (at `ν = n/2`) and the outsider's hole factor enter only as the product
+`c(y_ᾱ)K(y_α, y_ᾱ)`. Since `u² = −1`, `c(y₁) = −c(y₀)` and `K(y₁, y₀) = −K(y₀, y₁)`, so the product does not depend on which point of the pair
+the committee holds. It is one common factor, and **`M`'s main part is lift-blind to every depth.**
+- *Octagons.* (M5), `v(M) = 2n + 28 + 2d_l + 2d`, is `[P]` modulo one smoothness input (E2): the units' carries vary with orientation no faster
+  than the units. That needs `μ < n`, which holds on equality seeds with margin `≥ 8` `[T]`. Every other piece is deeper:
+  - the committees holding both pairs whole by `16`–`72`;
+  - those holding one whole pair by `≥ 56`;
+  - the carry pieces by `≥ 40`.
+- *Cousins.* The committees holding both pairs whole enter at leading order, sometimes carrying `M`, sometimes cancelling against the main part.
+  Their transfer is the missing input. No failure of (M5) is seen at `64` or `128`.
+
+**Complementary corners** (claim 2; lane L3).
+- `[P]` Every opening has `t(−i) = i·t(i)`, and every piece of a seven-point seed has `|J| ∈ {p − 1, p}`. Hence for a corner `F` and its
+  complement `F^c` (every orientation flipped),
+
+  `i^{p−1}·G(F) − G(F^c) = i^{p−1}(1 − i)·Δ_full + R_F`,
+
+  in which all minimal openings cancel exactly (`R_F` holds the cofactors' orientation changes). This is §191's mirror half made exact.
+- For two pairs, (W*) follows from two inputs:
+  - (H): complementary corners have equal depth, which is the handedness law, `[T]` on all `2,240` pairs at `64`;
+  - (C): the combination lies at most `v(Δ_full) + n/2 + 4`, `[T]`.
+
+  Neither is derived.
+- [X] For three pairs (H) fails. The lane checked `8` lift patterns per seed, but on the orbit the complementary corners differ on `32` of the
+  `128` lifts (`292` against `276` at the lift of `33`).
+- For general `N` the route gives only `v(G) ≤ v(Δ_full) + (p − e)·n/2`, which is not uniform.
+
+**The naive tie lemma is false** [X] (claim 3; lane L3). "Two tied partial sums of the open-pair decomposition cancel at most `n/2` past the tie"
+fails on `684` of `3,850` two-pair and `228` of `2,428` three-pair ties at `64`. On the orbit at the lift of `33`, `Δ_AT + Δ_BT` and `Δ_AB + Δ_ABT`
+tie at floor `+ 72` and `G` lands at `112`, `40` past the tie. What holds `[T]` is (W*) itself, `v(G) ≤ v(Δ_full) + n/2`, with `Δ_full` the
+deepest piece, on all `4,095` certificates at `64`.
+
+**The seven-point seed bound, given (W*)** (lane L3).
+- `[P]` With `T` the minimal openings' sum, `G = T + Δ_full` exactly. The three cases (T leads, `Δ_full` leads, they tie) give `fe ≤ τ_T + n/2`,
+  where `τ_T` is the depth of the openings' even tie at that lift.
+- `[C]` With the cube law's `τ_free < n − 8` (§§190–193) and an assumed bound on the tie's orientation part, `B(n) ≤ 2n − 12`. That is consistent
+  with the attained `9n/8` (two pairs) and `7n/4` (orbit), but not sharp.
+- For `N ≥ 9` there are `p − e` layer steps, and nothing bounds them yet.
+
+**Status.** Proved:
+- the same-handed half of two-pair (W*), given (K) and the handedness law;
+- the lift-blindness of `M`'s main part;
+- the complementary-corner identity;
+- (M5) for octagons, modulo (E2).
+
+Open:
+- the opposite-handed half (a finite count in steps of `n/8`, lane L5 working in §194's characteristic-`2` form);
+- the cousins' committees holding both pairs whole;
+- (W*) for three pairs, where (H) fails;
+- uniformity in `N`.
 
 The prize is not proved.

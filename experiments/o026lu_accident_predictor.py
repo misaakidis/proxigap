@@ -22,7 +22,8 @@ The predictor.
 
 Claims.
   (1) [T] Exhaustively at level 64, lift 0 (scratch predictor.py over the census of section M2): the predictor gives the floor excess of all
-          11,440 seven-class sets, 11,438 by the rules above and the last two by the fitted bit.  No certificate, Pell coordinate or skeleton
+          11,440 seven-class sets, 11,438 by the rules above and the last two by the fitted bit (tag corrected to [C] for
+          the fitted bit, fitted on its own two examples; lift-0 class sets only, not every configuration; review M20).  No certificate, Pell coordinate or skeleton
           is computed: only the tile tree, the counts and a handful of relative digits.
   (2) [T] Re-checked here against the certificate itself on 300 random seven-class sets and on the cascade rows.
 Runtime: about 5 s.  The prize is not proved.

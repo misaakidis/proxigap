@@ -29,7 +29,7 @@ Claims.
           of the 16 sampled no-octagon square rows; the remaining one, [113, 177, 129, 193, 105, 77, 197] (split digit 4, offset +4, excT 132),
           has the level-64 octagon family's tile pattern without an octagon.  The octagon carry rule holds at level 64 lift 0 only (with random
           lifts at 128 it is not necessary).
-Runtime: about 5 s.  The prize is not proved.
+Runtime: [X] about 5 s -> about 1 s (review, M20).  The prize is not proved.
 """
 import cmath
 import collections
