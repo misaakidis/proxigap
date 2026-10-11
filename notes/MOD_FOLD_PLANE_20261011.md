@@ -1680,6 +1680,9 @@ fold by squaring (`[C]` as a complete description, (ET₂)).
 - `M` does not feel the lift up to `v(M) + n/2`, since every one of its monomials holds both openings. Flipping an opening moves it by exactly
   `v(O) + n/2` (§114). So the shallow member sits at `v(O) + n/2`.
 - **Every deep lift is an O–M tie** `[T]`. The openings' tie remainder meets the lift-independent mixed term, and `G` cancels past it.
+  [X] (lane L1, all two-pair equality representatives at every lift: at `64` the deep lifts split `512` led by `M`, `512` led by the openings,
+  `512` O–M ties; at `128`, `1,024` / `7,680` / `2,304`, plus `256` shallow and `5,632` lift-free ties. The rows below are ties; the statement holds
+  on them, not on every deep lift.)
   - On the octagon `(9, 13, 29, 37, 45, 49, 61)` at `64` the tie is at floor `+ 64` and `G` is `8` past it.
   - On M22's maximum row `(1, 5, 9, 37, 53, 65, 73)` at `128` every lift ties at floor `+ 80`, and `G` is `40` or `56` past it.
   - So §189's cap `μ − skeleton` bounds only the shallow member (corrected in §190's addendum).
@@ -1708,7 +1711,9 @@ are not pinned (`v(Δ_full) − mo` ranges over `16`–`64` for two pairs and `5
   - `contact ≤ n − ν_max`.
 
   With `ε_D ≤ 0` (dilated seeds never exceed doubling, observed), the recurrence of M24 then gives `B(n) ≤ 9n/8` for two-pair seeds at every level
-  `[D]`. Three-pair seeds go beyond it (the orbit's `112 = 7n/4` at `64`).
+  `[D]`. [X] (lane L1: per seed `ε_D ≤ 0` fails, `fe(DX) − 2fe(X) = +8` or `+16` on `2,560` of `35,840` dilations, exactly the classes with
+  `u = 4`; the max form holds, the largest dilated excess at `128` is `104 < 2B(64) = 144`, so the recurrence `B(n) ≤ max(2B(n/2), B_new(n))`
+  survives; per seed the data fit `fe(DX) ≤ 2fe(X) + 16·[u(X) = 4]` `[C]`.) Three-pair seeds go beyond it (the orbit's `112 = 7n/4` at `64`).
 
 **The remaining lemma** `[C]` (claim 4; lanes L3, L4). **(W*) A seed's certificate is at most half a turn deeper than its fully open piece:**
 
@@ -1717,7 +1722,9 @@ are not pinned (`v(Δ_full) − mo` ranges over `16`–`64` for two pairs and `5
 where `Δ_full` is `M` for two pairs and `Δ_ABT` for three. In words, the smaller pieces (certificates of the smaller seeds, one pair closed, §116)
 can cancel the fully open piece by at most half a turn.
 - `[T]` On all `315` seed representatives at `64` (`4,095` certificates, including each seed's deepest lift) and on `7,500` certificates of `1,500`
-  sampled seeds at `128`. It is tight on the orbit (`80 + 32 = 112`) and re-checked here on the orbit at all `128` lifts.
+  sampled seeds at `128`. For two pairs it holds exhaustively: on all `56 × 128 = 7,168` lifted equality seeds at `64` and all
+  `1,384 × 128 = 177,152` at `128` (lane L1), with `v(M) = 2n + 28 + 2d_l + 2d` exact on every representative and slack at least `24` (`64`) and
+  `8` (`128`) on the deep lifts. The cancellation past `M` at O–M ties is at most `56` (`W = 72`), `8` (`W = n/2 + 16`) and `16` (octagons) at `128`. It is tight on the orbit (`80 + 32 = 112`) and re-checked here on the orbit at all `128` lifts.
 - For two pairs the gap is one residue in `F₂` at depth `v(M) + n/2`: the openings' orientation-free third-order coefficient plus the
   orientation digit at `n/2`. The lemma holds iff that residue is nonzero (lane L4). The deep cancellation past `M` is `8`, `8` and `56` on three
   rows, against `n/2 = 32`, `32`, `64`.

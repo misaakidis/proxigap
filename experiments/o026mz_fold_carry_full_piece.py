@@ -16,14 +16,15 @@ Claims.
           at a seed, so the second Witt component carries no information beyond the first: the information sits in the committee units' second
           digits (cross weights K = 1 + 2 x_t/(x_s - x_t), second digit at relative depth n - nu, sign flipped by the lift of x_t).  Checked on
           the orbit and an octagon at 64 and the W = 72 cousin at 128.
-  (3) [T] Two-pair seeds (section 189's split G = O_a + O_b + M, M lift-independent).  The shallow lifts are led by the openings; every deep
-          lift is an O-M tie, and G goes past the tie by 8 on the octagon (9, 13, 29, 37, 45, 49, 61) at 64 (tie 64, fe 72) and by 40 / 56 on the
+  (3) [T] Two-pair seeds (section 189's split G = O_a + O_b + M, M lift-independent).  The shallow lifts are led by the openings; on the rows
+          here the deep lifts are O-M ties (not on every seed: lane L1 finds deep lifts led by M or by the openings too), and G goes past the tie by 8 on the octagon (9, 13, 29, 37, 45, 49, 61) at 64 (tie 64, fe 72) and by 40 / 56 on the
           W = 72 cousin (1, 5, 9, 37, 53, 65, 73) at 128 (tie 80, fe 120 / 136).  [X] "The two deep corners agree up to a unit to n/2 + v(M)" fails:
           on (1, 5, 9, 17, 29, 33, 49) they agree only to floor + 80 (singles at lift 0; 84 at another lift, lane L4) against 96.
   (4) [C] (W*) v(G) <= v(Delta_full) + n/2: a seed's certificate is at most half a turn deeper than its fully open piece (Delta_full = M for two
           pairs, Delta_ABT for three).  [T] lanes: all 315 seed representatives at 64 (4,095 certificates incl. each seed's deepest lift) and
           7,500 certificates of 1,500 sampled seeds at 128, tight on the orbit (80 + 32 = 112).  Re-checked here on the orbit at all 128 lifts
-          and on the two-pair rows of (3).
+          and on the two-pair rows of (3); for two pairs
+          exhaustively on all lifted equality seeds at 64 (7,168) and 128 (177,152), lane L1.
 Runtime: about 10 s.  The prize is not proved.
 """
 import itertools
