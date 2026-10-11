@@ -8084,6 +8084,28 @@ follow from a birth bound independent of `N`; the nine-point data at `64` are be
    - (U) at every level.
    - (E′) and (C): a seed birth bound uniform in `N`.
 
+**Addendum: §§181, 182 in the chain** `[D]`.
+1. **The multi-pair newborn step** (item 5) is proved in §182.
+   - The gap after deleting `p` antipodal pairs is at most `5n/4 − 64` for every `p` and `N`, because every sibling-free five-point committee has energy in `[64, 5m/2]`. The bound is attained from `p = 1, 2, 3, 4` pairs at `n = 64, 128, 256, ≥ 512`.
+   - `E_min` is fold-invariant, so the gaps of a whole chain telescope to `E_min(end) − E_min(X) ≤ 5n/4 − 64`, replacing §166's geometric series.
+   - The survivors of the chain are the odd classes of `X`, the support of `P_X mod (1 + t)^m` over `F₂`. A configuration is newborn-type exactly when some weight equals `5`, and seeds are where the weight jumps over `5`.
+2. **(D) for two pairs** (link (D), item 1 of (S7)), proxigap-0f:
+   - equidistant `[P]` §175;
+   - swapped `[P]` §181, by the Moore determinant;
+   - unequal openings `[P]` §181 addendum (`Φ ≥ 1` by a case analysis over the single types);
+   - corrections `[T]` to `128`.
+3. **The conditional numbers** (replacing item 8's overall figure and L4).
+   - For every `N`: `excess(X) < n + (5n/4 − 64) + B(n)` given (O) and the seed birth bound `B`.
+   - For seven points, a chain has either one newborn (and then no seed) or a seed (and then no newborn), so `excess < n + max(5n/4 − 64, 7n/4) = 11n/4` given (O), (S), (U), down from `21n/4`.
+   - On the data (§182 claim 6) the octave transfer of newborn folds never gains, and newborn-type configurations satisfy `excess ≤ e(S₅) − E_min(X)`.
+4. **The ranked open list**, updated:
+   - (S7): a general bound on the corrections, the three-pair reduction, and the newborn no-tie statement (§180).
+   - (O): `c < n/2`, the transient bound, and (O-nv); for newborn folds, the measured "never gains".
+   - (U) at every level.
+   - (E′) and (C): a seed birth bound uniform in `N`, for seeds born where the parity weight jumps over `5`.
+
+The prize is not proved.
+
 ## 179. The carry-free octave law: the fold halves the quarter-turn twist, so the excess drops by at most half a turn under each fold `[P]` / `[T]` / `[D]` harness `o026mi`
 
 **Where this sits.** Obligation (O) of the proof chain (§178): the octave rule in the safe form. §§174, 177 reduced it to a criterion (`c < n/2`). This section replaces the criterion by an exact law, with no exception classes, in the carry-free model.
@@ -8208,6 +8230,85 @@ In addition, `S ≤ Q/2` whenever an A or B single exists, and `e(r) ≤ 2Q`. Wr
 The mirror patterns follow by swapping `a` and `b`. In the last row, two A singles at the same depth have `D ≤ Q/2`, since otherwise they would differ by `2Q` and form a pair. The bound `min(D₁, D₂) ≥ 2S ≥ 2` is attained, by two A singles at depths `2, 4` and a B single at `4` with `S = 1`, at every level. This matches the computed minimum `Φ = 2`.
 
 So the two-pair reduction lemma is a theorem for all two-pair seeds, except for the correction terms, which are checked exactly to level `128`. The prize is not proved.
+
+## 182. The multi-pair newborn step, uniform in N: survivors are odd classes, the gaps telescope, and the newborn part of the excess is at most 5n/4 − 64 `[P]` / `[T]` / `[M]` harness `o026mm`
+
+**Where this sits.** §178 lists the multi-pair newborn step for `N ≥ 9` as open. A configuration with `p ≥ 2` quarter-turn pairs and at least five other points is not a seed, and its fold factors exactly (§178 addendum, `o026mh` claim 7); what was missing is a gap bound independent of `p` and `N`. This section proves one and, along the way, removes the geometric series of §166. `[D]`
+
+**The picture first** `[D]`. Put the classes on the 2-adic tree, one level per binary digit. A fold forgets the top digit, so two points that differ only in that digit meet: they become antipodal, and §116 removes them as an exact hole factor `(2 − η²)²`, of depth `8` (their `4 + 4` share of the floor's `4N`). The certificate forgets the pair completely. The floor does not: its energy term is the cheapest committee of all of `X`, which may use points that will be annihilated. So the excess is the floor's bookkeeping error, the energy it credits to points that do not survive. Two facts make the error small:
+- energy is a 2-adic distance, and forgetting digits above a distance does not change it, so nothing accrues along a chain except at newborns;
+- every five-point committee has energy in a fixed window, `[64, 5m/2]` at level `m`.
+
+**(1) Energy range** `[P]` (claim 1). Write the energy of a five-point set `B` as a sum over the tree's nodes:
+
+`e(B) = 40 + Σ_{i≥1} 2^{i+1} Σ_u C(b_u, 2)`,   `b_u` = the number of points of `B` in the class `u mod 2^{i+2}`,
+
+since a chord meeting at depth `j` costs `4 + 4 + 8 + … + 2^{j+1} = 2^{j+2}`. At level `m ≥ 32`, five points with no two opposite have `64 ≤ e(B) ≤ 5m/2`.
+- Maximum. No opposites means `b_u ≤ 1 mod m`, hence `b_u ≤ 2 mod m/2`, `≤ 4 mod m/4`, `≤ 8 mod m/8`. The weights double going down, so the maximum puts all five points in one class mod `m/8` (a ball of `16` classes), split `4 + 1` mod `m/4` and `2 + 2` mod `m/2`: `e = 5m/2`.
+- Minimum. A `3 + 2` split mod `8` and one double mod `16` are forced, and all points can be distinct mod `32`: `e = 64`, attained exactly when `B` covers the four classes mod `16` and is distinct mod `32`.
+
+Checked exhaustively at levels `32` and `64` (the identity, both bounds and the characterisation of `64`); at `128` by scratch `multipair.py`.
+
+**(2) The multi-pair newborn** `[P]` (claim 2). Let `X` at level `n` have `p ≥ 1` quarter-turn pairs and `r = N − 2p ≥ 5` other points. The quarter-turn relation is a perfect matching on the classes, so the pairs are disjoint and the rest has none. Applying §116 `p` times,
+
+`G_{n/2}(X²) = (−1)^p Π_j (2 − η_j²)² · G_r(rest²)`,   so exactly   `excess_{n/2}(X²) = gap + excess_{n/2}(rest²)`,   `gap = E_min(rest²) − E_min(X²)`.
+
+The rest has no antipodal pair at the fold level, so by (1), `0 ≤ gap ≤ 5n/4 − 64`, **for every `p` and every `N`**. This is sharper than §166's `5n/4` for one pair, and its proof does not use the shape of the cheapest committee. Checked: the factorisation for an eleven-point, three-pair fold at level `128`.
+
+**(3) Sharpness** `[P]` (claim 3). `gap = 5n/4 − 64` exactly when the rest is five points forming the maximal cluster and `X²` has a `64`-committee. A `64`-committee takes at most one point from each pair, since the two agree mod `32`. The cluster supplies `3, 2, 1, 1` classes mod `16` at `n = 64, 128, 256, ≥ 512`; at `n ≥ 512` it agrees mod `32`, so it gives at most one point. Hence the bound needs `p ≥ p_min(n) = 1, 2, 3, 4`, and `p_min` suffices.
+
+| `n` | `N` | `p` | gap `= 5n/4 − 64` | excess at the fold level | excess at level `n` |
+|---|---|---|---|---|---|
+| `64` | `7` | `1` | `16` | `16` | `16` |
+| `128` | `9` | `2` | `96` | `96` | `96` |
+| `256` | `11` | `3` | `256` | `256` | `240` |
+| `512` | `13` | `4` | `576` | `576` | `496` |
+
+Necessity is checked exhaustively over all maximal clusters: `512` at `128` with one pair and `1024` at `256` with two pairs, none reaching `64`. The last column is the true certificate on lifts. The octave transfer of these newborn folds loses `0, 0, 16, 80`, in the safe direction of (O) (§178). So the uniform bound is attained, but only from thirteen points on at large levels; for fixed `N` the maximum is smaller (seven points at `128`: `56`, §166).
+
+**(4) The gaps telescope** `[P]` (claim 4). `E_min` is fold-invariant. With no two points opposite, every chord at clock `2n` has `v₂ < log₂ n`, and reading the exponents mod `n` keeps every `v₂` and so every chord energy. Along a fold chain, `E_min` therefore changes only at newborns, and there by exactly the gap. Summing,
+
+`Σ_j gap_j = E_min(end) − E_min(X) ≤ 5 n_last / 4 − 64`,
+
+with `n_last` the level of the last newborn: the end (five points or a seed) is sibling-free at that fold level, so (1) applies. This replaces §166's geometric series (`Σ gap < 5n/2`) by a single window of the energy functional, independent of `N` and of the number of newborns.
+
+**(5) The survivors are the odd classes** `[P]` (claim 5). After the folds down to level `m`, the surviving points are, as classes mod `m`, exactly the classes holding an odd number of points of `X`.
+- Proof by induction. A class mod `m` splits into two classes mod `2m`, each holding at most one survivor of the previous step; the two survivors annihilate exactly when both are present.
+- In `F₂[t]`: the survivors at level `m` are the support of `P_X(t) = Σ_{x∈X} t^x` reduced mod `t^m − 1 = (1 + t)^m`. The fold is the binary Taylor truncation at `t = 1`, and annihilation is carrying in the Pascal triangle mod `2`.
+- The weights `w(m)` of these reductions are odd and non-increasing, from `N` down to `w(4) = 1`, and they read off the chain. A plain fold is where `w` stays; a newborn is where it drops and stays `≥ 5`; a five-point end is where it reaches `5`; a seed is where it **jumps over `5`**, from `≥ 7` to `≤ 3`.
+- So a configuration is newborn-type exactly when some reduction of `P_X` mod `(1 + t)^m` has weight `5`. Every other configuration meets a seed at the level of the jump, with at most three singles there (§176).
+
+Checked on `68` random chains with `N = 9, 11, 13` at `128` and `256`: survivors, weights, telescoping and fold invariance.
+
+**(6) Survivor depth** `[M]` (claim 6). For a chain that reaches five points, with `S₅` the five survivors,
+
+`v(G(X)) = 4N + n + e(S₅) − loss`,   that is,   `excess(X) = e(S₅) − E_min(X) − loss`,   `loss ≥ 0`.
+
+On `1 112` random five-ending chains (`N = 7` to `13`, `n = 128, 256, 512`; scratch `survivors_big.py`) the loss is `0` on `1 106` and `8` on `6`; it is never negative. The harness rows give `40` more with loss `0`, and the sharp rows of (3) have losses `0, 0, 16, 80`. The loss is the octave transfer of the newborn folds; at `128` it is the `−8` class of §166 claim 3. Read with the floor, a newborn-type configuration has
+
+`4N + n + E_min(X) ≤ v(G(X)) ≤ 4N + n + e(S₅)`:
+
+the certificate is never deeper than the floor of its own survivors. The upper inequality is what (O) has to deliver along the chain. Once it holds, `G ≠ 0` and the excess is at most `5n/4 − 64`, for every `N`.
+
+**Consequences for the proof chain** `[D]`.
+- The multi-pair newborn step is proved, for every `N`, with a constant independent of `N` and `p`.
+- The conditional theorem of §166, with §179's half turn per fold, becomes
+  `excess(X) < n + (5n/4 − 64) + B(n)` for every `N`, replacing `(7/2)n + B(n)`.
+- On the data, the octave transfer of newborn folds only loses, so the newborn-type bound is `e(S₅) − E_min(X) ≤ 5n/4 − 64`.
+- Uniformity in `N` now rests only on (O) and on the seed birth bound `B`, for seeds born where the parity weight jumps over `5`.
+
+The prize is not proved.
+
+## 183. The seed step on the certificate side: at a double coincidence the mixed coefficient of the carry-free certificate is a perfect square `δ²X²` `[T]` / `[D]` / `[C]` harness `o026mp`
+
+**Setting** (the peer 0f's suggestion; §§175, 181 for the committee sum). Over a field of characteristic `2` the quarter-turn constant is `1`, so a quarter-turn pair becomes a coincident pair and a seed becomes a double coincidence. The carry-free certificate is `F = D(q₁q₂)` (§177 at `I = 1`), with `η = x + 1/x`, `x̄ = 1/x`, `D = Σ_c x̄_c ∂/∂η_c`. Pull the two pairs apart by nilpotents, `x_a, x_a + ε₁, x_b, x_b + ε₂` (`ε_i² = 0`), next to three singles, and let `C` be the `ε₁ε₂` coefficient of `F`: the mixed derivative at the double coincidence. Computed exactly over `GF(2³¹)` with dual numbers.
+
+**Results** `[T]`.
+- `F` vanishes at the double coincidence (the analogue of death), and its single openings, the `ε₁` and `ε₂` coefficients, are nonzero.
+- **`C` is a perfect square as a polynomial in the configuration**: perturbing any of the five configuration points by a third nilpotent `ε₃`, the `ε₃` coefficient of `C` vanishes on `12` random configurations × `5` points. A polynomial over a perfect field of characteristic `2` is a square iff all its formal partial derivatives vanish. As a control, the generic certificate is not a square: its partial derivatives are nonzero on `12 × 7` points.
+- `C` vanishes when the two pairs coincide (`x_a = x_b`). It does not vanish when two singles coincide or when a single meets a pair point. So **`C = δ²X²`** with `δ` the pair chord and `X` a polynomial free of the singles' Vandermonde. This differs from the committee-sum identity of §175, where `X = V_r + δΣ_c(y_a + y_c)(y_b + y_c)` carries the singles' Vandermonde `V_r`.
+
+**What it gives** `[D]` / `[C]`. At a seed in the true problem the certificate is a forced first-order tie between the two openings (the peer, §147 claim 6) plus this mixed term, multiplied by the two quarter-turn displacements `(i − 1)²` of depth `n/2` each. Its leading part is therefore a square of known shape, of depth `n + 2(ord δ + ord X)` once the first-order tie has cancelled. The seed step for the certificate (the transfer at equality of (O), and the seed side of (U)) reduces to a bound on `ord X`: the certificate-side analogue of §175's case A / case B split. Next: identify `X` in closed form and bound its depth by the openings. The prize is not proved.
 
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
