@@ -9490,5 +9490,46 @@ So the 2-adic content of the prize is a statement about where the zeros of `g_k`
 
 The prize is not proved.
 
+## 202. The five-point cofactor's zeros are universal collapse zeros, so the five-point lemma says "no accidents"; the collision-free conjecture H (every zero at a chord level) would give the octave rule outright `[P]` / `[T]` / `[C]` harness `o026no`
+
+**Setting.** This is §200's series `g_k(π) = Ψ((1 + π)^k)`. A zero `ρ` sits at effective level `1/v₂(ρ)`, and the depth at level `m` counts the zeros by `min(1, m/level)`. The **finest chord** of a configuration is `d = max 2^{v₂(k_a − k_b)}`.
+
+**A chord's zeros** `[P]` (claim 1). Write `x_i + x_j = x_i(1 + (1 + π)^D)`, with `D = k_j − k_i` and `b = v₂(D)`. Its zeros in the disk are `π = ζ − 1` with `ζ^D = −1` and `ζ` of 2-power order. These are the `2^b` primitive `2^{b+1}`-th roots of unity, each at level `2^b`. So **a chord of depth `d` contributes exactly `d` zeros, all at level `d`**: its own depth, counted as zeros.
+
+**The five-point cofactor is universal** `[T]` (claim 2). Write `g₅ = 2i·Π(x_i + x_j)·H₅` (§199). Remove the chord zeros of claim 1 from the zeros of `g₅`. What is left is the same on every five-point set tested (`25` at `64`, `10` at `128`):
+- order `3` at `π = 0`;
+- `3` zeros at level `1`;
+- `6` zeros at level `2`;
+- `8` zeros at level `4`;
+
+`20` in all. These are **collapse zeros** at the eighth roots of unity, where five chiral points cannot stay apart. `H₅` has no zero that depends on the configuration.
+
+**Reading** `[D]` (claim 3). The five-point lemma, `v(H₅) = 20` at every level, says exactly that all twenty cofactor zeros lie at level at most `4`. So every zero of `g₅` is either a chord zero at its chord's level or a collapse zero, and **the five-point certificate has no accidents at any level.** At five points the zero distribution *is* the floor: the chords give `E`, and the collapse gives the constant `20`.
+
+**Conjecture H** `[T]` / `[C]` (claim 4). *A configuration without quarter-turn pairs has every zero of `g` at level `≤ max(4, d)`.*
+
+Evidence:
+- at five points, claim 2;
+- `12` seven-point sets at `64` (top zero level `= d = 16` on all) and `2` at `128` (top zero `= d = 32`);
+- proxigap-56's independent check of `20` collision-free sets at `64` and `128` with `N = 5, 7, 9`: the top zero level is at most `d` and is itself a chord level on all.
+
+With quarter-turn pairs H fails: §200 and §194 have clusters at level `48 > 32` (a deep even tie) and `152 > 128` (a newborn).
+
+**H gives the octave rule** `[P]` given H. For a collision-free `X`, `d ≤ n/4`. So by H no zero lies in `(n/2, n]`. Then:
+- the twist-free law holds at `X` and at `X²` (§200 claim 2);
+- the fold conserves the excess exactly (§200 claim 3).
+
+So **(O) for collision-free folds follows from H.** In Newton terms, H says the polygon's last segment, from the last coefficient `≡ 2 mod 4` to `j₀`, has length at most `d`. More generally, a coefficient with `v₂(c_j) = t` lies within `t·d` of `j₀`. This is proxigap-56's "carry ladder": each Kummer carry costs one chord length.
+
+**Two routes to H** `[D]`.
+1. *The carry ladder* (56). Charge each carry in the binomial expansion of `Ψ`'s coefficients to one chord. A chord of depth `d` is exactly where the binomial rows of its two points first differ.
+2. *Rouché by committees* (this lane).
+   - On a circle beyond the finest chord, every chord factor is counted fully, so each committee term has constant size, equal to its zero count.
+   - H then says that the cancellation among tied cheapest committees creates no zero beyond `d`.
+   - That holds if every such cancellation is a divided difference of chord products, i.e. (C)(i) of §178 for the certificate, since its zeros are chord zeros again.
+   - Quarter-turn pairs bring the `i`-twist into the cancellation. That is where non-chord clusters appear, and where the seed analysis of §§176, 189 takes over.
+
+The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
