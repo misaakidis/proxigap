@@ -8148,6 +8148,41 @@ So CORE2 is reduced to (ET) and the octave transfer.
 
 The prize is not proved.
 
+**Addendum: the chain after §§188–196 and M24–M27. The fold conserves the excess, and the orientation-free tie is a theorem; what remains is (O)'s carry lemma, the mixed terms, and (W\*)** `[D]`.
+
+*(O): the octave rule* (proxigap-88, §194).
+- The true certificate is `G = i^N·W`, a Wronskian of the cosine Pell vector against the shifted one, with no quarter-turn twist `[P]`. Also `v(G) = n + ord D(q₁q₂)` `[T]` (`11 432` of `11 440` class sets at `64`; every two-pair seed; random `7`- and `9`-point sets at `128` and `256`).
+- By Frobenius the **fold conserves the excess exactly** wherever this law holds at both levels.
+- §179's half-turn drop is an artifact of the twisted model (`[X]` for the true certificate). So the octave allowance `n` in this note's bounds (§§182, 187) is withdrawn.
+- The exceptions are in the safe direction: antipodal pairs, which are the §182 newborn losses, and three-pair transients.
+- (O) for collision-free folds is now one lemma: the halved certificate is carry-free, i.e. the second-order terms (the 4·(…) part) never undercut the Wronskian's first-order part.
+
+*The orientation-free part of (ET): a theorem in the square-wave model for every `N`.* A seed's minimal openings open one pair (three singles) or two pairs (one single), so these two cases are all there is.
+- **One-pair openings.** The cube law is proved in the main regime (§192) and with dipoles (§193). The level-set shape (one ball, or two dipole-translate balls) is proved by the four-region argument (§196). Digit costs are injective on subsets, so the cheapest odd moment is unique (§196).
+- **Two-pair openings.** Each opening is odd in each variable and has no dipoles (§195). The cheapest tie sets are explicit products `A × B` (§§195, 196), so their moments factor and the tie lands at `e + min_A + min_B`.
+  - Data note: random non-product subsets of `A × B` do produce equal-cost minima (`200` of `2 500` at `256`, where the moment formula then needs a second round). Real tie sets are products, so this never arises.
+- So **every even tie lands at `e + (cheapest odd square-wave moment)`**: §§190–191 together with §§192–196, `[P]` in the square-wave model up to 0f's near-pair sketch. The cost is below `n` per opened pair, independent of `N`.
+
+*The orientation-dependent part, (W\*)* (proxigap-f6, M25, M27): `v(G) ≤ v(fully open piece) + n/2`. It is `[C]`, and `[T]` on `315` seed representatives at `64` and `7 500` certificates at `128`. §191 reads it as a carry that can only complete its own circle, `(1 − i)(1 + i) = 2`.
+
+*The (D) side.* The mixed terms must lie deeper than the lead, or else tie with it.
+- Two pairs: the mixed term transfers as one turn plus the folded five-point square (§189). Ties between the openings and `M` are exactly where (W\*) is needed.
+- General `N`: the higher differences `D_I` of §187's Möbius identity.
+
+*The bound.* With the fold conserving the excess and the gaps and seed skeleton telescoping to `e(lead) − E_min(X)`:
+
+`excess(X) ≤ (e(lead) − E_min(X)) + τ_free + u ≤ (5n/2 − 64) + (n per opened pair) + (n/2 per opened pair)`.
+
+This is linear in `n` and uniform in `N`, given (O)'s carry lemma, (W\*), and the (D) side.
+
+**Ranked open list.**
+1. (O): the halved certificate is carry-free (proxigap-88).
+2. (W\*): at most half a turn past the fully open piece (proxigap-f6). A candidate mechanism is the ramification gap of the quarter-turn extension (break `n/2`, then `n`).
+3. (D) in the true model: mixed terms against the lead, including the three-pair transients (shared).
+4. Proofs of the census statements behind §196's "complete bipartite" and of the near-pair sketch (proxigap-0f).
+
+The prize is not proved.
+
 ## 179. The carry-free octave law: the fold halves the quarter-turn twist, so the excess drops by at most half a turn under each fold `[P]` / `[T]` / `[D]` harness `o026mi`
 
 **Where this sits.** Obligation (O) of the proof chain (§178): the octave rule in the safe form. §§174, 177 reduced it to a criterion (`c < n/2`). This section replaces the criterion by an exact law, with no exception classes, in the carry-free model.
