@@ -9866,5 +9866,65 @@ the certificate of `N` points is the pairing of two Pell vectors, and its depth 
 
 The prize is not proved.
 
+## 207. At the rung, in binary: the two-term pencil at `a = 2M` on coset unions, its certificates as subset sums read on the bit matrix, the fold-invariance of the extremal patterns, and the core at the budget horizon with the maximal chiral configuration `[P]` / `[T]` / `[D]` harness `o026nu`
+
+*The user asked whether §206 started at the rung the campaign treats as its capacity bound, and whether it was implemented in binary. It did
+neither: the toy ran at `n = 64`, degree `< 8`, seven errors (`δ ≈ 0.11`), over `F_65537` with integer arithmetic. This section does both.
+The rung is the scoreboard's: `RS[μ_n, k]`, agreement `k + a`, the two-term pencil `x^{k+M} − x^{n−M}` against `x^k` reaching rung `a = 2M`
+on coset unions of `μ_M` (round note §115), the answer point `a* = 2M + 1 = 8193` at the menu. Binary means: every ring element is an
+integer vector in `Z[x]/(x^n + 1) = Z[ζ_{2n}]` (the wound counts), the fold drops the top bit of every index, the depth is Theorem C's Pascal
+transform (`Cyc.val`), and the carry-free layer is `F₂[π]/π^M` with `x^k = Π_{bits of k}(1 + π^{2^i})` (§204's closed form computed as
+bit operations).* `[D]`
+
+**The pencil at the rung, recomputed in `Z[ζ_64]`** `[P]` (claim 1). `n = 64`, `k = 32`, `M = 4` (rung `8`) and `M = 8` (rung `16`); `T` a
+union of `t/M` cosets of `μ_M`, `Y ⊂ μ_{n/M}` its base set. The `a − 1` upper syndrome rows of the line vanish on `T` iff
+`ζ^{ΣT} = (−1)^t` (the sign condition of §115 with `ε = −1`), and then the last row gives the certificate `γ = −(−1)^M e_M(T) = e₁(Y)`,
+because the generating function of a coset union is `Π_{y∈Y}(1 − (−1)^M z^M ζ^{My})`, so `e_M(T) = −(−1)^M e₁(Y)` exactly. Checked on `100`
+random coset unions at `M = 4` and all `28` at `M = 8`: pierced iff the sign condition, certificate `= e₁(Y)` as vectors in `Z[ζ_64]`.
+
+**In bits the extremal patterns are fold-invariant** `[P]` (claim 2). A coset union of `μ_M` in `μ_n` is the set of indices with prescribed
+low `log₂(n/M)` bits (`i ≡ y mod n/M`, `y ∈ Y`, the high `log₂ M` bits free). The fold drops the top bit, so it maps the pattern onto the
+coset union of `μ_{M/2}` with the same base set and half the size; the agreement set folds the same way and the rung halves, `2M → M`. Over
+`F_65537` with the `fri.rs` rule: every pencil word at rung `8` on `μ_64` (agreement exactly `k + 8` with a codeword of degree `< 32`) folds,
+under every challenge tried, to a word agreeing with a degree-`< 16` codeword on exactly `16 + 4` points of `μ_32`, and the folded word's
+spectrum is supported on `{k/2, k/2 + M/2, n/2 − M/2}`: again a two-term pencil word, one rung down. So the answer-point attack patterns are
+exactly §206's fold-invariant harmonic combs (the condensate cosets of Diamantane), and an attack at rung `2M` is an attack at every rung
+`≤ 2M` along the whole FRI tower, not only at the first layer: §115(d)'s monotonicity has a dynamical reason.
+
+**The certificates on the bit matrix** `[T]` (claim 3). The certificates at `M = 4` are the subset sums of `μ_16`, read in `Z[x]/(x⁸ + 1)`:
+`3⁸ = 6561` distinct values over all subsets (Lam–Leung), `254` nonempty proper subsets summing to `0` (the antipodally closed ones), and
+**every nonzero subset sum has depth at most `7 < 8 = one turn`** in units `v(1 − ζ_16) = 1`: a nonzero certificate of the two-term line has
+content `0`, its depth is the `(x + 1)`-order of the parity polynomial of `Y`, and a zero certificate is an antipodally closed `Y`. This is
+the Pascal row of `Y` (M28), and it is why "the reduction mod `2` of a record is strictly weaker than the record" (NS1003 §29): the record
+`e₁(Y)` is decided by its parity polynomial alone only when that is nonzero.
+
+**The core at the budget horizon, maximal chiral configurations** `[T]` (claim 4). `n = 128` (conductor `256`, the horizon the toolkit matches to
+the `128`-bit budget). The `32` chiral classes mod `128` allow at most `N = 31` admissible points. With one representative per class and random
+lifts:
+
+| `N` | `v(G)` | `j₀` (carry-free, `F₂[π]`) | `E_min` | excess | survivors at `64` |
+|---|---|---|---|---|---|
+| `31` | `524` | `396` | `64` | `208` | `1` |
+| `31` | `524` | `396` | `64` | `208` | `1` |
+| `29` | `452` | `324` | `64` | `144` | `3` |
+| `29` | `412` | `284` | `64` | `104` | `3` |
+| `27` | `348` | `220` | `64` | `48` | `3` |
+| `27` | `372` | `244` | `64` | `72` | `3` |
+
+- The twist-free law `v(G) = n + j₀` holds on all six: at the horizon's top the depth is the carry-free order, computable in `F₂[π]` by bit
+  operations (§204's derivative form, `1600` bits of precision, seconds).
+- The excess at `N = 31` is `208 = 13n/8`, above one turn, and the same on both lifts (the full house is rigid); at `N = 29` it is `104` and
+  `144`; at `N = 27`, `48` and `72`. The campaign's seven- and nine-point data stop at `5n/4 = 160`; the maximal configuration exceeds it.
+  This is within the conditional bound `5n/2 − 64 + …` of §178, but it is the number a birth bound uniform in `N` has to beat.
+- The fold to `64` leaves at most `32 − N` survivors (one at `N = 31`, three at `N = 29, 27` here), fewer than five, so the folded certificate is
+  zero: every such configuration is a seed, its chain is one step, and its whole excess is birth excess. The rung's configurations are
+  therefore exactly the seeds of the induction, with no collision-free folds above them.
+
+**Reading** `[D]`. At the capacity rung both halves of the problem are made of the same binary object. The attack side's extremal patterns
+are index sets fixed by their low bits, invariant under the fold, with certificates `e₁(Y)` whose depth is a Pascal row and never a turn. The
+core's configurations at the horizon are the full houses of the chiral classes, seeds at birth, with excess above a turn. What separates them
+is the certificate: a subset sum of roots of unity on the pencil side, the Wronskian pairing of §25 on the core side, and §206 identifies the
+latter as the even channel of the same butterfly. The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
