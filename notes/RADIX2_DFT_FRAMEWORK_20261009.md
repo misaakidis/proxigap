@@ -7715,5 +7715,71 @@ Everything else is the induction on `N` and on the level, with the five-point le
 `excess ≤ 2n − 16` at `64` and `128` (exhaustive), and the octagon ones follow the closed formula of §164 (checked on all of them at `128`, §131).
 At nine points the seeds at `64` stay at `72`. The prize is not proved.
 
+## 172. Every seven-point configuration type in the square-wave model: the level induction, newborns, a closed formula for every two-pair seed, and three-pair seeds `[P]` / `[T]` / `[D]` harness `o026ly`
+
+**Where this sits.** In the square-wave model, which decides lemma (S) below `3n/4` (§154), every seven-point configuration falls into one of four types:
+- no quarter-turn pair;
+- one quarter-turn pair (a newborn);
+- two pairs;
+- three pairs.
+
+§164 settled the octagon seeds. This section finishes the classification, with the two-pair seeds given by one closed formula for every offset. `[D]`
+
+**The Lagrange split by content** `[P]` (claim 1).
+- For any seven points split as three plus four, the committees containing exactly three of the four sum to zero over `F₂`.
+- With `λ = 1/ω′`, and `Λ = Σλ`, `M = Σyλ` over each part, that sum is `Vand·(M_PΛ_r + Λ_PM_r)`.
+- Lagrange gives `Λ_r = Λ_P` and `M_r = M_P`, so the sum is `2M_PΛ_P = 0`.
+
+So the mixed term of a two-pair seed (§161) is just the four cheapest committees plus the three that contain both pairs.
+
+**The level induction** `[P]` (claim 2).
+- A configuration without a quarter-turn pair has its classes distinct mod `2^{m−1}`, so it is a configuration of the level below with the same integers.
+- The square-wave model is level-free (the points `Box_{1+4j}` depend only on the integers).
+- So its skeleton is bounded by the bound one level down, `3(n/2)/4 − 4`, which is smaller.
+
+**Newborns** `[T]` (claim 3). With exactly one quarter-turn pair and five singles `r₅`, `skT = e(r₅) − e_min`.
+- This holds on all `2352` newborns through class `0` at `64` and on `2445` of `2500` at `128` (scratch `newborn.py`); it is never exceeded.
+- The largest newborn value at `128` is `2Q − 2`.
+- All `55` exceptions have a pair among the five singles one fold down (two singles differing by `Q` mod `2Q`). This fits the peer's birth-defect class of §116. The converse fails: `1462` newborns with such a folded pair follow the rule.
+
+This is §116's newborn rule in characteristic `2`. By the restriction rule, folding the top bit leaves `Vand(r₅)`, and the last butterfly opens the single pair.
+
+**The two-pair formula** `[P]` given the reduction lemma / `[T]` (claim 4). Let the pairs be `a = {a, a + 2Q}` and `b = {b, b + 2Q}`, with offset scale `S = d(a, b) ≤ Q`, and let the openings be `T_a = Vand(r ∪ a)`, `T_b = Vand(r ∪ b)`.
+- **Unequal energies:** `skT = min(e_a, e_b) − e_min`. The two openings cannot cancel.
+- **Equal energies:** let `base = e_a − e_min`, which is `2Q − S` when the singles are equidistant from the two pairs. Count the singles equidistant at closeness `S/2`, the midpoints of the short side.
+
+| equidistant singles at `S/2` | the other two singles | `skT` |
+|---|---|---|
+| even number | any | `base + S` |
+| odd number | cancelling: equal closeness, or a swapped pair (as close to `a` as the other is to `b`) | `base + 2S − 1` |
+| odd number | closeness `d₁ > d₂` | `base + 2S − 2d₁` |
+
+This is exact on **all `1960` two-pair seeds through class `0` at `64` and all `76 440` at `128`** (scratch `twopair3.py`; the harness checks all of `64` and `1500` at `128`). For `S = Q` it is the octagon formula of §164.
+
+**The mechanism for every offset** `[P]` (claim 5). The derivation of §164 goes through with `Q` replaced by `S`:
+- the pairs are moved by `D_e` (`e = b − a`), of order `S`, which plays `u`;
+- the tie needs a single at closeness `S/2`;
+- the parallelogram of widths has sides `2e` and `4Q − 4a − 2e − 1` (odd), so
+
+`ord_T(ξ_S + γ_S² Box_mid^{−2}) = S − 1`,   with `ξ_S = Box_{4(a+Q)+2e+1}/Box_{4a+4Q+1}`, `γ_S = Box_{4a+2e+1}`, `mid = 4a + 2(c* − a) + 1`.
+
+This is checked for every offset scale `S`, every `a`, and every single `c*` at closeness `S/2`, at levels `64`, `128` and `256`.
+
+**Three-pair seeds** `[T]` (claim 6).
+- The sum of the three two-pair openings decides the skeleton; the mixed part is deeper. Checked on all `245` at `64` and `600` at `128`.
+- The maximum `3Q − 1` is reached only when two of the three pairs form an octagon.
+- The peer's census (§164 addendum) confirms the octagon three-pair seeds follow the octagon rule.
+
+**Consequence** `[T]` / `[D]`. In the square-wave model, the largest skeleton over all seven-point configurations at `64` and `128` is `3Q − 1`, i.e. `3n/4 − 4`. It is attained only by octagon structures with one single at an edge midpoint and the other two cancelling. All values come from one mechanism: a tie between the move of a pair and the squared field of a midpoint single, cut by an odd-sided binomial parallelogram.
+
+The proof of (S) in the square-wave model at every level has now been reduced to three proof obligations:
+1. **The reduction lemmas.** For two pairs, the four cheapest committees plus the three containing both pairs lie deeper than `T_a + T_b`. For three pairs, the analogous statement. Both are exhaustive at `64` and sampled at `128`. A route: the mixed term is `hk·G`, and the leading part of `G` is the mixed derivative `∂²S/∂y_{a′}∂y_{b′}` at the doubly coincident configuration. Its cheapest-type part sits at `e_min − d_a* − d_b* ≥ e_min − S`. In characteristic `2` the symmetric terms lose their leading order, as in §164 (`2PP′ = 0`).
+2. **The newborn rule.** It is the char-`2` form of §116's antipodal factorization plus the five-point lemma, with the birth defect as the one correction.
+3. **The swapped-pair cancellation**, by the symmetry of the two openings under exchanging the roles of the pairs.
+
+The transfer to the true problem is §154 claim 1 below `3n/4`. The peer's §165 finds no carry even beyond it.
+
+The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
