@@ -176,3 +176,74 @@ cancellation is between two non-torsion units, so Tate–Voloch-type statements 
   condition is the two-pair condition.
 
 The prize is not proved.
+
+---
+
+## M3. An antipodal pair is a perpendicular shear, a quarter-turn pair a near-shear; the square class is a seed's second-order regime at the shallowest Pell tie, and at level `128` it follows the same rule one octave up `[P]` / `[T]` / `[D]` harness `o026la`
+
+**Intuition.** Put two antipodal points into a configuration. Their factor in the Pell algebra is `Y² − η² ≡ 2 − η² = h`, a plain scalar: the
+hole factor of the point. Multiplying both Pell vectors by a scalar changes nothing about the angle between them. What the pair also does is
+shift the elementary symmetric functions, and that adds a multiple of the first Pell vector to the second: a *shear*. The shear goes along
+`h·q₁`, and because the quarter turn flips the sign of `h`, that direction is exactly perpendicular to `q₁` in the fold plane. So the inner
+product, the certificate, does not feel it (§116's factorisation), while the cross product, the anti-certificate, is pushed by the hole norm.
+Two antipodal pairs make the certificate vanish: in the fold plane the exact zero is a vector lying on the odd axis.
+
+Now turn one point of each pair by a quarter turn. The pair's factor stops being a pure scalar: it picks up a `Y`-term half a turn smaller
+(relatively). A seed is therefore an exact zero pushed off the odd axis by two half-turn-small perturbations. Its certificate is a
+two-variable expansion whose zeroth order vanishes. The two first-order terms always tie (residue field `F₂`), and the square class is the
+case where they cancel completely, so that the certificate sits at the second-order depth, **and** the Pell tie is at its shallowest. `[D]`
+
+**The shear** `[P]` (claim 1). Adding `(x, −x)` changes `e₁, e₂, e₃` by `0, −η², −η²e₁`, and the Pell factor is the scalar `h = 2 − η²`. So, exactly,
+
+`q₁(x, −x, r) = h·q₁(r)`,  `q̃₂(x, −x, r) = h·(q̃₂(r) + h·q₁(r))`,  `σh = −h`,
+
+`G(x, −x, r) = −h²·G(r)`,  `G⁻(x, −x, r) = −h²·(G⁻(r) + 2h·N(q₁(r)))`.
+
+Since `σh = −h`, `⟨q₁, hq₁⟩ = 0`: the shear is perpendicular to `q₁`. With two antipodal pairs on three points `G = 0` while `G⁻ ≠ 0`. Checked
+exactly at level `64`.
+
+**The near-shear** `[P]` (claim 2). For a quarter-turn pair `(x, ±ix)`,
+`(Y − η)(Y − η(±ix)) ≡ (2 ± iηξ) − (η ± iξ)Y mod (Y² − 2)`, with `η ± iξ = (1 ± i)(x ∓ i/x)` of depth `n/2 + 2` and a scalar part of depth `4`, like `h`.
+So a quarter-turn pair is an antipodal-type scalar plus a `Y`-term of relative depth `n/2 − 2`. Checked for every chiral `x` at levels `64` and `128`,
+both orientations.
+
+**The seed regime** `[T]` (claim 3; scratch `seedexp.py`). Method: the 2-D Laurent expansion of `G(a, −au, b, −bw, r)` in the two partners'
+rotations (DFT over `u, w ∈ μ₁₆`), then the Hasse expansion at the exact zero `u = w = 1`, on `40` seeds at level `64`.
+- The zeroth order vanishes.
+- *The square class.* The two first-order terms tie and cancel down to the second-order depth: `[113, 97, 81, 9, 25, 57, 53]` has first-order
+  depths `(196, 196)`, second order `212`, and `v(G) = 212`.
+- *The same regime off the square class.* `[53, 5, 13, 121, 33, 25, 1]` has `(180, 180)`, second order `204`, `v(G) = 204`, but `excT = 28`.
+- *What separates them* is the Pell tie `w = v(G) − n − excT`: `80` for the square row against `112`. The square class is the second-order
+  regime *at the shallowest Pell tie*. A seed whose first order leads (`[41, 73, 25, 61, 1, 5, 97]`, `v(G) = 172`) is never square-class.
+
+So the fold-plane accident is not a certificate that is unusually deep for its order. It is a certificate at its natural second-order depth
+measured against Pell coordinates that stay shallow.
+
+**The rule one octave up** `[T]` (claim 4; scratch `two128v.py`, `500` two-pair sets without an octagon at level `128`, pair offsets of
+`v₂ = 3, 4`). At the minimal tie offset `−60 = −(n/2 − 4)`:
+- pairs offset by `v₂ = 4 = log₂(n/8)` are square in `9` of `9` (`excT` `124, 140, 148`);
+- `v₂ = 3` splits between `108 = n − 20` (`7`) and the square class (`132, 140`; `4`);
+- `v₂ = 2` sits at `n − 12` (M2).
+
+So the level-`64` rule "`v₂ = 3`" is "`v₂ = log₂(n/8)`": an interlacing of the two pairs at an eighth of the half-clock. The largest `excT`
+seen is `148 = n + 20`, equal to the level-`64` maximum `84 = n + 20`.
+
+**Family maxima live in the square class** `[T]` (claim 5; scratch `census64.py`). At level `64` (lift `0`) the largest floor excess of each family
+is attained in the square class: `48` (two pairs, no octagon; tied by one ramified row), `72` (octagon), `112` (the three-pair orbit). Hence
+floor excess `≤` (family's minimal tie offset) `+` (largest `excT`), with equality on the orbit (`28 + 84`). Bounds (i) and (iii) of the
+§153 addendum are one bound read in two coordinates.
+
+**Reading** `[D]`.
+- *A mechanism for (ii).* An antipodal pair is invisible to the certificate because it shears along the perpendicular. A quarter-turn pair
+  is the same up to a half-turn-small `Y`-term, so the certificate of a two-pair seed starts at first order in the two `Y`-terms. Only if
+  that order cancels completely does it start at second order, about a turn below the exact zero. That cancellation together with a
+  shallow Pell tie is the square class.
+- *Why the interlacing.* An interlacing at `v₂ = log₂(n/8)` is plausibly what makes the two first-order terms cancel completely. They are
+  the gradients along the two pairs (§123), and when the pairs sit at an eighth of the half-clock the two gradients are related by an
+  eighth-turn rotation of the configuration, the sibling map of §151. `[C]`
+- *(iii) as a second-order statement.* Beyond the square threshold the excess is decided by the second-order terms `(Y_a², Y_aY_b, Y_b²)` and
+  the next. The observed ceiling `n + 20` at both levels says the second-order form never cancels by more than `24` ticks. Bounding that is
+  bounding the cancellation of a binary quadratic form in the two pairs' `Y`-terms: a finite question at each level, and the natural next
+  step. `[C]`
+
+The prize is not proved.
