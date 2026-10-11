@@ -517,3 +517,53 @@ Checked exactly at level `64` for every chiral `x` and every clock position `s`.
   anti-certificate in `K` itself.
 
 The prize is not proved.
+
+---
+
+## M9. The figure in the centre: the quarter turns of a point's rectangle cut out a square set by the hole factor, and the quarter turn of the configuration polygon is its mirror in the hole diagonal `[P]` / `[T]` / `[D]` harness `o026lh`
+
+*The user's question after M8: what is the rectangle or polygon created in the centre by the quarter turns of the configuration's rectangle or
+polygon?*
+
+**One point** `[P]` (claim 1). The Klein rectangle of `x = e^{iθ}` has corners `(±cos θ, ±sin θ)` and its quarter turn has `(±sin θ, ±cos θ)`.
+- *Inside:* they overlap in a square of half-side `m = min(|cos θ|, |sin θ|)`, its corners on the diagonals, the hole directions `ζ₈^{odd}`.
+- *Outside:* they span a square of half-side `M = max(|cos θ|, |sin θ|)`.
+
+With the hole factor `h = 2 − η² = −2cos 2θ`:
+
+`(2m)² = 2 − |h|`,  `(2M)² = 2 + |h|`,  `(2 − |h|)(2 + |h|) = (2 sin 2θ)² = (area of the rectangle)²`.
+
+Exactly in the cyclotomic ring, `η² = 2 + η(x²)` and `ξ² = η(x²) − 2`. The constant `2` is the still mode (weight `0` in M8's resolvents: the
+circle, `cos² + sin² = 1`) and `η(x²) = −h` is the up-and-down mode (weight `2`: the folded cosine). **The central square is the still part
+minus the size of the up-and-down part**, and the outer square is their sum.
+- `h = 0` means `x` sits at a hole: the rectangle is a square and equals its own quarter turn. This is the collapsed diagonal of §126, where
+  the certificate is archimedeanly largest.
+- `|h| = 2` means `x` sits on an axis: the central square shrinks to a point.
+- `h` is exactly the scalar an antipodal pair contributes (M3, §116).
+
+**The configuration** `[P]` (claim 2). Take the Klein hull `P = conv{±x_i^{±1}}`, the polygon of all the points' rectangles. It is symmetric
+under conjugation and the half turn, so its quarter turn equals its mirror image across the hole diagonal `y = x` (`iz̄` for `z ∈ P`). So
+**the central figure `P ∩ iP` is the largest sub-polygon of the configuration symmetric under the diagonal flip `tan ↔ cot`**. That is the
+element of the square's symmetry group (§96) that the fold plane refuses as an isometry and realises only as a similarity through `κ`.
+- *Its vertices* are crossings of an edge `pq` of `P` with a quarter-turned edge `(ic)(id)`:
+
+  `z = (i·pq(c + d) + cd(p + q))/(pq + cd)`.
+- *How nearly parallel the two edges are* is read 2-adically on the sum tree: `v(pq + cd) = 2^{v₂(k_c + k_d − k_p − k_q + n)}`.
+
+**Examples** `[T]` (claim 3; level `64`, floating point). The central figure of the `28`-vertex Klein hull is:
+- a `36`-gon for a generic set;
+- a `16`-gon for the square-class seed `[1, 5, 9, 17, 25, 49, 57]`;
+- a `24`-gon for the octagon set.
+
+In each case it covers `98`–`99%` of the hull's area, and its reach along the axes is the hull's `min(width, height)`. For one point it is the
+square of claim 1. Its reach along the diagonals is *not* the hull's in general (`0.982` against `0.989` for the generic set).
+
+**Reading** `[D]`.
+- *What the central figure is.* Archimedeanly a configuration is almost symmetric under the diagonal flip: the central figure is nearly the
+  whole hull. The asymmetry sits in thin slivers whose vertices are edge crossings governed by the sum tree.
+- *Where it meets the certificate.* For one point, the central square is fixed by the hole factor `h`, the folded cosine. That is the same
+  quantity that factors out of the certificate when the point's antipode is added (§116) and that M8 calls the up-and-down mode. So the
+  figure in the centre is the visible, archimedean shadow of the hole factor. The 2-adic question of the core, how deep the certificate can
+  be, lives in that same factor (two hole factors kill the certificate: two antipodal pairs).
+
+The prize is not proved.
