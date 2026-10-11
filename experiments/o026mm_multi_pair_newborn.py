@@ -39,7 +39,18 @@ Claims.
           S_5 is the five-point survivor set: v(G(X)) <= 4N + n + e(S_5), with loss 0 on 1106 and 8 on 6 of 1112 random five-ending chains
           (N = 7..13 at n = 128, 256, 512; scratch survivors_big.py), loss 0 on the 40 rows here, and the losses of claim 3.  The loss is
           the octave transfer of the newborn folds.
-Runtime: about 45 s.  The prize is not proved.
+  (7) [T] / [M] The quarter-turn factor and the five-point expansion.  Section 116's antipodal factor is -eta(x^2)^2, since 2 - eta(x)^2 =
+          -eta(x^2).  Its level-n analogue: a quarter-turn pair {x, ix} contributes eta(x^4) = x^4 + x^-4 (depth 8) to leading order,
+              G(X) = eps prod_j eta(x_j^4) G(rest) + E,   eps in mu_8,
+          and under the fold eta(x^4)^2 is the antipodal factor eta(y^2)^2 of y = x^2.  Newborns [M]: E is deeper on all 383 loss-free rows
+          of 390 random ones (p = 1, 2, 3 at 64, 128, 256; scratch qturn2.py); a loss occurs only when a non-split committee containing a whole
+          pair (an opening) is cheaper than the survivors, and on 500 rows at 128 (qturn3.py) it equals the energy difference when the cheapest
+          openings are odd in number (6 of 6) and lies between 0 and it when they are even (11 rows).  Seeds [M]: G(rest) = 0, and
+              G(S) = eps sum_{|I| = i0} eps_I prod_(j not in I) eta(x_j^4) G_5(r + P_I) + R,   eps in mu_8, eps_I in mu_4,
+          with R deeper than G(S) on 131 of 135 random seeds (seven and nine points at 64 and 128; scratch seedfive.py), including rows where
+          the five-point terms cancel each other by up to 64; the 4 exceptions are deep even ties (24, 48, 48, 88) that no root-of-unity
+          combination reaches (seedfive2.py), where the mixed terms set the depth.  Named rows re-checked.
+Runtime: about 50 s.  The prize is not proved.
 """
 import itertools
 import random
@@ -192,4 +203,51 @@ if __name__ == "__main__":
                 dev[d] = dev.get(d, 0) + 1
     assert all(d <= 0 for d in dev)
     print(f"(4),(5) parity survivors, telescoping and fold-invariant E_min on 68 random chains; (6) excess - (e(S_5) - E_min): {dict(sorted(dev.items()))} [{time.time() - t0:.0f} s]")
+    # (7) the quarter-turn factor eta(x^4) and the five-point expansion of seeds
+    def eta4(C, a):
+        return C.add(C.mono(4 * a), C.mono(-4 * a))
+
+    def newborn_row(n, rest, pair):
+        C = cyc(n)
+        X = rest + list(pair)
+        g = C.G(X)
+        main = C.mul(eta4(C, pair[0]), C.G(rest))
+        margin = max((C.val(C.sub(g, C.mul(C.mono(k * n // 4), main))) if any(C.sub(g, C.mul(C.mono(k * n // 4), main))) else 10 ** 6) for k in range(8)) - C.val(g)
+        loss = energy(rest, 2 * n) - emin(X, n) - excess(X, n)
+        opens = sorted(energy(list(R) + list(pair), 2 * n) for R in itertools.combinations(rest, 3))
+        return C.val(main) - C.val(g), margin, loss, energy(rest, 2 * n) - opens[0], opens.count(opens[0])
+    for rest, pair, want in (([57, 229, 85, 145, 201], (45, 109), (0, None, None)), ([213, 197, 29, 237, 117], (41, 233), (8, 8, 1)),
+                             ([29, 129, 81, 241, 161], (169, 105), (0, 16, 0)), ([53, 93, 13, 237, 21], (33, 97), (8, 24, 0))):
+        d, margin, loss, gain, cnt = newborn_row(128, rest, pair)
+        assert loss == want[0] and d == loss and (margin > 0) == (loss == 0)
+        assert (gain <= 0) if want[1] is None else (gain == want[1] and cnt % 2 == want[2]), (rest, pair, d, margin, loss, gain, cnt)
+        print(f"    newborn {rest} + {pair}: loss {loss}; e(survivors) - e(cheapest opening) = {gain} ({cnt} cheapest); eta(x^4) margin {margin} [{time.time() - t0:.0f} s]")
+
+    def seed_row(n, r, pairs):
+        C = cyc(n)
+        S = r + [y for pr in pairs for y in pr]
+        g = C.G(S)
+        i0 = (5 - len(r)) // 2
+        terms = []
+        for I in itertools.combinations(range(len(pairs)), i0):
+            t = C.G(r + [y for j in I for y in pairs[j]])
+            for j in range(len(pairs)):
+                if j not in I:
+                    t = C.mul(t, eta4(C, pairs[j][0]))
+            terms.append(t)
+        best = -10 ** 6
+        for ks in itertools.product(range(4), repeat=len(terms) - 1):
+            sm = terms[0]
+            for k, t in zip(ks, terms[1:]):
+                sm = C.add(sm, C.mul(C.mono(2 * k * n // 4), t))
+            for k0 in range(8):
+                dd = C.sub(g, C.mul(C.mono(k0 * n // 4), sm))
+                best = max(best, (C.val(dd) if any(dd) else 10 ** 6) - C.val(g))
+        return C.val(g) - min(C.val(t) for t in terms), best
+    for r, pairs, want in (([13, 9, 97], [(29, 61), (81, 113)], (0, True)), ([45, 97, 61], [(69, 37), (21, 53)], (16, True)),
+                           ([109], [(85, 53), (5, 37), (65, 97)], (40, True)), ([117, 49, 109], [(89, 57), (73, 41)], (48, False))):
+        d, best = seed_row(64, r, pairs)
+        assert (d, best > 0) == want, (r, pairs, d, best)
+        print(f"    seed {r} + {pairs}: the five-point terms cancel by {d}; expansion margin {best} [{time.time() - t0:.0f} s]")
+    print(f"(7) quarter-turn factor eta(x^4) on newborns, five-point expansion of seeds (one deep even tie outside it) [{time.time() - t0:.0f} s]")
     print(f"runtime {time.time() - t0:.0f} s. The prize is not proved.")

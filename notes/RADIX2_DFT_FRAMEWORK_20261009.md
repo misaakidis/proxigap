@@ -8299,6 +8299,38 @@ the certificate is never deeper than the floor of its own survivors. The upper i
 
 The prize is not proved.
 
+**Addendum: the quarter-turn factor `η(x⁴)` and the five-point expansion of seeds** `[T]` / `[M]` (harness `o026mm` claim 7).
+
+*The two pair factors.* §116's antipodal factor is a cosine one octave up: `2 − η(x)² = −(x² + x⁻²) = −η(x²)`, so `G(x, −x, rest) = −η(x²)²·G(rest)` exactly. A quarter-turn pair `{x, ix}` at level `n` behaves the same way to leading order, with the next cosine:
+
+`G(X) = ε·Π_j η(x_j⁴)·G(rest) + E`,   `ε ∈ μ₈`,   `v(η(x⁴)) = v(x⁸ + 1) = 8`.
+
+Under the fold `y = x²` the factor squares to the antipodal one, `η(x⁴)² = η(y²)²`: the fold polar of §151 acts on each pair separately. The quarter-turn pair swaps the cosine and sine letters (`η(ix) = θ(x)`, `θ(ix) = −η(x)`), so it enters both Pell products symmetrically. The unit `ε` is determined only up to `μ₈`, by the margin.
+
+*Newborns* `[M]`. What `E` is, on the data:
+- On `390` random newborns (`p = 1, 2, 3` at `64`, `128`, `256`; scratch `qturn2.py`), `E` is deeper than `G` on all `383` loss-free rows.
+- On the `7` loss rows, `G` is shallower than the main term by exactly the loss.
+- On `500` rows at `128` (`qturn3.py`), a loss occurs only when an **opening** is cheaper than the survivors. An opening is a five-point committee made of survivors and whole pairs, the committees that the Lagrange cancellation of §180 leaves standing. When the cheapest openings are odd in number, the loss equals the energy difference (`6` of `6`). When they are even, the loss lies between `0` and the difference (`11` rows).
+
+So `E` is the openings' sum, and a newborn's certificate is a sum over **non-split committees**: the survivors' own committees (the main term) and the openings, each at its energy, with the parity rule of §176. "Newborn folds never gain" (§182 claim 6, the newborn part of (O)) is then the statement that an even tie of openings never resolves below the survivors' lead. That is the same even-tie question as (E′) for seeds.
+
+*Seeds* `[M]`. Here the rest has at most three points, so `G(rest) = 0` and the openings are everything:
+
+`G(S) = ε Σ_{|I| = i₀} ε_I·Π_{j∉I} η(x_j⁴)·G₅(r ∪ P_I) + R`,   `ε ∈ μ₈`, `ε_I ∈ μ₄`.
+
+- Each term is the **true** five-point certificate of a minimal opening, with depth `n + 20 + e(r ∪ P_I)` by the five-point lemma. Each closed pair multiplies it by its quarter-turn factor.
+- On `131` of `135` random seeds (seven and nine points at `64` and `128`; scratch `seedfive.py`), `R` is deeper than `G(S)`. This includes rows where the five-point terms cancel each other by up to `64`, so the expansion carries the seed's excess and not only its lead.
+- The `4` exceptions are deep even ties (the terms cancel by `24`, `48`, `48`, `88`). There, no root-of-unity combination of the terms reaches the depth of `G` (`seedfive2.py`), and the mixed terms set it (§§175, 180; §183's square of a collapsed five-point Pell coordinate).
+
+**Reading** `[D]`. Away from deep even ties, a seed is a signed sum of five-point certificates, one per minimal opening (the five-point lemma applied to each), times the quarter-turn factors of the pairs it leaves closed. A newborn is the same sum with the survivors' committees added. So the true certificate has the same shape as §176's lead, now in the true model, with the openings' Vandermondes replaced by five-point certificates:
+- the five-point lemma prices each term;
+- the parity of the cheapest terms decides the lead;
+- the open question for every `N` is one statement, how deep an even tie of five-point certificates can cancel. This is (E′) together with the newborn part of (O).
+
+The pairs outside the minimal openings enter only through `η(x⁴)`, which bears on whether (U) can be bounded uniformly in the number of pairs (proxigap-f6's `u ≤ (p − 1)n/2 + 4`).
+
+The prize is not proved.
+
 ## 183. The seed step on the certificate side: at a double coincidence the mixed coefficient of the carry-free certificate is a perfect square `δ²X²` `[T]` / `[D]` / `[C]` harness `o026mp`
 
 **Setting** (the peer 0f's suggestion; §§175, 181 for the committee sum). Over a field of characteristic `2` the quarter-turn constant is `1`, so a quarter-turn pair becomes a coincident pair and a seed becomes a double coincidence. The carry-free certificate is `F = D(q₁q₂)` (§177 at `I = 1`), with `η = x + 1/x`, `x̄ = 1/x`, `D = Σ_c x̄_c ∂/∂η_c`. Pull the two pairs apart by nilpotents, `x_a, x_a + ε₁, x_b, x_b + ε₂` (`ε_i² = 0`), next to three singles, and let `C` be the `ε₁ε₂` coefficient of `F`: the mixed derivative at the double coincidence. Computed exactly over `GF(2³¹)` with dual numbers.
