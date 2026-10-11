@@ -10236,5 +10236,53 @@ force. At the seed level the turn has shrunk below `e_cf`, `M̃` is a square by 
 configuration: **at the seed level, the anti-certificate approaches the Hensel root of the norm product by at most `n/2` beyond the carry-free
 angle.** The prize is not proved.
 
+## 214. Squares, edges and the octagon: the lift bits are the edge of an inscribed square, two squares never conspire, three do only as the two squares of one octagon with the single at an edge midpoint and the third square's edge through the chiral neighbour behind it, and only at the level where that chain bottoms out at the atom `[T]` / `[D]` harness `o026ob`
+
+*The user asked to lead with the geometry of circles, polygons, squares, lines and angles. This section is that picture, with the measurements it
+led to.* `[D]`
+
+**The picture.** A chiral configuration is a set of vertices of the regular `(n/2)`-gon `{ζ^{1+4j}}` on the unit circle; its atoms are the chiral
+steps of `4` in `k`, the finest chord. The fold squares the circle: angles double, the `(n/2)`-gon becomes the `(n/4)`-gon, and §200's circles are the
+same picture at the ramified prime. A quarter-turn pair `{x, ix}` is an edge of the inscribed square `{x, ix, −x, −ix}`; the fold sends the whole
+square to one diameter and the diameter to one point, which is why a seed dies two folds later. Lifting one point of the pair by `n` moves it to an
+adjacent edge of its square, lifting both to the opposite edge: **the two lift bits of a pair are the choice of one of the four edges of its
+square**, orientation `o = l_a ⊕ l_b` (which way the edge runs) and translation `t = l_a` (which side of the square). One fold down all four edges
+are the same diameter, so the edge choice is the seed level's blind spot. In the fold plane the two Pell vectors make an angle whose cosine is the
+certificate and whose sine the anti-certificate; a right angle is an accident, and the digits of the depth are the 2-adic closeness to it
+(§§47, 211). The pencil `ϱ₀ + γϱ₁` is a line in word space, the code a subspace, the certificate the condition that the line meets it (§14).
+
+**Two squares never conspire** `[T]` (claim 1). On four random two-pair seeds at `64`, all sixteen edge choices give `acc = v(G) − n − j₀ = 0`:
+the depth is the carry-free order whatever the edges. (The carry-free order itself can move with the edges once it exceeds a turn, `140` against
+`164` on one seed; the true depth follows it.) This is M28's "two-pair seeds keep their excess at every lift", now as a statement about edges.
+
+**Three squares: the orbit's law on all sixty-four edges** `[T]` (claim 2). The §110 orbit `(1, 5, 9, 17, 33, 37, 49)` at `64` has three squares,
+`(1, 33)` and `(17, 49)` in class `1` modulo `8` and `(5, 37)` in class `5`. Over its sixty-four edge choices: `acc ≠ 0` iff the two class-`1`
+squares counter-rotate (`o₁ ⊕ o₃ = 1`); then `acc > 0` iff their translations agree (`t₁ ⊕ t₃ = 0`); the third square's orientation only scales
+the value. Histogram: `+16 (8), +24 (4), +32 (4)`, `−16 (8), −24 (4), −32 (2), −56 (2)`, zero on `32`. **A loss of `56 > n/2` occurs**: the half-turn
+cap `|acc| ≤ n/2` of §213 holds upward on these sets and fails downward.
+
+**Why the orbit: an octagon, a midpoint, and a chiral neighbour** `[T]` (claim 3). The two class-`1` squares `{1, 33, 65, 97}` and `{17, 49, 81, 113}`
+are the two squares of one regular octagon `{1 + 16j}`; the configuration takes one edge from each. The single `9` is the vertex of the `16`-gon at
+the midpoint of the octagon edge `1 → 17`. The third square's edge `(5, 37)` passes through `5`, the chiral neighbour of the single one atom behind
+it. Scanning this shape at `64` with the single at the two midpoints `9, 25` and the third square at `(c, c + 32)`, `c ∈ {5, 13, 21, 29}`: accidents
+occur exactly for `(9; 5)` and `(25; 21)`, i.e. iff the third square contains `s − 4`, and never for `s + 4` or farther. **The accident is chiral**:
+the octagon vertex, the third square's vertex, the single and the next octagon vertex are the consecutive chiral points `1, 5, 9, 17`, a chain of
+midpoints (`9` halves `1 → 17`, `5` halves `1 → 9`) that bottoms out at the atom. This is §164's electrostatic tie (the squared field of a single at
+an edge midpoint) with its handedness named.
+
+**It does not scale** `[T]` (scratch runs `octagon2.py`, `chain.py`). At `128` the same shape, octagon `{1 + 32j}` with squares `(1, 65)`, `(33, 97)`,
+single at a midpoint and the third square through any class, the neighbours `s ∓ 4` included, gives `acc = 0` on all sixty-four edges of every
+placement; and the scaled midpoint chain `1, 9, 17, 33` (third square `(9, 73)`), its mirror, and its eighth-turn shift give `acc = 0` at `128`, as do
+`1, 17, 33, 65` and its mirror at `256`. Three random three-square seeds at `64` off the shape and three at `128` also give `acc = 0` on all edges
+(claim 4 and scratch). So the lift accident of the orbit needs the midpoint chain to end at the atom, the chiral step `4`, which happens only at
+`64`; one level up the same shape is one atom short. This matches §199 (no three-pair deviation among `100` sets at `128`) and §110 (one orbit).
+
+**Reading** `[D]`. In the geometry of the circle the accident is a very specific object: two squares of one octagon taking one edge each in
+opposite senses, the midpoint of the octagon edge between them occupied, and the neighbouring atom behind it occupied by a third square, with the
+third square's position settling whether the certificate goes up (a zero on the circle) or down (zeros beyond it). It is the only such object
+among seven points at `64`, it does not survive a change of level, and at `128` seven points have no lift accident at all in the data. The seed
+inequality of §213 is therefore, for seven points, a finite statement about this one shape plus the absence of others; for more points the
+question is which shapes bottom out at the atom. The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
