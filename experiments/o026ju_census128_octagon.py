@@ -29,6 +29,9 @@ Claims (table numbers are those of the scratch run; the harness re-checks named 
           (section 157).  The Galois lift pattern of sigma_8 is depth-neutral on all 7,040 octagon configurations at 64.
   (6) [T] Octave-rule transients at 128: 4 zero-pair orbits change depth under lifts (sampled); two zero-pair class sets that are lifts of the level-64 orbit have excess 112 / 136 and 112 / 128
           (64 lifts each), above the level-64 maximum 112, again a single-bit dependence (o026jt's "birth-level transients").
+  (7) [T] The size of the one-bit gap is set by one more bit of the singles at the eighth-turn scale: at W = 80 (Galois-normalised pairs {1, 17}) it
+          is 8 when the singles at 25 and 29 mod 32 agree in bit 5 and 24 when they differ (16 + 16 orbits); at W = 72 (pairs {1, 9}, singles
+          {5, 37, x}) it is 8 for x = 21 mod 64 and 16 for x = 53 mod 64 (2 + 2).  Four named rows re-checked.
 Runtime: about 30 s.  The prize is not proved.
 """
 import itertools
@@ -89,4 +92,8 @@ if __name__ == "__main__":
         got = {excess(C, cs, L) for L in range(0, 128, 9)}
         assert got == vals, (cs, got)
     print(f"(6) zero-pair lifts of the level-64 orbit: excess 112/136 and 112/128 [{time.time() - t0:.0f} s]")
+    for cs, vals in (([1, 17, 21, 25, 29, 65, 81], {112, 120}), ([1, 17, 21, 25, 61, 65, 81], {112, 136}),
+                     ([1, 5, 9, 21, 37, 65, 73], {120, 128}), ([1, 5, 9, 37, 53, 65, 73], {120, 136})):
+        assert {excess(C, cs, L) for L in range(128)} == vals, cs
+    print(f"(7) the gap's size is an eighth-turn bit of the singles: 8 / 24 at W = 80, 8 / 16 at W = 72 [{time.time() - t0:.0f} s]")
     print(f"runtime {time.time() - t0:.0f} s. The prize is not proved.")

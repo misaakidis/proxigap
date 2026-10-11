@@ -7196,6 +7196,19 @@ is exactly what the fold erases. A proof of (U) for two-pair seeds is therefore 
   of `480` two-pair orbits (none of the `32` three-pair ones), and at `W = 72` it is `4` of `768`.
 - At `W = 68` the skeleton never reaches `W − 4 = 64` (maximum `56`), and no orbit there is lift-dependent.
 
+**Addendum (what decides the gap)** `[T]`.
+- The peer proxigap-f6 checked all `184` lift-dependent orbits of the list independently. Flipping one pair's handedness (for three-pair
+  orbits, a pair of the octagon) reproduces every gap.
+- The gap is not set by the right angles' centres, whose difference and sum trees are handedness-blind.
+- Galois-normalise so that the pair classes are `{1, 1 + 2^a}`. Then the gap is set by one more bit of the singles, at the eighth-turn scale
+  `n/4 = 32`:
+  - At `W = 80` (pairs `{1, 17}`, singles `≡ 21, 25, 29 mod 32`): the gap is `8` when the singles at `25` and `29 mod 32` agree in bit `5` and
+    `24` when they differ (`16 + 16` orbits, all of them). E.g. `(1, 17, 21, 25, 29, 65, 81)` gives `112 / 120`, and `(1, 17, 21, 25, 61, 65, 81)` gives
+    `112 / 136`.
+  - At `W = 72` (pairs `{1, 9}`, singles `{5, 37, x}`): the gap is `8` for `x ≡ 21 mod 64` and `16` for `x ≡ 53 mod 64` (`2 + 2`).
+- So the lift part of a seed is a cascade of bits: the handedness of the two right angles switches the dependence on, and an eighth-turn
+  alignment bit of the singles sets its size.
+
 ## 162. The lift law: a lift is a top-bit flip, the lift term vanishes off equality in the square-wave law, and at equality it is one parity bit of the top quad (the sign of its product) times a bounded jump `[P]` / `[T]` / `[C]` harness `o026ky`
 
 **Lifts in binary.** A lift `k ↦ k + n` flips the top bit of the exponent at level `2n` and multiplies the point by `x^n = −1`. In the carry-free model it is `x^k ↦ x^k(1 + π^n)`, invisible below one turn. That is why the skeleton (lemma (S)) is lift-blind and the lift term `u = excess − skeleton` (lemma (U)) lives one Witt level higher. Lifting all points at once changes nothing: `G(ix) = −G(x)` (§147) gives `G(−x) = G(x)`. So only the `64` lift patterns modulo the global flip matter, and the Galois group preserves them (claim 1).
