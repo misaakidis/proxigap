@@ -8310,5 +8310,28 @@ The prize is not proved.
 
 **What it gives** `[D]` / `[C]`. At a seed in the true problem the certificate is a forced first-order tie between the two openings (the peer, §147 claim 6) plus this mixed term, multiplied by the two quarter-turn displacements `(i − 1)²` of depth `n/2` each. Its leading part is therefore a square of known shape, of depth `n + 2(ord δ + ord X)` once the first-order tie has cancelled. The seed step for the certificate (the transfer at equality of (O), and the seed side of (U)) reduces to a bound on `ord X`: the certificate-side analogue of §175's case A / case B split. Next: identify `X` in closed form and bound its depth by the openings. The prize is not proved.
 
+## 184. The closed form of the certificate's seed square: the mixed term is the square of the Pell coordinate `q₁` of the folded five-point configuration `[T]` / `[P]` / `[D]` harness `o026mq`
+
+**Setting** (§183, with the peer 0f's reformulation). At a double coincidence (a seed over a field of characteristic `2`) the mixed coefficient of the carry-free certificate is `C = δ²X²`, with `δ = x_a + x_b`. 0f's form of the certificate: over `F₂`, `e_{N−1} = Πη·Σ1/η`, so `q₁ = Πη(e₁p + 1)`, `q₂ = Πη(e₃p + e₂)` and `F = (Πη)²·D(Ψ)` with `Ψ = (e₁p + 1)(e₃p + e₂)`, since `D` kills squares.
+
+**What `X` is** `[T]` (claims 1, 2). For a fixed pair, `X` is a symmetric polynomial in the singles' cosine letters with exactly four terms. It does not see the singles' conjugate weights:
+`X = α·s₃ + β·s₂ + γ·s₁s₃ + ε·s₁s₂`,
+where `s_k` are the elementary symmetric functions of the singles' `η`. The coefficients are Laurent polynomials in the pair points with `F₂` coefficients, fitted exactly over `GF(2³¹)`:
+`ε = x̄_a x̄_b (η_aη_b)²`,  `γ = x̄_a x̄_b η_aη_b(η_a + η_b)`,  `β = ε(η_a + η_b)`,  `α = x̄_a x̄_b η_aη_b(η_a² + η_aη_b + η_b²)`.
+
+**The closed form** `[P]` from these coefficients (claim 3). Collapse each pair to one point and take the five-point set `{η_a, η_b, singles}`. Then
+`e₁e₄ + e₅ = (η_a + η_b + s₁)(η_aη_b s₂ + (η_a + η_b)s₃) + η_aη_b s₃`
+is exactly the bracket. So
+**`X = x̄_a x̄_b·η_aη_b·q₁⁽⁵⁾(folded set)`**,  `q₁⁽⁵⁾ = e₁e₄ + e₅`,
+and the seed's mixed term is
+`C = δ²·(x̄_a x̄_b η_aη_b)²·(q₁⁽⁵⁾)²`:
+the square of the carry-free Pell coordinate `q₁` of the five-point configuration obtained by collapsing each pair, times explicit pair factors. Checked directly on `40` random seeds.
+
+**What it gives** `[D]`. This is the certificate-side counterpart of §175. At a seed the certificate is the forced first-order tie between the two openings plus this mixed term times the two quarter-turn displacements. Every factor of the mixed term is explicit (chords and letters of the pair) except `q₁⁽⁵⁾`, which is a five-point object. Five points carry no accidents (the five-point lemma, §155: `G₅/∏(x_i + x_j)` has constant depth `n + 20`). So the seed step on the certificate side is reduced to:
+- the depth of a five-point Pell coordinate, which is explicit by the five-point theory;
+- the comparison with the openings, which is the case A / case B split of §175.
+
+This feeds the transfer at equality of (O) and the seed side of (U). Remaining: the depth of `q₁⁽⁵⁾` in closed form, and the transfer of the carry-free identity to the true certificate at depth `n + 2(ord δ + ord X)`. The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
