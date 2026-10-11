@@ -399,7 +399,8 @@ constants `−12, −8, 0` are the only data that do not scale. Checked at `64, 
 
 **The binary ladder** `[T]` (scratch `ladder.py`, level `128`). Split one centre `y` by `π/4, π/8, π/16` at a fixed five-point rest. In most rows
 `v(G₇) = v(G₅(rest)) + 8`, the value of `−h²G₅(rest)` (§116). Every binary split acts on the certificate like an antipodal pair to leading
-order, and the deviations (`−8, +16, +24` in `6` rows) are the rows where the split's half-angle term reaches the leading digit.
+order, and the deviations (`−8, +16, +24` in `6` rows) are the rows where the split's half-angle term reaches the leading digit. `[X]` (imprecise count): in `11` of the `17` splits computed (`6` centres, `j = 2 … 5`) `v(G₇) = v(G₅(rest)) + 8`; the
+other six differ from that value by `−16, −8, −8, +8, +16, +16`, five of them at the finest split `π/32`.
 
 **Reading** `[D]`.
 - *What binary trigonometry adds.* The configuration is a binary tree. Every node is a centre with a half-angle split, and every 2-adic
