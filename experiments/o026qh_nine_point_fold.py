@@ -20,6 +20,11 @@ Claims (each asserted below).
   (5) [P] Inside-pair lemma.  For a complete quad P_a = {p, p'}, P_b = {q, q'} (pairs at depth b, crossing at a) and two points
       s_1, s_2 at one depth delta from P_a and P_b respectively (a < delta < b), their factor in V_b/V_a,
       prod_(s, z) (y_s + y_z) over z in P_b divided by the same over z in P_a, is 1 mod T^(2^(a+1)).
+  (6) [P] Condensation (Desnanot-Jacobi) at nine points.  With Delta(S) = sum_(j in S) sqrt(y_j)/omega'_S(y_j) the facet root of a set S,
+      h(J) = Delta(J) Delta(J - xy) + Delta(J - x) Delta(J - y) for every pair x != y: the nine-point Gram area is built from facet roots of
+      nine-, eight- and seven-point sets.  Asserted after clearing denominators.
+  (7) [P] Recursive floor (Theorem 27.8).  e_R = least energy left by a two-step cherry deletion (a cherry u of J, then a cherry of J - u); every area
+      term is >= e_R, so ord sigma_5 >= e_R >= e_C, with equality exactly when the number N_R of two-step deletions at e_R is odd.
 Runtime: about 1 minute.  The prize is not proved.
 """
 import itertools
@@ -152,9 +157,55 @@ def part5(rnd):
         n += 1
 
 
+def vdelta(S):
+    acc = (0, 0)
+    for j in S:
+        f = VJ([w for w in S if w != j])
+        acc = padd(acc, (mul(C(j), f), mul(Sn(j), f)))
+    return acc
+
+
+def part6(rnd):
+    for _ in range(6):
+        J = tree_config(rnd, 4, 9)
+        x_, y_ = rnd.sample(J, 2)
+        R = [w for w in J if w not in (x_, y_)]
+        Vm = {j: VJ([w for w in J if w != j]) for j in J}
+        VD = []
+        for m in range(3):
+            acc = (0, 0)
+            for j in J:
+                f = mul(Vm[j], H.prod([y(j)] * m) if m else 1)
+                acc = padd(acc, (mul(C(j), f), mul(Sn(j), f)))
+            VD.append(acc)
+        V2h = padd(pmul(VD[0], VD[2]), pmul(VD[1], VD[1]))
+        wx = H.prod([y(x_) ^ y(w) for w in J if w != x_]); wy = H.prod([y(y_) ^ y(w) for w in J if w != y_])
+        Pi1 = mul(y(x_) ^ y(y_), H.prod([mul(y(x_) ^ y(w), y(y_) ^ y(w)) for w in R]))
+        rhs = padd(pmul(pmul(vdelta(J), vdelta(R)), (Pi1, 0)), pmul(pmul(vdelta([w for w in J if w != x_]), vdelta([w for w in J if w != y_])), (mul(wx, wy), 0)))
+        check("(6) condensation: h(J) = Delta(J) Delta(J-xy) + Delta(J-x) Delta(J-y)", same(V2h[0], rhs[0]) and same(V2h[1], rhs[1]))
+
+
+def two_step_floor(J):
+    Ds = set()
+    for p, q, b in H.cherries(J):
+        L = [w for w in J if w not in (p, q)]
+        for p2, q2, b2 in H.cherries(L):
+            Ds.add(frozenset((p, q, p2, q2)))
+    vals = [e_of([w for w in J if w not in D]) for D in Ds]
+    eR = min(vals)
+    return eR, vals.count(eR)
+
+
+def part7(rnd):
+    for _ in range(14):
+        J = tree_config(rnd, rnd.choice([5, 6]), 9)
+        eR, NR = two_step_floor(J); eC, n0 = H.closed_floor(J, 5); o = tord(sigma(J, 5))
+        check("(7) recursive floor: ord sigma_5 >= e_R >= e_C, equality iff N_R odd", o >= eR >= eC and ((o == eR) == (NR % 2 == 1)), (J, o, eR, NR, eC))
+
+
 if __name__ == "__main__":
     t0 = time.time()
     rnd = random.Random(27)
-    part1(rnd); part2(rnd); part3(rnd); part4(rnd); part5(rnd)
+    part1(rnd); part2(rnd); part3(rnd); part4(rnd); part5(rnd); part6(rnd); part7(rnd)
     for k in sorted(COUNT): print("%-110s %5d" % (k, COUNT[k]))
     print("ALL ASSERTS PASSED  %.0f s" % (time.time() - t0))

@@ -1585,18 +1585,67 @@ summed over their two ends.
 - **Inside-pair lemma `[P]`.** Two points at one depth `δ ∈ (a, b)` from the two pairs of a complete quad contribute a factor
   `≡ 1 mod T^{2^{a+1}}` to `V_b/V_a`. Their order-`2^a` terms cancel each other, not the quad's term.
 
+### 27.5b Condensation: the recursion on `N` `[P]` / `[T]`
+
+**Lemma 27.7 (condensation).** Let `Δ(S) = Σ_{j∈S} √y_j/ω′_S(y_j)` be the facet root of a point set `S`; then `σ_{|S|−2}(S) = V(S)·Δ(S)²`.
+For nine points and every pair `x ≠ y`:
+
+> `h(J) = Δ(J)·Δ(J∖xy) + Δ(J∖x)·Δ(J∖y)`.
+
+*Proof.*
+1. `h` is shift-invariant, so `h = Δ₀^cΔ₂^c + (Δ₁^c)²` with `c = y_y`.
+2. `Δ₁^c = DD_J[(Y − y_y)√Y] = Δ(J∖y)`.
+3. `Δ₂^c = DD_{J∖y}[(Y − y_y)√Y] = Δ(J∖xy) + (y_x + y_y)Δ(J∖y)`.
+4. `(y_x + y_y)Δ(J) = Δ(J∖x) + Δ(J∖y)`. Substitute. ∎
+
+This is the Desnanot–Jacobi (Lewis Carroll) condensation of the Gram determinant, i.e. the square root of the three-term identity of §24.
+One level up it reads `H(J)Δ(J∖xy) = h(J)h(J∖xy) + h(J∖x)h(J∖y)` for eleven points, with `σ₅ = V·H²` (checked exactly). So the committee
+sum for `N` points is assembled, determinant by determinant, from **facet roots** of subsets.
+
+**Near-square.** Take `x, y` to be the two points `p₀, z₀` of a cherry `u₀`. The two factors of the second product differ only by `δ₀·Δ(J)`,
+so `Δ(J∖p₀)Δ(J∖z₀) = Δ(J∖z₀)² + δ₀·Δ(J)·Δ(J∖z₀)`. The square has no odd half, so
+
+`Od h = Od[Δ(J)·(Δ(J∖u₀) + δ₀Δ(J∖z₀))]`.
+
+In words: the nine-point area is the nine-point facet root times the seven-point root of `J` with `u₀` closed, which is one fold up, plus a
+self-area of the twins.
+
+**Theorem 27.8 (recursive floor).**
+- Let `e_R` be the least energy left by a **two-step cherry deletion**: a cherry `u` of `J`, then a cherry of `J∖u`.
+- Every area term is `≥ e_R`, so `ord σ₅ ≥ e_R ≥ e_C`.
+- The terms at `e_R` are exactly the two-step deletions there, so `ord σ₅ = e_R` iff their number `N_R` is odd.
+
+*Proof.* Lemma 27.3 is unchanged. In Lemma 27.4 every closed set `D` can be chosen as a two-step deletion: two cherries of `J` when `v, w`
+lie apart, and a cherry of `J∖P′` inside `ball(v)∖P′` otherwise. Equality again forces E1 or E2. ∎
+
+`e_R > e_C` occurs exactly when the cheapest closed committees are twins one fold up, across the cherry that closing `u` creates. Their sum
+is then a finite difference and sits higher. This is the case in 8 of 800 samples, all with `n₀ = 2` and `e_R − e_C ≤ W − 1`.
+
+**Excess adds `[P]`.**
+- Put `P₁ = ord Δ(J) + ord Δ(J∖u)` and `P₂ = ord Δ(J∖p) + ord Δ(J∖z)`. If `P₁ < P₂`, then `ord σ₅(J) = ord σ₇(J) + ord σ₅(J∖u) − e(J∖u)`.
+- So with `u` a top cherry, the order is the cheapest two-step deletion through `u`, plus the tie value of the nine-point facet root, plus the
+  tie value of the seven-point configuration `J∖u` (Theorem U).
+- Some pair separates (`P₁ ≠ P₂`) in 799 of 800 samples `[T]`.
+
+**Spectator ties `[P]`.** Suppose the two-step deletions at `e_R` are `u₀ ∪ w₁` and `u₀ ∪ w₂`, with `u₀` the unique top cherry. Then:
+- `J∖u₀` has a seven-point tie crossing at `a`, and `s₀ > a`.
+- When that tie is odd-decided (T2, T3, or T1 at a midpoint), `ord σ₅ ≤ e_R + 2^{a+1} − 1 ≤ e_R + W − 1`.
+  - Proof: in the frame of `w₁`, the even half of `Δ(J)` is exact (Theorem A at nine points), and the odd half of `Δ(J∖u₀)` is exact at
+    `2^{a+1} − 1` (§26).
+  - The cross term and the `δ₀` correction sit higher, because `2^{s₀} > 2^{a+1} − 1`.
+- The even-decided case holds except for one angle coincidence, which is never observed and is not yet excluded by proof.
+
 ### 27.6 What remains for `N ≥ 9`
 
-1. **Ties at nine points.** The geometry reduces them to seven points, but this is not yet proved.
-   - *Shared-dipole ties (158 of 189 even cases).* The spectator dipole's row is the seven-point `Δ` of the other points times a **square**
-     unit, which has no odd half. So the odd-half argument of §26 should transport verbatim.
-   - *Tensor ties (31).* These are products of two seven-point ties.
-   - *Absorbed floors (4).* No closed form yet.
-2. **`g ≤ e_C + W − 1` when several chords gain.** An exchange argument on a cheapest closed committee.
-3. **The fold induction.** These would close the induction on tree depth:
-   - one fold must not let the even (quadratic-in-sine) deformation reach the parent's leading level unless that level cancels;
-   - the root base case: the two root balls multiply, which needs the coupling bound for products;
-   - the law must be stated for the folded class (double points with sines).
+The recursion is now: **facet law (jets) → condensation → excess adds → floors as iterated cherry deletions.** What it still needs:
+1. **A facet law for every `N`.** The tie value of the facet root `Δ(J)` of `N` points must be `≤ 2^{a+1} − 1`.
+   - The seven-point jet proof is the case `N = 7`. All its ingredients except the tie classification are independent of `N`.
+   - The general tie lemma (Lemma 27.2) should replace the three tie shapes.
+   - Measured on 257 of 257 nine-point facets; in 17 of them the even half decides.
+2. **Near-square ties.** Show that some admissible pair always separates (`P₁ ≠ P₂`). One sample set has `P₁ = P₂` for all 36 pairs.
+3. **The fold induction (depth).** The variation lemma ("the tangent is the uniformiser of angle variation") and its tail and Hankel
+   versions.
+4. **The code-level bound** `g ≤ e_C + W − 1` when several chords gain.
 
 **Status.** New `[P]`:
 - the fold lemma and ball factorisation;
@@ -1606,7 +1655,8 @@ summed over their two ends.
 - the peeling step;
 - the iterated-collapse floor;
 - the quad defect and the inside-pair lemma;
-- the Klein-square shape and value bound.
+- the Klein-square shape and value bound;
+- the condensation identity, the recursive floor (Theorem 27.8), excess-adds and the odd-decided spectator ties.
 
 The nine-point upper half, uniformity in `N`, lemma (U) and the carries are open. **The prize is not proved.**
 
@@ -1630,6 +1680,6 @@ The nine-point upper half, uniformity in `N`, lemma (U) and the carries are open
 - *New `[P]` (§27):* the fold lemma, the tie lemma on the 2-adic tree, the nine-point area form and its leading term (Theorem 27.5),
   the peeling step, and the code-level floor at nine points.
 - *Open:*
-  - the upper half of the cherry floor for `N ≥ 9` (§27.6 lists the three remaining steps);
+  - the upper half of the cherry floor for `N ≥ 9` (§27.6 lists the remaining steps);
   - lemma (U) and the carries.
 - **The prize is not proved.**
