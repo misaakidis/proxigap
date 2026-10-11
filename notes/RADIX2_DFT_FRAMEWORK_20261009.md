@@ -7792,5 +7792,31 @@ The transfer to the true problem is §154 claim 1 below `3n/4`. The peer's §165
 
 The prize is not proved.
 
+## 174. The octave theorem in carry-free form: the fold is Frobenius up to a quarter-turn twist, and the twist matters only one tick before a double collision `[P]` / `[T]` / `[D]` / `[C]` harness `o026mc`
+
+**Where this sits.** The fold-time picture (§168) rests on one conservation law: the excess is unchanged by a fold except at collision events. The peer split its proof into three pieces (§166 addendum): regular rows (a strict Graeffe margin), one-pair newborns (§116's closed form with its birth defect), and transients. This section reduces the regular piece to one carry-free inequality.
+
+**Frobenius and the twist** `[P]` (claim 1). The leading term of the reduced certificate `H = G/2` is the first-order Hilbert term `L/2`. Its carry-free model (§165, exact off equality) is a polynomial `F(x, I)` over `F₂` in the points and in the quarter-turn constant `I = i = x^{n/2} = 1 + π^{n/2}`, because the sine alphabet is `Iξ`. Since the coefficients lie in `F₂`,
+`F(x, I)² = F(x², I²)` exactly.
+The true fold, however, evaluates `F(x², I)`: the quarter-turn constant is the same element at the next level and is not squared. So the carry-free certificate is conserved by the fold (`ord F(x², I) = 2·ord F(x, I)`, i.e. conserved in own units) **iff the twist `F(x², I) − F(x², I²)` is strictly deeper than `F(x, I)²`**. The twist is driven by `I − I² = π^{n/2} + π^n`, the half-turn digit.
+
+**The twist matters only near a double collision** `[T]` (claim 2). On random seven-point configurations with lifts:
+
+| level | neither `X` nor its fold is a seed | `X` or its fold is a seed |
+|---|---|---|
+| `128` | twist deeper on `138/138` | twist reaches on `24/112` |
+| `256` | twist deeper on `72/72` | twist reaches on `1/8` |
+
+A seed means two quarter-turn pairs, at the level or at the next. At `64` every sampled configuration is a seed or folds to one (only `16` classes), and the twist reaches on `12/80`. Conservation of the carry-free certificate is therefore exact whenever no double collision is within two ticks.
+
+**What this gives** `[D]`. With §165 (the carry-free model is exact off equality, and equality configurations are seeds), this is the regular piece of the octave theorem. The excess is conserved under the fold except:
+- one tick from a double collision (seeds);
+- at the explicit collision events (§116, with the birth defect as the one carry correction);
+- on the transient class folding onto the three-pair orbit (§166).
+
+That is exactly the shape of the peer's exhaustive `128 → 64` census.
+
+**What remains** `[C]`. The twist bound as a theorem: the certificate's dependence on the quarter-turn constant is weak, its odd-in-`I` part deeper than `F(x, I)²` by more than the half-turn digit, unless two points differ by a quarter turn (`x′ = i·x`), i.e. unless a collision is one tick away. The mechanism to prove: `i` enters the certificate only through the sine alphabet, and it couples the two alphabets only when one point's cosine letter is `i` times another's sine letter, which is a quarter-turn pair. The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
