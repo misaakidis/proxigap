@@ -8766,9 +8766,64 @@ The prize is not proved.
 - **M22's maximum row** `(1, 5, 9, 37, 53, 65, 73)` at `128`, skeleton `68`. On all `128` lifts, `v(O_a + O_b) = v(M)` (both `80` above the floor), and `G` lies `40` or `56` deeper (`u = 52` or `68`).
 - **The octagon** `(9, 13, 29, 37, 45, 49, 61)` at `64`, skeleton `44`.
   - On the shallow lifts (`u = 4`) the openings lead (`48`) and `M` is deeper (`64`): no tie, and the cap holds.
-  - On the deep lifts (`u = 28`) the two tie at `64`, and `G` is `24` deeper.
+  - On the deep lifts (`u = 28`) the two tie at `64`, and `G` is `24` deeper. `[X]` (proxigap-f6): `G` is `8` past the tie (`fe = 72`); `24` is `u_deep − u_shallow`. Across the three rows checked, the cancellation past `M` is `8`, `8` and `56`, against `n/2 = 32, 32, 64`.
 
 So `μ − skeleton` bounds only the shallow member. (W) is the bound on how far an O–M tie cancels, and it is needed already at two pairs. In the language of the adder: the openings' remainder is the sum digit and `M`, one turn plus a square, is the carry. A tie between them is a carry that propagates. (W) bounds how far it can propagate.
+
+The prize is not proved.
+
+## 191. Square-wave sampling of the certificate: DC is parity, AC is carried by square waves, the sine is the quadrature wave (cosine XOR carry), every carry factors over the fibre of the fold, and the cube law is the digit-multiplicativity of the opening function's Mahler expansion `[P]` / `[T]` / `[D]` harness `o026na`
+
+**The picture.** Read the configuration as samples of a signal on the circle of `2n` roots and the fold as decimation by two. Everything below then follows from two facts:
+- **modulo `2` every frequency aliases to DC**;
+- the only AC information that survives is carried by **square waves**, the binary digits of the position.
+
+The certificate's combinatorial skeleton is the square-wave content of the samples. Its depth is the order at which a square wave first reads an odd count. `[D]`
+
+**(1) Carries factor over fibres** `[P]`. For a root of unity `ω` on the fold tower,
+
+`1 − ω = Π_{x : x^{2^j} = ω} (1 − x)`,
+
+so the depth of a carry equals the number of its roots, the size of the subtree that folds onto `ω`.
+- The sine carry `1 − i` has the **chiral points** as its roots.
+- Its mirror `1 + i` has the anti-chiral points.
+- One full turn is `2 = (1 − i)(1 + i)`, the whole circle.
+
+Checked exactly at `32` and `64`, with the nodes `ζ₈` and `ζ₁₆`.
+
+**(2) DC and the aliasing cascade** `[P]`.
+- All `2`-power roots are `≡ 1 mod π`. A frequency `a` leaves DC at depth `2^{v₂(a)}`.
+- Decimation sends Nyquist (`−1`, the lift) to DC, and the quarter band (`±i`) to Nyquist and then to DC. This is the fold vector's single tour of the circle.
+- Every chiral point is a root of `t^{n/2} − i`: `x^{n/2} = i`, and `−i` for anti-chiral points. So chirality is where every orbit of the fold ends.
+
+**(3) Square-wave moments** `[P]`. From `t^y = Σ_j C(y, j)(1 + t)^j` and Lucas,
+
+`T(t) = Σ_j m_j (1 + t)^j`,   `m_j = #{y ∈ T : bits(j) ⊆ bits(y)} mod 2`,
+
+the moment of the tie set against the product of the square waves `bit_s(y)`, `s ∈ bits(j)`. So the order `k` of §190 is the **first odd square-wave moment**. The DC moment `m₀ = |T| mod 2` is the parity law of §176. The survivors of §182 are a low-pass, and a chord's energy is the half-period of the first square wave that separates its ends. Checked on `1 200` random sets.
+
+**(4) The sine is the quadrature square wave** `[P]`. `bit_s(y + 2^{s−1}) = y_s ⊕ y_{s−1}`: a square wave shifted by a quarter period is the wave XOR the carry from the digit below (the Gray code).
+- At the top digit, the sign of `ix` is the sign of `x` XOR the quarter-turn bit.
+- In value, `θ − η = (i − 1)(x + i/x)` has depth exactly `n/2 + 2`. The sine is the cosine plus a half-turn carry.
+- After one fold, `η((ix)²) = −η(x²)`: the sine has become minus the cosine. After two folds it is gone.
+
+**(5) The sampling formula** `[P]`. Modulo one turn the Mahler coefficients of any function are **Lucas cube sums**,
+
+`a_j = Δ^j φ(y₀) ≡ Σ_{i ⊆ j} φ(y₀ + i)`,
+
+because `C(j, i)` is odd exactly when `i` is a sub-mask of `j`, and an even binomial costs a turn. So a tie based at `y₀` is `Σ_j m_j(T − y₀)·a_j` modulo one turn: every odd square-wave moment contributes the cube sum along its digits. Checked exactly on the Mahler coefficients of the opening function `φ(y) = Vand(r ∪ {a, a + n/2})` for random singles at `128` and `256`.
+
+**(6) The cube law in Mahler form** `[T]`. On the tied digits (single moves that tie with the cheapest position), `v(a_j) − v(a₀)` is additive over the bits of `j`. The opening function is multiplicative over binary digits to the depth that matters, which is §188's `K ≈ 1`.
+- Additive on all `318` tied-digit indices, for `55` random triples of singles at `128` and `256` (scratch `mahler2.py`).
+- Three depth profiles occur. They are set by the closeness (`4` or `8`) of the cheapest pair position to the singles, with per-digit costs `12, 16, 28, 32, 64`: the move, or twice the move less `4`.
+
+proxigap-0f proves this law in the main regime (§192). The closed opening is an odd Laurent polynomial `R = zH(z)²`, so `K(R) = K(H)²` and `ord(K − 1) ≥ 2S′`.
+
+**(7) Readings** `[D]` / `[C]`.
+- **(W\*) of M25** (proxigap-f6): `v(G) ≤ v(fully open piece) + n/2`. Read through (1): past the fully open piece, a cancellation can absorb at most the mirror half `1 + i` of the fibre. Then `(1 − i)(1 + i) = 2` completes the circle, and the carry is a factor `2` belonging to the next turn. The data fit: `8, 8, 56 ≤ 32, 32, 64`, and the orbit `80 + 32`.
+- **The square lemma.** A pair is a squared point modulo half a turn (Frobenius), so the cross ratio is a square, and `ord(K − 1) ≥ 2·(bigger move)`. My first guess located the sharp margin wrongly (two cancelled increments). In fact the sharp margin `S′ − f_s = 1` comes from `S′ = 2S` and `f_s = 2S − 1` with an odd number of midpoints (proxigap-0f).
+
+**What it gives the chain** `[D]`. The cosine side of the proof, made of survivors, parity, ties and cubes, is the **square-wave content** of the configuration: moments and Lucas cube sums over `F₂`, independent of `N`. The sine side is a **Gray-code carry chain**. Its length past the fully open piece is (W\*), and (1) says why it should stop at half a turn: a carry can only complete its own circle.
 
 The prize is not proved.
 
