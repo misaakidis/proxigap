@@ -1030,3 +1030,37 @@ M16's Lucas rule), the full floor excess of every two-pair seed at level `64` is
   beyond, where §172 has the skeleton and the lift part is still measured only by samples.
 
 The prize is not proved.
+
+---
+
+## M19. The three-pair octagons at every lift: skeleton-32 sets are lift-free, the other skeleton-44 families obey the handedness law, and the §110 orbit is a cascade of lift bits `[T]` / `[D]` harness `o026md`
+
+*Continuing M18 to the last family of seven-point accidents at level `64`.*
+
+**The law** `[T]`. Notation as in M18: `h` is the handedness of the octagon's two quarter-turn pairs, and `u` the excess minus the skeleton.
+- **Skeleton `32`** (`176` class sets, `11` Galois families): `u = 0` at every lift. Checked on all `11` representatives at all `128` lifts; scratch `u_three.py`.
+- **Skeleton `44` outside the orbit** (`48` class sets, `3` Galois families): the two-pair handedness law of M18, `u = 4 + 8b[h = h*]`, with `b = 3, 1, 1` per
+  family and `h*` read off lift `0`. Exact on all `6,144` certificates; scratch `u_three_all.py`.
+- **The §110 orbit** (`16` class sets, `[1, 13, 29, 33, 45, 53, 61]`). On the representative `u` is a cascade of lift bits, at all `128` lifts:
+
+| condition | `u` |
+|---|---|
+| `h ≠ h*` | `4` |
+| `h = h*`, `g = 0` (`g` = relative sign of the octagon's two pairs, lift(13) ⊕ lift(29)) | `36` |
+| `h = h*`, `g = 1`, octagon orientation `0` | `52` |
+| `h = h*`, `g = 1`, octagon orientation `1`, third pair orientation `0` / `1` | `68` / `60` |
+
+On the other `15` class sets of the orbit the cascade has the same shape, but no simple frame for `g` found so far transfers. The best, a
+choice of two octagon points and one orientation, reaches `1,408` of `2,048`; scratch `orbit_frame.py`. The orbit's frame is open.
+
+**Where this leaves the level-`64` lift part** `[D]`. With M13, M15 and M18, every seven-point accident at level `64` has its lift part written as a
+binary law, at every lift, except the frame of the orbit's cascade. The law is always one of:
+- `0` (tree accidents, three-pair skeleton-`32` sets);
+- a fixed padding (cousins);
+- a handedness bit switching on a size (octagons);
+- a cascade of lift bits (the orbit).
+
+The orbit is a single Galois orbit at its native level, and it heals under dilation (M5). It is the one place where a carry runs through
+several lift bits in a row, which is why it holds the excess-`112` maximum.
+
+The prize is not proved.
