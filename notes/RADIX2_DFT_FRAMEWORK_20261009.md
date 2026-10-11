@@ -8609,6 +8609,62 @@ Scratch runs of `60,000` and `30,000` sets agree. So `μ ≤ 5n/4 − 8` for `n 
 
 The prize is not proved.
 
+## 188. Rounds of tied openings: a tie of two openings is decided by the two-pair formula, and a tied cube of openings lands at the sum of its one-step increments (the cube law), each at most `2·move − 4` `[P]` / `[T]` / `[D]` harness `o026mv`
+
+**Where this sits.** The parity law (§176) makes odd ties exact, and the two-pair formula (§172) closes a tie of two openings that differ in one pair. Every other even tie is a tie of several openings. This section resolves them in rounds and finds the law that §190 needs for uniformity in `N`. It is the orientation-free part of (ET) (§178 addendum), in the square-wave model.
+
+**The picture** `[D]`. Draw each opening as an epicycle: the circle's size is its order, and tied openings are circles of one size. A tie of two cancels the leading digit, and what survives is a difference: one pair moved by `2^s` classes, which costs the one-step increment `f_s`. A square of four tied openings leaves a second difference. For a smooth function the second difference is `f'·f'/f` times the two steps, the product of the two relative first differences, as if the openings were exponential in each binary digit of the pair position. The cube law says they are, to leading order: `φ(x₀ ⊕ ε) ≈ φ(x₀) Π_s (1 + μ_s)^{ε_s}`. The deviation is a cross-ratio of chords, and it lies deeper.
+
+**Seven points, three pairs** `[T]` (claim 1). The openings are `O(u, z)`, `O(w, z)`, `O(u, w)`.
+- A unique cheapest opening gives the skeleton.
+- Two tied openings always share a pair `z`. One round decides them: the two-pair formula for the pairs `u, w` with singles `s ∪ {z, z + 2Q}`. The shared pair acts as an equal-closeness cancelling pair. If the third opening is shallower than that landing, it takes over.
+- Exact on all `245` three-pair seeds through class `0` at `64` (`84` unique, `161` two-way) and on `400` at `128` (`800` in scratch `rounds7.py`). A three-way tie never occurs.
+
+**The second round as a product** `[P]` (claim 2). For four values in characteristic `2` with `f₀₀` invertible, expanding the product gives
+
+`f₀₀ + f₁₀ + f₀₁ + f₁₁ = (f₀₀ + f₁₀)(f₀₀ + f₀₁)/f₀₀ + (f₁₀f₀₁/f₀₀)(K − 1)`,   `K = f₀₀f₁₁/(f₁₀f₀₁)`.
+
+- For a square of two-pair openings `{u, w} × {p₁, p₂}`, write `f(x, y) = A(x)B(y)C(x, y)`, where `C` holds the four cross chords between `P_x` and `P_y`. Then `A` and `B` cancel from `K`, and `K = C(u,p₁)C(w,p₂)/(C(w,p₁)C(u,p₂))` is the cross-ratio of the cross chords.
+- The first term has order `e + f_x + f_y` exactly. So the square lands at `e + f_x + f_y` when `ord(K − 1) > f_x + f_y`, and at `e + ord(K − 1)` when `ord(K − 1) < f_x + f_y`.
+- **Cubes.** Write `φ(x₀ ⊕ ε) = φ(x₀) Π_{S ⊆ D} K_S^{ε_S}` (`ε_S = Π_{s∈S} ε_s`, multiplicative Möbius inversion, `K_{s} = 1 + μ_s`). Over `F₂`, `Σ_ε Π_s (1 + μ_s)^{ε_s} = Π_s μ_s`. Expanding each `K_S = 1 + κ_S` with `|S| ≥ 2`, a family `F` of such sets with union `U` contributes at order `e + Σ_{s∉U} f_s + Σ_{S∈F} ord κ_S`. Hence **if `ord(K_S − 1) > Σ_{s∈S} f_s` for every `S ⊆ D` with `|S| ≥ 2`, the cube sum is `φ(x₀) Π_{s∈D} μ_s` plus deeper terms**, at order exactly `e + Σ_{s∈D} f_s`.
+
+**Nine points at `64`** `[T]` (claim 3). All seven four-way ties of the peer's exhaustive nine-point census are squares. The four-sum lies exactly at `e + f_x + f_y`, the brackets of either grouping tie among themselves, and the cross-ratio term lies `6` to `11` deeper. The digit-serial rule then gives the skeletons `72, 72, 64, 48, 48, 48, 48` (ticks).
+
+**The cube law** `[T]` (claim 4). A one-pair opening `φ_r(x) = Vand(r ∪ P_x)` (three singles `r`) is a function of the pair class `x ∈ Z/2Q` alone, and a two-pair opening `φ_s(x, y) = Vand(s ∪ P_x ∪ P_y)` is a function of two classes. So the law can be tested on every cube, whatever the rest of the configuration.
+
+On every tied subcube `x₀ ⊕ span{2^s : s ∈ D}`, all of whose openings have one order `e` (for two variables, every product `C_x × C_y` of disjoint digit subcubes), the sum lies at exactly
+
+`e + Σ_{s∈D} f_s`,   `f_s = ord(φ(x) + φ(x ⊕ 2^s)) − e`,
+
+and `f_s` is the same on all parallel edges.
+
+| level | one-pair cubes | two-pair product cubes |
+|---|---|---|
+| `64` | `12` squares | `9` (up to `1 × 2`) |
+| `128` | `1092` squares, `84` three-cubes | `215` (up to `2 × 3`) |
+| `256` | `29 028` squares, `5940` three-cubes, `420` four-cubes | `3006` (up to `3 × 4`) |
+
+No exception. The `256` row is scratch `cubelaw1_256.py`, `cubelaw2_256.py` (about `20` minutes); the harness checks `64` and `128`.
+- The peer's eleven-point four-way tie (pairs `1, 9, 17, 25`, singles `5, 13, 21`, §190) is the square on digits `3, 4` (ticks) with `f = 3` and `4` T-units: `12 + 16 = 28` ticks above `e_open − E_min = 24`, skeleton `52`.
+
+**The increments** `[T]` (claim 5). With `S = 2^s` classes (move `4S` ticks), the one-step increments in T-units are:
+
+| openings | `f_s` at `S = 2, 4, 8, 16` |
+|---|---|
+| one pair | `{3}`, `{4, 7}`, `{8, 12, 15}`, `{16, 24, 28, 31}` |
+| two pairs | `{3}`, `{4, 7}`, `{8, 15}`, `{16, 31}` |
+
+That is `S`, `2S − 2d` or `2S − 1`, the landings of the two-pair formula (§172), so `f_s ≤ 2S − 1` T-units, which is `2·move − 4` ticks. Asserted at `64` and `128`; the `S = 16` column is scratch `fstats.py` at `256`.
+- **The cross-ratio margin.** By claim 2 the cube law on a square is `ord(K − 1) > f_a + f_b`. The margin `ord(K − 1) − f_a − f_b` is at least `1` on every tied one-pair square: `12` at `64`, `1092` at `128`, `29 028` at `256` (scratch `crossratio.py`). It is exactly `1` on `564` of `1092` at `128` and `7044` of `29 028` at `256`, so the inequality is sharp and a proof must be exact.
+- The triple cross-ratios `K_{abc}` of the three-cubes have margin at least `11` (`84` at `128`, `5940` at `256`, scratch `k3.py`). The pairwise cross-ratios are the binding condition.
+
+**What this gives** `[D]`.
+- With §190's tie polynomial, an even tie of one-pair openings is an odd sum of cube sums along distinct binary digits. With the cube law and `f_s ≤ 2S − 1`, each lands below `e + Σ_s (2^{s+3} − 4)` ticks `< e + n`, whatever `N`. The two-pair version is the product cube.
+- Two caveats on that step. The cube law here is for **tied** cubes (all corners at order `e`); the tie polynomial's cubes can pass through corners that are not cheapest, or not present. And equal-cost cube sums at different base points can cancel among themselves, which is the next round.
+- The lemma that would make the cube law a theorem is the square case: **`ord(K − 1) > f_a + f_b` for the multiplicative mixed difference of a tied square**, together with the increment bound `f_s ≤ 2S − 1` as a lemma (derived for one pair by §172's mechanism; the two-pair version is open). Since `K` is a product of cross-ratios of chords, one per factor of the Vandermonde, the statement is that the factors' cross-ratios cancel at least as far as their first differences do.
+
+The prize is not proved.
+
 ## 190. The tie polynomial: an even tie is resolved by the (1 + z)-adic order of its generating polynomial over F₂, the binary digits of the order are the moves of a cube, and the orientation-free tie depth is below n for every N `[P]` / `[T]` / `[D]` harness `o026mx`
 
 **Where this sits.** (ET) (§178 addendum) has an orientation-free part: how far the `S1` lead of an even tie cancels.
