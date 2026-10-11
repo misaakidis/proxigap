@@ -787,3 +787,66 @@ reaches it. So the digit accidents split into two parts:
     digit of a single free point, XOR'ed with the octagon's class mod `8` (shape `(4, 8, 12)`, M2's orientation rule in bits).
 
 The prize is not proved.
+
+---
+
+## M14. The configuration as a cellular automaton: the tree adder is a radix-2 butterfly on the row of classes, its parity layer computes the parity law, and the depth bits of the digit accidents are the second layer of the Walsh–Hadamard butterfly `[P]` / `[T]` / `[D]` harness `o026lr`
+
+*The user's request: explore as a cellular automaton. §45 read the fold as an automaton on the certificate's digit row (rule `60` the shift,
+rule `90` the real coordinate, the fold a decimated rule `60`, carries as layers, "an accident is a row that looks already folded"). This
+section runs the automaton on the configuration itself, the tile tree of M10–M13.*
+
+**Intuition.** Lay the chiral classes in a row in their natural order, one cell per class, and mark the occupied cells. The tile tree of M10
+combines a class with its quarter-turn partner, half a row away; then cells a quarter row apart; and so on down to neighbours. That is the
+wiring of a radix-2 FFT (decimation in frequency). So the tree adder of M11 is a cellular automaton with a butterfly neighbourhood: at each
+stage the row halves, two cells merge into one, depths add and parities XOR. The same wiring with plain `±1` arithmetic is the
+Walsh–Hadamard transform. Its first layer (the parity of each coefficient) is always the parity of the number of points. Its second layer
+(the coefficient mod `4`) is exactly the bit that M13 found switching the depth of a digit accident. `[D]`
+
+**The butterfly is the tree** `[P]` (claim 1). Cell `i` holds class `1 + 4i`, `i < L = n/4`. Stage `t` pairs cells `i` and `i + L/2^t` inside blocks of size
+`L/2^{t−1}`; these differ exactly in digit `M − t` of the class.
+- So stage `1` merges a tile's two classes (digit `M − 1`), and the last stage reaches the root (digit `2`, the class mod `8`).
+- The cell state is `(E(v, m), N(v, m))` for committee sizes `m = 0 … 5`, combined by M11's rule (min-plus with cross term `2^{digit}·j(m − j)`, count
+  convolution).
+
+The root's parity bit is the parity law. Checked against the tree recursion on `300` random sets and the parity law on `400` census rows.
+
+**Space-time diagrams of the parity layer** `[T]` (claim 2; state `= N(v, m) mod 2` for `m = 0 … 5`, level `64`). At stage `1`:
+- a full tile is `101000`, the `0` at `m = 1` being its two interchangeable classes, M11's XOR cancellation born at the leaves;
+- a half tile is `110000`;
+- an empty one is `100000`.
+
+```
+[1, 5, 9, 17, 25, 49, 57]  (square seed, floor excess 40)      [1, 13, 41, 57, 85, 101, 117]  (excess 0)
+ digit 5: 110000 110000 110000 100000 101000 100000 101000 100000    110000 110000 110000 110000 100000 101000 110000 100000
+ digit 4: 110100 110000 110100 100000                                 110000 110100 101000 110000
+ digit 3: 101000 110000                                               110100 101010
+ digit 2: 110100   (root: count 4, even -> accident)                  110101   (root: count 7, odd -> excess 0)
+```
+
+**The second layer is Walsh** `[P]`/`[T]` (claim 3). For a frame point `c` and a digit `j`, put `W_j(c) = Σ_k (−1)^{digit j of (k − c)}`, a Walsh–Hadamard
+(square-wave) coefficient of the occupancy row.
+- *First layer.* With seven points `W_j(c)` is odd: its first binary digit is the parity of `|S|`, the same for every configuration.
+- *Second layer.* M13's bit is its second digit, `P_j(c) = ((7 − W_j(c))/2) mod 2`. The cousin top quads' law `fe = 48 − 8P₃` reads:
+  `W₈(c) ≡ 3 mod 4 ⟹ fe = 48`, `W₈(c) ≡ 1 mod 4 ⟹ fe = 40` (`512` of `512`).
+
+The Walsh–Hadamard transform is the integer XOR-butterfly on the same row, so **the depth bit of a digit accident is a second-layer output of the
+second automaton**. This is §45's "one layer sees only pairing, the automaton needs two layers to see a rotation", now on the configuration:
+the lift part `u` is the rotation, and it lives in the second layer.
+
+**Reading** `[D]`.
+- *Two automata on one row, both FFTs.* The configuration's occupancy row is fed to two radix-2 butterfly automata with the same wiring:
+  - *the adder:* min-plus on depths, XOR of ANDs on parities. It computes the floor and decides whether there is an accident (its root bit)
+    and where the cancellation is born (stage `1` or `2`).
+  - *the Walsh butterfly:* `±1` sums. Its second layer carries the bits that set the lift part of a digit accident.
+
+  The tree accidents of M12 are outputs of the first automaton alone; the digit accidents need the second.
+- *Why an FFT.* The tile tree is the dyadic tree of the clock, so its natural evaluation order is the radix-2 decimation: the same reason
+  the certificate's own depth is computed by a butterfly (fold calculus I, §45). The configuration and the certificate are processed by the
+  same network, one on the points and one on the digits of the result.
+- *What a proof would look like here.* Bounding the depth of every accident means bounding how far a zero born at stage `1` or `2` of the
+  adder can propagate before an odd count stops it, and how many second-layer Walsh bits can switch on together. Both are statements
+  about a fixed finite network per level. The adder's stage count and the Walsh layer count grow with the level, and their interaction
+  across levels (the dilations of M4–M5) is the uniformity question. `[C]`
+
+The prize is not proved.
