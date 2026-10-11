@@ -1642,3 +1642,99 @@ Open:
 - (ET) + (TS) at seeds new at their level.
 
 The prize is not proved.
+
+---
+
+## M25. The lift part as a carry of the fold, the seeds new at each level, and one remaining lemma: a seed's certificate is at most half a turn deeper than its fully open piece `[P]` / `[T]` / `[D]` / `[C]` / `[X]` harness `o026mz`
+
+*Rounds 5–7 of the four lanes, continuing the fold induction of M24.*
+
+**The fold is a Frobenius lift** `[P]` (claim 1). On Laurent polynomials in the points, `φ(x) = x²` is a Frobenius lift, `φ(P) = P² + 2δ(P)`. Its
+2-derivation `δ` is explicit on every letter:
+- `δη = −1`, because `η(x²) = η² − 2`. The fold's carry is the `−2` of the double-angle formula `2cos 2θ = (2cos θ)² − 2`.
+- `δx̄ = 0`, `δξ = ξx̄`, and a chord has `δ(x_s ± x_t) = ∓x_s x_t`, an exact unit.
+- Mod `2`, `δ(e_k) = Σ_{j≥1} e_{k−j}e_{k+j} + (N − k + 1)e_{k−1}²` for the elementary symmetric functions of the letters.
+
+**The octave law with one carry** `[P]` (claim 2; lane L4). With `H = G/2 = i(Π − κΠ)` (M2),
+
+`H(X²) = H·(Π + κΠ)(X) + 2i(δΠ − δκΠ)(X)`  exactly in `Z[ζ_{2n}]`.
+
+Mod `2` this is §179's carry-free law. At a seed `H(X²) = 0`, so `Π(X²) = κΠ(X²)` and `H·(Π + κΠ) = −2i(δΠ − δκΠ)`; this carry identity replaces the
+false tie `A = I·B` of M24. The floor excess is read off the carry, `excT = max((c + n)/2, c) − 4` with `c = v(δΠ − δκΠ) − 2v(Π)` (`[T]`, `12` seed
+rows), and the whole lift part sits inside `δΠ − δκΠ`.
+
+But at a seed `δP = (P(X²) − P²)/2 = −P²/2`, so the second Witt component carries nothing beyond the first. [X] The route "(Z4) as a
+characteristic-`2` statement about `δP₁`" fails for this reason: the second component's first digit sits at `2·ex`, beyond one turn at every seed
+tested. **The information sits in the committee units read to two binary digits** (lane L4):
+- the first layer is §154's square-wave sum, which gives the skeleton;
+- the second layer is the units' second digits, which give `u`.
+
+The lift-sensitive ones come from the cross weights `K = 1 + 2x_t/(x_s − x_t)`. Their second digit sits at relative depth `n − ν`, which is
+`n/2` for a quarter-turn partner, and flips sign when `x_t` is lifted. Both layers are committee sums over the same five-point sets, and both
+fold by squaring (`[C]` as a complete description, (ET₂)).
+
+**Two-pair seeds in committee terms** `[P]` / `[T]` (claim 3; lane L4; §189's split `G = O_a + O_b + M`).
+- Of the `21` committees, the four cheapest take one point of each pair and cancel as an even count. There is one opening per pair, six
+  committees with one whole pair, and three with both.
+- `O_a` is exactly the opening committee of pair `A` with pair `B` closed: closing `B` kills every committee that meets it.
+- `M` does not feel the lift up to `v(M) + n/2`, since every one of its monomials holds both openings. Flipping an opening moves it by exactly
+  `v(O) + n/2` (§114). So the shallow member sits at `v(O) + n/2`.
+- **Every deep lift is an O–M tie** `[T]`. The openings' tie remainder meets the lift-independent mixed term, and `G` cancels past it.
+  - On the octagon `(9, 13, 29, 37, 45, 49, 61)` at `64` the tie is at floor `+ 64` and `G` is `8` past it.
+  - On M22's maximum row `(1, 5, 9, 37, 53, 65, 73)` at `128` every lift ties at floor `+ 80`, and `G` is `40` or `56` past it.
+  - So §189's cap `μ − skeleton` bounds only the shallow member (corrected in §190's addendum).
+- [X] "The two deep corners agree up to a unit to depth `n/2 + v(M)`" (stated in lane messages, never banked) fails. On
+  `(1, 5, 9, 17, 29, 33, 49)` they agree only to floor `+ 80` (`84` at another lift of the singles), against `96`.
+
+**Three pairs: every value is a piece or a layer** `[P]` / `[T]` (lane L3, the orbit at `64`). The open-pair pieces sit at:
+- `Δ_AT` and `Δ_BT` at `16 = mo` (an opening trades the octagon's cross chord for a pair chord);
+- `Δ_AB` at `72`;
+- `Δ_ABT` at `80`.
+
+Flipping one open pair moves `Δ_AT` and `Δ_BT` by `n/2`, `Δ_AB` by `n/2`, and `Δ_ABT` by `n/4` (pairs `A`, `B`) or `n/2` (pair `T`). That gives
+orientation layers at `48`, `104`, `96` and `112`. **Every floor excess of the orbit, `48, 80, 96, 104, 112`, is one of these depths or layers**, and
+the wall `112` is the `T`-layer of the fully open piece. [X] "Each closing step costs exactly half a turn" fails: the pieces' depths beyond `|J| = e`
+are not pinned (`v(Δ_full) − mo` ranges over `16`–`64` for two pairs and `56`–`104` for three at `64`).
+
+**The seeds new at each level** `[P]` (lane L1).
+- Up to Galois, the octave dilation `D` (M24) reaches exactly the configurations whose class differences are all `≡ 0 mod 8`.
+- Folded down to the `8`-clock, an old seed lands on one of `ζ₈`, `−ζ₈`, while a new seed uses both and so contains a chord of `4` ticks.
+- Among two-pair seeds there is one new family per pair scale, `log₂ n − 4` in all.
+- Under pure dilation `fe(DX) = 2fe(X)` exactly: the half-byte `+4` of the skeleton and `−4` of the lift part cancel.
+- Given two caps that hold on all two-pair representatives at `64` and `128` but are not derived `[C]`, the new two-pair seeds have
+  `fe ≤ 9n/8` (`72` at `64`, `144` at `128`, attained by octagons). The octagons have `b ≤ 3n/64` (`3` at `64`, `6` at `128`, attained). The
+  caps are:
+  - `u ≤ n/2 + 4`;
+  - `contact ≤ n − ν_max`.
+
+  With `ε_D ≤ 0` (dilated seeds never exceed doubling, observed), the recurrence of M24 then gives `B(n) ≤ 9n/8` for two-pair seeds at every level
+  `[D]`. Three-pair seeds go beyond it (the orbit's `112 = 7n/4` at `64`).
+
+**The remaining lemma** `[C]` (claim 4; lanes L3, L4). **(W*) A seed's certificate is at most half a turn deeper than its fully open piece:**
+
+`v(G) ≤ v(Δ_full) + n/2`,
+
+where `Δ_full` is `M` for two pairs and `Δ_ABT` for three. In words, the smaller pieces (certificates of the smaller seeds, one pair closed, §116)
+can cancel the fully open piece by at most half a turn.
+- `[T]` On all `315` seed representatives at `64` (`4,095` certificates, including each seed's deepest lift) and on `7,500` certificates of `1,500`
+  sampled seeds at `128`. It is tight on the orbit (`80 + 32 = 112`) and re-checked here on the orbit at all `128` lifts.
+- For two pairs the gap is one residue in `F₂` at depth `v(M) + n/2`: the openings' orientation-free third-order coefficient plus the
+  orientation digit at `n/2`. The lemma holds iff that residue is nonzero (lane L4). The deep cancellation past `M` is `8`, `8` and `56` on three
+  rows, against `n/2 = 32`, `32`, `64`.
+- With (W*) the seed's excess is the fully open piece plus at most half a turn. For two pairs the fully open piece is `M`, of depth
+  `2n + 28 + 2d_l + 2d` (§189): a five-point quantity of the **folded** set, read one level down. **That is the fold recursion for the lift
+  part: half a turn at the seed's own level, on top of a square of the folded configuration's five-point Pell depth.**
+
+**Status.** Proved:
+- the δ-ring structure of the fold, and the exact octave law with one carry;
+- the committee anatomy of two-pair seeds;
+- the classification of the seeds new at each level;
+- the exact doubling of the excess under dilation.
+
+Open:
+- (W*), at two pairs a single `F₂` residue;
+- the depth of the fully open piece at every level (§§184, 185, 189: proved in characteristic `2`, transfer measured);
+- the two caps for new seeds;
+- (ET) for ties of three or more openings.
+
+The prize is not proved.
