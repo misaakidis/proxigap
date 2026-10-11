@@ -99,3 +99,80 @@ squared chords over hole factors, each term of depth `2^{v₂(k_i − k_j) + 1}`
   proof needs either one coordinate system carried all the way, or an identity linking them. Neither exists yet.
 
 The prize is not proved.
+
+---
+
+## M2. The certificate as an imaginary part, and the square class at level 64: the harmonic halves are complex conjugates, the square class is "their product is real to one turn", and exhaustively it is three families at the minimal tie offset, decided by one further eighth-turn relation `[P]` / `[T]` / `[D]` harness `o026kv`
+
+**Intuition.** A Pell coordinate is a real signal on the circle of configurations, a polynomial in the cosines. Split it into its two
+halves by rotation weight modulo `4`, the way a real signal splits into positive and negative frequencies. The two halves are complex
+conjugates of each other. Each half is the "analytic" combination `(Q − iP)/2` of the cosine-side and sine-side Pell coordinates, the
+discrete `e^{−iθ} = cos θ − i sin θ`. The certificate is then the imaginary part of the product of the two analytic halves: it vanishes
+exactly when that product is real, and the excess over the tie measures how close to real it is. In this picture the fold plane's square
+class has a plain meaning: **the product is real to at least one full turn.** Which configurations get there? Exhaustively at level `64`,
+exactly those with two quarter-turn pairs, sitting at the shallowest Pell tie their family allows, plus **one more relation one octave
+finer**: an eighth-turn interlacing, either between the two pairs or between a free point and an octagon, on the correct side of the
+pair's orientation. `[D]`
+
+**The identity** `[P]` (claim 1). Let `Q^{(r)}` be the part of `Q` with exponents `≡ r mod 4`. `Q` is real, and complex conjugation `κ` sends
+exponents `≡ 1` to `≡ 3 (mod 4)`, so `Q^{(3)} = κQ^{(1)}`. The quarter turn `σ` acts by `i` on `Q^{(1)}` and by `−i` on `Q^{(3)}`, so
+`Q^{(1)} = (Q − iσQ)/2`, the rotation-weight-`1` projection of `Q` along the rotation pencil (§147). With `Π = Q₁^{(1)}Q̃₂^{(1)}`, exactly:
+
+`G = 2i(Π − κΠ) = −4·Im Π`,   `G⁻ = Q̃₂σQ₁ − σQ̃₂Q₁ = 2i(Q̃₂^{(3)}Q₁^{(1)} − Q̃₂^{(1)}Q₁^{(3)})`.
+
+The certificate is an imaginary part and the anti-certificate a cross term. Checked exactly at levels `64` and `128`. (This is the
+two-channel split of §85 and the tangent addition of §48, now written through `κ` instead of `σ`.)
+
+**Depths, and the square class as reality** `[P]`/`[T]` (claim 2). The two halves of a Pell coordinate tie and cancel by one fold-plane digit,
+so `v(Q^{(1)}) = v(Q) − 2` and `v(Π) = w − 4`. Hence
+
+`excT = v(Π − κΠ) − v(Π) − 4`,   square class `⟺ v(Π − κΠ) ≥ v(Π) + n`.
+
+This is the same split as §§65, 66 and 71 (it is an identity), read through `κ` instead of `σ`. The `4·odd` law appears as
+`v(1 − κΠ/Π) ∈ {4} ∪ 8Z`. And `κΠ/Π` is a unit of the norm-one torus of `K/K⁺`, so **the excess over the tie is the distance of a unimodular
+number from `1`**.
+
+**The square class at level `64`, exhaustively** `[T]` (claim 3; scratch `census64.py`, all `11,440` seven-class sets at lift `0`).
+- *Range.* The tie offset lies in `[−28, 32]` and `excT ≤ 84 = n + 20` (in agreement with the peer's census, §153 addendum).
+- *Who.* The square class has `388` members, and all of them have at least two quarter-turn pairs. Each family reaches the square class
+  only at its *minimal* tie offset, and in each family exactly one third of the minimal-offset sets are square.
+- *(a) Two pairs, no octagon* (`3840` sets). Square `⟺` tie offset `−28 = −(n/2 − 4)` and the two pairs offset by `v₂ = 3` (`256` sets, `excT` `68` or
+  `76`). At the same offset with `v₂ = 2`, all `512` sets sit at `excT = 52 = n − 12` exactly, the top of the ramified range.
+- *(b) An octagon* `{c₀, c₀ + 16, c₀ + 32, c₀ + 48}` (two pairs, `640` sets). Square `⟺` all three of:
+  - tie offset `4`;
+  - the other three points occupy the three other residues `c₀ + 4, c₀ + 8, c₀ + 12 mod 16`;
+  - the point at `c₀ + 8 + 16b` has `b` even, i.e. it sits eight clicks after the quarter-turn pair whose orientation bit (top bit of
+    `k + k′ + 2`, §125) is `0`.
+
+  That is `128` sets. Within them `excT` is `60` or `68`, by the parity of the `c₀ + 12` point and the octagon's class mod `8`. With `b` odd,
+  `excT = 44`. A repeated residue gives `28`.
+- *(c) Three pairs with an octagon.* The four orbit sets at offset `28` (`excT` `68, 68, 76, 84`), the §110 orbit.
+
+**Level `128`** `[T]` (claim 4; scratch `oct128.py`, `300` octagon sets and `300` two-pair sets without an octagon, random lifts).
+- The square class is rare: `4` and `2` of `300`.
+- The no-octagon square rows have tie offset `−60 = −(n/2 − 4)`, as at `64`. At that offset, pairs offset by `v₂ = 2` sit exactly at
+  `excT = n − 12 = 116` (`7` of `7`), as at `64`. With `v₂ ≥ 3` the class can be square (`124`, `132`) but need not be (`108`).
+- The largest `excT` seen is `140 = n + 12` (an octagon, floor excess `144 = n + 16`).
+
+**A negative** `[T]` (claim 5). *The square class is not torsion approximation.* One might expect each Pell coordinate's harmonic ratio
+`Q^{(3)}/Q^{(1)}` (a unimodular number) to sit near a root of unity, with the two roots multiplying to `1`. For `[1, 5, 9, 17, 25, 49, 57]` (square,
+`excT = 68`) each ratio is only `24` ticks from the nearest root of unity of its coset, while the product is `72` ticks from `1`. The
+cancellation is between two non-torsion units, so Tate–Voloch-type statements about torsion points do not see it. The same holds across the
+`120` seeds of M1 (scratch `torsion64.py`: square-class rows with torsion depths `(24, 24)`).
+
+**Reading** `[D]`.
+- *(ii) has a combinatorial answer at `64`.* The square class needs:
+  - two quarter-turn pairs, a partial quarter-turn symmetry of the configuration, which is the fold plane's own involution;
+  - a Pell tie as shallow as the family allows, `−(n/2 − 4)` without an octagon (the quarter-turn chord `n/2` minus the four ticks of a point);
+  - one more relation an octave finer, an eighth-turn interlacing (`v₂ = 3`) on the right side of the orientation bit.
+
+  So the square class is the place where the configuration is closest to being invariant under the fold plane's involution, two octaves
+  deep. The orientation bit is the half-turn bit of the sum tree, so the rule reads both of §125's trees.
+- *(iii) is small in the data.* Beyond the square threshold `n − 4` the excess over the tie climbs by at most `24` at `64` (`84 = n + 20`) and by
+  `16` in the `128` samples (`140 = n + 12`). The root approximation of §§49, 77 is a short tail, not a second turn.
+- *What a proof of (ii) would say.* "`κΠ/Π ≡ 1 mod 2` forces two quarter-turn pairs" is a statement about `Π` modulo one turn. That is the
+  length-`2` Witt vector of the Pell coordinates: one turn above the characteristic-`2` model of the peer lane (§154), where `η = ξ` and the
+  certificate model vanishes. The natural next step is to compute `Π mod 2Π` from the hook Schur functions of M1 and show that the reality
+  condition is the two-pair condition.
+
+The prize is not proved.
