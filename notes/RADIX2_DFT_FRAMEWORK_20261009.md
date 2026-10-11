@@ -7726,6 +7726,24 @@ Everything else is the induction on `N` and on the level, with the five-point le
 `excess ≤ 2n − 16` at `64` and `128` (exhaustive), and the octagon ones follow the closed formula of §164 (checked on all of them at `128`, §131).
 At nine points the seeds at `64` stay at `72`. The prize is not proved.
 
+**Addendum: which seeds cancel** `[T]` (harness claim 4; scratch `cancel_struct.py` at `64`, `cancel128.py` at `128`). Sort the seeds by the
+square-wave order `W` of §156 (top quad `n/2 + 2^a`) and by whether the skeleton reaches its equality value `W − 4`.
+- At `64` (seven-point seed orbits, every eighth lift), the two-pair seeds:
+  - `W = 36`: always dominated;
+  - `W = 40`: dominated unless the skeleton is `W − 4 = 36`, then always cancelling;
+  - `W = 48` (the octagon): always cancelling.
+
+  The three-pair seeds: `W = 40` always dominated; the octagon mostly cancelling (`216` of `240`).
+- At `128` (all `11,375` seed orbits, three lifts each), the two-pair seeds:
+  - `W = 68`: always dominated (`17,472`);
+  - `W = 72`: dominated unless the skeleton is `68 = W − 4` (`2,304` cancelling);
+  - `W = 80`: cancelling at equality (`1,440`) and on part of the rest (`1,344` cancelling against `1,584` dominated);
+  - `W = 96` (octagons): always cancelling.
+
+So the accidents are the top-quad seeds with a deep crossing. Equality in the square-wave law always cancels, the octagon always cancels, and
+a shallow crossing (`a = 2`) never does. The cancelling seeds are exactly where the closed formulas are needed: the octagon formula of §164,
+and the peer's lift law for two-pair top quads (M18), which gives every two-pair seed at `64` a closed binary excess at every lift.
+
 ## 172. Every seven-point configuration type in the square-wave model: the level induction, newborns, a closed formula for every two-pair seed, and three-pair seeds `[P]` / `[T]` / `[D]` harness `o026ly`
 
 **Where this sits.** In the square-wave model, which decides lemma (S) below `3n/4` (§154), every seven-point configuration falls into one of four types:

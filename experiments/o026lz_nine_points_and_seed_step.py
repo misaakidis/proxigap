@@ -18,6 +18,9 @@ Claims.
           everywhere else.
   (3) [D] With section 166 this makes the open part of the prize's core statement: the octave rule's nonvanishing direction (O), and the
           nonvanishing (with a depth bound) of the cancelling seeds at their birth level.
+  (4) [T] Which seeds cancel (scratch runs cancel_struct.py, cancel128.py): at 64 the two-pair seeds with W = 36 are always dominated,
+          W = 40 cancel exactly when the skeleton is W - 4 = 36, octagons (W = 48) always cancel; at 128 W = 68 always dominated, W = 72 cancel
+          exactly at the equality skeleton 68, W = 80 cancel at equality and on part of the rest, octagons (W = 96) always cancel.  Named rows.
 Runtime: about 10 s.  The prize is not proved.
 """
 import itertools
@@ -62,4 +65,9 @@ if __name__ == "__main__":
     vG, out = one_pair([1, 5, 9, 25, 33, 41, 49])
     assert vG == 212 and all(v0 < vG and vr == v0 for v0, vr in out)  # cancelling: G deeper than both one-pair values
     print(f"(2) dominated seed (1,5,25,33,37,49,61): v(G) = v(h0) = 172 < v(G - h0) = 204; cancelling seed (1,5,9,25,33,41,49): v(G) = 212 > v(h0) = 196 [{time.time() - t0:.0f} s]")
+    def dominated(cs):
+        vG, out = one_pair(cs)
+        return any(vr is None or vr > v0 for v0, vr in out)
+    assert dominated([1, 5, 25, 33, 37, 49, 61]) and not dominated([1, 5, 9, 25, 33, 41, 49]) and not dominated([1, 5, 17, 25, 33, 49, 61])
+    print(f"(4) dominated (W = 36), cancelling at W - 4 (W = 40) and on the octagon (W = 48) [{time.time() - t0:.0f} s]")
     print(f"runtime {time.time() - t0:.0f} s. The prize is not proved.")
