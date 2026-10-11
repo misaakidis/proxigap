@@ -8363,5 +8363,28 @@ Each coefficient is a square polynomial: its formal derivatives, taken through a
 
 The prize is not proved.
 
+## 186. The five-point Pell law: the factor of the certificate's seed square obeys its own square-wave law, sharp on half of all five-point sets `[T]` / `[D]` harness `o026ms`
+
+**Why this is needed.** §184 found that at a seed the mixed term of the carry-free certificate is `C = δ²(x̄_a x̄_b η_aη_b)²·q₁⁽⁵⁾(folded)²`. Everything in it is an explicit pair factor except `q₁⁽⁵⁾ = e₁e₄ + e₅ = Πη·(e₁p + 1)` (`p = Σ1/η`, the peer 0f's form) of the folded five-point set. So the seed square's depth is governed by
+`d = ord(e₁p + 1) = ord q₁ − ord Πη`.
+
+**`q₁` has accidents of its own** `[T]` (claim 1). Unlike the five-point certificate, which has none (§155), the five-point Pell coordinate does: `d` ranges from `16` up to `76`, `108` and `136` at levels `64`, `128` and `256`. The naive term never decides. Five points split at the lowest free bit as `1 + 4` or `2 + 3`, which gives an even number (`4` or `6`) of most distant pairs, and their terms cancel in `F₂`.
+
+**The five-point Pell law** `[T]` (claim 2). Let `B` be the largest of:
+- `2^b` over pairs at 2-adic depth `b`;
+- `2^b + 3·2^a − 4` over complete quads (two pairs at depth `b` crossing at depth `a < b`).
+
+Then
+**`d ≤ B`**,
+exhaustively at level `64` (all `4368` five-point class sets) and on `3000` random sets at `128` and `1500` at `256`, with no violation. Equality holds on `2320`, `1192` and `509` sets, so the law is sharp. Compare the seven-point skeleton law `skeleton ≤ W − 4` (§156): there a quad counts `2^a + 2^b`, here `2^b + 3·2^a − 4`, the cross level counted three times.
+
+**What it gives** `[D]`. With §184, the mixed term of a seed's certificate has depth
+`2·ord δ + 2·ord(x̄_a x̄_b η_aη_b) + 2·ord Πη(folded) + 2d`,
+explicit up to the five-point law. This is the candidate birth bound for the certificate at seeds. Two things remain:
+- compare it with the pure second-order terms of the finite quarter-turn displacements (in the field model they are nilpotent);
+- prove the five-point law, which is a statement about five points only. That makes it the natural target for the five-point machinery that proved the five-point lemma.
+
+The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
