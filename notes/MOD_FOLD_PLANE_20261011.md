@@ -1925,3 +1925,175 @@ Open:
 - uniformity in `N`.
 
 The prize is not proved.
+
+---
+
+## M28. One configuration through the fold, and the certificate's whole binary as a Pascal row: the tree never changes and only the waterline drops; the depth is one binary number the fold re-wraps; every accident is a row skip or a column doubling `[P]` / `[T]` / `[D]` / `[C]` harness `o026nm`
+
+*At the user's request: follow a realistic configuration as it folds and watch its bitstrings, its tree and its certificate's bits; then read
+the whole binary of the certificate, which looks like Pascal's triangle, and identify the accidents in it. Also the lanes' rounds 8–9.*
+
+**The configuration.** Seven points at level `256` whose second fold is the §110 orbit at its deepest lift:
+`(129, 389, 265, 145, 353, 37, 49)`, folded `256 → 128 → 64 → 32` (`k ↦ k mod n`, i.e. **the fold drops the top bit**). A generic random seven-point
+set behaves the same way.
+
+**The tree never changes; the fold lowers a waterline** `[P]` (claim 1).
+- The branching depth of two points, `v₂(k_i − k_j)`, is the depth of their last common ancestor in the binary tree of the low bits. The fold
+  removes only the top bit, so it never changes, except when two points merge.
+- **The branching matrix of a configuration is the same at every level.** What changes is the waterline `M` (`n = 2^M`) it is read against. A
+  branching at depth `M − 2` is an eighth-turn chord, `M − 1` a quarter turn, `M` a diameter.
+- In the chain, three branchings at depth `5` are ordinary chords at `256`, eighth turns at `128`, quarter turns at `64` (the orbit, a seed) and
+  diameters at `32` (an exact zero).
+- **A seed is the moment the waterline reaches the deepest branchings of the tree.** The next fold closes them.
+
+**The certificate is one binary number the fold re-wraps** `[T]` (claim 2). Write the depth as `v(G) = n·row + column`, the bit matrix of M20.
+Then `D = v(G) − n = 4N + E_min + excess`. `E_min` is a tree quantity and does not change, so where the excess is conserved `D` is the same number
+at every level, and the fold only halves the row length: each fold moves the top column bit into the turn count.
+
+| level | orbit chain: excess, `D` | generic chain: excess, `D` |
+|---|---|---|
+| `256` | `80`, `196 = 11000100₂` | `16`, `108 = 1101100₂` |
+| `128` | `80`, `196` | `16`, `108` |
+| `64` | **`112`, `228 = 11100100₂`** (birth of the orbit) | `16`, `108` (a lift-free seed) |
+| `32` | exact zero | exact zero |
+
+**At its birth level the orbit's accident sets exactly bit `5 = 32 = n/2`, the half-turn bit.** Unfolding seeds one level up (random square roots),
+two-pair seeds keep their excess at every lift and unfold, so for them the excess is decided at birth and frozen above. The orbit does not keep
+it: lifts with `80` at `64` show `96`–`136` one level up and vice versa. These are the eight exceptions of §194.
+
+**The whole binary is a Pascal row** `[P]` (claim 3). Let `m` be the content (the first nonzero row) and let `f(x) = Σ x^e` over the exponents where
+`G/2^m` is odd, a polynomial over `F₂`. Then
+
+`f(x) = x^a·(x + 1)^c·h(x)`,  `h(1) = 1`,  and  `v(G) = n·m + c`  whenever `c < n`
+
+(`h(ζ)` is a unit, and the next 2-adic digits are a turn deeper). Mod `2`, `(x + 1)^c` is **row `c` of Pascal's triangle**. By Lucas it is the cube
+`∏_{2^j ∈ bits(c)} (1 + x^{2^j})`, and its subset transform is the Sierpiński pattern seen in the fold coordinates (M20). **The bit matrix's column
+is a Pascal row index, and its binary digits are the doublings**: one rotation symmetry `x ↦ x·ζ^{2^j}` of the leading pattern per bit.
+
+**The accidents, read off** `[T]` (claim 4). The floor predicts a cell `(m₀, c₀)`; an accident is anything that moves the first `1` past it.
+
+| configuration | floor cell | first 1 | excess | leading pattern |
+|---|---|---|---|---|
+| generic `(1, 13, 41, 57, 85, 101, 117)` | `2.28` | `2.28` | `0` | `x²(x + 1)^28·h` |
+| cluster `(1, 5, …, 25)` | `2.28` | `2.44` | `16` | `x^10(1 + x⁴)(1 + x⁸)(1 + x^32)`: doubling `16` replaced by `32 = n/2` |
+| octagon `(9, 13, 29, …)` | `2.28` | `3.12` | `48` | one row skip, then column `12` |
+| orbit, lift `0` | `2.52` | `3.36` | `48` | one row skip, column `36 = 100100₂` |
+| orbit, deepest lift | `2.52` | `4.36` | `112` | `x^10(1 + x^12)(1 + x^32) = {10, 22, 42, 54}`: two row skips |
+| `W = 72` cousin at `128`, two lifts | `1.124` | `2.116` / `3.4` | `120` / `136` | one or two row skips |
+
+Only two kinds of accident occur:
+1. **Row skip.** The whole leading Pascal pattern cancels mod `2` (an even number of equal patterns, i.e. the parity law fails). Each skip costs
+   one turn.
+2. **Column doubling.** The pattern acquires an extra factor `1 + x^{2^j}`, so it becomes symmetric under the rotation by `2^j` clicks. The top
+   doubling `1 + x^{n/2} = 1 + i` is the quarter turn, worth half a turn of depth.
+
+On the orbit's deepest lift the pattern is invariant under multiplication by `i`. Every Pascal column without the top bit cancels in pairs
+(`10 ↔ 42`, `22 ↔ 54`), which is why the column is `36 = 32 + 4`. **Between lift `0` and the deepest lift the column is the same and one more
+whole row cancels**: the lift part `u` is a row skip, the second 2-adic layer of M17 and M25 seen literally. In this language the parity law is
+the first row skip and M16's Lucas rule is the column within a row. (W*) says that past the fully open piece's row at most the `n/2` doubling can
+be added; the orbit's `112` is that case.
+
+**The mixed term through the twist-free model** (lane L1, round 9).
+- `[P]` §194's congruence `G ≡ −2i^N(q₂Dq₁ − q₁Dq₂) mod 4` holds for every configuration. So the mixed term of a two-pair seed, an integer
+  combination of four certificates, satisfies `M/2 ≡ i^N·M♭ mod 2`, where `M♭` is the carry-free second difference of `D(q₁q₂)` over the four
+  open/closed corners. All committee types are inside `M♭` at once, so the cousins' committees holding both pairs whole need no separate
+  transfer.
+- `[T]` `v(M) = n + ord M♭` and `ord M♭ = n + 28 + 2d_l + 2d` hold on all `112` rows at `64` and all `2,768` at `128` (cousins and octagons).
+- (M5) now rests on one statement `[C]`: **(T194²) half the mixed term is carry-free**, §194's open transfer applied to `M`. The δ-ring calculus
+  gives each chord's carry exactly (`δ(x_s + x_t) = −x_s x_t`, varying with orientation no faster than the chord) but does not close (E2) for
+  octagons at `128`.
+
+**The orbit's deepest lift as the mirror half** (lane L3, round 8).
+- `[T]` No pairing of corners keeps depth on the orbit. M21's cascade explains it `[P]`: the lift part reads `λ₃₃ ⊕ λ₁₇ ⊕ λ₄₉`, `λ₁₇`, `λ₃₃` and
+  `λ₅ ⊕ λ₃₇`, and no orientation flip preserves all of these.
+- `[P]` In the frame where the deepest corner has every orientation `u = i`, `G(F) + G(F^c) = (1 − i)·Δ_ABT + R_F` exactly.
+- `[T]` On all `8` deepest lifts, `G(F) − (1 − i)Δ_ABT` lies at `120`, past `G` at `112`. **The deepest certificate is the mirror half of the
+  fully open piece**, which is why its excess is exactly `v(Δ_ABT) + n/2`.
+- The `40`-tick cancellation between the complement and `R_F` is not derived. It is the three-pair form of the single residue of M25.
+
+**Status.** Proved:
+- the fold-invariance of the tree;
+- the waterline classification;
+- the depth as a Pascal row index, `v(G) = n·m + c`.
+
+Measured:
+- the binary number `D` conserved across levels;
+- the accidents as row skips and column doublings;
+- (T194²) at `64` and `128`.
+
+Open:
+- why a row skip happens (the even tie of minimal openings, the cube law of §§190–196);
+- (W*): at most the `n/2` doubling past the fully open piece;
+- (T194²).
+
+The prize is not proved.
+
+---
+
+## M29. The binary state of a FRI, which error patterns fold away, and two-pair (W*) down to one cell `[P]` / `[T]` / `[D]` / `[C]` harness `o026np`
+
+*At the user's request: explore the binary state of building a FRI, in the language of M28. Also lane L5's first round on the open half of
+two-pair (W*), in the twist-free characteristic-`2` model of §194.*
+
+**A FRI in bits** `[P]` (claims 1–2). The repository's prover (`rust/crystalline/src/fri.rs`) folds a layer of length `m` by pairing `i` with
+`i + m/2` (the points `x`, `−x`) and setting `f′(x²) = f_e(x²) + γf_o(x²)`.
+- *Domain side.* The new index is `i mod m/2`: **the fold drops the top bit of every domain index**, which is exactly the fold of
+  configurations in M28. In bit-reversed order the fold partners are Merkle siblings, so the Merkle tree of a layer is its folding tree.
+- *Coefficient side.* `a′_j = a_{2j} + γa_{2j+1}`: **the fold consumes the low bit of every coefficient index.** After `r` folds the coefficients
+  are the multilinear extension `Σ_t a_t ∏_{i ∈ bits(t)} γ_i`, a bitmask product over the cube of coefficient bits. It has the same shape as the
+  fold basis `B_k = ∏_{i∈k}(1 − ζ^{2^i})` of M20. The two sides are the two halves of a radix-`2` FFT.
+- *Errors.* An error set has a fixed branching tree `v₂(i − j)`; each fold lowers the waterline and merges the pairs at the top depth. The error
+  fraction can only stay or grow, except at bad challenges. A merged class `{x, −x}` is erased by exactly one challenge,
+  `γ = −x(e(x) + e(−x))/(e(x) − e(−x))`, and a lone error at `x` only by `γ = −x`. A toy run over `F₂₅₇` (`32` points, degree `8`, five planted
+  errors) met one such accident: the second challenge equalled the bad challenge of a merged class, which vanished.
+
+**Which error patterns fold away** `[P]` / `[T]` (claim 3). This is the framework §14 view: the certificate asks whether a line of words
+`ρ₀ + γρ₁` (the FRI fold is one) can meet "codewords plus errors on a given point set".
+- *Two folds.* The error left in a class is `(1/4)Σ e(x)(1 + γ₁/x)(1 + γ₂/x²)`, one factor per fold level. A class with at least two positions
+  can be zeroed by tuning one value; a lone position `x` only on the lines `γ₁ = −x` or `γ₂ = −x²`.
+- *Hence* an error set can be erased completely by two folds, with tuned values, iff after merging **at most two lone positions** remain (and
+  they lie on one horizontal and one vertical line).
+- *The orbit's positions* `(1, 5, 9, 17, 97, 37, 49)` merge into three pairs and one lone point. Exactly `257 + 257 − 1 = 513` of the `66,049`
+  challenge pairs erase all seven errors, and an explicit seven-error word folds twice to `0`.
+- *A two-pair seed* `(9, 13, 29, 37, 45, 49, 61)` keeps three lone points, and no challenge pair erases it; a generic set likewise none.
+- With random error values nothing special happens: at most two or three classes are erased by one challenge pair, for every set tried.
+
+`[D]` In FRI language, then, the lane's accident configurations are error patterns whose positions merge pairwise under the folds until almost
+nothing is left alone: exactly the patterns a prover could hide behind a bad challenge. The tree and the waterline of M28 decide which patterns
+these are. How the certificate's nonvanishing enters the prize's proximity statement is the framework's (§14 and the main draft), not
+re-derived here.
+
+**Two-pair (W*), the opposite-handed half, down to one cell** (lane L5, in §194's twist-free model `F = D(q₁q₂)` over `F₂[[π]]`).
+- `[P]` Every model certificate is a square series (a chiral point is `(1 + π)` times a square, and `F` has even degree), so all depths are even.
+- `[P]` Doubled letters are invisible to `D`, so the double-closed corner is exactly `0` and the opening is `O_a = η_b⁴·F₅` exactly: §116 in
+  characteristic `2`.
+- `[P]` *Centred frame.* A pair `{mκ⁻¹, mκ}` with `κ = (1 + π)^{n/4}` enters only through `(Mw, M² + w², m̄w, w²)`, where `M = m + 1/m` and
+  `w = κ + κ⁻¹`. The mixed coefficient is exactly `M_a²M_b²(m_a + m_b)²/(m_a m_b)·q₁⁽⁵⁾(M_a, M_b, r)²`: §184's square with no approximation.
+- `[P]` *The four corners are a Galois grid.* The orientation is the choice `z ∈ {κ, κ⁻¹}`, the two roots of `z² + wz + 1`, and at the corners
+  `F = A + z_aB_a + z_bB_b + z_az_bC` exactly:
+  - the four corners XOR to `w²C`, which is purely mixed;
+  - the two deep corners sum to `w(B_a + B_b)`;
+  - condition (H) (equal depth of complementary corners) holds iff the zero of one line `α + zβ` stays farther from `κ` than `κ̄` does. This
+    is §200's Newton polygon in its smallest form.
+- `[P]` given (G2): a parity count at an opposite-handed O–M tie leaves two outcomes. Either the deep corners' sum sits at `ord M + n/2` or
+  shallower, which gives (W*). Or the intercept `Θ` ties `M` with the lift-digit term deeper.
+- **The gap is one cell**: column `ord M` of `Θ`, equivalently `M`'s own cell in the bit matrix. On the octagon `(9, 13, 29, 37, 45, 49, 61)` at
+  `64`, `M` sits at row `3`, column `28`, and `Θ`'s first `1` at row `3`, column `36`. So that bit is `0`, and the deep corner lands at column
+  `36`, the carry `011100 + 001000 = 100100` of M28. The bit is `[T]` `0` at every tie computed. (G2), `ord C = ord M` and (H) are `[T]`, not derived.
+- `[T]` The model equals the truth on all `7,168` lifted equality seeds at `64` and on `5,760` corners at `128`. Every opposite-handed O–M tie is in
+  the good case, going past `M` by `8` (octagons at `64`), `16` (octagons at `128`) or `56` (the `W = 72` cousins, against `n/2 = 64`).
+- Correction: `(9, 17, 41, 57, 73, 81, 105)` at `128`, used as an "octagon" row in lane checks, has three quarter-turn pairs and is not a
+  two-pair seed.
+
+**Status.** Proved:
+- the FRI fold's two binary sides;
+- the bad challenge of a merged class;
+- the classification of the error sets two folds can erase;
+- the characteristic-`2` structure of the two-pair corners.
+
+Open:
+- the one cell (`Θ`'s bit in `M`'s column) and the three `[T]` inputs, for the opposite-handed half of two-pair (W*);
+- three-pair (W*);
+- uniformity in `N`.
+
+The prize is not proved.
