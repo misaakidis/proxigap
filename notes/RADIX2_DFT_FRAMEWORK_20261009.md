@@ -9405,5 +9405,70 @@ proxigap-f6's M28 (`o026nm`) reads one configuration through the fold in the sam
 
 The prize is not proved.
 
+## 200. One power series: the certificate along its exponent ray has zeros whose radii give its depth at every level of the fold chain, and the twist-free law, the octave rule, the newborn losses, the lift law and the deaths are statements about where those zeros sit `[P]` / `[T]` / `[D]` harness `o026nl`
+
+**The series** (§148's reading "one power series", made exact). Fix an integer exponent vector `k`: the configuration, with chosen representatives. Put
+
+`g_k(π) = Ψ((1 + π)^{k₁}, …, (1 + π)^{k_N}) ∈ Z[[π]]`,
+
+where `Ψ = W/2` is the real halved certificate of §199. The fold squares the points and leaves the integer exponents alone. So the whole fold chain of the configuration at level `n` is **this one series evaluated at the points `π_t = ζ_{2n}^{2^t} − 1`**, with `v₂(π_t) = 1/m_t` and `m_t = n/2^t`.
+
+Write:
+- `j_min` for the order of `g` at `0` (all points collide at `x = 1`);
+- `j₀` for its first odd coefficient, the Weierstrass degree. It is the carry-free order `ord D(q₁q₂)` of §194.
+
+On `[j_min, j₀]` the Newton polygon of `g` has segments `(L, s)`: `L` zeros of 2-adic valuation `s`, at **effective level** `m_ρ = 1/s`.
+
+**The zero count** `[P]` (claim 1). At level `m`, in own units,
+
+**`v_m(Ψ) = j_min + Σ_segments L·min(1, m·s)`**,
+
+whenever no segment has `m·s = 1`, i.e. no zero sits on the evaluation circle. With a zero on the circle, the right side is only a lower bound.
+
+Proof: the valuation of a 2-adic series at a point of valuation `1/m` is the minimum of `v₂(c_j) + j/m` over the Newton polygon. Off ties it is attained uniquely, at the vertex where the slope crosses `1/m`.
+
+Zeros inside the circle count fully; zeros beyond it count `m/m_ρ` each.
+
+Checked (`[T]`):
+- at `64` on `20` random sets and `20` two-pair seeds;
+- at `32` on the `14` folds that survive. The other `6` random folds and all `20` seed folds die, each on a zero of `g` lying on the circle.
+
+**The twist-free law is "no zero beyond the circle"** `[P]` / `[T]` (claim 2). §194's `v(G) = n + j₀` holds iff every zero counts fully, i.e. (off ties) iff every zero has effective level below `n`.
+- On random sets and seeds at `64`, all zeros are inside.
+- The §110 orbit representative, at the `16` lift patterns of its last four points:
+  - `8` have every zero inside: depth `164 = j₀`, and the law holds.
+  - The other `8` have **one cluster of `m` zeros at level `m`**, with `m ∈ {64, 80, 88, 96}` set by the lifts.
+    - `m = 64` is a tie: these are the lift accidents, with true depths `212`, `220`, `228`, deeper than the formula.
+    - `m = 80, 88, 96` lie beyond the circle and give depth `196` at every such lift. The law's deficits `16, 24, 32 = m − 64` are exactly what §194 recorded on the orbit.
+
+**The lift law is the position of a zero cluster** `[D]`. Lifts change the integer representatives and so move the zeros. A zero well inside the circle has `x^n − 1` at least a turn deep (`x = 1 + ρ`), so lifts cannot move the depth. Lifts act only through clusters that reach the circle or go past it. This is §162's "lifts act only at equality" with a mechanism, and M23's "contact of the opened seed with the zero curve" in one variable.
+
+**The fold never gains, and loses only past the next circle** `[P]` (claim 3). Off ties,
+
+`v_m − v_{m/2} = Σ_{m_ρ > m/2} [min(1, m/m_ρ) − m/(2m_ρ)]`,
+
+which is between `0` and `1/2` per zero. `E_min` is fold-invariant (§182), so
+
+**`excess(X²) ≤ excess(X)`**,
+
+and the loss is counted by the zeros past the fold's circle. This proves §182 claim 6, "newborn folds never gain", off ties. Example: the newborn `(345, 13, 309, 357, 397, 149, 341)` at `256` has one cluster of `152` zeros at level `152`, between the two circles. Its depth is `244` at `256` and `244 − (152 − 128) = 220` at `128`, both exact; that is §182's loss of `24`.
+
+**Deaths** `[P]` (claim 4). `G` vanishes at level `m` iff `π_m` is a zero of `g`. The seed `(117, 49, 109, 89, 57, 73, 41)` at `64` has a cluster of `32` zeros at level `32`, the level at which its fold dies.
+
+**The mechanism of all accidents** `[D]`. A configuration is one 2-adic series, and its fold chain is a sequence of circles shrinking toward `0`.
+- Every certificate depth along the chain counts the series' zeros by radius.
+- **Chord zeros** sit at dyadic radii: the collisions of points at coarse levels, which make the floor.
+- **Accidents** are the other zeros: clusters at non-dyadic radii such as `8/3`, `48`, `80`, `88`, `152`.
+- A cluster inside the configuration's own circle raises the depth by its count. This is the excess, and the twist-free law holds.
+- A cluster between two consecutive circles is a newborn loss.
+- A cluster on a circle is a lift accident, or a death if the evaluation point is itself a zero.
+
+So the 2-adic content of the prize is a statement about where the zeros of `g_k` can sit:
+- (O) asks that collision-free configurations have no zeros between their circle and their fold's. Data: none.
+- The birth bounds ask how many zeros a seed's series can have inside its circle beyond the floor.
+- `G ≠ 0` asks that no zero sits exactly at a fold point other than the forced deaths.
+
+The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
