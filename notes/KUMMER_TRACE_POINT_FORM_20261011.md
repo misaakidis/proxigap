@@ -1814,11 +1814,47 @@ cannot cancel: this is the butterfly. What remains is a tail, and the tail is ma
 Numerically, `ord_t Δ` dilates on 600 sets with `N = 5, 7`, on 1,500 deep tries, and on 400 tie-prone sets. The harness re-checks the
 skeleton law directly from `σ_{N−2}`.
 
-**At every odd `N`.** Given two node conditions, (S2) and (S3), the same argument proves the dilation law for facet sums, and so does an
-odd count of minimal tangent moments, which follows from a tangent-coincidence theorem.
-- (S2) and (S3) are not yet proved. They held in every set tested, and they decided all 435 sets with cancelling nodes.
-- For the nine-point committee sum, the Gram area `h` dilates (120 of 120 sets), but the eight-point facets inside the condensation do not
-  dilate individually (19 of 240 fail). So the nine-point fold step must go through the near-square form of §27.5b.
+**Theorem 27.11 (dilation of facet sums at every odd `N`, under one tangent condition) `[P]`.**
+- *Setting.* Let `L` be the nodes whose jets lie below `mn = min(ord A, ord B)`.
+- *Condition (OC\*).* `L` is empty, or the 2-adic tree of `L`'s half-sums admits a choice of bases such that:
+  - (i) the lowest tangent moment `2^k + ord M_child` is attained an odd number of times;
+  - (ii) it lies below the root term;
+  - (iii) the two bases at each node are no closer than their chords are wide.
+- *Conclusion.* `skeleton(2J) = 2·skeleton(J) + (skeleton(J) mod 2)` for the facet sum `σ_{N−2}(J)`.
+
+*Proof.*
+1. Telescoping `τ` over `L` gives the exact identity `B − τ_x·A = Σ_nodes (τ_{b′} − τ_b)·M_child + (higher terms)`. A tangent difference is
+   exactly `D_{h−h′}`, so each tangent moment has leading coefficient 1.
+2. An odd lowest moment cannot hide below `mn`. So every block varies no faster than the tangent.
+3. The same telescoping with an arbitrary angle function's node slope bounds every angle-function sum. This is all the fold needs
+   (§27.5e above).
+4. The root is a pure-sine chord, and it sits at least half a cherry chord above every cherry jet. ∎
+
+`[T]` On 1,500 sets with `N = 5` to `13`, (OC\*) held on all 569 that have low nodes, and the facet sums dilated on all of them. What is
+left is to exclude an even coincidence of tangent moments. The only risky shape is a 2-cube of tied cherries with a deep odd outside level,
+which has never been observed.
+
+**Nine points `[P]`, under checkable conditions.**
+- Take a cherry `u₀ = {p₀, z₀}`. The near-square form writes `h = Δ(J)Δ(J∖u₀) + Δ(K)² + δ₀Δ(J)Δ(K)`, with `K = J∖z₀`.
+- Its fold is `φ(h) + (u² + u⁴)X² + R`, where `X` is the **sine area**: `h` with every cosine part replaced by its sine part.
+- *Sine-area lemma.* The sine area lies strictly above `φ(h)` when one piece dominates and is not a product of two sine-decided facets. The
+  reason is that each sine factor sits half an order above its facet, and a whole order above when that facet is cosine-decided.
+- *Conclusion.* `ord σ₅(2J) = 2·ord σ₅(J) + (ord_t h mod 2)`, provided that:
+  - (OC\*) holds for `J`;
+  - the sine-area condition holds;
+  - the eight-point facet tail stays one order above.
+- `[T]` Some cherry and orientation meets all three conditions in 300 of 300 sets, and the cheapest cherry does so in 297. The eight-point
+  facets have no dilation law of their own, so these conditions are statements about eight-point facets that remain to be proved.
+
+**Cube ties of facet roots `[P]`, under two measured hypotheses.**
+- On a cube of tied cherries, the tie sum is an iterated finite difference, with one difference per independent binary direction.
+- Each direction costs at most its cascade `2^{d_i+1} − 1`. Its odd half and the base jet's odd half differ in order, by the frame lemma.
+- Suppose the cross (Möbius) coefficients stay above the product (H2), and the other jets stay above the tie (H3). Then the costs add:
+  `g(S) = Σ_i f_i ≤ w(U) − 1`. This is the facet law in tensor form, for every `N`.
+- `[T]`
+  - (H2) held with margin `2^{d_min}` on 138 of 138 cubes, and (H3) on 120 of 121; in the exception the law itself still holds.
+  - Every direction but the first costs exactly its quad block `2^{d_i}`, since a cube has no midpoints. The first costs the cascade exactly
+    when an odd number of outside points sit at its midpoint depth.
 
 ### 27.6 What remains for `N ≥ 9`
 
@@ -1830,8 +1866,9 @@ pattern. What it still needs:
    - The general tie lemma (Lemma 27.2) should replace the three tie shapes.
    - Measured on 257 of 257 nine-point facets; in 17 of them the even half decides.
 2. **Near-square ties.** Show that some admissible pair always separates (`P₁ ≠ P₂`). One sample set has `P₁ = P₂` for all 36 pairs.
-3. **The fold induction (depth).** It is proved for facet sums at five and seven points (Theorem 27.10). For every `N` it still needs the
-   two node conditions (S2), (S3) and the nine-point Hankel step, which goes through the near-square form.
+3. **The fold induction (depth).** It is proved for facet sums at five and seven points (Theorem 27.10), and at every odd `N` under the
+   tangent condition (OC\*) (Theorem 27.11). Still needed: (OC\*) itself (excluding even coincidences of tangent moments), and the
+   eight-point facet bounds of the nine-point step.
 4. **The code level for `N ≥ 11`.** A multi-digit (tensor) version of Theorem 27.9; and the cross-ratio bound of the Klein law.
 
 **Status.** New `[P]`:
