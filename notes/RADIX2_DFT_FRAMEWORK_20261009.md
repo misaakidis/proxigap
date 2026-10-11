@@ -7629,5 +7629,30 @@ is on is one bit, a root of unity that the logarithm kills and the fold erases. 
 
 The prize is not proved.
 
+## 170. The angle formula and the primes: the certificate is the distance of the fold-plane angle from a right angle, at every prime; at the prize primes the angle is a fair dart in a split circle, at 2 it is approached by depth, and only at 2 does the fold double it `[P]` / `[T]` / `[D]` harness `o026lv`
+
+**The angle formula** `[P]` (claim 1). In the fold plane (`Q(ζ_n)` over `Q(ζ_{n/2})`, half turn `σ: ζ_n ↦ −ζ_n`, §§25, 47), put `z = q̃₂·σ(q₁)`, the Pell product of the two Pell coordinates. Then `z = T + ζ_n D` exactly, with `T = ⟨q₁, q̃₂⟩` the certificate leg and `D = A₁B₂ − A₂B₁` the anti-certificate. The angle is the norm-one ratio
+`ρ = z/σ(z) = (T + ζ_n D)/(T − ζ_n D) = (1 + ζ_n t)/(1 − ζ_n t)`,   `t = tan φ = D/T`
+(the Cayley parametrisation; §169 works on the same `t`), and
+**`G = u·(z + σz) = u·σ(z)·(ρ + 1)`**, `u` a root of unity.
+The certificate is `σ(z)` times the distance of the angle from a right angle (`ρ = −1`). The fold-plane doubling `t ↦ 2t/(1 + d t²)` of §169 is `ρ ↦ ρ²`.
+
+**At the prize primes: a fair dart in a split circle** `[P]` / `[T]` (claim 2). For `p ≡ 1 mod 2n` the fold plane splits (`ζ_n ∈ F_p`), and the circle of norm-one angles becomes the cyclic group `F_p^×` of order `p − 1`. Whenever `σ(z)` is a unit at `𝔭`, `G ≡ 0 mod 𝔭` iff `ρ ≡ −1 mod 𝔭`: **an accident at `𝔭` is the angle landing on the unique element of order `2`**. On `3000` configurations at level `64` and the primes `257, 641, 769, 1153, 3329, 7681, 12289`:
+- the equivalence holds without exception;
+- accidents occur at a rate compatible with `1/(p − 1)`;
+- the share of `ρ` in the 2-Sylow subgroup equals `1/(odd part of p − 1)` (`0.991` vs `1`, `0.198` vs `0.2`, `0.327` vs `0.333`, `0.118` vs `0.111`, …).
+
+The angle is equidistributed in the circle, and the fair darts of §128 are exactly "one right angle among `p − 1` angles".
+
+**The fold doubles the angle only at 2** `[T]` (claim 3). At `p = 641` the ratio `ρ(X²)/ρ(X)²` is a `2n`-th root of unity on `22%` of configurations, about the random share. The fold is not a map on angles at `p`. The doubling `ρ ↦ ρ²` is a 2-adic, leading-order phenomenon (Graeffe, §151; the glued calculus, §169), which is why the fold acts as time at `2` and scrambles at `p`.
+
+**At 2: depth is the 2-adic distance to the right angle** `[D]` (claim 4). `v(ρ + 1) = v(G) − v(z) = n + (excess over the tie)` (§49). The deep accidents are angles that come 2-adically close to `−1`. Seeds, one tick before death (§168), sit nearest: under the 2-adic doubling, `ρ` near a square root of `−1` becomes `ρ²` near `−1` at the next tick.
+
+**How the places share the accident** `[D]`. `ρ + 1 = 2T/σ(z)` and `T ∈ K^×`, so the product formula ties the places together:
+- the archimedean size of the norm `N_{K/Q}(T)` is split between the 2-adic depth of the certificate and its odd accident primes;
+- `log|N(T)| = v₂-part·log 2 + Σ_{𝔭 ∤ 2} v_𝔭(T)·log N𝔭`.
+
+Lemmas (S) and (U) cap the 2-adic share, the prize counts how often a fixed prime `p` takes a share, and the fair-dart rate `1/(p − 1)` is the equidistribution of the angle in the split circle. The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
