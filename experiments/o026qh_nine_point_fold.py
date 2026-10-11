@@ -29,6 +29,10 @@ Claims (each asserted below).
       complement (its cherries, else the two leftover points), the collapse bound
       e~bar(B) = sum_(ab in B) max_(S in {0,1,2 pairs}) w(ab + P_S) satisfies e~bar(B) <= e_C + W - 1, so g <= e_C + W - 1 (Lemma 21.2
       iterated).  Asserted on random nine-point sets over every cheapest closed committee.
+  (9) [P] The characteristic-2 circle.  With theta = x/(1+x) (theta^2 + theta = 1/T), F_2((pi)) = F_2((T))(theta) and
+      x^(-m) = C_m + theta D_m: C is the real part, D the imaginary part, the norm C^2 + C D + D^2/T = 1 is the circle, multiplication is
+      rotation, (C, D)(c, d) = (C c + D d/T, c D + d (C + D)); tangent difference tau(h) + tau(h') = D_(h-h')/(C_h C_h'), tangent
+      addition tau(j+l) = (tau_j + tau_l + tau_j tau_l)/(1 + tau_j tau_l/T), tau = D/C.  (Asserted after clearing denominators.)
 Runtime: about 1 minute.  The prize is not proved.
 """
 import itertools
@@ -241,9 +245,24 @@ def part8(rnd):
     check("(8) committees checked", n >= 300)
 
 
+def part9(rnd):
+    PI = 2; X = 3
+    for _ in range(40):
+        m, n = rnd.randrange(-120, 120), rnd.randrange(-120, 120)
+        check("(9) circle: pi (C_m + theta D_m) = pi x^(-m), theta = x/(1+x)", same(mul(PI, C(m)) ^ mul(X, D(m)), mul(PI, H.xpow(-m))))
+        check("(9) norm: C^2 + C D + D^2/T = 1", same(mul(C(m), C(m)) ^ mul(C(m), D(m)) ^ divT(mul(D(m), D(m))), 1))
+        check("(9) rotation: C_(m+n) = C_m C_n + D_m D_n / T", same(C(m + n), mul(C(m), C(n)) ^ divT(mul(D(m), D(n)))))
+        check("(9) rotation: D_(m+n) = C_n D_m + D_n (C_m + D_m)", same(D(m + n), mul(C(n), D(m)) ^ mul(D(n), C(m) ^ D(m))))
+        # tangent difference and addition, denominators cleared
+        check("(9) tangent difference: D_m C_n + D_n C_m = D_(m-n)", same(mul(D(m), C(n)) ^ mul(D(n), C(m)), D(m - n)))
+        num = mul(D(m), C(n)) ^ mul(D(n), C(m)) ^ mul(D(m), D(n))          # C_m C_n (tau_m + tau_n + tau_m tau_n)
+        den = mul(C(m), C(n)) ^ divT(mul(D(m), D(n)))                       # C_m C_n (1 + tau_m tau_n / T)
+        check("(9) tangent addition: D_(m+n) / C_(m+n) = num / den", same(mul(D(m + n), den), mul(C(m + n), num)))
+
+
 if __name__ == "__main__":
     t0 = time.time()
     rnd = random.Random(27)
-    part1(rnd); part2(rnd); part3(rnd); part4(rnd); part5(rnd); part6(rnd); part7(rnd); part8(rnd)
+    part1(rnd); part2(rnd); part3(rnd); part4(rnd); part5(rnd); part6(rnd); part7(rnd); part8(rnd); part9(rnd)
     for k in sorted(COUNT): print("%-110s %5d" % (k, COUNT[k]))
     print("ALL ASSERTS PASSED  %.0f s" % (time.time() - t0))

@@ -1665,6 +1665,47 @@ is then a finite difference and sits higher. This is the case in 8 of 800 sample
   - The cross term and the `δ₀` correction sit higher, because `2^{s₀} > 2^{a+1} − 1`.
 - The even-decided case holds except for one angle coincidence, which is never observed and is not yet excluded by proof.
 
+### 27.5c The characteristic-2 circle and the variation of angle functions `[P]` / `[T]`
+
+**The circle `[P]`.** Put `θ = x/(1 + x)`, so `θ² + θ = 1/T`. Then `F₂((π)) = F₂((T))(θ)` is an Artin–Schreier quadratic extension, the
+characteristic-2 analogue of `ℂ = ℝ(i)`, with conjugation `θ ↦ θ + 1`, i.e. `x ↦ 1/x`.
+- *Points.* `x^{−m} = C_m + θ·D_m`, so `C` is the real part and `D` the imaginary part.
+- *The circle.* The norm is `C² + CD + D²/T = 1`.
+- *Rotation* is multiplication: `(C, D)·(c, δ) = (Cc + Dδ/T, cD + δ(C + D))`.
+- *Doubling.* The doubled point has real part `y = C(2P) = C² + D²/T`; this is Theorem 18.1(1).
+- *Tangent.* With `τ = D/C`:
+  - `τ(h) + τ(h′) = D_{h−h′}/(C_hC_{h′})`;
+  - `τ(j + l) = (τ_j + τ_l + τ_jτ_l)/(1 + τ_jτ_l/T)`.
+- *The only derivative* is `∂ = z·d/dz`. It fixes `C` and `D` and kills every function of the doubled angle.
+
+**Node form `[P]`.** For any function `F` of the class, `S[F] := Σ_j λ_jF_j = Σ_v ΔF_v·Λ(R_v)`. The node weights `Λ(R_v)` are shared by
+all `F`, and at every node the sine moment is the cosine moment times the half-sum tangent: `ΔD_v = ΔC_v·τ(h_v)`.
+
+**Mean value lemma `[P]`.** A node is a chord with midpoint `h` and half-width `d`. For `F` in the ideal `(C − 1, D, D²/T)`:
+
+`ΔF_v = ΔC_v·g_v`, with `g_v = ∂F(h)/C_h + O(D_d)`.
+
+**Variation lemma `[P]`.**
+- `∂F/C` is a function of the doubled angle, so it varies at most as much as the tangent: `ord(G(h) − G(h′)) ≥ 2^{v₂(h−h′)}`. The
+  inequality is strict for `Dε²`, `D³/T` and `D(1 + y)/y` (`ε = C − 1`).
+- Hence `ord(g_v − g_{v′}) ≥ ord(τ_v − τ_{v′})` for node pairs whose midpoints are no closer than the chords are wide. This always holds
+  for equal-depth or nested nodes.
+- The termwise statement for arbitrary node pairs is **false** `[X]` (3,415 of 7,168 pairs). It is not needed, because below the trivial
+  floor only equal-depth nodes cancel.
+
+**Pair-tie theorem `[P]`.** Suppose the nodes below `min(ord A, ord B)` form disjoint equal-depth pairs. Then:
+- every angle-function sum `S[F]` stays at or above that level;
+- the three functions above (`Dε²`, `D³/T`, `D(1 + y)/y`) stay one higher.
+
+With the exact decomposition of the second-order fold condition, this gives the second-order fold step K1 and its first tail term under the
+same hypothesis.
+
+**Cluster law `[T]`.** `Λ(R_v)` has leading term `binom(|L_v| + |R_v| − 2, |R_v| − 1)·T^{−(|R_v|−1)2^k}`. So its order is `−E_out − (|R_v| − 1)·2^k`
+exactly when that binomial is odd (Lucas). 810 of 810 checked.
+
+The pairing hypothesis holds on 1,429 of 1,430 census sets. The exception is a four-cherry cube, `{9, 10, 11, 12, 13, 15, 25, 27, 29, 30, 31}`.
+There the half-sums form an affine `F₂`-plane, so the first surviving order should be a Reed–Muller (Möbius) count, as in §16.
+
 ### 27.6 What remains for `N ≥ 9`
 
 The recursion is now: **facet law (jets) → condensation → excess adds → floors as iterated cherry deletions.** What it still needs:
@@ -1673,8 +1714,8 @@ The recursion is now: **facet law (jets) → condensation → excess adds → fl
    - The general tie lemma (Lemma 27.2) should replace the three tie shapes.
    - Measured on 257 of 257 nine-point facets; in 17 of them the even half decides.
 2. **Near-square ties.** Show that some admissible pair always separates (`P₁ ≠ P₂`). One sample set has `P₁ = P₂` for all 36 pairs.
-3. **The fold induction (depth).** The variation lemma ("the tangent is the uniformiser of angle variation") and its tail and Hankel
-   versions.
+3. **The fold induction (depth).** The tie shapes beyond disjoint pairs (cherry cubes, through the cluster law in the Lucas-even case),
+   the higher tail terms, and the Hankel (determinant) version of the fold.
 4. **The code level for `N ≥ 11`.** A multi-digit (tensor) version of Theorem 27.9; and the cross-ratio bound of the Klein law.
 
 **Status.** New `[P]`:
@@ -1687,7 +1728,8 @@ The recursion is now: **facet law (jets) → condensation → excess adds → fl
 - the quad defect and the inside-pair lemma;
 - the Klein-square shape and value bound;
 - the condensation identity, the recursive floor (Theorem 27.8), excess-adds and the odd-decided spectator ties;
-- the code-level bound `g ≤ e_C + W − 1` at nine points (Theorem 27.9) and the Klein product digit rule.
+- the code-level bound `g ≤ e_C + W − 1` at nine points (Theorem 27.9) and the Klein product digit rule;
+- the characteristic-2 circle `x^{−m} = C_m + θD_m`, the node form, the mean value and variation lemmas, and the pair-tie theorem (§27.5c).
 
 The nine-point upper half, uniformity in `N`, lemma (U) and the carries are open. **The prize is not proved.**
 
