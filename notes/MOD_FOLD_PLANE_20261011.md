@@ -1828,3 +1828,100 @@ Open:
 - the tie lemma uniform in `N`.
 
 The prize is not proved.
+
+---
+
+## M27. The corners of a seven-point seed: half of two-pair (W*) proved, the lift digit invisible to the mixed term's main part, an exact identity between complementary corners, and the naive tie lemma refuted `[P]` / `[T]` / `[C]` / `[X]` harness `o026ng`
+
+*Lanes L1–L3, rounds 6–8, with the peer's twist-free transfer (§194). The two-pair lemma (W*) is now half proved; the other half and the
+three-pair case are isolated.*
+
+**The setting changed (§194).** The true depth is `v(G) = n + ord D(q₁q₂)`, the carry-free derivative of the cosine Pell product computed in
+`F₂[[π]]` with the true exponents and lifts and with no quarter-turn twist (`[T]`). It is exact on every two-pair class set at `64` and on all `1000`
+two-pair seeds. Its only misses off antipodal pairs are `8` class sets of the §110 orbit, at the lifts where `u` reaches `n + 4`. So:
+- the fold conserves the excess exactly wherever the transfer holds; M24's "half a turn per fold" carries an `[X]`;
+- the two-pair lift part is a characteristic-`2` computation in which a lift is `x ↦ x(1 + πⁿ)`. A new lane (L5) is working on the open half
+  below in that language.
+
+**Two-pair (W*): the same-handed half** `[P]` given (K) and the observed handedness law (lane L2).
+- *The difference identity.* From the exact corner identity (M26), the two deep corners differ by the lift digits' rotation tie:
+  - same-handed deep: `G₀₀ − G₁₁ = −(Λ_a + Λ_b) + π²(K(i,i) + K(−i,−i))`;
+  - opposite-handed deep: `G₀₁ − G₁₀ = (Λ_b − Λ_a) + π²i(K(i,−i) − K(−i,i))`.
+
+  In both, the `Λ`-part sits at `V_P + n/2 + τ_Λ`, where `τ_Λ` is the eighth-turn rotation tie of the lift digits `λ_y = iQ_y(−i) − Q_y(i)`.
+- *The count by levels* `[P]`. Exactly, `λ_b/λ_a = R(i)·ℓ(θy)/ℓ(y)` with `ℓ(y) = −π + iE(y)`. At relative depth `n/2` its residue gets:
+  - `1` from `R(i)` exactly when the same-handed class is shallow;
+  - `+1` from the edge-midpoint single;
+  - `0` from the other singles (`≥ 5n/8`);
+  - `0` from the huddle factor (`≥ n`).
+
+  So **`τ_Λ = n/2` exactly iff the deep class is same-handed**. The count that picks the shallow handedness (M24) also decides whether the deep
+  corners separate at half a turn.
+- *Conclusion.* On the same-handed-deep half the deep depth is at most `V_P + n`. At an O–M tie that is at most `n/2 − m_R` past `M`, below
+  half a turn by the margin `m_R ≥ 16` of (R) (M26). Input (K) is that `M`'s corner variation sits below that level; it is observed, and at least
+  `v(M) + 56` at `64`.
+- *The opposite-handed half is open* `[C]`. There `τ_Λ > n/2`, so the deep corners agree past `V_P + n`. The decisive object is the ratio
+  `R′ = iQ_b(−i)/Q_a(i)`: (W*) holds iff the digits of `h_b²(1 − R′)` and of `M` disagree within `n/2` after `v(M)`. Exactly,
+  `R′ − 1` splits into four pieces:
+  - `W′ − 1`, an explicit unit of `Q(ζ₁₆)` (the weight times the midpoint factor);
+  - the two equal singles;
+  - the huddle factor;
+  - a term at `7n/8`.
+
+  Its levels come in steps of `n/8`, the observed steps of `8` at `64`. The count there is finite and the same at every level, but not done.
+- *Cousins* (`d_l = n/8`) `[C]`. The cancellation past `M` is conjectured to be at most `n/2 − n/16`, where the weight's sixteenth-root phase
+  has its last digit (observed `56 = 64 − 8` at `128`).
+
+**The lift digit never reaches the mixed term's main part** `[P]` (claim 1; lane L1). The four committees taking one point of each pair carry
+`M` at leading order on octagons. In them the lift digit `K(x_a, x_a′)` (at `ν = n/2`) and the outsider's hole factor enter only as the product
+`c(y_ᾱ)K(y_α, y_ᾱ)`. Since `u² = −1`, `c(y₁) = −c(y₀)` and `K(y₁, y₀) = −K(y₀, y₁)`, so the product does not depend on which point of the pair
+the committee holds. It is one common factor, and **`M`'s main part is lift-blind to every depth.**
+- *Octagons.* (M5), `v(M) = 2n + 28 + 2d_l + 2d`, is `[P]` modulo one smoothness input (E2): the units' carries vary with orientation no faster
+  than the units. That needs `μ < n`, which holds on equality seeds with margin `≥ 8` `[T]`. Every other piece is deeper:
+  - the committees holding both pairs whole by `16`–`72`;
+  - those holding one whole pair by `≥ 56`;
+  - the carry pieces by `≥ 40`.
+- *Cousins.* The committees holding both pairs whole enter at leading order, sometimes carrying `M`, sometimes cancelling against the main part.
+  Their transfer is the missing input. No failure of (M5) is seen at `64` or `128`.
+
+**Complementary corners** (claim 2; lane L3).
+- `[P]` Every opening has `t(−i) = i·t(i)`, and every piece of a seven-point seed has `|J| ∈ {p − 1, p}`. Hence for a corner `F` and its
+  complement `F^c` (every orientation flipped),
+
+  `i^{p−1}·G(F) − G(F^c) = i^{p−1}(1 − i)·Δ_full + R_F`,
+
+  in which all minimal openings cancel exactly (`R_F` holds the cofactors' orientation changes). This is §191's mirror half made exact.
+- For two pairs, (W*) follows from two inputs:
+  - (H): complementary corners have equal depth, which is the handedness law, `[T]` on all `2,240` pairs at `64`;
+  - (C): the combination lies at most `v(Δ_full) + n/2 + 4`, `[T]`.
+
+  Neither is derived.
+- [X] For three pairs (H) fails. The lane checked `8` lift patterns per seed, but on the orbit the complementary corners differ on `32` of the
+  `128` lifts (`292` against `276` at the lift of `33`).
+- For general `N` the route gives only `v(G) ≤ v(Δ_full) + (p − e)·n/2`, which is not uniform.
+
+**The naive tie lemma is false** [X] (claim 3; lane L3). "Two tied partial sums of the open-pair decomposition cancel at most `n/2` past the tie"
+fails on `684` of `3,850` two-pair and `228` of `2,428` three-pair ties at `64`. On the orbit at the lift of `33`, `Δ_AT + Δ_BT` and `Δ_AB + Δ_ABT`
+tie at floor `+ 72` and `G` lands at `112`, `40` past the tie. What holds `[T]` is (W*) itself, `v(G) ≤ v(Δ_full) + n/2`, with `Δ_full` the
+deepest piece, on all `4,095` certificates at `64`.
+
+**The seven-point seed bound, given (W*)** (lane L3).
+- `[P]` With `T` the minimal openings' sum, `G = T + Δ_full` exactly. The three cases (T leads, `Δ_full` leads, they tie) give `fe ≤ τ_T + n/2`,
+  where `τ_T` is the depth of the openings' even tie at that lift.
+- `[C]` With the cube law's `τ_free < n − 8` (§§190–193) and an assumed bound on the tie's orientation part, `B(n) ≤ 2n − 12`. That is consistent
+  with the attained `9n/8` (two pairs) and `7n/4` (orbit), but not sharp.
+- For `N ≥ 9` there are `p − e` layer steps, and nothing bounds them yet.
+
+**Status.** Proved:
+- the same-handed half of two-pair (W*), given (K) and the handedness law;
+- the lift-blindness of `M`'s main part;
+- the complementary-corner identity;
+- (M5) for octagons, modulo (E2).
+
+Open:
+- the opposite-handed half (a finite count in steps of `n/8`, lane L5 working in §194's characteristic-`2` form);
+- the cousins' committees holding both pairs whole;
+- (W*) for three pairs, where (H) fails;
+- uniformity in `N`.
+
+The prize is not proved.
