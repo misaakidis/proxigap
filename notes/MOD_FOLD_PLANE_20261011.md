@@ -625,3 +625,59 @@ offset is a function of the word in most cells (for `s = 2` the offsets `−4, �
   - So the accidents are a digit-window phenomenon: one or two adjacent digits above the full tiles decide.
 
 The prize is not proved.
+
+---
+
+## M11. The tile tree as a 2-adic adder: building the tree bottom-up, sibling energies are added (the cross term is the carry of the counts) and leading digits are XOR'ed; the parity law is the root bit, and every cancellation is born at the bottom two digits `[P]` / `[T]` / `[D]` harness `o026lk`
+
+*The user's question: in the induction/recursion of the tiling as a binary tree, are sibling digits added or XOR'ed into the next level as we
+build the tree? Answer: both, and the two are exactly the two halves of binary addition. Depths add; leading bits XOR; when two leading bits
+cancel (`1 ⊕ 1 = 0`) a carry is born and climbs the tree. The excess of a certificate is how far it climbs.*
+
+**The recursion** `[P]` (claim 1). Order the chiral classes by a binary tree: the root splits at digit `2` (class mod `8`), and the deepest split,
+digit `M − 1`, separates the two classes of a tile (M10). A pair of points separates at exactly one node, its first different digit `s`, and pays
+`2^s`. So for a node `v` with children `l, r` and committee size `m`:
+
+`E(v, m) = min_j [E(l, j) + E(r, m − j) + 2^s·j(m − j)]`,  `N(v, m) = Σ_{minimising j} N(l, j)·N(r, m − j)`,
+
+and `E(root, 5) = E_min`, `N(root, 5)` is the number of cheapest committees.
+- *Energies combine by min-plus:* sibling depths are **added**.
+- *Counts combine by convolution, and modulo `2` by XOR of ANDs:* sibling leading bits are **XOR'ed**. This is Lucas's rule, restricted to the
+  cheapest splits.
+
+Checked against brute force on all `11,440` seven-point sets at level `64` (scratch `treeadd.py`; `200` in the harness).
+
+**The cross term is a carry** `[P]` (claim 2). `j_l·j_r = ((j_l + j_r)² − j_l² − j_r²)/2`, and `j_l j_r mod 2` is the AND of the two counts' lowest
+bits: the carry bit of adding the children's counts. So **the energy is the sum over the tree of the carries of the counts, each placed at its
+split digit `2^s`**. The floor is a carry count, which is why it is called the energy and why it is additive over the tree (the laminar form
+of §152).
+
+**The parity law is the root bit** `[T]` (claim 3). On all `11,440` sets at level `64` (lift `0`), floor excess `0 ⟺ N(root, 5)` odd: `3,584` odd, all
+at excess `0`; `7,856` even, all at excess `> 0`. The leading bit computed by XOR up the tree decides whether there is an accident at all.
+
+**Where the cancellation is born** `[T]` (claim 4; scratch `treebirth.py`). Descend from the root along the cheapest splits to the first node where
+two or more tied odd options XOR to `0`. It is always one of the bottom two digits:
+- **digit `M − 1` (inside a full tile):** the tile's two classes are interchangeable for the cheapest committees, `1 ⊕ 1 = 0`. This holds for
+  every set with two or three full tiles;
+- **digit `M − 2` (between two half sibling tiles):** the two siblings are interchangeable. This holds for every set without a full tile (all at
+  floor excess `16`);
+- either, for one full tile (excess `8` or `16`).
+
+The excess (`8 … 112`, always in bytes) is then how far the carry born there climbs before an odd contribution absorbs it.
+
+**Reading** `[D]`.
+- *Added or XOR'ed: both, as in binary addition.* Going up the tree, the depth of the parent is the sum of the children's depths plus the
+  carry of their counts at the split digit. The leading bit of the parent is the XOR of the children's leading bits. A cancellation is a
+  `1 ⊕ 1 = 0` of two interchangeable siblings; its carry is pushed up into the next digits.
+
+  The same pair of operations appears in the nested radicals: the signs are XORs of adjacent digits (the Gray code, discussion note H13.2),
+  while the angle is their sum with carries.
+- *Accidents are carries born at the leaves.* Every cancellation starts at the two deepest digits, where siblings are 2-adically closest.
+  That is either inside a full tile (a quarter-turn pair) or between sibling tiles (an eighth-turn pair of points). It then travels upward.
+  The square class (M10) is the case where the carry is not absorbed by the neighbouring tiles' occupancy for a turn or more.
+- *What the open lemmas say in these terms.* Lemmas (S) and (U), and bound (iii) of the fold plane, are all bounds on the length of a carry
+  chain that starts at the bottom of the tile tree. The carry's size at each step is set by the next digit of the cross units, a window of
+  one or two digits above the split, M10's carry from digit `3` into digit `4`. A proof would bound the chain by the number of tree levels the
+  carry can cross with every neighbouring subtree full. `[C]`
+
+The prize is not proved.
