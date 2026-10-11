@@ -729,3 +729,58 @@ each, compare three numbers:
   a two-digit window above the split, M10's carry, and lemmas (S) and (U) concentrate entirely there at level `64`. `[C]`
 
 The prize is not proved.
+
+---
+
+## M13. The digit accidents in binary: read in the top quad's frame, the depth is a bitmask, a base plus power-of-two steps switched by XORs of relative digits, and it is the lift part `u` that the bits set `[T]` / `[X]` / `[D]` harness `o026lo`
+
+*The user's request: study the digit accidents in binary, building the tree level by level, with the guess that accidents share a common
+bitmask whose digits give the depth. The guess holds, in the right coordinates.*
+
+**The coordinates** `[P]`. Raw digits of the exponents are not Galois-invariant, and their column parities decide nothing (checked: every
+parity cell of the raw digits `2…5` mixes depths). The digits of a *difference* `k − c` above its 2-adic valuation are invariant under `k ↦ ak`
+(`a ≡ 1 mod 4`). So the bits are read in the frame of the top quad: relative digits `j` of `k − c`, `c` a canonical point of the quad.
+
+**The rules** `[T]` (claims 1, 2; level `64`, lift `0`, all `896` two-pair digit accidents, no exception; scratch `colpar*.py`). Write `P_j` for the
+XOR over a set of points of relative digit `j`, and `d₄(r)` for relative digit `4` of the free point at relative residue `r mod 16`.
+- **Cousin top quads** (`W = 40`, skeleton `36`, `512` sets; frame `c` = the full tile from which the other sits at `+8 mod 32`):
+  `fe = 48 − 8·P₃`, `P₃` over all seven points. One column parity, digit `3`, switching a step of `2³`.
+- **Octagon top quads** (two pairs, skeleton `44`, `384` sets; frame `c₀` = the octagon point below `16`, the orientation-`0` pair at lift `0`), by
+  the residues of the three free points:
+
+| free residues mod `16` | depth `fe` |
+|---|---|
+| `(4, 4, 8)` | `64 − 16·P₄` (free points) |
+| `(8, 12, 12)` | `56 − 8·P₄` |
+| `(4, 8, 12)` | `48` if `d₄(8) = 1`, else `64 + 8·(d₄(12) ⊕ digit 2 of c₀)` |
+
+- Octagon sets with skeleton `32` have `fe = 32`; no bit enters. The three-pair orbit sets (`32`, `fe` up to `112`) depend on the lifts
+  (§§110, 131) and are not covered.
+
+**The bits set the lift part** `[T]`. Within each family the skeleton is constant (`36`, `44`), so the rules are rules for `u = fe − skeleton`, the
+lift part of lemma (U):
+- cousins: `u = 12 − 8P₃`;
+- octagons: `u = 20 − 16P₄`, `u = 12 − 8P₄`, or `u = 4` / `20 + 8(d₄(12) ⊕ c₀₂)`.
+
+Every value is `4 + 8·(bitmask)`, the alignment law (`u ≡ 4 mod 8` on skeletons `≡ 4 mod 8`, §113). **Lemma (U) at level `64`, lift `0`, for two
+pairs, is a bitmask law.** The bound `u ≤ 4 + n` is far from tight there: `u ≤ 28`.
+
+**Correction to M12** `[X]`. M12's reading said the top-quad skeleton is "cut short by the second digit of the cross units". The characteristic-`2`
+lane (§164, `31a4c010`) shows no carry is involved at the skeleton: the cut is an exact parallelogram identity among the boxcar widths, with
+skeleton `∈ {2Q, 3Q − 1, 3Q − 2d₁}` (`32, 44, 36` at `64`). The `C(n/2, n/4)` carry sits one digit further and, by §165, the committee sum never
+reaches it. So the digit accidents split into two parts:
+- a skeleton fixed by that identity, constant within a family;
+- a lift part `u` fixed by the bitmasks above.
+
+**Reading** `[D]`.
+- *Your guess, made precise.* Build the tree level by level from the top quad. The depth of a digit accident is a base plus power-of-two
+  steps, each step switched by the XOR of one or two relative digits: a common bitmask in the quad's frame.
+- *Digits as depths.* In three of the five rules the switching digit `j` carries exactly `2^j` of depth (digit `3` → `8`; digit `4` → `16` twice).
+  In the other two a digit-`4` bit switches a step of `8`. So "digits as the depth" holds up to one octave.
+- *Which digits.*
+  - For cousins it is the column parity of the digit just above the quad's split (digit `3`, the split of the two full tiles): every point
+    votes.
+  - For octagons it is digit `4`, the octagon's own split. There the vote is either a column parity (shapes `(4, 4, 8)`, `(8, 12, 12)`) or the
+    digit of a single free point, XOR'ed with the octagon's class mod `8` (shape `(4, 8, 12)`, M2's orientation rule in bits).
+
+The prize is not proved.
