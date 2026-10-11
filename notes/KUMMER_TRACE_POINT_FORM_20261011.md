@@ -489,3 +489,123 @@ and which Lemma C proves for one pair but which fails, as an identity, for two.
 - *New `[X]`:* the deepest-pair inheritance.
 - *`[T]`:* the square-wave law at levels 6–8 on tree-structured samples.
 - *Not proved:* the square-wave law, lemma (S), lemma (U), uniformity in `N`. **The prize is not proved.**
+
+---
+
+# Addendum 3: the law behind all accidents
+
+*Harness `experiments/o026qd_accident_law.py` (about 80 s). The scratch census used for the counts below covers 1100 tree-structured
+seven-point configurations at levels 32, 64 and 128 (`data.py`, `corr.py`). The model is that of addendum 2. Every accident here is an accident
+of the carry-free committee sum, i.e. of lemma (S). §15 gives the exact 2-adic lift, which also carries lemma (U). **The prize is not
+proved.***
+
+## 14. The atom law: a point is a submask sum of universal boxcars `[P]`
+
+**Theorem 14.1.** For every class `j ≥ 0`,
+
+> `Box_{1+4j} = Σ_{i ⊆ j} T^i·Box_{2i+1}`   (`i` running over the submasks of `j`).
+
+*Proof.*
+1. `Box_{1+4j} = (x^{−2j} + x^{2j+1})/(1 + x)` in characteristic 2.
+2. `x^{−2j} = ∏_{b∈bits(j)}(x^{−2^{b+1}})`, so its Möbius transform over the Boolean lattice of bits is `∏_{b∈i}(1 + x^{−2^{b+1}}) = (1 + x^{−2})^i`.
+   Likewise the transform of `x^{2j+1}` is `x(1 + x²)^i`.
+3. Hence the Möbius coefficient at `i` is `(1 + x)^{2i−1}(x^{−2i} + x)`.
+4. Since `T = (1 + x)²/x`, this equals `T^i(x^{−i} + x^{i+1})/(1 + x) = T^i·Box_{2i+1}`. ∎
+
+So the atoms `a_i = T^i·Box_{2i+1}` are universal, independent of the configuration, and `ord_T a_i = i` exactly. The peers' expansion (§154,
+claim 3) now has its atoms in closed form: every boxcar point is the submask sum of the boxcars of all odd widths, the `i`-th shifted by `T^i`.
+
+## 15. The exact 2-adic lift: no carries in the expansion `[P]`
+
+**Theorem 15.1.** In `Z[ζ_{2n}]`, for every class `j`,
+
+> `η_{1+4j} = ζ^{1+4j} + ζ^{−1−4j} = Σ_{i ⊆ j} A_i`,   `A_i = ζ·∏_{b∈i} g_b + ζ^{−1}·∏_{b∈i} ḡ_b`,
+
+where `g_b = ζ^{2^{b+2}} − 1` and `ḡ_b = ζ^{−2^{b+2}} − 1`. Moreover `v(A_i) = 4i + 2` (in ticks, for `4i + 2 < n`).
+
+*Proof.*
+1. `ζ^{1+4j} = ζ·∏_{b∈bits(j)}(1 + g_b)`, and each bit enters with exponent 0 or 1. So the Möbius transform is exactly `ζ·∏_{b∈i}g_b`, over `Z`,
+   with no carries. The same holds for the inverse.
+2. *Valuation.* `ḡ_b = −ζ^{−2^{b+2}}g_b`, so `A_i = ∏_{b∈i}g_b·(ζ + (−1)^{|i|}ζ^{−1−4i})`.
+3. The first factor has valuation `Σ_{b∈i}2^{b+2} = 4i`. The second has valuation `v(1 ± ζ^{−2−4i}) = 2`, because the exponent is `2 mod 4`. ∎
+
+**Consequence.** Every chord is a signed sum of universal atoms over the symmetric difference of the two submask lattices:
+
+> `η_a − η_b = Σ_{i ∈ Sub(j_a)△Sub(j_b)} ±A_i`.
+
+So the committee sum, and through the committee expansion the certificate itself, is a universal integer polynomial in the atoms. Its
+coefficients are signed Reed–Muller counts of the binary words. The sine points are the classes `j + n/8` (`σ` is the quarter turn), so the sine
+side has the same form.
+
+The carries of the true problem live in exactly two places:
+- the universal relation `g_{b+1} = g_b² + 2g_b`, which is Frobenius plus one carry;
+- the integer, rather than mod-2, values of the counts.
+
+## 16. The valuated code of a configuration `[P]` / `[T]`
+
+For an even subset `A` of the points let `w(A) = ord_T Σ_{a∈A} y_a`.
+
+**Proposition 16.1** `[P]`. `w(A) = min{ i : #{a ∈ A : i ⊆ j_a} is odd }`, the first nonzero Reed–Muller (Möbius) coefficient of the multiset of
+words.
+
+*Proof.* `Σ_A y_a = Σ_i N_A(i)·a_i`, where `N_A(i)` is that count mod 2, and the atoms have pairwise distinct orders `i`. ∎
+
+Pairs give the chords `2^{v₂(Δj)}`, and quads give the cross terms. Checked against direct orders on every even subset of the harness samples.
+
+**Facts `[T]`.**
+- *The square-wave `W` is a code quantity.* `W` of §156 equals the largest `w(A)` over 2- and 4-subsets (1100/1100).
+- *The skeleton is a function of the code.* Among the 1100 configurations, no two with isomorphic codes (the order function on all even
+  subsets, up to relabelling) have different skeletons; 59 candidate pairs were tested.
+- *It is not a function of the filtration alone.* The `GL₆(F₂)`-invariant data (orders of an adapted basis) does not determine the skeleton
+  (121 conflicts). Which sums are pairs and which are quads matters.
+
+**Moore expansion `[P]`.** With `d_a = y_a + y_7`,
+`a_E = s_{4321}·Vand = det[d, d², d⁴, d⁸, d²d⁴, d²d⁸]` (6 × 6). The first four columns are additive, so their 4 × 4 minors are Moore determinants,
+i.e. products of all `F₂`-combinations. Laplace expansion along the last two columns gives
+
+> `a_E = Σ_{a<b≤6} d_a⁶ d_b⁶ (d_a + d_b)⁴·Mo(J ∖ {a, b})`,   `Mo(Q) = ∏_{A ⊆ Q even} Σ_A y`,
+
+where `Mo(Q)` is the full code of the 5-set `Q` (10 chords and 5 quad sums). This is an exact 15-term expansion of the committee sum in code
+linear forms. Its minimal term is never unique, so it still needs the tie analysis of §17.
+
+## 17. The law of all accidents `[P]` reduction / `[T]` classification
+
+By §§14–16:
+
+> `S(J) = Σ_B ∏_{pairs ⊂ B} Σ_{i ∈ Sub(j_a)△Sub(j_b)} T^i·Box_{2i+1}`.
+
+Expand formally in the atoms, giving `a_i` weight `i`. Then `S` is a universal polynomial whose coefficients are `F₂`-counts of (committee,
+atom choice) configurations, i.e. Boolean functions of the binary words. The depth of `S` is the first level `ℓ` at which
+
+`Σ (formal count at weight m) × [T^{ℓ−m}](∏ Box_{2i+1})`
+
+is odd. Accidents are of exactly two kinds.
+
+1. **Combinatorial accidents.** The depth is the first level at which the *formal* count is odd. This is a Reed–Muller parity statement about
+   the submask lattices of the words. The lowest instance is the parity law: skeleton 0 iff the number of cheapest committees is odd (exact on
+   all 1100). In the census: 1027 of 1100, **all strictly below `W − 1`**.
+2. **Universal accidents.** Lower formal layers have even size and cancel at their leading digit. The depth is then set by the atoms' own digits,
+   the `T`-expansion of `Box_{2i+1}`, which is the same for every configuration. In the census: 73 of 1100. Of these, **71 sit exactly at
+   `W − 1 = 2^a + 2^b − 1`**:
+   - the formal polynomial cancels to the deep-pair order `2^b` of a complete quad;
+   - the atom digits then add `2^a − 1`.
+
+   The other two (`(0, 16, 26, 28, 40, 43, 58)` and `(0, 24, 26, 36, 48, 53, 58)`) have skeleton `25 < W − 1 = 31`.
+
+**The law** `[T]`. Every accident is a parity accident in the submask expansion of the words. Equality in the square-wave law (§156) happens
+exactly through universal accidents, namely the cross term of a complete quad read through the atom units. No purely combinatorial accident
+reaches `W − 1` in the census.
+
+So lemma (S) splits into two statements:
+- *(S-comb)*, a Boolean statement: the first odd formal level is below `e_min + W − 1`;
+- *(S-univ)*, a statement about the fixed polynomials `Box_{2i+1}(T)`: the atom digits resolve an even formal layer within `2^a − 1` of the
+  quad's deep-pair order.
+
+Neither is proved here. (S-univ) involves only universal objects and is the natural next target.
+
+**Status.**
+- *New `[P]`:* the atom law `a_i = T^i·Box_{2i+1}`; its exact lift `η = Σ A_i` over `Z[ζ]` with `v(A_i) = 4i + 2`; the code formula `w(A)`; the
+  15-term Moore expansion.
+- *New `[T]`:* `W` as the maximal 2- or 4-sum order; the skeleton as a function of the code; the classification of accidents into combinatorial
+  ones (below `W − 1`) and universal ones (equality).
+- *Not proved:* the square-wave law, (S), (U), uniformity in `N`. **The prize is not proved.**
