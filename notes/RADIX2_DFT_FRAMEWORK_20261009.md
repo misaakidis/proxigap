@@ -6628,6 +6628,35 @@ sine–cosine defect, and what is left is a cosine-side derivative.
 
 In one line: **cosine = sine (Galois); the certificate = their difference (one turn); the accident = the polygon's minors (the tree).**
 
+**Addendum: the fold plane is where this happens** `[P]` / `[T]` (harness claim 5; the user's question: how does the fold plane help, what
+does it connect, what does the proof say there?).
+- *One involution.* The fold plane of §47 is `Q(ζ_n)` over `Q(ζ_{n/2})`, with involution `ζ_n ↦ −ζ_n`. Lifted to the certificate's field
+  this is the same `σ = σ_{1+n/2}` that turns cosines into sines. So exactly, with `q̃₂ = q₂ + (N − 1)q₁`,
+  `G = q₁·σ(q̃₂) + q̃₂·σ(q₁) = 2⟨q₁, q̃₂⟩`:
+  **the certificate is the fold-plane inner product of the cosine Pell data with its own Galois twin.** The trace's factor `2` is the turn
+  of the floor, the Hilbert defect of claim 4.
+- *Three sides of one triangle.* The Pell product `q̃₂·σq₁ = T + ζ_nD` has an even channel (the certificate) and an odd channel (the
+  anti-certificate). Its hypotenuse is the product of the Pell norms, which never cancels (§§54–55). The excess over the Pell tie
+  `w = v(q₁) + v(q̃₂)` is the depth of the cotangent of the angle between `q₁` and `q̃₂`.
+- *The same plane on the rotation side.* The Graeffe fold of §151, `P(s)P(−s) = E(u)² − uO(u)²`, is the norm form `X² − dY²` of a fold plane
+  in the pencil variable, with `d = u = s²` in place of `d = ζ_{n/2} = ζ_n²`. So the configuration side and the rotation side see the fold in
+  the same way: the fold is the norm, the certificate is the polar form, and an accident is an angle near a right angle.
+
+*What the proof says there.*
+- Proved (§49, Hensel): if the unit part of `−N(q₁)N(q₂)/ζ_{n/2}` is not a square, the excess over the tie is at most one turn.
+- Measured: `excess = (excess over the tie) + (w − 4N − E_min)`. On all `715` representatives at level `64` (lift `0`), plus all `128` lifts of
+  the `55` octagon representatives (scratch `foldplane64.py`):
+  - the tie offset `w − 4N − E_min` lies in `[−28, 32]`;
+  - the excess over the tie is at most `84 = n + 20`;
+  - it exceeds one turn on `560` configurations, which Hensel thereby forces into the square class: `512` two-pair and `32` three-pair octagon
+    configurations, plus `16` two-pair class sets without an octagon, whose small floor excess (`40`, `48`) comes from a tie offset of `−28`.
+
+So in fold-plane language the open problem is three bounds:
+- the tie offset (where the Pell tie sits against the energy floor; observed `≤ 32`);
+- the square-class question (which configurations reach the square class at all);
+- the root approximation in the square class: how close the odd channel `D` can come to `±√M`, the forbidden rotation of §§47–49.
+  This is where the octagon lives.
+
 The prize is not proved.
 
 ## 152. The Hahn–Banach step: adding one point is a nine-coefficient extension pinned at the antipodal nodes, the new depth is a sup–inf over certificate relations whenever one of them is tie-free, the tie-free share grows with `N`, and the floor is the sublinear functional `[P]` / `[T]` / `[C]` harness `o026ko`

@@ -22,7 +22,14 @@ Claims.
           numbers G = G_c + L + O(delta^2), L = sum_j delta_j dG/ds_j at s = i eta, delta_j = -2i/x_j, with v(L) = v(G) on 11/11 and the
           remainder 40 to 120 ticks deeper (scratch run hilbert.py).  So H = G/2 = -i sum_j x_j^-1 d/ds_j B(q(eta), q(s))|_{s = i eta} to leading
           order: the reduced certificate is a derivative of a cosine-only object along the conjugate points.
-Runtime: about 2 s.  The prize is not proved.
+  (5) [P] / [T] The fold plane is where this happens (addendum to section 153).  sigma = sigma_(1 + n/2) is also the involution of the fold
+          plane of section 47 (zeta_n -> -zeta_n), so with q~2 = q2 + (N - 1) q1 exactly G = q1 sigma(q~2) + q~2 sigma(q1) = 2 <q1, q~2>: the
+          certificate is the fold-plane inner product of the cosine Pell data with its own Galois twin.  Split excess = (v(G) - n - w) + (w - 4N - E_min),
+          w = v(q1) + v(q~2): on all 715 representatives at level 64 (lift 0) plus all 128 lifts of the 55 octagon representatives (scratch run
+          foldplane64.py) the tie offset w - 4N - E_min lies in [-28, 32] and the excess over the tie is at most 84 = n + 20; it exceeds one turn,
+          which by Hensel (section 49) forces the square class, on 560 configurations: 512 two-pair and 32 three-pair octagon configurations and
+          16 two-pair class sets without an octagon (excess 40 and 48).  Named rows re-checked.
+Runtime: about 3 s.  The prize is not proved.
 """
 import itertools
 import sys
@@ -123,5 +130,29 @@ if __name__ == "__main__":
         ex, vl, vc, vr = hilbert_split(CC, ks)
         assert vl == ex and vr > ex and vc > ex + lvl // 2, (lvl, ks, ex, vl, vc, vr)
         print(f"    level {lvl} {ks}: excess {ex}, v(L) - floor {vl}, v(G_c) - floor {vc} (= excess + {vc - ex}), remainder {vr}")
+    from o026ij_gram_skeleton import galois as gal
+    C64 = Cyc(64)
+
+    def qs_plain(vs):
+        a, b = [0] * 64, C64.mono(0)
+        for v in vs:
+            a, b = C64.sub(b, C64.mul(v, a)), C64.sub(C64.scal(2, a), C64.mul(v, b))
+        e = [C64.mono(0), [0] * 64, [0] * 64, [0] * 64]
+        for v in vs:
+            for r in range(3, 0, -1):
+                e[r] = C64.add(e[r], C64.mul(v, e[r - 1]))
+        return C64.add(C64.mul(e[1], a), b), C64.add(C64.mul(e[3], a), C64.mul(e[2], b))
+
+    for cs, L, tie_ex, off, ex in (([1, 5, 9, 25, 33, 49, 53], 0, 0, 0, 0), ([1, 5, 9, 25, 33, 41, 49], 0, 68, -28, 40),
+                                   ([1, 5, 9, 17, 33, 37, 49], 77, 84, 28, 112), ([1, 5, 21, 25, 37, 49, 53], 0, 0, 32, 32)):
+        ks = [c + 64 * ((L >> i) & 1) for i, c in enumerate(cs)]
+        q1, q2 = qs_plain([C64.add(C64.mono(k), C64.mono(-k)) for k in ks])
+        qt2 = C64.add(q2, C64.scal(6, q1))
+        G = C64.G(ks)
+        assert G == C64.add(C64.mul(q1, gal(C64, qt2, 33)), C64.mul(qt2, gal(C64, q1, 33)))
+        w = C64.val(q1) + C64.val(qt2)
+        E = min(energy(T, 64) for T in itertools.combinations(ks, 5))
+        assert (C64.val(G) - 64 - w, w - 28 - E, C64.val(G) - 92 - E) == (tie_ex, off, ex), (cs, L)
+    print(f"(5) G = q1 sigma(q~2) + q~2 sigma(q1) exactly; fold-plane split (excess over the tie, tie offset) on four named rows [{time.time() - t0:.0f} s]")
     print(f"(4) G = L + deeper: the first-order Hilbert term carries the certificate; the cosine-only pairing is about a turn deeper [{time.time() - t0:.0f} s]")
     print(f"runtime {time.time() - t0:.0f} s. The prize is not proved.")
