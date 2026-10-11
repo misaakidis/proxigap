@@ -7236,5 +7236,25 @@ The prize is not proved.
 
 For every lift-dependent two-pair seed the lifts act through the single bit of claim 3, the XOR of the four pair-orientation bits (`40/40` at `64` and at `128`). The prize is not proved.
 
+## 163. The mechanism of the lift law: the sign of the top quad's product moves the rotation zeros, between escaped and approaching at 64 and by one byte at 128 `[T]` / `[D]` / `[C]` harness `o026li`
+
+**Question.** §162 found that at equality in the square-wave law the lift term is switched by one bit, the parity of the four quad lift bits, i.e. the sign of the top quad's product. What does that bit do? The rotation pencil of §§147, 150 answers it. Rotating the whole configuration by `t` multiplies the quad's product by `t⁴ = s`, the pencil variable. So a sign flip of the product is, for the quad, a move of the evaluation point from `s₀` to `−s₀`, the sibling node one full turn away (`v(2s₀) = n`). The sign bit can therefore act only through the rotation zeros the quad carries.
+
+**The split** `[T]` (claim 1). `u = (κ − skeleton) + ρ` on every configuration tested, with `κ` the content excess and `ρ = Σ(closeness − 4)` plus the escape term (§147).
+
+**Level 64: escaped or approaching** `[T]` (claim 2; all `28` Galois orbits of the octagon-equality class sets, skeleton `44`, each with the two values of the sign bit). On every orbit exactly one sign gives each state:
+- *escaped*: residue `s(s + 1)⁵`, one rotation zero at closeness `0` (escaped to `0`) and one below `0` (escaped to `∞`); `κ − skeleton = 12`, `ρ = −8`, `u = 4`;
+- *approaching*: two rotation zeros above closeness `4`, with closeness pairs `(8, 8), (12, 12), (16, 8), (16, 16), (24, 8), (20, 20)`; `κ − skeleton = 4`, `ρ = 8t > 0`, `u = 4 + 8t`.
+
+**The sign of the quad's product toggles one pair of rotation zeros between escaped (to `0` and `∞`) and approaching the configuration.** The padding `4` is the same in both states (`12 − 8 = 4 + 0`), and the jump `8t` is how close the approaching pair comes. The largest, `(20, 20)`, is on the three-pair orbit (`u = 36` on this lift; `68` on others, §162).
+
+**Level 128: one byte** `[T]` (claim 3, the peer's separators from §131).
+- On the lift-dependent `W = 80` and `W = 72` orbits the approach is unpaired, `(40, 8)` and `(48, 8)`. The sign bit moves the large zero by one byte, to `32` and `40`.
+- On the lift-independent orbits of the same families the zeros do not move: they stay escaped (`(0, −24)`, `(0, −40)`) or stay at `(8, 8)`.
+
+Lift dependence there needs the singles to build a second full ball aligned with the quad (the peer: a `4`-ball at scale `4` for `W = 80`, an eighth-turn pair at the first pair's `+4` for `W = 72`). That second ball is what places a rotation zero within reach of the sign flip.
+
+**Lemma (U), mechanism form** `[C]`. Lifts act only through the sign of the top quad's product, and that sign acts only by moving the quad's rotation zeros: between escaped and approaching, or by one byte. (U) therefore asks how close the quad's rotation zeros can come to the configuration: `Σ(c_i − 4)_+ ≤ n`. On the data the largest approach is a conjugate pair at `n/2 + 4` (§150) or an unpaired zero at `3n/8` with a companion at `8` (`128`). A proof would locate the zeros explicitly from the quad, through the antipodal double root of §147 split by the quarter turn (§150), with the second ball of the singles as the only way to bring one closer. The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
