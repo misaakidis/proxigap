@@ -7955,5 +7955,65 @@ With one quarter-turn pair (a collision at the next tick) `c` can exceed `n/2`, 
 
 **What remains for (O)** `[C]`. Prove `c < n/2` when the configuration has no quarter-turn pair and its fold is not a seed: the depth of the product-rule cancellation in `D(q₁q₂)`. Such a configuration reduces mod `n/2` to an admissible configuration one level down, and the data tie `c` to that configuration's accident. That suggests proving it by induction on the level with the accident bound one level down: the octave theorem at level `n` from the square-wave law at level `n/2`. The remaining exception classes are the explicit ones (§116 newborns with their birth defect, and the transients of §166). The prize is not proved.
 
+## 178. The proof chain of the core statement: one theorem, every link with its status and owner, and the remaining obligations `[D]` (anchors re-checked by `o026mh`)
+
+**The theorem** (CORE2). For every odd `N ≥ 5`, every level `n = 2^M ≥ 32` and every configuration of `N` chiral points (`k ≡ 1 mod 4`) with no
+two opposite, `G ≠ 0`. With it comes a depth bound `excess < (5/2)n + B(n)`, where `B` is the seed birth bound. The prize is not proved; this
+section records how far the chain reaches. `[D]`
+
+**The shape of the proof.** It is a descent with one mechanism repeated.
+- Fold the configuration until two points collide.
+- One collision peels off a scalar factor and lowers `N` by two.
+- Two collisions make a seed, and a seed is either dominated by one of its collisions or is an accident.
+
+At every stage the 2-adic question is a parity in `F₂`: of the cheapest committees (§59), of the cheapest openings (§176), and of the tied
+openings round by round (§§172, 175). The digits above one turn enter only twice:
+- as the orientation term `u` (one bit, the handedness, §§131, 162);
+- as the fold's quarter-turn twist (§§174, 177).
+
+**The links.**
+
+| link | statement | status | where | owner |
+|---|---|---|---|---|
+| L1 | five-point lemma, `v(G₅) = n + 20 + E` | `[P]` | Theorems note, §59 | — |
+| L2 | antipodal factorisation `G_N(x, −x, rest) = −(2 − η²)²G_{N−2}(rest)` | `[P]` | §116 | — |
+| L3 | newborn recursion `excess(X²) = gap + excess_{N−2}(rest²)`, `0 ≤ gap ≤ 5n/4` | `[P]` | §166 | — |
+| L4 | induction over digits and over `N`: (O) and (B) give `G ≠ 0` and `excess < (5/2)n + B(n)` for every `N` | `[P]` given (O), (B) | §166 | — |
+| (O) | octave rule, safe form plus nonvanishing direction | see below | §§116, 151, 166, 174, 177 | proxigap-88 |
+| (B1) | dominated seeds: a one-pair value dominates, so `G ≠ 0` with explicit depth | `[P]` given L2, L4 | §173 | — |
+| (B2) | cancelling seeds: parity law of openings (odd ties exact) | `[P]` given (D) | §176 | — |
+| (D) | openings beyond `i₀` are deeper | `[P]` for two pairs, equidistant (incl. octagons); `[T]` otherwise | §§172, 175 | proxigap-0f |
+| (E) | even ties: the two-pair tie formula, and its second round | two-pair `[P]` equidistant, `[T]` exhaustive at `64`, `128`; `N = 9`, `p = 3` two-ties `[T]` (`936` char 2, `104/104` true model) | §§164, 172, 175, 176 | proxigap-0f |
+| (E′) | higher even ties (four-way ties, nested rounds) | open: the bracket rule does not close at `N = 9`, `p = 4` | §176 | proxigap-0f |
+| (T) | transfer from the square-wave model below `3n/4` | `[P]` | §154 claim 1 | — |
+| (C) | `S₁` never meets a carry, needed for `N ≥ 9` beyond `3n/4` | (i) twins with opposite signs form a carry-free divided difference `[P]`; (ii) equal-sign twins leave carries at least a turn deep, sign-blind `[P]` (§148); (iii) past a turn the equal-sign carries cancel in pairs under the quad's Klein group: open; data `[T]` (§165, `152 > n` at `128`) | §§148, 165 | proxigap-88 |
+| (U) | lift term `u ≤ n + 4` at every level | closed binary forms at `64` (`[T]`, M18, M19); bound open | §§131, 150, 162, 163 | proxigap-f6 |
+
+The octave rule (O) splits as follows (§§166, 174, 177):
+- the regular class: the Graeffe defect is deeper. The carry-free certificate is a product-rule derivative, conserved iff `c < n/2`:
+  `[P]` reduction, `[T]` margins `42` at `128` and `58` at `256`;
+- the §116 newborns: closed form, birth defect `−8` in the safe direction (`[T]` exhaustive at `128`);
+- the transients: zero-pair configurations folding onto the three-pair orbit, `≤ 24` above the fold seed at `128` (`[T]`).
+
+The remaining obligation is `c < n/2` in the conservation case.
+
+**The finite record** `[T]`. No vanishing certificate at:
+- seven points, level `64`: exhaustive, `1,464,320` certificates;
+- seven points, level `128`: exhaustive by Galois orbits, with all lifts on seeds (§131);
+- nine points, level `64`: exhaustive, `5,857,280` certificates (§173).
+
+Seven points stay within `excess ≤ 2n − 16` at both levels, and nine points within `72` at `64`. The `3n/4 − 4` law for the seven-point skeleton
+holds at `64`, `128` and `256`.
+
+**What would complete the proof.**
+- (O): prove `c < n/2` in the conservation case, and bound the transient class.
+- (D) and (E) at every level, with (E′) the recursive version of the tie formula: the parity law applied round by round.
+- (C): the carry cancellation past a turn, for `N ≥ 9`.
+- (U): the lift bound at every level.
+
+With these, L4 gives the theorem for every `N` and every level. The parity law of openings and the induction make every remaining obligation
+a statement about one quad (two quarter-turn pairs and their singles), or about rounds of ties between such quads. Uniformity in `N` would
+follow from a birth bound independent of `N`; the nine-point data at `64` are below the seven-point ones. The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
