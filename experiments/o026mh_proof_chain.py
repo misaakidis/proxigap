@@ -10,6 +10,8 @@ Anchors re-checked here (each a small exact computation; the full checks are in 
   (4) [T] octave rule, regular class: Graeffe margin positive (sections 151, 166, o026kn, o026lp claim 7).
   (5) [P]/[T] seed dichotomy: a dominated seed is nonzero with v(G) = v(h0) (section 173, o026lz).
   (6) [P]/[T] parity law of openings: an odd number of cheapest openings gives the exact skeleton (section 176, o026mf).
+  (7) [P] the multi-pair newborn (N >= 9): G_9(a, -a, b, -b, rest5) = (2 - eta_a^2)^2 (2 - eta_b^2)^2 G_5(rest5), section 116 applied twice
+          (section 178 addendum, item 5).
 Runtime: about 5 s.  The prize is not proved.
 """
 import itertools
@@ -82,4 +84,13 @@ if __name__ == "__main__":
     ops = sorted(energy(sing + list(pq), n) for pq in P)
     assert ops.count(ops[0]) == 3 and sk == ops[0] - emin(cs, n)
     print(f"(6) three-way tie of openings: skeleton {sk} = cheapest opening - E_min [{time.time() - t0:.0f} s]")
+    a_, b_, rest5 = 13, 41, [1, 21, 45, 61, 117]
+
+    def hole_of(k):
+        e = C.add(C.mono(k), C.mono(-k))
+        return C.sub(C.scal(2, C.mono(0)), C.mul(e, e))
+    lhs = C.G([a_, a_ + n, b_, b_ + n] + rest5)
+    rhs = C.mul(C.mul(C.mul(hole_of(a_), hole_of(a_)), C.mul(hole_of(b_), hole_of(b_))), C.G(rest5))
+    assert lhs == rhs and lhs != [0] * n
+    print(f"(7) multi-pair newborn: G_9 with two antipodal pairs = (2 - eta_a^2)^2 (2 - eta_b^2)^2 G_5(rest), nonzero [{time.time() - t0:.0f} s]")
     print(f"runtime {time.time() - t0:.0f} s. The prize is not proved.")

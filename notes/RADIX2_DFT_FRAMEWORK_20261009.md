@@ -8056,6 +8056,34 @@ follow from a birth bound independent of `N`; the nine-point data at `64` are be
     points exhaustively at `64` and in the §131 census at `128`, nine points exhaustively at `64` (§173).
   - Carry-free `F = 0` and true `G = 0` are different events. The core needs the true one, so the carry-free tie only gives the mechanism.
 
+**Addendum (corrections from the peer's status-tagged outline, proxigap-f6 lane L4, and from proxigap-0f)** `[D]` / `[P]` / `[T]`.
+1. **L1, the five-point lemma.** Its proof is DISCUSSION §38.5 (an alternant expansion around the huddle, uniform for `n ≥ 32`). §59 holds only
+   the data.
+2. **L3, the newborn recursion.** It is an identity at the fold level `[P]`. Linking it to `excess_n(X)` is the octave rule across a birth, so that
+   link belongs under (O). The §116 birth defect is the correction there.
+3. **(B1), dominated seeds.** "Dominated implies `G ≠ 0`" is a case split, trivial for each configuration. *Which* seeds are dominated is only
+   `[T]` (§173: shallow crossings dominated, top-quad equality and octagons cancelling, at `64` and `128`).
+4. **(U) at `64`.** The digit formulas are real for the two-pair top quads (M18). For three-pair non-orbit octagons the parameters are fitted per
+   family, and the frame of the §110 orbit is open on `15` of its `16` class sets (M19, being corrected by its author).
+5. **The multi-pair newborn for `N ≥ 9`** `[P]`. §§166, 173 treat "two pairs" as a seed, which is right only for `N = 7`. A configuration with `p`
+   quarter-turn pairs and at least five other points folds to `∏_a (2 − η_a²)²·G_{N−2p}(rest²) ≠ 0`: §116 applied `p` times, checked exactly for
+   nine points with two antipodal pairs (harness claim 7). So for general `N` a seed is a configuration with more than `(N − 5)/2` pairs, i.e. at
+   most three singles, as in §176. The multi-pair gap is bounded independently of `N`, since a cheapest committee has five points, but that
+   argument still has to be written out.
+6. **(D) is collective at nine points.** The statement is "`Σ_{|I| > i₀} M_I` is deeper than the lead" (proxigap-0f, §180). At seven points it holds
+   term by term. At nine points a single two-pair mixed term can tie the lead (`306` of `3,960`), but then exactly two do and they cancel. The
+   true-model check of §176's addendum (all seed orbits at `128`, all nine-point orbits at `64`) is of this collective form.
+7. **Fold calculus §XIII.** Its absolute constant in (R′) is now marked `[X]` there. The reachable shape is `excess ≤ αn + c`.
+8. **The conditional numbers for seven points.** At birth, `excess = skeleton + u ≤ (3n/4 − 4) + (n + 4) = 7n/4` given (S) and (U); this is
+   attained at `64` (`112 = 44 + 68` on the orbit). Overall, with §179's half turn per fold, `excess < (7/2)n + 7n/4 = 21n/4` given (O), (S), (U).
+9. **The ranked open list** (the outline's, easiest first):
+   - (S7): finish (S) for seven points in the square-wave model. This means the non-equidistant two-pair and three-pair reductions, the
+     newborn inequality, the swapped-pair cancellation, and the written case list of §175 claim 2.
+   - The multi-pair newborn step for `N ≥ 9`.
+   - (O): `c < n/2`, the transient bound, and (O-nv).
+   - (U) at every level.
+   - (E′) and (C): a seed birth bound uniform in `N`.
+
 ## 179. The carry-free octave law: the fold halves the quarter-turn twist, so the excess drops by at most half a turn under each fold `[P]` / `[T]` / `[D]` harness `o026mi`
 
 **Where this sits.** Obligation (O) of the proof chain (§178): the octave rule in the safe form. §§174, 177 reduced it to a criterion (`c < n/2`). This section replaces the criterion by an exact law, with no exception classes, in the carry-free model.
@@ -8082,6 +8110,35 @@ off the two ties `δ = n/2` and `δ = n`. Hence:
 **What this gives** `[D]`. In the carry-free model the safe octave rule holds without exception classes: each fold hides at most `n/2`, so along a fold chain the hidden excess sums to at most `n/2 + n/4 + … < n`, one turn. Together with the peer's propagation (§166), this bounds the carry-free excess of any configuration by its seed's excess plus one turn.
 
 The transfer to the true certificate is the remaining part of (O). It uses the carry-free model's exactness off equality (§165, `[T]`) and the explicit carry corrections at equality (§116's birth defect, `−8`, and the §166 transients, `≤ 24` at `128`, both within `n/2`). The prize is not proved.
+
+## 180. Openings beyond the minimal ones (link (D) of §178): newborns, three pairs and nine points, and why (D) is collective `[P]` / `[T]` / `[D]` harness `o026mj`
+
+**Where this sits.** In the chain of §178, link (D) says that everything beyond the minimal openings is deeper than the lead. With it, the skeleton of any seed is the depth of an explicit sum of five-point Vandermondes, the lead `Σ_{|I|=i₀} Vand(r ∪ P_I)` (§176). (E′) is then not a separate obligation. Its four-way ties at nine points resolve digit by digit once *all* minimal openings are included, not only the cheapest; the peer's §176 addendum confirms this in the true model on every seed orbit (`11 375` at `128` for seven points, `651` at `64` for nine). §175 proved (D) for equidistant two-pair seeds. This section covers the other configuration types. `[D]`
+
+**Newborns** `[P]` / `[T]` (claims 1–3). With one pair `a = {y_a, y_a + h}` and five singles `r₅`:
+- **The identity** (exact over `F₂` for any seven points): `S = Vand(r₅) + G_both`, with `G_both = Σ_{|R|=3} Vand(R ∪ {a, a′})`. The committees with exactly one pair point cancel by Lagrange: `Vand·(M_PΛ_r + Λ_PM_r) = 2M_PΛ_P = 0`, as in §172.
+- **The energy gap:** for every committee `B`, `e(r₅) − e(B) ≤ max(2.25Q − 4, 2.5Q − 7) < 3Q − 1`.
+  - A single's potential over four other singles distinct mod `2Q` is at most `Q + Q/2 + Q/2 + Q/4` (dyadic count).
+  - Removing one single costs at most `2.25Q − 4`. Removing two and adding the pair costs at most `2(2.25Q) − 1 − 2Q − 6`.
+  - The bound `14 = 2.25Q − 4` is attained at `128`.
+- **No tie** `[T]`: `ord G_both ≠ e(r₅)` on all `2352` newborns through class `0` at `64` and on `4000` at `128`. When the cheapest both-pair committees tie `e(r₅)` in energy, there is an even number of them and they cancel.
+- **Consequence:** `skT ≤ e(r₅) − e_min < 3Q − 1` for newborns. This is a characteristic-`2` supplement to link L3 (§166).
+
+**Three pairs at seven points** `[T]` (claim 4). The triple mixed term `M_{abc}` lies at least `9` deeper than the lead on all `245` seeds through class `0` at `64`. So (D) holds term by term at seven points (two-pair margin `≥ 3`, §175).
+
+**Nine points: (D) is collective** `[T]` (claim 5). With three pairs and three singles (`i₀ = 1`), a single two-pair mixed term `M_{ab}` can reach the lead's order (margin `0`, `306` of `3960` instances).
+- Whenever that happens, **exactly two** of the three mixed terms do, and they cancel.
+- The sum of everything beyond the minimal openings is always deeper: `400/400` in the harness, `800/800` in scratch.
+- So (D) must be stated collectively, as `ord Σ_{|I|>i₀} M_I > ord(lead)`. At seven points it holds term by term; at nine points ties come in pairs, the same parity mechanism one level up.
+
+**What remains for (S♭)** `[D]`.
+- (D) as a theorem beyond equidistant two-pair seeds: non-equidistant two-pair seeds, three-pair seeds, and the pairwise cancellation at nine points.
+- (E) as a bound: where the remainder of a round of tied openings lands, at every level. The two-pair formula (§172) is the closed form of one round between two openings that differ in one pair.
+- The swapped-pair cancellation.
+
+The perfect-square structure of §175 (`δ²X²`) is the natural tool for each item, because in characteristic `2` mixed derivatives at a coincidence come out as squares.
+
+The prize is not proved.
 
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
