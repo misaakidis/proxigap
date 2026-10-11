@@ -612,7 +612,8 @@ Neither is proved here. (S-univ) involves only universal objects and is the natu
 
 # Addendum 4: the fold in Frobenius halves, and the square-wave law for seven points
 
-*Harnesses `experiments/o026qe_fold_halves.py` (about 2 min; sections 18–24) and `experiments/o026qf_seven_point_law.py` (4 to 6 min; section 25). The model is that of addenda 2–3: `x = 1 + π` over `F₂[[π]]`, `T = x + 1/x`, all
+*Harnesses `experiments/o026qe_fold_halves.py` (about 2 min; sections 18–24), `experiments/o026qf_seven_point_law.py` (4 to 6 min;
+section 25) and `experiments/o026qg_square_root_jets.py` (about 2 min; section 26). The model is that of addenda 2–3: `x = 1 + π` over `F₂[[π]]`, `T = x + 1/x`, all
 orders are `T`-orders, `y(j) = Box_{1+4j}`, `S = s_{4321}(y)`, skeleton `= ord S − e_min`, `W` = the largest 2- or 4-sum order (§16). New notation:
 `C_m = Box_{2m+1}` (with `C_{−1−m} = C_m`), `D_m = x^m + x^{−m}`, `S_m = D_m/T` (the sine), `parent(j) = j/2` for even `j` and `(−1−j)/2` for odd `j`,
 `φ(m) = x^m/(1 + x^m)`, and `θ = x·d/dx`. The results come from three lines of attack run in parallel on a scratch workbench: the generic order
@@ -1233,6 +1234,179 @@ The largest low mass is 20 in each case, so **`G = 5`**. The 5-point-law branche
   - Lemma (U) and the carry part of the certificate.
 - **The prize is not proved.**
 
+## 26. Seven points by hand: square-root jets on the 2-adic tree `[P]`
+
+*Harness `experiments/o026qg_square_root_jets.py` (about 2 min). This is the hand proof of Theorem U (§25), with no enumeration. It came
+from one line of attack in the scratch workflow. A second line refereed it: every step was re-derived and checked on an independent engine,
+and the result was cross-checked against the certificate pipeline of §25, which agrees on every trie with depths < 12 and on the compressed
+set. Scope: the characteristic-2 model, N = 7. The prize is not proved.*
+
+**Theorem.** For every set J of 7 distinct integer classes, skeleton(J) = ord_T S(J) − e_min(J) ≤ W(J) − 1.
+
+**Notation.**
+- Points: y_j = Box_{1+4j}. Chords: c(u,v) = 2^{v2(u−v)} = ord_T(y_u + y_v). Degree: E_x = Σ_{k≠x} c(x,k).
+- κ(x,y) = E_x + E_y − c(x,y) = e(J) − e(J∖{x,y}), so e_min = e(J) − κ_max.
+- A cherry is a pair u = {x,x'} of sibling leaves of the 2-adic trie, at depth s. Then κ(u) = 2E_x − 2^s. κ_c = max over cherries of κ(u).
+- t = √T. λ_j = 1/ω'(y_j). For a set R of points, Λ(R) = Σ_{j∈R} λ_j.
+- D_m = x^m + x^{−m}. The orders used are T-orders, or t-orders where stated.
+
+### 26.1 The fold: the square root is one level up the tree
+
+Theorem 18.1(1) gives y_j = y(c_j)^2 + T(D_j/T)^2, where c_j is the parent class. So √y_j = y(c_j) + t·D_j/T: the square root of a point is its parent plus t times a sine.
+
+**L0.** S = V(J)·Δ^2, with Δ = Σ_j √y_j·λ_j. Hence skeleton = κ_max + ord_t Δ.
+*Proof.* S·V = det[1, y, y^2, y^4, y^6, y^8, y^10] (bialternant). Every column except y is a square, and y = (√y)^2. Frobenius turns the determinant into det[1, √y, y, …, y^5]^2 = (V·Δ)^2. ∎
+
+### 26.2 Jets: the square root telescopes along the trie
+
+**L1 (jets).** At each internal node v (depth d_v), choose a centre child L_v; the other child is R_v. Centres propagate up: c_leaf = y_leaf and c_v = c_{L_v}. Put δ_v = c_{R_v} − c_{L_v}.
+Telescoping √y_j from the root down gives Δ = Σ_v τ_v, with τ_v = √δ_v·Λ(R_v). The root term drops because Σ_j λ_j = 0.
+
+**L2 (orders).**
+- (a) For a cherry u, the jet √(y_{x'} − y_x)·λ_{x'} has t-order exactly 2^s − 2E_{x'} = −κ(u).
+- (b) In general, ord_t τ_v ≥ 2^{d} − 2E_ext(R) − (|R|−1)·2^{d+1}, where R = R_v and E_ext(R) = Σ_{k∉R} c(R,k).
+  - Λ(R) = DD_R[g] with g = 1/∏_{k∉R}(Y − y_k).
+  - Expand g at c ∈ R. Its m-th coefficient has order ≥ −E_ext − m·2^d.
+  - DD_R[(Y−c)^m] = h_{m−|R|+1}(y_j − c) has order ≥ (m−|R|+1)·2^{d+1}.
+
+**L3 (cherries dominate).** Every non-cherry jet lies strictly above some cherry jet below it. Hence the jets of minimal order are exactly the cherries with κ(u) = κ_c.
+- Case |R_v| = r ≥ 2. A cherry u ⊂ R_v at depth s ≥ d+1 has κ(u) ≥ 2E_ext + 2^s + (r−2)·2^{d+2}. With (b), κ(u) + ord τ_v ≥ 2^s + (2r−5)·2^d ≥ (2r−3)·2^d > 0.
+- Case r = 1, |L_v| = l ≥ 2. Here τ_v is exact, with order 2^d − 2(l·2^d + E_ext(v)). A cherry of L_v gives κ(u) + ord τ_v ≥ 2^s + (2l−5)·2^d > 0.
+
+### 26.3 No tie: the skeleton is the cheapest cherry removal
+
+**Theorem A.** If an odd number (1 or 3) of cherries attain κ_c, then
+skeleton = κ_max − κ_c ≤ 2^{s*} − 1 ≤ W − 1,
+where s* is the depth of a cherry containing a point of maximal degree. Such a cherry exists by Lemma 21.3(ii).
+
+*Proof.*
+1. An odd number of leading coefficients 1 at t-order −κ_c survive, so ord_t Δ = −κ_c; apply L0.
+2. κ_max ≤ 2E_max − 1 and κ_c ≥ 2E_max − 2^{s*}.
+3. W ≥ 2^{s*}. ∎
+
+(The same value appears in the twin product at a cheapest committee J∖{x,z}: the term of x's twin x' has excess e(J∖u) − e_min = κ_max − κ(u). On all 117,181 Theorem-A tries with depths < 12, the C1 certificates of §25 return exactly this value.)
+
+### 26.4 Ties: exactly two cherries, three shapes
+
+**Lemma T.** If the count is even, it is 2, since three cherries need six points and four would need eight. Let the tied cherries be u1 = {p,p'} at depth b1 ≤ b2 and u2 = {q,q'} at depth b2, and a = v2(p − q).
+
+Then κ(u1) = κ(u2) ⇔ 2^{b1} + 2X_p = 2^{b2} + 2X_q, with X_x = Σ_{r∉u1∪u2} c(x,r). Each other point r of u1's half of lca(u1,u2) contributes 2^{d_r} − 2^a ≡ 2^a (mod 2^{a+1}) to X_p − X_q; points of u2's half contribute the negative; points outside contribute 0. The cases:
+- **b1 = b2 = b.** The two sides balance, so n1 ≡ n2 (mod 2). This gives:
+  - **T1:** Q = u1 ∪ u2 is a 4-point subtree with three points R0 above it;
+  - **T2:** ((u1,r1)_d, (u2,r2)_d)_a with a < d < b, plus one outside point z.
+- **b1 < b2.**
+  - Each u1-side term is < 2^{b1−1}, and X_p − X_q = 2^{b2−1} − 2^{b1−1}. So n1 ≥ 2, which needs a depth strictly between a and b1, so b1 ≥ a+2.
+  - Then the congruence leaves (n1, n2) = (2, 0), b2 = b1 + 1, and 2^{d1} + 2^{d2} = 2^{b1−1} + 2^{a+1}.
+  - If d1 = d2, the two points form a third cherry with κ − κ_c = 2^s − 2^{b1} ≥ 0, which is excluded.
+  - So {d1, d2} = {a+1, b1−1} and b1 ≥ a+3. This is **T3:** (((u1,r2)_{b1−1}, r1)_{a+1} | u2), plus one outside point z.
+
+In every shape a ≥ 1, because some point lies above lca(u1,u2).
+
+### 26.5 The −1 is an angle defect
+
+**L4 (frame lemma).** For a class c and classes j, k with v2(k − j) ≥ 1:
+√((y_k − y_j)/y_c) = Ev + t·Od,
+- Ev = D_{(k−j)/2}·Box_{k+j+2c+1}/y_c,
+- Od = D_{(k−j)/2}·D_{(k+j)/2−c}/(T·y_c).
+
+So the odd half lies exactly 2^{v2(k+j−2c)} − 1 deeper than the chord (∞ if k + j = 2c). This angle defect is measured by a *sum* of classes, not a difference.
+
+*Proof.* Combine y_k − y_j = D_{k−j}·Box_{2(k+j)+1} and D_{2m} = D_m^2 with the split Box_{4i+1} = Box_{2i+1}^2 + T(D_i/T)^2. The identities used are:
+- Box_{2u+1}D_w + Box_{2w+1}D_u = D_{u−w};
+- Box_{2u+1}Box_{2w+1} + D_uD_w/T = Box_{2(u+w)+1}.
+
+Each reduces to four monomials after multiplying by (1+x)^2. ∎
+
+**L5.** Δ/√y_c = E + t·O with E, O ∈ F2((T)), and ord_t Δ = min(2 ord E, 1 + 2 ord O). An odd part of exact order k therefore bounds skeleton ≤ κ_max + k.
+
+**L6 (pair lemma).** In a tie, use the frame c = p and centre u1 at p and u2 at q.
+- The odd parts of the two tied cherry jets sit at −κ_c + 2^{b1} − 1 and −κ_c + 2^{v2(q+q'−2p)} − 1.
+- (q − p) + (q' − p) has v2 = a+1 when b2 ≥ a+2. When b2 = a+1 it has v2 ≥ a+2 (or the odd part vanishes).
+- So in T1, T2 and T3 exactly one of them is at −κ_c + 2^{a+1} − 1 and the other is strictly higher.
+
+The two tied cherries cancel in the even half. Their angles in any frame inside the ball differ by one 2-adic level; that is the −1.
+
+### 26.6 The three tie shapes
+
+**T1, the quad block (L7).** Here d(r) = v2(r − p) ≤ a − 1 for r ∈ R0. Write κ_c = 2^b + 2^{a+2} + 2Σ_r 2^{d(r)}, μ = #{r : d(r) = a−1}, and ε = Σ_{d(r)≤a−2} 1/(y_r − y_p).
+
+Let Φ_Q = Σ_{j∈Q} √(y_j − y_p)·λ_j (the three Q-jets, centred at p). Its order relative to −κ_c is:
+- L_Q = 2^a if μ is even;
+- L_Q = 2^{a+1} − 1 if μ is odd and ord ε ≥ 0;
+- L_Q = 2^{a+1} + 2·ord ε if μ is odd and ord ε < 0.
+
+Its odd part in the frame p is at 2^{a+1} − 1 (L6).
+
+*Proof.* Expand 1/ω_{R0} at y_p. Then Φ_Q·√(V(Q)) ≡ φ_0·√N, modulo terms of relative order ≥ 2^{a+1}, with N = σ_Q + s_1^2·e_3. Here σ_Q is the quad sum (order 2^a + 2^b), s_1 = Σ_r 1/(y_p − y_r), and e_3 is the product of the three chords from p.
+- μ even: ord s_1 ≥ −2^{a−2}, so ord N = 2^a + 2^b.
+- μ odd: one midpoint term r0 of s_1 is left. **Midpoint lemma:** Even(N) has order ≥ 2^{b−1} + 2^a. The even half of the quad block is the square of a quantity one fold up (the parent quad), and r0 ≡ (its far corner) mod 2^a kills it. Hence the odd part 2^{a+1} − 1 decides, unless ε shifts the order to 2^{a+1} + 2·ord ε.
+
+*Referee's independent derivation (no Galois move):* this is the face law with its residues. Write V_b/V_a = (k/h)·∏_{r∈R0}(1 + ζ_r)(1 + ζ'_r) with ζ_r = C/σ_r and ζ'_r = ζ_r + O(T^{2^b}). Then Even(1 + V_b/V_a) ≡ (η' + Σ_r ζ_r)^2 mod T^{2^{a+1}}, where η' = √Even(E/h). Two residues apply:
+- same-depth residue: ζ_r + ζ_{r'} ≥ 2^a;
+- midpoint residue: η' ≡ ζ_{r0} mod T^{2^a}, from √Even(y(j_A)/y(j_B)) = y((j_A+j_B)/2)/y(j_B) (Theorem 18.1(3)) and y(p+u)^2 ≡ y(p)^2 mod T^{2^{a−1}} for u ≡ 2^{a−2} mod 2^{a−1}.
+
+**T1, the remaining pieces (L8).** Centre Q at p and each R0-subtree at its own point. All orders are relative to −κ_c, with B = 2^b and A4 = 2^{a+2}:
+
+| shape of R0 | cherry jet T | other pieces |
+|---|---|---|
+| S1: singletons at d1 > d2 > d3 | none | B + A4 − 5·2^{d1}; B + A4 + 2^{d1+1} − 7·2^{d2}; B + A4 + 2^{d1+1} + 2^{d2+1} − 9·2^{d3} |
+| S2a: cherry H (depth s) at d_c, singleton at d_s < d_c | B + A4 − 2^s − 2^{d_c+2} | A_H = B + A4 − 3·2^{d_c} − 2^{d_s+1}; A_r = B + A4 + 2^{d_c+2} − 9·2^{d_s} |
+| S2b: d_c < d_s | B + A4 + 2^{d_s+1} − 2^s − 6·2^{d_c} | A_H = B + A4 + 2^{d_s+1} − 7·2^{d_c}; A_r = B + A4 − 5·2^{d_s} |
+| S3: ((r,r')_s, r'')_e at d | B + A4 − 2^s − 2^{e+1} − 2^{d+1} | N_e = B + A4 − 3·2^e − 2^{d+1}; A_H ≥ B + A4 − 5·2^d |
+
+How each entry is obtained:
+- T = κ_c − κ(H) (L2a). Leaf pieces are exact: 2^{d_r} − 2E_r + κ_c.
+- A_H is exact because Λ(H) is dominated by its first Hasse term. In S2a, Q contributes h/(σ_pσ_{p'}) + k/(σ_qσ_{q'}), of order ≥ 2^b − 2^{d_c+1} > 0, so the singleton's −2^{d_s} wins. In S2b there are five equidistant points, and 5 ≡ 1.
+- Every A-piece and N_e is > 2^{a+1}, and N_e − T = 2^s − 2^e > 0.
+- L_Q = T never occurs, except in the family b = a+1, s = a+2, d_c = a−2 with μ even, where T = 2^a. There the frame-p odd half has the unique minimum T + 2^{d_c+1} − 1 = 3·2^{a−1} − 1.
+
+Hence skeleton = κ_max − κ_c + min(L_Q, T) exactly (≤ κ_max − κ_c + 3·2^{a−1} − 1 in that family). Here κ_max − κ_c is the largest of:
+- S1: 2^b − 2^a;
+- S2a: also 2^s + 2^{d_c} − 2^{a+1} and 2^s + 2^{d_s+2} − B − A4;
+- S2b: also 2^s + 2^{d_c+1} − 2^{a+1} − 2^{d_s} and 2^s + 2^{d_c+1} + 2^{d_s+1} − B − A4;
+- S3: also 2^s + 2^e − 2^{a+1}, 2^{e+1} − 2^{a+1} and 2^s + 2^{e+1} + 2^{d+1} − B − A4.
+
+Each total is ≤ max(2^b + 2^a, 2^s) − 1 ≤ W − 1.
+
+**T2 (L9).** Relative to −κ_c, the jets are:
+- u1, u2: 0;
+- (u1,r1)_d, (u2,r2)_d: 2^b − 2^d ≥ 2^{a+1};
+- w: ≥ 2^b + 2^{d+1} − 3·2^a;
+- z: 2^b + 2^{d+1} + 6·2^a − 9·2^{δ}.
+
+In the frame p, the unique odd minimum is u2's, at 2^{a+1} − 1. Since κ_max − κ_c = 2^b − 2^a, skeleton ≤ 2^b + 2^a − 1 ≤ W − 1 (W ≥ w(u1 ∪ u2) = 2^a + 2^b).
+
+**T3 (L10).** Here κ_c = 2^{b1+1} + 2^{a+3} + 2^{δ+1}. Relative to −κ_c, the jets are:
+- (u1,r2): 2^{b1−1};
+- ((u1,r2),r1): 2^{b1+1} − 2^{a+3} + 2^{a+1};
+- w: ≥ 2^{b1+1} − 2^a;
+- z: 2^{b1+1} + 2^{a+3} − 9·2^δ.
+
+In the frame p, u2's odd part, at 2^{a+1} − 1, is the unique minimum. Since κ_max − κ_c = 2^{b1} + 2^{b1−1} − 2^a,
+skeleton ≤ 2^{b1} + 2^{b1−1} + 2^a − 1 < W − 1 = 2^{b1+1} − 1.
+
+### 26.7 Reading
+
+The square root folds each point one level up. Splitting it along the trie makes Δ a sum of six jets, one per internal node. The deepest jets are the cherry jets, each sitting at minus the energy saved by deleting that cherry. A unique (or triple) cheapest cherry deletion fixes the skeleton. Ties come in three shapes. In a tie, the even halves cancel to the square of a parent-level quantity. Only a midpoint point can kill that parent-level quantity too. Then the odd halves, separated by one angle level, stop the cancellation at 2^{a+1} − 1. This is the −1 of W − 1 = 2^b + 2^a − 1. Equality occurs only in T1 with a midpoint (S2b or S3) and in T2.
+
+### 26.8 Referee notes
+1. **Lemma T, step 3** needs b1 ≥ a+2. The case b1 = a+1 is excluded earlier, because n1 ≥ 2 needs a depth strictly between a and b1.
+2. **L6** when b2 = a+1: (q − p) + (q' − p) can vanish, as in the frame p' of [0, 32, 64, 72, 76, 96, 121]. Then u2's odd part is identically 0, which is consistent with "strictly higher".
+3. **L7, step 7** uses a 2-adic Galois automorphism x ↦ x^α with α = (1 + 4p)^{−1} ∈ Z_2^×. It preserves T-orders and halves because σ(T) = T·Box_α^2 and σ(t) = t·Box_α. The face-law derivation above avoids this map.
+4. **L8, S2a:** the bound "ord ω'_Q ≥ 2^b" is best replaced by the pairing h/(σ_pσ_{p'}) + k/(σ_qσ_{q'}), of order ≥ 2^b − 2^{d_c+1}. It is positive since d_c ≤ a − 1 < b − 1.
+5. The R1 family of §25 is exactly the S2a sub-family with T = 2^a. Its bound 2^b − 2^{d1} − 1 coincides with 3·2^{a−1} − 1 + κ_max − κ_c.
+
+**What the harness asserts `[T]`.**
+- *L0:* on 100 configurations.
+- *Deep configurations:* 1,200 with a random orientation at every node (7,200 jets: 3,015 cherry jets, 4,185 non-cherry jets).
+- *Ties:* 604 checked against the engine (L6–L10).
+- *L4:* 200 random triples.
+- *Formula level, every trie with depths < 10 (37,374):*
+  - the number of max-`κ` cherries is 1 (32,873), 2 (4,480) or 3 (21);
+  - every two-way tie is T1, T2 or T3;
+  - the predicted value is `≤ W − 1` throughout;
+  - it reaches `W − 1` only in T1 S2b (504), T1 S3 (210) and T2 (210).
+
 **Status of addendum 4.**
 - *New `[P]`:*
   - The fold in closed form: a point is its parent squared plus `T` times a sine squared. The chord law `y_a + y_b = D_{a−b}·y(parent(a+b))`.
@@ -1244,14 +1418,13 @@ The largest low mass is 20 in each case, so **`G = 5`**. The 5-point-law branche
   - The restriction ideal (Lemma 24.1), the lower half of the cherry floor for every number of points (Theorem 24.2), and its sharp form: the
     committees splitting an odd number of cherries cancel exactly, and `ord σ_r ≥ e_C` with equality iff the closed count `n₀` is odd
     (Theorem 24.3).
-  - **Theorem U: the square-wave law for seven points (§25).** It is computer-assisted:
-    - by hand for every depth: all tools, certificates and leftover classes;
-    - by finite enumeration: the stabilisation audit and the 1,450,650 compressed tries.
+  - **Theorem U: the square-wave law for seven points.** It has two independent proofs:
+    - §26, by hand: square-root jets on the 2-adic tree, with cherry dominance, three tie shapes and the angle defect;
+    - §25, computer-assisted: certificates, a stabilisation lemma and the 1,450,650 compressed tries.
 - *New `[T]`:* the square-wave law fails at `N = 9` (explicit counterexamples, §24). So lemma (S) is per `N`, and seven is the last case where
   the plain law holds.
 - *New `[M]`:* the two-half shape of the law at `N = 5, 7` (§23).
 - *Open:*
   - the upper half of the cherry floor for `N ≥ 9`;
-  - a hand proof of Theorem U without enumeration (one candidate, a tree-jet expansion of `Δ = [√]`, is being refereed);
   - lemma (U) and the carries.
 - **The prize is not proved.**
