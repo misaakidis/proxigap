@@ -14,6 +14,7 @@ Claims.
           11,440 in the scratch run treeadd.py).
   (2) [P] The cross term is a carry.  j_l j_r = ((j_l + j_r)^2 - j_l^2 - j_r^2)/2, and j_l j_r mod 2 = (j_l mod 2) AND (j_r mod 2), the carry bit of
           adding the children's counts: the energy is the sum over the tree of the carries of the counts, each placed at its split digit 2^s.
+          [X] (review, M20: false; j_l j_r counts the cross pairs, not carries: 1 x 4 = 4 with no carry in 1 + 4; only the parity holds.)
   (3) [T] The parity law is the root bit: floor excess 0 <=> N(root, 5) odd, exactly on all 11,440 sets at level 64, lift 0 (3,584 odd, all at
           excess 0; 7,856 even, all at excess > 0; scratch treeadd.py + census64.py).
   (4) [T] Where the cancellation is born (scratch treebirth.py: descend from the root along the minimising splits to the first node where two or

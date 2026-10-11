@@ -30,7 +30,7 @@ Claims.
           after healing, the octagon and orbit towers have floor excess v(2cos pi/4) + v(2cos pi/8) = 3n/4.  Every quantity that scales is a
           depth of a special half-angle cosine (the quarter-turn split pi/4, the interlacing pi/16, the octagon pi/8); the tower constants
           -12, -8, 0 are the only non-scaling data.  Checked at 64, 128, 256.
-Runtime: about 5 s.  The prize is not proved.
+Runtime: [X] about 5 s -> under 1 s (review, M20).  The prize is not proved.
 """
 import random
 import sys

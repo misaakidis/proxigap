@@ -30,10 +30,10 @@ Claims.
   (4) [T] Level 128 (scratch oct128.py: 300 octagon sets and 300 two-pair sets without octagon, random lifts): the square class occurs in
           both families (4 and 2 of 300); the no-octagon square rows have tie offset -60 = -(n/2 - 4); at that offset, pairs offset by
           v2 = 2 sit exactly at excT = n - 12 = 116 (7 of 7), as at level 64; the largest excT seen is 140 = n + 12 (octagon, floor excess
-          144 = n + 16).  Named rows re-checked here.
+          144 = n + 16) [X] (review, M20: superseded by o026la claim 4, 148 = n + 20).  Named rows re-checked here.
   (5) [T] Negative: the square class is not torsion approximation.  For [1, 5, 9, 17, 25, 49, 57] (square, excT 68) each harmonic ratio
           Q^(3)/Q^(1) is only 24 ticks from the nearest root of unity of its coset, while their product is 72 ticks from 1.
-Runtime: about 20 s.  The prize is not proved.
+Runtime: [X] about 20 s -> about 1 s (review, M20).  The prize is not proved.
 """
 import itertools
 import sys

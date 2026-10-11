@@ -21,7 +21,7 @@ Claims.
           and section M13's bit is its second, P_j(c) = ((7 - W_j(c))/2) mod 2.  For the cousin top quads fe = 48 - 8 P3 reads: W_8(c) = 3 mod 4 ->
           48, W_8(c) = 1 mod 4 -> 40 (512 of 512).  The Walsh-Hadamard transform is the integer XOR-butterfly on the same row, so the depth bit of
           a digit accident is a second-layer output of the second automaton on the configuration.
-Runtime: about 3 s.  The prize is not proved.
+Runtime: [X] about 3 s -> under 1 s (review, M20).  The prize is not proved.
 """
 import random
 import sys

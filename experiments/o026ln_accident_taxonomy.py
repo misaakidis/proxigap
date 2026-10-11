@@ -15,10 +15,11 @@ Claims.
           No certificate digit beyond the counting enters: the excess is read off the tile tree by integer arithmetic.
   (3) [T] Digit accidents: the other 1,376 are top quads, namely all 512 W = 40 equality sets (skeleton 36) and 864 of the 880 W = 48 (octagon)
           sets.  Here the tree's counts stay even up to a deep tier (first odd tier 32 to 96 above the floor), but the actual skeleton is 32, 36
-          or 44: the second digit of the cross units brings a residue in early (or, at W = 40, lands on the odd tier and moves it by +4).  The lift
+          or 44: the second digit of the cross units brings a residue in early (or, at W = 40, lands on the odd tier and moves it by +4).
+          [X] (review, M20: per M13 and section 164 the skeleton is a carry-free parallelogram identity; only u is second-layer.)  The lift
           part u = floor excess - skeleton ranges over 0 ... 68 here and only here.  Every accident deeper than 32 is a digit accident, as are the
           388 square-class sets of section M7 and the maximum 112 (the section 110 orbit).
-Runtime: about 5 s.  The prize is not proved.
+Runtime: [X] about 5 s -> about 1 s (review, M20).  The prize is not proved.
 """
 import collections
 import sys

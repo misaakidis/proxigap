@@ -8,7 +8,8 @@ pair A = {c0, c0 + 32}, pair B = {c0 + 16, c0 + 48}, third pair T.
 Claims.
   (1) [T] Three-pair octagon class sets with skeleton 32 (176 sets, 11 Galois families): u = 0 at every lift (checked here on a representative,
           all 128 lifts; scratch u_three.py on all 11 representatives).
-  (2) [T] Skeleton 44 outside the orbit (48 class sets, 3 Galois families): u = 4 + 8 b [h = h*], b = 3, 1, 1 per family, h* read off lift 0.
+  (2) [T] Skeleton 44 outside the orbit (48 class sets, 3 Galois families): u = 4 + 8 b [h = h*], b = 3, 1, 1 per family, h* read off lift 0
+          (review, M20: b and h* are fitted per family, not predicted by a digit rule as in o026mb).
           Exact on all 48 x 128 = 6,144 certificates (scratch u_three_all.py).
   (3) [T] The orbit (the 16 class sets of [1, 13, 29, 33, 45, 53, 61]): on the representative, u is a cascade of lift bits:
           h != h*                                                    -> 4

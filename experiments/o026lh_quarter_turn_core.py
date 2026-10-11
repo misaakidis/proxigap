@@ -19,7 +19,7 @@ Claims.
   (3) [T] Examples at level 64 (float): the central figure of the 28-vertex Klein hull is a 36-gon (generic), a 16-gon (square-class seed
           [1, 5, 9, 17, 25, 49, 57]) and a 24-gon (octagon set), with 98 to 99 percent of the hull's area, and its axis support is
           min(width, height) of the hull; for one point it is the square of claim 1.
-Runtime: about 1 s.  The prize is not proved.
+Runtime: [X] about 1 s -> under 1 s (review, M20).  The prize is not proved.
 """
 import cmath
 import math

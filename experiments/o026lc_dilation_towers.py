@@ -1,6 +1,7 @@
 """o026lc -- dilation towers in the fold plane at levels 64, 128, 256: the no-octagon square class grows as excT = 5n/4 - 12 with tie offset
 -(n/2 - 4) and floor excess 3n/4 - 8; octagon and orbit towers heal at the first dilation and then double; every seed tower reaches a
-floor excess of about 3n/4 at 256 (mod + fold plane note MOD_FOLD_PLANE_20261011.md, section M5).
+floor excess of about 3n/4 at 256 [X] (review, M20: only the three deepest; [1, 5, 13, 21, 29, 37, 45] reaches 160 and
+[1, 5, 9, 17, 33, 37, 53] reaches 96 at 256) (mod + fold plane note MOD_FOLD_PLANE_20261011.md, section M5).
 
 Dilation k -> 2k - 1 per level (k -> 4k - 3 for two levels).  Conventions of o026kv: (tie offset, excT), floor excess = their sum.
 
@@ -13,7 +14,7 @@ Claims.
   (2) [T] Octagon and orbit towers heal once and then double: [1, 5, 9, 17, 29, 33, 49] (4, 68) -> (4, 92) -> (4, 188);
           [5, 9, 21, 29, 37, 41, 53] (the orbit) (28, 84) -> (52, 44) -> (100, 92); floor excess 72 -> 96 -> 192 and 112 -> 96 -> 192.
   (3) [T] A generic tower doubles throughout: [1, 13, 41, 57, 85, 101, 117] (-20, 20) -> (-44, 44) -> (-92, 92), floor excess 0.
-Runtime: about 5 s.  The prize is not proved.
+Runtime: [X] about 5 s -> about 2 s (review, M20).  The prize is not proved.
 """
 import sys
 import time

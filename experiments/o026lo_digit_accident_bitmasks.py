@@ -16,11 +16,12 @@ Claims.
               residues (8, 12, 12): fe = 56 - 8 P4;
               residues (4, 8, 12):  fe = 48 if d4(8) = 1, else 64 + 8 (d4(12) XOR digit 2 of c0).
           All cells exact.  Octagon sets with skeleton 32 have fe = 32 (no bit enters).  The three-pair orbit sets (32 of them, fe 48-112) depend
-          on the lifts (sections 110, 131) and are not covered.
+          on the lifts (sections 110, 131) and are not covered.  [X] (review, M20: these 32 are the three-pair octagon sets with
+          skeleton 44 and fe >= 56 at lift 0; only 8 belong to the section 110 orbit of 16 class sets, the rest to three other families, M19.)
   (3) [D] So the depth of a digit accident is base + sum of 2^j steps, each step switched by the XOR of one or two relative digits: a bitmask
           read in the top quad's frame.  The step equals 2^j for the digit j that switches it in three of the five rules (digit 3 -> 8, digit 4
           -> 16 twice); in the other two a digit-4 bit switches a step of 8.
-Runtime: about 2 s.  The prize is not proved.
+Runtime: [X] about 2 s -> under 1 s (review, M20).  The prize is not proved.
 """
 import sys
 import time

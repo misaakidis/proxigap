@@ -31,7 +31,7 @@ Claims.
           pi apart) give the same moving point (the kernel of the fold), and a quarter-turn pair (perpendicular lines, phases pi/2 apart) lands on
           opposite ends of a diameter, an antipodal pair one fold down.  The rectangle and its quarter turn (8 points) fold to the 4 points
           {+-x^2, +-x^-2}, the Klein rectangle one rung down.  Checked exactly at level 64 for all chiral x and all clock positions s.
-Runtime: about 2 s.  The prize is not proved.
+Runtime: [X] about 2 s -> under 1 s (review, M20).  The prize is not proved.
 """
 import random
 import sys

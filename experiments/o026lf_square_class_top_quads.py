@@ -15,7 +15,7 @@ Claims.
           Top-quad sets off equality (skeleton 16, 24, 32) have excT <= 28.  Named rows re-checked here.
   (2) [D] So the fold-plane square class (the Hensel regime of sections 49, 65, 71) = the square-wave equality set (skeleton = W - 4) cut by
           the minimal tie offset of the family: the skeleton side sees the top quad, the Pell side sees whether the Pell tie is at its floor.
-Runtime: about 5 s.  The prize is not proved.
+Runtime: [X] about 5 s -> about 1 s (review, M20).  The prize is not proved.
 """
 import sys
 import time

@@ -14,7 +14,7 @@ Claims.
           times an angle" to within one turn, and the lift part cannot be read as per-committee phases.
   (3) [P] A lift x -> -x multiplies by (1 + pi)^n = -1, which is 1 mod 2: lifts are invisible to the characteristic-2 rule of section M16 and act
           only through the five-point units' digits below one turn (section 114: a lift moves G5 at relative depth n - e*, e* the point's
-          deepest odd chord).  This is why u is a second-layer quantity (u = 4 mod 8, u <= n in the data) and why its general rule needs the
+          deepest odd chord).  This is why u is a second-layer quantity (u = 4 mod 8, u <= [X] n -> n + 4 in the data, attained on the section 110 orbit; review M20) and why its general rule needs the
           Witt-length-2 normalisation of H = G/2 (the peer lanes of sections 158, 165, 172).
 Runtime: about 2 s.  The prize is not proved.
 """
