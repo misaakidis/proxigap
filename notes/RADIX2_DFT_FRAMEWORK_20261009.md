@@ -6842,5 +6842,68 @@ Equality holds exactly on the top quads `{a, top}` with `a ≥ 3`. Without a qua
 
 From the peer (§147 line of work, binary reading): the generic residue of the rotation pencil is `(s + 1)^N = ∏_{b ∈ bits(N)} (s^{2^b} + 1)`, and the escapes of rotation zeros remove exactly the `2¹`-digit factor, which needs `N ≡ 3 mod 4`. The prize is not proved.
 
+## 157. The geometry of the fold plane at the three places: a Minkowski-like circle whose right angle is missing exactly where the depth lives, angle doubling as expansion, contraction and permutation, and the depth bounds in binary `[P]` / `[T]` / `[D]` harness `o026ku`
+
+**The user's question**: which geometry allows the accident, and is the picture Euclidean at infinity but "curved" mod `2` and at the
+prize prime; can it be said in fold angles, in binary? `[D]`
+
+**Intuition.**
+- Divide the fold-plane triangle of §§47, 54 by its hypotenuse. The fold angle becomes a point `(c, s)` of the conic `c² − d s² = 1`,
+  with `d = ζ_{n/2}`. With `d = −1` this is the Euclidean circle; with `d = +1` it is the Minkowski hyperbola. `2`-adically `d ≡ 1` to four
+  digits, so the fold plane is a *Minkowski plane in its coarse digits, slightly deformed at digit four*.
+- An accident is the angle approaching a right angle (`c → 0`). On the Euclidean circle the right angle is a point like any other. On the
+  hyperbola it does not exist: two timelike vectors are never orthogonal.
+- What decides is whether `−1/d` is a square. It is a square at infinity and at the prize prime, so the right angle exists there. It is
+  **not** a square in the `2`-adic field, so **the `2`-adic fold circle misses the right angle**. An accident is a point of the circle
+  creeping toward a point that is not on it. How close it can creep is the depth, and Hensel's lemma says not closer than the distance to
+  the square class.
+- This is the "curvature" behind the intuition. It sits at `2` (missing, but approachable digit by digit, because `2` is ramified), not at
+  `p` (present, so exact accidents are free there and occur as fair darts, §128). At infinity the configuration's own circle is Euclidean
+  (complex conjugation), and the fold plane is split.
+
+**The conic** `[P]` (claim 1). With `z = q̃₂·σq₁`, `2T = z + σz` (the certificate) and `2ζ_nD = z − σz` (the anti-certificate), exactly
+`(2T)² − (2ζ_nD)² = 4zσz`, i.e. `T² − dD² = h²` with `h² = N(q₁)N(q̃₂)`. So `(c, s) = (T/h, D/h)` lies on `c² − d s² = 1`. Euclid has
+`d = −1` (`cos² + sin² = 1`); Minkowski has `d = +1` (`cosh² − sinh² = 1`); the fold plane has `d = ζ_{n/2} = 1 + O(π⁴)`: Minkowski up to a digit.
+
+**The right angle is missing at 2** `[P]` (claim 2). `c = 0` needs `s² = −1/d`, and `−1/d = (iζ_n^{−1})²`. The square root `iζ_n^{−1}` is moved
+by `σ`, so it is not in `Q₂(ζ_{n/2})`.
+- At `2` (ramified in the fold plane): `−1/d` is a non-square, so the right angle is missing but approachable digit by digit. Hensel (§49)
+  bounds the approach unless the triangle's own square class supplies the root (the square case, `M = −N(q₁)N(q₂)/d` a square, i.e. the
+  hypotenuse `h` not in `Q₂(ζ_{n/2})`).
+- At the prize prime `p ≡ 1 mod 2n` (split): `−1/d` is a square (`p = 257` at `n = 64` checked), so the right angle exists and an exact
+  accident mod `p` is a codimension-one coincidence, a fair dart.
+- At an odd prime where the fold plane is inert: the right angle is missing and not approachable at all. `T ≡ 0 mod 𝔮` would need
+  `h² ≡ −dD²` with `−d` a non-square in the residue field, so `𝔮` must divide both `h` and `D`. An accident there forces the prime into
+  the hypotenuse, the product of the Pell norms.
+- At infinity every conic has its right angle.
+
+So the trichotomy split / inert / ramified is present / missing-and-unreachable / missing-but-approachable, and only the ramified place, `2`,
+has a depth question.
+
+**A correction** `[T]` (claim 3; scratch `triangle.py`, `60` configurations at `64`). The `2`-adic triangle obeys Cauchy–Schwarz: always
+`|T|, |D| ≤ |h|`. In the tie case (`56/60`) `|D| = |h|` and the certificate leg is shorter by `4`–`60` ticks (`≡ 4 mod 8`). So the sentence of
+§55, "an accident is a right triangle whose hypotenuse is shorter than a leg", is `[X]`: it contradicts §47's "the odd channel is never
+shallower than the norms". An accident is the adjacent leg shrinking while the opposite leg matches the hypotenuse, an ordinary near-right
+angle. The non-Euclidean feature is claim 2: the right angle is not on the `2`-adic circle. (The same sentence appeared in this session's
+answer to the user and is withdrawn there too.)
+
+**Fold angles** `[P]` / `[T]` (claim 4). The fold squares `z` and doubles the angle: `(c, s) ↦ (c² + ds², 2cs)`. A near-right angle goes to a
+near-straight one, and in every case the deviation from the straight angle gains a turn. The harness checks
+`v(odd channel of z²) − v(even channel) = n + |v(T) − v(D)|` on four named rows (`84, 132, 132, 76`). This is §144's "a turn per fold, the
+excess invariant" in angle language. The same doubling acts differently at each place:
+- at infinity it expands angles by `|2| = 2` (the Bernoulli shift of the binary expansion of an angle: the top bit is forgotten);
+- at `2` it contracts by `|2|₂ = 1/2` (a zero bit is prepended: one turn of depth per fold);
+- at `p` it permutes (`|2|_p = 1`: no contraction, no structure, fair darts).
+
+The product formula `|2|_∞·|2|₂·∏|2|_p = 1` is the bookkeeping. The fold is the same map everywhere; only at `2` does it make depth.
+
+**In binary** `[D]` (claim 5). With `|x|₂ = 2^{−v(x)/n}`, the excess over the tie is `−n·log₂|cos φ|₂`.
+- Hensel's non-square theorem reads **`|cos φ|₂ ≥ 1/2`: the fold cosine loses at most one binary digit**.
+- The prize's depth target `excess ≤ 2n − 16` reads: the certificate loses at most `2 − 16/n` binary digits beyond its floor.
+- Data at `64`: the excess over the tie reaches `84 = n + 20`, i.e. `1.31` binary digits, only in the square case (§153 addendum).
+
+So the whole quantitative content is how many binary digits a point of the `2`-adic fold circle can share with its missing right angle.
+`[D]` The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
