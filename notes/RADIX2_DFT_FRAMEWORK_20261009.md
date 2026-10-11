@@ -8926,5 +8926,48 @@ The reason: `1 + u^{2^v o} = (1 + u^o)^{2^v} = ϖ^{2^v}(1 + C(o,2)ϖ + …)^{2^v
 
 The prize is not proved.
 
+## 193. The dipole lemma: when the smallest move swaps the closeness of two singles, their two roots cancel in every mixed difference, so the cube law holds for every tied cube of one-pair openings `[P]` / `[T]` / `[D]` harness `o026nc`
+
+**Where this sits.** §192 proved the cube law when every single is closer than the smallest move (regime (i)). This section treats the other case, regime (ii), so the law covers every tied cube of one-pair openings. In §190's language: inside a ball the tie is settled, and ties between balls of different closeness profiles are exactly the cubes with a dipole.
+
+**The picture** `[D]`. A move that changes a closeness must be paid back: one single comes closer and another moves away by the same amount, a swap. The two roots then sit on either side of the move, a dipole. Each alone would make the cross-ratio shallow by the dipole's closeness. Since both closenesses are exactly `D′`, the two roots mirror each other to depth `2D′`, and their contributions cancel down to where every other root already is.
+
+**Classification** `[P]` (claim 1). Along a tied edge (move `S`), a single with `v₂(x₀ − c) < s` keeps its closeness, and one with `v₂(x₀ − c) ≥ s` switches between `S` and some `D > S`. The energy is `2Σ cl`, so the changes `±(D − S)` must sum to zero. With powers of two and three singles this forces **exactly two singles to swap `S ↔ D′`**, while the third stays below `S`. So every tied cube is one of:
+- regime (i): every single closer than the smallest move (§192);
+- regime (ii): one swapped dipole `c, c′` on the smallest move, with `cl(x₀, c) = cl(x₀ + S, c′) = S` and `cl(x₀, c′) = cl(x₀ + S, c) = D′`, and `D′` below every larger move. If `c′` alone changed along a larger move, that move would break the tie.
+
+`[T]`: every tied cube through `0` at `64` and `128` is one of the two.
+
+**The dipole cancellation** `[P]` (claim 2). In §192's notation, `Y_c = u^{4(x₀ − c)}`, the smallest move is `Z_a = 1 + a` (`ord a = α = 4S`), and the larger move is `b` (`ord b = β = 4S′`).
+- Both `x₀ + S − c` and `x₀ − c′` have 2-adic valuation exactly `log₂ D′`, so `S + c′ − c ≡ 0 mod 2D′`. Hence
+  `ord(Y_c Z_a + Y_{c′}) ≥ 8D′`,   `ord(Y_c + Y_{c′}) = 4S`,   `ord(Y_c + Y_{c′} Z_a) ≥ 8S`.
+- Each single-factor cross-ratio `κ_Y = Yab/((1 + YZ_a)(1 + YZ_b))` of the dipole has order `β − 4D′ < β`. Write `A = 1 + Y_cZ_a` and `A′ = 1 + Y_{c′}` (both of order `4D′`). Expanding gives
+  `κ_c + κ_{c′} = b(A + A′)/(AA′) + b(Y_c + Y_{c′})/(Y_cY_{c′}a) + O(b²/(aA), b²/A′², bA/(Y_c a)²)`.
+  Every term has order `≥ β`, using `S′ ≥ 2D′ ≥ 4S`. The other three roots of `H` are at distance `≤ α/2`, as in §192. So **`ord(K − 1) ≥ 2β = 2S′`** T-units on every regime-(ii) square, as in regime (i).
+- **Cubes.** For `T = {s} ∪ T′`, `K_T` is `K_{T′}` of the `s`-ratio `ρ_cρ_{c′}`. That ratio is a constant times two near-cancelling pairs of linear factors `(1 + λ₁W)/(1 + λ₂W)`:
+  - one at distance `4D′` with separation `≥ 8D′`;
+  - one at distance `α` with separation `≥ 8S`.
+  For such a pair, `ord(K_{T′} − 1) ≥ Σ_{T′} β − (|T′| − 1)·d`, by the covering count of §192. With `d = 4D′` this beats the increments of claim 3 for every `T`, so §188 claim 2 applies. For `T ∌ s` every root is within half the smallest move of `T`, which is the regime-(i) inequality.
+- `[T]`: the three valuations, each `κ` at exactly `β − 4D′`, and their sum at `≥ β`, on every regime-(ii) square at `128`.
+
+**The increments** `[P]` (claim 3).
+- **The dipole edge.** `J` enters `μ_s` squared, and the dipole's ratio `(A/A′)(B′/B)` (with `B = 1 + Y_c` and `B′ = 1 + Y_{c′}Z_a`) is `1 + O(ϖ^α)`. Here `B/B′` is a ratio of `4S`-th powers of units. So the dipole enters `μ_s` only at `O(ϖ^{2α})`, and the pole count of §192 runs over the other five roots: **`f = 2S − 1` if the third single is a midpoint (`cl = S/2`), else `S`**. This is §172's swapped row, derived.
+- **The next digit** `S′`. No closeness changes along it, so §192's edge formula applies at `x₀`. Its only possible midpoint is `c′`, and the other two singles have different closenesses `S` and `< S`. So **`f = 2S′ − 2S` if `D′ = S′/2`, else `S′`**.
+- **Every further digit** costs its move.
+- Hence `f_s + f_t ≤ (2S − 1) + max(S′, 2S′ − 2S) ≤ 2S′ − 1`, and the square margin is `≥ 1`.
+- `[T]`:
+  - at `128` (asserted): all regime-(ii) cubes, `312` edges and `96` squares, satisfy the increments and the cube law;
+  - at `256` (scratch `regime2.py`): `2904` edges, `2016` squares and `384` three-cubes, all exact.
+  - The regime-(ii) margin-1 squares of §188 have the third single at `S/2` and `D′ = S′/2`, where `f_s + f_t = 2S′ − 1` is attained, and `ord(K − 1) = 2S′` exactly. The same profile with a deeper cross-ratio gives margins `3` and `7`.
+
+**What this gives** `[D]`.
+- With §192, **the cube law (§188) is a theorem for every tied cube of one-pair openings**, in the square-wave model. The increments are explicit (`S`, `2S − 1`, `2S − 2cl`, `2S′ − 2S`), and each is at most `2·move − 4` ticks. The near-pair corrections are `n/2` deep, by §192's routine bound, which is sketched rather than written out.
+- So for one-pair openings, the orientation-free depth of a tied cube is uniformly bounded in `N`. That is §190's uniformity for tie sets that are cubes, in a ball or across balls.
+- What is left of the orientation-free (ET):
+  - the two-variable (pair-of-pairs) openings. Their cross chords give factors in `z_x z_y` and `z_x/z_y`, the same linear-factor bound applies, and a dipole there is a swap between the two pairs;
+  - tie sets that are not cubes and straddle balls (§190's rounds).
+
+The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
