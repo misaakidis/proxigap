@@ -33,7 +33,10 @@ Claims.
   (6) [D] What is left: (O) as a theorem (the Graeffe defect lemma of sections 151, 163) including the transient class; (B) at every level,
           which for seven points is (S) skeleton <= W_tree - 4 <= 3n/4 - 4 (sections 131, 156, 164) and (U) via the rotation-zero closeness
           (sections 150, 163); and B uniform in N for a bound uniform in N.
-Runtime: about 5 s.  The prize is not proved.
+  (7) [T] At all 800 octave exceptions at 128 (scratch octexc.py) the eighth-turn sibling keeps the depth (v(G(zeta_8 X)) = v(G(X))) while the
+          Graeffe margin max_omega v(2G(x^2) - omega G(x) G(zeta_8 x)) - v(G(x) G(zeta_8 x)) is <= 0; on 300 regular rows the margin is > 0.  The
+          exceptions are Graeffe-defect (carry) events, not rotation-zero approaches.  Named rows re-checked.
+Runtime: about 8 s.  The prize is not proved.
 """
 import itertools
 import random
@@ -132,4 +135,16 @@ if __name__ == "__main__":
             done += 1
         assert all(d <= 0 for d in dev) and dev.get(0, 0) >= trials - 2, (N, dev)
         print(f"(4) N = {N}: actual - predicted over {trials} random non-seed configurations: {dict(sorted(dev.items()))} [{time.time() - t0:.0f} s]")
+    C = cyc(128)
+
+    def margin(ks):
+        g, g8, gf = C.G(ks), C.G([(k + 32) % 256 for k in ks]), C.G([(2 * k) % 256 for k in ks])
+        main = C.mul(g, g8)
+        two = C.scal(2, gf)
+        m = max((C.val(C.sub(two, C.mul(C.mono(e * 64), main))) or 10 ** 6) - C.val(main) for e in range(4))
+        return C.val(g8) - C.val(g), m
+    for ks, positive in (([1, 5, 9, 25, 69, 97, 113], False), ([1, 5, 17, 41, 49, 97, 101], False), ([1, 5, 25, 69, 97, 113, 125], True)):
+        dv, m = margin(ks)
+        assert dv == 0 and (m > 0) == positive, (ks, dv, m)
+    print(f"(7) octave exceptions: sibling depth equal, Graeffe margin <= 0; regular row: margin > 0 [{time.time() - t0:.0f} s]")
     print(f"runtime {time.time() - t0:.0f} s. The prize is not proved.")

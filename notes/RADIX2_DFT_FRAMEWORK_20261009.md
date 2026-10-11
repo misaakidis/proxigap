@@ -7435,5 +7435,20 @@ Nonvanishing travels back up the chain through the octave rule's nonvanishing di
 
 With (O) and (B) the prize's core statement, nonvanishing for every `N` and every level, follows from this section. The prize is not proved.
 
+**Addendum: where the octave rule fails, in Graeffe terms** `[T]` (harness claim 7; scratch `octexc.py`). The run covers all `800` exceptions
+of claim 3 and `300` regular rows at `128`.
+- The eighth-turn sibling keeps the depth at every exception: `v(G(ζ₈X)) = v(G(X))` on `800/800`. So no rotation zero comes within one turn
+  there.
+- What fails is the Graeffe congruence of §151. The margin `max_ω v(2G(x²) − ωG(x)G(ζ₈x)) − v(G(x)G(ζ₈x))` is `≤ 0` on `800/800` exceptions and
+  `> 0` on `300/300` regular rows.
+- So the exceptions are exactly the rows where the Graeffe defect reaches the main term. On the one-pair rows they cancel, and the fold is a
+  byte deeper than predicted.
+
+(O) in its safe form therefore asks:
+- off seeds, either the defect is deeper than the main term, or it cancels the main term rather than dominating it;
+- the exception is the transient class, where it dominates by at most `24` at `128`.
+
+This is a statement about the defect, the carry layer of §165, and not about the rotation zeros.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
