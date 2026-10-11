@@ -1732,8 +1732,9 @@ all `F`, and at every node the sine moment is the cosine moment times the half-s
 With the exact decomposition of the second-order fold condition, this gives the second-order fold step K1 and its first tail term under the
 same hypothesis.
 
-**Cluster law `[T]`.** `Λ(R_v)` has leading term `binom(|L_v| + |R_v| − 2, |R_v| − 1)·T^{−(|R_v|−1)2^k}`. So its order is `−E_out − (|R_v| − 1)·2^k`
-exactly when that binomial is odd (Lucas). 810 of 810 checked.
+**Cluster law `[P]`.** `Λ(R_v)` has leading term `binom(|L_v| + |R_v| − 2, |R_v| − 1)·T^{−(|R_v|−1)2^k}`. So its order is `−E_out − (|R_v| − 1)·2^k`
+exactly when that binomial is odd (Lucas). When it is even, the next digit is set by the deepest outside level with an odd count, by one
+more term of the screened-charge expansion. Checked 1,794 of 1,794.
 
 The pairing hypothesis holds on 1,429 of 1,430 census sets. The exception is a four-cherry cube, `{9, 10, 11, 12, 13, 15, 25, 27, 29, 30, 31}`.
 There the half-sums form an affine `F₂`-plane, so the first surviving order should be a Reed–Muller (Möbius) count, as in §16.
@@ -1846,15 +1847,43 @@ which has never been observed.
 - `[T]` Some cherry and orientation meets all three conditions in 300 of 300 sets, and the cheapest cherry does so in 297. The eight-point
   facets have no dilation law of their own, so these conditions are statements about eight-point facets that remain to be proved.
 
-**Cube ties of facet roots `[P]`, under two measured hypotheses.**
-- On a cube of tied cherries, the tie sum is an iterated finite difference, with one difference per independent binary direction.
-- Each direction costs at most its cascade `2^{d_i+1} − 1`. Its odd half and the base jet's odd half differ in order, by the frame lemma.
-- Suppose the cross (Möbius) coefficients stay above the product (H2), and the other jets stay above the tie (H3). Then the costs add:
-  `g(S) = Σ_i f_i ≤ w(U) − 1`. This is the facet law in tensor form, for every `N`.
-- `[T]`
-  - (H2) held with margin `2^{d_min}` on 138 of 138 cubes, and (H3) on 120 of 121; in the exception the law itself still holds.
-  - Every direction but the first costs exactly its quad block `2^{d_i}`, since a cube has no midpoints. The first costs the cascade exactly
-    when an odd number of outside points sit at its midpoint depth.
+**Theorem 27.12 (cube ties of facet roots, every `N`) `[P]`.**
+
+*Setting.* `S` contains a cube `U = {c + Σ_{i≤m} ε_iδ_i}` with `v₂δ_i = d_i`, `1 ≤ d₁ < … < d_m`. Every other point lies outside `U`'s ball,
+and the max-`κ` cherries are exactly the `2^{m−1}` cherries along `δ_m`.
+
+*Conclusion.* Barring two rare coincidences (below),
+- `g(S) = Σ_{i<m} 2^{d_i}` when no outside point sits at the midpoint depth `d₁ − 1`;
+- `Σ_{i<m} 2^{d_i} < g(S) ≤ Σ_{i<m} 2^{d_i} + 2^{d₁} − 1` when an odd number of outside points sit there;
+- in both cases `g(S) < w(U) − 1`.
+
+*Picture.*
+- A cherry jet factors as a half-difference size, times the square root of the point at the half-sum, times a residue:
+  `√(y_z + y_p) = D_{(z−p)/2}·√y_{(z+p)/2}`.
+- By the product law `√y_a√y_b = y_{(a+b)/2} + t·D_{a−b}/T`, one cube direction moves the even half by half a step (`2^{d_i}`) and the odd
+  half by a full step (`2^{d_i+1} − 1`). Two directions cross only through `D_{δ_i}D_{δ_j}`, a product, so their costs add.
+- The flip of a direction pairs the cube's inside points with their mirror images, so a cube has no midpoints of its own. Only outside
+  points, which act as poles, can create one, and only in the first direction.
+
+*Proof.*
+1. **Direction orders.** These are exact. The angle factor's even and odd deviations are exactly `2^{d_i}` and `2^{d_i+1} − 1`. The
+   residue ratio, paired by the flip, deviates only above `2^{d_i}`, except for outside points at depth `d₁ − 1`, whose leading
+   coefficients add up to their count mod 2.
+2. **Cross terms.** `ord(M_{ij} − 1) ≥ 2^{d_i+1} + 2^{d_j}`, which exceeds `f_i + f_j`. It is assembled from three factors:
+   - the angle factor contributes exactly `2^{d_i+1} + 2^{d_j+1} − 1`, from `D_{u+w} + D_{u−w} = D_uD_w`;
+   - the cube factor contributes at least `2^{d_i+1} + 2^{d_j+1}`;
+   - the outside factor contributes at least `2^{d_i+1} + 2^{d_j+1} − 2^{d₁+1}`, a second difference of `y` against poles.
+   The same holds for three or more directions; written out for two, sketched beyond and checked on 40 four-cubes.
+3. **Screening inside the cube.** A balanced cube node has the even binomial `binom(2n − 2, n − 1)` (Lucas, bit 0). One more term of the
+   screened-charge expansion puts its jet at least `2^{d_m}` above the cherry floor, and `2^{d_m}` exceeds the tie sum.
+4. **Satellites.** Jets outside `U`'s ball are even-led, so they cannot cancel an odd-led tie. ∎
+
+*The two rare coincidences, never observed.*
+- An outside jet combination landing exactly on both the even and the odd digit of the tie.
+- A depth-0 root jet meeting an odd-led tie.
+
+`[T]` 103 cubes for the direction orders and pairwise cross terms, 40 four-cubes for three-direction cross terms, and 115 cubes for the
+screening.
 
 ### 27.6 What remains for `N ≥ 9`
 
