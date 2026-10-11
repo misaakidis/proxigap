@@ -6630,5 +6630,36 @@ In one line: **cosine = sine (Galois); the certificate = their difference (one t
 
 The prize is not proved.
 
+## 152. The Hahn–Banach step: adding one point is a nine-coefficient extension pinned at the antipodal nodes, the new depth is a sup–inf over certificate relations whenever one of them is tie-free, the tie-free share grows with `N`, and the floor is the sublinear functional `[P]` / `[T]` / `[C]` harness `o026ko`
+
+**The analogy.** The analytic Hahn–Banach theorem extends a linear functional dominated by a sublinear functional `p`, one dimension at a time. On `M + Rx₀` the new value must lie in `[sup_z (f(z) − p(z − x₀)), inf_y (p(y + x₀) − f(y))]`, an interval that is nonempty because `p` is sublinear. The ultrametric version (Ingleton) replaces the interval by an intersection of nested balls. Here the dimension is a point, the functional is the certificate, the domination is the depth bound, and the sublinear functional is the floor. Each ingredient has an exact counterpart. The difference is instructive: in Hahn–Banach the new value is chosen, here it is forced, and the freedom moves to the choice of the *certificate relation* that reads it.
+
+**One dimension at a time** `[P]` / `[T]` (claim 1). Each Pell coordinate is quadratic in the alphabet of one point (the recursion `(a, b) ↦ (J − η)(a, b)` is linear in `η`, the weights `e_j` are multilinear). So as a function of one added point `Y`, `F(Y) = G(A + [Y])` has bidegree `(2, 2)` in `(η_Y, ξ_Y)`: a Laurent polynomial with exponents `−4, …, 4`, nine coefficients, all present (DFT over all positions of `Y`).
+
+**The subspace values** `[P]` (claim 2, §116). At the antipodal node `Y = −x_c` the certificate factors exactly: `F(−x_c) = −(2 − η_c²)²·G(A ∖ c)`, of depth `8 + v(G(A ∖ c))`, and `8 + 4(N − 1) = 4(N + 1)`. The antipodal factor supplies exactly the four ticks of the two extra points, so the floor of the `(N − 1)`-point certificate is carried to the floor of the `(N + 1)`-point one. This is the domination that the extension must preserve.
+
+**The extension** `[P]` (claim 3). For any nine antipodal nodes `J`, Lagrange's formula
+`Vand(J)·Y⁴F(Y) = Σ_{j∈J} ± y_j⁴ F(y_j) Vand(J ∖ j) ∏_{i≠j}(Y − y_i)`
+rebuilds the `(N + 1)`-point certificate from nine `(N − 1)`-point certificates (exact at `128`, eleven points). It runs between configurations of the same parity, as the pencil of §147 requires, and it applies as soon as `N ≥ 9`.
+
+**The sup–inf** `[P]` / `[T]` (claim 4). Term `j` of node set `J` has depth `τ_j(J) = v(F(−x_j)) + Σ_{i∈J∖j}[v(Y + x_i) − v(x_j − x_i)]`, the deleted certificate's depth plus a difference of pair chords. Hence
+`v(G(A + [Y])) ≥ max_J min_j τ_j(J)`,
+the lower end of the Hahn–Banach interval read 2-adically. With residue field `F₂`, equality holds whenever some node set has an odd number of terms at its minimum (the zero-ISI criterion of §149); every tie-free set then returns the same value. On random configurations at level `128`, over all `C(N, 9)` node sets:
+
+| points | 11 | 13 | 15 | 17 | 19 |
+|---|---|---|---|---|---|
+| tie-free | 13/30 | 9/20 | 19/30 | 19/24 | 14/16 |
+| gap when all tie | 8–96 | 16–48 | 8–80 | 8, 16 | 16, 24 |
+
+The share of configurations certified by some relation grows with `N`, and the leftover gaps shrink. The accidents are exactly the configurations where every certificate relation ties at its minimum, so the value sits deeper than any certificate can see. That is a failure of 2-adic duality, not of the extension.
+
+**The floor is the sublinear functional** `[P]` / `[T]` (claim 5). The pair energy `2^{v₂(k−k′)}` is a sum over the 2-adic balls containing both points (weight `1` at level `0`, `2^{ℓ−1}` at level `ℓ`), so
+`E(B) = Σ_X c_X·C(|B ∩ X|, 2)`
+is a laminar convex function, hence M♮-convex in Murota's discrete convex analysis. The committee floor is its minimum, the min-plus recursion of §148 is its laminar decomposition, and `r ↦ E_min(A, r)` is convex (identity on `200` sets, convexity on `40` at `128`). M♮-convex functions are the discrete sublinear functionals: they satisfy Murota's discrete separation theorem, a discrete Hahn–Banach, which here gives point potentials `φ_c` with `E(B) ≥ α + Σ_{c∈B} φ_c`, with equality on the cheapest committees. They are also, in economics, the gross-substitutes valuations.
+
+**What it would give** `[C]`. *Conjecture:* for `N` large enough relative to the level, every configuration has a tie-free certificate relation (the share rises from `43%` to `88%` between `11` and `19` points at level `128`; general relations, not only node subsets, give more room). Then the depth obeys the exact recursion
+`v(G(A + [Y])) = max_J min_{j∈J}[8 + v(G(A ∖ c_j)) + Σ_{i∈J∖j}(v(Y + x_i) − v(x_j − x_i))]`.
+Uniformity in `N` would reduce to base cases plus the tropical recursion. In a tie-free set containing a twin `j₀` of `Y`, adding `Y` and removing `j₀` costs `8` plus the local chord difference, which is the step §146 item 6 asked for. Seven points are below the range (`6 < 9` nodes). There the extra data must come from the Pell coordinates (the `Y^{±4}` coefficients) or from the seed expansion of §147. The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
