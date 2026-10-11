@@ -9235,5 +9235,52 @@ Each bounds one carry of fixed depth (`n/4`-scale, `n/2`, `n`), and none of them
 
 The prize is not proved.
 
+## 199. The octave rule's exceptions are the twist-free law's: a real halved certificate with a δ-identity, the five-point base case, and the transients as three-pair deviations `[P]` / `[T]` / `[D]` harness `o026nj`
+
+**The real halved certificate** `[P]` (claim 1). In §194's identity `G = i^N·W`, both Pell vectors are integer polynomials in `x + 1/x` and `x − 1/x`. So `W ∈ Z[x^{±1}]` has real coefficients, and it is even as a polynomial. Put
+
+`Ψ = W/2`,   `G = 2i^N·Ψ`.
+
+On `Λ = Z[x^{±1}]` the fold is the Frobenius lift `φ(x) = x²`. Hence exactly
+
+**`Ψ(X²) = Ψ(X)² + 2·δΨ(X)`**,
+
+with no twist: the quarter-turn constant left with `i^N`. This is proxigap-f6's M25 claim 2 in this normalisation.
+
+With `dev(X) = v(G(X)) − n − ord D(q₁q₂)(X)` (zero where §194's law holds), the octave rule becomes one inequality per fold. If the law holds at `X²`, it holds at `X` iff
+
+`v(δΨ(X)) > 2v(Ψ(X)) − n`.
+
+Measured margins `v(2δΨ) − 2v(Ψ)` on collision-free folds: at least `48` at `64` (`13` folds) and at least `16` at `128` (`25` folds). On all of them `v(Ψ(X²)) = 2v(Ψ(X))`.
+
+**A turn cannot be crossed; five points** `[P]` (claim 2).
+- For any `P ∈ Z[x^{±1}]`: if the carry-free order of its reduction is below `n`, it equals the true valuation, because every even coefficient costs a full turn.
+- At five points the polynomial factors over `Q` (scratch `fac5.py`) as
+  `G₅ = 2i·Π_{i<j}(x_i + x_j)·H₅`,
+  with `H₅` irreducible, of total degree `20`, with `452` terms.
+- The chord product is exact in both models, and `v(H₅) = 20 < n` by the five-point lemma. So §194's law holds for five points.
+- Checked as `v(G₅) = n + ord D(q₁q₂) = n + 20 + E` on random sets at `64` and `128`.
+
+**Transients** `[T]` (claim 3). Take `X` with no quarter-turn pair whose fold has three (§178's transients). There:
+- the law holds at `X`;
+- Frobenius holds;
+- **`excess(X) − excess(X²) = −dev(X²)`**.
+
+So the transient's jump *is* the law's failure at its fold. Data: `40` such `X` at `64` (all `dev = 0`), and `25` at `128` (one `dev = −16` with jump `+16`, the rest `0`).
+
+**Three-pair deviations are rare** `[T]` (claim 4).
+- `5` of `600` random three-pair sets at `64` (`dev = −16, −16, 16, 16, 32`), all on the §110 orbit (§194).
+- None of `100` at `128`.
+
+**What it gives** `[D]`. The exceptions to exact conservation along a fold chain are exactly the places where §194's law fails at the fold:
+- folds onto an antipodal pair (newborns), where the certificate is §116's product and jumps to the cheaper rest (§182's losses);
+- folds onto a three-pair configuration (transients), by `−dev`.
+
+Everywhere else the excess is conserved exactly.
+
+So the octave part of the proof chain is one inequality per collision-free fold, `v(δΨ) > 2v(Ψ) − n`, together with an explicit list of where it fails. The base of the induction (five points) is the five-point lemma.
+
+The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
