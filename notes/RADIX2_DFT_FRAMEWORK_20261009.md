@@ -9048,5 +9048,55 @@ At `128` the harness takes `12` configurations with `n/2 ≤ δ < n` and no quar
 
 The prize is not proved.
 
+## 195. Two-pair openings: odd in each variable, no dipoles, the product cube law, and cheapest tie sets that are complete bipartite products, so the moment formula separates `[P]` / `[T]` / `[D]` harness `o026nf`
+
+**Where this sits.** §§192–193 proved the cube law for one-pair openings (three singles), and §190's moment formula then settles every one-pair tie set. Seeds with one single open two pairs at a time (`i₀ = 2`). This section carries the argument over: the opening is a function of two pair classes, and its tie sets are subsets of a product.
+
+**The picture** `[D]`. For the moves of one pair, the other pair is a double point. Its pole appears twice and cancels, and its closeness enters the energy with weight `4`, twice the single's. A swap would need `2(D − S) = 4(D′ − S)`, which no powers of two satisfy, so the two-pair world has no dipoles. Only the four cross chords feel both moves, and they come as fourth powers. Cheapest ties cannot form triangles or paths of length three, so they are products `A × B`, and the moments of a product factor.
+
+**The exact form** `[P]` (claim 1). Put the single at class `0`, the pairs at classes `p, q`, and write `p′ = p + 2Q`. With §192's chord identity over the ten oriented chords `(p,0), (p′,0), (q,0), (q′,0), (p,p′), (q,q′), (p,q), (p,q′), (p′,q), (p′,q′)`,
+
+`φ(p, q) = C · u^{−28p − 12q} · Π_{chords} (1 + u^{4j+4k+2})(1 + u^{4j−4k})`.
+
+- Close the near-pairs. The partners at `±8Q` are `n/2` deep; the partner of `2p + 2q + 1` at `+16Q` is `n` deep. What is left is `z_p z_q G(z_p, z_q)²`, with `z = u^{4p}, u^{4q}`, which is odd in each variable.
+- The cross chords enter as `(1 + u²z_pz_q)⁴ (1 + z_p/z_q)⁴`.
+- Checked as a cross-multiplied identity at `64` (all `(p, q)`) and at `128` (a grid).
+
+**No dipoles; increments** `[P]` (claim 2). The energy is `e = 4Q + 2cl(0,p) + 2cl(0,q) + 4cl(p,q)`.
+- Along a move of `p`, a closeness change of the single (`2(D − S)`) cannot balance one of the other pair (`4(D′ − S)`), since `2D′ − S` is not a power of two. So in every tied product cube `C_x × C_y`:
+  - `cl(p₀, 0)` and `cl(p₀, q₀)` lie below the smallest `p`-move;
+  - `cl(q₀, 0)` and `cl(p₀, q₀)` lie below the smallest `q`-move.
+  That is §192's regime (i) in each coordinate.
+- In `H` the other pair is a double root, so its pole cancels. The surviving poles are `ϖ^{−1}`, `ϖ^{−2}` (three of them: the single's chord to `2·0 + 1` and the two cross chords to `2p + 2q + 1`) and `ϖ^{−4cl(p,0)}`. So the lowest digit costs **`2S − 1` if the single is a midpoint (`cl(p₀, 0) = S/2`), else `S`**, and higher digits cost `S`. This is §188's two-pair spectrum `{S, 2S − 1}`, derived.
+- **The product cube law**: the sum over `C_x × C_y` lies at exactly `e + Σ f`. For mixed `p`–`q` sets `T` only the cross factors survive the multiplicative Möbius inversion, so `K_T(R°)` is a fourth power of linear-factor cross-ratios. Its order beats `Σ f` by §192's covering count, since `4cl(p₀, q₀)` is at most half of every move.
+
+**The cross-ratio** `[P]` (claim 3). On a square with one `p`-move and one `q`-move,
+
+`ord(K − 1) = min(4S_x + 4S_y − 8cl(p₀, q₀),  S_x + S_y + 4Q − 2cl(p₀, q₀))`.
+
+- The first term is the fourth power of the cross chords. The second is the `n`-shifted partner of `2p + 2q + 1`, which matters only at the top digit.
+- The margin over `f_x + f_y` is at least `2`.
+- `[T]` for claims 2–3: every tied product cube at `128` (asserted: `547` ordered cubes up to `3 × 2`, `166` squares with the minimum attained) and at `256` (scratch `twovar2.py`: `6402` ordered cubes up to `4 × 3`), all exact.
+
+**Cheapest tie sets are products** `[T]` / `[P]` (claim 4). Among the openings of any set of pairs, the cheapest ones form a complete bipartite graph `A × B`.
+- **Reduction** `[P]`. Restricting a cheapest tie set to three or four of its pairs gives the cheapest tie set of those pairs whenever it keeps an edge. Suppose every such 4-vertex restriction is `K₂`, `P₃`, `K_{1,3}` or `C₄`, and no three pairs give a triangle. Then the graph has no triangle, no induced `P₄` and no `2K₂`, so it is complete bipartite plus isolated vertices.
+- **Census** `[T]`.
+  - Three pairs never tie as a triangle.
+  - The 4-pair tie shapes are exactly `K₂, P₃, K_{1,3}, C₄`, at `128` and `256` over all subsets of classes. `C₄` is §188's square.
+  - All 5-pair sets at `128` are complete bipartite.
+  - In scratch: the 4-pair census at `512`, and `20 000` random sets for each of `5–8` pairs at `256` and `512`. All complete bipartite, with sides up to `4 × 4`.
+- For every level this is a sign question for linear forms in at most four powers of two, so it stabilises once the exponent gaps exceed a few units `[D]`. The census through `512` covers gaps up to `6`.
+
+**What this gives** `[D]`.
+- A cheapest tie set of two-pair openings is `A × B`. By claim 2 each side lies in one ball with respect to the single and the other side. With §190's moment formula in each coordinate and the product cube law, it lands at
+  `e + min{Σ_{S_A} f : m_{S_A}(A) odd} + min{Σ_{S_B} f : m_{S_B}(B) odd}`,
+  since the moments of a product factor. Each minimum is below `Σ_s (2^{s+3} − 4)` ticks `< n`, so the orientation-free tie depth of two-pair openings is below `2n` for every `N`.
+- With §§190–193 the orientation-free part of (ET) is reduced to two statements:
+  - equal-cost odd moments, never seen;
+  - the census and level-set-shape statements (§190's addendum, claim 4 here) written as proofs for all levels.
+- The orientation-dependent part (W) is separate (M23, §194).
+
+The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
