@@ -9189,6 +9189,49 @@ Every other opening is strictly dearer, and (a) and (b) never tie, because `c′
 
 The prize is not proved.
 
+## 197. Link (D) in the square-wave model: the singles span an affine plane, the two-pair mixed terms are the lead times a deep factor plus a perfect square, and the mixed sum is always deeper than the lead `[P]` / `[T]` / `[D]` harness `o026nk`
+
+**Where this sits.** With §§190–196 the orientation-free lead of every even tie of minimal openings is explicit and below `n` (one pair) or `2n` (two pairs). The skeleton equals that lead's depth if nothing beyond the minimal openings cancels it: link (D) of §178, in the weak form that the mixed terms never cancel the lead exactly at its landing. §180 found (D) to be collective: a single mixed term can reach the lead, but then two do and they cancel. This section finds the algebra behind it for three singles, proves one of the two parts, and checks the rest.
+
+**The picture** `[D]`. In characteristic `2` three points and their sum form an affine plane, a small vector space. Its polynomial is linear up to a constant, and its linear coefficient is the singles' Vandermonde. Through this plane each two-pair mixed term becomes a "two-body" square. Summing over pairs splits it in two:
+- **Part 1** is the lead reweighted by the total pair-chord weight, a factor at least two orders small. Whatever the lead's tie cancels, this part cancels too.
+- **Part 2** is a perfect square. It is the lead's shadow with one extra chord per term.
+
+The paired cancellation of §180 is the moment structure of §196 applied to mixed terms. The two terms that reach the lead differ by the move between two tied openings.
+
+**The affine plane** `[P]` (claim 1). Let the singles be `c₁, c₂, c₃`, with `f(t) = Π_c (t + y_c)`, `σ = Σ_c y_c` and `s_k` the elementary symmetric functions. The four roots `y_{c₁}, y_{c₂}, y_{c₃}, σ` of `L(t) = (t + σ)f(t)` form an affine `F₂`-plane, so
+
+`L(t) = t⁴ + (s₂ + σ²)t² + V_r·t + σs₃`,
+
+an additive polynomial plus a constant. Its linear coefficient `V_r = s₃ + σs₂` is the Vandermonde of the singles, which is §181's Moore determinant of the plane. The opening is exactly `O_p = V_r·h_p·f(y_p)·f(y_{p′})`, with `h_p = y_p + y_{p′}` the pair chord.
+
+**The two-pair term** `[P]` (claim 2).
+- The `X` of §175 satisfies
+  `(y_p + y_q)·X = W(p, q) = (y_q + σ)f(y_p) + (y_p + σ)f(y_q)`,
+  so `M_pq = h_p h_q W(p, q)² +` corrections.
+- With `λ_p = h_p(y_p + σ)²` and `Λ = Σ_p λ_p`, over `F₂`
+  `Σ_{p<q} h_p h_q W(p, q)² = Λ · Σ_p h_p f(y_p)² + (Σ_p h_p L(y_p))²`   (exact).
+  This holds because `h_ph_qW² = A_pλ_q + A_qλ_p` with `A_p = h_p f(y_p)²`, and `A_pλ_p = (h_p L(y_p))²`.
+- **Part 1**, `Λ·Σ h_p f(y_p)²`, is `Λ/V_r` times the lead's leading part. A pair chord is `2Q` deep and three singles have `e(r) ≤ 2Q`, so `ord Λ − e(r) ≥ 2`. **Part 1 lies at least `2` below the lead's landing**, whatever cancellation the lead has. The bound `2` is attained.
+
+**The rest** `[T]` (claim 3).
+- Part 2, `(Σ_p h_p L(y_p))²`, lies at least `2` below the lead's landing `L`.
+- The corrections of the two-pair terms lie at least `9` below `L` at `64` and `17` at `128`.
+- The terms that open three or more pairs lie at least `16` below at `64` and `34` at `128`.
+- So the mixed sum is strictly deeper than the lead: **collective (D)**. This is exhaustive on all `2520` nine-point seeds with three singles through `0` at `64`, and on random seeds at `128`. In scratch `weakD.py`: `400` random seeds each at `N = 9, 11, 13` at `64`, and `300` each at `128`, with one or three singles. The mixed sum was strictly deeper every time.
+
+**Where single mixed terms reach the lead** `[T]` (claim 4). This happens on `288` of the `2520` nine-point seeds at `64`. It is always exactly two terms, `M_ab` and `M_cb`: here `a` and `c` are the tied cheapest openings and `b` is the dearer pair, at the order where the lead lands. They cancel as a first difference along the move `a → c`, exactly as tied openings do.
+
+**What remains** `[D]`.
+- **Part 2 as a theorem.** Expand around a base `p₀` of the tie set with `δ_p = y_p + y_{p₀}`. Since `ℓ` is additive,
+  `Σ_p h_p L(y_p) = L(y_{p₀})·Σ_p h_p + V_r Σ_p h_p δ_p + (s₂ + σ²)Σ_p h_p δ_p² + Σ_p h_p δ_p⁴`,
+  while the lead is `V_r[f(y_{p₀})²Σ h_p + f^{[1]}(y_{p₀})²Σ h_pδ_p² + f^{[2]}(y_{p₀})²Σ h_pδ_p⁴ + Σ h_pδ_p⁶]`, with `f^{[k]}` Hasse derivatives.
+  Part 2 is the square of the first, so (D) is a comparison of the moments `Σ_p h_p δ_p^j` of the tie set. These are the square-wave moments of §§190–191 weighted by the pair chords. Termwise the square's `Σh_p` term is `2Q + 2·ord(y_{p₀} + σ) − e(r) ≥ 2` below the lead's. The cancelled cases (odd midpoints) need the closeness-tree comparison `2Q + 2·ord(y_p + σ) ≥ e(r) + S`. In the extreme case `α = Q`, `β = Q/2`, `S = Q`, regime (i) forces the midpoint to be the third single `c₃`, and the comparison holds with equality. The general case is a five-point case analysis like §181's.
+- **The corrections and three-pair terms** need written bounds. Their margins (`9`, `16` at `64`) are large, and §185 gave the three-pair leading term.
+- **One single (two-pair openings).** Here the mixed terms are the three-pair terms of §185. The data agree (weakD), but the algebra is not written.
+
+The prize is not proved.
+
 ## 198. The greater picture as a radix-2 spectrum: the certificate samples the cosine polynomial three octaves below DC, the Pell coordinates are the butterfly at the subharmonic pair ±√2, the fold climbs the octave ladder √2 → 0 → −2 → 2, and every result and open lemma sits on one rung `[P]` / `[T]` / `[D]` harness `o026ni`
 
 **The picture** `[D]`. A DFT reads a signal through its harmonics. Folding (decimation by two) sends each harmonic up an octave and merges each pair of subharmonics. Here:
@@ -9314,6 +9357,47 @@ So the transient's jump *is* the law's failure at its fold. Data: `40` such `X` 
 Everywhere else the excess is conserved exactly.
 
 So the octave part of the proof chain is one inequality per collision-free fold, `v(δΨ) > 2v(Ψ) − n`, together with an explicit list of where it fails. The base of the induction (five points) is the five-point lemma.
+
+The prize is not proved.
+
+## 201. The chain read through the 2-adic Pascal triangle: Lucas (Pascal modulo 2) carries every carry-free statement, Kummer carries the turns, and the one carry left is the Witt carry of the fold `[P]` / `[D]` harness `o026nm`
+
+**The picture** `[D]`. Pascal's triangle modulo 2 is the Sierpinski triangle; its `2`-adic valuations count carries.
+- **Lucas:** `C(k, j)` is odd exactly when the binary digits of `j` sit inside those of `k`.
+- **Kummer:** `v₂ C(a + b, a)` is the number of carries when `a` and `b` are added in binary.
+
+Every object in this note is a row, a column sum or a self-similarity of that triangle. Lucas's half covers everything that needs no carry, which is now all of the combinatorics. Kummer's half is the turns. Only one carry is still unbounded.
+
+**(1) Lucas: positions are rows** `[P]`.
+- In `F₂[[π]]` a point `x = (1 + π)^k` expands as `Σ_{j ⊆ k} π^j`, row `k` of the triangle mod `2`.
+- Its first entry after the leading `1` sits at `2^{v₂ k}`. That is the chord energy (§§182, 191): two points are as close as the first odd entry of the row of their difference.
+- Row `2k` is row `k` spread out, `(1 + π)^{2k} = (1 + π²)^k`. This is the Sierpinski self-similarity, and it is the fold.
+- The objects built from rows:
+  - the survivors are row parities (§182);
+  - the order of a tie set is its first odd column sum (§§190–191);
+  - Mahler coefficients mod `2` are Lucas cube sums (§191);
+  - the twist-free model `F₀` of §194, which now carries (W\*) and (D), is the whole certificate computed with rows mod `2`.
+
+**(2) Kummer: every carry is a turn** `[P]`. `v₂ C(a + b, a)` = the number of binary carries. So an even binomial costs one turn per carry, which is why §191's sampling formula holds modulo one turn and why the floor carries `n`. The turn itself is the product `2 = Π_{odd x} (1 − x)` over the circle (§191).
+
+**(3) The Witt carry of the fold** `[P]`. Write the fold as `φ(P)(x) = P(x²)` and let `δP = (φP − P²)/2` on Laurent polynomials. Then
+
+`δ(a + b) = δa + δb − ab`,   `δ(η) = −1`.
+
+So `δ` is the `2`-derivation (Fermat quotient). Its failure to be additive is the product `ab`, the AND of the two digits, which is exactly the carry of binary addition (the second Witt coordinate).
+- `δ(η) = −1` is the `−2` of the double-angle formula `η(x²) = η² − 2`, the middle entry `C(2, 1) = 2` of row `2`: squaring a cosine carries once.
+- Two half-turn carries make one turn: `(1 − i)² = −2i`.
+
+These match proxigap-f6's M25 (`δη = −1`) and proxigap-88's §199 (`Ψ(X²) = Ψ(X)² + 2δΨ`).
+
+**(4) The map** `[D]`.
+
+| side | statements |
+|---|---|
+| Lucas (carry-free) | survivors, parity, square-wave moments, cube sums, the cube law and the moment formula (§§182, 190–196); (W\*) and (D) as statements about `F₀` in `F₂[[π]]` (§§197, 198 addendum) |
+| Kummer / Witt (carries) | the turn of the floor; the octave inequality `v(δΨ) > 2v(Ψ) − n` at collision-free folds (§199) |
+
+**The chain is Lucas everywhere, plus one inequality on a Witt carry.** In adder terms, the sum bits are the Sierpinski triangle and the carries are Kummer's. The only carry whose size is still open is the one the fold produces when it squares the certificate.
 
 The prize is not proved.
 
