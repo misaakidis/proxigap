@@ -7544,5 +7544,90 @@ So **the pair energy is a discounted collision clock, `2^b = n·2^{−t}`**. Pai
 
 The prize is not proved.
 
+## 169. The fold calculus in the 2-adic, with the ends of every period glued: the fold circle is the projective line through the Cayley chart `t = tan φ`, nothing is undefined at 2, and the fold glues the accident end to the regular end `[P]` / `[T]` / `[D]` harness `o026lt`
+
+**The user's instruction**: express the modular fold calculus and the fold plane in the `2`-adic, and where a function is undefined, glue the
+two ends of its periodicity. `[D]`
+
+**Intuition.** On the real line the tangent is undefined at the right angle, and the cure is to glue its two ends `±∞` into one point. That
+turns the line into a circle, the projective line, and the tangent becomes a chart of it, with the cotangent as the other chart (§§50, 53, 73).
+The fold plane needs the same cure, done `2`-adically.
+- Read the fold angle through its tangent `t = D/T`, the anti-certificate over the certificate. Read the doubled rotation `ρ = z/σz` through the
+  Cayley transform `ρ = (1 + ζ_n t)/(1 − ζ_n t)`.
+- Then every place where a fold-calculus function could fail to exist is a point outside the `2`-adic field `F = Q₂(ζ_{n/2})`:
+  - the light cone `t = ±ζ_n^{−1}`;
+  - the right angle `t² = −1/d`;
+  - the holes `t² = 1/d`.
+
+  So at `2` nothing is undefined.
+- The only end is `t = ∞`, glued to the straight angle `ρ = −1`, and that is exactly where an accident lives.
+- The fold plane's own fold (doubling the angle) is invariant under the chart exchange `t ↦ 1/(dt)`. It therefore glues the accident end
+  `t → ∞` to the regular end `t → 0`, and the `2`-adic logarithm cannot tell them apart.
+
+**The Cayley chart** `[P]` (claim 1). `ρ = z/σz = (1 + ζ_n t)/(1 − ζ_n t)` with `t = D/T ∈ P¹(F)`.
+- The denominators vanish only on the light cone `t = ±ζ_n^{−1}`, which is not in `F`.
+- `t = ∞` (the certificate leg vanishes) goes to `ρ = −1`.
+
+So the doubled fold circle at `2` is `P¹(F)` with its one end glued to `−1`, and the missing right angle of §157 (on the undoubled circle)
+becomes the honest point `−1` once the angle is doubled.
+
+**The fold in the chart** `[P]` (claim 2). Squaring `z` gives the channels `(T² + dD², 2TD)`, so the fold-plane doubling is
+
+`t ↦ Φ_d(t) = 2t/(1 + d t²)`,
+
+the Weierstrass substitution of §73 with the plane's `−1 = d`.
+- `Φ_d` is invariant under the chart exchange `t ↦ 1/(dt)` (tangent ↔ cotangent in the plane's metric).
+- Its poles `t² = −1/d` (the right angle) and the exchange's fixed points `t² = 1/d` (the holes) are not in `F`:
+  `−1/d = (iζ_n^{−1})²` and `1/d = (ζ_n^{−1})²`.
+
+So over `F` the fold is everywhere defined, and the exchange is free: each accident-side `t` is glued to its regular-side partner `1/(dt)`.
+
+**Depths** `[P]` / `[T]` (claim 3; scratch `cayley.py`, `80` random configurations at `64`).
+- `v(ρ + 1) − n = v(T) − w` and `v(ρ − 1) − n = v(D) − w`.
+- One of `v(T)` and `v(D)` equals `w` (§47's dichotomy), so
+
+  `v(ρ² − 1) − 2n = |v(T) − v(D)| = |v(t)|`.
+- For `v(t) ≠ 0`, `v(Φ_d(t)) = n + |v(t)|`: one doubling sends both ends to the identity side, a turn plus the distance deeper (§144's "a turn
+  per fold, the excess invariant").
+- Of the `80` configurations, `69` sit on the accident side (`v(t) < 0`, the tie case, `|v(t)|` = the excess over the tie) and `11` on the regular
+  side.
+- Named rows: `v(t) = −20, +12, −68` give `v(t′) = 84, 76, 132` after one doubling.
+
+**The logarithm glues the half period** `[D]` (claim 4). `log(−ρ) = log ρ`, and `v(log ρ²) = v(ρ² − 1) = 2n + |v(t)|`. So the `2`-adic angle cannot
+tell an accident (`ρ` near `−1`, `φ` near the right angle) from a regular configuration (`ρ` near `1`, `φ` near zero). Which side a configuration
+is on is one bit, a root of unity that the logarithm kills and the fold erases. It is the same kind of bit as the handedness bit of §131.
+
+**Where the functions are undefined, and how the ends are glued** `[D]`.
+
+| function | where undefined | at `2` | glue |
+|---|---|---|---|
+| `tan φ = D/T` | the right angle `T = 0` | the point `t = ∞` of `P¹(F)` | `∞ ↔` the straight angle `ρ = −1` (the accident) |
+| Cayley `ρ(t)` | light cone `t = ±ζ_n^{−1}` | not in `F` | nothing to glue (the plane is anisotropic) |
+| fold `Φ_d` | `t² = −1/d` (the right angle) | not in `F` | nothing to glue |
+| exchange `t ↦ 1/(dt)` | fixed points `t² = 1/d` (the holes) | not in `F` | the exchange is free; it glues accident to regular |
+| `log` | roots of unity (`log(−1) = 0`) | kills the half turn | `ρ ~ −ρ`: angle `0` glued to the right angle |
+| the sign `±1` | `1 − (−1) = 2`, one turn | invisible below a turn | sign-blindness (§148), quadrature at the turn (§153) |
+| the pencil `G(xt)` | antiperiodic, `G(ix) = −G(x)` | twist `−1` is a turn deep | a Möbius gluing of the quarter-turn period, untwisted below a turn |
+
+**The modular fold calculus** `[D]` (claim 5). Reducing modulo `π^m` reduces `P¹(F)`.
+- An accident of depth `e` over the tie (`v(ρ + 1) = n + e`) is the glued end itself modulo `π^m` for `m ≤ n + e`.
+- Modulo one turn the fold sends every angle to the identity (`Φ_d` carries the factor `2`).
+- The modular calculus is therefore the tree of `P¹(F)` cut at depth `m`, on which the fold adds one turn per step.
+
+**The three places.**
+- At `2` the fold circle is complete: anisotropic, every function defined, one end glued, and depth carried in the digits.
+- Modulo the prize prime the light cone, the right angle and the holes all lie in `F_p` (since `ζ_n ∈ F_p`). The circle is `F_p^× = P¹` minus
+  two points, the fold has poles, and an exact accident is a coincidence, a fair dart.
+- At infinity the fold plane is split too; the Euclidean circle there belongs to complex conjugation (§157).
+
+**Reading** `[D]`.
+- The gluing the user asked for is, `2`-adically, already done by the field: every bad point lies outside `F`.
+- The one remaining end is the straight angle of the doubled rotation, where accidents live. The prize's depth question is how close `ρ` can
+  come to that glued end, i.e. how large `|v(t)|` can be on the accident side.
+- Hensel says at most one turn unless the hypotenuse supplies the missing square root (§49). In this chart the square class is the case
+  where the glued end is approached through the quadratic extension `L`.
+
+The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
