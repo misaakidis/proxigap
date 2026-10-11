@@ -1665,6 +1665,38 @@ is then a finite difference and sits higher. This is the case in 8 of 800 sample
   - The cross term and the `δ₀` correction sit higher, because `2^{s₀} > 2^{a+1} − 1`.
 - The even-decided case holds except for one angle coincidence, which is never observed and is not yet excluded by proof.
 
+**Condensation for every `N` `[P]`.** Let `G_k(S)` be the `k × k` Gram (Hankel) determinant of the `√`-measure on `S`, so that `σ₅ = V·G_k²`
+for `N = 2k + 5` (with `G₁ = Δ`, `G₂ = h`). The Desnanot–Jacobi identity for Hankel determinants gives
+
+> `G_k(J)·G_{k−2}(J∖xy) = G_{k−1}(J)·G_{k−1}(J∖xy) + G_{k−1}(J∖x)·G_{k−1}(J∖y)`,
+
+which is §24's three-term identity square-rooted. It was checked exactly at `N = 9` and `N = 11`. Unrolled along a chain `J₀ = J`,
+`J_{i+1} = J_i` minus a top cherry, and assuming the product term wins at every level, it gives
+
+`ord σ₅ = e(J_k) + Σ_{i<k} g(J_i)`.
+
+So the floor is the iterated cherry deletion, and the excess is the sum of the facet tie values `g` over the levels.
+- `[T]` At nine points this is exact on all 119 sets where the product term provably wins.
+- `[T]` At eleven points `ord σ₅ ≥` the three-step deletion floor holds on 190 of 190 sets, with equality whenever the count is odd.
+- At seventeen points the level sum overshoots (57 against the true excess 24). There the near-square term wins, and it counts each digit of
+  the cube only once.
+- The one nine-point set with no separating pair, `(0, 2, 11, 22, 24, 32, 50, 54, 56)`, is a Klein square. Its `h` is odd-decided while every
+  facet root involved is even-decided, so no pair can separate.
+
+**Facet law in tensor form `[C]`.** Let `κ_c` be the largest cherry `κ` of `S`, and `U` the union of the cherries attaining it, an even
+set. The conjecture is
+
+`g(S) := ord Δ(S) + κ_c ≤ w(U) − 1`.
+
+What is proved for every `N`:
+- `g = 0` for an odd number of top cherries (Theorem A).
+- A **certificate lemma**: in any frame, an odd count of minimal odd (or even) jet halves bounds `ord Δ`.
+- `g ≤ 2^{a+1} − 1` for a two-cherry tie whenever no other jet's odd half reaches the pair-lemma level.
+
+`[T]` It holds on every two-cherry tie at `N = 9` to `17` (733 sets) and on planted cherry cubes at `N = 15, 17`. The odd certificate is
+cancelled in 36 of the 717 two-cherry ties at `N = 9`–`13`: in 35 by a third cherry whose odd half lands on the same level, and in one by a
+secondary quad. In each of these cases the even half then decides, below `2^{a+1} − 1`.
+
 ### 27.5c The characteristic-2 circle and the variation of angle functions `[P]` / `[T]`
 
 **The circle `[P]`.** Put `θ = x/(1 + x)`, so `θ² + θ = 1/T`. Then `F₂((π)) = F₂((T))(θ)` is an Artin–Schreier quadratic extension, the
