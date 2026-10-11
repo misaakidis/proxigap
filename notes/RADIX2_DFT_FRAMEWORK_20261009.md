@@ -6331,5 +6331,45 @@ The modulus is aliasing: reduction mod `2^j` is the fold `f ↦ 2f`, which sends
 
 **What this changes.** (S) is now a statement about one fixed-size Pfaffian of pair sums, equivalently about the area swept by a sign-free closed ultrametric polygon. The floor is classical and its spectral form is exact. The skeleton is a 2-adic sign problem localised at the full balls (the octagon at seven points). The dilation towers split the depth into a `μ` part (skeleton) and root approximation at birth (`u`), the shape for which Weierstrass preparation and the `μ = 0` technique are the tools. The prize is not proved.
 
+## 149. The sampling theorems on the polygon: Nyquist–Shannon, Logan's zero crossings, Balian–Low, Cheung–Marks, Shannon–Hartley, the Nyquist ISI criterion and the root-raised-cosine split, read 2-adically `[P]` / `[T]` / `[D]` / `[C]` harness `o026kl`
+
+**Question.** Do the classical sampling theorems describe the heart of the problem? The chiral grid is critically sampled (`n/2` points for `n/2` bins, §§23, 89), so a sampling reading is natural. Each theorem has a precise 2-adic counterpart. Several of them are exact; one is a test the peer's tables can settle.
+
+**Nyquist–Shannon** `[P]` (§§23, 142). The fold is decimation and reduction mod `2^j` is aliasing (`p_m(2k) = p_{2m}(k)`); the Nyquist frequency halves per tick. Reconstruction from the `N` node values is Lagrange interpolation, whose basis `ℓ_c = ω/((Y − y_c)ω′(y_c))` is the discrete sinc of the nodes. On the full grid of `2n`-th roots it is exactly the Dirichlet kernel. Its stability at node `c` is `|1/ω′(y_c)|₂`, the length of edge `c` of the polygon of §148.
+
+**Logan (zero crossings of sub-octave signals)** `[P]` / `[T]` (claims 1, 2) / `[D]`. Logan (1977): a band-pass signal of bandwidth under one octave that shares no zeros with its Hilbert transform is determined, up to a constant, by its zero crossings.
+- *The band.* Chirality `k ≡ 1 mod 4` puts every frequency in the 2-adic ball `1 + 4Z₂`, of radius `1/4` against `|1|₂ = 1`, a sub-octave band with two octaves of margin `[D]`.
+- *The Hilbert pair degenerates below one turn* `[P]`. For a chiral point, `η = x + 1/x` (signal) and `ξ = x − 1/x` (quadrature) both have depth `2` and `η − ξ = 2/x` has depth exactly `n`. In characteristic `2` the Hilbert transform is the identity, and the two separate exactly at the turn. This is why every phase quantity is measured from `n` (`v(sin 2φ) = n + excess`, §144).
+- *Logan's hypothesis at the certificate level* `[T]`. The legs satisfy `T² − dD² = N(q₁)N(q₂)` exactly (§§47, 49). On `40` random seven-point configurations at level `64` they never tie: `v(T) − v(D) ≡ 4 mod 8`, and the shallower leg has exactly half the norm depth. So one leg carries the envelope (exact, known) and the other the phase, consistent with the dichotomy proved in §65. The accident regime is `v(T) > v(D)` (`33/40`): the zero crossings of the certificate are where the anti-certificate carries the envelope. Logan says the zero crossings determine the signal; the core says they cannot be too deep. The two statements are complementary, and the 2-adic one is the open one.
+
+**Balian–Low, uncertainty, and where accidents live** `[P]` (claim 4) / `[D]`. Balian–Low: at critical density, a Gabor orthonormal basis forces the window to be badly localised in time or in frequency. In `Q₂` there is no such obstruction: the indicator of a ball is its own Fourier transform, and the Haar–Kozyrev wavelets are localised in both. That is why the floor is an exact Haar spectrum (§148). In `Z/n` the Donoho–Stark bound `|supp f|·|supp f̂| ≥ n` is attained exactly on cosets of subgroups, which among chiral classes are the full 2-adic balls: the quarter-turn pairs `{c, c + n/2}` (order 2) and the octagons `{c + jn/4}` (order 4). These are where the accidents live. Content events need two quarter-turn pairs (§§120, 122). The skeleton maximum `n − 20` and every lift-dependent excess at `64` need an octagon, and at `128` every content-bound violator contains one (peer, §§131, 147). At prime order, Tao's `|supp f| + |supp f̂| ≥ p + 1` is Chebotarev's theorem that no DFT minor vanishes (§§14, 17). At 2-power order the coset-extremal sets are exactly where the certificate gets deep.
+
+**Cheung–Marks** `[D]` / `[C]`. Cheung and Marks (1985): a sampling expansion is ill-posed (bounded noise in the samples gives unbounded error variance) when the interpolation function is not square-integrable. Their example: sampling a signal and its derivative at half the Nyquist rate is well-posed when the two samples are taken simultaneously, and ill-posed when they are interlaced. In the 2-adic picture:
+- the interpolation functions are the Lagrange polynomials, of size `1/ω′(η_c)`;
+- a quarter-turn pair (`v(η_c − η_{c+n/2}) = n/2 + 2`) is a near-confluent (value, derivative) sample;
+- **an octagon is two such pairs interlaced at half their spacing**, Cheung–Marks' ill-posed arrangement.
+
+Prediction `[C]`, testable on the peer's tables: two quarter-turn pairs offset by `n/4` (interlaced, the octagon) are worse posed than pairs at any other offset, and the excess of a seed is controlled by its most interlaced full ball.
+
+**The Nyquist ISI criterion: the 2-adic eye** `[P]` (claim 3) / `[T]` (claim 3b). Zero ISI means `h(kT) = δ_k`, equivalently the folded replicas of the spectrum sum to a constant. 2-adically, take the cheapest committee tier as the main cursor and the other committees as ISI. Deeper cursors can never reach the floor (ultrametric), and every cheapest term is `t^{floor}` times a unit `≡ 1 mod t`, so the tier sums to its multiplicity mod `t`. Hence **skeleton = 0 iff the cheapest tier has odd multiplicity** (the folded spectrum evaluated in the residue field `F₂`). An even main cursor closes the eye; the skeleton is the closure, and lemma (S) says the 2-adic eye closes at most `n − 20`. Exhaustively at `64` (the `715` Galois orbits of the `11 440` class sets):
+- the first tier with odd multiplicity (the first odd cursor) always exists;
+- the skeleton equals its distance from the floor on `10 064` class sets, is smaller on `1 120`, and exceeds it by exactly `4` on `256` (two tiers tying);
+- but that distance reaches `96 > n − 20 = 44` on `1 088` class sets, where the skeleton stays small.
+
+So the zero-ISI picture bounds the skeleton by an energy-only quantity except at ties, and that quantity is not enough: where it is large, the carry of §122 does the work. In the rotation variable the peer finds the same criterion one level up (§147, pending). The generic certificate has residue polynomial `(s + 1)^N` in `s = t⁴`, all components present at the content depth: a flat folded spectrum. The `λ = 20` family of §148 is a spectrum with two holes, `s(s + 1)⁵`.
+
+**Raised cosine and the root split** `[P]` / `[D]`. A raised-cosine pulse is Nyquist because its roll-off is odd about the Nyquist frequency (`cos² + sin² = 1`), and the root-raised-cosine splits it between two matched filters. Here the certificate is the even channel of `Z = q₂·σ(q₁)` (§25), the output of the matched pair sampled at the decision instant. The full pulse is exact: `N(Z) = N(q₁)N(q₂)`, and the Pell product's norm is exactly `2^{4N}` (§137), the power-complementary (paraunitary) condition `|H(z)|² + |H(−z)|² = const` of a two-channel filter bank with the polyphase split `f = f_e(x²) + x f_o(x²)` (§18). The 2-adic roll-off has a gap: a norm-one rotation has sine depth `n − 4` or above `n`, never in between (§91). Each root carries ISI (accidents) while the matched product carries none.
+
+**Shannon–Hartley** `[D]`. `C = B log₂(1 + S/N)`. With `B = n/2` bins and, at the prize prime, a per-bin resolution of `log₂ p` bits (accidents are fair darts at rate `1/p`, §128), the certificate channel carries `(n/2) log₂ p` bits. The counting half of the prize (configurations × accident rate below one) is a capacity-type budget. The prize itself asks for proximity gaps up to the list-decoding capacity `1 − ρ` of Reed–Solomon codes, the coding-theoretic Shannon limit.
+
+**Synthesis** `[D]`. The prize is a critically sampled reconstruction problem read 2-adically.
+- The floor is the perfectly localised Haar spectrum (no Balian–Low).
+- The envelope is exact (the norm, Logan's no-common-zero hypothesis holding at the legs).
+- Accidents are ISI among tied cursors and close the eye only through even main cursors.
+- The ill-posed nodes are the interlaced confluent pairs, i.e. the full balls (Cheung–Marks, Donoho–Stark).
+- The counting is a capacity budget.
+
+What remains open is the size of the eye closure: (S) and (U) as before, now localised at the octagons. The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
