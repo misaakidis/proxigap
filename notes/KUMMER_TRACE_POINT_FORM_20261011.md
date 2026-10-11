@@ -612,7 +612,7 @@ Neither is proved here. (S-univ) involves only universal objects and is the natu
 
 # Addendum 4: the fold in Frobenius halves, and the square-wave law for seven points
 
-*Harness `experiments/o026qe_fold_halves.py` (about 1 min); sections 18–23. The model is that of addenda 2–3: `x = 1 + π` over `F₂[[π]]`, `T = x + 1/x`, all
+*Harness `experiments/o026qe_fold_halves.py` (about 2 min); sections 18–24. The model is that of addenda 2–3: `x = 1 + π` over `F₂[[π]]`, `T = x + 1/x`, all
 orders are `T`-orders, `y(j) = Box_{1+4j}`, `S = s_{4321}(y)`, skeleton `= ord S − e_min`, `W` = the largest 2- or 4-sum order (§16). New notation:
 `C_m = Box_{2m+1}` (with `C_{−1−m} = C_m`), `D_m = x^m + x^{−m}`, `S_m = D_m/T` (the sine), `parent(j) = j/2` for even `j` and `(−1−j)/2` for odd `j`,
 `φ(m) = x^m/(1 + x^m)`, and `θ = x·d/dx`. The results come from three lines of attack run in parallel on a scratch workbench: the generic order
@@ -846,15 +846,62 @@ A five-point committee, by contrast, has to contain only `max(0, k − (N−5))`
 
 That is the counterexample.
 
-**The cherry floor `[C]`.** Call a pair a cherry when its smallest enclosing 2-adic ball holds no other point. Let `κ(K)` be the number of
-cherries, `t = κ(K) − (|K| − r)/2`, and `e*(K, r)` the least energy of an `r`-subset containing at least `t` cherries. The conjecture is
+**The cherry floor.** Call a pair a *cherry* when its smallest enclosing 2-adic ball holds no other point. Distinct cherries are disjoint, and a
+point `w` outside cherry `i` has `c(w, p_i) = c(w, p_i')`.
+- Let `κ` be the number of cherries and `t = κ − (|K| − r)/2`.
+- For an `r`-subset `B`, a cherry is *full* if both its points are in `B`, and *half-open* if exactly one point `u_i` is. Let
+  `γ_i(B) = max_{w∈B, w≠u_i} c(u_i, w)`, which is `< 2^{b_i}` by the cherry property.
+- Define the two floors
+  - `ẽ(K, r) = min_B [e(B) + Σ_{i half-open in B}(2^{b_i} − γ_i(B))]`;
+  - `e*(K, r) = min{e(B) : B holds at least t full cherries}`.
 
-> `e*(K, r) ≤ ord σ_r(K) ≤ e*(K, r) + W(K) − 1`.
+**Theorem 24.2 (lower half, every `|K|` and `r` with `|K| − r` even) `[P]`.** `ord σ_r(K) ≥ ẽ(K, r) ≥ e*(K, r)`.
 
-- No failures: `σ₅` at `N = 7` (900 configurations), `N = 9` (1200, including 250 adversarial four-pair sets) and `N = 11` (150); the facet sums
-  `σ_{n−2}` for `n = 5, …, 9`; every `σ_r` with `|K| − r` even for `|K| = 8, 9, 10`.
-- At `N = 7`, `e* ≥ e_min`, so the plain law implies the upper half; the lower half is new information at every `N`.
-- The lower half is a restriction-ideal statement; its tropical form for several simultaneous openings is not proved.
+*Proof.*
+1. *Types.* Group the `r`-subsets by type: the full cherries `F`, the half-open cherries `H`, and the remaining points. By the cherry property,
+   all `2^{|H|}` subsets of one type have the same energy and the same `γ_i`.
+2. *Finite differences.* Write `y_{p_i'} = y_{p_i} + δ_i`. The sum of `V(B)` over a type is `∏_F δ_i` times a multiple finite difference
+   `Δ_H V(B)`. Expand every chord at `u_i` as (base chord) `+ ε_iδ_i` and sum over `ε ∈ {0,1}^H`. In characteristic 2 only the terms with at
+   least one `δ_i` for every `i ∈ H` survive.
+3. Each such term replaces a chord at `u_i`, of order `≤ γ_i`, by `δ_i`, of order `2^{b_i}`. A chord between two half-open points can supply
+   only one of the two openings. So the type sum has order `≥ e(B) + Σ_H (2^{b_i} − γ_i)`, which gives the first inequality.
+4. *Restriction ideal.* A subset leaves out `|K| − r` points, so `2|F| + |H| ≥ 2t`.
+5. *Swap.*
+   - If `|F| < t`, there are at least two half-open cherries.
+   - Take a closest half-open pair `(u_i, u_j)`, oriented so that `deg_B u_i + γ_i ≤ deg_B u_j + γ_j`, and put `B' = B − u_j + p_i`, the partner of
+     `u_i`.
+   - Then `e(B') = e(B) + 2^{b_i} + deg u_i − deg u_j − c(u_i, u_j)`, and `γ_j ≤ 2^{b_j − 1}`, so `ẽ(B') − ẽ(B) ≤ −c(u_i, u_j) < 0`.
+   - No other `γ_k` drops: by the isosceles property of the 2-adic distance, `u_j` is no other half-open point's unique closest point.
+6. Each swap completes a cherry and keeps `2|F| + |H| ≥ 2t`. Iterating ends at a subset with `t` full cherries, whose `ẽ ≥ e ≥ e*`. ∎
+
+This is the twin and Klein mechanism of §§20–22 made uniform. The committees that hold one point of a cherry cancel in finite differences, and
+each cancellation costs the cherry's opening less the point's closest chord.
+
+**Upper half `[T]`.** `ord σ_r ≤ ẽ + W − 1` (hence `≤ e* + W − 1`) on all scratch samples, with no failures:
+- `σ₅` at `N = 7, 9, 11`;
+- facet sums `σ_{n−2}` for `n = 5, …, 9`;
+- every `σ_r` with `|K| − r` even for `|K| = 8, 9, 10`;
+- planted four-cherry nine-point sets.
+
+The floor `ẽ` is attained exactly on 344/400 seven-point and 724/950 nine-point sets, against 136 and 187 for `e_min`. Per-instance halves
+certificates (type decomposition plus exact `θ`-logs) prove the upper half on 99 of the 160 nine-point violators of the plain law. The other 61
+all have four cherries with tied cherry-closed committees; they need one more contraction level, a five-point problem on the cherry bases.
+
+At seven points the plain law is the stronger statement: `e* > e_min` on 264 of 400 deep sets.
+
+**What it gives in ticks `[T]`** (maxima over tree shapes at level `n`, confirmed on the engine; assuming, as in framework §94, that the
+skeleton depends only on the shape).
+
+| | `n = 64` | `n = 128` | `n = 256` | closed form |
+|---|---|---|---|---|
+| `N = 7`, true max skeleton | 44 | 92 | 188 | `3n/4 − 4` |
+| `N = 9`, true max skeleton | 72 | 152 | 312 | `5n/4 − 8` |
+| `N = 9`, cherry-law bound | 84 | 180 | 372 | `3n/2 − 12` |
+
+- The nine-point maxima are two full octagons plus a single, e.g. `(0, 1, 3, 4, 7, 8, 11, 12, 15)`.
+- At 64 this matches framework §173 (`72 = 9n/8`).
+- At 256 the maximum, `312`, exceeds the `19n/16 = 304` of the §103 dilation family.
+- All of these are below the excess target `2n − 16` of framework §§146–173.
 
 **Tools proved for the `N − 2 → N` step `[P]`** (twins scratch, numerically checked).
 - *Three-term identity* `σ_r(J)·σ_{r+2}(J∖xy) = σ_{r+2}(J)·σ_r(J∖xy) + (y_x + y_y)·σ_{r+1}(J∖x)·σ_{r+1}(J∖y)`. Proof: Desnanot–Jacobi on the
@@ -872,6 +919,7 @@ The two-half shape of §23 holds at `N = 5` (1500/1500) and `N = 7` (1000/1000) 
   - the generic-order theorem: skeleton `≤ W − 1` on every GP configuration;
   - the twin-product identity, the certificates C1 and C\*r, and Theorem 22.2 for non-accidental configurations.
 - *New `[M]`:* the two-half shape of the law at `N = 5, 7` (§23).
-- *New `[T]`/`[P]`:* the square-wave law fails at `N = 9` (explicit counterexamples), and the restriction ideal (Lemma 24.1) explains why seven is the last good case; the cherry floor (§24) is the conjectured uniform replacement `[C]`.
+- *New `[T]`/`[P]`:* the square-wave law fails at `N = 9` (explicit counterexamples), and the restriction ideal (Lemma 24.1) explains why seven is the last good case.
+- *New `[P]`:* the lower half of the cherry floor for every `|K|` and `r` (Theorem 24.2). The upper half `ord σ_r ≤ ẽ + W − 1` is `[T]` on all samples and is the uniform-in-`N` statement that remains.
 - *Not proved here:* the square-wave law on non-GP accidental seven-point configurations (a computer-assisted fold-certificate proof is under
   independent verification and will be recorded with its status), uniformity in `N`, (S), (U). **The prize is not proved.**
