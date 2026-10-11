@@ -8033,5 +8033,32 @@ With these, L4 gives the theorem for every `N` and every level. The parity law o
 a statement about one quad (two quarter-turn pairs and their singles), or about rounds of ties between such quads. Uniformity in `N` would
 follow from a birth bound independent of `N`; the nine-point data at `64` are below the seven-point ones. The prize is not proved.
 
+## 179. The carry-free octave law: the fold halves the quarter-turn twist, so the excess drops by at most half a turn under each fold `[P]` / `[T]` / `[D]` harness `o026mi`
+
+**Where this sits.** Obligation (O) of the proof chain (§178): the octave rule in the safe form. §§174, 177 reduced it to a criterion (`c < n/2`). This section replaces the criterion by an exact law, with no exception classes, in the carry-free model.
+
+**The two halves** (§177). With the Pell collapse `q₁ = e₁e_{N−1} + e_N`, `q₂ = e₃e_{N−1} + e₂e_N` in the cosine alphabet and `D = Σ_c x̄_c ∂/∂η_c`, put
+`A = q₂·Dq₁`,  `B = q₁·Dq₂`,
+the two product-rule halves of `D(q₁q₂)`. Then `F(X) = I^N (A + I²·B)` exactly, with `I = i = 1 + π^{n/2}`.
+
+**The fold halves the twist** `[P]` (claim 2). At the squared configuration, `η ↦ η²` and `x̄ ↦ x̄²` (characteristic `2`). Every polynomial `P` over `F₂` has `P(η²) = P(η)²`, and the derivative at the squared configuration is
+`Σ_c x̄_c² (∂P/∂η_c)(η²) = (Σ_c x̄_c ∂P/∂η_c(η))² = (DP)²`.
+So `A` and `B` are squared, while `I` is not (the quarter-turn constant is the same element at both levels), and `A² + I²B² = (A + I·B)²`:
+**`F(X²) = I^N (A + I·B)²`.**
+The folded certificate is the square of the certificate with half the quarter-turn twist: folding replaces `i²` by `i`.
+
+**The octave law** `[P]` (claim 3). Let `δ = ord(A + B) − ord(B)` be the product-rule cancellation (the halves always tie, §177). Since `ord(I − 1) = n/2` and `ord(I² − 1) = n`, in own units (the floors of `X` and `X²` agree, §168):
+**`excess(X) − excess(X²) = min(δ, n) − min(δ, n/2)`**,
+off the two ties `δ = n/2` and `δ = n`. Hence:
+- `0 ≤ excess(X) − excess(X²) ≤ n/2`: **the fold can hide at most half a turn of excess**;
+- the excess is conserved exactly when `δ < n/2`;
+- at `δ = n/2` the folded certificate can be deeper, and at `δ = n` the certificate itself can be deeper than one turn beyond its halves.
+
+**Exact on 480 configurations** `[T]` (claim 4). Random seven-point configurations with lifts at `64`, `128`, `256`: both identities and the drop formula hold on every one, and no tie was met. The excess is conserved on `119/150`, `235/250`, `79/80`. The largest drop is `32`, `64`, `14`. The bound `n/2` is attained at `128`.
+
+**What this gives** `[D]`. In the carry-free model the safe octave rule holds without exception classes: each fold hides at most `n/2`, so along a fold chain the hidden excess sums to at most `n/2 + n/4 + … < n`, one turn. Together with the peer's propagation (§166), this bounds the carry-free excess of any configuration by its seed's excess plus one turn.
+
+The transfer to the true certificate is the remaining part of (O). It uses the carry-free model's exactness off equality (§165, `[T]`) and the explicit carry corrections at equality (§116's birth defect, `−8`, and the §166 transients, `≤ 24` at `128`, both within `n/2`). The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
