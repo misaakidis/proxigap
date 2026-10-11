@@ -7209,6 +7209,27 @@ is exactly what the fold erases. A proof of (U) for two-pair seeds is therefore 
 - So the lift part of a seed is a cascade of bits: the handedness of the two right angles switches the dependence on, and an eighth-turn
   alignment bit of the singles sets its size.
 
+**Addendum (the rotation zeros behind the bit, for the peer's §163)** `[T]`. Scratch `closeness128.py` applies the peer's Lagrange inversion
+(`o026km`) to all `184` lift-dependent orbits, for both handedness values (singles at lift `0`, one octagon point or pair point flipped).
+- *Non-octagon seeds* (`W = 72, 80`). `κ` is the same for both handedness values, and one unpaired zero moves while its partner stays at
+  closeness `8`:
+  - `W = 72`: `(40, 8) → (48, 8)` or `(56, 8)`;
+  - `W = 80`: `(32, 8) → (40, 8)` or `(56, 8)`.
+
+  The gap is the zero's change of closeness. The eighth-turn bit of the singles decides 1 byte versus 3 bytes at `W = 80` (1 versus 2 at
+  `W = 72`), so it is not "one byte per aligned digit".
+- *Octagon seeds, type A* (`112` two-pair and `8` three-pair orbits), the §163 mechanism. One handedness leaves a pair escaped (`κ = 104`,
+  `ρ = −8`, zeros `(0, −8 … −64)`). The other brings a zero to the configuration (`κ = 96`), either unpaired, `(c, 8)` with
+  `c ∈ {8, 16, 32, 40, 48}`, or as an equal pair `(12, 12), (16, 16), (20, 20)`. The gap equals the deep `ρ` (`8`–`48`), and the largest
+  closeness is `48`.
+- *Octagon seeds, type B* (`24` two-pair and `4` three-pair orbits, all with gap `8`), not the §163 mechanism. The shallow handedness is
+  generic (`κ = 96`, `ρ = 0`) and the deep one is *escaped* (`κ = 112`, `ρ = −8`): the bit switches the escape on, and the escaped
+  certificate is the deeper one.
+- Named rows:
+  - `(1, 5, 17, 33, 61, 65, 97)`: `(48, 8)` / `κ 96` against escaped / `κ 104`, excess `144 / 96`.
+  - `(1, 9, 17, 25, 33, 65, 97)`: generic against escaped / `κ 112`, `96 / 104`.
+  - `(1, 5, 9, 25, 29, 73, 89)`: `(32, 8)` against `(56, 8)`, `112 / 136`.
+
 ## 162. The lift law: a lift is a top-bit flip, the lift term vanishes off equality in the square-wave law, and at equality it is one parity bit of the top quad (the sign of its product) times a bounded jump `[P]` / `[T]` / `[C]` harness `o026ky`
 
 **Lifts in binary.** A lift `k ↦ k + n` flips the top bit of the exponent at level `2n` and multiplies the point by `x^n = −1`. In the carry-free model it is `x^k ↦ x^k(1 + π^n)`, invisible below one turn. That is why the skeleton (lemma (S)) is lift-blind and the lift term `u = excess − skeleton` (lemma (U)) lives one Witt level higher. Lifting all points at once changes nothing: `G(ix) = −G(x)` (§147) gives `G(−x) = G(x)`. So only the `64` lift patterns modulo the global flip matter, and the Galois group preserves them (claim 1).

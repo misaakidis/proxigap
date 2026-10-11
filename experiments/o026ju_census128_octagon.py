@@ -32,7 +32,12 @@ Claims (table numbers are those of the scratch run; the harness re-checks named 
   (7) [T] The size of the one-bit gap is set by one more bit of the singles at the eighth-turn scale: at W = 80 (Galois-normalised pairs {1, 17}) it
           is 8 when the singles at 25 and 29 mod 32 agree in bit 5 and 24 when they differ (16 + 16 orbits); at W = 72 (pairs {1, 9}, singles
           {5, 37, x}) it is 8 for x = 21 mod 64 and 16 for x = 53 mod 64 (2 + 2).  Four named rows re-checked.
-Runtime: about 30 s.  The prize is not proved.
+  (8) [T] The rotation zeros behind the bit (section 150's Lagrange inversion on all 184 lift-dependent orbits, scratch closeness128.py):
+          non-octagon seeds keep kappa and move one unpaired zero by 1, 2 or 3 bytes ((32,8) -> (40,8) or (56,8) at W = 80); octagon seeds
+          of type A switch between an escaped pair (kappa 104, rho -8) and an approaching zero or equal pair (kappa 96, rho = gap, closeness
+          <= 48); octagon seeds of type B (28 orbits, gap 8) switch between generic (kappa 96, rho 0) and escaped (kappa 112, rho -8).
+          Three named rows re-checked.
+Runtime: about 40 s.  The prize is not proved.
 """
 import itertools
 import sys
@@ -96,4 +101,17 @@ if __name__ == "__main__":
                      ([1, 5, 9, 21, 37, 65, 73], {120, 128}), ([1, 5, 9, 37, 53, 65, 73], {120, 136})):
         assert {excess(C, cs, L) for L in range(128)} == vals, cs
     print(f"(7) the gap's size is an eighth-turn bit of the singles: 8 / 24 at W = 80, 8 / 16 at W = 72 [{time.time() - t0:.0f} s]")
+    from o026km_lagrange_pencil import pencil, newton
+
+    def zeros(cs, L):
+        ks = [c + n * ((L >> i) & 1) for i, c in enumerate(cs)]
+        co, Gs = pencil(C, ks)
+        mu = min(v for (s_, v) in co.values() if v is not None)
+        pts, roots = newton(C, ks, co)
+        E = min(energy(T, n) for T in itertools.combinations(cs, 5))
+        return C.val(Gs[1]) - (28 + n + E), mu - n - E, sorted((r for r in roots if r != 4), reverse=True)
+    assert zeros([1, 5, 17, 33, 61, 65, 97], 0) == (144, 96, [48, 8]) and zeros([1, 5, 17, 33, 61, 65, 97], 1) == (96, 104, [0, -24])
+    assert zeros([1, 9, 17, 25, 33, 65, 97], 0) == (96, 96, []) and zeros([1, 9, 17, 25, 33, 65, 97], 1) == (104, 112, [0, -16])
+    assert zeros([1, 5, 9, 25, 29, 73, 89], 0) == (112, 80, [32, 8]) and zeros([1, 5, 9, 25, 29, 73, 89], 4) == (136, 80, [56, 8])
+    print(f"(8) rotation zeros behind the bit: type A (escaped <-> (48,8)), type B (generic <-> escaped), W = 80 ((32,8) <-> (56,8)) [{time.time() - t0:.0f} s]")
     print(f"runtime {time.time() - t0:.0f} s. The prize is not proved.")
