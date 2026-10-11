@@ -704,6 +704,9 @@ each, compare three numbers:
 | **tree accident** | `6,480` (`82%`) | the tree's integer arithmetic: skeleton `=` first odd tier `=` excess | `8, 16, 24, 32` | `0` | every accident with `W ≤ 36`; `W = 40` below equality; `16` octagon sets |
 | **digit accident** | `1,376` (`18%`) | counts stay even up to a deep tier (`32` to `96`), but the skeleton is `32, 36` or `44` | `32 … 112` | `0 … 68` | exactly the top quads: all `512` `W = 40` equality sets and `864` of the `880` octagon sets |
 
+`[X]` (M13): the phrase "cut short by the second digit of the cross units" below is a misreading. Per §164 the top-quad skeleton is fixed by an exact
+characteristic-`2` parallelogram identity of boxcar widths, with no carry; the variable part of a digit accident is the lift part `u`, a bitmask (M13).
+
 - *Tree accidents.* A cancellation born at the leaves (two interchangeable siblings, `1 ⊕ 1 = 0`) climbs to the first tier where the number of
   cheapest committees is odd, and stops there. It is computed by counting on the tile tree, needs no digit of any certificate, and does not
   depend on the lifts. Examples: the pair-free sets (born between sibling tiles, excess `16`); one-pair sets (`8` or `16`); two-pair sets
