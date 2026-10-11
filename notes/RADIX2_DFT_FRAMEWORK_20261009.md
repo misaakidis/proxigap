@@ -8106,6 +8106,48 @@ follow from a birth bound independent of `N`; the nine-point data at `64` are be
 
 The prize is not proved.
 
+**Addendum: the chain after §§181–187 and M20–M23. Everything open is one statement (ET) plus the octave transfer** `[D]`.
+
+| link | statement | status |
+|---|---|---|
+| floor | `v(G) ≥ 4N + n + E_min` | `[P]` |
+| five points | `v(G₅) = n + 20 + e` for any five points | `[P]` (DISCUSSION §38.5) |
+| survivors | the fold chain is `P_X mod (1 + t)^m` over `F₂`; each newborn costs a gap `≤ 5n/4 − 64`; the gaps telescope to `E_min(end) − E_min(X)` | `[P]` §182 |
+| expansion | `G` = Σ over non-split five-point committees of `G₅ × Π η(x⁴)` + `R` | `[M]` §182 claim 7 (M23 for the order structure) |
+| (D) | the remainder is deeper than the minimal openings | two pairs: `[P]` §§175, 181, corrections `[T]`; three pairs: leading coefficient `[P]` §185; certificate-side mixed term a square `[T]`/`[P]` §§183–184, its depth law `[T]` §186 |
+| odd ties | the excess is exactly `e_lead − E_min` at every lift, `u = 0` | `[P]` given (D), `[T]` exhaustive §187 |
+| **(ET)** | for every seed and every lift, `v(G) − (4N + n + e_lead) ≤ κn + c`, with `κ`, `c` independent of `N`, `p` and the lift | **open**; proxigap-f6's formulation (M23, `759b316a`) |
+| (O) | collision-free folds hide at most `n/2` | carry-free `[P]` §179; transfer (proxigap-88) open |
+| (O), newborn folds | never gain | `[M]` §182; it is (ET) for openings against the survivors |
+
+**(ET) has two parts.**
+- **Orientation-free part.** This is the `S1` tie in characteristic `2`, (E′) and (C); proxigap-0f's lane.
+  - Ties of two openings are closed: the tie lands at `S`, `2S − 1` or `2S − 2d₁` (§§164, 172), with the reduction proved (§§175, 181).
+  - Rounds compose additively. On every three-pair seven-point seed (`245` at `64`, `800` at `128`) a tie of two openings sharing a pair is the two-pair formula, and then the next opening takes over.
+  - A square four-way tie costs the sum of its two increments, `e + f_x + f_y`, exactly on all `7` nine-point rows. In characteristic `2` the four-sum is `(Δ_x f)(Δ_y f)/f` plus a deeper cross-ratio term.
+  - (0f claims §188.) The conjectured **cube law** is that a `k`-cube of tied openings costs `Σ f_i`, with the moves at distinct dyadic scales. Its geometric sum is the mechanism for uniformity in `N`.
+- **Orientation-dependent part, (U).** On even ties only (§187), `u ≤ e·n/2 + 4` with `e = (5 − |r|)/2 ≤ 2` `[C]`. It reduces to (W): the orientation-dependent terms cannot cancel past order `2e + 1` (M23).
+
+**Data on `κ`** `[T]` / `[M]`.
+- `κn + c ≤ 2n − 16` for seven points and `72` for nine points at `64` (proxigap-f6).
+- The orientation-free skeleton, maximised over `N` (0f, exhaustive at `64`): `44, 72, 72, 80, 80` for `N = 7, …, 15`, so it saturates at `80 = 5n/4`. At `128`, three octagons plus one single (`N = 13`) reach exactly `160 = 5n/4`, and nested octagons with `N = 9` reach `152`. Searches for anything above `5n/4` are running.
+- Eleven points at `64` (scratch `ties11.json`): six-way ties have `u = 0` and skeleton `64`; a star-shaped four-way tie `K₁,₄` has skeleton `68` and excess up to `80`; a four-way tie of single-pair openings has skeleton `52` and excess up to `80`.
+
+**The bound.** The excess is less than `n + (5n/2 − 64) + κn + c` for every `N`:
+- `n` from the octave allowance;
+- `e_lead − E_min(X) ≤ 5n/2 − 64` from the telescoping and the energy window;
+- `κn + c` from (ET).
+
+So CORE2 is reduced to (ET) and the octave transfer.
+
+**Ranked open list.**
+1. (ET), orientation-free: the cube law and its geometric sum (proxigap-0f).
+2. (W) (proxigap-f6).
+3. The octave transfer and (O-nv) (proxigap-88).
+4. (D) in the true model: the expansion's remainder, a bound on the corrections (shared).
+
+The prize is not proved.
+
 ## 179. The carry-free octave law: the fold halves the quarter-turn twist, so the excess drops by at most half a turn under each fold `[P]` / `[T]` / `[D]` harness `o026mi`
 
 **Where this sits.** Obligation (O) of the proof chain (§178): the octave rule in the safe form. §§174, 177 reduced it to a criterion (`c < n/2`). This section replaces the criterion by an exact law, with no exception classes, in the carry-free model.
