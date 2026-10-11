@@ -24,7 +24,14 @@ Claims.
       the turn of the floor (G = 2H) and the antipodal holes.  Quarter to Nyquist: the sine carry 1 - i, the opened pairs and the orientation
       cap (W*) of half a turn.  Quarter: the Pell norm (4N) and the twist i^N.  Eighth turn: the butterfly itself, whose carry 2a^2 is the
       subject of the octave lemma (section 194).  Three rungs and three carries, the same for every N.
-Runtime: about 10 s.  The prize is not proved.
+  (6) [T] (W*) at two-pair seeds is a statement in F_2[[pi]].  In the twist-free model of section 194 (F0 = D(q1 q2) in F_2[[pi]] with the
+      true exponents and lifts, o026ne), the seed and its mixed term both transfer: v(G) = n + ord F0(S) and v(M) = n + ord M0 with M0 the XOR
+      of F0 over the four open/closed corners of the two pairs (the char-2 second difference; the double-closed corner is not zero there).
+      Exact on 300 random two-pair seeds at 64 (scratch char2W.py) and on all 16 lifts of the M22 maximum row at 128, where
+      ord F0(S) - ord M0 = 40 or 56 = the cancellation past M.  So the orientation cap (W*) of M25 is the carry-free inequality
+      ord F0(S) <= ord M0 + n/2 at an O-M tie: no 2-adic carries, the lift entering only as the factor 1 + pi^n on one point and the
+      quarter turn as 1 + pi^(n/2).  Re-checked here on 20 seeds at 64 and 4 lifts of the M22 row.
+Runtime: about 30 s.  The prize is not proved.
 """
 import random
 import sys
@@ -76,4 +83,30 @@ if __name__ == "__main__":
             assert C.val(C.sub(one, w)) == depth
         print(f"n = {n}: butterfly, Graeffe-Chebyshev ladder sqrt2 -> 0 -> -2 -> 2, v(Pell norm) = 4N, v(Nyquist sample) = 8N, "
               f"carries n/4, n/2, n, butterfly angle n/2 - 2 on 150 random configurations [{time.time() - t0:.0f} s]")
+    # (6) (W*) in F_2[[pi]]: the seed and its mixed term transfer to the twist-free model
+    import glob
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("ne", glob.glob(__file__.rsplit("/", 1)[0] + "/o026ne_*.py")[0])
+    ne = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(ne)
+    from o026mw_seed_mixed_transfer import split, seeds
+
+    def F0(ks):
+        q1, q2, Dq1, Dq2 = ne.pr.pieces(ks)
+        return ne.sw.clmul(q2, Dq1) ^ ne.sw.clmul(q1, Dq2)
+    rows = [(64, rs) for rs in seeds(64, random.Random(7), 20)]
+    rows += [(128, ([5, 37, 53], (1, (65 + 128 * (L & 1)) % 256), (9, (73 + 128 * (L >> 1 & 1)) % 256))) for L in range(4)]
+    gaps = []
+    for n, (r, pa, pb) in rows:
+        C = Cyc(n)
+        a, b = pa[0], pb[0]
+        ca, cb = (a + n) % (2 * n), (b + n) % (2 * n)
+        f = [F0(r + [a, x, b, y]) for x in (pa[1], ca) for y in (pb[1], cb)]
+        M0 = f[0] ^ f[1] ^ f[2] ^ f[3]
+        G, Oa, Ob, M = split(C, r, pa, pb)
+        assert C.val(G) == n + ne.sw.order(f[0]) and C.val(M) == n + ne.sw.order(M0)
+        if n == 128:
+            gaps.append(ne.sw.order(f[0]) - ne.sw.order(M0))
+    assert set(gaps) <= {40, 56} and gaps
+    print(f"(6) v(G) = n + ord F0(S) and v(M) = n + ord(XOR of F0 over the corners) on 20 seeds at 64 and 4 lifts at 128 (gaps {sorted(set(gaps))}) [{time.time() - t0:.0f} s]")
     print(f"runtime {time.time() - t0:.0f} s. The prize is not proved.")

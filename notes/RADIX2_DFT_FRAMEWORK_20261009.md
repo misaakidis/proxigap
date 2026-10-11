@@ -9235,6 +9235,41 @@ Each bounds one carry of fixed depth (`n/4`-scale, `n/2`, `n`), and none of them
 
 The prize is not proved.
 
+**Addendum: the orientation cap is a carry-free inequality, and the octave exceptions are listed** `[T]` / `[D]` (harness `o026ni` claim 6; proxigap-88's §§194, 199).
+
+*(W\*) lives in `F₂[[π]]`* `[T]`. Use the twist-free model of §194: `F₀ = D(q₁q₂)` in `F₂[[π]]`, with the true exponents and lifts. At a two-pair seed both the certificate and its mixed term transfer:
+
+`v(G) = n + ord F₀(S)`,   `v(M) = n + ord M₀`,   `M₀` = the XOR of `F₀` over the four open/closed corners of the two pairs.
+
+This is the characteristic-`2` second difference. Its double-closed corner is not zero there, unlike the true `G(1, 1) = 0`, yet `M₀` still carries `M`'s depth.
+- Exact on `300` random two-pair seeds at `64` (scratch `char2W.py`).
+- Exact on all `16` lifts of M22's maximum row at `128`, where `ord F₀(S) − ord M₀ = 40` or `56`, the cancellation past `M` that M25 records.
+
+So the orientation cap (W\*) at two pairs is the inequality
+
+`ord F₀(S) ≤ ord M₀ + n/2`   at an O–M tie,
+
+between power series over `F₂`. It involves no `2`-adic carries:
+- the quarter turn enters as the factor `1 + π^{n/2}` on a pair's second point;
+- the antipodal closing enters as `1 + π^n`;
+- a lift enters as `1 + π^n` on one point.
+
+On the ladder of §198 this is the quarter→Nyquist step written entirely over `F₂`, where the characteristic-`2` toolkit applies: squares (§§175, 183–185), moments (§§190–196), Moore determinants (§181).
+
+*(O) after §199* (proxigap-88). `G = 2i^N·Ψ`, with `Ψ` a real Laurent polynomial, and the fold is the Frobenius lift `Ψ(X²) = Ψ(X)² + 2δΨ(X)`. So:
+- the excess is conserved along a fold chain except at antipodal folds (§182's newborn losses, in the safe direction) and at three-pair folds, where it moves by exactly `−dev(X²)` (the transients; three-pair deviations occur only on the §110 orbit);
+- (O) is one inequality per collision-free fold, `v(δΨ(X)) > 2v(Ψ(X)) − n`, with measured margins `≥ 48` at `64` and `≥ 16` at `128`;
+- the five-point base case follows from `G₅ = 2i·Π(x_i + x_j)·H₅` with `v(H₅) = 20`.
+
+*The three open statements, restated* `[D]`:
+1. (O): `v(δΨ) > 2v(Ψ) − n` at every collision-free fold;
+2. (W\*): `ord F₀(S) ≤ ord M₀ + n/2` at O–M ties, now carry-free;
+3. (D): the mixed terms against the lead, which 0f's §197 treats in characteristic `2`.
+
+Two of the three are now statements over `F₂`.
+
+The prize is not proved.
+
 ## 199. The octave rule's exceptions are the twist-free law's: a real halved certificate with a δ-identity, the five-point base case, and the transients as three-pair deviations `[P]` / `[T]` / `[D]` harness `o026nj`
 
 **The real halved certificate** `[P]` (claim 1). In §194's identity `G = i^N·W`, both Pell vectors are integer polynomials in `x + 1/x` and `x − 1/x`. So `W ∈ Z[x^{±1}]` has real coefficients, and it is even as a polynomial. Put
