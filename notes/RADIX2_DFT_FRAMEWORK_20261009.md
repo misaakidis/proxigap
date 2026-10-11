@@ -9098,5 +9098,61 @@ The prize is not proved.
 
 The prize is not proved.
 
+## 196. The moment formula is a theorem for one- and two-pair openings: every level set is one ball or two dipole balls, the cheapest two-pair ties are explicit products, and digit costs are injective on subsets, so every tie set lands at its unique cheapest odd moment `[P]` / `[T]` / `[D]` harness `o026ng`
+
+**Where this sits.** §190 (addendum, claims 5–6) gave the moment formula: a tie set `T` lands at `e + min{Σ_{s∈S} f_s : m_S(T) odd}`. It is exact given three inputs:
+- the cube law (now §§192–193, 195);
+- the shape of the level sets;
+- the uniqueness of the minimum, which was "never seen to fail".
+
+This section proves the last two for all levels. With it, the orientation-free part of (ET) holds for one- and two-pair openings in the square-wave model.
+
+**The picture** `[D]`. A position's energy is set by where it attaches to the binary tree of the singles. A binary tree has no equidistant triple, so the attachment points fall into four regions. Their energies are sums of distinct powers of two, so they never coincide. Only the two symmetric leaves of the closest pair share an energy, and they form the dipole. The costs of the digits are nearly powers of two, so every subset of digits has its own cost and nothing can cancel.
+
+**One-pair level sets** `[P]` (claim 1). Let `c₁, c₂` be the closest singles (closeness `α`) and `c₃` the third (closeness `β < α` to both). A position `x` lies in exactly one region, with sum of closenesses:
+
+| region | where | value |
+|---|---|---|
+| R4 | off the root, `cl = δ < β` to all | `3δ` |
+| R3 | near `c₃`, `cl(x, c₃) = γ > β` | `2β + γ` |
+| R2 | `cl(x, c₃) = β`, `cl(x, c₁) = cl(x, c₂) = ε < α` | `β + 2ε` |
+| R1 | near `c₁` or `c₂`, at `ζ > α` | `β + α + ζ` |
+
+No two regions or parameters share a value:
+- R3 = R2 needs `γ = 2ε − β`, which is not a power of two;
+- R2 = R1 needs `ζ = 2ε − α ≤ 0`;
+- R3 = R1 needs `β + γ = α + ζ`, impossible since two distinct powers of two have one binary sum;
+- R4 is `< 1.5β`, below the rest.
+
+So **every level set is one ball (R2, R3, R4) or two balls swapped by the dipole `c₁ ↔ c₂` (R1)**. The dipole move has valuation `log α`, below the ball digits. This is §190's observed shape, proved, and the R1 pair is §193's regime (ii) with `S = α`, `D′ = ζ` and `c₃` the third single.
+- A move by `d = α·odd` has the same polar part `ε_d^{−1} = π^{−α} + O(1)` as a move by `α`, so §193's increments apply to the translate.
+- `[T]`: all triples through `0` at `128`, `256` and `512` (scratch: also `1024`, `85 464` level sets).
+
+**Two-pair cheapest tie sets** `[P]` (claim 2). Write `c(x) = cl(0, x)`. Then `e(x, y) = 2c(x) + 2c(y) + 4cl(x, y)`, where `cl(x, y) = min(c(x), c(y))` if `c(x) ≠ c(y)`, and `≥ 2c` if they are equal. For a pair set with closeness classes `c_min < c′ < …`, the cheapest openings are exactly one of:
+- **(a)** `V_{c′} × V_{c_min}`, with value `2c′ + 6c_min`;
+- **(b)** the class `V_{c_min}` split at its first differing bit (closeness `cl_min`), with value `4c_min + 4cl_min`.
+
+Every other opening is strictly dearer, and (a) and (b) never tie, because `c′ = 2cl_min − c_min` is not a power of two. Both are complete bipartite, and each side is a ball. This proves §195 claim 4 for all levels, without the census.
+- `[T]`: all sets of `2–6` pairs at `128`, and `5000` random sets per size `2–8` at `256` (and at `512` in scratch `shapes.py`).
+
+**Injective costs** `[P]` (claim 3).
+- In a ball the digit costs are `f_low ∈ {S, 2S − 1, 2S − 2cl}` (`cl < S/2`) at the lowest digit and `S` above it (§§192, 195). Sums containing `f_low` are `≢ 0 mod 2S`, and sums without it are `≡ 0`; each kind is binary.
+- With a dipole the costs are `f_d ∈ {S_d, 2S_d − 1}`, then `f₁ ∈ {S₁, 2S₁ − 2S_d}` with `S₁ ≥ 4S_d`, then `S` above (§193). The four residues of `{0, f_d, f₁, f_d + f₁}` mod `2S₁` are distinct.
+- So **distinct digit subsets have distinct costs**, and the cheapest odd moment is unique. Expanding `Σ_{y∈T} φ(y)` multiplicatively, a term carrying mixed differences `K_U` has the moment of `S ∪ ⋃U` and order above that set's cost (§188 claim 2). Hence the moment formula is exact: **`Σ_T φ` has order `e + min{cost(S) : m_S(T) odd}`**.
+
+**The formula on actual openings** `[T]` (claim 4), at `128`:
+- **One-pair:** every subset of every level set of every triple through `0`, with the increments measured, `34 548` subsets in all. The minimum is unique and the order matches. The level sets are balls in the digits above the region's closeness, or two balls joined by the dipole translate.
+- **Two-pair:** `3000` random pair sets. The cheapest set is `A × B` and lands at `e + min_A + min_B`.
+
+**What this gives** `[D]`.
+- In the square-wave model the orientation-free lead of every even tie of minimal openings is explicit. For one or two pairs (one or three singles, every `N`) it is `e + (unique cheapest odd moment)`, which is `< n` for one-pair and `< 2n` for two-pair openings (§190 claim 3). The proofs are complete except for the near-pair corrections, which §192 sketched.
+- Zero-pair openings (five singles) have a single opening and no tie.
+- What remains of the depth bound past `3n/4`:
+  - **(D) in the weak form:** the mixed terms (openings beyond the minimal ones, §§175, 181, 185) must not cancel the lead exactly at its landing order. A mixed term shallower than the landing only lowers the depth. This is the open piece in the char-2 model; proxigap-88 is studying its ties (O–M ties, §189).
+  - **The orientation-dependent part (W)** (M23, §194).
+  - **The octave transfer** to the true model.
+
+The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
