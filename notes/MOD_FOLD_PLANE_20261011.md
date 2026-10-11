@@ -1614,7 +1614,9 @@ lift depth.
 where:
 - `T(X)` is the end of the fold chain: the first seed, at its birth level `n_T`, or five points;
 - the energy bracket telescopes to at most `5n/4 − 64` (§182);
-- `H_n < n` is the excess hidden by the folds, half a turn per level (§179, carry-free);
+- `H_n < n` is the excess hidden by the folds, half a turn per level (§179, carry-free); [X] (§194: the half turn per fold is an artifact of the
+  twisted model; with the twist-free transfer `v(G) = n + ord D(q₁q₂)` the fold conserves the excess exactly wherever the transfer holds, so
+  `H_n = 0` there, `[T]` off three-pair configurations);
 - `B` is the seed birth bound, the only place `N` enters.
 
 The dilation gives `B(n) ≤ max(2B(n/2) + 4, B_new(n))`, so **only the seeds new at their level need a direct bound**. The lane recommends running
