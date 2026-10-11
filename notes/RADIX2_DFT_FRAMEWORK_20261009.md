@@ -8539,6 +8539,76 @@ So the octave transfer of newborn folds, the seed lead, and the even ties are al
 
 The prize is not proved.
 
+## 189. The seed square in the true model: around the double diameter a seed is two openings plus a mixed term, and the mixed term has the depth of §184's char-2 square below half a turn `[P]` / `[T]` / `[D]` harness `o026mw`
+
+**Setting.** This is the picture of proxigap-f6's M23 and proxigap-56's §182 claim 7, made exact for seven points. A seed is `S = r ∪ {x_a, ix_a} ∪ {x_b, ix_b}`: three singles and two quarter-turn pairs, lifts allowed. Write the second point of each pair as `−u·x_a` and `−w·x_b`. Then `(u, w) = (1, 1)` is the double diameter, and the seed sits at a corner `u, w ∈ {i, −i}`. `h = 2 − η²` is the hole factor of §116. The **folded set** is the five-point set `{x_a, x_b} ∪ r`, each pair collapsed to one point. On it, `dl = ord(x_a − x_b) = 2^{v₂(k_a − k_b)}` is the pair chord, `d` is the five-point Pell depth of §186, and `E` is the sum of chord depths.
+
+**The exact split** `[P]` (claim 1). By §116 and `G₃ = 0`:
+- `G(u, 1) = −h_b²·G₅(r ∪ P_a)`;
+- `G(1, w) = −h_a²·G₅(r ∪ P_b)`;
+- `G(1, 1) = 0`.
+
+So **`G(S) = O_a + O_b + M`**, where `O_a`, `O_b` are these two true five-point certificates times hole factors, and `M` is the second difference of `G` in `(u, w)`, divisible by `(u − 1)(w − 1)`. The openings carry the first order of the opening of the exact zero; `M` carries everything mixed. Checked exactly on every seed: the double diameter is zero, and `v(O_a) = n + 28 + E(r ∪ P_a)` (the five-point lemma, plus `v(h²) = 8`).
+
+**The seed square transfers** `[T]` (claim 2).
+
+**`v(M) = 2n + 28 + 2·dl + 2d`.**
+
+Read it as one turn plus the depth of §184's square `δ²(x̄_a x̄_b η_aη_b)²(q₁⁽⁵⁾)²`, which is `2dl + 8 + 2(10 + d)`. The turn is the factor `2` of the certificate together with the two openings `u − 1`, `w − 1` of depth `n/2` each.
+- Exact on all `850` seeds with `d < n/2` among `1000` random seeds at `64`, and on all `200` random seeds at `128`.
+- The same value at all four corners of `101` seeds, so the mixed term is **lift-independent**.
+
+So the char-2 mixed term of §§183–184 *is* the true mixed term: at seeds the transfer of (O) holds with no carry correction, and the orientation does not touch it.
+
+**Where carries enter** `[T]`. `d ≥ n/2` happens only when the folded set holds a top quad (pairs at `n/4` crossing at `n/8`), where `d = 5n/8 − 4` is the sharp value of the five-point Pell law. There the true depth moves:
+- at `64`, by `−8`, `0`, `+8` for `dl = n/4, n/8, n/16`;
+- at `128`, by `−8` on a top quad with `dl = n/16`.
+
+A scratch run of `400` seeds at `128` found one exception below `n/2`. It is also a folded top quad, with `dl = n/4`, and its true mixed term is `24` deeper. Both rows are asserted. **Carries reach the seed square only on folded top quads**: the configurations where the square-wave law is sharp (§156) and lifts act (§162).
+
+**The mixed term caps the even tie** `[T]` (claim 3). Whenever `v(O_a + O_b) ≠ v(M)`:
+
+`v(G) = min(v(O_a + O_b), v(M))`.
+
+| level | dominated (unequal openings) | led by the openings' tie remainder | led by `M` | O–M tie (`G` deeper) |
+|---|---|---|---|---|
+| `64` (`1000` seeds) | `740` | `210` | `38` | `12` |
+| `128` (`200` seeds) | `157` | `41` | `0` | `2` |
+
+The cap `μ = v(M) − min(v(O_a), v(O_b))` is at most `n` at `64` and `n + 24` at `128`. The birth excess over the cheapest opening, orientation included, is at most `56` at `64` and `72` at `128`.
+
+**The cap is a five-point quantity** `[P]` (claim 4). A single `c` has the same chord to `x_a` and to `ix_a`, and `ord(x_a − ix_a) = n/2`. So
+- `E(r ∪ P_a) = E(r) + 2S_a + n/2`, with `S_a` the chord sum from the singles to `x_a`;
+- `E(folded) = E(r) + S_a + S_b + dl`;
+- the openings tie iff `S_a = S_b`.
+
+At an even tie, then,
+
+**`μ = n/2 + 3·dl + 2d − E(folded)`**,
+
+checked wherever claim 2 is exact.
+
+**The cap is linear** `[T]` (claim 5). Over the folded sets of even ties with `d < n/2`, the maximum of `μ` is:
+- `56` at `64` (all class sets);
+- `152` at `128` (`25,000` random sets);
+- `312` at `256` (`8,000` random sets).
+
+Scratch runs of `60,000` and `30,000` sets agree. So `μ ≤ 5n/4 − 8` for `n ≥ 128`, attained with the pair chord `dl = n/4`.
+
+**What it gives** `[D]`.
+- A seed's birth is an even tie of two true five-point certificates, capped by an explicit square: `excess over the cheapest opening ≤ min(τ, μ)`.
+  - `τ` is the openings' own tie: 0f's landings (§§175, 188), and 56's tie polynomial, `τ < n − 8` given the cube law (§190).
+  - `μ ≤ 5n/4 − 8` is the mixed cap, which needs no tie analysis at all.
+- The two bounds are independent. The cap is the safety net for deep even ties: the three exception rows named in §182 claim 7 are rows where `M` leads (`v(G) = v(M) = 220, 204, 220` against `v(O_a + O_b) = 244, 212, 236`).
+- The transfer of (O) at seven-point seeds is reduced to the folded top quads. Off them the char-2 square is exact in the true model, lift-independent, and given in closed form by §184.
+
+**Open.**
+- The O–M ties (`1.2%` at `64`, `1%` at `128`). There the openings' remainder meets the square and `G` goes one order deeper, to third order in the openings. This is where (O-nv) lives at seeds.
+- The carries on folded top quads (`±8`, `+24`).
+- A proof of `n/2 + 3dl + 2d − E(folded) ≤ 5n/4 − 8`. It is a statement about five points, i.e. the five-point Pell law of §186 weighed against the folded energy.
+
+The prize is not proved.
+
 ## 190. The tie polynomial: an even tie is resolved by the (1 + z)-adic order of its generating polynomial over F₂, the binary digits of the order are the moves of a cube, and the orientation-free tie depth is below n for every N `[P]` / `[T]` / `[D]` harness `o026mx`
 
 **Where this sits.** (ET) (§178 addendum) has an orientation-free part: how far the `S1` lead of an even tie cancels.
