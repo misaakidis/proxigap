@@ -1426,15 +1426,20 @@ that exact zero with each pair opened from a straight angle to a right angle.**
   at least `e` distinct `t_j`. So `G` vanishes to order `≥ e`.
 - Its order-`e` part is the signed sum over the `C(p, e)` minimal openings (§176). Each term is the five-point certificate of the singles and
   `e` opened pairs, weighted by the quarter-turn factors `η(x⁴)` of the closed pairs. A peer measured that the remainder is deeper than this
-  sum on `131` of `135` random seeds (§182 claim 7, `[M]`).
-- The skeleton is this order. The parity law of openings is its `F₂` count.
+  sum on `131` of `135` random seeds (§182 claim 7, `[M]`). (Review 3: exactly, a closed pair contributes `−η(x²)²`, which agrees with `η(x⁴)`
+  only mod `2`, and the true `G₅` of an opening adds order-`e + 1` terms; the identification holds modulo order `e + 1`.)
+- The skeleton is this order. [X] (review 3: an order is not a depth, which is order × `n/2` plus the coefficient's valuation, and a higher
+  order with a cheaper coefficient can lead; that the order-`e` part leads is (D), proved for two and three pairs, so this is `[P]` given (D).)
+  The parity law of openings is its `F₂` count.
 
 **A right angle is half a turn, and its orientation is the lift** `[P]` (claim 2).
 - At `u = −i` or `u = i` the opening is `t = −π + s_uπ²`, with `π = 1 − i` and `v(π) = n/2`.
 - Lifting one point of the pair turns the right angle over (§114: `{x, ix} ↦ {−x, ix}`), and that flips `s_u`.
 - The two orientations differ by `2i`, which has depth `n`, so they agree to first order in `π`. Hence the orientation enters one order
   above the leading part. This is why the lift part sits on top of the skeleton, and why lifts act only through the relative orientation of
-  the pairs (the handedness, §131, M18).
+  the pairs (the handedness, §131, M18). (Review 3: proved only in the weak form, the orientation-dependent part lies `n/2` below the
+  order-`e` lower bound, not below `v(G)`; on odd ties that bound is attained, which is §187's `u = 0`; on even ties the strong reading is
+  (W) itself. And "only through the handedness" also needs the singles to be inert, which is `[T]` once `fe ≥ 3n/4`.)
 - It also explains the alignment (M21): the shallow orientation lands one order up, plus the half-byte.
 
 **The octagon: Pythagoras and the folded eighth turn** `[P]` / `[D]` (claim 3).
@@ -1442,7 +1447,7 @@ that exact zero with each pair opened from a straight angle to a right angle.**
   triangle. The two minimal openings tie, and their difference is the rotation tie of M21: the five-point certificate compared with itself
   after an eighth turn of its pair.
 - At the diameter the five-point certificate sees the pair `{y, −y}` only through the folded point `Y = y²`, apart from a weight `y⁻⁷`. So an
-  eighth turn of the pair is a quarter turn of `Y`.
+  eighth turn of the pair is a quarter turn of `Y`. (Review 3: stated by lane L2, not proved here; `[D]`.)
 - Lane L2 derives the rotation tie as a parity count by levels `[D]`. It is a derivation in the first two cases for `n ≥ 64`, confirmed
   `60/60` at `64` and `30/30` at `128`, but not yet written out here:
   - at depth `n/4` the count is `1 + (number of singles at edge midpoints)`. If it is odd, the tie stops there: skeleton `8Q`;
@@ -1473,10 +1478,12 @@ that exact zero with each pair opened from a straight angle to a right angle.**
 - the inputs (T1)–(T4) and (R) of M21;
 - M21's `(p − 1)n/2 + 4` `[X]`.
 
-**The law, by derivation** `[C]`. The orientation enters at order `e + 1`, and the deep orientation can cancel only as far as the opened family
+**The law, by derivation** `[C]` (review 3: the count also assumes that whenever `u > 0` the shallow orientation sits at the order-`e + 1` level,
+which is M21's `[M]` observation; without it `u` could reach about `(e + 1)n/2`; and it concerns even ties only, since `u > 0` only on even ties
+of the minimal openings, §187). The orientation enters at order `e + 1`, and the deep orientation can cancel only as far as the opened family
 can follow the zero. If that room is `e` orders, the wall is at order `2e + 1`.
 - For two pairs the wall sits at order `3` (M21, at `64`).
-- On the orbit lane L3's three-variable expansion has the `u = 68` lifts cancelling through Hasse order `5`. Its remainders are not graded by
+- On the orbit lane L3's three-variable expansion has the `u = 68` lifts cancelling through Hasse order `5` (lane L3's phrase; with a wall at order `5` its meaning is unclear until the grading is fixed). Its remainders are not graded by
   `n/2` per Hasse order, though, so the right grading (`π`-adic in `t = −π + sπ²`) is still open.
 
 The count of orders gives
@@ -1489,9 +1496,9 @@ pairs: the order of the zero depends only on how many singles are left.
 | `e` | `N = 7` at `64` | `N = 7` at `128` | `N = 9` at `64` |
 |---|---|---|---|
 | `1` (`s = 3`) | max `u = 28` | max `u = 68 = n/2 + 4` (M22, a `W = 72` cousin) | max `u = 12` |
-| `2` (`s = 1`) | max `u = 68 = n + 4` (the orbit) | max `u = 36` (M21's sample) | max `u = 0` |
+| `2` (`s = 1`) | max `u = 68 = n + 4` (the orbit) | max `u = 36` (§131, exhaustive) | max `u = 0` |
 
-The `N = 9` column is a peer's exhaustive census (§182). The zero-pair transients of claim 4 (`u` up to `92` at `128`) are not seeds; the
+The `N = 9` column is a peer's exhaustive census (§§173, 187; [X] §182). (In §187 the letter `e` names the opening's energy, not this order.) The zero-pair transients of claim 4 (`u` up to `92` at `128`) are not seeds; the
 induction carries them.
 
 **The one lemma** `[C]`. **(W) The wall at the exact zero.** In the expansion of a seed around its exact zero, the terms that depend on the
@@ -1511,6 +1518,10 @@ orientations cannot cancel past order `2e + 1`.
    above it are the lift part.
 4. The octave rule, which carries everything across levels (§§177, 179).
 5. The bounded-order lemma (W) at the exact zero, uniformly in `N` and `n`. This is the true obstacle; (S) past `3n/4` and (U) are both this
-   one statement.
+   one statement. [X] (review 3: (W) bounds only the orientation-dependent terms; (S) past `3n/4` is the orientation-free part of an even tie,
+   (E′) and (C) of §178, about which (W) says nothing. The minimal common form is the even-tie bound in depth, (ET): for every seed and lift,
+   `v(G) − (4N + n + e_lead) ≤ κn + c` with `κ`, `c` independent of `N`, `p` and the lift (`e_lead` the energy of the leading opening, §187). (ET)
+   gives the bound `B(n)` and hence nonvanishing; (S) past `3n/4` is its orientation-free part and (W)/(U) its orientation-dependent part. The
+   data give `κn + c ≤ 2n − 16` for seven points and `72` for nine points at `64`.)
 
 The prize is not proved.

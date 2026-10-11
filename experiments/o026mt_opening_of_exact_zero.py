@@ -11,8 +11,9 @@ Claims.
   (1) [P] The exact zero and its order.  By section 116, G_N(x, -x, rest) = -h^2 G_(N-2)(rest), and G_m = 0 for odd m < 5 (no committee).
           Closing m pairs of a seed leaves G_(N-2m), so G vanishes iff at most e - 1 pairs stay open, e = (5 - s)/2: e = 1 with three singles,
           e = 2 with one single, for every N.  A polynomial in t_1..t_p that vanishes whenever at most e - 1 of the t_j are nonzero has only
-          monomials in at least e distinct t_j, so G vanishes to order >= e at the exact zero, and its order-e part is the signed sum over
-          the C(p, e) minimal openings (section 176's openings).  Checked: N = 7 with p = 2, 3 and N = 9 with p = 4 at 64 (zero iff <= e - 1 open).
+          monomials in at least e distinct t_j, so G vanishes to order >= e at the exact zero, and modulo order e + 1 its order-e part is the
+          signed sum over the C(p, e) minimal openings (section 176; a closed pair gives -eta(x^2)^2 = eta(x^4) mod 2).  That this part
+          leads is (D) (review 3).  Checked: N = 7 with p = 2, 3 and N = 9 with p = 4 at 64 (zero iff <= e - 1 open).
   (2) [P] Opening and orientation.  At u = -i, i the opening t = -pi + s_u pi^2 has depth n/2, and the two orientations differ by 2i, depth n:
           they agree to first order in pi, so the orientation (a lift of one pair point, section 114) first enters one order above the
           leading one.  Every committee holding both points of a pair carries its chord factor (1 - u) (G_5(y, -y u, r) vanishes at u = 1).
@@ -24,11 +25,11 @@ Claims.
           sets without a pair was a sample statement [X].  They are not seeds.
   (5) [T] The lift part by e (maxima of u = fe - skeleton over all lifts).  N = 7: e = 1 (p = 2): 28 at 64, 68 = n/2 + 4 at 128 (M22,
           exhaustive two-pair census; attained on the W = 72 cousin (1, 5, 9, 37, 53, 65, 73)); e = 2 (p = 3): 68 = n + 4 at 64 (the
-          section 110 orbit), 36 in the 128 sample of M21.  N = 9 at 64 (peer census, section 182): e = 1 (p = 3): 12; e = 2 (p = 4): 0.
+          section 110 orbit), 36 at 128 (section 131, exhaustive).  N = 9 at 64 (peer census, sections 173, 187): e = 1 (p = 3): 12; e = 2 (p = 4): 0.
           Named rows re-checked here: the orbit (68 at 64) and the W = 72 cousin (52 / 68 at 128).
-      [C] u <= e n/2 + 4 at a seed's birth: the deep orientation cancels at most e orders past the shallow one.  Since e <= 2 for every
+      [C] u <= e n/2 + 4 at a seed's birth, on even ties of the minimal openings (u = 0 on odd ties, section 187): the deep orientation cancels at most e orders past the shallow one.  Since e <= 2 for every
           seed of every N, this is lemma (U), u <= n + 4, uniformly in N.  It replaces M21's (p - 1) n/2 + 4 [X].
-Runtime: about 7 s.  The prize is not proved.
+Runtime: about 6 s.  The prize is not proved.
 """
 import collections
 import itertools
