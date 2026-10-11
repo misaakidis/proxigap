@@ -2027,3 +2027,73 @@ Open:
 - (T194²).
 
 The prize is not proved.
+
+---
+
+## M29. The binary state of a FRI, which error patterns fold away, and two-pair (W*) down to one cell `[P]` / `[T]` / `[D]` / `[C]` harness `o026np`
+
+*At the user's request: explore the binary state of building a FRI, in the language of M28. Also lane L5's first round on the open half of
+two-pair (W*), in the twist-free characteristic-`2` model of §194.*
+
+**A FRI in bits** `[P]` (claims 1–2). The repository's prover (`rust/crystalline/src/fri.rs`) folds a layer of length `m` by pairing `i` with
+`i + m/2` (the points `x`, `−x`) and setting `f′(x²) = f_e(x²) + γf_o(x²)`.
+- *Domain side.* The new index is `i mod m/2`: **the fold drops the top bit of every domain index**, which is exactly the fold of
+  configurations in M28. In bit-reversed order the fold partners are Merkle siblings, so the Merkle tree of a layer is its folding tree.
+- *Coefficient side.* `a′_j = a_{2j} + γa_{2j+1}`: **the fold consumes the low bit of every coefficient index.** After `r` folds the coefficients
+  are the multilinear extension `Σ_t a_t ∏_{i ∈ bits(t)} γ_i`, a bitmask product over the cube of coefficient bits. It has the same shape as the
+  fold basis `B_k = ∏_{i∈k}(1 − ζ^{2^i})` of M20. The two sides are the two halves of a radix-`2` FFT.
+- *Errors.* An error set has a fixed branching tree `v₂(i − j)`; each fold lowers the waterline and merges the pairs at the top depth. The error
+  fraction can only stay or grow, except at bad challenges. A merged class `{x, −x}` is erased by exactly one challenge,
+  `γ = −x(e(x) + e(−x))/(e(x) − e(−x))`, and a lone error at `x` only by `γ = −x`. A toy run over `F₂₅₇` (`32` points, degree `8`, five planted
+  errors) met one such accident: the second challenge equalled the bad challenge of a merged class, which vanished.
+
+**Which error patterns fold away** `[P]` / `[T]` (claim 3). This is the framework §14 view: the certificate asks whether a line of words
+`ρ₀ + γρ₁` (the FRI fold is one) can meet "codewords plus errors on a given point set".
+- *Two folds.* The error left in a class is `(1/4)Σ e(x)(1 + γ₁/x)(1 + γ₂/x²)`, one factor per fold level. A class with at least two positions
+  can be zeroed by tuning one value; a lone position `x` only on the lines `γ₁ = −x` or `γ₂ = −x²`.
+- *Hence* an error set can be erased completely by two folds, with tuned values, iff after merging **at most two lone positions** remain (and
+  they lie on one horizontal and one vertical line).
+- *The orbit's positions* `(1, 5, 9, 17, 97, 37, 49)` merge into three pairs and one lone point. Exactly `257 + 257 − 1 = 513` of the `66,049`
+  challenge pairs erase all seven errors, and an explicit seven-error word folds twice to `0`.
+- *A two-pair seed* `(9, 13, 29, 37, 45, 49, 61)` keeps three lone points, and no challenge pair erases it; a generic set likewise none.
+- With random error values nothing special happens: at most two or three classes are erased by one challenge pair, for every set tried.
+
+`[D]` In FRI language, then, the lane's accident configurations are error patterns whose positions merge pairwise under the folds until almost
+nothing is left alone: exactly the patterns a prover could hide behind a bad challenge. The tree and the waterline of M28 decide which patterns
+these are. How the certificate's nonvanishing enters the prize's proximity statement is the framework's (§14 and the main draft), not
+re-derived here.
+
+**Two-pair (W*), the opposite-handed half, down to one cell** (lane L5, in §194's twist-free model `F = D(q₁q₂)` over `F₂[[π]]`).
+- `[P]` Every model certificate is a square series (a chiral point is `(1 + π)` times a square, and `F` has even degree), so all depths are even.
+- `[P]` Doubled letters are invisible to `D`, so the double-closed corner is exactly `0` and the opening is `O_a = η_b⁴·F₅` exactly: §116 in
+  characteristic `2`.
+- `[P]` *Centred frame.* A pair `{mκ⁻¹, mκ}` with `κ = (1 + π)^{n/4}` enters only through `(Mw, M² + w², m̄w, w²)`, where `M = m + 1/m` and
+  `w = κ + κ⁻¹`. The mixed coefficient is exactly `M_a²M_b²(m_a + m_b)²/(m_a m_b)·q₁⁽⁵⁾(M_a, M_b, r)²`: §184's square with no approximation.
+- `[P]` *The four corners are a Galois grid.* The orientation is the choice `z ∈ {κ, κ⁻¹}`, the two roots of `z² + wz + 1`, and at the corners
+  `F = A + z_aB_a + z_bB_b + z_az_bC` exactly:
+  - the four corners XOR to `w²C`, which is purely mixed;
+  - the two deep corners sum to `w(B_a + B_b)`;
+  - condition (H) (equal depth of complementary corners) holds iff the zero of one line `α + zβ` stays farther from `κ` than `κ̄` does. This
+    is §200's Newton polygon in its smallest form.
+- `[P]` given (G2): a parity count at an opposite-handed O–M tie leaves two outcomes. Either the deep corners' sum sits at `ord M + n/2` or
+  shallower, which gives (W*). Or the intercept `Θ` ties `M` with the lift-digit term deeper.
+- **The gap is one cell**: column `ord M` of `Θ`, equivalently `M`'s own cell in the bit matrix. On the octagon `(9, 13, 29, 37, 45, 49, 61)` at
+  `64`, `M` sits at row `3`, column `28`, and `Θ`'s first `1` at row `3`, column `36`. So that bit is `0`, and the deep corner lands at column
+  `36`, the carry `011100 + 001000 = 100100` of M28. The bit is `[T]` `0` at every tie computed. (G2), `ord C = ord M` and (H) are `[T]`, not derived.
+- `[T]` The model equals the truth on all `7,168` lifted equality seeds at `64` and on `5,760` corners at `128`. Every opposite-handed O–M tie is in
+  the good case, going past `M` by `8` (octagons at `64`), `16` (octagons at `128`) or `56` (the `W = 72` cousins, against `n/2 = 64`).
+- Correction: `(9, 17, 41, 57, 73, 81, 105)` at `128`, used as an "octagon" row in lane checks, has three quarter-turn pairs and is not a
+  two-pair seed.
+
+**Status.** Proved:
+- the FRI fold's two binary sides;
+- the bad challenge of a merged class;
+- the classification of the error sets two folds can erase;
+- the characteristic-`2` structure of the two-pair corners.
+
+Open:
+- the one cell (`Θ`'s bit in `M`'s column) and the three `[T]` inputs, for the opposite-handed half of two-pair (W*);
+- three-pair (W*);
+- uniformity in `N`.
+
+The prize is not proved.
