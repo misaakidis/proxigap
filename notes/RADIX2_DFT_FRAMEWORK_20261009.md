@@ -7046,5 +7046,83 @@ This is the dilation law of §§103, 107 and 148 (skeleton `↦ 2·skeleton + {0
 
 The peer warns (§159) that the expansion is not perturbative at the top, because `D_j/T` is a unit for odd classes and `Q₀, Q₁` can differ from `H₀, H₁` by many orders. So a proof should work on `Q₀, Q₁` directly. The natural one is the Klein group of the top quad, which pairs the committees of `H₀` with those of `T H₂`. Together with the peer's lemmas (D1), (D2) for the parallelogram law, this would make (S) and its level induction one statement about the top quad. The prize is not proved.
 
+## 161. The accident replayed through the steps of the DFT: the staircase is one odd frequency against a Frobenius square, every folding stage of a seed sums to exactly zero, and the last butterfly leaves two committees whose difference is the whole accident `[P]` / `[T]` / `[D]` harness `o026le`
+
+**The question** (the user's): see how the accidents appear by replicating the steps of the DFT symbolically. `[D]`
+
+**Intuition.** Run the radix-2 FFT symbolically on both sides of the generalized Vandermonde that the committee sum is, in the square-wave model of §154 (characteristic `2`, where lemma (S) is decided below `3n/4`).
+- **Frequency side.** The staircase frequencies are `μ = (10, 8, 6, 4, 2, 1, 0)`. One butterfly separates the single odd frequency `1` from the even ones `2·(0, …, 5)`. The even part is the Frobenius square of a Vandermonde, and what is left is the *first odd bin of the squared Lagrange weights*, whose lower even bins vanish identically. So the committee sum is a high-pass signal read at the first frequency where it can be nonzero.
+- **Time side.** Here the stages are the bits of the class.
+  - Each stage multiplies a bare point by its square wave `1 + T^{2^b}`, or, for a cosine, adds the side cosine times the boxcar at the midpoint.
+  - Stop the FFT after `b + 1` stages. The points are then the classes mod `2^{b+1}`, and two classes that agree there coincide.
+  - In characteristic `2` a coincident pair drops out of the committee sum (the restriction rule of §154), and two coincident pairs kill it.
+  - A seed has two quarter-turn pairs, which agree in every bit but the last. So **its committee sum is exactly zero at every stage, and the whole accident is born in the last butterfly.** This is the characteristic-`2` form of "seeds are square roots of exact zeros" (§116).
+- **The last butterfly opens the two pairs.** By inclusion–exclusion, the response is three terms:
+  - the single committee made of the singles and pair `a`;
+  - the one made of the singles and pair `b`;
+  - a mixed term that contains both openings.
+
+  The mixed term is always deeper. So **the accident of a seed is the cancellation of two committees out of twenty-one** (three, for three pairs).
+- **On the octagon** the two pairs are siblings at the stage before: pair `b` is pair `a` moved by the eighth turn. The two committees have the same order, and their ratio is `1` to `2Q − 1` digits. That run of `2Q − 1` digits *is* the accident.
+
+**The stage butterflies** `[P]` (claim 1). With `j` the class and bit `b` of `j` equal to `0`:
+- bare points: `y_{j+2^b} = y_j·(1 + T^{2^b})`;
+- cosines: `y_{j+e} = y_j + D_e·Box_{4j+2e+1}`.
+
+The second is one line from `Box_w = (x^{(w+1)/2} + x^{−(w−1)/2})/(x + 1)`. The cross term of §159 is two such stages composed.
+
+**The frequency side** `[P]` (claim 2). `s_{4321}(z) = det[z_c^{μ_i}]/Vand(z)` (bialternant). For bare points `z_c = q^{j_c}` this is a ratio of two `7 × 7` minors of the matrix `[q^{jμ}]`: the class DFT matrix when `q` is a root of unity. In it the configuration chooses the rows and the staircase the columns. This is where §153's "the accidents live in the polygon's DFT minors" becomes literal. Expanding along the one odd column (Laplace), and using Frobenius in characteristic `2`:
+
+`S = Σ_c z_c·Vand(z_{≠c})² / Vand(z) = Vand(z)·Σ_c z_c/ω′(z_c)²`,   and   `Σ_c z_c^{2t}/ω′(z_c)² = (Σ_c z_c^t/ω′(z_c))² = 0`  for `t ≤ 5`.
+
+This is the Lagrange form of §154, now read as one decimation-in-frequency step.
+
+**The time side: folding stages** `[P]` (claim 3).
+- Over `F₂`, `s_δ(y, t, t) = s_δ(y)` for odd `N`. Committees containing both coincident points vanish, and those containing one of them cancel in pairs.
+- At the stage that reads the classes mod `2^{b+1}`, a configuration with two coincident pairs has committee sum `0`, and one with a single coincident pair has the Vandermonde of the other five.
+- Checked on the octagon sets at `64` and `128`, in both models: zero at every stage before the last.
+
+**The last butterfly** `[P]` (claim 4). Let the pairs be `P_a`, `P_b` (classes `c`, `c + 2^{m−1}`) and the singles `r`. Then
+
+`S = Vand(r ∪ P_a) + Vand(r ∪ P_b) + M`,   with `M` divisible by `h·k`, the product of the two top chords,
+
+because the response vanishes when either pair is closed. With three pairs and one single, `S = Σ_{a<b} Vand(r ∪ P_a ∪ P_b) + M` with `h₁h₂h₃ | M`.
+
+**The seed reduction** `[T]` (claim 5). The minimal openings decide: `ord(lead) < ord M`. This holds on every seed at level `64` (`1960` two-pair and `245` three-pair class sets through class `0`) and on `600` random seeds at `128` (`2313` in the scratch run `seeds128.py`). So **the skeleton of a seed is the order of a sum of two (or three) explicit committees**, each a product of ten chords.
+
+**The octagon** `[T]` (claim 6).
+- `T_a = Vand(r ∪ P_a)` and `T_b = Vand(r ∪ P_b)` each have order `e_min + Q`.
+- Their sum has order `e_min + 3Q − 1` for cosines and `≥ e_min + 3Q` for bare points. With `R = T_b/T_a`, the accident is `ord(1 + R) = 2Q − 1`.
+- A two-pair seed whose pairs are not siblings has no tie: on `(0, 1, 3, 6, 8, 9, 13)` the two openings sit at `4` and `10`.
+
+*In the peer's framing* (π-model, `η = X + X^{−1}`, octagon `{X, Xε, Xε², Xε³}` with `ε = x^{n/4}`):
+- `T_b(X) = T_a(Xε)`, so `1 + R = Σ_{r≥1} δ^r·∂^{(r)}T_a/T_a` with `δ = ε − 1`: the eighth-turn difference of one committee along the rotation of the octagon alone.
+- `[T]` on all `280` octagon seeds at `64` (scratch `hasse_oct.py`): the `r = 1` term always has π-order `4Q = ord δ`, so the log-derivative is a unit.
+  - On `168` seeds the `r = 2` term ties it at `4Q` and the two cancel to `8Q − 4` (`skT = 11`).
+  - On the other `112` the `r = 2` term sits at `6Q` and `ord(1 + R) = 4Q` (`skT = 8`).
+  - On the named rows the `r = 3` term sits at `8Q`.
+- So the deep octagon accident is **a tie between the first two Hasse terms of one committee along the eighth-turn rotation**, not a single log-derivative. It is the same tie as §158's `H₀` against `T·H₂`, seen before the dilation.
+
+**The replay, written out** `[T]` (the extremal class set `(0, 1, 2, 3, 4, 8, 12)` at level `64`, i.e. `k = (1, 5, 9, 13, 17, 33, 49)`):
+
+| stage | classes read mod | folded configuration | coincidences | committee sum |
+|---|---|---|---|---|
+| 0 | 2 | (0, 1, 0, 1, 0, 0, 0) | 5 | 0 |
+| 1 | 4 | (0, 1, 2, 3, 0, 0, 0) | 3 | 0 |
+| 2 | 8 | (0, 1, 2, 3, 4, 0, 4) | 2 pairs: `0 ≡ 8`, `4 ≡ 12` | 0 |
+| 3 | 16 | (0, 1, 2, 3, 4, 8, 12) | none | `T_a + T_b + M` |
+
+At the last stage `T_a = Vand(1, 2, 3, 0, 8)` and `T_b = Vand(1, 2, 3, 4, 12)`, both at `e_min + 4`. Their sum is at `e_min + 11` and `M` at `e_min + 16`. The cheapest committees are the four "square edges" `{1, 2, 3} ∪ {0, 4}, {4, 8}, {8, 12}, {12, 0}`. Their count `4` is even, so they cancel in the residue field. In the bare-point model expanded into square waves (one mask per chord), the count of committee-and-mask choices at each order is even (`4, 16, 40, 80, 132, …, 864`) up to the cross-term order `w = 12`, where it is `1093` (scratch `masks.py`).
+
+**What this gives for the proof** `[D]`.
+- On seeds, lemma (S) is now **a two-committee statement**: `ord(1 + T_b/T_a) ≤ 2Q − 1` (`T`-units) for the octagon, together with the reduction lemma `ord M > ord(T_a + T_b)`.
+- `T_a` and `T_b` are explicit products of ten chords, each a side cosine times a boxcar (§159). Their ratio is seven chords over seven chords (the three chords among the singles cancel), and `1 + R` is its eighth-turn difference.
+- This replaces the derivative bound `(D1)` and the no-tie lemma `(D2)` of §159 by a concrete target: the first two Hasse coefficients of a single committee along the octagon's rotation, and the mixed term.
+- Configurations with at most one quarter-turn pair are settled by §121, and the generic term `n/2 − 8` comes from the zero-ISI regime (§149).
+
+**Reading** `[D]`. The FFT never creates an accident by adding something: up to the last stage there is nothing at all, because the folded seed sums to zero. The last butterfly opens two pairs. Each opening alone is one committee, and the octagon makes those two committees mirror images under the previous butterfly. The accident is the difference between a committee and its own eighth-turn rotation: two square waves, the quarter-turn opening and the eighth-turn move, beating against each other, until the mirror's odd samples (§159) make them differ.
+
+The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
