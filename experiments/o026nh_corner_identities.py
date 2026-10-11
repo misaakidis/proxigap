@@ -1,4 +1,4 @@
-"""o026ng -- the corner identities of a seven-point seed: the lift digit never reaches the mixed term's main part, complementary corners
+"""o026nh -- the corner identities of a seven-point seed: the lift digit never reaches the mixed term's main part, complementary corners
 cancel every minimal opening exactly, and the naive tie lemma fails (mod + fold plane note MOD_FOLD_PLANE_20261011.md, section M27).
 
 Conventions of o026mw (split G = O_a + O_b + M), o026my (Delta_J, inclusion-exclusion over open pairs), o026mz ((W*) v(G) <= v(Delta_full) + n/2).

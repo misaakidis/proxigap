@@ -1831,7 +1831,7 @@ The prize is not proved.
 
 ---
 
-## M27. The corners of a seven-point seed: half of two-pair (W*) proved, the lift digit invisible to the mixed term's main part, an exact identity between complementary corners, and the naive tie lemma refuted `[P]` / `[T]` / `[C]` / `[X]` harness `o026ng`
+## M27. The corners of a seven-point seed: half of two-pair (W*) proved, the lift digit invisible to the mixed term's main part, an exact identity between complementary corners, and the naive tie lemma refuted `[P]` / `[T]` / `[C]` / `[X]` harness `o026nh` (first pushed as `o026ng`, a letter a peer had just taken)
 
 *Lanes L1–L3, rounds 6–8, with the peer's twist-free transfer (§194). The two-pair lemma (W*) is now half proved; the other half and the
 three-pair case are isolated.*
