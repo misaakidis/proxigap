@@ -10200,5 +10200,41 @@ the right angle. Hensel's peel gives `m` digit by digit from the Pell norms, and
 
 The prize is not proved.
 
+## 213. The square class belongs to the level: the depth of the cosine is conserved along the chain, Hensel makes the norm product a square wherever the turn is shorter than that depth, the seed level is where this first happens, and the accident is the extra root approximation there `[P]` / `[T]` / `[D]` harness `o026oa`
+
+*Continuation of §§211–212, reading the same integer exponent vectors one octave up.* `[D]`
+
+**Conservation of the angle** `[T]` (claim 1). For the orbit's sixteen sign patterns, the two five-point squares, the H counterexample and its
+excess-`72` cousin, the depth of the cosine read at `128` equals the carry-free angle `e_cf = j₀ − ord q̄₁ − ord q̃̄₂`, the same number at `64`
+and `128`, and the depth at `128` is the carry-free order on every set. This is §194's exact conservation in plane form: `v(G)` and the tie
+`v(q₁) + v(q̃₂)` are both Frobenius-stable, so the excess over the tie is one number along the chain, and every accident of level `64` has
+disappeared one octave up, the zeros on the `64`-circle lying inside the `128`-circle.
+
+**The square class is a property of the level** `[P]` / `[T]` (claim 2). Hensel's bound (§49) is `e_tie(n) ≤ n` unless `M̃` is a square in
+`Q₂(ζ_{n/2})`. The angle's depth is conserved down the chain while the turn halves, so **at every level `n < e_tie` in the tie case the norm
+product is forced to be a square**; a configuration is not "a square" or "a non-square", it becomes a square when it reaches the level whose
+turn is shorter than its angle. On every set here `M̃` is a square at `64` exactly when `e_tie ∈ {68, 76, 84} > 64`, and a non-square at `128`,
+where the same `e_tie` is below the turn. This is why §212's census found squares only on seeds: the seed level is the first level whose turn
+has shrunk below the angle, and the chain dies at the next fold.
+
+**The angle leaves its Lucas value only at the square level, in both directions** `[T]` (claim 3). At `64`, `e_tie = e_cf + acc` with
+`acc = v(G) − n − j₀`: `acc = 16, 16, 32, 24` on the four square sign patterns of the orbit (the lift accidents), `acc = −32, −24, −16, −16` on the four
+loss patterns (non-squares whose true angle is shallower than its Lucas value: the zeros beyond the circle of §200), `acc = 0` elsewhere and on
+every row at `128`. In the plane a positive `acc` is the near root's distance `2e_tie − n` exceeding its carry-free value `2e_cf − n` by `2·acc`:
+**a lift accident is the root approximation at the seed level going beyond its Lucas value, and it needs the square; a loss is the angle falling
+short of its Lucas value, and it happens only to non-squares.** Squares without an accident (the five-point sets, the H counterexample at `64`,
+the cousin) sit exactly at the Lucas value, near root `72 = 2·68 − 64`.
+
+**(W\*) in this language** `[D]` (claim 4). The orientation cap of the chain, `v(G) ≤ v(fully open piece) + n/2`, is here `|acc| ≤ n/2`: the near
+root is within `2e_cf` of the anti-certificate, and a loss is at most half a turn. The orbit attains `32 = n/2` in both directions. Measured on
+these sets, not derived.
+
+**What this gives the induction** `[D]`. The first turn now has a two-step description along the chain. Above the seed level the excess over the
+tie is the carry-free angle `e_cf`, a Lucas quantity (§211), conserved and below the turn, with `M̃` a non-square and Hensel's one-turn bound in
+force. At the seed level the turn has shrunk below `e_cf`, `M̃` is a square by necessity, and the only new digits are the root approximation
+`v(D − √M̃)` beyond its Lucas value, which is the accident. So the open base of the octave induction is one inequality at one level per
+configuration: **at the seed level, the anti-certificate approaches the Hensel root of the norm product by at most `n/2` beyond the carry-free
+angle.** The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
