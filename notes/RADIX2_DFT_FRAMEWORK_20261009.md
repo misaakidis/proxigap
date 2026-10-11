@@ -6905,5 +6905,68 @@ The product formula `|2|_∞·|2|₂·∏|2|_p = 1` is the bookkeeping. The fold
 So the whole quantitative content is how many binary digits a point of the `2`-adic fold circle can share with its missing right angle.
 `[D]` The prize is not proved.
 
+## 160. Fold time and the three exponentials: a root of unity is `e^{iπk/n}` at infinity, `(1 + π)^k` at `2` and `g^{k(p−1)/2n}` mod `p`; the angle's binary string is read from the top, from the bottom and not at all; and along fold time the product formula forces every chain to die `[P]` / `[T]` / `[M]` / `[D]` harness `o026kz`
+
+**The user's questions**: is time the number of folds, how do the angles plug in, and what is the relationship of mod `2`, mod the prime and
+mod infinity, the place that gives Euler's `e`? `[D]`
+
+**Intuition.**
+- *Time is the fold count.* One fold doubles every angle, `θ ↦ 2θ`. The trigonometric step is the double-angle formula:
+  `sin 2θ = 2 sin θ cos θ`, `cos 2θ = 2cos²θ − 1`, and in the fold plane `(c, s) ↦ (c² + ds², 2cs)` (§157).
+- Plugging in the angles means evaluating one trigonometric expression, the committee formula of §143 with the Pell factors, at the
+  configuration's angles `θ_i = πk_i/n`, and at fold time `j` at the angles `2^jθ_i`. Each place plugs them in with its own exponential:
+  - **at infinity** `ζ^k = e^{iπk/n}`, Euler's formula. The angle is a real number and its binary expansion is read from the top: the size
+    `|ζ^k − 1| = 2|sin(πk/2n)|` is set by the leading bits, and the fold forgets the top bit (the Bernoulli shift; `|2|_∞ = 2`, expanding);
+  - **at `2`** `ζ^k = (1 + π)^k = Σ_s C(k, s)π^s`, the binomial series with `π = ζ − 1`. This is the `2`-adic Euler formula: the exponent `k` is
+    the angle and the binomial series is the exponential. Mod `2` Lucas keeps exactly the `s ⊆ k`, the square waves of §§154, 156. The string
+    is read from the bottom: `v(ζ^k − 1) = 2^{v₂(k)}` is set by the lowest bit, and the fold appends a zero bit, doubling the depth (`|2|₂ = 1/2`,
+    contracting);
+  - **at the prize prime** `ζ^k = g^{k(p−1)/2n}` for a primitive root `g`, the discrete exponential. The string is not read at all: the fold is
+    squaring in `F_p^×`, a permutation of the odd part (`|2|_p = 1`), and there are no sizes, only zero or not zero.
+- *Euler's identity holds at all three*: `e^{iπ} = −1`, `(1 + π)^n = −1`, `g^{(p−1)/2} ≡ −1`.
+- *Euler's `e` itself.* The `2`-adic exponential converges only on `4Z₂`, and the `2`-adic logarithm kills every root of unity. So at `2` the
+  angle of a torsion point cannot be read through `log`; it has to be read through the exponent, which is why the binomial series (the Mahler
+  expansion) replaces `e`. In fold time the depth grows like `2^j = e^{j ln 2}`, and the product formula `|2|_∞·|2|₂ = e^{ln 2}·e^{−ln 2} = 1` is
+  where `e` and `2` meet.
+
+**Exact statements** `[P]` (claims 1, 2). The binomial identity `ζ^k = Σ_s C(k, s)π^s` holds in `Z[ζ]`. The three Euler identities hold, checked
+with `p = 257` at `n = 64`. And `v(ζ^k − 1) = 2^{v₂(k)}` with `v(ζ^{2k} − 1) = 2v(ζ^k − 1)` below one turn.
+
+**The relation of the three places is the product formula, read in fold time** `[T]` (claim 3). For the reduced certificate `H = G/2`, a
+nonzero algebraic integer,
+
+`log₂|N(H)|_∞ = v₂(N(H)) + Σ_{p odd} v_p(N(H))·log₂ p`:
+
+the archimedean size of the whole Galois orbit (mod infinity, Euclidean sines, Euler's `e`) equals the `2`-adic share (mod `2`, the depth)
+plus the odd primes (mod `p`, the prize prime among them, each accident there costing `log₂ p` bits). Run it along fold time:
+- **The `2`-adic share is conserved.** `V_j = v₂(N(H_j))` equals the own-level depth, which the octave rule keeps fixed.
+- **The archimedean budget halves.** The degree halves with each fold, while the average per conjugate stays bounded.
+
+On two level-`64` chains:
+
+| configuration | level `64` | level `32` | level `16` |
+|---|---|---|---|
+| `(21, 97, 41, 45, 49, 57, 125)` | `V = 108`, archimedean `452.66` (`7.07`/conjugate) | `V = 108`, archimedean `226.30` (`7.07`/conjugate) | death |
+| `(5, 13, 25, 97, 101, 53, 125)` | `V = 92`, archimedean `328.43` | `V = 92`, archimedean `124.70` | death |
+
+Three chains at `128` (scratch `foldtime.py`) conserve `V = 108, 92, 164` in the same way.
+
+**Every chain must die** `[P]` (claim 4). Since `|N(H_j)| ≥ 2^{V}` and `|N(H_j)|_∞ ≤ (sup|H|)^{n_j}`, the conserved share must fit in a budget that
+halves per fold: `V ≤ n_j·log₂ sup|H|` at every level the chain reaches. So every chain meets a seed (dies) by level `V/log₂ sup|H|`
+(`sup|G₇| ≈ 2^{28.6}`, §127). With the measured per-conjugate averages in place of the sup, the predicted death level matches the observed one on
+the samples (for the first chain `108/7.07 ≈ 15.3`, death at `16`). The Haar average of `log₂|G/2|` (the Mahler measure, the budget per conjugate
+of a generic orbit) is about `1.6` bits for five points and `4.5` for seven `[M]` (claim 5); chiral orbits sample cluster subtori and average more.
+
+**Reading** `[D]`. This is the geometric-series picture made exact. The archimedean side is a budget of `n + n/2 + n/4 + … = 2n` conjugate
+slots, Euclidean and equidistributed. The `2`-adic side is a conserved charge, the own-level depth, which per conjugate doubles each fold. The
+prize prime is a bystander that can only absorb whole factors of `log₂ p`.
+- The depth bound would follow from two facts: a bound on the archimedean average per conjugate along chiral orbits (a Mahler-measure
+  statement), and the fact that a chain lives down to its seed's birth level. That would be a linear bound with constant equal to the
+  per-conjugate average, about `4` to `11` bits at the levels measured. The conjectured constant is `2` per level in excess.
+- So the archimedean route by itself stays weaker than the truth. What it explains is *why* chains must die, and why only finitely many folds
+  separate any configuration from its seed.
+
+The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
