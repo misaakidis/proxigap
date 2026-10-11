@@ -33,7 +33,10 @@ Claims (each asserted below).
       x^(-m) = C_m + theta D_m: C is the real part, D the imaginary part, the norm C^2 + C D + D^2/T = 1 is the circle, multiplication is
       rotation, (C, D)(c, d) = (C c + D d/T, c D + d (C + D)); tangent difference tau(h) + tau(h') = D_(h-h')/(C_h C_h'), tangent
       addition tau(j+l) = (tau_j + tau_l + tau_j tau_l)/(1 + tau_j tau_l/T), tau = D/C.  (Asserted after clearing denominators.)
-Runtime: about 1 minute.  The prize is not proved.
+  (10) [T] Independent ties add: at seventeen points the cherry-floor law with W - 1 fails.  J = {0, 2, ..., 30} + {1} (two double quads
+      and a single) has e_C = e~ = 44, n0 = 16, W = 24 and ord sigma_5 = 68 = e_C + W.  The largest code weight of an even subset is 30
+      (the sixteen even classes), so ord sigma_5 <= e_C + W_even - 1 holds there.
+Runtime: about 2 minutes.  The prize is not proved.
 """
 import itertools
 import random
@@ -260,9 +263,16 @@ def part9(rnd):
         check("(9) tangent addition: D_(m+n) / C_(m+n) = num / den", same(mul(D(m + n), den), mul(C(m + n), num)))
 
 
+def part10():
+    J = sorted(list(range(0, 32, 2)) + [1])
+    o = tord(sigma(J, 5)); eC, n0 = H.closed_floor(J, 5); et, es, t = H.floors(J, 5); W = H.W_of(J)
+    check("(10) N = 17: ord sigma_5 = 68 = e_C + W (e_C = e~ = 44, n0 = 16, W = 24)", (o, eC, et, n0, W) == (68, 44, 44, 16, 24))
+    check("(10) the sixteen even classes have code weight 30 = W_even", H.w_code(list(range(0, 32, 2))) == 30 and o <= eC + 30 - 1)
+
+
 if __name__ == "__main__":
     t0 = time.time()
     rnd = random.Random(27)
-    part1(rnd); part2(rnd); part3(rnd); part4(rnd); part5(rnd); part6(rnd); part7(rnd); part8(rnd); part9(rnd)
+    part1(rnd); part2(rnd); part3(rnd); part4(rnd); part5(rnd); part6(rnd); part7(rnd); part8(rnd); part9(rnd); part10()
     for k in sorted(COUNT): print("%-110s %5d" % (k, COUNT[k]))
     print("ALL ASSERTS PASSED  %.0f s" % (time.time() - t0))

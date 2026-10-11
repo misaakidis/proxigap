@@ -613,7 +613,7 @@ Neither is proved here. (S-univ) involves only universal objects and is the natu
 # Addendum 4: the fold in Frobenius halves, and the square-wave law for seven points
 
 *Harnesses `experiments/o026qe_fold_halves.py` (about 2 min; sections 18–24), `experiments/o026qf_seven_point_law.py` (4 to 6 min;
-section 25), `experiments/o026qg_square_root_jets.py` (about 2 min; section 26) and `experiments/o026qh_nine_point_fold.py` (about 1 min;
+section 25), `experiments/o026qg_square_root_jets.py` (about 2 min; section 26) and `experiments/o026qh_nine_point_fold.py` (about 2 min;
 section 27). The model is that of addenda 2–3: `x = 1 + π` over `F₂[[π]]`, `T = x + 1/x`, all
 orders are `T`-orders, `y(j) = Box_{1+4j}`, `S = s_{4321}(y)`, skeleton `= ord S − e_min`, `W` = the largest 2- or 4-sum order (§16). New notation:
 `C_m = Box_{2m+1}` (with `C_{−1−m} = C_m`), `D_m = x^m + x^{−m}`, `S_m = D_m/T` (the sine), `parent(j) = j/2` for even `j` and `(−1−j)/2` for odd `j`,
@@ -1410,7 +1410,7 @@ The square root folds each point one level up. Splitting it along the trie makes
 
 ## 27. Nine points and the fold: dipoles, areas, and a tie lemma on the 2-adic tree `[P]` / `[T]`
 
-*Harness `experiments/o026qh_nine_point_fold.py` (about 1 min). This section works toward the upper half of the cherry floor (§24) at
+*Harness `experiments/o026qh_nine_point_fold.py` (about 2 min). This section works toward the upper half of the cherry floor (§24) at
 `N ≥ 9`. It leads with the geometric and binary picture; the numerics are sanity checks. The prize is not proved.*
 
 ### 27.0 The picture
@@ -1706,9 +1706,46 @@ exactly when that binomial is odd (Lucas). 810 of 810 checked.
 The pairing hypothesis holds on 1,429 of 1,430 census sets. The exception is a four-cherry cube, `{9, 10, 11, 12, 13, 15, 25, 27, 29, 30, 31}`.
 There the half-sums form an affine `F₂`-plane, so the first surviving order should be a Reed–Muller (Möbius) count, as in §16.
 
+### 27.5d Independent ties add: the tensor law, and the failure of `W − 1` at seventeen points `[P]` / `[T]` / `[X]`
+
+**The Klein cross-ratio `[P]`.** Take two separated complete quads (crossings `a₁, a₂`) and the cross-ratio `χ` of their four cherries. Then
+`ord(1 + χ) ≥ 2^{a₁+1} + 2^{a₂+1}`.
+
+*Proof.*
+1. The chord law splits `χ` exactly into a half-sum cube cross-ratio and a half-difference one. The latter is a `2^{κ+1}`-th Frobenius power.
+2. For a cube cross-ratio with step valuations `α_i < β_i`, write `1 + CR = N₂/(H(ZU₁)H(ZU₂))`, where `H` is the fourfold product over the
+   long steps.
+3. Grouping the sixteen terms of `N₂` by the elementary symmetric functions of the long steps puts every group at order
+   `≥ 2^{α₁+1} + 2^{α₂+1}`.
+
+This completes the Klein product law of §27.5 at every depth: the Klein sum has order exactly `e + ord s₁ + ord s₂`.
+
+**The tensor-tie law `[P]` (separated quads).** Let a minimal face be made of `k` independent binary choices, each choosing one cherry from
+one of `k` quads. The committee ratios are then multiplicative, `V(c)/V(0) = ∏ r_i^{c_i}·∏ χ_{ij}^{c_ic_j}`, with no triple terms. Let
+`ε_i` and `o_i = 2^{a_i+1} − 1` be the even and odd digits of the factors.
+- *(Excess adds.)* `ord(face) = e + Σ_i min(ε_i, o_i)`.
+- *(Parity.)* The face is odd-led iff `#{i : o_i < ε_i}` is odd.
+- *(First odd digit.)* It is `e + Σ ε_i + min_{|I| odd} Σ_{i∈I}(o_i − ε_i)`, present iff the minimum is attained an odd number of times.
+
+In binary, generic faces (`ε_i = 2^{a_i}`) give the sum of the crossing digits, plus a run of ones under the smallest. This is the fold
+agent's "excess adds" (§27.5b) in its general form.
+
+**`[X]` The cherry-floor law with `W − 1` fails at `N = 17`.**
+- `J = {0, 2, 4, …, 30} ∪ {1}` is two double quads plus a single, with `e_C = ẽ = 44`, `n₀ = 16` and `W = 24`.
+- Its face is a tensor of crossing digits `(3, 2, 3, 2)`, so the excess is `2^4 + 2^3 = 24`. Indeed `ord σ₅ = 68 = e_C + W`, one above the
+  bound. This was confirmed on two independent engines and on 20 fillings.
+- The upper half `[T]` of §24 is therefore refuted from seventeen points on. It held on every sample with `N ≤ 13`.
+- Independent ties add their crossing digits, so with enough of them the excess passes any single crossing pattern.
+
+**`[C]` Candidate repair.** Replace `W` by `W_even`, the largest code weight of an even sub-configuration: independent quads should add
+their crossing patterns inside the code weight of their union. In the example `W_even = w(the sixteen even classes) = 30`, and
+`68 ≤ 44 + 30 − 1`. This is being tested.
+
 ### 27.6 What remains for `N ≥ 9`
 
-The recursion is now: **facet law (jets) → condensation → excess adds → floors as iterated cherry deletions.** What it still needs:
+The recursion is now: **facet law (jets) → condensation → excess adds → floors as iterated cherry deletions.** Since independent ties add
+(§27.5d), the target for large `N` has to measure the excess by a code weight of an even set (`W_even`), not by a single crossing
+pattern. What it still needs:
 1. **A facet law for every `N`.** The tie value of the facet root `Δ(J)` of `N` points must be `≤ 2^{a+1} − 1`.
    - The seven-point jet proof is the case `N = 7`. All its ingredients except the tie classification are independent of `N`.
    - The general tie lemma (Lemma 27.2) should replace the three tie shapes.
@@ -1729,7 +1766,10 @@ The recursion is now: **facet law (jets) → condensation → excess adds → fl
 - the Klein-square shape and value bound;
 - the condensation identity, the recursive floor (Theorem 27.8), excess-adds and the odd-decided spectator ties;
 - the code-level bound `g ≤ e_C + W − 1` at nine points (Theorem 27.9) and the Klein product digit rule;
-- the characteristic-2 circle `x^{−m} = C_m + θD_m`, the node form, the mean value and variation lemmas, and the pair-tie theorem (§27.5c).
+- the characteristic-2 circle `x^{−m} = C_m + θD_m`, the node form, the mean value and variation lemmas, and the pair-tie theorem (§27.5c);
+- the Klein cross-ratio bound and the tensor-tie law (§27.5d).
+
+New `[X]`: the cherry-floor law with `W − 1` fails at seventeen points (§27.5d); the candidate repair uses `W_even` `[C]`.
 
 The nine-point upper half, uniformity in `N`, lemma (U) and the carries are open. **The prize is not proved.**
 
