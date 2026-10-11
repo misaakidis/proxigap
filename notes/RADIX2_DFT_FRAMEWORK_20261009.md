@@ -7836,5 +7836,51 @@ That is exactly the shape of the peer's exhaustive `128 → 64` census.
 
 **What remains** `[C]`. The twist bound as a theorem: the certificate's dependence on the quarter-turn constant is weak, its odd-in-`I` part deeper than `F(x, I)²` by more than the half-turn digit, unless two points differ by a quarter turn (`x′ = i·x`), i.e. unless a collision is one tick away. The mechanism to prove: `i` enters the certificate only through the sine alphabet, and it couples the two alphabets only when one point's cosine letter is `i` times another's sine letter, which is a quarter-turn pair. The prize is not proved.
 
+## 175. The two-pair reduction lemma: the mixed term is a perfect square times hk·δ² plus deeper corrections, so the two openings decide every two-pair seed `[P]` / `[T]` / `[D]` harness `o026me`
+
+**The question.** §161 reduced a two-pair seed to two committees, `S = T_a + T_b + M`, but assumed the *reduction lemma*: the mixed term `M` lies strictly deeper than `T_a + T_b`. §164 (octagon) and §172 (all offsets) rest on it. In the data, `M` is often made of two pieces that are each *shallower* than `T_a + T_b` and cancel each other. Why do they cancel, and why is the result always deeper? `[D]`
+
+**Intuition.** Open both pairs at once. To first order in the two pair chords `h` and `k`, the response is the mixed second derivative of the committee sum at the configuration where both pairs coincide.
+- In characteristic `2` that derivative is a **perfect square**, `δ²X²` (`δ = y_a + y_b`). Frobenius turns the sum of the two pieces into the square of their roots, `X = V_r + δΣ_c(y_a + y_c)(y_b + y_c)`.
+- So the apparent cancellation is a single square. Its depth is twice the depth of `X`, plus `4Q` from the two pair chords.
+- `X` is the singles' own Vandermonde plus `δ` times their "field at both pairs". It cannot be shallow enough to reach the openings, because the pair chords cost a full `4Q` and the openings sit at most `2Q + S − 1` above their own base.
+
+**The exact split** `[P]` (claim 1). Shift to `y_a = 0`. Let `c_i` be the chords from `a` to the singles, `P(z) = ∏(z + c_i)`, `A = zP`, `Δ_h f(z) = f(z) + f(z + h)`, and `e₁, e₂, e₃` the elementary symmetric functions of the `c_i`.
+- By §172 claim 1 the committees with three pair points cancel, so `M = G_cheap + G_full`.
+- The four cheapest committees: `G_cheap = V_r·[Δ_hA(0)·Δ_kP(δ) + Δ_hP(0)·Δ_kA(δ)]`.
+- The three committees with both pairs: `G_full = hk·δ(δ+h)(δ+k)(δ+h+k)·Σ_c(y_a+y_c)(y_a+y_c+h)(y_b+y_c)(y_b+y_c+k)`.
+- Here `V_r = e₃ + e₁e₂ = Vand(r)`, the singles' own Vandermonde, in characteristic `2`.
+- The `hk`-coefficient is `V_r·[e₃(δ² + e₂) + e₂(e₁δ² + e₃)] + δ⁴(Σ_c c(c + δ))² = δ²V_r² + δ⁴(Σ_c c(c+δ))²`, so
+
+`G(0,0) = δ²·X²`,   `X = V_r + δ·Σ_c (y_a + y_c)(y_b + y_c)`.
+
+All four statements are exact over `GF(2³¹)` on random field elements.
+
+**The lemma for equidistant seeds** `[P]` (claim 2). Let the singles sit at closeness `d₁ ≥ d₂ ≥ d₃ (≤ S/2)` from both pairs, with `σ = ord Σ_c(y_a+y_c)(y_b+y_c) ≥ 2d₃` and `e(r)` the singles' own energy.
+- `ord(T_a + T_b) = e(T_a) + f` with `f ≤ 2S − 1` (the two-pair formula), and `e(T_a) = e(r) + 2Σd + 2Q`.
+- The main term has order `4Q + 2S + 2·ord X`, and `ord X ≥ min(e(r), S + σ)`.
+- **If `e(r) ≤ S + σ`:** the margin is `≥ 2Q + 2S + e(r) − 2Σd − f ≥ 2Q + 2S − 2d₁ − d₂ − f ≥ 2Q − 3S/2 + 1 > 0`, by the ultrametric bound `e(r) ≥ d₂ + 2d₃`.
+- **If `e(r) > S + σ`:** three singles without a quarter-turn pair have `e(r) ≤ 2Q` (at most `{Q, Q/2, Q/2}`). Each pattern of `d`'s then gives margin `≥ 1`; for example, all three equal gives `4S − 2d − f ≥ S + 1`.
+- **Every correction term** (`h^ik^j` with `i + j ≥ 3` in `G_cheap`, or an `h` or `k` replacing a `δ` or a chord in `G_full`) carries an extra pair chord, and sits at least `Q + 1` deeper than `T_a + T_b`.
+
+Each inequality is checked on all `392` equidistant two-pair seeds through class `0` at `64` and all `14 392` at `128` (scratch `redproof.py`; the harness checks all of `64` and a sample at `128`). The minimum margins at `64` are `5` (first case), `3` (second case) and `9` (corrections).
+
+**The other two-pair seeds** `[T]` / `[D]` (claim 3).
+- When the opening energies are unequal, or the singles form a swapped pair, the same structure holds: the square term and the corrections both lie strictly deeper than `T_a + T_b`.
+- Checked on all `1568` such seeds at `64` and all `62 048` at `128` (scratch `redproof2.py`); the minimum margins are `4` and `10`.
+- The proof is the same with one more ultrametric fact: a single not equidistant from the two pairs sits at closeness `S` from one of them and `D > S` from the other. The inequalities stay positive in every pattern of `(d_a, d_b)` checked by hand, but are not yet written out in general.
+
+**What this gives** `[D]`.
+- With §164, **the octagon case of lemma (S) is a theorem at every level in the square-wave model.** All octagon seeds are equidistant. Their skeleton is `2Q`, `3Q − 1` or `3Q − 2d₁` exactly, so at most `3n/4 − 4`.
+- The two-pair formula of §172 now rests on a proved reduction for equidistant seeds, and on a checked one for the rest.
+- The remaining obligations for (S) in the square-wave model:
+  1. the reduction lemma for non-equidistant two-pair seeds, written out in general;
+  2. the three-pair reduction;
+  3. the newborn rule;
+  4. the swapped-pair cancellation.
+- The transfer to the true problem is §154 claim 1 below `3n/4`.
+
+The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
