@@ -1,4 +1,4 @@
-"""o026kx -- the certificate as a cyclic quartic Kummer trace (four holes) and, dually, as a sum over the N points with Cauchy weights
+"""o026qa -- the certificate as a cyclic quartic Kummer trace (four holes) and, dually, as a sum over the N points with Cauchy weights
 (note KUMMER_TRACE_POINT_FORM_20261011.md).
 
 Conventions of o026gi: x_j = zeta^k_j, zeta = zeta_2n, N odd, q = Pell coordinates of the cosine alphabet eta = x + 1/x, q~2 = q2 + (N - 1) q1,

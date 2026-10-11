@@ -1,7 +1,7 @@
 # The certificate as a quartic Kummer trace, and dually as a sum over the points `[P]` with a `[P]` harness
 
 *2026-10-11. My own note for this session, written symbolically: every statement tagged `[P]` is proved here by hand. The harness
-`experiments/o026kx_kummer_trace_point_form.py` re-checks every identity exactly. The polynomial identities are proved by evaluation on a grid
+`experiments/o026qa_kummer_trace_point_form.py` re-checks every identity exactly. The polynomial identities are proved by evaluation on a grid
 larger than the degree in each variable; the configuration identities are checked in `Z[ζ_{2n}]` at level `32` (`N = 5, 7`) and level `64` (`N = 5, 7, 9`), about 5 s.
 Conventions are those of `o026gi` and the framework note (`RADIX2_DFT_FRAMEWORK_20261009.md`). **The prize is not proved.***
 
@@ -251,3 +251,141 @@ What the new forms change is the shape of the obligation:
 **Status.** Three exact forms of the certificate are now on the table. The two new ones have bounded term count (four), or terms linear in the
 points (`N`), with explicit 2-adic units as weights. None of them proves (Core₂), lemma (S), lemma (U), uniformity in `N`, or the octave rule. The
 other open items of the scoreboard (O2–O6, (IB), the transfer to the prize prime) are untouched. **The prize is not proved.**
+
+---
+
+# Addendum (same day): committees inside the point form, a closed form and a binary proof of the five-point lemma, the certificate as one integer polynomial
+
+*Harness `experiments/o026qb_five_point_binary.py` (about 10 s). Notation: in the frame of the hole `h = ζ_8` every chiral point is
+`x_j = h·t·s^{a_j}`, with `t = ζ`, `s = t⁴ = ζ_{n/2}`, `k_j = n/4 + 1 + 4a_j`, and `A = Σa_j`. Admissible means the `a_j` are distinct mod `n/4`.
+**The prize is not proved.***
+
+## 6. The point window is an exact sum over committees `[P]`
+
+**Proposition 6.1 (subset expansion).** Let `K = N − 1`. Then
+
+> `m_j(X) = Σ_{|S|=4} m_j(j ∪ S) + (5 − N) Σ_{|T|=3} m_j(j ∪ T) + c_N Σ_{l≠j} m_j({j, l})`,  with `c_N = 1 − (N−2) + C(N−2, 2) − C(N−2, 3)`.
+
+Here `m_j(R)` denotes the window of the sub-configuration `R`, read at `x_j`.
+
+*Proof.* `3m_j/2 = (a² + b²)(ab − 3) − (bA + aB)` is a polynomial of degree at most 4 in the power sums of the relative points. So every monomial
+involves at most four of them, and the Möbius components `f(T)` vanish for `|T| ≥ 5`. Möbius inversion then gives
+`m_j(R) = Σ_{U ⊆ R, |U| ≤ 4} c_{K,|U|}·m_j(j ∪ U)`, with `c_{K,u} = Σ_{t=u}^{4} (−1)^{t−u} C(K − u, t − u)`. The terms with `|U| = 0` and `|U| = 2`
+drop out by the closed forms below. ∎
+
+**Closed forms** (grid identities; `r_l = x_l/x_j`):
+- one relative point: `3m/2 = −3(r⁴ + 1)/r²`;
+- two relative points: **`m ≡ 0`**, so `G_3 ≡ 0` already holds point by point;
+- four relative points (a five-point committee):
+
+  > `3m/2 = 3·∏_{l<l′}(r_l + r_{l′})·(r_1r_2r_3r_4 + 1)/(r_1r_2r_3r_4)²`.
+
+  This is a product of the six sum-chords among the other four points.
+- For seven points the window does not factor (its numerator is irreducible). The committee structure is additive, as in Proposition 6.1.
+
+## 7. Five points: a closed form, and a binary proof of the five-point lemma `[P]`
+
+**Theorem 7.1.** With `V = ∏_{a<b}(x_a + x_b)` and `F(z) = ∏(z − x_j)`:
+
+> `2G_5 = −i·V·X^{−4}·Σ_{h⁴=−1}(X − h)∏_{h′≠h}F(h′)`   and   **`G_5 = −2i·V·X^{−4}·N_a(ζ_{n/2})`**,
+
+where `N_a(s) = Σ s^{(A+1)e_0 + Σ_j e_ja_j + (e_0 + Σe_j)/4}`. The sum runs over `e_0 ∈ {0, 1}` and `e_1, …, e_5 ∈ {0, 1, 2, 3}` with
+`e_0 + Σe_j ≡ 0 (mod 4)`. That is 512 monomials, each with coefficient 1.
+
+*Proof.*
+1. *Point form.* Theorem 3 with the product window gives
+   `ω_jm_j = 2V·(x_j⁴ − 1)(X + x_j⁵)/(x_j(x_j⁴ + 1)X²F′(x_j))`.
+   So `y₀ = (2V/X²)·Σ_j φ(x_j)/F′(x_j)`, with `φ(z) = (z⁴ − 1)(X + z⁵)/(z(z⁴ + 1))`.
+2. *Residues.* The residues of `φ/F` at `0` and `∞` are `+1` and `−1`, and cancel. At a hole `h` the residue is `(X − h)/(2F(h))`. Hence
+   `y₀ = −(V/X²)Σ_h (X − h)/F(h)`. Insert this into `G = −((−i)^5/2)ΠX^{−2}y₀`, using `Π = ∏_h F(h)`.
+3. *The trace.* The hole sum is `Tr_{K/k}(z)` for `z = (X − h)/F(h)`. In the hole frame,
+   `z = (1 + ts^{A+1})/∏_j(1 − ts^{a_j})`.
+4. *Clear the denominators.* `1/(1 − tβ) = (1 + tβ + t²β² + t³β³)/(1 − sβ⁴)`, and `1 − s^{4a_j+1} = 1 + x_j⁴`. So `Π·z` is the polynomial
+   `(1 + ts^{A+1})∏_j(1 + tβ_j + t²β_j² + t³β_j³)`, with `β_j = s^{a_j}`. Its trace is `4` times its `t⁰`-part, which is `N_a(s)`. ∎
+
+**Corollary 7.2 (the five-point lemma, binary proof).** `v(G_5) = n + 20 + E`, where `E = v(V) = Σ_{a<b} 2^{v₂(k_a − k_b)}`.
+
+*Proof.* By Theorem 7.1, `v(G_5) = n + E + v(N_a(ζ_{n/2}))`, so we must show `v(N_a(ζ_{n/2})) = 20`.
+
+*Step 1: pass to characteristic 2.* `N_a(ζ_{n/2}) ∈ O_k`, and `O_k/2 ≅ F_2[s]/(1 + s)^{n/4}`. Below one turn, `v_K = 4·ord_{s=1}`. So it suffices to show
+that `N̄_a ∈ F_2[s]` vanishes to order exactly 5 at `s = 1`. This needs `n ≥ 32`.
+
+*Step 2: reduce to one unit.* In characteristic 2, `N̄_a = Π̄·[z̄]_0` inside `F_2(t)` with `t⁴ = s`. The factor `Π̄ = ∏(1 + s^{4a_j+1})` has order
+exactly 5, since each exponent is odd. So it suffices to show `ord_{s=1}[z̄]_0 = 0`.
+
+*Step 3: digits.* Put `π = 1 + t`, so `1 + s = π⁴`. Then `w = π⁴z̄` is a unit of `F_2[[π]]`, and `[w]_0 = (1 + s)[z̄]_0`. To eight digits:
+- `s^a = 1 + aπ⁴ + C(a, 2)π⁸`;
+- so `1 + ts^a = π(1 + a(π³ + π⁴) + C(a, 2)π⁷)` mod `π⁹`;
+- hence `w ≡ 1 + π³ + π⁴ + cπ⁶ + dπ⁷` mod `π⁸`, with `c = A + e₂(a)` and `d = C(A + 1, 2) + Σ_j C(a_j, 2)`.
+
+*Step 4: the carry identity.* `C(A, 2) = Σ_j C(a_j, 2) + e₂(a)` (the carries of the binary addition `A = Σa_j`). So `d ≡ c (mod 2)`, and
+`w ≡ 1 + π³ + π⁴ + c(π⁶ + π⁷)`.
+
+*Step 5: read the component.* In the basis `1, t, t², t³` over `F_2[s]`:
+- `[π^m]_0 = 1` for `m = 0, 3`;
+- `[π^m]_0 = 1 + s` for `m = 4, 6, 7`;
+- `[π^m]_0 ∈ (1 + s)²` for `m ≥ 8`.
+
+So `[w]_0 ≡ 1 + 1 + (1 + s) + c·0 = 1 + s` mod `(1 + s)²`. Hence `[z̄]_0` is a unit at `s = 1`, and the order of `N̄_a` is 5. ∎
+
+The repo already proves the five-point lemma (§38, §114) through the Pfaffian product. The new points are these:
+- the depth `20` is a statement about eight binary digits;
+- the configuration enters those digits only through the carry identity `C(A, 2) = ΣC(a_j, 2) + e₂(a)`, which holds identically;
+- all of the energy `E` sits in the sum-chord Vandermonde `V`.
+
+## 8. The certificate as one integer polynomial, and (Core₂) as cyclotomic non-divisibility `[P]`
+
+**Theorem 8.1.** For odd `N`, the Cayley product times `Π` is a polynomial: `Π·T = −∏_j(1 − ts^{a_j})²(1 + t²s^{2a_j})`. Hence
+
+> `G_N = ((−i)^N/2)·X^{−2}·Φ_a(ζ_{n/2})`,   `Φ_a(s) = [m(t)·∏_j(1 − ts^{a_j})²(1 + t²s^{2a_j})]_{t⁰}`.
+
+Here `[·]_{t⁰}` keeps the exponents of `t` divisible by 4 and replaces `t⁴` by `s`. The window is
+`m(t) = (2/3)[(v + 1)(u³ − U) + (u + 1)(v³ − V) + 3(uv − 1)(u + v + 2)]`, with `u = tα_1`, `v = t^{−1}α_{−1}`, `U = t³α_3`, `V = t^{−3}α_{−3}`, and
+`α_m = Σ_j s^{ma_j}`.
+
+*Proof.*
+1. `(x − h)/(x + h) = −(1 − ts^a)/(1 + ts^a)`, and `1/(1 + tβ) = (1 − tβ + t²β² − t³β³)/(1 − sβ⁴) = (1 − tβ)(1 + t²β²)/(1 − sβ⁴)`.
+2. `∏(1 − s^{4a_j+1}) = Π`.
+3. Insert into Theorem 1, whose trace is `4[·]_{t⁰}`. ∎
+
+**Corollary 8.2.** `(Core₂)` for a configuration `a` is equivalent to: the cyclotomic polynomial `s^{n/4} + 1` does not divide `Φ_a(s)` in
+`Z[s, s^{−1}]`. This is one explicit integer polynomial per configuration, in the twice-folded variable `s = t⁴`.
+
+**Proposition 8.3 (the turn expansion).** `(1 − tβ)²(1 + t²β²) = (1 + sβ⁴) − 2tβ(1 − tβ + t²β²)`. Hence
+
+> `Φ_a = Σ_{S ⊆ [N]} (−2)^{|S|}·∏_{j∉S}(1 + s^{4a_j+1})·[m·∏_{j∈S}(tβ_j − t²β_j² + t³β_j³)]_{t⁰}`.
+
+The `S = ∅` term is `Π·[m]_{t⁰} = 4Π(α_1α_{−1} − 1)` (Corollary 2.2).
+
+Since `v(G_N) = −n + v(Φ_a(ζ_{n/2}))`, the frontier reads `v(Φ_a) = 4N + 2n + 20 + E_min + excess`. That is more than two turns, so a proof for
+`N ≥ 7` must follow this expansion through the layers `|S| ≤ 2`, i.e. to Witt level 3. The five-point proof of §7 did not need this, because
+`V` carried the energy and the rest lived in characteristic 2.
+
+## 9. The committee expansion inside the point form `[P]` split / `[T]` depths
+
+Proposition 6.1 splits `y₀ = Σ_j ω_j m_j` exactly as `A5 + A4 + A2`, the parts coming from committees of five, four and two points. Each
+five-committee piece `Γ(Q; X) = Σ_{j∈Q} ω_j(X) m_j(Q)` has, by the residue theorem applied to `φ_Q·κ/F_Q`,
+
+> `Γ(Q; X) = ∏_{pairs ⊂ Q}(x + x′)·X_Q^{−2}·[−Σ_h (X_Q − h)κ(h)/F_Q(h) + 4Σ_{k∉Q} x_k κ′_k φ_Q(x_k)/F_Q(x_k)]`,
+
+with `κ(z) = ∏_{k∉Q}(x_k + z)/(x_k − z)` and `κ′_k` the same product without `k`. The first sum is the hole part and the second the outsider
+residues.
+
+**Measured `[T]`** (harness claim 6; four seven-point configurations at level 64):
+- the hole parts equal `Σ_Q κ₀(Q)y₀(Q)` to relative depth at least `n + 56`, where `κ₀ = ∏_{k∉Q}(x_k⁴ − 1)/(x_k⁴ + 1)`;
+- `y₀ = −Σ_Q κ₀(Q)y₀(Q)` to relative depth at least `n + 24`;
+- the outsider residues together with `A4` and `A2` equal `−2y₀` to the same depth.
+
+The second point is the committee expansion of framework §58, with its seven-point sign `(−1)^{(N−5)/2} = −1`, which in this form comes from
+the even-size committees with their coefficients `5 − N` and `c_N`. What remains open is the same as before: a proof that the even-size and
+outsider pieces combine to `−2y₀` (step (A) of §58), and then the even-tier bound (D), lemmas (S) and (U), and uniformity in `N`.
+
+**Status.**
+- *New `[P]`:*
+  - the subset expansion with the vanishing three-point window and the product five-point window;
+  - the five-point closed form `G_5 = −2iVX^{−4}N_a(ζ_{n/2})`;
+  - a binary proof of the five-point lemma by one carry identity;
+  - the certificate as one integer polynomial `Φ_a` in `s = ζ_{n/2}`, with (Core₂) as non-divisibility by `s^{n/4} + 1`, and its turn expansion;
+  - the exact committee split and residue formula.
+- *New `[T]`:* the depths in §9.
+- *Unchanged:* (Core₂) for `N ≥ 7`, (S), (U), uniformity in `N`, the octave rule, and the scoreboard items O2–O6. **The prize is not proved.**
