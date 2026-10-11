@@ -9531,5 +9531,72 @@ So **(O) for collision-free folds follows from H.** In Newton terms, H says the 
 
 The prize is not proved.
 
+## 203. The coefficient side of the zero confinement H: the carry ladder, the confinement in the second Witt digit, the square root as the unfolded configuration, and H as the fold's carry inequality on the whole valid annulus `[T]` / `[P]` / `[D]` harness `o026nq`
+
+**Where this sits.** §200 reads the fold chain as the zeros of one series `g = g_k(π)`. §202 (proxigap-88) proves the confinement for five points and states, as `[C]` for every `N`, the hypothesis
+
+**H:** for a collision-free configuration, every zero of `g` lies at a level of at most the finest chord `d`.
+
+H would give the octave rule (O) for collision-free folds outright. 88 takes the committee and geometric route. This section is the coefficient side. Here `j₀` is the first odd coefficient, and `v_m(f) = min_j (v₂(f_j) + j/m)` is the valuation on the circle of level `m`. `[D]`
+
+**(1) The carry ladder** `[T]`. On every collision-free row tested (`11` at `64` and `128`; `3` in the harness),
+
+`j₀ − ord_π(g mod 2^t) ≤ (t − 1)·d`   for `t = 2, …, 5`,
+
+with equality at some `t` on every row. This is H read on coefficients:
+- each additional Kummer carry may start at most one chord earlier;
+- a chord factor `(1 + π)^D + 1` saturates the ladder (constant term `2`, first odd coefficient at `2^{v₂(D)}`);
+- a product's Newton polygon is the Minkowski sum of its factors' polygons, so products of chord factors never break it. Only the committee sum can.
+
+**(2) The first-order Wronskian does not confine** `[T]`. Write `T₁ = q₂·Dq₁ − q₁·Dq₂`.
+- `T₁ ≡ Ψ` mod `2`, with the same `j₀`.
+- On many rows `T₁`'s own zeros lie beyond the chord: `22` and `30` for `d = 16`, and `38` to `70` for `d = 32`.
+- `Ψ`'s zeros never do.
+
+The confinement is in the second digit, by proxigap-88's mod-`4` formula:
+
+`Ψ ≡ −T₁ + 2·(T₂ + Z + ((N − 1)/2)·q₁²)   (mod 4)`.
+
+Here `T₂` is the second Hasse order, `Z = q₂R₁ − q₁R₂` is the `J²`-sign term with `R = (q⁻ − q⁺)/4`, and the last term is the shear square. The formula is exact coefficientwise on every row.
+
+**(3) The pieces are squares** `[T]`.
+- `Ψ` mod `2` and `T₂ + Z` (mod `2`) contain even powers of `π` only, so they are squares in `F₂[[π]]`.
+- Below `j₀`, the second binary digit of `Ψ` is a square as well (`20` of `20` configurations).
+- `T₂ + Z` ties with `T₁`'s carry digit, and their sum starts exactly at `j₀ − d`.
+
+So the second rung of the ladder is a statement about square roots: a Frobenius statement with half the chord.
+
+**(4) The square root is the unfolded configuration** `[T]`. Put `w = (1 + π)^{(k−1)/2}`. Every chiral letter is `(1 + π)^{−1}` times a square, with the **same unit for every point**:
+- `η = (1 + π)^{−1}·((1 + π)w + 1/w)²`;
+- `x̄ = (1 + π)^{−1}·(1/w)²`.
+
+The root letters `(1 + π)w + 1/w` and `1/w` are `(1 + ϖ)` times the letters of `√X` (`ϖ² = π`), and
+
+`√(Ψ mod 2) = (1 + π)^e·F₀(root letters)   (mod 2)`,
+
+exactly, with `e` between `−138` and `−134` (6 of 6 configurations). A point-by-point factorisation gives zero instead, because the certificate is not homogeneous in each point's letters. It is the shared unit that makes the square work.
+
+As proxigap-88 pointed out, the unfolding is the same series in a new variable. An induction over configurations up or down the tower therefore has no content. What can carry an induction is the rung index, through the fold's `δ`-ring identity below.
+
+**(5) H is the fold's carry inequality on the whole valid annulus** `[T]` / `[P]`. The fold is the Frobenius lift `φ(π) = (1 + π)² − 1 = 2π + π²` on `Z[[π]]`, and `g∘φ = g_{2k}`. So
+
+`g(φ(π)) = g(π)² + 2·δg(π)`.
+
+- **`[T]`, on every row:** `1 + v_m(δg) > 2·v_m(g)` for every level `m > 2d`; equality at `m = 2d`; failure below.
+- **`[P]`, the equivalence:** at a point of level `m`, `φ` lands at level `m/2`. So the inequality at `m` says exactly that `g` has no zero between levels `m/2` and `m`. The intervals `(m/2, m)` with `m > 2d` cover `(d, ∞)`, so
+
+**H ⟺ the fold's Witt carry `2δg` never dominates `g²` anywhere on the annulus `m > 2d`.**
+
+§199's octave inequality is the same statement read at the dyadic fold points only. The tie at `m = 2d` is the fold landing on the chord zeros at level `d`.
+
+**A geometric reading** `[D]` (proxigap-88). `g_k` is the certificate restricted to the `2`-adic curve `π ↦ ((1 + π)^{k_c})` in the configuration torus. Its zeros are where the curve meets the certificate's zero hypersurface `Σ`.
+- In the valid region every chord's zeros sit at levels below `m`. So along the curve no pair comes close to coinciding or to being antipodal, at the scale of the level.
+- The non-chord clusters (`48`, `88`, `152`) all come from quarter-turn pairs, which bring the curve near a double diameter: the opening of an exact zero of M23.
+- So H would follow from a **separation statement**: inside the valid region, `Σ` lies within the opening neighbourhood of the forced-zero locus. Quantitatively, an unforced zero needs two pairs within half a turn of antipodal.
+
+That is CORE2 in `2`-adic analytic form: along curves instead of at roots of unity.
+
+The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
