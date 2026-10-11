@@ -904,3 +904,59 @@ bounded relative to `n` as the tree grows; M5's towers show it grows linearly, `
 list at every level, which M10 and M3 support for the square class at `128`. `[C]`
 
 The prize is not proved.
+
+---
+
+## M16. The general binary rule: divisibility times angle, expanded by Lucas, gives the skeleton of every accident at every level tested; the lift part is the same rule one binary digit up `[T]` / `[P]` / `[D]` harness `o026lw`
+
+*The user's request: find the (binary?) divisibility and angle rule that gives the general rule for all accidents.*
+
+**The rule** `[T]`. Every chord of the committee sum factors into a *divisibility* part and an *angle* part (prosthaphaeresis, §125, M6):
+
+`η_a − η_b = (x_a − x_b)(1 − 1/(x_ax_b)) = ± x_b·(x^{k_a − k_b} − 1)·(x^{−(k_a + k_b)} − 1)`,
+
+- *divisibility:* the difference `k_a − k_b`, how many low digits the two points share (depth `2^{v₂(k_a − k_b)}`, the pair energy);
+- *angle:* the sum `k_a + k_b`, twice the pair's centre angle.
+
+Modulo `2`, `x = 1 + π` and Lucas's theorem expand every factor over binary digits: `(1 + π)^m = Σ_{j ⊆ m} π^j`, the sum over the sub-bitmasks `j` of `m`.
+
+*The rule:* write each committee `S` as `π^{E(S)}` times the product of its ten chord units, each unit being the Lucas expansion above with its
+lowest term divided out, and add over the committees. Then **the skeleton is the first power of `π` above the floor that is hit an odd number
+of times**: the least `m` for which the number of ways to choose, across a committee's ten pairs, one sub-bitmask of each pair's difference,
+one of its sum, and one of each point's exponent, adding up to `m`, is odd. It is computed with integers and carry-less products only, with no
+cyclotomic arithmetic.
+
+**Checks** `[T]` (claim 1; scratch `lucasrule.py`, `lucas128.py`).
+- Level `64`: the rule gives the skeleton of all `11,440` seven-class sets.
+- Level `128`: `100` of `100` sets (random sets, interlaced two-pair seeds and octagon sets), including skeleton `92 = 3n/4 − 4` on the dilated
+  octagon rows, the deepest seven-point family.
+
+This is the characteristic-`2` model of the peer lane (§§154, 164) written as a digit rule. Its window of validity is the one stated there,
+`3n/4` above the floor, which contains every skeleton observed.
+
+**Everything earlier is a special case** `[P]` (claim 2).
+- *Is there an accident?* At `π⁰` every cheapest committee contributes `1` (all units are `1 mod π`). So the leading coefficient is the number
+  of cheapest committees mod `2`, the root bit of M11 (the parity law).
+- *Tree accidents* (M12) are the cases where the first odd coefficient sits at an energy tier and only the lowest bit of every difference and
+  sum is used: pure divisibility.
+- *Top-quad skeletons* (`32, 36, 44` at level `64`) are the cases where higher sub-bitmasks of a difference or a sum supply the first odd
+  coefficient between tiers: divisibility plus angle. The peer's parallelogram identity (§164) is the bookkeeping of those sub-bitmasks for
+  the four chords of a top quad.
+
+**The rest of the excess** `[D]` (claim 3). The excess is skeleton plus the lift part `u`. In binary, `u` is the same construction one digit up:
+- binomials mod `4` (Granville, Davis–Webb: the second digit of `C(m, j)` reads two adjacent binary digits of `m`, §129) instead of mod `2`;
+- equivalently, the second digit of the Walsh coefficients (M14).
+
+At level `64` its instances are the bitmask and cascade rules of M13 and M15. A general mod-`4` digit rule for `u` is not derived here.
+
+**Reading** `[D]`.
+- *The general rule, in one sentence.* An accident's depth is the first binary position where the parity of a count of binary representations
+  fails to cancel. The representations are built from the sub-bitmasks of every pair's difference (divisibility) and every pair's sum (angle).
+  The second binary digit of the same counts sets the lift part.
+- *Why the depth is configurational and level-relative.* The rule uses only the binary digits of differences and sums of the exponents,
+  written relative to the clock `2n` (M15).
+- *What a proof of the core would need here.* A bound on the first odd coefficient of this binary convolution, uniform in `n` and `N`, together
+  with the same for its mod-`4` layer. The tree's count already bounds where the leading coefficient can vanish (M11). The unit digits move the
+  first odd coefficient by at most the depth of the highest sub-bitmask that can pair up, the `3n/4 − 4` of the octagon family.
+
+The prize is not proved.
