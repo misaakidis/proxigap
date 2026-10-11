@@ -1,0 +1,91 @@
+"""o026ju -- the level-128 seven-point census by Galois orbits, read through the octagon and the right angle (framework note section 131).
+
+Scratch run census128g.py of this session: all 105,183 Galois representatives at level 128 (necklaces of 32 beads with 7 set; every orbit
+is free because 7 is odd), seeds (>= 2 quarter-turn pairs) with all 128 lifts and the skeleton v(S1) - 20 - E_min, class sets with <= 1 pair
+at lift 0 plus 4 random lifts.  Conventions of o026gi; floor = 4N + n + E_min, content bound = excess < 2n - (floor mod n) (section 109).
+
+Claims (table numbers are those of the scratch run; the harness re-checks named rows).
+  (1) [T] Lemma (S) holds on every seed at 128 with 16 ticks to spare: the maximal skeleton is 92 = 3n/4 - 4, attained only with a full octagon
+          {c, c+32, c+64, c+96} (76 without one); with 44 = 3n/4 - 4 at 64 and the carry-free 188 = 3n/4 - 4 at 256 on the top ball (section 159)
+          this is the 3n/4 - 4 law at three levels.  Lemma (U) holds with room: max u = excess - skeleton is 68 (two-pair, no octagon), 52 (two
+          pairs with an octagon), 36 and 20 (three pairs).  Counts: 45,760 / 48,048 / 10,920 / 455 representatives with 0 / 1 / 2 / 3 pairs.
+  (2) [T] The content bound of section 109 fails at 128 exactly on 18 Galois orbits of two-pair seeds (576 class sets): 16 octagon orbits
+          (excess up to 144 = n + 16) and 2 orbits without an octagon whose pairs are offset by v2 = 3, (1,5,29,69,81,93,113) and
+          (1,5,9,37,53,65,73) (skeleton 68, excess 120 / 136).  No class set with <= 1 pair violates it on the sampled lifts.
+  (3) [T] By the square-wave order W_tree of section 156 (largest pair 2^b or complete quad 2^a + 2^b on the 2-adic tree) the maximal seed
+          skeleton is 56, 68, 76, 92 at W = 68, 72, 80, 96: exactly section 156's prediction.  Lift dependence is not confined to the top quads:
+          4 orbits at W = 72, 32 at W = 80 and 148 at W = 96.  By the offset of the two quarter-turn pairs the maximal skeleton is 56, 68, 76, 92
+          for v2(offset) = 2, 3, 4, 5: the depth grows with the interlacing (Cheung-Marks, section 149).
+  (4) [T] The right angle and the octagon in binary.  For every two-pair seed whose depth depends on the orientation word, the 128 lifts act
+          through ONE bit: the XOR of the four pair-orientation bits, i.e. whether the two quarter turns (right angles) of the seed turn the
+          same way or opposite ways.  40/40 two-pair octagon class sets at 64 (16 of them lift-independent) and 40/40 lift-dependent two-pair
+          seeds at 128 (26 octagon, 14 not); the singles' orientations never matter.  Which handedness is deep depends on the singles (12
+          same-handed and 12 opposite-handed deep at 64).  The fold sends each right angle to a straight angle (bit M-1 shifts into the
+          orientation bit) and pushes the handedness bit out of the word: it is the bit the fold erases at death.
+  (5) [P] Binary dictionary.  sigma = sigma_(1+n/2) adds n/2 to every chiral exponent (flips bit M-1: the quarter turn); sigma_8 = sigma_(1+n/4)
+          adds n/4 or 5n/4 (the top two-bit counter, with an orientation flip when k = 5 mod 8), sigma_8^2 = sigma on the fold plane, and
+          sigma_8(zeta_n) = i zeta_n = sqrt(-d): the octagon's counter step carries the fold plane's odd axis onto its missing right angle
+          (section 157).  The Galois lift pattern of sigma_8 is depth-neutral on all 7,040 octagon configurations at 64.
+  (6) [T] Octave-rule transients at 128: 4 zero-pair orbits change depth under lifts (sampled); two zero-pair class sets that are lifts of the level-64 orbit have excess 112 / 136 and 112 / 128
+          (64 lifts each), above the level-64 maximum 112, again a single-bit dependence (o026jt's "birth-level transients").
+Runtime: about 30 s.  The prize is not proved.
+"""
+import itertools
+import sys
+import time
+
+sys.path.insert(0, __file__.rsplit("/", 1)[0])
+from o026gi_coset_law import Cyc  # noqa: E402
+from o026ij_gram_skeleton import galois  # noqa: E402
+from o026kj_rotation_pencil import energy, skeleton  # noqa: E402
+
+
+def excess(C, cs, L):
+    n = C.n
+    ks = [c + n * ((L >> i) & 1) for i, c in enumerate(cs)]
+    return C.val(C.G(ks)) - (28 + n + min(energy(T, n) for T in itertools.combinations(cs, 5)))
+
+
+if __name__ == "__main__":
+    t0 = time.time()
+    n = 128
+    C = Cyc(n)
+    cs = [1, 5, 13, 17, 33, 65, 97]                         # a two-pair octagon content-bound violator
+    E = min(energy(T, n) for T in itertools.combinations(cs, 5))
+    fl = 28 + n + E
+    ex = excess(C, cs, 0)
+    assert (E, ex, skeleton(C, cs)) == (96, 136, 92) and ex >= 2 * n - fl % n
+    nb = {excess(C, [1, 5, 29, 69, 81, 93, 113], L) for L in range(0, 128, 3)}
+    assert nb == {120, 136} and skeleton(C, [1, 5, 29, 69, 81, 93, 113]) == 68
+    print(f"(1),(2) (1,5,13,17,33,65,97): E_min 96, excess 136 >= {2 * n - fl % n} (content bound fails), skeleton 92 = 3n/4 - 4 [{time.time() - t0:.0f} s]")
+    # (4) one bit: the relative handedness of the two quarter turns
+    for cs in ([1, 5, 13, 17, 33, 65, 97],):
+        S = set(cs)
+        ps = [c for c in cs if c < n // 2 and c + n // 2 in S]
+        idx = {c: i for i, c in enumerate(cs)}
+        o = [idx[ps[0]], idx[ps[0] + n // 2], idx[ps[1]], idx[ps[1] + n // 2]]
+        by = {}
+        for L in range(128):
+            par = sum((L >> i) & 1 for i in o) % 2
+            by.setdefault(par, set()).add(excess(C, cs, L))
+        assert all(len(v) == 1 for v in by.values()), by
+        print(f"(4) {cs}: excess by handedness parity {dict((k, sorted(v)) for k, v in by.items())}: one bit [{time.time() - t0:.0f} s]")
+    # (5) binary dictionary
+    for k in range(1, 2 * n, 4):
+        assert (k * (1 + n // 2) - k) % (2 * n) == n // 2
+        assert (k * (1 + n // 4) - k) % (2 * n) == (n // 4 if k % 8 == 1 else 5 * n // 4)
+    s8 = 1 + n // 4
+    zn = C.mono(2)
+    assert galois(C, galois(C, zn, s8), s8) == galois(C, zn, 1 + n // 2) == C.scal(-1, zn)
+    assert galois(C, zn, s8) == C.mul(C.mono(n // 2), zn)
+    sq = C.mul(galois(C, zn, s8), galois(C, zn, s8))
+    assert sq == C.scal(-1, C.mono(4))                      # (i zeta_n)^2 = -d
+    print(f"(5) sigma flips bit M-1, sigma_8 steps the top two-bit counter, sigma_8^2 = sigma on zeta_n, sigma_8(zeta_n) = i zeta_n = sqrt(-d) [{time.time() - t0:.0f} s]")
+    # (6) octave-rule transients
+    for cs, vals in (([1, 5, 17, 41, 49, 97, 101], {112, 136}), ([1, 5, 9, 33, 37, 49, 81], {112, 128})):
+        S = set(cs)
+        assert not any(c < n // 2 and c + n // 2 in S for c in cs)
+        got = {excess(C, cs, L) for L in range(0, 128, 9)}
+        assert got == vals, (cs, got)
+    print(f"(6) zero-pair lifts of the level-64 orbit: excess 112/136 and 112/128 [{time.time() - t0:.0f} s]")
+    print(f"runtime {time.time() - t0:.0f} s. The prize is not proved.")

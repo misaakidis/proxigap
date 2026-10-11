@@ -7124,5 +7124,66 @@ At the last stage `T_a = Vand(1, 2, 3, 0, 8)` and `T_b = Vand(1, 2, 3, 4, 12)`, 
 
 The prize is not proved.
 
+## 131. The level-128 census by Galois orbits, read through the octagon and the right angle: lemma (S) with sixteen to spare, the 3n/4 − 4 law at three levels, and the lift word collapsing to one bit, the relative handedness of the two right angles `[T]` / `[P]` / `[D]` harness `o026ju`
+
+**The run** (scratch `census128g.py`, `2.5` hours on five cores). All `105,183` Galois representatives at level `128` are covered: necklaces of
+`32` beads with seven set, and every orbit is free because `7` is odd, so this is all `3,365,856` class sets. Seeds (`≥ 2` quarter-turn pairs)
+get all `128` lifts and the skeleton; class sets with at most one pair get lift `0` plus four random lifts. Counts: `45,760 / 48,048 / 10,920 /
+455` representatives with `0 / 1 / 2 / 3` pairs.
+
+**The seed lemmas at 128** `[T]` (claims 1, 2).
+- **(S)** holds on every seed with `16` ticks to spare. The maximal skeleton is `92 = 3n/4 − 4`, attained only with a full octagon
+  `{c, c + 32, c + 64, c + 96}`; without one the maximum is `76`. Together with `44` at `64` and the carry-free `188` at `256` (peer §159), the
+  law **maximal skeleton `= 3n/4 − 4`** now stands at three levels.
+- **(U)** holds with room. The maximal `u` is `68` on two-pair seeds without an octagon, `52` with one, and `36` and `20` on three-pair seeds,
+  all far below `n + 4 = 132`.
+- The content bound of §109, the sharper digit-position statement, fails exactly on `18` Galois orbits of two-pair seeds (`576` class sets),
+  with excess up to `144 = n + 16`:
+  - `16` octagon orbits;
+  - `2` orbits without an octagon whose pairs are offset by `v₂ = 3`: `(1, 5, 29, 69, 81, 93, 113)` and `(1, 5, 9, 37, 53, 65, 73)`, skeleton `68`,
+    excess `120 / 136`. So the earlier "all violators contain an octagon" (§147) was a lift-`0` sample statement.
+
+  The content bound is therefore not the right bound; (S) and (U) are.
+
+**The square-wave order and the interlacing** `[T]` (claim 3).
+- By the peer's tree order `W` (§156: largest pair `2^b` or complete quad `2^a + 2^b`), the maximal seed skeleton is `56, 68, 76, 92` at
+  `W = 68, 72, 80, 96`. That is **exactly the prediction of §156** (skeleton `= W − 4` on the quads, `56` at `68`).
+- Lift dependence is *not* confined to the top quads: it occurs on `4` orbits at `W = 72`, `32` at `W = 80` and `148` at `W = 96`.
+- By the offset of the two quarter-turn pairs the maximal skeleton is `56, 68, 76, 92` for `v₂(offset) = 2, 3, 4, 5`: the depth grows with the
+  interlacing of the two right angles (§§147, 149).
+
+**The right angle and the octagon in binary** `[T]` / `[P]` (claims 4, 5). The user's question was to continue in `2`-adic and binary terms
+with the octagon and the right angle.
+- *Words.* A point is the word of its exponent `k` (bits `b₀ = 1, b₁ = 0` for chirality, then position bits, then the orientation bit `b_M`).
+  - The quarter turn, the right angle of the circle, adds `n/2`: it flips bit `M − 1`. It is the Galois element `σ = σ_{1+n/2}` on every chiral
+    point, and a quarter-turn pair is a right angle drawn by the configuration.
+  - The eighth turn adds `n/4`: it is the counter on the top two position bits, the Galois element `σ₈ = σ_{1+n/4}`, with an orientation flip
+    when `k ≡ 5 mod 8`. And `σ₈² = σ`.
+  - An octagon is a full orbit of the counter: two right angles `45°` apart, a two-dimensional subcube at the top of the line word.
+- *The missing right angle.* The fold plane misses its right angle at `2` (§157) because `√(−d) = iζ_n` has exponent `n/2 + 2` (bit `1` set),
+  outside `F`. The octagon's counter step carries the fold plane's odd axis onto exactly that point: `σ₈(ζ_n) = iζ_n`. The octagon is the
+  configuration-level shadow of the cyclic quartic `Q(ζ_n)/Q(ζ_{n/4})`, in which the fold plane's right angle exists.
+- *One bit.* For every two-pair seed whose depth depends on the orientation word, the `128` lifts act through **one bit**: the XOR of the four
+  pair-orientation bits. That bit says whether the two right angles turn the same way or opposite ways, their relative handedness.
+  - Measured on `40/40` two-pair octagon class sets at `64` (`16` of them lift-independent) and `40/40` lift-dependent two-pair seeds at `128`
+    (`26` with an octagon, `14` without).
+  - The singles' orientations never matter.
+  - Which handedness is the deep one depends on the singles (`12` same-handed and `12` opposite-handed deep at `64`), consistent with §125's
+    half-turn bit of the sum angles and the peer's "which bisector is the centre" (M6).
+  - The Galois lift pattern of `σ₈`, which flips all four octagon bits or none, is depth-neutral on all `7,040` octagon configurations at `64`.
+- *Why the fold kills it.* The fold shifts bit `M − 1` into the orientation bit, so each right angle becomes a straight angle (an antipodal
+  pair). The handedness bit is pushed out of the word: it is the bit the fold erases at death. So for two-pair seeds, **lemma (U) is a
+  statement about one bit**: the wrong-handed seed stays within a turn of the right-handed one (spreads `8`–`48` at `128`).
+
+**Octave-rule transients** `[T]` (claim 6). Four zero-pair orbits at `128` change depth under lifts. Two of them are lifts of the level-`64`
+orbit: `(1, 5, 17, 41, 49, 97, 101)` with excess `112 / 136` and `(1, 5, 9, 33, 37, 49, 81)` with `112 / 128`, `64` lifts each, above the
+level-`64` maximum `112`, and again a single-bit dependence. These are the "birth-level transients" of `o026jt`. The excess of a non-seed is
+not level-independent there, so the induction over digits needs them as a separate case.
+
+**Reading** `[D]`. At seven points the finite content of the problem is now exhaustive at two levels. Its deep part is one geometric object,
+two right angles of the configuration interlaced at an eighth turn. The lift part of that object is one bit, their relative handedness, which
+is exactly what the fold erases. A proof of (U) for two-pair seeds is therefore a statement about a single bit flip. A proof of (S) is the
+`3n/4 − 4` law, the square-wave order of the top quad minus four. The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
