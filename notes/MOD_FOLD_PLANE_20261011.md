@@ -850,3 +850,113 @@ the lift part `u` is the rotation, and it lives in the second layer.
   across levels (the dilations of M4–M5) is the uniformity question. `[C]`
 
 The prize is not proved.
+
+---
+
+## M15. All accidents at level 64 computed in binary, and whose they are: the 2-adic accidents belong to the configuration's digits, read relative to the 2-power level; the prize prime contributes only fair darts `[T]` / `[D]` harness `o026lu`
+
+*The user's questions: can all accidents be computed this way? Are they characteristic of the prime (the field size) rather than of the
+configuration?*
+
+**All of them, at level `64`** `[T]` (claim 1; scratch `predictor.py`, exhaustive over the `11,440` lift-`0` class sets; the harness re-checks `300`
+random sets against the certificate). The floor excess of every configuration is produced without computing a certificate, a Pell
+coordinate or a skeleton: only the tile tree, its counts, and a handful of relative digits.
+1. **Is there an accident?** The tree adder's root bit (M11): `fe = 0` iff the number of cheapest committees is odd.
+2. **Tree accidents:** `fe` = the first odd tier of the tree's generating function (M12).
+3. **Cousin top quads:** `fe = 48 − 8P₃` (M13).
+4. **Octagon top quads with two pairs:** M13's bitmasks on the three free-residue shapes; otherwise `fe = 32`.
+5. **Octagon top quads with three pairs (the §110 orbit family).** The skeleton is `44` iff the free point sits at relative residue `8 mod 16` and
+   the third pair at `4` or `12 mod 16`; otherwise `fe = 32`. On skeleton `44` a cascade reads one bit per step and stops at the first `0`:
+
+| step | condition (relative digits in the octagon's frame, base `c₀`) | `fe` | sets |
+|---|---|---|---|
+| 1 | free point's digit `4 = 0` | `48` | `32` |
+| 2 | third pair at `12 mod 16` | `56` | `16` |
+| 3 | digit `2` of `c₀` = third pair's digit `4` | `72` | `8` |
+| 4 | free point's digit `5 = 1` | `80` | `4` |
+| 5 | digit `2` of `c₀ = 0` | `96` | `2` |
+| 6 | one more bit (digit `3` of `c₀` fits; one example each) | `104 / 112` | `1, 1` |
+
+Each step halves the population: **the deepest accidents at level `64` are a carry running through a string of ones in the configuration's
+relative digits**, the excess climbing by a byte or two per digit. `11,438` of `11,440` follow from the rules; the last two use the fitted bit.
+
+**Whose are they?** `[D]`/`[T]`
+- *The 2-adic accidents belong to the configuration.* Everything above is read off the configuration's binary digits: its tile word, its
+  counts, and digits of differences inside its top quad. There is no field size in it. Two configurations with the same tile word and the same
+  relative digits have the same accident.
+- *They are relative to the level, not to one level.* The digits are read relative to the clock `2n`: the top digits, the quad's frame. The
+  same patterns recur one octave up, scaled:
+  - the square-class tree rule at `128` (M3, M10);
+  - the tower depths as half-angle depths `n/2^j` (M5, M6).
+
+  So the *catalogue* of accident shapes is a property of the `2`-power tower, and *which* configurations realise them is configurational. In
+  that sense the accidents are characteristic of the prime `2` (the clock), not of the field.
+- *The prize prime `p` (the field size) adds a different kind.* At `p` the certificate is a residue in `F_p`. Its vanishing there is a fair dart:
+  uniform residues, rate `1/p`, in dihedral orbits of eight, with no configurational structure (§§128, 136). Those accidents are
+  characteristic of the field size and essentially independent of the configuration's shape. The only coupling between the two kinds is the
+  budget (§100, product formula): the `2`-adic depth computed here is spent before the odd primes take their share.
+- *So the answer is: both, at two different primes.* Deterministic, digit-level accidents at `2`, computable as above. Random, field-level
+  accidents at `p`, counted by `1/p`.
+
+**Reading** `[D]`. At level `64` the accident problem is solved as a finite binary computation: an adder's root bit, a tree count, and bitmask
+or carry-cascade rules in the top quad's frame. The prize needs the same uniformly in the level. That means the cascade's length must stay
+bounded relative to `n` as the tree grows; M5's towers show it grows linearly, `3n/4` at `256`. And the rule set must be the same finite
+list at every level, which M10 and M3 support for the square class at `128`. `[C]`
+
+The prize is not proved.
+
+---
+
+## M16. The general binary rule: divisibility times angle, expanded by Lucas, gives the skeleton of every accident at every level tested; the lift part is the same rule one binary digit up `[T]` / `[P]` / `[D]` harness `o026lw`
+
+*The user's request: find the (binary?) divisibility and angle rule that gives the general rule for all accidents.*
+
+**The rule** `[T]`. Every chord of the committee sum factors into a *divisibility* part and an *angle* part (prosthaphaeresis, §125, M6):
+
+`η_a − η_b = (x_a − x_b)(1 − 1/(x_ax_b)) = ± x_b·(x^{k_a − k_b} − 1)·(x^{−(k_a + k_b)} − 1)`,
+
+- *divisibility:* the difference `k_a − k_b`, how many low digits the two points share (depth `2^{v₂(k_a − k_b)}`, the pair energy);
+- *angle:* the sum `k_a + k_b`, twice the pair's centre angle.
+
+Modulo `2`, `x = 1 + π` and Lucas's theorem expand every factor over binary digits: `(1 + π)^m = Σ_{j ⊆ m} π^j`, the sum over the sub-bitmasks `j` of `m`.
+
+*The rule:* write each committee `S` as `π^{E(S)}` times the product of its ten chord units, each unit being the Lucas expansion above with its
+lowest term divided out, and add over the committees. Then **the skeleton is the first power of `π` above the floor that is hit an odd number
+of times**: the least `m` for which the number of ways to choose, across a committee's ten pairs, one sub-bitmask of each pair's difference,
+one of its sum, and one of each point's exponent, adding up to `m`, is odd. It is computed with integers and carry-less products only, with no
+cyclotomic arithmetic.
+
+**Checks** `[T]` (claim 1; scratch `lucasrule.py`, `lucas128.py`).
+- Level `64`: the rule gives the skeleton of all `11,440` seven-class sets.
+- Level `128`: `100` of `100` sets (random sets, interlaced two-pair seeds and octagon sets), including skeleton `92 = 3n/4 − 4` on the dilated
+  octagon rows, the deepest seven-point family.
+
+This is the characteristic-`2` model of the peer lane (§§154, 164) written as a digit rule. Its window of validity is the one stated there,
+`3n/4` above the floor, which contains every skeleton observed.
+
+**Everything earlier is a special case** `[P]` (claim 2).
+- *Is there an accident?* At `π⁰` every cheapest committee contributes `1` (all units are `1 mod π`). So the leading coefficient is the number
+  of cheapest committees mod `2`, the root bit of M11 (the parity law).
+- *Tree accidents* (M12) are the cases where the first odd coefficient sits at an energy tier and only the lowest bit of every difference and
+  sum is used: pure divisibility.
+- *Top-quad skeletons* (`32, 36, 44` at level `64`) are the cases where higher sub-bitmasks of a difference or a sum supply the first odd
+  coefficient between tiers: divisibility plus angle. The peer's parallelogram identity (§164) is the bookkeeping of those sub-bitmasks for
+  the four chords of a top quad.
+
+**The rest of the excess** `[D]` (claim 3). The excess is skeleton plus the lift part `u`. In binary, `u` is the same construction one digit up:
+- binomials mod `4` (Granville, Davis–Webb: the second digit of `C(m, j)` reads two adjacent binary digits of `m`, §129) instead of mod `2`;
+- equivalently, the second digit of the Walsh coefficients (M14).
+
+At level `64` its instances are the bitmask and cascade rules of M13 and M15. A general mod-`4` digit rule for `u` is not derived here.
+
+**Reading** `[D]`.
+- *The general rule, in one sentence.* An accident's depth is the first binary position where the parity of a count of binary representations
+  fails to cancel. The representations are built from the sub-bitmasks of every pair's difference (divisibility) and every pair's sum (angle).
+  The second binary digit of the same counts sets the lift part.
+- *Why the depth is configurational and level-relative.* The rule uses only the binary digits of differences and sums of the exponents,
+  written relative to the clock `2n` (M15).
+- *What a proof of the core would need here.* A bound on the first odd coefficient of this binary convolution, uniform in `n` and `N`, together
+  with the same for its mod-`4` layer. The tree's count already bounds where the leading coefficient can vanish (M11). The unit digits move the
+  first odd coefficient by at most the depth of the highest sub-bitmask that can pair up, the `3n/4 − 4` of the octagon family.
+
+The prize is not proved.
