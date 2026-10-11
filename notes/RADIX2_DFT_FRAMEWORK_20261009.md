@@ -6690,6 +6690,103 @@ is a laminar convex function, hence M♮-convex in Murota's discrete convex anal
 `v(G(A + [Y])) = max_J min_{j∈J}[8 + v(G(A ∖ c_j)) + Σ_{i∈J∖j}(v(Y + x_i) − v(x_j − x_i))]`.
 Uniformity in `N` would reduce to base cases plus the tropical recursion. In a tie-free set containing a twin `j₀` of `Y`, adding `Y` and removing `j₀` costs `8` plus the local chord difference, which is the step §146 item 6 asked for. Seven points are below the range (`6 < 9` nodes). There the extra data must come from the Pell coordinates (the `Y^{±4}` coefficients) or from the seed expansion of §147. The prize is not proved.
 
+## 154. The square-wave model: below three quarters of a turn the committee sum is carry-free, in characteristic 2 it is one staircase Schur polynomial of boxcar spectra, and the deepest accidents sit on the heaviest additive parallelogram `[P]` / `[T]` / `[C]` / `[D]` harness `o026kq`
+
+**The question** (the user's): explore the problem as square-wave sampling and the DFT in the `2`-adic world. Is the configuration a square wave, and what are the accidents? `[D]`
+
+**Intuition.**
+- *A `2`-adic root of unity is a stack of square waves.* With `x = 1 + π`, `x^e = ∏_b (1 + π^{2^b})^{bit_b(e)} = Σ_{s⊆e} π^s`: every binary digit of the exponent is a Rademacher square wave, and the phasor is their product (Lucas).
+- In characteristic `2` this is exact. In `Z₂[ζ]` it holds up to **carries**: `(1 + π)² = 1 + π² + 2π`.
+- So every quantity has two models: the true one, and the **square-wave model** over `F₂` (the tilt of the cyclotomic tower, the field of norms `F₂((π))`), computed with the same integer exponents.
+- The two models agree to one turn absolutely. The question is how far they agree *relative to the floor*. Answer: **three quarters of a turn**. The deepest chord a configuration can have is a quarter-turn pair, of depth `n/2`, and its first carry sits `n/4` above that chord and `n` below the turn.
+- The observed maximum skeleton, `3n/4 − 4`, is therefore four ticks short of the first carry. **Lemma (S) is a carry-free statement**: the accidents use the whole square-wave range except one tick.
+- In characteristic `2` three things simplify at once:
+  - signs disappear, so the committee sum becomes one symmetric polynomial, a staircase Schur polynomial;
+  - a cosine becomes `T` times the square of the spectrum of a centred square pulse, so **every point is literally the DFT of a boxcar of width `k`**;
+  - the dyadic tree of the classes becomes the `T`-adic order `2^{v₂(Δj)}`.
+- The accidents then have a plain mechanism. A product of two square waves is their sum plus a cross term, `(1 + T^{2^a})(1 + T^{2^b}) = 1 + T^{2^a} + T^{2^b} + T^{2^a+2^b}`. So any additive parallelogram of classes is an `F₂`-affine plane up to a cross term of order `2^a + 2^b`.
+- Committee sums vanish identically on affine `F₂`-structures (Reed–Muller duality). The depth of an accident is where the nonlinearity of the square waves first enters, and the top ball (the octagon) is the last place where it enters: at the three-quarter turn.
+
+**The carry lemma** `[P]` (claim 1). Let `Δ = 2^v a` with `a` odd. The chord unit is `(ζ^Δ − 1)/π^{2^v} = w_v·Γ_a(ζ^{2^v})`, where
+`w_v = (ζ^{2^v} − 1)/π^{2^v} = 1 + Σ_{0<i<2^v} C(2^v, i)π^{i−2^v}`. The deepest correction is `i = 2^{v−1}`, with `v₂ C = 1`, of depth `n − 2^{v−1}`; every other `i` is at least `n + 2^v` deep.
+In characteristic `2` the unit is `Γ_a(x)^{2^v}`, and `Γ_a(ζ^{2^v}) ≡ Γ_a(x^{2^v})` modulo `2` under `O/2 ≅ F₂[π]/π^n`. Hence the two units agree to **exactly** `n − 2^{v−1}` digits; the harness checks every `v` at levels `64` and `128`. The sum chords (`v = 1`) agree to `n − 1` digits, and the monomials and signs to `n`.
+Multiplying over the ten chords of a committee `B`:
+
+`Vand(η_B)/π^{20+E(B)} ≡ (its square-wave model)  mod π^{n − 2^{v_B − 1}}`,   with `2^{v_B}` the deepest chord level in `B`, `≤ n/2`.
+
+So `S₁/π^{floor} ≡ S₁♭/π^{floor} mod π^P` with `P = min_B (E(B) − E_min + n − 2^{v_B−1}) ≥ 3n/4`. **The skeleton equals the square-wave skeleton whenever the latter is below `3n/4`**, and is at least `3n/4` otherwise. Checked on the three equality classes and `12` random class sets at `64`, and `2` at `128`.
+
+Consequences `[P]`:
+- **Level independence of the skeleton.** The square-wave model knows nothing of the level, and the floor depends only on integer differences. So the same integers have the same skeleton at levels `n` and `2n` whenever the skeleton is below `3n/4`. This is the part of §103 that concerns `S₁`, now proved.
+- **The dilation as Frobenius.** The achiral dilation `k ↦ 2k` is exact Frobenius in characteristic `2`, so it doubles the skeleton. The chiral one, `2k − 1`, adds a one-step rotation. Over `F₂((π))` every element is uniquely `A² + x^{−1}B²`, and `v(A² + x^{−1}B²) = min(2v(A + B), 2v(B) + 1)`: the two halves have opposite valuation parity and cannot cancel. This is the butterfly behind `skeleton ↦ 2·skeleton + {0, 4}` (§§103, 148).
+
+**In characteristic 2 the committee sum is one Schur polynomial** `[P]` (claim 2). Over `F₂` the Vandermonde has no signs, and
+
+`Σ_{|B|=5} ∏_{i<j∈B}(y_i + y_j) = s_{(4,3,2,1)}(y₁, …, y_N)`   for every `N` with `N − 5` even, i.e. every odd `N`.
+
+*Proof for seven points.*
+- With `λ_a = 1/ω′(y_a)`, the committee `B = [7] ∖ {a, b}` has `Vand(y_B) = Vand(y)(y_a + y_b)λ_aλ_b`.
+- `Σ_{a<b}(y_a + y_b)λ_aλ_b = Σ_a y_aλ_a(Λ − λ_a) = Σ_a y_aλ_a²`, because `Λ = Σλ_a = 0` (Lagrange).
+- In characteristic `2`, `λ_a² = 1/Ω′(y_a²)` with `Ω(Y) = ∏(Y − y_c²)`. So `Σ_a y_aλ_a²` is the divided difference of the additive map `√` at the nodes `y²`.
+- That divided difference is `det[1, y², y⁴, …, y¹⁰, y]/Vand(y)²`, and multiplying by `Vand(y)` gives `a_{(10,8,6,4,2,1,0)}/a_δ = s_{4321}`.
+
+For general odd `N` the same statement follows from the restriction rule. Setting `y_{N−1} = y_N` kills the committees that contain both points and cancels those containing one in pairs, so `s_δ(y₁, …, y_{N−2}, t, t) = s_δ(y₁, …, y_{N−2})`; this is the characteristic-`2` shadow of the antipodal factorisation of §116 (peer §155: in characteristic `2` the antipodal arrangement is the diagonal). Checked in `GF(2³¹)`: true for `N = 5, 7, 9, 11`, false for `N = 6, 8`. **The object of lemma (S) is the same Schur polynomial for every odd `N`.** This is the first statement of (S) that is uniform in `N` (direction 6 of §146).
+
+**Every point is a boxcar spectrum** `[P]` (claim 3). Over `F₂`, for odd `k`,
+
+`x^k + x^{−k} = T·Box_k(x)²`,   `T = x + x^{−1}`,   `Box_k = Σ_{|i| ≤ (k−1)/2} x^i`,
+
+and `Box_k` is the spectrum of the centred square pulse of width `k`: the Dirichlet kernel, a polynomial in `T` (a Chebyshev polynomial of the fourth kind).
+- So `S₁♭ = T^{10}·s_{4321}(Box_{k₁}, …, Box_{k_N})²`. Since `v(T) = 2`, `v(S₁♭) = 20 + 4·ord_T s_{4321}(Box)`.
+- The `20` of the floor is `T^{10}`, the ten sum chords, and **the skeleton is a multiple of `4`** for a structural reason: it is four times a `T`-order.
+- In the class variable `j = (k − 1)/4` the chord `Box_k + Box_{k′}` has `T`-order exactly `2^{v₂(j − j′)}`, so `E(B) = 4e(B)` with `e(B) = Σ_pairs 2^{v₂(Δj)}`. The skeleton is `4(ord_T s_{4321}(Box) − e_min)`.
+- The bit expansion `Box_{1+4j} = Σ_{i⊆j} a_i(T)` (Lucas in the class) has `ord_T a_i = i` exactly. So the map class ↦ point is a Reed–Muller expansion whose `i`-th coefficient sits at order `i`.
+
+**So yes, the configuration is a square wave** `[D]`. In the model that decides (S), the configuration is a stack of `N` centred square pulses of widths `k_c ≡ 1 mod 4`.
+- A chord is the difference of two pulses: two edge pulses of width `|Δk|/2`.
+- A committee is the product of the spectra of its ten chords.
+- The committee sum is the staircase Schur polynomial of the pulse spectra.
+- The depth is read at the DC bin `x = 1`.
+- **An accident is destructive interference of square-pulse spectra at DC.**
+
+**The exact census at 64** `[T]` + claim 1 (claim 4). All `11 440` class sets, computed in the square-wave model:
+
+| skeleton | 0 | 8 | 16 | 24 | 32 | 36 | 44 |
+|---|---|---|---|---|---|---|---|
+| class sets | 3584 | 1536 | 3456 | 1344 | 560 | 512 | 448 |
+
+- Every value is below `3n/4 = 48`, so by claim 1 this is the census of the *true* skeleton: lemma (S) at level `64` by a second, carry-free route.
+- All `448` class sets at `44 = n − 20` contain a full ball `{c, c + 4, c + 8, c + 12}` (the octagon, peer §147).
+- **The mirrors stop the deepest accidents.** Replace each boxcar by the pure character `(1 + T)^j`: the points alone, the difference tree without the sum tree of §153. The skeleton is unchanged on all `10 480` class sets with skeleton `≤ 32 = n/2`, and strictly deeper (or vanishing to the truncation) on the `960` at `36` and `44`. The sum factors, the mirror images, are what keeps those accidents finite.
+
+**Level 128** `[T]` (claim 5). All `3276` class sets through the ball `{0, 8, 16, 24}` have skeleton `64`, `80` or `92` (`2172`, `512`, `592` class sets). The maximum `92 = 3n/4 − 4` is again four ticks below the first carry `96`, so these too are true skeletons.
+
+**Accidents in the linear model: Reed–Muller duality** `[P]` (claim 6). Drop the cross terms, so that the class bits become `F₂`-linear coordinates. Let the seven points be an affine `3`-space minus a point, `y = V ∖ {p}`.
+- Then `ω(Y) = L_V(Y)/(Y + p)` with `L_V` the additive subspace polynomial, so `ω′(y_a) = c₀/(y_a + p)` (`L_V′ = c₀` is constant).
+- Hence `S₁ = Vand·c₀^{−2}·Σ_{V∖p} y(y + p)² = Vand·c₀^{−2}·Σ_V (y³ + p²y)`.
+- That sum is `0` because the sum over an `F₂`-cube of a function of degree below its dimension vanishes (Reed–Muller duality).
+
+So **in the linear model the committee sum vanishes identically on an affine `3`-space minus a point**. Checked in `GF(2³¹)`; it is nonzero on one affine plane plus three points, and on two planes in different directions through one point. The Lagrange weights are affine on an affine space, and the committee sum becomes a low-degree Boolean sum over a cube. This is the characteristic-`2` form of "full balls carry the accidents" (§149, Donoho–Stark): a ball, or any additive parallelogram, *is* an affine plane up to its cross term.
+
+**The parallelogram law** `[T]` at `64` / `[C]` in general (claim 7). For a class set `A`, let `w(A)` be the largest `2^{v₂(e₁)} + 2^{v₂(e₂)}` over additive parallelograms `{p, p + e₁, p + e₂, p + e₁ + e₂} ⊆ A`; this is the order of the parallelogram's cross term.
+- At `64`, on every class set: `ord_T excess ≤ w(A) − 1`, with equality only at `w = 10` and `w = 12`, i.e. `skeleton ≤ 4w(A) − 4`.
+- At `128` (`3000` random class sets plus planted parallelograms, scratch `para.py`, `planes5.py`) a second, generic term appears, up to `ord_T 14 = 2^{m−1} − 2` (skeleton `n/2 − 8`), on sets with small or no parallelograms. For `w ≥ 17` the bound `w − 1` holds and is attained (`17`, `19`, `23` for `w = 18, 20, 24`).
+- Conjecture `[C]`: `skeleton ≤ max(4w(A) − 4, n/2 − 8)`.
+
+Two parallelogram sides cannot both sit at the top level (they would coincide), so `w ≤ 2^{m−1} + 2^{m−2}`, and the conjecture gives **`skeleton ≤ 3n/4 − 4`**, lemma (S) in its sharp form. The maximum is the octagon: its cross term `T^{2^{m−1}+2^{m−2}}` is the product of the quarter-turn and eighth-turn square waves. In `k`-units, `4w = L₁ + L₂` is the sum of the two side levels.
+
+**What this gives for the proof** `[D]`.
+- **(S) is now a statement about polynomials over `F₂` in one variable**, with no carries and uniform in `N`:
+
+  `ord_{T=0} s_{4321}(Box_{k₁}(T), …, Box_{k_N}(T)) ≤ e_min + 3·2^{m−2} − 1`   (classes in `Z/2^m`, `n = 2^{m+2}`; that is `3n/16 − 1`, which is `11` at `n = 64`).
+
+  It is equivalent to the sharp form of (S): if the square-wave skeleton reached `3n/4`, the true one would too.
+- The mechanism to prove is the parallelogram law: an expansion of `s_{4321}` around the affine (linear) model, in which the linear part vanishes by Reed–Muller duality on affine structures and the first surviving term is a cross term `a_{2^a+2^b}`.
+- The tools are characteristic-`2` tools: Frobenius is a ring map, the Lagrange weights on an affine set are affine (claim 6), and sums of low-degree Boolean functions over cubes vanish. None of them exists with carries, and claim 1 says none is needed below `3n/4`.
+- What the square-wave model cannot see: the certificate itself (`G♭ ≡ 0`, since `G = 2H` and `η♭ = ξ♭`), lemma (U) and the quadrant `ω`, which live one turn up (§153). Their natural home is length-`2` Witt vectors over this model (peer §155 for the octave rule).
+
+The prize is not proved.
+
 ## 155. All points at once: why nine coefficients, the antipodal arrangement of the whole horizon, the full horizon polygon, and the seven-point excess as a base part plus one cancellation `[P]` / `[T]` / `[C]` harness `o026kr`
 
 **The objections.** Why nine coefficients in the Hahn–Banach step of §152, and what happens in the general case, where the number of coefficients might change along the induction? And is it fair to start with all the points of the horizon and look at their polygon all together? Both questions have exact answers, and they point the same way.
