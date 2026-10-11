@@ -960,3 +960,34 @@ At level `64` its instances are the bitmask and cascade rules of M13 and M15. A 
   first odd coefficient by at most the depth of the highest sub-bitmask that can pair up, the `3n/4 − 4` of the octagon family.
 
 The prize is not proved.
+
+---
+
+## M17. Where the lift part lives: the committee expansion carries the whole depth, the five-point units are not phases, and lifts are invisible in characteristic 2 `[T]` / `[P]` / `[D]` harness `o026ma`
+
+*Continuing M16 toward a general rule for the lift part `u`.*
+
+**The committee expansion carries everything** `[T]` (claim 1; scratch `committee_u.py`). With `X = Σ_S G₅(S)·w_S`, `w_S = ∏_{k∉S}(x_k^{−2} − x_k²)` (§58), `v(X) = v(G)` on all `240`
+tested certificates at level `64`: `60` class sets, half of them with floor excess `≥ 40`, each at lift `0` and three random lift patterns. The
+remainder `G − X` lies `96` to `208` ticks above the floor. So the whole excess (skeleton and lift part) is decided by the `21` committee terms.
+
+**The five-point units are not phases** `[T]` (claim 2; scratch `fivepoint_phase.py`). Each committee term is `G₅(S) = Vand(η_S)·2U_S` with `U_S` a unit (the
+five-point lemma). If `U_S` were a root of unity to within one turn, every committee would carry just an angle, and `u` would be a phase
+count. It is not: the best agreement of `G₅(S)` with `±2ζ^a·Vand(η_S)` over all `a` is `6` ticks beyond the leading term on `47` of `60` random
+five-point sets (`12, 14` or `28` on the rest).
+
+**Lifts are invisible in characteristic `2`** `[P]` (claim 3). A lift `x ↦ −x` multiplies by `(1 + π)^n = −1 ≡ 1 mod 2`. So M16's binary rule cannot see lifts
+at all: it computes the skeleton, which is lift-independent (a class-set invariant, §118). Lifts act only through the five-point units' digits
+below one turn: a lift moves `G₅` at relative depth `n − e*`, `e*` the point's deepest chord of odd multiplicity (§114). That is why `u` is a
+second-layer quantity:
+- `u ≡ 4 mod 8` on skeletons `≡ 4 mod 8` (§113);
+- `u ≤ n` in all data;
+- it is visible only when a quarter- or eighth-turn chord makes `e*` large.
+
+**Where the general rule for `u` will come from** `[D]`. It needs the units' digits below one turn: the Witt-length-`2` normalisation of
+`H = G/2`. Equivalently, it needs the first-order Hilbert defect (§153 claim 4, `H` as a derivative of a cosine-only object along `x̄_j`). These are
+the peer lanes of §§158, 165 and 172. The latter reports a full two-pair seed formula, exact on all `76,440` seeds at level `128`, which should
+give M13's bitmasks their general frame. Until then the lift part has exact rules only at level `64` (M13, M15) and the handedness cascade of
+§131.
+
+The prize is not proved.
