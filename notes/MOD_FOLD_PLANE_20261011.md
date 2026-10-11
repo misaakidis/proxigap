@@ -214,7 +214,7 @@ rotations (DFT over `u, w ∈ μ₁₆`), then the Hasse expansion at the exact 
   depths `(196, 196)`, second order `212`, and `v(G) = 212`.
 - *The same regime off the square class.* `[53, 5, 13, 121, 33, 25, 1]` has `(180, 180)`, second order `204`, `v(G) = 204`, but `excT = 28`.
 - *What separates them* is the Pell tie `w = v(G) − n − excT`: `80` for the square row against `112`. The square class is the second-order
-  regime *at the shallowest Pell tie*. A seed whose first order leads (`[41, 73, 25, 61, 1, 5, 97]`, `v(G) = 172`) is never square-class.
+  regime *at the shallowest Pell tie*. A seed whose first order leads (`[41, 73, 25, 61, 1, 5, 97]`, `v(G) = 172`) is not square-class anywhere in the sample.
 
 So the fold-plane accident is not a certificate that is unusually deep for its order. It is a certificate at its natural second-order depth
 measured against Pell coordinates that stay shallow.
@@ -245,5 +245,54 @@ floor excess `≤` (family's minimal tie offset) `+` (largest `excT`), with equa
   the next. The observed ceiling `n + 20` at both levels says the second-order form never cancels by more than `24` ticks. Bounding that is
   bounding the cancellation of a binary quadratic form in the two pairs' `Y`-terms: a finite question at each level, and the natural next
   step. `[C]`
+
+The prize is not proved.
+
+---
+
+## M4. The fold plane under dilation: the hypotenuse dilates rigidly, the angle doubles except on octagons and the square class, and the deepest accidents of a level do not propagate `[T]` / `[D]` harness `o026lb`
+
+**Intuition.** The dilation `k ↦ 2k − 1` (the unfold of §107, the fractional row `1/2` of §129) takes a configuration one level up. Concretely it
+is the same configuration turned by a primitive `4n`-th root of unity. Under it each Pell coordinate behaves like a polynomial along its
+rotation pencil with all of its zeros in generic position: the depth doubles and loses two ticks per zero. The hypotenuse of the fold-plane
+triangle is the product of the two Pell coordinates, so it inherits an exact law. The angle is the certificate against the hypotenuse, and it
+inherits the certificate's dilation law, which has exceptions. So in the fold plane the dilation is rigid on the hypotenuse, and every
+exception sits in the angle. `[D]`
+
+**The Pell coordinates dilate by their full degree** `[T]` (claim 1; scratch `dilpell.py`, `250` random lift-`0` class sets, `64 → 128`).
+- `v(q̃₂) ↦ 2v(q̃₂) − (2N + 4)` on all `250`.
+- `v(q₁) ↦ 2v(q₁) − 2N` on all `220` tie cases. The exceptions, `2v(q₁) − (2N − 4)` (two escaped zeros), occur only without a tie (`excT = 0`,
+  `19` of `30`).
+
+So in the tie case the Pell tie dilates exactly, `w ↦ 2w − 4N − 4`, and
+
+`tie offset ↦ 2·(tie offset) − 4`.
+
+**The tie offset is therefore not bounded by a constant across levels:** `−28` at `64` maps to `−60` at `128` (the minimum observed there,
+M2–M3), and `+32` maps to `+60`. Bound (i) of the §153 addendum can only hold at birth, like lemma (S), with the induction over digits carrying
+it up.
+
+**The certificate's law fails exactly on octagons and the square class** `[T]` (claim 2). The dilation law `v(G) ↦ 2v(G) − 4N` (§107) holds on
+`229` of the `250` sets. It fails on `21`, every one of them with an octagon or in the square class: `13` at `−4N + 8`, `5` at `−4N − 16`, `1` at `−4N − 32`
+and `2` at `−4N − 48`. Off those, `excT ↦ 2·excT + 4`.
+
+The square class does not double. Named rows (level `64 → 128`, (tie offset, `excT`)):
+- *The octagon square rows leave the square class:* `(4, 68)` and `(4, 60)` both go to `(4, 92)`, and `92 < 128 − 4`.
+- *The three-pair orbit collapses:* `(28, 84) → (52, 44)`, certificate law `−156`, floor excess `112 → 96` instead of `224`.
+- *The no-octagon square class carries over:* `(−28, 68) → (−60, 148)`, with `148 = n + 20` the largest `excT` seen at `128`, and
+  `(−28, 76) → (−60, 140)`.
+- *The ramified maximum moves down a step:* `(−28, 52) → (−60, 108)`, the `n − 20` of M3's `v₂ = 3` rows.
+
+**Reading** `[D]`.
+- *The induction over digits, in the fold plane.* The hypotenuse is a product, and products dilate by their degree. So everything rigid in
+  the problem (the floor, the Pell tie, the generic angle) doubles under the unfold. A bound must then be proved where new structure is born:
+  at the seed's birth level, where the newborn two-pair configurations of `n − 12` (M2) and the no-octagon square class of `n + 4`, `n + 12`
+  appear.
+- *The deepest accidents are level-local.* The octagon's square class and the §110 orbit do not survive dilation. What survives is the
+  no-octagon square class, whose `excT` grows by at most `2·excT + 12` and stays at `n + 20` at both levels.
+
+  So a uniform statement plausibly needs only the newborn seeds at each level plus the one dilating square family. The census pattern says
+  that family's `excT − n` is `+4, +12` at birth and `+20` after one dilation. Whether it keeps growing along a dilation tower is the decisive
+  question for (iii) and the next computation (level `256` on the tower of `[1, 5, 9, 17, 25, 49, 57]`). `[C]`
 
 The prize is not proved.
