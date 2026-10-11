@@ -8803,6 +8803,31 @@ The uniform bound of §190 claim 3 holds inside a ball: the cheapest odd moment 
 
 The prize is not proved.
 
+**Addendum: every tie set of one-pair openings lands at its cheapest odd square-wave moment** `[T]` / `[P]` given the cube law of §§188, 192, 193 (harness `o026mx` claim 6).
+
+*The shape of a level set* `[T]`. Fix the three singles and look at all pair positions with one opening energy. Then:
+- each closeness profile is a ball;
+- a level set has at most two profiles;
+- when it has two, the balls have the same radius and are translates of each other by a move `d` below the balls' digits. Along `d` two singles swap closeness `S ↔ D′`: proxigap-0f's classification of tied edges (§193), a sum of powers of two that must balance.
+
+This holds on every level set of `600` random triples of singles at `256` and `512` (scratch `zstruct3.py`). For the cheapest energy the level set is always a single ball (`400` of `400` at each level). Two profiles appear only at the third-cheapest energy and above, which is where a seed's tie lands when its cheapest positions are unoccupied.
+
+*The moment formula across the two balls.* Use the extended digit system `{d} ∪ {2^s : s ≥ k}`. By the dipole cube law of §193 (`d` is the smallest move, and `D′` lies below every ball digit), the opening function is multiplicative on the union `B ∪ (B + d)`. So for every tie set `T` of one-pair openings,
+
+`Σ_{y∈T} φ(y) = φ(y₀)·Σ_S m_S(T)·Π_{s∈S} μ_s`,   the lead at `e + min{Σ_{s∈S} f_s : m_S odd}`.
+
+Exact on `3 720` random tie sets spread over two balls at `256` and `512` (scratch `crossties.py`), always with a unique minimum. Together with the in-ball check, that makes `4 680` tie sets.
+
+*Status of the orientation-free part of (ET)*, openings with one pair (three singles):
+- **The lead of every tie set** is given by the cheapest odd square-wave moment. This is `[P]` given the cube law, which is proved in regimes (i) and (ii) (§§192, 193), and the level-set shape above, which is `[T]` (a proof sketch is the ultrametric argument behind 0f's swap classification).
+- **Its depth** is bounded uniformly in `N`, by the sum of at most one cost per digit plus the dipole digit. That is below `n` plus one move.
+- **Still open:**
+  - equal costs between different odd moments, which never occurred in the data;
+  - openings with two pairs (one single), where the tie set lives in pairs of positions (0f's product cubes);
+  - the orientation-dependent part (W\*).
+
+The prize is not proved.
+
 ## 191. Square-wave sampling of the certificate: DC is parity, AC is carried by square waves, the sine is the quadrature wave (cosine XOR carry), every carry factors over the fibre of the fold, and the cube law is the digit-multiplicativity of the opening function's Mahler expansion `[P]` / `[T]` / `[D]` harness `o026na`
 
 **The picture.** Read the configuration as samples of a signal on the circle of `2n` roots and the fold as decimation by two. Everything below then follows from two facts:

@@ -36,6 +36,13 @@ Claims.
       Exact on 960 random tie sets in tied balls at 256 and 512 (scratch ballties.py), all with a unique minimum; re-checked here on
       random sets at 256.  So caveat (i) of the section 190 addendum (phantom corners) is void inside a ball; what remains open is a tie
       spread over balls of different closeness profiles (the swapped, dipole regime).
+  (6) [T] / [P] given the cube law (sections 188, 192, 193): every tie set of one-pair openings.  Every level set of the opening energy is
+      one tied ball or two balls of equal radius that are translates by a dipole move d below the balls' digits (all two-profile level
+      sets of 600 random triples of singles at 256 and 512, scratch zstruct3.py; the two balls are the two closeness profiles that swap
+      S <-> D' along d, proxigap-0f's classification).  With the extended digit system {d} + {2^s : s >= k} the opening function is
+      multiplicative on the union (the dipole cube law of section 193), so the moment formula of claim 5 holds for every tie set of
+      one-pair openings: exact on 3,720 random tie sets spread over two balls at 256 and 512 (scratch crossties.py), all with a unique
+      cheapest odd moment.  Re-checked here on the level sets of random triples at 256.
 Runtime: about 5 s.  The prize is not proved.
 """
 import itertools
@@ -194,4 +201,58 @@ if __name__ == "__main__":
             checked += 1
         print(f"    n = 256, r = {r}: ball of {len(offs)} tied positions, digit costs {cost}; 20 random tie sets land at the cheapest odd moment [{time.time() - t0:.0f} s]")
     print(f"(5) the moment formula inside a tied ball on {checked} random tie sets [{time.time() - t0:.0f} s]")
+    # (6) level sets are one ball or two dipole-translate balls; the moment formula across them
+    from collections import defaultdict
+    import functools
+    v2 = lambda x: (x & -x).bit_length() - 1
+    random.seed(31)
+    checked, levels_seen = 0, 0
+    while checked < 120:
+        r = [c + (n // 2) * random.randrange(2) for c in random.sample(cls, 3)]
+        rc = {c % (n // 2) for c in r}
+        E = {y: energy(r + [4 * y + 1, 4 * y + 1 + n // 2], n) for y in range(M) if (4 * y + 1) % (n // 2) not in rc}
+        lev = defaultdict(list)
+        for y, ee in E.items():
+            lev[ee].append(y)
+        twos = []
+        for ee, Z in lev.items():
+            prof = defaultdict(list)
+            for y in Z:
+                prof[tuple(2 ** v2((4 * y + 1 - c) % (2 * n)) for c in r)].append(y)
+            assert len(prof) <= 2
+            Ps = [sorted(P) for P in prof.values()]
+            ks = []
+            for P in Ps:
+                g = functools.reduce(lambda u, w: u | w, [(y - P[0]) % M for y in P], 0)
+                ks.append(v2(g) if g else M.bit_length() - 1)
+                assert all(((P[0] + j * 2 ** ks[-1]) % M) in P for j in range(M // 2 ** ks[-1]))   # each profile class is a ball
+            levels_seen += 1
+            if len(Ps) == 2:
+                assert ks[0] == ks[1]
+                d = next(dd for dd in range(1, 2 ** ks[0]) if (Ps[0][0] + dd) % M in Ps[1])
+                assert sorted((y + d) % M for y in Ps[0]) == Ps[1]                             # translates by a dipole move below the digits
+                twos.append((Ps[0], Ps[1], ks[0], d))
+        if not twos:
+            continue
+        phi = opening_function(C256, n, r)
+        for P1, P2, k, d in twos[:1]:
+            y0 = P1[0]
+            coord = {(y0 + eps * d + j * 2 ** k) % M: (eps, j * 2 ** k) for eps in (0, 1) for j in range(len(P1))}
+            vals = {y: phi(y) for y in coord}
+            e0 = C256.val(vals[y0])
+            cost = {"d": C256.val(C256.sub(vals[(y0 + d) % M], vals[y0])) - e0}
+            if len(P1) > 1:
+                for s in range(k, M.bit_length() - 1):
+                    cost[s] = C256.val(C256.sub(vals[(y0 + 2 ** s) % M], vals[y0])) - e0
+            keys = list(cost)
+            for _ in range(30):
+                T = random.sample(sorted(coord), random.randrange(2, len(coord) + 1))
+                cands = [sum(cost[s] for s in S) for kk in range(len(keys) + 1) for S in itertools.combinations(keys, kk)
+                         if sum(1 for y in T if all((coord[y][0] == 1) if s == "d" else (coord[y][1] >> s & 1) for s in S)) % 2]
+                tot = [0] * n
+                for y in T:
+                    tot = C256.add(tot, vals[y])
+                assert cands.count(min(cands)) == 1 and C256.val(tot) - e0 == min(cands), (r, T)
+                checked += 1
+    print(f"(6) {levels_seen} level sets: one ball or two dipole-translate balls; the moment formula across two balls on {checked} random tie sets [{time.time() - t0:.0f} s]")
     print(f"runtime {time.time() - t0:.0f} s. The prize is not proved.")
