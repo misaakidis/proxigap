@@ -10057,5 +10057,55 @@ seven collision-free samples and `0` (a tie, the fold dies) on the orbit's sign 
 
 The prize is not proved.
 
+## 210. The whole mechanism as one binary number: the series formula is exact off ties, in the monomial basis every digit is a cancellation, the Lucas layer is the Gram radii, the turns are the ladder positions, the fraction of a turn is the position's own bits, and the fold shifts the binary point `[P]` / `[T]` / `[D]` harness `o026nx`
+
+*The user asked whether the whole general mechanism is visible, with all the digits: the turns `mod 2, 4, 8, …` and the fractions of a turn
+`1/2, 1/4, …`. This section states what is exact, what is bookkeeping, and what is not seen.* `[D]`
+
+**One formula, exact off ties** `[P]` / `[T]` (claim 1). Along its ray `Ψ_k(t) = Σ_e p_e t^e` with integer coefficients (the wound counts). At level
+`n`, with `x = 1 + π`, `Ψ = Σ_j c_jπ^j` where `c_j = Σ_e p_e·C(e, j)` are the binomial moments, and
+
+**`v(Ψ) = min_j (n·v₂(c_j) + j)`,**
+
+exact unless two positions congruent modulo `n` tie at the minimum (a zero on the circle), where the true depth is strictly deeper: the orbit's
+sign pattern at `64` has formula `196` and depth `228`, §200's lift accident. The three kinds of binary digits are all in this formula:
+- `v₂(c_j)`, the height, is the turn count: `mod 2` is Lucas, `mod 4, 8, …` are the Kummer layers;
+- `j` is the position, and its own binary digits are the fractions of a turn: the bit `n/2` of `j` is the half turn, `n/4` the quarter turn,
+  the doublings of M28;
+- the fold `k ↦ 2k` sends `c_j` to `c′_{2j}` plus carries at height `≥ 2` (§209), so `D = v(Ψ) − n` is one integer along the chain wherever
+  the fold conserves, read as `(row, column) = divmod(D, m)` at level `m`: `164 = 1.36` at `128` and `2.36` at `64`; `92 = 0.92, 1.28, 2.28`
+  down to `32`. The top column bit becomes the lowest row bit: the fold shifts the binary point.
+
+**What the monomial basis does not see** `[T]` (claim 1, the negative half). Kummer bounds each term: `v₂(p_e·C(e, j)) = v₂(p_e) + κ(j, e − j)`
+with `κ` the number of carries in the binary addition `j + (e − j)`; so `v₂(c_j) ≥ h(j) = min_e [v₂(p_e) + κ]`, with equality when an odd number
+of terms attain it. But `min_j (n·h(j) + j)` is `0` on every configuration: `c₀ = Ψ(1) = 0`, `c₁ = c₂ = 0` exactly (the collapse at the diagonal,
+§205), so the minimal terms cancel completely. **In the monomial basis the whole depth, the floor included, is cancellation**; a chord
+`t^{k_a} + t^{k_b}` is already a tie of two odd terms. The carries of Kummer bound single terms and never the sum. The structured part of the
+cancellation is the chord basis (§21's Sierpinski matrix); the Lucas layer of it is exactly §208's Gram radii, `j₀ = 4N + a + b`; the Kummer
+layers are the positions `j_h` of the first coefficient of height `h`, which have no closed form here.
+
+**The vertices realised** `[T]` (claim 2). At `j₀` the odd coefficient is an odd number of carry-free odd terms (`19`, `83`, `37`, `153` of them on
+the samples). At the mod-`4` vertex `j₁*` the coefficient is `2 mod 4` while its minimal terms have height `0`: an even number of odd terms
+cancel to leave one `2` (cancellation exactly `1`) on all but two sets, where height-`1` terms (bit-plane `1` without carry, or bit-plane `0` with
+one Kummer carry) realise it with no cancellation. The H counterexample's cluster of `56` zeros and the orbit's cluster of `64` are each one
+digit of cancellation, at `j₁* = j₀ − 56` and `j₀ − 64`. The maximal cancellation below `j₀` is about `20` digits on every set, in the collapse
+region.
+
+**The whole mechanism, as far as it is seen** `[D]`.
+1. *Position (fraction of a turn).* The Lucas layer. Exact: the sum of all `5 × 5` minors of the harmonic matrix (§208), `j₀ = 4N + a + b`, the
+   radii being the precisions at which the configuration's second moments acquire rank `2` and `4`; the excess is the parity cascade of the
+   chord depths (§209). The bits of `j₀` are the rotation symmetries of the leading pattern.
+2. *Turns.* The Kummer layers `h = 1, 2, …`: the positions `j_h`, the carry ladder, the top zero level `max_h (j₀ − j_h)/h`. Along octaves
+   each `j_h` doubles (§209 claim 3); it is set once, at the seed level, by the digits of the Cauchy weights `1 − 2x_b/(x_a + x_b)` below the
+   horizon `n − ν_max` (§39.2, §209). Modulo `4` the second digit relative to the closed form is Frobenius-compatible, and the true Frobenius
+   defect is `δĝ + Ψ₁²`.
+3. *The fold.* Exact on all layers: Frobenius on the Lucas layer, the explicit carry formula on the Kummer layers, a shift of the binary point
+   on the depth; losses only through zeros between circles, deaths and lift accidents only through ties (§200, §209).
+4. *Not seen.* A closed form for `j₁*` (the first turn) in terms of the configuration, i.e. the base of the octave induction at the seed level.
+   That is the campaign's (W\*) and (D), and the series basis shows why it is hard: the quantity is a cancellation of one digit among tens of
+   terms whose individual heights are `0`, decided by the orientation bits of the quarter-turn pairs, not by any single term's carries.
+
+The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
