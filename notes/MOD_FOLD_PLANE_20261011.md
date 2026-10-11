@@ -335,3 +335,82 @@ effect"). After one dilation the tower is generic and doubles. A generic tower d
   residue `s(s + 1)⁵` in §147. A proof would be the Pell analogue of the peer's `λ = 4N` (§§147, 148).
 
 The prize is not proved.
+
+---
+
+## M6. Binary trigonometry in the fold plane: every pair is a half-angle split of its centre, a quarter-turn pair is the hole split, the orientation bit is a digit of the centre, fold and dilation are the two binary shifts, and the towers are half-angle depths `[P]` / `[T]` / `[D]` harness `o026ld`
+
+*Binary trigonometry here means the trigonometry of the `2`-power angles: nested radicals `2cos θ = ε₀√(2 + ε₁√(2 + ⋯ + ε_{M−2}√2))` with
+Gray-code signs, Viète's product, the half- and double-angle formulas, and the nested-radical basis (discussion note H13.2, §22). This
+section uses it on the objects of M1–M5.*
+
+**Intuition.** In binary trigonometry a configuration is a binary tree of angles. Two points are a centre split by a half-angle. The
+half-angle's cosine carries how early they separate in binary (the pair energy), and the centre's cosine carries their sum. The fold
+doubles every angle, which strips the outermost radical. The dilation inserts the same innermost radical under every point. The hole `√2` is
+the innermost radical itself, so the Pell coordinates, which read the polygon at `±√2`, read it at the bottom of every point's tower. A
+quarter-turn pair is the special split whose half-angle *is* the hole angle `π/4`. Its two hole values are the centre's cosine times two
+half-angle squares, so modulo squares the pair is invisible one level up. `[D]`
+
+**Every pair is a split** `[P]` (claim 1). For chiral `k_a, k_b` put `c = (k_a + k_b)/2` and `a = (k_b − k_a)/2` (both integers), with centre cosine
+`C = 2cos φ` and half-angle cosine `2cos α`. Then
+
+`e₁ = C·2cos α`,  `e₂ = C² − 2 + 2cos 2α`,  `(Y − η_a)(Y − η_b) ≡ (C² + 2cos 2α) − C·2cos α·Y mod (Y² − 2)`.
+
+These are prosthaphaeresis and its product companion. `v(2cos α) = 2^{v₂(k_b − k_a)}` is the pair energy (the difference tree of §125) and
+`v(C) = 2` (the sum tree's base). Antipodal pairs (`α = π/2`, `2cos α = 0`) are pure scalars, M3's perpendicular shear.
+
+**A quarter-turn pair is the hole split** `[P]` (claim 2). With `C` the cosine of its centre (the short-arc midpoint, `α = π/4`):
+
+`e₁ = √2·C`,  `e₂ = C² − 2`,  Pell factor `C(C − √2Y)`.
+
+Two quarter-turn pairs give the closed form `C_aC_b·[(C_aC_b + 4) − √2(C_a + C_b)Y] = 2C_aC_b·(Y − C_a/√2)(Y − C_b/√2) mod (Y² − 2)`.
+- *In the Pell algebra* each pair acts as one virtual point of cosine `C/√2 = √2 cos φ`.
+- *Its elementary symmetric data* are twice that: `e₁ = √2C = 2·(C/√2)`.
+
+So a seed is not a five-point object in disguise; the two descriptions differ by the factor `2`, one turn.
+- *The hole values* are `W_± = C(C ∓ 2)`. By the half-angle formulas, `C − 2 = (y − 1/y)²` and `C + 2 = (y + 1/y)²` with `y = ζ_{4n}^{centre}`
+  the half-angle point. So **a quarter-turn pair's hole ratio `W₋/W₊` is a perfect square one level up**, `−cot²(φ/2)`: the mod-squares shadow
+  of a pair is trivial in the half-angle field.
+
+Checked on `100` random clusters at level `64`, both orientations of each pair, and the half-angle squares in `Z[ζ₂₅₆]`.
+
+**The orientation bit is a digit of the centre** `[P]` (claim 3). §125's orientation of a quarter-turn pair (top bit of `k + k′ + 2 mod 2n`) is bit
+`M − 1` of `(centre + 1) mod n`: whether the centre, one click on, lies in the second quarter modulo `π`, i.e. `sin 2(θ_c + π/n) < 0`. Lifting one
+point of the pair moves the centre to the other bisector and flips the bit. M2's octagon rule therefore reads in centres:
+- in an octagon each pair's centre is a point of the other pair (`c₀ + 16` and `c₀ + 32`);
+- the square class needs the free point at an edge midpoint of the octagon, on the side of the pair whose doubled centre has positive sine.
+
+**Fold and dilation are the two binary shifts** `[P]` (claim 4).
+- *The fold* `2cos 2θ = (2cos θ)² − 2` strips the outermost radical, the top Gray layer.
+- *The dilation* `k ↦ 2k − 1` inserts a `0` at bit `2`: bits `≥ 2` move up one and bits `0, 1` stay `1, 0`. In radicals, every dilated point gets
+  the same innermost layer (the hole label of class `1 mod 8`) and the old layers move one level out.
+
+So a dilated configuration is bottom-aligned, and a newborn is a configuration that uses both hole labels, both classes mod `8` (the seeds of
+§108). This is why M4's dilation laws are rigid: dilation adds no new information at the bottom, where the hole reads the polygon.
+
+**The towers are half-angle depths** `[T]` (claim 5; data of M5). `v(2cos(π/2^j)) = n/2^{j−1}` for `j ≥ 2`. Along the no-octagon square tower:
+- tie offset `= −v(2cos π/4) + 4`;
+- `excT = 2v(2cos π/4) + 2v(2cos π/16) − 12`;
+- floor excess `= v(2cos π/4) + 2v(2cos π/16) − 8`.
+
+After healing, the octagon and orbit towers have floor excess `v(2cos π/4) + v(2cos π/8) = 3n/4`. Every quantity that scales is the depth of
+one of the special half-angle cosines of the configuration: the quarter-turn split `π/4`, the octagon `π/8`, the interlacing `π/16`. The
+constants `−12, −8, 0` are the only data that do not scale. Checked at `64, 128, 256`.
+
+**The binary ladder** `[T]` (scratch `ladder.py`, level `128`). Split one centre `y` by `π/4, π/8, π/16` at a fixed five-point rest. In most rows
+`v(G₇) = v(G₅(rest)) + 8`, the value of `−h²G₅(rest)` (§116). Every binary split acts on the certificate like an antipodal pair to leading
+order, and the deviations (`−8, +16, +24` in `6` rows) are the rows where the split's half-angle term reaches the leading digit.
+
+**Reading** `[D]`.
+- *What binary trigonometry adds.* The configuration is a binary tree. Every node is a centre with a half-angle split, and every 2-adic
+  quantity seen in M1–M5 is a sum of half-angle depths plus a constant: the pair energies (`2cos α`), the sum tree (`C`), the floor, the tie
+  offset, the excess over the tie along towers. The hole is the bottom radical. A quarter-turn pair is the split whose half-angle equals
+  the hole angle, and that coincidence is what lets it pass through the Pell algebra as a single virtual point.
+- *For (ii).* A quarter-turn pair's hole ratio is a square one level up. Two pairs therefore leave the configuration's hole data unchanged
+  modulo squares, and the square class (M2: exactly two pairs plus one finer interlacing) is the case where the remaining hole data also
+  close up. Making "close up" precise, as a statement about the virtual points `C_a/√2, C_b/√2` and the rest at the level of the half-angle
+  field, is the binary-trigonometric form of (ii). `[C]`
+- *For the towers.* The constants `−12, −8` are where a proof would have to land. Everything else is a half-angle depth, fixed by the
+  configuration's binary tree and doubled by every dilation.
+
+The prize is not proved.
