@@ -8772,6 +8772,37 @@ So `μ − skeleton` bounds only the shallow member. (W) is the bound on how far
 
 The prize is not proved.
 
+**Addendum: general tie sets inside a tied ball, where the moment formula is exact and phantom corners are harmless** `[T]` / `[P]` given digit-multiplicativity (harness `o026mx` claim 5).
+
+Group the positions of equal opening order by their closeness profile to the singles. Positions that agree beyond the largest closeness have the same profile, so they form a **ball**, a coset of `2^{s₀}Z`, in which every position is tied, phantom positions included.
+
+On such a ball, the cube law at every base (§188; proved in the main regime in §192) makes the opening function multiplicative over the binary digits of the offset:
+
+`φ(y₀ + Σ_{s∈S} 2^s) = φ(y₀)·Π_{s∈S}(1 + μ_s)` up to deeper terms.
+
+To see this, flip one digit at a time; each flip is a carry-free move. So for any tie set `T` inside the ball,
+
+`Σ_{y∈T} φ(y) = φ(y₀)·Σ_S m_S(T − y₀)·Π_{s∈S} μ_s`,   `m_S = #{y ∈ T : the offset's digits contain S} mod 2`,
+
+the square-wave moments of §191. The tie lands at
+
+`e + min{ Σ_{s∈S} f_s : m_S odd }`,   `f_s = v(μ_s)` read from single moves,
+
+whenever that minimum is unique.
+- Exact on `960` random tie sets in tied balls at `256` and `512` (scratch `ballties.py`; `60` re-checked in the harness). The minimum was always unique, with per-digit costs such as `{28, 32, 64}`.
+
+What this does to the §190 addendum's caveats:
+- **(i) Phantom corners** are void inside a ball, because every position of the ball is tied and the cube law covers it.
+- **(ii) Equal costs** would need `Σ_{s∈S} f_s = Σ_{s∈S′} f_s` for two odd moments. This did not occur in the data. It is possible in principle (for example `f_a + f_b = f_c`), and it is then a next round of the same kind.
+
+**The general even tie** is therefore:
+- a sum over profile balls, each landing at its cheapest odd moment (`[P]` given the cube law, `[T]`);
+- plus ties **between balls of different profiles**. These are the swapped, dipole configurations: §181's Moore determinant for two openings, and §192's regime (ii) in general. This is the remaining open piece of the orientation-free part of (ET).
+
+The uniform bound of §190 claim 3 holds inside a ball: the cheapest odd moment costs at most `Σ_{s<log n} f_s < n`.
+
+The prize is not proved.
+
 ## 191. Square-wave sampling of the certificate: DC is parity, AC is carried by square waves, the sine is the quadrature wave (cosine XOR carry), every carry factors over the fibre of the fold, and the cube law is the digit-multiplicativity of the opening function's Mahler expansion `[P]` / `[T]` / `[D]` harness `o026na`
 
 **The picture.** Read the configuration as samples of a signal on the circle of `2n` roots and the fold as decimation by two. Everything below then follows from two facts:

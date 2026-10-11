@@ -27,7 +27,16 @@ Claims.
       [C].
   (4) [D] With section 182 (the survivors are P_X mod (1 + t)^m) the combinatorial skeleton of the core statement is read from
       (1 + t)-adic expansions over F_2: the survivors from the reduction of the configuration, the lead of a tie from the order of the tie set.
-Runtime: about 2 s.  The prize is not proved.
+  (5) [T] / [P] given digit-multiplicativity: general tie sets inside a tied ball.  Group the positions of equal opening order by their
+      closeness profile to the singles; positions agreeing beyond the largest closeness form a ball (a coset of 2^s0 Z) in which every
+      position is tied, phantoms included.  On such a ball the cube law at every base makes phi multiplicative over the binary digits of the
+      offset, phi(y0 + sum_(s in S) 2^s) = phi(y0) prod_(s in S) (1 + mu_s) up to deeper terms, so for any T inside the ball
+          sum_(y in T) phi(y) = phi(y0) sum_S m_S(T - y0) prod_(s in S) mu_s,   m_S = #{y : offset digits contain S} mod 2,
+      and the tie lands at e + min{sum_(s in S) f_s : m_S odd} when that minimum is unique (f_s = v(mu_s), read from single moves).
+      Exact on 960 random tie sets in tied balls at 256 and 512 (scratch ballties.py), all with a unique minimum; re-checked here on
+      random sets at 256.  So caveat (i) of the section 190 addendum (phantom corners) is void inside a ball; what remains open is a tie
+      spread over balls of different closeness profiles (the swapped, dipole regime).
+Runtime: about 5 s.  The prize is not proved.
 """
 import itertools
 import random
@@ -152,4 +161,37 @@ if __name__ == "__main__":
         assert (k, tau) == (k_want, tau_want) and tau <= sum(2 * d - 4 for d in mv) < 8 * k <= n - 8, (cs, k, tau)
         print(f"    n = {n}, {cs}: {len(T)} tied openings, k = {k}, moves {mv}, tau = {tau} <= {sum(2 * d - 4 for d in mv)} [{time.time() - t0:.0f} s]")
     print(f"(2) the order of the tie polynomial sets the scale of the tie [{time.time() - t0:.0f} s]")
+    # (5) the moment formula inside a tied ball, random tie sets at 256
+    from o026na_square_wave_sampling import opening_function
+    n = 256
+    C256 = Cyc(n)
+    M = n // 8
+    random.seed(17)
+    cls = [c for c in range(1, n, 4) if c < n // 2]
+    checked = 0
+    for _ in range(3):
+        r = [c + (n // 2) * random.randrange(2) for c in random.sample(cls, 3)]
+        phi = opening_function(C256, n, r)
+        vals = {y: phi(y) for y in range(M)}
+        dep = {y: (C256.val(v) if any(v) else 10 ** 9) for y, v in vals.items()}
+        e = min(dep.values())
+        y0 = min(y for y in dep if dep[y] == e)
+        digs = [s for s in range(M.bit_length() - 1) if dep[(y0 + 2 ** s) % M] == e]
+        offs = {}
+        for k in range(len(digs) + 1):
+            for S in itertools.combinations(digs, k):
+                offs[(y0 + sum(2 ** s for s in S)) % M] = sum(2 ** s for s in S)
+        assert all(dep[y] == e for y in offs)                          # the ball is fully tied
+        cost = {s: C256.val(C256.sub(vals[(y0 + 2 ** s) % M], vals[y0])) - e for s in digs}
+        for _ in range(20):
+            T = random.sample(sorted(offs), random.randrange(2, len(offs) + 1))
+            cands = [sum(cost[s] for s in S) for k in range(len(digs) + 1) for S in itertools.combinations(digs, k)
+                     if sum(1 for y in T if all(offs[y] >> s & 1 for s in S)) % 2]
+            tot = [0] * n
+            for y in T:
+                tot = C256.add(tot, vals[y])
+            assert cands.count(min(cands)) == 1 and C256.val(tot) - e == min(cands), (r, T)
+            checked += 1
+        print(f"    n = 256, r = {r}: ball of {len(offs)} tied positions, digit costs {cost}; 20 random tie sets land at the cheapest odd moment [{time.time() - t0:.0f} s]")
+    print(f"(5) the moment formula inside a tied ball on {checked} random tie sets [{time.time() - t0:.0f} s]")
     print(f"runtime {time.time() - t0:.0f} s. The prize is not proved.")
