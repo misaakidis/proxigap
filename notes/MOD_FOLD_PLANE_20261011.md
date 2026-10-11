@@ -244,7 +244,8 @@ floor excess `≤` (family's minimal tie offset) `+` (largest `excT`), with equa
 - *(iii) as a second-order statement.* Beyond the square threshold the excess is decided by the second-order terms `(Y_a², Y_aY_b, Y_b²)` and
   the next. The observed ceiling `n + 20` at both levels says the second-order form never cancels by more than `24` ticks. Bounding that is
   bounding the cancellation of a binary quadratic form in the two pairs' `Y`-terms: a finite question at each level, and the natural next
-  step. `[C]`
+  step. `[C]` `[X]` (M5): the ceiling is not a constant. On the dilation tower of `[1, 5, 9, 17, 25, 49, 57]` the excess over the tie is
+  `5n/4 − 12` (`n + 52` at level `256`), so the second-order cancellation grows with the level.
 
 The prize is not proved.
 
@@ -294,5 +295,43 @@ The square class does not double. Named rows (level `64 → 128`, (tie offset, `
   So a uniform statement plausibly needs only the newborn seeds at each level plus the one dilating square family. The census pattern says
   that family's `excT − n` is `+4, +12` at birth and `+20` after one dilation. Whether it keeps growing along a dilation tower is the decisive
   question for (iii) and the next computation (level `256` on the tower of `[1, 5, 9, 17, 25, 49, 57]`). `[C]`
+
+The prize is not proved.
+
+---
+
+## M5. Dilation towers at `64`, `128`, `256`: the no-octagon square class grows as `5n/4 − 12` over the tie, the octagon and the orbit heal once and then double, and every seed tower reaches about `3n/4` over the floor `[T]` / `[C]` / `[X]` harness `o026lc`
+
+**The question of M4, answered** `[T]` (claim 1). Does the no-octagon square class keep its excess over the tie at `n + 20`? No. Along the
+tower of `[1, 5, 9, 17, 25, 49, 57]` (`k ↦ 2k − 1` per level), (tie offset, `excT`) runs
+
+`(−28, 68) → (−60, 148) → (−124, 308)`   at `n = 64, 128, 256`,
+
+that is, tie offset `−(n/2 − 4)`, `excT = 5n/4 − 12`, floor excess `3n/4 − 8`. At each step the certificate gains `8` ticks over its dilation
+law (`excT ↦ 2·excT + 12`), so the excess over the tie is linear with slope `5/4`. **Bound (iii) is not "one turn plus a constant"; it is linear
+in the level, like every other piece.** `[X]` on M3's reading that the second-order form never cancels by more than `24` ticks. The floor
+excess `3n/4 − 8` is the framework's `3n/4` seven-point family (§§103, 146) seen in the fold plane.
+- The other no-octagon square row, `[1, 5, 13, 21, 29, 37, 45]`: `(−28, 76) → (−60, 140) → (−124, 284)`, generic doubling after birth.
+- The ramified-maximum row, `[1, 5, 9, 17, 33, 37, 53]`: `(−28, 52) → (−60, 108) → (−124, 220)`.
+
+**Octagons and the orbit heal once** `[T]` (claim 2).
+- `[1, 5, 9, 17, 29, 33, 49]`: `(4, 68) → (4, 92) → (4, 188)`.
+- The orbit `[5, 9, 21, 29, 37, 41, 53]`: `(28, 84) → (52, 44) → (100, 92)`.
+
+Floor excess `72 → 96 → 192` and `112 → 96 → 192`. The octagon's extra depth is a native-level effect (§104's "the cap is a native-level
+effect"). After one dilation the tower is generic and doubles. A generic tower doubles throughout: `[1, 13, 41, 57, 85, 101, 117]`
+`(−20, 20) → (−44, 44) → (−92, 92)`, floor excess `0`.
+
+**What the towers say in the fold plane** `[D]`.
+- *Every seed tower reaches about `3n/4` over the floor at `256`* (`184`, `192`, `192`), whatever its birth.
+- *The square class survives only on the no-octagon tower*, where the Pell tie stays at its minimum `−(n/2 − 4)` and the angle grows as
+  `5n/4 − 12`. The two coordinates of the fold-plane split diverge linearly in opposite directions while their sum stays `3n/4 − 8`. So
+  neither half can be bounded separately by anything better than a multiple of `n`. The right fold-plane statement of the core is a bound on
+  the sum, the floor excess, and its natural size along towers is `3n/4`.
+- *The Pell dilation laws of M4 as a pencil statement* `[C]`. Along its rotation pencil a Pell coordinate of formal degree `D` (`N` for `q₁`,
+  `N + 2` for `q̃₂`) is `t^{−D}R(t²)`. The dilation evaluates `R` one level up, at a point one tick from `s = 1`. So
+  `v(q(dil)) = 2v(q) − 2D` holds exactly when all `D` zeros of `R` sit at the generic closeness `2` from `s = 1`, the top coefficient being a
+  Schur function of the points themselves. The `q₁` exceptions (`−2N + 4`, only without a tie) would be two escaped zeros, as for the certificate's
+  residue `s(s + 1)⁵` in §147. A proof would be the Pell analogue of the peer's `λ = 4N` (§§147, 148).
 
 The prize is not proved.
