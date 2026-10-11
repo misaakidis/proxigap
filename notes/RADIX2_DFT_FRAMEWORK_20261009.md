@@ -8175,6 +8175,8 @@ off the two ties `δ = n/2` and `δ = n`. Hence:
 
 The transfer to the true certificate is the remaining part of (O). It uses the carry-free model's exactness off equality (§165, `[T]`) and the explicit carry corrections at equality (§116's birth defect, `−8`, and the §166 transients, `≤ 24` at `128`, both within `n/2`). The prize is not proved.
 
+*Note (§194)* `[X]` as a statement about the true certificate: the twisted model's drop is an artifact of the twist `I²`. The true certificate is one turn plus the *twist-free* `D(q₁q₂)`, and the fold conserves its excess exactly between collisions (§194 claims 2–4). The theorem above stands for the twisted model.
+
 *Addendum (§179, squares)* `[P]` (`o026mi` claim 5). For a chiral point, `η = x^{−k}(x^k + 1)² = x·σ²` and `x̄ = x^{−k} = x·τ²` (`k` odd): every letter is `x` times a square. So every homogeneous polynomial over `F₂` of degree `d` in the alphabet is `x^d` times a square, and `q₁q₂`, `A`, `B`, `A + B = D(q₁q₂)` and `F₀ = A + I²B` are perfect squares in `F₂[[π]]`, with `F(X) = I^N(√A + I√B)²`. The certificate's square root is the fold identity read one level up (the unfolded configuration `Y` with `Y² = X`). A test of "`q₁q₂` near a square" on *values* is therefore degenerate: the odd/even split that carries information is the one on polynomials before evaluation, where `D` acts and where `q₁q₂` has essentially no square part (`1` of `60`, `420`, `1512` monomials for `N = 5, 7, 9`). The prize is not proved.
 
 ## 180. Openings beyond the minimal ones (link (D) of §178): newborns, three pairs and nine points, and why (D) is collective `[P]` / `[T]` / `[D]` harness `o026mj`
@@ -8991,6 +8993,58 @@ The prize is not proved.
 - What is left of the orientation-free (ET):
   - the two-variable (pair-of-pairs) openings. Their cross chords give factors in `z_x z_y` and `z_x/z_y`, the same linear-factor bound applies, and a dipole there is a swap between the two pairs;
   - tie sets that are not cubes and straddle balls (§190's rounds).
+
+The prize is not proved.
+
+## 194. The twist-free transfer: the true certificate is one turn plus the carry-free derivative `D(q₁q₂)` of the cosine Pell product, with no quarter-turn twist, so the fold conserves the excess exactly `[P]` / `[T]` / `[D]` / `[X]` harness `o026ne`
+
+**Question.** (O) asks for the octave rule on the true certificate. §179 proved it for the twisted carry-free model `F = I^N(A + I²B)`, with `A = q₂Dq₁`, `B = q₁Dq₂` and `I = 1 + π^{n/2}`, and left the transfer open. The question here: which carry-free model *is* the true certificate?
+
+**Where `i` goes** `[P]` (claim 1). Use `J² = 2` for the cosine Pell product and `K² = −2` for a second one. The sine letter is `s = i(x − 1/x) = i(η − 2x̄)`. Pulling `i` out of the sine Pell product turns `J` into `K` and gives exactly
+
+`p₁ = i^N·q₁⁻(y)`,   `p₂ = −i^N·q₂⁻(y)`,   `y = η − 2x̄`,
+
+with `q⁻` the Pell coordinates of the shifted alphabet `y` under `K² = −2`. So
+
+**`G = i^N·W`**,   `W = q̃₂(η)·q₁⁻(y) − q₁(η)·q̃₂⁻(y)`,   `q̃₂^± = q₂ ± (N − 1)q₁`,
+
+a Wronskian of the cosine Pell vector against the shifted one, with nothing else in it. The quarter-turn constant survives only as the unit `i^N` and as the sign of `J²`. That sign moves the Pell recursion by `4a`, i.e. **two turns**.
+
+Every Pell coordinate has degree at most `2` in each letter. So the Taylor expansion in the shift `−2x̄` gives
+
+`G ≡ −2i^N·(q₂Dq₁ − q₁Dq₂)  (mod 4)`.
+
+Both identities are checked coordinatewise in `Z[ζ_{2n}]`.
+
+**The twist-free transfer** `[T]` (claim 2).
+
+**`v(G) = n + ord D(q₁q₂)`**, where `D(q₁q₂) = A + B` is computed in `F₂[[π]]` with the true exponents and lifts, with no `I`. This is §183's model, now with the true points.
+- Level `64`, every class set with a fixed random lift (scratch run `tf64.py`): exact on `11,431` of `11,440`. The `9` exceptions all have three quarter-turn pairs. The harness re-runs every twelfth set (`954`, all exact).
+- `1000` two-pair seeds at `64` and `128`, all exact, including the `51` where the product-rule halves cancel by more than a turn.
+- Random configurations, all exact:
+  - seven points: `400` at `128` and `80` at `256`;
+  - nine points: `400` at `64` and `150` at `128`.
+- Eleven points at `64`: `198` of `200` exact. The two exceptions have four quarter-turn pairs.
+
+**The twist is the artifact** `[T]` (claim 3). The twisted model of §§174–179 is exact **iff `δ = ord(A + B) − ord(B) < n`**, on every sample; there are no exceptions in either direction. When the halves cancel by a full turn or more, the twisted model keeps a spurious `πⁿB` one turn below the halves, and the true certificate is `6` or `14` deeper than it, exactly at the twist-free value. The true twist is the sign of `J²`, two turns down, and the carries cancel it at one turn. This is §165's "R–L collisions at equality" seen from the model side.
+
+**The octave law is exact conservation** `[P]` / `[T]` (claim 4). In characteristic `2` the fold squares every letter, and `D` commutes with the square. So `D(q₁q₂)(X²) = D(q₁q₂)(X)²`, and `ord F₀(X²) = ord F₀(X)` in own units (checked). Hence:
+
+**wherever claim 2 holds at `X` and at `X²`, `excess(X²) = excess(X)`.**
+
+At `128` the harness takes `12` configurations with `n/2 ≤ δ < n` and no quarter-turn pair. §179's twisted law predicts a drop of `6` or `14` on each; the true excess is conserved on all (a scratch run: `25` at `128` and `5` at `256`, the same). This is §168's conservation (`58/58`), now with a mechanism: **the Frobenius of the twist-free derivative.**
+
+**Retraction** `[X]`. §179's "each fold hides at most half a turn" and the safe form `excess(X) ≤ excess(X²) + n/2` (§178 addendum, L4's `(7/2)n`) describe the twisted model, not the certificate. The theorem of §179 stands as a statement about that model.
+
+**Scope** `[T]` (claim 5). Claim 2 is for configurations without antipodal pairs. At an antipodal pair the certificate is §116's exact product, and it can be shallower than `F₀`. The newborn `(345, 13, 309, 357, 397, 149, 341)` at `256` is exact, but its fold, with one diameter, is `24` shallower than `F₀`; the scratch run has losses `24`, `56`, `72`. These are §182's newborn losses: the certificate jumps to the cheaper five-point rest. Off antipodal pairs, the only exceptions found have three or more quarter-turn pairs: the transients of §178.
+
+**What it gives** `[D]`.
+- **(O) for collision-free folds is one statement:** *the halved certificate `−G/(2i^N)` is carry-free*, i.e. its valuation equals the carry-free order of its reduction `D(q₁q₂)`.
+  - Its first-order part is the Wronskian derivative `q₂Dq₁ − q₁Dq₂ = −q₁²·D(q₂/q₁)` of the Pell slope.
+  - In it the two product-rule halves enter with **opposite signs**, so their cancellation is a difference and makes no carry (the twin mechanism of §§148, 165).
+  - What remains to prove is that the second-order terms (`4·…`) never undercut it off antipodal and three-pair configurations.
+- With claim 4, the fold chain is exactly conservative between collisions. The excess of a configuration is decided where its chain first meets an antipodal pair (newborn, §§166, 182) or dies (seed, §§176, 189). L4 loses its `(7/2)n`: the bound becomes the newborn gaps plus the seed birth bound.
+- The seed analysis of §189 can use `D(q₁q₂)` directly. Its mixed term is §184's square, and claim 2 says that square is the true one even past `n/2`, wherever no third pair is present.
 
 The prize is not proved.
 
