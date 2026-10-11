@@ -6562,5 +6562,73 @@ zeros of the pencil at the birth level. The defect lemma (the defect strictly de
 peer takes it as a theorem, starting from the exact Chebyshev–Graeffe identity of the Pell products,
 `ω_fold(Z² − 2) = (−1)^N ω(Z)ω(−Z)` for `ω(Y) = ∏(Y − η_i)`. The prize is not proved.
 
+## 153. Cosine, sine and the polygon under the 2-adic DFT: the Pell side reads the polygon at the diagonals of the square, the sines are the Galois image of the cosines, and the turn in the floor is the sine–cosine (Hilbert) defect `[P]` / `[T]` / `[D]` harness `o026kp`
+
+**The question** (the user's): how does the DFT act on the cosines, the sines and the polygon, and are the sines the only issue? `[D]`
+
+**Intuition.**
+- *The polygon* is a comb of `N` spikes on the `2n`-clock. Its DFT coefficients, the windings, are all `2`-adic units for odd `N` (§102). So
+  its information is not in single harmonics but in the minors of the DFT matrix: the Vandermondes of the points, whose depths are the
+  difference tree (§§143–144).
+- *The cosine side* is the polygon folded by its mirror in the real axis (`η = x + x̄`, the trace to the real subfield). *The sine side* is the
+  same polygon after a quarter turn (`iξ(x) = η(ix)`).
+- For a chiral polygon (every `k ≡ 1 mod 4`) the quarter turn is not just geometry: it is a Galois automorphism. So sines and cosines are
+  `2`-adically the same object seen through `σ`.
+- What the certificate does with them is take a *difference*. It is the `d_xy` quadrupole of the square: the polygon read along one diagonal
+  pair minus the polygon read along the other. Antipodal diagonals are one turn apart `2`-adically, so this difference is exactly one turn
+  deep. That is the `n` in the floor.
+
+**The polygon at the diagonals** `[P]` (claim 1). With `J = ζ₈ + ζ₈^{−1} = √2`:
+
+`J − η = −x^{−1}(x − ζ₈)(x − ζ₈^{−1})`,   `J − iξ = −i x^{−1}(x − ζ₈⁷)(x − ζ₈⁵)`.
+
+So the Pell product of the cosine alphabet is the polygon's characteristic polynomial `f(z) = ∏(z − x_j)` read at the diagonal pair `{ζ₈, ζ₈⁷}`
+(and at `{ζ₈³, ζ₈⁵}` for `J = −√2`). The sine alphabet reads the same polynomial through the quarter-turned pairing. Antipodal diagonals
+differ by `2ζ₈`, of depth `n`; this is `η − ξ = 2/x`, the peer's "the Hilbert transform is the identity in characteristic `2`" (§149).
+
+**Chords** `[P]` (claim 2). `η_i − η_j = (x_i − x_j)(1 − x̄_i x̄_j)` and `ξ_i − ξ_j = (x_i − x_j)(1 + x̄_i x̄_j)`. Both alphabets share the
+difference factor, which is the polygon's own DFT minor (the difference tree), and both have a sum factor of depth `2` for chiral points.
+
+**The sines are the Galois image of the cosines** `[P]` (claim 3). `σ = σ_{1+n/2}` fixes `i` and moves every chiral point by the quarter turn,
+`σ(x_j) = i^{k_j} x_j = i x_j`. Hence:
+- `σ(η_j) = iξ_j`, and the sine Pell coordinates are `p = σ(q)` (this is §123's mirror, now as the Galois statement);
+- `G = B(q, σq)` with `B(q, p) = q₂p₁ + p₂q₁ + 2(N − 1)q₁p₁`, and `σ(G) = −G`;
+- `σ(Σ_S Vand(η_S)) = −Σ_S Vand(ξ_S)`, so **the cosine and sine committee sums have the same depth at every level**. Checked exhaustively on the
+  `715` Galois representatives at `64` (scratch `cossin_sk.py`) and on `30` class sets at `128`, `10` of them with an octagon.
+
+Chirality is what makes this work: for a mixed polygon `σ` would turn points by `±i`, not by one common quarter turn. So the sines carry no
+accident of their own. Every depth statement about the cosine side is the same statement about the sine side, and lemma (S) cannot tell them
+apart.
+
+**The turn is the Hilbert defect** `[T]` (claim 4; scratch `hilbert.py`). Replace the sine alphabet `iξ` by `iη`, which agrees with it below one
+turn (`iξ − iη = −2i/x`, depth `n`). The result is the cosine-only pairing `G_c = B(q(η), q(iη))`: the cosine alphabet read at both holes,
+`J² = 2` and `J² = −2`.
+- `G_c` is a full turn deeper than `G` on generic configurations (exactly `n` at levels `64` and `128`), and somewhat less on deep seeds
+  (`52`, `56` at `64`).
+- With dual numbers, `G = G_c + L + O(δ²)`, where `L = Σ_j δ_j ∂G/∂s_j` at `s = iη` and `δ_j = −2i/x_j`. On `11/11` configurations
+  `v(L) = v(G)`, and the remainder is `40`–`120` ticks deeper.
+
+Hence, to leading order,
+
+`H = G/2 = −i Σ_j x̄_j ∂_{s_j} B(q(η), q(s))|_{s=iη}`.
+
+**The reduced certificate is a derivative of a cosine-only object along the conjugate points.** The factor `2` (the turn in the floor) is the
+sine–cosine defect, and what is left is a cosine-side derivative.
+
+**So are the sines the only issue? No** `[D]`.
+- They are not an issue at all below one turn: Galois makes them the cosines (claim 3).
+- Their only contribution is the *quadrature*, the difference between the two diagonal readings, which is exactly one turn deep. It appears
+  in three places, all at the turn:
+  - the `n` of the floor (claim 4);
+  - the lift and orientation term `u` (lemma (U), at most about a turn; the rotation zeros of §150 approach by at most `n`);
+  - the quadrant `ω ∈ {±1, ±i}` of the fold law (§151).
+- The accidents themselves, the skeleton and the content `κ`, live in what the two alphabets share: the polygon's DFT minors, i.e. the
+  difference tree, weighted by the sum-tree units. That is why the octagon (a full 2-adic ball, a regular sub-polygon of directions) is the
+  whole problem at seven points (§147).
+
+In one line: **cosine = sine (Galois); the certificate = their difference (one turn); the accident = the polygon's minors (the tree).**
+
+The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
