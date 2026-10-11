@@ -10148,5 +10148,46 @@ the norm product is a square, and then the extra digits are the root approximati
 §210, `j₁*`, is therefore governed by the square class of `M̃` and by how close `D` sits to `√M̃`: the base of the octave induction is a
 root-approximation statement in `Q₂(ζ_{n/2})`, which is §49's open "root-approximation question", not solved here. The prize is not proved.
 
+## 212. The root approximation on the orbit: the lift accidents are the square sign patterns, the anti-certificate sits within more than a turn of one square root with the other root at exactly one turn, the losses are non-squares one digit under Hensel, and the square class is affine in the orientation bits `[P]` / `[T]` / `[D]` harness `o026nz`
+
+*Continuation of §211: in the square case `M̃ = m²` and `T̃² = −y(m − D)(m + D)`, so the excess over the tie is the mean of the two distances of
+the anti-certificate to the two roots. The Hensel peel of `o026ny`, continued past `2e` by the correction `s ↦ s(1 + π^{v − e})`, constructs `m`
+to any precision. Test object: the §110 orbit `(1, 5, 9, 17, 33, 37, 49)` at `64`, three quarter-turn pairs `(1, 33)`, `(5, 37)`, `(17, 49)`, and its
+sixteen sign patterns, the lifts `(l₁, l₂, l₃, l₄)` of the last four points.* `[D]`
+
+**Three classes** `[T]` (claim 1).
+
+| lifts of `(17, 33, 37, 49)` | `v(G) − n` | carry-free `j₀` | `e_tie` | `M̃` square | `v(D ∓ m) − v(m)` |
+|---|---|---|---|---|---|
+| `l₁ = 0`, `l₂ ≠ l₄` (four) | `212, 212, 228, 220` | `196` | `68, 68, 84, 76` | yes | near `72, 72, 104, 88`; far `64` |
+| `l₁ = 1`, `l₂ = l₄` (four) | `196` | `228, 220, 212, 212` | `52` | no | — |
+| the other eight | `164` | `164` | `20` | no | — |
+
+The first class is §200's lift accidents (zeros on the circle, true depth above the carry-free order): they are exactly the squares, with
+the excess over the tie beyond one turn. The second class is §200's clusters beyond the circle (carry-free order above the depth, the fold's
+losses): non-squares with `e_tie = 52`, one digit under Hensel's bound of one turn. The third class is the plain case.
+
+**The far root is at exactly one turn** `[P]` (claim 2). In the square case `D + m = (D − m) + 2m`; when `v(D − m) > v(2m) = n + v(m)` the other
+distance is `v(D + m) = n + v(m)` exactly. So `e_tie = ½[(near) + n]`, i.e. **the near root's distance is `2e_tie − n`**: `72 = 2·68 − 64`,
+`104 = 2·84 − 64`, `88 = 2·76 − 64`. The certificate's excess beyond one turn over the tie is half the anti-certificate's closeness to one
+square root of the norm product beyond that turn; and the two roots can never both be close, since they differ by `2m`.
+
+**The square class is affine in the orientation bits** `[T]` (claim 3). On the orbit, `M̃` is a square iff `l₁ = 0` and `l₂ ⊕ l₄ = 1`; the loss
+class is `l₁ = 1` and `l₂ = l₄`. This is §110's law ("the tie is the orientation parity of the two same-class pairs, affine in the lift bits"),
+now read as §57's mod-squares shadow of the right angle: flipping the orientation of a quarter-turn pair moves `M̃` across a square class, and
+the accident needs the two same-class pairs' orientations to disagree while the third pair's partner keeps its lift.
+
+**Squares without a tie** `[T]` (claim 4). The five-point sets `(5, 21, 25, 93, 117)` and `(13, 25, 65, 105, 121)` at `64` are squares with
+`e_tie = 68`, distances `72` and `64`, and no accident: depth `= j₀ = 124`. A square is necessary for an excess over the tie beyond one turn, not
+sufficient for a lift accident; the accident is the square together with a zero on the circle.
+
+**Reading** `[D]`. §49's root-approximation question now has its first exact instances: on the orbit the anti-certificate approaches a square
+root of the norm product to `72`, `88` or `104` level-`64` units (`8`, `24`, `40` beyond one turn), and which happens is decided by two orientation
+bits. The remaining question is the general bound: how close `D` can come to `√M̃`, uniformly in the configuration, when the shadow lands on
+the right angle. Hensel's peel gives `m` digit by digit from the Pell norms, and `D` is a determinant of the same Pell channels, so the distance
+`v(D − m)` is a carry chain on one coordinate of the fold plane; its closed form is the base of the octave induction and is not derived here.
+
+The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
