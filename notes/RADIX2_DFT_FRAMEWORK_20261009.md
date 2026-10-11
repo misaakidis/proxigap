@@ -8333,5 +8333,35 @@ the square of the carry-free Pell coordinate `q₁` of the five-point configurat
 
 This feeds the transfer at equality of (O) and the seed side of (U). Remaining: the depth of `q₁⁽⁵⁾` in closed form, and the transfer of the carry-free identity to the true certificate at depth `n + 2(ord δ + ord X)`. The prize is not proved.
 
+## 185. The three-pair reduction: the triple mixed term begins at degree four in the pair chords, with a closed-form square coefficient `[P]` / `[T]` / `[D]` harness `o026mr`
+
+**Where this sits.** For a seven-point seed with three quarter-turn pairs and one single, the lead is the sum of the three two-pair openings. Link (D) of §178 needs the triple mixed term `M_abc = S − lead` to lie deeper (`≥ 9` at `64`, §180). This section finds its leading part in closed form, the three-pair analogue of §175's `δ²X²`. The peer's §§183–184 found the same square structure on the certificate side. `[D]`
+
+**The leading coefficient** `[P]` (claim 1, exact over `GF(2³¹)` with truncated nilpotents).
+- `M_abc` is divisible by `h_ah_bh_c` (inclusion–exclusion; the one-pair openings have only three points and vanish).
+- Its trilinear coefficient vanishes identically: `C₁₁₁ = 0`.
+- Its degree-four coefficients are perfect squares in closed form:
+
+`M_abc = h_a h_b h_c · Σ⁴ · [h_a(y_b + y_c)² + h_b(y_a + y_c)² + h_c(y_a + y_b)²] + (degree ≥ 5 in the h)`,   `Σ = y_s + y_a + y_b + y_c`.
+
+Each coefficient is a square polynomial: its formal derivatives, taken through a fourth nilpotent at every base point, vanish. So in characteristic `2`, a mixed term at a coincidence of pairs is a square, for two pairs (`δ²X²`, §175), for three pairs (here), and for the certificate (§§183–184). The new ingredient is that `C₁₁₁ = 0`. With three pairs and one single, the trilinear part of the committee sum cancels, and the first surviving term carries one pair chord squared. That is a full `2Q` more than the trilinear count.
+
+**Margins** `[T]` (claim 2).
+- The leading term lies at least `9` deeper than the lead on all `245` three-pair seeds through class `0` at `64`, and at least `17` deeper on `300` random three-pair seeds at `128`.
+- The remaining terms lie at least `17` and `33` deeper.
+- The margins roughly double with the level, as expected from the extra pair chord `h_i` (order `2Q`) in every term.
+
+**What a written bound needs** `[D]`. The order of the leading term is `6Q + 4·ord Σ + ord[h_a(y_b+y_c)² + …]`.
+- `ord Σ ≥ max` over the three pairings of `min` of the two closenesses, because `Σ = (y_s + y_a) + (y_b + y_c)` and so on.
+- The bracket is at least `2Q + 2·min(S_ab, S_ac, S_bc)`, up to cancellation among its three terms.
+- These must be compared with the cheapest opening, energy `4Q + 4S_ab + 2d_sa + 2d_sb`, plus the tie term. This is a closeness-tree case analysis of the same kind as the `Φ ≥ 1` proof of §181, over the four anchors `s, a, b, c`.
+
+**Status of link (D) at seven points** `[D]`.
+- **Two pairs:** proved, apart from the correction terms (§§175, 181).
+- **Three pairs:** closed-form square leading term (here); the margin is computed exactly on all data, and its written case analysis is open.
+- **Newborns:** identity and energy bound proved; no-tie computed exactly (§180).
+
+The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
