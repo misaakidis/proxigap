@@ -415,3 +415,35 @@ other six differ from that value by `−16, −8, −8, +8, +16, +16`, five of t
   configuration's binary tree and doubled by every dilation.
 
 The prize is not proved.
+
+---
+
+## M7. The square class sits inside the square-wave equality set: every square-class set has a top quad with skeleton `W − 4`, and inside that set the minimal tie offset decides `[T]` / `[D]` harness `o026lf`
+
+*A cross-check proposed by the peer lane of §§152–158: §156's square-wave law bounds the skeleton by `W − 4`, where `W` is the largest order of a
+pair or a quad of the class set (`W_tree` of `o026kt`). Its equality case, a top quad (two quarter-turn pairs at cross distance `≥ 3`, `W = 40` or
+`48` at level `64`), is where §158's dilation `+4` and `skeleton ≡ 4 mod 8` live. The peer predicted the square class to be inside it.*
+
+**The test** `[T]` (claim 1; scratch `census64.py` + `topquad.py`, all `11,440` class sets at level `64`, lift `0`).
+- *Every square-class set is a top quad at equality.* All `388` square-class sets have `W ∈ {40, 48}` and skeleton `= W − 4` (`36` or `44`,
+  `≡ 4 mod 8`).
+- *The inclusion is proper.* The equality set has `960` members (`512` at `W = 40`, `448` at `W = 48`). Inside it the tie offset decides:
+
+| `W`, skeleton | square class (tie offset, `excT`) | ramified (tie offset, `excT`) |
+|---|---|---|
+| `40`, `36` (no octagon) | `(−28, 68)`, `(−28, 76)`: `256` | `(20, 20)`, `(20, 28)`: `256` |
+| `48`, `44` (octagon) | `(4, 60)`, `(4, 68)`: `128`; orbit `(28, 68 … 84)`: `4` | `(4, 44)`: `128`; `(12, 36 … 52)`: `128`; three pairs `(28, 20 … 52)`: `60` |
+
+- *Off equality.* Top-quad sets below equality (skeleton `16, 24, 32`) have `excT ≤ 28`. The no-octagon rows of M2 at `excT = n − 12` have `W = 36`:
+  they are not top quads.
+
+**Reading** `[D]` (claim 2). The fold-plane square class (the Hensel regime of §§49, 65, 71) is the square-wave equality set cut by the
+minimal tie offset of its family. The two lanes see the two halves of one condition:
+- the skeleton side (characteristic `2`, square waves) sees the top quad, i.e. the cheapest committees cancel as far as the quad allows;
+- the Pell side sees whether the Pell tie sits at its floor, `−(n/2 − 4)` without an octagon, `4` with one.
+
+When both happen, the certificate is at its second-order depth against Pell coordinates at their shallowest (M3), and the excess over the
+tie passes one turn. In binary trigonometry (M6): a top quad is two hole splits whose centres are an eighth turn (`W = 48`, the octagon) or a
+sixteenth turn (`W = 40`) apart, and the tie offset decides on which side of the hole the remaining points pull the Pell coordinates.
+
+The prize is not proved.
