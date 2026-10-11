@@ -36,6 +36,8 @@ Claims (each asserted below).
   (10) [T] Independent ties add: at seventeen points the cherry-floor law with W - 1 fails.  J = {0, 2, ..., 30} + {1} (two double quads
       and a single) has e_C = e~ = 44, n0 = 16, W = 24 and ord sigma_5 = 68 = e_C + W.  The largest code weight of an even subset is 30
       (the sixteen even classes), so ord sigma_5 <= e_C + W_even - 1 holds there.
+  (11) [P] Dilation theorem (five and seven points; framework section 158, claim 3).  For the facet sum sigma_(N-2) of N = 5 or 7 classes,
+      skeleton(2J) = 2 skeleton(J) + (skeleton(J) mod 2): one fold doubles the skeleton and adds one exactly when the sine half decides.
 Runtime: about 2 minutes.  The prize is not proved.
 """
 import itertools
@@ -270,9 +272,19 @@ def part10():
     check("(10) the sixteen even classes have code weight 30 = W_even", H.w_code(list(range(0, 32, 2))) == 30 and o <= eC + 30 - 1)
 
 
+def part11(rnd):
+    for N in (5, 7):
+        for _ in range(25 if N == 5 else 15):
+            J = tree_config(rnd, rnd.choice([4, 5]), N)
+            J2 = [2 * j for j in J]
+            r = N - 2
+            sk = tord(sigma(J, r)) - H.e_min(J, r); sk2 = tord(sigma(J2, r)) - H.e_min(J2, r)
+            check("(11) dilation: skeleton(2J) = 2 skeleton(J) + (skeleton(J) mod 2) (N = %d)" % N, sk2 == 2 * sk + (sk % 2), (J, sk, sk2))
+
+
 if __name__ == "__main__":
     t0 = time.time()
     rnd = random.Random(27)
-    part1(rnd); part2(rnd); part3(rnd); part4(rnd); part5(rnd); part6(rnd); part7(rnd); part8(rnd); part9(rnd); part10()
+    part1(rnd); part2(rnd); part3(rnd); part4(rnd); part5(rnd); part6(rnd); part7(rnd); part8(rnd); part9(rnd); part10(); part11(rnd)
     for k in sorted(COUNT): print("%-110s %5d" % (k, COUNT[k]))
     print("ALL ASSERTS PASSED  %.0f s" % (time.time() - t0))

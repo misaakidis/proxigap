@@ -1741,6 +1741,53 @@ agent's "excess adds" (§27.5b) in its general form.
 their crossing patterns inside the code weight of their union. In the example `W_even = w(the sixteen even classes) = 30`, and
 `68 ≤ 44 + 30 − 1`. This is being tested.
 
+### 27.5e The dilation theorem: one fold doubles the skeleton `[P]` (five and seven points)
+
+**Theorem 27.10.** Let `N ∈ {5, 7}`, let `J` be `N` distinct classes, and let `skeleton(J) = ord σ_{N−2}(J) − e_min(J)`, the facet sum of
+Lemma 27.7. Then
+
+> `skeleton(2J) = 2·skeleton(J) + (skeleton(J) mod 2)`.
+
+One fold doubles the skeleton, and adds one exactly when the sine half decides. This is framework §158, claim 3, which was `[T]` on 715
+orbits there. The proof does not use `W`, so it is untouched by the seventeen-point failure.
+
+*Picture.* Write the facet root as `Δ = A + uB`, with `u = 1/t`, `A` the cosine (parent) part and `B` the sine part. The fold is the
+semilinear Frobenius `φ(A + uB) = A² + uB²`. Its two halves have `t`-orders of opposite parity (`4·ord A` against `4·ord B − 1`), so they
+cannot cancel: this is the butterfly. What remains is a tail, and the tail is made of tangents.
+
+*Proof outline.*
+1. **Exact one-fold expansion.** `Δ(2J) = φ(Δ(J)) + Σ_{m≥1}[u^{2m}(A_m + B_{m−1})² + u^{2m+1}B_m²]`. Here `A_m, B_m` are jet sums weighted by
+   `h_m` of the chord tangents, and a chord tangent is `ρ_{jl} = D_{j+l}/C_{j+l}`.
+   - This comes from `√y_{2j} = y_j + uD_j²` and expanding `∏(1 + uρ)^{−1}`.
+   - The first tail coefficient is exactly `B²`.
+2. **The tail is tangents.** The tangent addition law turns `h_m(τ(j + l))` into monomials `τ_j^pτ_l^qT^{−n}` of weight `≥ 1`.
+   - The `τ_l` factors are plain sums.
+   - The `τ_j` factors are jet sums `S[Cτ^P]`, which gain `P − 1` orders, or `P` when `A` decides (the graded floor).
+   - So the `m`-th tail term gains about `m`, while the fold needs only about `m/2`.
+   - The one delicate term is `A₁ + B` when `B` decides. It is exactly `Σ_{j<l}(λ_jD_l + λ_lD_j)·(1 + C_{j+l})/C_{j+l}`, and this reduces to sums
+     of angle functions (§27.5c).
+3. **Angle-function sums do not cancel further than the tangent.**
+   - Every jet sum is a node sum `Σ_v ΔF_v·Λ(R_v)`, and the node weights obey the **cluster law**: the leading order of `Λ(R_v)` is decided
+     by the Lucas parity of `binom(|L_v| + |R_v| − 2, |R_v| − 1)`, and when that parity is even, by the deepest outside level with an odd
+     count.
+   - Across the cancelling (low) nodes, an angle function moves by its value at a base node, times `A`, plus differences no smaller than
+     the tangent's (the mean value and variation lemmas). Its Möbius coefficients on a cube of half-sums are never smaller than the
+     tangent's, because `popcount(m) ≤ ⌈m/2⌉`.
+   - The identity `B − τ₀A = Σ(τ differences)·(block sums)` then forbids any extra cancellation (the star lemma).
+4. **The low nodes at five and seven points.**
+   - At `N = 5` the cluster law leaves only a pair.
+   - At `N = 7` §26 gives them: the tied pair, plus one satellite cherry in a single exceptional family.
+   - In both cases the star hypotheses hold. ∎
+
+Numerically, `ord_t Δ` dilates on 600 sets with `N = 5, 7`, on 1,500 deep tries, and on 400 tie-prone sets. The harness re-checks the
+skeleton law directly from `σ_{N−2}`.
+
+**At every odd `N`.** Given two node conditions, (S2) and (S3), the same argument proves the dilation law for facet sums, and so does an
+odd count of minimal tangent moments, which follows from a tangent-coincidence theorem.
+- (S2) and (S3) are not yet proved. They held in every set tested, and they decided all 435 sets with cancelling nodes.
+- For the nine-point committee sum, the Gram area `h` dilates (120 of 120 sets), but the eight-point facets inside the condensation do not
+  dilate individually (19 of 240 fail). So the nine-point fold step must go through the near-square form of §27.5b.
+
 ### 27.6 What remains for `N ≥ 9`
 
 The recursion is now: **facet law (jets) → condensation → excess adds → floors as iterated cherry deletions.** Since independent ties add
@@ -1751,8 +1798,8 @@ pattern. What it still needs:
    - The general tie lemma (Lemma 27.2) should replace the three tie shapes.
    - Measured on 257 of 257 nine-point facets; in 17 of them the even half decides.
 2. **Near-square ties.** Show that some admissible pair always separates (`P₁ ≠ P₂`). One sample set has `P₁ = P₂` for all 36 pairs.
-3. **The fold induction (depth).** The tie shapes beyond disjoint pairs (cherry cubes, through the cluster law in the Lucas-even case),
-   the higher tail terms, and the Hankel (determinant) version of the fold.
+3. **The fold induction (depth).** It is proved for facet sums at five and seven points (Theorem 27.10). For every `N` it still needs the
+   two node conditions (S2), (S3) and the nine-point Hankel step, which goes through the near-square form.
 4. **The code level for `N ≥ 11`.** A multi-digit (tensor) version of Theorem 27.9; and the cross-ratio bound of the Klein law.
 
 **Status.** New `[P]`:
@@ -1767,7 +1814,8 @@ pattern. What it still needs:
 - the condensation identity, the recursive floor (Theorem 27.8), excess-adds and the odd-decided spectator ties;
 - the code-level bound `g ≤ e_C + W − 1` at nine points (Theorem 27.9) and the Klein product digit rule;
 - the characteristic-2 circle `x^{−m} = C_m + θD_m`, the node form, the mean value and variation lemmas, and the pair-tie theorem (§27.5c);
-- the Klein cross-ratio bound and the tensor-tie law (§27.5d).
+- the Klein cross-ratio bound and the tensor-tie law (§27.5d);
+- **the dilation theorem for five and seven points (Theorem 27.10)**: one fold doubles the skeleton, plus one when the sine half decides.
 
 New `[X]`: the cherry-floor law with `W − 1` fails at seventeen points (§27.5d); the candidate repair uses `W_even` `[C]`.
 
