@@ -8516,5 +8516,28 @@ So CORE2 for every `N` follows from two statements, (O)'s transfer and the even-
 
 The prize is not proved.
 
+**Addendum: the five-point expansion is an exact identity, and (D) in the true model is a statement about differences on the cube of pairs** `[P]` / `[D]` (harness `o026mu` claim 4).
+
+For a configuration `S = r ∪ P` and any units `ε_j`, define two operators on functions of sub-configurations:
+- `C_j F(Y) = ε_j η(x_j⁴)·F(Y − P_j)`: remove pair `j` and scale by its quarter-turn factor;
+- `D_j = 1 − C_j`.
+
+The operators of different pairs commute, and `Π_j (C_j + D_j) = 1`. So
+
+`G(S) = Σ_{I ⊆ P} Π_{j∉I} ε_j η(x_j⁴) · D_I G(r ∪ P_I)`,   `D_I G(r ∪ P_I) = Σ_{K⊆I} (−1)^{|I∖K|} Π_{j∈I∖K} ε_j η(x_j⁴)·G(r ∪ P_K)`.
+
+This is Möbius inversion on the cube of sub-configurations `r ∪ P_K`. The certificate vanishes on one and three points, so the terms with `|r| + 2|I| < 5` vanish. For `|I| = i₀` the difference is exactly the five-point certificate `G₅(r ∪ P_I)`. Checked exactly on seeds with two and three pairs (arbitrary units) and on a newborn.
+
+What this changes `[D]`:
+- The expansion of §182 claim 7 is an **identity**; only its depth statement is measured. The precise form of (D) in the true model is: for a suitable choice of the units `ε_j`, the higher differences `D_I G(r ∪ P_I)` (`|I| > i₀`, the mixed terms) lie deeper than the cheapest minimal term.
+- In characteristic `2` these differences are the mixed terms that §§175, 183–185 found to be squares. `η(x⁴) ≡ −η(x²)²` mod `2` is why the removal operator and §116's closed pair agree there (proxigap-f6's remark in M23).
+- For a newborn (`i₀ = 0`):
+  - the `I = ∅` term is the survivors' `Π ε_j η(x_j⁴)·G(r)`;
+  - `D_j G(r ∪ P_j) = G(r ∪ P_j) − ε_j η(x_j⁴) G(r)` is the opening difference of pair `j`, whose depth §182 measured.
+
+So the octave transfer of newborn folds, the seed lead, and the even ties are all statements about one object: the finite differences of `K ↦ G(r ∪ P_K)` on the cube of pairs. (ET) asks how far they can cancel.
+
+The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
