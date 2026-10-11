@@ -389,3 +389,103 @@ outsider pieces combine to `−2y₀` (step (A) of §58), and then the even-tier
   - the exact committee split and residue formula.
 - *New `[T]`:* the depths in §9.
 - *Unchanged:* (Core₂) for `N ≥ 7`, (S), (U), uniformity in `N`, the octave rule, and the scoreboard items O2–O6. **The prize is not proved.**
+
+---
+
+# Addendum 2: induction in characteristic 2 for lemma (S) — exact recursions, a tie law, and where the induction does not close
+
+*Harness `experiments/o026qc_char2_induction.py` (about 25 s). The model is the carry-free one of framework §§154, 156 and 158. Over
+`F₂[[π]]`, with `x = 1 + π`, `T = x + 1/x` and `y(j) = Box_{1+4j}(x)`, the committee sum is `S(J) = Σ_{|B|=5} ∏_{a<b∈B}(y_a + y_b)`, and
+`S = s_{4321}(y)` for odd `|J|`. Chord orders are `c(a, b) = 2^{v₂(a−b)}` in `T`-units, and the skeleton is `ord_T S − e_min`.*
+
+*The target is the peers' square-wave law, `skeleton ≤ W − 1` (§156; `W` is the largest order of a pair or complete quad on the 2-adic tree).
+It is lemma (S) in its sharp form, because `W ≤ 3n/4` and the model is exact below `3n/4`. This addendum was asked for as a proof by
+induction or recursion. **The induction does not close.** What follows is what is proved, what is checked, and exactly where it fails.
+**The prize is not proved.***
+
+## 10. Staircase committee sums in characteristic 2: vanishing and a Hankel form `[P]`
+
+**Lemma A.** Let `n` points `y_a` lie in a field of characteristic 2, let `r ≤ n`, and put `d = n − r`. Then
+`σ_r := Σ_{|B|=r} V(B)` vanishes if `d` is odd, and if `d` is even
+
+> `σ_r = Vand(y)·det[q_{2(i+j)+1}]_{0 ≤ i,j < d/2}`,   `q_k = Σ_a y_a^k/F′(y_a)²`,   `F = ∏(Y + y_a)`.
+
+*Proof.*
+1. *Complements.* With `C = B^c` and `λ_a = 1/F′(y_a)`, `V(B) = Vand·V(C)∏_{c∈C}λ_c`.
+2. *Expand.* In characteristic 2, `V(C) = Σ_{bijections C → {0, …, d−1}} ∏ y_c^{e(c)}`, a permanent. So `Σ_{|C|=d} V(C)∏λ_c` is a sum over injective
+   assignments of exponents to points. Möbius inversion over coincidences rewrites it over set partitions of `{0, …, d−1}`, each block `Q`
+   carrying `Σ_a λ_a^{|Q|} y_a^{Σ_Q e}` with coefficient `(−1)^{|Q|−1}(|Q| − 1)!`.
+3. *Kill the blocks.* Blocks of size at least 3 have even coefficient. Singletons give `Σλ_a y_a^e = 0`, because `e ≤ n − 2` (Lagrange). A pair with
+   even sum gives `Σ_a u_a^m/G′(u_a) = 0`, with `u = y²` and `m < n − 1`.
+4. *What survives.* Only perfect matchings of `{0, …, d−1}` pairing an even exponent with an odd one remain. That needs `d` even, and the
+   matchings assemble into the stated permanent, which in characteristic 2 is a determinant. ∎
+
+For `n = 7, r = 5` this is the peers' `s_{4321} = Vand·q₁`, the "divided difference of the square root" (§154). The lemma is checked as a
+polynomial identity in `GF(2³¹)` on 132 instances.
+
+## 11. The points one level down: every configuration is a butterfly `[P]`
+
+**Lemma B.** Every class `j` has a parent `c`, with `j = 2c` (even branch) or `j = −1 − 2c` (odd branch, through the mirror `Box_k = Box_{−k}`), and
+
+> `T·y(j) = T·y(c)² + D_j²`,   `D_j = x^j + x^{−j}`.
+
+*Proof.* Split `Box_{2k−1} = Σ_{|i|≤k−1} x^i` by the parity of `i`. The even part is `Box_k(x²) = Box_k²`. The odd part is
+`x^{−(k−2)}(x^{k−1} + 1)²/(x + 1)²`. Write `k = 1 + 4c` in the even branch and `k = −1 − 4c` in the odd one. ∎
+
+The even branch is the peers' doubled pulse (§158); the odd branch is new. Consequences:
+- `y(j) = α² + Tβ²`, with `α = y(c)` and `β = D_j/T`, is the unique square-plus-`T`-square decomposition.
+- So for **every** configuration `S(J) = S(Ŷ)²`, with `Ŷ = y(C) + √T·β`. The dilation butterfly of §158 is the case of even classes.
+- The perturbation `√T·β` is non-perturbative exactly on odd classes, where `β` is a unit: cross-parity chords have `T`-order 1 whatever the
+  parents are.
+
+**Two-cluster leading form** `[T]`. Split `J` by parity into halves with parents `C₀` (odd size) and `C₁`. Lemma A kills the wrong-parity `σ`s, so
+the square half of `S` is led by
+
+> `Φ = σ₅(C₀) + T²σ₄(C₁) + T³σ₃(C₀)σ₂(C₁)`.
+
+This is a recursion on the family of staircase sums `{σ_r}` one level down. It predicts `ord S = 2·ord Φ` on about 80% of mixed-parity samples at
+levels 64 and 128. On the rest, the `T`-half (from `(α_a + α_b)²/T` in the cross chords) or square corrections lead, or ties cancel.
+
+## 12. The pair recursion and a tie law `[P]`
+
+**Lemma C (twin identity).** For any pair `(p, p′)` of an odd configuration, the committees containing exactly one of `p, p′` sum to 0.
+
+*Proof.* Let `R` be the other points. Those committees contribute `g(y_p) + g(y_{p′})`, where `g(Y) = σ₅(R ∪ {Y}) + σ₅(R)`. By Lemma A, `σ₅(R ∪ {Y})`
+vanishes, since `R ∪ {Y}` has an even number of points. So `g` is constant and the two terms cancel. ∎
+
+Hence `S = V(R) + δ·h`, with `δ = y_p + y_{p′}` and `R` the other `N − 2` points: the committees avoiding both, plus those containing both. For
+`N = 7`, with `F_R(Y) = ∏_{c∈R}(Y + y_c)` and `Ψ(Y) = σ₄(R ∪ {Y})`:
+- `S = [F_R(y_{p′})Ψ(y_p) + F_R(y_p)Ψ(y_{p′})]/δ`;
+- `(F_RΨ)′ ≡ V(R)` (the restriction rule), so `F_RΨ = V(R)Y + Q²` and `h = F_R[Y, Y′]Ψ[Y, Y′] + Q[Y, Y′]²`;
+- `h(Y, Y) = F_R^{[2]}Ψ + F_RΨ^{[2]}` (second Hasse derivatives).
+
+**Corollary C′ (tie law).** If `R = J ∖ {p, p′}` is a cheapest committee, then either the skeleton is 0 or `ord(δh) = e_min`. So an accident forces
+a tie between the cheapest committee and the committees through its complementary pair, for every cheapest committee at once.
+
+*Proof.* `ord S ≥ e_min` (the floor), `S = V(R) + δh` and `ord V(R) = e_min`. ∎
+
+## 13. Where the induction does not close `[T]` / `[X]`
+
+The natural induction removes the deepest pair, `S = V(R) + δh`, and inherits `skeleton = e(R) − e_min` whenever `δh` is deeper.
+- On the whole level-64 census, every class set with a unique deepest pair (2352 of 5005) has `ord δh > e(R)`. So the inheritance holds there.
+- **It is false in general** `[X]`. At level 128, `J = (0, 64, 1, 33, 17, 49, 9)` has a unique deepest pair at depth 6, and `e(R) − e_min = 68` exceeds
+  `2^B − 2 = 62`, the inequality this route needs. The true skeleton is 57: `δh` ties `V(R)`.
+- The level-64 census is too shallow (tree depth at most 3) to test inductive steps.
+- The two-pair analogue of the twin identity is false (0/40), and so is the reduction to three committees for three pairs plus a singleton.
+- **The square-wave law itself survives.** There are no violations on 450 tree-structured configurations at levels 6, 7 and 8, with equality attained
+  at each level, and the counterexample above satisfies `57 ≤ W − 1 = 63`.
+
+**What a proof by induction has to control** `[D]`. In the pair recursion, it is the order of `δh`, through
+`h(Y, Y) = F_R^{[2]}Ψ + F_RΨ^{[2]}` and its first `δ`-corrections. In the level recursion (Lemma B), it is the Hasse layers
+`H_k = Σ_B` (committee products with `k` cross chords replaced by `β`-differences), for `k ≤ 6`. In both cases the inductive hypothesis has to
+cover a larger family than `{σ_r}`: committee sums with chords at chosen tree levels replaced by units.
+
+The equality cases (the top quads) say that this family must see the Klein group of the top quad, which is the peers' twin-involution idea (§156)
+and which Lemma C proves for one pair but which fails, as an identity, for two.
+
+**Status.**
+- *New `[P]`:* Lemma A (vanishing and Hankel form); Lemma B (two-branch recursion, odd branch new, and the butterfly for every configuration);
+  Lemma C (twin identity, pair formula, `(F_RΨ)′ = V(R)`); the tie law.
+- *New `[X]`:* the deepest-pair inheritance.
+- *`[T]`:* the square-wave law at levels 6–8 on tree-structured samples.
+- *Not proved:* the square-wave law, lemma (S), lemma (U), uniformity in `N`. **The prize is not proved.**
