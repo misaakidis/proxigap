@@ -7517,5 +7517,32 @@ The radius law guarantees the ordering: a circle of weight `w` and index `i` can
 
 The prize is not proved.
 
+## 168. The dynamic picture with the fold as time: the fold is the binary shift, the excess is conserved between collisions, collisions are explicit, and every accident is the shadow of the configuration's first collision `[P]` / `[T]` / `[D]` / `[C]` harness `o026ls`
+
+**The question** (the user): there should be one simple general mechanism behind all of this; look at the dynamic picture with the fold as time. Here it is, assembled from §§116, 130, 132, 156, 158, 162–166 and the new checks below.
+
+**Time is the binary shift** `[P]` (claim 1). One tick halves the level and keeps the integer exponents, reducing them mod `2n' = n`: the top bit of every exponent, its lift, is erased. Two points whose difference `D` has `v₂(D) = b` keep the same pair energy `2^b` in their own units at every level, until they turn antipodal after
+`t = m − b` folds (from level `n = 2^m`).
+So **the pair energy is a discounted collision clock, `2^b = n·2^{−t}`**. Pairs that will collide soon are expensive, and pairs that will collide late are cheap. The floor `E_min` is the cheapest committee's discounted collision times.
+
+**The excess is conserved between collisions** `[T]` (claim 2). On `80` fold chains from level `256` down to `16`, every fold step at which no pair becomes antipodal or coincident leaves the excess `v(G) − 28 − n − E_min` exactly unchanged in own units: `58` of `58` steps. Every change happens at a collision event. The certificate dies only with at least two antipodal pairs (§132). The peer's exhaustive octave test at `128 → 64` (§166) has the same shape: deviation `0` outside the collision and transient classes. This is the octave rule (§130) read as a conservation law.
+
+**Collisions are explicit** `[P]` (§116). When a pair turns antipodal, the certificate factors exactly: `G = −(2 − η²)²·G_{N−2}(rest)`. The pair drops out, the factor contributes the four ticks of each of its two points, and the excess jumps by an explicit amount (for a one-pair newborn, `excess = E(rest) − E_min`, §116 claim 4). When two disjoint pairs turn antipodal at the same tick, the configuration dies.
+
+**Consequences.**
+- *Every accident is the shadow of the first collision* `[D]`. Since the excess is conserved until the first collision, the excess at time `0` equals the excess just before it.
+  - If that first collision involves one pair, everything is explicit (§116).
+  - If it is a double collision (the configuration is a seed, one fold before death), the excess is the seed's own excess. That is the only non-explicit datum, and the square-wave law bounds it (§156): skeleton `≤ W − 4` with `W = n(2^{−t_pair} + 2^{−t_cross})`, the discounted collision times of the top quad. That gives `≤ 3n/4 − 4` for seven points.
+- *The lift law is a corollary* `[T]` (claim 3). The fold erases the lifts, so a configuration whose excess equals its fold's cannot depend on its lifts. On `100` configurations at `128` with no quarter-turn pair, every lift pattern gives the same excess, equal to the fold's. Lifts can act only one fold before a collision, which is where §162 found them: the equality configurations are two-quarter-turn-pair seeds. The `u` of lemma (U) is a transient that the next tick erases.
+- *Carries are the only way the shift and the certificate disagree* (§165). On the carry-free layer the tick is exact Frobenius (depth doubles, i.e. is conserved in own units). Conflicts are carry collisions, and they sit at equality, i.e. again one tick before death.
+- *Uniformity in `N`* (§166). Conservation and the explicit collisions hold for every `N`. So the excess of any configuration is its seed's excess plus explicit jumps, and the peer's propagation gives `excess < (5/2)n + B(n)` from any linear birth bound `B(n)`.
+
+**The mechanism in one sentence** `[C]`. Under the fold, which shifts binary digits out at the top, the certificate's excess is conserved and changes only when two points collide. So every accident is a future collision seen from the past, and the deepest ones are the seeds, whose two pairs collide at the next tick. The core statement then needs only:
+- the seed bound: the square-wave law, for (S);
+- its carry collision: one turn at most, for (U);
+- the conservation law off collisions: the octave theorem, with the transients bounded.
+
+The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
