@@ -9529,6 +9529,10 @@ So **(O) for collision-free folds follows from H.** In Newton terms, H says the 
    - That holds if every such cancellation is a divided difference of chord products, i.e. (C)(i) of §178 for the certificate, since its zeros are chord zeros again.
    - Quarter-turn pairs bring the `i`-twist into the cancellation. That is where non-chord clusters appear, and where the seed analysis of §§176, 189 takes over.
 
+**Addendum** `[X]` (2026-10-11). Claim 4, conjecture H, is false: `(25, 57, 137, 149, 173, 225, 233)` at `128` has no quarter-turn pair,
+finest chord `32`, and `56` zeros at level `56`; the §110 orbit's sign patterns read at `128` have `d = 32` and clusters at `80`, `88`, `96`.
+See §205 (harness `o026ns`). Claims 1–3 stand, with claim 2's universality restricted to sets carrying both residues modulo `8` (§204 claim 2).
+
 The prize is not proved.
 
 ## 203. The coefficient side of the zero confinement H: the carry ladder, the confinement in the second Witt digit, the square root as the unfolded configuration, and H as the fold's carry inequality on the whole valid annulus `[T]` / `[P]` / `[D]` harness `o026nq`
@@ -9595,6 +9599,179 @@ As proxigap-88 pointed out, the unfolding is the same series in a new variable. 
 - So H would follow from a **separation statement**: inside the valid region, `Σ` lies within the opening neighbourhood of the forced-zero locus. Quantitatively, an unforced zero needs two pairs within half a turn of antipodal.
 
 That is CORE2 in `2`-adic analytic form: along curves instead of at roots of unity.
+
+The prize is not proved.
+
+## 204. The certificate modulo 2 in closed form: a sum over ordered four-tuples of points; the five-point committee expansion is an exact identity in characteristic 2, and the parity law of committees needs no remainder `[P]` / `[T]` harness `o026nr`
+
+**Where this sits.** §58 wrote the certificate as a sum over five-point committees "to within a turn and a half" `[T]`, and its proof programme
+listed (A), the expansion as an algebraic identity, as the first open step. §176 used the same shape for the lead of a seed in the square-wave
+model. §194 gave the carry-free certificate as `D(q₁q₂)`. This section closes (A) in characteristic `2`: the reduction of the halved certificate
+modulo `2` is one explicit polynomial, a sum over ordered four-tuples of points, and the committee expansion is an identity in `F₂[x^{±1}]`
+with no remainder at all. The carry-free order `j₀` of §200, which is the depth wherever every zero of the series lies inside the circle, is
+therefore the `(t + 1)`-order of an explicit sum. `[D]`
+
+**The object** `[P]` (claim 1). Over `F₂` the Pell letters satisfy `J² = 0`, so the Pell product is `e_N + J·e_{N−1}` and the two coordinates
+reduce to
+
+`q̄₁ = e₁e_{N−1} + e_N`,  `q̄₂ = e₃e_{N−1} + e₂e_N`,
+
+elementary symmetric functions of `η_a = x_a + 1/x_a`. Every coordinate has degree at most `2` in each letter, so the Taylor expansion of
+the sine coordinates in the shift `y = η − 2/x` stops after the first term modulo `4`, and §194's congruence `G ≡ −2i^N(q₂Dq₁ − q₁Dq₂) mod 4`
+gives for the halved certificate `Ψ = G/(2i^N)`:
+
+**`Ψ̄ := Ψ mod 2 = Σ_a x_a^{−1}·∂(q̄₁q̄₂)/∂η_a`  in `F₂[x^{±1}]`.**
+
+The operator `Σ_a x_a^{−1}∂_a` is a derivation; since `Q_N := q̄₁q̄₂` is homogeneous of even degree `2N + 2`, Euler's identity kills
+`Σ_a η_a∂_aQ_N`, so `x_a^{−1}` may be replaced by `x_a` (`1/x = x + η` over `F₂`). The harness checks the identity as a polynomial equality in
+`F₂[t^{±1}]` along random chiral rays for `N = 5, 7, 9, 11`, against the exact Pell computation of `Ψ_k(t)`.
+
+Expanding the product,
+
+`Q_N = e₂·e_N² + e₁e₃·e_{N−1}² + (e₁e₂ + e₃)·e_{N−1}e_N`,
+
+and over `F₂`, `e_{N−1}² = Σ_b Π_{c≠b}η_c²` and `e_{N−1}e_N = Σ_b η_b Π_{c≠b}η_c²`.
+
+**The restriction rule** `[P]` (claim 2). Set two letters equal, `η₂ = η₁ = η`. Then `e_r(η, η, rest) = e_r' + η²e_{r−2}'` (primes for the
+`N − 2` remaining letters), and a two-line computation gives `q̄₁ = η²q̄₁'`, `q̄₂ = η²(q̄₂' + η²q̄₁')`, so
+
+`Q_N(η, η, rest) = η⁴Q_{N−2}(rest) + η⁶·q̄₁(rest)²`.
+
+For `a` among the rest, `∂_a` commutes with the restriction and kills the square; for `a ∈ {1, 2}`, `x^{−1}(∂₁ + ∂₂)Q_N` restricted to the
+diagonal is `x^{−1}·d/dη` of a polynomial in `η²`, which is zero in characteristic `2`. Hence, for every `N`,
+
+**`Ψ̄_N(x, x, rest) = η(x)⁴·Ψ̄_{N−2}(rest)`**,
+
+which is §116's antipodal factorisation `G(x, −x, rest) = −(2 − η²)²G(rest)` read modulo `2` (there `−x ≡ x` and `2 − η² ≡ η²`), now proved
+directly for the reduced object.
+
+**The closed form** `[P]` (claim 3). For odd `N`,
+
+**`∂_aQ_N = η_a²·Σ_{(b, c, d)} η_c³η_d⁴·Π_{e ∉ {a, b, c, d}} η_e²`,**
+
+the sum over ordered triples of distinct points other than `a`: `(N − 1)(N − 2)(N − 3)` monomials, each with exponent `2` on `a`, `0` on `b`,
+`3` on `c`, `4` on `d`, and `2` on every spectator. Consequently
+
+**`Ψ̄_N = Σ_{(a, b, c, d)} x_a^{−1}η_a²·η_c³·η_d⁴·Π_{e ∉ {a,b,c,d}} η_e²`**,
+
+a sum over ordered four-tuples of distinct points. Proof. Call the right side `Ψ̂_N`. It obeys the restriction rule of claim 2: when `x₂ = x₁`,
+the tuples missing both points give `η⁴Ψ̂_{N−2}(rest)`; the tuples meeting `{1, 2}` in one point pair off by exchanging the roles of `1` and
+`2` and cancel; the tuples containing both pair off by exchanging their two slots and cancel. So `Δ_N = Ψ̄_N − Ψ̂_N` satisfies
+`Δ_N(x, x, rest) = η⁴Δ_{N−2}(rest)`. If `Δ_{N−2} = 0`, then `Δ_N` vanishes on every diagonal `x_a = x_b` and is divisible by the prime elements
+`x_a + x_b`, hence by `Π_{a<b}(x_a + x_b)`, of degree `N − 1` in each variable. But `Q_N` has degree at most `4` in each letter, so `Δ_N` has
+`x_a`-exponents in `[−4, 4]`: for `N ≥ 10` it is zero. The base cases `N = 3, 5, 7, 9` are symbolic identities in `F₂[η]` (`0`, `24`, `120`,
+`336` monomials), checked by the harness together with `N = 11` and `13`. ∎ The closed form fails for even `N` (`Ψ̄₂ ≠ 0` while there are no
+four-tuples), which is why the induction runs in steps of two.
+
+**The committee expansion is exact modulo 2** `[P]` (claim 4). Each ordered four-tuple lies in exactly `N − 4` five-point sets, an odd number
+for odd `N`, so grouping the tuples by the five-set that contains them gives
+
+**`Ψ̄_N = Σ_{|S| = 5} Ψ̄₅(S)·Π_{c ∉ S} η_c²`**,
+
+with `Ψ̄₅(S)` the closed form on the five points of `S` and `η_c² = w_c mod 2` the spectator weight of §58 (`w = x^{−2} − x² = −yη ≡ η²`).
+This is §58's committee expansion with the remainder identically even. The harness checks it symbolically for `N = 7, 9, 11` and along rays,
+and checks that it fails for `N = 6`.
+
+**Five points** `[P]` (claim 5). `Ψ̄₃ = 0` (`q̄₂ = e₃e₂ + e₂e₃`), so by the restriction rule `Ψ̄₅` vanishes on every diagonal and
+`Π_{a<b}(x_a + x_b)` divides it: `Ψ̄₅ = (chord product)·C₅`, where `C₅` has `392` monomials with every exponent in `[−4, 0]`. Along every
+chiral ray tested `C₅` has order exactly `20`, so `ord Ψ̄₅ = 20 + E`, the five-point lemma modulo `2`; `C₅` is the reduction of §199's `H₅`.
+The three-point sums inside the closed form are alternants: `Σ_{orderings of T} η_c³η_d⁴ = Vand(η_T)·(e₂(T)² + e₁(T)e₃(T))` (Jacobi–Trudi,
+`a_{(4,3,0)} = a_δ·s_{(2,2)}`), so
+
+`Ψ̄_N = Σ_a Σ_{T ∌ a, |T| = 3} x_a^{−1}η_a²·Vand(η_T)·(e₂(T)² + e₁(T)e₃(T))·Π_{e ∉ T ∪ a} η_e²`:
+
+the chords of each triple appear as factors, and the certificate's own chords come from the cancellation between triples.
+
+**The parity law without remainder** `[P]` (claim 6). Each committee term `Ψ̄₅(S)Π η_c²` has order exactly `4N + E(S)` along a chiral ray and
+leading coefficient `1`, the only unit of `F₂`. So an odd number of cheapest committees gives `j₀ = 4N + E_min` exactly, and an even number
+gives `j₀ > 4N + E_min`. This is §38.6 and §59's parity law, with the committee expansion now an identity. Checked on `36` random seven- and
+nine-point sets at `64` and `128` (`13` odd, `23` even).
+
+**What it changes** `[D]`.
+- §58's step (A) is closed in characteristic `2`; the remainder `R` of its true-model expansion is an even polynomial. Its depth beyond one
+  turn is not controlled by this section.
+- The carry-free order `j₀` of §200, i.e. the depth whenever every zero of the series lies inside the circle (the generic case and the whole
+  orientation-free part of the chain), is the `(t + 1)`-order of the explicit sum of claim 3. Every statement of the square-wave model
+  (§§154–197) about leads, openings and ties is a statement about this one polynomial.
+- The quarter-turn pairs of §176 are not visible modulo `2` (a pair `{x, ix}` has `η(ix) ≡ η(x)` only to order `n/2`); the seed analysis still
+  needs the true model. The lift accidents, which are the zeros on the circle, are invisible here by construction.
+
+The prize is not proved.
+
+## 205. The certificate on the Chebyshev line: one integer polynomial in `c = t⁴ + t^{−4}`, the collapse factors proved, the depth at every level as the valuation of that polynomial at the backward orbit of the fold's fixed point, and conjecture H retracted `[P]` / `[T]` / `[X]` harness `o026ns`
+
+**The line.** For a chiral exponent vector `k`, `Ψ_k(t) = Ψ(t^{k_1}, …, t^{k_N})` has exponents `≡ 2 mod 4` (§25) and `Ψ_k(1/t) = −Ψ_k(t)`. A
+Laurent polynomial with these two properties is `(t² − t^{−2})` times a polynomial in `c = t⁴ + t^{−4}` (the quotients
+`(t^{2(2j+1)} − t^{−2(2j+1)})/(t² − t^{−2})` are the Dirichlet kernels `Σ_{|i| ≤ j} t^{4i} = 1 + Σ_{i ≤ j} C_i(c)`, `C_i` the Chebyshev
+polynomials with `C_i(s + 1/s) = s^i + s^{−i}`). So
+
+**`Ψ_k(t) = (t² − t^{−2})·P_k(c)`, `P_k ∈ Z[c]`**,
+
+and the coefficients of `P_k` in the basis `1, C_1, C_2, …` are the tail sums `Σ_{j ≥ |i|} a_{4j+2}` of the wound counts `a_K` of the time signal.
+This is the main draft's `G'' = i(t² − t^{−2})P_k(t⁴ + t^{−4})` (DISCUSSION §2), now with its collapse factors.
+
+At level `n` the point is `t = ζ_{2n}`, so `c_n = 2cos(4π/n)`, a uniformiser of `Q(ζ_{n/2})^+` with `v(c_n) = 8` in the own units of level `n`
+(`n ≥ 16`). **The fold `x ↦ x²` is `c ↦ c² − 2`**, the Chebyshev map `T`, and `T(c_n) = c_{n/2}`: the whole chain of a configuration is one
+polynomial evaluated along the backward orbit `c_n → c_{n/2} → … → √2 → 0 → −2 → 2` of the fixed point `2`, which is attracting (`T'(2) = 4`).
+In the disk `|c| < 1` the fold doubles the valuation of `c − 2` while it is below `2`, and adds `2` to it beyond.
+
+**Collapse at the diagonal** `[P]` (claim 1). The sine Pell coordinates `q₁⁻, q₂⁻` of §194 are sums of `(e₁e_{j−1} − e_j)` with `j ≥ 3` odd and
+of `(e₃e_m − e₂e_{m+1})` with `m ≥ 0` even, in the letters `y = x − 1/x`: every term has degree at least `3`. Along a ray `y_a = O(t − 1)`, so the
+Wronskian `W = q̃₂q₁⁻ − q₁q̃₂⁻` vanishes to order at least `3` at `t = 1`, for every `k`. Hence `P_k(2) = 0` and
+
+**`Ψ_k(t) = t^{−6}(t⁴ − 1)³·P̃_k(c)`, `P̃_k ∈ Z[c]`**,
+
+which is the order `3` at `π = 0` of §200 (`j_min = 3`), the three zeros at level `1` (`t = −1`) and the six at level `2` (`t = ±i`): twelve of
+§202's twenty collapse zeros, proved for every `N`. The order at `t = 1` is exactly `3` on every set tested.
+
+**Collapse at the hole** `[P]` (claim 2). Suppose the residues `1` and `5` modulo `8` both occur among the `k_a`. At a primitive 8th root `t = ζ`
+some pair is then antipodal, `x_b = −x_a`, and sits at `η = ±√2`. Its factor in the Pell product is the matrix
+`(J − η_a)(J − η_b) = (2 + η_aη_b) − (η_a + η_b)J`, which at `η_b = −η_a = ∓√2` is `(2 − η_a², 0) = (0, 0)`; the sine side gives
+`(−2 + y_ay_b) − (y_a + y_b)K = (−2 − y_a², 0) = (0, 0)` at `y_a = ±i√2`. Both Pell vectors vanish at `t = ζ`, so their bilinear pairing `G`
+vanishes to order `2` there, at each of the four primitive 8th roots: `(t⁴ + 1)² | Ψ_k`, i.e. `(c + 2) | P̃_k`. These are the eight level-4
+collapse zeros of §202. If all `k_a` are congruent modulo `8` this fails: on the clustered sets `(1, 9, 17, 25, 33)` and
+`(1, 9, 17, 25, 33, 41, 49)`, `Ψ_k(ζ₈) ≠ 0` exactly in `Z[ζ₈]`. The five-point lemma still holds there (`j₀ = 20 + E`, eight zeros at level
+`4`), so the eight level-4 zeros of a clustered set sit at level `4` but not at `c = −2`: §202's "universal" cofactor is universal only across
+sets with both residues. At five points the order of `t⁴ + 1` is exactly `2` plus the number of depth-4 chords, whose zeros are the same
+primitive 8th roots.
+
+**The depth is one Newton polygon** `[P]` (claim 3). `P̃_k` is primitive (checked), and at level `n` the own-unit valuation of `c_n` is `8` and of
+`2` is `n`. Writing `P̃_k = Σ_e r_e c^e`,
+
+**`v(G) = n + 12 + 8·min_e (n·v₂(r_e)/8 + e)`  off ties,  and  `j₀ = 12 + 8·ord_c(P̃_k mod 2)`:**
+
+the `12` is `4` from `t² − t^{−2}` and `8` from the double factor `c − 2`; each zero of `P̃_k` in the open unit disk is eight zeros of §200's
+series `g_k`, and a zero at `v(c) = 8/m` sits at level `m` (the levels `2, 4, 8` are the postcritical points `2, −2, 0` of `T`). Exact on `15`
+random admissible sets, `N = 5, 7, 9`, at `64` and `128`. So the 2-adic content of the core is the position of the zeros of one integer
+polynomial `P̃_k(c)` relative to the backward orbit of `2` under `c ↦ c² − 2`: `G ≠ 0` says no backward-orbit point is a zero, the floor
+counts the zeros at the chord levels, and the excess is the zeros elsewhere inside the circle.
+
+**Conjecture H is false** `[X]` (claim 4; this corrects §202 claim 4). H said: a configuration without quarter-turn pairs has every zero of
+`g_k` at level `≤ max(4, d)`, `d` the finest chord. The seven-point set `(25, 57, 137, 149, 173, 225, 233)` at level `128` has `d = 32`, so no
+quarter-turn pair, and its series has a cluster of `56` zeros at level `56 > d`: the profile is `3` at `0`, `3` at `1`, `6` at `2`, `8` at `8/3`,
+`32` at `4`, `8` at `8`, `16` at `16`, `32` at `32`, `56` at `56`, with `j₀ = 164 = 4·7 + 64 + 72`. The depth is `164` at `128` and at `64` (the
+fold conserves it, every zero being below `64`), and the chain dies at `32`, where its two chords of depth `32` become antipodal: at `64` it is
+a two-pair seed, and the `56`-cluster is that seed's excess seen one level up. The lifts of the §110 orbit to level `128` are a second
+counterexample, with `d = 32` and clusters of `80`, `88`, `96` zeros at levels `80`, `88`, `96 > 64 = n/2`; there the fold `128 → 64` loses
+exactly the part of the cluster beyond the circle (§200's deficits `16`, `24`, `32`). So H fails in both directions that matter: zeros above
+`d` occur without quarter-turn pairs, and zeros between the two circles occur on the transients of §199. What the data support is what
+§§199–200 already state: every zero lies at level `< n` on every set tested (the twist-free law at the top), and the fold `n → n/2` loses only
+on newborns and on transients onto three-pair configurations. (O) for collision-free folds is not a consequence of a bound on the top zero
+level by the finest chord; it is the statement that no zero lies between the circles of `n/2` and `n`, and §202's two routes to H do not
+reach it. In §203's form, H is the carry inequality `1 + v_m(δg) > 2v_m(g)` on the whole annulus `m > 2d`; the first counterexample
+violates it at the non-dyadic level `m = 112` while keeping it at the dyadic fold points, and the transients violate it at `m = 128`.
+
+**What it gives** `[D]`.
+- The chain is one polynomial and one rational map, `c ↦ c² − 2`, on one disk. The levels are the backward orbit of the fixed point, the
+  fold is the map, the collapse factors are the postcritical orbit `2 ← −2 ← 0`, and §200's zero count is the Newton polygon of `P̃_k` at
+  `c = 0` read against `v(c_n) = 8/n`.
+- Modulo `2`, `P̃_k(c² − 2) ≡ P̃_k(c)²` and §204 gives `P̃_k mod 2` in closed form: the carry-free order is the `c`-adic order of the reduction
+  of one explicit polynomial.
+  Over `F₂`, `c = η(t)⁴` with `η = t + 1/t`, so `Ψ̄_k(t) = η²·P̄_k(η⁴) = η²·P̄_k(η)⁴`: along every chiral ray the reduced certificate is
+  `η²` times a fourth power, which is why §203 finds `Ψ mod 2` to be a square and its root to be the same polynomial in the unfolded
+  letters; `j₀ = 4 + 8·ord_c P̄_k` again.
+- The retraction of H moves (O) back to §199's inequality `v(δΨ) > 2v(Ψ) − n` per fold and §194's carry lemma, with the transients as the
+  known exceptions.
 
 The prize is not proved.
 
