@@ -1745,3 +1745,84 @@ Open:
 - (ET) for ties of three or more openings.
 
 The prize is not proved.
+
+---
+
+## M26. The mixed term is a five-point square of the folded set: the folded Pell law by folding the pair into a doubled letter, the depth law of the mixed term, the floor as the folded set's energy, and what (W*) gives and does not give `[P]` / `[T]` / `[D]` / `[C]` harness `o026nd`
+
+*Rounds 5–7 of lanes L1–L3, continuing M25. The fold recursion now reaches its first base case: for seven points every depth in a two-pair seed is
+a quantity of one five-point set, the folded one.*
+
+**The folded Pell law, proved by folding** `[P]` in the carry-free model (claim 1; lane L2). Take the folded five-point set
+`F = {x_a, x_b} + r` (each quarter-turn pair collapsed to its leader). Folding `F` another `log₂(n/dl)` times brings `x_b = θx_a` onto `x_a`, so the
+pair becomes a doubled letter opened by `π^{dl}`. The doubled-letter factorisation (§116 in characteristic `2`, M24) and Frobenius then give
+
+`q₁(F) = η_a² q₁′(r) + π^{dl} η_a Σ η_jη_k(η_a + η_l)² + O(π^{2dl})`,
+
+so **`d ≥ min(E(r), dl + 2e_min, 2dl)`**, with equality `d = E(r)` when `E(r)` is the unique minimum. For octagons (`dl = n/4`) this proves M24's
+mixed wall (R) in the model, with margin `n/2 + 2d − 2S − E(r) ≥ 16`. In the true certificate (R) then rests only on §189's transfer identity
+(see the next paragraph). Lane L2 also corrects its own round-3 target by one turn: with `v(M) = 2n + 28 + 2d_l + 2d`, (R♭) is
+`2d_l + 2d > E_min − n/4`.
+
+**The depth of the mixed term** (claim 2; lane L1). **(M5):** on every seven-point two-pair seed at skeleton `W − 4`, at every lift,
+
+`v(M) = 2n + 28 + 2d_l(F) + 2d(F)`.
+
+- `[T]` Exact on all lifted equality seeds at `64` and `128`. §189's deviations `−8`, `+8`, `+24` come from non-equality seeds (where `u = 0`).
+  The only folded top quad that can occur at equality (`d_l = n/8`) has deviation `0`.
+- `[P]` The reduction:
+  - `M = −2(O_a + O_b) − O_a(κ_A − 1) − O_b(κ_B − 1) + Σ₁₉`, and in characteristic `2` the square `δ²X²` is carried by the mixed difference of the
+    four committees that take one point of each pair;
+  - these four have the same chord-level profile (`x_a′ = ±ix_a` has the same closeness to every other point), so §154's chord carries
+    multiply their mixed difference by one common factor and do not move its valuation.
+- Open: the same statement for the second digits of the cross weights `K(s, t)` (the worst is the lift digit `K(x_a, x_a′)` at `n/2`), of
+  `c(x)` and of `N(S)`.
+
+**The floor is the folded set's energy** `[P]` (claim 3; lane L3). A single has the same chord to `x_a` and to `ix_a`, so `E_min = E(F)`. Every
+depth in §189's split is then a five-point quantity of `F`, and (W*) reads
+
+`fe ≤ 3n/2 + 2d_l + 2d − E(F)`.
+
+**For seven points the fold recursion ends after one fold**, at a five-point set, where the five-point lemma leaves no accidents.
+
+**What (W*) gives, and what it does not** (claim 4; lane L3).
+- `[D]` The right side is maximal on a folded top quad: `9n/4 − 24 + c_n`, with `c_n` the top-quad carry of §189. At `64` this is `112`
+  (`c₆₄ = −8`), attained on `(13, 21, 29, 33, 37, 45, 61)`, whose own floor excess is only `32` (lift-free). So the closed form is about twice the
+  attained `72` (`64`) and `144` (`128`): (W*) is true but not sharp, because its maximisers are led by the openings.
+- `[D]` A sharp bound needs §189's three cases (opening-led, M-led, O–M tie) and M25's two caps.
+- `[P]` For three pairs, inclusion–exclusion gives `Δ_XYZ = M_XY(Z open) − M_XY(Z closed)`. In characteristic `2`, `M_XY` is a square, so the third
+  opening costs a full turn, which is §185's `C₁₁₁ = 0`. In the true ring the carry brings a linear term back. The orbit's `80` fits, but no
+  slope law is known.
+
+**The exact corner identity and the cousins** `[P]` (lane L2).
+- *Corner identity.* `G(s_a, s_b) = Σ₀ + s_aΛ_a + s_bΛ_b + π²i^{s_a+s_b}K`. The lift digits `Λ` sit exactly half a turn below the openings: a lift
+  multiplies the pair factor by `i`, a relative change `1 − i`, the chiral half of the fibre of `2`. So (W*) can fail only at an O–M tie
+  followed by cancellation past `v(M) + n/2`.
+- *The model cannot stop the carry.* In the carry-free model every component of the certificate is a square, so the stop must come from the true
+  field's half-fibre, where `1 − i` and `1 + i` differ (peer §191's reading).
+- *Cousins.* `O_a + O_b = −h_b²(φ_a − φ_b) − (h_a² + h_b²)φ_b`. The hole mismatch `h_a² + h_b²` sits at relative depth `4d_l` when `d_l ≤ n/8`;
+  Pythagoras is the octagon case `d_l = n/4`. Away from an O–M tie, `v(G) = V_P + min(ρ′, μ)`, so cousins have no wall to prove. Handedness can
+  enter only when `4d_l` reaches the lift depth `n/2`, i.e. at `d_l = n/8`, the `W = 72` and `W = 80` bands of M22.
+
+**What uniformity in `N` needs** `[D]` (lane L3). The folded set of a seed has `(N + s)/2` points, so it is five-point only for `(N, s) = (7, 3)`
+and `(9, 1)`. In general the recursion runs about `log₂ N` folds, and each extra opening of a square costs a full turn, so (W*) weakens with `N`.
+A uniform proof needs:
+- the minimal-opening tie bound `τ < n − 8` uniformly in `N` (§§188, 190, given the cube law);
+- **a tie lemma**: whenever two layers of the open-pair decomposition tie, the cancellation goes at most half a turn past the deeper one,
+  uniformly in `N` and `p`;
+- a bound on the number of tie steps.
+
+**Status.** Proved:
+- the folded Pell law (model);
+- the floor as the folded energy;
+- the corner identity;
+- the reduction of (M5) to the second digits of `K`, `c`, `N`.
+
+`[T]`: (M5) and (W*) for two pairs, exhaustively at `64` and `128`.
+
+Open:
+- the second digits (making (M5) a theorem);
+- the `F₂` residue of (W*) at two pairs (lane L2, in progress);
+- the tie lemma uniform in `N`.
+
+The prize is not proved.
