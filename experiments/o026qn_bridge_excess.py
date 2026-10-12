@@ -257,6 +257,21 @@ Claims.
       attains the s-sum's final order, so d >= 0 is ord(sum of w_S over the other committees) >= ord S + 4N - 20, a whole-sum statement
       on the rest (N = 9: the rest sits 16 below the pair's w-term with d = 12 >= 0).  Scratch (twins35): lam0b.py, single2.py,
       single3.py.
+  (33) The mu = (0,0,1,1) single moves, and the squeeze group by group.  [P] For a pair of points u1, u2 = u1 + D (y = x^(p - u1)) a
+      move p -> p + h multiplies the pair's chords by 1 + (1 + x^h)[(1 + x^-D) + (1 + x^h) + (y x^-D - 1)(1 + x^h)] y/((1 + y)(1 + y x^-D)).
+      In a single move with mu = (0, 0, 1, 1), lambda >= 2, the mu = 0 pair at distance A1 = lambda and the mu = 1 pair at A2: the
+      Vandermonde moves at delta_a = 4 (2^lambda + 2^A2 - 4), 4 (2^(lambda+1) - 2), 4 (2^(lambda+1) - 4) for A2 <, =, > lambda, and the
+      reflected chords (Q^2, Q the same products at the odd points (k_u + k_p)/2 with step 2h) at delta_s = delta_a + 12, >= delta_a + 6,
+      delta_a + 12: delta_a < delta_s, d_pair = 0.  [T] Every deciding (0,0,1,1) move has A1 = lambda (17 of 17 at N = 9); with A1 !=
+      lambda delta_a >= delta_s occurs (845 of 5009 random).  [T] Group by group: split the sums into sigma_5 components (families, the
+      tied least pair merged, and split-cherry cubes) and group them by s-order (the tournament's levels).  On 87 sets (N = 7: 62, N = 9:
+      25) every group below ord S cancels to >= ord S in s, and every group's w-sum is >= ord S + 4N - 20, so d >= min over groups >= 0.
+      Example (5,9,149,165,173,221,253): the deciding pair at 124 (d_pair 12) and a group at 132 (a family and three cubes) that cancels
+      to 212 in s but 196 in w, still above ord S = 136: the shape behind d - d_pair = -16.  Families never fall below their own s-order
+      (27a/30b, 29-32 [P]); cubes (11 of 193) and groups can, but stay >= ord S.  Residual of R2: a group bound -- every tie group and
+      split-cherry cube keeps its w-sum >= the least level's final s-order.  [D] d = 4 ord_T sigma_5 mod 8 (29f); [T] d > 0 exactly when
+      ord_T sigma_5 is odd (60 random seven-point sets: 58 even with d = 0, 2 odd with d > 0; o026qo claim 43).  Scratch (twins35): s0011.py, g0011.py, comp.py, cube.py, cube2.py,
+      cube3.py, groups.py.
 Scratch runs (jetL; not repeated here): cubeorb.py (level 64, one class set per Galois orbit k -> a k, a = 1 mod 4, every lift: N = 11, 273
 orbits, maximum 184, two orbits above 112; N = 13, 35 orbits, maximum 176, one orbit above 112; no vanishing; the alignment law on every
 orbit and lift), cubes.py (near-cubes: at 64 every orbit with every lift for N = 7, 9; at 128 N = 7 (81 orbits, every lift), 9 (243), 15 (31),
@@ -265,7 +280,7 @@ with B >= 212 at 128, sampled), dlib.py (affine descent over the lift cube using
 Claim 29 scratch (twins35): census29.py / cen2.py (230 random seven-point sets: least family unique except 3 two-way ties; every
 size-2 least family and every tie a cherry swap), odd29.py (14 odd-weight sets), tie29.py (8 two-way ties), swaplaw.py (40 + 10
 deciding pairs at N = 7, 9; at N = 9 two more are single-point moves, |U| = 4), dmove.py (124 random double moves), madic.py.
-Runtime: about 2.3 minutes.  The prize is not proved.
+Runtime: about 2.2 minutes (132 s measured).  The prize is not proved.
 """
 import itertools
 import random
@@ -2057,4 +2072,123 @@ if __name__ == "__main__":
         checked += 1
     print(f"(32) lambda = 0 cherry swaps change the tier ({lam0} checked), so deciding swaps have lambda >= 1 and d_pair >= 0 [P]; "
           f"single moves with an odd top count: delta_a = 2^L - 2^(mu*+2) < 2^L <= delta_s ({checked}) [{time.time() - t0:.0f} s]")
+    # ---- (33): the mu = (0,0,1,1) single moves, and the squeeze component by component ----
+    # (33a) [P] Exact pair products.  For two points u1, u2 with p - u1 = d (y = x^d) and u2 = u1 + D, a move p -> p + h gives
+    #   (1 + y x^h)(1 + y x^(h-D)) / ((1 + y)(1 + y x^-D)) - 1 = (1 + x^h) [ (1 + x^-D) + (1 + x^h) + (y x^-D - 1)(1 + x^h) ] y / ((1 + y)(1 + y x^-D)).
+    # Single move with mu = (0, 0, 1, 1), lambda = v2 h >= 2, the mu = 0 pair at distance A1 = lambda, the mu = 1 pair at A2 (>= 2):
+    # the class-level Vandermonde ratio is R = R0 R1 with ord(R0 - 1) = 2^(lambda+1) - 1 (the bracket is 2^lambda + 1: x^-D + x^h is
+    # deeper since v2(D + h) > lambda) and ord(R1 - 1) = 2^lambda + 2^A2 - 4 (A2 < lambda), 2^(lambda+1) - 2 (A2 = lambda), 2^(lambda+1) - 4
+    # (A2 > lambda).  The reflected chords are Q^2 with Q the same products at the odd points (k_u + k_p)/2 and step 2h: ord(Q0 - 1) =
+    # 2^(lambda+2) - 1, ord(Q1 - 1) = 2^(lambda+1) + 2^(A2+1) - 2 (A2 < lambda), >= 2^(lambda+2) - 1 (A2 = lambda), 2^(lambda+2) - 2
+    # (A2 > lambda).  So delta_a = 4 ord(R - 1) and delta_s = 2 ord(Q - 1) give delta_s - delta_a = 12, >= 6, 12 in the three cases:
+    # delta_a < delta_s, d_pair = 0.  [T] Every deciding (0,0,1,1) move has A1 = lambda (17 of 17 at N = 9); with A1 != lambda delta_a >=
+    # delta_s occurs (845 of 5009 random), so the deciding geometry is again what matters.
+    # (33b) [T] Components and tie groups.  Split the committee sums into sigma_5 components: the families (the tied least pair merged)
+    # and the split-cherry cubes (all committees obtained by flipping every split cherry; 2 or 4 committees), and group the components
+    # by their s-order (the levels of the tournament).  On 87 sets (N = 7: 62, N = 9: 25) every group whose level lies below ord S
+    # cancels to >= ord S in the s-sum, and every group's w-sum lies >= ord S + 4N - 20, so d >= min over groups of (w-order - ord S -
+    # 4N + 20) >= 0.  Example (5,9,149,165,173,221,253): the deciding pair at level 124 (d_pair 12) and a second group at level 132 (one
+    # family and three cubes) that cancels to 212 in s but only 196 in w (16 lower), still above ord S = 136; this is the kind of group
+    # behind d - d_pair = -16 at N = 9.  Families never have w below s (single committees by 27a/30b [P], swap pairs by 29-32 [P]);
+    # cubes do in 11 of 193 (8 below), and groups do, but each stays >= ord S.  So the residual of R2 is a group bound: every tie group
+    # of the tournament, and every split-cherry cube, keeps its w-sum at or above the least level's final s-order.  [D] Parity: d = 4 ord_T sigma_5 mod 8 (29f); [T] d > 0 exactly when
+    # ord_T sigma_5 is odd (60 random seven-point sets), as in o026qo claim 43.
+    rnd = random.Random(33)
+    cases = {}
+    while sum(cases.values()) < 45:
+        lam = rnd.choice([2, 3, 4, 5])
+        A2 = rnd.choice([2, 3, 4, 5, 6, 7])
+        odd = lambda: rnd.choice([1, 3, 5, 7, -1, -3, 9, 11])
+        p = 300
+        pp = p + (1 << lam) * odd()
+        b = odd()
+        U0 = [p + b, p + b + (1 << lam) * odd()]
+        dd = odd()
+        U1 = [p + 2 * dd, p + 2 * dd + (1 << A2) * odd()]
+        U = U0 + U1
+        if len(set(U + [p, pp])) < 6 or v2(U1[0] - U1[1]) != A2 or v2(U0[0] - U0[1]) != lam:
+            continue
+        K1 = [4 * c + 1 for c in U + [p]]
+        K2 = [4 * c + 1 for c in U + [pp]]
+        a1, a2 = vandF(K1), vandF(K2)
+        s1 = s2 = F2L(1)
+        for a, b_ in itertools.combinations(K1, 2):
+            s1 = s1 * (F2L(1) + F2L(1, a + b_))
+        for a, b_ in itertools.combinations(K2, 2):
+            s2 = s2 * (F2L(1) + F2L(1, a + b_))
+        da, ds = ord1(a1 + a2) - ord1(a1), ord1(s1 + s2) - ord1(s1)
+        case = (A2 > lam) - (A2 < lam)
+        dprime = {-1: (1 << lam) + (1 << A2) - 4, 0: (1 << (lam + 1)) - 2, 1: (1 << (lam + 1)) - 4}[case]
+        qlow = {-1: (1 << (lam + 1)) + (1 << (A2 + 1)) - 2, 0: (1 << (lam + 2)) - 1, 1: (1 << (lam + 2)) - 2}[case]
+        assert da == 4 * dprime and ds >= 2 * qlow and da < ds, (lam, A2, U, p, pp, da, ds)
+        if case != 0:
+            assert ds == 2 * qlow
+        cases[case] = cases.get(case, 0) + 1
+    assert all(cases.get(c_, 0) >= 5 for c_ in (-1, 0, 1))
+
+    def comps33(ks):
+        J = [(k_ - 1) // 4 for k_ in ks]
+        pos = {j: i for i, j in enumerate(J)}
+        Js = sorted(J)
+        chs = sorted(QJ.ml_mutual_pairs(Js))
+        inch = {p_ for c_ in chs for p_ in c_}
+        X = [p_ for p_ in Js if p_ not in inch]
+        F = fams29(chs, X)
+        ms = min(v for _, v in F)
+        out, used, tie = [], set(), set()
+        for cs, v in F:
+            sel = {tuple(sorted(pos[p_] for p_ in C)) for C in cs}
+            used |= sel
+            if v == ms:
+                tie |= sel
+            else:
+                out.append(("family", sel))
+        out.append(("least", tie))
+        cubes = {}
+        for idx in itertools.combinations(range(len(ks)), 5):
+            if idx in used:
+                continue
+            C = {J[i] for i in idx}
+            split = tuple(c_ for c_ in chs if len(C & set(c_)) == 1)
+            rest = frozenset(C - {p_ for c_ in split for p_ in c_})
+            cubes.setdefault((split, rest), set()).add(idx)
+        out += [("cube", sel) for sel in cubes.values()]
+        return out
+
+    for ks in (named, [9, 33, 41, 77, 149, 193, 197], [5, 9, 149, 165, 173, 221, 253]):
+        N = len(ks)
+        eta = [F2L(1, k_) + F2L(1, -k_) for k_ in ks]
+        t_, w_ = {}, {}
+        for idx in itertools.combinations(range(N), 5):
+            b, v = five_forms([ks[i] for i in idx])
+            w = b
+            for k_ in range(N):
+                if k_ not in idx:
+                    w = w * eta[k_] * eta[k_]
+            t_[idx], w_[idx] = v, w
+        St, Wt = F2L(0), F2L(0)
+        for idx in t_:
+            St, Wt = St + t_[idx], Wt + w_[idx]
+        oS, d = ord1(St), ord1(Wt) - ord1(St) - (4 * N - 20)
+        mins, levels = [], {}
+        for kind, sel in comps33(ks):
+            s_, ww = F2L(0), F2L(0)
+            for idx in sel:
+                s_, ww = s_ + t_[idx], ww + w_[idx]
+            if kind != "cube" and s_.b and ww.b:
+                assert ord1(ww) - (4 * N - 20) >= ord1(s_)          # families never fall below their own s-order
+            if s_.b:
+                levels.setdefault(ord1(s_), set()).update(sel)
+        for lev, sel in levels.items():                             # tie groups: components sharing an s-order
+            s_, ww = F2L(0), F2L(0)
+            for idx in sel:
+                s_, ww = s_ + t_[idx], ww + w_[idx]
+            if s_.b:
+                assert ord1(s_) >= oS
+            if ww.b:
+                assert ord1(ww) - (4 * N - 20) >= oS
+                mins.append(ord1(ww) - (4 * N - 20) - oS)
+        assert d >= min(mins) >= 0 and d % 8 == ((oS - 20) // 4 % 2) * 4
+    print(f"(33) (0,0,1,1) single moves: delta_s - delta_a = 12 / >= 6 / 12 [P] ({cases}); tie groups of components cancel to "
+          f">= ord S in s and stay >= ord S in w on the three test sets [{time.time() - t0:.0f} s]")
     print("all claims pass.  The prize is not proved.")

@@ -3859,6 +3859,28 @@ claim 27).
   `ord(Σ_{other committees} w_S) ≥ ord S + 4N − 20`; the rest can sit below the pair's `w`-term (at `N = 9`, `d − d_pair = −16` with `d = 12`), a whole-sum statement on
   the remaining committees; plus the `μ = (0, 0, 1, 1)` single moves. The prize is not proved.
 
+**(33) The `μ = (0, 0, 1, 1)` single moves and the group structure after the pair `[P]` / `[T]` / `[D]`** (harness `experiments/o026qn_bridge_excess.py`, claim 33).
+
+- `[P]` (33a) *Pair identity.* For two points `u₁` and `u₂ = u₁ + D`, with `y = x^{p−u₁}`, a move `p → p + h` multiplies the pair's chords by
+  `1 + (1 + x^h)·[(1 + x^{−D}) + (1 + x^h) + (y·x^{−D} − 1)(1 + x^h)]·y / ((1 + y)(1 + y·x^{−D}))`.
+- `[P]` (33a) *The `μ = (0, 0, 1, 1)` single moves when the `μ = 0` pair sits at distance `A₁ = λ`* (`λ ≥ 2`; the `μ = 1` pair at distance `A₂`). The class-level
+  Vandermonde ratio splits as `R₀·R₁`. `ord(R₀ − 1) = 2^{λ+1} − 1`: the expected tie at `2^{λ+1} − 2` cancels by itself, because `v₂(D + h) > λ` and the bracket has
+  order `2^λ + 1`. The reflected chords are `Q²`, with `Q` the same product at the odd points `(k_u + k_p)/2` and step `2h`. With `δ_a = 4·ord(R − 1)` and
+  `δ_s = 2·ord(Q − 1)`:
+  `A₂ < λ`: `δ_a = 4(2^λ + 2^{A₂} − 4)`, `δ_s − δ_a = 12`; `A₂ = λ`: `δ_a = 4(2^{λ+1} − 2)`, `δ_s − δ_a ≥ 6`; `A₂ > λ`: `δ_a = 4(2^{λ+1} − 4)`, `δ_s − δ_a = 12`.
+  So `δ_a < δ_s`, the Vandermonde resolves and `d_pair = 0` (exact `δ_a`, the `δ_s` bound and `δ_a < δ_s` asserted on 45 random configurations covering the three cases).
+- `[T]` The proof assumes `A₁ = λ`. All 17 deciding `(0, 0, 1, 1)` moves at `N = 9` have it; without it `δ_a ≥ δ_s` occurs in 845 of 5,009 random moves.
+- `[T]` (33b) *After the pair the cancelling unit is a tie group, not a second pair.* Components are the `σ₅` families (the tied least pair merged into one) and the
+  split-cherry cubes (flip every split cherry: 2 or 4 committees). Grouped by `s`-order (the levels of the tournament), on 87 sets (`N = 7`: 62, `N = 9`: 25)
+  every group below `ord S` cancels to `≥ ord S` in the `s`-sum, and every group's `w`-sum lies at `≥ ord S + 4N − 20`, hence `d ≥ 0`. On the tie set
+  `(5, 9, 149, 165, 173, 221, 253)` (`ord S = 136`, `d = 12`) the deciding pair sits at level 124 with `d_pair = 12`; a second group at level 132 (one family and
+  three cubes) cancels to 212 in `s` but only to 196 in `w` — that is the `d − d_pair = −16` of (32c), a four-component tie group. Families never fall below their
+  own `s`-order (single committees by 27a/30b, swap pairs by 29–32, `[P]`); cubes (11 of 193) and tie groups can, but stay `≥ ord S`.
+- `[D]` / `[T]` (33c) *Parity link.* `d ≡ 4·ord_T σ₅ mod 8` (from 29f); on 60 random seven-point sets `d > 0` exactly when `ord_T σ₅` is odd (58 even with `d = 0`,
+  2 odd with `d > 0`), consistent with `o026qo` claim 43.
+- `[C]` *Residual of R2 is now a group bound:* every tie group of the tournament, and every split-cherry cube, keeps its `w`-sum at or above the least level's final
+  `s`-order; plus the `μ = (0, 0, 1, 1)` moves with `A₁ ≠ λ`. The prize is not proved.
+
 **The resonance route: the frequency-pulling series `[P]` / `[T]` / `[D]` / `[C]`** (harness `experiments/o026qo_lift_depth.py`, claim 17).
 *Dictionary.* `P(u) = Σ_{j≤8} h_j u^j` is the response function, `u₀ = w₀ − 1` the commensurate driving frequency, `r₁` the natural frequency,
 and `excess = v(u₀ − r₁) − 16` the small divisor. Nothing below uses Liouville, the product formula or norms.
