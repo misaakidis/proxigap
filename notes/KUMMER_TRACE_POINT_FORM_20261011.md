@@ -3789,7 +3789,8 @@ claim 27).
 
 **The deciding tier group is a cherry swap: the pair law `[P]` / `[T]` / `[X]` / `[D]` / `[C]`** (harness `experiments/o026qn_bridge_excess.py`, claim 29).
 - `[P]` *Frobenius* (29a): `Y_k = x^{−(k−1)/2}(1 + x^k) = (1 + x)y_k` satisfies `Y_k² = x·η_k` in characteristic 2, so `Vand(η_S) = x^{−10}Vand(Y_S)²`,
-  `S mod 2 = x^{−10}(1 + x)^{20}σ₅(y)²` and `ord S = 20 + 4·ord_T σ₅` (asserted exactly, committee by committee and for the sum, on three sets).
+  `S mod 2 = x^{−10}(1 + x)^{20}σ₅(y)²` and `ord S = 20 + 4·ord_T σ₅` (here, as in 29f, `T` is the char-2 model's `T = x + 1/x`; with `T = x − 1`, as in claims 41–43, this reads
+  `ord S = 20 + 2·ord σ₅ = 20 + 4·ord_u σ₅`) (asserted exactly, committee by committee and for the sum, on three sets).
 - `[T]` *σ₅ side* (29b): the even least committee tier is resolved inside one family, a cherry swap `U + Q₁ ↔ U + Q₂`: named set, least family unique
   (`m* = 33`, next 40), `U = (2, 17, 25)`, swap `(0, 24) ↔ (4, 12)`, `λ = 2`, code weight 7; `d = 4` set, `m* = 25` (next 28), `U = (19, 37, 49)`, swap
   `(2, 10) ↔ (8, 48)`, `λ = 1`, code weight 3. Cross differences between the two cherries all have `v₂ = λ`; the code weight is `2^{λ+1} − 1`. The genuine
@@ -3842,6 +3843,21 @@ claim 27).
   `d − d_pair ∈ {0, 4, 12}`.
 - `[C]` *Open for R2:* why deciding swaps have `λ ≥ 1`; why single moves resolve by the Vandermonde; the cancellation after the pair (`d − d_pair = −16` on swaps
   at `N = 9`). The prize is not proved.
+
+**The pair law's hypotheses `[P]` / `[T]` / `[C]`** (harness `experiments/o026qn_bridge_excess.py`, claim 32).
+- `[P]` *Cherry-swap energy* (32a). Cherries are mutually unique nearest pairs, so every other point is equidistant from both points of a cherry
+  (`μ_u < c₁`, `ν_u < c₂`), and in class units `E(U + Q₁) − E(U + Q₂) = 2Σ_u(2^{μ_u} − 2^{ν_u}) + 2^{c₁} − 2^{c₂}`. At `λ = 0` the cherries have opposite parity: every
+  `u`-term is `≡ 2 mod 4`, the sum over `|U| = 3` is `≡ 2 mod 4`, and with `c₁, c₂ ≥ 2` the difference is `≡ 2 mod 4`; if `c₁ = 1` no `u` shares `Q₁`'s parity and the
+  difference is negative. So a `λ = 0` swap changes the tier, **deciding swaps have `λ ≥ 1`**, and with claims 29c, 30, 31 **`d_pair ≥ 0` on every
+  cherry-swap-decided pair** (`≥ 4` when the reflected chords resolve), with no `[T]` input left (identity and `E₁ ≠ E₂` asserted on 19,612 `λ = 0` swaps).
+- `[P]` *Single-point moves* (32b). For `C₁ = U + p`, `C₂ = U + p′`, `|U| = 4`, `v₂(p′ − p) = λ`, `L = λ + 2`, all `μ_u = v₂(u − p) < λ`, and the top level `μ* = max μ_u` held by an odd
+  number of `u`: `δ_a = 2^L − 2^{μ*+2}` exactly, `δ_s ≥ 2^L` (`σ = τ²`, the four order-`−1` terms of `τ` cancel), `δ_r ≥ 2^L + 4` (claim 30c), so the Vandermonde resolves
+  and `d_pair = 0` (60 random moves in the harness).
+- `[T]` Random single moves without the odd top count can have `δ_a ≥ δ_s` (183 of 3,000); of the 117 deciding single moves at `N = 9, 11` (all `μ_u < λ`,
+  `λ ∈ {3, 4}`), 90 have an odd top count, and 27 have `μ = (0, 0, 1, 1)`, where `δ_a < δ_s` holds numerically (32 < 44, 56 < 64) but is not proved.
+- `[C]` (32c) *What remains for R2 at an even least tier:* the deciding pair attains the s-sum's final order, so `d ≥ 0` is exactly
+  `ord(Σ_{other committees} w_S) ≥ ord S + 4N − 20`; the rest can sit below the pair's `w`-term (at `N = 9`, `d − d_pair = −16` with `d = 12`), a whole-sum statement on
+  the remaining committees; plus the `μ = (0, 0, 1, 1)` single moves. The prize is not proved.
 
 **The resonance route: the frequency-pulling series `[P]` / `[T]` / `[D]` / `[C]`** (harness `experiments/o026qo_lift_depth.py`, claim 17).
 *Dictionary.* `P(u) = Σ_{j≤8} h_j u^j` is the response function, `u₀ = w₀ − 1` the commensurate driving frequency, `r₁` the natural frequency,
@@ -4286,6 +4302,19 @@ same direction.
 - `[P]` `B_J(1/x) = −B_J(x)` (`G` is real), so `B_J/2 mod 2 ∈ F₂[u]`, `u = x + 1/x`, and `λ = 2·ord_u` is even (196, 188, 180).
 - *Open:* a structural reason why the cluster's tree must leave the Galois tree at finite depth. The prize is not proved.
 
+**The squeeze in `u`-orders: alignment is the parity of `ord_u σ₅` `[P]` / `[T]` / `[X]` / `[C]`** (harness `experiments/o026qo_lift_depth.py`, claim 43). Here
+`T = x − 1`, `u = x + 1/x = T²/(1 + T)`.
+- `[P]` `ord_T S = 20 + 2·ord_T σ₅ = 20 + 4·ord_u σ₅`, so `d(J) = ord_T D(Q) − 2·ord_T σ₅` and **`d ≥ 0 ⟺ ord_u D(Q) ≥ 2·ord_u σ₅`**. `[T]` `d` matches the frozen
+  orientation term (seven and eleven points 36 = 80 − 44; nine points 0; ten random sets 0).
+- `[T]` `D(Q) = R²` in `F₂[[T]]` on all 13 sets, so the squeeze reads `ord R ≥ ord σ₅`; aligned sets have `R ≡ σ₅` at the leading digit, the misaligned named sets
+  `R` 18 deeper (`ord σ₅ = 66, 54`, `ord R = 84, 72`).
+- `[P]` *The alignment law is the parity of `ord_u σ₅`.* With no carry, skeleton `= 2·ord_T σ₅ − E_min`, `E_min ≡ 0 mod 8` (in a five-point committee with `a` even
+  and `5 − a` odd class indices the chords of energy exactly 4 number `a(5 − a) ∈ {0, 4, 6}`, all others `≡ 0 mod 8`); so skeleton `≡ 4 mod 8` `⟺ ord_T σ₅ ≡ 2 mod 4`
+  `⟺ ord_u σ₅` odd `⟺` (Tw-formal) is sharp (claim 41). The §113 alignment law reads: `d = 0` exactly when `ord_u σ₅` is even (`[T]` `d > 0` exactly when
+  `ord σ₅ ≡ 2 mod 4` on the data).
+- `[X]` / `[D]` *The (Tw-formal) template does not transfer:* every element of `F₂[[u²]]` is a `u`-derivative, so "`D(Q) = dF/du`" is empty; `R` is not a unit multiple of
+  `σ₅ + xσ₅′` (on the misaligned sets that itself cancels at leading order and `R` lies 4 and 12 deeper). *Open:* the squeeze. The prize is not proved.
+
 **What remains, in CORE2's terms.**
 - CORE2 (framework §§166, 178) needs `G ≠ 0` and a seed birth bound `B(n)` linear in `n`. The data give `B(64) = 184` and `B(128) ≥ 344`.
 - Skeleton half: `[P]` wherever the uniform law is proved (`≤ 2n − 36`). It transfers to the true skeleton below `3n/4` `[P]`, and above `3n/4` by
@@ -4617,6 +4646,19 @@ about 40 s).
 - `[T]` `τ′ = T·x·σ₅′` exactly on 300 random configurations (`N = 5, 7, 9`): sharp on 9, all with `ord σ₅ ≡ 2 mod 4`, not sharp on 291, all `≡ 0 mod 4`; the pair
   identity on 50 random pairs (harness: 60 configurations, 20 pairs).
 - *What remains for link (C):* (F′) above `3n/4` (the mod-4 parity law of claim 62) and `T′`'s Newton deficit below `n` (claim 57). The prize is not proved.
+
+**(F′) in the palindromic coordinate `[P]` / `[T]` / `[C]`** (harness `experiments/o026qp_no_carry.py`, claims 67–70).
+- `[T]` *Cherry swaps in the window* (claim 67): at 140 of the 148 window positions (at and above the floor, 72 configurations with skeleton `≥ 48`) a single
+  uniform cherry swap `U + Q₁ ↔ U + Q₂` makes every orbit sum and the fixed part `≡ 0 mod 4`; at 8 no single swap does, so the window law is mostly, not
+  always, a per-pair statement.
+- `[P]` *The palindromic coordinate* (claim 68): every Box is palindromic, so `P(X) = R(u)`, `u = X + 1/X − 2 = T²/(1 + T)`, `R ∈ Z[u]` with coefficients `r_i`; at the
+  folded level `v(u) = 2`, and Theorem A in `u` gives (F) when `(n/2)v₂(r_i) + 2i > 2i₀` for `i < i₀`, `i₀ = m₂/2` the first odd `r_i`: equivalently
+  `r_{i₀−t} ≡ 0 mod 4` for `n/4 ≤ t < n/2`, `≡ 0 mod 8` for `n/2 ≤ t < 3n/4`, and so on.
+- `[T]` *The `u`-profile* (claim 69; all 320 census configurations): `min v₂(r_{i₀−t}) = 1` for `t ≤ 11`, 2 for `t = 12…18`, 3 for 19–20, 4 for 21–22, `≥ 7` from 23; the
+  `u`-window law (`v₂ ≥ 2` from `t = n/4 = 16`) holds with four steps of room, and the `u`-Newton condition at turn `n/2` holds on all 72 with skeleton `≥ 48`.
+- `[C]` *(F′) in `u`-form* (claim 70): `v₂(r_{i₀−t}) ≥ 2` for `t ≥ n/4`, `≥ 3` for `t ≥ n/2`: the second 2-adic digit of `P` below its leading `u`-index; its natural proof
+  would be the Witt (δ-ring) lift of the `u`-parity argument of o026qo claim 41. With (Tw-formal) proved, link (C) needs only this and `T′`'s deficit
+  below `n`. The prize is not proved.
 
 **Status of addendum 4.**
 - *New `[P]`:*

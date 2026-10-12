@@ -309,7 +309,20 @@ Claims added for (C_lin) (Kummer note section 27.9, continued).
  (66) [C] (Tw-formal) as a fold statement: the residue field of the fold, eps d/dy with eps^2 ~ y at the caustic, does not lower the order of
           the committee sum.  A regular "only third-order aberrations fill the null" theorem does not exist in this form, since the twist is
           of order -1 (a pole) in the uniform coordinate.
-Runtime: about 80 s.  The prize is not proved.
+ (67) [T] Cherry swaps in the (F') window (scratch cswap2.py; the 148 window positions at and above the floor of the 72 census
+          configurations with skeleton >= 48): at 140 positions some single cherry swap U + Q1 <-> U + Q2 (two cherries with uniform cross
+          v2) makes every orbit sum and the fixed part = 0 mod 4; at 8 positions no single swap does.  So the window law is mostly, not
+          always, a per-pair statement.
+ (68) [P] The palindromic coordinate.  Every Box is palindromic, so P(X) = R(u) with u = X + 1/X - 2 = T^2/(1 + T), R in Z[u] (u-coefficients
+          r_i).  At the folded level v(u) = 2, and Theorem A in the variable u gives: (F) holds if (n/2) v2(r_i) + 2i > 2 i0 for every i < i0
+          (i0 the first odd r_i, i0 = m2/2), i.e. if r_(i0 - t) = 0 mod 4 for n/4 <= t < n/2, = 0 mod 8 for n/2 <= t < 3n/4, and so on.
+ (69) [T] The u-profile (scratch ucoord.py, uprof.py; all 320 census configurations): min v2(r_(i0 - t)) is 1 for t <= 11, 2 for
+          12 <= t <= 18, 3 for t = 19, 20, 4 for t = 21, 22 and >= 7 from t = 23.  The u-window law (v2 >= 2 from t = n/4 = 16) holds on all
+          320 with four steps of room; the u-Newton condition at turn n/2 holds on all 72 configurations with skeleton >= 48.
+ (70) [C] (F') above 3n/4 in the palindromic coordinate: v2(r_(i0 - t)) >= 2 for t >= n/4 (>= 3 for t >= n/2): the second 2-adic digit of P
+          below its leading u-index.  Its natural proof would be the Witt (delta-ring) lift of the u-parity argument that proved
+          (Tw-formal) (o026qo claim 41).  With (Tw-formal) proved there, link (C) needs only this and T''s Newton deficit below n.
+Runtime: about 85 s.  The prize is not proved.
 """
 import collections
 import itertools
@@ -1445,6 +1458,43 @@ def uniform_claims(t0):
           f"field [{time.time() - t0:.0f} s]")
 
 
+# ---- claims (67)-(70): the palindromic coordinate ----
+def u_coeffs_np(p, imax):
+    nz = np.nonzero(p % PMOD)[0]
+    c = (nz[0] + nz[-1]) // 2
+    f = p % PMOD
+    rs = []
+    for _ in range(imax + 1):
+        r = int(f.sum() % PMOD)
+        rs.append(r)
+        g = f.copy()
+        g[c] = (g[c] - r) % PMOD
+        g = np.concatenate([[0], g])
+        for _ in range(2):
+            acc = (np.cumsum(g[::-1]) % PMOD)[::-1]
+            assert acc[0] % PMOD == 0
+            g = acc[1:]
+        f = g
+    return rs
+
+
+def u_claims(t0):
+    for ks in ([1, 5, 17, 21, 25, 33, 37, 49, 53], [1 + 4 * j for j in range(15)], [1, 9, 17, 49, 69, 97, 101]):
+        ks = sorted(ks, key=lambda k: k % 64)
+        p = P_np(ks)
+        rs = u_coeffs_np(p, 120)
+        i0 = next(i for i, r in enumerate(rs) if r % 2)
+        assert 2 * i0 == len(taylor_np(p)) - 1  # i0 = m2 / 2
+        for i in range(i0):
+            if rs[i] % PMOD:
+                t = i0 - i
+                assert 32 * v2(rs[i] % PMOD) + 2 * i > 2 * i0  # u-Newton at turn n/2
+                if t >= 16:
+                    assert v2(rs[i] % PMOD) >= 2
+    print(f"(67)-(70) palindromic coordinate: i0 = m2/2, u-Newton at turn n/2 and r_(i0 - t) = 0 mod 4 for t >= n/4 on rows "
+          f"[{time.time() - t0:.0f} s]")
+
+
 if __name__ == "__main__":
     t0 = time.time()
 
@@ -1543,4 +1593,5 @@ if __name__ == "__main__":
     parity_claims(t0)
     window_claims(t0)
     uniform_claims(t0)
+    u_claims(t0)
     print("all claims pass.  The prize is not proved.")

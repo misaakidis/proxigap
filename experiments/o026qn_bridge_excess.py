@@ -244,6 +244,19 @@ Claims.
       the Vandermonde (delta_a < delta_s), d_pair = 0, d - d_pair in {0, 4, 12}.  Open for R2: why lambda >= 1 and why single moves resolve
       by the Vandermonde; the cancellation after the pair (N = 9: d - d_pair = -16 on swaps).  Scratch (twins35): va.py, va2.py,
       danger.py, pchain.py, hypcheck.py, lam0.py, single.py.
+  (32) The pair law's hypotheses.  [P] Cherries are mutually unique nearest pairs, so each other point u is equidistant from both
+      points of a cherry, and E(U + Q1) - E(U + Q2) = 2 sum_u (2^mu_u - 2^nu_u) + 2^c1 - 2^c2 (class units; c = inner cherry distance).
+      For lambda = 0 every u term is 2 mod 4, so the difference is 2 mod 4 when c1, c2 >= 2, and negative when c1 = 1 (no u can share
+      Q1's parity) or c2 = 1: a lambda = 0 swap always changes the tier.  So deciding swaps have lambda >= 1, (31b)'s [T] is closed,
+      and with 29c, 30, 31: d_pair >= 0 on every cherry-swap-decided pair [P], >= 4 when the reflected chords resolve.  [P] Single-point
+      moves (|U| = 4, all mu_u = v2(u - p) < lambda, so equal energy): if the top level mu* is held by an odd number of u, delta_a =
+      2^L - 2^(mu*+2) exactly, delta_s >= 2^L (the four order -1 terms of tau, sigma = tau^2, cancel), delta_r >= 2^L + 4 by (30c): the
+      Vandermonde resolves and d_pair = 0.  [T] Random single moves without that parity can have delta_a >= delta_s (about 6 percent);
+      of 117 deciding single moves (N = 9, 11) all have mu_u < lambda, lambda in {3, 4}; 90 have an odd top count, 27 have mu = (0, 0,
+      1, 1), where delta_a < delta_s holds (32 < 44, 56 < 64) unproved.  What remains for R2 at an even least tier: the deciding pair
+      attains the s-sum's final order, so d >= 0 is ord(sum of w_S over the other committees) >= ord S + 4N - 20, a whole-sum statement
+      on the rest (N = 9: the rest sits 16 below the pair's w-term with d = 12 >= 0).  Scratch (twins35): lam0b.py, single2.py,
+      single3.py.
 Scratch runs (jetL; not repeated here): cubeorb.py (level 64, one class set per Galois orbit k -> a k, a = 1 mod 4, every lift: N = 11, 273
 orbits, maximum 184, two orbits above 112; N = 13, 35 orbits, maximum 176, one orbit above 112; no vanishing; the alignment law on every
 orbit and lift), cubes.py (near-cubes: at 64 every orbit with every lift for N = 7, 9; at 128 N = 7 (81 orbits, every lift), 9 (243), 15 (31),
@@ -1965,4 +1978,83 @@ if __name__ == "__main__":
     print(f"(31) Vandermonde under a cherry double move: ord(R - 1) != 2^(lambda+1) - 1 on {sum(seen.values())} unit moves "
           f"(halving induction, base phi(R) = 0); lambda = 0, kappa >= 2 exceptions {exception}; so delta_a != delta_s "
           f"[{time.time() - t0:.0f} s]")
+    # ---- (32): deciding swaps have lambda >= 1; single-point moves resolve by the Vandermonde ----
+    # (32a) [P] Cherry swap energy.  Cherries are pairs of mutually unique nearest points, so every other point u has v2(u - q1) =
+    # v2(u - q1') =: mu_u < c1 = v2(q1 - q1') and v2(u - q2) = v2(u - q2') =: nu_u < c2.  Hence, in class units,
+    #   E(U + Q1) - E(U + Q2) = 2 sum_u (2^mu_u - 2^nu_u) + 2^c1 - 2^c2.
+    # If lambda = 0 (Q1, Q2 of opposite parity) each u has exactly one of mu_u, nu_u equal to 0 and the other >= 1, so each u term is
+    # 2 mod 4 and the sum over |U| = 3 is 2 mod 4.  If c1, c2 >= 2 the difference is 2 mod 4.  If c1 = 1, no u can share Q1's parity
+    # (it would have mu_u >= 1 = c1), so every term is 2 (1 - 2^nu_u) <= -2 and 2 - 2^c2 <= 0: the difference is negative (c2 = 1
+    # symmetric).  So a cherry swap with lambda = 0 always changes the tier: deciding swaps (one tier) have lambda >= 1, which closes the
+    # [T] of (31b).  With 29c, 30 and 31: d_pair >= 0 on every cherry-swap-decided pair [P], >= 4 when the reflected chords resolve.
+    # (32b) [P] Single-point moves.  C1 = U + p, C2 = U + p' (|U| = 4, v2(p' - p) = lambda, L = lambda + 2), all mu_u = v2(u - p) <
+    # lambda (then the energies agree).  Class level: R - 1 = sum_m a^m e_m(w), a = x^h - 1, w_u = 1/(1 + x^(u-p)) of order -2^mu_u;
+    # if the top level mu* = max mu_u is held by an odd number of u, sum w_u has order -2^mu* and the m >= 2 terms are deeper, so delta_a
+    # = 2^L - 2^(mu*+2) exactly.  The reflected chords: s ratio - 1 = b sigma + (b^m terms of order >= m (2^L - 2)), sigma = sum_u
+    # 1/(1 + x^(k_u + k_p)) = tau^2 with four order -1 terms in tau (they cancel): delta_s >= 2^L.  And by (30c) (first-order weight 24)
+    # delta_r >= 2^L + 4.  So delta_a < delta_s, delta_r and d_pair = 0.  [T] Random single moves without that parity can have delta_a
+    # >= delta_s (about 6 percent), so the deciding geometry matters: of 117 deciding single moves (N = 9, 11) all have mu_u < lambda
+    # and lambda in {3, 4}; 90 have an odd top count (covered), 27 have mu = (0, 0, 1, 1), where delta_a < delta_s holds (32 < 44,
+    # 56 < 64) [T].
+    # (32c) What remains for R2 at an even least tier: with the s-sum's final order attained by the deciding pair, d >= 0 is exactly
+    # ord(sum over the other committees of w_S) >= ord S + 4N - 20; the pair contributes d_pair >= 0 [P] but the rest can sit below the
+    # pair's w-term (N = 9: d - d_pair = -16 with d = 12), so the residual is a whole-sum statement on the remaining committees.
+    def en(S):
+        return sum(1 << v2(a - b) for a, b in itertools.combinations(S, 2))
+
+    rnd = random.Random(32)
+    lam0 = 0
+    for _ in range(1500):
+        J = sorted(rnd.sample(range(64), rnd.choice([7, 9])))
+        chs = sorted(QJ.ml_mutual_pairs(J))
+        for Q1, Q2 in itertools.combinations(chs, 2):
+            rest = [p for p in J if p not in Q1 + Q2]
+            for U in itertools.combinations(rest, 3):
+                mu = [v2(u - Q1[0]) for u in U]
+                nu = [v2(u - Q2[0]) for u in U]
+                assert mu == [v2(u - Q1[1]) for u in U] and nu == [v2(u - Q2[1]) for u in U]
+                c1, c2 = v2(Q1[0] - Q1[1]), v2(Q2[0] - Q2[1])
+                diff = en(list(U) + list(Q1)) - en(list(U) + list(Q2))
+                assert diff == 2 * sum((1 << m) - (1 << n_) for m, n_ in zip(mu, nu)) + (1 << c1) - (1 << c2)
+                if v2(Q1[0] - Q2[0]) == 0:
+                    assert diff != 0
+                    lam0 += 1
+    assert lam0 > 100
+    # (32b) single moves with an odd top count
+    checked = 0
+    while checked < 60:
+        lam = rnd.choice([2, 3, 4, 5])
+        p = rnd.randrange(0, 200)
+        h = rnd.choice([1, 3, -1, 5]) * (1 << lam)
+        U = []
+        while len(U) < 4:
+            u = p + rnd.choice([1, -1, 3, -3, 5]) * (1 << rnd.randrange(0, lam)) + rnd.randrange(-3, 4) * (1 << (lam + 1))
+            if u not in U and u not in (p, p + h):
+                U.append(u)
+        mus = [v2(u - p) for u in U]
+        if mus.count(max(mus)) % 2 == 0:
+            continue
+        sh = 50 - min(U + [p, p + h])
+        K1 = [4 * (c + sh) + 1 for c in U + [p]]
+        K2 = [4 * (c + sh) + 1 for c in U + [p + h]]
+        a1, a2 = vandF(K1), vandF(K2)
+        s1 = s2 = F2L(1)
+        for a, b in itertools.combinations(K1, 2):
+            s1 = s1 * (F2L(1) + F2L(1, a + b))
+        for a, b in itertools.combinations(K2, 2):
+            s2 = s2 * (F2L(1) + F2L(1, a + b))
+        L = lam + 2
+        da, ds = ord1(a1 + a2) - ord1(a1), ord1(s1 + s2) - ord1(s1)
+        assert da == (1 << L) - (1 << (max(mus) + 2)) and ds >= 1 << L
+        if checked < 4:
+            (b1, _), (b2, _) = five_forms(K1), five_forms(K2)
+            e1 = e2 = F2L(1)
+            for k_ in K1:
+                e1 = e1 * (F2L(1, k_) + F2L(1, -k_)) * (F2L(1, k_) + F2L(1, -k_))
+            for k_ in K2:
+                e2 = e2 * (F2L(1, k_) + F2L(1, -k_)) * (F2L(1, k_) + F2L(1, -k_))
+            assert agree(b1, a1 * e1, b2, a2 * e2) >= (1 << L) + 4
+        checked += 1
+    print(f"(32) lambda = 0 cherry swaps change the tier ({lam0} checked), so deciding swaps have lambda >= 1 and d_pair >= 0 [P]; "
+          f"single moves with an odd top count: delta_a = 2^L - 2^(mu*+2) < 2^L <= delta_s ({checked}) [{time.time() - t0:.0f} s]")
     print("all claims pass.  The prize is not proved.")

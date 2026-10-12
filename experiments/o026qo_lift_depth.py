@@ -608,6 +608,24 @@ Claims.
       to be the Galois tree; no structural reason for the separation was found beyond computing it.
       [P] B_J(1/x) = -B_J(x), so B_J/2 mod 2 is palindromic and lies in F2[u], u = x + 1/x (as sigma5 does, claim 41): lambda = ord_T(B_J/2 mod 2)
       = 2 ord_u is even (196, 188, 180 on the named sets).  Whether the squeeze becomes a u-order comparison decided by parity is not tested.
+  (43) The squeeze d(J) >= 0 in u-orders: a correction, a square root, and the alignment law as the parity of ord_u sigma5.
+      Over F2, u = x + 1/x, B_J/2 = e_N^2 D(Q) (claims 27-28), ord_u e_N^2 = 2N, lambda = 2 ord_u(B_J/2) (claim 42).
+      [P] Correction: S mod 2 = x^-10 (1 + x)^20 sigma5(y)^2 gives ord_T S = 20 + 2 ord_T sigma5 = 20 + 4 ord_u sigma5 (not 8 ord_u), so with
+      d(J) = lambda - ord_T S - (4N - 20) (the frozen orientation term u when no carry intervenes):
+            d(J) = ord_T D(Q) - 2 ord_T sigma5,   d >= 0  <=>  ord_u D(Q) >= 2 ord_u sigma5.
+      [T] d = 36, 36, 0 on the seven-, eleven- and nine-point named sets (= frozen excess minus skeleton: 80 - 44, 80 - 44, 72 - 72) and 0 on ten
+      random sets (scratch squeeze*.py).
+      [T] D(Q) is a perfect square in F2[[T]] on all 13: D(Q) = R^2, so the squeeze reads ord_T R >= ord_T sigma5.  Aligned sets: ord R = ord sigma5
+      and R = sigma5 at the leading digit; misaligned named sets: R deeper by 18 (ord sigma5 = 66, 54; ord R = 84, 72).
+      [P] Misaligned <=> ord_u sigma5 odd <=> (Tw-formal) sharp (claim 41).  The skeleton is ord_T S - 20 - E_min = 2 ord_T sigma5 - E_min (no carry),
+      and E_min = 0 mod 8: in a five-point committee with a even and 5 - a odd class indices j, the chords of energy exactly 4 number
+      a(5 - a) in {0, 4, 6}, all other chords have energy = 0 mod 8.  So skeleton = 4 mod 8  <=>  ord_T sigma5 = 2 mod 4  <=>  ord_u sigma5 odd.
+      The alignment law of section 113 (u = 0 iff aligned) is therefore: d = 0 iff ord_u sigma5 is even, and the misaligned case is exactly
+      the case where the Euler derivative of sigma5 keeps its order.
+      [X] / [D] "D(Q) = dF/du for a palindromic F" carries no information: every element of F2[[u^2]] is a u-derivative (of u times itself), and
+      D(Q) = R^2 is one.  No identity R = unit x (sigma5 + x sigma5') holds (the ratio varies; on the misaligned sets R is 4 and 12 deeper than
+      sigma5 + x sigma5', which itself cancels there to leading order).  So the squeeze is not proved; what is proved is that its sharp
+      case and the alignment law are the same parity bit as (Tw-formal)'s sharp case.
 Runtime: about 115 s (at load about 1).  The prize is not proved.
 """
 import itertools
@@ -2426,6 +2444,45 @@ def part42():
           f"[{time.time() - t:.0f} s]")
 
 
+def part43():
+    t = time.time()
+    import o026qp_no_carry as qp
+    fm, fi, fo = qp.fmul, qp.finv, qp.ford
+    MOD = _LP.MOD
+    EVEN = int("01" * (qp.FR // 2), 2)
+
+    def W_series(ks):
+        B = formal_G(ks).B
+        w = 0
+        for i, c in enumerate(B.a):
+            if (int(c) % MOD >> 1) & 1:
+                w ^= qp.fxpow(B.off + i)
+        return w & qp.FMASK
+
+    def esym(vals, m):
+        e = [1] + [0] * m
+        for v in vals:
+            for r in range(m, 0, -1):
+                e[r] ^= fm(v, e[r - 1])
+        return e
+    for ks, dd in ((SEVEN, 36), (ELEVEN, 36), ([1, 5, 17, 21, 25, 33, 37, 49, 53], 0), ([1, 9, 13, 21, 45], 0), ([1, 5, 9, 21, 29, 45, 61], 0)):
+        N = len(ks)
+        eta = [qp.fxpow(k) ^ qp.fxpow(-k) for k in ks]
+        E = esym(eta, N)
+        eN2 = fm(E[N], E[N])
+        W = W_series(ks)
+        oe = fo(eN2)
+        DQ = fm(W >> oe, fi(eN2 >> oe))
+        assert (DQ & ~EVEN & qp.FMASK) == 0          # a perfect square
+        sig = 0
+        for a, M in qp.fdata(ks).values():
+            sig ^= a
+        d = (fo(W) - oe) - 2 * fo(sig)
+        assert d == dd, (ks, d)
+        assert (d > 0) == (fo(sig) % 4 == 2)
+    print(f"(43) d = ord D(Q) - 2 ord sigma5 = 36, 36, 0, 0, 0; D(Q) a square; d > 0 exactly when ord sigma5 = 2 mod 4 [{time.time() - t:.0f} s]")
+
+
 if __name__ == "__main__":
     t0 = time.time()
     F7, F11 = part1_2_3()
@@ -2464,4 +2521,5 @@ if __name__ == "__main__":
     part40()
     part41()
     part42()
+    part43()
     print(f"all claims hold [{time.time() - t0:.0f} s].  The prize is not proved.")
