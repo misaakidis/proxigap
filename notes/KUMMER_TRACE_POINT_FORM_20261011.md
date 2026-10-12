@@ -616,7 +616,7 @@ Neither is proved here. (S-univ) involves only universal objects and is the natu
 section 25), `experiments/o026qg_square_root_jets.py` (about 2 min; section 26), `experiments/o026qh_nine_point_fold.py` (about 3 min;
 section 27), `experiments/o026qi_dilation_every_odd_n.py` (about 4 min; sections 27.5e and 27.5g), `experiments/o026qj_two_tree_cap.py`
 (about 2 min; section 27.5f), `experiments/o026qk_even_ties.py` (about 50 s; section 27.5f), `experiments/o026ql_general_trie.py` (about 90 s;
-section 27.5f) and `experiments/o026qm_direction_twist.py` (about 100 s; sections 27.5g–27.5j). The model is that of addenda 2–3: `x = 1 + π` over `F₂[[π]]`, `T = x + 1/x`, all
+section 27.5f) and `experiments/o026qm_direction_twist.py` (about 120 s; sections 27.5g–27.5j) and `experiments/o026qn_bridge_excess.py` (about 40 s; section 27.8). The model is that of addenda 2–3: `x = 1 + π` over `F₂[[π]]`, `T = x + 1/x`, all
 orders are `T`-orders, `y(j) = Box_{1+4j}`, `S = s_{4321}(y)`, skeleton `= ord S − e_min`, `W` = the largest 2- or 4-sum order (§16). New notation:
 `C_m = Box_{2m+1}` (with `C_{−1−m} = C_m`), `D_m = x^m + x^{−m}`, `S_m = D_m/T` (the sine), `parent(j) = j/2` for even `j` and `(−1−j)/2` for odd `j`,
 `φ(m) = x^m/(1 + x^m)`, and `θ = x·d/dx`. The results come from three lines of attack run in parallel on a scratch workbench: the generic order
@@ -3355,6 +3355,77 @@ carries chain into a tournament. Doubling the configuration doubles every weight
      content/turn/lift accounting at n = 128. That accounting is not closed.
 
 **The prize is not proved.**
+
+### 27.8 The bridge, measured: the skeleton half closes at `2n − 36`, the lift half does not close at `2n − 16` `[P]` / `[T]` / `[X]` / `[C]`
+
+*Harness `experiments/o026qn_bridge_excess.py` (about 40 s).*
+
+**Picture.**
+- The uniform law bounds the skeleton, which is the depth of the committee sum: in characteristic 2, `σ₅` of the boxcar points. The excess adds
+  the lift part `u`.
+- `u` is invisible to `σ₅` in every characteristic. It lives in the certificate's committee weights, and it moves with the lift bits, one `F₂`
+  condition at a time.
+- On byte-aligned skeletons `u = 0`, and the proved law alone gives `excess ≤ 2n − 36`. On half-byte skeletons, each lift condition that is met
+  deepens the excess by a byte or more.
+- Dense seeds have many lift bits. From eleven points on, the excess at the birth level passes `2n − 16`.
+- The bridge to CORE2 still stands, but it needs a birth bound linear in `n`, not `2n − 16`.
+
+**Units and the identity `[D]`.**
+- One tick is `v(ζ_{2n} − 1)`. `n` ticks are `v(2)`, one turn; 8 ticks are a byte; 4 ticks are a `T`-unit.
+- `excess := v(G) − (4N + n + E_min)`.
+- `skeleton := v(S₁) − 20 − E_min`, with `S₁ = Σ_{|S|=5} Vand(η_S)` (framework §115). In characteristic 2 this is `4(ord_T σ₅ − e_min)`.
+- `u := excess − skeleton`.
+- The uniform law gives `skeleton ≤ B := 4[(e_C − e_min) + W_even − 1] ≤ 2n − 36`.
+
+**The rows `[T]`** (claim 1). At level 64 they are exhaustive over Galois orbits and every lift.
+
+| level | `N` | largest excess | where | skeleton | `u` | `B` |
+|---|---|---|---|---|---|---|
+| 64 | 7 | `112 = 2n − 16` | `(1,9,17,49,69,97,101)` | 44 | 68 | 60 |
+| 64 | 9 | `72` | `(1,5,17,21,25,33,37,49,53)` | 72 | 0 | 80 |
+| 64 | 11 | `184 = 2n + 56` | `(65,5,73,13,17,85,25,37,113,117,57)` | 44 | 140 | 60 |
+| 64 | 13 | `176 = 2n + 48` | `(1,5,9,77,17,21,25,33,37,105,109,49,57)` | 68 | 108 | `92 = 2n − 36` |
+| 64 | 15 | `80` | all classes but one | 80 | 0 | 92 |
+| 128 | 27 | `≥ 344 = 2n + 88` | harness row | 196 | 148 | `220 = 2n − 36` |
+
+- No certificate vanishes in any run.
+- Every row satisfies CORE2's hypotheses, and each row is a seed at its birth level.
+
+**Alignment law and complement `[T]`** (claim 2; framework §113 for seven points).
+- The excess is `≡ 0 mod 8`.
+- If the skeleton is `≡ 0 mod 8`, then `u = 0`, so `excess = skeleton ≤ B ≤ 2n − 36`.
+- If the skeleton is `≡ 4 mod 8`, then `u ≡ 4 mod 8`, and the skeleton is `≤ B − 16`.
+- So `u` lives only where the proved bound has 16 ticks of slack.
+
+**Symmetric sets carry no lift part `[T]`** (claim 3).
+- Near-cubes (a digit cube plus or minus one point) have aligned skeletons and `u = 0`. They also carry the largest nine-point skeletons.
+- But the anti-correlation is not a bound. The largest seven-point skeleton carries the largest seven-point `u`, and the `B`-extremal
+  thirteen-point orbit has `u = 108`.
+
+**The lift flag law `[T]`** (claim 4). Over the lift cube `F₂^N` of one class set, the superlevel sets `{excess ≥ e}` form a chain of affine
+subspaces:
+- seven points: `48 → 80 → 96 → 104 → 112` on dimensions `7 → 3`;
+- eleven points: `48 → … → 184` on dimensions `11 → 1`.
+
+Each step is one linear condition on the lift bits and costs 8 to 40 ticks. At 128 the chain is affine up to 280; beyond that each set's span
+stays inside the previous level. So `u` is a depth in a flag of `F₂` conditions on the lift bits.
+
+**`[X]` `u` is not a carry of `σ₅`** (claim 5). Three characteristic-0 lifts (`S₁`, the all-plus sum, and `s_{4321}(η)`) sit at depth
+`floor + skeleton` on every lift, while the excess varies from 48 to 184.
+
+**`[X]` The target `2n − 16` for every `N`, and link (U) `u ≤ n + 4`** (claim 6). Both were seven-point values, and both fail for `N ≥ 11`, at
+`(64, 11)`, `(64, 13)` and `(128, 27)`. The framework note carries the matching `[X]` annotations (§§166, 178, and its "Fold angles" claim 5).
+
+**What remains, in CORE2's terms.**
+- CORE2 (framework §§166, 178) needs `G ≠ 0` and a seed birth bound `B(n)` linear in `n`. The data give `B(64) = 184` and `B(128) ≥ 344`.
+- Skeleton half: `[P]` wherever the uniform law is proved (`≤ 2n − 36`). It transfers to the true skeleton below `3n/4` `[P]`, and above `3n/4` by
+  link (C).
+- Lift half, **(U_lin) `[C]`**: on half-byte seeds, `u ≤ c·n`.
+  - By the flag law it would follow from two facts: at most `N − 1` steps, each costing at most `s` ticks.
+  - Also, `u = v(G) − v(S₁) − (4N + n − 20)`. Given `S₁ ≠ 0`, which the `σ₅` theory supplies, `G ≠ 0` is exactly `u < ∞`. So a bound on `u` for every
+    configuration would give CORE2's nonvanishing directly, without the octave rule.
+- (O) and the nonvanishing of the cancelling seeds are untouched by this section.
+- **The prize is not proved.**
 
 **Status of addendum 4.**
 - *New `[P]`:*

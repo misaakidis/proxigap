@@ -6911,6 +6911,9 @@ The product formula `|2|_∞·|2|₂·∏|2|_p = 1` is the bookkeeping. The fold
 **In binary** `[D]` (claim 5). With `|x|₂ = 2^{−v(x)/n}`, the excess over the tie is `−n·log₂|cos φ|₂`.
 - Hensel's non-square theorem reads **`|cos φ|₂ ≥ 1/2`: the fold cosine loses at most one binary digit**.
 - The prize's depth target `excess ≤ 2n − 16` reads: the certificate loses at most `2 − 16/n` binary digits beyond its floor.
+  - `[X]` (harness `o026qn` claim 6) As a target for every `N` this is false. Seeds with `N ≥ 11` exceed it at their birth level: `184` at
+    `(64, 11)`, `176` at `(64, 13)` and `344` at `(128, 27)`. `2n − 16` is the seven-point value; CORE2 (§178) needs only a birth bound linear in
+    `n`. See the Kummer trace note, §27.8.
 - Data at `64`: the excess over the tie reaches `84 = n + 20`, i.e. `1.31` binary digits, only in the square case (§153 addendum).
 
 So the whole quantitative content is how many binary digits a point of the `2`-adic fold circle can share with its missing right angle.
@@ -7389,6 +7392,9 @@ nonzero fold has a nonzero preimage. Then **for every `N` and every level `n`, e
 nonzero certificate.** The seven-point data give `B(n) = 2n − 16`, hence `excess < 4.5n`. The number of points enters only through `B`. So
 uniformity in `N`, missing until now, reduces to a birth bound for seeds that is uniform in `N`. `[D]`
 
+`[X]` (harness `o026qn` claims 6–7) "The seven-point data give `B(n) = 2n − 16`" holds for seven points only. Over odd `N`, `B(64) = 184 = 2n + 56`
+(exhaustive over Galois orbits for `N ≤ 13`) and `B(128) ≥ 344 = 2n + 88`. The induction needs only a linear `B`; see the Kummer trace note, §27.8.
+
 **Intuition.** Fold the configuration again and again, i.e. square all points.
 - Nothing happens to the excess while no two points are a quarter turn apart (the octave rule; the fold is Frobenius on the carry-free
   layer, §165).
@@ -7453,6 +7459,9 @@ Nonvanishing travels back up the chain through the octave rule's nonvanishing di
 - (B) The seed birth bound at every level. For seven points it is (S), skeleton `≤ W_tree − 4 ≤ 3n/4 − 4` (§§131, 156, 164, with the
   peer's closed octagon formula), and (U), the rotation-zero closeness `≤ n/2 + 4` (§§150, 163).
 - (B) uniform in `N`. Seeds with more points have more quarter-turn pairs; the data at nine points stay within `2n − 16` on the samples so far.
+  - `[X]` (harness `o026qn` claims 1 and 6) Not from eleven points on: `(64, 11)` reaches `184` with `u = 140`, and `(64, 13)` reaches `176`. Uniform
+    in `N` holds only in the linear form. Its skeleton half is `≤ 2n − 36` by the uniform law; its lift half is the open (U_lin) of the Kummer
+    trace note, §27.8.
 
 With (O) and (B) the prize's core statement, nonvanishing for every `N` and every level, follows from this section. The prize is not proved.
 
@@ -8032,6 +8041,11 @@ holds at `64`, `128` and `256`.
 With these, L4 gives the theorem for every `N` and every level. The parity law of openings and the induction make every remaining obligation
 a statement about one quad (two quarter-turn pairs and their singles), or about rounds of ties between such quads. Uniformity in `N` would
 follow from a birth bound independent of `N`; the nine-point data at `64` are below the seven-point ones. The prize is not proved.
+
+`[X]` (harness `o026qn` claims 1 and 6)
+- The eleven- and thirteen-point data at `64` are above the seven-point ones (`184` and `176`). Only a birth bound linear in `n` is available.
+- Link (U) as stated, `u ≤ n + 4`, holds for `N ≤ 9` only: `u = 140` at `(64, 11)` and `u = 148` at `(128, 27)`. Its replacement is (U_lin),
+  `u ≤ c·n` on half-byte seeds (Kummer trace note, §27.8).
 
 **Addendum (the octave rule in the carry-free model is a theorem, §179)** `[P]` / `[T]`.
 - The peer proxigap-88 proves the octave rule in the carry-free model. The fold squares every polynomial over `F₂` and commutes with the
