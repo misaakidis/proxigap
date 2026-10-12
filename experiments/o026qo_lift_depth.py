@@ -480,6 +480,26 @@ Claims.
       (each residual is a new element, and the reduction tau^n = -2w spawns new terms).  So the iteration decides each given kink, but it does
       not prove that no kink is an accident; (O) is not completed by it.  What would complete it is a structural reason why some layer is odd,
       for example a proof that the kink pair's residual and the offset-n/2 group cannot both be present with equal leading digits.
+  (36) The doubly cancelling kinks and the exact zeros below them (R1).
+      [T] Seeds carry their lower-level exact zeros as cyclotomic factors.  Over Z (division checked modulo two primes near 2^26):
+      eleven points, every lift tested: B_J = (x^32+1)(x^16+1)(x^8+1)(x^4+1)^14 (x^2+1)^3 (x+1)^3 Q;  seven points: B_J = (x^32+1)^2 (x^16+1)
+      (x^4+1)^8 (x^2+1)^3 (x+1)^3 Q.  These are the exact zeros of the folds (section 116: antipodal pairs factor out, G_3 = 0), i.e. the seed
+      is a square root of an exact zero, here in B_J's own factorisation.  [P] Since v(zeta_2n^m + 1) = m ticks for m < n, each factor x^m + 1
+      contributes m ticks, so v(G) = 121 + v(Q(zeta_128)) on both sets at level 64.
+      [X] Factoring out the exact-zero shadow does not remove the double cancellation: Q has the same kink at 64, the half-turn lemma
+      applied to Q decides exactly the same lifts as on B_J (eleven points 4, 80, 1, 12, 160, 276, 432; seven points 0, 5, 2: predictions
+      equal to the true values) and leaves the same three (172, 444, 0) doubly cancelling.
+      [T] / [D] The coincidence is a parity, not a pairing.  The kink pair's residual R1 and the offset-n/2 group sum R2 both start at the half
+      turn whenever the group has an odd number of terms (3 on the doubly cancelling lifts and on lifts 1, 12), and then they always cancel at
+      the first digit, since the residue field is F2 (any two units agree there): R1 + R2 lands at exactly one more half turn (64) or
+      beyond (80).  When the group has two terms, R2 cancels internally (64 or deeper) and R1 decides.  So "doubly cancelling" is
+      "the offset-n/2 group has odd size and every smaller offset even size", and what remains is the depth of R1 + R2 (64 or 80 above
+      the tie) against the other second-layer residuals: on 172 and 444 another residual at 40 or 48 is odd and decides, on the deepest
+      lift (0) everything below 104 cancels.  No symmetry (kappa, sigma, tau, the hole-square identity) was found to force the size or the
+      depth; this was not tested beyond the parity count.
+      [T] All lifts examined are seeds (four quarter-turn pairs at eleven points, three at seven), and among them both covered and doubly
+      cancelling kinks occur: being a seed is not sufficient for double cancellation; necessity is untested (kinks at non-seed births did
+      not occur in the samples).
 Runtime: about 100 s (at load about 1).  The prize is not proved.
 """
 import itertools
@@ -1988,6 +2008,47 @@ def part35():
     print(f"(35) second layer: closeness 40, 48 predicted; the deepest lift (104) needs a third layer [{time.time() - t:.0f} s]")
 
 
+def part36():
+    t = time.time()
+    P_ = [67108859, 67108837]
+    old = _LP.MOD
+
+    def divide(a, m, p):
+        a = [int(x) % p for x in a]
+        q = [0] * max(0, len(a) - m)
+        for i in range(len(a) - 1, m - 1, -1):
+            c = a[i]
+            if c:
+                q[i - m] = c
+                a[i] = 0
+                a[i - m] = (a[i - m] - c) % p
+        return q, not any(a[:m])
+    expect = {7: [(32, 2), (16, 1), (4, 8), (2, 3), (1, 3)], 11: [(32, 1), (16, 1), (8, 1), (4, 14), (2, 3), (1, 3)]}
+    for cs in (SEVEN, ELEVEN):
+        polys = {}
+        for p_ in P_:
+            _LP.MOD = p_
+            polys[p_] = list(formal_G(cs).B.a)
+        _LP.MOD = old
+        mult = []
+        for m in (32, 16, 8, 4, 2, 1):
+            k = 0
+            while True:
+                outs = {p_: divide(polys[p_], m, p_) for p_ in P_}
+                if all(o[1] for o in outs.values()):
+                    for p_ in P_:
+                        polys[p_] = outs[p_][0]
+                    k += 1
+                else:
+                    break
+            if k:
+                mult.append((m, k))
+        assert mult == expect[len(cs)]
+        assert sum(m * k for m, k in mult) == 121
+    _LP.MOD = old
+    print(f"(36) seeds carry their exact zeros as cyclotomic factors of B_J (121 ticks at level 64 on both sets) [{time.time() - t:.0f} s]")
+
+
 if __name__ == "__main__":
     t0 = time.time()
     F7, F11 = part1_2_3()
@@ -2019,4 +2080,5 @@ if __name__ == "__main__":
     part33()
     part34()
     part35()
+    part36()
     print(f"all claims hold [{time.time() - t0:.0f} s].  The prize is not proved.")

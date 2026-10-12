@@ -4131,6 +4131,24 @@ group `Z[x]/(Φ_{2n}, B_J)` (Fox's homology of a cyclic cover).
   residual with the offset-`n/2` group's residual. *Census:* the `N = 7` level-128 run `c128all` is about a fifth done with no zero certificate. The
   prize is not proved.
 
+**Doubly cancelling kinks and the exact zeros below them `[T]` / `[P]` / `[X]` / `[C]`** (harness `experiments/o026qo_lift_depth.py`, claim 36).
+- `[T]` *Seeds carry their lower-level exact zeros as cyclotomic factors of `B_J`* (exact division over `Z` checked modulo two primes near `2^26`):
+  eleven points (every lift tested) `B_J = (x³² + 1)(x¹⁶ + 1)(x⁸ + 1)(x⁴ + 1)¹⁴(x² + 1)³(x + 1)³·Q`; seven points
+  `B_J = (x³² + 1)²(x¹⁶ + 1)(x⁴ + 1)⁸(x² + 1)³(x + 1)³·Q`. These are the exact zeros of the folds (§116: antipodal pairs factor out, `G₃ = 0`): the seed is a
+  square root of an exact zero inside `B_J`'s own factorisation. `[P]` `v(ζ_{2n}^m + 1) = m` ticks for `m < n`, so `v(G) = 121 + v(Q(ζ₁₂₈))` on both sets at
+  level 64. (A reduction mod `2^20` had reported `x³² + 1 ∤ B_J`: a sign-recovery artefact, fixed by the large-prime check.)
+- `[X]` *Factoring out the exact-zero shadow does not remove the double cancellation:* `Q` still has a kink at 64, the half-turn lemma decides the same
+  lifts on `Q` as on `B_J` (eleven points 4, 80, 1, 12, 160, 276, 432; seven points 0, 5, 2, all matching), and leaves 172, 444, 0 doubly cancelling.
+- `[T]` / `[D]` *The coincidence is a parity, not a pairing.* With `R₁` the kink pair's residual and `R₂` the offset-`n/2` group's sum: when that group has odd
+  size both start exactly at the half turn and cancel at the first digit (residue field `F₂`), landing one more half turn down (64 above the tie) or
+  beyond (80); with two terms `R₂` cancels internally and `R₁` decides. So doubly cancelling means: the offset-`n/2` group has odd size and every smaller
+  offset even size. On 172 and 444 another second-layer residual (offset 40, 48) of odd count decides; on the deepest lift everything below 104
+  cancels. No symmetry (`κ, σ, τ`, hole square) forcing the group size was found (the symmetries themselves were not tested).
+- `[T]` Every lift examined is a seed (four quarter-turn pairs at eleven points, three at seven); covered and doubly cancelling kinks both occur among
+  seeds, so seed is not sufficient; necessity untested.
+- `[C]` *Open for (R1):* why the offset-`n/2` group cannot have odd size while all smaller offsets are even, or a bound on how deep `R₁ + R₂` cancels with the
+  other second-layer residuals. The prize is not proved.
+
 **What remains, in CORE2's terms.**
 - CORE2 (framework §§166, 178) needs `G ≠ 0` and a seed birth bound `B(n)` linear in `n`. The data give `B(64) = 184` and `B(128) ≥ 344`.
 - Skeleton half: `[P]` wherever the uniform law is proved (`≤ 2n − 36`). It transfers to the true skeleton below `3n/4` `[P]`, and above `3n/4` by
