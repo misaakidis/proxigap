@@ -1967,6 +1967,40 @@ only one quad, `2^β + 2^{d₁}`, and two slots with two levels each fill it exa
   - faces built from lone-point swap pairs;
   - code-level complements with lone points.
 
+**`W_even` is a tree recursion `[P]`.**
+- Put `E_leaf = ∅`, and at a node splitting at bit `d`, `E_v = E_L ∪ E_R ∪ {2^d} ∪ {ω + 2^d : ω ∈ E_L ∩ E_R}`. Then `W_even = max E_root`.
+- So the heaviest even set is always a perfect tree of equal-depth pairs (a cube), and `W_cube = W_even`.
+- Consequence: `W_even ≤ n/4 − 1` in `T`-units.
+
+**Odd-led faces and the cap `[T]` / `[C]`.**
+- An outside point one level above a slot's top crossing makes that factor odd-led, which adds `2^t − 1` to the face.
+- With two odd-led slots the face can exceed `W_even − 1`. For example `cube(32,16,8) ∪ (2 + cube(32,16,8,4)) ∪ {4}`, at `N = 25`, has face
+  excess 62 against `W_even − 1 = 59`.
+- Yet `ord σ₅` stays within the law: true excess 52. What caps it is an excited family of closed committees: two cherries of the slot's tree
+  straddling its top level, plus the outside point. Their tensor sum carries the tree's lower digits twice without the odd-led extra, so it
+  lands lower: `52 = 4 + (8 + 16)·2`.
+- In all 192 tested cases where the face exceeded the true excess, the cap came from closed committees, never from committees that split
+  a cherry.
+- `[C]` Cap lemma: `ord σ₅ ≤ ẽ + min(face, diagonal families) ≤ ẽ + W_even − 1`.
+
+**What the uniform law would give for lemma (S) `[T]`.**
+- Read as a skeleton bound, the law says `skeleton ≤ (ẽ − e_min) + W_even − 1`. Exhaustive maxima over tree shapes (ticks, ×4):
+
+  | level `n` | max of `(ẽ − e_min) + W_even − 1` | true max skeleton, `N = 7 … 21` | excess target `2n − 16` |
+  |---|---|---|---|
+  | 64 | 92 (`= 2n − 36`) | 44 … 80 | 112 |
+  | 128 | 220 (`= 2n − 36`) | 92 … 200 | 240 |
+  | 256 | `≥ 452` for `N ≤ 21` (`2n − 36` needs `N ≥ 33`) | 188 … `≥ 400` | 496 |
+
+- `max(ẽ − e_min) = n/4 − 6` at all three levels.
+- So the conjectured law bounds the skeleton by `2n − 36` ticks, uniformly in `N`, 20 below the excess target. This is a two-turn bound,
+  however.
+- The framework's route to `2n − 16` splits the excess as (S) `skeleton ≤ n − 20` (seven-point seeds) plus (U) `u ≤ n + 4`. For `N ≥ 9` even
+  the true skeleton exceeds `n − 20`: `5n/4 − 8` at nine points, and 200 ticks at seventeen points and level 128. A skeleton near `2n`
+  leaves almost no room for the lift part `u`.
+- So for `N ≥ 9` the accounting must use the excess directly (framework §173: at nine points `u = 0` except on three-pair seeds), not the
+  seven-point split. The model is exact only below `3n/4`, so values above that are model values.
+
 ### 27.6 What remains for `N ≥ 9`
 
 The recursion is now: **facet law (jets) → condensation → excess adds → floors as iterated cherry deletions.** Since independent ties add
@@ -1998,7 +2032,8 @@ pattern. What it still needs:
 - **the dilation theorem for five and seven points (Theorem 27.10)**: one fold doubles the skeleton, plus one when the sine half decides.
 
 New `[X]`: the cherry-floor law with `W − 1` fails at seventeen points (§27.5d), and seventeen is the first size where it fails `[T]`.
-New `[C]`: the uniform law `ord σ₅ ≤ ẽ + W_even − 1` (§27.5f). It is proved at the code level for complements made of cherries and for
+New `[C]`: the uniform law `ord σ₅ ≤ ẽ + W_even − 1` (§27.5f), with `W_even` given by a tree recursion `[P]`. Read as a skeleton bound it
+gives `≤ 2n − 36` ticks uniformly in `N` `[T]`, a two-turn bound, so lemma (S) for `N ≥ 9` must be accounted together with the lift part. It is proved at the code level for complements made of cherries and for
 pure tensor faces, and tested on about 2,900 adversarial configurations up to twenty-one points.
 
 The nine-point upper half, uniformity in `N`, lemma (U) and the carries are open. **The prize is not proved.**

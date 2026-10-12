@@ -45,6 +45,9 @@ Claims (each asserted below).
       and W_even = 29, so ord sigma_5 <= e_C + W_even - 1.
   (13) [P] Product-to-sum for cosines: T C_m C_l = D_(m+l+1) + D_(m-l) (multiply by (1+x)^2 = x T).  It drives the pair-sum law: the bracket
       of two tied cherries is congruent to (number of its terms) C_(d/2) mod T^(2^(a-1)), so its parity decides the cancellation.
+  (14) [P] W_even is a tree recursion: with E_leaf = {} and E_v = E_L + E_R + {2^d} + {w + 2^d : w in both E_L and E_R} at a node splitting at
+      bit d, W_even = max E_root (the heaviest even set is a perfect tree of equal-depth pairs).  Asserted against brute force over all even
+      subsets of random sets with up to 13 classes.
 Runtime: about 3 minutes.  The prize is not proved.
 """
 import itertools
@@ -323,9 +326,35 @@ def part13(rnd):
         check("(13) T C_m C_l = D_(m+l+1) + D_(m-l)", same(mulT(mul(C(m), C(l))), D(m + l + 1) ^ D(m - l)))
 
 
+def W_even_tree(J):
+    def rec(S, bit):
+        if len(S) == 1: return set()
+        while len(set((j >> bit) & 1 for j in S)) == 1: bit += 1
+        A = [j for j in S if not (j >> bit) & 1]; B = [j for j in S if (j >> bit) & 1]
+        EA, EB = rec(A, bit + 1), rec(B, bit + 1)
+        return EA | EB | {1 << bit} | {w + (1 << bit) for w in EA & EB}
+    return max(rec(sorted(J), 0))
+
+
+def W_even_brute(J):
+    n = len(J); best = 0
+    for m in range(1, 1 << n):
+        if bin(m).count('1') % 2: continue
+        best = max(best, H.w_code([J[i] for i in range(n) if m >> i & 1]))
+    return best
+
+
+def part14(rnd):
+    for _ in range(40):
+        N = rnd.choice([5, 7, 9, 11, 13]); J = tree_config(rnd, rnd.choice([5, 6, 7]), N)
+        check("(14) W_even = max of the tree recursion (brute force over even subsets)", W_even_tree(J) == W_even_brute(J), J)
+    check("(14) the seventeen-point examples: W_even = 30 and 29",
+          W_even_tree(sorted(list(range(0, 32, 2)) + [1])) == 30 and W_even_tree(sorted(list(range(0, 32, 4)) + list(range(3, 32, 4)) + [1])) == 29)
+
+
 if __name__ == "__main__":
     t0 = time.time()
     rnd = random.Random(27)
-    part1(rnd); part2(rnd); part3(rnd); part4(rnd); part5(rnd); part6(rnd); part7(rnd); part8(rnd); part9(rnd); part10(); part11(rnd); part12(rnd); part13(rnd)
+    part1(rnd); part2(rnd); part3(rnd); part4(rnd); part5(rnd); part6(rnd); part7(rnd); part8(rnd); part9(rnd); part10(); part11(rnd); part12(rnd); part13(rnd); part14(rnd)
     for k in sorted(COUNT): print("%-110s %5d" % (k, COUNT[k]))
     print("ALL ASSERTS PASSED  %.0f s" % (time.time() - t0))
