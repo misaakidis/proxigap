@@ -640,6 +640,20 @@ Claims.
       [T] Equality on the 11 aligned sets, Q(y)' deeper by 18 on the two misaligned named sets.  Q(y) is not a committee sum and no identity
       tying Q(y)' to sigma5 was found (R / sigma5 varies), so the squeeze is not proved.  By the parity fact, ord Q(y)' >= ord Q(y), but ord Q(y) lies
       far below ord sigma5 (16 ... 56 against 32 ... 72), so that bound is useless here.
+  (45) Q(y)' against sigma5: the root R lives on the geometric side, sigma5 on the Box side; the squeeze is a (Gamma)-type statement.
+      Variables over GF(2^31): xi_k independent, y_k = c (xi_k + 1/xi_k) (the Box points, o026qp claim 36), and D_conj = sum_k xi_k^-1 d/dy_k, so that
+      R = (x + 1) x^(-1/2) D_conj Q (claim 44) and, since D_1 kills the degree-12 form K F, D_conj(K F) = sum_k xi_k d_k(K F) up to D_1.
+      [T] N = 5: D_conj(K F) vanishes on the geometric diagonal xi_a = xi_b (8 of 8) and not on the reflected branch xi_a = 1/xi_b (0 of 8), although
+      both make y_a = y_b and kill sigma5 = Vand(y).  So D_conj(K F) carries geometric chords xi_a + xi_b, not Box chords y_a + y_b = c (xi_a + xi_b)(1 + 1/(xi_a xi_b)).
+      For N = 7, 9 neither branch kills it (other committees survive, as for sigma5).
+      [X] Q(y)' = sigma5 F with a universal or simple factor F: R / sigma5 varies from set to set on the curve (claims 43-44), so (x + 1)^-2, u^-1 and other
+      fixed factors are excluded; the ratio D_conj(K F) / sigma5^geo(xi) (the geometric committee sum) is not invariant under xi_0 -> 1/xi_0 (0 of 8 for
+      N = 5, 7, 9), so R is not a multiple of the geometric committee sum either.  The e_k-expansion of sigma5 for general N was not done.
+      [D] Reading: the squeeze ord R >= ord sigma5 compares a geometric-side object with the Box-side sigma5, the two sides differing by the chord twist
+      1 + 1/(xi_a xi_b) (o026qm's direction twist).  That is the shape of the Kummer note's (Gamma): geometric order >= Box order, with equality iff
+      no odd-led direction is used, which is [P] only in the one-lone-point model under (H1) and [C] in general (o026qm claims 12d-12f).  The data
+      match that reading: equality on aligned sets (ord_u sigma5 even, no odd-led direction), strictly deeper on the misaligned ones (claim 43).
+      So the squeeze d(J) >= 0 is (Gamma) for the Wronskian quotient, not proved here.
 Runtime: about 115 s (at load about 1).  The prize is not proved.
 """
 import itertools
@@ -2558,6 +2572,63 @@ def part44():
     print(f"(44) D(Q) = R^2 with R = (x + 1) sum x^(-(k+1)/2) dQ/deta(Box) = (x + 1)^2 Q(Box)' [{time.time() - t:.0f} s]")
 
 
+def part45():
+    t = time.time()
+    import o026qp_no_carry as qp
+    gm, gi = qp.gmul, qp.ginv
+    rng = random.Random(1)
+
+    def esym(vals, m):
+        e = [1] + [0] * m
+        for v in vals:
+            for r in range(m, 0, -1):
+                e[r] ^= gm(v, e[r - 1])
+        return e
+
+    def KF(y):
+        N = len(y)
+        E = esym(y, N)
+        return gm(gm(E[3], E[N - 1]) ^ gm(E[2], E[N]), gm(E[1], E[N - 1]) ^ E[N])
+
+    def partial(y, k):
+        pts = [rng.randrange(1, 1 << 31) for _ in range(5)]
+        vals = []
+        for p_ in pts:
+            yy = list(y)
+            yy[k] = p_
+            vals.append(KF(yy))
+        coeffs = [0] * 5
+        for i in range(5):
+            num, den = [1], 1
+            for j in range(5):
+                if j == i:
+                    continue
+                num = [(num[q - 1] if q > 0 else 0) ^ (gm(num[q], pts[j]) if q < len(num) else 0) for q in range(len(num) + 1)]
+                den = gm(den, pts[i] ^ pts[j])
+            sc = gm(vals[i], gi(den))
+            for q in range(len(num)):
+                coeffs[q] ^= gm(num[q], sc)
+        d = 0
+        for q in (1, 3):
+            pw = 1
+            for _ in range(q - 1):
+                pw = gm(pw, y[k])
+            d ^= gm(coeffs[q], pw)
+        return d
+    res = [0, 0]
+    for tt in range(8):
+        c = rng.randrange(1, 1 << 31)
+        xi = [rng.randrange(1, 1 << 31) for _ in range(5)]
+        xi[1] = xi[0] if tt % 2 == 0 else gi(xi[0])
+        y = [gm(c, x_ ^ gi(x_)) for x_ in xi]
+        d = 0
+        for k in range(5):
+            d ^= gm(xi[k], partial(y, k))
+        res[tt % 2] += d == 0
+    assert res == [4, 0]
+    print(f"(45) N = 5: D_conj(K F) vanishes on xi_a = xi_b (4 of 4), not on xi_a = 1/xi_b (0 of 4): geometric, not Box [{time.time() - t:.0f} s]")
+
+
 if __name__ == "__main__":
     t0 = time.time()
     F7, F11 = part1_2_3()
@@ -2598,4 +2669,5 @@ if __name__ == "__main__":
     part42()
     part43()
     part44()
+    part45()
     print(f"all claims hold [{time.time() - t0:.0f} s].  The prize is not proved.")

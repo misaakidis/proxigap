@@ -4327,6 +4327,17 @@ same direction.
 - `[C]` `Q(y)` is not a committee sum and `R/σ₅` varies; the parity fact gives only `ord Q(y)′ ≥ ord Q(y)`, and `ord Q(y)` (16–56) sits far below `ord σ₅` (32–72). What
   remains is to relate `Q(y)′` to `σ₅`: the squeeze in its sharpest current form. The prize is not proved.
 
+**`Q(y)′` against `σ₅`: the squeeze is (Γ) for the Wronskian quotient `[T]` / `[X]` / `[D]`** (harness `experiments/o026qo_lift_depth.py`, claim 45). Over `GF(2^31)` with
+independent `ξ_k` and Box points `y_k = c(ξ_k + 1/ξ_k)`, `D_conj = Σ_k ξ_k^{−1}∂/∂y_k`, `R = (x + 1)x^{−1/2}D_conj Q` (claim 44).
+- `[T]` *`R` carries geometric chords, not Box chords.* Both `ξ_a = ξ_b` and `ξ_a = 1/ξ_b` give `y_a = y_b` and kill `σ₅` at `N = 5`; `D_conj(KF)` vanishes on the geometric
+  diagonal (8 of 8 random points) but not on the reflected branch (0 of 8): it carries `ξ_a + ξ_b`, not `y_a + y_b = c(ξ_a + ξ_b)(1 + 1/(ξ_aξ_b))`.
+- `[X]` No fixed factor relates `R` to `σ₅` (the ratio varies, claims 43–44), and `R` is not a multiple of the geometric committee sum (the ratio changes under
+  `ξ₀ → 1/ξ₀`, 0 of 8 invariant at `N = 5, 7, 9`).
+- `[D]` *Reading.* `ord R ≥ ord σ₅` compares a geometric-side object with the Box-side `σ₅`; they differ by the chord twist `1 + 1/(ξ_aξ_b)`, the direction twist of
+  o026qm. That is the shape of (Γ) of §27.5g (geometric order `≥` Box order, equality iff no odd-led direction is used), proved only in the one-lone-point model
+  under (H1). The data fit: aligned sets (`ord_u σ₅` even) give equality, misaligned ones a strictly deeper `R` (claim 43). So the squeeze `d(J) ≥ 0` is (Γ) for
+  the Wronskian quotient `Q`. The prize is not proved.
+
 **What remains, in CORE2's terms.**
 - CORE2 (framework §§166, 178) needs `G ≠ 0` and a seed birth bound `B(n)` linear in `n`. The data give `B(64) = 184` and `B(128) ≥ 344`.
 - Skeleton half: `[P]` wherever the uniform law is proved (`≤ 2n − 36`). It transfers to the true skeleton below `3n/4` `[P]`, and above `3n/4` by
