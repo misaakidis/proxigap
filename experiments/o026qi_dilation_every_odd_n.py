@@ -11,6 +11,9 @@ Z = nodes with both options = W0; n_u = nodes with exactly one option = W0.  Bal
 node or pair at bit k is e0 = max{e <= k-1 : |B^(e)| even}.
 
 Claims (each asserted below).
+  (0) [P] The node form telescopes exactly: A = sum_j lambda_j C_j and B = sum_j lambda_j D_j, with the representative of a subtree taken
+      to be that of its bit-0 child, recursively (so rep(v) = rep of the bit-0 child at every node).  The first banked version took the
+      minimum of each subtree instead.  That is not a consistent telescoping, though every order asserted below was unaffected.
   (1) [P] Rotation law C_(n+g) = C_n C_g + D_n D_g / T, and ord(C_(2^j o) - 1) = 2^(j-1) (j >= 1, o odd).
   (2) [P] Pair units (Lemma 1).  For low cherries u, v with lca bit k >= 1:
       unit(a_v/a_u) = 1 + c P_k + sum_(e <= k-2, n_e odd) l_e  mod T^(2^k),  P_k = D_(2^(k-1)) C_(2^(k-1)),  c = 1 + |B^(k-1)| mod 2,
@@ -86,12 +89,14 @@ def ordm1(U):
 
 # ---------------- node form ----------------
 def nodes(R):
+    # Telescoping sum_j lambda_j F_j = sum_v (F_rep(B_v) + F_rep(A_v)) Lambda(B_v) (sum lambda = 0): the representative of a subtree is the
+    # representative of its bit-0 child, recursively, so that rep(v) = rep(A_v) at every node v (A_v = bit-0 child, B_v = bit-1 child).
     out = []
     def rec(S, k):
-        if len(S) < 2: return
+        if len(S) == 1: return S[0]
         A = sorted(s for s in S if (s >> k) & 1 == 0); B = sorted(s for s in S if (s >> k) & 1 == 1)
-        if A and B: out.append((min(B), min(A), B)); rec(A, k + 1); rec(B, k + 1)
-        else: rec(S, k + 1)
+        if not (A and B): return rec(S, k + 1)
+        rA = rec(A, k + 1); rB = rec(B, k + 1); out.append((rB, rA, B)); return rA
     rec(sorted(R), 0); return out
 def node_data(R):
     R = sorted(R); lam = {}
@@ -105,6 +110,9 @@ def node_data(R):
     aV = [lmul(ser(C(a) ^ C(b)), l) for (a, b, _), l in zip(nd, Lam)]
     bV = [lmul(ser(D(a) ^ D(b)), l) for (a, b, _), l in zip(nd, Lam)]
     A = lsum(aV); B = lsum(bV)
+    dA = ladd(A, lsum(lmul(lam[j], ser(C(j))) for j in R)); dB = ladd(B, lsum(lmul(lam[j], ser(D(j))) for j in R if D(j) & MASK))
+    check("(0) node form: A = sum lambda_j C_j and B = sum lambda_j D_j (to 1000 pi-digits beyond the lambdas)",
+          all(d is None or d[0] >= min(l[0] for l in lam.values()) + 1000 for d in (dA, dB)), R)
     root = [i for i, (a, b, _) in enumerate(nd) if (a - b) % 2 == 1]
     return dict(R=R, nd=nd, aV=aV, bV=bV, A=A, B=B, root=root, mn=min(tord(A), tord(B)))
 def ballsize(R, z, e): return sum(1 for x in R if x == z or v2(x - z) >= e)

@@ -614,7 +614,8 @@ Neither is proved here. (S-univ) involves only universal objects and is the natu
 
 *Harnesses `experiments/o026qe_fold_halves.py` (about 2 min; sections 18–24), `experiments/o026qf_seven_point_law.py` (4 to 6 min;
 section 25), `experiments/o026qg_square_root_jets.py` (about 2 min; section 26), `experiments/o026qh_nine_point_fold.py` (about 3 min;
-section 27) and `experiments/o026qi_dilation_every_odd_n.py` (about 2 min; section 27.5e). The model is that of addenda 2–3: `x = 1 + π` over `F₂[[π]]`, `T = x + 1/x`, all
+section 27), `experiments/o026qi_dilation_every_odd_n.py` (about 2 min; section 27.5e) and `experiments/o026qj_two_tree_cap.py`
+(about 90 s; section 27.5f). The model is that of addenda 2–3: `x = 1 + π` over `F₂[[π]]`, `T = x + 1/x`, all
 orders are `T`-orders, `y(j) = Box_{1+4j}`, `S = s_{4321}(y)`, skeleton `= ord S − e_min`, `W` = the largest 2- or 4-sum order (§16). New notation:
 `C_m = Box_{2m+1}` (with `C_{−1−m} = C_m`), `D_m = x^m + x^{−m}`, `S_m = D_m/T` (the sine), `parent(j) = j/2` for even `j` and `(−1−j)/2` for odd `j`,
 `φ(m) = x^m/(1 + x^m)`, and `θ = x·d/dx`. The results come from three lines of attack run in parallel on a scratch workbench: the generic order
@@ -1898,6 +1899,10 @@ which has never been observed.
   - `[T]` Each step is asserted node by node on the step checker's census: 26,530 pair units, 3,827 balanced nodes, 1,077 matched carry
     pairs, and 40 mixed-level merges. The harness re-asserts Lemma 1, C1, the Z-tree, (OC\*) and the dilation law for `N = 5` to `21`. Its
     named sets include the `W_even` family, the 4-cube and two 3-cubes at `N = 17`–`19`, which have tie sets of size 7.
+  - `[X]` correction to the harness: the first banked version of the node form took each subtree's minimum as its representative. That
+    does not telescope consistently, so its node sum was not exactly `Σλ_jC_j`. Every order it asserted was unaffected: on 200 audited
+    sets the deciding half, `mn` and the low set always agreed, and only the non-deciding half's order differed, in 4 sets. The harness now
+    takes the representative of the bit-0 child, and claim 0 asserts the telescoping exactly.
 - **Theorem 27.11, unconditional `[P]`.** For every odd `N` and every `N` distinct classes,
   **`ord_t Δ(2J) = 2·ord_t Δ(J) + (ord_t Δ(J) mod 2)`**, that is, `skeleton(2J) = 2·skeleton(J) + (skeleton(J) mod 2)` for the facet
   sum `σ_{N−2}`.
@@ -1934,13 +1939,40 @@ at `N = 2k + 5` we have `σ₅ = V·G_k²` (§27.5b). Put `ω = u + √u`, so th
   - (E) held in 26 of 26 cases and (O) in 4 of 4. The 4 include both odd `σ₅` skeletons seen: `{−30,−21,−16,−6,3,10,12,17,25}` and
     `{1,8,9,12,13,16,17,20,24,25,28}`.
   - `Φ` satisfies the condensation identity exactly, being the Frobenius root of the identity at `2J`.
-- *A route by induction on `k`* (`[P]` given (C-a) and (C-b), both `[C]`). The law at `N = 9` follows for `J` if some pair `xy` satisfies:
-  - **(C-a)** `Δ(J)Δ(J∖xy)` strictly leads `Δ(J∖x)Δ(J∖y)`, and `Δ(J)` and `Δ(J∖xy)` are not both sine-led;
-  - **(C-b)** the eight-point facets satisfy the weak fold bound `ord_t Φ₁(K) ≥ ord_t Δ(K)`.
+- **The parity rule, and an induction on `k` `[P]` / `[C]`.** Put `θ(K) = ord_t Φ_k(K) − ord_t G_k(K)`.
 
-  The proof: the first product sits at `L + (L mod 2)/2` by Theorem 27.11 on the nine- and seven-point sets. The second product sits at least
-  one order higher. `[T]` (C-a) held for some cherry in 20 of 20 sets, and (C-b) held for 60 of 60 eight-point sets. Eight-point facets fail
-  the exact law in 4 of 60 cases, so the exact (O) cancellation genuinely needs `N` odd, and only the weak half is used at even `N`.
+  > **R(k):** `θ(K) = [|K| odd]·(L mod 2)/2`.
+
+  Odd sets dilate exactly: one fold doubles the order and adds the sine bit. Even sets dilate flat: one fold doubles the order and the sine
+  bit is lost.
+  - `[T]` R(k) held in every case tested for `k = 1, 2, 3` and `|K| = 5` to `11`. In the 50+ cases with odd `L`, every even set had `θ = 0` and
+    every odd set had `θ = 1/2`.
+  - *Twist identity `[P]`, every `N`.* `B + A₁ = (N + 1)·B + R`, where `R = Σ_{j<l}(λ_jD_l + λ_lD_j)(1 + C_{j+l})/C_{j+l}` and each term
+    of `R` carries a factor `C − 1` of positive order. Proof: the addition law `C_jD_{j+l} = D_l + C_{j+l}D_j` and `Σλ = 0`.
+    - So a point's own sine and its `N − 1` boundary twists give `N` copies of `B`, and `N + 1` copies in all.
+    - For odd `N` these cancel and the `√u` half leads. For even `N` one copy survives and the order stays flat.
+    - This is the only place in the proof of Theorem 27.11 where the parity of `N` decides exact against flat.
+  - *Flat law for even sets `[P]`, given (OC\*) at even `N`.* `ord_t Φ₁(K) = ord_t Δ(K)` for `|K|` even.
+    - Every other step of Theorem 27.11 is parity-free. That includes the root bound, whose class-size argument works for `N ≥ 6`.
+    - The one exception is the Z-tree: at even `N` a carry can reach bit 0, and the tie tree can top out at a bit-0 merge of pure-sine
+      chords. Lemma 1 and C1 are stated for `k ≥ 1`, so this case is open.
+    - `[T]` The flat law held on 60 of 60 eight-point sets. (OC\*) held on 8 of 8 even sets, with `|Z|` odd, including 2 whose tie tree
+      has a bit-0 node.
+  - *Newton identity `[P]`.* `Δ(J∖p) + Δ(J∖z) = (y_p + y_z)·Δ(J)`, because the facet root is the divided difference of `√y`. So in
+    condensation at a cherry `{p, z}`, the second product is `Δ(J∖z)² + (y_p + y_z)·Δ(J)·Δ(J∖z)`.
+  - *Induction `[P]`, conditional.* Suppose `R(k − 1)` and `R(k − 2)` hold on the subsets of `K`, and `K` has a **clean pair** `xy`. Then `R(k)`
+    holds at `K`, for either parity of `|K|`. A pair is clean when one condensation product leads strictly (by `≥ 1`, or by `≥ 2` if the
+    `θ`-sum of its factors is 1), and that product's `θ` minus `θ(K∖xy)` is what R(k) predicts.
+    - *Proof.* Condensation of `Φ` is exact. The leading product sits at `ℓ + θ(lead)`, and the other strictly above it, since `θ ≥ 0`.
+      Dividing by `Φ_{k−2}(K∖xy)`, whose order `R(k − 2)` gives exactly, yields `θ(K) = θ(lead) − θ(K∖xy)`. ∎
+    - The weak bound `θ ≥ 0` is not inductive by itself. The denominator needs the exact order, so the two-sided rule (exact for odd,
+      flat for even) is what carries.
+  - *Base cases.* `k = 0` is trivial. `k = 1` on odd sets is Theorem 27.11. `k = 1` on even sets is the flat law.
+  - **Consequence.** The `σ₅` dilation at `N = 2k + 5` is `R(k)` on an odd set. It holds at every odd `N`, given two inputs, both `[C]`:
+    - **(OC\*) at bit 0**, i.e. Lemma 1 and C1 at `k = 0`, needed only for the even `k = 1` base;
+    - **a clean pair at every level.** `[T]` A clean pair existed in 60 of 60 sets (`N = 8` to `11`, `k = 2, 3`). Some cherry was clean in all
+      60, and the highest-energy cherry in 59 of 60. A floor-level inequality `[P]` makes the top cherry's first product lead whenever no new
+      cherry appears in `J∖z`.
 
 **Nine points `[P]`, under checkable conditions.**
 - Take a cherry `u₀ = {p₀, z₀}`. The near-square form writes `h = Δ(J)Δ(J∖u₀) + Δ(K)² + δ₀Δ(J)Δ(K)`, with `K = J∖z₀`.
@@ -2071,8 +2103,9 @@ only one quad, `2^β + 2^{d₁}`, and two slots with two levels each fill it exa
 - At `N ≤ 9` the proved `W` law (Theorems U and 27.9) is the stronger one.
 - The proofs use a smaller set than `W_even`: one chord plus a perfect tree of cherries. A sharper candidate is therefore
   `W ≤ W_cube ≤ W_even`.
-- Not proved:
-  - the `σ₅` level when odd-led factors (a lone point at a midpoint depth) leave the face;
+- Not proved in general:
+  - the `σ₅` level when odd-led factors (a lone point at a midpoint depth) leave the face. This is now proved in the basic model of two
+    perfect trees and one lone point (Theorem 27.14 below);
   - faces built from lone-point swap pairs;
   - code-level complements with lone points.
 
@@ -2102,11 +2135,82 @@ only one quad, `2^β + 2^{d₁}`, and two slots with two levels each fill it exa
   - *No cancellation.* With `E` the total odd-led extra, `δ₁ + δ₂ − 2f = 2(2^{t₁} + 2^{t₂} − 4·2^κ − E)`. A comparison of 2-adic valuations
     shows that the minimum of `f, δ₁, δ₂` is attained by one family, by three, or by two of opposite parity. So it survives.
   - *The bound.* `min(f, δ₁, δ₂) ≤ W_even − 1`, by cases on which slots are odd-led and on the cherry depths.
-  - *Not proved:*
-    - that committees splitting a cherry sit strictly above this minimum (300 of 300 checked);
-    - the transfer of Theorem 27.12's direction orders to committee ratios (300 of 300);
-    - configurations beyond the basic model.
-  - The top diagonal is plausibly the committee-level form of condensation's near-square term `Δ(J∖z₀)²` (§27.5b); this is not checked.
+  - *Not proved at the time:* split committees and the transfer of Theorem 27.12 to committee ratios. Both are now proved; see
+    Theorem 27.14 below. Configurations beyond the basic model remain open.
+
+**Theorem 27.14 (the uniform law in the basic model) `[P]`.** Take two perfect cherry trees `C₁, C₂` and one lone point `x` (the basic
+model). Then
+
+> `ord σ₅ = e_face + min(f, δ₁, δ₂) ≤ e_face + W_even − 1`.
+
+When a diagonal is cheaper than the face (`Δ_v < 0`), the closed floor is `e_C = e_face + Δ_v`, and the bound measured from `e_C` follows
+from `δ_v − Δ_v = 2·Σ_{ℓ∈D_v, ℓ>t_v} 2^ℓ ≤ w(C_v) − 2` (`[D]`). The harness `experiments/o026qj_two_tree_cap.py` asserts the row identity, G2 on 476 exact type sums and a digit sweep of
+302,064 placements, G3 on 244 directions and 327 cross terms, the exact order on 30 configurations, and the pair near-square. `[T]` The law `ord σ₅ ≤ ẽ + W_even − 1` holds on 210 of 210 configurations,
+38 of them with `e_C < e_face`, and `ẽ = e_C` on all 210.
+
+*Picture.*
+- **A half-open cherry is a derivative row one fold up.** A committee that keeps only one point of a cherry `{p, p′}` enters the sum
+  through the sum of the two Vandermonde rows. In characteristic 2 this is exactly `ε·[0, 1, ε, ε² + pp′, ε³]`, with `ε = y_p + y_{p′}`:
+  the finite difference across the dipole. To first order it is the derivative row `[0, 1, 0, p², 0]`. That row lives in the odd columns
+  and is a Frobenius square, so it costs one fold more than a closed cherry.
+- **A direction move is a product of chord ratios in pole form.** Each chord ratio is `1 + c_δ(a)/(y_a + y_z)`, with
+  `c_δ(a) = D_δ·C_{2a+δ} = T^{2^ℓ}·y(a + δ/2)`.
+  - The cherry's own chord moves by exactly `T^{2^ℓ}`.
+  - An outside point at depth `μ` moves the ratio by `T^{2^{ℓ+1} − 2^{μ+1}}`. That equals `T^{2^ℓ}` only at the midpoint depth
+    `μ = ℓ − 1`, and outside cherries pair off, so only the lone point can sit there. When it does, the `T^{2^ℓ}` digit cancels
+    (`1 + 1`).
+  - The product law `y_a·y_b = C_{a+b}² + D_{a−b}²/T` then leaves exactly `T^{2^{ℓ+1} − 1}`. This is the odd-led extra `2^t − 1`.
+- **The cap is a Frobenius square.** A diagonal committee `{x} ∪ a ∪ a′` has weight `δ_aδ_{a′}·Q(Q + δ_aδ_{a′})·χ_aχ_{a′}`, with
+  `Q = c² + c(δ_a + δ_{a′})` and `c = y_{p_a} + y_{p_{a′}}`.
+  - Its leading part is the square of `φ_aφ_{a′}c²`, with `φ_a = √δ_a·(y_{p_a} + y_x)`. So the family sum is `A_d²`, where `A_d` is the
+    `2×2` Gram area (Lemma 27.3) of the point-mass measure `Σ_a φ_a·δ_{Y_a}`, restricted to pairs that straddle level `d`.
+  - Inside `A_d` every digit except the split one is carried by both cherries of the pair. Lower digits are carried by the two halves of the
+    split; upper digits enter through `(1 + r)² = 1 + r²`. That is the `2×` in `δ_v`.
+  - In the face the two cherries come from different slots, so each slot's digits are paid once.
+
+*Proof.*
+1. **G2: committees that split a cherry sit strictly above the minimum.**
+   - An odd number of half-open cherries cancels exactly (Theorem 24.3). An even number forces `x` into the committee, which leaves two
+     types: `x` with one full cherry and two half-open ones, or `x` with four half-open ones.
+   - The row identity factors `Π ε_h` out of each type sum.
+   - Laplace expansion along the half-open rows bounds all six terms of the first type. Each term beats one of the closed ceilings
+     `f ≤ b₁ + b₂ − 2` or `e_face + δ_v ≤ 4b_v + 4μ_v`, by a margin of at least 2. The tightest margin is one `x`-digit, `2μ_v`: the derivative
+     costs one digit more than the closed diagonal.
+   - The four-half-open type is at least `8b_v`, which beats `4b_v + 4μ_v`.
+2. **G3: the direction orders and cross terms transfer to committee ratios.**
+   - (DO) Each one-direction ratio satisfies `ρ − 1 ≡ T^{2^ℓ}`, or `T^{2^{ℓ+1} − 1}` at the odd-led top. Also `θ(ρ − 1)` has order exactly
+     `2^{ℓ+1} − 1`.
+   - (CT) The Möbius cross term `M_T` of a set `T` of at least two directions satisfies `ord(M_T − 1) > Σ_{i∈T} g_i`.
+   - Proof of (CT), the linear-loss lemma: in the variables `α_i = (U_i − 1)/pole`, the cross term vanishes on every hyperplane
+     `α_i = 0`, so it is divisible by `Π α_i`. Cherry pairing turns the losses into squares and fourth powers.
+   - Hence the face has order exactly `e_face + f`, and the top diagonal of slot `v` exactly `e_face + δ_v`.
+   - A deeper diagonal splits by its common lower bits into `2^{#levels below}` top diagonals of subtrees, all of the same order. Their
+     number is even, so they cancel and the deeper diagonal never reaches the minimum.
+3. **The minimum survives.** The minimum of `f, δ₁, δ₂` is attained by one family, by three, or by two of opposite parity (§27.5f above).
+4. **The bound.** By the case proof of the cap lemma above. When both slots are odd-led it is a single inequality on binary words:
+   - *Binary-word lemma.* If `D ⊆ [κ+1, β)` contains `κ+1`, then `ΣD + 2^{κ+1} ≤ 2^β`, since `Σ_{ℓ=κ+1}^{β−1} 2^ℓ + 2^{κ+1} = 2^β`.
+   - If `β_w ≤ β_v`, the cap at the far slot's top satisfies `cap_w ≤ w(C_w) − 1`.
+   - If `β_w > β_v`, the face satisfies `F ≤ w(C_w) − 1`.
+   - The cap drops `x`'s slot together with its odd-led extra and pays the far slot twice. The far slot's digits plus one `2^{κ+1}` still fit
+     under `2^{β_w}`. ∎
+
+**Many trees `[P]` / `[T]`.** Take `r` perfect cherry trees and one lone point `x` outside every tree's top ball.
+- *Families are intrinsic `[P]`.* Every five-point committee is `x` plus two cherries, so every family involves at most two trees. The family's
+  sum is then the same as in the two-tree configuration `C_v ∪ C_w ∪ {x}`. So Theorem 27.14 gives each family's order exactly.
+- *Least-family bound `[P]`.* `m* − e_C ≤ W_even − 1`, where `m*` is the least family order. If the cheapest family is a diagonal of `C_v`, it is
+  `e_C + 2(ΣD_v − 2^{t_v}) ≤ e_C + w(C_v) − 1`. If it is a face, apply Theorem 27.14 to the two-tree sub-configuration, and use that
+  `W_even` is monotone under sub-configurations.
+- *Exact order `[P]`, given that split committees stay above the minimum.* If `m*` is attained by an odd number of families, then
+  `ord σ₅ = m*`. `[T]` The split part stayed above the minimum on all 40 sets tested.
+- *Even ties are open.* Twin trees can tie at the minimum and cancel. Merging two twin trees into one perfect tree with one more level turns
+  the recursion's common-digit term `ω + 2^d` into a family; this is sketched, not proved. `[T]` After merging, 168 of 170 sets have an odd
+  minimum. The two that remain are two-way diagonal–face ties, which resolve at the least family plus 3 or plus 4. `ord σ₅ − e_C ≤ W_even − 1`
+  held on all 210 configurations.
+
+*What carries over beyond the basic model:* the row identity, the pole form, the product law, linear loss with pairing, and the parity of
+deeper diagonals. *What does not yet:* the case tables, which use the basic model's slot facts (one lone point, two perfect trees,
+`t ≥ κ + 1`, `β ≥ t + 2`). Open: several lone points (a parity version of the odd-led residue), demoted (non-perfect) cherries, more than two
+trees, and a recursion-level form of the cap. The top step of the condensation recursion does not track the families one to one `[T]`.
 
 **What the uniform law would give for lemma (S) `[T]`.**
 - Read as a skeleton bound, the law says `skeleton ≤ (ẽ − e_min) + W_even − 1`. Exhaustive maxima over tree shapes (ticks, ×4):
@@ -2141,6 +2245,11 @@ pattern. What it still needs:
    The eight-point facet bounds of the nine-point step are still needed. The dilation law for `σ₅` itself (not a facet sum) at `N ≥ 9`
    is not covered.
 4. **The code level for `N ≥ 11`.** A multi-digit (tensor) version of Theorem 27.9; and the cross-ratio bound of the Klein law.
+5. **The uniform law beyond the basic model.** It is proved for two perfect cherry trees and one lone point (Theorem 27.14). Still open: more
+   than two trees, several lone points, demoted cherries, and a recursion-level (condensation) form of the cap.
+6. **The dilation law for `σ₅` at `N ≥ 9`.** `[T]` It holds on 168 sets with `N = 9, 11, 13` and has no counterexample. The facet case is
+   Theorem 27.11. By the square law and the parity rule R(k) (§27.5e), the committee case reduces to two inputs: (OC\*) at bit 0 for even
+   sets, and a clean condensation pair at every level.
 
 **Status.** New `[P]`:
 - the fold lemma and ball factorisation;
@@ -2158,7 +2267,10 @@ pattern. What it still needs:
 - tied subsets of a cube: the tie value is a weighted code weight (Theorem 27.13);
 - **the dilation theorem for five and seven points (Theorem 27.10)**: one fold doubles the skeleton, plus one when the sine half decides;
 - **the block gain law C1 and the dilation theorem for facet sums at every odd `N` (Theorem 27.11)**: a balanced block keeps the unit of
-  any one of its cherries to `2^k` digits, the gain is the carry `2^k − 2^{e₀}`, and the tie set is a full binary tree of odd size.
+  any one of its cherries to `2^k` digits, the gain is the carry `2^k − 2^{e₀}`, and the tie set is a full binary tree of odd size;
+- **the uniform law in the basic model (Theorem 27.14)**: for two perfect cherry trees and one lone point,
+  `ord σ₅ = e_face + min(f, δ₁, δ₂) ≤ e_face + W_even − 1`. Committees that split a cherry are derivative rows and sit above the minimum,
+  the direction orders transfer to committee ratios, and the cap is a Frobenius square.
 
 New `[X]`: the cherry-floor law with `W − 1` fails at seventeen points (§27.5d), and seventeen is the first size where it fails `[T]`.
 New `[C]`: the uniform law `ord σ₅ ≤ ẽ + W_even − 1` (§27.5f), with `W_even` given by a tree recursion `[P]`. Read as a skeleton bound it
@@ -2191,4 +2303,6 @@ The nine-point upper half, uniformity in `N`, lemma (U) and the carries are open
   - lemma (U) and the carries.
 - *New `[P]` (§27.5e):* the block gain law C1, and the dilation theorem for facet sums at every odd `N` (Theorem 27.11, harness
   `experiments/o026qi_dilation_every_odd_n.py`).
+- *New `[P]` (§27.5f):* the uniform law `ord σ₅ ≤ e_face + W_even − 1` in the basic model of two perfect cherry trees and one lone point
+  (Theorem 27.14, harness `experiments/o026qj_two_tree_cap.py`). In general it stays `[C]`.
 - **The prize is not proved.**
