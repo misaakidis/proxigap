@@ -163,6 +163,33 @@ Claims.
       v(G(L + h) - G(L)) <= floor + e_i + n/2 + 8 for L in V_(i+1); for a pair-orientation step this is v(2 b'_p) <= floor + e_i + n/2 + 8 with
       b'_p the odd part of the hole-square identity (section 117).  With (W) it gives u <= pad + (N - 1)(n/2 + 8).  Holds on all data (gaps
       <= 40 at level 64).
+  (20) The orientation flip of a quarter-turn pair is a smaller certificate, in depth.
+      [P] Orientation-flip lemma.  For a quarter-turn pair p = (a, a'), the two orientations are u0, u0' = kappa(u0) with u0 - u0' = +-2i
+      (valuation n) and v(u0) = v(u0') = n/2, so G - G^flip = P(u0) - P(u0') = sum_(j>=1) h_j (u0^j - u0'^j), and
+      u0^j - u0'^j = (u0 - u0') sum_a u0^a u0'^(j-1-a) has valuation >= n + (j-1) n/2 (= n for j = 1).  Hence, with d_j = v(u0^j h_j):
+      if d_1 < d_j for all j >= 2, then v(G - G^flip) = d_1 + n/2 exactly.  If moreover the pair is tied (d_0 = d_1, the cancelling-seed
+      condition of section 117), then since h0 = -(2 - eta_a^2)^2 G_(N-2)(rest) (section 116) and v((2 - eta_a^2)^2) = 8:
+            v(G - G^flip) = v(G_(N-2)(rest)) + n/2 + 8,
+      i.e. the flip lands at excess  lambda_p = excess_(N-2)(rest) + (E_min(rest) - E_min) + n/2  (E_min(rest) >= E_min).
+      [P] Half nonvanishing, by induction on N: if G_(N-2)(rest) != 0 and p satisfies the two polygon conditions, then G - G^flip != 0, so
+      the two orientations are not both zero and min(excess(L), excess(L + o_p)) <= lambda_p, with equality when the depths differ.
+      [T] The depth law holds on every lift with constant offset 40 = n/2 + 8 for the octagon pairs of both sets and the pair (17,49) of the
+      eleven-point set (lambda = 0 + 16 + 32 = 48 and 40 + 0 + 32 = 72: these are flag levels), and for the pair (5,37) of the seven-point set
+      on its tied lifts (0 + 72 + 32 = 104, the step 104 -> 112), with offset 16 on the untied top level (d_1 < d_0).  Near-identity:
+      u0 (G - G^flip) = +-(u0 - u0')(2 - eta_a^2)^2 G_(N-2)(rest) (1 + O(pi^c)), relative c = 24 for the octagon pairs on every lift of both
+      sets, 8 or 16 for (17,49).  So the flip difference is (1 + i) (2 - eta_a^2)^2 G_(N-2)(rest) times a unit, not an exact identity.
+      [X] the N - 1 reduction (pair replaced by the eighth-turn midpoint): offsets 140, 116, 172/196, not a single chord constant.
+      Still missing for the induction: (a) the polygon conditions (tie, d_1 < d_j) as theorems; (b) the deep orientation itself, i.e.
+      V_max (the lemma bounds the shallower of the two orientations only); (c) steps whose form is not a single pair orientation (the quad
+      parities and cross pairs such as {1,17}, {9,13}).
+  (21) [T] (S_carry): step cost <= n - 2^(v2(a - b)) + 8, with a, b the class exponents mod n of the flipped points (k = 1 mod 4, so the
+      quarter-turn pair has carry n - n/2 = n/2 and an eighth-turn pair 3n/4) and, for a 4-bit form, the shallowest chord among them.
+      Using the minimal-weight form of each step (claim 3): seven points, costs 32, 16, 8, 8 against carries 48, 48, 48, 32;
+      eleven points, costs 24, 8, 16, 8, 8, 8, 8, 8, 8, 40 against carries 48, 56, 48, 32, 60, 60, 56, 56, 60, 60.  It holds on all 14 steps
+      with room; the tight cases are the level-5 (quarter-turn) steps, cost 8 against 32 + 8.  It is implied by the data bound cost <= 40
+      because every carry is >= n/2, so it does not sharpen (S) on these sets.  [P] reading: in the orientation-flip lemma (20) the shift
+      n/2 is v(u0 - u0') - v(u0) = n - n/2, the fold carry of the flipped quarter-turn chord (x_a + x_b = (x_a - x_b) + 2x_b); this is the
+      only place the carry is proved to enter.  [C] a proof of (S_carry) for multi-bit forms is not available.
 Runtime: about 60 s (42 s at load about 1).  The prize is not proved.
 """
 import itertools
@@ -868,6 +895,68 @@ def part19(F11):
           f"series classes inside the last flag gap [{time.time() - t:.0f} s]")
 
 
+def part20(F7, F11):
+    t = time.time()
+    n = 64
+
+    def table(F, cs, pi, step=1):
+        C = F.C
+        N = len(cs)
+        cl = [c % n for c in cs]
+        i, j = cl.index(pi[0]), cl.index(pi[1])
+        rest = [x for x in range(N) if x not in (i, j)]
+        Er = emin(n, [cs[x] for x in rest])
+        floorR = 4 * (N - 2) + n + Er
+        out = set()
+        for L in range(0, 2 ** N, step):
+            if (L >> j) & 1:
+                continue
+            dG = C.val(C.sub(F.G[L], F.G[L ^ (1 << j)])) - F.floor
+            exR = C.val(C.G([lifted(cs, L, n)[x] for x in rest])) - floorR
+            out.add((dG, exR, Er - emin(n, cs), min(F.ex[L], F.ex[L ^ (1 << j)])))
+        return out
+    t7 = table(F7, SEVEN, (1, 33))
+    assert t7 == {(48, 0, 16, 48)}
+    t7b = table(F7, SEVEN, (5, 37))
+    assert {r[0] - (r[1] + r[2]) for r in t7b} == {8, 32} and any(r[0] == 104 for r in t7b)
+    t11 = table(F11, ELEVEN, (17, 49), 3)
+    assert {r[:3] for r in t11} == {(72, 40, 0)} and all(r[3] <= 72 for r in t11)
+    assert 72 in [r["e"] for r in F11.rows] and 104 in [r["e"] for r in F7.rows]
+    C = F7.C
+    for L in range(0, 128, 2):
+        ks = lifted(SEVEN, L, n)
+        i, j = 0, 5
+        if (L >> j) & 1:
+            continue
+        ks2 = list(ks)
+        ks2[j] = (ks[j] + n) % (2 * n)
+        dG = C.sub(F7.G[L], F7.G[L ^ (1 << j)])
+        eta = C.add(C.mono(ks[i]), C.mono(-ks[i]))
+        sq = C.sub(C.scal(2, C.mono(0)), C.mul(eta, eta))
+        red = C.mul(C.mul(sq, sq), C.G([ks[x] for x in range(7) if x not in (i, j)]))
+        w0 = (ks[j] - ks[i] - n) % (2 * n)
+        u0, u0p = C.sub(C.mono(w0), C.mono(0)), C.sub(C.mono(-w0), C.mono(0))
+        lhs, rhs = C.mul(u0, dG), C.mul(C.sub(u0, u0p), red)
+        assert max(C.val(C.sub(lhs, rhs)), C.val(C.add(lhs, rhs))) - C.val(lhs) == 24
+    print(f"(20) orientation flip = G_(N-2)(rest) + n/2 + 8 in depth (48, 72, 104 are pair levels); near-identity to relative 24 "
+          f"[{time.time() - t:.0f} s]")
+
+
+def part21(F7, F11):
+    n = 64
+    out = []
+    for F in (F7, F11):
+        rows = F.rows
+        for a, b in zip(rows, rows[1:]):
+            pts = sorted(F.form_classes(b["form"]))
+            depth = min(2 ** v2((x - y) % n) for x in pts for y in pts if x < y)
+            carry = n - depth
+            out.append((b["e"] - a["e"], carry))
+            assert b["e"] - a["e"] <= carry + 8
+    assert [c for c, _ in out] == [32, 16, 8, 8, 24, 8, 16, 8, 8, 8, 8, 8, 8, 40]
+    print(f"(21) S_carry holds on all 14 steps: (cost, carry) {out}")
+
+
 if __name__ == "__main__":
     t0 = time.time()
     F7, F11 = part1_2_3()
@@ -883,4 +972,6 @@ if __name__ == "__main__":
     part17(F7)
     part18(F11)
     part19(F11)
+    part20(F7, F11)
+    part21(F7, F11)
     print(f"all claims hold [{time.time() - t0:.0f} s].  The prize is not proved.")

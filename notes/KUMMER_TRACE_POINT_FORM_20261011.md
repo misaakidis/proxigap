@@ -3686,6 +3686,30 @@ and `excess = v(u₀ − r₁) − 16` the small divisor. Nothing below uses Lio
   (every gap at most 40 at level 64).
 - *Open:* (S_flip), (W), and `r₁ ≠ u₀` on `V_max`. The prize is not proved.
 
+**The orientation flip of a quarter-turn pair is a smaller certificate `[P]` / `[T]` / `[X]` / `[C]`** (harness
+`experiments/o026qo_lift_depth.py`, claims 20–21). Notation: `u₀, u₀′` are the pair's two orientations, `d_j = v(u₀^j·h_j)`.
+- `[P]` *Orientation-flip lemma.* `u₀ − u₀′ = ±2i` (valuation `n`) and `v(u₀) = v(u₀′) = n/2`, so `G − G^flip = Σ_{j≥1} h_j(u₀^j − u₀′^j)` with
+  `v(u₀^j − u₀′^j) ≥ n + (j − 1)n/2`, exactly `n` at `j = 1`.
+  - *Gradient condition:* if `d₁ < d_j` for every `j ≥ 2`, then `v(G − G^flip) = d₁ + n/2`.
+  - *Tie condition:* if also `d₀ = d₁` (the cancelling-seed tie of framework §117), then `h₀ = −(2 − η_a²)²·G_{N−2}(rest)` (§116) and
+    `v((2 − η_a²)²) = 8` give `v(G − G^flip) = v(G_{N−2}(rest)) + n/2 + 8`. The flip lands at excess
+    `λ_p = excess_{N−2}(rest) + (E_min(rest) − E_min) + n/2`.
+- `[P]` *Half nonvanishing, by induction on `N`.* If `G_{N−2}(rest) ≠ 0` and both conditions hold, the two orientations are not both zero, and
+  `min(excess(L), excess(L with the pair flipped)) ≤ λ_p`. The rest is admissible (removing a pair keeps chirality and no antipodes). The
+  induction needs, one size down, `G_{N−2} ≠ 0` and its excess bound.
+- `[T]` *Depth law.* Offset `40 = n/2 + 8` on every lift for the octagon pairs of both named sets and for `(17, 49)` at eleven points; the levels
+  `λ = 48, 72` are flag levels, and `(5, 37)` at seven points gives `λ = 104` on its tied lifts (the step 104 → 112; offset 16 on untied lifts).
+- `[T]` *Near-identity.* `u₀(G − G^flip) = ±(u₀ − u₀′)·(2 − η_a²)²·G_{N−2}(rest)·(1 + O(π^c))` with `c = 24` for the octagon pairs on every lift of
+  both sets, 8 or 16 for `(17, 49)`. Not an exact identity.
+- `[X]` *The `N − 1` reduction* (pair replaced by its eighth-turn midpoint): no single chord constant (offsets 140, 116, 172 or 196).
+- `[T]` *(S_carry)*, with carry `= n − 2^{v₂(a − b)}` on the flipped class exponents mod `n` (shallowest chord for a 4-bit form): cost `≤` carry
+  on all 14 steps of both sets (costs 32, 16, 8, 8 against 48, 48, 48, 32; and 24, 8, 16, 8, 8, 8, 8, 8, 8, 40 against 48, 56, 48, 32, 60, 60,
+  56, 56, 60, 60). Every carry is at least `n/2`, so on these sets it does not sharpen the plain bound 40.
+- `[P]` *Where the fold carry enters.* In the flip lemma the shift `n/2 = v(u₀ − u₀′) − v(u₀)` is the fold carry of the quarter-turn chord,
+  `x_a + x_b = (x_a − x_b) + 2x_b`. This is the only place the carry is proved to enter.
+- *Open:* the two Newton-polygon conditions as theorems; the deep orientation (`V_max`), since the lemma bounds only the shallower of the
+  two; steps that are not a single pair orientation (quad parities, cross pairs `{1, 17}`, `{9, 13}`); (W). The prize is not proved.
+
 **What remains, in CORE2's terms.**
 - CORE2 (framework §§166, 178) needs `G ≠ 0` and a seed birth bound `B(n)` linear in `n`. The data give `B(64) = 184` and `B(128) ≥ 344`.
 - Skeleton half: `[P]` wherever the uniform law is proved (`≤ 2n − 36`). It transfers to the true skeleton below `3n/4` `[P]`, and above `3n/4` by
