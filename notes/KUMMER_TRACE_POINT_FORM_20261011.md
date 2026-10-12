@@ -3749,6 +3749,19 @@ claim 17).
 - *Payoff.* (Tw) is a linear statement at one turn; `u ≥ 0` is not linearisable, and its residual is the below-turn cancellation of claims 12–14 and
   24. The prize is not proved.
 
+**Newton above Hodge, tested: the stable squeeze is a Lucas-weight inequality `[P]` / `[D]`** (harness `experiments/o026qn_bridge_excess.py`,
+claim 26).
+- *Picture.* The certificate and the Vandermonde sum are fixed polynomials evaluated at one root of unity; read 2-adically each is the Amice
+  transform of a point measure on the integers, whose Mahler coefficients mod 2 are Lucas subset counts. So the stable depths are exact Lucas
+  weights of the two mod-2 exponent supports. Dwork-style Hodge bounds belong to families of sums over varying finite fields and bound one depth
+  from below; the squeeze compares two polynomials, so a one-sided bound for one of them cannot decide it.
+- `[P]` `c_j = Σ_i a_i C(i, j) ≡ #{i : a_i odd, j ⊆ i bitwise} mod 2`. With the Lucas weight `w(A) = min{ j : #{i ∈ A : j ⊆ i} odd }`: `j_S = w(A_S)`,
+  `A_S = {i : a_i(S) odd}`, and `j_B = w(A_B)`, `A_B = {i : a_i(B)/2 odd}`; hence `d(J) = w(A_B) − w(A_S) − (4N − 20)` exactly (3 sets, the named one
+  included).
+- `[P]` Kummer's carries give `v(P(ζ_{2n})) ≥ min_{i,j}[n·(v₂a_i + carries) + j]`: Theorem A's polygon, nothing new.
+- `[D]` No native exponential-sum form (no family over varying finite fields, no polynomial phase); Hodge bounds are one-sided.
+- *Residual:* `w(A_B) ≥ w(A_S) + 4N − 20` for the two mod-2 supports. The prize is not proved.
+
 **The resonance route: the frequency-pulling series `[P]` / `[T]` / `[D]` / `[C]`** (harness `experiments/o026qo_lift_depth.py`, claim 17).
 *Dictionary.* `P(u) = Σ_{j≤8} h_j u^j` is the response function, `u₀ = w₀ − 1` the commensurate driving frequency, `r₁` the natural frequency,
 and `excess = v(u₀ − r₁) − 16` the small divisor. Nothing below uses Liouville, the product formula or norms.
@@ -4021,6 +4034,20 @@ group `Z[x]/(Φ_{2n}, B_J)` (Fox's homology of a cyclic cover).
   64, §115; 144 at 128, §131). For `N = 5` it is 0 (five-point lemma; 440 configurations at 32 and 64), while `v(G₅) − n − 20 = E(S)` is 2-regular,
   its state the cherry tree. The carries are bounded; what grows is the Newton/Lucas data (`λ`, `j₂`).
 - `[C]` Whether "excess `≥ e`" or "excess `≥ c·n`" is regular; Myhill–Nerode counts across levels were not measured. The prize is not proved.
+
+**Deciding `N = 7` at every level: what blocks `[P]` / `[T]` / `[X]` / `[D]`** (harness `experiments/o026qo_lift_depth.py`, claim 32).
+- `[P]` The accident levels form an ultimately periodic set for each `N` (word lengths of a regular language, claim 31), with threshold and period
+  bounded by the automaton's state count, which has no usable bound (cells of the arrangement `{δ·x ∈ Z}` over all monomial differences of `Φ₇`).
+- `[P]` The window of claims 24–28 concerns the same integers at higher levels; at its own level an accident needs `λ(J) ≥ n`, i.e.
+  `(x + 1)ⁿ | B_J/2 mod 2`, which rules nothing out (`λ ≥ 4N + E_min`, `E_min` comparable to `n`). It gives a necessary filter: `B_J/2 mod 2` folded mod
+  `xⁿ + 1` vanishes, equivalently `v(G) ≥ 2n`.
+- `[X]` *A cherry-tree automaton.* `{1, 5, 9, 13}` and `{1, 5, 9, 29}` have the same tree (every pairwise `v₂` of differences agrees), but at level 32 the
+  parallelogram `1 + 13 = 5 + 9` collides the difference `(1, −1, −1, 1)` in the first set and not in the second (`1 + 29 − 5 − 9 = 16 ≢ 0 mod 64`). The
+  state must carry the linear relations among the exponents; the §164 octagon tie is a parallelogram of this kind.
+- `[T]` *Direct coverage for `N = 7`:* level 32 all 1,024 configurations (excess 16 everywhere); level 64 all 11,440 class sets × 128 lifts (§115);
+  level 128 every seed with all lifts and every non-seed with 5 lifts (§131): no accident.
+- `[D]` *Cost:* level 128 with all lifts ≈ 6.7 M certificates (≈ 3.3 hours on 4 cores in the Python model); level 256 ≈ 10⁷ core-seconds.
+- *Blocker:* no proved reduction from all levels to finitely many; the octave rule (O) of §166 would give one but is `[T]`. The prize is not proved.
 
 **What remains, in CORE2's terms.**
 - CORE2 (framework §§166, 178) needs `G ≠ 0` and a seed birth bound `B(n)` linear in `n`. The data give `B(64) = 184` and `B(128) ≥ 344`.

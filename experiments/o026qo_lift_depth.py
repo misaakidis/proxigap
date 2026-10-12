@@ -404,6 +404,26 @@ Claims.
       growing quantity is the Newton / Lucas data (lambda, j_2, the order ord of o026gp (4) over a level-dependent position set), not the
       carries.  [C] Whether "excess >= e" for fixed e, or "excess >= c n", is regular is open: its precision grows with n and E_min.  The
       Myhill-Nerode count across levels was not measured (the level-128 census at N = 7 is out of reach here).
+  (32) Deciding N = 7 at every level: what the reductions give and what blocks.
+      [P] The accident levels of each N form an ultimately periodic set of exponents M (n = 2^M): the lengths of the words of a regular
+      language (claim 31) are ultimately periodic, with threshold and period bounded by the number of states.  That number is the
+      obstruction (cells of the arrangement {delta.x in Z} over all monomial differences of Phi_7, times zero flags), so no usable threshold.
+      [P] The window of (24)-(28) is not a reduction for a configuration's own level: a level-n configuration is an integer set J with
+      exponents < 2n, and the window statement "G != 0 for n' > n*(J)" concerns the same integers at higher levels; at its own level an
+      accident needs lambda(J) >= n (the F2 shadow: (x + 1)^n | B_J/2 mod 2), which is no restriction, because lambda >= 4N + E_min and E_min is
+      comparable to n.  [P] Necessary condition at level n, usable as a filter: B_J/2 mod 2 folded mod x^n + 1 vanishes (every residue mod n is
+      hit an even number of times by the F2 Wronskian of (27)), i.e. v(G) >= 2n.
+      [X] The collision pattern is not a function of the cherry tree.  {1, 5, 9, 13} and {1, 5, 9, 29} have the same tree (pairwise
+      v2 of differences equal), but at level 32 the parallelogram relation 1 + 13 = 5 + 9 holds in the first (difference delta = (1, -1, -1, 1)
+      collides) and fails in the second (1 + 29 - 5 - 9 = 16, not 0 mod 64).  So an automaton over tree shapes plus bounded digits cannot see
+      the collisions of Phi_7's monomials; the state must carry the linear relations among the exponents (the arrangement cells), which is
+      why the state count is not bounded by the tree count.  (Section 164's octagon tie is such a parallelogram.)
+      [T] Status of N = 7 by direct computation: no accident at level 32 (all 1024 configurations, excess 16), level 64 (all 11,440 class sets
+      x 128 lifts, section 115), and at 128 on every seed with all lifts and every non-seed with five lifts (section 131).  [D] Cost of the
+      next finite checks: level 128 with all lifts is 105,183 Galois necklaces x 64 lift patterns = 6.7 M certificates, about 7 ms each in
+      this Python model, about 3.3 hours on 4 cores (feasible, not run here); level 256 is about 9.7 M necklaces x 128 lifts, about 10^7 core
+      seconds (not feasible).  So N = 7 at every level is not decided: what blocks is the unbounded level, for which no proved reduction to
+      finitely many levels exists (the octave rule (O) of section 166 would give one; it is [T]).
 Runtime: about 90 s (at load about 1).  The prize is not proved.
 """
 import itertools
@@ -1809,6 +1829,15 @@ def part31():
     print(f"(31) N = 7 at level 32: excess 16 everywhere; N = 5: excess 0 (five-point lemma) [{time.time() - t:.0f} s]")
 
 
+def part32():
+    n = 32
+    a, b = [1, 5, 9, 13], [1, 5, 9, 29]
+    tree = lambda ks: sorted(v2((x - y) % (2 * n)) for x, y in itertools.combinations(ks, 2))
+    assert tree(a) == tree(b)
+    assert (a[0] - a[1] - a[2] + a[3]) % (2 * n) == 0 and (b[0] - b[1] - b[2] + b[3]) % (2 * n) == 16
+    print("(32) same cherry tree, different collision pattern: {1,5,9,13} vs {1,5,9,29} at level 32")
+
+
 if __name__ == "__main__":
     t0 = time.time()
     F7, F11 = part1_2_3()
@@ -1836,4 +1865,5 @@ if __name__ == "__main__":
     part29()
     part30()
     part31()
+    part32()
     print(f"all claims hold [{time.time() - t0:.0f} s].  The prize is not proved.")

@@ -166,6 +166,14 @@ Claims.
       excess n.  [T] The unit deviations of the named seven-point set sit at relative depths 4, 8, 16, 32, 36: all 20 below a turn.  So (Tw)
       is a linear statement at one turn, while u >= 0 lives entirely below a turn, in the Frobenius regime, where nothing linearises;
       claim 14's lost byte is a below-turn effect.
+  (26) Newton above Hodge, tested.  [P] P(1 + T) = sum_i a_i (1 + T)^i is the Amice transform of the point measure sum a_i delta_i; its
+      Mahler coefficients mod 2 are Lucas counts, so the stable depths are exact Lucas weights of mod-2 exponent supports: j_S = w(A_S),
+      j_B = w(A_B) (A_B = {i : a_i(B)/2 odd}), and d(J) = w(A_B) - w(A_S) - (4N - 20), with nothing lost.  [P] Kummer gives, polynomial
+      by polynomial, the Hodge-type bound min_(i,j) (n (v2 a_i + carries(j, i - j)) + j), which is Theorem A's polygon again.  [D] The
+      Dwork / Adolphson-Sperber machinery does not apply natively (one evaluation of a fixed polynomial, no family over varying finite
+      fields, no polynomial phase for a Galois-ring sum), and it is one-sided in any case: a Hodge bound bounds v(B) below, while u >= 0
+      compares v(B) with the exact v(S) of a different polynomial.  The residual is the inequality between the Lucas weights of the two
+      mod-2 supports.
 Scratch runs (jetL; not repeated here): cubeorb.py (level 64, one class set per Galois orbit k -> a k, a = 1 mod 4, every lift: N = 11, 273
 orbits, maximum 184, two orbits above 112; N = 13, 35 orbits, maximum 176, one orbit above 112; no vanishing; the alignment law on every
 orbit and lift), cubes.py (near-cubes: at 64 every orbit with every lift for N = 7, 9; at 128 N = 7 (81 orbits, every lift), 9 (243), 15 (31),
@@ -1375,4 +1383,37 @@ if __name__ == "__main__":
     assert min(depths) == 4 and below >= len(depths) - 3, (sorted(depths), below)
     print(f"(25) twists at one turn linearise mod two turns; unit deviations at {sorted(set(depths))} ({below} of {len(depths)} below a turn) "
           f"[{time.time() - t0:.0f} s]")
+
+    # ---- (26): the Amice / Mahler reading, and why Newton-above-Hodge is one-sided ----
+    def lucas_weight(A):
+        """min d with #{i in A : d subset of i} odd (A a set of nonnegative exponents)"""
+        d = 0
+        while True:
+            if sum(1 for i in A if i & d == d) % 2:
+                return d
+            d += 1
+
+    def support_mod(lp, m):
+        """exponents i (shifted to >= 0) where the coefficient / m is odd"""
+        return [i for i, a in enumerate(lp.a) if (int(a) // m) % 2]
+
+    # (26a) [P] P(1 + T) = sum_i a_i (1 + T)^i is the Amice transform of the point measure sum_i a_i delta_i, with Mahler coefficients
+    # c_j = sum_i a_i C(i, j); mod 2, c_j = #{i : a_i odd, j subset of i} (Lucas).  So the stable depths are exact Lucas weights of mod-2
+    # exponent supports: j_S = w(A_S), A_S = {i : a_i(S) odd}, and j_B = w(A_B), A_B = {i : a_i(B)/2 odd}, and
+    # d(J) = w(A_B) - w(A_S) - (4N - 20): a statement about two finite subsets of Z, with nothing lost.
+    for ks in (named, [1, 9, 17, 49, 5, 33, 37], [89, 29, 97, 37, 41, 45, 113]):
+        B_, S_ = formal_B(ks), formal_S(ks)
+        vb, vs_ = taylor_v2(B_), taylor_v2(S_)
+        jb = next(j for j, v in enumerate(vb) if v is not None and v <= 1)
+        js = next(j for j, v in enumerate(vs_) if v == 0)
+        assert lucas_weight(support_mod(B_, 2)) == jb and lucas_weight(support_mod(S_, 1)) == js
+    # (26b) [P] Kummer (v2 C(i, j) = number of carries in j + (i - j)) gives for each polynomial separately the Hodge-type bound
+    # v(P(zeta_2n)) >= min_(i, j) (n (v2 a_i + carries(j, i - j)) + j), which is Theorem A's polygon again: a lower bound.
+    # [D] Why the Dwork / Adolphson-Sperber machinery is one-sided here: P(zeta_2n) is one evaluation of a fixed polynomial, a sum over its
+    # exponent support with integer weights, not a family of sums over varying finite fields (no Frobenius on a cohomology to bound),
+    # and the Galois-ring analogue (sums over Z/2^m) needs a polynomial phase, which the committee weights are not.  More basically,
+    # u >= 0 compares two polynomials: a Hodge bound bounds v(B) below, but the comparison needs v(B) >= v(S) + shift with v(S) itself
+    # (an exact value of a different polynomial), so no lower bound for B alone can carry it.  The residual is (26a)'s inequality between
+    # the Lucas weights of the two mod-2 supports.
+    print(f"(26) Amice reading: j_B, j_S are exact Lucas weights of the mod-2 supports; Hodge bounds are one-sided [{time.time() - t0:.0f} s]")
     print("all claims pass.  The prize is not proved.")
