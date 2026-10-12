@@ -2398,8 +2398,8 @@ steps may be `2^ℓ` times any odd number, and one lone point `x`. Merge them ca
 4. `[P]` *Uniform bound.* The least refined family `m*` satisfies `m* − e_C ≤ W_even − 1`.
 5. `[P]` If `m*` is attained an odd number of times, then `ord σ₅ = m*`. Committees splitting a cherry stay above `m*` by G2 for every trie
    (case (d) closed, below).
-6. `[P]` (shape theorem below) An even tie at `m*` is a nested pair with `x` above both, and the inner family carries the near side's class
-   (case S). `[P]` In case S,
+6. `[P]` (shape theorem below) A two-way tie at `m*` is a nested pair with `x` above both, and the inner family carries the near side's class
+   (case S). `[X]` for even ties in general: perfect sub-cubes give 4- and 8-way ties (see "Later rounds" below). `[P]` In case S,
    the far side's cherries have `β ≥ κ + 2`, and `θ log(F_out/F_in)` has order exactly `2^{κ+1} − 1`. So the pair cancels by at most
    `2^{κ+1} − 1` (`[T]`: by exactly `g_κ`).
 
@@ -2451,7 +2451,8 @@ side `S`. The least family at a node of level `d` is then `2^{d+2} + a(S₀) + a
 3. `[P]` At a two-way tie, bit `κ + 1` is absent from both outer code weights.
 4. `[P]` *Two-term identity:* `y(P)(y(P)+y(X))² + y(Q)(y(Q)+y(X))² = c·[(c + y(R) + y(X))² + D_{P−Q}²/T]`, with `c = y(P) + y(Q) = D_{P−Q}·y(R)` and
    `R = parent(P+Q)`. Hence, in case S, a near-twin pair cancels by exactly `g_κ`.
-5. `[T]` A second round is a near-twin at a strictly smaller level. `[P]` If every round is such, the total depth is
+5. `[T]` A second round is a near-twin at a strictly smaller level (`[X]` as stated: rounds form a tournament, see "Later rounds" below).
+   `[P]` If every round is such, the total depth is
    `Σ g_{κ_j} ≤ 2^{κ₁+1} − 1`, which lies within the slack of the one-round bound. So the law survives any number of rounds.
 
 *Proof.*
@@ -2504,6 +2505,48 @@ So an odd-led extra can only flip a parity or move one digit at `m + 1`. Every m
 
 *Gaps.* The structure of later rounds is `[T]` (196 two-round chains, none with three rounds). The shape theorem for the second minimum needs
 comparisons that avoid the resolved pair.
+
+**Later rounds with one lone point: a tournament on `x`'s path `[P]` / `[T]` / `[X]`** (harness `experiments/o026ql_general_trie.py`, claims 14–16).
+
+*Picture.*
+- A resolved pair is the tied family with its moved cherry carried to the 2-adic midpoint of its two positions, times one chord direction at
+  the meeting level `κ`. So a group is a family of a virtual configuration `K′`, with one extra digit `g_κ` at the virtual level `κ`.
+- `K′` is not a configuration of cherries, but it keeps the three things the shape theorem uses:
+  - the side masses are unchanged;
+  - descent holds, with `V(O) = V′(O) − g`;
+  - the signature gains exactly `g_κ`.
+
+*Statements.*
+1. `[P]` *Virtual cherry.* Let `P − Q = 2^ℓ·odd`, with `x` at depth `μ ≤ ℓ − 2` from `Q`. Then
+   `u(u+w)² + v(v+w)² = D_{P−Q}·y(R)(y(R)+w)²·(1+δ)`, where `R = parent(P+Q) = Q + 2^{ℓ−1}·odd`, `v₂(R − X) = μ` and
+   `ord δ = 2^{ℓ+1} − 1 − 2^{μ+1} ≥ 2^ℓ`.
+   - With the near-twin factorisation this gives `G = T^{2^κ}F′(1 + O(T^{2^κ}))`.
+   - `[T]` Against `T^{2^λ}` times its outer family, a group's factor has odd part of order `2^λ − 1` and even part of order `2^{λ−1}`: one point
+     moved by `2^{λ−1}`.
+2. `[P]` *Signatures.* In slot `T_m`, a family at level `λ` is `≡ 2^{m+2} mod 2^{λ+1}`, and a group sitting at level `λ` is `≡ 2^{m+2} + g_λ`.
+   - So when items at nested path nodes tie, the outer item is a fresh least family, and two items at one node never tie.
+   - Each group climbs `x`'s path with strictly decreasing levels and stays below its first tie value plus `2^{λ+1} − 1`: a binary word.
+3. `[P]` *Dead families* never reach the minimum:
+   - families inside `O₁` (`≡ L mod 2^{κ₁+1}`);
+   - second families at a path node;
+   - families off the path below `Q_i` (`V ≥ 2V_i − L` by descent);
+   - path nodes a group skipped.
+4. `[T]` *Later depths.* Every merge has depth `g_λ` and certificate exactly `2^{λ+1} − 1`, on 61 series merges, 31 of them with a group. At
+   consecutive levels the group's relocation factor supplies the unit the new moved chord cancels.
+5. `[P]` *Law reduction.* If `F*` is off `x`'s path at level `λ`, its slack is `≥ 2^{λ+1} − 1`, and once absorbed its group grows by at most
+   `2^{λ+1} − 1`. So `ord σ₅ ≤ e_C + W_even − 1` whenever the process ends odd. This assumes the later depths and that no tie crosses slots
+   (`[T]`: none in 4,165 merges). An `F*` on `x`'s path is never absorbed.
+6. *Retractions.*
+   - `[X]` "A second round is a near-twin at a strictly smaller level" (the Ties block above) is too strong. A later tie need not contain the
+     last group (case B).
+     - Example: in `CB27` (`N = 27`, `x = 0`) the first pair ties at 516 and would resolve at 532. A fresh pair above it ties at 524 and
+       resolves at `527 = ord σ₅`.
+     - The rounds form a tournament on `x`'s path, and each group is a carry chain.
+   - `[X]` "An even tie at `m*` is a nested pair" (Theorem 27.16, statement 6) holds for two-way ties only. A perfect sub-cube gives 4-way and
+     8-way ties: in `MW17` (`N = 17`) the face at `(2,2)` ties with three families inside the sub-cube `14 + {16, 32}`. `[T]` Split into nested
+     pairs, deepest outer node first, they resolve consistently (15 of 15 by series).
+
+*Gaps.* Group-merge depths, ties across slots, multi-way ties, and an absorbed cap.
 
 *What carries over beyond the basic model:* the row identity, the pole form, the product law, linear loss with pairing, and the parity of
 deeper diagonals. *What does not yet:* the case tables, which use the basic model's slot facts (one lone point, two perfect trees,
@@ -2675,8 +2718,8 @@ pattern. What it still needs:
    is not covered.
 4. **The code level for `N ≥ 11`.** A multi-digit (tensor) version of Theorem 27.9; and the cross-ratio bound of the Klein law.
 5. **The uniform law beyond the basic model.** With one lone point it is proved for every trie of cherries (Theorem 27.16, with G2 for every
-   trie): `ord σ₅ = m* ≤ e_C + W_even − 1` whenever the minimum is odd. Even ties have the near-twin shape `[P]` and depth `[P]`, and only the
-   structure of later rounds is `[T]`. Beyond one lone point
+   trie): `ord σ₅ = m* ≤ e_C + W_even − 1` whenever the minimum is odd. Two-way ties have the near-twin shape `[P]` and depth `[P]`. Later rounds
+   form a tournament on `x`'s path (signatures and dead families `[P]`). Group-merge depths, ties across slots and multi-way ties are `[T]`. Beyond one lone point
    it is open, and committee types with three lone points can sit below the minimum individually.
 6. **The dilation law for `σ₅` at `N ≥ 9`.** `[T]` It holds on 168 sets with `N = 9, 11, 13` and has no counterexample. The facet case is
    Theorem 27.11. By the square law, the parity rule R(k) and the bit-0 lemma (§27.5e), it reduces to a single input, a clean
