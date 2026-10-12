@@ -810,7 +810,31 @@ Claims.
       (D*_min, D*_min) with +24, or by a pair (D*_min, D*_min + 24) with c_ab = max.  [D] Committee reading: Delta_a W^(.b) and W^(a) share
       the leading committee S_a (spectators eta_b^4 against eta_b^2 eta_b'^2, apart by n + 4), and the committees meeting pair b cancel
       in b-orbits.  [C] (M2'') ord c_ab >= max(D*(a), D*(b)), strictly on ties: it gives (M2) at every level with margin >= 8 by (c).
-Runtime: about 130 s at load about 5 (claims 47-56 about 30 s).  The prize is not proved.
+  (57) [P] / [T] / [D] The descent through exact zeros, and where it stops.
+      [P] (a) Root sums at every exact zero.  Write B_J = prod_(m' >= m) (x^m' + 1)^(e_m') Q_m for an exact-zero level m.  Mod 2,
+      x^m' + 1 = (x + 1)^m', so lambda(Q_m) = lambda_B - sum m' e_m', and claim 54(b) at level m reads
+          v_m(Q_m(zeta_2m)) = lambda_B - sum_(m' >= m) m' e_m' + m - Def_m + Sur_m,
+      with Def_m, Sur_m taken against the circle v(T) = 1/m.  A vertex kink at level n > m (n roots of Q_m at v(T) = 1/n) contributes
+      exactly n - m to Def_m: the slack a surplus would have to repay grows from one turn at m = n/2 to n/m - 1 turns further down.
+      [P] (b) One vertex tie per configuration.  A tie at (lambda, 1) at level n means the final Newton segment has slope -1/n, so for
+      fixed integers J at most one level ties at the final vertex; every other level is decided by Theorem A or the freeze, or ties
+      only between points of height >= 2 (the lower cyclotomic clusters).
+      [T] Eleven points, three lift words, levels 32, 16, 8 (e = 1 each): kink words (closeness 104 and 16) have Def_m = 32, 48, 56 =
+      n - m and Sur_m = 0; the values at 16 and 8 (108, 84) are the same on all three words (lift-blind: the fold reduces mod 2m),
+      while at 32 they are 156 (kink words) and 204 (the non-kink word with Sur_32 = 48).  Its 32 surplus roots sit on the circle 1/32
+      and reappear as Def_16 = 16, Def_8 = 24; its vertex tie is at the exact zero 32 (a length-64 segment: 32 exact zeros plus the
+      32 surplus roots), the kink words' at 64.  So the final segment is placed either at the seed level (a kink) or one fold down
+      (absorbed into the exact zero as surplus), never both on these words.
+      [D] / [X] Closure and base.  Q is not a certificate: only its value at zeta_n is (the derivative lemma's pair sum, claim 39).  The
+      chain of exact zeros continues (x^16 + 1, x^8 + 1 | Q at eleven points) but those folds are coincidence folds (mod 32 the four
+      pairs collide: 5 = 37, 17 = 49, 21 = 53, 25 = 57), so the e = 1 seed structure and the derivative lemma do not recur.  Downward
+      there is no size base: lambda(Q_m) drops by m e_m while m halves (eleven points: 156, 140, 132 against 32, 16, 8).  The base is at
+      infinity: the freeze for n > lambda, and (b) leaves one level per configuration.
+      [C] The induction this gives: for fixed J, G != 0 at every level above lambda (freeze) and at every level without a vertex tie
+      (Theorem A, (b)); at the single vertex-tie level, if the fold below is an e = 1 seed with odd attainment, G != 0 rests on one lemma,
+          (F) the final Newton segment of Q = B_J / (x^(n/2) + 1) is steeper than -2/n,
+      which claims 54-56 reduce to (M2'') + (NR) + the five-point derivative lemma.
+Runtime: about 130 s at load about 5 (claims 47-57 about 31 s).  The prize is not proved.
 """
 import itertools
 import random
@@ -3350,6 +3374,56 @@ def part56():
           f"(ord c_ab >= max D*, +24 on ties, +48 for three) on three nine-point orbits [{time.time() - t:.0f} s]")
 
 
+def part57():
+    t = time.time()
+    n = 64
+    S0 = (1, 5, 9, 13, 17, 21, 25, 37, 49, 53, 57)
+    want = {(0, 1, 0, 1, 1, 0, 1, 1, 0, 0, 1): {32: (32, 0, 156), 16: (48, 0, 108), 8: (56, 0, 84)},
+            (0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1): {32: (32, 0, 156), 16: (48, 0, 108), 8: (56, 0, 84)},
+            (1, 1, 0, 1, 1, 1, 0, 0, 0, 1, 0): {32: (0, 48, 204), 16: (16, 0, 108), 8: (24, 0, 84)}}
+    for L, table in want.items():
+        ks = [c + n * b for c, b in zip(S0, L)]
+        a = [int(c) - _LP.MOD if int(c) > _LP.MOD // 2 else int(c) for c in formal_G(ks).B.a]
+        vB = taylor_v2(_LP(a, 0), 900)
+        lamB = vB.index(1)
+        # (b) the final segment: the only level whose polygon minimum is attained at (lambda, 1) and elsewhere
+        pts = [(j, h) for j, h in enumerate(vB) if h is not None]
+        vertex_levels = []
+        for M in range(2, 10):
+            lev = 1 << M
+            mn = min(lev * h + j for j, h in pts)
+            at = [(j, h) for j, h in pts if lev * h + j == mn]
+            if (lamB, 1) in at and len(at) > 1:
+                vertex_levels.append(lev)
+        assert vertex_levels == ([64] if lamB == 188 else [32])
+        q, shift = a, 0
+        for m in (32, 16, 8):
+            q2 = [0] * (len(q) - m)
+            r = q[:]
+            for i in range(len(q) - 1, m - 1, -1):
+                if r[i]:
+                    q2[i - m] += r[i]
+                    r[i - m] -= r[i]
+                    r[i] = 0
+            assert not any(x % _LP.MOD for x in r[:m])
+            q, shift = q2, shift + m
+            vq = taylor_v2(_LP(q, 0), 900)
+            lam = vq.index(1)
+            assert lam == lamB - shift                                      # lambda_(Q_m) = lambda_B - sum m'
+            A = min(m * h + j for j, h in enumerate(vq) if h is not None)
+            d = [0] * m
+            for e, c in enumerate(q):
+                rr = e % (2 * m)
+                d[rr % m] += c if rr < m else -c
+            v = Cyc(m).val(d)
+            Def, Sur = lam + m - A, v - A
+            assert (Def, Sur, v) == table[m]
+            if lamB == 188:
+                assert Def == n - m                                          # the kink's n roots at 1/n pay n - m at level m
+    print(f"(57) root sums at every exact zero below the kink: Def_m = n - m (32, 48, 56) on the eleven-point kink words, the values "
+          f"108 and 84 at levels 16 and 8 lift-blind; one vertex tie per word (64 on kink words, the exact zero 32 when the surplus is 48) [{time.time() - t:.0f} s]")
+
+
 if __name__ == "__main__":
     t0 = time.time()
     F7, F11 = part1_2_3()
@@ -3402,4 +3476,5 @@ if __name__ == "__main__":
     part54()
     part55()
     part56()
+    part57()
     print(f"all claims hold [{time.time() - t0:.0f} s].  The prize is not proved.")

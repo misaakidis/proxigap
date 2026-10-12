@@ -377,6 +377,14 @@ Claims.
       odd|odd splits; a unique minimal node gives ord X (263 of 302 sets); two tied minimal odd|odd nodes cancel (39 of 302), as in Lemma
       27.2's parallelogram exception (orbit: the quad's two cherries at -64 cancel, X = -50).  Not done: the closed order of Lambda(B) on
       the tree and the rung comparison with ord P3 - ord V.  Scratch (twins35): nodesum.py, nodepred.py.
+  (45) The order of a partial residue mass.  [P] For a child B (m points) of a node nu (chord d_nu, sibling A with a points),
+      Lambda(B) = G_B[w_B] is the divided difference of the outsider product G_B = prod_(i not in B) 1/(T + w_i); expanding at a centre c in B,
+      Lambda(B) = G_B(c) sum_(n>=m-1) h_n(R) h_(n-m+1)(t_B), R_i = 1/(c + w_i).  [P] Isosceles orders (ord R_i >= -d_nu with equality exactly on
+      the sibling, ord t >= 2 d_nu) make the n = m - 1 term lead with coefficient C(a + m - 2, m - 1): ord Lambda(B) >= -S_B - (m - 1) d_nu
+      (S_B = sum of the chords from B to the outsiders), with equality when that binomial is odd; the node term of (44) then has order d_nu -
+      2 S_B - 2 (m - 1) d_nu.  [T] Exact on all 742 C-odd nodes of 150 random sets; C-even nodes sit deeper.  [T] Rung (3,4): with ord X
+      the unique minimal node term, the trivial bound ord P3 >= min triple energy gives the rung on 142 of 150 sets; the other 8 need
+      sigma3's own cancellation.  Scratch (twins35): nodepred.py, rungtest.py.
 Scratch runs (jetL; not repeated here): cubeorb.py (level 64, one class set per Galois orbit k -> a k, a = 1 mod 4, every lift: N = 11, 273
 orbits, maximum 184, two orbits above 112; N = 13, 35 orbits, maximum 176, one orbit above 112; no vanishing; the alignment law on every
 orbit and lift), cubes.py (near-cubes: at 64 every orbit with every lift for N = 7, 9; at 128 N = 7 (81 orbits, every lift), 9 (243), 15 (31),
@@ -385,7 +393,7 @@ with B >= 212 at 128, sampled), dlib.py (affine descent over the lift cube using
 Claim 29 scratch (twins35): census29.py / cen2.py (230 random seven-point sets: least family unique except 3 two-way ties; every
 size-2 least family and every tie a cherry swap), odd29.py (14 odd-weight sets), tie29.py (8 two-way ties), swaplaw.py (40 + 10
 deciding pairs at N = 7, 9; at N = 9 two more are single-point moves, |U| = 4), dmove.py (124 random double moves), madic.py.
-Runtime: about 2.3 minutes (136 s measured).  The prize is not proved.
+Runtime: about 2.4 minutes (142 s measured).  The prize is not proved.
 """
 import itertools
 import random
@@ -3470,4 +3478,54 @@ if __name__ == "__main__":
             uniq += 1
     print(f"(44) X = sum_nodes delta Lambda(B)^2 exact; leading nodes odd|odd, ord X = unique minimal node ({uniq} of 14); orbit X at -50 "
           f"after the quad's two cherries cancel [{time.time() - t0:.0f} s]")
+    # ---- (45): the order of a partial residue mass on the 2-adic tree ----
+    # (45a) [P] Divided-difference form.  For a child B (m points) of the node nu (chord d_nu, sibling A with a points), F'(w_j) =
+    # F_B'(w_j) / G_B(w_j) with G_B(T) = prod_(i not in B) 1/(T + w_i), so Lambda(B) = sum_(j in B) G_B(w_j)/F_B'(w_j) = G_B[w_B], the divided
+    # difference.  Expanding G_B around a centre c in B (t_j = w_j + c): G_B(c + t) = G_B(c) sum_n h_n(R) t^n with R_i = 1/(c + w_i), and the
+    # divided difference of t^n over m nodes is h_(n-m+1)(t_B), so
+    #   Lambda(B) = G_B(c) sum_(n >= m-1) h_n(R) h_(n-m+1)(t_B).
+    # (45b) [P] Leading order.  ord(c + w_i) = d(B, i) exactly (isosceles), ord t_j >= 2 d_nu, and every R_i has order >= -d_nu with equality
+    # exactly for the a sibling points, which agree to leading order; so the n = m - 1 term leads with h_(m-1)(R) = C(a + m - 2, m - 1) R_0^(m-1)
+    # + deeper.  Hence ord Lambda(B) >= -S_B - (m - 1) d_nu, S_B = sum_(i not in B) d(B, i), with equality when C(a + m - 2, m - 1) is odd, and
+    # the node term of (44) has order d_nu + 2 ord Lambda(B) = d_nu - 2 S_B - 2 (m - 1) d_nu.  [T] On 150 random seven-point sets every
+    # node with C odd (742) has exactly this order; the C-even nodes sit 4 to 20+ deeper.
+    # (45c) [T] The rung (3,4) at the minimal node: with ord X = the unique minimal node term, the trivial bound ord P3 >= min triple
+    # energy already gives 2 ord X <= ord P3 - ord V - 4 on 142 of 150 sets; the other 8 need the cancellation of sigma3 = P3 itself
+    # (ord P3 - min triple energy = 8 or more), two of them rung-tight.  Not done: sigma3's own least-family order in the same tree terms.
+    def chord45(J, a, b_):
+        return 2 ** (v2(J[a] - J[b_]) + 1)
+
+    def binodd45(n, k_):
+        return (k_ & n) == k_
+
+    def nodecheck45(J):
+        oX, terms = nodes44(J)
+        preds = []
+
+        def walk(t_):
+            if isinstance(t_, int):
+                return
+            bit, A, B = t_
+            la, lb = leaves44(A), leaves44(B)
+            if min(J[i] for i in lb) < min(J[i] for i in la):
+                la, lb, A, B = lb, la, B, A
+            dn = 2 ** (bit + 1)
+            S = sum(chord45(J, lb[0], i) for i in range(len(J)) if i not in lb)
+            preds.append((len(la), len(lb), dn - 2 * S - 2 * (len(lb) - 1) * dn, binodd45(len(la) + len(lb) - 2, len(lb) - 1)))
+            walk(A)
+            walk(B)
+        walk(trie44(J, list(range(len(J)))))
+        for (na, nb, act), (pa, pb, pr, codd) in zip(terms, preds):
+            assert (na, nb) == (pa, pb)
+            if codd:
+                assert act == pr
+            else:
+                assert act is None or act >= pr
+        return len(preds)
+    rnd = random.Random(45)
+    cnt45 = nodecheck45([0, 1, 2, 4, 8, 9, 12])
+    for _ in range(12):
+        cnt45 += nodecheck45(sorted(rnd.sample(range(0, 64), 7)))
+    print(f"(45) Lambda(B) = G_B(c) sum h_n(R) h_(n-m+1)(t): ord = -S_B - (m-1) d_nu when C(a+m-2, m-1) odd, checked on {cnt45} nodes "
+          f"[{time.time() - t0:.0f} s]")
     print("all claims pass.  The prize is not proved.")

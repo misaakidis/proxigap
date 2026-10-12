@@ -4220,6 +4220,23 @@ claim 27).
     not a 2-unit, and no single odd modulus certifies `G ≠ 0`.
   - `[X]` The "depth = archimedean average of `log|B_J|`" route, which needs `G` to be a 2-unit. The prize is not proved.
 
+**(45) The partial residue mass is a Hasse derivative of the outsiders; its order is tree data `[P]` / `[T]`** (harness `experiments/o026qn_bridge_excess.py`, claim 45).
+- `[P]` (45a) *Setup.* `Λ(B) = Σ_{j∈B}G_B(w_j)/F_B′(w_j)` is the divided difference `G_B[w_B]` of `G_B(T) = Π_{i∉B}1/(T + w_i)`. Expanding at a
+  centre `c ∈ B`, with `t_j = w_j + c` and `R_i = 1/(c + w_i)`:
+  **`Λ(B) = G_B(c)·Σ_{n≥m−1}h_n(R)h_{n−m+1}(t_B)`**.
+  - `B`'s own residue mass (the `n < m − 1` part) vanishes.
+  - The first surviving term is the `(m−1)`-th Hasse derivative of the outsider product.
+- `[P]` (45b) *Leading order.* By the isosceles property, `ord Λ(B) ≥ −S_B − (m−1)d_ν`, with equality when `C(a + m − 2, m − 1)` is odd. Here:
+  - `m = |B|` and `a = |A|` (the sibling);
+  - `S_B` is the sum of chords from `B` to the outside;
+  - `d_ν` is the node's chord.
+  
+  The node term of claim 44 then has order exactly `d_ν − 2S_B − 2(m−1)d_ν`. Lemma 27.2's parity rule is the case `m = 1`.
+  `[T]` All 742 odd-binomial nodes on 150 sets attain this order exactly; even-binomial nodes sit deeper. Asserted on 78 nodes.
+- `[T]` (45c) *The rung (3,4).* The trivial bound `ord P₃ ≥` (minimal triple energy) already gives `2·ord X ≤ ord P₃ − ord V − 4` (π) on 142 of
+  150 sets. The remaining 8 need `σ₃ = P₃`'s own cancellation (its least family) in the same tree terms, and the parallelogram tie rule
+  for node terms. Then the rung is a combinatorial inequality on the 2-adic tree. The prize is not proved.
+
 **The resonance route: the frequency-pulling series `[P]` / `[T]` / `[D]` / `[C]`** (harness `experiments/o026qo_lift_depth.py`, claim 17).
 *Dictionary.* `P(u) = Σ_{j≤8} h_j u^j` is the response function, `u₀ = w₀ − 1` the commensurate driving frequency, `r₁` the natural frequency,
 and `excess = v(u₀ − r₁) − 16` the small divisor. Nothing below uses Liouville, the product formula or norms.
@@ -4843,6 +4860,27 @@ independent `ξ_k` and Box points `y_k = c(ξ_k + 1/ξ_k)`, `D_conj = Σ_k ξ_k^
   - `|A| = 3`: the margin is at least 48. `|A| = 4`: at least 136.
 - `[C]` (M2″) `ord c_ab ≥ max(D*(a), D*(b))`, strictly when the two are equal. With (c) it gives (M2) at every level with margin `≥ 8`.
   **(DK) ⟸ (M2″) + (EX) + the five-point derivative lemma**, or with (EX) replaced by backward R1 for `Q`. The prize is not proved.
+
+**R1 as an induction from infinity: one vertex tie per configuration, one lemma (F) `[P]` / `[T]` / `[X]` / `[C]`** (harness `experiments/o026qo_lift_depth.py`, claim 57).
+- `[P]` (a) *Root sums at every exact zero.* With `B_J = Π_{m′≥m}(x^{m′}+1)^{e_{m′}}Q_m`,
+  `v_m(Q_m(ζ_{2m})) = λ_B − Σ_{m′≥m}m′e_{m′} + m − Def_m + Sur_m`. A kink at level `n > m` contributes exactly `n − m` to `Def_m`.
+- `[P]` (b) *One vertex tie per configuration.* A tie at the final vertex `(λ, 1)` at level `n` means the final Newton segment has slope
+  `−1/n`. So for fixed exponents `J` at most one level ties at the final vertex. Every other level is one of:
+  - decided by Theorem A;
+  - decided by the freeze;
+  - a tie only between points of height `≥ 2` (lower cyclotomic clusters).
+- `[T]` Eleven points, three lift words, levels 32/16/8. On kink words `Def = 32/48/56` (exactly `n − m`) and `Sur = 0`. On the non-kink word
+  the 32 surplus roots at level 32 reappear as deficit one fold back, and its final segment sits at the exact zero 32.
+- `[X]` *Downward closure.* `Q` is not a certificate of a derived configuration, and the `e = 1` seed structure does not recur (the folds
+  below are coincidence folds). There is no size base downward: `λ(Q_m)` drops only by `m·e_m`.
+- `[C]` *The induction from infinity, for fixed `J`:*
+  - `G ≠ 0` above `λ`, by the freeze;
+  - `G ≠ 0` at every level without a vertex tie, by Theorem A and (b);
+  - at the single vertex-tie level, when the fold below is an `e = 1` odd-attainment seed, `G ≠ 0` rests on one lemma: **(F)** the final
+    Newton segment of `Q = B_J/(x^{n/2}+1)` is steeper than `−2/n`. Claims 54–56 reduce (F) to (M2″), (NR) and the five-point derivative
+    lemma.
+  
+  Not covered: vertex ties over even-attainment, `e = 2` or coincidence folds, and the interior ties at exact zeros. The prize is not proved.
 
 **What remains, in CORE2's terms.**
 - CORE2 (framework §§166, 178) needs `G ≠ 0` and a seed birth bound `B(n)` linear in `n`. The data give `B(64) = 184` and `B(128) ≥ 344`.
