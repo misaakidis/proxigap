@@ -4708,6 +4708,33 @@ claim 27).
   Measured on 150 sets: `g₁ = 1` (14), `2` (125), `4` (6), `5` (5).
   - *Open for claim 123:* `g₂` (`σ₅` against `τ₃`) and the `τ` side beyond `m = 3`. o026qr claim 12 remains `[C]`. The prize is not proved.
 
+**(54) Committee sums mod 2 are monomial symmetric functions; the staircase identity; the spine carry law replaces (52b) `[P]` / `[T]` / `[X]`** (harness `experiments/o026qn_bridge_excess.py`, claim 54).
+- `[P]` (54a) *For any `N` points.* Over `F₂` a Vandermonde is a permanent, a sum over bijections `B → {0, …, m − 1}`. Summing over `m`-subsets,
+  each monomial on `m − 1` points arises once per choice of the point carrying exponent 0, so
+  **`σ_m ≡ (N − m + 1)·m_{(m−1,…,1)}` and `τ_m ≡ (N − m + 1)·m_{(m,…,2)}` mod 2.** Hence `σ_m = τ_m = 0` whenever `m` and `N` differ in parity:
+  the parity vanishing used in claim 50 is now proved.
+- `[P]` (54b) *The staircase–committee identity for odd `N`.* For strict `λ`, `P_λ = Σ_w w(x^λ Π(x_i + x_j)/(x_i − x_j))`, and each ratio is 1
+  in `F₂(x)`, so `P_λ ≡ m_λ` mod 2. With `P_δ = s_δ` (Macdonald III.8, Ex. 3; the harness checks the consequence `s_δ ≡ m_δ` for `N ≤ 7`):
+  **`s_{(2k,…,1)}(w) ≡ σ_{2k+1}(w)` mod 2 for odd `N`** (it fails for even `N`, where `σ = 0` but `m_δ ≠ 0`).
+  - So the Hurwitz minor `Δ_{2k}(f) = σ_{2k+1}` for every `k`, and via the classical Hurwitz–Markov correspondence o026qr claim 13's
+    `H^{(0)}(ρ) = σ_{2k+1}` holds for every `k`, given those two classical citations. `[T]` `s_δ ≡ m_δ` checked by Jacobi–Trudi for `r ≤ 5`,
+    `N ≤ 8`.
+- (54c) *The `τ` side.* `τ_{2k+1} ≡ P_{(2k+1,…,2)} ≡ m_{(2k+1,…,2)}` mod 2, but `[T]` `s_{(m,…,2)} ≠ m_{(m,…,2)}`: not a single Schur function, and
+  no Hurwitz-type minor for `H^{(1)}` was found.
+- `[X]` *The (52b) shallow-lead line is false.* `J = (1, 65, 4, 20, 36, 52, 0, 32, 8)`: spine leads 68 (bit 0), 64 (bit 2), 64 (bit 3), a tie at
+  `M = 64` with `d = 4` and a shallow lead at exactly `M + d = 68`, and `ord τ₃ = ord P₅ = 69`. The earlier check was weak (only 6 random ties
+  sat below a shallower node at all).
+- `[P]` (54d) **The carry law, replacing it.** Order the spine leads. A unique least lead is `ord τ₃`. A tied pair merges into one term at the
+  lead plus the shallower node's chord, attached to the shallower node; repeat. Claim 52a's computation applies verbatim to a merged term
+  (`x^r W²·`(an `N`-th power), with `v₂` of the class difference the shallower bit); leftovers sit at least `2d_shallow` deeper; successive
+  excesses halve, so the total stays below `2d` of the first merge and the `s⁴η`, `Q₅` terms stay below it. On the counterexample:
+  `64 + 4 = 68`, then `68 + 1 = 69`. `[T]` Exact on 6,002 sets (331 with merges).
+- `[P]` (54e) *No Jacobi–Trudi in `g(x^k)`; a Hankel instead.* For Box points `εw_j = x^{2j+1} + x^{−2j}` and
+  `Σ_j(x^{2j+1})^a(x^{−2j})^b = x^a g(x^{a−b})²`, so every `ε^nP_n(w)` is explicit in `x`, `g(x^k)`, `ĝ(x^k)`, and by (52c) every committee
+  sum is a Hankel determinant in them. At `m = 3`: `ε³σ₃ = xF² + x²F̂²` with `F = x(g(x³) + g³) + ĝ(1 + gĝ)`, o026qp claim 158's `M₃`
+  (200 sets in scratch, 20 in the harness).
+- *Open.* A Hurwitz-type description of `H^{(1)}` (`τ`). The prize is not proved.
+
 **The resonance route: the frequency-pulling series `[P]` / `[T]` / `[D]` / `[C]`** (harness `experiments/o026qo_lift_depth.py`, claim 17).
 *Dictionary.* `P(u) = Σ_{j≤8} h_j u^j` is the response function, `u₀ = w₀ − 1` the commensurate driving frequency, `r₁` the natural frequency,
 and `excess = v(u₀ − r₁) − 16` the small divisor. Nothing below uses Liouville, the product formula or norms.

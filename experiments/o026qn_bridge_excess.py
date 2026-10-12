@@ -452,6 +452,17 @@ Claims.
       Delta_(2k)(f) = sigma_(2k+1) for k <= 3 (Orlando's formula at 2k + 1 = N), and by the Hurwitz-Markov correspondence this is
       H_k^(0)(rho) = sigma_(2k+1), now [T] to k = 5.  Open: the staircase identity for all k, tau, and the Stieltjes increments through the
       fold.  Scratch (twins35): foldhank.py, sig7fit.py, foldseries.py, foldseries2.py, schurtest.py, hurwitz.py.
+  (54) Committee sums mod 2 are monomial functions; the carry law.  [P] Over F2 a Vandermonde is a permanent, so for any N points
+      sigma_m = (N - m + 1) m_(m-1, ..., 1) and tau_m = (N - m + 1) m_(m, ..., 2) mod 2 (sigma = tau = 0 when m, N differ in parity).  [P] A Schur
+      P-function of a strict partition reduces termwise to m_lambda mod 2; with P_delta = s_delta (Macdonald III.8 Ex. 3) the staircase Schur
+      function, i.e. the Hurwitz minor Delta_(2k)(f), equals sigma_(2k+1) for odd N and every k, so o026qr claim 13's H^(0) identity holds
+      for all k (via Hurwitz-Markov).  tau is P_(2k+1, ..., 2) mod 2, not a Schur function.  [X] Claim 52b's shallow-lead gap is false:
+      J = (1, 65, 4, 20, 36, 52, 0, 32, 8) has leads 68, 64, 64 (bits 0, 2, 3) and ord tau_3 = 69.  [P] The carry law replaces it: a tied pair
+      merges at lead + shallower chord, attached to the shallower node, and repeats (52a's computation applies to merged terms; the
+      excesses halve).  [T] Exact on 6,002 sets (331 with merges).  [P] In the class indicator g = sum x^j, eps^n P_n(w) is a polynomial in
+      x, g(x^k), ghat(x^k), so sigma_m^2 = det[P_(i+j)] is a Hankel determinant in them; at m = 3, eps^3 sigma3 = x F^2 + x^2 Fhat^2 with
+      F = x(g(x^3) + g^3) + ghat(1 + g ghat), the fold polynomial.  Scratch (twins35): stair.py, leadgap2.py, leadsearch.py, counter.py,
+      carry.py, foldF.py.
 Scratch runs (jetL; not repeated here): cubeorb.py (level 64, one class set per Galois orbit k -> a k, a = 1 mod 4, every lift: N = 11, 273
 orbits, maximum 184, two orbits above 112; N = 13, 35 orbits, maximum 176, one orbit above 112; no vanishing; the alignment law on every
 orbit and lift), cubes.py (near-cubes: at 64 every orbit with every lift for N = 7, 9; at 128 N = 7 (81 orbits, every lift), 9 (243), 15 (31),
@@ -460,7 +471,7 @@ with B >= 212 at 128, sampled), dlib.py (affine descent over the lift cube using
 Claim 29 scratch (twins35): census29.py / cen2.py (230 random seven-point sets: least family unique except 3 two-way ties; every
 size-2 least family and every tie a cherry swap), odd29.py (14 odd-weight sets), tie29.py (8 two-way ties), swaplaw.py (40 + 10
 deciding pairs at N = 7, 9; at N = 9 two more are single-point moves, |U| = 4), dmove.py (124 random double moves), madic.py.
-Runtime: about 2.6 minutes (156 s measured).  The prize is not proved.
+Runtime: about 2.6 minutes (157 s measured).  The prize is not proved.
 """
 import itertools
 import random
@@ -4410,5 +4421,151 @@ if __name__ == "__main__":
                            for i in range(1, 2 * k_ + 1)])
                 assert D == sig                                                                 # (53b) Hurwitz Delta_(2k)
     print(f"(53) 1/M = 1 + t rho(t^2), M + M^2 = odd part; sigma_(2k+1) = H_k(rho) to k = 5 and = Hurwitz Delta_(2k) to k = 3 "
+          f"[{time.time() - t0:.0f} s]")
+    # ---- (54): committee sums mod 2 are monomial symmetric functions; the carry law for tau_3 ----
+    # (54a) [P] Over F2 a Vandermonde is a permanent, V(B) = sum over bijections B -> {0, ..., m-1} of prod x_b^(exponent).  Summing over all
+    # m-subsets, each monomial with exponents (m-1, ..., 1) on m - 1 distinct points arises once for each of the N - m + 1 choices of the
+    # point carrying exponent 0, so for any N points
+    #   sigma_m = (N - m + 1) m_(m-1, ..., 1)(x),     tau_m = sum V(B) e_(m-1)(B) = (N - m + 1) m_(m, m-1, ..., 2)(x)    (mod 2),
+    # m_lambda the monomial symmetric function.  In particular sigma_m = tau_m = 0 when m and N differ in parity (used in claim 50).
+    # (54b) [P] For a strict partition lambda, the Schur P-function P_lambda = sum_w w(x^lambda prod (x_i + x_j)/(x_i - x_j)) reduces mod 2
+    # termwise (each ratio is 1 in F2(x)) to m_lambda.  With P_delta = s_delta (Macdonald III.8, Ex. 3) the staircase Schur function is
+    # m_delta mod 2, hence for N odd: s_(2k, ..., 1)(w) = sigma_(2k+1)(w) for every k (for N even it fails: sigma = 0).  The Hurwitz minors of
+    # f are these staircase functions, so Delta_(2k)(f) = sigma_(2k+1) for all k, and with the Hurwitz-Markov correspondence o026qr
+    # claim 13's H_k^(0)(rho) = sigma_(2k+1) holds for every k.  The tau side is the P-function P_(2k+1, ..., 2) mod 2, not a single Schur
+    # function ([T] s_(m, ..., 2) differs from m_(m, ..., 2)).
+    # (54c) [X] Claim 52b's "no shallower lead within d of a tie" is false: J = (1, 65, 4, 20, 36, 52, 0, 32, 8) has spine leads 68 (bit 0),
+    # 64 (bit 2), 64 (bit 3): a tie at M = 64 with d = 4, the shallow lead exactly M + d, and ord tau_3 = ord P5 = 69, not 68.  (The earlier
+    # census had only six ties below a shallower node.)
+    # (54d) [P] The carry law replaces it.  Order the spine leads; a unique least lead is ord tau_3; a tied pair merges into one term at the lead
+    # plus the shallower node's chord, attached to the shallower node; repeat.  Proof: claim 52a's computation applies verbatim to a merged
+    # term (an x^r W^2 times an N-th power) against a shallower lead; leftovers sit >= 2 d_shallow deeper; the excesses of successive merges
+    # halve, so the total stays < 2d of the first merge and the s^4 eta and Q5 terms stay below.  [T] Exact on 6,002 sets (331 with merges,
+    # the example above included: 64 + 4 = 68, then 68 + 1 = 69).
+    # (54e) [P] The class-indicator form.  For Box points eps w_j = x^(2j+1) + x^(-2j) one has sum_j (x^(2j+1))^a (x^(-2j))^b = x^a g(x^(a-b))^2
+    # (g = sum_K x^j, g(x^-k) = ghat(x^k)), so every power sum eps^n P_n(w) is an explicit polynomial in x, g(x^k), ghat(x^k), and with (52c)
+    # sigma_m^2 = det[P_(i+j)] the general committee sum is a Hankel determinant in these.  At m = 3 this is the other agent's fold
+    # polynomial: eps^3 sigma3 = eps^3 (P3 + P1^3) = x F^2 + x^2 Fhat^2,  F = x (g(x^3) + g^3) + ghat (1 + g ghat)  (odd and even x-parts
+    # regrouped as squares).  So the Schur picture gives sigma_(2k+1) = m_delta(w) mod 2 and a Hankel (not a Jacobi-Trudi) determinant in the
+    # power sums g(x^k), ghat(x^k); no new determinant beyond (52c).
+    def mono54(x, lam):
+        s_ = 0
+        for idx in itertools.permutations(range(len(x)), len(lam)):
+            p_ = 1
+            for i, l_ in zip(idx, lam):
+                for _ in range(l_):
+                    p_ = cm44(p_, x[i])
+            s_ ^= p_
+        return s_
+
+    def Vx54(p_):
+        r_ = 1
+        for a, b_ in itertools.combinations(p_, 2):
+            r_ = cm44(r_, a ^ b_)
+        return r_
+
+    def e54(ws, K):
+        e = [1] + [0] * K
+        for v in ws:
+            for i in range(K, 0, -1):
+                e[i] ^= cm44(e[i - 1], v)
+        return e
+
+    def h54(ws, K):
+        h = [1] + [0] * K
+        for v in ws:
+            for k_ in range(1, K + 1):
+                h[k_] ^= cm44(h[k_ - 1], v)
+        return h
+
+    def det54(Mx):
+        s_ = 0
+        for perm in itertools.permutations(range(len(Mx))):
+            p_ = 1
+            for i in range(len(Mx)):
+                if not Mx[i][perm[i]]:
+                    p_ = 0
+                    break
+                p_ = cm44(p_, Mx[i][perm[i]])
+            s_ ^= p_
+        return s_
+    rnd = random.Random(54)
+    for N in (4, 5, 6, 7):                                                                      # (54a), (54b)
+        x = [rnd.getrandbits(5) | 1 for _ in range(N)]
+        h = h54(x, 16)
+        for m in range(2, min(N, 5) + 1):
+            sig = tau = 0
+            for B in itertools.combinations(range(N), m):
+                p_ = [x[i] for i in B]
+                vb = Vx54(p_)
+                sig ^= vb
+                tau ^= cm44(vb, e54(p_, m)[m - 1])
+            dl = list(range(m - 1, 0, -1))
+            mu = list(range(m, 1, -1))
+            c = (N - m + 1) % 2
+            md = mono54(x, dl)
+            assert sig == (md if c else 0) and tau == (mono54(x, mu) if c else 0)
+            assert det54([[h[dl[i] - i + j] if dl[i] - i + j >= 0 else 0 for j in range(len(dl))] for i in range(len(dl))]) == md
+
+    def lead54(J):
+        b = [ub49(1 + 4 * j) for j in J]
+        T = []
+        for E, O, bit in spine51(J):
+            s_ = 0
+            for i in E:
+                s_ ^= b[i]
+            if s_:
+                T.append((uo49(s_) + 4 * (1 << bit), bit))
+        bbar = 0
+        for t_ in b:
+            bbar ^= t_
+        P5 = 0
+        for t_ in b:
+            P5 ^= up51(t_ ^ bbar, 5)
+        return T, uo49(P5)
+
+    def carry54(T):
+        while True:
+            m = min(t_[0] for t_ in T)
+            at = [t_ for t_ in T if t_[0] == m]
+            if len(at) % 2:
+                return m
+            assert len(at) == 2
+            T = [t_ for t_ in T if t_[0] != m] + [(m + (1 << min(at[0][1], at[1][1])), min(at[0][1], at[1][1]))]
+    T, o5 = lead54([1, 65, 4, 20, 36, 52, 0, 32, 8])
+    assert sorted(T) == [(64, 2), (64, 3), (68, 0)] and o5 == 69 == carry54(T)                 # (54c)
+    merges = 0
+    for _ in range(300):                                                                        # (54d)
+        if rnd.random() < 0.5:
+            J = rnd.sample(range(rnd.choice([64, 128, 256])), rnd.choice([7, 9, 11]))
+        else:
+            a = 2 * rnd.randrange(32) + 1
+            J = [a, a + 2 ** rnd.choice([3, 4, 5, 6]) * rnd.choice([1, 3])] + rnd.sample(range(0, 256, rnd.choice([2, 4])), rnd.choice([5, 7]))
+            if len(set(J)) < len(J):
+                continue
+        T, o5 = lead54(J)
+        cr = carry54(T)
+        assert cr == o5
+        merges += cr != min(t_[0] for t_ in T)
+    for _ in range(20):                                                                         # (54e)
+        J = rnd.sample(range(64), rnd.choice([5, 7, 9]))
+        g = gh = g3 = gh3 = F2L(0)
+        for j in J:
+            g = g + F2L(1, j)
+            gh = gh + F2L(1, -j)
+            g3 = g3 + F2L(1, 3 * j)
+            gh3 = gh3 + F2L(1, -3 * j)
+        x1, one = F2L(1, 1), F2L(1)
+        F = x1 * (g3 + g * g * g) + gh * (one + g * gh)
+        Fh = F2L(1, -1) * (gh3 + gh * gh * gh) + g * (one + gh * g)
+        rhs = x1 * F * F + x1 * x1 * Fh * Fh
+        p1 = p3 = F2L(0)
+        for j in J:
+            v = F2L(1, 2 * j + 1) + F2L(1, -2 * j)
+            p1 = p1 + v
+            p3 = p3 + v * v * v
+        lhs = p3 + p1 * p1 * p1
+        assert (lhs.b, lhs.s) == (rhs.b, rhs.s)
+    print(f"(54) sigma_m, tau_m = (N - m + 1) m_lambda mod 2; staircase s = m mod 2; tau_3 order by the spine carry law ({merges} merges) "
           f"[{time.time() - t0:.0f} s]")
     print("all claims pass.  The prize is not proved.")
