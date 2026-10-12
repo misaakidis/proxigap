@@ -2298,6 +2298,26 @@ from `δ_v − Δ_v = 2·Σ_{ℓ∈D_v, ℓ>t_v} 2^ℓ ≤ w(C_v) − 2` (`[D]`)
     - The smallest margin, 1, occurs in this case, with `x` adjacent to a cherry and an odd-led top-pair weight `2^{ℓ+1} − 1`.
 - With the digit lemma's open case closed, `ord σ₅ = m*` for every trie with one lone point and an odd minimum.
 
+**Case (d) closed: G2 for every trie with one lone point `[P]`** (harness `experiments/o026qj_two_tree_cap.py`, claim 19).
+- *Picture.* The split family pays four class masses. A ceiling pays two masses, the cross chords and the code weight of a class set.
+  - When the designated cherry sits below, the ceilings use only the family's own class sets.
+  - When it sits alone at the upper node `N₁`, the ceiling needs a larger class set. The union rule climbs from `N₂` to `N₁` one split level
+    at a time, each level costing at most its weight `f_t`. The odd-led level is where the margin shrinks to 1.
+- *Union rule.* At a split of a class set at level `t`, `w_f(U) ≤ min(w_f(U′), w_f(U″)) + f_t`. Take a minimising `J` for either half, and add `t`
+  when the other half spoils the parity. This is the digit lemma's recursion, written as an upper bound.
+- *Family bound.* Every term of a split family is at least `(sum of the three masses) + λ + 2μ_K + 2μ′ + min(2μ_K, 2λ)`, with `λ ≥ B`.
+- *Designated cherry below* (paired at `N₂`). Five placements of `x`:
+  - outside `N₁`, or inside `N₂`: the top pair `(ζ, s)` beats the family;
+  - on `ζ`'s side: the lower pair;
+  - on the pair side outside `N₂`: the lower pair if `K` is in it, else the top pair.
+
+  Every margin is positive, using `w_f ≤ w + o` with `o ≤ 2μ − 1`.
+- *Designated cherry on top.* Bound the class set of a pair member at `N₁` by the union rule. With `x` inside `N₂`, it is the family's own set.
+  The margin is 1 exactly at an odd-led union step, where `f_t = 2^{t+1} − 1`.
+- *Four half-open cherries.* `5B + 3b_c + 2 > 3B + 3b_c`, which bounds the pair family of the two smallest chords.
+- *Consequence `[P]`.* For one lone point and any trie, the split part sits strictly above `m*`. So `ord σ₅ = m*` whenever the minimum is
+  attained by an odd number of families. Abstract digit checks cover 111 M and 33 M configurations up to depth 7.
+
 **Even ties at the least family `[P]` / `[T]`** (harness `experiments/o026qk_even_ties.py`, about 50 s). Take `r` perfect cherry trees, whose
 steps may be `2^ℓ` times any odd number, and one lone point `x`. Merge them canonically: join sibling twins into one tree until none are left.
 - Write `A_v = 2^{β_v} + 2^{m_v+1} + Σ_{ℓ∈D_v} g_ℓ`. Then `face(v,w) = A_v + A_w + 2^{κ+2}`, and the top diagonal of `v` is the face of its two
@@ -2376,8 +2396,8 @@ steps may be `2^ℓ` times any odd number, and one lone point `x`. Merge them ca
 3. `[P]` *Digit lemma.* `w(B)` has its bits in `[t_B, β)`, so `w(B) < 2^β` and `W_even ≥ 2^β + w(B)`. If the odd-led direction enters
    `w_c(B)`, then `t_B = m + 1`, the halves have equal weight `ω`, `w(B) = ω + 2^t`, and `w(B) + 2^t ≤ 2^β`.
 4. `[P]` *Uniform bound.* The least refined family `m*` satisfies `m* − e_C ≤ W_even − 1`.
-5. `[P]`, given that committees splitting a cherry stay above `m*` (`[T]` for general tries): if `m*` is attained an odd number of times,
-   then `ord σ₅ = m*`.
+5. `[P]` If `m*` is attained an odd number of times, then `ord σ₅ = m*`. Committees splitting a cherry stay above `m*` by G2 for every trie
+   (case (d) closed, below).
 6. `[P]` (shape theorem below) An even tie at `m*` is a nested pair with `x` above both, and the inner family carries the near side's class
    (case S). `[P]` In case S,
    the far side's cherries have `β ≥ κ + 2`, and `θ log(F_out/F_in)` has order exactly `2^{κ+1} − 1`. So the pair cancels by at most
@@ -2620,8 +2640,8 @@ claim 12).
 5. **Theorem 27.17 (`σ₅` dilates with one lone point) `[P]`, under (H1)–(H2).** Let `N` be odd and let `K` consist of one lone point and
    `(N − 1)/2` cherries in any trie (Theorem 27.16's model). Assume:
    - (H1) the least family value `m*` is attained an odd number of times;
-   - (H2) committees that split a cherry lie above the least family, in both `K` and `2K`. This is `[P]` for perfect trees, and for a general
-     trie except one case of the digit lemma (§27.5f).
+   - (H2) committees that split a cherry lie above the least family, in both `K` and `2K`. This is now `[P]` for every trie with one lone
+     point (G2, case (d) closed, §27.5f), and `2K` is again such a configuration. So the theorem needs only (H1).
 
    Then `skeleton(2K) = 2·skeleton(K) + (skeleton(K) mod 2)`, and the sine bit is `u(F*)`. The proof uses neither (Γ) nor clean pairs:
    - Theorem 27.16's exact order holds at `K`.
@@ -2635,7 +2655,7 @@ claim 12).
 3,683.
 
 *Gaps.*
-- Theorem 27.17 needs (H1) and (H2). (H2) is open only in the single-cherry case of the digit lemma.
+- Theorem 27.17 needs (H1), an odd number of least families. Even ties resolve by the near-twin picture, with later rounds `[T]`.
 - Several lone points and demoted cherries are open.
 - The even-tie case rests on the round structure, which is `[T]`.
 
@@ -2654,8 +2674,9 @@ pattern. What it still needs:
    The eight-point facet bounds of the nine-point step are still needed. The dilation law for `σ₅` itself (not a facet sum) at `N ≥ 9`
    is not covered.
 4. **The code level for `N ≥ 11`.** A multi-digit (tensor) version of Theorem 27.9; and the cross-ratio bound of the Klein law.
-5. **The uniform law beyond the basic model.** With one lone point it is proved at family level for every trie of cherries (Theorem 27.16).
-   Still open there: committees that split a cherry in a general trie, the shape of even ties, and second-round ties. Beyond one lone point
+5. **The uniform law beyond the basic model.** With one lone point it is proved for every trie of cherries (Theorem 27.16, with G2 for every
+   trie): `ord σ₅ = m* ≤ e_C + W_even − 1` whenever the minimum is odd. Even ties have the near-twin shape `[P]` and depth `[P]`, and only the
+   structure of later rounds is `[T]`. Beyond one lone point
    it is open, and committee types with three lone points can sit below the minimum individually.
 6. **The dilation law for `σ₅` at `N ≥ 9`.** `[T]` It holds on 168 sets with `N = 9, 11, 13` and has no counterexample. The facet case is
    Theorem 27.11. By the square law, the parity rule R(k) and the bit-0 lemma (§27.5e), it reduces to a single input, a clean

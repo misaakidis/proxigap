@@ -87,11 +87,22 @@ Claims (each asserted below with counts).
           b_s = 2mu_s forces a single cherry.  Both beat that diagonal.
       (c) [P] Equal chords, K a single cherry: beats the lower-pair family (K in the lower pair) or a top-pair family (K on top), by
           cases on where x sits (outside the upper node, on K's side, on the other side), with w_f <= b - 2^(d+1) + (2mu - 1).
-      (d) [T] Unequal chords, designated single cherry: beats min(lower pair, top pair through it) (designated below) or a top pair
+      (d) Unequal chords, designated single cherry (now [P], claim 19): beats min(lower pair, top pair through it) (designated below) or a top pair
           (designated on top).  Below, w-free bounds suffice; on top, the bound needs the coupling of w(B_u), w(B_w) with w_f of the
           larger class set at the upper node.
       (e) The smallest margin, 1, sits in (d) with the designated cherry on top and x adjacent to it: the top-pair family carries an
           odd-led weight 2^(l+1) - 1.
+  (19) [P] Case (d) closed, so G2 holds for every trie with one lone point (the even-H split part sits strictly above m*).
+      Family bound (from the terms): LB >= sum of masses + lambda + 2mu_K + 2mu' + min(2mu_K, 2 lambda), lambda = min(b_K, masses of
+      the halves) >= B, mu' = min mu.  Ceilings use the family's own class sets (w_f <= w + o) and, for a larger class set at the upper
+      node, the union rule w_f(U) <= min(w_f(U'), w_f(U'')) + f_t at a split of level t (proved: lift the minimising J of either half,
+      adding t when the other half spoils the parity), summed over the split levels between the lower node and the upper node.
+      (a) the union rule on random class sets.  (b) designated cherry below (paired with z at N2, zeta alone at N1), by where x sits:
+          P1 outside N1, P4/P5 inside N2: the top pair (zeta, s); P2 on zeta's side: the lower pair; P3 on the pair side outside N2:
+          the lower pair if K is in the pair, else the top pair.  (c) designated cherry on top: TP(s, c) with c the pair member x is not
+          beside (x inside N2), else the lighter pair member; the class set of c at N1 is bounded by the union rule (Q1, Q2: levels in
+          (d1, d2]; Q3: levels in (m, d2]; Q4: it equals B_c).  The margin 1 sits at the odd-led path level f_(m+1) = 2^(m+2) - 1.
+      (d) H = 4: the Leibniz bound >= 5B + 3b_c + 2 exceeds 3B + 3b_c >= the pair family of the two smallest chords.
 Named sets (asserted; given as kappa, beta, (D_1, D_2), x):
   A  1, (4,4), ([2,3],[2,3]), 1 = the W_even set {0,2,...,30} + {1}:  N = 17, e_face = e_C = 44, f = delta_1 = delta_2 = 24 (a three-way tie),
      ord sigma_5 = 68, W_even = 30.
@@ -117,6 +128,7 @@ H=2 types and 16575 H=4 placements.  Claim (12) (seed 20261015): 6 configuration
 Claims (13)-(16) (seed 20261016): 60 code-weight sets; 5 sample tries (87 split families, 174 class moments, 522 bivector moments);
 sweep 41946 split families.
 Claims (17)-(18) (seeds 20261017-18): 10 class sets, 156 Moebius coefficients; 500 tries, 29034 split families in the case table.
+Claim (19) (seed 20261019): 400 union-rule sets; 450 tries: 13582 split families below, 7223 on top, 11071 H=4 types.
 Runtime: about two and a half minutes.  The prize is not proved.
 """
 import itertools
@@ -1237,6 +1249,74 @@ def part18(rnd):
             if L - ceil_ < worst[0]: worst = (L - ceil_, case, eq, des == single)
     check("(18e) smallest margin 1, in case (d) with the designated singleton at the top", worst[0] == 1 and worst[1] == 'd' and worst[3], worst)
 
+# ---------------- case (d) closed: placements, the union rule, and H = 4 (claim 19) ----------------
+def part19(rnd):
+    # (19a) the union rule on random class sets: w_f(U) <= min(w_f(U'), w_f(U'')) + f_t
+    n = 0
+    while n < 400:
+        d = rnd.randrange(0, 3); be = d + rnd.randrange(2, 6); m_ = rnd.randrange(0, be)
+        lv = list(range(d + 1, be)); base = rnd.randrange(1 << (d + 1))
+        cube = [base + sum(bb << l for bb, l in zip(bits, lv)) for bits in itertools.product((0, 1), repeat=len(lv))]
+        U = [(a, 0) for a in rnd.sample(cube, rnd.randrange(2, len(cube) + 1))]
+        t = rnd.choice(lv); U1 = [c_ for c_ in U if not (c_[0] >> t) & 1]; U2 = [c_ for c_ in U if (c_[0] >> t) & 1]
+        if not U1 or not U2: continue
+        f_t = ((1 << (t + 1)) - 1) if m_ == t - 1 else (1 << t)
+        check("(19a) union rule: w_f(U) <= min(w_f(U'), w_f(U'')) + f_t", gt_wB(U, d, be, m_) <= min(gt_wB(U1, d, be, m_), gt_wB(U2, d, be, m_)) + f_t)
+        n += 1
+    # (19b), (19c): the placement routes of case (d) on split families; (19d) H = 4
+    for _ in range(450):
+        g_ = gt_gen(rnd, rnd.choice([4, 5, 6, 7, 8]), rnd.choice([3, 4, 5, 6]))
+        if g_ is None: continue
+        chs, x = g_
+        b = {c_: chord(*c_) for c_ in chs}; mu = {c_: chord(x, c_[0]) for c_ in chs}; m = {c_: v2(x - c_[0]) for c_ in chs}
+        eps = {c_: b[c_] + 2 * mu[c_] for c_ in chs}; beta = {c_: v2(c_[0] - c_[1]) for c_ in chs}
+        for (trio, Bs, dep, d1, d2, single, pair, side_set) in gt_split_families_roles(chs, x).values():
+            bt = {c_: b[trio[c_]] for c_ in 'Kuw'}
+            if bt['K'] == bt['u'] == bt['w']: continue
+            des = min('Kuw', key=lambda c_: (bt[c_], mu[trio[c_]]))
+            if len(Bs[des]) >= 2: continue
+            L = fam_digit_LB(chs, x, Bs['K'], Bs['u'], Bs['w'], dep['K'], dep['u'], dep['w'])
+            mass = {c_: b[trio[c_]] + wcode_set([z[0] for z in Bs[c_]]) for c_ in 'Kuw'}
+            def TP(top, c_):
+                zz, ss = trio[c_], trio[top]
+                return (eps[zz] + eps[ss] + (1 << (d1 + 2)) + gt_wB(list(side_set(zz, d1)), d1, beta[zz], m[zz])
+                        + gt_wB(list(Bs[top]), d1, beta[ss], m[ss]))
+            if des in pair:
+                z_ = [c_ for c_ in pair if c_ != des][0]; s_, zz, zt = trio[des], trio[z_], trio[single]
+                LP = eps[s_] + eps[zz] + (1 << (d2 + 2)) + gt_wB(list(Bs[z_]), d2, beta[zz], m[zz])
+                if m[zt] < d1: pl = 'P1'
+                elif m[zt] > d1: pl = 'P2'
+                elif m[s_] == m[zz] and d1 < m[s_] < d2: pl = 'P3'
+                elif m[zz] == d2: pl = 'P4'
+                else: pl = 'P5'
+                route = LP if (pl == 'P2' or (pl == 'P3' and single != 'K')) else TP(single, des)
+                check("(19b) case (d), designated cherry below: LB > the route's ceiling (%s)" % pl, L > route, (chs, x, pl))
+            else:
+                s_ = trio[des]; c1, c2 = pair
+                if m[s_] < d1: pl = 'Q1'
+                elif m[s_] > d1: pl = 'Q2'
+                elif m[trio[c1]] == m[trio[c2]] and d1 < m[trio[c1]] < d2: pl = 'Q3'
+                else: pl = 'Q4'
+                if pl == 'Q4': c_ = c1 if m[trio[c1]] == d2 else c2
+                else: c_ = min(pair, key=lambda cc: mass[cc])
+                # the coupled bound on the larger class set at the upper node
+                zz = trio[c_]; lo = m[zz] if pl == 'Q3' else d1
+                path = sum(((1 << (t + 1)) - 1) if m[zz] == t - 1 else (1 << t) for t in range(lo + 1, d2 + 1)) if pl != 'Q4' else 0
+                big = gt_wB(list(side_set(zz, d1)), d1, beta[zz], m[zz]); own = gt_wB(list(Bs[c_]), d2, beta[zz], m[zz])
+                check("(19c) union bound: w_f(class set at N1) <= w_f(B_c) + sum of f_t on the path (%s)" % pl, big <= own + path)
+                check("(19c) case (d), designated cherry on top: LB > TP(s, c) (%s)" % pl, L > TP(single, c_), (chs, x, pl))
+        # (19d) H = 4: Leibniz bound > the pair family of the two smallest chords
+        for four in itertools.combinations(chs, 4):
+            s_ = min(four, key=lambda z: (b[z], mu[z])); c_ = min([z for z in four if z != s_], key=lambda z: (b[z], mu[z]))
+            dd = v2(s_[0] - c_[0])
+            P_ = eps[s_] + eps[c_] + (1 << (dd + 2)) + gt_wB(list(side_set_all(chs, x, s_, dd)), dd, beta[s_], m[s_]) \
+                + gt_wB(list(side_set_all(chs, x, c_, dd)), dd, beta[c_], m[c_])
+            check("(19d) H=4 type: Leibniz bound > pair family of the two smallest chords", lb4([b[z] for z in four], [mu[z] for z in four], [0, 1, 2, 3]) > P_)
+
+def side_set_all(chs, x, c_, d):
+    b_ = chord(*c_); mu_ = chord(x, c_[0])
+    return tuple(sorted(z for z in chs if chord(*z) == b_ and chord(x, z[0]) == mu_ and (z[0] - c_[0]) % (1 << (d + 1)) == 0))
+
 if __name__ == "__main__":
     t0 = time.time()
     rnd = random.Random(20261012)
@@ -1261,5 +1341,6 @@ if __name__ == "__main__":
     part13_16(random.Random(20261016))
     part17(random.Random(20261017))
     part18(random.Random(20261018))
+    part19(random.Random(20261019))
     for key in sorted(COUNT): print("%-100s %7d" % (key, COUNT[key]))
     print("ALL ASSERTS PASSED  %.0f s" % (time.time() - t0))
