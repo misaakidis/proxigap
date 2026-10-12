@@ -101,7 +101,32 @@ Claims.
       [T] First order: v(u0 + h0/h1) = 56 on both the deepest lift (excess 112) and a top-level lift (48) of the seven-point octagon pair, and
       r1 + h0/h1 has order >= 56 too (next Newton term h2 r1^2/h1: -24 + 64 + 16).  So the closed-form ratio h0/h1 (h0 = -(2 - eta^2)^2 G_(N-2))
       agrees with u0 only to 56 on every lift and cannot see the excess; r1 to depth excess + 16 needs every order of P.
-Runtime: about 45 s (42 s at load about 1).  The prize is not proved.
+  (17) The resonance route (u0 driving, r1 natural frequency, excess = v(u0 - r1) - 16 the small divisor); no product formula used.
+      [P] Frequency pulling.  r1 = A + g(r1), A = -h0/h1, g(u) = sum_(j>=2) B_j u^j, B_j = -h_j/h1, so by Lagrange inversion
+      r1 = sum over (m_2..m_8) c(m) A^(M-k+1) prod B_j^(m_j), M = sum j m_j, k = sum m_j, c(m) = M! / ((M-k+1)! prod m_j!) (Catalan for h2 alone).
+      With d_j = v(u^j h_j) - floor from (12) a term has depth 32 + sum m_j (d_j - 16) + n v2(c(m)).  Seven-point octagon pair: h0/h1 at 32;
+      h2 at 56; h3 at 88; h2^3 at 104 (c = 5); h4 and h2 h3 at 112; then 136 (h2^2 h3), 144 (h3^2, and h2^2 whose Catalan 2 pushes it from 80
+      to 144), ...  Even Lagrange coefficients cost a full turn: 2-adic Lucas parity enters the pulling series.
+      [T] Each depth class of the series decides one flag step.  v(u0 - partial sum) on one lift of each flag level, adding the terms in order
+      h0/h1, h2, h3, h2^3, h4, h2h3:
+        excess  48: 56, 64, 64, 64, 64, 64       excess  80: 56, 88, 96, 96, 96, 96       excess 96: 56, 88, 104, 112, 124, 112
+        excess 104: 56, 88, 104, 128, 112, 120   excess 112: 56, 88, 104, 120, 112, 128.
+      After the terms through depth 112 the agreement is exactly excess + 16 on every level (the next term is at 136).  The h2 term splits
+      48 from the rest, h3 splits 80, h2^3 splits 96, the depth-112 pair {h4, h2 h3} (taken together) splits 104 from 112: the flag levels
+      are D + 8 for the series depths D = 56, 88, 104, 112 [T, seven points].  At V_max u0 - s_(<=112) sits at 128, below the next term
+      (136): resonance would need u0 to keep matching every further term of the series.
+      [P] Unitary symmetry.  kappa(c_-e) = c_e (16) makes F conjugate-reciprocal: its roots are closed under w -> 1/kappa(w), and that map
+      preserves the valuation of u = w - 1; r1 is the unique root of valuation n/2, so 1 + r1 = 1/kappa(1 + r1): the natural frequency lies on
+      the norm-one torus of K/K^kappa, like an eigenvalue of a unitary operator.  [C]/open: no operator with characteristic polynomial P was
+      found (not searched beyond this symmetry).
+      [P] Commensurability is the same small divisor.  1 + r1 = w0(1 + delta) with v(delta) = v(r1 - u0) = excess + 16; distinct roots of unity
+      differ by valuation <= n, so for excess > 48 w0 is the unique root of unity within n of 1 + r1, and each squaring adds n while
+      v > n: v((1 + r1)^(2n) - 1) = excess + 16 + n log2(2n).  1 + r1 is near a root of unity only through u0.
+      [T] Resonance curve over the lifts (seven points): v(u0(L) - r1(L)) = 64, 96, 112, 120, 128 on 64, 32, 16, 8, 8 lifts; u0(L) takes two
+      values (the pair's orientation), r1(L) moves with the other bits, each bit of the flag pulling r1 one series class closer.
+      [P]/[D] Damping.  v(G) = v(P'(r1)) + v(u0 - r1) with v(P'(r1)) = v(h_8) + 24 fixed by the class set: the "width" (spacing of r1 from the
+      other roots, all at valuation <= 8) sets the response scale and gives no bound on v(u0 - r1); Krasner's lemma imposes nothing here.
+Runtime: about 50 s (42 s at load about 1).  The prize is not proved.
 """
 import itertools
 import random
@@ -620,6 +645,75 @@ def part16():
     print(f"(16) sigma, tau, kappa fix u0 and r1 (G sigma-odd); first order h0/h1 meets u0 only at 56 on every lift [{time.time() - t:.0f} s]")
 
 
+def part17(F7):
+    t = time.time()
+    from math import factorial as fa, prod
+    d = {2: 40, 3: 72, 4: 96, 5: 140, 6: 164, 7: 196, 8: 216}
+    tab = {}
+    for ms in itertools.product(range(5), range(3), range(2), range(2)):
+        m = {j: x for j, x in zip((2, 3, 4, 5), ms) if x}
+        if not m:
+            continue
+        M = sum(j * x for j, x in m.items())
+        k = sum(m.values())
+        c = fa(M) // (fa(M - k + 1) * prod(fa(x) for x in m.values()))
+        tab[tuple(sorted(m.items()))] = 32 + sum(x * (d[j] - 16) for j, x in m.items()) + 64 * v2(c)
+    assert tab[((2, 1),)] == 56 and tab[((3, 1),)] == 88 and tab[((2, 3),)] == 104
+    assert tab[((4, 1),)] == tab[((2, 1), (3, 1))] == 112 and tab[((2, 2),)] == 144
+    assert min(v for key, v in tab.items() if key not in (((2, 1),), ((3, 1),), ((2, 3),), ((4, 1),), ((2, 1), (3, 1)))) == 136
+    n = 64
+    C = F7.C
+
+    def pw(a, k):
+        r = C.mono(0)
+        for _ in range(k):
+            r = C.mul(r, a)
+        return r
+    terms = [{}, {2: 1}, {3: 1}, {2: 3}, {4: 1}, {2: 1, 3: 1}]
+    expect = {48: [56, 64, 64, 64, 64, 64], 80: [56, 88, 96, 96, 96, 96], 96: [56, 88, 104, 112, 124, 112],
+              104: [56, 88, 104, 128, 112, 120], 112: [56, 88, 104, 120, 112, 128]}
+    seen = set()
+    for L in range(64):
+        ex = F7.ex[L]
+        if ex in seen:
+            continue
+        seen.add(ex)
+        ks = lifted(SEVEN, L, n)
+        tot = {e: [0] * n for e in range(-4, 5)}
+        for m in range(2 * n):
+            k2 = list(ks)
+            k2[5] = (ks[0] + n + m) % (2 * n)
+            F = C.G(k2)
+            for e in tot:
+                tot[e] = C.add(tot[e], C.mul(F, C.mono(-m * e)))
+        c = {e: [x // (2 * n) for x in tot[e]] for e in tot}
+        h = []
+        for jj in range(5):
+            x = [0] * n
+            for e in c:
+                x = C.add(x, C.scal(comb(e + 4, jj), c[e]))
+            h.append(x)
+        u0 = C.sub(C.mono((ks[5] - ks[0] - n) % (2 * n)), C.mono(0))
+        D = 7
+        acc = C.mul(u0, pw(h[1], D))
+        out = []
+        for m in terms:
+            M = sum(j * x for j, x in m.items())
+            k = sum(m.values())
+            coef = fa(M) // (fa(M - k + 1) * prod(fa(x) for x in m.values())) if m else 1
+            tt = C.scal(coef * (-1) ** (M + 1), pw(h[0], M - k + 1))
+            for j, x in m.items():
+                tt = C.mul(tt, pw(h[j], x))
+            acc = C.sub(acc, C.mul(tt, pw(h[1], D - (M + 1))))
+            out.append(C.val(acc) - D * C.val(h[1]))
+        assert out == expect[ex] and out[-1] == ex + 16, (ex, out)
+    assert seen == set(expect)
+    cnt = {e: sum(1 for L in F7.ex if F7.ex[L] == e) for e in expect}
+    assert cnt == {48: 64, 80: 32, 96: 16, 104: 8, 112: 8}
+    print(f"(17) Lagrange pulling series: one series depth class per flag step (56, 88, 104, 112 -> levels 64 ... 120), "
+          f"agreement excess + 16 [{time.time() - t:.0f} s]")
+
+
 if __name__ == "__main__":
     t0 = time.time()
     F7, F11 = part1_2_3()
@@ -632,4 +726,5 @@ if __name__ == "__main__":
     part14()
     part15(F7)
     part16()
+    part17(F7)
     print(f"all claims hold [{time.time() - t0:.0f} s].  The prize is not proved.")

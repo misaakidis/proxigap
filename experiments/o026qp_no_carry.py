@@ -44,6 +44,27 @@ Claims.
           below 9n/4, which the uniform law gives for the model (<= 2n - 36).  So (C_lin) with Theorem A gives (C),
           v(S1) = floor + 4 (ord_T sigma5 - e_min) for every configuration, and then the true skeleton is <= 2n - 36: the skeleton half
           of CORE2's linear birth bound.
+
+Claims added for (C_lin) (Kummer note section 27.9, continued).
+  (7) [P] The Witt split.  With T = x + 1/x - 2 (v(T) = 2), Box_k = sum_{|i| <= (k-1)/2} x^i (a unit, Box_k(1) = k) and z_k = Box_k^2:
+          eta_k = 2 + T Box_k^2 exactly in Z[zeta_2n], so Vand(eta_B) = T^10 Vand(z_B) = T^10 A_B P_B with A_B = Vand(Box_B) and
+          P_B = prod_{a<b in B}(Box_a + Box_b).  Since P_B = A_B + 2 D_B (each chord: Box_a + Box_b = (Box_a - Box_b) + 2 Box_b),
+              S1 = T^10 (sigma^2 + 2 W),   sigma = sum_B A_B,   W = W_sign - e2(A),   W_sign = sum_B A_B D_B,   e2(A) = sum_{B<B'} A_B A_B'.
+          sigma^2 is the characteristic-2 model (Frobenius); 2W is the whole carry layer.  Hence (C) holds as soon as v(sigma^2) is carry-free
+          and  v(W) > v(sigma^2) - n.  Checked exactly on three rows.
+  (8) [P] The two carry sources.  (a) Collisions: e2(A) = (sigma^2 - sum_B A_B^2)/2 and, by Cauchy-Binet, sum_B A_B^2 = det H with
+          H_cd = sum_b Box_b^(c+d) (a Hankel determinant of power sums; sigma is the de Bruijn Pfaffian).  These are the equal-sign tied
+          pairs.  (b) Sign carries inside chords: W_sign = sum_{a<b} Box_b Q_ab / (Box_a - Box_b) + 2 (...), Q_ab = sum_{B > {a,b}} A_B^2,
+          i.e. modulo 2 a sum over point pairs of the pair-restricted committee squares divided by the pair's chord.  Checked exactly.
+  (9) [T] Census (scratch wcensus.py: all 320 configurations with N >= 7 of the level-64 census of claim (4)):
+          v(S1/T^10) = 2 v(sigma) on all 320 (the model leads);  v(e2) >= v(sigma^2) on all 320 (the collision carries, the Klein-paired
+          equal-sign pairs, lie a full turn below the window, so they never bind);  the Witt margin n + v(W) - v(sigma^2) is >= 20 on all
+          320, and v(W) = v(W_sign) < v(e2) on 294.  So the binding carry of (C) is the sign carry (b), not a collision.
+ (10) [C] (C_sign): v(W_sign) > v(sigma^2) - n for every configuration, with margin n/4 + 8 beyond 3n/4 in class order.  Together with
+          (9)'s v(e2) >= v(sigma^2) (also [C] in general) and a carry-free sigma, this is (C_lin) and gives (C).
+ (11) [P] The square lever does not transfer as "unit squares are 1 mod 8": Z[zeta_2n] is ramified and (1 + pi)^2 - 1 has valuation 2.
+          What survives is (8a): the square part sum_B A_B^2 = det H differs from sigma^2 only by the collisions 2 e2, which (9) finds deep;
+          the non-square part of S1 is W_sign.
 Runtime: about 20 s.  The prize is not proved.
 """
 import itertools
@@ -176,6 +197,109 @@ ROWS128 = [  # (class set j, lifted ks) at level 128, skeletons 104..208 (scratc
     (None, [129, 5, 9, 13, 145, 25, 29, 33, 165, 41, 173, 49, 185, 61, 193, 69, 201, 205, 81, 89, 225, 229, 105, 237, 241, 249, 253]),
 ]
 
+# ---- claims (7)-(11): the Witt split ----
+def box(C, k):
+    r = [0] * C.n
+    h = (k - 1) // 2
+    for i in range(-h, h + 1):
+        r = C.add(r, C.mono(i))
+    return r
+
+
+def vand_sum(C, pts):
+    pw = [[C.mono(0)] for _ in pts]
+    for i, q in enumerate(pts):
+        for c in range(4):
+            pw[i].append(C.mul(pw[i][-1], q))
+    F = {0: C.mono(0)}
+    for i in range(len(pts)):
+        G = dict(F)
+        for S, val in F.items():
+            for c in range(5):
+                if S >> c & 1:
+                    continue
+                sign = -1 if bin(S >> (c + 1)).count("1") % 2 else 1
+                T = S | 1 << c
+                q = C.scal(sign, C.mul(val, pw[i][c]))
+                G[T] = C.add(G[T], q) if T in G else q
+        F = G
+    return F[31]
+
+
+def half(a):
+    assert all(c % 2 == 0 for c in a)
+    return [c // 2 for c in a]
+
+
+def witt(n, ks, pair_form):
+    C = cyc(n)
+    Bx = [box(C, k) for k in ks]
+    T = C.add(C.add(C.mono(1), C.mono(-1)), C.scal(-2, C.mono(0)))
+    for k, b in zip(ks, Bx):
+        assert C.add(C.mono(k), C.mono(-k)) == C.add(C.scal(2, C.mono(0)), C.mul(T, C.mul(b, b)))
+    sig = vand_sum(C, Bx)
+    Z = vand_sum(C, [C.mul(b, b) for b in Bx])
+    T10 = C.mono(0)
+    for _ in range(10):
+        T10 = C.mul(T10, T)
+    assert C.mul(T10, Z) == S1_zeta(n, ks)
+    W = half(C.sub(Z, C.mul(sig, sig)))
+    sA, sA2, sAD = [0] * n, [0] * n, [0] * n
+    for Bs in itertools.combinations(range(len(ks)), 5):
+        a, q = C.mono(0), C.mono(0)
+        for i, j in itertools.combinations(Bs, 2):
+            a, q = C.mul(a, C.sub(Bx[i], Bx[j])), C.mul(q, C.add(Bx[i], Bx[j]))
+        sA, sA2, sAD = C.add(sA, a), C.add(sA2, C.mul(a, a)), C.add(sAD, C.mul(a, half(C.sub(q, a))))
+    assert sA == sig
+    # Cauchy-Binet: sum_B A_B^2 = det of the Hankel matrix of power sums
+    p = [[0] * n for _ in range(9)]
+    for b in Bx:
+        t = C.mono(0)
+        for e in range(9):
+            p[e] = C.add(p[e], t)
+            t = C.mul(t, b)
+    H = [0] * n
+    for perm in itertools.permutations(range(5)):
+        sg = (-1) ** sum(1 for x in range(5) for y in range(x + 1, 5) if perm[x] > perm[y])
+        t = C.mono(0)
+        for c in range(5):
+            t = C.mul(t, p[c + perm[c]])
+        H = C.add(H, C.scal(sg, t))
+    assert H == sA2
+    e2 = half(C.sub(C.mul(sig, sig), sA2))
+    assert C.sub(sAD, e2) == W
+    if pair_form:
+        N = len(ks)
+        tot = [0] * n
+        for a_, b_ in itertools.combinations(range(N), 2):
+            rest = [c for c in range(N) if c not in (a_, b_)]
+            R = [0] * n
+            for Cs in itertools.combinations(rest, 3):
+                t = C.mono(0)
+                for i, j in itertools.combinations(Cs, 2):
+                    t = C.mul(t, C.sub(Bx[i], Bx[j]))
+                for c in Cs:
+                    t = C.mul(t, C.mul(C.sub(Bx[a_], Bx[c]), C.sub(Bx[b_], Bx[c])))
+                R = C.add(R, C.mul(t, t))
+            tot = C.add(tot, C.mul(C.mul(Bx[b_], C.sub(Bx[a_], Bx[b_])), R))
+        assert all(c % 2 == 0 for c in C.sub(sAD, tot))
+    v = lambda a: C.val(a) if any(a) else 10 ** 6
+    return dict(vZ=v(Z), vsig=v(sig), vW=v(W), ve2=v(e2), vAD=v(sAD))
+
+
+def witt_claims(t0):
+    C = cyc(64)
+    assert C.val(C.sub(C.mono(2), C.mono(0))) == 2  # (1 + pi)^2 - 1 = x^2 - 1: a unit square need not be 1 mod 8 here (claim 11)
+    for ks, pf, wm in (([1, 9, 17, 49, 69, 97, 101], True, 20), ([1, 5, 17, 21, 25, 33, 37, 49, 53], True, 24),
+                       ([65, 5, 73, 13, 17, 85, 25, 37, 113, 117, 57], False, 20)):
+        ks = sorted(ks, key=lambda k: k % 64)
+        d = witt(64, ks, pf)
+        assert d["vZ"] == 2 * d["vsig"] and d["ve2"] >= 2 * d["vsig"] and d["vW"] == d["vAD"] < d["ve2"]
+        assert 64 + d["vW"] - 2 * d["vsig"] == wm, (ks, d)
+    print(f"(7)-(11) Witt split S1 = T^10 (sigma^2 + 2W) exact; Cauchy-Binet; pair form mod 2; sigma^2 leads, collisions deep, "
+          f"sign carries bind with Witt margins 20 / 24 / 20 [{time.time() - t0:.0f} s]")
+
+
 if __name__ == "__main__":
     t0 = time.time()
 
@@ -259,4 +383,5 @@ if __name__ == "__main__":
         mus.append((sk, mu))
     assert min(m for s, m in mus) == 40 and max(s for s, m in mus) == 208 and sum(1 for s, m in mus if s >= n) >= 8
     print(f"(4)-(5) level 128 rows: (skeleton, margin) {mus}; three orders agree [{time.time() - t0:.0f} s]")
+    witt_claims(t0)
     print("all claims pass.  The prize is not proved.")

@@ -63,12 +63,27 @@ Claims.
       linearly twisted Gauss sum has constant modulus, not a staircase.  [P] given the flag law of (4): steps <= N - 1, since the all-ones
       lift (x -> -x on every point) fixes G (G is even, framework section 67); [T] the stabiliser of the excess has dimension 3 and 1, the
       dimension of the deepest flag set, so steps = N - dim(stabiliser) there.
+  (11) The five-point units on the two channels.  lambda_S := T_S / Vand(eta_S), T_S = G_5(S) prod_(k not in S) w_k (framework section 58).
+      (a) [P] G, every T_S and every Vand(eta_S) lie in L+: real (eta and i xi are real), even (G is even, section 67; W_S has N - 5, an
+          even number, of factors w_k, each conjugation-odd and sigma-odd).  So lambda_S in L+, and the channel lemma (8a) applies to G.
+      (b) [P] given the five-point lemma (v(G_5) = n + 20 + E): v(lambda_S) = 4N + n - 20 = 0 mod 8, so lambda_S leads on the even line, its
+          sigma-odd part o_S lies >= 4 deeper (4 mod 8), and two units differ on the even line by >= 8 (residue field F2, F-valuations step
+          by 8).  So lambda_S = c + eps_S + o_S, c the even part of one unit: uniform to a byte on the even line, a half-byte twist on the
+          odd line.  This is the hypothesis "w_S = c (1 + sigma-odd correction of order >= 4)", up to even corrections of order >= 8.
+      (c) Hence G = -(c S1 + X_even + X_odd) + rem, X_even = sum eps_S Vand_S, X_odd = sum o_S Vand_S, and the excess identity reads
+          u = v(S1 + (X_even + X_odd)/c) - v(S1) (rem is one turn below the floor).  [P] u >= 0 <=> the corrections are no shallower than
+          c S1; on an aligned skeleton u = 0 <=> their twisted channel is deeper than c B(S1) (by (8a) the even channel cannot cancel B).
+  (12) [T] Where the corrections sit.  X_even lies >= 8 (in fact 28 to 40) below c S1: the even-line deviations cancel with S1 and more.
+      X_odd lies >= 4 below c S1 on every aligned skeleton (exactly 4 on 477 of 477 random sets at 32 and 150 of 167 at 64, else 12, 16,
+      20), so it cannot touch c B(S1): u = 0.  On a half-byte skeleton X_odd sits at the depth of c S1 and [P] (section 66: G never leads on the even
+      line) its even part cancels c A(S1) exactly; the twisted half-byte of the units is what builds u.  Named: (1,9,17,49,69,97,101),
+      skeleton 44, u 68.  Open: a proof that X_odd and X_even inherit S1's cancellation (the lower squeeze u >= 0).
 Scratch runs (jetL; not repeated here): cubeorb.py (level 64, one class set per Galois orbit k -> a k, a = 1 mod 4, every lift: N = 11, 273
 orbits, maximum 184, two orbits above 112; N = 13, 35 orbits, maximum 176, one orbit above 112; no vanishing; the alignment law on every
 orbit and lift), cubes.py (near-cubes: at 64 every orbit with every lift for N = 7, 9; at 128 N = 7 (81 orbits, every lift), 9 (243), 15 (31),
 17 (31), 31 (1) on sampled lifts), umeasure.py / umeasure128.py (all odd-N shapes at 64, all nine- and eleven-point shapes and the 232 shapes
 with B >= 212 at 128, sampled), dlib.py (affine descent over the lift cube using claim 4: reproduces 112 / 184 / 176 at 64 and finds 344 at 128).
-Runtime: about 60 s.  The prize is not proved.
+Runtime: about 80 s.  The prize is not proved.
 """
 import itertools
 import random
@@ -450,4 +465,111 @@ if __name__ == "__main__":
             nz += sum((-1) ** bin(m).count("1") * Ex[L ^ (a if m & 1 else 0) ^ (b if m & 2 else 0) ^ (c if m & 4 else 0)] for m in range(8)) != 0
         assert nz > 150, nz
     print(f"(10) [X] not a quadratic form: byte-bit degree 4 and 10 = number of steps; stabiliser dims 3 and 1, all-ones lift inside [{time.time() - t0:.0f} s]")
+
+    # ---- (11)-(12): the five-point units on the two channels, and where they put the excess ----
+    from fractions import Fraction
+    from math import gcd
+
+    def qsolve(n, a, b):
+        """y with a * y = b in Q[x]/(x^n + 1), exact"""
+        cols = [cyc(n).mul(a, cyc(n).mono(j)) for j in range(n)]
+        A = [[Fraction(cols[j][i]) for j in range(n)] + [Fraction(b[i])] for i in range(n)]
+        for c in range(n):
+            p = next(r for r in range(c, n) if A[r][c] != 0)
+            A[c], A[p] = A[p], A[c]
+            A[c] = [x / A[c][c] for x in A[c]]
+            for r in range(n):
+                if r != c and A[r][c] != 0:
+                    f = A[r][c]
+                    A[r] = [x - f * y for x, y in zip(A[r], A[c])]
+        return [A[i][n] for i in range(n)]
+
+    def qval(n, y):
+        d = 1
+        for q in y:
+            d = d * q.denominator // gcd(d, q.denominator)
+        vz = cyc(n).val([int(q * d) for q in y])
+        return None if vz is None else vz - n * v2(d) if d > 1 else vz
+
+    def qmul(n, a, b):
+        r = [Fraction(0)] * n
+        for i, x in enumerate(a):
+            if x:
+                r = [p + x * q for p, q in zip(r, cyc(n).mul(cyc(n).mono(i), b))]
+        return r
+
+    def units(n, ks):
+        """lambda_S = T_S / Vand(eta_S) with T_S = G_5(S) prod_(k not in S) w_k, w_k = x_k^-2 - x_k^2 (framework section 58)"""
+        C = cyc(n)
+        out = []
+        for idx in itertools.combinations(range(len(ks)), 5):
+            S = [ks[i] for i in idx]
+            T = C.G(S)
+            for k in ks:
+                if k not in S:
+                    T = C.mul(T, C.sub(C.mono(-2 * k), C.mono(2 * k)))
+            V = C.mono(0)
+            eta = [C.add(C.mono(k), C.mono(-k)) for k in S]
+            for i, j in itertools.combinations(range(5), 2):
+                V = C.mul(V, C.sub(eta[j], eta[i]))
+            out.append((T, V, qsolve(n, V, T)))
+        return out
+
+    def fix(n, el, a):
+        return galois(n, el, a) == el
+
+    rnd = random.Random(11)
+    tests = [(32, [1 + 4 * j + 32 * rnd.randrange(2) for j in sorted(rnd.sample(range(8), 7))]) for _ in range(6)]
+    tests += [(64, [9, 21, 25, 41, 45, 53, 57]), (64, [1, 9, 17, 49, 69, 97, 101])]
+    rows = []
+    for n, ks in tests:
+        C = cyc(n)
+        N = len(ks)
+        G = C.G(ks)
+        s = S1(n, ks)
+        E = emin(n, ks)
+        UU = units(n, ks)
+        h = Fraction(1, 2)
+        # (11a) [P] G, every T_S and every Vand lie in L+ (real: eta and i xi are real; even: G is even, section 67; W_S has N - 5 factors)
+        assert fix(n, G, -1) and fix(n, G, 1 + n)
+        for T, V, lam in UU:
+            assert fix(n, T, -1) and fix(n, T, 1 + n) and fix(n, V, -1) and fix(n, V, 1 + n)
+        # (11b) [P] given the five-point lemma: v(lambda_S) = 4N + n - 20 = 0 mod 8, so lambda_S leads on the even line; its odd part is
+        # >= 4 deeper (4 mod 8), and two units differ on the even line by >= 8 (F2 residue field, F-valuations step by 8).
+        parts = []
+        for T, V, lam in UU:
+            sl = galois(n, lam, 1 + n // 2)
+            ev, od = [h * (a + b) for a, b in zip(lam, sl)], [h * (a - b) for a, b in zip(lam, sl)]
+            parts.append((ev, od, V))
+        c = parts[0][0]
+        vc = qval(n, c)
+        assert vc == 4 * N + n - 20 and vc % 8 == 0
+        Xe, Xo = [Fraction(0)] * n, [Fraction(0)] * n
+        for ev, od, V in parts:
+            de = [a - b for a, b in zip(ev, c)]
+            if any(de):
+                assert qval(n, de) >= vc + 8 and (qval(n, de) - vc) % 8 == 0
+            assert qval(n, od) >= vc + 4 and (qval(n, od) - vc) % 8 == 4
+            Xe = [p + q for p, q in zip(Xe, qmul(n, de, V))]
+            Xo = [p + q for p, q in zip(Xo, qmul(n, od, V))]
+        # committee expansion: G = -sum_S T_S + (remainder beyond one turn below the floor)
+        Ts = [0] * n
+        for T, V, lam in UU:
+            Ts = C.add(Ts, T)
+        assert C.val(C.add(G, Ts)) >= 4 * N + n + E + n + 16
+        vS = C.val(s)
+        sk, u = vS - 20 - E, C.val(G) - (4 * N + n + E) - (vS - 20 - E)
+        rel_e, rel_o = qval(n, Xe) - vc - vS, qval(n, Xo) - vc - vS
+        assert rel_e >= 8                                                     # (12) [T] the even deviations cancel with S1, and more
+        if sk % 8 == 0:
+            assert u == 0 and rel_o >= 4                                      # (12) [T] aligned: the twisted units sit >= half a byte below c S1
+        else:
+            # (12) [P] by section 66: G cannot lead on the even line, so the even part of the twisted correction cancels c A(S1) exactly
+            sg = galois(n, s, 1 + n // 2)
+            cA = qmul(n, c, [h * (a + b) for a, b in zip(s, sg)])
+            assert rel_o == 0 and u > 0 and qval(n, [a + b for a, b in zip(cA, Xo)]) > qval(n, cA)
+        rows.append((n, sk, u, rel_e, rel_o))
+    assert sum(1 for r in rows if r[1] % 8 == 0) >= 7 and rows[-1][1:3] == (44, 68), rows
+    print(f"(11) units: lambda_S = c (1 + even byte + twisted half byte) on {len(rows)} sets; (12) twisted units >= +4 aligned, cancelling c A at 0 "
+          f"half-byte [{time.time() - t0:.0f} s]")
     print("all claims pass.  The prize is not proved.")

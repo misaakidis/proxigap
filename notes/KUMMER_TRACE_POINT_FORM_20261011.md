@@ -3572,6 +3572,55 @@ and `κ` is complex conjugation.
   depth `excess + 16` (up to 200) needs all nine coefficients of `P`.
 - `[D]` *Reading.* Excluding exact resonance needs arithmetic input about `r₁` beyond first order. Symmetry fixes `v(u₀ − r₁)` only modulo 4.
 
+**The five-point units on the two channels `[P]` / `[T]`** (harness `experiments/o026qn_bridge_excess.py`, claims 11–12).
+- *Picture.* Write each committee term as a unit times its Vandermonde, `T_S = λ_S·Vand(η_S)`. The units are uniform to a byte on the even line
+  and carry a half-byte twist on the odd line. So `G` is `c·S₁` plus two correction sums. On an aligned skeleton the corrections sit at least
+  half a byte below `c·S₁` and cannot touch its twisted leading digit, so `u = 0`. On a half-byte skeleton the twisted unit parts are forced to
+  cancel the even leading digit of `S₁`, and that cancellation is `u`.
+- `[P]` (11a) `G`, every `T_S` and every `Vand(η_S)` lie in `L⁺`: they are real, and even (`G` by framework §67; `T_S` because its spectator
+  weight has `N − 5` factors `w_k`, an even number, each odd under conjugation and under `σ`). So the channel lemma (8a) applies to the units.
+- `[P]` (11b), given the five-point lemma `v(G₅) = n + 20 + E`. `v(λ_S) = 4N + n − 20 ≡ 0 mod 8`, so `λ_S` leads on the even line and its `σ`-odd
+  part `o_S` lies at least 4 deeper. Leading coefficients lie in `F₂` and even-line valuations step by 8, so two units differ on the even line by
+  at least a byte. Hence `λ_S = c + ε_S + o_S`, with `v(ε_S) ≥ v(c) + 8` (even) and `v(o_S) ≥ v(c) + 4` (twisted).
+- `[P]` (11c) *Reduction.* `G = −(c·S₁ + X_even + X_odd) + rem`, with `X_even = Σ ε_S·Vand_S`, `X_odd = Σ o_S·Vand_S` and `rem` more than a turn
+  below the floor. Then `u ≥ 0` iff the corrections are no shallower than `c·S₁`; on an aligned skeleton `u = 0` iff their twisted channel lies
+  below `c·B(S₁)` (by (8a) the even channel cannot cancel `B`).
+- `[T]` (12) `X_even` sits 28 to 40 below `c·S₁` on the named sets (at least 8 everywhere checked): the even deviations cancel along with `S₁`.
+  `X_odd` sits at least 4 below `c·S₁` on every aligned skeleton (exactly 4 on 477 of 477 random sets at level 32 and on 150 of 167 at level 64,
+  otherwise 12, 16 or 20), so `u = 0` there. On every half-byte skeleton checked (29 at level 64, and the named set) `X_odd` sits at the depth of
+  `c·S₁`, and its even part cancels `c·A(S₁)` exactly; the cancellation is `[P]` (framework §66: `G` never leads on the even line), its depth `[T]`.
+  Named set `(1, 9, 17, 49, 69, 97, 101)`: skeleton 44, `u = 68`.
+- `[D]` *The squares-mod-8 lever does not reach this scale.* Every unit's leading digit is 1 in `F₂`, and a count of squares mod 8 shows only at
+  depth `3n`, not at the 4–8 ticks of the channels. The parity fact the alignment law uses is (8a) with §66.
+- *Open.* The lower squeeze `u ≥ 0`: a proof that `X_even` and `X_odd` inherit the cancellation of `S₁`. Uniform units alone do not give it,
+  since the skeleton reaches 72 while the unit deviations are only 4–8 deep. After the first flag step `u` is no longer read from `S₁`, so the
+  later steps, and (U_lin), live in the twisted sum `Σ o_S·Vand_S`.
+
+**The resonance route: the frequency-pulling series `[P]` / `[T]` / `[D]` / `[C]`** (harness `experiments/o026qo_lift_depth.py`, claim 17).
+*Dictionary.* `P(u) = Σ_{j≤8} h_j u^j` is the response function, `u₀ = w₀ − 1` the commensurate driving frequency, `r₁` the natural frequency,
+and `excess = v(u₀ − r₁) − 16` the small divisor. Nothing below uses Liouville, the product formula or norms.
+- `[P]` *Pulling series.* Write `r₁ = A + Σ_{j≥2} B_j r₁^j`, with `A = −h₀/h₁` and `B_j = −h_j/h₁`. Lagrange inversion gives
+  `r₁ = Σ_m c(m)·A^{M−k+1}·Π B_j^{m_j}`, with `M = Σ j·m_j`, `k = Σ m_j` and `c(m) = M!/((M − k + 1)!·Π m_j!)` (Catalan numbers for `h₂` alone).
+  A term sits at depth `32 + Σ m_j(d_j − 16) + n·v₂(c(m))`, with `d_j` from claim 12.
+- `[T]` *Depths on the seven-point octagon pair:* `h₀/h₁` at 32, `h₂` at 56, `h₃` at 88, `h₂³` (coefficient 5) at 104, `h₄` and `h₂h₃` at 112, the
+  rest at 136 and deeper. An even Lagrange coefficient costs a full turn: `h₂²` would sit at 80, but its Catalan coefficient 2 moves it to 144.
+- `[T]` *Each depth class of the series decides one flag step.* Adding terms in depth order, the agreement `v(u₀ − partial sum)` stops at
+  `excess + 16` on every flag level. `h₂` splits excess 48 from the rest, `h₃` splits 80, `h₂³` splits 96, and the pair `{h₄, h₂h₃}` splits 104
+  from 112. The flag levels `v(u₀ − r₁) = 64, 96, 112, 120` are `D + 8` for the series depths `D = 56, 88, 104, 112`. At the deepest level `u₀`
+  minus the partial sum through 112 sits at 128, shallower than the next term at 136, so the series fixes `v(u₀ − r₁) = 128` there; resonance would need `u₀` to match every later term too.
+- `[T]` *Resonance curve over the lifts* (seven points, all 128 lifts). `v(u₀ − r₁) = 64, 96, 112, 120, 128` on 64, 32, 16, 8, 8 lifts. `u₀`
+  takes only two values (the pair's orientation); `r₁` moves with the other bits. The flag is an approach to resonance, one series class per step.
+- `[P]` *Unitarity.* `κ(c_{−e}) = c_e` (claim 16) makes the roots of `P` closed under `w ↦ 1/κ(w)` on `1 + u`, which preserves `v(w − 1)`.
+  `r₁` is the only root of valuation `n/2`, so `1 + r₁ = 1/κ(1 + r₁)`: the natural frequency lies on the norm-one torus, like an eigenvalue of a
+  unitary operator. No operator with characteristic polynomial `P` was found.
+- `[P]` *Commensurability adds nothing.* `1 + r₁ = w₀(1 + δ)` with `v(δ) = excess + 16`. Distinct roots of unity differ at valuation at most `n`,
+  so for excess above 48, `w₀` is the only root of unity within `n` of `1 + r₁`, and `v((1 + r₁)^{2n} − 1) = excess + 16 + n·log₂(2n)`.
+- `[P]` / `[D]` *Damping adds nothing.* `v(G) = v(P′(r₁)) + v(u₀ − r₁)` with `v(P′(r₁)) = v(h₈) + 24` fixed by the class set. The spacing of `r₁` from
+  the other roots (all of valuation at most 8) sets the response scale but bounds nothing; Krasner's lemma imposes no constraint here.
+- `[C]` *What would close it.* Exact resonance `r₁ = u₀` is excluded as soon as `u₀` fails one term of the pulling series. A lemma that the lift
+  bits match at most one series class per flag step, so at most `N − 1` classes, would bound `v(u₀ − r₁)` by the depth of the `N`-th class. This
+  is the step bound (S) in series form. Checked on the seven-point set only; the eleven-point set (agreement up to 200) was not run.
+
 **What remains, in CORE2's terms.**
 - CORE2 (framework §§166, 178) needs `G ≠ 0` and a seed birth bound `B(n)` linear in `n`. The data give `B(64) = 184` and `B(128) ≥ 344`.
 - Skeleton half: `[P]` wherever the uniform law is proved (`≤ 2n − 36`). It transfers to the true skeleton below `3n/4` `[P]`, and above `3n/4` by
@@ -3615,6 +3664,37 @@ and `κ` is complex conjugation.
 
 **What remains.** (C_lin) is the mod-4 digit of the least-family count: the least families must pair up modulo 4 just above the floor. This is
 (iii) of link (C), "equal-sign carries cancel in pairs". The odd-count theory decides the count mod 2. The prize is not proved.
+
+**(C_lin): the Witt split, and which carry binds `[P]` / `[T]` / `[C]` / `[X]`** (harness `experiments/o026qp_no_carry.py`, claims 7–11; about 20 s).
+- *Picture.* Every cosine point is `2` plus `T` times a square, `η_k = 2 + T·Box_k²`, with `T = x + 1/x − 2` and `Box_k = Σ_{|i|≤(k−1)/2} x^i`, exactly
+  in `Z[ζ_{2n}]`. So each committee term is `T^{10}·Vand(Box_B)·Π_{a<b}(Box_a + Box_b)`. In characteristic 2 the two factors coincide, which is
+  why the model is a square. In characteristic 0 they differ by one carry per chord, `Box_a + Box_b = (Box_a − Box_b) + 2Box_b`, and squaring the
+  sum adds a second source, the collisions.
+- `[P]` *The Witt split* (claim 7). `S₁ = T^{10}(σ² + 2W)`, with `σ = Σ_B A_B`, `A_B = Vand(Box_B)`, `W = W_sign − e₂(A)` and
+  `W_sign = Σ_B A_B D_B`, where `D_B = (Π(Box_a + Box_b) − A_B)/2`. `σ²` is the characteristic-2 model and `2W` the whole carry layer. So (C) holds
+  once `σ²` is carry-free and `v(W) > v(σ²) − n`.
+- `[P]` *Two carry sources* (claim 8).
+  - *Collisions:* `e₂(A) = (σ² − Σ_B A_B²)/2`. By Cauchy–Binet `Σ_B A_B² = det H` with `H_{cd} = Σ_b Box_b^{c+d}`, a Hankel determinant of power
+    sums, while `σ` is the de Bruijn Pfaffian. These are the equal-sign tied pairs.
+  - *Sign carries:* modulo 2, `W_sign ≡ Σ_{a<b} Box_b·Q_ab/(Box_a − Box_b)`, where `Q_ab = Σ_{B⊇{a,b}} A_B²` is the pair-restricted sum of committee
+    squares.
+- `[T]` *Census* (all 320 configurations with `N ≥ 7` of the level-64 census; three named rows in the harness).
+  - `v(S₁/T^{10}) = 2v(σ)` on all 320: the model leads.
+  - `v(e₂) ≥ v(σ²)` on all 320: the collision carries lie a full turn below the window and never bind. "Equal-sign carries cancel in pairs"
+    therefore holds in a much stronger form than (C) needs.
+  - The Witt margin `n + v(W) − v(σ²)` is at least 20 on all 320, and `v(W) = v(W_sign) < v(e₂)` on 294 of them.
+  - On the named rows the binding level of `W_sign` is the eighth-turn chord level (`d = 2`) for `N = 9, 13`; for seven points levels 0 and 3 tie.
+- `[X]` *The reading of (C_lin) in "What remains" above.* The binding carry is not the equal-sign pairing of least families (the collisions,
+  which are deep) but the sign carry inside chords.
+- `[X]` *The Gram-square lever as stated.* "A 2-adic unit square is `≡ 1 mod 8`" holds in `Z₂` but not in the ramified ring: `(1 + π)² − 1` has
+  valuation 2. What transfers is the square structure: `det H` differs from `σ²` only by the deep collisions `2e₂`. The non-square part of `S₁` is
+  exactly `W_sign`, which a leading-unit argument on the Gram form does not control.
+- `[C]` **(C_sign).** For every configuration `v(W_sign) > v(σ²) − n`; beyond `3n/4`, in class order, with margin `n/4 + 8`. Together with
+  `v(e₂) ≥ v(σ²)` (also `[C]` in general; a Bugeaud–Han-type pairing, `det H ≡ Pf²` to one turn beyond `Pf²`, is the natural route) and a
+  carry-free `σ` ((T) for the half object, which covers skeletons below about `3n/2`), this is (C_lin), and so (C).
+- *What (C_sign) asks.* It is a statement about pair-restricted committee squares divided by their chord: the deepest chords must cancel among
+  pairs. A sufficient form is that the pair sums `σ_ab = Σ_{B⊇{a,b}} A_B` are at most `3n/8 − 2^d` shallower than `σ` when weighted by the chord
+  level `d`. The prize is not proved.
 
 **Status of addendum 4.**
 - *New `[P]`:*
