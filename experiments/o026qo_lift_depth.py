@@ -766,7 +766,31 @@ Claims.
       (Def = n/2, Sur = 0).  The smallest failure of "value pins the vertex" without odd attainment: nine points {1,5,9,13,17,25,37,41,45},
       Q's level-n/2 minimum 148 = lambda_B tied at (84, 2) and (116, 1) (32 roots at exactly 2/n), v(Q(zeta_n)) = 172, Sur = 24 (no kink).
       [C] (lambda') and (NR) under odd attainment; together they prove (DK).
-Runtime: about 130 s at load about 5 (claims 47-54 about 28 s).  The prize is not proved.
+  (55) [P] / [T] / [C] The characteristic-2 derivative lemma: (lambda') is a Pauli count over the broken pairs.  s = 3 seed birth at level
+      n, W := B_J/2 mod 2 in F2[x, 1/x], ord = order at x = 1.  For a set A of pairs let W^A be W with the pairs in A at their true
+      exponents and every other pair made coincident (k_b' := k_b).
+      [P] (a) Coincidence factorisation.  W(y_b' = y_b) = eta_b^4 W_(N-2): claim 37's identity G_N = +-(2 - eta_b^2)^2 G_(N-2) on X_b' = -X_b,
+      reduced mod 2 (where -X_b = X_b).  Hence W^() = prod eta_b^4 W_3 = 0, and with one pair a broken
+          W^(a) = prod_(b != a) eta_b^4 * Vand(y_(S_a)) R5(S_a),   S_a = {a, a', s1, s2, s3}   (claims 30a-b),
+      of order exactly  D*(a) = n/2 + 20 + 8(p - 1) + E_ss + 2 E_as(a):  ord eta_b = 2, ord R5 = 20, the pair chord y_a + y_a' has order
+      2^(v2(k_a' - k_a)) = n/2, and a, a' see each single at the same chord 2^(v2(k_s - k_a)) (a single is never = a mod n/2).
+      [P] (b) Moebius over the pairs.  Over F2, W = W^(all) = sum_A c_A with c_A = sum_(B subset A) W^B; c_() = 0, c_(a) = W^(a), and for
+      |A| >= 2, c_A = prod_(b not in A) eta_b^4 * (iterated difference of W_(3+2|A|) in each y_a' between y_a and its true value), so
+      c_A is divisible by prod_(a in A) (y_a' + y_a):  ord c_A >= |A| n/2 + 8(p - |A|).
+      [P] (c) Pauli count.  Each nonzero c_(a) has leading coefficient 1, so sum_a c_(a) has order D*_min when the least E_as is attained an
+      odd number of times and order > D*_min otherwise.  Hence, given (M2) ord c_A > D*_min for |A| >= 2:
+          odd attainment => lambda_B = D*_min;  even attainment => lambda_B > D*_min.
+      (M2) holds by (b) whenever n/2 > 28 + E_ss + 2 E_as(min) (then |A| n/2 + 8(p - |A|) > D*_min), so (lambda') is proved in that
+      regime.  [T] At 64, where the regime does not apply, (M2) holds on all 240 odd-attainment orbits (176 nine-point, 64 eleven-point;
+      scratch mixed.py) with margin >= 16 (16 on 64 orbits, 24 on 176), and lambda_B = D*_min on all of them; the harness re-checks the
+      factorisation, the orders, the Moebius sum and the dichotomy on three nine-point orbits.
+      [D] Why (M2) should hold: a committee meeting two pairs pays a second n/2 (a pair chord, an orbit difference, or a spectator
+      eta_b'^2 - eta_b^2 of order n + 4) and loses at most one chord (<= n/4) to the difference quotient.
+      [X] / [D] (NR) is not reachable this way.  Sur > 0 needs a point (lambda_Q - (n/2)k, 1 + k) of Q's polygon, a second-digit (mod 8)
+      condition, while (a) is a mod-2 identity: antipodal and coincident agree only mod 2, and at x = 1, where the polygon lives,
+      x^(n/2) = 1 + (n/2) T + ... is not -1.  With (lambda') and the derivative lemma, claim 54 gives Def = Sur, so (DK) is now
+      exactly (M2) + (NR) + the five-point derivative lemma.  [T] (NR) holds on every odd-attainment orbit (Sur = 0, claim 54).
+Runtime: about 130 s at load about 5 (claims 47-55 about 29 s).  The prize is not proved.
 """
 import itertools
 import random
@@ -3187,6 +3211,85 @@ def part54():
           f"v(G) = n + lambda_B; a kink pays exactly n/2 there; an even-attainment tie shows a surplus of 24 [{time.time() - t:.0f} s]")
 
 
+def _half2(ks):
+    """B_J/2 mod 2 as a set of exponents (F2 Laurent polynomial)."""
+    B = formal_G(ks).B
+    return frozenset(B.off + i for i, c in enumerate(B.a) if (int(c) // 2) % 2)
+
+
+def _ord2(P):
+    """order at x = 1 of an F2 Laurent polynomial given as an exponent set: least j with an odd count of e (shifted) having j subset of e."""
+    if not P:
+        return None
+    lo = min(P)
+    es = [e - lo for e in P]
+    j = 0
+    while sum(1 for e in es if e & j == j) % 2 == 0:
+        j += 1
+    return j
+
+
+def part55():
+    t = time.time()
+    n, m = 64, 32
+    def mul2(P, Q):
+        R = set()
+        for i in P:
+            for j in Q:
+                R ^= {i + j}
+        return frozenset(R)
+    cases = {(1, 5, 9, 13, 17, 21, 33, 37, 41): ((1, 0, 1, 0, 0, 0, 1, 0, 0), 1, 116),
+             (1, 5, 9, 13, 17, 21, 33, 41, 49): ((0, 0, 1, 0, 0, 1, 0, 0, 1), 1, 124),
+             (1, 5, 9, 13, 17, 21, 33, 37, 49): ((0, 0, 0, 1, 1, 1, 1, 1, 1), 0, 116)}
+    for S, (L, odd, Dmin) in cases.items():
+        ks = [c + n * b for c, b in zip(S, L)]
+        cls = [k % n for k in ks]
+        pairs = [(i, cls.index(c + m)) for i, c in enumerate(cls) if c < m and c + m in cls]
+        sing = [i for i in range(len(ks)) if not any(i in pr for pr in pairs)]
+        Ess = sum(2 ** v2(ks[a] - ks[b]) for a, b in itertools.combinations(sing, 2))
+        W = {}
+        for r in range(len(pairs) + 1):
+            for A in itertools.combinations(pairs, r):
+                kk = ks[:]
+                for a, a2 in pairs:
+                    if (a, a2) not in A:
+                        kk[a2] = ks[a]
+                W[A] = _half2(kk)
+        assert W[()] == frozenset()
+        Ds = []
+        for (a, a2) in pairs:
+            Eas = sum(2 ** v2(ks[s] - ks[a]) for s in sing)
+            D = m + 8 * (len(pairs) - 1) + 20 + Ess + 2 * Eas
+            Ds.append(D)
+            # (a) one pair broken: exact factorisation and exact order
+            rhs = _half2([ks[a], ks[a2]] + [ks[s] for s in sing])
+            for b, b2 in pairs:
+                if b != a:
+                    e = frozenset({ks[b], -ks[b]})
+                    rhs = mul2(mul2(rhs, mul2(e, e)), mul2(e, e))
+            assert W[((a, a2),)] == rhs and _ord2(rhs) == D
+        assert min(Ds) == Dmin and (Ds.count(Dmin) % 2) == odd
+        # (b) Moebius over F2: W(all) = sum_a W^a + sum_(|A| >= 2) c_A, and every c_A lies above |A| n/2 + 8(p - |A|)
+        full = W[tuple(pairs)]
+        tot = frozenset()
+        for r in range(1, len(pairs) + 1):
+            for A in itertools.combinations(pairs, r):
+                c = frozenset()
+                for rr in range(r + 1):
+                    for Bs in itertools.combinations(A, rr):
+                        c = c ^ W[Bs]
+                tot = tot ^ c
+                oc = _ord2(c)
+                assert oc is None or oc >= r * m + 8 * (len(pairs) - r)
+                if r >= 2:
+                    assert oc is None or oc > Dmin
+        assert tot == full
+        lam = _ord2(full)
+        assert (lam == Dmin) if odd else (lam > Dmin)
+    print(f"(55) char-2 derivative lemma: one broken pair = prod eta^4 Vand R5 of order D*(a) exactly; Moebius over the pairs; "
+          f"lambda_B = D*_min under odd attainment, deeper under even (nine-point checks) [{time.time() - t:.0f} s]")
+
+
 if __name__ == "__main__":
     t0 = time.time()
     F7, F11 = part1_2_3()
@@ -3237,4 +3340,5 @@ if __name__ == "__main__":
     part52()
     part53()
     part54()
+    part55()
     print(f"all claims hold [{time.time() - t0:.0f} s].  The prize is not proved.")

@@ -70,6 +70,12 @@ Claims.
               g_{2k-1} = tau_{2k+1} sigma_{2k-1} / (sigma_{2k+1} tau_{2k-1}),   g_{2k} = sigma_{2k+3} tau_{2k-1} / (sigma_{2k+1} tau_{2k+1}),
           and the 2-adic Stieltjes property of claim 12 [C] is a convexity statement about committee sums: growing committees by two
           costs strictly more depth each time ("thermodynamic stability" of the committee gas).
+  (14) [T] Fold-time law for the R2 gap.  Under the fold k -> 2k - 1 of the configuration (every chord's Dickson part is squared,
+          Box_{2a-1} + Box_{2b-1} = Box_{2m-1} D_{(a-b)/4}^2, leading coefficients stay 1), the R2 gap g = ord U5 - ord sigma5 (u) maps to
+          2g when g >= 2 and stays exactly 1 when g = 1: on 250 random N = 7 sets over three folds the gap sequences are (2,4,8), (4,8,16),
+          (3,6,12), (8,16,32), ... and (1,1,1) on the 12 tight sets.  So the slack never decreases forward in fold-time and the tight
+          configurations are fixed points of the fold: the configuration-level analogue of the tropical FRI rule (double, or double minus
+          one on a tie).  Asserted on 40 sets here.
 Runtime: about 35 s.  The prize is not proved.
 """
 import random
@@ -542,4 +548,27 @@ for t in range(3):
         assert det2([[r[1 + i + j] for j in range(k)] for i in range(k)]) == sg
         assert det2([[r[2 + i + j] for j in range(k)] for i in range(k)]) == tu
 print('(13) H_k(rho) = sigma_(2k+1), shifted H_k(rho) = sum V(B) e_2k(B), k = 1..3, N = 9 [%.0f s]' % (time.time() - T0))
+# (14) fold-time law
+def r2gap(K):
+    Y = [y(k) for k in K]
+    yb = 0
+    for v in Y:
+        yb ^= v
+    W = [v ^ yb for v in Y]
+    P = {m: 0 for m in (3, 5, 7, 9)}
+    for w in W:
+        for m in P:
+            P[m] ^= pw(w, m)
+    s5 = mul(P[3], P[7]) ^ mul(P[5], P[5])
+    U5 = mul(P[3], P[9]) ^ mul(P[5], P[7]) ^ pw(P[3], 4)
+    return ordu(U5) - ordu(s5)
+
+
+random.seed(31)
+for t in range(40):
+    K = random.sample(range(1, 200, 4), 7)
+    g0 = r2gap(K)
+    g1 = r2gap([2 * k - 1 for k in K])
+    assert g0 >= 1 and (g1 == 2 * g0 if g0 >= 2 else g1 == 1), (K, g0, g1)
+print('(14) R2 gap under k -> 2k - 1: doubles, or stays 1 on tight sets (40 sets) [%.0f s]' % (time.time() - T0))
 print('all claims pass.  The prize is not proved.')

@@ -4162,6 +4162,17 @@ claim 27).
     four-point minimum is the 2-adic parallelogram again.
   - The target is the cherry/fold calculus of §27.5f applied to the residue mass `X`. The prize is not proved.
 
+**Fold-time: the R2 slack doubles forward in time, and the tight sets are fixed points `[T]` / `[D]`** (harness `experiments/o026qr_moment_collapse.py`, claim 14).
+- *Picture.* Read successive folds as time. Under the configuration fold `k → 2k − 1`, every chord's Dickson part is squared by the chord law
+  (`Box_{2a−1} + Box_{2b−1} = Box_{2m−1}D_{(a−b)/4}²`) and leading coefficients stay 1. So orders double, while inequality constants do not.
+- `[T]` The R2 gap `g = ord U₅ − ord σ₅` (`u`) maps to `2g` when `g ≥ 2`, and stays exactly 1 when `g = 1`. Over three folds the sequences
+  are `(2,4,8)`, `(3,6,12)`, `(4,8,16)`, and `(1,1,1)` on the 12 tight sets of 250. This is the configuration-level twin of the tropical FRI
+  rule: double, or double minus one on a tie.
+- `[D]` *Inverse fold.* Inverting the fold (recovering `e^{ikθ}` from `cos kθ`) divides by `sin kθ`, the Jacobian of the Joukowski map. That
+  is the single tick of R2 (o026qn claim 39's `ord a₃ = −1`).
+  - Forward in fold-time the slack can only grow, so an induction must start from configurations that are not folds of coarser ones.
+  - On the 2-adic tree, every subtree is such a fold; only the top split is new. The prize is not proved.
+
 **The resonance route: the frequency-pulling series `[P]` / `[T]` / `[D]` / `[C]`** (harness `experiments/o026qo_lift_depth.py`, claim 17).
 *Dictionary.* `P(u) = Σ_{j≤8} h_j u^j` is the response function, `u₀ = w₀ − 1` the commensurate driving frequency, `r₁` the natural frequency,
 and `excess = v(u₀ − r₁) − 16` the small divisor. Nothing below uses Liouville, the product formula or norms.
@@ -4743,6 +4754,25 @@ independent `ξ_k` and Box points `y_k = c(ξ_k + 1/ξ_k)`, `D_conj = Σ_k ξ_k^
   - in closed form, `v(G) = 3n/2 + 20 + 8(p−1) + E_ss + 2E_as(min)` (116, 124 and 132 at 64);
   - on the eleven-point kink words, `Def = n/2` and `Sur = 0`.
 - `[C]` (λ′) and (NR). The prize is not proved.
+
+**(λ′), the characteristic-2 derivative lemma: a Pauli count over broken pairs `[P]` / `[T]` / `[X]`** (harness `experiments/o026qo_lift_depth.py`, claim 55).
+- *Picture.* In characteristic 2, "antipodal" and "coincident" are the same thing (`−X = X`). So the certificate at an `s = 3` seed birth is
+  a sum over which quarter-turn pairs are broken:
+  - no broken pair gives 0;
+  - one broken pair `a` gives an explicit five-point term of order `D*(a)`;
+  - two or more broken pairs cost at least a further `n/2` each.
+
+  The leading term is the number of minimal pairs mod 2: Pauli again.
+- `[P]` (55a) *Coincidence factorisation.* `W(y_b′ = y_b) = η_b⁴W_{N−2}`, so `W^∅ = 0`, and
+  `W^{a} = Π_{b≠a}η_b⁴·Vand(y_{S_a})R5(S_a)`, with `S_a = {a, a′, s₁, s₂, s₃}`, has order exactly
+  `D*(a) = n/2 + 20 + 8(p−1) + E_ss + 2E_as(a)`.
+- `[P]` (55b) *Möbius inversion over the pairs.* `W = Σ_Ac_A` with `c_{a} = W^{a}`, and `ord c_A ≥ |A|n/2 + 8(p − |A|)`.
+- `[P]` (55c) *Pauli count.* Given (M2), that `ord c_A > D*_min` for every `|A| ≥ 2`: odd attainment gives `λ_B = D*_min`, and even attainment
+  gives `λ_B > D*_min`. (M2) follows from (55b) when `n/2 > 28 + E_ss + 2E_as(min)`, so **(λ′) is `[P]` in that regime**.
+- `[T]` At `n = 64` that regime does not apply, but (M2) holds on all 240 odd-attainment orbits, with margin `≥ 16`, and `λ_B = D*_min` on all
+  of them.
+- `[X]` / `[D]` (NR) cannot be reached by a characteristic-2 count: the surplus is a mod-8 condition. So **(DK) ⟸ (M2) at the birth
+  level + (NR) + the five-point derivative lemma** (claim 40, `[T]`). The prize is not proved.
 
 **What remains, in CORE2's terms.**
 - CORE2 (framework §§166, 178) needs `G ≠ 0` and a seed birth bound `B(n)` linear in `n`. The data give `B(64) = 184` and `B(128) ≥ 344`.
