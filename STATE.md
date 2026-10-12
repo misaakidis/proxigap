@@ -35,6 +35,8 @@
     *Update (o026qo 62–65):* (M2-G) is proved for two pairs whenever `tgt < n`, for three pairs when `3m > 36 + E_ss + 2E_min`, for four
     and five pairs at `n ≥ 128`, and for six or more always; `n = 64` is claim 58's census. Open: the deep regimes of two and three pairs
     (mod-4 layers).
+    *Update (o026qo 66):* the second 2-adic layer factors like the first, so (M2-G) holds for every `|A|` at every `n ≥ 128`: **lemma (F) for `e = 1`
+    odd-attainment seed births is proved at `n ≥ 128`** (`n = 64` by census).
   - Not covered: even attainment, `e = 2`, coincidence folds.
 - *Finished:* `N = 7` complete level-128 census `c128all` (scratch run): 105,183 necklace representatives × 64 lifts = 6,731,712 certificates, **no zero certificate**, maximum excess 144 (histogram 0..144 in steps of 8). R2 at `N = 7` now reduces to one Hankel-minor inequality, `ord det[[P₃,P₅],[P₇,P₉+P₃³]] ≥ ord det[[P₃,P₅],[P₅,P₇]] + 2` (o026qn claim 40); R1 to the second-order term at Kummer closeness `3n/2` (o026qo claims 47–52). **The prize is not proved.**
 

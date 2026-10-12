@@ -5712,6 +5712,25 @@ Notation: `r = |A|`, `H_{(1^r)}` the `r`-fold mixed Hasse coefficient at the `r`
 - *Status of (F)* for `e = 1` odd-attainment seed births: proved at `n ≥ 128` outside the two deep regimes, and at `n = 64` by census. Even
   attainment, `e = 2` seeds and coincidence folds are not addressed. The prize is not proved.
 
+**(66) The second layer peels like the first: (M2-G) for every `|A|` at every `n ≥ 128` `[P]` / `[T]`** (harness `experiments/o026qo_lift_depth.py`, claim 66).
+Notation: `Φ̃` the product lift of 64(b), `Ψ₂ = (H₁₁/2 − Φ̃)/2`, `P_x = Π_s(y_x + y_s)` over the three singles.
+- `[P]` (a) *The lift.* `Φ̃ = y^{lo}(1 + y_a⁴)(1 + y_b⁴)(P_aX̃ + P_bỸ)²` over `Z` (0/1 lifts of claim 64's `X`, `Y`), so `Gauss(Φ̃) ≥ 36 + 2E_min`. `Ψ₂` is
+  integral; `K − H₁₁ = ε_aH₂₁ + ε_bH₁₂ +` (Gauss `≥ 3m`), each `H_rs` of content 2. So `Gauss(K) ≥ min(m + 36 + 2E_min, 2m + ord L, 3m)` over
+  `L ∈ {Ψ₂, H₂₁/2, H₁₂/2}`.
+- `[P]` (b) *The layers* (Hasse coefficients computed formally in `Z/4`, `Z/8`, re-run by the harness). Each `L = (1 + y_a⁴)(1 + y_b⁴)U` with
+  `(y_a + y_b)U ∈ (P_a, P_b)` and cofactors of order `≥ 40` (claim 64(c)'s bound), so `ord L ≥ 48 + E_min − E_ab`. `H₁₂` is `H₂₁` with the pairs
+  exchanged.
+- `[P]` (c) *Two chord sums at a seed.* Both are nondecreasing in the node values of the labelled 2-adic tree (at most four internal nodes); for
+  `n ≥ 128` every tree is realised by five classes mod 64, enumerated exhaustively: **`E_ss + 2E_min ≤ 9m/4`** and **`E_ss + E_min + E_ab ≤ 15m/8`**,
+  both attained. So `tgt ≤ 28 + 9m/4 < 3m`.
+- `[P]` (d) **The count.** Three-turn terms clear the target; the first digit gives `m + 36 + 2E_min > tgt` (claim 64); the second gives
+  `2m + 48 + E_min − E_ab > tgt` since `E_ss + E_min + E_ab ≤ 15m/8 < 2m + 20`. **So (M2-G) holds for `|A| = 2` at every `n ≥ 128`**, with no
+  window/deep split. For `|A| = 3`, claim 65's condition follows from the `9m/4` bound once `m > 48`; `|A| ≥ 4` is claim 65. The bounds use
+  `E_min` over `{a, b}`, at least the seed's global `E_min`. `[T]` The layer bounds hold on sampled deep seeds at 128 and 256.
+- **With claims 57–58 and 61, lemma (F) for `e = 1` odd-attainment seed births is proved at `n ≥ 128`, and holds at `n = 64` by claim 58's census.**
+  Open in R1: even attainment (equal residuals cancel; (F) must be replaced by a statement about the next residual), `e = 2` seeds (two births at
+  once), coincidence folds (the pair structure collapses). The prize is not proved.
+
 **What remains, in CORE2's terms.**
 - CORE2 (framework §§166, 178) needs `G ≠ 0` and a seed birth bound `B(n)` linear in `n`. The data give `B(64) = 184` and `B(128) ≥ 344`.
 - Skeleton half: `[P]` wherever the uniform law is proved (`≤ 2n − 36`). It transfers to the true skeleton below `3n/4` `[P]`, and above `3n/4` by

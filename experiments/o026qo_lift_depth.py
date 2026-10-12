@@ -1093,7 +1093,39 @@ Claims.
       reduction), so the F2 machinery of claims 64-65 does not reach them as it stands.  So (F) for e = 1 odd-attainment seed births
       is proved at n >= 128 outside these two deep regimes, and at n = 64 by census; even attainment, e = 2 seeds and coincidence folds
       are not addressed.  The prize is not proved.
-Runtime: about 180 s at load about 1.5 (claims 47-65 about 85 s).  The prize is not proved.
+  (66) [P] / [T] / [C] The second layer peels like the first: (M2-G) for every |A| at every level n >= 128, so lemma (F) for e = 1
+      odd-attainment seed births is proved at n >= 128 (and holds at n = 64 by claim 58's census).  Notation of claims 62-65.
+      Mechanism (the "glue across mods" in its plainest form): subtract from H_11/2 a product lift of its mod-2 factorisation, so that the
+      next digit is again a mod-2 object; that object and the first digit of the next Hasse layer factor exactly like claim 64's W.
+      The deep regime only ever needs this one extra digit, because at a seed the target stays below three turns.
+      [P] (a) The lift.  Phi~ := y^lo (1 + y_a^4)(1 + y_b^4)(P_a X~ + P_b Y~)^2 over Z (X~, Y~ the 0/1 lifts of claim 64's X, Y) reduces to
+      Phi mod 2, and Gauss is multiplicative: Gauss(1 + x^(4k)) = 4, Gauss(P_x) = E_as(x), Gauss(X~) >= min(ord(X mod 2), m) >= 14, so
+      Gauss(Phi~) >= 36 + 2 E_min.  Put Psi_2 := (H_11/2 - Phi~)/2 in Z[y^(+-1)]; then Gauss(H_11) >= min(m + 36 + 2 E_min,
+      2m + ord(Psi_2 mod 2), 3m).  The remainder: K - H_11 = eps_a H_21 + eps_b H_12 + (terms with Gauss >= 3m), and H_21 has content 2,
+      so Gauss(eps_a H_21) >= min(2m + ord(H_21/2 mod 2), 3m).  Hence
+          Gauss(K) >= min(m + 36 + 2 E_min,  2m + ord L  (L = Psi_2, H_21/2, H_12/2),  3m).
+      [P] (b) The layers (formal computation of the Hasse coefficients in Z/4 and Z/8, re-run by the harness): each L is
+      (1 + y_a^4)(1 + y_b^4) U with (y_a + y_b) U = P_a X_L + P_b Y_L, and the bound of claim 64(c) gives ord X_L, ord Y_L >= 40.  So
+          ord L >= 8 + E_min + 40 - E_ab = 48 + E_min - E_ab.
+      H_12 is H_21 with the pairs exchanged (checked).  [T] The layers have 10,336 (Psi_2) and 2,512 (H_21, H_12) terms mod 2.
+      [P] (c) Two chord sums at a seed.  E_ss + 2 E_min and E_ss + E_min + E_ab are nondecreasing in the node values of the labelled
+      2-adic tree on {a, b, s, t, u}.  The tree has at most four internal nodes, so the node values are at most n/4, n/8, n/16, n/32, all
+      >= 4 when n >= 128.  Every such tree is realised by five classes mod 64 at scale m = 64, and the harness enumerates them:
+          E_ss + 2 E_min <= 9m/4,     E_ss + E_min + E_ab <= 15m/8     (n >= 128; both attained).
+      So tgt = 28 + E_ss + 2 E_min <= 28 + 9m/4 < 3m at n >= 128.
+      [P] (d) The count.
+      - Three-turn terms: 3m > tgt.
+      - First digit (claim 64): m + 36 + 2 E_min > tgt.
+      - Second digit: 2m + 48 + E_min - E_ab > 28 + E_ss + 2 E_min = tgt, because E_ss + E_min + E_ab <= 15m/8 < 2m + 20.
+      So (M2-G) holds for |A| = 2 at every n >= 128, with no regime split.  For |A| = 3, claim 65's condition 3m > 36 + E_ss + 2 E_min
+      follows from 9m/4 once m > 48.  With claim 65, (M2-G) holds for every |A| at n >= 128.
+      [T] On the 1,500-seed samples at 128 and 256 the deep seeds satisfy the layer bounds; tgt < 3m on every sampled seed.
+      [P]/[T] Status of (F).  For e = 1 odd-attainment seed births, by claims 57-58:
+      - (F) is proved at every n >= 128 from (F5) (claim 61) and (M2-G) (claims 64-66).
+      - At n = 64 it holds by claim 58's census.
+      [C] R1's other cases are not addressed here: even attainment (where the equal residuals cancel and (F) is replaced by a deeper
+      statement), e = 2 seeds, and coincidence folds.  The prize is not proved.
+Runtime: about 210 s at load about 1.5 (claims 47-66 about 115 s).  The prize is not proved.
 """
 import itertools
 import random
@@ -4612,6 +4644,219 @@ def part65():
           f"(M2-G) holds for |A| = 3 when 3m > 36 + E_ss + 2 E_min, |A| = 4, 5 at n >= 128 and |A| >= 6 always [{time.time() - t:.0f} s]")
 
 
+def _z_hasse7(R, mod):
+    """Hasse coefficients of B_7 (pairs a, b; singles s, t, u) at X_a' = -X_a + e1, X_b' = -X_b + e2, formally in Z/mod [y^(+-1)]
+    (variables a, b, s, t, u): {(i, j): {exponent tuple: coefficient}} for i <= R[0], j <= R[1]."""
+    nv = 5
+
+    def norm(arr, off):
+        arr = arr % mod
+        nz = np.nonzero(arr)
+        if len(nz[0]) == 0:
+            return (np.zeros((1,) * nv, dtype=np.int64), (0,) * nv)
+        lo = [int(x.min()) for x in nz]
+        hi = [int(x.max()) for x in nz]
+        return (arr[tuple(slice(l, h + 1) for l, h in zip(lo, hi))], tuple(o + l for o, l in zip(off, lo)))
+    Z = norm(np.zeros((1,) * nv, dtype=np.int64), (0,) * nv)
+
+    def add(p, q, sg=1):
+        lo = [min(a, b) for a, b in zip(p[1], q[1])]
+        hi = [max(a + n, b + k) for a, b, n, k in zip(p[1], q[1], p[0].shape, q[0].shape)]
+        r = np.zeros([h - l for h, l in zip(hi, lo)], dtype=np.int64)
+        for (arr, off), s in ((p, 1), (q, sg)):
+            r[tuple(slice(o - l, o - l + n) for o, l, n in zip(off, lo, arr.shape))] += s * arr
+        return norm(r, lo)
+
+    def mul(p, q):
+        if not p[0].any() or not q[0].any():
+            return Z
+        shape = [n + k - 1 for n, k in zip(p[0].shape, q[0].shape)]
+        ax = list(range(nv))
+        f = np.fft.rfftn(p[0].astype(float), shape, axes=ax) * np.fft.rfftn(q[0].astype(float), shape, axes=ax)
+        return norm(np.rint(np.fft.irfftn(f, shape, axes=ax)).astype(np.int64), [a + b for a, b in zip(p[1], q[1])])
+    mono = lambda ex, c=1: norm(np.full((1,) * nv, c, dtype=np.int64), tuple(ex))
+    cadd = lambda u, v: (add(u[0], v[0]), add(u[1], v[1]))
+    cmul = lambda u, v: (add(mul(u[0], v[0]), mul(u[1], v[1]), -1), add(mul(u[0], v[1]), mul(u[1], v[0])))
+    csc = lambda u, c: (norm(u[0][0] * c, u[0][1]), norm(u[1][0] * c, u[1][1]))
+
+    def dadd(u, v):
+        d = dict(u)
+        for k, x in v.items():
+            d[k] = cadd(d[k], x) if k in d else x
+        return d
+
+    def dmul(u, v):
+        d = {}
+        for k, x in u.items():
+            for l, y in v.items():
+                kk = (k[0] + l[0], k[1] + l[1])
+                if kk[0] <= R[0] and kk[1] <= R[1]:
+                    pr = cmul(x, y)
+                    d[kk] = cadd(d[kk], pr) if kk in d else pr
+        return d
+    dsc = lambda u, c: {k: csc(x, c) for k, x in u.items()}
+    unit = lambda v, e: tuple(e if w == v else 0 for w in range(nv))
+    re = lambda ex, c=1: (mono(ex, c), Z)
+    X, Xi = [], []
+    for v, idx in ((0, None), (0, 0), (1, None), (1, 1), (2, None), (3, None), (4, None)):
+        if idx is None:
+            X.append({(0, 0): re(unit(v, 1))})
+            Xi.append({(0, 0): re(unit(v, -1))})
+        else:
+            key = (lambda p: (p, 0)) if idx == 0 else (lambda p: (0, p))
+            X.append({(0, 0): re(unit(v, 1), -1), key(1): re((0,) * nv)})
+            Xi.append({key(p): re(unit(v, -(p + 1)), -1) for p in range(R[idx] + 1)})          # 1/(-X + e) = -sum e^p / X^(p+1)
+    one = {(0, 0): re((0,) * nv)}
+    I = {(0, 0): (Z, mono((0,) * nv))}
+
+    def qs(vs):
+        c = [one]
+        for r in vs:
+            nc = [{} for _ in range(len(c) + 1)]
+            for j, cj in enumerate(c):
+                nc[j + 1] = dadd(nc[j + 1], cj)
+                nc[j] = dadd(nc[j], dsc(dmul(r, cj), -1))
+            c = nc
+        a, b = {}, {}
+        for k, ck in enumerate(c):
+            if k % 2:
+                a = dadd(a, dsc(ck, 2 ** ((k - 1) // 2)))
+            else:
+                b = dadd(b, dsc(ck, 2 ** (k // 2)))
+        e = lambda j: dsc(c[7 - j], (-1) ** j)
+        return dadd(dmul(e(1), a), b), dadd(dmul(e(3), a), dmul(e(2), b))
+    q1, q2 = qs([dadd(x, y) for x, y in zip(X, Xi)])
+    p1, p2 = qs([dmul(I, dadd(x, dsc(y, -1))) for x, y in zip(X, Xi)])
+    G = dadd(dadd(dmul(q2, p1), dmul(p2, q1)), dsc(dmul(q1, p1), 12))
+    out = {}
+    for k, (rp, ip) in G.items():
+        assert not rp[0].any()                                                      # G = i B
+        out[k] = {tuple(int(i) + o for i, o in zip(idx, ip[1])): int(ip[0][idx]) for idx in zip(*np.nonzero(ip[0]))}
+    return out
+
+
+def _f2_mult1_fast(S):
+    """multiplicity at (1, ..., 1) of an F2 polynomial (set of nonnegative exponent tuples), via y = 1 + z axis by axis"""
+    if not S:
+        return 10 ** 9
+    nv = len(next(iter(S)))
+    sh = [max(e[v] for e in S) + 1 for v in range(nv)]
+    A = np.zeros(sh, dtype=np.int64)
+    for e in S:
+        A[e] ^= 1
+    for ax in range(nv):
+        M = np.array([[comb(e, k) % 2 for k in range(sh[ax])] for e in range(sh[ax])], dtype=np.int64)
+        A = np.moveaxis(np.tensordot(A, M, axes=([ax], [0])) % 2, -1, ax)
+    idx = np.nonzero(A)
+    return int(min(sum(t) for t in zip(*idx))) if len(idx[0]) else 10 ** 9
+
+
+def _f2_order_bound(S):
+    """min_i (i + 4 mu(S^(i))): a lower bound for ord_(x=1) S(x^k) at every point with all k_j = 1 mod 4 (claim 64(c))"""
+    lo = [min(e[v] for e in S) for v in range(len(next(iter(S))))]
+    T = {tuple(x - l for x, l in zip(e, lo)) for e in S}
+    best, i = 10 ** 9, 0
+    while i < best:
+        best = min(best, i + 4 * _f2_mult1_fast({e for e in T if comb(sum(e), i) % 2}))
+        i += 1
+    return best
+
+
+def part66():
+    t = time.time()
+    H4 = _z_hasse7((2, 1), 4)
+    H8 = _z_hasse7((1, 1), 8)
+    half = lambda d: {e for e, c in d.items() if (c // 2) % 2}
+    assert all(c % 2 == 0 for k in H4 for c in H4[k].values())                      # every Hasse coefficient has content 2
+    Phi = _f2_phi()
+    assert half(H4[(1, 1)]) == Phi and half(H8[(1, 1)]) == Phi
+    lin = lambda v, w: {tuple(1 if z == v else 0 for z in range(5)), tuple(1 if z == w else 0 for z in range(5))}
+    Pa = _f2_mul(_f2_mul(lin(0, 2), lin(0, 3)), lin(0, 4))
+    Pb = _f2_mul(_f2_mul(lin(1, 2), lin(1, 3)), lin(1, 4))
+    # the structured lift of Phi (claim 64(b)): Phi~ = y^lo (1 + y_a^4)(1 + y_b^4) (P_a X~ + P_b Y~)^2 over Z
+    lo = [min(e[v] for e in Phi) for v in range(5)]
+    F = {tuple(x - l for x, l in zip(e, lo)) for e in Phi}
+    for v in (0, 1):
+        F, r = _f2_divmod(F, {tuple(4 if w == v else 0 for w in range(5)), (0,) * 5}, v, 4)
+        assert not r
+    W = {tuple(x // 2 for x in e) for e in F}
+    Xq, R = _f2_divmod(W, Pa, 0, 3)
+    Yq, r = _f2_divmod(R, Pb, 1, 3)
+
+    def zmul(P, Q):
+        out = {}
+        for p, a in P.items():
+            for q, b in Q.items():
+                k = tuple(x + y for x, y in zip(p, q))
+                out[k] = (out.get(k, 0) + a * b) % 4
+        return {k: v for k, v in out.items() if v}
+    one = {e: 1 for e in Pa}
+    Wt = zmul(one, {e: 1 for e in Xq})
+    for k, v in zmul({e: 1 for e in Pb}, {e: 1 for e in Yq}).items():
+        Wt[k] = (Wt.get(k, 0) + v) % 4
+    Phit = zmul(zmul({(0,) * 5: 1, (4, 0, 0, 0, 0): 1}, {(0,) * 5: 1, (0, 4, 0, 0, 0): 1}), zmul(Wt, Wt))
+    Phit = {tuple(x + l for x, l in zip(e, lo)): c for e, c in Phit.items()}
+    assert {e for e, c in Phit.items() if c % 2} == Phi
+    H11h = {e: (c // 2) % 4 for e, c in H8[(1, 1)].items()}
+    keys = set(H11h) | set(Phit)
+    D = {e: (H11h.get(e, 0) - Phit.get(e, 0)) % 4 for e in keys}
+    assert all(c % 2 == 0 for c in D.values())
+    Psi2 = {e for e, c in D.items() if c == 2}
+    H21 = half(H4[(2, 1)])
+    H12 = half(_z_hasse7((1, 2), 4)[(1, 2)])
+    assert H12 == {(e[1], e[0]) + e[2:] for e in H21}                                # the pairs are exchangeable
+    # (b) each second-layer polynomial L: L = (1 + y_a^4)(1 + y_b^4) U and (y_a + y_b) U in (P_a, P_b), cofactors of order >= 40
+    for L in (Psi2, H21):
+        l0 = [min(e[v] for e in L) for v in range(5)]
+        U = {tuple(x - l for x, l in zip(e, l0)) for e in L}
+        for v in (0, 1):
+            U, r = _f2_divmod(U, {tuple(4 if w == v else 0 for w in range(5)), (0,) * 5}, v, 4)
+            assert not r
+        V = _f2_mul(U, lin(0, 1))
+        Xl, Rl = _f2_divmod(V, Pa, 0, 3)
+        Yl, r = _f2_divmod(Rl, Pb, 1, 3)
+        assert not r and _f2_order_bound(Xl) >= 40 and _f2_order_bound(Yl) >= 40
+    # (c) the chord sums at a seed: with node values n/4, ..., n/32 every labelled 2-adic tree on five points is realised by five
+    #     classes mod 64 (scale m = 64); both sums are nondecreasing in the node values
+    best1 = best2 = 0
+    for a, b in itertools.combinations(range(1, 64, 4), 2):
+        for S in itertools.combinations([c for c in range(1, 64, 4) if c not in (a, b)], 3):
+            d = lambda x, y: 2 ** v2(x - y)
+            Ess = d(S[0], S[1]) + d(S[0], S[2]) + d(S[1], S[2])
+            Emin = min(sum(d(a, s) for s in S), sum(d(b, s) for s in S))
+            best1, best2 = max(best1, Ess + 2 * Emin), max(best2, Ess + Emin + d(a, b))
+    assert best1 == 144 and best2 == 120                                             # 9m/4 and 15m/8 at m = 64
+    # (d) the consequence on sampled deep seeds (tgt >= n) at 128 and 256: every second-layer order clears tgt - n
+    rng = random.Random(66)
+    deep = 0
+    for n in (128, 256):
+        m = n // 2
+        for _ in range(1500):
+            a, b = rng.sample(range(1, n, 4), 2)
+            if (a - b) % m == 0:
+                continue
+            rest = [c for c in range(1, n, 4) if c not in (a, (a + m) % n, b, (b + m) % n)]
+            sing = rng.sample(rest, 3)
+            if any((s + m) % n in sing for s in sing):
+                continue
+            kv = [c + n * rng.randint(0, 1) for c in [a, b] + sing]
+            d = lambda i, j: 2 ** v2(kv[i] - kv[j])
+            Ess = d(2, 3) + d(2, 4) + d(3, 4)
+            Emin = min(d(0, 2) + d(0, 3) + d(0, 4), d(1, 2) + d(1, 3) + d(1, 4))
+            tgt = 28 + Ess + 2 * Emin
+            assert tgt < 3 * m
+            if tgt < 2 * m:
+                continue
+            deep += 1
+            for L in (Psi2, H21, H12):
+                o = _f2_ord(L, kv)
+                assert o is None or (o >= 48 + Emin - d(0, 1) and 2 * m + o > tgt)
+    assert deep > 0
+    print(f"(66) the second layer: H_11/2 = Phi~ + 2 Psi_2, and Psi_2, H_21/2, H_12/2 are (1 + y_a^4)(1 + y_b^4) U with (y_a + y_b) U "
+          f"in (P_a, P_b), cofactors of order >= 40; with E_ss + 2 E_min <= 9m/4 and E_ss + E_min + E_ab <= 15m/8 this closes "
+          f"the deep regime of |A| = 2 and empties that of |A| = 3 at n >= 128 [{time.time() - t:.0f} s]")
+
+
 if __name__ == "__main__":
     t0 = time.time()
     F7, F11 = part1_2_3()
@@ -4673,4 +4918,5 @@ if __name__ == "__main__":
     part63()
     part64()
     part65()
+    part66()
     print(f"all claims hold [{time.time() - t0:.0f} s].  The prize is not proved.")
