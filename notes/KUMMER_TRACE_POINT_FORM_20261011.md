@@ -5520,6 +5520,33 @@ Notation: `m = n/2`, `tgt = D*_min − m = 28 + E_ss + 2·min E_as`, `K = c_ab/(
     the digits of `K = H₁₁ + R` above the first (`n = 64` is covered by claim 58's exhaustive census; at 128 this regime held 27 of 600 seeds);
     (3) `|A| ≥ 3` at the Gauss level. Not yet addressed: even attainment, `e = 2` seeds, coincidence folds. The prize is not proved.
 
+**(64) The char-2 interaction is a square over two cubes: (M2-G) for `|A| = 2` holds whenever `tgt < n` `[P]` / `[T]` / `[D]` / `[C]`** (harness `experiments/o026qo_lift_depth.py`, claim 64).
+Notation: `Φ = H₁₁/2 mod 2`, `P_x = Π_s(y_x + y_s)` over the three singles, `E_min = min(E_as(a), E_as(b))`.
+- `[P]` (a) *`Φ` formally.* `ψ mod 2` computed exactly over `Z[i]/2` in the five variables (dual numbers for the two derivatives); its class-0
+  part has 800 terms. The harness recomputes it and matches the integer `H₁₁/2 mod 2` on one seed at 64 and one at 128.
+- `[P]` (b) *Structure* (exact algebra over `F₂`, re-checked in the harness).
+  - **`Φ = (1 + y_a)⁴(1 + y_b)⁴W²`**: the fourth powers divide `Φ` and the cofactor has only even exponents.
+  - `W = (y_a + y_b)C`, with `C` of 320 terms, symmetric and palindromic, degree `≤ 4` in each variable, vanishing on no chord.
+  - **`W ∈ (P_a, P_b)`**: dividing by `P_a` in `y_a` leaves a remainder exactly divisible by `P_b`; `C` alone is not in the ideal. So
+    `W = P_aX + P_bY`.
+- `[P]` (c) *Order bound.* Since every `k_j ≡ 1` mod 4, `y_j = xw_j` with `w_j ∈ 1 + T⁴F₂[[T]]` (`T = x + 1`). Then
+  `X(xw) = Σ_i T^iX^{(i)}(w)` with `X^{(i)} = Σ_d C(d, i)X_d`, and `ord X^{(i)}(w) ≥ 4·mult_{(1,…,1)}X^{(i)}`. For both `X` and `Y`,
+  `min_i(i + 4·mult) = 14`. **Hence `ord Φ ≥ 36 + 2E_min`.** `[T]` Attained: over 5,339 chord-valuation matrices `ord Φ` depends only on the
+  matrix and its minimum is exactly `36 + 2E_min`.
+- `[P]` (d) **Closing the window.** At a seed each single–single chord is `≤ n/4`, and ultrametrically two of the three are equal and at most
+  half the third, so `E_ss ≤ n/2 = m`: `Φ` never pays the singles' chord energy, and the turn pays for it. So `m + ord Φ ≥ tgt + 8` at every
+  level. `K/2 = Φ + R/2` with `ord(R/2 mod 2) ≥ m`, so **(M2) for `|A| = 2` holds whenever `tgt < n`, and by 62(b) so does (M2-G)**. With
+  claims 55 and 58(d), (M2-G) for `|A| = 2` is proved at every level except the deep regime `tgt ≥ n`.
+  - `[P]` `D(J) = tgt − ord Φ ≤ E_ss − 8 ≤ n/2 − 8`. No exact closed form for `ord f₀`, only this tight lower bound.
+  - `[X]` `D ≤ n/4` is false: classes `(105, 233 | 117, 245 | 189, 157, 93)` at `n = 256` have `tgt = 180`, `ord Φ = 68`, `D = 112 > 64`; the
+    full integer computation gives `Gauss(K) − tgt = 16 = m − D`. `[T]` Level-free, the maximum observed is `D = 2E_max − 16` (`E_max ≥ 32`).
+- `[D]` (e) *`|A| ≥ 3`.* The quarter-turn pairing generalises: `σ(term_{α,β}) = (−1)^{|β|+1}i^{|β|−|α|}term_{β,α}` and the total has degree
+  `≡ 2 − r` mod 4, so the `r`-fold coefficient is again twice one degree class of one half, and mod 2 it is `x^c` times a fourth power
+  (derived, not harness-checked). `[C]` The analogue of (b)–(c) needs a six-variable `F₂` computation for `r = 3`.
+- *What remains of R1 for `e = 1` odd-attainment seed births:* (M2-G) for `|A| = 2` when `tgt ≥ n` (the second digit of `H₁₁` and `R`; every
+  seed at `n = 64` is here, covered there by claim 58's census); (M2-G) for `|A| ≥ 3`; outside (F), even attainment, `e = 2` seeds and
+  coincidence folds. The prize is not proved.
+
 **What remains, in CORE2's terms.**
 - CORE2 (framework §§166, 178) needs `G ≠ 0` and a seed birth bound `B(n)` linear in `n`. The data give `B(64) = 184` and `B(128) ≥ 344`.
 - Skeleton half: `[P]` wherever the uniform law is proved (`≤ 2n − 36`). It transfers to the true skeleton below `3n/4` `[P]`, and above `3n/4` by

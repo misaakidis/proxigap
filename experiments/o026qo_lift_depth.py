@@ -1024,7 +1024,45 @@ Claims.
       is covered by claim 58's exhaustive census; at 128, 27 of 600 sampled seeds); (iii) |A| >= 3 at the Gauss level.  Outside (F):
       even attainment (claim 58(c): the equal residuals cancel and (F) is replaced by a deeper statement), e = 2 seeds and coincidence
       folds are not addressed here.  Lemma (F) is not proved in general.  The prize is not proved.
-Runtime: about 175 s at load about 1.5 (claims 47-63 about 80 s).  The prize is not proved.
+  (64) [P] / [T] / [D] / [C] The char-2 interaction is a square over two cubes: (M2), and (M2-G) for |A| = 2, hold whenever tgt < n.
+      Notation of claims 62-63; Phi := H_11 / 2 mod 2 = pi_0(psi) mod 2 in F2[y_a, y_b, y_s, y_t, y_u] (Laurent), the doubly coincident
+      locus; P_a := prod_s (y_a + y_s), P_b := prod_s (y_b + y_s) over the three singles; E_min = min(E_as(a), E_as(b)).
+      Mechanism: Phi = (1 + y_a)^4 (1 + y_b)^4 W^2 with W = P_a X + P_b Y, and X, Y have order >= 14 at every admissible point, so
+      ord Phi >= 8 + 2(E_min + 14) = 36 + 2 E_min; the singles' own chord energy E_ss never has to be paid by Phi, because at a seed
+      E_ss <= n/2 is paid by the turn m = n/2.
+      [P] (a) Phi formally.  psi mod 2 is computed exactly in Z[i]/2 [y^(+-1)] with dual numbers (800-term class-0 part; the harness
+      recomputes it and matches it against the integer H_11 / 2 mod 2 on a seed at 64 and one at 128).
+      [P] (b) Structure (exact computer algebra over F2, re-checked by the harness): (1 + y_a)^4 (1 + y_b)^4 divides Phi, the cofactor
+      has only even exponents, so Phi = (1 + y_a)^4 (1 + y_b)^4 W^2; W = (y_a + y_b) C with C a 320-term symmetric palindromic polynomial
+      of degree <= 4 in each variable and odd total degree 5-15 (C vanishes on the full diagonal to order 3, on four-point diagonals
+      to order 1, on no chord); and W lies in the ideal (P_a, P_b): dividing W by P_a in y_a leaves a remainder exactly divisible by P_b,
+          W = P_a X + P_b Y.
+      (C itself is not in (P_a, P_b); the factor y_a + y_b is needed.)
+      [P] (c) The order bound.  With all k_j = 1 mod 4 put y_j = x w_j, w_j = x^(k_j - 1) in 1 + T^4 F2[[T]] (T = x + 1).  For a polynomial
+      F = sum_d F_d (F_d of total degree d), F(x w) = sum_i T^i F^(i)(w), F^(i) = sum_d binom(d, i) F_d, and ord F^(i)(w) >= 4 mu(F^(i)),
+      mu the multiplicity at (1, ..., 1).  For X and Y, min_i (i + 4 mu(X^(i))) = 14 (attained at i = 10: mu = 1), the same for Y; so
+      ord X, ord Y >= 14 at every point, ord W >= min(E_as(a) + 14, E_as(b) + 14), and
+          ord_(x=1)(H_11/2 mod 2) >= 36 + 2 E_min,     ord(H_11/2 mod 2) = 0 mod 4 (claim 63).
+      [T] The bound is attained: on 5,339 distinct chord-valuation matrices (random exponent sets in [1, 4096), scratch treefn.py) ord Phi
+      depends only on the matrix and ord Phi - 2 E_min takes 36, 44, 52, ..., minimum 36.
+      [P] (d) Closing the window.  At a seed the singles are pairwise neither congruent nor quarter-turn partners mod n, so each single
+      chord is <= n/4, and by the ultrametric property two of the three are equal and at most half the third: E_ss <= 2 (n/4) = m.
+      Hence m + ord Phi >= m + 36 + 2 E_min > 28 + E_ss + 2 E_min = tgt, at every level.  Since K/2 = Phi + R/2 with ord(R/2 mod 2) >= m
+      (claim 62(c); each eps has order m mod 2), m + ord(K/2 mod 2) >= min(m + ord Phi, 2m) > tgt whenever tgt < 2m:
+          (M2) holds for |A| = 2 whenever tgt < n, and by claim 62(b) so does (M2-G).
+      With claims 55 and 58(d) (tgt < m), (M2-G) for |A| = 2 is proved at every level except the deep regime tgt >= n.
+      D(J) = tgt - ord Phi <= E_ss - 8 <= n/2 - 8.  [T] D <= n/4 is false: the seed (105, 233 | 117, 245 | 189, 157, 93) at 256 with
+      lift word as in scratch ex256.py has tgt = 180, ord Phi = 68, D = 112 > 64, and Gauss(K) - tgt = 16 = m - D exactly; level-free,
+      max D = 2 E_max - 16 for E_max >= 32 on the 5,339 matrices.
+      [D] (e) |A| >= 3.  The quarter-turn pairing of claim 63 is general: for the r-fold mixed coefficient at the r-fold antipodal locus,
+      with alpha + beta the split of the r derivatives between the real and imaginary sides, sigma(term_(alpha, beta)) =
+      (-1)^(|beta| + 1) i^(|beta| - |alpha|) term_(beta, alpha) (Q(-Y) = -Q(Y) for odd N), and the total has total degree 2 - r mod 4, so it
+      is again twice one degree class of one half, a full turn, and mod 2 it is x^c times a fourth power.  [C] The analogue of (b)-(c)
+      (a 6-variable computation over F2 for r = 3) is not done, so (M2-G) for |A| >= 3 is not proved.
+      [C] What remains of R1 for e = 1 odd-attainment seed births: (M2-G) for |A| = 2 in the deep regime tgt >= n (the second digit of
+      H_11 and the remainder R; at n = 64 every seed is deep and claim 58's census covers it); (M2-G) for |A| >= 3; and outside (F): even
+      attainment, e = 2 seeds, coincidence folds.  The prize is not proved.
+Runtime: about 175 s at load about 1.5 (claims 47-64 about 80 s).  The prize is not proved.
 """
 import itertools
 import random
@@ -4183,6 +4221,190 @@ def part63():
           f"H_11/2 = f_0^4 mod 2; on a single chord H_11 is a two-pair five-point Hasse coefficient [{time.time() - t:.0f} s]")
 
 
+def _f2_phi():
+    """H_11 / 2 mod 2 as a formal Laurent polynomial over F2 in (y_a, y_b, y_s, y_t, y_u): the class-0 part of
+    psi = Im(q11p00 + q10p01) mod 2 (claim 63), computed in Z[i]/2 with dual numbers.  Returns a set of exponent tuples."""
+    nv = 5
+
+    def norm(arr, off):
+        nz = np.nonzero(arr % 2)
+        if len(nz[0]) == 0:
+            return (np.zeros((1,) * nv, dtype=np.int64), (0,) * nv)
+        lo = [int(x.min()) for x in nz]
+        hi = [int(x.max()) for x in nz]
+        return (arr[tuple(slice(l, h + 1) for l, h in zip(lo, hi))] % 2, tuple(o + l for o, l in zip(off, lo)))
+
+    def add(p, q):
+        lo = [min(a, b) for a, b in zip(p[1], q[1])]
+        hi = [max(a + n, b + k) for a, b, n, k in zip(p[1], q[1], p[0].shape, q[0].shape)]
+        r = np.zeros([h - l for h, l in zip(hi, lo)], dtype=np.int64)
+        for arr, off in (p, q):
+            r[tuple(slice(o - l, o - l + n) for o, l, n in zip(off, lo, arr.shape))] += arr
+        return norm(r, lo)
+
+    def mul(p, q):
+        if not p[0].any() or not q[0].any():
+            return norm(np.zeros((1,) * nv, dtype=np.int64), (0,) * nv)
+        shape = [n + k - 1 for n, k in zip(p[0].shape, q[0].shape)]
+        ax = list(range(nv))
+        f = np.fft.rfftn(p[0].astype(float), shape, axes=ax) * np.fft.rfftn(q[0].astype(float), shape, axes=ax)
+        return norm(np.rint(np.fft.irfftn(f, shape, axes=ax)).astype(np.int64), [a + b for a, b in zip(p[1], q[1])])
+    zero = norm(np.zeros((1,) * nv, dtype=np.int64), (0,) * nv)
+    mono = lambda ex: (np.ones((1,) * nv, dtype=np.int64), tuple(ex))
+    cadd = lambda u, v: (add(u[0], v[0]), add(u[1], v[1]))
+    cmul = lambda u, v: (add(mul(u[0], v[0]), mul(u[1], v[1])), add(mul(u[0], v[1]), mul(u[1], v[0])))   # i^2 = -1 = 1 mod 2
+
+    def dadd(u, v):
+        d = dict(u)
+        for k, x in v.items():
+            d[k] = cadd(d[k], x) if k in d else x
+        return d
+
+    def dmul(u, v):
+        d = {}
+        for (i, j), x in u.items():
+            for (k, l), y in v.items():
+                if i + k <= 1 and j + l <= 1:
+                    pr = cmul(x, y)
+                    d[(i + k, j + l)] = cadd(d[(i + k, j + l)], pr) if (i + k, j + l) in d else pr
+        return d
+    ex = lambda v, e: tuple(e if w == v else 0 for w in range(nv))
+    re = lambda e: (mono(e), zero)
+    X, Xi = [], []
+    for v, pert in ((0, None), (0, (1, 0)), (1, None), (1, (0, 1)), (2, None), (3, None), (4, None)):
+        X.append({(0, 0): re(ex(v, 1))} if pert is None else {(0, 0): re(ex(v, 1)), pert: re((0,) * nv)})
+        Xi.append({(0, 0): re(ex(v, -1))} if pert is None else {(0, 0): re(ex(v, -1)), pert: re(ex(v, -2))})
+    one = {(0, 0): re((0,) * nv)}
+    I = {(0, 0): (zero, mono((0,) * nv))}
+
+    def qs(vs):
+        c = [one]
+        for r in vs:
+            nc = [{} for _ in range(len(c) + 1)]
+            for j, cj in enumerate(c):
+                nc[j + 1] = dadd(nc[j + 1], cj)
+                nc[j] = dadd(nc[j], dmul(r, cj))
+            c = nc
+        a, b, e = c[1], c[0], lambda j: c[7 - j]        # mod 2 only 2^0 survives in a, b
+        return dadd(dmul(e(1), a), b), dadd(dmul(e(3), a), dmul(e(2), b))
+    q1, q2 = qs([dadd(x, y) for x, y in zip(X, Xi)])
+    p1, p2 = qs([dmul(I, dadd(x, y)) for x, y in zip(X, Xi)])
+    g = lambda t, k: t.get(k, (zero, zero))
+    t1 = cadd(cmul(g(q2, (1, 1)), g(p1, (0, 0))), cmul(g(p2, (0, 0)), g(q1, (1, 1))))
+    t2 = cadd(cmul(g(q2, (1, 0)), g(p1, (0, 1))), cmul(g(p2, (0, 1)), g(q1, (1, 0))))
+    arr, off = cadd(t1, t2)[1]
+    return {tuple(int(i) + o for i, o in zip(idx, off)) for idx in zip(*np.nonzero(arr)) if sum(int(i) + o for i, o in zip(idx, off)) % 4 == 0}
+
+
+def _f2_mul(P, Q):
+    out = set()
+    for p in P:
+        for q in Q:
+            out ^= {tuple(a + b for a, b in zip(p, q))}
+    return out
+
+
+def _f2_divmod(F, D, v, dv):
+    """divide F by D (monic of degree dv in variable v, F and D sets of exponent tuples) over F2: (quotient, remainder)"""
+    F, Q = set(F), set()
+    while True:
+        top = [e for e in F if e[v] >= dv]
+        if not top:
+            return Q, F
+        e = max(top, key=lambda t: t[v])
+        sh = tuple(x - (dv if w == v else 0) for w, x in enumerate(e))
+        Q ^= {sh}
+        F ^= {tuple(a + b for a, b in zip(sh, d)) for d in D}
+
+
+def _f2_ord(F, kv):
+    """order at x = 1 of F(x^k) over F2 (Lucas)"""
+    par = {}
+    for e in F:
+        k = sum(a * b for a, b in zip(e, kv))
+        par[k] = par.get(k, 0) ^ 1
+    es = sorted(k for k, c in par.items() if c)
+    if not es:
+        return None
+    ex = [k - es[0] for k in es]
+    j = 0
+    while sum(1 for k in ex if k & j == j) % 2 == 0:
+        j += 1
+    return j
+
+
+def _f2_mult1(F):
+    """multiplicity of F (polynomial, nonnegative exponents) at (1, ..., 1) over F2: y = 1 + z, (1 + z)^e = sum over bit-subsets"""
+    par = {}
+    for e in F:
+        subs = [[b for b in range(x + 1) if b & x == b] for x in e]
+        for beta in itertools.product(*subs):
+            par[beta] = par.get(beta, 0) ^ 1
+    odd = [sum(b) for b, c in par.items() if c]
+    return min(odd) if odd else 10 ** 9
+
+
+def part64():
+    t = time.time()
+    Phi = _f2_phi()
+    # (a) it is H_11 / 2 mod 2 (checked against the integer computation on two seeds)
+    for n, cls, lift in ((64, (9, 41, 17, 49, 5, 25, 61), (1, 1, 1, 1, 0, 0, 1)), (128, (5, 69, 17, 81, 9, 29, 45), (0, 1, 1, 0, 1, 0, 0))):
+        ks = [c + n * l for c, l in zip(cls, lift)]
+        pc = _h11_gen(ks, [1] * 7)
+        H = pc['q11p00'].B + pc['q00p11'].B + pc['q10p01'].B + pc['q01p10'].B
+        h2 = {i + H.off for i, c in enumerate(np.asarray(H.a) % _LP.MOD) if (int(c) // 2) % 2}
+        kv = [ks[0], ks[2]] + ks[4:]
+        par = {}
+        for e in Phi:
+            k = sum(a * b for a, b in zip(e, kv))
+            par[k] = par.get(k, 0) ^ 1
+        assert h2 == {k for k, c in par.items() if c}
+    # (b) Phi = (1 + y_a)^4 (1 + y_b)^4 W^2 and W in (P_a, P_b), P_x = prod_s (y_x + y_s)
+    lo = [min(e[v] for e in Phi) for v in range(5)]
+    F = {tuple(x - l for x, l in zip(e, lo)) for e in Phi}
+    for v in (0, 1):
+        for _ in range(4):
+            F, r = _f2_divmod(F, {tuple(1 if w == v else 0 for w in range(5)), (0,) * 5}, v, 1)
+            assert not r
+    assert all(x % 2 == 0 for e in F for x in e) and all(l % 2 == 0 for l in lo)
+    W = {tuple(x // 2 for x in e) for e in F}
+    lin = lambda v, w: {tuple(1 if z == v else 0 for z in range(5)), tuple(1 if z == w else 0 for z in range(5))}
+    _, r = _f2_divmod(W, lin(0, 1), 0, 1)
+    assert not r                                                                       # (y_a + y_b) | W
+    Pa = _f2_mul(_f2_mul(lin(0, 2), lin(0, 3)), lin(0, 4))
+    Pb = _f2_mul(_f2_mul(lin(1, 2), lin(1, 3)), lin(1, 4))
+    Xq, R = _f2_divmod(W, Pa, 0, 3)
+    Yq, r = _f2_divmod(R, Pb, 1, 3)
+    assert not r and (_f2_mul(Pa, Xq) ^ _f2_mul(Pb, Yq)) == W
+    # (c) ord X, ord Y >= 14 at every point y_j = x^(k_j), k_j = 1 mod 4: X(x w) = sum_i T^i X^(i)(w), w_j = 1 mod T^4
+    for P in (Xq, Yq):
+        assert all(x >= 0 for e in P for x in e)
+        assert min(i + 4 * _f2_mult1({e for e in P if comb(sum(e), i) % 2}) for i in range(14)) >= 14
+    # (d) consequence on seeds: ord(H_11/2 mod 2) >= 36 + 2 E_min, attained, and m + ord > tgt
+    rng = random.Random(64)
+    tight = 0
+    for n in (64, 128, 256, 512):
+        m = n // 2
+        for _ in range(40):
+            a, b = rng.sample(range(1, n, 4), 2)
+            if (a - b) % m == 0:
+                continue
+            rest = [c for c in range(1, n, 4) if c not in (a, (a + m) % n, b, (b + m) % n)]
+            sing = rng.sample(rest, 3)
+            if any((s + m) % n in sing for s in sing):
+                continue
+            kv = [c + n * rng.randint(0, 1) for c in [a, b] + sing]
+            o = _f2_ord(Phi, kv)
+            d = lambda i, j: 2 ** v2(kv[i] - kv[j])
+            Ess = d(2, 3) + d(2, 4) + d(3, 4)
+            Emin = min(d(0, 2) + d(0, 3) + d(0, 4), d(1, 2) + d(1, 3) + d(1, 4))
+            assert o >= 36 + 2 * Emin and Ess <= m and m + o > 28 + Ess + 2 * Emin
+            tight += o == 36 + 2 * Emin
+    assert tight > 0
+    print(f"(64) H_11/2 = (1 + y_a)^4 (1 + y_b)^4 W^2 mod 2 with W in (prod_s (y_a + y_s), prod_s (y_b + y_s)), cofactors of order >= 14: "
+          f"ord >= 36 + 2 E_min, so (M2) and (M2-G) hold for |A| = 2 whenever tgt < n [{time.time() - t:.0f} s]")
+
+
 if __name__ == "__main__":
     t0 = time.time()
     F7, F11 = part1_2_3()
@@ -4242,4 +4464,5 @@ if __name__ == "__main__":
     part61()
     part62()
     part63()
+    part64()
     print(f"all claims hold [{time.time() - t0:.0f} s].  The prize is not proved.")
