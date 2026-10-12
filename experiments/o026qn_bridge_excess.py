@@ -132,12 +132,23 @@ Claims.
       reproves skeleton <= 2n - 36 nor reaches link (C) at ties; the same unit-carry argument applies to the square-root-measure Hankel
       (odd blocks sum_k sqrt(x_k) x_k^e) and to the cos-sin bimoment matrix.  The working fold remains the dilation J -> 2J (Theorems
       27.19-27.20), which acts on the exponents, not on the moments.
+  (22) The squeeze as a Newton-polygon comparison (fixed integer exponent set J; B with G = I B, S = S1; Taylor coefficients c_j at
+      x = 1 + pi; phi_P(n) = min_j (n v2 c_j + j)).
+      (a) [P] Theorem A on both: v(P at level n) >= phi_P(n), with equality when the minimum is unique; so u(n) >= phi_B(n) - phi_S(n)
+          - (4N + n - 20) - (excess of S over its polygon).  A kink of B only raises u; a kink of S could lower it (none seen).
+      (b) [P] Stable levels.  B = 0 mod 2; let j_B be the first j with v2 c_j(B) = 1 and j_S the first with c_j(S) odd.  For n > j_B the
+          minima are unique, v(G) = n + j_B and v(S1) = j_S, so u(n) = d(J) := j_B - j_S - (4N - 20), a constant of characteristic 2:
+          ord_(x=1)(B/2 mod 2) - ord_(x=1)(S mod 2) - (4N - 20).  Above level j_B the squeeze is an inequality in F2[x].  Named:
+          (1,9,17,49,69,97,101): j_B = 196, j_S = 152, u = 36 at 256 (68 at 64, a kink of B).
+      (c) [T] d(J) >= 0 and d(J) = 0 or 4 mod 8 on every random exponent set (294 in scratch, 30 here).  Polygon domination
+          phi_B(t) - phi_S(t) - 1 - (4N - 20) t >= 0 holds for every slope t <= 2/n0 (levels >= n0/2) on the test sets, and where it fails
+          (two of the three sets) it does so only below n0/2, where points collide.  Open: d(J) >= 0 as a theorem in F2[x], and the levels between birth and j_B.
 Scratch runs (jetL; not repeated here): cubeorb.py (level 64, one class set per Galois orbit k -> a k, a = 1 mod 4, every lift: N = 11, 273
 orbits, maximum 184, two orbits above 112; N = 13, 35 orbits, maximum 176, one orbit above 112; no vanishing; the alignment law on every
 orbit and lift), cubes.py (near-cubes: at 64 every orbit with every lift for N = 7, 9; at 128 N = 7 (81 orbits, every lift), 9 (243), 15 (31),
 17 (31), 31 (1) on sampled lifts), umeasure.py / umeasure128.py (all odd-N shapes at 64, all nine- and eleven-point shapes and the 232 shapes
 with B >= 212 at 128, sampled), dlib.py (affine descent over the lift cube using claim 4: reproduces 112 / 184 / 176 at 64 and finds 344 at 128).
-Runtime: about 80 s.  The prize is not proved.
+Runtime: about 2 minutes.  The prize is not proved.
 """
 import itertools
 import random
@@ -980,4 +991,128 @@ if __name__ == "__main__":
     assert all(not any(T[i][j]) for i in range(5) for j in range(5) if (i - j) % 2) and anydet(n, T) == C.mul(anydet(n, A), anydet(n, D))
     print(f"(21) 2-decimation: Schur identity exact, carries are units, blocks do not track the skeleton; skeleton -> v(det A): "
           f"{ {k: sorted(v) for k, v in seen.items()} } [{time.time() - t0:.0f} s]")
+
+    # ---- (22): the squeeze as a Newton-polygon comparison ----
+    import numpy as np
+    MODF = 1 << 20
+
+    class LPf:
+        def __init__(self, arr, off):
+            self.a = np.asarray(arr, dtype=np.int64) % MODF
+            self.off = off
+
+        def __add__(s, o):
+            lo, hi = min(s.off, o.off), max(s.off + len(s.a), o.off + len(o.a))
+            r = np.zeros(hi - lo, dtype=np.int64)
+            r[s.off - lo:s.off - lo + len(s.a)] += s.a
+            r[o.off - lo:o.off - lo + len(o.a)] += o.a
+            return LPf(r, lo)
+
+        def __sub__(s, o):
+            return s + LPf(-o.a, o.off)
+
+        def __mul__(s, o):
+            return LPf(np.convolve(s.a, o.a) % MODF, s.off + o.off)
+
+        def scal(s, c):
+            return LPf(s.a * c, s.off)
+
+    def fmono(k):
+        return LPf([1], k)
+
+    def formal_B(ks):
+        """G = I * B(x) as a formal Laurent polynomial (o026gi Cyc.G read in Z[x, 1/x][I]/(I^2 + 1)); returns B"""
+        Z = LPf([0], 0)
+        def mul(p, q):
+            return (p[0] * q[0] - p[1] * q[1], p[0] * q[1] + p[1] * q[0])
+        def add(p, q):
+            return (p[0] + q[0], p[1] + q[1])
+        def sub(p, q):
+            return (p[0] - q[0], p[1] - q[1])
+        def qs(vs):
+            a, b = (Z, Z), (fmono(0), Z)
+            for eta in vs:
+                a, b = sub(b, mul(eta, a)), sub((a[0].scal(2), a[1].scal(2)), mul(eta, b))
+            e = [(fmono(0), Z), (Z, Z), (Z, Z), (Z, Z)]
+            for v in vs:
+                for r in range(3, 0, -1):
+                    e[r] = add(e[r], mul(v, e[r - 1]))
+            return add(mul(e[1], a), b), add(mul(e[3], a), mul(e[2], b))
+        q1, q2 = qs([(fmono(k) + fmono(-k), Z) for k in ks])
+        p1, p2 = qs([(Z, fmono(k) - fmono(-k)) for k in ks])
+        g = add(add(mul(q2, p1), mul(p2, q1)), (mul(q1, p1)[0].scal(2 * (len(ks) - 1)), mul(q1, p1)[1].scal(2 * (len(ks) - 1))))
+        assert not (g[0].a % MODF).any()
+        return g[1]
+
+    def formal_S(ks):
+        eta = [fmono(k) + fmono(-k) for k in ks]
+        tot = LPf([0], 0)
+        for S in itertools.combinations(range(len(ks)), 5):
+            p = fmono(0)
+            for i, j in itertools.combinations(S, 2):
+                p = p * (eta[i] - eta[j])
+            tot = tot + p
+        return tot
+
+    def taylor_v2(lp, jmax=640):
+        """v2 of the Taylor coefficients c_j of the polynomial at x = 1 + pi"""
+        a = lp.a % MODF
+        row = np.zeros(jmax, dtype=np.int64)
+        row[0] = 1
+        acc = np.zeros(jmax, dtype=np.int64)
+        for ai in a:
+            acc = (acc + int(ai) * row) % MODF
+            nxt = row.copy()
+            nxt[1:] = (row[1:] + row[:-1]) % MODF
+            row = nxt
+        return [None if x == 0 else v2(int(x)) for x in acc]
+
+    def phi(vs, n):
+        return min(n * v + j for j, v in enumerate(vs) if v is not None)
+
+    def phit(vs, t):
+        return min(v + j * t for j, v in enumerate(vs) if v is not None)
+
+    # (22a) [P] Theorem A on both polynomials: at level n the value of P(1 + pi) has valuation >= phi_P(n) = min_j (n v2 c_j + j), with
+    # equality when the minimum is unique.  Hence u(n) >= phi_B(n) - phi_S(n) - (4N + n - 20) - (the excess of S over its polygon).
+    # (22b) [P] Stable levels: let j_B be the first j with v2 c_j(B) = 1 (B = 0 mod 2) and j_S the first with c_j(S) odd.  For n > j_B the
+    # minima are unique (v2 >= 2 costs >= 2n), so v(G) = n + j_B and v(S1) = j_S exactly, and u(n) = d(J) := j_B - j_S - (4N - 20), a
+    # characteristic-2 constant: ord_(x=1)(B/2 mod 2) - ord_(x=1)(S mod 2) - (4N - 20).  So at stable levels the squeeze is an inequality
+    # in F2[x].  [T] d(J) >= 0 and d(J) = 0 or 4 mod 8 on every random exponent set (294 in scratch, 30 here).
+    named = [1, 9, 17, 49, 69, 97, 101]
+    vB, vS = taylor_v2(formal_B(named)), taylor_v2(formal_S(named))
+    jB = next(j for j, v in enumerate(vB) if v is not None and v <= 1)
+    jS = next(j for j, v in enumerate(vS) if v == 0)
+    assert vB[jB] == 1 and min(v for v in vB if v is not None) == 1 and (jB, jS) == (196, 152)
+    n = 256
+    C = cyc(n)
+    assert C.val(C.G(named)) == n + jB and C.val(S1(n, named)) == jS
+    assert C.val(C.G(named)) - (4 * 7 + n + emin(n, named)) - (C.val(S1(n, named)) - 20 - emin(n, named)) == jB - jS - 8 == 36
+    rnd = random.Random(22)
+    dvals = []
+    for _ in range(30):
+        N = rnd.choice([7, 9])
+        ks = sorted(rnd.sample(range(1, 256, 4), N))
+        vB2, vS2 = taylor_v2(formal_B(ks)), taylor_v2(formal_S(ks))
+        jb = next(j for j, v in enumerate(vB2) if v is not None and v <= 1)
+        js = next(j for j, v in enumerate(vS2) if v == 0)
+        assert vB2[jb] == 1
+        d = jb - js - (4 * N - 20)
+        assert d >= 0 and d % 8 in (0, 4), (ks, d)
+        dvals.append(d)
+    # (22c) [T] polygon domination: D(t) = phi_B(t) - phi_S(t) - 1 - (4N - 20) t >= 0 for all slopes t in (0, 2/n0] (levels >= n0/2);
+    # it fails only below n0/2, where the points collide.  (22d) [T] kinks: at the native level of the named seven-point set B has a
+    # tie (u = 68 against the polygon's 36); a kink of B only raises u, a kink of S could lower it (none seen).
+    for n0, ks in ((64, named), (64, [1, 9, 17, 49, 5, 33, 37]), (64, [89, 29, 97, 37, 41, 45, 113])):
+        N = len(ks)
+        vb, vs_ = taylor_v2(formal_B(ks)), taylor_v2(formal_S(ks))
+        D = lambda t: phit(vb, t) - phit(vs_, t) - 1 - (4 * N - 20) * t
+        assert min(D(Fraction(1, m)) for m in range(n0 // 2, 16 * n0 + 1)) >= 0
+        if ks[0] == 1:
+            assert min(D(Fraction(1, m)) for m in range(n0 // 4, n0 // 2)) < 0
+    Cn = cyc(64)
+    u_true = Cn.val(Cn.G(named)) - (28 + 64 + emin(64, named)) - (Cn.val(S1(64, named)) - 20 - emin(64, named))
+    assert u_true == 68 and phi(vB, 64) - phi(vS, 64) - (28 + 64 - 20) == 36
+    print(f"(22) stable u = j_B - j_S - (4N - 20): named 36 at 256; d(J) >= 0, 0/4 mod 8 on 30 sets (max {max(dvals)}); polygon domination "
+          f"for levels >= n0/2; named kink 68 > 36 [{time.time() - t0:.0f} s]")
     print("all claims pass.  The prize is not proved.")

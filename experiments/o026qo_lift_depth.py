@@ -326,7 +326,35 @@ Claims.
       Eleven points (every 16th lift): closeness 16, 24, 40, 104.  80 random two- and three-pair seeds of seven and nine points at 64: no kink
       at their birth level, true excess = frozen excess on all.  [C] not done: the distance of the cluster factor from Phi_2n(1 + T)
       (Eisenstein comparison) and the mod-8 digit characterisation of when (j_2, 2) lies on the line.
-Runtime: about 90 s (at load about 1).  The prize is not proved.
+  (28) [P] The top law for every odd N >= 5: B_J / 2 is not 0 mod 2, so G != 0 at every level above n*(J).
+      Work over F2 with y_j = x^(k_j), 0 < k_1 < ... < k_N (admissible exponents are distinct and may be taken in [0, 2n)), eta_j = y_j + 1/y_j,
+      rho_j = 1/eta_j (a series with top y_j^-1), e_k = e_k(eta), eps = sum_j rho_j, S = sum_j y_j^-1, and the derivation D = sum_j y_j^-1 d/d eta_j
+      (so D eta_j = y_j^-1, D rho_j = y_j^-1 rho_j^2, D(eps^2) = 0).  By (27), B_J / 2 = D(K_(N-1) F_N) mod 2.
+      Step 1 (reciprocal form).  e_(N-1) = e_N eps, so K_(N-1) = e_N (e3 eps + e2) and F_N = e_N (e1 eps + 1) mod 2, and since D(e_N^2) = 2(...) = 0,
+          B_J / 2 = e_N^2 D(Q),   Q = e1 e3 eps^2 + (e3 + e1 e2) eps + e2,
+          D(Q) = R + D(e3 + e1 e2) eps + D(e2),   R = eps^2 D(e1 e3) + (e3 + e1 e2) D(eps).
+      Step 2 (pairing; this is the cancellation of the naive top).  Using e2 = e2^(a) + eta_a e1^(a), e3 = e3^(a) + eta_a e2^(a) (superscript (a):
+      without point a) and S + y_a^-1 = S^(a):
+          R = sum_a [ rho_a^2 S^(a) e3  +  rho_a^2 e1 sum_(j != a) y_j^-1 e2^(j)  +  y_a^-1 rho_a e1 e1^(a) ].
+      The two tops of eps^2 D(e1 e3) and (e3 + e1 e2) D(eps), both -3.1_1 + 1_(N-1) + 2.1_N, are the j = a terms that this rewriting removes.
+      Step 3 (dominance).  Order exponent vectors by tail sums (f <= g iff sum_(l>=m) f_l <= sum_(l>=m) g_l for all m); then
+      w(f) = sum_m (k_m - k_(m-1)) tail_m(f) is strictly larger for the dominant vector, and a product of factors with tail-dominant tops of
+      coefficient 1 has the sum of the tops as tail-dominant top, coefficient 1.  Tops: eta_j -> 1_j, rho_j -> -1_j, e_k -> 1 on the top k
+      indices, S^(a) -> -1 at the least index != a, sum_(j != a) y_j^-1 e2^(j) -> the term with j the least index != a.  With
+      f* = -2.1_1 - 1_2 + 1_(N-1) + 2.1_N (tails 2, 3, ..., 3, 2, 0 from m = N down to m = 1):
+        - the term rho_1^2 e1 y_2^-1 e2^(2) has top exactly f*, coefficient 1;
+        - every other term of R has top strictly below f*: rho_1^2 S^(1) e3 (f* minus it is 1_N - 1_(N-2)); for a >= 2, rho_a^2 S^(a) e3
+          (difference -1_1 - 1_2 + 2.1_a + 1_N - 1_(N-2)) and rho_a^2 e1 sum y_j^-1 e2^(j) (difference -1_1 - 1_2 + 2.1_a); the last term
+          (difference -2.1_1 - 1_2 + 1_(N-1) + 2.1_a, or -2.1_1 - 1_2 + 3.1_N for a = N); all differences have nonnegative tails, not all 0;
+        - D(e3 + e1 e2) eps is dominated by -2.1_1 + 2.1_N and D(e2) by -1_1 + 1_N, both strictly below f*.
+      So D(Q) has the unique heaviest monomial y^(f*) with coefficient 1, and B_J / 2 = e_N^2 D(Q) has the unique heaviest monomial
+      y^(e*), e* = 2.1 + f* = (0, 1, 2, ..., 2, 3, 4), coefficient 1: the top power of x in B_J / 2 mod 2 is x^D, D = 2 sum k + 2 k_N + k_(N-1)
+      - 2 k_1 - k_2.  Hence for every admissible J (odd N >= 5), B_J / 2 != 0 mod 2, lambda(J) <= 2D(J), and by (24) G != 0 with excess
+      lambda - 4N - E_min at every level n > n*(J).  The step from (27)'s identity uses the section 60 degree structure, checked on 15 sets.
+      [T] The top bit of B_J / 2 mod 2 sits at x^D on random sets with N = 13, 15, 17, 19, 21 (harness), besides (25) and (27).
+      Not done: the cluster factor at a kink (factoring the degree-n segment over Q2 and comparing with Phi_2n(1 + T)).  What remains for CORE2
+      is the levels below n*(J), in particular the kink levels where a slope -1/n segment of length n sits on the supporting line.
+Runtime: about 85 s (at load about 1).  The prize is not proved.
 """
 import itertools
 import random
@@ -1575,6 +1603,19 @@ def part27():
           f"two-point lines, cluster length n [{time.time() - t:.0f} s]")
 
 
+def part28():
+    t = time.time()
+    rng = random.Random(11)
+    MOD = _LP.MOD
+    for N in (13, 15, 17, 19, 21):
+        ks = sorted(rng.sample(range(1, 400, 4), N))
+        B = formal_G(ks).B
+        nz = [i for i, c in enumerate(B.a) if (int(c) % MOD >> 1) & 1]
+        D = 2 * sum(ks) + 2 * ks[-1] + ks[-2] - 2 * ks[0] - ks[1]
+        assert B.off + nz[-1] == D
+    print(f"(28) top law at N = 13 ... 21: the top bit of B_J/2 mod 2 is x^D [{time.time() - t:.0f} s]")
+
+
 if __name__ == "__main__":
     t0 = time.time()
     F7, F11 = part1_2_3()
@@ -1598,4 +1639,5 @@ if __name__ == "__main__":
     part25()
     part26()
     part27()
+    part28()
     print(f"all claims hold [{time.time() - t0:.0f} s].  The prize is not proved.")

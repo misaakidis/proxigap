@@ -3693,6 +3693,21 @@ claim 17).
   ties; the same unit-carry argument applies to the √-measure Hankel and the cos–sin moment matrix. A level induction has to go through the
   dilation `J ↦ 2J` (Theorems 27.19–27.20). The prize is not proved.
 
+**The squeeze as a Newton-polygon comparison `[P]` / `[T]`** (harness `experiments/o026qn_bridge_excess.py`, claim 22).
+- *Picture.* For a fixed integer exponent set the certificate and the Vandermonde sum are two fixed Laurent polynomials, each read off its Newton
+  polygon at slope `1/n` except at kinks. High enough up both polygons sit on one vertex each (the first odd Taylor coefficient of `S`, the first
+  coefficient of `B` that is twice an odd number), `u` stops depending on the level, and the squeeze becomes a characteristic-2 statement. Below
+  that level kinks of `B` can only help; kinks of `S` are the only place the squeeze could break.
+- `[P]` `v(P at level n) ≥ φ_P(n) = min_j(n·v₂c_j + j)`, with equality off kinks; so `u(n) ≥ φ_B(n) − φ_S(n) − (4N + n − 20)` minus the cancellation of
+  `S` beyond its polygon.
+- `[P]` For `n > j_B` (`j_B` the first index with `v₂c_j(B) = 1`, `j_S` the first odd coefficient of `S`): `u(n) = d(J) = j_B − j_S − (4N − 20)`
+  `= ord_{x=1}(B/2 mod 2) − ord_{x=1}(S mod 2) − (4N − 20)`. Named `(1, 9, 17, 49, 69, 97, 101)`: `j_B = 196` (the `λ` of claim 26), `j_S = 152`,
+  `d = 36` (checked at level 256; at the native level 64, a kink of `B`, `u = 68`).
+- `[T]` `d(J) ≥ 0` and `≡ 0 or 4 mod 8` on 324 random exponent sets (maximum 12); polygon domination
+  `φ_B(t) − φ_S(t) − 1 − (4N − 20)t ≥ 0` for every slope `t ≤ 2/n₀`.
+- *Open:* `d(J) ≥ 0` as a theorem in `F₂[x]` (now that `B/2 mod 2` is the Wronskian of claims 27–28 and `S mod 2` is `σ₅`-type, a comparison of two
+  explicit char-2 polynomials); the levels between birth and `j_B`. The prize is not proved.
+
 **The resonance route: the frequency-pulling series `[P]` / `[T]` / `[D]` / `[C]`** (harness `experiments/o026qo_lift_depth.py`, claim 17).
 *Dictionary.* `P(u) = Σ_{j≤8} h_j u^j` is the response function, `u₀ = w₀ − 1` the commensurate driving frequency, `r₁` the natural frequency,
 and `excess = v(u₀ − r₁) − 16` the small divisor. Nothing below uses Liouville, the product formula or norms.
@@ -3906,6 +3921,25 @@ the sign of `sin(2^t α)` is the `t`-th binary digit). Depths relative to the fl
   three-pair seeds of seven and nine points at level 64, none has a kink at its birth level.
 - *Open:* the top law for general `N`; the distance of the degree-`n` cluster factor from `Φ_{2n}(1 + T)`; the mod-8 digit characterisation of when
   `(j₂, 2)` lies on the line. The prize is not proved.
+
+**The top law for every odd `N` `[P]` / `[T]`** (harness `experiments/o026qo_lift_depth.py`, claim 28). Over `F₂`, with `y_j = x^{k_j}`,
+`0 < k₁ < … < k_N`, `η_j = y_j + 1/y_j`, `ρ_j = 1/η_j`, `ε = Σ_j ρ_j`, `S = Σ_j y_j^{−1}` and the derivation `D = Σ_j y_j^{−1}∂/∂η_j` (so `Dη_j = y_j^{−1}`,
+`Dρ_j = y_j^{−1}ρ_j²`, `D(ε²) = 0`), claim 27 gives `B_J/2 ≡ D(K_{N−1}F_N) mod 2`.
+- *Reciprocal form.* `e_{N−1} = e_Nε`, so `K_{N−1} = e_N(e₃ε + e₂)` and `F_N = e_N(e₁ε + 1) mod 2` (consistent with claim 27's support `l ∉ T`, `i ≠ l′`:
+  `e₃ε = (e₃ε)_{l∉T} + (N − 2)e₂` and `e₁ε = (e₁ε)_{i≠l′} + N`); `D(e_N²) ≡ 0`, so `B_J/2 = e_N²·D(Q)` with `Q = e₁e₃ε² + (e₃ + e₁e₂)ε + e₂`.
+- *The pairing.* Writing `D(Q) = R + D(e₃ + e₁e₂)·ε + D(e₂)` and rewriting `R` through the deletions `e_k = e_k^{(a)} + η_a e_{k−1}^{(a)}`,
+  `S + y_a^{−1} = S^{(a)}`, removes exactly the two equal naive tops `−3·1₁ + 1_{N−1} + 2·1_N` (the `j = a` terms): the involution that cancels the
+  heavier candidates.
+- *Dominance.* Order exponent vectors by tail sums; `w(f) = Σ_m (k_m − k_{m−1})·tail_m(f)` is strictly larger for the dominant vector, and tops
+  multiply. With `f* = −2·1₁ − 1₂ + 1_{N−1} + 2·1_N`, the term `ρ₁²e₁y₂^{−1}e₂^{(2)}` has top `f*` with coefficient 1 and every other term of `D(Q)` a
+  strictly dominated top. So `B_J/2 mod 2` has the unique heaviest monomial `y^{e*}`, `e* = 2·1 + f* = (0, 1, 2, …, 2, 3, 4)`, coefficient 1: top
+  power `x^D`, `D = 2Σk + 2k_N + k_{N−1} − 2k₁ − k₂`.
+- **Conclusion** `[P]` (given the §60 degree structure of the Pell forms, checked on 15 random sets in claim 27): for every admissible `J` with odd
+  `N ≥ 5`, `B_J/2 ≢ 0 mod 2`, `λ(J) ≤ 2D(J)`, and by claim 24 `G ≠ 0` at every level `n > n*(J)`, with excess `λ − 4N − E_min` there. Since
+  `n* ≤ λ ≤ 2D` and the exponents lie below `2n₀`, accidents of `J` are confined to the levels from its birth `n₀` up to `λ(J)`, a window of at most
+  about `log₂(8N + 12)` octaves. `[T]` the top bit sits at `x^D` on random sets with `N = 13, …, 21`.
+- *Open:* the levels below `n*(J)`, in particular the kink levels where a slope `−1/n` segment of length `n` sits on the supporting line (the seed
+  births); the freeze by the second level. The prize is not proved.
 
 **What remains, in CORE2's terms.**
 - CORE2 (framework §§166, 178) needs `G ≠ 0` and a seed birth bound `B(n)` linear in `n`. The data give `B(64) = 184` and `B(128) ≥ 344`.
