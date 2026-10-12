@@ -500,7 +500,26 @@ Claims.
       [T] All lifts examined are seeds (four quarter-turn pairs at eleven points, three at seven), and among them both covered and doubly
       cancelling kinks occur: being a seed is not sufficient for double cancellation; necessity is untested (kinks at non-seed births did
       not occur in the samples).
-Runtime: about 100 s (at load about 1).  The prize is not proved.
+  (37) The 2-power cyclotomic part of B_J: the antipodal-pair law (AP), and what is left of CORE2.
+      G at level m is i B_J(zeta_2m), so G = 0 at level m iff x^m + 1 = Phi_2m divides B_J; e_m := its multiplicity.
+      [P] "If" direction with multiplicity.  Let the fold of J to level m have no coincident points, p antipodal pairs and s = N - 2p singles.
+      Iterating section 116, G_N = +- prod_pairs (2 - eta_a^2)^2 G_s(singles) identically on the antipodal locus, and G_1 = G_3 = 0 identically,
+      so s in {1, 3} gives B_J(zeta_2m) = 0, e_m >= 1.  For s = 1, breaking any one pair leaves s' = 3 singles, so G vanishes on each of the p
+      hypersurfaces where only one pair is broken; the derivative along the curve x -> x^k (every pair broken to first order) is the sum of
+      those partial derivatives, hence 0: e_m >= 2.  In general e_m >= (5 - s)/2 for s <= 3.
+      [T] Exact law (scratch apsurvey.py, cyclo.py; 120 random sets of 7, 9, 11 points with exponents < 256, half of them built with
+      quarter-turn pairs, all levels m = 1 ... 256 without coincidences: 358 cases): e_m = 2 if s = 1, e_m = 1 if s = 3, e_m = 0 if s >= 5,
+      without exception (s = 5: 40 cases, s > 5: 282).  Named sets: seven points e_32 = 2 (three pairs and a single), nine points e_32 = 2,
+      eleven points e_32 = 1 (four pairs, three singles).  At levels with coincident points other factors appear (e.g. (x^4 + 1)^14 at eleven
+      points, (x^16 + 1)^4 for a seven-point set with a double pair); they are not admissible levels.
+      [D] So (AP) holds on the data in the sharp form "x^m + 1 | B_J iff the fold to level m has at most three singles", with the
+      multiplicity (5 - s)/2; the "only if" direction at s >= 5 is exactly CORE2 for s points (G_s(rest) != 0 times the explicit factor), and
+      at the configuration's own level (p = 0, s = N) it is CORE2 itself.  What remains: Q = B_J / (2-power cyclotomic part) has no factor
+      x^n + 1 at an admissible level.
+      [P] The F2 handle on Q: each x^m + 1 is (1 + x)^m mod 2 and monic, so Q has top coefficient +-2 and ord_(x=1)(Q/2 mod 2) = lambda(J) - sum_m m e_m;
+      x^n + 1 | Q forces ord_(x=1)(Q/2 mod 2) >= n.  [T] This is not restrictive: seven points (lift 0) give 196 - 121 = 75 >= 64.  A Kronecker
+      or Mahler-measure argument gives nothing here either (cyclotomic factors do not change the Mahler measure).  So the "only if" stays open.
+Runtime: about 105 s (at load about 1).  The prize is not proved.
 """
 import itertools
 import random
@@ -2049,6 +2068,71 @@ def part36():
     print(f"(36) seeds carry their exact zeros as cyclotomic factors of B_J (121 ticks at level 64 on both sets) [{time.time() - t:.0f} s]")
 
 
+def part37():
+    t = time.time()
+    P_ = [67108859, 67108837]
+    old = _LP.MOD
+
+    def divide(a, m, p):
+        a = [int(x) % p for x in a]
+        q = [0] * max(0, len(a) - m)
+        for i in range(len(a) - 1, m - 1, -1):
+            c = a[i]
+            if c:
+                q[i - m] = c
+                a[i] = 0
+                a[i - m] = (a[i - m] - c) % p
+        return q, not any(a[:m])
+
+    def cyclo(ks, ms):
+        polys = {}
+        for p_ in P_:
+            _LP.MOD = p_
+            polys[p_] = list(formal_G(ks).B.a)
+        _LP.MOD = old
+        e = {}
+        for m in ms:
+            k = 0
+            while True:
+                outs = {p_: divide(polys[p_], m, p_) for p_ in P_}
+                if all(o[1] for o in outs.values()):
+                    for p_ in P_:
+                        polys[p_] = outs[p_][0]
+                    k += 1
+                else:
+                    break
+            e[m] = k
+        return e
+    ms = [256, 128, 64, 32, 16, 8, 4, 2, 1]
+    rng = random.Random(3)
+    cases = 0
+    for _ in range(30):
+        N = rng.choice([7, 9, 11])
+        hi = 256
+        m0 = rng.choice([16, 32, 64])
+        p = rng.randint(1, (N - 1) // 2)
+        pts = set()
+        for b in rng.sample(range(1, 2 * m0, 4), p):
+            pts.add(b + 2 * m0 * rng.randrange(hi // (2 * m0)))
+            pts.add(b + m0 + 2 * m0 * rng.randrange(hi // (2 * m0)))
+        while len(pts) < N:
+            pts.add(rng.randrange(1, hi, 4))
+        ks = sorted(pts)[:N]
+        e = cyclo(ks, ms)
+        for m in ms:
+            res = [k % (2 * m) for k in ks]
+            if len(set(res)) < N:
+                continue
+            from collections import Counter as _C
+            cls = _C(r % m for r in res)
+            pp = sum(1 for v in cls.values() if v == 2)
+            s_ = N - 2 * pp
+            assert e[m] == ((5 - s_) // 2 if s_ <= 3 else 0), (ks, m, s_, e[m])
+            cases += 1
+    _LP.MOD = old
+    print(f"(37) antipodal-pair law e_m = 2, 1, 0 for s = 1, 3, >= 5 on {cases} (set, level) cases [{time.time() - t:.0f} s]")
+
+
 if __name__ == "__main__":
     t0 = time.time()
     F7, F11 = part1_2_3()
@@ -2081,4 +2165,5 @@ if __name__ == "__main__":
     part34()
     part35()
     part36()
+    part37()
     print(f"all claims hold [{time.time() - t0:.0f} s].  The prize is not proved.")

@@ -281,7 +281,22 @@ Claims added for (C_lin) (Kummer note section 27.9, continued).
           exactly, 108 ticks above the (Tw) threshold.
  (58) [C] What remains for link (C): (Tw-formal); T''s Newton deficit < n (data <= 8); and (F') above 3n/4, equivalently: no kink of P at
           turn n/2 whose parity-lemma value differs from m2(P).
-Runtime: about 75 s.  The prize is not proved.
+ (59) [P] What (F') above 3n/4 is.  At turn n/2 the Newton condition for P reads v2(c_j) > 2 (m2 - j)/n for j < m2.  For j < floor_P
+          Proposition B for Box chords (28) gives n/2 v2(c_j) + j >= floor_P + 3 (floor_P - j), enough below floor_P - sk/6; for
+          floor_P <= j < m2 the c_j are even.  So, with sk = 2 (m2 - floor_P), for 3n/4 <= sk < 3n/2:
+              (F')  <=>  c_j(P) = 0 mod 4 for every j in W = [floor_P - sk/6, floor_P + (sk - n)/2]
+          (W is empty below 3n/4, which is claim 28's window; from 3n/2 on, mod-8 conditions for j <= m2 - n join in).
+ (60) [T] On the 72 census configurations with skeleton >= 48 (scratch mod4.py, mod4b.py) the congruences hold at every position of W.
+          Below the floor every single committee coefficient is already = 0 mod 4 on 416 of the 480 positions; at and above the floor
+          (j - floor in [0, 8]) cross-committee cancellation is needed almost everywhere.  Example (skeleton 64, j = floor): 16 least committees
+          with residues 1 (6 of them) and 3 (10) and 16 committees = 2 mod 4 sum to 0 mod 4.
+ (61) [D] The committee-wise vanishing below the floor comes from even numbers of order-one carries: at one below a committee's leading
+          index the carries are its ten sum factors (constant term 2) and its p(5 - p) odd-chord difference factors (p = number of even j),
+          both even counts of terms = 2 mod 4.
+ (62) [C] Residual: a mod-4 parity law for the folded committee sum, sum_B c_j(A_B) = 0 mod 4 on W at and above the floor: the least-family
+          count and its carries modulo 4 (the content-event carry).  Theorem C2 one Witt level up (e2 = c_N sigma5^2) concerns sigma^2, not
+          sigma, so it does not give this digit directly.
+Runtime: about 80 s.  The prize is not proved.
 """
 import collections
 import itertools
@@ -1362,6 +1377,21 @@ def parity_claims(t0):
           f"[{time.time() - t0:.0f} s]")
 
 
+# ---- claims (59)-(62): the mod-4 window of (F') ----
+def window_claims(t0):
+    for ks in ([1, 5, 17, 21, 25, 33, 37, 49, 53], [1, 5, 9, 77, 17, 21, 25, 33, 37, 105, 109, 49, 57], [1 + 4 * j for j in range(15)]):
+        ks = sorted(ks, key=lambda k: k % 64)
+        cs = taylor_np(P_np(ks))
+        m2 = len(cs) - 1
+        flP = emin(64, ks) // 2
+        sk = 2 * (m2 - flP)
+        assert sk >= 48
+        W = range(flP - sk // 6, flP + (sk - 64) // 2 + 1)
+        assert all(vP(cs[j]) is None or vP(cs[j]) >= 2 for j in W)
+    print(f"(59)-(62) the (F') window: c_j(P) = 0 mod 4 on W = [floor - sk/6, floor + (sk - n)/2] on rows with skeleton >= 3n/4 "
+          f"[{time.time() - t0:.0f} s]")
+
+
 if __name__ == "__main__":
     t0 = time.time()
 
@@ -1458,4 +1488,5 @@ if __name__ == "__main__":
     block_claims(t0)
     restdom_claims(t0)
     parity_claims(t0)
+    window_claims(t0)
     print("all claims pass.  The prize is not proved.")

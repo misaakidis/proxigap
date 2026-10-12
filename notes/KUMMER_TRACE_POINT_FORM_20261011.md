@@ -4149,6 +4149,26 @@ group `Z[x]/(Φ_{2n}, B_J)` (Fox's homology of a cyclic cover).
 - `[C]` *Open for (R1):* why the offset-`n/2` group cannot have odd size while all smaller offsets are even, or a bound on how deep `R₁ + R₂` cancels with the
   other second-layer residuals. The prize is not proved.
 
+**The 2-power cyclotomic part of `B_J`: the antipodal-pair law `[P]` / `[T]` / `[D]`** (harness `experiments/o026qo_lift_depth.py`, claim 37).
+*Reformulation.* `G` at level `m` is `i·B_J(ζ_{2m})`, so `G = 0` at level `m` iff `xᵐ + 1 = Φ_{2m}` divides `B_J`: the 2-power cyclotomic part `Π_m (xᵐ + 1)^{e_m}` of the one
+polynomial `B_J` lists every level where the folded configuration vanishes exactly, and CORE2's nonvanishing at the configuration's own level `n` is
+`e_n = 0`. Fold `J` to level `m` (no coincident points), with `p` antipodal pairs and `s = N − 2p` singles.
+- `[P]` *"If" direction with multiplicity.* Iterating §116 on the antipodal locus, `G_N = ±Π_pairs(2 − η_a²)²·G_s(singles)` identically; `G₁ = G₃ = 0` gives
+  `e_m ≥ 1` for `s ∈ {1, 3}`. For `s = 1`, breaking any single pair leaves 3 singles, so `G` vanishes on each of the `p` hypersurfaces with exactly one pair
+  broken; moving along `x → x^k` breaks every pair to first order, the derivative is the sum of those partials, all zero, so `e_m ≥ 2`. In general
+  `e_m ≥ (5 − s)/2` for `s ≤ 3`.
+- `[T]` *Exact law* (120 random sets of 7, 9, 11 points, exponents below 256, half with quarter-turn pairs; every level `m = 1…256` without coincident
+  points, 358 cases, no exception): `e_m = 2, 1, 0, 0` for `s = 1, 3, 5, > 5` (15, 21, 40, 282 cases). Named: seven points `e₃₂ = 2`, nine points
+  `e₃₂ = 2`, eleven points `e₃₂ = 1`. At levels with coincident points further factors appear (`(x⁴ + 1)¹⁴`, `(x¹⁶ + 1)⁴`), not admissible levels. The
+  harness re-checks 94 cases.
+- `[D]` On the data (AP) holds as: `xᵐ + 1 | B_J` exactly when the fold to level `m` has at most three singles, with multiplicity `(5 − s)/2`. The
+  "only if" at `s ≥ 5` is CORE2 for `s` points (`G` = explicit factor × `G_s(rest)`), and at the configuration's own level (`p = 0`, `s = N`) it is CORE2
+  itself: `Q = B_J/(cyclotomic part)` has no factor `xⁿ + 1` at an admissible level.
+- `[P]` *The `F₂` handle on `Q`, and why it does not close.* Each `xᵐ + 1 ≡ (1 + x)ᵐ mod 2` is monic, so `Q` keeps the top coefficient `±2` and
+  `ord_{x=1}(Q/2 mod 2) = λ(J) − Σ_m m·e_m`; `xⁿ + 1 | Q` forces this `≥ n`, which is not restrictive (`196 − 121 = 75 ≥ 64` for the seven-point set).
+  Kronecker / Mahler measure give nothing (cyclotomic factors have measure 1). *Census:* `c128all` about a fifth done, no zero certificate. The
+  prize is not proved.
+
 **What remains, in CORE2's terms.**
 - CORE2 (framework §§166, 178) needs `G ≠ 0` and a seed birth bound `B(n)` linear in `n`. The data give `B(64) = 184` and `B(128) ≥ 344`.
 - Skeleton half: `[P]` wherever the uniform law is proved (`≤ 2n − 36`). It transfers to the true skeleton below `3n/4` `[P]`, and above `3n/4` by
@@ -4434,6 +4454,22 @@ about 40 s).
   predicts `v(T′(ζ_{2n}))` exactly, 108 ticks above the (Tw) threshold (scratch `tkink.py`).
 - `[C]` *What remains for link (C)* (claim 58): (Tw-formal); `T′`'s deficit below `n`; (F′) above `3n/4` (no kink of `P` at turn `n/2` whose lemma value
   differs from `m₂(P)`). The prize is not proved.
+
+**(F′) above `3n/4` is a mod-4 parity law `[P]` / `[T]` / `[D]` / `[C]`** (harness `experiments/o026qp_no_carry.py`, claims 59–62).
+- *Picture.* Past `3n/4` the folded committee sum needs two digits of cancellation just above its floor: the first is the parity law of the least
+  families (the odd-count theory), the second the least-family count and its carries mod 4. Below the floor each committee supplies that digit by
+  itself; at and above the floor the committees must cooperate (the content-event carry of STATE.md checkpoint 4).
+- `[P]` (claim 59) At turn `n/2` the Newton condition for `P` reads `v₂(c_j) > 2(m₂ − j)/n` for `j < m₂`. Below the floor Proposition B for Box chords gives
+  `(n/2)v₂(c_j) + j ≥ floor_P + 3(floor_P − j)`, enough below `floor_P − sk/6`; from the floor up the `c_j` are even. So with `sk = 2(m₂ − floor_P)` and
+  `3n/4 ≤ sk < 3n/2`: **(F′) `⟺ c_j(P) ≡ 0 mod 4` for every `j ∈ W = [floor_P − sk/6, floor_P + (sk − n)/2]`**. `W` is empty below `3n/4` (claim 28's window);
+  from `3n/2` on, mod-8 conditions for `j ≤ m₂ − n` join in.
+- `[T]` (claim 60; the 72 census configurations with skeleton `≥ 48`) the congruences hold at every position of `W`. Below the floor a single committee
+  coefficient is already `≡ 0 mod 4` on 416 of 480 positions; at and above the floor cancellation across committees is needed almost everywhere
+  (skeleton 64, `j = floor`: 16 least committees with residues 1 (×6) and 3 (×10) mod 4, plus 16 further committees `≡ 2 mod 4`, total `≡ 0 mod 4`).
+- `[D]` (claim 61) One index below a committee's leading index its carries are its ten sum factors (constant term 2 each) and its `p(5 − p)` odd-chord
+  difference factors (`p` the number of even `j`): even counts of terms `≡ 2 mod 4`.
+- `[C]` (claim 62) The mod-4 parity law `Σ_B c_j(A_B) ≡ 0 mod 4` on `W` at and above the floor; Theorem C2 one Witt level up concerns `σ²`, not `σ`, so it does
+  not give this digit. Link (C) needs it, (Tw-formal) and `T′`'s deficit below `n`. The prize is not proved.
 
 **Status of addendum 4.**
 - *New `[P]`:*
