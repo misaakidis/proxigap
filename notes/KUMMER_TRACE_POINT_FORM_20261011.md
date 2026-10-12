@@ -3930,6 +3930,50 @@ claim 27).
   committees), with explicit one-body weights `w_a³`. The `w`-side (`B/2 = e_N²D(Q)`) needs the same treatment. `Q` is only infinitesimally
   translation-invariant (`D₀Q = 0`; finite translations change it, checked), so its centred form is not automatic. The prize is not proved.
 
+**(35) The certificate is a square in Box coordinates: R2 is `ord Λ ≥ ord σ₅ − 1` `[P]` / `[T]` / `[D]`** (harness `experiments/o026qn_bridge_excess.py`, claim 35).
+
+- *Picture.* The certificate side of the squeeze is not a committee sum at all once it is written in moments. It is a derivation of
+  one symmetric function, weighted by a one-body algebraic weight. Its order is the order of a single derivative `Λ`, and the `4N − 20` of
+  the squeeze is Frobenius bookkeeping: the degree of homogeneity, not cancellation.
+- `[P]` (35a) *Leave-one-out form and moment form.* From `B/2 = e_N²·D(Q)` (claim 23; o026qo claims 27–28), using `D(e_N²) = 0` in
+  characteristic 2, `∂_jε² = 0` and `∂_jε = 1/η_j²`, with `P = e_N²Q`:
+  - `∂P/∂η_j = η_j²·e^{(j)}_{N−2}·[s·e^{(j)}_{N−2} + g·e^{(j)}_1]`, where `s = e₃ + e₁e₂`, `g = e_N + e₁e_{N−1}`, and `e^{(j)}` omits point `j`.
+  - Hence `B/2 = Σ_j y_j^{−1}·∂P/∂η_j`.
+  - Equivalently, with `M_i = Σ_j η_j^i/y_j`: `B/2 = s(e_{N−1}²M₀ + e_N²M₋₂) + g(e₁e_N M₀ + gM₁ + e_{N−1}M₂)`.
+  - The weights `1/y_j` may be shifted by `c + c′η_j`, because `Σ_j∂_jQ = 0` and `Σ_jη_j∂_jQ = 2Q = 0`. In particular `B/2` is invariant
+    under `y → 1/y`.
+  - Asserted on 8 sets, `N = 5` to `11`.
+- `[P]` (35b) *Box square root.*
+  - `P` is homogeneous of degree `2N + 2` over `F₂`, so at `η = u·b²` (with `b_j = Box_{k_j}`) we get
+    `∂P/∂η_j = u^{2N+1}·(∂P/∂η_j)(b)²`. Also `1/y_j = x·z_j²` with `z_j = x^{−(k_j+1)/2}`.
+  - Hence **`B/2 = x·u^{2N+1}·Λ²`**, with `Λ = Σ_j z_j·(∂P/∂η_j)(b)`. With `S mod 2 = u^{10}σ₅(b)²`, this gives
+    **`d = 2(ord Λ − ord σ₅(b) + 1)`**.
+  - So R2 at stable levels is exactly `ord Λ ≥ ord σ₅(b) − 1`, with no `N`-dependent constant.
+  - `s = p₃ + p₁³ = P₃` is the centred moment of o026qr claim 3, and is translation invariant; `g` is not.
+  - `z_j` solves `x z² + (1 + x)b_j z + 1 = 0`.
+  - Asserted on the same sets: `d = 36, 12, 4, 0, 0, 0, 0, 0`.
+- `[T]` (35c) *Which terms set `ord Λ`.*
+  - In Box variables the five moment-form terms sit 7 to 99 below `ord Λ` (30 random sets): with plain weights four of them tie and
+    cancel; with centred weights (`z + Σz`) two tie, `s·e_N²M₋₂` and `g·e_{N−1}M₂`.
+  - The pole moment `M₋₂` does not carry the `4N − 20`; (35b) does. No centring tried aligns the `B`-side with `P₃, P₅, P₇` beyond
+    `s = P₃`.
+  - Named set: `ord Λ = 83`, plain term orders `(20, 20, 20, 40, 20)`, centred `(–, 40, –, 59, 40)`.
+- `[T]` (35d) *Tropical FRI probe* (o026qr claim 11).
+  - The excess at `n = 64, 128, 256, 512` is `68, 36, 36, 36` (named set) and `12, 12, 12, 12` (tie set).
+  - At stable levels the minimal `B`-leaf is 1 (`×24, ×72` named; `×32, ×60` tie set) and the minimal `S₁`-leaf is 0.
+  - The tie-set structure (`d − d_pair = −16`, the level-132 square) has no signature in the leaves: they are totals of the committee
+    sums.
+- `[D]` (35e) The diameter tournament is a lossless re-encoding (`v = n·cont₂ + ord_{x+1}` of the primitive part). At stable levels it is
+  claim 26's Lucas weight, on the same layer as `B/2 mod 2`. R2's pair, cube and square cancellations happen among the leaves of the
+  committee summands, upstream of the tie rule.
+- `[C]` *R2, restated:* `ord Λ ≥ ord σ₅(b) − 1`.
+  - `Λ` is a derivation (one-body algebraic weight `z`) of `P = e_N²(e₁e₃ε² + P₃ε + e₂)`, with `ε = Σ1/η`.
+  - `σ₅(b) = P₃P₇ + P₅²`.
+  - `P₃` is shared by the two sides.
+  - Next: expand `Λ` in centred moments and test `Λ ≡ π^{−1}σ₅(b)·unit` on aligned skeletons. The obstruction is the non-invariant part
+    `g`, together with the `e^{(j)}_{N−2}` weights.
+  - The prize is not proved.
+
 **The resonance route: the frequency-pulling series `[P]` / `[T]` / `[D]` / `[C]`** (harness `experiments/o026qo_lift_depth.py`, claim 17).
 *Dictionary.* `P(u) = Σ_{j≤8} h_j u^j` is the response function, `u₀ = w₀ − 1` the commensurate driving frequency, `r₁` the natural frequency,
 and `excess = v(u₀ − r₁) − 16` the small divisor. Nothing below uses Liouville, the product formula or norms.

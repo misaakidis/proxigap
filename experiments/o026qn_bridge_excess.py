@@ -286,6 +286,21 @@ Claims.
       sum differs, 212 against 196 -- claim 14's square; the halves {family + two-split cube}, {two one-split cubes} sit at 172 in both
       sums, so the group's w-sum is >= 172 > ord S = 136.  Residual of R2: pairs-of-pairs bounds for multi-split cubes and squares, i.e.
       a second-difference version of (30c) for the w-units.  Scratch (twins35): cubeL.py, cubeL2.py, cubeP.py, tieg.py.
+  (35) The certificate in moment form, and its Box square root.  [P] From B/2 = e_N^2 D(Q) with D(e_N^2) = 0 in characteristic 2:
+      d_j Q = s (eps^(j))^2 + (1 + eps e1) e1^(j) eta_j eps^(j), hence (P = e_N^2 Q) dP/d eta_j = eta_j^2 e_{N-2}^(j) [s e_{N-2}^(j) +
+      g e_1^(j)] and the leave-one-out form B/2 = sum_j y_j^-1 dP/d eta_j; with M_i = sum_j eta_j^i / y_j the M-form B/2 = s (e_{N-1}^2 M0
+      + e_N^2 M_{-2}) + g (e1 e_N M0 + g M1 + e_{N-1} M2), s = e3 + e1 e2, g = e_N + e1 e_{N-1} (the weights 1/y_j may be shifted by c +
+      c' eta_j).  [P] Box square root: with b_j = Box_kj, u = x + 1/x, eta = u b^2 and P homogeneous of degree 2N + 2 over F2,
+      B/2 = x u^(2N+1) Lambda^2 with Lambda = sum_j x^-(k_j+1)/2 (dP/d eta_j)(b), while S mod 2 = u^10 sigma5(b)^2; so d = 2 (ord Lambda -
+      ord sigma5(b) + 1): the 4N - 20 is Frobenius bookkeeping, and R2 at stable levels reads ord Lambda >= ord sigma5(b) - 1, with no
+      constant.  [P] s = p3 + p1^3 is translation invariant and equals P3 (o026qr claim 3); g is not.  [T] The five M-form terms in
+      Box variables lie 7 to 99 below ord Lambda and cancel (four-way tie with plain weights, two-way with centred weights); M_{-2}
+      does not carry the 4N - 20, and no centring tried aligns the B-side with P3, P5, P7.  [T] Tropical FRI probe (o026qr claim 11):
+      excess 68, 36, 36, 36 on the named set (n = 64..512) and 12 on the tie set; minimal stable B-leaf 1 (x24, x72; x32, x60), S1-leaf 0;
+      the tie-set structure (d - d_pair = -16, the level-132 square) is invisible in the leaves.  [D] Critique: the tournament is a
+      lossless re-encoding acting on the same layer as B/2 mod 2 (the Lucas weight of claim 26); R2's cancellations are XOR among the
+      committee summands' leaves, upstream of the tie rule, and R2 compares two polynomials.  Scratch (twins35): moment.py, moment2.py,
+      mterms.py, mterms2.py, lam.py, lamterms.py, tour.py, formal.py.
 Scratch runs (jetL; not repeated here): cubeorb.py (level 64, one class set per Galois orbit k -> a k, a = 1 mod 4, every lift: N = 11, 273
 orbits, maximum 184, two orbits above 112; N = 13, 35 orbits, maximum 176, one orbit above 112; no vanishing; the alignment law on every
 orbit and lift), cubes.py (near-cubes: at 64 every orbit with every lift for N = 7, 9; at 128 N = 7 (81 orbits, every lift), 9 (243), 15 (31),
@@ -294,7 +309,7 @@ with B >= 212 at 128, sampled), dlib.py (affine descent over the lift cube using
 Claim 29 scratch (twins35): census29.py / cen2.py (230 random seven-point sets: least family unique except 3 two-way ties; every
 size-2 least family and every tie a cherry swap), odd29.py (14 odd-weight sets), tie29.py (8 two-way ties), swaplaw.py (40 + 10
 deciding pairs at N = 7, 9; at N = 9 two more are single-point moves, |U| = 4), dmove.py (124 random double moves), madic.py.
-Runtime: about 2.3 minutes (140 s measured).  The prize is not proved.
+Runtime: about 2.2 minutes (133 s measured).  The prize is not proved.
 """
 import itertools
 import random
@@ -2315,4 +2330,167 @@ if __name__ == "__main__":
             assert (172, 172) in halves
     print(f"(34) (0,0,1,1) table for all A1: delta_a < delta_s unless r0 = r1 ({seen34}); one-split cubes w >= min(s, T_c + 2^L + 4); "
           f"level-132 square 212 vs 196 with halves at 172 [{time.time() - t0:.0f} s]")
+    # ---- (35): the certificate in moment form, and its Box square root ----
+    # (35a) [P] Leave-one-out form.  From B/2 = e_N^2 D(Q) (claim 23; o026qo claims 27-28) with D(e_N^2) = 0 in characteristic 2 and
+    # d_j e1 = 1, d_j e2 = e1 + eta_j, d_j e3 = e2 + e1 eta_j + eta_j^2, d_j eps = 1/eta_j^2, d_j eps^2 = 0, one finds
+    #   d_j Q = s (eps^(j))^2 + (1 + eps e1) e1^(j) eta_j eps^(j)       (eps^(j) = eps + 1/eta_j, e1^(j) = e1 + eta_j, s = e3 + e1 e2),
+    # and with e_N eps^(j) = eta_j e_{N-2}^(j), e_N (1 + eps e1) = g := e_N + e1 e_{N-1}:
+    #   dP/d eta_j = eta_j^2 e_{N-2}^(j) [s e_{N-2}^(j) + g e_1^(j)]   (P = e_N^2 Q),   B/2 = sum_j y_j^-1 dP/d eta_j.
+    # Summing with M_i = sum_j eta_j^i / y_j gives the M-form  B/2 = s (e_{N-1}^2 M0 + e_N^2 M_{-2}) + g (e1 e_N M0 + g M1 + e_{N-1} M2).
+    # The weights 1/y_j may be shifted by c + c' eta_j for any c, c' (sum_j d_j Q = 0, and sum_j eta_j d_j Q = 2Q = 0, Q being
+    # homogeneous of degree 2); in particular B/2 is unchanged under y -> 1/y.
+    # (35b) [P] Box square root.  With b_j = Box_kj (symmetric box), u = x + 1/x, eta_j = u b_j^2, and P homogeneous of degree 2N + 2
+    # over F2, dP/d eta_j at eta = u b^2 is u^(2N+1) (dP/d eta_j)(b)^2; and 1/y_j = x z_j^2 with z_j = x^-(k_j+1)/2.  Hence
+    #   B/2 = x u^(2N+1) Lambda^2,   Lambda = sum_j z_j (dP/d eta_j)(b),      and  S mod 2 = u^10 sigma5(b)^2,
+    # so  d = 2 (ord Lambda - ord sigma5(b) + 1):  the 4N - 20 is pure Frobenius bookkeeping (2 (2N+1) against 20), and R2 at stable
+    # levels is  ord Lambda >= ord sigma5(b) - 1  with no constant left.  [P] s = e3 + e1 e2 = p3 + p1^3 is translation invariant and
+    # equals P3, the centred third moment of o026qr claim 3; g is not translation invariant.  z_j is a root of x z^2 + (1 + x) b_j z + 1
+    # (the other root is 1/(x z_j)), so Lambda = sum_j zeta(b_j) d_j P(b) is a derivation with a one-body algebraic weight.
+    # (35c) [T] Which terms set ord Lambda: in Box variables the five M-form terms lie 7 to 99 below ord Lambda on 30 random sets and
+    # cancel (plain weights: a four-way tie of s e_{N-1}^2 M0, s e_N^2 M_{-2}, g e1 e_N M0, g e_{N-1} M2; centred weights z + sum z: a
+    # two-way tie of s e_N^2 M_{-2} and g e_{N-1} M2).  M_{-2} does not carry the 4N - 20 (the Frobenius degree does), and no centring
+    # tried aligns the B-side leading terms with P3, P5, P7.
+    # (35d) [T] The tropical FRI probe (o026qr claim 11): diameter leaves l_r = v2(C_r - C_(r+n)) of the formal B_J and S1 reproduce the
+    # excess 68, 36, 36, 36 (named set, n = 64..512) and 12 (tie set, every n); at stable levels the minimal B-leaf is 1 (24 resp. 72
+    # leaves at n = 256, 512 for the named set; 32, 60 for the tie set) and the minimal S1-leaf 0.  The tie-set structure (d - d_pair
+    # = -16, the level-132 square) has no signature in the leaves: the leaves are totals of the committee sums.
+    # (35e) [D] Critique of the tournament frame for R2: tropical FRI is a lossless re-encoding (with the negacyclic correction,
+    # v(G) = n cont_2 + ord_(x+1)(primitive part mod 2)); at stable levels it is the Lucas weight of the mod-2 support (claim 26), the same
+    # layer as B/2 mod 2.  The cancellations R2 needs -- pairs, cubes, squares -- are XOR cancellations among the leaves of the committee
+    # summands, upstream of the tie rule; the tournament compares within one polynomial, R2 between two.
+    def esym_list(vals, m):
+        e_ = [F2L(1)] + [F2L(0)] * m
+        for v_ in vals:
+            for r in range(m, 0, -1):
+                e_[r] = e_[r] + v_ * e_[r - 1]
+        return e_
+
+    def boxF(k_):
+        h_ = (k_ - 1) // 2
+        r = F2L(0)
+        for i in range(-h_, h_ + 1):
+            r = r + F2L(1, i)
+        return r
+
+    def dPj(vals, j):
+        N_ = len(vals)
+        e_ = esym_list(vals, N_)
+        s_, g_ = e_[3] + e_[1] * e_[2], e_[N_] + e_[1] * e_[N_ - 1]
+        ej = esym_list([vals[i] for i in range(N_) if i != j], N_ - 1)
+        return vals[j] * vals[j] * ej[N_ - 2] * (s_ * ej[N_ - 2] + g_ * ej[1])
+
+    rnd = random.Random(35)
+    uu = F2L(1, 1) + F2L(1, -1)
+    dl = []
+    for ks in [named, [5, 9, 149, 165, 173, 221, 253], [9, 33, 41, 77, 149, 193, 197]] + \
+            [sorted(rnd.sample(range(1, 256, 4), rnd.choice([5, 7, 9, 11]))) for _ in range(5)]:
+        N = len(ks)
+        B2, Sm, F = char2_forms(ks)
+        eta = [F2L(1, k_) + F2L(1, -k_) for k_ in ks]
+        e = esym_list(eta, N)
+        s, g = e[3] + e[1] * e[2], e[N] + e[1] * e[N - 1]
+        loo, M0, M1, M2, Mm2 = F2L(0), F2L(0), F2L(0), F2L(0), F2L(0)
+        for j, k_ in enumerate(ks):
+            yi = F2L(1, -k_)
+            loo = loo + yi * dPj(eta, j)
+            oth = F2L(1)
+            for i in range(N):
+                if i != j:
+                    oth = oth * eta[i]
+            M0, M1, M2, Mm2 = M0 + yi, M1 + eta[j] * yi, M2 + eta[j] * eta[j] * yi, Mm2 + yi * oth * oth
+        assert (loo + B2).b == 0                                                         # (35a) leave-one-out
+        assert (s * (e[N - 1] * e[N - 1] * M0 + Mm2) + g * (e[1] * e[N] * M0 + g * M1 + e[N - 1] * M2) + B2).b == 0   # M-form
+        b = [boxF(k_) for k_ in ks]
+        Lam = F2L(0)
+        for j, k_ in enumerate(ks):
+            Lam = Lam + F2L(1, -(k_ + 1) // 2) * dPj(b, j)
+        up = F2L(1)
+        for _ in range(2 * N + 1):
+            up = up * uu
+        assert (F2L(1, 1) * up * Lam * Lam + B2).b == 0                                  # (35b) B/2 = x u^(2N+1) Lambda^2
+        s5 = F2L(0)
+        for T in itertools.combinations(range(N), 5):
+            p_ = F2L(1)
+            for a, c_ in itertools.combinations(T, 2):
+                p_ = p_ * (b[a] + b[c_])
+            s5 = s5 + p_
+        u10 = F2L(1)
+        for _ in range(10):
+            u10 = u10 * uu
+        assert (u10 * s5 * s5 + Sm).b == 0
+        d = ord1(B2) - ord1(Sm) - (4 * N - 20)
+        assert d == 2 * (ord1(Lam) - ord1(s5) + 1)
+        eb = esym_list(b, N)
+        bar = F2L(0)
+        for t_ in b:
+            bar = bar + t_
+        P3 = F2L(0)
+        for t_ in b:
+            P3 = P3 + (t_ + bar) * (t_ + bar) * (t_ + bar)
+        assert (eb[3] + eb[1] * eb[2] + P3).b == 0                                       # s = P3
+        dl.append(d)
+    assert dl[:3] == [36, 12, 4]
+    # (35c) on the named set: Box M-form terms (plain and centred weights) against ord Lambda = 83
+    b = [boxF(k_) for k_ in named]
+    eb = esym_list(b, 7)
+    sb, gb = eb[3] + eb[1] * eb[2], eb[7] + eb[1] * eb[6]
+    zs = [F2L(1, -(k_ + 1) // 2) for k_ in named]
+    zbar = F2L(0)
+    for t_ in zs:
+        zbar = zbar + t_
+    LamN = F2L(0)
+    for j in range(7):
+        LamN = LamN + zs[j] * dPj(b, j)
+    assert ord1(LamN) == 83
+    for centred, want in ((False, [20, 20, 20, 40, 20]), (True, [None, 40, None, 59, 40])):
+        z_ = [t_ + zbar for t_ in zs] if centred else zs
+        Mb = [F2L(0)] * 3
+        Mm = F2L(0)
+        for j in range(7):
+            Mb = [Mb[0] + z_[j], Mb[1] + z_[j] * b[j], Mb[2] + z_[j] * b[j] * b[j]]
+            oth = F2L(1)
+            for i in range(7):
+                if i != j:
+                    oth = oth * b[i]
+            Mm = Mm + z_[j] * oth * oth
+        terms = [sb * eb[6] * eb[6] * Mb[0], sb * Mm, gb * eb[1] * eb[7] * Mb[0], gb * gb * Mb[1], gb * eb[6] * Mb[2]]
+        tot = F2L(0)
+        for t_ in terms:
+            tot = tot + t_
+        assert (tot + LamN).b == 0 and [ord1(t_) if t_.b else None for t_ in terms] == want
+    # (35d) tropical FRI probe
+    INF = 10 ** 9
+
+    def tour35(lp, n):
+        R = 2 * n
+        C = [0] * R
+        for idx, c_ in enumerate(lp.a):
+            C[(idx + lp.off) % R] += int(c_)
+
+        def val(ix, Rl):
+            if Rl == 2:
+                dd = (C[ix[0]] - C[ix[1]]) % MODF
+                return INF if dd == 0 else v2(dd)
+            a_, b_ = val(ix[0::2], Rl // 2), val(ix[1::2], Rl // 2)
+            if a_ == b_:
+                return INF if a_ == INF else 2 * a_ + 1
+            return 2 * min(a_, b_)
+        leaves = []
+        for r in range(n):
+            dd = (C[r] - C[r + n]) % MODF
+            leaves.append(INF if dd == 0 else v2(dd))
+        return val(list(range(R)), R), leaves
+    probe = {}
+    for ks in (named, [5, 9, 149, 165, 173, 221, 253]):
+        FB, FS = formal_B(ks), formal_S(ks)
+        for n in (64, 128, 256, 512):
+            vB, lB = tour35(FB, n)
+            vS, lS = tour35(FS, n)
+            probe[(ks[0], n)] = (vB - vS - (28 + n - 20), min(lB), lB.count(min(lB)), min(lS))
+    assert [probe[(1, n)][0] for n in (64, 128, 256, 512)] == [68, 36, 36, 36]
+    assert [probe[(5, n)][0] for n in (64, 128, 256, 512)] == [12, 12, 12, 12]
+    assert probe[(1, 256)][1:] == (1, 24, 0) and probe[(1, 512)][1:] == (1, 72, 0)
+    assert probe[(5, 256)][1:] == (1, 32, 0) and probe[(5, 512)][1:] == (1, 60, 0)
+    print(f"(35) B/2 in leave-one-out and moment form; B/2 = x u^(2N+1) Lambda^2, S = u^10 sigma5(b)^2, d = 2(ord Lambda - ord sigma5 + 1) "
+          f"(d = {dl}); s = P3; FRI probe excesses 68/36/36/36 and 12 [{time.time() - t0:.0f} s]")
     print("all claims pass.  The prize is not proved.")
