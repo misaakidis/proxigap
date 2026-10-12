@@ -2831,6 +2831,48 @@ claim 12).
 - Several lone points and demoted cherries are open.
 - The even-tie case rests on the round structure, which is `[T]`.
 
+**Theorem 27.19 (`σ₅` dilates for every odd `N`, given an odd least count) `[P]`** (harness `experiments/o026qm_direction_twist.py`, claim 16).
+Let `N` be odd and `J` = cherries plus a set `X` of lone points, `|X|` odd, in any trie. Assume:
+- **(H1)** the least closed family value `m*` is attained an odd number of times.
+
+Then `ord σ₅(2J) = 2·ord σ₅(J) + (ord σ₅(J) mod 2)`; equivalently `skeleton(2J) = 2·skeleton(J) + (skeleton(J) mod 2)`.
+
+Two further inputs were open when the harness claim was written, and both are now proved:
+- (H0) every closed family's order equals its formula value, at `J` and at `2J`: §27.5f, claims 20–25 of o026qj, all kinds;
+- (H2) split committees lie above the least family, at `J` and at `2J`: G2 for every trie and any odd number of lone points.
+
+*Picture.*
+- Every `J` splits into cherries (mutual-nearest pairs) and `s` lone points, `s` odd. Doubling shifts every 2-adic depth by one, so it keeps cherries,
+  lone points, classes and families.
+- A family value is a sum of binary weights:
+  - `2^l` at an ordinary level;
+  - the residue-cut weight `2^{t+1} − 2^{e₂+1}`;
+  - the genuine odd-led weight `2^{t+1} − 1`;
+  - the even energies `e(X₃)`, `e(X₅)`, `ε_c` and `2^{d+2}`.
+- Under `J ↦ 2J` everything doubles exactly except the genuine odd-led digit, which becomes `2(2^{t+1} − 1) + 1`.
+
+*Proof.*
+1. `[P]` *Doubling:* `value(2F) = 2·value(F) + u(F)` for every kind, where `u` counts the genuine odd-led weights.
+   - For one-lone kinds this is Theorem 27.17's doubling in `J_x`.
+   - For three-lone kinds the residue-cut weight is even and doubles exactly, while the odd-led weight gains `+1`. The minimising level set is
+     unique, so `w_c(2B) = 2·w_c(B) + u`.
+   - `e(2X) = 2·e(X)`.
+2. `[P]` *Parity:* when `u ≤ 1`, `u ≡ value (mod 2)`. Every other ingredient is even: `β ≥ 1`, every level is `≥ 1`, and `e(X)` is even for `|X|` odd.
+3. `[P]` *Least families have `u ≤ 1`.*
+   - A one-lone family with two odd-led sides is beaten by its caps (the double odd-led lemma).
+   - A three-lone family has one cube, so at most one odd-led level `t = m_max + 1`.
+   - Five-lone families have `u = 0`.
+
+   Hence `m*(2J) = 2m* + u*`, and the least families of `2J` are exactly the doubles of those of `J`, with the same odd count.
+4. By (H0)–(H2), `ord σ₅(J) = m*` and `ord σ₅(2J) = 2m* + u*`. ∎
+
+*Checks `[T]`.*
+- On 583 tries with 3 or 5 lone points, exact orders equalled the formula at `J` and `2J` for 3,167 one-lone, 2,951 three-lone and 99 five-lone
+  families.
+- `u = 2` occurred 3 times, never on a least family.
+- Dilation held on all 556 tries with an odd least count, and also on all 10 even-tie tries checked, which the theorem does not cover.
+- The proof needs neither (Γ) nor clean pairs.
+
 ### 27.5h The Box side is Lucas, and (Γ) at `m ≤ 3` for every `K` `[P]` / `[T]` / `[C]` / `[X]`
 
 *Harness `experiments/o026qm_direction_twist.py`, claim 13. Units: `box` and `geo` are the `π`-orders of `σ_m(y)` and `σ_m(x^{2K})`, and
@@ -2996,8 +3038,8 @@ pattern. What it still needs:
 6. **The dilation law for `σ₅` at `N ≥ 9`.** `[T]` It holds on 168 sets with `N = 9, 11, 13` and has no counterexample. The facet case is
    Theorem 27.11. By the square law, the parity rule R(k) and the bit-0 lemma (§27.5e), it reduces to a single input, a clean
    condensation pair at every level (Theorem 27.15).
-   With one lone point it is proved, given an odd minimum and split committees above it (Theorem 27.17, §27.5g); the proof uses
-   `value(2F) = 2·value(F) + u(F)`. In general,
+   It is proved for every odd `N` and every trie, given only an odd least-family count (Theorem 27.19, §27.5g). The proof uses
+   `value(2F) = 2·value(F) + u(F)`. Open: even least counts, where it held on all 10 sets checked. In general,
    in the Artin–Schreier coordinate (§27.5g) it reduces instead to (Γ): the minor has the order of the geometric Schur minor
    `s_{δ_m}(x^K)/V(x^K)`, except for odd sine-led sets. This needs no clean pairs. The direction twist proves (Γ) one direction at a time,
    and in the code-weight models given two inputs. (Γ) is proved at `m = 2, 3` for every `K` (Theorem 27.18). At every odd `m` it reduces to the
@@ -3073,6 +3115,8 @@ The nine-point upper half, uniformity in `N`, lemma (U) and the carries are open
 - *New `[P]` (§27.5g):* a Lucas formula for the geometric minor at every `K`, and Theorem 27.17: with one lone point, `σ₅` dilates whenever the
   least family is attained an odd number of times and split committees lie above it, because `value(2F) = 2·value(F) + u(F)`. *New `[X]`:*
   (Γ-par), and the power-of-2 form of the escaped zero pair.
+- *New `[P]` (§27.5g):* Theorem 27.19. `σ₅` dilates for every odd `N` and every trie whenever the least family is attained an odd number of
+  times: family values double exactly, except for one extra unit per genuine odd-led weight, and a least family has at most one of those.
 - *New `[P]` (§27.5h):* the Box side is a Lucas word (the Dickson injection form), only even twist counts set the order, and Galois acts on the
   twist count as the binary superset sum. (Γ) holds at `m = 2, 3` for every `K` (Theorem 27.18), by a norm identity. *New `[T]`:* the binary
   core of the uniform law at `m = 5`, through the flip word.

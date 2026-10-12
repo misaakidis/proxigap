@@ -89,7 +89,19 @@ Claims (each asserted below with counts; seed 5).
   (15e) [P] theta G' = Nm + Sh, a norm part (through l + sigma l) and a Hasse-shift part (through psi_s l - l).  [T] Odd alpha_5 is rare
         (10 of 26,205) and deeply sine-led: psi_2 = alpha_5 - 11 on 12/12 found sets; there Nm and Sh tie two digits below alpha_5 - 1 and
         cancel, so the first-order term does not lead where the parity is decided.
-Runtime: about 75 seconds.  The prize is not proved.
+  (16) Family doubling with several lone points, and Theorem 27.19 (note section 27.5k).  J = cherries (mutual-nearest pairs) + X, s = |X|
+      odd; closed families of o026qj (20): one-lone F(N, c0, c1) of J_x, three-lone (X3, class set B), five-lone X5.
+  (16a) [P] value(2F) = 2 value(F) + u(F), u(F) = number of odd-led weights 2^(t+1) - 1 used.  Under J -> 2J every depth shifts by one, so
+        e(X3), e(X5), eps_c, 2^(d+2) and every f_l = 2^l double; the residue-cut weight 2^(t+1) - 2^(e2+1) is even and doubles exactly;
+        the odd-led 2^(t+1) - 1 becomes 2(2^(t+1) - 1) + 1; the minimising level set is unique (o026qj (20e)).  One-lone kinds: (12f) in J_x.
+  (16b) [P] u(F) = value(F) mod 2 when u <= 1 (beta >= 1 and every level >= 1, so every other ingredient is even).
+  (16c) [P] A least family has u <= 1: a one-lone family with two odd-led sides is beaten by its caps (12e in J_x, the caps are closed
+        families of J); a three-lone family has one cube, so one odd-led level; five-lone u = 0.  Hence m*(2J) = 2 m* + (m* mod 2) and the
+        least families of 2J are the doubles of those of J (mixed ties included).
+  (16d) Theorem 27.19 [P given (H0)-(H2)]: (H0) exact family orders = formula values at J and 2J ([P] one- and five-lone, [T] three-lone),
+        (H1) m* attained an odd number of times, (H2) split committees above the least family at J and 2J ([P] one-lone kinds, [T] three-lone
+        split families).  Then ord sigma_5(2J) = 2 ord sigma_5(J) + (ord sigma_5(J) mod 2).  [T] samples; named set G (residue cut) 62 -> 124.
+Runtime: about 90 seconds.  The prize is not proved.
 """
 import os, sys, random, itertools, collections
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -713,6 +725,79 @@ def part15(rnd):
             check("(15e) [T] odd alpha_5: ord theta G' = alpha_5 - 1, while Nm and Sh tie two digits lower and cancel",
                   _sord15(Gp) == a5 and _sord15(Nm ^ Sh) == a5 - 1 and _sord15(Nm) == _sord15(Sh) == a5 - 3, K)
 part15(random.Random(15))
+
+# ---------------- (16) family doubling with several lone points; sigma_5 dilates (Theorem 27.19, conditional). ----------------
+def _fam16(QJ, chs, X):
+    """closed families of J = cherries + X: (kind, committees, formula value, u = number of odd-led weights used)"""
+    out = []
+    for x in X:
+        fam, b, mu = QJ.gt_families(chs, x); m = {c_: QJ.v2(x - c_[0]) for c_ in chs}
+        for key, (mem, val, comms) in fam.items():
+            d = key[0]; z, z2 = comms[0]; s0, s1 = (z, z2) if not (z[0] >> d) & 1 else (z2, z)
+            B0 = [c_ for c_ in chs if (b[c_], mu[c_]) == key[2] and QJ.v2(c_[0] - s0[0]) > d and QJ.v2(c_[0] - s1[0]) == d]
+            B1 = [c_ for c_ in chs if (b[c_], mu[c_]) == key[3] and QJ.v2(c_[0] - s1[0]) > d and QJ.v2(c_[0] - s0[0]) == d]
+            u = QJ.gt_wB(B0, d, QJ.v2(s0[0] - s0[1]), m[s0]) % 2 + QJ.gt_wB(B1, d, QJ.v2(s1[0] - s1[1]), m[s1]) % 2
+            out.append((1, [[x, *zz, *zz2] for zz, zz2 in comms], val, u, None))
+    for X3 in itertools.combinations(X, 3):
+        cl = _col.defaultdict(list)
+        for c_ in chs: cl[QJ.cls3(c_, X3)].append(c_)
+        for key, B in cl.items():
+            val, wc, var, f, odd, mmax = QJ.ml_lone3(X3, B)
+            cut = odd and f[mmax + 1] % 2 == 0
+            out.append((3, [[*X3, *K] for K in B], val, wc % 2, cut))
+    for X5 in itertools.combinations(X, 5): out.append((5, [list(X5)], QJ.energy(X5), 0, None))
+    return out
+def _tord16(comms, scale):
+    s = _sum13(_V13([_Y13(scale * v) for v in C]) for C in comms)
+    return None if s[0] == 0 else (_ord13(s) - 10) // 2
+def part16(rnd):
+    import o026qj_two_tree_cap as QJ
+    # (16a) e(2X) = 2 e(X) for any point set
+    for _ in range(30):
+        Xs = rnd.sample(range(-40, 40), rnd.choice([3, 5]))
+        check("(16a) [P] e(2X) = 2 e(X) (every chord order 2^v2 doubles)", QJ.energy([2 * v for v in Xs]) == 2 * QJ.energy(Xs))
+    ntries = nodd = nev = 0; kinds = _col.Counter()
+    while ntries < 44:
+        s = rnd.choice([3, 3, 5]); nch = rnd.choice([2, 3, 4]) if s == 3 else rnd.choice([1, 2, 3])
+        g = QJ.ml_gen(rnd, nch, s, rnd.choice([3, 4]))
+        if g is None: continue
+        chs, X = g; ntries += 1
+        J = sorted([p for c_ in chs for p in c_] + X)
+        check("(16a) [P] cherries and lone points are dilation-invariant", QJ.ml_mutual_pairs([2 * v for v in J]) == {(2 * a, 2 * b) for a, b in chs})
+        F = _fam16(QJ, chs, X); F2 = _fam16(QJ, [(2 * a, 2 * b) for a, b in chs], [2 * x for x in X])
+        vals = []
+        for (k, comms, val, u, cut), (k2, comms2, val2, u2, cut2) in zip(F, F2):
+            check("(16a) [P] value(2F) = 2 value(F) + u(F), u = odd-led weights used", k == k2 and val2 == 2 * val + u, (chs, X, k))
+            check("(16a) exact family orders = formula values at J and at 2J ([P] one- and five-lone, [T] three-lone)",
+                  _tord16(comms, 1) == val and _tord16(comms2, 1) == val2, (chs, X, k))
+            if cut: check("(16a) [P] residue-cut odd-led weight 2^(t+1) - 2^(e2+1) is even and doubles exactly", u == 0 and val2 == 2 * val)
+            if u <= 1: check("(16b) [P] u(F) = value(F) mod 2 (every other ingredient is even)", u == val % 2)
+            vals.append((val, u, k))
+        ms = min(v for v, _, _ in vals); least = [(u, k) for v, u, k in vals if v == ms]
+        kinds[tuple(sorted(set(k for _, k in least)))] += 1
+        check("(16c) [P] a least family uses at most one odd-led weight (u <= 1)", all(u <= 1 for u, _ in least), (chs, X))
+        for v, u, k in vals:
+            if u == 2: check("(16c) [P] a family with two odd-led sides is not least (12e in J_x)", v > ms)
+        ms2 = min(2 * v + u for v, u, _ in vals); least2 = [1 for v, u, _ in vals if 2 * v + u == ms2]
+        check("(16c) [P] m*(2J) = 2 m* + (m* mod 2), the least families of 2J are the doubles of those of J",
+              ms2 == 2 * ms + ms % 2 and len(least2) == len(least))
+        if len(J) <= 11:
+            s1 = _tord16(itertools.combinations(J, 5), 1); s2 = _tord16(itertools.combinations(J, 5), 2)
+            if len(least) % 2:
+                nodd += 1
+                check("(16d) [T] odd least count: ord sigma_5 = m* at J and 2m* + u* at 2J (G2 holds in the sample)", s1 == ms and s2 == ms2, (chs, X))
+                check("(16d) [P] given (H0)-(H2): ord sigma_5(2J) = 2 ord sigma_5(J) + (ord sigma_5(J) mod 2)", s2 == 2 * s1 + s1 % 2)
+            else:
+                nev += 1; COUNT["(16d) [T] even least count (outside the theorem): dilation still holds"] += int(s2 == 2 * s1 + s1 % 2)
+    check("(16d) sample: odd least counts with N <= 11, least families of every kind", nodd >= 20 and len(kinds) >= 2, (nodd, dict(kinds)))
+    # named set G (o026qj): the three-lone family 62 with the residue-cut weight f_3 = 12 doubles to 124
+    chs, X = [(0, 32), (8, 40)], [1, 2, 4]; J = sorted([0, 32, 8, 40, 1, 2, 4])
+    F = _fam16(QJ, chs, X); F2 = _fam16(QJ, [(0, 64), (16, 80)], [2, 4, 8])
+    cutv = [(val, val2, _tord16(c2, 1)) for (k, c, val, u, cut), (k2, c2, val2, u2, cut2) in zip(F, F2) if cut]
+    check("(16a) named set G: the residue-cut three-lone family 62 doubles to 124 exactly; sigma_5: 62 -> 124",
+          cutv == [(62, 124, 124)] and _tord16(itertools.combinations(J, 5), 1) == 62
+          and _tord16(itertools.combinations(J, 5), 2) == 124, cutv)
+part16(random.Random(16))
 
 for k in sorted(COUNT): print("%5d  %s" % (COUNT[k], k))
 print("all claims asserted.  The prize is not proved.")
