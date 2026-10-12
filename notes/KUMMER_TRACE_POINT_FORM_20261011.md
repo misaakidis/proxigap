@@ -2318,6 +2318,43 @@ from `δ_v − Δ_v = 2·Σ_{ℓ∈D_v, ℓ>t_v} 2^ℓ ≤ w(C_v) − 2` (`[D]`)
 - *Consequence `[P]`.* For one lone point and any trie, the split part sits strictly above `m*`. So `ord σ₅ = m*` whenever the minimum is
   attained by an odd number of families. Abstract digit checks cover 111 M and 33 M configurations up to depth 7.
 
+**Several lone points (`s` odd `≥ 3`, cherries in any trie) `[P]` / `[T]` / `[X]`** (harness `experiments/o026qj_two_tree_cap.py`, claims 20–22).
+
+*Picture.*
+- The lone points form their own small trie, and a cherry class sees it through a depth profile `(m_x)`. A three-lone family is a cherry seen
+  from the lone trie: `e(X₃) + ε_c + w_c(B)`.
+- "Odd-led" is now a statement about the residue mass `R(a) = Σ_x 1/(y_a + y_x)`. Two lone points at the same depth from `a` agree on one more bit,
+  so their poles cancel to order `≥ 0`. The survivor sits at depth `e*`, and a direction is odd-led exactly when `e* = t − 1`.
+- Three points of a binary tree are never equidistant. The odd one out `x₁` sees the other two as a cherry `K* = {x₂, x₃}`. So `X₃ + p + q` is
+  `x₁ + K* + p + q`: a one-lone split committee with a virtual full cherry.
+
+*Statements.*
+1. *Families.*
+   - One lone point `[P]`: the family is intrinsic to `J_x` = the cherries plus `x`, so Theorem 27.16 applies unchanged.
+   - Three lone points `[T]`: order `e(X₃) + ε_c + w_c(B)` with `ε_c = 2^β + 2Σ_x 2^{m_x}` (338 + 642 exact checks). The direction orders and cross
+     terms are `[T]`, and given them the formula follows by Möbius expansion `[P]`.
+   - Five lone points `[P]`: `e(X₅)`.
+2. `[P]` *Odd-led, generalised.* `ord R_X(a) = −2^{e*}`. For depths `m₁ ≤ m₂ ≤ m₃`, `e* = m₁` if `m₂ = m₃ > m₁`, and `e* = m₃` otherwise. A direction is
+   odd-led iff an odd number of lone points sit at depth `t − 1`. Let `e₂` be the depth of the deeper remaining lone point when the other two sit
+   at distinct depths. Then the weight is `f_t = 2^{t+1} − 2^{e₂+1}`, strictly between `2^t` and `2^{t+1} − 1`.
+   Named set `G`: cherries `{0,32}, {8,40}` and lone points `{1,2,4}`, so `N = 7`. There `ord σ₅ = 62 = 4 + 46 + 12`, with `f₃ = 2⁴ − 2²`.
+3. `[P]` *Uniform bound, modulo the three-lone formula.* `m* − e_C ≤ W_even − 1`. Argue by cases on a least-energy committee:
+   - one lone point: Theorem 27.16 on `J_x`;
+   - three lone points: `m* − e_C ≤ w_c(B) ≤ b + w(B) − 1 = w(S_B) − 1 ≤ W_even − 1`, using `(1+Z)^a + (1+Z)^{a+b} = Z^b(1+Z)^a`;
+   - five lone points: `m* ≤ e(X₅) = e_C`.
+
+   `W_even` is the tree recursion on all of `J`, with lone points as leaves.
+4. *G2 at family level.*
+   - `[P]` for one-lone kinds, by reduction to `J_x`.
+   - For three-lone split families, the factorisation `V(X₃)·det[[A₀(su), A₁(su)], [A₀(sw), A₁(sw)]]` and the virtual-cherry reduction to a
+     one-lone trie `T′ = su ∪ sw ∪ K* ∪ {x₁}` are `[P]`.
+   - The digit lemma is `[T]` (459 exact families plus sweeps).
+   - `[X]` The centre `x₁` alone fails when a class side lies in `K*`'s ball (43 cases, margin down to −4); there the centre must move to the
+     nearest point of `K*`.
+
+*Gaps.* The three-lone family formula's direction orders and cross terms, and a hand proof of the three-lone split digit lemma. The prize is not
+proved.
+
 **Even ties at the least family `[P]` / `[T]`** (harness `experiments/o026qk_even_ties.py`, about 50 s). Take `r` perfect cherry trees, whose
 steps may be `2^ℓ` times any odd number, and one lone point `x`. Merge them canonically: join sibling twins into one tree until none are left.
 - Write `A_v = 2^{β_v} + 2^{m_v+1} + Σ_{ℓ∈D_v} g_ℓ`. Then `face(v,w) = A_v + A_w + 2^{κ+2}`, and the top diagonal of `v` is the face of its two
@@ -2719,7 +2756,10 @@ pattern. What it still needs:
 4. **The code level for `N ≥ 11`.** A multi-digit (tensor) version of Theorem 27.9; and the cross-ratio bound of the Klein law.
 5. **The uniform law beyond the basic model.** With one lone point it is proved for every trie of cherries (Theorem 27.16, with G2 for every
    trie): `ord σ₅ = m* ≤ e_C + W_even − 1` whenever the minimum is odd. Two-way ties have the near-twin shape `[P]` and depth `[P]`. Later rounds
-   form a tournament on `x`'s path (signatures and dead families `[P]`). Group-merge depths, ties across slots and multi-way ties are `[T]`. Beyond one lone point
+   form a tournament on `x`'s path (signatures and dead families `[P]`). Group-merge depths, ties across slots and multi-way ties are `[T]`.
+   With several lone points: one-lone and five-lone families `[P]`, three-lone families `[T]`, and the uniform bound `[P]` modulo the three-lone
+   formula. G2 holds for one-lone kinds `[P]`; for three-lone split families it reduces to a virtual-cherry one-lone trie `[P]`, with the digit
+   lemma `[T]`. Beyond one lone point
    it is open, and committee types with three lone points can sit below the minimum individually.
 6. **The dilation law for `σ₅` at `N ≥ 9`.** `[T]` It holds on 168 sets with `N = 9, 11, 13` and has no counterexample. The facet case is
    Theorem 27.11. By the square law, the parity rule R(k) and the bit-0 lemma (§27.5e), it reduces to a single input, a clean

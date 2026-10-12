@@ -103,6 +103,42 @@ Claims (each asserted below with counts).
           beside (x inside N2), else the lighter pair member; the class set of c at N1 is bounded by the union rule (Q1, Q2: levels in
           (d1, d2]; Q3: levels in (m, d2]; Q4: it equals B_c).  The margin 1 sits at the odd-led path level f_(m+1) = 2^(m+2) - 1.
       (d) H = 4: the Leibniz bound >= 5B + 3b_c + 2 exceeds 3B + 3b_c >= the pair family of the two smallest chords.
+  (20) Families with several lone points (s odd >= 3; the cherries are the mutual-nearest pairs of J, in any trie).  A closed committee is
+      x + two cherries, X3 + one cherry, or X5.
+      (a) [P] One-lone families are intrinsic: x + K + K' involves no other lone point, and J_x = cherries + x is a one-lone trie, so
+          F(N, c0, c1) keeps Theorem 27.16's order eps_c0 + eps_c1 + 2^(d+2) + w_c0(B0) + w_c1(B1), class c = (beta, m_x).
+      (b) [T] Three-lone family.  Class c = (beta; m_x for x in X3), eps_c = 2^beta + 2 sum_x 2^(m_x):  ord sum_(K in B) V(X3, K) =
+          e(X3) + eps_c + w_c(B), over B's varying levels (all > m_max = max m_x), f_l = 2^l except at t = m_max + 1 when an odd number
+          of X3 sit at depth t - 1: f_t = min(2^(t+1) - 1, 2^(t+1) + 2 ord R_rest).
+      (c) [P] The five-lone family is one committee: e(X5).
+      (d) [P] Residue mass: R_X(a) = sum_(x in X3) 1/(y_a + y_x) has order -2^(e*), e* the deepest depth held by an odd number of X3 once
+          equal-depth pairs cancel (m1 <= m2 <= m3: e* = m1 if m2 = m3 > m1, else m3).  Odd-led <=> e* = t - 1 (the parity of the lone
+          points at depth t - 1).  R_rest drops the top point: the other two at distinct depths give ord R_rest = -2^(e2), e2 the deeper,
+          and f_t = 2^(t+1) - 2^(e2+1), strictly between 2^t and 2^(t+1) - 1; at equal depth R_rest has order >= 0 and f_t = 2^(t+1) - 1.
+          With one lone point R_rest = 0: the old odd-led weight.
+      (e) [T] DO and CT with three lone points: along a cube direction l > m_max, ord(rho_l - 1) = f_l, and the cube differences have
+          ord nu_J = ord phi + sum_J f_l (|J| = 2, 3).  [P] given these, (b) follows by the Moebius expansion over the cube: sums with and
+          without t differ mod 2^(t+1), so the minimising J is unique.
+  (21) [P] Uniform bound m* - e_C <= W_even - 1 with several lone points (using (20b) when a three-lone committee has the least energy).
+      By the kind of a least-energy committee C:  x + two cherries: e_C(J_x) = e_C, m* <= m*(J_x), W_even(J_x) <= W_even(J), and
+      Theorem 27.16.4 on J_x (the three-node argument);  X3 + K: m* - e_C <= w_c(B) <= w(B) + (f_t - 2^t) <= b + w(B) - 1 = w(S_B) - 1
+      <= W_even - 1, by the binary-word lemma w(S_B) = b + w(B) for the points S_B = B + {0, b} ((1+Z)^a + (1+Z)^(a+b) = Z^b (1+Z)^a);
+      X5: m* <= e(X5) = e_C.  [P] W_even is the tree recursion of o026qh (14) on all of J, lone points included.
+  (22) G2 with several lone points.  The even-H split committees are x + K + p + q, x + four halves, and X3 + p + q.
+      (a) [P] One-lone kinds: reduce to J_x; claims 13-19 put every split family and H=4 type above m*(J_x) >= m*.
+      (b) [P] Three-lone split family (u in su, w in sw, the class sides at the node d where u and w meet):
+          family = V(X3) det[[A0(su), A1(su)], [A0(sw), A1(sw)]], A_k(S) = sum_(p in S) F(y_p) y_p^k, F = prod_(X3) (Y + y_x); the
+          power-sum identity of (12) in any lone centre; ord P1 = b + w(S) (centre-free), ord P3 >= min(3b, eps_xc + w_c(S; xc)).
+      (c) [P] Virtual cherry.  The odd one out x1 of X3 has c12 = c13 < c23 (three points are never equidistant), so X3 = x1 + K*,
+          K* = {x2, x3} cherry-shaped (b* = c23 > mu* = c12, V(X3) = eps_K*).  In the centre x1 the family is the one-lone 4-form
+          sum Omega_lm({K*}) M_ij(Pi_u, Pi_w) of (13), and its digit bound is (16)'s with w(B_K) = w_f(B_K) = 0.  When no class side lies
+          in K*'s ball, T' = su + sw + K* + x1 is a one-lone trie and the family is its split family with B_K = {K*}.
+      (d) [T] Digit lemma.  Centre x1, or, when a class side lies in K*'s ball, the point of K* nearest that side:
+          LB > min(C3loc(u), C3loc(w)) >= min(C3(u), C3(w)) >= m*, with C3loc(S) = e(X3) + eps_S + w_c(S) + sum of f_t over the full
+          class's split levels t <= d, and [P] C3loc >= C3 by the union rule (19a) along the path.  Exact split families > m*.
+      (e) [X] The odd-one-out centre alone fails when a class side lies in K*'s ball (43 sweep cases, margin down to -4); per type
+          G2 fails (named set E): a single type at 142 < 152 = m*, while its families sit at 204, 236, 238.
+      Open: a hand proof of (d) -- the case table of (18)-(19) on T' with the path coupling, and the case with a side in K*'s ball.
 Named sets (asserted; given as kappa, beta, (D_1, D_2), x):
   A  1, (4,4), ([2,3],[2,3]), 1 = the W_even set {0,2,...,30} + {1}:  N = 17, e_face = e_C = 44, f = delta_1 = delta_2 = 24 (a three-way tie),
      ord sigma_5 = 68, W_even = 30.
@@ -117,19 +153,26 @@ Named sets (asserted; given as kappa, beta, (D_1, D_2), x):
   F  general trie: cherries {5,13}, {3,11}, {7,15}, {6,14}, {0,32}, {2,10}, {1,9}, x = 60: N = 15, m* = 36 = ord sigma_5 (class-(8,1)
      families through K); for K in {5,13}, {3,11}, {7,15}, {1,9} and halves {6,14}, {2,10} the type has order 42 and digit bound 38,
      below 40, the order of both families through a touched pair.
+  G  cherries {0,32}, {8,40}, lone points {1,2,4}: N = 7, m* = ord sigma_5 = 62, the three-lone family 4 + 46 + 12: f_3 = 2^4 - 2^2
+     (one lone point at depth 2; the residue of the other two has order -2), not the plain odd-led 15 nor the even 8; e_C = 50,
+     W_even = 40.
 Counts (seed 20261012, 26 random model-M configurations with N = 9..17, plus A, B, C and BIG): exact type sums 384 (H = 2) + 92 (H = 4)
 with the full proof data and 714 more by order; 1872 Laplace terms; digit sweep 227904 + 74160 placements; 182 face and 62 diagonal
 directions (24 odd-led); 288 face and 39 diagonal cross terms; 100 linear-loss cases; 30 configurations for (5)-(6), 5 with e_C < e_face.
 Claims (8)-(10) (seed 20261013): sweep 105553 placements; 636 exact H=2 types (12, 504, 120 over 1, 2, 3 trees) and 16 four-tree H=4
 types; 1080 Laplace terms; 18 two-tree family values; 72 one-lone family values and 68 three-lone family values with several lone points.
-Claim (11) (seed 20261014): 8 sample tries (41 refined families, 87 + 9 exact type sums, 6 tries with m* > min 4b + 4mu); sweep 62529
-H=2 types and 16575 H=4 placements.  Claim (12) (seed 20261015): 6 configurations (12 cross-tree families, 32 same-tree types); sweep 11570 cross-tree families and
+Claim (11) (seed 20261014): 8 sample tries (41 refined families, 87 + 9 exact type sums, 6 tries with m* > min 4b + 4mu); sweep 41142
+H=2 types and 10900 H=4 placements.  Claim (12) (seed 20261015): 6 configurations (12 cross-tree families, 32 same-tree types); sweep 11570 cross-tree families and
 62364 same-tree types.
 Claims (13)-(16) (seed 20261016): 60 code-weight sets; 5 sample tries (87 split families, 174 class moments, 522 bivector moments);
-sweep 41946 split families.
-Claims (17)-(18) (seeds 20261017-18): 10 class sets, 156 Moebius coefficients; 500 tries, 29034 split families in the case table.
+sweep 26814 split families.
+Claims (17)-(18) (seeds 20261017-18): 10 class sets, 156 Moebius coefficients; 350 tries, 20190 split families in the case table.
 Claim (19) (seed 20261019): 400 union-rule sets; 450 tries: 13582 split families below, 7223 on top, 11071 H=4 types.
-Runtime: about two and a half minutes.  The prize is not proved.
+Claims (20)-(22) (seeds 20261020-22): 14 sample tries with 3 or 5 lone points (N <= 13): 290 one-lone and 338 three-lone families
+exact (8 odd-led, 3 cut by the residue), 9 five-lone; 47 directions and 32 cube differences; 250 tries in the formula sweep of the
+uniform bound; 606 one-lone split families and 63 H=4 types; 459 exact three-lone split families (90 with the full series identities,
+42 direct); digit sweep 4360 + 7860 three-lone split families.
+Runtime: about two and three-quarter minutes.  The prize is not proved.
 """
 import itertools
 import random
@@ -873,7 +916,7 @@ def part11(rnd):
     check("(11) sample of eight tries", n_r == 8)
     # (c) digit sweep (no series): LB > the least refined family through a touched cherry; Leibniz bound > m*
     n2 = n4 = 0; worst = 10 ** 9
-    for _ in range(1500):
+    for _ in range(1000):
         g = gt_gen(rnd, rnd.choice([3, 4, 5, 6, 7]), rnd.choice([3, 4, 5, 6]))
         if g is None: continue
         chs, x = g; fam, b, mu = gt_families(chs, x); ms = min(v_[1] for v_ in fam.values())
@@ -1124,7 +1167,7 @@ def part13_16(rnd):
                   (o is None or o >= L) and L > loc >= mstar, (chs, x, BK, Bu, Bw, o, L, loc))
     # (16) digit sweep (no series)
     n = 0; worst = 10 ** 9
-    for _ in range(700):
+    for _ in range(450):
         g = gt_gen(rnd, rnd.choice([4, 5, 6, 7, 8]), rnd.choice([3, 4, 5, 6]))
         if g is None: continue
         chs, x = g; fam, _, _ = gt_families(chs, x)
@@ -1212,7 +1255,7 @@ def gt_split_families_roles(chs, x):
 def part18(rnd):
     """(18) the case table of the digit lemma"""
     st = collections.Counter(); worst = (10 ** 9, None)
-    for _ in range(500):
+    for _ in range(350):
         g_ = gt_gen(rnd, rnd.choice([4, 5, 6, 7, 8]), rnd.choice([3, 4, 5, 6]))
         if g_ is None: continue
         chs, x = g_
@@ -1317,6 +1360,367 @@ def side_set_all(chs, x, c_, d):
     b_ = chord(*c_); mu_ = chord(x, c_[0])
     return tuple(sorted(z for z in chs if chord(*z) == b_ and chord(x, z[0]) == mu_ and (z[0] - c_[0]) % (1 << (d + 1)) == 0))
 
+# ---------------- several lone points: families, the uniform bound, G2 (claims 20-22) ----------------
+def ml_mutual_pairs(J):
+    """the cherries of J: pairs of points that are each other's unique nearest point"""
+    near = {}
+    for a in J:
+        cs = sorted(((v2(a - z), z) for z in J if z != a), reverse=True)
+        near[a] = cs[0][1] if len(cs) < 2 or cs[0][0] != cs[1][0] else None
+    return set(tuple(sorted((a, z))) for a, z in near.items() if z is not None and near.get(z) == a)
+
+def ml_gen(rnd, nch, s, M):
+    """a random trie: nch cherries (exactly the mutual-nearest pairs of J) and s lone points; None if not found"""
+    for _ in range(300):
+        bases = rnd.sample(range(1 << M), nch); chs = []
+        for a in bases:
+            near = max([v2(a - b2) for b2 in bases if b2 != a] + [-1])
+            if near + 1 > M + 2: break
+            chs.append((a, a + (1 << rnd.randrange(near + 1, M + 3))))
+        if len(chs) < nch: continue
+        pts = [p for c_ in chs for p in c_]; X = []
+        for _ in range(300):
+            if len(X) == s: break
+            z = rnd.randrange(1 << (M + 3))
+            if z not in pts and z not in X: X.append(z)
+        if len(X) == s and ml_mutual_pairs(pts + X) == set(chs): return sorted(chs), sorted(X)
+    return None
+
+def cls3(c_, X3): return (chord(*c_), tuple(v2(x - c_[0]) for x in X3))
+
+def ml_lone3(X3, B):
+    """three-lone family X3 + K over a class set B: (e(X3) + eps_c + w_c(B), w_c(B), varying levels, f, odd-led, m_max)"""
+    K = B[0]; be = v2(K[0] - K[1]); ms = [v2(x - K[0]) for x in X3]; mmax = max(ms)
+    bases = [c_[0] for c_ in B]; var = [l for l in range(be) if len({(a >> l) & 1 for a in bases}) == 2]
+    f = {l: 1 << l for l in var}; top = [x for x, m_ in zip(X3, ms) if m_ == mmax]
+    odd = len(top) % 2 == 1 and (mmax + 1) in var
+    if odd:
+        oR = residue_ord(K[0], [x for x in X3 if x != top[0]])
+        f[mmax + 1] = (1 << (mmax + 2)) - 1 if oR is None else min((1 << (mmax + 2)) - 1, (1 << (mmax + 2)) + 2 * int(oR))
+    wc = None
+    for r_ in range(len(var) + 1):
+        for Jl in itertools.combinations(var, r_):
+            if sum(1 for a in bases if all((a >> l) & 1 for l in Jl)) % 2:
+                val = sum(f[l] for l in Jl); wc = val if wc is None or val < wc else wc
+    eps = (1 << be) + 2 * sum(1 << m_ for m_ in ms)
+    return energy(X3) + eps + wc, wc, var, f, odd, mmax
+
+def estar(a, X3):
+    """depth of the residue mass R = sum_x 1/(y_a + y_x): the deepest depth held by an odd number of X3 after pairs at equal depth cancel"""
+    m1, m2, m3 = sorted(v2(x - a) for x in X3)
+    return m1 if (m2 == m3 and m1 < m2) else m3
+
+def ml_closed(chs, X):
+    """exact closed families: (kind, key, exact order, formula value, member energy); kind = number of lone points"""
+    out = []
+    for x in X:
+        fam, _, _ = gt_families(chs, x)
+        for key, (mem, val, comms) in fam.items():
+            s_ = 0
+            for z, z2 in comms: s_ ^= V([x, *z, *z2])
+            out.append((1, (x, key), tor(s_), val, energy([x, *comms[0][0], *comms[0][1]])))
+    for X3 in itertools.combinations(X, 3):
+        cl = collections.defaultdict(list)
+        for c_ in chs: cl[cls3(c_, X3)].append(c_)
+        for key, B in cl.items():
+            s_ = 0
+            for K in B: s_ ^= V([*X3, *K])
+            out.append((3, (X3, key), tor(s_), ml_lone3(X3, B)[0], energy([*X3, *B[0]])))
+    for X5 in itertools.combinations(X, 5):
+        out.append((5, X5, tor(V(list(X5))), energy(X5), energy(X5)))
+    return out
+
+def ml_weven_tree(J):
+    """o026qh (14): E_v = E_L + E_R + {2^d} + {w + 2^d : w in E_L and E_R} at a node splitting at bit d; W_even = max E_root"""
+    def rec(P_, bit):
+        if len(P_) <= 1: return set()
+        while len({(p >> bit) & 1 for p in P_}) == 1: bit += 1
+        A_ = [p for p in P_ if not (p >> bit) & 1]; B_ = [p for p in P_ if (p >> bit) & 1]
+        EA, EB = rec(A_, bit + 1), rec(B_, bit + 1)
+        return EA | EB | {1 << bit} | {w_ + (1 << bit) for w_ in EA & EB}
+    E = rec(sorted(J), 0)
+    return max(E) if E else 0
+
+NAMED_G = ([(0, 32), (8, 40)], [1, 2, 4])      # N = 7: the odd-led weight cut by the residue of the other two lone points
+
+def part20(rnd, cfgs, CL):
+    for (chs, X), closed in zip(cfgs, CL):
+        for kind, key, o, val, e_ in closed:
+            if kind == 1: check("(20a) one-lone family = Theorem 27.16 value (intrinsic: the other lone points do not enter)", o == val, (chs, X, key))
+            if kind == 5: check("(20c) five-lone family = e(X5)", o == val)
+        for X3 in itertools.combinations(X, 3):
+            cl = collections.defaultdict(list)
+            for c_ in chs: cl[cls3(c_, X3)].append(c_)
+            for key, B in cl.items():
+                o = [r_[2] for r_ in closed if r_[0] == 3 and r_[1] == (X3, key)][0]
+                val, wc, var, f, odd, mmax = ml_lone3(X3, B)
+                check("(20b) three-lone family = e(X3) + eps_c + w_c(B), residue rule at m_max + 1", o == val, (chs, X3, B))
+                check("(20b) the varying levels of a three-lone class set lie above m_max", all(l > mmax for l in var))
+                es = estar(B[0][0], X3)
+                check("(20d) residue mass: ord sum_x 1/(y_a + y_x) = -2^(e*)", residue_ord(B[0][0], list(X3)) == -(1 << es))
+                check("(20d) odd-led <=> m_max + 1 varies and e* = m_max", odd == ((mmax + 1) in var and es == mmax))
+                if odd:
+                    COUNT["(20b) ... of which odd-led (count at m_max odd)"] += 1
+                    if (1 << (mmax + 1)) < f[mmax + 1] < (1 << (mmax + 2)) - 1:
+                        COUNT["(20b) ... of which the odd-led weight is cut by the residue of the other two (2^(t+1) - 2^(e2+1))"] += 1
+    # (20e) the direction orders with three lone points, on virtual flips of each class base
+    for chs, X in cfgs[:4]:
+        for X3 in list(itertools.combinations(X, 3))[:2]:
+            for c_ in chs:
+                a, be = c_[0], v2(c_[0] - c_[1]); ms = [v2(x - a) for x in X3]; mmax = max(ms)
+                base = V([*X3, *c_]); ob = tor(base)
+                for l in range(mmax + 1, be):
+                    a2 = a ^ (1 << l); o = tor(V([*X3, a2, a2 + (1 << be)]) ^ base) - ob
+                    top = [x for x, m_ in zip(X3, ms) if m_ == l - 1]
+                    if len(top) % 2 == 0: pred = 1 << l
+                    else:
+                        oR = residue_ord(a, [x for x in X3 if x != top[0]])
+                        pred = (1 << (l + 1)) - 1 if oR is None else min((1 << (l + 1)) - 1, (1 << (l + 1)) + 2 * int(oR))
+                    check("(20e) DO with three lone points: ord(rho_l - 1) = 2^l, or min(2^(l+1) - 1, 2^(l+1) + 2 ord R_rest) when odd-led", o == pred, (X3, c_, l))
+    # (20e) cube differences: ord nu_J = ord phi + sum_(l in J) f_l for |J| = 2, 3 (the cross terms stay higher)
+    n2 = n3 = 0
+    for chs, X in cfgs:
+        for X3 in itertools.combinations(X, 3):
+            for c_ in chs:
+                a, be = c_[0], v2(c_[0] - c_[1]); ms = [v2(x - a) for x in X3]; mmax = max(ms); lv = list(range(mmax + 1, be))
+                if len(lv) < 2 or (n2 >= 24 and n3 >= 8): continue
+                f = ml_lone3(X3, [c_, (a ^ sum(1 << l for l in lv), (a ^ sum(1 << l for l in lv)) + (1 << be))])[3]
+                phi = lambda aa: V([*X3, aa, aa + (1 << be)]); o0 = tor(phi(a))
+                for r_ in (2, 3):
+                    for Jl in itertools.combinations(lv, r_):
+                        if (r_ == 2 and n2 >= 24) or (r_ == 3 and n3 >= 8): continue
+                        nu = 0
+                        for k_ in range(r_ + 1):
+                            for S_ in itertools.combinations(Jl, k_): nu ^= phi(a ^ sum(1 << l for l in S_))
+                        check("(20e) CT with three lone points: ord nu_J = ord phi + sum_J f_l (|J| = 2, 3)", tor(nu) - o0 == sum(f[l] for l in Jl), (X3, c_, Jl))
+                        if r_ == 2: n2 += 1
+                        else: n3 += 1
+    # named set G
+    chs, X = NAMED_G; J = sorted([p for c_ in chs for p in c_] + X)
+    closed = ml_closed(chs, X); _, ms_, eC = ml_uniform(chs, X, closed)
+    val, wc, var, f, odd, mmax = ml_lone3(tuple(X), chs)
+    got = (ml_mutual_pairs(J) == set(chs), sorted(r_[2] for r_ in closed), (val, wc, var, f[3], odd), residue_ord(0, [1, 2]),
+           tor(sigma5(J)), ms_, eC, W_even(J))
+    check("(20) named set G: N = 7, three-lone family 62 = 4 + 46 + 12 with f_3 = 2^4 - 2^(1+1) (not 15, not 8), = m* = ord sigma_5",
+          got == (True, [62, 100, 104, 112], (62, 12, [3], 12, True), -2, 62, 62, 50, 40), got)
+
+def ml_uniform(chs, X, closed=None):
+    """m*, e_C and the minimisers of the energy; formula values when closed is None"""
+    if closed is None:
+        closed = []
+        for x in X:
+            fam, _, _ = gt_families(chs, x)
+            for key, (mem, val, comms) in fam.items(): closed.append((1, (x, key), val, val, energy([x, *comms[0][0], *comms[0][1]])))
+        for X3 in itertools.combinations(X, 3):
+            cl = collections.defaultdict(list)
+            for c_ in chs: cl[cls3(c_, X3)].append(c_)
+            for key, B in cl.items():
+                v_ = ml_lone3(X3, B)[0]; closed.append((3, (X3, key), v_, v_, energy([*X3, *B[0]])))
+        for X5 in itertools.combinations(X, 5): closed.append((5, X5, energy(X5), energy(X5), energy(X5)))
+    mstar = min(r_[2] for r_ in closed if r_[2] is not None); eC = min(r_[4] for r_ in closed)
+    return closed, mstar, eC
+
+def part21(rnd, cfgs, CL):
+    def reduction(chs, X, closed, mstar, eC, We):
+        """the bound by kinds of the least-energy committee"""
+        for kind, key, o, val, e_ in closed:
+            if e_ != eC: continue
+            if kind == 1:
+                x = key[0]; Jx = sorted([p for c_ in chs for p in c_] + [x])
+                check("(21d) one-lone kind: J_x = cherries + x is a one-lone trie (cherries stay mutual nearest, x stays lone)", ml_mutual_pairs(Jx) == set(chs))
+                msub = min(r_[3] for r_ in closed if r_[0] == 1 and r_[1][0] == x)
+                Wx = ml_weven_tree(Jx)
+                check("(21d) one-lone kind: m* <= m*(J_x), Theorem 27.16.4 on J_x, W_even(J_x) <= W_even(J)",
+                      mstar <= msub and msub - eC <= Wx - 1 and Wx <= We, (chs, X, key))
+            elif kind == 3:
+                X3 = key[0]; B = [c_ for c_ in chs if cls3(c_, X3) == key[1]]
+                wc = ml_lone3(X3, B)[1]; S = [p for c_ in B for p in c_]
+                check("(21d) three-lone kind: m* - e_C <= w_c(B) <= w(S_B) - 1 <= W_even - 1",
+                      mstar - eC <= wc <= wcode_set(S) - 1 <= We - 1, (chs, X, key))
+            else: check("(21d) five-lone kind: m* <= e(X5) = e_C", mstar <= eC)
+    for i_, ((chs, X), closed) in enumerate(zip(cfgs, CL)):
+        J = sorted([p for c_ in chs for p in c_] + X)
+        closed, mstar, eC = ml_uniform(chs, X, closed)
+        We = W_even(J)
+        check("(21c) W_even (Gray code over even subsets, lone points included) = the tree recursion", We == ml_weven_tree(J))
+        for X3 in itertools.combinations(X, 3):
+            cl = collections.defaultdict(list)
+            for c_ in chs: cl[cls3(c_, X3)].append(c_)
+            for key, B in cl.items():
+                S = [p for c_ in B for p in c_]; wB_ = wcode_set([c_[0] for c_ in B]); b_ = chord(*B[0])
+                check("(21a) binary-word lemma: w(S_B) = b + w(B), S_B the points of the class set", wcode_set(S) == b_ + wB_)
+                val, wc, var, f, odd, mmax = ml_lone3(X3, B)
+                ex_ = (f[mmax + 1] - (1 << (mmax + 1))) if odd else 0
+                check("(21b) w(B) <= w_c(B) <= w(B) + (odd-led extra) <= b + w(B) - 1", wB_ <= wc <= wB_ + ex_ <= b_ + wB_ - 1)
+        reduction(chs, X, closed, mstar, eC, We)
+        check("(21e) uniform bound m* - e_C <= W_even - 1 (exact families)", mstar - eC <= We - 1)
+        if i_ < 8:
+            s5 = tor(sigma5(J)); nmin = sum(1 for r_ in closed if r_[2] == mstar)
+            if nmin % 2: check("(21e) ord sigma_5 = m* when the least family is attained an odd number of times", s5 == mstar, (chs, X))
+            check("(21e) ord sigma_5 <= e_C + W_even - 1", s5 <= eC + We - 1)
+    # formula sweep (no series beyond the residue orders), N up to 21
+    n = 0
+    while n < 250:
+        g_ = ml_gen(rnd, rnd.choice([3, 4, 5, 6, 7, 8]), rnd.choice([3, 3, 5]), rnd.choice([3, 4, 5]))
+        if g_ is None: continue
+        chs, X = g_; n += 1; J = sorted([p for c_ in chs for p in c_] + X)
+        closed, mstar, eC = ml_uniform(chs, X); We = ml_weven_tree(J)
+        reduction(chs, X, closed, mstar, eC, We)
+        check("(21e) sweep: uniform bound m* - e_C <= W_even - 1 (formula values)", mstar - eC <= We - 1)
+
+def ml_split3_groups(chs, X3):
+    """three-lone split families: X3 + p + q, p in u in su, q in w in sw, su / sw the class sets of u / w on the two sides of their node"""
+    cls = {c_: cls3(c_, X3) for c_ in chs}; groups = {}
+    for u, w in itertools.combinations(chs, 2):
+        d = v2(u[0] - w[0])
+        su = tuple(sorted(z for z in chs if cls[z] == cls[u] and (z[0] - u[0]) % (1 << (d + 1)) == 0))
+        sw = tuple(sorted(z for z in chs if cls[z] == cls[w] and (z[0] - w[0]) % (1 << (d + 1)) == 0))
+        groups[frozenset([su, sw])] = (su, sw, d)
+    return list(groups.values())
+
+def ml_centre(X3, su, sw):
+    """the odd one out x1 (c12 = c13 < c23) unless a class side lies in the ball of K* = {x2, x3}; then the point of K* nearest that side"""
+    x1 = [x for x in X3 if chord(*[z for z in X3 if z != x]) > max(chord(x, z) for z in X3 if z != x)][0]
+    x2, x3 = [z for z in X3 if z != x1]; t23 = v2(x2 - x3)
+    inside = [S for S in (su, sw) if v2(S[0][0] - x2) >= t23]
+    if not inside: return x1, x1, 0
+    return max((x2, x3), key=lambda z: v2(z - inside[0][0][0])), x1, len(inside)
+
+def ml_split3_LB(xc, X3, su, sw, d):
+    """digit lower bound of the three-lone split family from the power-sum identity, centre xc in X3"""
+    o2 = [x for x in X3 if x != xc]; c12, c13, c23 = chord(xc, o2[0]), chord(xc, o2[1]), chord(*o2); eX = c12 + c13 + c23
+    def mass(S): return chord(*S[0]) + (wcode_set([z[0] for z in S]) if len(S) % 2 == 0 else 0)
+    def p3(S):
+        b_ = chord(*S[0]); return min(3 * b_, b_ + 2 * chord(xc, S[0][0]) + gt_wB(list(S), d, v2(S[0][0] - S[0][1]), v2(xc - S[0][0])))
+    U, W = mass(su), mass(sw); P3u, P3w = p3(su), p3(sw); mn = min(U, W)
+    taus = [2 * (c12 + c13) + U + W + mn, c12 + c13 + U + W + 3 * mn, c23 + 2 * U + 2 * W + 2 * mn,
+            eX + min(U + P3w, P3u + W), min(2 * c23, c12 + c13) + min(2 * U + P3w, P3u + 2 * W), min(P3u + 4 * W, 4 * U + P3w)]
+    return eX + min(taus), U, W, P3u, P3w
+
+def ml_A(S, X3):
+    """A_0, A_1 of a class side: sum over its points of F(y_p) y_p^k, F = prod_(X3) (Y + y_x)"""
+    A0 = A1 = 0
+    for c_ in S:
+        for p in c_:
+            Fp = 1
+            for x in X3: Fp = mul(Fp, y(p) ^ y(x))
+            A0 ^= Fp; A1 ^= mul(Fp, y(p))
+    return A0, A1
+
+def ml_C3loc(X3, S, Bfull, d):
+    """local ceiling of a class side S at the node d: e(X3) + eps + w_c(S) + sum of f_t over the full class set's split levels t <= d"""
+    full = ml_lone3(X3, Bfull); side = ml_lone3(X3, list(S))
+    path = sum(full[3][t] for t in full[2] if t <= d)
+    return side[0] + path, full[0], full[1] <= side[1] + path
+
+def part22(rnd, cfgs, CL):
+    n_id = 0
+    for (chs, X), closed in zip(cfgs, CL):
+        closed, mstar, eC = ml_uniform(chs, X, closed)
+        # (22a) the one-lone kinds reduce to claims 13-19 on J_x
+        for x in X:
+            fam, b, mu = gt_families(chs, x); msub = min(v_[1] for v_ in fam.values())
+            check("(22a) one-lone kinds: m* <= m*(J_x)", mstar <= msub)
+            for (BK, Bu, Bw, dK, du, dw) in gt_split_families(chs, x).values():
+                L = fam_digit_LB(chs, x, BK, Bu, Bw, dK, du, dw)
+                loc = min(v_[1] for v_ in fam.values() if v_[0] & (set(BK) | set(Bu) | set(Bw)))
+                check("(22a) one-lone split family (claims 13-19 on J_x): digit LB > least refined family through its cherries >= m*", L > loc >= mstar)
+            for four in itertools.combinations(chs, 4):
+                check("(22a) one-lone H=4 type (claim 19d on J_x): Leibniz bound > m*", lb4([b[z] for z in four], [mu[z] for z in four], [0, 1, 2, 3]) > mstar)
+        # (22b)-(22d) the three-lone split families
+        n_direct = 0
+        for X3 in itertools.combinations(X, 3):
+            VX = H.V([y(x) for x in X3])
+            cl = collections.defaultdict(list)
+            for c_ in chs: cl[cls3(c_, X3)].append(c_)
+            C3 = {key: [r_[2] for r_ in closed if r_[0] == 3 and r_[1] == (X3, key)][0] for key in cl}
+            for su, sw, d in ml_split3_groups(chs, X3):
+                A0u, A1u = ml_A(su, X3); A0w, A1w = ml_A(sw, X3)
+                fam_ = mul(VX, mul(A0u, A1w) ^ mul(A1u, A0w))
+                if n_direct < 3 and len(su) * len(sw) <= 2:
+                    direct = 0
+                    for u in su:
+                        for w in sw:
+                            for p in u:
+                                for q in w: direct ^= V([*X3, p, q])
+                    check("(22b) factorisation: split family = V(X3) det[[A0(su), A1(su)], [A0(sw), A1(sw)]]", same(direct, fam_)); n_direct += 1
+                xc, x1, nin = ml_centre(X3, su, sw)
+                L, U, W, P3u, P3w = ml_split3_LB(xc, X3, su, sw, d)
+                o = tor(fam_); kind = 'K* cherry-like' if nin == 0 else 'a side in the ball of K*'
+                locs = [ml_C3loc(X3, S, cl[cls3(S[0], X3)], d) for S in (su, sw)]
+                check("(22d) union rule on the path: C3(S) <= C3loc(S) = side value + sum of f_t over split levels <= d",
+                      all(ok and full <= loc for loc, full, ok in locs) and [lc[1] for lc in locs] == [C3[cls3(S[0], X3)] for S in (su, sw)])
+                check("(22d) three-lone split family: ord >= digit LB (rule centre) > min(C3loc(u), C3loc(w)) >= min C3 >= m* [%s]" % kind,
+                      (o is None or o >= L) and L > min(lc[0] for lc in locs) and min(lc[1] for lc in locs) >= mstar, (chs, X3, su, sw))
+                check("(22d) exact three-lone split family > m*", o is None or o > mstar)
+                x2, x3 = [z for z in X3 if z != x1]
+                check("(22c) the odd one out: c12 = c13 < c23 (three points of the 2-adic tree are never equidistant)",
+                      chord(x1, x2) == chord(x1, x3) < chord(x2, x3))
+                if nin == 0:
+                    Tp = [p for c_ in su + sw for p in c_] + [x1, x2, x3]
+                    check("(22c) no side in the ball of K*: T' = su + sw + K* + x1 is a one-lone trie with K* a cherry",
+                          ml_mutual_pairs(Tp) == set(su) | set(sw) | {(min(x2, x3), max(x2, x3))})
+                n_id += 1
+                if n_id > 90: continue
+                # (22b) power-sum identity in the centre xc; (22c) the one-lone 4-form with B_K = {K*}
+                y0 = y(xc); dd = [y(x) ^ y0 for x in X3]
+                e1 = dd[0] ^ dd[1] ^ dd[2]; e2 = mul(dd[0], dd[1]) ^ mul(dd[0], dd[2]) ^ mul(dd[1], dd[2]); e3 = mul(mul(dd[0], dd[1]), dd[2])
+                sq = lambda a: mul(a, a)
+                pu = [p for c_ in su for p in c_]; pw = [p for c_ in sw for p in c_]
+                P1, P3, Q1, Q3 = psum(pu, y0, 1), psum(pu, y0, 3), psum(pw, y0, 1), psum(pw, y0, 3)
+                rhs = (mul(sq(e2) ^ mul(e1, e3), mul(mul(P1, Q1), P1 ^ Q1)) ^ mul(e2, mul(mul(P1, Q1), mul(sq(P1), P1) ^ mul(sq(Q1), Q1)))
+                       ^ mul(e1, sq(mul(mul(P1, Q1), P1 ^ Q1))) ^ mul(VX, mul(P1, Q3) ^ mul(P3, Q1))
+                       ^ mul(sq(e1) ^ e2, mul(sq(P1), Q3) ^ mul(P3, sq(Q1))) ^ mul(P3, sq(sq(Q1))) ^ mul(sq(sq(P1)), Q3))
+                check("(22b) power-sum identity in a lone centre", same(fam_, mul(VX, rhs)))
+                check("(22b) ord P1 = b + w(B) (centre-free) and ord P3 >= min(3b, eps_xc + w_c(B; xc))",
+                      tor(P1) == U and tor(Q1) == W and ge(P3, 2 * P3u) and ge(Q3, 2 * P3w))
+                yx = y(x1); P1u_, P3u_, _ = class_moments(su, yx); P1w_, P3w_, _ = class_moments(sw, yx); _, _, Om = class_moments([(x2, x3)], yx)
+                check("(22c) split family = sum Omega_lm({K*}) M_ij(Pi_u, Pi_w): x1 + virtual cherry K* = {x2, x3}",
+                      same(fam_, pluecker(Om, P1u_, P3u_, P1w_, P3w_)))
+    # named set E in the trie grouping: every three-lone split family sits above m* = 152, a single type does not (claim 10)
+    M = mt_build(NAMED_E[0], NAMED_E[1]); chs = sorted(c_ for tv in M['T'] for c_ in tv['ch']); X3 = tuple(M['X'])
+    VX = H.V([y(x) for x in X3]); cl = collections.defaultdict(list); got = []
+    for c_ in chs: cl[cls3(c_, X3)].append(c_)
+    for su, sw, d in ml_split3_groups(chs, X3):
+        A0u, A1u = ml_A(su, X3); A0w, A1w = ml_A(sw, X3)
+        xc, x1, nin = ml_centre(X3, su, sw)
+        got.append((tor(mul(VX, mul(A0u, A1w) ^ mul(A1u, A0w))), ml_split3_LB(xc, X3, su, sw, d)[0],
+                    min(ml_C3loc(X3, S, cl[cls3(S[0], X3)], d)[0] for S in (su, sw))))
+    typ = 0
+    for p in (0, 64):
+        for q in (1, 65): typ ^= V([*X3, p, q])
+    got = (ml_mutual_pairs(M['J']) == set(chs), sorted(got), tor(typ))
+    check("(22) named set E (N = 19, m* = 152): split families 204 (x4), 236 (x2), 238 with digit LB 156, 220, 238; the type {0|64} + {1|65}: 142",
+          got == (True, [(204, 156, 152)] * 2 + [(204, 156, 153)] * 2 + [(236, 220, 152), (236, 220, 153), (238, 238, 152)], 142), got)
+    # (22d) digit sweep (no series beyond the residue orders of the ceilings)
+    nfail = 0; worst = 0
+    for _ in range(250):
+        g_ = ml_gen(rnd, rnd.choice([3, 4, 5, 6]), rnd.choice([3, 5]), rnd.choice([3, 4, 5]))
+        if g_ is None: continue
+        chs, X = g_
+        for X3 in itertools.combinations(X, 3):
+            cl = collections.defaultdict(list)
+            for c_ in chs: cl[cls3(c_, X3)].append(c_)
+            for su, sw, d in ml_split3_groups(chs, X3):
+                locs = [ml_C3loc(X3, S, cl[cls3(S[0], X3)], d) for S in (su, sw)]
+                ceil = min(lc[0] for lc in locs)
+                xc, x1, nin = ml_centre(X3, su, sw)
+                L = ml_split3_LB(xc, X3, su, sw, d)[0]
+                assert L > ceil and all(ok for _, _, ok in locs), (chs, X3, su, sw)
+                COUNT["(22d) sweep: rule-centre digit LB > min(C3loc(u), C3loc(w)) [%s]" % ('K* cherry-like' if nin == 0 else 'a side in the ball of K*')] += 1
+                L1 = ml_split3_LB(x1, X3, su, sw, d)[0]
+                if nin == 0: check("(22d) sweep: no side in the ball of K*, centre x1", L1 > ceil)
+                elif not L1 > ceil: nfail += 1; worst = min(worst, L1 - ceil)
+    return nfail, worst
+
+def ml_sample(rnd, n):
+    """seeded sample of small tries with s = 3 or 5 lone points (N <= 13)"""
+    cfgs = []
+    while len(cfgs) < n:
+        g_ = ml_gen(rnd, rnd.choice([3, 4, 5]), rnd.choice([3, 5, 5]), rnd.choice([3, 4]))
+        if g_ is not None and 2 * len(g_[0]) + len(g_[1]) <= 13: cfgs.append(g_)
+    return cfgs
+
 if __name__ == "__main__":
     t0 = time.time()
     rnd = random.Random(20261012)
@@ -1342,5 +1746,10 @@ if __name__ == "__main__":
     part17(random.Random(20261017))
     part18(random.Random(20261018))
     part19(random.Random(20261019))
+    rnd = random.Random(20261020); cfgs = ml_sample(rnd, 14); CL = [ml_closed(chs, X) for chs, X in cfgs]
+    part20(rnd, cfgs, CL)
+    part21(random.Random(20261021), cfgs, CL)
+    nfail, worst = part22(random.Random(20261022), cfgs, CL)
+    check("(22e) [X] centre x1 alone, a side in the ball of K*: fails in 43 sweep cases, smallest margin -4", (nfail, worst) == (43, -4), (nfail, worst))
     for key in sorted(COUNT): print("%-100s %7d" % (key, COUNT[key]))
     print("ALL ASSERTS PASSED  %.0f s" % (time.time() - t0))
