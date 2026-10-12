@@ -649,7 +649,27 @@ Claims added for (C_lin) (Kummer note section 27.9, continued).
  (133) [D] Status.  m = 3: the excess law of claim 128 is proved modulo (132).  Not done: m = 5 (the cross expansion's second-order
           term is no longer an additive collapse), the tau-profile, and the induction step >= 2 d_parent towards claim 123.
           The prize is not proved.
-Runtime: about 2 minutes (127 s measured).  The prize is not proved.
+ (134) [P] One even sum is a multiplicity.  For an even class set X and g_X(x) = sum_(j in X) x^j over F2,
+              ord_u sum_(j in X) Box_(1+4j)(u) = mult_(x=1) g_X(x).
+          Proof: Box_(2s+1) = (x^(s+1) + x^-s)/epsilon (x = 1 + epsilon, u = epsilon^2/x), so with s = 2j and g(x^2) = g(x)^2,
+          sum_X Box = (x G^2 + Ghat^2)/epsilon, G = g_X(x), Ghat = g_X(1/x), and x G^2 + Ghat^2 = (G + Ghat)^2 + epsilon G^2: an even-order
+          square plus an odd-order term, which cannot cancel.  Since the left side lies in F2[[u]] (even epsilon-order), the odd term
+          epsilon G^2 is the smaller, so the epsilon-order is 2 mult_(x=1) g_X, i.e. the u-order is mult_(x=1) g_X.  (Checked on 1,500 sets.)
+ (135) [P] The cancellation lemma (claim 132), proved.  At a cluster node at bit b (delta = 2^b), K' = {j = r mod 2^(b+1)} and
+          K'' = {j = r + 2^b mod 2^(b+1)}, so g' = x^r A(x^(2^(b+1))), g'' = x^(r + 2^b) B(x^(2^(b+1))) with A(1) = B(1) = 0 and, since
+          x^(2^(b+1)) - 1 = (x - 1)^(2^(b+1)) over F2, mu' = 2^(b+1) alpha, mu'' = 2^(b+1) beta (alpha, beta the multiplicities of A, B).
+          With t = x^(2^b) = 1 + eta: A(t^2) + t B(t^2) = [A + B](1 + eta^2) + eta B(1 + eta^2), even plus odd in eta, so
+              mu(K) = 2^b min(2 mu(A + B), 1 + 2 beta).
+          If alpha != beta there is no cancellation (k = 0); if alpha = beta then k = 0 when mu(A + B) = alpha and k = delta exactly when
+          mu(A + B) > alpha.  So k is 0 or delta, never more: the two even halves' sums cancel by at most one chord.  At an odd|odd node
+          (A(1) = B(1) = 1) the same computation gives mu(K) = delta, as used in claim 130.
+ (136) [P] Consequences.  The single-cluster law ord Q(K) >= ord P1(K) + delta (claims 130-131) holds for every even cluster of chiral
+          Box points, by induction down the cluster's tree; equality needs k = delta at the top node.  Hence, with claim 127: at m = 3,
+          the inner sum S_1 is never shallower than its tropical value, and it is deeper exactly at the F2 tie ord Q(c1) = ord s2 + 2d
+          (the fold-critical case); claim 128 is [P].
+ (137) [D] Status.  The m = 3 rung of the gluing is closed.  Open: m >= 5 (degree-4 maps), the tau-profile, and the induction
+          towards the interleaved-profile increments of claim 123 (o026qr claim 12 remains [C]).  The prize is not proved.
+Runtime: about 2 minutes (130 s measured).  The prize is not proved.
 """
 import collections
 import itertools
@@ -3131,7 +3151,7 @@ def cluster_Q(ws):
     return p3 ^ umul(umul(p1, p1), p1), p1
 
 
-def cluster_claims(t0):
+def single_cluster_claims(t0):
     rnd = random.Random(130)
     st = collections.Counter()
     for _ in range(900):
@@ -3166,6 +3186,47 @@ def cluster_claims(t0):
     assert st == {"odd|odd": 447, ("even|even", "strict"): 273, ("even|even", "equality"): 180}, st
     print(f"(130)-(133) single-cluster law ord(P3 + P1^3) >= ord P1 + delta on {sum(st.values())} clusters {dict(st)}; "
           f"even|even recursion exact; halves' sums cancel at most one chord deep [{time.time() - t0:.0f} s]")
+
+
+# ---- claims (134)-(137): the cancellation lemma -- one even sum is the multiplicity of x = 1 in the class indicator ----
+def mult_at_one(J):
+    """multiplicity of x = 1 as a root of g_J(x) = sum_(j in J) x^j over F2"""
+    g = 0
+    for j in J:
+        g ^= 1 << j
+    m = 0
+    while g and bin(g).count("1") % 2 == 0:
+        q = c = 0
+        for i in range(g.bit_length() - 1, 0, -1):
+            c ^= (g >> i) & 1
+            q |= c << (i - 1)
+        g, m = q, m + 1
+    return m
+
+
+def lucas_claims(t0):
+    rnd = random.Random(134)
+    ks = collections.Counter()
+    for _ in range(1500):
+        n = rnd.choice([2, 4, 6, 8])
+        J = rnd.sample(range(rnd.choice([16, 64, 256])), n)
+        s = 0
+        for j in J:
+            s ^= ubox(1 + 4 * j)
+        assert uord(s) == mult_at_one(J)                       # (134)
+        bit = 0
+        while len({(j >> bit) & 1 for j in J}) == 1:
+            bit += 1
+        A = [j for j in J if not (j >> bit) & 1]
+        B = [j for j in J if (j >> bit) & 1]
+        if len(A) % 2 == 0:                                     # (135) k in {0, delta}
+            k = mult_at_one(J) - min(mult_at_one(A), mult_at_one(B))
+            assert k in (0, 1 << bit)
+            ks[k == 0] += 1
+        else:                                                   # odd|odd: mu = delta
+            assert mult_at_one(J) == 1 << bit
+    print(f"(134)-(137) ord_u sum_X Box_(1+4j) = mult_(x=1) sum_X x^j for even X; halves cancel by 0 or exactly delta "
+          f"({ks[True]} / {ks[False]}) [{time.time() - t0:.0f} s]")
 
 if __name__ == "__main__":
     t0 = time.time()
@@ -3280,5 +3341,6 @@ if __name__ == "__main__":
     genfun_claims(t0)
     profile_claims(t0)
     excess_claims(t0)
-    cluster_claims(t0)
+    single_cluster_claims(t0)
+    lucas_claims(t0)
     print("all claims pass.  The prize is not proved.")

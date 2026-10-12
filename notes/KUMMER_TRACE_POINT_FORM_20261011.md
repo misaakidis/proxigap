@@ -4427,6 +4427,23 @@ claim 27).
 - *Open for the direct route:* the six-point pair law (shape `1+(3+3)`), and a case-free reason that one of the proved rules always applies.
   The general route (the Stieltjes property, o026qp 105–133) is now the main line for R2. The prize is not proved.
 
+**The cancellation lemma: an even Box sum's order is a root multiplicity of its class polynomial `[P]` / `[T]`** (harness `experiments/o026qp_no_carry.py`, claims 134–137).
+- `[P]` (134) For an even class set `X`, with `g_X(x) = Σ_{j∈X}x^j` over F₂: **`ord_u Σ_{j∈X}Box_{1+4j}(u) = mult_{x=1}g_X(x)`**.
+  - With `x = 1 + ε`, `Σ_XBox = (xG² + Ĝ²)/ε = ((G + Ĝ)² + εG²)/ε`, where `G = g_X(x)` and `Ĝ = g_X(1/x)`.
+  - That is an even square plus an odd term, so they cannot cancel. Since the sum lies in `F₂[[u]]`, the odd term decides.
+  - So the order is read off the class set as divisibility by powers of `x + 1`, with no case analysis.
+- `[P]` (135) *Cancellation lemma.* At a cluster node at bit `b` (`δ = 2^b`), with half indicators `x^rA(x^{2^{b+1}})` and `x^{r+2^b}B(x^{2^{b+1}})`:
+  `μ(K) = 2^b·min(2μ(A+B), 1 + 2β)`, again an even-plus-odd split in `η = x^{2^b} − 1`. So two even halves' sums cancel by **0 or exactly `δ`**,
+  never in between. At an odd|odd node, `μ(K) = δ`.
+- `[P]` (136) Hence the single-cluster law (claims 130–131) holds for every even cluster of chiral Box points. With claim 127, at `m = 3` the
+  inner sum is never shallower than tropical, and is deeper exactly at the fold-critical tie. **Claim 128 is now `[P]`: the `m = 3` rung of the
+  gluing is closed.**
+- `[T]` 3,000 scratch sets and 1,500 in the harness give `k ∈ {0, δ}` (326 / 174), never anything else.
+- `[D]` (137) Open: `m ≥ 5` (degree-4 maps), the `τ`-profile, and the induction to claim 123's increments. The new handle for these: orders of
+  class-set sums are multiplicities at `x = 1`, so ties become divisibility by powers of `x + 1`.
+- *Harness repair.* Banking claims 130–133 (commit 2c4e992f) reused the function name `cluster_claims`. That silently shadowed claims 31–34,
+  which then did not run. The function is now `single_cluster_claims`, and claims 31–34 run and pass again. The prize is not proved.
+
 **The resonance route: the frequency-pulling series `[P]` / `[T]` / `[D]` / `[C]`** (harness `experiments/o026qo_lift_depth.py`, claim 17).
 *Dictionary.* `P(u) = Σ_{j≤8} h_j u^j` is the response function, `u₀ = w₀ − 1` the commensurate driving frequency, `r₁` the natural frequency,
 and `excess = v(u₀ − r₁) − 16` the small divisor. Nothing below uses Liouville, the product formula or norms.
