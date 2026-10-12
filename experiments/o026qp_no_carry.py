@@ -444,6 +444,28 @@ Claims added for (C_lin) (Kummer note section 27.9, continued).
           so it lives in the Dickson unit parts, not in the tree.  The gap ord U5 - ord sigma5 is 1 exactly when g3 alone of g1..g3 has
           order 1; the order-1 patterns among g1..g3 are {}, {g1, g2}, {g3}, {g2, g3} (500 scratch sets: 415, 40, 28, 17).
           Status: R2 at N = 7 is reduced to the 2-adic Stieltjes property (o026qr claim 12), not proved.  The prize is not proved.
+ (99) [P] Tangent gluing.  For points w_a (any coordinates) put rho_K(s) = (sum_i e_(2i+1) s^i)/(sum_i e_(2i) s^i), s = z^2, so that
+          rho_K(z^2) = f_odd(z)/(z f_even(z)), f = prod (1 + w_a z).  For a split K = A + B (f = f_A f_B, f_e = f_Ae f_Be + f_Ao f_Bo, ...):
+              rho_K = (rho_A + rho_B) / (1 + s rho_A rho_B),   rho_({a}) = w_a,
+          the tangent addition law; equivalently z f'/f = z rho/(1 + z rho) is additive (char 2: f' = f_odd/z), i.e. the char-2 tangent group
+          is additive and the S-fraction of a glued set is not.  Torus form of a chord: (x^a + x^-a) + (x^b + x^-b) = x^(-a-b)(x^a + x^b)(1 + x^(a+b)),
+          so V(B) is a type-D Weyl denominator in x_a = t^(k_a) up to monomials and (t + 1/t)^(-C(|B|,2)); summed over B this is the Andreief
+          Hankel of o026qr claims 1 and 4, not a new object.  Checked on 30 random splits.
+ (100) [P] Fold law.  For odd k, with D the Dickson polynomials (claim 84) in the variable u:
+              y_(2k-1) = 1 + D_((k-1)/2)(u) y_k,       y_(2k-1)(u) = y_k(u^2) + u^-1 D_((k-1)/2)(u^2):
+          the even part of the child point is the Frobenius of the parent point and the odd part is u^-1 times the Frobenius of a Dickson
+          value.  Proof: D_k D_(k-1) = D_(2k-1) + D_1 and D_(2m)(w) = D_m(u); the second form is the char-2 Cassini identity
+          D_k^2 + D_(k-1)^2 + w D_k D_(k-1) = w^2 (invariant under D_(k+1) = w D_k + D_(k-1)).  Every chiral set is a fold, K = 2 Kb - 1 with
+          Kb = (K + 1)/2 a set of odd integers (both residues mod 4).  Checked for k < 400.
+ (101) [T] Both halves of the fold law are needed.  Child sets K = 2 Kb - 1 (N = 7, 40 seeded parents per row): exact, 0 non-integral; the
+          odd (Dickson) parts perturbed above their order, 2 non-integral; the even (parent) parts perturbed from u^1, 4 non-integral (scratch,
+          L = 1, 2, 4, 8: 3/3, 4/5, 5/4, 1/1 of 40).  The S-fraction does not fold termwise: ord g_i(K) = 2 ord g_i(Kb) for 18, 7, 11, 8, 36 of
+          150 scratch sets (i = 1..5), the rest mostly below (even orders) or above.  So no termwise fold recursion of the g_i exists, and
+          (Frobenius over F2 being a relabelling) a fold cannot halve the required order; the recursion has to act on the gluing of the two
+          halves, which by (99) is a tangent addition.
+ (102) [D] Status.  The torus/fold objects are exact ((99)-(100)), but no gluing step preserving u-integrality was found: integrality
+          needs the exact torus structure (o026qr note, 95915346) and is not hereditary in general (scratch deletion census).  The 2-adic
+          Stieltjes property (o026qr claim 12) and with it R2 at N = 7 remain [C].  The prize is not proved.
 Runtime: about 110 s.  The prize is not proved.
 """
 import collections
@@ -2209,6 +2231,115 @@ def raised_minor_claims(t0):
     print(f"(93)-(98) Q = m_(7,1^5) = e2 sigma5 + U5; r = (P3, P5, P7, P9 + P3^3); U5/sigma5 = g1 + g2 + g3; three-atom Y in s^5; "
           f"node law B >= A + 1, split 574 / 912 diag ties / 14 other; S-fraction u-integral on 75 sets [{time.time() - t0:.0f} s]")
 
+
+# ---- claims (99)-(102): tangent gluing and the fold law on the torus ----
+def ufrob(a):
+    return umul(a, a)
+
+
+def rho_any(ws, imax):
+    """rho(s) = (sum_i e_(2i+1) s^i) / (sum_i e_(2i) s^i) for any (not necessarily centred) points"""
+    return rho_coeffs(uesym(ws), len(ws), imax)
+
+
+def sdiv_check(rK, rA, rB, imax):
+    """rho_K (1 + s rho_A rho_B) == rho_A + rho_B up to s^imax"""
+    prod = [0] * (imax + 1)
+    for i in range(imax + 1):
+        for j in range(imax + 1 - i):
+            prod[i + j] ^= umul(rA[i], rB[j])
+    lhs = list(rK)
+    for i in range(imax + 1):
+        for j in range(imax - i):
+            lhs[i + j + 1] ^= umul(rK[i], prod[j])
+    return lhs == [a ^ b for a, b in zip(rA, rB)]
+
+
+def hankel_gorders(points):
+    """exact u-orders of the S-fraction coefficients g_1 .. g_(N-2) via Hankel determinants (o026qr claim 13)"""
+    N = len(points)
+    w = centred_points(points)
+    r = rho_coeffs(uesym(w), N, 2 * N + 2)
+    c = r[1:]
+    def det(M):
+        if not M:
+            return 1
+        s = 0
+        for j in range(len(M)):
+            s ^= umul(M[0][j], det([row[:j] + row[j + 1:] for row in M[1:]]))
+        return s
+    m = (N - 1) // 2
+    H0 = {k: uord(det([[c[i + j] for j in range(k)] for i in range(k)])) for k in range(m + 2)}
+    H1 = {k: uord(det([[c[1 + i + j] for j in range(k)] for i in range(k)])) for k in range(m + 1)}
+    g = []
+    for k in range(1, m + 1):
+        if None in (H0[k], H1[k], H0[k - 1], H1[k - 1]):
+            return None
+        g.append(H1[k] + H0[k - 1] - H0[k] - H1[k - 1])
+        if k < m:
+            if H0[k + 1] is None:
+                return None
+            g.append(H0[k + 1] + H1[k - 1] - H0[k] - H1[k])
+    return g
+
+
+def centred_points(b):
+    bb = 0
+    for x in b:
+        bb ^= x
+    return [x ^ bb for x in b]
+
+
+def fold_claims(t0):
+    rnd = random.Random(99)
+    # (99) tangent gluing for random splits of Box sets, centred and not
+    for _ in range(30):
+        N = rnd.choice([5, 7, 9])
+        ws = [ubox(1 + 4 * j) for j in rnd.sample(range(64), N)]
+        if rnd.random() < .5:
+            ws = centred_points(ws)
+        cut = rnd.randrange(1, N)
+        idx = rnd.sample(range(N), N)
+        A, B = [ws[i] for i in idx[:cut]], [ws[i] for i in idx[cut:]]
+        assert sdiv_check(rho_any(ws, 8), rho_any(A, 8), rho_any(B, 8), 8)
+        assert rho_any(ws[:1], 3) == [ws[0], 0, 0, 0]
+    # torus form of a chord: (x^a + x^-a) + (x^b + x^-b) = x^(-a-b) (x^a + x^b) (1 + x^(a+b)) over F2 (Laurent polynomials, offset 400)
+    for _ in range(50):
+        a, b = rnd.randrange(1, 150), rnd.randrange(1, 150)
+        lhs = (1 << (400 + a)) ^ (1 << (400 - a)) ^ (1 << (400 + b)) ^ (1 << (400 - b))
+        rhs = fpoly_mul(fpoly_mul((1 << a) ^ (1 << b), 1 ^ (1 << (a + b))), 1) << (400 - a - b)
+        assert lhs == rhs
+    # (100) fold law and Cassini
+    for k in range(1, 400, 2):
+        m = (k - 1) // 2
+        Dm = dickson(m)
+        assert ubox(2 * k - 1) == 1 ^ umul(Dm, ubox(k))
+        assert (ubox(2 * k - 1) ^ ufrob(ubox(k))) << 1 == ufrob(Dm)
+        Dk, Dk1 = dickson(k), dickson(k - 1)
+        assert fpoly_mul(Dk, Dk) ^ fpoly_mul(Dk1, Dk1) ^ fpoly_mul(2, fpoly_mul(Dk, Dk1)) == 4
+    # (101) ablations of the fold law at N = 7 (child K = 2 Kb - 1 from a parent set Kb of odd integers)
+    res = collections.Counter()
+    for mode in ("exact", "odd", "even"):
+        for _ in range(40):
+            Kb = [1 + 2 * i for i in rnd.sample(range(64), 7)]
+            pts = []
+            for k in Kb:
+                Y, E = ubox(k), dickson((k - 1) // 2)
+                if mode == "odd" and E:
+                    E ^= rnd.getrandbits(40) << (uord(E) + 1)
+                if mode == "even":
+                    Y ^= rnd.getrandbits(40) << 1
+                z = ufrob(Y) ^ (ufrob(E) >> 1)
+                if mode == "exact":
+                    assert z == ubox(2 * k - 1)
+                pts.append(z)
+            g = hankel_gorders(pts)
+            if g is not None:
+                res[(mode, min(g) >= 1)] += 1
+    assert res == {("exact", True): 40, ("odd", True): 38, ("odd", False): 2, ("even", True): 36, ("even", False): 4}, res
+    print(f"(99)-(102) tangent gluing rho_(A+B) = (rho_A + rho_B)/(1 + s rho_A rho_B); fold law y_(2k-1) = 1 + D_((k-1)/2) y_k = y_k(u^2) + D_((k-1)/2)(u^2)/u; "
+          f"fold ablations {dict(res)} [{time.time() - t0:.0f} s]")
+
 if __name__ == "__main__":
     t0 = time.time()
 
@@ -2314,4 +2445,5 @@ if __name__ == "__main__":
     interference_claims(t0)
     tournament_claims(t0)
     raised_minor_claims(t0)
+    fold_claims(t0)
     print("all claims pass.  The prize is not proved.")

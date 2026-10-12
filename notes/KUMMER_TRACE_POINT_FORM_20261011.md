@@ -4202,6 +4202,24 @@ claim 27).
 - `[D]` Integrality is carried by the exact torus structure: the points `t^{k_a}` form a subset of one cyclic group. The chord law has to be
   used as a cocycle across all pairs at once. This is also where fold-time acts linearly (`q ↦ q²`, `k ↦ 2k − 1`). The prize is not proved.
 
+**The configuration's tangent: tangent addition glues halves; the fold law; no single odd modulus certifies `G ≠ 0` `[P]` / `[T]` / `[X]`** (harness `experiments/o026qp_no_carry.py`, claims 99–102; scratch `me/gmodall.py`, `me/twounit.py`).
+- `[P]` (99) **Tangent gluing.** For any split `K = A ⊔ B`, `ρ_K = (ρ_A + ρ_B)/(1 + Sρ_Aρ_B)`, and a single point has `ρ = w_a`.
+  - So `ρ_K` is the tangent of the configuration's total angle: the characteristic-2 form of `tan(Σθ_a) = e_odd/e_even`.
+  - Equivalently `z f′/f` is additive.
+  - The gluing is linear in the log-derivative, but the S-fraction of a glued set is not.
+- `[P]` (100) **Fold law.** For odd `k`: `y_{2k−1} = 1 + D_{(k−1)/2}(u)·y_k`, i.e. `y_{2k−1}(u) = y_k(u²) + u^{−1}D_{(k−1)/2}(u²)` (characteristic-2
+  Cassini). Every chiral set is a fold `K = 2K♭ − 1`, and the top split of `K` is the residue split of `K♭` mod 4.
+- `[T]` (101) Both halves of the fold law are needed: perturbing either the even (parent) part or the odd (Dickson) part breaks
+  integrality, from `u¹` up to `u⁸`. There is no termwise fold recursion: `ord g_i(K) = 2·ord g_i(K♭)` on only a minority of sets.
+- `[D]` (102) The fold and the gluing are exact. Integrality needs the torus structure on both halves at once. The missing step is an order
+  statement for the S-fraction of the tangent sum `(ρ₀ + ρ₁)/(1 + Sρ₀ρ₁)` of the two folded halves: a 2-adic Lambert addition theorem.
+- `[T]` / `[X]` *Odd moduli* (the triangular fold, `D_3 ≡ u³ mod 3`).
+  - The committee sum `S₁` is never `≡ 0` mod 3 or mod 5 at levels 32 and 64 (120 sets each); it always vanishes at level 16, below birth.
+  - The certificate's genuine zeros (configurations with antipodal pairs, e.g. classes 9, 73 and 61, 125) vanish modulo every prime 3–23.
+  - Nonzero certificates are occasionally divisible by 3: 2 of 31 at level 32, for example `ks = (65,69,221,105,109,241,253)`. So `G` is
+    not a 2-unit, and no single odd modulus certifies `G ≠ 0`.
+  - `[X]` The "depth = archimedean average of `log|B_J|`" route, which needs `G` to be a 2-unit. The prize is not proved.
+
 **The resonance route: the frequency-pulling series `[P]` / `[T]` / `[D]` / `[C]`** (harness `experiments/o026qo_lift_depth.py`, claim 17).
 *Dictionary.* `P(u) = Σ_{j≤8} h_j u^j` is the response function, `u₀ = w₀ − 1` the commensurate driving frequency, `r₁` the natural frequency,
 and `excess = v(u₀ − r₁) − 16` the small divisor. Nothing below uses Liouville, the product formula or norms.
