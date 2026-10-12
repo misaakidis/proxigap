@@ -174,12 +174,19 @@ Claims.
       fields, no polynomial phase for a Galois-ring sum), and it is one-sided in any case: a Hodge bound bounds v(B) below, while u >= 0
       compares v(B) with the exact v(S) of a different polynomial.  The residual is the inequality between the Lucas weights of the two
       mod-2 supports.
+  (27) The stable squeeze committee by committee (char 2, x = 1 + T).  [T] Per committee the two weightings share their floor:
+      ord B/2(S) = ord Vand(eta_S) (the five-point lemma in char 2), so with the spectators every w-term sits exactly 4N - 20 above its
+      s-term.  [P] given that: the two committee sums have the same tiers with leading coefficients 1, so an odd least tier gives
+      d(J) = 0 exactly.  [T] With an even least tier the s-sum cancels 16 to 80 beyond it and the w-sum follows to the bit in 30 of 31
+      random sets (d = 4 once), although the normalised units B/2(S)/Vand(eta_S) are not smooth along single moves in char 2 (faster than
+      the Vandermonde on 9 of 630 moves): the uniform law's pairing does not transfer verbatim, and the inherited cancellation is a global
+      property of the sum.  Open: the even-tier case.
 Scratch runs (jetL; not repeated here): cubeorb.py (level 64, one class set per Galois orbit k -> a k, a = 1 mod 4, every lift: N = 11, 273
 orbits, maximum 184, two orbits above 112; N = 13, 35 orbits, maximum 176, one orbit above 112; no vanishing; the alignment law on every
 orbit and lift), cubes.py (near-cubes: at 64 every orbit with every lift for N = 7, 9; at 128 N = 7 (81 orbits, every lift), 9 (243), 15 (31),
 17 (31), 31 (1) on sampled lifts), umeasure.py / umeasure128.py (all odd-N shapes at 64, all nine- and eleven-point shapes and the 232 shapes
 with B >= 212 at 128, sampled), dlib.py (affine descent over the lift cube using claim 4: reproduces 112 / 184 / 176 at 64 and finds 344 at 128).
-Runtime: about 2.5 minutes.  The prize is not proved.
+Runtime: about 2.8 minutes (168 s measured).  The prize is not proved.
 """
 import itertools
 import random
@@ -1416,4 +1423,43 @@ if __name__ == "__main__":
     # (an exact value of a different polynomial), so no lower bound for B alone can carry it.  The residual is (26a)'s inequality between
     # the Lucas weights of the two mod-2 supports.
     print(f"(26) Amice reading: j_B, j_S are exact Lucas weights of the mod-2 supports; Hodge bounds are one-sided [{time.time() - t0:.0f} s]")
+
+    # ---- (27): the stable squeeze committee by committee (characteristic 2, x = 1 + T) ----
+    def ser_order(p):
+        """order at x = 1 of an F2L element"""
+        return ord1(p)
+
+    def five_forms(S):
+        B2, Sm, F = char2_forms(S)
+        return B2, Sm          # for five points S mod 2 = Vand(eta_S)
+
+    # (27a) [T] per committee the two weightings have the same floor: ord B/2(S) = ord Vand(eta_S) (the five-point lemma in char 2), so
+    # with the spectators (eta_k^2, order 4 each) every w-term sits exactly 4N - 20 above its s-term.  [P] given that: the two committee
+    # sums have identical tiers with leading coefficients 1, so when the least tier is odd, d(J) = 0 exactly.
+    # (27b) [T] when the least tier is even the s-sum cancels 16 to 80 beyond it, and the w-sum follows to the bit in 30 of 31 random
+    # sets (d = 4 once); yet the normalised units nu_S = (B/2(S)/T^o)/(Vand(eta_S)/T^o) are not smooth along single moves in char 2
+    # (they change faster than the Vandermonde on 9 of 630 moves), so the uniform law's pairing does not transfer verbatim: the inherited
+    # cancellation is a global property of the sum.
+    rnd = random.Random(27)
+    odd_seen = even_seen = 0
+    for ks in [named] + [sorted(rnd.sample(range(1, 256, 4), 7)) for _ in range(6)][:3]:
+        N = len(ks)
+        tiers = []
+        for idx in itertools.combinations(range(N), 5):
+            S = [ks[i] for i in idx]
+            b, v = five_forms(S)
+            assert ser_order(b) == ser_order(v)
+            tiers.append(ser_order(v))
+        B2, Sm, F = char2_forms(ks)
+        d = ord1(B2) - ord1(Sm) - (4 * N - 20)
+        m = min(tiers)
+        if tiers.count(m) % 2:
+            assert d == 0 and ord1(Sm) == m
+            odd_seen += 1
+        else:
+            assert ord1(Sm) > m
+            even_seen += 1
+    assert odd_seen + even_seen == 4 and even_seen >= 1, (odd_seen, even_seen)
+    print(f"(27) per-committee floors equal (w = s + 4N - 20); odd least tier => d = 0 ({odd_seen} odd, {even_seen} even tiers) "
+          f"[{time.time() - t0:.0f} s]")
     print("all claims pass.  The prize is not proved.")

@@ -3762,6 +3762,21 @@ claim 26).
 - `[D]` No native exponential-sum form (no family over varying finite fields, no polynomial phase); Hodge bounds are one-sided.
 - *Residual:* `w(A_B) ≥ w(A_S) + 4N − 20` for the two mod-2 supports. The prize is not proved.
 
+**The stable squeeze committee by committee: odd least tier settles it `[P]` / `[T]` / `[C]`** (harness `experiments/o026qn_bridge_excess.py`,
+claim 27).
+- *Picture.* In characteristic 2 the certificate and `σ₅` are the same `y`-committee sum under two weightings, and committee by committee the
+  weightings have the same floor, offset by the spectators' `4N − 20`. Over `F₂` every leading coefficient is 1, so the two sums have identical tiers:
+  an odd least tier settles the squeeze outright with `d = 0`. An even least tier sends both sums into deeper cancellation, where the certificate
+  follows `σ₅` to the bit in nearly every case although its units are not smooth move by move; the agreement is global, not local.
+- `[T]` `ord B/2(S) = ord Vand(η_S)` for every five-point committee (the five-point lemma in characteristic 2; 126 scratch committees, 4 harness
+  sets), so each `w`-term sits exactly `4N − 20` above its `s`-term (spectators `η_k²` of order 4).
+- `[P]`, given that: an odd least tier gives `d(J) = 0` exactly (9 of 9 random sets; 1 in the harness).
+- `[T]` With an even least tier the `s`-sum cancels 16 to 80 beyond it and the `w`-sum follows to the bit in 30 of 31 random sets (`d = 4` once); the
+  named set `(1, 9, 17, 49, 69, 97, 101)` has an even least tier (108, attained by 4 committees) and `d = 36` (`j_B = 196`, `j_S = 152`), consistent
+  with claims 22–23. The normalised units fail single-move smoothness on 9 of 630 moves (at finite level, claim 13: 84 of 84), so the uniform law's
+  tie-pairing does not transfer verbatim.
+- *Open:* the even-tier case (the characteristic-2 lower squeeze) and the residues `d ≡ 0, 4 mod 8`. The prize is not proved.
+
 **The resonance route: the frequency-pulling series `[P]` / `[T]` / `[D]` / `[C]`** (harness `experiments/o026qo_lift_depth.py`, claim 17).
 *Dictionary.* `P(u) = Σ_{j≤8} h_j u^j` is the response function, `u₀ = w₀ − 1` the commensurate driving frequency, `r₁` the natural frequency,
 and `excess = v(u₀ − r₁) − 16` the small divisor. Nothing below uses Liouville, the product formula or norms.
