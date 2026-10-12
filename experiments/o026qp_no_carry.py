@@ -108,7 +108,27 @@ Claims added for (C_lin) (Kummer note section 27.9, continued).
           blocks and the deep terms of (17), it gives (C_sign) by peeling cherries.  The recursion breaks exactly here: at a cherry tie the
           char-2 theory says sigma0 = eR to leading order, and (C_sign) needs the same coincidence one Witt level up (W0 = W_R to the
           tie depth), which the odd-count theory does not see.
-Runtime: about 35 s.  The prize is not proved.
+ (19) [P] The delta-ring reading.  Z[y_1, ..., y_N] with the Frobenius lift phi(y_i) = y_i^2 is a delta-ring, delta(f) = (phi(f) - f^2)/2.
+          Z = phi(sigma) at y = Box, so W = delta(sigma), each committee carries the Witt vector (A_B, A_B D_B), and W = W_sign - e2 is
+          Witt addition (delta(a + b) = delta(a) + delta(b) - ab).  The sign carry of one chord is exact:
+              delta(y_a - y_b) = y_b (y_a - y_b).
+          Hence (C) is equivalent to depth doubling under the Frobenius lift: v(sigma(Box^2)) = 2 v(sigma(Box)).  The lift is related to the
+          fold by Box_k(x)^2 = u_k Box_k(x^2), u_k = Box_k(x) (x + 1)/(x^k + 1) a unit, with a different unit for every point.
+ (20) [P] At a cherry tie the recursion is circular.  With h = sigma0 - eR:  W_R - W0 = eR h - delta(h)  (delta's sum rule), and since
+          sigma = -h + 2Y,
+              W_R - W0 = W + h sigma0 - 4hY + 4Y^2 - delta(2Y) - 2 sigma Y,
+          where every term after W lies below the window as long as the tie is shallower than a turn (h sigma0 has margin n + v(sigma0) - v(sigma)).
+          So at a tie the Witt-tie lemma is equivalent to (C_sign) for the whole configuration: peeling the cherry moves the statement, it does
+          not reduce it.  Checked exactly on a tie row.
+ (21) [T] Frobenius depth doubling of the tie difference: v(phi(h)) = 2 v(h) and v(h) = v(sigma) on all 208 configurations with N >= 9 of the
+          level-64 census (78 ties); delta(h) lies >= 20 below the window, eR h >= 50 (scratch delta.py).
+ (22) [P] Away from ties the recursion does reduce.  With R = sum_C Vand(C) prod_{c in C}(y_c - y_a)(y_c - y_b) (so that eR is the cherry
+          block, e = y_a - y_b):  W_R = delta(eR) = e (e delta(R) + y_b R^2 + 2 y_b delta(R)).  The term e y_b R^2 lies n - v(e) - 2 (v(sigma) - v(eR)) below the
+          window: >= n - v(e) >= 3n/4 when v(eR) >= v(sigma) (36 and 44 on the two tie rows checked).  So when v(sigma) = v(sigma0) (no tie), (C_sign) for N follows from (C_sign) for the N - 2
+          other points and the residual  [C] v(e^2 delta(R)) > v(sigma^2) - n: delta of a weighted three-point committee sum, a new object.
+          Residual statement of the whole recursion: Frobenius depth doubling for sigma at ties (equivalently (C) itself), and the delta-bound
+          for the weighted pair-restricted sums R away from ties.
+Runtime: about 40 s.  The prize is not proved.
 """
 import itertools
 import random
@@ -529,6 +549,66 @@ def cherry_claims(t0):
           f"W_R - W0 binds [{time.time() - t0:.0f} s]")
 
 
+# ---- claims (19)-(22): delta-ring reading of the cherry recursion ----
+def delta_claims(t0):
+    C = cyc(64)
+    v = lambda x: C.val(x) if any(x) else 10 ** 6
+    dl = lambda f, pf: half(C.sub(pf, C.mul(f, f)))
+    rows = ([1, 5, 17, 21, 25, 33, 37, 49, 53], [65, 5, 73, 13, 17, 85, 25, 37, 113, 117, 57])
+    ties = 0
+    for ks in rows:
+        ks = sorted(ks, key=lambda k: k % 64)
+        js = [((k % 64) - 1) // 4 for k in ks]
+        d, i, j = max((v2(abs(js[a] - js[b])), a, b) for a, b in itertools.combinations(range(len(ks)), 2))
+        full = [k for t, k in enumerate(ks) if t not in (i, j)] + [ks[i], ks[j]]
+        Bx = [box(C, k) for k in full]
+        Zx = [C.mul(b, b) for b in Bx]
+        m = len(full) - 2
+
+        def blocks(P):
+            sN, s0 = vand_sum(C, P), vand_sum(C, P[:-2])
+            Y = half(C.add(vand_sum(C, P[:-2] + [P[-2]]), vand_sum(C, P[:-2] + [P[-1]])))
+            R = [0] * 64
+            for Cs in itertools.combinations(range(m), 3):
+                t = C.mono(0)
+                for x, y in itertools.combinations(Cs, 2):
+                    t = C.mul(t, C.sub(P[x], P[y]))
+                for c in Cs:
+                    t = C.mul(t, C.mul(C.sub(P[c], P[-2]), C.sub(P[c], P[-1])))
+                R = C.add(R, t)
+            e = C.sub(P[-2], P[-1])
+            assert sN == C.add(C.add(C.scal(-1, s0), C.mul(e, R)), C.scal(2, Y))
+            return sN, s0, Y, R, e
+
+        s_, s0, Y, R, e = blocks(Bx)
+        Z, Z0, Yz, Rz, ez = blocks(Zx)
+        eR, ezRz = C.mul(e, R), C.mul(ez, Rz)
+        ya, yb = Bx[-2], Bx[-1]
+        assert dl(e, ez) == C.mul(yb, e)  # delta(y_a - y_b) = y_b (y_a - y_b)
+        W, W0, WR = dl(s_, Z), dl(s0, Z0), dl(eR, ezRz)
+        dR = dl(R, Rz)
+        assert WR == C.mul(e, C.add(C.add(C.mul(e, dR), C.mul(yb, C.mul(R, R))), C.scal(2, C.mul(yb, dR))))
+        h, ph = C.sub(s0, eR), C.sub(Z0, ezRz)
+        dh = dl(h, ph)
+        assert C.sub(WR, W0) == C.sub(C.mul(eR, h), dh)
+        twoY, ph2Y = C.scal(2, Y), C.scal(2, Yz)
+        rhs = C.add(W, C.mul(h, s0))
+        rhs = C.sub(rhs, C.scal(4, C.mul(h, Y)))
+        rhs = C.add(rhs, C.scal(4, C.mul(Y, Y)))
+        rhs = C.sub(rhs, dl(twoY, ph2Y))
+        rhs = C.sub(rhs, C.scal(2, C.mul(s_, Y)))
+        assert C.sub(WR, W0) == rhs
+        assert v(ph) == 2 * v(h) and v(h) == v(s_)
+        top = 2 * v(s_) - 64
+        eyR2 = v(C.mul(e, C.mul(yb, C.mul(R, R)))) - top
+        assert v(dh) - top >= 20 and v(C.mul(eR, h)) - top >= 50
+        assert eyR2 == 64 - v(e) - 2 * (v(s_) - v(eR)) and eyR2 > 0  # e y_b R^2: n - v(e) - 2 (v(sigma) - v(eR)) below the window
+        ties += v(s_) > v(s0)
+    assert ties >= 1
+    print(f"(19)-(22) delta-ring: W = delta(sigma), delta(y_a - y_b) = y_b (y_a - y_b), W_R - W0 = eR h - delta(h), circular at ties, "
+          f"Frobenius doubling v(phi(h)) = 2 v(h) [{time.time() - t0:.0f} s]")
+
+
 if __name__ == "__main__":
     t0 = time.time()
 
@@ -615,4 +695,5 @@ if __name__ == "__main__":
     witt_claims(t0)
     collision_claims(t0)
     cherry_claims(t0)
+    delta_claims(t0)
     print("all claims pass.  The prize is not proved.")

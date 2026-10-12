@@ -3935,6 +3935,25 @@ restriction of `e₂ − c_Nσ₅²` is `(c_{N−2} + 1 − c_N)·σ₅(N − 2)
   the model of two perfect cherry trees with a lone point. What remains is a characteristic-0 twin of the relocation lemma. The prize is not
   proved.
 
+**The δ-ring reading, and the residual of link (C) `[P]` / `[T]` / `[C]` / `[X]`** (harness `experiments/o026qp_no_carry.py`, claims 19–22;
+about 40 s).
+- *Picture.* The `½` in `W = (Z − σ²)/2` is a 2-derivation. `Z[y]` with the Frobenius lift `φ(y_i) = y_i²` is a δ-ring and `Z = φ(σ)` at `y = Box`,
+  so `W = δ(σ)`. Each committee is a Witt vector of length two and the committee sum is their Witt sum. A carry at the leading digit means `φ`
+  fails to double the depth of `σ`; at a tie the leading digit is decided by `σ` itself, so no smaller object controls it.
+- `[P]` *δ-ring form* (claim 19). `W = δ(σ) = (φ(σ) − σ²)/2`; `W = W_sign − e₂` is the sum rule `δ(a + b) = δ(a) + δ(b) − ab`; one chord's sign carry
+  is `δ(y_a − y_b) = y_b(y_a − y_b)`; (C) is equivalent to depth doubling under the Frobenius lift, `v(σ(Box²)) = 2v(σ(Box))`. Link to the fold:
+  `Box_k(x)² = u_k·Box_k(x²)` with the unit `u_k = Box_k(x)(x + 1)/(x^k + 1)`, which differs from point to point, so the lift is not simply the fold.
+- `[P]` *At a tie the recursion is circular* (claim 20). With `h = σ₀ − eR`, the sum rule gives `W_R − W₀ = eR·h − δ(h)`, and since
+  `σ = −h + 2Y`, exactly `W_R − W₀ = W + hσ₀ − 4hY + 4Y² − δ(2Y) − 2σY`, every term after `W` below the window while the tie is shallower than a turn.
+  `[X]` the Witt-tie lemma as a reduction: at a tie it is equivalent to (C_sign) for the whole configuration.
+- `[T]` *Frobenius doubling at ties* (claim 21; all 208 configurations with `N ≥ 9` of the level-64 census, 78 ties): `v(φ(h)) = 2v(h)` and
+  `v(h) = v(σ)` on all 208; `δ(h)` at least 20 below the window, `eR·h` at least 50.
+- `[P]` *Away from ties the recursion reduces* (claim 22). With `R = Σ_C Vand(C)·Π_{c∈C}(y_c − y_a)(y_c − y_b)` (cherry block `eR`, `e = y_a − y_b`):
+  `W_R = δ(eR) = e(e·δ(R) + y_b R² + 2y_b δ(R))`, and `e·y_b·R²` lies `n − v(e) − 2(v(σ) − v(eR))` below the window (at least `3n/4` when
+  `v(eR) ≥ v(σ)`). So without a tie, (C_sign) at `N` follows from (C_sign) for the other `N − 2` points plus `[C]` `v(e²·δ(R)) > v(σ²) − n`.
+- *Residual of link (C).* (1) at ties: Frobenius depth doubling for `σ` itself, `v(σ(Box²)) = 2v(σ(Box))`, which does not reduce under cherry
+  peeling; (2) away from ties: δ-bounds for the weighted pair-restricted sums `R`. The prize is not proved.
+
 **Status of addendum 4.**
 - *New `[P]`:*
   - The fold in closed form: a point is its parent squared plus `T` times a sine squared. The chord law `y_a + y_b = D_{a−b}·y(parent(a+b))`.
