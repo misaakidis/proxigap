@@ -302,7 +302,31 @@ Claims.
       Theorem A allows): lambda = min{ j : #{m in M : j is a binary submask of m} is odd }.  Checked on the seven-point set.  The next layer
       (v2(c_j) = 2, the tie at j_2 that makes 64 a kink) is a mod-8 binomial statistic (Davis-Webb / Granville) of the same exponents and is
       not characterised here [C].
-Runtime: about 75 s (at load about 1).  The prize is not proved.
+  (27) The top-coefficient law: a characteristic-2 Wronskian, proved for N <= 11; kinks at the birth level.
+      [P] Mod-4 reduction.  B = q2(eta) q1^-(eta') + q2^-(eta') q1(eta) + 2(N - 1) q1(eta) q1^-(eta'), eta_j = x^k + x^-k, eta'_j = x^k - x^-k,
+      where q^- = sum_d (-1)^((d-1)/2) q^(d) over the homogeneous parts (all of odd degree d, N odd; (25)).  The parts are q1^(d) = 2^((N-d)/2) F_d
+      and q2^(d) = 2^((N+2-d)/2) K_(d-3) (section 60); a pair (d, d') carries 2^((N-d')/2 + (N+2-d)/2) times (s_d' X(eta, eta') + s_d X(eta', eta)).
+      Only (d, d') = (N + 2, N) has power 2^0, and there s_(N+2) = -s_N; the pairs with power 2^1, (N + 2, N - 2) and (N, N), have equal signs,
+      so they are 2 (X + X) = 4 X + 2 (X(eta, eta') - X(eta', eta)) = 0 mod 4 (eta - eta' = 2 x^-k); the last term is 0 mod 4 (N - 1 even).  Hence
+          B = s_N [A(eta) C(eta') - A(eta') C(eta)] = 2 s_N sum_j x^(-k_j) (C d_j A - A d_j C)(eta)   (mod 4),
+      A = K_(N-1) = e3 e_(N-1) - e2 e_N, C = F_N = e1 e_(N-1) - e_N, s_N = (-1)^((N-1)/2), and over F2
+          B_J / 2 = sum_j x^(-k_j) d/d eta_j (K_(N-1) F_N)(eta)   (mod 2),
+      a Wronskian of the two leading Pell forms along the quarter-turn direction (section 60's D).  [T] exact on 15 random sets (N = 5, 7, 9).
+      [P] for N = 5, 7, 9, 11 (finite verification in independent variables y_j = x^(k_j)): over F2, K_(N-1) F_N = sum of eta^g,
+      g = 2 + 1_T + 1_i - 1_l - 1_l' (|T| = 3, l not in T, i != l'); expanding W = sum_j y_j^-1 d_j(K F)(y + 1/y) mod 2, the support (1920, 53760,
+      774144, 8110080 vectors; N = 11 by the scratch run topproof.py, about 6 minutes, the harness redoes N = 5, 7, 9) contains e* = (0, 1, 2, ..., 2, 3, 4) with coefficient 1 (unique decomposition T = {2, N-1, N}, l = l' = 1, i = N,
+      j = 2), and every support vector has all tail sums sum_(l>=m) f_l <= those of e*.  Since w(f) = sum_m (k_m - k_(m-1)) tail_m(f) (k_0 = 0)
+      for 0 < k_1 < ... < k_N, e* is the unique heaviest monomial: the top power of x in B_J/2 mod 2 is x^D, D = w(e*) = 2 sum k + 2 k_N
+      + k_(N-1) - 2 k_1 - k_2, with odd coefficient.  So B_J / 2 != 0 mod 2 for every admissible J with N <= 11 (exponents taken positive
+      and distinct, which representatives allow).  [C] for general N: the heavier candidates (e.g. (-1, 1, 2, ..., 3, 3, 4), heavier by
+      k_(N-2) - k_1) must cancel in pairs; verified only through N = 11.  [T] the exact value 2(-1)^((N-5)/2).
+      [T] Kinks at the birth level (integer lifts at n = 64): a kink occurs exactly when two lattice points lie on the supporting line, (j_2, 2)
+      and (lambda, 1); the cluster is then one height unit long, so its length is exactly n [P: slope -1/n, height drop 1].  Seven points:
+      no kink on the 48 lifts with excess 48 / 80; kink on the other 16, true excess 96 / 104 / 112 against polygon 80 (closeness 16, 24, 32).
+      Eleven points (every 16th lift): closeness 16, 24, 40, 104.  80 random two- and three-pair seeds of seven and nine points at 64: no kink
+      at their birth level, true excess = frozen excess on all.  [C] not done: the distance of the cluster factor from Phi_2n(1 + T)
+      (Eisenstein comparison) and the mod-8 digit characterisation of when (j_2, 2) lies on the line.
+Runtime: about 90 s (at load about 1).  The prize is not proved.
 """
 import itertools
 import random
@@ -1423,6 +1447,134 @@ def part26():
           f"Lucas lambda = 196 [{time.time() - t:.0f} s]")
 
 
+def part27():
+    t = time.time()
+    from collections import Counter as _Ct
+    from fractions import Fraction as Fr
+
+    def f2(lp):
+        bits = 0
+        for i, c in enumerate(lp.a):
+            if int(c) & 1:
+                bits |= 1 << i
+        return bits, lp.off
+
+    def f2half(lp):
+        bits = 0
+        for i, c in enumerate(lp.a):
+            if (int(c) >> 1) & 1:
+                bits |= 1 << i
+        return bits, lp.off
+
+    def mul(a, b):
+        x, ox = a
+        y, oy = b
+        r = 0
+        while y:
+            if y & 1:
+                r ^= x
+            x <<= 1
+            y >>= 1
+        return r, ox + oy
+
+    def add(a, b):
+        x, ox = a
+        y, oy = b
+        o = min(ox, oy)
+        return (x << (ox - o)) ^ (y << (oy - o)), o
+    mono = lambda k: (1, k)
+
+    def nrm(z):
+        b, o = z
+        if b == 0:
+            return (0, 0)
+        tz = (b & -b).bit_length() - 1
+        return (b >> tz, o + tz)
+
+    def esyms(vals, m):
+        e = [mono(0)] + [(0, 0)] * m
+        for v in vals:
+            for r in range(m, 0, -1):
+                e[r] = add(e[r], mul(v, e[r - 1]))
+        return e
+
+    def wronskian(ks):
+        N = len(ks)
+        eta = [add(mono(k), mono(-k)) for k in ks]
+        E = esyms(eta, N)
+        A = add(mul(E[3], E[N - 1]), mul(E[2], E[N]))
+        Cc = add(mul(E[1], E[N - 1]), E[N])
+        W = (0, 0)
+        for j in range(N):
+            Ej = esyms(eta[:j] + eta[j + 1:], N - 1)
+            d = lambda k: Ej[k - 1] if k >= 1 else (0, 0)
+            dA = add(add(mul(d(3), E[N - 1]), mul(E[3], d(N - 1))), add(mul(d(2), E[N]), mul(E[2], d(N))))
+            dC = add(add(mul(d(1), E[N - 1]), mul(E[1], d(N - 1))), d(N))
+            W = add(W, mul(mono(-ks[j]), add(mul(Cc, dA), mul(A, dC))))
+        return W
+    rng = random.Random(3)
+    for N in (5, 7, 9):
+        for _ in range(2):
+            ks = sorted(rng.sample(range(1, 200, 4), N))
+            assert nrm(f2half(formal_G(ks).B)) == nrm(wronskian(ks))
+    assert nrm(f2half(formal_G(SEVEN).B)) == nrm(wronskian(SEVEN))
+    # generic top-monomial verification
+    for N in (5, 7, 9):
+        P = _Ct()
+        for T in itertools.combinations(range(N), 3):
+            for l in range(N):
+                if l in T:
+                    continue
+                for i in range(N):
+                    for l2 in range(N):
+                        if i == l2:
+                            continue
+                        g = [2] * N
+                        for x_ in T:
+                            g[x_] += 1
+                        g[i] += 1
+                        g[l] -= 1
+                        g[l2] -= 1
+                        P[tuple(g)] ^= 1
+        W = _Ct()
+        for g, cg in P.items():
+            if not cg:
+                continue
+            for j in range(N):
+                if g[j] % 2 == 0:
+                    continue
+                h = list(g)
+                h[j] -= 1
+                opts = [[h[l] - 2 * s_ for s_ in range(h[l] + 1) if (s_ & h[l]) == s_] for l in range(N)]
+                for f in itertools.product(*opts):
+                    f = list(f)
+                    f[j] -= 1
+                    W[tuple(f)] ^= 1
+        S = [f for f, c in W.items() if c]
+        est = tuple([0, 1] + [2] * (N - 4) + [3, 4])
+        tails = lambda f: [sum(f[m:]) for m in range(N)]
+        te = tails(est)
+        assert est in S and all(all(a <= b for a, b in zip(tails(f), te)) for f in S)
+        assert len(S) == {5: 1920, 7: 53760, 9: 774144}[N]
+    # kinks at the birth level, seven-point integer lifts
+    n = 64
+    E7 = emin(n, SEVEN)
+    Cy = Cyc(n)
+    rows = _Ct()
+    for L in range(0, 64, 2):
+        ks = [c + n * ((L >> i) & 1) for i, c in enumerate(SEVEN)]
+        vs = taylor_v2(formal_G(ks).B)
+        vals = [n * v + j for j, v in enumerate(vs) if v is not None]
+        mn = min(vals)
+        on = [j for j, v in enumerate(vs) if v is not None and n * v + j == mn]
+        ex = Cy.val(Cy.G(ks)) - (4 * 7 + n + E7)
+        rows[(len(on), on[-1] - on[0] if len(on) == 2 else 0, mn - (4 * 7 + n + E7), ex)] += 1
+    for (cnt_on, length, poly, ex), c in rows.items():
+        assert (cnt_on == 2) == (ex != poly) and (cnt_on == 1 or (length == n and poly == 80 and ex in (96, 104, 112)))
+    print(f"(27) B/2 = sum_j x^-k_j d_j(K F)(eta) mod 2; e* heaviest in the generic support for N = 5, 7, 9; birth-level kinks are the "
+          f"two-point lines, cluster length n [{time.time() - t:.0f} s]")
+
+
 if __name__ == "__main__":
     t0 = time.time()
     F7, F11 = part1_2_3()
@@ -1445,4 +1597,5 @@ if __name__ == "__main__":
     part24()
     part25()
     part26()
+    part27()
     print(f"all claims hold [{time.time() - t0:.0f} s].  The prize is not proved.")

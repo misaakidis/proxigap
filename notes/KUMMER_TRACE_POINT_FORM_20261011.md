@@ -3881,6 +3881,32 @@ the sign of `sin(2^t α)` is the `t`-th binary digit). Depths relative to the fl
 - *Open:* the top-coefficient law for general `N`; `n*(J) < 2n₀`; excluding `Φ_{2n} | B_J` at the kink levels (the seed births). The prize is not
   proved.
 
+**The characteristic-2 model of `G` is a Wronskian, and the top law for `N ≤ 11` `[P]` / `[T]` / `[C]`** (harness
+`experiments/o026qo_lift_depth.py`, claim 27).
+- `[P]` *Mod-4 reduction.* Write `B = q₂(η)q₁⁻(η′) + q₂⁻(η′)q₁(η) + 2(N − 1)q₁(η)q₁⁻(η′)` with `η_j = x^k + x^{−k}`, `η′_j = x^k − x^{−k}`,
+  `q⁻ = Σ_d (−1)^{(d−1)/2} q^{(d)}` over the odd-degree homogeneous parts, and (§60) `q₁^{(d)} = 2^{(N−d)/2} F_d`, `q₂^{(d)} = 2^{(N+2−d)/2} K_{d−3}`.
+  Only the pair of parts `(N + 2, N)` carries `2⁰`, with `s_{N+2} = −s_N`; the `2¹` pairs `(N + 2, N − 2)`, `(N, N)` have equal signs and vanish
+  mod 4 because `η − η′ = 2x^{−k}`; the last term vanishes because `N − 1` is even. Hence, over `F₂`,
+  **`B_J/2 ≡ Σ_j x^{−k_j}·∂_{η_j}(K_{N−1}F_N)(η) mod 2`**: the Wronskian of the two leading Pell forms along the quarter-turn direction
+  (`[T]` exact on 15 random sets with `N = 5, 7, 9`; 7 in the harness).
+- `[P]` *`B_J/2 ≢ 0 mod 2` for every admissible `J`, `N = 5, 7, 9, 11`* (computer-assisted per `N`). Over `F₂`, `K_{N−1}F_N = Σ η^g` with
+  `g = 2 + 1_T + 1_i − 1_l − 1_{l′}` (`|T| = 3`, `l ∉ T`, `i ≠ l′`). In independent variables `y_j = x^{k_j}` the support of
+  `W = Σ_j y_j^{−1}∂_j(KF)(y + 1/y) mod 2` has 1,920 / 53,760 / 774,144 / 8,110,080 vectors for `N = 5 / 7 / 9 / 11`; each contains
+  `e* = (0, 1, 2, …, 2, 3, 4)` with coefficient 1 (unique decomposition `T = {2, N−1, N}`, `l = l′ = 1`, `i = N`, `j = 2`), and every support
+  vector has all tail sums `≤` those of `e*`. Since `w(f) = Σ_m (k_m − k_{m−1})·tail_m(f)`, `e*` is the unique heaviest monomial for `0 < k₁ < … < k_N`:
+  the top power of `B_J/2 mod 2` is `x^D`, `D = 2Σk + 2k_N + k_{N−1} − 2k₁ − k₂`, with odd coefficient. The harness redoes `N = 5, 7, 9`; `N = 11`
+  is the scratch run `topproof.py` (about 8 minutes). The naive top (the product of the leading Pell monomials) cancels because its two
+  contributions carry opposite signs.
+- `[C]` *General `N`:* heavier candidates must cancel in pairs (e.g. `(−1, 1, 2, …, 3, 3, 4)`, heavier than `e*` by `k_{N−2} − k₁`), verified through
+  `N = 11` only. `[T]` the exact top coefficient `2(−1)^{(N−5)/2}`.
+- *Consequence* (with claims 24–26): for `N ≤ 11`, `G ≠ 0` at every level above `n*(J) ≤ λ(J) ≤ 2D(J)`.
+- `[T]` *Kinks at the birth level.* A kink is exactly two lattice points on the supporting line, `(j₂, 2)` and `(λ, 1)`; `[P]` the cluster then
+  drops one height unit, so its length is exactly `n`. Seven points at `n = 64`: 48 of 64 lifts have no kink (true excess = polygon), 16 have a
+  kink (true 96 / 104 / 112 against polygon 80, closeness 16 / 24 / 32); eleven points: closeness 16, 24, 40, 104. In 80 random two- and
+  three-pair seeds of seven and nine points at level 64, none has a kink at its birth level.
+- *Open:* the top law for general `N`; the distance of the degree-`n` cluster factor from `Φ_{2n}(1 + T)`; the mod-8 digit characterisation of when
+  `(j₂, 2)` lies on the line. The prize is not proved.
+
 **What remains, in CORE2's terms.**
 - CORE2 (framework §§166, 178) needs `G ≠ 0` and a seed birth bound `B(n)` linear in `n`. The data give `B(64) = 184` and `B(128) ≥ 344`.
 - Skeleton half: `[P]` wherever the uniform law is proved (`≤ 2n − 36`). It transfers to the true skeleton below `3n/4` `[P]`, and above `3n/4` by
