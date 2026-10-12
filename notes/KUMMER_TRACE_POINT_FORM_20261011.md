@@ -2476,10 +2476,62 @@ minimisers). All 30,127 eleven-point trees with depths `≤ 5`.
 - *Other two-way ties `[T]`.* Each is a single move between the two families, with a depth law for each kind of move:
   - a cherry move inside one lone frame: `g_λ`;
   - a lone point moved `p → q` at level `λ`: `min(2^λ + ord R_lone(p), 2^{λ+1} + 2·ord R_cherry(p))`;
+    `[X]` (o026qm claim 20) The cherry term is mis-stated: a cherry at the move's level is a parallelogram (`2^{λ+1} − 2^μ`), not a square. The law
+    agreed on its census only because the lone term always won there. The corrected single-move law is in the next block.
   - three-lone against five-lone: mostly `g`-form.
 
   Ties between one-lone families with different `x` are open. Ties with the same `x` reduce to `J_x` and the one-lone shape theorem `[P]`.
 - *Law with an even count `[T]`.* On 120 tries with `N ≤ 13`, `ord σ₅ ≤ e_C + W_even − 1` and `≤ ẽ + W_even − 1`, with slack `≥ 12`.
+
+**Two-way ties with several lone points: one move, read from the poles `[P]` / `[T]`** (harness `experiments/o026qm_direction_twist.py`, claim 20).
+
+*Picture.*
+- *A tie is one move.* Two least families that tie are the same committee pattern with one object relocated by `d`, `v₂ d = λ`.
+  - The object is either a lone point (a single move) or a cherry (a pair move). The cherry may be real, or virtual: a pair of lone points in
+    the cherry's class.
+  - The depth is the order of the relocation ratio, read from the poles of the points that stay.
+- *Single move.* Pair up the staying points. Each pair contributes `ε z_a z_b P_ab`, where `ε` is the moved chord and `P_ab` is a parallelogram. The
+  parallelogram records where the pair sits against the move, in three cases:
+  - separated (`v < λ`): the residue mass;
+  - at the move's level (`v = λ`): carried onto itself, `2^{λ+1} − 2^μ`;
+  - deeper (`v > λ`): a square.
+- *Pair move.* A moved pair sees every far pole twice, so far poles enter only squared (Frobenius), against the pair's own chord at `2^λ`. The
+  only odd digit is the odd-led `2^{λ+1} − 1`. Poles near the moved pair are swapped, not moved, and drop out.
+- *What follows.* No odd bit enters a single move, and a pair move carries at most the odd-led bit. So every depth doubles plus its own odd bit.
+
+*Statements.*
+1. `[P]` *Pair identity:* `(y_q+y_a)(y_q+y_b) + (y_p+y_a)(y_p+y_b) = ε·P_ab`, with `ε = y_p + y_q` and `P_ab = y_p + y_q + y_a + y_b`.
+   *Parallelogram lemma:* `ord P_ab = 2^v` if `v < λ`, `2^λ` if `v > λ`, and `2^λ + 2^μ` if `v = λ > μ`.
+2. `[P]` *Single-move law.* With every staying point at depth `μ < λ`, the depth is the smaller of the two pair terms of a pairing with distinct
+   terms. It is even, `< 2^{λ+1}`, and doubles exactly under `J ↦ 2J`. This settles the one-lone families with different `x`: depths 8, 14 and 16
+   arise as `x = 28 → 52` over `{2,6}, {1,9}` (depth 8), and `x = 33 → 81` over `{4,12}, {11,27}` (depth 22).
+3. `[P]` *Pair-move law.* A cherry translated by `d` (`μ < λ < β`) with every staying pole far has depth `2^λ`, or
+   `min(2^{λ+1} − 1, 2^{λ+1} + 2·ord R_rest)` when an odd number of far poles sit at depth `λ − 1` (the DO law). A virtual cherry with the same chord
+   is the exact translate up to `1 + O(2^β)`. This proves "three against five", where `X₅ = X₃` plus a virtual cherry in the class of `K`, and "one
+   against three".
+4. `[T]` *Shape.* Every two-way tie is one move: 2,530 of 2,530 ties with `N ≤ 13` (732 single moves, 1,798 pair moves). The depth follows the law
+   of its kind:
+   - single moves `[P]` (731 of 731 non-degenerate);
+   - all-far pair moves `[P]`;
+   - mirrors of one cherry `[P]`;
+   - pair moves across near poles (region changes) `[T]` (199).
+
+   There are two exceptions: a class set of three cherries against one virtual cherry (its odd class sum sets the depth), and one tie where every
+   pairing is degenerate.
+5. *Dilation at even counts.* `[P]` given the laws: the depth doubles plus its odd bit. `[T]` It held on all 2,530 ties.
+6. *Uniform law at even counts.* `[P]` `δ < 2^{λ+1}`. `[T]` The slack before the tie is at least `2^{λ+1} + 1`, so `m* + δ ≤ ẽ + W_even − 3`.
+   - On the 1,697 ties with `N ≤ 11`, `ord σ₅ ≤ ẽ + W_even − 1` held throughout, with least slack 4.
+   - But `ord σ₅ = m* + δ` only on 1,173 of them. On 411 other pieces lie below the tie, and on 113 the rest cancels the tie's leading term.
+   - So the tie bound is not yet a bound on `ord σ₅`. The missing step is the split part at a tie.
+7. `[T]` *Multi-way ties are not products of moves.* Four-way ties are frequent (1,066 against 2,530 two-way ties). A lone square has edges of
+   depth 2 but total depth 12, not 4. This is open.
+
+*Gaps.*
+- The class-set versions of the laws.
+- The near-pole block in region changes.
+- Multi-way ties.
+- The slack before a tie.
+- The split part at a tie with several lone points.
 
 **Even ties at the least family `[P]` / `[T]`** (harness `experiments/o026qk_even_ties.py`, about 50 s). Take `r` perfect cherry trees, whose
 steps may be `2^ℓ` times any odd number, and one lone point `x`. Merge them canonically: join sibling twins into one tree until none are left.

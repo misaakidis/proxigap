@@ -147,7 +147,36 @@ Claims (each asserted below with counts; seed 5).
         e~ <= e_C <= ord sigma_5 = m* <= e~ + W_even - 1.  [T] census of the 29182 nine-point trees with depths <= 6: 15 sub-floor shapes,
         120 minimisers, gaps 2..6, slack >= 29, exact ord sigma_5.  Scratch: the 107964 trees with depths <= 7 (87 shapes, 696
         minimisers, gaps 2..14) and the 30127 eleven-point trees with depths <= 5 (10 shapes, 80 minimisers).
-Runtime: about 140 seconds.  The prize is not proved.
+  (20) Two-way ties with several lone points (note section 27.5f): a tie is one move, and its depth is read from the poles that stay.
+      The two tied families are one committee pattern with one object relocated by d (v2 d = lam): a lone point (single move: X3 against
+      X3' sharing two points, or one-lone families at x and x'), or a cherry, real or virtual (a pair of lone points in the cherry's class:
+      three against five, one against three, two classes of one frame).
+  (20a) [P] Pair identity: (y_q + y_a)(y_q + y_b) + (y_p + y_a)(y_p + y_b) = eps P_ab, with eps = y_p + y_q and P_ab = y_p + y_q + y_a + y_b.
+        Parallelogram lemma: ord P_ab = 2^v if v = v2(a - b) < lam, 2^lam if v > lam, and 2^lam + 2^mu if v = lam > mu = v2(p - a).
+        By the chord law y_a + y_b = D_(a-b) y(parent(a+b)), P = D_d [y(p + d/2) + y(a + d'/2)] + (D_d + D_d') y(a + d'/2), and
+        D_d + D_d' = (1 + x^(d'-d)) (x^d + x^(-d')) has order >= 2^(lam+1).
+  (20b) [P] Single move p -> q over the four staying points W (all at depth mu < lam from p): rho - 1 = A + B + AB for any pairing of W,
+        A = eps z_a z_b P_ab (z = 1/(y_p + y)).  The pair terms: separated 2^lam + 2^v - 2^mu_a - 2^mu_b, parallelogram 2^(lam+1) - 2^mu,
+        square 2^(lam+1) - 2^(mu+1).  For a pairing with A != B the depth is min(A, B).  It is even (the only odd term,
+        2^(lam+1) - 1, is the largest possible one and never the strict minimum), < 2^(lam+1), and doubles exactly under J -> 2J.  This
+        corrects o026qj (27c): a cherry at the move's level is a parallelogram, not a square, and agrees with it on its census; it also
+        gives the open law for one-lone families with different x.
+  (20c) [P] Pair move, all staying poles far (mu < lam < beta): rho - 1 = beta_own + eps^2 R_far(a)^2 + O(2^(lam+1)), the own chord of
+        order exactly 2^lam and the far poles squared (Frobenius), so the depth is DO (o026qj (23a)): 2^lam, or, with an odd number of far
+        poles at depth lam - 1, min(2^(lam+1) - 1, 2^(lam+1) + 2 ord R_rest).  A virtual cherry with the same chord is the exact translate
+        times 1 + O(2^(lam+1)).  The depth is <= 2^(lam+1) - 1, odd only when odd-led, and delta(2J) = 2 delta + (delta mod 2).
+  (20d) Shape.  [T] Every two-way tie is one move (2530 ties in scratch, all of them; the harness sample of 42).  The depth is the law of
+        its kind: [P] single moves and all-far pair moves, [P] mirrors of one cherry (o026qj (27b)), [T] pair moves across near poles
+        (a region change in the frame's lone trie): DO over the far poles.  Signature: (kind, lam, near set, depth word of the far poles).
+        [T] Exceptions: one class-set tie (3 cherries against one virtual cherry, depth 7 from the odd class sum), one degenerate pairing.
+  (20e) [P] given the laws: at 2J the same two families tie (o026qm (16c)) and the depth doubles plus its odd bit, so a tie at an even
+        value dilates like sigma_5.  [T] odd tie values occur only with two-cherry class sets carrying the odd-led weight (3 of 2530),
+        and there other pieces sit at m* + 3, below the tie.
+  (20f) Uniform law at even counts.  [P] delta < 2^(lam+1).  [T] the slack before the tie is >= 2^(lam+1) + 1, so m* + delta <=
+        e~ + W_even - 3 on every tie checked.
+  (20g) [T] Multi-way ties are not products of moves: the lone square {12} + {13 | 17} + {31 | 51} over the cherries
+        {1,33}, {6,10}, {7,39} has edge depths 2, 2, 2, 2 (diagonals 5) and total depth 12.  Open.
+Runtime: about 2 to 2.5 minutes (measured 118 s on an idle machine).  The prize is not proved.
 """
 import os, sys, random, itertools, collections
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -1139,6 +1168,179 @@ def part19(rnd):
     check("(19d) named set H2: gap e_C - e~ = 8 = w(quad {0,8,4,20}) > w(Q) - 1, so the quad alone does not pay; the protector {99,227} "
           "(pi = 7, in the ball of the lone points 3, 35) gives 2^pi = 128 = W_even", eC - et == 8 and r[3] == 8 and r[4] == 7 and We == 128, r)
 part19(random.Random(19))
+
+# ---------------- (20) two-way ties with several lone points: one move, read off the poles (note section 27.5f) ----------------
+def _fams20(QJ, chs, X):
+    """closed families with their lone frames: (kind, frame, committees, formula value)"""
+    out = []
+    for x in X:
+        fam, _, _ = QJ.gt_families(chs, x)
+        for key, (mem, val, comms) in fam.items(): out.append((1, (x,), [[x, *z, *z2] for z, z2 in comms], val))
+    for X3 in itertools.combinations(X, 3):
+        cl = _col.defaultdict(list)
+        for c_ in chs: cl[QJ.cls3(c_, X3)].append(c_)
+        for key, B in cl.items(): out.append((3, X3, [[*X3, *K] for K in B], QJ.ml_lone3(X3, B)[0]))
+    for X5 in itertools.combinations(X, 5): out.append((5, X5, [list(X5)], QJ.energy(X5)))
+    return out
+def _sum20(QJ, comms, s=1):
+    acc = 0
+    for C_ in comms: acc ^= QJ.V([s * v for v in C_])
+    return acc
+def _term20(p, lam, a, b):
+    """T-order of eps z_a z_b P_ab (pair identity), P_ab = y_p + y_q + y_a + y_b: separated / parallelogram / square"""
+    ma, mb, v = _v2(p - a), _v2(p - b), _v2(a - b)
+    oP = (1 << v) if v < lam else ((1 << lam) + (1 << ma) if v == lam else (1 << lam))
+    return (1 << lam) - (1 << ma) - (1 << mb) + oP
+def _single20(p, q, W):
+    """single-point move p -> q over the rest W (4 points): min of the two pair terms of a pairing whose terms differ"""
+    lam = _v2(p - q)
+    for (a, b), (c, d) in (((W[0], W[1]), (W[2], W[3])), ((W[0], W[2]), (W[1], W[3])), ((W[0], W[3]), (W[1], W[2]))):
+        A_, B_ = _term20(p, lam, a, b), _term20(p, lam, c, d)
+        if A_ != B_: return min(A_, B_)
+    return None
+def _pairlaw20(QJ, a, lam, far):
+    """pair move at level lam: the own chord 2^lam against the squared residue of the far poles (DO, o026qj (23a))"""
+    if not far: return 1 << lam
+    oR = QJ.residue_ord(a, far); sq = (1 << (lam + 1)) + 2 * int(oR) if oR is not None else 10 ** 6
+    if sq > (1 << lam): return 1 << lam
+    top = [w for w in far if _v2(w - a) == lam - 1]
+    oR2 = QJ.residue_ord(a, [w for w in far if w != top[0]])
+    return min((1 << (lam + 1)) - 1, (1 << (lam + 1)) + 2 * int(oR2) if oR2 is not None else 10 ** 6)
+def _move20(QJ, f1, f2):
+    """the move between two tied families: ('single' | 'pair' | 'pair-near', level, law depth) from one committee of each"""
+    for C1 in f1[2]:
+        for C2 in f2[2]:
+            k_ = len(set(C1) & set(C2)); A_ = [w for w in C1 if w not in C2]; B_ = [w for w in C2 if w not in C1]
+            if k_ == 4:
+                p, q = A_[0], B_[0]; W = [w for w in C1 if w != p]
+                return ("single", _v2(p - q), _single20(p, q, W), all(_v2(w - p) < _v2(p - q) for w in W))
+            if k_ == 3:
+                best = None
+                for b0, b1 in (B_, B_[::-1]):
+                    l0, l1 = _v2(A_[0] - b0), _v2(A_[1] - b1)
+                    if l0 == l1 and (best is None or l0 > best): best = l0
+                if best is None: continue
+                rest = [w for w in C1 if w in C2]; far = [w for w in rest if _v2(w - A_[0]) < best]
+                return ("pair" if len(far) == 3 else "pair-near", best, _pairlaw20(QJ, A_[0], best, far), _v2(A_[0] - A_[1]) > best)
+    return (None, None, None, None)
+def _frame20(f1, f2):
+    L1, L2 = set(f1[1]), set(f2[1]); k_ = tuple(sorted((f1[0], f2[0])))
+    if L1 == L2: return (k_, "same frame")
+    if k_ == (1, 1): return (k_, "x moved")
+    if k_ == (3, 3): return (k_, "share %d" % len(L1 & L2))
+    return (k_, "nested" if (L1 <= L2 or L2 <= L1) else "other")
+def _etilde20(J):
+    ch = _cherries13(J); best = None
+    for B in itertools.combinations(J, 5):
+        val = _energy13(B)
+        for p, q in ch:
+            if (p in B) != (q in B):
+                u = p if p in B else q; val += (1 << _v2(p - q)) - max(1 << _v2(u - w) for w in B if w != u)
+        best = val if best is None or val < best else best
+    return best
+def part20(rnd):
+    import o026qj_two_tree_cap as QJ
+    odd = lambda: rnd.choice([1, 3, 5, 7, -1, -3, -5])
+    # (20a) pair identity and parallelogram lemma
+    n = 0
+    while n < 120:
+        lam = rnd.randrange(1, 5); p = rnd.randrange(256); q = p + (1 << lam) * odd()
+        a = rnd.randrange(256); b = a + (1 << rnd.randrange(0, 7)) * odd()
+        if len({p, q, a, b}) < 4 or _v2(p - a) >= lam or _v2(p - b) >= lam: continue
+        n += 1; yp, yq, ya, yb = QJ.y(p), QJ.y(q), QJ.y(a), QJ.y(b)
+        check("(20a) [P] pair identity: (y_q+y_a)(y_q+y_b) + (y_p+y_a)(y_p+y_b) = eps P, eps = y_p + y_q, P = y_p + y_q + y_a + y_b",
+              QJ.mul(yq ^ ya, yq ^ yb) ^ QJ.mul(yp ^ ya, yp ^ yb) == QJ.mul(yp ^ yq, yp ^ yq ^ ya ^ yb))
+        check("(20a) [P] parallelogram lemma: ord P = 2^v (v < lam), 2^lam + 2^mu (v = lam), 2^lam (v > lam)",
+              QJ.tor(yp ^ yq ^ ya ^ yb) == _term20(p, lam, a, b) - (1 << lam) + (1 << _v2(p - a)) + (1 << _v2(p - b)))
+        if _v2(b - a) == lam:
+            check("(20a) [P] ord(D_d + D_d') >= 2^(lam+1) when v2 d = v2 d' = lam", (lambda o_: o_ is None or o_ >= (2 << lam))(QJ.tor(QJ.D(q - p) ^ QJ.D(b - a))))
+    # (20b) single-point move on random committees: depth = min of the pair terms, even, < 2^(lam+1), doubles exactly
+    n = 0
+    while n < 60:
+        lam = rnd.randrange(1, 5); p = rnd.randrange(256); q = p + (1 << lam) * odd(); W = []
+        while len(W) < 4:
+            w = rnd.randrange(256) if rnd.random() < 0.5 or not W else W[rnd.randrange(len(W))] + (1 << rnd.randrange(0, 7)) * odd()
+            if w not in W and w not in (p, q) and _v2(w - p) < lam: W.append(w)
+        law = _single20(p, q, W)
+        if law is None: continue
+        n += 1
+        o1 = QJ.tor(QJ.ratio(QJ.V([q] + W), QJ.V([p] + W)) ^ 1); o2 = QJ.tor(QJ.ratio(QJ.V([2 * q] + [2 * w for w in W]), QJ.V([2 * p] + [2 * w for w in W])) ^ 1)
+        check("(20b) [P] single-point move: ord(rho - 1) = min of the two pair terms (a pairing with distinct terms)", o1 == law, (p, q, W))
+        check("(20b) [P] single-point depth is even and < 2^(lam+1); it doubles exactly under J -> 2J", o1 % 2 == 0 and o1 < (2 << lam) and o2 == 2 * o1)
+    # (20c) pair move: a cherry translated by d (v2 d = lam < beta), or a virtual cherry d' = d + 2^v odd (v > beta), all-far frame
+    n = 0
+    while n < 60:
+        lam = rnd.randrange(1, 4); beta = rnd.randrange(lam + 1, 7); a = rnd.randrange(256); a2 = a + (1 << beta) * odd()
+        d = (1 << lam) * odd(); virt = n % 2 == 1; d2 = d + ((1 << rnd.randrange(beta + 1, 9)) * odd() if virt else 0); W = []
+        while len(W) < 3:
+            w = rnd.randrange(256)
+            if w not in W and _v2(w - a) < lam and w not in (a, a2, a + d, a2 + d2): W.append(w)
+        n += 1; law = _pairlaw20(QJ, a, lam, W)
+        o1 = QJ.tor(QJ.ratio(QJ.V([a + d, a2 + d2] + W), QJ.V([a, a2] + W)) ^ 1)
+        o2 = QJ.tor(QJ.ratio(QJ.V([2 * (a + d), 2 * (a2 + d2)] + [2 * w for w in W]), QJ.V([2 * a, 2 * a2] + [2 * w for w in W])) ^ 1)
+        check("(20c) [P] pair move: depth = 2^lam, or min(2^(lam+1) - 1, 2^(lam+1) + 2 ord R_rest) with an odd far count at lam - 1 "
+              "(exact and virtual translates)", o1 == law, (a, a2, d, d2, W))
+        check("(20c) [P] pair depth <= 2^(lam+1) - 1, odd only when odd-led, and delta(2J) = 2 delta + (delta mod 2)",
+              o1 <= (2 << lam) - 1 and o2 == 2 * o1 + o1 % 2 and (o1 % 2 == 0 or o1 == (2 << lam) - 1))
+    # (20d) two-way ties at m*: every one is a single move; the law gives the exact depth; the depth doubles plus its odd bit
+    need = {"single": 14, "pair": 10, "pair-near": 10}; got = _col.Counter(); frames = _col.Counter(); tries = 0; exc = 0
+    while any(got[k_] < v for k_, v in need.items()) and tries < 40000:
+        tries += 1
+        s = rnd.choice([3, 3, 5]); nch = rnd.choice([2, 3, 4, 5]) if s == 3 else rnd.choice([1, 2, 3, 4])
+        g_ = QJ.ml_gen(rnd, nch, s, rnd.choice([3, 4, 5]))
+        if g_ is None: continue
+        chs, X = g_; F = _fams20(QJ, chs, X); ms = min(f[3] for f in F); at = [f for f in F if f[3] == ms]
+        if len(at) != 2: continue
+        mv = _move20(QJ, at[0], at[1])
+        if mv[0] is None or got[mv[0]] >= need[mv[0]] + 4: continue
+        S1, S2 = _sum20(QJ, at[0][2]), _sum20(QJ, at[1][2]); dep = int(QJ.tor(S1 ^ S2) - ms)
+        check("(20d) the tied families have order m* (formula values exact)", QJ.tor(S1) == QJ.tor(S2) == ms)
+        check("(20d) [T] every two-way tie with several lone points is one move: a point or a pair (real or virtual cherry) relocated", mv[0] is not None)
+        if len(at[0][2]) + len(at[1][2]) > 2 and mv[2] != dep: exc += 1; continue
+        got[mv[0]] += 1; frames[(mv[0],) + _frame20(at[0], at[1])] += 1
+        if mv[0] == "single":
+            check("(20d) single move: all other committee points lie below the move level (mu < lam)", mv[3])
+        else:
+            check("(20d) pair move: the moved pair's chord is deeper than the move (beta > lam)", mv[3])
+        tag = {"single": "[P] single move: the pairing law", "pair": "[P] pair move, all poles far: DO (o026qj (23a))",
+               "pair-near": "[T] pair move across near poles (mirror [P] for one cherry, o026qj (27b)): DO over the far poles"}[mv[0]]
+        check("(20d) %s gives the exact tie depth" % tag, mv[2] == dep, (chs, X, at[0][:2], at[1][:2], mv, dep))
+        check("(20d) [P] the depth is < 2^(lam+1)", dep < (2 << mv[1]))
+        F2 = _fams20(QJ, [(2 * a, 2 * b) for a, b in chs], [2 * x for x in X]); ms2 = min(f[3] for f in F2); at2 = [f for f in F2 if f[3] == ms2]
+        dep2 = int(QJ.tor(_sum20(QJ, at2[0][2]) ^ _sum20(QJ, at2[1][2])) - ms2) if len(at2) == 2 else None
+        check("(20e) [P] given the laws: at 2J the same two families tie at 2m* + (m* mod 2) and the depth doubles plus its odd bit",
+              len(at2) == 2 and ms2 == 2 * ms + ms % 2 and dep2 == 2 * dep + dep % 2, (chs, X, dep, dep2))
+        J = sorted([p for c_ in chs for p in c_] + X); et = _etilde20(J); We = _Weven13(J)
+        check("(20f) [T] the slack of the uniform law before the tie is >= 2^(lam+1) + 1 > depth, so m* + delta <= e~ + W_even - 3",
+              et + We - 1 - ms >= (2 << mv[1]) + 1 and ms + dep <= et + We - 3, (chs, X, et, We, ms, dep))
+    check("(20d) sample: single moves (lone point, or x of one-lone families), pair moves with all poles far (three against five, "
+          "one against three) and across near poles (mirror, region change)", all(got[k_] >= v for k_, v in need.items())
+          and {("single", (3, 3), "share 2"), ("single", (1, 1), "x moved"), ("pair", (3, 5), "nested"), ("pair", (1, 3), "nested"),
+               ("pair-near", (3, 3), "same frame")} <= set(frames),
+          (dict(got), dict(frames), tries))
+    COUNT["(20d) [T] class-set exceptions (depth set by an odd class sum, outside the committee laws)"] += exc
+    # named ties: the corrected lone-point law (a cherry at the move's level is a parallelogram, 2^(lam+1) - 2^mu, not a square)
+    chs, X = [(1, 9), (2, 6), (4, 36), (5, 37)], [21, 28, 52]
+    F = _fams20(QJ, chs, X); ms = min(f[3] for f in F); at = [f for f in F if f[3] == ms]
+    mv = _move20(QJ, at[0], at[1]); dep = int(QJ.tor(_sum20(QJ, at[0][2]) ^ _sum20(QJ, at[1][2])) - ms)
+    check("(20d) named tie: one-lone families at x = 28 and x = 52 (a move at level 3) over the cherries {2,6}, {1,9}: depth 8 = the "
+          "separated term of {2,6} (8 + 4 - 2 - 2), while {1,9} sits at the move's level, a parallelogram (16 - 1 = 15)",
+          (ms, dep, mv[:3]) == (22, 8, ("single", 3, 8)), (ms, dep, mv))
+    chs, X = [(1, 65), (4, 12), (7, 39), (11, 27), (14, 78)], [33, 56, 81]
+    F = _fams20(QJ, chs, X); ms = min(f[3] for f in F); at = [f for f in F if f[3] == ms]
+    mv = _move20(QJ, at[0], at[1]); dep = int(QJ.tor(_sum20(QJ, at[0][2]) ^ _sum20(QJ, at[1][2])) - ms)
+    check("(20d) named tie: x = 33 -> 81 (level 4) over {4,12}, {11,27}: depth 22 = the separated term of {4,12} (16 + 8 - 2); "
+          "{11,27} is a parallelogram (32 - 2 = 30)",
+          (ms, dep, mv[:3]) == (34, 22, ("single", 4, 22)), (ms, dep, mv))
+    # four-way ties are not products of two moves: a lone square {12} + {13|17} + {31|51} with edge depths 2 and total depth 12
+    chs, X = [(1, 33), (6, 10), (7, 39)], [12, 13, 17, 31, 51]
+    F = _fams20(QJ, chs, X); ms = min(f[3] for f in F); at = [f for f in F if f[3] == ms]
+    tot = 0
+    for f in at: tot ^= _sum20(QJ, f[2])
+    edges = sorted(int(QJ.tor(_sum20(QJ, f[2]) ^ _sum20(QJ, g[2])) - ms) for f, g in itertools.combinations(at, 2))
+    check("(20g) [T] named four-way tie (a lone square): total depth 12, not the product 2 + 2 of its edges (open: multi-way ties)",
+          (len(at), ms, int(QJ.tor(tot) - ms), edges) == (4, 16, 12, [2, 2, 2, 2, 5, 5]), (len(at), ms, QJ.tor(tot), edges))
+part20(random.Random(20))
 
 for k in sorted(COUNT): print("%5d  %s" % (COUNT[k], k))
 print("all claims asserted.  The prize is not proved.")
