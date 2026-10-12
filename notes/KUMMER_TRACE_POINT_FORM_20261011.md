@@ -4358,6 +4358,23 @@ claim 27).
 - `[C]` (125) *Minimal remaining hypothesis.* The excess law (0 or 1, and 1 only at a unique minimiser) for both the `σ`- and the `τ`-profile,
   plus an interleaving of the two profiles' minimisers at adjacent `j`, would give the Stieltjes property. The prize is not proved.
 
+**The one-tick gluing excess is a fold-critical tie of one cluster `[P]` / `[T]` / `[D]`** (harness `experiments/o026qp_no_carry.py`, claims 126–129).
+- `[T]` (126) At the top split, `τ`'s minimiser is at `σ`'s `j`, or two steps toward the even-sized half. It is never adjacent (160 sets).
+- `[P]` (127) *The `m = 3`, `j = 1` inner sum.*
+  - For fixed `b, c`, the map `x ↦ (x + w_b)(x + w_c)` is additive up to a constant in characteristic 2. So the odd half collapses to its sum
+    `w₀`:
+    **`S₁ = Σ_{b<c∈K₁}V(w₀, w_b, w_c) = Q(c₁) + s₂η² + s₂²η`**, with `η = w₀ + c₁` (order `d`), `s₂ = e₁(K₁ − c₁)` and
+    `Q(c₁) = (e₃ + e₁e₂)(K₁ − c₁)`.
+  - `s₂η²` is the tropical term. `Q(c₁)` is the second-order cross term: the odd half folded onto the even half's reference point.
+- `[T]` (128) *The tie law at `m = 3`.* `ord Q(c₁) ≥ ord s₂ + 2d` always, with equality exactly when there is an excess (120 harness cases and
+  300 scratch sets).
+  - This is a single-cluster inequality for an even cluster `K₁` and parent chord `d`: `ord(e₃ + e₁e₂)(K₁ − c₁) ≥ ord e₁(K₁) + 2d`. In effect
+    it says `e₃` must cancel along with `e₁`.
+  - The individual inner sum can be deeper by 3, but `σ₃` as a whole is deeper by exactly 1.
+- `[D]` (129) *Not done:* general `(m, j)`, where the polynomials have degree `> 2` and the additive collapse does not generalise directly; the
+  `τ`-profile; the induction up the tree. At `m = 3` the Stieltjes property now lives in the single-cluster inequality above. The prize is not
+  proved.
+
 **The resonance route: the frequency-pulling series `[P]` / `[T]` / `[D]` / `[C]`** (harness `experiments/o026qo_lift_depth.py`, claim 17).
 *Dictionary.* `P(u) = Σ_{j≤8} h_j u^j` is the response function, `u₀ = w₀ − 1` the commensurate driving frequency, `r₁` the natural frequency,
 and `excess = v(u₀ − r₁) − 16` the small divisor. Nothing below uses Liouville, the product formula or norms.

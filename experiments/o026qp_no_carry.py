@@ -602,6 +602,28 @@ Claims added for (C_lin) (Kummer note section 27.9, continued).
  (125) [C] Minimal hypothesis left by the gluing route: the excess law of (124) (excess in {0, 1}, 1 only at a unique minimiser) for both
           the sigma- and the tau-profile, together with an interleaving of their minimisers, would give the increments of (123); neither is
           proved.  The prize is not proved.
+ (126) [T] Minimisers of the two profiles at the top split.  Per committee size m (N = 7), the inner sums S_j = sum_(|B0| = j) V(B) and
+          T_j = sum_(|B0| = j) V(B) e_(m-1)(B) (centred points) have their minimal order at the same j, or tau's minimiser sits two steps toward
+          the even-sized half (j + 2 when |K0| is even, j - 2 when odd); never at adjacent j.  Here 40 sets: 111 same j, 4 shifted by 2, 5 with
+          a tie; scratch 120 sets: 338 same, 10 shifted, 12 ties, none adjacent.
+ (127) [P] The m = 3, j = 1 inner sum by hand.  With |K0| odd and |K1| even, x -> (x + w_b)(x + w_c) = x^2 + (w_b + w_c) x + w_b w_c is
+          additive up to a constant in characteristic 2, so summing over the odd set K0 collapses it to its sum w0 = sum_(K0) w:
+              S_1 = sum_(a in K0, b<c in K1) V(a, b, c) = sum_(b<c in K1) V(w0, w_b, w_c) = Q(c1) + s2 eta^2 + s2^2 eta,
+          for any reference c1 in K1, with eta = w0 + c1 of order exactly d (the top chord), s2 = sigma_2(K1) = sum_(K1) w = e1(K1 - c1), and
+          Q(c1) = sum_(b<c) V(c1, w_b, w_c) = (e3 + e1 e2)(K1 - c1).  The tropical term of (124) is s2 eta^2 (order ord s2 + 2d exactly), the
+          term s2^2 eta is deeper (ord s2 >= 2d), and the second-order cross term of the expansion is Q(c1): the odd half K0 folded onto the
+          reference of K1.  So S_1 is deeper than tropical exactly when ord Q(c1) = ord s2 + 2d (an F2 tie), and shallower exactly when
+          ord Q(c1) < ord s2 + 2d.
+ (128) [T] The tie law at m = 3: ord Q(c1) >= ord s2 + 2d always, with equality iff S_1 is deeper than the tropical value (here 120
+          (set, half) cases: 100 exact, 20 excess; scratch 300 sets: 35 of 35 excess cases at equality, 166 exact cases strictly above,
+          99 with Q = 0; the inner sum S_1 is deeper by 1 in 33 and by 3 in 2, while sigma_3 itself is deeper by exactly 1, claim 124).
+          By (127) the law is a single-cluster statement: for an even cluster K1 and the parent chord d,
+              ord (e3 + e1 e2)(K1 - c1) >= ord e1(K1) + 2d,  equality iff one-tick excess,
+          and since ord e1 e2 >= ord e1 + 4d it reduces to ord e3(K1 - c1) vs ord e1(K1) + 2d.
+ (129) [D] Status.  The general (m, j) comparison of the zeroth- and second-order cross terms, the tau-profile's second-order term, and
+          the induction up the tree (step >= 2d_parent from the halves' laws, then (123)'s increments) are not done; (127) shows the
+          mechanism at m = 3 is a fold of one odd half onto the other half's reference, with the comparison reduced to one cluster.
+          The prize is not proved.
 Runtime: about 2 minutes (127 s measured).  The prize is not proved.
 """
 import collections
@@ -2987,6 +3009,90 @@ def profile_claims(t0):
     print(f"(123)-(125) ord g_i = Delta_(i+2) - Delta_i on the interleaved (sigma, tau) profile; top-split gluing excess/argmin {dict(st)} "
           f"[{time.time() - t0:.0f} s]")
 
+
+# ---- claims (126)-(129): minimisers, and the one-tick excess at m = 3 by hand ----
+def split_halves(ks):
+    js = [(k - 1) // 4 for k in ks]
+    bit = 0
+    while len({(j >> bit) & 1 for j in js}) == 1:
+        bit += 1
+    return bit, [i for i, j in enumerate(js) if not (j >> bit) & 1], [i for i, j in enumerate(js) if (j >> bit) & 1]
+
+
+def uV(pts):
+    p = 1
+    for a, b in itertools.combinations(pts, 2):
+        p = umul(p, a ^ b)
+    return p
+
+
+def excess_claims(t0):
+    rnd = random.Random(126)
+    # (126) minimisers of the sigma and tau inner sums at the top split
+    mins = collections.Counter()
+    for _ in range(40):
+        ks = [1 + 4 * j for j in rnd.sample(range(rnd.choice([16, 32, 64])), 7)]
+        w = centred(ks)
+        bit, I0, I1 = split_halves(ks)
+        for m in (3, 5, 7):
+            S, T = collections.defaultdict(int), collections.defaultdict(int)
+            for B in itertools.combinations(range(7), m):
+                j = sum(1 for i in B if i in I0)
+                vb = uV([w[i] for i in B])
+                S[j] ^= vb
+                T[j] ^= umul(vb, uesym([w[i] for i in B])[m - 1])
+            so = {j: uord(v) for j, v in S.items() if v}
+            to = {j: uord(v) for j, v in T.items() if v}
+            js_ = [j for j in so if so[j] == min(so.values())]
+            jt = [j for j in to if to[j] == min(to.values())]
+            if len(js_) == 1 and len(jt) == 1:
+                shift = jt[0] - js_[0]
+                assert shift in (0, 2, -2) and (shift == 0 or (shift == 2) == (len(I0) % 2 == 0)), (ks, m)
+                mins[shift] += 1
+            else:
+                mins["tie"] += 1
+    # (127)-(128) m = 3, j = 1: exact identity and the tie law
+    law = collections.Counter()
+    for _ in range(120):
+        ks = [1 + 4 * j for j in rnd.sample(range(rnd.choice([16, 32, 64])), 7)]
+        w = [ubox(k) for k in ks]
+        bit, I0, I1 = split_halves(ks)
+        d = 1 << bit
+        for A, Bh in ((I0, I1), (I1, I0)):
+            if len(A) % 2 == 0:
+                continue
+            S1 = 0
+            for a in A:
+                for b, c in itertools.combinations(Bh, 2):
+                    S1 ^= uV([w[a], w[b], w[c]])
+            w0 = 0
+            for a in A:
+                w0 ^= w[a]
+            alt = 0
+            for b, c in itertools.combinations(Bh, 2):
+                alt ^= uV([w0, w[b], w[c]])
+            assert S1 == alt
+            c1 = w[Bh[0]]
+            e = uesym([w[b] ^ c1 for b in Bh]) + [0, 0, 0]
+            s2 = 0
+            for b in Bh:
+                s2 ^= w[b]
+            Q = e[3] ^ umul(e[1], e[2])
+            eta = w0 ^ c1
+            assert s2 == e[1] and uord(eta) == d
+            assert S1 == Q ^ umul(s2, umul(eta, eta)) ^ umul(umul(s2, s2), eta)
+            if not S1 or not s2:
+                continue
+            trop = uord(s2) + 2 * d
+            assert uord(S1) >= trop
+            excess = uord(S1) > trop
+            assert excess == (Q != 0 and uord(Q) == trop)
+            assert not Q or uord(Q) >= trop
+            law[excess] += 1
+    assert mins == {0: 111, "tie": 5, -2: 2, 2: 2} and law == {False: 100, True: 20}, (mins, law)
+    print(f"(126)-(129) minimiser shifts {dict(mins)} (never +-1); m = 3: S_1 = sum V(w0hat, b, c) = Q(c1) + s2 eta^2 + s2^2 eta, "
+          f"excess iff ord Q = ord s2 + 2d, never below ({dict(law)}) [{time.time() - t0:.0f} s]")
+
 if __name__ == "__main__":
     t0 = time.time()
 
@@ -3099,4 +3205,5 @@ if __name__ == "__main__":
     hensel_claims(t0)
     genfun_claims(t0)
     profile_claims(t0)
+    excess_claims(t0)
     print("all claims pass.  The prize is not proved.")
