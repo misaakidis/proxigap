@@ -3902,6 +3902,34 @@ claim 27).
   (the mixed Hasse coefficient of a cube's `w`-sum against the `a`- and `ŝ`-cubes) — plus the family-tie reason that deciding `(0, 0, 1, 1)` moves avoid
   `r₀ = r₁`. The prize is not proved.
 
+**The committee sum is a moment: `σ₅ = P₃P₇ + P₅²` in the centre-of-mass frame `[P]` / `[T]` / `[D]`** (harness `experiments/o026qr_moment_collapse.py`).
+
+- *Picture.* Over `F₂` the five-body committee sum is a two-body quantity. Put the `N` points `y_a` in their centre-of-mass frame,
+  `w_a = y_a + ȳ = Σ_{c≠a}(y_a + y_c)` (the spring force on `a`), and take the odd multipole moments `P_m = Σ_a w_a^m`. Then `σ₅` is the `2 × 2`
+  Hankel determinant of `P₃, P₅, P₇`: the defect of Cauchy–Schwarz for the moment sequence, zero for a single atom. Its depth is the cost of
+  a second centring.
+- `[P]` (1) *Frobenius–Andreief collapse.* Over `Z`, `Σ_{|B|=5} Vand(z_B)² = det[p_{i+j}(z)]_{0≤i,j≤4}`. Mod 2 the left side is the Frobenius image of
+  `Σ_B Vand(z_B)`, and `p_0 = N`, `p_{2m} = p_m²`, so the determinant is a polynomial in `p₁, p₃, p₅, p₇`. With `p₀ = 1` it equals `Φ²` with
+  `Φ = p₁^{10} + p₁⁷p₃ + p₁⁵p₅ + p₁³p₇ + p₁²p₃p₅ + p₁p₃³ + p₃p₇ + p₅²`; with `p₀ = 0` it is `0`. Squaring is injective on `F₂[u]`, so
+  **`σ₅ = Φ(q₁, q₃, q₅, q₇)`, `q_m = Σ_a y_a^m`, for odd `N`**, and `σ₅ = 0` for even `N` (Theorem C2's first half, re-derived in one line).
+- `[P]` (2) `Φ` is the odd Newton relation `R₃` of `notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md` §13.2 reduced mod 2: the committee sum is the obstruction to
+  the `N` points' odd moments being those of three points.
+- `[P]` (3) *Centred form.* `Σ_B Vand(y_B)` is translation-invariant and translating by `ȳ` kills `p₁`, so
+  `σ₅ = P₃P₇ + P₅² = Σ_{a<b}(w_aw_b)³(w_a + w_b)⁴ = P₃²·Var_ν`, with `ν = Σ_a w_a³ δ_{w_a²}` (mass `P₃`, mean `P₅/P₃`). Checked against the direct
+  committee sum on 46 sets, `N = 5` to `11`.
+- `[P]` (4) *Dilation form.* In characteristic 2, `y_{ea} = y_a·Box_e(x^a)`, so the power sums are one-body sums over dilated sets `Y_e = Σ_{a∈K} y_{ea}`:
+  `q₁ = Y₁`, `q₃ = (Y₁ + Y₃)/u`, `q₅ = (Y₃ + Y₅)/u²`, `q₇ = (Y₁ + Y₃ + Y₅ + Y₇)/u³`. `σ₅` is a fixed polynomial in four one-body sums over `K, 3K, 5K, 7K`.
+  `[D]` At `x = ζ_{2n}` dilation by odd `e` is the Galois element `ζ ↦ ζ^e`, so the four are conjugates of the one trace
+  `α = Σ_{a∈K}(ζ^a + ζ^{−a})`. These are the odd harmonics, the square-wave part; the even harmonics are folded (level `n/2`) data. This is the shape of the
+  Kronecker argument of that note's §13.3.
+- `[P]` (5) *Mod 4.* With `p_{2m} = p_m² − 2E_m` exactly (`E_m = e₂(z^m)`), `det[p_{i+j}] ≡ N·Φ² (mod 4)` identically. The pair corrections `E_m` drop out,
+  and `N ≡ 1 − 2c_N (mod 4)` is the factor of the Witt split (o026qp claims 7–8).
+- `[P]` / `[T]` (6) *Ties.* Every leading coefficient over `F₂` is 1, so `2 ord P₅ = ord P₃ + ord P₇` forces cancellation and `ord σ₅ > 2 ord P₅`.
+  `[T]` This tie is the common case (40 of 46 sets; typically `ord P₃, P₅, P₇ = r + 3, r + 5, r + 7`, `r ∈ {1, 3}`).
+- `[D]` *What it changes.* The `s`-side of the squeeze, `S mod 2 = u^{10}σ₅²`, is now a two-body sum over at most `N(N−1)/2` pairs (against `C(N, 5)`
+  committees), with explicit one-body weights `w_a³`. The `w`-side (`B/2 = e_N²D(Q)`) needs the same treatment. `Q` is only infinitesimally
+  translation-invariant (`D₀Q = 0`; finite translations change it, checked), so its centred form is not automatic. The prize is not proved.
+
 **The resonance route: the frequency-pulling series `[P]` / `[T]` / `[D]` / `[C]`** (harness `experiments/o026qo_lift_depth.py`, claim 17).
 *Dictionary.* `P(u) = Σ_{j≤8} h_j u^j` is the response function, `u₀ = w₀ − 1` the commensurate driving frequency, `r₁` the natural frequency,
 and `excess = v(u₀ − r₁) − 16` the small divisor. Nothing below uses Liouville, the product formula or norms.
