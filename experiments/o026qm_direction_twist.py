@@ -101,7 +101,22 @@ Claims (each asserted below with counts; seed 5).
   (16d) Theorem 27.19 [P given (H0)-(H2)]: (H0) exact family orders = formula values at J and 2J ([P] one- and five-lone, [T] three-lone),
         (H1) m* attained an odd number of times, (H2) split committees above the least family at J and 2J ([P] one-lone kinds, [T] three-lone
         split families).  Then ord sigma_5(2J) = 2 ord sigma_5(J) + (ord sigma_5(J) mod 2).  [T] samples; named set G (residue cut) 62 -> 124.
-Runtime: about 90 seconds.  The prize is not proved.
+  (17) Even ties: the resolution process doubles (note section 27.5k, Theorem 27.20).  Process of o026ql (14)-(19): items are refined
+      families and groups; an odd count at the minimum ends it; a tie (multi-way split deepest first) merges a nested pair into a group at
+      the outer node (level lambda, slot m) of value + g_lambda, g_lambda = 2^lambda, or 2^(lambda+1) - 1 when m = lambda - 1.
+  (17a) [P] g_(lambda+1)(m+1) = 2 g_lambda(m) + [m = lambda - 1]: a merge depth doubles plus its own odd-led bit, like a family value.
+  (17b) [P] No odd bit ever enters a tie.  An in-slot family (node of level lambda >= m + 1 off x's path) varies only at levels > lambda, never
+        at the odd-led level m + 1, so u = 0 and its value is even; ties lie inside one slot (o026ql (18)) and path families never tie ((11));
+        a group's levels strictly decrease and only lambda = m + 1 is odd-led, so a group with an odd-led merge sits at the slot's top node,
+        where it is neither an inner item (the node above contains x) nor an outer one (groups are never outer, (14)).  So every tie has even
+        value and u = 0, and every item carries at most one odd bit ([P] for path families at the first step by (11v), [T] in later rounds).
+  (17c) [P] given (17b): the process of 2J is the double of the process of J (same ties, outer levels and slots + 1), every item value doubles
+        plus its odd bits, and V(2J) = 2 V + u(final) = 2 V + (V mod 2).  With ord sigma_5 = V (o026ql (16)-(19)) this is Theorem 27.20:
+        sigma_5 dilates for every one-lone trie, odd or even least count.
+  (17d) [T] exact sigma_5 = V at J and 2J on even-tie tries; NT9 100 -> 103 -> 207; R17 399 -> 799; MW17 (four-way) 1167 -> 2335.
+  (17e) [T] Several lone points, even ties: the tie value is even (no odd bit), and the depth delta = V - m* satisfies
+        delta(2J) = 2 delta + (delta mod 2), so sigma_5 dilates (tie kinds (3,3), (3,3,3,3), (1,3), (1,1,1,3), (3,5), (1,1), ...).
+Runtime: about 95 seconds.  The prize is not proved.
 """
 import os, sys, random, itertools, collections
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -798,6 +813,107 @@ def part16(rnd):
           cutv == [(62, 124, 124)] and _tord16(itertools.combinations(J, 5), 1) == 62
           and _tord16(itertools.combinations(J, 5), 2) == 124, cutv)
 part16(random.Random(16))
+
+# ---------------- (17) even ties: the resolution process doubles, and sigma_5 dilates (one lone point). ----------------
+def _proc17(QL, ch, x, form, u):
+    """o026ql's resolution process (multi-way ties split deepest first) with the odd bits u carried by every item"""
+    items = {('F',) + k: dict(v=v, node=k[:2], kind='F', u=u[k], top=False) for k, v in form.items()}; ng = 0; log = []
+    while True:
+        lo = min(it['v'] for it in items.values()); at = [k for k, it in items.items() if it['v'] == lo]
+        log.append(('min', lo, [dict(items[k]) for k in at]))
+        if len(at) % 2: return lo, log, items[at[0]]
+        best = None
+        for ko in at:
+            for ki in at:
+                no, ni = items[ko]['node'], items[ki]['node']
+                if ko != ki and QL.contains(no, ni) and no != ni and (best is None or (no[0], ni[0]) > best[0]): best = ((no[0], ni[0]), ko, ki)
+        _, ko, ki = best; O, I = items[ko], items[ki]; on = O['node']; m = QL.slot_of(on, x); lam = on[0]
+        g = QL.gk(lam, m); log.append(('merge', lam, m, g, dict(O), dict(I)))
+        del items[ko], items[ki]; ng += 1
+        items[('G', ng)] = dict(v=lo + g, node=on, kind='G', u=I['u'] + g % 2, top=(lam == m + 1))
+def _run17(QL, ch, x):
+    fam, form, sides, E = QL.families(ch, x)
+    ch2 = [(2 * a, 2 * a2, b + 1) for a, a2, b in ch]; fam2, form2, sides2, E2 = QL.families(ch2, 2 * x)
+    k2 = lambda k: (k[0] + 1, 2 * k[1], (k[2][0] + 1, k[2][1] + 1), (k[3][0] + 1, k[3][1] + 1))
+    u = {k: form2[k2(k)] - 2 * v for k, v in form.items()}
+    return form, u, form2, ch2
+def part17(rnd):
+    import o026ql_general_trie as QL
+    # (17a) merge depths double plus their own odd-led bit
+    for lam in range(1, 12):
+        for m in range(0, lam):
+            check("(17a) [P] g_(lambda+1)(m+1) = 2 g_lambda(m) + [m = lambda - 1]", QL.gk(lam + 1, m + 1) == 2 * QL.gk(lam, m) + int(m == lam - 1))
+    # (17b), (17c) the process on random, slot, chain and window tries, at J and at 2J
+    nmerge = ntop = nrun = 0; nodd = _col.Counter()
+    for it in range(1600):
+        which = it % 4
+        if which == 0: ch, x, J = QL.make_slots(rnd)
+        elif which == 1: ch, x, J = QL.chain_config(rnd)
+        elif which == 2: ch, x, J = QL.make(rnd, rnd.randrange(3, 14), rnd.choice([4, 5, 6, 7]), xtra=rnd.choice([0, 1, 2, 3]))
+        else: ch, x, J = QL.window_config(rnd)
+        form, u, form2, ch2 = _run17(QL, ch, x)
+        V, log, fin = _proc17(QL, ch, x, form, u)
+        V2, log2, fin2 = _proc17(QL, ch2, 2 * x, form2, {k: 0 for k in form2})
+        nrun += 1
+        for e in log:
+            if e[0] == 'min':
+                check("(17c) items at a minimum carry at most one odd bit ([P] families at the first step, (11v); [T] later rounds)",
+                      all(d['u'] <= 1 and d['u'] == e[1] % 2 for d in e[2]), (ch, x))
+            else:
+                _, lam, m, g, O, I = e; nmerge += 1
+                check("(17b) [P] a tie consists of in-slot items with no odd bit: even value, u = 0 (levels > lambda >= m + 1 never reach the odd-led level m + 1)",
+                      O['u'] == I['u'] == 0 and O['v'] % 2 == 0 and not I['top'] and not O['top'], (ch, x))
+                if g % 2: ntop += 1; check("(17b) [P] an odd-led merge sits at the slot's top node (lambda = m + 1)", lam == m + 1)
+        mrg = [e for e in log if e[0] == 'merge']; mrg2 = [e for e in log2 if e[0] == 'merge']
+        check("(17c) [P] the process of 2J is the double of the process of J: same ties, outer levels + 1, slots + 1",
+              len(mrg) == len(mrg2) and all(a[1] + 1 == b[1] and a[2] + 1 == b[2] for a, b in zip(mrg, mrg2)), (ch, x))
+        check("(17c) [P] V(2J) = 2 V + u(final item) = 2 V + (V mod 2)", fin is not None and V2 == 2 * V + fin['u'] and fin['u'] == V % 2, (ch, x))
+        nodd[(len(mrg) > 0, fin['u'])] += 1
+    check("(17c) sample: merges, odd-led merges and odd finals all occur", nmerge >= 200 and ntop >= 20 and nodd[(True, 1)] >= 20, (nmerge, ntop, dict(nodd)))
+    # (17d) exact Box sigma_5 at J and 2J equals the process value on small tie tries; named sets
+    nser = 0; tries = 0
+    while nser < 4 and tries < 4000:
+        tries += 1
+        ch, x, J = QL.chain_config(rnd) if tries % 2 else QL.make_slots(rnd)
+        if len(J) > 11: continue
+        form, u, form2, ch2 = _run17(QL, ch, x); V, log, fin = _proc17(QL, ch, x, form, u)
+        if not any(e[0] == 'merge' for e in log): continue
+        s1 = _tord16(itertools.combinations(J, 5), 1); s2 = _tord16(itertools.combinations(J, 5), 2)
+        check("(17d) [T] exact ord sigma_5 = process value at J and at 2J, and the dilation law", s1 == V and s2 == 2 * V + V % 2, (ch, x))
+        nser += 1
+    check("(17d) series sample of even-tie tries", nser == 4, nser)
+    J9 = [1, 11, 33, 38, 43, 49, 51, 81, 83]; ch = QL.cherries_of(J9, 38)
+    form, u, form2, ch2 = _run17(QL, ch, 38); V, log, fin = _proc17(QL, ch, 38, form, u)
+    check("(17d) named NT9: process 100 -> 103 (odd-led merge g_1 = 3); sigma_5 = 103 at J and 207 at 2J",
+          (min(form.values()), V, _tord16(itertools.combinations(J9, 5), 1), _tord16(itertools.combinations(J9, 5), 2)) == (100, 103, 103, 207))
+    for nm, J, want in (("R17", [0, 1, 7, 9, 33, 39, 71, 73, 103, 129, 135, 137, 161, 167, 199, 201, 231], (388, 399, 799)),
+                        ("MW17", [0, 2, 14, 18, 30, 46, 62, 66, 146, 514, 526, 530, 542, 558, 574, 578, 658], (1160, 1167, 2335))):
+        ch = QL.cherries_of(J, 0); form, u, form2, ch2 = _run17(QL, ch, 0)
+        V, log, fin = _proc17(QL, ch, 0, form, u); V2, _, _ = _proc17(QL, ch2, 0, form2, {k: 0 for k in form2})
+        check("(17d) named R17 (two merges, the last odd-led) and MW17 (four-way tie): m*, V, V(2J) (series values of the scratch run)",
+              (min(form.values()), V, V2) == want, (nm, min(form.values()), V, V2))
+def part17e(rnd):
+    import o026qj_two_tree_cap as QJ
+    # (17e) [T] several lone points, even least counts: the tie carries no odd bit, and the depth doubles plus its parity
+    n = tries = 0; kinds = _col.Counter()
+    while n < 24 and tries < 20000:
+        tries += 1
+        s = rnd.choice([3, 3, 5]); nch = rnd.choice([2, 3]) if s == 3 else rnd.choice([1, 2])
+        g = QJ.ml_gen(rnd, nch, s, rnd.choice([3, 4]))
+        if g is None: continue
+        chs, X = g; J = sorted([p for c_ in chs for p in c_] + X)
+        if len(J) > 9: continue
+        F = _fam16(QJ, chs, X); vals = [(val, u, k) for k, comms, val, u, cut in F]
+        ms = min(v for v, _, _ in vals); least = [(u, k) for v, u, k in vals if v == ms]
+        if len(least) % 2: continue
+        n += 1; kinds[tuple(sorted(k for _, k in least))] += 1
+        s1 = _tord16(itertools.combinations(J, 5), 1); s2 = _tord16(itertools.combinations(J, 5), 2); dl = s1 - ms
+        check("(17e) [T] several lone points, even tie: the tied families carry no odd bit (even tie value)", ms % 2 == 0 and all(u == 0 for u, _ in least), (chs, X))
+        check("(17e) [T] the resolution depth doubles plus its parity, delta(2J) = 2 delta + (delta mod 2), so sigma_5 dilates",
+              s2 - 2 * ms == 2 * dl + dl % 2 and s2 == 2 * s1 + s1 % 2, (chs, X))
+    check("(17e) sample of 24 several-lone even ties", n == 24 and len(kinds) >= 2, (n, dict(kinds)))
+part17(random.Random(17))
+part17e(random.Random(170))
 
 for k in sorted(COUNT): print("%5d  %s" % (COUNT[k], k))
 print("all claims asserted.  The prize is not proved.")

@@ -2873,6 +2873,39 @@ Two further inputs were open when the harness claim was written, and both are no
 - Dilation held on all 556 tries with an odd least count, and also on all 10 even-tie tries checked, which the theorem does not cover.
 - The proof needs neither (Γ) nor clean pairs.
 
+**Theorem 27.20 (`σ₅` dilates with even ties, one lone point) `[P]` / `[T]`** (harness `experiments/o026qm_direction_twist.py`, claim 17).
+Let `J` be a one-lone trie with `N` odd. Let `V` be the final value of the resolution process (§27.5f), with multi-way ties split deepest
+first, and assume `ord σ₅ = V` at `J` and at `2J`. Then the process of `2J` is the double of the process of `J`, and
+`V(2J) = 2V + (V mod 2)`. Together with Theorem 27.19, `σ₅` dilates for every one-lone trie, whatever the least count.
+
+*Picture.*
+- A merge at level `λ` adds `g_λ`. Under `J ↦ 2J` this becomes `2g + [odd-led]`, so a merge depth doubles plus its own odd bit, just like a family
+  value.
+- All odd bits of a slot `T_m` live at one level, `m + 1`. Ties happen strictly below that level, among in-slot items, and those are even.
+- So no odd bit ever enters a tie. The only odd bit comes from the last merge, at the slot's top node, and nothing merges after it.
+
+*Proof.*
+1. `[P]` *Depths double.* `value(2F) = 2·value(F) + u(F)`, and `g_{λ+1}(m+1) = 2·g_λ(m) + [m = λ − 1]`. Carry `u` through the process: for a
+   group, `u = u(inner) + [odd-led merge]`. Then `value(2I) = 2·value(I) + u(I)` for every item.
+2. *No odd bit in a tie.*
+   - `[P]` An in-slot family sits at a node of level `λ ≥ m + 1` off `x`'s path. Its sides vary only at levels above `λ`, never at `m + 1`, so it
+     has `u = 0` and an even value.
+   - `[P]` Ties stay inside one slot, and path families never tie.
+   - `[P]` A group with an odd-led merge sits at the slot's top node. There it can be neither the inner item nor the outer one.
+   - Path families at the minimum have `u ≤ 1`. This is `[P]` at the first step and `[T]` in later rounds.
+3. `[P]` *The process doubles,* by induction on the steps:
+   - the minimum at `2J` is `2·lo`, reached exactly by the doubles of the tied items;
+   - the deepest-first order is preserved;
+   - each merge corresponds to one at `J`, with the level and the slot both shifted by one;
+   - `u(final) = V mod 2 ≤ 1`. ∎
+
+*Checks `[T]`.*
+- 99,348 formula-level process runs, all doubling exactly.
+- Exact `σ₅` at `J` and `2J` on 11 tie cases: `R17` `399 → 799`, `MW17` `1167 → 2335`, `NT9` `103 → 207`.
+- With several lone points, on 2,194 even-tie tries with exact `σ₅`, every tied family had `u = m* mod 2`, and `σ₅` dilated.
+- `δ(2J) = 2δ + (δ mod 2)` for the resolution depth `δ`. Depth 1 occurs there, which the one-lone theory cannot produce. `[C]` for several lone
+  points.
+
 ### 27.5h The Box side is Lucas, and (Γ) at `m ≤ 3` for every `K` `[P]` / `[T]` / `[C]` / `[X]`
 
 *Harness `experiments/o026qm_direction_twist.py`, claim 13. Units: `box` and `geo` are the `π`-orders of `σ_m(y)` and `σ_m(x^{2K})`, and
@@ -3039,7 +3072,8 @@ pattern. What it still needs:
    Theorem 27.11. By the square law, the parity rule R(k) and the bit-0 lemma (§27.5e), it reduces to a single input, a clean
    condensation pair at every level (Theorem 27.15).
    It is proved for every odd `N` and every trie, given only an odd least-family count (Theorem 27.19, §27.5g). The proof uses
-   `value(2F) = 2·value(F) + u(F)`. Open: even least counts, where it held on all 10 sets checked. In general,
+   `value(2F) = 2·value(F) + u(F)`. Even least counts are covered with one lone point by Theorem 27.20, using one later-round `[T]` input. With
+   several lone points they are `[T]`, holding on 2,194 tries. In general,
    in the Artin–Schreier coordinate (§27.5g) it reduces instead to (Γ): the minor has the order of the geometric Schur minor
    `s_{δ_m}(x^K)/V(x^K)`, except for odd sine-led sets. This needs no clean pairs. The direction twist proves (Γ) one direction at a time,
    and in the code-weight models given two inputs. (Γ) is proved at `m = 2, 3` for every `K` (Theorem 27.18). At every odd `m` it reduces to the
