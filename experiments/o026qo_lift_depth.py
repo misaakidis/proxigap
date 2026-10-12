@@ -257,7 +257,52 @@ Claims.
       same exponents mod 2n, so the integer chain is one preimage chain of the fold.  Above n* the freeze is the octave rule with equality
       along it (no seed is met), and it gives (O)'s nonvanishing direction ("a nonzero fold has a nonzero preimage") along that chain once
       lambda is finite; below n* (the seeds' birth levels) the fold can raise the excess (80 -> 112), the exception (O) allows.
-Runtime: about 70 s (at load about 1).  The prize is not proved.
+  (25) The characteristic-2 statement for G: B_J / 2 mod 2 is never zero, by its top coefficient; its order lambda is not a sigma5-type order.
+      [P] Content 2 and the char-2 model.  Write q_j for the real Pell coordinates (alphabet eta = x + 1/x) and p_j = i P_j for the imaginary
+      ones (alphabet i(x - 1/x)); P_j has the same recursion with signs from i^2 = -1, and x - 1/x = x + 1/x mod 2, so P_j = q_j + 2 R_j with
+      R_j integral.  Then B = q2 P1 + P2 q1 + 2(N - 1) q1 P1 = 2 q1 q2 + 2(q2 R1 + q1 R2) + 4(...), so B = 0 mod 2 and, N being odd,
+            B / 2 = q1 q2 + q2 R1 + q1 R2   (mod 2).
+      [T] exact on the seven-point lifts tested; but the three terms have orders 28, 26, 26 (relative to 4N + E_min) against lambda = 48 ... 128:
+      the char-2 model is itself a deep cancellation, with no single leading term.
+      [T] Not a sigma5-type function: the char-2 skeleton of S1 (ord S1 mod 2 - 20 - E_min) is 44 on every integer lift of the seven-point set,
+      and so is the spectator-weighted committee sum sum_S Vand(eta_S) prod_(k not in S) w_k mod 2, while lambda - 4N - E_min is 48 ... 128;
+      B/2 mod 2 is not equal to that committee sum (the five-point units are not 1 mod 2; B_5/2 is not divisible by Vand mod 2).  So
+      lambda = skeleton + u_frozen with u_frozen = 4, 36, 52, 60, 84 here, and the uniform law for sigma5 does not bound lambda by itself.
+      [T] Top-coefficient law.  With k_1 < ... < k_N, the highest power of x in B_J is x^D, D = 2 sum k + 2 k_N + k_(N-1) - 2 k_1 - k_2, with
+      coefficient 2 (-1)^((N-5)/2), and the lowest is x^-D with coefficient of the same size (B_J(1/x) = -B_J(x), reality): on the three named
+      sets, 200 random sets with N in {5, 7, 9} and exponents < 1024, and 20 random sets with N = 5 ... 15 (harness: 12 sets, N = 5 ... 13).
+      [C] Proof sketch: the heaviest monomial of q2 p1 + p2 q1 (the product of the leading Pell monomials y_N^2 y_(N-1) ... y_2 of F_N and
+      y_N^2 y_(N-1)^2 y_(N-2)^2 y_(N-3) ... y_2 of K_(N-1)) cancels because its two contributions carry i^N (1 + i^2) = 0; the survivors at the
+      next weight D carry i^a (1 - i^2) = 2 i^a.  Not written out for general N.
+      [P] Consequences, given the top-coefficient law: B_J / 2 mod 2 != 0 for every J, so lambda(J) <= 2D(J) < infinity, and for every level
+      n > lambda(J) the Newton minimum n + lambda is unique (odd coefficients: none; v2 >= 2: >= 2n), so G != 0 with excess
+      lambda - 4N - E_min at every level n > n*(J), n*(J) <= lambda(J) <= 2D(J).  What remains is exactly the finitely many levels below n*(J),
+      which contain the birth levels of the seeds: the trivial bound n* <= 2D(J) (about 4 sum k) is far above the level where J lives, and
+      "freeze by the second level" (claim 24) is still [C].
+  (26) The 2-adic Newton polygon of B_J(1 + T) (points (j, v2(c_j)), lower hull; v(2) = 1, v(zeta_2n - 1) = 1/n).
+      [T] Segments (j0, j1, -slope): seven points lift 0: (6,12,1/2) (12,20,3/8) (20,52,1/4) (52,68,1/16) (68,132,1/32) (132,196,1/64);
+      eleven points: (12,68,1/4) (68,76,1/8) (76,92,1/16) (92,124,1/32) (124,188,1/64); nine points: (10,12,1/2) (12,60,1/4) (60,92,1/16)
+      (92,116,1/24) (116,180,1/32).  The right endpoint of the last segment is at height mu = 1 and abscissa lambda (196, 188, 180).
+      [P] Cluster criterion (standard Newton polygon theory over Q2):
+        - a segment of slope -s of length L is a factor of B_J(1 + T) over Q2 of degree L whose roots all have valuation s; since the product
+          of those roots has integral valuation, L s is an integer, so L is a multiple of the denominator of s (checked: all segments);
+        - B_J(zeta_2n) = 0 iff Phi_2n(x) divides B_J (Phi_2n is irreducible over Q), which needs n roots of valuation 1/n: a segment of
+          slope exactly -1/n of length >= n;
+        - at level n the Newton function n v2(c_j) + j is n times the supporting line of slope -1/n; its minimum is attained once (Theorem A
+          of o026qp, v(G) read off the polygon) iff no segment has slope -1/n.  Levels with such a segment are the kink levels (seven
+          points: 2, 4, 16, 32, 64; eleven points: 4, 8, 16, 32, 64; nine points: 2, 4, 16, 32);
+        - above the last kink (n > 1/(smallest slope)) the line touches only the endpoint (lambda, 1): the freeze of (24), from 128 for seven
+          and eleven points and from 64 for nine;
+        - at a kink level the true value is the polygon value plus the cluster's closeness:
+            v(G) = polygon value + sum over the cluster's roots r of (n v(zeta_2n - 1 - r) - 1) ticks, and by Galois symmetry
+            v(Res(B_J, Phi_2n)) = n v(B_J(zeta_2n)).  This is the general form of the r1 / u0 resonance of (15) to (17).
+      [T] At n = 64 the cluster is the segment of slope -1/64 and length exactly 64 = n on both named sets; polygon excess 80, true excess 112
+      (seven points, closeness 32) and 184 (eleven points, closeness 104).  Every other level tested (2 ... 256) behaves as stated.
+      [P] Digits (Lucas): c_j / 2 = sum_m (b_m / 2) C(m, j), so with x^D B_J / 2 mod 2 = sum_(m in M) x^m (all m >= 0 after the shift, which
+      Theorem A allows): lambda = min{ j : #{m in M : j is a binary submask of m} is odd }.  Checked on the seven-point set.  The next layer
+      (v2(c_j) = 2, the tie at j_2 that makes 64 a kink) is a mod-8 binomial statistic (Davis-Webb / Granville) of the same exponents and is
+      not characterised here [C].
+Runtime: about 75 s (at load about 1).  The prize is not proved.
 """
 import itertools
 import random
@@ -1276,6 +1321,108 @@ def part24():
           f"[{time.time() - t:.0f} s]")
 
 
+def part25():
+    t = time.time()
+    MOD = _LP.MOD
+    signed = lambda c: (int(c) % MOD) - MOD if (int(c) % MOD) > MOD // 2 else int(c) % MOD
+    rng = random.Random(4)
+    for N in (5, 5, 7, 7, 9, 9, 11, 11, 13, 13):
+        ks = sorted(rng.sample(range(1, 256, 4), N))
+        g = formal_G(ks)
+        a = g.B.a
+        nz = [i for i, c in enumerate(a) if int(c) % MOD]
+        D = 2 * sum(ks) + 2 * ks[-1] + ks[-2] - 2 * ks[0] - ks[1]
+        assert g.B.off + nz[-1] == D and g.B.off + nz[0] == -D
+        assert signed(a[nz[-1]]) == 2 * (-1) ** ((N - 5) // 2) and abs(signed(a[nz[0]])) == 2
+    for ks in (SEVEN, ELEVEN, [1, 5, 17, 21, 25, 33, 37, 49, 53]):
+        g = formal_G(ks)
+        a = g.B.a
+        nz = [i for i, c in enumerate(a) if int(c) % MOD]
+        k = sorted(ks)
+        assert g.B.off + nz[-1] == 2 * sum(k) + 2 * k[-1] + k[-2] - 2 * k[0] - k[1] and abs(signed(a[nz[-1]])) == 2
+    # the char-2 identity B/2 = q1 q2 + q2 R1 + q1 R2 mod 2 on two seven-point integer lifts
+    for L in (0, 1):
+        ks = [c + 64 * ((L >> i) & 1) for i, c in enumerate(SEVEN)]
+        Z = _LP([0], 0)
+        mono = lambda k: _E(_LP([1], k), Z)
+        I = _E(Z, _LP([1], 0))
+        X, Xi = [mono(k) for k in ks], [mono(-k) for k in ks]
+
+        def esym(vs, m):
+            e = [mono(0)] + [_E(Z, Z) for _ in range(m)]
+            for v in vs:
+                for r in range(m, 0, -1):
+                    e[r] = e[r] + v * e[r - 1]
+            return e
+
+        def qs(vs):
+            a, b = _E(Z, Z), mono(0)
+            for eta in vs:
+                a, b = b - eta * a, a.scal(2) - eta * b
+            e = esym(vs, 3)
+            return e[1] * a + b, e[3] * a + e[2] * b
+        q1, q2 = qs([p + q for p, q in zip(X, Xi)])
+        p1, p2 = qs([I * (p - q) for p, q in zip(X, Xi)])
+        Q1, Q2, P1, P2 = q1.A, q2.A, p1.B, p2.B
+        assert not q1.B.a.any() and not p1.A.a.any()
+        d1, d2 = P1 - Q1, P2 - Q2
+        assert not (d1.a & 1).any() and not (d2.a & 1).any()
+        R1, R2 = _LP(d1.a // 2, d1.off), _LP(d2.a // 2, d2.off)
+        model = Q1 * Q2 + Q2 * R1 + Q1 * R2
+        B = formal_G(ks).B
+        diff = _LP(B.a // 2, B.off) - model
+        assert not (diff.a & 1).any()
+    print(f"(25) top coefficient of B_J = 2(-1)^((N-5)/2) at x^D on 12 sets, so B_J/2 != 0 mod 2; char-2 identity B/2 = q1q2 + q2R1 + q1R2 "
+          f"[{time.time() - t:.0f} s]")
+
+
+def part26():
+    t = time.time()
+    from fractions import Fraction as Fr
+
+    def hull(vs):
+        pts = [(j, v) for j, v in enumerate(vs) if v is not None]
+        h = []
+        for p_ in pts:
+            while len(h) >= 2 and (h[-1][1] - h[-2][1]) * (p_[0] - h[-2][0]) >= (p_[1] - h[-2][1]) * (h[-1][0] - h[-2][0]):
+                h.pop()
+            h.append(p_)
+        return [(a[0], b[0], Fr(a[1] - b[1], b[0] - a[0])) for a, b in zip(h, h[1:]) if a[1] > b[1]]
+    expect = {7: [(6, 12, Fr(1, 2)), (12, 20, Fr(3, 8)), (20, 52, Fr(1, 4)), (52, 68, Fr(1, 16)), (68, 132, Fr(1, 32)), (132, 196, Fr(1, 64))],
+              11: [(12, 68, Fr(1, 4)), (68, 76, Fr(1, 8)), (76, 92, Fr(1, 16)), (92, 124, Fr(1, 32)), (124, 188, Fr(1, 64))],
+              9: [(10, 12, Fr(1, 2)), (12, 60, Fr(1, 4)), (60, 92, Fr(1, 16)), (92, 116, Fr(1, 24)), (116, 180, Fr(1, 32))]}
+    true64 = {7: 112, 11: 184}
+    for ks in (SEVEN, ELEVEN, [1, 5, 17, 21, 25, 33, 37, 49, 53]):
+        N = len(ks)
+        g = formal_G(ks)
+        vs = taylor_v2(g.B)
+        segs = hull(vs)
+        assert segs == expect[N]
+        assert all((b - a) % sl.denominator == 0 for a, b, sl in segs)
+        lam = segs[-1][1]
+        assert vs[lam] == 1 and all(v is None or v >= 1 for v in vs)
+        E = emin(64, ks)
+        for n in (2, 4, 8, 16, 32, 64, 128, 256):
+            vals = [n * v + j for j, v in enumerate(vs) if v is not None]
+            mn = min(vals)
+            kink = any(sl == Fr(1, n) for _, _, sl in segs)
+            assert (vals.count(mn) >= 2) == kink, (N, n)
+            if n == 64 and N in true64:
+                assert kink and mn - (4 * N + n + E) == 80
+                Cy = Cyc(64)
+                assert Cy.val(Cy.G(ks)) - (4 * N + n + E) == true64[N]
+            if n > max(sl.denominator for _, _, sl in segs if sl.numerator == 1):
+                assert vals.count(mn) == 1 and mn == n + lam
+    # Lucas formula for lambda on the seven-point set
+    g = formal_G(SEVEN)
+    MOD = _LP.MOD
+    M = [i for i, c in enumerate(g.B.a) if (int(c) % MOD >> 1) & 1]
+    lamL = next(j for j in range(2000) if sum(1 for m in M if m & j == j) % 2)
+    assert lamL == 196
+    print(f"(26) Newton polygons as stated; kinks exactly at segment slopes -1/n; cluster at 64 of length 64 with closeness 32 / 104; "
+          f"Lucas lambda = 196 [{time.time() - t:.0f} s]")
+
+
 if __name__ == "__main__":
     t0 = time.time()
     F7, F11 = part1_2_3()
@@ -1296,4 +1443,6 @@ if __name__ == "__main__":
     part22(F7, F11)
     part23()
     part24()
+    part25()
+    part26()
     print(f"all claims hold [{time.time() - t0:.0f} s].  The prize is not proved.")

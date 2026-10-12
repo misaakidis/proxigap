@@ -3837,6 +3837,36 @@ the sign of `sin(2^t α)` is the `t`-th binary digit). Depths relative to the fl
 - *Open:* `B_J/2 mod 2 ≠ 0` with `λ` bounded for every admissible `J` (the char-2 statement that plays for `G` the role the `σ₅` theory plays for
   `S₁`); `n* < 2n₀`; the early levels at seed births. The prize is not proved.
 
+**The characteristic-2 statement for `G`, and the Newton-polygon cluster criterion `[P]` / `[T]` / `[C]`** (harness
+`experiments/o026qo_lift_depth.py`, claims 25–26). This is the 2-adic form of a two-sided Laplace transform's strips: the Newton polygon of
+`B_J(1 + T)` places the roots of the certificate's polynomial on circles, and an accident needs a cluster on a roots-of-unity circle.
+- `[P]` *Content 2 and the char-2 model* (claim 25). With `q_j` the real Pell coordinates (alphabet `x + 1/x`) and `p_j = i·P_j` the imaginary ones
+  (alphabet `i(x − 1/x)`), `x − 1/x ≡ x + 1/x mod 2` gives `P_j = q_j + 2R_j`, so `B_J ≡ 0 mod 2` and, `N` being odd,
+  `B_J/2 ≡ q₁q₂ + q₂R₁ + q₁R₂ mod 2`.
+- `[T]` That model is itself a deep cancellation (its three terms sit at relative orders 28, 26, 26 while `λ` runs from 48 to 128), and it is not
+  `σ₅`-type: on every integer lift of the seven-point set the char-2 skeleton of `S₁` is 44, while `λ − 4N − E_min` runs from 48 to 128, so `λ` is
+  the skeleton plus a frozen orientation term (4, 36, 52, 60, 84) and the uniform law does not bound it by itself.
+- `[T]` *Top-coefficient law.* With `k₁ < … < k_N`, the highest power of `x` in `B_J` is `x^D`, `D = 2Σk + 2k_N + k_{N−1} − 2k₁ − k₂`, with coefficient
+  `2(−1)^{(N−5)/2}`, and the lowest is `x^{−D}` with coefficient `±2` (three named sets, 200 random sets with `N ∈ {5, 7, 9}` and exponents below
+  1024, 20 random sets with `N = 5…15`; 12 sets in the harness). `[C]` Proof sketch: the heaviest monomial of `q₂p₁ + p₂q₁` carries
+  `i^N(1 + i²) = 0`; the survivors at weight `D` carry `i^a(1 − i²) = 2i^a`.
+- `[P]` *Given the top law:* `B_J/2 mod 2 ≠ 0` for every `J`, so `λ(J) ≤ 2D(J)`; for `n > λ(J)` the Newton minimum `n + λ` is unique, and `G ≠ 0`
+  with excess `λ − 4N − E_min` at every level above `n*(J) ≤ λ(J) ≤ 2D(J)`. The bound `2D ≈ 4Σk` sits far above the level where `J` lives.
+- `[P]` *Cluster criterion* (claim 26; standard over `Q₂`, `v(2) = 1`, `v(ζ_{2n} − 1) = 1/n`). A polygon segment of slope `−s` and length `L` is a
+  degree-`L` factor whose roots all have valuation `s`, and `L` is a multiple of the denominator of `s`. `B_J(ζ_{2n}) = 0` iff `Φ_{2n} | B_J`, which
+  needs a segment of slope exactly `−1/n` and length `≥ n`. The minimum of `n·v₂(c_j) + j` is unique (Theorem A, `v(G)` read off the polygon)
+  exactly when there is no slope `−1/n` segment; at the kink levels, `v(G)` = polygon value `+ Σ_r (n·v(ζ − 1 − r) − 1)` ticks over the cluster's
+  roots, and `v(Res(B_J, Φ_{2n})) = n·v(B_J(ζ_{2n}))`.
+- `[T]` *Polygons* (segments `(j₀, j₁, −slope)`): seven points (lift 0) `(6,12,1/2) (12,20,3/8) (20,52,1/4) (52,68,1/16) (68,132,1/32)
+  (132,196,1/64)`; eleven points `(12,68,1/4) (68,76,1/8) (76,92,1/16) (92,124,1/32) (124,188,1/64)`; nine points `(10,12,1/2) (12,60,1/4)
+  (60,92,1/16) (92,116,1/24) (116,180,1/32)`; each ends at height `μ = 1` at `λ = 196, 188, 180`. Kink levels 2, 4, 16, 32, 64; 4, 8, 16, 32, 64;
+  2, 4, 16, 32. At `n = 64` both named clusters have length exactly 64; polygon excess 80, true excess 112 (closeness 32) and 184 (closeness
+  104); every other level from 2 to 256 behaves as the criterion says.
+- `[P]` *Digits.* `λ = min{ j : #{m ∈ M : j ⊆ m bitwise} odd }`, `M` the support of `x^D·B_J/2 mod 2` (Lucas); 196 on the seven-point set. `[C]` The next
+  layer (the `v₂ = 2` coefficient whose tie makes 64 a kink) is a mod-8 binomial statistic of the same exponents (Davis–Webb / Granville).
+- *Open:* the top-coefficient law for general `N`; `n*(J) < 2n₀`; excluding `Φ_{2n} | B_J` at the kink levels (the seed births). The prize is not
+  proved.
+
 **What remains, in CORE2's terms.**
 - CORE2 (framework §§166, 178) needs `G ≠ 0` and a seed birth bound `B(n)` linear in `n`. The data give `B(64) = 184` and `B(128) ≥ 344`.
 - Skeleton half: `[P]` wherever the uniform law is proved (`≤ 2n − 36`). It transfers to the true skeleton below `3n/4` `[P]`, and above `3n/4` by
