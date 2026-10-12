@@ -4640,6 +4640,27 @@ independent `ξ_k` and Box points `y_k = c(ξ_k + 1/ξ_k)`, `D_conj = Σ_k ξ_k^
     derivative lemma (claims 39–40) controls when the least `E_as` is attained an odd number of times.
   - The prize is not proved.
 
+**R1: the derivative at the exact zero is blind to lifts, and kinks need even attainment `[T]` / `[X]` / `[C]`** (harness `experiments/o026qo_lift_depth.py`, claim 53).
+- `[X]` *The derivative handle.*
+  - At an `e = 1` seed birth, `Q(ζ_n) = B_J′(ζ_n)/((n/2)ζ_n^{n/2−1})`. That value is lift-blind: `v(xB_J′(ζ_64)) = 316` on eleven-point kink
+    words of closeness 16, 24, 40, 64 and 104 alike, because `k → k + n` fixes `x^k` at `ζ_n`.
+  - The closeness, including its second-order term at `κ = 3n/2`, depends on the lift word. So it cannot be expressed through `B_J′(ζ_n)` or
+    the `E_as` data.
+  - "`κ = 3n/2` ⇒ odd attainment" fails on its only instance: on the named eleven-point orbit the least `E_as` (16) is attained twice.
+- `[T]` *Level-64 census of Galois-orbit representatives* (kink data identical across each orbit in every case checked).
+  - Eleven points: 161 seed orbits, 4 kink orbits (all `p = 4`, `s = 3`, `e = 1`). The only `κ = 3n/2` case is the named orbit's top pair,
+    whose second-order value 104 is below `N_min + 3n`.
+  - Thirteen points: 35 orbits, 1 kink orbit (`e = 2`), with closeness 8–56, always equal to `κ`.
+  - All `e = 2` kinks are decided at first Kummer order.
+- `[T]` *Attainment dichotomy* (420 `s = 3` seed orbits at 64).
+  - The 240 orbits where the least `E_as` is attained an odd number of times (176 nine-point, 64 eleven-point) have **no** kink.
+  - All 4 kink orbits have even attainment.
+- `[C]` **(DK)** At an `s = 3` seed birth where the least `E_as` is attained an odd number of times, level `n` is not a kink. Hence `G ≠ 0` on
+  every lift word, by Theorem A.
+  - R1 then lives only on even-attainment orbits, with two tiers: whether a kink exists (class-set level, odd versus even attainment), and
+    how deep it goes (the lift-word level: `κ`, then second order, an affine flag of lift bits).
+  - The prize is not proved.
+
 **What remains, in CORE2's terms.**
 - CORE2 (framework §§166, 178) needs `G ≠ 0` and a seed birth bound `B(n)` linear in `n`. The data give `B(64) = 184` and `B(128) ≥ 344`.
 - Skeleton half: `[P]` wherever the uniform law is proved (`≤ 2n − 36`). It transfers to the true skeleton below `3n/4` `[P]`, and above `3n/4` by

@@ -727,7 +727,23 @@ Claims.
       with an asymmetric minimal set; the doubly cancelling ones (40, 48, 56, 64) have l_Q = 4 and tau_Q = 4, 12, 20, 28, with a symmetric
       one; the top pair (104) has l_Q = 5 and tau_Q = 4.  So R1's matching is the generic shadow of the exact zero at n/2, and in Q's leaves
       "doubly cancelling" reads "every diameter difference of Q is = 0 mod 16".  Seven points (e = 2) have no kink beyond n/2 (claim 51).
-Runtime: about 126 s at load about 5 (claims 47-52 about 25 s).  The prize is not proved.
+  (53) [T] / [X] The sharpened R1 against the derivative lemma.  At an e = 1 seed birth, Q = B_J / (x^(n/2) + 1) has Q(zeta_n) =
+      B_J'(zeta_n) / ((n/2) zeta_n^(n/2 - 1)), so the derivative lemma (claims 39-40) controls Q one fold down.
+      [T] That value is blind to the lift word: v(x B_J'(zeta_64)) = 316 (level-32 ticks) on eleven-point kink words of closeness 16, 40,
+      64 and 104 alike (lifting k -> k + n leaves x^k at zeta_n fixed and changes k x^k by a multiple of n).  The closeness, including the
+      kappa = 3n/2 second order, is lift data, so [X] the second-order term cannot be expressed through B_J'(zeta_n) or the E_as data;
+      dividing by the factor changes nothing either (kappa(B_J) = kappa(Q), closeness(B_J) = closeness(Q)).
+      [T] Census at 64 on Galois-orbit representatives (scratch cen2.py; orbit invariance of kink data is [T], claim 51): eleven points,
+      161 seed orbits, all 2048 words each: kinks on 4 orbits, all p = 4, s = 3 (e = 1); the only kappa = 3n/2 kinks are the top pair of
+      the named orbit, with second-order value 104 < N_min + 3n = N_min + 192.  Thirteen points, 35 orbits x 8192 words: one kink orbit,
+      p = 6, s = 1 (e = 2), closeness 8, 16, 24, 32, 40, 56 = kappa (128, 64, 32, 16, 12, 4 words), so e = 2 kinks do pass n/2 but stay at
+      first Kummer order; no kappa = 3n/2 at e = 2 anywhere.
+      [T] "kappa = 3n/2 => odd attainment" fails on its only instance: the least E_as of the named eleven-point orbit (16, at the pairs
+      (5, 37) and (21, 53)) is attained twice, as on all four e = 1 kink orbits.  The data point the other way: among s = 3 seed orbits at
+      64, none of the 240 with odd attainment (176 nine-point, 64 eleven-point) has a kink; the 180 with even attainment include the 4 kink
+      orbits.  [C] (DK): at an s = 3 seed birth with the least E_as attained an odd number of times, level n is not a kink, so G != 0 on
+      every lift word by Theorem A.
+Runtime: about 130 s at load about 5 (claims 47-53 about 26 s).  The prize is not proved.
 """
 import itertools
 import random
@@ -3045,6 +3061,47 @@ def part52():
           f"the min-leaf set is half-turn symmetric iff tau(Q) < n/2, i.e. exactly on the doubly cancelling words [{time.time() - t:.0f} s]")
 
 
+def part53():
+    t = time.time()
+    n, m = 64, 32
+    # (a) the one-fold-down derivative is blind to the lift word: v(x B_J'(zeta_64)) at level 32 on kink words of closeness 16 ... 104
+    S0 = (1, 5, 9, 13, 17, 21, 25, 37, 49, 53, 57)
+    words = {16: [0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1], 40: [0, 0, 0, 1, 0, 1, 1, 0, 1, 1, 1], 64: [0, 0, 0, 1, 0, 1, 0, 0, 1, 1, 0],
+             104: [0, 1, 0, 1, 1, 0, 1, 1, 0, 0, 1]}
+    Bm = [[comb(i, j) for j in range(m)] for i in range(m)]
+    for cl, L in words.items():
+        B = formal_G([c + n * b for c, b in zip(S0, L)]).B
+        d = [0] * m
+        for i, c in enumerate(B.a):
+            c = int(c) - _LP.MOD if int(c) > _LP.MOD // 2 else int(c)
+            e = i + B.off
+            if c:
+                r = e % (2 * m)
+                d[r % m] += e * c * (1 if r < m else -1)
+        vd = min(m * v2(cj) + j for j in range(m) for cj in [sum(d[i] * Bm[i][j] for i in range(j, m))] if cj)
+        assert vd == 316
+    # (b) the derivative lemma's hypothesis against the kink orbits (s = 3 seed births at 64, Galois-orbit representatives)
+    def odd_least(S):
+        pairs = [a for a in S if a < m and a + m in S]
+        sing = [k for k in S if not ((k < m and k + m in S) or (k >= m and k - m in S))]
+        E = [sum(2 ** v2((s - a) % n) for s in sing) for a in pairs]
+        return E.count(min(E)) % 2
+    kink_orbits = [(1, 5, 9, 13, 17, 21, 25, 37, 49, 53, 57), (1, 5, 9, 13, 17, 25, 29, 41, 45, 49, 61),
+                   (1, 5, 9, 13, 17, 21, 29, 33, 37, 49, 61), (1, 5, 9, 13, 17, 29, 33, 37, 49, 53, 61)]
+    assert all(odd_least(S) == 0 for S in kink_orbits)
+    for N, want in ((9, (176, 104)), (11, (64, 76))):
+        cnt = [0, 0]
+        for S in itertools.combinations(range(1, n, 4), N):
+            if N - 2 * sum(1 for c in S if c < m and c + m in S) != 3:
+                continue
+            if S != min(tuple(sorted(pow(5, a, n) * c % n for c in S)) for a in range(16)):
+                continue
+            cnt[1 - odd_least(S)] += 1
+        assert tuple(cnt) == want
+    print(f"(53) the derivative at the exact zero is lift-blind (316 on closeness 16 ... 104); every e = 1 kink orbit at 64 has its "
+          f"least E_as attained twice, and no odd-attainment orbit (176 nine-point, 64 eleven-point) has a kink [{time.time() - t:.0f} s]")
+
+
 if __name__ == "__main__":
     t0 = time.time()
     F7, F11 = part1_2_3()
@@ -3093,4 +3150,5 @@ if __name__ == "__main__":
     part51a()
     part51b()
     part52()
+    part53()
     print(f"all claims hold [{time.time() - t0:.0f} s].  The prize is not proved.")
