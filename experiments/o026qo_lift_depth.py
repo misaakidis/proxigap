@@ -906,7 +906,38 @@ Claims.
       chords (computer algebra), so their margins are not explained by (b)-type factorisations.
       [C] The second half: the higher pair terms stay above n/2 + lambda_K at every level.  With it, (F5), and through claims 57-58 the
       vertex-tie level of every e = 1 odd-attainment seed, would be proved given (M2-G).
-Runtime: about 160 s at load about 5 (claims 47-60 about 50 s).  The prize is not proved.
+  (61) [P] / [T] / [D] The five-point certificate is divisible by all ten antipodal chords: (F5) at every level n >= 64, without
+      the higher Hasse terms.  Points X_0..X_4 (one pair a, b and three singles at a seed), B_5 = Im G_5 as before.
+      [P] (a) Ten-chord divisibility.  B_5 is symmetric in its five points and vanishes on every hyperplane X_j = -X_i (claim 37:
+      G_5 = +-(2 - eta_i^2)^2 G_3 there, and G_3 = 0).  The ten linear forms X_i + X_j are pairwise non-associate primes of
+      Z[X_0^(+-1), .., X_4^(+-1)], a UFD, so
+          B_5 = prod_(i<j) (X_i + X_j) M,   M in Z[X^(+-1)].
+      Computer algebra over Z (scratch symVand.py, about 3 min) confirms the exact division with M = 2 M_1 / (X_0 .. X_4)^8: M_1 has 452
+      terms, is symmetric, of degree <= 8 in each variable.  By Gauss's lemma (prod (X_i + X_j) is primitive) content(M) = content(B_5)
+      = 2, so M_1 is primitive.  Mod 2, B_5 / 2 = R5 prod_(i<j) (y_i + y_j) (claim 30a), so M_1 = R5 mod 2 up to a monomial, and
+      ord_(x=1)(M_1 mod 2) = 20 at every specialisation X_i = x^(k_i) with all k_i = 1 mod 4 (claim 30b; b = a + n/2 is again 1 mod 4).
+      [P] (b) (F5) at every n >= 64.  On the circle v(T) = 2/n (level n/2) every factor of
+          Q_5 = B_5 / (x^(n/2) + 1) = [(x^(k_a) + x^(k_b)) / (x^(n/2) + 1)] prod_(chords != pair) (x^(k_i) + x^(k_j)) 2 M_1
+      is supported at a single point: the pair quotient is x^(min) (sum_r (-x^(n/2))^r), value 1 at x = 1, at (0, 0); a non-pair chord
+      x^(k_i)(1 + x^d), d = 2^v odd with 2^v <= n/4 (two classes of a seed differ neither by 0 nor by n/2 mod n), at (2^v, 0), all lower
+      points having height >= 1; 2 at (0, 1); M_1 at (20, 0) because n/2 > 20, all lower points having height >= 1.  Gauss valuations
+      and single supports multiply, so Q_5 has Gauss n/2 + lambda_K at the single point (lambda_K, 1), with
+          lambda_K = 20 + sum_(non-pair chords) 2^(v_2(k_i - k_j)) = 20 + E_ss + 2 E_as      (the b-s chords have the v_2 of the a-s chords).
+      This is (F5), the five-point base case of lemma (F), at every level n >= 64.  It supersedes the route of claims 59(a) and 60(d):
+      the pair-break expansion in eps = X_a + X_b and the higher Hasse terms H_r (r >= 2) are not needed, because the pair chord is
+      one of ten and the whole certificate, not its expansion, factors.  Claim 60(b) is the derivative of (a) on X_b = -X_a.  The
+      harness re-checks the division, the content, the order 20 and the single support on 5 seeds x 32 lift words at 64 and 128.
+      [T] (c) At n = 32, M_1's point (20, 0) lies above a height-1 point (n/2 = 16), and (F5) stays the computed statement of claim 59(b).
+      [T] (d) The pair-sum coefficients (claim 60(d)), asked whether they lie in the chord ideal: every F_ij (i, j <= 2) of
+      B_5 = sum F_ij sigma^i sigma'^j vanishes on X_i = -X_j for the singles and on X_s = -X_a, never on X_s = X_a; H_1 vanishes on all of
+      them (its factor X_s^2 - X_a^2).  So F_20, F_11, F_02 each lie in the ideal of the six chords of (a) not involving b, but the margins
+      of the individual terms are not explained that way; (a) makes them unnecessary.
+      [D] (e) Why (M2-G) does not follow the same way.  The divisibility is special to five points: on X_j = -X_i the N-point certificate
+      equals (2 - eta_i^2)^2 G_(N-2), which is zero only for N - 2 = 3.  The mixed term c_ab of two pairs and three singles restricts on
+      X_t = -X_s (two singles) to (2 - eta_s^2)^2 B_5(a, a', b, b', u) != 0, so c_ab is not divisible by the single chords and (M2-G)
+      stays [C] (claim 59(c)).  With (b) and claims 57-58, lemma (F) for every e = 1 odd-attainment seed rests on (M2-G) alone.
+      The prize is not proved.
+Runtime: about 165 s at load about 5 (claims 47-61 about 62 s).  The prize is not proved.
 """
 import itertools
 import random
@@ -3755,6 +3786,43 @@ def part60():
           f"ord Psi = 16 mod 2; H_1 vertex-supported with Gauss n/2 + lambda_K at 64 and 128 [{time.time() - t:.0f} s]")
 
 
+def part61():
+    t = time.time()
+    # Ten-chord divisibility of the five-point certificate, specialised to one-pair seeds at 64 and 128 (all 32 lift words each):
+    # B_5 = prod_(i<j) (X_i + X_j) 2 M_1 with ord_(x=1)(M_1 mod 2) = 20, and Q_5 = B_5 / (x^(n/2) + 1) at a single height-1 point
+    for n, sets in ((64, [(1, 33, (5, 9, 13)), (5, 37, (1, 9, 25)), (9, 41, (13, 21, 1))]), (128, [(1, 65, (5, 9, 13)), (13, 77, (1, 25, 41))])):
+        m = n // 2
+        for a, b, sing in sets:
+            for lift in itertools.product((0, 1), repeat=5):
+                ks = [c + n * l for c, l in zip((a, b) + sing, lift)]
+                ka, kb, kss = ks[0], ks[1], ks[2:]
+                Ess = sum(2 ** v2(x - y) for x, y in itertools.combinations(kss, 2))
+                Eas = sum(2 ** v2(s - ka) for s in kss)
+                assert Eas == sum(2 ** v2(s - kb) for s in kss)                   # a and b see every single alike
+                lamK = 20 + Ess + 2 * Eas
+                B = _lp_vec(_formal_Gs(ks, [1] * 5), -8 * n * 5, 16 * n * 5)
+                c, ch = list(B), 0
+                for i, j in itertools.combinations(range(5), 2):
+                    d = abs(ks[i] - ks[j])
+                    c = _div_xk1(c, d)                                            # exact: X_i + X_j divides B_5 (claim 37 + UFD)
+                    if (i, j) != (0, 1):
+                        g_, at = _gauss([1] + [0] * (d - 1) + [1], m)
+                        assert at == [(g_, 0)] and g_ == 2 ** v2(d) <= n // 4    # non-pair chord at (2^v, 0)
+                        ch += g_
+                    else:
+                        assert d % n == m                                         # pair chord / (x^(n/2) + 1) is a unit
+                assert lamK == 20 + ch
+                c = [int(x) % _LP.MOD for x in c]
+                assert all(x % 2 == 0 for x in c) and any(x % 4 for x in c)       # content exactly 2 (Gauss's lemma)
+                nz = [i for i, x in enumerate(c) if x]
+                vs = taylor_v2(_LP(c[nz[0]:nz[-1] + 1], 0), 24)
+                assert vs[20] == 1 and all(v is None or v >= 2 for v in vs[:20])   # ord (M_1 mod 2) = 20 (claim 30b)
+                g_, at = _gauss(_div_xk1(B, m), m)
+                assert g_ == m + lamK and at == [(lamK, 1)]                       # (F5): supports add, single height-1 point
+    print(f"(61) B_5 = prod of the ten chords X_i + X_j times 2 M_1, ord (M_1 mod 2) = 20; Q_5 has Gauss n/2 + lambda_K at a single "
+          f"point on one-pair seeds at 64 and 128 [{time.time() - t:.0f} s]")
+
+
 if __name__ == "__main__":
     t0 = time.time()
     F7, F11 = part1_2_3()
@@ -3811,4 +3879,5 @@ if __name__ == "__main__":
     part58()
     part59()
     part60()
+    part61()
     print(f"all claims hold [{time.time() - t0:.0f} s].  The prize is not proved.")

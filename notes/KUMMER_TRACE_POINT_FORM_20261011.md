@@ -5191,6 +5191,24 @@ independent `ξ_k` and Box points `y_k = c(ξ_k + 1/ξ_k)`, `D_conj = Σ_k ξ_k^
 - `[C]` The higher pair terms stay above `n/2 + λ_K` at every level. With it, (F₅) holds at every `n ≥ 64`, and given (M2-G), claims 57–58 give (F).
   The prize is not proved.
 
+**(F₅) proved at every level `n ≥ 64`: the five-point certificate is divisible by all ten chords `[P]` / `[T]` / `[D]`** (harness `experiments/o026qo_lift_depth.py`, claim 61).
+- `[P]` (a) *Ten-chord divisibility.* `B₅` is symmetric and vanishes on every hyperplane `X_j = −X_i` (claim 37: there `G₅ = ±(2 − η_i²)²G₃`, and
+  `G₃ = 0`). The ten chords are pairwise non-associate primes, so **`B₅ = Π_{i<j}(X_i + X_j)·2M₁/(X₀⋯X₄)⁸`**.
+  - `M₁` is a primitive, symmetric integer polynomial with 452 terms (exact division over `Z`; content 2 by Gauss's lemma).
+  - `M₁ ≡ R5` mod 2 up to a monomial, so `ord_{x=1}(M₁ mod 2) = 20`.
+- `[P]` (b) *(F₅) at every `n ≥ 64`.* On the circle `v(T) = 2/n` every factor of `Q₅ = B₅/(x^{n/2}+1)` sits at a single point:
+  - the pair quotient, a unit;
+  - each non-pair chord at `(2^v, 0)`;
+  - the factor 2 at `(0, 1)`;
+  - `M₁` at `(20, 0)`, since `n/2 > 20`.
+  
+  So `Q₅` has Gauss value `n/2 + λ_K` at the single point `(λ_K, 1)`. This replaces the `ε`-expansion of claims 59–60: no higher Hasse
+  analysis is needed. Re-checked on 5 one-pair seeds × 32 lift words at levels 64 and 128.
+- `[T]` (c) At `n = 32`, `M₁`'s point is no longer the only minimum, so there (F₅) stays the computed statement of claim 59(b).
+- `[D]` (e) Chord divisibility is special to five points: `(2 − η_i²)²G_{N−2}` vanishes only when `N − 2 = 3`. So (M2-G) does not follow the same
+  way. **With (b) and claims 57–58, lemma (F) for every `e = 1` odd-attainment seed now depends only on (M2-G)** (claim 59(c), `[C]`).
+  The prize is not proved.
+
 **What remains, in CORE2's terms.**
 - CORE2 (framework §§166, 178) needs `G ≠ 0` and a seed birth bound `B(n)` linear in `n`. The data give `B(64) = 184` and `B(128) ≥ 344`.
 - Skeleton half: `[P]` wherever the uniform law is proved (`≤ 2n − 36`). It transfers to the true skeleton below `3n/4` `[P]`, and above `3n/4` by
