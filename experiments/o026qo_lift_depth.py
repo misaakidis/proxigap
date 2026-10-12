@@ -834,7 +834,32 @@ Claims.
       (Theorem A, (b)); at the single vertex-tie level, if the fold below is an e = 1 seed with odd attainment, G != 0 rests on one lemma,
           (F) the final Newton segment of Q = B_J / (x^(n/2) + 1) is steeper than -2/n,
       which claims 54-56 reduce to (M2'') + (NR) + the five-point derivative lemma.
-Runtime: about 130 s at load about 5 (claims 47-57 about 31 s).  The prize is not proved.
+  (58) [P] / [T] Lemma (F) from a Pauli count at the Gauss level: the derivative lemma and (NR) are not needed.  e = 1 seed birth at
+      level n, Q = B_J / (x^(n/2) + 1); Gauss_(n/2)(f) := min_j ((n/2) v2 c_j(f) + j) is the Gauss valuation of the circle v(T) = 2/n
+      (multiplicative and ultrametric; its residual polynomials multiply).
+      [P] (a) Integer Moebius around the antipodal locus.  Let W^A be B_J with the pairs in A at their true exponents and every other pair
+      put on the antipodal locus, X_b' = -X_b (signed monomials, exact over Z).  Claim 37's identity gives W^() = prod (2 - eta_b^2)^2 G_3 = 0
+      and W^(a) = prod_(b != a) (2 - eta_b^2)^2 B_5(S_a), S_a = {a, a', s1, s2, s3}.  With c_A = sum_(B subset A) (-1)^|A - B| W^B, B_J = sum_A c_A,
+      and each c_A is divisible by prod_(a in A) (x^(k_a') + x^(k_a)), hence by (x^(n/2) + 1)^|A| (k_a' - k_a = (n/2) odd).  So
+          Q = sum_a prod_(b != a) (2 - eta_b^2)^2 Q_5(S_a) + sum_(|A| >= 2) (x^(n/2) + 1)^(|A| - 1) M_A,   Q_5 := B_5 / (x^(n/2) + 1),
+      M_A := c_A / (x^(n/2) + 1)^|A| in Z[x, 1/x].
+      [P] (b) (2 - eta_b^2)^2 = (2 + eta_b'^2)^2 has Gauss 8 at a single vertex (the T^4 term of eta_b'^2), and x^(n/2) + 1 has Gauss n/2.
+      [P] (c) The count.  Assume (F5): Q_5(S_a) has Gauss n/2 + 20 + E_ss + 2 E_as(a) attained only at its final vertex (height 1);
+      and (M2-G): Gauss((x^(n/2) + 1)^(|A| - 1) M_A) > D*_min for |A| >= 2.  Then every term with D*(a) = D*_min has the same monomial
+      residual (the vertex (D*_min - n/2, 1), coefficient 1 in F2), the others are deeper, so under odd attainment Gauss(Q) = D*_min
+      with Q's support only at (D*_min - n/2, 1) = (lambda_Q, 1): that is (F), with (lambda') as its height-1 shadow; under even
+      attainment the equal residuals cancel.  No value at a point enters, so neither the five-point derivative lemma nor (NR) is used.
+      [P] (d) Late fold-time.  B_5 and every iterated difference have content 2, so Gauss >= n/2 for their height-2 part; (F5) holds when
+      n/2 > 20 + E_ss + 2 E_as(a), and (M2-G) when n/2 > 28 + E_ss + 2 E_as(min) (Gauss(M_A) >= 8(p - |A|) + n/2).  So (F) is proved in
+      that regime.
+      [T] At the birth level n = 64: (F5) on every five-point one-pair seed (140 Galois orbits x 32 lift words, 4,480 words, scratch
+      f5.py); (M2-G) on all 240 odd-attainment orbits with margin >= 16 (16 on 64, 24 on 176; zdec_all.py); the single terms carry
+      monomial residuals at (D*(a) - n/2, 1) and Q's support is exactly (lambda_Q, 1) on all 240.  The harness re-checks the identity
+      W^(a) = prod (2 - eta_b^2)^2 B_5(S_a), the divisibility of c_A, the residuals and (F) / the even cancellation on three orbits.
+      [C] So (F), and with claim 57 the vertex-tie level of every e = 1 odd-attainment seed, rests on two birth-level statements:
+      (F5), the five-point one-pair base case of (F), and (M2-G), whose smallest instance is |A| = 2:
+          Gauss_(n/2)(c_ab / (x^(n/2) + 1)) > D*_min,  c_ab = W^(ab) - W^(a) - W^(b)  (two pairs and three singles, spectators factored).
+Runtime: about 135 s at load about 5 (claims 47-58 about 33 s).  The prize is not proved.
 """
 import itertools
 import random
@@ -3424,6 +3449,116 @@ def part57():
           f"108 and 84 at levels 16 and 8 lift-blind; one vertex tie per word (64 on kink words, the exact zero 32 when the surplus is 48) [{time.time() - t:.0f} s]")
 
 
+def _formal_Gs(ks, sg):
+    """formal_G with signed monomials sg_j x^(k_j) (sg = -1 puts a point on the antipodal locus of its partner)."""
+    Z = _LP([0], 0)
+    mono = lambda k, s=1: _E(_LP([s], k), Z)
+    I = _E(Z, _LP([1], 0))
+    X = [mono(k, s) for k, s in zip(ks, sg)]
+    Xi = [mono(-k, s) for k, s in zip(ks, sg)]
+
+    def esym(vs, m):
+        e = [mono(0)] + [_E(Z, Z) for _ in range(m)]
+        for v in vs:
+            for r in range(m, 0, -1):
+                e[r] = e[r] + v * e[r - 1]
+        return e
+
+    def qs(vs):
+        a, b = _E(Z, Z), mono(0)
+        for eta in vs:
+            a, b = b - eta * a, a.scal(2) - eta * b
+        e = esym(vs, 3)
+        return e[1] * a + b, e[3] * a + e[2] * b
+    q1, q2 = qs([p + q for p, q in zip(X, Xi)])
+    p1, p2 = qs([I * (p - q) for p, q in zip(X, Xi)])
+    return (q2 * p1 + p2 * q1 + (q1 * p1).scal(2 * (len(ks) - 1))).B
+
+
+def _lp_vec(lp, off0, L0):
+    out = np.zeros(L0, dtype=np.int64)
+    out[lp.off - off0: lp.off - off0 + len(lp.a)] = lp.a
+    return out % _LP.MOD
+
+
+def _div_xk1(a, k):
+    a = [int(x) - _LP.MOD if int(x) > _LP.MOD // 2 else int(x) for x in a]
+    q, r = [0] * len(a), a[:]
+    for i in range(len(a) - 1, k - 1, -1):
+        if r[i]:
+            q[i - k] += r[i]
+            r[i - k] -= r[i]
+            r[i] = 0
+    assert not any(x % _LP.MOD for x in r[:k])
+    return q
+
+
+def _gauss(a, lev):
+    a = [int(x) for x in a]
+    nz = [i for i, x in enumerate(a) if x % _LP.MOD]
+    vs = taylor_v2(_LP(a[nz[0]:nz[-1] + 1], 0), 1000)
+    pts = [(j, h) for j, h in enumerate(vs) if h is not None]
+    mn = min(lev * h + j for j, h in pts)
+    return mn, [(j, h) for j, h in pts if lev * h + j == mn]
+
+
+def part58():
+    t = time.time()
+    n, m = 64, 32
+    cases = {(1, 5, 9, 13, 17, 21, 33, 37, 41): ((1, 0, 1, 0, 0, 0, 1, 0, 0), True),
+             (1, 5, 9, 13, 17, 21, 33, 41, 49): ((0, 0, 1, 0, 0, 1, 0, 0, 1), True),
+             (1, 5, 9, 13, 17, 21, 33, 37, 49): ((0, 0, 0, 1, 1, 1, 1, 1, 1), False)}
+    for S, (L, odd) in cases.items():
+        ks = [c + n * b for c, b in zip(S, L)]
+        cls = [k % n for k in ks]
+        pairs = [(i, cls.index(c + m)) for i, c in enumerate(cls) if c < m and c + m in cls]
+        sing = [i for i in range(len(ks)) if not any(i in pr for pr in pairs)]
+        Ess = sum(2 ** v2(ks[a] - ks[b]) for a, b in itertools.combinations(sing, 2))
+        off0, L0 = -8 * n * len(ks), 16 * n * len(ks)
+        W = {}
+        for r in range(len(pairs) + 1):
+            for A in itertools.combinations(pairs, r):
+                kk, sg = ks[:], [1] * len(ks)
+                for a, a2 in pairs:
+                    if (a, a2) not in A:
+                        kk[a2], sg[a2] = ks[a], -1
+                W[A] = _lp_vec(_formal_Gs(kk, sg), off0, L0)
+        assert not W[()].any()                                                # all pairs antipodal: G_3 = 0
+        D = {}
+        for pr in pairs:
+            a, a2 = pr
+            # one pair true, the others antipodal: prod (2 - eta_b^2)^2 B_5(S_a), exactly over Z
+            f = _formal_Gs([ks[a], ks[a2]] + [ks[s] for s in sing], [1] * 5)
+            for b, b2 in pairs:
+                if b != a:
+                    eta = _LP([1], ks[b]) + _LP([1], -ks[b])
+                    g = _LP([2], 0) - eta * eta
+                    f = f * (g * g)
+            fv = _lp_vec(f, off0, L0)
+            assert (W[(pr,)] == fv).all() or (W[(pr,)] == (-fv) % _LP.MOD).all()
+            D[pr] = m + 20 + 8 * (len(pairs) - 1) + Ess + 2 * sum(2 ** v2(ks[s] - ks[a]) for s in sing)
+            g_, at = _gauss(_div_xk1(W[(pr,)], m), m)
+            assert g_ == D[pr] and at == [(D[pr] - m, 1)]                     # monomial residual at the final vertex
+        Dmin = min(D.values())
+        for r in range(2, len(pairs) + 1):
+            for A in itertools.combinations(pairs, r):
+                c = np.zeros(L0, dtype=np.int64)
+                for rr in range(r + 1):
+                    for Bs in itertools.combinations(A, rr):
+                        c = (c + (-1) ** (r - rr) * W[Bs]) % _LP.MOD
+                q = list(c)
+                for _ in range(r):
+                    q = _div_xk1(q, m)                                        # c_A divisible by (x^(n/2) + 1)^|A|
+                assert _gauss(q, m)[0] + (r - 1) * m > Dmin                   # (M2-Gauss)
+        g_, at = _gauss(_div_xk1(_lp_vec(_formal_Gs(ks, [1] * len(ks)), off0, L0), m), m)
+        if odd:
+            assert g_ == Dmin and at == [(Dmin - m, 1)]                       # (F): Q's level-n/2 support is its final vertex
+        else:
+            assert g_ > Dmin
+    print(f"(58) Z-level Moebius around the antipodal locus: Q = sum_a prod (2 - eta_b^2)^2 Q5(S_a) + (x^(n/2) + 1)(...); "
+          f"monomial residuals at slope 2/n; (F) on odd orbits, cancellation on the even one [{time.time() - t:.0f} s]")
+
+
 if __name__ == "__main__":
     t0 = time.time()
     F7, F11 = part1_2_3()
@@ -3477,4 +3612,5 @@ if __name__ == "__main__":
     part55()
     part56()
     part57()
+    part58()
     print(f"all claims hold [{time.time() - t0:.0f} s].  The prize is not proved.")

@@ -4255,6 +4255,19 @@ claim 27).
     depth bound for sums.
   - `[X]` A Gauss-sum or `Γ₂` explanation of the accidents. The prize is not proved.
 
+**The Stieltjes property covers the whole raised-minor family at every odd `N` `[P]` / `[T]`** (harness `experiments/o026qp_no_carry.py`, claims 105–109).
+- `[P]` (105) For the top Taylor piece, `U_m = P₅P_{m+2} + P₃P_{m+4} + P₃²P_{m+1}` for every `m`. This reproduces `U₃ = σ₅`, `U₅`, `U₇`, `U₉`.
+- `[P]` (106) With `M_j = det[[r₁, r₂], [r_j, r_{j+1}]]` and `W` the S-fraction tail from `g₃`:
+  - `Σ_jM_js^j = σ₅s²W/(1 + (g₁ + g₂W)s)`;
+  - `Σ_kU_{2k+1}s^{k+1}(1 + sρ²) = Σ_jM_js^j`;
+  - hence **`U_{2k+1}/σ₅ = [s^{k−1}] W/((1 + g₁s + g₂sW)(1 + sρ²))`**;
+  - even members satisfy `U_{2k} = Σ_{i≥1}r_iU_{2(k−1−i)+1}`.
+- `[P]` (107) *Integrality is enough.* If every `g_i` has `u`-order `≥ 1`, then `ord U_{2k+1} − ord σ₅ ≥ k − 1` and `ord U_{2k} − ord σ₅ ≥ k`. This
+  covers the depth family `2^{⌊log₂m⌋−1} − 1` needed by o026qn claim 41, at every odd `N`; equality is possible only at `m = 2^L + 1`.
+- `[T]` (108) Checked on 36 sets (`N = 7, 9, 11`): every gap is `≥ k − 1`, with equality only at `m = 3, 5`.
+- `[D]` (109) So the 2-adic Stieltjes property implies R2 at `N = 7` (via o026qn claim 40's ideal membership, `[T]`), and implies the top-piece
+  depth facts at every odd `N`. The lower Taylor pieces at `N ≥ 9` remain. The prize is not proved.
+
 **The resonance route: the frequency-pulling series `[P]` / `[T]` / `[D]` / `[C]`** (harness `experiments/o026qo_lift_depth.py`, claim 17).
 *Dictionary.* `P(u) = Σ_{j≤8} h_j u^j` is the response function, `u₀ = w₀ − 1` the commensurate driving frequency, `r₁` the natural frequency,
 and `excess = v(u₀ − r₁) − 16` the small divisor. Nothing below uses Liouville, the product formula or norms.
@@ -4899,6 +4912,30 @@ independent `ξ_k` and Box points `y_k = c(ξ_k + 1/ξ_k)`, `D_conj = Σ_k ξ_k^
     lemma.
   
   Not covered: vertex ties over even-attainment, `e = 2` or coincidence folds, and the interior ties at exact zeros. The prize is not proved.
+
+**Lemma (F) as a Pauli count on the Newton polygon: poles of one fold glued to holes of the next `[P]` / `[T]` / `[C]`** (harness `experiments/o026qo_lift_depth.py`, claim 58).
+- *Picture.* A kink at level `n` (roots of `Q` at `v = 1/n`, the "poles") and a surplus at level `n/2` (roots crowding the exact zeros on
+  `v = 2/n`, the "holes") are the same roots seen from two adjacent folds. The Gauss valuation of the circle `v(T) = 2/n` is multiplicative
+  and ultrametric, so it cannot hide cancellation the way a single value can. (F) says that under odd attainment all of `Q`'s mass on that
+  circle sits at the single final vertex `(λ_Q, 1)`, so nothing has moved to either side.
+- `[P]` (a) *Integer Möbius inversion around the antipodal locus* (claim 37 over `Z`).
+  - `W^∅ = 0` and `W^{a} = Π_{b≠a}(2 − η_b²)²·B₅(S_a)`.
+  - `c_A = Σ_{B⊆A}(−1)^{|A−B|}W^B` is divisible by `(x^{n/2}+1)^{|A|}`.
+  - Hence `Q = Σ_aΠ_{b≠a}(2 − η_b²)²Q₅(S_a) + Σ_{|A|≥2}(x^{n/2}+1)^{|A|−1}M_A`.
+- `[P]` (c) *Pauli count.* Assume:
+  - **(F₅):** `Q₅(S_a)` has Gauss value `n/2 + 20 + E_ss + 2E_as(a)`, attained only at its final vertex;
+  - **(M2-G):** every `|A| ≥ 2` term has Gauss value `> D*_min`.
+  
+  Then the minimal terms share one monomial residual with coefficient 1. Odd attainment gives (F), and (λ′) is its height-1 shadow; even
+  attainment cancels.
+- `[P]` (d) *Late fold-time.* By content 2, (F₅) holds whenever `n/2 > 20 + E_ss + 2E_as(a)`, and (M2-G) whenever `n/2 > 28 + E_ss + 2E_as(min)`.
+  So **(F) is proved outright in that regime**, with no evaluation at a point, i.e. without the five-point derivative lemma or (NR).
+- `[T]` At the birth level 64:
+  - (F₅) holds on all 4,480 five-point one-pair words (140 Galois orbits × 32 lift words);
+  - (M2-G) holds on all 240 odd-attainment orbits, with margin `≥ 16`;
+  - `Q`'s support is exactly `(λ_Q, 1)` on all of them.
+- `[C]` R1 at the vertex-tie level of every `e = 1` odd-attainment seed now rests on (F₅) and (M2-G) at the birth level. The smallest
+  instance of (M2-G) is `Gauss_{n/2}(c_ab/(x^{n/2}+1)) > D*_min`. The prize is not proved.
 
 **What remains, in CORE2's terms.**
 - CORE2 (framework §§166, 178) needs `G ≠ 0` and a seed birth bound `B(n)` linear in `n`. The data give `B(64) = 184` and `B(128) ≥ 344`.

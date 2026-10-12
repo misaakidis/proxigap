@@ -487,7 +487,34 @@ Claims added for (C_lin) (Kummer note section 27.9, continued).
           1 when p = 2 (digits 0, 1): first-order cancellation is a parity count, as in our F2 tie rule; deeper cancellation is governed by
           the Taylor coefficients of log Gamma_2 (Boyarsky / Dwork), and Gross-Koblitz gives no general depth bound for sums.  The accidents
           are therefore not explained by Stickelberger.  The prize is not proved.
-Runtime: about 110 s.  The prize is not proved.
+ (105) [P] The raised-minor family in moments.  For centred points (e1 = 0, N odd) and the top Taylor piece H = e3 e5 (o026qn claims 38-41),
+          U_m := D_(w^m) H + P_m D_1 H, with D_(w^m) e_k = sum_(i<k) e_(k-1-i) P_(m+i) and D_1 e3 = e2, D_1 e5 = e4, is
+              U_m = P5 P_(m+2) + P3 P_(m+4) + P3^2 P_(m+1)   for every m
+          (the P_m terms cancel): U3 = sigma5, U5 = P3 P9 + P5 P7 + P3^4, U7 = P3 P11 + P5 P9, U9 = P3 P13 + P5 P11 + P3^2 P5^2, as in o026qn
+          claim 41.  Checked against the derivation definition for m = 3..13 on 36 sets, N = 7, 9, 11.
+ (106) [P] Generating functions.  With rho = sum r_i s^i (claim 94) and the 2 x 2 row-raised minors M_j = det[[r1, r2], [r_j, r_(j+1)]]:
+              sum_j M_j s^j = (r1/s + r2) rho + r1^2 = sigma5 s^2 W / (1 + (g1 + g2 W) s),
+          W = 1/(1 + g3 s/(1 + g4 s/(1 + ...))) the S-fraction tail from g3 (insert rho/s = r1/(1 + g1 s/(1 + g2 s W)), r2 = r1 g1,
+          sigma5 = r1^2 g1 g2; the numerator collapses to g1 g2 s^2 W).  Using sum_(m odd) P_m z^m = R(z^2) z, R = rho/(1 + s rho^2), and
+          sum_j P_j z^(j-1) = f'/f = rho/(1 + z rho) (P_(2j) = P_j^2):
+              sum_k U_(2k+1) s^(k+1) (1 + s rho^2) = sum_j M_j s^j,      sum_k U_(2k) s^k = s rho(s) sum_k U_(2k+1) s^k,
+          i.e. U_(2k+1)/sigma5 = [s^(k-1)] W / ((1 + g1 s + g2 s W)(1 + s rho^2)) and U_(2k) = sum_(i>=1) r_i U_(2(k-1-i)+1)
+          (U6 = P3 U3, U8 = P3 U5 + P5 U3).  Checked coefficientwise to s^11 on the 36 sets.
+ (107) [P] Stieltjes implies the whole family.  Each w_a has u-order >= 1, so ord e_k >= k and ord r_i >= 2i + 1, and the s^m coefficient of
+          1/(1 + s rho^2) has order >= 2m.  If every S-fraction coefficient g_i has u-order >= 1 (o026qr claim 12), the s^m coefficient of
+          W/(1 + g1 s + g2 s W) is a polynomial in the g_i homogeneous of degree m, of order >= m.  Hence, at every odd N,
+              ord U_(2k+1) - ord sigma5 >= k - 1,      ord U_(2k) - ord sigma5 >= k        (u-orders),
+          which covers the depth family of o026qn claim 41, ord U_m >= ord sigma5 + 2^floor(log2 m) - 2 pi-ticks = 2^(floor(log2 m) - 1) - 1
+          u-orders, for every m (2k + 1 >= 2^L gives k - 1 >= 2^(L-1) - 1, equality at m = 2^L + 1; even m = 2^L has room 1).  So the
+          2-adic Stieltjes property implies every top-piece depth fact for R2 at all odd N.
+ (108) [T] On the 36 sets (all S-fractions u-integral) every gap is >= k - 1 (odd) and >= k (even), with equality for m = 3 and 5 only.
+ (109) [D] Status.  At N = 7 the top piece is all of R2 (o026qn claim 40, ideal membership [T] by Schwartz-Zippel), so the 2-adic
+          Stieltjes property implies R2 at N = 7.  At N >= 9 the lower Taylor pieces are bounded only termwise on 12 sets (o026qn claim 41,
+          full ideal membership not computed); U_n is a derivation (D_(w^n) + P_n D_1), and its action on every e_k is a coefficient of a
+          rational function of f'/f = rho/(1 + z rho), so the same S-fraction route applies once those pieces are written in the e_k.
+          The single target "2-adic Stieltjes property implies R2 for all odd N" is therefore proved for the top piece and open for the lower
+          pieces at N >= 9.  The prize is not proved.
+Runtime: about 120 s.  The prize is not proved.
 """
 import collections
 import itertools
@@ -2420,6 +2447,66 @@ def gauss_claims(t0):
     print(f"(103)-(104) Box_(2s+1) = sum (2s+1)/(2c+1) C(s+c,2c) T^c; v2 of each coefficient = Kummer carries of (s-c) + 2c; "
           f"unit parts are Morita Gamma_2 products [{time.time() - t0:.0f} s]")
 
+
+# ---- claims (105)-(109): the raised-minor family through the S-fraction ----
+def raised_family_claims(t0):
+    rnd = random.Random(105)
+    gaps = collections.Counter()
+    for t in range(36):
+        N = (7, 9, 11)[t % 3]
+        ks = [1 + 4 * j for j in rnd.sample(range(rnd.choice([16, 32, 64])), N)]
+        w = centred([k for k in ks])
+        e = uesym(w)
+        P = {m: upsum(w, m) for m in range(1, 34)}
+        def U(m):
+            return umul(P[5], P[m + 2]) ^ umul(P[3], P[m + 4]) ^ umul(umul(P[3], P[3]), P[m + 1])
+        # (105) against the derivation definition U_m = D_(w^m)(e3 e5) + P_m D_1(e3 e5), D_(w^m) e_k = sum_j w_j^m e_(k-1)(others)
+        def Dw(m, k):
+            s_ = 0
+            for jj in range(N):
+                s_ ^= umul(upow(w[jj], m), uesym(w[:jj] + w[jj + 1:])[k - 1])
+            return s_
+        for m in range(3, 14):
+            D1 = umul(e[5], e[2]) ^ umul(e[3], e[4])          # D_1 e3 = e2, D_1 e5 = e4 (N odd)
+            assert U(m) == umul(e[5], Dw(m, 3)) ^ umul(e[3], Dw(m, 5)) ^ umul(P[m], D1)
+        # (106) generating functions
+        r = rho_coeffs(e, N, 14)
+        G = [umul(r[1], r[j + 1]) ^ umul(r[2], r[j]) for j in range(13)]   # G_j = det[[r1, r2], [r_j, r_(j+1)]]
+        s5 = G[2]
+        assert s5 == umul(P[3], P[7]) ^ umul(P[5], P[5]) and G[1] == 0
+        rho2 = [0] * 14
+        for i in range(14):
+            for j in range(14 - i):
+                rho2[i + j] ^= umul(r[i], r[j])
+        Uodd = [U(2 * k + 1) for k in range(12)]
+        # sum_k U_(2k+1) s^(k+1) (1 + s rho^2) = G(s), coefficients s^1 .. s^12
+        for n in range(1, 12):
+            acc = Uodd[n - 1]
+            for a in range(n - 1):              # s^(k+1) * s * rho2[a] with k + 2 + a = n
+                k = n - 2 - a
+                if 0 <= k:
+                    acc ^= umul(Uodd[k], rho2[a])
+            assert acc == G[n], (N, n)
+        # even members: U_(2k) = sum_(i >= 1) r_i U_(2(k-1-i)+1)
+        for k in range(2, 12):
+            acc = 0
+            for i in range(1, k):
+                if 0 <= k - 1 - i:
+                    acc ^= umul(r[i], Uodd[k - 1 - i])
+            assert U(2 * k) == acc, (N, k)
+        # (107)-(108) integrality (o026qr claim 12) and the resulting gaps ord U_(2k+1) - ord sigma5 >= k - 1, ord U_(2k) - ord sigma5 >= k
+        g = hankel_gorders(ks and [ubox(k) for k in ks])
+        assert g is not None and min(g) >= 1
+        for k in range(1, 12):
+            if Uodd[k]:
+                assert uord(Uodd[k]) - uord(s5) >= k - 1
+                gaps[(2 * k + 1, uord(Uodd[k]) - uord(s5) == k - 1)] += 1
+            if k >= 2 and U(2 * k):
+                assert uord(U(2 * k)) - uord(s5) >= k
+    tight = sorted(m for (m, t), c in gaps.items() if t)
+    print(f"(105)-(109) U_m = P5 P_(m+2) + P3 P_(m+4) + P3^2 P_(m+1); sum U_(2k+1) s^(k+1) (1 + s rho^2) = det-minor series G(s) = sigma5 s^2 W/(1 + (g1 + g2 W) s); "
+          f"even members U_(2k) = sum r_i U_(2k-2i-1); gaps >= k - 1 on 36 sets (tight at m = {tight}) [{time.time() - t0:.0f} s]")
+
 if __name__ == "__main__":
     t0 = time.time()
 
@@ -2527,4 +2614,5 @@ if __name__ == "__main__":
     raised_minor_claims(t0)
     fold_claims(t0)
     gauss_claims(t0)
+    raised_family_claims(t0)
     print("all claims pass.  The prize is not proved.")
