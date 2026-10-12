@@ -532,7 +532,28 @@ Claims added for (C_lin) (Kummer note section 27.9, continued).
  (113) [D] Status.  R2 at N = 7, 9 is reduced to the single conjecture o026qr claim 12 (2-adic Stieltjes property of Box points).  At N >= 11
           the piece side holds (N = 11, 13 checked symbolically); the remaining input is claim 39's bound on the interpolation coefficients a_n,
           which is proved only for N = 7, 9 and can fail (N = 15, m = 14).  The prize is not proved.
-Runtime: about 2 minutes CPU (182 s wall at load about 5).  The prize is not proved.
+ (114) [P] Recurrence in n.  For any symmetric polynomial H of the centred points and n >= N,
+              U_n(H) = sum_(j=2..N) e_j U_(n-j)(H),   U_0 = 0,
+          because U_n(H) = sum_i (w_i^n + P_n) d_i H and both w_i^n (F(w_i) = 0) and P_n (Newton, char 2, e1 = 0) obey x_n = sum_j e_j x_(n-j);
+          U_0 = (1 + P_0) D_1 = (1 + N) D_1 = 0.  In the continuant parametrisation (111) every monomial of e_(2i) is a product of i of the g's
+          and every monomial of e_(2i+1) is e3 times i - 1 of them, so multiplying by e_j raises the value
+          v = 3(a - 2) + (b1 - 1) + (b2 - 1) + sum_(i>=3) b_i of claim 112 by at least i resp. i + 2.  Hence the law
+              L(n) = (n - 3)/2 (n odd),  n/2 (n even)
+          propagates: if every monomial of U_n(H) is divisible by e3^2 g1 g2 with value >= L(n) for 1 <= n <= N - 1, the same holds for all n
+          (j even: j/2 + L(n - j) = L(n); j odd: (j + 3)/2 + L(n - j) >= L(n)).
+ (115) [P] No interpolation.  The weights are z_j = Z(w_j) with the Hensel series Z(w) = sum c_n w^n, convergent for ord w >= 2 pi-ticks,
+          ord c_n >= -(2^floor(log2 n) - 1) for every n (o026qn claim 39, [P]).  Since D_1 P(w + t) = 0 and U_n(e1) = P_n + N P_n = 0,
+              Lambda = sum_m bbar^(2m) sum_(n>=1) c_n U_n(H_2m)
+          with U_n for all n (no a_m, no polynomial interpolation).  A term has pi-order >= ord sigma5 - (2^floor(log2 n) - 1) + 2 L(n), and
+          2 L(n) >= 2^floor(log2 n) - 2 for every n >= 1 (n odd >= 3 is not a power of 2), so every term is >= ord sigma5 - 1.
+ (116) [P] (exact computer algebra) Base windows: for N = 7, 9, 11 and every piece H_2m, every monomial of U_n(H_2m), 1 <= n <= N - 1, is
+          divisible by e3^2 g1 g2 with value >= L(n); the minimum over pieces is exactly (n - 3)/2 for odd n (the top piece, claim 107) and
+          >= n/2 for even n (3 at n = 4).  The recurrence (114) is asserted to n = 16, 12, 10.  Scratch: N = 13 base window passes as well.
+          Hence the 2-adic Stieltjes property (o026qr claim 12) implies R2 at N = 7, 9, 11 (and 13), with no interpolation bound.
+ (117) [D] Status.  For every odd N, R2 follows from the Stieltjes property together with one finite statement, the base window
+          v(U_n(H_2m)) >= L(n) for n < N and all Taylor pieces of P = e_N^2 Q at that N; it is checked exactly for N <= 13, and the minimum
+          is always the top piece's law, so a general proof needs the lower pieces' values only up to n = N - 1.  The prize is not proved.
+Runtime: about 2 minutes (121 s measured).  The prize is not proved.
 """
 import collections
 import itertools
@@ -2685,6 +2706,45 @@ def lower_piece_claims(t0):
     print(f"(110)-(113) every U_n(H_2m) (n < N, all pieces) lies in e3^2 g1 g2 times monomials of the needed degree: N = 7, 9, 11 "
           f"({results[7][0]}, {results[9][0]}, {results[11][0]} pairs, minimum slack {min(r[1] for r in results.values())}) [{time.time() - t0:.0f} s]")
 
+
+# ---- claims (114)-(117): no interpolation -- the Hensel series directly, and the recurrence in n ----
+def piece_value(poly, e, one):
+    """min over monomials e3^a prod g^b of U_n(H) of 3(a-2) + (b1-1) + (b2-1) + sum_(i>=3) b_i, after asserting e3^2 g1 g2 | monomial"""
+    best = None
+    for mono in tp_subst(poly, e, one):
+        a, b = mono[0], mono[1:]
+        assert a >= 2 and b[0] >= 1 and b[1] >= 1
+        v = 3 * (a - 2) + (b[0] - 1) + (b[1] - 1) + sum(b[2:])
+        best = v if best is None else min(best, v)
+    return best
+
+
+def hensel_claims(t0):
+    out = {}
+    for N, nmax in ((7, 16), (9, 12), (11, 10)):
+        H, U = tp_pieces(N)
+        e, one = tp_continuants(N)
+        nv = N - 1
+        Ev = {k: {tuple(1 if i == k - 2 else 0 for i in range(nv))} for k in range(2, N + 1)}
+        Us = {}
+        mins = {}
+        for n in range(0, nmax + 1):
+            for k in sorted(H):
+                Us[(n, k)] = U(n, H[k]) if n else set()
+                if n >= N:      # (114) recurrence U_n = sum_(j=2..N) e_j U_(n-j)
+                    acc = set()
+                    for j in range(2, N + 1):
+                        acc ^= tp_mul(Ev[j], Us[(n - j, k)])
+                    assert acc == Us[(n, k)], (N, n, k)
+                v = piece_value(Us[(n, k)], e, one) if Us[(n, k)] else None
+                if v is not None:
+                    mins[n] = min(mins.get(n, 99), v)
+        for n, v in mins.items():
+            assert v >= (n - 3) / 2 and (v == (n - 3) // 2 if n % 2 else v >= n // 2), (N, n, v)   # (116)
+        out[N] = len(mins)
+    print(f"(114)-(117) U_n = sum e_j U_(n-j) for n >= N; min value of U_n(H_2m) over all pieces = (n-3)/2 (n odd), >= n/2 (n even) "
+          f"for n <= 16, 12, 10 at N = 7, 9, 11 [{time.time() - t0:.0f} s]")
+
 if __name__ == "__main__":
     t0 = time.time()
 
@@ -2794,4 +2854,5 @@ if __name__ == "__main__":
     gauss_claims(t0)
     raised_family_claims(t0)
     lower_piece_claims(t0)
+    hensel_claims(t0)
     print("all claims pass.  The prize is not proved.")

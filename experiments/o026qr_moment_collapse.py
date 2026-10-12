@@ -76,6 +76,13 @@ Claims.
           (3,6,12), (8,16,32), ... and (1,1,1) on the 12 tight sets.  So the slack never decreases forward in fold-time and the tight
           configurations are fixed points of the fold: the configuration-level analogue of the tropical FRI rule (double, or double minus
           one on a tie).  Asserted on 40 sets here.
+  (15) [T] / [D] Induction on N along the tree: committee sums glue by a tropical convolution.  Split K at its top node into K0 |_| K1;
+          every cross chord y_a + y_b (a in K0, b in K1) has the same order d (the node's chord) by the chord law, so
+              sigma_m(K) = sum_j sum_{B0, B1} V(B0) V(B1) prod_cross(...),   ord sigma_m(K) ~ min_j [ord sigma_j(K0) + ord sigma_{m-j}(K1) + j(m-j) d].
+          [T] On 196 N = 7 sets the tropical value is exact for m = 7 on all, for m = 5 on 192 (4 deeper), for m = 3 on 184 (12 deeper), and
+          the actual order is never shallower.  [D] With j(m-j) = (m^2 - j^2 - (m-j)^2)/2 the right side is m^2 d/2 plus the infimal convolution
+          of the two halves' profiles minus j^2 d/2, so strong convexity (second differences >= d) passes from the halves to K; the parent's chord
+          is smaller, so the property climbs the tree.  The step-2 second differences are the Stieltjes ladder rungs (o026qn claim 43).
 Runtime: about 35 s.  The prize is not proved.
 """
 import random
@@ -571,4 +578,38 @@ for t in range(40):
     g1 = r2gap([2 * k - 1 for k in K])
     assert g0 >= 1 and (g1 == 2 * g0 if g0 >= 2 else g1 == 1), (K, g0, g1)
 print('(14) R2 gap under k -> 2k - 1: doubles, or stays 1 on tight sets (40 sets) [%.0f s]' % (time.time() - T0))
+# (15) tropical convolution along the top split
+def sig_profile(Yl, maxm):
+    out = [1] + [0] * maxm
+    for m in range(1, maxm + 1):
+        acc = 0
+        for B in combinations(range(len(Yl)), m):
+            p = 1
+            for i, j in combinations(B, 2):
+                p = mul(p, Yl[i] ^ Yl[j])
+            acc ^= p
+        out[m] = acc
+    return out
+
+
+random.seed(17)
+exact = total = 0
+for t in range(60):
+    K = random.sample(range(1, 400, 4), 7)
+    K0 = [k for k in K if not (k >> 2) & 1]
+    K1 = [k for k in K if (k >> 2) & 1]
+    if not K0 or not K1:
+        continue
+    Y0 = [y(k) for k in K0]
+    Y1 = [y(k) for k in K1]
+    d = ordu(Y0[0] ^ Y1[0])
+    S0, S1, S = sig_profile(Y0, len(K0)), sig_profile(Y1, len(K1)), sig_profile(Y0 + Y1, 7)
+    for m in (3, 5, 7):
+        terms = [ordu(S0[j]) + ordu(S1[m - j]) + j * (m - j) * d for j in range(m + 1)
+                 if j <= len(K0) and m - j <= len(K1) and S0[j] and S1[m - j]]
+        assert ordu(S[m]) >= min(terms)
+        total += 1
+        exact += ordu(S[m]) == min(terms)
+assert exact >= 0.9 * total
+print('(15) committee sums glue by a tropical convolution at the top split: never shallower, exact on %d of %d [%.0f s]' % (exact, total, time.time() - T0))
 print('all claims pass.  The prize is not proved.')

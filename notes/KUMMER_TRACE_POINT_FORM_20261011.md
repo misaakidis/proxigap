@@ -4287,6 +4287,42 @@ claim 27).
     coefficients `a_n` valid for all `N`; claim 39's bound fails from `N = 15`.
   - The prize is not proved.
 
+**(46) The rung is a variance on the tree; one separation lemma left `[P]` / `[T]` / `[C]`** (harness `experiments/o026qn_bridge_excess.py`, claim 46).
+- `[P]` (46a) *The rung is a variance.*
+  - Cauchy–Binet with additive squaring gives `σ₃/σ₇ = μ₁μ₅ + μ₃²`, where `μ_k = Σw^kλ²` and the even moments vanish.
+  - With `ρ_i = w_iλ_i²/X` (so `Σρ = 1`): **`Q = σ₃σ₇/σ₅² = ⟨w⁴⟩ + ⟨w²⟩² = Σ_{i<j}ρ_iρ_j(w_i + w_j)⁴ = Σ_νδ_ν⁴ρ(B_ν)ρ(B_ν^c)`**.
+  - The rung is `ord Q ≥ 4` (π). Only a lower bound is needed, so no cancellation in `Q` has to be controlled.
+- `[P]` (46b) `σ₃ = P₃ = Σ_νδ_ν²W(B_ν)`, with `W(B) = Σ_Bw`. `[T]` On the 8 exceptional sets of (45c) this node form has no cancellation.
+- `[P]` (46c) The leading node terms of `X` are always cherries.
+- `[P]` (46d) `ord M(B_ν) ≥ t* + 2 − d_ν`. An odd number of leading cherries forces `ord Q ≥ 8`. Seven points carry at most three cherries, so the
+  only open case is exactly two tied cherries.
+- `[P]` (46e) At their lowest common ancestor `κ` (chord `e`), the node term of `Q` has order exactly `4e − 2r`, with `r = ord X − t*`. So at `κ` the
+  rung is the tie rule `r ≤ 2e − 2`, tight exactly at equality.
+- `[C]` (46f) **Separation lemma:** `ord X ≤ ord M(B_ν) + 2d_ν − 2` at every node; equivalently every node term of `Q` is `≥ 4`.
+  - `[T]` Every node term is `≥ 4` on 300 sets, and `r ≤ 2e − 2` on all 127 two-cherry ties (54 equalities).
+  - Symbolically over all 9,842 labelled seven-leaf trees (bits `≤ 7`), all but 20 are closed by (46d) and the tie rule. The 20 have shape
+    `1+(2+(2+2))`, tight at a chord-4 node.
+  - The tight sets (97 of 2,500) all have two tied leading cherries separating as deeply as allowed: shapes `(2+1)+4`, `2+(1+4)`,
+    `1+((1+2)+(1+2))`, `1+(2+(1+(1+2)))`. The prize is not proved.
+
+**Stieltjes ⟹ R2 without interpolation; induction on `N` by a tropical convolution `[P]` / `[T]` / `[D]`** (harnesses `experiments/o026qp_no_carry.py` claims 114–117, `experiments/o026qr_moment_collapse.py` claim 15).
+- `[P]` (o026qp 114) *Recurrence.* For `n ≥ N`, `U_n(H) = Σ_{j=2}^Ne_jU_{n−j}(H)`. This holds because `w_i^n` and `P_n` both satisfy the
+  characteristic-2 Newton recursion. It propagates the parity-refined weight law `L(n) = (n−3)/2` (odd `n`) and `n/2` (even `n`) from the base
+  window `n < N` to all `n`.
+- `[P]` (115) *No interpolation.* Use the Hensel series `Z(w) = Σc_nw^n` directly (`ord c_n ≥ −(2^{⌊log₂n⌋} − 1)`, o026qn claim 39). Then
+  `Λ = Σ_mb̄^{2m}Σ_{n≥1}c_nU_n(H_{2m})`. Since `2L(n) ≥ 2^{⌊log₂n⌋} − 2`, every term has order `≥ ord σ₅ − 1`.
+- `[P]` (116) The base windows hold exactly at `N = 7, 9, 11`, and at `N = 13` in scratch.
+- `[D]` (117) **The 2-adic Stieltjes property implies R2 at `N = 7, 9, 11`** with no interpolation bound. For every odd `N`, R2 follows from it plus
+  one finite base-window check, whose binding term is the top piece already proved for all `N`.
+- `[T]` / `[D]` (o026qr 15) *Induction on `N` along the tree.*
+  - At the top split `K = K₀ ⊔ K₁`, every cross chord has the node's order `d`, so
+    `ord σ_m(K) ≈ min_j[ord σ_j(K₀) + ord σ_{m−j}(K₁) + j(m−j)d]`.
+  - `[T]` On 60 sets this is never shallower than the true order, and exact on 175 of 180 cases.
+  - `[D]` Writing `j(m−j) = (m² − j² − (m−j)²)/2`, the right side is `m²d/2` plus an infimal convolution. So strong convexity of the
+    committee-sum profile (second differences `≥ d`) passes from the halves to the whole and climbs the tree. Its step-2 form is the Stieltjes
+    ladder.
+  - The prize is not proved.
+
 **The resonance route: the frequency-pulling series `[P]` / `[T]` / `[D]` / `[C]`** (harness `experiments/o026qo_lift_depth.py`, claim 17).
 *Dictionary.* `P(u) = Σ_{j≤8} h_j u^j` is the response function, `u₀ = w₀ − 1` the commensurate driving frequency, `r₁` the natural frequency,
 and `excess = v(u₀ − r₁) − 16` the small divisor. Nothing below uses Liouville, the product formula or norms.

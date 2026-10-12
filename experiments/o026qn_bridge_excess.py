@@ -385,6 +385,18 @@ Claims.
       2 S_B - 2 (m - 1) d_nu.  [T] Exact on all 742 C-odd nodes of 150 random sets; C-even nodes sit deeper.  [T] Rung (3,4): with ord X
       the unique minimal node term, the trivial bound ord P3 >= min triple energy gives the rung on 142 of 150 sets; the other 8 need
       sigma3's own cancellation.  Scratch (twins35): nodepred.py, rungtest.py.
+  (46) The rung (3,4) as a variance on the 2-adic tree.  [P] Cauchy-Binet and additive squaring give sigma3/sigma7 = mu1 mu5 + mu3^2
+      (mu_k = sum w^k lambda^2; the even moments vanish), so with rho_i = w_i lambda_i^2 / X (sum rho = 1) the ladder quantity is a
+      variance: Q = sigma3 sigma7/sigma5^2 = P3/(V X^2) = <w^4> + <w^2>^2 = sum_(i<j) rho_i rho_j (w_i + w_j)^4 = sum_nu delta_nu^4 rho(B_nu)
+      rho(B_nu^c), and the rung is ord Q >= 4.  [P] sigma3 on the tree: P3 = sum_nu delta_nu^2 W(B_nu), W(B) = W(B^c) the even one of the
+      two sums (on the 8 sets of (45c) this form has no cancellation).  [P] Leading node terms of X are cherries (child minus parent is
+      -(2n - 3)(d_child - d_parent) in (45b)); ord M(B_nu) >= t* + 2 - d_nu for every partial mass; an odd number of leading cherries gives
+      ord Q >= 8.  [P] Two leading cherries with common ancestor of chord e: that node's term of Q has order exactly 4e - 2r (r = ord X - t*),
+      so the rung there is the parallelogram tie rule r <= 2e - 2.  [C] Separation lemma: ord X <= ord M(B_nu) + 2 d_nu - 2 at every node;
+      it implies the rung.  [T] Every Q node term >= 4 on 300 sets; r <= 2e - 2 on 127 ties (54 equalities); the symbolic tree check
+      leaves 20 of 9842 labelled trees (shape 1 + (2 + (2 + 2))) to a three-term cancellation, where sampled lifts still give ord Q = 4;
+      2500 sets: slack >= 4 always, the 97 tight sets all have two leading cherries (shapes (2+1)+4, 2+(1+4), 1+(3+3), 1+(2+(1+3))).
+      Scratch (twins35): qnode.py, tie2.py, tierule.py, treecheck.py, exc8.py, p3node.py.
 Scratch runs (jetL; not repeated here): cubeorb.py (level 64, one class set per Galois orbit k -> a k, a = 1 mod 4, every lift: N = 11, 273
 orbits, maximum 184, two orbits above 112; N = 13, 35 orbits, maximum 176, one orbit above 112; no vanishing; the alignment law on every
 orbit and lift), cubes.py (near-cubes: at 64 every orbit with every lift for N = 7, 9; at 128 N = 7 (81 orbits, every lift), 9 (243), 15 (31),
@@ -393,7 +405,7 @@ with B >= 212 at 128, sampled), dlib.py (affine descent over the lift cube using
 Claim 29 scratch (twins35): census29.py / cen2.py (230 random seven-point sets: least family unique except 3 two-way ties; every
 size-2 least family and every tie a cherry swap), odd29.py (14 odd-weight sets), tie29.py (8 two-way ties), swaplaw.py (40 + 10
 deciding pairs at N = 7, 9; at N = 9 two more are single-point moves, |U| = 4), dmove.py (124 random double moves), madic.py.
-Runtime: about 2.4 minutes (142 s measured).  The prize is not proved.
+Runtime: about 2.5 minutes (149 s measured).  The prize is not proved.
 """
 import itertools
 import random
@@ -3528,4 +3540,139 @@ if __name__ == "__main__":
         cnt45 += nodecheck45(sorted(rnd.sample(range(0, 64), 7)))
     print(f"(45) Lambda(B) = G_B(c) sum h_n(R) h_(n-m+1)(t): ord = -S_B - (m-1) d_nu when C(a+m-2, m-1) odd, checked on {cnt45} nodes "
           f"[{time.time() - t0:.0f} s]")
+    # ---- (46): the rung (3,4) as a variance on the 2-adic tree ----
+    # (46a) [P] Variance form.  With lambda_i = 1/F'(w_i) and mu_k = sum_i w_i^k lambda_i^2, Cauchy-Binet and additive squaring give
+    # sigma3/sigma7 = sum_(|Q|=4) Delta(Q) prod_Q lambda = sqrt(det[mu_(r+s)]_(r,s<=3)); mu_2k = (sum w^k lambda)^2 = 0 for k <= 5 makes the
+    # Hankel matrix a checkerboard, so sigma3/sigma7 = mu1 mu5 + mu3^2, mu1 = X.  With rho_i = w_i lambda_i^2 / X (sum rho = 1) this is
+    #   Q := sigma3 sigma7 / sigma5^2 = P3/(V X^2) = <w^4> + <w^2>^2 = sum_(i<j) rho_i rho_j (w_i + w_j)^4,
+    # and telescoping w_i^4 along the tree, Q = sum_nu delta_nu^4 rho(B_nu) rho(B_nu^c), rho(B) = M(B)/X, M(B) = sum_(i in B) w_i lambda_i^2.
+    # The rung (3,4) is ord Q >= 4.  Exact identities checked: P3 V^7 = sum_(i<j) r_i r_j (w_i + w_j)^4 = sum_nu delta^4 R(B) (R(B) + R),
+    # r_i = w_i (lambda_i V^2)^2, R(B) = sum_B r_i, R = sum r_i.
+    # (46b) [P] sigma3 = P3 on the tree: P3 = sum_nu delta_nu^2 W(B_nu), W(B) = sum_(j in B) w_j = W(B^c) (sum w = 0), the sum over whichever
+    # of B, B^c is even; ord W >= the chord of its topmost odd|odd node.  [T] On the 8 sets of (45c) the node form has no cancellation:
+    # ord P3 = its least node term (16, 16, 16, 40, 16, 16, 16, 40), where the triple-energy form cancelled by 8 or more.
+    # (46c) [P] The leading node terms of X are cherries: by (45b) a node of size n has formula order -(2n - 3) d - 2 R (R = the chords
+    # from the node to the outside), and child minus parent is -(2 n_child - 3)(d_child - d_parent) < 0; cherries are exact (C(0,0) = 1).
+    # (46d) [P] Mass bound: M(B_nu) = w_rep(B) Lambda(B)^2 + (node terms inside B), and ord w >= 2, so ord M(B_nu) >= t* + 2 - d_nu
+    # (t* = least node term).  If ord M(B) >= ord X the Q node term has order >= 4 d_nu; otherwise M(B^c) = X + M(B) has the order of
+    # M(B) and the term has order >= 2 d_nu + 4 - 2 r, r = ord X - t*.  Over the residue field F2 an odd number of leading cherries gives
+    # r = 0, hence ord Q >= 8: the rung with 4 to spare.  Seven points carry at most three cherries, so the one open case is two.
+    # (46e) [P] Two leading cherries, lowest common ancestor kappa (chord e): M(B_kappa) holds exactly one of them and its other terms
+    # are deeper (the w_rep term by at least 2), so the kappa term of Q has order exactly 4 e - 2 r.  The rung at kappa is the
+    # parallelogram tie rule r <= 2 e - 2, tight exactly when r = 2 e - 2.
+    # (46f) [C] Separation lemma: for every node, ord X <= ord M(B_nu) + 2 d_nu - 2 (equivalently every Q node term has order >= 4); it
+    # implies the rung, and at kappa it is the tie rule.  [T] Every Q node term >= 4 on 300 random sets (qnode.py); r <= 2 e - 2 on all
+    # 127 two-cherry ties among 1500 sets (54 equalities); the pair alone rises by e or 2 e - 2 (tie2.py); on all 9842 labelled
+    # seven-leaf trees with bits <= 7 the lower bounds of (46d) plus the tie rule close every tree but 20 of shape 1 + (2 + (2 + 2)),
+    # where the pair's rise meets the outer cherry (sampled lifts: three-term cancellation r = 22 < 30, ord Q = 4 at the chord-4 node).
+    # [T] The 8 sets of (45c): two are single-cherry (ord Q = 28, 24); six have a tied pair at e = 4 with r = 6 (ord Q = 4, kappa tight)
+    # or r = 4 (ord Q = 8).  [T] Census of 2500 random sets (tightshape.py): every slack >= 4; the 97 tight sets all have two leading
+    # cherries, in shapes (2+1)+4 (29), 2+(1+4) (42), 1+((1+2)+(1+2)) (25), 1+(2+(1+(1+2))) (1); the orbit is tight at kappa (r = 14 = 2e - 2).
+    def qdata46(J):
+        ks = [1 + 4 * j for j in J]
+        H_ = (max(ks) - 1) // 2
+        bb = [((1 << k_) - 1) << (H_ - (k_ - 1) // 2) for k_ in ks]
+        bbar = 0
+        for t_ in bb:
+            bbar ^= t_
+        w = [t_ ^ bbar for t_ in bb]
+        N = len(w)
+
+        def pw(a, n):
+            r_ = 1
+            for _ in range(n):
+                r_ = cm44(r_, a)
+            return r_
+        V = 1
+        for i, j in itertools.combinations(range(N), 2):
+            V = cm44(V, w[i] ^ w[j])
+        Fp = []
+        for i in range(N):
+            p_ = 1
+            for a in range(N):
+                if a != i:
+                    p_ = cm44(p_, w[i] ^ w[a])
+            Fp.append(p_)
+        lam = []
+        for i in range(N):
+            p_ = 1
+            for j in range(N):
+                if j != i:
+                    p_ = cm44(p_, Fp[j])
+            lam.append(p_)
+        r = [cm44(w[i], cm44(lam[i], lam[i])) for i in range(N)]
+        R = 0
+        for t_ in r:
+            R ^= t_
+        P3 = 0
+        for v in w:
+            P3 ^= pw(v, 3)
+        rhs = 0
+        for i, j in itertools.combinations(range(N), 2):
+            rhs ^= cm44(cm44(r[i], r[j]), pw(w[i] ^ w[j], 4))
+        assert cm44(P3, pw(V, 7)) == rhs                                                          # (46a)
+        oD = 2 * ord1(F2L(V))                                    # ord of D = prod F' = V^2
+        nodes = []
+
+        def walk(t_):
+            if isinstance(t_, int):
+                return
+            bit, A, B = t_
+            la, lb = leaves44(A), leaves44(B)
+            ra, rb = min(la, key=lambda i: J[i]), min(lb, key=lambda i: J[i])
+            if J[rb] < J[ra]:
+                A, B, la, lb, ra, rb = B, A, lb, la, rb, ra
+            dl = w[ra] ^ w[rb]
+            Lb, RB, WB = 0, 0, 0
+            for j in lb:
+                Lb ^= lam[j]
+                RB ^= r[j]
+                WB ^= w[j]
+            nodes.append(dict(d=2 ** (bit + 1), A=la, B=lb, T=cm44(dl, cm44(Lb, Lb)), RB=RB,
+                              Qt=cm44(pw(dl, 4), cm44(RB, RB ^ R)), Pt=cm44(cm44(dl, dl), WB)))
+            walk(A)
+            walk(B)
+        walk(trie44(J, list(range(N))))
+        sQ, sP, sX = 0, 0, 0
+        for n_ in nodes:
+            sQ ^= n_["Qt"]
+            sP ^= n_["Pt"]
+            sX ^= n_["T"]
+        assert sQ == rhs and sP == P3 and sX == R                                                # (46a), (46b), (44)
+        oX = ord1(F2L(R)) - 2 * oD
+        for n_ in nodes:
+            n_["o"] = ord1(F2L(n_["T"])) - 2 * oD if n_["T"] else None
+            n_["oM"] = ord1(F2L(n_["RB"])) - 2 * oD if n_["RB"] else None
+            n_["oQ"] = ord1(F2L(n_["Qt"])) - 2 * ord1(F2L(R)) if n_["Qt"] else None
+        ts = min(n_["o"] for n_ in nodes if n_["o"] is not None)
+        lead = [n_ for n_ in nodes if n_["o"] == ts]
+        assert all(len(n_["A"]) == 1 and len(n_["B"]) == 1 for n_ in lead)                     # (46c)
+        rr = oX - ts
+        for n_ in nodes:
+            assert n_["oM"] is None or n_["oM"] >= ts + 2 - n_["d"]                             # (46d)
+        qmin = min(n_["oQ"] for n_ in nodes if n_["oQ"] is not None)
+        if len(lead) % 2:
+            assert rr == 0 and qmin >= 8                                                        # (46d)
+            e46 = None
+        else:
+            assert len(lead) == 2
+            e46 = chord45(J, lead[0]["B"][0], lead[1]["B"][0])
+            kap = [n_ for n_ in nodes if (set(lead[0]["A"] + lead[0]["B"]) <= set(n_["A"]) and set(lead[1]["A"] + lead[1]["B"]) <= set(n_["B"]))
+                   or (set(lead[1]["A"] + lead[1]["B"]) <= set(n_["A"]) and set(lead[0]["A"] + lead[0]["B"]) <= set(n_["B"]))]
+            assert len(kap) == 1 and kap[0]["d"] == e46 and kap[0]["oQ"] == 4 * e46 - 2 * rr       # (46e)
+        assert qmin >= 4                                                                        # (46f) [T]
+        oQ = ord1(F2L(rhs)) - 2 * ord1(F2L(R))
+        oP3 = ord1(F2L(P3))
+        pmin = min(ord1(F2L(n_["Pt"])) for n_ in nodes if n_["Pt"])
+        return oQ, len(lead), e46, rr, oP3, pmin
+    exc46 = [[10, 11, 33, 35, 54, 56, 57], [10, 23, 25, 28, 45, 48, 54], [1, 14, 18, 19, 21, 28, 31], [5, 16, 25, 39, 48, 55, 57],
+             [1, 6, 28, 40, 50, 53, 55], [6, 9, 12, 20, 31, 46, 59], [1, 12, 13, 35, 38, 48, 63], [2, 6, 12, 18, 20, 38, 44]]
+    want46 = [(4, 2, 4, 6), (8, 2, 4, 4), (8, 2, 4, 4), (28, 1, None, 0), (8, 2, 4, 4), (4, 2, 4, 6), (8, 2, 4, 4), (24, 1, None, 0)]
+    for J, wnt in zip(exc46, want46):
+        oQ, nl, e46, rr, oP3, pmin = qdata46(J)
+        assert (oQ, nl, e46, rr) == wnt and oP3 == pmin                                         # (46b), (46f) on the sets of (45c)
+    oQ, nl, e46, rr, oP3, pmin = qdata46([0, 1, 2, 4, 8, 9, 12])
+    assert (nl, rr) == (2, 14) and e46 == 8 and oQ == 4                                         # orbit: the quad's cherries, kappa tight
+    print(f"(46) Q = sigma3 sigma7/sigma5^2 = sum rho_i rho_j (w_i+w_j)^4 = sum_nu delta^4 rho(B) rho(B^c); leading X terms are cherries; "
+          f"odd lead => ord Q >= 8; tied pair => kappa term 4e - 2r; 9 sets [{time.time() - t0:.0f} s]")
     print("all claims pass.  The prize is not proved.")
