@@ -4683,6 +4683,20 @@ about 40 s).
 - `[C]` (claims 73–74) *Band law:* `v₂(r_{i₀−t}) ≥ 2` for `t ≥ 3n/16`, which implies the window law with room `n/16`. The `Z/4` lift of the pair identity behind
   o026qo claim 41 was not derived. Link (C) needs (F′) in `u`-form and `T′`'s deficit below `n`. The prize is not proved.
 
+**The pair identity in characteristic 0 `[P]` / `[T]` / `[X]` / `[C]`** (harness `experiments/o026qp_no_carry.py`, claims 75–78).
+- `[P]` (claim 75) With `y_k` the centred Box (`k ≡ 1 mod 4`), `m = (p + r)/2` (odd), `d = (p − r)/2` (even):
+  `x(y_p′ + y_r′)/(y_p + y_r) = ½[m(x^m + 1)/(x^m − 1) + d(x^d − 1)/(x^d + 1) − (x + 1)/(x − 1)]` and
+  `x(y_p′ − y_r′)/(y_p − y_r) = ½[m(x^m − 1)/(x^m + 1) + d(x^d + 1)/(x^d − 1) − (x + 1)/(x − 1)]`. Proof: with `t² = x`, `y_k = (t^k − t^{−k})/(t − 1/t)`, `A = t^p`, `B = t^r`
+  (`AB = x^m`, `A/B = x^d`), the numerators of `y_p ± y_r` factor as `(A ± B)(AB ∓ 1)/AB`, and `t·d/dt = 2x·d/dx` splits into the `m` part, the `d` part and the
+  reflection term of `t − 1/t`. (Exact with rationals at 12 random points; re-checked by hand at three.) Over `F₂` it collapses to the sum-tree weight of
+  o026qo claim 41.
+- `[P]` (claim 76) `x·dA_B/dx = A_B(½Σ_{a<b∈B}[m_ab(x^{m_ab} − 1)/(x^{m_ab} + 1) + d_ab(x^{d_ab} + 1)/(x^{d_ab} − 1)] − 5(x + 1)/(x − 1))`.
+- `[T]` / `[X]` (claim 77) *Derivative-parity does not reach the second digit:* below `i₀` the single carries (`v₂(r_i) = 1`) of `P`'s `u`-coefficients sit at both
+  parities of `t = i₀ − i` on 250 of 320 census configurations (one parity on 28, none on 42); and `P mod 2` is not a square in `F₂[u]` in general (its `u`-order
+  is sometimes odd, claim 41), so no `A² + 2B` route.
+- `[C]` (claim 78) The band law (claim 73) is an order statement for the second digit, not a parity statement; link (C) needs it (or (F′) in `u`-form) and
+  `T′`'s deficit below `n`. The prize is not proved.
+
 **Status of addendum 4.**
 - *New `[P]`:*
   - The fold in closed form: a point is its parent squared plus `T` times a sine squared. The chord law `y_a + y_b = D_{a−b}·y(parent(a+b))`.

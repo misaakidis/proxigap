@@ -333,6 +333,19 @@ Claims added for (C_lin) (Kummer note section 27.9, continued).
           the window law with room n/16.
  (74) [C] Status.  The Z/4 lift of the pair identity behind o026qo claim 41 was not derived here, so the delta-ring proof of (F') is open.
           Link (C) needs (F') in u-form (claims 70, 73) and T''s Newton deficit below n.
+ (75) [P] The pair identities in characteristic 0.  With y_k = Box_k(x) centred, k = 1 mod 4, m = (p + r)/2 (odd), d = (p - r)/2 (even):
+              x (y_p' + y_r')/(y_p + y_r) = 1/2 [ m (x^m + 1)/(x^m - 1) + d (x^d - 1)/(x^d + 1) - (x + 1)/(x - 1) ],
+              x (y_p' - y_r')/(y_p - y_r) = 1/2 [ m (x^m - 1)/(x^m + 1) + d (x^d + 1)/(x^d - 1) - (x + 1)/(x - 1) ].
+          Proof: with t^2 = x, y_k = (t^k - t^-k)/(t - 1/t); put A = t^p, B = t^r, so AB = x^m and A/B = x^d; the numerators of y_p +- y_r factor as
+          (A +- B)(AB -+ 1)/AB, and the logarithmic derivative t d/dt = 2 x d/dx splits into the sum class m and the difference class d, minus
+          the reflection term (x + 1)/(x - 1) of the denominator t - 1/t.  Checked at random rational points.
+ (76) [P] Hence for a committee  x dA_B/dx = A_B * ( 1/2 sum_{a<b in B} [ m_ab (x^m_ab - 1)/(x^m_ab + 1) + d_ab (x^d_ab + 1)/(x^d_ab - 1) ] - 5 (x + 1)/(x - 1) ):
+          the Euler derivative of P is a committee sum weighted by sum-class and difference-class terms, plus ten copies of the reflection field.
+ (77) [T] The second digit of P is not a derivative in the parity sense: below i0, the single carries (v2(r_i) = 1) of P's u-coefficients sit at
+          both parities of t = i0 - i on 250 of the 320 census configurations (one parity only on 28, none on 42; scratch uparity.py).  So the
+          derivative-parity mechanism of o026qo claim 41 does not carry over to the band law.
+ (78) [C] What is missing: an order statement for the second digit of P, single carries confined to 3n/16 below i0 (claim 73).  It is not a
+          parity statement, and the closed-form Euler derivative of (76) does not give it, since P's second digit is not P's derivative.
 Runtime: about 85 s.  The prize is not proved.
 """
 import collections
@@ -1519,6 +1532,38 @@ def onset_claims(t0):
     print(f"(71)-(74) every Box chord vanishes at u = -4; second digit of P vanishes from 12 below i0 on rows [{time.time() - t0:.0f} s]")
 
 
+# ---- claims (75)-(78): characteristic-0 pair identities ----
+def pair_identity_claims(t0):
+    from fractions import Fraction
+    rnd = random.Random(75)
+
+    def bx(k, x):
+        h = (k - 1) // 2
+        return sum(x ** i for i in range(-h, h + 1))
+
+    def xdbx(k, x):
+        h = (k - 1) // 2
+        return sum(i * x ** i for i in range(-h, h + 1))
+
+    cnt = 0
+    while cnt < 12:
+        p_, r_ = [1 + 4 * rnd.randrange(32) for _ in range(2)]
+        if p_ == r_:
+            continue
+        x = Fraction(rnd.randrange(2, 30), rnd.randrange(31, 60))
+        m, d = (p_ + r_) // 2, (p_ - r_) // 2
+        refl = (x + 1) / (x - 1)
+        assert (xdbx(p_, x) + xdbx(r_, x)) / (bx(p_, x) + bx(r_, x)) == Fraction(1, 2) * (m * (x ** m + 1) / (x ** m - 1) + d * (x ** d - 1) / (x ** d + 1) - refl)
+        assert (xdbx(p_, x) - xdbx(r_, x)) / (bx(p_, x) - bx(r_, x)) == Fraction(1, 2) * (m * (x ** m - 1) / (x ** m + 1) + d * (x ** d + 1) / (x ** d - 1) - refl)
+        cnt += 1
+    ks = sorted([1, 5, 17, 21, 25, 33, 37, 49, 53], key=lambda k: k % 64)
+    rs = u_coeffs_np(P_np(ks), 120)
+    i0 = next(i for i, r in enumerate(rs) if r % 2)
+    par = {(i0 - i) % 2 for i in range(i0) if rs[i] % PMOD and v2(rs[i] % PMOD) == 1}
+    assert par == {0, 1}
+    print(f"(75)-(78) characteristic-0 pair identities exact; single carries of P below i0 at both parities on the row [{time.time() - t0:.0f} s]")
+
+
 if __name__ == "__main__":
     t0 = time.time()
 
@@ -1619,4 +1664,5 @@ if __name__ == "__main__":
     uniform_claims(t0)
     u_claims(t0)
     onset_claims(t0)
+    pair_identity_claims(t0)
     print("all claims pass.  The prize is not proved.")
