@@ -2021,7 +2021,23 @@ only one quad, `2^β + 2^{d₁}`, and two slots with two levels each fill it exa
   lands lower: `52 = 4 + (8 + 16)·2`.
 - In all 192 tested cases where the face exceeded the true excess, the cap came from closed committees, never from committees that split
   a cherry.
-- `[C]` Cap lemma: `ord σ₅ ≤ ẽ + min(face, diagonal families) ≤ ẽ + W_even − 1`.
+- **Cap lemma, closed part `[P]`, in the basic model** (two perfect cherry trees `C₁, C₂` and one lone point `x`).
+  - *The families.* Every closed committee is `x` plus two cherries. The *face* takes one cherry from each tree. A *diagonal* takes two
+    cherries of one tree crossing at a level `d`.
+  - *Energy costs (exact).* The face's excess is `f = Σ_v Σ_{ℓ∈D_v} g_ℓ`. Here `g_ℓ = 2^ℓ`, except that at the top level `ℓ = t_v`, when `x`
+    sits at depth `t_v − 1`, it is `2^{t_v+1} − 1`. The top diagonal of slot `v` costs
+    `Δ_v = 2^{β_v} − 2^{β_w} + 4(2^{t_v} − 2^κ) + 2(2^{m_v} − 2^{m_w})`. Its excess is `δ_v = Δ_v + 2·Σ_{ℓ∈D_v, ℓ>t_v} 2^ℓ`: the lower digits
+    twice, and no odd-led extra, because inside each half of the tree the only point at a midpoint depth is the other half's cherry,
+    which counts twice.
+  - *Deeper diagonals sit higher:* `δ_v(d) − δ_v(t_v) ≥ 2(2^d − 2^{t_v}) > 0`.
+  - *No cancellation.* With `E` the total odd-led extra, `δ₁ + δ₂ − 2f = 2(2^{t₁} + 2^{t₂} − 4·2^κ − E)`. A comparison of 2-adic valuations
+    shows that the minimum of `f, δ₁, δ₂` is attained by one family, by three, or by two of opposite parity. So it survives.
+  - *The bound.* `min(f, δ₁, δ₂) ≤ W_even − 1`, by cases on which slots are odd-led and on the cherry depths.
+  - *Not proved:*
+    - that committees splitting a cherry sit strictly above this minimum (300 of 300 checked);
+    - the transfer of Theorem 27.12's direction orders to committee ratios (300 of 300);
+    - configurations beyond the basic model.
+  - The top diagonal is plausibly the committee-level form of condensation's near-square term `Δ(J∖z₀)²` (§27.5b); this is not checked.
 
 **What the uniform law would give for lemma (S) `[T]`.**
 - Read as a skeleton bound, the law says `skeleton ≤ (ẽ − e_min) + W_even − 1`. Exhaustive maxima over tree shapes (ticks, ×4):
