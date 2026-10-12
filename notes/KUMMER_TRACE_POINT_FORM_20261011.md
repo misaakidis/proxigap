@@ -4578,6 +4578,29 @@ claim 27).
 - *Open.* The tie lemma (it needs the Lucas-digit form of `G_s η²`), the `τ̃_j` step law for `j ≥ 5`, and the induction to o026qp claim 123.
   The prize is not proved.
 
+**The half-fold root: every even Box sum is a square `Z²` in `F₂((ε^{1/2}))` `[P]` / `[T]` / `[D]`** (harness `experiments/o026qp_no_carry.py`, claims 150–153).
+- `[P]` (150) **The half-fold root.** In characteristic 2, `Σ_X Box = G² + H²/ε = Z_X²` with **`Z_X = G + H·ε^{−1/2}`**. Taking the root reads
+  the sum one fold back (Frobenius). The lead pair of claim 146 is `L = P₁″c² + s₂η² = Z_L²` with
+  `Z_L = Z″Z_c² + Z_S Z_η² = R + ε^{−1/2}(H″C + H_S Θ)`, so `ord_u L = ord_ε Z_L`, carried by the integer-order part `R = G″C + SΘ`.
+  - Claims 146–147 in this language: the even parts `G″G_c²` and `S·G_η²` tie (`1 + 1 = 0`). Then `S·H_η²/ε`, the half-fold part of
+    `Z_η` squared, takes over. At `r = 0`, `Z_η` has its even part at `d` and its half-fold part at `2d − ½`, giving the excess `2d − 1`.
+- `[P]` (151) **The shift identity.** For classes sharing low bits `r`: `G(r) = x^r G₀` and `H(r) = x^r g₀ + x^{−r} ĝ₀`.
+  - `[X]` So `ord H_η = 2d` (claim 146) holds only at `r = 0`; at `r ≠ 0` it can drop to `d + 2^{v₂(r)+1}`.
+  - The lead pair's root nevertheless transforms by units: **`R(r) = x^{−r}Odd₀ + x^r(x^{2r} + D_r²/ε)Tie₀`**, with `D_r = x^r + x^{−r}`,
+    `Odd₀ = (G″₀H_{c0}² + S₀H_{η0}²)/ε`, `Tie₀ = G″₀G_{c0}² + S₀G_{η0}²`, and a unit coefficient on `Tie₀`. The order structure of the
+    `r = 0` case survives. Checked as series identities on 20 shifted configurations.
+- `[T]` (152) *Shift invariance and `m = 5`.*
+  - A common class shift preserves every `σ_m` and `τ_m` order (8 sets in the harness; 320 pairs in scratch, `m = 1..7`) and every top-split
+    excess (359 committee sizes in scratch, excesses `0, 3, 7, 15`).
+  - At `m = 5`, `j = 1` (claim 138), on 12 fold-critical excess cases (`d = 1, 2`): the lead pair `η⁴W_{4,0} + η²W_{4,2}` carries the order,
+    the excess is `2d − 1`, and replacing `η` by its even part `G_η²` moves the order. The half-fold part of `Z_η` is again the carrier.
+- `[D]` (153) *The induction step, stated on `Z`.* At every top node, each inner sum's root `Z_{S_j}` is the tropical term plus fold-vector
+  terms. Its even parts tie only at a fold-critical `e₂` configuration (claim 140), and after such a tie the half-fold part of a single `Z_η`
+  takes over at relative order `2d − 1`. With twins' `τ` mirror (o026qn claims 50–51, excess `d` at a two-way tie), this would give the
+  `(0, 2d − 1)` and `(0, d)` dichotomies.
+  - Left: the general-`(m, j)` form of (150); the `r = 0` ordering facts of (147) by hand; the weighted law (139); the step from the two
+    excess laws to claim 123's increments. o026qr claim 12 remains `[C]`. The prize is not proved.
+
 **The resonance route: the frequency-pulling series `[P]` / `[T]` / `[D]` / `[C]`** (harness `experiments/o026qo_lift_depth.py`, claim 17).
 *Dictionary.* `P(u) = Σ_{j≤8} h_j u^j` is the response function, `u₀ = w₀ − 1` the commensurate driving frequency, `r₁` the natural frequency,
 and `excess = v(u₀ − r₁) − 16` the small divisor. Nothing below uses Liouville, the product formula or norms.

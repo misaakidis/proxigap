@@ -733,7 +733,32 @@ Claims added for (C_lin) (Kummer note section 27.9, continued).
           these move the interleaved profile of claim 123 in opposite slots (sigma's excess raises Delta at even positions, tau's at odd
           ones); whether they always compensate in Delta_(i+2) - Delta_i >= 1 is the open step.  Not proved: (147) in general (r != 0, m >= 5)
           and the mirror statement.  The prize is not proved.
-Runtime: about 2.2 minutes (134 s measured).  The prize is not proved.
+ (150) [P] The half-fold root.  By claim 134's split every even Box sum is a square in F2((eps^(1/2))):
+              sum_X Box = G_X^2 + H_X^2/eps = Z_X^2,   Z_X = G_X + H_X eps^(-1/2)   (G_X = g_X(x), H_X = G_X + g_X(1/x)),
+          and taking the square root is one fold back (Frobenius).  The lead pair of claims 146-147 is L = P1'' c^2 + s2 eta^2 = Z_L^2 with
+              Z_L = Z'' Z_c^2 + Z_S Z_eta^2 = R + eps^(-1/2) (H'' C + H_S Theta),   R = G'' C + S Theta,
+          so ord_u L = ord_eps Z_L, carried by the integer-order part R.  In these terms (146)-(147) say: the even parts G'' G_c^2 and
+          S G_eta^2 of R tie (F2: 1 + 1) and the term S H_eta^2/eps, i.e. the half-fold component of Z_eta squared, takes over; at r = 0
+          ord G_eta = d and ord H_eta = 2d, so Z_eta has its even part at d and its half-fold part at 2d - 1/2, and the excess is 2d - 1.
+ (151) [P] The shift identity (task 1).  For classes sharing low bits r (j = r + j0), G(r) = x^r G0 and H(r) = x^r g0 + x^-r g0hat, so
+          ord H_eta(r) can drop below 2d (to d + 2^(v2(r)+1)) and claim 146's r = 0 count does not transfer to H_eta itself.  But the root
+          of the lead pair transforms exactly as
+              R(r) = x^-r Odd0 + x^r (x^(2r) + D_r^2/eps) Tie0,   D_r = x^r + x^-r,  Odd0 = (G''0 H_c0^2 + S0 H_eta0^2)/eps,  Tie0 = G''0 G_c0^2 + S0 G_eta0^2,
+          with x^r (x^(2r) + D_r^2/eps) a unit (D_r^2/eps has positive order).  So the shift multiplies the carrier Odd0 by the unit x^-r and the
+          tie by a unit: the order structure of the r = 0 lead pair is kept (the guess "a fixed unit and a shifted base point" is right for
+          R, not for H_eta).  Checked as series identities on 20 shifted configurations.
+ (152) [T] Shift invariance and m = 5.  A common class shift preserves every sigma_m and tau_m order (8 sets here; scratch 320 pairs,
+          m = 1..7) and every top-split excess (scratch 359 committee sizes, excess 0, 3, 7, 15).  At m = 5, j = 1 (claim 138) the lead pair
+          eta^4 W_(4,0) + eta^2 W_(4,2) carries the final order at every fold-critical excess (scratch 12 cases, d = 1, 2, excess 2d - 1), and
+          replacing the fold vector eta by its even part G_eta^2 moves the order: the half-fold part of Z_eta carries it, as at m = 3.
+ (153) [D] The induction step on Z, and what is left.  Statement to prove: at every top node, each inner sum's root Z_(S_j) is the sum of
+          the tropical term and fold-vector terms, its even parts tie only at a fold-critical e2 configuration (claim 140), and after such a
+          tie the half-fold part of one Z_eta takes over at relative order 2d - 1; with the tau mirror (o026qn claims 50-51: excess d at a
+          two-way tie) this would give the sigma-excess (0, 2d - 1) and tau-excess (0, d) laws.  Left: the general-(m, j) form of (150), the
+          r = 0 ordering facts of (147) by hand (that Tie0 is at least 2 deeper and G'' H_c^2/eps deeper than S H_eta^2/eps), the
+          weighted law (139), and the step from these excess laws to claim 123's increments.  o026qr claim 12 remains [C].
+          The prize is not proved.
+Runtime: about 2.2 minutes (133 s measured).  The prize is not proved.
 """
 import collections
 import itertools
@@ -3552,6 +3577,63 @@ def tie_anatomy_claims(t0):
     print(f"(146)-(149) m = 3 excess anatomy: lead pair P1''c^2 + s2 eta^2 carries the order; in root form the final term is "
           f"S H_eta^2/eps, ord H_eta = 2d = 2 ord G_eta, excess 2d - 1 ({dict(tab)}) [{time.time() - t0:.0f} s]")
 
+
+# ---- claims (150)-(153): the half-fold root Z, the shift identity, and m = 5 ----
+def zfold_claims(t0):
+    rnd = random.Random(150)
+    eps = lmk(2)
+    epsi = linv(eps)
+    x1 = lmk(3)
+    xi = linv(x1)
+    def xp(k):
+        b, r_ = (x1 if k >= 0 else xi), lmk(1)
+        for _ in range(abs(k)):
+            r_ = lmul(r_, b)
+        return r_
+    def gh(J):
+        G = Gh = (None, 0)
+        for j in J:
+            G, Gh = ladd(G, xp(j)), ladd(Gh, xp(-j))
+        return G, Gh
+    sq = lambda a: lmul(a, a)
+    # (151) the shift identity for the lead pair's root: R(r) = x^-r Odd0 + x^r (x^(2r) + D_r^2/eps) Tie0
+    checked = 0
+    for _ in range(20):
+        sh = rnd.choice([1, 2])
+        r = rnd.randrange(1, 1 << sh)
+        J0 = [j << sh for j in rnd.sample(range(16), 7)]
+        A0, B0_, B1_, c0 = J0[:3], J0[3:5], J0[5:7], None
+        parts = {}
+        for tag, shift in (("0", 0), ("r", r)):
+            def GH2(J):
+                g, gh_ = gh([j + shift for j in J])
+                return g, ladd(g, gh_)
+            G1, H1 = GH2(B0_)
+            G2, H2 = GH2(B1_)
+            Gc, Hc = GH2([B0_[0], B1_[0]])
+            Ge, He = GH2(A0 + [B0_[0]])
+            S = ladd(G1, G2)
+            tie = ladd(lmul(G2, sq(Gc)), lmul(S, sq(Ge)))
+            odd = lmul(ladd(lmul(G2, sq(Hc)), lmul(S, sq(He))), epsi)
+            parts[tag] = (tie, odd, ladd(tie, odd))
+        Dr = ladd(xp(r), xp(-r))
+        pred = ladd(lmul(xp(-r), parts["0"][1]), lmul(lmul(xp(r), ladd(xp(2 * r), lmul(sq(Dr), epsi))), parts["0"][0]))
+        Rr = parts["r"][2]
+        assert ladd(Rr, pred)[1] == 0 or ladd(Rr, pred)[0] > max(Rr[0], 0) + 300, (J0, r)
+        checked += 1
+    # (152) common class shifts keep every sigma_m and tau_m order (claim 123's profiles)
+    same = 0
+    for _ in range(8):
+        sh = rnd.choice([1, 2, 3])
+        r = rnd.randrange(1, 1 << sh)
+        J0 = [j << sh for j in rnd.sample(range(16), 7)]
+        s0, t0_ = committee_profiles([1 + 4 * j for j in J0])
+        s1, t1 = committee_profiles([1 + 4 * (j + r) for j in J0])
+        assert s0 == s1 and t0_ == t1
+        same += 1
+    print(f"(150)-(153) half-fold root: lead pair L = (Z'' Z_c^2 + Z_S Z_eta^2)^2; shift identity R(r) = x^-r Odd0 + unit Tie0 "
+          f"({checked} sets); sigma/tau profiles shift-invariant ({same} sets) [{time.time() - t0:.0f} s]")
+
 if __name__ == "__main__":
     t0 = time.time()
 
@@ -3670,4 +3752,5 @@ if __name__ == "__main__":
     weighted_law_claims(t0)
     even_part_claims(t0)
     tie_anatomy_claims(t0)
+    zfold_claims(t0)
     print("all claims pass.  The prize is not proved.")
