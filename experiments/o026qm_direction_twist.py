@@ -123,7 +123,31 @@ Claims (each asserted below with counts; seed 5).
         so the slot is inert and its odd minimum is the cap.  The whole process ends no later than any slot's own resolution (no tie across
         slots, path families never tie), so a two-cascade path family P = 2^(d+2) + A0 + A1 > min(2A0 + 2, 2A1 + 2) >= V never reaches the
         running minimum.  [T] 480 caps (134 with T* < cap), 93 two-cascade path families; scratch 204,355 + 219,171 runs.
-Runtime: about 100 seconds.  The prize is not proved.
+  (19) The e~-form of the uniform law (note section 27.5f): ord sigma_5 <= e~ + W_even - 1 whenever the least family is attained an odd
+      number of times.  With e~ = e_C this is o026qj (21), (25).  With e~ < e_C the protector pays.  Take an e~-minimiser B with one
+      half-open point u (o026qj (26a)); u' is its partner, beta its cherry depth, N_g (level g) the node where u meets its nearest point,
+      K the full cherry there (depth kappa), Q = K + {u, u'} the quad.
+  (19a) [P] B = K + u + x + y with x, y lone.  (26a) puts u's nearest points in one full cherry K.  If the other two points were a cherry X,
+        any lone point z (N is odd) would put one of K + X + z, Q + z, U + X + z at or below e~(B).  z off N_g or on u's side fails
+        K + X + z; z on K's side fails U + X + z or Q + z, by its place against the node of K and X; X off N_g needs 2^xi < 3.2^g and
+        c(z, X) >= 2^beta >= 2^(g+1) together, which is impossible since c(z, X) < 2^xi.
+  (19b) [P] Geometry.  e(Q + x) - e~ = 3.2^g + 2^h_x - 3.2^h_y - c(x, y) > 0 and the same with x, y swapped put x and y off N_g, at
+        depths h_x, h_y < g.  For a third lone point z (s is odd and >= 2, so s >= 3), K + x + y + z and U + x + y + z above e~ put z off
+        N_g and give c(z, x) + c(z, y) > 2^max(kappa, beta).  Two lone points that close have a cherry strictly inside their ball: the
+        protector, of depth pi > max(kappa, beta).
+  (19c) [P] The bound.  The one-lone family F_x = F(N_g, class of K, class of U) at x has value e(Q + x) + w_K + w_U (Theorem 27.16.2).
+        The odd-led bit h_x + 1 <= g lies above the sides' top splits, so w_K, w_U are Lucas weights with bits in [g+1, kappa) and
+        [g+1, beta).  Then m* - e~ <= F_x - e~ <= (3.2^g + 2^(g-1) - 4) + (2^kappa - 2^(g+1)) + (2^beta - 2^(g+1))
+        = 2^kappa + 2^beta - 2^(g-1) - 4 <= 2^pi - 2^(g-1) - 4 <= W_even - 5.  The protector's chord is an even set of weight 2^pi.
+        [T] the same in local form: 40 five-sets on random sets of 7 to 13 points, each below every closed set inside B + u' + the lone
+        points.
+  (19d) [P] The gap e_C - e~ <= min e(Q + x) - e~ < 3.2^g < 2^pi.  The quad alone does not pay.  In named set
+        H2 = {0,1,3,4,8,20,35,99,227} the gap is 8 = w(Q), while W_even = 2^pi = 128 comes from the protector {99, 227}.
+  (19e) [P] Consequence: for every trie of cherries with any odd number of lone points and an odd least count,
+        e~ <= e_C <= ord sigma_5 = m* <= e~ + W_even - 1.  [T] census of the 29182 nine-point trees with depths <= 6: 15 sub-floor shapes,
+        120 minimisers, gaps 2..6, slack >= 29, exact ord sigma_5.  Scratch: the 107964 trees with depths <= 7 (87 shapes, 696
+        minimisers, gaps 2..14) and the 30127 eleven-point trees with depths <= 5 (10 shapes, 80 minimisers).
+Runtime: about 140 seconds.  The prize is not proved.
 """
 import os, sys, random, itertools, collections
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -973,6 +997,148 @@ def part18(rnd):
                   v == (1 << (d + 2)) + A0 + A1 and v > min(2 * A0 + 2, 2 * A1 + 2) >= V, (ch, x, k))
     check("(18a) sample: caps of both kinds and two-cascade path families", ncap >= 300 and cases["T* < cap"] >= 50 and n2c >= 50, (ncap, dict(cases), n2c))
 part18(random.Random(18))
+
+# ---------------- (19) the e~-form of the uniform law: the protector pays (note section 27.5f) ----------------
+def _shapes19(n):
+    if n == 1: return [None]
+    out = []
+    for k_ in range(1, n // 2 + 1):
+        for a in _shapes19(k_):
+            for b in _shapes19(n - k_):
+                if k_ == n - k_ and repr(a) > repr(b): continue
+                out.append((a, b))
+    return out
+def _trees19(shape, d, Dmax):
+    """integer realisations of depth-labelled binary trees: a node of depth d splits on bit d, its children sit deeper"""
+    if shape is None:
+        yield [0]; return
+    a, b = shape
+    for da in ([None] if a is None else range(d + 1, Dmax + 1)):
+        for A_ in _trees19(a, da, Dmax):
+            for db in ([None] if b is None else range(d + 1, Dmax + 1)):
+                for B_ in _trees19(b, db, Dmax):
+                    yield sorted(A_ + [p + (1 << d) for p in B_])
+def _floors19(np, J, S, PA, PB):
+    """(e~, e_C, the e~-minimisers): e~ = min_B e(B) + sum_(half-open u) (2^b - gamma_u), gamma_u = u's nearest chord in B"""
+    n = len(J); C_ = np.array([[(1 << _v2(a - b)) if a != b else 0 for b in J] for a in J], dtype=np.int64)
+    part = np.full(n, -1, dtype=np.int64)
+    for p, q in _cherries13(J): part[J.index(p)] = J.index(q); part[J.index(q)] = J.index(p)
+    E_ = C_[S[:, PA], S[:, PB]].sum(1)
+    P_ = part[S]; inrow = (S[:, :, None] == P_[:, None, :]).any(1)
+    half = (P_ >= 0) & ~inrow
+    gam = C_[S[:, :, None], S[:, None, :]].max(2)
+    tilde = E_ + np.where(half, C_[S, np.maximum(P_, 0)] - gam, 0).sum(1)
+    et = int(tilde.min()); eC = int(E_[~half.any(1)].min())
+    return et, eC, [tuple(J[i] for i in S[r]) for r in np.nonzero(tilde == et)[0]]
+def _lucas19(E_):
+    m0 = min(E_); E_ = [e - m0 for e in E_]; d = 0
+    while sum(1 for e in E_ if (e & d) == d) % 2 == 0: d += 1
+    return d
+def _proof19(F, J, B, part, X, We):
+    """the steps of the proof for a 5-set B with one half-open point u and e~(B) below every closed set the proof compares it with;
+    returns the bound m* - e~(B) is checked against"""
+    ch_ = lambda a, b: 1 << _v2(a - b)
+    u = [p for p in B if p in part and part[p] not in B][0]; up = part[u]; beta = _v2(u - up)
+    gam = max(ch_(u, w) for w in B if w != u); g = gam.bit_length() - 1; et = _energy13(B) + (1 << beta) - gam
+    near = [w for w in B if w != u and ch_(u, w) == gam]
+    check("(19a) [P] u's nearest points in B are exactly one full cherry K (nearest-lone closing, (26a))",
+          len(near) == 2 and part.get(near[0]) == near[1], (J, B))
+    K = near; kap = _v2(K[0] - K[1]); x, y = [p for p in B if p not in (u, K[0], K[1])]
+    check("(19a) [P] the other two points are lone: the cherry case K + X + u is never below K + X + z, Q + z, U + X + z", x in X and y in X, (J, B))
+    Q = [K[0], K[1], u, up]; hx, hy = _v2(x - u), _v2(y - u)
+    check("(19b) [P] x, y hang off the quad's path above N_g (else Q + x or Q + y is below e~(B))", hx < g and hy < g, (J, B))
+    for xx, yy, h1, h2 in ((x, y, hx, hy), (y, x, hy, hx)):
+        check("(19b) [P] e(Q + x) - e~(B) = 3.2^g + 2^h_x - 3.2^h_y - c(x,y) <= 3.2^g + 2^(g-1) - 4",
+              _energy13(Q + [xx]) - et == 3 * gam + (1 << h1) - 3 * (1 << h2) - ch_(xx, yy) <= 3 * gam + gam // 2 - 4)
+    zs = [z for z in X if z not in (x, y)]
+    check("(19b) [P] a third lone point z exists (s odd, s >= 2)", len(zs) >= 1)
+    for z in zs:
+        check("(19b) [P] e(K+x+y+z), e(U+x+y+z) - e~(B) = 2c(z,K or U) + c(z,x) + c(z,y) - (2^(beta or kappa) + 2^g + 2^h_x + 2^h_y)",
+              _energy13(K + [x, y, z]) - et == 2 * ch_(z, K[0]) + ch_(z, x) + ch_(z, y) - (1 << beta) - gam - (1 << hx) - (1 << hy)
+              and _energy13([u, up, x, y, z]) - et == 2 * ch_(z, u) + ch_(z, x) + ch_(z, y) - (1 << kap) - gam - (1 << hx) - (1 << hy))
+        check("(19b) [P] every other lone point z hangs off above N_g too", _v2(z - u) < g, (J, B, z))
+    bm = max(kap, beta); close = [(z, xx) for z in zs for xx in (x, y) if _v2(z - xx) >= bm]
+    check("(19b) [P] every other lone z lies within the quad's depth of x or y: c(z, x) + c(z, y) > 2^max(kappa, beta)",
+          all(ch_(z, x) + ch_(z, y) > (1 << bm) for z in zs) and len(close) >= 1, (J, B))
+    z, xx = close[0]; j = _v2(z - xx)
+    pi = max(_v2(p - q) for p, q in _cherries13(J) if _v2(p - xx) >= j and _v2(q - xx) >= j)
+    check("(19b) [P] the protector: a cherry strictly inside the ball of x', z, depth pi > max(kappa, beta)", pi > bm, (J, B))
+    for xx in (x, y):
+        SK = [p for p in J if _v2(p - u) == g]; SU = [p for p in J if p == u or _v2(p - u) > g]
+        BK = [p for p, q in _cherries13(J) if _v2(p - q) == kap and p in SK]; BU = [p for p, q in _cherries13(J) if _v2(p - q) == beta and p in SU]
+        wK, wU = _lucas19([p & ~(1 << kap) for p in BK]), _lucas19([p & ~(1 << beta) for p in BU])
+        fx = [f for f in F if f[0] == 1 and f[1][0][0] == xx and any(sorted(C_) == sorted(Q + [xx]) for C_ in f[1])]
+        check("(19c) [P] F_x = F(N_g, class of K, class of U) at x has value e(Q + x) + w_K + w_U (Theorem 27.16.2, no odd-led bit)",
+              len(fx) == 1 and fx[0][2] == _energy13(Q + [xx]) + wK + wU, (J, B, xx))
+        check("(19c) [P] digit lemma: w_K, w_U are multiples of 2^(g+1) below 2^kappa, 2^beta",
+              all(w % (2 * gam) == 0 and w <= (1 << b_) - 2 * gam for w, b_ in ((wK, kap), (wU, beta))))
+        check("(19c) [P] F_x - e~(B) <= 2^kappa + 2^beta - 2^(g-1) - 4 <= 2^pi - 2^(g-1) - 4 <= W_even - 5",
+              fx[0][2] - et <= (1 << kap) + (1 << beta) - gam // 2 - 4 <= (1 << pi) - gam // 2 - 4 <= We - 5, (J, B, xx))
+    return et, g, min(_energy13(Q + [x]), _energy13(Q + [y])) - et, _lucas19(Q), pi
+def part19(rnd):
+    import numpy as np
+    import o026qj_two_tree_cap as QJ
+    S = np.array(list(itertools.combinations(range(9), 5)), dtype=np.int64)
+    PA = np.array([a for a, b in itertools.combinations(range(5), 2)]); PB = np.array([b for a, b in itertools.combinations(range(5), 2)])
+    def setup(J):
+        chs = _cherries13(J); part = {}
+        for p, q in chs: part[p] = q; part[q] = p
+        X = [p for p in J if p not in part]
+        F = [(k, comms, val) for k, comms, val, u_, cut in _fam16(QJ, chs, X)]
+        return chs, part, X, F, _Weven13(J)
+    # census: all nine-point depth-labelled trees with depths <= 6
+    ntree = 0; sub = []; nmin = 0; gaps = []; slack = []; nodd = 0
+    for sh in _shapes19(9):
+        for J in _trees19(sh, 0, 6):
+            ntree += 1; et, eC, mins = _floors19(np, J, S, PA, PB)
+            if et == eC: continue
+            chs, part, X, F, We = setup(J); ms = min(f[2] for f in F); cnt = sum(1 for f in F if f[2] == ms)
+            sub.append(J)
+            for B in mins:
+                nho = sum(1 for p in B if p in part and part[p] not in B)
+                check("(19a) [P] census: every e~-minimiser has exactly one half-open point (pair closing, (26a))", nho == 1, (J, B))
+                et_, g, gq, wQ, pi = _proof19(F, J, B, part, X, We); nmin += 1
+                check("(19d) [P] the gap e_C - e~ <= min e(Q + x) - e~ < 3.2^g < 2^(g+2) <= 2^pi", eC - et <= gq < 3 * (1 << g) and (4 << g) <= (1 << pi))
+            check("(19d) [P] e~ < e_C gives m* <= e~ + W_even - 5", ms <= et + We - 5, J)
+            gaps.append(eC - et); slack.append(et + We - 1 - ms)
+            o5 = _tord16(itertools.combinations(J, 5), 1)
+            if cnt % 2:
+                nodd += 1
+                check("(19e) [P] odd least count: e~ <= e_C <= ord sigma_5 = m* <= e~ + W_even - 1 (the e~-form of the uniform law)",
+                      et <= eC <= o5 == ms <= et + We - 1, J)
+            else: COUNT["(19e) [T] even least count (outside the theorem): ord sigma_5 <= e~ + W_even - 1 still"] += int(o5 <= et + We - 1)
+    check("(19) census: 29182 nine-point trees with depths <= 6, 15 sub-floor shapes, 120 minimisers, gaps 2..6, e~-form slack >= 29, 14 odd counts",
+          (ntree, len(sub), nmin, min(gaps), max(gaps), min(slack), nodd) == (29182, 15, 120, 2, 6, 29, 14),
+          (ntree, len(sub), nmin, min(gaps), max(gaps), min(slack), nodd))
+    # the local form on random sets: B with one half-open point and e~(B) below every closed set inside B + u' + lone points
+    nloc = 0; Ns = collections.Counter()
+    while nloc < 36:
+        N = rnd.choice([7, 9, 11, 13]); J = sorted(rnd.sample(range(1 << rnd.choice([6, 7])), N))
+        chs = _cherries13(J); part = {}
+        for p, q in chs: part[p] = q; part[q] = p
+        X = [p for p in J if p not in part]; F = We = None
+        for B in itertools.combinations(J, 5):
+            ho = [p for p in B if p in part and part[p] not in B]
+            if len(ho) != 1: continue
+            u = ho[0]; et = _energy13(B) + (1 << _v2(u - part[u])) - max(1 << _v2(u - w) for w in B if w != u)
+            L_ = sorted(set(B) | {part[u]} | set(X))
+            if any(_energy13(C_) <= et for C_ in itertools.combinations(L_, 5) if not any(p in part and part[p] not in C_ for p in C_)): continue
+            if F is None:
+                F = [(k, comms, val) for k, comms, val, u_, cut in _fam16(QJ, chs, X)]; We = _Weven13(J)
+            _proof19(F, J, B, part, X, We); nloc += 1; Ns[N] += 1
+            check("(19c) [P] local form: m* <= e~(B) + W_even - 5", min(f[2] for f in F) <= et + We - 5, (J, B))
+    check("(19) sample: locally sub-floor 5-sets on random sets of 7 to 13 points", nloc >= 36 and len(Ns) >= 2, dict(Ns))
+    # named sets: H (the first sub-floor set) and H2 (the quad alone does not pay; the protector does)
+    for J, want in (([0, 1, 2, 3, 4, 6, 9, 17, 33], (18, 20, 20, 20, 3, 32)), ([0, 1, 3, 4, 8, 20, 35, 99, 227], (36, 44, 44, 44, 3, 128))):
+        et, eC, mins = _floors19(np, J, S, PA, PB); chs, part, X, F, We = setup(J); ms = min(f[2] for f in F)
+        for B in mins: _proof19(F, J, B, part, X, We)
+        got = (et, eC, _tord16(itertools.combinations(J, 5), 1), ms, sum(1 for f in F if f[2] == ms), We)
+        check("(19e) named sets H, H2: e~ < e_C = ord sigma_5 = m* (three least families) <= e~ + W_even - 1", got == want and got[2] <= et + We - 1, got)
+    J = [0, 1, 3, 4, 8, 20, 35, 99, 227]; et, eC, mins = _floors19(np, J, S, PA, PB); chs, part, X, F, We = setup(J)
+    r = _proof19(F, J, (0, 1, 3, 4, 8), part, X, We)
+    check("(19d) named set H2: gap e_C - e~ = 8 = w(quad {0,8,4,20}) > w(Q) - 1, so the quad alone does not pay; the protector {99,227} "
+          "(pi = 7, in the ball of the lone points 3, 35) gives 2^pi = 128 = W_even", eC - et == 8 and r[3] == 8 and r[4] == 7 and We == 128, r)
+part19(random.Random(19))
 
 for k in sorted(COUNT): print("%5d  %s" % (COUNT[k], k))
 print("all claims asserted.  The prize is not proved.")

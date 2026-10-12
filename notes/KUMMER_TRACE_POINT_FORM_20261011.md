@@ -2419,8 +2419,52 @@ checks). The inside cases are closed directly by the case table.
 - *Census `[T]`.* `H` is the only nine-point shape with depths `≤ 5`. Among the 107,964 nine-point trees with depths `≤ 7` there are 87
   sub-floor shapes, all with three cherries and three lone points. Their gaps `e_C − ẽ` run from 2 to 14, and the `ẽ`-form's slack is `≥ 29`
   throughout.
-- *Status.* The proved law is the `e_C` form. The `ẽ`-form `ord σ₅ ≤ ẽ + W_even − 1` remains `[C]`. (The sampled remark "`ẽ = e_C` on every shape
+- *Status.* The proved law was first the `e_C` form, and the `ẽ`-form `ord σ₅ ≤ ẽ + W_even − 1` was `[C]`. It is now `[P]` for odd least counts
+  (Theorem 27.21, next block). (The sampled remark "`ẽ = e_C` on every shape
   checked" in the recomputed (S) table missed `H`, which needs depth 5. The table's maxima for `e_C` are exhaustive and unaffected.)
+
+**The `ẽ`-form of the uniform law `[P]`** (harness `experiments/o026qm_direction_twist.py`, claim 19). This settles the `[C]` in the status line of
+the block above for odd least counts.
+
+*Picture.*
+- A half-open point `u` pays its own cherry chord `2^β` and gets back its nearest chord `2^g`. To get below every closed committee, the
+  `ẽ`-minimiser spends that refund on a quad: `u` next to a full cherry `K` at the node `N_g`, plus two lone points `x, y` hanging off the quad's
+  path above `N_g`.
+- Every closed committee that swaps `u` for a third lone point `z` must cost more. That forces `z` to within the quad's depth of `x` or `y`.
+- Two lone points that close cannot form a cherry. So a cherry sits strictly inside their ball: the protector, deeper than both cherries of the
+  quad.
+- In binary digits, the one-lone family over the quad overshoots `ẽ` by the gap (less than three quad chords) plus two class weights, whose bits
+  lie in `[g+1, κ)` and `[g+1, β)`. That is less than `2^κ + 2^β ≤ 2^π`, and the protector's chord alone is an even set of weight `2^π`. **The
+  protector pays.**
+
+*Setting.* `B` is an `ẽ`-minimiser with a single half-open point `u`. `u′` is the partner of `u`, and `β` is the depth of their cherry. `N_g` is the
+node where `u` meets its nearest point in `B`, `K` is the full cherry there (depth `κ`), and `Q = K ∪ {u, u′}`. So `ẽ = e(B) + 2^β − 2^g`.
+
+*Statements `[P]`.*
+1. *Shape.* `B = K + u + x + y`, with `x` and `y` lone. A cherry in place of `x, y` never lies below the closed floor.
+2. *Geometry.*
+   - `x`, `y` and every other lone point hang off the path above `N_g`.
+   - Every other lone point `z` has `c(z,x) + c(z,y) > 2^{max(κ,β)}`.
+   - Hence there is a protector cherry of depth `π > max(κ, β)` inside the ball of `z` and its nearer point.
+3. *Bound.* `m* − ẽ ≤ F_x − ẽ ≤ 2^κ + 2^β − 2^{g−1} − 4 ≤ 2^π − 2^{g−1} − 4 ≤ W_even − 5`. Here `F_x` is the refined one-lone family over the quad at
+   `x`, and `W_even ≥ 2^π` because the protector is an even set.
+4. *Gap.* `e_C − ẽ < 3·2^g < 2^π`. The quad alone does not pay for the gap `[X]`: in `H₂ = {0,1,3,4,8,20,35,99,227}` the gap is 8, which equals
+   the quad's weight.
+5. **Theorem 27.21.** For every trie of cherries with any odd number of lone points, if the least family is attained an odd number of times,
+   then
+   > `ẽ ≤ e_C ≤ ord σ₅ = m* ≤ ẽ + W_even − 1`.
+
+   This is the uniform law in its originally conjectured form. When `ẽ < e_C` it holds with slack at least `3 + 2^{g−1}`.
+
+*Proof sketch.*
+- Shape: compare `B` with the three closed committees `K+X+z`, `Q+z` and `U+X+z`. Every placement of a cherry `X` makes one of them cheaper.
+- Geometry: the excesses of `Q+x` and `K/U + x + y + z` over `ẽ` push the lone points off `N_g` and close together.
+- Bound: `F_x = e(Q + x) + w_K + w_U` (Theorem 27.16). There is no odd-led bit, because `x` hangs off above `N_g`. The digit lemma then puts the
+  bits of the class weights in `[g+1, κ)` and `[g+1, β)`.
+- Theorem: if `ẽ = e_C`, use the `e_C`-form; otherwise use statement 3. With an odd least count, `ord σ₅ = m*`, and `ord σ₅ ≥ e_C` by Theorem 24.3. ∎
+
+*Checks `[T]`.* All 29,182 nine-point trees with depths `≤ 6` (in the harness), and all 107,964 with depths `≤ 7` (87 sub-floor shapes, 696
+minimisers). All 30,127 eleven-point trees with depths `≤ 5`.
 
 **Even ties with several lone points `[P]` / `[T]`** (claim 27).
 - *Mirror classes `[P]`.* A class set on `x₂`'s branch at depth `h` and its translate across `K*`'s ball (by `d`, with `v₂ d = κ`) have mirrored
@@ -3133,8 +3177,8 @@ pattern. What it still needs:
    absorbed cap.
    With several lone points (any odd number): the family formulas, the uniform bound and G2 are all `[P]` (§27.5f, claims 20–25). So
    `ord σ₅ = m* ≤ e_C + W_even − 1` whenever the least family is attained an odd number of times. Even ties with several lone points are
-   partly done: the mirror depth is `[P]` for one cherry, and the other move laws are `[T]`. The cherry-floor form (with `ẽ`) is `[C]`, because
-   `ẽ < e_C` first happens at `N = 9`. Beyond one lone point
+   partly done: the mirror depth is `[P]` for one cherry, and the other move laws are `[T]`. The cherry-floor form (with `ẽ`) is also `[P]` for
+   odd least counts (Theorem 27.21), although `ẽ < e_C` first happens at `N = 9`: a protector cherry pays for the gap. Beyond one lone point
    it is open, and committee types with three lone points can sit below the minimum individually.
 6. **The dilation law for `σ₅` at `N ≥ 9`.** `[T]` It holds on 168 sets with `N = 9, 11, 13` and has no counterexample. The facet case is
    Theorem 27.11. By the square law, the parity rule R(k) and the bit-0 lemma (§27.5e), it reduces to a single input, a clean
@@ -3245,9 +3289,8 @@ carries chain into a tournament. Doubling the configuration doubles every weight
   claim 18a), given the split part at the tie (`[T]`, §4); `[T]` with even ties and several lone points (2,194 tries).
 
 **7. What stands between this and the prize.**
-1. **ẽ against e_C.** The law was conjectured with the cherry floor ẽ ≤ e_C (Theorem 24.2) and is proved with e_C. `[P]` ẽ = e_C for
-   N ≤ 7; `[P]` ẽ < e_C first at N = 9 (o026qj (26c), set H, e_C − ẽ = 2). `[C]` The ẽ-form of the law. `[T]` It holds on all 87
-   sub-floor nine-point shapes with depths ≤ 7, with slack ≥ 29.
+1. **ẽ against e_C.** `[P]` ẽ = e_C for N ≤ 7. `[P]` ẽ < e_C first happens at N = 9 (set H). `[P]` The ẽ-form of the law nevertheless holds
+   for odd least counts (Theorem 27.21): a protector cherry pays for the gap.
 2. **The ticks the law gives.**
    - `[T]` Read as a skeleton bound, (e_C − e_min) + W_even − 1 has maximum 2n − 36 ticks at levels 64 and 128, exhaustive over tree
      shapes. That is 20 below the excess target 2n − 16.
@@ -3308,6 +3351,8 @@ carries chain into a tournament. Doubling the configuration doubles every weight
 - *New `[P]` (§27.5g):* a Lucas formula for the geometric minor at every `K`, and Theorem 27.17: with one lone point, `σ₅` dilates whenever the
   least family is attained an odd number of times and split committees lie above it, because `value(2F) = 2·value(F) + u(F)`. *New `[X]`:*
   (Γ-par), and the power-of-2 form of the escaped zero pair.
+- *New `[P]` (§27.5f):* Theorem 27.21. The uniform law in its original `ẽ`-form, `ord σ₅ ≤ ẽ + W_even − 1`, holds for every odd `N` whenever the
+  least family is attained an odd number of times; a protector cherry pays for the gap between the cherry floor and the closed floor.
 - *New `[P]` (§27.5g):* Theorem 27.19. `σ₅` dilates for every odd `N` and every trie whenever the least family is attained an odd number of
   times: family values double exactly, except for one extra unit per genuine odd-led weight, and a least family has at most one of those.
 - *New `[P]` (§27.5h):* the Box side is a Lucas word (the Dickson injection form), only even twist counts set the order, and Galois acts on the
