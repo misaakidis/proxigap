@@ -3787,6 +3787,26 @@ claim 27).
   certificate's partial is 16 shallower (164 against 180); tier 108 decides with `d = 4`. Both decisive gaps (28, 4) are `≡ 4 mod 8`.
 - *Open:* mapping the deciding tier groups onto the family and tournament theory of §27.5f; the half-byte residues. The prize is not proved.
 
+**The deciding tier group is a cherry swap: the pair law `[P]` / `[T]` / `[X]` / `[D]` / `[C]`** (harness `experiments/o026qn_bridge_excess.py`, claim 29).
+- `[P]` *Frobenius* (29a): `Y_k = x^{−(k−1)/2}(1 + x^k) = (1 + x)y_k` satisfies `Y_k² = x·η_k` in characteristic 2, so `Vand(η_S) = x^{−10}Vand(Y_S)²`,
+  `S mod 2 = x^{−10}(1 + x)^{20}σ₅(y)²` and `ord S = 20 + 4·ord_T σ₅` (asserted exactly, committee by committee and for the sum, on three sets).
+- `[T]` *σ₅ side* (29b): the even least committee tier is resolved inside one family, a cherry swap `U + Q₁ ↔ U + Q₂`: named set, least family unique
+  (`m* = 33`, next 40), `U = (2, 17, 25)`, swap `(0, 24) ↔ (4, 12)`, `λ = 2`, code weight 7; `d = 4` set, `m* = 25` (next 28), `U = (19, 37, 49)`, swap
+  `(2, 10) ↔ (8, 48)`, `λ = 1`, code weight 3. Cross differences between the two cherries all have `v₂ = λ`; the code weight is `2^{λ+1} − 1`. The genuine
+  two-way ties at `m*` are the same object (three lone points, 3 of 150 random seven-point sets).
+- `[P]` *Reflected chords under a double move* (29c): with `Vand(η_S) = a_S·s_S`, `a_S = Vand(x^k)`, `s_S = Π(1 + x^{−(k_a+k_b)})`, moving a cherry by steps of
+  `v₂ = L = λ + 2 < v₂(q − q′)` with `|U| = 3` changes `s_S` by exactly `2^{L+1} − 4` ticks (first-order terms cancel to `≥ 2^{L+1} − 2`; the cross term has
+  order `2^{L+1} − 4` with coefficient 1 and three `u`'s leave it standing), i.e. `2^{λ+1} − 1` in `T`-units (124 of 124 in scratch, 6 in the harness).
+- `[T]` *Pair law* (29d): s-pair depth `min(δ_a, δ_s)`, w-pair depth `min(δ_a, δ_r)` (deeper when `δ_a = δ_r`), `r_S = R5(S)/Π_S η_k²`; `δ_r ≥ 2^{L+1} = δ_s + 4` on
+  every swap seen (both sets, 14 odd-weight sets, 50 deciding pairs at `N = 7, 9`, 124 double moves). So `d_pair = 0` when the Vandermonde resolves
+  first, and `d_pair = min(δ_a, δ_r) − δ_s ≥ 4` when the reflected chords resolve first (named: 32, 28, 32, `d_pair` 28, the pair cancelling on to 56, `d = 36`;
+  `d = 4` set: 16, 12, 32, 4; tie set `(5,9,149,165,173,221,253)`: 16, 12, 16, 12).
+- `[X]` (29e) "`d` = the depth by which the `ν_S` agree beyond the resolution point": they agree exactly down to the resolution depth, never beyond.
+- `[D]` (29f) `d ≡ 4·ord_T σ₅ mod 8` (claim 8b with the Frobenius form); with one least family `d ≡ 4 mod 8` exactly when the s-pair stops at the
+  reflected-chord depth (94 sets). `[T]` Limits: at `N = 9`, `d − d_pair ∈ {−16, 0, 8}`, and 2 of 12 deciding pairs are single-point moves (`|U| = 4`).
+- `[C]` *Open:* `δ_r ≥ 2^{L+1}` (the pair form of R2; `R5` has `m`-adic order only 13 at the all-ones point, so its order 20 is 2-adic and no local Taylor
+  argument reaches it); the cancellation after the pair. The prize is not proved.
+
 **The resonance route: the frequency-pulling series `[P]` / `[T]` / `[D]` / `[C]`** (harness `experiments/o026qo_lift_depth.py`, claim 17).
 *Dictionary.* `P(u) = Σ_{j≤8} h_j u^j` is the response function, `u₀ = w₀ − 1` the commensurate driving frequency, `r₁` the natural frequency,
 and `excess = v(u₀ − r₁) − 16` the small divisor. Nothing below uses Liouville, the product formula or norms.
@@ -4169,6 +4189,21 @@ polynomial `B_J` lists every level where the folded configuration vanishes exact
   Kronecker / Mahler measure give nothing (cyclotomic factors have measure 1). *Census:* `c128all` about a fifth done, no zero certificate. The
   prize is not proved.
 
+**Doubly cancelling kinks as an avoided crossing `[T]` / `[X]` / `[D]`** (harness `experiments/o026qo_lift_depth.py`, claim 38). *Physics reading:* two
+residual modes at the same frequency (the half turn) are in antiphase at the first digit in characteristic 2; the non-crossing rule says modes with
+equal symmetry labels do not cross without protection, and the antipodal-pair law (claim 37) is the protected case.
+- `[T]` *Labels.* `R₁` (kink pair's residual) and `R₂` (offset-`n/2` group's sum) have no exact `σ, τ, κ` eigenvalues and identical approximate labels on
+  lifts 172, 444, 0 (relative depths: `R − σR` 124, `R + σR` 64, `R − τR` 190, `R − κR` 4). No label separates them; the eighth-turn `±i` channels were
+  not labelled.
+- `[T]` / `[X]` *Splitting.* `R₁ + R₂` lands 64 above the tie (172, 444) and 80 (lift 0). The problem is a sum of residuals, not a matrix: no Schur complement,
+  no "coupling²/gap" formula. What mediates is the half-turn partner structure: at layer 2 a residual at offset `o` comes from an odd group at `o` or from a
+  cancelling pair at `o − n/2`; count(`o`) = [odd group at `o`] + #(cancelling pairs at `o − n/2` with odd height step), and a crossing needs every count
+  even (a perfect partner matching). Lift 0: every odd group at `o ∈ {32, 40, 44, 52}` is matched at `o − 32`; lifts 172, 444: an unpartnered odd residual
+  at 40, 48 decides.
+- `[D]` A factor `x^{n/2} + 1` produces exactly such a matching (each cofactor term gives `(j, h + 1)` and `(j + n/2, h)`), which is why exact-zero factors
+  look like crossings; but dividing them out leaves the same lifts doubly cancelling (claim 36), and the matching question is again of the kind
+  `G ≠ 0`. No proof route for the only-if of claim 37 from this picture. The prize is not proved.
+
 **What remains, in CORE2's terms.**
 - CORE2 (framework §§166, 178) needs `G ≠ 0` and a seed birth bound `B(n)` linear in `n`. The data give `B(64) = 184` and `B(128) ≥ 344`.
 - Skeleton half: `[P]` wherever the uniform law is proved (`≤ 2n − 36`). It transfers to the true skeleton below `3n/4` `[P]`, and above `3n/4` by
@@ -4470,6 +4505,19 @@ about 40 s).
   difference factors (`p` the number of even `j`): even counts of terms `≡ 2 mod 4`.
 - `[C]` (claim 62) The mod-4 parity law `Σ_B c_j(A_B) ≡ 0 mod 4` on `W` at and above the floor; Theorem C2 one Witt level up concerns `σ²`, not `σ`, so it does
   not give this digit. Link (C) needs it, (Tw-formal) and `T′`'s deficit below `n`. The prize is not proved.
+
+**The fold's residue field `[P]` / `[T]` / `[C]`** (harness `experiments/o026qp_no_carry.py`, claims 63–66).
+- *Picture.* The committee sum is a null that piston, tilt and defocus cannot fill (`1, y, y²` kill `σ₅`), but the points sit on the fold caustic of
+  `y = c(ξ + 1/ξ)`. In the unfolded coordinate `ε = ξ + 1` two of the three invariant fields are regular and translation in `y` has a double pole; the tangent
+  twist is not a coma-type aberration but the fold's own residue field, a simple pole. The remaining statement: the residue of the fold does not fill
+  the null.
+- `[P]` (claim 63) In `ξ` (characteristic 2, `c = 1`) the invariant fields become `ξ²/(1 + ξ)² ∂_ξ` (singular), `ξ ∂_ξ` and `(1 + ξ)² ∂_ξ` (regular); at random points
+  of `GF(2^31)`, `N = 7, 9`, `D′_m = Σ ξ_k^m ∂/∂ξ_k` kills `σ₅` exactly for `m = 1` among `m ∈ [−2, 4]`, and `D′₀ + D′₂` kills it.
+- `[P]` (claim 64) With `ε = ξ + 1` (`ε² = y(1 + ε)` on the fold), exactly `η = 1/ξ = 1 + y + ε`, so `D_η σ₅ = D_ε σ₅`, and `ε ∂/∂y = (1/ε + ε)∂/∂ε`, a simple
+  pole at the caustic.
+- `[T]` (claim 65) No extra order from the remainder: (Tw-formal) `⟺ ord(D_ε σ₅) ≥ ord σ₅`, the pair-product statement of claim 40 (sharp on 44 of 320).
+- `[C]` (claim 66) (Tw-formal) as a fold statement: the residue field `ε ∂/∂y` (`ε² ∼ y` at the caustic) does not lower the order of the committee sum. A
+  regular "only third-order aberrations fill the null" theorem does not exist here. The prize is not proved.
 
 **Status of addendum 4.**
 - *New `[P]`:*

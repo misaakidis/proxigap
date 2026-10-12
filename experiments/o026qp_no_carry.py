@@ -296,6 +296,19 @@ Claims added for (C_lin) (Kummer note section 27.9, continued).
  (62) [C] Residual: a mod-4 parity law for the folded committee sum, sum_B c_j(A_B) = 0 mod 4 on W at and above the floor: the least-family
           count and its carries modulo 4 (the content-event carry).  Theorem C2 one Witt level up (e2 = c_N sigma5^2) concerns sigma^2, not
           sigma, so it does not give this digit directly.
+ (63) [P] The sl2 ladder in the uniform coordinate.  sigma5 depends on the points only through y = c(xi + 1/xi), and dy/dxi = c(1 + xi)^2/xi^2
+          vanishes at the caustic xi = 1.  The three invariant fields 1, y, y^2 (times d/dy) become, in xi (c = 1, characteristic 2),
+              xi^2/(1 + xi)^2 d/dxi (singular at the caustic),   xi d/dxi,   (1 + xi)^2 d/dxi   (regular).
+          Checked: D'_m = sum xi_k^m d/dxi_k kills sigma5 for m = 1 and for D'_0 + D'_2, and for no other m in -2..4 (GF(2^31), N = 7, 9).
+ (64) [P] The twist field in the uniform coordinate.  With eps = xi + 1 (the unfolded coordinate, eps^2 = y (1 + eps) on the fold):
+          eta = 1/xi = 1 + y + eps exactly, so D_eta sigma5 = D_eps sigma5 (the constant and the y-part are invariant).  In eps the field
+          eps d/dy is (1/eps + eps) d/deps: a simple pole at the caustic.  Modulo the invariant span the twist is not a regular third-order
+          aberration; it is the residue field of the fold.
+ (65) [T] Consequently the remainder carries no extra order: (Tw-formal) is equivalent to ord(D_eps sigma5) >= ord sigma5, i.e. the same
+          pair-product sum as (40), and its census status is that of claims 34 and 41 (sharp on 44 of 320).
+ (66) [C] (Tw-formal) as a fold statement: the residue field of the fold, eps d/dy with eps^2 ~ y at the caustic, does not lower the order of
+          the committee sum.  A regular "only third-order aberrations fill the null" theorem does not exist in this form, since the twist is
+          of order -1 (a pole) in the uniform coordinate.
 Runtime: about 80 s.  The prize is not proved.
 """
 import collections
@@ -1392,6 +1405,46 @@ def window_claims(t0):
           f"[{time.time() - t0:.0f} s]")
 
 
+# ---- claims (63)-(66): the uniform coordinate ----
+def uniform_claims(t0):
+    import functools
+    rnd = random.Random(63)
+
+    def gpow(a, e):
+        if e < 0:
+            a, e = ginv(a), -e
+        r = 1
+        while e:
+            if e & 1:
+                r = gmul(r, a)
+            a, e = gmul(a, a), e >> 1
+        return r
+
+    for N in (7, 9):
+        xi = [rnd.randrange(2, 1 << GM) for _ in range(N)]
+        y = [a ^ ginv(a) for a in xi]
+        dk = [0] * N
+        for B in itertools.combinations(range(N), 5):
+            a = 1
+            for i, j in itertools.combinations(B, 2):
+                a = gmul(a, y[i] ^ y[j])
+            for k in B:
+                t = 0
+                for c in B:
+                    if c != k:
+                        t ^= ginv(y[k] ^ y[c])
+                dk[k] ^= gmul(a, t)
+        Dy = lambda f: functools.reduce(lambda u, w: u ^ w, [gmul(f(k), dk[k]) for k in range(N)], 0)
+        Dp = lambda m: Dy(lambda k: gmul(gpow(xi[k], m), 1 ^ gpow(xi[k], -2)))
+        assert [m for m in range(-2, 5) if Dp(m) == 0] == [1] and Dp(0) ^ Dp(2) == 0
+        eps = [a ^ 1 for a in xi]
+        eta = [ginv(a) for a in xi]
+        assert all(e == 1 ^ yy ^ ep for e, yy, ep in zip(eta, y, eps))
+        assert Dy(lambda k: eta[k]) == Dy(lambda k: eps[k]) != 0
+    print(f"(63)-(66) uniform coordinate: xi d/dxi and (1 + xi)^2 d/dxi kill sigma5, eta = 1 + y + eps, the twist is the fold's residue "
+          f"field [{time.time() - t0:.0f} s]")
+
+
 if __name__ == "__main__":
     t0 = time.time()
 
@@ -1489,4 +1542,5 @@ if __name__ == "__main__":
     restdom_claims(t0)
     parity_claims(t0)
     window_claims(t0)
+    uniform_claims(t0)
     print("all claims pass.  The prize is not proved.")

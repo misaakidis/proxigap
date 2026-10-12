@@ -519,6 +519,23 @@ Claims.
       [P] The F2 handle on Q: each x^m + 1 is (1 + x)^m mod 2 and monic, so Q has top coefficient +-2 and ord_(x=1)(Q/2 mod 2) = lambda(J) - sum_m m e_m;
       x^n + 1 | Q forces ord_(x=1)(Q/2 mod 2) >= n.  [T] This is not restrictive: seven points (lift 0) give 196 - 121 = 75 >= 64.  A Kronecker
       or Mahler-measure argument gives nothing here either (cyclotomic factors do not change the Mahler measure).  So the "only if" stays open.
+  (38) The doubly cancelling kinks as an avoided crossing: no symmetry labels separate the two modes, and the coupling is the half-turn
+      partner structure, not a second-order eigenvalue shift.
+      [T] Labels.  R1 (kink pair) and R2 (offset-n/2 group) have no exact eigenvalues under sigma, tau or kappa, and their approximate labels are
+      identical on lifts 172, 444 and 0 (relative depths of R - g(R): sigma 124, tau 190, kappa 4; of R + sigma(R): 64): both are sigma-even to
+      depth 124, tau-even to 190, kappa-asymmetric at 4.  So no symmetry label distinguishes them: the non-crossing heuristic predicts no
+      protected crossing, but it does not forbid one.  [X] "different labels" does not occur.
+      [T] / [X] The splitting.  R1 + R2 lands 64 above the tie on lifts 172 and 444 and 80 on lift 0.  The problem is a sum of residuals, not a
+      matrix, so there is no Schur complement and no coupling^2/gap formula; [X] for the second-order reading.  What mediates is the
+      half-turn partner structure: at layer 2 a residual at offset o comes from an odd group at o itself or from a cancelling pair one
+      height step apart at o - n/2 (claim 34).  Lift 0 pairs every odd group at o in {32, 40, 44, 52} with the cancelling pair at o - 32, so every
+      count is even and the sum stays at 80 and below until 84 ... 104; on 172 and 444 the odd group at 40 (resp. the residual at 48) has
+      no partner and decides.  So the layer-2 parity rule reads: count(o) = [group at o has odd size] + #(cancelling pairs at o - n/2 with odd
+      height step); a crossing needs every count even, i.e. a perfect partner matching.  A factor x^(n/2) + 1 = Phi_n produces exactly such a
+      matching (each term of the cofactor yields the two terms (j, h + 1), (j + n/2, h)), which is why the seeds' exact-zero factors
+      (claims 36-37) look like crossings; but dividing them out leaves the same three lifts doubly cancelling (36).
+      [D] No proof route to the only-if of (37) from this picture: the matching question at each layer is again a statement about the
+      coefficients, of the same kind as G != 0.
 Runtime: about 105 s (at load about 1).  The prize is not proved.
 """
 import itertools
@@ -2133,6 +2150,60 @@ def part37():
     print(f"(37) antipodal-pair law e_m = 2, 1, 0 for s = 1, 3, >= 5 on {cases} (set, level) cases [{time.time() - t:.0f} s]")
 
 
+def part38():
+    t = time.time()
+    n = 64
+    Cy = Cyc(n)
+    MOD = _LP.MOD
+    sg = lambda x: x - MOD if x > MOD // 2 else x
+    from collections import defaultdict
+
+    def aut(a, c_):
+        out = [0] * n
+        for i, x in enumerate(a):
+            if x:
+                out = Cy.add(out, Cy.scal(x, Cy.mono(i * c_)))
+        return out
+    tau = Cy.sub(Cy.mono(1), Cy.mono(0))
+    pw = [Cy.mono(0)]
+    for j in range(1, 400):
+        pw.append(Cy.mul(pw[-1], tau))
+    for L, rr in ((172, 64), (0, 80)):
+        ks = [c + n * ((L >> i) & 1) for i, c in enumerate(ELEVEN)]
+        B = formal_G(ks).B
+        Lb = len(B.a)
+        Bm = np.zeros((Lb, 400), dtype=np.int64)
+        row = np.zeros(400, dtype=np.int64)
+        row[0] = 1
+        for i in range(Lb):
+            Bm[i] = row
+            nxt = row.copy()
+            nxt[1:] = (row[1:] + row[:-1]) % MOD
+            row = nxt
+        c = [int(x) for x in (B.a @ Bm) % MOD]
+        Nf = {j: n * v2(cj) + j for j, cj in enumerate(c) if cj}
+        mn = min(Nf.values())
+        groups = defaultdict(list)
+        for j, N_ in Nf.items():
+            if N_ - mn < 2 * n:
+                groups[N_ - mn].append(j)
+
+        def gsum(js):
+            sm = [0] * n
+            for j in js:
+                sm = Cy.add(sm, Cy.scal(sg(c[j]), pw[j]))
+            return sm
+        R1, R2 = gsum(groups[0]), gsum(groups[n // 2])
+        labs = []
+        for R in (R1, R2):
+            v = Cy.val(R)
+            labs.append((v - mn, Cy.val(Cy.add(R, aut(R, 1 + n // 2))) - v, Cy.val(Cy.sub(R, aut(R, 1 + n // 2))) - v,
+                         Cy.val(Cy.sub(R, aut(R, -1))) - v, Cy.val(Cy.sub(R, aut(R, 1 + n))) - v))
+        assert labs[0] == labs[1] == (32, 64, 124, 4, 190)
+        assert Cy.val(Cy.add(R1, R2)) - mn == rr
+    print(f"(38) R1 and R2 carry identical approximate labels; R1 + R2 lands at 64 / 80 above the tie [{time.time() - t:.0f} s]")
+
+
 if __name__ == "__main__":
     t0 = time.time()
     F7, F11 = part1_2_3()
@@ -2166,4 +2237,5 @@ if __name__ == "__main__":
     part35()
     part36()
     part37()
+    part38()
     print(f"all claims hold [{time.time() - t0:.0f} s].  The prize is not proved.")

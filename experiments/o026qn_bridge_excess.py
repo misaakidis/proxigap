@@ -188,12 +188,39 @@ Claims.
       shallower than the s-partial (164 against 180); the tier-108 group decides, s at 120 and w at 124, d = 4.  So the w-sum does not copy
       the s-sum's resolution step by step (partials can invert); d is the difference at the tier group where the s-sum's final order is
       first attained.  Open: mapping these tier groups onto the family / tournament theory of section 27.5f, and the half-byte residues.
+  (29) The deciding tier group, mapped onto the sigma_5 tie theory of section 27.5f (char 2).  [P] Frobenius: Y_k = x^(-(k-1)/2)
+      (1 + x^k) = (1 + x) y_k has Y_k^2 = x eta_k, so Vand(eta_S) = x^-10 Vand(Y_S)^2 and S mod 2 = x^-10 (1 + x)^20 sigma_5(y)^2: ord S =
+      20 + 4 ord_T sigma_5.  [T] On the named set and on (9,33,41,77,149,193,197) the least sigma_5 family is unique (one lone point,
+      m* = 33 resp. 25 = ord_T sigma_5): the even least committee tier is resolved inside one family, not by a tie between families.
+      [T] That family is a cherry swap U + Q1, U + Q2 (U = lone point + shared cherry; every cross difference of Q1, Q2 has v2 = lambda,
+      closer inside each cherry): named U = (2,17,25), (0,24) <-> (4,12), lambda = 2; d = 4 set U = (19,37,49), (2,10) <-> (8,48),
+      lambda = 1.  Code weight 2^(lambda+1) - 1 (7, 3): a run of binary ones, one short of 2^(lambda+1).  The genuine two-way ties at m*
+      (three lone points, two single-committee families) are the same object with U = the lone points.  In general the pair resolves at
+      min(delta_a, delta_s)/4 T-units (below), so the code weight / tie depth is 2^(lambda+1) - 1 when the reflected chords decide and a
+      Vandermonde depth (4 and 8 seen, even) when the Vandermonde decides first.  [P] Reflected chords under a
+      double move: with Vand(eta_S) = a_S s_S, a_S = Vand(x^k), s_S = prod (1 + x^-(k_a+k_b)), moving a cherry by steps h, h' with
+      v2 h = v2 h' = L = lambda + 2 < v2(q - q') and |U| = 3 changes s_S by exactly 2^(L+1) - 4 ticks (first-order terms cancel in pairs,
+      the cross term ab AB/((1+A)(1+B)) leads with coefficient 1, three u's leave it): 4 ticks short of 2^(L+1), i.e. the code weight.
+      [T] Pair law: s-pair depth = min(delta_a, delta_s), w-pair depth = min(delta_a, delta_r) (deeper on equality; char-2 leading
+      coefficients are 1), where delta_r is the agreement of r_S = R5(S)/prod_S eta_k^2; delta_r >= 2^(L+1) = delta_s + 4 on every swap
+      seen.  So d_pair = 0 when the Vandermonde resolves first, d_pair = min(delta_a, delta_r) - delta_s >= 4 when the reflected chords
+      do.  Named: delta_a = delta_r = 32 > delta_s = 28, pair to 56, d_pair = 28, then +8 against the next family (value 40): d = 36.  d = 4
+      set: delta_a = 16, delta_r = 32, d = 4.  Tie set (5,9,149,165,173,221,253): delta_s = 12, delta_a = delta_r = 16, d = 12.  [X] the
+      prediction "d = the depth by which nu_S agree beyond the resolution point, summed over steps": nu_S agree exactly to the
+      resolution depth (forced by delta_r > delta_s), never beyond, while d = 36, 4, 12.  [D] Half-byte residue (8b with the Frobenius
+      form): d = 4 ord_T sigma_5 mod 8; with one least family, d = 4 mod 8 exactly when the s-pair stops at the reflected-chord depth.
+      [T] At N = 9, d - d_pair takes -16, 0, 8 and some deciding pairs are single-point moves: the pair alone does not fix d.  Open: delta_r >= 2^(L+1) (R5 has m-adic order only 13 at
+      the all-ones point, so its order 20 is 2-adic, not local), and the cancellation after the pair.  ord1 is now computed by greedy
+      division by 1 + x^(2^m) (checked against the bit-by-bit version), which keeps every earlier assert and cuts the runtime.
 Scratch runs (jetL; not repeated here): cubeorb.py (level 64, one class set per Galois orbit k -> a k, a = 1 mod 4, every lift: N = 11, 273
 orbits, maximum 184, two orbits above 112; N = 13, 35 orbits, maximum 176, one orbit above 112; no vanishing; the alignment law on every
 orbit and lift), cubes.py (near-cubes: at 64 every orbit with every lift for N = 7, 9; at 128 N = 7 (81 orbits, every lift), 9 (243), 15 (31),
 17 (31), 31 (1) on sampled lifts), umeasure.py / umeasure128.py (all odd-N shapes at 64, all nine- and eleven-point shapes and the 232 shapes
 with B >= 212 at 128, sampled), dlib.py (affine descent over the lift cube using claim 4: reproduces 112 / 184 / 176 at 64 and finds 344 at 128).
-Runtime: about 3 minutes.  The prize is not proved.
+Claim 29 scratch (twins35): census29.py / cen2.py (230 random seven-point sets: least family unique except 3 two-way ties; every
+size-2 least family and every tie a cherry swap), odd29.py (14 odd-weight sets), tie29.py (8 two-way ties), swaplaw.py (40 + 10
+deciding pairs at N = 7, 9; at N = 9 two more are single-point moves, |U| = 4), dmove.py (124 random double moves), madic.py.
+Runtime: about 2 minutes.  The prize is not proved.
 """
 import itertools
 import random
@@ -1191,7 +1218,7 @@ if __name__ == "__main__":
         def __mul__(p, q):
             return F2L(cl_mul(p.b, q.b), p.s + q.s)
 
-    def ord1(p):
+    def ord1_slow(p):
         P, k = p.b, 0
         while P and bin(P).count("1") % 2 == 0:
             d, q, c = P.bit_length() - 1, 0, 0
@@ -1200,6 +1227,34 @@ if __name__ == "__main__":
                 q |= c << (i - 1)
             P, k = q, k + 1
         return k
+
+    def ord1(p):
+        """order at x = 1: greedy exact division by 1 + x^(2^m) = (1 + x)^(2^m), m descending (agrees with ord1_slow, checked below)"""
+        P, k = p.b, 0
+        if P == 0:
+            return 0
+        for m in range(P.bit_length().bit_length(), -1, -1):
+            s, n = 1 << m, P.bit_length()
+            if s >= n:
+                continue
+            R, c = P, 1 << ((-(-n // s)) - 1).bit_length()
+            while c > 1:                           # P mod (x^s + 1): fold s-bit chunks
+                c >>= 1
+                R = (R >> (c * s)) ^ (R & ((1 << (c * s)) - 1))
+            if R == 0:
+                Q, t = P, s
+                while t < n:                       # P / (1 + x^s) = P prod_i (1 + x^(s 2^i)), truncated
+                    Q ^= Q << t
+                    t <<= 1
+                P, k = Q & ((1 << (n - s)) - 1), k + s
+        return k
+
+    _r = random.Random(1174)
+    for _ in range(40):
+        _P = _r.getrandbits(_r.randrange(1, 300)) | 1
+        for _ in range(_r.randrange(0, 120)):
+            _P ^= _P << 1
+        assert ord1(F2L(_P)) == ord1_slow(F2L(_P))
 
     def char2_forms(ks):
         """F_j = e_N^2 dQ/d eta_j, Q = e1 e3 eps^2 + (e3 + e1 e2) eps + e2, eps = sum 1/eta; B/2 = sum_j y_j^-1 F_j; S mod 2"""
@@ -1505,4 +1560,159 @@ if __name__ == "__main__":
     assert tp[0] == (84, 164, 164) and tp[1] == (100, 180, 164) and tp[2] == (108, 120, 124) and tp[-1][1:] == (120, 124), tp
     print(f"(28) tier partials: named d = 36 decided at tier 124 (152 vs 180); d = 4 set inverts after tier 100 (180 vs 164) "
           f"[{time.time() - t0:.0f} s]")
+    # ---- (29): the deciding tier group is a cherry swap; the reflected chords stop four ticks short of a power of two ----
+    # (29a) [P] Frobenius: with Y_k = x^(-(k-1)/2) (1 + x^k) (= (1 + x) y_k, y_k the symmetric box of o026qj) one has Y_k^2 = x eta_k in
+    # characteristic 2, so Vand(eta_S) = x^-10 Vand(Y_S)^2 and S mod 2 = x^-10 (1 + x)^20 sigma_5(y)^2: ord S = 20 + 4 ord_T sigma_5.
+    # [T] on the named set and the d = 4 set the least sigma_5 family of section 27.5f is unique (one lone point, m* = 33 resp. 25), so
+    # ord_T sigma_5 = m* and the even least committee tier is resolved inside one family, not by a tie between families.
+    # (29b) [T] That family has two committees, U + Q1 and U + Q2: a cherry swap.  U = the lone point plus a shared cherry, and the two
+    # swapped cherries sit at one 2-adic distance lambda from each other (every cross difference has v2 = lambda in class units, L =
+    # lambda + 2 in exponent units), closer inside each cherry.  Named: U = (2, 17, 25), (0, 24) <-> (4, 12), lambda = 2.  d = 4 set:
+    # U = (19, 37, 49), (2, 10) <-> (8, 48), lambda = 1.  The family's code weight is 2^(lambda + 1) - 1 = 7 resp. 3 T-units: a run of
+    # ones in binary, the carry one short of 2^(lambda + 1).  The genuine two-way ties at m* (three lone points, two single-committee
+    # families) are the same object: U = the three lone points, a cherry swap.  In general the pair resolves at min(delta_a, delta_s)/4
+    # T-units (29d): code weight / tie depth 2^(lambda + 1) - 1 when the reflected chords decide (3 at lambda = 1), an even Vandermonde
+    # depth (4, 8 seen) when the Vandermonde decides first.
+    # (29c) [P] Reflected chords under a double move.  Write Vand(eta_S) = a_S s_S with a_S = Vand(x^k) and s_S = prod (1 + x^-(k_a + k_b))
+    # (each factor of order 2, k_a + k_b = 2 mod 4).  Moving a cherry {q, q'} to {q + h, q' + h'} with v2 h = v2 h' = L < v2 (q - q') and
+    # |U| = 3 changes s_S by exactly 2^(L+1) - 4 ticks: for each u in U the two first-order terms aA/(1 + A) and bB/(1 + B) (a = x^-h - 1,
+    # A = x^-(u+q), orders 2^L and -2) cancel to order >= 2^(L+1) - 2 because v2(h - h') > L and v2(q - q') > L, while the cross term
+    # ab AB/((1 + A)(1 + B)) has order exactly 2^(L+1) - 4 with leading coefficient 1; three such u (an odd number) leave it, and the
+    # internal factor moves at >= 2^(L+1) - 2.  In T-units: 2^(lambda + 1) - 1, the family code weight of (29b).
+    # (29d) [T] Pair law.  With delta_a, delta_s, delta_r the agreement depths of a_S, s_S and the five-point unit r_S = R5(S) / prod_S
+    # eta_k^2 across the swap (in characteristic 2 equal orders always cancel, leading coefficients being 1):
+    # depth of the s-pair = min(delta_a, delta_s), depth of the w-pair = min(delta_a, delta_r) when these differ (deeper when equal).
+    # [T] delta_r >= 2^(L+1) = delta_s + 4 on every swap seen (both test sets, 14 odd-weight sets, 40 + 10 swap pairs at N = 7 and 9,
+    # 124 random double moves in scratch).  Hence on the pair: d_pair = 0 when the Vandermonde resolves first (delta_a < delta_s), and
+    # d_pair = min(delta_a, delta_r) - delta_s >= 4 when the reflected chords resolve (delta_s < delta_a).  Named: delta_a = delta_r =
+    # 32 > delta_s = 28, so the pair cancels on to 56 (d_pair = 28); the family's w-term then cancels against the single committee of the
+    # next family (value 40) for d = 36.  d = 4 set: delta_a = 16 < delta_r = 32, d_pair = d = 4.  Tie set (5,9,149,165,173,221,253):
+    # delta_s = 12, delta_a = delta_r = 16, d_pair = d = 12.
+    # (29e) [X] the prediction "d = the depth by which the units nu_S agree beyond the resolution point, summed over resolution steps":
+    # nu_S = r_S / s_S agree exactly to the resolution depth (delta_nu = delta_s, forced by delta_r > delta_s), never beyond, on all three
+    # sets, while d = 36, 4, 12.  d is the shortfall of the reflected chords (4) plus what the Vandermonde and the unit do together.
+    # (29f) [D] Half-byte residue (claim 8b with 29a): d = 4 ord_T sigma_5 mod 8; with one least family d = 4 (code weight) mod 8, so
+    # d = 4 mod 8 exactly when the s-pair stops at the reflected-chord depth 2^(L+1) - 4.  [T] At N = 9, d - d_pair takes the values
+    # -16, 0, 8: the pair alone does not fix d there.  Open: delta_r >= 2^(L+1) (R5 has m-adic order only 13 at the all-ones point,
+    # so its order 20 is 2-adic, not local), and the cancellation after the pair.
+    import o026qj_two_tree_cap as QJ
+
+    def fams29(chs, X):
+        out = []
+        for x in X:
+            fam, _, _ = QJ.gt_families(chs, x)
+            for key, (mem, val, comms) in fam.items():
+                out.append(([[x, *z, *z2] for z, z2 in comms], val))
+        for X3 in itertools.combinations(X, 3):
+            cl = {}
+            for c_ in chs:
+                cl.setdefault(QJ.cls3(c_, X3), []).append(c_)
+            for key, B in cl.items():
+                out.append(([[*X3, *K] for K in B], QJ.ml_lone3(X3, B)[0]))
+        for X5 in itertools.combinations(X, 5):
+            out.append(([list(X5)], QJ.energy(X5)))
+        return out
+
+    def vandF(pts):
+        p = F2L(1)
+        for a, b in itertools.combinations(pts, 2):
+            p = p * (F2L(1, a) + F2L(1, b))
+        return p
+
+    def agree(p1, q1, p2, q2):
+        """depth (ticks) by which p1/q1 and p2/q2 agree, relative to their common order"""
+        return ord1(p1 * q2 + p2 * q1) - ord1(p1 * q2)
+
+    def swap29(ks):
+        N = len(ks)
+        J = sorted((k - 1) // 4 for k in ks)
+        chs = sorted(QJ.ml_mutual_pairs(J))
+        inch = {p for c_ in chs for p in c_}
+        X = [p for p in J if p not in inch]
+        F = fams29(chs, X)
+        ms = min(v for _, v in F)
+        comms = [sorted(C) for cs, v in F if v == ms for C in cs]
+        nfam = sum(1 for _, v in F if v == ms)
+        C1, C2 = comms
+        U = sorted(set(C1) & set(C2))
+        Q1, Q2 = sorted(set(C1) - set(U)), sorted(set(C2) - set(U))
+        lam = {v2(a - b) for a in Q1 for b in Q2}
+        assert len(U) == 3 and len(lam) == 1
+        lam = lam.pop()
+        eta = [F2L(1, k) + F2L(1, -k) for k in ks]
+        W, Sm, rows = F2L(0), F2L(0), {}
+        for idx in itertools.combinations(range(N), 5):
+            S = [ks[i] for i in idx]
+            b, v = five_forms(S)
+            w = b
+            for k in range(N):
+                if k not in idx:
+                    w = w * eta[k] * eta[k]
+            W, Sm = W + w, Sm + v
+            e2 = F2L(1)
+            for i in idx:
+                e2 = e2 * eta[i] * eta[i]
+            rows[tuple(sorted((ks[i] - 1) // 4 for i in idx))] = (vandF(S), v, b, e2, w)
+        d = ord1(W) - ord1(Sm) - (4 * N - 20)
+        (a1, t1, b1, e1, w1), (a2, t2, b2, e2_, w2) = rows[tuple(C1)], rows[tuple(C2)]
+        da = ord1(a1 + a2) - ord1(a1)
+        ds = agree(t1, a1, t2, a2)
+        dr = agree(b1, a1 * e1, b2, a2 * e2_)
+        dt = ord1(t1 + t2) - ord1(t1)
+        dw = ord1(w1 + w2) - ord1(w1)
+        dnu = agree(w1, t1, w2, t2)
+        o5 = QJ.tor(QJ.sigma5(J))
+        # (29a) Frobenius, committee by committee and for the whole sum
+        Ysum = F2L(0)
+        for idx in itertools.combinations(range(N), 5):
+            Ys = [F2L(1, -(ks[i] - 1) // 2) * (F2L(1) + F2L(1, ks[i])) for i in idx]
+            VY = F2L(1)
+            for p, q in itertools.combinations(Ys, 2):
+                VY = VY * (p + q)
+            assert (F2L(1, 10) * rows[tuple(sorted((ks[i] - 1) // 4 for i in idx))][1] + VY * VY).b == 0
+            Ysum = Ysum + VY
+        assert (F2L(1, 10) * Sm + Ysum * Ysum).b == 0 and ord1(Sm) == 20 + 4 * int(o5)
+        return dict(U=U, Q=(Q1, Q2), lam=lam, m=ms, nfam=nfam, o5=int(o5), d=d, da=da, ds=ds, dr=dr, dt=dt, dw=dw, dnu=dnu)
+
+    res29 = {}
+    for ks in (named, [9, 33, 41, 77, 149, 193, 197], [5, 9, 149, 165, 173, 221, 253]):
+        r = swap29(ks)
+        L = r["lam"] + 2
+        assert r["ds"] == (1 << (L + 1)) - 4                                       # (29c)
+        assert r["dt"] == min(r["da"], r["ds"]) and r["dr"] >= 1 << (L + 1)          # (29d)
+        assert r["dw"] == min(r["da"], r["dr"]) if r["da"] != r["dr"] else r["dw"] > r["da"]
+        assert r["dnu"] == r["dt"]                                                 # (29e)
+        assert r["d"] % 8 == (4 * r["o5"]) % 8 and r["d"] >= 0                     # (29f)
+        res29[tuple(ks)] = r
+    r1, r2, r3 = res29.values()
+    assert (r1["U"], r1["Q"], r1["lam"], r1["m"], r1["nfam"], r1["o5"]) == ([2, 17, 25], ([0, 24], [4, 12]), 2, 33, 1, 33)
+    assert (r1["da"], r1["ds"], r1["dr"], r1["dt"], r1["dw"], r1["d"]) == (32, 28, 32, 28, 56, 36)
+    assert (r2["U"], r2["Q"], r2["lam"], r2["m"], r2["nfam"], r2["o5"]) == ([19, 37, 49], ([2, 10], [8, 48]), 1, 25, 1, 25)
+    assert (r2["da"], r2["ds"], r2["dr"], r2["dt"], r2["dw"], r2["d"]) == (16, 12, 32, 12, 16, 4)
+    assert (r3["nfam"], r3["lam"], r3["o5"] - r3["m"], r3["da"], r3["ds"], r3["dr"], r3["dw"], r3["d"]) == (2, 1, 3, 16, 12, 16, 24, 12)
+    # (29c) [P] checked on random double moves: s_S agrees to exactly 2^(L+1) - 4; (29d) [T] r_S to >= 2^(L+1)
+    rnd = random.Random(29)
+    moves = 0
+    while moves < 6:
+        L = rnd.choice([3, 4, 5])
+        q1 = rnd.randrange(1, 120, 4)
+        q1p = q1 + rnd.choice([1, 3]) * (1 << (L + 1 + rnd.randrange(0, 2)))
+        h = rnd.choice([1, 3, 5]) * (1 << L)
+        q2, q2p = q1 + h, q1p + h + rnd.choice([0, 1, 2]) * (1 << (L + 1))
+        U = rnd.sample([u for u in range(1, 256, 4) if u not in (q1, q1p, q2, q2p)], 3)
+        S1, S2 = U + [q1, q1p], U + [q2, q2p]
+        if max(S1 + S2) > 255:
+            continue
+        a1, a2 = vandF(S1), vandF(S2)
+        (b1, t1), (b2, t2) = five_forms(S1), five_forms(S2)
+        e1 = e2 = F2L(1)
+        for k in S1:
+            e1 = e1 * (F2L(1, k) + F2L(1, -k)) * (F2L(1, k) + F2L(1, -k))
+        for k in S2:
+            e2 = e2 * (F2L(1, k) + F2L(1, -k)) * (F2L(1, k) + F2L(1, -k))
+        assert agree(t1, a1, t2, a2) == (1 << (L + 1)) - 4
+        assert agree(b1, a1 * e1, b2, a2 * e2) >= 1 << (L + 1)
+        moves += 1
+    print(f"(29) deciding group = a cherry swap; reflected chords stop at 2^(L+1) - 4 (code weight 2^(lambda+1) - 1); named d_pair 28 -> d 36, "
+          f"d = 4 set d_pair 4, tie set 12; nu agree only to the resolution point [{time.time() - t0:.0f} s]")
     print("all claims pass.  The prize is not proved.")
