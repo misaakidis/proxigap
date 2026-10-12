@@ -2260,6 +2260,27 @@ from `δ_v − Δ_v = 2·Σ_{ℓ∈D_v, ℓ>t_v} 2^ℓ ≤ w(C_v) − 2` (`[D]`)
   - Named set `F` (`N = 15`): the families through touched pairs sit at 40, above the type's digit bound of 38. The minimum `m* = 36` comes
     from a diagonal of the full cherry's class.
 
+**Split families of a general trie, one lone point `[P]` / `[T]`** (harness `experiments/o026qj_two_tree_cap.py`, claims 13–16).
+- *Picture.* A split family is a product of class sets, so by multilinearity it is a 4-form `e_x ∧ Ω(B_K) ∧ Π(B_u) ∧ Π(B_w)`.
+  - The full cherries enter as a bivector `Ω_lm = Σ_K V(x,K)·g_lm(K)`.
+  - The half-open ones enter as power-sum rows `(0, P₁, P₁², P₃, P₁⁴)`.
+  - Every class set brings its mass, a cherry chord plus its code weight. So the per-type "four cherry chords" becomes "four class masses".
+- *Code-weight lemma `[P]`.* `ord_T Σ_{m∈M} y(m) = w(M)` for any finite set `M`.
+  - Proof: `y(m) = (x^{2m+1} + x^{−2m})/(1 + x)` and `Σ_m (1 + Z)^m = Z^{w(M)}·(1 + …)` with `Z = π²`.
+  - The cube sum `Σ_{C_v} y = T^W·y(centre)` is the case of a cube.
+  - Hence `ord P₁(B) = b + w(B)`. Also `P₃(B) = Σ ε³ + Σ V(x, a, a′)`, so `ord P₃ = ε + w_f(B)` by Theorem 27.16's subset-sum formula.
+- *Plücker factorisation `[P]`.* `family = Σ_{{l,m} ⊔ {i,j}} Ω_lm(B_K)·M_ij(Π_u, Π_w)`, where `M_ij` are the `2×2` minors of the two power-sum rows.
+- *Bivector moments `[T]`.* `ord Ω_lm ≥ ε + ord g_lm + w(B)`, and `Ω₁₂ = Σ V(x, K)` is exactly the subset sum of Theorem 27.16. The other moments
+  can lose the odd-led extra, so the bound uses the plain `w`.
+- *Digit lemma `[T]`.* The resulting split-family bound beats the least of five refined families on the family's own class sets: the lower pair's
+  family, the two top-pair families, and the three class sets' top diagonals.
+  - It held on 171,540 of 171,540 families, with smallest margin 1.
+  - No smaller set of these ceilings suffices `[X]`.
+  - In named set `F`, the full cherry's class has four cherries with code weight 6. Its split family has order 49 and digit bound 44, against
+    `m* = 36`.
+- *Open.* Proofs of the bivector bound (by the linear-loss lemma, with every level costing at least `2^ℓ`) and of the digit lemma (a case table
+  in class masses). With both, `ord σ₅ = m*` for every trie with one lone point and an odd minimum.
+
 **Even ties at the least family `[P]` / `[T]`** (harness `experiments/o026qk_even_ties.py`, about 50 s). Take `r` perfect cherry trees, whose
 steps may be `2^ℓ` times any odd number, and one lone point `x`. Merge them canonically: join sibling twins into one tree until none are left.
 - Write `A_v = 2^{β_v} + 2^{m_v+1} + Σ_{ℓ∈D_v} g_ℓ`. Then `face(v,w) = A_v + A_w + 2^{κ+2}`, and the top diagonal of `v` is the face of its two

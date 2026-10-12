@@ -61,6 +61,19 @@ Claims (each asserted below with counts).
       The cube sum of points is exact, sum_(C_v) y = T^(W_v) y(centre), W_v = 2^beta_v + sum_(D_v) 2^l (iterated chord law), and
       ord P3 = W_v + 2^(t_v) (from y_a^3 = (y_(-3a-1) + y_a)/T).  The resulting digit bound exceeds min_s C3(s), where
       C3(s) = e(X3) + 2b_s + 2 sum mu_s(x) - 1 bounds the three-lone family of tree s.  Same-tree types beat C3 per type.
+  (13) [P] Split families of a general trie (one lone point x).  Group the H = 2 split committees x + K + p + q by the two meeting
+      nodes and the classes and sides of K, u, w: a split family is a product B_K x B_u x B_w of class sets, and by multilinearity
+      (centre x) it is the 4-form  family = sum Omega_lm(B_K) M_ij(Pi_u, Pi_w)  over complementary pairs {l,m} u {i,j} = {1,2,3,4}:
+      the full cherries enter as a bivector Omega_lm = sum_K V(x,K) g_lm(K) (g = 1, eps, N, eps^2 + N, N eps, N^2 for 12, 13, 23, 14,
+      24, 34; N = d_k d_k'), the half-open ones as power-sum rows Pi = (0, P1, P1^2, P3, P1^4).
+  (14) [P] Code-weight lemma: ord_T sum_(m in M) y(m) = w(M) (from y(m) = (x^(2m+1) + x^(-2m))/(1+x) and sum (1+Z)^m = Z^w(1 + ...));
+      hence ord P1(B) = b + w(B), the perfect-tree cube sum being the case of a cube; and P3(B) = sum eps^3 + sum V(x, a, a'), so
+      ord P3 = eps + w_f(B) below 3b (the F1 sum).
+  (15) [T] Bivector moments: ord Omega_lm(B_K) >= eps_K + ord g_lm + w(B_K); Omega_12 = sum V(x,K) has order eps_K + w_f(B_K) (F1).
+  (16) [T] Family digit lemma, a statement in code weights alone: the split-family digit bound built from (14)-(15) exceeds the least
+      refined family through its cherries -- in fact the least of: the lower pair's family, the two top-pair families at the upper
+      node, and the top diagonals of the three class sets (neither the pairs nor the diagonals alone suffice).  Exact split families sit
+      above m* on a seeded sample; named set F at family level: B_K = four class-(8,1) cherries, w(B_K) = 6, family order 49 >= 44 > 36.
 Named sets (asserted; given as kappa, beta, (D_1, D_2), x):
   A  1, (4,4), ([2,3],[2,3]), 1 = the W_even set {0,2,...,30} + {1}:  N = 17, e_face = e_C = 44, f = delta_1 = delta_2 = 24 (a three-way tie),
      ord sigma_5 = 68, W_even = 30.
@@ -83,7 +96,9 @@ types; 1080 Laplace terms; 18 two-tree family values; 72 one-lone family values 
 Claim (11) (seed 20261014): 8 sample tries (41 refined families, 87 + 9 exact type sums, 6 tries with m* > min 4b + 4mu); sweep 62529
 H=2 types and 16575 H=4 placements.  Claim (12) (seed 20261015): 6 configurations (12 cross-tree families, 32 same-tree types); sweep 11570 cross-tree families and
 62364 same-tree types.
-Runtime: about two minutes.  The prize is not proved.
+Claims (13)-(16) (seed 20261016): 60 code-weight sets; 5 sample tries (87 split families, 174 class moments, 522 bivector moments);
+sweep 41946 split families.
+Runtime: about two and a quarter minutes.  The prize is not proved.
 """
 import itertools
 import random
@@ -969,6 +984,139 @@ def Tpow_int(n):
         if n >> i & 1: r_ = mul(r_, D(1 << i))
     return r_
 
+# ---------------- split families of a general trie via class moments (claims 13-16) ----------------
+def wcode_set(A):
+    """code weight w(A) = least i with an odd number of a in A containing i bitwise (0 when |A| is odd)"""
+    i = 0
+    while True:
+        if sum(1 for a in A if (i & a) == i) % 2: return i
+        i += 1
+
+def gt_split_families(chs, x):
+    """split families (H = 2) as product sets B_K x B_u x B_w of class sets on the sides of the two meeting nodes"""
+    b = {c_: chord(*c_) for c_ in chs}; mu = {c_: chord(x, c_[0]) for c_ in chs}; cls = {c_: (b[c_], mu[c_]) for c_ in chs}
+    def side_set(c_, d):
+        return tuple(sorted(z for z in chs if cls[z] == cls[c_] and (z[0] - c_[0]) % (1 << (d + 1)) == 0))
+    out = {}
+    for K in chs:
+        for u, w in itertools.combinations([c_ for c_ in chs if c_ != K], 2):
+            trio = {'K': K, 'u': u, 'w': w}
+            dd = {(i, j): v2(trio[i][0] - trio[j][0]) for i, j in itertools.combinations('Kuw', 2)}
+            d1 = min(dd.values()); low = [p_ for p_, dv in dd.items() if dv > d1]
+            if not low: continue
+            pair = low[0]; d2 = dd[pair]
+            dep = {c_: (d2 if c_ in pair else d1) for c_ in 'Kuw'}
+            BK, Bu, Bw = (side_set(trio[c_], dep[c_]) for c_ in 'Kuw')
+            key = (BK, frozenset([Bu, Bw]))
+            if key not in out: out[key] = (BK, Bu, Bw, dep['K'], dep['u'], dep['w'])
+    return out
+
+def class_moments(B, yx):
+    """P1, P3 of the point set of B (centre x) and the bivector moments Omega_lm = sum_K V(x,K) g_lm(K)"""
+    P1 = P3 = 0
+    for c_ in B:
+        for p in c_:
+            z = y(p) ^ yx; P1 ^= z; P3 ^= mul(mul(z, z), z)
+    Om = {lm: 0 for lm in ('12', '13', '23', '14', '24', '34')}
+    for K in B:
+        k, k2 = y(K[0]) ^ yx, y(K[1]) ^ yx; N = mul(k, k2); e = k ^ k2; Vk = mul(N, e)
+        for lm, gv in (('12', 1), ('13', e), ('23', N), ('14', mul(e, e) ^ N), ('24', mul(N, e)), ('34', mul(N, N))):
+            Om[lm] ^= mul(Vk, gv)
+    return P1, P3, Om
+
+COMP = {'12': '34', '13': '24', '14': '23', '23': '14', '24': '13', '34': '12'}
+def pluecker(Om, U, U3, W, W3):
+    sq = lambda a: mul(a, a)
+    M = {'12': mul(mul(U, W), U ^ W), '13': mul(U, W3) ^ mul(U3, W), '14': mul(mul(U, W), mul(sq(U), U) ^ mul(sq(W), W)),
+         '23': mul(sq(U), W3) ^ mul(U3, sq(W)), '24': sq(mul(mul(U, W), U ^ W)), '34': mul(U3, sq(sq(W))) ^ mul(sq(sq(U)), W3)}
+    tot = 0
+    for lm in Om: tot ^= mul(Om[lm], M[COMP[lm]])
+    return tot
+
+def fam_digit_LB(chs, x, BK, Bu, Bw, dK, du, dw):
+    """digit lower bound of a split family from the class-moment bounds"""
+    b = {c_: chord(*c_) for c_ in chs}; mu = {c_: chord(x, c_[0]) for c_ in chs}; m = {c_: v2(x - c_[0]) for c_ in chs}
+    K, u, w = BK[0], Bu[0], Bw[0]; eps = lambda c_: b[c_] + 2 * mu[c_]
+    wK = wcode_set([c_[0] for c_ in BK]); wfK = gt_wB(list(BK), dK, v2(K[0] - K[1]), m[K])
+    U = b[u] + wcode_set([c_[0] for c_ in Bu]); W = b[w] + wcode_set([c_[0] for c_ in Bw])
+    P3u = min(3 * b[u], eps(u) + gt_wB(list(Bu), du, v2(u[0] - u[1]), m[u]))
+    P3w = min(3 * b[w], eps(w) + gt_wB(list(Bw), dw, v2(w[0] - w[1]), m[w]))
+    eK, bK, mK = eps(K), b[K], mu[K]
+    return min(eK + 4 * mK + wK + U + W + min(U, W), eK + 2 * mK + bK + wK + min(U + P3w, P3u + W),
+               eK + 2 * mK + wK + U + W + 3 * min(U, W), eK + 2 * mK + wK + min(2 * U + P3w, P3u + 2 * W),
+               eK + bK + wK + 2 * U + 2 * W + 2 * min(U, W), eK + wfK + min(P3u + 4 * W, 4 * U + P3w))
+
+def part13_16(rnd):
+    # (14) the code-weight lemma on random sets of integers
+    for _ in range(60):
+        Mset = rnd.sample(range(0, 300), rnd.choice([1, 2, 3, 4, 5, 6, 8]))
+        s_ = 0
+        for mm in Mset: s_ ^= y(mm)
+        check("(14) code-weight lemma: ord_T sum_(m in M) y(m) = w(M)", tor(s_) == wcode_set(Mset), Mset)
+    # (13)-(16) on a seeded sample of small tries, with exact sums
+    n_t = 0
+    while n_t < 5:
+        g = gt_gen(rnd, rnd.choice([4, 5]), rnd.choice([3, 4]))
+        if g is None: continue
+        chs, x = g; n_t += 1; yx = y(x)
+        b = {c_: chord(*c_) for c_ in chs}; mu = {c_: chord(x, c_[0]) for c_ in chs}; m = {c_: v2(x - c_[0]) for c_ in chs}
+        fam, _, _ = gt_families(chs, x)
+        ex_ = {}
+        for key, (mem, val, comms) in fam.items():
+            s_ = 0
+            for z, z2 in comms: s_ ^= V([x, *z, *z2])
+            ex_[key] = tor(s_)
+        mstar = min(v_ for v_ in ex_.values() if v_ is not None)
+        for (BK, Bu, Bw, dK, du, dw) in gt_split_families(chs, x).values():
+            exact = 0
+            for K in BK:
+                for u in Bu:
+                    for w in Bw:
+                        for p in u:
+                            for q in w: exact ^= V([x, *K, p, q])
+            P1u, P3u, _ = class_moments(Bu, yx); P1w, P3w, _ = class_moments(Bw, yx); _, _, Om = class_moments(BK, yx)
+            check("(13) split family = sum Omega_lm(B_K) M_ij(Pi_u, Pi_w) (Pluecker)", same(exact, pluecker(Om, P1u, P3u, P1w, P3w)))
+            for B, P1, P3, dB in ((Bu, P1u, P3u, du), (Bw, P1w, P3w, dw)):
+                check("(14) ord P1 = b + w(B)", tor(P1) == chord(*B[0]) + wcode_set([c_[0] for c_ in B]))
+                s3 = 0
+                for c_ in B: s3 ^= mul(mul(y(c_[0]) ^ y(c_[1]), y(c_[0]) ^ y(c_[1])), y(c_[0]) ^ y(c_[1])) ^ H.V([yx, y(c_[0]), y(c_[1])])
+                check("(14) P3 = sum eps^3 + sum V(x, a, a')", same(P3, s3))
+            K = BK[0]; eK = b[K] + 2 * mu[K]; wK = wcode_set([c_[0] for c_ in BK])
+            og = {'12': 0, '13': b[K], '23': 2 * mu[K], '14': 2 * mu[K], '24': 2 * mu[K] + b[K], '34': 4 * mu[K]}
+            for lm in Om:
+                check("(15) Omega_lm(B_K) >= eps + ord g_lm + w(B_K)", tor(Om[lm]) is None or tor(Om[lm]) >= eK + og[lm] + wK)
+            check("(15) Omega_12(B_K) = sum V(x,K) has order eps + w_f(B_K) (F1)",
+                  tor(Om['12']) == eK + gt_wB(list(BK), dK, v2(K[0] - K[1]), m[K]))
+            L = fam_digit_LB(chs, x, BK, Bu, Bw, dK, du, dw); o = tor(exact)
+            loc = min(v_[1] for v_ in fam.values() if v_[0] & (set(BK) | set(Bu) | set(Bw)))
+            check("(16) split family: ord >= digit LB > least refined family through its cherries >= m*",
+                  (o is None or o >= L) and L > loc >= mstar, (chs, x, BK, Bu, Bw, o, L, loc))
+    # (16) digit sweep (no series)
+    n = 0; worst = 10 ** 9
+    for _ in range(700):
+        g = gt_gen(rnd, rnd.choice([4, 5, 6, 7, 8]), rnd.choice([3, 4, 5, 6]))
+        if g is None: continue
+        chs, x = g; fam, _, _ = gt_families(chs, x)
+        for (BK, Bu, Bw, dK, du, dw) in gt_split_families(chs, x).values():
+            L = fam_digit_LB(chs, x, BK, Bu, Bw, dK, du, dw)
+            loc = min(v_[1] for v_ in fam.values() if v_[0] & (set(BK) | set(Bu) | set(Bw)))
+            assert L > loc, (chs, x, BK, Bu, Bw); n += 1; worst = min(worst, L - loc)
+    COUNT["(16) sweep: split-family digit LB > least refined family through its cherries"] += n
+    check("(16) sweep: smallest margin >= 1", worst >= 1, worst)
+    # (16) named set F at family level: the class-(8,1) set of K enters with its code weight
+    chs, x = NAMED_F
+    for (BK, Bu, Bw, dK, du, dw) in gt_split_families(chs, x).values():
+        if set(Bu) | set(Bw) == {(6, 14), (2, 10)} and (5, 13) in BK:
+            exact = 0
+            for K in BK:
+                for u in Bu:
+                    for w in Bw:
+                        for p in u:
+                            for q in w: exact ^= V([x, *K, p, q])
+            got = (len(BK), wcode_set([c_[0] for c_ in BK]), tor(exact), fam_digit_LB(chs, x, BK, Bu, Bw, dK, du, dw))
+            check("(16) named set F: B_K = four class-(8,1) cherries, w(B_K) = 6, split family order 49 >= digit LB 44 > 36 = m*",
+                  got == (4, 6, 49, 44), got)
+
 if __name__ == "__main__":
     t0 = time.time()
     rnd = random.Random(20261012)
@@ -990,5 +1138,6 @@ if __name__ == "__main__":
     part8_9_10(random.Random(20261013))
     part11(random.Random(20261014))
     part12(random.Random(20261015))
+    part13_16(random.Random(20261016))
     for key in sorted(COUNT): print("%-100s %7d" % (key, COUNT[key]))
     print("ALL ASSERTS PASSED  %.0f s" % (time.time() - t0))
