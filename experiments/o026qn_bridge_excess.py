@@ -370,6 +370,13 @@ Claims.
       [T] On 401 sets every g_i >= 1, every rung >= 2, and tight coefficients come in adjacent pairs only (rungs (1,2) 24, (2,3) 17, (3,4)
       16, (4,5) 15); orbit g = (2, 11, 1, 1, 7).  [D] R2 at N = 7 is tight exactly when the rung (3,4) is: 2 ord X <= ord P3 - ord V - 2.
       Scratch (twins35): gstil.py, resform.py, ladder.py.
+  (44) The residue mass X as a node sum.  [P] With lambda_i = 1/F'(w_i) (sum lambda = 0) and the 2-adic tree of the classes, each node
+      represented by its least class (A the child holding it, B the other, delta = w_rep(B) + w_rep(A), ord delta = the node's chord),
+      telescoping and additivity of squaring give X = sigma5/sigma7 = sum_(nodes) delta_nu Lambda(B_nu)^2, Lambda(B) = sum_(j in B) lambda_j:
+      a dipole times a squared partial residue mass, the weighted form of Lemma 27.2's recursion.  [T] The leading node terms are always
+      odd|odd splits; a unique minimal node gives ord X (263 of 302 sets); two tied minimal odd|odd nodes cancel (39 of 302), as in Lemma
+      27.2's parallelogram exception (orbit: the quad's two cherries at -64 cancel, X = -50).  Not done: the closed order of Lambda(B) on
+      the tree and the rung comparison with ord P3 - ord V.  Scratch (twins35): nodesum.py, nodepred.py.
 Scratch runs (jetL; not repeated here): cubeorb.py (level 64, one class set per Galois orbit k -> a k, a = 1 mod 4, every lift: N = 11, 273
 orbits, maximum 184, two orbits above 112; N = 13, 35 orbits, maximum 176, one orbit above 112; no vanishing; the alignment law on every
 orbit and lift), cubes.py (near-cubes: at 64 every orbit with every lift for N = 7, 9; at 128 N = 7 (81 orbits, every lift), 9 (243), 15 (31),
@@ -378,7 +385,7 @@ with B >= 212 at 128, sampled), dlib.py (affine descent over the lift cube using
 Claim 29 scratch (twins35): census29.py / cen2.py (230 random seven-point sets: least family unique except 3 two-way ties; every
 size-2 least family and every tie a cherry swap), odd29.py (14 odd-weight sets), tie29.py (8 two-way ties), swaplaw.py (40 + 10
 deciding pairs at N = 7, 9; at N = 9 two more are single-point moves, |U| = 4), dmove.py (124 random double moves), madic.py.
-Runtime: about 2.2 minutes (133 s measured).  The prize is not proved.
+Runtime: about 2.3 minutes (136 s measured).  The prize is not proved.
 """
 import itertools
 import random
@@ -3361,4 +3368,106 @@ if __name__ == "__main__":
         assert ones == [] or (len(ones) == 2 and ones[1] == ones[0] + 1)
     print(f"(43) N = 7 dictionary and g1..g5 closed forms; sigma5/sigma7 = sum w/F'^2, tau5/sigma7 = e6 Y + 1/e7; ladder rungs; "
           f"orbit g = (2, 11, 1, 1, 7) [{time.time() - t0:.0f} s]")
+    # ---- (44): the residue mass X as a sum over the nodes of the 2-adic tree ----
+    # (44a) [P] Node-sum identity.  Let lambda_i = 1/F'(w_i), so X = sigma5/sigma7 = sum_i w_i lambda_i^2 (claim 43), and sum_i lambda_i =
+    # h_(-(N-1)) = 0.  Take the binary 2-adic tree of the classes; give every node nu its least class as representative, let A_nu be the
+    # child holding it and B_nu the other child, delta_nu = w_rep(B) + w_rep(A) (ord delta_nu = the chord of nu, exactly).  Telescoping along
+    # the path, w_j = w_rep(root) + sum_(nu : j in B_nu) delta_nu; since squaring is additive in characteristic 2, sum_(j in B) lambda_j^2 =
+    # Lambda(B)^2 with Lambda(B) = sum_(j in B) lambda_j, and the root term carries (sum lambda)^2 = 0.  Hence
+    #   X = sum_(internal nodes nu) delta_nu Lambda(B_nu)^2:
+    # a dipole of the node times the squared partial residue mass of one child -- the weighted form of Lemma 27.2's recursion.
+    # (44b) [T] The leading node terms are always at odd|odd splits; when the minimal node term is unique (263 of 302 random seven-point
+    # sets) ord X equals it; when two minimal odd|odd nodes tie (39 of 302) they cancel, as in Lemma 27.2's parallelogram exception.  The
+    # Galois orbit {0,1,2,4,8,9,12}: node terms -22 (5|2), -36 (4|1), -48 (2|2), -64 (1|1), -64 (1|1), -36 (1|1); the two -64 cherries of
+    # the quad {0,4,8,12} cancel and X sits at -50.  Not done: the closed order of Lambda(B) on the tree (a divided difference of
+    # prod_(i not in B) 1/(T + w_i), with binomial parity coefficients) and the comparison with ord P3 - ord V that the rung (3,4) needs.
+    def cm44(a, b_):
+        r = 0
+        while b_:
+            if b_ & 1:
+                r ^= a
+            a <<= 1
+            b_ >>= 1
+        return r
+
+    def trie44(J, idx, bit=0):
+        if len(idx) == 1:
+            return idx[0]
+        while True:
+            L = [i for i in idx if not (J[i] >> bit) & 1]
+            R = [i for i in idx if (J[i] >> bit) & 1]
+            if L and R:
+                return (bit, trie44(J, L, bit + 1), trie44(J, R, bit + 1))
+            bit += 1
+
+    def leaves44(t):
+        return [t] if isinstance(t, int) else leaves44(t[1]) + leaves44(t[2])
+
+    def nodes44(J):
+        ks = [1 + 4 * j for j in J]
+        H_ = (max(ks) - 1) // 2
+        bb = [((1 << k_) - 1) << (H_ - (k_ - 1) // 2) for k_ in ks]
+        bbar = 0
+        for t_ in bb:
+            bbar ^= t_
+        w = [t_ ^ bbar for t_ in bb]
+        N = len(w)
+        Fp = []
+        for i in range(N):
+            p_ = 1
+            for a in range(N):
+                if a != i:
+                    p_ = cm44(p_, w[i] ^ w[a])
+            Fp.append(p_)
+        D = 1
+        for f_ in Fp:
+            D = cm44(D, f_)
+        lam = []
+        for i in range(N):
+            p_ = 1
+            for j in range(N):
+                if j != i:
+                    p_ = cm44(p_, Fp[j])
+            lam.append(p_)
+        Xn = 0
+        for i in range(N):
+            Xn ^= cm44(w[i], cm44(lam[i], lam[i]))
+        out = []
+
+        def walk(t_):
+            if isinstance(t_, int):
+                return
+            bit, A, B = t_
+            la, lb = leaves44(A), leaves44(B)
+            ra, rb = min(la, key=lambda i: J[i]), min(lb, key=lambda i: J[i])
+            if J[rb] < J[ra]:
+                A, B, la, lb, ra, rb = B, A, lb, la, rb, ra
+            Lb = 0
+            for j in lb:
+                Lb ^= lam[j]
+            out.append((len(la), len(lb), cm44(w[ra] ^ w[rb], cm44(Lb, Lb))))
+            walk(A)
+            walk(B)
+        walk(trie44(J, list(range(N))))
+        tot = 0
+        for _, _, t_ in out:
+            tot ^= t_
+        assert tot == Xn                                                                          # (44a)
+        oD = 2 * ord1(F2L(D))
+        return ord1(F2L(Xn)) - oD, [(na, nb, ord1(F2L(t_)) - oD if t_ else None) for na, nb, t_ in out]
+    oX, terms = nodes44([0, 1, 2, 4, 8, 9, 12])
+    assert oX == -50 and terms == [(5, 2, -22), (4, 1, -36), (2, 2, -48), (1, 1, -64), (1, 1, -64), (1, 1, -36)]
+    rnd = random.Random(44)
+    uniq = 0
+    for _ in range(14):
+        oX, terms = nodes44(sorted(rnd.sample(range(0, 64), 7)))
+        fin = [t_ for t_ in terms if t_[2] is not None]
+        mn = min(t_[2] for t_ in fin)
+        lead = [t_ for t_ in fin if t_[2] == mn]
+        assert all(na % 2 == 1 and nb % 2 == 1 for na, nb, _ in lead)                             # (44b)
+        if len(lead) == 1:
+            assert oX == mn
+            uniq += 1
+    print(f"(44) X = sum_nodes delta Lambda(B)^2 exact; leading nodes odd|odd, ord X = unique minimal node ({uniq} of 14); orbit X at -50 "
+          f"after the quad's two cherries cancel [{time.time() - t0:.0f} s]")
     print("all claims pass.  The prize is not proved.")

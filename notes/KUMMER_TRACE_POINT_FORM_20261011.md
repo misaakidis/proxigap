@@ -4173,6 +4173,35 @@ claim 27).
   - Forward in fold-time the slack can only grow, so an induction must start from configurations that are not folds of coarser ones.
   - On the 2-adic tree, every subtree is such a fold; only the top split is new. The prize is not proved.
 
+**(44) The residue mass is a sum over tree nodes `[P]` / `[T]`** (harness `experiments/o026qn_bridge_excess.py`, claim 44).
+- `[P]` *Node-sum identity.*
+  - With `λ_i = 1/F′(w_i)`, `X = σ₅/σ₇ = Σ_iw_iλ_i²` (claim 43) and `Σλ_i = 0`.
+  - On the 2-adic tree, give each node its least class as representative. Let `δ_ν = w_rep(B) + w_rep(A)` (order = the node's chord) and
+    `Λ(B) = Σ_{j∈B}λ_j`, the partial residue mass of the child not holding the representative.
+  - Telescoping, plus additivity of squaring in characteristic 2, gives **`X = Σ_{internal ν} δ_ν·Λ(B_ν)²`**: each node contributes its
+    dipole times the square of one child's partial residue mass. This is the weighted form of tie lemma 27.2's recursion.
+  - Asserted on 302 scratch sets and 15 harness sets.
+- `[T]` *Leading structure.*
+  - The minimal node terms always sit at odd|odd splits.
+  - A unique minimal node sets `ord X` (263 of 302).
+  - Two tied minimal nodes cancel (39 of 302); this is the parallelogram exception of 27.2.
+  - On the Galois orbit, the quad `{0,4,8,12}` supplies two cherry terms at −64 (π-ticks) that cancel, and `X` lands at −50.
+  - A cherry gives two equal point terms but only one node term, which is why the point-level parity fails.
+- *Open.* The closed order of `Λ(B)` (a divided difference of `Π_{i∉B}1/(T + w_i)` over `B`) and the rung comparison with `P₃`'s least
+  family. The prize is not proved.
+
+**Integrality needs the whole torus structure: ablations of the chord law `[T]`** (scratch, fold `jetR2/ablate.py`, `chordmodels*.py`).
+- Exact S-fraction orders were recomputed from the Hankel/committee-sum dictionary (o026qr claim 13). The Box census still stands (500 sets
+  at `N = 7`, 200 at `N = 9`, 60 at `N = 11`, all integral), and so does the deletion table (Box 432/432).
+- Writing `y_a = y_{k₀} + M_aD_{(k_a−k₀)/4}(u)` and replacing one factor breaks integrality in every case:
+  - the midpoint unit `M_a`: 5/40;
+  - the Dickson unit part: 3–6/40;
+  - the whole Dickson factor: 7/40.
+- Perturbing Box points by `u^L·(random)` breaks integrality for `L ≤ 8`.
+- Geometric circle points `q^k`, for any base `q`, are integral, since `u ↦ (q + 1/q)²` transfers it.
+- `[D]` Integrality is carried by the exact torus structure: the points `t^{k_a}` form a subset of one cyclic group. The chord law has to be
+  used as a cocycle across all pairs at once. This is also where fold-time acts linearly (`q ↦ q²`, `k ↦ 2k − 1`). The prize is not proved.
+
 **The resonance route: the frequency-pulling series `[P]` / `[T]` / `[D]` / `[C]`** (harness `experiments/o026qo_lift_depth.py`, claim 17).
 *Dictionary.* `P(u) = Σ_{j≤8} h_j u^j` is the response function, `u₀ = w₀ − 1` the commensurate driving frequency, `r₁` the natural frequency,
 and `excess = v(u₀ − r₁) − 16` the small divisor. Nothing below uses Liouville, the product formula or norms.
