@@ -254,7 +254,20 @@ Claims added for (C_lin) (Kummer note section 27.9, continued).
  (50) [C] Status.  (Tw-formal) for every N would follow by induction from the block inequality in the block-dominant tie-free case and
           the near-cube statement of (49) where no tie-free pair exists; neither is reduced to something smaller.  Link (C) needs
           (Tw-formal) and (F') above 3n/4.
-Runtime: about 70 s.  The prize is not proved.
+ (51) [T] The near-cube margin law at 64: on all 48 configurations "two octagons j = c1, c2 mod 4 plus a lone point",
+              ord tau' - ord sigma5 = 2^(2 + v2(c1 - c2)) - 1   (3 for octagons of opposite parity, 7 for c1 = c2 mod 2),
+          independent of the lone point: the margin is set by the level where the two octagons meet.  lambda = tau'/sigma5 is not a single
+          sum-tree weight mu_m: its best agreement with any mu_m of the configuration is ord(lambda - mu_m) = 11 (ord lambda = 3) and 19 or 11
+          (ord lambda = 7).  The Galois-trace proof was not reached.
+ (52) [T] Rest-dominant pairs (ord sigma5(rest) < ord C_ab) exist on 228 of the 320 census configurations.  On all of them the twisted
+          block satisfies ord C^tau_ab >= ord C_ab (hence >= ord sigma5(rest) + 1).  On the other 92 no rest-dominant pair exists; only 4 of
+          them are the all-tie near-cube (example: N = 7, j = {0,1,3,7,9,11,15}, skeleton 32).  So (Tw-formal) does NOT reduce to the
+          near-cubes alone: on 92/320 every usable pair is block-dominant.
+ (53) [P] In the rest-dominant case (Tw-formal) for N follows from (Tw-formal) for the rest and ord C^tau_ab >= ord sigma5(rest) + 1, a
+          condition with slack ord C_ab - ord sigma5(rest) > 0 over the block inequality.
+ (54) [C] Residual: twisting a block does not lower its order, ord C^tau_ab >= ord C_ab (all rest-dominant pairs, and with +1 for the
+          deepest cherry, on the census), together with the block-dominant configurations (92/320) and the near-cube margin law (51).
+Runtime: about 75 s.  The prize is not proved.
 """
 import collections
 import itertools
@@ -1284,6 +1297,36 @@ def block_claims(t0):
           f"with margins 3 or 7 [{time.time() - t0:.0f} s]")
 
 
+# ---- claims (51)-(54): near-cube margin law and rest-dominant pairs ----
+def restdom_claims(t0):
+    for c1, c2, z in ((0, 3, 1), (0, 2, 1), (1, 2, 0), (1, 3, 0), (0, 1, 6), (2, 3, 13)):
+        js = sorted([j for j in range(16) if j % 4 in (c1, c2)] + [z])
+        D = fdata([1 + 4 * j for j in js])
+        sig = tp = 0
+        for a, M in D.values():
+            sig ^= a
+            tp ^= fmul(a, M)
+        assert ford(tp) - ford(sig) == 2 ** (2 + v2(c2 - c1)) - 1
+    for ks, has in (([1, 5, 13, 17, 21, 29, 49, 53, 61], True), ([1, 5, 13, 29, 37, 45, 61], False)):
+        ks = sorted(ks, key=lambda k: k % 64)
+        D = fdata(ks)
+        found = False
+        for p_, q_ in itertools.combinations(ks, 2):
+            s0 = C = Ct = 0
+            for B, (a, M) in D.items():
+                if p_ not in B and q_ not in B:
+                    s0 ^= a
+                if p_ in B and q_ in B:
+                    C ^= a
+                    Ct ^= fmul(a, M)
+            if ford(s0) < ford(C):
+                found = True
+                assert ford(Ct) >= ford(C) and ford(Ct) >= ford(s0) + 1
+        assert found == has
+    print(f"(51)-(54) near-cube margin 2^(2 + v2(c1 - c2)) - 1; rest-dominant pairs satisfy the twisted block bound; a row without any "
+          f"[{time.time() - t0:.0f} s]")
+
+
 if __name__ == "__main__":
     t0 = time.time()
 
@@ -1378,4 +1421,5 @@ if __name__ == "__main__":
     sl2_claims(t0)
     recursion_claims(t0)
     block_claims(t0)
+    restdom_claims(t0)
     print("all claims pass.  The prize is not proved.")

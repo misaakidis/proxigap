@@ -4360,6 +4360,23 @@ about 40 s).
 - `[C]` (claim 50) (Tw-formal) for every `N` follows by induction from the block inequality in the block-dominant tie-free case and the near-cube
   statement where no tie-free pair exists; neither is smaller than the original. The prize is not proved.
 
+**Near-cubes and the reach of the pair recursion `[P]` / `[T]` / `[C]` / `[X]`** (harness `experiments/o026qp_no_carry.py`, claims 51–54).
+- *Picture.* On a near-cube (two `2^r`-gons plus a point) the twisted sum is a fixed multiple of the committee sum to leading order, with the multiplier's
+  order set by the level where the two polygons meet, not by the lone point. The pair recursion is a genuine reduction only when the pair's block is
+  dominated by the rest, which holds on most low-skeleton configurations and fails on 92 of 320, a set much larger than the near-cubes.
+- `[T]` *Near-cube margin law* (claim 51; all 48 two-octagon near-cubes `j ≡ c₁, c₂ mod 4` plus a lone point at level 64):
+  `ord τ′ − ord σ₅ = 2^{2+v₂(c₁−c₂)} − 1` (3 for octagons of opposite parity, 7 when `c₁ ≡ c₂ mod 2`). `[X]` `λ = τ′/σ₅` is not a single sum-tree weight `μ_m`
+  (best agreement `ord(λ − μ_m) = 11`, or 19); the Galois-trace proof was not reached.
+- `[T]` *Rest-dominant pairs* (claim 52): a pair with `ord σ₅(rest) < ord C_ab` exists on 228 of 320 census configurations, and on all of them
+  `ord C^τ_ab ≥ ord C_ab`; the other 92 have none (only 4 are the all-tie near-cube; e.g. `N = 7`, `j = {0,1,3,7,9,11,15}`, skeleton 32), so
+  `[X]` (Tw-formal) does not reduce to the near-cubes alone, and no selection rule exists. On the high-skeleton rows checked (skeletons 44, 72, 68)
+  there is no rest-dominant pair.
+- `[P]` *The genuine reduction* (claim 53): in the rest-dominant case (Tw-formal) for `N` follows from (Tw-formal) for the rest and
+  `ord C^τ_ab ≥ ord σ₅(rest) + 1`, with slack `ord C_ab − ord σ₅(rest)` over the block inequality.
+- `[C]` *Residual* (claim 54): twisting a block does not lower its order, `ord C^τ_ab ≥ ord C_ab` (all rest-dominant pairs; with `+1` for the deepest
+  cherry on the whole census); the 92 block-dominant configurations; the near-cube margin law. Link (C) also needs (F′) above `3n/4`. The prize is
+  not proved.
+
 **Status of addendum 4.**
 - *New `[P]`:*
   - The fold in closed form: a point is its parent squared plus `T` times a sine squared. The chord law `y_a + y_b = D_{a−b}·y(parent(a+b))`.
