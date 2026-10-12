@@ -126,7 +126,25 @@ Claims.
       values (the pair's orientation), r1(L) moves with the other bits, each bit of the flag pulling r1 one series class closer.
       [P]/[D] Damping.  v(G) = v(P'(r1)) + v(u0 - r1) with v(P'(r1)) = v(h_8) + 24 fixed by the class set: the "width" (spacing of r1 from the
       other roots, all at valuation <= 8) sets the response scale and gives no bound on v(u0 - r1); Krasner's lemma imposes nothing here.
-Runtime: about 50 s (42 s at load about 1).  The prize is not proved.
+  (18) [T] Zoom cost per flag step, eleven points (octagon pair (5,37), the same pulling series as (17), all terms of depth <= 216).
+      Series depth classes D: 56 (h2), 92 (h3), 104 (h2^3), 112 (h4), 116 (h2 h3), 140 (h2^2 h3), 144 (h2^2, Catalan 2 pushes it from 80),
+      152 (h3^2), 156 (h5), 172 (h3 h4), 180 (h6, h2 h5), 192 (h2^4, Catalan 14 pushes it from 128), 200, 208, 212, 216.
+      After all of them, v(u0 - partial sum) = excess + 16 on one lift of every flag level (64, 88, 96, 112, 120, 128, 136, 144, 152, 160, 200).
+      The class at which a level's partial sums first leave the deepest lift's: 48 -> 56, 72 -> 56, 80 -> 92, 96 -> 104, 104 -> 116,
+      112 -> 116, 120 -> 116, 128 -> 140, 136 -> 144, 144 -> 156; the deepest lift reaches 192 at class 172 and 200 only at class 192.
+      [X] "one series class per flag step" (seven points, (17)) is not a law: at eleven points class 56 decides two steps and class 116 three.
+      Gaps (zoom cost) 24, 8, 16, 8, 8, 8, 8, 8, 8, 40: the first is d_2 - 16 = 24; every gap is <= n/2 = 32 except the last, 40 > n/2 (all
+      < n).  The last step is paid partly by the Catalan-pushed h2^4 term (192 -> 200): an even Lagrange coefficient that moves a term down
+      a turn lands it inside the final gap.  So the bound that holds on the data is gap <= 40 = n/2 + 8, not n/2.
+      [T] Tree levels of the steps (minimal-weight representatives of each step's new form; level = v2 of the class difference mod n, 5 =
+      quarter turn): seven points 80: {1,17,33,49} (4,5); 96: {1,17} (4); 104: {1,33} or {17,49} (5); 112: {5,37} (5).  Eleven points
+      72: octagon {5,21,37,53} (4,5); 80: {17,25,49,57} (3,5); 96: {21,37} (4); 104: {17,49} (5); 112: four-sets with levels (2,3,4);
+      120: {9,13} (2); 128: (3,4); 136: any of levels 2-5; 144: level 2; 184: levels 2-4 (the octagon block against the singles).
+      So the steps start on the deepest cherries (quarter- and eighth-turn pairs) and end on the shallow levels: the trend is the climb from
+      the deepest cherries toward the root, but it is not monotone (104 returns to level 5 after 96 at level 4, 128 returns to 3-4 after
+      120 at 2).  [X] "a step's cost is read from its tree level": 7-pt costs 32, 16, 8, 8 against levels 5, 4, 5, 5; 11-pt 8 at level 2 (120)
+      and 8 at level 5 (104).  (c) not attempted.
+Runtime: about 60 s (42 s at load about 1).  The prize is not proved.
 """
 import itertools
 import random
@@ -714,6 +732,89 @@ def part17(F7):
           f"agreement excess + 16 [{time.time() - t:.0f} s]")
 
 
+def part18(F11):
+    t = time.time()
+    from math import factorial as fa, prod
+    from itertools import groupby
+    n = 64
+    C = F11.C
+    I, J = 1, 7
+    levels = {}
+    for L in range(2 ** 10):
+        levels.setdefault(F11.ex[L], L)
+    assert sorted(levels) == [48, 72, 80, 96, 104, 112, 120, 128, 136, 144, 184]
+    seqs = {}
+    for ex, L in levels.items():
+        ks = lifted(ELEVEN, L, n)
+        tot = {e: [0] * n for e in range(-4, 5)}
+        for m in range(2 * n):
+            k2 = list(ks)
+            k2[J] = (ks[I] + n + m) % (2 * n)
+            F = C.G(k2)
+            for e in tot:
+                tot[e] = C.add(tot[e], C.mul(F, C.mono(-m * e)))
+        c = {e: [x // (2 * n) for x in tot[e]] for e in tot}
+        h = []
+        for jj in range(9):
+            x = [0] * n
+            for e in c:
+                x = C.add(x, C.scal(comb(e + 4, jj), c[e]))
+            h.append(x)
+        u0 = C.sub(C.mono((ks[J] - ks[I] - n) % (2 * n)), C.mono(0))
+        d = [C.val(x) + j * (n // 2) - F11.floor for j, x in enumerate(h)]
+        assert d == [16, 16, 40, 76, 96, 140, 164, 200, 216]
+        T = []
+        for ms in itertools.product(range(9), range(5), range(4), range(3), range(2), range(2), range(2)):
+            m = {j: x for j, x in zip(range(2, 9), ms) if x}
+            if not m:
+                continue
+            M = sum(j * x for j, x in m.items())
+            k = sum(m.values())
+            cf = fa(M) // (fa(M - k + 1) * prod(fa(x) for x in m.values()))
+            dep = 32 + sum(x * (d[j] - 16) for j, x in m.items()) + n * v2(cf)
+            if dep <= 216:
+                T.append((dep, m, cf, M, k))
+        T.sort(key=lambda z: z[0])
+        D = max(z[3] for z in T) + 1
+        pw = {}
+
+        def P(j, e):
+            if (j, e) not in pw:
+                r = C.mono(0)
+                for _ in range(e):
+                    r = C.mul(r, h[j])
+                pw[(j, e)] = r
+            return pw[(j, e)]
+        vh1 = C.val(h[1])
+        acc = C.add(C.mul(u0, P(1, D)), C.mul(P(0, 1), P(1, D - 1)))
+        seq = [(32, C.val(acc) - D * vh1)]
+        for dep, grp in groupby(T, key=lambda z: z[0]):
+            for _, m, cf, M, k in grp:
+                tt = C.scal(cf * (-1) ** (M + 1), P(0, M - k + 1))
+                for j, x in m.items():
+                    tt = C.mul(tt, P(j, x))
+                acc = C.sub(acc, C.mul(tt, P(1, D - (M + 1))))
+            seq.append((dep, C.val(acc) - D * vh1))
+        assert seq[-1][1] == ex + 16, (ex, seq)
+        seqs[ex] = seq
+    deep = seqs[184]
+    leave = {}
+    for ex, sq in seqs.items():
+        if ex == 184:
+            continue
+        leave[ex] = next(a[0] for a, b in zip(sq, deep) if a[1] != b[1])
+    assert leave == {48: 56, 72: 56, 80: 92, 96: 104, 104: 116, 112: 116, 120: 116, 128: 140, 136: 144, 144: 156}
+    dd = dict(deep)
+    assert dd[172] == 192 and dd[180] == 192 and dd[192] == 200
+    lv = sorted(levels)
+    gaps = [b - a for a, b in zip(lv, lv[1:])]
+    assert gaps == [24, 8, 16, 8, 8, 8, 8, 8, 8, 40] and max(gaps[:-1]) <= n // 2 < gaps[-1] < n
+    forms = [F11.form_classes(r["form"]) for r in F11.rows[1:]]
+    assert forms[0] == {5, 21, 37, 53} and forms[1] == {17, 25, 49, 57} and forms[5] == {9, 13}
+    print(f"(18) eleven-point pulling series reaches excess + 16 on all 11 levels; steps leave at classes 56,56,92,104,116,116,116,140,144,156; "
+          f"gaps <= 32 except the last 40 [{time.time() - t:.0f} s]")
+
+
 if __name__ == "__main__":
     t0 = time.time()
     F7, F11 = part1_2_3()
@@ -727,4 +828,5 @@ if __name__ == "__main__":
     part15(F7)
     part16()
     part17(F7)
+    part18(F11)
     print(f"all claims hold [{time.time() - t0:.0f} s].  The prize is not proved.")

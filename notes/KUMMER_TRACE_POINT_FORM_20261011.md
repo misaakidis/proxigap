@@ -3621,6 +3621,36 @@ and `excess = v(u₀ − r₁) − 16` the small divisor. Nothing below uses Lio
   bits match at most one series class per flag step, so at most `N − 1` classes, would bound `v(u₀ − r₁)` by the depth of the `N`-th class. This
   is the step bound (S) in series form. Checked on the seven-point set only; the eleven-point set (agreement up to 200) was not run.
 
+**The trigonometric dictionary, and zooming toward `x = 1` `[P]` / `[D]`.** With `x = e^{iφ}` every model object is a half-angle function
+(exact identities in `Z[x^{±1/2}]`):
+- `T = x + 1/x − 2 = −4 sin²(φ/2)`; `Box_k = sin(kφ/2)/sin(φ/2)` (Dirichlet kernel); `η_k = 2 + T·Box_k² = 2 cos kφ` (double angle).
+- The Artin–Schreier coordinate `x/(x − 1) = ½ − (i/2)·cot(φ/2)`, and `θ² − θ = 1/T` is `1 + cot² = csc²`.
+- The chord law is sum-to-product, `η_a − η_b = T·Box_{a+b}·Box_{a−b}` (`sin²A − sin²B = sin(A+B) sin(A−B)`); the product law is product-to-sum.
+- The fold of the cotangent coordinate is Frobenius plus one carry: `θ(x²) = θ(x)² − 2θ²/(x + 1)`; the fold of the sine is `sin 2α = 2 sin α cos α`,
+  whose `2` is the sine bit of `value(2F) = 2·value(F) + u(F)`.
+- `[D]` *Reading.* At `x = 1` every chord is `0/0`; dividing by `T^{10}` and taking limits glues it to the integer Vandermonde `Π(a + b)(a − b)`,
+  which is the floor `−20`. Cherries are second-order `0/0`s, and the class trie reads as the tree of successive blow-ups. 2-adically the arc
+  length of a root of unity is zero, so the zoom stops at the chord coordinate, and `2 = π^n` identifies one arithmetic carry with one turn of
+  geometric depth. An accident is the interference of the two. The lift bits reverse rotation senses: the cosine is blind to them, only the
+  sines (the twisted channel) see them.
+
+**Zoom cost per flag step `[T]` / `[X]` / `[C]`** (harness `experiments/o026qo_lift_depth.py`, claim 18). Eleven-point set
+`(65, 5, 73, 13, 17, 85, 25, 37, 113, 117, 57)` at `n = 64`, octagon pair `(5, 37)`, every Lagrange term of depth `≤ 216`.
+- `[T]` The coefficient depths `d_j = 16, 16, 40, 76, 96, 140, 164, 200, 216` are the same on one lift of every level. The series depth classes
+  are 56 (`h₂`), 92 (`h₃`), 104 (`h₂³`), 112 (`h₄`), 116 (`h₂h₃`), 140, 144 (`h₂²`, pushed from 80 by its Catalan coefficient 2), 152, 156, 172,
+  180, 192 (`h₂⁴`, pushed from 128 by Catalan 14), then 200–216. After all classes the agreement is `excess + 16` on every one of the 11 levels.
+- `[X]` *"One series class per flag step"* (claim 17, seven points) is not a law: at eleven points class 56 decides two steps and class 116 three.
+- `[T]` *Zoom cost.* The gaps per step are 24, 8, 16, 8, 8, 8, 8, 8, 8, 40 (seven points: 32, 16, 8, 8). The first is `d₂ − 16`. All are below
+  `n`, and all but the last are `≤ n/2`; the last (40) is paid partly by the Catalan-pushed `h₂⁴` term, an even Lagrange coefficient moved a turn
+  down. The data support gap `≤ n/2 + 8`.
+- `[T]` *Tree levels.* The lift bits paying each step start on the deepest cherries (quarter- and eighth-turn pairs) and end on shallow levels,
+  so zoom level roughly tracks blow-up level, but not monotonically (at eleven points the step to 104 returns to level 5 after level 4, and the
+  step to 128 returns to levels 3–4 after level 2).
+- `[X]` *"A step's cost is read from its tree level."* Seven points: costs 32, 16, 8, 8 at levels 5, 4, 5, 5. Eleven points: cost 8 at level 2 and
+  at level 5.
+- `[C]` *Reading.* `u ≤ pad + (N − 1)·(n/2 + 8)` on both sets (eleven points: `4 + 10·40`). It needs the window (W) and a per-step cost bound,
+  both open. The bound is linear in `n` for fixed `N`, not uniform in `N`. The prize is not proved.
+
 **What remains, in CORE2's terms.**
 - CORE2 (framework §§166, 178) needs `G ≠ 0` and a seed birth bound `B(n)` linear in `n`. The data give `B(64) = 184` and `B(128) ≥ 344`.
 - Skeleton half: `[P]` wherever the uniform law is proved (`≤ 2n − 36`). It transfers to the true skeleton below `3n/4` `[P]`, and above `3n/4` by
