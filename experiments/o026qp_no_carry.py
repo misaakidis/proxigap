@@ -975,7 +975,48 @@ Claims added for (C_lin) (Kummer note section 27.9, continued).
               (c) the U5 inequality, which is equivalent to g_3 >= 1 (170) and reduced here to (i)-(iii).
           - Claim 46's variance form (the rung (3,4)) is an alternative route, not used here; its separation lemma remains [C].
           - Not proved.  o026qr claim 12 remains [C].  The prize is not proved.
-Runtime: about 2.9 minutes (175 s measured).  The prize is not proved.
+ (173) [P] The S_k law for every odd k (task i).  At a top node (K0 odd, K1 even with top chord delta1, s = sum_(K1) Box, ord s = 2d beta,
+          x = K1 - c1, eta' = c1 + centre(K) of order exactly d), (164) gives
+              S_k = sum_(i>=1) C(k, i) F_(k-i)(K0) s^i + sum_(m=1..k) C(k, m) P_m(x) eta'^(k-m).
+          Bound each term (ord s >= 2d throughout):
+            - The K0 part is >= ord s + 2(k - 1) d.
+            - m = 1 gives k s eta'^(k-1), exactly at ord s + (k - 1) d (k is odd).
+            - m = 2 gives s^2 eta'^(k-2), which is >= ord s + kd.
+            - For m >= 3, the proof of (163) gives ord P_m(x) >= ord s + (m - 1) delta1 when K1 is odd|odd or its halves do not cancel.
+              When the halves cancel (claim 135: by exactly delta1) it gives ord P_m(x) >= ord s + (m - 2) delta1.  So every m >= 3
+              term is >= ord s + (k + 1) d, except m = 3 when K1 is even|even with delta1 = 2d and cancelling: the fold-critical case,
+              beta odd >= 3.
+          Non-critical nodes: S_k sits exactly at ord s + (k - 1) d.
+          At a fold-critical node, S_k = s eta'^(k-1) + C(k, 3) P3(x) eta'^(k-3) + R with ord R >= ord s + (k + 1) d.  By Lucas,
+          C(k, 3) is odd exactly when k = 3 mod 4: it is C(k, 3) that decides, not C(k, 2).
+            - k = 1 mod 4: S_k is exact at ord s + (k - 1) d.
+            - k = 3 mod 4: S_k = eta'^(k-3) L + R with L = P3(x) + s eta'^2.  At k = 3, S_3 = L + s^2 eta' + s^3, and claim 159
+              puts S_3 exactly at ord s + 4d - 1, so ord L = ord s + 4d - 1.  Hence ord S_k = ord s + (k - 1) d + 2d - 1, below R.
+          So S_k sits at ord s + (k - 1) d, plus 2d - 1 exactly when the node is fold-critical and k = 3 mod 4, for every odd k and every
+          r.  The k = 3 case needs 159's t-count; every other k follows from it and (163).  Checked for k = 3..15 on 300 splits
+          (d = 1 to 8, r = 0 and r != 0), including the refined bound P_m >= P1 + (m - 2) delta1 and the split S_k = eta'^(k-3) L + R
+          at all 32 fold-critical splits.
+ (174) [P] Consequences.  S7 = S3 + 4d at every node: a_nu + 4 d_nu, with a_nu := ord S3(nu).  The a_nu along the odd spine are pairwise
+          distinct (claim 160's residues: a_nu = 0, -1 mod 2 d_nu, and mod 4 d_nu it is 2 d_nu (beta even), 0 with a_nu = 4 d_nu
+          (beta = 1), or 2 d_nu - 1 (critical)).  This settles the S7 law (input (i) of 171), so the cross pieces of 171 are [P]:
+          X(nu, mu) = a_nu + a_mu + 4 d_nu exactly (nu above mu; the other product is 4(d_mu - d_nu) deeper) and XU >= X + 1.
+ (175) [P] The pieces of sigma5 (task ii, in part).  Let m be sigma3's node, the least a (claim 160).
+          - The least cross piece is unique and contains m: replacing the partner with the larger a by m strictly lowers X.  Among the
+            partners, the values a_q + 4 d_m (q below m) are distinct, the values a_p + 4 d_p (p above m) are distinct, and the two
+            families never meet: mod 4 d_p one side is 0 or -1 and the other is 2 d_p or 2 d_p - 1, or it is 8 d_p against >= 16 d_p.
+          - At a critical node D = S5^2 exactly: S3 S7 sits at 2a + 4d and S5^2 at 2a + 2.  So D(nu) = 2 a_nu + 2, and these values are
+            pairwise distinct (4 d_nu mod 8 d_nu).
+          - At a non-critical node both products of D sit at 2a + 4d, so ord D(nu) >= 2 a_nu + 4 d_nu.  For nu != m this already
+            exceeds X(m, nu) = a_m + a_nu + 4 min(d): such D(nu) never carry.
+          - If m is critical, sigma5 = S5(m)^2 uniquely, so ord sigma5 = 2 ord sigma3 + 2.
+          What is left of (ii): when m is not critical, the candidates are the least X, D(m) and the critical D(nu), nu != m, and no
+          two of them may tie.  That needs the exact order of the non-critical D(m), the node's own sigma5 (an even cluster seen from
+          sum K0), which is the object of the node inequality (iii) that the twins have taken.  [T] On 200 sets the least piece is
+          unique, and the non-critical D >= 2a + 8d on all 925 such nodes of 600 scratch sets.
+ (176) [D] Status of g_3 >= 1 (equivalently claim 40's inequality, 170).  Input (i) is now [P] (173-174).  Input (ii) is [P] except
+          for ties among the least X, the non-critical D(m) and the critical D(nu).  Input (iii), the node inequality, is with the
+          twins.  The prize is not proved.
+Runtime: about 2.9 minutes (176 s measured).  The prize is not proved.
 """
 import collections
 import itertools
@@ -4541,6 +4582,128 @@ def node_hankel_claims(t0):
           f"(d, vanishing) {dict(sorted(nodeq.items(), key=str))} [{time.time() - t0:.0f} s]")
 
 
+# ---- claims (173)-(176): the S_k law for every odd k; the pieces of sigma5 down the odd spine ----
+def spine_law_claims(t0):
+    rnd = random.Random(173)
+
+    def halves(J):
+        bit = 0
+        while len({(j >> bit) & 1 for j in J}) == 1:
+            bit += 1
+        A = [j for j in J if not (j >> bit) & 1]
+        B = [j for j in J if (j >> bit) & 1]
+        return (1 << bit, A, B) if len(A) % 2 else (1 << bit, B, A)
+
+    def cpows(J, ks):
+        y = [ubox(1 + 4 * j) for j in J]
+        c = 0
+        for v in y:
+            c ^= v
+        out = {}
+        for k in ks:
+            s = 0
+            for v in y:
+                s ^= upow(v ^ c, k)
+            out[k] = s
+        return out
+
+    def esum(J):
+        s = 0
+        for j in J:
+            s ^= ubox(1 + 4 * j)
+        return s
+
+    def beta_of(K1, d):
+        return poly_mult_at_one(sum(1 << j for j in K1)) // (2 * d)
+
+    KO = (3, 5, 7, 9, 11, 13, 15)
+    # (173) the S_k law, and (174) its mechanism at a fold-critical node
+    law = collections.Counter()
+    mech = 0
+    for _ in range(300):
+        d0 = 1 << rnd.choice([0, 1, 2])
+        r0 = rnd.randrange(d0)
+        J = [r0 + d0 * m for m in rnd.sample(range(rnd.choice([16, 32])), rnd.choice([3, 5, 7, 9, 11]))]
+        d, K0, K1 = halves(J)
+        s = esum(K1)
+        o = uord(s)
+        beta = beta_of(K1, d)
+        crit = beta % 2 == 1 and beta >= 3
+        FK, F0 = cpows(J, KO), cpows(K0, KO)
+        for k in KO:
+            Sk = FK[k] ^ F0[k]
+            assert uord(Sk) == o + (k - 1) * d + (2 * d - 1 if crit and k % 4 == 3 else 0)
+        law[(d, crit)] += 1
+        if crit:
+            yK = [ubox(1 + 4 * j) for j in J]
+            cK = 0
+            for v in yK:
+                cK ^= v
+            c1 = ubox(1 + 4 * K1[0])
+            etap = c1 ^ cK
+            xs = [ubox(1 + 4 * j) ^ c1 for j in K1]
+            P = {m: 0 for m in range(1, 16)}
+            for v in xs:
+                for m in P:
+                    P[m] ^= upow(v, m)
+            dl, Ka, Kb = halves(K1)
+            assert dl == 2 * d and len(Ka) % 2 == 0
+            for m in range(3, 16):                                            # critical refinement of (163): P_m >= P1 + (m - 2) delta
+                assert P[m] == 0 or uord(P[m]) >= o + (m - 2) * 2 * d
+            L = P[3] ^ umul(s, upow(etap, 2))
+            assert uord(L) == o + 4 * d - 1
+            for k in KO:
+                if k % 4 == 3:
+                    rest = (FK[k] ^ F0[k]) ^ umul(upow(etap, k - 3), L)
+                    assert rest == 0 or uord(rest) >= o + (k + 1) * d
+            mech += 1
+    # (175) the pieces of sigma5: X(i, j) = a_i + a_j + 4 d_i, the least X unique and through sigma3's node; critical D = S5^2
+    piece = collections.Counter()
+    for _ in range(200):
+        J = rnd.sample(range(rnd.choice([32, 64, 128])), rnd.choice([7, 9, 11, 13]))
+        K = J
+        nodes = []
+        while len(K) >= 3:
+            d, K0, K1 = halves(K)
+            FK, F0 = cpows(K, (3, 5, 7)), cpows(K0, (3, 5, 7))
+            x = {k: FK[k] ^ F0[k] for k in (3, 5, 7)}
+            beta = beta_of(K1, d)
+            nodes.append((d, x, beta % 2 == 1 and beta >= 3))
+            K = K0
+        a = [uord(n[1][3]) for n in nodes]
+        assert len(set(a)) == len(a)
+        m = a.index(min(a))
+        F = cpows(J, (3, 5, 7))
+        s5 = umul(F[3], F[7]) ^ umul(F[5], F[5])
+        X = {}
+        for i, j in itertools.combinations(range(len(nodes)), 2):
+            v = umul(nodes[i][1][3], nodes[j][1][7]) ^ umul(nodes[j][1][3], nodes[i][1][7])
+            assert uord(v) == a[i] + a[j] + 4 * nodes[i][0]
+            X[(i, j)] = uord(v)
+        if X:
+            least = min(X.values())
+            who = [k for k, v in X.items() if v == least]
+            assert len(who) == 1 and m in who[0]
+        pcs = list(X.values())
+        for i, (d, x, cr) in enumerate(nodes):
+            D = umul(x[3], x[7]) ^ umul(x[5], x[5])
+            if cr:
+                assert uord(D) == 2 * uord(x[5]) == 2 * a[i] + 2
+            elif D:
+                assert uord(D) >= 2 * a[i] + 8 * d                             # [T]; 2 a + 4d is immediate
+                if i != m and X:
+                    assert uord(D) > least
+            if D:
+                pcs.append(uord(D))
+        assert pcs.count(min(pcs)) == 1 and min(pcs) == uord(s5)
+        if nodes[m][2]:
+            assert uord(s5) == 2 * a[m] + 2                                    # sigma3's node critical: sigma5 = S5(m)^2
+        piece[(len(nodes), nodes[m][2])] += 1
+    print(f"(173)-(176) S_k law for k = 3..15 on {sum(law.values())} splits {dict(sorted(law.items()))}, critical mechanism eta'^(k-3) L "
+          f"({mech}); sigma5 pieces: least X unique through sigma3's node, critical D = S5^2, least piece unique "
+          f"(spine nodes, m critical) {dict(sorted(piece.items()))} [{time.time() - t0:.0f} s]")
+
+
 if __name__ == "__main__":
     t0 = time.time()
 
@@ -4664,4 +4827,5 @@ if __name__ == "__main__":
     fold_engine_claims(t0)
     power_chain_claims(t0)
     node_hankel_claims(t0)
+    spine_law_claims(t0)
     print("all claims pass.  The prize is not proved.")

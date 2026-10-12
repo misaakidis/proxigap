@@ -4838,6 +4838,26 @@ claim 27).
   sketched, not proved. The upper bound (`S*` attained unless the far half is fold-critical) is (55c) once every other term is at or above
   tropical. So claim 15 becomes `[P]` once the corrected law is proved and the subleading orders are handled. The prize is not proved.
 
+**The `S_k` law for every odd `k`: Lucas on `C(k, 3)`; `σ₅`'s spine pieces `[P]` / `[T]` / `[D]`** (harness `experiments/o026qp_no_carry.py`, claims 173–176).
+- `[P]` (173) **The `S_k` law.** Expand `S_k = (K₀ part) + Σ_m C(k, m)P_m(x)η′^{k−m}`. The term `s·η′^{k−1}` is exact at `ord s + (k − 1)d`; the `K₀` part
+  and the `m = 2` term are deeper; for `m ≥ 3`, claim 163's proof gives `ord P_m ≥ ord s + (m − 1)δ₁` (or `(m − 2)δ₁` when `K₁`'s halves cancel), so
+  every `m ≥ 3` term is at least `ord s + (k + 1)d` except the `m = 3` term at a fold-critical node (`δ₁ = 2d`, cancelling halves).
+  - **`C(k, 3)` is odd exactly when `k ≡ 3` mod 4.** Then `S_k = η′^{k−3}L + R` with `L = P₃(x) + sη′²` and `R ≥ ord s + (k + 1)d`; claim 159 puts
+    `S₃ = L +` (deeper) at `ord s + 4d − 1`, so `ord S_k = ord s + (k − 1)d + 2d − 1` at a fold-critical node. For `k ≡ 1` mod 4, `S_k` is exact
+    at `ord s + (k − 1)d`. Every node, every `r`. Checked for `k = 3..15` on 300 splits (and the split `η′^{k−3}L + R` at all 32 fold-critical ones).
+- `[P]` (174) *Consequences.* `S₇ = S₃ + 4d` at every node. The values `a_ν = ord S₃(ν)` along the spine are pairwise distinct (claim 160's residues).
+  So claim 171's cross pieces are `[P]`: `X(ν, μ) = a_ν + a_μ + 4d_ν` exactly, and `XU ≥ X + 1`.
+- `[P]` (175) *`σ₅`'s pieces.* Let `m` be `σ₃`'s node (least `a`).
+  - The least cross piece is unique and contains `m` (replacing the partner with larger `a` by `m` lowers `X`; partner families are separated by
+    residues mod `4d_p`, or by magnitude when `β = 1`).
+  - At a critical node `D = S₅²` exactly, at `2a + 2`; these values are pairwise distinct (each `≡ 4d` mod `8d`). At a non-critical node
+    `ord D ≥ 2a + 4d`, so for `ν ≠ m`, `D(ν)` lies above the least `X`.
+  - If `m` is critical, `σ₅ = S₅(m)²` uniquely and `ord σ₅ = 2 ord σ₃ + 2`.
+  - Left: when `m` is not critical, the least `X`, the non-critical `D(m)` and the critical `D(ν)` (`ν ≠ m`) must not tie; this needs the exact
+    order of the non-critical `D(m)`. `[T]` Least piece unique on 200 sets; non-critical `D ≥ 2a + 8d` on 925 scratch nodes.
+- `[D]` (176) *Status of `g₃ ≥ 1`* (claim 40's inequality): (i) `[P]`; (ii) `[P]` except that tie exclusion; (iii) with o026qn (claim 57). The prize
+  is not proved.
+
 **The resonance route: the frequency-pulling series `[P]` / `[T]` / `[D]` / `[C]`** (harness `experiments/o026qo_lift_depth.py`, claim 17).
 *Dictionary.* `P(u) = Σ_{j≤8} h_j u^j` is the response function, `u₀ = w₀ − 1` the commensurate driving frequency, `r₁` the natural frequency,
 and `excess = v(u₀ − r₁) − 16` the small divisor. Nothing below uses Liouville, the product formula or norms.
