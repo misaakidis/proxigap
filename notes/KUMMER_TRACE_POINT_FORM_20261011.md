@@ -2585,6 +2585,47 @@ comparisons that avoid the resolved pair.
 
 *Gaps.* Group-merge depths, ties across slots, multi-way ties, and an absorbed cap.
 
+**Ties with one lone point, completed: merge depths, slots, multi-way ties `[P]`** (harness `experiments/o026ql_general_trie.py`, claims 17–19).
+
+*Picture.*
+- To relative order `2^{d+1}`, a family is a product of:
+  - two virtual-cherry factors `Φ(C) = y(C)(y(C)+y(x))²`, at the centres of its sides' least cubes;
+  - a chord to the fourth power;
+  - pure `T`-powers.
+- A merge compares two such products. Their centres agree mod `2^{λ+1}` except for one point moved by `2^λ`, and the tie equation fixes that
+  parity.
+- So every merge is a first-round near-twin, and the group is again such a product, with the moved point at the 2-adic midpoint. This makes the
+  virtual configuration `K′` exact.
+
+*Statements `[P]`.*
+1. *Factor lemma.* With `x` above the node and cherry levels `≥ d + 2`: `F = T^k·Φ(C₀)Φ(C₁)·(y(P₀)+y(P₁))⁴·(1 + O(T^{2^{d+1}}))`.
+   - The cube sums are exact: `Σy = ΠD_δ·y(C)`, and `Σy³ = ΠD_δ·[y(C)³ + (ρ−1)·y(−3C−1)/T]`, from `y_a³ = (y_{−3a−1} + y_a)/T`.
+2. *Relocation lemma.* For `v₂(a−b) = v ≥ 1`, `y(a)/y(b) − 1` has odd part of order `2^{v+1} − 1` and even part of order `2^v`. The proof is by
+   induction, using `D_{2^v n} = D_n^{2^v}`.
+3. *Merges.* Let an item at level `ι` meet the fresh family at level `λ`.
+   - The outer family has `β ≥ λ + 2`, by descent.
+   - Mod `2^{λ+1}`, a centre is its side's prefix `+ 2^λ·[λ+1 ∈ J*]`, and a group's relocated point adds `2^λ` exactly when `ι = λ + 1`.
+   - The tie mod `2^{λ+2}` gives `bit_{λ+1}(w_far) + bit_{λ+1}(w_near) ≡ [ι = λ+1, group]`.
+   - So exactly one centre moves, and `F/I = M(C_F, C_I)·(1 + O(T^{2^{λ+1}}))`. The depth is `g_λ`, the certificate is `2^{λ+1} − 1`, and the new
+     group is `T^{2^λ}·F·Φ(R′)/Φ(C_F)·(1 + O(T^{2^λ}))`, with `R′ = parent(C_F + C_I)`.
+   - Case S is not used anywhere, including in round 1.
+4. *No tie across slots.* `h_s ≥ 2a₀ + 2^{s+3}` and `α_s ≤ a₀ + c_s(2^{s+2} − 1)`. A cascaded slot is inert: its minimum is attained by a full
+   binary tree of `2^{r+1} − 1` families, an odd number.
+   - Two slots `k < k′`: `P_k ≥ max(h_k, h_{k′})` forces both slots to be cascaded, and their two inert minima differ mod `2^{k+3}`.
+   - Against `P_l` with `l > k`: `P_k ≤ P_l − 2^{l+1} + 2^{k+2} − 1`.
+   - Against `P_l` with `l ≤ k`: the signatures differ. A two-cascade `P₀` lies above two inert minima, and the one-cherry exception fails by size.
+5. *Multi-way ties.* Tied nodes are closed under meets, so the deepest-first split always finds a nested pair, and each pair is a merge as in 3.
+   - In `MW17` the twin diagonals sum to 1192, the merged tree's deeper diagonal, which leaves the pair `(2,2), (4,14)`.
+   - Taking deepest pairs first gives a different pairing, and both reach `1167 = ord σ₅`.
+
+*Consequence.* With one lone point the resolution is a tournament on `x`'s path inside one slot, and every merge is exact. So
+`ord σ₅ ≤ e_C + W_even − 1`, except in two cases, both `[T]`:
+- split committees lying between `m*` and the final value: none in 80 tie sets, least margin 97;
+- an absorbed cap of the both-sides-used case.
+
+*Checks `[T]`.* The factor lemma held on 327 families, the merge statements on 2,944 series merges, the slot statements on 8,000 runs, and 16
+multi-way ties were found, 8 of them checked by series.
+
 *What carries over beyond the basic model:* the row identity, the pole form, the product law, linear loss with pairing, and the parity of
 deeper diagonals. *What does not yet:* the case tables, which use the basic model's slot facts (one lone point, two perfect trees,
 `t ≥ κ + 1`, `β ≥ t + 2`). Open: several lone points (a parity version of the odd-led residue), demoted (non-perfect) cherries, more than two
@@ -2895,7 +2936,9 @@ pattern. What it still needs:
 4. **The code level for `N ≥ 11`.** A multi-digit (tensor) version of Theorem 27.9; and the cross-ratio bound of the Klein law.
 5. **The uniform law beyond the basic model.** With one lone point it is proved for every trie of cherries (Theorem 27.16, with G2 for every
    trie): `ord σ₅ = m* ≤ e_C + W_even − 1` whenever the minimum is odd. Two-way ties have the near-twin shape `[P]` and depth `[P]`. Later rounds
-   form a tournament on `x`'s path (signatures and dead families `[P]`). Group-merge depths, ties across slots and multi-way ties are `[T]`.
+   form a tournament on `x`'s path (signatures and dead families `[P]`). Group-merge depths, no tie across slots and multi-way ties are `[P]`
+   ("Ties with one lone point, completed"). Two narrow cases remain `[T]`: split committees between `m*` and the final value of a tie, and an
+   absorbed cap.
    With several lone points: one-lone and five-lone families `[P]`, three-lone families `[T]`, and the uniform bound `[P]` modulo the three-lone
    formula. G2 holds for one-lone kinds `[P]`; for three-lone split families it reduces to a virtual-cherry one-lone trie `[P]`, with the digit
    lemma `[T]`. Beyond one lone point

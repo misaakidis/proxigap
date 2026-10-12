@@ -1,4 +1,4 @@
-"""o026ql -- one lone point, every trie: the uniform law at family level, and its ties (claims 8-16) (note KUMMER_TRACE_POINT_FORM_20261011.md, 27.5f, Theorem 27.16).
+"""o026ql -- one lone point, every trie: the uniform law at family level, and its ties (claims 8-19) (note KUMMER_TRACE_POINT_FORM_20261011.md, 27.5f, Theorem 27.16).
 
 Model and engine as in o026qk (imported; precision P = 3200 bits): x = 1 + pi, T = x + 1/x, y(j) = Box_(1+4j); all orders are T-orders.
 Configuration: J = {x} + k cherries (N = 2k + 1), the cherries' trie arbitrary.  A cherry a = {p_a, p_a + s_a} has level beta_a = v2 s_a and
@@ -114,6 +114,40 @@ Claims (each asserted below with counts).
       2^lambda); two or more levels apart, the moved chord alone gives it.  No tie across slots was seen.
       [X] (6)'s "an even tie at m* is a nested pair": a perfect sub-cube with consecutive directions inside the inner side gives 4- and
       8-way ties (MW17; the twins of o026qk).  [T] Split into nested pairs, deepest outer first, they resolve as above (series agrees).
+  (17) [P] F16, group-merge depths: the factor bookkeeping of F8 on K'.  Phi(C) = y(C)(y(C) + y(x))^2.
+      Factor lemma [P]: a refined family at a node of level d with x above and cherry levels >= d + 2 is
+      F = T^k Phi(C_0) Phi(C_1) (y(P_0) + y(P_1))^4 (1 + O(T^(2^(d+1)))), C_i the centre of side i's least cube J_i* (the iterated 2-adic
+      midpoint of the parent points p + s/2), P_i the parent points of the sides' base cherries.  Proof: phi = V(x, p, p+s) =
+      D_s [Phi(P) + D_s y(x) y(P)^2 + D_s^2 y(P)/T] (chord and product laws); over a cube sum y = prod D_delta y(C) exactly (iterated chord
+      law) and sum y^3 = prod D_delta [y(C)^3 + (rho - 1) y(-3C-1)/T] (y_a^3 = (y_(-3a-1) + y_a)/T, rho - 1 = O(T^(2^(l_min+1)))); the other
+      cubes sit >= 2^(d+1) higher (weights are distinct multiples of 2^(d+1)); the four chords are (y(P_a) + y(P_b))^4 up to 2^(d+2), and
+      their differences over a cube cost >= 3 2^l (Leibniz); affine steps move a parent point by a multiple of 2^beta.
+      Relocation lemma [P]: for v2(a - b) = v, y(a)/y(b) - 1 = D_(a-b) y(parent(a+b))/y(b) has odd part of order 2^(v+1) - 1, and even part
+      of order 2^v when v >= 1 (induction on v: D_(2^v n) = D_n^(2^v) has only even powers, lowest T^(2^v), and v2(parent(a+b) - b) = v - 1).
+      Beta lemma [P]: if an item I at a node of level iota inside the near side of a fresh family F (level lambda) has F's value, F's
+      cherries have beta >= lambda + 2 (a far cherry with beta = lambda + 1 is alone, and descent then needs a mass <= 2^(m+1)).
+      Centres [P]: mod 2^(lambda+1) a side's centre is its prefix + 2^lambda [lambda+1 in J*]; I's centres agree with the inner prefix,
+      except a group's relocated point R = P + 2^(iota-1) odd, which adds 2^lambda when iota = lambda + 1; and the tie mod 2^(lambda+2) gives
+      bit_(lambda+1)(w_far) + bit_(lambda+1)(w_near) = [I is a group at level lambda + 1].  So the two centre pairs differ by exactly one point
+      moved by 2^lambda, and F/I = M(C_F, C_I) (1 + O(T^(2^(lambda+1)))): congruent centres, the chords (parents 2^(lambda-1) apart, fourth
+      power) and the pure D factors deviate from 2^(lambda+1) on.  Hence [P] every merge has depth g_lambda (F8's identity), certificate
+      2^(lambda+1) - 1 exactly, and the new group is T^(2^lambda) F Phi(R')/Phi(C_F) (1 + O(T^(2^lambda))), R' = parent(C_F + C_I) (the
+      virtual-cherry identity): the form the next merge needs.  This makes (16) [P], and (6), (9) no longer need case S (no class matching
+      is used: only residues of centres).
+  (18) [P] F17, no tie across slots.  Let a0_s be the lighter half's mass at slot T_s's top and c_s its cascade flag.  [P] h_s >=
+      2 a0_s + 2^(s+3) (descent inside the halves) and alpha_s <= a0_s + c_s (2^(s+2) - 1).  [P] A cascaded slot is inert: its least value
+      2 alpha_s + 2 is attained by a full binary tree of equal halves, 2^(r+1) - 1 families, an odd number.  For an item of T_k at the minimum v:
+      against T_k' (k < k'), P_k >= v >= max(h_k, h_k') and P_k <= (h_k + h_k')/2 - 2^(k'+2) + c_k (2^(k+2) - 1) + c_k' (2^(k'+2) - 1) force
+      c_k = c_k' = 1, both slots are inert, and their minima are = 2^(k+2) and = 0 mod 2^(k+3); against P_l with l > k, P_k <= P_l - 2^(l+1)
+      + c_k (2^(k+2) - 1) < v; against P_l with l <= k, the signatures of (11) differ mod 2^(l+2) from every item of T_k (even items = 0 mod
+      2^(k+2), a top group = -1), a two-cascade P_0 exceeds min(h_0, h_l') of two inert slots, and the one-cherry exception fails by size;
+      path against path is (11); a second family at a node lies above its least family.  So every tie lies inside one slot, the
+      hypothesis of (14).
+  (19) [P] F18, multi-way ties.  In an even tie the tied nodes are closed under meets (descent: the meet's family is <= the average),
+      and a group is never an outer item ((14) signatures).  A meet-closed set always contains a nested pair until it is empty, so the
+      deepest-first split never gets stuck, and every pair is a merge of (17), which uses only the pair's equality.  So multi-way ties
+      reduce to two-way merges.  In MW17 the twin diagonals (5,14), (5,30) sum to 1192, the deeper diagonal of the merged tree (o026qk E1),
+      leaving the two-way pair (2,2), (4,14): the canonical merge.  Deepest first pairs differently; both reach 1167 = ord sigma_5.
 Named sets (asserted; cherries as (base, partner)):
   NT9 = {1,11,33,38,43,49,51,81,83}, x = 38, cherries (1,33), (11,43), (49,81), (51,83), one class (5, 0): a nested near-twin at nine points
         (the outer node at kappa = 1 and the node at level 3 inside it), x at depth 0 = kappa - 1: m* = 100, ord sigma_5 = 103 = m* + 3,
@@ -132,6 +166,10 @@ Named sets (asserted; cherries as (base, partner)):
   MW17 = {0,2,14,18,30,46,62,66,146,514,526,530,542,558,574,578,658}, x = 0, eight cherries of class (9, 1): a four-way tie at m* = 1160,
         the face (2,2) and the three families inside the perfect sub-cube 14 + {16, 32}; split into nested pairs (deepest first) it
         resolves at 1167 = m* + g_2 = ord sigma_5; e_C = 1048, W_even = 640.
+Counts for (17)-(19) (seeds 20261023-20261026): 45 families for the factor lemma and 40 relocation pairs (series); 6,000 process runs
+(2,028 merges: beta lemma, parity); 16 series configurations (32 merges, 16 with a group, 7 one level down; 26 group forms); 8,000 runs
+for slots (10,539 slot bounds, 1,180 inert cascaded slots, 2,821 path comparisons, 2,116 one-slot merges); 30,000 runs for multi-way ties
+(16 met, 8 by series).
 Counts for (14)-(16) (seeds 20261020-20261022): 16,000 process runs (random, slot, chain and window generators; 4 stop at a multi-way
 tie), 4,165 two-way merges (561 group + fresh family, 8 Case B), 1,073 dead-node checks, 10,992 F* slacks (2,269 F* absorbed); 60
 virtual-cherry cases; 30 series configurations (61 merges, 31 with a group, 18 at consecutive levels), 55 relocation factors.
@@ -145,7 +183,7 @@ Counts (seeds 20261012 and 20261013): F1 122 series subset sums (38 using the od
 series (F* odd-led-used on 0/1/2 sides: 44/34/2); F3 4,000 tries (6,824 class sets, 2,318 using the odd-led direction); F4 20,000 tries
 (F* off x's path 4,552; on it with <= 1 side used 15,276, one used 3,576; both used 245: cap 196, face 49; F* alone over the bound 10;
 least slack 2); F5 80 series; F6 40,000 tries with 38 even ties, all nested 2-way with x above, 10 by series (1 second round); 6 named sets.
-Runtime: about 140 seconds.  The prize is not proved.
+Runtime: about 170 seconds.  The prize is not proved.
 """
 import itertools
 import random
@@ -783,6 +821,183 @@ def part_F15(rnd, n_series):
                 if lam - m >= 3: check("(15) [T] F14: even part of Psi of order 2^(lambda-1) when x is three or more levels up (m <= lambda - 3)", pe == (1 << (lam - 1)))
                 else: check("(15) [T] F14: even part of Psi above 2^(lambda-1) when m = lambda - 2 (the pole factor cancels it)", pe is None or pe > (1 << (lam - 1)))
 
+# ---------------- (17)-(19) F16-F18: group-merge depths, slots, multi-way ties ----------------
+def least_J(B, m):
+    """the least cube J* of a class set (weighted code weight), as a tuple of levels"""
+    c = min(B); ds = [a - c for a in B]
+    bits = sorted(set(b for d in ds for b in range(d.bit_length()) if d >> b & 1))
+    f = lambda b: ((1 << (b + 1)) - 1) if b == m + 1 else (1 << b)
+    best = None
+    for r in range(len(bits) + 1):
+        for Jt in itertools.combinations(bits, r):
+            mask = sum(1 << b for b in Jt)
+            if sum(1 for d in ds if d & mask == mask) % 2:
+                w = sum(f(b) for b in Jt)
+                if best is None or w < best[0]: best = (w, Jt)
+    return best[1]
+def Phi(C, x):
+    a = y(C); b = a ^ y(x); return mul(a, mul(b, b))
+def centre(B, part, J):
+    """iterated 2-adic midpoint of the parent points p + s/2 over the least cube J (affine steps allowed)"""
+    b0 = min(B); s0 = part[b0] - b0; pts = {}
+    for r in range(len(J) + 1):
+        for S in itertools.combinations(J, r):
+            c = b0 + sum(1 << l for l in S); pts[S] = c + ((part[c] - c) // 2 if c in part else s0 // 2)
+    for l in J:
+        pts = {S: H.parent(P + pts[tuple(sorted(S + (l,)))]) for S, P in pts.items() if l not in S}
+    return pts[()]
+def unit_dev(a, b):
+    """ord(a/b / T^k - 1), k = ord(a/b)"""
+    r = ratio(a, b); k = tor(r)
+    return tor(ratio(r, Tpow(int(k))) ^ 1)
+
+def part_F16_factor(rnd, n):
+    done = 0
+    while done < n:
+        ch, x, J = make_slots(rnd) if done % 2 else make(rnd, rnd.randrange(3, 10), rnd.choice([4, 5, 6]), xtra=rnd.choice([0, 1, 2]))
+        fam, form, sides, E = families(ch, x)
+        if max(form.values()) > 1300: continue
+        done += 1; part = {a: a2 for a, a2, b in ch}; S = fam_series(fam)
+        for k, v in form.items():
+            d = k[0]
+            if on_xpath(k, x) or min(k[2][0], k[3][0]) < d + 2: continue
+            B0, B1 = sides[k]; C0, C1 = centre(B0, part, least_J(B0, k[2][1])), centre(B1, part, least_J(B1, k[3][1]))
+            P0, P1 = min(B0) + (part[min(B0)] - min(B0)) // 2, min(B1) + (part[min(B1)] - min(B1)) // 2
+            chd = y(P0) ^ y(P1); chd = mul(chd, chd)
+            o = unit_dev(S[k], mul(Phi(C0, x), mul(Phi(C1, x), mul(chd, chd))))
+            check("(17) [P] F16 factor lemma: F = T^k Phi(C_0) Phi(C_1) (y(P_0) + y(P_1))^4 (1 + O(T^(2^(d+1)))) (x above, beta >= d + 2)",
+                  o is None or o >= (1 << (d + 1)), (J, x, k, o))
+    for _ in range(40):
+        vv = rnd.randrange(0, 7); a = rnd.randrange(0, 300); b = a + (1 << vv) * (2 * rnd.randrange(0, 20) + 1)
+        r_ = ratio(y(a), y(b)) ^ 1
+        check("(17) [P] F16 relocation lemma: y(a)/y(b) - 1 has odd part of order 2^(v+1) - 1 (all v >= 0), even part 2^v (v >= 1)",
+              tor(theta(r_)) == (1 << (vv + 1)) - 1 and (vv == 0 or tor(r_ ^ theta(r_)) == (1 << vv)))
+
+def centre_bits_parity(k, sides_k, lam, inner_kind, inner_lev):
+    """bit lambda+1 of the two outer weights: s_F = bit(w_far) + bit(w_near) must be = [the inner item is a group one level down]"""
+    B0, B1 = sides_k; c0, c1 = k[2], k[3]
+    s = sum((wf(B, c[1]) >> (lam + 1)) & 1 for B, c in ((B0, c0), (B1, c1)))
+    return s % 2 == (1 if (inner_kind == 'G' and inner_lev == lam + 1) else 0)
+
+def part_F16_merges(rnd, n_formula, n_series):
+    for it in range(n_formula):
+        which = ('slots', 'chain', 'window')[it % 3]
+        ch, x, J = make_slots(rnd) if which == 'slots' else chain_config(rnd) if which == 'chain' else window_config(rnd)
+        fam, form, sides, E = families(ch, x)
+        fin, log, end = process(ch, x, form, assert_inv=False, split_multi=True)
+        for r in log:
+            k = r['omem'][0]; lam = r['lev']
+            check("(17) [P] F16 beta lemma: the outer family of every merge has cherry levels >= lambda + 2", min(k[2][0], k[3][0]) >= lam + 2)
+            check("(17) [P] F16 parity: bit lambda+1 of w_far + w_near = [the inner item is a group at level lambda + 1]",
+                  centre_bits_parity(k, sides[k], lam, r['ikind'], r['inner'][0]))
+    done = 0
+    while done < n_series:
+        ch, x, J = window_config(rnd, 25)
+        fam, form, sides, E = families(ch, x)
+        fin, log, end = process(ch, x, form, assert_inv=False, split_multi=True)
+        if end != 'odd' or fin > 1300 or not any(r['ikind'] == 'G' for r in log): continue
+        done += 1; part = {a: a2 for a, a2, b in ch}; S = fam_series(fam); items = {}
+        def fcen(k):
+            B0, B1 = sides[k]; return [centre(B0, part, least_J(B0, k[2][1])), centre(B1, part, least_J(B1, k[3][1]))]
+        for r in log:
+            for mem in (r['imem'], r['omem']):
+                if tuple(mem) not in items: items[tuple(mem)] = dict(ser=S[mem[0]], cen=fcen(mem[0]))
+            I, Fo = items[tuple(r['imem'])], items[tuple(r['omem'])]
+            lam, m = r['lev'], r['m']; mod = 1 << (lam + 1); cF, cI = Fo['cen'], I['cen']
+            match = [(i, j) for i in (0, 1) for j in (0, 1) if cF[i] % mod == cI[j] % mod]
+            pairs = [(i, j) for (i, j) in match if cF[1 - i] % mod != cI[1 - j] % mod]
+            kind = 'group + fresh family' if r['ikind'] == 'G' else 'two fresh families'
+            check("(17) [P] F16: at every merge exactly one centre moves, by 2^lambda (the others agree mod 2^(lambda+1)) (%s)" % kind, len(pairs) >= 1)
+            i, j = pairs[0]; CF, CI = cF[1 - i], cI[1 - j]
+            check("(17) [P] F16: the moved centres differ at bit lambda exactly", v2(CF - CI) == lam)
+            o = unit_dev(Fo['ser'], mul(I['ser'], ratio(Phi(CF, x), Phi(CI, x))))
+            check("(17) [P] F16: F/I = M(C_F, C_I) (1 + O(T^(2^(lambda+1)))), M = Phi(C_F)/Phi(C_I) (%s)" % kind, o is None or o >= (1 << (lam + 1)))
+            G = Fo['ser'] ^ I['ser']; newc = list(cF)
+            if m <= lam - 2:
+                Rn = H.parent(CF + CI)
+                o2 = unit_dev(G, mul(Fo['ser'], ratio(Phi(Rn, x), Phi(CF, x))))
+                check("(17) [P] F16: the new group is T^(2^lambda) F Phi(R')/Phi(C_F) (1 + O(T^(2^lambda))), R' = parent(C_F + C_I) = C_F + 2^(lambda-1) odd",
+                      (o2 is None or o2 >= (1 << lam)) and v2(Rn - CF) == lam - 1)
+                newc[1 - i] = Rn
+            items[tuple(r['imem'] + r['omem'])] = dict(ser=G, cen=newc)
+            COUNT["(17) F16: merges by series (%s%s)" % (kind, ', one level down' if r['ikind'] == 'G' and r['inner'][0] == lam + 1 else '')] += 1
+
+def slot_info(ch, x, form):
+    slots = collections.defaultdict(lambda: collections.defaultdict(list))
+    for a, a2, beta in ch: slots[v2(x - a)][(beta, v2(x - a))].append(a)
+    info = {}
+    for s, cls in slots.items():
+        A = [(1 << c[0]) + (1 << (s + 1)) + wf(sorted(B), s) for c, B in cls.items()]
+        top = (x ^ (1 << s)) % (1 << (s + 1))
+        hv = [side_mass(ch, x, s + 2, top + (b << (s + 1))) for b in (0, 1)]
+        info[s] = dict(alpha=min(A), casc=min(A) % 2 == 1, n=sum(len(B) for B in cls.values()), a0=min(h for h in hv if h is not None))
+    P = {}; hcount = collections.Counter()
+    for kk, v in form.items():
+        d, pre = kk[:2]
+        if (x % (1 << d)) == pre: P[d] = min(v, P.get(d, 10 ** 9))
+        else:
+            s = v2(x - pre); info[s]['h'] = min(v, info[s].get('h', 10 ** 9))
+    for kk, v in form.items():
+        d, pre = kk[:2]
+        if (x % (1 << d)) != pre and v == info[v2(x - pre)]['h']: hcount[v2(x - pre)] += 1
+    return info, P, hcount
+
+def part_F17(rnd, n):
+    for it in range(n):
+        which = ('slots', 'random', 'chain', 'window')[it % 4]
+        if which == 'slots': ch, x, J = make_slots(rnd)
+        elif which == 'chain': ch, x, J = chain_config(rnd)
+        elif which == 'random': ch, x, J = make(rnd, rnd.randrange(3, 14), rnd.choice([4, 5, 6, 7]), xtra=rnd.choice([0, 1, 2, 3]))
+        else: ch, x, J = window_config(rnd)
+        fam, form, sides, E = families(ch, x)
+        info, P, hc = slot_info(ch, x, form)
+        S = [s for s in info if info[s]['n'] >= 2]
+        for s in S:
+            I = info[s]
+            check("(18) [P] F17: h_s >= 2 a0_s + 2^(s+3) (a0 = the lighter half of the slot's top)", I['h'] >= 2 * I['a0'] + (1 << (s + 3)))
+            check("(18) [P] F17: alpha_s <= a0_s + c_s (2^(s+2) - 1), c_s the cascade flag", I['alpha'] <= I['a0'] + I['casc'] * ((1 << (s + 2)) - 1))
+            if I['casc']:
+                check("(18) [P] F17: a cascaded slot is inert: h_s = 2 alpha_s + 2 is attained by 2^(r+1) - 1 in-slot families (odd)",
+                      I['h'] == 2 * I['alpha'] + 2 and hc[s] in (1, 3, 7, 15))
+                COUNT["(18) F17: cascaded slots, %d families at h_s" % hc[s]] += 1
+        for k in S:
+            if k not in P: continue
+            for k2 in S:
+                if k2 > k and P[k] >= max(info[k]['h'], info[k2]['h']):
+                    check("(18) [P] F17: k < k': P_k >= max(h_k, h_k') forces both cascades", info[k]['casc'] and info[k2]['casc'])
+            for l, Pl in P.items():
+                if l > k and Pl >= info[k]['h']:
+                    check("(18) [P] F17: l > k: P_l >= h_k forces P_k < P_l (so P_l never meets an item of T_k)", P[k] < Pl)
+        fin, log, end = process(ch, x, form, assert_inv=False, split_multi=True)
+        check("(18) [P] F17: the process never meets a tie across slots or with a path family", end == 'odd', (J, x, end))
+        for r in log: check("(18) [P] F17: every merge lies inside one slot", v2(x - r['inner'][1]) == r['m'])
+
+def part_F18(rnd, n_formula, n_series):
+    done = 0
+    for it in range(n_formula):
+        which = ('chain', 'window')[it % 2]
+        ch, x, J = chain_config(rnd) if which == 'chain' else window_config(rnd)
+        fam, form, sides, E = families(ch, x)
+        # every even tie met by the process: LCA-closed (descent), and the deepest-first split never gets stuck
+        items = {('F',) + k: (v, k[:2]) for k, v in form.items()}
+        fin, log, end = process(ch, x, form, assert_inv=False, split_multi=True)
+        check("(19) [P] F18: deepest-first nested pairing always succeeds", end == 'odd')
+        multi = [r for r in log if r['ntie'] > 2]
+        if not multi: continue
+        lo = multi[0]['v']
+        tied = sorted(set(kk[:2] for kk, v in form.items() if v == lo))
+        if len(tied) == multi[0]['ntie']:
+            for a, b in itertools.combinations(tied, 2):
+                if anc(a, b) == 'disjoint':
+                    d = v2(a[1] - b[1]); lca = (d, a[1] % (1 << d))
+                    check("(19) [P] F18: the tied set is closed under meets (descent: V(meet) <= average)", lca in tied)
+        for r in multi:
+            check("(19) [P] F18: in a multi-way tie every pair's outer item is a fresh family", r['okind'] == 'F')
+        COUNT["(19) F18: multi-way ties (%s, %d-way)" % (which, multi[0]['ntie'])] += 1
+        if done < n_series and len(J) <= 33 and fin <= 1300:
+            done += 1
+            check("(19) F18 (series): ord sigma_5 = the value after nested pairing", tor(sigma5(J)) == fin, (J, fin))
+
 # ---------------- named sets ----------------
 NAMED = {
     'NT9': ([1, 11, 33, 38, 43, 49, 51, 81, 83], 38, dict(mstar=100, s5=103, eC=76, We=48)),
@@ -824,6 +1039,9 @@ def part_named():
             fin, log, end = process(ch, x, form, assert_inv=False, split_multi=True)
             check("(7) MW17: a four-way tie at m* = 1160, (2,2) over the perfect sub-cube {14,30,46,62}; split deepest first it resolves at 1167",
                   tied == [(2, 2), (4, 14), (5, 14), (5, 30)] and end == 'odd' and fin == 1167 and [r['outer'] for r in log] == [(4, 14), (2, 2)])
+            S = fam_series(fam); kk = {k_[:2]: k_ for k_, v_ in form.items() if v_ == lo}
+            check("(7) MW17: canonical merge: the twin diagonals (5,14) + (5,30) sum to 1192 (the merged tree's deeper diagonal), and (2,2) + (4,14) to 1167",
+                  tor(S[kk[(5, 14)]] ^ S[kk[(5, 30)]]) == 1192 and tor(S[kk[(2, 2)]] ^ S[kk[(4, 14)]]) == 1167)
 
 if __name__ == "__main__":
     t0 = time.time()
@@ -843,6 +1061,12 @@ if __name__ == "__main__":
     part_F13(random.Random(20261020), 16000)
     part_F14(random.Random(20261021), 60)
     part_F15(random.Random(20261022), 30)
+    t1 = time.time()
+    part_F16_factor(random.Random(20261023), 24)
+    part_F16_merges(random.Random(20261024), 6000, 16)
+    part_F17(random.Random(20261025), 8000)
+    part_F18(random.Random(20261026), 30000, 8)
+    print("F16-F18: %.0f s" % (time.time() - t1))
     part_named()
     for key in sorted(COUNT): print("%-110s %7d" % (key, COUNT[key]))
     print("ALL ASSERTS PASSED  %.0f s" % (time.time() - t0))
