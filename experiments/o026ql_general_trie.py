@@ -1,4 +1,4 @@
-"""o026ql -- one lone point, every trie: the uniform law at family level (note KUMMER_TRACE_POINT_FORM_20261011.md, 27.5f, Theorem 27.16).
+"""o026ql -- one lone point, every trie: the uniform law at family level, and its ties (claims 8-10) (note KUMMER_TRACE_POINT_FORM_20261011.md, 27.5f, Theorem 27.16).
 
 Model and engine as in o026qk (imported; precision P = 3200 bits): x = 1 + pi, T = x + 1/x, y(j) = Box_(1+4j); all orders are T-orders.
 Configuration: J = {x} + k cherries (N = 2k + 1), the cherries' trie arbitrary.  A cherry a = {p_a, p_a + s_a} has level beta_a = v2 s_a and
@@ -40,6 +40,25 @@ Claims (each asserted below with counts).
       (a cap; [T] only).
       Series on small ties: certificate 2^(kappa+1) - 1, depth = g_kappa (2^kappa, or 2^(kappa+1) - 1 with x at depth kappa - 1),
       ord sigma_5 = m* + depth when the pair resolves below every other family, and the law; formula level: L + 2^(kappa+1) - 1 - e_C <= W_even - 1.
+  (8) [P] / [T] F7, shape of even ties.  Write a(S) = min_c (eps_c + w_c(class-c positions of S)) for a node side S; the least family at a
+      node N of level d is 2^(d+2) + a(S_0) + a(S_1).  [P] Class separation: on one side the masses of different classes differ (an x-free
+      side has one m, and eps + w_c lies in [2^beta + 2^(m+1), 2^(beta+1) + 2^(m+1)); on x's side the lowest bit of eps + w_c is m + 1, or
+      the mass is odd at a cascade), so the least family at a node is unique: no two tied families share a node.  [P] Mass recursion: at a
+      split, a(U) <= a(U') + f_l if the least class of the half U' has equal weight in the other half, and a(U) <= a(U') otherwise.
+      [P] Descent: if x lies above N and N' sits inside the side S, a(S) <= V(N')/2 - 2^(d+1) (sum the f_l = 2^l over the path levels);
+      so a disjoint tie with x above the meeting node N forces V(N) <= m*, a third tied family.  [T] Every even tie is nested, with x above
+      the outer node, and case S.
+  (9) [P] F8, the exact depth.  Two-term identity (pole form, from the product law y_P y_Q = y(R)^2 + D_(P-Q)^2/T, R = parent(P+Q)):
+          y(P)(y(P) + y(X))^2 + y(Q)(y(Q) + y(X))^2 = c [(c + y(R) + y(X))^2 + D_(P-Q)^2 / T],   c = y(P) + y(Q) = D_(P-Q) y(R).
+      With v2(P - Q) = l and v2(Q - X) = mu < l, E = that sum / (y(Q)(y(Q) + y(X))^2) has even part of order exactly 2^l when mu <= l - 2,
+      and when mu = l - 1 even part >= 2^(l+1) and odd part exactly 2^(l+1) - 1.  For a near-twin pair (case S) the moved cherry's factor in
+      R = F_out/F_in is (u/v)((u+w)/(v+w))^2, u, v its parent points before and after, w = y(x); every other factor deviates only from order
+      2^(kappa+1) on, because [P] at a 2-way tie bit kappa+1 is absent from both outer weights (if both carried it, the two families at the
+      sides' tops would average to F_out and tie it).  So depth = ord(R - 1) = g_kappa exactly (given case S).
+ (10) [T] / [P] F9, second rounds.  [T] When the resolved pair meets another family, that family's node contains the old outer node and x
+      lies above it: another nested near-twin at a smaller level kappa'.  The meeting levels strictly decrease, the depths add, and only
+      the level m + 1 can be odd-led, so [P] the total depth is sum_j g_(kappa_j) <= 2^(kappa_1+1) - 1 (a binary word), within the slack
+      of (6).  Series: ord sigma_5 = L + sum g on two-round chains.
 Named sets (asserted; cherries as (base, partner)):
   NT9 = {1,11,33,38,43,49,51,81,83}, x = 38, cherries (1,33), (11,43), (49,81), (51,83), one class (5, 0): a nested near-twin at nine points
         (the outer node at kappa = 1 and the node at level 3 inside it), x at depth 0 = kappa - 1: m* = 100, ord sigma_5 = 103 = m* + 3,
@@ -49,11 +68,16 @@ Named sets (asserted; cherries as (base, partner)):
         ord sigma_5 = 36.
   LS9 = {0,5,9,10,17,18,29,30,38}, x = 0, cherries (5,29), (9,17), (10,18), (30,38): the least slack (2) of the sweep: e_C = 26, W_even = 13,
         m* = 36, ord sigma_5 = 36.
+  R17 = {0,1,7,9,33,39,71,73,103,129,135,137,161,167,199,201,231}, x = 0: a two-round chain, kappa = 3 then 1: m* = 388,
+        ord sigma_5 = 399 = 388 + 8 + 3, e_C = 268, W_even = 224.
+Counts for (8)-(10) (seeds 20261014-20261017): F7 20,000 tries (260,884 side-class checks, 72,275 descent pairs, 22 ties); F8 60 identity
+cases (42 below, 18 at the midpoint) and 24 series near-twins (16 at the midpoint); F9 20,000 targeted tries, 7,765 chains (45 with two
+rounds), 4 by series.
 Counts (seeds 20261012 and 20261013): F1 122 series subset sums (38 using the odd-led direction); F2 80 random tries, 792 refined families by
 series (F* odd-led-used on 0/1/2 sides: 44/34/2); F3 4,000 tries (6,824 class sets, 2,318 using the odd-led direction); F4 20,000 tries
 (F* off x's path 4,552; on it with <= 1 side used 15,276, one used 3,576; both used 245: cap 196, face 49; F* alone over the bound 10;
 least slack 2); F5 80 series; F6 40,000 tries with 38 even ties, all nested 2-way with x above, 10 by series (1 second round); 3 named sets.
-Runtime: about 70 seconds.  The prize is not proved.
+Runtime: about 90 seconds.  The prize is not proved.
 """
 import itertools
 import random
@@ -264,11 +288,154 @@ def part_F6(rnd, n_formula, n_series):
             else: COUNT["(6) [T] F6: second round (the resolved pair meets another family)"] += 1
             COUNT["(6) F6: series ties with x at depth kappa - 1"] += (m == kap0 - 1)
 
+# ---------------- (8) F7: shape of even ties ----------------
+def side_masses(ch, x):
+    """A(S, c) = eps_c + w_c(class-c positions of S) for every node side S = (d, pre, bit d)"""
+    nodes = set()
+    for (a, _, _), (b, _, _) in itertools.combinations(ch, 2):
+        d = v2(a - b); nodes.add((d, a % (1 << d)))
+    out = {}
+    for (d, pre) in nodes:
+        for s in (0, 1):
+            cl = collections.defaultdict(list)
+            for a, a2, beta in ch:
+                if a % (1 << d) == pre and (a >> d) & 1 == s: cl[(beta, v2(x - a))].append(a)
+            out[(d, pre, s)] = {c: (1 << c[0]) + (1 << (c[1] + 1)) + wf(sorted(B), c[1]) for c, B in cl.items()}
+    return out
+
+def part_F7(rnd, n):
+    for it in range(n):
+        ch, x, J = make(rnd, rnd.randrange(3, 13), rnd.choice([4, 5, 6, 7]), xtra=rnd.choice([0, 1, 2]))
+        fam, form, sides, E = families(ch, x)
+        sm = side_masses(ch, x)
+        for key, A in sm.items():
+            check("(8) F7: class separation (distinct classes on a side have distinct masses A)", len(set(A.values())) == len(A))
+        Vn = {}
+        for k_, v in form.items(): Vn[k_[:2]] = min(v, Vn.get(k_[:2], 10 ** 9))
+        for nd, v in Vn.items():
+            check("(8) F7: least family at a node = 2^(d+2) + a(S_0) + a(S_1)",
+                  v == (1 << (nd[0] + 2)) + min(sm[nd + (0,)].values()) + min(sm[nd + (1,)].values()))
+        for nd in Vn:
+            d, pre = nd
+            if (x % (1 << d)) == pre: continue               # x below N: the descent bound may pick up an odd-led extra
+            for nd2, v2_ in Vn.items():
+                if nd2[0] > d and nd2[1] % (1 << d) == pre:
+                    s = (nd2[1] >> d) & 1; aS = min(sm[nd + (s,)].values())
+                    check("(8) F7: descent, x above N: a(S) <= V(N')/2 - 2^(d+1) for N' inside the side S", 2 * aS <= v2_ - (1 << (d + 2)))
+        lo = min(form.values()); tied = sorted(kk for kk, v in form.items() if v == lo)
+        if len(tied) % 2: continue
+        check("(8) [P] F7: no tie between two families at the same node", len({kk[:2] for kk in tied}) == len(tied))
+        if len(tied) == 2:
+            sh = anc(*tied); out = min(tied); lca_above = True
+            if sh == 'disjoint':
+                d0 = 0
+                while tied[0][1] % (1 << (d0 + 1)) == tied[1][1] % (1 << (d0 + 1)) and d0 + 1 <= min(tied[0][0], tied[1][0]): d0 += 1
+                check("(8) [P] F7: a disjoint tie needs x below the meeting node", (x % (1 << d0)) == tied[0][1] % (1 << d0))
+            check("(8) [T] F7: the tie is nested, x above the outer node", sh == 'nested' and not on_xpath(out, x))
+            inn = max(tied); kap0 = out[0]; side = (inn[1] >> kap0) & 1
+            cnear = out[3] if side else out[2]; cfar = out[2] if side else out[3]
+            Bfar, Bnear = (sides[out][0], sides[out][1]) if side == 1 else (sides[out][1], sides[out][0])
+            check("(8) [T] F7: case S", cnear in inn[2:])
+            check("(9) [P] F8: at a 2-way tie bit kappa+1 is absent from both outer weights (else three families tie)",
+                  (cw(Bfar) >> (kap0 + 1)) & 1 == 0 and (cw(Bnear) >> (kap0 + 1)) & 1 == 0)
+
+# ---------------- (9) F8: the exact depth g_kappa ----------------
+H = K.H
+ratio = K.ratio
+def part_F8_identity(rnd, n):
+    for _ in range(n):
+        l = rnd.randrange(1, 6); mu = rnd.randrange(0, l)
+        Q = rnd.randrange(0, 1 << 8); P = Q + (1 << l) * (2 * rnd.randrange(0, 8) + 1)
+        X = Q + (1 << mu) * (2 * rnd.randrange(0, 16) + 1)
+        u, v, w = y(P), y(Q), y(X); c = u ^ v
+        Dn = H.D(P - Q); R = H.parent(P + Q)
+        check("(9) F8: chord law c = y(P) + y(Q) = D_(P-Q) y(parent(P+Q))", H.same(c, mul(Dn, y(R))))
+        lhs = mul(u, mul(u ^ w, u ^ w)) ^ mul(v, mul(v ^ w, v ^ w))
+        sq = c ^ y(R) ^ w
+        rhs = mul(c, mul(sq, sq) ^ H.divT(mul(Dn, Dn)))
+        check("(9) F8: two-term identity y(P)(y(P)+y(X))^2 + y(Q)(y(Q)+y(X))^2 = c[(c + y(R) + y(X))^2 + D^2/T]", H.same(lhs, rhs))
+        Ev = ratio(lhs, mul(v, mul(v ^ w, v ^ w)))
+        ev, od = tor(Ev ^ theta(Ev)), tor(theta(Ev))
+        if mu <= l - 2:
+            check("(9) F8: x below the midpoint (mu <= l - 2): even part of E has order 2^l exactly", ev == (1 << l))
+        else:
+            check("(9) F8: x at the midpoint (mu = l - 1): even part of E >= 2^(l+1), odd part exactly 2^(l+1) - 1",
+                  (ev is None or ev >= (1 << (l + 1))) and od == (1 << (l + 1)) - 1)
+
+def part_F8_series(rnd, n):
+    for it in range(n):
+        cl, x, kap0, m, L, tied = K.near_twin(rnd, 'DF')
+        S = K.fam_series(cl, x)
+        Fin, Fout = S[tied[0]], S[tied[1]]                  # tied = [diag (inner), face (outer)]
+        Rm1 = ratio(Fout, Fin) ^ 1
+        ev, od = tor(Rm1 ^ theta(Rm1)), tor(theta(Rm1))
+        check("(9) F8 (series): odd part of R - 1 has order 2^(kappa+1) - 1", od == (1 << (kap0 + 1)) - 1)
+        if m <= kap0 - 2: check("(9) F8 (series): x not at the midpoint: even part of R - 1 has order 2^kappa", ev == (1 << kap0))
+        else: check("(9) F8 (series): x at the midpoint: even part of R - 1 has order >= 2^(kappa+1)", ev is None or ev >= (1 << (kap0 + 1)))
+        g = ((1 << (kap0 + 1)) - 1) if m == kap0 - 1 else (1 << kap0)
+        check("(9) F8 (series): depth = min(even, odd) = g_kappa", tor(Fout ^ Fin) - L == g)
+        COUNT["(9) F8 (series): of which x at the midpoint"] += (m == kap0 - 1)
+
+# ---------------- (10) F9: second rounds ----------------
+def contains(a, b): return a[0] <= b[0] and b[1] % (1 << a[0]) == a[1]
+def gk(k, m): return ((1 << (k + 1)) - 1) if m == k - 1 else (1 << k)
+def chain_run(x, form):
+    items = {('F',) + k: (v, k[:2]) for k, v in form.items()}; chain = []
+    for _ in range(8):
+        lo = min(v for v, _ in items.values()); tied = [k for k, (v, nd) in items.items() if v == lo]
+        if len(tied) % 2: return chain, lo, 'odd'
+        if len(tied) != 2: return chain, lo, 'even'
+        n1, n2 = items[tied[0]][1], items[tied[1]][1]
+        outer = n1 if contains(n1, n2) else n2 if contains(n2, n1) else None
+        if outer is None or n1 == n2 or (x % (1 << outer[0])) == outer[1]: return chain, lo, 'other shape'
+        if chain and not contains(outer, chain[-1]): return chain, lo, 'new outer not above'
+        chain.append(outer)
+        for t_ in tied: del items[t_]
+        items[('G', len(chain))] = (lo + gk(outer[0], v2(x - outer[1])), outer)
+    return chain, lo, 'too many'
+
+def chain_config(rnd):
+    while True:
+        kap = rnd.randrange(2, 5); m = rnd.randrange(0, 2)
+        beta = kap + 3 + rnd.randrange(1, 4); Dp = [l for l in range(kap + 4, beta) if rnd.random() < 0.4]
+        zs = []; lv = kap
+        for j in range(rnd.choice([1, 2, 2])):
+            if lv <= m + 1: break
+            lv = rnd.randrange(m + 1, lv); bz = rnd.randrange(lv + 2, beta + 3); tz = rnd.randrange(lv + 1, bz)
+            zs.append((lv, bz, sorted(set([tz] + [l for l in range(tz + 1, bz) if rnd.random() < 0.4]))))
+        c0 = 1 << m
+        def clade(base, be, Dl):
+            P = K.tree_pts(base, be, Dl); return [(p, p + (1 << be), be) for p in P if (p - base) >> be & 1 == 0]
+        ch = clade(c0, beta, sorted([kap + 2] + Dp)) + clade(c0 + (1 << kap), beta, sorted([kap + 3] + Dp))
+        for (lv_, bz, Dz) in zs: ch += clade(c0 + (1 << lv_) * rnd.choice([1, 3]), bz, Dz)
+        pts = [p for c_ in ch for p in c_[:2]] + [0]
+        if len(set(pts)) < len(pts) or len(pts) > 41: continue
+        if all(not any(v2(p - a) >= v2(a2 - a) for p in pts if p not in (a, a2)) for a, a2, _ in ch): return ch, 0, sorted(pts)
+
+def part_F9(rnd, n, n_series):
+    sdone = 0
+    for it in range(n):
+        ch, x, J = chain_config(rnd)
+        fam, form, sides, E = families(ch, x)
+        chain, final, end = chain_run(x, form)
+        if not chain: continue
+        check("(10) [T] F9: every round is a nested near-twin whose outer node lies above the previous one, until an odd minimum", end == 'odd')
+        ks = [nd[0] for nd in chain]; L1 = min(form.values())
+        check("(10) F9: the meeting levels strictly decrease", all(a > b for a, b in zip(ks, ks[1:])))
+        check("(10) [P] F9: total depth sum g_kappa_j <= 2^(kappa_1+1) - 1 (binary word)", final - L1 <= (1 << (ks[0] + 1)) - 1)
+        eC = min(E.values()); we = W_even(J)
+        check("(10) [T] F9: the law after the last round", final - eC <= we - 1)
+        COUNT["(10) F9: chains with %d round(s)" % len(chain)] += 1
+        if len(chain) >= 2 and sdone < n_series and len(J) <= 21:
+            sdone += 1
+            check("(10) [T] F9 (series): ord sigma_5 = L + sum g_kappa_j", tor(sigma5(J)) == final, (J, ks, final))
+
 # ---------------- named sets ----------------
 NAMED = {
     'NT9': ([1, 11, 33, 38, 43, 49, 51, 81, 83], 38, dict(mstar=100, s5=103, eC=76, We=48)),
     'RES13': ([2, 3, 4, 7, 8, 9, 11, 14, 15, 16, 26, 28, 38], 9, dict(mstar=36, s5=36, eC=26, We=14)),
     'LS9': ([0, 5, 9, 10, 17, 18, 29, 30, 38], 0, dict(mstar=36, s5=36, eC=26, We=13)),
+    'R17': ([0, 1, 7, 9, 33, 39, 71, 73, 103, 129, 135, 137, 161, 167, 199, 201, 231], 0, dict(mstar=388, s5=399, eC=268, We=224)),
 }
 def part_named():
     for name, (J, x, want) in NAMED.items():
@@ -286,6 +453,9 @@ def part_named():
             tied = sorted(kk for kk, v in form.items() if v == lo)
             check("(7) NT9: a nested two-way tie at m*", len(tied) == 2 and anc(*tied) == 'nested')
         if name == 'LS9': check("(7) LS9: slack 2", got['We'] - 1 - (lo - eC) == 2)
+        if name == 'R17':
+            chain, final, end = chain_run(x, form)
+            check("(7) R17: two rounds at kappa = 3, 1: ord sigma_5 = 388 + 8 + 3", [nd[0] for nd in chain] == [3, 1] and final == 399 and end == 'odd')
 
 if __name__ == "__main__":
     t0 = time.time()
@@ -296,6 +466,10 @@ if __name__ == "__main__":
     part_F3(rnd, 4000)
     part_F4(rnd, 20000)
     part_F6(random.Random(20261013), 40000, 10)
+    part_F7(random.Random(20261014), 20000)
+    part_F8_identity(random.Random(20261015), 60)
+    part_F8_series(random.Random(20261016), 24)
+    part_F9(random.Random(20261017), 20000, 4)
     part_named()
     for key in sorted(COUNT): print("%-110s %7d" % (key, COUNT[key]))
     print("ALL ASSERTS PASSED  %.0f s" % (time.time() - t0))

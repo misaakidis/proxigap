@@ -2374,6 +2374,50 @@ sets:
 - The bound after one round is `[P]` when `F*` is in the pair or its rescue family lies outside the pair, and `[T]` otherwise.
 - Second rounds are open, and so are configurations with several lone points.
 
+**Ties with one lone point `[P]` / `[T]`** (harness `experiments/o026ql_general_trie.py`, claims 8–10). Write `a(S) = min_c (ε_c + w_c)` for a
+side `S`. The least family at a node of level `d` is then `2^{d+2} + a(S₀) + a(S₁)`.
+
+*Picture.*
+- Masses only fall, or rise by one digit, at a split. So two families can tie only when one sits inside a side of the other and the near
+  side's cheapest class reaches both. This is a near-twin.
+- The pair differs by one cherry moved across level `κ`. Its parent point gives `T^{2^κ}`, and the lone point's pair deviation gives
+  `T^{2^{κ+1} − 2^{m+1}}`. These cancel exactly when `m = κ − 1`, leaving the odd `T^{2^{κ+1} − 1}`. So the depth is `g_κ`.
+- A resolved group can only meet a family higher up the same path. So the levels fall from round to round, and the depths are distinct binary
+  digits: a carry chain.
+
+*Statements.*
+1. `[P]` On one side, different classes have different masses. So two tied families never share a node.
+2. `[P]` If `x` lies above `N` and `N′` is inside its side `S`, then `a(S) ≤ V(N′)/2 − 2^{d+1}`. So a disjoint tie with `x` above the meeting node is
+   impossible. `[T]` Every even tie is nested, with `x` above, and the inner family carries the near side's class (case S).
+3. `[P]` At a two-way tie, bit `κ + 1` is absent from both outer code weights.
+4. `[P]` *Two-term identity:* `y(P)(y(P)+y(X))² + y(Q)(y(Q)+y(X))² = c·[(c + y(R) + y(X))² + D_{P−Q}²/T]`, with `c = y(P) + y(Q) = D_{P−Q}·y(R)` and
+   `R = parent(P+Q)`. Hence, in case S, a near-twin pair cancels by exactly `g_κ`.
+5. `[T]` A second round is a near-twin at a strictly smaller level. `[P]` If every round is such, the total depth is
+   `Σ g_{κ_j} ≤ 2^{κ₁+1} − 1`, which lies within the slack of the one-round bound. So the law survives any number of rounds.
+
+*Proof.*
+1. An `x`-free side has a single `m`, and `ε + w_c ∈ [2^β + 2^{m+1}, 2^{β+1} + 2^{m+1})`. On `x`'s side the lowest bit of the mass is `m + 1`,
+   or the mass is odd.
+2. At a split, `a(U) ≤ a(U′) + f_ℓ`, and the terms `f_ℓ = 2^ℓ` along the path sum to less than `2^{d′+1} − 2^{d+1}`.
+3. The tie equation mod `2^{κ+2}` makes the two bits equal. If both were set, the two families at the sides' tops would average to `F_out` and
+   tie it, giving a third tied family.
+4. The left side is `c(c² + y(P)y(Q) + y(X)²)` in characteristic 2. The product law `y(P)y(Q) = y(R)² + D²/T` gives the right side.
+   - The moved cherry's factor in `F_out/F_in` is `(u/v)·((u+w)/(v+w))²`.
+   - Below the midpoint (`v₂(Q − X) ≤ l − 2`) its even part has order exactly `2^l`.
+   - At the midpoint its odd part has order exactly `2^{l+1} − 1`.
+   - Every other factor starts at `2^{κ+1}`, by 3 and the cross-term margin. ∎
+
+*Example.* `{0,1,7,9,33,39,71,73,103,129,135,137,161,167,199,201,231}` with `x = 0` has a two-round chain with `κ = 3`, then `1`:
+`ord σ₅ = 388 + 8 + 3 = 399`, against `e_C + W_even − 1 = 491`.
+
+*Gaps.* The following are only `[T]`, on about 900 ties and 196 two-round chains:
+- disjoint ties with `x` below the meeting node;
+- nested ties with `x` below the outer node;
+- case S;
+- the structure of later rounds.
+
+The first two need the descent bound with odd-led extras.
+
 *What carries over beyond the basic model:* the row identity, the pole form, the product law, linear loss with pairing, and the parity of
 deeper diagonals. *What does not yet:* the case tables, which use the basic model's slot facts (one lone point, two perfect trees,
 `t ≥ κ + 1`, `β ≥ t + 2`). Open: several lone points (a parity version of the odd-led residue), demoted (non-perfect) cherries, more than two
