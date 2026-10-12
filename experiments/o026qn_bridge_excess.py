@@ -149,6 +149,15 @@ Claims.
       eta_j / y_j, or with chord directions 1/y_j + 1/y_r.  [T] No local bound: single terms lie 17 to 117 below the target
       ord(S mod 2) + 4N - 20, so d(J) >= 0 needs cancellation across points (claim 14 in characteristic 2).  d(J) = 0 on 35 of 40 random
       stable sets.  Open: d(J) >= 0, and the half-byte residues of d(J), in F2[x].
+  (24) The certificate's characteristic-2 form against sigma_5 (Schwartz-Zippel over GF(2^31)).  [T] Exact char-2 committee expansion:
+      B/2(J) = sum_|S|=5 B/2(S) prod_(k not in S) eta_k^2 (w_k = eta_k^2 mod 2).  [T] Five points: B/2(S) vanishes on every y-diagonal,
+      so B/2(S) = Vand(y_S) R5(S), but not on the quarter-turn diagonals y_a y_b = 1, while Vand(eta_S) = Vand(y_S) prod (1 + y_a y_b)/
+      (y_a y_b).  [P] Each 1 + y_a y_b has order 2^v2(k_a + k_b) = 2 at x = 1 + T: the ten quarter-turn chords are the 20 of 4N - 20.
+      [T] ord R5 = 20.  [T] For N >= 7 there is no factorisation: B/2 and S mod 2 are coprime in a one-variable restriction (gcd 1 on 6
+      restrictions in scratch) and neither vanishes on a diagonal.  Reduction [P given these]: B/2 = sum_S Vand(y_S) w_S, w_S =
+      R5(S) prod_(k not in S) eta_k^2 (order 4N), and S mod 2 = sum_S Vand(y_S) s_S, s_S = prod (1 + y_a y_b)/(y_a y_b) (order 20); so
+      d(J) >= 0 says the w-weighted y-committee sum cancels as far as the s-weighted one, the char-2 face of claims 11-14.  w_S / s_S
+      is neither a product over points nor of Coulomb form.  Half-byte residues: not obtained.
 Scratch runs (jetL; not repeated here): cubeorb.py (level 64, one class set per Galois orbit k -> a k, a = 1 mod 4, every lift: N = 11, 273
 orbits, maximum 184, two orbits above 112; N = 13, 35 orbits, maximum 176, one orbit above 112; no vanishing; the alignment law on every
 orbit and lift), cubes.py (near-cubes: at 64 every orbit with every lift for N = 7, 9; at 128 N = 7 (81 orbits, every lift), 9 (243), 15 (31),
@@ -1221,4 +1230,104 @@ if __name__ == "__main__":
         assert min(ord1((F2L(1) + F2L(1, -k)) * f) for k, f in zip(ks, F) if f.b) < target
     assert dv[0] == 36
     print(f"(23) char-2: e_N^2 D(Q) reproduces j_B, D_0 Q = 0, local terms below target; d = {dv} [{time.time() - t0:.0f} s]")
+
+    # ---- (24): the certificate's characteristic-2 form against sigma_5, over GF(2^31) ----
+    GM, GP = 31, (1 << 31) | (1 << 3) | 1
+
+    def gm(a, b):
+        r = 0
+        while b:
+            if b & 1:
+                r ^= a
+            b >>= 1
+            a <<= 1
+            if a >> GM:
+                a ^= GP
+        return r
+
+    def gi(a):
+        r, e = 1, (1 << GM) - 2
+        while e:
+            if e & 1:
+                r = gm(r, a)
+            a = gm(a, a)
+            e >>= 1
+        return r
+
+    def b2v(ys):
+        """B/2 mod 2 = sum_j y_j^-1 F_j evaluated at a point of GF(2^31)^N (claim 23's form)"""
+        N = len(ys)
+        yi = [gi(y) for y in ys]
+        eta = [y ^ z for y, z in zip(ys, yi)]
+        def es(vals, m):
+            e = [1] + [0] * m
+            for v in vals:
+                for r in range(m, 0, -1):
+                    e[r] ^= gm(v, e[r - 1])
+            return e
+        e = es(eta, N)
+        tot = 0
+        for j in range(N):
+            ej = es([eta[i] for i in range(N) if i != j], 2)
+            Pj = 1
+            for i in range(N):
+                if i != j:
+                    Pj = gm(Pj, eta[i])
+            de1e3 = gm(ej[0], e[3]) ^ gm(e[1], ej[2])
+            dlin = ej[2] ^ gm(ej[0], e[2]) ^ gm(e[1], ej[1])
+            F = (gm(gm(de1e3, e[N - 1]), e[N - 1]) ^ gm(gm(dlin, e[N]), e[N - 1]) ^ gm(gm(e[3] ^ gm(e[1], e[2]), Pj), Pj)
+                 ^ gm(gm(ej[1], e[N]), e[N]))
+            tot ^= gm(yi[j], F)
+        return tot
+
+    def s5v(ys):
+        eta = [y ^ gi(y) for y in ys]
+        tot = 0
+        for T in itertools.combinations(range(len(ys)), 5):
+            p = 1
+            for a, b in itertools.combinations(T, 2):
+                p = gm(p, eta[a] ^ eta[b])
+            tot ^= p
+        return tot
+
+    rnd = random.Random(24)
+    # (24a) [T] exact characteristic-2 committee expansion (Schwartz-Zippel, random points of GF(2^31)):
+    # B/2(J) = sum_|S|=5 B/2(S) prod_(k not in S) eta_k^2 -- the spectator weight w_k = x^-2k - x^2k is eta_k^2 mod 2, and the remainder of
+    # the committee expansion vanishes mod 2.
+    for N in (7, 9):
+        for _ in range(3):
+            ys = [rnd.randrange(2, 1 << GM) for _ in range(N)]
+            eta = [y ^ gi(y) for y in ys]
+            rhs = 0
+            for S in itertools.combinations(range(N), 5):
+                w = b2v([ys[i] for i in S])
+                for k in range(N):
+                    if k not in S:
+                        w = gm(w, gm(eta[k], eta[k]))
+                rhs ^= w
+            assert b2v(ys) == rhs
+    # (24b) [T] five points: B/2(S) vanishes on every y-diagonal y_a = y_b, hence = Vand(y_S) R5(S), but not on the quarter-turn
+    # diagonals y_a y_b = 1, while Vand(eta_S) = Vand(y_S) prod (1 + y_a y_b)/(y_a y_b).  [P] at x = 1 + T each 1 + y_a y_b =
+    # 1 + x^(k_a + k_b) has order 2^v2(k_a + k_b) = 2: the ten quarter-turn chords are the 20 of 4N - 20.  [T] ord R5 = 20 (char-2
+    # five-point lemma; 20 of 20 random sets in scratch).
+    for _ in range(3):
+        ys = [rnd.randrange(2, 1 << GM) for _ in range(5)]
+        for a, b in itertools.combinations(range(5), 2):
+            z = ys[:]
+            z[b] = z[a]
+            assert b2v(z) == 0
+            z[b] = gi(z[a])
+            assert b2v(z) != 0 and s5v(z) == 0
+    # (24c) [T] for N >= 7 there is no factorisation: restricted to one free variable t = y_1 (others random), B/2 and S mod 2 are
+    # coprime polynomials in t (gcd 1), so B/2 is no multiple of sigma_5.  Reduction [P given (a), (b)]: B/2 = sum_S Vand(y_S) w_S with
+    # w_S = R5(S) prod_(k not in S) eta_k^2 (order 4N), S mod 2 = sum_S Vand(y_S) s_S with s_S = prod (1 + y_a y_b)/(y_a y_b) (order 20):
+    # d(J) >= 0 says the w-weighted y-committee sum cancels as far as the s-weighted one, the characteristic-2 face of claims 11-14; the
+    # ratio w_S / s_S is neither a product over points nor of Coulomb form.
+    for N in (7, 9):
+        ys = [rnd.randrange(2, 1 << GM) for _ in range(N)]
+        z = ys[:]
+        z[1] = z[0]
+        assert s5v(z) != 0 and b2v(z) != 0      # for N >= 7 neither form vanishes on a diagonal (no forced chord factors)
+    print(f"(24) char-2 committee expansion exact (N = 7, 9); five-point B/2 = Vand(y) R5, quarter-turn chords give the 20; no "
+          f"diagonal factors for N >= 7 [{time.time() - t0:.0f} s]")
     print("all claims pass.  The prize is not proved.")

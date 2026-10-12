@@ -3724,6 +3724,19 @@ claim 17).
   `y_a = y_b` the `a` and `b` terms cancel, the rest need not vanish), so the diagonal-restriction induction of Theorem C2 does not start.
 - *Open:* `d(J) ≥ 0` and its half-byte residues in `F₂[x]`; an identity tying `Σ_j θ_j ∂_jQ` to the committee sum `σ₅`. The prize is not proved.
 
+**The certificate's characteristic-2 form against `σ₅` `[P]` / `[T]` / `[X]`** (harness `experiments/o026qn_bridge_excess.py`, claim 24).
+- *Picture.* In characteristic 2 the certificate keeps its committee expansion exactly (each spectator contributes `η_k²`), and each five-point
+  certificate splits off the Vandermonde of the `y`'s with a unit-like rest `R5`. The Vandermonde of the `η`'s splits off the same `y`-Vandermonde and
+  keeps the ten quarter-turn chords `1 + y_a y_b`, each of order 2: that is the 20 in `4N − 20`. So certificate and `σ₅` are two weightings of one
+  `y`-committee sum, by the units and by the quarter-turn chords, and they share no factor once `N ≥ 7`.
+- `[T]` `B/2(J) = Σ_S B/2(S)·Π_{k∉S} η_k²` exactly over `F₂` (random points of `GF(2^31)`, `N = 7, 9`).
+- `[T]` `B/2(S) = Vand(y_S)·R5(S)` with `ord R5 = 20` (the five-point lemma in characteristic 2); `B/2(S)` vanishes on the `y`-diagonals, not on the
+  quarter-turn diagonals `y_a y_b = 1`.
+- `[P]` `Vand(η_S) = Vand(y_S)·Π_{a<b}(1 + y_a y_b)/(y_a y_b)`; at `x = 1 + T` each `1 + x^{k_a+k_b}` has order 2 since `k ≡ 1 mod 4`.
+- `[T]` / `[X]` For `N ≥ 7`, `B/2` and `S mod 2` are coprime in one-variable restrictions: no identity `B/2 = σ₅·R`.
+- `[P]` *Reduction.* `d(J) ≥ 0` iff the `w`-weighted `y`-committee sum (`w_S = R5(S)·Π_{k∉S} η_k²`, order `4N`) cancels as far as the `s`-weighted one
+  (`s_S = Π(1 + y_a y_b)/(y_a y_b)`, order 20); `[T]` `w_S/s_S` is neither a product over points nor of Coulomb form. The prize is not proved.
+
 **The resonance route: the frequency-pulling series `[P]` / `[T]` / `[D]` / `[C]`** (harness `experiments/o026qo_lift_depth.py`, claim 17).
 *Dictionary.* `P(u) = Σ_{j≤8} h_j u^j` is the response function, `u₀ = w₀ − 1` the commensurate driving frequency, `r₁` the natural frequency,
 and `excess = v(u₀ − r₁) − 16` the small divisor. Nothing below uses Liouville, the product formula or norms.
@@ -3972,6 +3985,16 @@ group `Z[x]/(Φ_{2n}, B_J)` (Fox's homology of a cyclic cover).
   decides only whether `v(f(ζ)) < m`, and at a kink every congruence below the polygon value is also satisfied by `Res = 0`. No congruence mod 4
   or 8 can rule out `Φ_{2n} | B_J`; an obstruction must reach precision `v(G)`. The prize is not proved.
 
+**The half byte is not a square-class phenomenon `[P]` / `[T]` / `[X]`** (harness `experiments/o026qo_lift_depth.py`, claim 30).
+- `[P]` `G = i·ζ²·h(ζ⁴)` lies in `μ·L`, `L = Q₂(ζ_{n/2})` of index 4 in `K`, so its norms to `Q₂` are `±` fourth powers and every Hilbert symbol
+  `(ε_G, a)_K` with `a ∈ Q₂^×` reduces to `(N ε_G, a)_{Q₂}`; `[T]` `N_K(ε_G) ≡ N_{K⁺}(ε_G) ≡ 1 mod 8` on 260 random seeds at levels 32 and 64.
+- `[P]` / `[T]` Below `πⁿ` the square class of a unit is read from its odd-position digits (`u = A² + πB²`); these vanish for `ε_G` on every case
+  (180 seeds; 32 seven-point lifts in the harness), as an element of `μ·L` must.
+- `[T]` / `[X]` In the adapted field (`h` at `ζ_{n/2}`, `v(G) = 4v(h)`, `v(h)` odd) the first odd invariants `χ₁, χ₃, χ₅` vary freely and are not functions
+  of the flag level (seven points: excess 96 shows `(1,0,0)` and `(1,1,1)`; eleven points: 72 and 96 each show two classes). On these data the
+  half byte is not a reciprocity or square-class phenomenon at this precision (misaligned cases rest mostly on the two named sets). The symbols
+  `(ε_G, i)_K`, `(ε_G, 1 + i)_K` with arguments outside `Q₂` were not computed. The prize is not proved.
+
 **What remains, in CORE2's terms.**
 - CORE2 (framework §§166, 178) needs `G ≠ 0` and a seed birth bound `B(n)` linear in `n`. The data give `B(64) = 184` and `B(128) ≥ 344`.
 - Skeleton half: `[P]` wherever the uniform law is proved (`≤ 2n − 36`). It transfers to the true skeleton below `3n/4` `[P]`, and above `3n/4` by
@@ -4163,6 +4186,21 @@ about 40 s).
   needs; `T′`'s own Newton condition at turn `n` fails on some configurations by at most 8 ticks, absorbed by that turn.
 - `[C]` *Residuals:* (F′) above `3n/4` (the committee cancellation builds no segment of slope `2/n` ending at `m₂`); **(Tw-formal)**
   `ord T′ ≥ 2·ord P` over `F₂`, possibly a characteristic-2 identity in the manner of Theorem C2. The prize is not proved.
+
+**The twist as a square and as a derivation `[P]` / `[T]` / `[C]`** (harness `experiments/o026qp_no_carry.py`, claims 35–38).
+- *Picture.* The tangent twist reduced mod 2 is a Frobenius square, `T′ = τ²`, so it doubles the order of `τ` as the Frobenius lift doubles that of
+  `σ`. And `τ` is the committee sum differentiated along a vector field on the circle (the conjugate root `η = 1/ξ` of `Box = c(ξ + 1/ξ)`).
+  Translations, the Euler field and the quadratic field act trivially; the twist is harmless exactly when the curvature of the conjugate root
+  (cubic and higher in `y`) does not lower the order of `σ₅`.
+- `[P]` *Square* (claim 35). Mod 2, `G(Y) = 1/(x + 1) + 1/(Y + 1)` and `Y + 1 = (x^{(k_a+k_b)/2} + 1)²`; the ten copies of `1/(x + 1)` cancel and
+  `Vand(w_B) ≡ a_B(Box(x))²`, so `T′ ≡ τ² mod 2` with `τ = Σ_B a_B Σ_{a<b∈B} 1/(x^{(k_a+k_b)/2} + 1)`. Hence (Tw-formal) `⟺ ord τ ≥ ord σ₅`.
+- `[P]` *Derivation* (claim 36). With `ξ_k = x^{k/2}`, `Box_k = c(ξ_k + 1/ξ_k)`, `η_k = 1/ξ_k`, the weight is the divided difference
+  `1/(ξ_aξ_b + 1) = c(η_a + η_b)/(Box_a + Box_b)`, so `τ = c·Dσ₅` with `D = Σ_k η_k ∂/∂y_k`. With `D_m = Σ_k y_k^m ∂/∂y_k`: `D₀σ₅ = D₁σ₅ = D₂σ₅ = 0`
+  (translation; Euler, degree 10 even; each point in four pairs) and `D₃σ₅ = Σ_B a_B e₂(y_B)` (random points of `GF(2^31)`, `N = 5, 7, 9, 11`).
+- `[T]` / `[X]` (claim 37) (Tw-formal) holds on all 320 census configurations, but `D₃σ₅` is not `σ₅` times `e₁²`, `e₂` or `e₁² + e₂`: not an identity of
+  Theorem C2's kind.
+- `[C]` *What remains for link (C)* (claim 38): (F′) above `3n/4`; (Tw-formal) `ord(Dσ₅) ≥ ord σ₅` for the conjugate-root field; the Newton deficit of
+  `T′` (at most 8 ticks on the census, absorbed by a turn). Below `3n/4` link (C) is proved (claims 3 and 28). The prize is not proved.
 
 **Status of addendum 4.**
 - *New `[P]`:*

@@ -185,7 +185,23 @@ Claims added for (C_lin) (Kummer note section 27.9, continued).
           the characteristic-2 order of T' is >= that of phi(sigma) = 2 m2(P): a full turn beyond what (Tw) needs; T''s own Newton condition
           at turn n fails on some configurations by at most 8 ticks, which that turn absorbs.  [C] (Tw-formal): ord T' >= 2 ord P over F_2
           (a characteristic-2 statement about the twist, the remaining content of (Tw')).
-Runtime: about 55 s.  The prize is not proved.
+ (35) [P] The twist is a square in characteristic 2.  Modulo 2, G(Y) = 1/(x + 1) + 1/(Y + 1) and Y + 1 = x^(k_a + k_b) + 1 =
+          (x^((k_a + k_b)/2) + 1)^2, the ten copies of 1/(x + 1) cancel, and Vand(w_B) = a_B(Box(x))^2; by Frobenius
+              T'(x) = tau(x)^2 mod 2,   tau = sum_B a_B sum_{a<b in B} 1/(x^((k_a + k_b)/2) + 1)   (a_B = prod (Box_a + Box_b)).
+          So ord T' = 2 ord tau, and (Tw-formal) is equivalent to ord tau >= ord sigma5.  Checked as an exact identity in F_2[x] (up to a
+          power of x, a unit at x = 1) on three rows.
+ (36) [P] tau is a derivation of sigma5.  In the variables xi_k = x^(k/2) (so Box_k = c (xi_k + 1/xi_k) in characteristic 2, c a common
+          constant) the weight is a divided difference: 1/(xi_a xi_b + 1) = c (eta_a + eta_b)/(Box_a + Box_b) with eta_k = 1/xi_k, the conjugate
+          root of Box = c(xi + eta), xi eta = 1.  Hence tau = c D sigma5 with D = sum_k eta_k d/dy_k.  Moreover D_m = sum_k y_k^m d/dy_k kills
+          sigma5 for m = 0, 1, 2 (translation; Euler in the even degree 10; each point lies in exactly four pairs of a committee), and
+          D_3 sigma5 = sum_B a_B e2(y_B).  So only the part of eta beyond quadratic in y moves the order: (Tw-formal) says that the cubic and
+          higher part of the conjugate-root vector field does not lower the order of the committee sum.  Checked at random points of GF(2^31)
+          for N = 5, 7, 9, 11.
+ (37) [T] (Tw-formal) holds on all 320 census configurations (claim 34's data: ord T' >= 2 ord P).  No closed form for D_3 sigma5 in terms
+          of sigma5 was found (sigma5 times e1^2, e2 or their sum fail), so (Tw-formal) is not an identity of the C2 kind.
+ (38) [C] What remains for link (C): (F') above 3n/4, and (Tw-formal) ord(D sigma5) >= ord(sigma5) for the conjugate-root field D, plus
+          the at most 8-tick Newton deficit of T' (absorbed on the census).  Below 3n/4 link (C) is proved ((T), claims 3 and 28).
+Runtime: about 70 s.  The prize is not proved.
 """
 import collections
 import itertools
@@ -901,6 +917,128 @@ def cluster_claims(t0):
           f"[{time.time() - t0:.0f} s]")
 
 
+# ---- claims (35)-(38): the twist as a square and as a derivation ----
+GQ = GM
+
+
+def tau_claims(t0):
+    import functools
+
+    def bmul(a, b):
+        r = 0
+        while b:
+            if b & 1:
+                r ^= a
+            a <<= 1
+            b >>= 1
+        return r
+
+    def bdiv(a, b):
+        q, db = 0, b.bit_length()
+        while a and a.bit_length() >= db:
+            sh = a.bit_length() - db
+            q |= 1 << sh
+            a ^= b << sh
+        assert a == 0
+        return q
+
+    def ladd(f, g):
+        (a, sa), (b, sb) = f, g
+        if a == 0:
+            return g
+        if b == 0:
+            return f
+        m = min(sa, sb)
+        return ((a << (sa - m)) ^ (b << (sb - m)), m)
+
+    def lmul(f, g):
+        return (bmul(f[0], g[0]), f[1] + g[1])
+
+    def lnorm(f):
+        a, sh = f
+        while a and not a & 1:
+            a >>= 1
+        return a
+
+    K2 = 1 << 24
+    for ks in ([1, 9, 17, 49, 69, 97, 101], [1, 5, 17, 21, 25, 33, 37, 49, 53], [65, 5, 73, 13, 17, 85, 25, 37, 113, 117, 57]):
+        ks = sorted(ks, key=lambda k: k % 64)
+        O = max(ks)
+        sq, fo = [], []
+        for k in ks:
+            h_ = (k - 1) // 2
+            b = np.zeros(4 * O + 1, dtype=np.int64)
+            b[2 * O - h_:2 * O + h_ + 1] = 1
+            sq.append(np.convolve(b, b)[2 * O:6 * O + 1] % K2)
+            f = np.zeros(4 * O + 1, dtype=np.int64)
+            for i in range(-h_, h_ + 1):
+                f[2 * O + 2 * i] = 1
+            fo.append(f)
+
+        def vs(pts):
+            out = None
+            for Bs in itertools.combinations(range(len(pts)), 5):
+                a = np.array([1], dtype=np.int64)
+                for i, j in itertools.combinations(Bs, 2):
+                    a = np.convolve(a, (pts[i] - pts[j]) % K2) % K2
+                out = a if out is None else (out + a) % K2
+            return out
+
+        Zp, Wp = vs(sq), vs(fo)
+        Tp = (((Zp - Wp) % K2) // 2) % 2
+        Tb = 0
+        for i in np.nonzero(Tp)[0]:
+            Tb |= 1 << int(i)
+        bx = {k: ((1 << k) - 1, -((k - 1) // 2)) for k in ks}
+        halves = sorted({(a + b) // 2 for a, b in itertools.combinations(ks, 2)})
+        L = (1, 0)
+        for h_ in halves:
+            L = lmul(L, ((1 << h_) | 1, 0))
+        Lq = {h_: (bdiv(L[0], (1 << h_) | 1), 0) for h_ in halves}
+        tL = (0, 0)
+        for B in itertools.combinations(ks, 5):
+            a = (1, 0)
+            for p_, q_ in itertools.combinations(B, 2):
+                a = lmul(a, ladd(bx[p_], bx[q_]))
+            w = (0, 0)
+            for p_, q_ in itertools.combinations(B, 2):
+                w = ladd(w, Lq[(p_ + q_) // 2])
+            tL = ladd(tL, lmul(a, w))
+        assert lnorm(lmul((Tb, 0), lmul(L, L))) == lnorm(lmul(tL, tL))  # T' = tau^2 mod 2
+    rnd = random.Random(36)
+    for N in (5, 7, 9, 11):
+        xi = [rnd.randrange(2, 1 << GM) for _ in range(N)]
+        eta = [ginv(t) for t in xi]
+        y = [a ^ b for a, b in zip(xi, eta)]
+        fam = {}
+        for B in itertools.combinations(range(N), 5):
+            a = 1
+            for i, j in itertools.combinations(B, 2):
+                a = gmul(a, y[i] ^ y[j])
+            fam[B] = a
+        tau, e2s = 0, 0
+        dk = [0] * N
+        for B, a in fam.items():
+            w, e2 = 0, 0
+            for i, j in itertools.combinations(B, 2):
+                w ^= ginv(gmul(xi[i], xi[j]) ^ 1)
+                e2 ^= gmul(y[i], y[j])
+            tau ^= gmul(a, w)
+            e2s ^= gmul(a, e2)
+            for k in B:
+                sk_ = 0
+                for c in B:
+                    if c != k:
+                        sk_ ^= ginv(y[k] ^ y[c])
+                dk[k] ^= gmul(a, sk_)
+        D = lambda f: functools.reduce(lambda u, v_: u ^ v_, [gmul(f(k), dk[k]) for k in range(N)], 0)
+        assert tau == D(lambda k: eta[k])
+        assert D(lambda k: 1) == 0 and D(lambda k: y[k]) == 0 and D(lambda k: gmul(y[k], y[k])) == 0
+        assert D(lambda k: gmul(y[k], gmul(y[k], y[k]))) == e2s
+    print(f"(35)-(38) T' = tau^2 mod 2 exactly on rows; tau = D sigma5 for the conjugate-root field, D_0 = D_1 = D_2 = 0, D_3 = sum a_B e2 "
+          f"[{time.time() - t0:.0f} s]")
+
+
 if __name__ == "__main__":
     t0 = time.time()
 
@@ -991,4 +1129,5 @@ if __name__ == "__main__":
     twist_claims(t0)
     polygon_claims(t0)
     cluster_claims(t0)
+    tau_claims(t0)
     print("all claims pass.  The prize is not proved.")

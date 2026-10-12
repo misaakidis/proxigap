@@ -371,7 +371,21 @@ Claims.
       2^m only decides whether v(f(zeta)) < m; at a kink level v(G) is at least the polygon value, so any congruence below that precision
       is satisfied by Res = 0 as well.  No congruence mod 4 or 8 (on B_J/2 or on the cluster factor) can obstruct Phi_2n | B_J; an
       obstruction must reach precision v(G) itself.  [X] for this route as an obstruction.
-Runtime: about 85 s (at load about 1).  The prize is not proved.
+  (30) The Hilbert-symbol / square-class test of the half-byte channel: negative.
+      [P] Characters through the norm are trivial.  G = i zeta^2 h(zeta^4) (claim 29) lies in mu * L, L = Q2(zeta_(n/2)) of index 4, and the
+      Galois group of K/L acts on G by +-1; so N_(K/Q2)(G) and N_(K+/Q2)(G) are +- fourth powers of norms from L, and for the leading unit
+      eps_G = G / pi^v every Hilbert symbol (eps_G, a)_K = (N eps_G, a)_Q2 with a in Q2^x carries only a sign.  [T] N_K(eps_G) = 1 mod 8 and
+      N_(K+)(eps_G) = 1 mod 8 (determinants of the multiplication matrices on Z[zeta] and Z[zeta + 1/zeta]) on 120 random seeds at level 32
+      and 140 at 64 (nine of them misaligned; scratch runs hilb.py, hilb2.py).
+      [P] The K-digits of eps_G below pi^n are square-class blind: O/pi^k = F2[pi]/pi^k for k <= n, units mod squares are read from the
+      odd-position digits (u = A^2 + pi B^2, invariant B/A), and these vanish on every case [T] (100 seeds at 32, 80 at 64), as they must
+      for an element of mu * L up to a unit power (scratch hilb3.py; the harness re-checks 32 seven-point lifts).
+      [T] / [X] In the adapted field (h at zeta_(n/2), uniformizer zeta_(n/2) - 1, v(G) = 4 v(h), v(h) odd), the first three odd invariants
+      chi_1, chi_3, chi_5 vary freely (scratch hilb4.py, hilb5.py): on random seeds at 64 and 128 both values occur for aligned and misaligned skeletons; on the named
+      sets they are not functions of the flag level (seven points, excess 96: (1,0,0) and (1,1,1); eleven points, excess 72: (1,0,0) and
+      (1,1,1); 96: (0,0,0) and (0,1,0)).  So no quadratic character of the leading unit predicts the channel (aligned against half-byte),
+      the flag level or the excess mod 16 on these data: the half byte is not a reciprocity / square-class phenomenon at this precision.
+Runtime: about 90 s (at load about 1).  The prize is not proved.
 """
 import itertools
 import random
@@ -1696,6 +1710,67 @@ def part29():
           f"[{time.time() - t:.0f} s]")
 
 
+def part30():
+    t = time.time()
+    from math import comb as _cb
+    n, m = 64, 16
+    Cn, Cm = Cyc(n), Cyc(m)
+    MOD = _LP.MOD
+    sg = lambda c: (int(c) % MOD) - MOD if int(c) % MOD > MOD // 2 else int(c) % MOD
+
+    def h_at(ks):
+        B = formal_G(ks).B
+        out = [0] * m
+        for i, c in enumerate(B.a):
+            c = sg(c)
+            if c:
+                e = B.off + i
+                assert e % 4 == 2
+                out = Cm.add(out, Cm.scal(c, Cm.mono((e - 2) // 4)))
+        return out
+
+    def unit_bits(a, nn, v, k):
+        c = [sum(a[i] * _cb(i, j) for i in range(j, nn)) for j in range(nn)]
+        for _ in range(v):
+            assert c[0] % 2 == 0
+            hh = c[0] // 2
+            new = c[1:] + [0]
+            new[nn - 1] -= hh
+            for j in range(1, nn):
+                new[j - 1] -= hh * _cb(nn, j)
+            c = new
+        assert c[0] % 2 == 1
+        return [x & 1 for x in c[:k]]
+
+    def odd_inv(bits, k):
+        A = [bits[2 * i] for i in range((k + 1) // 2)]
+        r = [bits[2 * i + 1] for i in range(k // 2)]
+        q = []
+        for i in range(len(r)):
+            q.append(r[i])
+            if r[i]:
+                for j in range(len(A)):
+                    if i + j < len(r):
+                        r[i + j] ^= A[j]
+        return tuple(q)
+    # K-digits trivial, adapted-field characters on the seven-point lifts
+    E7 = emin(n, SEVEN)
+    table = {}
+    for L in range(0, 64, 2):
+        ks = lifted(SEVEN, L, n)
+        g = Cn.G(ks)
+        vG = Cn.val(g)
+        assert odd_inv(unit_bits(g, n, vG, 16), 16) == (0,) * 8
+        hv = h_at(ks)
+        vh = Cm.val(hv)
+        assert vG == 4 * vh and vh % 2 == 1
+        table.setdefault(vG - (4 * 7 + n + E7), set()).add(odd_inv(unit_bits(hv, m, vh, 16), 16)[:3])
+    assert len(table[96]) == 2 and any(len(set(x[0] for x in v)) == 1 for v in table.values())
+    assert len(set().union(*table.values())) >= 3
+    print(f"(30) K-digits of eps_G square-class blind; adapted characters not a function of the flag level: "
+          f"{ {k: sorted(v) for k, v in sorted(table.items())} } [{time.time() - t:.0f} s]")
+
+
 if __name__ == "__main__":
     t0 = time.time()
     F7, F11 = part1_2_3()
@@ -1721,4 +1796,5 @@ if __name__ == "__main__":
     part27()
     part28()
     part29()
+    part30()
     print(f"all claims hold [{time.time() - t0:.0f} s].  The prize is not proved.")
