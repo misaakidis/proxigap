@@ -143,6 +143,12 @@ Claims.
       (c) [T] d(J) >= 0 and d(J) = 0 or 4 mod 8 on every random exponent set (294 in scratch, 30 here).  Polygon domination
           phi_B(t) - phi_S(t) - 1 - (4N - 20) t >= 0 holds for every slope t <= 2/n0 (levels >= n0/2) on the test sets, and where it fails
           (two of the three sets) it does so only below n0/2, where points collide.  Open: d(J) >= 0 as a theorem in F2[x], and the levels between birth and j_B.
+  (23) The stable squeeze in characteristic 2.  [T] The form B/2 = e_N^2 D(Q) of o026qo claims 27-28 (D = sum_j y_j^-1 d/d eta_j,
+      Q = e1 e3 eps^2 + (e3 + e1 e2) eps + e2, eps = sum 1/eta_j) reproduces j_B.  [P] D_0 Q = 0 for N odd (D_0 = sum_j d/d eta_j:
+      D_0 e_k = (N - k + 1) e_(k-1), D_0 eps = eps^2), so B/2 = e_N^2 sum_j theta_j dQ/d eta_j with theta_j = 1 + 1/y_j, theta_j^2 =
+      eta_j / y_j, or with chord directions 1/y_j + 1/y_r.  [T] No local bound: single terms lie 17 to 117 below the target
+      ord(S mod 2) + 4N - 20, so d(J) >= 0 needs cancellation across points (claim 14 in characteristic 2).  d(J) = 0 on 35 of 40 random
+      stable sets.  Open: d(J) >= 0, and the half-byte residues of d(J), in F2[x].
 Scratch runs (jetL; not repeated here): cubeorb.py (level 64, one class set per Galois orbit k -> a k, a = 1 mod 4, every lift: N = 11, 273
 orbits, maximum 184, two orbits above 112; N = 13, 35 orbits, maximum 176, one orbit above 112; no vanishing; the alignment law on every
 orbit and lift), cubes.py (near-cubes: at 64 every orbit with every lift for N = 7, 9; at 128 N = 7 (81 orbits, every lift), 9 (243), 15 (31),
@@ -1115,4 +1121,104 @@ if __name__ == "__main__":
     assert u_true == 68 and phi(vB, 64) - phi(vS, 64) - (28 + 64 - 20) == 36
     print(f"(22) stable u = j_B - j_S - (4N - 20): named 36 at 256; d(J) >= 0, 0/4 mod 8 on 30 sets (max {max(dvals)}); polygon domination "
           f"for levels >= n0/2; named kink 68 > 36 [{time.time() - t0:.0f} s]")
+
+    # ---- (23): the stable squeeze in characteristic 2 ----
+    def cl_mul(a, b):
+        r = 0
+        while b:
+            if b & 1:
+                r ^= a
+            a <<= 1
+            b >>= 1
+        return r
+
+    class F2L:
+        """GF(2)[x, 1/x] element: bits times x^s"""
+        def __init__(s, b, sh=0):
+            if b == 0:
+                s.b, s.s = 0, 0
+            else:
+                t = (b & -b).bit_length() - 1
+                s.b, s.s = b >> t, sh + t
+
+        def __add__(p, q):
+            if not p.b:
+                return q
+            if not q.b:
+                return p
+            m = min(p.s, q.s)
+            return F2L((p.b << (p.s - m)) ^ (q.b << (q.s - m)), m)
+
+        def __mul__(p, q):
+            return F2L(cl_mul(p.b, q.b), p.s + q.s)
+
+    def ord1(p):
+        P, k = p.b, 0
+        while P and bin(P).count("1") % 2 == 0:
+            d, q, c = P.bit_length() - 1, 0, 0
+            for i in range(d, 0, -1):
+                c ^= (P >> i) & 1
+                q |= c << (i - 1)
+            P, k = q, k + 1
+        return k
+
+    def char2_forms(ks):
+        """F_j = e_N^2 dQ/d eta_j, Q = e1 e3 eps^2 + (e3 + e1 e2) eps + e2, eps = sum 1/eta; B/2 = sum_j y_j^-1 F_j; S mod 2"""
+        N = len(ks)
+        one = F2L(1)
+        eta = [F2L(1, k) + F2L(1, -k) for k in ks]
+
+        def es(vals, m):
+            e = [one] + [F2L(0)] * m
+            for v in vals:
+                for r in range(m, 0, -1):
+                    e[r] = e[r] + v * e[r - 1]
+            return e
+        e = es(eta, N)
+        F = []
+        for j in range(N):
+            ej = es([eta[i] for i in range(N) if i != j], 2)
+            Pj = one
+            for i in range(N):
+                if i != j:
+                    Pj = Pj * eta[i]
+            de1e3 = ej[0] * e[3] + e[1] * ej[2]
+            dlin = ej[2] + ej[0] * e[2] + e[1] * ej[1]
+            F.append(de1e3 * e[N - 1] * e[N - 1] + dlin * e[N] * e[N - 1] + (e[3] + e[1] * e[2]) * Pj * Pj + ej[1] * e[N] * e[N])
+        B2 = F2L(0)
+        for j in range(N):
+            B2 = B2 + F2L(1, -ks[j]) * F[j]
+        S = F2L(0)
+        for T in itertools.combinations(range(N), 5):
+            p = one
+            for a, b in itertools.combinations(T, 2):
+                p = p * (eta[a] + eta[b])
+            S = S + p
+        return B2, S, F
+
+    # (23a) [T] the characteristic-2 form of o026qo claims 27-28 reproduces j_B: ord(e_N^2 D(Q)) = j_B (claim 22b).
+    # (23b) [P] D_0 Q = 0 for N odd, where D_0 = sum_j d/d eta_j: D_0 e_k = (N - k + 1) e_(k-1), D_0 eps = eps^2 (Frobenius),
+    # D_0 e1 = 1, D_0 e2 = 0, D_0 e3 = e2, so D_0 (e1 e3) = e3 + e1 e2, D_0 (e3 + e1 e2) = 0 and D_0 Q = (e3 + e1 e2) eps^2 * 2 = 0.
+    # Hence B/2 = e_N^2 sum_j theta_j dQ/d eta_j with theta_j = 1 + 1/y_j (order 1, theta_j^2 = eta_j / y_j), or with theta_j + theta_r =
+    # 1/y_j + 1/y_r for any reference r: the derivative arrives only in chord directions.
+    # (23c) [T] No local bound: single terms theta_j F_j lie far shallower than the target ord S + 4N - 20 (17 to 117 in scratch, also
+    # for the best reference), so d(J) >= 0 needs the cancellation across points, the characteristic-2 face of claim 14.
+    rnd = random.Random(23)
+    dv = []
+    for ks in [named] + [sorted(rnd.sample(range(1, 256, 4), rnd.choice([7, 9]))) for _ in range(8)]:
+        N = len(ks)
+        B2, S, F = char2_forms(ks)
+        vb = taylor_v2(formal_B(ks))
+        jb = next(j for j, v in enumerate(vb) if v is not None and v <= 1)
+        assert ord1(B2) == jb
+        D0 = F2L(0)
+        for f in F:
+            D0 = D0 + f
+        assert D0.b == 0
+        target = ord1(S) + 4 * N - 20
+        dv.append(ord1(B2) - target)
+        assert dv[-1] >= 0 and dv[-1] % 8 in (0, 4)
+        assert min(ord1((F2L(1) + F2L(1, -k)) * f) for k, f in zip(ks, F) if f.b) < target
+    assert dv[0] == 36
+    print(f"(23) char-2: e_N^2 D(Q) reproduces j_B, D_0 Q = 0, local terms below target; d = {dv} [{time.time() - t0:.0f} s]")
     print("all claims pass.  The prize is not proved.")

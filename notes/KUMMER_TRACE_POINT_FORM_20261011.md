@@ -3708,6 +3708,22 @@ claim 17).
 - *Open:* `d(J) ≥ 0` as a theorem in `F₂[x]` (now that `B/2 mod 2` is the Wronskian of claims 27–28 and `S mod 2` is `σ₅`-type, a comparison of two
   explicit char-2 polynomials); the levels between birth and `j_B`. The prize is not proved.
 
+**The stable squeeze in characteristic 2 `[P]` / `[T]`** (harness `experiments/o026qn_bridge_excess.py`, claim 23).
+- *Picture.* Above level `j_B` the lift part `u` is a characteristic-2 constant, and in characteristic 2 the certificate is `e_N²` times a derivative of
+  one symmetric form `Q` in the directions `1/y_j`. For `N` odd the uniform part of that derivative (the same shift for every point) kills `Q`
+  identically by Frobenius, so what survives moves the points relative to one another, along chords. Term by term the derivative is far too
+  shallow; the order the squeeze needs appears only after cancellation across points, as at finite level (claim 14).
+- `[T]` `B/2 ≡ e_N²·D(Q)` (o026qo claims 27–28), written `Σ_j y_j^{−1}F_j` with `F_j = e_N²∂Q/∂η_j` (using `e_N²ε² = e_{N−1}²`, `e_N²ε = e_N e_{N−1}`,
+  `e_N²∂ε/∂η_j = (Π_{i≠j}η_i)²`), reproduces `j_B` on 29 sets.
+- `[P]` *Translation kills `Q`.* With `D₀ = Σ_j ∂/∂η_j` and `N` odd, in characteristic 2 `D₀e_k = (N − k + 1)e_{k−1}` (so `D₀e₁ = 1`, `D₀e₂ = 0`,
+  `D₀e₃ = e₂`) and `D₀ε = ε²` (Frobenius), whence `D₀(e₃ + e₁e₂) = 0` and `D₀Q = 2(e₃ + e₁e₂)ε² = 0`. Hence `B/2 ≡ e_N²·Σ_j θ_j ∂Q/∂η_j` with
+  `θ_j = 1 + 1/y_j` (order 1, `θ_j² = η_j/y_j`), or with chord directions `1/y_j + 1/y_r` for any reference point `r`: the analogue of the exact
+  translation invariance of `S`.
+- `[T]` *No local bound.* Single terms `θ_j F_j` lie 17 to 117 below the target `ord(S mod 2) + 4N − 20` (10 to 86 with the best reference point);
+  `d(J) = 0` on 35 of 40 random sets (named set: 36). The certificate form is not divisible by the chords as a polynomial in the `y`'s (on
+  `y_a = y_b` the `a` and `b` terms cancel, the rest need not vanish), so the diagonal-restriction induction of Theorem C2 does not start.
+- *Open:* `d(J) ≥ 0` and its half-byte residues in `F₂[x]`; an identity tying `Σ_j θ_j ∂_jQ` to the committee sum `σ₅`. The prize is not proved.
+
 **The resonance route: the frequency-pulling series `[P]` / `[T]` / `[D]` / `[C]`** (harness `experiments/o026qo_lift_depth.py`, claim 17).
 *Dictionary.* `P(u) = Σ_{j≤8} h_j u^j` is the response function, `u₀ = w₀ − 1` the commensurate driving frequency, `r₁` the natural frequency,
 and `excess = v(u₀ − r₁) − 16` the small divisor. Nothing below uses Liouville, the product formula or norms.
