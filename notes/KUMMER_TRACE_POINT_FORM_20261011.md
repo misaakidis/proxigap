@@ -4956,6 +4956,31 @@ independent `ξ_k` and Box points `y_k = c(ξ_k + 1/ξ_k)`, `D_conj = Σ_k ξ_k^
 - `[C]` R1 at the vertex-tie level of every `e = 1` odd-attainment seed now rests on (F₅) and (M2-G) at the birth level. The smallest
   instance of (M2-G) is `Gauss_{n/2}(c_ab/(x^{n/2}+1)) > D*_min`. The prize is not proved.
 
+**R1's birth-level inputs come down to one five-point statement `[P]` / `[T]` / `[D]` / `[C]`** (harness `experiments/o026qo_lift_depth.py`, claim 59).
+- `[P]` (a) *Pair-break expansion.*
+  - Over `Z`, `B₅` vanishes on the antipodal locus (claim 37), so `B₅ = (X_{a′} + X_a)·K`.
+  - On the circle `v(T) = 2/n`, with `ε = X_{a′} + X_a` (Gauss value `n/2`), `K = Σ_{r≥1}ε^{r−1}H_r`, where `H_r` is the `r`-th Hasse derivative in
+    `X_{a′}` on the antipodal locus.
+  - Mod 2, `H₁/2 = R5·Π_{chords≠pair}`, of order `λ_K = 20 + E_ss + 2E_as`. Every `H_r` has content at least 2.
+  - So (F₅) holds whenever `λ_K < n/2`. In general it follows from two conditions:
+    - `H₁` is supported only at its height-1 vertex;
+    - `Gauss(H_r) > λ_K − (r−2)n/2` for every `r ≥ 2`, i.e. each higher Hasse term costs a full turn and the chord energy must beat it.
+- `[T]` (b) At the levels tested the birth level is never in the easy regime (`λ_K > n/2` throughout). (F₅) holds with no exception on:
+  - every orbit at 32 (4 orbits × 32 words);
+  - all 4,480 words at 64;
+  - 8,000 sampled words at 128.
+- `[T]` (c) *Gauss-level decoupling* on all 240 odd-attainment orbits.
+  - `|A| = 2`: the Gauss value minus `max D*(a)` is in `{0, 8, 16, 24}`, or in `{24, 48, 56}` on ties.
+  - `|A| ≥ 3`: at least 48.
+  - `[C]` (M2-G″) the Gauss value is `≥ max_{a∈A}D*(a)`, strictly on ties.
+- `[D]` (d) There is no recursion in `|A|`. `M_ab` is the mixed Hasse coefficient of the seven-point certificate on its doubly antipodal locus,
+  not a smaller certificate. Peeling one pair leads back to the same higher-Hasse condition as (F₅).
+- `[C]` **The single remaining R1 statement.** On the antipodal locus, `B₅`'s first Hasse derivative is supported at its height-1 vertex, and
+  `Gauss(H_r) > λ_K − (r−2)n/2` for every `r ≥ 2`.
+  - A proof needs a two-digit chord structure of the five-point certificate over `Z`.
+  - `B₅` does not vanish on the diagonals over `Z`, so `Vand·R5` exists only mod 2.
+  - The prize is not proved.
+
 **What remains, in CORE2's terms.**
 - CORE2 (framework §§166, 178) needs `G ≠ 0` and a seed birth bound `B(n)` linear in `n`. The data give `B(64) = 184` and `B(128) ≥ 344`.
 - Skeleton half: `[P]` wherever the uniform law is proved (`≤ 2n − 36`). It transfers to the true skeleton below `3n/4` `[P]`, and above `3n/4` by

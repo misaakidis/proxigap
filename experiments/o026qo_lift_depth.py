@@ -859,7 +859,29 @@ Claims.
       [C] So (F), and with claim 57 the vertex-tie level of every e = 1 odd-attainment seed, rests on two birth-level statements:
       (F5), the five-point one-pair base case of (F), and (M2-G), whose smallest instance is |A| = 2:
           Gauss_(n/2)(c_ab / (x^(n/2) + 1)) > D*_min,  c_ab = W^(ab) - W^(a) - W^(b)  (two pairs and three singles, spectators factored).
-Runtime: about 135 s at load about 5 (claims 47-58 about 33 s).  The prize is not proved.
+  (59) [P] / [T] / [D] / [C] The two birth-level inputs of (F): what the five-point object gives, and where it stops.
+      [P] (a) Pair-break expansion of (F5).  Over Z, B_5 vanishes on X_a' = -X_a (claim 37, G_3 = 0), so B_5 = (X_a' + X_a) K with K the
+      divided difference in X_a'.  At a point of the circle v(T) = 2/n put eps = X_a' + X_a = X_a (x^((n/2)o) + 1): Gauss_(n/2)(eps) = n/2,
+      one full turn of that level, and K = sum_(r >= 1) eps^(r - 1) H_r with H_r the r-th Hasse derivative of B_5 in X_a' on the
+      antipodal locus (convergent: v(eps / X_a) = 1).  Mod 2, H_1 / 2 = R5 prod_(chords != pair)(y_i + y_j), of order
+      lambda_K = 20 + E_ss + 2 E_as(a) (claims 30, 55), and every H_r has content >= 2.  So (F5) holds whenever lambda_K < n/2 (claim 58(d)),
+      and in general (F5) <= [H_1 is supported only at its height-1 vertex on the circle] and [Gauss(H_r) > lambda_K - (r - 2) n/2 for
+      r >= 2]: the higher Hasse terms each cost a full turn and have to be beaten by the chord energy.
+      [T] (b) At n = 32, 64, 128 the late regime never applies: over all one-pair seeds lambda_K ranges over 68, 68-116 and 68-212,
+      always above n/2 (from n = 256 on, small-chord seeds enter it), so there (F5) is a genuine second-digit statement.  It holds on
+      every one-pair five-point seed at 32 (4 Galois orbits x 32 words) and 64 (140 x 32 = 4,480 words, claim 58), and on 250 sampled
+      orbits at 128 (8,000 words; scratch f5lev.py): no exception.
+      [T] (c) Gauss-level decoupling (the (M2-G) terms (x^(n/2) + 1)^(|A| - 1) M_A against the single terms), all 240 odd-attainment
+      orbits at 64 (scratch zdec_dec.py): Gauss - max_(a in A) D*(a) is 0, 8, 16 or 24 when the D*(a) differ, 24, 48 or 56 on ties
+      (|A| = 2), and >= 48 for |A| = 3, 4: the same pattern as in characteristic 2 (claim 56(d)).  [C] (M2-G'') Gauss((x^(n/2)+1)^(|A|-1) M_A)
+      >= max_(a in A) D*(a), strictly on ties; with claim 56(c) it gives (M2-G) with margin >= 8.
+      [D] (d) No recursion in |A| from this: M_ab = c_ab / (x^(n/2) + 1)^2 is the mixed Hasse coefficient of the seven-point certificate of two
+      pairs and three singles on its doubly antipodal locus, not a certificate of fewer points, and peeling pair b turns it into
+      Hasse derivatives H_r of the five-point objects of pair a with b's spectator (2 - eta_b^2)^2: the same higher-Hasse obstruction as
+      (F5).  Both inputs of (F) therefore rest on one five-point statement: the higher Hasse derivatives of B_5 on the antipodal locus
+      stay below the chord energy, Gauss(H_r) > lambda_K - (r - 2) n/2 (with H_1 vertex-supported), which the data support at every level
+      tested and which no structural argument here reaches.
+Runtime: about 150 s at load about 5 (claims 47-59 about 40 s).  The prize is not proved.
 """
 import itertools
 import random
@@ -3559,6 +3581,64 @@ def part58():
           f"monomial residuals at slope 2/n; (F) on odd orbits, cancellation on the even one [{time.time() - t:.0f} s]")
 
 
+def part59():
+    t = time.time()
+
+    def f5_ok(S, L, n):
+        m = n // 2
+        a = [c for c in S if c < m and c + m in S][0]
+        sing = [c for c in S if c not in (a, a + m)]
+        lamK = 20 + sum(2 ** v2(x - y) for x, y in itertools.combinations(sing, 2)) + 2 * sum(2 ** v2(s - a) for s in sing)
+        ks = [c + n * b for c, b in zip(S, L)]
+        q = _div_xk1(_lp_vec(_formal_Gs(ks, [1] * 5), -8 * n * 5, 16 * n * 5), m)
+        g, at = _gauss(q, m)
+        return g == m + lamK and at == [(lamK, 1)], lamK
+    # (F5) at level 32: every one-pair five-point seed (4 Galois orbits x 32 lift words); a sample at 64
+    lams = set()
+    for n, sets in ((32, [S for S in itertools.combinations(range(1, 32, 4), 5)
+                          if sum(1 for c in S if c < 16 and c + 16 in S) == 1
+                          and S == min(tuple(sorted(pow(5, a, 32) * c % 32 for c in S)) for a in range(8))]),
+                    (64, [(1, 5, 9, 13, 33), (1, 5, 9, 25, 37), (1, 9, 13, 21, 41), (5, 9, 17, 29, 41)])):
+        if n == 32:
+            assert len(sets) == 4
+        for S in sets:
+            for L in itertools.product((0, 1), repeat=5):
+                ok, lk = f5_ok(S, L, n)
+                assert ok
+                lams.add((n, lk))
+    assert all(lk > n // 2 for n, lk in lams)                                  # the birth level is never in the late regime here
+    # Gauss-level decoupling of broken pairs on two nine-point orbits
+    n, m = 64, 32
+    for S, L in (((1, 5, 9, 13, 17, 21, 33, 37, 41), (1, 0, 1, 0, 0, 0, 1, 0, 0)), ((1, 5, 9, 13, 17, 21, 33, 41, 49), (0, 0, 1, 0, 0, 1, 0, 0, 1))):
+        ks = [c + n * b for c, b in zip(S, L)]
+        cls = [k % n for k in ks]
+        pairs = [(i, cls.index(c + m)) for i, c in enumerate(cls) if c < m and c + m in cls]
+        off0, L0 = -8 * n * len(ks), 16 * n * len(ks)
+        W = {}
+        for r in range(len(pairs) + 1):
+            for A in itertools.combinations(pairs, r):
+                kk, sg = ks[:], [1] * len(ks)
+                for a, a2 in pairs:
+                    if (a, a2) not in A:
+                        kk[a2], sg[a2] = ks[a], -1
+                W[A] = _lp_vec(_formal_Gs(kk, sg), off0, L0)
+        D = {pr: _gauss(_div_xk1(W[(pr,)], m), m)[0] for pr in pairs}
+        for r in (2, 3):
+            for A in itertools.combinations(pairs, r):
+                c = np.zeros(L0, dtype=np.int64)
+                for rr in range(r + 1):
+                    for Bs in itertools.combinations(A, rr):
+                        c = (c + (-1) ** (r - rr) * W[Bs]) % _LP.MOD
+                q = list(c)
+                for _ in range(r):
+                    q = _div_xk1(q, m)
+                term = _gauss(q, m)[0] + (r - 1) * m
+                top = max(D[pr] for pr in A)
+                assert term >= top + (48 if r == 3 else (24 if len({D[pr] for pr in A}) == 1 else 0))
+    print(f"(59) (F5) on every one-pair five-point seed at 32 and on sampled ones at 64 (lambda_K > n/2 throughout); Gauss-level "
+          f"decoupling >= max D*, +24 on ties, +48 for three pairs [{time.time() - t:.0f} s]")
+
+
 if __name__ == "__main__":
     t0 = time.time()
     F7, F11 = part1_2_3()
@@ -3613,4 +3693,5 @@ if __name__ == "__main__":
     part56()
     part57()
     part58()
+    part59()
     print(f"all claims hold [{time.time() - t0:.0f} s].  The prize is not proved.")
