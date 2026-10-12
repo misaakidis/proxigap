@@ -478,6 +478,13 @@ Claims.
       The two below-tropical terms of (55e) carry h2 and e2 and combine to e1^2.  [T] Even clusters obey claim 139 as stated; odd clusters
       obey it for Frobenius-square weights (e1^2, e1^4, e2^2, (e2 + e1^2)^2, e3^2).  [D] This gives claim 15's lower bound at leading far
       order; subleading orders and a proof of the corrected law remain.  Scratch (twins35): law139b.py, refdep.py, law2tab.py, lawsq.py.
+  (57) The node inequality for one even cluster seen from a point.  [P] U5 = F3 F9 + F5 F7 + F3^4 = sum_(|B|=5) V(B) e2(B) on centred
+      points (matching formula).  [P] For Y = {s} + K1 (K1 even) and z = K1 - s: sigma5(Y) = sum_(|B|=4) V(B) e4(z), U5(Y) = sum V(B) e4(z) e2(z),
+      and in K1's own weighted sums U5(Y) = c'^5 W_e1 + c'^4 W_h2 + c'^2 (W_(e2^2) + W_(e1 e3)) + c' (W_(e2 e3) + W_(e1 e4)) + W_(e2 e4).
+      [P given claim 139 on even clusters] U5(Y) >= ord sigma4(K1) + 6d and sigma5(Y) = ord sigma4(K1) + 4d off fold-critical K1: gap >= 2d.
+      [T] At fold-critical K1, sigma5 is 2d - 1 deeper and the gap is exactly 1.  [X] o026qp 171's node inequality (>= d) fails at d >= 2:
+      J = (1, 65, 25, 97, 57, 89, 61), one spine node, d = 4, gap 1 (claim 40's target still holds).  [T] Claim 139 holds on 300 even
+      clusters; not proved.  Scratch (twins35): nodealg.py, u5w.py, ynode.py, even139.py.
 Scratch runs (jetL; not repeated here): cubeorb.py (level 64, one class set per Galois orbit k -> a k, a = 1 mod 4, every lift: N = 11, 273
 orbits, maximum 184, two orbits above 112; N = 13, 35 orbits, maximum 176, one orbit above 112; no vanishing; the alignment law on every
 orbit and lift), cubes.py (near-cubes: at 64 every orbit with every lift for N = 7, 9; at 128 N = 7 (81 orbits, every lift), 9 (243), 15 (31),
@@ -486,7 +493,7 @@ with B >= 212 at 128, sampled), dlib.py (affine descent over the lift cube using
 Claim 29 scratch (twins35): census29.py / cen2.py (230 random seven-point sets: least family unique except 3 two-way ties; every
 size-2 least family and every tie a cherry swap), odd29.py (14 odd-weight sets), tie29.py (8 two-way ties), swaplaw.py (40 + 10
 deciding pairs at N = 7, 9; at N = 9 two more are single-point moves, |U| = 4), dmove.py (124 random double moves), madic.py.
-Runtime: about 2.7 minutes (162 s measured).  The prize is not proved.
+Runtime: about 2.6 minutes (158 s measured).  The prize is not proved.
 """
 import itertools
 import random
@@ -4767,4 +4774,84 @@ if __name__ == "__main__":
                     assert n % 2 == 1                                                           # (56a) only odd clusters
     print(f"(56) bare e2 violates claim 139 only on odd clusters ({viol56[1]} here); Frobenius-square weights obey it; "
           f"the pairing is E(t)^n [{time.time() - t0:.0f} s]")
+    # ---- (57): the node inequality for one even cluster seen from a point ----
+    # (57a) [P] U5 is the e2-weighted committee sum.  With the matching formula (55a) on centred points (p0 = 1, p1 = p2 = p4 = p8 = 0) the
+    # injection sum over {0, 1, 2, 4, 5} has exactly the matchings (12)(45), (14)(25), (15)(24) with 0 single, so
+    #   U5 = F3 F9 + F5 F7 + F3^4 = sum_(|B| = 5) V(B) e2(B) = sum_(|B| = 5) V(B) h2(B)   (and sum V(B) e1(B)^2 = 0).
+    # (57b) [P] Node formulas.  For Y = {s} + K1 (K1 even, centred Y) and z = K1 - s: committees inside K1 vanish by parity (54a), and
+    # e2(w) + s e1(w) = e2(z) for four points, so
+    #   sigma5(Y) = sum_(|B| = 4, B in K1) V(B) e4(z_B),     U5(Y) = sum_(|B| = 4) V(B) e4(z_B) e2(z_B).
+    # With z = c' + y (c' of order d, y relative to a point of K1) and W_k = sum V(B) e_k(y):
+    #   sigma5(Y) = sum_i c'^(4-i) W_i,   U5(Y) = c'^5 W_(e1) + c'^4 W_(h2) + c'^2 (W_(e2^2) + W_(e1 e3)) + c' (W_(e2 e3) + W_(e1 e4)) + W_(e2 e4),
+    # the two c'^3 W_(e1 e2) terms cancelling.
+    # (57c) [P given claim 139 on even clusters] Every term of U5(Y) is >= ord sigma4(K1) + 6d, and sigma5(Y) sits at ord sigma4(K1) + 4d unless
+    # K1 is fold-critical (delta1 = 2d, ord W_2 = ord sigma4 + 2d): off fold-critical nodes the gap ord U5 - ord sigma5 is >= 2d.
+    # [T] At fold-critical nodes sigma5 is 2d - 1 deeper and the gap is exactly 1 (57 nodes, d = 1, 2, 4; 801 non-critical nodes all >= 2d).
+    # (57d) [X] for o026qp claim 171's node inequality ord DU >= ord D + d: it fails at fold-critical nodes with d >= 2.  J = (1, 65, 25, 97,
+    # 57, 89, 61) is a single spine node (K0 = {61}, so D = sigma5 and DU = U5 exactly) with d = 4, K1 fold-critical (delta1 = 8), and gap 1.
+    # Claim 40's target (gap >= 1) holds there.  The correct node law is: gap >= 2d off fold-critical nodes, >= 1 (= 1 observed) at them.
+    # (57e) [T] Claim 139 on even clusters: no violation among 300 clusters (179 of them odd|odd glued from violating odd children),
+    # |lambda| <= 4.  Not proved: the even|even gluing gives W_lambda >= tropical + |lambda| delta, but the upper side needs sigma_m's excess,
+    # and odd|odd nodes need bounds on the odd children that fail termwise.
+    def F57(w, k_):
+        s_ = 0
+        for v in w:
+            s_ ^= up51(v, k_)
+        return s_
+
+    def node57(js):
+        b = [ub49(1 + 4 * j) for j in js]
+        bbar = 0
+        for t_ in b:
+            bbar ^= t_
+        w = [t_ ^ bbar for t_ in b]
+        sig5 = um51(F57(w, 3), F57(w, 7)) ^ up51(F57(w, 5), 2)
+        U5 = um51(F57(w, 3), F57(w, 9)) ^ um51(F57(w, 5), F57(w, 7)) ^ up51(F57(w, 3), 4)
+        return b, w, sig5, U5
+    rnd = random.Random(57)
+    for N in (5, 7):                                                                            # (57a)
+        b, w, sig5, U5 = node57(rnd.sample(range(32), N))
+        we2 = we11 = 0
+        for B in itertools.combinations(w, 5):
+            vb = V51(list(B))
+            e = es51(list(B))
+            we2 ^= um51(vb, e[2])
+            we11 ^= um51(vb, um51(e[1], e[1]))
+        assert we2 == U5 and we11 == 0
+    gaps57 = {}
+    for _ in range(60):                                                                         # (57b), (57c)
+        bt = rnd.choice([0, 1, 2])
+        r0 = rnd.randrange(2 ** bt) if bt else 0
+        K1 = [r0 + 2 ** (bt + 1) * t for t in rnd.sample(range(16), rnd.choice([4, 6]))]
+        js = K1 + [r0 + 2 ** bt + 2 ** (bt + 1) * rnd.randrange(16)]
+        d = 1 << bt
+        b, w, sig5, U5 = node57(js)
+        n1 = len(K1)
+        z = [b[i] ^ b[-1] for i in range(n1)]
+        A = Bq = 0
+        for B in itertools.combinations(z, 4):
+            e = es51(list(B))
+            vb = um51(V51(list(B)), e[4])
+            A ^= vb
+            Bq ^= um51(vb, e[2])
+        assert A == sig5 and Bq == U5                                                           # (57b)
+        y = [b[i] ^ b[0] for i in range(n1)]
+        s4 = w2 = 0
+        for B in itertools.combinations(y, 4):
+            vb = V51(list(B))
+            s4 ^= vb
+            w2 ^= um51(vb, es51(list(B))[2])
+        tb = 0
+        while len({(j >> tb) & 1 for j in K1}) == 1:
+            tb += 1
+        crit = (1 << tb) == 2 * d and w2 and uo49(w2) == uo49(s4) + 2 * d
+        assert not U5 or uo49(U5) >= uo49(s4) + 6 * d                                           # (57c)
+        if sig5 and U5:
+            gap = uo49(U5) - uo49(sig5)
+            assert (gap >= 2 * d) if not crit else (gap == 1 and uo49(sig5) == uo49(s4) + 6 * d - 1)
+            gaps57[(d, bool(crit))] = gaps57.get((d, bool(crit)), 0) + 1
+    b, w, sig5, U5 = node57([1, 65, 25, 97, 57, 89, 61])                                        # (57d)
+    assert uo49(U5) - uo49(sig5) == 1
+    print(f"(57) U5 = sum V e2; node sigma5, U5 as e4- and e4 e2-weighted sums of K1; gap >= 2d off fold-critical, 1 at it {gaps57}; "
+          f"o026qp 171's node inequality fails at d = 4 [{time.time() - t0:.0f} s]")
     print("all claims pass.  The prize is not proved.")

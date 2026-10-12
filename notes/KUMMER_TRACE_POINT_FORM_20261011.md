@@ -4858,6 +4858,25 @@ claim 27).
 - `[D]` (176) *Status of `g₃ ≥ 1`* (claim 40's inequality): (i) `[P]`; (ii) `[P]` except that tie exclusion; (iii) with o026qn (claim 57). The prize
   is not proved.
 
+**(57) `U₅` is the `e₂`-weighted committee sum; the node law is `gap ≥ 2d` off fold-critical nodes and only `≥ 1` at them `[P]` / `[T]` / `[X]`** (harness `experiments/o026qn_bridge_excess.py`, claim 57).
+- `[X]` **o026qp claim 171's node inequality `ord DU(ν) ≥ ord D(ν) + d_ν` is false at fold-critical nodes with `d ≥ 2`.** `J = (1, 65, 25, 97, 57, 89, 61)`
+  is a single spine node (`K₀ = {61}`, so `D = σ₅`, `DU = U₅`), with `d = 4` and `K₁` fold-critical (`δ₁ = 8 = 2d`): `ord U₅ − ord σ₅ = 1`. Claim 40's
+  own target (gap `≥ 1`) still holds there.
+- `[T]` (1) *Claim 139 on even clusters:* no violation in 300 even clusters (`|λ| ≤ 4`), 179 of them odd|odd nodes glued from violating
+  singleton-topped odd children, so violations do not propagate into an even parent. Not proved: at even|even nodes the gluing gives
+  `W_λ ≥ trop + |λ|δ`, but the comparison also needs an upper bound on `σ_m`, whose excess can be `2d − 1`; at odd|odd nodes the odd children's bare
+  weights are cheap and `E(t)^n` has odd `n`.
+- `[P]` (57a) **`U₅ = Σ_{|B|=5}V(B)e₂(B)`** on centred points: the injection sum over `{0,1,2,4,5}` has exactly three matchings, `(12)(45)`, `(14)(25)`,
+  `(15)(24)`. Also `Σ V(B)e₁(B)² = 0`.
+- `[P]` (57b) *Node formulas.* For `Y = {s} ⊔ K₁` (`K₁` even, `z = K₁ − s`): `σ₅(Y) = Σ_{|B|=4 ⊂ K₁}V(B)e₄(z_B)` and `U₅(Y) = Σ V(B)e₄(z_B)e₂(z_B)`
+  (committees inside `K₁` vanish by parity; for four points `e₂(w) + s·e₁(w) = e₂(z)`). In `K₁`'s weighted sums with `z = c′ + y`:
+  `U₅(Y) = c′⁵W_{e₁} + c′⁴W_{h₂} + c′²(W_{e₂²} + W_{e₁e₃}) + c′(W_{e₂e₃} + W_{e₁e₄}) + W_{e₂e₄}` (the two `c′³W_{e₁e₂}` terms cancel).
+- `[P]` given claim 139 on even clusters (57c): every term of `U₅(Y)` is at least `ord σ₄(K₁) + 6d`, and `σ₅(Y)` is exactly at `ord σ₄(K₁) + 4d` unless
+  `K₁` is fold-critical, so off fold-critical nodes the gap is `≥ 2d`. `[T]` At fold-critical nodes `σ₅` is exactly `2d − 1` deeper and the gap is
+  exactly 1 (57 critical nodes, `d = 1, 2, 4`); all 801 non-critical nodes have gap `≥ 2d`.
+- *Corrected node law:* gap `≥ 2d` off fold-critical nodes, `≥ 1` at them. "`D = 0` forces `DU = 0`" is trivial for `|K₁| = 2` (both sums empty),
+  not claimed for fold's `S₇`-corrected `D` in general. The prize is not proved.
+
 **The resonance route: the frequency-pulling series `[P]` / `[T]` / `[D]` / `[C]`** (harness `experiments/o026qo_lift_depth.py`, claim 17).
 *Dictionary.* `P(u) = Σ_{j≤8} h_j u^j` is the response function, `u₀ = w₀ − 1` the commensurate driving frequency, `r₁` the natural frequency,
 and `excess = v(u₀ − r₁) − 16` the small divisor. Nothing below uses Liouville, the product formula or norms.
