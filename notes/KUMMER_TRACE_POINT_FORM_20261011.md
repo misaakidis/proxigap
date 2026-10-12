@@ -615,7 +615,8 @@ Neither is proved here. (S-univ) involves only universal objects and is the natu
 *Harnesses `experiments/o026qe_fold_halves.py` (about 2 min; sections 18–24), `experiments/o026qf_seven_point_law.py` (4 to 6 min;
 section 25), `experiments/o026qg_square_root_jets.py` (about 2 min; section 26), `experiments/o026qh_nine_point_fold.py` (about 3 min;
 section 27), `experiments/o026qi_dilation_every_odd_n.py` (about 2 min; section 27.5e) and `experiments/o026qj_two_tree_cap.py`
-(about 90 s; section 27.5f) and `experiments/o026qk_even_ties.py` (about 50 s; section 27.5f). The model is that of addenda 2–3: `x = 1 + π` over `F₂[[π]]`, `T = x + 1/x`, all
+(about 90 s; section 27.5f), `experiments/o026qk_even_ties.py` (about 50 s; section 27.5f) and
+`experiments/o026ql_general_trie.py` (about 70 s; section 27.5f). The model is that of addenda 2–3: `x = 1 + π` over `F₂[[π]]`, `T = x + 1/x`, all
 orders are `T`-orders, `y(j) = Box_{1+4j}`, `S = s_{4321}(y)`, skeleton `= ord S − e_min`, `W` = the largest 2- or 4-sum order (§16). New notation:
 `C_m = Box_{2m+1}` (with `C_{−1−m} = C_m`), `D_m = x^m + x^{−m}`, `S_m = D_m/T` (the sine), `parent(j) = j/2` for even `j` and `(−1−j)/2` for odd `j`,
 `φ(m) = x^m/(1 + x^m)`, and `θ = x·d/dx`. The results come from three lines of attack run in parallel on a scratch workbench: the generic order
@@ -2283,6 +2284,63 @@ steps may be `2^ℓ` times any odd number, and one lone point `x`. Merge them ca
 - Disjoint diagonal–face ties with `x` inside a node are excluded only by sampling.
 - Committees that split a cherry, beyond the basic model.
 
+**Theorem 27.16 (one lone point, every trie) `[P]` / `[T]`** (harness `experiments/o026ql_general_trie.py`, about 70 s). Let `N` be odd, let
+`x` be the lone point, and let the other points form cherries in any trie.
+- A cherry `a` has level `β_a` and `x`-depth `m_a = v₂(x − p_a)`. Its class is `c = (β, m)`, and `φ_a = V(x, p_a, p_a + s_a)` has order
+  `ε_c = 2^β + 2^{m+1}`.
+- The refined family `F(N, c₀, c₁)` collects the committees whose two cherries meet at the node `N` (level `d`), with class `c₀` on one side
+  and `c₁` on the other. `B₀, B₁` are their positions.
+
+*Picture.*
+- A general trie is a perfect tree with leaves missing. A family is a product of two subset sums times a chord to the fourth power.
+- A one-class subset sum is a weighted code weight of its positions (Theorem 27.13). Each bit `b` is a cube direction of order `2^b`, except
+  the odd-led bit `m + 1`, which has order `2^{m+2} − 1`.
+- A face can outgrow the weights only through that odd-led cascade. The cascade is paid only when the two halves at a side's top split have
+  minimal subset sums of equal weight `ω`. That is the recursion's term `ω ∈ E_L ∩ E_R`, and the side's weight is then `ω + 2^t`.
+- Twin ties disappear. A refined family already sums every cherry of its class on each side, so canonical merging is built in. What remains
+  are nested near-twins.
+
+*Statements.*
+1. `[P]` For a class-`c` set `B`, `ord Σ_{a∈B} φ_a = ε_c + w_c(B)`, where `w_c(B) = min{Σ_{b∈J} f_b : #{a ∈ B : bits(a − min B) ⊇ J} odd}`.
+2. `[P]` `ord F(N, c₀, c₁) = ε_{c₀} + ε_{c₁} + 2^{d+2} + w_{c₀}(B₀) + w_{c₁}(B₁)`.
+3. `[P]` *Digit lemma.* `w(B)` has its bits in `[t_B, β)`, so `w(B) < 2^β` and `W_even ≥ 2^β + w(B)`. If the odd-led direction enters
+   `w_c(B)`, then `t_B = m + 1`, the halves have equal weight `ω`, `w(B) = ω + 2^t`, and `w(B) + 2^t ≤ 2^β`.
+4. `[P]` *Uniform bound.* The least refined family `m*` satisfies `m* − e_C ≤ W_even − 1`.
+5. `[P]`, given that committees splitting a cherry stay above `m*` (`[T]` for general tries): if `m*` is attained an odd number of times,
+   then `ord σ₅ = m*`.
+6. `[T]` An even tie at `m*` is a nested pair with `x` above both, and the inner family carries the near side's class (case S). `[P]` In case S,
+   the far side's cherries have `β ≥ κ + 2`, and `θ log(F_out/F_in)` has order exactly `2^{κ+1} − 1`. So the pair cancels by at most
+   `2^{κ+1} − 1` (`[T]`: by exactly `g_κ`).
+
+*Proof.*
+1. Expand over the binary cube of positions: `Σ_B φ = Σ_J c_J ν_J`. By DO and CT (Theorem 27.14, with affine steps), `ord ν_J = Σ_J f_b`. Distinct
+   `J` give distinct sums, because the odd-led `f` is odd and all other `f` are even.
+2. The second-moment and near-square corrections sit at least `6·2^d` higher, and the minimal pair `(J₀*, J₁*)` is unique.
+3. The polynomials `(1+t)^a` with `a < 2^β` are independent mod `t^{2^β}`, and the points of `B` form the sumset `B + {0, s}`. At the top split,
+   `w(B) = min(w₀, w₁)` when `w₀ ≠ w₁` ("unions take the smaller weight"), and `w(B) = min(w_sym, ω + 2^t)` when `w₀ = w₁ = ω` (the `∩` term).
+4. Let `F*` be the least-energy family. The bound uses only three nodes: `F*`'s node and the tops of its two sides.
+   - Off `x`'s path, its sides have no odd-led direction, and `w(B₀) + w(B₁) ≤ max_i(2^{β_i} + w(B_i)) − 1`.
+   - On `x`'s path with one side used, that side has `w_c ≤ 2^β − 1`, and the same bound follows.
+   - With both sides used, run Theorem 27.14's case proof with `ΣD ↦ w(B)` and `Σ_{ℓ>t} 2^ℓ ↦ ω`. Either the cap at the far side's top
+     (when `β_far ≤ β_near`) or the face is `≤ e_C + 2^{β_far} + w_far − 1`.
+5. The families at `m*` each have leading coefficient 1. An odd number of them sums to a nonzero leading term, and the split part lies above.
+6. Reduce the tie mod `2^{κ+2}`: `bit_{κ+1}(w_far) + bit_{κ+1}(w_near) + [β_far = κ+1] + [β_near = κ+1] ≡ 0`. In case S, `β_far = κ + 1`
+   contradicts the minimality of the face at the outer node. So the moved cherry's own chord is the only term of order `2^{κ+1} − 1`: partner
+   steps differ in valuation `≥ κ + 2`, the `κ + 1` direction units come in even number, and cross terms sit higher by the cross-term margin. ∎
+
+*Checks `[T]`* (in the harness). Refined families matched the formula on 792 families. The bound held on 20,000 tries with least slack 2; in 245
+of them both sides are used, and there the cap rescues 196 and the face 49. With an odd minimum, `ord σ₅ = m*` on all 80 series tries. Named
+sets:
+- `{1,11,33,38,43,49,51,81,83}` with `x = 38`: a nested near-twin at nine points, `ord σ₅ = m* + 3`;
+- `{2,3,4,7,8,9,11,14,15,16,26,28,38}` with `x = 9`: the root face, which uses both sides, overshoots, and three least families rescue it;
+- `{0,5,9,10,17,18,29,30,38}` with `x = 0`: slack 2.
+
+*Gaps.*
+- Committees that split a cherry, for general tries, are `[T]`. The many-tree inequality should carry over.
+- The shape of an even tie (nested, case S) is `[T]`, on 228 of 228 and 38 of 38. The exact depth `g_κ` is also `[T]`.
+- The bound after one round is `[P]` when `F*` is in the pair or its rescue family lies outside the pair, and `[T]` otherwise.
+- Second rounds are open, and so are configurations with several lone points.
+
 *What carries over beyond the basic model:* the row identity, the pole form, the product law, linear loss with pairing, and the parity of
 deeper diagonals. *What does not yet:* the case tables, which use the basic model's slot facts (one lone point, two perfect trees,
 `t ≥ κ + 1`, `β ≥ t + 2`). Open: several lone points (a parity version of the odd-led residue), demoted (non-perfect) cherries, more than two
@@ -2321,8 +2379,9 @@ pattern. What it still needs:
    The eight-point facet bounds of the nine-point step are still needed. The dilation law for `σ₅` itself (not a facet sum) at `N ≥ 9`
    is not covered.
 4. **The code level for `N ≥ 11`.** A multi-digit (tensor) version of Theorem 27.9; and the cross-ratio bound of the Klein law.
-5. **The uniform law beyond the basic model.** It is proved for two perfect cherry trees and one lone point (Theorem 27.14). Still open: more
-   than two trees, several lone points, demoted cherries, and a recursion-level (condensation) form of the cap.
+5. **The uniform law beyond the basic model.** With one lone point it is proved at family level for every trie of cherries (Theorem 27.16).
+   Still open there: committees that split a cherry in a general trie, the shape of even ties, and second-round ties. Beyond one lone point
+   it is open, and committee types with three lone points can sit below the minimum individually.
 6. **The dilation law for `σ₅` at `N ≥ 9`.** `[T]` It holds on 168 sets with `N = 9, 11, 13` and has no counterexample. The facet case is
    Theorem 27.11. By the square law, the parity rule R(k) and the bit-0 lemma (§27.5e), it reduces to a single input, a clean
    condensation pair at every level (Theorem 27.15).
@@ -2381,6 +2440,9 @@ The nine-point upper half, uniformity in `N`, lemma (U) and the carries are open
   `experiments/o026qi_dilation_every_odd_n.py`).
 - *New `[P]` (§27.5f):* the uniform law `ord σ₅ ≤ e_face + W_even − 1` in the basic model of two perfect cherry trees and one lone point
   (Theorem 27.14, harness `experiments/o026qj_two_tree_cap.py`). In general it stays `[C]`.
+- *New `[P]` (§27.5f):* with one lone point and any trie of cherries, the least refined family satisfies `m* − e_C ≤ W_even − 1`
+  (Theorem 27.16, harness `experiments/o026ql_general_trie.py`). One-class subset sums are weighted code weights, and the odd-led cascade is
+  paid exactly at the recursion's `∩` term.
 - *New `[P]` (§27.5e):* the exact square law `G_k(2J) = Φ_k(J)²`; the parity rule R(k) at `k = 1` for both parities (the twist identity and
   the bit-0 lemma); and Theorem 27.15: `σ₅` dilates at every odd `N`, given clean condensation pairs (C-a), which are `[C]` (harness
   `experiments/o026qi_dilation_every_odd_n.py`, claims 9–10).
