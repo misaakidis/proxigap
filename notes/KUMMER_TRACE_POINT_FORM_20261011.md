@@ -3558,6 +3558,20 @@ decides, not a count of cancelled orders.
   - So the Gram side carries the skeleton and none of `u`. `G` is not such a determinant with weights that ignore the lift.
 - `[C]` *Open.* The window margin (W), the step bound (S), and a bound on `v(u₀ − r₁)`. Together they give `u ≤ 4 + (N − 1)·s` and `G ≠ 0`.
 
+**No selection rule separates `u₀` from `r₁` `[P]` / `[T]` / `[X]`** (harness claim 16). Notation: `σ` is the quarter turn `x ↦ ix`, `τ = σ²` is the global flip,
+and `κ` is complex conjugation.
+- `[P]` *How the symmetries act.* `σ(G) = −G`, `τ(G) = G` and `κ(G) = G`. Hence `σ(h_j) = −h_j` and `τ(h_j) = h_j`, and `σ` permutes the roots of `P`. Since `r₁` is the
+  only root of valuation `n/2`, `σ(r₁) = r₁`. Also `u₀ = ζ^{m₀} − 1` with `m₀ ≡ 0 mod 4` is fixed by `σ` and `τ`, and `κ` combined with `u ↦ −u/(1+u)` fixes both.
+- So `u₀` and `r₁` sit in the same eigen-channel of every available symmetry. Symmetry gives only `v(u₀ − r₁) ≡ 0 mod 4` (fixed field of index 4,
+  totally ramified); the data show `excess + 16 ≡ 0 mod 8`.
+- `[X]` *Two coordinator proposals.*
+  - "Resonance is excluded by a quarter-turn selection rule."
+  - "`σ` maps `u₀` to the other orientation." In fact `σ` fixes `u₀`; the other orientation is `κ(u₀)`. The orientation dichotomy is the ultrametric fact
+    `v(u₀ − κ(u₀)) = v(2i) = n`.
+- `[T]` *First order does not see the excess.* `v(u₀ + h₀/h₁) = 56` on both lifts tested, and the next Newton term also sits at 56. So locating `r₁` to
+  depth `excess + 16` (up to 200) needs all nine coefficients of `P`.
+- `[D]` *Reading.* Excluding exact resonance needs arithmetic input about `r₁` beyond first order. Symmetry fixes `v(u₀ − r₁)` only modulo 4.
+
 **What remains, in CORE2's terms.**
 - CORE2 (framework §§166, 178) needs `G ≠ 0` and a seed birth bound `B(n)` linear in `n`. The data give `B(64) = 184` and `B(128) ≥ 344`.
 - Skeleton half: `[P]` wherever the uniform law is proved (`≤ 2n − 36`). It transfers to the true skeleton below `3n/4` `[P]`, and above `3n/4` by

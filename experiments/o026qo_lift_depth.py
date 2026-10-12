@@ -86,6 +86,21 @@ Claims.
         min(excess(L), excess(L + e)) = 48 for every lift (checked: all 128 lifts at seven points for both octagon pairs, 64 at eleven);
       - G != 0  <=>  r1 != u0, a single element of K against a single root of unity minus 1.  r1 has degree 1 over K, so no degree or
         minimal-polynomial argument separates it from u0 [D]: the deepest-level lemma is a global (arithmetic) statement about one number.
+  (16) [P] / [X] No selection rule separates u0 from r1.  Let sigma = sigma_(1+n/2) (zeta -> zeta^(1+n/2), the quarter turn of every chiral point,
+      x -> ix), tau = sigma^2 = sigma_(1+n) (the global flip, x -> -x) and kappa complex conjugation (x -> 1/x).
+      - sigma(G) = -G (G(ix) = -G(x), section 147), tau(G) = G, kappa(G) = G (certificates are real).  Hence, applying them to
+        F(w) = G(x_a, -x_a w, rest) = sum_e c_e w^e: sigma(c_e) = -c_e, tau(c_e) = c_e, kappa(c_(-e)) = c_e; so sigma(h_j) = -h_j, tau(h_j) = h_j.
+      - u0 = w0 - 1 with w0 = zeta^m0, m0 = 0 mod 4 (chiral differences, n = 0 mod 4), so sigma(u0) = tau(u0) = u0.
+      - P^sigma = -P, so sigma permutes the roots of P preserving valuations; r1 is the only root of valuation n/2, so sigma(r1) = r1.  Likewise
+        kappa followed by w -> 1/w (u -> -u/(1+u)) maps roots to roots, fixes r1, and fixes u0 (w0 is a root of unity).
+      So u0 and r1 lie in the same eigen-channel of every symmetry available (the cyclic group <sigma> of order 4 containing the global flip,
+      and the conjugation-inversion): the quarter-turn channel lemma cannot exclude r1 = u0.  It gives only the congruence
+      v(u0 - r1) = 0 mod 4 (u0 - r1 lies in the fixed field of <sigma>, index 4, totally ramified); the data have excess + 16 = 0 mod 8.
+      [X] the reading "sigma maps u0 to the other orientation": sigma fixes u0; the other orientation is kappa(u0) (w -> conj(w)), and the
+      dichotomy of (15) is the ultrametric statement v(u0 - kappa(u0)) = v(2i) = n, not a selection rule.
+      [T] First order: v(u0 + h0/h1) = 56 on both the deepest lift (excess 112) and a top-level lift (48) of the seven-point octagon pair, and
+      r1 + h0/h1 has order >= 56 too (next Newton term h2 r1^2/h1: -24 + 64 + 16).  So the closed-form ratio h0/h1 (h0 = -(2 - eta^2)^2 G_(N-2))
+      agrees with u0 only to 56 on every lift and cannot see the excess; r1 to depth excess + 16 needs every order of P.
 Runtime: about 45 s (42 s at load about 1).  The prize is not proved.
 """
 import itertools
@@ -561,6 +576,50 @@ def part15(F7):
           f"[{time.time() - t:.0f} s]")
 
 
+def part16():
+    t = time.time()
+    n = 64
+    C = Cyc(n)
+    floor = 4 * 7 + n + emin(n, SEVEN)
+
+    def aut(a, c):
+        out = [0] * n
+        for i, x in enumerate(a):
+            if x:
+                out = C.add(out, C.scal(x, C.mono(i * c)))
+        return out
+    sig, tau, kap = 1 + n // 2, 1 + n, -1
+    for L in (0, 1):
+        ks = lifted(SEVEN, L, n)
+        i, j = 0, 5
+        g = C.G(ks)
+        assert aut(g, sig) == C.scal(-1, g) and aut(g, tau) == g and aut(g, kap) == g
+        tot = {e: [0] * n for e in range(-4, 5)}
+        for m in range(2 * n):
+            k2 = list(ks)
+            k2[j] = (ks[i] + n + m) % (2 * n)
+            F = C.G(k2)
+            for e in tot:
+                tot[e] = C.add(tot[e], C.mul(F, C.mono(-m * e)))
+        c = {e: [x // (2 * n) for x in tot[e]] for e in tot}
+        assert all(aut(c[e], sig) == C.scal(-1, c[e]) and aut(c[e], tau) == c[e] and aut(c[-e], kap) == c[e] for e in c)
+        h = []
+        for jj in range(3):
+            x = [0] * n
+            for e in c:
+                x = C.add(x, C.scal(comb(e + 4, jj), c[e]))
+            h.append(x)
+        m0 = (ks[j] - ks[i] - n) % (2 * n)
+        assert m0 % 4 == 0
+        u0 = C.sub(C.mono(m0), C.mono(0))
+        assert aut(u0, sig) == u0 and aut(u0, tau) == u0 and C.val(C.sub(u0, aut(u0, kap))) == n
+        lin = C.add(h[0], C.mul(u0, h[1]))
+        assert C.val(lin) - C.val(h[1]) == 56
+        assert C.val(h[2]) + 2 * (n // 2) - C.val(h[1]) == 56
+        assert C.val(g) - floor == (112 if L == 0 else 48)
+    print(f"(16) sigma, tau, kappa fix u0 and r1 (G sigma-odd); first order h0/h1 meets u0 only at 56 on every lift [{time.time() - t:.0f} s]")
+
+
 if __name__ == "__main__":
     t0 = time.time()
     F7, F11 = part1_2_3()
@@ -572,4 +631,5 @@ if __name__ == "__main__":
     part10_13(F7)
     part14()
     part15(F7)
+    part16()
     print(f"all claims hold [{time.time() - t0:.0f} s].  The prize is not proved.")
