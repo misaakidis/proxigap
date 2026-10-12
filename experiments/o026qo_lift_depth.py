@@ -50,7 +50,24 @@ Claims.
       which is the original statement for dim V_max = 1 (the eleven-point set).  What the flag does give: u = pad + (sum of at most N - 1 steps),
       each step a first-difference (odd-part) depth inside the window.  A bound on u needs (W) the window margin (in-level D2 deeper than the
       level; measured >= n/2) and (S) a step bound s; with both, u <= 4 + (N - 1) s.  Both are [C].
-Runtime: about 45 s (42 s at load 1.2).  The prize is not proved.
+  (10) [T] The deepest level explicitly.  Seven points: V_max = 8 lifts (dim 3) = all four octagon bits equal, the pair (5,37) bits equal,
+      the single 9 free; the given tuple (lift 0) is in it.  Eleven points: V_max = {lift 0, its global flip}.
+  (11) [X] The factorisation hypothesis "on V_max, G = pair factor x G_(N-2) x unit".  The one-pair values h0 = -(2 - eta_a^2)^2 G_(N-2)(rest)
+      (section 116, partner moved to the antipode) have rel depths 16, 16, 72 (seven points, pairs (1,33), (17,49), (5,37)) and 16, 40, 16, 40
+      (eleven points), the same on every lift.  G is strictly deeper than the octagon pairs' values on every lift (and than the third pair's
+      value off the top level, where excess 48 < 72), and than all four values at eleven points: every lift is a cancelling seed
+      (section 173, o026lz (2)), so the cancelling set is the whole class set, not V_max.  The two-pair values (two pairs made antipodal) are
+      at rel 16 to 64 at eleven points; on V_max G lies 120 below the deepest of them.  At V_max no one- or two-pair value dominates.
+      [T] (side fact) on the top level of the eleven-point set (excess 48) the two-pair value of the quad {17,25,49,57} agrees with G to rel 64.
+  (12) [T] What G(V_max) is: a near-root of the pair polynomial.  Along a quarter-turn pair, G = w^-4 sum_(j<=8) u^j h_j with w the partner's
+      position on the hole square and u = w - 1, v(u) = n/2 (section 117).  The term depths v(u^j h_j) are the same on every lift tested:
+      octagon pair of the seven-point set 16, 16, 40, 72, 96, 140, 164, 196, 216; octagon pair of the eleven-point set 16, 16, 40, 76, 96, 140,
+      164, 200, 216.  The excess counts how many orders cancel: 48 lies past orders 0-2, 80 past 0-3, 96-112 past 0-4 (seven points), and
+      184 past orders 0-6 (eleven points).  So the deep orientation u0 is close to a root of the degree-8 polynomial sum u^j h_j, and
+      v(G(u0)) = v(h_8) + sum over its roots of v(u0 - r); this is the rotation-zero picture of sections 150 and 163.
+  (13) [D] So G != 0 on V_max is exactly "u0 is not a root of the pair polynomial": the deepest-level lemma is CORE2 itself, located on one
+      pair and one root.  The flag's levels are the successive Taylor orders of that pair that cancel.  The prize is not proved.
+Runtime: about 45 s (42 s at load about 1).  The prize is not proved.
 """
 import itertools
 import random
@@ -381,6 +398,83 @@ def part8(F7, F11):
     print(f"(8) Walsh: odd |A| vanish; lift average rel 168 / 160, pair couplings rel -48 / -24 [{time.time() - t:.0f} s]")
 
 
+def part10_13(F7):
+    t = time.time()
+    n = 64
+
+    def pairs_of(cs):
+        cls = [c % n for c in cs]
+        return [(i, j) for i in range(len(cs)) for j in range(len(cs)) if cls[j] == (cls[i] + n // 2) % n and cls[i] < n // 2]
+
+    # (10)
+    deep = [L for L in F7.ex if F7.ex[L] == 112]
+    idx = {c % n: i for i, c in enumerate(SEVEN)}
+    bit = lambda L, c: (L >> idx[c]) & 1
+    assert len(deep) == 8 and 0 in deep
+    assert all(bit(L, 1) == bit(L, 17) == bit(L, 33) == bit(L, 49) and bit(L, 5) == bit(L, 37) for L in deep)
+    C = F7.C
+    # (11) one-pair values, seven points, every lift
+    for L in range(2 ** 7):
+        ks = lifted(SEVEN, L, n)
+        g = F7.G[L]
+        for (i, j), vh in zip(pairs_of(SEVEN), (16, 16, 72)):
+            k2 = list(ks)
+            k2[j] = (ks[i] + n) % (2 * n)
+            assert C.val(C.G(k2)) - F7.floor == vh
+            assert (F7.ex[L] > vh) == (vh == 16 or F7.ex[L] > 48)
+    C11 = Cyc(n)
+    floor11 = 4 * 11 + n + emin(n, ELEVEN)
+    for L in list(range(0, 2 ** 10, 37)) + [0]:
+        ks = lifted(ELEVEN, L, n)
+        ex = C11.val(C11.G(ks)) - floor11
+        for (i, j), vh in zip(pairs_of(ELEVEN), (16, 40, 16, 40)):
+            k2 = list(ks)
+            k2[j] = (ks[i] + n) % (2 * n)
+            assert C11.val(C11.G(k2)) - floor11 == vh and ex > vh
+        tp = []
+        for (i, j), (k, l) in itertools.combinations(pairs_of(ELEVEN), 2):
+            k2 = list(ks)
+            k2[j] = (ks[i] + n) % (2 * n)
+            k2[l] = (ks[k] + n) % (2 * n)
+            tp.append(C11.val(C11.G(k2)) - floor11)
+        assert max(tp) <= 64 and (L != 0 or ex - max(tp) == 120)
+    print(f"(10)-(11) V_max explicit; cancelling on every lift, 120 below every two-pair value at V_max "
+          f"[{time.time() - t:.0f} s]")
+    t = time.time()
+
+    # (12) pair polynomial
+    def hasse(Cy, ks, i, j, floor):
+        tot = {e: [0] * n for e in range(-4, 5)}
+        for m in range(2 * n):
+            k2 = list(ks)
+            k2[j] = (ks[i] + n + m) % (2 * n)
+            F = Cy.G(k2)
+            for e in tot:
+                tot[e] = Cy.add(tot[e], Cy.mul(F, Cy.mono(-m * e)))
+        c = {}
+        for e in tot:
+            assert all(x % (2 * n) == 0 for x in tot[e])
+            c[e] = [x // (2 * n) for x in tot[e]]
+        m0 = (ks[j] - ks[i] - n) % (2 * n)
+        vu = Cy.val(Cy.sub(Cy.mono(m0), Cy.mono(0)))
+        assert vu == n // 2
+        out = []
+        for jj in range(9):
+            h = [0] * n
+            for e in c:
+                h = Cy.add(h, Cy.scal(comb(e + 4, jj), c[e]))
+            out.append(Cy.val(h) + jj * vu - floor)
+        return out
+    i, j = pairs_of(SEVEN)[0]
+    for L in (0, 1):
+        assert hasse(C, lifted(SEVEN, L, n), i, j, F7.floor) == [16, 16, 40, 72, 96, 140, 164, 196, 216]
+    i, j = pairs_of(ELEVEN)[0]
+    d11 = hasse(C11, lifted(ELEVEN, 0, n), i, j, floor11)
+    assert d11 == [16, 16, 40, 76, 96, 140, 164, 200, 216] and d11[6] < 184 < d11[7]
+    print(f"(12) pair polynomial term depths lift-independent; the excess counts cancelled orders (184 past orders 0-6) "
+          f"[{time.time() - t:.0f} s]")
+
+
 if __name__ == "__main__":
     t0 = time.time()
     F7, F11 = part1_2_3()
@@ -389,4 +483,5 @@ if __name__ == "__main__":
     part6()
     part7()
     part8(F7, F11)
+    part10_13(F7)
     print(f"all claims hold [{time.time() - t0:.0f} s].  The prize is not proved.")

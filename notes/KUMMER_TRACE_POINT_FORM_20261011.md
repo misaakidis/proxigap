@@ -3523,6 +3523,21 @@ stays inside the previous level. So `u` is a depth in a flag of `F₂` condition
 
   With both, `u ≤ 4 + (N − 1)·s`. Nonvanishing on `V_max` still needs its own argument.
 
+**The deepest level is a near-root of the pair polynomial `[T]` / `[X]` / `[D]`** (harness `experiments/o026qo_lift_depth.py`, claims 10–13).
+- `[T]` *`V_max` explicitly.* For the seven-point set, `V_max` has dimension 3: all four octagon bits are equal, the two bits of the pair `(5,37)` are
+  equal, and the single point is free. For the eleven-point set it is one lift, up to the global flip.
+- `[X]` *"On `V_max`, `G` is a pair factor times `G_{N−2}` times a unit."* Every one-pair and two-pair fold value is shallower than `G` there, by at
+  least 40 ticks at seven points and 120 at eleven. Every lift of these class sets is a cancelling seed, so the cancelling set is the whole class
+  set, and `V_max` is its deepest stratum.
+- `[T]` *What `G(V_max)` is.* Along a quarter-turn pair, `G = w⁻⁴·Σ_{j≤8} u^j h_j`, with `u = w − 1` and `v(u) = n/2`. This is the degree-8 pair polynomial
+  of framework §117.
+  - The term depths of `u^j h_j` do not depend on the lift.
+  - The excess counts how many Taylor orders cancel: at eleven points, 184 lies past orders 0–6. So the flag levels are successive cancelled
+    orders, and `v(G(u₀)) = v(h₈) + Σ_r v(u₀ − r)` over the roots `r`.
+- `[D]` *Reading.* `G ≠ 0` on `V_max` holds iff the physical point `u₀` is not a root of the pair polynomial. So CORE2 is localised on one pair and one
+  rotation zero (framework §§150, 163), and no induction on `N` can come from pair factors. What remains is a root-closeness bound: lemma (U) in its
+  mechanism form, `[C]`.
+
 **What remains, in CORE2's terms.**
 - CORE2 (framework §§166, 178) needs `G ≠ 0` and a seed birth bound `B(n)` linear in `n`. The data give `B(64) = 184` and `B(128) ≥ 344`.
 - Skeleton half: `[P]` wherever the uniform law is proved (`≤ 2n − 36`). It transfers to the true skeleton below `3n/4` `[P]`, and above `3n/4` by
