@@ -4578,6 +4578,32 @@ claim 27).
 - *Open.* The tie lemma (it needs the Lucas-digit form of `G_s η²`), the `τ̃_j` step law for `j ≥ 5`, and the induction to o026qp claim 123.
   The prize is not proved.
 
+**(52) The tied pair at `m = 3` exceeds by exactly `d`; `τ` and `σ` are square roots of power-sum Hankel determinants `[P]` / `[T]`** (harness `experiments/o026qn_bridge_excess.py`, claim 52).
+- `[P]` (52a) **The tied pair exceeds by exactly `d`, for every `r` and `b`.** Take spine nodes with bits `b < b′` whose leads `s·η⁴` tie at
+  order `M`; let `N = 2^{b+1}`. (No need for `b′ = b + 1`.)
+  - The even half's class polynomial is `G_s = x^{r_E}α(x)^N`, `r_E` its least class. The fold vector's is `g = x^r β(x)^{2^b}` with
+    `mult β = 1`.
+  - By o026qp claim 134, `η = W_r β^N + x^{−2r}(β + β̂)^N/ε` with `W_r = Box_{4r+1}`. The second term has odd `ε`-order, so parity puts it at
+    least `2N − 1` deep, and the even part is `x^{r_E}W_r²(αβ²)^N(1 + O(ε^{4d−2}))`. The same holds at the deeper node.
+  - `W_{r′}/W_r` has depth `≥ d`, so `E + E′ = W_r² x^{r_E}[(Π + Π′) + (1 + x^{r_{E′} − r_E})Π′]` + deeper terms. `Π + Π′` is an `N`-th power
+    that cancels at `M`, so it is at least `M + 2d` deep. `v₂(r_{E′} − r_E) = b`, since the two even halves lie on opposite sides of bit `b`, so
+    the second term sits exactly at `M + d`.
+  - In o026qp claim 150's language, `Z = G + H/√ε` is `s(√x)`: walking back a fold is the substitution `x → x^{1/2}`. The factor
+    `1 + x^{2^b·odd}` isolates the excess directly, with no derivative needed.
+- (52b) *The remaining terms.*
+  - `[P]` Deeper spine leads differ from `M` by multiples of `2d`.
+  - `[P]` The `s⁴η` and `Q₅` terms sit at least `2d_ν` deeper than their node's lead (`Q₅` by o026qp 135).
+  - `[T]` No shallower spine lead lies within `d` of a tied minimum (126 ties, 3,000 sets, `N ≤ 13`). This is genuinely needed: at unique
+    minima a shallower lead 2 above does occur, harmlessly.
+  - So the `m = 3` excess is `0` at a unique minimum and exactly `d` at a two-way tie; only the `[T]` line above is not proved.
+- `[P]` (52c) **Hankel form.** `V(B)e_{m−1}(B) = det[b^{c_k}]` with `c = (0, 2, 3, …, m)`. By Cauchy–Binet and additive squaring, over the
+  centred power sums, **`τ_m = √det[P_{c_i + c_k}]` and `σ_m = √det[P_{i+k}]`**. With `P₁ = 0` and `P_{2k} = P_k²`:
+  - `τ₃ = P₅`, `τ₅ = P₅P₉ + P₇² + P₃³P₅`, `σ₅ = P₃P₇ + P₅²`. Exact on 8 sets (`N = 5, 7, 9`); asserted on 12.
+  - So the odd spine does not telescope additively at `j = 5`. Over a split with half power sums `A`, `B`:
+    `τ₅ = F(A) + F(B) + A₅B₉ + A₉B₅ + (A₃²B₃ + A₃B₃²)(A₅ + B₅) + A₃³B₅ + B₃³A₅`, with `F(X) = X₅X₉ + X₇² + X₃³X₅`.
+    The `P₇²` term splits with no cross term, by Frobenius. This polarisation is the `τ̃₅` step law; its orders are not worked out.
+- *Open.* The shallow-lead gap of (52b), the orders in the `τ₅` polarisation, and the induction to o026qp claim 123. The prize is not proved.
+
 **The half-fold root: every even Box sum is a square `Z²` in `F₂((ε^{1/2}))` `[P]` / `[T]` / `[D]`** (harness `experiments/o026qp_no_carry.py`, claims 150–153).
 - `[P]` (150) **The half-fold root.** In characteristic 2, `Σ_X Box = G² + H²/ε = Z_X²` with **`Z_X = G + H·ε^{−1/2}`**. Taking the root reads
   the sum one fold back (Frobenius). The lead pair of claim 146 is `L = P₁″c² + s₂η² = Z_L²` with

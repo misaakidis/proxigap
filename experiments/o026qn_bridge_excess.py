@@ -438,6 +438,13 @@ Claims.
       split of tau_m every two-way tie exceeds by exactly d (48 ties, d = 1, 2, 4, 8): tau's law is (0, d) like claim 135, not sigma's
       (0, 2d - 1), and claim 50's one tick is d = 1.  [D] b Frobenius roots then the derivative lemma (47b).  The tie lemma is not
       proved.  Scratch (twins35): tauties.py, p5spine.py, spineid.py.
+  (52) The tie lemma at m = 3, and Hankel forms.  [P] For two tied spine leads s eta^4 at nodes of bits b < b', claim 134 writes each
+      E-part as x^(r_E) W_r^2 (alpha beta^2)^N (1 + O(eps^(4d-2))), N = 2^(b+1), W_r = Box_(4r+1), with W_r'/W_r of depth >= d; the N-th powers
+      cancel to >= M + 2d and v2(r_E' - r_E) = b leaves exactly M + d: the tied pair exceeds by d for every residue r.  Deeper leads differ
+      by multiples of 2d, s^4 eta and Q5 sit >= 2 d_nu deeper; [T] no shallower lead within d of a tie (126 ties, N <= 13), which closes the
+      m = 3 tie lemma: excess 0 at a unique minimum, d at a two-way tie.  [P] tau_m = sqrt det[P_(c_i + c_k)], c = (0, 2, ..., m), and sigma_m =
+      sqrt det[P_(i+k)] (Cauchy-Binet): tau_3 = P5, tau_5 = P5 P9 + P7^2 + P3^3 P5, so tau_5's spine is a polarisation with cross terms, not a
+      telescope.  Scratch (twins35): zties.py, leadgap.py, hankt.py, tau5fit.py.
 Scratch runs (jetL; not repeated here): cubeorb.py (level 64, one class set per Galois orbit k -> a k, a = 1 mod 4, every lift: N = 11, 273
 orbits, maximum 184, two orbits above 112; N = 13, 35 orbits, maximum 176, one orbit above 112; no vanishing; the alignment law on every
 orbit and lift), cubes.py (near-cubes: at 64 every orbit with every lift for N = 7, 9; at 128 N = 7 (81 orbits, every lift), 9 (243), 15 (31),
@@ -446,7 +453,7 @@ with B >= 212 at 128, sampled), dlib.py (affine descent over the lift cube using
 Claim 29 scratch (twins35): census29.py / cen2.py (230 random seven-point sets: least family unique except 3 two-way ties; every
 size-2 least family and every tie a cherry swap), odd29.py (14 odd-weight sets), tie29.py (8 two-way ties), swaplaw.py (40 + 10
 deciding pairs at N = 7, 9; at N = 9 two more are single-point moves, |U| = 4), dmove.py (124 random double moves), madic.py.
-Runtime: about 2.6 minutes (156 s measured).  The prize is not proved.
+Runtime: about 2.5 minutes (152 s measured).  The prize is not proved.
 """
 import itertools
 import random
@@ -4234,4 +4241,90 @@ if __name__ == "__main__":
     assert set(ties51) == {1, 2, 4}
     print(f"(51) tau_3 = n(P5 + P1^2 P3); P5 = sum over the odd spine of s eta^4 + s^4 eta + Q5(E); tau tie excess = d "
           f"({ties51}) [{time.time() - t0:.0f} s]")
+    # ---- (52): the tie lemma at m = 3, and tau_m as a Frobenius root of a Hankel determinant ----
+    # (52a) [P] The pair lemma.  Two spine nodes nu (bit b, d = 2^b) above nu' (bit b' > b) whose leads s eta^4 tie at order M.  By claim 134,
+    # with g_X(x) = sum_(j in X) x^j and N = 2^(b+1): the even half gives G_s = x^(r_E) alpha(x)^N (r_E its least class), and the fold
+    # vector's class polynomial is g = x^r beta(x)^(2^b) (r the node's residue mod 2^b, mult beta = 1), so
+    #   eta = W_r beta^N + x^(-2r) (beta + betahat)^N / eps,   W_r = x^(-2r)(1 + x + ... + x^(4r)) = Box_(4r+1),
+    # the second (odd eps-order) part >= 2N - 1 deep, hence the E-part E = G_s eta^2 = x^(r_E) W_r^2 Pi (1 + O(eps^(4d-2))) with Pi = (alpha beta^2)^N
+    # an N-th power.  For nu' the same holds with N' = 2^(b'+1) (still an N-th power), W_r' / W_r = Box_(4r'+1)/Box_(4r+1) of u-depth
+    # 2^(v2(r' - r)) >= d.  Hence
+    #   E + E' = W_r^2 x^(r_E) [ (Pi + Pi') + (1 + x^(r_E' - r_E)) Pi' ] + O(M + 4d - 2):
+    # Pi + Pi' is an N-th power that cancels at M, so it is >= M + 2d deep, while v2(r_E' - r_E) = b (the even halves lie on opposite
+    # sides of bit b) makes the second term exactly M + d.  So the tied pair exceeds by exactly d, for every residue r and every b.
+    # (52b) [P] The remaining terms: deeper spine leads differ from M by a multiple of 2d (leads at a node of bit c are = 0 mod 2^(c+1));
+    # s^4 eta and Q5 (claim 135's law) sit >= 3 d_nu and >= 2 d_nu above their node's lead.  [T] No shallower lead lies within d of a tied
+    # minimum (126 ties on 3,000 sets, N <= 13; at unique minima a shallower lead 2 above does occur, harmlessly).  With that, the m = 3
+    # tie lemma: tau_3's excess is 0 at a unique minimum and exactly d at a two-way tie.
+    # (52c) [P] Hankel form.  V(B) e_(m-1)(B) = det[b^(c_k)], c = (0, 2, 3, ..., m), so by Cauchy-Binet and additive squaring
+    #   tau_m = sqrt det[P_(c_i + c_k)],   sigma_m = sqrt det[P_(i + k)]_(i,k < m)   (power sums P of the centred points);
+    # with P1 = 0 and P_(2k) = P_k^2:  tau_3 = P5,  tau_5 = P5 P9 + P7^2 + P3^3 P5  (sigma5 = P3 P7 + P5^2).  So tau_5 is a quadratic-and-
+    # quartic form in power sums: the odd spine does not telescope additively as P5 did; over a split with half power sums A, B,
+    #   tau_5 = F(A) + F(B) + A5 B9 + A9 B5 + (A3^2 B3 + A3 B3^2)(A5 + B5) + A3^3 B5 + B3^3 A5,  F(X) = X5 X9 + X7^2 + X3^3 X5,
+    # the P7^2 term splitting with no cross term (Frobenius).  The step law of ttil_5 is this polarisation; its orders are not done.
+    def eo52(p_):
+        return ord1(F2L(p_)) if p_ else None
+    rnd = random.Random(52)
+    tie52 = 0
+    for _ in range(600):
+        bt = rnd.choice([0, 1, 2])
+        r0 = rnd.randrange(2 ** bt) if bt else 0
+        J = [r0 + 2 ** bt * t for t in rnd.sample(range(rnd.choice([16, 32])), 7)]
+        ks = [1 + 4 * j for j in J]
+        H_ = (max(ks) - 1) // 2
+        bx = [((1 << k_) - 1) << (H_ - (k_ - 1) // 2) for k_ in ks]
+        nds = []
+        for E, O, bit in spine51(J):
+            s_ = eta = 0
+            for i in E:
+                s_ ^= bx[i]
+            for i in O + [E[0]]:
+                eta ^= bx[i]
+            rE = min(J[i] for i in E)
+            A = 0
+            for i in E:
+                A ^= 1 << (J[i] - rE)
+            nds.append(dict(bit=bit, lead=eo52(s_) + 4 * eo52(eta) if s_ else None, rE=rE, At=cm44(A, cm44(eta, eta))))
+        leads = [n_["lead"] for n_ in nds if n_["lead"] is not None]
+        M2 = min(leads)
+        tied = [i for i, n_ in enumerate(nds) if n_["lead"] == M2]
+        if len(tied) != 2:
+            continue
+        n1, n2 = nds[tied[0]], nds[tied[1]]
+        d = 2 ** n1["bit"]
+        M = M2 // 2
+        assert v2(abs(n2["rE"] - n1["rE"])) == n1["bit"]
+        Esum = cm44(1 << n1["rE"], n1["At"]) ^ cm44(1 << n2["rE"], n2["At"])
+        assert eo52(Esum) - M == d                                                              # (52a)
+        assert eo52(n1["At"] ^ n2["At"]) - M >= 2 * d                                           # (52a) the N-th power part
+        for i in range(tied[0]):
+            if nds[i]["lead"] is not None:
+                assert nds[i]["lead"] - M2 > 2 * d                                              # (52b) [T]
+        for i in range(tied[0] + 1, len(nds)):
+            if i != tied[1] and nds[i]["lead"] is not None:
+                assert (nds[i]["lead"] - M2) % (4 * d) == 0                                     # (52b) congruence (eps-ticks)
+        tie52 += 1
+    assert tie52 >= 20
+    for _ in range(12):                                                                         # (52c)
+        N = rnd.choice([5, 7, 9])
+        J = rnd.sample(range(32), N)
+        bb = [ub49(1 + 4 * j) for j in J]
+        bbar = 0
+        for t_ in bb:
+            bbar ^= t_
+        w = [t_ ^ bbar for t_ in bb]
+        P = [0] * 10
+        for k_ in range(10):
+            for v in w:
+                P[k_] ^= up51(v, k_)
+        t5 = s5 = 0
+        for B in itertools.combinations(range(N), 5):
+            p_ = [w[i] for i in B]
+            vb = V51(p_)
+            t5 ^= um51(vb, es51(p_)[4])
+            s5 ^= vb
+        assert t5 == um51(P[5], P[9]) ^ um51(P[7], P[7]) ^ um51(up51(P[3], 3), P[5])
+        assert s5 == um51(P[3], P[7]) ^ um51(P[5], P[5])
+    print(f"(52) m = 3 tie lemma: E-parts of a tied spine pair exceed by exactly d on {tie52} ties; tau_m = sqrt det of a "
+          f"power-sum Hankel matrix [{time.time() - t0:.0f} s]")
     print("all claims pass.  The prize is not proved.")
