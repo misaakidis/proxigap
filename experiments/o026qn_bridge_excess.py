@@ -463,6 +463,14 @@ Claims.
       x, g(x^k), ghat(x^k), so sigma_m^2 = det[P_(i+j)] is a Hankel determinant in them; at m = 3, eps^3 sigma3 = x F^2 + x^2 Fhat^2 with
       F = x(g(x^3) + g^3) + ghat(1 + g ghat), the fold polynomial.  Scratch (twins35): stair.py, leadgap2.py, leadsearch.py, counter.py,
       carry.py, foldF.py.
+  (55) The coproduct of committee sums.  [P] Injection sums satisfy I_E(X) = sum over partial matchings of E of prod p_(pair sums)
+      prod p_(singles) mod 2 (Moebius over set partitions), so sigma_m = I_{0..m-1} and tau_m = I_{0,2..m} are matching polynomials in power
+      sums.  [P] Splitting injections, S_j = sum_(|S| = j) I_S(K0) I_(E-S)(K1) exactly; seen from the centre (held by the odd, near half) the
+      tropical term is S* = the lowest exponents on the near half, sigma_j(near) times F_j(far) = sum V(B) prod w^j, the cross term j(m-j) d
+      being the exponent shift.  [P] F_j's e_2 weight has coefficient j^2 = 1 for sigma (the fold-critical tie sits inside the far factor),
+      while tau's far factor F_(j+1) is a function of squares (no e_2, no inner excess).  [T] At an excess S* itself is 2d - 1 deeper and no
+      term is at the tropical value (400 inner sums).  [X] o026qp claim 139 fails on the cluster {0, 4, 6, 8, 12}: ord W_(2) = ord sigma3 + 1
+      < ord sigma3 + delta at m = 3.  Scratch (twins35): coprod.py, coprod2.py, negcase.py, law139.py.
 Scratch runs (jetL; not repeated here): cubeorb.py (level 64, one class set per Galois orbit k -> a k, a = 1 mod 4, every lift: N = 11, 273
 orbits, maximum 184, two orbits above 112; N = 13, 35 orbits, maximum 176, one orbit above 112; no vanishing; the alignment law on every
 orbit and lift), cubes.py (near-cubes: at 64 every orbit with every lift for N = 7, 9; at 128 N = 7 (81 orbits, every lift), 9 (243), 15 (31),
@@ -471,7 +479,7 @@ with B >= 212 at 128, sampled), dlib.py (affine descent over the lift cube using
 Claim 29 scratch (twins35): census29.py / cen2.py (230 random seven-point sets: least family unique except 3 two-way ties; every
 size-2 least family and every tie a cherry swap), odd29.py (14 odd-weight sets), tie29.py (8 two-way ties), swaplaw.py (40 + 10
 deciding pairs at N = 7, 9; at N = 9 two more are single-point moves, |U| = 4), dmove.py (124 random double moves), madic.py.
-Runtime: about 2.6 minutes (157 s measured).  The prize is not proved.
+Runtime: about 2.6 minutes (153 s measured).  The prize is not proved.
 """
 import itertools
 import random
@@ -4568,4 +4576,120 @@ if __name__ == "__main__":
         assert (lhs.b, lhs.s) == (rhs.b, rhs.s)
     print(f"(54) sigma_m, tau_m = (N - m + 1) m_lambda mod 2; staircase s = m mod 2; tau_3 order by the spine carry law ({merges} merges) "
           f"[{time.time() - t0:.0f} s]")
+    # ---- (55): the coproduct of committee sums; where sigma's and tau's excess live ----
+    # (55a) [P] Matching formula.  For an exponent set E and points X, the injection sum I_E(X) = sum over injections E -> X of prod x^e
+    # satisfies (Moebius over set partitions, coefficient (-1)^(|B|-1) (|B|-1)! odd only for blocks of size <= 2)
+    #   I_E(X) = sum over partial matchings of E of prod_(pairs) p_(e+e') prod_(singles) p_e   (mod 2, p_0 = |X|),
+    # and sigma_m = I_{0..m-1}, tau_m = I_{0,2,..,m} (claim 54a).  E.g. sigma5 = P3 P7 + P5^2 on centred points.
+    # (55b) [P] Laplace coproduct.  Splitting injections by where they land, for K = K0 + K1 and any common origin
+    #   S_j = sum_(|B0| = j) V(B) = sum_(|S| = j, S in E) I_S(K0) I_(E - S)(K1).
+    # With the global centre as origin (held by the odd half, the near half) the tropical term is S* = the j lowest exponents on the near
+    # half: I_S*(near) = sigma_j(near) exactly, and the far factor is F_j(far) = sum_(|B|) V(B) prod_B w^j, whose leading part is
+    # c^(j(m-j)) sigma_(m-j)(far): the cross term j(m-j) d is the exponent shift prod w^j.  For tau, S* = {0, 2, ..., j} on the near half and
+    # the far factor is F_(j+1).
+    # (55c) [P] Inside the far factor, prod_b (c + y_b)^j has degree-2 part c^(jn-2)[C(j,2) p_2(y) + j^2 e_2(y)].  For sigma (j odd) the
+    # e_2 weight carries coefficient 1: the fold-critical tie of claims 128 and 140 sits inside F_j(far).  For tau the shift j + 1 is even,
+    # F_(j+1) is a function of the squares (c + y_b)^2, e_2(y) never appears, and tau's only excess is a tie between two j (claims 51, 54).
+    # (55d) [T] On 400 inner sums (m = 3, 5, d = 1, 2, 4): when S_j is at the tropical value, S* is the only term there (apart from rare
+    # pairs below it that cancel); at an excess, S* itself is deeper by exactly 2d - 1 (1, 3, 7) and no term sits at the tropical value.
+    # (55e) [X] for o026qp claim 139: the cluster {0, 4, 6, 8, 12} (top chord 2) has, at m = 3, ord W_(2) = ord sigma3 + 1 < ord sigma3 + 2,
+    # and lambda = (3), (2, 1) reach equality; 400 random clusters show no violation.  It is the near half of the seven-point set
+    # (7, 12, 15, 4, 0, 6, 8), whose two below-tropical coproduct terms cancel each other, so S_j stays tropical there; but the termwise
+    # route through claim 139 needs a corrected weighted law.
+    def inj55(E, X):
+        s_ = 0
+        for idx in itertools.permutations(range(len(X)), len(E)):
+            p_ = 1
+            for e_, i in zip(E, idx):
+                p_ = um51(p_, up51(X[i], e_))
+            s_ ^= p_
+        return s_
+
+    def match55(E):
+        if not E:
+            yield []
+            return
+        a, rest = E[0], E[1:]
+        for mm in match55(rest):
+            yield [(a,)] + mm
+        for k_ in range(len(rest)):
+            for mm in match55(rest[:k_] + rest[k_ + 1:]):
+                yield [(a, rest[k_])] + mm
+
+    def imatch55(E, X):
+        P = {}
+        s_ = 0
+        for mm in match55(list(E)):
+            t_ = 1
+            for blk in mm:
+                n_ = sum(blk)
+                if n_ not in P:
+                    P[n_] = len(X) % 2
+                    if n_:
+                        P[n_] = 0
+                        for v in X:
+                            P[n_] ^= up51(v, n_)
+                t_ = um51(t_, P[n_])
+            s_ ^= t_
+        return s_
+    rnd = random.Random(55)
+    for _ in range(6):                                                                          # (55a)
+        X = [ub49(1 + 4 * j) for j in rnd.sample(range(32), rnd.choice([5, 6, 7]))]
+        for E in ([0, 1, 2], [0, 1, 2, 3, 4], [0, 2, 3, 4, 5]):
+            assert inj55(E, X) == imatch55(E, X)
+    tal55 = {}
+    for _ in range(40):                                                                         # (55b), (55d)
+        b0 = rnd.choice([0, 1, 2])
+        r0 = rnd.randrange(2 ** b0) if b0 else 0
+        while True:
+            js = [r0 + 2 ** b0 * t for t in rnd.sample(range(16), 7)]
+            if len({(j >> b0) & 1 for j in js}) == 2:
+                break
+        d = 1 << b0
+        bb = [ub49(1 + 4 * j) for j in js]
+        bbar = 0
+        for t_ in bb:
+            bbar ^= t_
+        w = [t_ ^ bbar for t_ in bb]
+        I0 = [i for i in range(7) if not (js[i] >> b0) & 1]
+        I1 = [i for i in range(7) if (js[i] >> b0) & 1]
+        A, B = (I0, I1) if len(I0) % 2 else (I1, I0)
+        KA, KB = [w[i] for i in A], [w[i] for i in B]
+        for m, j in ((3, 1), (5, 1), (5, 3)):
+            if j > len(KA) or m - j > len(KB):
+                continue
+            E = list(range(m))
+            terms = {}
+            for S in itertools.combinations(E, j):
+                terms[S] = um51(inj55(list(S), KA), inj55([e_ for e_ in E if e_ not in S], KB))
+            Sj = 0
+            for v in terms.values():
+                Sj ^= v
+            direct = 0
+            for B0 in itertools.combinations(A, j):
+                for B1 in itertools.combinations(B, m - j):
+                    direct ^= V51([w[i] for i in B0 + B1])
+            assert Sj == direct                                                                 # (55b)
+            sa = sb = 0
+            for Bb in itertools.combinations([v ^ KA[0] for v in KA], j):
+                sa ^= V51(list(Bb))
+            for Bb in itertools.combinations([v ^ KB[0] for v in KB], m - j):
+                sb ^= V51(list(Bb))
+            if not (sa and sb and Sj):
+                continue
+            trop = uo49(sa) + uo49(sb) + j * (m - j) * d
+            ex = uo49(Sj) - trop
+            st_ = uo49(terms[tuple(range(j))]) - trop
+            assert ex in (0, 2 * d - 1) and (ex == 0) == (st_ == 0) and (ex == 0 or st_ == ex)  # (55d)
+            tal55[(d, ex)] = tal55.get((d, ex), 0) + 1
+    xs = [ub49(1 + 4 * j) for j in (0, 4, 6, 8, 12)]                                            # (55e)
+    xs = [v ^ xs[0] for v in xs]
+    s3 = w2 = 0
+    for Bb in itertools.combinations(xs, 3):
+        vb = V51(list(Bb))
+        s3 ^= vb
+        w2 ^= um51(vb, es51(list(Bb))[2])
+    assert uo49(w2) == uo49(s3) + 1
+    print(f"(55) matching formula; coproduct S_j = sum I_S(near) I_(E-S)(far), tropical term = lowest exponents near, excess 2d - 1 "
+          f"inside it {tal55}; claim 139 fails on {{0, 4, 6, 8, 12}} [{time.time() - t0:.0f} s]")
     print("all claims pass.  The prize is not proved.")

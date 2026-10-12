@@ -4470,6 +4470,7 @@ claim 27).
   `ord Σ_{|B|=m}V(B)e_λ(B) ≥ ord Σ_{|B|=m}V(B) + |λ|·δ/2`, with equality only for `λ = (2)`.
   - At `m = 2`, `λ = (2)` this is the single-cluster law of claims 130–136, which is proved.
   - Checked: 40 harness clusters (`|λ| ≤ 3`), 150 scratch clusters (`m ≤ 6`), 80 scratch clusters (`|λ| ≤ 4`).
+  - `[X]` False in general (o026qn claim 55): the cluster `{0, 4, 6, 8, 12}` (`δ = 2`, `m = 3`) has `ord W_{(2)} = ord σ₃ + 1`.
 - `[P]` (140) *Given (139), for every `m` and `j`.*
   - The cross product is homogeneous of degree `j(m−j)` and symmetric in each block, so
     `S_j = Σc_{λ,λ′}η^{j(m−j)−|λ|−|λ′|}W_λ(K₀)W_{λ′}(K₁)`.
@@ -4763,6 +4764,31 @@ claim 27).
     and a carry `≤ d` for `F_k`.
   - *Open.* The `t`-count for `S_k` (`k ≥ 7`), the carry law for `F_k` (`k ≥ 7`), and the Hankel ties from `g₃` on. o026qr claim 12 remains `[C]`
     beyond `g₂`. The prize is not proved.
+
+**(55) Committee sums are matching polynomials; the coproduct puts the tropical term and both excesses in place; o026qp claim 139 is false `[P]` / `[T]` / `[X]`** (harness `experiments/o026qn_bridge_excess.py`, claim 55).
+- `[P]` (55a) *Matching formula.* Let `I_E(X)` be the sum over injections `E → X` of `Π x^e`. Möbius inversion over set partitions has
+  coefficients `(−1)^{|B|−1}(|B| − 1)!`, odd only for blocks of size 1 or 2, so
+  `I_E(X) ≡ Σ_{partial matchings of E} Π_pairs p_{e+e′}·Π_singles p_e` with `p₀ = |X|`. Since `σ_m = I_{0..m−1}` and `τ_m = I_{0,2,…,m}`, both are
+  matching polynomials in power sums, exact in `F₂[[u]]`; on centred points `σ₅ = P₃P₇ + P₅²`.
+- `[P]` (55b) **Coproduct gluing.** Splitting injections by where they land gives, for any common origin,
+  **`S_j = Σ_{|S|=j} I_S(K₀)·I_{E∖S}(K₁)`** exactly. Seen from the global centre (held by the odd, near half), the tropical term `S*` puts the `j`
+  lowest exponents on the near half: its near factor is exactly `σ_j(near)`, and its far factor is `F_j(far) = Σ_B V(B)Π_B w^j`, with leading part
+  `c^{j(m−j)}σ_{m−j}(far)`. **So the `j(m−j)d` cross term of o026qr claim 15 is the exponent shift `Π w^j`.** For `τ`, `S* = {0, 2, …, j}` on the
+  near half with far factor `F_{j+1}`, matching (50).
+- `[P]` (55c) **Where the excesses live.** The degree-2 part of `Π_b(c + y_b)^j` is `c^{jn−2}[C(j,2)p₂(y) + j²e₂(y)]`.
+  - `σ`: `j` is odd, so the `e₂` weight has coefficient 1 and the fold-critical tie sits inside the far factor `F_j(far)`, a single-cluster event
+    on the far even half.
+  - `τ`: the shift `j + 1` is even, so `F_{j+1}` is a function of the squares `(c + y_b)²`; `e₂(y)` never appears and there is no inner excess.
+    `τ`'s only excess is the cancellation of two tied `j`, which is `d` (claims 51, 54).
+  - `[T]` On 400 inner sums (`m = 3, 5`; `d = 1, 2, 4`): at the tropical value `S*` is the only term there, apart from rare cancelling pairs below
+    it; at an excess, `S*` itself is deeper by exactly `2d − 1` (1, 3, 7 observed) and no term sits at the tropical value.
+- `[X]` **o026qp claim 139 (the weighted single-cluster law) is false in general.** On the cluster `{0, 4, 6, 8, 12}` (`δ = 2`, `m = 3`),
+  `ord W_{(2)} = ord σ₃ + 1 = 20` while 139 requires `≥ σ₃ + δ = 21`; the same cluster gives equality at `λ = (3)` and `(2,1)`, against
+  "equality only at `λ = (2)`". Rare: no violation in 400 random clusters. In the 7-point set `(7, 12, 15, 4, 0, 6, 8)`, which has it as near half,
+  the two below-tropical coproduct terms `S = {0,1,4}` and `S = {0,2,3}` cancel each other, so `S_j` stays tropical there.
+  - So o026qr claim 15 is not yet `[P]`: the lower bound for non-tropical coproduct terms needs a corrected weighted law or a pairing of the
+    terms that go below it. o026qp claim 140 ("`[P]` given 139") and 157 (which used 139 at `λ = (1)`) lose that support. o026qp 160 and
+    163–166 do not use 139. The prize is not proved.
 
 **The resonance route: the frequency-pulling series `[P]` / `[T]` / `[D]` / `[C]`** (harness `experiments/o026qo_lift_depth.py`, claim 17).
 *Dictionary.* `P(u) = Σ_{j≤8} h_j u^j` is the response function, `u₀ = w₀ − 1` the commensurate driving frequency, `r₁` the natural frequency,
