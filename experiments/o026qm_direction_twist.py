@@ -78,6 +78,17 @@ Claims (each asserted below with counts; seed 5).
         i >= 2; then box = 2 min(psi_0, psi_2 - 1).  [P] In the cluster regime psi_0 is odd iff psi_1 = psi_0 + 1, and psi_0 even gives
         psi_j >= psi_0 + j + 1 for odd j (supersets of odd j start at j + 2).  [T] (A), (B), (C) and the dominance pattern
         (normal: psi_j >= psi_0 + 2 ceil(j/2); sine-led: psi_j >= psi_2 + 2 floor((j-1)/2)).
+  (15) theta-calculus for the Adams operations, and where the parity of alpha_5 lives (note section 27.5j).  theta = x d/dx.
+  (15a) [P] On F2[x^(+-1)], theta is the projection onto odd exponents (theta^2 = theta), theta_j (Hasse) is the projection onto exponents
+        containing j as a binary submask, theta_i theta_j = theta_(i|j), and psi_(1+4) f = sum_j theta_j f pi^(4j) (Hasse-Taylor, x^4 = 1 + pi^4).
+        ord theta f is even; ord f is odd iff ord theta f = ord f - 1.
+  (15b) [P] theta commutes with psi_s (s odd), so with l = theta log P: theta log eps_s = psi_s(l) + l, theta log N = l + sigma(l), and
+        l + theta l = l^2 (Artin-Schreier).
+  (15c) [P] Binary parity form: alpha_m is odd iff the odd energies E_odd (at m = 5: g(1) + g(3) odd) have Lucas weight alpha_m - 1.
+  (15d) [X] The second Hasse term need not have even order (theta_2 pi^3 = x^2 pi); [P] on odd-exponent series theta_2 = theta_3 has even order.
+  (15e) [P] theta G' = Nm + Sh, a norm part (through l + sigma l) and a Hasse-shift part (through psi_s l - l).  [T] Odd alpha_5 is rare
+        (10 of 26,205) and deeply sine-led: psi_2 = alpha_5 - 11 on 12/12 found sets; there Nm and Sh tie two digits below alpha_5 - 1 and
+        cancel, so the first-order term does not lead where the parity is decided.
 Runtime: about 75 seconds.  The prize is not proved.
 """
 import os, sys, random, itertools, collections
@@ -597,6 +608,111 @@ def part14(rnd):
                   psi[1] >= p2 and all(psi[j] >= p2 + 2 * ((j - 1) // 2) for j in range(3, 11)), K)
             if psi[1] == p2: COUNT["(14d) [T] sine-led with psi_1 = psi_2 (count)"] += 1
 part14(random.Random(14))
+
+# ---------------- (15) theta-calculus for the Adams operations, and where the parity of alpha_5 lives. ----------------
+_PREC15 = 256
+_MASK15 = (1 << _PREC15) - 1
+def _smul15(a, b):
+    r = 0
+    while b:
+        lo = b & -b; r ^= a << (lo.bit_length() - 1); b ^= lo
+    return r & _MASK15
+def _sinv15(a):
+    r, rem = 0, 1
+    for i in range(_PREC15):
+        if (rem >> i) & 1: r |= 1 << i; rem ^= a << i
+        rem &= _MASK15
+    return r
+_XP15 = {}
+def _sx15(e):
+    """x^e as a pi-series (x = 1 + pi), bits = coefficients"""
+    if e not in _XP15:
+        if e >= 0:
+            v, base, n = 1, 3, e
+            while n:
+                if n & 1: v = _smul15(v, base)
+                base = _smul15(base, base); n >>= 1
+            _XP15[e] = v
+        else: _XP15[e] = _sinv15(_sx15(-e))
+    return _XP15[e]
+def _sser15(exps):
+    r = 0
+    for e in exps: r ^= _sx15(e)
+    return r
+def _sord15(a): return 10 ** 6 if a == 0 else (a & -a).bit_length() - 1
+def _sdiv15(a, b):
+    k = _sord15(b); return _smul15(a >> k, _sinv15(b >> k))
+def _stheta15(f):
+    """theta = x d/dx on a pi-series: theta pi^n = n x pi^(n-1)"""
+    odd, i = 0, 1
+    while f >> i:
+        if (f >> i) & 1: odd |= 1 << (i - 1)
+        i += 2
+    return _smul15(odd, 3)
+def _spw15(a, n):
+    r = 1
+    for _ in range(n): r = _smul15(r, a)
+    return r
+def part15(rnd):
+    # (15a) theta is the projection onto odd x-exponents; ord theta f is even; the parity test; Hasse-Taylor for psi_(1+4)
+    for _ in range(60):
+        E = rnd.sample(range(-30, 30), rnd.choice([2, 3, 4, 5, 6, 7]))
+        f = _sser15(E); tf = _stheta15(f)
+        check("(15a) [P] theta = projection onto odd x-exponents (theta^2 = theta)", tf == _sser15([e for e in E if e % 2]) and _stheta15(tf) == tf)
+        check("(15a) [P] ord theta f is even", tf == 0 or _sord15(tf) % 2 == 0)
+        of = _sord15(f)
+        if of < 200: check("(15a) [P] parity test: ord f odd iff ord theta f = ord f - 1", (of % 2 == 1) == (tf != 0 and _sord15(tf) == of - 1))
+        dig = {j: _sser15([e for e in E if (e & j) == j]) for j in range(0, 64)}       # theta_j = digit projections (2-adic bits)
+        rhs = 0
+        for j in range(64): rhs ^= _smul15(dig[j], 1 << (4 * j)) if 4 * j < _PREC15 else 0
+        check("(15a) [P] Hasse-Taylor: psi_5 f = sum_j theta_j f pi^(4j), theta_j = projection on exponents containing j",
+              _sser15([5 * e for e in E]) == rhs)
+        for i, j in ((1, 2), (3, 4), (5, 6)):
+            check("(15a) [P] theta_i theta_j = theta_(i|j)", _sser15([e for e in E if (e & i) == i and (e & j) == j]) == dig[i | j])
+    check("(15d) [X] the second Hasse term need not have even order: theta_2(pi^3) = x^2 pi has order 1", _sord15(_sser15([2, 3])) == 1)
+    for _ in range(20):
+        E = [e for e in rnd.sample(range(-41, 41, 2), 5)]
+        t3 = _sser15([e for e in E if (e & 3) == 3])
+        check("(15d) [P] on the image of theta (odd exponents) theta_2 = theta_3, of even order", t3 == 0 or _sord15(t3) % 2 == 0)
+    # (15b) Adams linearization: theta log eps_s = psi_s(l) + l, theta log N = l + sigma l, and l + theta l = l^2 (Artin-Schreier)
+    for _ in range(40):
+        N = rnd.choice([5, 7, 9]); K = rnd.sample(range(-20, 20), N)
+        P = _sser15(K); l = _sdiv15(_stheta15(P), P); Q = _sser15([-v for v in K]); sl = _sdiv15(_stheta15(Q), Q)
+        check("(15b) [P] l = theta log P satisfies l + theta l = l^2", l ^ _stheta15(l) == _smul15(l, l))
+        Nn = _smul15(P, Q)
+        check("(15b) [P] theta log N = l + sigma(l)", _sdiv15(_stheta15(Nn), Nn) == l ^ sl)
+        for s in (3, 5, 7):
+            Ps = _sser15([s * v for v in K]); eps = _sdiv15(Ps, _spw15(P, s))
+            check("(15b) [P] theta log eps_s = psi_s(l) + l (theta commutes with psi_s, s odd)",
+                  _sdiv15(_stheta15(eps), eps) == _sdiv15(_stheta15(Ps), Ps) ^ l)
+    # (15c) binary parity form at m = 5: alpha odd iff the odd-energy injections have Lucas weight alpha - 1; e(g) odd iff g(1) + g(3) odd
+    for _ in range(40):
+        N = rnd.choice([5, 7]); K = sorted(rnd.sample(range(0, 40), N))
+        En = [sum(i * g[i] for i in range(5)) for g in itertools.permutations(K, 5)]
+        al = lucas_w(En); wo = lucas_w([e for e in En if e % 2])
+        check("(15c) [P] alpha odd iff w(E_odd) = alpha - 1 (E_odd = odd energies, i.e. g(1) + g(3) odd)",
+              (al % 2 == 1) == (wo is not None and wo == al - 1) and (wo is None or wo % 2 == 0))
+    # (15e) [T] odd alpha_5 is rare and deeply sine-led; there the norm part and the Hasse-shift part of theta G' tie and cancel
+    named = [([0, 11, 13, 14, 16, 17, 30], 45, 34, 8), ([6, 12, 13, 19, 22, 23, 28], 45, 34, 8),
+             ([12, 14, 19, 22, 32, 34, 35, 43, 56], 41, 30, 4), ([5, 14, 57, 71, 85, 87, 90, 99, 110], 49, 38, 4)]
+    for K, a5, p2, a3 in named:
+        R = _R13(K, 5)
+        check("(15e) [T] named odd alpha_5: (alpha_5, psi_2, alpha_3) and psi_2 <= alpha_5 - 11",
+              (_ord13(R[0]), _ord13(R[2]), ordx1(sigma_poly(K, 3))) == (a5, p2, a3) and p2 <= a5 - 11, K)
+        if max(K) - min(K) <= 30:
+            Kc = [v - min(K) - (max(K) - min(K)) // 2 for v in K]
+            P, Q = _sser15(Kc), _sser15([-v for v in Kc])
+            eps = {s: _sdiv15(_sser15([s * v for v in Kc]), _spw15(P, s)) for s in (3, 5, 7)}; e = {s: 1 ^ eps[s] for s in eps}
+            t = e[3] ^ e[5] ^ e[7] ^ _smul15(e[3], e[3]); Gp = _smul15(e[3], t) ^ _smul15(e[5], e[5])
+            l = _sdiv15(_stheta15(P), P); sl = _sdiv15(_stheta15(Q), Q)
+            psil = {s: _sdiv15(_stheta15(_sser15([s * v for v in Kc])), _sser15([s * v for v in Kc])) for s in (3, 5, 7)}
+            mu5, mu3, mu7 = psil[5] ^ l, psil[3] ^ sl, psil[7] ^ sl
+            Nm = _smul15(l ^ sl, _smul15(t, eps[3]) ^ _smul15(e[3], eps[3] ^ eps[7]))
+            Sh = _smul15(t, _smul15(eps[3], mu3)) ^ _smul15(e[3], _smul15(eps[3], mu3) ^ _smul15(eps[5], mu5) ^ _smul15(eps[7], mu7))
+            check("(15e) [P] theta G' = Nm + Sh (norm part + Hasse-shift part), G' = sigma_5 / P^10", _stheta15(Gp) == Nm ^ Sh)
+            check("(15e) [T] odd alpha_5: ord theta G' = alpha_5 - 1, while Nm and Sh tie two digits lower and cancel",
+                  _sord15(Gp) == a5 and _sord15(Nm ^ Sh) == a5 - 1 and _sord15(Nm) == _sord15(Sh) == a5 - 3, K)
+part15(random.Random(15))
 
 for k in sorted(COUNT): print("%5d  %s" % (COUNT[k], k))
 print("all claims asserted.  The prize is not proved.")

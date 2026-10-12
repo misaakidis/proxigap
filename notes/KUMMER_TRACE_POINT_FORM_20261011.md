@@ -616,7 +616,7 @@ Neither is proved here. (S-univ) involves only universal objects and is the natu
 section 25), `experiments/o026qg_square_root_jets.py` (about 2 min; section 26), `experiments/o026qh_nine_point_fold.py` (about 3 min;
 section 27), `experiments/o026qi_dilation_every_odd_n.py` (about 4 min; sections 27.5e and 27.5g), `experiments/o026qj_two_tree_cap.py`
 (about 2 min; section 27.5f), `experiments/o026qk_even_ties.py` (about 50 s; section 27.5f), `experiments/o026ql_general_trie.py` (about 90 s;
-section 27.5f) and `experiments/o026qm_direction_twist.py` (about 70 s; sections 27.5g–27.5i). The model is that of addenda 2–3: `x = 1 + π` over `F₂[[π]]`, `T = x + 1/x`, all
+section 27.5f) and `experiments/o026qm_direction_twist.py` (about 70 s; sections 27.5g–27.5j). The model is that of addenda 2–3: `x = 1 + π` over `F₂[[π]]`, `T = x + 1/x`, all
 orders are `T`-orders, `y(j) = Box_{1+4j}`, `S = s_{4321}(y)`, skeleton `= ord S − e_min`, `W` = the largest 2- or 4-sum order (§16). New notation:
 `C_m = Box_{2m+1}` (with `C_{−1−m} = C_m`), `D_m = x^m + x^{−m}`, `S_m = D_m/T` (the sine), `parent(j) = j/2` for even `j` and `(−1−j)/2` for odd `j`,
 `φ(m) = x^m/(1 + x^m)`, and `θ = x·d/dx`. The results come from three lines of attack run in parallel on a scratch workbench: the generic order
@@ -2842,6 +2842,41 @@ claim 12).
 
   This is a relation among the dilated measures `δ_{sK}`, not a norm relation.
 - So (Γ) at `m = 5`, and with it the `σ₅` dilation law at every odd `N`, remains `[C]`. It rests on (A) and (B).
+
+### 27.5j The θ-calculus on the Adams operations `[P]` / `[T]` / `[X]` / `[C]`
+
+*Harness `experiments/o026qm_direction_twist.py`, claim 15.*
+
+**Picture.**
+- On `F₂[x^{±1}]` the Hasse operators are projections onto binary digits of the exponent:
+  - `θ = x d/dx` keeps the odd exponents;
+  - `θ_j` keeps the exponents that contain `j` as a binary submask;
+  - `θ_i θ_j = θ_{i|j}`.
+- So an Adams operation expands digit by digit, `ψ₅f = Σ_j θ_j f·π^{4j}`, and `θ` commutes with every `ψ_s`, `s` odd.
+- The log-derivative `ℓ = θ log P` linearizes every defect: `θ log ε_s = (ψ_s + 1)ℓ` and `θ log N = ℓ + σℓ`. It is itself Artin–Schreier:
+  `ℓ + θℓ = ℓ²`.
+- Parity in `θ` form: `ord f` is odd iff `ord θf = ord f − 1`. In binary, `α` is odd iff the odd energies have Lucas weight `α − 1`. At `m = 5`
+  these are the injections with `g(1) + g(3)` odd.
+
+**Statements.**
+1. `[P]` *Digit projections and Hasse–Taylor.* `ord θf` is always even, and the parity test above holds.
+2. `[P]` *Linearization.* `θ log ε_s = (ψ_s + 1)ℓ`, `θ log N = ℓ + σℓ` and `ℓ + θℓ = ℓ²`.
+3. `[P]` *Binary parity form.* `α` is odd iff `w(E_odd) = α − 1`.
+4. *The second Hasse term.* `[X]` Its order need not be even: `θ₂(π³) = x²π` has order 1. This refutes a step proposed for (A)/(B). `[P]` On
+   odd-exponent series `θ₂ = θ₃`, which does have even order.
+5. *Where the parity of `α₅` is decided.*
+   - `[P]` `θG′ = Nm + Sh`, where `G′ = σ₅/P¹⁰`, `Nm` is a norm part and `Sh` is a Hasse-shift part.
+   - `[T]` Odd `α₅` is rare: 10 of 26,205 random sets, against 496 of 26,205 for `m = 3` and 56 of 21,002 for `m = 7`.
+   - `[T]` Odd `α₅` is always deeply sine-led: `ψ₂ = α₅ − 11` on all 12 sets found, so `ord Γ − L = 12`.
+   - `[T]` On those sets `Nm` and `Sh` both sit at `α₅ − 3` and cancel to `α₅ − 1`.
+
+**What resists `[C]`.**
+- "The first-order term leads, hence even" pins parity only when `θf` is not cancelled. At `m = 5` the shift part contains a term that is not a
+  trace: `λ₃ + λ₅ + λ₇ = π⁴·Tr(θℓ) + π⁸·[Tr(θ₂ℓ) + σθℓ] + O(π¹²)`.
+- To close (B), one would show that `Nm + Sh` equals trace terms (norm defects) plus terms of order `≥ α₅`, to depth `α₅`. That needs the
+  `π⁸σθℓ` term to combine with `e₃` and `t` into a trace.
+- (A) needs the same analysis for `R₂ = G + L1 + L2`.
+- So (Γ) at `m = 5` and the general `σ₅` dilation law remain `[C]`. With one lone point the dilation law is proved without (Γ) (Theorem 27.17).
 
 ### 27.6 What remains for `N ≥ 9`
 
