@@ -42,12 +42,33 @@ Claims.
           [C] (U_lin): on odd-offset seeds at their birth level, u <= c n for a constant c.  With (U_lin), L4 gives
           excess < (5/2)n + (2n - 52) + c n.  (O) and the nonvanishing of the cancelling seeds are untouched.
 
+  (8) The alignment law read through the quarter turn sigma: x -> x^(1 + n/2) (the twist).
+      (a) [P] Channel lemma.  S1 is fixed by x -> -x (ten factors per Vandermonde) and by conjugation, so it lies in L+, the real subfield
+          of Q(zeta_n), on which sigma is an involution with fixed field F, [L+ : F] = 2, totally ramified.  Valuations in ticks: F-elements
+          are 0 mod 8; sigma-odd elements are theta F with theta = x^2k + x^-2k (sigma-odd, depth 4), so they are 4 mod 8.  Hence
+          S1 = A + B (A sigma-even, B sigma-odd) with v(A) = 0, v(B) = 4 mod 8 and v(S1) = min(v(A), v(B)): the skeleton is aligned exactly
+          when the sigma-odd channel leads.  One Vandermonde is aligned (depth 20 + E = 4 mod 8, its odd channel leads); a half-byte skeleton
+          is a sum of aligned terms whose odd channel cancels past the even one.
+      (b) [P] u = skeleton mod 8.  v(G) = 4 mod 8 (framework section 66, conjugation), energies are 0 mod 8 (k = 1 mod 4: chords >= 4, and
+          the chords of exactly 4 come in a(5 - a) in {0, 4, 6} pairs), n and 4(N - 5) are 0 mod 8, so u = 4 - v(S1) = skeleton mod 8.
+          So skeleton = 4 mod 8 forces u = 4 mod 8 and u != 0, and an aligned skeleton forces u = 0 mod 8.
+      (c) [T] The rest of the law: u >= 0 (the lower squeeze, framework section 87) and u = 0 on aligned skeletons (152 seeded checks here;
+          10,801 aligned and 596 half-byte random configurations at 64 in scratch, all of them).
+  (9) [T] The first flag step is the odd channel: on a half-byte skeleton u = 4 exactly when v(B) = v(S1) + 4, and u >= 12 exactly when
+      v(B) >= v(S1) + 12 (596 of 596 in scratch).  Over the lifts of the named seven- and eleven-point class sets the first flag condition is
+      this one; beyond it the channel gap stays 28 resp. 12 while u climbs to 68 resp. 140, so the later steps are not read from S1 (they
+      live in the units, framework section 94).
+  (10) [X] The lift function is not a quadratic form (the Gauss-sum / Arf reading): third differences of the excess over F_2^N do not vanish,
+      and the F_2-degree of the byte bit (excess / 8 mod 2) is 4 and 10, the number of flag steps; a quadratic form gives degree <= 2, and a
+      linearly twisted Gauss sum has constant modulus, not a staircase.  [P] given the flag law of (4): steps <= N - 1, since the all-ones
+      lift (x -> -x on every point) fixes G (G is even, framework section 67); [T] the stabiliser of the excess has dimension 3 and 1, the
+      dimension of the deepest flag set, so steps = N - dim(stabiliser) there.
 Scratch runs (jetL; not repeated here): cubeorb.py (level 64, one class set per Galois orbit k -> a k, a = 1 mod 4, every lift: N = 11, 273
 orbits, maximum 184, two orbits above 112; N = 13, 35 orbits, maximum 176, one orbit above 112; no vanishing; the alignment law on every
 orbit and lift), cubes.py (near-cubes: at 64 every orbit with every lift for N = 7, 9; at 128 N = 7 (81 orbits, every lift), 9 (243), 15 (31),
 17 (31), 31 (1) on sampled lifts), umeasure.py / umeasure128.py (all odd-N shapes at 64, all nine- and eleven-point shapes and the 232 shapes
 with B >= 212 at 128, sampled), dlib.py (affine descent over the lift cube using claim 4: reproduces 112 / 184 / 176 at 64 and finds 344 at 128).
-Runtime: about 40 s.  The prize is not proved.
+Runtime: about 60 s.  The prize is not proved.
 """
 import itertools
 import random
@@ -342,4 +363,91 @@ if __name__ == "__main__":
     # (7) the birth bound data
     assert ROWS[1][2] == 2 * 64 + 56 and ROWS[3][2] == 2 * 128 + 88 and all(r[5] >= 2 for r in ROWS)
     print(f"(7) seeds at birth level: B(64) >= 184 = 2n + 56, B(128) >= 344 = 2n + 88; (U_lin) is [C] [{time.time() - t0:.0f} s]")
+
+    # ---- (8)-(10): the quarter-turn channels of S1, the alignment law mod 8, the first flag step, and the lift function ----
+    def galois(n, el, a):
+        """x -> x^a on Z[x]/(x^n + 1)"""
+        r = [0] * n
+        for i, c in enumerate(el):
+            if c:
+                r = [p + c * q for p, q in zip(r, cyc(n).mono(i * a))]
+        return r
+
+    def channels(n, ks):
+        """(v(S1), v(G), E_min, v(A), v(B)): S1 = A + B, A fixed and B negated by the quarter turn sigma: x -> x^(1 + n/2)"""
+        C = cyc(n)
+        s = S1(n, ks)
+        sg = galois(n, s, 1 + n // 2)
+        return (C.val(s), C.val(C.G(ks)), emin(n, ks), C.val([p + q for p, q in zip(s, sg)]) - n,
+                C.val([p - q for p, q in zip(s, sg)]) - n)
+
+    # (8a) [P] the channel lemma.  S1 is fixed by x -> -x and by conjugation, so it lies in L+ (the real subfield of Q(zeta_n)), on which
+    # sigma is an involution; L+ is totally ramified of degree 8 over the fixed field F of sigma, so sigma-even elements have v = 0 mod 8,
+    # and sigma-odd ones v = 4 mod 8 (their ratios lie in F, and theta = x^2k + x^-2k is sigma-odd of depth 4).
+    for n in (32, 64, 128):
+        C = cyc(n)
+        for k in (1, 5, 9, 13):
+            th = C.add(C.mono(2 * k), C.mono(-2 * k))
+            assert galois(n, th, 1 + n // 2) == C.scal(-1, th) and C.val(th) == 4
+    rnd = random.Random(8)
+    stat = {"aligned": 0, "half": 0}
+    for n, N, reps in ((32, 5, 20), (64, 5, 20), (64, 7, 60), (64, 9, 40), (128, 7, 12)):
+        for _ in range(reps):
+            js = sorted(rnd.sample(range(n // 4), N))
+            ks = [1 + 4 * j + n * rnd.randrange(2) for j in js]
+            s = S1(n, ks)
+            assert galois(n, s, 1 + n) == s and galois(n, s, -1) == s, ks       # x -> -x and conjugation fix S1
+            vS, vG, E, vA, vB = channels(n, ks)
+            assert vA % 8 == 0 and vB % 8 == 4 and vS == min(vA, vB), (ks, vA, vB, vS)   # (8a) [P] channels on two rungs, no cancellation
+            sk, u = vS - 20 - E, vG - (4 * N + n + E) - (vS - 20 - E)
+            assert E % 8 == 0 and vG % 8 == 4                                    # [P] energies 0 mod 8; v(G) = 4 mod 8 (framework section 66)
+            assert (u - sk) % 8 == 0                                              # (8b) [P] u = skeleton mod 8
+            if N == 5:
+                assert sk == 0 and vB == vS and u == 0                            # (8a) one Vandermonde: depth 20 + E = 4 mod 8, odd channel leads
+            aligned = vB < vA
+            assert aligned == (sk % 8 == 0)                                       # (8b) [P] aligned <=> the sigma-odd channel leads
+            assert (u == 0) if aligned else (u % 8 == 4 and u >= 4)              # (8c) [T] the rest of the alignment law
+            if not aligned:
+                assert (u == 4) == (vB == vS + 4) and (u >= 12) == (vB >= vS + 12), (ks, u, vB - vS)   # (9) [T] the first flag step
+            stat["aligned" if aligned else "half"] += 1
+    assert stat["aligned"] >= 100 and stat["half"] >= 5, stat
+    print(f"(8) channels: {stat['aligned']} aligned, {stat['half']} half-byte; v(A) = 0, v(B) = 4 mod 8, u = skeleton mod 8 [{time.time() - t0:.0f} s]")
+
+    # (9) [T] the first flag step over the lifts of the named class sets: u = 4 exactly where S1's sigma-odd channel is half a byte below
+    # S1; beyond it the channel gap is fixed (28 and 12) while u keeps climbing, so later steps are not read from S1.
+    n = 64
+    for cls, gap in (([1, 9, 17, 49, 5, 33, 37], 28), ([1, 5, 9, 13, 17, 21, 25, 37, 49, 53, 57], 12)):
+        seen = set()
+        for L in range(0, 1 << len(cls), 1 if len(cls) == 7 else 9):
+            ks = lifted(n, cls, L)
+            vS, vG, E, vA, vB = channels(n, ks)
+            u = vG - (4 * len(cls) + n + E) - (vS - 20 - E)
+            assert vS - 20 - E == 44 and ((u == 4) == (vB - vS == 4)) and (u == 4 or vB - vS == gap), (L, u, vB - vS)
+            seen.add(u)
+        assert 4 in seen and max(seen) >= 60, seen
+    print(f"(9) first flag step = the sigma-odd channel of S1 on both named class sets [{time.time() - t0:.0f} s]")
+
+    # (10) [X] the lift function is not quadratic: over all lifts the excess is a staircase of nested linear conditions, whose byte bit
+    # has F2-degree equal to the number of steps, and third differences do not vanish.  [P] given the flag law, steps <= N - 1: the all-ones
+    # lift (x -> -x on every point) fixes G, since G is even (framework section 67).
+    rnd = random.Random(10)
+    for ks, steps, top in (([1, 9, 17, 49, 69, 97, 101], 4, 3), ([65, 5, 73, 13, 17, 85, 25, 37, 113, 117, 57], 10, 1)):
+        cls = [k % n for k in ks]
+        N = len(cls)
+        Ex = [excess(cyc(n), lifted(n, cls, L)) for L in range(1 << N)]
+        full = (1 << N) - 1
+        stab = [a for a in range(1 << N) if all(Ex[L ^ a] == Ex[L] for L in range(1 << N))]
+        assert full in stab and len(stab) == 1 << top and len(set(Ex)) - 1 == steps == N - top, (len(stab), len(set(Ex)))
+        g = [(e // 8) % 2 for e in Ex]
+        for i in range(N):
+            for L in range(1 << N):
+                if L >> i & 1:
+                    g[L] ^= g[L ^ (1 << i)]
+        assert max(bin(L).count("1") for L in range(1 << N) if g[L]) == steps
+        nz = 0
+        for _ in range(400):
+            L, a, b, c = (rnd.randrange(1 << N) for _ in range(4))
+            nz += sum((-1) ** bin(m).count("1") * Ex[L ^ (a if m & 1 else 0) ^ (b if m & 2 else 0) ^ (c if m & 4 else 0)] for m in range(8)) != 0
+        assert nz > 150, nz
+    print(f"(10) [X] not a quadratic form: byte-bit degree 4 and 10 = number of steps; stabiliser dims 3 and 1, all-ones lift inside [{time.time() - t0:.0f} s]")
     print("all claims pass.  The prize is not proved.")

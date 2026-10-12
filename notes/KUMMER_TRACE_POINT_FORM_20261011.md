@@ -3468,6 +3468,34 @@ stays inside the previous level. So `u` is a depth in a flag of `F₂` condition
 **`[X]` The target `2n − 16` for every `N`, and link (U) `u ≤ n + 4`** (claim 6). Both were seven-point values, and both fail for `N ≥ 11`, at
 `(64, 11)`, `(64, 13)` and `(128, 27)`. The framework note carries the matching `[X]` annotations (§§166, 178, and its "Fold angles" claim 5).
 
+**The alignment law through the quarter turn `[P]` / `[T]` / `[X]`** (harness `experiments/o026qn_bridge_excess.py`, claims 8–10).
+
+*Picture.*
+- The quarter turn `σ : x ↦ x^{1+n/2}` (multiplication by `i`) swaps the cosine and sine alphabets.
+- On the real field `L⁺` that holds `S₁`, `σ` is an involution with two rungs: the `σ`-even line at valuations `≡ 0 mod 8`, and the `σ`-odd
+  (twisted) line at valuations `≡ 4 mod 8`.
+- Every Vandermonde leads on the twisted line, and the certificate always does (`v(G) ≡ 4 mod 8`, framework §66).
+- A skeleton is misaligned exactly when the twisted channel of `S₁` cancels past the even channel. Then the certificate cannot follow `S₁`'s
+  leading digit, and pays at least the half byte.
+
+*Statements.*
+1. `[P]` *Channel lemma.*
+   - `S₁` is fixed by `x ↦ −x` and by complex conjugation, so it lies in `L⁺`.
+   - On `L⁺`, `σ` has a fixed field `F` of index 2, totally ramified. So `F`-elements have valuation `≡ 0 mod 8`, and `σ`-odd elements
+     `θ·F` (`θ = x^{2k} + x^{−2k}`) have valuation `≡ 4 mod 8`.
+   - Hence `S₁ = A + B` with no cancellation between the parts, and `v(S₁) = min(v(A), v(B))`.
+2. `[P]` *`u ≡ skeleton (mod 8)`.* `v(G) ≡ 4`, `E_min ≡ 0` (chords of 4 number `a(5−a) ∈ {0, 4, 6}`), and `n` and `4(N − 5)` are both `≡ 0 mod 8`. So a
+   half-byte skeleton forces `u ≡ 4 mod 8` with `u ≠ 0`, and an aligned skeleton forces `u ≡ 0 mod 8`.
+3. `[T]` *The rest of the alignment law:* `u ≥ 0` (the lower squeeze, framework §87), and `u = 0` on aligned skeletons. Checked on 10,801 aligned and
+   596 half-byte configurations.
+4. `[T]` *First flag step.* On a half-byte skeleton, `u = 4` iff the twisted channel sits exactly half a byte below `S₁`; otherwise `u ≥ 12`. After
+   that step the channel gap is fixed (28 and 12 on the named sets) while `u` climbs to 68 and 140. So the later steps are not read from `S₁`;
+   they live in the certificate's committee units (framework §94).
+5. `[X]` *Not a quadratic form.* The Gauss-sum / Arf (`Z₈`) reading is false. Third differences of `excess(L)` are nonzero, and the byte bit has
+   `F₂`-degree 4 and 10, equal to the numbers of flag steps. A Gauss sum would have constant modulus, not a staircase.
+6. `[P]` *Given the flag law, at most `N − 1` steps.* Lifting all points at once (`x ↦ −x`) fixes `G`, since `G` is even (framework §67). `[T]` The
+   stabiliser of the excess has dimension 3 and 1 on the two named sets, and the number of steps is `N` minus that dimension.
+
 **What remains, in CORE2's terms.**
 - CORE2 (framework §§166, 178) needs `G ≠ 0` and a seed birth bound `B(n)` linear in `n`. The data give `B(64) = 184` and `B(128) ≥ 344`.
 - Skeleton half: `[P]` wherever the uniform law is proved (`≤ 2n − 36`). It transfers to the true skeleton below `3n/4` `[P]`, and above `3n/4` by
