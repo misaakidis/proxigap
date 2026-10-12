@@ -5433,6 +5433,32 @@ Notation: `m = n/2`, `tgt = D*_min − m = 28 + E_ss + 2·min E_as`, `K = c_ab/(
   above the first. The glue (d) controls them on the data but is not proved. A proof needs the pair congruence of (d) and a lower bound
   `tgt − m + 1` on each Pell-side term. `|A| ≥ 3` is untouched. Lemma (F) remains conditional on (M2-G). The prize is not proved.
 
+**(63) The glue of 62(d) is the trace of the quarter turn `[P]` / `[T]` / `[X]`** (harness `experiments/o026qo_lift_depth.py`, claim 63).
+- `[P]` (a) *Symmetries.* `ν(X) = i(X − 1/X) = η(iX)`: the imaginary root of a point is the real root of its quarter turn. So `G(X) = F(Q(X), Q(iX))`
+  with `F` symmetric and `Q = (q₁, q₂)` built from the real roots.
+  - For odd `N`, `Q(−Y) = −Q(Y)` (negating the roots gives `P̃(z) = −P(−z)`), hence `G(iX) = −G(X)`: `G` has total degree `≡ 2` mod 4. This is
+    a formal proof of claim 29's `G = iζ²h(ζ⁴)`. Conjugating coefficients gives `Ḡ = −G`, so `G = iB` with `B` integral.
+  - `Q₁₀`, `Q₀₁` are even and `Q₁₁` is odd.
+- `[P]` (b) **The pairing.** With `σ: X → iX` at every point, `q₀₀p₁₁ = σ(q₁₁p₀₀)` and `q₀₁p₁₀ = σ(q₁₀p₀₁)`; all four are purely imaginary of
+  even total degree. Put `ψ = Im(q₁₁p₀₀ + q₁₀p₀₁)`. Then **`H₁₁ = ψ + ψ^σ = 2π₀ψ`**: the class-2 parts cancel exactly, and on even-degree
+  polynomials `1 + σ = 2π₀`, so the gain is exactly `v(2)`, one turn: `Gauss_m(H₁₁) = m + Gauss_m(π₀ψ)`.
+  - Mod 2, since every `k_j ≡ 1` mod 4, `H₁₁/2 ≡ f₀(x)⁴`, so `ord(H₁₁/2 mod 2) ≡ 0` mod 4. Checked on three seeds (two at 64, one at 128).
+- `[T]` (c) *Data* (40 seeds at 64, 40 at 128). `π₀ψ` is primitive. Relative to the single terms the gain is one turn plus
+  `Gauss(π₀ψ) − Gauss(ψ) ∈ {4, 12, 28, 60}`, so the two degree classes never cancel each other. Each term has Gauss `≥ tgt − m + 12` at 64 and
+  `≥ tgt − m + 20` at 128.
+- `[P]` (d) *On a single chord.* On `X_t = −X_s`, `H₁₁ = ±(2 − η_s²)²·∂²B₅(a, a′, b, b′, u)`, and by claim 61 that mixed derivative is
+  `2(X_a² − X_b²)²(X_u² − X_a²)(X_u² − X_b²)·M₁(X_a, −X_a, X_b, −X_b, X_u)` over a monomial, at a single point with Gauss
+  `m + 20 + 4E_ab + 2E_au + 2E_bu`. Checked on two seeds.
+- `[X]` (e) *Chord divisibility does not give the per-term bound.* `[T]` Over `F_p`, `q₁₀p₀₁` vanishes on no chord or quarter-turn hypersurface,
+  and `q₁₁p₀₀` only on `X_s + X_t = 0` and `X_sX_t = 1`. Even with a per-term bound, the argument would need `Gauss(π₀ψ) ≥ Gauss(ψ)`, which
+  holds on the data only.
+- (f) *What remains of R1 for (F) at `e = 1` odd-attainment seed births.*
+  - `[P]` In the window `m ≤ tgt < 2m`: (M2-G) ⟺ (M2) ⟺ **`D(J) := tgt − ord(H₁₁/2 mod 2) < n/2`**. `D(J)` is level-free: mod 2, `H₁₁`
+    lives on the doubly coincident locus where only chord valuations enter. `[T]` `D ≤ 16` at 64 and `D ≤ 32` at 128 on the samples of (c).
+  - `[C]` Open: (1) `D(J) < n/2` for `|A| = 2` in the window, a single statement in `F₂[x]` about one fourth power `f₀⁴`; (2) for `tgt ≥ 2m`,
+    the digits of `K = H₁₁ + R` above the first (`n = 64` is covered by claim 58's exhaustive census; at 128 this regime held 27 of 600 seeds);
+    (3) `|A| ≥ 3` at the Gauss level. Not yet addressed: even attainment, `e = 2` seeds, coincidence folds. The prize is not proved.
+
 **What remains, in CORE2's terms.**
 - CORE2 (framework §§166, 178) needs `G ≠ 0` and a seed birth bound `B(n)` linear in `n`. The data give `B(64) = 184` and `B(128) ≥ 344`.
 - Skeleton half: `[P]` wherever the uniform law is proved (`≤ 2n − 36`). It transfers to the true skeleton below `3n/4` `[P]`, and above `3n/4` by

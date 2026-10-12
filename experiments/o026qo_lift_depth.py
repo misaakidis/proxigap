@@ -984,7 +984,47 @@ Claims.
       [C] What is left of (M2-G), |A| = 2: the char-2 (M2) when m <= tgt (claim 55's open middle), and for tgt >= 2m (all of n = 64)
       the digits above the first, which the glue (d) controls on the data but no argument here proves; |A| >= 3 is untouched.  So
       lemma (F) for e = 1 odd-attainment seeds is still conditional on (M2-G).  The prize is not proved.
-Runtime: about 170 s at load about 1.5 (claims 47-62 about 75 s).  The prize is not proved.
+  (63) [P] / [T] / [X] / [C] The glue of claim 62(d) is the trace of the quarter turn: H_11 = 2 pi_0(psi), exactly one turn above
+      one Pell-side half psi.  Notation of claim 62; F(u, v) = u2 v1 + v2 u1 + 2(N - 1) u1 v1 (symmetric), Q(Y) = (q1, q2) of the real
+      roots eta(Y_j) = Y_j + 1/Y_j.  Mechanism: the imaginary root of a point is the real root of its quarter turn, nu(X) = i(X - 1/X) =
+      eta(iX), so G(X) = F(Q(X), Q(iX)).  The automorphism sigma: X -> iX (all points at once; i = zeta_n^(n/4) at the evaluation point)
+      exchanges the two Pell sides, and the four terms of H_11 are two sigma-orbits.
+      [P] (a) Symmetries.  For odd N, Q(-Y) = -Q(Y): negating every real root gives P~(z) = -P(-z), so a~ = a, b~ = -b, e~_k = (-1)^k e_k,
+      and q~1 = -q1, q~2 = -q2.  Hence G(iX) = F(Q(iX), Q(-X)) = -G(X), so every monomial of G has total degree = 2 mod 4 (with all
+      k_j = 1 mod 4: claim 29's G = i zeta^2 h(zeta^4), now formal), and complex conjugation of coefficients gives G-bar = F(Q(X), Q(-iX)) =
+      -G, so G = iB with B in Z[X^(+-1)].  Differentiating Q(-Y) = -Q(Y): Q_10, Q_01 (one derivative) are even, Q_11 is odd.
+      [P] (b) The pairing.  With p-side derivatives carrying the chain factor i, q11p00 = F(Q_11(X), Q(iX)), q00p11 = -F(Q(X), Q_11(iX)),
+      q10p01 = i F(Q_10(X), Q_01(iX)), q01p10 = i F(Q_01(X), Q_10(iX)), all at the doubly antipodal locus (which sigma preserves).  So
+          q00p11 = sigma(q11p00),   q01p10 = sigma(q10p01),
+      each term is purely imaginary (conjugation sends it to minus itself) and of even total degree (X -> -X fixes it).  Put
+      psi := Im(q11p00 + q10p01) in Z[X^(+-1)] (the a'-derivative on the real side) and split psi = pi_0 psi + pi_2 psi by total degree
+      mod 4.  Then psi(iX) = pi_0 psi - pi_2 psi and
+          H_11 = psi + psi^sigma = 2 pi_0(psi),      q11p00 - q00p11 + q10p01 - q01p10 = 2i pi_2(psi):
+      on the module of even-degree polynomials 1 + sigma = 2 pi_0, so the gain is exactly v(2), one turn: Gauss_m(H_11) = m +
+      Gauss_m(pi_0 psi), with pi_0 psi primitive (the terms have odd coefficients) [T].  Since all k_j = 1 mod 4, total degree r mod 4 is
+      x-exponent r mod 4, and mod 2 the class-0 part is a fourth power (Frobenius): H_11 / 2 = f_0(x)^4 mod 2, so ord(H_11/2 mod 2) = 0
+      mod 4.  The harness checks the swap, the purity, the degree classes, H_11 = 2 pi_0 psi and the fourth power on three seeds at 64
+      and 128.
+      [T] (c) Relative to the terms the gain is one turn plus Gauss(pi_0 psi) - Gauss(psi) in {4, 12, 28, 60} (no cancellation between
+      the two degree classes) on 40 seeds at 64 and 40 at 128 (scratch ex63.py), and each term (q11p00, q10p01) has Gauss >= tgt - m + 12
+      (64) and >= tgt - m + 20 (128).  So the per-term bound of the brief holds on the data, with room.
+      [P] (d) What H_11 is on the single chords.  On X_t = -X_s, H_11 = +-(2 - eta_s^2)^2 H_11(B_5(a, a', b, b', u)), and by claim 61 the
+      mixed derivative of the two-pair five-point certificate at its doubly antipodal locus is (only the two pair chords are hit)
+          2 (X_a^2 - X_b^2)^2 (X_u^2 - X_a^2)(X_u^2 - X_b^2) M_1(X_a, -X_a, X_b, -X_b, X_u) / monomial,
+      at a single point with Gauss m + 20 + 4 E_ab + 2 E_au + 2 E_bu (harness: exact identity and support on two seeds).  So H_11 is a
+      Hasse coefficient of a two-pair B_5 only on the three single-chord hyperplanes, not in general.
+      [X] (e) The per-term bound by chord divisibility.  [T] Over F_p, q10p01 vanishes on no hypersurface X_j = +-X_i^(+-1), +-i X_i^(+-1),
+      and q11p00 only on X_s + X_t = 0 and X_s X_t = 1; H_11 on none (claim 62(a)).  Claim 61's divisibility does not reach the terms,
+      and a per-term bound would in any case also need Gauss(pi_0 psi) >= Gauss(psi) ((c), not proved).
+      [P] / [C] (f) What is left.  By (b) and claim 62(b, c), in the window m <= tgt < 2m
+          (M2-G) <=> (M2) <=> ord_(x=1)(f_0^4) > tgt - m,   i.e.  D(J) := tgt - ord(H_11/2 mod 2) < n/2,
+      and D(J) is level-free (H_11 lives on the doubly coincident locus mod 2, where only the chord valuations enter); [T] D <= 16 at 64,
+      D <= 32 at 128 on the samples of (c).  For lemma (F) at e = 1 odd-attainment seed births (claims 57, 58) what remains of R1 is: (i) D(J) < n/2 for |A| = 2
+      in the window (a statement in F2[x] about one fourth power); (ii) for tgt >= 2m, the digits of K = H_11 + R above the first (n = 64
+      is covered by claim 58's exhaustive census; at 128, 27 of 600 sampled seeds); (iii) |A| >= 3 at the Gauss level.  Outside (F):
+      even attainment (claim 58(c): the equal residuals cancel and (F) is replaced by a deeper statement), e = 2 seeds and coincidence
+      folds are not addressed here.  Lemma (F) is not proved in general.  The prize is not proved.
+Runtime: about 175 s at load about 1.5 (claims 47-63 about 80 s).  The prize is not proved.
 """
 import itertools
 import random
@@ -4021,6 +4061,128 @@ def part62():
           f"char-2 (M2); K = H_11 + (one turn); the real and imaginary sides of H_11 cancel to a turn [{time.time() - t:.0f} s]")
 
 
+def _h11_gen(ks, sg):
+    """Mixed first Hasse coefficient in X_1, X_3 of B_N at X_1 = -X_0, X_3 = -X_2 (points sg_j x^(k_j), ks[1], ks[3] unused),
+    split by Pell side: complex _E pieces q11p00, q00p11, q10p01, q01p10 (G = i B)."""
+    N = len(ks)
+    Z = _LP([0], 0)
+    mono = lambda k, s=1: _E(_LP([s], k), Z)
+    k0 = lambda e: _TZ({(0, 0): e})
+    X, Xi = [], []
+    for j, (k, s) in enumerate(zip(ks, sg)):
+        if j in (1, 3):
+            src = ks[j - 1] * 1
+            ssrc = -sg[j - 1]
+            key = (1, 0) if j == 1 else (0, 1)
+            X.append(_TZ({(0, 0): mono(src, ssrc), key: mono(0)}))
+            Xi.append(_TZ({(0, 0): mono(-src, ssrc), key: mono(-2 * src, -1)}))
+        else:
+            X.append(k0(mono(k, s)))
+            Xi.append(k0(mono(-k, s)))
+    I = k0(_E(Z, _LP([1], 0)))
+
+    def qs(vs):
+        c = [k0(mono(0))]
+        for r in vs:
+            nc = [k0(_E(Z, Z)) for _ in range(len(c) + 1)]
+            for j, cj in enumerate(c):
+                nc[j + 1] = nc[j + 1] + cj
+                nc[j] = nc[j] - r * cj
+            c = nc
+        a, b = k0(_E(Z, Z)), k0(_E(Z, Z))
+        for j, cj in enumerate(c):
+            if j % 2:
+                a = a + cj.scal(2 ** ((j - 1) // 2))
+            else:
+                b = b + cj.scal(2 ** (j // 2))
+        e = lambda j: c[N - j].scal((-1) ** j)
+        return e(1) * a + b, e(3) * a + e(2) * b
+    q1, q2 = qs([p + q for p, q in zip(X, Xi)])
+    p1, p2 = qs([I * (p - q) for p, q in zip(X, Xi)])
+    g = lambda t, i: t.c.get(i, _E(Z, Z))
+    out = {}
+    for name, i, j in (('q11p00', (1, 1), (0, 0)), ('q00p11', (0, 0), (1, 1)), ('q10p01', (1, 0), (0, 1)), ('q01p10', (0, 1), (1, 0))):
+        out[name] = g(q2, i) * g(p1, j) + g(p2, j) * g(q1, i) + (g(q1, i) * g(p1, j)).scal(2 * (N - 1))
+    return out
+
+
+def _quarter(e):
+    """sigma: x -> i x on a complex Laurent polynomial (exponent e picks up i^e)."""
+    lo = min(e.A.off, e.B.off)
+    hi = max(e.A.off + len(e.A.a), e.B.off + len(e.B.a))
+    ra, rb = np.zeros(hi - lo, dtype=np.int64), np.zeros(hi - lo, dtype=np.int64)
+    ra[e.A.off - lo:e.A.off - lo + len(e.A.a)] = e.A.a
+    rb[e.B.off - lo:e.B.off - lo + len(e.B.a)] = e.B.a
+    for idx in range(hi - lo):
+        a, b = int(ra[idx]), int(rb[idx])
+        for _ in range((idx + lo) % 4):
+            a, b = -b, a
+        ra[idx], rb[idx] = a, b
+    return _E(_LP(ra, lo), _LP(rb, lo))
+
+
+def _cls(lp, r):
+    """the part of lp with exponent = r mod 4"""
+    out = np.array(lp.a, dtype=np.int64)
+    for idx in range(len(out)):
+        if (idx + lp.off) % 4 != r:
+            out[idx] = 0
+    return _LP(out, lp.off)
+
+
+def part63():
+    t = time.time()
+    zero = lambda lp: not (np.asarray(lp.a) % _LP.MOD).any()
+    # (a) the quarter turn sigma: X -> iX swaps the Pell sides; H_11 is the trace 2 pi_0(psi)
+    for n, cls, lift in ((64, (9, 41, 17, 49, 5, 25, 61), (1, 1, 1, 1, 0, 0, 1)), (64, (13, 45, 17, 49, 41, 21, 33), (1, 1, 1, 1, 0, 1, 0)),
+                         (128, (5, 69, 17, 81, 9, 29, 45), (0, 1, 1, 0, 1, 0, 0))):
+        m = n // 2
+        g = lambda lp: _gauss(_lp_vec(lp, -40 * n, 80 * n), m)[0]
+        ks = [c + n * l for c, l in zip(cls, lift)]
+        B7 = _formal_Gs(ks, [1] * 7)
+        assert zero(_cls(B7, 0)) and zero(_cls(B7, 1)) and zero(_cls(B7, 3))           # G(iX) = -G(X): exponents = 2 mod 4
+        pc = _h11_gen(ks, [1] * 7)
+        for p, q in (('q11p00', 'q00p11'), ('q10p01', 'q01p10')):
+            d = _quarter(pc[p]) - pc[q]
+            assert zero(d.A) and zero(d.B)                                              # sigma swaps real and imaginary sides
+        for v in pc.values():
+            assert zero(v.A) and zero(_cls(v.B, 1)) and zero(_cls(v.B, 3))             # purely imaginary, even total degree
+        psi = pc['q11p00'].B + pc['q10p01'].B
+        H = pc['q11p00'].B + pc['q00p11'].B + pc['q10p01'].B + pc['q01p10'].B
+        p0 = _cls(psi, 0)
+        assert zero(H - p0.scal(2)) and any(int(c) % 2 for c in p0.a)                 # H_11 = psi + psi^sigma = 2 pi_0(psi), pi_0 psi primitive
+        S = ks[4:]
+        Ess = sum(2 ** v2(x - y) for x, y in itertools.combinations(S, 2))
+        tgt = 28 + Ess + 2 * min(sum(2 ** v2(s - ks[0]) for s in S), sum(2 ** v2(s - ks[2]) for s in S))
+        assert g(H) == m + g(p0) > tgt and g(p0) > g(psi)                               # the gain: one turn, plus no class cancellation [T]
+        assert min(g(pc['q11p00'].B), g(pc['q10p01'].B)) >= tgt - m + 12                # per-term bound on the data [T]
+        h2 = [(int(c) // 2) % 2 for c in (np.asarray(H.a) % _LP.MOD)]
+        nz = [i for i, c in enumerate(h2) if c]
+        assert all((i + H.off) % 4 == 0 for i in nz)                                   # H_11 / 2 mod 2 = f_0(x)^4 (Frobenius)
+        o = next(j for j, v in enumerate(taylor_v2(_LP(h2[nz[0]:nz[-1] + 1], 0), 6 * m)) if v == 0)
+        assert o % 4 == 0
+    # (b) on a single-single chord X_t = -X_s, H_11 is (2 - eta_s^2)^2 times the mixed Hasse coefficient of the two-pair B_5
+    n, m = 64, 32
+    for cls, lift in (((1, 33, 13, 45, 5, 9, 25), (0, 1, 1, 0, 0, 1, 0)), ((9, 41, 17, 49, 5, 29, 57), (1, 1, 0, 1, 0, 0, 1))):
+        ks = [c + n * l for c, l in zip(cls, lift)]
+        kk = ks[:]
+        kk[5] = ks[4]
+        p7 = _h11_gen(kk, [1, 1, 1, 1, 1, -1, 1])
+        p5 = _h11_gen(ks[:4] + [ks[6]], [1] * 5)
+        H7 = p7['q11p00'].B + p7['q00p11'].B + p7['q10p01'].B + p7['q01p10'].B
+        H5 = p5['q11p00'].B + p5['q00p11'].B + p5['q10p01'].B + p5['q01p10'].B
+        eta = _LP([1], ks[4]) + _LP([1], -ks[4])
+        sp = _LP([2], 0) - eta * eta
+        f = H5 * sp * sp
+        assert zero(H7 - f) or zero(H7 + f)
+        d = lambda i, j: 2 ** v2(ks[i] - ks[j])
+        lam = 20 + 4 * d(0, 2) + 2 * d(0, 6) + 2 * d(2, 6)
+        g5, at = _gauss(_lp_vec(H5, -40 * n, 80 * n), m)
+        assert g5 == m + lam and at == [(lam, 1)]                                       # 2 (X_a^2 - X_b^2)^2 (X_u^2 - X_a^2)(X_u^2 - X_b^2) M_1
+    print(f"(63) the quarter turn X -> iX swaps the Pell sides of H_11, which is the trace 2 pi_0(psi): exactly one turn; "
+          f"H_11/2 = f_0^4 mod 2; on a single chord H_11 is a two-pair five-point Hasse coefficient [{time.time() - t:.0f} s]")
+
+
 if __name__ == "__main__":
     t0 = time.time()
     F7, F11 = part1_2_3()
@@ -4079,4 +4241,5 @@ if __name__ == "__main__":
     part60()
     part61()
     part62()
+    part63()
     print(f"all claims hold [{time.time() - t0:.0f} s].  The prize is not proved.")
