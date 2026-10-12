@@ -335,6 +335,15 @@ Claims.
       e3 sigma5, W5, W7, W8 universal (Schwartz-Zippel, stable in N), P7 = X + e2^2 e3, U8 = W8; every a_m U_m >= ord sigma5 - 1 (m = 3
       attains it), U5 - sigma5 in {4, 8}, U7 - sigma5 = 8, U8 - sigma5 >= 16 on 10 sets.  [C] Depth family: ord U_m >= ord sigma5 +
       2^floor(log2 m) - 2 for odd m >= 5 and m = 2^k >= 8.  Scratch (twins35): interp9.py, wpow9.py.
+  (40) R2 at N = 7 reduced to one moment inequality.  [T] (Schwartz-Zippel) For N = 7 every Taylor piece decomposes by weight
+      degree, D_zeta H_k = sum_(n>=1) a_n U_n(H_k), U_n(H) = D_(w^n) H + P_n D_1 H, with U1 = U2 = 0 and every U_n(H_k) in the ideal
+      (sigma5, Y, H2), Y = e7 P5 + e6 e3^2, H2 = e7^2 + e7 e4 e3 + e6 e5 e3 (explicit e-coefficients in the harness), and e3 H2 = e7 sigma5
+      + e5 Y.  [P] given these, (39)'s a_n bounds and ord e_k >= 2k: every term bbar^k a_n U_n(H_k) has order >= ord sigma5 - 1 once ord Y,
+      ord H2 >= ord sigma5 + 2 (binding: a3 sigma5, a5 Y in U5(H8), a5 H2 in U5(H6)); [T] ord e5 >= ord e3, ord e7 >= ord e3 + 2 on 33
+      sets turn the Y fact into the H2 fact.  So R2 at N = 7 <== ord Y >= ord sigma5 + 2.  [T] In centred moments (N = 7, 9, 11):
+      U5(top) = P3 P9 + P5 P7 + P3^4 = det[[P3, P5], [P7, P9 + P3^3]], U7(top) = P3 P11 + P5 P9; for N = 7, Y = U5 + e2 sigma5 (ord e2 >= 4),
+      so the Y fact reads ord det[[P3, P5], [P7, P9 + P3^3]] >= ord det[[P3, P5], [P5, P7]] + 2.  Scratch (twins35): lower.py, uid.py,
+      ured.py, uhank.py, h2fact.py.
 Scratch runs (jetL; not repeated here): cubeorb.py (level 64, one class set per Galois orbit k -> a k, a = 1 mod 4, every lift: N = 11, 273
 orbits, maximum 184, two orbits above 112; N = 13, 35 orbits, maximum 176, one orbit above 112; no vanishing; the alignment law on every
 orbit and lift), cubes.py (near-cubes: at 64 every orbit with every lift for N = 7, 9; at 128 N = 7 (81 orbits, every lift), 9 (243), 15 (31),
@@ -343,7 +352,7 @@ with B >= 212 at 128, sampled), dlib.py (affine descent over the lift cube using
 Claim 29 scratch (twins35): census29.py / cen2.py (230 random seven-point sets: least family unique except 3 two-way ties; every
 size-2 least family and every tie a cherry swap), odd29.py (14 odd-weight sets), tie29.py (8 two-way ties), swaplaw.py (40 + 10
 deciding pairs at N = 7, 9; at N = 9 two more are single-point moves, |U| = 4), dmove.py (124 random double moves), madic.py.
-Runtime: about 2.2 minutes (132 s measured).  The prize is not proved.
+Runtime: about 2.2 minutes (130 s measured).  The prize is not proved.
 """
 import itertools
 import random
@@ -2954,4 +2963,124 @@ if __name__ == "__main__":
         seen39 += 1
     print(f"(39) Box chords 2^(v2 - 1); weight series c_n >= -(2^floor(log2 n) - 1) by Hensel + recursion; interpolation keeps orders "
           f"(N = 7, 9): ord a3 = -1 [P]; N = 9 U_m identities and depths on {seen39} sets [{time.time() - t0:.0f} s]")
+    # ---- (40): R2 at N = 7 reduced to one moment inequality ----
+    # (40a) [T] (Schwartz-Zippel over GF(2^31)) For N = 7 every lower Taylor piece passes through the weight-degree decomposition:
+    # D_zeta H_k = sum_(n>=1) a_n U_n(H_k), U_n(H) = D_(w^n) H + P_n D_1 H, with U_1 = U_2 = 0 and every U_n(H_k) in the ideal (sigma5, Y, H2),
+    # Y = e7 P5 + e6 e3^2, H2 = e7^2 + e7 e4 e3 + e6 e5 e3:
+    #   H8: U3 = s5, U4 = 0, U5 = e2 s5 + Y, U6 = e3 s5;      H6: U3 = e2 s5 + Y, U4 = e3 s5, U5 = e2^2 s5 + H2, U6 = 0;
+    #   H4: U3 = e4 s5 + e2 Y, U4 = e5 s5 + e3 Y, U5 = e4 e2 s5 + (e4 + e2^2) Y + e2 H2, U6 = (e7 + e5 e2 + e4 e3) s5;
+    #   H2: U3 = e6 s5 + e4 Y, U4 = e7 s5 + e5 Y, U5 = e6 e2 s5 + (e6 + e4 e2) Y + e4 H2, U6 = 0;
+    #   H0: U3 = e6 Y, U4 = e7 Y, U5 = e6 e2 Y + e6 H2, U6 = (e7 e2 + e6 e3) Y + e7 H2.
+    # Also e3 H2 = e7 sigma5 + e5 Y.
+    # (40b) [P] given (40a), (39) (ord a3 = -1, ord a_n >= -3 for n = 4, 5, 6) and ord e_k >= 2k (k centred points of order >= 2): every
+    # term bbar^k a_n U_n(H_k) has order >= ord sigma5 - 1 provided ord Y >= ord sigma5 + 2 and ord H2 >= ord sigma5 + 2; the binding
+    # entries are a3 sigma5 (exactly ord sigma5 - 1), a5 Y in U5(H8), a5 H2 in U5(H6).  [T] ord e5 >= ord e3 and ord e7 >= ord e3 + 2 on 33
+    # sets, and then e3 H2 = e7 sigma5 + e5 Y gives the H2 fact from the Y fact.  So: R2 at N = 7 <== ord Y >= ord sigma5 + 2 (with the
+    # [T] identities and orderings above).
+    # (40c) [T] In centred moments (Schwartz-Zippel, N = 7, 9, 11): U5(top) = P3 P9 + P5 P7 + P3^4 = det[[P3, P5], [P7, P9 + P3^3]] and
+    # U7(top) = P3 P11 + P5 P9, against sigma5 = det[[P3, P5], [P5, P7]]; for N = 7, Y = U5 + e2 sigma5 with ord e2 >= 4, so the Y fact
+    # is  ord det[[P3, P5], [P7, P9 + P3^3]] >= ord det[[P3, P5], [P5, P7]] + 2  (the Hankel with one row raised, corrected by P3^4,
+    # which often ties with P3 P9 + P5 P7 far below sigma5 and cancels).
+    def tm40(a, b_, K):
+        r = {}
+        for (i, e_), u_ in a.items():
+            for (j, f_), v_ in b_.items():
+                if e_ + f_ > 1 or i + j > K:
+                    continue
+                k_ = (i + j, e_ + f_)
+                r[k_] = r.get(k_, 0) ^ gm(u_, v_)
+        return r
+
+    def ta40(a, b_):
+        r = dict(a)
+        for k_, v_ in b_.items():
+            r[k_] = r.get(k_, 0) ^ v_
+        return r
+
+    def DH40(w, weights, N):
+        K = 2 * N + 2
+        e_ = [{(0, 0): 1}] + [{} for _ in range(N)]
+        for j in range(N):
+            v_ = {(0, 0): w[j], (1, 0): 1, (0, 1): weights[j]}
+            for r in range(N, 0, -1):
+                e_[r] = ta40(e_[r], tm40(v_, e_[r - 1], K))
+        P_ = ta40(ta40(tm40(tm40(e_[1], e_[3], K), tm40(e_[N - 1], e_[N - 1], K), K),
+                       tm40(tm40(ta40(e_[3], tm40(e_[1], e_[2], K)), e_[N - 1], K), e_[N], K)), tm40(e_[2], tm40(e_[N], e_[N], K), K))
+        return {k_: P_.get((k_, 1), 0) for k_ in range(K + 1)}
+
+    def gp40(a, n):
+        r = 1
+        for _ in range(n):
+            r = gm(r, a)
+        return r
+    rnd = random.Random(40)
+    for N in (7, 9, 11):
+        for _ in range(2):
+            w = [rnd.randrange(1, 1 << GM) for _ in range(N - 1)]
+            last = 0
+            for x_ in w:
+                last ^= x_
+            w.append(last)
+            ev = [1] + [0] * N
+            for wj in w:
+                for r in range(N, 0, -1):
+                    ev[r] ^= gm(wj, ev[r - 1])
+            Pg = {m: 0 for m in range(1, 13)}
+            for x_ in w:
+                for m in Pg:
+                    Pg[m] ^= gp40(x_, m)
+            D1 = DH40(w, [1] * N, N)
+            Dn = {n: DH40(w, [gp40(x_, n) for x_ in w], N) for n in range(1, 7)}
+            U = {(n, k_): Dn[n][k_] ^ gm(Pg[n], D1[k_]) for n in range(1, 7) for k_ in range(0, 2 * N + 3, 2)}
+            top = 2 * N - 6
+            s5g = gm(ev[7], ev[3]) ^ gm(ev[5], ev[5]) ^ gm(gm(ev[5], ev[3]), ev[2]) ^ gm(gm(ev[4], ev[3]), ev[3])
+            assert U[(3, top)] == s5g == gm(Pg[3], Pg[7]) ^ gm(Pg[5], Pg[5])
+            assert U[(5, top)] == gm(Pg[3], Pg[9]) ^ gm(Pg[5], Pg[7]) ^ gp40(Pg[3], 4)                  # (40c)
+            if N <= 9:
+                D7 = DH40(w, [gp40(x_, 7) for x_ in w], N)
+                assert D7[top] ^ gm(Pg[7], D1[top]) == gm(Pg[3], Pg[11]) ^ gm(Pg[5], Pg[9])
+            if N != 7:
+                continue
+            e2, e3, e4, e5, e6, e7 = ev[2], ev[3], ev[4], ev[5], ev[6], ev[7]
+            Y = gm(e7, e5 ^ gm(e2, e3)) ^ gm(gm(e6, e3), e3)
+            H2 = gm(e7, e7) ^ gm(gm(e7, e4), e3) ^ gm(gm(e6, e5), e3)
+
+            def M(*xs):
+                r_ = 1
+                for x_ in xs:
+                    r_ = gm(r_, x_)
+                return r_
+            table = {(3, 8): s5g, (4, 8): 0, (5, 8): M(e2, s5g) ^ Y, (6, 8): M(e3, s5g),
+                     (3, 6): M(e2, s5g) ^ Y, (4, 6): M(e3, s5g), (5, 6): M(e2, e2, s5g) ^ H2, (6, 6): 0,
+                     (3, 4): M(e4, s5g) ^ M(e2, Y), (4, 4): M(e5, s5g) ^ M(e3, Y),
+                     (5, 4): M(e4, e2, s5g) ^ M(e4 ^ M(e2, e2), Y) ^ M(e2, H2), (6, 4): M(e7 ^ M(e5, e2) ^ M(e4, e3), s5g),
+                     (3, 2): M(e6, s5g) ^ M(e4, Y), (4, 2): M(e7, s5g) ^ M(e5, Y),
+                     (5, 2): M(e6, e2, s5g) ^ M(e6 ^ M(e4, e2), Y) ^ M(e4, H2), (6, 2): 0,
+                     (3, 0): M(e6, Y), (4, 0): M(e7, Y), (5, 0): M(e6, e2, Y) ^ M(e6, H2), (6, 0): M(M(e7, e2) ^ M(e6, e3), Y) ^ M(e7, H2)}
+            for (n, k_), val in table.items():
+                assert U[(n, k_)] == val, (n, k_)
+            assert all(U[(n, k_)] == 0 for n in (1, 2) for k_ in range(0, 2 * N + 3, 2))
+            assert M(e3, H2) == M(e7, s5g) ^ M(e5, Y)
+    # (40b) orders on the three test sets
+    for ks in (named, [5, 9, 149, 165, 173, 221, 253], [9, 33, 41, 77, 149, 193, 197]):
+        N = len(ks)
+        b = [boxF(k_) for k_ in ks]
+        bbar = F2L(0)
+        for t_ in b:
+            bbar = bbar + t_
+        w = [t_ + bbar for t_ in b]
+        e = esym_list(w, N)
+        s5 = F2L(0)
+        for T in itertools.combinations(range(N), 5):
+            p_ = F2L(1)
+            for a, c_ in itertools.combinations(T, 2):
+                p_ = p_ * (b[a] + b[c_])
+            s5 = s5 + p_
+        o5 = ord1(s5)
+        Y = e[7] * (e[5] + e[2] * e[3]) + e[6] * e[3] * e[3]
+        H2 = e[7] * e[7] + e[7] * e[4] * e[3] + e[6] * e[5] * e[3]
+        assert ord1(Y) == o5 + 2 and ord1(H2) >= o5 + 8
+        assert ord1(e[5]) >= ord1(e[3]) and ord1(e[7]) >= ord1(e[3]) + 2 and all(ord1(e[k_]) >= 2 * k_ for k_ in range(2, 8))
+    print(f"(40) N = 7: all U_n(H_k) lie in (sigma5, Y, H2), e3 H2 = e7 sigma5 + e5 Y; R2 at N = 7 <== ord Y >= ord sigma5 + 2; "
+          f"U5 = det[[P3, P5], [P7, P9 + P3^3]], U7 = P3 P11 + P5 P9 [{time.time() - t0:.0f} s]")
     print("all claims pass.  The prize is not proved.")

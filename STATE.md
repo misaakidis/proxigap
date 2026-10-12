@@ -22,7 +22,7 @@
 - *Update (o026qo claims 30, 41):* `R5 = p^{20} + (weight ≥ 28)` proves the char-2 five-point lemma and the cherry-swap pair law; **(Tw-formal) is
   proved**: the twist is `x·dσ₅/dx` and `σ₅ ∈ F₂[x + 1/x]`, so the derivative cannot lower its order. Link (C) needs only (F′) above `3n/4` and `T′`'s deficit
   below `n`.
-- *Running:* `N = 7` complete level-128 census `c128all` (scratch run, about 6.7 M certificates; no zero so far). **The prize is not proved.**
+- *Finished:* `N = 7` complete level-128 census `c128all` (scratch run): 105,183 necklace representatives × 64 lifts = 6,731,712 certificates, **no zero certificate**, maximum excess 144 (histogram 0..144 in steps of 8). R2 at `N = 7` now reduces to one Hankel-minor inequality, `ord det[[P₃,P₅],[P₇,P₉+P₃³]] ≥ ord det[[P₃,P₅],[P₅,P₇]] + 2` (o026qn claim 40); R1 to the second-order term at Kummer closeness `3n/2` (o026qo claims 47–52). **The prize is not proved.**
 
 **2026-10-10 CHECKPOINT 4 (collaboration round 2; framework §§122–127 (mine: 123, 125, 127; peer: 122, 124, 126), harnesses `o026jl`–`o026jq`; head bcc348fa).**
 - *Frontier fixed as two seed lemmas* (§121, §124): (S) the Vandermonde committee sum is at most one turn deeper than its cheapest committee's energy,
