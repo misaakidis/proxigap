@@ -712,7 +712,28 @@ Claims added for (C_lin) (Kummer note section 27.9, continued).
  (145) [D] Status.  (143) turns the profile into root multiplicities, but the gluing step, i.e. why the multiplicity of E_m(K0 + K1)
           is the tropical minimum or exactly 2d - 1 above it, is not proved; nor are the tau-profile's analogue and the induction to
           claim 123's increments.  o026qr claim 12 remains [C].  The prize is not proved.
-Runtime: about 2.2 minutes (131 s measured).  The prize is not proved.
+ (146) [P] The lead pair at a fold-critical node (m = 3, j = 1).  With K1 = K1' + K1'' even|even at its top node (chord c, order 2d at the
+          critical scale), claims 127 and 131 give S_1 = Q' + Q'' + P1''(P1' + c)(P1 + c) + s2 eta^2 + s2^2 eta, s2 = P1' + P1''.  Writing
+          every even Box sum as in claim 134's proof, sum_X Box = G_X^2 + H_X^2/eps (G_X = g_X(x), H_X = G_X + g_X(1/x)), the lead pair
+          L = P1'' c^2 + s2 eta^2 is G''^2 C^2 + ... and, since L lies in F2[[u]], ord_u L = ord_eps R with
+              R = G'' C + S Theta,  S = G' + G'',  C = G_c^2 + H_c^2/eps,  Theta = G_eta^2 + H_eta^2/eps,
+          the eta = w0 + c1 being the even sum over K0 + {c1} (the fold vector).  The tie of claims 127-128 is the F2 cancellation 1 + 1 = 0
+          of the leading coefficients of G'' G_c^2 and S G_eta^2.  For classes with no common low bits below the top bit (r = 0):
+          ord_eps G_eta = d exactly (an odd number of even exponents plus one odd exponent of t = x^(2^b): multiplicity 1 in t) and
+          ord_eps H_eta = 2d exactly (H_eta = sum D_m(t + 1/t), one odd m, the rest even: order 2 in t - 1).
+ (147) [T] At every excess (30 seeded fold-critical cases here, d = 1 and 2, r = 0): L alone carries the final order (all other terms of
+          S_1 are deeper), and inside R the final order sits in S H_eta^2/eps alone (the even parts G'' G_c^2 + S G_eta^2 cancel at least 2
+          further and G'' H_c^2/eps is deeper), so the excess is 2 ord H_eta - 1 - 2d = 2d - 1: after the even (difference-class) parts tie
+          and cancel, the odd (sum-class) part of the fold vector takes over, one eps^-1 step at twice the fold order.  This is lead (2) of
+          the brief, located in the fold vector eta rather than in sigma itself.
+ (148) [P] Lead (2) as stated for sigma is false: by claim 143 ord sigma_m = 2 ord E always (sigma_m = E^2 + eps^-1 O^2 with the odd part
+          strictly deeper), so the excess lives inside E; the eps^-1 step of (147) is the odd part of one factor (eta), not O of sigma.
+ (149) [D] The tau mirror (o026qn claim 50): tau's inner sums are exact and tau's only excess is one tick at a two-way tie in j, while sigma's
+          ties are exact and its excess is 2d - 1 inside a unique minimiser.  In the dictionary H_k^(0) = sigma_(2k+1), H_k^(1) = tau_(2k+1)
+          these move the interleaved profile of claim 123 in opposite slots (sigma's excess raises Delta at even positions, tau's at odd
+          ones); whether they always compensate in Delta_(i+2) - Delta_i >= 1 is the open step.  Not proved: (147) in general (r != 0, m >= 5)
+          and the mirror statement.  The prize is not proved.
+Runtime: about 2.2 minutes (134 s measured).  The prize is not proved.
 """
 import collections
 import itertools
@@ -3451,6 +3472,86 @@ def even_part_claims(t0):
     print(f"(142)-(145) chord = (x^a + x^b)^2 (1 + kappa), kappa of odd eps-order; ord_u sigma_m = ord_eps E_m on {cnt} sums; "
           f"top-split excess in {{0, 2d - 1}}: {dict(ex)} [{time.time() - t0:.0f} s]")
 
+
+# ---- claims (146)-(149): anatomy of the excess at m = 3 -- the fold vector's odd part ----
+def eps_class_GH(J):
+    """eps-series (bit i = eps^i) of G = sum_J x^j and H = G + sum_J x^-j, x = 1 + eps"""
+    x1 = lmk(3)
+    xi = linv(x1)
+    G = H2 = (None, 0)
+    for j in J:
+        p, q = lmk(1), lmk(1)
+        for _ in range(j):
+            p, q = lmul(p, x1), lmul(q, xi)
+        G, H2 = ladd(G, p), ladd(H2, q)
+    return G, ladd(G, H2)
+
+
+def tie_anatomy_claims(t0):
+    rnd = random.Random(146)
+    tab = collections.Counter()
+    eps = lmk(2)
+    def sq(a):
+        return lmul(a, a)
+    def rel(z, ref):
+        return None if z[1] == 0 else z[0] - ref
+    while sum(tab.values()) < 30:
+        sh = rnd.choice([0, 1])
+        js = [j << sh for j in rnd.sample(range(rnd.choice([16, 32, 64])), 7)]
+        ks = [1 + 4 * j for j in js]
+        w = {j: ubox(1 + 4 * j) for j in js}
+        bit, I0, I1 = split_halves(ks)
+        d = 1 << bit
+        halves = ([js[i] for i in I0], [js[i] for i in I1])
+        for A, Bh in (halves, halves[::-1]):
+            if len(A) % 2 == 0 or len(Bh) < 4:
+                continue
+            b1 = 0
+            while len({(j >> b1) & 1 for j in Bh}) == 1:
+                b1 += 1
+            B0 = [j for j in Bh if not (j >> b1) & 1]
+            B1 = [j for j in Bh if (j >> b1) & 1]
+            if len(B0) % 2:
+                continue
+            w0 = 0
+            for a in A:
+                w0 ^= w[a]
+            Q, s2 = cluster_Q([w[j] for j in B0 + B1])
+            eta = w0 ^ w[B0[0]]
+            S1 = Q ^ umul(s2, umul(eta, eta)) ^ umul(umul(s2, s2), eta)
+            if not s2 or not S1:
+                continue
+            trop = uord(s2) + 2 * d
+            if uord(S1) == trop:
+                continue
+            # (146) the lead pair and its root form
+            Qa, Pa = cluster_Q([w[j] for j in B0])
+            Qb, Pb = cluster_Q([w[j] for j in B1])
+            c = w[B0[0]] ^ w[B1[0]]
+            L = umul(Pb, umul(c, c)) ^ umul(s2, umul(eta, eta))
+            assert uord(L) == uord(S1)
+            for other in (Qa, Qb, umul(umul(Pb, c), Pa ^ s2), umul(umul(Pb, Pa), s2), umul(umul(s2, s2), eta)):
+                assert not other or uord(other) > uord(S1)
+            G1, H1 = eps_class_GH(B0)
+            G2, H2_ = eps_class_GH(B1)
+            Gc, Hc = eps_class_GH([B0[0], B1[0]])
+            Ge, He = eps_class_GH(A + [B0[0]])
+            S = ladd(G1, G2)
+            C = ladd(sq(Gc), lmul(sq(Hc), linv(eps)))
+            Th = ladd(sq(Ge), lmul(sq(He), linv(eps)))
+            R = ladd(lmul(G2, C), lmul(S, Th))
+            assert R[0] == uord(L)
+            # (147) the final order sits in S H_eta^2 / eps alone, at relative order 2 ord H_eta - 1 - 2d = 2d - 1
+            corr_e = lmul(lmul(S, sq(He)), linv(eps))
+            assert corr_e[0] == R[0] and He[0] == 2 * d and Ge[0] == d
+            for z in (ladd(lmul(G2, sq(Gc)), lmul(S, sq(Ge))), lmul(lmul(G2, sq(Hc)), linv(eps))):
+                assert z[1] == 0 or z[0] > R[0]
+            assert uord(S1) - trop == 2 * d - 1
+            tab[d] += 1
+    assert tab == {2: 16, 1: 14}, tab
+    print(f"(146)-(149) m = 3 excess anatomy: lead pair P1''c^2 + s2 eta^2 carries the order; in root form the final term is "
+          f"S H_eta^2/eps, ord H_eta = 2d = 2 ord G_eta, excess 2d - 1 ({dict(tab)}) [{time.time() - t0:.0f} s]")
+
 if __name__ == "__main__":
     t0 = time.time()
 
@@ -3568,4 +3669,5 @@ if __name__ == "__main__":
     lucas_claims(t0)
     weighted_law_claims(t0)
     even_part_claims(t0)
+    tie_anatomy_claims(t0)
     print("all claims pass.  The prize is not proved.")

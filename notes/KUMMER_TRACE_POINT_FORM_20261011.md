@@ -4530,6 +4530,30 @@ claim 27).
 - *Open.* `[C]` a step law for `τ̃` (the odd half's `τ` seen from the global centre), needed to recurse down the tree. A proof that a two-way tie
   gives exactly one tick. The induction to o026qp claim 123's increments. The prize is not proved.
 
+**The `2d − 1` excess at `m = 3` is the odd part of the fold vector `[P]` / `[T]` / `[D]`** (harness `experiments/o026qp_no_carry.py`, claims 146–149).
+- `[P]` (146) *The lead pair and its cancelling coefficient.* At a fold-critical node, claims 127 and 131 give
+  `S₁ = Q′ + Q″ + P₁″(P₁′ + c)(P₁ + c) + s₂η² + s₂²η`.
+  - Each even Box sum is `G² + H²/ε` with `G = g_X(x)`, `H = G + g_X(1/x)` (claim 134). For the lead pair `L = P₁″c² + s₂η²` this gives
+    `ord_u L = ord_ε R`, with `R = G″C + SΘ`, `S = G′ + G″`, `C = G_c² + H_c²/ε`, `Θ = G_η² + H_η²/ε`.
+  - `η = w₀ + c₁` is the even Box sum over `K₀ ∪ {c₁}`: the **fold vector**.
+  - The coefficient that vanishes is the `F₂` sum `1 + 1` of the leading coefficients of `G″G_c²` and `S·G_η²`. The fold-critical
+    condition is claim 135's multiplicity condition (`α = β`, `μ(A + B) > α`).
+  - For classes with no common low bits (`r = 0`), with `t = x^{2^b}`: **`ord_ε G_η = d` and `ord_ε H_η = 2d` exactly.** `G_η` has an odd
+    number of even `t`-exponents plus one odd exponent, so multiplicity 1 in `t`. `H_η = Σ D_m(t + 1/t)` has one odd `m`, and every even `m`
+    has order `≥ 4` in `t − 1`.
+- `[T]` (147) **Why the jump is `2d − 1`.** On 30 fold-critical excess cases (`d = 1, 2`, `r = 0`), `L` alone carries the order of `S₁`.
+  Inside `R` the even parts `G″G_c² + S·G_η²` cancel at least 2 further, and `G″H_c²/ε` is deeper. The final order sits in `S·H_η²/ε`, so
+  the excess is `2·ord H_η − 1 − 2d = 2d − 1`.
+  - Once the even (difference-class) parts tie and cancel, the odd (sum-class) part of the fold vector takes over: one `ε⁻¹` step at twice
+    the fold order. The two exact orders are proved; the ordering of the terms is measured.
+- `[P]` (148) *Not in `σ` itself.* By claim 143, `σ_m = E² + ε⁻¹O²` with the odd part strictly deeper, so `ord σ = 2·ord E` always. The `ε⁻¹`
+  step of (147) is the odd part of the factor `η`, not `O` taking over in `σ`.
+- `[D]` (149) *The `τ` mirror.* In the dictionary `H_k^{(0)} = σ_{2k+1}`, `H_k^{(1)} = τ_{2k+1}`, the `σ` and `τ` excesses move the
+  interleaved profile of claim 123 in opposite slots. That is consistent with one mechanism seen from two profiles, but neither that nor
+  `Δ_{i+2} − Δ_i ≥ 1` is shown.
+- *Open.* (147) for `r ≠ 0` (claim 144 still shows `2d − 1` at `r = 1`, but the carrier may differ) and `m ≥ 5`, and the induction to claim
+  123. o026qr claim 12 remains `[C]`. The prize is not proved.
+
 **The resonance route: the frequency-pulling series `[P]` / `[T]` / `[D]` / `[C]`** (harness `experiments/o026qo_lift_depth.py`, claim 17).
 *Dictionary.* `P(u) = Σ_{j≤8} h_j u^j` is the response function, `u₀ = w₀ − 1` the commensurate driving frequency, `r₁` the natural frequency,
 and `excess = v(u₀ − r₁) − 16` the small divisor. Nothing below uses Liouville, the product formula or norms.
