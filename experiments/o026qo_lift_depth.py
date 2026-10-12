@@ -1,0 +1,392 @@
+"""o026qo -- the lift depth: the orientation term u = excess - skeleton as a flag of affine subspaces of lift bits, its window, and
+three tests of it (entanglement, block-spin step, Walsh spectrum).
+
+Conventions of o026gi / o026lz (imported): x_j = zeta^(k_j), zeta = zeta_(2n), chiral k = 1 mod 4, a lift is k -> k + n (x -> -x);
+lift word L in F2^N (bit i lifts point i); floor = 4N + n + E_min; excess(L) = v(G(L)) - floor (ticks, v(pi) = 1, v(2) = n);
+S1 = sum over five-point committees of Vand(eta_S), eta = x + 1/x; skeleton = v(S1) - 20 - E_min; u = excess - skeleton.
+Flag: V_e = {L : excess(L) >= e}.  "rel depth" of an element = its valuation minus floor.
+
+Claims.
+  (1) [P] Global flip: G(L + 1) = G(L) (G(-x) = G(x), section 162), so every V_e is a union of cosets of <1>, and a strictly decreasing
+      chain of affine subspaces V_e has at most N - 1 strict steps.  Checked on every lift of the two named sets.
+  (2) [P] Window lemma.  Let V = L0 + W be affine with excess >= e on V, and let every second difference
+      D2_(h,k) G(L) = G(L+h+k) - G(L+h) - G(L+k) + G(L) (L in V, h, k in W) have rel depth > e.  Then L -> digit_e G(L) is an affine F2-function
+      on V, so V_(e+1) n V is V, empty, or an affine hyperplane of V.  Proof: all G(L), L in V, lie in pi^(floor+e) O, and on that lattice the
+      digit map to pi^(floor+e) O / pi^(floor+e+1) O = F2 is additive, so D_h D_k digit_e = digit_e D2_(h,k) = 0.  Conversely the digit is affine
+      only if those digits vanish.  Corollaries [P]: inside the window the flag is a chain of affine subspaces with codimension-one steps,
+      at most N - 1 of them by (1); and every lift off the deepest level V_max has excess equal to the rel depth of a lift difference
+      G(L) - G(L*), L* in V_max (a step's depth is a first-difference depth).  The window says nothing about V_max itself.
+  (3) [T] Named flags at level 64 (all lifts; window with second differences over a basis of each level's direction space):
+      (1,9,17,49,69,97,101): 48 -> 80 -> 96 -> 104 -> 112, dims 7,6,5,4,3; forms (minimal weight, classes mod 64): {1,17,33,49} (top-quad sign),
+        {1,17}, {1,49}, {5,37}; in-level D2 rel depth 80, 112, 128, 160, 192 (margin >= 32 = n/2 over the level).
+      (65,5,73,13,17,85,25,37,113,117,57): 48 -> 72 -> 80 -> 96 -> 104 -> 112 -> 120 -> 128 -> 136 -> 144 -> 184, dims 11 down to 1 (a full flag,
+        N - 1 = 10 steps, steps 24,8,16,8,8,8,8,8,8,40); skeleton 44 on every lift tested, so u runs 4 -> 140 (> n + 4: section 162's (U) value
+        is not a bound at N = 11); first forms the octagon {5,21,37,53} and the two-pair quad {17,25,49,57}; in-level D2 rel depth
+        104,112,112,136,144,144,168,168,200,208 (margin >= 32).
+  (4) [T] Census (harness part, seed 3): 40 random seeds (>= 2 quarter-turn pairs) of seven points at level 64 and nine named lift-dependent
+      seven-point seeds at level 128 (section 131): every superlevel set is affine; steps are multiples of 8 between 8 and 48.  Scratch run
+      census.py: 150 + 100 + 16 + 3 seeds at N = 7, 9, 11, 13 (level 64), all affine; N = 9 never lift-dependent; level-128 named margins >= 80.
+  (5) [P] The lift twist.  -eta_a - eta_b = -(eta_a - eta_b)(1 + t_ab), t_ab = 2 eta_b / (eta_a - eta_b), rel order v(t_ab) = n - E_ab >= n/2
+      (E_ab = 2^v2(k_a - k_b) <= n/2 for non-antipodal points): a lift twists each chord of the point by a factor one turn minus the chord
+      from 1, the analogue of the direction twist 1 + E^2/pi (o026qm (a)-(b)).  [T] Pairing: at the deepest lift of the seven-point set,
+      lifting one octagon point costs down to rel 48, lifting a whole quarter-turn pair only to 80, and the third pair (5,37) moves G at
+      144 alone against 104 for one of its points: the linear twists of a pair cancel in F2 and the surviving bit is the pair's orientation,
+      exactly as the cherry pairing leaves eta*eta'.  This is why every form in (3) is an XOR of two or four lift bits.
+  (6) [T] / [X] Entanglement test (25 sampled three-term relations per lift).  Committee terms p_S = G_5(S) prod_(k not in S) w_k, w_k = x_k^-2 - x_k^2 (section 58).  The Vandermonde
+      minors satisfy the three-term Plucker relations exactly; the p_S do not: the defect (relation minus nothing, relative to its smallest
+      term) has relative depth 48 = 3n/4 at level 64 (both named sets, every lift sampled, and the excess-0 set (29,37,49,61,89,109,117)) and
+      96 = 3n/4 at 128 (the dilated seven-point set).  It is lift-independent, so it does not carry u.  And at N = 11 the committee expansion
+      itself has remainder at rel 112 < 184: the deepest lifts sit below what the committee sum can see.  So "u obeys the skeleton's
+      octahedron recursion" is [X] in the committee form.  [D] The weights are a Slater state to 3n/4, the height of the largest
+      skeleton (3n/4 - 4, section 131); u lives above it.
+  (7) [T] Block-spin step (dilation k -> 2k - 1, level 64 -> 128).  The flag collapses: seven-point lifts with excess 48 / 80 / 96 / 104 / 112
+      go to 104 / 96 / 96 / 96 / 96 (counts 64, 32, 16, 8, 8); eleven-point lifts with excess 48 go to 104, all deeper ones to 96.  Skeleton
+      44 -> 92 (the sine bit).  So u(2J) is in {4, 12}: there is no recursion u(2J) = 2u(J) + O(1); the deep flag is a birth transient, only
+      its first form survives the fold, with the deep side exchanged.  (v(G_dil) = 2v(G) - 4N, section 113, fails on these lifts.)
+  (8) [T] Walsh spectrum G(L) = sum_A (-1)^(A.L) G_A: only even |A| (claim 1); rel depth of the lift average G_0 is 168 (seven points, deeper
+      than every lift) and 160 (eleven points); pair couplings are shallow (rel -48, -24) and cancel at every lift.
+  (9) [D] Reading for CORE2.  On every lift S1 is the same to the skeleton's depth, and the top level V_0 minus V_1 has excess
+      skeleton + pad; S1 != 0 gives exactly that level and nothing about V_max.  The flag reduces "G != 0 on every lift" to "G != 0 on V_max",
+      which is the original statement for dim V_max = 1 (the eleven-point set).  What the flag does give: u = pad + (sum of at most N - 1 steps),
+      each step a first-difference (odd-part) depth inside the window.  A bound on u needs (W) the window margin (in-level D2 deeper than the
+      level; measured >= n/2) and (S) a step bound s; with both, u <= 4 + (N - 1) s.  Both are [C].
+Runtime: about 45 s (42 s at load 1.2).  The prize is not proved.
+"""
+import itertools
+import random
+import sys
+import time
+from math import comb
+
+sys.path.insert(0, __file__.rsplit("/", 1)[0])
+from o026gi_coset_law import Cyc  # noqa: E402
+from o026lz_nine_points_and_seed_step import excess as lz_excess  # noqa: E402
+
+import numpy as np  # noqa: E402
+
+v2 = lambda x: (x & -x).bit_length() - 1
+SEVEN = [1, 9, 17, 49, 69, 97, 101]
+ELEVEN = [65, 5, 73, 13, 17, 85, 25, 37, 113, 117, 57]
+_BM = {}
+
+
+def bval(n, rows, kb=24):
+    """exact pi-adic valuations of many elements (None for 0); c_j mod 2^kb suffices below kb turns."""
+    if n not in _BM:
+        _BM[n] = np.array([[comb(i, j) % (1 << kb) for j in range(n)] for i in range(n)], dtype=np.int64)
+    A = np.array([[x % (1 << kb) for x in r] for r in rows], dtype=np.int64)
+    Cm = (A @ _BM[n]) % (1 << kb)
+    out = []
+    for row in Cm:
+        best = None
+        for j, c in enumerate(row):
+            c = int(c)
+            if c:
+                vv = n * v2(c) + j
+                best = vv if best is None else min(best, vv)
+        out.append(best)
+    return out
+
+
+def emin(n, ks):
+    return min(sum(2 ** v2((a - b) % (2 * n)) for a, b in itertools.combinations(T, 2)) for T in itertools.combinations(ks, 5))
+
+
+def lifted(cs, L, n):
+    return [(c + n * ((L >> i) & 1)) % (2 * n) for i, c in enumerate(cs)]
+
+
+def S1(C, ks):
+    et = [C.add(C.mono(k), C.mono(-k)) for k in ks]
+    tot = [0] * C.n
+    for S in itertools.combinations(range(len(ks)), 5):
+        p = C.mono(0)
+        for i, j in itertools.combinations(S, 2):
+            p = C.mul(p, C.sub(et[i], et[j]))
+        tot = C.add(tot, p)
+    return tot
+
+
+def rref(vecs):
+    basis = []
+    for v in vecs:
+        for b in basis:
+            if v ^ b < v:
+                v ^= b
+        if v:
+            basis.append(v)
+    return basis
+
+
+def min_form(ann_new):
+    return min(ann_new, key=lambda l: (bin(l).count("1"), l))
+
+
+class Flag:
+    def __init__(self, n, cs, window=True):
+        self.n, self.cs, self.N = n, cs, len(cs)
+        C = self.C = Cyc(n)
+        self.floor = 4 * self.N + n + emin(n, cs)
+        self.G = {L: C.G(lifted(cs, L, n)) for L in range(2 ** self.N)}
+        vals = bval(n, [self.G[L] for L in range(2 ** self.N)])
+        assert None not in vals
+        self.ex = {L: vals[L] - self.floor for L in range(2 ** self.N)}
+        self.levels = sorted(set(self.ex.values()))
+        self.rows = []
+        prev_ann = set()
+        for e in self.levels:
+            V = [L for L in self.ex if self.ex[L] >= e]
+            a0 = V[0]
+            Wb = rref([a ^ a0 for a in V])
+            affine = 2 ** len(Wb) == len(V)
+            ann = [l for l in range(1, 2 ** self.N) if all(bin(l & w).count("1") % 2 == 0 for w in Wb)] if self.N <= 11 else []
+            new = [l for l in ann if l not in prev_ann]
+            prev_ann = set(ann)
+            m2 = None
+            if window and len(Wb) >= 2:
+                diffs = [C.sub(C.add(self.G[L ^ h ^ k], self.G[L]), C.add(self.G[L ^ h], self.G[L ^ k]))
+                         for L in V for h, k in itertools.combinations(Wb, 2)]
+                vs = [v for v in bval(n, diffs) if v is not None]
+                m2 = min(vs) - self.floor if vs else None
+            self.rows.append(dict(e=e, size=len(V), dim=len(Wb), affine=affine, form=min_form(new) if new else None, m2=m2))
+
+    def form_classes(self, l):
+        return {self.cs[i] % self.n for i in range(self.N) if (l >> i) & 1}
+
+
+def part1_2_3():
+    t = time.time()
+    n = 64
+    F7 = Flag(n, SEVEN)
+    C = F7.C
+    # (1) global flip
+    for F in (F7,):
+        full = 2 ** F.N - 1
+        assert all(F.G[L] == F.G[L ^ full] for L in F.G)
+    E7 = emin(n, SEVEN)
+    sk7 = C.val(S1(C, SEVEN)) - 20 - E7
+    assert sk7 == 44
+    assert lz_excess(C, SEVEN) == 112
+    assert [r["e"] for r in F7.rows] == [48, 80, 96, 104, 112]
+    assert [r["dim"] for r in F7.rows] == [7, 6, 5, 4, 3] and all(r["affine"] for r in F7.rows)
+    assert [F7.form_classes(r["form"]) for r in F7.rows[1:]] == [{1, 17, 33, 49}, {1, 17}, {1, 49}, {5, 37}]
+    assert [r["m2"] for r in F7.rows] == [80, 112, 128, 160, 192]
+    assert all(r["m2"] - r["e"] >= 32 for r in F7.rows)
+    print(f"(1)-(3) seven points: flag 48>80>96>104>112, dims 7..3, forms quad/{{1,17}}/{{1,49}}/{{5,37}}, window margins >= 32 "
+          f"[{time.time() - t:.0f} s]")
+    t = time.time()
+    F11 = Flag(n, ELEVEN)
+    full = 2 ** 11 - 1
+    assert all(F11.G[L] == F11.G[L ^ full] for L in range(0, 2 ** 11, 7))
+    assert [r["e"] for r in F11.rows] == [48, 72, 80, 96, 104, 112, 120, 128, 136, 144, 184]
+    assert [r["dim"] for r in F11.rows] == list(range(11, 0, -1)) and all(r["affine"] for r in F11.rows)
+    assert F11.form_classes(F11.rows[1]["form"]) == {5, 21, 37, 53}
+    assert F11.form_classes(F11.rows[2]["form"]) == {17, 25, 49, 57}
+    assert [r["m2"] for r in F11.rows[:-1]] == [104, 112, 112, 136, 144, 144, 168, 168, 200, 208]
+    assert all(r["m2"] - r["e"] >= 32 for r in F11.rows[:-1])
+    E11 = emin(n, ELEVEN)
+    C = F11.C
+    for L in (0, 1, 6):
+        assert C.val(S1(C, lifted(ELEVEN, L, n))) - 20 - E11 == 44
+    print(f"(3) eleven points: full flag of 10 steps 48 -> 184, u 4 -> 140, skeleton 44 on lifts 0, 1, 6, margins >= 32 "
+          f"[{time.time() - t:.0f} s]")
+    return F7, F11
+
+
+def part4():
+    t = time.time()
+    rng = random.Random(3)
+    n, N = 64, 7
+    C = Cyc(n)
+    classes = list(range(1, n, 4))
+    steps, dep, done = set(), 0, 0
+    while done < 40:
+        npairs = rng.randint(2, 3)
+        base = rng.sample([c for c in classes if c < n // 2], npairs)
+        S = set(base) | {c + n // 2 for c in base}
+        rest = [c for c in classes if c not in S and (c + n // 2) % n not in S]
+        while len(S) < N:
+            c = rng.choice(rest)
+            S.add(c)
+            rest = [r for r in rest if r != c and r != (c + n // 2) % n]
+        cs = sorted(S)
+        floor = 4 * N + n + emin(n, cs)
+        vals = bval(n, [C.G(lifted(cs, L, n)) for L in range(2 ** (N - 1))])
+        assert None not in vals
+        ex = {L: v - floor for L, v in enumerate(vals)}
+        lev = sorted(set(ex.values()))
+        for e in lev:
+            V = [L for L in ex if ex[L] >= e]
+            assert 2 ** len(rref([a ^ V[0] for a in V])) == len(V), (cs, e)
+        dep += len(lev) > 1
+        steps |= {b - a for a, b in zip(lev, lev[1:])}
+        done += 1
+    assert steps and all(s % 8 == 0 and 8 <= s <= 48 for s in steps)
+    print(f"(4) census: 40 seven-point seeds at 64, {dep} lift-dependent, all flags affine, steps {sorted(steps)} [{time.time() - t:.0f} s]")
+    t = time.time()
+    named = {(1, 5, 17, 41, 49, 97, 101): (112, 136), (1, 5, 9, 33, 37, 49, 81): (112, 128), (1, 17, 21, 25, 29, 65, 81): (112, 120),
+             (1, 17, 21, 25, 61, 65, 81): (112, 136), (1, 5, 17, 33, 61, 65, 97): (96, 144), (1, 9, 17, 25, 33, 65, 97): (96, 104),
+             (1, 5, 9, 25, 29, 73, 89): (112, 136), (1, 5, 29, 69, 81, 93, 113): (120, 136), (1, 5, 9, 37, 53, 65, 73): (120, 136)}
+    for cs, lev in named.items():
+        F = Flag(128, list(cs))
+        assert tuple(r["e"] for r in F.rows) == lev and all(r["affine"] for r in F.rows), cs
+        assert F.rows[0]["m2"] - F.rows[0]["e"] >= 80, cs
+        assert bin(F.rows[1]["form"]).count("1") in (2, 4), cs
+    print(f"(4) level 128: nine named lift-dependent seeds, one step each (8..48), form an XOR of 2 or 4 bits, margin >= 80 "
+          f"[{time.time() - t:.0f} s]")
+
+
+def part5(F7):
+    t = time.time()
+    n = 64
+    C = F7.C
+    # [P] twist identity, checked exactly
+    for a, b in itertools.permutations(range(7), 2):
+        ka, kb = SEVEN[a], SEVEN[b]
+        ea, eb = C.add(C.mono(ka), C.mono(-ka)), C.add(C.mono(kb), C.mono(-kb))
+        lhs = C.sub(C.scal(-1, ea), eb)
+        rhs = C.scal(-1, C.add(C.sub(ea, eb), C.scal(2, eb)))
+        assert lhs == rhs
+        Eab = 2 ** v2((ka - kb) % (2 * n))
+        assert C.val(C.scal(2, eb)) - C.val(C.sub(ea, eb)) == n - Eab
+    g0 = F7.G[0]
+    idx = {c % n: i for i, c in enumerate(SEVEN)}
+
+    def d(classes):
+        h = sum(1 << idx[c] for c in classes)
+        return C.val(C.sub(F7.G[h], g0)) - F7.floor
+    assert [d([c]) for c in (1, 17, 33, 49)] == [48] * 4
+    assert d([1, 33]) == d([17, 49]) == 80
+    assert d([5]) == d([37]) == 104 and d([5, 37]) == 144
+    assert d([9]) == 128
+    print(f"(5) lift twist one turn minus the chord; pairing: single 48 / pair 80, (5,37): 104 / 144 [{time.time() - t:.0f} s]")
+
+
+def perm_sign(t):
+    s = 1
+    for i in range(len(t)):
+        for j in range(i + 1, len(t)):
+            if t[i] > t[j]:
+                s = -s
+    return s
+
+
+def part6():
+    t = time.time()
+    rng = random.Random(5)
+
+    def run(n, cs, lifts, nrel):
+        C = Cyc(n)
+        N = len(cs)
+        floor = 4 * N + n + emin(n, cs)
+        out = []
+        for L in lifts:
+            ks = lifted(cs, L, n)
+            w = [C.sub(C.mono(-2 * k), C.mono(2 * k)) for k in ks]
+            et = [C.add(C.mono(k), C.mono(-k)) for k in ks]
+            pG, pV = {}, {}
+            for S in itertools.combinations(range(N), 5):
+                tv = C.mono(0)
+                for i, j in itertools.combinations(S, 2):
+                    tv = C.mul(tv, C.sub(et[i], et[j]))
+                pV[S] = tv
+                tg = C.G([ks[i] for i in S])
+                for k in range(N):
+                    if k not in S:
+                        tg = C.mul(tg, w[k])
+                pG[S] = tg
+            rels = [(R, Q) for R in itertools.combinations(range(N), 3)
+                    for Q in itertools.combinations([x for x in range(N) if x not in R], 4)]
+            rels = rng.sample(rels, min(nrel, len(rels)))
+            defs = []
+            for p, exact in ((pV, True), (pG, False)):
+                tots, terms = [], []
+                for R, (i, j, k, l) in rels:
+                    def P(a, b):
+                        tt = R + (a, b)
+                        return C.scal(perm_sign(tt), p[tuple(sorted(tt))])
+                    ts = [C.mul(P(i, j), P(k, l)), C.scal(-1, C.mul(P(i, k), P(j, l))), C.mul(P(i, l), P(j, k))]
+                    tots.append(C.add(C.add(ts[0], ts[1]), ts[2]))
+                    terms += ts
+                if exact:
+                    assert not any(any(x) for x in tots)
+                else:
+                    tv = bval(n, terms)
+                    vv = bval(n, tots)
+                    defs = [v - min(tv[3 * q:3 * q + 3]) for q, v in enumerate(vv) if v is not None]
+            tot = [0] * n
+            for x in pG.values():
+                tot = C.add(tot, x)
+            g = C.G(ks)
+            out.append((C.val(g) - floor, min(defs), C.val(C.sub(g, tot)) - floor))
+        return out
+    r7 = run(64, SEVEN, [0, 9, 18], 25)
+    assert [x[0] for x in r7] == [112, 80, 104] and all(x[1] == 48 for x in r7) and all(x[2] == 128 for x in r7)
+    r11 = run(64, ELEVEN, [0, 97], 25)
+    assert [x[0] for x in r11] == [184, 48] and all(x[1] == 48 for x in r11) and all(x[2] == 112 for x in r11)
+    rg = run(64, [29, 37, 49, 61, 89, 109, 117], [0], 25)
+    assert rg[0][0] == 0 and rg[0][1] == 48
+    rd = run(128, [1, 17, 33, 97, 137, 193, 201], [0, 21], 25)
+    assert all(x[0] == 96 and x[1] == 96 for x in rd)
+    print(f"(6) Plucker defect rel 3n/4 (48 at 64, 96 at 128), lift-independent; N = 11 committee remainder rel 112 < 184 "
+          f"[{time.time() - t:.0f} s]")
+
+
+def part7():
+    t = time.time()
+    n = 64
+
+    def dil(cs, step):
+        N = len(cs)
+        C1, C2 = Cyc(n), Cyc(2 * n)
+        E1 = emin(n, cs)
+        dcs = [2 * c - 1 for c in cs]
+        E2 = emin(2 * n, dcs)
+        assert E2 == 2 * E1
+        sk = (C1.val(S1(C1, cs)) - 20 - E1, C2.val(S1(C2, dcs)) - 20 - E2)
+        pairs = set()
+        for L in range(0, 2 ** N, step):
+            k1 = lifted(cs, L, n)
+            e1 = C1.val(C1.G(k1)) - (4 * N + n + E1)
+            e2 = C2.val(C2.G([(2 * k - 1) % (4 * n) for k in k1])) - (4 * N + 2 * n + E2)
+            pairs.add((e1, e2))
+        return sk, pairs
+    sk, p7 = dil(SEVEN, 1)
+    assert sk == (44, 92) and p7 == {(48, 104), (80, 96), (96, 96), (104, 96), (112, 96)}
+    sk, p11 = dil(ELEVEN, 9)
+    assert sk == (44, 92) and all(e2 == (104 if e1 == 48 else 96) for e1, e2 in p11) and max(e1 for e1, _ in p11) >= 136
+    print(f"(7) block-spin step: flags collapse to excess {{96, 104}} at 128 (u in {{4, 12}}), skeleton 44 -> 92 [{time.time() - t:.0f} s]")
+
+
+def part8(F7, F11):
+    t = time.time()
+    out = []
+    for F in (F7, F11):
+        N, n = F.N, F.n
+        A = [list(F.G[L]) for L in range(2 ** N)]
+        h = 1
+        while h < 2 ** N:
+            for i in range(0, 2 ** N, 2 * h):
+                for j in range(i, i + h):
+                    a, b = A[j], A[j + h]
+                    A[j], A[j + h] = [x + y for x, y in zip(a, b)], [x - y for x, y in zip(a, b)]
+            h *= 2
+        assert all(x % 2 ** N == 0 for r in A for x in r)
+        W = [[x // 2 ** N for x in r] for r in A]
+        vals = bval(n, W)
+        assert all(vals[S] is None for S in range(2 ** N) if bin(S).count("1") % 2)
+        pair = min(vals[S] for S in range(2 ** N) if bin(S).count("1") == 2 and vals[S] is not None) - F.floor
+        out.append((vals[0] - F.floor, pair))
+    assert out == [(168, -48), (160, -24)]
+    print(f"(8) Walsh: odd |A| vanish; lift average rel 168 / 160, pair couplings rel -48 / -24 [{time.time() - t:.0f} s]")
+
+
+if __name__ == "__main__":
+    t0 = time.time()
+    F7, F11 = part1_2_3()
+    part4()
+    part5(F7)
+    part6()
+    part7()
+    part8(F7, F11)
+    print(f"all claims hold [{time.time() - t0:.0f} s].  The prize is not proved.")

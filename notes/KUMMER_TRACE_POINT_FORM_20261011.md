@@ -616,7 +616,7 @@ Neither is proved here. (S-univ) involves only universal objects and is the natu
 section 25), `experiments/o026qg_square_root_jets.py` (about 2 min; section 26), `experiments/o026qh_nine_point_fold.py` (about 3 min;
 section 27), `experiments/o026qi_dilation_every_odd_n.py` (about 4 min; sections 27.5e and 27.5g), `experiments/o026qj_two_tree_cap.py`
 (about 2 min; section 27.5f), `experiments/o026qk_even_ties.py` (about 50 s; section 27.5f), `experiments/o026ql_general_trie.py` (about 90 s;
-section 27.5f) and `experiments/o026qm_direction_twist.py` (about 120 s; sections 27.5g–27.5j) and `experiments/o026qn_bridge_excess.py` (about 40 s; section 27.8). The model is that of addenda 2–3: `x = 1 + π` over `F₂[[π]]`, `T = x + 1/x`, all
+section 27.5f) and `experiments/o026qm_direction_twist.py` (about 120 s; sections 27.5g–27.5j) and `experiments/o026qn_bridge_excess.py` (about 70 s; section 27.8) and `experiments/o026qo_lift_depth.py` (about 40 s; section 27.8). The model is that of addenda 2–3: `x = 1 + π` over `F₂[[π]]`, `T = x + 1/x`, all
 orders are `T`-orders, `y(j) = Box_{1+4j}`, `S = s_{4321}(y)`, skeleton `= ord S − e_min`, `W` = the largest 2- or 4-sum order (§16). New notation:
 `C_m = Box_{2m+1}` (with `C_{−1−m} = C_m`), `D_m = x^m + x^{−m}`, `S_m = D_m/T` (the sine), `parent(j) = j/2` for even `j` and `(−1−j)/2` for odd `j`,
 `φ(m) = x^m/(1 + x^m)`, and `θ = x·d/dx`. The results come from three lines of attack run in parallel on a scratch workbench: the generic order
@@ -3495,6 +3495,33 @@ stays inside the previous level. So `u` is a depth in a flag of `F₂` condition
    `F₂`-degree 4 and 10, equal to the numbers of flag steps. A Gauss sum would have constant modulus, not a staircase.
 6. `[P]` *Given the flag law, at most `N − 1` steps.* Lifting all points at once (`x ↦ −x`) fixes `G`, since `G` is even (framework §67). `[T]` The
    stabiliser of the excess has dimension 3 and 1 on the two named sets, and the number of steps is `N` minus that dimension.
+
+**The lift flag: window lemma, pair orientations, and what it cannot do `[P]` / `[T]` / `[X]` / `[C]`** (harness
+`experiments/o026qo_lift_depth.py`, about 40 s).
+- `[P]` *At most `N − 1` steps.* `G(L + 1) = G(L)` under the global flip, so every superlevel set is a union of `⟨1⟩`-cosets.
+- `[P]` *Window lemma.* Let `V` be an affine set of lifts on which every lift has excess `≥ e`. If all second differences of `G` over `V` are deeper
+  than `floor + e`, then digit `e` of `G` is an affine function on `V` (the residue field is `F₂`). So the next level is `V`, empty, or a hyperplane
+  of `V`. Each step's cost is then the depth of a first difference of `G` between lifts.
+- `[P]` *Lift twist.* Lifting point `a` turns `η_a − η_b` into `−(η_a − η_b)(1 + t_ab)`, and the twist has order `n − E_ab ≥ n/2`: one turn minus the
+  chord, the counterpart of the direction twist. A pair's linear twists cancel over `F₂` and its orientation bit survives, as in cherry pairing.
+  That is why every flag form is an XOR of 2 or 4 lift bits: a pair's orientation, or a quad's sign.
+- `[T]` *Named flags at 64.*
+  - The seven-point set: `48 → 80 → 96 → 104 → 112`, on the top quad's sign and then three pair orientations.
+  - The eleven-point set: a full flag of `N − 1 = 10` steps, `48 → … → 184`.
+  - On both, every level's second-difference depth exceeds the level by at least `n/2`. At 128, nine named lift-dependent seeds have one step each
+    (8–48 ticks), with margin `≥ 80`.
+- `[X]` *Plücker for `u`.* The Vandermonde minors satisfy the Plücker relations exactly, but the weighted committee terms do not. The defect is
+  lift-independent and sits at `3n/4`, and at `N = 11` the committee expansion's remainder (112) is shallower than the excess (184). So the
+  weights behave like a Slater state only up to `3n/4`, and `u` lives above that.
+- `[X]` *Exact block-spin recursion for `u`.* Under dilation the flag collapses: `u(2J) ∈ {4, 12}`. The deep flag is a birth-level transient, and
+  `v(G_dil) = 2v(G) − 4N` (framework §113) fails on these lifts.
+- *What the flag cannot do.* It turns "`G ≠ 0` on every lift" into "`G ≠ 0` on the deepest level `V_max`". When `V_max` has dimension 1 (`N = 11`), that
+  is the original statement again. `S₁` is the same on every lift, so it cannot see `V_max`.
+- `[C]` *Two statements would bound `u`.*
+  - (W): the second differences inside every level stay deeper than the level (margin `≥ n/2`);
+  - (S): each step costs at most `s`.
+
+  With both, `u ≤ 4 + (N − 1)·s`. Nonvanishing on `V_max` still needs its own argument.
 
 **What remains, in CORE2's terms.**
 - CORE2 (framework §§166, 178) needs `G ≠ 0` and a seed birth bound `B(n)` linear in `n`. The data give `B(64) = 184` and `B(128) ≥ 344`.
