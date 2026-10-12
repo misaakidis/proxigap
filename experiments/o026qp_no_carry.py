@@ -201,6 +201,24 @@ Claims added for (C_lin) (Kummer note section 27.9, continued).
           of sigma5 was found (sigma5 times e1^2, e2 or their sum fail), so (Tw-formal) is not an identity of the C2 kind.
  (38) [C] What remains for link (C): (F') above 3n/4, and (Tw-formal) ord(D sigma5) >= ord(sigma5) for the conjugate-root field D, plus
           the at most 8-tick Newton deficit of T' (absorbed on the census).  Below 3n/4 link (C) is proved ((T), claims 3 and 28).
+ (39) [P] The sl2 reading.  The fields 1, y, y^2 span sl2 (infinitesimal Moebius maps of the line); by claim (36) they kill sigma5, so
+          sigma5 is an sl2-invariant modulo 2 and D acts on it only modulo sl2.  In characteristic 0 the invariance holds up to carries:
+              D_0 sigma = 0,   D_1 sigma = 10 sigma,   D_2 sigma = 4 sum_B A_B e1(y_B)
+          (translation; Euler in degree 10; every point lies in four pairs of a committee).  Checked with exact rationals at random points.
+ (40) [P] The Schwarzian normalisation does not apply at the cluster.  y = c(xi + 1/xi) has dy/dxi = c (1 + xi)^2 / xi^2, and every point
+          has xi_k = x^(k/2) -> 1: the whole configuration sits at the branch point of xi -> y, so eta = 1/xi is not a power series in y
+          there (a square root in characteristic 0, inseparable in characteristic 2) and no Moebius 2-jet correction exists at the centre.
+          The natural coordinate is the pair product P_ab = xi_a xi_b = x^m, m = (k_a + k_b)/2 odd:  1/(x^m + 1) = (1 + mu_m)/(x + 1),
+          mu_m = (x + ... + x^(m-1))/(1 + ... + x^(m-1)), ord mu_m = 2^(v2(m-1)) - 1 = 2^(1 + v2(j_a + j_b)) - 1 (the sum tree again).
+          The ten copies of 1/(x + 1) cancel:  (x + 1) tau = sum_B a_B sum_{a<b in B} mu_ab.  So (Tw-formal) is equivalent to
+              ord( sum_B a_B sum_{a<b in B} mu_ab ) >= ord sigma5 + 1,
+          a committee sum weighted by the pair-sum tree.
+ (41) [T] Tightness: ord tau - ord sigma5 = (m2(T') - m2(phi sigma))/2 takes the values 0, 2, 6, 10, 14 on the 320 census configurations
+          and is 0 on 44 of them.  Equality occurs, so a proof has to be sharp; a bound of the form "deeper by about 3 times the cluster
+          radius" is false.
+ (42) [C] Residual: the sum-tree-weighted committee sum of (40) is at least one order deeper than sigma5 (Tw-formal), and (F') above 3n/4.
+          The characteristic-0 sl2 relations of (39) are relations in y; a Moebius change of y is not a substitution in X, so they give no
+          handle on the root clusters of P(X) that I could find.
 Runtime: about 70 s.  The prize is not proved.
 """
 import collections
@@ -1039,6 +1057,55 @@ def tau_claims(t0):
           f"[{time.time() - t0:.0f} s]")
 
 
+# ---- claims (39)-(42): the sl2 reading ----
+def sl2_claims(t0):
+    from fractions import Fraction
+    rnd = random.Random(39)
+    for N in (7, 9):
+        y = [Fraction(rnd.randrange(-50, 50)) for _ in range(N)]
+        A = {}
+        for B in itertools.combinations(range(N), 5):
+            a = Fraction(1)
+            for i, j in itertools.combinations(B, 2):
+                a *= y[i] - y[j]
+            A[B] = a
+        sig = sum(A.values())
+        dk = [Fraction(0)] * N
+        for B, a in A.items():
+            for k in B:
+                dk[k] += a * sum(1 / (y[k] - y[c]) for c in B if c != k)
+        D = lambda f: sum(f(k) * dk[k] for k in range(N))
+        assert D(lambda k: 1) == 0 and D(lambda k: y[k]) == 10 * sig
+        assert D(lambda k: y[k] ** 2) == 4 * sum(a * sum(y[i] for i in B) for B, a in A.items())
+    # (40) ord mu_m = 2^(v2(m-1)) - 1 over F_2 for m = (k_a + k_b)/2
+    def ord1(b):
+        o = 0
+        while b:
+            q, r = 0, b
+            # divide by (x + 1) over F_2
+            d = r
+            qq, rem = 0, d
+            while rem.bit_length() >= 2:
+                sh = rem.bit_length() - 2
+                qq |= 1 << sh
+                rem ^= 3 << sh
+            if rem:
+                return o
+            b, o = qq, o + 1
+        return o
+    for ks in ([1, 9, 17, 49, 69, 97, 101], [65, 5, 73, 13, 17, 85, 25, 37, 113, 117, 57]):
+        for a, b in itertools.combinations(ks, 2):
+            m = (a + b) // 2
+            num = ((1 << m) - 1) ^ 1  # x + x^2 + ... + x^(m-1)
+            den = (1 << m) - 1  # 1 + x + ... + x^(m-1)
+            assert ord1(den) == 0 and ord1(num) == 2 ** v2(m - 1) - 1
+            ja, jb = ((a % 64) - 1) // 4, ((b % 64) - 1) // 4
+            if ja + jb < 16 and (a + b) < 128:
+                assert ord1(num) == 2 ** (1 + v2(ja + jb)) - 1
+    print(f"(39)-(42) sl2: D_0 sigma = 0, D_1 sigma = 10 sigma, D_2 sigma = 4 sum A_B e1 exactly; pair-product weights mu with the sum-tree "
+          f"orders [{time.time() - t0:.0f} s]")
+
+
 if __name__ == "__main__":
     t0 = time.time()
 
@@ -1130,4 +1197,5 @@ if __name__ == "__main__":
     polygon_claims(t0)
     cluster_claims(t0)
     tau_claims(t0)
+    sl2_claims(t0)
     print("all claims pass.  The prize is not proved.")

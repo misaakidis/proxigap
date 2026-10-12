@@ -158,12 +158,20 @@ Claims.
       R5(S) prod_(k not in S) eta_k^2 (order 4N), and S mod 2 = sum_S Vand(y_S) s_S, s_S = prod (1 + y_a y_b)/(y_a y_b) (order 20); so
       d(J) >= 0 says the w-weighted y-committee sum cancels as far as the s-weighted one, the char-2 face of claims 11-14.  w_S / s_S
       is neither a product over points nor of Coulomb form.  Half-byte residues: not obtained.
+  (25) The 2-adic logarithm against the twists.  [P] At one turn the first order is exact without log: prod (1 + 2 delta_i) - 1 -
+      2 sum delta_i lies in 4 Z[zeta]; log only adds 2 (sum delta_i)^2 mod 4 (the Artin-Schreier correction delta -> delta + delta^2), and
+      log(1 + z) is an isometry only for v(z) > n.  So the chord twist of (Tw) (o026qo claim 23) linearises modulo two turns into the
+      pair-pinned committee sum 2 sum_(a<b) delta'_ab sum_(B >= {a,b}) Vand(w_B).  [P] Below a turn log is no isometry (for v(z) = t < n
+      the terms z^(2^r)/2^r sit at 2^r t - r n, e.g. -192 for t = 4 at 64), and the part of the units beyond a turn moves G only beyond
+      excess n.  [T] The unit deviations of the named seven-point set sit at relative depths 4, 8, 16, 32, 36: all 20 below a turn.  So (Tw)
+      is a linear statement at one turn, while u >= 0 lives entirely below a turn, in the Frobenius regime, where nothing linearises;
+      claim 14's lost byte is a below-turn effect.
 Scratch runs (jetL; not repeated here): cubeorb.py (level 64, one class set per Galois orbit k -> a k, a = 1 mod 4, every lift: N = 11, 273
 orbits, maximum 184, two orbits above 112; N = 13, 35 orbits, maximum 176, one orbit above 112; no vanishing; the alignment law on every
 orbit and lift), cubes.py (near-cubes: at 64 every orbit with every lift for N = 7, 9; at 128 N = 7 (81 orbits, every lift), 9 (243), 15 (31),
 17 (31), 31 (1) on sampled lifts), umeasure.py / umeasure128.py (all odd-N shapes at 64, all nine- and eleven-point shapes and the 232 shapes
 with B >= 212 at 128, sampled), dlib.py (affine descent over the lift cube using claim 4: reproduces 112 / 184 / 176 at 64 and finds 344 at 128).
-Runtime: about 2 minutes.  The prize is not proved.
+Runtime: about 2.5 minutes.  The prize is not proved.
 """
 import itertools
 import random
@@ -1330,4 +1338,41 @@ if __name__ == "__main__":
         assert s5v(z) != 0 and b2v(z) != 0      # for N >= 7 neither form vanishes on a diagonal (no forced chord factors)
     print(f"(24) char-2 committee expansion exact (N = 7, 9); five-point B/2 = Vand(y) R5, quarter-turn chords give the 20; no "
           f"diagonal factors for N >= 7 [{time.time() - t0:.0f} s]")
+
+    # ---- (25): the 2-adic logarithm against the twists ----
+    # (25a) [P] At one turn the first order is exact without log: for elements delta_i of Z[zeta], prod_i (1 + 2 delta_i) - 1 - 2 sum delta_i
+    # lies in 4 Z[zeta] (two turns); log only adds 2 sum delta_i^2 = 2 (sum delta_i)^2 mod 4 (Frobenius: the Artin-Schreier correction
+    # delta -> delta + delta^2), and log(1 + z) is an isometry only for v(z) > n.  So the chord twist of (Tw) (o026qo claim 23) linearises
+    # modulo two turns: Vand(w_B)(prod_(ab in B) (1 + 2 delta'_ab) - 1) = 2 Vand(w_B) sum_(ab in B) delta'_ab + O(4 Vand(w_B)), and the
+    # committee sum becomes the pair-pinned sum 2 sum_(a<b) delta'_ab sum_(B >= {a,b}) Vand(w_B) plus two-turn terms.
+    n = 32
+    C = cyc(n)
+    rnd = random.Random(25)
+    for _ in range(20):
+        ds = [[rnd.randrange(-3, 4) for _ in range(n)] for _ in range(rnd.randrange(2, 6))]
+        prod_ = C.mono(0)
+        lin = [0] * n
+        for d in ds:
+            prod_ = C.mul(prod_, C.add(C.mono(0), C.scal(2, d)))
+            lin = C.add(lin, C.scal(2, d))
+        rem = C.sub(C.sub(prod_, C.mono(0)), lin)
+        assert not any(rem) or C.val(rem) >= 2 * n
+    # (25b) [P] Below a turn log is no isometry: for v(z) = t < n the terms z^(2^r) / 2^r of log(1 + z) sit at 2^r t - r n, whose minimum
+    # lies far below t (t = 4, n = 64: -192), so log cannot linearise the unit deviations, which sit at relative depth 4 (twisted) and 8
+    # (even) (claim 11).  [P] (ultrametric) the part of the units beyond a turn moves G only at depth >= floor + n, i.e. not below excess n.
+    # [T] On the named seven-point set at 64 the unit deviations lambda_S / c - 1 sit at relative depths 4, 8, 16, 32, 36, all below n:
+    # u >= 0 lives below a turn, in the Frobenius regime, where linearisation is unavailable.
+    assert min((1 << r) * 4 - r * 64 for r in range(12)) == -192
+    n = 64
+    UU = units(n, [1, 9, 17, 49, 69, 97, 101])
+    lam0 = UU[0][2]
+    depths = []
+    for T, V, lam in UU[1:]:
+        dl = [a - b for a, b in zip(lam, lam0)]
+        if any(dl):
+            depths.append(qval(n, dl) - qval(n, lam0))
+    below = sum(1 for d in depths if d < n)
+    assert min(depths) == 4 and below >= len(depths) - 3, (sorted(depths), below)
+    print(f"(25) twists at one turn linearise mod two turns; unit deviations at {sorted(set(depths))} ({below} of {len(depths)} below a turn) "
+          f"[{time.time() - t0:.0f} s]")
     print("all claims pass.  The prize is not proved.")

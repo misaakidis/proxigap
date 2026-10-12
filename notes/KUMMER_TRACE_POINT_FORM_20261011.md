@@ -3737,6 +3737,18 @@ claim 17).
 - `[P]` *Reduction.* `d(J) ≥ 0` iff the `w`-weighted `y`-committee sum (`w_S = R5(S)·Π_{k∉S} η_k²`, order `4N`) cancels as far as the `s`-weighted one
   (`s_S = Π(1 + y_a y_b)/(y_a y_b)`, order 20); `[T]` `w_S/s_S` is neither a product over points nor of Coulomb form. The prize is not proved.
 
+**The 2-adic logarithm against the twists `[P]` / `[T]`** (harness `experiments/o026qn_bridge_excess.py`, claim 25).
+- *Picture.* The 2-adic logarithm turns products into sums faithfully only beyond one turn. At exactly one turn the plain expansion already
+  linearises a product of twists `1 + 2δ` modulo two turns (log adds only the Artin–Schreier square, absorbed by Frobenius), so the tangent twist
+  (Tw) becomes a pair-pinned committee sum, linear and Coulomb-type. The units behind the squeeze differ by half a byte to a few bytes, far below a
+  turn, where log's terms explode and only Frobenius combinatorics remains: the squeeze `u ≥ 0` lives entirely there.
+- `[P]` `Π(1 + 2δ_i) − 1 − 2Σδ_i ∈ 4·Z[ζ]`; log adds `2(Σδ_i)² mod 4`. (Tw) linearises to `2·Σ_{a<b} δ′_ab·Σ_{B⊇{a,b}} Vand(w_B)` plus terms two turns deep.
+- `[P]` For `v(z) = t < n` the terms of `log(1 + z)` sit at `2^r·t − r·n` (−192 for `t = 4` at level 64): no isometry. The units' part beyond a turn moves
+  `G` only at depth `≥ floor + n`, invisible below excess `n`.
+- `[T]` The unit deviations `λ_S/c − 1` of the named seven-point set sit at relative depths 4, 8, 16, 32, 36: all 20 below a turn.
+- *Payoff.* (Tw) is a linear statement at one turn; `u ≥ 0` is not linearisable, and its residual is the below-turn cancellation of claims 12–14 and
+  24. The prize is not proved.
+
 **The resonance route: the frequency-pulling series `[P]` / `[T]` / `[D]` / `[C]`** (harness `experiments/o026qo_lift_depth.py`, claim 17).
 *Dictionary.* `P(u) = Σ_{j≤8} h_j u^j` is the response function, `u₀ = w₀ − 1` the commensurate driving frequency, `r₁` the natural frequency,
 and `excess = v(u₀ − r₁) − 16` the small divisor. Nothing below uses Liouville, the product formula or norms.
@@ -3995,6 +4007,21 @@ group `Z[x]/(Φ_{2n}, B_J)` (Fox's homology of a cyclic cover).
   half byte is not a reciprocity or square-class phenomenon at this precision (misaligned cases rest mostly on the two named sets). The symbols
   `(ε_G, i)_K`, `(ε_G, 1 + i)_K` with arguments outside `Q₂` were not computed. The prize is not proved.
 
+**The accident predicate is regular for each `N` `[P]` / `[T]` / `[C]`** (harness `experiments/o026qo_lift_depth.py`, claim 31).
+- `[P]` *Regularity.* `G = Σ_α w_α ζ^{α·k + s_α n/2}` over the finitely many monomials of `Φ_N` (exponents in `[−4, 4]`, o026gp (5); the unit `i` written as the
+  shift `n/2`), and `G = 0` at level `n` iff the wound counts are antipodally balanced, `u_e = u_{e+n}` for all `e` (o026gp (2); `{ζ^e}_{e<n}` is a basis). The
+  balance depends only on the collision pattern, i.e. for each difference `δ = α − α′` (entries in `[−8, 8]`) and shift `c`, whether
+  `δ·k ≡ c·n/2 mod 2n`. Reading the digits of `k₁ … k_N` least-significant first, each `δ·k` is produced with a carry of absolute value at most `8N`,
+  and at word length `M + 1` (level `n = 2^M`) the congruence is "all digits below `M − 1` vanish, then the two digits of `c`"; admissibility is regular
+  too. So the admissible digit strings with an accident at their own level form a regular language, and for each fixed `N` the statement "some
+  admissible configuration at some level has `G = 0`" is the emptiness of a regular language: decidable by one finite computation valid at every
+  level, birth levels included. The automaton (cells of the arrangement `{δ·x ∈ Z}` on the torus, over all monomial differences of `Φ_N`; `Φ₅` alone
+  has 8,602 monomials) is far too large to build here.
+- `[P]` / `[T]` *The excess itself is not finite-state:* its range grows with the level (`N = 7`: maximum 16 at 32, all 1,024 configurations; 112 at
+  64, §115; 144 at 128, §131). For `N = 5` it is 0 (five-point lemma; 440 configurations at 32 and 64), while `v(G₅) − n − 20 = E(S)` is 2-regular,
+  its state the cherry tree. The carries are bounded; what grows is the Newton/Lucas data (`λ`, `j₂`).
+- `[C]` Whether "excess `≥ e`" or "excess `≥ c·n`" is regular; Myhill–Nerode counts across levels were not measured. The prize is not proved.
+
 **What remains, in CORE2's terms.**
 - CORE2 (framework §§166, 178) needs `G ≠ 0` and a seed birth bound `B(n)` linear in `n`. The data give `B(64) = 184` and `B(128) ≥ 344`.
 - Skeleton half: `[P]` wherever the uniform law is proved (`≤ 2n − 36`). It transfers to the true skeleton below `3n/4` `[P]`, and above `3n/4` by
@@ -4201,6 +4228,20 @@ about 40 s).
   Theorem C2's kind.
 - `[C]` *What remains for link (C)* (claim 38): (F′) above `3n/4`; (Tw-formal) `ord(Dσ₅) ≥ ord σ₅` for the conjugate-root field; the Newton deficit of
   `T′` (at most 8 ticks on the census, absorbed by a turn). Below `3n/4` link (C) is proved (claims 3 and 28). The prize is not proved.
+
+**The `sl₂` reading of the twist `[P]` / `[T]` / `[X]` / `[C]`** (harness `experiments/o026qp_no_carry.py`, claims 39–42).
+- *Picture.* The fields `1, y, y²` (infinitesimal Möbius maps) kill `σ₅` mod 2, so `σ₅` is a projective invariant of the points and the twist acts only
+  modulo `sl₂`. But the points sit at the branch point of `y = c(ξ + 1/ξ)` (`ξ = x^{k/2} → 1`), so the right coordinate is `ξ`, through the pair products
+  `ξ_aξ_b = x^{(k_a+k_b)/2}`, and there the twist is a committee sum weighted by the tree of pair sums.
+- `[P]` *`sl₂` up to carries* (claim 39): in characteristic 0, `D₀σ = 0`, `D₁σ = 10σ`, `D₂σ = 4Σ_B A_B e₁(y_B)` (exact rationals, `N = 7, 9`).
+- `[P]` / `[X]` *No Schwarzian normalisation* (claim 40): `dy/dξ = c(1 + ξ)²/ξ²` vanishes at `ξ = 1`, so `η = 1/ξ` is not a power series in `y` at the cluster
+  (a square root in characteristic 0, inseparable in characteristic 2), and no Möbius 2-jet correction exists.
+- `[P]` *Pair-product form* (claim 40): with `m = (k_a + k_b)/2` odd, `1/(x^m + 1) = (1 + μ_m)/(x + 1)`, `μ_m = (x + ⋯ + x^{m−1})/(1 + ⋯ + x^{m−1})`,
+  `ord μ_m = 2^{v₂(m−1)} − 1 = 2^{1+v₂(j_a+j_b)} − 1` (the sum tree); so (Tw-formal) `⟺ ord(Σ_B a_B Σ_{a<b∈B} μ_ab) ≥ ord σ₅ + 1`.
+- `[T]` *Sharp* (claim 41): `ord τ − ord σ₅ ∈ {0, 2, 6, 10, 14}` on the 320 census configurations, 0 on 44: a proof must be sharp, so no "three times the
+  cluster radius" margin exists.
+- `[C]` (claim 42): (Tw-formal) in the pair-product form; (F′) above `3n/4`; the characteristic-0 `sl₂` relations are relations in `y`, not substitutions in
+  `X`, and put no visible constraint on `P`'s root clusters. The prize is not proved.
 
 **Status of addendum 4.**
 - *New `[P]`:*

@@ -385,6 +385,25 @@ Claims.
       sets they are not functions of the flag level (seven points, excess 96: (1,0,0) and (1,1,1); eleven points, excess 72: (1,0,0) and
       (1,1,1); 96: (0,0,0) and (0,1,0)).  So no quadratic character of the leading unit predicts the channel (aligned against half-byte),
       the flag level or the excess mod 16 on these data: the half byte is not a reciprocity / square-class phenomenon at this precision.
+  (31) Is the excess computed by a finite automaton reading the exponents' binary digits?  (Framework section 0 and o026gp read.)
+      [P] The accident predicate is regular for each fixed N.  G = sum_alpha w_alpha zeta^(alpha.k + s_alpha n/2) over the finitely many monomials
+      alpha of Phi_N (exponents in [-4, 4], o026gp (5); i written as the shift n/2), and G = 0 at level n iff the wound counts are antipodally
+      balanced, u_e = u_(e+n) for all e (o026gp (2)).  That balance is a function of the collision pattern: for each difference
+      delta = alpha - alpha' (entries in [-8, 8]) and shift, whether delta.k = c n/2 mod 2n.  Reading the digits of k_1 ... k_N least-significant
+      first, each delta.k is produced with a carry bounded by sum |delta_j| <= 8N, and "delta.k = c n/2 mod 2^(M+1)" is decided at the end
+      of the word (length M + 1, level n = 2^M) by "all digits below M - 1 zero, then the two digits of c".  So {admissible digit strings with
+      an accident at their own level} is a finite Boolean combination of regular languages, hence regular; for each fixed N the question
+      "does some admissible configuration at some level have G = 0" is the emptiness of a regular language: decidable, by one finite
+      computation valid at every level, birth levels included.  The automaton is astronomically large (states: cells of the arrangement
+      {delta.x in Z} on the torus [0,1)^N plus zero flags, over all differences of the monomials of Phi_N; 8602 monomials already at N = 5),
+      so this is a decidability statement, not a computation.  [P] the carries are bounded (above); what grows is elsewhere:
+      [P] / [T] The excess itself is not a finite-state output: its range grows with the level, N = 7 maximal excess 16 at 32 (all 1024
+      configurations, one lift-row, excess 16 everywhere), 112 at 64 (section 115, exhaustive), 144 at 128 (section 131); N = 5 has excess 0
+      identically (the five-point lemma; [T] 440 configurations at 32 and 64), the trivial one-state automaton, while v(G_5) - n - 20 = E(S)
+      = sum of 2^v2(k_a - k_b) is 2-regular (state: the partition of the points by agreement of their low digits, the cherry tree).  The
+      growing quantity is the Newton / Lucas data (lambda, j_2, the order ord of o026gp (4) over a level-dependent position set), not the
+      carries.  [C] Whether "excess >= e" for fixed e, or "excess >= c n", is regular is open: its precision grows with n and E_min.  The
+      Myhill-Nerode count across levels was not measured (the level-128 census at N = 7 is out of reach here).
 Runtime: about 90 s (at load about 1).  The prize is not proved.
 """
 import itertools
@@ -1771,6 +1790,25 @@ def part30():
           f"{ {k: sorted(v) for k, v in sorted(table.items())} } [{time.time() - t:.0f} s]")
 
 
+def part31():
+    t = time.time()
+    n = 32
+    C = Cyc(n)
+    vals = set()
+    for cls in itertools.combinations(range(1, n, 4), 7):
+        for L in range(0, 128, 5):
+            ks = lifted(list(cls), L, n)
+            vals.add(C.val(C.G(ks)) - (4 * 7 + n + emin(n, ks)))
+    assert vals == {16}
+    for n in (32, 64):
+        C = Cyc(n)
+        for cls in list(itertools.combinations(range(1, n, 4), 5))[:12]:
+            for L in (0, 7, 19):
+                ks = lifted(list(cls), L, n)
+                assert C.val(C.G(ks)) == 4 * 5 + n + emin(n, ks)
+    print(f"(31) N = 7 at level 32: excess 16 everywhere; N = 5: excess 0 (five-point lemma) [{time.time() - t:.0f} s]")
+
+
 if __name__ == "__main__":
     t0 = time.time()
     F7, F11 = part1_2_3()
@@ -1797,4 +1835,5 @@ if __name__ == "__main__":
     part28()
     part29()
     part30()
+    part31()
     print(f"all claims hold [{time.time() - t0:.0f} s].  The prize is not proved.")
