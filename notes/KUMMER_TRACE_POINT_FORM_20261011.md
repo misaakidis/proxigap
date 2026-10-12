@@ -1923,6 +1923,46 @@ and the max-`κ` cherries are exactly the `2^{m−1}` cherries along `δ_m`.
 `[T]` 103 cubes for the direction orders and pairwise cross terms, 40 four-cubes for three-direction cross terms, and 115 cubes for the
 screening.
 
+**Theorem 27.13 (tied subsets of a cube, every `N`) `[P]`.**
+
+*Setting.*
+- The cherry bases span an affine cube with digits `d₁ < … < d_{m−1}`.
+- The tied cherries sit at the positions of a subset `B` of the cube.
+- Every other base carries a demoted cherry, whose partner sits shallower, so that no `κ` changes.
+- Every other point lies outside the cube's ball.
+
+*Conclusion.* The tie value is a **weighted code weight**:
+
+> `g_B = min{ Σ_{i∈J} f_i : J ⊆ directions, #{ε ∈ B : ε ⊇ J} odd }`,
+
+- with `f_i` the direction orders of Theorem 27.12;
+- the minimum is attained once;
+- `g_B ≤ w(U) − 1`;
+- `g_B = 0` whenever `|B|` is odd.
+
+*Proof.*
+1. *Regularise.* Restore the demoted partners. The jet function is then that of the full cube, up to a factor of order `≥ 2^{d_{m−1}+1}`.
+2. *Expand in Möbius coefficients.* The sum over `B` is `Σ_J ρ^J·#{ε ∈ B : ε ⊇ J}`, with `ρ_i` the one-step ratios of orders `f_i`. Distinct
+   submasks give distinct values of `Σ f_i`, and the cross terms stay above by the cross-term bound of Theorem 27.12.
+3. *Code weight.* `U = B ⊕ {0, 2^s}`, so `w(U) = w_B + 2^s` by sumset additivity. ∎
+
+*In tree terms.*
+- An odd/odd split pays its cascade at its own level.
+- An even/even split pays nothing at its own level and passes the cost to its children.
+- Twin children add their costs.
+
+Twisted cubes (the same tree shape with independent steps on each branch) obey the same law: a twist moves a corner's cross-ratio only at
+an order above the product. This is a sketch. Checks: 80 subsets of cubes and 110 twisted cubes, at `N = 9`–`11` and `17`–`18`.
+
+**The double count at seventeen points, in digits `[D]`.**
+- Along the top-cherry chain of `{0, 2, …, 30} ∪ {1}`, every level's tie is a subcube of one base cube. The level tie values are
+  `15, 12, 11, 8, 7, 4`, summing to 57, which pays the digits 8, 4 and 2 three or four times each.
+- The true excess, `24 = 16 + 8`, pays the digits `{3, 4}` once each.
+- Condensation is inclusion–exclusion on excesses: `E_k(J) = E_{k−1}(J) + E_{k−1}(J∖u) − E_{k−2}(J∖u)` when the product term wins.
+- When consecutive levels share digits, the product term pays a shared digit in both factors. The near-square term pays it once, so it
+  wins, and the excess becomes the code weight of a single even set.
+- This is the mechanism behind `W_even`. A cancellation lemma making it exact would prove the uniform law for `σ₅`.
+
 ### 27.5f The uniform law: one crossing digit per binary choice `[P]` / `[T]` / `[C]`
 
 **Picture.** A committee slot that can hold any one of `2^j` equivalent cherries sits in a perfect binary tree of cherries, with levels
@@ -2029,6 +2069,7 @@ pattern. What it still needs:
 - the code-level bound `g ≤ e_C + W − 1` at nine points (Theorem 27.9) and the Klein product digit rule;
 - the characteristic-2 circle `x^{−m} = C_m + θD_m`, the node form, the mean value and variation lemmas, and the pair-tie theorem (§27.5c);
 - the Klein cross-ratio bound and the tensor-tie law (§27.5d);
+- tied subsets of a cube: the tie value is a weighted code weight (Theorem 27.13);
 - **the dilation theorem for five and seven points (Theorem 27.10)**: one fold doubles the skeleton, plus one when the sine half decides.
 
 New `[X]`: the cherry-floor law with `W − 1` fails at seventeen points (§27.5d), and seventeen is the first size where it fails `[T]`.
