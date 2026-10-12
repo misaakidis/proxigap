@@ -70,9 +70,13 @@ Claims (each asserted below).
        then L is even and theta = 0.
   (11d) [T] (Gamma), and (Gamma-par): ord Gamma_k(K) is even for |K| odd.  Asserted with R(k), k <= 4, on the named sets of (8), the
        sets of (10) and random sets.
+       [X] (Gamma-par) is false in general: K = {-18,-15,-9,-5,3,5,6,10,13}, k = 1 has ord Gamma_1 = -27 (odd), L = -31, theta = 1/2
+       (o026qm claim 12b).  It holds on this claim's samples only, and no reduction uses it.
   (11e) [T] Zero picture (Z).  S_K(rho) = sum_(|B|=m) prod_(a<b in B) (x^a + x^b)(1 + rho x^-(a+b)); each committee's zeros x^(a+b) sit at
        ord(1 + rho) = 2^v2(a+b) >= 1.  The sum keeps every zero at ord(1 + rho) >= 1, except that for an odd sine-led set exactly one
        Galois pair escapes, to rho ~ pi^(+-2^j) with j >= 1; then theta = 1/2 and ord Gamma_k(K) - L = 1 + 2^j.  Asserted on five sets.
+       [X] The power-of-2 form is false in general: the escaped order h can be 0, 2, 3, 8, 10 or 14 (19 sets), always with
+       ord Gamma_k(K) - L = 1 + h (o026qm claim 12); the five sets here happen to have h = 2^j.
 Runtime: about four minutes (claim 11: about 50 s).  The prize is not proved.
 """
 import itertools

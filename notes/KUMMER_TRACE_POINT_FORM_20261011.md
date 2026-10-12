@@ -2526,8 +2526,12 @@ is Frobenius plus one sine bit.
   form is `Σ_B Π_{a<b∈B}(x^a + x^b)(1 + ρx^{−(a+b)})`, and each committee's zeros `x^{a+b}` sit at `ord(1 + ρ) = 2^{v₂(a+b)}`.
 - `[C]` **(Γ).** `ord G_k(K) = ord Γ_k(K)`, except when `|K|` is odd and `L = ord G_k(K)` is odd; then `ord Γ_k(K) ≥ L + 1`. Also **(Γ-par)**:
   `ord Γ_k(K)` is even whenever `|K|` is odd.
+  - `[X]` (Γ-par) is false: `K = {−18,−15,−9,−5,3,5,6,10,13}` with `k = 1` has `ord Γ₁ = −27`, which is odd, while `L = −31` and `θ = 1/2`.
+    Two more counterexamples, at `N = 13` and `N = 15`, have `ord Γ − L = 4`. No reduction used (Γ-par).
 - `[C]` **(Z), zero picture.** Every zero of `S_K` has `ord(1 + ρ) ≥ 1`, except for an odd sine-led set, where exactly one Galois pair
   escapes to `ρ ~ π^{±2^j}` with `j ≥ 1`.
+  - `[X]` The power-of-2 form is false: the escaped order `h` can be 0, 2, 3, 8, 10 or 14 (19 sets), always with `ord Γ − L = 1 + h`. The four sets
+    first checked happened to have `h = 2^j`.
 
 **Proofs.**
 - *Coordinates.* `t = π/q` with `q = √x = 1 + π^{1/2}`, so `u = q/π`. Also `√u = r/π^{1/2}` with `r = √q`, and `C_j = (x^{j+1} + x^{−j})/π`.
@@ -2585,6 +2589,56 @@ about 30 s).
 directions in one minimal word. Also open: (Γ) outside those models (several lone points, general tries, split committees), even `N` beyond
 the direction level, the escaped Galois pair, and (Γ-par).
 
+**The geometric side is Lucas, and `σ₅` dilates with one lone point `[P]` / `[T]` / `[X]`** (harness `experiments/o026qm_direction_twist.py`,
+claim 12).
+
+*Picture.*
+- Mod 2 a Vandermonde is a permanent. So the geometric minor is a 0/1 polynomial in `x`, and its order at `x = 1` is a Lucas code weight, for
+  every `K`.
+- In the geometric configuration a class set of cherries is exactly three Lucas sums of its positions, with multipliers 1, 2 and 3. At the
+  odd-led top the `ζ^w` and `ζ^{w+1}` terms cancel, which is the midpoint cancellation made exact. The Box order then sits exactly one below the
+  geometric one: `2^{t+1} − 1` against at least `2^{t+1}`.
+- The family formula doubles everything except the odd-led digit, which becomes `2(2^{m+2} − 1) + 1`. So `value(2F) = 2·value(F) + u(F)`, where
+  `u(F)` is the number of odd-led sides.
+- A least family never has two odd-led sides, so `u ∈ {0, 1}`, and `u` is the parity of the value. **That is the sine bit, and it gives the
+  dilation law directly.**
+
+*Statements.*
+1. `[P]` *Lucas formula.* `ord_π Γ_k(K) = w(E) − e(K)` for every `K`.
+   - `E` is the multiset `{Σ_{i<m} i·g(i) : g : [0, m) ↪ K}`, taken mod 2.
+   - `w(E) = min{n : #{e ∈ E : n ⊆ e} odd}`, where `⊆` is binary submask.
+   - For an arithmetic progression `K = c + d·[0, N)` the hook-content formula gives
+     `ord Γ_k = 2^{v₂d}·[Σ_{(i,j)∈δ_m} 2^{v₂(N+j−i)} − C(m,2) − Σ_{a<b<N} 2^{v₂(b−a)}]`. Every staircase hook is odd, and only progressions give
+     a product formula.
+2. `[P]` *Geometric subset sums.* For a class set with top split `t`, x-depth `m` and code weight `w` of `pos/2^t`:
+   - geometric = Box if `t > m + 1`, or if `t = m + 1` and `w` is even;
+   - geometric `≥` Box + 1 if `t = m + 1` and `w` is odd, which is exactly when Box uses the odd-led direction. Equality holds iff
+     `C(o,2) + (w−1)/2 + c_{w+1}` is odd.
+3. `[P]` *Double odd-led lemma.* A family with odd-led directions on both sides satisfies `2F = cap_far + cap_near + 2^{κ+3} − 4`, so it is
+   never least.
+4. `[P]` *Doubling.* `value(2F) = 2·value(F) + u(F)`, hence `m*(2K) = 2m*(K) + u(F*)`.
+5. **Theorem 27.17 (`σ₅` dilates with one lone point) `[P]`, under (H1)–(H2).** Let `N` be odd and let `K` consist of one lone point and
+   `(N − 1)/2` cherries in any trie (Theorem 27.16's model). Assume:
+   - (H1) the least family value `m*` is attained an odd number of times;
+   - (H2) committees that split a cherry lie above the least family, in both `K` and `2K`. This is `[P]` for perfect trees, and for a general
+     trie except one case of the digit lemma (§27.5f).
+
+   Then `skeleton(2K) = 2·skeleton(K) + (skeleton(K) mod 2)`, and the sine bit is `u(F*)`. The proof uses neither (Γ) nor clean pairs:
+   - Theorem 27.16's exact order holds at `K`.
+   - The least families double with the same odd count, so the exact order holds at `2K` as well.
+   - `u* ≤ 1` by statement 3, and `m* ≡ u* (mod 2)`, because every other contribution is even.
+6. `[T]` *(Γ) in the one-lone-point model.* Geometric equals Box iff the least family uses no odd-led direction; otherwise geometric `>` Box and
+   `L` is odd. It held on 14 of 14 sets each way. The geometric family formula held on 3,233 + 450 families, and the geometric split part lay
+   above `m*` on 420 of 420.
+
+*Checks `[T]`.* The doubling law held on 10 of 10 series sets in the harness and 78 of 78 in scratch; the family formula doubled on 3,683 of
+3,683.
+
+*Gaps.*
+- Theorem 27.17 needs (H1) and (H2). (H2) is open only in the single-cherry case of the digit lemma.
+- Several lone points and demoted cherries are open.
+- The even-tie case rests on the round structure, which is `[T]`.
+
 ### 27.6 What remains for `N ≥ 9`
 
 The recursion is now: **facet law (jets) → condensation → excess adds → floors as iterated cherry deletions.** Since independent ties add
@@ -2606,7 +2660,9 @@ pattern. What it still needs:
 6. **The dilation law for `σ₅` at `N ≥ 9`.** `[T]` It holds on 168 sets with `N = 9, 11, 13` and has no counterexample. The facet case is
    Theorem 27.11. By the square law, the parity rule R(k) and the bit-0 lemma (§27.5e), it reduces to a single input, a clean
    condensation pair at every level (Theorem 27.15).
-   In the Artin–Schreier coordinate (§27.5g) it reduces instead to (Γ): the minor has the order of the geometric Schur minor
+   With one lone point it is proved, given an odd minimum and split committees above it (Theorem 27.17, §27.5g); the proof uses
+   `value(2F) = 2·value(F) + u(F)`. In general,
+   in the Artin–Schreier coordinate (§27.5g) it reduces instead to (Γ): the minor has the order of the geometric Schur minor
    `s_{δ_m}(x^K)/V(x^K)`, except for odd sine-led sets. This needs no clean pairs. The direction twist proves (Γ) one direction at a time,
    and in the code-weight models given two inputs.
 
@@ -2674,4 +2730,7 @@ The nine-point upper half, uniformity in `N`, lemma (U) and the carries are open
   `ε = π^{−1/2}, π^{−1/4}, …`, and at `ε = 0` sits the geometric Schur minor `s_{δ_m}(x^K)/V(x^K)`, which folds by Frobenius. The direction
   twist lemma shows the odd-led extra `2^{t+1} − 1` is the paired twist `ηη′`, present exactly when `N` is odd (harness
   `experiments/o026qm_direction_twist.py`).
+- *New `[P]` (§27.5g):* a Lucas formula for the geometric minor at every `K`, and Theorem 27.17: with one lone point, `σ₅` dilates whenever the
+  least family is attained an odd number of times and split committees lie above it, because `value(2F) = 2·value(F) + u(F)`. *New `[X]`:*
+  (Γ-par), and the power-of-2 form of the escaped zero pair.
 - **The prize is not proved.**
