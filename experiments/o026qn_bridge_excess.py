@@ -354,6 +354,14 @@ Claims.
       of the top piece; U3(H10) = U5(H12), U4(H10) = U6(H12); every other term has margin >= 6 on 12 sets (full ideal membership not
       computed).  [C] ord U_(2k+1)(top) >= ord sigma5 + 2^floor(log2(2k+1)) - 2 for all k, odd N; only U5 is tight.  Scratch (twins35):
       stress.py (logs stress2.log, stress3.log), rminors.py, topfam.py, shiftrel.py, lower9.py.
+  (42) The raised minor over sigma5 is a mean of the Prony derivative.  [P] With f = T^3 + e2 T + P3 (e2 = P5/P3) and rho = f(w) (o026qr
+      claim 12), sum rho^2 = (sum rho)^2 = 0 and rho^3 = w rho^2 f'(w) + P3 rho^2, so U5/sigma5 = sum w rho^2 f'(w) / sum w rho^2 with f'(T) =
+      T^2 + e2 = (T + s)^2: the mean of a squared distance under the signed measure w rho^2; equivalently U5/sigma5 = <w^2>_(w rho^2) +
+      <w^2>_(w^3), two mean-square positions (polynomial form: sum g^3 = sum w g^2 (P3 w^2 + P5), g = P3 f).  [T] Both means have order
+      >= 2 pi-ticks on 300 sets, so R2 at N = 7 follows from ord P5 >= ord P3 + 2 and ord sum w^3 rho^2 >= ord sum w rho^2 + 2; at the tight
+      sets (orbit, named, tie) the w rho^2 mean sits at exactly 2 and e2 at 4; equal means cancel (gaps 8, 16).  [T] 56 of 59 tight sets
+      (1500 random) have residual levels 4 + 2 + 1 with the shallowest four on a 2-adic parallelogram (orbit: {0,4,8,12} + {1,9} + {2});
+      the shape also occurs with larger gaps.  Scratch (twins35): resid.py, orbitres.py, eqshape.py.
 Scratch runs (jetL; not repeated here): cubeorb.py (level 64, one class set per Galois orbit k -> a k, a = 1 mod 4, every lift: N = 11, 273
 orbits, maximum 184, two orbits above 112; N = 13, 35 orbits, maximum 176, one orbit above 112; no vanishing; the alignment law on every
 orbit and lift), cubes.py (near-cubes: at 64 every orbit with every lift for N = 7, 9; at 128 N = 7 (81 orbits, every lift), 9 (243), 15 (31),
@@ -362,7 +370,7 @@ with B >= 212 at 128, sampled), dlib.py (affine descent over the lift cube using
 Claim 29 scratch (twins35): census29.py / cen2.py (230 random seven-point sets: least family unique except 3 two-way ties; every
 size-2 least family and every tie a cherry swap), odd29.py (14 odd-weight sets), tie29.py (8 two-way ties), swaplaw.py (40 + 10
 deciding pairs at N = 7, 9; at N = 9 two more are single-point moves, |U| = 4), dmove.py (124 random double moves), madic.py.
-Runtime: about 2.2 minutes (133 s measured).  The prize is not proved.
+Runtime: about 2.2 minutes (132 s measured).  The prize is not proved.
 """
 import itertools
 import random
@@ -3179,4 +3187,67 @@ if __name__ == "__main__":
             gaps[n].append(g)
     print(f"(41) raised minors U5, U7, U9 (P3 P_(n+4) + P5 P_(n+2) + corrections), U8 = P3 U5 + P5 U3; gaps >= need on 40 sets "
           f"(min U5 {min(gaps[5])}, U7 {min(gaps[7])}, U9 {min(gaps[9])}) [{time.time() - t0:.0f} s]")
+    # ---- (42): the raised minor over sigma5 is a mean of the Prony derivative ----
+    # (42a) [P] With f(T) = T^3 + e2 T + P3 (e2 = P5/P3, o026qr claim 12) and rho_a = f(w_a): rho is orthogonal to 1, so sum rho^2 =
+    # (sum rho)^2 = 0, and rho^3 = rho^2 f(w) = w rho^2 (w^2 + e2) + P3 rho^2.  Hence
+    #   U5 / sigma5 = sum_a w_a rho_a^2 f'(w_a) / sum_a w_a rho_a^2,   f'(T) = T^2 + e2 = (T + s)^2,  s^2 = e2,
+    # the mean of the Prony derivative (a squared distance to the point s) under the signed measure w rho^2; equivalently, in char 2,
+    #   U5 / sigma5 = <w^2>_(w rho^2) + <w^2>_(w^3)        (e2 = P5/P3 = <w^2>_(w^3)),
+    # the difference of two mean-square positions.  Polynomial form with g = P3 f: sum g^3 = sum_a w_a g_a^2 (P3 w_a^2 + P5).
+    # (42b) [T] Both means have order >= 2 pi-ticks on 300 random seven-point sets, so R2 at N = 7 would follow from the two bounds
+    # ord P5 >= ord P3 + 2 and ord sum w^3 rho^2 >= ord sum w rho^2 + 2; at the tight sets (gap exactly 2: the Galois orbit, the named
+    # set, the tie set) the gap is set by the w rho^2 mean (exactly 2) while e2 sits at 4; when both means sit at 2 they cancel (gap 8, 16).
+    # (42c) [T] Shape of equality: on 1500 random sets, 56 of the 59 tight ones have residual levels 4 + 2 + 1 with the four shallowest
+    # residuals on a 2-adic parallelogram (the quad of the five-point law), e.g. classes {0,4,8,12} + {1,9} + {2} for the orbit; the shape
+    # also occurs with gap 4 and more, so it is necessary-like, not sufficient.
+    def cm42(a, b_):
+        r = 0
+        while b_:
+            if b_ & 1:
+                r ^= a
+            a <<= 1
+            b_ >>= 1
+        return r
+    rnd = random.Random(42)
+    tight = []
+    for t_i in range(60):
+        J = [0, 1, 2, 4, 8, 9, 12] if t_i == 0 else sorted(rnd.sample(range(0, 64), 7))
+        ks = [1 + 4 * j for j in J]
+        H_ = (max(ks) - 1) // 2
+        bb = [((1 << k_) - 1) << (H_ - (k_ - 1) // 2) for k_ in ks]
+        bbar = 0
+        for t_ in bb:
+            bbar ^= t_
+        w = [t_ ^ bbar for t_ in bb]
+        P = {}
+        for m in (3, 5, 7, 9):
+            s_ = 0
+            for v_ in w:
+                p_ = 1
+                for _ in range(m):
+                    p_ = cm42(p_, v_)
+                s_ ^= p_
+            P[m] = s_
+        g = [cm42(P[3], cm42(cm42(v_, v_), v_)) ^ cm42(P[5], v_) ^ cm42(P[3], P[3]) for v_ in w]
+        G3 = A2 = B2 = rhs = 0
+        for v_, gg in zip(w, g):
+            q_ = cm42(gg, gg)
+            G3 ^= cm42(q_, gg)
+            A2 ^= cm42(v_, q_)
+            B2 ^= cm42(cm42(cm42(v_, v_), v_), q_)
+            rhs ^= cm42(cm42(v_, q_), cm42(P[3], cm42(v_, v_)) ^ P[5])
+        assert G3 == rhs                                                                         # (42a)
+        s5 = cm42(P[3], P[7]) ^ cm42(P[5], P[5])
+        U5 = cm42(P[3], P[9]) ^ cm42(P[5], P[7]) ^ cm42(cm42(P[3], P[3]), cm42(P[3], P[3]))
+        assert A2 == cm42(P[3], s5) and cm42(cm42(P[3], P[3]), U5) == G3
+        if not s5:
+            continue
+        o_ = lambda x_: ord1(F2L(x_))
+        gap, e2o, bao = o_(U5) - o_(s5), o_(P[5]) - o_(P[3]), o_(B2) - o_(A2)
+        assert e2o >= 2 and bao >= 2 and gap >= 2                                                # (42b)
+        if gap == 2:
+            tight.append((J, e2o, bao))
+    assert tight[0] == ([0, 1, 2, 4, 8, 9, 12], 4, 2) and all(t_[2] == 2 for t_ in tight)
+    print(f"(42) U5/sigma5 = <f'(w)>_(w rho^2) = <w^2>_(w rho^2) + <w^2>_(w^3); both means >= 2 on 60 sets; tight sets ({len(tight)}) "
+          f"decided by the w rho^2 mean [{time.time() - t0:.0f} s]")
     print("all claims pass.  The prize is not proved.")

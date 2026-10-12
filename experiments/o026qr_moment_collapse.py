@@ -61,6 +61,15 @@ Claims.
           [C] (scratch census, fold/jetR2 sfcensus): the S-fraction of rho(s) = sum r_i s^i, r = (P3, P5, P7, P9 + P3^3, ...), has u-integral
           coefficients g_i for centred Box points (all 11,440 class sets in range(16) at N = 7; 3,000 random N = 7, 800 N = 9, 300 N = 11),
           but not for linear digit models: a 2-adic Stieltjes property of Box points.  U5/sigma5 = g1 + g2 + g3, so it implies R2 at N = 7.
+  (13) [P] / [T] The S-fraction is made of committee sums.  rho(S) = f_odd(z)/(z f_even(z)) = sum_{i>=1} r_i S^i, S = z^2,
+          f(z) = prod_a (1 + w_a z) over the centred points.  Its Hankel determinants are committee sums of every odd size:
+              H_k^(0)(rho) = det[r_{1+i+j}]_{k x k} = sigma_{2k+1} = sum_{|B| = 2k+1} Vand(w_B),
+              H_k^(1)(rho) = det[r_{2+i+j}]_{k x k} = tau_{2k+1}  = sum_{|B| = 2k+1} Vand(w_B) e_{2k}(w_B),
+          [P] for k = 1, 2 (claims 1-3 and o026qp claim 94); [T] for k <= 4 (H^(0)) and k <= 3 (H^(1)) at N = 9.  e_{2k}(w_B) measures how
+          nearly the committee contains the centre of mass.  Hence the S-fraction coefficients are
+              g_{2k-1} = tau_{2k+1} sigma_{2k-1} / (sigma_{2k+1} tau_{2k-1}),   g_{2k} = sigma_{2k+3} tau_{2k-1} / (sigma_{2k+1} tau_{2k+1}),
+          and the 2-adic Stieltjes property of claim 12 [C] is a convexity statement about committee sums: growing committees by two
+          costs strictly more depth each time ("thermodynamic stability" of the committee gas).
 Runtime: about 35 s.  The prize is not proved.
 """
 import random
@@ -484,4 +493,53 @@ for t in range(200):
             P[m] ^= pw(w, m)
     assert mul(P[3], P[9]) ^ mul(P[5], P[7]) ^ pw(P[3], 4) == 0 and mul(P[3], P[7]) ^ mul(P[5], P[5]) == 0
 print('(12) sigma5 = P3 sum w f(w)^2, U5 = P3 sum f(w)^3 (Prony residuals); both vanish on centred triples [%.0f s]' % (time.time() - T0))
+# (13) Hankel dictionary
+def esym_list(Wl, k):
+    e = [1] + [0] * k
+    for w in Wl:
+        for j in range(k, 0, -1):
+            e[j] ^= mul(e[j - 1], w)
+    return e
+
+
+def det2(M):
+    if len(M) == 1:
+        return M[0][0]
+    r = 0
+    for j in range(len(M)):
+        if M[0][j]:
+            r ^= mul(M[0][j], det2([row[:j] + row[j + 1:] for row in M[1:]]))
+    return r
+
+
+random.seed(13)
+for t in range(3):
+    K = random.sample(range(1, 300, 4), 9)
+    Y = [y(k) for k in K]
+    yb = 0
+    for v in Y:
+        yb ^= v
+    W = [v ^ yb for v in Y]
+    e = esym_list(W, 9)
+    L = 8
+    num = [e[2 * i + 1] if 2 * i + 1 <= 9 else 0 for i in range(L + 1)]
+    den = [e[2 * i] if 2 * i <= 9 else 0 for i in range(L + 1)]
+    r = [0] * (L + 1)
+    for i in range(L + 1):
+        acc = num[i]
+        for j in range(1, i + 1):
+            acc ^= mul(den[j], r[i - j])
+        r[i] = acc
+    for k in (1, 2, 3):
+        m = 2 * k + 1
+        sg = tu = 0
+        for B in combinations(range(9), m):
+            p = 1
+            for i, j in combinations(B, 2):
+                p = mul(p, W[i] ^ W[j])
+            sg ^= p
+            tu ^= mul(p, esym_list([W[i] for i in B], m)[m - 1])
+        assert det2([[r[1 + i + j] for j in range(k)] for i in range(k)]) == sg
+        assert det2([[r[2 + i + j] for j in range(k)] for i in range(k)]) == tu
+print('(13) H_k(rho) = sigma_(2k+1), shifted H_k(rho) = sum V(B) e_2k(B), k = 1..3, N = 9 [%.0f s]' % (time.time() - T0))
 print('all claims pass.  The prize is not proved.')

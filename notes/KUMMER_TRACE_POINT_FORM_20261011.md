@@ -4103,6 +4103,40 @@ claim 27).
     Stieltjes coefficients for real nodes.
   - It implies R2 at `N = 7`. The prize is not proved.
 
+**(42) The raised minor over the committee sum is a mean of the Prony derivative `[P]` / `[T]`** (harness `experiments/o026qn_bridge_excess.py`, claim 42).
+- `[P]` In char 2, with `f(T) = T³ + e₂T + P₃` (`e₂ = P₅/P₃`) and `ρ_a = f(w_a)`: `Σρ² = 0` and `ρ³ = wρ²f′(w) + P₃ρ²`. Hence
+  **`U₅/σ₅ = Σ_a w_aρ_a²f′(w_a) / Σ_a w_aρ_a²`**: the mean of `f′(T) = (T + √e₂)²` under the signed measure `wρ²`. Equivalently,
+  `U₅/σ₅ = ⟨w²⟩_{wρ²} + ⟨w²⟩_{w³}`, a difference of two mean-square positions; `f′(θ_i) = θ_jθ_k`. Asserted on 60 sets.
+- `[T]` Both means have order `≥ 1` (`u`) on 300 random sets, so R2 at `N = 7` follows from these two bounds.
+  - Each bound says that a denominator cancels at most one `u`-unit deeper than its numerator.
+  - The equality cases (the Galois orbit `{1,5,9,17,33,37,49}`, the named set, the tie set) have residual levels `4 + 2 + 1`. The
+    shallowest four lie on a 2-adic parallelogram (the quad of the exact five-point law): 56 of the 59 tight sets out of 1,500. The prize is
+    not proved.
+
+**R2 at `N = 7` reduced to the 2-adic Stieltjes property; the S-fraction is built from committee sums `[P]` / `[T]` / `[C]`** (harnesses `experiments/o026qp_no_carry.py` claims 93–98, `experiments/o026qr_moment_collapse.py` claim 13).
+- `[P]` (o026qp 93–96) *Monomial forms, Hankel shift, Padé identity, three atoms.*
+  - `Q = e₇P₅ + e₆e₃² = m_{(7,1⁵)} = e₂σ₅ + U₅`.
+  - `ρ(S) = f_odd/(z f_even) = Σr_iS^i` with `r = (P₃, P₅, P₇, P₉ + P₃³, …)`.
+  - `σ₅ = r₁r₃ + r₂²` and `U₅ = r₁r₄ + r₂r₃`.
+  - With the S-fraction `ρ/S = r₁/(1 + g₁S/(1 + g₂S/…))`: **`U₅/σ₅ = g₁ + g₂ + g₃`**.
+  - For three atoms, `Y = U₅ + e₂σ₅ = s⁵(…)`.
+- `[T]` (o026qp 97) *Shoelace node law.* `ord B_node ≥ ord A_node + 1` at every node. The 1,500-set split is 574 unique-minimum / 912
+  diagonal–node ties / 14 other; the diagonal–node cancellation is the obstruction to a node-by-node proof.
+- `[T]` (o026qp 98) The S-fraction of `ρ` is `u`-integral on every seeded set, and on the large scratch census of o026qr claim 12. It fails
+  for digit models. The gap is 1 exactly when `g₃` alone has order 1.
+- `[P]` / `[T]` (o026qr 13) **Every Hankel determinant of `ρ` is a committee sum.**
+  - `H_k^{(0)}(ρ) = σ_{2k+1} = Σ_{|B|=2k+1}Vand(w_B)`.
+  - `H_k^{(1)}(ρ) = τ_{2k+1} = Σ_{|B|=2k+1}Vand(w_B)·e_{2k}(w_B)`, the committee sum weighted by how nearly the committee contains the centre
+    of mass.
+  - These are `[P]` for `k ≤ 2` and `[T]` for `k ≤ 4`.
+  - So `g_{2k−1} = τ_{2k+1}σ_{2k−1}/(σ_{2k+1}τ_{2k−1})` and `g_{2k} = σ_{2k+3}τ_{2k−1}/(σ_{2k+1}τ_{2k+1})`.
+  - The 2-adic Stieltjes property is therefore a convexity statement about committee sums of all odd sizes: growing a committee by two
+    costs strictly more depth each time. At `N = 7` the largest committee sums are single products, `σ₇ = Vand(all)` and
+    `τ₇ = Vand(all)·e₆`, so the chain is anchored by sums with no cancellation.
+- `[T]` *Circle side* (scratch, fold `schur.py`). The Verblunsky coefficients of the circle points `t^{k_a}` are `ε`-integral; random units
+  are not. The Szegő–Geronimus bridge is undefined in characteristic 2 (the symmetric measure has mass `2N = 0`), so it gives no transfer.
+- `[C]` The 2-adic Stieltjes property (o026qr claim 12). The prize is not proved.
+
 **The resonance route: the frequency-pulling series `[P]` / `[T]` / `[D]` / `[C]`** (harness `experiments/o026qo_lift_depth.py`, claim 17).
 *Dictionary.* `P(u) = Σ_{j≤8} h_j u^j` is the response function, `u₀ = w₀ − 1` the commensurate driving frequency, `r₁` the natural frequency,
 and `excess = v(u₀ − r₁) − 16` the small divisor. Nothing below uses Liouville, the product formula or norms.

@@ -411,7 +411,40 @@ Claims added for (C_lin) (Kummer note section 27.9, continued).
           swap clears 67-86% of the sub-floor committees, never all (claim 82: several pairs at once).  The tournament sees one point, zeta_n,
           while the band law (73) is a statement on the whole u-expansion, so this does not prove the band law.  Link (C) still needs (F') in
           u-form and T''s Newton deficit below n.  The prize is not proved.
-Runtime: about 100 s.  The prize is not proved.
+ (93) [P] Monomial forms at N = 7 (centred Box points w, e1 = 0; o026qn claims 39-40).  With e_k^(c) the elementary functions of the six
+          points other than c, e5^(c) = e5 + w_c e4 + w_c^2 e3 + w_c^3 e2 + w_c^5, so
+              Q := e7 P5 + e6 e3^2 = sum_c w_c^7 e5^(c) = m_(7,1^5)(w),   sigma5 = sum_(c != d) w_c^7 w_d^3 = m_(7,3)(w),
+              Q = e2 sigma5 + U5,   U5 = P3 P9 + P5 P7 + P3^4 = e5 P7 + e3 e4 P5 + e3^2 e6.
+          Since ord_u e2 >= 2, R2 at N = 7 is ord_u U5 >= ord_u sigma5 + 1.  Checked on 30 Box sets and 10 random centred sets.
+ (94) [P] The raised row is a Hankel shift.  Let f(z) = prod (1 + w_a z), s = z^2, and rho(s) = f_odd(z) / (z f_even(z))
+          = (e3 s + e5 s^2 + e7 s^3) / (1 + e2 s + e4 s^2 + e6 s^3) = sum r_i s^i.  Then sum_i P_(2i+1) s^i = rho / (1 + s rho^2)
+          (char 2: 1/f = f/(f_e^2 + f_o^2)), so r = (P3, P5, P7, P9 + P3^3, ...), and
+              sigma5 = r1 r3 + r2^2 = det[[r1, r2], [r2, r3]],   U5 = r1 r4 + r2 r3 = det[[r1, r2], [r3, r4]]:
+          the diagonal P3^4 of the pair form is the P3^3 correction inside r4.
+ (95) [P] Pade identity.  With the S-fraction rho/s = r1 / (1 + g1 s / (1 + g2 s / (1 + g3 s / ...))):
+              g1 = P5/P3,  g2 = sigma5/(P3 P5),  g3 = P3 (P5 r4 + P7^2)/(sigma5 P5),   U5/sigma5 = g1 + g2 + g3,
+          the linear coefficient of the [./2] Pade denominator of rho (multiply by sigma5 r1 r2 and expand:
+          r1 r2 U5 = r2^2 sigma5 + sigma5^2 + r1^2 (r2 r4 + r3^2)).  So R2 at N = 7 is ord_u (g1 + g2 + g3) >= 1, and it follows from
+          the 2-adic Stieltjes property of o026qr claim 12 [C].  g1 is the linear coefficient of the Prony cubic of o026qr claim 12.
+ (96) [P] Three atoms (not centred, s = w1 + w2 + w3):  sigma5 = s (e3^3 + s^3 e2(w^3)) (o026qr claim 7);  U5 = s e2 e3^3 + O(s^2), the
+          diagonal sum w^12 cancelling the pair part's s^0 term e3^4;  and exactly
+              Y := U5 + e2 sigma5 = s^5 (e2^2 e3 + s e3^2 + s e2^3 + s^2 e2 e3 + s^7).
+          So the natural object is Y, which vanishes to order s^5 where sigma5 vanishes to order s.  Checked on 100 random triples.
+ (97) [T] Shoelace node law (o026qr claim 8).  On the 2-adic tree, sigma5 = sum_nodes A(V_L, V_R) with A on (w^3, w^7), and
+          U5 = sum_a w_a^12 + sum_nodes B(V_L, V_R) with B(u, v) = u0 v3 + u3 v0 + u1 v2 + u2 v1 on (w^3, w^5, w^7, w^9).  At every node
+          ord B - ord A >= 1; it equals the squared chord 2^(l+1) at most nodes but falls to 1 or 2 at composite nodes, so the chord factor is
+          not fixed at a node.  Split on 1,500 seeded N = 7 sets: 574 have a unique minimal sigma5-node and U5 at its minimum (closed by the
+          node law); 912 have the minimal sigma5-node attained twice (cancelling) and U5's minimum a tie between the diagonal sum w^12 and one
+          node's B-term (root 896, level 1 14, level 2 2), which cancel; 14 other (13 double with U5 at its minimum, 1 unique with a
+          cancelling L0 + L2 tie).  The node recursion gives no handle on the diagonal-node cancellation: that is the obstruction.
+          (Scratch 1,500-set run with another seed: 625 / 863 / 12.)
+ (98) [T] Evidence for o026qr claim 12 [C]: every S-fraction coefficient of rho is u-integral on 60 N = 7 and 15 N = 9 seeded sets here
+          (scratch: all 11,440 N = 7 class sets in range(16), 3,000 random N = 7, 950 N = 9, 450 N = 11, 150 N = 5, 360 sets of arbitrary
+          odd k; no failure).  It fails for the linear digit model y = 1 + sum d_l u^(2^l) and for random prefix units (orders down to -30),
+          so it lives in the Dickson unit parts, not in the tree.  The gap ord U5 - ord sigma5 is 1 exactly when g3 alone of g1..g3 has
+          order 1; the order-1 patterns among g1..g3 are {}, {g1, g2}, {g3}, {g2, g3} (500 scratch sets: 415, 40, 28, 17).
+          Status: R2 at N = 7 is reduced to the 2-adic Stieltjes property (o026qr claim 12), not proved.  The prize is not proved.
+Runtime: about 110 s.  The prize is not proved.
 """
 import collections
 import itertools
@@ -1914,6 +1947,268 @@ def tournament_claims(t0):
     print(f"(90)-(92) v(P(zeta_n)) = (n/2) l_min + tau(Z) on 17 rows; deciding leaves 1-8 of n/2 carry (l, Delta) = (1,0) at 64, (0,0) at 128, "
           f"(l, Delta) = (l_min, 1) on the three deep rows; cancellation Delta >= 1 on 436 of 751 leaves [{time.time() - t0:.0f} s]")
 
+
+# ---- claims (93)-(98): the raised minor at N = 7 ----
+UL = 600
+UMASK = (1 << UL) - 1
+
+
+def umul(a, b):
+    """product in F2[[u]] truncated at u^UL (ints, bit i = u^i)"""
+    r = 0
+    if a.bit_count() > b.bit_count():
+        a, b = b, a
+    while a:
+        r ^= b << v2(a)
+        a &= a - 1
+    return r & UMASK
+
+
+def uord(a):
+    return None if a == 0 else v2(a)
+
+
+def ubox(k):
+    """Box_k in F2[u] by claim 87"""
+    s = (k - 1) // 2
+    return sum(1 << c for c in range(s + 1) if comb(s + c, 2 * c) % 2)
+
+
+def upow(a, m):
+    r = 1
+    for _ in range(m):
+        r = umul(r, a)
+    return r
+
+
+def centred(ks):
+    b = [ubox(k) for k in ks]
+    bb = 0
+    for x in b:
+        bb ^= x
+    return [x ^ bb for x in b]
+
+
+def uesym(ws):
+    e = [1] + [0] * len(ws)
+    for w in ws:
+        for i in range(len(ws), 0, -1):
+            e[i] ^= umul(e[i - 1], w)
+    return e
+
+
+def upsum(ws, m):
+    s = 0
+    for w in ws:
+        s ^= upow(w, m)
+    return s
+
+
+def rho_coeffs(e, N, imax):
+    """rho(s) = (sum_i e_(2i+1) s^i) / (sum_i e_(2i) s^i) = sum r_i s^i (rho(z^2) = f_odd(z) / (z f_even(z)), f = prod (1 + w z))"""
+    A = [e[2 * i + 1] if 2 * i + 1 <= N else 0 for i in range(imax + 1)]
+    B = [e[2 * i] if 2 * i <= N else 0 for i in range(imax + 1)]
+    r = [0] * (imax + 1)
+    for i in range(imax + 1):
+        acc = A[i]
+        for j in range(1, i + 1):
+            acc ^= umul(B[j], r[i - j])
+        r[i] = acc
+    return r
+
+
+# Laurent series in u over F2: (valuation, odd unit part) with UL bits of precision
+def lmk(a):
+    return (None, 0) if a == 0 else (v2(a), a >> v2(a))
+
+
+def lmul(A, B):
+    return (None, 0) if A[1] == 0 or B[1] == 0 else (A[0] + B[0], umul(A[1], B[1]))
+
+
+def linv(A):
+    r = 1
+    for _ in range(11):
+        r = umul(umul(r, r), A[1])
+    return (-A[0], r)
+
+
+def ladd(A, B):
+    if A[1] == 0:
+        return B
+    if B[1] == 0:
+        return A
+    m = min(A[0], B[0])
+    s = ((A[1] << (A[0] - m)) ^ (B[1] << (B[0] - m))) & UMASK
+    return (None, 0) if s == 0 else (m + v2(s), s >> v2(s))
+
+
+def sfrac_orders(c, m):
+    """u-orders of the S-fraction coefficients g_1..g_m of sum_j c_j s^j = c_0 / (1 + g_1 s / (1 + g_2 s / ...))"""
+    cur = [lmk(x) for x in c]
+    out = []
+    for _ in range(m):
+        if cur[0][1] == 0:
+            break
+        i0 = linv(cur[0])
+        inv = [i0]
+        for i in range(1, len(cur)):
+            acc = (None, 0)
+            for j in range(1, i + 1):
+                acc = ladd(acc, lmul(cur[j], inv[i - j]))
+            inv.append(lmul(acc, i0))
+        h = [lmul(cur[0], x) for x in inv]
+        g = h[1]
+        if g[1] == 0:
+            break
+        out.append(g[0])
+        gi = linv(g)
+        cur = [lmul(x, gi) for x in h[1:]]
+    return out
+
+
+def tree_nodes(idx, js, bit=0):
+    if len(idx) < 2:
+        return
+    L = [i for i in idx if not (js[i] >> bit) & 1]
+    R = [i for i in idx if (js[i] >> bit) & 1]
+    if not L or not R:
+        yield from tree_nodes(idx, js, bit + 1)
+        return
+    yield bit, L, R
+    yield from tree_nodes(L, js, bit + 1)
+    yield from tree_nodes(R, js, bit + 1)
+
+
+def node_split(js):
+    """(sigma5 min node unique?, U5 cancels at its minimum?, min over nodes of ord B - ord A, the U5-minimum objects)"""
+    w = centred([1 + 4 * j for j in js])
+    pv = [{m: upow(x, m) for m in (3, 5, 7, 9, 12)} for x in w]
+    def V(S):
+        out = [0, 0, 0, 0]
+        for i in S:
+            for t, m in enumerate((3, 5, 7, 9)):
+                out[t] ^= pv[i][m]
+        return out
+    T = V(range(7))
+    s5 = umul(T[0], T[2]) ^ umul(T[1], T[1])
+    U5 = umul(T[0], T[3]) ^ umul(T[1], T[2]) ^ upow(T[0], 4)
+    diag = 0
+    for i in range(7):
+        diag ^= pv[i][12]
+    rows, As, Bs = [], 0, 0
+    for bit, L, R in tree_nodes(list(range(7)), js):
+        a, b = V(L), V(R)
+        An = umul(a[0], b[2]) ^ umul(a[2], b[0])
+        Bn = umul(a[0], b[3]) ^ umul(a[3], b[0]) ^ umul(a[1], b[2]) ^ umul(a[2], b[1])
+        As ^= An
+        Bs ^= Bn
+        rows.append((bit, len(L) + len(R), uord(An), uord(Bn)))
+    assert As == s5 and Bs ^ diag == U5
+    if s5 == 0:
+        return None
+    exc = min(r[3] - r[2] for r in rows if r[2] is not None and r[3] is not None)
+    minA = min(r[2] for r in rows if r[2] is not None)
+    minB = min([r[3] for r in rows if r[3] is not None] + [uord(diag)])
+    Bmin = tuple(sorted([("node", r[0], r[1]) for r in rows if r[3] == minB] + ([("diag",)] if uord(diag) == minB else [])))
+    return sum(1 for r in rows if r[2] == minA) == 1, uord(U5) > minB, exc, Bmin, uord(U5) - uord(s5)
+
+
+def raised_minor_claims(t0):
+    rnd = random.Random(93)
+    # (93)-(95) on random Box sets (N = 7) and random centred points
+    for t in range(40):
+        if t < 30:
+            w = centred(rnd.sample(range(1, 400, 4), 7))
+        else:
+            w = [rnd.getrandbits(40) << 1 for _ in range(6)]
+            s_ = 0
+            for x in w:
+                s_ ^= x
+            w.append(s_)
+        e = uesym(w)
+        assert e[1] == 0
+        P = {m: upsum(w, m) for m in (3, 5, 7, 9, 11, 13)}
+        s5 = umul(P[3], P[7]) ^ umul(P[5], P[5])
+        Q = umul(e[7], P[5]) ^ umul(e[6], umul(e[3], e[3]))
+        U5 = umul(P[3], P[9]) ^ umul(P[5], P[7]) ^ upow(P[3], 4)
+        # (93) monomial forms and Q = e2 sigma5 + U5, U5 = e5 P7 + e3 e4 P5 + e3^2 e6
+        m71 = m73 = 0
+        for c in range(7):
+            rest = w[:c] + w[c + 1:]
+            m71 ^= umul(upow(w[c], 7), uesym(rest)[5])
+            for d in range(7):
+                if d != c:
+                    m73 ^= umul(upow(w[c], 7), upow(w[d], 3))
+        assert Q == m71 and s5 == m73
+        assert Q == umul(e[2], s5) ^ U5 and U5 == umul(e[5], P[7]) ^ umul(umul(e[3], e[4]), P[5]) ^ umul(umul(e[3], e[3]), e[6])
+        # (94) Hankel shift: sum_i P_(2i+1) s^i = rho / (1 + s rho^2), r = (P3, P5, P7, P9 + P3^3)
+        r = rho_coeffs(e, 7, 6)
+        assert r[0] == 0 and r[1:5] == [P[3], P[5], P[7], P[9] ^ upow(P[3], 3)]
+        rsq = [0] * 7
+        for i in range(7):
+            for j in range(7 - i):
+                rsq[i + j] ^= umul(r[i], r[j])
+        R = [0] * 7  # R (1 + s rho^2) = rho
+        for i in range(7):
+            acc = r[i]
+            for j in range(1, i + 1):
+                acc ^= umul(rsq[j - 1], R[i - j])
+            R[i] = acc
+        assert R == [0, P[3], P[5], P[7], P[9], P[11], P[13]]
+        assert s5 == umul(r[1], r[3]) ^ umul(r[2], r[2]) and U5 == umul(r[1], r[4]) ^ umul(r[2], r[3])
+        # (95) Pade identity: r1 r2 U5 = r2^2 sigma5 + sigma5^2 + r1^2 (r2 r4 + r3^2), i.e. U5/sigma5 = g1 + g2 + g3
+        assert umul(umul(r[1], r[2]), U5) == umul(umul(r[2], r[2]), s5) ^ umul(s5, s5) ^ umul(umul(r[1], r[1]), umul(r[2], r[4]) ^ umul(r[3], r[3]))
+    # (96) three atoms (not centred), s = w1 + w2 + w3
+    for _ in range(100):
+        a, b, c = (rnd.getrandbits(30) for _ in range(3))
+        tri = [a, b, c]
+        s_ = a ^ b ^ c
+        e2 = umul(a, b) ^ umul(a, c) ^ umul(b, c)
+        e3 = umul(umul(a, b), c)
+        sg = Up = 0
+        for i, j in ((0, 1), (0, 2), (1, 2)):
+            base = umul(upow(umul(tri[i], tri[j]), 3), upow(tri[i] ^ tri[j], 4))
+            sg ^= base
+            Up ^= umul(base, upow(tri[i] ^ tri[j], 2))
+        U = Up ^ upow(a, 12) ^ upow(b, 12) ^ upow(c, 12)
+        Y = U ^ umul(e2, sg)
+        e2c = umul(upow(a, 3), upow(b, 3)) ^ umul(upow(a, 3), upow(c, 3)) ^ umul(upow(b, 3), upow(c, 3))
+        assert sg == umul(s_, upow(e3, 3) ^ umul(upow(s_, 3), e2c))
+        assert Y == umul(upow(s_, 5), umul(umul(e2, e2), e3) ^ umul(s_, umul(e3, e3) ^ upow(e2, 3)) ^ umul(umul(s_, s_), umul(e2, e3)) ^ upow(s_, 7))
+    # (97) node law and the split (seeded sample; the 1,500-set scratch run gives 625 / 863 / 12)
+    split = collections.Counter()
+    for _ in range(1500):
+        js = rnd.sample(range(rnd.choice([16, 32, 64])), 7)
+        res = node_split(js)
+        if res is None:
+            continue
+        uniq, canc, exc, Bmin, gap = res
+        assert exc >= 1 and gap >= 1
+        sig = "+".join("diag" if m[0] == "diag" else "L%d" % m[1] for m in Bmin)
+        split[("unique" if uniq else "double", ("U5 cancels: " + sig) if canc else "U5 at its minimum")] += 1
+    assert split == {("double", "U5 cancels: diag+L0"): 896, ("unique", "U5 at its minimum"): 574, ("double", "U5 cancels: diag+L1"): 14,
+                     ("double", "U5 at its minimum"): 13, ("double", "U5 cancels: diag+L2"): 2, ("unique", "U5 cancels: L0+L2"): 1}, split
+    # (98) S-fraction census (evidence for o026qr claim 12): every coefficient u-integral, and gap 1 iff g3 alone at order 1
+    pat = collections.Counter()
+    for N, cnt in ((7, 60), (9, 15)):
+        for _ in range(cnt):
+            js = rnd.sample(range(rnd.choice([16, 32, 64])), N)
+            w = centred([1 + 4 * j for j in js])
+            e = uesym(w)
+            r = rho_coeffs(e, N, 2 * N + 2)
+            g = sfrac_orders(r[1:], N - 1)
+            assert len(g) == N - 1 and min(g) >= 1, (js, g)
+            if N == 7:
+                s5 = umul(r[1], r[3]) ^ umul(r[2], r[2])
+                U5 = umul(r[1], r[4]) ^ umul(r[2], r[3])
+                ones = tuple(i + 1 for i in range(3) if g[i] == 1)
+                assert (uord(U5) - uord(s5) == 1) == (ones == (3,))
+                pat[ones] += 1
+    assert set(pat) <= {(), (1, 2), (3,), (2, 3)}
+    print(f"(93)-(98) Q = m_(7,1^5) = e2 sigma5 + U5; r = (P3, P5, P7, P9 + P3^3); U5/sigma5 = g1 + g2 + g3; three-atom Y in s^5; "
+          f"node law B >= A + 1, split 574 / 912 diag ties / 14 other; S-fraction u-integral on 75 sets [{time.time() - t0:.0f} s]")
+
 if __name__ == "__main__":
     t0 = time.time()
 
@@ -2018,4 +2313,5 @@ if __name__ == "__main__":
     band_claims(t0)
     interference_claims(t0)
     tournament_claims(t0)
+    raised_minor_claims(t0)
     print("all claims pass.  The prize is not proved.")
