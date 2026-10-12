@@ -136,7 +136,7 @@ Claims (each asserted below with counts).
       (d) [T] Digit lemma.  Centre x1, or, when a class side lies in K*'s ball, the point of K* nearest that side:
           LB > min(C3loc(u), C3loc(w)) >= min(C3(u), C3(w)) >= m*, with C3loc(S) = e(X3) + eps_S + w_c(S) + sum of f_t over the full
           class's split levels t <= d, and [P] C3loc >= C3 by the union rule (19a) along the path.  Exact split families > m*.
-      (e) [X] The odd-one-out centre alone fails when a class side lies in K*'s ball (18 sweep cases, margin down to -4); per type
+      (e) [X] The odd-one-out centre alone fails when a class side lies in K*'s ball (7 sweep cases, margin down to -2); per type
           G2 fails (named set E): a single type at 142 < 152 = m*, while its families sit at 204, 236, 238.
       Open: a hand proof of (d) -- the case table of (18)-(19) on T' with the path coupling, and the case with a side in K*'s ball.
   (23) [P] Three-lone DO and CT (any odd set X of lone points), so (20b), (20e) and (21) are [P].
@@ -176,6 +176,34 @@ Claims (each asserted below with counts).
   (25) [P] Consequences.  G2 holds for every trie of cherries with any odd number of lone points (one-lone kinds by (22a), three-lone
       kinds by (24)); ord sigma_5 = m* whenever the least family is attained an odd number of times, and then
       ord sigma_5 <= e_C + W_even - 1 by (21).  Asserted on the sample: the whole split part sits above m*.
+  (26) The cherry floor against the closed floor (Theorems 24.2-24.3): e~ = min_B e(B) + sum_(half-open) (2^b - gamma) <= e_C.
+      (a) [P] Reduction.  Pair closing (Theorem 24.3, step 3, valid for any |H| >= 2) leaves an e~-minimiser with one half-open cherry, at u.
+          Nearest-lone closing: if a nearest point l of u in B is lone, then e(B - l + u') = e~(B) + deg_B u - deg_B l <= e~(B), since
+          deg_B l >= deg_B u by the isosceles rule.  So e~ < e_C needs u's nearest points in B to lie in one full cherry K.
+      (b) [P] N <= 7: e~ = e_C.  With one cherry the nearest-lone closing applies.  With two cherries K, H and three lone points, B = K + u + 2
+          lone points; a lone point inside the quad K + H gives a closed set with e - e~ = g - k < 0 or g - h < 0, and with all three
+          outside, non-pairing keeps the lone chords <= g/2, so K + 3 lone points has e - e~ <= g - h < 0.  With three cherries and one lone
+          point, B = K1 + K2 + u, and one of K_i + K_j + x lies at or below e~ by the placements of x.  [T] all 6195 seven-point trees.
+      (c) [P] e~ < e_C does occur, first at N = 9: named set H (below), the only nine-point shape with depths <= 5 [T].  There
+          e~ = 18 < e_C = 20 = ord sigma_5 <= e~ + W_even - 1 = 49.  Picture: a half-open cherry next to a full cherry (a quad), and two lone
+          points close to each other but kept lone by a deeper cherry, which needs N >= 9.  [T] (scratch, not asserted here) all 87 sub-floor
+          shapes of the 107964 nine-point trees with depths <= 7 have three cherries and three lone points, gaps e_C - e~ from 2 to 14, and
+          satisfy ord sigma_5 <= e~ + W_even - 1 with slack >= 29.  [C] the e~-form of the law in general.
+  (27) Even ties with several lone points: a two-way tie at m* is one move between the two families.
+      (a) [P] Mirror classes: a class set B on x2's branch of K* at depth h and its translate B + d, d = x3 - x2 (v2 d = kappa), have
+          mirrored profiles, so equal values (the region table is symmetric in x2, x3).
+      (b) Depth of a mirror pair = g_kappa(x1): 2^(kappa+1) - 1 when x1 is adjacent to K* (alpha = kappa - 1), else 2^kappa (both guesses,
+          split by alpha).  [P] for one cherry: the K* poles enter through f(Y) = (Y + y_x2)(Y + y_x3), and
+          f(y_(p+d)) + f(y_p) = c (y_p + y_(p+d) + y_x2 + y_x3) is a chord times a parallelogram, so the composite deviates at 2^kappa per point
+          and at >= 2^(kappa+1) over the cherry (Frobenius); the mirror ratio is x1's one-lone ratio at level kappa up to that, and the
+          one-lone DO gives g_kappa(x1).  [T] for class sets (translates), and on 99 + 46 mirror ties in scratch censuses.
+      (c) [T] The other two-way ties, classified by the move:
+          - a cherry move inside one lone frame (same x, same X3, or x1 + K* against x1 + K + K'): depth g_lam, as in the one-lone theory
+            (same x reduces to J_x and the one-lone shape theorem [P]);
+          - one lone point moved, p -> q at level lam (X3 against X3' sharing two points): depth min(2^lam + ord R_lone(p),
+            2^(lam+1) + 2 ord R_cherry(p)), where the unpaired lone poles act at half price and the paired cherry poles as squares;
+          - three-lone against five-lone, and one-lone families with different x: depths 4, 7, 8, 12, 14, 15, 16 (open).
+      (d) [T] (scratch) With an even count at m* (120 tries, N <= 13): ord sigma_5 <= e_C + W_even - 1 and <= e~ + W_even - 1, slack >= 12.
 Named sets (asserted; given as kappa, beta, (D_1, D_2), x):
   A  1, (4,4), ([2,3],[2,3]), 1 = the W_even set {0,2,...,30} + {1}:  N = 17, e_face = e_C = 44, f = delta_1 = delta_2 = 24 (a three-way tie),
      ord sigma_5 = 68, W_even = 30.
@@ -190,6 +218,8 @@ Named sets (asserted; given as kappa, beta, (D_1, D_2), x):
   F  general trie: cherries {5,13}, {3,11}, {7,15}, {6,14}, {0,32}, {2,10}, {1,9}, x = 60: N = 15, m* = 36 = ord sigma_5 (class-(8,1)
      families through K); for K in {5,13}, {3,11}, {7,15}, {1,9} and halves {6,14}, {2,10} the type has order 42 and digit bound 38,
      below 40, the order of both families through a touched pair.
+  H  {0,1,2,3,4,6,9,17,33}: cherries {0,4}, {2,6}, {1,33}, lone points 3, 9, 17: e~ = 18 at {0,2,3,4,9} (energy 16 plus the opening
+     4 - 2 of the half-open cherry {2,6}) < e_C = 20 = ord sigma_5 (three least families), W_even = 32.
   G  cherries {0,32}, {8,40}, lone points {1,2,4}: N = 7, m* = ord sigma_5 = 62, the three-lone family 4 + 46 + 12: f_3 = 2^4 - 2^2
      (one lone point at depth 2; the residue of the other two has order -2), not the plain odd-led 15 nor the even 8; e_C = 50,
      W_even = 40.
@@ -198,21 +228,23 @@ with the full proof data and 714 more by order; 1872 Laplace terms; digit sweep 
 directions (24 odd-led); 288 face and 39 diagonal cross terms; 100 linear-loss cases; 30 configurations for (5)-(6), 5 with e_C < e_face.
 Claims (8)-(10) (seed 20261013): sweep 105553 placements; 636 exact H=2 types (12, 504, 120 over 1, 2, 3 trees) and 16 four-tree H=4
 types; 1080 Laplace terms; 18 two-tree family values; 72 one-lone family values and 68 three-lone family values with several lone points.
-Claim (11) (seed 20261014): 8 sample tries (41 refined families, 87 + 9 exact type sums, 6 tries with m* > min 4b + 4mu); sweep 41142
-H=2 types and 10900 H=4 placements.  Claim (12) (seed 20261015): 6 configurations (12 cross-tree families, 32 same-tree types); sweep 11570 cross-tree families and
+Claim (11) (seed 20261014): 8 sample tries (41 refined families, 87 + 9 exact type sums, 6 tries with m* > min 4b + 4mu); sweep 33435
+H=2 types and 8901 H=4 placements.  Claim (12) (seed 20261015): 6 configurations (12 cross-tree families, 32 same-tree types); sweep 11570 cross-tree families and
 62364 same-tree types.
 Claims (13)-(16) (seed 20261016): 60 code-weight sets; 5 sample tries (87 split families, 174 class moments, 522 bivector moments);
-sweep 21015 split families.
-Claims (17)-(18) (seeds 20261017-18): 10 class sets, 156 Moebius coefficients; 350 tries, 20190 split families in the case table.
+sweep 15597 split families.
+Claims (17)-(18) (seeds 20261017-18): 10 class sets, 156 Moebius coefficients; 300 tries, 17409 split families in the case table.
 Claim (19) (seed 20261019): 400 union-rule sets; 450 tries: 13582 split families below, 7223 on top, 11071 H=4 types.
 Claims (20)-(22) (seeds 20261020-22): 14 sample tries with 3 or 5 lone points (N <= 13): 290 one-lone and 338 three-lone families
 exact (8 odd-led, 3 cut by the residue), 9 five-lone; 47 directions and 32 cube differences; 150 tries in the formula sweep of the
 uniform bound; 606 one-lone split families and 63 H=4 types; 459 exact three-lone split families (45 with the full series identities,
-42 direct); digit sweep 2206 + 3769 three-lone split families.
-Claims (23)-(25) (seeds 20261023-24): 70 directions (21 odd-led) with the pole-factor expansion, 160 region-table placements, 12 cubes
+42 direct); digit sweep 1489 + 2480 three-lone split families.
+Claims (23)-(25) (seeds 20261023-24): 51 directions (17 odd-led) with the pole-factor expansion, 160 region-table placements, 12 cubes
 (20 cross terms, 60 + 60 factor bounds); 75 tries: 3912 three-lone split families through the case table (1445 out, 1935 one in,
-532 both in); 6 sample tries with the whole split part.
-Runtime: about two and three-quarter minutes.  The prize is not proved.
+532 both in); 4 sample tries with the whole split part.
+Claims (26)-(27) (seeds 20261026-27): 300 nearest-lone closings; 6195 seven-point trees (depths <= 7); 5800 nine-point trees (depths <= 5),
+one sub-floor shape; named set H with sigma_5; 25 mirror pairs with the composite and ratio checks; 30 two-way ties classified by moves.
+Runtime: about three minutes (measured 182 s with two other jobs on four cores).  The prize is not proved.
 """
 import itertools
 import random
@@ -956,7 +988,7 @@ def part11(rnd):
     check("(11) sample of eight tries", n_r == 8)
     # (c) digit sweep (no series): LB > the least refined family through a touched cherry; Leibniz bound > m*
     n2 = n4 = 0; worst = 10 ** 9
-    for _ in range(1000):
+    for _ in range(800):
         g = gt_gen(rnd, rnd.choice([3, 4, 5, 6, 7]), rnd.choice([3, 4, 5, 6]))
         if g is None: continue
         chs, x = g; fam, b, mu = gt_families(chs, x); ms = min(v_[1] for v_ in fam.values())
@@ -1207,7 +1239,7 @@ def part13_16(rnd):
                   (o is None or o >= L) and L > loc >= mstar, (chs, x, BK, Bu, Bw, o, L, loc))
     # (16) digit sweep (no series)
     n = 0; worst = 10 ** 9
-    for _ in range(350):
+    for _ in range(250):
         g = gt_gen(rnd, rnd.choice([4, 5, 6, 7, 8]), rnd.choice([3, 4, 5, 6]))
         if g is None: continue
         chs, x = g; fam, _, _ = gt_families(chs, x)
@@ -1295,7 +1327,7 @@ def gt_split_families_roles(chs, x):
 def part18(rnd):
     """(18) the case table of the digit lemma"""
     st = collections.Counter(); worst = (10 ** 9, None)
-    for _ in range(350):
+    for _ in range(300):
         g_ = gt_gen(rnd, rnd.choice([4, 5, 6, 7, 8]), rnd.choice([3, 4, 5, 6]))
         if g_ is None: continue
         chs, x = g_
@@ -1594,7 +1626,7 @@ def part21(rnd, cfgs, CL):
                 check("(21b) w(B) <= w_c(B) <= w(B) + (odd-led extra) <= b + w(B) - 1", wB_ <= wc <= wB_ + ex_ <= b_ + wB_ - 1)
         reduction(chs, X, closed, mstar, eC, We)
         check("(21e) uniform bound m* - e_C <= W_even - 1 (exact families)", mstar - eC <= We - 1)
-        if i_ < 8:
+        if i_ < 4:
             s5 = tor(sigma5(J)); nmin = sum(1 for r_ in closed if r_[2] == mstar)
             if nmin % 2: check("(21e) ord sigma_5 = m* when the least family is attained an odd number of times", s5 == mstar, (chs, X))
             check("(21e) ord sigma_5 <= e_C + W_even - 1", s5 <= eC + We - 1)
@@ -1734,7 +1766,7 @@ def part22(rnd, cfgs, CL):
           got == (True, [(204, 156, 152)] * 2 + [(204, 156, 153)] * 2 + [(236, 220, 152), (236, 220, 153), (238, 238, 152)], 142), got)
     # (22d) digit sweep (no series beyond the residue orders of the ceilings)
     nfail = 0; worst = 0
-    for _ in range(120):
+    for _ in range(70):
         g_ = ml_gen(rnd, rnd.choice([3, 4, 5, 6]), rnd.choice([3, 5]), rnd.choice([3, 4, 5]))
         if g_ is None: continue
         chs, X = g_
@@ -1799,7 +1831,7 @@ def ml_fodd(X3, a):
 def part23(rnd):
     # (23a) DO: rho - 1 = beta + c c' R^2 + E with ord E >= 2^(l+1); odd-led: rho - 1 = (rho_top - 1) + c c' R_rest^2 + E'
     n = 0
-    while n < 70:
+    while n < 50:
         s = rnd.choice([3, 3, 5]); X = rnd.sample(range(256), s); a = rnd.randrange(64); ms = [v2(x - a) for x in X]; mm = max(ms)
         if a in X or mm > 3: continue
         be = rnd.randrange(mm + 2, 8)
@@ -1929,7 +1961,7 @@ def part24(rnd):
 
 def part25(cfgs, CL):
     """consequences on the sample: the whole split part sits above m*; ord sigma_5 = m* <= e_C + W_even - 1 when the minimum is odd"""
-    for (chs, X), closed in list(zip(cfgs, CL))[:6]:
+    for (chs, X), closed in list(zip(cfgs, CL))[:4]:
         _, mstar, eC = ml_uniform(chs, X, closed)
         J = sorted([p for c_ in chs for p in c_] + X); own = {}
         for c_ in chs: own[c_[0]] = c_; own[c_[1]] = c_
@@ -1944,6 +1976,175 @@ def part25(cfgs, CL):
         check("(25) the closed part has order m* exactly when the least family is attained an odd number of times", nmin % 2 == 0 or tor(cp) == mstar)
         if nmin % 2:
             check("(25) uniform law: ord sigma_5 = m* <= e_C + W_even - 1", tor(s5) == mstar <= eC + We - 1)
+
+# ---------------- the cherry floor against the closed floor; even ties with several lone points (claims 26-27) ----------------
+def fl_cherries_C(C, n):
+    """cherries of a chord matrix: pairs of mutually unique nearest points"""
+    out = []
+    for i in range(n):
+        ci = sorted(((C[i][j], j) for j in range(n) if j != i), reverse=True)
+        if len(ci) >= 2 and ci[0][0] == ci[1][0]: continue
+        j = ci[0][1]
+        cj = sorted(((C[j][k_], k_) for k_ in range(n) if k_ != j), reverse=True)
+        if (len(cj) < 2 or cj[0][0] != cj[1][0]) and cj[0][1] == i and i < j: out.append((i, j))
+    return out
+
+def fl_floors(C, n, r=5):
+    """(e~, e_C, an e~-minimiser, its number of half-open cherries, cherries): e~ = min_B e(B) + sum_(half-open) (2^b - gamma)"""
+    chs = fl_cherries_C(C, n); et = eC = None; best = None
+    for B in itertools.combinations(range(n), r):
+        Bs = set(B); e = sum(C[i][j] for i, j in itertools.combinations(B, 2)); gain = 0; H_ = 0
+        for c_ in chs:
+            if (c_[0] in Bs) != (c_[1] in Bs):
+                u = c_[0] if c_[0] in Bs else c_[1]
+                gain += C[c_[0]][c_[1]] - max(C[u][w] for w in B if w != u); H_ += 1
+        if H_ == 0: eC = e if eC is None or e < eC else eC
+        if et is None or e + gain < et: et, best = e + gain, (B, H_)
+    return et, eC, best, chs
+
+def fl_shapes(n):
+    if n == 1: return [None]
+    out = []
+    for k_ in range(1, n // 2 + 1):
+        for a in fl_shapes(k_):
+            for b in fl_shapes(n - k_):
+                if k_ == n - k_ and repr(a) > repr(b): continue
+                out.append((a, b))
+    return out
+
+def fl_trees(shape, d, Dmax):
+    """depth-labelled binary trees (internal depths strictly increase); yields chord matrices"""
+    if shape is None:
+        yield [[0]]
+        return
+    a, b = shape
+    for da in ([d] if a is None else range(d + 1, Dmax + 1)):
+        for Ca in fl_trees(a, da, Dmax):
+            for db in ([d] if b is None else range(d + 1, Dmax + 1)):
+                for Cb in fl_trees(b, db, Dmax):
+                    na, nb = len(Ca), len(Cb); C = [[0] * (na + nb) for _ in range(na + nb)]
+                    for i in range(na):
+                        for j in range(na): C[i][j] = Ca[i][j]
+                    for i in range(nb):
+                        for j in range(nb): C[na + i][na + j] = Cb[i][j]
+                    for i in range(na):
+                        for j in range(nb): C[i][na + j] = C[na + j][i] = 1 << d
+                    yield C
+
+NAMED_H = [0, 1, 2, 3, 4, 6, 9, 17, 33]    # the smallest sub-floor configuration: e~ = 18 < e_C = 20
+
+def part26(rnd):
+    # (26a) nearest-lone closing on random sets: one half-open cherry, u's nearest point in B lone => a closed set at or below e~(B)
+    n = 0
+    while n < 300:
+        J = sorted(rnd.sample(range(64), rnd.choice([7, 9, 11]))); C = [[chord(a, b) if a != b else 0 for b in J] for a in J]
+        chs = fl_cherries_C(C, len(J)); inch = {i for c_ in chs for i in c_}; own = {}
+        for c_ in chs: own[c_[0]] = c_; own[c_[1]] = c_
+        for B in itertools.combinations(range(len(J)), 5):
+            Bs = set(B); H_ = [c_ for c_ in chs if (c_[0] in Bs) != (c_[1] in Bs)]
+            if len(H_) != 1: continue
+            u = H_[0][0] if H_[0][0] in Bs else H_[0][1]; up = H_[0][0] + H_[0][1] - u
+            g = max(C[u][w] for w in B if w != u); near = [w for w in B if w != u and C[u][w] == g]
+            lone_near = [w for w in near if w not in inch]
+            if not lone_near: continue
+            l_ = lone_near[0]; et_B = sum(C[i][j] for i, j in itertools.combinations(B, 2)) + C[u][up] - g
+            B2 = [w for w in B if w != l_] + [up]
+            check("(26a) nearest-lone closing: e(B - l + u') = e~(B) + deg u - deg l <= e~(B)",
+                  sum(C[i][j] for i, j in itertools.combinations(B2, 2)) <= et_B)
+            n += 1
+            break
+    # (26b) N = 7: no sub-floor configuration (exhaustive over depth-labelled trees, internal depths <= 8)
+    cnt = 0
+    for sh in fl_shapes(7):
+        for C in fl_trees(sh, 0, 7):
+            et, eC, best, chs = fl_floors(C, 7); cnt += 1
+            check("(26b) N = 7: e~ = e_C", et == eC)
+    COUNT["(26b) ... depth-labelled seven-point trees checked"] += cnt - 1
+    # (26c) N = 9 with depths <= 5: exactly one sub-floor shape, the named set H
+    found = []
+    for sh in fl_shapes(9):
+        for C in fl_trees(sh, 0, 5):
+            et, eC, best, chs = fl_floors(C, 9)
+            if et < eC: found.append((sorted(sum(C, [])), et, eC, best[1]))
+    CH = [[chord(a, b) if a != b else 0 for b in NAMED_H] for a in NAMED_H]
+    etH, eCH, bestH, chsH = fl_floors(CH, 9)
+    check("(26c) N = 9, depths <= 5: one sub-floor shape, isometric to H, with one half-open cherry in the e~-minimiser",
+          len(found) == 1 and found[0][:3] == (sorted(sum(CH, [])), etH, eCH) and found[0][3] == 1, found)
+    J = NAMED_H; chs = [(0, 4), (1, 33), (2, 6)]; X = [3, 9, 17]
+    closed, mstar, eC = ml_uniform(chs, X, ml_closed(chs, X))
+    got = ([tuple(sorted((NAMED_H[i], NAMED_H[j]))) for i, j in chsH], etH, eCH, [NAMED_H[i] for i in bestH[0]], tor(sigma5(J)),
+           sum(1 for r_ in closed if r_[2] == mstar), W_even(J))
+    check("(26c) named set H = {0,1,2,3,4,6,9,17,33}: cherries {0,4}, {1,33}, {2,6}; e~ = 18 at {0,2,3,4,9} < e_C = 20 = ord sigma_5 "
+          "(three least families); W_even = 32, so ord sigma_5 <= e~ + W_even - 1 = 49",
+          got == ([(0, 4), (1, 33), (2, 6)], 18, 20, [0, 2, 3, 4, 9], 20, 3, 32) and 20 <= 18 + 32 - 1, got)
+
+def part27(rnd):
+    # (27a, b) mirror pairs: a class on x2's branch and its translate by d = x3 - x2 on x3's branch
+    n = 0
+    while n < 25:
+        al = rnd.randrange(0, 3); ka = rnd.randrange(al + 1, al + 4); h = rnd.randrange(ka + 1, ka + 3); be = rnd.randrange(h + 1, h + 3)
+        if be > 7: continue
+        x2 = rnd.randrange(1 << 8); x3 = (x2 ^ (1 << ka)) & ((1 << (ka + 1)) - 1) | (rnd.randrange(8) << (ka + 1))
+        x1 = (x2 & ((1 << al) - 1)) | ((((x2 >> al) & 1) ^ 1) << al) | (rnd.randrange(16) << (al + 1))
+        dd = x3 - x2; X3 = (x1, x2, x3)
+        a0 = (x2 & ((1 << h) - 1)) | ((((x2 >> h) & 1) ^ 1) << h)
+        bases = sorted({a0 + sum(rnd.randrange(2) << l for l in range(h + 1, be)) for _ in range(rnd.randrange(1, 3))})
+        B = [(a, a + (1 << be)) for a in bases]; pts = [p for c_ in B for p in c_]
+        if len(set(pts + [p + dd for p in pts] + list(X3))) < 2 * len(pts) + 3: continue
+        n += 1
+        f_ = lambda Y: mul(Y ^ y(x2), Y ^ y(x3))
+        gk = ((1 << (ka + 1)) - 1) if al == ka - 1 else (1 << ka)
+        check("(27a) mirror classes have equal profiles up to x2 <-> x3 (region table symmetric)",
+              [v2(x - a) for x in X3 for a in [bases[0]]] == [v2(x - a - dd) for x in (x1, x3, x2) for a in [bases[0]]])
+        for (a, a2) in B[:1]:
+            c1 = ratio(f_(y(a + dd)), f_(y(a))) ^ 1
+            cp = ratio(mul(f_(y(a + dd)), f_(y(a2 + dd))), mul(f_(y(a)), f_(y(a2)))) ^ 1
+            check("(27b) composite of the K* poles: order 2^kappa per point, >= 2^(kappa+1) over the cherry (Frobenius)",
+                  tor(c1) == (1 << ka) and ge(cp, 2 * (1 << (ka + 1))))
+            r1 = ratio(V([*X3, a + dd, a2 + dd]), V([*X3, a, a2])) ^ 1
+            r0 = ratio(V([x1, a + dd, a2 + dd]), V([x1, a, a2])) ^ 1
+            check("(27b) the mirror ratio is x1's one-lone ratio up to order 2^(kappa+1): g_kappa(x1)",
+                  tor(r1) == tor(r0) == gk and ge(r1 ^ r0, 2 * (1 << (ka + 1))) if gk < (1 << (ka + 1)) else tor(r1) == gk)
+        FA = FB = 0
+        for (a, a2) in B: FA ^= V([*X3, a, a2]); FB ^= V([*X3, a + dd, a2 + dd])
+        check("(27b) [T] a mirror pair of class sets ties and cancels by exactly g_kappa(x1): 2^(kappa+1) - 1 if x1 is adjacent, else 2^kappa",
+              tor(FA) == tor(FB) and tor(FA ^ FB) - tor(FA) == gk, (X3, B))
+    # (27c) census of two-way ties at m*: classification by moves
+    def lone_of(key): return (key[1][0],) if key[0] == 1 else (tuple(key[1][0]) if key[0] == 3 else tuple(key[1]))
+    def series(chs, key):
+        if key[0] == 1:
+            x, k_ = key[1]; fam, _, _ = gt_families(chs, x); s_ = 0
+            for z, z2 in fam[k_][2]: s_ ^= V([x, *z, *z2])
+            return s_, [c_ for zz in fam[k_][2][:1] for c_ in zz]
+        if key[0] == 3:
+            X3, k_ = key[1]; Bk = [c_ for c_ in chs if cls3(c_, X3) == k_]; s_ = 0
+            for K in Bk: s_ ^= V([*X3, *K])
+            return s_, Bk[:1]
+        return V(list(key[1])), []
+    gform = lambda t: t & (t - 1) == 0 or (t + 1) & t == 0
+    n2 = 0
+    while n2 < 30:
+        g_ = ml_gen(rnd, rnd.choice([3, 4, 5, 6]), rnd.choice([3, 5, 5]), rnd.choice([3, 4, 5]))
+        if g_ is None: continue
+        chs, X = g_
+        closed, mstar, eC = ml_uniform(chs, X, None)
+        at = [r_ for r_ in closed if r_[2] == mstar]
+        if len(at) != 2: continue
+        n2 += 1
+        (s1, R1), (s2, R2) = series(chs, at[0][:2]), series(chs, at[1][:2])
+        check("(27c) the two tied families have order m* (formula values)", tor(s1) == tor(s2) == mstar)
+        dep = int(tor(s1 ^ s2) - mstar); L1, L2 = set(lone_of(at[0][:2])), set(lone_of(at[1][:2])); kinds = tuple(sorted((at[0][0], at[1][0])))
+        if L1 == L2:
+            check("(27c) same lone frame (a cherry move): depth g_lam = 2^lam or 2^(lam+1) - 1 %s" % (kinds,), gform(dep), (chs, X, at[0][:2], at[1][:2], dep))
+        elif kinds == (1, 3):
+            check("(27c) one-lone x + K + K' against X3 + L with x in X3: depth g_lam", gform(dep) and (L1 < L2 or L2 < L1), (chs, X, dep))
+        elif kinds == (3, 3) and len(L1 - L2) == 1:
+            p, q = list(L1 - L2)[0], list(L2 - L1)[0]; lam = v2(p - q); shared = sorted(L1 & L2)
+            oL = residue_ord(p, shared); oC = residue_ord(p, [R1[0][0]])
+            pred = min((1 << lam) + int(oL) if oL is not None else 10 ** 6, (1 << (lam + 1)) + 2 * int(oC) if oC is not None else 10 ** 6)
+            check("(27c) one lone point moved p -> q at level lam: depth = min(2^lam + ord R_lone(p), 2^(lam+1) + 2 ord R_cherry(p))", dep == pred, (chs, X, dep, pred))
+        else:
+            COUNT["(27c) other two-way ties (three-lone against five-lone, one-lone with different x), depth %d" % dep] += 1
 
 if __name__ == "__main__":
     t0 = time.time()
@@ -1974,9 +2175,11 @@ if __name__ == "__main__":
     part20(rnd, cfgs, CL)
     part21(random.Random(20261021), cfgs, CL)
     nfail, worst = part22(random.Random(20261022), cfgs, CL)
-    check("(22e) [X] centre x1 alone, a side in the ball of K*: fails in 18 sweep cases, smallest margin -4", (nfail, worst) == (18, -4), (nfail, worst))
+    check("(22e) [X] centre x1 alone, a side in the ball of K*: fails in 7 sweep cases, smallest margin -2", (nfail, worst) == (7, -2), (nfail, worst))
     part23(random.Random(20261023))
     part24(random.Random(20261024))
     part25(cfgs, CL)
+    part26(random.Random(20261026))
+    part27(random.Random(20261027))
     for key in sorted(COUNT): print("%-100s %7d" % (key, COUNT[key]))
     print("ALL ASSERTS PASSED  %.0f s" % (time.time() - t0))

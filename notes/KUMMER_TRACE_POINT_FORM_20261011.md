@@ -2406,6 +2406,37 @@ checks). The inside cases are closed directly by the case table.
 
 *Gap.* Even ties with several lone points: mirror classes on `K*`'s branches, and mixed one-lone/three-lone ties.
 
+**The cherry floor against the closed floor `[P]` / `[T]` / `[C]`** (harness `experiments/o026qj_two_tree_cap.py`, claim 26).
+- *Reduction `[P]`.* Theorem 24.3's pair closing works for any `|H| ≥ 2`, so a minimiser for `ẽ` can be taken with a single half-open point `u`.
+  If a nearest point `ℓ` of `u` in `B` is lone, then `e(B − ℓ + u′) = ẽ(B) + deg_B u − deg_B ℓ ≤ ẽ(B)`. So `ẽ < e_C` needs `u` to sit next to a
+  full cherry (a quad), together with two lone points that are close to each other. These must stay lone, which takes a deeper protector
+  cherry; hence `N ≥ 9`.
+- *`N ≤ 7` `[P]`.* `ẽ = e_C`, by cases on the numbers of cherries and lone points. `[T]` It also held on all 6,195 seven-point trees with
+  depths `≤ 7`.
+- *First failure `[P]`.* `H = {0,1,2,3,4,6,9,17,33}`: cherries `{0,4}, {2,6}, {1,33}` and lone points `3, 9, 17`.
+  - `ẽ = 18`, attained at `{0,2,3,4,9}`, while `e_C = 20 = ord σ₅` (three least families) and `W_even = 32`.
+  - The `ẽ`-form of the law holds there easily: `20 ≤ 18 + 31`.
+- *Census `[T]`.* `H` is the only nine-point shape with depths `≤ 5`. Among the 107,964 nine-point trees with depths `≤ 7` there are 87
+  sub-floor shapes, all with three cherries and three lone points. Their gaps `e_C − ẽ` run from 2 to 14, and the `ẽ`-form's slack is `≥ 29`
+  throughout.
+- *Status.* The proved law is the `e_C` form. The `ẽ`-form `ord σ₅ ≤ ẽ + W_even − 1` remains `[C]`. (The sampled remark "`ẽ = e_C` on every shape
+  checked" in the recomputed (S) table missed `H`, which needs depth 5. The table's maxima for `e_C` are exhaustive and unaffected.)
+
+**Even ties with several lone points `[P]` / `[T]`** (claim 27).
+- *Mirror classes `[P]`.* A class set on `x₂`'s branch at depth `h` and its translate across `K*`'s ball (by `d`, with `v₂ d = κ`) have mirrored
+  profiles, so their values are equal.
+- *Mirror depth.* A mirror pair cancels by exactly `g_κ(x₁)`: `2^{κ+1} − 1` if `x₁` sits next to `K*` (`α = κ − 1`), and `2^κ` otherwise.
+  - Picture: translating across `K*`'s ball swaps the two `K*` poles, and their combined factor deviates only at `2^{κ+1}` over a cherry
+    (Frobenius). So only `x₁` is left as a pole, and the one-lone DO at level `κ` decides.
+  - This is `[P]` for one cherry, and `[T]` for class sets: 25 in the harness, and 99 + 46 mirror ties in scratch.
+- *Other two-way ties `[T]`.* Each is a single move between the two families, with a depth law for each kind of move:
+  - a cherry move inside one lone frame: `g_λ`;
+  - a lone point moved `p → q` at level `λ`: `min(2^λ + ord R_lone(p), 2^{λ+1} + 2·ord R_cherry(p))`;
+  - three-lone against five-lone: mostly `g`-form.
+
+  Ties between one-lone families with different `x` are open. Ties with the same `x` reduce to `J_x` and the one-lone shape theorem `[P]`.
+- *Law with an even count `[T]`.* On 120 tries with `N ≤ 13`, `ord σ₅ ≤ e_C + W_even − 1` and `≤ ẽ + W_even − 1`, with slack `≥ 12`.
+
 **Even ties at the least family `[P]` / `[T]`** (harness `experiments/o026qk_even_ties.py`, about 50 s). Take `r` perfect cherry trees, whose
 steps may be `2^ℓ` times any odd number, and one lone point `x`. Merge them canonically: join sibling twins into one tree until none are left.
 - Write `A_v = 2^{β_v} + 2^{m_v+1} + Σ_{ℓ∈D_v} g_ℓ`. Then `face(v,w) = A_v + A_w + 2^{κ+2}`, and the top diagonal of `v` is the face of its two
@@ -3099,7 +3130,9 @@ pattern. What it still needs:
    ("Ties with one lone point, completed"). Two narrow cases remain `[T]`: split committees between `m*` and the final value of a tie, and an
    absorbed cap.
    With several lone points (any odd number): the family formulas, the uniform bound and G2 are all `[P]` (§27.5f, claims 20–25). So
-   `ord σ₅ = m* ≤ e_C + W_even − 1` whenever the least family is attained an odd number of times. Even ties with several lone points are open. Beyond one lone point
+   `ord σ₅ = m* ≤ e_C + W_even − 1` whenever the least family is attained an odd number of times. Even ties with several lone points are
+   partly done: the mirror depth is `[P]` for one cherry, and the other move laws are `[T]`. The cherry-floor form (with `ẽ`) is `[C]`, because
+   `ẽ < e_C` first happens at `N = 9`. Beyond one lone point
    it is open, and committee types with three lone points can sit below the minimum individually.
 6. **The dilation law for `σ₅` at `N ≥ 9`.** `[T]` It holds on 168 sets with `N = 9, 11, 13` and has no counterexample. The facet case is
    Theorem 27.11. By the square law, the parity rule R(k) and the bit-0 lemma (§27.5e), it reduces to a single input, a clean
