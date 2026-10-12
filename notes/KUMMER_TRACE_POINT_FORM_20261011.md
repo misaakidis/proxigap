@@ -4947,6 +4947,12 @@ The prize is not proved.
   - `[T]` Ties of the minimal node are exactly the top split together with the first odd|odd split inside the even child. These are the
     three-atom configurations.
 
+- `[D]` *Relation to claim 29.* The tournament is the negacyclic picture written fold by fold. Its leaves are the coefficients of
+  `f mod (x^{R/2} + 1)`, and `Z₂[ζ_R] = Z₂[x]/(x^{R/2} + 1)` reduces mod 2 to `F₂[x]/(x + 1)^{R/2}`. So
+  `v(f(ζ_R)) = (R/2)·cont₂(f mod x^{R/2} + 1) + ord_{x+1}(primitive part mod 2)`.
+  - The `+1` tie rule is a per-fold reading of this, and zone folding is its polyphase step.
+  - The Fox `[X]` there still applies: an obstruction must reach precision `v(G)`.
+  - What is new is the exact per-fold tie cost and the dictionary to FRI, not a new source of depth information.
 - `[C]` **What remains, as one integer statement.** In the birth window `n₀ ≤ n ≤ λ(J)` (linear in `n₀` by the top law, `λ ≤ 2D`), some
   diameter difference `C_r − C_{r+n}` of the certificate has small 2-adic valuation, layer by layer in the Witt digits. R1 (doubly
   cancelling kinks) is then a forbidden pattern of leaf valuations. The prize is not proved.
