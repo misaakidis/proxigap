@@ -553,7 +553,39 @@ Claims added for (C_lin) (Kummer note section 27.9, continued).
  (117) [D] Status.  For every odd N, R2 follows from the Stieltjes property together with one finite statement, the base window
           v(U_n(H_2m)) >= L(n) for n < N and all Taylor pieces of P = e_N^2 Q at that N; it is checked exactly for N <= 13, and the minimum
           is always the top piece's law, so a general proof needs the lower pieces' values only up to n = N - 1.  The prize is not proved.
-Runtime: about 2 minutes (121 s measured).  The prize is not proved.
+ (118) [P] The Taylor expansion in closed form.  With eta = w + t (e1(w) = 0, N odd), e_N(eta) = F(t) = prod (t + w_i), e_(N-1)(eta) = F'(t),
+          e1(eta) = t, e2(eta) = e2 + c t^2, e3(eta) = e3 + t e2 + c t^3, c = C(N,2) = C(N,3) = [N = 3 mod 4] mod 2, and t F'(t) = t^N B(s),
+          F(t) = t^(N-1) (t B(s) + A(s)), s = t^-2 (A, B the odd and even parts of claim 94):
+              P(w + t) = t^(2N-2) A(s) [e3 B(s) + (e2 + c t^2) A(s)] = t^(2N-2) B(s)^2 [e3 rho(s) + e2 rho(s)^2] + c t^(2N) A(s)^2,
+          all the t-terms of e1 e3 F'^2 + (e3 + e1 e2) F' F + e2 F^2 cancelling in pairs.  So H_(2(N-1-j)) = [s^j] of the bracket, and the
+          top pieces are H_(2N-4) = (1 + c) e3^2, H_(2N-6) = e3 e5.  Checked against claim 110's pieces for N = 7, 9, 11, 13.
+ (119) [P] All n at once.  D_y := sum_n y^n U_n is the derivation with weight 1/(1 + w y) + S(y), S(y) = sum_n P_n y^n = 1/(1 + y rho(y^2))
+          (P_0 = N = 1).  From D_y log f(z) = z^2 y (rho(y^2) + rho(z^2)) / ((z + y)(1 + z rho(z^2))(1 + y rho(y^2))), splitting even and odd
+          parts in z: with v = y^2 and Delta = (rho(v) + rho(s))/(v + s),
+              D_y e3 = rho(v)/(y (1 + y rho(v))),   D_y e2 = rho(v)/(1 + y rho(v)),   D_y rho(s) = s y (1 + y rho(s)) Delta/(1 + y rho(v)),
+          and since U_n kills squares,
+              sum_n y^n sum_m t^(2m) U_n(H_2m) = t^(2N-2) B(s)^2 (1 + y rho(s)) T(v, s) / (y (1 + y rho(v))),
+              T(v, s) = rho(v) rho(s) + e3 v s (rho(v) + rho(s))/(v + s).
+          Checked coefficientwise (all pieces, n <= 10, 12, 10) at N = 7, 9, 11, and at N = 13 in scratch.
+ (120) [P] Kernel factorization.  Write rho = e3 s/psi(s), psi = 1 + g1 s/(1 + g2 s/(1 + ...)), 1 + psi = g1 s V, V = 1/(1 + g2 s X), X the
+          tail from g3.  Then
+              T(v, s) = e3^2 g1 g2 v^2 s^2 V(v) V(s) / (psi(v) psi(s)) * (s X(s) + v X(v))/(s + v) = sigma5 v^2 s^2 Omega(v, s),
+          and the v^a s^b coefficient of Omega is a polynomial in the g's, homogeneous of degree a + b.  Checked for a, b <= 6 at N = 7, 9, 11
+          (every monomial of [v^a s^b] T is e3^2 g1 g2 times a g-monomial of degree (a - 2) + (b - 2)).
+ (121) [P] The base window for every N, with room for the lower pieces.  Grade e3 by 3, each g by 1, s and v by -1, y by -1/2.  Then
+          B(s)^2, V, 1/psi, Omega, (1 + y rho(s)) and 1/(1 + y rho(v)) have weight >= 0 (y rho has weight 3/2), so by (119)-(120) the coefficient
+          of y^n s^j is sigma5 times a polynomial of weight >= n/2 + j - 7/2, and it vanishes for n <= 2.  Hence, for every odd N, every piece
+          H_2m (j = N - 1 - m >= 2) and every n >= 1, every monomial of U_n(H_2m) is divisible by e3^2 g1 g2 with value
+              v >= ceil((n - 3)/2) + (j - 2),
+          the top piece (j = 2) carrying the law of claim 107 and each lower piece j - 2 more.  With claim 115 (2 ceil((n - 3)/2) >=
+          2^floor(log2 n) - 2 for all n): the 2-adic Stieltjes property (o026qr claim 12) implies R2 for every odd N (given o026qn claims 35,
+          37, 39 and the S-fraction of rho existing), with no base-window computation and no interpolation bound.
+ (122) [D] On the Stieltjes property itself (o026qr claim 15's tropical gluing).  The g_i are ratios of committee sums sigma_(2k+1)
+          and twisted sums tau_(2k+1) (o026qr claim 13), g_(2k) = sigma_(2k+3) tau_(2k-1)/(sigma_(2k+1) tau_(2k+1)), so integrality needs the
+          exact orders of the denominators, not lower bounds; the tropical convolution gives lower bounds (exact on 175 of 180), and strong
+          convexity of the sigma-profile controls only the rungs g_(2k) g_(2k+1) (o026qn claim 43), not each g.  A gluing proof needs the
+          tau-profile and the exactness of both convolutions.  The prize is not proved.
+Runtime: about 2 minutes (127 s measured).  The prize is not proved.
 """
 import collections
 import itertools
@@ -2745,6 +2777,119 @@ def hensel_claims(t0):
     print(f"(114)-(117) U_n = sum e_j U_(n-j) for n >= N; min value of U_n(H_2m) over all pieces = (n-3)/2 (n odd), >= n/2 (n even) "
           f"for n <= 16, 12, 10 at N = 7, 9, 11 [{time.time() - t0:.0f} s]")
 
+
+# ---- claims (118)-(122): all Taylor pieces and all n at once -- the generating function ----
+def gf_series_check(N, NY):
+    """sum_n y^n sum_m t^(2m) U_n(H_2m) == t^(2N-2) B(sigma)^2 (1 + y rho(sigma)) T(y^2, sigma) / (y (1 + y rho(y^2))), coefficientwise"""
+    H, U = tp_pieces(N)
+    nv = N - 1
+    one = {tuple([0] * nv)}
+    E = {0: one, 1: set()}
+    for k in range(2, N + 1):
+        E[k] = {tuple(1 if i == k - 2 else 0 for i in range(nv))}
+    NJ = N + 1
+    IM = NY // 2 + NJ + 4
+    def bmul(a, b, ny):
+        out = collections.defaultdict(set)
+        for (n1, j1), p1 in a.items():
+            for (n2, j2), p2 in b.items():
+                if n1 + n2 <= ny and j1 + j2 <= NJ:
+                    out[(n1 + n2, j1 + j2)] ^= tp_mul(p1, p2)
+        return {k: v for k, v in out.items() if v}
+    def badd(*xs):
+        out = collections.defaultdict(set)
+        for x in xs:
+            for k, v in x.items():
+                out[k] ^= v
+        return {k: v for k, v in out.items() if v}
+    r = [set() for _ in range(IM + 1)]
+    for i in range(1, IM + 1):
+        acc = set(E[2 * i + 1]) if 2 * i + 1 <= N else set()
+        for k in range(1, i):
+            if 2 * k <= N:
+                acc ^= tp_mul(E[2 * k], r[i - k])
+        r[i] = acc
+    W = NY + 4
+    rho_s = {(0, i): r[i] for i in range(1, IM + 1) if r[i]}
+    rho_v = {(2 * i, 0): r[i] for i in range(1, IM + 1) if r[i] and 2 * i <= W}
+    Dl = {(2 * a, b): r[a + b + 1] for a in range(W // 2 + 1) for b in range(NJ + 1) if a + b + 1 <= IM and r[a + b + 1]}
+    T = badd(bmul(rho_v, rho_s, W), bmul({(2, 1): E[3]}, Dl, W))
+    yrv = bmul({(1, 0): one}, rho_v, W)
+    inv, pk = {(0, 0): one}, {(0, 0): one}
+    for _ in range(W):
+        pk = bmul(pk, yrv, W)
+        if not pk:
+            break
+        inv = badd(inv, pk)
+    K = bmul(bmul(badd({(0, 0): one}, bmul({(1, 0): one}, rho_s, W)), T, W), inv, W)
+    K = {(n - 1, j): v for (n, j), v in K.items()}
+    B2 = {(0, 2 * i): tp_mul(E[2 * i], E[2 * i]) for i in range(N // 2 + 1)}
+    G = bmul(B2, K, NY)
+    checked = 0
+    for n in range(NY + 1):
+        for j in range(NJ + 1):
+            m2 = 2 * (N - 1 - j)
+            rhs = U(n, H[m2]) if (n >= 1 and m2 >= 0 and m2 in H) else set()
+            assert G.get((n, j), set()) == rhs, (N, n, j)
+            checked += 1
+    return checked
+
+
+def kernel_check(N, AB):
+    """T(v, s) = e3^2 g1 g2 v^2 s^2 Omega(v, s) with Omega's v^a s^b coefficient homogeneous of degree a + b in the g's (no e3)"""
+    e, one = tp_continuants(N)
+    M = N - 2
+    IM = 2 * AB + 4
+    r = [set() for _ in range(IM + 1)]
+    for i in range(1, IM + 1):
+        acc = set(e[2 * i + 1]) if 2 * i + 1 <= N else set()
+        for k in range(1, i):
+            if 2 * k <= N:
+                acc ^= tp_mul(e[2 * k], r[i - k])
+        r[i] = acc
+    cnt = 0
+    for a in range(1, AB + 1):
+        for b in range(1, AB + 1):
+            # [v^a s^b] T = r_a r_b + e3 * r_(a+b-1)  (Delta coefficient of v^(a-1) s^(b-1) is r_(a+b-1))
+            c = tp_mul(r[a], r[b]) ^ tp_mul(e[3], r[a + b - 1])
+            if a < 2 or b < 2:
+                assert not c, (a, b)
+                continue
+            for mono in c:
+                assert mono[0] == 2 and mono[1] >= 1 and mono[2] >= 1 and sum(mono[1:]) - 2 == (a - 2) + (b - 2), (a, b, mono)
+                cnt += 1
+    return cnt
+
+
+def genfun_claims(t0):
+    checked = {N: gf_series_check(N, NY) for N, NY in ((7, 10), (9, 12), (11, 10))}
+    kern = {N: kernel_check(N, 6) for N in (7, 9, 11)}
+    # closed form of the Taylor expansion: P(w + t) = t^(2N-2) A(s) [e3 B(s) + (e2 + c t^2) A(s)], s = t^-2, c = [N = 3 mod 4]
+    for N in (7, 9, 11, 13):
+        H, _ = tp_pieces(N)
+        nv = N - 1
+        one = {tuple([0] * nv)}
+        E = {k: {tuple(1 if i == k - 2 else 0 for i in range(nv))} for k in range(2, N + 1)}
+        E[1] = set()
+        E[0] = one
+        A = {i: E[2 * i + 1] for i in range((N - 1) // 2 + 1) if 2 * i + 1 <= N}
+        B = {i: E[2 * i] for i in range((N - 1) // 2 + 1)}
+        c = 1 if N % 4 == 3 else 0
+        Psi = collections.defaultdict(set)      # coefficient of s^j of A (e3 B + e2 A) + c t^2 A^2 (t^2 = s^-1)
+        for i, a in A.items():
+            for k, b in B.items():
+                Psi[i + k] ^= tp_mul(tp_mul(E[3], a), b)
+            for k, a2 in A.items():
+                Psi[i + k] ^= tp_mul(tp_mul(E[2], a), a2)
+                if c:
+                    Psi[i + k - 1] ^= tp_mul(a, a2)
+        for j, poly in Psi.items():
+            assert H.get(2 * (N - 1 - j), set()) == poly, (N, j)
+        assert all(Psi.get(N - 1 - k // 2, set()) == v for k, v in H.items())
+    print(f"(118)-(122) P(w + t) = t^(2N-2) A (e3 B + (e2 + c t^2) A); sum_n y^n sum_m t^(2m) U_n(H_2m) = t^(2N-2) B^2 (1 + y rho) T/(y (1 + y rho(y^2))) "
+          f"({checked[7]}, {checked[9]}, {checked[11]} coefficients at N = 7, 9, 11); T = sigma5 v^2 s^2 Omega ({sum(kern.values())} monomials) "
+          f"[{time.time() - t0:.0f} s]")
+
 if __name__ == "__main__":
     t0 = time.time()
 
@@ -2855,4 +3000,5 @@ if __name__ == "__main__":
     raised_family_claims(t0)
     lower_piece_claims(t0)
     hensel_claims(t0)
+    genfun_claims(t0)
     print("all claims pass.  The prize is not proved.")

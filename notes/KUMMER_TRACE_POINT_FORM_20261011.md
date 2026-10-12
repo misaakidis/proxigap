@@ -4323,6 +4323,27 @@ claim 27).
     ladder.
   - The prize is not proved.
 
+**The squeeze for every odd `N` rests on one conjecture: a generating function for all certificate pieces `[P]` / `[D]`** (harness `experiments/o026qp_no_carry.py`, claims 118–122).
+- `[P]` (118) *Closed Taylor expansion.* With `η = w + t`:
+  - `e_N(η) = F(t)`, `e_{N−1}(η) = F′(t)`, `e₁(η) = t`;
+  - `e₂(η) = e₂ + ct²` and `e₃(η) = e₃ + te₂ + ct³`, where `c = [N ≡ 3 mod 4]` (Lucas);
+  - with `s = t^{−2}`, `tF′(t) = t^NB(s)` and `F(t) = t^{N−1}(tB + A)`.
+  
+  Then **`P(w + t) = t^{2N−2}B²(e₃ρ + e₂ρ²) + c·t^{2N}A²`**. The square term is killed by every `U_n`. In particular `H_{2N−4} = (1+c)e₃²` and
+  `H_{2N−6} = e₃e₅`.
+- `[P]` (119) *All `n` at once.* With `D_y = Σ_ny^nU_n`, `v = y²` and `T(v, s) = ρ(v)ρ(s) + e₃vs(ρ(v) + ρ(s))/(v + s)`:
+  **`Σ_ny^nΣ_mt^{2m}U_n(H_{2m}) = t^{2N−2}B(s)²(1 + yρ(s))T(v, s)/(y(1 + yρ(v)))`**. Checked coefficient by coefficient at `N = 7, 9, 11` (13 in
+  scratch).
+- `[P]` (120) *Kernel.* `T = σ₅·v²s²·Ω`, where every `v^as^b` coefficient of `Ω` is a polynomial in the S-fraction coefficients `g_i`, homogeneous
+  of degree `a + b`.
+- `[P]` (121) *Consequence.*
+  - Every `U_n(H_{2m})` is `σ₅` times monomials of weight `≥ ⌈(n−3)/2⌉ + (j − 2)`, uniformly in `N`.
+  - With claim 115, **the 2-adic Stieltjes property (o026qr claim 12) implies R2 for every odd `N`**.
+  - Inputs: o026qn claims 35, 37 and 39, and existence of the S-fraction (it fails only in degenerate cases such as `P₅ = 0`).
+- `[D]` (122) The Stieltjes property itself is not reached by the tropical gluing (o026qr claim 15). That gluing gives lower bounds on the
+  committee-sum orders, and strong convexity controls only products of neighbouring `g`'s. A proof needs a matching `τ`-profile convolution and
+  exactness of both. **The whole squeeze now rests on o026qr claim 12.** The prize is not proved.
+
 **The resonance route: the frequency-pulling series `[P]` / `[T]` / `[D]` / `[C]`** (harness `experiments/o026qo_lift_depth.py`, claim 17).
 *Dictionary.* `P(u) = Σ_{j≤8} h_j u^j` is the response function, `u₀ = w₀ − 1` the commensurate driving frequency, `r₁` the natural frequency,
 and `excess = v(u₀ − r₁) − 16` the small divisor. Nothing below uses Liouville, the product formula or norms.

@@ -22,6 +22,15 @@
 - *Update (o026qo claims 30, 41):* `R5 = p^{20} + (weight ≥ 28)` proves the char-2 five-point lemma and the cherry-swap pair law; **(Tw-formal) is
   proved**: the twist is `x·dσ₅/dx` and `σ₅ ∈ F₂[x + 1/x]`, so the derivative cannot lower its order. Link (C) needs only (F′) above `3n/4` and `T′`'s deficit
   below `n`.
+- *Update (Kummer note §§27.8–27.11; harnesses o026qn 35–46, o026qo 47–59, o026qp 83–122, o026qr 1–15).*
+  - **R2, the squeeze, for every odd `N`, follows from one conjecture:** the 2-adic Stieltjes property of Box points (o026qr claim 12 `[C]`).
+    For centred Box points, the S-fraction of `ρ = f_odd/(z f_even)` has `u`-integral coefficients. No failure in about 16,800 sets.
+    The reduction is `[P]` (o026qp 105–121: Hankel/committee dictionary, Hensel weight series, Newton recurrence, closed generating function).
+    At `N = 7` there is also a direct tree route (o026qn 46), down to one separation lemma.
+  - **R1, the lift kinks, at every `e = 1` odd-attainment vertex tie,** rests on one five-point statement (o026qo claim 59). On the antipodal
+    locus, `B₅`'s first Hasse derivative sits at its height-1 vertex, and higher ones pay a full turn each. Proved at late fold-time; no
+    exception at levels 32, 64 and 128.
+  - Not covered: even attainment, `e = 2`, coincidence folds.
 - *Finished:* `N = 7` complete level-128 census `c128all` (scratch run): 105,183 necklace representatives × 64 lifts = 6,731,712 certificates, **no zero certificate**, maximum excess 144 (histogram 0..144 in steps of 8). R2 at `N = 7` now reduces to one Hankel-minor inequality, `ord det[[P₃,P₅],[P₇,P₉+P₃³]] ≥ ord det[[P₃,P₅],[P₅,P₇]] + 2` (o026qn claim 40); R1 to the second-order term at Kummer closeness `3n/2` (o026qo claims 47–52). **The prize is not proved.**
 
 **2026-10-10 CHECKPOINT 4 (collaboration round 2; framework §§122–127 (mine: 123, 125, 127; peer: 122, 124, 126), harnesses `o026jl`–`o026jq`; head bcc348fa).**
