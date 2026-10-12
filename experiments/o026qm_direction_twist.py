@@ -40,7 +40,31 @@ Claims (each asserted below with counts; seed 5).
       doubles to 2^(m+3) - 1), so m*(2K) = 2 m*(K) + u(F*).  With F5 (ord sigma_5 = m* for an odd minimum, at K and 2K) this is the
       dilation law: ord sigma_5(2K) = 2 ord sigma_5(K) + (ord sigma_5(K) mod 2).  Series check.
   (12g) [T] (Gamma) in the one-lone-point model: geometric = Box order iff the least family uses no odd-led direction; else geometric > Box.
-Runtime: about 50 seconds.  The prize is not proved.
+  (13) The Box side is Lucas too, and (Gamma) at m <= 3 for every K (note section 27.5h).  Exact F2[x^(+-1)] arithmetic.  Y_v = pi y_v =
+      x^(-2v) + x^(2v+1); box = pi-order of sigma_m(y), geo = pi-order of sigma_m(x^(2K)) = 2 alpha, alpha = w(E) the Lucas weight of (12a).
+  (13a) [P] Dickson injection form.  Y = u + x/u (u = x^(-2v)) and u^i + (x/u)^i is monic of degree i in Y, so mod 2
+        sigma_m(Y) = sum over injections g:[0,m) -> K of prod_(i>=1) Y_g(i)(x^i): each rank i picks ONE of the two mirror points of its
+        node, at scale i.  Lucas word: box + C(m,2) = w({sum_i i p_i : p_i in {-2g(i), 2g(i)+1}}).  Chord: y_a + y_b = (x^-2a + x^-2b)
+        [2(a+b)+1]_x.
+  (13b) [P] Twist expansion.  With E_n = 1 + x^-n and R_j = sum_C V(x^C) e_j(E_(a+b) : a<b in C) (j twisted chords),
+        sigma_m(Y) = sum_j pi^(D-j) R_j(x^2), D = C(m,2).  The even-j part is pi^D U^2 and the odd-j part pi^(D-1) W^2, so they cannot cancel;
+        sigma_m(y) is a T-function, so box = 2 ord U, U = R_0 + R_2/pi + R_4/pi^2 + ...: an odd number of twisted chords never sets the order.
+        Galois zeta: sigma(R_j) = sum over binary supersets i of j of R_i (from sigma Phi(rho) = rho^D Phi(1/rho)).
+  (13c) [P] (Gamma) at m = 2 (N even) and m = 3 (N odd), every K.  P = sum_(v in K) x^v, Pb = P(1/x), G = P^3 + P(x^3) (alpha = ord G),
+        H = 1 + P Pb (a T-function, h = ord H even >= 4), Z = x G + H Pb.  (i) sigma_3(Y) = Gb(x^2) + x^3 G(x^2) + x H(x^2)(Pb(x^2) + x P(x^2)),
+        so sqrt(sigma_3(Y)) = X (Z + X sigma Z) with X^2 = x and (ii) box = 2 ord Z - 2.  With delta = G/P^3 and N = P Pb: delta + sigma delta +
+        delta sigma delta = (N^3 + N(x^3))/N^3, and x -> x^3 sends T to T + T^3, so (v) ord(N^3 + N(x^3)) >= min(h + 4, 2h).  The Galois
+        parity test then gives (iv) alpha odd => h <= alpha - 3 and (iii) h = alpha => ord Z = alpha + 1.  Hence box = 2 alpha = geo iff h = alpha,
+        else box = 2 min(h, alpha) - 2; box = geo iff box = 0 mod 4 iff L even; ord Gamma - L = 1 + max(0, alpha - h), never 2.
+  (13d) [T] (Gamma) census, every m >= 2: box <= geo, with equality iff m is even or box = 0 mod 4 (90,359 cases in a scratch run).
+  (13e) [P] R_2 = C(D,2) G + (D-1) Lambda_1 + Lambda_2, Lambda_r = sum_g x^(e(g) - 2r g(r)): the paired twist is the injection sum with rank 1
+        or rank 2 negated.  [T] m = 4..7: box = 2 alpha if ord(R_2 + G) = alpha, else 2 min(ord(R_2 + G), alpha) - 2; for odd m, alpha odd =>
+        ord(R_2 + G) < alpha, which is then even; for even m, ord(R_2 + G) = alpha.  This is the m = 3 theorem with H Pb replaced by R_2 + G.
+  (13f) [T] The uniform law ord_T sigma_5 <= e_C + W_even - 1 on the horizon sets (the W_even set at N = 17, the 9-point counterexamples of
+        o026qe (8) to the plain law, the 17-point two-cube set, NT1, LS9, RES13) and on random sets.  As a Lucas statement:
+        cosine-led K: U(K) w(E_5) <= e_C + W_even - 1; sine-led K: ord_T sigma_5 = min(w(E_5), w(flip word)) - 1 <= e_C + W_even - 1.
+        [X] U(K) alone fails on sine-led sets: K = {9,12,21,29,33,38,39}, w(E_5) = 36 > 31 >= ord_T sigma_5 = 27.
+Runtime: about 70 seconds.  The prize is not proved.
 """
 import os, sys, random, itertools, collections
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -248,6 +272,179 @@ def part12(rnd):
                 ser_left -= 1; o2 = QL.tor(QL.sigma5([2 * j for j in J]))
                 check("(12f) [P] series: ord sigma_5(2K) = 2 ord sigma_5(K) + (ord mod 2)", o2 == 2 * box + int(box) % 2)
 part12(random.Random(12))
+
+# ---------------- (13) the Box side is Lucas too; (Gamma) at m <= 3 for every K; the uniform law as a binary statement. ----------------
+import functools
+# Exact F2[x^(+-1)] arithmetic: a Laurent polynomial is a pair (bits, shift) with value x^shift * bits(x).
+def _n13(p):
+    b, s = p
+    if b == 0: return (0, 0)
+    t = (b & -b).bit_length() - 1; return (b >> t, s + t)
+def _add13(p, q):
+    s = min(p[1], q[1]); return _n13(((p[0] << (p[1] - s)) ^ (q[0] << (q[1] - s)), s))
+def _mul13(p, q):
+    a, b, r = p[0], q[0], 0
+    while b:
+        if b & 1: r ^= a
+        a <<= 1; b >>= 1
+    return _n13((r, p[1] + q[1]))
+def _mono13(e): return (1, e)
+def _sub13(p, k):
+    """p(x^k), k a nonzero integer"""
+    b, s, e, out = p[0], p[1], 0, []
+    while b:
+        if b & 1: out.append(k * (e + s))
+        b >>= 1; e += 1
+    if not out: return (0, 0)
+    lo = min(out); return _n13((sum(1 << (z - lo) for z in out), lo))
+def _ord13(p): return 10 ** 9 if p[0] == 0 else ordx1(p[0])
+def _sum13(ps):
+    acc = (0, 0)
+    for p in ps: acc = _add13(acc, p)
+    return acc
+def _Y13(v, k=1): return _add13(_mono13(-2 * v * k), _mono13((2 * v + 1) * k))      # Y_v(x^k), Y_v = x^(-2v) + x^(2v+1) = pi y_v
+def _V13(nodes):
+    r = (1, 0)
+    for a, b in itertools.combinations(nodes, 2): r = _mul13(r, _add13(a, b))
+    return r
+def _sigY13(K, m): return _sum13(_V13([_Y13(v) for v in C]) for C in itertools.combinations(K, m))
+def _box13(K, m): return _ord13(_sigY13(K, m)) - m * (m - 1) // 2                       # pi-order of sigma_m(y)
+def _geo13(K, m): return ordx1(sigma_poly(K, m)) * 2                                      # pi-order of sigma_m(x^(2K))
+def _R13(K, m):
+    """R_j = sum_C V(x^C) e_j(E_(a+b) : a<b in C), E_n = 1 + x^-n, j = 0..D"""
+    D = m * (m - 1) // 2; R = [(0, 0)] * (D + 1)
+    for C in itertools.combinations(K, m):
+        V_ = _V13([_mono13(v) for v in C]); el = [(1, 0)]
+        for a, b in itertools.combinations(C, 2):
+            Ea = _add13((1, 0), _mono13(-(a + b))); new = el + [(0, 0)]
+            for j in range(len(el)): new[j + 1] = _add13(new[j + 1], _mul13(el[j], Ea))
+            el = new
+        for j in range(D + 1): R[j] = _add13(R[j], _mul13(V_, el[j]))
+    return R
+def _cherries13(K):
+    return [(p, q) for p, q in itertools.combinations(K, 2) if all(_v2(w - p) < _v2(p - q) for w in K if w not in (p, q))]
+def _energy13(B): return sum(1 << _v2(a - b) for a, b in itertools.combinations(B, 2))
+def _eC13(K, r=5):
+    ch = _cherries13(K)
+    return min(_energy13(B) for B in itertools.combinations(K, r) if not any(((p in B) + (q in B)) == 1 for p, q in ch))
+def _Weven13(J):
+    def trie(S, pos):
+        if len(S) == 1: return ('L',)
+        d = pos
+        while len(set((j >> d) & 1 for j in S)) == 1: d += 1
+        return (d, trie([j for j in S if not (j >> d) & 1], d + 1), trie([j for j in S if (j >> d) & 1], d + 1))
+    def rec(t):
+        if t[0] == 'L': return set()
+        EA, EB = rec(t[1]), rec(t[2])
+        return EA | EB | {1 << t[0]} | {w + (1 << t[0]) for w in EA & EB}
+    c = min(J); return max(rec(trie(sorted(j - c for j in J), 0)))
+def part13(rnd):
+    # (13a) Dickson injection form of the Box minor, and its Lucas word
+    for _ in range(24):
+        N = rnd.choice([4, 5, 6, 7]); K = sorted(rnd.sample(range(-12, 12), N)); m = rnd.choice([mm for mm in (2, 3, 4, 5) if mm <= N and (N - mm) % 2 == 0])
+        dick = _sum13(functools.reduce(_mul13, [_Y13(g[i], i) for i in range(1, m)], (1, 0)) for g in itertools.permutations(K, m))
+        check("(13a) [P] Dickson form: sigma_m(Y) = sum_g prod_(i>=1) Y_g(i)(x^i)", dick == _sigY13(K, m))
+        if N <= 6 and m <= 4:
+            E_ = [sum(i * p[i - 1] for i in range(1, m)) for g in itertools.permutations(K, m)
+                  for p in itertools.product(*[(-2 * g[i], 2 * g[i] + 1) for i in range(1, m)])]
+            lo = min(E_)
+            check("(13a) [P] Lucas word: box + C(m,2) = w({sum_i i p_i : p_i in {-2g(i), 2g(i)+1}})",
+                  lucas_w([e - lo for e in E_]) == _box13(K, m) + m * (m - 1) // 2)
+    for _ in range(30):
+        a, b = rnd.sample(range(-20, 20), 2)
+        check("(13a) [P] chord: Y_a + Y_b = (x^-2a + x^-2b)(1 + x^(2(a+b)+1)), so y_a + y_b = (x^-2a + x^-2b)[2(a+b)+1]_x",
+              _add13(_Y13(a), _Y13(b)) == _mul13(_add13(_mono13(-2 * a), _mono13(-2 * b)), _add13((1, 0), _mono13(2 * (a + b) + 1))))
+    # (13b) twist expansion sigma_m(Y) = sum_j pi^(D-j) R_j(x^2); box = 2 ord U; Galois zeta sigma R_j = sum_(i superset j) R_i
+    PI = (3, 0)
+    for _ in range(18):
+        m = rnd.choice([3, 4, 5]); N = rnd.choice([m, m + 2]); K = sorted(rnd.sample(range(-10, 10), N))
+        R = _R13(K, m); D = len(R) - 1
+        lhs = _sigY13(K, m); rhs = (0, 0); pw = (1, 0)
+        for j in range(D, -1, -1):
+            rhs = _add13(rhs, _mul13(pw, _sub13(R[j], 2))); pw = _mul13(pw, PI)
+        check("(13b) [P] twist expansion: sigma_m(Y) = sum_j pi^(D-j) R_j(x^2)", lhs == rhs)
+        for j in range(D + 1):
+            sup = _sum13(R[i] for i in range(j, D + 1) if (i & j) == j)
+            check("(13b) [P] Galois zeta: sigma(R_j) = sum over binary supersets i of j of R_i", _sub13(R[j], -1) == sup)
+        best = min(2 * (_ord13(R[2 * i]) - i) for i in range(D // 2 + 1))
+        box = _box13(K, m)
+        check("(13b) [P] only even twist counts set the order: box = 2 ord U >= 2 min_i (ord R_2i - i), equal when the minimum is unique",
+              box >= best if sum(1 for i in range(D // 2 + 1) if 2 * (_ord13(R[2 * i]) - i) == best) > 1 else box == best)
+    # (13c) (Gamma) at m = 2 and m = 3, every K
+    for _ in range(300):
+        N = rnd.choice([4, 6, 8]); K = sorted(rnd.sample(range(-16, 16), N))
+        check("(13c) [P] m = 2 (N even): box = geo", _box13(K, 2) == _geo13(K, 2))
+    nodd = 0; nexc = 0
+    for _ in range(3000):
+        N = rnd.choice([3, 5, 7, 9]); R_ = rnd.choice([10, 16, 30]); K = sorted(rnd.sample(range(-R_, R_), N))
+        P = _sum13(_mono13(v) for v in K); Pb = _sub13(P, -1); G = _add13(_mul13(_mul13(P, P), P), _sub13(P, 3))
+        Gb = _sub13(G, -1); Nn = _mul13(P, Pb); Hh = _add13((1, 0), Nn); x1 = _mono13(1)
+        Z = _add13(_mul13(x1, G), _mul13(Hh, Pb))
+        rhs = _add13(_add13(_sub13(Gb, 2), _mul13(_mono13(3), _sub13(G, 2))),
+                     _mul13(_mul13(x1, _sub13(Hh, 2)), _add13(_sub13(Pb, 2), _mul13(x1, _sub13(P, 2)))))
+        check("(13c) [P] m = 3 identity: sigma_3(Y) = Gb(x^2) + x^3 G(x^2) + x H(x^2) (Pb(x^2) + x P(x^2))", _sigY13(K, 3) == rhs)
+        box = _box13(K, 3); geo = _geo13(K, 3); al, h, z = _ord13(G), _ord13(Hh), _ord13(Z)
+        check("(13c) [P] geo = 2 alpha, alpha = ord(P^3 + P(x^3)) >= 4; h = ord(1 + P Pb) even >= 4", geo == 2 * al and al >= 4 and h % 2 == 0 and h >= 4)
+        check("(13c) [P] box = 2 ord Z - 2, Z = x G + H Pb", box == 2 * z - 2)
+        nu = _ord13(_add13(_mul13(_mul13(Nn, Nn), Nn), _sub13(Nn, 3)))
+        check("(13c) [P] norm cube defect: ord(N^3 + N(x^3)) >= min(h + 4, 2h)", nu >= min(h + 4, 2 * h))
+        if h == al: check("(13c) [P] h = alpha => ord Z = alpha + 1, box = geo", z == al + 1 and box == geo)
+        else: check("(13c) [P] h != alpha => box = 2 min(h, alpha) - 2 < geo", box == 2 * min(h, al) - 2)
+        if al % 2: nodd += 1; check("(13c) [P] alpha odd => h <= alpha - 3", h <= al - 3)
+        L = box // 2 - eK(K)
+        check("(13c) [P] (Gamma) at m = 3: box = geo iff box = 0 mod 4 iff L even", (box == geo) == (box % 4 == 0) == (L % 2 == 0))
+        if box < geo:
+            nexc += 1; check("(13c) [P] escaped order: ord Gamma - L = 1 + max(0, alpha - h), never 2", geo // 2 - box // 2 == 1 + max(0, al - h) != 2)
+    check("(13c) sample has odd alpha and exceptional sets", nodd >= 20 and nexc >= 60, (nodd, nexc))
+    # (13d) [T] census of (Gamma), m >= 2: box <= geo, equality iff m even or box = 0 mod 4
+    for _ in range(700):
+        N = rnd.choice([4, 5, 6, 7, 8, 9]); K = sorted(rnd.sample(range(-20, 20), N))
+        for m in range(2 + N % 2, N + 1, 2):
+            if m == N: continue
+            box, geo = _box13(K, m), _geo13(K, m)
+            check("(13d) [T] (Gamma): box <= geo, equality iff m even or box = 0 mod 4",
+                  box <= geo and (box == geo) == (m % 2 == 0 or box % 4 == 0), (K, m))
+    # (13e) [T] general m: H~ = R_2 + G decides, as at m = 3
+    for _ in range(24):
+        m = rnd.choice([3, 4, 5]); N = rnd.choice([m, m + 2]); K = sorted(rnd.sample(range(-9, 9), N)); D = m * (m - 1) // 2
+        R = _R13(K, m)
+        L1 = _sum13(_mono13(sum(i * g[i] for i in range(m)) - 2 * g[1]) for g in itertools.permutations(K, m))
+        L2 = _sum13(_mono13(sum(i * g[i] for i in range(m)) - 4 * g[2]) for g in itertools.permutations(K, m))
+        rhs = _add13(_add13(R[0] if (D * (D - 1) // 2) % 2 else (0, 0), L1 if (D - 1) % 2 else (0, 0)), L2)
+        check("(13e) [P] paired twist = flipped ranks: R_2 = C(D,2) G + (D-1) Lambda1 + Lambda2, Lambda_r = sum_g x^(e(g) - 2 r g(r))", R[2] == rhs)
+    for m, T in ((4, 60), (5, 60), (6, 16)):
+        for _ in range(T):
+            N = m + 2 if m == 6 else rnd.choice([m + 2, m + 2, m + 4]); K = sorted(rnd.sample(range(-2 * N, 2 * N), N))
+            R = _R13(K, m); al = _ord13(R[0]); h = _ord13(_add13(R[2], R[0])); box = _box13(K, m)
+            check("(13e) [T] box = 2 alpha if ord(R_2 + G) = alpha, else 2 min(ord(R_2 + G), alpha) - 2",
+                  box == (2 * al if h == al else 2 * min(h, al) - 2), (K, m))
+            if m % 2: check("(13e) [T] odd m: alpha odd => ord(R_2 + G) < alpha; ord(R_2 + G) < alpha => even",
+                            (al % 2 == 0 or h < al) and (h >= al or h % 2 == 0), (K, m))
+            else: check("(13e) [T] even m: ord(R_2 + G) = alpha", h == al, (K, m))
+    # (13f) [T] the uniform law and its binary core U(K): w(E_5(K)) <= e_C + W_even - 1
+    named = {"Weven17": (list(range(0, 32, 2)) + [1], (68, 68, 44, 30)), "J1": ([0, 6, 28, 30, 32, 38, 52, 60, 62], (92, 92, 84, 40)),
+             "J2": ([5, 34, 52, 59, 69, 98, 116, 120, 123], (140, 140, 138, 67)),
+             "cubes17": ([0, 4, 8, 12, 16, 20, 24, 28, 3, 7, 11, 15, 19, 23, 27, 31, 1], (68, 68, 42, 29)),
+             "NT1": ([0, 1, 2, 8, 18, 32, 34, 40, 50], (103, 104, 76, 48)), "LS9": ([0, 5, 9, 10, 17, 18, 29, 30, 38], (36, 36, 26, 13)),
+             "RES13": ([2, 3, 4, 7, 8, 9, 11, 14, 15, 16, 26, 28, 38], (36, 36, 26, 14))}
+    for nm, (K, want) in named.items():
+        K = sorted(K); got = (_box13(K, 5) // 2, ordx1(sigma_poly(K, 5)), _eC13(K), _Weven13(K))
+        check("(13f) [T] named horizon sets: (ord_T sigma_5, w(E_5), e_C, W_even)", got == want, (nm, got))
+        check("(13f) [T] named: law and U(K)", got[0] <= got[1] <= got[2] + got[3] - 1, nm)
+    Kx = [9, 12, 21, 29, 33, 38, 39]; b5, w5 = _box13(Kx, 5) // 2, ordx1(sigma_poly(Kx, 5)); bx = _eC13(Kx) + _Weven13(Kx) - 1
+    check("(13f) [X] U(K) alone is false on sine-led sets: K = {9,12,21,29,33,38,39} has w(E_5) = 36 > e_C + W_even - 1 = 31 >= ord_T sigma_5 = 27",
+          (b5, w5, bx) == (27, 36, 31))
+    nsine = 0
+    for _ in range(420):
+        N = rnd.choice([7, 7, 9]); K = sorted(rnd.sample(range(0, rnd.choice([16, 32, 64])), N))
+        b5, w5 = _box13(K, 5) // 2, ordx1(sigma_poly(K, 5)); bound = _eC13(K) + _Weven13(K) - 1
+        check("(13f) [T] random: the uniform law ord_T sigma_5 <= e_C + W_even - 1", b5 <= bound, K)
+        if b5 == w5: check("(13f) [T] cosine-led (ord_T sigma_5 = w(E_5)): U(K) w(E_5) <= e_C + W_even - 1", w5 <= bound, K)
+        elif N == 7:
+            nsine += 1; R = _R13(K, 5); h = _ord13(_add13(R[2], R[0]))
+            check("(13f) [T] sine-led: ord_T sigma_5 = min(w(E_5), w(flip word)) - 1 <= e_C + W_even - 1", b5 == min(h, w5) - 1 <= bound, K)
+    check("(13f) sample has sine-led sets", nsine >= 8, nsine)
+part13(random.Random(13))
 
 for k in sorted(COUNT): print("%5d  %s" % (COUNT[k], k))
 print("all claims asserted.  The prize is not proved.")

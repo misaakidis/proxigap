@@ -616,7 +616,7 @@ Neither is proved here. (S-univ) involves only universal objects and is the natu
 section 25), `experiments/o026qg_square_root_jets.py` (about 2 min; section 26), `experiments/o026qh_nine_point_fold.py` (about 3 min;
 section 27), `experiments/o026qi_dilation_every_odd_n.py` (about 4 min; sections 27.5e and 27.5g), `experiments/o026qj_two_tree_cap.py`
 (about 2 min; section 27.5f), `experiments/o026qk_even_ties.py` (about 50 s; section 27.5f), `experiments/o026ql_general_trie.py` (about 90 s;
-section 27.5f) and `experiments/o026qm_direction_twist.py` (about 30 s; section 27.5g). The model is that of addenda 2–3: `x = 1 + π` over `F₂[[π]]`, `T = x + 1/x`, all
+section 27.5f) and `experiments/o026qm_direction_twist.py` (about 70 s; sections 27.5g and 27.5h). The model is that of addenda 2–3: `x = 1 + π` over `F₂[[π]]`, `T = x + 1/x`, all
 orders are `T`-orders, `y(j) = Box_{1+4j}`, `S = s_{4321}(y)`, skeleton `= ord S − e_min`, `W` = the largest 2- or 4-sum order (§16). New notation:
 `C_m = Box_{2m+1}` (with `C_{−1−m} = C_m`), `D_m = x^m + x^{−m}`, `S_m = D_m/T` (the sine), `parent(j) = j/2` for even `j` and `(−1−j)/2` for odd `j`,
 `φ(m) = x^m/(1 + x^m)`, and `θ = x·d/dx`. The results come from three lines of attack run in parallel on a scratch workbench: the generic order
@@ -2739,6 +2739,62 @@ claim 12).
 - Several lone points and demoted cherries are open.
 - The even-tie case rests on the round structure, which is `[T]`.
 
+### 27.5h The Box side is Lucas, and (Γ) at `m ≤ 3` for every `K` `[P]` / `[T]` / `[C]` / `[X]`
+
+*Harness `experiments/o026qm_direction_twist.py`, claim 13. Units: `box` and `geo` are the `π`-orders of `σ_m(y)` and `σ_m(x^{2K})`, and
+`T`-orders are half of these. `α = w(E) = ord_{x=1} σ_m(x^K)`, so `geo = 2α`.*
+
+**Picture.**
+- *A Box node is a mirror pair.* `πy_v = Y_v = x^{−2v} + x^{2v+1}`, the chord between the exponents `−2v` and `2v + 1`, which `s ↦ 1 − s` swaps.
+  In `√x` it is a cosine node, and the mirror tree hangs half a level above the whole tree of `K`.
+- *Dickson injection form `[P]`.* Write `Y = u + x/u` with `u = x^{−2v}`. Then `u^i + (x/u)^i` is monic of degree `i` in `Y`, so mod 2
+  `σ_m(Y) = Σ_g Π_{i≥1} Y_{g(i)}(x^i)`. Each rank `i` picks one of its node's two mirror points, at scale `i`.
+  - The Box Lucas word is `E_Box = {Σ_i i·p_i : p_i ∈ {−2g(i), 2g(i)+1}}`, and `box + C(m,2) = w(E_Box)`.
+  - The geometric word is the case where every rank picks the same point.
+- *Twist count `[P]`.* Let `R_j = Σ_C V(x^C)·e_j(E_{a+b})` be the injection sum with `j` twisted chords. Then `σ_m(Y) = Σ_j π^{D−j}R_j(x²)`.
+  - Even `j` gives `π^D U²` and odd `j` gives `π^{D−1}W²`, and these cannot cancel. So **`box = 2·ord U`**, with `U = R_0 + R_2/π + R_4/π² + …`.
+  - An odd number of twists never sets the order. This is "the linear terms pair off", in binary.
+  - The paired twist is a rank flip: `R_2 = C(D,2)·G + (D−1)·Λ_1 + Λ_2`, where `Λ_r` is the injection sum with rank `r` negated.
+- *Galois acts as the binary superset sum `[P]`.* `σ(R_j) = Σ_{i ⊇ j} R_i`, where `σ` is `x ↦ 1/x`.
+
+**Theorem 27.18 ((Γ) at `m = 2` and `m = 3`, every `K`) `[P]`.**
+- Setup: `P = Σ_{v∈K} x^v`, `G = P³ + P(x³)`, `α = ord G`, `H = 1 + P·P̄` (a `T`-function of even order `h ≥ 4`), and `Z = xG + HP̄`.
+- Statement: `box = geo` iff `h = α`; otherwise `box = 2·min(h, α) − 2`. Hence `box = geo` iff `box ≡ 0 (mod 4)` iff `L` is even, and
+  `ord Γ − L = 1 + max(0, α − h)`, which is never 2.
+- *Proof.*
+  1. `σ₃(Y) = Ḡ(x²) + x³G(x²) + xH(x²)(P̄(x²) + xP(x²))`.
+  2. The Galois parity test (`σf/f ≡ 1 + ord(f)·π mod π²`) gives `box = 2·ord Z − 2`.
+  3. Norm identity: with `δ = G/P³` and `N = PP̄`, `δ + σδ + δσδ = (N³ + N(x³))/N³`.
+  4. Since `x ↦ x³` sends `T` to `T + T³`, `ord(N³ + N(x³)) ≥ min(h + 4, 2h)`. So `α` odd forces `h ≤ α − 3`, and `h = α` forces `ord Z = α + 1`.
+  5. At `m = 2` it is one line: `P + σP` sits two digits above `P`. ∎
+- The invariant that works is Galois, not submask-minimality: the parity of the geometric cube defect against the norm defect.
+- `[T]` Every step held on 20,000 random `K`.
+
+**General `m` `[T]` / `[C]` / `[X]`.**
+- `[T]` The same trichotomy holds with `HP̄` replaced by `R_2 + G`: `box = 2α` if `ord(R_2 + G) = α`, else `2·min − 2`. For odd `m`, `α` odd forces
+  `ord(R_2 + G) < α`, and then that order is even. For even `m`, `ord(R_2 + G) = α`. Data: `m = 4, 5, 6, 7` on 4,475, 1,348, 326 and 2,664 sets.
+  The census `box ≤ geo`, with equality iff `m` is even or `box ≡ 0 (mod 4)`, held on 90,359 of 90,359.
+- `[X]` "`R_2 + G` is a unit times a `T`-function" is false for `m ≥ 5`: its order can be odd above `α`.
+- `[C]` The general proof needs an `m`-analogue of the norm identity that controls `R_2 + G` below `α`.
+
+**The uniform law as a binary statement `[T]` / `[X]`.**
+- Everything is a Lucas weight: `e(B) = Σ_{pairs} w({a,b})` and `W_even = max_{|A| even} w(A)`.
+- `[T]` The law `ord_T σ₅ ≤ e_C + W_even − 1` held on every horizon set:
+  - the `W_even` set at `N = 17`: `68 ≤ 73`;
+  - the plain-law counterexamples `J1` and `J2` of §24: `92 ≤ 123` and `140 ≤ 204`;
+  - `2·J1`: `184 ≤ 247`;
+  - the two-cube set: `68 ≤ 70`;
+  - the near-twin and slack sets.
+
+  It also held on 49,224 + 30,565 random sets.
+- `[X]` The plain binary form `U(K)`: `w(E₅) ≤ e_C + W_even − 1` is false on sine-led sets. Example: `K = {9,12,21,29,33,38,39}` has `w(E₅) = 36`, while
+  `e_C + W_even − 1 = 31` and `ord_T σ₅ = 27`.
+- `[T]` **Binary core.**
+  - On cosine-led sets, `w(E₅) ≤ e_C + W_even − 1`.
+  - On sine-led sets, `ord_T σ₅ = min(w(E₅), w(F₅)) − 1 ≤ e_C + W_even − 1`. The flip word is `F₅ = {±(2g₂ − g₁) + 3g₃ + 4g₄}`: the injection
+    energies with rank 1 or rank 2 negated, i.e. `R₂ + G`.
+  - So the prize lemma's binary core is a statement about the minimal submask word over injections and their rank flips.
+
 ### 27.6 What remains for `N ≥ 9`
 
 The recursion is now: **facet law (jets) → condensation → excess adds → floors as iterated cherry deletions.** Since independent ties add
@@ -2837,4 +2893,7 @@ The nine-point upper half, uniformity in `N`, lemma (U) and the carries are open
 - *New `[P]` (§27.5g):* a Lucas formula for the geometric minor at every `K`, and Theorem 27.17: with one lone point, `σ₅` dilates whenever the
   least family is attained an odd number of times and split committees lie above it, because `value(2F) = 2·value(F) + u(F)`. *New `[X]`:*
   (Γ-par), and the power-of-2 form of the escaped zero pair.
+- *New `[P]` (§27.5h):* the Box side is a Lucas word (the Dickson injection form), only even twist counts set the order, and Galois acts on the
+  twist count as the binary superset sum. (Γ) holds at `m = 2, 3` for every `K` (Theorem 27.18), by a norm identity. *New `[T]`:* the binary
+  core of the uniform law at `m = 5`, through the flip word.
 - **The prize is not proved.**
