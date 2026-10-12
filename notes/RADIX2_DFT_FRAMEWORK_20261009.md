@@ -8016,6 +8016,11 @@ openings round by round (§§172, 175). The digits above one turn enter only twi
 | (C) | `S₁` never meets a carry, needed for `N ≥ 9` beyond `3n/4` | (i) twins with opposite signs form a carry-free divided difference `[P]`; (ii) equal-sign twins leave carries at least a turn deep, sign-blind `[P]` (§148); (iii) past a turn the equal-sign carries cancel in pairs under the quad's Klein group: open; data `[T]` (§165, `152 > n` at `128`) | §§148, 165 | proxigap-88 |
 | (U) | lift term `u ≤ n + 4` at every level | closed binary forms at `64` (`[T]`, M18, M19); bound open | §§131, 150, 162, 163 | proxigap-f6 |
 
+Addendum to row (C) `[P]` / `[T]` (harness `o026qp`; Kummer trace note §27.9). In Newton form, (C) holds whenever no Taylor coefficient of `S₁` at
+`x = 1` with `t` carries sits more than `t` turns below the first odd one (Theorem A). Each committee's own carries sit at least `3n/4` above the floor;
+this is (T), re-derived (Proposition B). Beyond `3n/4`, (iii) is the vanishing of the mod-4 digit of the coefficients in the window
+`[floor − sk/3, m₂ − n]`. This was measured on 1,126 configurations at 64 and 128, with margin `≥ n/4 + 8`, and is open as (C_lin).
+
 The octave rule (O) splits as follows (§§166, 174, 177):
 - the regular class: the Graeffe defect is deeper. The carry-free certificate is a product-rule derivative, conserved iff `c < n/2`:
   `[P]` reduction, `[T]` margins `42` at `128` and `58` at `256`;

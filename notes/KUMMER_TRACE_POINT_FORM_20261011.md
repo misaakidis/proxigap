@@ -616,7 +616,7 @@ Neither is proved here. (S-univ) involves only universal objects and is the natu
 section 25), `experiments/o026qg_square_root_jets.py` (about 2 min; section 26), `experiments/o026qh_nine_point_fold.py` (about 3 min;
 section 27), `experiments/o026qi_dilation_every_odd_n.py` (about 4 min; sections 27.5e and 27.5g), `experiments/o026qj_two_tree_cap.py`
 (about 2 min; section 27.5f), `experiments/o026qk_even_ties.py` (about 50 s; section 27.5f), `experiments/o026ql_general_trie.py` (about 90 s;
-section 27.5f) and `experiments/o026qm_direction_twist.py` (about 120 s; sections 27.5g–27.5j) and `experiments/o026qn_bridge_excess.py` (about 70 s; section 27.8) and `experiments/o026qo_lift_depth.py` (about 40 s; section 27.8). The model is that of addenda 2–3: `x = 1 + π` over `F₂[[π]]`, `T = x + 1/x`, all
+section 27.5f) and `experiments/o026qm_direction_twist.py` (about 120 s; sections 27.5g–27.5j) and `experiments/o026qn_bridge_excess.py` (about 70 s; section 27.8) and `experiments/o026qo_lift_depth.py` (about 40 s; section 27.8) and `experiments/o026qp_no_carry.py` (about 13 s; section 27.9). The model is that of addenda 2–3: `x = 1 + π` over `F₂[[π]]`, `T = x + 1/x`, all
 orders are `T`-orders, `y(j) = Box_{1+4j}`, `S = s_{4321}(y)`, skeleton `= ord S − e_min`, `W` = the largest 2- or 4-sum order (§16). New notation:
 `C_m = Box_{2m+1}` (with `C_{−1−m} = C_m`), `D_m = x^m + x^{−m}`, `S_m = D_m/T` (the sine), `parent(j) = j/2` for even `j` and `(−1−j)/2` for odd `j`,
 `φ(m) = x^m/(1 + x^m)`, and `θ = x·d/dx`. The results come from three lines of attack run in parallel on a scratch workbench: the generic order
@@ -3533,6 +3533,39 @@ stays inside the previous level. So `u` is a depth in a flag of `F₂` condition
     configuration would give CORE2's nonvanishing directly, without the octave rule.
 - (O) and the nonvanishing of the cancelling seeds are untouched by this section.
 - **The prize is not proved.**
+
+### 27.9 Link (C) in Newton form: the committee sum meets no carry at its leading digit `[P]` / `[T]` / `[C]`
+
+*Harness `experiments/o026qp_no_carry.py` (about 13 s).*
+
+**Picture.** `S₁ = Σ_B Vand(η_B)` is an integer Laurent polynomial in `x`. Expand it at `x = 1`: `S₁(1 + π) = Σ_j c_j π^j`.
+- Each `c_j` is a signed count of committee terms. Its parity is the characteristic-2 model (Lucas), and its 2-adic valuation is a carry count
+  (Kummer).
+- One carry costs one turn (`n` ticks). So the true depth is the least `N(j) = n·v₂(c_j) + j`, while the model reads only the first odd coefficient
+  `m₂`. The two agree unless an even coefficient with few carries sits more than a turn below `m₂`.
+- A committee's own carries sit at least `3n/4` above its floor; that is (T). Beyond `3n/4`, (C) asks that the mod-4 digit of the count vanish in a
+  short window above the floor.
+- A tie's carry lands one full turn deeper than the tie (framework §165), whatever `g_κ` is.
+
+**Statements.**
+1. `[P]` *Theorem A (Newton criterion).* For `f ∈ Z[x, 1/x]`: if `N(j) > m₂` for every `j < m₂`, then `v(f(ζ_{2n})) = m₂`. Sharpness: `π^{n+5} + 2π³` has
+   `v = n + 3`.
+2. `[P]` *Proposition B (one committee's carries).* `c_{ℓ_B}` is odd, and for `j < ℓ_B`, `N(j) ≥ ℓ_B + (ℓ_B − j)(n/2^{v_B−1} − 1)`. This follows from Kummer per
+   chord (`v₂C(d, i) ≥ v − v₂(i)`, with `C(d, 2^v)` odd) and multiplying the bounds. At `j = ℓ_B − 2^{v_B−1}` it is the carry lemma of framework §154.
+3. `[P]` *Corollary T.* `min_{j<m₂} N(j) ≥ floor + 3n/4`. So `v(S₁) = m₂` whenever the skeleton is below `3n/4`; this re-derives (T).
+4. `[P]` *Reduction.* Beyond `3n/4`, (C) follows from the congruences `c_j(S₁) ≡ 0 mod 2^{t+1}` for `floor − sk/3 ≤ j ≤ m₂ − t·n`.
+5. `[T]` *Census.* `v(S₁(ζ)) = m₂ = floor + 4(ord_T σ₅ − e_min)`, independent of the order of the points. Checked on:
+   - 388 configurations at 64, every odd tree shape with `N = 5…15`;
+   - 738 configurations at 128, including 376 beyond a turn and skeletons up to `13n/8`.
+
+   There was no mismatch.
+6. `[T]` *Carry margin* `μ = min_{j<m₂} N(j) − m₂`. In class order, `μ ≥ 20` throughout. Beyond `3n/4` the binding coefficient is a single carry, with
+   `μ ≥ n/4 + 8`.
+7. `[C]` **(C_lin).** Beyond `3n/4`, `r₁ ≥ sk − n + n/4 + 8` and `r₂ ≥ −8`. With Theorem A this gives (C) for every configuration, so the true skeleton
+   is `≤ 2n − 36`, the skeleton half of CORE2's linear birth bound.
+
+**What remains.** (C_lin) is the mod-4 digit of the least-family count: the least families must pair up modulo 4 just above the floor. This is
+(iii) of link (C), "equal-sign carries cancel in pairs". The odd-count theory decides the count mod 2. The prize is not proved.
 
 **Status of addendum 4.**
 - *New `[P]`:*
