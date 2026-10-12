@@ -31,6 +31,25 @@ Claims.
   (6) [P] / [T] Ties.  Over F2 every leading coefficient is 1, so when 2 ord P_5 = ord P_3 + ord P_7 the two terms cancel and
           ord sigma5 > 2 ord P_5; [T] this tie is the common case (typically ord P_3, P_5, P_7 = r+3, r+5, r+7 with r = 1 or 3): the depth of
           sigma5 is the cost of a second centring.
+  (7) [P] Three atoms enclose almost no area.  For three points w1, w2, w3 with s = w1 + w2 + w3:
+          sum_{i<j} (w_i w_j)^3 (w_i + w_j)^4 = s * ((w1 w2 w3)^3 + s^3 e2(w^3)); it vanishes for centred atoms (s = 0).
+  (8) [P] / [T] Shoelace recursion on the 2-adic tree.  With v_a = (w_a^3, w_a^7), sigma5 = sum_{a<b} det(v_a, v_b) (char 2), so
+          Area(node) = Area(left) + Area(right) + det(V_left, V_right), V = subtree sum.  [T] On the sample the minimal node order is
+          attained once or twice; when twice, the two nodes are the top split and the first odd|odd split inside the even child
+          (three atoms, claim 7) and they cancel.
+  (9) [P] Interference digits.  In det[p_{i+j}]_{r x r} with p_{2m} = p_m^2 - 2E_m, every term of E-degree e has coefficient divisible
+          by 2^e, and the largest E-degree is C(r, 2): the glued Hankel is exact modulo 2^(C(r,2)+1) (one binary digit per pair).
+          Checked for r = 2, 3, 4 here; r = 5 (E-degree 10, exact mod 2^11) by a scratch sympy run.
+  (10) [T] Rigid noise.  With eta_k = x^k + x^-k at x = 1 + pi and E_m = (p_m^2 - p_{2m})/2, ord_pi(E_m mod 2) = 4m on every set when
+          C(N, 2) is odd (the leading coefficient is C(N, 2) mod 2); for C(N, 2) even (N = 5, 9) the order depends on the set.
+  (11) [P] Tropical FRI.  For an integer polynomial f and R >= 4, f(zeta_R) = A + zeta_R B with A = f_even(zeta_{R/2}),
+          B = f_odd(zeta_{R/2}); with a = v(A), b = v(B) at level R/2:  v(f(zeta_R)) = 2 min(a, b) if a != b, and 2a + 1 if a = b.
+          Proof: valuations double up one level; f = (A + B) + pi B with zeta_R = 1 + pi; on a tie the residue field F2 forces
+          v(A + B) >= 2a + 2 while v(pi B) = 2a + 1.  Folding to the bottom: v(f(zeta_R)) is a binary tournament on the R/2 integers
+          l_r = v2(C_r - C_{r+R/2}) (C_r the coefficient sum over exponents = r mod R; the antipodal differences, i.e. diameters),
+          climbing the exponent bits low bit first.  Checked against v2 of the norm (Bareiss determinant of multiplication by f in
+          Z[x]/(x^{R/2} + 1)) for random integer polynomials at R = 4, 8, 16, 32.  Corollaries: G != 0 iff some diameter difference is
+          nonzero; a tie at height h costs 2^(L-1-h) ticks (the half-turn lemma at h = 0); for n > lambda(J), v(G) = n + lambda (freeze).
 Runtime: about 35 s.  The prize is not proved.
 """
 import random
@@ -216,4 +235,212 @@ for N0 in (1, 3):
     Ph4 = phi_poly(8, 4)
     assert H4 == {k: (N0 * v) % 4 for k, v in pmul(Ph4, Ph4, 4).items() if (N0 * v) % 4}, N0
 print('(5) det[p_{i+j}] = N Phi^2 mod 4 with p_{2m} = p_m^2 - 2 E_m (N = 1, 3 mod 4) [%.0f s]' % (time.time() - T0))
+# (7) three atoms
+random.seed(7)
+for _ in range(300):
+    w = [random.randrange(1, 1 << 18) for _ in range(3)]
+    A = 0
+    for i, j in combinations(range(3), 2):
+        A ^= mul(pw(mul(w[i], w[j]), 3), pw(w[i] ^ w[j], 4))
+    sv = w[0] ^ w[1] ^ w[2]
+    c3 = [pw(v, 3) for v in w]
+    e2 = mul(c3[0], c3[1]) ^ mul(c3[0], c3[2]) ^ mul(c3[1], c3[2])
+    assert A == mul(sv, pw(mul(mul(w[0], w[1]), w[2]), 3) ^ mul(pw(sv, 3), e2))
+print('(7) three-atom area = s((w1 w2 w3)^3 + s^3 e2(w^3)) on 300 triples')
+
+
+# (8) shoelace recursion on the 2-adic tree
+def tree_terms(K):
+    Y = [y(k) for k in K]
+    yb = 0
+    for v in Y:
+        yb ^= v
+    W = dict(zip(K, [v ^ yb for v in Y]))
+    out = []
+
+    def V(S):
+        p3 = p7 = 0
+        for a in S:
+            p3 ^= pw(W[a], 3)
+            p7 ^= pw(W[a], 7)
+        return p3, p7
+
+    def rec(S, bit):
+        if len(S) <= 1:
+            return
+        L = [a for a in S if not (a >> bit) & 1]
+        R = [a for a in S if (a >> bit) & 1]
+        if L and R:
+            (l3, l7), (r3, r7) = V(L), V(R)
+            out.append((mul(l3, r7) ^ mul(l7, r3), bit, len(L), len(R)))
+        rec(L, bit + 1)
+        rec(R, bit + 1)
+    rec(sorted(K), 2)
+    return out
+
+
+random.seed(8)
+twice = 0
+for t in range(30):
+    K = random.sample(range(1, 500, 4), random.choice([7, 9]))
+    tt = tree_terms(K)
+    tot = 0
+    for term in tt:
+        tot ^= term[0]
+    assert tot == sigma5(K)
+    m = min(ordu(term[0]) for term in tt)
+    mins = [term for term in tt if ordu(term[0]) == m]
+    assert len(mins) in (1, 2)
+    if len(mins) == 2:
+        twice += 1
+        (_, b1, l1, r1), (_, b2, l2, r2) = sorted(mins, key=lambda q: q[1])
+        assert b1 == 2 and (l1 + r1) % 2 == 1 and l2 % 2 == 1 and r2 % 2 == 1 and ordu(sigma5(K)) > m
+print('(8) shoelace recursion exact on 30 sets; minimal node attained twice on %d (top split + odd|odd, cancelling) [%.0f s]'
+      % (twice, time.time() - T0))
+
+
+# (9) interference digits
+def hankel_E(r):
+    nodd = r - 1                      # odd moments p_1, p_3, ..., p_{2r-3}
+    odd = list(range(1, 2 * r - 2, 2))
+    halves = sorted({m // 2 for m in range(2, 2 * r - 1, 2)})
+    nv = 1 + len(odd) + len(halves)    # N, odd moments, E's
+    M = 1 << 40
+    var = lambda i: pvar(i, nv)
+    p = {0: var(0)}
+    for i, m in enumerate(odd):
+        p[m] = var(1 + i)
+    Eidx = {h: 1 + len(odd) + i for i, h in enumerate(halves)}
+
+    def get(m):
+        if m not in p:
+            h = m // 2
+            g = get(h)
+            p[m] = padd(pmul(g, g, M), {k: (-2 * v) % M for k, v in var(Eidx[h]).items()}, M)
+        return p[m]
+    H = pdet([[get(i + j) for j in range(r)] for i in range(r)], M)
+    top = 0
+    for mono, co in H.items():
+        co = co if co < M // 2 else co - M
+        e = sum(mono[1 + len(odd):])
+        top = max(top, e)
+        assert co % (1 << e) == 0
+    return top
+
+
+for r, want in ((2, 1), (3, 3), (4, 6)):
+    assert hankel_E(r) == want
+print('(9) interference of order e carries 2^e; max order C(r,2) = 1, 3, 6 for r = 2, 3, 4 [%.0f s]' % (time.time() - T0))
+
+# (10) rigid noise
+J10, MOD10 = 120, 8
+
+
+def smul(a, b):
+    r = [0] * J10
+    for i, ai in enumerate(a):
+        if ai:
+            for j in range(J10 - i):
+                if b[j]:
+                    r[i + j] = (r[i + j] + ai * b[j]) % MOD10
+    return r
+
+
+def spow(a, k):
+    r = [1] + [0] * (J10 - 1)
+    while k:
+        if k & 1:
+            r = smul(r, a)
+        a = smul(a, a)
+        k >>= 1
+    return r
+
+
+one_pi = [1, 1] + [0] * (J10 - 2)
+inv_pi = [(-1) ** i % MOD10 for i in range(J10)]
+random.seed(10)
+for N in (6, 7, 10, 11):
+    for t in range(2):
+        K = random.sample(range(1, 128, 4), N)
+        et = [[(u + v) % MOD10 for u, v in zip(spow(one_pi, k), spow(inv_pi, k))] for k in K]
+        P = {}
+        for m in (1, 2, 3, 4, 6, 8):
+            s_ = [0] * J10
+            for e_ in et:
+                s_ = [(u + v) % MOD10 for u, v in zip(s_, spow(e_, m))]
+            P[m] = s_
+        for m in (1, 2, 3, 4):
+            Em = [((u - v) % MOD10) // 2 % 2 for u, v in zip(smul(P[m], P[m]), P[2 * m])]
+            assert Em.index(1) == 4 * m, (N, m)
+print('(10) ord E_m = 4m for C(N,2) odd (N = 6, 7, 10, 11) [%.0f s]' % (time.time() - T0))
+
+
+# (11) tropical FRI
+def v2i(n):
+    if n == 0:
+        return 10 ** 9
+    k = 0
+    while n % 2 == 0:
+        n //= 2
+        k += 1
+    return k
+
+
+def bareiss(A):
+    A = [row[:] for row in A]
+    n, sign, prev = len(A), 1, 1
+    for k in range(n - 1):
+        if A[k][k] == 0:
+            for i in range(k + 1, n):
+                if A[i][k]:
+                    A[k], A[i] = A[i], A[k]
+                    sign = -sign
+                    break
+            else:
+                return 0
+        for i in range(k + 1, n):
+            for j in range(k + 1, n):
+                A[i][j] = (A[i][j] * A[k][k] - A[i][k] * A[k][j]) // prev
+        prev = A[k][k]
+    return sign * A[-1][-1]
+
+
+def norm_v(c, R):
+    h = R // 2
+    red = [0] * h
+    for i, ci in enumerate(c):
+        q, r = divmod(i % R, h)
+        red[r] += ci if q == 0 else -ci
+    # multiplication matrix of f in Z[x]/(x^h + 1)
+    Mx = [[0] * h for _ in range(h)]
+    for j in range(h):
+        for i, ci in enumerate(red):
+            q, r = divmod(i + j, h)
+            Mx[r][j] += ci if q == 0 else -ci
+    return v2i(bareiss(Mx))
+
+
+def tournament(c, R):
+    C = [0] * R
+    for i, ci in enumerate(c):
+        C[i % R] += ci
+
+    def val(cls, Rl):
+        if Rl == 2:
+            return v2i(cls[0] - cls[1])
+        a, b = val(cls[0::2], Rl // 2), val(cls[1::2], Rl // 2)
+        if a != b:
+            return 2 * min(a, b) if min(a, b) < 10 ** 9 else 10 ** 9
+        return 10 ** 9 if a == 10 ** 9 else 2 * a + 1
+    return val(C, R)
+
+
+random.seed(11)
+cnt = 0
+for R in (4, 8, 16, 32):
+    for t in range(40):
+        c = [random.choice([0, 0, 1, -1, 2, -2, 3, 4, 8, -8, 6, 12]) for _ in range(random.randrange(1, 3 * R))]
+        assert norm_v(c, R) == tournament(c, R), (R, c)
+        cnt += 1
+print('(11) tropical FRI tournament = v2(norm) on %d integer polynomials, R = 4..32 [%.0f s]' % (cnt, time.time() - T0))
 print('all claims pass.  The prize is not proved.')

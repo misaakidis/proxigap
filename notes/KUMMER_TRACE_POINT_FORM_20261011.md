@@ -4908,6 +4908,49 @@ qp 20); derivative parity for the second digit (qp 77); the (Tw-formal) template
 
 The prize is not proved.
 
+### 27.11 One polygon across all folds: the fold is FRI, and depth is a tournament on diameters `[P]` / `[T]` / `[C]`
+
+(Harness `experiments/o026qr_moment_collapse.py`, claims 7–11. The prize is not proved.)
+
+**Picture.**
+- *The fold is an FRI round.* The certificate is one integer polynomial, and the fold `f(x) ↦ f(x²)` is a ring map, so it commutes with
+  every lens (`F₂[x]`, mod `2^k`, each `ζ_{2n}`). One FRI round writes `f(ζ_R) = f_even(ζ_{R/2}) + ζ_R·f_odd(ζ_{R/2})`.
+- *Mod 2 is the AIR.* The constraint that sees no fold is the moment identity `σ₅ = P₃P₇ + P₅²`. Everything else lives in the 2's of the
+  doubling formulas: `2cos 2θ = (2cos θ)² − 2`, `sin 2θ = 2 sin θ cos θ`, `cot θ − 2cot 2θ = tan θ`. A 2 is a binary digit, a sign is
+  a carry, and tan is the fold-difference of cot.
+- *Depth is a tournament on diameters.* Fold the polynomial to the bottom of the FRI tree. What remains are the antipodal differences
+  `C_r − C_{r+R/2}` of its coefficient classes: ordinary integers, one per diameter of the `R`-gon. The cyclotomic depth is a binary
+  tournament on their 2-adic valuations. Climbing a fold doubles the value, and a tie costs exactly one tick at that level.
+- *What is invisible at level `n` is visible one fold down,* as an equality of two valuations.
+
+**Results.**
+- `[P]` (11) **Tropical FRI.** For an integer polynomial `f` and `R ≥ 4`, let `a = v(f_even(ζ_{R/2}))` and `b = v(f_odd(ζ_{R/2}))`. Then
+  `v(f(ζ_R)) = 2·min(a, b)` if `a ≠ b`, and `2a + 1` if `a = b`.
+  - *Proof.* Valuations double up one level. Write `ζ_R = 1 + π`, so `f = (A + B) + πB`. On a tie the residue field `F₂` forces
+    `v(A + B) ≥ 2a + 2`, while `v(πB) = 2a + 1`.
+  - *Consequence.* `v(f(ζ_R))` is a binary tournament on the `R/2` integers `ℓ_r = v₂(C_r − C_{r+R/2})`, read along the exponent bits.
+    It is checked against the norm on 160 polynomials, `R = 4` to `32`.
+  - *Corollaries.*
+    - `G ≠ 0` iff some diameter difference of `B_J` is nonzero.
+    - A tie at height `h` costs `2^{L−1−h}` ticks; at `h = 0` this is the half-turn lemma's `n/2`.
+    - For `n > λ(J)`, `v(G) = n + λ`, which is the freeze.
+    - Two full turns (`v ≥ 2n`) iff every diameter difference is `≡ 0 mod 4`, iff `λ(J) ≥ n`, which is the cluster criterion.
+    - No cancellation exists beyond the `+1` tie rule.
+- `[P]` (9) **Interference digits.** In the Hankel glued across adjacent folds (`p_{2m} = p_m² − 2E_m`), an interference term of order `e`
+  carries `2^e`. The largest order is `C(r, 2)`, so the glued object is exact mod `2^{C(r,2)+1}`: one binary digit per pair (10 for a
+  five-point committee).
+- `[T]` (10) **Rigid noise.** The interference symbols `E_m` have `π`-order exactly `4m` on every set when `C(N, 2)` is odd. When it is
+  even (`N = 5, 9`) they cancel and depend on the set.
+- `[P]` / `[T]` (7, 8) **Areas on the tree.**
+  - `σ₅` is the shoelace area of the moment arrows `(w³, w⁷)`. It adds up node by node over the 2-adic tree.
+  - Three atoms enclose area `s·((w₁w₂w₃)³ + s³e₂(w³))`, with `s` their centroid offset.
+  - `[T]` Ties of the minimal node are exactly the top split together with the first odd|odd split inside the even child. These are the
+    three-atom configurations.
+
+- `[C]` **What remains, as one integer statement.** In the birth window `n₀ ≤ n ≤ λ(J)` (linear in `n₀` by the top law, `λ ≤ 2D`), some
+  diameter difference `C_r − C_{r+n}` of the certificate has small 2-adic valuation, layer by layer in the Witt digits. R1 (doubly
+  cancelling kinks) is then a forbidden pattern of leaf valuations. The prize is not proved.
+
 **Status of addendum 4.**
 - *New `[P]`:*
   - The fold in closed form: a point is its parent squared plus `T` times a sine squared. The chord law `y_a + y_b = D_{a−b}·y(parent(a+b))`.
