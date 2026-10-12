@@ -758,7 +758,53 @@ Claims added for (C_lin) (Kummer note section 27.9, continued).
           r = 0 ordering facts of (147) by hand (that Tie0 is at least 2 deeper and G'' H_c^2/eps deeper than S H_eta^2/eps), the
           weighted law (139), and the step from these excess laws to claim 123's increments.  o026qr claim 12 remains [C].
           The prize is not proved.
-Runtime: about 2.2 minutes (133 s measured).  The prize is not proved.
+ (154) [P] The general form of (150).  Frobenius is additive, so the square root of a Box value is linear in the points: with
+          sqrt(y_j) = ((1 + eps^(1/2)) x^j + x^-j) eps^(-1/2) (x^(1/2) = 1 + eps^(1/2)), every chord is a square,
+              y_a + y_b = Z_ab^2,   Z_ab = sqrt(y_a) + sqrt(y_b) = (x^a + x^b)(1 + (1 + x^s)/(x^s eps^(1/2))),   s = a + b,
+          which is claim 142 with kappa_ab = ((1 + x^s)/(x^s eps^(1/2)))^2.  Hence for every m and every weight,
+              sigma_m(K) = Z_sigma^2,   Z_sigma = sum_(|B| = m) prod_(a<b in B) Z_ab = sigma_m evaluated at the points sqrt(y_j),
+          and likewise sum V(B) e_lambda(B) = (sum V(sqrt y_B) e_lambda(sqrt y_B))^2.  The integer-eps part of Z_sigma is claim 143's E_m and
+          the half-integer part is eps^(-1/2) O_m.  Checked as series identities in eps^(1/2) on 21 nonzero committee sums (m <= 5; the
+          rest vanish identically and agree to working precision).
+ (155) [P] The cross factor at the top node (task 1).  Split K = A + K1 at the top bit with |A| odd, w0 = sum_A y, and take committees with
+          one point a in A and the rest B1 in K1 (j = 1).  Summing the cross factor over a gives power sums of A, and in characteristic 2
+          p_(2i) = p_i^2 while p_3(A) = w0^3 + sigma_3(A) (Newton; sigma_3(A) = e1 e2 + e3 of A for |A| odd), so
+              sum_(a in A) prod_(b in B1) (y_a + y_b) = sum_k e_(|B1|-k)(B1) p_k(A).
+          For m = 3 (|B1| = 2) only p_0, p_1, p_2 enter and the cross factor factors through the fold vector exactly:
+              sum_a V(a, b, c) = V(b, c)(w0 + y_b)(w0 + y_c),   i.e.   Z = Z_bc (Z_eta + Z_(c1 b))(Z_eta + Z_(c1 c)),
+          because Z_(A + {b}) = sqrt(w0 + y_b) = Z_eta + Z_(c1 b) (eta = w0 + y_(c1), c1 in K1).  For m = 5 (|B1| = 4) it fails, and only by the
+          p_3 defect:
+              S_1 = sum_k eta^k W_(4,4-k) + sigma_3(A) W_(4,1),   W_(4,i) = sum_(|B| = 4) V(x_B) e_i(x_B),  x_b = y_b + y_(c1),
+          so  Z_(S_1) = sum_B Z(B) [prod_(b in B) (Z_eta + Z_(c1 b)) + Z_(sigma_3(A)) e_1(Z_(c1 B))].  The defect is invariant (it does not see c1),
+          vanishes when |A| = 1, and for general m the defects are p_k(A) + w0^k for odd k >= 3 (the even k reduce to these by squaring).
+          Identities checked exactly in F2[u] on 308 (m = 3) and 194 (m = 5) split committee sets at N = 7, 9.
+ (156) [P] The r = 0 ordering facts of claim 147 (task 2).  Put t = x^d, so t + 1 = eps^d and eps-orders are d times (t + 1)-orders.  At
+          r = 0, K0 = d (even classes, an odd number of them), K1' = d (1 mod 4), K1'' = d (3 mod 4), and fold-criticality is
+          ord S = ord G'' + 2 with ord G'' = 4 beta (in t + 1).  Since t^m = t (t^((m-1)/2))^2 with (m - 1)/2 even for m = 1 mod 4 and odd
+          for m = 3 mod 4, G' = t A(t^2)^2 and G'' = t (t B(t^2))^2, and
+              Tie0 = G'' G_c^2 + S G_eta^2 = t [t B(t^2)(G_c + G_eta) + A(t^2) G_eta]^2,
+          so Tie0 has even (t + 1)-order.  trop = ord S + 2 ord G_eta = 4 beta + 4 is even as well, and the two terms have equal order with
+          leading coefficient 1 each (claim 146's 1 + 1 = 0), so ord Tie0 >= trop + 2, i.e. at least 2d deeper in eps.  H_eta = sum D_m
+          (D_m = t^m + t^-m, ord 2^(v2(m)+1)) has one odd m, so ord H_eta = 2 and the carrier S H_eta^2/eps sits at eps-order
+          trop + 2d - 1 exactly.  H_c = D_ma + D_mb = (t^ma + t^mb)(1 + t^-(ma+mb)) with ma - mb = 2 and ma + mb = 0 mod 4, so ord H_c >= 6 and
+          G'' H_c^2/eps lies at least 6d below the carrier.  Hence ord R = trop + 2d - 1: the excess is exactly 2d - 1.  The rest of S_1
+          (claim 146) is deeper: P1'' c (P1' + P1) by >= 2d (ord P1'' >= 4d), P1'' P1' P1 further, s2^2 eta by >= 5d; Q', Q'' vanish when the
+          halves of K1 have two points (all of N = 7).  Every factor here is an even Box sum whose order is a multiplicity of g_X (claim
+          134), unchanged by g_X -> x^r g_X, and (151) moves the carrier and the tie by units, so the same count holds for every common
+          shift r.  The fold-critical case of the m = 3, j = 1 sigma-excess law (excess exactly 2d - 1) is therefore [P]
+          for every r when K1's halves have two points.  Caveat: for larger halves the bound Q' >= P1' + 6d is needed; it follows from the same
+          recursion except when K1' is itself fold-critical with delta' = 4d, which is not done.  Checked: 24 seeded fold-critical cases
+          (d = 1, 2), each assertion of the count above separately.
+ (157) [T] and [D] m = 5 (task 3).  Since (155) does not factor through Z_eta at m = 5, the m = 3 argument does not transfer verbatim.
+          [P] part: ord sigma_3(A) >= 6d (three chords inside one half, each >= 2d) and ord eta = d, so with claim 139's lambda = (1) case
+          (ord W_(4,1) > ord W_(4,0) + delta/2) the defect lies more than 3d below trop = ord eta^4 W_(4,0); claim 139 is [T], so this is [T]
+          overall.  [T]: at N = 7 every m = 5 fold-critical excess has |A| = 1 (defect identically 0; 8 here, scratch 60), and at N = 9 the
+          defect is nonzero and lies >= 4d + 1 below ord S_1 (4 here, scratch 58 at d = 1, 2).  So at the horizon the m = 5 cross factor
+          is the m = 3 one, and the m = 5 carrier reduces to the lead pair eta^4 W_(4,0) + eta^2 W_(4,2) plus the odd terms eta^3 W_(4,1),
+          eta W_(4,3), W_(4,4).  Not done: the (156) count for that lead pair (the tie of the even parts of Z_eta^2 Z_W0 and Z_W2), the bounds
+          on the odd terms, which need claim 139, and the induction to claim 123's increments.  o026qr claim 12 remains [C].
+          The prize is not proved.
+Runtime: about 2.2 minutes (130 s measured).  The prize is not proved.
 """
 import collections
 import itertools
@@ -3634,6 +3680,154 @@ def zfold_claims(t0):
     print(f"(150)-(153) half-fold root: lead pair L = (Z'' Z_c^2 + Z_S Z_eta^2)^2; shift identity R(r) = x^-r Odd0 + unit Tie0 "
           f"({checked} sets); sigma/tau profiles shift-invariant ({same} sets) [{time.time() - t0:.0f} s]")
 
+
+# ---- claims (154)-(157): sigma_m as the square of a committee sum of half-fold chords; the m = 3 excess law by hand ----
+def zchord_claims(t0):
+    rnd = random.Random(154)
+    rho = lmk(2)                 # rho = sqrt(eps), eps = rho^2, x = 1 + rho^2
+    rhoi = linv(rho)
+    x1 = lmk(5)
+    xi = linv(x1)
+    def xp(k):
+        b, r_ = (x1 if k >= 0 else xi), lmk(1)
+        for _ in range(abs(k)):
+            r_ = lmul(r_, b)
+        return r_
+    epsi = lmul(rhoi, rhoi)
+    # (154) sigma_m = (sum_B prod Z_ab)^2, Z_ab = (x^a + x^b)(1 + (1 + x^s)/(x^s rho)), s = a + b
+    live = 0
+    for _ in range(12):
+        n = rnd.choice([3, 4, 5])
+        js = rnd.sample(range(rnd.choice([8, 16])), n)
+        y = {j: lmul(ladd(xp(2 * j + 1), xp(-2 * j)), epsi) for j in js}
+        for m in range(2, n + 1):
+            sig = Zs = (None, 0)
+            mn = 10 ** 9
+            for B in itertools.combinations(js, m):
+                v = z = lmk(1)
+                for a, b in itertools.combinations(B, 2):
+                    v = lmul(v, ladd(y[a], y[b]))
+                    s_ = a + b
+                    z = lmul(z, lmul(ladd(xp(a), xp(b)), ladd(lmk(1), lmul(lmul(ladd(lmk(1), xp(s_)), xp(-s_)), rhoi))))
+                mn = min(mn, v[0])
+                sig, Zs = ladd(sig, v), ladd(Zs, z)
+            diff = ladd(sig, lmul(Zs, Zs))
+            assert diff[1] == 0 or diff[0] >= mn + 500       # equal to working precision (UL = 600 bits per unit)
+            live += sig[1] != 0 and sig[0] < mn + 400
+    assert live >= 20
+    # (155) the cross factor at the top node (j = 1: one point a of the odd half A, the rest B1 in the other half), exact in F2[u]:
+    #   sum_a prod_(b in B1) (y_a + y_b) = sum_k e_(|B1|-k)(B1) p_k(A),  p_k(A) = w0^k except p3 = w0^3 + sigma3(A) (|A| odd)
+    # so m = 3 factors through eta, and m = 5 fails by exactly sigma3(A) W_(4,1); the defect sits > 3d below trop, and is 0 when |A| = 1
+    ident = collections.Counter()
+    defect_gap = collections.Counter()
+    tries = 0
+    while (sum(defect_gap.values()) < 16 or {k[2] for k in defect_gap} != {1, 2} or not any(k[1] == 3 for k in defect_gap)) and tries < 20000:
+        tries += 1
+        N = 7 if tries % 2 else 9
+        js = [j << rnd.choice([0, 1]) for j in rnd.sample(range(rnd.choice([16, 32])), N)]
+        bit, I0, I1 = split_halves([1 + 4 * j for j in js])
+        d = 1 << bit
+        y = {j: ubox(1 + 4 * j) for j in js}
+        for A0, B0 in ((I0, I1), (I1, I0)):
+            A = [js[i] for i in A0]
+            Bh = [js[i] for i in B0]
+            if len(A) % 2 == 0 or len(Bh) < 2:
+                continue
+            w0 = 0
+            for a in A:
+                w0 ^= y[a]
+            s3 = 0
+            for T in itertools.combinations(A, 3):
+                s3 ^= uV([y[t] for t in T])
+            for B in itertools.combinations(Bh, 2):          # m = 3: sum_a V(a, b, c) = V(b, c)(w0 + y_b)(w0 + y_c)
+                lhs = 0
+                for a in A:
+                    lhs ^= uV([y[a]] + [y[j] for j in B])
+                assert lhs == umul(uV([y[j] for j in B]), umul(w0 ^ y[B[0]], w0 ^ y[B[1]]))
+            ident[3] += 1
+            if len(Bh) < 4:
+                continue
+            c2 = y[Bh[0]]
+            eta = w0 ^ c2
+            x = {j: y[j] ^ c2 for j in Bh}
+            W = [0] * 5
+            S = 0
+            for B in itertools.combinations(Bh, 4):
+                vb = uV([x[j] for j in B])
+                e = uesym([x[j] for j in B])
+                for i in range(5):
+                    W[i] ^= umul(vb, e[i])
+                for a in A:
+                    S ^= uV([y[a]] + [y[j] for j in B])
+            defect = umul(s3, W[1])
+            pred = defect
+            for k in range(5):
+                pred ^= umul(upow(eta, k), W[4 - k])
+            assert pred == S                                  # m = 5: S = sum_k eta^k W_(4,4-k) + sigma3(A) W_(4,1)
+            ident[5] += 1
+            if S == 0 or W[0] == 0:
+                continue
+            trop = uord(umul(upow(eta, 4), W[0]))
+            exc = uord(S) - trop
+            if exc == 0:
+                continue
+            assert exc == 2 * d - 1 and uord(eta) == d
+            assert umul(upow(eta, 4), W[0]) ^ umul(upow(eta, 2), W[2]) != 0
+            assert uord(umul(upow(eta, 4), W[0]) ^ umul(upow(eta, 2), W[2])) == uord(S)     # the lead pair carries (claim 152)
+            if len(A) == 1:
+                assert s3 == 0
+            else:
+                assert N == 9 and uord(s3) >= 6 * d and uord(defect) - trop > 3 * d and uord(defect) - uord(S) >= 4 * d + 1
+            defect_gap[(N, len(A), d)] += 1
+    assert all(n_ == 9 for (n_, la, _) in defect_gap if la == 3) and {k[2] for k in defect_gap} == {1, 2}
+    # (156) the m = 3 lead pair at r = 0: Tie0 = t Gamma^2 (even eta-order), carrier S H_eta^2/eps exact, excess 2d - 1
+    eps = lmk(2)
+    epsi1 = linv(eps)
+    x2 = lmk(3)
+    x2i = linv(x2)
+    def xq(k):
+        b, r_ = (x2 if k >= 0 else x2i), lmk(1)
+        for _ in range(abs(k)):
+            r_ = lmul(r_, b)
+        return r_
+    def GHq(J):
+        G = Gh = (None, 0)
+        for j in J:
+            G, Gh = ladd(G, xq(j)), ladd(Gh, xq(-j))
+        return G, ladd(G, Gh)
+    sq = lambda a: lmul(a, a)
+    done = collections.Counter()
+    tries = 0
+    while sum(done.values()) < 24 and tries < 5000:
+        tries += 1
+        b = rnd.choice([0, 1])
+        d = 1 << b
+        # K0: odd number of classes = 0 mod 2^(b+1); K1' = 2^b mod 2^(b+2) and K1'' = 3*2^b mod 2^(b+2), two each
+        K0 = [d * m for m in rnd.sample(range(0, 40, 2), rnd.choice([1, 3]))]
+        K1a = [d * m for m in rnd.sample(range(1, 60, 4), 2)]
+        K1b = [d * m for m in rnd.sample(range(3, 60, 4), 2)]
+        G1, H1 = GHq(K1a)
+        G2, H2_ = GHq(K1b)
+        S = ladd(G1, G2)
+        if S[1] == 0 or G2[1] == 0 or S[0] != G2[0] + 2 * d:
+            continue                                   # fold-critical: k = delta_1 = 2d at K1's node
+        Gc, Hc = GHq([K1a[0], K1b[0]])
+        Ge, He = GHq(K0 + [K1a[0]])
+        assert Ge[0] == d and He[0] == 2 * d and Gc[0] == 2 * d and (Hc[1] == 0 or Hc[0] >= 6 * d)
+        trop = S[0] + 2 * d
+        tie = ladd(lmul(G2, sq(Gc)), lmul(S, sq(Ge)))
+        assert tie[1] == 0 or (tie[0] - trop) % (2 * d) == 0 and tie[0] >= trop + 2 * d
+        carrier = lmul(lmul(S, sq(He)), epsi1)
+        assert carrier[0] == trop + 2 * d - 1
+        other = lmul(lmul(G2, sq(Hc)), epsi1)
+        assert other[1] == 0 or other[0] > carrier[0]
+        R = ladd(ladd(tie, carrier), other)
+        assert R[0] == trop + 2 * d - 1
+        done[d] += 1
+    print(f"(154)-(157) sigma_m = (sum_B prod Z_ab)^2 on {live} live sums; m = 3 lead pair at r = 0: tie of even eta-order >= trop + 2d, carrier exact "
+          f"at trop + 2d - 1 ({dict(done)}); cross factor identities m = 3, 5 ({dict(ident)}), m = 5 excess cases by (N, |A|, d) "
+          f"{dict(sorted(defect_gap.items()))}, defect > 3d below trop where nonzero [{time.time() - t0:.0f} s]")
+
 if __name__ == "__main__":
     t0 = time.time()
 
@@ -3753,4 +3947,5 @@ if __name__ == "__main__":
     even_part_claims(t0)
     tie_anatomy_claims(t0)
     zfold_claims(t0)
+    zchord_claims(t0)
     print("all claims pass.  The prize is not proved.")
