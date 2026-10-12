@@ -3651,6 +3651,26 @@ and `excess = v(u₀ − r₁) − 16` the small divisor. Nothing below uses Lio
 - `[C]` *Reading.* `u ≤ pad + (N − 1)·(n/2 + 8)` on both sets (eleven points: `4 + 10·40`). It needs the window (W) and a per-step cost bound,
   both open. The bound is linear in `n` for fixed `N`, not uniform in `N`. The prize is not proved.
 
+**The step bound attempted symbolically `[P]` / `[X]` / `[C]`** (harness `experiments/o026qo_lift_depth.py`, claim 19).
+- `[P]` *Gap identity.* Let `t_i = e_i + 16` be level `i`'s agreement `v(u₀ − r₁)`. For `L ∈ V_{i+1} ∖ V_{i+2}` and `L* ∈ V_max` with the same pair
+  orientation (so the same `u₀`), the ultrametric inequality gives `v(r₁(L) − r₁(L*)) = t_{i+1}`. So a step's cost is the depth by which the
+  next-form flip moves the natural frequency, and by the window lemma that is the depth of the flip difference `G(L + h) − G(L)` on `V_{i+1}`.
+- `[X]` *Route (i), the flip difference, as a proof.* A cost bound is an upper bound on the depth of a nonzero odd part, a nonvanishing statement
+  of CORE2's own kind. The window lemma (affine structure) and the channel lemma (congruences mod 8) give only lower bounds and congruences.
+- `[X]` *First-order induction on `N`.* `h₀ = −(2 − η_a²)²·G_{N−2}(rest)`, so a flip moves `r₁` at first order by `Δh₀/h₁`, an `(N − 2)`-point flip
+  difference. It does not track the step: `v(Δh₀) − v(h₁) = 96` against agreement 160 (eleven points, excess 144), and 64 against 96 (seven
+  points, excess 80). The shifts of `h₀, h₁, h₂, …` cancel among themselves before `r₁` moves.
+- `[P]` *Kummer for the pulling series.* The pure-`h₂` term of order `m` has Catalan coefficient `C_m`, `v₂(C_m) = s₂(m + 1) − 1` (binary digit
+  sum), so it sits at `32 + m(d₂ − 16) + n(s₂(m + 1) − 1)`; only `m = 2^k − 1` stays at its raw depth. Mixed terms were not carried through.
+- `[X]` *Route (ii), the series form.* Flag gaps are not bounded by gaps of the series depth set: at eleven points the classes 172, 180, 192 lie
+  inside the last flag gap (160, 200), whose length is 40 while class gaps there are at most 12; and the depth set itself has a gap of 36 > `n/2`
+  (56 to 92). The series says where agreement can be gained, not which lift gains it.
+- `[C]` **(S_flip).** For every level `V_i` other than `V_max` there is a flip `h` of the next form (2 or 4 bits) with
+  `v(G(L + h) − G(L)) ≤ floor + e_i + n/2 + 8` for `L ∈ V_{i+1}`. For a pair-orientation step it reads `v(2b′_p) ≤ floor + e_i + n/2 + 8`, with `b′_p` the
+  odd part in the hole-square identity of framework §117. With the window margin (W) it gives `u ≤ pad + (N − 1)(n/2 + 8)`. It holds on all data
+  (every gap at most 40 at level 64).
+- *Open:* (S_flip), (W), and `r₁ ≠ u₀` on `V_max`. The prize is not proved.
+
 **What remains, in CORE2's terms.**
 - CORE2 (framework §§166, 178) needs `G ≠ 0` and a seed birth bound `B(n)` linear in `n`. The data give `B(64) = 184` and `B(128) ≥ 344`.
 - Skeleton half: `[P]` wherever the uniform law is proved (`≤ 2n − 36`). It transfers to the true skeleton below `3n/4` `[P]`, and above `3n/4` by

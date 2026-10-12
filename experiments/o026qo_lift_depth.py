@@ -144,6 +144,25 @@ Claims.
       the deepest cherries toward the root, but it is not monotone (104 returns to level 5 after 96 at level 4, 128 returns to 3-4 after
       120 at 2).  [X] "a step's cost is read from its tree level": 7-pt costs 32, 16, 8, 8 against levels 5, 4, 5, 5; 11-pt 8 at level 2 (120)
       and 8 at level 5 (104).  (c) not attempted.
+  (19) The step bound (W)/(S) attempted symbolically; it does not close.
+      [P] Gap identity.  With t_i = e_i + 16 the agreement of the levels and u0 fixed (same pair orientation), for L in V_(i+1) minus
+      V_(i+2) and L* in V_max: v(r1(L) - r1(L*)) = t_(i+1) (ultrametric, since u0 - r1(L*) is deeper).  So a step's cost is the depth by
+      which the next-form flip moves the natural frequency; equivalently (window lemma) the depth of the flip difference
+      G(L + h) - G(L) on V_(i+1).  A bound on the cost is an upper bound on the depth of a nonzero odd part: a nonvanishing statement of
+      the same kind as CORE2, which the window lemma (affine structure) and the channel congruences (mod 8) cannot give, since both are
+      lower-bound statements.  [X] route (i) as a proof.
+      [X] First-order induction.  h0 = -(2 - eta_a^2)^2 G_(N-2)(rest), so a flip moves r1 at first order by dh0/h1, an (N-2)-point flip
+      difference.  It does not track the step: on the eleven-point set at excess 144 the agreement is 160 while v(dh0) - v(h1) = 96 (and
+      seven points, excess 80: 96 against 64); the shifts of h0, h1, h2, ... cancel among themselves before r1 moves.
+      [P] Kummer for the pulling series: the pure-h2 term m has coefficient Catalan C_m with v2(C_m) = s2(m + 1) - 1 (binary digit sum),
+      so it sits at 32 + m(d_2 - 16) + n(s2(m + 1) - 1): only m = 2^k - 1 stay at their raw depth.
+      [X] route (ii).  The flag gaps are not bounded by the gaps of the series depth set: at eleven points the classes 172, 180, 192 lie
+      strictly inside the final flag gap (160, 200) (class gaps <= 12 there) while the flag gap is 40; and the series set itself has a gap of
+      36 > n/2 (56 -> 92).  The Lagrange set describes where agreement can be gained, not which lift gains it.
+      [C] (S_flip), the precise extra hypothesis: for every level V_i other than V_max there is a flip h of the next form (2 or 4 bits) with
+      v(G(L + h) - G(L)) <= floor + e_i + n/2 + 8 for L in V_(i+1); for a pair-orientation step this is v(2 b'_p) <= floor + e_i + n/2 + 8 with
+      b'_p the odd part of the hole-square identity (section 117).  With (W) it gives u <= pad + (N - 1)(n/2 + 8).  Holds on all data (gaps
+      <= 40 at level 64).
 Runtime: about 60 s (42 s at load about 1).  The prize is not proved.
 """
 import itertools
@@ -815,6 +834,40 @@ def part18(F11):
           f"gaps <= 32 except the last 40 [{time.time() - t:.0f} s]")
 
 
+def part19(F11):
+    t = time.time()
+    from math import factorial as fa
+    for m in range(1, 65):
+        cat = fa(2 * m) // (fa(m + 1) * fa(m))
+        assert v2(cat) == bin(m + 1).count("1") - 1
+    n = 64
+    C = F11.C
+    I, J = 1, 7
+    floor = F11.floor
+    Lm = 0
+    assert F11.ex[Lm] == 184
+
+    def h0(L):
+        ks = lifted(ELEVEN, L, n)
+        ks[J] = (ks[I] + n) % (2 * n)
+        return C.G(ks)
+    H0 = h0(Lm)
+    vh1 = floor - 16
+    ori = lambda L: ((L >> I) ^ (L >> J)) & 1
+    found = {}
+    for L in range(2 ** 11):
+        if ori(L) == ori(Lm) and F11.ex[L] in (144, 72):
+            d0 = C.val(C.sub(h0(L), H0))
+            found.setdefault(F11.ex[L], set()).add(None if d0 is None else d0 - vh1)
+            if len(found.get(144, ())) and len(found.get(72, ())) >= 3:
+                break
+    assert found[144] == {96} and 88 in found[72]
+    classes = [172, 180, 192]
+    assert all(160 < c < 200 for c in classes)
+    print(f"(19) step = natural-frequency shift; first-order dh0 shift 96 against agreement 160; Catalan v2 = s2(m+1) - 1; "
+          f"series classes inside the last flag gap [{time.time() - t:.0f} s]")
+
+
 if __name__ == "__main__":
     t0 = time.time()
     F7, F11 = part1_2_3()
@@ -829,4 +882,5 @@ if __name__ == "__main__":
     part16()
     part17(F7)
     part18(F11)
+    part19(F11)
     print(f"all claims hold [{time.time() - t0:.0f} s].  The prize is not proved.")
