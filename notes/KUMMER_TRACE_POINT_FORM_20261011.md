@@ -3611,6 +3611,26 @@ and `κ` is complex conjugation.
 - *Open.* A proof of `u ≥ 0` must go through an identity for the whole sum: the Cauchy–Binet determinant `D₅ = Σ Vand(η_S)·Vand(ξ_S)` of framework
   §87, whose relation `v(G) ≥ n + 4(N − 5) + ½v(D₅)` is exactly the squeeze (`[T]` there), or the Pell determinant of §60. The prize is not proved.
 
+**The whole-sum route to the squeeze: amplitude against power `[P]` / `[T]` / `[X]`** (harness `experiments/o026qn_bridge_excess.py`,
+claims 15–16).
+- *Picture.* There are two Gram determinants of the points, the cos–sin Gram `D₅` and the Hermitian Toeplitz Gram `det H`. Each is a sum of
+  squared five-volumes (in the real world neither could cancel), and both carry exactly twice the skeleton. The certificate `G` is not a Gram
+  but an amplitude: single volumes weighted by units. The squeeze `u ≥ 0` says the amplitude is never shallower than the square root of the
+  power. Cauchy–Binet would prove it if the units sat in a matrix factor; they almost do (Plücker to three quarters of a turn), not exactly.
+- `[P]` `D₅ = det[Σ_k η_k^i ξ_k^j] = Σ_S Vand(η_S)·Vand(ξ_S)`; `det H = det[Σ_k x_k^{i−j}] = Σ_S Vand(x_S)·Vand(1/x_S)`; Euler:
+  `Vand(η_S)·Vand(ξ_S) = Vand(x_S)²·Π_{i<j}(1 − x_i^{−2}x_j^{−2})` (exact at level 32).
+- `[X]` *"`G` is a Gram determinant, a sum of squared volumes."* Its committee terms have depth `E + const` (one Vandermonde times a unit),
+  Gram terms have depth `2E`.
+- `[T]` `v(D₅) = 2v(S₁)` on 1,806 random seven-point sets at level 64 (24 in the harness), so the framework §87 squeeze
+  `v(G) ≥ n + 4(N − 5) + ½v(D₅)` is exactly `u ≥ 0`. `v(det H) = 2E_min + 2·skeleton` on aligned skeletons; on half-byte skeletons it sits at
+  least 8 deeper and moves with the lift.
+- `[T]` *Approximate Plücker.* With `p_ij = T` of the complement of `{i, j}`, every three-term relation `p_ij p_kl − p_ik p_jl + p_il p_jk` holds to
+  relative depth at least `3n/4` (24–40 at level 32, 48–104 at level 64), never exactly; for the Vandermondes it is exact `[P]`.
+- *Obstruction.* No exact `G = Σ_S Δ_S(M)` with `M` a `5 × N` matrix: the units are not polynomial (claim 13) and the terms are not decomposable
+  (claim 16). Unit-weighted Grams such as `G² ≡ Σ_S T_S² mod` one turn bring the locality obstruction of claim 14 back. *Open lead:* a 5-plane
+  whose minors match the `T_S` to `3n/4`, which with Cauchy–Binet against `S₁`'s all-ones side would control `u` below about `3n/4`. The prize is
+  not proved.
+
 **The resonance route: the frequency-pulling series `[P]` / `[T]` / `[D]` / `[C]`** (harness `experiments/o026qo_lift_depth.py`, claim 17).
 *Dictionary.* `P(u) = Σ_{j≤8} h_j u^j` is the response function, `u₀ = w₀ − 1` the commensurate driving frequency, `r₁` the natural frequency,
 and `excess = v(u₀ − r₁) − 16` the small divisor. Nothing below uses Liouville, the product formula or norms.
@@ -3709,6 +3729,25 @@ and `excess = v(u₀ − r₁) − 16` the small divisor. Nothing below uses Lio
   `x_a + x_b = (x_a − x_b) + 2x_b`. This is the only place the carry is proved to enter.
 - *Open:* the two Newton-polygon conditions as theorems; the deep orientation (`V_max`), since the lemma bounds only the shallower of the
   two; steps that are not a single pair orientation (quad parities, cross pairs `{1, 17}`, `{9, 13}`); (W). The prize is not proved.
+
+**The Walsh–Fourier spectrum over the lift cube `[T]` / `[X]` / `[D]`** (harness `experiments/o026qo_lift_depth.py`, claim 22). Lift bits flip
+sine signs, so `G(L) = Σ_A Ĝ(A)·χ_A(L)` is `G` expanded in products of sines with cosine-only coefficients (the base-2 trigonometry of the fold:
+the sign of `sin(2^t α)` is the `t`-th binary digit). Depths relative to the floor.
+- `[T]` *Support:* exactly the even-weight characters, all of them (64 of 64 at seven points, 1024 of 1024 at eleven); the global flip `τ` is
+  the only selection rule. Seven points: weight 0 at 168; weight 2 at −48 (×8), 8 (×4), 80 (×4), 112 (×2), 120, 136 (×2); weight 4 from 0;
+  weight 6 from 72. Eleven points, shallowest by weight: 2 from −24, 4 from 24, 6 from 88, 8 from 256, 10 from 344.
+- `[X]` *Closed form by chord level or fold carry.* The eight shallowest pair coefficients are the level-2 pairs `{5 or 37} ×` octagon point,
+  yet the level-2 pairs `{9, 5}`, `{9, 37}` sit at 112, and the quarter-turn pairs are the deepest pair coefficients (136, 136, 120; 152 at
+  eleven points).
+- `[X]` *Flag from the spectrum.* The shallowest pair coefficients lie 96 (seven points) and 72 (eleven) below the smallest excess, so `G` and
+  every flip difference are large cancellations of characters (flipping 33: an odd character at 16, the flip difference at 48). (S_flip) does
+  not reduce to one Walsh coefficient.
+- `[T]` *`V_max` as a character sum* (seven points). On a top-level lift the eight characters at −48 already sum to the excess 48. At the deepest
+  lift the partial sums over depth groups are 64, 80, 88, 112 after the groups at −48, 0, 8, 24, and stay at 112 through every deeper group
+  (each cancels internally there). The excess is where the character sum stops cancelling; `[X]` there is no single surviving character to
+  serve as a certificate. `v(u₀ − r₁) = 128 = excess + 16` is the same number through the pair polynomial.
+- `[D]` The polygon conditions of the flip lemma concern Taylor coefficients in the continuous partner variable; the Walsh expansion sees only
+  `w = ±i` (`G₊ ± G₋ = 2a, 2b′`), so they are not Walsh statements. The prize is not proved.
 
 **What remains, in CORE2's terms.**
 - CORE2 (framework §§166, 178) needs `G ≠ 0` and a seed birth bound `B(n)` linear in `n`. The data give `B(64) = 184` and `B(128) ≥ 344`.

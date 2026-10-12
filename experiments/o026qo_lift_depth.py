@@ -190,6 +190,23 @@ Claims.
       because every carry is >= n/2, so it does not sharpen (S) on these sets.  [P] reading: in the orientation-flip lemma (20) the shift
       n/2 is v(u0 - u0') - v(u0) = n - n/2, the fold carry of the flipped quarter-turn chord (x_a + x_b = (x_a - x_b) + 2x_b); this is the
       only place the carry is proved to enter.  [C] a proof of (S_carry) for multi-bit forms is not available.
+  (22) [T] Walsh-Fourier spectrum over the lift cube (G(L) = sum_A Ghat(A) chi_A(L), depths relative to the floor).
+      - Support: exactly the even-weight characters, all of them (64 of 64 at seven points, 1024 of 1024 at eleven): the global flip tau is
+        the only selection rule; no restriction to unions of tree pairs or quads.
+      - By weight (seven points): |A| = 0: 168; |A| = 2: -48 (x8), 8 (x4), 80 (x4), 112 (x2), 120, 136 (x2); |A| = 4: from 0; |A| = 6: from 72.
+        Eleven points: |A| = 2 from -24, |A| = 4 from 24, 6 from 88, 8 from 256, 10 from 344.
+      - [X] a closed form by chord level or fold carry: the eight shallowest pair coefficients (-48) are the level-2 pairs {5 or 37} x octagon,
+        while the level-2 pairs {9, 5}, {9, 37} sit at 112; the quarter-turn pairs are the deepest pairs (136, 136, 120; 152 at eleven points).
+      - [X] steps from the shallowest odd characters: the shallowest pair coefficients lie 96 (seven points) and 72 (eleven) below the
+        smallest excess, so G and every flip difference are massive cancellations of characters; e.g. flipping 33 has an odd character
+        giving 2 Ghat at 16 while the flip difference is at 48.
+      - Cancellation profile (seven points), partial sums over depth groups in order: on a top-level lift the eight characters at -48
+        already sum to the excess 48; at the deepest lift the partial sums are 64, 80, 88, 112 after the groups at -48, 0, 8, 24 and stay at
+        112 through every deeper group (56 ... 304), each of which cancels internally at that lift.  So the excess is where the character
+        sum stops cancelling, but there is no single shallowest surviving character to serve as a certificate [X]; the agreement
+        v(u0 - r1) = 128 is the same number seen through the pair polynomial.
+      - [D] The polygon conditions (tie d_0 = d_1, gradient d_1 < d_j) are statements about the Taylor coefficients in the continuous
+        partner variable w; the Walsh expansion sees only w = +-i (G_+ +- G_- = 2a, 2b'), so they are not Walsh statements and are not proved.
 Runtime: about 60 s (42 s at load about 1).  The prize is not proved.
 """
 import itertools
@@ -957,6 +974,51 @@ def part21(F7, F11):
     print(f"(21) S_carry holds on all 14 steps: (cost, carry) {out}")
 
 
+def part22(F7, F11):
+    t = time.time()
+    n = 64
+    from itertools import groupby
+    res = []
+    for F in (F7, F11):
+        N = F.N
+        A = [list(F.G[L]) for L in range(2 ** N)]
+        h = 1
+        while h < 2 ** N:
+            for i in range(0, 2 ** N, 2 * h):
+                for j in range(i, i + h):
+                    a, b = A[j], A[j + h]
+                    A[j], A[j + h] = [x + y for x, y in zip(a, b)], [x - y for x, y in zip(a, b)]
+            h *= 2
+        W = [[x // 2 ** N for x in r] for r in A]
+        vals = bval(n, W)
+        sp = {S: vals[S] - F.floor for S in range(2 ** N) if vals[S] is not None}
+        assert set(sp) == {S for S in range(2 ** N) if bin(S).count("1") % 2 == 0}
+        res.append((F, W, sp))
+    F, W, sp = res[0]
+    cl = [c % n for c in SEVEN]
+    pair = {frozenset((cl[a], cl[b])): sp[(1 << a) | (1 << b)] for a in range(7) for b in range(a + 1, 7)}
+    assert sorted(v for k, v in pair.items() if v == -48 for _ in [0]) == [-48] * 8
+    assert all(pair[frozenset((x, y))] == -48 for x in (5, 37) for y in (1, 17, 33, 49))
+    assert pair[frozenset((9, 5))] == pair[frozenset((9, 37))] == 112
+    assert (pair[frozenset((1, 33))], pair[frozenset((17, 49))], pair[frozenset((5, 37))]) == (136, 136, 120)
+    C = F.C
+    order = sorted((v, S) for S, v in sp.items())
+    prof = {}
+    for L in (0, 1):
+        acc = [0] * n
+        out = []
+        for v, grp in groupby(order, key=lambda z: z[0]):
+            for _, S in grp:
+                acc = C.add(acc, C.scal(-1 if bin(S & L).count("1") % 2 else 1, W[S]))
+            out.append(C.val(acc) - F.floor)
+        prof[L] = out
+    assert prof[1] == [48] * len(prof[1]) and prof[0][:4] == [64, 80, 88, 112] and set(prof[0][4:]) == {112}
+    F, W, sp = res[1]
+    assert min(sp[S] for S in sp if bin(S).count("1") == 2) == -24
+    print(f"(22) Walsh support = all even characters; pair coefficients from -48 / -24, no carry closed form; "
+          f"deepest-lift partial sums 64, 80, 88, 112 then stable [{time.time() - t:.0f} s]")
+
+
 if __name__ == "__main__":
     t0 = time.time()
     F7, F11 = part1_2_3()
@@ -974,4 +1036,5 @@ if __name__ == "__main__":
     part19(F11)
     part20(F7, F11)
     part21(F7, F11)
+    part22(F7, F11)
     print(f"all claims hold [{time.time() - t0:.0f} s].  The prize is not proved.")

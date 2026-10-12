@@ -87,6 +87,18 @@ Claims.
       Vandermonde sum (2 of 60 squares at 32; named: base (25, 17, 9), moves 5 -> 45, 61 -> 21), while the full seven-point set on those
       points has u >= 0.  So u >= 0 is a property of the whole committee sum; a proof must go through an identity for the whole sum
       (the Cauchy-Binet determinant of framework section 87, or the Pell determinant of section 60), not through tiers, pairs or squares.
+  (15) The whole-sum route.  [P] Cauchy-Binet / Andreief: D5 = det[sum_k eta_k^i xi_k^j] = sum_S Vand(eta_S) Vand(xi_S) (framework section 87)
+      and det H = det[sum_k x_k^(i-j)] (the Toeplitz Gram of the points) = sum_S Vand(x_S) Vand(1/x_S), a sum of conjugation norms; Euler:
+      Vand(eta_S) Vand(xi_S) = Vand(x_S)^2 prod_(i<j) (1 - x_i^-2 x_j^-2).  [X] G is not a Gram: its committee terms are amplitudes
+      (one Vandermonde, depth E + const), the Grams' terms are squares (depth 2E).  [T] The Grams carry the skeleton: v(D5) = 2 v(S1) on
+      every set (1,806 random seven-point sets at 64 in scratch, 24 here), so the squeeze of section 87 is exactly u >= 0; and
+      v(det H) = 2 E_min + 2 skeleton on aligned skeletons, >= 8 deeper and lift-dependent on half-byte ones.
+  (16) [T] The committee terms are Plucker coordinates to three quarters of a turn: with p_ij = T_(complement of {i, j}), every three-term
+      relation p_ij p_kl - p_ik p_jl + p_il p_jk (exact for the Vandermondes V_S, [P]) holds for T_S to relative depth >= 3n/4 (24 to 40 at
+      32, 48 to 104 at 64), never exactly.  The obstruction: a Cauchy-Binet proof of u >= 0 needs the units inside a matrix factor,
+      G = sum_S Delta_S(M) with Delta_S(M) = lambda_S V_S the minors of one 5 x N matrix.  The units are not polynomial (13) and not
+      exactly decomposable (16), so no such identity is exact; the approximate one at 3n/4 is the open lead (a 5-plane whose minors
+      agree with the committee terms to 3n/4 would carry u up to 3n/4 by Cauchy-Binet, given a pairing with S1's all-ones side).
 Scratch runs (jetL; not repeated here): cubeorb.py (level 64, one class set per Galois orbit k -> a k, a = 1 mod 4, every lift: N = 11, 273
 orbits, maximum 184, two orbits above 112; N = 13, 35 orbits, maximum 176, one orbit above 112; no vanishing; the alignment law on every
 orbit and lift), cubes.py (near-cubes: at 64 every orbit with every lift for N = 7, 9; at 128 N = 7 (81 orbits, every lift), 9 (243), 15 (31),
@@ -641,4 +653,103 @@ if __name__ == "__main__":
     assert u7 >= 0
     print(f"(13) unit moves no faster than Vandermonde moves (24 single moves, {eq} equal); (14) [X] a square fails by 8, the full set has u = {u7} "
           f"[{time.time() - t0:.0f} s]")
+
+    # ---- (15)-(16): the whole-sum route ----
+    def det5(n, M):
+        C = cyc(n)
+        r = [0] * n
+        for p in itertools.permutations(range(5)):
+            sg = (-1) ** sum(1 for a in range(5) for b in range(a + 1, 5) if p[a] > p[b])
+            t = C.mono(0)
+            for i in range(5):
+                t = C.mul(t, M[i][p[i]])
+            r = [a + sg * b for a, b in zip(r, t)]
+        return r
+
+    def pw(n, a, e):
+        r = cyc(n).mono(0)
+        for _ in range(e):
+            r = cyc(n).mul(r, a)
+        return r
+
+    def grams(n, ks):
+        """D5 = det[sum_k eta^i xi^j] and the Toeplitz Gram det H = det[sum_k x_k^(i-j)]"""
+        C = cyc(n)
+        eta = [C.add(C.mono(k), C.mono(-k)) for k in ks]
+        xi = [C.sub(C.mono(k), C.mono(-k)) for k in ks]
+        M = [[[0] * n for _ in range(5)] for _ in range(5)]
+        H = [[[0] * n for _ in range(5)] for _ in range(5)]
+        for i in range(5):
+            for j in range(5):
+                for k in range(len(ks)):
+                    M[i][j] = C.add(M[i][j], C.mul(pw(n, eta[k], i), pw(n, xi[k], j)))
+                    H[i][j] = C.add(H[i][j], C.mono(ks[k] * (i - j)))
+        return det5(n, M), det5(n, H), eta, xi
+
+    # (15) [P] Cauchy-Binet / Andreief: D5 = sum_S Vand(eta_S) Vand(xi_S) and det H = sum_S Vand(x_S) Vand(1/x_S) (kappa-norms);
+    # Euler: Vand(eta_S) Vand(xi_S) = Vand(x_S)^2 prod_(i<j) (1 - x_i^-2 x_j^-2).  The Grams are sums of squares (depth 2E), the
+    # certificate a sum of amplitudes (depth E + const): G is not a Gram.
+    n = 32
+    C = cyc(n)
+    for ks in ([1, 5, 9, 17, 25, 33, 45], [41, 13, 49, 53, 25, 29, 61]):
+        D5, H, eta, xi = grams(n, ks)
+        sD, sH = [0] * n, [0] * n
+        for idx in itertools.combinations(range(7), 5):
+            S = [ks[i] for i in idx]
+            ve, vx = C.mono(0), C.mono(0)
+            vxp, vxm, eul = C.mono(0), C.mono(0), C.mono(0)
+            for i, j in itertools.combinations(idx, 2):
+                ve = C.mul(ve, C.sub(eta[j], eta[i]))
+                vx = C.mul(vx, C.sub(xi[j], xi[i]))
+                vxp = C.mul(vxp, C.sub(C.mono(ks[j]), C.mono(ks[i])))
+                vxm = C.mul(vxm, C.sub(C.mono(-ks[j]), C.mono(-ks[i])))
+                eul = C.mul(eul, C.sub(C.mono(0), C.mono(-2 * ks[i] - 2 * ks[j])))
+            assert C.mul(ve, vx) == C.mul(C.mul(vxp, vxp), eul)
+            sD, sH = C.add(sD, C.mul(ve, vx)), C.add(sH, C.mul(vxp, vxm))
+        assert sD == D5 and sH == H
+    # (15) [T] the Grams carry the skeleton: v(D5) / 2 = v(S1) always (so the squeeze of section 87 is u >= 0), and on aligned skeletons
+    # v(det H) = 2 E_min + 2 skeleton; on half-byte skeletons det H is >= 8 deeper and moves with the lift.
+    rnd = random.Random(15)
+    cnt = {"al": 0, "half": 0}
+    for n, reps in ((32, 10), (64, 14)):
+        C = cyc(n)
+        for _ in range(reps):
+            ks = [1 + 4 * j + n * rnd.randrange(2) for j in sorted(rnd.sample(range(n // 4), 7))]
+            D5, H, _, _ = grams(n, ks)
+            E = emin(n, ks)
+            vS = C.val(S1(n, ks))
+            sk = vS - 20 - E
+            assert C.val(D5) == 2 * vS
+            if sk % 8 == 0:
+                assert C.val(H) == 2 * E + 2 * sk
+                cnt["al"] += 1
+            else:
+                assert C.val(H) >= 2 * E + 2 * sk + 8
+                cnt["half"] += 1
+    # (16) [T] the committee terms are Plucker coordinates to three quarters of a turn: with p_ij = T_(complement of ij), every relation
+    # p_ij p_kl - p_ik p_jl + p_il p_jk (exact for the Vandermondes V_S) holds for T_S to relative depth >= 3n/4.
+    for n, ks in ((32, [1, 37, 9, 45, 17, 53, 61]), (32, [5, 9, 13, 49, 21, 25, 29])):
+        C = cyc(n)
+        V, T = {}, {}
+        for idx in itertools.combinations(range(7), 5):
+            S = [ks[i] for i in idx]
+            V[idx] = vand_s(n, S)
+            t = C.G(S)
+            for k in ks:
+                if k not in S:
+                    t = C.mul(t, C.sub(C.mono(-2 * k), C.mono(2 * k)))
+            T[idx] = t
+        comp = lambda i, j: tuple(x for x in range(7) if x not in (i, j))
+        worst = 10 ** 9
+        for i, j, k, l in itertools.combinations(range(7), 4):
+            for P, exact in ((V, True), (T, False)):
+                t1, t2, t3 = (C.mul(P[comp(a, b)], P[comp(c_, d)]) for (a, b, c_, d) in ((i, j, k, l), (i, k, j, l), (i, l, j, k)))
+                r = C.add(C.sub(t1, t2), t3)
+                if exact:
+                    assert not any(r)
+                else:
+                    worst = min(worst, C.val(r) - min(C.val(t1), C.val(t2), C.val(t3)) if any(r) else 10 ** 9)
+        assert 3 * n // 4 <= worst < 10 ** 9, worst
+    print(f"(15) Cauchy-Binet for D5 and det H exact; v(D5)/2 = v(S1) on {sum(cnt.values())} sets ({cnt['half']} half-byte); "
+          f"(16) T_S Plucker to 3n/4 [{time.time() - t0:.0f} s]")
     print("all claims pass.  The prize is not proved.")
