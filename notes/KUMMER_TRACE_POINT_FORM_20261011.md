@@ -4204,6 +4204,23 @@ equal symmetry labels do not cross without protection, and the antipodal-pair la
   look like crossings; but dividing them out leaves the same lifts doubly cancelling (claim 36), and the matching question is again of the kind
   `G ≠ 0`. No proof route for the only-if of claim 37 from this picture. The prize is not proved.
 
+**Toward the exact multiplicities of the antipodal-pair law `[P]` / `[T]` / `[D]` / `[C]`** (harness `experiments/o026qo_lift_depth.py`, claim 39).
+*Setting:* `J` folded to level `m` with `p` antipodal pairs `(a, a′)` and `s` singles; `Δ_a = k_{a′} − k_a = m × odd`, `f_b = 2 − η_b²`; along `x = ζ_{2m}(1 + ε)` each
+pair's partner ratio is `w_a = (1 + ε)^{Δ_a}`.
+- `[P]` *First derivative for `s = 3`.* `G` vanishes identically on the antipodal locus (§116 iterated, `G₃ = 0`), so its derivative along the curve is
+  `Σ_a Δ_a ∂G/∂w_a = Σ_a Δ_a·Π_{b≠a}(−f_b²)·D_a`, `D_a = (d/dw)G₅(z_a, −z_a w, singles)` at `w = 1`, and `i·x·B_J′(x)` at `ζ_{2m}` equals this sum (`[T]` exact on a
+  nine-point set at `m = 32`, valuation 276).
+- `[P]` *Parity criterion.* If the least valuation among the `p` terms is attained an odd number of times, the derivative is nonzero and `e_m = 1` exactly.
+- `[T]` 13 folds with `s = 3` (the eleven-point set and 12 random seven- and nine-point sets at `m = 32`): the least term is unique on 7 (the derivative
+  equals it) and doubled on 6 (the derivative lands 16 to 32 deeper but is nonzero); `e_m = 1` on all 13.
+- `[T]` / `[C]` `v(D_a) = 2E₄ + m + 4` (`E₄` the chord energy of `z_a` and the three singles) on most random four-point data at `m = 16, 32, 64`, and 8, 16 or 32
+  lower on the rest: no closed form yet.
+- *Sketch, unchecked:* for `s = 1` the first and pure second derivatives vanish (breaking one pair leaves three singles); the mixed second derivative
+  `Σ_{a≠a′}Δ_aΔ_{a′}Π_{b≠a,a′}(−f_b²)D_{aa′}` survives, and the same parity criterion over pairs of pairs would give `e_m = 2`.
+- `[D]` *Conditional consequence:* if tied terms never cancel completely, the 2-power cyclotomic part of `B_J` at levels without coincident points is
+  exactly `Π_{folds with s ≤ 3}(xᵐ + 1)^{(5−s)/2}`, and CORE2 is precisely that the cofactor `Q` has no further factor `xᵐ + 1` at an admissible level.
+- `[C]` *Open:* the tied case for `s = 3`; the `s = 1` computation; a closed form for `v(D_a)`. The prize is not proved.
+
 **What remains, in CORE2's terms.**
 - CORE2 (framework §§166, 178) needs `G ≠ 0` and a seed birth bound `B(n)` linear in `n`. The data give `B(64) = 184` and `B(128) ≥ 344`.
 - Skeleton half: `[P]` wherever the uniform law is proved (`≤ 2n − 36`). It transfers to the true skeleton below `3n/4` `[P]`, and above `3n/4` by

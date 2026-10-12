@@ -536,6 +536,26 @@ Claims.
       (claims 36-37) look like crossings; but dividing them out leaves the same three lifts doubly cancelling (36).
       [D] No proof route to the only-if of (37) from this picture: the matching question at each layer is again a statement about the
       coefficients, of the same kind as G != 0.
+  (39) Toward the exact multiplicities of (37): the first derivative at an s = 3 fold is a sum of five-point derivatives.
+      Setting: J folded to level m with p antipodal pairs (a, a'), Delta_a = k_a' - k_a = m * odd, and s singles; f_b = 2 - eta_b^2; along the curve
+      x = zeta_2m (1 + eps) each pair's partner ratio is w_a = (1 + eps)^Delta_a.
+      [P] For s = 3, G vanishes identically on the antipodal locus (section 116 iterated, G_3 = 0), so its derivative along the curve is
+      Sum_a Delta_a d/dw_a G = Sum_a Delta_a prod_(b != a) (-f_b^2) D_a,   D_a = d/dw G_5(z_a, -z_a w, singles) at w = 1,
+      and i x B_J'(x) at zeta_2m equals this sum.  [T] exact on a nine-point set (the difference vanishes to working precision).
+      [P] Parity criterion: if the least valuation among the p terms is attained an odd number of times (in particular once), the
+      derivative is nonzero and e_m = 1 exactly (residue field F2).
+      [T] 13 s = 3 folds (the eleven-point set at m = 32 and twelve random seven- and nine-point sets at m = 32): the least term is unique on
+      7 (derivative = that term) and doubled on 6 (derivative 16 to 32 deeper but nonzero): e_m = 1 on all, as in (37).
+      [T] / [C] The five-point derivative: v(D_a) = 2 E_4 + m + 4 on the majority of random four-point data at m = 16, 32, 64 (E_4 the chord
+      energy of z_a and the three singles), and 8, 16 or 32 less on the rest; no closed form yet, so the parity criterion is not yet reduced to
+      energies.
+      [P] (sketch) For s = 1 the first derivative vanishes and the second is Sum_(a != a') Delta_a Delta_a' prod_(b != a, a') (-f_b^2) D_(a a'), with
+      D_(a a') the mixed derivative of the five-point certificate of two near-antipodal pairs and the single: the pure second derivatives
+      vanish because breaking one pair leaves three singles (G_3 = 0).  The same parity criterion over pairs of pairs gives e_m = 2.  Not
+      computed here.
+      [D] Consequence, conditional on the two parity criteria holding (or on the ties never cancelling completely): the 2-power cyclotomic
+      part of B_J at levels without coincident points is exactly prod_(folds with s <= 3) (x^m + 1)^((5 - s)/2), and CORE2 is precisely: the
+      cofactor Q has no further factor x^m + 1 at an admissible level.
 Runtime: about 105 s (at load about 1).  The prize is not proved.
 """
 import itertools
@@ -2204,6 +2224,45 @@ def part38():
     print(f"(38) R1 and R2 carry identical approximate labels; R1 + R2 lands at 64 / 80 above the tie [{time.time() - t:.0f} s]")
 
 
+def part39():
+    t = time.time()
+    m = 32
+    Cy = Cyc(m)
+    ks = [1, 33, 5, 37, 9, 41, 13, 17, 21]
+    pairs = [(0, 1), (2, 3), (4, 5)]
+    sing = [13, 17, 21]
+    MOD = _LP.MOD
+    B = formal_G(ks).B
+    acc = [0] * m
+    for i, c in enumerate(B.a):
+        c = int(c) % MOD
+        if c:
+            e = B.off + i
+            acc = Cy.add(acc, Cy.scal(c * e, Cy.mono(e)))
+    tot = [0] * m
+    for a, b in pairs:
+        prod = Cy.mono(0)
+        for c_, d_ in pairs:
+            if (c_, d_) == (a, b):
+                continue
+            eta = Cy.add(Cy.mono(ks[c_]), Cy.mono(-ks[c_]))
+            f = Cy.sub(Cy.scal(2, Cy.mono(0)), Cy.mul(eta, eta))
+            prod = Cy.mul(prod, Cy.scal(-1, Cy.mul(f, f)))
+        terms = {e: [0] * m for e in range(-4, 5)}
+        for tt in range(2 * m):
+            F = Cy.G([ks[a], (ks[a] + m + tt) % (2 * m)] + sing)
+            for e in terms:
+                terms[e] = Cy.add(terms[e], Cy.mul(F, Cy.mono(-tt * e)))
+        D = [0] * m
+        for e in terms:
+            D = Cy.add(D, Cy.scal(e, [x // (2 * m) for x in terms[e]]))
+        tot = Cy.add(tot, Cy.scal(ks[b] - ks[a], Cy.mul(prod, D)))
+    diff = Cy.sub(Cy.mul(Cy.mono(m // 2), acc), tot)
+    assert Cy.val(diff) is None or Cy.val(diff) >= 600
+    assert Cy.val(tot) == 276
+    print(f"(39) derivative of B_J at an s = 3 fold = sum of five-point derivatives (exact; valuation 276) [{time.time() - t:.0f} s]")
+
+
 if __name__ == "__main__":
     t0 = time.time()
     F7, F11 = part1_2_3()
@@ -2238,4 +2297,5 @@ if __name__ == "__main__":
     part36()
     part37()
     part38()
+    part39()
     print(f"all claims hold [{time.time() - t0:.0f} s].  The prize is not proved.")
