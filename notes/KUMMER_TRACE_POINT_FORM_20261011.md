@@ -2769,6 +2769,34 @@ multi-way ties were found, 8 of them checked by series.
 - *Consequence.* With one lone point, `ord σ₅ ≤ e_C + W_even − 1` holds at every tie, given that the split part lies above the final value. That
   condition is `[P]` away from the tie and `[T]` at it.
 
+**The split part inside a tie's inner node `[P]` / `[T]`** (harness `experiments/o026qj_two_tree_cap.py`, claims 28–29).
+
+*Picture.* Seen from inside the inner node `N₂`, the lone point `x` is at infinity: all four committee points sit at the same depth from it.
+- Their chords to `x` give one common factor `G⁴`, with `G = y_x + y_c`. What remains is a four-point problem on `N₂`'s cherries with no lone point.
+- In `x`-centred coordinates each cherry norm is `N_c = G² + G·ε_c + n_c`. The digit bound charged these at `2μ` term by term, but the `G²` parts
+  cancel exactly; they are the Plücker pair `Ω₁₄M₂₃` / `Ω₃₄M₁₂`.
+- One level down, the `x`-free split family is one fold up against the closed pairs through its classes, so it gains a full chord `2^{f+1}`.
+
+*Statements.*
+1. `[P]` *Per type.* With `K` full, `u` and `w` half-open, and `G = y_x + y_k`: the `G²` parts cancel exactly, leaving `G⁴·ε_K ε_u ε_w·det₃`, where
+   `det₃ = V(ε_K, ε_u, ε_w) + n_u(ε_K + ε_w) + n_w(ε_K + ε_u)`.
+2. `[P]` *Class sets.* The `x`-free family is `Φ₀ = det[[P₁, P₁², P₃]]` over the three class sets, for any centre. `[T]` If `x` lies outside the trio's
+   upper node, then `ord(family) = 4μ + ord Φ₀`.
+3. `[P]` *Margin, for a single-cherry full class.* Expand along `x`'s row: `family = G⁴Φ₀ + G³·Moore + G²·D134 + G·D234 + R₀`, with `R₀ = 0` for a
+   single cherry centred on it.
+   - A four-term case table, using the class masses, the bivector bound with the centre as pole, and the union rule, puts each term of `Φ₀` at
+     least `2^{f+1}` above the closed `x`-free families at the upper node.
+   - Every lost power of `G` pays `≥ 2^{f+1} > μ`.
+   - Hence `ord(family) ≥ m* + 2^{f+1} ≥ m* + 2^{d₂+1}`.
+   - The tie's final value is `≤ m* + 2^{κ₁+1} − 1 < m* + 2^{d₂+1}`, so the split part inside `N₂` lies above it.
+   - This replaces the `[T]` dichotomy above, inside `N₂`.
+4. *Named set `SP17`.* `Ω₁₄M₂₃ = Ω₃₄M₁₂ = 108`, and their sum has order 138. The family is `136 = 4·2 + 128`, with `128 = ord Φ₀`, against
+   `ord σ₅ = 111`.
+
+*Gaps.*
+- The remainder `R₀` when the full class has several cherries `[T]`.
+- Split families touching the tie outside `N₂` (the digit bound suffices there, `[T]`).
+
 *What carries over beyond the basic model:* the row identity, the pole form, the product law, linear loss with pairing, and the parity of
 deeper diagonals. *What does not yet:* the case tables, which use the basic model's slot facts (one lone point, two perfect trees,
 `t ≥ κ + 1`, `β ≥ t + 2`). Open: several lone points (a parity version of the odd-led residue), demoted (non-perfect) cherries, more than two

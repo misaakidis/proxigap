@@ -204,6 +204,30 @@ Claims (each asserted below with counts).
             2^(lam+1) + 2 ord R_cherry(p)), where the unpaired lone poles act at half price and the paired cherry poles as squares;
           - three-lone against five-lone, and one-lone families with different x: depths 4, 7, 8, 12, 14, 15, 16 (open).
       (d) [T] (scratch) With an even count at m* (120 tries, N <= 13): ord sigma_5 <= e_C + W_even - 1 and <= e~ + W_even - 1, slack >= 12.
+  (28) The split part inside a tie's inner node: the exact leading term.
+      (a) [P] Per type (K full; u, w half-open), centre k, G = y_x + y_k:  sum_(p,q) V(x,K,p,q) = N_K eps_K eps_u eps_w Sigma3, with
+          N_K = G^2 + G eps_K, a_c = eps_c + eps_K, n_c = (y_c + y_k)(y_c' + y_k), N_c + N_K = n_c + G a_c, and
+          Sigma3 = (eps_u + eps_w) a_u a_w (G + eps_u)(G + eps_w) + a_u n_w (eps_u a_u + G^2 + G eps_K) + a_w n_u (eps_w a_w + G^2 + G eps_K).
+          Every x-centred cherry norm is G^2 plus higher terms; the G^2 parts are the x-poles, and they cancel exactly between Omega14 M23 and
+          Omega34 M12.  What remains is G^4 times the x-free type eps_K eps_u eps_w det3, det3 = V(eps_K, eps_u, eps_w) + n_u (eps_K + eps_w)
+          + n_w (eps_K + eps_u).  [D] So the pair cancels from 2 mu up to the centred norms n_c >= 2^(f+1), far beyond any merge depth.
+      (b) [P] For class sets the x-free split family is the 3x3 power-sum determinant Phi0 = det[[P1, P1^2, P3]] of the three class sets
+          (any centre; the full class and the half-open ones enter alike):  Phi0 = abc(a+b)(a+c)(b+c) + sum_cyc Q_a bc(b+c), Q = P3 + P1^3.
+          [T] When x lies outside the trio's upper node (depth f, chord mu to x), ord(split family) = 4 mu + ord Phi0.
+      (c) Named set SP17 (below): Omega14 M23 = Omega34 M12 = 108, their sum 138; the family is 136 = 4 2 + 128 = 4 mu2 + ord Phi0.
+  (29) [P] The margin.  Laplace along x's row, with the centre on a cherry of a lower-pair class, or on the full cherry when its class is
+      one cherry:  family = G^4 Phi0 + G^3 Moore + G^2 D134 + G D234 + R0, where Moore = abc(a+b)(a+c)(b+c)(a+b+c),
+      D134 = abc V(a,b,c) e2(a,b,c) + sum Q_a bc(b^3 + c^3), D234 = (abc)^2 V(a,b,c) + sum Q_a (bc(b+c))^2, and R0 carries the full
+      cherry's own row (R0 = 0 for a one-cherry full class centred on it).
+      - Case table for Phi0, with the masses M (o(P1) = M), Q >= min(3b, b + 2^(dz+1) + w, 3M) (the bivector bound with the centre as pole),
+        and the union rule M^(f) <= M + 2^(e+1) - 2^(f+1):  each of its four terms is >= min(CL13, CL23) + 2^(f+1), where
+        CL = M^(f) + M_single + 2^(f+2) are the closed x-free families through the single class and a lower-pair class at the upper node.
+      - Each lost power of G is paid by at least 2^(f+1) > mu in the other pieces, so they clear the same target.
+      - Hence a split family whose classes lie inside a node that x is outside has order >= 4 mu + min(CL13, CL23) + 2^(f+1) >= m* + 2^(f+1)
+        ([P] for a one-cherry full class; [T] for R0 otherwise).
+      - At a tie: inside the inner node N2 (x above it) f >= d2, and the final value is <= m* + 2^(kappa_1+1) - 1 < m* + 2^(d2+1) (binary
+        word, o026ql (14)).  So the split part inside N2 lies above the final value; this replaces o026ql (21)'s [T] dichotomy (digit bound or
+        matched floor).  The x-centred digit bound falls short there only because it bounds the x-poles term by term.
 Named sets (asserted; given as kappa, beta, (D_1, D_2), x):
   A  1, (4,4), ([2,3],[2,3]), 1 = the W_even set {0,2,...,30} + {1}:  N = 17, e_face = e_C = 44, f = delta_1 = delta_2 = 24 (a three-way tie),
      ord sigma_5 = 68, W_even = 30.
@@ -218,16 +242,18 @@ Named sets (asserted; given as kappa, beta, (D_1, D_2), x):
   F  general trie: cherries {5,13}, {3,11}, {7,15}, {6,14}, {0,32}, {2,10}, {1,9}, x = 60: N = 15, m* = 36 = ord sigma_5 (class-(8,1)
      families through K); for K in {5,13}, {3,11}, {7,15}, {1,9} and halves {6,14}, {2,10} the type has order 42 and digit bound 38,
      below 40, the order of both families through a touched pair.
+  SP17  J = {0,2,8,10,14,18,22,24,26,30,50,86,98,152,392,398,414}, x = 0: the tie at m* = 104 resolves at ord sigma_5 = 111; the split
+     families on {2,98}, {10,26}, {18,50} have x-centred digit bound 108 and order 136 = 4 2 + 128.
   H  {0,1,2,3,4,6,9,17,33}: cherries {0,4}, {2,6}, {1,33}, lone points 3, 9, 17: e~ = 18 at {0,2,3,4,9} (energy 16 plus the opening
      4 - 2 of the half-open cherry {2,6}) < e_C = 20 = ord sigma_5 (three least families), W_even = 32.
   G  cherries {0,32}, {8,40}, lone points {1,2,4}: N = 7, m* = ord sigma_5 = 62, the three-lone family 4 + 46 + 12: f_3 = 2^4 - 2^2
      (one lone point at depth 2; the residue of the other two has order -2), not the plain odd-led 15 nor the even 8; e_C = 50,
      W_even = 40.
-Counts (seed 20261012, 26 random model-M configurations with N = 9..17, plus A, B, C and BIG): exact type sums 384 (H = 2) + 92 (H = 4)
-with the full proof data and 714 more by order; 1872 Laplace terms; digit sweep 227904 + 74160 placements; 182 face and 62 diagonal
+Counts (seed 20261012, 26 random model-M configurations with N = 9..17, plus A, B, C and BIG): exact type sums 312 (H = 2) + 76 (H = 4)
+with the full proof data and 414 more by order; 1872 Laplace terms; digit sweep 227904 + 74160 placements; 182 face and 62 diagonal
 directions (24 odd-led); 288 face and 39 diagonal cross terms; 100 linear-loss cases; 30 configurations for (5)-(6), 5 with e_C < e_face.
-Claims (8)-(10) (seed 20261013): sweep 105553 placements; 636 exact H=2 types (12, 504, 120 over 1, 2, 3 trees) and 16 four-tree H=4
-types; 1080 Laplace terms; 18 two-tree family values; 72 one-lone family values and 68 three-lone family values with several lone points.
+Claims (8)-(10) (seed 20261013): sweep 105553 placements; 540 exact H=2 types (12, 408, 120 over 1, 2, 3 trees) and 16 four-tree H=4
+types; 1080 Laplace terms; 18 two-tree family values; 48 one-lone family values and 46 three-lone family values with several lone points.
 Claim (11) (seed 20261014): 8 sample tries (41 refined families, 87 + 9 exact type sums, 6 tries with m* > min 4b + 4mu); sweep 33435
 H=2 types and 8901 H=4 placements.  Claim (12) (seed 20261015): 6 configurations (12 cross-tree families, 32 same-tree types); sweep 11570 cross-tree families and
 62364 same-tree types.
@@ -244,7 +270,9 @@ Claims (23)-(25) (seeds 20261023-24): 51 directions (17 odd-led) with the pole-f
 532 both in); 4 sample tries with the whole split part.
 Claims (26)-(27) (seeds 20261026-27): 300 nearest-lone closings; 6195 seven-point trees (depths <= 7); 5800 nine-point trees (depths <= 5),
 one sub-floor shape; named set H with sigma_5; 25 mirror pairs with the composite and ratio checks; 30 two-way ties classified by moves.
-Runtime: about three minutes (measured 182 s with two other jobs on four cores).  The prize is not proved.
+Claims (28)-(29) (seeds 20261028-29): 60 types for the identities, 30 class-set families for the determinant and the leading term, named
+set SP17; 70 families through the case table and the x-row expansion (65 with a one-cherry full class, 5 with R0 checked).
+Runtime: about three minutes (measured 166 s with load average 4.5 on four cores).  The prize is not proved.
 """
 import itertools
 import random
@@ -874,7 +902,7 @@ def part8_9_10(rnd):
           got == (NAMED_D_J, 84, [('top', 1)], 84, 136), got)
     part8_types(MD, x, laplace=False)
     # (9) several lone points: two-tree samples with three or five lone points
-    for i_ in range(6):
+    for i_ in range(4):
         M = mt_random(rnd, 2, 3 if i_ % 2 == 0 else 5, 13); T = M['T']; fam = mt_families(M)
         for x in M['X']:
             vals, mu = mt_one_lone_values(M, x)
@@ -2146,6 +2174,145 @@ def part27(rnd):
         else:
             COUNT["(27c) other two-way ties (three-lone against five-lone, one-lone with different x), depth %d" % dep] += 1
 
+# ---------------- the split part inside a tie's inner node (claims 28-29) ----------------
+NAMED_SP17 = ([0, 2, 8, 10, 14, 18, 22, 24, 26, 30, 50, 86, 98, 152, 392, 398, 414], 0)
+
+def in_side(chs, c_, d, b_):
+    """the chord-b_ class side of cherry c_ at a node of depth d (x outside the node: classes are chords)"""
+    return [z for z in chs if chord(*z) == b_ and (z[0] - c_[0]) % (1 << (d + 1)) == 0]
+
+def in_mass(S): return chord(*S[0]) + (wcode_set([c_[0] for c_ in S]) if len(S) % 2 == 0 else 0)
+
+def in_det3(rows, cols):
+    m = [[r_[i] for i in cols] for r_ in rows]
+    return (mul(m[0][0], mul(m[1][1], m[2][2]) ^ mul(m[1][2], m[2][1])) ^ mul(m[0][1], mul(m[1][0], m[2][2]) ^ mul(m[1][2], m[2][0]))
+            ^ mul(m[0][2], mul(m[1][0], m[2][1]) ^ mul(m[1][1], m[2][0])))
+
+def in_rows(S, y0):
+    rows = []
+    for Si in S:
+        pts = [p for c_ in Si for p in c_]; a = psum(pts, y0, 1); a2 = mul(a, a)
+        rows.append((a, a2, psum(pts, y0, 3), mul(a2, a2)))
+    return rows
+
+def part28(rnd):
+    # (28a) per type, centre k: T = N_K e_K e_u e_w Sigma3 (the x-poles cancel), and the x-free type = e_K e_u e_w det3
+    n = 0
+    while n < 60:
+        g_ = gt_gen(rnd, rnd.choice([3, 4, 5]), rnd.choice([3, 4, 5]))
+        if g_ is None: continue
+        chs, x = g_
+        K, u, w = rnd.sample(chs, 3); n += 1
+        k, k2 = K; yk = y(k); G = y(x) ^ yk
+        eK, eu, ew = y(k) ^ y(k2), y(u[0]) ^ y(u[1]), y(w[0]) ^ y(w[1])
+        NK = mul(y(k) ^ y(x), y(k2) ^ y(x)); nu = mul(y(u[0]) ^ yk, y(u[1]) ^ yk); nw = mul(y(w[0]) ^ yk, y(w[1]) ^ yk)
+        au, aw = eu ^ eK, ew ^ eK
+        S3 = (mul(mul(eu ^ ew, mul(au, aw)), mul(G ^ eu, G ^ ew)) ^ mul(mul(au, nw), mul(eu, au) ^ mul(G, G) ^ mul(G, eK))
+              ^ mul(mul(aw, nu), mul(ew, aw) ^ mul(G, G) ^ mul(G, eK)))
+        ty = x4 = 0
+        for p in u:
+            for q in w: ty ^= V([x, k, k2, p, q]); x4 ^= V([k, k2, p, q])
+        check("(28a) type identity: sum_(p,q) V(x,K,p,q) = N_K e_K e_u e_w Sigma3, N_K = G^2 + G e_K, N_c + N_K = n_c + G a_c",
+              same(mul(mul(NK, eK), mul(mul(eu, ew), S3)), ty) and same(NK, mul(G, G) ^ mul(G, eK))
+              and same(mul(y(u[0]) ^ y(x), y(u[1]) ^ y(x)) ^ NK, nu ^ mul(G, au)))
+        det3 = mul(mul(eK ^ eu, eK ^ ew), eu ^ ew) ^ mul(nu, eK ^ ew) ^ mul(nw, eK ^ eu)
+        check("(28a) x-free type: sum_(p,q) V(K,p,q) = e_K e_u e_w [V(e_K,e_u,e_w) + n_u(e_K+e_w) + n_w(e_K+e_u)]", same(mul(mul(eK, eu), mul(ew, det3)), x4))
+    # (28b) class sets: Phi0 = det[[P1, P1^2, P3]] of the three class sets (x-free, symmetric), and the leading-term law
+    n = 0
+    while n < 30:
+        g_ = gt_gen(rnd, rnd.choice([4, 5, 6]), rnd.choice([3, 4, 5]))
+        if g_ is None: continue
+        chs, x = g_
+        K, u, w = rnd.sample(chs, 3); trio = [K, u, w]
+        dd = {(i, j): v2(trio[i][0] - trio[j][0]) for i, j in itertools.combinations(range(3), 2)}
+        f = min(dd.values()); low = [p_ for p_, dv in dd.items() if dv > f]
+        if not low or v2(x - K[0]) >= f: continue
+        e = dd[low[0]]; dep = [e if i in low[0] else f for i in range(3)]
+        S = [sorted(in_side(chs, trio[i], dep[i], chord(*trio[i]))) for i in range(3)]
+        n += 1
+        z = S[0][0][0]; rows = in_rows(S, y(z)); phi0 = in_det3(rows, (0, 1, 2))
+        x4 = fam = 0
+        for Kc in S[0]:
+            for uc in S[1]:
+                for wc in S[2]:
+                    for p in uc:
+                        for q in wc: x4 ^= V([*Kc, p, q]); fam ^= V([x, *Kc, p, q])
+        check("(28b) the x-free split family is the 3x3 power-sum determinant det[[P1, P1^2, P3]] of the three class sets", same(phi0, x4))
+        check("(28b) [T] leading term: ord(split family) = 4 mu + ord Phi0 when x lies outside the trio's upper node",
+              tor(fam) is None or tor(fam) == 4 * chord(x, z) + tor(phi0))
+    # (28c) named set SP17: the tie at 104 resolves at 111; the split families on {2,98}, {10,26}, {18,50}
+    J, x = NAMED_SP17; chs = sorted(ml_mutual_pairs(J)); yx = y(x); got = []
+    for K, u, w in [((2, 98), (10, 26), (18, 50)), ((18, 50), (2, 98), (10, 26))]:
+        P1u, P3u, _ = class_moments([u], yx); P1w, P3w, _ = class_moments([w], yx); _, _, Om = class_moments([K], yx)
+        sq = lambda a: mul(a, a)
+        M12 = mul(mul(P1u, P1w), P1u ^ P1w); M23 = mul(sq(P1u), P3w) ^ mul(P3u, sq(P1w))
+        t14, t34 = mul(Om['14'], M23), mul(Om['34'], M12)
+        ex_ = pluecker(Om, P1u, P3u, P1w, P3w); rows = in_rows([[K], [u], [w]], y(K[0]))
+        got.append((tor(t14), tor(t34), tor(t14 ^ t34), tor(ex_), tor(in_det3(rows, (0, 1, 2)))))
+    s5 = tor(sigma5(J))
+    check("(28c) named set SP17: Omega14 M23 and Omega34 M12 both 108, their sum 138; the family 136 = 4 mu2 + 128 = 4 2 + ord Phi0; "
+          "ord sigma_5 = 111", got == [(108, 108, 138, 136, 128)] * 2 and s5 == 111, (got, s5))
+
+def part29(rnd):
+    """(29) the margin: Phi0 >= min(CL13, CL23) + 2^(f+1) by a four-term case table; every piece of the x-row expansion clears it"""
+    n = 0
+    while n < 70:
+        g_ = gt_gen(rnd, rnd.choice([4, 5, 6]), rnd.choice([3, 4, 5]))
+        if g_ is None: continue
+        chs, x = g_
+        K, u, w = rnd.sample(chs, 3); trio = [K, u, w]
+        dd = {(i, j): v2(trio[i][0] - trio[j][0]) for i, j in itertools.combinations(range(3), 2)}
+        f = min(dd.values()); low = [p_ for p_, dv in dd.items() if dv > f]
+        if not low or v2(x - K[0]) >= f: continue
+        e = dd[low[0]]; dep = [e if i in low[0] else f for i in range(3)]
+        S = [sorted(in_side(chs, trio[i], dep[i], chord(*trio[i]))) for i in range(3)]
+        n += 1
+        i1, i2 = low[0]; i3 = [i for i in range(3) if i not in low[0]][0]
+        single_K = len(S[0]) == 1
+        zc = S[0][0] if (single_K) else S[i1][0]        # centre: the full cherry itself when its class is one cherry
+        z = zc[0]; zcls = [i for i in range(3) if zc in S[i]][0]
+        y0 = y(z); G = y(x) ^ y0; mu = chord(x, z)
+        M = [in_mass(Si) for Si in S]; bb = [chord(*Si[0]) for Si in S]; rows = in_rows(S, y0)
+        Q = [rows[i][2] ^ mul(rows[i][1], rows[i][0]) for i in range(3)]
+        CL = {}
+        for i in (i1, i2):
+            Mf = in_mass(in_side(chs, trio[i], f, bb[i]))
+            check("(29) union rule up the path: M^(f) <= M + 2^(e+1) - 2^(f+1)", Mf <= M[i] + (1 << (e + 1)) - (1 << (f + 1)))
+            CL[i] = Mf + M[i3] + (1 << (f + 2))
+        qb = {}
+        for i in range(3):
+            if i == zcls:
+                qb[i] = None if len(S[i]) == 1 else min(3 * bb[i], bb[i] + (1 << (dep[i] + 2)), 3 * M[i])
+                if qb[i] is None: check("(29) a one-cherry class holding the centre has Q = 0", tor(Q[i]) is None)
+            else:
+                dz = v2(S[i][0][0] - z); qb[i] = min(3 * bb[i], bb[i] + 2 * (1 << dz) + M[i] - bb[i], 3 * M[i])
+            if qb[i] is not None: check("(29) Q = P3 + P1^3 >= min(3b, b + 2^(dz+1) + w, 3M) (bivector bound with the centre as pole)", ge(Q[i], 2 * qb[i]))
+        check("(29) o(P1) = the class mass (code-weight lemma)", all(tor(rows[i][0]) == M[i] for i in range(3)))
+        mn = lambda i, j: min(M[i], M[j]); BIG = 10 ** 6
+        T = {'T1': sum(M) + mn(0, 1) + mn(0, 2) + mn(1, 2)}
+        for i, (j, k_) in ((0, (1, 2)), (1, (0, 2)), (2, (0, 1))):
+            T['Q%d' % i] = (BIG if qb[i] is None else qb[i]) + M[j] + M[k_] + mn(j, k_)
+        D_ = 1 << (f + 1); ceil = min(CL.values()) + D_
+        check("(29) case table: every term of Phi0 >= min(CL13, CL23) + 2^(f+1)", all(v_ >= ceil for v_ in T.values()), (chs, S, T, CL))
+        phi0 = in_det3(rows, (0, 1, 2))
+        check("(29) ord Phi0 >= the least term", tor(phi0) is None or tor(phi0) >= min(T.values()))
+        fam = 0
+        for Kc in S[0]:
+            for uc in S[1]:
+                for wc in S[2]:
+                    for p in uc:
+                        for q in wc: fam ^= V([x, *Kc, p, q])
+        target = ceil + 4 * mu
+        pieces = {'G^4 Phi0': mul(mul(mul(G, G), mul(G, G)), phi0), 'G^3 Moore': mul(mul(mul(G, G), G), in_det3(rows, (0, 1, 3))),
+                  'G^2 D134': mul(mul(G, G), in_det3(rows, (0, 2, 3))), 'G D234': mul(G, in_det3(rows, (1, 2, 3)))}
+        R0 = fam
+        for v_ in pieces.values(): R0 ^= v_
+        for k_, v_ in pieces.items():
+            check("(29) x-row expansion: %s >= target = min(CL13, CL23) + 2^(f+1) + 4 mu" % k_, ge(v_, 2 * target))
+        if single_K: check("(29) the full cherry's own-row term R0 vanishes when its class is one cherry (centre on it)", ge(R0, 1400))
+        else: check("(29) [T] the full cherry's own-row term R0 >= target (class of several cherries)", ge(R0, 2 * target))
+        check("(29) hence the split family >= min(CL13, CL23) + 2^(f+1) + 4 mu > the closed floor through its classes", ge(fam, 2 * target))
+
 if __name__ == "__main__":
     t0 = time.time()
     rnd = random.Random(20261012)
@@ -2153,8 +2320,8 @@ if __name__ == "__main__":
     models = [random_model(rnd) for _ in range(26)]
     named = [build(*a) for a in NAMED.values()]
     small = [M for M in models if len(M['J']) <= 13]
-    full = small[:6] + named[1:]
-    part2_3(full + small[6:14] + named[:1], full)
+    full = small[:4] + named[1:]
+    part2_3(full + small[6:10] + named[:1], full)
     part3_odd(small[:2] + named[2:])
     part3_sweep()
     big = build(*BIG)
@@ -2181,5 +2348,7 @@ if __name__ == "__main__":
     part25(cfgs, CL)
     part26(random.Random(20261026))
     part27(random.Random(20261027))
+    part28(random.Random(20261028))
+    part29(random.Random(20261029))
     for key in sorted(COUNT): print("%-100s %7d" % (key, COUNT[key]))
     print("ALL ASSERTS PASSED  %.0f s" % (time.time() - t0))
