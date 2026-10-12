@@ -590,6 +590,24 @@ Claims.
       [T] tau' = T x sigma5' exactly on 300 random configurations (N = 5, 7, 9, classes j < 32); sharp on 9, all with ord sigma5 = 2 mod 4,
       and not sharp on the 291 with ord sigma5 = 0 mod 4; the pair identity on 50 random pairs.  (Scratch twproof.py; the harness uses
       o026qp's own F2 series.)  With claims 34-58 of o026qp, link (C) then needs only (F') above 3n/4 and T''s Newton deficit < n.
+  (42) The kink clusters on the fold tree (Berkovich line around zeta): root distances, closeness, and why "doubly cancelling" is not tree
+      agreement.
+      [P] The cluster is one Galois orbit: a Newton segment of slope -1/n and length n has residual polynomial of degree n / n = 1, so the cluster
+      factor of B_J(1 + T) is irreducible over Q2, totally ramified of degree n, like Phi_2n(1 + T).  An accident is equality of the two.
+      [P] Recentring: the Newton polygon of the Hasse derivatives H_j = sum_e C(e, j) b_e zeta^(e - j) of x^D B_J at x = zeta lists the distances
+      v(beta - zeta) of the roots beta of B_J (slopes, in ticks) with multiplicities (lengths).  The Galois tree seen from zeta: the other
+      primitive 2n-th roots sit at 2, 4, 8, ..., n ticks with multiplicities n/2, n/4, ..., 1.
+      [T] Eleven points at n = 64 (j <= 200): lift 0 (closeness 104): 32 roots at 2 ticks and 32 at 13/4; lift 172 (closeness 40): 64 roots at
+      13/8; lift 4 (closeness 24): 64 roots at 11/8; in each case further 124 roots at 1 tick (the cyclotomic factors of claim 36).
+      [P] Closeness = sum over the n cluster roots of (distance - 1) ticks (Newton, the polygon value being the case "all at 1"): 32 + 32 * 9/4 = 104,
+      64 * 5/8 = 40, 64 * 3/8 = 24, matching claims 34-35.  So the cluster leaves the Galois tree at once on 172 and 4 (all roots at less than
+      the first branching distance 2), and on lift 0 it follows the first branching (32 roots at exactly 2) and then leaves (13/4 against 4).
+      [X] "Doubly cancelling = the trees agree through the second branching": lift 172 is doubly cancelling but its cluster never reaches the
+      first branching.  [P] Fractional distances (13/4, 13/8, 11/8 ticks) put those cluster roots outside Q2(zeta_2n), and none is within one
+      turn of zeta (Krasner would then force Q2(beta) = Q2(zeta_2n)).  An accident needs a root at infinite distance, i.e. the cluster tree
+      to be the Galois tree; no structural reason for the separation was found beyond computing it.
+      [P] B_J(1/x) = -B_J(x), so B_J/2 mod 2 is palindromic and lies in F2[u], u = x + 1/x (as sigma5 does, claim 41): lambda = ord_T(B_J/2 mod 2)
+      = 2 ord_u is even (196, 188, 180 on the named sets).  Whether the squeeze becomes a u-order comparison decided by parity is not tested.
 Runtime: about 115 s (at load about 1).  The prize is not proved.
 """
 import itertools
@@ -2361,6 +2379,53 @@ def part41():
           f"[{time.time() - t:.0f} s]")
 
 
+def part42():
+    t = time.time()
+    from math import comb as _cb
+    n = 64
+    Cy = Cyc(n)
+    MOD = _LP.MOD
+
+    def hasse(ks, jmax):
+        B = formal_G(ks).B
+        terms = [(B.off + i, int(c) % MOD) for i, c in enumerate(B.a) if int(c) % MOD]
+        sh = -min(e for e, _ in terms)
+        out = []
+        for j in range(jmax + 1):
+            acc = [0] * n
+            for e, c in terms:
+                ee = e + sh
+                if ee < j:
+                    continue
+                cf = _cb(ee, j) * c % MOD
+                if cf:
+                    r = (ee - j) % (2 * n)
+                    if r < n:
+                        acc[r] += cf
+                    else:
+                        acc[r - n] -= cf
+            out.append(Cy.val(acc))
+        return out
+    for L, first, second in ((0, 252, 188), (172, None, 188)):
+        ks = [c + n * ((L >> i) & 1) for i, c in enumerate(ELEVEN)]
+        vals = hasse(ks, 64)
+        pts = [(j, v) for j, v in enumerate(vals) if v is not None]
+        h = []
+        for p_ in pts:
+            while len(h) >= 2 and (h[-1][1] - h[-2][1]) * (p_[0] - h[-2][0]) >= (p_[1] - h[-2][1]) * (h[-1][0] - h[-2][0]):
+                h.pop()
+            h.append(p_)
+        if first is not None:
+            assert h[:3] == [(0, 356), (32, first), (64, second)]
+            clos = (356 - first) - 32 + (first - second) - 32
+            assert clos == 104
+        else:
+            assert h[:2] == [(0, 292), (64, second)]
+            assert (292 - second) - 64 == 40
+    print(f"(42) recentred polygons: lift 0 = 32 roots at 2 + 32 at 13/4 ticks (closeness 104), lift 172 = 64 at 13/8 (closeness 40) "
+          f"[{time.time() - t:.0f} s]")
+
+
 if __name__ == "__main__":
     t0 = time.time()
     F7, F11 = part1_2_3()
@@ -2398,4 +2463,5 @@ if __name__ == "__main__":
     part39()
     part40()
     part41()
+    part42()
     print(f"all claims hold [{time.time() - t0:.0f} s].  The prize is not proved.")

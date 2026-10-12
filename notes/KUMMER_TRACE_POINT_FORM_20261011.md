@@ -3826,6 +3826,23 @@ claim 27).
 - `[C]` *Open for R2:* `δ_a ≠ δ_s`; the cancellation after the pair (`d − d_pair = −16` seen at `N = 9`); deciding single-point moves (`|U| = 4`) at `N = 9`.
   The prize is not proved.
 
+**`δ_a ≠ δ_s`: the pure Vandermonde avoids the reflected-chord depth `[P]` / `[T]` / `[C]`** (harness `experiments/o026qn_bridge_excess.py`, claim 31).
+- `[P]` *Reduction.* `x^{k_a} + x^{k_b} = x(x^{j_a} + x^{j_b})^4` (`k = 1 + 4j`), so `a_S = x^{10}V(x^j)^4` and `δ_a = 4·ord(R − 1)` with `R = V(S₂)/V(S₁)`; `δ_s = 4(2^{λ+1} − 1)`.
+  So `δ_a ≠ δ_s` is `ord(R − 1) ≠ 2^{λ+1} − 1` (no mod-4 argument can work: `δ_a ≡ 0 mod 4` always).
+- `[P]` *Lemma (halving / Frobenius).* For a cherry `{q, q′}` (`v₂(q − q′) = λ′ > λ`) moved by steps of `v₂ = λ` (`κ = v₂(g′ − g)`), any finite `U`, `R` a unit: `ord(R − 1) ≠ 2^{λ+1} − 1`
+  when `λ ≥ 1`, and when `λ = 0`, `κ = 1`. Proof: for `λ ≥ 1`, `R = G²·N` exactly (`G` the same ratio for the halved class, with `λ, λ′, κ` lowered by 1; `N` the
+  odd-difference chords); mod `π^{2^{λ+1}}`, `R − 1 = [(G − 1)² + C] + O` with the bracket of even orders only (`C` at `2^{λ+1} − 2`) and `O = (a + b)Σ A/(1 + A)` the only
+  odd-order term, reaching `2^{λ+1} − 1` only when `κ = λ + 1` and the count of opposite-parity `u` is odd; so the bad depth forces `ord(G − 1) = 2^λ − 1`, the same bad
+  depth one level down. Base `λ = 0, κ = 1`: the `π`-coefficient `φ` of the unit part is a homomorphism (`φ(1 + xⁿ) = [n ≡ 3 mod 4]` for odd `n`, 0 for even;
+  `φ(x^m) = m mod 2`), `φ(R) = 1 +` (a parity count of `U`), and equal energy read mod 4 makes that count odd, so `ord(R − 1) ≥ 2`. `[T]` 651 random unit moves with
+  `λ = 0…3`; `R = G²N` asserted exactly; the `λ = 0, κ ≥ 2` exceptions exist (154).
+- `[T]` *Where the hypotheses stand:* `λ = 0, κ ≥ 2` really gives `ord(R − 1) = 1` (`δ_a = δ_s = 4`), but no deciding swap has `λ = 0` (4,029 deciding cherry swaps at
+  `N = 7, 9, 11`, `λ ∈ {1, 2, 3, 4}`). **Consequence** `[P]` given that: `d_pair ≥ 0` on every cherry-swap-decided pair, `≥ 4` when the reflected chords resolve it.
+- `[T]` The 24 single-point deciding moves (`|U| = 4`) at `N = 9` have `L = 5` and are resolved by the Vandermonde first (`δ_a ∈ {16, 32, 56} < δ_s`), `d_pair = 0`,
+  `d − d_pair ∈ {0, 4, 12}`.
+- `[C]` *Open for R2:* why deciding swaps have `λ ≥ 1`; why single moves resolve by the Vandermonde; the cancellation after the pair (`d − d_pair = −16` on swaps
+  at `N = 9`). The prize is not proved.
+
 **The resonance route: the frequency-pulling series `[P]` / `[T]` / `[D]` / `[C]`** (harness `experiments/o026qo_lift_depth.py`, claim 17).
 *Dictionary.* `P(u) = Σ_{j≤8} h_j u^j` is the response function, `u₀ = w₀ − 1` the commensurate driving frequency, `r₁` the natural frequency,
 and `excess = v(u₀ − r₁) − 16` the small divisor. Nothing below uses Liouville, the product formula or norms.
@@ -4251,6 +4268,23 @@ pair's partner ratio is `w_a = (1 + ε)^{Δ_a}`.
   antipodal pairs is attained an odd number of times, `e_m = 1` exactly** (predicted 292, 300, 276 match on the nine-point example).
 - `[C]` In the 6 doubled cases two pairs tie in `E_as` and the tie is split at the next order (16 to 32 deeper), which nothing here controls; with the
   `s = 1` second derivative this is the remaining gap for the exact multiplicities. The prize is not proved.
+
+**Kink clusters on the fold tree `[P]` / `[T]` / `[X]`** (harness `experiments/o026qo_lift_depth.py`, claim 42). *Fold tree:* the 2-adic tree of discs around 1
+(the Berkovich line); the level-`n` circle is a vertex, the fold moves along the ray (depth `d ↦ min(2d, d + n)`), all primitive `2n`-th roots leave that vertex in
+the single direction "1" (`(ζ^a − 1)/(ζ − 1) ≡ a ≡ 1`), and at a two-point kink the segment's residue polynomial is `X^{j₂}(1 + X)ⁿ`, so the cluster leaves in the
+same direction.
+- `[P]` *The cluster is one Galois orbit.* A segment of slope `−1/n` and length `n` has residual polynomial of degree 1, so the cluster factor is irreducible over
+  `Q₂` and totally ramified of degree `n`, like `Φ_{2n}(1 + T)`; an accident is their equality.
+- `[P]` *Recentring.* The Newton polygon of the Hasse derivatives `H_j = Σ_e C(e, j)b_eζ^{e−j}` of `x^D B_J` at `x = ζ` reads off the distances `v(β − ζ)` of the roots
+  (slopes are distances in ticks, lengths multiplicities). The Galois tree seen from `ζ`: the other primitive roots at 2, 4, 8, …, `n` ticks with
+  multiplicities `n/2, n/4, …, 1`.
+- `[T]` (eleven points, `n = 64`) lift 0 (doubly cancelling): 32 cluster roots at 2 ticks, 32 at 13/4 (closeness 104); lift 172 (doubly cancelling): 64 at
+  13/8 (closeness 40); lift 4 (covered): 64 at 11/8 (closeness 24); plus 124 roots at 1 tick from the cyclotomic factors of claim 36.
+- `[P]` *Closeness is a sum of distances:* closeness `= Σ_{cluster roots}(distance − 1)` ticks (104 = 32·1 + 32·9/4; 40 = 64·5/8; 24 = 64·3/8).
+- `[X]` "Doubly cancelling = the trees agree through the second branching": lift 172 is doubly cancelling and its cluster never reaches the first branching.
+  `[P]` The fractional distances put those roots outside `Q₂(ζ_{2n})` (by Krasner a root within one turn of `ζ` would generate `Q₂(ζ_{2n})`).
+- `[P]` `B_J(1/x) = −B_J(x)` (`G` is real), so `B_J/2 mod 2 ∈ F₂[u]`, `u = x + 1/x`, and `λ = 2·ord_u` is even (196, 188, 180).
+- *Open:* a structural reason why the cluster's tree must leave the Galois tree at finite depth. The prize is not proved.
 
 **What remains, in CORE2's terms.**
 - CORE2 (framework §§166, 178) needs `G ≠ 0` and a seed birth bound `B(n)` linear in `n`. The data give `B(64) = 184` and `B(128) ≥ 344`.

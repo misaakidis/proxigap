@@ -229,6 +229,21 @@ Claims.
       delta_a = delta_s = 2^(L+1) - 4 would give d_pair < 0; it never occurs (2727 random double moves in scratch, 200 here) but is
       unproved.  Remaining for R2: that Vandermonde inequality, the cancellation after the pair (N = 9: d - d_pair = -16 seen), and the
       |U| = 4 single-point moves.  Scratch (twins35): r5sym.py, r5weight.py, hasse.py / hasse2.py (orders at real sets), dmove2.py.
+  (31) The pure Vandermonde never moves at the reflected-chord depth.  [P] Lemma: for a cherry {q, q'} (v2(q - q') = lambda' >
+      lambda) moved by g, g' (v2 = lambda, kappa = v2(g' - g)), any U, and R = V(S2)/V(S1) in z_j = x^j a unit, ord(R - 1) != 2^(lambda+1)
+      - 1 when lambda >= 1 (or lambda = 0, kappa = 1).  As a_S = x^10 V(x^j)^4 exactly, delta_a = 4 ord(R - 1) and delta_s = 2^(L+1) - 4 =
+      4 (2^(lambda+1) - 1), so delta_a != delta_s.  Proof by halving: for lambda >= 1 parities are kept and R = G^2 N exactly (G the same
+      ratio for the halved parity class of q, one level down; N the odd-difference chords).  Mod pi^(2^(lambda+1)), R - 1 = [(G - 1)^2 +
+      C] + O with [.] a square (C = sum over opposite-parity u of ab AB/((1+A)(1+B)), order 2^(lambda+1) - 2) and O = (a + b) sum A/(1+A),
+      odd of order 2^(lambda+1) - 1 only when kappa = lambda + 1 and the opposite-parity count is odd.  So the bad depth forces ord(G - 1)
+      = 2^lambda - 1 one level down with kappa_G = lambda_G + 1; at the base (lambda = 0, kappa = 1) the first-order homomorphism phi (pi-
+      coefficient of the unit part) gives phi(R) = 1 + (a parity count) and equal energy mod 4 makes that count odd, so phi(R) = 0.
+      [T] lambda = 0 with kappa >= 2 is a genuine exception (ord(R - 1) = 1 occurs), but no deciding swap has lambda = 0 (4029 deciding
+      swaps at N = 7, 9, 11: single-valued cross distance, lambda in 1..4).  Consequence [P given that]: d_pair >= 0 on every cherry-swap-
+      decided pair, >= 4 when the reflected chords resolve.  [T] The 24 single-point deciding moves (|U| = 4) at N = 9 are all resolved by
+      the Vandermonde (delta_a < delta_s), d_pair = 0, d - d_pair in {0, 4, 12}.  Open for R2: why lambda >= 1 and why single moves resolve
+      by the Vandermonde; the cancellation after the pair (N = 9: d - d_pair = -16 on swaps).  Scratch (twins35): va.py, va2.py,
+      danger.py, pchain.py, hypcheck.py, lam0.py, single.py.
 Scratch runs (jetL; not repeated here): cubeorb.py (level 64, one class set per Galois orbit k -> a k, a = 1 mod 4, every lift: N = 11, 273
 orbits, maximum 184, two orbits above 112; N = 13, 35 orbits, maximum 176, one orbit above 112; no vanishing; the alignment law on every
 orbit and lift), cubes.py (near-cubes: at 64 every orbit with every lift for N = 7, 9; at 128 N = 7 (81 orbits, every lift), 9 (243), 15 (31),
@@ -237,7 +252,7 @@ with B >= 212 at 128, sampled), dlib.py (affine descent over the lift cube using
 Claim 29 scratch (twins35): census29.py / cen2.py (230 random seven-point sets: least family unique except 3 two-way ties; every
 size-2 least family and every tie a cherry swap), odd29.py (14 odd-weight sets), tie29.py (8 two-way ties), swaplaw.py (40 + 10
 deciding pairs at N = 7, 9; at N = 9 two more are single-point moves, |U| = 4), dmove.py (124 random double moves), madic.py.
-Runtime: about 2 minutes.  The prize is not proved.
+Runtime: about 2.3 minutes.  The prize is not proved.
 """
 import itertools
 import random
@@ -1874,4 +1889,80 @@ if __name__ == "__main__":
         seen += 1
     print(f"(30) R5 explicit (392 terms, diagonal (1 + u)^20); R5 = p^20 + weight >= 28, so ord R5 = 20 [P]; Hasse weights give "
           f"delta_r >= 2^(L+1) for every double move [P]; d_pair >= 0 given delta_a != delta_s [{time.time() - t0:.0f} s]")
+    # ---- (31): the pure Vandermonde never moves at the reflected-chord depth (halving induction) ----
+    # (31a) [P] Lemma.  z_j = x^j (classes), a cherry {q, q'} (v2(q - q') = lambda' > lambda) moved by g, g' with v2 g = v2 g' = lambda,
+    # kappa := v2(g' - g) >= lambda + 1, any finite U, and R = V(S2)/V(S1) a unit (equal energy).  If lambda >= 1, or lambda = 0 and
+    # kappa = 1, then ord(R - 1) != 2^(lambda+1) - 1.  Since a_S = x^10 V(x^j)^4 exactly (x^(k_a) + x^(k_b) = x (x^(j_a) + x^(j_b))^4),
+    # delta_a = 4 ord(R - 1) and delta_s = 2^(L+1) - 4 = 4 (2^(lambda+1) - 1): so delta_a != delta_s, the [T] input of (30e).
+    # Proof.  Halving: for lambda >= 1 the move keeps parities, and V(S) = (monomial) V(S_even)^2 V(S_odd)^2 Odd(S) with S_r the halved
+    # parity classes and Odd the product over odd differences, so R = G^2 N with G the same kind of ratio one level down (moves g/2,
+    # g'/2; lambda, lambda', kappa all drop by 1) and N = Odd(S2)/Odd(S1).  R unit => N unit (odd chords have order 1) => G unit.  Each
+    # opposite-parity u gives N_u - 1 = aA/(1+A) + bB/(1+B) + ab AB/((1+A)(1+B)) (A = x^(q-u), B = x^(q'-u), a = x^g - 1, b = x^g' - 1):
+    # = (a+b) A/(1+A) + b (A+B)/((1+A)(1+B)) + ab AB/((1+A)(1+B)); the middle term is >= 2^lambda + 2^lambda' - 2 >= 2^(lambda+1), the
+    # last is a square mod pi^(2^(lambda+1)) of order 2^(lambda+1) - 2 (a, b, AB squares; (1+B)/(1+A) = 1 + O(pi^(2^lambda' - 1))), and
+    # (a+b) A/(1+A) (a + b a square of order 2^kappa) reaches order 2^(lambda+1) - 1, odd, only when kappa = lambda + 1 and the number
+    # of opposite-parity u is odd.  So mod pi^(2^(lambda+1)), R - 1 = [(G - 1)^2 + C] + O with [.] a square and O that odd term; hence
+    # ord(R - 1) = 2^(lambda+1) - 1 forces kappa = lambda + 1, an odd count, and (G - 1)^2 = C to leading order, i.e. ord(G - 1) =
+    # 2^lambda - 1 = 2^((lambda-1)+1) - 1 one level down with kappa_G = lambda_G + 1.  Base lambda = 0, kappa = 1: with phi(f) = the
+    # pi-coefficient of the unit part (a homomorphism; phi(1 + x^n) = [n = 3 mod 4] for n odd, 0 for n even; phi(x^m) = m mod 2),
+    # phi(R) = 1 + #{u = q mod 2} if c := v2(q' - q) >= 2 and 1 + #{u != q mod 2} if c = 1, while equal energy taken mod 4 forces that
+    # count to be odd (even-class u contribute 2 resp. 0 mod 4, odd-class 0 resp. 2, the internal chord 2): phi(R) = 0, ord(R - 1) >= 2.
+    # [T] lambda = 0 with kappa >= 2 is a genuine exception (ord(R - 1) = 1 occurs), but no deciding swap has lambda = 0: in 4029 deciding
+    # cherry swaps (N = 7, 9, 11) the cross distance is single-valued with lambda in {1, 2, 3, 4}.
+    # (31b) Consequence [P given that [T]]: d_pair >= 0 on every cherry-swap-decided pair, >= 4 when the reflected chords resolve.
+    # [T] The 24 single-point deciding moves (|U| = 4) at N = 9 are all resolved by the Vandermonde (delta_a = 16..56 < delta_s), so
+    # d_pair = 0 there, with delta_r >= delta_s; d - d_pair in {0, 4, 12} on them.  Open for R2: why lambda >= 1 and the single-move
+    # resolution, and the cancellation after the pair (N = 9: d - d_pair = -16 seen on swaps).
+    def vcl(S):
+        p = F2L(1)
+        for a, b in itertools.combinations(S, 2):
+            p = p * (F2L(1, a) + F2L(1, b))
+        return p
+
+    def oddpart(S):
+        p = F2L(1)
+        for a, b in itertools.combinations(S, 2):
+            if (a - b) % 2:
+                p = p * (F2L(1, a) + F2L(1, b))
+        return p
+
+    rnd = random.Random(31)
+    seen = {}
+    exception = 0
+    tries = 0
+    while tries < 9000:
+        tries += 1
+        lam = rnd.choice([0, 0, 1, 2, 3])
+        lamp = lam + 1 + rnd.randrange(0, 3)
+        kap = lam + 1 + (rnd.random() < 0.3) * rnd.randrange(1, 3)
+        q1 = rnd.randrange(0, 300)
+        q1p = q1 + rnd.choice([1, 3, -1, -3]) * (1 << lamp)
+        g = rnd.choice([1, 3, -1, -3, 5]) * (1 << lam)
+        gp = g + rnd.choice([1, -1, 3]) * (1 << kap)
+        U = rnd.sample([u for u in range(q1 - 80, q1 + 80) if u not in (q1, q1p, q1 + g, q1p + gp)], rnd.randrange(0, 5))
+        S1, S2 = U + [q1, q1p], U + [q1 + g, q1p + gp]
+        if len(set(S1)) < len(S1) or len(set(S2)) < len(S2):
+            continue
+        sh = 400 - min(S1 + S2)
+        S1, S2 = [s + sh for s in S1], [s + sh for s in S2]
+        V1, V2 = vcl(S1), vcl(S2)
+        if ord1(V1) != ord1(V2):
+            continue
+        dp = ord1(V1 + V2) - ord1(V1)
+        if lam == 0 and kap >= 2:
+            exception += dp == 1
+            continue
+        assert dp != (1 << (lam + 1)) - 1, (S1, S2)
+        seen[(lam, kap - lam)] = seen.get((lam, kap - lam), 0) + 1
+        if lam >= 1:                                          # the halving identity R = G^2 N, exactly
+            r = (q1 + sh) % 2
+            E1 = [(s - r) // 2 for s in S1 if s % 2 == r]
+            E2 = [(s - r) // 2 for s in S2 if s % 2 == r]
+            G1, G2 = vcl(E1), vcl(E2)
+            N1, N2 = oddpart(S1), oddpart(S2)
+            assert (V2 * G1 * G1 * N1 + V1 * G2 * G2 * N2).b == 0
+    assert exception >= 1 and all(seen.get((l_, k_), 0) >= 3 for l_ in (1, 2, 3) for k_ in (1, 2)) and seen.get((0, 1), 0) >= 20
+    print(f"(31) Vandermonde under a cherry double move: ord(R - 1) != 2^(lambda+1) - 1 on {sum(seen.values())} unit moves "
+          f"(halving induction, base phi(R) = 0); lambda = 0, kappa >= 2 exceptions {exception}; so delta_a != delta_s "
+          f"[{time.time() - t0:.0f} s]")
     print("all claims pass.  The prize is not proved.")
