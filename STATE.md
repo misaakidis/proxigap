@@ -19,6 +19,9 @@
 - *Frontier (two residuals):* (R1) doubly cancelling kinks at seed births (every offset up to the half turn cancels in pairs); (R2) char-2 whole-sum
   cancellation: the unit-weighted committee sum cancels as far as `σ₅`'s (even least tier; (Tw-formal) block-dominant; (F′) above `3n/4`). No
   local/per-point/divisibility/symmetry argument works for (R2) (claims 14, 23c, 24, 37, 47).
+- *Update (o026qo claims 30, 41):* `R5 = p^{20} + (weight ≥ 28)` proves the char-2 five-point lemma and the cherry-swap pair law; **(Tw-formal) is
+  proved**: the twist is `x·dσ₅/dx` and `σ₅ ∈ F₂[x + 1/x]`, so the derivative cannot lower its order. Link (C) needs only (F′) above `3n/4` and `T′`'s deficit
+  below `n`.
 - *Running:* `N = 7` complete level-128 census `c128all` (scratch run, about 6.7 M certificates; no zero so far). **The prize is not proved.**
 
 **2026-10-10 CHECKPOINT 4 (collaboration round 2; framework §§122–127 (mine: 123, 125, 127; peer: 122, 124, 126), harnesses `o026jl`–`o026jq`; head bcc348fa).**

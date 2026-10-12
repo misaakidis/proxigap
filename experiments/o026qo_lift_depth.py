@@ -571,7 +571,26 @@ Claims.
       by an odd number of pairs, then e_m = 1 exactly.  [T] The predicted term valuations 292, 300, 276 match the exact ones on the
       nine-point example; in the 6 doubled cases of (39) two pairs tie in E_as and the derivative still survives 16 to 32 deeper: the tie
       is split at the next order, which is not controlled here.
-Runtime: about 110 s (at load about 1).  The prize is not proved.
+  (41) [P] (Tw-formal) of o026qp is a theorem: the twist is the Euler derivative of sigma5 along the curve, and a derivative of a
+      function of x + 1/x never lowers the order in characteristic 2.
+      Notation of o026qp: over F2, x = 1 + T, y_k = Box_k(x) = (x^k + 1) x^(-(k-1)/2) / (x + 1) (k = 1 mod 4), sigma5 = sum_B a_B with a_B = prod_(a<b in B)
+      (y_a + y_b), mu_m = (x + ... + x^(m-1))/(1 + ... + x^(m-1)) so that 1/(x^m + 1) = (1 + mu_m)/(x + 1), tau' = (x + 1) tau = sum_B a_B sum_(a<b in B) mu_((k_a+k_b)/2)
+      (o026qp claims 35, 36, 40), and (Tw-formal) is ord tau >= ord sigma5 (o026qp claims 34-41, 65).
+      (i) Pair identity.  With q = (k - 1)/2 (even): x y_k' = x^(1-q) ((x^q + 1)/(x + 1))^2 (char 2, k odd, q even), and
+          y_p + y_r = (x^q + x^q') x^(-q-q') (x^m + 1)/(x + 1),   x (y_p' + y_r') = x (x^q + x^q')(1 + x^(-q-q'))/(x + 1)^2,   m = (p + r)/2 = q + q' + 1,
+      so x (y_p' + y_r')/(y_p + y_r) = x (x^(m-1) + 1)/((x + 1)(x^m + 1)) = mu_m / (x + 1):  the pair weight of the twist is the logarithmic
+      Euler derivative of the pair's chord.  Summing over committees (d/dx log a_B = sum over pairs):
+          (x + 1) x d sigma5/dx = sum_B a_B sum_pairs mu_m = tau',   i.e.   tau = x d sigma5/dx.
+      (ii) Order.  Box_k is palindromic, so every y_k, hence sigma5, lies in F2[u], u = x + 1/x = T^2/(1 + T) (ord_T u = 2); for f in F2[[u]],
+      df/dx = (df/du)(x + 1)^2/x^2, so ord_T f' = 2 ord_u(df/du) + 2 >= 2(ord_u f - 1) + 2 = ord_T f, with equality iff ord_u f is odd.
+      Hence ord tau = ord sigma5' >= ord sigma5 for every configuration: (Tw-formal) holds, sharp exactly when ord_T sigma5 = 2 mod 4, and
+      otherwise ord tau - ord sigma5 = 2(i - r), r = ord_u sigma5 (even) and i the least odd exponent of sigma5 in u: the values 2, 6, 10, ...
+      of o026qp claim 41.  So the "residue field of the fold" of o026qp claim 64 is the Euler field along the curve, and the parity of
+      ord_u sigma5 (the sine bit in the u-coordinate) is the whole content.
+      [T] tau' = T x sigma5' exactly on 300 random configurations (N = 5, 7, 9, classes j < 32); sharp on 9, all with ord sigma5 = 2 mod 4,
+      and not sharp on the 291 with ord sigma5 = 0 mod 4; the pair identity on 50 random pairs.  (Scratch twproof.py; the harness uses
+      o026qp's own F2 series.)  With claims 34-58 of o026qp, link (C) then needs only (F') above 3n/4 and T''s Newton deficit < n.
+Runtime: about 115 s (at load about 1).  The prize is not proved.
 """
 import itertools
 import random
@@ -2308,6 +2327,40 @@ def part40():
     print(f"(40) v(D_a) = m + 20 + E_ss + 2 E_as on 8 random cases; pair terms 292 / 300 / 276 from energies [{time.time() - t:.0f} s]")
 
 
+def part41():
+    t = time.time()
+    import o026qp_no_carry as qp
+    odd_bits = int("10" * (qp.FR // 2), 2)
+    deriv = lambda f: ((f & odd_bits) >> 1) & qp.FMASK
+    X, T = 0b11, 0b10
+    rng = random.Random(4)
+    sharp = 0
+    for _ in range(60):
+        N = rng.choice([5, 7, 9])
+        js = sorted(rng.sample(range(32), N))
+        ks = [1 + 4 * j for j in js]
+        D = qp.fdata(ks)
+        sig = tp = 0
+        for a, M in D.values():
+            sig ^= a
+            tp ^= qp.fmul(a, M)
+        assert tp == qp.fmul(qp.fmul(T, X), deriv(sig))
+        os_, ot = qp.ford(sig), qp.ford(tp) - 1
+        assert ot >= os_ and (ot == os_) == (os_ % 4 == 2)
+        sharp += ot == os_
+
+    def y(k):
+        return qp.fmul(qp.fxpow(-((k - 1) // 2)), qp.fgeo(k))
+    for _ in range(20):
+        p_, r_ = [1 + 4 * j for j in rng.sample(range(64), 2)]
+        num = qp.fmul(qp.fmul(T, X), deriv(y(p_)) ^ deriv(y(r_)))
+        m = (p_ + r_) // 2
+        mu = qp.fmul(qp.fgeo(m) ^ 1, qp.finv(qp.fgeo(m)))
+        assert (qp.fmul(mu, y(p_) ^ y(r_)) ^ num) & ((1 << 250) - 1) == 0
+    print(f"(41) tau = x dsigma5/dx exactly on 60 configurations ({sharp} sharp, all with ord sigma5 = 2 mod 4); pair identity on 20 pairs "
+          f"[{time.time() - t:.0f} s]")
+
+
 if __name__ == "__main__":
     t0 = time.time()
     F7, F11 = part1_2_3()
@@ -2344,4 +2397,5 @@ if __name__ == "__main__":
     part38()
     part39()
     part40()
+    part41()
     print(f"all claims hold [{time.time() - t0:.0f} s].  The prize is not proved.")

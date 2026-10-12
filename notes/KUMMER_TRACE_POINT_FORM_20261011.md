@@ -4567,6 +4567,23 @@ about 40 s).
 - `[C]` (claim 66) (Tw-formal) as a fold statement: the residue field `ε ∂/∂y` (`ε² ∼ y` at the caustic) does not lower the order of the committee sum. A
   regular "only third-order aberrations fill the null" theorem does not exist here. The prize is not proved.
 
+**(Tw-formal) is a theorem: the twist is the Euler derivative of `σ₅` `[P]` / `[T]`** (harness `experiments/o026qo_lift_depth.py`, claim 41). This settles the
+`[C]` items "(Tw-formal)" of claims 26, 38, 42, 46, 50, 54, 58, 66 above (a later statement wins).
+- *Picture.* The tangent twist is the logarithmic Euler derivative of each chord, so the twisted committee sum is the Euler derivative `x·dσ₅/dx` along the
+  evaluation curve. The committee sum is palindromic, hence a series in `u = x + 1/x = T²/(1 + T)`, and in characteristic 2 a derivative never lowers the
+  order of a series in `u` below its own: it keeps the order exactly when that order is odd (the sine bit of `f = A² + uB²`).
+- `[P]` *Pair identity.* Over `F₂`, with `q = (k − 1)/2` (even): `x·y_k′ = x^{1−q}((x^q + 1)/(x + 1))²`;
+  `y_p + y_r = (x^q + x^{q′})x^{−q−q′}(x^m + 1)/(x + 1)` with `m = (p + r)/2 = q + q′ + 1`; `x(y_p′ + y_r′) = x(x^q + x^{q′})(1 + x^{−q−q′})/(x + 1)²`. Hence
+  `x(y_p′ + y_r′)/(y_p + y_r) = x(x^{m−1} + 1)/((x + 1)(x^m + 1)) = μ_m/(x + 1)`, and summing logarithmic derivatives over committees,
+  `(x + 1)·x·dσ₅/dx = τ′`, i.e. **`τ = x·dσ₅/dx`**.
+- `[P]` *Order.* Every `y_k = Box_k` is palindromic, so `σ₅ ∈ F₂[u]`, `u = x + 1/x = T²/(1 + T)`, `ord_T u = 2`; `df/dx = (df/du)(x + 1)²/x²`, so
+  `ord_T f′ = 2·ord_u(df/du) + 2 ≥ ord_T f`, with equality iff `ord_u f` is odd. Hence `ord τ ≥ ord σ₅` for every configuration: **(Tw-formal) holds**, sharp
+  exactly when `ord_T σ₅ ≡ 2 mod 4`; otherwise `ord τ − ord σ₅ = 2(i − r)`, `r = ord_u σ₅` even and `i` the least odd exponent of `u` in `σ₅` (the values 2, 6,
+  10, … of claim 41 of o026qp). The "fold's residue field" of claim 66 is the Euler field along the curve.
+- `[T]` `τ′ = T·x·σ₅′` exactly on 300 random configurations (`N = 5, 7, 9`): sharp on 9, all with `ord σ₅ ≡ 2 mod 4`, not sharp on 291, all `≡ 0 mod 4`; the pair
+  identity on 50 random pairs (harness: 60 configurations, 20 pairs).
+- *What remains for link (C):* (F′) above `3n/4` (the mod-4 parity law of claim 62) and `T′`'s Newton deficit below `n` (claim 57). The prize is not proved.
+
 **Status of addendum 4.**
 - *New `[P]`:*
   - The fold in closed form: a point is its parent squared plus `T` times a sine squared. The chord law `y_a + y_b = D_{a−b}·y(parent(a+b))`.
