@@ -4660,6 +4660,17 @@ about 40 s).
   would be the Witt (δ-ring) lift of the `u`-parity argument of o026qo claim 41. With (Tw-formal) proved, link (C) needs only this and `T′`'s deficit
   below `n`. The prize is not proved.
 
+**The second digit of the folded sum `[P]` / `[T]` / `[C]`** (harness `experiments/o026qp_no_carry.py`, claims 71–74).
+- *Picture.* At the antipode `X = −1` every chiral Box takes the value 1, so every chord of the folded committee sum vanishes there: in `u` a common factor
+  `(u + 4)^{10}`, which is `u^{10}` to three binary digits. Below the leading `u`-index single carries are confined to a band of width about `3n/16`; (F′) needs
+  that only from `n/4`, so the room grows with the level.
+- `[P]` (claim 71) For `k ≡ 1 mod 4`, `Box_k(−1) = 1` (an alternating sum of `2q + 1` terms, `q` even), so `Box_a − Box_b = (u + 4)F_ab(u)` in `Z[u]`,
+  `P = (u + 4)^{10}P₁(u)`, `P₁ = Σ_B Π_{a<b∈B} F_ab`, and mod 8 the `u`-coefficients of `P` are those of `P₁` shifted by 10.
+- `[T]` (claim 72) `v₂(r_{i₀−t}) ≥ 2` from `t = 12` at level 64 (all 320 census configurations; needed from 16) and from `t = 23` at level 128 (40 nine- and
+  eleven-point configurations with skeleton `≥ 96`, scratch `uprof128.py`; needed from 32): onset about `3n/16`, room 4 and 9; at 128 `v₂ ≥ 4` from `t = 39`.
+- `[C]` (claims 73–74) *Band law:* `v₂(r_{i₀−t}) ≥ 2` for `t ≥ 3n/16`, which implies the window law with room `n/16`. The `Z/4` lift of the pair identity behind
+  o026qo claim 41 was not derived. Link (C) needs (F′) in `u`-form and `T′`'s deficit below `n`. The prize is not proved.
+
 **Status of addendum 4.**
 - *New `[P]`:*
   - The fold in closed form: a point is its parent squared plus `T` times a sine squared. The chord law `y_a + y_b = D_{a−b}·y(parent(a+b))`.

@@ -322,6 +322,17 @@ Claims added for (C_lin) (Kummer note section 27.9, continued).
  (70) [C] (F') above 3n/4 in the palindromic coordinate: v2(r_(i0 - t)) >= 2 for t >= n/4 (>= 3 for t >= n/2): the second 2-adic digit of P
           below its leading u-index.  Its natural proof would be the Witt (delta-ring) lift of the u-parity argument that proved
           (Tw-formal) (o026qo claim 41).  With (Tw-formal) proved there, link (C) needs only this and T''s Newton deficit below n.
+ (71) [P] A common factor.  For k = 1 mod 4, Box_k(-1) = (-1)^((k-1)/2) = 1, so every Box chord vanishes at X = -1, i.e. at u = -4:
+          Box_a - Box_b = (u + 4) F_ab(u) in Z[u].  Hence P = (u + 4)^10 P1(u), P1 = sum_B prod_{a<b in B} F_ab, and since
+          (u + 4)^10 = u^10 mod 8, modulo 8 the u-coefficients of P are those of P1 shifted by 10.  The window law is a statement about P1.
+ (72) [T] The onset of the second digit: v2(r_(i0 - t)) >= 2 from t = 12 at level 64 (all 320 census configurations) and from t = 23 at
+          level 128 (40 nine- and eleven-point configurations with skeleton >= 96, scratch uprof128.py); about 3n/16 at both levels.  The room
+          to the needed n/4 is 4 at 64 and 9 at 128: it grows with n.  At 128, v2 >= 4 from t = 39 on in the sample (>= 3 is needed only
+          from n/2 = 64).
+ (73) [C] Single carries of P in the u-coordinate lie within 3n/16 of the leading u-index: v2(r_(i0 - t)) >= 2 for t >= 3n/16.  This implies
+          the window law with room n/16.
+ (74) [C] Status.  The Z/4 lift of the pair identity behind o026qo claim 41 was not derived here, so the delta-ring proof of (F') is open.
+          Link (C) needs (F') in u-form (claims 70, 73) and T''s Newton deficit below n.
 Runtime: about 85 s.  The prize is not proved.
 """
 import collections
@@ -1495,6 +1506,19 @@ def u_claims(t0):
           f"[{time.time() - t0:.0f} s]")
 
 
+# ---- claims (71)-(74): the (u + 4) factor and the onset ----
+def onset_claims(t0):
+    for k in range(1, 256, 4):
+        h = (k - 1) // 2
+        assert sum((-1) ** i for i in range(-h, h + 1)) == 1  # Box_k(-1) = 1
+    for ks in ([1, 5, 17, 21, 25, 33, 37, 49, 53], [1, 9, 17, 49, 69, 97, 101]):
+        ks = sorted(ks, key=lambda k: k % 64)
+        rs = u_coeffs_np(P_np(ks), 120)
+        i0 = next(i for i, r in enumerate(rs) if r % 2)
+        assert all(v2(rs[i] % PMOD) >= 2 for i in range(i0) if rs[i] % PMOD and i0 - i >= 12)
+    print(f"(71)-(74) every Box chord vanishes at u = -4; second digit of P vanishes from 12 below i0 on rows [{time.time() - t0:.0f} s]")
+
+
 if __name__ == "__main__":
     t0 = time.time()
 
@@ -1594,4 +1618,5 @@ if __name__ == "__main__":
     window_claims(t0)
     uniform_claims(t0)
     u_claims(t0)
+    onset_claims(t0)
     print("all claims pass.  The prize is not proved.")
