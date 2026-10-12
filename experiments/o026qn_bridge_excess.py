@@ -362,6 +362,14 @@ Claims.
       sets (orbit, named, tie) the w rho^2 mean sits at exactly 2 and e2 at 4; equal means cancel (gaps 8, 16).  [T] 56 of 59 tight sets
       (1500 random) have residual levels 4 + 2 + 1 with the shallowest four on a 2-adic parallelogram (orbit: {0,4,8,12} + {1,9} + {2});
       the shape also occurs with larger gaps.  Scratch (twins35): resid.py, orbitres.py, eqshape.py.
+  (43) The N = 7 S-fraction in closed form.  [P] Dictionary (o026qr claim 13, centred points): sigma1 = tau1 = 1, sigma3 = P3, tau3 = P5,
+      sigma5 = P3 P7 + P5^2, tau5 = P5 (P9 + P3^3) + P7^2, sigma7 = V, tau7 = V e6; so g1 = P5/P3, g2 = sigma5/(P3 P5), g3 = P3 tau5/(sigma5 P5),
+      g4 = V P5/(sigma5 tau5), g5 = e6 sigma5/tau5.  [P] Residue forms: with F = prod (T + w_a), sigma5/sigma7 = X = sum_i w_i/F'(w_i)^2 and
+      tau5/sigma7 = e6 Y + 1/e7, Y = sum_i 1/(w_i F'(w_i)^2) (two-point complements, sum w^m/F'(w) = h_(m-6), sum 1/(w F'(w)) = 1/e7).
+      [P] Ladder: g1 g2 = sigma5/sigma3^2, g2 g3 = tau5/tau3^2, g3 g4 = sigma3 sigma7/sigma5^2 = P3/(V X^2), g4 g5 = tau3 tau7/tau5^2.
+      [T] On 401 sets every g_i >= 1, every rung >= 2, and tight coefficients come in adjacent pairs only (rungs (1,2) 24, (2,3) 17, (3,4)
+      16, (4,5) 15); orbit g = (2, 11, 1, 1, 7).  [D] R2 at N = 7 is tight exactly when the rung (3,4) is: 2 ord X <= ord P3 - ord V - 2.
+      Scratch (twins35): gstil.py, resform.py, ladder.py.
 Scratch runs (jetL; not repeated here): cubeorb.py (level 64, one class set per Galois orbit k -> a k, a = 1 mod 4, every lift: N = 11, 273
 orbits, maximum 184, two orbits above 112; N = 13, 35 orbits, maximum 176, one orbit above 112; no vanishing; the alignment law on every
 orbit and lift), cubes.py (near-cubes: at 64 every orbit with every lift for N = 7, 9; at 128 N = 7 (81 orbits, every lift), 9 (243), 15 (31),
@@ -370,7 +378,7 @@ with B >= 212 at 128, sampled), dlib.py (affine descent over the lift cube using
 Claim 29 scratch (twins35): census29.py / cen2.py (230 random seven-point sets: least family unique except 3 two-way ties; every
 size-2 least family and every tie a cherry swap), odd29.py (14 odd-weight sets), tie29.py (8 two-way ties), swaplaw.py (40 + 10
 deciding pairs at N = 7, 9; at N = 9 two more are single-point moves, |U| = 4), dmove.py (124 random double moves), madic.py.
-Runtime: about 2.2 minutes (132 s measured).  The prize is not proved.
+Runtime: about 2.2 minutes (133 s measured).  The prize is not proved.
 """
 import itertools
 import random
@@ -3250,4 +3258,107 @@ if __name__ == "__main__":
     assert tight[0] == ([0, 1, 2, 4, 8, 9, 12], 4, 2) and all(t_[2] == 2 for t_ in tight)
     print(f"(42) U5/sigma5 = <f'(w)>_(w rho^2) = <w^2>_(w rho^2) + <w^2>_(w^3); both means >= 2 on 60 sets; tight sets ({len(tight)}) "
           f"decided by the w rho^2 mean [{time.time() - t0:.0f} s]")
+    # ---- (43): the N = 7 S-fraction in closed form, its residue forms and its ladder ----
+    # (43a) [P] (by hand; Schwartz-Zippel check over GF(2^31)) Hankel dictionary at N = 7 (o026qr claim 13; centred points, p1 = 0):
+    # sigma1 = tau1 = 1, sigma3 = P3 ((a+b)(a+c)(b+c) = sum_sym a^2 b), tau3 = P5, sigma5 = P3 P7 + P5^2, tau5 = P5 (P9 + P3^3) + P7^2,
+    # sigma7 = V(all), tau7 = V(all) e6.  Hence g1 = P5/P3 (= e2), g2 = sigma5/(P3 P5), g3 = P3 tau5/(sigma5 P5), g4 = V P5/(sigma5 tau5),
+    # g5 = e6 sigma5/tau5, with g1 + g2 = P7/P5 and g1 + g2 + g3 = U5/sigma5 (claims 12, 42).
+    # (43b) [P] Residue forms.  F(T) = prod_a (T + w_a): complementation gives 1/(V(C) Pi_cross(C)) = V(C)/prod_(c in C) F'(w_c); with
+    # sum_i w_i^m/F'(w_i) = h_(m-6) (0 for m < 6) and sum_i 1/(w_i F'(w_i)) = 1/e7, the two-point complements collapse:
+    #   sigma5/sigma7 = X := sum_i w_i/F'(w_i)^2,   tau5/sigma7 = e6 Y + 1/e7,  Y := sum_i 1/(w_i F'(w_i)^2)
+    # (e4 of a 5-committee with complement {1,2} is e6/(w1 w2) + e7 (w1 + w2)/(w1 w2)^2), so g5 = e6 e7 X/(e6 e7 Y + 1).
+    # (43c) [P] Ladder: g1 g2 = sigma5/sigma3^2, g2 g3 = tau5/tau3^2, g3 g4 = sigma3 sigma7/sigma5^2 = P3/(V X^2), g4 g5 = tau3 tau7/tau5^2:
+    # neighbouring S-fraction coefficients multiply to committee log-convexities.
+    # (43d) [T] On 401 sets (the Galois orbit and 400 random seven-point sets): every g_i has u-order >= 1 and every rung >= 2; whenever
+    # some g_i = 1 exactly, exactly two adjacent ones are (rungs (1,2): 24, (2,3): 17, (3,4): 16, (4,5): 15), never one, never three.
+    # The orbit: g = (2, 11, 1, 1, 7).  [D] Since U5/sigma5 = g1 + g2 + g3 and F2 leading coefficients are 1, a tight rung (1,2) or (2,3)
+    # cancels inside the sum, so R2 at N = 7 is tight exactly when the rung (3,4) is: the top log-convexity ord(sigma3 sigma7/sigma5^2) >= 2,
+    # i.e. 2 ord X <= ord P3 - ord V - 2 (an upper bound on the depth of the residue mass X).
+    def gpw43(a, n):
+        r = 1
+        for _ in range(n):
+            r = gm(r, a)
+        return r
+    rnd = random.Random(43)
+    for _ in range(2):
+        N = 7
+        w = [rnd.randrange(1, 1 << GM) for _ in range(N - 1)]
+        last = 0
+        for x_ in w:
+            last ^= x_
+        w.append(last)
+
+        def esg(vals):
+            ev = [1] + [0] * len(vals)
+            for v_ in vals:
+                for r in range(len(vals), 0, -1):
+                    ev[r] ^= gm(v_, ev[r - 1])
+            return ev
+        e = esg(w)
+        sig, tau = {3: 0, 5: 0, 7: 0}, {3: 0, 5: 0, 7: 0}
+        for k_ in (3, 5, 7):
+            for B in itertools.combinations(range(N), k_):
+                v_ = 1
+                for a, c_ in itertools.combinations(B, 2):
+                    v_ = gm(v_, w[a] ^ w[c_])
+                sig[k_] ^= v_
+                tau[k_] ^= gm(v_, esg([w[i] for i in B])[k_ - 1])
+        Pg = {m: 0 for m in range(1, 10)}
+        for x_ in w:
+            for m in Pg:
+                Pg[m] ^= gpw43(x_, m)
+        assert sig[3] == Pg[3] and tau[3] == Pg[5] and sig[5] == gm(Pg[3], Pg[7]) ^ gm(Pg[5], Pg[5])
+        assert tau[5] == gm(Pg[5], Pg[9] ^ gpw43(Pg[3], 3)) ^ gm(Pg[7], Pg[7]) and tau[7] == gm(sig[7], e[6])
+        Fp = [1] * N
+        for i in range(N):
+            for a in range(N):
+                if a != i:
+                    Fp[i] = gm(Fp[i], w[i] ^ w[a])
+        X = Y = 0
+        for i in range(N):
+            X ^= gm(w[i], gi(gm(Fp[i], Fp[i])))
+            Y ^= gi(gm(w[i], gm(Fp[i], Fp[i])))
+        assert gm(sig[5], gi(sig[7])) == X and gm(tau[5], gi(sig[7])) == gm(e[6], Y) ^ gi(e[7])
+    # (43d) on bit-level committee sums: the orbit and a few random sets
+    def cm43(a, b_):
+        r = 0
+        while b_:
+            if b_ & 1:
+                r ^= a
+            a <<= 1
+            b_ >>= 1
+        return r
+
+    def gords43(J):
+        ks = [1 + 4 * j for j in J]
+        H_ = (max(ks) - 1) // 2
+        bb = [((1 << k_) - 1) << (H_ - (k_ - 1) // 2) for k_ in ks]
+        bbar = 0
+        for t_ in bb:
+            bbar ^= t_
+        w = [t_ ^ bbar for t_ in bb]
+        sg, ta = {}, {}
+        for k_ in (1, 3, 5, 7):
+            s_ = t2 = 0
+            for B in itertools.combinations(range(7), k_):
+                v_ = 1
+                for a, c_ in itertools.combinations(B, 2):
+                    v_ = cm43(v_, w[a] ^ w[c_])
+                ev = [1] + [0] * k_
+                for i in B:
+                    for r in range(k_, 0, -1):
+                        ev[r] ^= cm43(w[i], ev[r - 1])
+                s_ ^= v_
+                t2 ^= cm43(v_, ev[k_ - 1])
+            sg[k_], ta[k_] = ord1(F2L(s_)), ord1(F2L(t2))
+        return {1: (ta[3] + sg[1] - sg[3] - ta[1]) // 2, 2: (sg[5] + ta[1] - sg[3] - ta[3]) // 2, 3: (ta[5] + sg[3] - sg[5] - ta[3]) // 2,
+                4: (sg[7] + ta[3] - sg[5] - ta[5]) // 2, 5: (ta[7] + sg[5] - sg[7] - ta[5]) // 2}
+    assert gords43([0, 1, 2, 4, 8, 9, 12]) == {1: 2, 2: 11, 3: 1, 4: 1, 5: 7}
+    for _ in range(8):
+        g = gords43(sorted(rnd.sample(range(0, 64), 7)))
+        assert all(v_ >= 1 for v_ in g.values())
+        ones = [i for i in g if g[i] == 1]
+        assert ones == [] or (len(ones) == 2 and ones[1] == ones[0] + 1)
+    print(f"(43) N = 7 dictionary and g1..g5 closed forms; sigma5/sigma7 = sum w/F'^2, tau5/sigma7 = e6 Y + 1/e7; ladder rungs; "
+          f"orbit g = (2, 11, 1, 1, 7) [{time.time() - t0:.0f} s]")
     print("all claims pass.  The prize is not proved.")

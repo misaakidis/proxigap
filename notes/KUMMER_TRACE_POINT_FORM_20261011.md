@@ -4137,6 +4137,31 @@ claim 27).
   are not. The Szegő–Geronimus bridge is undefined in characteristic 2 (the symmetric measure has mass `2N = 0`), so it gives no transfer.
 - `[C]` The 2-adic Stieltjes property (o026qr claim 12). The prize is not proved.
 
+**(43) The Stieltjes ladder at `N = 7`: committee log-convexity, residue sums, and one tight rung `[P]` / `[T]` / `[D]`** (harness `experiments/o026qn_bridge_excess.py`, claim 43).
+- `[P]` (43a) *Dictionary.* `σ₁ = τ₁ = 1`, `σ₃ = P₃`, `τ₃ = P₅`, `σ₅ = P₃P₇ + P₅²`, `τ₅ = P₅(P₉ + P₃³) + P₇²`, `σ₇ = V`, `τ₇ = Ve₆`. Hence:
+  - `g₁ = P₅/P₃`
+  - `g₂ = σ₅/(P₃P₅)`
+  - `g₃ = P₃τ₅/(σ₅P₅)`
+  - `g₄ = VP₅/(σ₅τ₅)`
+  - `g₅ = e₆σ₅/τ₅`
+- `[P]` (43b) *Residue forms* (complementation). With `F(T) = Π(T + w_a)`:
+  - `σ₅/σ₇ = X = Σ_iw_i/F′(w_i)²`;
+  - `τ₅/σ₇ = e₆Y + 1/e₇`, where `Y = Σ_i1/(w_iF′(w_i)²)`.
+- `[P]` (43c) *Ladder.* Each product of neighbours is a committee log-convexity:
+  - `g₁g₂ = σ₅/σ₃²`
+  - `g₂g₃ = τ₅/τ₃²`
+  - `g₃g₄ = σ₃σ₇/σ₅² = P₃/(VX²)`
+  - `g₄g₅ = τ₃τ₇/τ₅²`
+- `[T]` (43d) On 401 sets every `g_i ≥ 1` and every rung `≥ 2` (`u`). Tightness always comes as an adjacent pair split `1 + 1`, never single,
+  never three. The Galois orbit has `g = (2, 11, 1, 1, 7)`.
+- `[D]` (43e) A tight rung (1,2) or (2,3) cancels inside `g₁ + g₂ + g₃`. So **R2 at `N = 7` is tight exactly when the rung (3,4) is tight**,
+  i.e. when `2·ord X = ord P₃ − ord V − 2`.
+- `[T]` *The rung needs a cluster-level parity.* The point terms `X_i = w_i/F′(w_i)²` always reach their minimal order an even number of times:
+  cherries and parallelograms pair up (twice on 353 of 403 sets, four times on 50). So `X` cancels beyond its smallest term.
+  - On the orbit and the tie set, `X` sits at the first merge level of the cluster tree with an odd cluster count. At the tight sets the
+    four-point minimum is the 2-adic parallelogram again.
+  - The target is the cherry/fold calculus of §27.5f applied to the residue mass `X`. The prize is not proved.
+
 **The resonance route: the frequency-pulling series `[P]` / `[T]` / `[D]` / `[C]`** (harness `experiments/o026qo_lift_depth.py`, claim 17).
 *Dictionary.* `P(u) = Σ_{j≤8} h_j u^j` is the response function, `u₀ = w₀ − 1` the commensurate driving frequency, `r₁` the natural frequency,
 and `excess = v(u₀ − r₁) − 16` the small divisor. Nothing below uses Liouville, the product formula or norms.
