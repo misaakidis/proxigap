@@ -669,7 +669,29 @@ Claims added for (C_lin) (Kummer note section 27.9, continued).
           (the fold-critical case); claim 128 is [P].
  (137) [D] Status.  The m = 3 rung of the gluing is closed.  Open: m >= 5 (degree-4 maps), the tau-profile, and the induction
           towards the interleaved-profile increments of claim 123 (o026qr claim 12 remains [C]).  The prize is not proved.
-Runtime: about 2 minutes (130 s measured).  The prize is not proved.
+ (138) [P] The m = 5, j = 1 inner sum.  With K' odd (|K'| = n'), w0 = sum_(K') w, a reference c'' in K'', relative coordinates x = w - c''
+          and eta = w0 + c'' (order exactly d): for |B| = 4, sum_(a in K') F_B(w_a) = sum_i e_(4-i)(B) p_i(K') with p4 = p1^4, p2 = p1^2,
+          so it equals F_B(w0) + e1(B) (p3 + p1^3)(K') = F_B(w0) + e1(B) sigma3(K') (the odd-cluster invariant), and F_B(w0) = sum_i eta^i
+          e_(4-i)(B).  Hence, with the weighted committee sums W_(m,k)(X) = sum_(|B| = m) V(B) e_k(B) (relative coordinates),
+              S_1 = sum_(i=0..4) eta^i W_(4,4-i)(K'') + sigma3(K') W_(4,1)(K''),
+          the m = 5 analogue of claim 127 (there S_1 = sum_(i<=2) eta^i W_(2,2-i), W_(2,2) = Q, W_(2,1) = sigma2^2).  Checked exactly on
+          the seeded sets; the inner sum is never below its tropical value eta^4 W_(4,0) and is deeper exactly when K'' is fold-critical
+          (its top chord is 2d and ord W_(4,2) = ord W_(4,0) + 2d): 3 such cases of 38, all excess, no other excess.
+ (139) [T] The weighted single-cluster law.  For a cluster K (top chord delta, relative coordinates, m = |K| mod 2) and any monomial
+          e_lambda = prod e_(lambda_i):
+              ord sum_(|B| = m) V(B) e_lambda(B) >= ord sum_(|B| = m) V(B) + |lambda| delta / 2,
+          with equality only for lambda = (2).  Checked for |lambda| <= 3 on 40 seeded clusters here; scratch: single e_k for m <= 6 on 150
+          clusters and all |lambda| <= 4 on 80.  For m = 2 and lambda = (2) this is the single-cluster law of claims 130-136, proved.
+ (140) [P given (139)] The gluing for every m and j.  prod_(a in B0, b in B1) (eta + x_a + x_b) is homogeneous of degree j (m - j) and
+          symmetric in each block, so S_j = sum c_(lambda, lambda') eta^(j(m-j) - |lambda| - |lambda'|) W_lambda(K0) W_lambda'(K1) with the
+          lambda = lambda' = empty term eta^(j(m-j)) sigma_j(K0) sigma_(m-j)(K1) of coefficient 1.  With the halves' chords >= 2d, (139) makes
+          every term at least the tropical value, with equality only for lambda, lambda' in {empty, (2)} on a half whose chord is exactly 2d
+          and whose W_(2) gap is exactly that chord: the inner sums are never shallower than tropical, and an excess needs a fold-critical
+          e2-weight on one half.  So the m = 3 and m = 5 laws are one statement, "weighted step >= |lambda| chord / 2, equality only at e2".
+ (141) [D] Status.  The remaining single-cluster input is the weighted law (139) for m >= 3; it is self-similar (a cluster's weighted sums
+          glue from its halves' by (140)), so the induction up the tree needs only the analogue of the cancellation lemma (claim 135) for
+          the glued unweighted sums.  Claim 123's increments and the tau-profile are not done.  The prize is not proved.
+Runtime: about 2.2 minutes (133 s measured).  The prize is not proved.
 """
 import collections
 import itertools
@@ -3228,6 +3250,102 @@ def lucas_claims(t0):
     print(f"(134)-(137) ord_u sum_X Box_(1+4j) = mult_(x=1) sum_X x^j for even X; halves cancel by 0 or exactly delta "
           f"({ks[True]} / {ks[False]}) [{time.time() - t0:.0f} s]")
 
+
+# ---- claims (138)-(141): weighted committee sums -- one law for every m ----
+def w_partitions(n, mx=None):
+    if n == 0:
+        yield ()
+        return
+    for k in range(min(n, mx or n), 0, -1):
+        for p in w_partitions(n - k, k):
+            yield (k,) + p
+
+
+def weighted_law_claims(t0):
+    rnd = random.Random(138)
+    # (138) m = 5, j = 1: S_1 = sum_i eta^i W_(4,4-i)(K'') + sigma3(K') W_(4,1)(K''), and the fold-critical tie
+    tally = collections.Counter()
+    for _ in range(60):
+        ks = [1 + 4 * j for j in rnd.sample(range(rnd.choice([16, 32, 64])), 7)]
+        w = [ubox(k) for k in ks]
+        bit, I0, I1 = split_halves(ks)
+        d = 1 << bit
+        for A, Bh in ((I0, I1), (I1, I0)):
+            if len(A) % 2 == 0 or len(Bh) < 4:
+                continue
+            S = 0
+            for a in A:
+                for B in itertools.combinations(Bh, 4):
+                    S ^= uV([w[a]] + [w[i] for i in B])
+            w0 = 0
+            for a in A:
+                w0 ^= w[a]
+            c2 = w[Bh[0]]
+            eta = w0 ^ c2
+            x = {i: w[i] ^ c2 for i in Bh}
+            W = [0] * 5
+            for B in itertools.combinations(Bh, 4):
+                vb = uV([x[i] for i in B])
+                e = uesym([x[i] for i in B])
+                for k in range(5):
+                    W[k] ^= umul(vb, e[k])
+            p1 = p3 = 0
+            for a in A:
+                p1 ^= w[a]
+                p3 ^= upow(w[a], 3)
+            s3 = p3 ^ upow(p1, 3)
+            rhs = umul(s3, W[1])
+            for i in range(5):
+                rhs ^= umul(upow(eta, i), W[4 - i])
+            assert rhs == S
+            if not S or not W[0]:
+                continue
+            jsB = sorted((ks[i] - 1) // 4 for i in Bh)
+            dB = 1 << next(bb for bb in range(20) if len({(j >> bb) & 1 for j in jsB}) > 1)
+            trop = uord(W[0]) + 4 * d
+            assert uord(S) >= trop
+            critical = dB == 2 * d and W[2] != 0 and uord(W[2]) == uord(W[0]) + dB
+            assert (uord(S) > trop) == critical, (ks, uord(S), trop)
+            tally[critical] += 1
+    # (139) the monomial-weighted single-cluster law, |lambda| <= 3
+    worst = {}
+    for _ in range(40):
+        n = rnd.choice([4, 5, 6, 7])
+        js = rnd.sample(range(rnd.choice([16, 32, 64, 128])), n)
+        bit = 0
+        while len({(j >> bit) & 1 for j in js}) == 1:
+            bit += 1
+        dl = 1 << bit
+        w = [ubox(1 + 4 * j) for j in js]
+        x = [v ^ w[0] for v in w]
+        for m in range(2, n + 1):
+            if (n - m) % 2:
+                continue
+            W0 = 0
+            Wl = collections.defaultdict(int)
+            for B in itertools.combinations(range(n), m):
+                vb = uV([x[i] for i in B])
+                e = uesym([x[i] for i in B]) + [0] * 6
+                W0 ^= vb
+                for size in range(1, 4):
+                    for lam in w_partitions(size):
+                        if max(lam) <= m:
+                            t_ = vb
+                            for p in lam:
+                                t_ = umul(t_, e[p])
+                            Wl[lam] ^= t_
+            if not W0:
+                continue
+            for lam, val in Wl.items():
+                if val:
+                    r = 2 * (uord(val) - uord(W0)) - sum(lam) * dl
+                    assert r >= 0 and (r > 0 or lam == (2,)), (js, m, lam)
+                    worst[lam] = min(worst.get(lam, 99), r)
+    assert worst[(2,)] == 0 and all(v > 0 for l, v in worst.items() if l != (2,))
+    assert tally == {True: 3, False: 35}, tally
+    print(f"(138)-(141) m = 5, j = 1 expansion exact, excess iff fold-critical e2 tie ({tally[True]} / {tally[False]}); "
+          f"weighted law ord sum V e_lambda >= ord sum V + |lambda| delta/2, equality only at lambda = (2) [{time.time() - t0:.0f} s]")
+
 if __name__ == "__main__":
     t0 = time.time()
 
@@ -3343,4 +3461,5 @@ if __name__ == "__main__":
     excess_claims(t0)
     single_cluster_claims(t0)
     lucas_claims(t0)
+    weighted_law_claims(t0)
     print("all claims pass.  The prize is not proved.")

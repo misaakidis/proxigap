@@ -4460,6 +4460,25 @@ claim 27).
 - So both profiles' `m = 3` gluing laws are now proved. Open: `m ≥ 5` for both (the collapse fails), and the induction to o026qp claim 123's
   increments. The prize is not proved.
 
+**One weighted single-cluster law for every committee size `[P]` / `[T]` / `[D]`** (harness `experiments/o026qp_no_carry.py`, claims 138–141).
+- `[P]` (138) *The `m = 5`, `j = 1` inner sum.* For `|B| = 4`, `Σ_{a∈K′}F_B(w_a) = F_B(w₀) + e₁(B)σ₃(K′)`. So
+  **`S₁ = Σ_{i=0..4}η^iW_{4,4−i}(K″) + σ₃(K′)W_{4,1}(K″)`**, with `W_{m,k}(X) = Σ_{|B|=m}V(B)e_k(B)` in relative coordinates. At `m = 3` this
+  reduces to claim 127.
+  - `[T]` `S₁` is never below tropical. It is deeper exactly when `K″` is fold-critical: chord `2d` and `ord W_{4,2} = ord W_{4,0} + 2d`.
+  - The critical competitor is again an `e₂`-weight times the square of one fold.
+- `[T]` (139) **Weighted single-cluster law.** For a cluster `K` with top chord `δ`, `m ≡ |K| mod 2`, and any monomial `e_λ`:
+  `ord Σ_{|B|=m}V(B)e_λ(B) ≥ ord Σ_{|B|=m}V(B) + |λ|·δ/2`, with equality only for `λ = (2)`.
+  - At `m = 2`, `λ = (2)` this is the single-cluster law of claims 130–136, which is proved.
+  - Checked: 40 harness clusters (`|λ| ≤ 3`), 150 scratch clusters (`m ≤ 6`), 80 scratch clusters (`|λ| ≤ 4`).
+- `[P]` (140) *Given (139), for every `m` and `j`.*
+  - The cross product is homogeneous of degree `j(m−j)` and symmetric in each block, so
+    `S_j = Σc_{λ,λ′}η^{j(m−j)−|λ|−|λ′|}W_λ(K₀)W_{λ′}(K₁)`.
+  - Every inner sum is never shallower than tropical, and an excess needs a fold-critical `e₂` weight on one half.
+  - The `m = 3` and `m = 5` laws are one statement.
+- `[D]` (141) *What remains.* (139) for `m ≥ 3`. It is self-similar: weighted sums glue from the halves by (140), so the induction up the tree
+  needs an analogue of the root-multiplicity dichotomy (claim 135) for glued unweighted sums. Also the `τ` gluing for `m ≥ 5` and claim 123's
+  increments. o026qr claim 12 remains `[C]`. The prize is not proved.
+
 **The resonance route: the frequency-pulling series `[P]` / `[T]` / `[D]` / `[C]`** (harness `experiments/o026qo_lift_depth.py`, claim 17).
 *Dictionary.* `P(u) = Σ_{j≤8} h_j u^j` is the response function, `u₀ = w₀ − 1` the commensurate driving frequency, `r₁` the natural frequency,
 and `excess = v(u₀ − r₁) − 16` the small divisor. Nothing below uses Liouville, the product formula or norms.
