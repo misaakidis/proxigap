@@ -1,5 +1,26 @@
 # Current state and next action (handoff)
 
+**2026-10-12 CHECKPOINT 5 (Kummer trace note §§27.8–27.9, harnesses `o026qn` claims 11–28, `o026qo` claims 17–35, `o026qp` claims 7–54).**
+- *New [P] that change the frontier:*
+  - **Top law** (o026qo 27–28): mod 4 the certificate is a Wronskian, `B_J/2 ≡ D(K_{N−1}F_N) mod 2`, whose unique heaviest monomial gives `B_J/2 ≢ 0 mod 2` for
+    every odd `N` (given the §60 degree structure). With Weierstrass (o026qo 24): for fixed integer exponents `G ≠ 0` above `n*(J) ≤ λ(J) ≤ 2D(J)`,
+    and accidents are confined to about `log₂(8N + 12)` octaves above birth.
+  - **Cluster criterion** (o026qo 26): an accident at level `n` needs a slope `−1/n` segment of length `≥ n` in the polygon of `B_J(1 + T)`; off kinks
+    `v(G)` is read off the polygon. **(O) holds off kinks** (o026qo 33): the polygon value is monotone in the level (content 2).
+  - **Half-turn parity lemma** (o026qo 34): `τⁿ = −2w`, `v(w − 1) = n/2`; at a kink the least odd-count offset `o* ≤ n/2` gives `G ≠ 0` and closeness
+    `o*` (all 16 seven-point kink lifts, 28 of 31 eleven-point ones). Iterating it (o026qo 35) is evaluation, not an obstruction.
+  - **Link (C):** Witt/δ-ring form `S₁ = T^{10}((1 − 2c_N)σ² + 2W_sign − 4F)` with Theorem C2 (`e₂ = c_Nσ₅²` in char 2, `σ₅ = 0` for even `N`);
+    fold doubling (F′) proved below `3n/4` by a Box-chord Proposition B; the tangent twist `tan(kα)/tan α` is a Frobenius square of a derivation of
+    `σ₅`; the pair recursion (o026qp 43) peels (Tw-formal) on 228 of 320 census configurations.
+  - **Squeeze:** stable `u = d(J)` above `j_B` is a char-2 Lucas-weight inequality; an odd least committee tier gives `d = 0` (o026qn 27).
+  - **Decidability** (o026qo 31): for each `N` the accident predicate is a regular language in the exponents' digits (automaton too large to build).
+- *[X] this round:* `2n − 16` for every `N`; Walsh, Padé/Heine, APWW decimation, negacyclic Smith form, Fox congruences, Hilbert symbols, Newton
+  above Hodge, log-linearisation of `u`, Schwarzian normalisation, cherry-tree automaton: each banked with its reason.
+- *Frontier (two residuals):* (R1) doubly cancelling kinks at seed births (every offset up to the half turn cancels in pairs); (R2) char-2 whole-sum
+  cancellation: the unit-weighted committee sum cancels as far as `σ₅`'s (even least tier; (Tw-formal) block-dominant; (F′) above `3n/4`). No
+  local/per-point/divisibility/symmetry argument works for (R2) (claims 14, 23c, 24, 37, 47).
+- *Running:* `N = 7` complete level-128 census `c128all` (scratch run, about 6.7 M certificates; no zero so far). **The prize is not proved.**
+
 **2026-10-10 CHECKPOINT 4 (collaboration round 2; framework §§122–127 (mine: 123, 125, 127; peer: 122, 124, 126), harnesses `o026jl`–`o026jq`; head bcc348fa).**
 - *Frontier fixed as two seed lemmas* (§121, §124): (S) the Vandermonde committee sum is at most one turn deeper than its cheapest committee's energy,
   `v(S_1) ≤ E_min + n` (seven points; equality on three Galois classes at 64, slack 16 at 128 over all 14,560 three-pair seeds; skeleton_max = 3n/4 − 4
