@@ -4085,6 +4085,26 @@ group `Z[x]/(Φ_{2n}, B_J)` (Fox's homology of a cyclic cover).
 - *For the record:* claims 26–27 overlap the framework's §194 and §200 (`v(G) = n + ord D(q₁q₂)`, zeros by radius), which were `[T]` there; the
   Wronskian identity (27) and the top law (28) prove that layer. The prize is not proved.
 
+**The kink cluster against `Φ_{2n}`: the half-turn parity lemma `[P]` / `[T]` / `[C]`** (harness `experiments/o026qo_lift_depth.py`, claim 34).
+*Setting.* `n = 2^M`, `τ = ζ_{2n} − 1` (`v(τ) = 1` tick), `c_j` the Taylor coefficients of `x^D·B_J` at `x = 1 + T`, `N(j) = n·v₂(c_j) + j`. At a kink the minimum
+`N_tie` is attained exactly at `j₂` (`v₂ = 2`) and `λ = j₂ + n` (`v₂ = 1`); the offset of term `j` is `o_j = N(j) − N_tie`.
+- `[P]` *The half turn is built into `τⁿ`.* From `Φ_{2n}(1 + τ) = 0`: `τⁿ = −2w`, `w = 1 + Σ_{0<i<n}(C(n, i)/2)τ^i`; by Kummer `C(n, n/2)/2` is the only odd
+  coefficient, so `v(w − 1) = n/2` exactly.
+- `[P]` *Equal-offset terms cancel by at least a half turn.* Two terms of equal offset have `j′ = j + dn` with heights differing by `d`, and their sum is
+  `τ^j 2^h[(u_j ± u_{j′}) ∓ u_{j′}(w^d − 1)]`: the first part is even (a full turn deeper), the second at least `n/2` deeper, exactly `n/2` when `d` is odd. A
+  group of equal-offset terms of odd size keeps its depth (residue field `F₂`). So the kink pair cancels by exactly `n/2`:
+  `v(c_{j₂}τ^{j₂} + c_λτ^λ) = N_tie + n/2`. This is the precise form of the Eisenstein comparison with `Φ_{2n}`.
+- `[P]` **Half-turn parity lemma.** Let `o*` be the least offset `o ≤ n/2` with odd count (at `o = n/2` the kink pair's residual counts once). If `o*`
+  exists, `G ≠ 0` at the kink, `v(G) = N_tie + o*`, and the closeness (true minus polygon excess) is `o* ≤ n/2`. If every offset up to `n/2` has even
+  count, the closeness exceeds `n/2` and the question repeats one layer down, on the pair residuals at `o + n/2`.
+- `[T]` *Check at `n = 64` (integer lifts).* Seven points: all 16 kink lifts covered, closeness 16, 24, 32, each `= o*`. Eleven points (31 kink lifts,
+  every fourth lift): 28 covered with closeness 16, 24, 32 `= o*`; 3 doubly cancelling (all offsets `≤ 32` of even count), with closeness 40, 48, 104
+  (the 104 is the deepest lift).
+- *What this gives.* A kink can be an accident only if every offset up to the half turn cancels in pairs (doubly cancelling kinks). On the covered
+  class `G ≠ 0` with closeness `≤ n/2`, which proves the inequality of (W*) of §178 there.
+- `[C]` *Open:* the doubly cancelling kinks, where `Φ_{2n} | B_J` would need the second layer (pair residuals plus offsets in `(n/2, n)`) to cancel as
+  well, one half turn at a time; closing that recursion would complete (O) and CORE2's nonvanishing at every level. The prize is not proved.
+
 **What remains, in CORE2's terms.**
 - CORE2 (framework §§166, 178) needs `G ≠ 0` and a seed birth bound `B(n)` linear in `n`. The data give `B(64) = 184` and `B(128) ≥ 344`.
 - Skeleton half: `[P]` wherever the uniform law is proved (`≤ 2n − 36`). It transfers to the true skeleton below `3n/4` `[P]`, and above `3n/4` by

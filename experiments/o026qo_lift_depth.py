@@ -444,7 +444,25 @@ Claims.
       B_J'/2 = B_J/2 mod (2, x^n + 1) (the lift is invisible to the level-n filter) and B_J'/2 = B_J/2 + (x^n + 1) sum_(a lifted) y_a d_a (B_J/2)
       mod (2, (x^n + 1)^2): the level-2n filter for J' ((x^n + 1)^2 | B_J'/2) holds iff (x^n + 1) | B_J/2 and (x^n + 1) divides
       B_J/2 / (x^n + 1) + sum_a y_a d_a(B_J/2).  The sign flips are invisible at the first digit and enter at one turn, as a derivative.
-Runtime: about 90 s (at load about 1).  The prize is not proved.
+  (34) The kink cluster against Phi_2n: a half-turn parity lemma.
+      Setting: level n = 2^M, tau = zeta_2n - 1 (v(tau) = 1 tick), P(T) = x^D B_J at x = 1 + T, c_j its Taylor coefficients, N(j) = n v2(c_j) + j,
+      and a kink: the minimum N_tie of N is attained exactly at j_2 (v2 = 2) and lambda = j_2 + n (v2 = 1).  Offsets o_j = N(j) - N_tie.
+      [P] tau^n = -2 w with w = 1 + sum_(0<i<n) (C(n,i)/2) tau^i, and v(w - 1) = n/2 exactly (C(n,n/2)/2 is the only odd one, by Kummer).
+      [P] Two terms at the same offset have j' = j + d n (heights differing by d); their sum is tau^j 2^h ((u_j +- u_j') - (+-) u_j' (w^d - 1)), so it
+      cancels to at least n/2 deeper, exactly n/2 deeper when d is odd.  Groups of equal offset with odd size keep their depth (residue field F2).
+      Hence the kink pair (j_2, lambda), d = 1, cancels by exactly n/2: v(c_j2 tau^j2 + c_lambda tau^lambda) = N_tie + n/2.
+      [P] Half-turn parity lemma.  Let o* be the least offset o <= n/2 whose count is odd, where at o = n/2 the kink pair's residual counts
+      once.  If o* exists, then G != 0 at the kink and v(G) = N_tie + o*: the closeness (true minus polygon excess) is o* <= n/2.  If every
+      offset <= n/2 has even count, the closeness is > n/2 and is decided one layer down (the residuals of the cancelling pairs at o + n/2).
+      [T] Integer lifts at n = 64: all 16 seven-point kink lifts are covered (closeness 16, 24, 32, each equal to o*); eleven points
+      (every 4th lift, 31 kinks): 28 covered (closeness 16, 24, 32 = o*), 3 not covered, closeness 40, 48 and 104 (the deepest lift), where
+      all offsets <= 32 have even count.  (Scratch cluster.py.)
+      So a kink can be an accident only if every offset up to the half turn cancels in pairs; the remaining kinks are the doubly
+      cancelling ones, where the question repeats one half turn deeper.  This is the class (W*) of section 178 bounds by n/2 past the
+      fully open piece: the lemma proves (W*)'s inequality on the covered class.  An exact-divisibility obstruction for the doubly
+      cancelling class is not found: Phi_2n | B_J there would need the second layer (pair residuals plus the terms at offsets in
+      (n/2, n)) to cancel as well, and so on, one half turn at a time.
+Runtime: about 100 s (at load about 1).  The prize is not proved.
 """
 import itertools
 import random
@@ -1877,6 +1895,35 @@ def part33():
     print(f"(33) polygon phi monotone; fold 128 -> 64: seven points 80 -> 112 at a kink, nine points 72 -> 72 off kinks [{time.time() - t:.0f} s]")
 
 
+def part34():
+    t = time.time()
+    n = 64
+    Cy = Cyc(n)
+    E7 = emin(n, SEVEN)
+    seen = []
+    for L in range(64):
+        ks = [c + n * ((L >> i) & 1) for i, c in enumerate(SEVEN)]
+        vs = taylor_v2(formal_G(ks).B)
+        Nf = {j: n * v + j for j, v in enumerate(vs) if v is not None}
+        mn = min(Nf.values())
+        on = [j for j in Nf if Nf[j] == mn]
+        if len(on) != 2:
+            continue
+        j2, lam = on
+        assert vs[j2] == 2 and vs[lam] == 1 and lam - j2 == n
+        offs = {}
+        for j, N_ in Nf.items():
+            if j not in on and N_ - mn <= n // 2:
+                offs[N_ - mn] = offs.get(N_ - mn, 0) + 1
+        offs[n // 2] = offs.get(n // 2, 0) + 1
+        ostar = min((o for o, c in offs.items() if c % 2), default=None)
+        clos = Cy.val(Cy.G(ks)) - mn
+        assert ostar is not None and clos == ostar
+        seen.append(clos)
+    assert len(seen) == 16 and set(seen) == {16, 24, 32}
+    print(f"(34) half-turn parity lemma: all 16 seven-point kink lifts have closeness = first odd offset (16, 24, 32) [{time.time() - t:.0f} s]")
+
+
 if __name__ == "__main__":
     t0 = time.time()
     F7, F11 = part1_2_3()
@@ -1906,4 +1953,5 @@ if __name__ == "__main__":
     part31()
     part32()
     part33()
+    part34()
     print(f"all claims hold [{time.time() - t0:.0f} s].  The prize is not proved.")
