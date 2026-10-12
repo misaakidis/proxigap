@@ -556,7 +556,22 @@ Claims.
       [D] Consequence, conditional on the two parity criteria holding (or on the ties never cancelling completely): the 2-power cyclotomic
       part of B_J at levels without coincident points is exactly prod_(folds with s <= 3) (x^m + 1)^((5 - s)/2), and CORE2 is precisely: the
       cofactor Q has no further factor x^m + 1 at an admissible level.
-Runtime: about 105 s (at load about 1).  The prize is not proved.
+  (40) The five-point derivative lemma, and the s = 3 parity criterion in energies.
+      [T] For a point z_a and three singles s_1, s_2, s_3 at level m (distinct classes mod m), D_a = d/dw G_5(z_a, -z_a w, s_1, s_2, s_3) at w = 1 has
+            v(D_a) = m + 20 + E_ss + 2 E_as,
+      E_ss the chord energy among the singles and E_as = sum_s 2^v2(k_s - k_a) the energy from z_a to the singles: the five-point lemma's value
+      for the committee {z_a, -z_a, singles} with the pair chord removed (the partner -z_a has the same chords to the singles as z_a).  Exact
+      on 45 random cases at m = 16, 32, 64 (scratch dform3.py).  The earlier fit 2 E_4 + m + 4 agrees with it exactly when E_ss = 16; that is
+      the source of the 8, 16 and 32 "exceptions" of (39).
+      [P] (sketch) For w = zeta^d with d = 0 mod 4 and v2(d) = t above every v2(k_s - k_a), the configuration is admissible and the five-point
+      lemma gives v(G_5(w)) = m + 20 + E_ss + 2 E_as + 2^t, while v(w - 1) = 2^t; with G_5 = sum_(j>=1) h_j (w - 1)^j (h_0 = 0, section 116),
+      this is the claimed value of v(h_1) = v(D_a) as soon as the linear term dominates in that range.  The dominance step is not proved.
+      [P] given the lemma: in the derivative of (39) every term has valuation v(Delta_a) + 8(p - 1) + m + 20 + E_ss + 2 E_as(a), and v(Delta_a) = m log2 m
+      and E_ss do not depend on the pair.  So the s = 3 parity criterion reads: if the least E_as(a) over the antipodal pairs is attained
+      by an odd number of pairs, then e_m = 1 exactly.  [T] The predicted term valuations 292, 300, 276 match the exact ones on the
+      nine-point example; in the 6 doubled cases of (39) two pairs tie in E_as and the derivative still survives 16 to 32 deeper: the tie
+      is split at the next order, which is not controlled here.
+Runtime: about 110 s (at load about 1).  The prize is not proved.
 """
 import itertools
 import random
@@ -2263,6 +2278,36 @@ def part39():
     print(f"(39) derivative of B_J at an s = 3 fold = sum of five-point derivatives (exact; valuation 276) [{time.time() - t:.0f} s]")
 
 
+def part40():
+    t = time.time()
+    rng = random.Random(8)
+    for m in (16, 32):
+        Cy = Cyc(m)
+        for _ in range(4):
+            cls = rng.sample(range(1, m, 4), 4)
+            pts = [c + m * rng.randrange(2) for c in cls]
+            za, sing = pts[0], pts[1:]
+            terms = {e: [0] * m for e in range(-4, 5)}
+            for tt in range(2 * m):
+                F = Cy.G([za, (za + m + tt) % (2 * m)] + sing)
+                for e in terms:
+                    terms[e] = Cy.add(terms[e], Cy.mul(F, Cy.mono(-tt * e)))
+            D = [0] * m
+            for e in terms:
+                D = Cy.add(D, Cy.scal(e, [x // (2 * m) for x in terms[e]]))
+            E = lambda a, b: 2 ** v2((a - b) % (2 * m))
+            Ess = sum(E(a, b) for a, b in itertools.combinations(sing, 2))
+            Eas = sum(E(za, s_) for s_ in sing)
+            assert Cy.val(D) == m + 20 + Ess + 2 * Eas
+    m, mu = 32, 5
+    sing = [13, 17, 21]
+    E = lambda a, b: 2 ** v2((a - b) % (2 * m))
+    Ess = sum(E(a, b) for a, b in itertools.combinations(sing, 2))
+    pred = [m * mu + 16 + m + 20 + Ess + 2 * sum(E(a, s_) for s_ in sing) for a in (1, 5, 9)]
+    assert pred == [292, 300, 276]
+    print(f"(40) v(D_a) = m + 20 + E_ss + 2 E_as on 8 random cases; pair terms 292 / 300 / 276 from energies [{time.time() - t:.0f} s]")
+
+
 if __name__ == "__main__":
     t0 = time.time()
     F7, F11 = part1_2_3()
@@ -2298,4 +2343,5 @@ if __name__ == "__main__":
     part37()
     part38()
     part39()
+    part40()
     print(f"all claims hold [{time.time() - t0:.0f} s].  The prize is not proved.")

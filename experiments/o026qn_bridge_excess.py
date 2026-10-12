@@ -212,6 +212,23 @@ Claims.
       [T] At N = 9, d - d_pair takes -16, 0, 8 and some deciding pairs are single-point moves: the pair alone does not fix d.  Open: delta_r >= 2^(L+1) (R5 has m-adic order only 13 at
       the all-ones point, so its order 20 is 2-adic, not local), and the cancellation after the pair.  ord1 is now computed by greedy
       division by 1 + x^(2^m) (checked against the bit-by-bit version), which keeps every earlier assert and cuts the runtime.
+  (30) The open half of (29d), proved.  [P] (exact computation) Since d(e_5^2) = 0 in characteristic 2, B/2(S) = sum_j y_j^-1 dP/d eta_j
+      with P = e_5^2 Q = e1 e3 e4^2 + (e3 + e1 e2) e4 e5 + e2 e5^2 (60 terms); substituting eta = y + 1/y and dividing by Vand(y) is
+      exact and gives R5 explicitly: a symmetric polynomial in u_j = 1/y_j with 392 terms, degrees <= 4, total degrees 0, 4, ..., 20,
+      palindromic, with R5(u, ..., u) = (1 + u)^20 on the diagonal -- the diagonal of the reflected-chord product prod (1 + u_a u_b).
+      [P] With u_j = 1 + p + delta_j (p = 1 + u_ref of order 1, delta_j = u_j + u_ref of order >= 4; weights 1 and 4 bound orders from
+      below): R5 = p^20 + (weight >= 28).  So ord R5 = 20 exactly on every five-point set of exponents = 1 mod 4 (claim 24's [T] and the
+      char-2 five-point lemma of 27a become [P]): R5 is the 20th power of one chord to within a byte, while each 1 + u_a u_b = p^2 +
+      (delta_a + delta_b)(1 + p) + delta_a delta_b sits only 2 ticks above its position terms.  [P] Hasse weights in two points: first
+      order >= 24, order m >= 2 at least 20 - 4(m - 2), and (D_q + D_q') R5 = (delta_q + delta_q') H with H of weight >= 20.  Theorem [P]:
+      under any double move (v2 h = v2 h' = L >= 2 < v2(q - q'), any U) the unit r_S = R5 / prod_S eta_k^2 changes at depth >= 2^(L+1):
+      the shifts A, B of delta_q, delta_q' have order 2^L and A + B order >= 2^(L+1); the first-order part A (D_q + D_q') R5 + (A + B)
+      D_q' R5 lies at >= 2^(L+1) + 20, order m >= 2 at >= m 2^L + 20 - 4(m - 2) >= 2^(L+1) + 20, and prod_S eta_k^2 moves at >=
+      min(4 (2^(L+1) - 2), 2^(L+2)).  So delta_r >= 2^(L+1) = delta_s + 4, the 4 being exactly the byte by which R5 is rigid.
+      Consequence for R2 [P given [T] delta_a != delta_s]: d_pair >= 0 on every cherry-swap pair, >= 4 when the reflected chords resolve.
+      delta_a = delta_s = 2^(L+1) - 4 would give d_pair < 0; it never occurs (2727 random double moves in scratch, 200 here) but is
+      unproved.  Remaining for R2: that Vandermonde inequality, the cancellation after the pair (N = 9: d - d_pair = -16 seen), and the
+      |U| = 4 single-point moves.  Scratch (twins35): r5sym.py, r5weight.py, hasse.py / hasse2.py (orders at real sets), dmove2.py.
 Scratch runs (jetL; not repeated here): cubeorb.py (level 64, one class set per Galois orbit k -> a k, a = 1 mod 4, every lift: N = 11, 273
 orbits, maximum 184, two orbits above 112; N = 13, 35 orbits, maximum 176, one orbit above 112; no vanishing; the alignment law on every
 orbit and lift), cubes.py (near-cubes: at 64 every orbit with every lift for N = 7, 9; at 128 N = 7 (81 orbits, every lift), 9 (243), 15 (31),
@@ -1715,4 +1732,146 @@ if __name__ == "__main__":
         moves += 1
     print(f"(29) deciding group = a cherry swap; reflected chords stop at 2^(L+1) - 4 (code weight 2^(lambda+1) - 1); named d_pair 28 -> d 36, "
           f"d = 4 set d_pair 4, tie set 12; nu agree only to the resolution point [{time.time() - t0:.0f} s]")
+    # ---- (30): the five-point unit is the 20th power of one chord to within a byte, so it survives the cherry swap ----
+    # (30a) [P] (exact computation) R5 in closed form.  P := e_5^2 Q = e1 e3 e4^2 + (e3 + e1 e2) e4 e5 + e2 e5^2 (claim 23, N = 5) is a
+    # polynomial in eta (60 terms), and since d(e_5^2) = 0 in characteristic 2, B/2(S) = sum_j y_j^-1 dP/d eta_j exactly.  Substituting
+    # eta_j = y_j + 1/y_j and dividing by Vand(y) is exact (this proves (24b)'s diagonal vanishing) and gives R5 as a symmetric polynomial
+    # in u_j = 1/y_j with 392 terms, every degree <= 4, total degrees 0, 4, ..., 20, palindromic (u -> 1/u up to u^(4,4,4,4,4)), and on
+    # the full diagonal R5(u, ..., u) = (1 + u)^20 -- the same diagonal as the reflected-chord product s_S = prod (1 + u_a u_b).
+    # (30b) [P] Weights.  Put u_j = 1 + p + delta_j with p = 1 + u_ref (ord 1, k odd) and delta_j = u_j + u_ref (ord >= 4, k = 1 mod 4)
+    # and give p weight 1, delta weight 4 (weights bound orders from below).  Then R5 = p^20 + (terms of weight >= 28): so ord R5 = 20
+    # exactly at every five-point set of exponents = 1 mod 4 (claim 24's [T] ord R5 = 20 and claim 27a's char-2 five-point lemma
+    # ord B/2(S) = ord Vand(eta_S) are now [P]).  R5 is p^20 to within a byte; s_S is not: 1 + u_a u_b = p^2 + (delta_a + delta_b)(1 + p)
+    # + delta_a delta_b sits only 2 ticks above its position terms, which is where (29c) loses its 4.
+    # (30c) [P] Hasse weights of R5 in two points q, q': i + j = 1: >= 24; i + j = 2: >= 20; i + j = m >= 2: >= 20 - 4(m - 2); and
+    # (d/d delta_q + d/d delta_q') R5 = (delta_q + delta_q') H with H of weight >= 20.
+    # (30d) [P] Theorem: delta_r >= 2^(L+1) for every double move (v2 h = v2 h' = L >= 2 < v2(q - q'), any U).  Moving u_q -> u_q x^-h
+    # shifts delta_q by A = u_q (x^-h - 1) (ord 2^L), delta_q' by B (ord 2^L), with A + B = (u_q + u_q')(x^-h - 1) + u_q' (x^-h - x^-h')
+    # of order >= 2^(L+1).  Exactly R5(S2) - R5(S1) = sum_(i+j>=1) A^i B^j D^[i,j] R5.  First order: A (D_q + D_q') R5 + (A + B) D_q' R5 has
+    # order >= 2^L + 2^(L+1) + 20 and >= 2^(L+1) + 24; order m >= 2: >= m 2^L + 20 - 4(m - 2) >= 2^(L+1) + 20 since (m - 2)(2^L - 4) >= 0.
+    # With ord R5 = 20 the relative change is >= 2^(L+1).  The spectator-free factor prod_S eta_k^2 = prod x^-2k (1 + x^k)^4 moves at
+    # >= min(4 (2^(L+1) - 2), 2^(L+2)) >= 2^(L+1) (the two first-order terms cancel as in (29c), and v2 2(h + h') >= L + 2).  So
+    # r_S = R5 / prod_S eta_k^2 agrees to >= 2^(L+1) = delta_s + 4: the pair law's open half (29d) is proved.
+    # (30e) Consequence for R2 [P given [T] delta_a != delta_s]: on every cherry-swap pair, d_pair = min(delta_a, delta_r) - min(delta_a,
+    # delta_s) >= 0, and >= 4 when the reflected chords resolve.  delta_a = delta_s = 2^(L+1) - 4 would make d_pair negative (the s-pair
+    # cancels on, the w-pair stops at delta_a); it never occurs (2727 random double moves in scratch, 200 here; all swap pairs), but is not
+    # proved.  Remaining for R2: that inequality on the pure Vandermonde, the cancellation after the pair (N = 9: d - d_pair = -16 seen),
+    # and the |U| = 4 single-point moves.
+    def gpmul(a, b):
+        c = {}
+        for m in a:
+            for n_ in b:
+                k_ = tuple(i + j for i, j in zip(m, n_))
+                c[k_] = c.get(k_, 0) ^ 1
+        return {k_ for k_, v in c.items() if v}
+
+    def gesym(k_):
+        out = set()
+        for T in itertools.combinations(range(5), k_):
+            out ^= {tuple(int(i in T) for i in range(5))}
+        return out
+
+    def gdiv_lin(F, a, b):
+        """exact division by (y_a + y_b) over GF(2), nonnegative exponents"""
+        groups = {}
+        for m in F:
+            groups.setdefault(m[a], set()).add(m[:a] + (0,) + m[a + 1:])
+        cur, out = set(), set()
+        for k_ in range(max(groups), 0, -1):
+            cur = groups.get(k_, set()) ^ {tuple(e + (i == b) for i, e in enumerate(m)) for m in cur}
+            out ^= {m[:a] + (k_ - 1,) + m[a + 1:] for m in cur}
+        assert not (groups.get(0, set()) ^ {tuple(e + (i == b) for i, e in enumerate(m)) for m in cur})
+        return out
+
+    E5 = [gesym(k_) for k_ in range(6)]
+    P5 = gpmul(gpmul(E5[1], E5[3]), gpmul(E5[4], E5[4])) ^ gpmul(gpmul(E5[3] ^ gpmul(E5[1], E5[2]), E5[4]), E5[5]) \
+        ^ gpmul(E5[2], gpmul(E5[5], E5[5]))
+    assert len(P5) == 60
+    B5 = {}
+    for j in range(5):
+        for m in P5:
+            if m[j] % 2:
+                dm = tuple(e - (i == j) for i, e in enumerate(m))
+                parts = [[e - 2 * i for i in range(e + 1) if (i & e) == i] for e in dm]
+                for combo in itertools.product(*parts):
+                    k_ = tuple(c - (i == j) for i, c in enumerate(combo))
+                    B5[k_] = B5.get(k_, 0) ^ 1
+    B5 = {k_ for k_, v in B5.items() if v}
+    shift = [-min(m[i] for m in B5) for i in range(5)]
+    R5p = {tuple(e + s_ for e, s_ in zip(m, shift)) for m in B5}
+    for a, b in itertools.combinations(range(5), 2):
+        R5p = gdiv_lin(R5p, a, b)
+    R5u = {tuple(s_ - e for e, s_ in zip(m, shift)) for m in R5p}          # exponents of u = 1/y
+    assert len(R5u) == 392 and {e for m in R5u for e in m} == {0, 1, 2, 3, 4} and {sum(m) % 4 for m in R5u} == {0}
+    assert {tuple(4 - e for e in m) for m in R5u} == R5u
+    diag = {}
+    for m in R5u:
+        diag[sum(m)] = diag.get(sum(m), 0) ^ 1
+    assert {d_ for d_, v in diag.items() if v} == {0, 4, 16, 20}             # (1 + u)^20 = 1 + u^4 + u^16 + u^20
+    # numeric cross-check against the harness's five-point forms
+    for S in ([1, 9, 17, 49, 69], [9, 41, 77, 149, 197], [5, 21, 133, 141, 253]):
+        b, v = five_forms(S)
+        R = F2L(0)
+        for m in R5u:
+            R = R + F2L(1, -sum(k_ * e for k_, e in zip(S, m)))
+        assert (R * vandF(S) + b).b == 0 and ord1(R) == 20
+    # (30b) the (p, delta) expansion and its weights
+    pd = {}
+    ex = {e: [(a, b) for a in range(e + 1) for b in range(e - a + 1) if a & b == 0 and (a | b) & (e - a - b) == 0] for e in range(5)}
+    for m in R5u:
+        for combo in itertools.product(*[ex[e] for e in m]):
+            k_ = (sum(a for a, _ in combo),) + tuple(b for _, b in combo)
+            pd[k_] = pd.get(k_, 0) ^ 1
+    pd = {k_ for k_, v in pd.items() if v}
+
+    def wt(k_):
+        return k_[0] + 4 * sum(k_[1:])
+    assert min(map(wt, pd)) == 20 and [k_ for k_ in pd if wt(k_) < 28] == [(20, 0, 0, 0, 0, 0)]
+
+    def hasse5(F, q, i):
+        out = {}
+        for k_ in F:
+            if k_[1 + q] >= i and (k_[1 + q] & i) == i:
+                kk = list(k_)
+                kk[1 + q] -= i
+                out[tuple(kk)] = out.get(tuple(kk), 0) ^ 1
+        return {k_ for k_, v in out.items() if v}
+    hw = {}
+    for i in range(5):
+        for j in range(5):
+            Hd = hasse5(hasse5(pd, 3, i), 4, j)
+            hw[(i, j)] = min(map(wt, Hd)) if Hd else 10 ** 6
+    assert hw[(1, 0)] >= 24 and hw[(0, 1)] >= 24
+    assert all(hw[(i, j)] >= 20 - 4 * (i + j - 2) for i in range(5) for j in range(5) if i + j >= 2)
+    Gs = hasse5(pd, 3, 1) ^ hasse5(pd, 4, 1)
+    Hs = gdiv_lin({(k_[0], k_[1], k_[2], k_[3], k_[4], k_[5]) for k_ in Gs}, 4, 5)
+    assert min(map(wt, Hs)) >= 20
+    for L in range(2, 40):                                                     # (30d) bookkeeping for every L
+        assert 2 ** L + 2 ** (L + 1) + 20 >= 2 ** (L + 1) + 20 and 2 ** (L + 1) + 24 >= 2 ** (L + 1) + 20
+        assert all(m * 2 ** L + 20 - 4 * (m - 2) >= 2 ** (L + 1) + 20 for m in range(2, 9))
+        assert min(4 * (2 ** (L + 1) - 2), 2 ** (L + 2)) >= 2 ** (L + 1)
+    # (30e) [T] delta_a != delta_s on random double moves
+    rnd = random.Random(30)
+    seen = 0
+    while seen < 200:
+        L = rnd.choice([3, 4, 5])
+        q1 = rnd.randrange(1, 400, 4)
+        q1p = q1 + rnd.choice([1, 3, -1, -3]) * (1 << (L + 1 + rnd.randrange(0, 2)))
+        h = rnd.choice([1, 3, 5, -1, -3]) * (1 << L)
+        hp = h + rnd.choice([0, 1, 2, -1]) * (1 << (L + 1))
+        U = rnd.sample([u for u in range(1, 400, 4) if u not in (q1, q1p, q1 + h, q1p + hp)], 3)
+        S1, S2 = U + [q1, q1p], U + [q1 + h, q1p + hp]
+        if len(set(S1)) < 5 or len(set(S2)) < 5:
+            continue
+        a1, a2 = vandF(S1), vandF(S2)
+        s1 = s2 = F2L(1)
+        for a, b in itertools.combinations(S1, 2):
+            s1 = s1 * (F2L(1) + F2L(1, -(a + b)))
+        for a, b in itertools.combinations(S2, 2):
+            s2 = s2 * (F2L(1) + F2L(1, -(a + b)))
+        da, ds = ord1(a1 + a2) - ord1(a1), ord1(s1 + s2) - ord1(s1)
+        assert ds == (1 << (L + 1)) - 4 and da != ds
+        seen += 1
+    print(f"(30) R5 explicit (392 terms, diagonal (1 + u)^20); R5 = p^20 + weight >= 28, so ord R5 = 20 [P]; Hasse weights give "
+          f"delta_r >= 2^(L+1) for every double move [P]; d_pair >= 0 given delta_a != delta_s [{time.time() - t0:.0f} s]")
     print("all claims pass.  The prize is not proved.")

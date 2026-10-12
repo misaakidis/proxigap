@@ -3807,6 +3807,25 @@ claim 27).
 - `[C]` *Open:* `δ_r ≥ 2^{L+1}` (the pair form of R2; `R5` has `m`-adic order only 13 at the all-ones point, so its order 20 is 2-adic and no local Taylor
   argument reaches it); the cancellation after the pair. The prize is not proved.
 
+**The pair law's open half is proved: `R5` is a byte rigid `[P]` / `[T]` / `[C]`** (harness `experiments/o026qn_bridge_excess.py`, claim 30).
+- `[P]` *`R5` in closed form* (30a, exact computation). In characteristic 2 `∂(e₅²) = 0`, so `B/2(S) = Σ_j y_j^{−1}∂P/∂η_j` with `P = e₅²Q = e₁e₃e₄² + (e₃ + e₁e₂)e₄e₅ + e₂e₅²`
+  (60 terms); substituting `η = y + 1/y` and dividing by `Vand(y)` is exact (this proves the diagonal vanishing of claim 24b). `R5` is a symmetric polynomial in
+  `u_j = 1/y_j` with 392 terms, degree `≤ 4` in each variable, total degrees `0, 4, …, 20`, palindromic under `u → 1/u`, with `R5(u, …, u) = (1 + u)^{20}`, the
+  diagonal of the reflected-chord product `Π(1 + u_a u_b)`; cross-checked as `R5·Vand(y) = B/2(S)` on three sets.
+- `[P]` *One chord to the 20th power, to within a byte* (30b). With `u_j = 1 + p + δ_j` (`p = 1 + u_ref` of order 1, `δ_j` of order `≥ 4`; weights `p : 1`, `δ : 4`):
+  `R5 = p^{20} + (weight ≥ 28)`. Hence `ord R5 = 20` on every five-point set of exponents `≡ 1 mod 4`: claim 24's `ord R5 = 20` and claim 27a's
+  characteristic-2 five-point lemma become `[P]`. By contrast each reflected chord `1 + u_a u_b = p² + (δ_a + δ_b)(1 + p) + δ_aδ_b` sits only 2 ticks above its
+  position terms, which is where (29c) loses its 4.
+- `[P]` *Taylor weights in the moved points* (30c): first order `≥ 24`; order `m ≥ 2`: `≥ 20 − 4(m − 2)`; `(D_q + D_{q′})R5 = (δ_q + δ_{q′})H` with `H` of weight `≥ 20`.
+- **Theorem `[P]`** (30d): `δ_r ≥ 2^{L+1}` for every double move (`v₂h = v₂h′ = L ≥ 2 < v₂(q − q′)`, any `U`). The move shifts `δ_q, δ_{q′}` by `A, B` of order `2^L`
+  with `A + B` of order `≥ 2^{L+1}`; the first-order part `A(D_q + D_{q′})R5 + (A + B)D_{q′}R5` is at depth `≥ 2^{L+1} + 20`, order `m ≥ 2` at
+  `≥ m·2^L + 20 − 4(m − 2) ≥ 2^{L+1} + 20`, and `Π_S η_k²` moves at `≥ min(4(2^{L+1} − 2), 2^{L+2})`. So `r_S` agrees to `≥ 2^{L+1} = δ_s + 4`.
+- `[P]` given `[T]` `δ_a ≠ δ_s` (30e): on every cherry-swap pair `d_pair = min(δ_a, δ_r) − min(δ_a, δ_s) ≥ 0`, and `≥ 4` when the reflected chords resolve it. The
+  gap `δ_a = δ_s = 2^{L+1} − 4` never occurred (2,727 random double moves in scratch, 200 in the harness); it is a statement about the pure Vandermonde
+  `Vand(x^j)`, presumably the σ₅ move law of o026ql.
+- `[C]` *Open for R2:* `δ_a ≠ δ_s`; the cancellation after the pair (`d − d_pair = −16` seen at `N = 9`); deciding single-point moves (`|U| = 4`) at `N = 9`.
+  The prize is not proved.
+
 **The resonance route: the frequency-pulling series `[P]` / `[T]` / `[D]` / `[C]`** (harness `experiments/o026qo_lift_depth.py`, claim 17).
 *Dictionary.* `P(u) = Σ_{j≤8} h_j u^j` is the response function, `u₀ = w₀ − 1` the commensurate driving frequency, `r₁` the natural frequency,
 and `excess = v(u₀ − r₁) − 16` the small divisor. Nothing below uses Liouville, the product formula or norms.
@@ -4220,6 +4239,18 @@ pair's partner ratio is `w_a = (1 + ε)^{Δ_a}`.
 - `[D]` *Conditional consequence:* if tied terms never cancel completely, the 2-power cyclotomic part of `B_J` at levels without coincident points is
   exactly `Π_{folds with s ≤ 3}(xᵐ + 1)^{(5−s)/2}`, and CORE2 is precisely that the cofactor `Q` has no further factor `xᵐ + 1` at an admissible level.
 - `[C]` *Open:* the tied case for `s = 3`; the `s = 1` computation; a closed form for `v(D_a)`. The prize is not proved.
+
+**The five-point derivative lemma and the `s = 3` parity criterion in energies `[T]` / `[P]` / `[C]`** (harness `experiments/o026qo_lift_depth.py`, claim 40).
+- `[T]` *Lemma.* For a point `z_a` and three singles at level `m` (distinct classes mod `m`), `D_a = (d/dw)G₅(z_a, −z_a w, s₁, s₂, s₃)` at `w = 1` has
+  `v(D_a) = m + 20 + E_ss + 2E_as`, `E_ss` the chord energy among the singles and `E_as = Σ_s 2^{v₂(k_s − k_a)}` (exact on 45 random cases at `m = 16, 32, 64`; 8
+  in the harness): the five-point value of `{z_a, −z_a, singles}` with the pair chord removed, the partner sharing `z_a`'s chords. The earlier fit
+  `2E₄ + m + 4` differs by `16 − E_ss`, which is all the "exceptions" were.
+- `[P]` (sketch) For `w = ζ^d`, `d ≡ 0 mod 4`, `v₂(d) = t` above every `v₂(k_s − k_a)`, the five-point lemma gives `v(G₅(w)) = m + 20 + E_ss + 2E_as + 2^t` and
+  `v(w − 1) = 2^t`; since `G₅ = Σ_{j≥1} h_j(w − 1)^j` (`h₀ = 0`, §116), this is `v(h₁)` once the linear term dominates there (the dominance step is not proved).
+- `[P]`, given the lemma: each pair term of claim 39 has valuation `v(Δ_a) + 8(p − 1) + m + 20 + E_ss + 2E_as(a)`, so **if the least `E_as(a)` over the
+  antipodal pairs is attained an odd number of times, `e_m = 1` exactly** (predicted 292, 300, 276 match on the nine-point example).
+- `[C]` In the 6 doubled cases two pairs tie in `E_as` and the tie is split at the next order (16 to 32 deeper), which nothing here controls; with the
+  `s = 1` second derivative this is the remaining gap for the exact multiplicities. The prize is not proved.
 
 **What remains, in CORE2's terms.**
 - CORE2 (framework §§166, 178) needs `G ≠ 0` and a seed birth bound `B(n)` linear in `n`. The data give `B(64) = 184` and `B(128) ≥ 344`.
