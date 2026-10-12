@@ -4268,6 +4268,25 @@ claim 27).
 - `[D]` (109) So the 2-adic Stieltjes property implies R2 at `N = 7` (via o026qn claim 40's ideal membership, `[T]`), and implies the top-piece
   depth facts at every odd `N`. The lower Taylor pieces at `N ≥ 9` remain. The prize is not proved.
 
+**The lower Taylor pieces close: the 2-adic Stieltjes property implies R2 at `N = 7` and `N = 9` `[P]` / `[D]`** (harness `experiments/o026qp_no_carry.py`, claims 110–113).
+- `[P]` (110) *Exact Taylor pieces.* Substitute `e_k(w + t) = Σ_iC(N−i, k−i)t^{k−i}e_i(w)` into
+  `P = e_N²Q = e₁e₃e_{N−1}² + (e₃ + e₁e₂)e_{N−1}e_N + e₂e_N²` and read `H_k = [t^k]P(w + t)`.
+  - Only even `k` occur, and `H_{2N−6} = e₃e₅`.
+  - At `N = 7` this reproduces claim 37's list, so that `[T]` becomes `[P]`.
+  - `U_n = D_{w^n} + P_nD₁` acts as `U_ne_k = Σ_{i<k}e_{k−1−i}P_{n+i} + [k odd]P_ne_{k−1}`.
+- `[P]` (111) *Continuants.* If the S-fraction `ρ/s = e₃/(1 + g₁s/(1 + … + g_Ms))` exists (`M = N − 2`), then every `e_k`, every power sum and
+  every `U_n(H_k)` is a polynomial over F₂ in `(e₃, g₁, …, g_M)`.
+- `[P]` (112) *Exact computer algebra* at `N = 7, 9, 11` (17, 38 and 67 nonzero `(piece, n)` pairs). Every monomial `e₃^aΠg_i^{b_i}` of every
+  `U_n(H_{2m})` is divisible by `σ₅ = e₃²g₁g₂`, with weight `3(a−2) + (b₁−1) + (b₂−1) + Σ_{i≥3}b_i ≥ 2^{⌊log₂n⌋−1} − 1`. The slack is 0 only
+  at `U₃`, `U₅` of the top piece.
+- `[D]` (113) *Consequence.*
+  - With claims 37–39 (`Λ = Σ_mb̄^{2m}Σ_na_nU_n(H_{2m})`, and `ord a_n ≥ −(2^{⌊log₂n⌋} − 1)`, `[P]` at `N = 7, 9`), the Stieltjes property gives
+    every term of `Λ` order `≥ ord σ₅ − 1`.
+  - **So R2 at `N = 7` and `N = 9` follows from the single conjecture o026qr claim 12**, with no Schwartz–Zippel step left in the chain.
+  - At `N ≥ 11` the piece side holds (`N = 11` exact; `N = 13` passes in scratch). The only missing input is a bound on the interpolation
+    coefficients `a_n` valid for all `N`; claim 39's bound fails from `N = 15`.
+  - The prize is not proved.
+
 **The resonance route: the frequency-pulling series `[P]` / `[T]` / `[D]` / `[C]`** (harness `experiments/o026qo_lift_depth.py`, claim 17).
 *Dictionary.* `P(u) = Σ_{j≤8} h_j u^j` is the response function, `u₀ = w₀ − 1` the commensurate driving frequency, `r₁` the natural frequency,
 and `excess = v(u₀ − r₁) − 16` the small divisor. Nothing below uses Liouville, the product formula or norms.

@@ -514,7 +514,25 @@ Claims added for (C_lin) (Kummer note section 27.9, continued).
           rational function of f'/f = rho/(1 + z rho), so the same S-fraction route applies once those pieces are written in the e_k.
           The single target "2-adic Stieltjes property implies R2 for all odd N" is therefore proved for the top piece and open for the lower
           pieces at N >= 9.  The prize is not proved.
-Runtime: about 120 s.  The prize is not proved.
+ (110) [P] The Taylor pieces, exactly.  With P = e_N^2 Q = e1 e3 e_(N-1)^2 + (e3 + e1 e2) e_(N-1) e_N + e2 e_N^2 (o026qn claims 30, 35) and
+          e_k(w + t) = sum_i C(N - i, k - i) t^(k-i) e_i(w) (e1(w) = 0), the pieces H_k = [t^k] P(w + t) are computed as e-polynomials: only
+          even k occur, H_(2N-6) = e3 e5, and for N = 7 they are o026qn claim 37's list (H4, H2, H0 asserted), so that [T] becomes [P];
+          N = 9 and 11 likewise.  U_n = D_(w^n) + P_n D_1 is a derivation with U_n e_k = sum_(i<k) e_(k-1-i) P_(n+i) + [k odd] P_n e_(k-1).
+ (111) [P] Continuant parametrisation.  If the S-fraction rho/s = e3/(1 + g1 s/(1 + ... + g_M s)), M = N - 2, exists, then
+          B = p_1 and A/s = e3 q_1 with p_M = 1 + g_M s, q_M = 1, p_i = p_(i+1) + g_i s q_(i+1), q_i = p_(i+1): every e_k, hence every power
+          sum and every U_n(H_k), is a polynomial over F2 in (e3, g_1, ..., g_M).
+ (112) [P] (exact computer algebra) For N = 7, 9, 11, every piece H_2m and every n < N, every monomial e3^a prod g_i^(b_i) of U_n(H_2m)
+          has a >= 2, b1 >= 1, b2 >= 1 and 3(a - 2) + (b1 - 1) + (b2 - 1) + sum_(i>=3) b_i >= 2^(floor(log2 n) - 1) - 1 (17, 38, 67 nonzero
+          pairs; slack 0 only at the top-piece U3, U5).  Since ord_u e3 >= 3 and sigma5 = e3^2 g1 g2, the 2-adic Stieltjes property
+          (all ord_u g_i >= 1, o026qr claim 12) gives ord U_n(H_2m) >= ord sigma5 + 2^(floor(log2 n) - 1) - 1 u-orders
+          = ord sigma5 + 2^floor(log2 n) - 2 pi-ticks for every piece.  With o026qn claim 39's interpolation bounds
+          ord a_n >= -(2^floor(log2 n) - 1) ([P] for N = 7, 9) and Lambda = sum_m bbar^(2m) sum_n a_n U_n(H_2m) (claims 37-38, bbar a unit),
+          every term of Lambda has order >= ord sigma5 - 1: the 2-adic Stieltjes property implies R2 at N = 7 and N = 9.
+          (Scratch: the same monomial test passes at N = 13, 104 pairs.)
+ (113) [D] Status.  R2 at N = 7, 9 is reduced to the single conjecture o026qr claim 12 (2-adic Stieltjes property of Box points).  At N >= 11
+          the piece side holds (N = 11, 13 checked symbolically); the remaining input is claim 39's bound on the interpolation coefficients a_n,
+          which is proved only for N = 7, 9 and can fail (N = 15, m = 14).  The prize is not proved.
+Runtime: about 2 minutes CPU (182 s wall at load about 5).  The prize is not proved.
 """
 import collections
 import itertools
@@ -2507,6 +2525,166 @@ def raised_family_claims(t0):
     print(f"(105)-(109) U_m = P5 P_(m+2) + P3 P_(m+4) + P3^2 P_(m+1); sum U_(2k+1) s^(k+1) (1 + s rho^2) = det-minor series G(s) = sigma5 s^2 W/(1 + (g1 + g2 W) s); "
           f"even members U_(2k) = sum r_i U_(2k-2i-1); gaps >= k - 1 on 36 sets (tight at m = {tight}) [{time.time() - t0:.0f} s]")
 
+
+# ---- claims (110)-(113): the lower Taylor pieces through the S-fraction ----
+def tp_mul(a, b):
+    out = set()
+    for x in a:
+        for y in b:
+            out ^= {tuple(i + j for i, j in zip(x, y))}
+    return out
+
+
+def tp_pieces(N):
+    """Exact Taylor pieces H_k(w) of P(w + t), P = e1 e3 e_(N-1)^2 + (e3 + e1 e2) e_(N-1) e_N + e2 e_N^2 (o026qn claims 30, 35, 37), as
+    polynomials in E_k = e_k(w), k = 2..N (e1(w) = 0), and the derivation U_n (U_n e_k = sum_i e_(k-1-i) P_(n+i) + [k odd] P_n e_(k-1))."""
+    nv = N - 1
+    one = {tuple([0] * nv)}
+    E = {0: one, 1: set()}
+    for k in range(2, N + 1):
+        t = [0] * nv
+        t[k - 2] = 1
+        E[k] = {tuple(t)}
+    for k in range(N + 1, 4 * N):
+        E[k] = set()
+    Pm = {}
+    def P(m):
+        if m not in Pm:
+            acc = set()
+            for i in range(1, m):
+                if E[i]:
+                    acc ^= tp_mul(E[i], P(m - i))
+            if m % 2 and m <= N:
+                acc ^= E[m]
+            Pm[m] = acc
+        return Pm[m]
+    def et(k):
+        d = collections.defaultdict(set)
+        for i in range(k + 1):
+            if comb(N - i, k - i) % 2 and E[i]:
+                d[k - i] ^= E[i]
+        return d
+    def tm(a, b):
+        d = collections.defaultdict(set)
+        for i, x in a.items():
+            for j, y in b.items():
+                d[i + j] ^= tp_mul(x, y)
+        return d
+    def ta(*ds):
+        d = collections.defaultdict(set)
+        for x in ds:
+            for i, y in x.items():
+                d[i] ^= y
+        return d
+    e1, e2, e3, eN1, eN = et(1), et(2), et(3), et(N - 1), et(N)
+    Pt = ta(tm(tm(e1, e3), tm(eN1, eN1)), tm(ta(e3, tm(e1, e2)), tm(eN1, eN)), tm(e2, tm(eN, eN)))
+    H = {k: v for k, v in Pt.items() if v}
+    def U(n, poly):
+        ue = {}
+        for k in range(2, N + 1):
+            acc = set()
+            for i in range(k):
+                if E[k - 1 - i]:
+                    acc ^= tp_mul(E[k - 1 - i], P(n + i))
+            if k % 2:
+                acc ^= tp_mul(P(n), E[k - 1])
+            ue[k] = acc
+        out = set()
+        for mono in poly:
+            for idx, ex in enumerate(mono):
+                if ex % 2:
+                    rest = list(mono)
+                    rest[idx] -= 1
+                    out ^= tp_mul({tuple(rest)}, ue[idx + 2])
+        return out
+    return H, U
+
+
+def tp_continuants(N):
+    """e_k of the centred points as polynomials in (e3, g_1 .. g_M), M = N - 2: rho/s = e3/(1 + g1 s/(1 + ... g_M s)), B = p_1, A/s = e3 q_1"""
+    M = N - 2
+    nv = M + 1
+    one = {tuple([0] * nv)}
+    def var(i):
+        t = [0] * nv
+        t[i] = 1
+        return {tuple(t)}
+    def sm(a, b):
+        d = collections.defaultdict(set)
+        for i, x in a.items():
+            for j, y in b.items():
+                d[i + j] ^= tp_mul(x, y)
+        return d
+    def sa(a, b):
+        d = collections.defaultdict(set, {k: set(v) for k, v in a.items()})
+        for k, v in b.items():
+            d[k] ^= v
+        return d
+    p, q = {0: one, 1: var(M)}, {0: one}
+    for i in range(M - 1, 0, -1):
+        p, q = sa(p, sm({1: var(i)}, q)), p
+    e = {0: one, 1: set()}
+    for i, c in p.items():
+        if i:
+            e[2 * i] = c
+    for i, c in q.items():
+        e[2 * i + 3] = tp_mul(var(0), c)
+    for k in range(N + 1):
+        e.setdefault(k, set())
+    return e, one
+
+
+def tp_subst(poly, e, one):
+    out, cache = set(), {}
+    for mono in poly:
+        term = one
+        for idx, ex in enumerate(mono):
+            if ex:
+                if (idx, ex) not in cache:
+                    r = one
+                    for _ in range(ex):
+                        r = tp_mul(r, e[idx + 2])
+                    cache[(idx, ex)] = r
+                term = tp_mul(term, cache[(idx, ex)])
+        out ^= term
+    return out
+
+
+def lower_piece_claims(t0):
+    results = {}
+    for N in (7, 9, 11):
+        H, U = tp_pieces(N)
+        assert all(k % 2 == 0 for k in H) and H[2 * N - 6] == tp_mul({tuple([0, 1] + [0] * (N - 3))}, {tuple([0, 0, 0, 1] + [0] * (N - 5))})
+        e, one = tp_continuants(N)
+        pairs = slack = 0
+        minslack = 99
+        for k in sorted(H):
+            for n in range(1, N):
+                poly = tp_subst(U(n, H[k]), e, one)
+                if not poly:
+                    continue
+                needn = 2 ** (n.bit_length() - 2) - 1 if n >= 2 else 0
+                for mono in poly:
+                    a, b = mono[0], mono[1:]
+                    assert a >= 2 and b[0] >= 1 and b[1] >= 1, (N, k, n, mono)
+                    val = 3 * (a - 2) + (b[0] - 1) + (b[1] - 1) + sum(b[2:])
+                    assert val >= needn, (N, k, n, mono)
+                    minslack = min(minslack, val - needn)
+                pairs += 1
+        results[N] = (pairs, minslack)
+    # N = 7 pieces as in o026qn claim 37
+    H7, _ = tp_pieces(7)
+    def mono7(**kw):
+        t = [0] * 6
+        for name, ex in kw.items():
+            t[int(name[1:]) - 2] = ex
+        return tuple(t)
+    assert H7[2] == {mono7(e7=2), mono7(e7=1, e4=1, e3=1), mono7(e6=1, e5=1, e3=1)}
+    assert H7[0] == {mono7(e7=2, e2=1), mono7(e7=1, e6=1, e3=1)}
+    assert results[7][0] == 17 and results[9][0] == 38 and results[11][0] == 67, results
+    print(f"(110)-(113) every U_n(H_2m) (n < N, all pieces) lies in e3^2 g1 g2 times monomials of the needed degree: N = 7, 9, 11 "
+          f"({results[7][0]}, {results[9][0]}, {results[11][0]} pairs, minimum slack {min(r[1] for r in results.values())}) [{time.time() - t0:.0f} s]")
+
 if __name__ == "__main__":
     t0 = time.time()
 
@@ -2615,4 +2793,5 @@ if __name__ == "__main__":
     fold_claims(t0)
     gauss_claims(t0)
     raised_family_claims(t0)
+    lower_piece_claims(t0)
     print("all claims pass.  The prize is not proved.")
