@@ -5602,6 +5602,29 @@ Notation: `Φ = H₁₁/2 mod 2`, `P_x = Π_s(y_x + y_s)` over the three singles
   seed at `n = 64` is here, covered there by claim 58's census); (M2-G) for `|A| ≥ 3`; outside (F), even attainment, `e = 2` seeds and
   coincidence folds. The prize is not proved.
 
+**(65) The quarter-turn trace for every `r`; content 4 at `r = 3, 4`; (M2-G) for three or more pairs `[P]` / `[T]` / `[C]`** (harness `experiments/o026qo_lift_depth.py`, claim 65).
+Notation: `r = |A|`, `H_{(1^r)}` the `r`-fold mixed Hasse coefficient at the `r`-fold antipodal locus, `K_r = c_A/Π ε_x = H_{(1^r)} + R_r`.
+- `[P]` (a) *Pairing for every `r`.* `term(β, α) = −i^r·σ(term(α, β))`; every term is purely imaginary of total degree `≡ r` mod 2, so
+  **`H_{(1^r)} = 2π_{(2−r) mod 4}(ψ_r)`**, `ψ_r` the imaginary part of one term per `σ`-orbit. Harness-checked (pairing, purity, degree classes,
+  `H = 2π(ψ)`) for `r = 3` on two seeds and `r = 4` on one seed at 64.
+- `[P]` (b) **Content 4.** The class-`(2 − r)` part of `ψ_r` is identically 0 mod 2 for `r = 3` (a formal `F₂` computation in six variables, re-run by
+  the harness in about 3 s) and for `r = 4` (seven variables; scratch run `f2r.py`, 97 s, named in the harness docstring). So
+  `H₁₁₁ ≡ H₁₁₁₁ ≡ 0` mod 4 (`Φ₃` is identically zero). The general routine reproduces claim 64's `Φ` at `r = 2`.
+  `[T]` On sampled seeds at 64 the contents are 2, 4, 4, 8 for `r = 2, 3, 4, 5`.
+- `[P]` (c) *The count.* `Gauss(R_r) ≥ 2m` and `Gauss(c_A/(x^m + 1)) = (r − 1)m + Gauss(K_r) + 8(p − r)`. At a seed `E_ss ≤ m` and `E_as(x) ≤ m` for every
+  pair point (each chord `≤ n/4`, at most one single at `n/4` from `x`), so `D*_min ≤ 4m + 12 + 8p`. Hence (M2-G) holds:
+  - for `|A| = 3` whenever `3m > 36 + E_ss + 2E_min`;
+  - for `|A| = 4` when `m > 44`, i.e. every `n ≥ 128`;
+  - for `|A| = 5` at `n ≥ 128` from content 2 alone;
+  - for `|A| ≥ 6` at every level.
+  - `n = 64` is covered for every `|A|` by claim 58's exhaustive census.
+- `[C]` (d) *What remains of (M2-G).* `|A| = 2` in the deep regime `tgt ≥ n`, and `|A| = 3` when `3m ≤ 36 + E_ss + 2E_min`, both at `n ≥ 128`. The first
+  digit already holds by 64(d), so a failure needs a layer one turn up (the second digit of `π₀ψ`, or the `εH₂₁` terms) to fall below the
+  target. `[T]` Never on the 27 deep seeds of 600 at 128 (margins `≥ 40`). Those layers are mod-4 objects, which claims 64–65's mod-2
+  method does not reach.
+- *Status of (F)* for `e = 1` odd-attainment seed births: proved at `n ≥ 128` outside the two deep regimes, and at `n = 64` by census. Even
+  attainment, `e = 2` seeds and coincidence folds are not addressed. The prize is not proved.
+
 **What remains, in CORE2's terms.**
 - CORE2 (framework §§166, 178) needs `G ≠ 0` and a seed birth bound `B(n)` linear in `n`. The data give `B(64) = 184` and `B(128) ≥ 344`.
 - Skeleton half: `[P]` wherever the uniform law is proved (`≤ 2n − 36`). It transfers to the true skeleton below `3n/4` `[P]`, and above `3n/4` by

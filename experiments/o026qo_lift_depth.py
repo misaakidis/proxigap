@@ -1062,7 +1062,38 @@ Claims.
       [C] What remains of R1 for e = 1 odd-attainment seed births: (M2-G) for |A| = 2 in the deep regime tgt >= n (the second digit of
       H_11 and the remainder R; at n = 64 every seed is deep and claim 58's census covers it); (M2-G) for |A| >= 3; and outside (F): even
       attainment, e = 2 seeds, coincidence folds.  The prize is not proved.
-Runtime: about 175 s at load about 1.5 (claims 47-64 about 80 s).  The prize is not proved.
+  (65) [P] / [T] / [C] |A| >= 3: the quarter-turn trace in general, H_111 and H_1111 vanish mod 4, and (M2-G) for |A| >= 4 at every
+      level n >= 128.  Notation of claims 62-64; r = |A|; H_(1^r) the r-fold mixed first Hasse coefficient of the (2r + 3)-point
+      certificate at the r-fold antipodal locus; K_r := c_A / prod_(x in A) eps_x = H_(1^r) + R_r.
+      Mechanism: the pairing of claim 63 holds for every r, so H_(1^r) is twice one degree class of one Pell-side half; for r = 3, 4 that
+      class vanishes mod 2, so H_(1^r) has content 4, K_r has Gauss >= 2m, and the r - 1 extra pair chords pay for the rest.
+      [P] (a) Pairing for every r.  With term_(alpha, beta) = i^|beta| F(Q_alpha(X), Q_beta(iX)) (alpha, beta the derivatives on the real
+      and imaginary side, alpha + beta = A) and Q_gamma(-Y) = (-1)^(|gamma| + 1) Q_gamma(Y):
+          term_(beta, alpha) = -i^r sigma(term_(alpha, beta)),
+      every term is purely imaginary and has total degree = r mod 2, and summing over the 2^(r - 1) sigma-orbits,
+          H_(1^r) = 2 pi_((2 - r) mod 4)(psi_r),   psi_r = Im (sum of one term per orbit)
+      (on the class d the orbit sum carries 1 - i^(r + d), which is 2 on d = 2 - r and 0 on d = -r mod 4).  r = 2 is claim 63; the harness
+      checks r = 3 (two seeds) and r = 4 (one seed) at 64.
+      [P] (b) Content 4.  The class (2 - r) part of psi_r vanishes identically mod 2 for r = 3 (formal computation over F2 in the six
+      variables y_a, y_b, y_c, s, t, u, re-run by the harness in about 3 s) and for r = 4 (seven variables, scratch f2r.py, 97 s).  So
+      H_111 = H_1111 = 0 mod 4, against content 2 for H_11.  [T] On sampled seeds at 64 the contents are 2, 4, 4, 8 for r = 2, 3, 4, 5.
+      [P] (c) The count.  Every extra Hasse order costs a factor eps (Gauss m) on top of content 2, so Gauss(R_r) >= 2m, and with (b)
+      Gauss(K_r) >= 2m for r = 3, 4 (>= m for every r).  Gauss(c_A / (x^(n/2) + 1)) = (r - 1) m + Gauss(K_r) + 8(p - r).  At a seed
+      E_ss <= m (claim 64(d)) and E_as(x) <= m for every pair point x: x and the singles are distinct mod n and no single is x + n/2, so
+      each chord is <= n/4, and at most one single sits at n/4 from x (two would be n/2 apart).  So D*_min <= 4m + 12 + 8p, and
+          |A| = 3:  (M2-G) holds whenever 3m > 36 + E_ss + 2 E_min;
+          |A| = 4:  (M2-G) holds whenever m > 44, i.e. n >= 128;
+          |A| = 5:  (from content 2 alone) whenever m > 52, i.e. n >= 128;
+          |A| >= 6: always (2m > 60).
+      n = 64 is covered for every |A| by claim 58's exhaustive census (all 240 odd-attainment orbits).
+      [C] (d) What remains of (M2-G).  For |A| = 2 the deep regime tgt >= n, and for |A| = 3 the regime 3m <= 36 + E_ss + 2 E_min, both at
+      n >= 128.  In both the first digit already holds (claim 64(d): n/2 + ord(H_11/2 mod 2) > tgt always), so a failure would need a
+      layer one turn up (the second digit of pi_0 psi, or the eps H_21 terms) to fall below the target; [T] it never does on the 27 deep
+      seeds of 600 at 128 (claim 62(f), margins >= 40).  These layers are mod-4 objects (the second digit is not read off a mod-2
+      reduction), so the F2 machinery of claims 64-65 does not reach them as it stands.  So (F) for e = 1 odd-attainment seed births
+      is proved at n >= 128 outside these two deep regimes, and at n = 64 by census; even attainment, e = 2 seeds and coincidence folds
+      are not addressed.  The prize is not proved.
+Runtime: about 180 s at load about 1.5 (claims 47-65 about 85 s).  The prize is not proved.
 """
 import itertools
 import random
@@ -4405,6 +4436,182 @@ def part64():
           f"ord >= 36 + 2 E_min, so (M2) and (M2-G) hold for |A| = 2 whenever tgt < n [{time.time() - t:.0f} s]")
 
 
+class _TM:
+    """dual numbers with r independent infinitesimals e_k (e_k^2 = 0): keys are bit masks"""
+    def __init__(s, c): s.c = c
+    def __add__(s, o):
+        d = dict(s.c)
+        for k, v in o.c.items(): d[k] = d[k] + v if k in d else v
+        return _TM(d)
+    def __sub__(s, o): return s + _TM({k: v.scal(-1) for k, v in o.c.items()})
+    def scal(s, c): return _TM({k: v.scal(c) for k, v in s.c.items()})
+    def __mul__(s, o):
+        d = {}
+        for k, v in s.c.items():
+            for l, w in o.c.items():
+                if k & l == 0:
+                    d[k | l] = d[k | l] + v * w if (k | l) in d else v * w
+        return _TM(d)
+def _hr_pieces(ks, sg, r):
+    """r-fold mixed first Hasse coefficient of B_N at X_(2j+1) = -X_(2j) (j < r), split by Pell side: {(alpha, beta): complex _E},
+    alpha = mask of derivatives on the real side, beta = the rest on the imaginary side."""
+    N = len(ks)
+    Z = _LP([0], 0)
+    mono = lambda k, s=1: _E(_LP([s], k), Z)
+    k0 = lambda e: _TM({0: e})
+    X, Xi = [], []
+    for j, (k, s) in enumerate(zip(ks, sg)):
+        if j < 2 * r and j % 2:
+            src, ss, bit = ks[j - 1], -sg[j - 1], 1 << (j // 2)
+            X.append(_TM({0: mono(src, ss), bit: mono(0)}))
+            Xi.append(_TM({0: mono(-src, ss), bit: mono(-2 * src, -1)}))
+        else:
+            X.append(k0(mono(k, s))); Xi.append(k0(mono(-k, s)))
+    I = k0(_E(Z, _LP([1], 0)))
+    def qs(vs):
+        c = [k0(mono(0))]
+        for rr in vs:
+            nc = [k0(_E(Z, Z)) for _ in range(len(c) + 1)]
+            for j, cj in enumerate(c):
+                nc[j + 1] = nc[j + 1] + cj
+                nc[j] = nc[j] - rr * cj
+            c = nc
+        a, b = k0(_E(Z, Z)), k0(_E(Z, Z))
+        for j, cj in enumerate(c):
+            if j % 2: a = a + cj.scal(2 ** ((j - 1) // 2))
+            else: b = b + cj.scal(2 ** (j // 2))
+        e = lambda j: c[N - j].scal((-1) ** j)
+        return e(1) * a + b, e(3) * a + e(2) * b
+    q1, q2 = qs([p + q for p, q in zip(X, Xi)])
+    p1, p2 = qs([I * (p - q) for p, q in zip(X, Xi)])
+    full = (1 << r) - 1
+    g = lambda t, k: t.c.get(k, _E(Z, Z))
+    out = {}
+    for al in range(1 << r):
+        be = full ^ al
+        out[(al, be)] = g(q2, al) * g(p1, be) + g(p2, be) * g(q1, al) + (g(q1, al) * g(p1, be)).scal(2 * (N - 1))
+    return out
+
+
+def _f2_phi_r(r, ns=3, cls=None):
+    """H_(1^r) / 2 mod 2 formally: class (2 - r) mod 4 of psi = Im(sum_{|alpha| >= ceil} term) mod 2; variables: r pair vars, ns singles"""
+    nv = r + ns
+    N = 2 * r + ns
+    def norm(arr, off):
+        nz = np.nonzero(arr % 2)
+        if len(nz[0]) == 0:
+            return (np.zeros((1,) * nv, dtype=np.int64), (0,) * nv)
+        lo = [int(x.min()) for x in nz]; hi = [int(x.max()) for x in nz]
+        return (arr[tuple(slice(l, h + 1) for l, h in zip(lo, hi))] % 2, tuple(o + l for o, l in zip(off, lo)))
+    def add(p, q):
+        lo = [min(a, b) for a, b in zip(p[1], q[1])]
+        hi = [max(a + n, b + k) for a, b, n, k in zip(p[1], q[1], p[0].shape, q[0].shape)]
+        rr = np.zeros([h - l for h, l in zip(hi, lo)], dtype=np.int64)
+        for arr, off in (p, q):
+            rr[tuple(slice(o - l, o - l + n) for o, l, n in zip(off, lo, arr.shape))] += arr
+        return norm(rr, lo)
+    def mul(p, q):
+        if not p[0].any() or not q[0].any():
+            return norm(np.zeros((1,) * nv, dtype=np.int64), (0,) * nv)
+        shape = [n + k - 1 for n, k in zip(p[0].shape, q[0].shape)]
+        ax = list(range(nv))
+        f = np.fft.rfftn(p[0].astype(float), shape, axes=ax) * np.fft.rfftn(q[0].astype(float), shape, axes=ax)
+        return norm(np.rint(np.fft.irfftn(f, shape, axes=ax)).astype(np.int64), [a + b for a, b in zip(p[1], q[1])])
+    zero = norm(np.zeros((1,) * nv, dtype=np.int64), (0,) * nv)
+    mono = lambda ex: (np.ones((1,) * nv, dtype=np.int64), tuple(ex))
+    cadd = lambda u, v: (add(u[0], v[0]), add(u[1], v[1]))
+    cmul = lambda u, v: (add(mul(u[0], v[0]), mul(u[1], v[1])), add(mul(u[0], v[1]), mul(u[1], v[0])))
+    def dadd(u, v):
+        d = dict(u)
+        for k, x in v.items(): d[k] = cadd(d[k], x) if k in d else x
+        return d
+    def dmul(u, v):
+        d = {}
+        for k, x in u.items():
+            for l, y in v.items():
+                if k & l == 0:
+                    pr = cmul(x, y); d[k | l] = cadd(d[k | l], pr) if (k | l) in d else pr
+        return d
+    ex = lambda v, e: tuple(e if w == v else 0 for w in range(nv))
+    re = lambda e: (mono(e), zero)
+    X, Xi = [], []
+    for j in range(r):
+        X += [{0: re(ex(j, 1))}, {0: re(ex(j, 1)), 1 << j: re((0,) * nv)}]
+        Xi += [{0: re(ex(j, -1))}, {0: re(ex(j, -1)), 1 << j: re(ex(j, -2))}]
+    for j in range(ns):
+        X.append({0: re(ex(r + j, 1))}); Xi.append({0: re(ex(r + j, -1))})
+    one = {0: re((0,) * nv)}
+    I = {0: (zero, mono((0,) * nv))}
+    def qs(vs):
+        c = [one]
+        for rr in vs:
+            nc = [{} for _ in range(len(c) + 1)]
+            for j, cj in enumerate(c):
+                nc[j + 1] = dadd(nc[j + 1], cj); nc[j] = dadd(nc[j], dmul(rr, cj))
+            c = nc
+        a, b, e = c[1], c[0], lambda j: c[N - j]
+        return dadd(dmul(e(1), a), b), dadd(dmul(e(3), a), dmul(e(2), b))
+    q1, q2 = qs([dadd(x, y) for x, y in zip(X, Xi)])
+    p1, p2 = qs([dmul(I, dadd(x, y)) for x, y in zip(X, Xi)])
+    full = (1 << r) - 1
+    g = lambda t, k: t.get(k, (zero, zero))
+    tot = (zero, zero)
+    for al in range(1 << r):
+        if al <= (full ^ al):
+            continue
+        be = full ^ al
+        tot = cadd(tot, cadd(cmul(g(q2, al), g(p1, be)), cmul(g(p2, be), g(q1, al))))
+    arr, off = tot[1]
+    c = (2 - r) % 4 if cls is None else cls
+    return {tuple(int(i) + o for i, o in zip(idx, off)) for idx in zip(*np.nonzero(arr)) if sum(int(i) + o for i, o in zip(idx, off)) % 4 == c}
+
+
+def part65():
+    t = time.time()
+    zero = lambda lp: not (np.asarray(lp.a) % _LP.MOD).any()
+    # (a) the quarter-turn pairing for r = 3 and 4: term(beta, alpha) = -i^r sigma(term(alpha, beta)); H = 2 pi_(2 - r)(psi)
+    n = 64
+    for r, cls, lift in ((3, (1, 33, 5, 37, 9, 41, 13, 21, 25), (0, 1, 1, 0, 0, 0, 1, 0, 1)),
+                         (3, (5, 37, 17, 49, 13, 45, 1, 29, 57), (1, 0, 0, 1, 1, 0, 0, 1, 0)),
+                         (4, (1, 33, 5, 37, 9, 41, 21, 53, 13, 25, 61), (1, 0, 0, 1, 1, 0, 0, 0, 1, 1, 0))):
+        ks = [c + n * l for c, l in zip(cls, lift)]
+        pc = _hr_pieces(ks, [1] * len(ks), r)
+        full = (1 << r) - 1
+        cr = [(1, 0), (0, 1), (-1, 0), (0, -1)][r % 4]                              # i^r as (re, im)
+        fa, fb = -cr[0], -cr[1]                                                      # -i^r
+        for (al, be), v in pc.items():
+            assert zero(v.A) and all(zero(_cls(v.B, c)) for c in range(4) if (c - r) % 2)   # purely imaginary, degree = r mod 2
+            sv = _quarter(v)
+            w = pc[(be, al)]
+            assert zero(sv.A.scal(fa) - sv.B.scal(fb) - w.A) and zero(sv.A.scal(fb) + sv.B.scal(fa) - w.B)
+        H = None
+        psi = None
+        for (al, be), v in pc.items():
+            H = v.B if H is None else H + v.B
+            if al > be:
+                psi = v.B if psi is None else psi + v.B
+        assert zero(H - _cls(psi, (2 - r) % 4).scal(2))
+        assert min(v2(int(c)) for c in np.asarray(H.a) % _LP.MOD if c) == 2           # content 4 on these seeds
+    # (b) formally: the class (2 - r) part of psi vanishes mod 2 for r = 3 (r = 4: scratch f2r.py, 97 s), so H_(1^r) = 0 mod 4
+    assert _f2_phi_r(3) == set()
+    assert _f2_phi_r(2) == _f2_phi()                                                  # the general routine reproduces claim 64's Phi
+    # (c) the chord bounds used in the count: at a seed E_ss <= n/2 and E_as(x) <= n/2 for every pair point x
+    rng = random.Random(65)
+    for n in (64, 128, 256, 512):
+        m = n // 2
+        for _ in range(200):
+            x = rng.randrange(1, n, 4)
+            rest = [c for c in range(1, n, 4) if c not in (x, (x + m) % n)]
+            sing = rng.sample(rest, 3)
+            if any((s + m) % n in sing for s in sing):
+                continue
+            kv = [c + n * rng.randint(0, 1) for c in [x] + sing]
+            d = lambda i, j: 2 ** v2(kv[i] - kv[j])
+            assert d(1, 2) + d(1, 3) + d(2, 3) <= m and d(0, 1) + d(0, 2) + d(0, 3) <= m
+    print(f"(65) quarter-turn pairing for r = 3, 4: H_(1^r) = 2 pi_(2-r)(psi); H_111 = 0 mod 4 formally (H_1111 too, scratch), so "
+          f"(M2-G) holds for |A| = 3 when 3m > 36 + E_ss + 2 E_min, |A| = 4, 5 at n >= 128 and |A| >= 6 always [{time.time() - t:.0f} s]")
+
+
 if __name__ == "__main__":
     t0 = time.time()
     F7, F11 = part1_2_3()
@@ -4465,4 +4672,5 @@ if __name__ == "__main__":
     part62()
     part63()
     part64()
+    part65()
     print(f"all claims hold [{time.time() - t0:.0f} s].  The prize is not proved.")

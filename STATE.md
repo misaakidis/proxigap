@@ -32,6 +32,9 @@
   - **R1, the lift kinks, at every `e = 1` odd-attainment vertex tie,** rests on one five-point statement (o026qo claim 59). On the antipodal
     locus, `B₅`'s first Hasse derivative sits at its height-1 vertex, and higher ones pay a full turn each. Proved at late fold-time; no
     exception at levels 32, 64 and 128.
+    *Update (o026qo 62–65):* (M2-G) is proved for two pairs whenever `tgt < n`, for three pairs when `3m > 36 + E_ss + 2E_min`, for four
+    and five pairs at `n ≥ 128`, and for six or more always; `n = 64` is claim 58's census. Open: the deep regimes of two and three pairs
+    (mod-4 layers).
   - Not covered: even attainment, `e = 2`, coincidence folds.
 - *Finished:* `N = 7` complete level-128 census `c128all` (scratch run): 105,183 necklace representatives × 64 lifts = 6,731,712 certificates, **no zero certificate**, maximum excess 144 (histogram 0..144 in steps of 8). R2 at `N = 7` now reduces to one Hankel-minor inequality, `ord det[[P₃,P₅],[P₇,P₉+P₃³]] ≥ ord det[[P₃,P₅],[P₅,P₇]] + 2` (o026qn claim 40); R1 to the second-order term at Kummer closeness `3n/2` (o026qo claims 47–52). **The prize is not proved.**
 
