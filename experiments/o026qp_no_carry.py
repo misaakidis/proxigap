@@ -804,7 +804,67 @@ Claims added for (C_lin) (Kummer note section 27.9, continued).
           eta W_(4,3), W_(4,4).  Not done: the (156) count for that lead pair (the tie of the even parts of Z_eta^2 Z_W0 and Z_W2), the bounds
           on the odd terms, which need claim 139, and the induction to claim 123's increments.  o026qr claim 12 remains [C].
           The prize is not proved.
-Runtime: about 2.2 minutes (130 s measured).  The prize is not proved.
+ (158) [P] sigma_3 and tau_3 are root multiplicities.  For n odd, summing (a + b)(a + c)(b + c) over triples gives sigma_3 = P3 + P1^3
+          (P_k the power sums; for n even every y_i^2 y_j occurs n - 2 times, so sigma_3 = 0), and Cauchy-Binet (sigma_m^2 = det[P_(i+k)],
+          o026qn claim 52) gives sigma_5 = P5^2 + P3 P7 + P1 P3^3 + P1^2 P3 P5 + P1^3 P7 + P1^5 P5 + P1^7 P3 + P1^10 for n odd and 0 for n even.
+          By (154) sigma_m(y) = sigma_m(v)^2 at the half-fold points v_j = x^j + D_j eps^(-1/2), D_j = x^j + x^-j, and the integer-eps part of a
+          power sum is P_k^int = sum_(i even) C(k, i) eps^(-i/2) sum_j x^((k-i)j) D_j^i.  For sigma_3 this collapses (eps + 1 = x) to
+              ord_u sigma_3(K) = mult_(x=1) M3 - 1,   M3 = x (g(x^3) + g(x)^3) + ghat(x) (1 + g(x) ghat(x)),
+          and for the centred tau_3 = P5 + P1^5 (o026qn claim 51: tau_3 = P5 on centred sets) to
+              ord_u tau_3(K) = mult_(x=1) Mtau - 2,   Mtau = x^2 (g(x^5) + g(x)^5) + ghat(x^3) + g(x) ghat(x)^4,
+          with g = g_K = sum_(j in K) x^j and ghat(x) = g(1/x): the m = 3 analogue of claim 134, one Laurent polynomial per set.  Checked by
+          brute force on 60 sets (N = 3 to 9), and the two Hankel identities on n = 4 to 9.
+ (159) [P] The m = 3 inner sum for every split and every r (task 1, closing the caveat of 156).  The same expansion applied to
+          S_1 = sum_(a in K0, b<c in K1) V(a, b, c) = sum_b z_b^3 + (sum_b z_b)^3, z_b = w0 + y_b (claim 127; K0 odd, K1 even), gives
+              ord_u S_1 = mult_(x=1)(eps C0 + C2) - 1,
+              C0 = g0^2 g1 + g0 g1^2 + g1(x^3) + g1^3,   C2 = g1 H0^2 + g0 H1^2 + g1(x^3) + g1hat + g1 H1^2,   H = g + ghat.
+          Shift: if every class is r + d m, then with C0, C2 of the unshifted classes, x^r (eps C0(r) + C2(r)) = C2 + (x^(4r+1) + 1) C0 exactly,
+          and x^(4r+1) + 1 = eps times a unit, so r changes nothing (a cleaner form of 151).  At r = 0 put t = x^d, s = t^2, g0 = A(s) (A(1) = 1),
+          g1 = t B(s) with beta = mult_s B >= 1.  Then C0 = s A B^2 + t [A^2 B + s B(s^3) + s B^3] and C2 = s A Psi^2 + t O2,
+          Psi = B + s^-1 Bhat, O2 = B (A + Ahat)^2 + s B(s^3) + s^-1 Bhat + s B Psi^2.  With z = s + 1, mult_t(F(s) + t G(s)) =
+          min(2 mult_z(F + G), 1 + 2 mult_z G) (claim 135's parity), and z-expansions (B(s^3) = w^beta b(w), w = z + z^2 + z^3;
+          Bhat = z^beta (1 + z)^-beta b(z/(1 + z)); the two b-series agree to z^2) give:
+            m2 := mult_t C2 = 2 beta + 4 always: O2 = z^(beta+2) (1 + O(z)), since (1 + z)(1 + z + z^2)^beta + (1 + z)^-(beta+1) has
+                  z-coefficient 0 and z^2-coefficient C(beta, 2) + C(beta + 2, 2) = 2 beta + 1 = 1, while B (A + Ahat)^2 >= beta + 4,
+                  s B Psi^2 >= 3 beta + 2 and s A Psi^2 >= 2 beta + 2 >= beta + 3;
+            m0 := mult_t C0 = 2 beta + 2 when beta is even or beta = 1, and >= 2 beta + 4 when beta is odd >= 3: the odd part
+                  G0 = A^2 B + s B(s^3) + s B^3 is z^beta times a series with constant term 0 and z-coefficient beta + 1, and the even
+                  part s A B^2 has exact order 2 beta.  Beta even: G0 has order beta + 1 < 2 beta, so m0 = min(2 beta + 2, 2 beta + 3).
+                  Beta = 1: G0 >= 3 and s A B^2 has order 2, so m0 = 4.  Beta odd >= 3: G0 >= beta + 2 and 2 beta >= beta + 3.
+          For d >= 2 the multiplicities 1 + d m0 and d m2 differ mod d, and for d = 1, 1 + m0 differs from m2 by at least 1, so
+              ord_u S_1 = T (beta even or 1),   T + 2d - 1 (beta odd >= 3),   T = ord s2 + 2d = d (2 beta + 2).
+          Beta odd >= 3 is exactly K1 even|even with chord 2d and fold-critical there (claim 135: mult_s B = min(2 mu(B' + B''), 1 + 2 mu(B''))),
+          beta = 1 is K1 odd|odd at 2d, and beta even is everything else.  So the m = 3, j = 1 excess is 0 or exactly 2d - 1 for every
+          split and every r, with no assumption on K1's subtree: the caveat of 156 is gone.  [T] The bound Q' >= P1' + 6d itself is false:
+          when both halves of K1 are fold-critical at 4d, Q(K1') = P1' + 4d exactly, and the excess is still 2d - 1 (3 cases here, 13 of 13
+          in scratch at N = 9), because the closed form sees K1 whole and claim 131's recursion is not needed.  Checked: the closed form on
+          40 splits, the shift identity on 30, the t-count and the law on 390 splits (d = 1 to 8, r = 0 and r != 0).
+ (160) [P] sigma_3 at every node (task 3).  At the top node of an odd cluster K (chord d, K0 the odd half), the terms with two points
+          in K0 sum to s2^2 sigma_2(K0) + s2 sigma_2(K0)^2 = 0 and sigma_3(K1) = 0, so sigma_3(K) = sigma_3(K0) + S_1 exactly; the tropical
+          value is min(ord sigma_3(K0), T) (the j = 0 and j = 2 terms vanish).  Strong induction on depth, with hypothesis
+          "ord sigma_3(K) = 0 or -1 mod 2 delta_K": K0 has chord >= 2d, so ord sigma_3(K0) = 0 or -1 mod 4d.  If beta is even,
+          T = 2d mod 4d; if beta = 1, T = 4d < 6d <= ord sigma_3(K0) (three chords >= 2d); if beta is odd >= 3, T + 2d - 1 = 2d - 1 mod 4d.
+          So sigma_3(K0) never meets ord S_1 (no cancellation), never lies strictly between T and T + 2d - 1, and ord sigma_3(K) =
+          min(ord sigma_3(K0), ord S_1), which is again 0 or -1 mod 2d.  Hence: sigma_3's top-split excess is 0 or exactly 2d - 1 at
+          every node, 2d - 1 exactly when K1 is fold-critical at 2d and ord sigma_3(K0) > T (a unique minimiser), and a tie between j = 1
+          and j = 3 is exact.  Unrolled, ord sigma_3(K) = min over the odd spine of the nodes' ord S_1.  Checked on 362 spine nodes of 150
+          sets (N = 5 to 13; 23 with excess 2d - 1), and the splitting identities by brute force on 4 sets.
+ (161) [T] and [D] m = 5 (task 2).  The m = 5, j = 1 fold-critical half is not claim 159's: it is K1 odd|odd at 2d (beta = 1), where
+          ord W_(4,k) - ord W_(4,0) = 2d, 2d, 4d, >= 8d for k = 1..4 (8 cases here, d = 1, 2; scratch 40).  So eta^3 W_(4,1) and eta W_(4,3)
+          both sit at trop + d, above the final order trop + 2d - 1 when d >= 2, and cancel as a pair to >= trop + 2d: a second even tie
+          beside the lead pair's.  The instance of claim 139 that a term-by-term argument needs is lambda = (1), (3), (4) on that half with
+          gaps >= kd + 2d - 1; 139 gives only > kd, and the measured gaps for k = 1, 3 are kd + d, so no instance of 139 suffices and the
+          sigma_3 induction (160) does not supply it: the pair has to be computed, not bounded.  The route that worked at m = 3 applies:
+          (158) gives sigma_5 as a polynomial in P1, P3, P5, P7, hence ord sigma_5 = mult of one Laurent polynomial in g(x^k), ghat(x^k),
+          k <= 7; its top-split count in t = x^d is the next step and is not done.
+ (162) [P given o026qn claims 51-52] g_1 (task 3).  By claim 123, ord g_1 = Delta_3 - Delta_1 = ord tau_3 - ord sigma_3 =
+          mult Mtau - mult M3 - 1.  By (160), ord sigma_3 = min_nu ord S_1(nu) <= min_nu (ord s_nu + 4 d_nu) - 1 over the odd spine.  The
+          twins' spine expansion tau_3 = P5 = sum_nu [s_nu eta_nu^4 + s_nu^4 eta_nu + Q5(E_nu - c_nu)] with the last two terms deeper gives
+          ord tau_3 >= min_nu (ord s_nu + 4 d_nu).  So g_1 >= 1: the first Stieltjes coefficient is positive for every odd class set.  What
+          remains for g_1 is only that depth bound for s^4 eta and Q5 in o026qn claim 52; in closed form it is mult Mtau >= mult M3 + 2.
+          Checked on 150 sets: g_1 = 1 (14), 2 (125), 4 (6), 5 (5), and ord tau_3 >= the spine minimum on all.  Left for claim 123:
+          g_2 (sigma_5 against tau_3, (161)) and the tau-side increments beyond m = 3; o026qr claim 12 remains [C].  The prize is not proved.
+Runtime: about 2.7 minutes (162 s measured).  The prize is not proved.
 """
 import collections
 import itertools
@@ -3828,6 +3888,254 @@ def zchord_claims(t0):
           f"at trop + 2d - 1 ({dict(done)}); cross factor identities m = 3, 5 ({dict(ident)}), m = 5 excess cases by (N, |A|, d) "
           f"{dict(sorted(defect_gap.items()))}, defect > 3d below trop where nonzero [{time.time() - t0:.0f} s]")
 
+# ---- claims (158)-(162): sigma_3 and tau_3 as root multiplicities; the m = 3 law at every node; m = 5; g_1 ----
+def fold_engine_claims(t0):
+    rnd = random.Random(158)
+    SH = 3000                                         # Laurent polynomials over F2 as ints, bit i = x^(i - SH)
+
+    def mono(e):
+        return 1 << (e + SH)
+
+    def lm(a, b):
+        r = 0
+        while a:
+            lo = a & -a
+            r ^= b << (lo.bit_length() - 1)
+            a ^= lo
+        return r >> SH
+
+    def gp(J, k=1):
+        s = 0
+        for j in J:
+            s ^= mono(k * j)
+        return s
+
+    one, xx = mono(0), mono(1)
+    eps = xx ^ one
+    mult = poly_mult_at_one                           # the shift x^SH does not move the multiplicity at x = 1
+
+    def M3(J):                                        # ord sigma_3 = mult M3 - 1
+        g, gh = gp(J), gp(J, -1)
+        return lm(xx, gp(J, 3) ^ lm(g, lm(g, g))) ^ gh ^ lm(g, lm(gh, gh))
+
+    def Mtau(J):                                      # ord tau_3 (centred) = mult Mtau - 2
+        g, gh = gp(J), gp(J, -1)
+        g2, gh2 = lm(g, g), lm(gh, gh)
+        return lm(mono(2), gp(J, 5) ^ lm(lm(g2, g2), g)) ^ gp(J, -3) ^ lm(g, lm(gh2, gh2))
+
+    def C02(K0, K1, k=1):                             # the m = 3, j = 1 inner sum: ord S_1 = mult(eps C0 + C2) - 1
+        g0, g1 = gp([j // k for j in K0]), gp([j // k for j in K1])
+        h0 = g0 ^ gp([j // k for j in K0], -1)
+        h1 = g1 ^ gp([j // k for j in K1], -1)
+        g13, g1h = gp([j // k for j in K1], 3), gp([j // k for j in K1], -1)
+        C0 = lm(lm(g0, g0), g1) ^ lm(g0, lm(g1, g1)) ^ g13 ^ lm(g1, lm(g1, g1))
+        C2 = lm(g1, lm(h0, h0)) ^ lm(g0, lm(h1, h1)) ^ g13 ^ g1h ^ lm(g1, lm(h1, h1))
+        return C0, C2
+
+    def halves(J):
+        bit = 0
+        while len({(j >> bit) & 1 for j in J}) == 1:
+            bit += 1
+        A = [j for j in J if not (j >> bit) & 1]
+        B = [j for j in J if (j >> bit) & 1]
+        return 1 << bit, A, B
+
+    def psum(ys, k):
+        s = 0
+        for v in ys:
+            s ^= upow(v, k)
+        return s
+
+    def sigma_direct(ys, m):
+        s = 0
+        for B in itertools.combinations(ys, m):
+            s ^= uV(list(B))
+        return s
+
+    # (158) sigma_3 = P3 + P1^3, sigma_5 = P5^2 + P3 P7 + P1 P3^3 + P1^2 P3 P5 + P1^3 P7 + P1^5 P5 + P1^7 P3 + P1^10 (n odd), both 0 (n even);
+    #       ord sigma_3 = mult M3 - 1 and ord tau_3 = mult Mtau - 2 (centred points)
+    for n in (4, 5, 6, 7, 8, 9):
+        ys = [ubox(1 + 4 * j) for j in rnd.sample(range(24), n)]
+        P = {k: psum(ys, k) for k in (1, 3, 5, 7)}
+        s3, s5 = sigma_direct(ys, 3), sigma_direct(ys, 5)
+        if n % 2 == 0:
+            assert s3 == 0 and s5 == 0
+        else:
+            p1 = P[1]
+            assert s3 == P[3] ^ upow(p1, 3)
+            f5 = (umul(P[5], P[5]) ^ umul(P[3], P[7]) ^ umul(p1, upow(P[3], 3)) ^ umul(umul(upow(p1, 2), P[3]), P[5])
+                  ^ umul(upow(p1, 3), P[7]) ^ umul(upow(p1, 5), P[5]) ^ umul(upow(p1, 7), P[3]) ^ upow(p1, 10))
+            assert s5 == f5
+    closed = 0
+    for _ in range(60):
+        J = rnd.sample(range(rnd.choice([16, 32, 64])), rnd.choice([3, 5, 7, 9]))
+        ys = [ubox(1 + 4 * j) for j in J]
+        c = 0
+        for v in ys:
+            c ^= v
+        ws = [v ^ c for v in ys]
+        t3 = 0
+        for B in itertools.combinations(ws, 3):
+            t3 ^= umul(uV(list(B)), uesym(list(B))[2])
+        assert uord(sigma_direct(ys, 3)) == mult(M3(J)) - 1 and uord(t3) == mult(Mtau(J)) - 2
+        closed += 1
+    # (159) the inner sum S_1 = sum_(a in K0, b<c in K1) V(a, b, c) in closed form, the shift identity, and the t = x^d count
+    s1chk = shiftchk = 0
+    for _ in range(40):
+        J = rnd.sample(range(rnd.choice([16, 32, 64])), rnd.choice([5, 7, 9]))
+        d, A, B = halves(J)
+        K0, K1 = (A, B) if len(A) % 2 else (B, A)
+        y = {j: ubox(1 + 4 * j) for j in J}
+        S1 = 0
+        for a in K0:
+            for b, c in itertools.combinations(K1, 2):
+                S1 ^= uV([y[a], y[b], y[c]])
+        C0, C2 = C02(K0, K1)
+        assert uord(S1) == mult(lm(eps, C0) ^ C2) - 1
+        s1chk += 1
+    for _ in range(30):
+        d = 1 << rnd.choice([1, 2, 3])
+        r = rnd.randrange(1, d)
+        J0 = [d * m for m in rnd.sample(range(24), rnd.choice([5, 7, 9]))]
+        _, A, B = halves(J0)
+        K0, K1 = (A, B) if len(A) % 2 else (B, A)
+        C0r, C2r = C02([j + r for j in K0], [j + r for j in K1])
+        C00, C20 = C02(K0, K1)
+        assert lm(mono(r), lm(eps, C0r) ^ C2r) == C20 ^ lm(mono(4 * r + 1) ^ one, C00)
+        shiftchk += 1
+    law = collections.Counter()
+    for _ in range(400):
+        d0 = 1 << rnd.choice([0, 1, 2])
+        r0 = rnd.randrange(d0)
+        J = [r0 + d0 * m for m in rnd.sample(range(rnd.choice([16, 32])), rnd.choice([5, 7, 9, 11]))]
+        d, A, B = halves(J)
+        r = J[0] % d
+        K0, K1 = (A, B) if len(A) % 2 else (B, A)
+        if len(K1) < 2:
+            continue
+        T = mult(gp(K1)) + 2 * d
+        beta = mult(gp(K1)) // (2 * d)                 # g1 = x^r t B(t^2), t = x^d: mult_x = 2 d beta
+        if r == 0:
+            C0t, C2t = C02(K0, K1, d)
+            m0, m2 = mult(C0t), mult(C2t)
+            assert m2 == 2 * beta + 4
+            assert m0 == 2 * beta + 2 if (beta % 2 == 0 or beta == 1) else m0 >= 2 * beta + 4
+        C0, C2 = C02(K0, K1)
+        oS = mult(lm(eps, C0) ^ C2) - 1
+        crit = beta % 2 == 1 and beta >= 3
+        if crit:                                       # beta odd >= 3: K1's top chord is 2d and it is even|even fold-critical there
+            assert halves(K1)[0] == 2 * d and len(halves(K1)[1]) % 2 == 0
+        assert oS - T == (2 * d - 1 if crit else 0)
+        law[(d, crit, r > 0)] += 1
+    # [T] the bound Q' >= P1' + 6d of claim 156's caveat fails when both halves of K1 are fold-critical at 4d; the excess is still 2d - 1
+    caveat = 0
+    tries = 0
+    while caveat < 3 and tries < 20000:
+        tries += 1
+        J = rnd.sample(range(64), 9)
+        d, A, B = halves(J)
+        K0, K1 = (A, B) if len(A) % 2 else (B, A)
+        if len(K1) != 8:
+            continue
+        beta = mult(gp(K1)) // (2 * d)
+        if not (beta % 2 == 1 and beta >= 3):
+            continue
+        _, K1a, K1b = halves(K1)
+        if len(K1a) != 4:
+            continue
+        dl, Ka, Kb = halves(K1a)
+        if dl != 4 * d or len(Ka) % 2 or mult(gp(K1a)) <= min(mult(gp(Ka)), mult(gp(Kb))):
+            continue
+        q, p1 = cluster_Q([ubox(1 + 4 * j) for j in K1a])
+        C0, C2 = C02(K0, K1)
+        assert uord(q) - uord(p1) == 4 * d and mult(lm(eps, C0) ^ C2) - 1 - (mult(gp(K1)) + 2 * d) == 2 * d - 1
+        caveat += 1
+    assert caveat == 3
+    # (160) sigma_3 at every node of an odd cluster: sigma_3(K) = sigma_3(K0) + S_1, no cancellation, ord = 0 or -1 mod 2 delta_K, excess 0 or 2d - 1
+    for _ in range(4):
+        J = rnd.sample(range(32), rnd.choice([5, 7]))
+        y = {j: ubox(1 + 4 * j) for j in J}
+        d, A, B = halves(J)
+        K0, K1 = (A, B) if len(A) % 2 else (B, A)
+        S1 = S2 = 0
+        for a in K0:
+            for b, c in itertools.combinations(K1, 2):
+                S1 ^= uV([y[a], y[b], y[c]])
+        for a, a2 in itertools.combinations(K0, 2):
+            for b in K1:
+                S2 ^= uV([y[a], y[a2], y[b]])
+        assert S2 == 0 and sigma_direct([y[j] for j in K1], 3) == 0
+        assert sigma_direct([y[j] for j in J], 3) == sigma_direct([y[j] for j in K0], 3) ^ S1
+    nodes = collections.Counter()
+    g1tab = collections.Counter()
+    for _ in range(150):
+        J = rnd.sample(range(rnd.choice([32, 64])), rnd.choice([5, 7, 9, 11, 13]))
+        K = J
+        spine_lead = None
+        while len(K) >= 3:
+            d, A, B = halves(K)
+            K0, K1 = (A, B) if len(A) % 2 else (B, A)
+            oK = mult(M3(K)) - 1
+            o0 = mult(M3(K0)) - 1 if len(K0) >= 3 and M3(K0) else None
+            C0, C2 = C02(K0, K1)
+            oS = mult(lm(eps, C0) ^ C2) - 1
+            T = mult(gp(K1)) + 2 * d
+            assert o0 != oS and oK == (oS if o0 is None else min(o0, oS))
+            assert oK % (2 * d) in (0, 2 * d - 1)
+            trop = T if o0 is None else min(o0, T)
+            exc = oK - trop
+            assert exc in (0, 2 * d - 1) and (exc == 0 or (o0 is None or o0 > T))
+            nodes[exc and 1] += 1
+            lead = mult(gp(K1)) + 4 * d                  # the tau spine lead s eta^4 at this node
+            spine_lead = lead if spine_lead is None else min(spine_lead, lead)
+            K = K0
+        # (162) g_1 = ord tau_3 - ord sigma_3 = mult Mtau - mult M3 - 1 >= 1
+        s3, t3 = mult(M3(J)) - 1, mult(Mtau(J)) - 2
+        assert s3 <= spine_lead - 1 and t3 >= spine_lead and t3 - s3 >= 1
+        g1tab[t3 - s3] += 1
+    # (161) [T] m = 5, j = 1: the fold-critical half is odd|odd at 2d (beta = 1); W gaps (2d, 2d, 4d, >= 8d); the odd pair eta^3 W1 + eta W3 ties
+    m5 = collections.Counter()
+    tries = 0
+    while sum(m5.values()) < 8 and tries < 20000:
+        tries += 1
+        sh = rnd.choice([0, 1])
+        J = [j << sh for j in rnd.sample(range(16), 7)]
+        d, A, B = halves(J)
+        K0, K1 = (A, B) if len(A) % 2 else (B, A)
+        if len(K1) < 4:
+            continue
+        y = {j: ubox(1 + 4 * j) for j in J}
+        w0 = 0
+        for a in K0:
+            w0 ^= y[a]
+        c2 = y[K1[0]]
+        eta = w0 ^ c2
+        xr = {j: y[j] ^ c2 for j in K1}
+        W = [0] * 5
+        for Bq in itertools.combinations(K1, 4):
+            vb = uV([xr[j] for j in Bq])
+            e = uesym([xr[j] for j in Bq])
+            for i in range(5):
+                W[i] ^= umul(vb, e[i])
+        if W[0] == 0 or W[2] == 0 or uord(W[2]) - uord(W[0]) != 2 * d:
+            continue
+        S = 0
+        for k in range(5):
+            S ^= umul(upow(eta, k), W[4 - k])
+        trop = 4 * d + uord(W[0])
+        odd = umul(upow(eta, 3), W[1]) ^ umul(eta, W[3])
+        lead = umul(upow(eta, 4), W[0]) ^ umul(upow(eta, 2), W[2])
+        assert mult(gp(K1)) // d == 2 and len(halves(K1)[1]) % 2 == 1 and halves(K1)[0] == 2 * d     # beta = 1: odd|odd at 2d
+        assert [uord(W[k]) - uord(W[0]) for k in (1, 2, 3)] == [2 * d, 2 * d, 4 * d] and (W[4] == 0 or uord(W[4]) - uord(W[0]) >= 8 * d)
+        assert uord(umul(upow(eta, 3), W[1])) == trop + d == uord(umul(eta, W[3])) and uord(odd) >= trop + 2 * d
+        assert uord(S) == uord(lead) == trop + 2 * d - 1
+        m5[d] += 1
+    assert set(m5) == {1, 2}
+    print(f"(158)-(162) sigma_3 = P3 + P1^3, sigma_5 by Hankel, both 0 on even sets; sigma_3, tau_3 as multiplicities ({closed} sets); S_1 closed form "
+          f"({s1chk}), shift identity ({shiftchk}); S_1 excess law {dict(sorted(law.items()))}; caveat counterexamples {caveat}; sigma_3 at every "
+          f"spine node (excess 0 / 2d - 1: {dict(nodes)}); g_1 {dict(sorted(g1tab.items()))}; m = 5 critical {dict(m5)} [{time.time() - t0:.0f} s]")
+
+
 if __name__ == "__main__":
     t0 = time.time()
 
@@ -3948,4 +4256,5 @@ if __name__ == "__main__":
     tie_anatomy_claims(t0)
     zfold_claims(t0)
     zchord_claims(t0)
+    fold_engine_claims(t0)
     print("all claims pass.  The prize is not proved.")

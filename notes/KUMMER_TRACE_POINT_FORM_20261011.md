@@ -4674,6 +4674,40 @@ claim 27).
 - *Open.* The staircase–committee identity for all `k`, the `τ` analogue (`H^{(1)}` as Hurwitz-type minors), the Stieltjes increments through
   `ρ`, and the shallow-lead gap of (52b). The prize is not proved.
 
+**`σ₃`'s top-split law is proved at every node; the first Stieltjes coefficient `g₁ ≥ 1` `[P]` (given o026qn 51–52) / `[T]` / `[X]`** (harness `experiments/o026qp_no_carry.py`, claims 158–162).
+- *Engine.* By claim 154, `σ_m(y) = σ_m(v)²` at the half-fold points `v_j = x^j + D_jε^{−1/2}`. Taking the integer-`ε` part of the power sums
+  turns each order into the multiplicity at `x = 1` of one Laurent polynomial in `g = Σ_K x^j` and `ĝ(x) = g(1/x)`.
+- `[P]` (158) *Closed forms.* For `n` odd, `σ₃ = P₃ + P₁³` and (Cauchy–Binet)
+  `σ₅ = P₅² + P₃P₇ + P₁P₃³ + P₁²P₃P₅ + P₁³P₇ + P₁⁵P₅ + P₁⁷P₃ + P₁¹⁰`; both vanish for `n` even.
+  **`ord σ₃ = mult M₃ − 1`** with `M₃ = x(g(x³) + g³) + ĝ(1 + gĝ)`, and **`ord τ₃ = mult M_τ − 2`** (centred) with
+  `M_τ = x²(g(x⁵) + g⁵) + ĝ(x³) + gĝ⁴`. Brute-force checked on 60 sets.
+- `[P]` (159) **The `m = 3`, `j = 1` inner sum for every split and every `r`.** `ord S₁ = mult(εC₀ + C₂) − 1`, with
+  `C₀ = g₀²g₁ + g₀g₁² + g₁(x³) + g₁³` and `C₂ = g₁H₀² + g₀H₁² + g₁(x³) + ĝ₁ + g₁H₁²`.
+  - Shift identity: `x^r M(r) = C₂ + (x^{4r+1} + 1)C₀`, and `x^{4r+1} + 1` is `ε` times a unit, so `r` changes nothing (a cleaner form of
+    claim 151).
+  - At `r = 0` put `t = x^d`, `s = t²`, `g₀ = A(s)`, `g₁ = tB(s)`, `β = mult_s B`. With claim 135's parity split and `z = s + 1`, by hand:
+    `mult_t C₂ = 2β + 4` always (the `z²` coefficient is `C(β,2) + C(β+2,2) = 2β + 1 ≡ 1`), and `mult_t C₀ = 2β + 2` when `β` is even or
+    `β = 1`, `≥ 2β + 4` when `β` is odd `≥ 3`.
+  - **So the excess is `0`, or exactly `2d − 1` precisely when `K₁` is even|even and fold-critical at chord `2d` (`β` odd `≥ 3`).** No
+    hypothesis on `K₁`'s subtree is needed.
+  - `[X]` The caveat bound `Q′ ≥ P₁′ + 6d` of claim 156 is false: when both halves of `K₁` are fold-critical at `4d`, `Q(K₁′) = P₁′ + 4d`
+    exactly, yet the excess is still `2d − 1` (3 cases here, 13 of 13 in scratch). It is not needed.
+- `[P]` (160) **`σ₃` at every node.** At the top node `σ₃(K) = σ₃(K₀) + S₁` exactly (terms with two points in the odd half cancel, and
+  `σ₃` of the even half is 0). Strong induction on depth, with hypothesis `ord σ₃ ≡ 0 or −1 mod 2δ_K`: the odd half has chord `≥ 2d`, so its
+  `σ₃` order is `0` or `−1` mod `4d`; against it, `T ≡ 2d` mod `4d` (`β` even), `T = 4d < 6d` (`β = 1`), and `T + 2d − 1 ≡ 2d − 1` mod `4d`
+  (`β` odd `≥ 3`). So `σ₃(K₀)` and `S₁` never cancel, and `σ₃(K₀)` never falls strictly between `T` and `T + 2d − 1`.
+  - **`σ₃`'s top-split excess is `0` or `2d − 1` at every node**: `2d − 1` exactly when `K₁` is fold-critical at `2d` and `ord σ₃(K₀) > T`;
+    ties are exact. Unrolled, `ord σ₃` is the minimum of `ord S₁` over the odd spine. Checked on 362 spine nodes of 150 sets.
+- `[T]` / `[D]` (161) *`m = 5`.* The fold-critical half is different: `K₁` is odd|odd at `2d` (`β = 1`). The gaps `W_{4,k} − W_{4,0}` are
+  `2d, 2d, 4d, ≥ 8d` for `k = 1..4`. `η³W_{4,1}` and `ηW_{4,3}` both sit at `trop + d`, above the final `trop + 2d − 1` for `d ≥ 2`, and cancel
+  as a pair to `≥ trop + 2d`. A term-by-term argument would need claim 139 with gaps `≥ kd + 2d − 1`; claim 139 gives only `> kd`, and the
+  measured gaps for `k = 1, 3` are `kd + d`. So no instance of 139 suffices; the route is (158)'s closed `σ₅` with the same `t`-count.
+- `[P]` given o026qn claims 51–52 (162) **`g₁ ≥ 1`.** `ord g₁ = ord τ₃ − ord σ₃ = mult M_τ − mult M₃ − 1`. By (160),
+  `ord σ₃ ≤ min_ν(ord s_ν + 4d_ν) − 1` over the spine, and twins' spine expansion of `τ₃ = P₅` gives `ord τ₃ ≥` the same minimum. What remains
+  for `g₁` is only the depth bound on `s⁴η` and `Q₅` in o026qn 52 (its `[T]` shallow-lead line); in closed form, `mult M_τ ≥ mult M₃ + 2`.
+  Measured on 150 sets: `g₁ = 1` (14), `2` (125), `4` (6), `5` (5).
+  - *Open for claim 123:* `g₂` (`σ₅` against `τ₃`) and the `τ` side beyond `m = 3`. o026qr claim 12 remains `[C]`. The prize is not proved.
+
 **The resonance route: the frequency-pulling series `[P]` / `[T]` / `[D]` / `[C]`** (harness `experiments/o026qo_lift_depth.py`, claim 17).
 *Dictionary.* `P(u) = Σ_{j≤8} h_j u^j` is the response function, `u₀ = w₀ − 1` the commensurate driving frequency, `r₁` the natural frequency,
 and `excess = v(u₀ − r₁) − 16` the small divisor. Nothing below uses Liouville, the product formula or norms.
