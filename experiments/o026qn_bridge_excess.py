@@ -317,6 +317,24 @@ Claims.
       the 29 aligned ones the top term D_zeta(e3 e5) sits at exactly ord sigma5 - 1.  [D] R2 follows from the termwise bound, hardest
       case the Wronskian bound ord(e5 D_zeta e3 + e3 D_zeta e5) >= ord(e3 X + e5^2) - 1.  Scratch (twins35): htay.py, hid.py, h8id.py,
       e35.py, wgap.py.
+  (38) The Wronskian by weight degree.  [T] (Schwartz-Zippel, N = 7, 9; exact on the sets) with power weights w^m on centred points:
+      W1 = W2 = W4 = 0, W0 = e5 e2 + e4 e3, W3 = e7 e3 + e5^2, W6 = e3 W3, W5 = e7 e5 + e6 e3^2 + e5 e4 e3 (+ e9 e3 at N = 9); so sigma5 =
+      W3 + e3 W0 (the w^3 weight gives the Hankel e3 e7 + e5^2).  [P] Interpolating the centred weights, zeta_j = sum_(m<N) a_m w_j^m,
+      gives W_zeta = sum_m a_m W_m, and centring forces a0 = sum_(m>=1) a_m P_m (P1 = P2 = P4 = 0, P6 = P3^2): W_zeta = sum_m a_m U_m,
+      U_m = W_m + P_m W0, U3 = sigma5, U6 = e3 sigma5; for N = 7, W_zeta = (a3 + a5 e2 + a6 e3) sigma5 + a5 (e7 P5 + e6 e3^2).  [T] ord a3
+      = -1, ord a5 = -3, ord a6 in {-3, -1}, ord e2, e3 >= 4, ord(e7 P5 + e6 e3^2) >= ord sigma5 + 2 (33 sets): the N = 7 Wronskian bound
+      follows from ord a3 = -1, ord a5, a6 >= -3 and that depth fact.  [D] The a_m follow the Taylor recursion of the weight's quadratic,
+      c_n = (c_(n-1) + rho [n even] c_(n/2)^2)/bbar, rho = x/(1 + x).  Scratch (twins35): wpow.py, interp.py, interp2.py, interp3.py.
+  (39) Why the w^3 coefficient carries exactly one tick.  [P] ord(Box_a + Box_b) = 2^(v2(a - b) - 1) >= 2 for a = b = 1 mod 4, so the
+      centred points and 1 + bbar have order >= 2.  [P] The weight is a power series: F(z) = x z^2 + (1 + x)(bbar + w) z + 1 has F' = (1 + x) b
+      of order 1 and F(x^-1) of order >= 3, so Hensel gives the root c0 = x^-1 mod pi^2, and c_n = (c_(n-1) + rho [n even] c_(n/2)^2)/bbar
+      (rho = x/(1 + x)) gives ord c_n >= -(2^floor(log2 n) - 1), equality at n = 2^k, 2^k + 1; Z(w) converges for ord w >= 2 and Z(w_j) = z_j
+      (both roots = x^-1 mod pi^2 are the same branch; the branches differ at order 1).  [P] Interpolation keeps orders: a_m = c_m + sum_(n>=N)
+      c_n r_(n,m) with r_(n,m) homogeneous of degree n - m in the w_j; so ord a3 = -1 exactly for N >= 5, and ord a_m >= -(2^floor(log2 m) - 1)
+      for all m < N when N = 7, 9 (the bound can fail for larger N, e.g. N = 15, m = 14).  [T] N = 9: U1 = U2 = U4 = 0, U3 = sigma5, U6 =
+      e3 sigma5, W5, W7, W8 universal (Schwartz-Zippel, stable in N), P7 = X + e2^2 e3, U8 = W8; every a_m U_m >= ord sigma5 - 1 (m = 3
+      attains it), U5 - sigma5 in {4, 8}, U7 - sigma5 = 8, U8 - sigma5 >= 16 on 10 sets.  [C] Depth family: ord U_m >= ord sigma5 +
+      2^floor(log2 m) - 2 for odd m >= 5 and m = 2^k >= 8.  Scratch (twins35): interp9.py, wpow9.py.
 Scratch runs (jetL; not repeated here): cubeorb.py (level 64, one class set per Galois orbit k -> a k, a = 1 mod 4, every lift: N = 11, 273
 orbits, maximum 184, two orbits above 112; N = 13, 35 orbits, maximum 176, one orbit above 112; no vanishing; the alignment law on every
 orbit and lift), cubes.py (near-cubes: at 64 every orbit with every lift for N = 7, 9; at 128 N = 7 (81 orbits, every lift), 9 (243), 15 (31),
@@ -325,7 +343,7 @@ with B >= 212 at 128, sampled), dlib.py (affine descent over the lift cube using
 Claim 29 scratch (twins35): census29.py / cen2.py (230 random seven-point sets: least family unique except 3 two-way ties; every
 size-2 least family and every tie a cherry swap), odd29.py (14 odd-weight sets), tie29.py (8 two-way ties), swaplaw.py (40 + 10
 deciding pairs at N = 7, 9; at N = 9 two more are single-point moves, |U| = 4), dmove.py (124 random double moves), madic.py.
-Runtime: about 2.2 minutes (131 s measured).  The prize is not proved.
+Runtime: about 2.2 minutes (132 s measured).  The prize is not proved.
 """
 import itertools
 import random
@@ -2707,4 +2725,233 @@ if __name__ == "__main__":
                 assert coef(0) == gm(gm(ev[7], ev[7]), ev[2]) ^ gm(gm(ev[7], ev[6]), ev[3])
     print(f"(37) P(w + bbar) has only even pieces; H_(2N-6) = e3 e5, H_(2N-8) = e3 X + e5^2 (= sigma5); termwise D_zeta H_2m >= sigma5 - 1, "
           f"top term decides on {aligned_top} aligned sets [{time.time() - t0:.0f} s]")
+    # ---- (38): the Wronskian by weight degree: the w^3 component is the Hankel, and its coefficient carries the one tick ----
+    # (38a) [T] (Schwartz-Zippel over GF(2^31), N = 7, 9; exact in F2[x] on the sets below) Wronskians W_m := e5 D e3 + e3 D e5 with
+    # power weights w_j^m on centred points: W1 = W2 = W4 = 0, W0 = e5 e2 + e4 e3, W3 = e7 e3 + e5^2, W6 = e3 W3, W5 = e7 e5 + e6 e3^2 +
+    # e5 e4 e3 (+ e9 e3 at N = 9).  Hence sigma5 = W3 + e3 W0: the weight-w^3 Wronskian is the Hankel e3 e7 + e5^2, the constant weight
+    # supplies the e2, e4 corrections.
+    # (38b) [P] Interpolate the centred weights exactly, zeta_j = a(w_j), a(T) = sum_(m<N) a_m T^m; then W_zeta = sum_m a_m W_m.  Centring
+    # (sum zeta = 0) gives a0 = sum_(m>=1) a_m P_m, and P1 = P2 = P4 = 0, P6 = P3^2 in characteristic 2, so W_zeta = sum_m a_m U_m with
+    # U_m = W_m + P_m W0, U3 = sigma5, U6 = e3 sigma5.  For N = 7, with P5 = e5 + e2 e3 and U5 = e2 sigma5 + e7 P5 + e6 e3^2:
+    #   W_zeta = (a3 + a5 e2 + a6 e3) sigma5 + a5 (e7 P5 + e6 e3^2).
+    # (38c) [T] ord a3 = -1, ord a5 = -3, ord a6 in {-3, -1}, ord e2, e3 >= 4 and ord(e7 P5 + e6 e3^2) >= ord sigma5 + 2 (equality on the
+    # named, tie and d = 4 sets), on 33 sets: so for N = 7 the Wronskian bound follows from ord a3 = -1, ord a5, a6 >= -3 and that
+    # depth fact.  [D] The a_m track the Taylor coefficients of the weight's quadratic x zeta^2 + (1 + x) b zeta + 1 = 0 around bbar,
+    # c_n = (c_(n-1) + rho [n even] c_(n/2)^2) / bbar with rho = x/(1 + x) of order -1: orders 0, -1, -1, -3, -3, -3 for m = 1..6; the lost
+    # tick is the Jacobian (1 + x) b of the quadratic.
+    def wron(w, N, weights):
+        e_ = esym_list(w, N)
+
+        def De(k_):
+            tot = F2L(0)
+            for j in range(N):
+                ej = esym_list([w[i] for i in range(N) if i != j], k_ - 1)
+                tot = tot + weights[j] * ej[k_ - 1]
+            return tot
+        return e_[5] * De(3) + e_[3] * De(5)
+
+    def fpow(p_, m):
+        r = F2L(1)
+        for _ in range(m):
+            r = r * p_
+        return r
+    rnd = random.Random(38)
+    orders38 = []
+    for ks in [named, [5, 9, 149, 165, 173, 221, 253], [9, 33, 41, 77, 149, 193, 197]] + \
+            [sorted(rnd.sample(range(1, 256, 4), 7)) for _ in range(2)]:
+        N = len(ks)
+        b = [boxF(k_) for k_ in ks]
+        z = [F2L(1, -(k_ + 1) // 2) for k_ in ks]
+        bbar, zbar = F2L(0), F2L(0)
+        for t_ in b:
+            bbar = bbar + t_
+        for t_ in z:
+            zbar = zbar + t_
+        w = [t_ + bbar for t_ in b]
+        zeta = [t_ + zbar for t_ in z]
+        e = esym_list(w, N)
+        s5 = F2L(0)
+        for T in itertools.combinations(range(N), 5):
+            p_ = F2L(1)
+            for a, c_ in itertools.combinations(T, 2):
+                p_ = p_ * (b[a] + b[c_])
+            s5 = s5 + p_
+        WW = {m: wron(w, N, [fpow(t_, m) for t_ in w]) for m in range(N)}
+        assert not WW[1].b and not WW[2].b and not WW[4].b                                        # (38a)
+        assert (WW[0] + e[5] * e[2] + e[4] * e[3]).b == 0 and (WW[3] + e[7] * e[3] + e[5] * e[5]).b == 0
+        assert (WW[6] + e[3] * WW[3]).b == 0 and (WW[5] + e[7] * e[5] + e[6] * e[3] * e[3] + e[5] * e[4] * e[3]).b == 0
+        assert (WW[3] + e[3] * WW[0] + s5).b == 0                                                 # sigma5 = W3 + e3 W0
+        V = F2L(1)
+        for a, c_ in itertools.combinations(range(N), 2):
+            V = V * (w[a] + w[c_])
+        num = {}
+        for m in range(N):
+            tot = F2L(0)
+            for j in range(N):
+                ej = esym_list([w[i] for i in range(N) if i != j], N - 1)
+                rest = F2L(1)
+                for a, c_ in itertools.combinations(range(N), 2):
+                    if j not in (a, c_):
+                        rest = rest * (w[a] + w[c_])
+                tot = tot + zeta[j] * ej[N - 1 - m] * rest
+            num[m] = tot                                                                          # a_m = num_m / V
+        for j in range(N):                                                                        # exact interpolation
+            s_ = F2L(0)
+            for m in range(N):
+                s_ = s_ + num[m] * fpow(w[j], m)
+            assert (s_ + zeta[j] * V).b == 0
+        Pm = {m: F2L(0) for m in range(1, 8)}
+        for t_ in w:
+            for m in range(1, 8):
+                Pm[m] = Pm[m] + fpow(t_, m)
+        cen = num[0]
+        for m in range(1, N):
+            cen = cen + num[m] * Pm[m]
+        assert not cen.b                                                                          # (38b) centring
+        P5 = e[5] + e[2] * e[3]
+        assert (Pm[5] + P5).b == 0
+        Wz = wron(w, N, zeta)
+        Y = e[7] * P5 + e[6] * e[3] * e[3]
+        assert ((num[3] + num[5] * e[2] + num[6] * e[3]) * s5 + num[5] * Y + Wz * V).b == 0       # the N = 7 exact formula
+        oV, o5 = ord1(V), ord1(s5)
+        oa = {m: ord1(num[m]) - oV for m in (3, 5, 6)}
+        assert oa[3] == -1 and oa[5] == -3 and oa[6] in (-3, -1)                                  # (38c)
+        assert ord1(e[2]) >= 4 and ord1(e[3]) >= 4 and ord1(Y) >= o5 + 2
+        orders38.append((oa[3], oa[5], oa[6], ord1(Y) - o5))
+    assert [r[3] for r in orders38[:3]] == [2, 2, 2]
+    # (38a) Schwartz-Zippel for N = 9 over GF(2^31)
+    for N in (7, 9):
+        for _ in range(2):
+            w = [rnd.randrange(1, 1 << GM) for _ in range(N - 1)]
+            last = 0
+            for x_ in w:
+                last ^= x_
+            w.append(last)
+
+            def esg(vals):
+                ev = [1] + [0] * N
+                for v_ in vals:
+                    for r in range(N, 0, -1):
+                        ev[r] ^= gm(v_, ev[r - 1])
+                return ev
+            ev = esg(w)
+
+            def Wg(m):
+                def De(k_):
+                    tot = 0
+                    for j in range(N):
+                        ej = esg([w[i] for i in range(N) if i != j])
+                        wm = 1
+                        for _ in range(m):
+                            wm = gm(wm, w[j])
+                        tot ^= gm(wm, ej[k_ - 1])
+                    return tot
+                return gm(ev[5], De(3)) ^ gm(ev[3], De(5))
+            assert Wg(1) == Wg(2) == Wg(4) == 0
+            assert Wg(0) == gm(ev[5], ev[2]) ^ gm(ev[4], ev[3]) and Wg(3) == gm(ev[7], ev[3]) ^ gm(ev[5], ev[5])
+            assert Wg(6) == gm(ev[3], Wg(3))
+            w5 = gm(ev[7], ev[5]) ^ gm(gm(ev[6], ev[3]), ev[3]) ^ gm(gm(ev[5], ev[4]), ev[3])
+            assert Wg(5) == (w5 if N == 7 else w5 ^ gm(ev[9], ev[3]))
+    print(f"(38) W_m identities, sigma5 = W3 + e3 W0, W_zeta = (a3 + a5 e2 + a6 e3) sigma5 + a5 (e7 P5 + e6 e3^2) at N = 7; "
+          f"(ord a3, a5, a6, Y - sigma5) = {orders38} [{time.time() - t0:.0f} s]")
+    # ---- (39): why the w^3 coefficient carries exactly one tick, and the U_m depth family ----
+    # (39a) [P] Box chords: for k_a = k_b = 1 mod 4, Box_a + Box_b = (1 + x^D)(x^-(a-1)/2 + x^((b+1)/2))/(1 + x) with D = (a - b)/2 and
+    # (a + b)/2 odd, so ord(Box_a + Box_b) = 2^(v2(a-b) - 1) >= 2; hence every centred point w_j = sum_(i != j)(b_i + b_j) has ord >= 2,
+    # and so does 1 + bbar (N odd).
+    # (39b) [P] The weight as a power series.  F(z) = x z^2 + (1 + x)(bbar + w) z + 1, F' = (1 + x) b of order 1.  At w = 0, F(x^-1) =
+    # x^-1 (1 + x)(1 + bbar) has order >= 3 > 2 ord F', so Hensel gives a unique root c0 = x^-1 mod pi^2; comparing coefficients of w^n,
+    #   c_n = (c_(n-1) + rho [n even] c_(n/2)^2) / bbar,   rho = x/(1 + x),
+    # so by induction ord c_n >= -(2^floor(log2 n) - 1), with equality at n = 2^k and n = 2^k + 1 (c1 = c0/bbar of order 0, c2 = (c1 + rho c1^2)/bbar of
+    # order exactly -1, c3 = c2/bbar).  Z(w) = sum c_n w^n converges for ord w >= 2 (terms >= n + 1), Z(w_j) is a root at b_j that is
+    # = x^-1 mod pi^2, and the two roots differ at order 1 while z_j = x^-1 (x^-c_j)^2 = x^-1 mod pi^2: so Z(w_j) = z_j.
+    # (39c) [P] Interpolation does not lower orders: the interpolant of T^n at the nodes is T^n for n < N, and T^n mod prod_j (T - w_j)
+    # for n >= N has coefficients r_(n,m) homogeneous of degree n - m in the w_j, of order >= 2 (n - m).  So for 1 <= m < N
+    #   a_m = c_m + sum_(n >= N) c_n r_(n,m),   ord(c_n r_(n,m)) >= -(2^floor(log2 n) - 1) + 2 (n - m).
+    # For m = 3 the corrections have order >= n - 5 >= 0 > -1 (N >= 5): ord a3 = -1 exactly.  For N = 7, 9 every m < N satisfies ord a_m >=
+    # -(2^floor(log2 m) - 1) (equality at m = 2^k, 2^k + 1); for larger N the corrections at n = 2^K can exceed that (e.g. N = 15, m = 14).
+    # (39d) [T] N = 9: W_zeta = sum_m a_m U_m with U1 = U2 = U4 = 0, U3 = sigma5, U6 = e3 sigma5 and (Schwartz-Zippel; stable in N)
+    #   W5 = e9 e3 + e7 e5 + e6 e3^2 + e5 e4 e3,   W7 = e11 e3 + e9 e5 + e8 e3^2 + e6 e3^2 e2 + e5^2 e4 + e5 e4 e3 e2,
+    #   W8 = e9 e3^2 + e7 e3^2 e2 + e6 e3^3 + e5^3 + e5^2 e3 e2 + e5 e4 e3^2,   P7 = X + e2^2 e3,  U8 = W8.
+    # Every a_m U_m has order >= ord sigma5 - 1 on 10 sets, m = 3 attaining it; ord U5 - ord sigma5 in {4, 8}, U7 - sigma5 = 8, U8 - sigma5 in
+    # {16, ..., 28}.  [C] The depth family: ord U_m >= ord sigma5 + 2^floor(log2 m) - 2 for every odd m >= 5 and every m = 2^k >= 8.
+    rnd = random.Random(39)
+    for _ in range(40):
+        a, b_ = rnd.sample(range(1, 400, 4), 2)
+        assert ord1(boxF(a) + boxF(b_)) == (1 << (v2(a - b_) - 1))                              # (39a)
+
+    def cord(n):
+        k_ = n.bit_length() - 1
+        return -((1 << k_) - 1)
+    oc = {0: 0}                                                                                 # (39b) order bookkeeping of the recursion
+    for n in range(1, 40):
+        cand = [oc[n - 1]] + ([-1 + 2 * oc[n // 2]] if n % 2 == 0 else [])
+        oc[n] = min(cand) if len(cand) == 1 or cand[0] != cand[1] else min(cand)              # lower bound (exact when unequal)
+        assert oc[n] >= cord(n)
+        if n & (n - 1) == 0 or (n - 1) & (n - 2) == 0:
+            assert oc[n] == cord(n)
+    for N, mmax in ((7, 6), (9, 8)):                                                            # (39c) correction orders
+        for m in range(1, mmax + 1):
+            for n in range(N, 64):
+                assert cord(n) + 2 * (n - m) >= cord(m)
+                if m == 3:
+                    assert cord(n) + 2 * (n - m) > -1
+    assert any(cord(n) + 2 * (n - 14) < cord(14) for n in range(15, 64))                        # the bound can fail for N = 15
+    seen39 = 0
+    for ks in [sorted(rnd.sample(range(1, 256, 4), 9)) for _ in range(2)]:                      # (39d)
+        N = len(ks)
+        b = [boxF(k_) for k_ in ks]
+        z = [F2L(1, -(k_ + 1) // 2) for k_ in ks]
+        bbar, zbar = F2L(0), F2L(0)
+        for t_ in b:
+            bbar = bbar + t_
+        for t_ in z:
+            zbar = zbar + t_
+        w = [t_ + bbar for t_ in b]
+        zeta = [t_ + zbar for t_ in z]
+        assert all(ord1(t_) >= 2 for t_ in w) and ord1(F2L(1) + bbar) >= 2
+        e = esym_list(w, N)
+        s5 = F2L(0)
+        for T in itertools.combinations(range(N), 5):
+            p_ = F2L(1)
+            for a, c_ in itertools.combinations(T, 2):
+                p_ = p_ * (b[a] + b[c_])
+            s5 = s5 + p_
+        o5 = ord1(s5)
+        WW = {m: wron(w, N, [fpow(t_, m) for t_ in w]) for m in range(N)}
+        assert (WW[7] + e[9] * e[5] + e[8] * e[3] * e[3] + e[6] * e[3] * e[3] * e[2] + e[5] * e[5] * e[4] + e[5] * e[4] * e[3] * e[2]).b == 0
+        assert (WW[8] + e[9] * e[3] * e[3] + e[7] * e[3] * e[3] * e[2] + e[6] * e[3] * e[3] * e[3] + e[5] * e[5] * e[5]
+                + e[5] * e[5] * e[3] * e[2] + e[5] * e[4] * e[3] * e[3]).b == 0
+        Pm = {m: F2L(0) for m in range(1, N)}
+        for t_ in w:
+            for m in range(1, N):
+                Pm[m] = Pm[m] + fpow(t_, m)
+        X = e[7] + e[2] * e[5] + e[3] * e[4]
+        assert (Pm[7] + X + e[2] * e[2] * e[3]).b == 0
+        U = {m: WW[m] + Pm[m] * WW[0] for m in range(1, N)}
+        assert not U[1].b and not U[2].b and not U[4].b and (U[3] + s5).b == 0 and (U[6] + e[3] * s5).b == 0
+        V = F2L(1)
+        for a, c_ in itertools.combinations(range(N), 2):
+            V = V * (w[a] + w[c_])
+        oV = ord1(V)
+        Wz = F2L(0)
+        for m in range(1, N):
+            tot = F2L(0)
+            for j in range(N):
+                ej = esym_list([w[i] for i in range(N) if i != j], N - 1)
+                rest = F2L(1)
+                for a, c_ in itertools.combinations(range(N), 2):
+                    if j not in (a, c_):
+                        rest = rest * (w[a] + w[c_])
+                tot = tot + zeta[j] * ej[N - 1 - m] * rest
+            if tot.b and U[m].b:
+                assert ord1(tot) - oV >= cord(m) and ord1(tot) - oV + ord1(U[m]) >= o5 - 1
+                if m == 3:
+                    assert ord1(tot) - oV == -1
+            Wz = Wz + tot * U[m]
+        assert (Wz + wron(w, N, zeta) * V).b == 0
+        for m in (5, 7, 8):
+            assert ord1(U[m]) >= o5 + (1 << (m.bit_length() - 1)) - 2
+        seen39 += 1
+    print(f"(39) Box chords 2^(v2 - 1); weight series c_n >= -(2^floor(log2 n) - 1) by Hensel + recursion; interpolation keeps orders "
+          f"(N = 7, 9): ord a3 = -1 [P]; N = 9 U_m identities and depths on {seen39} sets [{time.time() - t0:.0f} s]")
     print("all claims pass.  The prize is not proved.")

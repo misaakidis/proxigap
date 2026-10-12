@@ -4013,6 +4013,32 @@ claim 27).
   - R2 at `N = 7` then rests on two order facts: `ord a₃ = −1` (with `ord a₅, ord a₆ ≥ −3`), and `ord(e₇P₅ + e₆e₃²) ≥ ord σ₅ + 2`.
   - The prize is not proved.
 
+**(38)–(39) The Wronskian by weight degree; the one lost tick is the weight's Jacobian `[P]` / `[T]` / `[C]`** (harness `experiments/o026qn_bridge_excess.py`, claims 38–39).
+
+- *Picture.* Interpolate the certificate's weight `ζ` at the centred points. The Wronskian splits by weight degree, and the cubic component
+  produces exactly the committee Hankel `σ₅`. Its coefficient `a₃` has order `−1`, which is the single tick R2 allows. It is the pole of
+  `ρ = x/(1 + x)`, i.e. of the Jacobian `(1 + x)b` of the weight's quadratic. Everything else must sit deeper.
+- `[T]` (38) *Power-weight Wronskians* (Schwartz–Zippel, `N = 7, 9`):
+  - `W₁ = W₂ = W₄ = 0`; `W₀ = e₅e₂ + e₄e₃`; `W₃ = e₇e₃ + e₅²`; `W₆ = e₃W₃`;
+  - `W₅ = e₇e₅ + e₆e₃² + e₅e₄e₃` (`+ e₉e₃` at `N = 9`).
+  - Hence `σ₅ = W₃ + e₃W₀`.
+  - `[P]` Centring forces `a₀ = Σ_{m≥1}a_mP_m`. So `W_ζ = Σ_m a_mU_m` with `U_m = W_m + P_mW₀`, `U₃ = σ₅` and `U₆ = e₃σ₅`.
+  - At `N = 7`, exactly: `W_ζ = (a₃ + a₅e₂ + a₆e₃)σ₅ + a₅(e₇P₅ + e₆e₃²)`.
+- `[P]` (39) **`ord a₃ = −1` exactly, for every `N ≥ 5`.**
+  - *Box chords:* `ord(Box_a + Box_b) = 2^{v₂(a−b)−1} ≥ 2`, so every centred point has order `≥ 2`.
+  - *Hensel:* `F(z) = xz² + (1 + x)(b̄ + w)z + 1` has `ord F′ = 1` and `ord F(x⁻¹) ≥ 3`. So the weight is a single power series
+    `Z(w) = Σc_nw^n`, with `c_n = (c_{n−1} + ρ[n even]c_{n/2}²)/b̄` and `ord c_n ≥ −(2^{⌊log₂n⌋} − 1)`; in particular `ord c₃ = −1`.
+  - *Interpolation keeps orders:* the remainder coefficients of `T^n mod Π(T − w_j)` have order `≥ 2(n − m)`.
+  - Hence `ord a₃ = −1` exactly for every `N ≥ 5`, and `ord a_m ≥ −(2^{⌊log₂m⌋} − 1)` for all `m < N` when `N = 7, 9`. For larger `N` the
+    `n = 2^K` corrections can beat this; the first case is `N = 15`, `m = 14`.
+- `[T]` *`N = 9`.*
+  - `U₁ = U₂ = U₄ = 0`, `U₃ = σ₅`, `U₆ = e₃σ₅`; `W₇` and `W₈` are explicit; `P₇ = X + e₂²e₃`.
+  - Every `a_mU_m` has order `≥ ord σ₅ − 1`, with only `m = 3` attaining it.
+  - Margins above the needed depths: `m = 5` needs `+2` and sits at `+4/+8`; `m = 7` needs `+2`, at `+8`; `m = 8` needs `+6`, at `+16..+28`.
+- `[C]` *The depth family:* `ord U_m ≥ ord σ₅ + 2^{⌊log₂m⌋} − 2` for odd `m ≥ 5` and for `m = 2^k ≥ 8`. With (39) this gives the Wronskian bound.
+  - At `N = 7` the only open member is `ord(e₇P₅ + e₆e₃²) ≥ ord σ₅ + 2`. It is tight: equality holds on the named, tie and `d = 4` sets.
+  - The prize is not proved.
+
 **The resonance route: the frequency-pulling series `[P]` / `[T]` / `[D]` / `[C]`** (harness `experiments/o026qo_lift_depth.py`, claim 17).
 *Dictionary.* `P(u) = Σ_{j≤8} h_j u^j` is the response function, `u₀ = w₀ − 1` the commensurate driving frequency, `r₁` the natural frequency,
 and `excess = v(u₀ − r₁) − 16` the small divisor. Nothing below uses Liouville, the product formula or norms.
