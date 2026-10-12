@@ -267,6 +267,20 @@ Claims added for (C_lin) (Kummer note section 27.9, continued).
           condition with slack ord C_ab - ord sigma5(rest) > 0 over the block inequality.
  (54) [C] Residual: twisting a block does not lower its order, ord C^tau_ab >= ord C_ab (all rest-dominant pairs, and with +1 for the
           deepest cherry, on the census), together with the block-dominant configurations (92/320) and the near-cube margin law (51).
+ (55) [P] Theorem A with ties (the half-turn parity lemma of o026qo (34), for any f in Z[X, 1/X] at turn m): with tau = zeta_2m - 1,
+          tau^m = -2w and v(w - 1) = m/2, each Taylor term c_j tau^j is an odd unit times w^(-h) tau^(N(j)) (h = v2(c_j)): it sits at the
+          virtual index N(j) = m h + j.  Equal virtual indices differ by d m; an odd d cancels a pair by exactly m/2.  So
+          v(f(zeta_2m)) = N_min + o*, o* the least offset <= m/2 with odd count.  For P at turn n/2: (F) holds iff this value equals m2(P);
+          (F') (Newton condition) is the case N_min = m2 with count 1.  Toy check: 2 + pi^n at turn n has v = 3n/2.
+ (56) [T] P has no kink at turn n/2 on the census: its Newton minimum is attained only at m2 on all 320 configurations (next offset >= 10),
+          so the parity lemma is never exercised for P.  It evaluates kinks but does not exclude them: (F') above 3n/4 still needs a lower
+          bound on v2(c_j) for j < m2, the cancellation question for the folded committee sum.
+ (57) [P]/[T] T'.  (Tw) needs only v(T') > 2 v(sigma) - n, and v(T') >= N_min(T') always; under (Tw-formal) (m2(T') >= 2 m2(P)) the Newton
+          deficit m2(T') - N_min(T') matters only if it reaches n.  So (Tw) follows from (Tw-formal) and a deficit < n.  Census (scratch
+          tkink.py): a deficit occurs on 2 of 320 configurations (8 ticks); at both the parity lemma predicts v(T'(zeta_2n)) = N_tie + o*
+          exactly, 108 ticks above the (Tw) threshold.
+ (58) [C] What remains for link (C): (Tw-formal); T''s Newton deficit < n (data <= 8); and (F') above 3n/4, equivalently: no kink of P at
+          turn n/2 whose parity-lemma value differs from m2(P).
 Runtime: about 75 s.  The prize is not proved.
 """
 import collections
@@ -1327,6 +1341,27 @@ def restdom_claims(t0):
           f"[{time.time() - t0:.0f} s]")
 
 
+# ---- claims (55)-(58): ties via the half-turn parity lemma ----
+def parity_claims(t0):
+    C = cyc(64)
+    P_ = C.sub(C.mono(1), C.mono(0))
+    pw = C.mono(0)
+    for _ in range(64):
+        pw = C.mul(pw, P_)
+    f = C.add(C.scal(2, C.mono(0)), pw)  # 2 + pi^n: virtual indices n and n tie with d = 1
+    assert C.val(f) == 64 + 32
+    g = C.add(f, C.mul(pw, C.mul(P_, C.mul(P_, P_))))  # add pi^(n+3): odd count at offset 3 -> v = n + 3
+    assert C.val(g) == 64 + 3
+    for ks in ([1, 5, 17, 21, 25, 33, 37, 49, 53], [65, 5, 73, 13, 17, 85, 25, 37, 113, 117, 57], [1, 5, 9, 77, 17, 21, 25, 33, 37, 105, 109, 49, 57]):
+        ks = sorted(ks, key=lambda k: k % 64)
+        cs = taylor_np(P_np(ks))
+        m2 = len(cs) - 1
+        Ns = [32 * vP(c) + j for j, c in enumerate(cs[:-1]) if vP(c) is not None]
+        assert min(Ns) > m2  # P's Newton minimum at turn n/2 is unique, at m2: no kink
+    print(f"(55)-(58) half-turn parity lemma: 2 + pi^n has v = 3n/2, adding pi^(n+3) gives n + 3; P has no kink at turn n/2 on rows "
+          f"[{time.time() - t0:.0f} s]")
+
+
 if __name__ == "__main__":
     t0 = time.time()
 
@@ -1422,4 +1457,5 @@ if __name__ == "__main__":
     recursion_claims(t0)
     block_claims(t0)
     restdom_claims(t0)
+    parity_claims(t0)
     print("all claims pass.  The prize is not proved.")

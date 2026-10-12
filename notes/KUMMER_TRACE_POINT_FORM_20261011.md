@@ -4403,6 +4403,20 @@ about 40 s).
   cherry on the whole census); the 92 block-dominant configurations; the near-cube margin law. Link (C) also needs (F′) above `3n/4`. The prize is
   not proved.
 
+**Ties at the fold: the half-turn parity lemma for any polynomial `[P]` / `[T]` / `[C]`** (harness `experiments/o026qp_no_carry.py`, claims 55–58).
+- `[P]` *Theorem A with ties* (claim 55; the lemma of o026qo claim 34 for any `f ∈ Z[X, 1/X]` at turn `m`). With `τ = ζ_{2m} − 1`, `τ^m = −2w`, `v(w − 1) = m/2`:
+  each Taylor term `c_jτ^j` is an odd unit times `w^{−h}τ^{N(j)}`, `h = v₂(c_j)`, `N(j) = m·v₂(c_j) + j`; equal virtual indices differ by `d·m` and cancel by
+  exactly `m/2` when `d` is odd, so `v(f(ζ_{2m})) = N_min + o*`, `o*` the least offset `≤ m/2` of odd count. For `P` at turn `n/2`, (F) holds iff this
+  value equals `m₂(P)`; (F′) is the case `N_min = m₂` with count 1. Toy check: `2 + π^n` at turn `n` has `v = 3n/2`; adding `π^{n+3}` gives `n + 3`
+  (exact in `Z[ζ_128]`).
+- `[T]` *`P` has no kink at turn `n/2`* (claim 56): on all 320 census configurations its Newton minimum is attained only at `m₂` (next offset `≥ 10`),
+  so (F′) above `3n/4` still needs a lower bound on `v₂(c_j)` for `j < m₂`, the committee-sum cancellation question.
+- `[P]` / `[T]` *The twist polynomial* (claim 57): (Tw) needs `v(T′) > 2v(σ) − n` and `v(T′) ≥ N_min(T′)`; under (Tw-formal) the Newton deficit
+  `m₂(T′) − N_min(T′)` matters only if it reaches `n`. On the census a deficit occurs on 2 of 320 configurations (8 ticks each), where the lemma
+  predicts `v(T′(ζ_{2n}))` exactly, 108 ticks above the (Tw) threshold (scratch `tkink.py`).
+- `[C]` *What remains for link (C)* (claim 58): (Tw-formal); `T′`'s deficit below `n`; (F′) above `3n/4` (no kink of `P` at turn `n/2` whose lemma value
+  differs from `m₂(P)`). The prize is not proved.
+
 **Status of addendum 4.**
 - *New `[P]`:*
   - The fold in closed form: a point is its parent squared plus `T` times a sine squared. The chord law `y_a + y_b = D_{a−b}·y(parent(a+b))`.
