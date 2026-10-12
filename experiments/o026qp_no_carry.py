@@ -920,7 +920,62 @@ Claims added for (C_lin) (Kummer note section 27.9, continued).
             - the carry law for F_k (k >= 7);
             - the Hankel ties from g_3 on.
           o026qr claim 12 remains [C].  The prize is not proved.
-Runtime: about 2.8 minutes (165 s measured).  The prize is not proved.
+ (168) [X] Audit for o026qn claim 55.
+          - Claim 139 is false.  The cluster {0, 4, 6, 8, 12} (delta = 2, m = 3, reference 0) has 2(ord W_(2) - ord sigma_3) -
+            2 delta = -2, and equality at lambda = (3) and (2, 1).  There sigma_3 itself sits at a fold-critical excess (beta = 3,
+            ord sigma_3 = T + 3), and that is the value 139 compares against.
+          - Dependents: (140) is [X] as a proof (it was [P given 139]).  The remarks on 139 in (141), (153) and (161) are void.  In
+            (157), the [P] part ("the defect lies more than 3d below trop") used 139 at lambda = (1) and is [X]; its measurements
+            stay [T].
+          - Not affected: 134-138, 142-152, 154-156 and 158-166, which use claims 130 and 135 and the closed forms only, and
+            169-172 below.
+          - [X] in (167): for k = 3 mod 4 the excess of S_k is 2d - 1 at a fold-critical node, not d (171).  So "S_7 is d(6 or 7)"
+            and "ord S_k <= ord s + kd" are false for d >= 2; dividing by d had hidden it.
+ (169) [P] Units of the N = 7 target.  The o026qn harness writes Box_k as the centred x-polynomial (x^k + 1)/(x + 1) and ord1 is the
+          order at x = 1, the eps-order: twice the u-order (claim 134).  So claim 40's "+2" is +1 in u.  With F_k the centred power
+          sums, the target is
+              ord U5 >= ord sigma5 + 1,   U5 = F3 F9 + F5 F7 + F3^4 = det[[F3, F5], [F7, F9 + F3^3]],   sigma5 = F3 F7 + F5^2.
+          U5 is the raised minor, not tau5 = F5 (F9 + F3^3) + F7^2 (claim 43).  Both normalisations were computed on 12 sets.
+ (170) [P] The target is g_3.  Expanding gives F3 tau5 + F5 U5 = F7 sigma5.  Hence
+              ord U5 - ord sigma5 >= min(ord F7 - ord F5, ord g_3),   ord g_3 >= min(ord U5 - ord sigma5, ord F7 - ord F5),
+          with ord g_3 = ord tau5 + ord sigma3 - ord sigma5 - ord tau3 (claim 123).  Since F7 > F5 (166), claim 40's inequality holds
+          exactly when g_3 >= 1, for every odd N.  [T] Both are >= 1 on 240 sets (N = 7 to 11); (gap, g_3) = (1, 1) on 14.
+ (171) [P] sigma5 and U5 as node sums.  Writing F_k = sum_nu S_k(nu) down the odd spine, the cross terms S5(nu) S5(mu) cancel in
+          pairs and F3^4 = sum_nu S3(nu)^4, so
+              sigma5 = sum_nu D(nu) + sum_(nu<mu) X(nu, mu),   U5 = sum_nu DU(nu) + sum_(nu<mu) XU(nu, mu),
+          where
+            - D = S3 S7 + S5^2 and DU = S3 S9 + S5 S7 + S3^4 are each node's own sigma5 and U5;
+            - X = S3(nu) S7(mu) + S3(mu) S7(nu);
+            - XU = S3(nu) S9(mu) + S3(mu) S9(nu) + S5(nu) S7(mu) + S5(mu) S7(nu).
+          Each node is a point set.  Let Y_nu = (K1 - centre(K)) + {s}: a centred set of |K1| + 1 points, a translate of
+          K1 + {sum K0}, i.e. claim 127's j = 1 configuration.  Then S_k(nu) = P_k(Y_nu) for k = 3, 5, 9, and
+          S7(nu) = P7(Y_nu) + F3(K0)^2 s + F5(K0) s^2 + F3(K0) s^4.  Proof: by (164), S_k = sum_(i>=1) C(k, i) F_(k-i)(K0) s^i +
+          P_k(K1 - c_K), and F1 = F2 = F4 = F8 = 0 together with the even binomials remove every other term.
+          The S_k law, [P] for k = 3, 5 and [T] for k = 7, 9, 11, 13, 15 on 600 splits: S_k sits at s + (k - 1) d, exactly for
+          k = 1 mod 4; for k = 3 mod 4 it is 2d - 1 deeper exactly at a fold-critical node.  Given this law, for nu above mu,
+          X(nu, mu) has the single leading term S3(mu) S7(nu) and XU(nu, mu) >= X(nu, mu) + 1 ([P]: every other term is at least 1
+          deeper by the bounds of 159 and 164).
+          [T] on 240 sets:
+            - sigma5's least piece is unique, so the pieces never cancel.  This holds although F3 F7 ties F5^2 in 207 of 240 sets:
+              the leading spine atoms s_nu eta_nu^(k-1) make the moments rank one at leading order, so the plan's upper control
+              "sigma5 at F5^2 or F3 F7" is false;
+            - the node inequality ord DU(nu) >= ord D(nu) + d_nu holds, and D(nu) = 0 forces DU(nu) = 0.
+          So the target follows from three inputs: (i) the S7 law, (ii) uniqueness of sigma5's least piece, and (iii) the node
+          inequality.
+ (172) [D] Status, and what R2 at N = 7 rests on.
+          - The node inequality (iii) is the U5-against-sigma5 question for a single node: an even cluster K1 seen from the point
+            sum K0 at distance d.  Its sigma5 is claim 138's sum_i eta^i W_(4,4-i)(K1) without the sigma3 defect, so it needs K1's
+            weighted sums, which is where 139 failed.  The corrected weighted law and pairing of o026qn 55 is the input it needs;
+            nothing else in this route uses 139.
+          - R2 at N = 7 rests on:
+              (a) claim 40's reduction: its Schwartz-Zippel ideal identities [T] (exactly checkable); claim 39's a_n bounds [P];
+                  ord e_k >= 2k (eps) [P]; and ord e5 >= ord e3, ord e7 >= ord e3 + 2 (eps) [T, 33 sets], which turn the Y fact
+                  into the H2 fact;
+              (b) Y = U5 + e2 sigma5 with ord e2 >= 4 (eps);
+              (c) the U5 inequality, which is equivalent to g_3 >= 1 (170) and reduced here to (i)-(iii).
+          - Claim 46's variance form (the rung (3,4)) is an alternative route, not used here; its separation lemma remains [C].
+          - Not proved.  o026qr claim 12 remains [C].  The prize is not proved.
+Runtime: about 2.9 minutes (175 s measured).  The prize is not proved.
 """
 import collections
 import itertools
@@ -4348,6 +4403,144 @@ def power_chain_claims(t0):
           f"{dict(sorted(g1g2.items(), key=str))} [{time.time() - t0:.0f} s]")
 
 
+# ---- claims (168)-(172): the N = 7 Hankel-minor target of o026qn claim 40 against g_3; node Hankels down the odd spine ----
+def node_hankel_claims(t0):
+    rnd = random.Random(168)
+
+    def halves(J):
+        bit = 0
+        while len({(j >> bit) & 1 for j in J}) == 1:
+            bit += 1
+        A = [j for j in J if not (j >> bit) & 1]
+        B = [j for j in J if (j >> bit) & 1]
+        return (1 << bit, A, B) if len(A) % 2 else (1 << bit, B, A)
+
+    def cpows(J, ks):
+        y = [ubox(1 + 4 * j) for j in J]
+        c = 0
+        for v in y:
+            c ^= v
+        out = {}
+        for k in ks:
+            s = 0
+            for v in y:
+                s ^= upow(v ^ c, k)
+            out[k] = s
+        return out
+
+    def cl(a, b):
+        r = 0
+        while a:
+            lo = a & -a
+            r ^= b << (lo.bit_length() - 1)
+            a ^= lo
+        return r
+
+    KS = (3, 5, 7, 9)
+    # (168) units: o026qn's Box polynomials are x-polynomials and ord1 is the order at x = 1 (eps-order), twice the u-order
+    units = 0
+    for _ in range(12):
+        J = rnd.sample(range(64), 7)
+        ks = [1 + 4 * j for j in J]
+        H = (max(ks) - 1) // 2
+        bb = [((1 << k) - 1) << (H - (k - 1) // 2) for k in ks]
+        bbar = 0
+        for t_ in bb:
+            bbar ^= t_
+        w = [t_ ^ bbar for t_ in bb]
+        P = {}
+        pw = [1] * 7
+        for m in range(1, 10):
+            pw = [cl(p_, v_) for p_, v_ in zip(pw, w)]
+            s_ = 0
+            for p_ in pw:
+                s_ ^= p_
+            P[m] = s_
+        s5x = cl(P[3], P[7]) ^ cl(P[5], P[5])
+        U5x = cl(P[3], P[9]) ^ cl(P[5], P[7]) ^ cl(cl(P[3], P[3]), cl(P[3], P[3]))
+        F = cpows(J, KS)
+        s5 = umul(F[3], F[7]) ^ umul(F[5], F[5])
+        U5 = umul(F[3], F[9]) ^ umul(F[5], F[7]) ^ upow(F[3], 4)
+        gx = poly_mult_at_one(U5x) - poly_mult_at_one(s5x)
+        assert gx == 2 * (uord(U5) - uord(s5)) and gx >= 2
+        units += 1
+    # (169)-(172) on N = 7, 9, 11
+    eqv = collections.Counter()
+    nodeq = collections.Counter()
+    piece = collections.Counter()
+    for _ in range(240):
+        N = rnd.choice([7, 7, 9, 11])
+        J = rnd.sample(range(rnd.choice([32, 64, 128])), N)
+        F = cpows(J, KS)
+        a, b, c = uord(F[3]), uord(F[5]), uord(F[7])
+        s5 = umul(F[3], F[7]) ^ umul(F[5], F[5])
+        U5 = umul(F[3], F[9]) ^ umul(F[5], F[7]) ^ upow(F[3], 4)
+        r4 = F[9] ^ upow(F[3], 3)
+        t5 = umul(F[5], r4) ^ umul(F[7], F[7])
+        assert umul(F[3], t5) ^ umul(F[5], U5) == umul(F[7], s5)          # (169) F3 tau5 + F5 U5 = F7 sigma5
+        gap = uord(U5) - uord(s5)
+        g3 = uord(t5) + a - uord(s5) - b
+        assert c > b and gap >= min(c - b, g3) and g3 >= min(gap, c - b) and gap >= 1 and g3 >= 1
+        eqv[(min(gap, 3), min(g3, 3))] += 1
+        # (170) node Hankels: F_k = sum_nu S_k(nu); sigma5 = sum D(nu) + sum X(nu, mu); U5 = sum DU(nu) + sum XU(nu, mu), DU including S3^4
+        K = J
+        S, ds, crit = [], [], []
+        while len(K) >= 3:
+            d, K0, K1 = halves(K)
+            FK, F0 = cpows(K, KS), cpows(K0, KS)
+            Sn = {k: FK[k] ^ F0[k] for k in KS}
+            s1 = 0
+            for j in K1:
+                s1 ^= ubox(1 + 4 * j)
+            o = uord(s1)
+            beta = poly_mult_at_one(sum(1 << j for j in K1)) // (2 * d)
+            cr = beta % 2 == 1 and beta >= 3
+            for k in KS:                                                       # (171) the S_k law
+                ex = 2 * d - 1 if (cr and k % 4 == 3) else 0
+                assert uord(Sn[k]) == o + (k - 1) * d + ex
+            yK = [ubox(1 + 4 * j) for j in K]
+            cK = 0
+            for v in yK:
+                cK ^= v
+            Y = [ubox(1 + 4 * j) ^ cK for j in K1] + [s1]                     # the node's point set: centred, |K1| + 1 points
+            PY = {k: 0 for k in KS}
+            for v in Y:
+                for k in KS:
+                    PY[k] ^= upow(v, k)
+            c7 = umul(umul(F0[3], F0[3]), s1) ^ umul(F0[5], upow(s1, 2)) ^ umul(F0[3], upow(s1, 4))
+            assert Sn[3] == PY[3] and Sn[5] == PY[5] and Sn[9] == PY[9] and Sn[7] == PY[7] ^ c7
+            Dn = umul(Sn[3], Sn[7]) ^ umul(Sn[5], Sn[5])
+            Un = umul(Sn[3], Sn[9]) ^ umul(Sn[5], Sn[7]) ^ upow(Sn[3], 4)
+            assert (Dn == 0 and Un == 0) or (Dn and uord(Un) >= uord(Dn) + d)  # the node inequality, one chord deep
+            nodeq[(d, Dn == 0)] += 1
+            S.append(Sn)
+            ds.append(d)
+            crit.append(cr)
+            K = K0
+        D = [umul(x[3], x[7]) ^ umul(x[5], x[5]) for x in S]
+        DU = [umul(x[3], x[9]) ^ umul(x[5], x[7]) ^ upow(x[3], 4) for x in S]     # the node's own U5 (F3^4 = sum_nu S3^4)
+        X, XU = {}, {}
+        for i, j in itertools.combinations(range(len(S)), 2):              # i above j: d_i < d_j
+            X[(i, j)] = umul(S[i][3], S[j][7]) ^ umul(S[j][3], S[i][7])
+            XU[(i, j)] = (umul(S[i][3], S[j][9]) ^ umul(S[j][3], S[i][9]) ^ umul(S[i][5], S[j][7]) ^ umul(S[j][5], S[i][7]))
+            assert uord(X[(i, j)]) == uord(S[j][3]) + uord(S[i][7]) and uord(XU[(i, j)]) >= uord(X[(i, j)]) + 1
+        tot = totU = 0
+        for v in D + list(X.values()):
+            tot ^= v
+        for v in DU + list(XU.values()):
+            totU ^= v
+        assert tot == s5 and totU == U5
+        ords = [uord(v) for v in D + list(X.values()) if v]
+        o5 = uord(s5)
+        assert min(ords) == o5 and ords.count(o5) == 1                         # sigma5's least piece is unique
+        assert all(v == 0 or uord(v) >= o5 + 1 for v in DU)
+        who = 'D' if any(v and uord(v) == o5 for v in D) else 'X'
+        piece[(who, len(S), a + c == 2 * b)] += 1
+    print(f"(169)-(172) claim 40's +2 is +1 in u ({units} sets); F3 tau5 + F5 U5 = F7 sigma5, (gap, g3) capped {dict(sorted(eqv.items()))}; "
+          f"sigma5 carried by one node piece (kind, spine nodes, F3F7 ties F5^2) {dict(sorted(piece.items(), key=str))}; node inequality "
+          f"(d, vanishing) {dict(sorted(nodeq.items(), key=str))} [{time.time() - t0:.0f} s]")
+
+
 if __name__ == "__main__":
     t0 = time.time()
 
@@ -4470,4 +4663,5 @@ if __name__ == "__main__":
     zchord_claims(t0)
     fold_engine_claims(t0)
     power_chain_claims(t0)
+    node_hankel_claims(t0)
     print("all claims pass.  The prize is not proved.")

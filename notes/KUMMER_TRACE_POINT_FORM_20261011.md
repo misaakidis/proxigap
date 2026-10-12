@@ -4790,6 +4790,33 @@ claim 27).
     terms that go below it. o026qp claim 140 ("`[P]` given 139") and 157 (which used 139 at `λ = (1)`) lose that support. o026qp 160 and
     163–166 do not use 139. The prize is not proved.
 
+**Claim 40's `N = 7` inequality is `g₃ ≥ 1`, reduced to three node lemmas; audit of claim 139 `[P]` / `[T]` / `[X]`** (harness `experiments/o026qp_no_carry.py`, claims 168–172).
+- `[X]` (168) *Audit of 139.* In twins' cluster `{0, 4, 6, 8, 12}`, `σ₃` is itself at a fold-critical excess (`β = 3`, `ord σ₃ = T + 3`), and that is what
+  139 compares against. **Claim 140 is `[X]` as a proof; in (157) the "`[P]` part" (which used `λ = (1)`) is `[X]`**, its measurements stay `[T]`; the
+  remarks on 139 in (141), (153), (161) are void. Not affected: 134–138, 142–152, 154–156, 158–166, 169–172.
+  - `[X]` Claim 167: for `k ≡ 3` mod 4, `S_k`'s excess is `2d − 1`, not `d`, so "`S₇` is `6d` or `7d`" and "`ord S_k ≤ ord s + kd`" are false for
+    `d ≥ 2`. (Claim 166's `S₇ ≥ ℓ + 2d` is the lower bound of 164 and stands.)
+- `[P]` (169) *Normalisation.* o026qn's harness measures the order of the centred `x`-polynomial at `x = 1`, the `ε`-order, twice the `u`-order. So
+  **claim 40's "+2" is `+1` in `u`**: the target is `ord U₅ ≥ ord σ₅ + 1` with `U₅ = F₃F₉ + F₅F₇ + F₃⁴ = det[[F₃, F₅], [F₇, F₉ + F₃³]]`. This `U₅`
+  is not `τ₅ = F₅(F₉ + F₃³) + F₇²`. Both normalisations agree on 12 sets.
+- `[P]` (170) **The target is `g₃`.** `F₃τ₅ + F₅U₅ = F₇σ₅` identically, so with `F₇ > F₅` (claim 166) **claim 40's inequality holds exactly when
+  `g₃ ≥ 1`, at every odd `N`**. `[T]` Both hold on 240 sets.
+- `[P]` (171) *Node decomposition, without 139.* Down the odd spine, `σ₅ = Σ_ν D(ν) + Σ_{ν<μ}X(ν, μ)` and `U₅ = Σ_ν DU(ν) + Σ_{ν<μ}XU(ν, μ)`, with
+  `D(ν)`, `DU(ν)` each node's own `σ₅`, `U₅`; the `S₅·S₅` cross terms cancel and `F₃⁴ = Σ_ν S₃(ν)⁴`. Each node is a centred set `Y_ν`, a translate of
+  `K₁ ∪ {ΣK₀}`, with `S_k(ν) = P_k(Y_ν)` for `k = 3, 5, 9`; `S₇` carries the correction `F₃(K₀)²s + F₅(K₀)s² + F₃(K₀)s⁴`.
+  - *`S_k` law:* `S_k` sits at `s + (k − 1)d`, exactly for `k ≡ 1` mod 4; for `k ≡ 3` mod 4 it is `2d − 1` deeper exactly at a fold-critical node.
+    `[P]` for `k = 3, 5`; `[T]` to `k = 15`.
+  - Given that law the cross pieces are `[P]`: `X(ν, μ)` has the single leading term `S₃(μ)S₇(ν)`, and `XU(ν, μ) ≥ X(ν, μ) + 1`.
+  - `[T]` (240 sets) `σ₅`'s least piece is unique, so pieces never cancel. `F₃F₇` ties `F₅²` in 207 of 240 sets, so "`σ₅` at `F₅²` or `F₃F₇`" is
+    not an upper control: the moments are rank one at leading order. The node inequality `ord DU(ν) ≥ ord D(ν) + d_ν` holds, and `D(ν) = 0` forces
+    `DU(ν) = 0`.
+- (172) *What remains.* The target follows from (i) the `S₇` law `[T]`, (ii) uniqueness of `σ₅`'s least piece `[T]`, (iii) the node inequality `[T]`.
+  (iii) is the `U₅`-against-`σ₅` question for one even cluster `K₁` seen from `ΣK₀`; its `σ₅` is claim 138's `Σ_iη^iW_{4,4−i}(K₁)`, so it needs
+  `K₁`'s weighted sums, i.e. o026qn's corrected law and pairing (claims 55–56), the only place this route touches 139's territory.
+  - *R2 at `N = 7` rests on:* (a) claim 40's reduction (Schwartz–Zippel ideal identities `[T]`, checkable exactly; claim 39's `a_n` bounds `[P]`;
+    `ord e_k ≥ 2k` `[P]`; `ord e₅ ≥ ord e₃` and `ord e₇ ≥ ord e₃ + 2` `[T]`, 33 sets); (b) `Y = U₅ + e₂σ₅` with `ord e₂ ≥ 4` (`ε`-units); (c) the `U₅`
+    inequality, i.e. `g₃ ≥ 1`, reduced to (i)–(iii). Claim 46's variance route is not used. o026qr claim 12 remains `[C]`. The prize is not proved.
+
 **The resonance route: the frequency-pulling series `[P]` / `[T]` / `[D]` / `[C]`** (harness `experiments/o026qo_lift_depth.py`, claim 17).
 *Dictionary.* `P(u) = Σ_{j≤8} h_j u^j` is the response function, `u₀ = w₀ − 1` the commensurate driving frequency, `r₁` the natural frequency,
 and `excess = v(u₀ − r₁) − 16` the small divisor. Nothing below uses Liouville, the product formula or norms.
