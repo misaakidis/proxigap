@@ -3962,7 +3962,8 @@ about 40 s).
   fails to double the depth of `σ`; at a tie the leading digit is decided by `σ` itself, so no smaller object controls it.
 - `[P]` *δ-ring form* (claim 19). `W = δ(σ) = (φ(σ) − σ²)/2`; `W = W_sign − e₂` is the sum rule `δ(a + b) = δ(a) + δ(b) − ab`; one chord's sign carry
   is `δ(y_a − y_b) = y_b(y_a − y_b)`; (C) is equivalent to depth doubling under the Frobenius lift, `v(σ(Box²)) = 2v(σ(Box))`. Link to the fold:
-  `Box_k(x)² = u_k·Box_k(x²)` with the unit `u_k = Box_k(x)(x + 1)/(x^k + 1)`, which differs from point to point, so the lift is not simply the fold.
+  `Box_k(x)² = u_k·Box_k(x²)` with the unit `u_k = Box_k(x)(x + 1)/(x^k + 1)`, which differs from point to point, so the lift is not simply the fold. `[X]` that formula for `u_k` misses the phase `x^{(k−1)/2}` of the centred Box; the correct twist is the tangent ratio
+  `u_k = (x^k − 1)(x + 1)/((x^k + 1)(x − 1)) = tan(kα)/tan(α)` (claim 23 below).
 - `[P]` *At a tie the recursion is circular* (claim 20). With `h = σ₀ − eR`, the sum rule gives `W_R − W₀ = eR·h − δ(h)`, and since
   `σ = −h + 2Y`, exactly `W_R − W₀ = W + hσ₀ − 4hY + 4Y² − δ(2Y) − 2σY`, every term after `W` below the window while the tie is shallower than a turn.
   `[X]` the Witt-tie lemma as a reduction: at a tie it is equivalent to (C_sign) for the whole configuration.
@@ -3973,6 +3974,27 @@ about 40 s).
   `v(eR) ≥ v(σ)`). So without a tie, (C_sign) at `N` follows from (C_sign) for the other `N − 2` points plus `[C]` `v(e²·δ(R)) > v(σ²) − n`.
 - *Residual of link (C).* (1) at ties: Frobenius depth doubling for `σ` itself, `v(σ(Box²)) = 2v(σ(Box))`, which does not reduce under cherry
   peeling; (2) away from ties: δ-bounds for the weighted pair-restricted sums `R`. The prize is not proved.
+
+**The tangent twist: squaring the points against folding them `[P]` / `[T]` / `[C]`** (harness `experiments/o026qp_no_carry.py`, claims 23–26).
+- *Picture.* The Frobenius lift `φ` (squaring the points) and the fold differ by the tangent ratio `u_k = tan(kα)/tan(α)` (`α = φ/2`), which is
+  `1 + 2τ`, one carry a turn deep. On a chord the twist depends only on the sum chord `x^{k_a+k_b}`, and its deviation from a constant is read off
+  the dyadic tree of the pair sums. So (C) is fold doubling for the half object `σ` plus the statement that a committee sum weighted by the sum
+  tree inherits `σ`'s cancellation.
+- `[P]` *Point twist* (claim 23). With `X_k = x^k`, `w_k = Box_k(x²)` and `z_k = Box_k(x)² = φ(y_k)`: `z_k = u_k w_k`,
+  `u_k = (X_k − 1)(x + 1)/((X_k + 1)(x − 1)) = 1 + 2τ(X_k)`, `τ(X) = (X − x)/((X + 1)(x − 1))`, and `v(u_k − 1) = n − 2 + 2^{v₂(k−1)}` (`k ≠ 1`; `u_1 = 1`).
+- `[P]` *Chord twist.* `z_a − z_b = (w_a − w_b)(1 + 2G(X_aX_b))` with `G(Y) = (Y − x)/((x − 1)(Y + 1))`, `v(2G) = n − 2`; and `G(X_aX_b) = G₀ + δ_ab`,
+  `G₀ = G(x²)`, `v(δ_ab) = 4·2^{v₂(j_a+j_b)} − 4` (the sum tree of the classes, framework §148). Hence exactly
+  `φ(σ) = (1 + 2G₀)^{10}·Σ_B Vand(w_B)·Π_{a<b∈B}(1 + 2δ′_ab)`, `δ′ = δ/(1 + 2G₀)`.
+- `[P]` *The chain* (claim 24). (C) `⟺ v(φ(σ)) = 2v(σ)`, which follows from **(F)** fold doubling `v(σ(w)) = 2v(σ)` and **(Tw)**
+  `v(φ(σ)/(1 + 2G₀)^{10} − σ(w)) > 2v(σ)`. (F): `σ(w) = P(ζ_n)` for the integer polynomial `P(X) = σ(Box(X))`, so it holds when `P` meets the Newton
+  condition (Theorem A) at turn `n/2` and at turn `n`. (Tw) is proved below a turn: each term lies at least `n` below the floor.
+- `[T]` *Data* (claim 25; all 320 configurations with `N ≥ 7` of the level-64 census, ties included): `v(σ(w)) = v(φ(σ)) = 2v(σ)` everywhere;
+  `v(φ(σ) − σ(w)) − 2v(σ) ≥ n`, attained; `P`'s Newton margin at least 42 at turn `n` and at least 10 at turn `n/2`.
+- `[C]` *Residuals* (claim 26), both about the half object: **(F′)** `P = σ(Box(X))` meets the Newton condition at turn `n/2` (the fold of the Box
+  committee sum is carry-free; a Box-chord version of Proposition B would give it); **(Tw′)** the sum-tree-weighted sum
+  `Σ_B Vand(w_B)·Σ_{a<b∈B} δ′_ab` is no shallower than `σ(w)` (margin exactly `n` on the data). Together with claim 24 they give (C) for every
+  configuration. Theorems 27.19/27.20 do not cover (F): they dilate `k ↦ 2k` in characteristic 2 at a fixed level, while (F) halves the level
+  with the same integers in characteristic 0. The prize is not proved.
 
 **Status of addendum 4.**
 - *New `[P]`:*

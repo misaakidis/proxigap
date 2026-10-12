@@ -113,7 +113,9 @@ Claims added for (C_lin) (Kummer note section 27.9, continued).
           Witt addition (delta(a + b) = delta(a) + delta(b) - ab).  The sign carry of one chord is exact:
               delta(y_a - y_b) = y_b (y_a - y_b).
           Hence (C) is equivalent to depth doubling under the Frobenius lift: v(sigma(Box^2)) = 2 v(sigma(Box)).  The lift is related to the
-          fold by Box_k(x)^2 = u_k Box_k(x^2), u_k = Box_k(x) (x + 1)/(x^k + 1) a unit, with a different unit for every point.
+          fold by Box_k(x)^2 = u_k Box_k(x^2), u_k a unit depending on the point.  [X] (corrected in (23)) the formula
+          u_k = Box_k(x)(x + 1)/(x^k + 1) given here misses the phase x^((k-1)/2) of the centred Box; the correct twist is
+          u_k = (x^k - 1)(x + 1)/((x^k + 1)(x - 1)) = tan(k alpha)/tan(alpha).
  (20) [P] At a cherry tie the recursion is circular.  With h = sigma0 - eR:  W_R - W0 = eR h - delta(h)  (delta's sum rule), and since
           sigma = -h + 2Y,
               W_R - W0 = W + h sigma0 - 4hY + 4Y^2 - delta(2Y) - 2 sigma Y,
@@ -128,6 +130,26 @@ Claims added for (C_lin) (Kummer note section 27.9, continued).
           other points and the residual  [C] v(e^2 delta(R)) > v(sigma^2) - n: delta of a weighted three-point committee sum, a new object.
           Residual statement of the whole recursion: Frobenius depth doubling for sigma at ties (equivalently (C) itself), and the delta-bound
           for the weighted pair-restricted sums R away from ties.
+ (23) [P] The tangent twist.  With X_k = x^k, w_k = Box_k(x^2) (the folded point) and z_k = Box_k(x)^2 = phi(y_k):
+              z_k = u_k w_k,   u_k = (X_k - 1)(x + 1)/((X_k + 1)(x - 1)) = 1 + 2 tau(X_k),   tau(X) = (X - x)/((X + 1)(x - 1)),
+          v(u_k - 1) = n - 2 + 2^(v2(k-1)) (k != 1; u_1 = 1).  On chords the twist is exact and depends only on the sum chord:
+              z_a - z_b = (w_a - w_b)(1 + 2 G(X_a X_b)),   G(Y) = (Y - x)/((x - 1)(Y + 1)),   v(2G) = n - 2,
+          and with G0 = G(x^2), G(X_a X_b) = G0 + delta_ab, v(delta_ab) = 4 * 2^(v2(j_a + j_b)) - 4 >= 0: the sum tree of the classes
+          (framework section 148's second dyadic tree).  Hence exactly
+              phi(sigma) = sigma(z) = (1 + 2 G0)^10 sum_B Vand(w_B) prod_{a<b in B} (1 + 2 delta'_ab),   delta' = delta/(1 + 2 G0).
+ (24) [P] The chain.  (C) <=> v(phi(sigma)) = 2 v(sigma) (claim 19), and this follows from
+          (F) fold doubling: v(sigma(w)) = 2 v(sigma); and (Tw) v(phi(sigma)/(1 + 2G0)^10 - sigma(w)) > 2 v(sigma).
+          (F) is a Newton statement for ONE integer polynomial P(X) = sigma(Box(X)): sigma(w) = P(zeta_n), so by Theorem A at level n/2
+          (turn n/2, and v_2n = 2 v_n on Z[zeta_n]) (F) holds when P satisfies the Newton condition at turn n/2 and at turn n.
+          (Tw) holds whenever the skeleton is below a turn: each term Vand(w_B)(prod(1 + 2 delta') - 1) lies >= n below the floor
+          v(Vand(w_B)) >= E_min, and 2 v(sigma) = E_min + skeleton.
+ (25) [T] On all 320 configurations with N >= 7 of the level-64 census (scratch twist.py, sigN.py): v(sigma(w)) = 2 v(sigma) and
+          v(phi(sigma)) = 2 v(sigma) everywhere; v(phi(sigma) - sigma(w)) - 2 v(sigma) >= 64 = n (attained); the Newton margin of P is
+          >= 42 at turn n and >= 10 at turn n/2.  So the twist lies a full turn below the leading digit even beyond a turn, ties included.
+ (26) [C] The two residuals of (C), both about the half object sigma: (F') P = sigma(Box(X)) satisfies the Newton condition at turn
+          n/2 (the fold of the Box committee sum is carry-free); (Tw') twist inheritance: the sum-tree-weighted committee sum
+          sum_B Vand(w_B) sum_{a<b in B} delta'_ab is no shallower than sigma(w) (data: margin exactly n).  With (24) they give (C) for
+          every configuration.
 Runtime: about 40 s.  The prize is not proved.
 """
 import itertools
@@ -609,6 +631,48 @@ def delta_claims(t0):
           f"Frobenius doubling v(phi(h)) = 2 v(h) [{time.time() - t0:.0f} s]")
 
 
+# ---- claims (23)-(26): the tangent twist ----
+def twist_claims(t0):
+    C = cyc(64)
+    v = lambda a: C.val(a) if any(a) else 10 ** 6
+    one = C.mono(0)
+    xm1, xp1 = C.sub(C.mono(1), one), C.add(C.mono(1), one)
+
+    def boxsq(k):
+        r = [0] * 64
+        for i in range(-((k - 1) // 2), (k - 1) // 2 + 1):
+            r = C.add(r, C.mono(2 * i))
+        return r
+
+    for k in (1, 5, 9, 13, 17, 33, 61, 69, 101):
+        b, w = box(C, k), boxsq(k)
+        Xm, Xp = C.sub(C.mono(k), one), C.add(C.mono(k), one)
+        assert C.mul(C.mul(b, b), C.mul(Xp, xm1)) == C.mul(w, C.mul(Xm, xp1))  # z = u w
+        if k != 1:
+            tnum = C.sub(C.mul(Xm, xp1), C.mul(Xp, xm1))  # (u - 1)(X + 1)(x - 1)
+            assert v(tnum) - v(C.mul(Xp, xm1)) == 64 - 2 + 2 ** v2(k - 1)
+    for ks in ([1, 5, 17, 21, 25, 33, 37, 49, 53], [65, 5, 73, 13, 17, 85, 25, 37, 113, 117, 57], [1, 9, 17, 49, 69, 97, 101]):
+        ks = sorted(ks, key=lambda k: k % 64)
+        Bx = [box(C, k) for k in ks]
+        Z = [C.mul(b, b) for b in Bx]
+        Wf = [boxsq(k) for k in ks]
+        for a, b in itertools.combinations(range(len(ks)), 2):
+            Y = C.mono(ks[a] + ks[b])
+            Yp = C.add(Y, one)
+            lhs = C.mul(C.sub(Z[a], Z[b]), C.mul(xm1, Yp))
+            rhs = C.mul(C.sub(Wf[a], Wf[b]), C.add(C.mul(xm1, Yp), C.scal(2, C.sub(Y, C.mono(1)))))
+            assert lhs == rhs  # z_a - z_b = (w_a - w_b)(1 + 2 G(X_a X_b))
+            ja, jb = ((ks[a] % 64) - 1) // 4, ((ks[b] % 64) - 1) // 4
+            # delta_ab (x - 1)(Y + 1)(x^2 + 1) = (1 + x)(Y - x^2)
+            dv = v(C.mul(xp1, C.sub(Y, C.mono(2)))) - v(C.mul(xm1, C.mul(Yp, C.add(C.mono(2), one))))
+            if ja + jb < 16:
+                assert dv == 4 * 2 ** v2(ja + jb) - 4 if ja + jb else dv >= 12
+        s_, sw, sz = vand_sum(C, Bx), vand_sum(C, Wf), vand_sum(C, Z)
+        assert v(sw) == 2 * v(s_) == v(sz) and v(C.sub(sz, sw)) - 2 * v(s_) >= 64
+    print(f"(23)-(26) tangent twist: z = u w exact, chord twist 1 + 2G(X_a X_b), sum-tree depths; fold doubling and twist >= n on rows "
+          f"[{time.time() - t0:.0f} s]")
+
+
 if __name__ == "__main__":
     t0 = time.time()
 
@@ -696,4 +760,5 @@ if __name__ == "__main__":
     collision_claims(t0)
     cherry_claims(t0)
     delta_claims(t0)
+    twist_claims(t0)
     print("all claims pass.  The prize is not proved.")
