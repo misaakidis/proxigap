@@ -3679,6 +3679,20 @@ claim 17).
 - `[D]` A Han/APWW fold recursion is available for the skeleton objects (not derived here) and not for `G`: that route can reach the skeleton
   half by induction on the level, not `u`. The prize is not proved.
 
+**The 2-decimation of the skeleton objects `[P]` / `[T]` / `[X]`** (harness `experiments/o026qn_bridge_excess.py`, claim 21).
+- *Picture.* Sorting a moment matrix by parity splits the signal into its folded even part, its folded odd part, and the carries between them
+  (the odd moments). APWW's proof works where the carries vanish, on couple-closed sets. Admissibility removes every couple, and with `N` odd each
+  odd moment is a sum of an odd number of units, itself a unit: the two halves of the fold are maximally coupled, and the skeleton lives in the
+  coupling. The fold that respects the skeleton acts on exponents (`J ↦ 2J`), not on moments.
+- `[P]` Parity sort `T = [[A, B], [C, D]]` of the Toeplitz Gram, `A, D` the Toeplitz Grams of the folded points; Schur:
+  `det T·det A = det(det A·D − C·adj(A)·B)` (6 sets at level 64). On couple-closed sets `B = C = 0` and `det T = det A·det D` (checked on
+  `{1, 9, 17, 65, 73, 81}`); on admissible sets every odd moment is `≡ N ≡ 1 mod π`.
+- `[T]` `v(det A)`, `v(det D)` do not track the skeleton (skeleton 16 occurs with `v(det A) = 64` and 128); `v(det T) − v(det A) − v(det D)` runs
+  from −32 to +64.
+- `[X]` *An APWW-type valuation recursion on admissible configurations:* none comes out, so it gives neither the skeleton bound nor link (C) at
+  ties; the same unit-carry argument applies to the √-measure Hankel and the cos–sin moment matrix. A level induction has to go through the
+  dilation `J ↦ 2J` (Theorems 27.19–27.20). The prize is not proved.
+
 **The resonance route: the frequency-pulling series `[P]` / `[T]` / `[D]` / `[C]`** (harness `experiments/o026qo_lift_depth.py`, claim 17).
 *Dictionary.* `P(u) = Σ_{j≤8} h_j u^j` is the response function, `u₀ = w₀ − 1` the commensurate driving frequency, `r₁` the natural frequency,
 and `excess = v(u₀ − r₁) − 16` the small divisor. Nothing below uses Liouville, the product formula or norms.
@@ -4025,6 +4039,25 @@ about 40 s).
   `Σ_B Vand(w_B)·Σ_{a<b∈B} δ′_ab` is no shallower than `σ(w)` (margin exactly `n` on the data). Together with claim 24 they give (C) for every
   configuration. Theorems 27.19/27.20 do not cover (F): they dilate `k ↦ 2k` in characteristic 2 at a fixed level, while (F) halves the level
   with the same integers in characteristic 0. The prize is not proved.
+
+**Polygons of the folded committee sum: (F′) below `3n/4` `[P]` / `[T]` / `[C]`** (harness `experiments/o026qp_no_carry.py`, claims 27–30).
+- *Picture.* The fold asks whether one fixed integer polynomial `P(X) = σ(Box(X))` stays carry-free when the turn halves. 2-adically the region of
+  convergence is the Newton polygon: a carry reaches the leading digit at turn `m` only through a root cluster of `P(1 + T)` at the valuation of
+  `ζ_{2m} − 1`. `P`'s clusters sit at the small 2-power roots of unity (slopes 1/2, 1/4, 1/8, 1/16) and at off-lattice slopes (1/22, 1/20, 1/18);
+  none at the folded turn `2/n`.
+- `[P]` *Theorem A as a polygon statement* (claim 27). With the lower hull of `(j, v₂c_j)`, `j ≤ m₂`, the Newton condition at turn `m` holds iff the
+  hull segment ending at `(m₂, 0)` is steeper than `1/m`; a segment of slope exactly `1/m` is a root cluster at `v(ζ_{2m} − 1)`. So (F′) says `P` has
+  no segment of slope `2/n` ending at `m₂`.
+- `[P]` *Proposition B for Box chords* (claim 28). With `Δk = k_a − k_b = 4Δj`, `h = (k − 1)/2`, exactly
+  `Box_a − Box_b = X^{−h_a}·((X^{Δk/2} − 1)/(X − 1))·(X^{(k_a+k_b)/2} + 1)`; the chord's leading index is `2^v`, `v = 1 + v₂(Δj)`. Kummer per factor:
+  below the leading index `ℓ`, `N(i) ≥ ℓ + (ℓ − i)(m/2^{v−1} − 1)` at turn `m`; for a committee `N(j) ≥ ℓ_B + (ℓ_B − j)(m/2^{v_B−1} − 1)` with
+  `2^{v_B−1} ≤ n/8`. Hence `P` meets the Newton condition at turn `m` when `sk/2 < m − n/8`: **(F′) holds whenever the skeleton is below `3n/4`**, and
+  the turn-`n` condition below `7n/4`. So fold doubling (F) is proved in the same window as (T).
+- `[T]` *Census* (claim 29; all 320 configurations with `N ≥ 7` at level 64): no segment of slope `1/32 = 2/n` anywhere, ties included; last slope
+  at least `1/22`; slopes 1/2 and 1/4 on all 320, 1/8 and 1/16 often. (F′) holds on the whole census, skeletons up to 80 included.
+- `[C]` *Residuals* (claim 30): (F′) above `3n/4` (no root cluster of the folded Box committee sum at the distance of the primitive `n`-th roots of
+  unity); (Tw′), which is not a one-variable polygon problem because the weight `G(Y) = (Y − x)/((x − 1)(Y + 1))` involves the base point `x` as well
+  as `Y = X_aX_b`. The prize is not proved.
 
 **Status of addendum 4.**
 - *New `[P]`:*

@@ -123,6 +123,15 @@ Claims.
       drop by two, cos paired with sin by the quarter turn.  [P] The fold is APWW's 2-decimation on the point moments: the Toeplitz Gram
       with rows and columns sorted by parity is a 2 x 2 block Toeplitz matrix in the folded points x_k^2 with the rank-one weight
       (1, x_k; x_k^-1, 1).  [D] A fold recursion of APWW type exists for the skeleton objects; none for G, which is not Heine (19).
+  (21) The 2-decimation of the Toeplitz Gram.  [P] Sorting rows and columns by parity turns T = [sum_k x_k^(i-j)] into [[A, B], [C, D]]:
+      A, D Toeplitz in the folded points x_k^2, B, C the odd moments; Schur: det T det A = det(det A D - C adj(A) B) exactly.  [P] For a
+      couple-closed set the odd moments vanish and det T = det A det D (APWW's clean case).  [P] For an admissible set (N odd, no couples)
+      every odd moment is a sum of N roots of unity, = N = 1 mod pi, a unit: the carry blocks are units.  [T] The parity blocks do not
+      track the skeleton (v(det A), v(det D) multiples of n/4; skeleton 16 occurs with v(det A) = 64 and 128 at 64) and
+      v(det T) - v(det A) - v(det D) runs from -32 to +64: the skeleton sits in the unit carries, not in the sub-signals.  So the 2-decimation gives no valuation recursion on admissible sets: it neither
+      reproves skeleton <= 2n - 36 nor reaches link (C) at ties; the same unit-carry argument applies to the square-root-measure Hankel
+      (odd blocks sum_k sqrt(x_k) x_k^e) and to the cos-sin bimoment matrix.  The working fold remains the dilation J -> 2J (Theorems
+      27.19-27.20), which acts on the exponents, not on the moments.
 Scratch runs (jetL; not repeated here): cubeorb.py (level 64, one class set per Galois orbit k -> a k, a = 1 mod 4, every lift: N = 11, 273
 orbits, maximum 184, two orbits above 112; N = 13, 35 orbits, maximum 176, one orbit above 112; no vanishing; the alignment law on every
 orbit and lift), cubes.py (near-cubes: at 64 every orbit with every lift for N = 7, 9; at 128 N = 7 (81 orbits, every lift), 9 (243), 15 (31),
@@ -909,4 +918,66 @@ if __name__ == "__main__":
             e = i - j
             assert all(C.mono(k * e) == (C.mono(2 * k * (e // 2)) if e % 2 == 0 else C.mul(C.mono(k), C.mono(2 * k * ((e - 1) // 2)))) for k in ks)
     print(f"(19) certificates are no Coulomb gas (square ratios move at depth {min(rel)}); (20) bimoment Smith form paired [{time.time() - t0:.0f} s]")
+
+    # ---- (21): the 2-decimation of the Toeplitz Gram ----
+    def anydet(n, M):
+        return detk(n, M, list(range(len(M))), list(range(len(M))))
+
+    def moment(n, ks, e):
+        r = [0] * n
+        for k in ks:
+            r = cyc(n).add(r, cyc(n).mono(k * e))
+        return r
+
+    def adj3(n, A):
+        C = cyc(n)
+        out = [[None] * 3 for _ in range(3)]
+        for i in range(3):
+            for j in range(3):
+                rs, cs = [r for r in range(3) if r != j], [c for c in range(3) if c != i]
+                m = C.sub(C.mul(A[rs[0]][cs[0]], A[rs[1]][cs[1]]), C.mul(A[rs[0]][cs[1]], A[rs[1]][cs[0]]))
+                out[i][j] = m if (i + j) % 2 == 0 else C.scal(-1, m)
+        return out
+
+    # (21) [P] parity sort (APWW): T = [p_(i-j)] with p_e = sum_k x_k^e becomes [[A, B], [C, D]], A, D Toeplitz in the folded points x_k^2
+    # (even moments), B, C the odd moments sum_k x_k^(+-1) x_k^(2e); Schur: det T det A = det(det A D - C adj(A) B) exactly.
+    # [P] For a couple-closed set (x and -x both present) the odd moments vanish and det T = det A det D: APWW's clean case.  [P] For an
+    # admissible set (N odd, no couples) every odd moment is a sum of N roots of unity, = N = 1 mod pi: a unit, so the carry blocks are
+    # units.  [T] The parity blocks do not track the skeleton (v(det A), v(det D) are multiples of n/4; skeleton 16 occurs with
+    # v(det A) = 64 and 128), and v(det T) - v(det A) - v(det D) runs from -32 to +64: the skeleton sits in the unit carries.  So the 2-decimation gives no valuation recursion on admissible sets: it neither reproves skeleton <= 2n - 36 nor reaches
+    # link (C) at ties.  The same unit-carry argument applies to the square-root-measure Hankel (odd blocks sum_k sqrt(x_k) x_k^e).
+    n = 64
+    C = cyc(n)
+    seen, gaps = {}, set()
+    for ks in ([1, 9, 17, 49, 69, 97, 101], [89, 29, 97, 37, 41, 45, 113], [73, 13, 25, 41, 49, 117, 61], [9, 21, 93, 97, 37, 57, 125],
+               [81, 89, 105, 49, 117, 57, 125], [1, 25, 33, 37, 41, 45, 57]):
+        T = [[moment(n, ks, i - j) for j in range(5)] for i in range(5)]
+        ev, od = [0, 2, 4], [1, 3]
+        A = [[T[i][j] for j in ev] for i in ev]
+        B = [[T[i][j] for j in od] for i in ev]
+        Cb = [[T[i][j] for j in ev] for i in od]
+        D = [[T[i][j] for j in od] for i in od]
+        dT, dA, dD = anydet(n, T), anydet(n, A), anydet(n, D)
+        aj = adj3(n, A)
+        CadjB = [[[0] * n for _ in range(2)] for _ in range(2)]
+        for i in range(2):
+            for j in range(2):
+                for p in range(3):
+                    for q in range(3):
+                        CadjB[i][j] = C.add(CadjB[i][j], C.mul(C.mul(Cb[i][p], aj[p][q]), B[q][j]))
+        Sch = [[C.sub(C.mul(dA, D[i][j]), CadjB[i][j]) for j in range(2)] for i in range(2)]
+        assert C.mul(dT, dA) == anydet(n, Sch)
+        assert all(C.val(B[i][j]) == 0 and C.val(Cb[j][i]) == 0 for i in range(3) for j in range(2))
+        assert C.val(dA) % (n // 4) == 0 and C.val(dD) % (n // 4) == 0
+        sk = C.val(S1(n, ks)) - 20 - emin(n, ks)
+        seen.setdefault(sk, set()).add(C.val(dA))
+        gaps.add(C.val(dT) - C.val(dA) - C.val(dD))
+    assert len(seen[16]) >= 2 and min(gaps) < 0 < max(gaps), (seen, gaps)
+    ksym = [1, 9, 17, 1 + 64, 9 + 64, 17 + 64]          # couple-closed (not admissible): odd moments vanish, det T = det A det D
+    T = [[moment(n, ksym, i - j) for j in range(5)] for i in range(5)]
+    A = [[T[i][j] for j in (0, 2, 4)] for i in (0, 2, 4)]
+    D = [[T[i][j] for j in (1, 3)] for i in (1, 3)]
+    assert all(not any(T[i][j]) for i in range(5) for j in range(5) if (i - j) % 2) and anydet(n, T) == C.mul(anydet(n, A), anydet(n, D))
+    print(f"(21) 2-decimation: Schur identity exact, carries are units, blocks do not track the skeleton; skeleton -> v(det A): "
+          f"{ {k: sorted(v) for k, v in seen.items()} } [{time.time() - t0:.0f} s]")
     print("all claims pass.  The prize is not proved.")

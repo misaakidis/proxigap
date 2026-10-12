@@ -150,7 +150,27 @@ Claims added for (C_lin) (Kummer note section 27.9, continued).
           n/2 (the fold of the Box committee sum is carry-free); (Tw') twist inheritance: the sum-tree-weighted committee sum
           sum_B Vand(w_B) sum_{a<b in B} delta'_ab is no shallower than sigma(w) (data: margin exactly n).  With (24) they give (C) for
           every configuration.
-Runtime: about 40 s.  The prize is not proved.
+ (27) [P] Theorem A as a polygon statement.  For f in Z[X, 1/X] let m2 be its first odd Taylor index at X = 1 and take the lower convex hull
+          of the points (j, v2(c_j)), j <= m2.  The Newton condition at turn m (N(j) = m v2(c_j) + j > m2 for j < m2) holds iff the hull
+          segment ending at (m2, 0) has slope steeper than 1/m (convexity).  A carry can reach the leading digit at turn m only through a
+          segment of slope exactly 1/m: a cluster of roots of f(1 + T) at the valuation of zeta_2m - 1.  So (F') says that
+          P(X) = sigma(Box(X)) has no such segment at slope 2/n, the turn of the folded level.
+ (28) [P] Proposition B for Box chords.  With Dk = k_a - k_b = 4 Dj and h = (k - 1)/2, exactly
+              Box_a - Box_b = X^(-h_a) * ((X^(Dk/2) - 1)/(X - 1)) * (X^((k_a + k_b)/2) + 1),
+          the middle factor has leading index 2^v - 1 (v = v2(Dk/2) = 1 + v2(Dj)) and the sum factor has odd degree, constant term 2
+          and coefficient of T odd: the chord's leading index is 2^v.  Kummer per factor gives, at turn m and for i below the leading index,
+          N(i) >= l + (l - i)(m / 2^(v - 1) - 1) (the sum factor's carry is its constant 2, with deficit m - 1).  Products keep the bound, so
+          for a committee: N(j) >= l_B + (l_B - j)(m / 2^(v_B - 1) - 1) with 2^(v_B - 1) <= n/8.  As in Corollary T, for j in [floor, m2)
+          N(j) >= m + j.  Hence the Newton condition for P holds at turn m when the half skeleton sk/2 = m2 - floor is below m - n/8:
+          (F') holds whenever the skeleton is below 3n/4, and the turn-n condition holds below 7n/4.  Checked: the factorisation exactly in
+          Z[zeta_128], and the committee bound on random committees at turns 32 and 64.
+ (29) [T] Polygons of P on all 320 configurations with N >= 7 of the level-64 census (scratch polygon.py): no segment of slope 2/n = 1/32
+          ends at m2 or occurs anywhere; the last slope is >= 1/22.  Slopes 1/2 and 1/4 occur on all 320 and 1/8 and 1/16 often: root
+          clusters at the 2-power roots of unity of orders 4, 8, 16, 32.  So (F') holds on the census with room, ties included.
+ (30) [C] Residuals.  (F'): for skeletons >= 3n/4, P has no slope-2/n segment ending at m2.  (Tw') is not a one-variable polygon problem:
+          the weight G(Y) = (Y - x)/((x - 1)(Y + 1)) involves the base point x = zeta_2n as well as Y = X_a X_b, so the weighted sum changes
+          with the level and the polygon of one fixed polynomial does not control it.
+Runtime: about 45 s.  The prize is not proved.
 """
 import itertools
 import random
@@ -673,6 +693,95 @@ def twist_claims(t0):
           f"[{time.time() - t0:.0f} s]")
 
 
+# ---- claims (27)-(30): polygons and Box chords ----
+PK = 20
+PMOD = 1 << PK
+
+
+def box_np(k, O):
+    p = np.zeros(2 * O + 1, dtype=np.int64)
+    h = (k - 1) // 2
+    p[O - h:O + h + 1] = 1
+    return p
+
+
+def P_np(ks, subsets=None):
+    O = max(ks)
+    Bx = [box_np(k, O) for k in ks]
+    out = None
+    for Bs in (subsets or itertools.combinations(range(len(ks)), 5)):
+        a = np.array([1], dtype=np.int64)
+        for i, j in itertools.combinations(Bs, 2):
+            a = np.convolve(a, (Bx[i] - Bx[j]) % PMOD) % PMOD
+        out = a if out is None else (out + a) % PMOD
+    return out
+
+
+def taylor_np(p):
+    nz = np.nonzero(p % PMOD)[0]
+    arr = p[nz[0]:nz[-1] + 1] % PMOD
+    cs = []
+    while len(arr):
+        cs.append(int(arr.sum() % PMOD))
+        if cs[-1] % 2:
+            break
+        arr = (np.cumsum(arr[::-1]) % PMOD)[::-1][1:]
+    return cs
+
+
+def vP(c):
+    c %= PMOD
+    return None if c == 0 else v2(c)
+
+
+def last_slope(cs):
+    m2 = len(cs) - 1
+    pts = [(j, vP(c)) for j, c in enumerate(cs) if vP(c) is not None]
+    hull = []
+    for q in pts:
+        while len(hull) >= 2 and (hull[-1][1] - hull[-2][1]) * (q[0] - hull[-2][0]) >= (q[1] - hull[-2][1]) * (hull[-1][0] - hull[-2][0]):
+            hull.pop()
+        hull.append(q)
+    return (hull[-2][1] - hull[-1][1]) / (hull[-1][0] - hull[-2][0])
+
+
+def polygon_claims(t0):
+    C = cyc(64)
+    one = C.mono(0)
+    rnd = random.Random(28)
+    for _ in range(40):  # (28) the Box chord factorisation
+        ka, kb = [1 + 4 * rnd.randrange(16) + 64 * rnd.randrange(2) for _ in range(2)]
+        if (ka - kb) % 64 == 0:
+            continue
+        lhs = C.mul(C.sub(box(C, ka), box(C, kb)), C.sub(C.mono(1), one))
+        rhs = C.mul(C.mono(-((ka - 1) // 2)), C.mul(C.sub(C.mono((ka - kb) // 2), one), C.add(C.mono((ka + kb) // 2), one)))
+        assert lhs == rhs
+    for _ in range(30):  # (28) the committee bound at turns 32 and 64
+        js = rnd.sample(range(16), 5)
+        ks = [1 + 4 * j for j in js]
+        cs = taylor_np(P_np(ks))
+        lB = len(cs) - 1
+        assert lB == sum(2 ** (1 + v2(abs(a - b))) for a, b in itertools.combinations(js, 2))
+        vB = 1 + max(v2(abs(a - b)) for a, b in itertools.combinations(js, 2))
+        for m in (32, 64):
+            rho = m // 2 ** (vB - 1) - 1
+            assert all(m * vP(c) + j >= lB + (lB - j) * rho for j, c in enumerate(cs[:-1]) if vP(c) is not None)
+    # (27), (29): polygons of P on rows, and the polygon form of the Newton condition
+    for ks in ([1, 5, 17, 21, 25, 33, 37, 49, 53], [65, 5, 73, 13, 17, 85, 25, 37, 113, 117, 57], [1, 9, 17, 49, 69, 97, 101],
+               [1, 5, 9, 77, 17, 21, 25, 33, 37, 105, 109, 49, 57]):
+        ks = sorted(ks, key=lambda k: k % 64)
+        cs = taylor_np(P_np(ks))
+        m2 = len(cs) - 1
+        ls = last_slope(cs)
+        assert ls > 1 / 32
+        for m in (8, 12, 16, 20, 24, 32, 64):
+            cond = all(m * vP(c) + j > m2 for j, c in enumerate(cs[:-1]) if vP(c) is not None)
+            assert cond == (ls > 1 / m), (ks, m, ls)
+        assert C.val(vand_sum(C, [box(C, k) for k in ks])) == m2
+    print(f"(27)-(30) polygon form of Theorem A; Box chord factorisation and Proposition B; P has no 2/n segment on the rows "
+          f"[{time.time() - t0:.0f} s]")
+
+
 if __name__ == "__main__":
     t0 = time.time()
 
@@ -761,4 +870,5 @@ if __name__ == "__main__":
     cherry_claims(t0)
     delta_claims(t0)
     twist_claims(t0)
+    polygon_claims(t0)
     print("all claims pass.  The prize is not proved.")
