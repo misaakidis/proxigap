@@ -4817,6 +4817,27 @@ claim 27).
     `ord e_k ≥ 2k` `[P]`; `ord e₅ ≥ ord e₃` and `ord e₇ ≥ ord e₃ + 2` `[T]`, 33 sets); (b) `Y = U₅ + e₂σ₅` with `ord e₂ ≥ 4` (`ε`-units); (c) the `U₅`
     inequality, i.e. `g₃ ≥ 1`, reduced to (i)–(iii). Claim 46's variance route is not used. o026qr claim 12 remains `[C]`. The prize is not proved.
 
+**(56) The claim 139 violators, the binomial pairing `E(t)^n`, and a corrected weighted law `[P]` / `[T]` / `[D]`** (harness `experiments/o026qn_bridge_excess.py`, claim 56).
+- `[T]` (1) *Which clusters violate 139.* Only odd clusters and only with bare weights: with bare `e₂` or `h₂`, 118 of 2,927 odd-cluster cases violate,
+  0 of 2,635 even-cluster cases. The shape is not nested fold-criticality: every violator has a singleton at the top split (`1 + even`), e.g.
+  `{0, 4, 6, 8, 12}`, `{8, 16, 20, 32, 56}`, and seven-point clusters `(1 + ((1+(1+1)) + (1+(1+1))))`. There the `e₂`-weighted sum is exactly 1 deeper
+  than `σ_m`, for `δ = 2` or 4 and any reference point (`r = −(2δ − 2)` in 139's metric; `λ = (3)`, `(2,1)` fall to `r = −δ + 2`).
+  - *Why "cost `≥ δ`" is the wrong law.* At `m = 3` on a centred odd cluster the `e₂`-weighted sum is `τ₃ = P₅` and `σ₃ = P₃`, so the `e₂` cost is
+    `ord g₁`. Cost `≥ δ` would be a scaled Stieltjes property `g₁ ≥ δ`, which fails; the true floor is `g₁ ≥ 1` (o026qp 165).
+- `[P]` (2) **The pairing is the binomial structure of the cross product.** With origin at a near reference and `c` the far reference, an inner sum's
+  cross product is `Π_{b∈B₁}E_x(c + y_b)`, `E_x(T) = Π_{a∈B₀}(T + x_a)`. At leading far order the near weights are the coefficients of `E(t)^n`
+  (`n = |B₁|`, even for the far half), and with `n = 2^v o`, `E(t)^n = (Σ_i e_i^{2^v}t^{i2^v})^o`: **only Frobenius powers `Q_k(e)^{2^v}` occur as
+  near weights.** Bare weights such as `e₂`, `h₂` appear only with far differences: for two far points the `e₂` coefficient is
+  `(c + y₁)^{j−2}(c + y₂)^{j−2}(y₁ + y₂)²`, a squared far chord costing `≥ 2δ_far`.
+  - In o026qn 55's example `S = {0,1,4}` (weight `h₂`) and `S = {0,2,3}` (weight `e₂`) combine to `h₂ + e₂ = e₁² = [t²]E(t)²`: exponent pairs
+    `{1,4}`, `{2,3}` with the same sum 5. The right object is `E(t)^n`, not an involution on single `S`.
+- `[T]` **Corrected weighted law.** Even clusters obey claim 139 as stated. Odd clusters obey it for the weights that actually occur, the Frobenius
+  squares `e₁²`, `e₁⁴`, `e₂²`, `(e₂ + e₁²)²`, `e₃²`: all 4,200 cases have cost `≥ Lδ/2` for weight degree `L`.
+- `[D]` (3) *Status of o026qr claim 15.* The tropical lower bound follows at leading far order from the binomial grouping and the corrected law.
+  Subleading far orders bring far weights (on the even half, where 139 holds) together with bare near weights paid for by squared far chords;
+  sketched, not proved. The upper bound (`S*` attained unless the far half is fold-critical) is (55c) once every other term is at or above
+  tropical. So claim 15 becomes `[P]` once the corrected law is proved and the subleading orders are handled. The prize is not proved.
+
 **The resonance route: the frequency-pulling series `[P]` / `[T]` / `[D]` / `[C]`** (harness `experiments/o026qo_lift_depth.py`, claim 17).
 *Dictionary.* `P(u) = Σ_{j≤8} h_j u^j` is the response function, `u₀ = w₀ − 1` the commensurate driving frequency, `r₁` the natural frequency,
 and `excess = v(u₀ − r₁) − 16` the small divisor. Nothing below uses Liouville, the product formula or norms.

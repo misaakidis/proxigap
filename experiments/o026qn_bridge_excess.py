@@ -471,6 +471,13 @@ Claims.
       while tau's far factor F_(j+1) is a function of squares (no e_2, no inner excess).  [T] At an excess S* itself is 2d - 1 deeper and no
       term is at the tropical value (400 inner sums).  [X] o026qp claim 139 fails on the cluster {0, 4, 6, 8, 12}: ord W_(2) = ord sigma3 + 1
       < ord sigma3 + delta at m = 3.  Scratch (twins35): coprod.py, coprod2.py, negcase.py, law139.py.
+  (56) The corrected weighted law and the pairing.  [T] Claim 139 fails only on odd clusters (bare e2, h2 weights; singleton-topped
+      shapes, cost exactly 1 instead of delta); on centred odd clusters at m = 3 that cost is ord g1, so "cost >= delta" would be a scaled
+      Stieltjes property and fails.  [P] The pairing is binomial: the cross product of an inner sum is prod_b E_x(c + y_b), whose leading near
+      weights are the coefficients of E(t)^n, n even, i.e. Frobenius powers Q_k(e)^(2^v) only; bare weights come with squared far chords.
+      The two below-tropical terms of (55e) carry h2 and e2 and combine to e1^2.  [T] Even clusters obey claim 139 as stated; odd clusters
+      obey it for Frobenius-square weights (e1^2, e1^4, e2^2, (e2 + e1^2)^2, e3^2).  [D] This gives claim 15's lower bound at leading far
+      order; subleading orders and a proof of the corrected law remain.  Scratch (twins35): law139b.py, refdep.py, law2tab.py, lawsq.py.
 Scratch runs (jetL; not repeated here): cubeorb.py (level 64, one class set per Galois orbit k -> a k, a = 1 mod 4, every lift: N = 11, 273
 orbits, maximum 184, two orbits above 112; N = 13, 35 orbits, maximum 176, one orbit above 112; no vanishing; the alignment law on every
 orbit and lift), cubes.py (near-cubes: at 64 every orbit with every lift for N = 7, 9; at 128 N = 7 (81 orbits, every lift), 9 (243), 15 (31),
@@ -479,7 +486,7 @@ with B >= 212 at 128, sampled), dlib.py (affine descent over the lift cube using
 Claim 29 scratch (twins35): census29.py / cen2.py (230 random seven-point sets: least family unique except 3 two-way ties; every
 size-2 least family and every tie a cherry swap), odd29.py (14 odd-weight sets), tie29.py (8 two-way ties), swaplaw.py (40 + 10
 deciding pairs at N = 7, 9; at N = 9 two more are single-point moves, |U| = 4), dmove.py (124 random double moves), madic.py.
-Runtime: about 2.6 minutes (153 s measured).  The prize is not proved.
+Runtime: about 2.7 minutes (162 s measured).  The prize is not proved.
 """
 import itertools
 import random
@@ -4692,4 +4699,72 @@ if __name__ == "__main__":
     assert uo49(w2) == uo49(s3) + 1
     print(f"(55) matching formula; coproduct S_j = sum I_S(near) I_(E-S)(far), tropical term = lowest exponents near, excess 2d - 1 "
           f"inside it {tal55}; claim 139 fails on {{0, 4, 6, 8, 12}} [{time.time() - t0:.0f} s]")
+    # ---- (56): the corrected weighted law, and the pairing of below-tropical coproduct terms ----
+    # (56a) [T] Violations of o026qp claim 139 occur only on odd clusters (bare e2 and h2 weights: 118 of 2,927 odd cases, 0 of 2,635 even),
+    # on shapes with a singleton at the top split (1 + even); there the e2-weighted sum is exactly 1 deeper than sigma_m: its cost is 1,
+    # not delta (delta = 2, 4).  At m = 3 on a centred odd cluster the e2-weighted sum is tau_3 = P5 and sigma_3 = P3, so the cost is ord g1:
+    # "cost >= delta" would be a scaled Stieltjes property g1 >= delta, which fails; the floor is g1 >= 1.
+    # (56b) [P] The pairing is the binomial grouping.  With the origin at a near reference and c the far reference, the cross product of an
+    # inner sum is prod_(b in B1) E_x(c + y_b), E_x(T) = prod_(a in B0)(T + x_a).  At leading far order (y = 0) the near weights are the
+    # coefficients of E(t)^n (n = |B1|, even for the far half), and E(t)^n = (sum_i e_i^(2^v) t^(i 2^v))^o for n = 2^v o: only Frobenius powers
+    # Q_k(e)^(2^v) occur.  Bare weights such as e2 or h2 appear only with far differences: for two far points the e2 coefficient is
+    # (c + y1)^(j-2) (c + y2)^(j-2) (y1 + y2)^2, a squared far chord.  The two below-tropical terms of (55e), S = {0,1,4} (weight h2) and
+    # S = {0,2,3} (weight e2), are such a pair: their leading parts combine to h2 + e2 = e1^2 = [t^2] E(t)^2.
+    # (56c) [T] Corrected law: even clusters satisfy claim 139 as stated (bare e2, h2: 2,635 cases); odd clusters satisfy it for the weights
+    # that occur, Frobenius squares Q^(2^v) (e1^2, e1^4, e2^2, (e2 + e1^2)^2, e3^2: 4,200 cases), cost >= L delta/2 for degree L.
+    # (56d) [D] With (56b) and (56c) the tropical lower bound of o026qr claim 15 holds at leading far order; the subleading far orders bring
+    # far weights (even half, where claim 139 holds) together with bare near weights paid for by squared far chords.  The upper bound (S*
+    # attained unless the far half is fold-critical) is (55c) once every other term is at or above tropical.  Not proved: the corrected law.
+    def wsum56(xs, m, f):
+        s_ = 0
+        for Bb in itertools.combinations(xs, m):
+            s_ ^= um51(V51(list(Bb)), f(es51(list(Bb)) + [0] * 8))
+        return s_
+
+    def tb56(js):
+        b_ = 0
+        while len({(j >> b_) & 1 for j in js}) == 1:
+            b_ += 1
+        return b_
+    one56 = lambda e: 1
+    sq56 = {"e1^2": lambda e: um51(e[1], e[1]), "e1^4": lambda e: up51(e[1], 4), "e2^2": lambda e: um51(e[2], e[2]),
+            "(e2+e1^2)^2": lambda e: up51(e[2] ^ um51(e[1], e[1]), 2)}
+    deg56 = {"e1^2": 2, "e1^4": 4, "e2^2": 4, "(e2+e1^2)^2": 4}
+    xs = [ub49(1 + 4 * j) for j in (0, 4, 6, 8, 12)]                                            # (56a) the violator
+    xs = [v ^ xs[0] for v in xs]
+    s3 = uo49(wsum56(xs, 3, one56))
+    assert uo49(wsum56(xs, 3, lambda e: e[2])) - s3 == 1
+    assert 2 * (uo49(wsum56(xs, 3, sq56["e1^2"])) - s3) - 2 * 2 >= 0
+    rnd = random.Random(56)
+    viol56 = {0: 0, 1: 0}
+    for _ in range(100):                                                                        # (56c)
+        n = rnd.choice([3, 4, 5, 6, 7])
+        if rnd.random() < 0.5:
+            js = rnd.sample(range(rnd.choice([32, 64])), n)
+        else:
+            b0 = rnd.choice([0, 1, 2])
+            base = rnd.sample(range(0, 64, 2 ** (b0 + 1)), n - 1)
+            js = base + [rnd.choice(base) + 2 ** b0]
+            if len(set(js)) < n:
+                continue
+        dl = 1 << tb56(js)
+        w = [ub49(1 + 4 * j) for j in js]
+        xs = [v ^ w[0] for v in w]
+        for m in range(1, n + 1, 1):
+            if (n - m) % 2:
+                continue
+            s0 = wsum56(xs, m, one56)
+            if not s0:
+                continue
+            for k_, f in sq56.items():
+                v = wsum56(xs, m, f)
+                if v:
+                    assert 2 * (uo49(v) - uo49(s0)) - deg56[k_] * dl >= 0                         # (56c) squares
+            if m >= 2:
+                v = wsum56(xs, m, lambda e: e[2])
+                if v and 2 * (uo49(v) - uo49(s0)) - 2 * dl < 0:
+                    viol56[n % 2] += 1
+                    assert n % 2 == 1                                                           # (56a) only odd clusters
+    print(f"(56) bare e2 violates claim 139 only on odd clusters ({viol56[1]} here); Frobenius-square weights obey it; "
+          f"the pairing is E(t)^n [{time.time() - t0:.0f} s]")
     print("all claims pass.  The prize is not proved.")
