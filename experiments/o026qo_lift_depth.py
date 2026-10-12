@@ -424,6 +424,26 @@ Claims.
       this Python model, about 3.3 hours on 4 cores (feasible, not run here); level 256 is about 9.7 M necklaces x 128 lifts, about 10^7 core
       seconds (not feasible).  So N = 7 at every level is not decided: what blocks is the unbounded level, for which no proved reduction to
       finitely many levels exists (the octave rule (O) of section 166 would give one; it is [T]).
+  (33) The octave rule (O) of section 166 in the language of B_J: it holds off kinks.
+      Fold: X at level n with integer exponents J (k < 2n) folds to X^2 at level n/2 with the same integers, so G(X) = i B_J(zeta_2n) and
+      G(X^2) = i B_J(zeta_n): one polynomial read at consecutive fold points, the integer chain read downward (claim 24's remark).
+      [P] Monotone polygon.  phi(m) := min_j (m (v2(c_j) - 1) + j) is nondecreasing in m, because the 2-content of B_J is 2 (claim 25) so every
+      v2(c_j) >= 1 and every line has slope >= 0.  For every level m, v_m(G) - m >= phi(m) (ultrametric), with equality unless m is a kink of
+      B_J (claim 26).  For a collision-free fold (no quarter-turn pair at level n), E_min is the same in ticks at n and n/2, so
+          excess_(n/2)(X^2) = phi(n/2) - 4N - E_min  <=  phi(n) - 4N - E_min  <=  excess_n(X)      whenever n/2 is not a kink,
+      and G(X) != 0 whenever n is not a kink (Theorem A).  So (O) in its safe form (the fold does not increase the excess, and a nonzero
+      fold has a nonzero preimage) holds at every collision-free fold whose two levels are not kinks of B_J; it holds with equality (the
+      freeze) when lambda is the minimiser at both levels.  This is the "off ties the fold never gains" of section 200, now with the
+      nonvanishing direction attached.
+      What remains of (O) is exactly the kinks: a fold that lands on a kink can raise the excess (seven points, level 128 -> 64: 80 -> 112, the
+      seed birth), and nonvanishing at a kink level is the cluster question of (26).  So (O) reduces to "every kink of B_J along the chain is
+      a seed birth or a bounded transient, and the cluster there is not Phi_2n": the (B) and (D) obligations of section 178, nothing new.
+      [T] 60 random seven- and nine-point integer sets at 64 (scratch octave.py): 17 collision-free folds off kinks, all non-increasing;
+      nine points: no kink at 64, the fold 128 -> 64 keeps 72.  Harness: the named chains.
+      [P] Propagating the F2 filter across a lift.  Over F2, a lift y_a -> y_a x^n gives f(y_a x^n) = f + (x^n + 1) y_a d_a f + (x^n + 1)^2 (...), so
+      B_J'/2 = B_J/2 mod (2, x^n + 1) (the lift is invisible to the level-n filter) and B_J'/2 = B_J/2 + (x^n + 1) sum_(a lifted) y_a d_a (B_J/2)
+      mod (2, (x^n + 1)^2): the level-2n filter for J' ((x^n + 1)^2 | B_J'/2) holds iff (x^n + 1) | B_J/2 and (x^n + 1) divides
+      B_J/2 / (x^n + 1) + sum_a y_a d_a(B_J/2).  The sign flips are invisible at the first digit and enter at one turn, as a derivative.
 Runtime: about 90 s (at load about 1).  The prize is not proved.
 """
 import itertools
@@ -1838,6 +1858,25 @@ def part32():
     print("(32) same cherry tree, different collision pattern: {1,5,9,13} vs {1,5,9,29} at level 32")
 
 
+def part33():
+    t = time.time()
+    for ks, n, folded_up in ((SEVEN, 128, True), ([1, 5, 17, 21, 25, 33, 37, 49, 53], 128, False)):
+        vs = taylor_v2(formal_G(ks).B)
+        phi = lambda m: min(m * (v - 1) + j for j, v in enumerate(vs) if v is not None)
+        assert phi(16) <= phi(32) <= phi(64) <= phi(128) <= phi(256)
+        N = len(ks)
+        ex = {}
+        for m in (64, 128):
+            Cm_ = Cyc(m)
+            red = [k % (2 * m) for k in ks]
+            ex[m] = Cm_.val(Cm_.G(red)) - (4 * N + m + emin(m, red))
+        if folded_up:
+            assert (ex[64], ex[128]) == (112, 80)
+        else:
+            assert ex[64] == ex[128] == 72
+    print(f"(33) polygon phi monotone; fold 128 -> 64: seven points 80 -> 112 at a kink, nine points 72 -> 72 off kinks [{time.time() - t:.0f} s]")
+
+
 if __name__ == "__main__":
     t0 = time.time()
     F7, F11 = part1_2_3()
@@ -1866,4 +1905,5 @@ if __name__ == "__main__":
     part30()
     part31()
     part32()
+    part33()
     print(f"all claims hold [{time.time() - t0:.0f} s].  The prize is not proved.")

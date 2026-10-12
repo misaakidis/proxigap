@@ -4049,6 +4049,27 @@ group `Z[x]/(Φ_{2n}, B_J)` (Fox's homology of a cyclic cover).
 - `[D]` *Cost:* level 128 with all lifts ≈ 6.7 M certificates (≈ 3.3 hours on 4 cores in the Python model); level 256 ≈ 10⁷ core-seconds.
 - *Blocker:* no proved reduction from all levels to finitely many; the octave rule (O) of §166 would give one but is `[T]`. The prize is not proved.
 
+**The octave rule (O) holds off kinks `[P]` / `[T]`** (harness `experiments/o026qo_lift_depth.py`, claim 33).
+- *(O) in the language of `B_J`.* `X` at level `n` with integer exponents `J` (all `k < 2n`) folds to `X²` at level `n/2` with the same integers, so `G(X) = i·B_J(ζ_{2n})`
+  and `G(X²) = i·B_J(ζ_n)`: one polynomial read at consecutive fold points. (O)'s safe form says that reading it one fold lower does not raise the
+  excess, and that a nonzero value at `ζ_n` implies a nonzero value at `ζ_{2n}`.
+- `[P]` *Off kinks.* `φ(m) = min_j(m·(v₂c_j − 1) + j)` is nondecreasing in `m` because `B_J` has 2-content exactly 2 (claim 25); `v_m(G) − m ≥ φ(m)` with
+  equality unless `m` is a kink (claim 26). At a collision-free fold (no quarter-turn pair at level `n`; `E_min` the same in ticks at `n` and `n/2`),
+  whenever `n/2` is not a kink, `excess_{n/2}(X²) = φ(n/2) − 4N − E_min ≤ φ(n) − 4N − E_min ≤ excess_n(X)`; and `G(X) ≠ 0` whenever `n` is not a kink
+  (Theorem A). So (O), nonvanishing direction included, holds at every collision-free fold whose two levels are not kinks (with equality, the
+  freeze, when `λ` is the minimiser at both). Framework §200 had "off ties the fold never gains"; this adds the nonvanishing direction and the
+  explicit polygon form.
+- *What remains of (O) is exactly the kinks:* a fold landing on a kink can raise the excess (seven points, 128 → 64: 80 → 112, at the seed birth), and
+  nonvanishing at a kink is the cluster question of claim 26. So (O) reduces to: every kink of `B_J` along the chain is a seed birth or a bounded
+  transient, and its cluster is not `Φ_{2n}` (the (B) and (D) obligations of §178; no new obligation).
+- `[P]` *The `F₂` filter across a lift.* Lifting a point is `y_a → y_a xⁿ`, and `f(y_a xⁿ) = f + (xⁿ + 1)y_a∂_a f + (xⁿ + 1)²(…)` over `F₂`, so
+  `B_{J′}/2 ≡ B_J/2 mod (2, xⁿ + 1)` and `B_{J′}/2 ≡ B_J/2 + (xⁿ + 1)·Σ_{a lifted} y_a∂_a(B_J/2) mod (2, (xⁿ + 1)²)`: the sign flips are invisible at
+  the first digit and enter one turn later, as a derivative.
+- `[T]` 17 collision-free off-kink folds among 60 random seven- and nine-point sets at level 64 are all non-increasing; nine points keeps 72
+  through 128 → 64. *Running:* the complete `N = 7` level-128 census (scratch run `c128all`, about 6.7 M certificates); no zero certificate so far.
+- *For the record:* claims 26–27 overlap the framework's §194 and §200 (`v(G) = n + ord D(q₁q₂)`, zeros by radius), which were `[T]` there; the
+  Wronskian identity (27) and the top law (28) prove that layer. The prize is not proved.
+
 **What remains, in CORE2's terms.**
 - CORE2 (framework §§166, 178) needs `G ≠ 0` and a seed birth bound `B(n)` linear in `n`. The data give `B(64) = 184` and `B(128) ≥ 344`.
 - Skeleton half: `[P]` wherever the uniform law is proved (`≤ 2n − 36`). It transfers to the true skeleton below `3n/4` `[P]`, and above `3n/4` by
@@ -4288,6 +4309,21 @@ about 40 s).
 - `[C]` *Residual* (claim 46): the block inequality for a tie-free pair (a weighted three-point committee sum); the all-tie near-cubes, which need a
   symmetry argument; the induction must cover every `(N − 2)`-point configuration including lower near-cubes. Link (C) also needs (F′) above
   `3n/4`. The prize is not proved.
+
+**Residuals of the twist `[P]` / `[T]` / `[C]` / `[X]`** (harness `experiments/o026qp_no_carry.py`, claims 47–50).
+- *Picture.* Peeling a pair works because the committee sum of an even set vanishes, which needs an odd ambient set. Inside the block of
+  committees holding the pair, a second pair meets an even ambient set, the exactly-one families no longer cancel, and the block is a weighted
+  three-point committee sum whose weights break the C2 degree bound. So the induction is a reduction only when the rest dominates.
+- `[P]` / `[X]` (claim 47) `C_ab = (y_a + y_b)·Σ_{|C|=3} a_C Π_{c∈C} f(y_c)`, `f(y) = (y_a + y)(y_b + y)`; such weighted sums do not vanish on even sets
+  (random points of `GF(2^31)`, `M = 4…10`); the naive block recursion `C_ab(N) = C_ab(N − {c, d}) + Σ_{B⊇{a,b,c,d}} a_B` fails on the nine-point row.
+- `[P]` (claim 48) When the block dominates (`ord C_ab < ord σ₅(rest)`), the block inequality is equivalent to (Tw-formal) for `N` given it for the rest;
+  only when the rest dominates does the recursion reduce `N` to `N − 2`.
+- `[T]` / `[C]` *Near-cubes* (claim 49; two cosets `j ≡ c mod 2^s` plus a lone point): (Tw-formal) holds on all 76 tested (level 64: all 48 two-octagon
+  configurations, 32 with every pair tied; level 128: 24 sampled `N = 9`, 4 sampled `N = 17`), with `ord τ′ − ord σ₅ ∈ {3, 7, 15}` `= 2^r − 1`, the
+  sum-tree orders; conjecture `τ′ = λσ₅ + (deeper)` there. The near-cube's tree symmetries preserve orders, not polynomials (the exact symmetry is
+  Galois and conjugates the committee terms), so Burnside mod 2 does not apply as proposed.
+- `[C]` (claim 50) (Tw-formal) for every `N` follows by induction from the block inequality in the block-dominant tie-free case and the near-cube
+  statement where no tie-free pair exists; neither is smaller than the original. The prize is not proved.
 
 **Status of addendum 4.**
 - *New `[P]`:*

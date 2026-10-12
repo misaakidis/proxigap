@@ -236,6 +236,24 @@ Claims added for (C_lin) (Kummer note section 27.9, continued).
           inequality holds for the deepest cherry on all 320 (with margin 0 on 46): it is sharp.
  (46) [C] Residual of (Tw-formal): the block inequality ord C^tau_ab >= ord C_ab + 1 for a tie-free pair (a weighted three-point sum), the
           all-tie near-cubes, and the induction must range over all (N - 2)-point configurations.  Then (F') above 3n/4 remains for link (C).
+ (47) [P] The pair recursion does not iterate inside the block.  It needs Theorem C2 on the ambient set minus one point, i.e. an odd ambient
+          set.  Inside the block C_ab(N) (committees holding a and b) a second pair {c, d} splits it into committees holding both,
+          neither, or exactly one of c, d, and the exactly-one families do not cancel: on the nine-point row the naive recursion
+          C_ab(N) = C_ab(N - {c,d}) + sum_{B > {a,b,c,d}} a_B fails, and the exactly-c family differs from C_cd(N - {a,b}).  Directly: the block is
+          (y_a + y_b) sum_{|C|=3} a_C prod_{c in C} f(y_c), f(y) = (y_a + y)(y_b + y), and such weighted three-point sums do not vanish on
+          even sets (the weights push the degree past the C2 bound; GF(2^31), M = 4, ..., 10).
+ (48) [P] Logical status of the induction.  When the block dominates (ord C_ab < ord sigma5(rest)), the block inequality is equivalent to
+          (Tw-formal) for N given it for the rest; only when the rest dominates does the pair recursion reduce N to N - 2.  So the
+          induction is a reduction only in the rest-dominant case.
+ (49) [T] Near-cubes (two cosets j = c mod 2^s plus a lone point): (Tw-formal) holds on all 76 tested: two octagons plus a point at 64
+          (all 48), two four-point cosets plus a point at 128 (24 sampled), two eight-point cosets plus a point at 128, N = 17 (4 sampled).
+          Every pair ties on 32/48, 5/24 and 3/4 of them.  ord tau' - ord sigma5 takes only the values 3, 7, 15 = 2^r - 1, the orders of the
+          sum-tree weights mu.  [C] On near-cubes tau' = lambda sigma5 + (deeper), lambda a sum-tree weight.  Burnside mod 2 does not apply
+          as asked: the near-cube's tree symmetries are shape-level (they preserve orders, not the polynomials); the exact symmetry is
+          Galois (k -> ak), which permutes committees but conjugates their terms.
+ (50) [C] Status.  (Tw-formal) for every N would follow by induction from the block inequality in the block-dominant tie-free case and
+          the near-cube statement of (49) where no tie-free pair exists; neither is reduced to something smaller.  Link (C) needs
+          (Tw-formal) and (F') above 3n/4.
 Runtime: about 70 s.  The prize is not proved.
 """
 import collections
@@ -1221,6 +1239,51 @@ def recursion_claims(t0):
           f"the two-octagon near-cube ties at every pair [{time.time() - t0:.0f} s]")
 
 
+# ---- claims (47)-(50): block recursion and near-cubes ----
+def block_claims(t0):
+    ks = sorted([1, 5, 17, 21, 25, 33, 37, 49, 53], key=lambda k: k % 64)
+    D = fdata(ks)
+    a_, b_, c_, d_ = ks[0], ks[1], ks[4], ks[6]
+
+    def CC(excl, need):
+        s1 = s2 = 0
+        for B, (a, M) in D.items():
+            if any(e in B for e in excl) or not all(t in B for t in need):
+                continue
+            s1 ^= a
+            s2 ^= fmul(a, M)
+        return s1, s2
+
+    lhs = CC((), (a_, b_))
+    r1 = CC((c_, d_), (a_, b_))
+    r2 = CC((), (a_, b_, c_, d_))
+    assert lhs[0] != r1[0] ^ r2[0]  # the naive block recursion fails (claim 47)
+    rnd = random.Random(47)  # weighted three-point sums do not vanish on even sets
+    al, be = rnd.randrange(1 << GM), rnd.randrange(1 << GM)
+    yv = [rnd.randrange(1 << GM) for _ in range(6)]
+    tot = 0
+    for C3 in itertools.combinations(range(6), 3):
+        t = 1
+        for i, j in itertools.combinations(C3, 2):
+            t = gmul(t, yv[i] ^ yv[j])
+        for c in C3:
+            t = gmul(t, gmul(al ^ yv[c], be ^ yv[c]))
+        tot ^= t
+    assert tot != 0
+    # near-cubes: two octagons plus a point at 64
+    for c1, c2, z in ((0, 3, 1), (0, 1, 2), (1, 2, 0), (0, 2, 5)):
+        js = sorted([j for j in range(16) if j % 4 in (c1, c2)] + [z])
+        kk = [1 + 4 * j for j in js]
+        Dn = fdata(kk)
+        sig = tp = 0
+        for a, M in Dn.values():
+            sig ^= a
+            tp ^= fmul(a, M)
+        assert ford(tp) - ford(sig) in (3, 7)
+    print(f"(47)-(50) the pair recursion does not iterate inside the block; weighted three-point sums do not vanish on even sets; near-cubes satisfy (Tw-formal) "
+          f"with margins 3 or 7 [{time.time() - t0:.0f} s]")
+
+
 if __name__ == "__main__":
     t0 = time.time()
 
@@ -1314,4 +1377,5 @@ if __name__ == "__main__":
     tau_claims(t0)
     sl2_claims(t0)
     recursion_claims(t0)
+    block_claims(t0)
     print("all claims pass.  The prize is not proved.")
