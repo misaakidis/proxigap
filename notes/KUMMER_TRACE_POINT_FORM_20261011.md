@@ -4375,6 +4375,23 @@ claim 27).
   `τ`-profile; the induction up the tree. At `m = 3` the Stieltjes property now lives in the single-cluster inequality above. The prize is not
   proved.
 
+**(47) The pair tie rule: two tied cherries rise by at most `2e − 2`, the log-derivative gap of two dipoles `[P]` / `[T]`** (harness `experiments/o026qn_bridge_excess.py`, claim 47).
+- `[P]` (47a) *Difference times sum.* With `z² = x`: `b_J + b_K = D_{K−J}(x)·E(J+K)`, where `E(s) = D_{2s+1}(z)/D_1(z)` is a unit. Every chord is a
+  Dickson factor of the class difference times a unit of the class sum: the sum-to-product formula.
+- `[P]` (47b) *Derivative lemma.* On `F₂((u))` the odd-in-`u` part of `f` is `x·f′`, so `ord f ≤ ord f′` and squares have zero derivative.
+  Below the root, `dlog δ = dlog E(s)`, and `ord(dlog E(s) + dlog E(s′)) = 2^{v₂(s−s′)+1} − 2`.
+- `[P]` (47c) *Normalised derivative bound.* For any node term `T_c`, `ord X ≤ t_c + ord(X/T_c)′`, with term orders
+  `(t_μ − t_c) + 2^{v₂(s_μ − s_c)+1} − 2`. **The `2d − 2` of the separation lemma is exactly the log-derivative gap of two dipoles splitting
+  at chord `d`.**
+- `[P]` (47d) *Pair tie rule.* For two tied cherries, `T₁/T₂ = (E(s₂)/E(s₁))·(square)`. The pair rises by at most `2^{v₂(s₁−s₂)+1} − 2`, and a
+  tie forces this to equal `2e − 2`.
+- `[P]` (47e) At a four-point `κ` the pair rises by exactly `e` iff an even number of outsiders sit at chord `e/2`. Otherwise the rise is
+  governed by `ord ψ`, and `[T]` `ord ψ = e − 1` (rise `2e − 2`) on 600 sets.
+- `[T]` (47f) Of 63 two-cherry ties in 600 sets, 62 are closed by proved criteria. The set `[1, 3, 10, 11, 23, 26, 31]` needs
+  `ord ψ = e − 1`. The 20 trees of shape `1+(2+(2+2))` are closed whenever the least derivative term is unique.
+- `[D]` (47g) The tropical route is not shorter: it needs the same tie rule, plus a "never shallower" lemma that is non-trivial.
+- *Remaining for R2 at `N = 7`:* prove `ord ψ = e − 1`, and a "unique least derivative term" lemma at the other nodes. The prize is not proved.
+
 **The resonance route: the frequency-pulling series `[P]` / `[T]` / `[D]` / `[C]`** (harness `experiments/o026qo_lift_depth.py`, claim 17).
 *Dictionary.* `P(u) = Σ_{j≤8} h_j u^j` is the response function, `u₀ = w₀ − 1` the commensurate driving frequency, `r₁` the natural frequency,
 and `excess = v(u₀ − r₁) − 16` the small divisor. Nothing below uses Liouville, the product formula or norms.

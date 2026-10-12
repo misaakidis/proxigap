@@ -397,6 +397,16 @@ Claims.
       leaves 20 of 9842 labelled trees (shape 1 + (2 + (2 + 2))) to a three-term cancellation, where sampled lifts still give ord Q = 4;
       2500 sets: slack >= 4 always, the 97 tight sets all have two leading cherries (shapes (2+1)+4, 2+(1+4), 1+(3+3), 1+(2+(1+3))).
       Scratch (twins35): qnode.py, tie2.py, tierule.py, treecheck.py, exc8.py, p3node.py.
+  (47) The tie rule by the derivative in u.  [P] Difference times sum: b_J + b_K = D_(K-J)(x) E(J+K), E(s) = D_(2s+1)(z)/D_1(z) a unit
+      in u = x + 1/x (D_a + D_b = D_((a+b)/2) D_((a-b)/2)).  [P] On F2((u)) the odd part of f is x f', so ord f <= ord f' and squares
+      die; below the bit-0 root dlog delta = dlog E(s) (s = the sum of the representative classes) and ord(dlog E(s) + dlog E(s')) =
+      2^(v2(s-s')+1) - 2.  [P] Hence ord X <= t_c + ord (X/T_c)' with terms (t_mu - t_c) + 2^(v2(s_mu - s_c)+1) - 2: the separation
+      lemma's 2d - 2 is the log-derivative gap of two dipoles split at chord d.  [P] Pair tie rule: a tied pair rises by at most 2e - 2
+      (a tie with exactly one cherry next to kappa is impossible, so v2(s1 - s2) = b_e + 1); at a four-point kappa it rises by exactly e
+      iff an even number of outsiders sit at chord e/2, and otherwise T1/T2 - 1 = psi^2 mod pi^(2e-1), [T] ord psi = e - 1.  [T] SL at
+      kappa is closed by these criteria on 62 of 63 ties (600 sets); the 20 trees 1 + (2 + (2 + 2)) are closed by the derivative (least
+      term the outer cherry, 16 + 6 = 22 = r, SL with equality at the chord-4 node).  [D] The sigma-profile route needs the same ties.
+      Scratch (twins35): dcheck.py, dbound.py, dcover.py, dfam.py, tie3.py, oddx.py.
 Scratch runs (jetL; not repeated here): cubeorb.py (level 64, one class set per Galois orbit k -> a k, a = 1 mod 4, every lift: N = 11, 273
 orbits, maximum 184, two orbits above 112; N = 13, 35 orbits, maximum 176, one orbit above 112; no vanishing; the alignment law on every
 orbit and lift), cubes.py (near-cubes: at 64 every orbit with every lift for N = 7, 9; at 128 N = 7 (81 orbits, every lift), 9 (243), 15 (31),
@@ -405,7 +415,7 @@ with B >= 212 at 128, sampled), dlib.py (affine descent over the lift cube using
 Claim 29 scratch (twins35): census29.py / cen2.py (230 random seven-point sets: least family unique except 3 two-way ties; every
 size-2 least family and every tie a cherry swap), odd29.py (14 odd-weight sets), tie29.py (8 two-way ties), swaplaw.py (40 + 10
 deciding pairs at N = 7, 9; at N = 9 two more are single-point moves, |U| = 4), dmove.py (124 random double moves), madic.py.
-Runtime: about 2.5 minutes (149 s measured).  The prize is not proved.
+Runtime: about 2.7 minutes (162 s measured).  The prize is not proved.
 """
 import itertools
 import random
@@ -3675,4 +3685,133 @@ if __name__ == "__main__":
     assert (nl, rr) == (2, 14) and e46 == 8 and oQ == 4                                         # orbit: the quad's cherries, kappa tight
     print(f"(46) Q = sigma3 sigma7/sigma5^2 = sum rho_i rho_j (w_i+w_j)^4 = sum_nu delta^4 rho(B) rho(B^c); leading X terms are cherries; "
           f"odd lead => ord Q >= 8; tied pair => kappa term 4e - 2r; 9 sets [{time.time() - t0:.0f} s]")
+    # ---- (47): the tie rule by the derivative in u ----
+    # (47a) [P] Difference times sum.  b_J = D_(4J+1)(z)/D_1(z) (z^2 = x, D_n(z) = z^n + z^-n), and D_a + D_b = D_((a+b)/2) D_((a-b)/2), so
+    #   b_J + b_K = D_(K-J)(x) E(J+K),  E(s) = D_(2s+1)(z)/D_1(z) = 1 + sum_(i<=s) D_i(x) = x^-s (1 + x^(2s+1))/(1 + x),
+    # a Dickson polynomial in u = x + 1/x of the class difference times a unit of the class sum (cos a - cos b = sin sin).
+    # (47b) [P] Derivative lemma.  Every quantity here lies in F2((u)); with d/dx, x f' = u df/du is the odd-u part of f, so
+    # ord f <= ord f' (pi-ticks) and squares have zero derivative.  D_n(x) is a square for n even, so for a node below the bit-0 root
+    # dlog delta = dlog E(s), s = the sum of the two representative classes, and ord(dlog E(s) + dlog E(s')) = 2^(v2(s - s') + 1) - 2.
+    # (47c) [P] Normalised derivative bound.  For any node term T_c, X/T_c = sum_mu T_mu/T_c and (T_mu/T_c)' = (T_mu/T_c)(dlog delta_mu
+    # + dlog delta_c) (Lambda^2 is a square), so ord X <= t_c + ord (X/T_c)', whose terms have orders (t_mu - t_c) + 2^(v2(s_mu - s_c)+1) - 2;
+    # a uniquely least term bounds ord X.  The constant 2d - 2 of the separation lemma is this term for two dipoles split at chord d.
+    # (47d) [P] Pair tie rule.  For two tied leading cherries (common ancestor kappa, chord e = 2^(b+1)), T1/T2 = (E(s2)/E(s1)) x square,
+    # so ord(T1/T2 - 1) <= ord (T1/T2)' = 2^(v2(s1 - s2) + 1) - 2; and v2(s1 - s2) = b + 1, because s1 - s2 = 2(p1 - p2) + (D1 - D2) and a tie
+    # with exactly one cherry at chord 2e is impossible (it would need d2 + 2 s2' = 2e(|K2| - 1) against d2 + 2 s2' >= 4e(|K2| - 1)).
+    # Hence the pair rises by at most 2e - 2.
+    # (47e) [P] Parity at a four-point kappa.  All factors of T1/T2 then have depth >= e and their pi^e coefficients add: E(s2)/E(s1)
+    # gives 1, each outsider at chord e/2 gives 1, everything else is deeper.  So the pair rises by exactly e iff an even number of
+    # outsiders sit at chord e/2.  Otherwise T1/T2 - 1 = psi^2 mod pi^(2e-1), psi = (x^(-g/2) - 1) + eta sum_o 1/(w_q1 + w_o) (g = s2 - s1,
+    # eta = w_q1 + w_q2), and [T] ord psi = e - 1, so the rise is 2e - 2 (every odd-parity tie among 600 sets, tie3.py).
+    # (47f) [T] SL at kappa: of 63 two-cherry ties (600 sets), 62 are closed by proved criteria: (47c) with a unique least term
+    # <= 2e - 2 (39), or (47e) with the remaining terms deeper than t* + e (even parity), or with a unique least other term <= e (odd
+    # parity).  The last one, [1, 3, 10, 11, 23, 26, 31], needs ord psi = e - 1.  The 20 trees of shape 1 + (2 + (2 + 2)): the least
+    # term of (47c) is the outer cherry, at (t3 - t*) + 2 d_nu - 2 = 16 + 6 = 22 = r, which is the separation lemma at the chord-4 node
+    # with equality (ord Q = 4).
+    # (47g) [D] The sigma-profile route is not shorter: its exact steps reproduce (46d) (second differences >= the root chord give
+    # ord Q >= 8 when sigma5 is exact), and sigma5 is inexact exactly at the ties of X, which need (47d) - (47f) anyway.
+    def der47(p):
+        r_, i = 0, 1
+        while p >> i:
+            if i & 1 and (p >> i) & 1:
+                r_ |= 1 << (i - 1)
+            i += 1
+        return r_
+
+    def od47(a, b_):
+        """ord of (a/b)' for polynomials a, b (bits)"""
+        return ord1(F2L(cm44(der47(a), b_) ^ cm44(a, der47(b_)))) - 2 * ord1(F2L(b_))
+    rnd = random.Random(47)
+    for _ in range(40):                                                                       # (47a)
+        J, K = sorted(rnd.sample(range(0, 60), 2))
+        H_ = 2 * K
+        bJ = ((1 << (4 * J + 1)) - 1) << (H_ - 2 * J)
+        bK = ((1 << (4 * K + 1)) - 1) << (H_ - 2 * K)
+        rhs = cm44((1 << (2 * (K - J))) | 1, (1 << (2 * (J + K) + 1)) - 1)
+        lhs = bJ ^ bK
+        assert lhs >> ((lhs & -lhs).bit_length() - 1) == rhs
+    for _ in range(40):                                                                       # (47b)
+        s1, s2 = rnd.sample(range(1, 200), 2)
+        if (s1 - s2) % 2:
+            continue
+        E1, E2 = (1 << (2 * s1 + 1)) - 1, (1 << (2 * s2 + 1)) - 1
+        assert od47(E1, E2) == 2 ** (v2(abs(s1 - s2)) + 1) - 2
+
+    def terms47(J):
+        ks = [1 + 4 * j for j in J]
+        H_ = (max(ks) - 1) // 2
+        bb = [((1 << k_) - 1) << (H_ - (k_ - 1) // 2) for k_ in ks]
+        N = len(bb)
+        Fp = []
+        for i in range(N):
+            p_ = 1
+            for a in range(N):
+                if a != i:
+                    p_ = cm44(p_, bb[i] ^ bb[a])
+            Fp.append(p_)
+        D = 1
+        for f_ in Fp:
+            D = cm44(D, f_)
+        oD = ord1(F2L(D))
+        lam = []
+        for i in range(N):
+            p_ = 1
+            for j in range(N):
+                if j != i:
+                    p_ = cm44(p_, Fp[j])
+            lam.append(p_)
+        nodes = []
+
+        def walk(t_):
+            if isinstance(t_, int):
+                return
+            bit, A, B = t_
+            la, lb = leaves44(A), leaves44(B)
+            ra, rb = min(la, key=lambda i: J[i]), min(lb, key=lambda i: J[i])
+            if J[rb] < J[ra]:
+                A, B, la, lb, ra, rb = B, A, lb, la, rb, ra
+            Lb = 0
+            for j in lb:
+                Lb ^= lam[j]
+            T = cm44(bb[ra] ^ bb[rb], cm44(Lb, Lb))
+            nodes.append(dict(d=2 ** (bit + 1), A=la, B=lb, ra=ra, rb=rb, s=J[ra] + J[rb], T=T,
+                              o=ord1(F2L(T)) - 2 * oD if T else None))
+            walk(A)
+            walk(B)
+        walk(trie44(J, list(range(N))))
+        Xn = 0
+        for n_ in nodes:
+            Xn ^= n_["T"]
+        return nodes, Xn, ord1(F2L(Xn)) - 2 * oD, oD
+
+    def tie47(J):
+        nodes, Xn, oX, oD = terms47(J)
+        ts = min(n_["o"] for n_ in nodes if n_["o"] is not None)
+        c1, c2 = [n_ for n_ in nodes if n_["o"] == ts]
+        e = chord45(J, c1["rb"], c2["rb"])
+        assert v2(abs(c1["s"] - c2["s"])) == v2(e) and od47(c1["T"], c2["T"]) == 2 * e - 2       # (47d)
+        rise = ord1(F2L(c1["T"] ^ c2["T"])) - 2 * oD - ts
+        assert rise <= 2 * e - 2                                                                # (47d)
+        kap = [i for i in range(len(J)) if (J[i] - J[c1["rb"]]) % (e // 2) == 0]
+        nout = sum(1 for i in range(len(J)) if i not in kap and chord45(J, i, c1["rb"]) == e // 2)
+        if len(kap) == 4:
+            assert (rise == e) == (nout % 2 == 0)                                               # (47e)
+        best = None
+        for c in (c1, c2):
+            assert oX - ts <= od47(Xn, c["T"])                                                  # (47c)
+            pr = sorted((n_["o"] - ts + (0 if n_["d"] == 2 else 2 ** (v2(abs(n_["s"] - c["s"])) + 1) - 2)) for n_ in nodes
+                        if n_ is not c and n_["o"] is not None)
+            if len(pr) == 1 or pr[1] > pr[0]:
+                assert od47(Xn, c["T"]) == pr[0]                                                # (47c): the unique least term
+                best = pr[0] if best is None else min(best, pr[0])
+        return e, rise, oX - ts, nout, len(kap), best
+    out47 = []
+    for J in exc46[:3] + exc46[4:7] + [[0, 1, 2, 4, 8, 9, 12], [0, 1, 3, 11, 19, 27, 33], [1, 3, 10, 11, 23, 26, 31]]:
+        out47.append(tie47(J))
+    assert all(o_[:5] in ((4, 6, 6, 3, 4), (4, 6, 4, 3, 4)) for o_ in out47[:6])                 # (45c) ties: odd parity, rise 6
+    assert out47[6] == (8, 14, 14, 1, 4, 14)                                                  # orbit: odd parity, rise 2e - 2
+    assert out47[7] == (16, 16, 22, 0, 4, 22)                                                 # 1 + (2 + (2 + 2)): derivative gives r
+    assert out47[8][:5] == (8, 14, 12, 1, 4)                                                  # the case left to ord psi = e - 1
+    print(f"(47) chord = D_(K-J) E(J+K); ord f <= ord f' on F2((u)); pair rise <= 2e - 2 and = e iff even outsiders at e/2 "
+          f"(|kappa| = 4); normalised derivative bound on {len(out47)} tie sets [{time.time() - t0:.0f} s]")
     print("all claims pass.  The prize is not proved.")
