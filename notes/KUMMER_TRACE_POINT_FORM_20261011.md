@@ -2677,6 +2677,23 @@ comparisons that avoid the resolved pair.
 *Checks `[T]`.* The factor lemma held on 327 families, the merge statements on 2,944 series merges, the slot statements on 8,000 runs, and 16
 multi-way ties were found, 8 of them checked by series.
 
+**The cap and the split part at a tie `[P]` / `[T]` / `[X]`** (harness `experiments/o026ql_general_trie.py`, claims 20–21).
+- *The cap is never absorbed `[P]`.* In the both-sides-used case, the least-energy family's far class has the least `β` in the far slot, because
+  swapping in any other far cherry costs energy. So it is the slot's least class, and it uses the odd-led direction. The far slot is therefore
+  cascaded and inert, and the cap is its minimum `2α + 2`. It stays an item to the end, so the process ends at or below it after any number of
+  rounds.
+- *The split part at a tie.*
+  - `[X]` The G2 digit bound need not exceed a tie's final value. In `SP17`
+    (`J = {0, 2, 8, 10, 14, 18, 22, 24, 26, 30, 50, 86, 98, 152, 392, 398, 414}`, `x = 0`), the tie at `m* = 104` resolves at 111. The split families
+    on three cherries of the inner node have digit bound 108, though their exact order is 136.
+  - `[P]` Theorem 24.2 applied per type, with its matching (a chord between the two half-open points is paid only once), gives these types
+    120, 112 and 120.
+  - `[P]` A split family touching no absorbed cherry lies above the final value, because its comparison family is still live.
+  - `[T]` For split families touching the tie: outside the inner node the digit bound suffices; inside it, the larger of the two bounds does.
+    There were no failures in about 60,000 families.
+- *Consequence.* With one lone point, `ord σ₅ ≤ e_C + W_even − 1` holds at every tie, given that the split part lies above the final value. That
+  condition is `[P]` away from the tie and `[T]` at it.
+
 *What carries over beyond the basic model:* the row identity, the pole form, the product law, linear loss with pairing, and the parity of
 deeper diagonals. *What does not yet:* the case tables, which use the basic model's slot facts (one lone point, two perfect trees,
 `t ≥ κ + 1`, `β ≥ t + 2`). Open: several lone points (a parity version of the odd-led residue), demoted (non-perfect) cherries, more than two
@@ -2699,6 +2716,22 @@ trees, and a recursion-level form of the cap. The top step of the condensation r
   leaves almost no room for the lift part `u`.
 - So for `N ≥ 9` the accounting must use the excess directly (framework §173: at nine points `u = 0` except on three-pair seeds), not the
   seven-point split. The model is exact only below `3n/4`, so values above that are model values.
+
+**What the proved law gives for lemma (S), recomputed with `e_C` `[T]`** (harness `experiments/o026ql_general_trie.py`, claim 22). The table
+above used `ẽ`, while the proved law uses `e_C ≥ ẽ`.
+- Conventions: at level `n` the points lie in `[0, n/4)`, and 1 tick = 4 `T`-units.
+- Method: exhaustive over tree shapes, by a dynamic programme on the trie, checked against brute force.
+
+| level `n` | max of `(e_C − e_min) + W_even − 1` | true max skeleton, `N = 7 … 21` | excess target `2n − 16` |
+|---|---|---|---|
+| 64 | 92 (`= 2n − 36`), 230 shapes | 44 … 80 | 112 |
+| 128 | 220 (`= 2n − 36`), 26,795 shapes | 92 … 200 | 240 |
+| 256 | 468 for `N ≤ 21` (6.76 million shapes); `2n − 36` needs more points | 188 … `≥ 400` | 496 |
+
+- `max(e_C − e_min) = n/4 − 6` `T`-units.
+- `ẽ = e_C` on every shape checked: all of level 64, and 1,500 sampled shapes at level 128. So the proved floor reproduces the old table exactly.
+- Hence the proved law bounds the skeleton by `2n − 36` ticks at levels 64 and 128, 20 below the excess target.
+- It is still a two-turn bound. For `N ≥ 9` the accounting must use the excess directly, so lemma (S) in the framework's split is not obtained.
 
 ### 27.5g The Artin–Schreier coordinate `[P]` / `[T]` / `[C]`
 

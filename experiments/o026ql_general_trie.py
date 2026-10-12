@@ -1,4 +1,4 @@
-"""o026ql -- one lone point, every trie: the uniform law at family level, and its ties (claims 8-19) (note KUMMER_TRACE_POINT_FORM_20261011.md, 27.5f, Theorem 27.16).
+"""o026ql -- one lone point, every trie: the uniform law at family level, and its ties (claims 8-22) (note KUMMER_TRACE_POINT_FORM_20261011.md, 27.5f, Theorem 27.16).
 
 Model and engine as in o026qk (imported; precision P = 3200 bits): x = 1 + pi, T = x + 1/x, y(j) = Box_(1+4j); all orders are T-orders.
 Configuration: J = {x} + k cherries (N = 2k + 1), the cherries' trie arbitrary.  A cherry a = {p_a, p_a + s_a} has level beta_a = v2 s_a and
@@ -148,6 +148,23 @@ Claims (each asserted below with counts).
       deepest-first split never gets stuck, and every pair is a merge of (17), which uses only the pair's equality.  So multi-way ties
       reduce to two-way merges.  In MW17 the twin diagonals (5,14), (5,30) sum to 1192, the deeper diagonal of the merged tree (o026qk E1),
       leaving the two-way pair (2,2), (4,14): the canonical merge.  Deepest first pairs differently; both reach 1167 = ord sigma_5.
+  (20) [P] F19, the cap of F4(c) is never absorbed.  F* has the least energy, and x + K + (F*'s near cherry) has energy eps_K + eps_near +
+      2^(kappa+2) for every cherry K of the far slot T_kappa, so F*'s far class has the least beta there, hence the least mass (class
+      range); F*'s far side is all of that class in T_kappa and uses the odd-led direction, so alpha_kappa is odd: T_kappa is cascaded,
+      hence inert ((18)), and the cap is its minimum 2 alpha_kappa + 2.  So the cap stays an item, the process ends at or below it, and
+      the rescue of F4(c) holds after any number of rounds.
+  (21) [P] / [T] F20, split committees at a tie.  [X] The hope that the G2 digit bound beats m* by more than 2^(kappa_1+1) - 1: in SP17
+      the split families on three cherries of the inner node have digit bound 108 <= 111, the final value (m* = 104, kappa_1 = 2).
+      [P] Theorem 24.2 per type, with its matching (each half-open point gives up one chord at it, and a chord between the two
+      half-open points pays only once) gives those types 120, 112, 120 > 111; the exact order is 136.  [P] A split family touching no
+      absorbed family's cherry sits above the final value: the digit lemma's comparison family through its cherries is live, so it
+      is >= the final value.  [T] Touching the tie: outside the inner node N2 the digit bound alone exceeds the final value, inside N2
+      the larger of the digit bound and the matched type floor does (and the whole split part does, (16)).
+  (22) [T] F21, what the proved law gives for lemma (S).  Level n: points in [0, n/4), ticks = 4 T-units.  Exhaustive over 2-adic tree
+      shapes (a dynamic programme over the trie for e_min, e_C and W_even, checked against brute force): the maximum of
+      (e_C - e_min) + W_even - 1 is 23 T = 92 ticks = 2n - 36 at n = 64 (230 shapes) and 55 T = 220 ticks = 2n - 36 at n = 128 (26,795
+      shapes), with max(e_C - e_min) = n/4 - 6 T-units; at n = 256 with N <= 21 (6.76 million shapes, scratch) it is 117 T = 468 ticks.
+      The same as the e~ table: e~ = e_C on every shape checked (all of level 64, a sample of level 128).
 Named sets (asserted; cherries as (base, partner)):
   NT9 = {1,11,33,38,43,49,51,81,83}, x = 38, cherries (1,33), (11,43), (49,81), (51,83), one class (5, 0): a nested near-twin at nine points
         (the outer node at kappa = 1 and the node at level 3 inside it), x at depth 0 = kappa - 1: m* = 100, ord sigma_5 = 103 = m* + 3,
@@ -166,6 +183,12 @@ Named sets (asserted; cherries as (base, partner)):
   MW17 = {0,2,14,18,30,46,62,66,146,514,526,530,542,558,574,578,658}, x = 0, eight cherries of class (9, 1): a four-way tie at m* = 1160,
         the face (2,2) and the three families inside the perfect sub-cube 14 + {16, 32}; split into nested pairs (deepest first) it
         resolves at 1167 = m* + g_2 = ord sigma_5; e_C = 1048, W_even = 640.
+  SP17 = {0,2,8,10,14,18,22,24,26,30,50,86,98,152,392,398,414}, x = 0: the tie (2,2), (3,2) at m* = 104 resolves at 111 = ord sigma_5; the
+        three split families on (2,98), (10,26), (18,50) have digit bound 108, matched type floors 120, 112, 120, exact order 136;
+        e_C = 88, W_even = 146.
+Counts for (20)-(22) (seeds 20261027-20261029): 20,000 tries for F4(c) (119 caps, all in inert slots); 120 tie configurations
+(720 split families touching no absorbed cherry, 3,246 touching the tie outside N2, 93 inside N2 of which 6 need the matched floor);
+lemma (S): 230 + 26,795 shapes, 246 brute-force checks of the dynamic programme and of e~ = e_C.
 Counts for (17)-(19) (seeds 20261023-20261026): 45 families for the factor lemma and 40 relocation pairs (series); 6,000 process runs
 (2,028 merges: beta lemma, parity); 16 series configurations (32 merges, 16 with a group, 7 one level down; 26 group forms); 8,000 runs
 for slots (10,539 slot bounds, 1,180 inert cascaded slots, 2,821 path comparisons, 2,116 one-slot merges); 30,000 runs for multi-way ties
@@ -182,8 +205,8 @@ rounds), 4 by series.
 Counts (seeds 20261012 and 20261013): F1 122 series subset sums (38 using the odd-led direction); F2 80 random tries, 792 refined families by
 series (F* odd-led-used on 0/1/2 sides: 44/34/2); F3 4,000 tries (6,824 class sets, 2,318 using the odd-led direction); F4 20,000 tries
 (F* off x's path 4,552; on it with <= 1 side used 15,276, one used 3,576; both used 245: cap 196, face 49; F* alone over the bound 10;
-least slack 2); F5 80 series; F6 40,000 tries with 38 even ties, all nested 2-way with x above, 10 by series (1 second round); 6 named sets.
-Runtime: about 170 seconds.  The prize is not proved.
+least slack 2); F5 80 series; F6 40,000 tries with 38 even ties, all nested 2-way with x above, 10 by series (1 second round); 7 named sets.
+Runtime: about 180 seconds.  The prize is not proved.
 """
 import itertools
 import random
@@ -998,6 +1021,170 @@ def part_F18(rnd, n_formula, n_series):
             done += 1
             check("(19) F18 (series): ord sigma_5 = the value after nested pairing", tor(sigma5(J)) == fin, (J, fin))
 
+# ---------------- (20)-(22) F19-F21: the absorbed cap, split committees at ties, what the law gives for lemma (S) ----------------
+def part_F19(rnd, n):
+    for it in range(n):
+        ch, x, J = make_slots(rnd) if it % 3 == 0 else make(rnd, rnd.randrange(3, 13), rnd.choice([4, 5, 6, 7]), xtra=rnd.choice([0, 1, 2]))
+        fam, form, sides, E = families(ch, x)
+        eC = min(E.values())
+        for key in [kk for kk, e in E.items() if e == eC]:
+            d, pre, c0, c1 = key
+            if not on_xpath(key, x): continue
+            B0, B1 = sides[key]
+            sd = [dict(B=B, c=c, used=wf(B, c[1]) != cw(B)) for B, c in ((B0, c0), (B1, c1))]
+            if sum(s_['used'] for s_ in sd) < 2: continue
+            far = [s_ for s_ in sd if s_['c'][1] == d][0]; near = [s_ for s_ in sd if s_['c'][1] != d][0]
+            if far['c'][0] > near['c'][0]: continue
+            tf = top(far['B'])
+            capk = [kk for kk in fam if kk[0] == tf and kk[2] == far['c'] and kk[3] == far['c'] and far['B'][0] % (1 << tf) == kk[1]][0]
+            info, P, hc = slot_info(ch, x, form)
+            betas = set(b for a, a2, b in ch if v2(x - a) == d)
+            check("(20) [P] F19: F* has least energy, so its far class has the least beta in the far slot T_kappa", far['c'][0] == min(betas))
+            check("(20) [P] F19: hence T_kappa is cascaded (its least mass uses the odd-led direction)", info[d]['casc'])
+            check("(20) [P] F19: the cap is T_kappa's inert minimum h = 2 alpha + 2", form[capk] == info[d]['h'] == 2 * info[d]['alpha'] + 2)
+            fin, log, end = process(ch, x, form, assert_inv=False, split_multi=True)
+            check("(20) [P] F19: the cap is never absorbed, so the process ends at or below it", not any(capk in r['omem'] + r['imem'] for r in log) and fin <= form[capk])
+            check("(20) F19: the law at the end", fin - eC <= W_even(J) - 1)
+
+def wcode_set(A):
+    i = 0
+    while True:
+        if sum(1 for a in A if (i & a) == i) % 2: return i
+        i += 1
+def chord_(a, b): return 1 << v2(a - b)
+def gt_wB(B, d, beta, m):
+    levels = list(range(d + 1, beta)); best = None
+    f = {l: ((1 << (l + 1)) - 1) if m == l - 1 else (1 << l) for l in levels}
+    for r_ in range(0, len(levels) + 1):
+        for Jl in itertools.combinations(levels, r_):
+            if sum(1 for K in B if all((K[0] >> l) & 1 for l in Jl)) % 2:
+                val = sum(f[l] for l in Jl)
+                if best is None or val < best: best = val
+    return best
+def split_families(chs, x):
+    """the H = 2 split families (o026qj (13)): class sets B_K x B_u x B_w on the sides of the two meeting nodes"""
+    b = {c_: chord_(*c_) for c_ in chs}; mu = {c_: chord_(x, c_[0]) for c_ in chs}; cls = {c_: (b[c_], mu[c_]) for c_ in chs}
+    def side_set(c_, d): return tuple(sorted(z for z in chs if cls[z] == cls[c_] and (z[0] - c_[0]) % (1 << (d + 1)) == 0))
+    out = {}
+    for K in chs:
+        for u, w in itertools.combinations([c_ for c_ in chs if c_ != K], 2):
+            trio = {'K': K, 'u': u, 'w': w}
+            dd = {(i, j): v2(trio[i][0] - trio[j][0]) for i, j in itertools.combinations('Kuw', 2)}
+            d1 = min(dd.values()); low = [p_ for p_, dv in dd.items() if dv > d1]
+            if not low: continue
+            d2 = dd[low[0]]; dep = {c_: (d2 if c_ in low[0] else d1) for c_ in 'Kuw'}
+            BK, Bu, Bw = (side_set(trio[c_], dep[c_]) for c_ in 'Kuw')
+            key = (BK, frozenset([Bu, Bw]))
+            if key not in out: out[key] = (BK, Bu, Bw, dep['K'], dep['u'], dep['w'])
+    return out
+def fam_digit_LB(chs, x, BK, Bu, Bw, dK, du, dw):
+    """o026qj's split-family digit bound (claims 13-19)"""
+    b = {c_: chord_(*c_) for c_ in chs}; mu = {c_: chord_(x, c_[0]) for c_ in chs}; m = {c_: v2(x - c_[0]) for c_ in chs}
+    K, u, w = BK[0], Bu[0], Bw[0]; eps = lambda c_: b[c_] + 2 * mu[c_]
+    wK = wcode_set([c_[0] for c_ in BK]); wfK = gt_wB(list(BK), dK, v2(K[0] - K[1]), m[K])
+    U = b[u] + wcode_set([c_[0] for c_ in Bu]); W = b[w] + wcode_set([c_[0] for c_ in Bw])
+    P3u = min(3 * b[u], eps(u) + gt_wB(list(Bu), du, v2(u[0] - u[1]), m[u]))
+    P3w = min(3 * b[w], eps(w) + gt_wB(list(Bw), dw, v2(w[0] - w[1]), m[w]))
+    eK, bK, mK = eps(K), b[K], mu[K]
+    return min(eK + 4 * mK + wK + U + W + min(U, W), eK + 2 * mK + bK + wK + min(U + P3w, P3u + W),
+               eK + 2 * mK + wK + U + W + 3 * min(U, W), eK + 2 * mK + wK + min(2 * U + P3w, P3u + 2 * W),
+               eK + bK + wK + 2 * U + 2 * W + 2 * min(U, W), eK + wfK + min(P3u + 4 * W, 4 * U + P3w))
+def type_floor(x, K, u, w):
+    """Theorem 24.2 for one type (K full, u and w half-open), with its matching: each half-open point gives up one chord at it, and a chord
+    between the two half-open points only once"""
+    B = [x, K[0], K[1], u[0], w[0]]
+    e = sum(chord_(a, c) for a, c in itertools.combinations(B, 2))
+    cu = [(chord_(u[0], z), z) for z in B if z != u[0]]; cw_ = [(chord_(w[0], z), z) for z in B if z != w[0]]
+    best = max(a + c for a, za in cu for c, zc in cw_ if not (za == w[0] and zc == u[0]))
+    return e + chord_(*u) + chord_(*w) - best
+
+def part_F20(rnd, n_cfg):
+    done = 0
+    while done < n_cfg:
+        which = ('window', 'chain', 'slots')[done % 3]
+        ch, x, J = window_config(rnd, 33) if which == 'window' else chain_config(rnd) if which == 'chain' else make_slots(rnd)
+        fam, form, sides, E = families(ch, x)
+        lo = min(form.values())
+        if sum(1 for v in form.values() if v == lo) % 2 == 1: continue
+        fin, log, end = process(ch, x, form, assert_inv=False, split_multi=True)
+        if not log or log[0]['ntie'] != 2: continue
+        done += 1
+        A = set(k for r in log for k in r['omem'] + r['imem'])
+        Achs = set(a for k in A for a in sides[k][0] + sides[k][1])
+        N2 = log[0]['inner']; d2 = N2[0]
+        chs = [(a, a2) for a, a2, b in ch]
+        for (BK, Bu, Bw, dK, du, dw) in split_families(chs, x).values():
+            cs = [c_[0] for c_ in BK + Bu + Bw]
+            LB = fam_digit_LB(chs, x, BK, Bu, Bw, dK, du, dw)
+            if not (set(cs) & Achs):
+                check("(21) [P] F20: a split family touching no absorbed family: digit bound > a live family >= the final value", LB > fin)
+                continue
+            if all(c % (1 << d2) == N2[1] for c in cs):
+                TF = min(type_floor(x, K, u, w) for K in BK for u in Bu for w in Bw)
+                check("(21) [T] F20: inside the inner node N2: max(digit bound, matched type floor) > the final value", max(LB, TF) > fin)
+                COUNT["(21) F20: inside N2, %s" % ('digit bound suffices' if LB > fin else 'matched floor needed')] += 1
+            else:
+                check("(21) [T] F20: touching the tie, outside N2: digit bound > the final value", LB > fin)
+
+def shape_recs(L):
+    """all 2-adic tree shapes of depth L (points in [0, 2^L)), with the DP vectors of least energies (any 5-subset / closed) and W_even"""
+    INF_ = 10 ** 9
+    def comb(EA, EB, nA, nB, two):
+        out = [INF_] * 6
+        for k0 in range(min(5, nA) + 1):
+            if EA[k0] >= INF_: continue
+            for k1 in range(min(5 - k0, nB) + 1):
+                if EB[k1] >= INF_: continue
+                v = 2 * EA[k0] + 2 * EB[k1] + k0 * k1
+                if v < out[k0 + k1]: out[k0 + k1] = v
+        if two: out[1] = INF_
+        return tuple(out)
+    S = [(1, (0, 0) + (INF_,) * 4, (0, 0) + (INF_,) * 4, frozenset(), (0,))]
+    for _ in range(L):
+        new = [(n, tuple(2 * v if v < INF_ else INF_ for v in Ea), tuple(2 * v if v < INF_ else INF_ for v in Ec), frozenset(2 * w for w in W),
+                tuple(2 * p for p in pts)) for (n, Ea, Ec, W, pts) in S]
+        for i in range(len(S)):
+            for j in range(i, len(S)):
+                (nA, EaA, EcA, WA, pA), (nB, EaB, EcB, WB, pB) = S[i], S[j]
+                new.append((nA + nB, comb(EaA, EaB, nA, nB, False), comb(EcA, EcB, nA, nB, nA + nB == 2),
+                            frozenset([2 * w for w in WA] + [2 * w for w in WB] + [1] + [2 * w + 1 for w in WA & WB]),
+                            tuple(sorted([2 * p for p in pA] + [2 * p + 1 for p in pB]))))
+        S = new
+    return S
+def floors_brute(J):
+    pts = list(J); part = {}
+    for p in pts:
+        best = max(chord_(p, z) for z in pts if z != p); near = [z for z in pts if z != p and chord_(p, z) == best]
+        if len(near) == 1:
+            q = near[0]; b2 = max(chord_(q, z) for z in pts if z != q)
+            if b2 == best and [z for z in pts if z != q and chord_(q, z) == b2] == [p]: part[p] = q
+    emin = eC = et = 10 ** 9
+    for B in itertools.combinations(pts, 5):
+        e = sum(chord_(a, c) for a, c in itertools.combinations(B, 2)); emin = min(emin, e); Bs = set(B)
+        half = [u for u in B if u in part and part[u] not in Bs]
+        if not half: eC = min(eC, e)
+        et = min(et, e + sum(chord_(u, part[u]) - max(chord_(u, w) for w in B if w != u) for u in half))
+    return emin, eC, et
+def part_F21(rnd):
+    for L, want in ((4, 23), (5, 55)):
+        S = shape_recs(L); best = -1
+        for (n, Ea, Ec, W, pts) in S:
+            if n % 2 == 0 or n < 5: continue
+            best = max(best, Ec[5] - Ea[5] + max(W) - 1)
+        n_level = 4 << L
+        check("(22) [T] F21: exhaustive max over shapes of (e_C - e_min) + W_even - 1 = 2n - 36 ticks (ticks = 4 T-units)",
+              best == want and 4 * best == 2 * n_level - 36, (L, best))
+        check("(22) [T] F21: max (e_C - e_min) = n/4 - 6 T-units", max(Ec[5] - Ea[5] for (n, Ea, Ec, W, pts) in S if n % 2 and n >= 5) == n_level // 4 - 6)
+        sample = [sh for sh in S if sh[0] % 2 and sh[0] >= 5 and sh[0] <= 13]
+        for (n, Ea, Ec, W, pts) in (sample if L == 4 else rnd.sample(sample, 150)):
+            emin, eC, et = floors_brute(pts)
+            check("(22) F21: the shape DP reproduces e_min, e_C (brute force) and W_even (o026qk)", (Ea[5], Ec[5], max(W)) == (emin, eC, W_even(list(pts))))
+            check("(22) [T] F21: e~ = e_C on the shapes (so the two tables coincide)", et == eC)
+    # level 256, N <= 21: the exhaustive maximiser (a scratch run over 6.76 million two-child shapes) and the 2n - 36 bound needing N >= 33
+    J21 = [0, 1, 3, 4, 7, 11, 15, 19, 23, 27, 31, 33, 35, 36, 39, 43, 47, 51, 55, 59, 63]
+    emin, eC, et = floors_brute(J21)
+    check("(22) [T] F21: level 256, N = 21 maximiser: (e_C - e_min) + W_even - 1 = 117 T = 468 ticks", eC - emin + W_even(J21) - 1 == 117)
+
 # ---------------- named sets ----------------
 NAMED = {
     'NT9': ([1, 11, 33, 38, 43, 49, 51, 81, 83], 38, dict(mstar=100, s5=103, eC=76, We=48)),
@@ -1007,6 +1194,7 @@ NAMED = {
     'CB27': ([0, 1, 3, 5, 13, 17, 21, 29, 37, 45, 53, 61, 65, 67, 129, 193, 259, 261, 269, 273, 277, 285, 293, 301, 309, 317, 323], 0,
              dict(mstar=516, s5=527, eC=396, We=320)),
     'MW17': ([0, 2, 14, 18, 30, 46, 62, 66, 146, 514, 526, 530, 542, 558, 574, 578, 658], 0, dict(mstar=1160, s5=1167, eC=1048, We=640)),
+    'SP17': ([0, 2, 8, 10, 14, 18, 22, 24, 26, 30, 50, 86, 98, 152, 392, 398, 414], 0, dict(mstar=104, s5=111, eC=88, We=146)),
 }
 def part_named():
     for name, (J, x, want) in NAMED.items():
@@ -1034,6 +1222,22 @@ def part_named():
                   [((4, 1), (6, 1), 516, 'FF'), ((1, 1), (2, 1), 524, 'FF')])
             S = fam_series(fam); pair = [k for k in form if k[:2] in ((4, 1), (6, 1)) and form[k] == 516]
             check("(7) CB27: the round-1 pair alone resolves at 532 = 516 + 16", len(pair) == 2 and tor(S[pair[0]] ^ S[pair[1]]) == 532)
+        if name == 'SP17':
+            fin, log, end = process(ch, x, form, assert_inv=False, split_multi=True)
+            chs = [(a, a2) for a, a2, bb in ch]
+            sf = [v for v in split_families(chs, x).values() if set(c_[0] for c_ in v[0] + v[1] + v[2]) == {2, 10, 18}]
+            ex_ = []
+            for (BK, Bu, Bw, dK, du, dw) in sf:
+                s_ = 0
+                for K in BK:
+                    for u in Bu:
+                        for w in Bw:
+                            for p_ in u:
+                                for q_ in w: s_ ^= V([x, *K, p_, q_])
+                ex_.append((fam_digit_LB(chs, x, BK, Bu, Bw, dK, du, dw), min(type_floor(x, K, u, w) for K in BK for u in Bu for w in Bw), tor(s_)))
+            check("(7) SP17: the tie at 104 resolves at 111 = 104 + g_2; the split families on (2,98), (10,26), (18,50) have digit bound 108 <= 111, "
+                  "matched type floors 120, 112, 120 > 111, and exact order 136", fin == 111 and len(ex_) == 3 and all(e[0] == 108 and e[2] == 136 for e in ex_)
+                  and sorted(e[1] for e in ex_) == [112, 120, 120], ex_)
         if name == 'MW17':
             tied = sorted(kk[:2] for kk, v in form.items() if v == lo)
             fin, log, end = process(ch, x, form, assert_inv=False, split_multi=True)
@@ -1066,7 +1270,11 @@ if __name__ == "__main__":
     part_F16_merges(random.Random(20261024), 6000, 16)
     part_F17(random.Random(20261025), 8000)
     part_F18(random.Random(20261026), 30000, 8)
-    print("F16-F18: %.0f s" % (time.time() - t1))
+    print("F16-F18: %.0f s" % (time.time() - t1)); t1 = time.time()
+    part_F19(random.Random(20261027), 20000)
+    part_F20(random.Random(20261028), 120)
+    part_F21(random.Random(20261029))
+    print("F19-F21: %.0f s" % (time.time() - t1))
     part_named()
     for key in sorted(COUNT): print("%-110s %7d" % (key, COUNT[key]))
     print("ALL ASSERTS PASSED  %.0f s" % (time.time() - t0))
