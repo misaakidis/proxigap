@@ -4444,6 +4444,22 @@ claim 27).
 - *Harness repair.* Banking claims 130–133 (commit 2c4e992f) reused the function name `cluster_claims`. That silently shadowed claims 31–34,
   which then did not run. The function is now `single_cluster_claims`, and claims 31–34 run and pass again. The prize is not proved.
 
+**(49) The `τ`-profile at `m = 3`: no one-tick excess `[P]` / `[T]`** (harness `experiments/o026qn_bridge_excess.py`, claim 49).
+- `[P]` *The inner sum.* For a pair `b, c` (`σ = b + c`, `π = bc`), `V(a,b,c)·e₂(a,b,c) = σ(σa³ + (σ² + π)a² + π²)`. The additive collapse of
+  o026qp claim 127 therefore survives except for the `a³` term.
+  - With `η = w₀ + c₁`: **`T₁ = Q₅(K₁ − c₁) + s₂η⁴ + s₂⁴η + Q₃(K₀)s₂²`**, where `Q₅ = P₅ + P₁⁵`. This is the twin of
+    `S₁ = Q(c₁) + s₂η² + s₂²η`.
+  - `T₂ = 0`.
+  - The odd half's extra term is harmless: `Q₃(K₀) = σ₃(K₀)` is translation-invariant and at least `6d` deep.
+- `[P]` *`τ`'s single-cluster law:* `ord Q₅(K) ≥ ord P₁(K) + 3δ`, by the same recentring recursion.
+  - Odd|odd nodes have margin `≥ 5δ`.
+  - At even|even nodes, `Q₅ = Q₅′ + Q₅″ + P₁″A(A³ + P₁″³)` with `A = P₁′ + c`. The cross term has order exactly `ord P₁″ + 4δ`.
+  - The law needs the cancellation bound `k ≤ δ`, which is o026qp claim 135, now `[P]`.
+- `[P]` (via o026qp 135) **`ord T₁ = ord P₁(K₁) + 4d` always: at `m = 3` the `τ`-profile has no one-tick excess**, unlike `σ`'s `S₁`.
+  `[T]` Checked on 150 sets and 1,500 clusters (`k ≤ δ` at all 718 even|even nodes).
+- So both profiles' `m = 3` gluing laws are now proved. Open: `m ≥ 5` for both (the collapse fails), and the induction to o026qp claim 123's
+  increments. The prize is not proved.
+
 **The resonance route: the frequency-pulling series `[P]` / `[T]` / `[D]` / `[C]`** (harness `experiments/o026qo_lift_depth.py`, claim 17).
 *Dictionary.* `P(u) = Σ_{j≤8} h_j u^j` is the response function, `u₀ = w₀ − 1` the commensurate driving frequency, `r₁` the natural frequency,
 and `excess = v(u₀ − r₁) − 16` the small divisor. Nothing below uses Liouville, the product formula or norms.

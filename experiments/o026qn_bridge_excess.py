@@ -415,6 +415,14 @@ Claims.
       [T] Exact on 127 four-point ties; with it SL at kappa is fixed by proved rules on every tie sampled (six-point kappa by (47c)).
       [X] A uniquely least derivative term is not general (24 of 63 ties tie at 2e - 2).  Open: the six-point pair law and a case-free
       reason one rule always applies.  Scratch (twins35): pairlaw.py, cater.py.
+  (49) The tau-profile at m = 3 (o026qp claims 123-133).  [P] V(a,b,c) e2(a,b,c) = sigma (sigma a^3 + (sigma^2 + pi) a^2 + pi^2) is a cubic in
+      the odd half's point, so the collapse of claim 127 survives up to sigma Q3(K0); with centring (w0 = s2) and recentring at c1:
+      T_1 = Q5(K1 - c1) + s2 eta^4 + s2^4 eta + Q3(K0) s2^2 (Q5 = P5 + P1^5), the twin of S_1 = Q(c1) + s2 eta^2 + s2^2 eta, and T_2 = 0.
+      Q3(K0) = sigma3(K0) is translation invariant and >= 6d deep, so the leading term is s2 eta^4.  [P] tau's single-cluster quantity Q5
+      recentres like Q3: odd|odd gives ord Q5 >= ord P1 + 5 delta; even|even Q5 = Q5' + Q5'' + P1'' A (A^3 + P1''^3), A = P1' + c, so the
+      law ord Q5 >= ord P1 + 3 delta is again exactly claim 132's k <= delta (the same Lucas-carry lemma), while tau at m = 3 needs only
+      k <= 2 delta - 1: modulo that, ord T_1 = ord P1(K1) + 4d always, so tau has no one-tick excess at m = 3.  [T] 150 sets, 1,500
+      clusters (718 even|even, k <= delta at all, 261 at equality 3 delta).  Scratch (twins35): tau3.py, tau5c.py.
 Scratch runs (jetL; not repeated here): cubeorb.py (level 64, one class set per Galois orbit k -> a k, a = 1 mod 4, every lift: N = 11, 273
 orbits, maximum 184, two orbits above 112; N = 13, 35 orbits, maximum 176, one orbit above 112; no vanishing; the alignment law on every
 orbit and lift), cubes.py (near-cubes: at 64 every orbit with every lift for N = 7, 9; at 128 N = 7 (81 orbits, every lift), 9 (243), 15 (31),
@@ -423,7 +431,7 @@ with B >= 212 at 128, sampled), dlib.py (affine descent over the lift cube using
 Claim 29 scratch (twins35): census29.py / cen2.py (230 random seven-point sets: least family unique except 3 two-way ties; every
 size-2 least family and every tie a cherry swap), odd29.py (14 odd-weight sets), tie29.py (8 two-way ties), swaplaw.py (40 + 10
 deciding pairs at N = 7, 9; at N = 9 two more are single-point moves, |U| = 4), dmove.py (124 random double moves), madic.py.
-Runtime: about 2.5 minutes (151 s measured).  The prize is not proved.
+Runtime: about 2.6 minutes (153 s measured).  The prize is not proved.
 """
 import itertools
 import random
@@ -3869,4 +3877,130 @@ if __name__ == "__main__":
     assert out48[6:] == [(8, 14, 14), (16, 16, 22), (8, 14, 12), (16, 24, 24), (16, 30, 30), (16, 24, 24)]
     print(f"(48) pair rise at a four-point kappa: e, 2e - 2 or 2e - 2 d* by the outsider levels, exact on {len(out48)} ties "
           f"[{time.time() - t0:.0f} s]")
+    # ---- (49): the tau-profile at m = 3 (o026qp claims 123-133, the twisted committee sums) ----
+    # tau_3 = sum_(|B| = 3) V(B) e2(B) over centred points (sum w = 0), u-orders, top split K = K0 (odd) + K1 (even), chord d.
+    # (49a) [P] The inner sums.  For a pair b, c (sigma = b + c, pi = b c), V(a, b, c) e2(a, b, c) = sigma (sigma a^3 + (sigma^2 + pi) a^2
+    # + pi^2): a cubic in the third point, so the extra e2 weight breaks the additive collapse of claim 127 only through the a^3 term.
+    # Summing over the odd half, sum_(K0) f(a) = f(w0) + sigma Q3(K0), Q3 = P3 + P1^3; summing over pairs of the even half,
+    # sum sigma^2 = s2^2, sum (sigma^3 + sigma pi) = P3(K1), sum sigma pi^2 = P3 P1^2 + P5; centring gives w0 = sum_(K0) w = s2 = sum_(K1) w.
+    # Recentring at c1 in K1 (sum (c + x)^5 = P5(x) + c P1^4 + c^4 P1 over an even set), with eta = w0 + c1 (order d):
+    #   T_1 = sum_(a in K0, b<c in K1) V e2 = Q5(K1 - c1) + s2 eta^4 + s2^4 eta + Q3(K0) s2^2,    Q5 = P5 + P1^5,
+    # the twin of claim 127's S_1 = Q(c1) + s2 eta^2 + s2^2 eta, and T_2 = 0 (as S_2 = 0): the pair sums of an odd half vanish.
+    # (49b) [P] The odd half's term is harmless: for an odd cluster Q3 = e3 + e1 e2 = sigma3(K0) is translation invariant, of order >= 6d,
+    # so Q3(K0) s2^2 sits >= 2d + ord s2 below the leading s2 eta^4 (order ord s2 + 4d); s2^4 eta sits >= 3d below.
+    # (49c) [P] tau's single-cluster quantity Q5(K) = P5 + P1^5 (x = w - c, c in K, |K| even; reference-independent at the law's precision).
+    # Odd|odd node (chord delta, c the references' chord, s = P1' + P1''): Q5 = P5' + P5'' + c^4 P1' + c P1'^4 + s^5, so ord Q5 >= ord P1 + 5 delta.
+    # Even|even node: Q5 = Q5' + Q5'' + P1'' A (A^3 + P1''^3), A = P1' + c (order delta), the cross term of order exactly ord P1'' + 4 delta.
+    # By induction (base |K| = 2: Q5 = 0), ord Q5 >= ord P1 + 4 delta - k, k = ord(P1' + P1'') - min(ord P1', ord P1''): the single-cluster law
+    #   ord Q5(K) >= ord P1(K) + 3 delta  holds exactly when claim 132's bound k <= delta does (the same Lucas-carry lemma),
+    # while tau at m = 3 needs only ord Q5(K1) > ord P1(K1) + 4d, which follows from the weaker k <= 2 delta - 1 (delta >= 2d).
+    # (49d) [P modulo k <= 2 delta - 1] No one-tick excess for tau at m = 3: ord T_1 = ord P1(K1) + 4d exactly, its leading term s2 eta^4
+    # never meets a tie (Q5 sits >= 3 delta - 4d >= 2d below it given claim 132, and strictly below given the weaker bound), unlike
+    # sigma's S_1, whose tie at Q(c1) gives claim 128's one-tick excess.
+    # (49e) [T] T_1 identity and exactness on 150 seven-point sets (all splits); 1,500 clusters of 4, 6, 8 points: odd|odd margins >= 5 delta,
+    # the even|even recursion exact, k <= delta at all 718 even|even nodes, margin >= 3 delta with equality at 261 (tau3.py, tau5c.py).
+    UM49 = (1 << 600) - 1
+
+    def um49(a, b_):
+        r_ = 0
+        while a:
+            r_ ^= b_ << ((a & -a).bit_length() - 1)
+            a &= a - 1
+        return r_ & UM49
+
+    def uo49(a):
+        return (a & -a).bit_length() - 1 if a else None
+
+    def ub49(k_):
+        s_ = (k_ - 1) // 2
+        return sum(1 << c for c in range(s_ + 1) if comb(s_ + c, 2 * c) % 2)
+
+    def up49(a, m):
+        r_ = 1
+        for _ in range(m):
+            r_ = um49(r_, a)
+        return r_
+
+    def ps49(xs, m):
+        s_ = 0
+        for x_ in xs:
+            s_ ^= up49(x_, m)
+        return s_
+
+    def V49(p_):
+        r_ = 1
+        for a, b_ in itertools.combinations(p_, 2):
+            r_ = um49(r_, a ^ b_)
+        return r_
+
+    def e2_49(a, b_, c):
+        return um49(a, b_) ^ um49(a, c) ^ um49(b_, c)
+    rnd = random.Random(49)
+    cnt49 = 0
+    for _ in range(40):
+        js = rnd.sample(range(rnd.choice([16, 32, 64])), 7)
+        bb = [ub49(1 + 4 * j) for j in js]
+        bbar = 0
+        for t_ in bb:
+            bbar ^= t_
+        w = [t_ ^ bbar for t_ in bb]
+        bit = 0
+        while len({(j >> bit) & 1 for j in js}) == 1:
+            bit += 1
+        d = 1 << bit
+        I0 = [i for i in range(7) if not (js[i] >> bit) & 1]
+        I1 = [i for i in range(7) if (js[i] >> bit) & 1]
+        A, Bh = (I0, I1) if len(I0) % 2 else (I1, I0)
+        T1 = T2 = 0
+        for a in A:
+            for b_, c in itertools.combinations(Bh, 2):
+                T1 ^= um49(V49([w[a], w[b_], w[c]]), e2_49(w[a], w[b_], w[c]))
+        for a, a2 in itertools.combinations(A, 2):
+            for b_ in Bh:
+                T2 ^= um49(V49([w[a], w[a2], w[b_]]), e2_49(w[a], w[a2], w[b_]))
+        assert T2 == 0                                                                          # (49a)
+        c1 = w[Bh[0]]
+        xs = [w[b_] ^ c1 for b_ in Bh]
+        s2 = ps49([w[b_] for b_ in Bh], 1)
+        assert s2 == ps49([w[a] for a in A], 1) == ps49(xs, 1)
+        q5 = ps49(xs, 5) ^ up49(s2, 5)
+        q3 = ps49([w[a] for a in A], 3) ^ up49(s2, 3)
+        eta = s2 ^ c1
+        assert uo49(eta) == d
+        assert T1 == q5 ^ um49(s2, up49(eta, 4)) ^ um49(up49(s2, 4), eta) ^ um49(q3, um49(s2, s2))  # (49a)
+        if s2:
+            assert uo49(T1) == uo49(s2) + 4 * d and (not q5 or uo49(q5) > uo49(s2) + 4 * d)       # (49d)
+            assert not q3 or uo49(q3) >= 6 * d                                                  # (49b)
+        cnt49 += 1
+    st49 = {"odd": 0, "even": 0}
+    for _ in range(300):
+        n = rnd.choice([4, 6, 8])
+        js = rnd.sample(range(rnd.choice([16, 32, 64, 128])), n)
+        bit = 0
+        while len({(j >> bit) & 1 for j in js}) == 1:
+            bit += 1
+        dl = 1 << bit
+        wa = [ub49(1 + 4 * j) for j in js if not (j >> bit) & 1]
+        wb = [ub49(1 + 4 * j) for j in js if (j >> bit) & 1]
+
+        def q5c(ws):
+            xs = [x_ ^ ws[0] for x_ in ws]
+            p1 = ps49(xs, 1)
+            return ps49(xs, 5) ^ up49(p1, 5), p1
+        Q, P1 = q5c(wa + wb)
+        if not P1:
+            continue
+        if len(wa) % 2:
+            assert not Q or uo49(Q) >= uo49(P1) + 5 * dl                                         # (49c) odd|odd
+            st49["odd"] += 1
+            continue
+        Qa, Pa = q5c(wa)
+        Qb, Pb = q5c(wb)
+        Av = Pa ^ wa[0] ^ wb[0]
+        assert Q == Qa ^ Qb ^ um49(um49(Pb, Av), up49(Av, 3) ^ up49(Pb, 3))                      # (49c) even|even
+        k = uo49(P1) - min(x_ for x_ in (uo49(Pa), uo49(Pb)) if x_ is not None)
+        assert k <= dl and (not Q or uo49(Q) >= uo49(P1) + 3 * dl)                               # (49c) [T] with claim 132's bound
+        st49["even"] += 1
+    print(f"(49) tau at m = 3: T_1 = Q5(K1 - c1) + s2 eta^4 + s2^4 eta + Q3(K0) s2^2, T_2 = 0, ord T_1 = ord s2 + 4d on {cnt49} sets; "
+          f"Q5 recursion on {sum(st49.values())} clusters [{time.time() - t0:.0f} s]")
     print("all claims pass.  The prize is not proved.")
