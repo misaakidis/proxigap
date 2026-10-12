@@ -308,6 +308,15 @@ Claims.
       Lambda' = B^2 for Lambda = A^2 + x B^2), so R2 <=> ord(d Lambda/dx) >= ord sigma5(b) - 2.  [T] ord tau - ord sigma5 is even for
       the twist tau = x d sigma5/dx, and Lambda + tau is never deeper than both.  Table (ord sigma5(b), ord Lambda, ord D_z sigma5,
       ord tau, d): named 66, 83, 67, 66, 36; tie set 58, 63, 59, 58, 12; d = 4 set 50, 51, 51, 50, 4.  Scratch (twins35): deriv.py.
+  (37) Taylor pieces of P in the mean.  [P] With b = w + bbar (sum w = 0, N odd) and H_k = Delta^[k] P along the diagonal, D0 P = 0
+      forces every odd piece to vanish (Delta^[2m+1] = Delta^[1] Delta^[2m]): P(w + bbar) = sum_m bbar^(2m) H_2m(w), and with centred
+      weights Lambda = sum_m bbar^(2m) D_zeta H_2m(w), bbar a unit.  [T] (Schwartz-Zippel over GF(2^31), N = 7, 9, 11) the pieces are
+      universal e-polynomials of the centred points: H_(2N-4) = e3^2 (N = 1 mod 4), H_(2N-6) = e3 e5, H_(2N-8) = e7 e3 + e5^2 + e5 e3 e2 +
+      e4 e3^2 = e3 X + e5^2 = sigma5 (+ e5^2 for N = 1 mod 4), X = e7 + e2 e5 + e3 e4, e3 = P3; for N = 7, H4 = e7 e3 e2 + e6 e3^2 + e5^2 e2
+      + e5 e4 e3, H2 = e7^2 + e7 e4 e3 + e6 e5 e3, H0 = e7^2 e2 + e7 e6 e3.  [T] Termwise ord D_zeta H_2m >= ord sigma5 - 1 on 33 sets; on
+      the 29 aligned ones the top term D_zeta(e3 e5) sits at exactly ord sigma5 - 1.  [D] R2 follows from the termwise bound, hardest
+      case the Wronskian bound ord(e5 D_zeta e3 + e3 D_zeta e5) >= ord(e3 X + e5^2) - 1.  Scratch (twins35): htay.py, hid.py, h8id.py,
+      e35.py, wgap.py.
 Scratch runs (jetL; not repeated here): cubeorb.py (level 64, one class set per Galois orbit k -> a k, a = 1 mod 4, every lift: N = 11, 273
 orbits, maximum 184, two orbits above 112; N = 13, 35 orbits, maximum 176, one orbit above 112; no vanishing; the alignment law on every
 orbit and lift), cubes.py (near-cubes: at 64 every orbit with every lift for N = 7, 9; at 128 N = 7 (81 orbits, every lift), 9 (243), 15 (31),
@@ -316,7 +325,7 @@ with B >= 212 at 128, sampled), dlib.py (affine descent over the lift cube using
 Claim 29 scratch (twins35): census29.py / cen2.py (230 random seven-point sets: least family unique except 3 two-way ties; every
 size-2 least family and every tie a cherry swap), odd29.py (14 odd-weight sets), tie29.py (8 two-way ties), swaplaw.py (40 + 10
 deciding pairs at N = 7, 9; at N = 9 two more are single-point moves, |U| = 4), dmove.py (124 random double moves), madic.py.
-Runtime: about 2.2 minutes (134 s measured).  The prize is not proved.
+Runtime: about 2.2 minutes (131 s measured).  The prize is not proved.
 """
 import itertools
 import random
@@ -2576,4 +2585,126 @@ if __name__ == "__main__":
     assert t1 == (66, 83, 67, 66, 36) and t2 == (58, 63, 59, 58, 12) and t3 == (50, 51, 51, 50, 4)
     print(f"(36) D_z sigma5 >= sigma5 + 1, Lambda = sigma5 - 1 when aligned: no sigma5-route; ord Lambda odd, R2 <=> ord Lambda' >= "
           f"ord sigma5 - 2; table named/tie/d4 = {t1}, {t2}, {t3} [{time.time() - t0:.0f} s]")
+    # ---- (37): Taylor pieces of P in the mean, and the Wronskian form of R2 ----
+    # (37a) [P] Only even pieces.  With b_j = w_j + bbar (bbar = sum b, so sum w = 0 for N odd), P(w + t) = sum_k t^k H_k(w) with
+    # H_k = Delta^[k] P (Hasse derivatives along the diagonal Delta = sum_j d_j).  D0 P = Delta P = 0, and Delta^[1] Delta^[2m] =
+    # (2m + 1) Delta^[2m+1] = Delta^[2m+1] in characteristic 2, so every odd piece vanishes: P(w + bbar) = sum_m bbar^(2m) H_2m(w).  With
+    # centred weights zeta_j = z_j + zbar (allowed, sum_j d_j P = 0), Lambda = sum_m bbar^(2m) D_zeta H_2m(w); bbar is a unit.
+    # (37b) [T] (Schwartz-Zippel at random points of GF(2^31) on the hyperplane sum w = 0, coefficients solved in the basis of products of
+    # e_k, k >= 2) the pieces are universal e-polynomials: H_(2N-4) = e3^2 (N = 1 mod 4), H_(2N-6) = e3 e5, H_(2N-8) = e7 e3 + e5^2 + e5 e3 e2 +
+    # e4 e3^2 = sigma5 (N = 3 mod 4; sigma5 + e5^2 for N = 1 mod 4), i.e. sigma5 = e3 X + e5^2 with X = e7 + e2 e5 + e3 e4 (e3 = P3);
+    # for N = 7: H4 = e7 e3 e2 + e6 e3^2 + e5^2 e2 + e5 e4 e3, H2 = e7^2 + e7 e4 e3 + e6 e5 e3, H0 = e7^2 e2 + e7 e6 e3.
+    # (37c) [T] Termwise: ord D_zeta H_2m >= ord sigma5 - 1 for every m on 33 sets (N = 7, 9); on the 29 aligned sets the top term decides,
+    # D_zeta(e3 e5) at exactly ord sigma5 - 1; ord D_zeta e3 = ord e3, ord D_zeta e5 = ord e5, and pi D_zeta(e3 e5) + sigma5 cancels only 2
+    # to 18 beyond sigma5 (no deep identity).
+    # (37d) [D] So R2 follows from the termwise bound, whose hardest case is the Wronskian bound
+    #   ord(e5 D_zeta e3 + e3 D_zeta e5) >= ord(e3 X + e5^2) - 1,   zeta_j a root of x zeta^2 + (1 + x) b_j zeta + 1 (centred).
+    def tay_pieces(w, zeta, N):
+        """coefficients [t^k] and [t^k eps] of P(w + t + eps zeta) over F2L[t, eps]/(eps^2): (H_k, D_zeta H_k)"""
+        def mul(a, b_):
+            r = {}
+            for (i, e_), u_ in a.items():
+                for (j, f_), v_ in b_.items():
+                    if e_ + f_ > 1:
+                        continue
+                    k_ = (i + j, e_ + f_)
+                    r[k_] = r[k_] + u_ * v_ if k_ in r else u_ * v_
+            return r
+
+        def add(a, b_):
+            r = dict(a)
+            for k_, v_ in b_.items():
+                r[k_] = r[k_] + v_ if k_ in r else v_
+            return r
+        e_ = [{(0, 0): F2L(1)}] + [{} for _ in range(N)]
+        for j in range(N):
+            v_ = {(0, 0): w[j], (1, 0): F2L(1), (0, 1): zeta[j]}
+            for r in range(N, 0, -1):
+                e_[r] = add(e_[r], mul(v_, e_[r - 1]))
+        P_ = add(add(mul(mul(e_[1], e_[3]), mul(e_[N - 1], e_[N - 1])), mul(mul(add(e_[3], mul(e_[1], e_[2])), e_[N - 1]), e_[N])),
+                 mul(e_[2], mul(e_[N], e_[N])))
+        return ({k_: P_.get((k_, 0), F2L(0)) for k_ in range(2 * N + 3)}, {k_: P_.get((k_, 1), F2L(0)) for k_ in range(2 * N + 3)})
+
+    rnd = random.Random(37)
+    aligned_top = 0
+    for ks in [named, [5, 9, 149, 165, 173, 221, 253], [9, 33, 41, 77, 149, 193, 197]] + \
+            [sorted(rnd.sample(range(1, 256, 4), 7)) for _ in range(4)]:
+        N = len(ks)
+        b = [boxF(k_) for k_ in ks]
+        z = [F2L(1, -(k_ + 1) // 2) for k_ in ks]
+        bbar, zbar = F2L(0), F2L(0)
+        for t_ in b:
+            bbar = bbar + t_
+        for t_ in z:
+            zbar = zbar + t_
+        w = [t_ + bbar for t_ in b]
+        zeta = [t_ + zbar for t_ in z]
+        H, DH = tay_pieces(w, zeta, N)
+        assert all(not H[k_].b and not DH[k_].b for k_ in H if k_ % 2)                    # (37a) odd pieces vanish
+        Lam, bk = F2L(0), F2L(1)
+        for k_ in range(2 * N + 3):
+            Lam = Lam + bk * DH[k_]
+            bk = bk * bbar
+        Lam2 = F2L(0)
+        for j in range(N):
+            Lam2 = Lam2 + z[j] * dPj(b, j)
+        assert (Lam + Lam2).b == 0
+        s5 = F2L(0)
+        for T in itertools.combinations(range(N), 5):
+            p_ = F2L(1)
+            for a, c_ in itertools.combinations(T, 2):
+                p_ = p_ * (b[a] + b[c_])
+            s5 = s5 + p_
+        e = esym_list(w, N)
+        X = e[7] + e[2] * e[5] + e[3] * e[4]
+        assert (H[2 * N - 8] + s5).b == 0 and (H[2 * N - 6] + e[3] * e[5]).b == 0 and (e[3] * X + e[5] * e[5] + s5).b == 0   # (37b), N = 7
+        o5 = ord1(s5)
+        assert all(ord1(DH[k_]) >= o5 - 1 for k_ in DH if DH[k_].b)                         # (37c) termwise
+        if ord1(Lam) == o5 - 1:
+            assert ord1(DH[2 * N - 6]) == o5 - 1
+            aligned_top += 1
+    assert aligned_top >= 3
+    # (37b) Schwartz-Zippel identification of the top pieces for N = 7, 9, 11 over GF(2^31)
+    def gpm(a, b_):
+        r = [0] * (len(a) + len(b_) - 1)
+        for i, x_ in enumerate(a):
+            if x_:
+                for j, y_ in enumerate(b_):
+                    if y_:
+                        r[i + j] ^= gm(x_, y_)
+        return r
+
+    def gpa(a, b_):
+        n_ = max(len(a), len(b_))
+        return [(a[i] if i < len(a) else 0) ^ (b_[i] if i < len(b_) else 0) for i in range(n_)]
+    for N in (7, 9, 11):
+        for _ in range(3):
+            w = [rnd.randrange(1, 1 << GM) for _ in range(N - 1)]
+            last = 0
+            for x_ in w:
+                last ^= x_
+            w.append(last)
+            e_ = [[1]] + [[0] for _ in range(N)]
+            for wj in w:
+                for r in range(N, 0, -1):
+                    e_[r] = gpa(e_[r], gpm([wj, 1], e_[r - 1]))
+            Pt = gpa(gpa(gpm(gpm(e_[1], e_[3]), gpm(e_[N - 1], e_[N - 1])), gpm(gpm(gpa(e_[3], gpm(e_[1], e_[2])), e_[N - 1]), e_[N])),
+                     gpm(e_[2], gpm(e_[N], e_[N])))
+            ev = [1] + [0] * N
+            for wj in w:
+                for r in range(N, 0, -1):
+                    ev[r] ^= gm(wj, ev[r - 1])
+            coef = lambda k_: Pt[k_] if k_ < len(Pt) else 0
+            s5v = gm(ev[7], ev[3]) ^ gm(ev[5], ev[5]) ^ gm(gm(ev[5], ev[3]), ev[2]) ^ gm(gm(ev[4], ev[3]), ev[3])
+            assert coef(2 * N - 6) == gm(ev[3], ev[5])
+            assert coef(2 * N - 8) == (s5v if N % 4 == 3 else s5v ^ gm(ev[5], ev[5]))
+            if N % 4 == 1:
+                assert coef(2 * N - 4) == gm(ev[3], ev[3])
+            assert all(coef(k_) == 0 for k_ in range(1, 2 * N + 3, 2))
+            if N == 7:
+                assert coef(4) == gm(gm(ev[7], ev[3]), ev[2]) ^ gm(gm(ev[6], ev[3]), ev[3]) ^ gm(gm(ev[5], ev[5]), ev[2]) ^ gm(gm(ev[5], ev[4]), ev[3])
+                assert coef(2) == gm(ev[7], ev[7]) ^ gm(gm(ev[7], ev[4]), ev[3]) ^ gm(gm(ev[6], ev[5]), ev[3])
+                assert coef(0) == gm(gm(ev[7], ev[7]), ev[2]) ^ gm(gm(ev[7], ev[6]), ev[3])
+    print(f"(37) P(w + bbar) has only even pieces; H_(2N-6) = e3 e5, H_(2N-8) = e3 X + e5^2 (= sigma5); termwise D_zeta H_2m >= sigma5 - 1, "
+          f"top term decides on {aligned_top} aligned sets [{time.time() - t0:.0f} s]")
     print("all claims pass.  The prize is not proved.")

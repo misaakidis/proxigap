@@ -3989,6 +3989,30 @@ claim 27).
   `ord(e₅D_ζe₃ + e₃D_ζe₅) ≥ ord(e₃X + e₅²) − 1`: the same pair `(e₃, e₅)` as a Hankel on one side and a Wronskian on the other.
   The prize is not proved.
 
+**(37) The certificate expanded in the mean: the committee Hankel reappears as a Wronskian `[P]` / `[T]` / `[D]`** (harness `experiments/o026qn_bridge_excess.py`, claim 37).
+
+- `[P]` (37a) *Only even pieces.* With `H_k = Δ^{[k]}P` the Hasse pieces along the diagonal `Δ = Σ_j∂_j`: `D₀P = ΔP = 0` and
+  `Δ^{[2m+1]} = Δ^{[1]}Δ^{[2m]}` in characteristic 2, so every odd piece vanishes. Hence `P(w + b̄) = Σ_m b̄^{2m}H_{2m}(w)` and
+  `Λ = Σ_m b̄^{2m}D_ζH_{2m}(w)`, with centred weights `ζ` and `b̄` a unit (asserted on 7 sets).
+- `[T]` (37b) *Universal pieces* (Schwartz–Zippel over `GF(2^31)`, `N = 7, 9, 11`).
+  - `H_{2N−4} = e₃²` (when `N ≡ 1 mod 4`).
+  - `H_{2N−6} = e₃e₅`.
+  - `H_{2N−8} = e₃X + e₅² = σ₅`, with `X = e₇ + e₂e₅ + e₃e₄` and `e₃ = P₃`; when `N ≡ 1 mod 4` it is `σ₅ + e₅²`. This is the `e`-form of
+    `σ₅ = P₃P₇ + P₅²`.
+  - For `N = 7`: `H₄ = e₇e₃e₂ + e₆e₃² + e₅²e₂ + e₅e₄e₃`, `H₂ = e₇² + e₇e₄e₃ + e₆e₅e₃`, `H₀ = e₇²e₂ + e₇e₆e₃`.
+- `[T]` (37c) `ord D_ζH_{2m} ≥ ord σ₅ − 1` for every `m` on 33 sets. On the 29 aligned sets the top term `D_ζ(e₃e₅)` sits at exactly
+  `ord σ₅ − 1`.
+- `[D]` (37d) *Reduction.* R2 follows from the termwise bound. Its hardest case is the Wronskian bound
+  `ord(e₅D_ζe₃ + e₃D_ζe₅) ≥ ord(e₃X + e₅²) − 1`: the pair `(e₃, e₅)` appears as a Hankel on the committee side and as a Wronskian on the
+  certificate side.
+- `[T]` / `[D]` *Next (scratch, to be banked).*
+  - Interpolate the centred weight as `ζ_j = a(w_j)`. The power-weight Wronskians are `W₁ = W₂ = W₄ = 0`, `W₀ = e₅e₂ + e₄e₃`,
+    `W₃ = e₇e₃ + e₅²`, `W₆ = e₃W₃`. So `σ₅ = W₃ + e₃W₀`: the weight `w³` produces the Hankel.
+  - For `N = 7` exactly: `W_ζ = (a₃ + a₅e₂ + a₆e₃)σ₅ + a₅(e₇P₅ + e₆e₃²)`, with `ord a₃ = −1`. The single lost tick is the Jacobian
+    `(1 + x)b` of the weight's quadratic `xζ² + (1 + x)bζ + 1 = 0`.
+  - R2 at `N = 7` then rests on two order facts: `ord a₃ = −1` (with `ord a₅, ord a₆ ≥ −3`), and `ord(e₇P₅ + e₆e₃²) ≥ ord σ₅ + 2`.
+  - The prize is not proved.
+
 **The resonance route: the frequency-pulling series `[P]` / `[T]` / `[D]` / `[C]`** (harness `experiments/o026qo_lift_depth.py`, claim 17).
 *Dictionary.* `P(u) = Σ_{j≤8} h_j u^j` is the response function, `u₀ = w₀ − 1` the commensurate driving frequency, `r₁` the natural frequency,
 and `excess = v(u₀ − r₁) − 16` the small divisor. Nothing below uses Liouville, the product formula or norms.
