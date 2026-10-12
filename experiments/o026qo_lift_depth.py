@@ -462,6 +462,24 @@ Claims.
       fully open piece: the lemma proves (W*)'s inequality on the covered class.  An exact-divisibility obstruction for the doubly
       cancelling class is not found: Phi_2n | B_J there would need the second layer (pair residuals plus the terms at offsets in
       (n/2, n)) to cancel as well, and so on, one half turn at a time.
+  (35) Iterating the half-turn lemma: the second layer decides 40 and 48, the descent is exact evaluation, and it does not terminate in an
+      obstruction.
+      [T] Second layer, computed exactly (scratch layer2.py; harness: three eleven-point lifts).  Group the terms c_j tau^j by offset, sum each group
+      exactly in Z[zeta], and record the residual offset of each group sum.  On the doubly cancelling kinks the least residual offset with
+      odd count is 40, 40 and 48 where the true closeness is 40, 40 and 48 (lifts 172 and 444 among them), but it is 80 on the deepest lift,
+      where the closeness is 104: there the residuals at equal offsets cancel again (third layer).  In every case the kink pair's residual
+      (offset 0, two terms -> 32) meets the residual of the three-term group at offset 32 (-> 32), and these two cancel: that is what
+      "doubly cancelling" means concretely.
+      [P] Why layer 1 has a horizon and layer 2 has none.  In layer 1 the summands are monomials c_j tau^j, and equal offsets force
+      j' - j = 0 mod n, so a cancelling pair goes at least n/2 deeper (claim 34).  From layer 2 on the summands are group sums, general
+      elements of Z[zeta]; two of them at equal valuation can cancel by a single tick, so "least odd offset" is not protected by any horizon.
+      It held at 40 and 48 here, but it is not a law [X].
+      [P] / [X] Termination as an obstruction.  The hierarchical grouping is exactly the evaluation of P(tau) = B_J(zeta_2n) (it ends at the
+      reduced representative mod Phi_2n(1 + T), whose valuation has no ties since its exponents are distinct mod n).  G = 0 is the case where
+      every layer cancels, and nothing in the descent forces some layer to have an odd count: the multiset of summands does not shrink
+      (each residual is a new element, and the reduction tau^n = -2w spawns new terms).  So the iteration decides each given kink, but it does
+      not prove that no kink is an accident; (O) is not completed by it.  What would complete it is a structural reason why some layer is odd,
+      for example a proof that the kink pair's residual and the offset-n/2 group cannot both be present with equal leading digits.
 Runtime: about 100 s (at load about 1).  The prize is not proved.
 """
 import itertools
@@ -1924,6 +1942,52 @@ def part34():
     print(f"(34) half-turn parity lemma: all 16 seven-point kink lifts have closeness = first odd offset (16, 24, 32) [{time.time() - t:.0f} s]")
 
 
+def part35():
+    t = time.time()
+    n = 64
+    Cy = Cyc(n)
+    MOD = _LP.MOD
+    sg = lambda x: x - MOD if x > MOD // 2 else x
+    from collections import defaultdict
+    res = {}
+    for L in (172, 444, 0):
+        ks = [c + n * ((L >> i) & 1) for i, c in enumerate(ELEVEN)]
+        B = formal_G(ks).B
+        Lb = len(B.a)
+        Bm = np.zeros((Lb, 400), dtype=np.int64)
+        row = np.zeros(400, dtype=np.int64)
+        row[0] = 1
+        for i in range(Lb):
+            Bm[i] = row
+            nxt = row.copy()
+            nxt[1:] = (row[1:] + row[:-1]) % MOD
+            row = nxt
+        c = [int(x) for x in (B.a @ Bm) % MOD]
+        Nf = {j: n * v2(cj) + j for j, cj in enumerate(c) if cj}
+        mn = min(Nf.values())
+        tau = Cy.sub(Cy.mono(1), Cy.mono(0))
+        pw = [Cy.mono(0)]
+        for j in range(1, 400):
+            pw.append(Cy.mul(pw[-1], tau))
+        groups = defaultdict(list)
+        for j, N_ in Nf.items():
+            if N_ - mn < 2 * n:
+                groups[N_ - mn].append(j)
+        cnt = {}
+        for o, js in groups.items():
+            sm = [0] * n
+            for j in js:
+                sm = Cy.add(sm, Cy.scal(sg(c[j]), pw[j]))
+            r = Cy.val(sm)
+            if r is not None:
+                cnt[r - mn] = cnt.get(r - mn, 0) + 1
+        pred = min((o for o, k in cnt.items() if k % 2), default=None)
+        clos = Cy.val(Cy.G(ks)) - mn
+        res[L] = (clos, pred)
+    assert res == {172: (40, 40), 444: (48, 48), 0: (104, 80)}
+    print(f"(35) second layer: closeness 40, 48 predicted; the deepest lift (104) needs a third layer [{time.time() - t:.0f} s]")
+
+
 if __name__ == "__main__":
     t0 = time.time()
     F7, F11 = part1_2_3()
@@ -1954,4 +2018,5 @@ if __name__ == "__main__":
     part32()
     part33()
     part34()
+    part35()
     print(f"all claims hold [{time.time() - t0:.0f} s].  The prize is not proved.")

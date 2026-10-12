@@ -181,12 +181,19 @@ Claims.
       random sets (d = 4 once), although the normalised units B/2(S)/Vand(eta_S) are not smooth along single moves in char 2 (faster than
       the Vandermonde on 9 of 630 moves): the uniform law's pairing does not transfer verbatim, and the inherited cancellation is a global
       property of the sum.  Open: the even-tier case.
+  (28) Even least tiers, tier by tier (char 2).  [X] on (27): with one common Laurent offset the normalised units fail single-move
+      smoothness on 1 of 630 moves, not 9 (the monomials x^s are units but differ between committees).  [T] Cumulative tier sums:
+      named set, the least tier (108, four committees) cancels to 188 in both sums; the next tier (124, ten) decides: s stops at 152, w at
+      180, final 152 against 188, d = 36.  Set (9,33,41,77,149,193,197): tiers 84 (4), 100 (8), 108 (6); after tier 100 the w-partial is 16
+      shallower than the s-partial (164 against 180); the tier-108 group decides, s at 120 and w at 124, d = 4.  So the w-sum does not copy
+      the s-sum's resolution step by step (partials can invert); d is the difference at the tier group where the s-sum's final order is
+      first attained.  Open: mapping these tier groups onto the family / tournament theory of section 27.5f, and the half-byte residues.
 Scratch runs (jetL; not repeated here): cubeorb.py (level 64, one class set per Galois orbit k -> a k, a = 1 mod 4, every lift: N = 11, 273
 orbits, maximum 184, two orbits above 112; N = 13, 35 orbits, maximum 176, one orbit above 112; no vanishing; the alignment law on every
 orbit and lift), cubes.py (near-cubes: at 64 every orbit with every lift for N = 7, 9; at 128 N = 7 (81 orbits, every lift), 9 (243), 15 (31),
 17 (31), 31 (1) on sampled lifts), umeasure.py / umeasure128.py (all odd-N shapes at 64, all nine- and eleven-point shapes and the 232 shapes
 with B >= 212 at 128, sampled), dlib.py (affine descent over the lift cube using claim 4: reproduces 112 / 184 / 176 at 64 and finds 344 at 128).
-Runtime: about 2.8 minutes (168 s measured).  The prize is not proved.
+Runtime: about 3 minutes.  The prize is not proved.
 """
 import itertools
 import random
@@ -1461,5 +1468,41 @@ if __name__ == "__main__":
             even_seen += 1
     assert odd_seen + even_seen == 4 and even_seen >= 1, (odd_seen, even_seen)
     print(f"(27) per-committee floors equal (w = s + 4N - 20); odd least tier => d = 0 ({odd_seen} odd, {even_seen} even tiers) "
+          f"[{time.time() - t0:.0f} s]")
+
+    # ---- (28): even least tiers, tier by tier (characteristic 2) ----
+    # (28a) [X] on claim 27's count: with one common Laurent offset (the monomials x^s are units but differ between committees) the
+    # normalised units fail single-move smoothness on 1 of 630 moves, not 9.
+    # (28b) [T] Where the w-sum leaves the s-sum.  Cumulative tier sums P_t = sum_(ord <= t) Vand(eta_S), Q_t = sum_(ord <= t) w_S:
+    # named set: the least tier (108, four committees) cancels to 188 in both; the next tier (124, ten committees) decides: the s-sum
+    # stops at 152, the w-sum at 180, final 152 against 188, d = 36.  Set (9,33,41,77,149,193,197): tiers 84 (4), 100 (8), 108 (6); after
+    # tier 100 the w-partial is 16 shallower than the s-partial (164 against 180), and the tier-108 group decides, s at 120 and w at 124:
+    # d = 4.  So the w-sum does not copy the s-sum's resolution step by step (partial sums can invert); d is the difference at the tier
+    # group where the s-sum's final order is first attained.
+    def tier_partials(ks):
+        N = len(ks)
+        eta = [F2L(1, k) + F2L(1, -k) for k in ks]
+        terms = []
+        for idx in itertools.combinations(range(N), 5):
+            S = [ks[i] for i in idx]
+            b, v = five_forms(S)
+            w = b
+            for k in range(N):
+                if k not in idx:
+                    w = w * eta[k] * eta[k]
+            terms.append((ord1(v), v, w))
+        out = []
+        for T in sorted(set(t for t, _, _ in terms)):
+            P, Qw = F2L(0), F2L(0)
+            for t, v, w in terms:
+                if t <= T:
+                    P, Qw = P + v, Qw + w
+            out.append((T, ord1(P), ord1(Qw) - (4 * N - 20)))
+        return out
+    tp = tier_partials(named)
+    assert tp[0] == (108, 188, 188) and tp[1] == (124, 152, 180) and tp[-1][1:] == (152, 188), tp
+    tp = tier_partials([9, 33, 41, 77, 149, 193, 197])
+    assert tp[0] == (84, 164, 164) and tp[1] == (100, 180, 164) and tp[2] == (108, 120, 124) and tp[-1][1:] == (120, 124), tp
+    print(f"(28) tier partials: named d = 36 decided at tier 124 (152 vs 180); d = 4 set inverts after tier 100 (180 vs 164) "
           f"[{time.time() - t0:.0f} s]")
     print("all claims pass.  The prize is not proved.")

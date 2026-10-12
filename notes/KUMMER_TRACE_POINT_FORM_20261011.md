@@ -3773,9 +3773,19 @@ claim 27).
 - `[P]`, given that: an odd least tier gives `d(J) = 0` exactly (9 of 9 random sets; 1 in the harness).
 - `[T]` With an even least tier the `s`-sum cancels 16 to 80 beyond it and the `w`-sum follows to the bit in 30 of 31 random sets (`d = 4` once); the
   named set `(1, 9, 17, 49, 69, 97, 101)` has an even least tier (108, attained by 4 committees) and `d = 36` (`j_B = 196`, `j_S = 152`), consistent
-  with claims 22–23. The normalised units fail single-move smoothness on 9 of 630 moves (at finite level, claim 13: 84 of 84), so the uniform law's
+  with claims 22–23. The normalised units fail single-move smoothness on 9 of 630 moves (at finite level, claim 13: 84 of 84) (`[X]` claim 28: with one common Laurent offset the count is 1 of 630; the per-committee monomials `x^s` had been mixed), so the uniform law's
   tie-pairing does not transfer verbatim.
 - *Open:* the even-tier case (the characteristic-2 lower squeeze) and the residues `d ≡ 0, 4 mod 8`. The prize is not proved.
+
+**Even least tiers, tier by tier `[X]` / `[T]` / `[C]`** (harness `experiments/o026qn_bridge_excess.py`, claim 28).
+- *Picture.* With an even least tier both committee sums cancel in stages, tier group by tier group, but not in step: the unit weights let the
+  certificate's sum lag behind `σ₅` at one stage and overtake it at the next. Its final depth is set at the tier group where `σ₅`'s own final order
+  first appears, and `d` is the extra cancellation the units buy there. The tie-pairing of the uniform law does not transfer stage by stage.
+- `[X]` *On claim 27:* with one common Laurent offset the normalised units fail single-move smoothness on 1 of 630 moves, not 9.
+- `[T]` Named set: the least tier (108, four committees) cancels to 188 in both sums; tier 124 (ten committees) decides, `σ₅` at 152 and the certificate
+  at 180 (`d = 36`). Set `(9, 33, 41, 77, 149, 193, 197)` (tiers 84 ×4, 100 ×8, 108 ×6): both cancel the least tier to 164; after tier 100 the
+  certificate's partial is 16 shallower (164 against 180); tier 108 decides with `d = 4`. Both decisive gaps (28, 4) are `≡ 4 mod 8`.
+- *Open:* mapping the deciding tier groups onto the family and tournament theory of §27.5f; the half-byte residues. The prize is not proved.
 
 **The resonance route: the frequency-pulling series `[P]` / `[T]` / `[D]` / `[C]`** (harness `experiments/o026qo_lift_depth.py`, claim 17).
 *Dictionary.* `P(u) = Σ_{j≤8} h_j u^j` is the response function, `u₀ = w₀ − 1` the commensurate driving frequency, `r₁` the natural frequency,
@@ -4104,6 +4114,22 @@ group `Z[x]/(Φ_{2n}, B_J)` (Fox's homology of a cyclic cover).
   class `G ≠ 0` with closeness `≤ n/2`, which proves the inequality of (W*) of §178 there.
 - `[C]` *Open:* the doubly cancelling kinks, where `Φ_{2n} | B_J` would need the second layer (pair residuals plus offsets in `(n/2, n)`) to cancel as
   well, one half turn at a time; closing that recursion would complete (O) and CORE2's nonvanishing at every level. The prize is not proved.
+
+**Iterating the half-turn lemma `[T]` / `[P]` / `[X]` / `[C]`** (harness `experiments/o026qo_lift_depth.py`, claim 35).
+- `[T]` *Second layer.* Grouping the terms `c_jτ^j` by offset and summing each group exactly in `Z[ζ]`, the least odd residual offset gives the closeness
+  on the doubly cancelling eleven-point kinks: lifts 172 and a second lift (closeness 40, predicted 40), lift 444 (48, predicted 48); the deepest lift
+  0 (closeness 104) has residuals at equal offsets cancelling again (least odd residual 80), so a third layer is needed. In every case the kink pair's
+  residual (offset 0, landing at 32) meets the residual of the three-term group at offset 32 (also landing at 32), and the two cancel: that is what
+  "doubly cancelling" is.
+- `[P]` / `[X]` *Why layer 1 has a horizon and later layers do not.* In layer 1 the summands are monomials and equal offsets force `j′ − j ≡ 0 mod n`, so a
+  cancelling pair lands at least `n/2` deeper (claim 34). From layer 2 on the summands are group sums, general elements of `Z[ζ]`, which can cancel by
+  one tick; "the least odd offset decides" has no protected window after layer 1 and is not a law.
+- `[P]` / `[X]` *Termination is evaluation, not obstruction.* The layered grouping is exactly the evaluation of `B_J(ζ_{2n})`, ending at the reduced
+  representative mod `Φ_{2n}(1 + T)`; `G = 0` is precisely every layer cancelling, nothing forces an odd count, and the multiset of summands does not
+  shrink. The descent decides each given kink but cannot show that no kink is an accident; (O) is not completed by it.
+- `[C]` *What would complete it:* a structural reason why some layer has an odd count, e.g. an explanation of the coincidence of the kink pair's
+  residual with the offset-`n/2` group's residual. *Census:* the `N = 7` level-128 run `c128all` is about a fifth done with no zero certificate. The
+  prize is not proved.
 
 **What remains, in CORE2's terms.**
 - CORE2 (framework §§166, 178) needs `G ≠ 0` and a seed birth bound `B(n)` linear in `n`. The data give `B(64) = 184` and `B(128) ≥ 344`.
