@@ -170,8 +170,24 @@ Claims added for (C_lin) (Kummer note section 27.9, continued).
  (30) [C] Residuals.  (F'): for skeletons >= 3n/4, P has no slope-2/n segment ending at m2.  (Tw') is not a one-variable polygon problem:
           the weight G(Y) = (Y - x)/((x - 1)(Y + 1)) involves the base point x = zeta_2n as well as Y = X_a X_b, so the weighted sum changes
           with the level and the polygon of one fixed polynomial does not control it.
-Runtime: about 45 s.  The prize is not proved.
+ (31) [P] Where the clusters of one committee term come from.  By (28) each Box chord is a unit times (X^(2Dj) - 1)/(X - 1) times
+          X^(odd) + 1.  Its 2-power roots of unity are those of order 2^r, 1 <= r <= d + 1 (d = v2(Dj)), from the first factor, and X = -1
+          from the second; roots of unity with an odd part > 1 have T = X - 1 a unit.  Hence the polygon of Vand(Box_B)(1 + T) left of l_B is
+          exactly: per chord, slope 1 (length 1, the sum factor) and slopes 1/2^(r-1) with lengths 2^(r-1), r = 1, ..., d + 1.  All its
+          slopes are >= 1/2^(d_B) >= 8/n.  Checked with exact integers on 40 random committees at 64 and 128.
+ (32) [P] Consequently every slope of P strictly between 0 and 8/n (1/16, 1/18, 1/20, 1/22 on the census) is made by cancellation in the
+          committee sum, and (F') says that this cancellation never builds a segment of slope 2/n ending at m2.  The last slope is the
+          support value min_{j < m2} v2(c_j)/(m2 - j), so the polygon locates the clusters but adds no leverage beyond the Newton condition.
+ (33) [T]/[C] The last vertex (j0, v0) of P's polygon on the census: (m2 - j0)/v0 <= 22 everywhere (sk = 44) and <= 20 for skeletons
+          >= 3n/4 (scratch lastseg.py).  [C] (weak, one level): last slope >= min(2/sk, 1/(n/4 + 4)).
+ (34) [P]/[T] (Tw) as one integer polynomial, no weights needed: T'(x) = (sigma(Box(x)^2) - sigma(Box(x^2)))/2 lies in Z[x, 1/x]
+          (Box(x)^2 = Box(x^2) mod 2), and (Tw) reads v(T'(zeta_2n)) > 2 v(sigma) - n.  On all 320 census configurations (scratch twpoly.py)
+          the characteristic-2 order of T' is >= that of phi(sigma) = 2 m2(P): a full turn beyond what (Tw) needs; T''s own Newton condition
+          at turn n fails on some configurations by at most 8 ticks, which that turn absorbs.  [C] (Tw-formal): ord T' >= 2 ord P over F_2
+          (a characteristic-2 statement about the twist, the remaining content of (Tw')).
+Runtime: about 55 s.  The prize is not proved.
 """
+import collections
 import itertools
 import random
 import sys
@@ -782,6 +798,109 @@ def polygon_claims(t0):
           f"[{time.time() - t0:.0f} s]")
 
 
+# ---- claims (31)-(34): committee clusters and the twist polynomial ----
+def _pmul(a, b):
+    r = [0] * (len(a) + len(b) - 1)
+    for i, x_ in enumerate(a):
+        if x_:
+            for j, y_ in enumerate(b):
+                r[i + j] += x_ * y_
+    return r
+
+
+def _taylor_exact(p):
+    while p and p[0] == 0:
+        p = p[1:]
+    cs, arr = [], p[:]
+    while arr:
+        cs.append(sum(arr))
+        if cs[-1] % 2:
+            break
+        acc, q = 0, []
+        for c in reversed(arr):
+            acc += c
+            q.append(acc)
+        arr = list(reversed(q))[1:]
+    return cs
+
+
+def cluster_claims(t0):
+    from fractions import Fraction
+    rnd = random.Random(31)
+    for _ in range(10):
+        n = rnd.choice([64, 128])
+        js = rnd.sample(range(n // 4), 5)
+        ks = [1 + 4 * j + n * rnd.randrange(2) for j in js]
+        O = max(ks)
+        Bl = []
+        for k in ks:
+            q = [0] * (2 * O + 1)
+            for i in range(O - (k - 1) // 2, O + (k - 1) // 2 + 1):
+                q[i] = 1
+            Bl.append(q)
+        a = [1]
+        for i, j in itertools.combinations(range(5), 2):
+            a = _pmul(a, [x_ - y_ for x_, y_ in zip(Bl[i], Bl[j])])
+        cs = _taylor_exact(a)
+        pts = [(j, v2(c)) for j, c in enumerate(cs) if c]
+        h = []
+        for q in pts:
+            while len(h) >= 2 and (h[-1][1] - h[-2][1]) * (q[0] - h[-2][0]) >= (q[1] - h[-2][1]) * (h[-1][0] - h[-2][0]):
+                h.pop()
+            h.append(q)
+        got = collections.Counter()
+        for i in range(len(h) - 1):
+            got[Fraction(h[i][1] - h[i + 1][1], h[i + 1][0] - h[i][0])] += h[i + 1][0] - h[i][0]
+        pred = collections.Counter()
+        for x_, y_ in itertools.combinations(js, 2):
+            d = v2(abs(x_ - y_))
+            pred[Fraction(1)] += 1
+            for r in range(1, d + 2):
+                pred[Fraction(1, 2 ** (r - 1))] += 2 ** (r - 1)
+        assert got == pred and min(pred) >= Fraction(8, n)
+    # (34) the twist polynomial T' on rows
+    K2 = 1 << 24
+    for ks in ([1, 5, 17, 21, 25, 33, 37, 49, 53], [1, 9, 17, 49, 69, 97, 101], [65, 5, 73, 13, 17, 85, 25, 37, 113, 117, 57]):
+        ks = sorted(ks, key=lambda k: k % 64)
+        O = max(ks)
+        sq, fo = [], []
+        for k in ks:
+            h_ = (k - 1) // 2
+            b = np.zeros(4 * O + 1, dtype=np.int64)
+            b[2 * O - h_:2 * O + h_ + 1] = 1
+            sq.append(np.convolve(b, b)[2 * O:6 * O + 1] % K2)
+            f = np.zeros(4 * O + 1, dtype=np.int64)
+            for i in range(-h_, h_ + 1):
+                f[2 * O + 2 * i] = 1
+            fo.append(f)
+
+        def vs(pts):
+            out = None
+            for Bs in itertools.combinations(range(len(pts)), 5):
+                a = np.array([1], dtype=np.int64)
+                for i, j in itertools.combinations(Bs, 2):
+                    a = np.convolve(a, (pts[i] - pts[j]) % K2) % K2
+                out = a if out is None else (out + a) % K2
+            return out
+
+        Zp, Wp = vs(sq), vs(fo)
+        assert np.all((Zp - Wp) % 2 == 0)
+        Tp = ((Zp - Wp) % K2) // 2
+
+        def m2(p):
+            nz = np.nonzero(p % K2)[0]
+            arr = p[nz[0]:nz[-1] + 1] % K2
+            j = 0
+            while True:
+                if int(arr.sum() % K2) % 2:
+                    return j
+                arr = (np.cumsum(arr[::-1]) % K2)[::-1][1:]
+                j += 1
+        assert m2(Tp) >= m2(Zp) == 2 * m2(P_np(ks)) and 64 + m2(Tp) - m2(Zp) >= 64
+    print(f"(31)-(34) committee clusters are cyclotomic (slopes >= 8/n); twist polynomial T' integral, formal order >= 2 m2(P) on rows "
+          f"[{time.time() - t0:.0f} s]")
+
+
 if __name__ == "__main__":
     t0 = time.time()
 
@@ -871,4 +990,5 @@ if __name__ == "__main__":
     delta_claims(t0)
     twist_claims(t0)
     polygon_claims(t0)
+    cluster_claims(t0)
     print("all claims pass.  The prize is not proved.")

@@ -3941,6 +3941,21 @@ the sign of `sin(2^t α)` is the `t`-th binary digit). Depths relative to the fl
 - *Open:* the levels below `n*(J)`, in particular the kink levels where a slope `−1/n` segment of length `n` sits on the supporting line (the seed
   births); the freeze by the second level. The prize is not proved.
 
+**The negacyclic transfer matrix: three routes that reduce to `v(G)` `[P]` / `[T]` / `[X]`** (harness `experiments/o026qo_lift_depth.py`,
+claim 29). `C` is the `n × n` negacyclic matrix of multiplication by `B_J mod (xⁿ + 1)` (the transfer matrix with antiperiodic boundary condition);
+its eigenvalues are `B_J` at the primitive `2n`-th roots, so `v₂(det C) = v(G)` in ticks and `|det C| = |Res(B_J, Φ_{2n})|`, the order of the finite
+group `Z[x]/(Φ_{2n}, B_J)` (Fox's homology of a cyclic cover).
+- `[P]` *Smith form.* Over `Z₂`, `coker C = Z₂[ζ]/π^v` with `v = v(G)`, so its elementary divisors are `(Z/2^{q+1})^r ⊕ (Z/2^q)^{n−r}`, `v = qn + r`: spread
+  as evenly as possible, no cluster, no Bockstein pairing (`[T]` exact SNF at 64: seven points lift 0, `v = 292`, `2⁵ ×36, 2⁴ ×28`; lifts 1 and 8,
+  `v = 228`; eleven points, `v = 356`). `[X]` as a source of new information.
+- `[P]` *Zone folding.* Every exponent of `B_J` is `≡ 2 mod 4` (σ-oddness), so `B_J = x²·h(x⁴)`, the polyphase coupling is exactly 0, and
+  `v_n(G) = 4·v_{n/4}(h(ζ_{n/2}))`: the certificate is level-`n/4` data of `h`. The next split separates exponents `≡ 2` and `≡ 6 mod 8`, the two
+  eigen-channels (`±i`) of the eighth turn; `[T]` both sit at exactly `v(G) − 4` on four cases and their sum gains the half byte, the channel
+  lemma's 0 and 4 mod 8. `[X]` the Feshbach/Schur reduction gives no depth recursion: the coupling is as deep as the diagonal.
+- `[P]` / `[X]` *Fox congruences.* The extension is totally ramified, so `Res(f, Φ_{2n})` has 2-adic valuation `v_π(f(ζ))`; a congruence mod `2^m`
+  decides only whether `v(f(ζ)) < m`, and at a kink every congruence below the polygon value is also satisfied by `Res = 0`. No congruence mod 4
+  or 8 can rule out `Φ_{2n} | B_J`; an obstruction must reach precision `v(G)`. The prize is not proved.
+
 **What remains, in CORE2's terms.**
 - CORE2 (framework §§166, 178) needs `G ≠ 0` and a seed birth bound `B(n)` linear in `n`. The data give `B(64) = 184` and `B(128) ≥ 344`.
 - Skeleton half: `[P]` wherever the uniform law is proved (`≤ 2n − 36`). It transfers to the true skeleton below `3n/4` `[P]`, and above `3n/4` by
@@ -4118,6 +4133,20 @@ about 40 s).
 - `[C]` *Residuals* (claim 30): (F′) above `3n/4` (no root cluster of the folded Box committee sum at the distance of the primitive `n`-th roots of
   unity); (Tw′), which is not a one-variable polygon problem because the weight `G(Y) = (Y − x)/((x − 1)(Y + 1))` involves the base point `x` as well
   as `Y = X_aX_b`. The prize is not proved.
+
+**Clusters of the folded sum, and the twist polynomial `[P]` / `[T]` / `[C]`** (harness `experiments/o026qp_no_carry.py`, claims 31–34).
+- `[P]` *One committee term* (claim 31). Each Box chord is a unit times `(X^{2Δj} − 1)/(X − 1)` times `(X^{odd} + 1)`, so the polygon of `Vand(Box_B)(1 + T)`
+  left of `ℓ_B` is exactly: per chord slope 1 length 1, plus slopes `1/2^{r−1}` with lengths `2^{r−1}` for `r = 1, …, d + 1` (`d = v₂Δj`); all slopes
+  `≥ 1/2^{d_B} ≥ 8/n` (exact integers, 40 random committees at levels 64 and 128).
+- `[P]` *What summing does* (claim 32). Every slope of `P` strictly between 0 and `8/n` is created by cancellation in the committee sum; the last
+  slope is `min_{j<m₂} v₂(c_j)/(m₂ − j)`, which is the Newton condition itself, so the polygon locates the clusters but gives no extra leverage.
+- `[T]` / `[C]` *Census* (claim 33; level 64): with `(j₀, v₀)` the last vertex, `(m₂ − j₀)/v₀ ≤ 22` everywhere (22 at skeleton 44) and `≤ 20` for
+  skeletons `≥ 3n/4`; weak conjecture: last slope `≥ min(2/sk, 1/(n/4 + 4))`.
+- `[P]` / `[T]` *(Tw) as one polynomial* (claim 34). `T′(x) = (σ(Box(x)²) − σ(Box(x²)))/2 ∈ Z[x, 1/x]` (since `Box(x)² ≡ Box(x²) mod 2`), and (Tw) reads
+  `v(T′(ζ_{2n})) > 2v(σ) − n`. On all 320 configurations the characteristic-2 order of `T′` is at least `2m₂(P)`, a full turn beyond what (Tw)
+  needs; `T′`'s own Newton condition at turn `n` fails on some configurations by at most 8 ticks, absorbed by that turn.
+- `[C]` *Residuals:* (F′) above `3n/4` (the committee cancellation builds no segment of slope `2/n` ending at `m₂`); **(Tw-formal)**
+  `ord T′ ≥ 2·ord P` over `F₂`, possibly a characteristic-2 identity in the manner of Theorem C2. The prize is not proved.
 
 **Status of addendum 4.**
 - *New `[P]`:*

@@ -354,6 +354,23 @@ Claims.
       [T] The top bit of B_J / 2 mod 2 sits at x^D on random sets with N = 13, 15, 17, 19, 21 (harness), besides (25) and (27).
       Not done: the cluster factor at a kink (factoring the degree-n segment over Q2 and comparing with Phi_2n(1 + T)).  What remains for CORE2
       is the levels below n*(J), in particular the kink levels where a slope -1/n segment of length n sits on the supporting line.
+  (29) The negacyclic (antiperiodic transfer) matrix: its Smith form, zone folding, and Fox congruences carry no information beyond v(G).
+      Setup: beta = B_J mod (x^n + 1) and C the n x n negacyclic matrix of multiplication by beta on Z[x]/(x^n + 1) = Z[zeta_2n]; its
+      eigenvalues are B_J at the primitive 2n-th roots, v2(det C) = v2 N(B_J(zeta)) = v(G) (ticks; residue degree 1), and |det C| = |Res(B_J, Phi_2n)|.
+      [P] Smith form.  Over Z2, coker C = Z2[zeta]/(beta) = Z2[zeta]/pi^v with v = v(G) (Z2[zeta] is a DVR, beta = pi^v unit), and with
+      Z2[zeta] = sum_i Z2 pi^i (i < n), pi^n = 2 unit, this is (Z/2^(q+1))^r + (Z/2^q)^(n - r), v = qn + r.  So the elementary divisors are spread
+      evenly and are a function of v(G) alone: no cluster of large divisors, no Bockstein pairs.  [T] exact SNF mod 2^(q+3) at n = 64: seven
+      points lifts 0 / 1 / 8 (v = 292, 228, 228: divisors 2^5 x 36 + 2^4 x 28, 2^4 x 36 + 2^3 x 28), eleven points (v = 356: 2^6 x 36 + 2^5 x 28).
+      [P] Zone folding.  Every exponent of B_J is 2 mod 4 ([T] on all cases; it is the sigma-oddness of G), so B_J = x^2 h(x^4): the polyphase
+      coupling B_o is exactly 0, and v_n(G) = v_n(h(zeta_2n^4)) = 4 v_(n/4)(h(zeta_(n/2))), the level-n certificate is level-n/4 data of h with no
+      gap term (the "lives two rungs down" of section 25, and v(G) = 0 mod 4).  The next split, h = h_e(z^2) + z h_o(z^2), i.e. the exponents
+      2 and 6 mod 8 (the two eigen-channels of the eighth turn sigma_(1+n/4), eigenvalues +-i): [T] both channels sit at exactly v(G) - 4 on
+      all four cases, so the coupling is as deep as the diagonal and they tie, G gaining exactly the half byte 4 (the channel lemma's
+      0 / 4 mod 8).  The Feshbach/Schur reduction therefore gives no depth recursion: the coupling is not deep.  [X] for this route.
+      [P] Fox congruences.  Res(f, Phi_2n) = N(f(zeta)) has 2-adic valuation v_pi(f(zeta)) (totally ramified), so a congruence for Res mod
+      2^m only decides whether v(f(zeta)) < m; at a kink level v(G) is at least the polygon value, so any congruence below that precision
+      is satisfied by Res = 0 as well.  No congruence mod 4 or 8 (on B_J/2 or on the cluster factor) can obstruct Phi_2n | B_J; an
+      obstruction must reach precision v(G) itself.  [X] for this route as an obstruction.
 Runtime: about 85 s (at load about 1).  The prize is not proved.
 """
 import itertools
@@ -1616,6 +1633,69 @@ def part28():
     print(f"(28) top law at N = 13 ... 21: the top bit of B_J/2 mod 2 is x^D [{time.time() - t:.0f} s]")
 
 
+def part29():
+    t = time.time()
+    n = 64
+    Cy = Cyc(n)
+    MOD = _LP.MOD
+    sg = lambda c: (int(c) % MOD) - MOD if int(c) % MOD > MOD // 2 else int(c) % MOD
+    cases = [([c + 64 * ((L >> i) & 1) for i, c in enumerate(SEVEN)]) for L in (0, 1)] + [ELEVEN]
+    for kk in cases:
+        B = formal_G(kk).B
+        exps = [B.off + i for i, c in enumerate(B.a) if int(c) % MOD]
+        assert {e % 4 for e in exps} == {2}
+        beta = [0] * n
+        for i, c in enumerate(B.a):
+            c = sg(c)
+            if c:
+                qq, r = divmod(B.off + i, n)
+                beta[r] += c if qq % 2 == 0 else -c
+        vG = Cy.val(beta)
+        assert vG == Cy.val(Cy.G(kk))
+        be = [b if r % 8 == 2 else 0 for r, b in enumerate(beta)]
+        bo = [b if r % 8 == 6 else 0 for r, b in enumerate(beta)]
+        assert Cy.val(be) == Cy.val(bo) == vG - 4
+        q, r = divmod(vG, n)
+        K = q + 3
+        Mm = 1 << K
+        Mat = [[0] * n for _ in range(n)]
+        for col in range(n):
+            for r_, c in enumerate(beta):
+                tt = r_ + col
+                Mat[tt % n][col] = (c if tt < n else -c) % Mm
+        divs = []
+        for step in range(n):
+            best = None
+            for i in range(step, n):
+                for j in range(step, n):
+                    x_ = Mat[i][j]
+                    if x_ and (best is None or v2(x_) < best[0]):
+                        best = (v2(x_), i, j)
+            if best is None:
+                divs += [K] * (n - step)
+                break
+            vv, i, j = best
+            Mat[step], Mat[i] = Mat[i], Mat[step]
+            for row in Mat:
+                row[step], row[j] = row[j], row[step]
+            uinv = pow(Mat[step][step] >> vv, -1, Mm)
+            for i2 in range(step + 1, n):
+                x_ = Mat[i2][step]
+                if x_:
+                    f = ((x_ >> vv) * uinv) % Mm
+                    Mat[i2] = [(a - f * b) % Mm for a, b in zip(Mat[i2], Mat[step])]
+            for j2 in range(step + 1, n):
+                x_ = Mat[step][j2]
+                if x_:
+                    f = ((x_ >> vv) * uinv) % Mm
+                    for row in Mat:
+                        row[j2] = (row[j2] - f * row[step]) % Mm
+            divs.append(vv)
+        assert sorted(divs) == sorted([q + 1] * r + [q] * (n - r))
+    print(f"(29) SNF = (Z/2^(q+1))^r + (Z/2^q)^(n-r) from v(G) alone; B_J = x^2 h(x^4); the two eighth-turn channels tie at v(G) - 4 "
+          f"[{time.time() - t:.0f} s]")
+
+
 if __name__ == "__main__":
     t0 = time.time()
     F7, F11 = part1_2_3()
@@ -1640,4 +1720,5 @@ if __name__ == "__main__":
     part26()
     part27()
     part28()
+    part29()
     print(f"all claims hold [{time.time() - t0:.0f} s].  The prize is not proved.")
