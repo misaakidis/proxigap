@@ -4502,6 +4502,54 @@ independent `ξ_k` and Box points `y_k = c(ξ_k + 1/ξ_k)`, `D_conj = Σ_k ξ_k^
   found. So the squeeze is (Γ) for the Wronskian quotient `Q`, not the weaker (Γ) of the plain geometric committee sum; 32 of its 36 are unexplained by the
   reflected chords. The prize is not proved.
 
+**R1 sharpened: a kink accident needs Kummer closeness exactly `3n/2` `[P]` / `[T]` / `[X]` / `[C]`** (harness `experiments/o026qo_lift_depth.py`, claims 47–52).
+
+- *Picture.* The half turn is an Eisenstein phenomenon.
+  - The palindromic minimal polynomial of `u₀ = ζ + ζ⁻¹ − 2` agrees with `ϖ^{n/2} = −2` to depth `3n/2`, while `Tⁿ + 2` agrees with
+    `xⁿ + 1` only mod 2.
+  - Comparing the certificate with its fold `F(ϖ)` therefore decides every kink up to `3n/2`. A kink can be an accident only when the
+    Kummer closeness sits exactly on that boundary.
+  - Perfect half-turn matchings do occur at seed births (eleven points). So R1 is not "matching impossible": it is a statement about the
+    second-order term at that boundary.
+- `[X]` (47) *R1 as first stated.* Eleven points at level 64 is a seed birth (`G = 0` at 32, `x^{32} + 1 | B_J`). Lifts 0, 172 and 444
+  have every offset `≤ n/2` of even count, with closeness 104, 40 and 48. So the half-turn matching *is* perfect at a seed birth, at the first
+  fold.
+- `[P]` (48) *Palindromic Eisenstein lemma.* `ψ_n(u) = D_{n/2}(u + 2)`, the minimal polynomial of `u₀`, has:
+  - `4 | a_k` for every middle coefficient;
+  - `8 | a_k` for `k < n/4`;
+  - `a_{n/4} ≡ 4 mod 8`.
+  - The proof is induction on `ψ_{2n}(u) = ψ_n(u² + 4u)`. Hence `u₀^{n/2} = −2w₀` with `v(w₀ − 1) = 3n/2` exactly; equivalently
+    `(x − 1)ⁿ + 2x^{n/2} ≡ xⁿ + 1 mod 4`.
+- `[P]` (49) *Kummer comparison.* With `B_J = (x − 1/x)F(u)` and `ϖ^{n/2} = −2`:
+  - `F(u₀) = Φ(F(ϖ)) + E`, with `v(E) ≥ N_min + 3n/2` and equality at every two-point kink. Here `F(ϖ)` is the explicit fold
+    `ρ_r = Σ_t(−2)^t f_{r+tn/2}`.
+  - Closeness `= κ` (the Kummer closeness) whenever `κ < 3n/2`. At a kink, closeness `= 3n/2` when `κ > 3n/2`, and `> 3n/2` exactly when
+    `κ = 3n/2`. **So an accident at a kink needs `κ = 3n/2` exactly.**
+  - Second order: `F(u₀) = Φ(F(ϖ) + W·F₁(ϖ)) + O(N_min + 3n)`.
+  - The half-turn lemma (claim 34) is the same comparison against `Tⁿ + 2`, whose error sits at `n/2`.
+  - `[T]` On the eleven-point class set (all 2048 words), there are 256 kinks, with closeness `16 + 8j` on `2^{7−j}` words and 104 on 2
+    words. Closeness `= κ` everywhere except the top pair (`κ = 96 = 3n/2`, second order 104).
+- `[X]` (50) *Routes via `(x^m + 1)²` and Galois.* Over `F₂`, `(x^m + 1)² = (x + 1)^{2m}` and `ord_u = λ/2`, so these routes see only `λ`,
+  while the four words of (47) share `λ` and differ in outcome. Order-2 Galois elements preserve every count.
+- `[T]` (51) *Census from the horizon* (Theorem A asserted on every non-kink word).
+  - Seven points at `n = 32`, all class sets: 8 class sets, 1,024 words, no kinks.
+  - Seven points at `n = 64`, every seed birth: 645,120 words, 512 kinks. All lie on the Galois orbit of `{1,5,9,17,33,37,49}`, with
+    closeness 16, 24, 32 `= κ`; none is doubly cancelling and there is no zero.
+  - Nine points at `n = 64` (`p = 4, s = 1` and `p = 3, s = 3`): 2,580,480 words, no kinks.
+  - The first doubly cancelling kinks on record are therefore at eleven points. Their kink words form an affine subspace of codimension 3,
+    and closeness is an affine flag inside it.
+- `[P]` (52) *The tournament's leaves across levels.*
+  - `B mod (xⁿ+1) = fold(B mod (x²ⁿ+1)) + 2·fold(B div (x²ⁿ+1))`, and `(xⁿ+1, x²ⁿ+1) = (xⁿ+1, 2)`. So leaves at `n` and `2n` share exactly
+    one binary digit (claim 33's octave digit). There is no leaf recursion across the window.
+  - With `x^D B_J = d + (xⁿ+1)q`: at a kink, closeness `= v(G) − n − Gauss(q)`. Kinks belong to the quotient `q`, not to the leaves.
+  - At `e = 1` seeds (`B_J = (x^{n/2}+1)Q`), the minimal-leaf set is half-turn symmetric iff `τ_Q < n/2`: exactly the doubly cancelling
+    words, where every diameter difference of `Q` is `≡ 0 mod 16`.
+- `[C]` *R1, sharpened.* At a two-point kink of a seed birth, either `κ ≠ 3n/2`, or the second-order value is below `N_min + 3n`. The
+  eleven-point top pair has `κ = 3n/2` and second order 104.
+  - Most promising handle: at `e = 1` seeds use `Q = B_J/(x^{n/2}+1)`. Its value at the exact zero is `B_J′(ζ_n)`, which the five-point
+    derivative lemma (claims 39–40) controls when the least `E_as` is attained an odd number of times.
+  - The prize is not proved.
+
 **What remains, in CORE2's terms.**
 - CORE2 (framework §§166, 178) needs `G ≠ 0` and a seed birth bound `B(n)` linear in `n`. The data give `B(64) = 184` and `B(128) ≥ 344`.
 - Skeleton half: `[P]` wherever the uniform law is proved (`≤ 2n − 36`). It transfers to the true skeleton below `3n/4` `[P]`, and above `3n/4` by

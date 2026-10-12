@@ -667,7 +667,67 @@ Claims.
       sets, where R lies 32 deeper than the geometric sum); an explicit per-committee weight w_B reproducing R was not found.  The tier
       comparison by the cherry-swap law therefore explains the first 4 of the 36 (the geometric sum's odd-led extra), not the rest; the
       one-lone-point reproduction of (Gamma) was not attempted.
-Runtime: about 115 s (at load about 1).  The prize is not proved.
+  (47) [X] R1 as stated: "at a seed birth the offset-n/2 group is never odd while every smaller offset is even" (the half-turn partner
+      matching is never perfect at the first fold).  Eleven points at level 64 is a seed birth (G = 0 at 32: four antipodal pairs and three
+      singles, x^32 + 1 | B_J, claims 36-37), and in the integer convention of claims 34-35 its lifts 0, 172, 444 have every offset <= n/2 of
+      even count with the kink pair's residual counted at n/2, closeness 104, 40, 48 > n/2.  The covered lift 4 (closeness 24) has the same
+      tie (j2, lambda) = (124, 188).
+  (48) [P] Palindromic Eisenstein lemma.  psi_n(u) = D_(n/2)(u + 2), the minimal polynomial of u0 = zeta_2n + 1/zeta_2n - 2 (v(u0) = 2 ticks),
+      is u^(n/2) + sum_(0<k<n/2) a_k u^k + 2 with 4 | a_k, 8 | a_k for k < n/4, and a_(n/4) = 4 mod 8 (n >= 8).  Proof: psi_2n(u) = psi_n(u^2 + 4u),
+      psi_8 = u^4 + 8u^3 + 20u^2 + 16u + 2, and the coefficient of u^k' in (u^2 + 4u)^k is C(k, 2k - k') 4^(2k - k'); the three properties pass
+      to psi_2n term by term (for k' < n/2 every contribution has 8 | a_k or a factor 4^r with r >= 1 on top of 4 | a_k; at k' = n/2 only
+      k = n/4, r = 0 survives mod 8).  Hence u0^(n/2) = -2 w0 with v(w0 - 1) = 3n/2 exactly.  Equivalently (x - 1)^n + 2 x^(n/2) = x^n + 1 mod 4,
+      while T^n + 2 differs from x^n + 1 by 2(x^(n/2) + 1) mod 4: that difference is the half turn of claim 34 (C(n, n/2)/2 odd).
+      Checked n = 8 ... 2048.
+  (49) [P] Kummer comparison.  Write B_J = (x - 1/x) F(u), F = sum f_i u^i in Z[u] (B_J is antisymmetric), N_min = min(n v2 f_i + 2i).  Let varpi
+      be a root of u^(n/2) + 2 (v(varpi) = 2 ticks) and Phi(sum_(r<n/2) c_r varpi^r) = sum c_r u0^r, an isometry of Z2-modules.  Then
+      F(u0) = Phi(F(varpi)) + E with v(E) >= N_min + 3n/2, and v(E) = N_min + 3n/2 exactly at a two-point kink (the tie (i2, i2 + n/2) has
+      t = floor(2i/n) of opposite parities, so its share t f_i (-2)^t (w0 - 1) u0^r is odd at the first digit).  F(varpi) is the explicit fold
+      rho_r = sum_t (-2)^t f_(r + t n/2).  With closeness c = v(F(u0)) - N_min and Kummer closeness kappa = v(F(varpi)) - N_min:
+      c = kappa when kappa < 3n/2 (no kink needed); at a two-point kink c = 3n/2 when kappa > 3n/2 and c > 3n/2 when kappa = 3n/2.  So an
+      accident at a kink needs kappa = 3n/2 exactly.  Second order [P]: F(u0) = Phi(F(varpi) + W F1(varpi)) + O(N_min + 3n), W = sum (a_k/2) varpi^k,
+      F1(varpi) = sum floor(2i/n) f_i varpi^i (Phi is multiplicative up to the factor w0 on wrapped terms).  The mod-2 shadow below a full turn is
+      a parity rule: c < n is the least u-offset of odd count (pairs at equal offset sit at i, i + d n/2 and cancel by a full turn); the
+      T-form of claim 34 is the same comparison against T^n + 2, whose error sits at n/2.
+      [T] Eleven points, all 2048 lift words with exponents in [0, 128): 256 two-point kinks, closeness 16 + 8j on 2^(7-j) words (j = 0..6)
+      and 104 on 2; c = kappa on all but the 2 deepest, which have kappa = 96 = 3n/2 and second-order value 104 = c.  The 32 words with
+      c > n/2 (the half-turn "doubly cancelling" ones, lifts 172 and 444 among them) are decided by the Kummer fold; only c >= 3n/2 needs
+      the second order.  Theorem A on every non-kink word.
+  (50) [X] Routes (i) and (ii) of the R1 brief.  Over F2, x^m + 1 = (x + 1)^m, so "(x^m + 1)^2 | B_J/2 mod 2" means lambda >= 2m, and ord_u = lambda/2
+      (claim 42): both are functions of lambda, while claim 47's four words share (j2, lambda) and have closeness 24, 40, 48, 104.  The order-2
+      Galois elements (zeta -> -zeta, 1/zeta, -1/zeta) act on the cluster through B_J(-x) = B_J(x) and B_J(1/x) = -B_J(x) and preserve every
+      count; the half-turn matching is the Eisenstein relation tau^n = -2w, not a group action, and it disappears in the palindromic
+      coordinate (claim 49).  Doubly cancelling lift 172 has a cluster without halves (64 roots at 13/8 ticks, claim 42).
+  (51) [T] Census from the horizon (scratch cen.py, palindromic coordinate, exponents in [0, 2n), all 2^N lift words, Theorem A asserted
+      on every non-kink word): seven points at 32 (8 class sets, 1,024 words): no kink.  Seven points at 64, every seed birth class set
+      (s <= 3: 5,040 sets, 645,120 words): 512 kinks, all on the 16 class sets of one Galois orbit (that of {1,5,9,17,33,37,49}, p = 3, s = 1),
+      32 per set with closeness 16, 24, 32 (16, 8, 8), each = Kummer closeness <= n/2; no doubly cancelling kink, no zero.  Nine points at 64,
+      p = 4, s = 1 (560 sets, 286,720 words): no kink.  p = 3, s = 3 (4,480 sets, 2,293,760 words): no kink.  So the half-turn doubly cancelling kinks first appear among the
+      named seeds at eleven points (claim 49); seven and nine points have none at their level-64 seed births, and level 128 was not run.
+      Scratch galinv.py: the 16 Galois conjugates (k -> 5k) of the eleven-point class set have identical kink data (256 kinks, the same
+      closeness histogram), as the 16 seven-point kink sets do; scratch flag11.py: the eleven-point kink words form an affine subspace of
+      codimension 3 in F2^11 and closeness 16 + 8j is a full affine flag inside it (one XOR condition per step), ending in the global-flip
+      pair at 104.  The harness re-checks the horizon at 32, the seven-point orbit, and 24 sampled seed class sets.
+      [C] R1, sharpened by claim 49: at a two-point kink of a seed birth, kappa != 3n/2, or else the second-order Kummer value lies below
+      N_min + 3n (closeness < 3n).  The first alternative fails on the eleven-point top pair; the second holds there (104).
+  (52) [P] / [T] Leaves.  The tournament of o026qr claim 11 is the reduction of claim 29: the leaves are the coefficients d_r of B_J mod
+      (x^n + 1), and v(G) = n l_min + ord_(x+1)(sum_(r in S) x^r mod 2), S the minimal leaves, the order read by Lucas.
+      [P] (a) Consecutive levels share one digit.  B mod (x^n + 1) = fold_n(B mod (x^2n + 1)) + 2 fold_n(B div (x^2n + 1)), because
+      x^2n + 1 = 2 mod (x^n + 1); the ideal (x^n + 1, x^2n + 1) is (x^n + 1, 2), so beyond that digit the leaf vectors at n and 2n are
+      independent (every pair with the congruence is realised).  There is no leaf recursion across the birth window beyond the octave
+      digit of claim 33.
+      [P] (b) Closeness is remainder against quotient.  With x^D B_J = d + (x^n + 1) q and Gauss values on the circle of zeta_2n
+      (Gauss(x^n + 1) = n): at a kink N_tie = n + Gauss(q) < v(G) = Gauss(d), so closeness = v(G) - n - Gauss(q).  The leaves fix v(G);
+      the kink and its depth need the quotient.
+      [P] (c) Pairing from the exact zero.  If B_J = (x^(n/2) + 1) Q (e_(n/2) = 1), the leaves pair as dB_r = dQ_r - dQ_(r+n/2),
+      dB_(r+n/2) = dQ_r + dQ_(r+n/2), v(G) = n/2 + v(Q(zeta)), and the minimal-leaf set of B_J is invariant under r -> r + n/2 (the "perfect
+      half-turn matching", tau >= n/2) iff tau_Q < n/2, which is the generic case.  For e = 2, (1 + x^(n/2))^2 = 2 x^(n/2) mod (x^n + 1)
+      forces nothing.
+      [T] Eleven points (e = 1), one word per closeness class: the covered kinks (16, 24, 32) have l_Q = 3 and tau_Q = 44, 52, 60 >= 32,
+      with an asymmetric minimal set; the doubly cancelling ones (40, 48, 56, 64) have l_Q = 4 and tau_Q = 4, 12, 20, 28, with a symmetric
+      one; the top pair (104) has l_Q = 5 and tau_Q = 4.  So R1's matching is the generic shadow of the exact zero at n/2, and in Q's leaves
+      "doubly cancelling" reads "every diameter difference of Q is = 0 mod 16".  Seven points (e = 2) have no kink beyond n/2 (claim 51).
+Runtime: about 126 s at load about 5 (claims 47-52 about 25 s).  The prize is not proved.
 """
 import itertools
 import random
@@ -2660,6 +2720,331 @@ def part46():
     print(f"(46) geometric committee sum: equal order on an aligned set, 4 deeper (in t) on the misaligned seven-point set [{time.time() - t:.0f} s]")
 
 
+# ---- claims 47-51: R1 (doubly cancelling kinks) in the palindromic coordinate ----
+
+_UK = 1 << 16
+
+
+class _UCtx:
+    """B_J = (x - 1/x) F(u), u = x + 1/x - 2: F mod (2^16, u^J) for a batch of lift words, by the certificate's own recursion with
+    eta_k = D_k(u + 2) and i(x^k - x^-k) = (I eps) V_k(u + 2), (I eps)^2 = -u(u + 4)."""
+
+    def __init__(s, n, J):
+        s.n, s.J = n, J
+        s2 = np.zeros(J, dtype=np.int64)
+        s2[0], s2[1] = 2, 1
+        mp = lambda a, b: np.convolve(a, b)[:J] % _UK
+        D = [np.eye(1, J, 0, dtype=np.int64)[0] * 2, s2.copy()]
+        V = [np.zeros(J, dtype=np.int64), np.eye(1, J, 0, dtype=np.int64)[0]]
+        for _ in range(2, 2 * n + 1):
+            D.append((mp(s2, D[-1]) - D[-2]) % _UK)
+            V.append((mp(s2, V[-1]) - V[-2]) % _UK)
+        s.D, s.V = D, V
+        s.om = np.zeros(J, dtype=np.int64)
+        s.om[1], s.om[2] = 4, 1
+        s.psi = psi_u(n)
+        s.L2 = 1 << int(np.ceil(np.log2(2 * J)))
+
+    def mul(s, a, b):
+        fa = np.fft.rfft(a.astype(np.float64), s.L2, axis=-1)
+        fb = np.fft.rfft(b.astype(np.float64), s.L2, axis=-1)
+        return np.rint(np.fft.irfft(fa * fb, s.L2, axis=-1)[..., :s.J]).astype(np.int64) % _UK
+
+    def pmul(s, X, Y):
+        BD = s.mul(X[1], Y[1])
+        return ((s.mul(X[0], Y[0]) - s.mul(BD, np.broadcast_to(s.om, BD.shape))) % _UK, (s.mul(X[0], Y[1]) + s.mul(X[1], Y[0])) % _UK)
+
+    def F(s, cls, lifts):
+        n, J = s.n, s.J
+        L, N = lifts.shape
+        ks = np.array(cls)[None, :] + n * lifts
+        one = np.zeros((L, J), dtype=np.int64)
+        one[:, 0] = 1
+        zero = np.zeros((L, J), dtype=np.int64)
+        add = lambda X, Y: ((X[0] + Y[0]) % _UK, (X[1] + Y[1]) % _UK)
+        a, b, e = zero, one, [one, zero, zero, zero]
+        pa, pb, pe = (zero, zero), (one, zero), [(one, zero), (zero, zero), (zero, zero), (zero, zero)]
+        for j in range(N):
+            eta = np.stack([s.D[k] for k in ks[:, j]])
+            a, b = (b - s.mul(eta, a)) % _UK, (2 * a - s.mul(eta, b)) % _UK
+            et = (zero, np.stack([s.V[k] for k in ks[:, j]]))
+            m1, m2 = s.pmul(et, pa), s.pmul(et, pb)
+            pa, pb = ((pb[0] - m1[0]) % _UK, (pb[1] - m1[1]) % _UK), ((2 * pa[0] - m2[0]) % _UK, (2 * pa[1] - m2[1]) % _UK)
+            for r in (3, 2, 1):
+                e[r] = (e[r] + s.mul(eta, e[r - 1])) % _UK
+                pe[r] = add(pe[r], s.pmul(et, pe[r - 1]))
+        q1, q2 = (s.mul(e[1], a) + b) % _UK, (s.mul(e[3], a) + s.mul(e[2], b)) % _UK
+        p1, p2 = add(s.pmul(pe[1], pa), pb), add(s.pmul(pe[3], pa), s.pmul(pe[2], pb))
+        real = (s.mul(q2, p1[0]) + s.mul(q1, p2[0]) + 2 * (N - 1) * s.mul(q1, p1[0])) % _UK
+        assert not real.any()
+        return (s.mul(q2, p1[1]) + s.mul(q1, p2[1]) + 2 * (N - 1) * s.mul(q1, p1[1])) % _UK
+
+
+def psi_u(n):
+    """psi_n(u) = D_(n/2)(u + 2), the minimal polynomial of u0 = zeta_2n + 1/zeta_2n - 2, via psi_2n(u) = psi_n(u^2 + 4u)."""
+    p = [2, 1]
+    m = 2
+    while m < n:
+        sq = [0] * (2 * len(p))
+        q = [0] * (2 * len(p) - 1)
+        base = [1]
+        for c in p:
+            for i, b in enumerate(base):
+                q[i] += c * b
+            nb = [0] * (len(base) + 2)
+            for i, b in enumerate(base):
+                nb[i + 1] += 4 * b
+                nb[i + 2] += b
+            base = nb
+        p = q
+        while p and p[-1] == 0:
+            p.pop()
+        m *= 2
+    return p
+
+
+def _v2a(a):
+    low = a & -a
+    out = np.full(a.shape, 99, dtype=np.int64)
+    nz = low != 0
+    out[nz] = np.rint(np.log2(low[nz].astype(np.float64))).astype(np.int64)
+    return out
+
+
+def _rowmin(a, n):
+    """min over columns r of n v2(a[:, r]) + 2r, per row."""
+    v = _v2a(a)
+    val = np.where(v < 99, n * v + 2 * np.arange(a.shape[1])[None, :], 10 ** 9)
+    return val.min(axis=1)
+
+
+def u_data(C, F):
+    """Per row: N_min + 2 (u-polygon), tie count, v(G) = 2 + v(F(u0)) (reduction mod psi_n, valid below n + 2J),
+    Kummer value 2 + v(F(varpi)) (varpi^(n/2) = -2: rho_r = sum_t (-2)^t f_(r + t n/2))."""
+    n, m = C.n, C.n // 2
+    poly = _rowmin(F, n)
+    v = _v2a(F)
+    Nf = np.where(v < 99, n * v + 2 * np.arange(F.shape[1])[None, :], 10 ** 9)
+    ties = (Nf == poly[:, None]).sum(axis=1)
+    a = F.copy()
+    psi = np.array([x % _UK for x in C.psi], dtype=np.int64)
+    for i in range(a.shape[1] - 1, m - 1, -1):
+        a[:, i - m:i + 1] = (a[:, i - m:i + 1] - a[:, i:i + 1] * psi[None, :]) % _UK
+    vg = _rowmin(a[:, :m], n)
+    T = -(-F.shape[1] // m)
+    P = np.zeros((F.shape[0], T * m), dtype=np.int64)
+    P[:, :F.shape[1]] = F
+    wts = np.array([pow(-2, t, _UK) for t in range(T)], dtype=np.int64)
+    rho = (P.reshape(F.shape[0], T, m) * wts[None, :, None]).sum(axis=1) % _UK
+    kap = _rowmin(rho, n)
+    assert (vg < n + 2 * C.J).all() and (vg < 10 ** 9).all()
+    return poly + 2, ties, vg + 2, kap + 2, Nf
+
+
+def part47():
+    t = time.time()
+    n = 64
+    Cy, C32 = Cyc(n), Cyc(32)
+    res = {}
+    for L in (0, 172, 444, 4):
+        ks = [c + n * ((L >> i) & 1) for i, c in enumerate(ELEVEN)]
+        assert C32.val(C32.G(ks)) is None
+        vs = taylor_v2(formal_G(ks).B, 400)
+        Nf = {j: n * v + j for j, v in enumerate(vs) if v is not None}
+        mn = min(Nf.values())
+        on = [j for j in Nf if Nf[j] == mn]
+        assert on == [124, 188] and (vs[124], vs[188]) == (2, 1)
+        cnt = {n // 2: 1}
+        for j, N_ in Nf.items():
+            if j not in on and N_ - mn <= n // 2:
+                cnt[N_ - mn] = cnt.get(N_ - mn, 0) + 1
+        odd = [o for o, c in cnt.items() if c % 2]
+        res[L] = (Cy.val(Cy.G(ks)) - mn, min(odd) if odd else None)
+    assert res == {0: (104, None), 172: (40, None), 444: (48, None), 4: (24, 24)}
+    print(f"(47) [X] R1 at the first fold: eleven points at its seed birth 64 (G = 0 at 32), lifts 0, 172, 444 have every offset <= n/2 even "
+          f"(closeness 104, 40, 48), with the same (j2, lambda) = (124, 188) as the covered lift 4 [{time.time() - t:.0f} s]")
+
+
+def part48():
+    t = time.time()
+    for M in range(3, 12):
+        n = 1 << M
+        p = psi_u(n)
+        assert len(p) == n // 2 + 1 and p[-1] == 1 and p[0] == 2
+        for k in range(1, n // 2):
+            assert p[k] % 4 == 0 and (k >= n // 4 or p[k] % 8 == 0)
+        assert p[n // 4] % 8 == 4
+        assert min(n * (v2(p[k]) - 1) + 2 * k for k in range(1, n // 2) if p[k]) == 3 * n // 2
+        # (x - 1)^n + 2 x^(n/2) = x^n + 1 mod 4, while T^n + 2 = (x - 1)^n + 2 differs from x^n + 1 by 2(x^(n/2) + 1) mod 4
+        tk = [(-1) ** (n - i) * comb(n, i) for i in range(n + 1)]
+        tk[n // 2] += 2
+        assert all((c - (1 if i in (0, n) else 0)) % 4 == 0 for i, c in enumerate(tk))
+        tk[n // 2] -= 2
+        tk[0] += 2
+        assert all((c - (1 if i in (0, n) else 0) - (2 if i in (0, n // 2) else 0)) % 4 == 0 for i, c in enumerate(tk))
+    print(f"(48) palindromic Eisenstein lemma for n = 8 ... 2048: 4 | a_k, 8 | a_k below n/4, a_(n/4) = 4 mod 8, so v(w - 1) = 3n/2 [{time.time() - t:.0f} s]")
+
+
+def part49():
+    t = time.time()
+    n = 64
+    C = _UCtx(n, 192)
+    S = sorted(k % n for k in ELEVEN)
+    lifts = np.array(list(itertools.product((0, 1), repeat=11)), dtype=np.int64)
+    F = C.F(S, lifts)
+    Nt, ties, vg, kap, Nf = u_data(C, F)
+    hist = {}
+    for r in range(len(lifts)):
+        if ties[r] == 1:
+            assert vg[r] == Nt[r]
+            continue
+        on = np.nonzero(Nf[r] == Nt[r] - 2)[0]
+        assert len(on) == 2 and on[1] - on[0] == n // 2 and [v2(int(F[r][i])) for i in on] == [2, 1]
+        cl, kp = int(vg[r] - Nt[r]), int(kap[r] - Nt[r])
+        assert cl == kp if kp < 3 * n // 2 else (cl > 3 * n // 2 if kp == 3 * n // 2 else cl == 3 * n // 2)
+        if cl < n:
+            cnt = {}
+            for o in (Nf[r][Nf[r] < Nt[r] - 2 + n] - Nt[r] + 2).tolist():
+                cnt[o] = cnt.get(o, 0) + 1
+            assert cl == min(o for o, c in cnt.items() if c % 2)
+        hist[(cl, kp)] = hist.get((cl, kp), 0) + 1
+    assert hist == {(16, 16): 128, (24, 24): 64, (32, 32): 32, (40, 40): 16, (48, 48): 8, (56, 56): 4, (64, 64): 2, (104, 96): 2}
+    # second order: F(u0) = Phi(F(varpi) + W F1(varpi)) + O(N_min + 3n) decides the two deepest words
+    m = n // 2
+    W = [0] + [C.psi[k] // 2 for k in range(1, m)]
+    deep = [r for r in range(len(lifts)) if vg[r] - Nt[r] == 104]
+    for r in deep:
+        f = [int(c) for c in F[r]]
+        fold = lambda cs: [sum(c * (-2) ** (i // m) for i, c in enumerate(cs) if i % m == q) % _UK for q in range(m)]
+        k1, F1 = fold(f), fold([(i // m) * c for i, c in enumerate(f)])
+        prod = [0] * (2 * m)
+        for i, x in enumerate(W):
+            for j, y in enumerate(F1):
+                prod[i + j] += x * y
+        k2 = [(a + b) % _UK for a, b in zip(k1, fold(prod))]
+        assert int(_rowmin(np.array([k2]), n)[0]) + 2 - Nt[r] == 104
+    print(f"(49) Kummer comparison on all 2048 eleven-point lift words: closeness = Kummer closeness below 3n/2 = 96 (254 kinks, 16 + 8j on "
+          f"2^(7-j)); the 2 deepest have Kummer closeness exactly 96, closeness 104, and the second-order Kummer value 104 [{time.time() - t:.0f} s]")
+
+
+def part51a():
+    t = time.time()
+    n = 32
+    C = _UCtx(n, 3 * n)
+    lifts = np.array(list(itertools.product((0, 1), repeat=7)), dtype=np.int64)
+    kinks = 0
+    for S in itertools.combinations(range(1, n, 4), 7):
+        Nt, ties, vg, kap, _ = u_data(C, C.F(list(S), lifts))
+        kinks += int((ties > 1).sum())
+        assert (vg == Nt).all()
+    assert kinks == 0
+    n = 64
+    C = _UCtx(n, 3 * n)
+    lifts = np.array(list(itertools.product((0, 1), repeat=7)), dtype=np.int64)
+    Nt, ties, vg, kap, _ = u_data(C, C.F([1, 5, 9, 17, 33, 37, 49], lifts))
+    hist = {}
+    for r in np.nonzero(ties > 1)[0]:
+        cl = int(vg[r] - Nt[r])
+        assert cl == kap[r] - Nt[r]
+        hist[cl] = hist.get(cl, 0) + 1
+    assert hist == {16: 16, 24: 8, 32: 8}
+    print(f"(51a) horizon: seven points at 32, all 8 class sets x 128 words, no kink; the seven-point seed class set at 64: 32 kinks, "
+          f"closeness 16, 24, 32 = Kummer closeness [{time.time() - t:.0f} s]")
+
+
+def part51b():
+    t = time.time()
+    n = 64
+    C = _UCtx(n, 3 * n)
+    lifts = np.array(list(itertools.product((0, 1), repeat=7)), dtype=np.int64)
+    orbit = sorted({tuple(sorted(pow(5, a, n) * c % n for c in (1, 5, 9, 17, 33, 37, 49))) for a in range(16)})
+    assert len(orbit) == 16
+    for S in orbit:
+        Nt, ties, vg, kap, _ = u_data(C, C.F(list(S), lifts))
+        kk = np.nonzero(ties > 1)[0]
+        assert (vg[ties == 1] == Nt[ties == 1]).all() and (vg[kk] - Nt[kk] == kap[kk] - Nt[kk]).all()
+        h = {}
+        for c in (vg[kk] - Nt[kk]).tolist():
+            h[c] = h.get(c, 0) + 1
+        assert h == {16: 16, 24: 8, 32: 8}
+    half = n // 2
+    seeds = [S for S in itertools.combinations(range(1, n, 4), 7) if 7 - 2 * sum(1 for c in S if c < half and c + half in S) <= 3]
+    assert len(seeds) == 5040
+    rng = random.Random(47)
+    for S in rng.sample([S for S in seeds if S not in orbit], 24):
+        Nt, ties, vg, kap, _ = u_data(C, C.F(list(S), lifts))
+        assert (ties == 1).all() and (vg == Nt).all()
+    print(f"(51b) seven points at 64: the 16 class sets of the seven-point orbit carry 32 kinks each (closeness 16, 24, 32 = Kummer), "
+          f"24 sampled other seed class sets none (full census: scratch cen.py) [{time.time() - t:.0f} s]")
+
+
+def _lucas_ord(S):
+    j = 0
+    while sum(1 for r in S if r & j == j) % 2 == 0:
+        j += 1
+    return j
+
+
+def part52():
+    t = time.time()
+    rng = random.Random(52)
+    # (a) consecutive levels share one digit: B mod (x^n + 1) = fold(B mod (x^2n + 1)) + 2 fold(B div (x^2n + 1))
+    for n in (8, 16, 32):
+        B = [rng.randrange(-50, 51) for _ in range(5 * n)]
+        def divmod_(P, m):
+            q, r = [0] * max(1, len(P) - m), P[:]
+            for i in range(len(P) - 1, m - 1, -1):
+                q[i - m] += r[i]
+                r[i - m] -= r[i]
+                r[i] = 0
+            return q, r[:m]
+        q2, d2 = divmod_(B, 2 * n)
+        _, d1 = divmod_(B, n)
+        fold = lambda P: divmod_(P + [0] * (2 * n), n)[1]
+        assert d1 == [a + 2 * b for a, b in zip(fold(d2), fold(q2))]
+    # (b), (c) on one eleven-point word per closeness class (canonical exponents)
+    n, h = 64, 32
+    Cy = Cyc(n)
+    S0 = (1, 5, 9, 13, 17, 21, 25, 37, 49, 53, 57)
+    words = {16: [0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1], 24: [0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0], 32: [0, 0, 0, 0, 0, 1, 0, 0, 1, 1, 0],
+             40: [0, 0, 0, 1, 0, 1, 1, 0, 1, 1, 1], 48: [0, 0, 1, 0, 0, 0, 1, 1, 1, 1, 1], 56: [0, 0, 0, 1, 1, 1, 1, 0, 0, 1, 1],
+             64: [0, 0, 0, 1, 0, 1, 0, 0, 1, 1, 0], 104: [0, 1, 0, 1, 1, 0, 1, 1, 0, 0, 1]}
+    table = {}
+    for cl, L in words.items():
+        ks = [c + n * b for c, b in zip(S0, L)]
+        dB = Cy.G(ks)
+        ls = {r: v2(c) for r, c in enumerate(dB) if c}
+        lB = min(ls.values())
+        SB = [r for r in ls if ls[r] == lB]
+        assert all(r % 4 == 2 for r in ls) and Cy.val(dB) == n * lB + _lucas_ord(SB)
+        # (b) closeness = v(remainder) - n - Gauss(quotient), quotient = x^D B_J div (x^n + 1)
+        a = [int(c) for c in formal_G(ks).B.a]
+        a = [c - _LP.MOD if c > _LP.MOD // 2 else c for c in a]
+        q = [0] * (len(a) - n)
+        for i in range(len(a) - 1, n - 1, -1):
+            q[i - n] += a[i]
+            a[i - n] -= a[i]
+            a[i] = 0
+        gq = min(n * v + j for j, v in enumerate(taylor_v2(_LP(q, 0), 900)) if v is not None)
+        gB = min(n * v + j for j, v in enumerate(taylor_v2(formal_G(ks).B, 900)) if v is not None)
+        assert gB == n + gq == 252 and Cy.val(dB) - gB == cl
+        # (c) the factor x^h + 1 (e = 1): Q-leaves (dB_r + dB_(r+h))/2-type, half-turn symmetry of S_B iff tau_Q < h
+        num = [dB[r] - (dB[r - h] if r >= h else -dB[r + h]) for r in range(n)]
+        assert all(c % 2 == 0 for c in num)
+        dQ = [c // 2 for c in num]
+        lq = {r: v2(c) for r, c in enumerate(dQ) if c}
+        lQ = min(lq.values())
+        tQ = _lucas_ord([r for r in lq if lq[r] == lQ])
+        assert Cy.val(dB) == Cy.val(dQ) + h == n * lQ + tQ + h
+        sym = set(SB) == {(r + h) % n for r in SB}
+        assert sym == (tQ < h) == (cl > h)
+        table[cl] = (lB, lQ, tQ)
+    assert table == {16: (4, 3, 44), 24: (4, 3, 52), 32: (4, 3, 60), 40: (4, 4, 4), 48: (4, 4, 12), 56: (4, 4, 20), 64: (4, 4, 28),
+                     104: (5, 5, 4)}
+    print(f"(52) leaves: one shared digit per fold; closeness = remainder value - n - quotient Gauss value; at the eleven-point seed "
+          f"the min-leaf set is half-turn symmetric iff tau(Q) < n/2, i.e. exactly on the doubly cancelling words [{time.time() - t:.0f} s]")
+
+
 if __name__ == "__main__":
     t0 = time.time()
     F7, F11 = part1_2_3()
@@ -2702,4 +3087,10 @@ if __name__ == "__main__":
     part44()
     part45()
     part46()
+    part47()
+    part48()
+    part49()
+    part51a()
+    part51b()
+    part52()
     print(f"all claims hold [{time.time() - t0:.0f} s].  The prize is not proved.")
