@@ -113,6 +113,16 @@ Claims.
       is exactly u >= 0 squared: both Grams are the squares of the linear sums modulo one turn.  The quadratic route adds nothing; the
       residual is the linear squeeze v(G) >= v(c S1) of claims 11-14 (positivity has no 2-adic substitute here: Frobenius turns every sum
       of squares into the square of the sum).
+  (19) The Pade reading.  [P] Heine: a 5 x 5 Hankel of a point measure is sum_S prod_(k in S) w_k Vand(y_S)^2, committee terms of
+      Coulomb-gas form (points times pairs), so the square ratio T(R+ac) T(R+bd) / (T(R+bc) T(R+ad)) does not depend on R.  [T] The five-
+      point certificates break it at relative depth >= 8 (27 checks at 64, depths 8 to 72): the certificate's committee terms are no Coulomb
+      gas, so G is no Hankel / Pade determinant of a point measure in the committee sense, and an accident is no Pade block of one.  The
+      skeleton objects are: sigma_5 = V G_k^2 (Hankel of the square-root measure), D5 (bimoment, Cauchy-Binet), det H (Toeplitz, Heine).
+  (20) [T] The skeleton is a paired Pade drop: the bimoment matrix [sum_k eta_k^i xi_k^j] has elementary divisors in equal pairs
+      (0, a, a, b, b), and a deeper skeleton deepens a pair (skeleton 0: (0,22,22,62,62); 8: (0,30,30,62,62); 16: (0,38,38,62,62)), a rank
+      drop by two, cos paired with sin by the quarter turn.  [P] The fold is APWW's 2-decimation on the point moments: the Toeplitz Gram
+      with rows and columns sorted by parity is a 2 x 2 block Toeplitz matrix in the folded points x_k^2 with the rank-one weight
+      (1, x_k; x_k^-1, 1).  [D] A fold recursion of APWW type exists for the skeleton objects; none for G, which is not Heine (19).
 Scratch runs (jetL; not repeated here): cubeorb.py (level 64, one class set per Galois orbit k -> a k, a = 1 mod 4, every lift: N = 11, 273
 orbits, maximum 184, two orbits above 112; N = 13, 35 orbits, maximum 176, one orbit above 112; no vanishing; the alignment law on every
 orbit and lift), cubes.py (near-cubes: at 64 every orbit with every lift for N = 7, 9; at 128 N = 7 (81 orbits, every lift), 9 (243), 15 (31),
@@ -841,4 +851,62 @@ if __name__ == "__main__":
     assert nw >= 6, nw
     print(f"(18) D5 = -S1^2 mod one turn; v(D5) = 2 v(S1) proved for 2 skeleton < n ({nw} sets); Cauchy-Schwarz = squeeze squared "
           f"[{time.time() - t0:.0f} s]")
+
+    # ---- (19)-(20): the Pade reading ----
+    def detk(n, M, rows, cols):
+        C = cyc(n)
+        r = [0] * n
+        k = len(rows)
+        for p in itertools.permutations(range(k)):
+            sg = (-1) ** sum(1 for a in range(k) for b in range(a + 1, k) if p[a] > p[b])
+            t = C.mono(0)
+            for i in range(k):
+                t = C.mul(t, M[rows[i]][cols[p[i]]])
+            r = [a + sg * b for a, b in zip(r, t)]
+        return r
+
+    # (19) [P] Heine: a 5 x 5 Hankel of a point measure, det[sum_k w_k y_k^(a+b)] = sum_S prod_(k in S) w_k Vand(y_S)^2, has committee
+    # terms of Coulomb-gas form (points times pairs), so the square ratio T(R+ac) T(R+bd) / (T(R+bc) T(R+ad)) does not depend on R.
+    # [T] The five-point certificates break it at relative depth >= 8 (a byte): the certificate's committee terms are no Coulomb gas,
+    # so G is no Hankel / Pade determinant of a point measure in the committee sense (W_S is per point and cannot repair it).
+    n = 64
+    C = cyc(n)
+    ks = [5, 13, 17, 29, 41, 49, 57, 61, 33]
+    a, b, c_, d = ks[:4]
+    ratios = []
+    for R in itertools.combinations(ks[4:], 3):
+        R = list(R)
+        g = lambda S: C.G(sorted(S))
+        ratios.append((C.mul(g(R + [a, c_]), g(R + [b, d])), C.mul(g(R + [b, c_]), g(R + [a, d]))))
+    rel = []
+    for nu, de in ratios[1:]:
+        diff = C.sub(C.mul(nu, ratios[0][1]), C.mul(ratios[0][0], de))
+        rel.append(C.val(diff) - C.val(C.mul(nu, ratios[0][1])) if any(diff) else None)
+    assert None not in rel and min(rel) >= 8, rel
+    # (20) [T] the skeleton is a paired Pade drop: the Smith form of the bimoment matrix [sum_k eta^i xi^j] (D5 = its determinant) has
+    # elementary divisors in equal pairs (0, a, a, b, b), and a deeper skeleton deepens a pair, never one divisor alone: a rank drop by
+    # two, the quarter turn pairing cos with sin.  [P] the fold is APWW's 2-decimation on the point moments: the Toeplitz Gram
+    # [sum_k x_k^(i-j)] with rows and columns sorted by parity is a 2 x 2 block Toeplitz matrix in the folded points x_k^2, with the
+    # rank-one matrix weight (1, x_k; x_k^-1, 1).  No fold recursion for G follows, since G is no Heine determinant (19).
+    for ks in ([1, 9, 17, 49, 69, 97, 101], [89, 29, 97, 37, 41, 45, 113], [73, 13, 25, 41, 49, 117, 61]):
+        eta = [C.add(C.mono(k), C.mono(-k)) for k in ks]
+        xi = [C.sub(C.mono(k), C.mono(-k)) for k in ks]
+        M = [[[0] * n for _ in range(5)] for _ in range(5)]
+        for i in range(5):
+            for j in range(5):
+                for k in range(7):
+                    M[i][j] = C.add(M[i][j], C.mul(pw(n, eta[k], i), pw(n, xi[k], j)))
+        dk = [0]
+        for k in range(1, 6):
+            dk.append(min(C.val(detk(n, M, r_, c2)) for r_ in itertools.combinations(range(5), k) for c2 in itertools.combinations(range(5), k)
+                          if any(detk(n, M, r_, c2))))
+        ed = [dk[k] - dk[k - 1] for k in range(1, 6)]
+        assert ed[0] == 0 and ed[1] == ed[2] and ed[3] == ed[4], ed
+        assert dk[5] - 40 - 2 * emin(n, ks) == 2 * (C.val(S1(n, ks)) - 20 - emin(n, ks))
+    ks = [1, 9, 17, 49, 69, 97, 101]
+    for i in range(5):
+        for j in range(5):
+            e = i - j
+            assert all(C.mono(k * e) == (C.mono(2 * k * (e // 2)) if e % 2 == 0 else C.mul(C.mono(k), C.mono(2 * k * ((e - 1) // 2)))) for k in ks)
+    print(f"(19) certificates are no Coulomb gas (square ratios move at depth {min(rel)}); (20) bimoment Smith form paired [{time.time() - t0:.0f} s]")
     print("all claims pass.  The prize is not proved.")

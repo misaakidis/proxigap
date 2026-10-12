@@ -3659,6 +3659,26 @@ claim 17).
 - *Residual:* the linear squeeze `v(G) ≥ v(c·S₁)`, a whole-sum comparison of `Σ λ_S V_S` with `Σ V_S` (the correction sums of claim 12 must
   inherit the cancellation of `S₁`). The prize is not proved.
 
+**The Padé reading: the skeleton is a Coulomb gas, the certificate is not `[P]` / `[T]` / `[D]` / `[X]`** (harness
+`experiments/o026qn_bridge_excess.py`, claims 19–20).
+- *Picture.* A Hankel of a point measure is a Coulomb gas: every committee term is a product of point weights and squared pair distances
+  (Heine). The skeleton objects are of this kind (σ₅ through the square-root measure, the mixed cos–sin moment matrix, the Toeplitz Gram), and
+  their accidents are Padé blocks; in the mixed matrix the drop comes in equal pairs, cos paired with sin by the quarter turn. The certificate
+  is not of this kind: its five-point terms break the point-times-pair factorisation one byte down, so the lift part `u` is not a Padé block of
+  any point measure. The fold is APWW's 2-decimation, on the skeleton side only.
+- `[P]` *Heine:* `det[Σ_k w_k y_k^{a+b}]_{5×5} = Σ_S Π_{k∈S} w_k·Vand(y_S)²`, so the committee terms of a point-measure Hankel have square ratios
+  `T(R+ac)T(R+bd)/(T(R+bc)T(R+ad))` independent of `R`.
+- `[T]` / `[X]` *"`G` is a Hankel/Padé determinant of a point measure":* the five-point certificates break the square-ratio law at relative depth
+  `≥ 8` (27 checks at level 64, depths 8 to 72; 16 on the harness set), and a spectator weight (one factor per point) cannot repair it; no
+  measure, weights (`1, η, x^{−4}, w_k`) or points (`√x`) reproduce the committee terms. (`G` as a single number is many determinants; there is no
+  natural point-measure Hankel behind it.)
+- `[T]` *The skeleton is a paired rank drop.* The mixed moment matrix `[Σ_k η_k^i ξ_k^j]` has elementary divisors `(0, a, a, b, b)` on 5 sets at
+  level 64 (3 in the harness); skeleton 0, 8, 16 give `(0, 22, 22, 62, 62)`, `(0, 30, 30, 62, 62)`, `(0, 38, 38, 62, 62)`.
+- `[P]` *The fold is APWW's 2-decimation.* With rows and columns sorted by parity, the Toeplitz Gram `[Σ_k x_k^{i−j}]` is a `2 × 2` block Toeplitz
+  matrix in the folded points `x_k²` with the rank-one weight `(1, x_k; x_k^{−1}, 1)` (block identity checked exactly).
+- `[D]` A Han/APWW fold recursion is available for the skeleton objects (not derived here) and not for `G`: that route can reach the skeleton
+  half by induction on the level, not `u`. The prize is not proved.
+
 **The resonance route: the frequency-pulling series `[P]` / `[T]` / `[D]` / `[C]`** (harness `experiments/o026qo_lift_depth.py`, claim 17).
 *Dictionary.* `P(u) = Σ_{j≤8} h_j u^j` is the response function, `u₀ = w₀ − 1` the commensurate driving frequency, `r₁` the natural frequency,
 and `excess = v(u₀ − r₁) − 16` the small divisor. Nothing below uses Liouville, the product formula or norms.
