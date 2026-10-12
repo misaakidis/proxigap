@@ -1852,8 +1852,25 @@ which has never been observed.
   survives locally.
 - **(OC\*) proved `[P]`** for low sets of at most three cherries and for the balanced four-cherry shape `((xx)(xx))`. This assumes the low
   nodes are cherries, no depth edge, and a non-degenerate root, all of which held in every sample.
-- **Open:** a global parity argument for balanced nodes that are not siblings, and proofs of the three assumptions above. A failure of
-  (OC\*) would only remove the certificate; it would not falsify the dilation law.
+- **Global parity: the gain is a carry `[P]`, given the block gain law C1.**
+  - *Picture.* Read the parities of the nested balls around a balanced node at bit `k`, from level `k − 1` downward. If the first even ball
+    sits at level `e₀`, the gain is `2^k − 2^{e₀}`: a run of ones on digits `e₀, …, k − 1`, i.e. a carry chain.
+  - *The tie climbs.* The tie of a balanced node passes through its odd balls and lands at the first even ball, where its parent in the tie
+    set sits.
+  - *The tie set has odd size.* Two carries reaching the same even ball from the two sides merge there. A carry cannot arrive from one side
+    only (an energy-exclusion inequality). So the set of balanced nodes at the minimum is a full binary tree, and its size `2·leaves − 1` is
+    odd.
+  - *The three assumptions follow.* A domination lemma (from the cluster law), a depth-edge bound, and the root bound
+    `b_root ≥ 2 − N` against the cherry jets give that low nodes are cherries, that there is no depth edge, and that the root never sits at
+    the minimum.
+  - *Consequence.* (OC\*) holds at every odd `N`, and with it Theorem 27.11: **`skeleton(2J) = 2·skeleton(J) + (skeleton(J) mod 2)` for
+    facet sums at every odd `N`**.
+- **The remaining step.** The block gain law C1 says a balanced node whose children are blocks has gain `2^k − 2^{e₀}`, just like a pair.
+  - It is proved when each child has an odd-multiplicity minimal jet.
+  - In general there is an induction sketch: a crossing-unit lemma, the rotation law `C_{n+g} = C_nC_g + D_nD_g/T` for the units, and a
+    parity exclusion.
+  - `[T]` 2,914 of 2,914 balanced nodes. The full tree structure was checked on 1,714 sets, with tie sets of size 1 and 3; size 5 or more needs
+    `N ≥ 17`.
 
 
 **Nine points `[P]`, under checkable conditions.**
@@ -1960,9 +1977,9 @@ pattern. What it still needs:
    - The general tie lemma (Lemma 27.2) should replace the three tie shapes.
    - Measured on 257 of 257 nine-point facets; in 17 of them the even half decides.
 2. **Near-square ties.** Show that some admissible pair always separates (`P₁ ≠ P₂`). One sample set has `P₁ = P₂` for all 36 pairs.
-3. **The fold induction (depth).** It is proved for facet sums at five and seven points (Theorem 27.10), and at every odd `N` under the
-   tangent condition (OC\*) (Theorem 27.11). Still needed: (OC\*) itself (excluding even coincidences of tangent moments), and the
-   eight-point facet bounds of the nine-point step.
+3. **The fold induction (depth).** It is proved for facet sums at five and seven points (Theorem 27.10). At every odd `N` (Theorem 27.11)
+   it is proved up to a full write-up of the block gain law C1: the tie set is a full binary tree, its gains are carries, and its size is odd.
+   The eight-point facet bounds of the nine-point step are still needed.
 4. **The code level for `N ≥ 11`.** A multi-digit (tensor) version of Theorem 27.9; and the cross-ratio bound of the Klein law.
 
 **Status.** New `[P]`:
