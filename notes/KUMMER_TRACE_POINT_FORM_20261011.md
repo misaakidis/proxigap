@@ -615,7 +615,7 @@ Neither is proved here. (S-univ) involves only universal objects and is the natu
 *Harnesses `experiments/o026qe_fold_halves.py` (about 2 min; sections 18–24), `experiments/o026qf_seven_point_law.py` (4 to 6 min;
 section 25), `experiments/o026qg_square_root_jets.py` (about 2 min; section 26), `experiments/o026qh_nine_point_fold.py` (about 3 min;
 section 27), `experiments/o026qi_dilation_every_odd_n.py` (about 2 min; section 27.5e) and `experiments/o026qj_two_tree_cap.py`
-(about 90 s; section 27.5f). The model is that of addenda 2–3: `x = 1 + π` over `F₂[[π]]`, `T = x + 1/x`, all
+(about 90 s; section 27.5f) and `experiments/o026qk_even_ties.py` (about 50 s; section 27.5f). The model is that of addenda 2–3: `x = 1 + π` over `F₂[[π]]`, `T = x + 1/x`, all
 orders are `T`-orders, `y(j) = Box_{1+4j}`, `S = s_{4321}(y)`, skeleton `= ord S − e_min`, `W` = the largest 2- or 4-sum order (§16). New notation:
 `C_m = Box_{2m+1}` (with `C_{−1−m} = C_m`), `D_m = x^m + x^{−m}`, `S_m = D_m/T` (the sine), `parent(j) = j/2` for even `j` and `(−1−j)/2` for odd `j`,
 `φ(m) = x^m/(1 + x^m)`, and `θ = x·d/dx`. The results come from three lines of attack run in parallel on a scratch workbench: the generic order
@@ -2222,10 +2222,66 @@ from `δ_v − Δ_v = 2·Σ_{ℓ∈D_v, ℓ>t_v} 2^ℓ ≤ w(C_v) − 2` (`[D]`)
   `W_even` is monotone under sub-configurations.
 - *Exact order `[P]`, given that split committees stay above the minimum.* If `m*` is attained by an odd number of families, then
   `ord σ₅ = m*`. `[T]` The split part stayed above the minimum on all 40 sets tested.
-- *Even ties are open.* Twin trees can tie at the minimum and cancel. Merging two twin trees into one perfect tree with one more level turns
+- *Even ties* are treated in the next block. Twin trees can tie at the minimum and cancel. Merging two twin trees into one perfect tree with one more level turns
   the recursion's common-digit term `ω + 2^d` into a family; this is sketched, not proved. `[T]` After merging, 168 of 170 sets have an odd
   minimum. The two that remain are two-way diagonal–face ties, which resolve at the least family plus 3 or plus 4. `ord σ₅ − e_C ≤ W_even − 1`
   held on all 210 configurations.
+
+**Even ties at the least family `[P]` / `[T]`** (harness `experiments/o026qk_even_ties.py`, about 50 s). Take `r` perfect cherry trees, whose
+steps may be `2^ℓ` times any odd number, and one lone point `x`. Merge them canonically: join sibling twins into one tree until none are left.
+- Write `A_v = 2^{β_v} + 2^{m_v+1} + Σ_{ℓ∈D_v} g_ℓ`. Then `face(v,w) = A_v + A_w + 2^{κ+2}`, and the top diagonal of `v` is the face of its two
+  halves.
+- Put `g_a = 2^a`, or `2^{a+1} − 1` when `x` sits at depth `a − 1`.
+
+*Picture.*
+- A two-way tie at the least family is either two twin faces or a near-twin pair.
+- Twins merge, and the merged face is one digit `g_a` higher. The merged tree's code weight `w(u) + 2^a` is the recursion's term `ω + 2^a`.
+- A near-twin pair differs by one cherry moved across a meeting node at level `κ`. It cancels like a single cube direction at level `κ`, with
+  `x` as the pole, so the sum lands `g_κ` above the tie. The partner tree's code weight is at least `2^{κ+2}` larger, which pays for it.
+- The two residues left after merging (`+3`, `+4`) are `g_1` (with `x` forced to depth 0) and `g_2`. They are near-twins, not failed merges.
+- A near-twin pair already occurs at nine points: `{0,1,2,8,18,32,34,40,50}` has `ord σ₅ = L + 3`.
+
+*Statements.*
+1. `[P]` `A_v` determines `(β_v, D_v, m_v)`. So equal `A` means twins, and `x` then lies outside the merged ball.
+2. `[P]` `face(v,u) + face(v,w) = face(v, u∪w)`, and `face(u,w)` is the top diagonal of `u∪w`. If another tree sits inside the merged node,
+   this is computed in the sub-configuration. The merged face has order `L + g_a`; `[T]` this also holds for twisted twins.
+3. `[P]` A two-way tie is one of three kinds:
+   - (T) twin faces;
+   - (DF) `diag(v), face(v,w)`, with `x` above the `vw` node, no odd-led top, `t_v ≥ κ + 2` and `w_w = w_v + 2^{t_v+1} − 2^{κ+2}`;
+   - (FF) `face(v,u), face(v,w)`, with `κ_vu < κ_vw`, `x` above both meeting nodes and `w_u = w_w + 2^{κ_vw+2} − 2^{κ_vu+2}`.
+4. `[P]` *Odd-half certificate.* `ord(F₁ + F₂) ≤ L + ord θ log(F₁/F₂)`. So a near-twin pair cancels by at most `2^{κ+1} − 1`. `[T]` It cancels by
+   exactly `g_κ`.
+5. `[P]` *Cross-term margin.* For a set `T` of directions with no odd-led top, `ord(M_T − 1) − Σ_T g ≥ 2^{ℓ_max(T)}`.
+   - The bound is tight for the top paired with another level of the same cherry, when `x` sits at depth `t − 2`.
+   - At an odd-led top the margin is `2^{ℓ_j} − 2^{t+1} + 1`, which is 1 when `ℓ_j = t + 1`. So Theorem 27.12's margin does not carry over
+     there, although CT still holds strictly.
+6. `[P]` After one round of resolution, the least value is `≤ e_C + W_even − 1`. So `ord σ₅ ≤ e_C + W_even − 1` whenever one round leaves an
+   odd minimum.
+
+*Proof.*
+1. A non-odd-led `A` has binary digits `{m+1} ∪ D ∪ {β}`. An odd-led `A` is odd, with `A + 1 = 2^β + Σ_{ℓ>t} 2^ℓ + 3·2^t`.
+2. Theorem 27.14's formulas hold for affine steps, because every input to their proof is a 2-adic valuation of a difference. Angle sums,
+   which see more than valuations, enter only above `2^β + 2^ℓ − 1`.
+3. Reduce the tie equation mod `2^{κ+2}`. Every placement of `x` inside a meeting node leaves a stray `2^{κ+1}`, or an odd extra `2^t − 1`
+   against an even side. Two diagonals force a three-way tie, and two disjoint faces force a third tied face (four-point ultrametric).
+4. `F₁ + F₂ = F₂(R − 1)` with `R = F₁/F₂`, and `ord(R − 1) ≤ ord θ(R − 1) = ord θ log R`.
+   - The moved cherry's own chord shifts its angle by a step of valuation `κ + 1`, so the pair rule gives exactly `2^{κ+1} − 1`.
+   - Partner chords pair into parallelograms of order `≥ 2^β + 2^κ − 1`.
+   - Direction units give `2^ℓ − 1` with `ℓ ≥ κ + 2`, and cross terms sit higher by statement 5.
+5. A cherry's second point is one more Möbius direction: `M_T(f_p f_{p+s}) = M_T(f_p)²·M_{T+s}(f)`, and two cherries give a fourth power.
+   - Linear loss bounds each factor; the square doubles the loss, and the fourth power quadruples it.
+   - The exact pair values come from `y(a+δ_i+δ_j)·y(a) + y(a+δ_i)·y(a+δ_j) = (D_{δ_i}D_{δ_j})²/T`.
+6. Case on where the least-energy family lies.
+   - If it is in the pair, the slack is `≥ 2^{t_v} − 1`, because `β_v ≤ β_w` is forced.
+   - If its two-tree triple misses the pair, the triple's minimum bounds the result.
+   - Corner case `face(z,v)`: `L − e_C + 2^{κ+1} < w_w`. When `β_z > β_v` this follows by counting energies; when `β_z ≤ β_v`, from
+     `L ≤ face(z,v)`. ∎
+
+*Gaps.*
+- The exact cancellation `g_κ` (the even half) is `[T]`.
+- Second-round ties are unproved. They occurred in 1 of 541 ties here and 2 of 2,653 in a larger run, and both stayed within the law.
+- Disjoint diagonal–face ties with `x` inside a node are excluded only by sampling.
+- Committees that split a cherry, beyond the basic model.
 
 *What carries over beyond the basic model:* the row identity, the pole form, the product law, linear loss with pairing, and the parity of
 deeper diagonals. *What does not yet:* the case tables, which use the basic model's slot facts (one lone point, two perfect trees,
