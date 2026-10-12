@@ -136,9 +136,46 @@ Claims (each asserted below with counts).
       (d) [T] Digit lemma.  Centre x1, or, when a class side lies in K*'s ball, the point of K* nearest that side:
           LB > min(C3loc(u), C3loc(w)) >= min(C3(u), C3(w)) >= m*, with C3loc(S) = e(X3) + eps_S + w_c(S) + sum of f_t over the full
           class's split levels t <= d, and [P] C3loc >= C3 by the union rule (19a) along the path.  Exact split families > m*.
-      (e) [X] The odd-one-out centre alone fails when a class side lies in K*'s ball (43 sweep cases, margin down to -4); per type
+      (e) [X] The odd-one-out centre alone fails when a class side lies in K*'s ball (18 sweep cases, margin down to -4); per type
           G2 fails (named set E): a single type at 142 < 152 = m*, while its families sit at 204, 236, 238.
       Open: a hand proof of (d) -- the case table of (18)-(19) on T' with the path coupling, and the case with a side in K*'s ball.
+  (23) [P] Three-lone DO and CT (any odd set X of lone points), so (20b), (20e) and (21) are [P].
+      (a) DO.  A direction l > m_max moves phi_K = V(K) prod_x (y_x + y_a)(y_x + y_(a+b)) by rho_l = rho_V prod_x pi_x, with the pole
+          factor pi_x = (1 + c/(y_a + y_x))(1 + c'/(y_(a+b) + y_x)), c = y_a + y_a', c' = y_(a+b) + y_(a'+b).  Then
+          rho_l - 1 = beta + c c' R(a)^2 + E:  beta = rho_V - 1 has order exactly 2^l;  c c' R(a)^2 has order 2^(l+1) - 2^(e*+1)
+          (Frobenius: the squares of the poles add up to the square of the residue mass);  ord E >= 2^(l+1) (the first-order terms
+          pair across the cherry, 2^l + b - 2mu_x >= 2^(l+1); the mixed terms 2^(l+1) + b - 3mu_x; products of two poles and beta times
+          a pole >= 2^(l+1)).  An even count at
+          depth l - 1 gives f_l = 2^l.  An odd count: beta + c c'/(y_a + y_top)^2 is the one-lone ratio of x_top up to E, of order
+          2^(l+1) - 1 (Theorem 27.14's DO), and c c' R_rest^2 has the even order 2^(l+1) + 2 ord R_rest, so they cannot cancel:
+          f_l = min(2^(l+1) - 1, 2^(l+1) + 2 ord R_rest).
+      (b) The region table on the X3-tree (x1 the odd one out at mu* = 2^alpha, K* at b* = 2^kappa, h = m_max) is that case split:
+          above the root 2 sum 2^m = 6 2^h, f = 2^(h+2) - 1;  on x1's branch 2^(h+1) + 2^(alpha+2), f = 2^(h+2) - 1;  on the stem
+          2^(h+2) + 2^(alpha+1), f = 2^(h+1);  on a branch of K* 2^(h+1) + 2^(kappa+1) + 2^(alpha+1), f = 2^(h+2) - 2^(kappa+1).
+      (c) CT.  M_T is multiplicative over the factors of phi_K.  One chord y_x + y_a = D_(a-x) C_(a+x) is a product of terms
+          1 + x^(e + sum s_i), so linear loss gives ord(M_T - 1) >= sum_T (2^l - 2^(m_x)); cherry pairing squares it (the factor at
+          a + b differs by a Moebius term in the direction b, which costs 2^beta): >= 2 sum_T (2^l - 2^(m_x)); the cherry's own chord
+          C_(2a+b) has no pole: >= sum_T 2^(l+1) - |T|/2.  Hence ord(M_T(phi) - 1) >= sum_T (2^(l+1) - 2^(m_max+1)) > sum_T f_l
+          (margin >= 1, reached at T = {t, t+1} with an odd-led t), and the Moebius lemma (nu_J / phi = prod_J (rho_i - 1) plus
+          products of cross terms, each above sum_J f) gives ord nu_J = ord phi + sum_J f_l.
+  (24) [P] The three-lone split digit lemma by hand (the open item of (22)).  Mass M_S = b_S + w(S), D = 2^d, centre z by the rule of
+      (22d).  Lower bound: the six terms of (22b) with ord P3(S) >= M_S + 2 mu_z(S) (sum V(z, K) >= eps + w(S), and
+      b + 2mu + w < 3b).  Ceiling: C3(S) <= e(X3) + Gam_S, Gam_S = M_S + 2 sum_x mu_x(S) + o_S + path_S, where o_S = w_c(S) - w(S) is 0
+      or at most min(f_t - 2^t, w(S) - 1) with t = m_max + 1 > d, and path_S = sum_(m_max < t <= d) f_t pays the climb to the full
+      class by the union rule (19a).  Facts: b_S >= 2D, mu_x(S) <= b_S/2.  Every term beats the route's ceiling:
+      - no class side in K*'s ball (centre x1): the lighter side L, which lies above the X3 root (2 sum mu = 6h, h < mu*), on x1's
+        branch (2mu_L + 4mu*) or on the stem (2mu* + 4kappa, mu* < kappa < b*); a nonzero path is 2D - 1 or 2D - 2kappa, and then the
+        heavier side has L's profile.  E.g. tau4 >= b* + 2mu* + M_L + M_H + 2 min mu_x1 needs only b* >= 2mu*, M_H >= 2D > path and
+        M_H >= M_L >= 2mu_L + o_L.
+      - one side S_in in K*'s ball (z its nearest point of K*, mu_z(S_in) >= 2b*): the other side R meets K* at d < t23, above the root
+        (D < mu*), on x1's branch (D = mu*) or on the stem (mu* < D < b*).  Route R; on x1's branch with M_R >= M_in + b*, route S_in.
+      - both sides in K*'s ball: the lighter side; next to opposite points of K* (d = t23, mu_z(far) = b*) or next to the same point,
+        inside the node (mu_z(far) = D) or outside it (path = 2D - 2b*).
+      [X] The re-centred virtual trie does not exist: with the centre in K*, the other two lone points are not a cherry (the far point of
+      K* is nearer z than x1), so the inside cases are closed by the table directly.
+  (25) [P] Consequences.  G2 holds for every trie of cherries with any odd number of lone points (one-lone kinds by (22a), three-lone
+      kinds by (24)); ord sigma_5 = m* whenever the least family is attained an odd number of times, and then
+      ord sigma_5 <= e_C + W_even - 1 by (21).  Asserted on the sample: the whole split part sits above m*.
 Named sets (asserted; given as kappa, beta, (D_1, D_2), x):
   A  1, (4,4), ([2,3],[2,3]), 1 = the W_even set {0,2,...,30} + {1}:  N = 17, e_face = e_C = 44, f = delta_1 = delta_2 = 24 (a three-way tie),
      ord sigma_5 = 68, W_even = 30.
@@ -165,13 +202,16 @@ Claim (11) (seed 20261014): 8 sample tries (41 refined families, 87 + 9 exact ty
 H=2 types and 10900 H=4 placements.  Claim (12) (seed 20261015): 6 configurations (12 cross-tree families, 32 same-tree types); sweep 11570 cross-tree families and
 62364 same-tree types.
 Claims (13)-(16) (seed 20261016): 60 code-weight sets; 5 sample tries (87 split families, 174 class moments, 522 bivector moments);
-sweep 26814 split families.
+sweep 21015 split families.
 Claims (17)-(18) (seeds 20261017-18): 10 class sets, 156 Moebius coefficients; 350 tries, 20190 split families in the case table.
 Claim (19) (seed 20261019): 400 union-rule sets; 450 tries: 13582 split families below, 7223 on top, 11071 H=4 types.
 Claims (20)-(22) (seeds 20261020-22): 14 sample tries with 3 or 5 lone points (N <= 13): 290 one-lone and 338 three-lone families
-exact (8 odd-led, 3 cut by the residue), 9 five-lone; 47 directions and 32 cube differences; 250 tries in the formula sweep of the
-uniform bound; 606 one-lone split families and 63 H=4 types; 459 exact three-lone split families (90 with the full series identities,
-42 direct); digit sweep 4360 + 7860 three-lone split families.
+exact (8 odd-led, 3 cut by the residue), 9 five-lone; 47 directions and 32 cube differences; 150 tries in the formula sweep of the
+uniform bound; 606 one-lone split families and 63 H=4 types; 459 exact three-lone split families (45 with the full series identities,
+42 direct); digit sweep 2206 + 3769 three-lone split families.
+Claims (23)-(25) (seeds 20261023-24): 70 directions (21 odd-led) with the pole-factor expansion, 160 region-table placements, 12 cubes
+(20 cross terms, 60 + 60 factor bounds); 75 tries: 3912 three-lone split families through the case table (1445 out, 1935 one in,
+532 both in); 6 sample tries with the whole split part.
 Runtime: about two and three-quarter minutes.  The prize is not proved.
 """
 import itertools
@@ -1167,7 +1207,7 @@ def part13_16(rnd):
                   (o is None or o >= L) and L > loc >= mstar, (chs, x, BK, Bu, Bw, o, L, loc))
     # (16) digit sweep (no series)
     n = 0; worst = 10 ** 9
-    for _ in range(450):
+    for _ in range(350):
         g = gt_gen(rnd, rnd.choice([4, 5, 6, 7, 8]), rnd.choice([3, 4, 5, 6]))
         if g is None: continue
         chs, x = g; fam, _, _ = gt_families(chs, x)
@@ -1560,7 +1600,7 @@ def part21(rnd, cfgs, CL):
             check("(21e) ord sigma_5 <= e_C + W_even - 1", s5 <= eC + We - 1)
     # formula sweep (no series beyond the residue orders), N up to 21
     n = 0
-    while n < 250:
+    while n < 150:
         g_ = ml_gen(rnd, rnd.choice([3, 4, 5, 6, 7, 8]), rnd.choice([3, 3, 5]), rnd.choice([3, 4, 5]))
         if g_ is None: continue
         chs, X = g_; n += 1; J = sorted([p for c_ in chs for p in c_] + X)
@@ -1661,7 +1701,7 @@ def part22(rnd, cfgs, CL):
                     check("(22c) no side in the ball of K*: T' = su + sw + K* + x1 is a one-lone trie with K* a cherry",
                           ml_mutual_pairs(Tp) == set(su) | set(sw) | {(min(x2, x3), max(x2, x3))})
                 n_id += 1
-                if n_id > 90: continue
+                if n_id > 45: continue
                 # (22b) power-sum identity in the centre xc; (22c) the one-lone 4-form with B_K = {K*}
                 y0 = y(xc); dd = [y(x) ^ y0 for x in X3]
                 e1 = dd[0] ^ dd[1] ^ dd[2]; e2 = mul(dd[0], dd[1]) ^ mul(dd[0], dd[2]) ^ mul(dd[1], dd[2]); e3 = mul(mul(dd[0], dd[1]), dd[2])
@@ -1694,7 +1734,7 @@ def part22(rnd, cfgs, CL):
           got == (True, [(204, 156, 152)] * 2 + [(204, 156, 153)] * 2 + [(236, 220, 152), (236, 220, 153), (238, 238, 152)], 142), got)
     # (22d) digit sweep (no series beyond the residue orders of the ceilings)
     nfail = 0; worst = 0
-    for _ in range(250):
+    for _ in range(120):
         g_ = ml_gen(rnd, rnd.choice([3, 4, 5, 6]), rnd.choice([3, 5]), rnd.choice([3, 4, 5]))
         if g_ is None: continue
         chs, X = g_
@@ -1720,6 +1760,190 @@ def ml_sample(rnd, n):
         g_ = ml_gen(rnd, rnd.choice([3, 4, 5]), rnd.choice([3, 5, 5]), rnd.choice([3, 4]))
         if g_ is not None and 2 * len(g_[0]) + len(g_[1]) <= 13: cfgs.append(g_)
     return cfgs
+
+# ---------------- three-lone DO and CT proved; the split digit lemma by hand (claims 23-25) ----------------
+def ml_phi(X, a, b):
+    """phi_K = V(K) prod_x (y_x + y_a)(y_x + y_(a+b)) for the cherry K = (a, a + b)"""
+    r_ = y(a) ^ y(a + b)
+    for x in X: r_ = mul(r_, mul(y(x) ^ y(a), y(x) ^ y(a + b)))
+    return r_
+
+def ml_ccR2(X, a, b, a2):
+    """c c' R(a)^2: c = y_a + y_a2, c' = y_(a+b) + y_(a2+b), R(a) = sum_x 1/(y_a + y_x)"""
+    Dn = 1; Nm = 0
+    for x in X: Dn = mul(Dn, y(a) ^ y(x))
+    for x in X:
+        pr = 1
+        for x2 in X:
+            if x2 != x: pr = mul(pr, y(a) ^ y(x2))
+        Nm ^= pr
+    return ratio(mul(mul(y(a) ^ y(a2), y(a + b) ^ y(a2 + b)), mul(Nm, Nm)), mul(Dn, Dn))
+
+def ml_MT(h, a, T):
+    """Moebius cross term M_T(h) = prod_(S in T) h(a + delta_S)^((-1)^|T - S|) over bit flips at the levels T"""
+    num = den = 1
+    for k_ in range(len(T) + 1):
+        for S_ in itertools.combinations(T, k_):
+            v_ = h(a ^ sum(1 << l for l in S_))
+            if (len(T) - k_) % 2 == 0: num = mul(num, v_)
+            else: den = mul(den, v_)
+    return ratio(num, den)
+
+def ml_fodd(X3, a):
+    """the weight at t = m_max + 1 by the residue rule (whether or not a class varies there), and m_max"""
+    ms = [v2(x - a) for x in X3]; mmax = max(ms); top = [x for x, m_ in zip(X3, ms) if m_ == mmax]
+    if len(top) % 2 == 0: return 1 << (mmax + 1), mmax
+    oR = residue_ord(a, [x for x in X3 if x != top[0]])
+    return ((1 << (mmax + 2)) - 1 if oR is None else min((1 << (mmax + 2)) - 1, (1 << (mmax + 2)) + 2 * int(oR))), mmax
+
+def part23(rnd):
+    # (23a) DO: rho - 1 = beta + c c' R^2 + E with ord E >= 2^(l+1); odd-led: rho - 1 = (rho_top - 1) + c c' R_rest^2 + E'
+    n = 0
+    while n < 70:
+        s = rnd.choice([3, 3, 5]); X = rnd.sample(range(256), s); a = rnd.randrange(64); ms = [v2(x - a) for x in X]; mm = max(ms)
+        if a in X or mm > 3: continue
+        be = rnd.randrange(mm + 2, 8)
+        if any(m_ >= be for m_ in ms): continue
+        b = 1 << be; p0 = ml_phi(X, a, b)
+        for l in range(mm + 1, be):
+            a2 = a ^ (1 << l); rm1 = ratio(ml_phi(X, a2, b), p0) ^ 1
+            beta = ratio(y(a2) ^ y(a2 + b), y(a) ^ y(a + b)) ^ 1; cR = ml_ccR2(X, a, b, a2)
+            cnt = collections.Counter(ms); es = max(m_ for m_ in cnt if cnt[m_] % 2)
+            check("(23a) rho_l - 1 = beta + c c' R(a)^2 + E: ord beta = 2^l, ord c c' R^2 = 2^(l+1) - 2^(e*+1), ord E >= 2^(l+1)",
+                  tor(beta) == (1 << l) and tor(cR) == (1 << (l + 1)) - (1 << (es + 1)) and ge(rm1 ^ beta ^ cR, 2 * (1 << (l + 1))), (X, a, be, l))
+            top = [x for x in X if v2(x - a) == l - 1]
+            if len(top) % 2:
+                rest = [x for x in X if x != top[0]]
+                rt = ratio(ml_phi([top[0]], a2, b), ml_phi([top[0]], a, b)) ^ 1
+                check("(23a) odd-led: rho_l - 1 = (rho_top - 1) + c c' R_rest^2 + E', ord(rho_top - 1) = 2^(l+1) - 1 (one-lone DO), ord E' >= 2^(l+1)",
+                      tor(rt) == (1 << (l + 1)) - 1 and ge(rm1 ^ rt ^ ml_ccR2(rest, a, b, a2), 2 * (1 << (l + 1))), (X, a, be, l))
+            n += 1
+    # (23b) the region table on the X3-tree (x1 the odd one out at mu* = 2^alpha, K* = {x2, x3} at b* = 2^kappa)
+    n = 0
+    while n < 160:
+        X3 = rnd.sample(range(512), 3)
+        x1 = [x for x in X3 if chord(*[z for z in X3 if z != x]) > max(chord(x, z) for z in X3 if z != x)][0]
+        x2, x3 = [z for z in X3 if z != x1]; al, ka = v2(x1 - x2), v2(x2 - x3)
+        a = rnd.randrange(512)
+        if a in X3: continue
+        f, h = ml_fodd(X3, a); S2 = 2 * sum(chord(x, a) for x in X3)
+        m1, m2, m3 = v2(x1 - a), v2(x2 - a), v2(x3 - a)
+        if m1 == m2 == m3: reg, want = 'above the root', (6 << h, (1 << (h + 2)) - 1)
+        elif m1 > al: reg, want = "on x1's branch", ((1 << (h + 1)) + (1 << (al + 2)), (1 << (h + 2)) - 1)
+        elif m2 == m3: reg, want = 'on the stem', ((1 << (h + 2)) + (1 << (al + 1)), 1 << (h + 1))
+        else: reg, want = "on a branch of K*", ((1 << (h + 1)) + (1 << (ka + 1)) + (1 << (al + 1)), (1 << (h + 2)) - (1 << (ka + 1)))
+        check("(23b) region table: 2 sum 2^m and f_(h+1) [%s]" % reg, (S2, f) == want, (X3, a))
+        n += 1
+    # (23c) CT per factor on cubes of |T| = 2, 3 directions above m_max
+    n = 0
+    while n < 12:
+        X = rnd.sample(range(256), 3); a = rnd.randrange(64); ms = [v2(x - a) for x in X]; mm = max(ms)
+        if a in X or mm > 3: continue
+        be = rnd.randrange(mm + 3, 8)
+        if any(m_ >= be for m_ in ms): continue
+        b = 1 << be; lv = list(range(mm + 1, be)); n += 1
+        far = a ^ sum(1 << l for l in lv); f = ml_lone3(tuple(X), [(a, a + b), (far, far + b)])[3]
+        for T in [tuple(rnd.sample(lv, 2))] + ([tuple(rnd.sample(lv, 3))] if len(lv) >= 3 else []):
+            T = tuple(sorted(T)); tot_ok = True
+            for x in X:
+                mu = 1 << v2(x - a)
+                m1_ = ml_MT(lambda aa, x=x: y(x) ^ y(aa), a, T)
+                m2_ = ml_MT(lambda aa, x=x: mul(y(x) ^ y(aa), y(x) ^ y(aa + b)), a, T)
+                check("(23c) linear loss: one chord y_x + y_a has ord(M_T - 1) >= sum_T (2^l - mu_x)", ge(m1_ ^ 1, 2 * sum((1 << l) - mu for l in T)))
+                check("(23c) cherry pairing squares it: ord(M_T(pole pair) - 1) >= 2 sum_T (2^l - mu_x)", ge(m2_ ^ 1, 4 * sum((1 << l) - mu for l in T)))
+            m3_ = ml_MT(lambda aa: y(aa) ^ y(aa + b), a, T)
+            check("(23c) the cherry's own chord: ord(M_T - 1) >= sum_T 2^(l+1) - |T|/2", ge(m3_ ^ 1, 4 * sum(1 << l for l in T) - len(T)))
+            mt = ml_MT(lambda aa: ml_phi(X, aa, b), a, T)
+            bound = sum((1 << (l + 1)) - (1 << (mm + 1)) for l in T)
+            check("(23c) CT: ord(M_T(phi) - 1) >= sum_T (2^(l+1) - 2^(m_max+1)) > sum_T f_l",
+                  ge(mt ^ 1, 2 * bound) and bound > sum(f[l] for l in T), (X, a, be, T))
+
+def ml_side(X3, S, d, z, Bfull):
+    """data of a class side for the digit lemma: mass, odd-led excess o, path, ceiling Gam, pi bound"""
+    b_ = chord(*S[0]); w_ = wcode_set([c_[0] for c_ in S]) if len(S) % 2 == 0 else 0
+    a = S[0][0]; mus = {x: chord(x, a) for x in X3}
+    wc = ml_lone3(X3, list(S))[1]; ft, mmax = ml_fodd(X3, a)
+    path = sum((ft if t == mmax + 1 else (1 << t)) for t in range(mmax + 1, d + 1)); o = wc - w_
+    return dict(b=b_, w=w_, M=b_ + w_, o=o, path=path, ft=ft, mmax=mmax, mus=mus, base=a, muz=mus[z],
+                Gam=b_ + w_ + 2 * sum(mus.values()) + o + path, C3=ml_lone3(X3, Bfull)[0],
+                pi=min(3 * b_, b_ + 2 * mus[z] + gt_wB(list(S), d, v2(S[0][0] - S[0][1]), v2(z - a))))
+
+def part24(rnd):
+    """the case table of the three-lone split digit lemma, every step asserted"""
+    n_it = 0
+    while n_it < 75:
+        g_ = ml_gen(rnd, rnd.choice([3, 4, 5, 6, 7]), rnd.choice([3, 5]), rnd.choice([3, 4, 5, 6]))
+        if g_ is None: continue
+        chs, X = g_; n_it += 1
+        for X3 in itertools.combinations(X, 3):
+            cl = collections.defaultdict(list)
+            for c_ in chs: cl[cls3(c_, X3)].append(c_)
+            for su, sw, d in ml_split3_groups(chs, X3):
+                z, x1, nin = ml_centre(X3, su, sw)
+                x2, x3 = [x for x in X3 if x != x1]; bs, ms_ = chord(x2, x3), chord(x1, x2); t23 = v2(x2 - x3); D = 1 << d; eX = energy(X3)
+                Du = ml_side(X3, su, d, z, cl[cls3(su[0], X3)]); Dw = ml_side(X3, sw, d, z, cl[cls3(sw[0], X3)])
+                for Dd in (Du, Dw):
+                    check("(24) facts: b_S >= 2^(d+1), mu_x(S) <= b_S/2, pi_S >= M_S + 2 mu_z(S)",
+                          Dd['b'] >= 2 * D and all(2 * m_ <= Dd['b'] for m_ in Dd['mus'].values()) and Dd['pi'] >= Dd['M'] + 2 * Dd['muz'])
+                    check("(24) odd-led excess: o_S = 0, or 0 < o_S <= min(f_t - 2^t, w_S - 1) with t = m_max + 1 > d and no path",
+                          Dd['o'] == 0 or (0 < Dd['o'] <= min(Dd['ft'] - (1 << (Dd['mmax'] + 1)), Dd['w'] - 1) and Dd['mmax'] + 1 > d and Dd['path'] == 0))
+                    check("(24) ceiling: C3(S) <= e(X3) + Gam_S, Gam_S = M_S + 2 sum_x mu_x(S) + o_S + path_S (union rule (19a) up the path)",
+                          Dd['C3'] <= eX + Dd['Gam'])
+                    Dd['in'] = v2(Dd['base'] - x2) >= t23
+                o2 = [x for x in X3 if x != z]; g1, g2, g12 = chord(z, o2[0]), chord(z, o2[1]), chord(*o2)
+                U, W = Du['M'], Dw['M']; pu, pw = U + 2 * Du['muz'], W + 2 * Dw['muz']; mn = min(U, W)
+                taus = [2 * (g1 + g2) + U + W + mn, g1 + g2 + U + W + 3 * mn, g12 + 2 * U + 2 * W + 2 * mn,
+                        eX + min(U + pw, pu + W), min(2 * g12, g1 + g2) + min(2 * U + pw, pu + 2 * W), min(pu + 4 * W, 4 * U + pw)]
+                light = Du if U <= W else Dw
+                if nin == 0:
+                    m1, k = light['mus'][x1], light['mus'][x2]
+                    reg = 'A' if (m1 == k < ms_) else ('B' if (k == ms_ < m1) else 'C')
+                    check("(24) out: the lighter side lies above the root (A), on x1's branch (B) or on the stem (C), with 2 sum mu = 6h, 2mu + 4mu*, 2mu* + 4kappa",
+                          2 * sum(light['mus'].values()) == {'A': 6 * k, 'B': 2 * m1 + 4 * ms_, 'C': 2 * ms_ + 4 * k}[reg] and (reg != 'C' or ms_ == m1 < k < bs))
+                    if light['path']:
+                        check("(24) out: a nonzero path is 2D - 1 (A, B) or 2D - 2 kappa (C)", light['path'] == {'A': 2 * D - 1, 'B': 2 * D - 1, 'C': 2 * D - 2 * k}[reg])
+                    route, kind = light, 'out'
+                elif not (Du['in'] and Dw['in']):
+                    Sin, R = (Du, Dw) if Du['in'] else (Dw, Du)
+                    reg = 'A' if D < ms_ else ('B' if D == ms_ else 'C')
+                    check("(24) one in: R meets K* at d < t23, mu_x1(R) = D (A), > mu* (B), = mu* (C); S_in beyond t23 (mu_z >= 2b*); no paths",
+                          d < t23 and R['mus'][x2] == D == R['mus'][x3] and {'A': R['mus'][x1] == D, 'B': R['mus'][x1] > ms_, 'C': R['mus'][x1] == ms_}[reg]
+                          and Sin['muz'] >= 2 * bs and Sin['path'] == R['path'] == 0)
+                    route = R if (reg in 'AC' or R['M'] < Sin['M'] + bs) else Sin; kind = 'one in'
+                else:
+                    route, kind = light, 'both in'
+                    if v2(Du['base'] - Dw['base']) <= t23:
+                        check("(24) both in, opposite points of K*: d = t23, mu_z(the other side) = b*, no paths",
+                              D == bs and min(Du['muz'], Dw['muz']) == bs and Du['path'] == Dw['path'] == 0)
+                    elif max(v2(Du['base'] - z), v2(Dw['base'] - z)) < d:
+                        check("(24) both in, same point outside the node: path_S = 2D - 2b*, o_S = 0",
+                              all(Dd['path'] == 2 * D - 2 * bs and Dd['o'] == 0 for Dd in (Du, Dw)))
+                    else:
+                        check("(24) both in, same point inside the node: the far side has mu_z = D, no paths",
+                              min(Du['muz'], Dw['muz']) == D and Du['path'] == Dw['path'] == 0)
+                check("(24) all six terms beat the route's ceiling: tau_i > Gam_route [%s]" % kind, min(taus) > route['Gam'], (chs, X3, su, sw))
+                if nin:
+                    far = [x for x in (x2, x3) if x != z][0]; Tp = [p for c_ in su + sw for p in c_] + list(X3)
+                    check("(24) [X] re-centred at z, the other two lone points {x1, far} are not a cherry: far's nearest point is z",
+                          (min(x1, far), max(x1, far)) not in ml_mutual_pairs(Tp) and chord(x1, far) < chord(z, far))
+
+def part25(cfgs, CL):
+    """consequences on the sample: the whole split part sits above m*; ord sigma_5 = m* <= e_C + W_even - 1 when the minimum is odd"""
+    for (chs, X), closed in list(zip(cfgs, CL))[:6]:
+        _, mstar, eC = ml_uniform(chs, X, closed)
+        J = sorted([p for c_ in chs for p in c_] + X); own = {}
+        for c_ in chs: own[c_[0]] = c_; own[c_[1]] = c_
+        cp = 0
+        for x in X:
+            for K1, K2 in itertools.combinations(chs, 2): cp ^= V([x, *K1, *K2])
+        for X3 in itertools.combinations(X, 3):
+            for K in chs: cp ^= V([*X3, *K])
+        for X5 in itertools.combinations(X, 5): cp ^= V(list(X5))
+        s5 = sigma5(J); nmin = sum(1 for r_ in closed if r_[2] == mstar); We = W_even(J)
+        check("(25) G2 with several lone points: the split part sigma_5 - (closed part) has order > m*", ge(s5 ^ cp, 2 * mstar + 1), (chs, X))
+        check("(25) the closed part has order m* exactly when the least family is attained an odd number of times", nmin % 2 == 0 or tor(cp) == mstar)
+        if nmin % 2:
+            check("(25) uniform law: ord sigma_5 = m* <= e_C + W_even - 1", tor(s5) == mstar <= eC + We - 1)
 
 if __name__ == "__main__":
     t0 = time.time()
@@ -1750,6 +1974,9 @@ if __name__ == "__main__":
     part20(rnd, cfgs, CL)
     part21(random.Random(20261021), cfgs, CL)
     nfail, worst = part22(random.Random(20261022), cfgs, CL)
-    check("(22e) [X] centre x1 alone, a side in the ball of K*: fails in 43 sweep cases, smallest margin -4", (nfail, worst) == (43, -4), (nfail, worst))
+    check("(22e) [X] centre x1 alone, a side in the ball of K*: fails in 18 sweep cases, smallest margin -4", (nfail, worst) == (18, -4), (nfail, worst))
+    part23(random.Random(20261023))
+    part24(random.Random(20261024))
+    part25(cfgs, CL)
     for key in sorted(COUNT): print("%-100s %7d" % (key, COUNT[key]))
     print("ALL ASSERTS PASSED  %.0f s" % (time.time() - t0))

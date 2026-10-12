@@ -2355,6 +2355,57 @@ from `δ_v − Δ_v = 2·Σ_{ℓ∈D_v, ℓ>t_v} 2^ℓ ≤ w(C_v) − 2` (`[D]`)
 *Gaps.* The three-lone family formula's direction orders and cross terms, and a hand proof of the three-lone split digit lemma. The prize is not
 proved.
 
+**Three lone points: DO, CT and the split digit lemma `[P]`** (harness `experiments/o026qj_two_tree_cap.py`, claims 23–25). This makes the
+three-lone family formula `[P]`, and the uniform bound with several lone points `[P]` with no proviso.
+
+*Picture.*
+- *DO.* A direction moves `φ_K` by `ρ_V·Π_x π_x`, where `π_x` is the pole factor. Frobenius turns the sum of squared poles into `c c′ R(a)²`, with
+  `R` the residue mass. So `ρ_l − 1 = β + c c′ R² + E`, where:
+  - `β` has order exactly `2^l`;
+  - `c c′ R²` has order `2^{l+1} − 2^{e*+1}`;
+  - `E` has order at least `2^{l+1}`.
+
+  The region table is exactly the case split of `ord R` and `ord R_rest`.
+- *Digit lemma.* A short integer argument, with no virtual trie. Every term carries the side masses `M_S = b_S + w(S)`, plus `2μ_z` through `P₃`.
+  Each term then beats the ceiling of one chosen side (its route), decided by where that side sits on the lone trie.
+
+*Statements `[P]`.*
+1. *DO, for any odd set `X` of lone points.*
+   - With an even count at depth `l − 1`, `f_l = 2^l`.
+   - With an odd count, `β + c c′/(y_a + y_top)²` is the one-lone ratio of `x_top` (order `2^{l+1} − 1` by Theorem 27.14's DO).
+     `c c′ R_rest²` has even order `2^{l+1} + 2·ord R_rest`, so the two cannot cancel, and `f_l = min(2^{l+1} − 1, 2^{l+1} + 2·ord R_rest)`.
+   - The region table `[P]`:
+
+     | Region | `2Σ2^m` | `f_{h+1}` |
+     |---|---|---|
+     | above the root | `6·2^h` | `2^{h+2} − 1` |
+     | on `x₁`'s branch | `2^{h+1} + 2^{α+2}` | `2^{h+2} − 1` |
+     | on the stem | `2^{h+2} + 2^{α+1}` | `2^{h+1}` |
+     | on a branch of `K*` | `2^{h+1} + 2^{κ+1} + 2^{α+1}` | `2^{h+2} − 2^{κ+1}` |
+
+2. *CT.* Cross terms are multiplicative over the factors of `φ_K`.
+   - Linear loss gives `ord(M_T − 1) ≥ Σ_T(2^l − 2^{m_x})` per chord, and cherry pairing doubles this.
+   - The cherry's own chord has no pole: `ord ≥ Σ_T 2^{l+1} − |T|/2`.
+   - Hence `ord(M_T(φ) − 1) ≥ Σ_T(2^{l+1} − 2^{m_max+1}) > Σ_T f_l`. The margin is at least 1, reached at `T = {t, t+1}` with `t` odd-led.
+   - With the Möbius lemma, `ord ν_J = ord φ + Σ_J f`.
+3. *Split digit lemma.*
+   - Centre `x₁`, or the point of `K*` nearest a side that lies in `K*`'s ball.
+   - Lower bound `ord P₃(S) ≥ M_S + 2μ_z(S)`.
+   - Ceiling `C3(S) ≤ e(X₃) + M_S + 2Σμ_x(S) + o_S + path_S`, with `path_S` from the union rule.
+   - The routes:
+     - no side in the ball: the lighter side;
+     - one side in the ball: the other side, except on `x₁`'s branch when `M_R ≥ M_in + b*`, where it is the inner side;
+     - both sides in the ball: the lighter side.
+
+     All six terms are strictly above the route's ceiling.
+4. *Consequence.* G2 holds for every trie of cherries with any odd number of lone points. So `ord σ₅ = m* ≤ e_C + W_even − 1` whenever the least
+   family is attained an odd number of times.
+
+*Retraction.* `[X]` Re-centring at the nearest point of `K*` does not give a one-lone trie: the far point of `K*` is nearer to it than `x₁` (2,467
+checks). The inside cases are closed directly by the case table.
+
+*Gap.* Even ties with several lone points: mirror classes on `K*`'s branches, and mixed one-lone/three-lone ties.
+
 **Even ties at the least family `[P]` / `[T]`** (harness `experiments/o026qk_even_ties.py`, about 50 s). Take `r` perfect cherry trees, whose
 steps may be `2^ℓ` times any odd number, and one lone point `x`. Merge them canonically: join sibling twins into one tree until none are left.
 - Write `A_v = 2^{β_v} + 2^{m_v+1} + Σ_{ℓ∈D_v} g_ℓ`. Then `face(v,w) = A_v + A_w + 2^{κ+2}`, and the top diagonal of `v` is the face of its two
@@ -2939,9 +2990,8 @@ pattern. What it still needs:
    form a tournament on `x`'s path (signatures and dead families `[P]`). Group-merge depths, no tie across slots and multi-way ties are `[P]`
    ("Ties with one lone point, completed"). Two narrow cases remain `[T]`: split committees between `m*` and the final value of a tie, and an
    absorbed cap.
-   With several lone points: one-lone and five-lone families `[P]`, three-lone families `[T]`, and the uniform bound `[P]` modulo the three-lone
-   formula. G2 holds for one-lone kinds `[P]`; for three-lone split families it reduces to a virtual-cherry one-lone trie `[P]`, with the digit
-   lemma `[T]`. Beyond one lone point
+   With several lone points (any odd number): the family formulas, the uniform bound and G2 are all `[P]` (§27.5f, claims 20–25). So
+   `ord σ₅ = m* ≤ e_C + W_even − 1` whenever the least family is attained an odd number of times. Even ties with several lone points are open. Beyond one lone point
    it is open, and committee types with three lone points can sit below the minimum individually.
 6. **The dilation law for `σ₅` at `N ≥ 9`.** `[T]` It holds on 168 sets with `N = 9, 11, 13` and has no counterexample. The facet case is
    Theorem 27.11. By the square law, the parity rule R(k) and the bit-0 lemma (§27.5e), it reduces to a single input, a clean
@@ -3007,6 +3057,9 @@ The nine-point upper half, uniformity in `N`, lemma (U) and the carries are open
   `experiments/o026qi_dilation_every_odd_n.py`).
 - *New `[P]` (§27.5f):* the uniform law `ord σ₅ ≤ e_face + W_even − 1` in the basic model of two perfect cherry trees and one lone point
   (Theorem 27.14, harness `experiments/o026qj_two_tree_cap.py`). In general it stays `[C]`.
+- *New `[P]` (§27.5f):* for every configuration with `N` odd (cherries in any trie and any odd number of lone points),
+  `ord σ₅ = m* ≤ e_C + W_even − 1` whenever the least family is attained an odd number of times (claims 20–25 of o026qj). With one lone point,
+  even ties resolve within the bound apart from two narrow `[T]` cases.
 - *New `[P]` (§27.5f):* with one lone point and any trie of cherries, the least refined family satisfies `m* − e_C ≤ W_even − 1`
   (Theorem 27.16, harness `experiments/o026ql_general_trie.py`). One-class subset sums are weighted code weights, and the odd-led cascade is
   paid exactly at the recursion's `∩` term.
