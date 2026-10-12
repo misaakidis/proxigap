@@ -42,7 +42,16 @@ Claims (each asserted below).
       sqrt(y_(j+l)), shifts the sine parameter u to u + sqrt(u), and squares.  Hence the dilation law for G_k is equivalent to
       ord_t Phi_k(J) = L + (L mod 2)/2, L = ord_t G_k(J).  Asserted on 8 sets with N = 5, 7, 9 and k = 1, 2; on the same sets [T] the
       dilation law itself holds for G_k (for k = 2 it is open, note section 27.6).
-Runtime: about two minutes.  The prize is not proved.
+  (10) [P] for k = 1 / [T] for k = 2, 3.  Parity rule R(k): ord_t Phi_k(K) = L + [|K| odd] (L mod 2)/2, L = ord_t G_k(K).  So one fold
+       doubles the order and keeps the sine bit for odd K, and loses it for even K.  At k = 1: odd K is Theorem 27.11; even K is the flat
+       law, from the twist identity and (OC*) at even N (the bit-0 node is the top of the Z-tree, which has odd size).  Asserted at
+       k = 1, 2, 3, for both parities of |K| and of L.
+  (10a) [P] Twist identity: B + A_1 = N B + sum_(j<l) (lambda_j D_l + lambda_l D_j)/C_(j+l), with A_1 = sum_j lambda_j C_j sum_(l != j) tau_(j+l)
+       (from C_j D_(j+l) = D_l + C_(j+l) D_j and sum lambda = 0).  The factor N is what makes odd sets exact and even sets flat.
+  (10b) [P] Newton identity: Delta(J - p) + Delta(J - z) = (y_p + y_z) Delta(J), since Delta is the divided difference of sqrt y.
+  (10c) [T] On the k = 2 sets below with |K| >= 8, some pair xy has a strictly leading condensation product that carries R (a clean pair).
+       This is existence on these sets only; clean pairs in general, (C-a), are conjectural (note section 27.5e).
+Runtime: about three and a half minutes.  The prize is not proved.
 """
 import itertools
 import random
@@ -310,6 +319,60 @@ def part_square_law(rnd, nsets=8):
         check("(9) [P] square law G_k(2J) = Phi_k(J)^2", d == (None,) * 4 or ords(d) > ords(lhs) + 1000, (J, k))
         L = ords(G(J, k)) / 2; p = ords(Phi(J, k)) / 2     # t-orders: ords is the s-order, s = t^(1/2)
         check("(9) [T] the dilation law, read as ord_t Phi_k = L + (L mod 2)/2", p == L + (L % 2) / 2, (J, k, L, p))
+# ---------------- (10) the parity rule R(k), the twist and Newton identities, clean pairs ----------------
+def Lt(K, k):
+    if k == 0: return 0
+    return ords(G(sorted(K), k)) / 2
+def rule(K, k):
+    L = Lt(K, k); p = ords(Phi(sorted(K), k)) / 2
+    check("(10) [P] k = 1 / [T] k >= 2: R(k): theta = [|K| odd] (L mod 2)/2  (k = %d, |K| %s, L %s)" % (k, "odd" if len(K) % 2 else "even", "odd" if L % 2 else "even"),
+          p - L == (len(K) % 2) * (L % 2) / 2, (K, k, L, p))
+def twist(J):
+    lam = lams(J); N = len(J)
+    def Dl(m): return ser(D(m)) if D(m) & H.MASK else None
+    B = lsum(lmul(lam[j], Dl(j)) for j in J if Dl(j))
+    A1 = lsum(lmul(lmul(lam[j], ser(C(j))), lmul(Dl(j + l), linv(ser(C(j + l))))) for j in J for l in J if l != j and Dl(j + l))
+    X = lambda j, l: ladd(lmul(lam[j], Dl(l)) if Dl(l) else None, lmul(lam[l], Dl(j)) if Dl(j) else None)
+    rhs = lsum(lmul(X(j, l), linv(ser(C(j + l)))) for j, l in itertools.combinations(J, 2) if X(j, l))
+    d = ladd(ladd(B, A1), ladd(B if N % 2 else None, rhs))
+    check("(10a) [P] twist identity B + A_1 = N B + sum X_jl / C_(j+l)", d is None or d[0] > 2 * tord(B) + 1500, J)
+def facet(K):
+    lam = lams(K)
+    A = lsum(lmul(lam[j], ser(C(j))) for j in K); B = lsum(lmul(lam[j], ser(D(j))) for j in K if D(j) & H.MASK)
+    return A, B
+def newton(J, p, z):
+    A, B = facet(J); Ap, Bp = facet([j for j in J if j != p]); Az, Bz = facet([j for j in J if j != z]); c = ser(y(p) ^ y(z))
+    dA = ladd(ladd(Ap, Az), lmul(c, A)); dB = ladd(ladd(Bp, Bz), lmul(c, B))
+    check("(10b) [P] Newton identity Delta(J-p) + Delta(J-z) = (y_p + y_z) Delta(J)", (dA is None or dA[0] > 1500) and (dB is None or dB[0] > 1500), (J, p, z))
+def theta10(S, n): return (len(S) % 2) * (n % 2) / 2
+def clean_exists(K, k):
+    N = len(K); L = Lt(K, k); memo = {}
+    def LG(S, kk):
+        key = (tuple(S), kk)
+        if key not in memo: memo[key] = Lt(S, kk)
+        return memo[key]
+    for x, z in itertools.combinations(K, 2):
+        Kxy = [j for j in K if j not in (x, z)]; Kx = [j for j in K if j != x]; Kz = [j for j in K if j != z]
+        na, nb, nc, nx, nz = LG(K, k - 1), LG(Kxy, k - 1), LG(Kxy, k - 2), LG(Kx, k - 1), LG(Kz, k - 1)
+        P1, P2 = na + nb, nx + nz
+        if P1 == P2: continue
+        tl, gap = (theta10(K, na) + theta10(Kxy, nb), P2 - P1) if P1 < P2 else (theta10(Kx, nx) + theta10(Kz, nz), P1 - P2)
+        if (gap >= 1 if tl < 1 else gap >= 2) and tl - theta10(Kxy, nc) == (N % 2) * (L % 2) / 2: return True
+    return False
+SETS10 = [([-30, -21, -16, -6, 3, 10, 12, 17, 25], 2), ([-23, -17, -12, -5, -3, 0, 2, 6], 1), ([-9, -7, -5, 3, 8, 15, 16], 1),
+        ([-13, -10, -5, -2, 3, 6, 9, 14, 15], 2)]
+def part10(rnd):
+    sets = list(SETS10)
+    while len(sets) < 14:
+        N = rnd.choice([6, 7, 8, 9]); k = rnd.choice([kk for kk in (1, 2, 3) if kk <= N - 3])
+        K = sorted(rnd.sample(range(-18, 18), N))
+        if len(set(D(j) for j in K)) == N: sets.append((K, k))
+    for K, k in sets: rule(K, k)
+    for K, k in sets[:6]:
+        twist(K)
+        p, z = K[0], K[1]; newton(K, p, z)
+    for K, k in sets:
+        if len(K) >= 8 and k == 2: check("(10c) [T] a clean pair exists (k = 2, |K| = %d)" % len(K), clean_exists(K, k), K)
 def main():
     rnd = random.Random(20261012)
     part1(rnd); part7(rnd)
@@ -338,6 +401,7 @@ def main():
         if len(R) % 2 == 0 or len(set(D(j) for j in R)) < len(R): continue
         n += 1; analyse(R, "random"); dilation(R)
     part_square_law(random.Random(20261013))
+    part10(random.Random(20261014))
     for k in sorted(COUNT): print("%5d  %s" % (COUNT[k], k))
     print("all claims asserted.  The prize is not proved.")
 if __name__ == "__main__":

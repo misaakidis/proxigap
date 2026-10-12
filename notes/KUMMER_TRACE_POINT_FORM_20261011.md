@@ -1952,12 +1952,22 @@ at `N = 2k + 5` we have `σ₅ = V·G_k²` (§27.5b). Put `ω = u + √u`, so th
     - So a point's own sine and its `N − 1` boundary twists give `N` copies of `B`, and `N + 1` copies in all.
     - For odd `N` these cancel and the `√u` half leads. For even `N` one copy survives and the order stays flat.
     - This is the only place in the proof of Theorem 27.11 where the parity of `N` decides exact against flat.
-  - *Flat law for even sets `[P]`, given (OC\*) at even `N`.* `ord_t Φ₁(K) = ord_t Δ(K)` for `|K|` even.
+  - *Flat law for even sets `[P]`.* `ord_t Φ₁(K) = ord_t Δ(K)` for `|K|` even. (OC\*) at even `N` is proved by the bit-0 lemma below.
     - Every other step of Theorem 27.11 is parity-free. That includes the root bound, whose class-size argument works for `N ≥ 6`.
     - The one exception is the Z-tree: at even `N` a carry can reach bit 0, and the tie tree can top out at a bit-0 merge of pure-sine
       chords. Lemma 1 and C1 are stated for `k ≥ 1`, so this case is open.
     - `[T]` The flat law held on 60 of 60 eight-point sets. (OC\*) held on 8 of 8 even sets, with `|Z|` odd, including 2 whose tie tree
       has a bit-0 node.
+    - **Bit-0 lemma `[P]`.** At odd `N` a carry stops above bit 0. At even `N` both parity classes `E` and `O` are non-empty, so the bit-0
+      node is the root of the trie, and when it ties it is the top of the Z-tree. Four facts are needed at bit 0, and C1 at bit 0 is never
+      used:
+      - the residue law, with the parity class in place of the ball: `ε_u ≡ |other class| + [d_u = 1] (mod 2)`;
+      - the exclusion of nested low carries, by the same computation with `R = 0`;
+      - the Z-even condition, automatic since `|B^{(0)}| = N` is even, and likewise the lca lemma;
+      - the parity formula, which gives `f_E = f_O` since `|E| ≡ |O|`, so each class carries one Z-child.
+
+      Hence `|Z|` is odd and (OC\*) holds at even `N`. `[T]` (OC\*) held in 97 of 97 cases and Z-even in 103 of 103. There were 81 cases with
+      `|Z| = 1`, 13 with `|Z| = 1` and a bit-0 top, and 3 with `|Z| = 3` and a bit-0 top.
   - *Newton identity `[P]`.* `Δ(J∖p) + Δ(J∖z) = (y_p + y_z)·Δ(J)`, because the facet root is the divided difference of `√y`. So in
     condensation at a cherry `{p, z}`, the second product is `Δ(J∖z)² + (y_p + y_z)·Δ(J)·Δ(J∖z)`.
   - *Induction `[P]`, conditional.* Suppose `R(k − 1)` and `R(k − 2)` hold on the subsets of `K`, and `K` has a **clean pair** `xy`. Then `R(k)`
@@ -1968,11 +1978,21 @@ at `N = 2k + 5` we have `σ₅ = V·G_k²` (§27.5b). Put `ω = u + √u`, so th
     - The weak bound `θ ≥ 0` is not inductive by itself. The denominator needs the exact order, so the two-sided rule (exact for odd,
       flat for even) is what carries.
   - *Base cases.* `k = 0` is trivial. `k = 1` on odd sets is Theorem 27.11. `k = 1` on even sets is the flat law.
-  - **Consequence.** The `σ₅` dilation at `N = 2k + 5` is `R(k)` on an odd set. It holds at every odd `N`, given two inputs, both `[C]`:
-    - **(OC\*) at bit 0**, i.e. Lemma 1 and C1 at `k = 0`, needed only for the even `k = 1` base;
-    - **a clean pair at every level.** `[T]` A clean pair existed in 60 of 60 sets (`N = 8` to `11`, `k = 2, 3`). Some cherry was clean in all
+  - **Theorem 27.15 (dilation of `σ₅`, conditional) `[P]`.** Let `N` be odd and `k = (N − 5)/2`. Assume that at every level `j ≤ k`, every set
+    has a clean pair (condition (C-a)). Then `R(j)` holds at every level, so `σ₅ = V·G_k²` dilates:
+    `skeleton(2J) = 2·skeleton(J) + (skeleton(J) mod 2)`. Every other input is proved: the square law, `R(1)` for both parities
+    (Theorem 27.11 and the flat law), the condensation identity and the induction step.
+  - **The one open input, (C-a).** `[T]` A clean pair existed in 60 of 60 sets (`N = 8` to `11`, `k = 2, 3`). Some cherry was clean in all
       60, and the highest-energy cherry in 59 of 60. A floor-level inequality `[P]` makes the top cherry's first product lead whenever no new
       cherry appears in `J∖z`.
+      - `[P]` If the top cherry is tied (two cherries of equal top energy), its two products meet exactly at the floor `−4ε + 4c`. Only
+        skeleton digits break the tie: removing one point flips the parities of the balls below its level, and removing two does not.
+        This is the one horizon case where the top cherry fails; the next cherry is clean there.
+      - `[P]` If removing `z` creates a new cherry `{p, w}`, that cherry has energy `ε_u − 2^{d−1} − 2^{d′−1}`, and the second product can lead.
+        At `k = 2` and odd `N` a leading second product is admissible, since its order is even.
+      - Candidate rule `[C]`: take the top cherry, unless its products tie; otherwise take the next cherry whose products do not tie and
+        carry R. `[T]` With a unique top, the top cherry was clean in 22 of 22 sets. With a tied top it was clean in 17 of 18, and some
+        cherry was clean in 18 of 18.
 
 **Nine points `[P]`, under checkable conditions.**
 - Take a cherry `u₀ = {p₀, z₀}`. The near-square form writes `h = Δ(J)Δ(J∖u₀) + Δ(K)² + δ₀Δ(J)Δ(K)`, with `K = J∖z₀`.
@@ -2248,8 +2268,8 @@ pattern. What it still needs:
 5. **The uniform law beyond the basic model.** It is proved for two perfect cherry trees and one lone point (Theorem 27.14). Still open: more
    than two trees, several lone points, demoted cherries, and a recursion-level (condensation) form of the cap.
 6. **The dilation law for `σ₅` at `N ≥ 9`.** `[T]` It holds on 168 sets with `N = 9, 11, 13` and has no counterexample. The facet case is
-   Theorem 27.11. By the square law and the parity rule R(k) (§27.5e), the committee case reduces to two inputs: (OC\*) at bit 0 for even
-   sets, and a clean condensation pair at every level.
+   Theorem 27.11. By the square law, the parity rule R(k) and the bit-0 lemma (§27.5e), it reduces to a single input, a clean
+   condensation pair at every level (Theorem 27.15).
 
 **Status.** New `[P]`:
 - the fold lemma and ball factorisation;
@@ -2305,4 +2325,7 @@ The nine-point upper half, uniformity in `N`, lemma (U) and the carries are open
   `experiments/o026qi_dilation_every_odd_n.py`).
 - *New `[P]` (§27.5f):* the uniform law `ord σ₅ ≤ e_face + W_even − 1` in the basic model of two perfect cherry trees and one lone point
   (Theorem 27.14, harness `experiments/o026qj_two_tree_cap.py`). In general it stays `[C]`.
+- *New `[P]` (§27.5e):* the exact square law `G_k(2J) = Φ_k(J)²`; the parity rule R(k) at `k = 1` for both parities (the twist identity and
+  the bit-0 lemma); and Theorem 27.15: `σ₅` dilates at every odd `N`, given clean condensation pairs (C-a), which are `[C]` (harness
+  `experiments/o026qi_dilation_every_odd_n.py`, claims 9–10).
 - **The prize is not proved.**
