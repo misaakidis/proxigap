@@ -35,6 +35,32 @@ Claims (each asserted below with counts).
       [D] Patch for Delta_v < 0: min - Delta_v <= 2 sum_(l > t_v) 2^l < b_v + sum_(D_v) 2^l - 1 <= W_even - 1.
   (7) [P] Pair near-square: for cherries a = {p_a, z_a}, b = {p_b, z_b} with openings d_a = y_pa + y_za, d_b = y_pb + y_zb and D = y_pa + y_pb,
       prod_(p in a, q in b) (y_p + y_q) = Q (Q + d_a d_b), Q = D (D + d_a + d_b); and (y_pa + y_x)(y_za + y_x) = R_a (R_a + d_a), R_a = y_pa + y_x.
+  (8) [P] G2 for r perfect cherry trees and one lone point x (every tree has a top level, beta_v >= t_v + 2, x outside every top
+      ball): every even-H type sum has order > min over the trees v it touches of 4b_v + 4mu_v >= top_v >= m*.  Every Laplace term
+      carries b_a + b_b + b_c plus one more cherry chord: unequal chords give >= 5B > 4B + 4mu_s, equal chords give >= 4B + 4mu_a + 2.
+      Asserted: (a) the abstract sweep (every third placement), smallest margin 2; (b) exact type sums over 1, 2, 3 trees (H = 2) and
+      four trees (H = 4), and digit bound <= exact Laplace term order; (c) faces and top diagonals keep their two-tree values.
+  (9) [P] Several lone points (s odd).  A family with one lone point keeps its two-tree value; the family of three lone points X3
+      plus a cherry of C_v has order e(X3) + b_v + 2 sum mu_v(x) + sum_(l in D_v, l > t) 2^l + g_t, where g_t = 2^t if an even
+      number of X3 sits at depth t - 1, else g_t = min(2^(t+1) - 1, 2^(t+1) + 2 ord R_rest), R_rest the residue mass
+      sum 1/(y_a + y_x) of the other lone points (so the odd-led extra is 2^t - 2^(e_2+1) when a lone point sits at depth e_2 < t - 1).
+      Split types with one lone point satisfy (8) with mu_v(x).
+  (10) [X] Per-type G2 fails for split types with three lone points (named set E).  [T] There the split family over the trees'
+      level cubes has order 238 = 142 + 48 + 48, the split part 238, the closed part 152 = m*.
+  (11) G2 for a general trie of cherries with one lone point x (N odd).  Refined family F(N, c0, c1): x plus a cherry of class
+      c0 = (b, mu) on one side of the node N (depth d) and one of class c1 on the other.  [T] (the fold agent's [P]) its order is
+      eps_c0 + eps_c1 + 2^(d+2) + w(B0) + w(B1), eps = b + 2mu, w = weighted code weight of the side's class set (levels in (d, beta),
+      f_l = 2^l, or 2^(l+1) - 1 when x meets the side at depth l - 1).  [P] The Laplace digit bound LB of claim (3) holds for every
+      type.  [T] Every type beats m*: exact type sums on a seeded sample; digit sweep: LB > the least refined family through a touched
+      cherry, and the H=4 Leibniz bound > m*.  [X] The r-tree ceiling m* <= min_z 4b_z + 4mu_z does not transfer (counted), and the
+      families through touched pairs alone do not suffice (named set F); a class diagonal through the full cherry does.
+  (12) [P] Family-level G2 for split types with three lone points.  A cross-tree split family factors through tree power sums:
+      family = V(X3) det[[A0(b), A1(b)], [A0(c), A1(c)]], A_k(v) = sum_(C_v) F(y_p) y_p^k, F = prod_(X3)(Y + y_x), and in the power sums
+      P_j of C_b and Q_j of C_c (centre in C_b, d_x = y_x + y_0):
+        family/V(X3) = s22 P1Q1(P1+Q1) + e2 P1Q1(P1^3+Q1^3) + e1 P1^2Q1^2(P1+Q1)^2 + V(X3)(P1Q3 + P3Q1) + h2(P1^2Q3 + P3Q1^2) + P3Q1^4 + P1^4Q3.
+      The cube sum of points is exact, sum_(C_v) y = T^(W_v) y(centre), W_v = 2^beta_v + sum_(D_v) 2^l (iterated chord law), and
+      ord P3 = W_v + 2^(t_v) (from y_a^3 = (y_(-3a-1) + y_a)/T).  The resulting digit bound exceeds min_s C3(s), where
+      C3(s) = e(X3) + 2b_s + 2 sum mu_s(x) - 1 bounds the three-lone family of tree s.  Same-tree types beat C3 per type.
 Named sets (asserted; given as kappa, beta, (D_1, D_2), x):
   A  1, (4,4), ([2,3],[2,3]), 1 = the W_even set {0,2,...,30} + {1}:  N = 17, e_face = e_C = 44, f = delta_1 = delta_2 = 24 (a three-way tie),
      ord sigma_5 = 68, W_even = 30.
@@ -42,10 +68,22 @@ Named sets (asserted; given as kappa, beta, (D_1, D_2), x):
      e_C = e~ = 28 < e_face, ord sigma_5 = 28, W_even = 28.
   C  1, (4,4), ([2],[2]), 1:  N = 9, J = {0,1,2,4,6,16,18,20,22}, e_face = 44, f = delta_1 = delta_2 = 8, ord sigma_5 = 52, W_even = 22.
   BIG  0, (6,3), ([2,3,4],[1]), 2:  N = 21 (for the three-direction cross terms of a top diagonal).
+  D  trees (base, beta, D) = (0,5,[3]), (3,5,[2]), (1,5,[2,4]), x = 84: J = {0,1,3,5,7,8,17,21,32,33,35,37,39,40,49,53,84}, N = 17,
+     m* = 84 (top diagonal of the base-3 tree) = ord sigma_5; the three-tree type K = {3,35}, halves {0,32}, {1,33} has order 136 > 132.
+  E  trees (0,6,[4,5]), (1,6,[4,5]), lone points {4,8,9}: N = 19, m* = 152 (three-lone family of tree 0) = ord sigma_5 = closed part;
+     the type {4,8,9} + {0|64} + {1|65} has order 142 < m*; its split family has order 238 = split part.
+  F  general trie: cherries {5,13}, {3,11}, {7,15}, {6,14}, {0,32}, {2,10}, {1,9}, x = 60: N = 15, m* = 36 = ord sigma_5 (class-(8,1)
+     families through K); for K in {5,13}, {3,11}, {7,15}, {1,9} and halves {6,14}, {2,10} the type has order 42 and digit bound 38,
+     below 40, the order of both families through a touched pair.
 Counts (seed 20261012, 26 random model-M configurations with N = 9..17, plus A, B, C and BIG): exact type sums 384 (H = 2) + 92 (H = 4)
 with the full proof data and 714 more by order; 1872 Laplace terms; digit sweep 227904 + 74160 placements; 182 face and 62 diagonal
 directions (24 odd-led); 288 face and 39 diagonal cross terms; 100 linear-loss cases; 30 configurations for (5)-(6), 5 with e_C < e_face.
-Runtime: about 90 seconds.  The prize is not proved.
+Claims (8)-(10) (seed 20261013): sweep 105553 placements; 636 exact H=2 types (12, 504, 120 over 1, 2, 3 trees) and 16 four-tree H=4
+types; 1080 Laplace terms; 18 two-tree family values; 72 one-lone family values and 68 three-lone family values with several lone points.
+Claim (11) (seed 20261014): 8 sample tries (41 refined families, 87 + 9 exact type sums, 6 tries with m* > min 4b + 4mu); sweep 62529
+H=2 types and 16575 H=4 placements.  Claim (12) (seed 20261015): 6 configurations (12 cross-tree families, 32 same-tree types); sweep 11570 cross-tree families and
+62364 same-tree types.
+Runtime: about two minutes.  The prize is not proved.
 """
 import itertools
 import random
@@ -507,6 +545,430 @@ def part_named():
         check("(6) named sets: e~ = e_C", et == eC)
     check("(5) named set A is the W_even set {0,2,...,30} + {1}", build(*NAMED['A'])['J'] == sorted(list(range(0, 32, 2)) + [1]))
 
+# ---------------- many trees and several lone points (claims 8-10) ----------------
+def mt_build(trees, lone):
+    """trees: list of (base, beta, D) with D nonempty; lone: list of lone points outside every top ball"""
+    T = []
+    for (base, beta, Dl) in trees:
+        Cv = tree(base, beta, Dl); t = min(Dl)
+        assert beta >= t + 2 and max(Dl) < beta
+        T.append(dict(base=base, beta=beta, b=1 << beta, D=list(Dl), t=t, C=Cv,
+                      ch=[(a, a + (1 << beta)) for a in Cv if a + (1 << beta) in Cv]))
+    for v, w in itertools.combinations(range(len(T)), 2):
+        assert v2(T[v]['base'] - T[w]['base']) < min(T[v]['t'], T[w]['t'])
+    pts = [p for tv in T for p in tv['C']]
+    for x in lone:
+        assert x not in pts and all(v2(x - tv['base']) < tv['t'] for tv in T)
+    J = sorted(pts + list(lone)); assert len(J) % 2 == 1
+    tr = {}
+    for v, tv in enumerate(T):
+        for u in tv['ch']: tr[u] = v
+    return dict(T=T, X=list(lone), J=J, tr=tr)
+
+def mt_random(rnd, r, s, maxpts):
+    while True:
+        K = 2; bases = rnd.sample(range(1 << K), r); trees = []
+        for v in range(r):
+            t = rnd.randrange(K, K + 2); be = rnd.randrange(t + 2, t + 4)
+            trees.append((bases[v], be, sorted(set([t] + [d for d in range(t + 1, be) if rnd.random() < 0.3]))))
+        if sum(2 ** (len(Dl) + 1) for _, _, Dl in trees) + s > maxpts: continue
+        pts = set(p for (bs, be, Dl) in trees for p in tree(bs, be, Dl))
+        cand = [z for z in range(1 << (max(be for _, be, _ in trees) + 2)) if z not in pts
+                and all(v2(z - bs) < min(Dl) for bs, _, Dl in trees)]
+        if len(cand) >= s: return mt_build(trees, rnd.sample(cand, s))
+
+def mt_one_lone_values(M, x):
+    """two-tree values of the families x + two cherries: faces (v, w) and top diagonals"""
+    T = M['T']; mu = [1 << v2(x - tv['base']) for tv in T]; vals = {}
+    def Fv(v):
+        tv = T[v]; m = v2(x - tv['base'])
+        return sum(((1 << (l + 1)) - 1) if (l == tv['t'] and m == tv['t'] - 1) else (1 << l) for l in tv['D'])
+    for v, w in itertools.combinations(range(len(T)), 2):
+        k = 1 << v2(T[v]['base'] - T[w]['base'])
+        vals[('face', v, w)] = T[v]['b'] + T[w]['b'] + 4 * k + 2 * mu[v] + 2 * mu[w] + Fv(v) + Fv(w)
+    for v, tv in enumerate(T):
+        vals[('top', v)] = 2 * tv['b'] + 4 * (1 << tv['t']) + 4 * mu[v] + 2 * sum(1 << l for l in tv['D'] if l > tv['t'])
+    return vals, mu
+
+def residue_ord(a, pts):
+    """T-order of R = sum_(z in pts) 1/(y_a + y_z); None if R vanishes to precision"""
+    Dn = 1
+    for z in pts: Dn = mul(Dn, y(a) ^ y(z))
+    Nm = 0
+    for z in pts:
+        pr = 1
+        for z2 in pts:
+            if z2 != z: pr = mul(pr, y(a) ^ y(z2))
+        Nm ^= pr
+    return None if ordp(Nm) is None else tor(Nm) - tor(Dn)
+
+def lone3_value(M, X3, v):
+    tv = M['T'][v]; t = tv['t']; a = tv['ch'][0][0]
+    top = [x for x in X3 if v2(x - tv['base']) == t - 1]
+    if len(top) % 2 == 0: gt = 1 << t
+    else:
+        oR = residue_ord(a, [x for x in X3 if x != top[0]])
+        gt = (1 << (t + 1)) - 1 if oR is None else min((1 << (t + 1)) - 1, (1 << (t + 1)) + 2 * int(oR))
+    eX = sum(chord(p, q) for p, q in itertools.combinations(X3, 2))
+    return eX + tv['b'] + 2 * sum(1 << v2(x - tv['base']) for x in X3) + sum(1 << l for l in tv['D'] if l > t) + gt
+
+def mt_families(M):
+    """exact closed family sums: (lone set, trees of the cherries, crossing level for two cherries of one tree)"""
+    T = M['T']; X = M['X']; fam = {}
+    for x in X:
+        for v, w in itertools.combinations(range(len(T)), 2):
+            s_ = 0
+            for K1 in T[v]['ch']:
+                for K2 in T[w]['ch']: s_ ^= V([x, *K1, *K2])
+            fam[((x,), (v, w), None)] = s_
+        for v, tv in enumerate(T):
+            for K1, K2 in itertools.combinations(tv['ch'], 2):
+                key = ((x,), (v, v), v2(K1[0] - K2[0])); fam[key] = fam.get(key, 0) ^ V([x, *K1, *K2])
+    for X3 in itertools.combinations(X, 3):
+        for v, tv in enumerate(T):
+            s_ = 0
+            for K in tv['ch']: s_ ^= V([*X3, *K])
+            fam[(X3, (v,), None)] = s_
+    for X5 in itertools.combinations(X, 5): fam[(X5, (), None)] = V(list(X5))
+    return fam
+
+def part8_sweep(step):
+    """abstract single-inequality sweep (claim 8a), every step-th placement"""
+    n = n_eq = n_ne = 0; worst = 10 ** 9
+    trees_ = [(be, m) for be in range(3, 9) for m in range(0, be - 2)]
+    idx = 0
+    for A, Bt, Ct in itertools.product(trees_, repeat=3):
+        for coinc in ('abc', 'ab', 'ac', 'bc', 'aaa'):
+            idx += 1
+            if idx % step: continue
+            trs = {'a': A, 'b': Bt, 'c': Ct}
+            if coinc in ('ab', 'aaa'): trs['b'] = trs['a']
+            if coinc in ('ac', 'aaa'): trs['c'] = trs['a']
+            if coinc == 'bc': trs['c'] = trs['b']
+            b = [1 << trs[k][0] for k in 'abc']; mu = [1 << trs[k][1] for k in 'abc']
+            for j in range(0, max(trs['b'][0], trs['c'][0])):
+                L = min(lb2(b, mu, 0, 1, 2, 1 << j).values()); c1 = min(4 * b[v] + 4 * mu[v] for v in range(3))
+                assert L > c1; n += 1; worst = min(worst, L - c1)
+                if b[0] == b[1] == b[2]: assert L > 4 * b[0] + 4 * mu[0]; n_eq += 1
+                else: assert L >= 5 * min(b); n_ne += 1
+    COUNT["(8a) sweep: min of the six digit bounds > min_touched(4b + 4mu)"] += n
+    COUNT["(8a) sweep: equal cherry chords beat 4b_a + 4mu_a"] += n_eq
+    COUNT["(8a) sweep: unequal cherry chords give >= 5B"] += n_ne
+    check("(8a) sweep: smallest margin is 2", worst == 2, worst)
+
+def part8_types(M, x, laplace):
+    """claim 8b: every even-H type with lone point x beats min over touched trees of 4b_v + 4mu_v(x)"""
+    T = M['T']; b = [tv['b'] for tv in T]; mu = [1 << v2(x - tv['base']) for tv in T]
+    chs = [(M['tr'][u], u) for u in M['tr']]
+    for iK, (vK, K) in enumerate(chs):
+        for (vu, u), (vw, w) in itertools.combinations([cu for i, cu in enumerate(chs) if i != iK], 2):
+            touched = {vK, vu, vw}; c1 = min(4 * b[v] + 4 * mu[v] for v in touched)
+            Ts = 0
+            for p in u:
+                for q in w: Ts ^= V([x, *K, p, q])
+            o = tor(Ts)
+            check("(8b) H=2 type over %d tree(s): ord > min_touched(4b_v + 4mu_v)" % len(touched), o is None or o > c1, (M['J'], K, u, w))
+            dig = lb2(b, mu, vK, vu, vw, chord(u[0], w[0]))
+            check("(8b) H=2: min digit bound > min_touched(4b_v + 4mu_v)", min(dig.values()) > c1)
+            if laplace:
+                rows = rows_at(x, [x, K[0], K[1]], [u, w]); R = rows[2:]
+                pe = mul(y(u[0]) ^ y(u[1]), y(w[0]) ^ y(w[1]))
+                for (i, j), dv in dig.items():
+                    m2 = mul(rows[0][i], rows[1][j]) ^ mul(rows[0][j], rows[1][i])
+                    comp = [c_ for c_ in range(5) if c_ not in (i, j)]
+                    ot = tor(mul(pe, mul(m2, perm([[rr[c_] for c_ in comp] for rr in R]))))
+                    check("(8b) Laplace term: digit bound <= exact order (several trees)", ot is None or ot >= dv)
+
+def part8_9_10(rnd):
+    # (8b), (8c): three-tree sample with one lone point
+    for _ in range(3):
+        M = mt_random(rnd, 3, 1, 13); x = M['X'][0]
+        vals, mu = mt_one_lone_values(M, x); fam = mt_families(M)
+        for (lone, trs, lev), s_ in fam.items():
+            if trs[0] != trs[1]:
+                check("(8c) face(v,w) has its two-tree value", tor(s_) == vals[('face', trs[0], trs[1])])
+            elif lev == M['T'][trs[0]]['t']:
+                check("(8c) top diagonal has its two-tree value", tor(s_) == vals[('top', trs[0])])
+            else:
+                check("(8c) deeper diagonal above the top diagonal", tor(s_) is None or tor(s_) > vals[('top', trs[0])])
+        mstar = min(vals.values())
+        check("(8) ord sigma_5 = m* (odd tie count)", sum(1 for v_ in vals.values() if v_ == mstar) % 2 == 0 or tor(sigma5(M['J'])) == mstar)
+        part8_types(M, x, laplace=True)
+    # four trees: the H=4 types with one half-open cherry per tree
+    M = mt_random(rnd, 4, 1, 17); x = M['X'][0]; T = M['T']
+    b = [tv['b'] for tv in T]; mu = [1 << v2(x - tv['base']) for tv in T]
+    for four in itertools.product(*[tv['ch'] for tv in T]):
+        Ts = 0
+        for pick in itertools.product(*four): Ts ^= V([x, *pick])
+        L = lb4(b, mu, [0, 1, 2, 3]); o = tor(Ts)
+        check("(8b) H=4 over four trees: ord >= Leibniz bound > min(4b_v + 4mu_v)", (o is None or o >= L) and L > min(4 * b[v] + 4 * mu[v] for v in range(4)))
+    # named set D
+    MD = mt_build(NAMED_D[0], NAMED_D[1]); x = MD['X'][0]
+    vals, mu = mt_one_lone_values(MD, x); mstar = min(vals.values())
+    Ts = 0
+    for p in (0, 32):
+        for q in (1, 33): Ts ^= V([x, 3, 35, p, q])
+    got = (MD['J'], mstar, [k for k, v_ in vals.items() if v_ == mstar], tor(sigma5(MD['J'])), tor(Ts))
+    check("(8) named set D: J, m* = 84 (top diagonal of the base-3 tree), ord sigma_5 = 84, three-tree type 136",
+          got == (NAMED_D_J, 84, [('top', 1)], 84, 136), got)
+    part8_types(MD, x, laplace=False)
+    # (9) several lone points: two-tree samples with three or five lone points
+    for i_ in range(6):
+        M = mt_random(rnd, 2, 3 if i_ % 2 == 0 else 5, 13); T = M['T']; fam = mt_families(M)
+        for x in M['X']:
+            vals, mu = mt_one_lone_values(M, x)
+            for (lone, trs, lev), s_ in fam.items():
+                if lone != (x,): continue
+                if trs[0] != trs[1]: check("(9) one-lone face keeps its two-tree value", tor(s_) == vals[('face', trs[0], trs[1])])
+                elif lev == T[trs[0]]['t']: check("(9) one-lone top diagonal keeps its two-tree value", tor(s_) == vals[('top', trs[0])])
+            part8_types(M, x, laplace=False)
+        for X3 in itertools.combinations(M['X'], 3):
+            for v in range(len(T)):
+                nodd = sum(1 for z in X3 if v2(z - T[v]['base']) == T[v]['t'] - 1) % 2
+                check("(9) three-lone family = residue-rule value (%s count at depth t-1)" % ('odd' if nodd else 'even'),
+                      tor(fam[(X3, (v,), None)]) == lone3_value(M, X3, v))
+    # (10) named set E
+    ME = mt_build(NAMED_E[0], NAMED_E[1]); fam = mt_families(ME)
+    for X3 in itertools.combinations(ME['X'], 3):
+        for v in range(2): check("(9) three-lone family = residue-rule value (named set E)", tor(fam[(X3, (v,), None)]) == lone3_value(ME, X3, v))
+    mstar = min(tor(s_) for s_ in fam.values() if ordp(s_) is not None)
+    closed = 0
+    for s_ in fam.values(): closed ^= s_
+    s5 = sigma5(ME['J']); X3 = tuple(ME['X'])
+    Ts = 0
+    for p in (0, 64):
+        for q in (1, 65): Ts ^= V([*X3, p, q])
+    famsplit = 0
+    for p in ME['T'][0]['C']:
+        for q in ME['T'][1]['C']: famsplit ^= V([*X3, p, q])
+    got = (len(ME['J']), mstar, tor(s5), tor(closed), tor(Ts), tor(famsplit), tor(s5 ^ closed))
+    check("(10) named set E: N, m*, ord sigma_5, closed part, type, split family, split part", got == (19, 152, 152, 152, 142, 238, 238), got)
+    check("(10) [X] named set E: the type {4,8,9} + {0|64} + {1|65} sits below m*", tor(Ts) < mstar)
+    check("(10) named set E: m* is the three-lone family of tree 0", tor(fam[(X3, (0,), None)]) == 152)
+
+NAMED_D = ([(0, 5, [3]), (3, 5, [2]), (1, 5, [2, 4])], [84])
+NAMED_D_J = [0, 1, 3, 5, 7, 8, 17, 21, 32, 33, 35, 37, 39, 40, 49, 53, 84]
+NAMED_E = ([(0, 6, [4, 5]), (1, 6, [4, 5])], [4, 8, 9])
+
+# ---------------- general tries of cherries with one lone point (claim 11) ----------------
+def gt_gen(rnd, nch, M):
+    """a random trie of nch cherries (mutual nearest pairs) and one lone point x outside every cherry; None if not found"""
+    for _ in range(200):
+        bases = rnd.sample(range(1 << M), nch); chs = []
+        for a in bases:
+            near = max([v2(a - b2) for b2 in bases if b2 != a] + [-1])
+            if near + 1 > M + 2: break
+            chs.append((a, a + (1 << rnd.randrange(near + 1, M + 3))))
+        if len(chs) < nch: continue
+        pts = [p for c_ in chs for p in c_]
+        if not all(all(v2(p - z) < v2(c_[0] - c_[1]) for z in pts if z not in c_) for c_ in chs for p in c_): continue
+        for _ in range(200):
+            x = rnd.randrange(1 << (M + 3))
+            if x not in pts and all(v2(x - c_[0]) < v2(c_[0] - c_[1]) for c_ in chs): return chs, x
+    return None
+
+def gt_wB(B, d, beta, m):
+    """weighted code weight of a class set B on one side of a node at depth d (levels l in (d, beta);
+    f_l = 2^l, or 2^(l+1) - 1 when x meets the side at depth l - 1)"""
+    levels = list(range(d + 1, beta)); best = None
+    f = {l: ((1 << (l + 1)) - 1) if m == l - 1 else (1 << l) for l in levels}
+    for r_ in range(0, len(levels) + 1):
+        for Jl in itertools.combinations(levels, r_):
+            if sum(1 for K in B if all((K[0] >> l) & 1 for l in Jl)) % 2:
+                val = sum(f[l] for l in Jl)
+                if best is None or val < best: best = val
+    return best
+
+def gt_families(chs, x):
+    """refined families F(N, c0, c1): key -> (members, formula value eps0 + eps1 + 2^(d+2) + w(B0) + w(B1), committees)"""
+    b = {c_: chord(*c_) for c_ in chs}; mu = {c_: chord(x, c_[0]) for c_ in chs}; m = {c_: v2(x - c_[0]) for c_ in chs}
+    fam = {}
+    for z, z2 in itertools.combinations(chs, 2):
+        d = v2(z[0] - z2[0]); s0, s1 = (z, z2) if not (z[0] >> d) & 1 else (z2, z)
+        key = (d, z[0] & ((1 << d) - 1), (b[s0], mu[s0]), (b[s1], mu[s1]))
+        if key not in fam:
+            B0 = [c_ for c_ in chs if (b[c_], mu[c_]) == key[2] and v2(c_[0] - s0[0]) > d and v2(c_[0] - s1[0]) == d]
+            B1 = [c_ for c_ in chs if (b[c_], mu[c_]) == key[3] and v2(c_[0] - s1[0]) > d and v2(c_[0] - s0[0]) == d]
+            val = (b[s0] + 2 * mu[s0] + b[s1] + 2 * mu[s1] + (1 << (d + 2)) + gt_wB(B0, d, v2(s0[0] - s0[1]), m[s0])
+                   + gt_wB(B1, d, v2(s1[0] - s1[1]), m[s1]))
+            fam[key] = (set(B0) | set(B1), val, [])
+        fam[key][2].append((z, z2))
+    return fam, b, mu
+
+def part11(rnd):
+    # (a), (b): exact refined families and exact even-H type sums on a seeded sample of small tries
+    n_r = 0
+    for _ in range(40):
+        if n_r == 8: break
+        g = gt_gen(rnd, rnd.choice([3, 4, 5]), rnd.choice([3, 4]))
+        if g is None: continue
+        chs, x = g; n_r += 1
+        fam, b, mu = gt_families(chs, x)
+        exact = {}
+        for key, (mem, val, comms) in fam.items():
+            s_ = 0
+            for z, z2 in comms: s_ ^= V([x, *z, *z2])
+            exact[key] = tor(s_)
+            check("(11a) refined family order = eps0 + eps1 + 2^(d+2) + w(B0) + w(B1)", exact[key] == val, (chs, x, key))
+        mstar = min(v_ for v_ in exact.values() if v_ is not None)
+        COUNT["(11) [T] sample tries with m* > min over cherries of 4b + 4mu (the r-tree ceiling does not transfer)"] += int(mstar > min(4 * b[z] + 4 * mu[z] for z in chs))
+        for K in chs:
+            for u, w in itertools.combinations([c_ for c_ in chs if c_ != K], 2):
+                Ts = 0
+                for p in u:
+                    for q in w: Ts ^= V([x, *K, p, q])
+                o = tor(Ts); L = min(lb2([b[K], b[u], b[w]], [mu[K], mu[u], mu[w]], 0, 1, 2, chord(u[0], w[0])).values())
+                check("(11b) H=2 type: ord >= digit LB > m*", (o is None or o >= L) and L > mstar, (chs, x, K, u, w, o, L, mstar))
+        for four in itertools.combinations(chs, 4):
+            Ts = 0
+            for pick in itertools.product(*four): Ts ^= V([x, *pick])
+            o = tor(Ts); L = lb4([b[z] for z in four], [mu[z] for z in four], [0, 1, 2, 3])
+            check("(11b) H=4 type: ord >= Leibniz bound > m*", (o is None or o >= L) and L > mstar)
+    check("(11) sample of eight tries", n_r == 8)
+    # (c) digit sweep (no series): LB > the least refined family through a touched cherry; Leibniz bound > m*
+    n2 = n4 = 0; worst = 10 ** 9
+    for _ in range(1500):
+        g = gt_gen(rnd, rnd.choice([3, 4, 5, 6, 7]), rnd.choice([3, 4, 5, 6]))
+        if g is None: continue
+        chs, x = g; fam, b, mu = gt_families(chs, x); ms = min(v_[1] for v_ in fam.values())
+        for K in chs:
+            for u, w in itertools.combinations([c_ for c_ in chs if c_ != K], 2):
+                L = min(lb2([b[K], b[u], b[w]], [mu[K], mu[u], mu[w]], 0, 1, 2, chord(u[0], w[0])).values())
+                gtouch = min(v_[1] for v_ in fam.values() if v_[0] & {K, u, w})
+                assert L > gtouch >= ms, (chs, x, K, u, w); n2 += 1; worst = min(worst, L - gtouch)
+        for four in itertools.combinations(chs, 4):
+            assert lb4([b[z] for z in four], [mu[z] for z in four], [0, 1, 2, 3]) > ms; n4 += 1
+    COUNT["(11c) sweep, H=2 types: digit LB > least refined family through a touched cherry"] += n2
+    COUNT["(11c) sweep, H=4 placements: Leibniz bound > m*"] += n4
+    check("(11c) sweep: smallest margin >= 1", worst >= 1, worst)
+    # (d) named set F: the touched pairs alone do not suffice; a class diagonal through K does
+    chs, x = NAMED_F
+    fam, b, mu = gt_families(chs, x)
+    exact = {}
+    for key, (mem, val, comms) in fam.items():
+        s_ = 0
+        for z, z2 in comms: s_ ^= V([x, *z, *z2])
+        exact[key] = tor(s_)
+    mstar = min(v_ for v_ in exact.values() if v_ is not None)
+    u, w = (6, 14), (2, 10); outs = []
+    for K in [(5, 13), (3, 11), (7, 15), (1, 9)]:
+        Ts = 0
+        for p in u:
+            for q in w: Ts ^= V([x, *K, p, q])
+        L = min(lb2([b[K], b[u], b[w]], [mu[K], mu[u], mu[w]], 0, 1, 2, chord(u[0], w[0])).values())
+        pairs = sorted(fam[k_][1] for k_ in fam if any(set(zz) in ({K, u}, {K, w}, {u, w}) for zz in fam[k_][2]))
+        outs.append((tor(Ts), L, pairs))
+    J = sorted([p for c_ in chs for p in c_] + [x])
+    got = (len(J), mstar, tor(sigma5(J)), outs[0])
+    check("(11d) named set F: N = 15, m* = 36 = ord sigma_5; type order 42 > LB 38 < 40 = both families through a touched pair",
+          got == (15, 36, 36, (42, 38, [40, 40])) and all(o_ == outs[0] for o_ in outs), got)
+    check("(11d) named set F: m* is attained by class-(8,1) families through K = {5,13}",
+          any((5, 13) in fam[k_][0] and exact[k_] == 36 for k_ in fam))
+
+NAMED_F = ([(5, 13), (3, 11), (7, 15), (6, 14), (0, 32), (2, 10), (1, 9)], 60)
+
+# ---------------- family-level G2 with three lone points (claim 12) ----------------
+def psum(C, y0, j):
+    s_ = 0
+    for p in C:
+        z = y(p) ^ y0; zp = 1
+        for _ in range(j): zp = mul(zp, z)
+        s_ ^= zp
+    return s_
+
+def lb3(Eu, Ev, mub, muc, cpq, rho2, rho3, c23):
+    """six Laplace digit bounds of a (3 lone, H=2) type, centre x1, R = X3"""
+    Em = min(Eu, Ev); eR = rho2 + rho3 + c23
+    t_ = [Em + eR + 2 * (rho2 + rho3), min(2 * cpq, mub + Eu, muc + Ev) + 2 * eR, 3 * Em + eR + rho2 + rho3,
+          min(Eu + 2 * muc, Ev + 2 * mub) + eR + min(2 * c23, rho2 + rho3), Eu + Ev + 2 * Em + eR + c23,
+          min(2 * mub + 3 * Ev, 2 * muc + 3 * Eu) + eR]
+    return Eu + Ev + min(t_)
+
+def fam_LB(Tb, Tc, X3, k):
+    """digit lower bound of the cross-tree split family, centred in tree b"""
+    eX = sum(chord(a, c_) for a, c_ in itertools.combinations(X3, 2))
+    Wb = Tb['b'] + sum(1 << l for l in Tb['D']); Wc = Tc['b'] + sum(1 << l for l in Tc['D'])
+    tb, tc = Tb['t'], Tc['t']; nu = sorted(1 << v2(x - Tb['base']) for x in X3); mW = min(Wb, Wc)
+    xs = [2 * nu[0] + 2 * nu[1] + mW, nu[0] + nu[1] + 3 * mW, nu[0] + Wb + Wc + 2 * mW, eX + min(1 << tb, 1 << tc, 2 * k),
+          2 * nu[0] + min(Wb + min(1 << tc, 2 * k), (1 << tb) + Wc), min((1 << tb) + 3 * Wc, 3 * Wb + min(1 << tc, 2 * k))]
+    return eX + Wb + Wc + min(xs)
+
+def C3(Ts, X3):
+    eX = sum(chord(a, c_) for a, c_ in itertools.combinations(X3, 2))
+    return eX + 2 * Ts['b'] + 2 * sum(1 << v2(x - Ts['base']) for x in X3) - 1
+
+def part12(rnd):
+    cfgs = [mt_build(NAMED_E[0], NAMED_E[1])] + [mt_random(rnd, 2, 3, 15) for _ in range(5)]
+    for M in cfgs:
+        T = M['T']; X = M['X']
+        for v, tv in enumerate(T):
+            y0 = y(tv['C'][0]); W = tv['b'] + sum(1 << l for l in tv['D'])
+            mid = tv['base'] + (1 << (tv['beta'] - 1)) + sum(1 << (l - 1) for l in tv['D'])
+            check("(12) cube sum of points: sum over C_v of y = T^W y(centre)", same(psum(tv['C'], y0, 1), mul(Tpow_int(W), y(mid))))
+            check("(12) ord P3 = W + 2^t", tor(psum(tv['C'], y0, 3)) == W + (1 << tv['t']))
+        for X3 in itertools.combinations(X, 3):
+            VX = H.V([y(x) for x in X3])
+            for v, tv in enumerate(T):
+                s3 = 0
+                for K in tv['ch']: s3 ^= V([*X3, *K])
+                check("(12) the three-lone family of C_v sits at or below C3(v)", tor(s3) is not None and tor(s3) <= C3(tv, X3))
+            for b_, c_ in itertools.permutations(range(len(T)), 2):
+                Cb, Cc = T[b_]['C'], T[c_]['C']; y0 = y(Cb[0])
+                d = [y(x) ^ y0 for x in X3]
+                e1 = d[0] ^ d[1] ^ d[2]; e2 = mul(d[0], d[1]) ^ mul(d[0], d[2]) ^ mul(d[1], d[2]); e3 = mul(mul(d[0], d[1]), d[2])
+                sq = lambda a: mul(a, a)
+                P1, P3, Q1, Q3 = psum(Cb, y0, 1), psum(Cb, y0, 3), psum(Cc, y0, 1), psum(Cc, y0, 3)
+                rhs = (mul(sq(e2) ^ mul(e1, e3), mul(mul(P1, Q1), P1 ^ Q1)) ^ mul(e2, mul(mul(P1, Q1), mul(sq(P1), P1) ^ mul(sq(Q1), Q1)))
+                       ^ mul(e1, sq(mul(mul(P1, Q1), P1 ^ Q1))) ^ mul(VX, mul(P1, Q3) ^ mul(P3, Q1))
+                       ^ mul(sq(e1) ^ e2, mul(sq(P1), Q3) ^ mul(P3, sq(Q1))) ^ mul(P3, sq(sq(Q1))) ^ mul(sq(sq(P1)), Q3))
+                famsum = 0
+                for p in Cb:
+                    for q in Cc: famsum ^= V([*X3, p, q])
+                check("(12) power-sum identity for the cross-tree split family", same(famsum, mul(VX, rhs)))
+                k = 1 << v2(T[b_]['base'] - T[c_]['base'])
+                L = fam_LB(T[b_], T[c_], X3, k)
+                check("(12) cross-tree split family: ord >= digit LB > min_s C3(s) >= m*",
+                      (tor(famsum) is None or tor(famsum) >= L) and L > min(C3(T[b_], X3), C3(T[c_], X3)))
+            # same-tree types: per-type digit bound beats C3 of their tree
+            for v, tv in enumerate(T):
+                for u, w in itertools.combinations(tv['ch'], 2):
+                    x1, x2, x3 = X3
+                    L = lb3(tv['b'], tv['b'], 1 << v2(x1 - tv['base']), 1 << v2(x1 - tv['base']), chord(u[0], w[0]),
+                            chord(x1, x2), chord(x1, x3), chord(x2, x3))
+                    Ts = 0
+                    for p in u:
+                        for q in w: Ts ^= V([*X3, p, q])
+                    check("(12) same-tree (3 lone, H=2) type: ord >= digit LB > C3(tree)", (tor(Ts) is None or tor(Ts) >= L) and L > C3(tv, X3))
+    # digit sweep (no series) of the two inequalities
+    n1 = n2 = 0
+    for _ in range(6000):
+        K_ = rnd.choice([1, 2, 3]); bases = rnd.sample(range(1 << K_), 2); T = []
+        for bs in bases:
+            t = rnd.randrange(K_, K_ + 3); be = rnd.randrange(t + 2, t + 5)
+            T.append(dict(base=bs, b=1 << be, t=t, D=sorted(set([t] + [d for d in range(t + 1, be) if rnd.random() < 0.4]))))
+        X = []
+        for _ in range(400):
+            if len(X) == 3: break
+            z = rnd.randrange(1 << 9)
+            if all(v2(z - tv['base']) < tv['t'] for tv in T) and z not in X: X.append(z)
+        if len(X) < 3: continue
+        k = 1 << v2(bases[0] - bases[1])
+        for b_, c_ in ((0, 1), (1, 0)):
+            assert fam_LB(T[b_], T[c_], X, k) > min(C3(T[0], X), C3(T[1], X)); n1 += 1
+        for tv in T:
+            for d in tv['D']:
+                for i1 in range(3):
+                    x1 = X[i1]; o_ = [X[j] for j in range(3) if j != i1]; mu1 = 1 << v2(x1 - tv['base'])
+                    assert lb3(tv['b'], tv['b'], mu1, mu1, 1 << d, chord(x1, o_[0]), chord(x1, o_[1]), chord(o_[0], o_[1])) > C3(tv, X); n2 += 1
+    COUNT["(12) sweep: cross-tree family digit LB > min_s C3(s)"] += n1
+    COUNT["(12) sweep: same-tree type digit LB > C3(tree)"] += n2
+
+def Tpow_int(n):
+    r_ = 1
+    for i in range(n.bit_length()):
+        if n >> i & 1: r_ = mul(r_, D(1 << i))
+    return r_
+
 if __name__ == "__main__":
     t0 = time.time()
     rnd = random.Random(20261012)
@@ -524,5 +986,9 @@ if __name__ == "__main__":
     part4_5_6(models + named + [big])
     part7(rnd, models[:10])
     part_named()
+    part8_sweep(3)
+    part8_9_10(random.Random(20261013))
+    part11(random.Random(20261014))
+    part12(random.Random(20261015))
     for key in sorted(COUNT): print("%-100s %7d" % (key, COUNT[key]))
     print("ALL ASSERTS PASSED  %.0f s" % (time.time() - t0))

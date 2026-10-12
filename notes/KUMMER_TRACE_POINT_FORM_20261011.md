@@ -2221,12 +2221,44 @@ from `δ_v − Δ_v = 2·Σ_{ℓ∈D_v, ℓ>t_v} 2^ℓ ≤ w(C_v) − 2` (`[D]`)
 - *Least-family bound `[P]`.* `m* − e_C ≤ W_even − 1`, where `m*` is the least family order. If the cheapest family is a diagonal of `C_v`, it is
   `e_C + 2(ΣD_v − 2^{t_v}) ≤ e_C + w(C_v) − 1`. If it is a face, apply Theorem 27.14 to the two-tree sub-configuration, and use that
   `W_even` is monotone under sub-configurations.
-- *Exact order `[P]`, given that split committees stay above the minimum.* If `m*` is attained by an odd number of families, then
-  `ord σ₅ = m*`. `[T]` The split part stayed above the minimum on all 40 sets tested.
+- *Exact order `[P]`.* If `m*` is attained by an odd number of families, then `ord σ₅ = m*`. Split committees stay above the minimum by G2 for
+  `r` trees (next block).
 - *Even ties* are treated in the next block. Twin trees can tie at the minimum and cancel. Merging two twin trees into one perfect tree with one more level turns
   the recursion's common-digit term `ω + 2^d` into a family; this is sketched, not proved. `[T]` After merging, 168 of 170 sets have an odd
   minimum. The two that remain are two-way diagonal–face ties, which resolve at the least family plus 3 or plus 4. `ord σ₅ − e_C ≤ W_even − 1`
   held on all 210 configurations.
+
+**G2 beyond the basic model `[P]` / `[T]` / `[X]`** (harness `experiments/o026qj_two_tree_cap.py`, claims 8–12).
+- *Picture.* A half-open cherry is a derivative row one fold up, wherever it sits. Every Laplace term of a split type with one lone point
+  carries four cherry chords of the trees it touches. The cheapest touched tree has a top diagonal of at most four of its chords plus four
+  `x`-chords.
+- *G2 for `r` perfect trees and one lone point `[P]`.* Every type with an even number of half-open cherries has order
+  `> min over touched trees v of (4b_v + 4μ_v) ≥ top_v ≥ m*`.
+  - If the touched cherry chords are unequal, each term is `≥ 5B > 4B + 4μ_s`.
+  - If they are equal, each term is `≥ 4B + 4μ_a + 2`, which beats the full cherry's own tree.
+  - The proof uses neither faces nor separations, and the smallest margin is 2.
+- *Several lone points (`s` odd) `[P]`.* A family with one lone point keeps its two-tree value. The family of three lone points plus a cherry of
+  `C_v` has order `e(X₃) + b_v + 2Σμ_v(x) + Σ_{ℓ>t} 2^ℓ + g_t`.
+  - Here `ρ − 1 ≡ T^{2^ℓ}Q₁ + T^{2^{ℓ+1}}·y(a+δ/2)²·R²`, where `R = Σ_{x∈X₃} 1/(y_a + y_x)` is the residue mass.
+  - So `g_t = 2^t` when an even number of lone points sit at depth `t − 1`. Otherwise `g_t = min(2^{t+1} − 1, 2^{t+1} + 2·ord R_rest)`.
+  - Hence the odd-led extra is `2^t − 2^{e₂+1}`, not `2^t − 1`, when another lone point sits at depth `e₂ < t − 1`.
+- *Per-type G2 fails with three lone points `[X]`.* Take trees `(0,6,[4,5])` and `(1,6,[4,5])` with lone points `{4,8,9}`, so `N = 19`. The type
+  `{4,8,9} + {0|64} + {1|65}` has order 142, below `m* = 152 = ord σ₅`. Its split family has order 238.
+- *Family-level G2 with three lone points `[P]`.* By bilinearity a cross-tree split family is `V(X₃)·det[[A₀(b), A₁(b)], [A₀(c), A₁(c)]]`, with
+  `A_k(v) = Σ_{C_v} F(y_p)·y_p^k`. Expanding in the tree power sums `P_j` leaves only `P₁` and `P₃`.
+  - The cube sum of points is exact: `Σ_{C_v} y = T^{W_v}·y(centre)`, with `W_v = 2^{β_v} + Σ_{D_v} 2^ℓ`. Each level contributes exactly `T^{2^ℓ}`,
+    which is the `Π(1 + ρ_ℓ)` picture made exact.
+  - `ord P₃ = W_v + 2^{t_v}`, from `y_a³ = (y_{−3a−1} + y_a)/T`.
+  - The resulting digit bound beats `C₃(s) = e(X₃) + 2b_s + 2Σμ_s(x) − 1`, which is at least the three-lone family of tree `s`. Same-tree
+    types beat `C₃` type by type.
+  - The literal law "family = type + Σ_D 2^ℓ" fails, by −4 to +21 `[X]`. Only the lower bound is needed.
+- *Consequence `[P]`.* For `r` perfect trees and any odd number of lone points outside the top balls, the split part sits strictly above `m*`.
+  So `ord σ₅ = m*` whenever the minimum is attained an odd number of times.
+- *General tries, one lone point `[T]`.* Every split type's digit bound beats the least refined family through one of its cherries, on 2.4
+  million sweep types and the exact samples. The digit inequality itself is not proved.
+  - `[X]` The `r`-tree ceiling `m* ≤ min_z(4b_z + 4μ_z)` fails in 57 of 160 tries, because a cherry's class may have no diagonal partner.
+  - Named set `F` (`N = 15`): the families through touched pairs sit at 40, above the type's digit bound of 38. The minimum `m* = 36` comes
+    from a diagonal of the full cherry's class.
 
 **Even ties at the least family `[P]` / `[T]`** (harness `experiments/o026qk_even_ties.py`, about 50 s). Take `r` perfect cherry trees, whose
 steps may be `2^ℓ` times any odd number, and one lone point `x`. Merge them canonically: join sibling twins into one tree until none are left.
@@ -2336,7 +2368,8 @@ sets:
 - `{0,5,9,10,17,18,29,30,38}` with `x = 0`: slack 2.
 
 *Gaps.*
-- Committees that split a cherry, for general tries, are `[T]`. The many-tree inequality should carry over.
+- Committees that split a cherry, for general tries, are `[T]`. The many-tree ceiling does not carry over (`[X]`, G2 block above), and the digit
+  inequality through a touched cherry is open.
 - The shape of an even tie (nested, case S) is `[T]`, on 228 of 228 and 38 of 38. The exact depth `g_κ` is also `[T]`.
 - The bound after one round is `[P]` when `F*` is in the pair or its rescue family lies outside the pair, and `[T]` otherwise.
 - Second rounds are open, and so are configurations with several lone points.
