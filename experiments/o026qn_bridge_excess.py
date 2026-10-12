@@ -301,6 +301,13 @@ Claims.
       lossless re-encoding acting on the same layer as B/2 mod 2 (the Lucas weight of claim 26); R2's cancellations are XOR among the
       committee summands' leaves, upstream of the tie rule, and R2 compares two polynomials.  Scratch (twins35): moment.py, moment2.py,
       mterms.py, mterms2.py, lam.py, lamterms.py, tour.py, formal.py.
+  (36) R2 is not a derivative of sigma5.  [T] With the weights z_j of Lambda, ord D_z sigma5 >= ord sigma5(b) + 1 on every set
+      (excess 1, 3, 7, 11, 23 on 33 sets), while ord Lambda = ord sigma5 - 1 exactly on aligned sets (d = 0).  [X] So no decomposition
+      P = sigma5 A + C routes R2 through D_z sigma5: D_z(sigma5 A) has order >= ord sigma5, and the leading tick of Lambda comes from
+      D_z C, the non-sigma5 part of P (g, e_{N-2}^(j)).  [T] ord Lambda is odd, the odd part leads (ord Lambda = 1 + ord Lambda',
+      Lambda' = B^2 for Lambda = A^2 + x B^2), so R2 <=> ord(d Lambda/dx) >= ord sigma5(b) - 2.  [T] ord tau - ord sigma5 is even for
+      the twist tau = x d sigma5/dx, and Lambda + tau is never deeper than both.  Table (ord sigma5(b), ord Lambda, ord D_z sigma5,
+      ord tau, d): named 66, 83, 67, 66, 36; tie set 58, 63, 59, 58, 12; d = 4 set 50, 51, 51, 50, 4.  Scratch (twins35): deriv.py.
 Scratch runs (jetL; not repeated here): cubeorb.py (level 64, one class set per Galois orbit k -> a k, a = 1 mod 4, every lift: N = 11, 273
 orbits, maximum 184, two orbits above 112; N = 13, 35 orbits, maximum 176, one orbit above 112; no vanishing; the alignment law on every
 orbit and lift), cubes.py (near-cubes: at 64 every orbit with every lift for N = 7, 9; at 128 N = 7 (81 orbits, every lift), 9 (243), 15 (31),
@@ -309,7 +316,7 @@ with B >= 212 at 128, sampled), dlib.py (affine descent over the lift cube using
 Claim 29 scratch (twins35): census29.py / cen2.py (230 random seven-point sets: least family unique except 3 two-way ties; every
 size-2 least family and every tie a cherry swap), odd29.py (14 odd-weight sets), tie29.py (8 two-way ties), swaplaw.py (40 + 10
 deciding pairs at N = 7, 9; at N = 9 two more are single-point moves, |U| = 4), dmove.py (124 random double moves), madic.py.
-Runtime: about 2.2 minutes (133 s measured).  The prize is not proved.
+Runtime: about 2.2 minutes (134 s measured).  The prize is not proved.
 """
 import itertools
 import random
@@ -2493,4 +2500,80 @@ if __name__ == "__main__":
     assert probe[(5, 256)][1:] == (1, 32, 0) and probe[(5, 512)][1:] == (1, 60, 0)
     print(f"(35) B/2 in leave-one-out and moment form; B/2 = x u^(2N+1) Lambda^2, S = u^10 sigma5(b)^2, d = 2(ord Lambda - ord sigma5 + 1) "
           f"(d = {dl}); s = P3; FRI probe excesses 68/36/36/36 and 12 [{time.time() - t0:.0f} s]")
+    # ---- (36): R2 is not a derivative of sigma5 ----
+    # (36a) [T] D_z sigma5 = sum_j z_j d sigma5/d b_j (z_j = x^-(k_j+1)/2, the weights of Lambda) is deeper than sigma5(b): ord D_z sigma5
+    # >= ord sigma5 + 1 on every set tried (excess 1, 3, 7, 11, 23 on 33 sets), while ord Lambda = ord sigma5 - 1 exactly when d = 0.
+    # (36b) [X] Hence no decomposition P = sigma5 A + C (A a polynomial in the Box points) routes R2 through D_z sigma5: D_z(sigma5 A) =
+    # A D_z sigma5 + sigma5 D_z A has order >= ord sigma5, so on aligned sets the leading tick of Lambda comes from D_z C, the non-sigma5
+    # part of P (g and the leave-one-out factors e_{N-2}^(j); s = P3 is shared).  Termwise, D_z sigma5 = P7 D_z P3 + P3 D_z P7 with ord
+    # D_z P_m = ord P_m, but sigma5 sits far below P3 + P7 (named: 20, 24, 28 against 66), so valuations of the moments do not bound it.
+    # (36c) [T] ord Lambda is odd (= ord sigma5 - 1 + d/2, d = 0 mod 4): writing Lambda = A^2 + x B^2 the odd part leads, so ord Lambda =
+    # 1 + ord Lambda', Lambda' = d Lambda/dx = B^2, and R2 <=> ord(d Lambda/dx) >= ord sigma5(b) - 2.
+    # (36d) [T] The twist tau = x d sigma5/dx (odd part of sigma5): ord tau - ord sigma5 is even (0, 2, 6, 10, 22) and Lambda + tau is never
+    # deeper than both.  Table (ord sigma5(b), ord Lambda, ord D_z sigma5, ord tau, d): named 66, 83, 67, 66, 36; tie set 58, 63, 59, 58, 12;
+    # d = 4 set 50, 51, 51, 50, 4.
+    def dsig5_36(b, z):
+        N_ = len(b)
+        tot = F2L(0)
+        for S in itertools.combinations(range(N_), 5):
+            for j in S:
+                p_ = F2L(1)
+                for a, c_ in itertools.combinations(S, 2):
+                    if j not in (a, c_):
+                        p_ = p_ * (b[a] + b[c_])
+                oth = [c_ for c_ in S if c_ != j]
+                q_ = F2L(0)
+                for c_ in oth:
+                    qq = F2L(1)
+                    for c2 in oth:
+                        if c2 != c_:
+                            qq = qq * (b[j] + b[c2])
+                    q_ = q_ + qq
+                tot = tot + z[j] * p_ * q_
+        return tot
+
+    def xderiv(p_):
+        r = 0
+        for i in range(p_.b.bit_length()):
+            if (p_.b >> i) & 1 and (i + p_.s) % 2:
+                r |= 1 << i
+        return F2L(r, p_.s - 1)
+
+    def oddpart(p_):
+        r = 0
+        for i in range(p_.b.bit_length()):
+            if (p_.b >> i) & 1 and (i + p_.s) % 2:
+                r |= 1 << i
+        return F2L(r, p_.s)
+
+    rnd = random.Random(36)
+    table = {}
+    for ks in [named, [5, 9, 149, 165, 173, 221, 253], [9, 33, 41, 77, 149, 193, 197]] + \
+            [sorted(rnd.sample(range(1, 256, 4), 7)) for _ in range(5)]:
+        N = len(ks)
+        b = [boxF(k_) for k_ in ks]
+        z = [F2L(1, -(k_ + 1) // 2) for k_ in ks]
+        s5 = F2L(0)
+        for T in itertools.combinations(range(N), 5):
+            p_ = F2L(1)
+            for a, c_ in itertools.combinations(T, 2):
+                p_ = p_ * (b[a] + b[c_])
+            s5 = s5 + p_
+        Lam = F2L(0)
+        for j in range(N):
+            Lam = Lam + z[j] * dPj(b, j)
+        o5, oL, oD = ord1(s5), ord1(Lam), ord1(dsig5_36(b, z))
+        tau = oddpart(s5)
+        oT = ord1(tau)
+        d = 2 * (oL - o5 + 1)
+        assert oD >= o5 + 1 and oL % 2 == 1 and d >= 0 and d % 4 == 0
+        if d == 0:
+            assert oL == o5 - 1
+        assert ord1(xderiv(Lam)) == oL - 1                       # odd part leads: ord Lambda = 1 + ord Lambda'
+        assert (oT - o5) % 2 == 0 and ord1(Lam + tau) == min(oL, oT)
+        table[tuple(ks)] = (o5, oL, oD, oT, d)
+    t1, t2, t3 = table[tuple(named)], table[(5, 9, 149, 165, 173, 221, 253)], table[(9, 33, 41, 77, 149, 193, 197)]
+    assert t1 == (66, 83, 67, 66, 36) and t2 == (58, 63, 59, 58, 12) and t3 == (50, 51, 51, 50, 4)
+    print(f"(36) D_z sigma5 >= sigma5 + 1, Lambda = sigma5 - 1 when aligned: no sigma5-route; ord Lambda odd, R2 <=> ord Lambda' >= "
+          f"ord sigma5 - 2; table named/tie/d4 = {t1}, {t2}, {t3} [{time.time() - t0:.0f} s]")
     print("all claims pass.  The prize is not proved.")

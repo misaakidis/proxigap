@@ -3974,6 +3974,21 @@ claim 27).
     `g`, together with the `e^{(j)}_{N−2}` weights.
   - The prize is not proved.
 
+**(36) `Λ` is not a derivative of `σ₅`; R2 lives in the odd part of `Λ` `[T]` / `[X]` / `[D]`** (harness `experiments/o026qn_bridge_excess.py`, claim 36).
+
+- `[T]` `ord D_zσ₅ ≥ ord σ₅(b) + 1` on 33 sets (excess 1, 3, 7, 11, 23); on aligned sets `ord Λ = ord σ₅ − 1`.
+- `[X]` Hence no decomposition `P = σ₅·A + C` routes R2 through `D_zσ₅`: `D_z(σ₅A)` has order `≥ ord σ₅`, so the leading tick of `Λ` comes from
+  the non-`σ₅` part of `P` (`g` and the leave-one-out factors `e^{(j)}_{N−2}`). Termwise, `D_zσ₅ = P₇D_zP₃ + P₃D_zP₇` with
+  `ord D_zP_m = ord P_m`, but `σ₅` sits far below the moments (named set: `20, 24, 28` against `66`).
+- `[T]` `ord Λ` is odd, so the Frobenius odd part leads: `ord Λ = 1 + ord Λ′` with `Λ′ = dΛ/dx = B_Λ²`, and **R2 ⟺ `ord(dΛ/dx) ≥ ord σ₅(b) − 2`**.
+- `[T]` For the twist `τ = x dσ₅/dx`, `ord τ − ord σ₅` is even, and `Λ + τ` is never deeper than both.
+- Asserted rows: named `(ord σ₅, ord Λ, ord D_zσ₅, ord τ, d) = (66, 83, 67, 66, 36)`, tie set `(58, 63, 59, 58, 12)`, `d = 4` set
+  `(50, 51, 51, 50, 4)`.
+- `[D]` *Next (scratch, to be banked):* expanding `P` in the mean, `P(w + b̄) = Σ_m b̄^{2m}H_{2m}(w)` (odd pieces vanish by `D₀P = 0`). The top
+  pieces are `e₃²`, `e₃e₅` and `σ₅` itself in the `e`-form `e₃X + e₅²` (`e₃ = P₃`). R2 then reduces to the Wronskian bound
+  `ord(e₅D_ζe₃ + e₃D_ζe₅) ≥ ord(e₃X + e₅²) − 1`: the same pair `(e₃, e₅)` as a Hankel on one side and a Wronskian on the other.
+  The prize is not proved.
+
 **The resonance route: the frequency-pulling series `[P]` / `[T]` / `[D]` / `[C]`** (harness `experiments/o026qo_lift_depth.py`, claim 17).
 *Dictionary.* `P(u) = Σ_{j≤8} h_j u^j` is the response function, `u₀ = w₀ − 1` the commensurate driving frequency, `r₁` the natural frequency,
 and `excess = v(u₀ − r₁) − 16` the small divisor. Nothing below uses Liouville, the product formula or norms.
