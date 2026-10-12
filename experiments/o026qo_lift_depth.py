@@ -881,7 +881,32 @@ Claims.
       (F5).  Both inputs of (F) therefore rest on one five-point statement: the higher Hasse derivatives of B_5 on the antipodal locus
       stay below the chord energy, Gauss(H_r) > lambda_K - (r - 2) n/2 (with H_1 vertex-supported), which the data support at every level
       tested and which no structural argument here reaches.
-Runtime: about 150 s at load about 5 (claims 47-59 about 40 s).  The prize is not proved.
+  (60) [P] / [T] / [C] The antipodal derivative of the five-point certificate in closed form: the first half of the five-point statement
+      at every level n >= 64.  Pair a (partner X_b), singles X_1, X_2, X_3.
+      [P] (a) Pair sums.  The Pell steps commute (each is N - eta with N^2 = 2), so prod_j (sqrt2 - eta_j) = P(sqrt2), P(z) = prod (z - eta_j),
+      and the pair enters only through sigma = eta_a + eta_b and sigma' = eta'_a + eta'_b:  P_pair(sqrt2) = (2 - eta_a^2) - sigma (sqrt2 - eta_a),
+      and on the imaginary side (2 - nu^2) - i sigma' (sqrt2 - nu) with nu = i eta'_a.  The q's are quadratic in P's coefficients, so
+      G_5 = q2 p1 + p2 q1 + 8 q1 p1 has degree <= 2 in sigma and in sigma' separately.  On the antipodal locus (sigma = sigma' = 0)
+          G_5 = (2 - eta_a^2)(2 - nu^2) [G_3 + (4 - eta_a^2 - nu^2) q1 p1](singles) = 0,
+      because G_3 = 0 and eta^2 + nu^2 = eta^2 - eta'^2 = (x + 1/x)^2 - (x - 1/x)^2 = 4: the -2 glue of 2cos 2theta = (2cos theta)^2 - 2.
+      [P] (b) Exact factorisation (computer algebra over Z; the harness re-checks it on six specialisations):
+          H_1 := dB_5/dX_b at X_b = -X_a = 2 prod_(i<j) (X_i + X_j) prod_s (X_s - X_a)(X_s + X_a) (X_a^4 + 1) Psi / (X_1^4 X_2^4 X_3^4 X_a^8),
+      with Psi a 50-term integer polynomial of degree <= 4 in each variable (table _PSI).  Mod 2, H_1/2 = R5 prod_(chords != pair) (claims
+      30a, 55), so ord_(x=1)(Psi mod 2) = 20 - 4 = 16 by ord R5 = 20 (claim 30b, which holds at a coincident pair).
+      [P] (c) On the circle v(T) = 2/n with n >= 64 every factor is supported at a single point: 2 at (0, 1); a chord x^d -+ 1 with
+      d = 2^v odd, 2^v <= n/4 (singles and a are never congruent mod n/2), at (2^v, 0), every lower point having height >= 1 and value
+      >= n/2; X_a^4 + 1 at (4, 0); Psi at (16, 0) because n/2 > 16.  Gauss valuations and supports add, so H_1 has Gauss n/2 + lambda_K,
+      lambda_K = 20 + E_ss + 2 E_as, at a single point of height 1.  That is the first half of claim 59's five-point statement, now at every
+      level n >= 64 (at n = 32 Psi's support can tie with a height-1 point).
+      [T] (d) The rest.  With c1 = 1 - 1/(X_a X_b), c2 = 1 + 1/(X_a X_b), sigma = eps c1, sigma' = eps c2, the finite exact expansion
+      B_5/eps = sum_(r=1..4) eps^(r-1) Rt_r, Rt_r = sum_(i+j=r) c1^i c2^j F_ij, on every one-pair seed at 64 (140 orbits x 32 words, scratch
+      pairmargins.py): eps Rt_1 carries the target with support (vertex) x (segment of x^(n/2) + 1), and r = 2, 3, 4 lie >= 8 above
+      (margins 8, 16, 24, 32, 40 on 1,024, 896, 1,792, 512, 256 words).  The single terms F_10 sigma and F_01 sigma' lie 32 below the target
+      and cancel (real side against imaginary side, the c2 - c1 = 2/(X_a X_b) glue); the higher Hasse coefficients do not factor into
+      chords (computer algebra), so their margins are not explained by (b)-type factorisations.
+      [C] The second half: the higher pair terms stay above n/2 + lambda_K at every level.  With it, (F5), and through claims 57-58 the
+      vertex-tie level of every e = 1 odd-attainment seed, would be proved given (M2-G).
+Runtime: about 160 s at load about 5 (claims 47-60 about 50 s).  The prize is not proved.
 """
 import itertools
 import random
@@ -3639,6 +3664,97 @@ def part59():
           f"decoupling >= max D*, +24 on ties, +48 for three pairs [{time.time() - t:.0f} s]")
 
 
+# (Xa, X1, X2, X3) exponents and coefficients of the cofactor Psi of claim 60 (exact factorisation of the antipodal derivative)
+_PSI = [(4, 4, 4, 4, 1), (4, 4, 3, 1, -1), (4, 4, 2, 2, -1), (4, 4, 1, 3, -1), (4, 3, 4, 1, -1), (4, 3, 3, 2, -1), (4, 3, 2, 3, -1),
+        (4, 3, 1, 4, -1), (4, 2, 4, 2, -1), (4, 2, 3, 3, -1), (4, 2, 2, 4, -1), (4, 2, 1, 1, 1), (4, 1, 4, 3, -1), (4, 1, 3, 4, -1),
+        (4, 1, 2, 1, 1), (4, 1, 1, 2, 1), (2, 4, 4, 2, -1), (2, 4, 3, 3, -1), (2, 4, 2, 4, -1), (2, 4, 1, 1, 1), (2, 3, 4, 3, -1),
+        (2, 3, 3, 4, -1), (2, 3, 3, 0, -1), (2, 3, 0, 3, -1), (2, 2, 4, 4, -1), (2, 2, 0, 0, 1), (2, 1, 4, 1, 1), (2, 1, 1, 4, 1),
+        (2, 1, 1, 0, 1), (2, 1, 0, 1, 1), (2, 0, 3, 3, -1), (2, 0, 2, 0, 1), (2, 0, 1, 1, 1), (2, 0, 0, 2, 1), (0, 3, 3, 2, -1),
+        (0, 3, 2, 3, -1), (0, 3, 1, 0, 1), (0, 3, 0, 1, 1), (0, 2, 3, 3, -1), (0, 2, 2, 0, 1), (0, 2, 1, 1, 1), (0, 2, 0, 2, 1),
+        (0, 1, 3, 0, 1), (0, 1, 2, 1, 1), (0, 1, 1, 2, 1), (0, 1, 0, 3, 1), (0, 0, 3, 1, 1), (0, 0, 2, 2, 1), (0, 0, 1, 3, 1),
+        (0, 0, 0, 0, -1)]
+
+
+def _pair_side(c0, c1, roots, Zr, one):
+    """q1, q2 as polynomials in the pair sum s: P(z) = (z^2 + c1(s) z + c0(s)) prod (z - r); P(sqrt2) = b + a sqrt2."""
+    def padd(A, B):
+        k = max(len(A), len(B))
+        return [(A[i] if i < len(A) else Zr) + (B[i] if i < len(B) else Zr) for i in range(k)]
+
+    def pmul(A, B):
+        out = [Zr] * (len(A) + len(B) - 1)
+        for i, x in enumerate(A):
+            for j, y in enumerate(B):
+                out[i + j] = out[i + j] + x * y
+        return out
+    P = [c0, c1, [one]]
+    for r in roots:
+        nP = [[Zr] for _ in range(len(P) + 1)]
+        for k, c in enumerate(P):
+            nP[k + 1] = padd(nP[k + 1], c)
+            nP[k] = padd(nP[k], [x * (Zr - r) for x in c])
+        P = nP
+    N = len(P) - 1
+    a, b = [Zr], [Zr]
+    for k, c in enumerate(P):
+        sc = _E(_LP([2 ** (k // 2)], 0), _LP([0], 0))
+        if k % 2:
+            a = padd(a, [x * sc for x in c])
+        else:
+            b = padd(b, [x * sc for x in c])
+    e = lambda k: [x * _E(_LP([(-1) ** k], 0), _LP([0], 0)) for x in P[N - k]]
+    return padd(pmul(e(1), a), b), padd(pmul(e(3), a), pmul(e(2), b))
+
+
+def _H1(ka, ks):
+    """d B5 / d X_b at X_b = -X_a for the pair (a, b) and singles ks, through the pair sums sigma, sigma' (degree <= 2 in each)."""
+    Z = _LP([0], 0)
+    mono = lambda k, s=1: _E(_LP([s], k), Z)
+    Zr, one, I = _E(Z, Z), mono(0), _E(Z, _LP([1], 0))
+    eta, etp = mono(ka) + mono(-ka), mono(ka) - mono(-ka)
+    q1, q2 = _pair_side([Zr - eta * eta, eta], [Zr, Zr - one], [mono(k) + mono(-k) for k in ks], Zr, one)
+    p1, p2 = _pair_side([etp * etp, Zr - etp], [Zr, Zr - I], [I * (mono(k) - mono(-k)) for k in ks], Zr, one)
+    F = lambda i, j: q2[i] * p1[j] + p2[j] * q1[i] + (q1[i] * p1[j]).scal(8)
+    assert not (np.asarray(F(0, 0).B.a) % _LP.MOD).any()          # the antipodal value vanishes (claim 37)
+    return ((mono(0) - mono(-2 * ka)) * F(1, 0) + (mono(0) + mono(-2 * ka)) * F(0, 1)).B
+
+
+def part60():
+    t = time.time()
+    for ka, ks in ((1, [9, 13, 21]), (5, [1, 13, 57]), (65, [9, 29, 17]), (17, [1, 9, 117]), (37, [5, 9, 13]), (101, [21, 45, 73])):
+        h1 = _H1(ka, ks)
+        X = lambda k: _LP([1], k)
+        rhs = _LP([2], 0)
+        for i, j in itertools.combinations(range(3), 2):
+            rhs = rhs * (X(ks[i]) + X(ks[j]))
+        for s in ks:
+            rhs = rhs * (X(s) - X(ka)) * (X(s) + X(ka))
+        rhs = rhs * (X(4 * ka) + X(0))
+        psi = _LP([0], 0)
+        for ea, e1, e2, e3, c in _PSI:
+            psi = psi + _LP([c], ea * ka + e1 * ks[0] + e2 * ks[1] + e3 * ks[2])
+        rhs = rhs * psi
+        lhs = h1 * X(4 * (ks[0] + ks[1] + ks[2]) + 8 * ka)
+        d = lhs - rhs
+        assert not (np.asarray(d.a) % _LP.MOD).any()                # exact factorisation (claim 60(a)) on this specialisation
+        # (b) Psi mod 2 has order 16 at x = 1, so Psi is supported at (16, 0) on every circle v(T) = 2/n with n/2 > 16
+        vpsi = taylor_v2(psi, 200)
+        assert min(j for j, v in enumerate(vpsi) if v == 0) == 16 and all(v is None or v >= 1 for v in vpsi[:16])
+    # (c) H_1 on the circle v(T) = 2/n: Gauss n/2 + lambda_K at a single point, for one-pair seeds at 64 and 128
+    for n, sets in ((64, [(1, 33, (5, 9, 13)), (5, 37, (1, 9, 25)), (9, 41, (13, 21, 1))]), (128, [(1, 65, (5, 9, 13)), (13, 77, (1, 25, 41))])):
+        m = n // 2
+        for a, a2, sing in sets:
+            for lift in itertools.product((0, 1), repeat=4):
+                ka = a + n * lift[0]
+                kss = [s + n * b for s, b in zip(sing, lift[1:])]
+                lamK = 20 + sum(2 ** v2(x - y) for x, y in itertools.combinations(kss, 2)) + 2 * sum(2 ** v2(s - ka) for s in kss)
+                h1 = _H1(ka, kss)
+                g, at = _gauss(_lp_vec(h1, -40 * n, 80 * n), m)
+                assert g == m + lamK and len(at) == 1 and at[0][1] == 1
+    print(f"(60) antipodal derivative of the five-point certificate = 2 prod chords prod (X_s^2 - X_a^2)(X_a^4 + 1) Psi / monomial, "
+          f"ord Psi = 16 mod 2; H_1 vertex-supported with Gauss n/2 + lambda_K at 64 and 128 [{time.time() - t:.0f} s]")
+
+
 if __name__ == "__main__":
     t0 = time.time()
     F7, F11 = part1_2_3()
@@ -3694,4 +3810,5 @@ if __name__ == "__main__":
     part57()
     part58()
     part59()
+    part60()
     print(f"all claims hold [{time.time() - t0:.0f} s].  The prize is not proved.")

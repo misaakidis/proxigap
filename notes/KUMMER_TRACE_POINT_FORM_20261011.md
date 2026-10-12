@@ -5103,6 +5103,24 @@ independent `ξ_k` and Box points `y_k = c(ξ_k + 1/ξ_k)`, `D_conj = Σ_k ξ_k^
   - `B₅` does not vanish on the diagonals over `Z`, so `Vand·R5` exists only mod 2.
   - The prize is not proved.
 
+**The five-point statement, first half: the antipodal derivative factors, and the −2 glue kills the antipodal value `[P]` / `[T]` / `[C]`** (harness `experiments/o026qo_lift_depth.py`, claim 60).
+- `[P]` (a) *The Pell steps commute, and the glue.*
+  - Each Pell step is `N − η` with `N² = 2`, so `Π_j(√2 − η_j) = P(√2)`, and a pair enters only through `σ = η_a + η_b` and `σ′ = η′_a + η′_b`.
+    Hence `G₅` has degree `≤ 2` in each of `σ` and `σ′`.
+  - On the antipodal locus, `G₅ = (2 − η_a²)(2 − ν²)·[G₃ + (4 − η_a² − ν²)q₁p₁]`. This vanishes because `G₃ = 0` and
+    **`η² + ν² = (x + 1/x)² − (x − 1/x)² = 4`**, the glue `2cos 2θ = (2cos θ)² − 2` written as a vanishing identity.
+- `[P]` (b) *Exact factorisation of the antipodal derivative* (computer algebra over `Z`; re-checked on six specialisations):
+  **`H₁ = 2·Π_{i<j}(X_i + X_j)·Π_s(X_s² − X_a²)·(X_a⁴ + 1)·Ψ/(monomial)`**.
+  - `Ψ` is a 50-term integer polynomial.
+  - Mod 2, `H₁/2 = R5·Π_{chords≠pair}` and `ord Ψ = 16`.
+- `[P]` (c) Every factor is supported at a single point of the circle `v(T) = 2/n` when `n ≥ 64`. So **`H₁` is vertex-supported with Gauss value
+  `n/2 + λ_K` at every level `n ≥ 64`**: the first half of claim 59's statement.
+- `[T]` *Second half.* On all 4,480 one-pair words at 64, the higher pair terms (`r = 2, 3, 4`) lie above the target, with margins 8–40. They do
+  not factor into chords, and individual terms sit 32 below the target and cancel real side against imaginary side, through the glue
+  `c₂ − c₁ = 2/(X_aX_b)`.
+- `[C]` The higher pair terms stay above `n/2 + λ_K` at every level. With it, (F₅) holds at every `n ≥ 64`, and given (M2-G), claims 57–58 give (F).
+  The prize is not proved.
+
 **What remains, in CORE2's terms.**
 - CORE2 (framework §§166, 178) needs `G ≠ 0` and a seed birth bound `B(n)` linear in `n`. The data give `B(64) = 184` and `B(128) ≥ 344`.
 - Skeleton half: `[P]` wherever the uniform law is proved (`≤ 2n − 36`). It transfers to the true skeleton below `3n/4` `[P]`, and above `3n/4` by
