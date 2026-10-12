@@ -613,8 +613,8 @@ Neither is proved here. (S-univ) involves only universal objects and is the natu
 # Addendum 4: the fold in Frobenius halves, and the square-wave law for seven points
 
 *Harnesses `experiments/o026qe_fold_halves.py` (about 2 min; sections 18–24), `experiments/o026qf_seven_point_law.py` (4 to 6 min;
-section 25), `experiments/o026qg_square_root_jets.py` (about 2 min; section 26) and `experiments/o026qh_nine_point_fold.py` (about 3 min;
-section 27). The model is that of addenda 2–3: `x = 1 + π` over `F₂[[π]]`, `T = x + 1/x`, all
+section 25), `experiments/o026qg_square_root_jets.py` (about 2 min; section 26), `experiments/o026qh_nine_point_fold.py` (about 3 min;
+section 27) and `experiments/o026qi_dilation_every_odd_n.py` (about 2 min; section 27.5e). The model is that of addenda 2–3: `x = 1 + π` over `F₂[[π]]`, `T = x + 1/x`, all
 orders are `T`-orders, `y(j) = Box_{1+4j}`, `S = s_{4321}(y)`, skeleton `= ord S − e_min`, `W` = the largest 2- or 4-sum order (§16). New notation:
 `C_m = Box_{2m+1}` (with `C_{−1−m} = C_m`), `D_m = x^m + x^{−m}`, `S_m = D_m/T` (the sine), `parent(j) = j/2` for even `j` and `(−1−j)/2` for odd `j`,
 `φ(m) = x^m/(1 + x^m)`, and `θ = x·d/dx`. The results come from three lines of attack run in parallel on a scratch workbench: the generic order
@@ -1774,7 +1774,7 @@ agent's "excess adds" (§27.5b) in its general form.
 their crossing patterns inside the code weight of their union. In the example `W_even = w(the sixteen even classes) = 30`, and
 `68 ≤ 44 + 30 − 1`. This is being tested.
 
-### 27.5e The dilation theorem: one fold doubles the skeleton `[P]` (five and seven points)
+### 27.5e The dilation theorem: one fold doubles the skeleton `[P]` (five and seven points; every odd `N` for facet sums)
 
 **Theorem 27.10.** Let `N ∈ {5, 7}`, let `J` be `N` distinct classes, and let `skeleton(J) = ord σ_{N−2}(J) − e_min(J)`, the facet sum of
 Lemma 27.7. Then
@@ -1815,7 +1815,8 @@ cannot cancel: this is the butterfly. What remains is a tail, and the tail is ma
 Numerically, `ord_t Δ` dilates on 600 sets with `N = 5, 7`, on 1,500 deep tries, and on 400 tie-prone sets. The harness re-checks the
 skeleton law directly from `σ_{N−2}`.
 
-**Theorem 27.11 (dilation of facet sums at every odd `N`, under one tangent condition) `[P]`.**
+**Theorem 27.11 (dilation of facet sums at every odd `N`, under one tangent condition) `[P]`.** (The condition is proved below, so the
+theorem is unconditional.)
 - *Setting.* Let `L` be the nodes whose jets lie below `mn = min(ord A, ord B)`.
 - *Condition (OC\*).* `L` is empty, or the 2-adic tree of `L`'s half-sums admits a choice of bases such that:
   - (i) the lowest tangent moment `2^k + ord M_child` is attained an odd number of times;
@@ -1852,7 +1853,7 @@ which has never been observed.
   survives locally.
 - **(OC\*) proved `[P]`** for low sets of at most three cherries and for the balanced four-cherry shape `((xx)(xx))`. This assumes the low
   nodes are cherries, no depth edge, and a non-degenerate root, all of which held in every sample.
-- **Global parity: the gain is a carry `[P]`, given the block gain law C1.**
+- **Global parity: the gain is a carry `[P]`** (with the block gain law C1 below, now proved).
   - *Picture.* Read the parities of the nested balls around a balanced node at bit `k`, from level `k − 1` downward. If the first even ball
     sits at level `e₀`, the gain is `2^k − 2^{e₀}`: a run of ones on digits `e₀, …, k − 1`, i.e. a carry chain.
   - *The tie climbs.* The tie of a balanced node passes through its odd balls and lands at the first even ball, where its parent in the tie
@@ -1865,13 +1866,47 @@ which has never been observed.
     the minimum.
   - *Consequence.* (OC\*) holds at every odd `N`, and with it Theorem 27.11: **`skeleton(2J) = 2·skeleton(J) + (skeleton(J) mod 2)` for
     facet sums at every odd `N`**.
-- **The remaining step.** The block gain law C1 says a balanced node whose children are blocks has gain `2^k − 2^{e₀}`, just like a pair.
-  - It is proved when each child has an odd-multiplicity minimal jet.
-  - In general there is an induction sketch: a crossing-unit lemma, the rotation law `C_{n+g} = C_nC_g + D_nD_g/T` for the units, and a
-    parity exclusion.
-  - `[T]` 2,914 of 2,914 balanced nodes. The full tree structure was checked on 1,714 sets, with tie sets of size 1 and 3; size 5 or more needs
-    `N ≥ 17`.
-
+- **The block gain law C1 `[P]`** (harness `experiments/o026qi_dilation_every_odd_n.py`, claims 1–3).
+  - *Statement.* Let `ξ` be a balanced node of the low trie at bit `k ≥ 1`, with child blocks `X₀, X₁` of common order `m < W₀`, where `W₀`
+    is the least option `2^k + ord σ(X_i)` of the trie. Then for any cherries `w_i ∈ X_i`,
+    `σ(X₁)/σ(X₀) ≡ unit(a_{w₁}/a_{w₀}) (mod T^{2^k})`, and the gain is `2^k − 2^{e₀(ξ)}` whenever that stays below `W₀`. A block behaves
+    like any one of its cherries, to `2^k` digits.
+  - *Picture.* To `2^k` digits a cherry only sees which balls around `ξ` are odd. Inside a block the cancellations below `ξ` either carry at
+    levels `> k`, which leaves the unit untouched to `2^k` digits, or carry at level exactly `k`, one on each side, and those two cancel each
+    other. A carry *through* `ξ` (level `< k`) would put an option below the minimum. So the block keeps the unit of its terminal cherry.
+  - *Lemma 1 (pair units).* For low cherries `u, v` whose lca has bit `k`,
+    `unit(a_v/a_u) ≡ 1 + c·P_k + Σ_{e ≤ k−2, n_e odd} ℓ_e (mod T^{2^k})`. Here `P_k = D_{2^{k−1}}C_{2^{k−1}}`,
+    `c ≡ 1 + |B^{(k−1)}|`, `n_e` is the number of points at level `e` from `z_v`, and `ℓ_e` has order `2^k − 2^e`.
+    - Every factor of `a_v/a_u` is `1 +` a correction of order `≥ 2^{k−1}`, so products of corrections drop out mod `T^{2^k}`.
+    - Each point of the ball and each point at level `k − 1` contributes the same cosine `P_k`, by the rotation law
+      `C_{n+g} = C_nC_g + D_nD_g/T` and `C_{2^j o} ≡ C_{2^j} (mod T^{2^j})`. So `P_k` appears `1 + |B^{(k−1)}|` times.
+    - The points at one level `e ≤ k − 2` all give the same `ℓ_e`.
+    - The lowest surviving term is at the first even ball, so `ord(unit − 1) = 2^k − 2^{e₀}`. **This is the carry chain.**
+  - *Lemma 2 (residues).* Mod `2^{k+1}`, the energies of the cherries in a ball agree up to `|H_{1−i}|·2^k` and a fill bit. The gain of a
+    node inside the ball reduces to `0`, `2^k` or `−2^{e₀}`. The last case forces `|B_ξ|` odd and `e₀(κ) = e₀(ξ)`.
+  - *Proof,* by induction on height among balanced nodes below `W₀`.
+    1. Descend from each `X_i` to a terminal cherry, going down the cheaper side at unbalanced nodes and into `S₀` at cancellations.
+    2. Two nested low carries on one descent would give an option `≤ m < W₀`, which is impossible.
+    3. By Lemma 2, a carry through `ξ` on both sides would force `|B_ξ|` even and odd at once. Carries at level exactly `k` come in matched
+       pairs, one on each side.
+    4. A filling cherry on one side forces a single cherry on the other.
+    5. Hanging blocks sit at least `2^k` above the descent.
+    6. The descent factors have unit `≡ 1` (carries above `k`) or matched units `≡ C_{2^k}` (the pair at level `k`, adjacent or not).
+    7. Dividing the two normal forms leaves `unit(a_{w₁}/a_{w₀})`, and Lemma 1 gives the gain. ∎
+  - The only use of `W₀` is as a lower bound on options and as a truncation. So C1 covers every balanced node used by the Z-tree theorem.
+    At the `2^k` scale a mixed merge (children at different bits) behaves like an equal one.
+  - `[T]` Each step is asserted node by node on the step checker's census: 26,530 pair units, 3,827 balanced nodes, 1,077 matched carry
+    pairs, and 40 mixed-level merges. The harness re-asserts Lemma 1, C1, the Z-tree, (OC\*) and the dilation law for `N = 5` to `21`. Its
+    named sets include the `W_even` family, the 4-cube and two 3-cubes at `N = 17`–`19`, which have tie sets of size 7.
+- **Theorem 27.11, unconditional `[P]`.** For every odd `N` and every `N` distinct classes,
+  **`ord_t Δ(2J) = 2·ord_t Δ(J) + (ord_t Δ(J) mod 2)`**, that is, `skeleton(2J) = 2·skeleton(J) + (skeleton(J) mod 2)` for the facet
+  sum `σ_{N−2}`.
+  - *Reading.* One fold doubles the facet root's skeleton digit by digit and adds the sine bit. The ties that could break the doubling form
+    a carry tree of odd size, so they never cancel completely.
+  - *Not covered.* This is the depth half of the fold induction for **facet** sums. It does not give the uniform law for `σ₅` at `N ≥ 9`
+    (§27.5f) or the eight-facet conditions (§27.6).
+  - *Unexercised case.* Mixed adjacency inside a matched pair is covered by the proof but was never observed (0 of 1,077). Tie sets of size
+    5 were not produced.
 
 **Nine points `[P]`, under checkable conditions.**
 - Take a cherry `u₀ = {p₀, z₀}`. The near-square form writes `h = Δ(J)Δ(J∖u₀) + Δ(K)² + δ₀Δ(J)Δ(K)`, with `K = J∖z₀`.
@@ -2067,9 +2102,10 @@ pattern. What it still needs:
    - The general tie lemma (Lemma 27.2) should replace the three tie shapes.
    - Measured on 257 of 257 nine-point facets; in 17 of them the even half decides.
 2. **Near-square ties.** Show that some admissible pair always separates (`P₁ ≠ P₂`). One sample set has `P₁ = P₂` for all 36 pairs.
-3. **The fold induction (depth).** It is proved for facet sums at five and seven points (Theorem 27.10). At every odd `N` (Theorem 27.11)
-   it is proved up to a full write-up of the block gain law C1: the tie set is a full binary tree, its gains are carries, and its size is odd.
-   The eight-point facet bounds of the nine-point step are still needed.
+3. **The fold induction (depth).** It is proved for facet sums at five and seven points (Theorem 27.10) and at every odd `N`
+   (Theorem 27.11, `[P]` with the block gain law C1): the tie set is a full binary tree, its gains are carries, and its size is odd.
+   The eight-point facet bounds of the nine-point step are still needed. The dilation law for `σ₅` itself (not a facet sum) at `N ≥ 9`
+   is not covered.
 4. **The code level for `N ≥ 11`.** A multi-digit (tensor) version of Theorem 27.9; and the cross-ratio bound of the Klein law.
 
 **Status.** New `[P]`:
@@ -2086,7 +2122,9 @@ pattern. What it still needs:
 - the characteristic-2 circle `x^{−m} = C_m + θD_m`, the node form, the mean value and variation lemmas, and the pair-tie theorem (§27.5c);
 - the Klein cross-ratio bound and the tensor-tie law (§27.5d);
 - tied subsets of a cube: the tie value is a weighted code weight (Theorem 27.13);
-- **the dilation theorem for five and seven points (Theorem 27.10)**: one fold doubles the skeleton, plus one when the sine half decides.
+- **the dilation theorem for five and seven points (Theorem 27.10)**: one fold doubles the skeleton, plus one when the sine half decides;
+- **the block gain law C1 and the dilation theorem for facet sums at every odd `N` (Theorem 27.11)**: a balanced block keeps the unit of
+  any one of its cherries to `2^k` digits, the gain is the carry `2^k − 2^{e₀}`, and the tie set is a full binary tree of odd size.
 
 New `[X]`: the cherry-floor law with `W − 1` fails at seventeen points (§27.5d), and seventeen is the first size where it fails `[T]`.
 New `[C]`: the uniform law `ord σ₅ ≤ ẽ + W_even − 1` (§27.5f), with `W_even` given by a tree recursion `[P]`. Read as a skeleton bound it
@@ -2117,4 +2155,6 @@ The nine-point upper half, uniformity in `N`, lemma (U) and the carries are open
 - *Open:*
   - the upper half of the cherry floor for `N ≥ 9` (§27.6 lists the remaining steps);
   - lemma (U) and the carries.
+- *New `[P]` (§27.5e):* the block gain law C1, and the dilation theorem for facet sums at every odd `N` (Theorem 27.11, harness
+  `experiments/o026qi_dilation_every_odd_n.py`).
 - **The prize is not proved.**
