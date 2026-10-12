@@ -864,7 +864,63 @@ Claims added for (C_lin) (Kummer note section 27.9, continued).
           remains for g_1 is only that depth bound for s^4 eta and Q5 in o026qn claim 52; in closed form it is mult Mtau >= mult M3 + 2.
           Checked on 150 sets: g_1 = 1 (14), 2 (125), 4 (6), 5 (5), and ord tau_3 >= the spine minimum on all.  Left for claim 123:
           g_2 (sigma_5 against tau_3, (161)) and the tau-side increments beyond m = 3; o026qr claim 12 remains [C].  The prize is not proved.
-Runtime: about 2.7 minutes (162 s measured).  The prize is not proved.
+ (163) [P] The power-sum single-cluster law.  For an even cluster E (top chord delta) and any reference c in E,
+              ord P_m(E - c) >= ord P1(E) + (m - 1) delta / 2   for every m >= 1.
+          Proof by induction down E's tree (base |E| = 2: P_m = c^m, ord m delta).  Changing the reference adds sum_(i<m) C(m, i)
+          P_(m-i) (c - c')^i (the i = m term carries |E| = 0), which obeys the bound by induction on m.  At an even|even node with references
+          a0, b0 (c = a0 + b0 of order delta), P_m(E - a0) = P_m(E' - a0) + sum_(i<m) C(m, i) P_(m-i)(E'' - b0) c^i.  The halves' chords are
+          >= 2 delta, so every term is >= min(ord P1', ord P1'') + (m - 1) delta, and claim 135 (cancellation 0 or delta) gives
+          min(ord P1', ord P1'') >= ord P1(E) - delta, hence >= ord P1(E) + (m - 2) delta >= ord P1(E) + (m - 1) delta / 2 for m >= 3
+          (m = 2 is P1^2).  At an odd|odd node ord P1(E) = delta (claim 130) and every term is >= m delta.  Checked for m <= 9, two
+          references each, on 200 clusters of 2 to 8 points.
+ (164) [P] Centred power sums down the odd spine.  Let F_k be the k-th power sum of the centred points (F3 = sigma_3, F5 = tau_3).  At the
+          top node (K0 odd, K1 even, s = sum_(K1) Box, x = K1 - c1, eta' = c1 + centre(K) of order exactly d) F_k(K) = F_k(K0) + S_k, with
+              S_k = sum_(i>=1) C(k, i) F_(k-i)(K0) s^i + sum_(i<k) C(k, i) P_(k-i)(x) eta'^i.
+          The first sum is >= ord s + 2(k - 1) d, since centred points of K0 are even sums of order >= 2d.  In the second sum, the
+          i = k - 1 term s eta'^(k-1) has order exactly ord s + (k - 1) d, and by (163) every other term is >= that.  So
+          ord S_k >= ord s + (k - 1) d for every odd k.  For k = 5 the order is exact: Mtau(K) + Mtau(K0) = x^2 U + V with
+          U = g1(x^5) + g0^4 g1 + g0 g1^4 + g1^5 and V = g1hat(x^3) + g0 g1hat^4 + g1 g0hat^4 + g1 g1hat^4.  In t = x^d at r = 0:
+            - mult_t U = 2 beta + 4 exactly: the odd part s^2 B(s^5) + A^4 B is z^(beta+2)(1 + O(z)), and s^2 A B^4 has order 4 beta;
+            - mult_t (U + V) >= 2 beta + 8: its odd part is led by s^2 B(s^5) + s^-2 Bhat(s^3) = z^beta b [(1 + z)^2 (1 + z^3 + z^4)^beta
+              + (1 + z)^-2 ((1 + z^3)(1 + z)^-4)^beta] = O(z^(beta+4)), the b-series at z + z^4 + z^5 + ... agreeing to z^5, and the rest
+              is deeper.
+          Since x^2 U + V = (U + V) + eps^2 U, mult_x = d (2 beta + 4) + 2 and ord S_5 = ord s + 4d exactly.  The shift identity
+          x^(3r) (x^2 U(r) + V(r)) = (U + V) + (x^(8r+2) + 1) U, with x^(8r+2) + 1 = eps^2 times a unit, carries this to every r.
+          [T] S_7 is d(6 or 7), S_9 is 8d and S_11 is d(10 or 11) above ord s (150 splits: 133 and 17).  Checked: the bound for
+          k = 5..11, the closed form and its exact order on 150 splits, the t-count on 95, the shift on 55.
+ (165) [P] g_1 >= 1 (task 1).  Telescoping (164) down the odd spine, tau_3 = F5 = sum_nu S_5(nu), so
+          ord tau_3 >= min_nu (ord s_nu + 4 d_nu); this uses only the lower bound of (164), not o026qn claim 52.  By (160),
+          ord sigma_3 = min_nu ord S_1(nu) <= min_nu (ord s_nu + 4 d_nu) - 1.  So ord g_1 = ord tau_3 - ord sigma_3 >= 1; equivalently,
+          mult Mtau >= mult M3 + 2 for every odd class set.  The chain proposed with o026qn claim 54 checks out: the carry law only makes
+          tau_3 deeper than its least spine lead, and (164) gives the s^4 eta and Q5 parts' depth directly.  On the twins' counterexample
+          J = (1, 65, 4, 20, 36, 52, 0, 32, 8) the leads are 68, 64, 64, ord tau_3 = mult Mtau - 2 = 69 and ord sigma_3 = 48, so g_1 = 21.
+          Checked on that set and 300 more.
+ (166) [P given o026qn claim 54d] g_2 >= 1 (task 2).  By claim 123, ord g_2 = ord sigma_5 - ord sigma_3 - ord tau_3, and on centred
+          points (158) sigma_5 = F5^2 + F3 F7.  So g_2 >= 1 follows from g_1 >= 1 and ord F7 > ord F5.  No sigma_5 inner-sum count is
+          needed: the Hankel form reduces g_2 to that chain step.  Induction on the odd spine:
+              H'(K):  ord F7(K) >= ord F5(K) + delta_K.
+          S_5 is exact at ell = ord s + 4d and S_7 >= ell + 2d (164); H'(K0) gives F7(K0) >= F5(K0) + 2d.
+            - If ord F5(K0) != ell, F5(K) = min(F5(K0), ell) and F7(K) >= that + 2d.
+            - If they tie, the carry law (54d) puts F5(K) at ell + d, the chord of the new, shallower node, and F7(K) >= ell + 2d.
+          The base is |K0| = 1.  Only "the carry is at most d" is used.  Checked: H' at every spine node of 301 sets, including J, where
+          it is tight (F5 = 69, F7 = 70 at d = 1; 68 and 72 at d = 4); 18 ties all carried by exactly d (d = 1, 2, 4); sigma_5 =
+          F5^2 + F3 F7 by brute force for N <= 9; g_2 >= 1 everywhere.
+ (167) [T] and [D] General g_k (task 3).  With r = (F3, F5, F7, F9 + F3^3, ...) (o026qn claim 53), sigma_(2k+1) = det[r_(1+i+j)] and
+          tau_(2k+1) = det[r_(2+i+j)].
+            - For k <= 2: ord g_1 = ord r2 - ord r1, and ord g_2 >= min(ord r2 - ord r1, ord r3 - ord r2), so g_1, g_2 >= 1 follow from
+              the chain ord r1 < ord r2 < ord r3.
+            - From g_3 on (tau_5 = r2 r4 + r3^2, sigma_5 = r1 r3 + r2^2), products of different r's can tie, so the chain does not
+              decide g_k.  [T] g_3 >= 1 on 301 sets, and ord r4 > ord F7 on all of them.
+          The spine induction carries over as follows:
+            - The lower bound ord F_k >= min_nu (ord s_nu + (k - 1) d_nu) holds for every k (164).
+            - The step F_(k+2) >= F_k + delta_K needs ord S_k <= ord s + kd and a carry of at most d for F_k.  The first is [T] for
+              k <= 11, and exact for k = 1 mod 4.
+          What remains for g_k:
+            - the t-count for S_k (k >= 7);
+            - the carry law for F_k (k >= 7);
+            - the Hankel ties from g_3 on.
+          o026qr claim 12 remains [C].  The prize is not proved.
+Runtime: about 2.8 minutes (165 s measured).  The prize is not proved.
 """
 import collections
 import itertools
@@ -4136,6 +4192,162 @@ def fold_engine_claims(t0):
           f"spine node (excess 0 / 2d - 1: {dict(nodes)}); g_1 {dict(sorted(g1tab.items()))}; m = 5 critical {dict(m5)} [{time.time() - t0:.0f} s]")
 
 
+# ---- claims (163)-(167): centred power sums down the odd spine; g_1 >= 1 and g_2 >= 1 ----
+def power_chain_claims(t0):
+    rnd = random.Random(163)
+    SH = 3000
+
+    def mono(e):
+        return 1 << (e + SH)
+
+    def lm(a, b):
+        r = 0
+        while a:
+            lo = a & -a
+            r ^= b << (lo.bit_length() - 1)
+            a ^= lo
+        return r >> SH
+
+    def gp(J, k=1, q=1):
+        s = 0
+        for j in J:
+            s ^= mono(k * (j // q))
+        return s
+
+    one = mono(0)
+    mult = poly_mult_at_one
+
+    def halves(J):
+        bit = 0
+        while len({(j >> bit) & 1 for j in J}) == 1:
+            bit += 1
+        return 1 << bit, [j for j in J if not (j >> bit) & 1], [j for j in J if (j >> bit) & 1]
+
+    def odd_even(J):
+        d, A, B = halves(J)
+        return (d, A, B) if len(A) % 2 else (d, B, A)
+
+    def esum(J):
+        s = 0
+        for j in J:
+            s ^= ubox(1 + 4 * j)
+        return s
+
+    def cpow(J, k):                                   # F_k: k-th power sum of the centred Box points
+        y = [ubox(1 + 4 * j) for j in J]
+        c = 0
+        for v in y:
+            c ^= v
+        s = 0
+        for v in y:
+            s ^= upow(v ^ c, k)
+        return s
+
+    def sigma5_direct(ys):
+        t = 0
+        for B in itertools.combinations(ys, 5):
+            t ^= uV(list(B))
+        return t
+
+    def Mtau(J):
+        g, gh = gp(J), gp(J, -1)
+        g2, gh2 = lm(g, g), lm(gh, gh)
+        return lm(mono(2), gp(J, 5) ^ lm(lm(g2, g2), g)) ^ gp(J, -3) ^ lm(g, lm(gh2, gh2))
+
+    def UV(K0, K1, q=1):                              # the tau inner sum: Mtau(K) + Mtau(K0) = x^2 U + V
+        g0, g1 = gp(K0, 1, q), gp(K1, 1, q)
+        h0, h1 = gp(K0, -1, q), gp(K1, -1, q)
+        g04, h14, h04 = lm(lm(g0, g0), lm(g0, g0)), lm(lm(h1, h1), lm(h1, h1)), lm(lm(h0, h0), lm(h0, h0))
+        g14 = lm(lm(g1, g1), lm(g1, g1))
+        U = gp(K1, 5, q) ^ lm(g04, g1) ^ lm(g0, g14) ^ lm(g14, g1)
+        V = gp(K1, -3, q) ^ lm(g0, h14) ^ lm(g1, h04) ^ lm(g1, h14)
+        return U, V
+
+    # (163) [P] the power-sum single-cluster law: ord P_m(E - c) >= ord P1(E) + (m - 1) delta / 2 for an even cluster E, c in E
+    law = 0
+    for _ in range(200):
+        E = rnd.sample(range(rnd.choice([16, 32, 64])), rnd.choice([2, 4, 6, 8]))
+        dl = halves(E)[0]
+        p1 = uord(esum(E))
+        for c in rnd.sample(E, 2):
+            yc = ubox(1 + 4 * c)
+            for m in range(1, 10):
+                pm = 0
+                for j in E:
+                    pm ^= upow(ubox(1 + 4 * j) ^ yc, m)
+                assert pm == 0 or 2 * uord(pm) >= 2 * p1 + (m - 1) * dl
+        law += 1
+    # (164) [P] S_k = F_k(K) + F_k(K0) >= ord s + (k - 1) d for odd k; S_5 = ord s + 4d exactly (closed form, t-count, shift)
+    sk = collections.Counter()
+    tcount = shift = 0
+    for _ in range(150):
+        d0 = 1 << rnd.choice([0, 1, 2])
+        r0 = rnd.randrange(d0)
+        J = [r0 + d0 * m for m in rnd.sample(range(rnd.choice([16, 32])), rnd.choice([3, 5, 7, 9, 11]))]
+        d, K0, K1 = odd_even(J)
+        r = J[0] % d
+        o = uord(esum(K1))
+        rel = []
+        for k in (5, 7, 9, 11):
+            S = cpow(J, k) ^ (cpow(K0, k) if len(K0) > 1 else 0)
+            assert uord(S) >= o + (k - 1) * d
+            rel.append((uord(S) - o) // d)
+        assert rel[0] == 4 and rel[1] in (6, 7) and rel[2] == 8 and rel[3] in (10, 11)
+        sk[tuple(rel)] += 1
+        U, V = UV(K0, K1)
+        MS = Mtau(J) ^ Mtau(K0)
+        assert MS == lm(mono(2), U) ^ V and mult(MS) - 2 == o + 4 * d
+        beta = mult(gp(K1)) // (2 * d)
+        if r == 0:
+            Ut, Vt = UV(K0, K1, d)
+            assert mult(Ut) == 2 * beta + 4 and mult(Ut ^ Vt) >= 2 * beta + 8
+            tcount += 1
+        else:
+            U0, V0 = UV([j - r for j in K0], [j - r for j in K1])
+            assert lm(mono(3 * r), MS) == (U0 ^ V0) ^ lm(mono(8 * r + 2) ^ one, U0)
+            shift += 1
+    # (165) [P] g_1 >= 1: ord tau_3 >= min_nu (ord s_nu + 4 d_nu) > ord sigma_3; (166) [P given o026qn 54d] F7 > F5, so g_2 >= 1
+    sets = [[1, 65, 4, 20, 36, 52, 0, 32, 8]] + [rnd.sample(range(rnd.choice([32, 64, 128])), rnd.choice([5, 7, 9, 11, 13])) for _ in range(300)]
+    g1g2 = collections.Counter()
+    ties = collections.Counter()
+    for J in sets:
+        K = J
+        lead = None
+        while len(K) >= 3:
+            d, K0, K1 = odd_even(K)
+            ell = uord(esum(K1)) + 4 * d
+            lead = ell if lead is None else min(lead, ell)
+            f5, f7 = uord(cpow(K, 5)), uord(cpow(K, 7))
+            f50 = uord(cpow(K0, 5)) if len(K0) > 1 else None
+            assert f7 - f5 >= d                                              # H'(K): F7 >= F5 + delta_K
+            if f50 == ell:
+                assert f5 - ell == d                                         # the carry: a tie moves by the shallower chord
+                ties[d] += 1
+            else:
+                assert f5 == (ell if f50 is None else min(ell, f50))
+            K = K0
+        s3, t3 = uord(cpow(J, 3)), uord(cpow(J, 5))
+        assert t3 == mult(Mtau(J)) - 2 and t3 >= lead and s3 <= lead - 1
+        f3, f5, f7 = cpow(J, 3), cpow(J, 5), cpow(J, 7)
+        s5 = umul(f5, f5) ^ umul(f3, f7)
+        ys = [ubox(1 + 4 * j) for j in J]
+        if len(J) <= 9:
+            assert s5 == sigma5_direct(ys)
+        assert uord(f7) > uord(f5) > uord(f3)
+        g2 = uord(s5) - s3 - t3
+        assert g2 >= 1
+        # (167) [T] the next Hankel step: tau_5 = F5 r4 + F7^2, r4 = F9 + F3^3, sigma_5 = F5^2 + F3 F7; g_3 = ord tau_5 + ord sigma_3 - ord sigma_5 - ord tau_3
+        r4 = cpow(J, 9) ^ upow(f3, 3)
+        t5 = umul(f5, r4) ^ umul(f7, f7)
+        g3 = uord(t5) + s3 - uord(s5) - t3 if t5 else None
+        assert g3 is None or g3 >= 1
+        g1g2[(min(t3 - s3, 3), min(g2, 3), None if g3 is None else min(g3, 3), uord(r4) > uord(f7))] += 1
+    assert sum(ties.values()) >= 8
+    print(f"(163)-(167) power-sum single-cluster law ({law} clusters); spine inner sums S_5..S_11 / d above ord s {dict(sorted(sk.items()))}, tau inner sum "
+          f"t-count ({tcount}) and shift ({shift}); ties carried by d {dict(sorted(ties.items()))}; (g1, g2, g3, r4 > F7) capped at 3 "
+          f"{dict(sorted(g1g2.items(), key=str))} [{time.time() - t0:.0f} s]")
+
+
 if __name__ == "__main__":
     t0 = time.time()
 
@@ -4257,4 +4469,5 @@ if __name__ == "__main__":
     zfold_claims(t0)
     zchord_claims(t0)
     fold_engine_claims(t0)
+    power_chain_claims(t0)
     print("all claims pass.  The prize is not proved.")

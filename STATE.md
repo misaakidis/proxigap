@@ -27,6 +27,8 @@
     For centred Box points, the S-fraction of `ρ = f_odd/(z f_even)` has `u`-integral coefficients. No failure in about 16,800 sets.
     The reduction is `[P]` (o026qp 105–121: Hankel/committee dictionary, Hensel weight series, Newton recurrence, closed generating function).
     At `N = 7` there is also a direct tree route (o026qn 46), down to one separation lemma.
+    *Update (o026qp 158–167, o026qn 54):* the first two Stieltjes coefficients are proved `u`-integral: `g₁ ≥ 1` `[P]` and `g₂ ≥ 1` `[P]`
+    (via o026qn 54d's carry law); `σ₃`'s top-split law is `[P]` at every node. Open: `g₃` onward (Hankel ties), `S_k` and the carry law for `k ≥ 7`.
   - **R1, the lift kinks, at every `e = 1` odd-attainment vertex tie,** rests on one five-point statement (o026qo claim 59). On the antipodal
     locus, `B₅`'s first Hasse derivative sits at its height-1 vertex, and higher ones pay a full turn each. Proved at late fold-time; no
     exception at levels 32, 64 and 128.

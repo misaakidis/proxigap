@@ -4735,6 +4735,35 @@ claim 27).
   (200 sets in scratch, 20 in the harness).
 - *Open.* A Hurwitz-type description of `H^{(1)}` (`τ`). The prize is not proved.
 
+**The first two Stieltjes coefficients are `u`-integral: `g₁ ≥ 1` and `g₂ ≥ 1` `[P]` / `[T]` / `[D]`** (harness `experiments/o026qp_no_carry.py`, claims 163–167).
+- *Mechanism.* Write `F_k` for the power sums of the centred points (`F₃ = σ₃`, `F₅ = τ₃`). Down the odd spine they telescope,
+  `F_k(K) = F_k(K₀) + S_k`. Two lower bounds give `g₁`, and an induction gives `g₂`.
+- `[P]` (163) *Power-sum single-cluster law.* For an even cluster `E` with top chord `δ` and any reference `c ∈ E`:
+  `ord P_m(E − c) ≥ ord P₁(E) + (m − 1)δ/2`. Induction down the tree with claim 135 (0 or exactly `δ`). Checked for `m ≤ 9` on 200 clusters.
+- `[P]` (164) *The spine inner sums.* `S_k = Σ_{i≥1}C(k,i)F_{k−i}(K₀)s^i + Σ_{i<k}C(k,i)P_{k−i}(x)η′^i`, so **`ord S_k ≥ ord s + (k − 1)d`** for
+  every odd `k`, with `s·η′^{k−1}` exactly there.
+  - **`S₅` is exact at `ord s + 4d`.** In closed form `M_τ(K) + M_τ(K₀) = x²U + V`, and the `t`-count gives `mult_t U = 2β + 4` exactly and
+    `mult_t(U + V) ≥ 2β + 8`, because `(1+z)²(1+z³+z⁴)^β + (1+z)^{−2}((1+z³)(1+z)^{−4})^β = O(z⁴)`. Shift identity
+    `x^{3r}(x²U(r) + V(r)) = (U + V) + (x^{8r+2} + 1)U` carries this to every `r`.
+  - `[T]` `S₇` is `6d` or `7d` above `ord s`, `S₉` is `8d`, `S₁₁` is `10d` or `11d`.
+- `[P]` (165) **`g₁ ≥ 1`.** By (164), `ord τ₃ ≥ min_ν(ord s_ν + 4d_ν)`; by claim 160, `ord σ₃ = min_ν ord S₁(ν) ≤` that minimum `− 1`.
+  Equivalently `mult M_τ ≥ mult M₃ + 2` for every odd class set. It uses neither o026qn's false (52b) line nor the carry law 54d. On twins'
+  counterexample `J = (1, 65, 4, 20, 36, 52, 0, 32, 8)`: `ord τ₃ = mult M_τ − 2 = 69`, `ord σ₃ = 48`, `g₁ = 21`.
+- `[P]` given o026qn claim 54d (166) **`g₂ ≥ 1`.** `ord g₂ = ord σ₅ − ord σ₃ − ord τ₃`, and on centred points `σ₅ = F₅² + F₃F₇`. So `g₂ ≥ 1`
+  follows from `g₁ ≥ 1` and `ord F₇ > ord F₅`; no `M₅` count is needed.
+  - Spine induction for `H′(K)`: `ord F₇(K) ≥ ord F₅(K) + δ_K`, using `S₅` exact at `ℓ`, `S₇ ≥ ℓ + 2d`, and `H′(K₀)`. With no tie, `F₅(K)` is
+    the minimum and `F₇(K)` is at least `2d` above. At a tie, the carry law (only its "carry `≤ d`" part) puts `F₅(K)` at `ℓ + d` and
+    `F₇(K) ≥ ℓ + 2d`.
+  - `[T]` Every spine node of 301 sets, including `J` (tight there: `F₅ = 69`, `F₇ = 70` at `d = 1`; 68 and 72 at `d = 4`). All 18 ties carried by
+    exactly `d`. `σ₅ = F₅² + F₃F₇` agrees with brute force for `N ≤ 9`.
+- `[T]` / `[D]` (167) *General `g_k`.* With `r = (F₃, F₅, F₇, F₉ + F₃³, …)`, `σ_{2k+1} = det[r_{1+i+j}]` and `τ_{2k+1} = det[r_{2+i+j}]`. For `k ≤ 2`,
+  `g₁, g₂ ≥ 1` follow from the chain `ord r₁ < ord r₂ < ord r₃`. From `g₃` on, products of different `r`'s can tie, so the chain alone does
+  not decide. `[T]` `g₃ ≥ 1` and `ord r₄ > ord F₇` on 301 sets.
+  - The lower bound for every `F_k` holds for all `k` by (164). The step `F_{k+2} ≥ F_k + δ_K` needs `ord S_k ≤ ord s + kd` (`[T]` for `k ≤ 11`)
+    and a carry `≤ d` for `F_k`.
+  - *Open.* The `t`-count for `S_k` (`k ≥ 7`), the carry law for `F_k` (`k ≥ 7`), and the Hankel ties from `g₃` on. o026qr claim 12 remains `[C]`
+    beyond `g₂`. The prize is not proved.
+
 **The resonance route: the frequency-pulling series `[P]` / `[T]` / `[D]` / `[C]`** (harness `experiments/o026qo_lift_depth.py`, claim 17).
 *Dictionary.* `P(u) = Σ_{j≤8} h_j u^j` is the response function, `u₀ = w₀ − 1` the commensurate driving frequency, `r₁` the natural frequency,
 and `excess = v(u₀ − r₁) − 16` the small divisor. Nothing below uses Liouville, the product formula or norms.
