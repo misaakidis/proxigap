@@ -232,6 +232,31 @@ Claims.
       conditions themselves as theorems (they are read from the d_j), the deeper orientation in regime (B) (V_max lives there: every deep lift
       of both named sets is a regime-(B) orientation of the octagon pairs), and configurations without a quarter-turn pair (the octave rule,
       section 166).
+  (24) The excess freeze is Weierstrass preparation of one fixed polynomial (framework section 22's Iwasawa picture, made explicit).
+      [P] G = i B_J(x) with B_J in Z[x, 1/x] fixed by the integer exponents J: in section 60's series the forms F_j (j odd) and K_m (m even,
+      degree m + 3) are all of odd degree, so the imaginary-alphabet Pell coordinates are i times integer polynomials, and G = q2 p1 + p2 q1
+      + 2(N - 1) q1 p1 is i times one.  [T] built formally in Z[x, 1/x][I]/(I^2 + 1) (mod 2^20): the real part vanishes on every case.
+      Hence v(G at level n) = v(B_J(zeta_2n)) for one polynomial, and with B_J(1 + pi) = sum c_j pi^j, Newton N_n(j) = n v2(c_j) + j and
+      Theorem A of o026qp: v = min_j N_n(j) whenever the minimiser is unique.  E_min is fixed in ticks for fixed J (differences < 2n).
+      [T] Content and invariants: v2 of the content of B_J is 1 and mu = min v2(c_j) = 1 on every case (seven-point lifts, the eleven- and
+      nine-point sets): no odd Taylor coefficient.  With lambda = least j with v2(c_j) = 1:
+            frozen excess = lambda - 4N - E_min   (mu = 1, so no n-dependence),
+      and the excess is frozen at level n iff (s - 1) n > lambda - j_s for every s >= 2, j_s the least j with v2(c_j) = s.
+      Integer lifts k -> k + 64 bit (not reduced mod 128).  Data (relative to 4N + E_min): seven points lift 0: lambda 80, j_2 = 16, j_3 = 0, j_4 = -48, j_5 = -64, so the binding condition is
+      n > 80 - 16 = 64: at n = 64 the v2 = 2 term at 16 ties the lambda term (N = n + 80 + ...) and the true level-64 value (112) is their
+      cancellation; frozen 80 from n = 128 on.  Eleven points: lambda 80, j_2 = 16: the same tie at 64 (true value 184), frozen 80 from 128.
+      Nine points: lambda 72, j_2 = 48: frozen already at 64.  Seven-point lifts (k + 64 bit): frozen values 48, 96, 104, 128, 136, 80 with
+      level-64 values 48, 80, 80, 80, 80, 96/104/112 (the coordinator's table); the level-64 minimiser on every non-generic lift is the
+      v2 = 2 term at j_2 = 16, worth n + 16 + (n - ...) = excess 80 at 64 and 144 at 128.
+      [P] Consequence: if B_J / 2 is not 0 mod 2 (a characteristic-2 statement: lambda < infinity), then G != 0 at every level
+      n > n*(J) = max_(s>=2) (lambda - j_s)/(s - 1), with excess exactly lambda - 4N - E_min there.  So for each integer exponent chain
+      CORE2 reduces to (i) the characteristic-2 model B_J / 2 mod 2 being nonzero, with order lambda, and (ii) the finitely many levels below n*.
+      [C] "Freeze by the second level" (n* < 2 n0) needs lambda - j_2 < 2 n0, i.e. a bound on the frozen excess in terms of j_2: the
+      floor and Proposition B give j_2 >= floor - O(n0), which only proves it for frozen excess < n0; not proved.
+      [D] Relation to (O) of section 166: a level-2n configuration with exponents J folds (x -> x^2) to the level-n configuration with the
+      same exponents mod 2n, so the integer chain is one preimage chain of the fold.  Above n* the freeze is the octave rule with equality
+      along it (no seed is met), and it gives (O)'s nonvanishing direction ("a nonzero fold has a nonzero preimage") along that chain once
+      lambda is finite; below n* (the seeds' birth levels) the fold can raise the excess (80 -> 112), the exception (O) allows.
 Runtime: about 70 s (at load about 1).  The prize is not proved.
 """
 import itertools
@@ -1118,6 +1143,139 @@ def part23():
     print(f"(23) trichotomy on 10 seeds {regimes}; eleven-point octagon quad flip = G_(N-4) + 2(n/2 + 8) [{time.time() - t:.0f} s]")
 
 
+class _LP:
+    MOD = 1 << 20
+
+    def __init__(self, arr, off):
+        self.a = np.asarray(arr, dtype=np.int64) % self.MOD
+        self.off = off
+
+    def __add__(s, o):
+        lo = min(s.off, o.off)
+        hi = max(s.off + len(s.a), o.off + len(o.a))
+        r = np.zeros(hi - lo, dtype=np.int64)
+        r[s.off - lo:s.off - lo + len(s.a)] += s.a
+        r[o.off - lo:o.off - lo + len(o.a)] += o.a
+        return _LP(r, lo)
+
+    def __sub__(s, o):
+        return s + _LP(-o.a, o.off)
+
+    def scal(s, c):
+        return _LP(s.a * (c % s.MOD), s.off)
+
+    def __mul__(s, o):
+        return _LP(np.convolve(s.a, o.a) % s.MOD, s.off + o.off)
+
+
+class _E:
+    def __init__(s, A, B):
+        s.A, s.B = A, B
+
+    def __add__(s, o):
+        return _E(s.A + o.A, s.B + o.B)
+
+    def __sub__(s, o):
+        return _E(s.A - o.A, s.B - o.B)
+
+    def scal(s, c):
+        return _E(s.A.scal(c), s.B.scal(c))
+
+    def __mul__(s, o):
+        return _E(s.A * o.A - s.B * o.B, s.A * o.B + s.B * o.A)
+
+
+def formal_G(ks):
+    Z = _LP([0], 0)
+    mono = lambda k: _E(_LP([1], k), Z)
+    I = _E(Z, _LP([1], 0))
+    X, Xi = [mono(k) for k in ks], [mono(-k) for k in ks]
+
+    def esym(vs, m):
+        e = [mono(0)] + [_E(Z, Z) for _ in range(m)]
+        for v in vs:
+            for r in range(m, 0, -1):
+                e[r] = e[r] + v * e[r - 1]
+        return e
+
+    def qs(vs):
+        a, b = _E(Z, Z), mono(0)
+        for eta in vs:
+            a, b = b - eta * a, a.scal(2) - eta * b
+        e = esym(vs, 3)
+        return e[1] * a + b, e[3] * a + e[2] * b
+    q1, q2 = qs([p + q for p, q in zip(X, Xi)])
+    p1, p2 = qs([I * (p - q) for p, q in zip(X, Xi)])
+    return q2 * p1 + p2 * q1 + (q1 * p1).scal(2 * (len(ks) - 1))
+
+
+def taylor_v2(lp, jm=640):
+    L = len(lp.a)
+    B = np.zeros((L, jm), dtype=np.int64)
+    row = np.zeros(jm, dtype=np.int64)
+    row[0] = 1
+    for i in range(L):
+        B[i] = row
+        nxt = row.copy()
+        nxt[1:] = (row[1:] + row[:-1]) % _LP.MOD
+        row = nxt
+    c = (lp.a @ B) % _LP.MOD
+    return [None if x == 0 else v2(int(x)) for x in c]
+
+
+def part24():
+    t = time.time()
+    n0 = 64
+    ilift = lambda cs, L: [c + n0 * ((L >> i) & 1) for i, c in enumerate(cs)]  # integer lifts, not reduced
+
+    def invariants(ks, E, N):
+        g = formal_G(ks)
+        assert not g.A.a.any()
+        assert min(v2(int(x)) for x in g.B.a if x) == 1
+        vs = taylor_v2(g.B)
+        mu = min(v for v in vs if v is not None)
+        lam = vs.index(mu)
+        js = {}
+        for j, v in enumerate(vs):
+            if v is not None and v not in js:
+                js[v] = j
+        return vs, mu, lam - 4 * N - E, {sv: j - 4 * N - E for sv, j in js.items()}
+
+    def nmin(vs, n):
+        best = min(n * v + j for j, v in enumerate(vs) if v is not None)
+        return best, sum(1 for j, v in enumerate(vs) if v is not None and n * v + j == best)
+    E7 = emin(n0, SEVEN)
+    vs, mu, lam, js = invariants(SEVEN, E7, 7)
+    assert mu == 1 and lam == 80 and js[2] == 16 and js[3] == 0 and 1 not in [v for v in vs[:lam + 4 * 7 + E7]]
+    assert nmin(vs, 64)[1] == 2
+    C2, C4 = Cyc(128), Cyc(256)
+    for L, frozen in ((0, 80), (1, 48)):
+        ks = ilift(SEVEN, L)
+        vsL, muL, lamL, _ = invariants(ks, E7, 7)
+        assert muL == 1 and lamL == frozen
+        for Cn, n in ((C2, 128), (C4, 256)):
+            assert Cn.val(Cn.G(ks)) - (4 * 7 + n + E7) == frozen
+            b, cnt = nmin(vsL, n)
+            assert cnt == 1 and b - (4 * 7 + n + E7) == frozen
+    frozen_set = set()
+    for L in range(0, 64, 4):
+        ks = ilift(SEVEN, L)
+        _, muL, lamL, jsL = invariants(ks, E7, 7)
+        assert muL == 1
+        frozen_set.add(lamL)
+        assert all((sv - 1) * 128 > lamL - j for sv, j in jsL.items() if sv >= 2)
+    assert frozen_set <= {48, 80, 96, 104, 128, 136} and {48, 80} <= frozen_set
+    E11 = emin(n0, ELEVEN)
+    _, mu, lam, js = invariants(ELEVEN, E11, 11)
+    assert mu == 1 and lam == 80 and js[2] == 16
+    NINE = [1, 5, 17, 21, 25, 33, 37, 49, 53]
+    E9 = emin(n0, NINE)
+    _, mu, lam, js = invariants(NINE, E9, 9)
+    assert mu == 1 and lam == 72 and js[2] == 48
+    print(f"(24) G = i B_J, content 2, mu = 1; frozen excess = lambda - 4N - E_min (80, 80, 72); level-64 tie of the v2 = 2 term at 16 "
+          f"[{time.time() - t:.0f} s]")
+
+
 if __name__ == "__main__":
     t0 = time.time()
     F7, F11 = part1_2_3()
@@ -1137,4 +1295,5 @@ if __name__ == "__main__":
     part21(F7, F11)
     part22(F7, F11)
     part23()
+    part24()
     print(f"all claims hold [{time.time() - t0:.0f} s].  The prize is not proved.")

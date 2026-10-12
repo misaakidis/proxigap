@@ -3647,6 +3647,18 @@ claim 17).
 - *Open:* the 2-adic Cauchy–Schwarz `v(det(M Mᵀ)) ≥ v(D₅) + 2(4N + n − 20)`, which is `u ≥ 0` for excess `< 3n/8` (in the real world the inequality
   runs the other way). Above `3n/8` the Frobenius step loses the cross terms, above `3n/4` the plane defect enters. The prize is not proved.
 
+**The Cauchy–Schwarz form is the squeeze squared `[P]`** (harness `experiments/o026qn_bridge_excess.py`, claim 18).
+- *Picture.* The cosine–sine cross-Gram `D₅` pairs each Vandermonde with its quarter turn, which negates only the twisted channel; each pair is
+  a square up to twice a product, one turn deeper. So modulo one turn `D₅` is minus the square of the Vandermonde sum, as the certificate's
+  self-Gram is the square of the certificate. Frobenius turns every sum of squares into the square of the sum, so 2-adically squares give no
+  protection against cancellation: the quadratic inequality is the linear squeeze, squared.
+- `[P]` `V(ξ_S) = −σV(η_S)`; `V_S·σV_S = V_S² − 2B_S V_S`; `D₅ + S₁² ≡ 0` to depth `n + 2(20 + E_min)`. Hence `v(D₅) = 2v(S₁)` whenever
+  `2·skeleton < n`: the Vandermonde-sum law of framework §115, proved in this window (identities asserted on 16 sets at levels 32 and 64).
+- `[P]` For `2·excess < n` and `2·skeleton < n`, the target `v(det(M Mᵀ)) ≥ v(D₅) + 2(4N + n − 20)` is exactly `2u ≥ 0`; the quadratic route adds no
+  information.
+- *Residual:* the linear squeeze `v(G) ≥ v(c·S₁)`, a whole-sum comparison of `Σ λ_S V_S` with `Σ V_S` (the correction sums of claim 12 must
+  inherit the cancellation of `S₁`). The prize is not proved.
+
 **The resonance route: the frequency-pulling series `[P]` / `[T]` / `[D]` / `[C]`** (harness `experiments/o026qo_lift_depth.py`, claim 17).
 *Dictionary.* `P(u) = Σ_{j≤8} h_j u^j` is the response function, `u₀ = w₀ − 1` the commensurate driving frequency, `r₁` the natural frequency,
 and `excess = v(u₀ − r₁) − 16` the small divisor. Nothing below uses Liouville, the product formula or norms.
@@ -3782,6 +3794,28 @@ the sign of `sin(2^t α)` is the `t`-th binary digit). Depths relative to the fl
   such an orientation.
 - *Open:* the regime conditions as theorems; the deeper orientation in regime (B), where `V_max` lives; configurations with no quarter-turn pair
   (the octave rule of §166); (W). The prize is not proved.
+
+**The excess freeze is Weierstrass preparation `[P]` / `[T]` / `[C]` / `[D]`** (harness `experiments/o026qo_lift_depth.py`, claim 24).
+- `[P]` *One fixed polynomial.* In the Pell series of framework §60 the forms `F_j` (`j` odd) and `K_m` (`m` even, degree `m + 3`) have odd
+  degree, so `G = i·B_J(x)` with `B_J ∈ Z[x, 1/x]` fixed by the integer exponent set `J` (lifts taken as integers, `k → k + n·bit`, not reduced).
+  With `B_J(1 + π) = Σ c_j π^j`, `v(G) = min_j (n·v₂(c_j) + j)` at a unique minimiser (o026qp Theorem A; the corpus's horizon valuation formula
+  is the same Newton form). `E_min` is fixed in ticks for fixed `J`.
+- `[T]` *Iwasawa invariants.* The 2-content of `B_J` is exactly 2 (`μ = 1`) on every case tested (seven-point lifts sampled, the eleven- and
+  nine-point sets): no Taylor coefficient is odd. With `λ` the least `j` with `v₂(c_j) = 1`, the **frozen excess is `λ − 4N − E_min`**, reached
+  when `(s − 1)·n > λ − j_s` for every `s ≥ 2` (`j_s` the least `j` with `v₂(c_j) = s`).
+- `[T]` *The first level.* Seven points (lift 0) and eleven points: `λ = 80`, and at `n = 64` the `v₂ = 2` term at `j₂ = 16` ties the `λ` term, so
+  the true values 112 and 184 are cancellations; frozen from 128 (80, 80). Nine points: `λ = 72`, no tie, frozen from 64. Over all 128 integer
+  lifts of the seven-point set the excess at 128 equals that at 256 (frozen values 48, 80, 96, 104, 128, 136, some above their level-64
+  value 80).
+- `[P]` *Nonvanishing above `n*`.* If `B_J/2 ≢ 0 mod 2` (a characteristic-2 statement, `λ` finite), then `G ≠ 0` at every level
+  `n > n*(J) = max_{s≥2} (λ − j_s)/(s − 1)`, with excess `λ − 4N − E_min`.
+- `[C]` *Freeze by the second level* (`n* < 2n₀`): it needs `λ − j₂ < 2n₀`, a bound on the frozen excess, so it is circular as it stands; the
+  floor lemma with Proposition B proves it only when the frozen excess is below `n₀`.
+- `[D]` *Relation to (O).* An integer exponent chain is one preimage chain of the fold. Above `n*` the freeze is the octave rule holding with
+  equality along that chain, and with `λ` finite it gives (O)'s nonvanishing direction along it; below `n*`, at seed births, the fold can raise
+  the excess (80 → 112), the exception (O) allows. It covers one preimage chain at a time, not all `2^N` preimages.
+- *Open:* `B_J/2 mod 2 ≠ 0` with `λ` bounded for every admissible `J` (the char-2 statement that plays for `G` the role the `σ₅` theory plays for
+  `S₁`); `n* < 2n₀`; the early levels at seed births. The prize is not proved.
 
 **What remains, in CORE2's terms.**
 - CORE2 (framework §§166, 178) needs `G ≠ 0` and a seed birth bound `B(n)` linear in `n`. The data give `B(64) = 184` and `B(128) ≥ 344`.

@@ -106,6 +106,13 @@ Claims.
       so for excess < 3n/8 the certificate's depth is half the self-Gram of one 5-plane, and u >= 0 becomes a 2-adic Cauchy-Schwarz
       between the self-Gram det(M M^T) and the cosine-sine cross-Gram D5 = det(A B^T).  [T] M is not a left multiple of the cosine plane A
       (the units vary at relative depth 4).  Open: the 2-adic Cauchy-Schwarz.
+  (18) [P] The Cauchy-Schwarz form is the squeeze squared.  V(xi_S) = -sigma V(eta_S), so D5 = -sum_S V_S sigma(V_S); with the channels
+      V_S = A_S + B_S, V_S sigma(V_S) = A_S^2 - B_S^2 = V_S^2 - 2 B_S V_S, and S1^2 - sum V_S^2 = 2 sum_(S<S') V_S V_S'.  So
+      D5 + S1^2 = 0 modulo depth n + 2 (20 + E_min), and v(D5) = 2 v(S1) whenever 2 skeleton < n: the Vandermonde-sum law of framework
+      section 115, proved in the Frobenius window.  With (17b), for 2 excess < n the inequality v(det M M^T) >= v(D5) + 2 (4N + n - 20)
+      is exactly u >= 0 squared: both Grams are the squares of the linear sums modulo one turn.  The quadratic route adds nothing; the
+      residual is the linear squeeze v(G) >= v(c S1) of claims 11-14 (positivity has no 2-adic substitute here: Frobenius turns every sum
+      of squares into the square of the sum).
 Scratch runs (jetL; not repeated here): cubeorb.py (level 64, one class set per Galois orbit k -> a k, a = 1 mod 4, every lift: N = 11, 273
 orbits, maximum 184, two orbits above 112; N = 13, 35 orbits, maximum 176, one orbit above 112; no vanishing; the alignment law on every
 orbit and lift), cubes.py (near-cubes: at 64 every orbit with every lift for N = 7, 9; at 128 N = 7 (81 orbits, every lift), 9 (243), 15 (31),
@@ -796,4 +803,42 @@ if __name__ == "__main__":
     # cross-Gram D5 = det(A B^T) of the cosine and sine planes, a 2-adic Cauchy-Schwarz.  [T] The certificate's plane is not the cosine
     # plane: lambda_S varies at relative depth 4 (claim 11), so M is not a left multiple of A.  Open.
     print(f"(17) no +-1 Plucker point (no linear Cauchy-Binet); G^2 = sum T_S^2 mod one turn on 9 sets [{time.time() - t0:.0f} s]")
+
+    # ---- (18): the Cauchy-Schwarz form is the squeeze squared ----
+    # (18a) [P] Frobenius on the cross-Gram.  V(xi_S) = -sigma V(eta_S), so D5 = -sum_S V_S sigma(V_S); with V_S = A_S + B_S (channels,
+    # claim 8a), V_S sigma(V_S) = A_S^2 - B_S^2 = V_S^2 - 2 B_S V_S, and S1^2 - sum_S V_S^2 = 2 sum_(S<S') V_S V_S'.  Hence
+    # D5 + S1^2 = 0 modulo one turn below the squared floor (depth >= n + 2 (20 + E_min)), and v(D5) = 2 v(S1) whenever 2 skeleton < n:
+    # the Vandermonde-sum law of framework section 115, proved in the Frobenius window.
+    # (18b) [P] With (17b) the same step on the certificate side gives v(G) = v(sum_S T_S^2)/2 for 2 excess < n, so in that window the
+    # Cauchy-Schwarz form v(det M M^T) >= v(D5) + 2 (4N + n - 20) is u >= 0 squared: both Grams are the squares of the two linear sums
+    # modulo one turn, and the quadratic form carries no information the linear squeeze lacks.  The residual is the linear statement
+    # v(G) >= v(c S1) of claims 11-14.
+    rnd = random.Random(18)
+    nw = 0
+    for n, reps in ((32, 6), (64, 10)):
+        C = cyc(n)
+        for _ in range(reps):
+            ks = [1 + 4 * j + n * rnd.randrange(2) for j in sorted(rnd.sample(range(n // 4), 7))]
+            D5, H, eta, xi = grams(n, ks)
+            s = S1(n, ks)
+            E = emin(n, ks)
+            sq = [0] * n
+            for idx in itertools.combinations(range(7), 5):
+                V = vand_s(n, [ks[i] for i in idx])
+                sV = galois(n, V, 1 + n // 2)
+                Vx = C.mono(0)
+                for i, j in itertools.combinations(idx, 2):
+                    Vx = C.mul(Vx, C.sub(xi[j], xi[i]))
+                assert Vx == C.scal(-1, sV)                                         # V(xi_S) = -sigma V(eta_S)
+                assert C.val(C.sub(C.mul(V, sV), C.mul(V, V))) >= n + 2 * C.val(V)  # V sigma V = V^2 mod one turn
+                sq = C.add(sq, C.mul(V, V))
+            assert C.val(C.sub(C.mul(s, s), sq)) >= n + 2 * (20 + E)
+            assert C.val(C.add(D5, C.mul(s, s))) >= n + 2 * (20 + E)
+            sk = C.val(s) - 20 - E
+            if 2 * sk < n:
+                assert C.val(D5) == 2 * C.val(s)
+                nw += 1
+    assert nw >= 6, nw
+    print(f"(18) D5 = -S1^2 mod one turn; v(D5) = 2 v(S1) proved for 2 skeleton < n ({nw} sets); Cauchy-Schwarz = squeeze squared "
+          f"[{time.time() - t0:.0f} s]")
     print("all claims pass.  The prize is not proved.")
