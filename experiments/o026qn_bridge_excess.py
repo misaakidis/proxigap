@@ -445,6 +445,13 @@ Claims.
       m = 3 tie lemma: excess 0 at a unique minimum, d at a two-way tie.  [P] tau_m = sqrt det[P_(c_i + c_k)], c = (0, 2, ..., m), and sigma_m =
       sqrt det[P_(i+k)] (Cauchy-Binet): tau_3 = P5, tau_5 = P5 P9 + P7^2 + P3^3 P5, so tau_5's spine is a polarisation with cross terms, not a
       telescope.  Scratch (twins35): zties.py, leadgap.py, hankt.py, tau5fit.py.
+  (53) The fold of the Hankel matrix is rho.  [P] For centred points (N odd) z f'/f = N + M in characteristic 2, so 1/M(t) = 1 + t rho(t^2)
+      with rho = F_o/F_e (claim 13 of o026qr) and M + M^2 = O, the odd part: the moment series is the trace 1 + O + O^2 + O^4 + ...  The
+      parity blocks of H_m are Frob(H_a), Frob(H^(1)_b) and odd moments, but Frob(H_a) is singular for even a (sigma_even = 0), so the
+      block Schur complement does not close; the closed form is rho.  [P] Hurwitz minors of f are staircase Schur functions; [T]
+      Delta_(2k)(f) = sigma_(2k+1) for k <= 3 (Orlando's formula at 2k + 1 = N), and by the Hurwitz-Markov correspondence this is
+      H_k^(0)(rho) = sigma_(2k+1), now [T] to k = 5.  Open: the staircase identity for all k, tau, and the Stieltjes increments through the
+      fold.  Scratch (twins35): foldhank.py, sig7fit.py, foldseries.py, foldseries2.py, schurtest.py, hurwitz.py.
 Scratch runs (jetL; not repeated here): cubeorb.py (level 64, one class set per Galois orbit k -> a k, a = 1 mod 4, every lift: N = 11, 273
 orbits, maximum 184, two orbits above 112; N = 13, 35 orbits, maximum 176, one orbit above 112; no vanishing; the alignment law on every
 orbit and lift), cubes.py (near-cubes: at 64 every orbit with every lift for N = 7, 9; at 128 N = 7 (81 orbits, every lift), 9 (243), 15 (31),
@@ -453,7 +460,7 @@ with B >= 212 at 128, sampled), dlib.py (affine descent over the lift cube using
 Claim 29 scratch (twins35): census29.py / cen2.py (230 random seven-point sets: least family unique except 3 two-way ties; every
 size-2 least family and every tie a cherry swap), odd29.py (14 odd-weight sets), tie29.py (8 two-way ties), swaplaw.py (40 + 10
 deciding pairs at N = 7, 9; at N = 9 two more are single-point moves, |U| = 4), dmove.py (124 random double moves), madic.py.
-Runtime: about 2.5 minutes (152 s measured).  The prize is not proved.
+Runtime: about 2.6 minutes (156 s measured).  The prize is not proved.
 """
 import itertools
 import random
@@ -4327,4 +4334,81 @@ if __name__ == "__main__":
         assert s5 == um51(P[3], P[7]) ^ um51(P[5], P[5])
     print(f"(52) m = 3 tie lemma: E-parts of a tied spine pair exceed by exactly d on {tie52} ties; tau_m = sqrt det of a "
           f"power-sum Hankel matrix [{time.time() - t0:.0f} s]")
+    # ---- (53): the fold of the Hankel matrix is rho; committee sums are Hurwitz determinants ----
+    # (53a) [P] With M(t) = sum_k P_k t^k (centred points, N odd, P0 = 1) and f(z) = prod (1 + w z) = F_e(z^2) + z F_o(z^2): in characteristic 2
+    # z f'(z) = z F_o(z^2) and z f'/f = sum w z/(1 + w z) = N + M, so M = f_even/f and
+    #   1/M(t) = 1 + t rho(t^2),  rho = F_o/F_e  (o026qr claim 13's rho),     M + M^2 = O(t) := sum_k P_(2k+1) t^(2k+1)  (Artin-Schreier).
+    # So the moment series is the trace 1 + O + O^2 + O^4 + ... of its odd part, and the fold of the Hankel matrix H_m = [P_(i+k)] is the
+    # passage to rho: the parity-permuted blocks of H_m are Frob(H_a), Frob(H^(1)_b) and odd moments, but Frob(H_a) is singular whenever a
+    # is even (sigma_even = 0 on odd sets), so the block Schur complement does not close by itself; the closed form is rho.
+    # (53b) [P] / [T] Committee sums are Hurwitz determinants.  The Hurwitz minors Delta_k = det[e_(k+1-2i+j)] of f are the staircase Schur
+    # functions s_(k, ..., 1)(w) (dual Jacobi-Trudi), and [T] Delta_(2k) = sigma_(2k+1) for k <= 3 (N = 7, 9; also uncentred), the case
+    # 2k + 1 = N being Orlando's formula prod (w_i + w_j) = Vand.  By the Hurwitz-Markov correspondence Delta_(2k) is the k x k Hankel
+    # determinant of the Markov parameters of F_o/F_e = rho, which is claim 13's H_k^(0)(rho) = sigma_(2k+1); [T] that identity now to k = 5
+    # (sigma_11 at N = 11, 13).  Open: Delta_(2k) = sigma_(2k+1) for all k (a staircase Schur function as a committee sum mod 2), the tau
+    # analogue, and reading the Stieltjes increments through the fold.
+    def det53(Mx):
+        n_ = len(Mx)
+        s_ = 0
+        for perm in itertools.permutations(range(n_)):
+            p_ = 1
+            for i in range(n_):
+                if not Mx[i][perm[i]]:
+                    p_ = 0
+                    break
+                p_ = um51(p_, Mx[i][perm[i]])
+            s_ ^= p_
+        return s_
+    rnd = random.Random(53)
+    L53 = 24
+    for N in (7, 9, 11):
+        J = rnd.sample(range(32), N)
+        bb = [ub49(1 + 4 * j) for j in J]
+        bbar = 0
+        for t_ in bb:
+            bbar ^= t_
+        w = [t_ ^ bbar for t_ in bb]
+        P = [0] * L53
+        for k_ in range(L53):
+            for v in w:
+                P[k_] ^= up51(v, k_)
+        e = es51(w) + [0] * (2 * L53 + 2)
+        Fe = [e[2 * i] for i in range(L53)]
+        Fo = [e[2 * i + 1] for i in range(L53)]
+        inv = [1] + [0] * (L53 - 1)                                                             # 1/F_e as a series in S
+        for k_ in range(1, L53):
+            s_ = 0
+            for i in range(1, k_ + 1):
+                s_ ^= um51(Fe[i], inv[k_ - i])
+            inv[k_] = s_
+        rho = [0] * L53
+        for i in range(L53):
+            for j in range(L53 - i):
+                rho[i + j] ^= um51(Fo[i], inv[j])
+        rinv = [0] * L53                                                                        # 1 + t rho(t^2)
+        rinv[0] = 1
+        for i in range(L53):
+            if 2 * i + 1 < L53:
+                rinv[2 * i + 1] = rho[i]
+        for k_ in range(L53):                                                                   # (53a) M (1 + t rho(t^2)) = 1
+            s_ = 0
+            for i in range(k_ + 1):
+                s_ ^= um51(P[i], rinv[k_ - i])
+            assert s_ == (1 if k_ == 0 else 0)
+        for k_ in range(1, L53):                                                                # (53a) M + M^2 = odd part
+            sq = up51(P[k_ // 2], 2) if k_ % 2 == 0 else 0
+            assert (P[k_] ^ sq) == (P[k_] if k_ % 2 else 0)
+        r = rho[1:]                                                                             # r_1, r_2, ... (r_1 = P3)
+        assert r[0] == P[3]
+        for k_ in range(1, (N - 1) // 2 + 1):
+            sig = 0
+            for B in itertools.combinations(range(N), 2 * k_ + 1):
+                sig ^= V51([w[i] for i in B])
+            assert det53([[r[i + j] for j in range(k_)] for i in range(k_)]) == sig              # (53b) H_k^(0)(rho)
+            if N <= 9 and k_ <= 3:
+                D = det53([[e[2 * k_ + 1 - 2 * i + j] if 2 * k_ + 1 - 2 * i + j >= 0 else 0 for j in range(1, 2 * k_ + 1)]
+                           for i in range(1, 2 * k_ + 1)])
+                assert D == sig                                                                 # (53b) Hurwitz Delta_(2k)
+    print(f"(53) 1/M = 1 + t rho(t^2), M + M^2 = odd part; sigma_(2k+1) = H_k(rho) to k = 5 and = Hurwitz Delta_(2k) to k = 3 "
+          f"[{time.time() - t0:.0f} s]")
     print("all claims pass.  The prize is not proved.")

@@ -4654,6 +4654,26 @@ claim 27).
   - *Open.* Claim 156's count for the `m = 5` lead pair `η⁴W_{4,0} + η²W_{4,2}`, bounds on the odd terms (they need claim 139), and the
     induction to claim 123's increments. o026qr claim 12 remains `[C]`. The prize is not proved.
 
+**(53) The Hankel parity fold is a tautology; the fold that closes is `ρ`; odd committee sums are Hurwitz determinants `[P]` / `[T]` / `[X]`** (harness `experiments/o026qn_bridge_excess.py`, claim 53).
+- `[P]` *The parity blocks.* Permuting `H_m = [P_{i+k}]` by parity gives `A = Frob(H_a)`, `C = Frob(H_b^{(1)})`, and `B` of odd moments only; when
+  `A` is invertible, `σ_m² = σ_a⁴·det S`.
+  - `[X]` As a recursion this is a tautology: `√det S = σ_m/σ_a²` (at `m = 5`, `a = 3`, `det C = 0`, `S` is `P₃⁻⁴σ₅²`). And `A` is singular for
+    even `a` (`σ_even = 0` on odd sets), i.e. for `m = 3, 7, 11, …`. The Frobenius blocks alone carry no recursion.
+- `[P]` *The closed form is `ρ`.* With `f(z) = Π(1 + wz) = F_e(z²) + zF_o(z²)`, in characteristic 2 `zf′/f = N + M`, and
+  **`1/M(t) = 1 + tρ(t²)` with `ρ = F_o/F_e`**, o026qr claim 13's `ρ`. Also `M + M² = O`, the odd part of `M` (an Artin–Schreier relation), so
+  `M = 1 + O + O² + O⁴ + …`. The dictionary `H_k^{(0)} = σ_{2k+1}`, `H_k^{(1)} = τ_{2k+1}` is claim 13 applied to `ρ`, whose coefficients are
+  `r = (P₃, P₅, P₇, P₉ + P₃³, P₁₁ + P₃²P₅, …)`.
+  - `[T]` `σ_{2k+1} = det[r_{1+i+j}]_k` now holds to `k = 5` (`σ₁₁` at `N = 11, 13`); claim 13 had `k ≤ 4`.
+- *Odd committee sums are Hurwitz determinants.* The Hurwitz minors `Δ_k` of `f` are staircase Schur functions `s_{(k, …, 1)}` (dual
+  Jacobi–Trudi).
+  - `[T]` `Δ_{2k}(f) = σ_{2k+1}` for `k ≤ 3` at `N = 7, 9`, also for uncentred points. At `2k + 1 = N` this is Orlando's formula
+    `Π(w_i + w_j)` = Vandermonde.
+  - `[D]` By the classical Hurwitz–Markov correspondence, `Δ_{2k}` is the Hankel determinant of the Markov parameters of `F_o/F_e = ρ`. So
+    claim 13's `H^{(0)}` identity becomes `[P]` for all `k` once **`s_{(2k, …, 1)}(w) ≡ σ_{2k+1}(w)` mod 2** is proved. The odd minors
+    `Δ_{2k+1}` are not `τ`.
+- *Open.* The staircase–committee identity for all `k`, the `τ` analogue (`H^{(1)}` as Hurwitz-type minors), the Stieltjes increments through
+  `ρ`, and the shallow-lead gap of (52b). The prize is not proved.
+
 **The resonance route: the frequency-pulling series `[P]` / `[T]` / `[D]` / `[C]`** (harness `experiments/o026qo_lift_depth.py`, claim 17).
 *Dictionary.* `P(u) = Σ_{j≤8} h_j u^j` is the response function, `u₀ = w₀ − 1` the commensurate driving frequency, `r₁` the natural frequency,
 and `excess = v(u₀ − r₁) − 16` the small divisor. Nothing below uses Liouville, the product formula or norms.
