@@ -743,7 +743,30 @@ Claims.
       64, none of the 240 with odd attainment (176 nine-point, 64 eleven-point) has a kink; the 180 with even attainment include the 4 kink
       orbits.  [C] (DK): at an s = 3 seed birth with the least E_as attained an odd number of times, level n is not a kink, so G != 0 on
       every lift word by Theorem A.
-Runtime: about 130 s at load about 5 (claims 47-53 about 26 s).  The prize is not proved.
+  (54) [P] / [T] / [C] Fold-down freeze: (DK) reduced to one char-2 inequality and one no-near-root condition.  At an e = 1 seed birth
+      write B_J = (x^(n/2) + 1) Q, so lambda_B = lambda_Q + n/2 (mod 2, x^(n/2) + 1 = (x + 1)^(n/2)), and the segments of Q's polygon
+      are those of B_J minus the one of slope -2/n, length n/2.
+      [P] (a) Lemma.  If Q has no root beta (in T = x - 1) with 0 < v(beta) < 2/n, i.e. Q's polygon has no segment shallower than -2/n,
+      then level n is not a kink and v(G) = n + lambda_B, the frozen value.  Proof: every point (j, h >= 2) of Q satisfies
+      (n/2) h + j >= lambda_Q + n/2, hence n h + j >= lambda_Q + 3n/2 > n + lambda_Q; Theorem A at level n gives v(Q(zeta_2n)) = n +
+      lambda_Q, and v(G) = n/2 + v(Q(zeta_2n)).  Conversely a kink puts n roots of Q at v = 1/n.
+      [P] (b) Root-sum identity.  Q(1 + T) = c prod (T - beta) with v2(c) = 1 (the top law's content) and exactly lambda_Q roots in the
+      open disc, so with tau' = zeta_n - 1:  v(Q(zeta_n)) = lambda_B - Def + Sur  (level-n/2 ticks), where
+      Def = sum over roots with v(beta) < 2/n of (n/2)(2/n - v(beta)) and Sur = sum over roots with v(beta) = 2/n of (n/2)(v(tau' - beta) - 2/n).
+      A kink contributes Def = n/2 exactly (n roots at 1/n).  So Def = 0 is (a)'s hypothesis, and with the derivative lemma's value
+      v(Q(zeta_n)) = D* = n/2 + 20 + 8(p - 1) + E_ss + 2 E_as(min) (claims 39-40, odd attainment):
+          Def = (lambda_B - D*) + Sur,  so  (DK) <= (lambda') lambda_B <= D*  and  (NR) Sur < n/2.
+      (lambda') is a characteristic-2 statement (the Wronskian of claim 27 has a nonzero T-coefficient at order <= D*), the char-2 shadow
+      of the derivative lemma; (NR) says B_J has no further roots crowding its exact zeros zeta_n^a within a full turn (no near-double
+      zero one fold down).  The derivative's value alone cannot replace either: it is a value at one point, the kink is a root count.
+      [T] Every odd-attainment orbit at 64 (176 nine-point, 64 eleven-point; two lift words each, scratch dk.py): Def = Sur = 0, Q's
+      level-n/2 minimum only at (lambda_Q, 1), v(Q(zeta_n)) = D* = lambda_B, and v(G) = n + lambda_B, i.e.
+          v(G) = 3n/2 + 20 + 8(p - 1) + E_ss + 2 E_as(min)  on every lift word,
+      a closed form for the certificate at these seed births (D* = 116, 124, 132).  Eleven-point kink words: v(Q(zeta_n)) = lambda_B - n/2
+      (Def = n/2, Sur = 0).  The smallest failure of "value pins the vertex" without odd attainment: nine points {1,5,9,13,17,25,37,41,45},
+      Q's level-n/2 minimum 148 = lambda_B tied at (84, 2) and (116, 1) (32 roots at exactly 2/n), v(Q(zeta_n)) = 172, Sur = 24 (no kink).
+      [C] (lambda') and (NR) under odd attainment; together they prove (DK).
+Runtime: about 130 s at load about 5 (claims 47-54 about 28 s).  The prize is not proved.
 """
 import itertools
 import random
@@ -3102,6 +3125,68 @@ def part53():
           f"least E_as attained twice, and no odd-attainment orbit (176 nine-point, 64 eleven-point) has a kink [{time.time() - t:.0f} s]")
 
 
+def _q_data(ks, n=64):
+    """B_J = (x^(n/2) + 1) Q: Q's polygon at levels n and n/2, lambda_B, lambda_Q, v(Q(zeta_n)) (level n/2), v(G)."""
+    m = n // 2
+    a = [int(c) - _LP.MOD if int(c) > _LP.MOD // 2 else int(c) for c in formal_G(ks).B.a]
+    q, r = [0] * (len(a) - m), a[:]
+    for i in range(len(a) - 1, m - 1, -1):
+        if r[i]:
+            q[i - m] += r[i]
+            r[i - m] -= r[i]
+            r[i] = 0
+    assert not any(x % _LP.MOD for x in r[:m])
+    vB, vQ = taylor_v2(_LP(a, 0), 700), taylor_v2(_LP(q, 0), 700)
+    lamB, lamQ = vB.index(1), vQ.index(1)
+    pts = [(j, h) for j, h in enumerate(vQ) if h is not None]
+    A2 = min(m * h + j for j, h in pts)
+    at2 = [(j, h) for j, h in pts if m * h + j == A2]
+    A1 = min(n * h + j for j, h in pts)
+    at1 = [(j, h) for j, h in pts if n * h + j == A1]
+    d = [0] * m
+    for e, c in enumerate(q):
+        rr = e % n
+        d[rr % m] += c if rr < m else -c
+    vq = Cyc(m).val(d)
+    return dict(lamB=lamB, lamQ=lamQ, A2=A2, at2=at2, A1=A1, at1=at1, vq=vq, vG=Cyc(n).val(Cyc(n).G(ks)))
+
+
+def part54():
+    t = time.time()
+    n, m = 64, 32
+    def dstar(S):
+        pairs = [a for a in S if a < m and a + m in S]
+        sing = [k for k in S if not ((k < m and k + m in S) or (k >= m and k - m in S))]
+        E = [sum(2 ** v2((s - a) % n) for s in sing) for a in pairs]
+        Ess = sum(2 ** v2((a - b) % n) for a, b in itertools.combinations(sing, 2))
+        return E.count(min(E)) % 2, m + 20 + 8 * (len(pairs) - 1) + Ess + 2 * min(E)
+    odd_words = [((1, 5, 9, 13, 17, 21, 33, 37, 41), (1, 0, 1, 0, 0, 0, 1, 0, 0)), ((1, 5, 9, 13, 17, 21, 33, 41, 45), (1, 1, 0, 0, 1, 1, 1, 1, 1)),
+                 ((1, 5, 9, 17, 21, 25, 33, 37, 41), (1, 0, 0, 1, 0, 0, 0, 1, 1)),
+                 ((1, 5, 9, 13, 17, 21, 25, 33, 37, 41, 45), (1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0)),
+                 ((1, 5, 9, 13, 17, 21, 25, 33, 37, 45, 49), (0, 1, 0, 0, 1, 1, 1, 0, 0, 1, 1))]
+    seen = []
+    for S, L in odd_words:
+        odd, D = dstar(S)
+        r = _q_data([c + n * b for c, b in zip(S, L)])
+        # odd attainment: Q's level-n/2 minimum sits only at (lambda_Q, 1), so no kink at n and v(G) is frozen at n + lambda_B
+        assert odd == 1 and r['at2'] == [(r['lamQ'], 1)] and r['at1'] == [(r['lamQ'], 1)]
+        assert r['vq'] == D == r['lamB'] == r['lamQ'] + m and r['vG'] == n + r['lamB']
+        seen.append(D)
+    assert seen == [116, 124, 132, 124, 132]
+    # a kink at n: deficit n/2, so v(Q(zeta_n)) = lambda_B - n/2 (eleven points, closeness 16 and 104 words)
+    S0 = (1, 5, 9, 13, 17, 21, 25, 37, 49, 53, 57)
+    for L in ((0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1), (0, 1, 0, 1, 1, 0, 1, 1, 0, 0, 1)):
+        r = _q_data([c + n * b for c, b in zip(S0, L)])
+        assert r['lamB'] == 188 and r['vq'] == r['lamB'] - m and len(r['at1']) == 2
+    # the step value -> polygon fails without odd attainment: a level-n/2 tie of Q with surplus 24 (nine points, even attainment)
+    S1, L1 = (1, 5, 9, 13, 17, 25, 37, 41, 45), (0, 1, 1, 0, 1, 0, 1, 0, 1)
+    r = _q_data([c + n * b for c, b in zip(S1, L1)])
+    assert dstar(S1)[0] == 0 and r['at2'] == [(84, 2), (116, 1)] and r['A2'] == r['lamB'] == 148 and r['vq'] == 172
+    assert r['at1'] == [(116, 1)]
+    print(f"(54) fold-down freeze: on odd-attainment words Q's level-n/2 minimum is only (lambda_Q, 1), v(Q(zeta_n)) = D* = lambda_B and "
+          f"v(G) = n + lambda_B; a kink pays exactly n/2 there; an even-attainment tie shows a surplus of 24 [{time.time() - t:.0f} s]")
+
+
 if __name__ == "__main__":
     t0 = time.time()
     F7, F11 = part1_2_3()
@@ -3151,4 +3236,5 @@ if __name__ == "__main__":
     part51b()
     part52()
     part53()
+    part54()
     print(f"all claims hold [{time.time() - t0:.0f} s].  The prize is not proved.")

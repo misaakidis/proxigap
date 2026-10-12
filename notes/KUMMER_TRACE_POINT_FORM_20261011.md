@@ -4695,6 +4695,30 @@ independent `ξ_k` and Box points `y_k = c(ξ_k + 1/ξ_k)`, `D_conj = Σ_k ξ_k^
     how deep it goes (the lift-word level: `κ`, then second order, an affine flag of lift bits).
   - The prize is not proved.
 
+**(DK) reduced: a kink is a root count, the derivative lemma a value, and a root-sum identity links them `[P]` / `[T]` / `[C]`** (harness `experiments/o026qo_lift_depth.py`, claim 54).
+- *Picture.* At an `e = 1` seed birth, `B_J = (x^{n/2} + 1)Q`. The kink at level `n` and the derivative at level `n/2` are the roots of `Q` seen
+  from two circles:
+  - a kink is `n` roots on the circle `v(T) = 1/n`;
+  - the derivative lemma gives `Q`'s value at the single point `ζ_n` on the circle `v(T) = 2/n`.
+  Roots inside the larger circle lower that value (a deficit), and roots on it crowding `ζ_n` raise it (a surplus).
+- `[P]` (54a) *Fold-down freeze.* If `Q` has no root with `0 < v(β) < 2/n`, then level `n` is not a kink and `v(G) = n + λ_B`. Conversely, a
+  kink puts `n` roots of `Q` at `v = 1/n`.
+- `[P]` (54b) *Root-sum identity.*
+  - In level-`n/2` ticks, `v(Q(ζ_n)) = λ_B − Def + Sur`.
+  - `Def = Σ_{v(β)<2/n} (n/2)(2/n − v(β))` and `Sur = Σ_{v(β)=2/n} (n/2)(v(ζ_n − 1 − β) − 2/n)`.
+  - A kink contributes `Def = n/2` exactly.
+- *Consequence.* Under odd attainment the derivative lemma gives `v(Q(ζ_n)) = D* = n/2 + 20 + 8(p−1) + E_ss + 2E_as(min)`, so
+  `Def = (λ_B − D*) + Sur`. Hence **(DK) ⟸ (λ′) `λ_B ≤ D*` and (NR) `Sur < n/2`**:
+  - (λ′) is a characteristic-2 statement, the char-2 shadow of the derivative lemma for the Wronskian (claim 27);
+  - (NR) says there are no further roots crowding the exact zeros within a full turn.
+- `[X]` "Odd attainment pins a vertex" as stated: the value cannot see a root cluster, since a deficit of `n/2` could be repaid by surplus.
+  Nine points `{1,5,9,13,17,25,37,41,45}` (even attainment) show `Sur = 24` with no kink.
+- `[T]` On every odd-attainment orbit at level 64 (176 nine-point and 64 eleven-point orbits, two lift words each):
+  - `Def = Sur = 0` and `v(Q(ζ_n)) = D* = λ_B`;
+  - in closed form, `v(G) = 3n/2 + 20 + 8(p−1) + E_ss + 2E_as(min)` (116, 124 and 132 at 64);
+  - on the eleven-point kink words, `Def = n/2` and `Sur = 0`.
+- `[C]` (λ′) and (NR). The prize is not proved.
+
 **What remains, in CORE2's terms.**
 - CORE2 (framework §§166, 178) needs `G ≠ 0` and a seed birth bound `B(n)` linear in `n`. The data give `B(64) = 184` and `B(128) ≥ 344`.
 - Skeleton half: `[P]` wherever the uniform law is proved (`≤ 2n − 36`). It transfers to the true skeleton below `3n/4` `[P]`, and above `3n/4` by
