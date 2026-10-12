@@ -51,7 +51,29 @@ Claims (each asserted below).
   (10b) [P] Newton identity: Delta(J - p) + Delta(J - z) = (y_p + y_z) Delta(J), since Delta is the divided difference of sqrt y.
   (10c) [T] On the k = 2 sets below with |K| >= 8, some pair xy has a strictly leading condensation product that carries R (a clean pair).
        This is existence on these sets only; clean pairs in general, (C-a), are conjectural (note section 27.5e).
-Runtime: about three and a half minutes.  The prize is not proved.
+  (11) The Artin-Schreier coordinate (note section 27.5g).  Put every configuration on one line z_j(v) = C_j + v D_j (z_j(u) = sqrt y_j,
+       z_j(omega) = the folded roots) and measure from a root of v^2 + v = 1/T with eps = v + 1/pi.  Let m = |K| - 2k.
+  (11a) [P] Coordinates.  C_j + D_j/pi = x^j (the line meets the geometric configuration at v = 1/pi, and its reflection x^-j at
+       v = 1 + 1/pi), u + 1/pi = pi^(-1/2) and omega + 1/pi = pi^(-1/4): each fold takes one more square root of eps, i.e. appends one
+       binary digit to its exponent (the m-th fold point is 1/pi + pi^(-2^(-m-1))).
+  (11b) [P] One series.  G_k(K) = M_K(pi^(-1/2)) and Phi_k(K) = M_K(pi^(-1/4)), with
+         M_K(e) = sum_S prod_(j in S) x^j (1 + e E_2j) / prod_(j in S, l not in S) (x^j + x^l)^2 (1 + e E_(j+l))^2,  E_n = 1 + x^-n;
+       and the geometric minor Gamma_k(K) := M_K(0) = s_(delta_m)(x^K) / V(x^K) = sigma_m(x^K) / V(x^K) (Laplace expansion along the k
+       columns sqrt(Z) Z^b; delta_m the staircase, delta_5 = (4,3,2,1,0)), which folds by pure Frobenius: Gamma_k(2K) = Gamma_k(K)^2.
+       Asserted exactly: G and Phi on the two seven-point named sets, Gamma and its fold on all four.
+  (11c) [P] Reductions, asserted as implications on samples.  Write (Gamma) for: ord G_k(K) = ord Gamma_k(K), except for |K| odd with
+       L = ord G_k(K) odd, where ord Gamma_k(K) >= L + 1.  (i) (Gamma) at K and 2K, K even, gives L(2K) = ord Gamma(2K) = 2 ord Gamma(K)
+       = 2L: R(k) for even sets.  (ii) For K odd, (Gamma) at K and 2K with 0 <= theta <= 1/2 gives R(k): a cosine-led K has a cosine-led 2K,
+       and a sine-led K has ord Gamma(2K) >= 2L + 2, so 2K is sine-led and L(2K) = 2L + 1.  (iii) If every zero of the staircase
+       polynomial S_K(rho) = s_(delta_m)(x^K + rho x^-K) (degree C(m,2)) has ord(1 + rho) >= 1 except e escaped zeros, then
+       theta = e/4 and L = ord Gamma - e/2 + (sum of the escaped ord(1 + rho)).  (iv) If L equals the committee floor (no cancellation),
+       then L is even and theta = 0.
+  (11d) [T] (Gamma), and (Gamma-par): ord Gamma_k(K) is even for |K| odd.  Asserted with R(k), k <= 4, on the named sets of (8), the
+       sets of (10) and random sets.
+  (11e) [T] Zero picture (Z).  S_K(rho) = sum_(|B|=m) prod_(a<b in B) (x^a + x^b)(1 + rho x^-(a+b)); each committee's zeros x^(a+b) sit at
+       ord(1 + rho) = 2^v2(a+b) >= 1.  The sum keeps every zero at ord(1 + rho) >= 1, except that for an odd sine-led set exactly one
+       Galois pair escapes, to rho ~ pi^(+-2^j) with j >= 1; then theta = 1/2 and ord Gamma_k(K) - L = 1 + 2^j.  Asserted on five sets.
+Runtime: about four minutes (claim 11: about 50 s).  The prize is not proved.
 """
 import itertools
 import random
@@ -373,6 +395,157 @@ def part10(rnd):
         p, z = K[0], K[1]; newton(K, p, z)
     for K, k in sets:
         if len(K) >= 8 and k == 2: check("(10c) [T] a clean pair exists (k = 2, |K| = %d)" % len(K), clean_exists(K, k), K)
+
+# ---------------- (11) the Artin-Schreier coordinate.  pi^(1/2) = 1 + q (q = sqrt x = pi s^2/T), pi^(1/4) = 1 + sqrt q ----------------
+def qinv(a):
+    a2 = qmul(a, a); a4 = qmul(a2, a2); return qmul(qmul(a, a2), qs(linv(a4[0])))
+PI1 = (1, 1); PIINV = qs(linv(PI1))
+SQPI = qadd(ONE, (None, None, lmul(PI1, TI), None))
+QTPI = (ONE[0], lmul(PI1, TI), None, TI)
+ZERO4 = (None,) * 4
+def qsame(a, b, slack=1500):
+    lo = min(z[0] for z in a + b if z is not None); return all(z is None or z[0] > lo + slack for z in qadd(a, b))
+def lsame(a, b, slack=1500): d = ladd(a, b); return d is None or d[0] > min(a[0], b[0]) + slack
+def xq(e): return qs(ser(H.xpow(e)))
+def M_at(K, k, e):
+    out = ZERO4
+    for S in itertools.combinations(K, k):
+        num = ONE; den = ONE
+        for j in S:
+            num = qmul(num, qmul(xq(j), qadd(ONE, qmul(e, qadd(ONE, xq(-2 * j))))))
+            for l in K:
+                if l not in S:
+                    f = qmul(qadd(xq(j), xq(l)), qadd(ONE, qmul(e, qadd(ONE, xq(-(j + l)))))); den = qmul(den, qmul(f, f))
+        out = qadd(out, qmul(num, qinv(den)))
+    return out
+def sigma_over_V(K, m):       # sigma_m(x^K) / V(x^K), sigma_m = sum over m-subsets of the Vandermonde
+    num = lsum(_vprod(B) for B in itertools.combinations(K, m)); return lmul(num, linv(_vprod(K)))
+def _vprod(B):
+    acc = (0, 1)
+    for a, b in itertools.combinations(B, 2): acc = lmul(acc, ser(H.xpow(a) ^ H.xpow(b)))
+    return acc
+# Gram minors by Hankel elimination in F2((t)): pairs a + u b (u^2 = 1/T); all levels from one elimination.
+PZ = (None, None)
+def padd(p, r): return (ladd(p[0], r[0]), ladd(p[1], r[1]))
+def pmul(p, r):
+    def m_(a, b): return None if a is None or b is None else lmul(a, b)
+    return (ladd(m_(p[0], r[0]), m_(m_(p[1], r[1]), TI)), ladd(m_(p[0], r[1]), m_(p[1], r[0])))
+def pinv(p):
+    n = ladd(lmul(p[0], p[0]) if p[0] else None, lmul(lmul(p[1], p[1]), TI) if p[1] else None); ni = linv(n)
+    return (lmul(p[0], ni) if p[0] else None, lmul(p[1], ni) if p[1] else None)
+def pord(p): return min(p[0][0] if p[0] else 10**9, (p[1][0] - 1) if p[1] else 10**9)
+def hankel_orders(mm, kmax, add, mult, inv, order, iszero):
+    M = [[mm[i + l] for l in range(kmax)] for i in range(kmax)]; out = []; acc = 0
+    for c in range(kmax):
+        piv = M[c][c]; acc += order(piv); out.append(acc); pi = inv(piv)
+        for r in range(c + 1, kmax):
+            if iszero(M[r][c]): continue
+            f = mult(M[r][c], pi)
+            for cc in range(c, kmax): M[r][cc] = add(M[r][cc], mult(f, M[c][cc]))
+    return out
+def lam_nodes(K, node):
+    out = {}
+    for j in K:
+        w = (0, 1)
+        for l in K:
+            if l != j: w = lmul(w, ser(node(j) ^ node(l)))
+        out[j] = linv(w)
+    return out
+def gram_orders(K, kmax):     # t-orders of G_1 .. G_kmax: moments m_i = sum_j lambda_j sqrt(y_j) y_j^i
+    K = sorted(K); la = lam_nodes(K, y); mm = [PZ] * (2 * kmax)
+    for j in K:
+        cur = pmul((la[j], None), (ser(C(j)), ser(D(j)) if D(j) & MASK else None)); yj = (ser(y(j)), None)
+        for i in range(2 * kmax): mm[i] = padd(mm[i], cur); cur = pmul(cur, yj)
+    return hankel_orders(mm, kmax, padd, pmul, pinv, pord, lambda p: p == PZ)
+def geo_orders(K, kmax):      # pi-orders of Gamma_1 .. Gamma_kmax: nodes x^(2j), square roots x^j
+    K = sorted(K); la = lam_nodes(K, lambda j: H.xpow(2 * j)); mm = [None] * (2 * kmax)
+    for j in K:
+        cur = lmul(la[j], ser(H.xpow(j))); X = ser(H.xpow(2 * j))
+        for i in range(2 * kmax): mm[i] = ladd(mm[i], cur); cur = lmul(cur, X)
+    return hankel_orders(mm, kmax, ladd, lambda a, b: None if a is None or b is None else lmul(a, b), linv, lambda a: a[0],
+                         lambda a: a is None)
+def S_poly(K, m):             # S_K(rho) = sum_B prod_(a<b in B) (x^a + x^b)(1 + rho x^-(a+b)), coefficients in rho
+    tot = [None] * (m * (m - 1) // 2 + 1)
+    for B in itertools.combinations(K, m):
+        Pl = [(0, 1)]
+        for a, b in itertools.combinations(B, 2):
+            c = ser(H.xpow(a) ^ H.xpow(b)); lin = (c, lmul(c, ser(H.xpow(-(a + b))))); out = [None] * (len(Pl) + 1)
+            for i, p in enumerate(Pl):
+                out[i] = ladd(out[i], lmul(p, lin[0])); out[i + 1] = ladd(out[i + 1], lmul(p, lin[1]))
+            Pl = out
+        tot = [ladd(u_, w) for u_, w in zip(tot, Pl)]
+    return tot
+def shift1(Pl):               # coefficients of S(1 + beta) (Lucas: binom(n, i) odd iff i is a submask of n)
+    out = [None] * len(Pl)
+    for n, c in enumerate(Pl):
+        if c is None: continue
+        for i in range(n + 1):
+            if (i & n) == i: out[i] = ladd(out[i], c)
+    return out
+def zero_orders(Pl):          # Newton polygon: the orders of the zeros, with multiplicity
+    pts = [(i, c[0]) for i, c in enumerate(Pl) if c is not None]; hull = []
+    for p in pts:
+        while len(hull) >= 2 and (hull[-1][1] - hull[-2][1]) * (p[0] - hull[-2][0]) >= (p[1] - hull[-2][1]) * (hull[-1][0] - hull[-2][0]): hull.pop()
+        hull.append(p)
+    out = []
+    for (i0, v0), (i1, v1) in zip(hull, hull[1:]): out += [-(v1 - v0) / (i1 - i0)] * (i1 - i0)
+    return sorted(out + [float("inf")] * pts[0][0])
+def floor_order(K, k): return -min(sum(2 << v2(j - l) for j in S for l in K if l not in S) for S in itertools.combinations(K, k))
+NAMED11 = {"horizon": ([-13, -10, -5, -2, 3, 6, 9, 14, 15], 2), "sine-led, m = 5": ([-7, -5, 3, 12, 14, 16, 17], 1),
+           "sine-led, m = 5, j = 3": ([-17, -12, 2, 6, 10, 11, 14], 1), "even, L odd": ([-16, -10, -4, 5, 7, 12, 14, 15], 2)}
+def part11(rnd):
+    # (11a)
+    check("(11a) [P] pi^(1/2)^2 = pi, pi^(1/4)^2 = pi^(1/2)", qsame(qmul(SQPI, SQPI), qs(PI1)) and qsame(qmul(QTPI, QTPI), SQPI))
+    check("(11a) [P] u + 1/pi = pi^(-1/2)", qsame(qadd(U, PIINV), qinv(SQPI)))
+    check("(11a) [P] omega + 1/pi = pi^(-1/4)", qsame(qadd(OMEGA, PIINV), qinv(QTPI)))
+    for j in range(-12, 13):
+        if j: check("(11a) [P] C_j + D_j/pi = x^j", qsame(qadd(qs(ser(C(j))), qmul(qs(ser(D(j))), PIINV)), xq(j)), j)
+    # (11b) exact identities on the named sets
+    eG, eP = qinv(SQPI), qinv(QTPI)
+    for name, (K, k) in NAMED11.items():
+        if len(K) <= 7:
+            check("(11b) [P] G_k(K) = M_K(pi^(-1/2))", qsame(G(K, k), M_at(K, k, eG)), name)
+            check("(11b) [P] Phi_k(K) = M_K(pi^(-1/4))", qsame(Phi(K, k), M_at(K, k, eP)), name)
+        m = len(K) - 2 * k; gam = sigma_over_V(K, m)
+        check("(11b) [P] Gamma_k(K) = M_K(0) = sigma_m(x^K)/V(x^K)", qsame(M_at(K, k, ZERO4), qs(gam)), name)
+        check("(11b) [P] Gamma_k(2K) = Gamma_k(K)^2", lsame(sigma_over_V([2 * j for j in K], m), lmul(gam, gam)), name)
+    # (11c), (11d) on samples
+    sets = [K for K, _ in NAMED.values()] + [K for K, _ in NAMED11.values()] + [K for K, _ in SETS10]
+    sets += [[-19, -6, 2, 7, 8, 11, 13, 16, 17], [-17, -14, -10, -7, 1, 4, 5, 12, 13]]
+    while len(sets) < 30:
+        N = rnd.choice([6, 7, 8, 9, 10, 11]); K = sorted(rnd.sample(range(-20, 20), N))
+        if len(set(D(j) & MASK for j in K)) == N: sets.append(K)
+    for K in sets:
+        N = len(K); kmax = min(N // 2, 4)
+        L = gram_orders(K, kmax); L2 = gram_orders([2 * j for j in K], kmax); Gm = geo_orders(K, kmax); Gm2 = geo_orders([2 * j for j in K], kmax)
+        for k in range(1, kmax + 1):
+            l, l2, g, g2 = L[k - 1], L2[k - 1], Gm[k - 1], Gm2[k - 1]; th = l2 / 2 - l
+            check("(11d) [T] R(k) on the claim-11 samples, k <= 4 (Hankel elimination)", th == (N % 2) * (l % 2) / 2, (K, k))
+            check("(11b) [P] ord Gamma_k(2K) = 2 ord Gamma_k(K)", g2 == 2 * g, (K, k))
+            if N % 2 and l % 2:
+                check("(11d) [T] (Gamma): |K| odd, L odd: ord Gamma >= L + 1", g >= l + 1, (K, k))
+                check("(11c) [P] (ii) sine-led: ord Gamma(2K) >= 2L + 2, so 2K is sine-led and L(2K) = 2L + 1", g2 >= 2 * l + 2 and l2 == 2 * l + 1, (K, k))
+            else:
+                check("(11d) [T] (Gamma): ord Gamma = L", g == l, (K, k))
+                if N % 2 == 0: check("(11c) [P] (i) even K: L(2K) = ord Gamma(2K) = 2 ord Gamma(K) = 2L", l2 == g2 == 2 * g == 2 * l, (K, k))
+                else: check("(11c) [P] (ii) cosine-led odd K: 2K is cosine-led and L(2K) = 2L", l2 % 2 == 0 and l2 == 2 * l, (K, k))
+            if N % 2: check("(11d) [T] (Gamma-par): ord Gamma_k(K) even for |K| odd", g % 2 == 0, (K, k))
+            if N <= 11 and l == floor_order(K, k):
+                check("(11c) [P] (iv) no cancellation: L even and theta = 0", l % 2 == 0 and th == 0, (K, k))
+    # (11e) zero picture, and (11c)(iii)
+    for K, k, j in [([-7, -5, 3, 12, 14, 16, 17], 1, 1), ([-17, -12, 2, 6, 10, 11, 14], 1, 3), ([-17, -14, -10, -7, 1, 4, 5, 12, 13], 1, 1),
+                    ([4, 6, 12, 14, 20, 22, 28], 1, None), ([-16, -13, -7, -2, 1, 4, 8, 15], 1, None)]:
+        N = len(K); m = N - 2 * k; l = gram_orders(K, k)[k - 1]; th = gram_orders([2 * x for x in K], k)[k - 1] / 2 - l
+        g = geo_orders(K, k)[k - 1]; Pl = S_poly(K, m); zb = zero_orders(shift1(Pl)); zr = [z for z in zero_orders(Pl) if z != 0]
+        esc = [z for z in zb if z <= 0]
+        check("(11e) [T] (Z): no zero of S_K(1 + beta) with 0 < ord beta < 1", not any(0 < z < 1 for z in zb), K)
+        if j is None: check("(11e) [T] (Z): cosine-led or even set: no escaped zero", esc == [] and th == 0, K)
+        else:
+            check("(11e) [T] (Z): odd sine-led set: one escaped Galois pair, ord beta = 0, -2^j and ord rho = +-2^j",
+                  l % 2 == 1 and sorted(esc) == [-(1 << j), 0] and sorted(zr) == [-(1 << j), 1 << j], (K, zb, zr))
+            check("(11e) [T] ord Gamma_k(K) - L = 1 + 2^j", g - l == 1 + (1 << j), K)
+        check("(11c) [P] (iii) theta = e/4 and L = ord Gamma - e/2 + sum of escaped ord beta", th == len(esc) / 4 and l == g - len(esc) / 2 + sum(esc), K)
+
 def main():
     rnd = random.Random(20261012)
     part1(rnd); part7(rnd)
@@ -402,6 +575,7 @@ def main():
         n += 1; analyse(R, "random"); dilation(R)
     part_square_law(random.Random(20261013))
     part10(random.Random(20261014))
+    part11(random.Random(20261015))
     for k in sorted(COUNT): print("%5d  %s" % (COUNT[k], k))
     print("all claims asserted.  The prize is not proved.")
 if __name__ == "__main__":

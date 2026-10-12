@@ -614,9 +614,9 @@ Neither is proved here. (S-univ) involves only universal objects and is the natu
 
 *Harnesses `experiments/o026qe_fold_halves.py` (about 2 min; sections 18–24), `experiments/o026qf_seven_point_law.py` (4 to 6 min;
 section 25), `experiments/o026qg_square_root_jets.py` (about 2 min; section 26), `experiments/o026qh_nine_point_fold.py` (about 3 min;
-section 27), `experiments/o026qi_dilation_every_odd_n.py` (about 2 min; section 27.5e) and `experiments/o026qj_two_tree_cap.py`
-(about 90 s; section 27.5f), `experiments/o026qk_even_ties.py` (about 50 s; section 27.5f) and
-`experiments/o026ql_general_trie.py` (about 70 s; section 27.5f). The model is that of addenda 2–3: `x = 1 + π` over `F₂[[π]]`, `T = x + 1/x`, all
+section 27), `experiments/o026qi_dilation_every_odd_n.py` (about 4 min; sections 27.5e and 27.5g), `experiments/o026qj_two_tree_cap.py`
+(about 2 min; section 27.5f), `experiments/o026qk_even_ties.py` (about 50 s; section 27.5f), `experiments/o026ql_general_trie.py` (about 90 s;
+section 27.5f) and `experiments/o026qm_direction_twist.py` (about 30 s; section 27.5g). The model is that of addenda 2–3: `x = 1 + π` over `F₂[[π]]`, `T = x + 1/x`, all
 orders are `T`-orders, `y(j) = Box_{1+4j}`, `S = s_{4321}(y)`, skeleton `= ord S − e_min`, `W` = the largest 2- or 4-sum order (§16). New notation:
 `C_m = Box_{2m+1}` (with `C_{−1−m} = C_m`), `D_m = x^m + x^{−m}`, `S_m = D_m/T` (the sine), `parent(j) = j/2` for even `j` and `(−1−j)/2` for odd `j`,
 `φ(m) = x^m/(1 + x^m)`, and `θ = x·d/dx`. The results come from three lines of attack run in parallel on a scratch workbench: the generic order
@@ -2462,6 +2462,83 @@ trees, and a recursion-level form of the cap. The top step of the condensation r
 - So for `N ≥ 9` the accounting must use the excess directly (framework §173: at nine points `u = 0` except on three-pair seeds), not the
   seven-point split. The model is exact only below `3n/4`, so values above that are model values.
 
+### 27.5g The Artin–Schreier coordinate `[P]` / `[T]` / `[C]`
+
+**Picture.** Put every configuration on one line, `z_j(v) = C_j + v·D_j`. At `v = u` the points are the roots `√y_j`, and at `v = ω` the
+folded roots. The line meets the two roots of `v² + v = 1/T`, which are `1/π` and `1 + 1/π`. There it passes through the geometric points
+`x^j` and their reflections `x^{−j}`. Measure from the first root, `ε = v + 1/π`. The fold points are `ε = π^{−1/2}, π^{−1/4}, π^{−1/8}, …`,
+so each fold appends one binary digit to the exponent of `ε`. At `ε = 0` sits the geometric minor, which folds by pure Frobenius. So a fold
+is Frobenius plus one sine bit.
+
+**Statements** (harness `experiments/o026qi_dilation_every_odd_n.py`, claim 11). Let `m = |K| − 2k`.
+- `[P]` *Coordinates.* `C_j + D_j/π = x^j`, `u + 1/π = π^{−1/2}` and `ω + 1/π = π^{−1/4}`. The `m`-th fold point is `1/π + π^{−2^{−m−1}}`.
+- `[P]` *One series.* `G_k(K) = M_K(π^{−1/2})` and `Φ_k(K) = M_K(π^{−1/4})`, where `E_n = 1 + x^{−n}` and
+  `M_K(ε) = Σ_S Π_{j∈S} x^j(1 + εE_{2j}) / Π_{j∈S, l∉S} (x^j + x^l)²(1 + εE_{j+l})²`.
+- `[P]` *Geometric minor.* `Γ_k(K) := M_K(0) = s_{δ_m}(x^K)/V(x^K)`, with `δ_m` the staircase. For `σ₅` this is `δ₅ = (4,3,2,1,0)`, the
+  `s_{4321}` of §9. It folds by Frobenius: `Γ_k(2K) = Γ_k(K)²`.
+- `[P]` *Staircase polynomial.* `S_K(ρ) = s_{δ_m}(x^K + ρx^{−K})` has degree `C(m,2)`, which is 10 for `σ₅` at every `N`. Its committee
+  form is `Σ_B Π_{a<b∈B}(x^a + x^b)(1 + ρx^{−(a+b)})`, and each committee's zeros `x^{a+b}` sit at `ord(1 + ρ) = 2^{v₂(a+b)}`.
+- `[C]` **(Γ).** `ord G_k(K) = ord Γ_k(K)`, except when `|K|` is odd and `L = ord G_k(K)` is odd; then `ord Γ_k(K) ≥ L + 1`. Also **(Γ-par)**:
+  `ord Γ_k(K)` is even whenever `|K|` is odd.
+- `[C]` **(Z), zero picture.** Every zero of `S_K` has `ord(1 + ρ) ≥ 1`, except for an odd sine-led set, where exactly one Galois pair
+  escapes to `ρ ~ π^{±2^j}` with `j ≥ 1`.
+
+**Proofs.**
+- *Coordinates.* `t = π/q` with `q = √x = 1 + π^{1/2}`, so `u = q/π`. Also `√u = r/π^{1/2}` with `r = √q`, and `C_j = (x^{j+1} + x^{−j})/π`.
+- *One series.* At `v = 1/π + ε` we have `z_j = x^j(1 + εE_{2j})` and `z_j + z_l = (x^j + x^l)(1 + εE_{j+l})`. Substitute these into
+  `G_k = Σ_S Π_S z_j / Π_∂(z_j + z_l)²`; the same sum at the folded roots is `Φ_k`.
+- *Geometric minor.* Laplace-expand along the `k` columns `√Z·Z^b`. With `W = √Z`, the alternant has exponents `{0,2,…} ∪ {1,3,…,2k−1}`,
+  which is `s_{δ_m}(W)·V(W)`, and `V(Z) = V(W)²`.
+- *Reductions.*
+  - (i) (Γ) on even sets gives the flat law at every `k`: `L(2K) = ord Γ(2K) = 2·ord Γ(K) = 2L`.
+  - (ii) (Γ) together with `0 ≤ θ ≤ 1/2` gives R(k) on odd sets. A cosine-led `K` cannot have a sine-led `2K`. For a sine-led `K`,
+    `ord Γ(2K) ≥ 2L + 2`, so `L(2K) = 2L + 1`.
+  - (iii) (Z) gives `θ = e/4`, where `e` is the number of escaped zeros, and `ord Γ − L = 1 + 2^j`. This is because no zero lies in the
+    annulus `0 < ord(1+ρ) < 1`, so on both circles the order is `v(lc) + Σ min(ord β, ord β_i)`.
+  - (iv) If `G_k` does not cancel, then `L` is the even committee floor and `θ = 0`.
+
+**Checks `[T]`** (claim 11 and twins23). R(k) for all `k ≤ ⌊N/2⌋`, `N = 6`–`13`: 144 of 144. (Γ) 213 of 213, (Γ-par) 258 of 258, (Z) 92
+of 92; on the four sine-led sets `ord Γ − L = 1 + 2^j` with `j ∈ {1, 3}`. The horizon tie of (C-a) survives at `ε = 0`, as a tie of
+geometric minors: `−52 − 48` against `−50 − 50`.
+
+**Gaps.** (Γ) at `k ≥ 2` is open; at `k = 1` it is the twist identity together with the floor of Theorem 27.11. (Γ-par) and (Z) are open at
+every `k`, and the bounds `0 ≤ θ ≤ 1/2` at `k ≥ 2`. Route 3 does not need (C-a). The prize is not proved.
+
+**The direction twist: where the `−1` and the parity of `N` come from `[P]` / `[C]`** (harness `experiments/o026qm_direction_twist.py`,
+about 30 s).
+
+*Picture.*
+- The Box points `y_j` and the geometric points `x^{2j}` have the same chords up to a unit twist: `y_a + y_z = (x^{2a} + x^{2z})·ρ_{a+z}`, with
+  `ρ_n = C_n/x^n = 1 + E_n²/π`.
+- Move a cherry `{p, p+s}` by `δ`, with `ℓ = v₂δ < β = v₂s`. Each chord from a moving point to a fixed point gains a factor `1 + η`, where
+  `η = E_δ²/(π x^n C_n)`. Its order is `2^ℓ − 1/2`: the tangent order minus one half.
+- The cherry's two points pair off the linear terms: `η + η′` has order `2^ℓ + 2^β − 1`.
+- The square survives: `ηη′` has order `2^{ℓ+1} − 1`, which is odd.
+- So every direction is corrected by `1 + r·u`, with `ord u = 2^{ℓ+1} − 1` and `r` the number of fixed points. For `σ_m`, `r = m − 2 ≡ N (mod 2)`.
+  **This is where the parity of `N` enters.**
+- The correction matters only where the geometric digit has cancelled below `2^{ℓ+1} − 1`.
+  - An ordinary direction has its digit at `2^ℓ`, so it is untouched.
+  - At an odd-led direction (lone point at depth `ℓ − 1`), the geometric `2^ℓ` digits cancel. For odd `N` the twist then lands at exactly
+    `2^{ℓ+1} − 1`. **That is the odd-led extra of Theorem 27.14, and it is the sine bit.** For even `N` it is invisible.
+
+*Statements `[P]`.*
+1. Chord twist: `ρ_n = 1 + E_n²/π`.
+2. One move: the factor is `1 + η` with `η = E_δ²/(π x^n C_n)`.
+3. Cherry pairing: `ord(η + η′) = 2^ℓ + 2^β − 1` and `ord(ηη′) = 2^{ℓ+1} − 1`.
+4. Direction twist lemma: `ρ_box/ρ_geo = 1 + r·u + h`, with `ord h > 2^{ℓ+1} − 1`.
+5. Jet midpoint lemma: for the jet `V(x, p, p+s)` with `v₂(x − p) = ℓ − 1`, `ord(ρ_geo − 1) ≥ 2^{ℓ+1}`, because the order-`2^ℓ` terms
+   `x^δ + x^{2(p−x)}` cancel (`v₂(2(p−x) − δ) ≥ ℓ + 1`). Hence `ord(ρ_box − 1) = 2^{ℓ+1} − 1` exactly. This is a direct proof of the odd-led extra:
+   it is the paired twist `ηη′`.
+6. Direction transfer: Box and geometric directions have the same order below `2^{ℓ+1} − 1`. At an odd-led direction of `σ₅` (`r = 3`), the
+   geometric order is strictly above the Box order.
+7. Conditional (Γ): in the models of Theorems 27.13–27.16, assume two things: the code-weight formula holds for the geometric configuration,
+   and the minimal word is unique. Then `L ≡` (the number of odd-led directions used) `mod 2`. Moreover the geometric weight is `≥` the Box
+   weight, with equality iff no odd-led direction is used. So (Γ) holds in those models.
+
+*Gaps.* Statement 7's inputs are `[C]`: the geometric copy of the cross-term bound and of the code-weight formula, and the case of two odd-led
+directions in one minimal word. Also open: (Γ) outside those models (several lone points, general tries, split committees), even `N` beyond
+the direction level, the escaped Galois pair, and (Γ-par).
+
 ### 27.6 What remains for `N ≥ 9`
 
 The recursion is now: **facet law (jets) → condensation → excess adds → floors as iterated cherry deletions.** Since independent ties add
@@ -2483,6 +2560,9 @@ pattern. What it still needs:
 6. **The dilation law for `σ₅` at `N ≥ 9`.** `[T]` It holds on 168 sets with `N = 9, 11, 13` and has no counterexample. The facet case is
    Theorem 27.11. By the square law, the parity rule R(k) and the bit-0 lemma (§27.5e), it reduces to a single input, a clean
    condensation pair at every level (Theorem 27.15).
+   In the Artin–Schreier coordinate (§27.5g) it reduces instead to (Γ): the minor has the order of the geometric Schur minor
+   `s_{δ_m}(x^K)/V(x^K)`, except for odd sine-led sets. This needs no clean pairs. The direction twist proves (Γ) one direction at a time,
+   and in the code-weight models given two inputs.
 
 **Status.** New `[P]`:
 - the fold lemma and ball factorisation;
@@ -2544,4 +2624,8 @@ The nine-point upper half, uniformity in `N`, lemma (U) and the carries are open
 - *New `[P]` (§27.5e):* the exact square law `G_k(2J) = Φ_k(J)²`; the parity rule R(k) at `k = 1` for both parities (the twist identity and
   the bit-0 lemma); and Theorem 27.15: `σ₅` dilates at every odd `N`, given clean condensation pairs (C-a), which are `[C]` (harness
   `experiments/o026qi_dilation_every_odd_n.py`, claims 9–10).
+- *New `[P]` (§27.5g):* the Artin–Schreier coordinate. The minors `G_k` and `Φ_k`, and every further fold, are values of one series at
+  `ε = π^{−1/2}, π^{−1/4}, …`, and at `ε = 0` sits the geometric Schur minor `s_{δ_m}(x^K)/V(x^K)`, which folds by Frobenius. The direction
+  twist lemma shows the odd-led extra `2^{t+1} − 1` is the paired twist `ηη′`, present exactly when `N` is odd (harness
+  `experiments/o026qm_direction_twist.py`).
 - **The prize is not proved.**
