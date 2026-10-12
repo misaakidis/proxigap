@@ -4803,6 +4803,29 @@ independent `ξ_k` and Box points `y_k = c(ξ_k + 1/ξ_k)`, `D_conj = Σ_k ξ_k^
 - `[X]` / `[D]` (NR) cannot be reached by a characteristic-2 count: the surplus is a mod-8 condition. So **(DK) ⟸ (M2) at the birth
   level + (NR) + the five-point derivative lemma** (claim 40, `[T]`). The prize is not proved.
 
+**Fold-time for R1: (NR) runs backwards — it is R1 for the quotient one fold earlier `[P]` / `[T]` / `[X]` / `[C]`** (harness `experiments/o026qo_lift_depth.py`, claim 56).
+- `[P]` (a) *Root-level gluing.* For a root `β` of `Q` with `t = v₂(β^{n/2} + 1)`, the identity `β^n + 1 = (β^{n/2}+1)² − 2β^{n/2}` gives:
+  - `v₂(β^n+1) = 2t` if `t < 1/2`;
+  - `v₂(β^n+1) = 1` (the carry alone) if `t > 1/2`;
+  - `v₂(β^n+1) ≥ 1` if `t = 1/2`.
+  
+  Both levels' values are root sums of these quantities. Kink roots sit exactly at the tie `t = 1/2`, and surplus roots (`t > 1`) reach level
+  `n` only through the carry digit.
+- `[X]` So a surplus at level `n/2` is invisible one fold later, and (NR) does not follow forwards in fold-time.
+  - Witnesses (even attainment): nine points `{1,5,9,13,21,33,41,53,61}` (surplus 64), and the named eleven-point class set on some lift
+    words (surplus 48).
+  - Both are frozen at level `n` (`v(G) = n + λ_B`).
+- `[P]` (b) *Backwards.* By claim 54(b), `Gauss_{n/2}(Q) = λ_B − Def`. So `Sur = v(Q(ζ_n)) − Gauss_{n/2}(Q)` is `Q`'s own closeness at level
+  `n/2`: **(NR) is R1 for `Q` one fold back.** The induction runs backwards in fold-time.
+- `[T]` (EX) In 840 words, `Def` and `Sur` are never both positive. With `Def = Sur` (claims 54–55 and the derivative lemma), (EX) forces
+  `Def = Sur = 0`, which is (DK).
+- `[P]` (c) All `D*(a)` of one configuration agree mod 8, so any strict margin in (M2) is at least 8.
+- `[T]` (d) *Decoupling of broken pairs* (240 odd-attainment orbits).
+  - `|A| = 2`: `ord c_ab − max(D*(a), D*(b))` is in `{0, 8, 16, 24}` when the two `D*` differ, and in `{24, 48, 56, 64}` when they are equal.
+  - `|A| = 3`: the margin is at least 48. `|A| = 4`: at least 136.
+- `[C]` (M2″) `ord c_ab ≥ max(D*(a), D*(b))`, strictly when the two are equal. With (c) it gives (M2) at every level with margin `≥ 8`.
+  **(DK) ⟸ (M2″) + (EX) + the five-point derivative lemma**, or with (EX) replaced by backward R1 for `Q`. The prize is not proved.
+
 **What remains, in CORE2's terms.**
 - CORE2 (framework §§166, 178) needs `G ≠ 0` and a seed birth bound `B(n)` linear in `n`. The data give `B(64) = 184` and `B(128) ≥ 344`.
 - Skeleton half: `[P]` wherever the uniform law is proved (`≤ 2n − 36`). It transfers to the true skeleton below `3n/4` `[P]`, and above `3n/4` by

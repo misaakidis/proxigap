@@ -790,7 +790,27 @@ Claims.
       condition, while (a) is a mod-2 identity: antipodal and coincident agree only mod 2, and at x = 1, where the polygon lives,
       x^(n/2) = 1 + (n/2) T + ... is not -1.  With (lambda') and the derivative lemma, claim 54 gives Def = Sur, so (DK) is now
       exactly (M2) + (NR) + the five-point derivative lemma.  [T] (NR) holds on every odd-attainment orbit (Sur = 0, claim 54).
-Runtime: about 130 s at load about 5 (claims 47-55 about 29 s).  The prize is not proved.
+  (56) [P] / [T] / [X] / [C] Fold-time: (M2) from a decoupling law, and (NR) one fold back, not forward.
+      [P] (a) Root-level gluing.  For a root beta of Q (a unit; all its roots lie in v(T) >= 0) put t = v2(beta^(n/2) + 1).  From
+      beta^n + 1 = (beta^(n/2) + 1)^2 - 2 beta^(n/2) (2cos 2theta = (2cos theta)^2 - 2):  v2(beta^n + 1) = 2t for t < 1/2, = 1 for t > 1/2,
+      >= 1 for t = 1/2.  By Galois invariance v2 Q(zeta_2n) = v2(c) + (1/n) sum_beta v2(beta^n + 1) and v2 Q(zeta_n) = v2(c) +
+      (2/n) sum_beta v2(beta^(n/2) + 1).  Kink roots (v(T) = 1/n) sit exactly at the tie t = 1/2; surplus roots (crowding zeta_n^a, t > 1)
+      enter level n only through the carry, v2(beta^n + 1) = 1 whatever t is.  So a surplus at level n/2 is invisible one fold later, and
+      [X] (NR) is not implied by the next level's non-accident.  [T] Witnesses: nine points {1,5,9,13,21,33,41,53,61} with Sur = 64 and the
+      named eleven-point class set with Sur = 48 (even attainment), both with Def = 0, no kink and v(G) = n + lambda_B at level n; in all
+      840 scratch words (dk.py) Sur reaches 64 while level n stays frozen.
+      [P] (b) (NR) is R1 for Q one fold back: by claim 54(b), Gauss_(n/2)(Q) = lambda_B - Def, so Sur = v(Q(zeta_n)) - Gauss_(n/2)(Q) is Q's own
+      closeness at level n/2, and (NR) says Q is decided within a full turn there (claim 49 at level n/2).  The induction runs backwards
+      in fold-time.  [T] Def and Sur are never both positive (840 words); with Def = Sur (claims 54-55 and the derivative lemma) that
+      exclusion (EX) would give Def = Sur = 0, i.e. (DK).
+      [P] (c) All D*(a) of one configuration agree mod 8 (each E_as is a sum of three powers 2^v with v >= 2), so any strict (M2) margin is >= 8.
+      [T] (d) Decoupling of broken pairs, on all 240 odd-attainment orbits (scratch mixed_all.py, logs mixed9b/mixed11b): ord c_ab -
+      max(D*(a), D*(b)) is 0, 8, 16 or 24 when D*(a) != D*(b), and 24, 48, 56 or 64 when they are equal; |A| = 3 lies >= 48 above the
+      max, |A| = 4 >= 136.  The (M2) margin (>= 16) is set either by a pair (D*_min, D*_min + 8) with c_ab = max + 8, or by a tie
+      (D*_min, D*_min) with +24, or by a pair (D*_min, D*_min + 24) with c_ab = max.  [D] Committee reading: Delta_a W^(.b) and W^(a) share
+      the leading committee S_a (spectators eta_b^4 against eta_b^2 eta_b'^2, apart by n + 4), and the committees meeting pair b cancel
+      in b-orbits.  [C] (M2'') ord c_ab >= max(D*(a), D*(b)), strictly on ties: it gives (M2) at every level with margin >= 8 by (c).
+Runtime: about 130 s at load about 5 (claims 47-56 about 30 s).  The prize is not proved.
 """
 import itertools
 import random
@@ -3290,6 +3310,46 @@ def part55():
           f"lambda_B = D*_min under odd attainment, deeper under even (nine-point checks) [{time.time() - t:.0f} s]")
 
 
+def part56():
+    t = time.time()
+    n, m = 64, 32
+    # (a) adjacent levels see disjoint root populations: a surplus of n/2 and more at level n/2 under a frozen level n
+    for S, L, sur in (((1, 5, 9, 13, 21, 33, 41, 53, 61), (0, 0, 1, 1, 0, 0, 1, 0, 0), 64),
+                      ((1, 5, 9, 13, 17, 21, 25, 37, 49, 53, 57), (1, 1, 0, 1, 1, 1, 0, 0, 0, 1, 0), 48)):
+        r = _q_data([c + n * b for c, b in zip(S, L)])
+        assert r['vq'] - r['A2'] == sur and r['A2'] == r['lamB']           # Sur = sur, Def = 0
+        assert len(r['at1']) == 1 and r['vG'] == n + r['lamB']               # level n frozen, no kink
+    # (b) decoupling: ord c_ab >= max(D*(a), D*(b)), with >= 24 more when D*(a) = D*(b); |A| = 3 at least 48 above the max
+    for S, L in (((1, 5, 9, 13, 17, 21, 33, 37, 41), (1, 0, 1, 0, 0, 0, 1, 0, 0)), ((1, 5, 9, 13, 17, 21, 33, 41, 49), (0, 0, 1, 0, 0, 1, 0, 0, 1)),
+                 ((1, 5, 9, 13, 17, 21, 33, 37, 49), (0, 0, 0, 1, 1, 1, 1, 1, 1))):
+        ks = [c + n * b for c, b in zip(S, L)]
+        cls = [k % n for k in ks]
+        pairs = [(i, cls.index(c + m)) for i, c in enumerate(cls) if c < m and c + m in cls]
+        sing = [i for i in range(len(ks)) if not any(i in pr for pr in pairs)]
+        Ess = sum(2 ** v2(ks[a] - ks[b]) for a, b in itertools.combinations(sing, 2))
+        D = {pr: m + 8 * (len(pairs) - 1) + 20 + Ess + 2 * sum(2 ** v2(ks[s] - ks[pr[0]]) for s in sing) for pr in pairs}
+        assert len({d % 8 for d in D.values()}) == 1
+        W = {}
+        for r in range(len(pairs) + 1):
+            for A in itertools.combinations(pairs, r):
+                kk = ks[:]
+                for a, a2 in pairs:
+                    if (a, a2) not in A:
+                        kk[a2] = ks[a]
+                W[A] = _half2(kk)
+        for r in (2, 3):
+            for A in itertools.combinations(pairs, r):
+                c = frozenset()
+                for rr in range(r + 1):
+                    for Bs in itertools.combinations(A, rr):
+                        c = c ^ W[Bs]
+                top = max(D[pr] for pr in A)
+                need = top + (48 if r == 3 else (24 if len({D[pr] for pr in A}) == 1 else 0))
+                assert _ord2(c) >= need
+    print(f"(56) adjacent levels: surplus 64 and 48 at level n/2 under a frozen, kink-free level n; decoupling of broken pairs "
+          f"(ord c_ab >= max D*, +24 on ties, +48 for three) on three nine-point orbits [{time.time() - t:.0f} s]")
+
+
 if __name__ == "__main__":
     t0 = time.time()
     F7, F11 = part1_2_3()
@@ -3341,4 +3401,5 @@ if __name__ == "__main__":
     part53()
     part54()
     part55()
+    part56()
     print(f"all claims hold [{time.time() - t0:.0f} s].  The prize is not proved.")
