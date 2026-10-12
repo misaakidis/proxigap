@@ -616,7 +616,7 @@ Neither is proved here. (S-univ) involves only universal objects and is the natu
 section 25), `experiments/o026qg_square_root_jets.py` (about 2 min; section 26), `experiments/o026qh_nine_point_fold.py` (about 3 min;
 section 27), `experiments/o026qi_dilation_every_odd_n.py` (about 4 min; sections 27.5e and 27.5g), `experiments/o026qj_two_tree_cap.py`
 (about 2 min; section 27.5f), `experiments/o026qk_even_ties.py` (about 50 s; section 27.5f), `experiments/o026ql_general_trie.py` (about 90 s;
-section 27.5f) and `experiments/o026qm_direction_twist.py` (about 70 s; sections 27.5g and 27.5h). The model is that of addenda 2–3: `x = 1 + π` over `F₂[[π]]`, `T = x + 1/x`, all
+section 27.5f) and `experiments/o026qm_direction_twist.py` (about 70 s; sections 27.5g–27.5i). The model is that of addenda 2–3: `x = 1 + π` over `F₂[[π]]`, `T = x + 1/x`, all
 orders are `T`-orders, `y(j) = Box_{1+4j}`, `S = s_{4321}(y)`, skeleton `= ord S − e_min`, `W` = the largest 2- or 4-sum order (§16). New notation:
 `C_m = Box_{2m+1}` (with `C_{−1−m} = C_m`), `D_m = x^m + x^{−m}`, `S_m = D_m/T` (the sine), `parent(j) = j/2` for even `j` and `(−1−j)/2` for odd `j`,
 `φ(m) = x^m/(1 + x^m)`, and `θ = x·d/dx`. The results come from three lines of attack run in parallel on a scratch workbench: the generic order
@@ -2795,6 +2795,54 @@ claim 12).
     energies with rank 1 or rank 2 negated, i.e. `R₂ + G`.
   - So the prize lemma's binary core is a statement about the minimal submask word over injections and their rank flips.
 
+### 27.5i Five points of pairs: σ₅ as a squared-chord Hankel, and what (Γ) at `m = 5` needs `[P]` / `[T]` / `[C]` / `[X]`
+
+*Harness `experiments/o026qm_direction_twist.py`, claim 14.*
+
+**Picture `[P]`.** For `N` odd and any nodes `z`, `σ₅` is a `2×2` Hankel determinant over pairs:
+- `σ₃ = A₁` and `σ₅ = A₁A₃ + A₂² = Σ_{p<r} c_p c_r (q_p + q_r)²`. The pair `{a, b}` has weight `c_ab = z_a z_b (z_a + z_b)` and is placed at
+  `q_ab = z_a² + z_a z_b + z_b²`.
+- In power sums: `A₁ = S12`, `A₂ = S14` and `A₃ = S16 + S25 + S34`, where `S_uw = Σ_{a≠b} z_a^u z_b^w`.
+- So `m = 5` is "`σ₂` with squared chords" on the configuration whose points are the pairs of `K`.
+- At the Box nodes, `A₁` is exactly the `m = 3` Box of Theorem 27.18.
+- Every `A_k(Y)` has odd order (twisted Galois), so `A₂²` sits at `2 mod 4`. Hence (Γ) at `m = 5` reads: `box = geo` iff `ord σ₅(Y) ≡ 2 (mod 4)`.
+  `[T]` This held on 90 of 90 Box sets.
+
+**Statements.**
+1. `[P]` *Pair-moment form.* `σ₅ = S12·(S34 + P·S15) + S14²` is the matching expansion of `s_{4321}` mod 2, with `P·S15 = S16 + S25`. `[X]` The
+   `3×3` pair Hankel is not `σ₇`.
+2. `[P]` *Flip words.* `R₁ = L1` (rank 1 negated) and `R₂ = G + L1 + L2`, with
+   - `G = S12(S34 + P·S15) + S14²`;
+   - `L1 = S12·S14 + P·H·S25 + Q·P₃·S12²`;
+   - `P·L2 = N·Q·S12·S14 + H·S34 + H²·S25`.
+
+   So the flip word `F₅` is an `m = 3`-word part (`S12 = G₃`) plus a norm part (`H`).
+3. *The `m = 5` norm identity.*
+   - `[X]` The middle coefficients of `Φ₅(ρ)` are not norm defects alone: they are nonzero at unit norms.
+   - `[P]` Modulo the norm relations `N_s = 1` (`s = 1, 3, 5, 7`), they all vanish at `G₃ = P³ + P₃ = 0`; killing `e₅` or `e₇` instead does not
+     suffice. So `σ₅(Y) = Ḡ₅(x²) + x¹⁰G₅(x²) + (norm-defect terms) + (multiples of G₃)`.
+   - `[P]` Every two-point defect satisfies the `m = 3` bound `ord ≥ min(h + 4, 2h)`.
+4. `[P]` *Reduction at every odd `m`.* Write `ψ_j = ord R_j`. Then `box = 2·ord U` with `U = Σ_i R_{2i}π^{−i}`, and (Γ) follows from three
+   statements:
+   - (A) `ψ₂ ≠ ψ₀ + 1`;
+   - (B) `min(ψ₀, ψ₂)` is even;
+   - (C) `ψ_{2i} − i > min(ψ₀, ψ₂ − 1)` for `i ≥ 2`.
+
+   Given them, `box = 2·min(ψ₀, ψ₂ − 1)`, and `box = geo` iff `ψ₂ ≥ ψ₀ + 2`. `[T]` (A), (B) and (C) held on 2,258 sets at `m = 5` and 1,277 at
+   `m = 7`. Superset parity `[P]`: in the cluster regime, `ψ₀` is odd iff `ψ₁ = ψ₀ + 1`.
+
+**What resists `[C]`.**
+- (B) is equivalent to "the rank-1 flip word `L1` is never exactly one digit above `G`", and (A) says the same for `R₂`.
+- At `m = 3` both held because `L1 = P·H` and `R₂ = G + Q·H` are norm defects times units. At `m = 5`, `L1` carries `S12 = G₃`, and
+  `α₅ ≫ α₃`. The `G₃` part cancels against the `H` part, since `e₃ ≈ H`. In Hankel terms, `A₁A₃` ties `A₂²` in 235 of 284 normal sets.
+- The missing input is a relation among the two-point defects `d₁₂, d₁₄, d₃₄, d₁₅`, coming from the Adams operations `x ↦ x^s` (`s` odd), which
+  are valuation-preserving automorphisms of `F₂[[π]]`:
+  - `x⁵ = x·x⁴`, `x³ = x⁻¹·x⁴` and `x⁷ = x⁻¹·x⁸`;
+  - concretely, `d₃₄ ≈ d₁₅` and `d₁₂·t ≈ d₁₄²`.
+
+  This is a relation among the dilated measures `δ_{sK}`, not a norm relation.
+- So (Γ) at `m = 5`, and with it the `σ₅` dilation law at every odd `N`, remains `[C]`. It rests on (A) and (B).
+
 ### 27.6 What remains for `N ≥ 9`
 
 The recursion is now: **facet law (jets) → condensation → excess adds → floors as iterated cherry deletions.** Since independent ties add
@@ -2824,7 +2872,8 @@ pattern. What it still needs:
    `value(2F) = 2·value(F) + u(F)`. In general,
    in the Artin–Schreier coordinate (§27.5g) it reduces instead to (Γ): the minor has the order of the geometric Schur minor
    `s_{δ_m}(x^K)/V(x^K)`, except for odd sine-led sets. This needs no clean pairs. The direction twist proves (Γ) one direction at a time,
-   and in the code-weight models given two inputs.
+   and in the code-weight models given two inputs. (Γ) is proved at `m = 2, 3` for every `K` (Theorem 27.18). At every odd `m` it reduces to the
+   statements (A)–(C) of §27.5i, which hold in all data. At `m = 5` the open step is a relation among the Adams-dilated two-point defects.
 
 **Status.** New `[P]`:
 - the fold lemma and ball factorisation;

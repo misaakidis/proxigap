@@ -64,7 +64,21 @@ Claims (each asserted below with counts; seed 5).
         o026qe (8) to the plain law, the 17-point two-cube set, NT1, LS9, RES13) and on random sets.  As a Lucas statement:
         cosine-led K: U(K) w(E_5) <= e_C + W_even - 1; sine-led K: ord_T sigma_5 = min(w(E_5), w(flip word)) - 1 <= e_C + W_even - 1.
         [X] U(K) alone fails on sine-led sets: K = {9,12,21,29,33,38,39}, w(E_5) = 36 > 31 >= ord_T sigma_5 = 27.
-Runtime: about 70 seconds.  The prize is not proved.
+  (14) m = 5: the pair-moment form and the m = 5 norm identity (note section 27.5i).  S_uw = sum_(a != b) x^(ua+wb) = P_u P_w + P_(u+w),
+      P_s = sum_(v in K) x^(sv), Q_s = P_(-s), N_s = P_s Q_s, H = 1 + N_1, R_j and psi_j = ord R_j as in (13b).
+  (14a) [P] For N odd and any nodes z: sigma_3 = A1 and sigma_5 = A1 A3 + A2^2 = sum_(p<r) c_p c_r (q_p + q_r)^2, a 2x2 Hankel of the
+        pair measure (weight c_ab = z_a z_b (z_a + z_b) at q_ab = z_a^2 + z_a z_b + z_b^2); A1 = S12, A2 = S14, A3 = S16 + S25 + S34.
+        At the Box nodes A1 is the m = 3 Box and every A_k has odd order (twisted Galois), so A2^2 sits at 2 mod 4: [T] box = geo iff
+        ord sigma_5(Y) = 2 mod 4.  [X] The 3x3 pair Hankel is not sigma_7.
+  (14b) [P] R_1 = L1 (rank 1 negated), R_2 = G + L1 + L2; G = S12 (S34 + P S15) + S14^2, L1 = S12 S14 + P H S25 + Q P3 S12^2,
+        P L2 = N Q S12 S14 + H S34 + H^2 S25: the flip word F5 = L1 + L2 has an m = 3-word component (S12) and a norm component (H).
+  (14c) [X] The middle coefficients of Phi_5 are not norm defects alone.  [P] Modulo the norm relations N_s = 1 they all vanish at
+        G3 = P^3 + P3 = 0 (killing e5 or e7 does not suffice).  [P] Two-point defects: ord(N_(u+w) + N_u N_w) >= min(h + 4, 2h).
+  (14d) [P] (Gamma) at odd m follows from (A) psi_2 != psi_0 + 1, (B) min(psi_0, psi_2) even, (C) psi_2i - i > min(psi_0, psi_2 - 1),
+        i >= 2; then box = 2 min(psi_0, psi_2 - 1).  [P] In the cluster regime psi_0 is odd iff psi_1 = psi_0 + 1, and psi_0 even gives
+        psi_j >= psi_0 + j + 1 for odd j (supersets of odd j start at j + 2).  [T] (A), (B), (C) and the dominance pattern
+        (normal: psi_j >= psi_0 + 2 ceil(j/2); sine-led: psi_j >= psi_2 + 2 floor((j-1)/2)).
+Runtime: about 75 seconds.  The prize is not proved.
 """
 import os, sys, random, itertools, collections
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -445,6 +459,144 @@ def part13(rnd):
             check("(13f) [T] sine-led: ord_T sigma_5 = min(w(E_5), w(flip word)) - 1 <= e_C + W_even - 1", b5 == min(h, w5) - 1 <= bound, K)
     check("(13f) sample has sine-led sets", nsine >= 8, nsine)
 part13(random.Random(13))
+
+# ---------------- (14) m = 5: the pair-moment (Hankel) form, the flip word, and the m = 5 norm identity. ----------------
+def _lp14(exps):
+    par = _col.Counter()
+    for e in exps: par[e] ^= 1
+    S = [e for e, c in par.items() if c]
+    if not S: return (0, 0)
+    lo = min(S); return _n13((sum(1 << (e - lo) for e in S), lo))
+def _inj14(K, ranks): return _lp14([sum(r * g[i] for i, r in enumerate(ranks)) for g in itertools.permutations(K, len(ranks))])
+def _pow14(z, s): return functools.reduce(_mul13, [z] * s, (1, 0))
+def _psums14(nodes, smax): return {s: _sum13(_pow14(z, s) for z in nodes) for s in range(1, smax + 1)}
+def _S14(p, u, w): return _add13(_mul13(p[u], p[w]), p[u + w])
+def _pairA14(nodes, kmax):
+    """pair moments A_k = sum_(a<b) z_a z_b (z_a + z_b) q_ab^(k-1), q_ab = z_a^2 + z_a z_b + z_b^2"""
+    A = [(0, 0)] * (kmax + 1)
+    for za, zb in itertools.combinations(nodes, 2):
+        c = _mul13(_mul13(za, zb), _add13(za, zb)); q = _add13(_add13(_mul13(za, za), _mul13(za, zb)), _mul13(zb, zb)); t = c
+        for k in range(1, kmax + 1):
+            A[k] = _add13(A[k], t); t = _mul13(t, q)
+    return A
+def _sig14(nodes, m): return _sum13(_V13(list(C)) for C in itertools.combinations(nodes, m))
+def _det14(M):
+    if len(M) == 1: return M[0][0]
+    return _sum13(_mul13(M[0][c], _det14([r[:c] + r[c + 1:] for r in M[1:]])) for c in range(len(M)))
+# symbolic power sums: a monomial is a tuple of (s, e) with P_s for s > 0 and Q_|s| = P_s for s < 0 (P_0 = 1, N odd; P_2s = P_s^2)
+def _var14(s):
+    if s == 0: return {()}
+    e = 1
+    while s % 2 == 0: s //= 2; e *= 2
+    return {((s, e),)}
+def _pm14(A, B):
+    out = set()
+    for a in A:
+        for b in B:
+            d = dict(a)
+            for s, e in b: d[s] = d.get(s, 0) + e
+            out ^= {tuple(sorted(d.items()))}
+    return out
+def _MF14(ranks):
+    """injection sum with the given ranks, mod 2, as the sum over partial matchings of products of power sums"""
+    def rec(rest):
+        if not rest: yield []; return
+        a, r2 = rest[0], rest[1:]
+        for blk in rec(r2): yield [(a,)] + blk
+        for i, b in enumerate(r2):
+            for blk in rec(r2[:i] + r2[i + 1:]): yield [(a, b)] + blk
+    tot = set()
+    for M in rec(list(range(len(ranks)))):
+        t = {()}
+        for blk in M: t = _pm14(t, _var14(sum(ranks[i] for i in blk)))
+        tot ^= t
+    return tot
+def _spec14(A, rules):
+    """unit norms (Q_s = 1/P_s), then P_s -> P_1^rules[s]"""
+    out = _col.Counter()
+    for mono in A:
+        d = {}
+        for s, e in mono:
+            t, ee = abs(s), (e if s > 0 else -e)
+            if t in rules: d[1] = d.get(1, 0) + rules[t] * ee
+            else: d[t] = d.get(t, 0) + ee
+        out[tuple(sorted((t, e) for t, e in d.items() if e))] ^= 1
+    return {k for k, v in out.items() if v}
+def part14(rnd):
+    # (14a) pair-moment Hankel form: sigma_3 = A1, sigma_5 = A1 A3 + A2^2 for any nodes (N odd); A2 = S14, A3 = S16 + S25 + S34
+    for _ in range(30):
+        N = rnd.choice([5, 7, 9]); nodes = [(rnd.randrange(1, 1 << 6), 0) for _ in range(N)]
+        A = _pairA14(nodes, 5); p = _psums14(nodes, 7)
+        check("(14a) [P] sigma_3(z) = A1 = S12 (N odd, any nodes)", _sig14(nodes, 3) == A[1] == _S14(p, 1, 2))
+        check("(14a) [P] sigma_5(z) = A1 A3 + A2^2, A2 = S14, A3 = S16 + S25 + S34 (N odd, any nodes)",
+              _sig14(nodes, 5) == _add13(_mul13(A[1], A[3]), _mul13(A[2], A[2])) and A[2] == _S14(p, 1, 4)
+              and A[3] == _add13(_add13(_S14(p, 1, 6), _S14(p, 2, 5)), _S14(p, 3, 4)))
+    nbad = 0
+    for _ in range(4):
+        nodes = [(rnd.randrange(1, 1 << 5), 0) for _ in range(9)]; A = _pairA14(nodes, 5)
+        nbad += _sig14(nodes, 7) != _det14([[A[i + l + 1] for l in range(3)] for i in range(3)])
+    check("(14a) [X] the 3x3 pair-moment Hankel is not sigma_7", nbad >= 3)
+    cnt = _col.Counter()
+    for _ in range(90):
+        N = rnd.choice([7, 7, 9]); K = sorted(rnd.sample(range(-2 * N, 2 * N), N))
+        Y = [_Y13(v) for v in K]; p = _psums14(Y, 7)
+        A1, A2, A3 = _S14(p, 1, 2), _S14(p, 1, 4), _add13(_add13(_S14(p, 1, 6), _S14(p, 2, 5)), _S14(p, 3, 4))
+        s5 = _sigY13(K, 5); box, geo = _ord13(s5) - 10, _geo13(K, 5)
+        check("(14a) [P] Box: sigma_5(Y) = A1(Y) A3(Y) + A2(Y)^2, A1(Y) = the m = 3 Box", s5 == _add13(_mul13(A1, A3), _mul13(A2, A2)))
+        check("(14a) [P] twisted Galois: ord A_k(Y) = u + w = 1 mod 2", all(_ord13(a) % 2 == 1 for a in (A1, A2, A3)))
+        check("(14a) [T] box = geo iff ord sigma_5(Y) = 2 mod 4 (the residue of A2^2)", (box == geo) == ((box + 10) % 4 == 2))
+        o13, o22 = _ord13(A1) + _ord13(A3), 2 * _ord13(A2)
+        cnt["tie" if o13 == o22 else "no tie"] += 1
+    check("(14a) [T] A1 A3 and A2^2 usually tie (the parity sits in their cancellation)", cnt["tie"] > cnt["no tie"], dict(cnt))
+    # (14b) flip words at m = 5 in two-point sums; R_1 = L1, R_2 = G + L1 + L2
+    for _ in range(40):
+        N = rnd.choice([5, 7, 7, 9]); K = sorted(rnd.sample(range(-15, 15), N))
+        Pw = {s: _inj14(K, [s]) for s in (-1, 1, 3)}; P, Q, P3 = Pw[1], Pw[-1], Pw[3]
+        S = {(u, w): _inj14(K, [u, w]) for u, w in ((1, 2), (1, 4), (3, 4), (1, 5), (2, 5))}
+        H = _add13((1, 0), _mul13(P, Q)); Nn = _mul13(P, Q)
+        G, L1, L2 = _inj14(K, [0, 1, 2, 3, 4]), _inj14(K, [0, -1, 2, 3, 4]), _inj14(K, [0, 1, -2, 3, 4])
+        check("(14b) [P] G = S12 (S34 + P S15) + S14^2", G == _add13(_mul13(S[1, 2], _add13(S[3, 4], _mul13(P, S[1, 5]))), _mul13(S[1, 4], S[1, 4])))
+        check("(14b) [P] L1 = S12 S14 + P H S25 + Q P3 S12^2",
+              L1 == _sum13([_mul13(S[1, 2], S[1, 4]), _mul13(_mul13(P, H), S[2, 5]), _mul13(_mul13(Q, P3), _mul13(S[1, 2], S[1, 2]))]))
+        check("(14b) [P] P L2 = N Q S12 S14 + H S34 + H^2 S25",
+              _mul13(P, L2) == _sum13([_mul13(_mul13(Nn, Q), _mul13(S[1, 2], S[1, 4])), _mul13(H, S[3, 4]), _mul13(_mul13(H, H), S[2, 5])]))
+        if N <= 7:
+            R = _R13(K, 5)
+            check("(14b) [P] R_1 = L1 (rank 1 negated), R_2 = G + L1 + L2 (flip word F5 = L1 + L2)", R[1] == L1 and R[2] == _sum13([G, L1, L2]))
+    # (14c) the m = 5 norm identity: modulo the norm relations, every middle coefficient of Phi_5 is a multiple of G3 = P^3 + P3
+    Lam = [set() for _ in range(11)]
+    for F in itertools.product([0, 1], repeat=4):
+        ranks = [0] + [(i if F[i - 1] else -i) for i in range(1, 5)]; Lam[sum(i for i in range(1, 5) if F[i - 1])] ^= _MF14(ranks)
+    check("(14c) [X] the middle coefficients are not norm defects alone (nonzero at unit norms)", any(_spec14(Lam[k], {}) for k in range(1, 10)))
+    check("(14c) [P] modulo the norm relations every middle coefficient Lambda_1..Lambda_9 vanishes at G3 = 0 (P3 = P^3)",
+          all(not _spec14(Lam[k], {3: 3}) for k in range(1, 10)))
+    check("(14c) [P] killing e5 or e7 instead does not suffice", any(_spec14(Lam[k], {5: 5}) for k in range(1, 10)) and
+          any(_spec14(Lam[k], {7: 7}) for k in range(1, 10)))
+    for _ in range(40):
+        N = rnd.choice([5, 7, 9]); K = sorted(rnd.sample(range(-15, 15), N))
+        Ns = {s: _mul13(_inj14(K, [s]), _inj14(K, [-s])) for s in (1, 3, 5, 7)}; Ns[2] = _mul13(Ns[1], Ns[1]); Ns[4] = _mul13(Ns[2], Ns[2])
+        Ns[6] = _mul13(Ns[3], Ns[3]); h = _ord13(_add13((1, 0), Ns[1]))
+        for u, w in ((1, 2), (1, 4), (3, 4), (1, 5), (2, 5)):
+            check("(14c) [P] two-point norm defect: ord(N_(u+w) + N_u N_w) >= min(h + 4, 2h)",
+                  _ord13(_add13(Ns[u + w], _mul13(Ns[u], Ns[w]))) >= min(h + 4, 2 * h), (K, u, w))
+    # (14d) the reduction and its three statements (A), (B), (C), with the dominance pattern
+    for _ in range(110):
+        N = 7 if _ % 5 else 9; K = sorted(rnd.sample(range(-2 * N, 2 * N), N))
+        R = _R13(K, 5); psi = [_ord13(r) for r in R]; p0, p2 = psi[0], psi[2]; mn = min(p0, p2)
+        box = _box13(K, 5); geo = 2 * p0
+        check("(14d) [T] (A) psi_2 != psi_0 + 1", p2 != p0 + 1, K)
+        check("(14d) [T] (B) min(psi_0, psi_2) is even", mn % 2 == 0, K)
+        check("(14d) [T] (C) even twists j >= 4 are dominated: psi_2i - i > min(psi_0, psi_2 - 1)",
+              all(psi[2 * i] - i > min(p0, p2 - 1) for i in range(2, 6)), K)
+        check("(14d) [P] given (A)-(C): box = 2 min(psi_0, psi_2 - 1); box = geo iff psi_2 >= psi_0 + 2",
+              box == 2 * min(p0, p2 - 1) and (box == geo) == (p2 >= p0 + 2), K)
+        if p2 >= p0 + 2:
+            check("(14d) [T] normal: psi_j >= psi_0 + 2 ceil(j/2)", all(psi[j] >= p0 + 2 * ((j + 1) // 2) for j in range(1, 11)), K)
+        else:
+            check("(14d) [T] sine-led: psi_1 >= psi_2 and psi_j >= psi_2 + 2 floor((j-1)/2) for j >= 3",
+                  psi[1] >= p2 and all(psi[j] >= p2 + 2 * ((j - 1) // 2) for j in range(3, 11)), K)
+            if psi[1] == p2: COUNT["(14d) [T] sine-led with psi_1 = psi_2 (count)"] += 1
+part14(random.Random(14))
 
 for k in sorted(COUNT): print("%5d  %s" % (COUNT[k], k))
 print("all claims asserted.  The prize is not proved.")
