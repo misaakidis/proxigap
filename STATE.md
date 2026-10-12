@@ -37,6 +37,8 @@
     (mod-4 layers).
     *Update (o026qo 66):* the second 2-adic layer factors like the first, so (M2-G) holds for every `|A|` at every `n ≥ 128`: **lemma (F) for `e = 1`
     odd-attainment seed births is proved at `n ≥ 128`** (`n = 64` by census).
+  - *Session synthesis (O026 §172, `notes/ANTIPODAL_POSITIVITY_20261012.md`, harness o026qs):* one principle, antipodal positivity; next directions ranked there
+    (butterfly-pair positivity by induction across folds; the exchange lemma for (K1); reflection inheritance; weighted Lam–Leung; Cartwright).
   - Not covered: even attainment, `e = 2`, coincidence folds.
 - *Finished:* `N = 7` complete level-128 census `c128all` (scratch run): 105,183 necklace representatives × 64 lifts = 6,731,712 certificates, **no zero certificate**, maximum excess 144 (histogram 0..144 in steps of 8). R2 at `N = 7` now reduces to one Hankel-minor inequality, `ord det[[P₃,P₅],[P₇,P₉+P₃³]] ≥ ord det[[P₃,P₅],[P₅,P₇]] + 2` (o026qn claim 40); R1 to the second-order term at Kummer closeness `3n/2` (o026qo claims 47–52). **The prize is not proved.**
 
