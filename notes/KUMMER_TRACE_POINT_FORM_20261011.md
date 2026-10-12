@@ -4504,6 +4504,32 @@ claim 27).
   above it. Also the `τ` analogue and the induction to claim 123's increments. The natural move is claim 135's `η`-parity argument applied
   to `E_m`, with the low-bit `κ` terms treated separately. o026qr claim 12 remains `[C]`. The prize is not proved.
 
+**(50) The `τ`-profile glues for `m = 3, 5, 7`; its excess sits at ties of `j`, not at the fold-critical `e₂` tie `[P]` / `[T]` / `[D]`** (harness `experiments/o026qn_bridge_excess.py`, claim 50).
+- *Setting.* Seven centred points, top split `K = K₀ (odd) ⊔ K₁ (even)` with chord `d`. `T_j` is the inner sum of `τ_m` over committees with
+  `j` points in `K₀`.
+- `[P]` (50a) *The structure of each inner sum.*
+  - `e_{m−1}(B) = e_{j−1}(B₀)e_{m−j}(B₁) + e_j(B₀)e_{m−j−1}(B₁)`.
+  - In global coordinates the odd half holds the centre: its reference `c₀` has order `≥ 2d`, and the even half sits at `c₁ = c₀ + η`, of
+    order `d`.
+  - For the `n = m − j` points of `B₁`, the cross product and `e_{m−j}(B₁)` lead with `Π_b(c₁ + y_b)^{j+1}`. For odd `j` this is a function of
+    squares, so its `y`-weights are `e_i(y)²`, never `e₂(y)`. The first is `e₁(y)²`, weight `λ = (1,1)`, strictly deeper by o026qp 139.
+  - So the fold-critical `e₂` tie that gives `σ` its excess cannot reach `τ`'s leading term. The second piece, `e_{n−1}(c₁ + y)` with `n` even,
+    carries only odd `e_i(y)` and one more `K₀` degree.
+  - Hence **`T_j ≈ τ̃_j(K₀)·c₁^{(j+1)(m−j)}·σ_{m−j}(K₁)`**, where `τ̃_j(K₀) = Σ_{|B₀|=j}V(B₀)e_{j−1}(w_{B₀})` in global coordinates. The odd
+    half carries the `τ` weight seen from the centre; the even half gives only its `σ`.
+- `[T]` (50b) *Census* (`m = 3, 5, 7`, 300 sets, 1,452 inner sums).
+  - Every inner sum sits exactly at `ord τ̃_j(K₀) + ord σ_{m−j}(K₁) + (j+1)(m−j)d`, including the 109 with fold-critical `K₁`.
+  - `T_j = 0` for even `j`, and `σ_k(X) = 0` when `k` and `|X|` differ in parity.
+  - `τ_m` equals the least candidate when it is unique (866 cases) and is exactly one tick deeper at each two-way tie (34 cases). No three-way
+    tie appeared.
+  - The harness repeats this on 40 sets: 196 exact inner sums, 116 unique minima, 4 ties.
+- `[D]` (50c) *The `τ` convolution, conditional on o026qp 139:*
+  `ord τ_m(K) = min_{j odd}[ord τ̃_j(K₀) + ord σ_{m−j}(K₁) + (j+1)(m−j)d]`, plus one tick at a two-way tie.
+  - This mirrors `σ` (o026qr claim 15, o026qp 144) in reverse. `σ` has exact ties and its excess inside a unique minimiser. `τ` has exact
+    inner sums and its excess only at ties. Claim 135's `0 or δ` does not enter `τ`'s top-split gluing.
+- *Open.* `[C]` a step law for `τ̃` (the odd half's `τ` seen from the global centre), needed to recurse down the tree. A proof that a two-way tie
+  gives exactly one tick. The induction to o026qp claim 123's increments. The prize is not proved.
+
 **The resonance route: the frequency-pulling series `[P]` / `[T]` / `[D]` / `[C]`** (harness `experiments/o026qo_lift_depth.py`, claim 17).
 *Dictionary.* `P(u) = Σ_{j≤8} h_j u^j` is the response function, `u₀ = w₀ − 1` the commensurate driving frequency, `r₁` the natural frequency,
 and `excess = v(u₀ − r₁) − 16` the small divisor. Nothing below uses Liouville, the product formula or norms.

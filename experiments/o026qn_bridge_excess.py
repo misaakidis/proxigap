@@ -423,6 +423,13 @@ Claims.
       law ord Q5 >= ord P1 + 3 delta is again exactly claim 132's k <= delta (the same Lucas-carry lemma), while tau at m = 3 needs only
       k <= 2 delta - 1: modulo that, ord T_1 = ord P1(K1) + 4d always, so tau has no one-tick excess at m = 3.  [T] 150 sets, 1,500
       clusters (718 even|even, k <= delta at all, 261 at equality 3 delta).  Scratch (twins35): tau3.py, tau5c.py.
+  (50) The tau-profile gluing for every m.  [P] e_(m-1)(B) = e_(j-1)(B0) e_(m-j)(B1) + e_j(B0) e_(m-j-1)(B1); in global coordinates the
+      odd half holds the centre and the even half sits at c1 (order d), so the leading part of the B1 factor is prod_b (c1 + y_b)^(j+1),
+      j odd: a function of squares, whose y-weights are e_i(y)^2, never e_2(y).  By claim 139 the fold-critical e2 tie cannot reach the
+      leading tau term: T_j ~ ttil_j(K0) c1^((j+1)(m-j)) sigma_(m-j)(K1), ttil the odd half's tau seen from the centre.  [T] All 1,452 inner
+      sums (m = 3, 5, 7, 300 sets) are exact at this value; T_j = 0 for even j; tau_m is the least candidate when unique (866) and one tick
+      deeper at each two-way tie (34).  [D] So tau's excess is the reverse of sigma's: none inside an inner sum, one tick only where two j
+      tie.  Conditional on 139 and [C] a step law for ttil.  Scratch (twins35): tauglue.py, tauglue2.py, tauglue3.py.
 Scratch runs (jetL; not repeated here): cubeorb.py (level 64, one class set per Galois orbit k -> a k, a = 1 mod 4, every lift: N = 11, 273
 orbits, maximum 184, two orbits above 112; N = 13, 35 orbits, maximum 176, one orbit above 112; no vanishing; the alignment law on every
 orbit and lift), cubes.py (near-cubes: at 64 every orbit with every lift for N = 7, 9; at 128 N = 7 (81 orbits, every lift), 9 (243), 15 (31),
@@ -431,7 +438,7 @@ with B >= 212 at 128, sampled), dlib.py (affine descent over the lift cube using
 Claim 29 scratch (twins35): census29.py / cen2.py (230 random seven-point sets: least family unique except 3 two-way ties; every
 size-2 least family and every tie a cherry swap), odd29.py (14 odd-weight sets), tie29.py (8 two-way ties), swaplaw.py (40 + 10
 deciding pairs at N = 7, 9; at N = 9 two more are single-point moves, |U| = 4), dmove.py (124 random double moves), madic.py.
-Runtime: about 2.6 minutes (153 s measured).  The prize is not proved.
+Runtime: about 2.6 minutes (158 s measured).  The prize is not proved.
 """
 import itertools
 import random
@@ -4003,4 +4010,89 @@ if __name__ == "__main__":
         st49["even"] += 1
     print(f"(49) tau at m = 3: T_1 = Q5(K1 - c1) + s2 eta^4 + s2^4 eta + Q3(K0) s2^2, T_2 = 0, ord T_1 = ord s2 + 4d on {cnt49} sets; "
           f"Q5 recursion on {sum(st49.values())} clusters [{time.time() - t0:.0f} s]")
+    # ---- (50): the tau-profile gluing for every m (o026qp claims 138-141) ----
+    # Seven centred points, top split K = K0 (odd) + K1 (even), chord d; T_j = sum over committees with j points in K0 of V(B) e_(m-1)(B).
+    # (50a) [P] e_(m-1)(B) = e_(j-1)(B0) e_(m-j)(B1) + e_j(B0) e_(m-j-1)(B1).  In global coordinates the odd half holds the centre (its
+    # reference c0 has order >= 2d) and the even half sits at c1 = c0 + eta (order d), w_b = c1 + y_b.  For n = m - j points of B1 the cross
+    # product and e_(m-j)(B1) give prod_b F_B0(c1 + y_b) (c1 + y_b), whose leading part is prod_b (c1 + y_b)^(j+1); for odd j this is a
+    # function of the squares (c1 + y_b)^2, so its y-dependence runs through e_i(y)^2: the first weight is e_1(y)^2 (lambda = (1, 1)), never
+    # e_2(y).  By claim 139 (lambda = (1, 1) is strict) the fold-critical e2 tie that gives sigma its one-tick excess cannot occur in the
+    # leading tau term; the second piece e_(n-1)(c1 + y) (n even) carries only odd e_i(y) and an extra K0 degree.  So the leading term is
+    #   T_j ~ ttil_j(K0) c1^((j+1)(m-j)) sigma_(m-j)(K1),   ttil_j(K0) = sum_(|B0| = j) V(B0) e_(j-1)(w_B0)  (global coordinates),
+    # the odd half carrying the tau weight seen from the centre and the even half only its sigma.
+    # (50b) [T] Every inner sum is exact: ord T_j = ord ttil_j(K0) + ord sigma_(m-j)(K1) + (j + 1)(m - j) d (1,452 inner sums, m = 3, 5, 7,
+    # 300 sets, 109 of them with a fold-critical K1); T_j = 0 for even j, and sigma_k(X) = 0 whenever k and |X| differ in parity.
+    # tau_m equals the least candidate whenever the least is unique (866) and exceeds it by exactly one tick at each two-way tie (34).
+    # (50c) [D] The tau convolution: ord tau_m(K) = min over odd j of [ord ttil_j(K0) + ord sigma_(m-j)(K1) + (j + 1)(m - j) d], plus one
+    # at a two-way tie.  Its excess pattern is the reverse of sigma's (o026qr claim 15): sigma's one-tick excess sits inside a unique
+    # argmin at a fold-critical e2 weight; tau's inner sums have none (the e2 coefficient vanishes by the squares), and its only excess
+    # is the parity cancellation of two tied j.  Conditional on claim 139, and [C] a step law for ttil in global coordinates.
+    def es50(ws):
+        e = [1] + [0] * len(ws)
+        for v in ws:
+            for i in range(len(ws), 0, -1):
+                e[i] ^= um49(e[i - 1], v)
+        return e
+
+    def sg50(xs, k_):
+        s_ = 0
+        for B in itertools.combinations(xs, k_):
+            s_ ^= V49(list(B))
+        return s_
+
+    def tt50(ws, j):
+        s_ = 0
+        for B in itertools.combinations(ws, j):
+            s_ ^= um49(V49(list(B)), es50(list(B))[j - 1])
+        return s_
+    rnd = random.Random(50)
+    tal50 = {"exact": 0, "unique": 0, "tie": 0}
+    for _ in range(40):
+        js = rnd.sample(range(rnd.choice([16, 32, 64, 128])), 7)
+        bb = [ub49(1 + 4 * j) for j in js]
+        bbar = 0
+        for t_ in bb:
+            bbar ^= t_
+        w = [t_ ^ bbar for t_ in bb]
+        bit = 0
+        while len({(j >> bit) & 1 for j in js}) == 1:
+            bit += 1
+        d = 1 << bit
+        I0 = [i for i in range(7) if not (js[i] >> bit) & 1]
+        I1 = [i for i in range(7) if (js[i] >> bit) & 1]
+        K0, K1 = (I0, I1) if len(I0) % 2 else (I1, I0)
+        x1 = [w[i] ^ w[K1[0]] for i in K1]
+        for X in ([w[i] ^ w[K0[0]] for i in K0], x1):
+            for k_ in range(2, len(X) + 1):
+                if (len(X) - k_) % 2:
+                    assert sg50(X, k_) == 0                                                      # (50b) parity
+        for m in (3, 5, 7):
+            T = {}
+            for B in itertools.combinations(range(7), m):
+                j = sum(1 for i in B if i in K0)
+                p_ = [w[i] for i in B]
+                T[j] = T.get(j, 0) ^ um49(V49(p_), es50(p_)[m - 1])
+            tot = 0
+            for j, v in T.items():
+                tot ^= v
+                if j % 2 == 0:
+                    assert v == 0                                                               # (50b) even j vanish
+            cand = {}
+            for j in range(1, m + 1, 2):
+                if j > len(K0) or m - j > len(K1):
+                    continue
+                a = tt50([w[i] for i in K0], j)
+                b_ = sg50(x1, m - j) if m - j else 1
+                if not a or not b_:
+                    continue
+                cand[j] = uo49(a) + uo49(b_) + (j + 1) * (m - j) * d
+                assert uo49(T[j]) == cand[j]                                                    # (50b) exact inner sums
+                tal50["exact"] += 1
+            if cand:
+                mn = min(cand.values())
+                nt = sum(1 for v in cand.values() if v == mn)
+                assert uo49(tot) - mn == (0 if nt == 1 else 1)                                  # (50b) excess only at a tie, one tick
+                tal50["unique" if nt == 1 else "tie"] += 1
+    print(f"(50) tau glues as ttil_j(K0) c1^((j+1)(m-j)) sigma_(m-j)(K1): {tal50['exact']} inner sums exact, tau_m exact at "
+          f"{tal50['unique']} unique minima, +1 at {tal50['tie']} two-way ties [{time.time() - t0:.0f} s]")
     print("all claims pass.  The prize is not proved.")
