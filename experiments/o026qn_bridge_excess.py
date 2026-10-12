@@ -272,6 +272,20 @@ Claims.
       split-cherry cube keeps its w-sum >= the least level's final s-order.  [D] d = 4 ord_T sigma_5 mod 8 (29f); [T] d > 0 exactly when
       ord_T sigma_5 is odd (60 random seven-point sets: 58 even with d = 0, 2 odd with d > 0; o026qo claim 43).  Scratch (twins35): s0011.py, g0011.py, comp.py, cube.py, cube2.py,
       cube3.py, groups.py.
+  (34) The (0,0,1,1) table for every A1, split-cherry cubes, and the level-132 square.  [P] By (33a)'s pair identity a (0,0,1,1)
+      single move (lambda >= 2) has r0 = 2^lambda + 2^A1 - 2, 2^(lambda+1) - 1, 2^(lambda+1) - 2 (A1 <, =, > lambda), r1 = 2^lambda + 2^A2 - 4,
+      2^(lambda+1) - 2, 2^(lambda+1) - 4, and the reflected chords q0 = 2 r0 + (2, 1, 2), q1 >= 2 r1 + (6, 3, 6): delta_s >= 4 min(r0, r1)
+      + 2 and delta_a = 4 min(r0, r1) when r0 != r1, so delta_a < delta_s off the set r0 = r1 = {(A1, A2) = (1, 2), lambda >= 3; A1 >
+      lambda = A2; lambda = 2, A1 = 1, A2 > 2}, where the two Vandermonde pairs cancel and delta_a >= delta_s occurs (10 of 10 sampled).
+      [T] No deciding move lies there (A1 = lambda in all 17); the family-tie reason is not given.  [P] A one-split cube is a single move
+      of a cherry point to its partner (lambda = c, mu_u < c by uniqueness), so w_cube >= min(s_cube, T_c + 2^L + 4) (30c); [T] T_c +
+      sum 2^(L_i) + 4 >= ord S for all 559 cubes on 52 sets, so one-split cubes with s_cube >= ord S stay >= ord S in w.  [P] A
+      multi-split cube is a sum of one-split pairs along any split cherry, so w_cube >= min over pairs of min(s(pair), T_c + 2^(L_i) + 4);
+      [T] >= ord S for some i on 208 of 216 multi-split cubes, the other 8 need pairs of pairs.  [T] The tie set's level-132 group is a
+      square (family, two-split cube, two one-split cubes): every proper sub-sum has equal s and w orders (148, 172, 132), only the full
+      sum differs, 212 against 196 -- claim 14's square; the halves {family + two-split cube}, {two one-split cubes} sit at 172 in both
+      sums, so the group's w-sum is >= 172 > ord S = 136.  Residual of R2: pairs-of-pairs bounds for multi-split cubes and squares, i.e.
+      a second-difference version of (30c) for the w-units.  Scratch (twins35): cubeL.py, cubeL2.py, cubeP.py, tieg.py.
 Scratch runs (jetL; not repeated here): cubeorb.py (level 64, one class set per Galois orbit k -> a k, a = 1 mod 4, every lift: N = 11, 273
 orbits, maximum 184, two orbits above 112; N = 13, 35 orbits, maximum 176, one orbit above 112; no vanishing; the alignment law on every
 orbit and lift), cubes.py (near-cubes: at 64 every orbit with every lift for N = 7, 9; at 128 N = 7 (81 orbits, every lift), 9 (243), 15 (31),
@@ -280,7 +294,7 @@ with B >= 212 at 128, sampled), dlib.py (affine descent over the lift cube using
 Claim 29 scratch (twins35): census29.py / cen2.py (230 random seven-point sets: least family unique except 3 two-way ties; every
 size-2 least family and every tie a cherry swap), odd29.py (14 odd-weight sets), tie29.py (8 two-way ties), swaplaw.py (40 + 10
 deciding pairs at N = 7, 9; at N = 9 two more are single-point moves, |U| = 4), dmove.py (124 random double moves), madic.py.
-Runtime: about 2.2 minutes (132 s measured).  The prize is not proved.
+Runtime: about 2.3 minutes (140 s measured).  The prize is not proved.
 """
 import itertools
 import random
@@ -2191,4 +2205,114 @@ if __name__ == "__main__":
         assert d >= min(mins) >= 0 and d % 8 == ((oS - 20) // 4 % 2) * 4
     print(f"(33) (0,0,1,1) single moves: delta_s - delta_a = 12 / >= 6 / 12 [P] ({cases}); tie groups of components cancel to "
           f">= ord S in s and stay >= ord S in w on the three test sets [{time.time() - t0:.0f} s]")
+    # ---- (34): the (0,0,1,1) table for every A1, split-cherry cubes, and the level-132 square ----
+    # (34a) [P] With the pair identity of (33a), a (0,0,1,1) single move (lambda >= 2) has R = R0 R1, Q = Q0 Q1 and
+    #   r0 = ord(R0 - 1) = 2^lambda + 2^A1 - 2, 2^(lambda+1) - 1, 2^(lambda+1) - 2      (A1 <, =, > lambda)
+    #   r1 = ord(R1 - 1) = 2^lambda + 2^A2 - 4, 2^(lambda+1) - 2, 2^(lambda+1) - 4      (A2 <, =, > lambda)
+    #   q0 = ord(Q0 - 1) = 2 r0 + 2, 2 r0 + 1, 2 r0 + 2;  q1 = ord(Q1 - 1) = 2 r1 + 6, >= 2 r1 + 3, 2 r1 + 6.
+    # So delta_s >= 2 min(q0, q1) >= 4 min(r0, r1) + 2, and delta_a = 4 min(r0, r1) whenever r0 != r1: delta_a < delta_s.  r0 = r1
+    # happens exactly for (A1, A2) = (1, 2) with lambda >= 3, (A1 > lambda, A2 = lambda), and lambda = 2 with (1, > 2); there the two
+    # Vandermonde pairs cancel each other and delta_a >= delta_s occurs.  [T] No deciding (0,0,1,1) move lies in that set (all 17 at
+    # N = 9 have A1 = lambda); a structural reason (the sigma_5 family tie) is not given here.
+    # (34b) [P] One-split cubes are single moves of a cherry point to its partner (lambda = c, the inner distance; |U| = 4; every other
+    # point is nearer neither, so mu_u < c): s_cube = T_c + min(delta_a, delta_s), w_cube = T_c + min(delta_a, delta_r) with delta_r >=
+    # 2^L + 4 (30c), so w_cube >= min(s_cube, T_c + 2^L + 4): the w-loss is at most s_cube - T_c - 2^L - 4.  [T] T_c + sum 2^(L_i) + 4
+    # >= ord S for every cube on 52 sets (42 at N = 7, 10 at N = 9; 559 cubes), so a one-split cube with s_cube >= ord S has w_cube >= ord S.
+    # [P] A multi-split cube is a sum of one-split pairs along any split cherry i, so w_cube >= min over those pairs of min(s(pair),
+    # T_c + 2^(L_i) + 4); [T] for some i this is >= ord S on 208 of 216 multi-split cubes; the other 8 need the next level (pairs of
+    # pairs), where only the bound w >= that minimum is in hand.
+    # (34c) [T] The level-132 group of the tie set (5,9,149,165,173,221,253) is a square: its four components (a family, a two-split cube,
+    # two one-split cubes) have equal s and w orders for every proper sub-sum (pairs at 148 and 172, triples at 132); only the full
+    # four-term sum differs, 212 in s against 196 in w.  This is claim 14's square (the units lose bytes across a square, not along an
+    # edge).  The split {family + two-split cube} + {two one-split cubes} has both halves at 172 in both sums, so the group's w-sum is
+    # >= 172 > ord S = 136: the group bound holds through that pairing, with margin 36, while the square itself costs 16.
+    rnd = random.Random(34)
+    seen34 = {}
+    while sum(seen34.values()) < 60:
+        lam = rnd.choice([2, 3, 4])
+        A1 = rnd.choice([1, 2, 3, 4, 5, 6])
+        A2 = rnd.choice([2, 3, 4, 5, 6])
+        odd = lambda: rnd.choice([1, 3, 5, 7, -1, -3, 9, 11])
+        p = 300
+        pp = p + (1 << lam) * odd()
+        b = odd()
+        U0 = [p + b, p + b + (1 << A1) * odd()]
+        dd = odd()
+        U1 = [p + 2 * dd, p + 2 * dd + (1 << A2) * odd()]
+        U = U0 + U1
+        if len(set(U + [p, pp])) < 6 or v2(U1[0] - U1[1]) != A2 or v2(U0[0] - U0[1]) != A1:
+            continue
+        K1 = [4 * c_ + 1 for c_ in U + [p]]
+        K2 = [4 * c_ + 1 for c_ in U + [pp]]
+        a1, a2 = vandF(K1), vandF(K2)
+        s1 = s2 = F2L(1)
+        for a, b_ in itertools.combinations(K1, 2):
+            s1 = s1 * (F2L(1) + F2L(1, a + b_))
+        for a, b_ in itertools.combinations(K2, 2):
+            s2 = s2 * (F2L(1) + F2L(1, a + b_))
+        da, ds = ord1(a1 + a2) - ord1(a1), ord1(s1 + s2) - ord1(s1)
+        c0, c1 = (A1 > lam) - (A1 < lam), (A2 > lam) - (A2 < lam)
+        r0 = {-1: (1 << lam) + (1 << A1) - 2, 0: (1 << (lam + 1)) - 1, 1: (1 << (lam + 1)) - 2}[c0]
+        r1 = {-1: (1 << lam) + (1 << A2) - 4, 0: (1 << (lam + 1)) - 2, 1: (1 << (lam + 1)) - 4}[c1]
+        q0 = 2 * r0 + (1 if c0 == 0 else 2)
+        q1 = 2 * r1 + (3 if c1 == 0 else 6)
+        assert ds >= 2 * min(q0, q1)
+        if q0 != q1 and c1 != 0:
+            assert ds == 2 * min(q0, q1)
+        if r0 != r1:
+            assert da == 4 * min(r0, r1) and da < ds
+            key = "r0 != r1"
+        else:
+            assert (A1, A2) == (1, 2) or (A1 > lam and A2 == lam) or (lam == 2 and A1 == 1 and A2 > 2)
+            key = ("tie", da >= ds)
+        seen34[key] = seen34.get(key, 0) + 1
+    assert seen34.get("r0 != r1", 0) >= 30 and seen34.get(("tie", True), 0) >= 1
+    # (34b), (34c) on the tie set and the named set
+    for ks in ([5, 9, 149, 165, 173, 221, 253], named):
+        N = len(ks)
+        eta = [F2L(1, k_) + F2L(1, -k_) for k_ in ks]
+        t_, w_ = {}, {}
+        for idx in itertools.combinations(range(N), 5):
+            b, v = five_forms([ks[i] for i in idx])
+            w = b
+            for k_ in range(N):
+                if k_ not in idx:
+                    w = w * eta[k_] * eta[k_]
+            t_[idx], w_[idx] = v, w
+        St = F2L(0)
+        for idx in t_:
+            St = St + t_[idx]
+        oS = ord1(St)
+        J = [(k_ - 1) // 4 for k_ in ks]
+        Js = sorted(J)
+        chs = sorted(QJ.ml_mutual_pairs(Js))
+
+        def osum(sel, d_):
+            s_ = F2L(0)
+            for idx in sel:
+                s_ = s_ + d_[idx]
+            return ord1(s_) - (4 * N - 20 if d_ is w_ else 0) if s_.b else 10 ** 6
+        comps = comps33(ks)
+        for kind, sel in comps:
+            if kind != "cube":
+                continue
+            C0 = {J[i] for i in next(iter(sel))}
+            split = [c_ for c_ in chs if len(C0 & set(c_)) == 1]
+            Tc = ord1(t_[next(iter(sel))])
+            assert Tc + sum(1 << (v2(a - b) + 2) for a, b in split) + 4 >= oS
+            if len(split) == 1:
+                assert osum(sel, w_) >= min(osum(sel, t_), Tc + (1 << (v2(split[0][0] - split[0][1]) + 2)) + 4)
+        if ks[0] == 5:
+            lev = [sel for kind, sel in comps if osum(sel, t_) == 132]
+            assert len(lev) == 4
+            whole = set().union(*lev)
+            assert (osum(whole, t_), osum(whole, w_)) == (212, 196) and oS == 136
+            for r in (1, 2, 3):
+                for sub in itertools.combinations(range(4), r):
+                    sel = set().union(*[lev[i] for i in sub])
+                    assert osum(sel, t_) == osum(sel, w_)
+            halves = sorted((osum(lev[i] | lev[j], t_), osum(lev[i] | lev[j], w_)) for i, j in itertools.combinations(range(4), 2))
+            assert (172, 172) in halves
+    print(f"(34) (0,0,1,1) table for all A1: delta_a < delta_s unless r0 = r1 ({seen34}); one-split cubes w >= min(s, T_c + 2^L + 4); "
+          f"level-132 square 212 vs 196 with halves at 172 [{time.time() - t0:.0f} s]")
     print("all claims pass.  The prize is not proved.")

@@ -3881,6 +3881,27 @@ claim 27).
 - `[C]` *Residual of R2 is now a group bound:* every tie group of the tournament, and every split-cherry cube, keeps its `w`-sum at or above the least level's final
   `s`-order; plus the `μ = (0, 0, 1, 1)` moves with `A₁ ≠ λ`. The prize is not proved.
 
+**(34) The `(0, 0, 1, 1)` table for every `A₁`, split-cherry cubes, and the level-132 square `[P]` / `[T]` / `[C]`** (harness `experiments/o026qn_bridge_excess.py`, claim 34).
+
+- `[P]` (34a) *The `(0, 0, 1, 1)` table for every `A₁`* (`λ ≥ 2`, (33a)'s pair identity). With `R = R₀R₁`, `r₀ = ord(R₀ − 1)`, `r₁ = ord(R₁ − 1)`:
+  `r₀ = 2^λ + 2^{A₁} − 2`, `2^{λ+1} − 1`, `2^{λ+1} − 2` for `A₁ <, =, > λ`; `r₁ = 2^λ + 2^{A₂} − 4`, `2^{λ+1} − 2`, `2^{λ+1} − 4` for `A₂ <, =, > λ`.
+  For `Q = Q₀Q₁`: `q₀ = 2r₀ + 2` (`A₁ ≠ λ`) or `2r₀ + 1` (`A₁ = λ`); `q₁ = 2r₁ + 6` (`A₂ ≠ λ`) or `≥ 2r₁ + 3` (`A₂ = λ`). Hence `δ_s ≥ 4·min(r₀, r₁) + 2`
+  and `δ_a = 4·min(r₀, r₁)` when `r₀ ≠ r₁`: the Vandermonde resolves off the *danger set* `r₀ = r₁`, which is `(A₁, A₂) = (1, 2)` with `λ ≥ 3`,
+  `A₁ > λ = A₂`, and `λ = 2`, `A₁ = 1`, `A₂ > 2`. There the two pairs cancel each other and `δ_a ≥ δ_s` occurs (10 of 10 sampled). Table asserted on 60 configurations.
+- `[T]` All 17 deciding `(0, 0, 1, 1)` moves at `N = 9` have `A₁ = λ`, so they avoid the danger set; the family-tie reason is `[C]`.
+- `[P]` (34b) *One-split cubes.* A one-split cube is a single move of a cherry point to its partner: `λ = c` (the inner cherry distance), `|U| = 4`,
+  `μ_u < c` (cherries are unique nearest pairs). So `s_cube = T_c + min(δ_a, δ_s)` and `w_cube = T_c + min(δ_a, δ_r)`, and with `δ_r ≥ 2^L + 4` (30c),
+  `w_cube ≥ min(s_cube, T_c + 2^L + 4)`. `[T]` The tier inequality `T_c + Σ 2^{L_i} + 4 ≥ ord S` holds on all 559 cubes of 52 sets (42 at `N = 7`, 10 at `N = 9`),
+  so a one-split cube with `s_cube ≥ ord S` has `w_cube ≥ ord S`. `[P]` A multi-split cube is a sum of one-split pairs along any split cherry `i`, so
+  `w_cube ≥ min_pairs min(s(pair), T_c + 2^{L_i} + 4)`; `[T]` for some `i` this is `≥ ord S` on 208 of 216 multi-split cubes, the other 8 need pairs of pairs.
+- `[T]` (34c) *The level-132 group of the tie set is a square.* On `(5, 9, 149, 165, 173, 221, 253)` (`ord S = 136`) its four components are a family, a
+  two-split cube and two one-split cubes. Every proper sub-sum has equal `s`- and `w`-orders (pairs at 148 or 172, triples at 132); only the full
+  four-term sum differs, 212 against 196: claim 14's square, the units losing bytes across a square rather than along an edge. Split as
+  {family + two-split cube} + {two one-split cubes}, both halves sit at 172 in both sums, so the group's `w`-sum is `≥ 172 = ord S + 36`.
+- `[C]` *Residual of R2, restated:* a pairs-of-pairs bound for multi-split cubes and squares — a second-difference form of (30c) for the `w`-units
+  (the mixed Hasse coefficient of a cube's `w`-sum against the `a`- and `ŝ`-cubes) — plus the family-tie reason that deciding `(0, 0, 1, 1)` moves avoid
+  `r₀ = r₁`. The prize is not proved.
+
 **The resonance route: the frequency-pulling series `[P]` / `[T]` / `[D]` / `[C]`** (harness `experiments/o026qo_lift_depth.py`, claim 17).
 *Dictionary.* `P(u) = Σ_{j≤8} h_j u^j` is the response function, `u₀ = w₀ − 1` the commensurate driving frequency, `r₁` the natural frequency,
 and `excess = v(u₀ − r₁) − 16` the small divisor. Nothing below uses Liouville, the product formula or norms.
