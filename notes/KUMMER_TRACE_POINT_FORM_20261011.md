@@ -4270,6 +4270,25 @@ about 40 s).
 - `[C]` (claim 42): (Tw-formal) in the pair-product form; (F′) above `3n/4`; the characteristic-0 `sl₂` relations are relations in `y`, not substitutions in
   `X`, and put no visible constraint on `P`'s root clusters. The prize is not proved.
 
+**The involution principle for the twist: a pair recursion `[P]` / `[T]` / `[C]`** (harness `experiments/o026qp_no_carry.py`, claims 43–46).
+- *Picture.* Over `F₂` a weighted committee sum is a count. The involution that swaps `a` and `b` in the committees holding exactly one of them
+  cancels its non-fixed orbits only in total, because the committee sum of an even point set vanishes (Theorem C2), and so does every derivation of
+  it, the twist included. So `σ₅` and the twisted sum peel any pair the same way, leaving the block of committees holding both points; the induction
+  closes wherever peeling hits no tie, and the two-octagon near-cube is where every pair ties.
+- `[P]` *Pair recursion* (claim 43). Over `F₂[[T]]`, `x = 1 + T`, with `τ′ = (x + 1)τ = Σ_B a_B M_B`, `M_B = Σ_{a<b∈B} μ_ab`, for any pair `{a, b}` and odd
+  `N ≥ 7`: `σ₅(N) = σ₅(N − {a, b}) + C_ab`, `C_ab = Σ_{B⊇{a,b}} a_B`, and `τ′(N) = τ′(N − {a, b}) + C^τ_ab`, `C^τ_ab = Σ_{B⊇{a,b}} a_B M_B`. Proof: the
+  committees holding exactly `a` give `σ₅(rest + a) + σ₅(rest)`, and `σ₅(rest + a)` is the sum of an even set, zero by Theorem C2, as is its
+  derivation `τ′ = (x + 1)c·Dσ₅` (claim 36); the two one-point families give the same sum twice. `[T]` Orbit by orbit the involution does not
+  cancel (208 of 320 census configurations have an orbit below the target).
+- `[P]` *Induction* (claim 44). If some pair is tie-free (`ord σ₅ = min(ord σ₅(rest), ord C_ab)`) and satisfies the **block inequality**
+  `ord C^τ_ab ≥ ord C_ab + 1`, then (Tw-formal) for the other `N − 2` points implies it for `N`. Base `N = 5`: `τ′ = a_B M_B`, every `μ` of order `≥ 1`.
+- `[T]` *Census* (claim 45; 320 configurations): the recursion is exact everywhere; the deepest cherry ties on 144; a tie-free pair with the block
+  inequality exists on 316. The other 4 are one shape, `N = 9`, `j = {0,4,8,12} ∪ {3,7,11,15} ∪ {1}` (two octagons plus a point, the nine-point
+  maximum, skeleton 72, a near-cube), where every pair ties. The block inequality holds for the deepest cherry on all 320, with margin 0 on 46.
+- `[C]` *Residual* (claim 46): the block inequality for a tie-free pair (a weighted three-point committee sum); the all-tie near-cubes, which need a
+  symmetry argument; the induction must cover every `(N − 2)`-point configuration including lower near-cubes. Link (C) also needs (F′) above
+  `3n/4`. The prize is not proved.
+
 **Status of addendum 4.**
 - *New `[P]`:*
   - The fold in closed form: a point is its parent squared plus `T` times a sine squared. The chord law `y_a + y_b = D_{a−b}·y(parent(a+b))`.

@@ -219,6 +219,23 @@ Claims added for (C_lin) (Kummer note section 27.9, continued).
  (42) [C] Residual: the sum-tree-weighted committee sum of (40) is at least one order deeper than sigma5 (Tw-formal), and (F') above 3n/4.
           The characteristic-0 sl2 relations of (39) are relations in y; a Moebius change of y is not a substitution in X, so they give no
           handle on the root clusters of P(X) that I could find.
+ (43) [P] The involution is Theorem C2.  Over F_2[[T]] (x = 1 + T), with tau' = (x + 1) tau = sum_B a_B M_B, M_B = sum_{a<b in B} mu_ab,
+          for ANY pair {a, b} of points (odd N >= 7):
+              sigma5(N) = sigma5(N - {a,b}) + C_ab,   tau'(N) = tau'(N - {a,b}) + C^tau_ab,
+              C_ab = sum_{B > {a,b}} a_B,   C^tau_ab = sum_{B > {a,b}} a_B M_B.
+          Proof: the committees holding exactly one of a, b give sigma5(rest + a) + sigma5(rest) and the same with b; sigma5 of the even
+          set rest + a vanishes identically (Theorem C2), hence so does its derivative tau' = (x + 1) c D sigma5; the two one-point families
+          contribute twice the same sum, 0 mod 2.  So the cherry-twin involution cancels its non-fixed orbits in total (orbit by orbit it
+          does not: 208 of 320 census configurations have an orbit below the target).
+ (44) [P] Induction.  If some pair {a, b} is tie-free (ord sigma5 = min(ord sigma5(rest), ord C_ab)) and satisfies the block inequality
+          ord C^tau_ab >= ord C_ab + 1, then (Tw-formal) for the N - 2 other points gives it for N.  Base N = 5: tau' = a_B M_B and every
+          mu has order >= 1.
+ (45) [T] Census (320 configurations, scratch invtest*.py, anypair.py): the recursion is exact everywhere; the deepest cherry ties on 144;
+          a tie-free pair satisfying the block inequality exists on 316.  The other 4 are one shape, N = 9, two octagons plus a point
+          (j = {0,4,8,12} + {3,7,11,15} + {1}, the nine-point maximum, skeleton 72, a near-cube): every pair ties there.  The block
+          inequality holds for the deepest cherry on all 320 (with margin 0 on 46): it is sharp.
+ (46) [C] Residual of (Tw-formal): the block inequality ord C^tau_ab >= ord C_ab + 1 for a tie-free pair (a weighted three-point sum), the
+          all-tie near-cubes, and the induction must range over all (N - 2)-point configurations.  Then (F') above 3n/4 remains for link (C).
 Runtime: about 70 s.  The prize is not proved.
 """
 import collections
@@ -1106,6 +1123,104 @@ def sl2_claims(t0):
           f"orders [{time.time() - t0:.0f} s]")
 
 
+# ---- claims (43)-(46): the C2 pair recursion for the twist ----
+FR = 320
+FMASK = (1 << FR) - 1
+
+
+def fmul(a, b):
+    r = 0
+    while b:
+        lb = b & -b
+        r ^= a << (lb.bit_length() - 1)
+        b ^= lb
+    return r & FMASK
+
+
+def finv(a):
+    r, prec = 1, 1
+    while prec < FR:
+        prec = min(2 * prec, FR)
+        r = fmul(fmul(r, r), a) & ((1 << prec) - 1)
+    return r
+
+
+_fx = {}
+
+
+def fxpow(e):
+    if e not in _fx:
+        if e < 0:
+            _fx[e] = finv(fxpow(-e))
+        else:
+            r, b, k = 1, 0b11, e
+            while k:
+                if k & 1:
+                    r = fmul(r, b)
+                b, k = fmul(b, b), k >> 1
+            _fx[e] = r
+    return _fx[e]
+
+
+def fgeo(m):
+    return (fxpow(m) ^ 1) >> 1
+
+
+def ford(a):
+    a &= FMASK
+    return 10 ** 6 if a == 0 else v2(a)
+
+
+def fdata(ks):
+    y = {k: fmul(fxpow(-((k - 1) // 2)), fgeo(k)) for k in ks}
+    mu = {}
+    out = {}
+    for B in itertools.combinations(ks, 5):
+        a = 1
+        for p_, q_ in itertools.combinations(B, 2):
+            a = fmul(a, y[p_] ^ y[q_])
+        M = 0
+        for p_, q_ in itertools.combinations(B, 2):
+            m = (p_ + q_) // 2
+            if m not in mu:
+                mu[m] = fmul(fgeo(m) ^ 1, finv(fgeo(m)))
+            M ^= mu[m]
+        out[B] = (a, M)
+    return out
+
+
+def recursion_claims(t0):
+    # base N = 5
+    D5 = fdata([1, 5, 9, 17, 33])
+    (a5, M5), = D5.values()
+    assert ford(fmul(a5, M5)) >= ford(a5) + 1
+    for ks, all_tie in (([1, 9, 17, 49, 69, 97, 101], False), ([65, 5, 73, 13, 17, 85, 25, 37, 113, 117, 57], False),
+                        ([1, 5, 13, 17, 29, 33, 45, 49, 61], True)):
+        ks = sorted(ks, key=lambda k: k % 64)
+        D = fdata(ks)
+        sig = tp = 0
+        for a, M in D.values():
+            sig ^= a
+            tp ^= fmul(a, M)
+        assert ford(tp) >= ford(sig) + 1
+        good = 0
+        for p_, q_ in itertools.combinations(ks, 2):
+            s0 = t0_ = C = Ct = 0
+            for B, (a, M) in D.items():
+                if p_ not in B and q_ not in B:
+                    s0 ^= a
+                    t0_ ^= fmul(a, M)
+                if p_ in B and q_ in B:
+                    C ^= a
+                    Ct ^= fmul(a, M)
+            assert sig == s0 ^ C and tp == t0_ ^ Ct  # the C2 recursion, any pair
+            if ford(sig) == min(ford(s0), ford(C)) and ford(Ct) >= ford(C) + 1:
+                good += 1
+        assert (good == 0) == all_tie
+    print(f"(43)-(46) C2 pair recursion for sigma5 and tau' exact for every pair; tie-free pairs with the block inequality on rows; "
+          f"the two-octagon near-cube ties at every pair [{time.time() - t0:.0f} s]")
+
+
 if __name__ == "__main__":
     t0 = time.time()
 
@@ -1198,4 +1313,5 @@ if __name__ == "__main__":
     cluster_claims(t0)
     tau_claims(t0)
     sl2_claims(t0)
+    recursion_claims(t0)
     print("all claims pass.  The prize is not proved.")
