@@ -4067,6 +4067,42 @@ claim 27).
   - The `P₃³` correction is essential. The plain minor `P₃P₉ + P₅P₇` often sits up to 70 below `σ₅`, where it ties with `P₃⁴` and cancels.
 - `[C]` The raised-minor inequality above, and its family for larger `N` (claim 39's depth family). The prize is not proved.
 
+**(41) The raised-minor family; R2 at `N = 7` stress-tested `[T]` / `[P]` / `[C]`** (harness `experiments/o026qn_bridge_excess.py`, claim 41).
+- `[T]` `ord Y ≥ ord σ₅ + 2` (π-ticks) holds on 9,500 seven-point class sets: random, wide-random, cherry-heavy, near-cube, and the Galois orbit of
+  `{1,5,9,17,33,37,49}` with dilations and lifts. The minimum gap is 2, and every orbit set sits exactly at 2, so the orbit is the extremal family.
+- `[T]` The top piece's raised minors in centred moments (`N = 9, 11, 13`):
+  - `U₃ = σ₅`;
+  - `U₅ = P₃P₉ + P₅P₇ + P₃⁴`;
+  - `U₇ = P₃P₁₁ + P₅P₉`;
+  - `U₉ = P₃P₁₃ + P₅P₁₁ + P₃²P₅²`;
+  - `U₆ = P₃U₃`, `U₈ = P₃U₅ + P₅U₃`.
+  
+  Each odd member is `det[[P₃, P₅], [P_{2k+3}, P_{2k+5} + (square)]]`. The minimum gaps observed over `σ₅` are 2, 6 and 10 (needed 2, 2, 6).
+- `[C]` `ord U_{2k+1} ≥ ord σ₅ + 2^{⌊log₂(2k+1)⌋} − 2` for every odd `N`. At `N = 9` only the top piece is tight; the full `N = 9` ideal
+  membership is not computed. The prize is not proved.
+
+**The committee sum and its raised minor are Prony residuals; a 2-adic Stieltjes property `[P]` / `[T]` / `[C]`** (harness `experiments/o026qr_moment_collapse.py`, claim 12).
+- *Picture.*
+  - A five-point committee cannot be built from three atoms, so every object in R2 vanishes on configurations that look like three
+    centred atoms (pigeonhole).
+  - Fit the three atoms (Prony): `f(T) = T³ + (P₅/P₃)T + P₃` reproduces `P₃` and `P₅`, and `ρ_a = f(w_a)` is point `a`'s residual from the
+    fitted atoms.
+  - Then the committee sum is quadratic in residuals and the raised minor is cubic:
+    **`σ₅ = P₃·Σ_a w_aρ_a²`**, **`U₅ = P₃·Σ_a ρ_a³`**.
+  - R2 at `N = 7` (`ord U₅ ≥ ord σ₅ + 1` in `u`) says that a cube of residuals is deeper than a square of residuals times a position.
+- `[P]` *Proof.* `ρ` is orthogonal to `1, w, w², w³, w⁵`. Expand `w·f(w)²` and `f(w)³`, and use `p_{2m} = p_m²`. Asserted on 25 sets
+  (`N = 5..11`), and `U₅ = σ₅ = 0` on 200 centred triples.
+- `[P]` *Padé form* (fold, scratch):
+  - With `ρ(s) = f_odd/(z f_even) = Σr_is^i`, `r = (P₃, P₅, P₇, P₉ + P₃³, …)`, we have `σ₅ = r₁r₃ + r₂²` and `U₅ = r₁r₄ + r₂r₃`.
+  - With `ρ/s = r₁/(1 + g₁s/(1 + g₂s/(1 + …)))`, **`U₅/σ₅ = g₁ + g₂ + g₃`**.
+  - For three centred atoms, `Y = U₅ + e₂σ₅` is divisible by `s⁵`, against `s¹` for `σ₅`.
+- `[C]` **2-adic Stieltjes property:** for centred Box points, every S-fraction coefficient `g_i` has `u`-order `≥ 1`.
+  - Scratch censuses (fold/jetR2): all 11,440 seven-subsets of classes `0..15`, plus 3,000 random at `N = 7`, about 2,350 at `N = 5, 9, 11`,
+    and arbitrary odd `k` — no failure.
+  - It fails for linear digit models, so it is specific to Box (Dickson/Chebyshev) points: the 2-adic counterpart of positivity of
+    Stieltjes coefficients for real nodes.
+  - It implies R2 at `N = 7`. The prize is not proved.
+
 **The resonance route: the frequency-pulling series `[P]` / `[T]` / `[D]` / `[C]`** (harness `experiments/o026qo_lift_depth.py`, claim 17).
 *Dictionary.* `P(u) = Σ_{j≤8} h_j u^j` is the response function, `u₀ = w₀ − 1` the commensurate driving frequency, `r₁` the natural frequency,
 and `excess = v(u₀ − r₁) − 16` the small divisor. Nothing below uses Liouville, the product formula or norms.
@@ -5009,7 +5045,7 @@ about 40 s).
     (respectively pair differences at 2-adic level `e`) odd.
   - The levels never cancel. Equivalently, `Δ(J) = X(J₀, J₁) + (Δ(J₀′) + Δ(J₁′))²` on the coset tree.
   - Checked on 200 sets, `N = 3..13`.
-- `[T]` (89) `ord_π(E_m mod 2) = 4m + 2^{1+v₂(m)}·ord_w e₂(Box)` for `m = 1..6` on 32 sets. This is `[P]` when `m` is a power of 2. For odd
+- `[T]` (89) `ord_π(E_m mod 2) = 4m + 2^{1+v₂(m)}·ord_w e₂(Box)` for `m = 1..6` on 32 sets. `[X]` *(later statement)* For `m` with odd part `> 1` the step is false: at `N = 9`, `k = (173,153,229,205,169,33,13,197,17)` has `ord_π E₃ = 48` (formula 44) and `ord_π E₆ = 96` (formula 88); it fails on about 1.3% of sets for `m′ ≡ 3 mod 4`. It stands `[P]` for `m = 2^r`, by (83). This is `[P]` when `m` is a power of 2. For odd
   `m′ > 1`, the step `ord e₂(Box^{m′}) = ord e₂(Box)` is still `[T]`.
 - `[P]` (90) *Tournament structure.* `v(f(ζ_R)) = (R/2)·ℓ_min + τ(Z)`, where `Z` is the set of leaves attaining `ℓ_min` and `τ(Z)` is the
   order at `X = 1` of `Σ_{r∈Z}X^r` over `F₂`. A subtree of depth `d` with least leaf `ℓ` has value in `[2^dℓ, 2^dℓ + 2^d)`. So the turn digit

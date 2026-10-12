@@ -50,6 +50,17 @@ Claims.
           climbing the exponent bits low bit first.  Checked against v2 of the norm (Bareiss determinant of multiplication by f in
           Z[x]/(x^{R/2} + 1)) for random integer polynomials at R = 4, 8, 16, 32.  Corollaries: G != 0 iff some diameter difference is
           nonzero; a tie at height h costs 2^(L-1-h) ticks (the half-turn lemma at h = 0); for n > lambda(J), v(G) = n + lambda (freeze).
+  (12) [P] The committee sum and its raised minor are Prony residuals.  Fit three atoms to the centred configuration: f(T) = T^3 +
+          (P5/P3) T + P3 is the cubic whose power sums reproduce P3 and P5 (Newton in char 2 with e1 = 0).  With rho_a = f(w_a), the residual
+          of point a from the fitted atoms,
+              sigma5 = P3 * sum_a w_a rho_a^2,        U5 := P3 P9 + P5 P7 + P3^4 = det[[P3, P5], [P7, P9 + P3^3]] = P3 * sum_a rho_a^3.
+          Proof: rho is orthogonal to 1, w, w^2, w^3, w^5 (these are the fitted moments); expand w f(w)^2 and f(w)^3 and use p_{2m} = p_m^2.
+          Both vanish on centred three-atom configurations (rho = 0 there).  R2 at N = 7 (o026qn claim 40) is ord U5 >= ord sigma5 + 1
+          (u-order): a cube of residuals against a square of residuals times a position.  Asserted as P3 sigma5 = sum_a w g(w)^2 and
+          P3^2 U5 = sum_a g(w)^3 with g = P3 f, on random sets N = 5..11, and U5 = 0 on random centred triples.
+          [C] (scratch census, fold/jetR2 sfcensus): the S-fraction of rho(s) = sum r_i s^i, r = (P3, P5, P7, P9 + P3^3, ...), has u-integral
+          coefficients g_i for centred Box points (all 11,440 class sets in range(16) at N = 7; 3,000 random N = 7, 800 N = 9, 300 N = 11),
+          but not for linear digit models: a 2-adic Stieltjes property of Box points.  U5/sigma5 = g1 + g2 + g3, so it implies R2 at N = 7.
 Runtime: about 35 s.  The prize is not proved.
 """
 import random
@@ -443,4 +454,34 @@ for R in (4, 8, 16, 32):
         assert norm_v(c, R) == tournament(c, R), (R, c)
         cnt += 1
 print('(11) tropical FRI tournament = v2(norm) on %d integer polynomials, R = 4..32 [%.0f s]' % (cnt, time.time() - T0))
+# (12) Prony residuals
+random.seed(12)
+for t in range(25):
+    K = random.sample(range(1, 500, 4), random.choice([5, 7, 9, 11]))
+    Y = [y(k) for k in K]
+    yb = 0
+    for v in Y:
+        yb ^= v
+    W = [v ^ yb for v in Y]
+    P = {m: 0 for m in (3, 5, 7, 9)}
+    for w in W:
+        for m in P:
+            P[m] ^= pw(w, m)
+    s5 = mul(P[3], P[7]) ^ mul(P[5], P[5])
+    U5 = mul(P[3], P[9]) ^ mul(P[5], P[7]) ^ pw(P[3], 4)
+    A = B = 0
+    for w in W:
+        g = mul(P[3], pw(w, 3)) ^ mul(P[5], w) ^ mul(P[3], P[3])
+        A ^= mul(w, pw(g, 2))
+        B ^= pw(g, 3)
+    assert A == mul(P[3], s5) and B == mul(mul(P[3], P[3]), U5)
+for t in range(200):
+    a, b = random.randrange(1, 1 << 16), random.randrange(1, 1 << 16)
+    tri = [a, b, a ^ b]
+    P = {m: 0 for m in (3, 5, 7, 9)}
+    for w in tri:
+        for m in P:
+            P[m] ^= pw(w, m)
+    assert mul(P[3], P[9]) ^ mul(P[5], P[7]) ^ pw(P[3], 4) == 0 and mul(P[3], P[7]) ^ mul(P[5], P[5]) == 0
+print('(12) sigma5 = P3 sum w f(w)^2, U5 = P3 sum f(w)^3 (Prony residuals); both vanish on centred triples [%.0f s]' % (time.time() - T0))
 print('all claims pass.  The prize is not proved.')

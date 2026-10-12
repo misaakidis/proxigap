@@ -344,6 +344,16 @@ Claims.
       U5(top) = P3 P9 + P5 P7 + P3^4 = det[[P3, P5], [P7, P9 + P3^3]], U7(top) = P3 P11 + P5 P9; for N = 7, Y = U5 + e2 sigma5 (ord e2 >= 4),
       so the Y fact reads ord det[[P3, P5], [P7, P9 + P3^3]] >= ord det[[P3, P5], [P5, P7]] + 2.  Scratch (twins35): lower.py, uid.py,
       ured.py, uhank.py, h2fact.py.
+  (41) The raised-minor family, stress-tested.  [T] (Schwartz-Zippel, N = 9, 11, 13) for the top piece e3 e5: U3 = P3 P7 + P5^2 = sigma5,
+      U5 = P3 P9 + P5 P7 + P3^4, U7 = P3 P11 + P5 P9, U9 = P3 P13 + P5 P11 + P3^2 P5^2, U1 = U2 = U4 = 0, U6 = P3 U3, U8 = P3 U5 + P5 U3.
+      [P] Pair forms sigma5 = sum_(a<b) (w_a w_b)^3 (w_a + w_b)^4, U5 = sum_(a<b) (w_a w_b)^3 (w_a + w_b)^6 + P3^4; even members follow from
+      odd ones (U8 >= sigma5 + 6 from U5 >= sigma5 + 2, ord P3 >= 6, ord P5 >= 10).  [T] Stress test of ord Y >= ord sigma5 + 2 at N = 7
+      on 9500 class sets (random, wide random, cherry-heavy, near-cubes, Galois orbit of {1,5,9,17,33,37,49} with dilations and lift
+      bits): no violation, minimum gap 2 (about 1100 sets), the orbit always at 2; raised minors on 1500 sets with N = 7, 9, 11: U5 - sigma5
+      >= 2 (tight), U7 - sigma5 >= 6, U9 - sigma5 >= 10 against the needs 2, 2, 6.  [T] N = 9 termwise: tight only at a3 sigma5 and a5 U5
+      of the top piece; U3(H10) = U5(H12), U4(H10) = U6(H12); every other term has margin >= 6 on 12 sets (full ideal membership not
+      computed).  [C] ord U_(2k+1)(top) >= ord sigma5 + 2^floor(log2(2k+1)) - 2 for all k, odd N; only U5 is tight.  Scratch (twins35):
+      stress.py (logs stress2.log, stress3.log), rminors.py, topfam.py, shiftrel.py, lower9.py.
 Scratch runs (jetL; not repeated here): cubeorb.py (level 64, one class set per Galois orbit k -> a k, a = 1 mod 4, every lift: N = 11, 273
 orbits, maximum 184, two orbits above 112; N = 13, 35 orbits, maximum 176, one orbit above 112; no vanishing; the alignment law on every
 orbit and lift), cubes.py (near-cubes: at 64 every orbit with every lift for N = 7, 9; at 128 N = 7 (81 orbits, every lift), 9 (243), 15 (31),
@@ -352,7 +362,7 @@ with B >= 212 at 128, sampled), dlib.py (affine descent over the lift cube using
 Claim 29 scratch (twins35): census29.py / cen2.py (230 random seven-point sets: least family unique except 3 two-way ties; every
 size-2 least family and every tie a cherry swap), odd29.py (14 odd-weight sets), tie29.py (8 two-way ties), swaplaw.py (40 + 10
 deciding pairs at N = 7, 9; at N = 9 two more are single-point moves, |U| = 4), dmove.py (124 random double moves), madic.py.
-Runtime: about 2.2 minutes (130 s measured).  The prize is not proved.
+Runtime: about 2.2 minutes (133 s measured).  The prize is not proved.
 """
 import itertools
 import random
@@ -3083,4 +3093,90 @@ if __name__ == "__main__":
         assert ord1(e[5]) >= ord1(e[3]) and ord1(e[7]) >= ord1(e[3]) + 2 and all(ord1(e[k_]) >= 2 * k_ for k_ in range(2, 8))
     print(f"(40) N = 7: all U_n(H_k) lie in (sigma5, Y, H2), e3 H2 = e7 sigma5 + e5 Y; R2 at N = 7 <== ord Y >= ord sigma5 + 2; "
           f"U5 = det[[P3, P5], [P7, P9 + P3^3]], U7 = P3 P11 + P5 P9 [{time.time() - t0:.0f} s]")
+    # ---- (41): the raised-minor family, stress-tested ----
+    # (41a) [T] (Schwartz-Zippel over GF(2^31), N = 9, 11, 13) the top Taylor piece H_(2N-6) = e3 e5 has, in centred moments,
+    #   U3 = P3 P7 + P5^2 = sigma5,   U5 = P3 P9 + P5 P7 + P3^4,   U7 = P3 P11 + P5 P9,   U9 = P3 P13 + P5 P11 + P3^2 P5^2  (N >= 11),
+    #   U1 = U2 = U4 = 0,   U6 = P3 U3,   U8 = P3 U5 + P5 U3.
+    # [P] Pair forms (expand (w_a + w_b)^m with Lucas and use sum_(a<b) f(a) g(b) + f(b) g(a) = P_f P_g + P_fg): sigma5 = sum_(a<b) (w_a w_b)^3
+    # (w_a + w_b)^4 and U5 = sum_(a<b) (w_a w_b)^3 (w_a + w_b)^6 + P12, P12 = P3^4.
+    # (41b) [P] Even members follow from odd ones: U6 = P3 sigma5 and U8 = P3 U5 + P5 sigma5 with ord P3 = ord e3 >= 6, ord P5 >= 10, so
+    # ord U8 >= ord sigma5 + 6 once ord U5 >= ord sigma5 + 2.
+    # (41c) [T] Stress test of the N = 7 reduction target ord Y >= ord sigma5 + 2 (Y = U5 + e2 sigma5): 9500 class sets (random in [0, 64)
+    # and [0, 256), cherry-heavy tries, near-cubes, Galois orbit {1,5,9,17,33,37,49} with dilations and lift bits): no violation; gaps 2 (1100), 4 (3900), 8 (2000), 12, 16, ..., up to 1034;
+    # the Galois orbit always has gap exactly 2.  Raised minors on 1500 sets with N = 7, 9, 11: ord U5 - ord
+    # sigma5 >= 2 (tight), ord U7 - ord sigma5 >= 6, ord U9 - ord sigma5 >= 10, against the needs 2, 2, 6 from (39).
+    # (41d) [T] N = 9: termwise every bbar^k a_n U_n(H_k) >= ord sigma5 - 1 on 12 sets; tight only at (H12, n = 3) (a3 sigma5, exact) and
+    # (H12, n = 5) (a5 U5); (H10, n = 3) has margin 2 and equals a3 U5 (U3(H10) = U5(H12), U4(H10) = U6(H12)); every other term has margin
+    # >= 6.  The full N = 9 ideal membership is not computed.
+    # [C] Uniform statement: ord U_(2k+1)(top) >= ord sigma5 + 2^floor(log2(2k+1)) - 2 for every k and odd N; with (39)'s a_m bounds and the
+    # lower-piece margins this would give R2.  Only U5 is tight in the data.
+    def gp41(a, n):
+        r = 1
+        for _ in range(n):
+            r = gm(r, a)
+        return r
+    rnd = random.Random(41)
+    for N in (9, 11, 13):
+        w = [rnd.randrange(1, 1 << GM) for _ in range(N - 1)]
+        last = 0
+        for x_ in w:
+            last ^= x_
+        w.append(last)
+        Pg = {m: 0 for m in range(1, 16)}
+        for x_ in w:
+            for m in Pg:
+                Pg[m] ^= gp41(x_, m)
+        top = 2 * N - 6
+        D1 = DH40(w, [1] * N, N)
+        U = {n: DH40(w, [gp41(x_, n) for x_ in w], N)[top] ^ gm(Pg[n], D1[top]) for n in range(1, min(N, 10))}
+        s5g = gm(Pg[3], Pg[7]) ^ gm(Pg[5], Pg[5])
+        assert U[1] == U[2] == U[4] == 0 and U[3] == s5g
+        assert U[5] == gm(Pg[3], Pg[9]) ^ gm(Pg[5], Pg[7]) ^ gp41(Pg[3], 4) and U[7] == gm(Pg[3], Pg[11]) ^ gm(Pg[5], Pg[9])
+        assert U[6] == gm(Pg[3], U[3]) and U[8] == gm(Pg[3], U[5]) ^ gm(Pg[5], U[3])
+        if N >= 11:
+            assert U[9] == gm(Pg[3], Pg[13]) ^ gm(Pg[5], Pg[11]) ^ gm(gp41(Pg[3], 2), gp41(Pg[5], 2))
+        pair4 = pair6 = 0
+        for a, c_ in itertools.combinations(range(N), 2):
+            base = gp41(gm(w[a], w[c_]), 3)
+            pair4 ^= gm(base, gp41(w[a] ^ w[c_], 4))
+            pair6 ^= gm(base, gp41(w[a] ^ w[c_], 6))
+        assert pair4 == s5g and pair6 ^ Pg[12] == U[5]
+    # (41c) gaps on random sets (bit-level arithmetic)
+    def cm41(a, b_):
+        r = 0
+        while b_:
+            if b_ & 1:
+                r ^= a
+            a <<= 1
+            b_ >>= 1
+        return r
+    gaps = {5: [], 7: [], 9: []}
+    for _ in range(40):
+        N = rnd.choice([7, 9, 11])
+        ks = [1 + 4 * j for j in sorted(rnd.sample(range(0, 128), N))]
+        H_ = (max(ks) - 1) // 2
+        bb = [((1 << (k_ - 1 + 1)) - 1) << (H_ - (k_ - 1) // 2) for k_ in ks]
+        bbar = 0
+        for t_ in bb:
+            bbar ^= t_
+        w = [t_ ^ bbar for t_ in bb]
+        P = {}
+        pw = [1] * N
+        for m in range(1, 14):
+            pw = [cm41(p_, v_) for p_, v_ in zip(pw, w)]
+            s_ = 0
+            for p_ in pw:
+                s_ ^= p_
+            P[m] = s_
+        s5 = cm41(P[3], P[7]) ^ cm41(P[5], P[5])
+        o5 = ord1(F2L(s5))
+        U5 = cm41(P[3], P[9]) ^ cm41(P[5], P[7]) ^ cm41(cm41(P[3], P[3]), cm41(P[3], P[3]))
+        U7 = cm41(P[3], P[11]) ^ cm41(P[5], P[9])
+        U9 = cm41(P[3], P[13]) ^ cm41(P[5], P[11]) ^ cm41(cm41(P[3], P[3]), cm41(P[5], P[5]))
+        for n, u_ in ((5, U5), (7, U7), (9, U9)):
+            g = ord1(F2L(u_)) - o5 if u_ else 99
+            assert g >= (1 << (n.bit_length() - 1)) - 2
+            gaps[n].append(g)
+    print(f"(41) raised minors U5, U7, U9 (P3 P_(n+4) + P5 P_(n+2) + corrections), U8 = P3 U5 + P5 U3; gaps >= need on 40 sets "
+          f"(min U5 {min(gaps[5])}, U7 {min(gaps[7])}, U9 {min(gaps[9])}) [{time.time() - t0:.0f} s]")
     print("all claims pass.  The prize is not proved.")

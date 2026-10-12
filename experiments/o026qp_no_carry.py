@@ -386,6 +386,8 @@ Claims added for (C_lin) (Kummer note section 27.9, continued).
  (89) [T] Order formula: ord_pi(E_m mod 2) = 4m + 2^(1 + v2(m)) ord_w e2(Box) for m = 1..6 on the 32 sets of (83).  For m a power of 2 this is
           [P] by (83).  For odd m' > 1, the step ord e2(Box^m') = ord e2(Box) is only [T].  Orders seen for m = 1: N = 5: {12, 20};
           N = 7: {4}; N = 9: {12, 16, 28, 32}; N = 13: {12, 16, 20}.
+          [X] (later statement) for m with odd part > 1 the step ord e2(Box^m') = ord e2(Box) is false: N = 9,
+          k = (173,153,229,205,169,33,13,197,17) has ord_pi E_3 = 48 (formula 44), ord_pi E_6 = 96 (formula 88); [P] for m = 2^r by (83).
  (90) [P] Tournament structure.  For the tropical FRI tournament (o026qr claim 11) on the R/2 leaves l_r:
               v(f(zeta_R)) = (R/2) l_min + tau(Z),  l_min = min_r l_r,  Z = {r : l_r = l_min},
           with tau(Z) the order at X = 1 of sum_(r in Z) X^r over F2 (0 <= tau < R/2).  Proof: by induction, a subtree of depth d with least leaf
