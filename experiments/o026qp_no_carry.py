@@ -624,6 +624,31 @@ Claims added for (C_lin) (Kummer note section 27.9, continued).
           the induction up the tree (step >= 2d_parent from the halves' laws, then (123)'s increments) are not done; (127) shows the
           mechanism at m = 3 is a fold of one odd half onto the other half's reference, with the comparison reduced to one cluster.
           The prize is not proved.
+ (130) [P] The single-cluster quantity.  For an even cluster K (top chord delta, u-order) put x = w - c (c a point of K), P1 = sum x
+          (= sum_K w, translation invariant) and Q(K) = P3(x) + P1(x)^3 = (e3 + e1 e2)(x) (char-2 Newton); claim 128's inequality is
+          ord Q(K) >= ord P1(K) + 2d for the parent chord d, and since delta >= 2d it follows from the single-cluster law
+              ord Q(K) >= ord P1(K) + delta.
+          Recentring (n even): sum (y + c)^3 = P3(y) + c P1(y)^2 + c^2 P1(y).  At an odd|odd top node (halves K', K'', c the chord between
+          their references, ord c = delta): P1(K) = c + (terms >= 2 delta), so ord P1 = delta exactly, and
+              Q(K) = P3(x') + P3(y'') + c^2 P1(x') + c P1(x')^2 + (P1(x') + P1(y''))^3,
+          every term of order >= 4 delta: ord Q - ord P1 >= 3 delta.
+ (131) [P] At an even|even top node, with references a0 in K', b0 in K'', c = a0 + b0 (order delta), P1', P1'' the halves' sums
+          (order >= 2 delta) and P1 = P1' + P1'':
+              Q(K) = Q(K') + Q(K'') + P1'' (P1' + c)(P1 + c),
+          the cross term of order exactly ord P1'' + 2 delta.  By induction down the tree (base |K| = 2: Q = 0; halves' own chords >= 2 delta)
+          ord Q(K) >= min(ord P1', ord P1'') + 2 delta, so the single-cluster law holds at the node as soon as
+              k := ord(P1' + P1'') - min(ord P1', ord P1'') <= delta,
+          i.e. the two even halves' sums cancel at most one chord deep.  With k = delta and no compensation the law is an equality: the
+          fold-critical case of claim 128.
+ (132) [T] The cancellation bound k <= delta holds at every even|even top node tested (900 seeded clusters of 4, 6, 8 points here: 453
+          even|even, 180 at equality ord Q = ord P1 + delta; scratch 3,000 clusters: 1,437 even|even nodes, 505 at equality), and odd|odd
+          nodes are always strict (447 here, 1,563 scratch).  It is the only unproved input of the single-cluster law; by claim 87
+          ord sum_X Box_(1+4j) is the least c with an odd count #{b in X : C(2 j_b + c, 2c) odd}, so k <= delta is a Lucas-digit statement
+          about the two halves' class sets.  It fails for generic points (any two even sums can cancel arbitrarily deep), so it is where the
+          Box structure enters.
+ (133) [D] Status.  m = 3: the excess law of claim 128 is proved modulo (132).  Not done: m = 5 (the cross expansion's second-order
+          term is no longer an additive collapse), the tau-profile, and the induction step >= 2 d_parent towards claim 123.
+          The prize is not proved.
 Runtime: about 2 minutes (127 s measured).  The prize is not proved.
 """
 import collections
@@ -3093,6 +3118,55 @@ def excess_claims(t0):
     print(f"(126)-(129) minimiser shifts {dict(mins)} (never +-1); m = 3: S_1 = sum V(w0hat, b, c) = Q(c1) + s2 eta^2 + s2^2 eta, "
           f"excess iff ord Q = ord s2 + 2d, never below ({dict(law)}) [{time.time() - t0:.0f} s]")
 
+
+# ---- claims (130)-(133): the single-cluster law by recentring down the cluster's tree ----
+def cluster_Q(ws):
+    """Q = P3(x) + P1(x)^3 with x relative to the first point; P1 = sum w (translation invariant for an even cluster)"""
+    c = ws[0]
+    p1 = p3 = 0
+    for w in ws:
+        x = w ^ c
+        p1 ^= x
+        p3 ^= umul(umul(x, x), x)
+    return p3 ^ umul(umul(p1, p1), p1), p1
+
+
+def cluster_claims(t0):
+    rnd = random.Random(130)
+    st = collections.Counter()
+    for _ in range(900):
+        n = rnd.choice([4, 6, 8])
+        js = rnd.sample(range(rnd.choice([16, 32, 64, 128])), n)
+        bit = 0
+        while len({(j >> bit) & 1 for j in js}) == 1:
+            bit += 1
+        dl = 1 << bit
+        A = [j for j in js if not (j >> bit) & 1]
+        B = [j for j in js if (j >> bit) & 1]
+        wa, wb = [ubox(1 + 4 * j) for j in A], [ubox(1 + 4 * j) for j in B]
+        Q, P1 = cluster_Q(wa + wb)
+        if len(A) % 2:
+            # (130) odd|odd: ord P1 = delta exactly and ord Q >= ord P1 + 3 delta
+            assert uord(P1) == dl and (not Q or uord(Q) >= uord(P1) + 3 * dl)
+            st["odd|odd"] += 1
+            continue
+        # (131) even|even recursion with references a0 = wa[0], b0 = wb[0], c = a0 + b0
+        Qa, Pa = cluster_Q(wa)
+        Qb, Pb = cluster_Q(wb)
+        c = wa[0] ^ wb[0]
+        assert uord(c) == dl
+        assert Q == Qa ^ Qb ^ umul(umul(Pb, Pa ^ c), P1 ^ c)
+        if not P1:
+            continue
+        # (132) cancellation of the halves' sums is at most one chord deep, and the law ord Q >= ord P1 + delta
+        k = uord(P1) - min(uord(Pa) if Pa else 10 ** 6, uord(Pb) if Pb else 10 ** 6)
+        assert k <= dl, (js, k, dl)
+        assert not Q or uord(Q) >= uord(P1) + dl
+        st[("even|even", "equality" if Q and uord(Q) == uord(P1) + dl else "strict")] += 1
+    assert st == {"odd|odd": 447, ("even|even", "strict"): 273, ("even|even", "equality"): 180}, st
+    print(f"(130)-(133) single-cluster law ord(P3 + P1^3) >= ord P1 + delta on {sum(st.values())} clusters {dict(st)}; "
+          f"even|even recursion exact; halves' sums cancel at most one chord deep [{time.time() - t0:.0f} s]")
+
 if __name__ == "__main__":
     t0 = time.time()
 
@@ -3206,4 +3280,5 @@ if __name__ == "__main__":
     genfun_claims(t0)
     profile_claims(t0)
     excess_claims(t0)
+    cluster_claims(t0)
     print("all claims pass.  The prize is not proved.")

@@ -4392,6 +4392,23 @@ claim 27).
 - `[D]` (47g) The tropical route is not shorter: it needs the same tie rule, plus a "never shallower" lemma that is non-trivial.
 - *Remaining for R2 at `N = 7`:* prove `ord ψ = e − 1`, and a "unique least derivative term" lemma at the other nodes. The prize is not proved.
 
+**The single-cluster law by recentring down the cluster tree `[P]` / `[T]` / `[D]`** (harness `experiments/o026qp_no_carry.py`, claims 130–133).
+- *Target.* For an even cluster `K` with top chord `δ`, **`ord Q ≥ ord P₁ + δ`**, where `Q(K) = P₃(x) + P₁(x)³`. Since `δ ≥ 2d`, this gives
+  claim 128's `ord Q ≥ ord P₁ + 2d`. The stronger "`+2δ`" is false: equality at `δ` occurs at 180 of 453 even|even nodes.
+- `[P]` (130) *Odd|odd node.* `P₁ = c + (order ≥ 2δ)`, so `ord P₁ = δ`, and every term of the recentred `Q` has order `≥ 4δ`. So
+  `ord Q − ord P₁ ≥ 3δ`.
+- `[P]` (131) *Even|even node.*
+  - Exact recursion: `Q(K) = Q(K′) + Q(K″) + P₁″(P₁′ + c)(P₁ + c)`, and the cross term has order `ord P₁″ + 2δ`.
+  - By induction, the law holds as soon as the two halves' sums cancel at most one chord deep:
+    `k := ord(P₁′ + P₁″) − min(ord P₁′, ord P₁″) ≤ δ`.
+  - Equality is the fold-critical case.
+- `[T]` (132) `k ≤ δ` holds at every even|even node tested: 453 nodes in the harness (180 at equality) and 1,437 in scratch (505 at equality).
+  Odd|odd nodes are always strict.
+  - It fails for generic points, so this is where the Box structure enters.
+  - By claim 87 it is a Lucas-digit statement about the two halves' class sets.
+- `[D]` (133) `m = 3` is proved modulo (132). Not done: `m = 5` (the degree-4 maps no longer collapse), the `τ`-profile, and the parent induction
+  toward claim 123. The prize is not proved.
+
 **The resonance route: the frequency-pulling series `[P]` / `[T]` / `[D]` / `[C]`** (harness `experiments/o026qo_lift_depth.py`, claim 17).
 *Dictionary.* `P(u) = Σ_{j≤8} h_j u^j` is the response function, `u₀ = w₀ − 1` the commensurate driving frequency, `r₁` the natural frequency,
 and `excess = v(u₀ − r₁) − 16` the small divisor. Nothing below uses Liouville, the product formula or norms.
