@@ -430,6 +430,14 @@ Claims.
       sums (m = 3, 5, 7, 300 sets) are exact at this value; T_j = 0 for even j; tau_m is the least candidate when unique (866) and one tick
       deeper at each two-way tie (34).  [D] So tau's excess is the reverse of sigma's: none inside an inner sum, one tick only where two j
       tie.  Conditional on 139 and [C] a step law for ttil.  Scratch (twins35): tauglue.py, tauglue2.py, tauglue3.py.
+  (51) tau's tie excess is d, and the m = 3 step law.  [P] tau_3(X) = n (P5 + P1^2 P3) for any n points, so tau_3 = P5 on centred sets and
+      0 on even ones.  [P] Recentring P5 down the odd spine gives P5(K) = sum_nu [s_nu eta_nu^4 + s_nu^4 eta_nu + Q5(E_nu - c_nu)] exactly
+      (s = sum of the even half's Box points, eta = sum over the odd half plus one even reference), the step law of ttil at m = 3; claim
+      49's Q3(K0) s2^2 cancels against ttil_3(K0) = P5_own(K0) + s2^2 sigma3(K0).  [P] By claim 134 the E-part of s eta^4 is G_s eta^2.
+      [T] Ties at m = 3 are between consecutive spine nodes and exceed by 2^b, the shallower chord, carried by the two E-parts; at the top
+      split of tau_m every two-way tie exceeds by exactly d (48 ties, d = 1, 2, 4, 8): tau's law is (0, d) like claim 135, not sigma's
+      (0, 2d - 1), and claim 50's one tick is d = 1.  [D] b Frobenius roots then the derivative lemma (47b).  The tie lemma is not
+      proved.  Scratch (twins35): tauties.py, p5spine.py, spineid.py.
 Scratch runs (jetL; not repeated here): cubeorb.py (level 64, one class set per Galois orbit k -> a k, a = 1 mod 4, every lift: N = 11, 273
 orbits, maximum 184, two orbits above 112; N = 13, 35 orbits, maximum 176, one orbit above 112; no vanishing; the alignment law on every
 orbit and lift), cubes.py (near-cubes: at 64 every orbit with every lift for N = 7, 9; at 128 N = 7 (81 orbits, every lift), 9 (243), 15 (31),
@@ -438,7 +446,7 @@ with B >= 212 at 128, sampled), dlib.py (affine descent over the lift cube using
 Claim 29 scratch (twins35): census29.py / cen2.py (230 random seven-point sets: least family unique except 3 two-way ties; every
 size-2 least family and every tie a cherry swap), odd29.py (14 odd-weight sets), tie29.py (8 two-way ties), swaplaw.py (40 + 10
 deciding pairs at N = 7, 9; at N = 9 two more are single-point moves, |U| = 4), dmove.py (124 random double moves), madic.py.
-Runtime: about 2.6 minutes (158 s measured).  The prize is not proved.
+Runtime: about 2.6 minutes (156 s measured).  The prize is not proved.
 """
 import itertools
 import random
@@ -4095,4 +4103,135 @@ if __name__ == "__main__":
                 tal50["unique" if nt == 1 else "tie"] += 1
     print(f"(50) tau glues as ttil_j(K0) c1^((j+1)(m-j)) sigma_(m-j)(K1): {tal50['exact']} inner sums exact, tau_m exact at "
           f"{tal50['unique']} unique minima, +1 at {tal50['tie']} two-way ties [{time.time() - t0:.0f} s]")
+    # ---- (51): tau's tie excess is d, and the m = 3 step law ----
+    # (51a) [P] tau_3 is a power sum.  For a point set X (n points, any coordinates), summing V e2 = sigma (sigma a^3 + (sigma^2 + pi) a^2 + pi^2)
+    # over (pair, third point) counts each triple three times (3 = 1), and with sum sigma^2 = (n - 1) P1^2, sum (sigma^3 + sigma pi) = (n - 1) P3,
+    # sum sigma pi^2 = P3 P1^2 + P5:  tau_3(X) = n (P5 + P1^2 P3).  So tau_3 vanishes on even sets and tau_3(K) = P5(K) for centred K.
+    # (51b) [P] The step law at m = 3 (the recursion of ttil down the tree).  Recentring P5 at the top split (odd half K0 = own-centred
+    # points + s2, even half = c1 + y, c1 = s2 + eta): P5(K) = s2 eta^4 + s2^4 eta + Q5(K1 - c1) + P5_own(K0); claim 49's Q3(K0) s2^2 cancels
+    # against ttil_3(K0) = P5_own(K0) + s2^2 sigma3(K0) (Q3 = sigma3 on odd sets).  Down the odd spine (nodes nu, even half E_nu, odd half O_nu):
+    #   P5(K) = sum_nu [ s_nu eta_nu^4 + s_nu^4 eta_nu + Q5(E_nu - c_nu) ],  s_nu = sum_(E_nu) Box, eta_nu = sum_(O_nu + c_nu) Box,
+    # an exact identity in the Box points alone (checked for N = 5, 7, 9).
+    # (51c) [P] E-parts.  By claim 134 an even Box sum is G^2 + eps^-1 H^2 with G = g_X(x), so s eta^4 = (G_s eta^2)^2 + eps^-1 (H_s eta^2)^2 and
+    # its E-part (claim 143) is G_s eta^2: a tie of two spine terms is decided by ord_eps(G_s eta^2 + G_s' eta'^2).
+    # (51d) [T] The tie law.  At m = 3 ties occur only between consecutive spine nodes (bits b, b + 1), the excess is exactly 2^b, the
+    # chord of the shallower node, and the two E-parts alone already carry it.  At the top split of tau_m (m = 3, 5, 7) every two-way tie
+    # of claim 50 has excess exactly d for d = 1, 2, 4, 8 (48 ties of 1,200 committee sizes; inner sums exact at every d).  So tau's
+    # dichotomy is (0, d), the cancellation lemma's (claim 135), not sigma's (0, 2d - 1); claim 50's "one tick" is the d = 1 case.
+    # (51e) [D] Mechanism: an excess 2^b is b Frobenius square roots followed by the derivative lemma (47b) (after b halvings the excess
+    # is one tick, of odd order, carried by the odd part).  Not proved: the tie lemma itself.
+    UM51 = (1 << 3000) - 1
+
+    def um51(a, b_):
+        r_ = 0
+        while a:
+            r_ ^= b_ << ((a & -a).bit_length() - 1)
+            a &= a - 1
+        return r_ & UM51
+
+    def up51(a, m):
+        r_ = 1
+        for _ in range(m):
+            r_ = um51(r_, a)
+        return r_
+
+    def V51(p_):
+        r_ = 1
+        for a, b_ in itertools.combinations(p_, 2):
+            r_ = um51(r_, a ^ b_)
+        return r_
+
+    def es51(ws):
+        e = [1] + [0] * len(ws)
+        for v in ws:
+            for i in range(len(ws), 0, -1):
+                e[i] ^= um51(e[i - 1], v)
+        return e
+
+    def spine51(J):
+        out, cur = [], list(range(len(J)))
+        while len(cur) >= 3:
+            bit = 0
+            while len({(J[i] >> bit) & 1 for i in cur}) == 1:
+                bit += 1
+            A = [i for i in cur if not (J[i] >> bit) & 1]
+            B = [i for i in cur if (J[i] >> bit) & 1]
+            O, E = (A, B) if len(A) % 2 else (B, A)
+            out.append((E, O, bit))
+            cur = O
+        return out
+    rnd = random.Random(51)
+    for _ in range(30):                                                                         # (51a), (51b)
+        N = rnd.choice([5, 7, 9])
+        J = rnd.sample(range(rnd.choice([16, 32, 64])), N)
+        b = [ub49(1 + 4 * j) for j in J]
+        bbar = 0
+        for t_ in b:
+            bbar ^= t_
+        w = [t_ ^ bbar for t_ in b]
+        tau3 = 0
+        for B in itertools.combinations(range(N), 3):
+            p_ = [w[i] for i in B]
+            tau3 ^= um51(V51(p_), es51(p_)[2])
+        P5 = 0
+        for v in w:
+            P5 ^= up51(v, 5)
+        assert tau3 == P5
+        rhs = 0
+        for E, O, bit in spine51(J):
+            s_ = eta = 0
+            for i in E:
+                s_ ^= b[i]
+            for i in O + [E[0]]:
+                eta ^= b[i]
+            y = [b[i] ^ b[E[0]] for i in E]
+            p5 = 0
+            for v in y:
+                p5 ^= up51(v, 5)
+            rhs ^= um51(s_, up51(eta, 4)) ^ um51(up51(s_, 4), eta) ^ p5 ^ up51(s_, 5)
+        assert rhs == P5
+    ties51 = {}
+    for _ in range(150):                                                                        # (51d) tie excess = d
+        bt = rnd.choice([0, 1, 2])
+        r0 = rnd.randrange(2 ** bt) if bt else 0
+        while True:
+            J = [r0 + 2 ** bt * t for t in rnd.sample(range(16), 7)]
+            if len({(j >> bt) & 1 for j in J}) == 2:
+                break
+        d = 1 << bt
+        b = [ub49(1 + 4 * j) for j in J]
+        bbar = 0
+        for t_ in b:
+            bbar ^= t_
+        w = [t_ ^ bbar for t_ in b]
+        I0 = [i for i in range(7) if not (J[i] >> bt) & 1]
+        I1 = [i for i in range(7) if (J[i] >> bt) & 1]
+        K0, K1 = (I0, I1) if len(I0) % 2 else (I1, I0)
+        x1 = [w[i] ^ w[K1[0]] for i in K1]
+        for m in (3, 5):
+            tot = 0
+            for B in itertools.combinations(range(7), m):
+                p_ = [w[i] for i in B]
+                tot ^= um51(V51(p_), es51(p_)[m - 1])
+            cand = {}
+            for j in range(1, m + 1, 2):
+                if j > len(K0) or m - j > len(K1):
+                    continue
+                a = 0
+                for B0 in itertools.combinations(K0, j):
+                    p_ = [w[i] for i in B0]
+                    a ^= um51(V51(p_), es51(p_)[j - 1])
+                b_ = 0 if m - j else 1
+                for B1 in itertools.combinations(x1, m - j):
+                    b_ ^= V51(list(B1))
+                if a and b_:
+                    cand[j] = uo49(a) + uo49(b_) + (j + 1) * (m - j) * d
+            if len(cand) >= 2:
+                mn = min(cand.values())
+                if sum(1 for v in cand.values() if v == mn) == 2:
+                    assert uo49(tot) - mn == d
+                    ties51[d] = ties51.get(d, 0) + 1
+    assert set(ties51) == {1, 2, 4}
+    print(f"(51) tau_3 = n(P5 + P1^2 P3); P5 = sum over the odd spine of s eta^4 + s^4 eta + Q5(E); tau tie excess = d "
+          f"({ties51}) [{time.time() - t0:.0f} s]")
     print("all claims pass.  The prize is not proved.")

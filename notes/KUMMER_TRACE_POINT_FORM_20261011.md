@@ -4554,6 +4554,30 @@ claim 27).
 - *Open.* (147) for `r ≠ 0` (claim 144 still shows `2d − 1` at `r = 1`, but the carrier may differ) and `m ≥ 5`, and the induction to claim
   123. o026qr claim 12 remains `[C]`. The prize is not proved.
 
+**(51) `τ`'s tie excess is the chord `d`; `τ_3` is a power sum that telescopes down the odd spine `[P]` / `[T]` / `[D]`** (harness `experiments/o026qn_bridge_excess.py`, claim 51).
+- `[T]` *The tie excess is `d`.* Claim 50's census used random class sets, which split at bit 0 almost always, so `d = 1` throughout. With the
+  top chord forced to `d = 1, 2, 4, 8`, every two-way tie (`j = 1` against `j = 3`) exceeds the least candidate by exactly `d`: 48 ties in
+  1,200 committee sizes over `m = 3, 5, 7`. Inner sums stay exact at every `d`; this was rechecked untruncated, because the `u^600`
+  truncation gave spurious zeros at `d = 8`.
+  - `[X]` Claim 50's "exactly one tick at a two-way tie" is the `d = 1` case only. **`τ`'s dichotomy is `(0, d)`**, as in the cancellation
+    lemma (o026qp 135), while `σ`'s is `(0, 2d − 1)` (o026qp 144). The `τ` convolution of (50c) carries `+d` at a tie, not `+1`.
+- `[P]` *The step law at `m = 3`.*
+  - For any `n` points, **`τ₃(X) = n·(P₅ + P₁²P₃)`**. So `τ₃ = 0` on even sets and `τ₃ = P₅` on a centred set.
+  - Recentred at the top split, `P₅(K) = s₂η⁴ + s₂⁴η + Q₅(K₁ − c₁) + P₅^own(K₀)`. Claim 49's `Q₃(K₀)s₂²` term cancels against
+    `τ̃₃(K₀) = P₅^own(K₀) + s₂²σ₃(K₀)`, since `Q₃ = σ₃` on odd sets.
+  - Iterating down the odd spine gives an exact identity in the Box points alone:
+    **`P₅(K) = Σ_ν [s_ν η_ν⁴ + s_ν⁴ η_ν + Q₅(E_ν − c_ν)]`**, where `s_ν` is the even half's Box sum and `η_ν` the odd half's sum plus one even
+    reference. Exact on 150 sets (`N = 5, 7, 9`); the harness asserts it on 30.
+- *The tie lemma, reduced.*
+  - `[P]` By o026qp claim 134, `s·η⁴ = (G_s η²)² + ε⁻¹(H_s η²)²`, so its even part (o026qp 143) is `G_s η²`, and a tie between spine terms is
+    decided by `ord_ε(G_s η² + G_{s′} η′²)`.
+  - `[T]` At `m = 3` ties occur only between consecutive spine nodes (bits `b`, `b + 1`). The excess is exactly `2^b`, the chord of the
+    shallower node, and the two even parts alone carry it (13 ties in scratch).
+  - `[D]` Mechanism: `b` Frobenius square roots reduce the excess to one tick, which is an odd-order term seen by the derivative lemma
+    (claim 47b). The derivative alone explains only `d = 1`, because for `d ≥ 2` the excess has even order.
+- *Open.* The tie lemma (it needs the Lucas-digit form of `G_s η²`), the `τ̃_j` step law for `j ≥ 5`, and the induction to o026qp claim 123.
+  The prize is not proved.
+
 **The resonance route: the frequency-pulling series `[P]` / `[T]` / `[D]` / `[C]`** (harness `experiments/o026qo_lift_depth.py`, claim 17).
 *Dictionary.* `P(u) = Σ_{j≤8} h_j u^j` is the response function, `u₀ = w₀ − 1` the commensurate driving frequency, `r₁` the natural frequency,
 and `excess = v(u₀ − r₁) − 16` the small divisor. Nothing below uses Liouville, the product formula or norms.
