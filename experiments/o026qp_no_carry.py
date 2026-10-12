@@ -346,7 +346,21 @@ Claims added for (C_lin) (Kummer note section 27.9, continued).
           derivative-parity mechanism of o026qo claim 41 does not carry over to the band law.
  (78) [C] What is missing: an order statement for the second digit of P, single carries confined to 3n/16 below i0 (claim 73).  It is not a
           parity statement, and the closed-form Euler derivative of (76) does not give it, since P's second digit is not P's derivative.
-Runtime: about 85 s.  The prize is not proved.
+ (79) [P] The band of one committee.  By Proposition B for Box chords (28), a coefficient of A_B with v2 = 1 at T-index j satisfies
+          m + j >= l_B + (l_B - j)(m / 2^(v_B - 1) - 1) at every turn m, hence l_B - j <= 2^(v_B - 1) = 2^(d_B), d_B the deepest chord level of B:
+          single carries of one committee lie within 2^(d_B) <= n/8 T-steps (2^(d_B - 1) <= n/16 u-steps) of its leading index.
+          [T] In u the deepest single carry sits exactly at depth 2^(d_B - 1) when there is one (150 random committees at 64 and 128;
+          scratch comband.py), with further single carries at smaller depths.
+ (80) [P] Hence a single carry of P more than n/16 u-steps below every committee's leading index comes only from the mod-4 sum of odd
+          committee coefficients (an even count with residues summing to 2 mod 4).  The band law (3n/16, claim 73) is a statement about these
+          cross-committee sums.
+ (81) [T] Cherry-swap pair sums A_(U+Q1) + A_(U+Q2) (six shapes with skeleton >= 48, all uniform swaps, all U; scratch pairband2.py): their single
+          carries below the pair's first odd index sit, relative to the committees' leading T-index, at depth <= 0 when the cross level is
+          lambda = 2, but up to 16 below for lambda = 1 and up to 28 below for lambda = 0, deeper than any single committee's band (<= 8).
+          So only deep-cross swaps push the carries out; the window law is not a per-pair band statement.
+ (82) [C] Remaining for the band law: the cross-committee mod-4 cancellation for shallow-cross swaps (lambda <= 1) and the 8 positions of
+          claim 67, which need several pairs at once.  Link (C) needs this and T''s Newton deficit below n.
+Runtime: about 80 s.  The prize is not proved.
 """
 import collections
 import itertools
@@ -1564,6 +1578,20 @@ def pair_identity_claims(t0):
     print(f"(75)-(78) characteristic-0 pair identities exact; single carries of P below i0 at both parities on the row [{time.time() - t0:.0f} s]")
 
 
+# ---- claims (79)-(82): bands ----
+def band_claims(t0):
+    rnd = random.Random(79)
+    for _ in range(12):
+        js = rnd.sample(range(16), 5)
+        ks = sorted(1 + 4 * j + 64 * rnd.randrange(2) for j in js)
+        rs = u_coeffs_np(P_np(ks), 80)
+        l = next(i for i, r in enumerate(rs) if r % 2)
+        d = max(v2(abs(a - b)) for a, b in itertools.combinations(js, 2))
+        singles = {l - i for i in range(l) if rs[i] % PMOD and v2(rs[i] % PMOD) == 1}
+        assert not singles or max(singles) <= 2 ** (d - 1)
+    print(f"(79)-(82) one committee's single carries lie within 2^(d_B - 1) below its leading u-index [{time.time() - t0:.0f} s]")
+
+
 if __name__ == "__main__":
     t0 = time.time()
 
@@ -1665,4 +1693,5 @@ if __name__ == "__main__":
     u_claims(t0)
     onset_claims(t0)
     pair_identity_claims(t0)
+    band_claims(t0)
     print("all claims pass.  The prize is not proved.")

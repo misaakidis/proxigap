@@ -4761,6 +4761,23 @@ about 40 s).
 - `[C]` (claim 78) The band law (claim 73) is an order statement for the second digit, not a parity statement; link (C) needs it (or (F′) in `u`-form) and
   `T′`'s deficit below `n`. The prize is not proved.
 
+**Bands of single carries: one committee's band is narrow, the sum's band is cross-committee `[P]` / `[T]` / `[C]`** (harness `experiments/o026qp_no_carry.py`, claims 79–82).
+- *Picture.* Each committee carries its single carries (`v₂ = 1`) in a narrow band just below its own leading index, of width set by its deepest
+  chord, at most `n/16` in `u`. The committee sum's leading index sits a skeleton above the committees' floors, so the sum's single carries out to
+  `3n/16` (the band law, claim 73) cannot be the committees' bands: they are the second digit of a cross-committee count.
+- `[P]` (79) *The band of one committee.* By Proposition B for Box chords (claim 28), a coefficient of `A_B` with `v₂ = 1` at `T`-index `j` satisfies
+  `m + j ≥ ℓ_B + (ℓ_B − j)(m/2^{v_B−1} − 1)` at every turn `m`, so `ℓ_B − j ≤ 2^{v_B−1} = 2^{d_B}` (`d_B` the deepest chord level of `B`): single carries
+  lie within `2^{d_B} ≤ n/8` `T`-steps, i.e. `2^{d_B−1} ≤ n/16` `u`-steps, of the leading index. `[T]` The deepest one sits exactly at `u`-depth `2^{d_B−1}`
+  when present (150 random committees at levels 64 and 128); asserted on 12 level-64 committees, lifts included.
+- `[P]` (80) *Reduction.* A single carry of `P` more than `n/16` `u`-steps below every committee's leading index comes only from a mod-4 sum of an even
+  number of odd committee coefficients with residues summing to `2 mod 4`; so the band law is a statement about these cross-committee sums.
+- `[T]` (81) *Cherry-swap pair sums* (six shapes with skeleton `≥ 48`, uniform swaps). Below the pair's first odd index, against the committees'
+  leading `T`-index, the pair sum's single carries sit at depth `≤ 0` for cross level `λ = 2`, up to 16 for `λ = 1`, up to 28 for `λ = 0`, while one
+  committee's band is at most 8 here. Only deep-cross swaps push carries out; the band law is not a per-pair statement. (`[X]` an earlier reading
+  "single carries sit exactly at `2^{d_B−1}`" printed only the deepest one.)
+- `[C]` (82) *Remaining for the band law:* the cross-committee mod-4 cancellation for shallow-cross swaps (`λ ≤ 1`) and the 8 window positions of
+  claim 67, both needing several pairs at once; link (C) needs this and `T′`'s Newton deficit below `n`. The prize is not proved.
+
 ### 27.10 Theorem index for §§27.8–27.9 (at `8d33892d`) `[P]` / `[C]` / `[X]`
 
 Harnesses: **qn** = `experiments/o026qn_bridge_excess.py`, **qo** = `experiments/o026qo_lift_depth.py`, **qp** = `experiments/o026qp_no_carry.py`;
