@@ -1,4 +1,4 @@
-"""o026ql -- one lone point, every trie: the uniform law at family level, and its ties (claims 8-10) (note KUMMER_TRACE_POINT_FORM_20261011.md, 27.5f, Theorem 27.16).
+"""o026ql -- one lone point, every trie: the uniform law at family level, and its ties (claims 8-13) (note KUMMER_TRACE_POINT_FORM_20261011.md, 27.5f, Theorem 27.16).
 
 Model and engine as in o026qk (imported; precision P = 3200 bits): x = 1 + pi, T = x + 1/x, y(j) = Box_(1+4j); all orders are T-orders.
 Configuration: J = {x} + k cherries (N = 2k + 1), the cherries' trie arbitrary.  A cherry a = {p_a, p_a + s_a} has level beta_a = v2 s_a and
@@ -59,6 +59,23 @@ Claims (each asserted below with counts).
       lies above it: another nested near-twin at a smaller level kappa'.  The meeting levels strictly decrease, the depths add, and only
       the level m + 1 can be odd-led, so [P] the total depth is sum_j g_(kappa_j) <= 2^(kappa_1+1) - 1 (a binary word), within the slack
       of (6).  Series: ord sigma_5 = L + sum g on two-round chains.
+ (11) [P] F10, the shape theorem.  Group the cherries by x-depth m into slots T_m (the subtrees hanging off x's path); alpha_m = least
+      weighted mass of T_m, h_m = least family inside T_m, P_m = least family at x's branch node of level m = 2^(m+2) + alpha_m + mu
+      (mu = least alpha of the slots below).  Lemmas: (i) class range eps_c + w_c in [2^beta + 2^(m+1), 2^(beta+1) + 2^(m+1)); (ii) an in-slot
+      family is 0 mod 2^(m+2); (iii) h_m >= 2 alpha_m + 2, with equality reached at the slot's top when alpha_m uses the cascade
+      (h_m <= 2 alpha_m + 2); (iv) signatures of P_m: v2 = m + 1 without cascades (unless T_m is one cherry at beta = m + 1), odd with one,
+      = 2^(m+1) - 2 mod 2^(m+2) with two; (v) a path family with two cascades exceeds min(h_m, h_l) <= alpha_m + alpha_l + 2, so it is never
+      least.  Then every two-way tie at m* is nested with x above the outer node: path-path ties die by the 2-adic signatures (the lower
+      node's residue is 2^(m+1) - 1 against -1, and a one-cherry exception would need mu <= 0); path-slot ties by the signatures or by
+      P_k < m*; slot-slot ties by P_j <= m* - 1 unless the upper slot's top family carries an odd number of digits 2^(m+2), which equal halves
+      of one class cannot.
+ (12) [P] F11, case S.  By (i) a class's masses fill [2^beta + 2^(m+1), 2^(beta+1) + 2^(m+1)), so in an x-free subtree the least class is
+      the least class of the lighter half (a tie step stays in that range).  At a nested tie with x above, the descent makes the inner node
+      lie on the light path of the near side, so the near side's least class is the least class of a side of the inner node.
+ (13) [P] / [T] F12, rounds.  If the resolved pair (value L + g_kappa) is no larger than every other family, its partner at L + g_kappa is
+      [P] not a path family above N1 with x below (2-adic residues and the size of a one-cherry slot), and [P] not a path family beside N1
+      (else the path family at N1's own slot is < L + g_kappa); [T] it sits above N1 with x above.  [T] Families strictly between L and
+      L + g_kappa sit at nodes above N1 (and then the least one decides).
 Named sets (asserted; cherries as (base, partner)):
   NT9 = {1,11,33,38,43,49,51,81,83}, x = 38, cherries (1,33), (11,43), (49,81), (51,83), one class (5, 0): a nested near-twin at nine points
         (the outer node at kappa = 1 and the node at level 3 inside it), x at depth 0 = kappa - 1: m* = 100, ord sigma_5 = 103 = m* + 3,
@@ -70,6 +87,9 @@ Named sets (asserted; cherries as (base, partner)):
         m* = 36, ord sigma_5 = 36.
   R17 = {0,1,7,9,33,39,71,73,103,129,135,137,161,167,199,201,231}, x = 0: a two-round chain, kappa = 3 then 1: m* = 388,
         ord sigma_5 = 399 = 388 + 8 + 3, e_C = 268, W_even = 224.
+Counts for (11)-(13) (seeds 20261018, 20261019): 16,000 tries (random and x-path slot generators): 71,214 class-range checks, 82,878 in-slot
+residues, 26,493 slot bounds (4,641 with a used cascade), 247 two-cascade path families, 22,120 path signatures, 55,279 least-class
+inheritances, 21 two-way ties (nested, x above, case S); 16,000 tries for rounds: 17 second-round partners, 5 intermediate families.
 Counts for (8)-(10) (seeds 20261014-20261017): F7 20,000 tries (260,884 side-class checks, 72,275 descent pairs, 22 ties); F8 60 identity
 cases (42 below, 18 at the midpoint) and 24 series near-twins (16 at the midpoint); F9 20,000 targeted tries, 7,765 chains (45 with two
 rounds), 4 by series.
@@ -77,7 +97,7 @@ Counts (seeds 20261012 and 20261013): F1 122 series subset sums (38 using the od
 series (F* odd-led-used on 0/1/2 sides: 44/34/2); F3 4,000 tries (6,824 class sets, 2,318 using the odd-led direction); F4 20,000 tries
 (F* off x's path 4,552; on it with <= 1 side used 15,276, one used 3,576; both used 245: cap 196, face 49; F* alone over the bound 10;
 least slack 2); F5 80 series; F6 40,000 tries with 38 even ties, all nested 2-way with x above, 10 by series (1 second round); 3 named sets.
-Runtime: about 90 seconds.  The prize is not proved.
+Runtime: about 110 seconds.  The prize is not proved.
 """
 import itertools
 import random
@@ -430,6 +450,116 @@ def part_F9(rnd, n, n_series):
             sdone += 1
             check("(10) [T] F9 (series): ord sigma_5 = L + sum g_kappa_j", tor(sigma5(J)) == final, (J, ks, final))
 
+# ---------------- (11) F10, (12) F11: the shape theorem ----------------
+def make_slots(rnd):
+    """x = 0; x's path branches at levels m_0 < m_1 < ...; each slot is a small subtree whose top is often at m_j + 1 (cascade-prone)"""
+    while True:
+        M = rnd.choice([5, 6, 7]); x = 0
+        bases = []
+        for m in sorted(rnd.sample(range(0, M - 2), rnd.randrange(1, 4))):
+            top = min(m + 1 if rnd.random() < 0.6 else rnd.randrange(m + 1, M), M - 1); k = rnd.choice([1, 2, 2, 3, 4])
+            B = {(1 << m) + (rnd.randrange(1 << max(0, top - m - 1)) << (m + 1) if top > m + 1 else 1 << m)}; tries = 0
+            while len(B) < k and tries < 50:
+                tries += 1; a = rnd.choice(sorted(B)); B.add(a ^ (1 << rnd.randrange(top, M)))
+            bases += sorted(B)
+        bases = sorted(set(bases))
+        if len(bases) < 2: continue
+        ch = []
+        for a in bases:
+            mx = max(v2(a - z) for z in bases + [x] if z != a)
+            beta = mx + 1 + rnd.randrange(3); ch.append((a, a + (1 << beta) * rnd.choice([1, 3]), beta))
+        pts = [p for c_ in ch for p in c_[:2]] + [x]
+        if len(set(pts)) < len(pts): continue
+        if all(not any(v2(p - a) >= v2(a2 - a) for p in pts if p not in (a, a2)) for a, a2, _ in ch): return ch, x, sorted(pts)
+
+def slot_data(ch, x, form):
+    """slots = cherries grouped by x-depth m; alpha_m (weighted least mass), cascade flag, single-cherry flag; h_m (least in-slot family),
+    P_m (least path family at x's branch node of level m)"""
+    slots = collections.defaultdict(lambda: collections.defaultdict(list))
+    for a, a2, beta in ch: slots[v2(x - a)][(beta, v2(x - a))].append(a)
+    ms = sorted(slots); alpha = {}; casc = {}; single = {}
+    for mj in ms:
+        A = {c: (1 << c[0]) + (1 << (mj + 1)) + wf(sorted(B), mj) for c, B in slots[mj].items()}
+        alpha[mj] = min(A.values()); casc[mj] = alpha[mj] % 2 == 1; single[mj] = sum(len(B) for B in slots[mj].values()) == 1
+        for c, v in A.items():
+            check("(11) [P] F10: class range eps_c + w_c in [2^beta + 2^(m+1), 2^(beta+1) + 2^(m+1))", (1 << c[0]) + (1 << (mj + 1)) <= v < (1 << (c[0] + 1)) + (1 << (mj + 1)))
+    h = {}; P = {}
+    for kk, v in form.items():
+        d, pre = kk[:2]
+        if (x % (1 << d)) == pre: P[d] = min(v, P.get(d, 10 ** 9))
+        else:
+            mj = max(mm for mm in ms if pre % (1 << mm) == x % (1 << mm) and (pre >> mm) & 1 != (x >> mm) & 1)
+            h[mj] = min(v, h.get(mj, 10 ** 9))
+            check("(11) [P] F10: an in-slot family is 0 mod 2^(m+2)", v % (1 << (mj + 2)) == 0)
+    return ms, alpha, casc, single, h, P
+
+def part_F10_F11(rnd, n, gens):
+    for it in range(n):
+        g_ = gens[it % len(gens)]
+        if g_ == 'random': ch, x, J = make(rnd, rnd.randrange(3, 14), rnd.choice([4, 5, 6, 7]), xtra=rnd.choice([0, 1, 2, 3]))
+        else: ch, x, J = make_slots(rnd)
+        fam, form, sides, E = families(ch, x)
+        ms, alpha, casc, single, h, P = slot_data(ch, x, form)
+        for mj in ms:
+            if mj in h:
+                check("(11) [P] F10: h_m >= 2 alpha_m + 2", h[mj] >= 2 * alpha[mj] + 2)
+                if casc[mj]: check("(11) [P] F10: a used cascade gives h_m <= 2 alpha_m + 2", h[mj] <= 2 * alpha[mj] + 2)
+        for mj, v in P.items():
+            ml = min((mm for mm in ms if mm > mj), key=lambda mm: alpha[mm]); nc = casc[mj] + casc[ml]
+            if nc == 2:
+                check("(11) [P] F10: a path family with both cascades exceeds min(h_m, h_l), so it is never least", v > min(h.get(mj, 10 ** 9), h.get(ml, 10 ** 9)))
+                check("(11) [P] F10: both cascades: P = 2^(m+1) - 2 mod 2^(m+2)", (v + 2 - (1 << (mj + 1))) % (1 << (mj + 2)) == 0)
+            elif nc == 1: check("(11) [P] F10: one cascade: P is odd", v % 2 == 1)
+            elif not (single[mj] and alpha[mj] == 1 << (mj + 2)): check("(11) [P] F10: no cascade: v2(P) = m + 1", v2(v) == mj + 1)
+        # least-class inheritance in x-free node subtrees
+        sm = side_masses(ch, x)
+        for (d, pre, s), A in sm.items():
+            if s or (x % (1 << d)) == pre or not A or not sm[(d, pre, 1)]: continue
+            A0, A1 = sm[(d, pre, 0)], sm[(d, pre, 1)]
+            U = collections.defaultdict(list)
+            for a, a2, beta in ch:
+                if a % (1 << d) == pre: U[(beta, v2(x - a))].append(a)
+            AU = {c: (1 << c[0]) + (1 << (c[1] + 1)) + wf(sorted(B), c[1]) for c, B in U.items()}
+            cU = min(AU, key=AU.get); c0 = min(A0, key=A0.get); c1 = min(A1, key=A1.get)
+            lighter = c0 if A0[c0] < A1[c1] else c1 if A1[c1] < A0[c0] else c0
+            check("(12) [P] F11: the least class of an x-free subtree is the least class of its lighter half", cU == lighter, (d, pre))
+        lo = min(form.values()); tied = sorted(kk for kk, v in form.items() if v == lo)
+        if len(tied) == 2:
+            out, inn = tied
+            check("(11) [P] F10: a two-way tie is nested with x above the outer node",
+                  out[0] < inn[0] and inn[1] % (1 << out[0]) == out[1] and (x % (1 << out[0])) != out[1], (J, x, tied))
+            side = (inn[1] >> out[0]) & 1
+            check("(12) [P] F11: case S", (out[3] if side else out[2]) in inn[2:])
+            # light path: every node strictly between N1 and N2 has its N2-side no heavier than the other side
+            for (d, pre, s), A in sm.items():
+                if s or not (out[0] < d < inn[0] and inn[1] % (1 << d) == pre): continue
+                sN = (inn[1] >> d) & 1
+                check("(12) [P] F11: light path between the outer and the inner node", min(sm[(d, pre, sN)].values()) <= min(sm[(d, pre, 1 - sN)].values()))
+            COUNT["(11) F10: two-way ties checked (%s generator)" % g_] += 1
+
+# ---------------- (13) F12: rounds ----------------
+def part_F12(rnd, n):
+    for it in range(n):
+        ch, x, J = chain_config(rnd) if it % 2 else make_slots(rnd)
+        fam, form, sides, E = families(ch, x)
+        lo = min(form.values()); tied = sorted(kk for kk, v in form.items() if v == lo)
+        if len(tied) != 2: continue
+        out = tied[0]; kap0 = out[0]; m = v2(x - out[1]); g = gk(kap0, m)
+        rest = {kk: v for kk, v in form.items() if kk not in tied}
+        if not rest: continue
+        L2 = min(rest.values())
+        for kk, v in rest.items():
+            if v < lo + g:
+                check("(13) [T] F12: a family strictly between L and L + g_kappa sits at a node above N1", contains(kk[:2], out[:2]))
+        if L2 >= lo + g:
+            for kk, v in rest.items():
+                if v != lo + g: continue
+                onpath = (x % (1 << kk[0])) == kk[1]
+                check("(13) [P] F12: the resolved pair's partner is not a path family above N1 with x below it", not (contains(kk[:2], out[:2]) and onpath))
+                check("(13) [P] F12: nor a path family beside N1", not (onpath and not contains(kk[:2], out[:2])))
+                check("(13) [T] F12: the partner sits above N1 with x above it", contains(kk[:2], out[:2]) and not onpath)
+                COUNT["(13) F12: second-round partners checked"] += 1
+
 # ---------------- named sets ----------------
 NAMED = {
     'NT9': ([1, 11, 33, 38, 43, 49, 51, 81, 83], 38, dict(mstar=100, s5=103, eC=76, We=48)),
@@ -470,6 +600,8 @@ if __name__ == "__main__":
     part_F8_identity(random.Random(20261015), 60)
     part_F8_series(random.Random(20261016), 24)
     part_F9(random.Random(20261017), 20000, 4)
+    part_F10_F11(random.Random(20261018), 16000, ['random', 'slots'])
+    part_F12(random.Random(20261019), 16000)
     part_named()
     for key in sorted(COUNT): print("%-110s %7d" % (key, COUNT[key]))
     print("ALL ASSERTS PASSED  %.0f s" % (time.time() - t0))

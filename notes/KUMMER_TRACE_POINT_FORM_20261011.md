@@ -2361,7 +2361,8 @@ steps may be `2^ℓ` times any odd number, and one lone point `x`. Merge them ca
 4. `[P]` *Uniform bound.* The least refined family `m*` satisfies `m* − e_C ≤ W_even − 1`.
 5. `[P]`, given that committees splitting a cherry stay above `m*` (`[T]` for general tries): if `m*` is attained an odd number of times,
    then `ord σ₅ = m*`.
-6. `[T]` An even tie at `m*` is a nested pair with `x` above both, and the inner family carries the near side's class (case S). `[P]` In case S,
+6. `[P]` (shape theorem below) An even tie at `m*` is a nested pair with `x` above both, and the inner family carries the near side's class
+   (case S). `[P]` In case S,
    the far side's cherries have `β ≥ κ + 2`, and `θ log(F_out/F_in)` has order exactly `2^{κ+1} − 1`. So the pair cancels by at most
    `2^{κ+1} − 1` (`[T]`: by exactly `g_κ`).
 
@@ -2431,13 +2432,41 @@ side `S`. The least family at a node of level `d` is then `2^{d+2} + a(S₀) + a
 *Example.* `{0,1,7,9,33,39,71,73,103,129,135,137,161,167,199,201,231}` with `x = 0` has a two-round chain with `κ = 3`, then `1`:
 `ord σ₅ = 388 + 8 + 3 = 399`, against `e_C + W_even − 1 = 491`.
 
-*Gaps.* The following are only `[T]`, on about 900 ties and 196 two-round chains:
-- disjoint ties with `x` below the meeting node;
-- nested ties with `x` below the outer node;
-- case S;
-- the structure of later rounds.
+*Gaps.* Disjoint ties with `x` below the meeting node, nested ties with `x` below the outer node, and case S are now proved by the shape
+theorem below. The structure of later rounds is `[T]`, on about 900 ties and 196 two-round chains.
 
-The first two need the descent bound with odd-led extras.
+**The shape of even ties with one lone point `[P]`** (harness `experiments/o026ql_general_trie.py`, claims 11–13).
+- Group the cherries by `x`-depth `m` into slots `T_m`, the subtrees hanging off `x`'s path.
+- Let `α_m` be a slot's least mass and `h_m` its least inner family.
+- The family at `x`'s branch node of level `m` is `P_m = 2^{m+2} + α_m + μ`, where `μ` is the least `α` among the slots below.
+
+*Picture.* An inner family of a slot is `0 mod 2^{m+2}`. A path family reads like a binary word, in three cases:
+- with no cascade, its lowest bit is `m + 1`;
+- with one cascade, it is odd;
+- with two cascades, it is never least, because a used cascade makes the slot's top family cheaper.
+
+So an odd-led extra can only flip a parity or move one digit at `m + 1`. Every mixed tie leaves a stray digit, or forces a smaller family.
+
+*Statements.*
+1. `[P]` A class's masses fill `[2^β + 2^{m+1}, 2^{β+1} + 2^{m+1})`. Also `h_m ≥ 2α_m + 2`, with equality at the slot's top when `α_m` uses the
+   cascade.
+2. `[P]` Every two-way tie at `m*` is nested, with `x` above the outer node, and the inner family carries the near side's least class (case S).
+3. `[P]` The resolved pair's partner at `L + g_κ` is not a path family above or beside the outer node. `[T]` It sits above that node with `x`
+   above it, and the families strictly between `L` and `L + g_κ` sit above it too.
+
+*Proof.*
+1. `w_c < 2^β` by the binary-word lemma. Descent inside a slot adds `f_ℓ` along the path, with an extra `≤ 2^t − 1` only at `t = m + 1`.
+2. Path against path: the residues mod `2^{m_i+2}` differ: `2^{m_i+1}` against `0`, or `2^{m_i+1} − 1` against `−1`. A one-cherry exception would
+   need `μ ≤ 0`.
+   Path against slot: the signatures differ, or `P_k ≤ 2^{m_k+2} + (h_k − 2)/2 + (P_i − 2^{m_i+2})/2 < m*`.
+   Slot against slot: `h_j ≡ 0 mod 2^{m_j+3}` forces `T_j`'s top family with an odd number of digits `2^{m_j+2}`, which equal halves of one
+   class cannot give. Otherwise `P_j ≤ m* − 1`.
+   Case S: within an `x`-free subtree the least class is the lighter half's, by the range in 1, and descent puts the inner node on the light
+   path.
+3. Residues, the size of a one-cherry slot, and parity. Beside the node, the slot's own path family is `< L + g_κ`. ∎
+
+*Gaps.* The structure of later rounds is `[T]` (196 two-round chains, none with three rounds). The shape theorem for the second minimum needs
+comparisons that avoid the resolved pair.
 
 *What carries over beyond the basic model:* the row identity, the pole form, the product law, linear loss with pairing, and the parity of
 deeper diagonals. *What does not yet:* the case tables, which use the basic model's slot facts (one lone point, two perfect trees,
