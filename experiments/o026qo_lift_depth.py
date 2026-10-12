@@ -626,6 +626,20 @@ Claims.
       D(Q) = R^2 is one.  No identity R = unit x (sigma5 + x sigma5') holds (the ratio varies; on the misaligned sets R is 4 and 12 deeper than
       sigma5 + x sigma5', which itself cancels there to leading order).  So the squeeze is not proved; what is proved is that its sharp
       case and the alignment law are the same parity bit as (Tw-formal)'s sharp case.
+  (44) Why D(Q) is a square, and its root in closed form: R = (x + 1)^2 d/dx Q(Box).
+      Over F2, eta_k = x^k + x^-k and y_k = Box_k; Q(eta) = (e3 eps + e2)(e1 eps + 1), eps = sum 1/eta (claim 28), B_J/2 = e_N^2 D(Q), D = sum_j x^(-k_j) d/d eta_j.
+      [P] eta_k = u y_k^2 with u = x + 1/x = (x + 1)^2/x (Box_k^2 (x + 1)^2 = x^(1-k) (x^k + 1)^2).  Q is homogeneous of degree 2, so d_j Q is homogeneous of
+      degree 1 and (d_j Q)(u y^2) = u ((d_j Q)(y))^2 (Frobenius, coefficients in F2).  Hence
+            D(Q) = sum_j u x^(-k_j) (d_j Q(y))^2 = [ (x + 1) sum_j x^(-(k_j+1)/2) d_j Q(y) ]^2,
+      because u x^(-k) = ((x + 1) x^(-(k+1)/2))^2 (k odd): a sum of squares.  So R = (x + 1) sum_j x^(-(k_j+1)/2) (d_j Q)(y) exactly, and x^(-(k+1)/2) is
+      x^(-1/2) times the conjugate root of o026qp claim 36: R is the conjugate-root field applied to Q at the Box points.
+      [T] R^2 = D(Q) through 700 bits on 13 sets (scratch rform2.py, series precision raised to 900), and R = (x + 1)^2 Q(y)' exactly through 200 bits
+      on all 13 (rform3.py): the conjugate-root field acts on Q(y) as the curve derivative, as it acts on sigma5 (claim 41); consistent with this,
+      the translation field kills Q(y) (D_0 Q(y) = 0 on all 13, [T]) and the Euler field kills it (degree 2, [P]).
+      So the squeeze is  ord_T Q(y)' >= ord_T sigma5 - 2  (Q(y) = the claim-28 quotient read at the Box points, palindromic, in F2((u))).
+      [T] Equality on the 11 aligned sets, Q(y)' deeper by 18 on the two misaligned named sets.  Q(y) is not a committee sum and no identity
+      tying Q(y)' to sigma5 was found (R / sigma5 varies), so the squeeze is not proved.  By the parity fact, ord Q(y)' >= ord Q(y), but ord Q(y) lies
+      far below ord sigma5 (16 ... 56 against 32 ... 72), so that bound is useless here.
 Runtime: about 115 s (at load about 1).  The prize is not proved.
 """
 import itertools
@@ -2483,6 +2497,67 @@ def part43():
     print(f"(43) d = ord D(Q) - 2 ord sigma5 = 36, 36, 0, 0, 0; D(Q) a square; d > 0 exactly when ord sigma5 = 2 mod 4 [{time.time() - t:.0f} s]")
 
 
+def part44():
+    t = time.time()
+    import o026qp_no_carry as qp
+    oldFR, oldM = qp.FR, qp.FMASK
+    qp.FR, qp.FMASK = 900, (1 << 900) - 1
+    qp._fx.clear()
+    fm, fi, fo = qp.fmul, qp.finv, qp.ford
+    MOD = _LP.MOD
+    odd_bits = int("10" * 450, 2)
+    deriv = lambda f: ((f & odd_bits) >> 1) & qp.FMASK
+    T = 0b10
+
+    def esym(vals, m):
+        e = [1] + [0] * m
+        for v in vals:
+            for r in range(m, 0, -1):
+                e[r] ^= fm(v, e[r - 1])
+        return e
+
+    def ybox(k):
+        return fm(qp.fxpow(-((k - 1) // 2)), qp.fgeo(k))
+    try:
+        for ks in (SEVEN, [1, 9, 13, 21, 45]):
+            N = len(ks)
+            y = [ybox(k) for k in ks]
+            E = esym(y, N)
+            inv = [fi(v) for v in y]
+            eps = 0
+            for v in inv:
+                eps ^= v
+            Kf, Ff = fm(E[3], eps) ^ E[2], fm(E[1], eps) ^ 1
+            Q = fm(Kf, Ff)
+            R = 0
+            for j in range(N):
+                Ej = esym(y[:j] + y[j + 1:], N - 1)
+                d = lambda k: Ej[k - 1] if k >= 1 else 0
+                deps = fm(inv[j], inv[j])
+                dQ = fm(fm(d(3), eps) ^ fm(E[3], deps) ^ d(2), Ff) ^ fm(Kf, fm(d(1), eps) ^ fm(E[1], deps))
+                R ^= fm(qp.fxpow(-((ks[j] + 1) // 2)), dQ)
+            R = fm(T, R)
+            # D(Q) = W / e_N^2 from the certificate
+            B = formal_G(ks).B
+            W = 0
+            for i, c in enumerate(B.a):
+                if (int(c) % MOD >> 1) & 1:
+                    W ^= qp.fxpow(B.off + i)
+            W &= qp.FMASK
+            eta = [qp.fxpow(k) ^ qp.fxpow(-k) for k in ks]
+            Ee = esym(eta, N)
+            eN2 = fm(Ee[N], Ee[N])
+            oe = fo(eN2)
+            DQ = fm(W >> oe, fi(eN2 >> oe))
+            prec = qp.FR - fo(W) - 8
+            assert (fm(R, R) ^ DQ) & ((1 << prec) - 1) == 0 and prec > 2 * fo(R) + 100
+            assert (R ^ fm(fm(T, T), deriv(Q))) & ((1 << 200) - 1) == 0
+    finally:
+        qp.FR, qp.FMASK = oldFR, oldM
+        qp._fx.clear()
+    print(f"(44) D(Q) = R^2 with R = (x + 1) sum x^(-(k+1)/2) dQ/deta(Box) = (x + 1)^2 Q(Box)' [{time.time() - t:.0f} s]")
+
+
 if __name__ == "__main__":
     t0 = time.time()
     F7, F11 = part1_2_3()
@@ -2522,4 +2597,5 @@ if __name__ == "__main__":
     part41()
     part42()
     part43()
+    part44()
     print(f"all claims hold [{time.time() - t0:.0f} s].  The prize is not proved.")

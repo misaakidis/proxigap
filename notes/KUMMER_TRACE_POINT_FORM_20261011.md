@@ -4315,6 +4315,18 @@ same direction.
 - `[X]` / `[D]` *The (Tw-formal) template does not transfer:* every element of `F₂[[u²]]` is a `u`-derivative, so "`D(Q) = dF/du`" is empty; `R` is not a unit multiple of
   `σ₅ + xσ₅′` (on the misaligned sets that itself cancels at leading order and `R` lies 4 and 12 deeper). *Open:* the squeeze. The prize is not proved.
 
+**Why `D(Q)` is a square, and its root `[P]` / `[T]` / `[C]`** (harness `experiments/o026qo_lift_depth.py`, claim 44). Over `F₂`, `η_k = x^k + x^{−k}`, `y_k = Box_k`,
+`Q(η) = (e₃ε + e₂)(e₁ε + 1)`, `B_J/2 = e_N²·D(Q)`, `D = Σ_j x^{−k_j}∂/∂η_j`.
+- `[P]` `η_k = u·y_k²` with `u = x + 1/x = (x + 1)²/x` (since `Box_k²(x + 1)² = x^{1−k}(x^k + 1)²`). `Q` is homogeneous of degree 2, so `∂_jQ` is homogeneous of degree 1 and by
+  Frobenius `(∂_jQ)(u·y²) = u·((∂_jQ)(y))²`. Hence `D(Q) = Σ_j u·x^{−k_j}(∂_jQ(y))²`, each summand a square (`u·x^{−k} = ((x + 1)x^{−(k+1)/2})²` for `k` odd), so
+  **`D(Q) = R²` with `R = (x + 1)·Σ_j x^{−(k_j+1)/2}(∂_jQ)(y)`** exactly: the conjugate-root field of o026qp claim 36 applied to `Q` at the Box points.
+- `[T]` `R² = D(Q)` through 700 bits on 13 sets, and **`R = (x + 1)²·Q(y)′`** exactly through 200 bits: the conjugate-root field acts on `Q(y)` as the curve derivative,
+  as on `σ₅` in claim 41 (consistently, the translation field kills `Q(y)` on all 13 and the Euler field kills it by degree).
+- *The squeeze, restated:* **`ord_T Q(y)′ ≥ ord_T σ₅ − 2`**, `Q(y)` palindromic (in `F₂((u))`); equality on all 11 aligned sets, `Q(y)′` 18 deeper on the two misaligned
+  named sets.
+- `[C]` `Q(y)` is not a committee sum and `R/σ₅` varies; the parity fact gives only `ord Q(y)′ ≥ ord Q(y)`, and `ord Q(y)` (16–56) sits far below `ord σ₅` (32–72). What
+  remains is to relate `Q(y)′` to `σ₅`: the squeeze in its sharpest current form. The prize is not proved.
+
 **What remains, in CORE2's terms.**
 - CORE2 (framework §§166, 178) needs `G ≠ 0` and a seed birth bound `B(n)` linear in `n`. The data give `B(64) = 184` and `B(128) ≥ 344`.
 - Skeleton half: `[P]` wherever the uniform law is proved (`≤ 2n − 36`). It transfers to the true skeleton below `3n/4` `[P]`, and above `3n/4` by
