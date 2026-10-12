@@ -407,6 +407,14 @@ Claims.
       kappa is closed by these criteria on 62 of 63 ties (600 sets); the 20 trees 1 + (2 + (2 + 2)) are closed by the derivative (least
       term the outer cherry, 16 + 6 = 22 = r, SL with equality at the chord-4 node).  [D] The sigma-profile route needs the same ties.
       Scratch (twins35): dcheck.py, dbound.py, dcover.py, dfam.py, tie3.py, oddx.py.
+  (48) The exact pair-rise law at a four-point kappa.  [P] With Y_J = x^(-2J), b_J = (Y_J + x/Y_J)/(1 + x) (Joukowski) and psi = tau H;
+      splitting each outsider's ratio into its Y-part and its Joukowski part, H = H_GP + (#outsiders) pi^(e/2-1) + O(pi^(e/2)) with
+      H_GP = 1 + sum_o w^(M - n_o) mod w^M (w = 1 + x^2, M = e/4, n_o = d_o/2) by Frobenius.  So the pair rises by e (even number of
+      outsiders at e/2), by 2e - 2 (odd, the far outsiders pairing up level by level) or by 2e - 2 d* (d* the largest far chord taken an
+      odd number of times).  [X] (47e)'s "ord psi = e - 1" is not general (caterpillar 4+1+1+1, chords 2, 4, 8, e = 16: rise 24).
+      [T] Exact on 127 four-point ties; with it SL at kappa is fixed by proved rules on every tie sampled (six-point kappa by (47c)).
+      [X] A uniquely least derivative term is not general (24 of 63 ties tie at 2e - 2).  Open: the six-point pair law and a case-free
+      reason one rule always applies.  Scratch (twins35): pairlaw.py, cater.py.
 Scratch runs (jetL; not repeated here): cubeorb.py (level 64, one class set per Galois orbit k -> a k, a = 1 mod 4, every lift: N = 11, 273
 orbits, maximum 184, two orbits above 112; N = 13, 35 orbits, maximum 176, one orbit above 112; no vanishing; the alignment law on every
 orbit and lift), cubes.py (near-cubes: at 64 every orbit with every lift for N = 7, 9; at 128 N = 7 (81 orbits, every lift), 9 (243), 15 (31),
@@ -415,7 +423,7 @@ with B >= 212 at 128, sampled), dlib.py (affine descent over the lift cube using
 Claim 29 scratch (twins35): census29.py / cen2.py (230 random seven-point sets: least family unique except 3 two-way ties; every
 size-2 least family and every tie a cherry swap), odd29.py (14 odd-weight sets), tie29.py (8 two-way ties), swaplaw.py (40 + 10
 deciding pairs at N = 7, 9; at N = 9 two more are single-point moves, |U| = 4), dmove.py (124 random double moves), madic.py.
-Runtime: about 2.7 minutes (162 s measured).  The prize is not proved.
+Runtime: about 2.5 minutes (151 s measured).  The prize is not proved.
 """
 import itertools
 import random
@@ -3814,4 +3822,51 @@ if __name__ == "__main__":
     assert out47[8][:5] == (8, 14, 12, 1, 4)                                                  # the case left to ord psi = e - 1
     print(f"(47) chord = D_(K-J) E(J+K); ord f <= ord f' on F2((u)); pair rise <= 2e - 2 and = e iff even outsiders at e/2 "
           f"(|kappa| = 4); normalised derivative bound on {len(out47)} tie sets [{time.time() - t0:.0f} s]")
+    # ---- (48): the exact pair-rise law at a four-point kappa ----
+    # (48a) [P] Seven points, kappa = two cherries (chords d), three outsiders o at chords d_o <= e/2 from kappa.  With Y_J = x^(-2J)
+    # the chord law (47a) reads b_J + b_K = (Y_J + Y_K)(1 + x/(Y_J Y_K))/(1 + x) (Joukowski, b = (Y + x/Y)/(1 + x)).  In (47e)
+    # psi = tau H, tau = 1 + x^(q1 - q2) (order e/2; x^(-g/2) agrees with it mod pi^e), H = 1 + tau kappa1 sum_o 1/(w_q1 + w_o),
+    # kappa1 = (Y_q1 + x/Y_q2)/(1 + x) a unit.  Splitting each outsider's ratio into its Y-part and its Joukowski part:
+    #   H = H_GP + (#outsiders) pi^(e/2 - 1) + O(pi^(e/2)),  H_GP = 1 + sum_o tau/(1 + y^(o - q1)),  y = x^2;
+    # each Joukowski part has order exactly e/2 - 1 (odd, so it cannot meet the even-order H_GP).  With w = 1 + y, M = e/4 and
+    # n_o = d_o/2, Frobenius gives tau/(1 + y^(o-q1)) = w^(M - n_o) V^M / U^(n_o) with units V, U = 1 mod w, so
+    #   H_GP = 1 + sum_o w^(M - n_o)  mod w^M.
+    # Hence, with three outsiders: an even number at chord e/2 gives ord H = 0 and the pair rises by e; an odd number gives ord H =
+    # min(e/2 - 1, e/2 - d*), d* the largest outsider chord below e/2 carried an odd number of times, and the pair rises by
+    #   2e - 2 when the far outsiders pair up level by level, and by 2e - 2 d* otherwise.
+    # [X] (47e)'s "[T] ord psi = e - 1" is not general: the caterpillar 4+1+1+1 with outsider chords (2, 4, 8), e = 16, rises by 24.
+    # (48b) [T] The law is exact on every four-point tie of 600 random sets (52) and of 120 caterpillar-rich sets (75) (pairlaw.py).
+    # (48c) [T] SL at kappa in those censuses: r is fixed by proved rules in every four-point case (the exact pair rise against a
+    # uniquely least remaining term), and by (47c) in every six-point case (11 of 11).  [X] A uniquely least term of (47c) is not
+    # general: 24 of 63 ties have the c1 term tied with another at 2e - 2 (they cancel).  Open for R2 at N = 7: the pair law at a
+    # six-point kappa, and a case-free reason why one of the rules always applies (SL at the other nodes).
+    def law48(J):
+        nodes, Xn, oX, oD = terms47(J)
+        ts = min(n_["o"] for n_ in nodes if n_["o"] is not None)
+        c1, c2 = [n_ for n_ in nodes if n_["o"] == ts]
+        e = chord45(J, c1["rb"], c2["rb"])
+        q1 = c1["rb"]
+        kap = [i for i in range(len(J)) if (J[i] - J[q1]) % (e // 2) == 0]
+        assert len(kap) == 4
+        lev = {}
+        for i in range(len(J)):
+            if i not in kap:
+                lev[chord45(J, i, q1)] = lev.get(chord45(J, i, q1), 0) + 1
+        if lev.get(e // 2, 0) % 2 == 0:
+            pred = e
+        else:
+            odd = [dd for dd, m in lev.items() if dd < e // 2 and m % 2]
+            pred = 2 * e - 2 if not odd else 2 * e - 2 * max(odd)
+        rise = ord1(F2L(c1["T"] ^ c2["T"])) - 2 * oD - ts
+        assert rise == pred                                                                     # (48a)
+        rest = sorted(n_["o"] - ts for n_ in nodes if n_ is not c1 and n_ is not c2 and n_["o"] is not None)
+        if rest[0] != pred and (len(rest) == 1 or rest[1] > rest[0] or rest[0] > pred):
+            assert oX - ts == min(rest[0], pred)                                                # (48c)
+        return e, pred, oX - ts
+    sets48 = exc46[:3] + exc46[4:7] + [[0, 1, 2, 4, 8, 9, 12], [0, 1, 3, 11, 19, 27, 33], [1, 3, 10, 11, 23, 26, 31],
+                                         [0, 1, 2, 4, 8, 16, 24], [0, 3, 4, 5, 8, 16, 24], [0, 1, 4, 6, 8, 16, 24]]
+    out48 = [law48(J) for J in sets48]
+    assert out48[6:] == [(8, 14, 14), (16, 16, 22), (8, 14, 12), (16, 24, 24), (16, 30, 30), (16, 24, 24)]
+    print(f"(48) pair rise at a four-point kappa: e, 2e - 2 or 2e - 2 d* by the outsider levels, exact on {len(out48)} ties "
+          f"[{time.time() - t0:.0f} s]")
     print("all claims pass.  The prize is not proved.")

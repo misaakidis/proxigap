@@ -4409,6 +4409,24 @@ claim 27).
 - `[D]` (133) `m = 3` is proved modulo (132). Not done: `m = 5` (the degree-4 maps no longer collapse), the `τ`-profile, and the parent induction
   toward claim 123. The prize is not proved.
 
+**(48) The exact pair-rise law at a four-point tie; the direct route at `N = 7` turns into cases `[P]` / `[T]` / `[X]`** (harness `experiments/o026qn_bridge_excess.py`, claim 48).
+- `[P]` (48a) *The pair-rise law.*
+  - The points are a Joukowski image, `b_J = (Y_J + x/Y_J)/(1 + x)` with `Y_J = x^{−2J}`.
+  - At an odd-parity tie with a four-point `κ`, `ψ = τH`, where `τ = 1 + x^{q₁−q₂}` has order `e/2`.
+  - `H = H_GP + (#outsiders)·π^{e/2−1} + O(π^{e/2})`. The Joukowski parts sit at the odd order `e/2 − 1`, so they cannot meet `H_GP`, which has
+    only even orders. By Frobenius, `H_GP ≡ 1 + Σ_ow^{M−n_o}`.
+  - Hence the pair rises by:
+    - `e` for an even number of outsiders at chord `e/2`;
+    - `2e − 2` for an odd number whose far outsiders pair up level by level;
+    - `2e − 2d*` otherwise, with `d*` the largest far level taken an odd number of times.
+  - `[T]` Exact on 127 four-point ties.
+- `[X]` (47e)'s "`ord ψ = e − 1`" is not general: the caterpillar `4+1+1+1` (outsider chords 2, 4, 8, `e = 16`) rises by 24.
+- `[X]` "A unique least derivative term" at every node is false: in 24 of 63 ties two terms cancel at `2e − 2`.
+- `[T]` Separation at `κ` holds in every sampled case: `r = min(exact pair rise, the uniquely least remaining term)`. The six-point `κ` has a
+  uniquely least term on 11 of 11.
+- *Open for the direct route:* the six-point pair law (shape `1+(3+3)`), and a case-free reason that one of the proved rules always applies.
+  The general route (the Stieltjes property, o026qp 105–133) is now the main line for R2. The prize is not proved.
+
 **The resonance route: the frequency-pulling series `[P]` / `[T]` / `[D]` / `[C]`** (harness `experiments/o026qo_lift_depth.py`, claim 17).
 *Dictionary.* `P(u) = Σ_{j≤8} h_j u^j` is the response function, `u₀ = w₀ − 1` the commensurate driving frequency, `r₁` the natural frequency,
 and `excess = v(u₀ − r₁) − 16` the small divisor. Nothing below uses Liouville, the product formula or norms.
