@@ -4627,6 +4627,33 @@ claim 27).
   - Left: the general-`(m, j)` form of (150); the `r = 0` ordering facts of (147) by hand; the weighted law (139); the step from the two
     excess laws to claim 123's increments. o026qr claim 12 remains `[C]`. The prize is not proved.
 
+**Committee sums are squares of committee sums at the half-fold points; the `m = 3` excess law is proved for two-point halves `[P]` / `[T]` / `[D]`** (harness `experiments/o026qp_no_carry.py`, claims 154–157).
+- `[P]` (154) **General form.** Frobenius is additive, and `√y_j = ((1 + ε^{1/2})x^j + x^{−j})ε^{−1/2}` is linear in the points, so
+  `Z_ab = √y_a + √y_b` is claim 142's chord. Hence every committee sum, weighted or not, is a square:
+  **`σ_m(K) = Z_σ²` with `Z_σ = Σ_{|B|=m}Π_{a<b∈B}Z_ab`**, which is `σ_m` evaluated at the half-fold points `√y`. The integer-order part of
+  `Z_σ` is claim 143's `E_m` and the half-integer part is `ε^{−1/2}O_m`. Checked as series identities in `ε^{1/2}` on 21 nonzero sums (`m ≤ 5`).
+- `[P]` (155) *The cross factor at the top node* (`j = 1`, `|A|` odd). Summing the cross factor over `a ∈ A` gives `Σ_k e_{|B₁|−k}(B₁)p_k(A)`,
+  with `p_{2i} = p_i²` and `p₃(A) = w₀³ + σ₃(A)`.
+  - `m = 3`: **it factors through `Z_η` exactly.** `Σ_a V(a,b,c) = V(b,c)(w₀ + y_b)(w₀ + y_c)`, so `Z = Z_bc(Z_η + Z_{c₁b})(Z_η + Z_{c₁c})`.
+  - `m = 5`: it fails only by the `p₃` term. `S₁ = Σ_k η^k W_{4,4−k} + σ₃(A)W_{4,1}`, i.e.
+    `Z_{S₁} = Σ_B Z(B)[Π_b(Z_η + Z_{c₁b}) + Z_{σ₃(A)}e₁(Z_{c₁B})]`. The extra term is independent of `c₁` and zero when `|A| = 1`. For general
+    `m` the extra terms are `p_k(A) + w₀^k` for odd `k ≥ 3`.
+  - Checked exactly in `F₂[u]` on 308 (`m = 3`) and 194 (`m = 5`) split sets at `N = 7, 9`.
+- `[P]` (156) **The `r = 0` ordering facts of claim 147, by hand.** Put `t = x^d`, so `t + 1 = ε^d`.
+  - `G′ = tA(t²)²` and `G″ = t(tB(t²))²`, so `Tie₀ = t[tB(t²)(G_c + G_η) + A(t²)G_η]²` has even `(t+1)`-order. `trop = 4β + 4` is even, and the
+    leading terms cancel (`1 + 1`), so `Tie₀` is at least `2d` deeper in `ε`.
+  - `H_η = Σ D_m` has exactly one odd `m`, so `ord H_η = 2` (in `t + 1`) and the carrier sits at `trop + 2d − 1` exactly.
+    `H_c = (t^{ma} + t^{mb})(1 + t^{−(ma+mb)})` has order `≥ 6`, so `G″H_c²/ε` is at least `6d` below the carrier.
+  - The other `S₁` terms are deeper, and `Q′`, `Q″` vanish for two-point halves (all of `N = 7`). Every factor is an even Box sum whose order is
+    a multiplicity of `g_X`, unchanged by `g → x^r g`, and claim 151 moves the carrier and the tie by units.
+  - **So the fold-critical excess is exactly `2d − 1` for every `r` when `K₁`'s halves have two points.** For larger halves the bound
+    `Q′ ≥ P₁′ + 6d` is still needed; it is not done when `K₁′` is itself fold-critical with `δ′ = 4d`. Checked on 24 seeded cases (`d = 1, 2`).
+- `[T]` / `[D]` (157) *`m = 5`.* The extra term lies more than `3d` below `trop` (`ord σ₃(A) ≥ 6d` is `[P]`; the rest uses claim 139 for
+  `λ = (1)`, `[T]`). At `N = 7` every `m = 5` excess case has `|A| = 1`, so the extra term vanishes (8 cases here, 60 in scratch). At `N = 9`
+  it is nonzero and at least `4d + 1` below `ord S₁` (4 here, 58 in scratch). So at the horizon the `m = 5` cross factor is the `m = 3` one.
+  - *Open.* Claim 156's count for the `m = 5` lead pair `η⁴W_{4,0} + η²W_{4,2}`, bounds on the odd terms (they need claim 139), and the
+    induction to claim 123's increments. o026qr claim 12 remains `[C]`. The prize is not proved.
+
 **The resonance route: the frequency-pulling series `[P]` / `[T]` / `[D]` / `[C]`** (harness `experiments/o026qo_lift_depth.py`, claim 17).
 *Dictionary.* `P(u) = Σ_{j≤8} h_j u^j` is the response function, `u₀ = w₀ − 1` the commensurate driving frequency, `r₁` the natural frequency,
 and `excess = v(u₀ − r₁) − 16` the small divisor. Nothing below uses Liouville, the product formula or norms.
