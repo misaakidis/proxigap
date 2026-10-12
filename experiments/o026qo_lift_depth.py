@@ -67,6 +67,25 @@ Claims.
       v(G(u0)) = v(h_8) + sum over its roots of v(u0 - r); this is the rotation-zero picture of sections 150 and 163.
   (13) [D] So G != 0 on V_max is exactly "u0 is not a root of the pair polynomial": the deepest-level lemma is CORE2 itself, located on one
       pair and one root.  The flag's levels are the successive Taylor orders of that pair that cancel.  The prize is not proved.
+  (14) [T] / [X] Gram (Coulomb-gas) forms of G.  The cheapest tiers are 4 committees (seven points, E_min 88) and 84 (eleven points,
+      E_min 64): even, so the initial F2 Gram matrix of tropical Cauchy-Binet is singular (over F2 a Gram determinant is the square of the
+      sum of initial minors), which is the tier law and is lift-blind.  The two natural Gram determinants, the I/Q moment determinant
+      sum_S Vand(eta_S) Vand(xi_S) (section 94) and the beta = 2 gas Z = sum_S Vand(eta_S)^2 prod_(k not in S) w_k, have excess 88 = 2 x skeleton
+      on every lift tested of both sets (all 64 lift classes at seven points, every 23rd at eleven), against excess 48 ... 184 of G.  So the
+      Gram/Coulomb-gas side carries the skeleton and none of u; G is not such a determinant with lift-blind weights, and a lift-weighted
+      measure reproducing the flag would have to be built from the five-point units themselves.  [D] Tropical Cauchy-Binet decides
+      excess 0 versus > 0 (one F2 rank) and cannot see V_max.
+  (15) [P] given (12) / [T] One root decides.  With v(u0) = n/2 = 32, write the term depths of (12) as v(h_j) = d_j - 32j (rel).  Seven and
+      eleven points give the same lower Newton polygon of P(u) = sum h_j u^j: vertices (0, 16), (1, -16), (2, -24), (4, -32), (8, -40), slopes
+      -32, -8, -4, -2 with lengths 1, 1, 2, 4.  So P has exactly one root r1 of valuation n/2; it is simple, hence lies in K (Newton polygon,
+      Hensel), and the other seven roots have valuations 8, 4, 4, 2, 2, 2, 2, all < n/2, so v(u0 - r) = v(r) for them.  Hence
+      v(G(u0)) = v(h_8) + 24 + v(u0 - r1), i.e. excess = v(u0 - r1) - 16 on every lift.  Consequences:
+      - the coordinator's "slope -n/2 segment" has length 1, not the number of cancelled orders; the cancelled orders are the polygon above u0;
+      - the two orientations u0, u0' of the pair differ by v(u0 - u0') = v(2i) = n, so (ultrametric) at most one is closer than n to r1 and
+        the other has excess exactly n - 16 = 48: flipping one octagon-pair orientation from any lift with excess > 48 lands at 48, and
+        min(excess(L), excess(L + e)) = 48 for every lift (checked: all 128 lifts at seven points for both octagon pairs, 64 at eleven);
+      - G != 0  <=>  r1 != u0, a single element of K against a single root of unity minus 1.  r1 has degree 1 over K, so no degree or
+        minimal-polynomial argument separates it from u0 [D]: the deepest-level lemma is a global (arithmetic) statement about one number.
 Runtime: about 45 s (42 s at load about 1).  The prize is not proved.
 """
 import itertools
@@ -475,6 +494,73 @@ def part10_13(F7):
           f"[{time.time() - t:.0f} s]")
 
 
+def part14():
+    t = time.time()
+    n = 64
+    for cs, E0, cnt, lifts in ((SEVEN, 88, 4, range(0, 64, 9)), (ELEVEN, 64, 84, (0, 6))):
+        N = len(cs)
+        C = Cyc(n)
+        E = emin(n, cs)
+        assert E == E0
+        tiers = sorted(sum(2 ** v2((cs[a] - cs[b]) % (2 * n)) for a, b in itertools.combinations(S, 2))
+                       for S in itertools.combinations(range(N), 5))
+        assert tiers.count(E) == cnt
+        for L in lifts:
+            ks = lifted(cs, L, n)
+            et = [C.add(C.mono(k), C.mono(-k)) for k in ks]
+            xi = [C.sub(C.mono(k), C.mono(-k)) for k in ks]
+            w = [C.sub(C.mono(-2 * k), C.mono(2 * k)) for k in ks]
+            D, Z = [0] * n, [0] * n
+            for S in itertools.combinations(range(N), 5):
+                a, b = C.mono(0), C.mono(0)
+                for i, j in itertools.combinations(S, 2):
+                    a, b = C.mul(a, C.sub(et[i], et[j])), C.mul(b, C.sub(xi[i], xi[j]))
+                D = C.add(D, C.mul(a, b))
+                z = C.mul(a, a)
+                for k in range(N):
+                    if k not in S:
+                        z = C.mul(z, w[k])
+                Z = C.add(Z, z)
+            assert C.val(D) - 2 * (20 + E) == 88 and C.val(Z) - 2 * (20 + E) - 4 * (N - 5) == 88
+    print(f"(14) even cheapest tiers (4, 84); moment determinant and Coulomb-gas Z at excess 88 = 2 x skeleton on every lift [{time.time() - t:.0f} s]")
+
+
+def part15(F7):
+    t = time.time()
+
+    def lower_hull(pts):
+        hull = []
+        for p in pts:
+            while len(hull) >= 2 and (hull[-1][1] - hull[-2][1]) * (p[0] - hull[-2][0]) >= (p[1] - hull[-2][1]) * (hull[-1][0] - hull[-2][0]):
+                hull.pop()
+            hull.append(p)
+        return hull
+    for d in ([16, 16, 40, 72, 96, 140, 164, 196, 216], [16, 16, 40, 76, 96, 140, 164, 200, 216]):
+        pts = [(j, d[j] - 32 * j) for j in range(9)]
+        hull = lower_hull(pts)
+        assert hull == [(0, 16), (1, -16), (2, -24), (4, -32), (8, -40)]
+        roots = []
+        for (a, va), (b, vb) in zip(hull, hull[1:]):
+            roots += [(va - vb) // (b - a)] * (b - a)
+        assert roots == [32, 8, 4, 4, 2, 2, 2, 2] and sum(r for r in roots if r < 32) == 24
+    n = 64
+    idx = {c % n: i for i, c in enumerate(SEVEN)}
+    for c in (33, 49, 1, 17):
+        e = 1 << idx[c]
+        for L in range(128):
+            a, b = F7.ex[L], F7.ex[L ^ e]
+            assert min(a, b) == 48 and (a == 48 or b == 48)
+    C = Cyc(n)
+    floor = 4 * 11 + n + emin(n, ELEVEN)
+    i37 = [k % n for k in ELEVEN].index(37)
+    for L in range(0, 2 ** 11, 32):
+        a = C.val(C.G(lifted(ELEVEN, L, n))) - floor
+        b = C.val(C.G(lifted(ELEVEN, L ^ (1 << i37), n))) - floor
+        assert min(a, b) == 48 and (a == 48 or b == 48)
+    print(f"(15) one root r1 of valuation n/2; excess = v(u0 - r1) - 16; an orientation flip of an octagon pair always meets 48 "
+          f"[{time.time() - t:.0f} s]")
+
+
 if __name__ == "__main__":
     t0 = time.time()
     F7, F11 = part1_2_3()
@@ -484,4 +570,6 @@ if __name__ == "__main__":
     part7()
     part8(F7, F11)
     part10_13(F7)
+    part14()
+    part15(F7)
     print(f"all claims hold [{time.time() - t0:.0f} s].  The prize is not proved.")

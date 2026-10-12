@@ -3538,6 +3538,26 @@ stays inside the previous level. So `u` is a depth in a flag of `F₂` condition
   rotation zero (framework §§150, 163), and no induction on `N` can come from pair factors. What remains is a root-closeness bound: lemma (U) in its
   mechanism form, `[C]`.
 
+**One root decides `[P]` / `[T]` / `[X]`** (harness `experiments/o026qo_lift_depth.py`, claims 14–15). This sharpens the reading above: one root
+decides, not a count of cancelled orders.
+- `[P]` (given the term depths of claim 12) *Newton polygon.* Write `v(h_j) = d_j − 32j`.
+  - Both named sets have the same lower polygon: vertices `(0,16), (1,−16), (2,−24), (4,−32), (8,−40)`, slopes `−32, −8, −4, −2`, lengths `1, 1, 2, 4`.
+  - So `P` has exactly one root `r₁` with `v(r₁) = n/2 = v(u₀)`. It is simple, so it lies in `K` (Hensel).
+  - The other seven roots have valuations `8, 4, 4, 2, 2, 2, 2`.
+  - Hence **`excess = v(u₀ − r₁) − 16`** on every lift.
+- *The orientation dichotomy.* `[P]` The two orientations of a pair differ by `v(u₀ − u₀′) = v(2i) = n`. So at most one of them is closer than `n` to `r₁`,
+  and the other has excess exactly `n − 16 = 48`. `[T]` For each octagon point, `min(excess(L), excess(L with that bit flipped)) = 48` on all 128 lifts of
+  the seven-point set, and on 64 lifts of the eleven-point set.
+- `[D]` So `G ≠ 0` on `V_max` holds iff `r₁ ≠ u₀`: one element of `K` against one root of unity minus 1. A degree or minimal-polynomial argument cannot
+  separate them, since `r₁ ∈ K`. To first order, `r₁ ≈ −h₀/h₁`, which is the §117 tie between the zeroth and first orders.
+- `[T]` / `[X]` *Gram (Coulomb-gas) test.*
+  - The cheapest tiers have 4 committees (seven points) and 84 (eleven points). Both counts are even, so the initial `F₂` Gram matrix is singular,
+    for every lift.
+  - Two natural Gram determinants were tested: the I/Q moment determinant `Σ_S Vand(η_S)·Vand(ξ_S)`, and the `β = 2` gas `Σ_S Vand(η_S)²·Π_{k∉S} w_k`. Both
+    have excess exactly `88 = 2 × skeleton` on every lift tested.
+  - So the Gram side carries the skeleton and none of `u`. `G` is not such a determinant with weights that ignore the lift.
+- `[C]` *Open.* The window margin (W), the step bound (S), and a bound on `v(u₀ − r₁)`. Together they give `u ≤ 4 + (N − 1)·s` and `G ≠ 0`.
+
 **What remains, in CORE2's terms.**
 - CORE2 (framework §§166, 178) needs `G ≠ 0` and a seed birth bound `B(n)` linear in `n`. The data give `B(64) = 184` and `B(128) ≥ 344`.
 - Skeleton half: `[P]` wherever the uniform law is proved (`≤ 2n − 36`). It transfers to the true skeleton below `3n/4` `[P]`, and above `3n/4` by
