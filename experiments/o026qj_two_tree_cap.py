@@ -74,6 +74,24 @@ Claims (each asserted below with counts).
       refined family through its cherries -- in fact the least of: the lower pair's family, the two top-pair families at the upper
       node, and the top diagonals of the three class sets (neither the pairs nor the diagonals alone suffice).  Exact split families sit
       above m* on a seeded sample; named set F at family level: B_K = four class-(8,1) cherries, w(B_K) = 6, family order 49 >= 44 > 36.
+  (17) [P] The bivector bound (15).  Expand Omega_lm(B) over the cube of B's varying levels: sum_B h = sum_J c_J nu_J(h), c_J the number
+      of members containing J (mod 2).  For h = V(x,K) g with g a product of chord factors (1, eps, N, N eps, N^2, eps^2; and
+      Omega_14 = sum V eps^2 + Omega_23), each direction costs at least 2^l (cube factor exactly 2^l, x-pole pair >= 2^(l+1) - 2^(m+1)
+      >= 2^l since the varying levels lie above m) and every cross term at least sum 2^l (linear loss with cherry pairing), so
+      ord nu_J >= ord h + sum_(l in J) 2^l and ord Omega_lm >= eps + ord g + w(B).  The odd-led extra survives only for g = 1: a factor
+      with its own T^(2^l) digit (eps: the cube factor; N: the x-pole at the midpoint depth) turns the cancellation 1 + 1 into 1 + 1 + 1.
+  (18) The digit lemma's case table.  Designated class: K if the three chords are equal, else the class with the smallest chord B.
+      [P] Every family term is >= sum b + B + 2mu_K + 2mu_min + min(2mu_K, 2B) (masses >= chords, P3 >= b + 2mu).
+      (a) [P] A class set with >= 2 cherries has top diagonal <= 4b + 4mu: its halves are never odd-led (x sits above the top split).
+      (b) [P] Designated class with >= 2 cherries: equal chords give >= 4B + 4mu_K + 2; unequal give >= 5B + 6 > 4B + 4mu_s, since
+          b_s = 2mu_s forces a single cherry.  Both beat that diagonal.
+      (c) [P] Equal chords, K a single cherry: beats the lower-pair family (K in the lower pair) or a top-pair family (K on top), by
+          cases on where x sits (outside the upper node, on K's side, on the other side), with w_f <= b - 2^(d+1) + (2mu - 1).
+      (d) [T] Unequal chords, designated single cherry: beats min(lower pair, top pair through it) (designated below) or a top pair
+          (designated on top).  Below, w-free bounds suffice; on top, the bound needs the coupling of w(B_u), w(B_w) with w_f of the
+          larger class set at the upper node.
+      (e) The smallest margin, 1, sits in (d) with the designated cherry on top and x adjacent to it: the top-pair family carries an
+          odd-led weight 2^(l+1) - 1.
 Named sets (asserted; given as kappa, beta, (D_1, D_2), x):
   A  1, (4,4), ([2,3],[2,3]), 1 = the W_even set {0,2,...,30} + {1}:  N = 17, e_face = e_C = 44, f = delta_1 = delta_2 = 24 (a three-way tie),
      ord sigma_5 = 68, W_even = 30.
@@ -98,7 +116,8 @@ H=2 types and 16575 H=4 placements.  Claim (12) (seed 20261015): 6 configuration
 62364 same-tree types.
 Claims (13)-(16) (seed 20261016): 60 code-weight sets; 5 sample tries (87 split families, 174 class moments, 522 bivector moments);
 sweep 41946 split families.
-Runtime: about two and a quarter minutes.  The prize is not proved.
+Claims (17)-(18) (seeds 20261017-18): 10 class sets, 156 Moebius coefficients; 500 tries, 29034 split families in the case table.
+Runtime: about two and a half minutes.  The prize is not proved.
 """
 import itertools
 import random
@@ -1117,6 +1136,107 @@ def part13_16(rnd):
             check("(16) named set F: B_K = four class-(8,1) cherries, w(B_K) = 6, split family order 49 >= digit LB 44 > 36 = m*",
                   got == (4, 6, 49, 44), got)
 
+# ---------------- the bivector bound and the digit lemma's case table (claims 17-18) ----------------
+def lattice_h(a, beta, x, gname):
+    """h = V(x, {a, a + 2^beta}) g at any lattice point a (centre x)"""
+    k, k2 = y(a) ^ y(x), y(a + (1 << beta)) ^ y(x); N = mul(k, k2); e = k ^ k2
+    g = {'1': 1, 'eps': e, 'N': N, 'N eps': mul(N, e), 'N^2': mul(N, N), 'eps^2': mul(e, e)}[gname]
+    return mul(mul(N, e), g)
+
+def part17(rnd):
+    """(17) Moebius coefficients of h = V(x,K) g over the cube of a class set cost at least 2^l per direction"""
+    n_sets = 0
+    for _ in range(60):
+        if n_sets >= 10: break
+        g_ = gt_gen(rnd, rnd.choice([5, 6, 7]), rnd.choice([3, 4]))
+        if g_ is None: continue
+        chs, x = g_
+        b = {c_: chord(*c_) for c_ in chs}; mu = {c_: chord(x, c_[0]) for c_ in chs}
+        groups = collections.defaultdict(list)
+        for c_ in chs: groups[(b[c_], mu[c_], c_[0] & 1)].append(c_)
+        for B in groups.values():
+            if len(B) < 2: continue
+            be = v2(B[0][0] - B[0][1]); bases = [c_[0] for c_ in B]
+            var = [l for l in range(be) if len({(a >> l) & 1 for a in bases}) == 2]
+            a0 = bases[0] & ~sum(1 << l for l in var)
+            n_sets += 1
+            ordh = lambda gname: tor(lattice_h(a0, be, x, gname))
+            for gname in ('1', 'eps', 'N', 'N eps', 'N^2', 'eps^2'):
+                base_ord = ordh(gname)
+                for r_ in range(1, min(3, len(var)) + 1):
+                    for Jl in itertools.combinations(var, r_):
+                        nu = 0
+                        for s_ in range(r_ + 1):
+                            for S in itertools.combinations(Jl, s_):
+                                nu ^= lattice_h(a0 + sum(1 << l for l in S), be, x, gname)
+                        o = tor(nu)
+                        check("(17) Moebius coefficient nu_J(V g) >= ord(V g) + sum_(l in J) 2^l", o is None or o >= base_ord + sum(1 << l for l in Jl))
+            # Omega_14 = sum V eps^2 + Omega_23
+            yx = y(x); _, _, Om = class_moments(B, yx)
+            s_ = 0
+            for c_ in B: s_ ^= lattice_h(c_[0], be, x, 'eps^2')
+            check("(17) Omega_14 = sum V eps^2 + Omega_23", same(Om['14'], s_ ^ Om['23']))
+    check("(17) ten class sets", n_sets >= 10)
+
+def gt_split_families_roles(chs, x):
+    """as gt_split_families, with the roles: depth of the upper node d1, lower node d2, which class is the singleton"""
+    b = {c_: chord(*c_) for c_ in chs}; mu = {c_: chord(x, c_[0]) for c_ in chs}; cls = {c_: (b[c_], mu[c_]) for c_ in chs}
+    def side_set(c_, d):
+        return tuple(sorted(z for z in chs if cls[z] == cls[c_] and (z[0] - c_[0]) % (1 << (d + 1)) == 0))
+    out = {}
+    for K in chs:
+        for u, w in itertools.combinations([c_ for c_ in chs if c_ != K], 2):
+            trio = {'K': K, 'u': u, 'w': w}
+            dd = {(i, j): v2(trio[i][0] - trio[j][0]) for i, j in itertools.combinations('Kuw', 2)}
+            d1 = min(dd.values()); low = [p_ for p_, dv in dd.items() if dv > d1]
+            if not low: continue
+            pair = low[0]; d2 = dd[pair]; single = [c_ for c_ in 'Kuw' if c_ not in pair][0]
+            dep = {c_: (d2 if c_ in pair else d1) for c_ in 'Kuw'}
+            Bs = {c_: side_set(trio[c_], dep[c_]) for c_ in 'Kuw'}
+            key = (Bs['K'], frozenset([Bs['u'], Bs['w']]))
+            if key not in out: out[key] = (trio, Bs, dep, d1, d2, single, pair, side_set)
+    return out
+
+def part18(rnd):
+    """(18) the case table of the digit lemma"""
+    st = collections.Counter(); worst = (10 ** 9, None)
+    for _ in range(500):
+        g_ = gt_gen(rnd, rnd.choice([4, 5, 6, 7, 8]), rnd.choice([3, 4, 5, 6]))
+        if g_ is None: continue
+        chs, x = g_
+        b = {c_: chord(*c_) for c_ in chs}; mu = {c_: chord(x, c_[0]) for c_ in chs}; m = {c_: v2(x - c_[0]) for c_ in chs}
+        eps = {c_: b[c_] + 2 * mu[c_] for c_ in chs}; beta = {c_: v2(c_[0] - c_[1]) for c_ in chs}
+        for (trio, Bs, dep, d1, d2, single, pair, side_set) in gt_split_families_roles(chs, x).values():
+            L = fam_digit_LB(chs, x, Bs['K'], Bs['u'], Bs['w'], dep['K'], dep['u'], dep['w'])
+            def diag(c_):
+                B = Bs[c_]; cc = trio[c_]
+                dB = min(v2(p_[0] - q_[0]) for p_, q_ in itertools.combinations(B, 2))
+                H0 = [p_ for p_ in B if not (p_[0] >> dB) & 1]; H1 = [p_ for p_ in B if (p_[0] >> dB) & 1]
+                assert all(not (dB < l_ < beta[cc] and m[cc] == l_ - 1) for l_ in range(beta[cc]))   # halves are never odd-led
+                return 2 * eps[cc] + (1 << (dB + 2)) + gt_wB(H0, dB, beta[cc], m[cc]) + gt_wB(H1, dB, beta[cc], m[cc])
+            z, z2 = trio[pair[0]], trio[pair[1]]
+            LP = eps[z] + eps[z2] + (1 << (d2 + 2)) + gt_wB(list(Bs[pair[0]]), d2, beta[z], m[z]) + gt_wB(list(Bs[pair[1]]), d2, beta[z2], m[z2])
+            ss = trio[single]
+            TP = {c_: eps[trio[c_]] + eps[ss] + (1 << (d1 + 2)) + gt_wB(list(side_set(trio[c_], d1)), d1, beta[trio[c_]], m[trio[c_]])
+                  + gt_wB(list(Bs[single]), d1, beta[ss], m[ss]) for c_ in pair}
+            bt = {c_: b[trio[c_]] for c_ in 'Kuw'}
+            eq = bt['K'] == bt['u'] == bt['w']
+            des = 'K' if eq else min('Kuw', key=lambda c_: (bt[c_], mu[trio[c_]]))
+            if len(Bs[des]) >= 2:
+                D_ = diag(des); dd_ = trio[des]
+                check("(18a) a class set with >= 2 cherries has top diagonal <= 4b + 4mu", D_ <= 4 * b[dd_] + 4 * mu[dd_])
+                check("(18b) designated class with a diagonal: LB > its diagonal", L > D_); ceil_ = D_; case = 'b'
+            elif eq and des in pair:
+                check("(18c) equal chords, K singleton in the lower pair: LB > lower-pair family", L > LP); ceil_ = LP; case = 'c'
+            elif eq:
+                ceil_ = min(TP.values()); check("(18c) equal chords, K singleton at the top: LB > top-pair family", L > ceil_); case = 'c'
+            elif des in pair:
+                ceil_ = min(LP, TP[des]); check("(18d) [T] unequal, designated singleton in the lower pair: LB > min(LP, TP)", L > ceil_); case = 'd'
+            else:
+                ceil_ = min(TP.values()); check("(18d) [T] unequal, designated singleton at the top: LB > top-pair family", L > ceil_); case = 'd'
+            if L - ceil_ < worst[0]: worst = (L - ceil_, case, eq, des == single)
+    check("(18e) smallest margin 1, in case (d) with the designated singleton at the top", worst[0] == 1 and worst[1] == 'd' and worst[3], worst)
+
 if __name__ == "__main__":
     t0 = time.time()
     rnd = random.Random(20261012)
@@ -1139,5 +1259,7 @@ if __name__ == "__main__":
     part11(random.Random(20261014))
     part12(random.Random(20261015))
     part13_16(random.Random(20261016))
+    part17(random.Random(20261017))
+    part18(random.Random(20261018))
     for key in sorted(COUNT): print("%-100s %7d" % (key, COUNT[key]))
     print("ALL ASSERTS PASSED  %.0f s" % (time.time() - t0))

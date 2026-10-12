@@ -2278,8 +2278,25 @@ from `δ_v − Δ_v = 2·Σ_{ℓ∈D_v, ℓ>t_v} 2^ℓ ≤ w(C_v) − 2` (`[D]`)
   - No smaller set of these ceilings suffices `[X]`.
   - In named set `F`, the full cherry's class has four cherries with code weight 6. Its split family has order 49 and digit bound 44, against
     `m* = 36`.
-- *Open.* Proofs of the bivector bound (by the linear-loss lemma, with every level costing at least `2^ℓ`) and of the digit lemma (a case table
-  in class masses). With both, `ord σ₅ = m*` for every trie with one lone point and an odd minimum.
+- *Bivector bound `[P]`* (claim 17).
+  - Over the cube of a class set's varying levels, `Σ_B V(x,K)·g(K) = Σ_J c_J ν_J`.
+  - For `g` a product of chord factors, each direction costs at least `2^ℓ`. The cube factor costs exactly that, and the `x`-pole pair costs
+    at least `2^{ℓ+1} − 2^{m+1} ≥ 2^ℓ`.
+  - Cross terms cost at least `Σ 2^ℓ`, by linear loss. So `ord Ω_lm ≥ ε + ord g + w(B)`.
+  - Only `g = 1` keeps the odd-led extra: a factor with its own `T^{2^ℓ}` digit turns `1 + 1` into `1 + 1 + 1`.
+- *Digit lemma `[P]` / `[T]`* (claim 18).
+  - Every family term is at least `Σb + B + 2μ_K + 2μ_min + min(2μ_K, 2B)`.
+  - A class set with at least two cherries has top diagonal at most `4b + 4μ`, and its halves are never odd-led.
+  - The *designated class* is `K` when all chords are equal, and otherwise the class with the smallest chord. If it has a diagonal, the
+    family is beaten as in the `r`-tree proof `[P]`.
+  - A designated single cherry with equal chords is beaten by its lower-pair or top-pair family, by cases on where `x` sits `[P]`.
+  - **Open:** a designated single cherry with unequal chords. It held on 172,428 of 172,428 families `[T]`.
+    - When the designated cherry is in the lower pair, bounds that ignore code weights suffice, so this sub-case is a finite case table that
+      has not been written out.
+    - When it is on top, those bounds fail in 0.13% of cases, so the weight of the larger class set at the upper node must be coupled to
+      `w(B_u)` and `w(B_w)`.
+    - The smallest margin, 1, occurs in this case, with `x` adjacent to a cherry and an odd-led top-pair weight `2^{ℓ+1} − 1`.
+- With the digit lemma's open case closed, `ord σ₅ = m*` for every trie with one lone point and an odd minimum.
 
 **Even ties at the least family `[P]` / `[T]`** (harness `experiments/o026qk_even_ties.py`, about 50 s). Take `r` perfect cherry trees, whose
 steps may be `2^ℓ` times any odd number, and one lone point `x`. Merge them canonically: join sibling twins into one tree until none are left.
