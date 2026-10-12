@@ -5357,6 +5357,35 @@ independent `ξ_k` and Box points `y_k = c(ξ_k + 1/ξ_k)`, `D_conj = Σ_k ξ_k^
   way. **With (b) and claims 57–58, lemma (F) for every `e = 1` odd-attainment seed now depends only on (M2-G)** (claim 59(c), `[C]`).
   The prize is not proved.
 
+**(62) (M2-G) is a cancellation, not a factorisation `[P]` / `[T]` / `[X]` / `[C]`** (harness `experiments/o026qo_lift_depth.py`, claim 62).
+Notation: `m = n/2`, `tgt = D*_min − m = 28 + E_ss + 2·min E_as`, `K = c_ab/((x^{d_a} + 1)(x^{d_b} + 1))`. (M2-G) is `Gauss_m(K) > tgt`.
+- `[P]` (a) *No factorisation.* On a single–single chord `X_t = −X_s`, both `W^{(a)}` and `W^{(b)}` vanish (claim 37 twice, `G₃ = 0`), so there
+  `c_ab = ±(2 − η_s²)²·B₅(a, a′, b, b′, u)`, a two-pair five-point certificate. By claim 61 it is divisible by all ten chords; with the pair
+  chords divided out it sits at a single point with Gauss `m + 28 + 4E_ab + 2E_au + 2E_bu`. Since that restriction is nonzero, `c_ab` is
+  divisible by no single–single chord, and claim 61's route stops.
+  - `[T]` Random-point tests over `F_p` find `c_ab` vanishing on no hypersurface `X_j = ±X_i^{±1}` or `±iX_i^{±1}` other than `ε_a = 0`,
+    `ε_b = 0`. `H₁₁` vanishes on none of them.
+- `[P]` (b) *Digit split.* `Gauss_m(K) = min_h(h·m + ord_h K)`. The `h = 1` condition is claim 55's (M2) for `|A| = 2` (mod 2, antipodal and
+  coincident agree), and every `h ≥ 2` term is `≥ 2m`. **So (M2-G) ⟺ the char-2 (M2) whenever `tgt < 2m`.** With claims 55 and 58(d)
+  (`[P]` for `tgt < m`), (M2-G) depends only on the char-2 (M2) in the window `m ≤ tgt < 2m`.
+  - Every chord is `≥ 4`, so `tgt ≥ 64` and the window is empty at `n = 64`. At 128, 573 of 600 seeds fall in it; at 256, 24 of 150 do.
+- `[P]` (c) *Leading Hasse term.* `c_ab = Σ ε_a^r ε_b^s H_rs` in `Z₂[[T]]`, and every `H_rs` has content 2. So `K = H₁₁ + R` with
+  `Gauss(R) ≥ 2m`: the correction is pinned one turn above the content by the circle `v(T) = 2/n`. In the window, (M2-G) ⟺ `Gauss(H₁₁) > tgt`.
+- `[T]` (d) *The glue.* `H₁₁` splits into four terms (`q₁₁p₀₀`, `q₀₀p₁₁`, `q₁₀p₀₁`, `q₀₁p₁₀`) by whether the real side `q` or the imaginary side
+  `p` carries each derivative. On 150 seeds at 64 and 40 at 128, each real/imaginary pair has equal Gauss and agrees to depth `≥ m` beyond
+  it (32–60 at 64, 64–100 at 128), so each pair gains at least a full turn. The lowest single term lies up to 20 (64) and 44 (128) below the
+  target. `Gauss(H₁₁) = Gauss(K)` on every sample.
+  - `[D]` Reading: `ν(X) = η(iX)`, the imaginary side of a point is the real side of its quarter turn. This is claim 60(d)'s `F₁₀/F₀₁` glue at
+    second order.
+- `[X]` (e) *Backward descent cannot give a lower bound.* `ζ_n` lies on the same circle, where `ε = 0`, so `K(ζ_n) = H₁₁` at the level-`n/2`
+  configuration, and a value at a point bounds the Gauss valuation only from above. `[T]` `Sur(K) = 0` on 204 of 216 single-support words
+  sampled at 64, and 8–48 on the 12 with two-point support.
+- `[T]` (f) *Census* (all lift bits): (M2-G) and the char-2 (M2) hold on every seed. `n = 64`: 600 seeds, margin 16–56, first digit decides on
+  530 (second digit on 70). `n = 128`: 600 seeds, margin `≥ 16`, first digit decides on 583. `n = 256`: 150 seeds, margin `≥ 32`.
+- `[C]` *Open for `|A| = 2`:* the char-2 (M2) when `tgt ≥ m` (claim 55's open middle), and, when `tgt ≥ 2m` (all of `n = 64`), the digits
+  above the first. The glue (d) controls them on the data but is not proved. A proof needs the pair congruence of (d) and a lower bound
+  `tgt − m + 1` on each Pell-side term. `|A| ≥ 3` is untouched. Lemma (F) remains conditional on (M2-G). The prize is not proved.
+
 **What remains, in CORE2's terms.**
 - CORE2 (framework §§166, 178) needs `G ≠ 0` and a seed birth bound `B(n)` linear in `n`. The data give `B(64) = 184` and `B(128) ≥ 344`.
 - Skeleton half: `[P]` wherever the uniform law is proved (`≤ 2n − 36`). It transfers to the true skeleton below `3n/4` `[P]`, and above `3n/4` by

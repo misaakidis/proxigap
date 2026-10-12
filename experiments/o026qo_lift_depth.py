@@ -937,7 +937,54 @@ Claims.
       X_t = -X_s (two singles) to (2 - eta_s^2)^2 B_5(a, a', b, b', u) != 0, so c_ab is not divisible by the single chords and (M2-G)
       stays [C] (claim 59(c)).  With (b) and claims 57-58, lemma (F) for every e = 1 odd-attainment seed rests on (M2-G) alone.
       The prize is not proved.
-Runtime: about 165 s at load about 5 (claims 47-61 about 62 s).  The prize is not proved.
+  (62) [P] / [T] / [X] / [D] / [C] (M2-G) is a cancellation, not a factorisation: the first digit of the interaction is the char-2 (M2),
+      its leading term is the mixed Hasse derivative at the doubly antipodal locus, and that term gets its depth from a real-imaginary glue
+      that gains one full turn.  Two pairs a (a'), b (b'), singles s, t, u; c_ab = W^(ab) - W^(a) - W^(b); eps_a = X_a + X_a';
+      m = n/2; tgt := D*_min - m = 28 + E_ss + 2 min(E_as(a), E_as(b)), so that (M2-G) reads Gauss_m(K) > tgt for
+      K := c_ab / ((x^(d_a) + 1)(x^(d_b) + 1)) (the pair chords divided out; the quotients by x^(n/2) + 1 are units).
+      Mechanism, in one line: K has content 2, so its first digit (height 1) is claim 55's (M2) and every later digit costs a second turn;
+      K is its leading term H_11 plus terms one turn higher; and H_11's four Pell-side terms each sit below the target but agree real
+      against imaginary to within a turn, so their sum gains exactly one turn, m = n/2, more than the deficit (<= 20 at 64, <= 44 at 128).
+      [P] (a) No factorisation.  On a single-single chord X_t = -X_s both W^(a) and W^(b) keep two antipodal pairs, so they vanish (claim 37
+      twice, G_3 = 0), and c_ab = W^(ab) = +-(2 - eta_s^2)^2 B_5(a, a', b, b', u): a two-pair five-point certificate, divisible by all ten
+      chords (claim 61), with Gauss m + 28 + 4 E_ab + 2 E_au + 2 E_bu at a single point once the two pair chords are divided out.  It is
+      non-zero, so c_ab is divisible by no single-single chord; [T] over F_p (random points) c_ab vanishes on no hypersurface
+      X_j = +-X_i^(+-1), +-i X_i^(+-1) other than eps_a = 0, eps_b = 0, and H_11 (below) on none.  Claim 61's route stops here.
+      [P] (b) Digit split.  Every W has content 2, so K has content >= 2 (Gauss's lemma), and Gauss_m(K) = min_(h >= 1) (h m + ord_h K),
+      where ord_h is the first Taylor index at x = 1 of valuation <= h.  Mod 2 antipodal = coincident, and the height-1 condition
+      m + ord(K/2 mod 2) > tgt is exactly claim 55's (M2) for |A| = 2 (ord of y_a + y_a' is m).  Every h >= 2 term is >= 2m.  So
+          (M2-G) <=> (M2)   whenever tgt < 2m  (D*_min < 3n/2),
+      which, with claims 55 and 58(d) ([P] for tgt < m), leaves (M2-G) depending only on the char-2 (M2) in the window m <= tgt < 2m.
+      Every chord is >= 4, so tgt >= 28 + 12 + 24 = 64: at n = 64 the window is empty (tgt >= 2m always), at 128 it holds 573 of 600
+      sampled seeds, at 256 126 of 150 are already late (tgt < m) and the other 24 lie in the window.
+      [P] (c) The leading Hasse term (angle (2) of the brief).  With X_a' = -X_a + eps_a, X_b' = -X_b + eps_b, c_ab = sum_(r, s >= 1)
+      eps_a^r eps_b^s H_rs in Z_2[[T]] (convergent: v(eps) = m), every H_rs has content >= 2 and Gauss(eps) = m, so
+          K = H_11 + R,   Gauss_m(R) >= 2m:
+      the correction to the antipodal-locus term is pinned one turn above the content by the circle v(T) = 2/n.  Hence in the window
+      tgt < 2m, (M2-G) <=> Gauss_m(H_11) > tgt, a statement about one five-variable polynomial (X_a, X_b, s, t, u).
+      [T] (d) The glue.  Carrying the two X-derivatives through the Pell sides splits H_11 into four terms, q11p00, q00p11 (both derivatives
+      on the real side q, or both on the imaginary side p) and q10p01, q01p10 (one each).  On 150 sampled seeds at 64 and 40 at 128
+      (scratch gl62.py): the real and imaginary terms of each pair have equal Gauss and agree to depth >= m beyond it (32-60 at 64,
+      64-100 at 128), so each pair sums to twice a term plus deeper terms and gains at least one turn; the lowest single term lies below the target by up to 20
+      at 64 and 44 at 128 (on 141 of 150 and 38 of 40 seeds it is at or below the target), and the turn pays it: Gauss(H_11) =
+      Gauss(K) on every sample, and Gauss(R) - Gauss(H_11) >= 24 on the 40 at 128.  [D] Reading: the imaginary side of a point is the real side of its
+      quarter turn, nu(X) = eta(iX), and i = 1 mod (1 + i), so the two sides agree modulo the uniformiser of Z[i]; after taking the
+      imaginary part (B = G / i) the agreement is modulo 2, one turn at level n/2.  This is claim 60(d)'s F_10/F_01 cancellation
+      (the c2 - c1 = 2/(X_a X_b) glue) at second order.
+      [X] (e) Backward descent (angle (1)) cannot give a lower bound.  zeta_n lies on the circle v(T) = 2/n, and there eps_a = eps_b = 0
+      exactly, so K(zeta_n) = H_11 at the doubly antipodal configuration of level n/2, and v(K(zeta_n)) >= Gauss_m(K), with equality iff the
+      residual polynomial does not vanish there.  The value one fold down bounds the Gauss valuation from above, never from below.
+      [T] Sur(K) = v(K(zeta_n)) - Gauss_m(K) = 0 on all 204 single-support words of 216 sampled at 64, and 8-48 on the 12 two-point
+      ones (scratch fold.py).  H_11 is not chord-divisible either ((a)), so reading the interaction one fold down does not turn it into a
+      certificate of fewer points.
+      [T] (f) Census (scratch cen62.py, random two-pair seven-point seeds with all lift bits): (M2-G) and the char-2 (M2) hold on all of
+      600 at 64 (margins 16-56; the first digit decides on 530, the second on 70), 600 at 128 (margins >= 16; first digit on 583)
+      and 150 at 256 (margins >= 32): no exception.  The harness re-checks (a) on two seeds, (b) on 24 seeds at 64 and 12 at 128, and
+      (c)-(d) on three seeds at 64 and one at 128.
+      [C] What is left of (M2-G), |A| = 2: the char-2 (M2) when m <= tgt (claim 55's open middle), and for tgt >= 2m (all of n = 64)
+      the digits above the first, which the glue (d) controls on the data but no argument here proves; |A| >= 3 is untouched.  So
+      lemma (F) for e = 1 odd-attainment seeds is still conditional on (M2-G).  The prize is not proved.
+Runtime: about 170 s at load about 1.5 (claims 47-62 about 75 s).  The prize is not proved.
 """
 import itertools
 import random
@@ -3823,6 +3870,157 @@ def part61():
           f"point on one-pair seeds at 64 and 128 [{time.time() - t:.0f} s]")
 
 
+class _TZ:
+    """Z[x, 1/x][i][e1, e2] / (e1^2, e2^2): first-order Hasse coefficients in X_a' and X_b'."""
+    def __init__(s, c):
+        s.c = c
+
+    def __add__(s, o):
+        d = dict(s.c)
+        for k, v in o.c.items():
+            d[k] = d[k] + v if k in d else v
+        return _TZ(d)
+
+    def __sub__(s, o):
+        return s + _TZ({k: v.scal(-1) for k, v in o.c.items()})
+
+    def scal(s, c):
+        return _TZ({k: v.scal(c) for k, v in s.c.items()})
+
+    def __mul__(s, o):
+        d = {}
+        for (i, j), v in s.c.items():
+            for (k, l), w in o.c.items():
+                if i + k <= 1 and j + l <= 1:
+                    d[(i + k, j + l)] = d[(i + k, j + l)] + v * w if (i + k, j + l) in d else v * w
+        return _TZ(d)
+
+
+def _h11_pieces(ks):
+    """B7 at X_a' = -X_a + e1, X_b' = -X_b + e2 (ks = [ka, kb, s, t, u]): the e1 e2 coefficient split by which Pell side (real q,
+    imaginary p) carries each derivative: q11p00, q00p11, q10p01, q01p10 (imaginary parts, _LP)."""
+    Z = _LP([0], 0)
+    mono = lambda k, sg=1: _E(_LP([sg], k), Z)
+    k0 = lambda e: _TZ({(0, 0): e})
+    X = [k0(mono(ks[0])), _TZ({(0, 0): mono(ks[0], -1), (1, 0): mono(0)}), k0(mono(ks[1])),
+         _TZ({(0, 0): mono(ks[1], -1), (0, 1): mono(0)})] + [k0(mono(k)) for k in ks[2:]]
+    Xi = [k0(mono(-ks[0])), _TZ({(0, 0): mono(-ks[0], -1), (1, 0): mono(-2 * ks[0], -1)}), k0(mono(-ks[1])),
+          _TZ({(0, 0): mono(-ks[1], -1), (0, 1): mono(-2 * ks[1], -1)})] + [k0(mono(-k)) for k in ks[2:]]
+    I = k0(_E(Z, _LP([1], 0)))
+
+    def qs(vs):
+        c = [k0(mono(0))]
+        for r in vs:
+            nc = [k0(_E(Z, Z)) for _ in range(len(c) + 1)]
+            for j, cj in enumerate(c):
+                nc[j + 1] = nc[j + 1] + cj
+                nc[j] = nc[j] - r * cj
+            c = nc
+        a, b = k0(_E(Z, Z)), k0(_E(Z, Z))
+        for j, cj in enumerate(c):
+            if j % 2:
+                a = a + cj.scal(2 ** ((j - 1) // 2))
+            else:
+                b = b + cj.scal(2 ** (j // 2))
+        e = lambda j: c[7 - j].scal((-1) ** j)
+        return e(1) * a + b, e(3) * a + e(2) * b
+    q1, q2 = qs([p + q for p, q in zip(X, Xi)])
+    p1, p2 = qs([I * (p - q) for p, q in zip(X, Xi)])
+    g = lambda t, i: t.c.get(i, _E(Z, Z))
+    out = {}
+    for name, i, j in (('q11p00', (1, 1), (0, 0)), ('q00p11', (0, 0), (1, 1)), ('q10p01', (1, 0), (0, 1)), ('q01p10', (0, 1), (1, 0))):
+        f = g(q2, i) * g(p1, j) + g(p2, j) * g(q1, i) + (g(q1, i) * g(p1, j)).scal(12)
+        assert not (np.asarray(f.A.a) % _LP.MOD).any()
+        out[name] = f.B
+    return out
+
+
+def _seven_K(n, cls, lift):
+    """W^(ab), W^(a), W^(b) of two pairs (cls[0], cls[1] = +n/2), (cls[2], cls[3]) and three singles; K = c_ab / (eps_a eps_b)."""
+    m, L0 = n // 2, 16 * n * 7
+    off0 = -8 * n * 7
+    ks = [c + n * l for c, l in zip(cls, lift)]
+    W = {}
+    for key, (i, j) in (('ab', (None, None)), ('a', (3, 2)), ('b', (1, 0))):
+        kk, sg = ks[:], [1] * 7
+        if i is not None:
+            kk[i], sg[i] = ks[j], -1
+        W[key] = _lp_vec(_formal_Gs(kk, sg), off0, L0)
+    c = (W['ab'] - W['a'] - W['b']) % _LP.MOD
+    K = _div_xk1(_div_xk1(list(c), abs(ks[1] - ks[0])), abs(ks[3] - ks[2]))
+    K = [int(x) % _LP.MOD for x in K]
+    nz = [i for i, x in enumerate(K) if x]
+    K = _LP(K[nz[0]:nz[-1] + 1], off0 - min(ks[0], ks[1]) - min(ks[2], ks[3]) + nz[0])
+    S = ks[4:]
+    Ess = sum(2 ** v2(x - y) for x, y in itertools.combinations(S, 2))
+    tgt = 28 + Ess + 2 * min(sum(2 ** v2(s - ks[0]) for s in S), sum(2 ** v2(s - ks[2]) for s in S))
+    return ks, K, tgt
+
+
+def part62():
+    t = time.time()
+    g = lambda lp, m, n: _gauss(_lp_vec(lp, -40 * n, 80 * n), m)
+    # (a) on a single-single chord X_t = -X_s the interaction is a two-pair five-point certificate (claims 37, 61)
+    n, m = 64, 32
+    for cls, lift in (((1, 33, 13, 45, 5, 9, 25), (0, 1, 1, 0, 0, 1, 0)), ((9, 41, 17, 49, 5, 29, 57), (1, 1, 0, 1, 0, 0, 1))):
+        ks = [c + n * l for c, l in zip(cls, lift)]
+        kk, sg = ks[:], [1] * 7
+        kk[5], sg[5] = ks[4], -1                                                    # X_t = -X_s
+        Wa = _formal_Gs([kk[i] if i != 3 else ks[2] for i in range(7)], [s if i != 3 else -1 for i, s in enumerate(sg)])
+        Wb = _formal_Gs([kk[i] if i != 1 else ks[0] for i in range(7)], [s if i != 1 else -1 for i, s in enumerate(sg)])
+        assert not (np.asarray(Wa.a) % _LP.MOD).any() and not (np.asarray(Wb.a) % _LP.MOD).any()
+        cab = _formal_Gs(kk, sg)
+        eta = _LP([1], ks[4]) + _LP([1], -ks[4])
+        sp = _LP([2], 0) - eta * eta
+        f = _formal_Gs(ks[:4] + [ks[6]], [1] * 5) * sp * sp
+        off0, L0 = -8 * n * 7, 16 * n * 7
+        u, v = _lp_vec(cab, off0, L0), _lp_vec(f, off0, L0)
+        assert (u == v).all() or (u == (-v) % _LP.MOD).all()
+        q = _div_xk1(_div_xk1(list(u), abs(ks[1] - ks[0])), abs(ks[3] - ks[2]))
+        d = lambda i, j: 2 ** v2(ks[i] - ks[j])
+        lam = 28 + 4 * d(0, 2) + 2 * d(0, 6) + 2 * d(2, 6)
+        gq, at = _gauss(q, m)
+        assert gq == m + lam and at == [(lam, 1)]                                 # chord-divisible: single point, 2m deeper than K's need
+    # (b) digit split: K has content 2; (M2-G) holds, and the first digit decides, on sampled seeds at 64 (all 'deep': tgt >= 2m)
+    #     and 128 (mostly tgt < 2m, where (M2-G) is equivalent to the char-2 (M2))
+    rng = random.Random(62)
+    for n, cnt in ((64, 24), (128, 12)):
+        m = n // 2
+        done = 0
+        while done < cnt:
+            a, b = rng.sample(range(1, m, 4), 2)
+            rest = [c for c in range(1, n, 4) if c not in (a, a + m, b, b + m)]
+            sing = rng.sample(rest, 3)
+            if any((s + m) % n in sing for s in sing):
+                continue
+            ks, K, tgt = _seven_K(n, [a, a + m, b, b + m] + sing, [rng.randint(0, 1) for _ in range(7)])
+            assert all(int(x) % 2 == 0 for x in K.a)                               # content >= 2
+            assert tgt >= 64                                                       # every chord >= 4: the window tgt < 2m is empty at 64
+            vs = taylor_v2(_LP(K.a, 0), 4 * m)
+            gK = min(m * h + j for j, h in enumerate(vs) if h is not None)
+            o1 = next(j for j, h in enumerate(vs) if h == 1)
+            assert gK > tgt and gK - tgt >= 16                                     # (M2-G) with margin >= 16
+            assert m + o1 > tgt                                                    # (M2), its first digit
+            done += 1
+    # (c), (d) leading Hasse term and the real-imaginary glue inside it, at 64 and 128
+    for n, cls, lift in ((64, (9, 41, 17, 49, 5, 25, 61), (1, 1, 1, 1, 0, 0, 1)), (64, (13, 45, 17, 49, 41, 21, 33), (1, 1, 1, 1, 0, 1, 0)),
+                         (64, (21, 53, 17, 49, 41, 25, 29), (1, 1, 0, 1, 0, 1, 0)), (128, (5, 69, 17, 81, 9, 29, 45), (0, 1, 1, 0, 1, 0, 0))):
+        m = n // 2
+        ks, K, tgt = _seven_K(n, list(cls), list(lift))
+        pc = _h11_pieces([ks[0], ks[2]] + ks[4:])
+        H11 = pc['q11p00'] + pc['q00p11'] + pc['q10p01'] + pc['q01p10']
+        gH, gK = g(H11, m, n)[0], g(K, m, n)[0]
+        assert gH == gK > tgt and g(K - H11, m, n)[0] >= 2 * m                    # K = H_11 + (>= one turn above content)
+        for p1, p2 in (('q11p00', 'q00p11'), ('q10p01', 'q01p10')):
+            g1, g2, gd = g(pc[p1], m, n)[0], g(pc[p2], m, n)[0], g(pc[p1] - pc[p2], m, n)[0]
+            assert g1 == g2 and gd >= g1 + m                                      # real and imaginary sides agree to a turn
+            assert g(pc[p1] + pc[p2], m, n)[0] >= g1 + m                           # so the pair sum gains a full turn
+        lo = min(g(v, m, n)[0] for v in pc.values())
+        assert lo <= tgt < lo + m <= gH                                            # no single term reaches the target; the turn pays
+    print(f"(62) (M2-G): on X_t = -X_s the interaction is a chord-divisible two-pair B5; K has content 2 and its first digit is the "
+          f"char-2 (M2); K = H_11 + (one turn); the real and imaginary sides of H_11 cancel to a turn [{time.time() - t:.0f} s]")
+
+
 if __name__ == "__main__":
     t0 = time.time()
     F7, F11 = part1_2_3()
@@ -3880,4 +4078,5 @@ if __name__ == "__main__":
     part59()
     part60()
     part61()
+    part62()
     print(f"all claims hold [{time.time() - t0:.0f} s].  The prize is not proved.")
