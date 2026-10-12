@@ -3761,6 +3761,31 @@ and `excess = v(u₀ − r₁) − 16` the small divisor. Nothing below uses Lio
   pairs. A sufficient form is that the pair sums `σ_ab = Σ_{B⊇{a,b}} A_B` are at most `3n/8 − 2^d` shallower than `σ` when weighted by the chord
   level `d`. The prize is not proved.
 
+**The collision identity `[P]` / `[T]` / `[C]`** (harness `experiments/o026qp_no_carry.py`, claims 12–15; about 30 s).
+
+**Theorem C2 `[P]`.** Let `y_1, …, y_N` lie in a commutative `F₂`-algebra, `a_B = Π_{a<b∈B}(y_a + y_b)` over 5-subsets `B`, `σ₅ = Σ_B a_B` and
+`e₂ = Σ_{B<B′} a_B a_{B′}`. Then `σ₅ = 0` for even `N`, and for odd `N ≥ 5`, `e₂ = c_N·σ₅²` with `c_N = ((N − 5)/2) mod 2` (0 for `N = 5, 9, 13`,
+1 for `N = 7, 11`).
+
+*Proof.* Both sides are symmetric of degree at most 20. Put `y_{N−1} = y_N = t`. Committees holding both points vanish; those holding exactly one
+come in equal pairs `x_Q, x_Q`, one pair for each 4-subset `Q` of the rest. So `σ₅` restricts to `σ₅` of the other `N − 2` points, and `e₂`
+restricts to `e₂(N − 2) + (Σ_Q x_Q)²` (cross products between distinct pairs come four at a time), with `Σ_Q x_Q = σ₅(N − 2 ∪ {t}) + σ₅(N − 2)`.
+*Even `N`:* by induction from `N = 4` the restriction of `σ₅` vanishes on every diagonal, so `σ₅` is divisible by `Π_{i<j}(y_i + y_j)`, of degree
+`C(N, 2) ≥ 15 > 10`; hence `σ₅ = 0`. *Odd `N`:* by the even case `Σ_Q x_Q = σ₅(N − 2)`, and by induction from `N = 5` (where `e₂ = 0`) the
+restriction of `e₂ − c_Nσ₅²` is `(c_{N−2} + 1 − c_N)·σ₅(N − 2)² = 0`. So it is divisible by `Π(y_i + y_j)`, of degree `≥ 21 > 20`, and vanishes. ∎
+
+- `[P]` *In characteristic 0* (with `y = Box`, `A_B ≡ a_B mod 2`): `e₂(A) = c_Nσ² + 2F`, `F` an integer polynomial in the Box values, and exactly
+  `S₁ = T^{10}·((1 − 2c_N)σ² + 2W_sign − 4F)`. The collision carry enters at first order only as `2c_Nσ²`, a full turn below the leading digit;
+  for `N ≡ 3 mod 4` it flips the sign of the leading term. (1), `v(e₂) ≥ v(σ²)`, is equivalent to `v(F) ≥ v(σ²) − n`, and (C) follows from:
+  `σ` carry-free, (C_sign) `v(W_sign) > v(σ²) − n`, and `v(F) > v(σ²) − 2n`.
+- `[T]` *Data* (100 configurations of the level-64 census with `N ≥ 7`): `n + v(F) − v(σ²) ≥ 36` and `2n + v(F) − v(σ²) ≥ 100`.
+- `[T]` *Obstruction for (1) at the second Witt level.* `F mod 2` is not a multiple of `σ₅²` (random points of the Galois ring `GR(16, 31)`,
+  `N = 7, 9, 11`): Theorem C2 does not iterate, so `v(F) ≥ v(σ²) − n` in general needs the configuration (the tree).
+- `[T]` *Obstruction for (C_sign).* The sign carry `W_sign mod 2`, its symmetric part `Σ_{a<b} y_a y_b ρ_ab²` and its square part
+  `(Σ_{a<b} y_b ρ_ab)²` (with `σ_ab = (y_a + y_b)ρ_ab`) are not multiples of `σ₅²` (random points of `GF(2³¹)`). So (C_sign) is not a polynomial
+  identity; it must use the 2-adic geometry of the class set, the Box values on the cherry tree.
+- *Open:* (C_sign); (1) at the second Witt level, `v(F) ≥ v(σ²) − n`; `σ` carry-free beyond `3n/2`. The prize is not proved.
+
 **Status of addendum 4.**
 - *New `[P]`:*
   - The fold in closed form: a point is its parent squared plus `T` times a sine squared. The chord law `y_a + y_b = D_{a−b}·y(parent(a+b))`.

@@ -65,7 +65,31 @@ Claims added for (C_lin) (Kummer note section 27.9, continued).
  (11) [P] The square lever does not transfer as "unit squares are 1 mod 8": Z[zeta_2n] is ramified and (1 + pi)^2 - 1 has valuation 2.
           What survives is (8a): the square part sum_B A_B^2 = det H differs from sigma^2 only by the collisions 2 e2, which (9) finds deep;
           the non-square part of S1 is W_sign.
-Runtime: about 20 s.  The prize is not proved.
+ (12) [P] Theorem C2 (the collision identity in characteristic 2).  Let y_1, ..., y_N lie in a commutative F_2-algebra and
+          a_B = prod_{a<b in B}(y_a + y_b) for |B| = 5, sigma5 = sum_B a_B, e2 = sum_{B<B'} a_B a_B'.  Then sigma5 = 0 for even N, and for
+          odd N >= 5   e2 = c_N sigma5^2,   c_N = ((N - 5)/2) mod 2   (0 for N = 5, 9, 13, ...; 1 for N = 7, 11, ...).
+          Proof.  Both sides are symmetric of degree <= 20 (sigma5 of degree <= 10).  Put y_{N-1} = y_N = t: committees holding both
+          points vanish; those holding one come in equal pairs x_Q, x_Q (Q a 4-subset of the rest); so sigma5 restricts to sigma5 of the
+          other N - 2 points (the restriction rule) and e2 restricts to e2(N - 2 points) + (sum_Q x_Q)^2, while
+          sum_Q x_Q = sigma5(N - 2 points, t) + sigma5(N - 2 points).  Even N: by induction from N = 4 (empty) the restriction of sigma5
+          is 0, so sigma5 is divisible by prod_{i<j}(y_i + y_j), of degree C(N,2) >= 15 > 10: sigma5 = 0.  Odd N: then
+          sum_Q x_Q = sigma5(N - 2 points) (the (N-1)-point sum vanishes), and by induction from N = 5 (e2 = 0) the restriction of
+          e2 - c_N sigma5^2 is (c_{N-2} + 1 - c_N) sigma5(N-2)^2 = 0; the difference is divisible by prod_{i<j}(y_i + y_j), of degree
+          C(N,2) >= 21 > 20, so it vanishes.  QED.  Checked at random points of GF(2^31) for N = 5..13 (Schwartz-Zippel), with the
+          restriction formula.
+ (13) [P] Consequences in characteristic 0.  e2(A) = c_N sigma^2 + 2F with F an integer polynomial in the Box values, hence exactly
+              S1 = T^10 ((1 - 2 c_N) sigma^2 + 2 W_sign - 4 F).
+          The collision carry enters at first order only as 2 c_N sigma^2, a full turn below the leading digit (for N = 3 mod 4 it flips
+          the sign of the leading term).  (1) v(e2) >= v(sigma^2) is equivalent to v(F) >= v(sigma^2) - n, and (C) follows from: sigma
+          carry-free, (C_sign), and v(F) > v(sigma^2) - 2n.  Checked exactly in Z[zeta_128] on three rows and in GR(16, 31).
+ (14) [T] Second-level data (scratch fcensus.py, 100 configurations of the level-64 census with N >= 7): n + v(F) - v(sigma^2) >= 36 and
+          2n + v(F) - v(sigma^2) >= 100: the collisions are deep at the second Witt level as well, and (1) holds on all of them.
+ (15) [T] Obstructions.  (a) F mod 2 is not a multiple of sigma5^2 (GR(16, 31), N = 7, 9, 11): Theorem C2 does not iterate to the
+          second Witt level, so (1) in general needs the configuration.  (b) The sign carry kappa = W_sign mod 2, its symmetric part
+          sum_{a<b} y_a y_b rho_ab^2 and its square part (sum_{a<b} y_b rho_ab)^2 (sigma_ab = (y_a + y_b) rho_ab the pair-restricted sum)
+          are not multiples of sigma5^2 at random points of GF(2^31): (C_sign) is not a polynomial identity and must use the 2-adic
+          geometry of the class set.
+Runtime: about 30 s.  The prize is not proved.
 """
 import itertools
 import random
@@ -300,6 +324,150 @@ def witt_claims(t0):
           f"sign carries bind with Witt margins 20 / 24 / 20 [{time.time() - t0:.0f} s]")
 
 
+# ---- claims (12)-(15): the collision identity in characteristic 2 and its consequences ----
+GM = 31
+GPOLY = (1 << 31) | (1 << 3) | 1
+
+
+def gmul(a, b):
+    r = 0
+    while b:
+        if b & 1:
+            r ^= a
+        b >>= 1
+        a <<= 1
+        if a >> GM:
+            a ^= GPOLY
+    return r
+
+
+def ginv(a):
+    r, e = 1, (1 << GM) - 2
+    while e:
+        if e & 1:
+            r = gmul(r, a)
+        a, e = gmul(a, a), e >> 1
+    return r
+
+
+def gfam(y, pts=None):
+    pts = range(len(y)) if pts is None else pts
+    out = []
+    for B in itertools.combinations(pts, 5):
+        a = 1
+        for i, j in itertools.combinations(B, 2):
+            a = gmul(a, y[i] ^ y[j])
+        out.append(a)
+    return out
+
+
+def gsig_e2(fam):
+    s = e2 = 0
+    for a in fam:
+        e2 ^= gmul(a, s)
+        s ^= a
+    return s, e2
+
+
+def gr_mul(a, b, Q):
+    r = [0] * (2 * GM - 1)
+    for i, x in enumerate(a):
+        if x:
+            for j, z in enumerate(b):
+                if z:
+                    r[i + j] += x * z
+    for k in range(2 * GM - 2, GM - 1, -1):
+        c = r[k]
+        if c:
+            r[k] = 0
+            r[k - GM + 3] -= c
+            r[k - GM] -= c
+    return [c % Q for c in r[:GM]]
+
+
+def collision_claims(t0):
+    rnd = random.Random(12)
+    for N in (6, 8, 10):
+        y = [rnd.randrange(1, 1 << GM) for _ in range(N)]
+        assert gsig_e2(gfam(y))[0] == 0
+    for N in (5, 7, 9, 11, 13):
+        c = ((N - 5) // 2) % 2
+        for _ in range(2):
+            y = [rnd.randrange(1, 1 << GM) for _ in range(N)]
+            s_, e2 = gsig_e2(gfam(y))
+            assert s_ and e2 == (gmul(s_, s_) if c else 0), N
+    y = [rnd.randrange(1, 1 << GM) for _ in range(8)]
+    y.append(y[7])  # restriction y_8 = y_9: e2 = e2(7 points) + sigma(7 points)^2
+    s9, e9 = gsig_e2(gfam(y))
+    s7, e7 = gsig_e2(gfam(y, range(7)))
+    assert s9 == s7 and e9 == e7 ^ gmul(s7, s7)
+    # (15b) the sign carry is not a multiple of sigma^2 (N = 7)
+    y = [rnd.randrange(1, 1 << GM) for _ in range(7)]
+    fam = dict(zip(itertools.combinations(range(7), 5), gfam(y)))
+    s_, _ = gsig_e2(fam.values())
+    s2 = gmul(s_, s_)
+    kap = 0
+    for B, a in fam.items():
+        for i, j in itertools.combinations(B, 2):
+            kap ^= gmul(gmul(a, a), gmul(y[j], ginv(y[i] ^ y[j])))
+    ksym = tau = 0
+    for i, j in itertools.combinations(range(7), 2):
+        rest = [c for c in range(7) if c not in (i, j)]
+        rho = 0
+        for Cs in itertools.combinations(rest, 3):
+            t = 1
+            for a_, b_ in itertools.combinations(Cs, 2):
+                t = gmul(t, y[a_] ^ y[b_])
+            for cc in Cs:
+                t = gmul(t, gmul(y[i] ^ y[cc], y[j] ^ y[cc]))
+            rho ^= t
+        ksym ^= gmul(gmul(y[i], y[j]), gmul(rho, rho))
+        tau ^= gmul(y[j], rho)
+    assert kap not in (0, s2) and ksym not in (0, s2) and gmul(tau, tau) not in (0, s2)
+    # (13) and (15a) in the Galois ring GR(16, 31)
+    Q = 16
+    one = [1] + [0] * (GM - 1)
+    for N in (7, 9, 11):
+        c = ((N - 5) // 2) % 2
+        y = [[rnd.randrange(Q) for _ in range(GM)] for _ in range(N)]
+        sg, sq = [0] * GM, [0] * GM
+        for B in itertools.combinations(range(N), 5):
+            a = one
+            for i, j in itertools.combinations(B, 2):
+                a = gr_mul(a, [(u - w) % Q for u, w in zip(y[i], y[j])], Q)
+            sg = [(u + w) % Q for u, w in zip(sg, a)]
+            sq = [(u + w) % Q for u, w in zip(sq, gr_mul(a, a, Q))]
+        ss = gr_mul(sg, sg, Q)
+        two_e2 = [(u - w) % Q for u, w in zip(ss, sq)]
+        assert all(u % 2 == 0 for u in two_e2)
+        r = [(u // 2 - c * w) % (Q // 2) for u, w in zip(two_e2, ss)]
+        assert all(u % 2 == 0 for u in r)  # e2 = c sigma^2 mod 2 (Theorem C2)
+        Fm = [(u // 2) % 2 for u in r]
+        assert any(Fm) and Fm != [u % 2 for u in ss]  # (15a)
+    # (13) exactly in Z[zeta_128]: S1 / T^10 = (1 - 2c) sigma^2 + 2 W_sign - 4F
+    for ks in ([1, 9, 17, 49, 69, 97, 101], [1, 5, 17, 21, 25, 33, 37, 49, 53], [65, 5, 73, 13, 17, 85, 25, 37, 113, 117, 57]):
+        ks = sorted(ks, key=lambda k: k % 64)
+        C = cyc(64)
+        N = len(ks)
+        c = ((N - 5) // 2) % 2
+        Bx = [box(C, k) for k in ks]
+        sig = vand_sum(C, Bx)
+        Z = vand_sum(C, [C.mul(b, b) for b in Bx])
+        sA2, sAD = [0] * 64, [0] * 64
+        for Bs in itertools.combinations(range(N), 5):
+            a, q = C.mono(0), C.mono(0)
+            for i, j in itertools.combinations(Bs, 2):
+                a, q = C.mul(a, C.sub(Bx[i], Bx[j])), C.mul(q, C.add(Bx[i], Bx[j]))
+            sA2, sAD = C.add(sA2, C.mul(a, a)), C.add(sAD, C.mul(a, half(C.sub(q, a))))
+        s2 = C.mul(sig, sig)
+        e2 = half(C.sub(s2, sA2))
+        F = half(C.sub(e2, C.scal(c, s2)))
+        assert Z == C.add(C.add(C.scal(1 - 2 * c, s2), C.scal(2, sAD)), C.scal(-4, F))
+        assert 64 + C.val(F) - C.val(s2) >= 36
+    print(f"(12)-(15) collision identity e2 = c_N sigma5^2 in characteristic 2 (sigma5 = 0 for even N); S1/T^10 = (1-2c) sigma^2 + 2 W_sign - 4F; "
+          f"F and the sign carry are not multiples of sigma5^2 [{time.time() - t0:.0f} s]")
+
+
 if __name__ == "__main__":
     t0 = time.time()
 
@@ -384,4 +552,5 @@ if __name__ == "__main__":
     assert min(m for s, m in mus) == 40 and max(s for s, m in mus) == 208 and sum(1 for s, m in mus if s >= n) >= 8
     print(f"(4)-(5) level 128 rows: (skeleton, margin) {mus}; three orders agree [{time.time() - t0:.0f} s]")
     witt_claims(t0)
+    collision_claims(t0)
     print("all claims pass.  The prize is not proved.")
