@@ -466,10 +466,32 @@ Claims added for (C_lin) (Kummer note section 27.9, continued).
  (102) [D] Status.  The torus/fold objects are exact ((99)-(100)), but no gluing step preserving u-integrality was found: integrality
           needs the exact torus structure (o026qr note, 95915346) and is not hereditary in general (scratch deletion census).  The 2-adic
           Stieltjes property (o026qr claim 12) and with it R2 at N = 7 remain [C].  The prize is not proved.
+ (103) [P] Characteristic-0 Box coefficients.  Over Z, with T = x + 1/x - 2,
+              Box_(2s+1)(x) = sum_c (2s+1)/(2c+1) C(s+c, 2c) T^c,
+          and v2 of the c-th coefficient is the number of carries in the binary addition (s - c) + 2c (Kummer); its unit part is a product
+          of Morita Gamma_2 values (Legendre-Morita: n! = 2^(n - s2(n)) prod_i (-1)^(floor(n/2^i)+1) Gamma_2(floor(n/2^i) + 1)).  Mod 2 the
+          coefficient is C(s+c, 2c) (claim 87), the carry-free (Lucas) case.  So the binary digit sums of the frozen depths (Lucas weights,
+          o026qn claim 26) are Kummer carry counts, the same digit arithmetic that gives Legendre's v_p(n!) = (n - s_p(n))/(p - 1), Stickelberger's
+          v_p(g) = s_p(a)/(p - 1) and the Gross-Koblitz formula; and the second 2-adic digit (the mod-4 window and band law, claims 59-82)
+          is where the Gamma_2 unit parts enter (binomials mod 4, Granville).  Checked for s < 40 (identity) and s < 300 (carries).
+ (104) [D] No Gauss-sum or Gamma_2 bridge for the depths themselves.  (a) Committee terms are products of cyclotomic units in Q(zeta_2n),
+          where 2 is totally ramified with the single prime (1 - zeta); Stickelberger is about how a Gauss sum distributes over the several
+          primes above p and is empty for one principal prime; Gauss sums over F_(2^f) live in Q(zeta_(2^f - 1)) (2 unramified), and Gauss or
+          Jacobi sums of 2-power order (over F_p, p = 1 mod 2^m) are 2-adic units (|g|^2 = p).  So Vand(eta_B) and B/2 are not Gauss sums,
+          and their depth is a cancellation phenomenon, not a single-term valuation.  (b) Hasse-Davenport, the Gauss multiplication and the
+          Gamma duplication formula correspond, through the reflection formula, to the sine-product (distribution) relation
+          prod_(zeta^m = 1)(1 - zeta x) = 1 - x^m, i.e. to norm compatibility of cyclotomic units along the tower; in characteristic 2 with
+          m = 2 this is Frobenius, Box_k(x^2) = Box_k(x)^2, a relabelling (claim 101).  Our fold law (100) is the cosine addition formula and
+          the gluing (99) is the tangent addition formula: addition laws of the torus, which Gamma has no counterpart of.  (c) For sums of
+          Gauss sums, the Stickelberger congruence g = -pi^(s(a)) / prod a_i! (mod higher) gives leading coefficients 1/prod a_i!, all equal to
+          1 when p = 2 (digits 0, 1): first-order cancellation is a parity count, as in our F2 tie rule; deeper cancellation is governed by
+          the Taylor coefficients of log Gamma_2 (Boyarsky / Dwork), and Gross-Koblitz gives no general depth bound for sums.  The accidents
+          are therefore not explained by Stickelberger.  The prize is not proved.
 Runtime: about 110 s.  The prize is not proved.
 """
 import collections
 import itertools
+import math
 import random
 import sys
 import time
@@ -2340,6 +2362,64 @@ def fold_claims(t0):
     print(f"(99)-(102) tangent gluing rho_(A+B) = (rho_A + rho_B)/(1 + s rho_A rho_B); fold law y_(2k-1) = 1 + D_((k-1)/2) y_k = y_k(u^2) + D_((k-1)/2)(u^2)/u; "
           f"fold ablations {dict(res)} [{time.time() - t0:.0f} s]")
 
+
+# ---- claims (103)-(104): the characteristic-0 Box coefficients, Kummer and Morita ----
+def kummer_carries(a, b):
+    c = k = 0
+    while a or b or c:
+        t = (a & 1) + (b & 1) + c
+        c = t >> 1
+        k += c
+        a >>= 1
+        b >>= 1
+    return k
+
+
+def morita_gamma2(n):
+    """Morita Gamma_2(n) = (-1)^n prod_{0 < j < n, j odd} j for n >= 1"""
+    r = 1
+    for j in range(1, n, 2):
+        r *= j
+    return (-1) ** n * r
+
+
+def gauss_claims(t0):
+    from fractions import Fraction
+    # (103) Box_(2s+1)(x) = sum_c (2s+1)/(2c+1) C(s+c, 2c) T^c over Z, T = x + 1/x - 2 (Laurent polynomials as dicts)
+    def lmul(p, q):
+        r = collections.defaultdict(int)
+        for a, ca in p.items():
+            for b, cb in q.items():
+                r[a + b] += ca * cb
+        return {k: v for k, v in r.items() if v}
+    Tl = {1: 1, -1: 1, 0: -2}
+    Tp = [{0: 1}]
+    for _ in range(40):
+        Tp.append(lmul(Tp[-1], Tl))
+    for s in range(40):
+        acc = collections.defaultdict(Fraction)
+        for c in range(s + 1):
+            coef = Fraction(2 * s + 1, 2 * c + 1) * comb(s + c, 2 * c)
+            assert coef.denominator == 1
+            for k, v in Tp[c].items():
+                acc[k] += coef * v
+        assert {k: v for k, v in acc.items() if v} == {i: 1 for i in range(-s, s + 1)}
+    for s in range(300):
+        for c in range(s + 1):
+            coef = (2 * s + 1) * comb(s + c, 2 * c) // (2 * c + 1)
+            assert v2(coef) == kummer_carries(s - c, 2 * c)
+            assert (coef & 1) == comb(s + c, 2 * c) % 2
+    # Legendre-Morita: n! = 2^(n - s2(n)) * prod_i (-1)^(floor(n/2^i)+1) Gamma_2(floor(n/2^i) + 1)
+    for n in range(1, 200):
+        unit = 1
+        m = n
+        while m:
+            unit *= (-1) ** (m + 1) * morita_gamma2(m + 1)
+            m >>= 1
+        assert math.factorial(n) == 2 ** (n - bin(n).count("1")) * unit
+    print(f"(103)-(104) Box_(2s+1) = sum (2s+1)/(2c+1) C(s+c,2c) T^c; v2 of each coefficient = Kummer carries of (s-c) + 2c; "
+          f"unit parts are Morita Gamma_2 products [{time.time() - t0:.0f} s]")
+
 if __name__ == "__main__":
     t0 = time.time()
 
@@ -2446,4 +2526,5 @@ if __name__ == "__main__":
     tournament_claims(t0)
     raised_minor_claims(t0)
     fold_claims(t0)
+    gauss_claims(t0)
     print("all claims pass.  The prize is not proved.")

@@ -4237,6 +4237,24 @@ claim 27).
   150 sets. The remaining 8 need `σ₃ = P₃`'s own cancellation (its least family) in the same tree terms, and the parallelogram tie rule
   for node terms. Then the rung is a combinatorial inequality on the 2-adic tree. The prize is not proved.
 
+**Γ, ζ and Gauss sums: the depths share Kummer's digit arithmetic, but no Gauss-sum bridge explains them `[P]` / `[D]`** (harness `experiments/o026qp_no_carry.py`, claims 103–104).
+- `[P]` (103) **Box coefficients over `Z`.** With `T = x + 1/x − 2`: `Box_{2s+1}(x) = Σ_c ((2s+1)/(2c+1))·C(s+c, 2c)·T^c`.
+  - The 2-adic valuation of each coefficient is the number of carries in the binary sum `(s − c) + 2c` (Kummer).
+  - Each unit part is a product of Morita `Γ₂` values (Legendre–Morita factorisation of `n!`).
+  - Mod 2 the coefficient is `C(s+c, 2c)`, the carry-free Lucas case of claim 87.
+  - So the binary digit sums in the frozen depths (o026qn claim 26) come from the same digit arithmetic as Legendre's `v_p(n!)`,
+    Stickelberger and Gross–Koblitz. `Γ₂` unit parts first appear at the second digit, binomials mod 4, which is the band-law layer.
+  - Checked for `s < 40` (identity) and `s < 300` (carry count).
+- `[D]` (104) *Why there is no deeper bridge.*
+  - Committee terms are products of cyclotomic units in a field where 2 is totally ramified (a single prime). Stickelberger describes how a
+    Gauss sum spreads over several primes, so it says nothing here. 2-power Gauss sums are 2-adic units.
+  - Hasse–Davenport and Γ duplication are distribution (norm) relations. In characteristic 2 they reduce to Frobenius, a relabelling.
+  - The fold law (claim 100) and the gluing (claim 99) are *addition* laws of the torus (cosine and tangent addition). Γ has no addition law,
+    and the obstruction lives exactly in those addition laws.
+  - Gross–Koblitz's leading coefficients for `p = 2` are all 1, so first-order cancellation is the same F₂ parity count. There is no general
+    depth bound for sums.
+  - `[X]` A Gauss-sum or `Γ₂` explanation of the accidents. The prize is not proved.
+
 **The resonance route: the frequency-pulling series `[P]` / `[T]` / `[D]` / `[C]`** (harness `experiments/o026qo_lift_depth.py`, claim 17).
 *Dictionary.* `P(u) = Σ_{j≤8} h_j u^j` is the response function, `u₀ = w₀ − 1` the commensurate driving frequency, `r₁` the natural frequency,
 and `excess = v(u₀ − r₁) − 16` the small divisor. Nothing below uses Liouville, the product formula or norms.
