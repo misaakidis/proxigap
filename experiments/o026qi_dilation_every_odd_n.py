@@ -31,6 +31,14 @@ Claims (each asserted below).
         two 3-cubes (N = 19, listed below):                mn = W0 = -100, |Z| = 7,  ord_t Delta = -201, ord_t Delta(2J) = -401;
         mixed merge, children at bits 3 and 4 (N = 13):    mn = W0 = -59,  |Z| = 3,  ord_t Delta = -119, ord_t Delta(2J) = -237;
         mixed merge, children at bits 4 and 5 (N = 13):    mn = -119, W0 = -117, |Z| = 3, ord_t Delta = -238, ord_t Delta(2J) = -476.
+  (9) [P] Exact square law of the fold.  With omega = u + sqrt(u) (omega^2 = u^2 + u): sqrt(y_2j) = (C_j + omega D_j)^2 and
+      y_2a + y_2b = (D_(a-b) sqrt(y_(a+b)))^2, so G_k(2J) = Phi_k(J)^2, where G_k = sum_(|S|=k) W_S prod_(j in S)(1 + u tau_j) is the Gram minor
+      of the square-root measure (G_1 = Delta, G_2 at N = 9 gives sigma_5 = V G_2^2), W_S = V(S)^2 prod_(j in S) lambda_j C_j, and
+        Phi_k(J) = sum_(|S|=k) W_S prod_(j in S)(1 + omega tau_j) prod_(j in S, l not in S)(1 + u tau_(j+l))^-1.
+      Only the boundary chords of a committee survive.  One fold turns each boundary chord cosine C_(j+l) into its full root
+      sqrt(y_(j+l)), shifts the sine parameter u to u + sqrt(u), and squares.  Hence the dilation law for G_k is equivalent to
+      ord_t Phi_k(J) = L + (L mod 2)/2, L = ord_t G_k(J).  Asserted on 8 sets with N = 5, 7, 9 and k = 1, 2; on the same sets [T] the
+      dilation law itself holds for G_k (for k = 2 it is open, note section 27.6).
 Runtime: about two minutes.  The prize is not proved.
 """
 import itertools
@@ -222,6 +230,78 @@ NAMED = {
     "mixed merge (3,4)": ([0, 1, 2, 4, 6, 8, 10, 14, 18, 34, 50, 64, 72], dict(N=13, mn=-59, W0=-59, Z=3, td=-119, td2=-237)),
     "mixed merge (4,5)": ([0, 1, 4, 8, 12, 16, 20, 28, 36, 68, 100, 128, 144], dict(N=13, mn=-119, W0=-117, Z=3, td=-238, td2=-476)),
 }
+# ---------------- (9) the exact square law of the fold.  Elements of F_2((s)), s = t^(1/2) = T^(1/4), are four Laurent series in pi:
+#                  a0 + s a1 + s^2 a2 + s^3 a3. ----------------
+TL = ser(H.TT)                                   # T as a Laurent series in pi
+TI = linv(TL)
+def qadd(x, z): return tuple(ladd(a, b) for a, b in zip(x, z))
+def qmul(x, z):
+    out = [None] * 4
+    for i in range(4):
+        if x[i] is None: continue
+        for j in range(4):
+            if z[j] is None: continue
+            p = lmul(x[i], z[j]); e = i + j
+            if e >= 4: p = lmul(p, TL); e -= 4
+            out[e] = ladd(out[e], p)
+    return tuple(out)
+def qs(a): return (a, None, None, None)
+ONE = qs((0, 1)); U = (None, None, TI, None); SQU = (None, None, None, TI); OMEGA = qadd(U, SQU)
+def tau(m): return lmul(ser(D(m)), linv(ser(C(m)))) if D(m) & H.MASK else None
+def inv_1_utau(tm):                               # (1 + u tau)^-1 = (1 + s^2 tau / T) / (1 + tau^2 / T)
+    ni = linv(ladd((0, 1), lmul(TI, lmul(tm, tm))))
+    return (ni, None, lmul(lmul(tm, TI), ni), None)
+def vand2(S):
+    v = 1
+    for a, b in itertools.combinations(S, 2): v = mul(v, y(a) ^ y(b))
+    return lmul(ser(v), ser(v))
+def lams(J):
+    out = {}
+    for j in J:
+        w = 1
+        for k in J:
+            if k != j: w = mul(w, y(j) ^ y(k))
+        out[j] = linv(ser(w))
+    return out
+def G(J, k):
+    lam = lams(J); out = (None,) * 4
+    for S in itertools.combinations(J, k):
+        w = vand2(S)
+        for j in S: w = lmul(w, lam[j])
+        term = qs(w)
+        for j in S: term = qmul(term, (ser(C(j)), None, lmul(ser(D(j)), TI) if D(j) & H.MASK else None, None))
+        out = qadd(out, term)
+    return out
+def Phi(J, k):
+    lam = lams(J); out = (None,) * 4
+    for S in itertools.combinations(J, k):
+        w = vand2(S)
+        for j in S: w = lmul(w, lmul(lam[j], ser(C(j))))
+        term = qs(w)
+        for j in S:
+            tj = tau(j)
+            if tj: term = qmul(term, qadd(ONE, qmul(OMEGA, qs(tj))))
+            for l in set(J) - set(S):
+                tl = tau(j + l)
+                if tl: term = qmul(term, inv_1_utau(tl))
+        out = qadd(out, term)
+    return out
+def qsq(x):
+    a0 = ladd(lmul(x[0], x[0]) if x[0] else None, lmul(TL, lmul(x[2], x[2])) if x[2] else None)
+    a2 = ladd(lmul(x[1], x[1]) if x[1] else None, lmul(TL, lmul(x[3], x[3])) if x[3] else None)
+    return (a0, None, a2, None)
+def ords(x): return min([2 * a[0] + i for i, a in enumerate(x) if a is not None], default=10**9)   # s-order: a_i has pi-order 2 ord_T, s^4 = T
+def part_square_law(rnd, nsets=8):
+    n = 0
+    while n < nsets:
+        N = rnd.choice([5, 7, 9]); k = {5: 1, 7: rnd.choice([1, 2]), 9: 2}[N]
+        J = sorted(rnd.sample(range(-20, 20), N))
+        if len(set(D(j) for j in J)) < N: continue
+        n += 1
+        lhs = G([2 * j for j in J], k); rhs = qsq(Phi(J, k)); d = qadd(lhs, rhs)
+        check("(9) [P] square law G_k(2J) = Phi_k(J)^2", d == (None,) * 4 or ords(d) > ords(lhs) + 1000, (J, k))
+        L = ords(G(J, k)) / 2; p = ords(Phi(J, k)) / 2     # t-orders: ords is the s-order, s = t^(1/2)
+        check("(9) [T] the dilation law, read as ord_t Phi_k = L + (L mod 2)/2", p == L + (L % 2) / 2, (J, k, L, p))
 def main():
     rnd = random.Random(20261012)
     part1(rnd); part7(rnd)
@@ -249,6 +329,7 @@ def main():
         R = sorted(rnd.sample(range(-40, 40), N)) if rnd.random() < 0.5 else sorted({rnd.randrange(-8, 8) + sum(rnd.choice([0, 1 << d]) for d in rnd.sample(range(1, 6), 4)) for _ in range(N)})
         if len(R) % 2 == 0 or len(set(D(j) for j in R)) < len(R): continue
         n += 1; analyse(R, "random"); dilation(R)
+    part_square_law(random.Random(20261013))
     for k in sorted(COUNT): print("%5d  %s" % (COUNT[k], k))
     print("all claims asserted.  The prize is not proved.")
 if __name__ == "__main__":

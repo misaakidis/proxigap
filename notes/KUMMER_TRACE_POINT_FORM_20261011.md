@@ -1908,6 +1908,40 @@ which has never been observed.
   - *Unexercised case.* Mixed adjacency inside a matched pair is covered by the proof but was never observed (0 of 1,077). Tie sets of size
     5 were not produced.
 
+**The square law of the fold `[P]`** (harness `experiments/o026qi_dilation_every_odd_n.py`, claim 9). Let
+`G_k(J) = Σ_{|S|=k} W_S·Π_{j∈S}(1 + uτ_j)` be the Gram minor of the square-root measure, with `W_S = V(S)²·Π_{j∈S} λ_jC_j`. So `G_1 = Δ`, and
+at `N = 2k + 5` we have `σ₅ = V·G_k²` (§27.5b). Put `ω = u + √u`, so that `ω² = u² + u`.
+
+> `G_k(2J) = Φ_k(J)²`,  `Φ_k(J) = Σ_{|S|=k} W_S·Π_{j∈S}(1 + ωτ_j)·Π_{j∈S, l∉S}(1 + uτ_{j+l})^{−1}`.
+
+- *Proof.* There are two identities.
+  - `√y_{2j} = y_j + uD_j² = C_j² + (u² + u)D_j² = (C_j + ωD_j)²`.
+  - `y_{2a} + y_{2b} = D_{a−b}²·y_{a+b} = (D_{a−b}·√y_{a+b})²`, since `y_m = C_m²(1 + uτ_m)²`.
+
+  So every factor of the committee sum at `2J` is a square, and characteristic 2 lets the sum of squares be the square of the sum. The
+  chords inside `S` cancel between `V(S)²` and the `λ`'s, so only the **boundary chords** `S → J∖S` remain. ∎
+- *Picture.* One fold turns each boundary chord's cosine `C_{j+l}` into its full root `√y_{j+l}`, shifts the sine parameter `u` by half a digit
+  to `u + √u`, and squares.
+- *Reading.* `ord_t G_k(2J) = 2·ord_t Φ_k(J)`. So the dilation law is the statement `ord_t Φ_k(J) = L + (L mod 2)/2`, with
+  `L = ord_t G_k(J)`.
+  - **(E)** If `L` is even, the integer part of `Φ` must lead at `L`. The half part, which carries an odd power of `√u`, sits at `L + 1/2` or
+    above automatically.
+  - **(O)** If `L` is odd, the `u`-part must cancel, and then `√u·X₁` leads at `L + 1/2`. The cancelling coefficient is
+    `Σ_S W_S(e₁(S) + β(S) + e₂(S))`, where `β(S)` is the sum of the boundary tangents. At `k = 1` it is the term `B + A₁` of Theorem 27.10.
+  - An `n`-sine leader `uⁿX_n` folds to `(u² + u)ⁿX_n²`, which already has the law's order. So no "one-sine rule" is needed.
+- *The law for `σ₅` at `N ≥ 9`.* `[T]`
+  - It held on 168 sets with `N = 9, 11, 13`.
+  - (E) held in 26 of 26 cases and (O) in 4 of 4. The 4 include both odd `σ₅` skeletons seen: `{−30,−21,−16,−6,3,10,12,17,25}` and
+    `{1,8,9,12,13,16,17,20,24,25,28}`.
+  - `Φ` satisfies the condensation identity exactly, being the Frobenius root of the identity at `2J`.
+- *A route by induction on `k`* (`[P]` given (C-a) and (C-b), both `[C]`). The law at `N = 9` follows for `J` if some pair `xy` satisfies:
+  - **(C-a)** `Δ(J)Δ(J∖xy)` strictly leads `Δ(J∖x)Δ(J∖y)`, and `Δ(J)` and `Δ(J∖xy)` are not both sine-led;
+  - **(C-b)** the eight-point facets satisfy the weak fold bound `ord_t Φ₁(K) ≥ ord_t Δ(K)`.
+
+  The proof: the first product sits at `L + (L mod 2)/2` by Theorem 27.11 on the nine- and seven-point sets. The second product sits at least
+  one order higher. `[T]` (C-a) held for some cherry in 20 of 20 sets, and (C-b) held for 60 of 60 eight-point sets. Eight-point facets fail
+  the exact law in 4 of 60 cases, so the exact (O) cancellation genuinely needs `N` odd, and only the weak half is used at even `N`.
+
 **Nine points `[P]`, under checkable conditions.**
 - Take a cherry `u₀ = {p₀, z₀}`. The near-square form writes `h = Δ(J)Δ(J∖u₀) + Δ(K)² + δ₀Δ(J)Δ(K)`, with `K = J∖z₀`.
 - Its fold is `φ(h) + (u² + u⁴)X² + R`, where `X` is the **sine area**: `h` with every cosine part replaced by its sine part.
