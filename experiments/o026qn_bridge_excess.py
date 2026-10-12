@@ -99,6 +99,13 @@ Claims.
       G = sum_S Delta_S(M) with Delta_S(M) = lambda_S V_S the minors of one 5 x N matrix.  The units are not polynomial (13) and not
       exactly decomposable (16), so no such identity is exact; the approximate one at 3n/4 is the open lead (a 5-plane whose minors
       agree with the committee terms to 3n/4 would carry u up to 3n/4 by Cauchy-Binet, given a pairing with S1's all-ones side).
+  (17) The approximate 5-plane.  [P] No 5 x N matrix (N >= 7) has all maximal minors = +-1 mod pi (a three-term Plucker relation on +-1
+      values is a unit), so neither S1 nor G is a Cauchy-Binet pairing with any matrix to any positive depth: the plane route cannot be
+      linear.  [P] Frobenius: v(G^2 - sum_S T_S^2) >= n + 2 floor, so v(G) = v(sum T_S^2)/2 whenever 2 excess < n ([T] up to excess n/2).
+      [P] given (16): the chart 5-plane M (p^_ij = (p_1i p_2j - p_1j p_2i)/p_12) matches T_S to 3n/4, and sum_S Delta_S(M)^2 = det(M M^T);
+      so for excess < 3n/8 the certificate's depth is half the self-Gram of one 5-plane, and u >= 0 becomes a 2-adic Cauchy-Schwarz
+      between the self-Gram det(M M^T) and the cosine-sine cross-Gram D5 = det(A B^T).  [T] M is not a left multiple of the cosine plane A
+      (the units vary at relative depth 4).  Open: the 2-adic Cauchy-Schwarz.
 Scratch runs (jetL; not repeated here): cubeorb.py (level 64, one class set per Galois orbit k -> a k, a = 1 mod 4, every lift: N = 11, 273
 orbits, maximum 184, two orbits above 112; N = 13, 35 orbits, maximum 176, one orbit above 112; no vanishing; the alignment law on every
 orbit and lift), cubes.py (near-cubes: at 64 every orbit with every lift for N = 7, 9; at 128 N = 7 (81 orbits, every lift), 9 (243), 15 (31),
@@ -752,4 +759,41 @@ if __name__ == "__main__":
         assert 3 * n // 4 <= worst < 10 ** 9, worst
     print(f"(15) Cauchy-Binet for D5 and det H exact; v(D5)/2 = v(S1) on {sum(cnt.values())} sets ({cnt['half']} half-byte); "
           f"(16) T_S Plucker to 3n/4 [{time.time() - t0:.0f} s]")
+
+    # ---- (17): the approximate 5-plane ----
+    # (17a) [P] no 5 x N matrix (N >= 7) has all maximal minors = +-1 mod pi: a three-term Plucker relation of G(2, N) evaluated on +-1
+    # values is a sum of three units, a unit, never 0 mod pi.  So S1 = sum_S Vand(eta_S) is no Cauchy-Binet pairing of the Vandermonde
+    # with any matrix, to any positive depth, and neither is G = -sum_S T_S: the 5-plane route cannot be linear.
+    for signs in itertools.product((1, -1), repeat=3):
+        assert (signs[0] - signs[1] + signs[2]) % 2 == 1
+    # (17b) [P] Frobenius: G^2 - sum_S T_S^2 = (G + sum T_S)(G - sum T_S) + 2 sum_(S<S') T_S T_S', so its depth is >= n + 2 floor
+    # (the remainder G + sum T_S is one turn below the floor); hence v(G) = v(sum_S T_S^2) / 2 whenever 2 excess < n.  [T] the equality
+    # holds up to excess n/2 in the samples.
+    rnd = random.Random(17)
+    for n, reps in ((32, 4), (64, 5)):
+        C = cyc(n)
+        for _ in range(reps):
+            ks = [1 + 4 * j + n * rnd.randrange(2) for j in sorted(rnd.sample(range(n // 4), 7))]
+            G = C.G(ks)
+            E = emin(n, ks)
+            floor = 4 * 7 + n + E
+            Ts = []
+            for idx in itertools.combinations(range(7), 5):
+                S = [ks[i] for i in idx]
+                t = C.G(S)
+                for k in ks:
+                    if k not in S:
+                        t = C.mul(t, C.sub(C.mono(-2 * k), C.mono(2 * k)))
+                Ts.append(t)
+            sq, sm = [0] * n, [0] * n
+            for t in Ts:
+                sq, sm = C.add(sq, C.mul(t, t)), C.add(sm, t)
+            assert C.val(C.sub(C.mul(G, G), sq)) >= n + 2 * floor and C.val(C.add(G, sm)) >= floor + n
+            assert C.val(sq) == 2 * C.val(G)
+    # (17c) [P] given (16): in the chart p_12 (G(5,7) as G(2,7) by complements) the 5-plane M with p^_ij = (p_1i p_2j - p_1j p_2i) / p_12
+    # matches T_S to relative depth >= 3n/4, and sum_S Delta_S(M)^2 = det(M M^T) (Cauchy-Binet).  So for excess < 3n/8 the certificate's
+    # depth is half the depth of the self-Gram of one 5-plane, and u >= 0 reads: det(M M^T) is no shallower than shift^2 times the
+    # cross-Gram D5 = det(A B^T) of the cosine and sine planes, a 2-adic Cauchy-Schwarz.  [T] The certificate's plane is not the cosine
+    # plane: lambda_S varies at relative depth 4 (claim 11), so M is not a left multiple of A.  Open.
+    print(f"(17) no +-1 Plucker point (no linear Cauchy-Binet); G^2 = sum T_S^2 mod one turn on 9 sets [{time.time() - t0:.0f} s]")
     print("all claims pass.  The prize is not proved.")

@@ -207,7 +207,32 @@ Claims.
         v(u0 - r1) = 128 is the same number seen through the pair polynomial.
       - [D] The polygon conditions (tie d_0 = d_1, gradient d_1 < d_j) are statements about the Taylor coefficients in the continuous
         partner variable w; the Walsh expansion sees only w = +-i (G_+ +- G_- = 2a, 2b'), so they are not Walsh statements and are not proved.
-Runtime: about 60 s (42 s at load about 1).  The prize is not proved.
+  (23) The orientation-flip lemma assembled: a trichotomy per quarter-turn pair, the quad flip, and what is left.
+      (1) Closed forms for h_j beyond h0 = F(1) = -(2 - eta_a^2)^2 G_(N-2)(rest) (section 116) were not obtained; the h_j are the Hasse
+      derivatives of F at the antipode w = 1 and I found no (N-1)- or (N-2)-point certificate formula for j >= 1.
+      [P] Trichotomy (P(u0) = sum h_j u0^j, d_j = v(u0^j h_j), v(u0) = n/2, both orientations have the same d_j):
+        (A) d0 < d_j for all j >= 1 (a one-pair value dominates): both orientations have v(G) = d0 = v(G_(N-2)(rest)) + 8, so
+            G != 0 given G_(N-2)(rest) != 0, and excess_N = excess_(N-2)(rest) + (E_min(rest) - E_min).
+        (C) d1 < d0 and d1 < d_j (j >= 2): both orientations have v(G) = d1 < d0: G != 0 and excess below the (A) value.
+        (B) d0 = d1 < d_j (j >= 2), the tie: by (20) the two orientations are not both zero, and the shallower has excess
+            <= lambda_p = excess_(N-2)(rest) + (E_min(rest) - E_min) + n/2.  The deeper orientation is not controlled.
+      [T] Survey (scratch polysurvey.py, 60 random two- and three-pair seven-point seeds at 64, one random lift each, 151 pairs): (A) 43
+      (37 with the gradient condition, 6 with d1 = d2 > d0, still (A)), (C) 60, (B) 48; every tie satisfied the gradient condition; no other
+      pattern occurred.  Harness: 10 seeds, the regime statements checked on every pair.
+      (2) Untied lifts: on the seven-point pair (5,37) the tie fails exactly on the top flag level (excess 48), where d = (72, 48, ...):
+      regime (C), both orientations at excess 48, flip difference at d1 + n/2 = 80 (the offset-16 rows of (20)).
+      (3) [T] Quad flip (two pair orientations at once, second difference): seven points, octagon pair with octagon pair at rel 136 and
+      octagon pair with (5,37) at 80 on every lift, with no G_(N-4) to compare (three points: G_3 = 0 identically, section 116);
+      eleven points: v(D2) - v(G_(N-4)(rest)) = 80 = 2(n/2 + 8) on every lift for the two octagon pairs (5,37), (21,53) (the lemma applied
+      twice), 104 = 80 + 24 for the mixed pairs, and 104 or 120 for (17,49), (25,57).  So the quad-flip analogue holds in depth for the
+      octagon (offset exactly twice the pair offset) and with a 24 to 40 defect otherwise, the 24 being the near-identity precision of (20).
+      (4) [D] The induction.  Hypothesis H(N - 2): every admissible (N - 2)-point configuration has G != 0 and excess <= B(N - 2).  Then at N,
+      for every configuration with a quarter-turn pair p: in regimes (A) and (C) G != 0 with excess <= B(N - 2) + (E_min(rest) - E_min); in
+      regime (B) at least one orientation of p is nonzero with excess <= B(N - 2) + (E_min(rest) - E_min) + n/2.  Left open: the regime
+      conditions themselves as theorems (they are read from the d_j), the deeper orientation in regime (B) (V_max lives there: every deep lift
+      of both named sets is a regime-(B) orientation of the octagon pairs), and configurations without a quarter-turn pair (the octave rule,
+      section 166).
+Runtime: about 70 s (at load about 1).  The prize is not proved.
 """
 import itertools
 import random
@@ -1019,6 +1044,80 @@ def part22(F7, F11):
           f"deepest-lift partial sums 64, 80, 88, 112 then stable [{time.time() - t:.0f} s]")
 
 
+def part23():
+    t = time.time()
+    n, N = 64, 7
+    C = Cyc(n)
+    rng = random.Random(7)
+    classes = list(range(1, n, 4))
+
+    def dlist(ks, i, j, floor):
+        tot = {e: [0] * n for e in range(-4, 5)}
+        for m in range(2 * n):
+            k2 = list(ks)
+            k2[j] = (ks[i] + n + m) % (2 * n)
+            F = C.G(k2)
+            for e in tot:
+                tot[e] = C.add(tot[e], C.mul(F, C.mono(-m * e)))
+        c = {e: [x // (2 * n) for x in tot[e]] for e in tot}
+        out = []
+        for jj in range(9):
+            x = [0] * n
+            for e in c:
+                x = C.add(x, C.scal(comb(e + 4, jj), c[e]))
+            v = C.val(x) if any(x) else None
+            out.append(None if v is None else v + jj * (n // 2) - floor)
+        return out
+    regimes = {"A": 0, "B": 0, "C": 0}
+    for _ in range(10):
+        npairs = rng.randint(2, 3)
+        base = rng.sample([c for c in classes if c < n // 2], npairs)
+        S = set(base) | {c + n // 2 for c in base}
+        rest = [c for c in classes if c not in S and (c + n // 2) % n not in S]
+        while len(S) < N:
+            c = rng.choice(rest)
+            S.add(c)
+            rest = [r for r in rest if r != c and r != (c + n // 2) % n]
+        cs = sorted(S)
+        E = emin(n, cs)
+        floor = 4 * N + n + E
+        L = rng.randrange(64)
+        ks = lifted(cs, L, n)
+        for i in range(N):
+            for j in range(N):
+                if cs[j] != cs[i] + n // 2:
+                    continue
+                d = [x if x is not None else 10 ** 6 for x in dlist(ks, i, j, floor)]
+                ks2 = list(ks)
+                ks2[j] = (ks[j] + n) % (2 * n)
+                e1, e2 = C.val(C.G(ks)) - floor, C.val(C.G(ks2)) - floor
+                restk = [ks[x] for x in range(N) if x not in (i, j)]
+                Er = emin(n, restk)
+                exr = C.val(C.G(restk)) - (4 * (N - 2) + n + Er)
+                if d[0] < min(d[1:]):
+                    regimes["A"] += 1
+                    assert e1 == e2 == d[0] == exr + (Er - E)
+                elif d[1] < d[0] and d[1] < min(d[2:]):
+                    regimes["C"] += 1
+                    assert e1 == e2 == d[1]
+                else:
+                    assert d[0] == d[1] < min(d[2:])
+                    regimes["B"] += 1
+                    assert min(e1, e2) <= exr + (Er - E) + n // 2
+    assert all(regimes.values())
+    # quad flip on the eleven-point octagon pairs
+    cs = ELEVEN
+    cl = [c % n for c in cs]
+    j1, j2 = cl.index(37), cl.index(53)
+    rest = [x for x in range(11) if cl[x] not in (5, 37, 21, 53)]
+    for L in range(0, 2 ** 11, 97):
+        L &= ~((1 << j1) | (1 << j2))
+        g = lambda LL: C.G(lifted(cs, LL, n))
+        d2 = C.add(C.sub(g(L), g(L ^ (1 << j1))), C.sub(g(L ^ (1 << j1) ^ (1 << j2)), g(L ^ (1 << j2))))
+        assert C.val(d2) - C.val(C.G([lifted(cs, L, n)[x] for x in rest])) == 80
+    print(f"(23) trichotomy on 10 seeds {regimes}; eleven-point octagon quad flip = G_(N-4) + 2(n/2 + 8) [{time.time() - t:.0f} s]")
+
+
 if __name__ == "__main__":
     t0 = time.time()
     F7, F11 = part1_2_3()
@@ -1037,4 +1136,5 @@ if __name__ == "__main__":
     part20(F7, F11)
     part21(F7, F11)
     part22(F7, F11)
+    part23()
     print(f"all claims hold [{time.time() - t0:.0f} s].  The prize is not proved.")

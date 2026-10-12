@@ -3631,6 +3631,22 @@ claims 15–16).
   whose minors match the `T_S` to `3n/4`, which with Cauchy–Binet against `S₁`'s all-ones side would control `u` below about `3n/4`. The prize is
   not proved.
 
+**The approximate 5-plane: the certificate is the square root of a self-Gram `[P]` / `[T]`** (harness `experiments/o026qn_bridge_excess.py`,
+claim 17).
+- *Picture.* To three quarters of a turn the committee terms are the Plücker coordinates of one 5-plane. A sum of all maximal minors is never a
+  determinant, because no plane has all its minors odd, so the plane cannot enter linearly. It enters quadratically: squaring is Frobenius modulo
+  one turn, so the certificate is the square root of the plane's self-Gram, while the skeleton is the square root of the cosine–sine cross-Gram
+  (claim 15). The lower squeeze is a 2-adic Cauchy–Schwarz between a self-Gram and a cross-Gram.
+- `[P]` No `5 × N` matrix (`N ≥ 7`) has all maximal minors `≡ ±1 mod π`: a three-term Plücker relation of units is a sum of three units, a unit.
+  Hence no linear Cauchy–Binet identity exists for `S₁` or `G` at any depth.
+- `[P]` `G² − Σ_S T_S² = (G + ΣT)(G − ΣT) + 2Σ_{S<S′} T_S T_{S′}` has depth `≥ n + 2·floor`, so `v(G) = ½v(Σ_S T_S²)` when `2·excess < n` (`[T]` up to
+  excess `n/2`, 30 sets at levels 32 and 64).
+- `[P]`, given claim 16: the chart plane `M` (`p̂_ij = (p₁ᵢ p₂ⱼ − p₁ⱼ p₂ᵢ)/p₁₂`, complements of 2-sets) matches the `T_S` to `3n/4`, and
+  `Σ_S Δ_S(M)² = det(M Mᵀ)`; so for excess `< 3n/8`, `v(G) = ½v(det(M Mᵀ))`.
+- `[T]` `M` is not a left multiple of the cosine plane: the units vary at relative depth 4.
+- *Open:* the 2-adic Cauchy–Schwarz `v(det(M Mᵀ)) ≥ v(D₅) + 2(4N + n − 20)`, which is `u ≥ 0` for excess `< 3n/8` (in the real world the inequality
+  runs the other way). Above `3n/8` the Frobenius step loses the cross terms, above `3n/4` the plane defect enters. The prize is not proved.
+
 **The resonance route: the frequency-pulling series `[P]` / `[T]` / `[D]` / `[C]`** (harness `experiments/o026qo_lift_depth.py`, claim 17).
 *Dictionary.* `P(u) = Σ_{j≤8} h_j u^j` is the response function, `u₀ = w₀ − 1` the commensurate driving frequency, `r₁` the natural frequency,
 and `excess = v(u₀ − r₁) − 16` the small divisor. Nothing below uses Liouville, the product formula or norms.
@@ -3749,6 +3765,24 @@ the sign of `sin(2^t α)` is the `t`-th binary digit). Depths relative to the fl
 - `[D]` The polygon conditions of the flip lemma concern Taylor coefficients in the continuous partner variable; the Walsh expansion sees only
   `w = ±i` (`G₊ ± G₋ = 2a, 2b′`), so they are not Walsh statements. The prize is not proved.
 
+**The orientation-flip lemma assembled: a trichotomy for quarter-turn pairs `[P]` / `[T]` / `[D]` / `[C]`** (harness
+`experiments/o026qo_lift_depth.py`, claim 23). `P(u₀) = Σ_j h_j u₀^j`, `d_j = v(u₀^j h_j)`, `v(u₀) = n/2`; both orientations have the same `d_j`.
+- Only `h₀ = −(2 − η_a²)²·G_{N−2}(rest)` (§116) has a closed form; the `h_j` are Hasse derivatives of `F` at the antipode `w = 1`, and no
+  `(N − 1)`- or `(N − 2)`-point formula for `j ≥ 1` was found. So the regime conditions are measured, not proved.
+- `[P]` *Trichotomy.* (A) *one-pair value dominates* (`d₀ < d_j`, `j ≥ 1`): both orientations have `v(G) = v(G_{N−2}(rest)) + 8`, so `G ≠ 0` whenever
+  `G_{N−2}(rest) ≠ 0`. (C) *gradient dominates* (`d₁ < d₀` and `d₁ < d_j`, `j ≥ 2`): both orientations have `v(G) = d₁`, so `G ≠ 0`. (B) *tie*
+  (`d₀ = d₁ < d_j`, `j ≥ 2`): by claim 20 not both orientations vanish, and the shallower has excess `≤ λ_p`; the deeper is not controlled.
+- `[T]` *Survey* (151 pairs, 60 random two- and three-pair seven-point seeds at level 64): (A) 43, (C) 60, (B) 48, nothing else; every tie also
+  satisfied the gradient condition. On `(5, 37)` at seven points the tie fails exactly on the top flag level (regime (C), excess 48).
+- `[T]` *Quad flip.* Eleven points, two octagon pairs flipped together: the second difference is `G_{N−4}(rest)` plus `80 = 2(n/2 + 8)` on every
+  lift, the lemma applied twice; mixed pairs carry a defect of 24 to 40.
+- `[D]` *Induction.* From `H(N − 2)` (every admissible `(N − 2)`-point configuration has `G ≠ 0` and excess `≤ B(N − 2)`): at `N`, every
+  configuration with a quarter-turn pair has `G ≠ 0` in regimes (A) and (C), and at least one nonzero orientation in (B), with excess
+  `≤ B(N − 2) + (E_min(rest) − E_min) (+ n/2 in (B))`. The deeper orientation in (B) is not covered, and every deep lift of both named sets is
+  such an orientation.
+- *Open:* the regime conditions as theorems; the deeper orientation in regime (B), where `V_max` lives; configurations with no quarter-turn pair
+  (the octave rule of §166); (W). The prize is not proved.
+
 **What remains, in CORE2's terms.**
 - CORE2 (framework §§166, 178) needs `G ≠ 0` and a seed birth bound `B(n)` linear in `n`. The data give `B(64) = 184` and `B(128) ≥ 344`.
 - Skeleton half: `[P]` wherever the uniform law is proved (`≤ 2n − 36`). It transfers to the true skeleton below `3n/4` `[P]`, and above `3n/4` by
@@ -3848,6 +3882,24 @@ restriction of `e₂ − c_Nσ₅²` is `(c_{N−2} + 1 − c_N)·σ₅(N − 2)
   `(Σ_{a<b} y_b ρ_ab)²` (with `σ_ab = (y_a + y_b)ρ_ab`) are not multiples of `σ₅²` (random points of `GF(2³¹)`). So (C_sign) is not a polynomial
   identity; it must use the 2-adic geometry of the class set, the Box values on the cherry tree.
 - *Open:* (C_sign); (1) at the second Witt level, `v(F) ≥ v(σ²) − n`; `σ` carry-free beyond `3n/2`. The prize is not proved.
+
+**The cherry restriction and the Witt-tie lemma `[P]` / `[T]` / `[C]`** (harness `experiments/o026qp_no_carry.py`, claims 16–18).
+- *Picture.* A cherry `{a, b}` is the 2-adic approximate diagonal of Theorem C2, `e = Box_a − Box_b` at the chord depth. Gluing it flips the sign
+  of the rest and adds the cherry block `eR` (committees holding both points) and a collision carry `2Y` (even point sets, zero mod 2 by
+  Theorem C2). In characteristic 2 the cherry can tie with the rest; (C_sign) then needs the same coincidence one Witt level up.
+- `[P]` *Cherry restriction.* With the cherry last and adjacent, exactly `σ = −σ₀ + eR + 2Y`, with `σ₀ = σ(rest)`, `eR = Σ_{B⊇{a,b}} A_B`,
+  `2Y = σ(rest + a) + σ(rest + b)`; the same for `Z` with `z = Box²`; and
+  `W = −W₀ + W_R − σ₀(σ₀ − eR) + Y_z + 2(σ₀Y − eRY − Y²)`, `W_R = (e_zR_z − (eR)²)/2` the Witt carry of the cherry block, `W₀ = W(rest)`.
+- `[T]` *Depths below the window `v(σ²) − n`* (all 208 configurations with `N ≥ 9` of the level-64 census, deepest cherry last): `W ≥ 20`,
+  `W_R − W₀ ≥ 20` (binds), tie term `≥ 50`, `Y_z ≥ 36`, `2(…) ≥ 100`; `W₀` and `W_R` alone as low as 8. On the 78 configurations where the cherry ties,
+  only the difference clears the window. The binding interface is the quarter-turn cherry block against the rest, one level below the deepest
+  cherry, matching the eighth-turn binding level of claim 9.
+- `[C]` **Witt-tie lemma.** `v(W_R − W₀) > v(σ²) − n`, with margin `n/4 + 8` beyond `3n/4`. With the restriction and the deep terms it gives
+  (C_sign) by peeling cherries up the trie.
+- *Where the recursion breaks.* At a cherry tie the characteristic-2 theory decides `σ₀ = eR` to leading order, and the induction then needs
+  `W₀ = W_R` to the tie depth, which that theory does not see; peeling also produces even-point sums outside the class. It does not close even in
+  the model of two perfect cherry trees with a lone point. What remains is a characteristic-0 twin of the relocation lemma. The prize is not
+  proved.
 
 **Status of addendum 4.**
 - *New `[P]`:*

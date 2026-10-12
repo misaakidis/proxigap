@@ -89,7 +89,26 @@ Claims added for (C_lin) (Kummer note section 27.9, continued).
           sum_{a<b} y_a y_b rho_ab^2 and its square part (sum_{a<b} y_b rho_ab)^2 (sigma_ab = (y_a + y_b) rho_ab the pair-restricted sum)
           are not multiples of sigma5^2 at random points of GF(2^31): (C_sign) is not a polynomial identity and must use the 2-adic
           geometry of the class set.
-Runtime: about 30 s.  The prize is not proved.
+ (16) [P] Cherry restriction (the 2-adic form of Theorem C2's restriction step).  Order the points with a cherry {a, b} last and
+          adjacent; e = Box_a - Box_b, sigma0 = sigma(rest), and for any point set P the even sets P + {a}, P + {b}.  Splitting the
+          committees by how they meet {a, b} (none / one / both; with a, b adjacent the one-point committees of a and b have the same sign
+          pattern) gives exactly
+              sigma = -sigma0 + eR + 2Y,   2Y = sigma(rest + a) + sigma(rest + b),   eR = sum_{B > {a,b}} A_B,
+          and the same for Z with z = Box^2 (Z = -Z0 + e_z R_z + 2Yz).  Both even-set sums are = 0 mod 2 by Theorem C2, so 2Y is the
+          cherry's collision carry; the restriction flips the sign of sigma0.  Squaring:
+              W = -W0 + W_R - sigma0 (sigma0 - eR) + Yz + 2 (sigma0 Y - eR Y - Y^2),   W_R = (e_z R_z - (eR)^2)/2,
+          W0 = W(rest) and W_R the Witt carry of the cherry block.  Checked exactly on three rows.
+ (17) [T] The terms against the window v(sigma^2) - n (scratch cherryW.py / wtie.py: all 208 configurations with N >= 9 of the level-64
+          census, the deepest cherry last): W >= 20; W_R - W0 >= 20 and binds; the tie term sigma0 (sigma0 - eR) >= 50; Yz >= 36;
+          2 (sigma0 Y - eR Y - Y^2) >= 100.  W0 and W_R alone go down to 8: on the 78 configurations where the cherry ties
+          (v(sigma) > v(sigma0), i.e. sigma0 = eR to leading order) the window moves deeper and only the difference W_R - W0 clears it.
+          This is the eighth-turn binding level of claim (9) seen from the quarter-turn cherry: the sign carry binds where the cherry
+          block meets the rest.
+ (18) [C] The Witt-tie lemma: v(W_R - W0) > v(sigma^2) - n (margin n/4 + 8 beyond 3n/4).  With (16), the inductive hypothesis for the
+          blocks and the deep terms of (17), it gives (C_sign) by peeling cherries.  The recursion breaks exactly here: at a cherry tie the
+          char-2 theory says sigma0 = eR to leading order, and (C_sign) needs the same coincidence one Witt level up (W0 = W_R to the
+          tie depth), which the odd-count theory does not see.
+Runtime: about 35 s.  The prize is not proved.
 """
 import itertools
 import random
@@ -468,6 +487,48 @@ def collision_claims(t0):
           f"F and the sign carry are not multiples of sigma5^2 [{time.time() - t0:.0f} s]")
 
 
+# ---- claims (16)-(18): cherry restriction ----
+def cherry_claims(t0):
+    C = cyc(64)
+    v = lambda x: C.val(x) if any(x) else 10 ** 6
+    for ks, wm, dm in (([1, 5, 17, 21, 25, 33, 37, 49, 53], 32, 32), ([65, 5, 73, 13, 17, 85, 25, 37, 113, 117, 57], None, None),
+                       ([1, 5, 9, 77, 17, 21, 25, 33, 37, 105, 109, 49, 57], None, None)):
+        ks = sorted(ks, key=lambda k: k % 64)
+        js = [((k % 64) - 1) // 4 for k in ks]
+        d, i, j = max((v2(abs(js[a] - js[b])), a, b) for a, b in itertools.combinations(range(len(ks)), 2))
+        full = [k for t, k in enumerate(ks) if t not in (i, j)] + [ks[i], ks[j]]
+        Bx = [box(C, k) for k in full]
+        Zx = [C.mul(b, b) for b in Bx]
+
+        def pieces(P):
+            sN, s0 = vand_sum(C, P), vand_sum(C, P[:-2])
+            sa, sb = vand_sum(C, P[:-2] + [P[-2]]), vand_sum(C, P[:-2] + [P[-1]])
+            Y = half(C.add(sa, sb))
+            eR = [0] * 64
+            for Bs in itertools.combinations(range(len(P) - 2), 3):
+                Bs = list(Bs) + [len(P) - 2, len(P) - 1]
+                a = C.mono(0)
+                for x, y in itertools.combinations(Bs, 2):
+                    a = C.mul(a, C.sub(P[x], P[y]))
+                eR = C.add(eR, a)
+            assert sN == C.add(C.add(C.scal(-1, s0), eR), C.scal(2, Y))  # sigma = -sigma0 + eR + 2Y
+            return sN, s0, Y, eR
+
+        s_, s0, Y, eR = pieces(Bx)
+        Z, Z0, Yz, ezRz = pieces(Zx)
+        W, W0 = half(C.sub(Z, C.mul(s_, s_))), half(C.sub(Z0, C.mul(s0, s0)))
+        WR = half(C.sub(ezRz, C.mul(eR, eR)))
+        tie = C.mul(s0, C.sub(s0, eR))
+        T4 = C.scal(2, C.sub(C.sub(C.mul(s0, Y), C.mul(eR, Y)), C.mul(Y, Y)))
+        assert W == C.add(C.add(C.add(C.add(C.scal(-1, W0), WR), C.scal(-1, tie)), Yz), T4)
+        top = 2 * v(s_) - 64
+        assert v(W) - top >= 20 and v(C.sub(WR, W0)) - top >= 20 and v(tie) - top >= 50 and v(Yz) - top >= 36 and v(T4) - top >= 100
+        if wm is not None:
+            assert v(W) - top == wm and v(C.sub(WR, W0)) - top == dm
+    print(f"(16)-(18) cherry restriction: sigma = -sigma0 + eR + 2Y and W = -W0 + W_R - sigma0(sigma0 - eR) + Yz + 2(...) exact; "
+          f"W_R - W0 binds [{time.time() - t0:.0f} s]")
+
+
 if __name__ == "__main__":
     t0 = time.time()
 
@@ -553,4 +614,5 @@ if __name__ == "__main__":
     print(f"(4)-(5) level 128 rows: (skeleton, margin) {mus}; three orders agree [{time.time() - t0:.0f} s]")
     witt_claims(t0)
     collision_claims(t0)
+    cherry_claims(t0)
     print("all claims pass.  The prize is not proved.")
