@@ -585,6 +585,23 @@ Claims added for (C_lin) (Kummer note section 27.9, continued).
           exact orders of the denominators, not lower bounds; the tropical convolution gives lower bounds (exact on 175 of 180), and strong
           convexity of the sigma-profile controls only the rungs g_(2k) g_(2k+1) (o026qn claim 43), not each g.  A gluing proof needs the
           tau-profile and the exactness of both convolutions.  The prize is not proved.
+ (123) [P] The Stieltjes property as a convexity of one interleaved profile.  With s_k = ord sigma_(2k+1), t_k = ord tau_(2k+1)
+          (o026qr claim 13; s_0 = t_0 = 0) and the interleaved sequence u = (s_0, t_0, s_1, t_1, ...), Delta_i = u_i - u_(i-1):
+              ord g_i = Delta_(i+2) - Delta_i      (g_(2k-1) = tau_(2k+1) sigma_(2k-1) / (sigma_(2k+1) tau_(2k-1)), g_(2k) = sigma_(2k+3) tau_(2k-1) / (sigma_(2k+1) tau_(2k+1))).
+          So o026qr claim 12 says exactly that the odd-step increments t_k - s_k and the even-step increments s_(k+1) - t_k each increase by
+          >= 1 at every step; the sigma-profile's own convexity is the sum of two consecutive conditions (the rungs of o026qn claim 43).
+          Checked against the Hankel orders (claim 116's routine) on 12 sets, N = 7, 9.
+ (124) [T] The top-split gluing of sigma (o026qr claim 15) per committee size, N = 7: the actual order is never below the tropical value
+          min_j [ord sigma_j(K0) + ord sigma_(m-j)(K1) + j (m - j) d], exceeds it by exactly 1 when it exceeds it at all, and the excess occurs
+          only with a unique minimising j; two-way ties are always exact (40 sets here: 115 exact single, 2 exact ties, 3 excess 1; scratch
+          450 committee sizes m = 3, 5, 7 on 150 sets: 415 / 18 / 17).  So the deviation is not a parity cancellation between different j: it sits inside one inner
+          sum S_j = sum_(B0, B1) V(B0) V(B1) prod_cross (delta + eps_a + eps_b).  Expanding the cross product to first order in eps/delta
+          (half sums weighted by e1) does not detect it (scratch: identical verdicts on 222 inner sums), so the exact gluing is the full
+          bilinear pairing of the halves' e_i-weighted committee sums through prod_(b in B1) F_(B0)(delta + eps_b), not a min-plus law;
+          the tau-profile glues through the same hierarchy (e_(m-1)(B) = sum_i e_i(B0) e_(m-1-i)(B1)).
+ (125) [C] Minimal hypothesis left by the gluing route: the excess law of (124) (excess in {0, 1}, 1 only at a unique minimiser) for both
+          the sigma- and the tau-profile, together with an interleaving of their minimisers, would give the increments of (123); neither is
+          proved.  The prize is not proved.
 Runtime: about 2 minutes (127 s measured).  The prize is not proved.
 """
 import collections
@@ -2890,6 +2907,86 @@ def genfun_claims(t0):
           f"({checked[7]}, {checked[9]}, {checked[11]} coefficients at N = 7, 9, 11); T = sigma5 v^2 s^2 Omega ({sum(kern.values())} monomials) "
           f"[{time.time() - t0:.0f} s]")
 
+
+# ---- claims (123)-(125): the interleaved profile and the top-split gluing ----
+def committee_profiles(ks):
+    """orders of sigma_(2k+1) = sum V(B) and tau_(2k+1) = sum V(B) e_(2k)(B) (centred points), |B| = 2k + 1"""
+    w = centred(ks)
+    N = len(ks)
+    sig, tau = {}, {}
+    for m in range(1, N + 1, 2):
+        s_ = t_ = 0
+        for B in itertools.combinations(range(N), m):
+            vb = 1
+            for a, b in itertools.combinations(B, 2):
+                vb = umul(vb, w[a] ^ w[b])
+            s_ ^= vb
+            t_ ^= umul(vb, uesym([w[i] for i in B])[m - 1])
+        sig[m], tau[m] = uord(s_), uord(t_)
+    return sig, tau
+
+
+def gluing_profile(ks):
+    """top split of the classes; per odd m: (ord sigma_m(K), tropical min_j [ord sigma_j(K0) + ord sigma_(m-j)(K1) + j (m - j) d], #argmin)"""
+    js = [(k - 1) // 4 for k in ks]
+    bit = 0
+    while len({(j >> bit) & 1 for j in js}) == 1:
+        bit += 1
+    I0 = [i for i, j in enumerate(js) if not (j >> bit) & 1]
+    I1 = [i for i, j in enumerate(js) if (j >> bit) & 1]
+    w = [ubox(k) for k in ks]
+    def V(B):
+        p = 1
+        for a, b in itertools.combinations(B, 2):
+            p = umul(p, w[a] ^ w[b])
+        return p
+    def sh(I, k):
+        s_ = 0
+        for B in itertools.combinations(I, k):
+            s_ ^= V(B)
+        return s_
+    out = []
+    for m in range(3, len(ks) + 1, 2):
+        tot = 0
+        for B in itertools.combinations(range(len(ks)), m):
+            tot ^= V(B)
+        vals = []
+        for j in range(m + 1):
+            if j <= len(I0) and m - j <= len(I1):
+                a, c = sh(I0, j), sh(I1, m - j)
+                if a and c:
+                    vals.append(uord(a) + uord(c) + j * (m - j) * (1 << bit))
+        trop = min(vals)
+        out.append((m, uord(tot), trop, vals.count(trop)))
+    return out
+
+
+def profile_claims(t0):
+    rnd = random.Random(123)
+    # (123) g_i from the interleaved profile u = (s0, t0, s1, t1, ...): ord g_i = Delta_(i+2) - Delta_i, Delta_m = u_m - u_(m-1)
+    for _ in range(12):
+        N = rnd.choice([7, 9])
+        ks = [1 + 4 * j for j in rnd.sample(range(rnd.choice([16, 32, 64])), N)]
+        sig, tau = committee_profiles(ks)
+        u = []
+        for k in range((N - 1) // 2 + 1):
+            u += [sig[2 * k + 1] if k else 0, tau[2 * k + 1] if k else 0]
+        u = [0, 0] + u[2:]                     # s0 = t0 = 0 (sigma_1 = tau_1 = 1)
+        D = [None] + [u[i] - u[i - 1] for i in range(1, len(u))]
+        g = hankel_gorders([ubox(k) for k in ks])
+        for i in range(1, len(g) + 1):
+            assert g[i - 1] == D[i + 2] - D[i], (ks, i)
+    # (124) top-split gluing of sigma: never shallower than the tropical value, excess 0 or exactly 1, excess only with a unique argmin
+    st = collections.Counter()
+    for _ in range(40):
+        ks = [1 + 4 * j for j in rnd.sample(range(rnd.choice([16, 32, 64])), 7)]
+        for m, act, trop, cnt in gluing_profile(ks):
+            assert act >= trop and act - trop <= 1 and (act == trop or cnt == 1), (ks, m)
+            st[(act - trop, cnt)] += 1
+    assert st == {(0, 1): 115, (1, 1): 3, (0, 2): 2}, st
+    print(f"(123)-(125) ord g_i = Delta_(i+2) - Delta_i on the interleaved (sigma, tau) profile; top-split gluing excess/argmin {dict(st)} "
+          f"[{time.time() - t0:.0f} s]")
+
 if __name__ == "__main__":
     t0 = time.time()
 
@@ -3001,4 +3098,5 @@ if __name__ == "__main__":
     lower_piece_claims(t0)
     hensel_claims(t0)
     genfun_claims(t0)
+    profile_claims(t0)
     print("all claims pass.  The prize is not proved.")

@@ -4344,6 +4344,20 @@ claim 27).
   committee-sum orders, and strong convexity controls only products of neighbouring `g`'s. A proof needs a matching `τ`-profile convolution and
   exactness of both. **The whole squeeze now rests on o026qr claim 12.** The prize is not proved.
 
+**The Stieltjes property as one interleaved profile; the top-split gluing excess is at most one tick `[P]` / `[T]` / `[C]`** (harness `experiments/o026qp_no_carry.py`, claims 123–125).
+- `[P]` (123) *The target as one interleaved profile.* With `s_k = ord σ_{2k+1}` and `t_k = ord τ_{2k+1}`, interleave `u = (s₀, t₀, s₁, t₁, …)` and
+  write `Δ_i = u_i − u_{i−1}`. Then **`ord g_i = Δ_{i+2} − Δ_i`**: the Stieltjes property says that both increment sequences `t_k − s_k` and
+  `s_{k+1} − t_k` increase by at least 1 at every step. σ-convexity alone is the sum of two consecutive conditions (the rungs of o026qn
+  claim 43).
+- `[T]` (124) *Top-split gluing of `σ`* (`N = 7`, 40 harness sets and 150 scratch sets).
+  - The true order is never shallower than the tropical value.
+  - When it is deeper, it is deeper by exactly 1, and only at a unique minimiser `j`; two-way ties in `j` are always exact.
+  - So the excess is not a parity cancellation between different `j`. It sits inside one inner sum, and the exact gluing is the full
+    `e_i`-weighted bilinear pairing of the halves.
+  - `τ` glues through the same hierarchy, since `e_{m−1}(B) = Σ_ie_i(B₀)e_{m−1−i}(B₁)`.
+- `[C]` (125) *Minimal remaining hypothesis.* The excess law (0 or 1, and 1 only at a unique minimiser) for both the `σ`- and the `τ`-profile,
+  plus an interleaving of the two profiles' minimisers at adjacent `j`, would give the Stieltjes property. The prize is not proved.
+
 **The resonance route: the frequency-pulling series `[P]` / `[T]` / `[D]` / `[C]`** (harness `experiments/o026qo_lift_depth.py`, claim 17).
 *Dictionary.* `P(u) = Σ_{j≤8} h_j u^j` is the response function, `u₀ = w₀ − 1` the commensurate driving frequency, `r₁` the natural frequency,
 and `excess = v(u₀ − r₁) − 16` the small divisor. Nothing below uses Liouville, the product formula or norms.
