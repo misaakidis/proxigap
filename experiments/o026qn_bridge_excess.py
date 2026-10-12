@@ -78,6 +78,15 @@ Claims.
       20), so it cannot touch c B(S1): u = 0.  On a half-byte skeleton X_odd sits at the depth of c S1 and [P] (section 66: G never leads on the even
       line) its even part cancels c A(S1) exactly; the twisted half-byte of the units is what builds u.  Named: (1,9,17,49,69,97,101),
       skeleton 44, u 68.  Open: a proof that X_odd and X_even inherit S1's cancellation (the lower squeeze u >= 0).
+  (13) The lower squeeze u >= 0, locally.  [X] The units are not Schur sums: G_5 is symmetric in its five points and nonzero on a diagonal,
+      Vand(eta) alternates, so lambda_S = (symmetric)/(alternating) has poles on the diagonals and lambda_S - c is no sum of s_mu(eta_S).
+      [T] The unit moves no faster than the Vandermonde: for a single move of one committee point, depth(lambda'/lambda -+ 1) >=
+      depth(V'/V -+ 1) (60 + 24 moves at 32, equality on about a fifth).  [P] given that, a pair of committees one move apart contributes
+      to G no shallower than c times its contribution to S1.
+  (14) [X] The squeeze is not local.  A square of four committees (two independent moves) can be 8 shallower in G than c times its
+      Vandermonde sum (2 of 60 squares at 32; named: base (25, 17, 9), moves 5 -> 45, 61 -> 21), while the full seven-point set on those
+      points has u >= 0.  So u >= 0 is a property of the whole committee sum; a proof must go through an identity for the whole sum
+      (the Cauchy-Binet determinant of framework section 87, or the Pell determinant of section 60), not through tiers, pairs or squares.
 Scratch runs (jetL; not repeated here): cubeorb.py (level 64, one class set per Galois orbit k -> a k, a = 1 mod 4, every lift: N = 11, 273
 orbits, maximum 184, two orbits above 112; N = 13, 35 orbits, maximum 176, one orbit above 112; no vanishing; the alignment law on every
 orbit and lift), cubes.py (near-cubes: at 64 every orbit with every lift for N = 7, 9; at 128 N = 7 (81 orbits, every lift), 9 (243), 15 (31),
@@ -572,4 +581,64 @@ if __name__ == "__main__":
     assert sum(1 for r in rows if r[1] % 8 == 0) >= 7 and rows[-1][1:3] == (44, 68), rows
     print(f"(11) units: lambda_S = c (1 + even byte + twisted half byte) on {len(rows)} sets; (12) twisted units >= +4 aligned, cancelling c A at 0 "
           f"half-byte [{time.time() - t0:.0f} s]")
+
+    # ---- (13)-(14): the lower squeeze, attacked locally ----
+    def vand_s(n, S):
+        C = cyc(n)
+        V = C.mono(0)
+        eta = [C.add(C.mono(k), C.mono(-k)) for k in S]
+        for i, j in itertools.combinations(range(5), 2):
+            V = C.mul(V, C.sub(eta[j], eta[i]))
+        return V
+
+    def qratio(n, a, b):
+        d = 1
+        for q in list(a) + list(b):
+            d = d * q.denominator // gcd(d, q.denominator)
+        return qsolve(n, [int(x * d) for x in b], [int(x * d) for x in a])
+
+    def dev1(n, r):
+        """depth of r - 1 or r + 1 (the sign is invisible above one turn)"""
+        return max(qval(n, [x - (s if i == 0 else 0) for i, x in enumerate(r)]) or 0 for s in (1, -1))
+
+    # (13) [X] the unit is not a polynomial: G_5 is symmetric in its five points and does not vanish on a diagonal, while Vand(eta) is
+    # alternating; lambda_S = (symmetric)/(alternating) has poles on the diagonals, so lambda_S - c is no Schur sum s_mu(eta_S).
+    n = 32
+    C = cyc(n)
+    for S in ([1, 5, 9, 13, 1], [5, 17, 21, 29, 5], [9, 13, 25, 29, 13]):
+        assert any(C.G(S))
+    assert C.G([1, 5, 9, 13, 17]) == C.G([5, 1, 9, 13, 17]) and vand_s(n, [5, 1, 9, 13, 17]) == C.scal(-1, vand_s(n, [1, 5, 9, 13, 17]))
+    # (13) [T] the unit moves no faster than the Vandermonde: for a single move p -> q of one committee point,
+    # depth(lambda'/lambda -/+ 1) >= depth(V'/V -/+ 1).  [P] given it, a pair of committees differing by one move contributes to G
+    # no shallower than c times its contribution to S1:  lambda V + lambda' V' = lambda (V + V') + (lambda' - lambda) V'.
+    rnd = random.Random(13)
+    eq = 0
+    for _ in range(24):
+        ks = [1 + 4 * j + n * rnd.randrange(2) for j in rnd.sample(range(8), 6)]
+        S, S2 = ks[:5], ks[:4] + [ks[5]]
+        V1, V2 = vand_s(n, S), vand_s(n, S2)
+        l1, l2 = qsolve(n, V1, C.G(S)), qsolve(n, V2, C.G(S2))
+        dv = dev1(n, qratio(n, [Fraction(x) for x in V2], [Fraction(x) for x in V1]))
+        dl = dev1(n, qratio(n, l2, l1))
+        assert dl >= dv, (S, S2, dl, dv)
+        eq += dl == dv
+        pairG, pairV = C.add(C.G(S), C.G(S2)), C.add(V1, V2)
+        assert C.val(pairG) >= qval(n, l1) + C.val(pairV)
+    # (14) [X] the squeeze is not local: a square of four committees (two independent moves) can be shallower in G than c times
+    # its Vandermonde sum.  Named square at 32: base (25, 17, 9), moves 5 -> 45 and 61 -> 21: deficit 8.  The full seven-point
+    # configuration on these points still has u >= 0, so a proof must use the whole committee sum (e.g. the Cauchy-Binet determinant
+    # of section 87 or the Pell determinant of section 60), not tiers, pairs or squares.
+    base = [25, 17, 9]
+    Ss = [base + [5, 61], base + [45, 61], base + [5, 21], base + [45, 21]]
+    GS, VS = [0] * n, [0] * n
+    for S in Ss:
+        GS, VS = C.add(GS, C.G(S)), C.add(VS, vand_s(n, S))
+    c0 = qval(n, qsolve(n, vand_s(n, Ss[0]), C.G(Ss[0])))
+    assert C.val(GS) - c0 - C.val(VS) == -8
+    ks7 = [25, 17, 9, 5, 45, 61, 21]
+    E = emin(n, ks7)
+    u7 = C.val(C.G(ks7)) - (4 * 7 + n + E) - (C.val(S1(n, ks7)) - 20 - E)
+    assert u7 >= 0
+    print(f"(13) unit moves no faster than Vandermonde moves (24 single moves, {eq} equal); (14) [X] a square fails by 8, the full set has u = {u7} "
+          f"[{time.time() - t0:.0f} s]")
     print("all claims pass.  The prize is not proved.")

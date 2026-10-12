@@ -3596,6 +3596,21 @@ and `κ` is complex conjugation.
   since the skeleton reaches 72 while the unit deviations are only 4–8 deep. After the first flag step `u` is no longer read from `S₁`, so the
   later steps, and (U_lin), live in the twisted sum `Σ o_S·Vand_S`.
 
+**The lower squeeze, attacked locally `[X]` / `[T]` / `[P]`** (harness `experiments/o026qn_bridge_excess.py`, claims 13–14).
+- *Picture.* A committee's unit is the symmetric five-point certificate divided by the alternating Vandermonde: a rational function with poles
+  on the diagonals (the cherries' `0/0` gluing), not a polynomial in the points. To first order it follows the configuration: one move changes
+  the unit no faster than the Vandermonde, so two committees one move apart cancel in `G` at least as much as in `S₁`. At second order this
+  breaks: a square of two independent moves can lose a byte. The squeeze `u ≥ 0` survives only for the whole committee sum.
+- `[X]` *The units are not Schur sums* (claim 13). `G₅` is symmetric and nonzero on the diagonals (depths 132–156 at level 32), while `Vand(η)`
+  alternates, so `λ_S − c` is not `Σ a_μ s_μ(η_S)`, and the shifted-bialternant route does not start.
+- `[T]` *One move.* `depth(λ′/λ ∓ 1) ≥ depth(V′/V ∓ 1)` on 84 single moves at level 32 (equality in about a fifth).
+- `[P]`, given that: a pair of committees one move apart contributes to `G` no more shallowly than `c` times its contribution to `S₁`, because
+  `λV + λ′V′ = λ(V + V′) + (λ′ − λ)V′`.
+- `[X]` *The squeeze is not local* (claim 14). A square of four committees can be 8 shallower in `G` than `c` times its Vandermonde sum (2 of 60 at
+  level 32; named: base `(25, 17, 9)`, moves `5 → 45`, `61 → 21`), while the full seven-point set on those points has `u = 0`.
+- *Open.* A proof of `u ≥ 0` must go through an identity for the whole sum: the Cauchy–Binet determinant `D₅ = Σ Vand(η_S)·Vand(ξ_S)` of framework
+  §87, whose relation `v(G) ≥ n + 4(N − 5) + ½v(D₅)` is exactly the squeeze (`[T]` there), or the Pell determinant of §60. The prize is not proved.
+
 **The resonance route: the frequency-pulling series `[P]` / `[T]` / `[D]` / `[C]`** (harness `experiments/o026qo_lift_depth.py`, claim 17).
 *Dictionary.* `P(u) = Σ_{j≤8} h_j u^j` is the response function, `u₀ = w₀ − 1` the commensurate driving frequency, `r₁` the natural frequency,
 and `excess = v(u₀ − r₁) − 16` the small divisor. Nothing below uses Liouville, the product formula or norms.
