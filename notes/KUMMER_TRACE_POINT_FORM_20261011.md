@@ -4740,6 +4740,108 @@ about 40 s).
 - `[C]` (claim 78) The band law (claim 73) is an order statement for the second digit, not a parity statement; link (C) needs it (or (F′) in `u`-form) and
   `T′`'s deficit below `n`. The prize is not proved.
 
+### 27.10 Theorem index for §§27.8–27.9 (at `8d33892d`) `[P]` / `[C]` / `[X]`
+
+Harnesses: **qn** = `experiments/o026qn_bridge_excess.py`, **qo** = `experiments/o026qo_lift_depth.py`, **qp** = `experiments/o026qp_no_carry.py`;
+"§27.9.k" is statement `k` of §27.9's opening list (harness qp). Notation: `G = i·B_J(ζ_{2n})`, `B_J(1 + T) = Σ c_j T^j`, `N(j) = n·v₂c_j + j`,
+`λ = min{ j : v₂c_j = 1 }`, `u = x + 1/x = T²/(1 + T)`, `y_k = Box_k`, `σ₅ = Σ_B Π_{a<b∈B}(y_a + y_b)` over `F₂`. A later statement wins.
+
+#### 1. The certificate polynomial `B_J`
+
+- `[P]` *One polynomial* (qo 24). `G = i·B_J(ζ_{2n})` with `B_J ∈ Z[x^{±1}]` fixed by the integer lifts; `v(G) = min_j N(j)` at a unique minimiser.
+- `[P]` *Content 2, char-2 model* (qo 25). `P_j = q_j + 2R_j`, so `B_J ≡ 0 mod 2` and `B_J/2 ≡ q₁q₂ + q₂R₁ + q₁R₂ mod 2`.
+- `[P]` *Wronskian* (qo 27). `B_J/2 ≡ Σ_j x^{−k_j}∂_{η_j}(K_{N−1}F_N) mod 2`; `B_J/2 ≢ 0 mod 2` for `N = 5, 7, 9, 11` (computer-assisted per `N`).
+- `[P]` *Top law, every odd `N ≥ 5`* (qo 28), given the §60 degree structure of the Pell forms (`[T]` 15 sets, qo 27). `B_J/2 = e_N²·D(Q)`,
+  `Q = e₁e₃ε² + (e₃ + e₁e₂)ε + e₂`; the deletion pairing removes the naive tops and tail-sum dominance leaves one heaviest monomial, so
+  `B_J/2 mod 2` has top power `x^D`, `D = 2Σk + 2k_N + k_{N−1} − 2k₁ − k₂`, coefficient 1; hence `λ(J) ≤ 2D(J)`. (Integer coefficient
+  `2(−1)^{(N−5)/2}`: `[T]`, qo 25.)
+- `[P]` *Freeze* (qo 24, 28). If `B_J/2 ≢ 0 mod 2`, then `G ≠ 0` at every `n > n*(J) = max_{s≥2}(λ − j_s)/(s − 1)` with frozen excess
+  `λ − 4N − E_min` (`μ = 1`); with the top law `n* ≤ λ ≤ 2D`, so accidents of `J` lie in the window `[n₀, λ(J)]`.
+- `[P]` *Cluster criterion* (qo 26; polygon form qp 27). A segment of slope `−s`, length `L` is a degree-`L` factor with all roots at valuation `s`,
+  `L` a multiple of the denominator; an accident at level `n` needs a segment of slope `−1/n` (a kink). On the fold tree (qo 42): the cluster is one
+  Galois orbit, totally ramified of degree `n`; Hasse recentring reads distances; closeness `= Σ_cluster(distance − 1)`; `B_J(1/x) = −B_J(x)`,
+  so `B_J/2 mod 2 ∈ F₂[u]` and `λ = 2·ord_u` is even.
+- `[P]` *(O) off kinks* (qo 33). `φ(m) = min_j(m(v₂c_j − 1) + j)` is nondecreasing (content 2); at a collision-free fold whose two levels are not kinks
+  the excess does not rise and nonvanishing passes up a level.
+- `[P]` *Half-turn lemma* (qo 34; for any `f ∈ Z[X^{±1}]` at turn `m`, qp 55). `τⁿ = −2w`, `v(w − 1) = n/2`; the kink pair cancels by exactly `n/2`;
+  if `o*` (least offset `≤ n/2` of odd count) exists then `G ≠ 0`, `v(G) = N_tie + o*`. Exact zeros: `v(ζ_{2n}^m + 1) = m` ticks, `m < n` (qo 36).
+- `[P]` *Antipodal-pair law, lower bound* (qo 37). On the antipodal locus `G_N = ±Π_pairs(2 − η_a²)²·G_s(singles)`, so `(xᵐ + 1)^{e_m} | B_J` with
+  `e_m ≥ (5 − s)/2` for `s ∈ {1, 3}`. `F₂` handle: `ord_{x=1}(Q/2 mod 2) = λ − Σ m·e_m`. (Exact law `e_m = 2, 1, 0, 0`: `[T]`.)
+- `[P]` *Derivative lemma, `s = 3`* (qo 39). `i·x·B_J′(ζ_{2m}) = Σ_a Δ_a·Π_{b≠a}(−f_b²)·D_a`; least term attained an odd number of times `⇒ e_m = 1`.
+- `[P]` given the five-point derivative lemma `v(D_a) = m + 20 + E_ss + 2E_as` (`[T]`, qo 40): least `E_as` attained an odd number of times `⇒ e_m = 1`.
+- `[P]` *Regularity* (qo 31–32). The accident predicate is regular for each `N`; accident levels are ultimately periodic. (Automaton astronomical.)
+
+#### 2. Link (C)
+
+- `[P]` *Theorem A* (§27.9.1; polygon form qp 27). If `N(j) > m₂` for all `j < m₂`, then `v(f(ζ_{2n})) = m₂`.
+- `[P]` *Proposition B, Corollary T* (§27.9.2–4). One committee: `c_{ℓ_B}` odd, `N(j) ≥ ℓ_B + (ℓ_B − j)(n/2^{v_B−1} − 1)`;
+  `min_{j<m₂} N(j) ≥ floor + 3n/4`, so `v(S₁) = m₂` below `3n/4` (re-derives (T)); beyond, (C) reduces to congruences on `c_j(S₁)`.
+- `[P]` *Witt split* (qp 7–8). `S₁ = T^{10}(σ² + 2W)`, `W = W_sign − e₂(A)`; (C) holds once `σ²` is carry-free and `v(W) > v(σ²) − n`.
+- `[P]` *Theorem C2* (qp 12). In any commutative `F₂`-algebra `σ₅ = 0` for even `N`, and `e₂ = c_N·σ₅²`, `c_N = ((N − 5)/2) mod 2`, for odd `N ≥ 5`;
+  in characteristic 0 `e₂(A) = c_Nσ² + 2F`.
+- `[P]` *Cherry restriction, δ-ring* (qp 16, 19–22). `σ = −σ₀ + eR + 2Y`; `W = δ(σ)`; away from ties (C_sign) at `N` reduces to `N − 2` plus `[C]` `v(e²δ(R)) > v(σ²) − n`.
+- `[P]` *The twist chain* (qp 23–24, 34–36). Point and chord twists; (C) `⟺ v(φ(σ)) = 2v(σ)`, which follows from (F) and (Tw); (Tw) is one polynomial
+  `T′ = (σ(Box(x)²) − σ(Box(x²)))/2`; mod 2 a square and a derivation.
+- `[P]` *Box-chord Proposition B* (qp 28). `Box_a − Box_b = X^{−h_a}·((X^{Δk/2} − 1)/(X − 1))·(X^{(k_a+k_b)/2} + 1)`; hence **(F′) below `3n/4`**, and (F) in
+  the same window as (T). At turn `n/2` the Newton condition reads `v₂c_j > 2(m₂ − j)/n` (qp 59).
+- `[P]` *Pair recursion* (qp 43–44, 48, 53). `σ₅(N) = σ₅(N − {a, b}) + C_ab`, `τ′(N) = τ′(N − {a, b}) + C^τ_ab` (even sets vanish by C2); induction on
+  tie-free pairs with the block inequality; rest-dominant reduction.
+- `[P]` **(Tw-formal)** (qo 41). The twist is the Euler derivative `x·dσ₅/dx`; `σ₅ ∈ F₂[u]` and `f = A² + uB²` give `ord f′ ≥ ord f`, with equality
+  iff `ord_u f` is odd. Settles the `[C]` (Tw-formal) items of qp 26, 38, 42, 46, 50, 54, 58, 66.
+- `[P]` *Residue field, palindromic coordinate* (qp 63–64, 68). `η = 1 + y + ε`, `ε∂/∂y = (1/ε + ε)∂/∂ε`; `P(X) = R(u)`, `R ∈ Z[u]`.
+- `[P]` *The `u = −4` factor* (qp 71). `Box_k(−1) = 1` for `k ≡ 1 mod 4`, so `Box_a − Box_b = (u + 4)F_ab(u)` and `P = (u + 4)^{10}P₁(u)`.
+- `[P]` *Pair identities* (qp 75–76). `x(y_p′ ± y_r′)/(y_p ± y_r) = ½[m(…) + d(…) − (x + 1)/(x − 1)]`, `m = (p + r)/2`, `d = (p − r)/2`; and
+  `x·dA_B/dx = A_B(½Σ_{a<b}[…] − 5(x + 1)/(x − 1))` in characteristic 0; over `F₂` the sum-tree weight of qo 41.
+
+#### 3. The squeeze
+
+- `[P]` *Units* (qn 11a–c). `G`, `T_S`, `Vand(η_S)` lie in `L⁺`; given the five-point lemma, `v(λ_S) = 4N + n − 20 ≡ 0 mod 8`;
+  `G = −(c·S₁ + X_even + X_odd) + rem`. Also (qn 15–18): `D₅` Cauchy–Binet, `v(G) = ½v(ΣT_S²)` for `2·excess < n`, `v(D₅) = 2v(S₁)`.
+- `[P]` *Newton squeeze* (qn 22). For `n > j_B`: `u(n) = d(J) = j_B − j_S − (4N − 20)`.
+- `[P]` *Translation kills `Q`; char-2 form* (qn 23–24). `D₀Q = 0`; `Vand(η_S) = Vand(y_S)·Π(1 + y_ay_b)/(y_ay_b)`; `d ≥ 0` iff the `w`-weighted
+  committee sum cancels as far as the `s`-weighted one. Lucas weight: `j_S = w(A_S)` (qn 26).
+- `[P]` given an odd least tier: `d(J) = 0` exactly (qn 27).
+- `[P]` *Frobenius forms* (qn 29a, 29c). `Y_k² = x·η_k`, `Vand(η_S) = x^{−10}Vand(Y_S)²`; reflected chords under a double move.
+- `[P]` *`R5 = p^{20} + (weight ≥ 28)`* (qn 30a–c). `R5` closed form (392 terms, `R5(u, …, u) = (1 + u)^{20}`); so `ord R5 = 20` on every five-point set
+  `≡ 1 mod 4`: the characteristic-2 five-point lemma. Taylor weights: first order `≥ 24`, order `m`: `≥ 20 − 4(m − 2)`.
+- `[P]` *Pair law* (qn 30d–e, 31). `δ_r ≥ 2^{L+1}` for every double move; halving lemma `ord(R − 1) ≠ 2^{λ+1} − 1` for `λ ≥ 1`; given `δ_a ≠ δ_s`,
+  `d_pair ≥ 0`, `≥ 4` when the reflected chords resolve.
+- `[P]` *The pair law's hypotheses* (qn 32a–b). Cherry-swap energy: deciding swaps have `λ ≥ 1`, so `d_pair ≥ 0` on every cherry-swap-decided pair with
+  no `[T]` input; single-point moves with an odd top count: `δ_a = 2^L − 2^{μ*+2}`, the Vandermonde resolves, `d_pair = 0`.
+- `[P]` *`μ = (0, 0, 1, 1)` single moves with `A₁ = λ`* (qn 33a). `δ_a = 4(2^λ + 2^{A₂} − 4)`, `4(2^{λ+1} − 2)`, `4(2^{λ+1} − 4)` for `A₂ <, =, > λ`;
+  `δ_s − δ_a = 12, ≥ 6, 12`; so `d_pair = 0`.
+- `[P]` *Alignment parity bit* (qo 43). `ord_T S = 20 + 4·ord_u σ₅`; `d ≥ 0 ⟺ ord_u D(Q) ≥ 2·ord_u σ₅`; `E_min ≡ 0 mod 8`, so skeleton `≡ 4 mod 8`
+  `⟺ ord_u σ₅` odd `⟺` (Tw-formal) is sharp.
+- `[P]` **`D(Q) = R²`** (qo 44). `η_k = u·y_k²` and Frobenius give `R = (x + 1)·Σ_j x^{−(k_j+1)/2}(∂_jQ)(y)`; `[T]` `R = (x + 1)²·Q(y)′`.
+- `[P]` *Reflected chords factored* (qo 46). `a_B = c^{10}V_ξ(B)·Π(1 + s^{−(k_a+k_b)})`, each committee keeping its order.
+
+**Also `[P]` in §27.8 (lift side).** Channel lemma, `u ≡ skeleton mod 8`, at most `N − 1` steps given the flag law (qn 8–10); window lemma, lift
+twist (qo, lift-flag block); orientation dichotomy, symmetries `σG = −G`, `τG = κG = G` (qo 14–16); pulling series, unitarity (qo 17); gap identity, Catalan
+Kummer (qo 19); orientation-flip lemma, half nonvanishing by induction (qo 20–21); trichotomy (qo 23); Smith form, zone folding (qo 29);
+`G ∈ μ·L` (qo 30); the `F₂` filter across a lift (qo 33).
+
+#### Open
+
+- `[C]` *Doubly cancelling kinks* (qo 34, 36, 38): why the offset-`n/2` group cannot be odd while every smaller offset is even.
+- `[C]` *(F′) band law* (qp 62, 70, 73–74, 78): `v₂(r_{i₀−t}) ≥ 2` for `t ≥ 3n/16` (second digit of `P` below its leading `u`-index).
+- `[C]` *`T′` deficit below `n`* (qp 57–58).
+- `[C]` *The squeeze as (Γ) for `Q`* (qo 44–46): `ord_T Q(y)′ ≥ ord_T σ₅ − 2`; 32 of the 36 extra on misaligned sets unexplained.
+- `[C]` *The group bound after the pair* (qn 32c, 33b): every tie group of the tournament (families and split-cherry cubes, up to four components) and
+  every split-cherry cube keeps its `w`-sum at or above the least level's final `s`-order (`[T]` on 87 sets; `d − d_pair = −16` at `N = 9` is one such group).
+- `[C]` *`μ = (0, 0, 1, 1)` single moves with `A₁ ≠ λ`* (qn 33): all 17 deciding moves at `N = 9` have `A₁ = λ`; without it `δ_a ≥ δ_s` occurs.
+- `[C]` / `[D]` *Antipodal law "only if"* (qo 37–40): at `s ≥ 5` it is CORE2 for `s` points; tied `s = 3` and the `s = 1` second derivative open.
+- `[C]` *Birth levels* (qo 24, 28; §27.8 "What remains"): freeze by the second level `n* < 2n₀`; a seed birth bound `B(n)` linear in `n`.
+- `[C]` *(U_lin)* (§27.8 "What remains"): on half-byte seeds, `u ≤ c·n`.
+
+**`[X]` routes closed:** `2n − 16` for all `N` and `u ≤ n + 4` (fail at `N ≥ 11`, qn 6); Gauss-sum/Arf form (third differences nonzero, qn 10);
+`u` as a carry of `σ₅` (qn 5); Plücker and block-spin for `u` (weighted terms break it; flag collapses, qo lift-flag block); Gram/Hankel/Padé (square-ratio law fails, qn 15–20); APWW
+2-decimation (no recursion, qn 21); Smith/zone folding/Fox (reduce to `v(G)`, qo 29); square class (invariants free, qo 30); cherry-tree automaton
+(same tree, different values, qo 32); dividing out exact zeros (still doubly cancelling, qo 36); Witt-tie lemma as reduction (circular at a tie,
+qp 20); derivative parity for the second digit (qp 77); the (Tw-formal) template for `D(Q)` (every `F₂[[u²]]` element is a derivative, qo 43);
+`R` as the geometric sum with `w_B = 1` (32 deeper, qo 46).
+
+The prize is not proved.
+
 **Status of addendum 4.**
 - *New `[P]`:*
   - The fold in closed form: a point is its parent squared plus `T` times a sine squared. The chord law `y_a + y_b = D_{a−b}·y(parent(a+b))`.
