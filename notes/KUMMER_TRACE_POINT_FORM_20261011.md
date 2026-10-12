@@ -4889,6 +4889,42 @@ about 40 s).
 - `[C]` (82) *Remaining for the band law:* the cross-committee mod-4 cancellation for shallow-cross swaps (`λ ≤ 1`) and the 8 window positions of
   claim 67, both needing several pairs at once; link (C) needs this and `T′`'s Newton deficit below `n`. The prize is not proved.
 
+**Interference across folds has a no-tie tree formula; depth at `ζ_n` is decided by a few leaves `[P]` / `[T]` / `[D]` / `[X]`** (harness `experiments/o026qp_no_carry.py`, claims 83–92).
+- *Picture.* The interference between adjacent folds, `E_m = (p_m² − p_{2m})/2`, reduces over `F₂` to one symbol, `e₂(Box)`. A Dickson
+  identity splits that symbol into a sum class and a difference class that can never tie, so its order is a plain minimum over the levels of
+  the 2-adic tree, written in binomials mod 2. The interference is rigid exactly when `C(N, 2)` is odd. Otherwise it follows the coset tree
+  deterministically.
+- `[P]` (83) `E_m = T^{2m}e₂(Box^{m′})^{2^s} mod 2`, where `2m = 2^s m′` with `m′` odd. This is checked coefficientwise for `m = 1..6` on 32 sets.
+- `[P]` (84)–(85) *Dickson identity and no-tie rule.* With `t² = x`, `w = t + 1/t`, `Box_k = D_k(w)/w` and `k_a = 1 + 4j_a`:
+  - `w²e₂(Box) = A² + Δ⁴`, where `A = Σ_{a<b}D_{1+2(j_a+j_b)}` is the sum class and `Δ = Σ_{a<b}D_{|j_a−j_b|}` is the difference class.
+    This is the characteristic-2 shadow of claim 75's split.
+  - `A` has only odd `w`-powers, so `ord_w e₂(Box) = min(2 ord A, 4 ord Δ) − 2`, with no tie possible.
+- `[P]` (86) *Rigidity, elementary.* The constant term of `A/w` is `C(N, 2) mod 2`. So `ord E_m = 4m` for every `m` iff `C(N, 2)` is odd, which
+  for odd `N` means `N ≡ 3 mod 4`, the `c_N = 1` case of Theorem C2. This proves o026qr claim 10.
+- `[P]` (87)–(88) *Closed tree formula.*
+  - `Box_{2s+1} ≡ Σ_c C(s+c, 2c)u^c mod 2`.
+  - Hence `ord_w e₂(Box) = min(4c_A, 4 min_e 2^e(2c_e + 1) − 2)`, with `c_A` and `c_e` the least `c` making the counts of `C(·, 2c)`-odd pair sums
+    (respectively pair differences at 2-adic level `e`) odd.
+  - The levels never cancel. Equivalently, `Δ(J) = X(J₀, J₁) + (Δ(J₀′) + Δ(J₁′))²` on the coset tree.
+  - Checked on 200 sets, `N = 3..13`.
+- `[T]` (89) `ord_π(E_m mod 2) = 4m + 2^{1+v₂(m)}·ord_w e₂(Box)` for `m = 1..6` on 32 sets. This is `[P]` when `m` is a power of 2. For odd
+  `m′ > 1`, the step `ord e₂(Box^{m′}) = ord e₂(Box)` is still `[T]`.
+- `[P]` (90) *Tournament structure.* `v(f(ζ_R)) = (R/2)·ℓ_min + τ(Z)`, where `Z` is the set of leaves attaining `ℓ_min` and `τ(Z)` is the
+  order at `X = 1` of `Σ_{r∈Z}X^r` over `F₂`. A subtree of depth `d` with least leaf `ℓ` has value in `[2^dℓ, 2^dℓ + 2^d)`. So the turn digit
+  `ℓ_min` carries the 2-adic information, and the tie word `τ` is characteristic-2 data.
+- `[T]` (91) *Hybrid census* at the deciding leaves of `P = σ(Box)` at `ζ_n` (17 rows):
+  - There are 1 to 8 deciding leaves out of `n/2`.
+  - They carry `(ℓ, Δ) = (1, 0)` at 64 and `(0, 0)` at 128, except the three deep rows, which carry `(ℓ_min, 1)` with values 72, 66 and 66.
+  - Cross-committee cancellation occurs on 436 of the 751 finite leaves.
+- `[D]` (92) *Reading.*
+  - Claim 80's cancellation is not localised at the tie nodes, since leaf cancellation is everywhere. What localises is relevance:
+    `v(P(ζ_n))` depends only on the deciding leaves and `ℓ_min`.
+  - At the deciding leaves the cancellation is absent, or exactly one digit when it lifts `ℓ_min` by `n/2`.
+  - A single cherry swap clears 67–86% of the sub-floor committees, never all of them.
+  - This does not prove the band law (a whole-`u`-expansion statement).
+- `[X]` A remark that `σ₅ = P₃P₇ + P₅²` fails in Box variables is retracted: it used uncentred power sums. With centring the identity holds on
+  every trial, so o026qr claim 3 stands. The prize is not proved.
+
 ### 27.10 Theorem index for §§27.8–27.9 (at `8d33892d`) `[P]` / `[C]` / `[X]`
 
 Harnesses: **qn** = `experiments/o026qn_bridge_excess.py`, **qo** = `experiments/o026qo_lift_depth.py`, **qp** = `experiments/o026qp_no_carry.py`;

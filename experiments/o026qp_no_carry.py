@@ -360,7 +360,56 @@ Claims added for (C_lin) (Kummer note section 27.9, continued).
           So only deep-cross swaps push the carries out; the window law is not a per-pair band statement.
  (82) [C] Remaining for the band law: the cross-committee mod-4 cancellation for shallow-cross swaps (lambda <= 1) and the 8 positions of
           claim 67, which need several pairs at once.  Link (C) needs this and T''s Newton deficit below n.
-Runtime: about 80 s.  The prize is not proved.
+ (83) [P] The interference symbols reduce to characteristic 2.  With eta_k = 2 + T Box_k^2 and E_m = (p_m^2 - p_2m)/2 = e2(eta^m) (exact),
+          E_m = T^(2m) e2(Box^(2m)) = T^(2m) e2(Box^m')^(2^s) mod 2,  2m = 2^s m', m' odd,
+          since e2(y^2) = e2(y)^2 over F2.  Checked coefficientwise in F2[[pi]] (x = 1 + pi, to pi^199) for m = 1..6 on 32 seeded sets.
+ (84) [P] Dickson identity.  Put t^2 = x and w = t + 1/t (w^2 = u = T mod 2).  Then Box_k = D_k(w)/w, with D the Dickson polynomials over F2
+          (D_0 = 0, D_1 = w, D_(n+1) = w D_n + D_(n-1); D_a D_b = D_(a+b) + D_(a-b), D_2a = D_a^2).  For k_a = 1 + 4 j_a:
+              w^2 e2(Box) = A^2 + Delta^4,  A = sum_(a<b) D_(1 + 2(j_a + j_b)) (sum class),  Delta = sum_(a<b) D_|j_a - j_b| (difference class),
+          the characteristic-2 shadow of the sum/difference split of claim 75.  Also w A = A'^2 with A' = sum_(a<b) (D_(j_a+j_b+1) + D_(j_a+j_b)).
+          This is Frobenius only (A'(w) = sqrt(w) A(sqrt(w))) and adds no information; the closed form is (87).
+ (85) [P] No-tie rule.  A has only odd w-powers, so 2 ord A = 2 mod 4 never equals 4 ord Delta:
+              ord_w e2(Box) = min(2 ord A, 4 ord Delta) - 2 = min(4 ord A' - 4, 4 ord Delta - 2).
+ (86) [P] Rigidity, elementary.  The constant term of A/w (and of e2(Box^m') for m' odd) is C(N, 2) mod 2.  So ord(E_m mod 2) >= 4m, with
+          equality for every m exactly when C(N, 2) is odd (o026qr claim 10).  For odd N that is N = 3 mod 4, the c_N = 1 case of Theorem C2 [D].
+ (87) [P] Closed tree formula.  Box_(2s+1) = sum_c C(s + c, 2c) u^c mod 2 (induction on Box_(2s+3) = u Box_(2s+1) + Box_(2s-1)).  Hence
+          ord_w A = 2 c_A + 1, with c_A the least c such that #{a<b : C(j_a + j_b + c, 2c) odd} is odd.  Split Delta = sum_e X_e^(2^e) over the
+          levels e = v2(j_a - j_b).  X_e has odd w-powers only, so X_e^(2^e) occupies w-powers = 2^e mod 2^(e+1) and the levels never cancel:
+          ord_w Delta = min_e 2^e (2 c_e + 1), with c_e the least c such that #{a<b at level e : C((o_ab - 1)/2 + c, 2c) odd} is odd, o_ab the
+          odd part of |j_a - j_b|.  Therefore
+              ord_w e2(Box) = min(4 c_A, 4 min_e 2^e (2 c_e + 1) - 2),
+          a no-tie formula in binomials mod 2 of the pair sums and the pair differences of the classes.  It agrees with the Dickson computation
+          on 200 seeded sets, N = 3..13 (even N included).
+ (88) [P] Coset recursion for Delta.  Delta(J) = X(J0, J1) + (Delta(J0') + Delta(J1'))^2, with J0' = {j/2 : j even}, J1' = {(j-1)/2 : j odd}
+          and X the sum over cross pairs (odd differences: odd w-powers, leading coefficient N0 N1 mod 2), by D_2d = D_d^2.  This is (87) read on
+          the 2-adic tree.  Checked on the same sets.
+ (89) [T] Order formula: ord_pi(E_m mod 2) = 4m + 2^(1 + v2(m)) ord_w e2(Box) for m = 1..6 on the 32 sets of (83).  For m a power of 2 this is
+          [P] by (83).  For odd m' > 1, the step ord e2(Box^m') = ord e2(Box) is only [T].  Orders seen for m = 1: N = 5: {12, 20};
+          N = 7: {4}; N = 9: {12, 16, 28, 32}; N = 13: {12, 16, 20}.
+ (90) [P] Tournament structure.  For the tropical FRI tournament (o026qr claim 11) on the R/2 leaves l_r:
+              v(f(zeta_R)) = (R/2) l_min + tau(Z),  l_min = min_r l_r,  Z = {r : l_r = l_min},
+          with tau(Z) the order at X = 1 of sum_(r in Z) X^r over F2 (0 <= tau < R/2).  Proof: by induction, a subtree of depth d with least leaf
+          l has value in [2^d l, 2^d l + 2^d).  So the deciding leaves carry l_min, and the remainder is the tournament of the indicator of Z,
+          i.e. its characteristic-2 order.  The turn digit l_min carries the 2-adic (mod 4 and beyond) information; the tie word tau is
+          characteristic-2 data of the leading digit.  Checked on P = sigma(Box) at zeta_n on 17 rows.  The tournament value is half the exact
+          x-tick valuation on the 3 named rows.
+ (91) [T] Hybrid census at the deciding leaves (P = sum_B P_B with all committees in one frame, the sum checked).  Rows: (1,5,17,21,25,33,
+          37,49,53) and (1,5,9,77,17,21,25,33,37,105,109,49,57) at 64, (153,37,61,81,229,233,125) at 128, and 14 seeded rows.
+          Delta_r = l_r(P) - min_B l_r(P_B) (cross-committee cancellation).
+              rows                     V (level-n ticks)  deciding leaves  (l, Delta) there  committees below / cleared by one cherry swap
+              9-point row, 64              72                  2              (2, 1)            80 / 64
+              13-point row, 64             66                  2              (2, 1)            1232 / 1060
+              7-point row, 128             66                  2              (1, 1)            24 / 16
+              8 seeded rows, 64          32..50              1, 2, 4          (1, 0)            none below
+              6 seeded rows, 128         32..48              2, 4, 8          (0, 0)            none below
+          Cancellation (Delta >= 1) occurs on 436 of the 751 finite leaves.
+ (92) [D] Reading.  The cross-committee cancellation of claim 80 is not localised at the O(log n) tie nodes: internal nodes cancel nothing,
+          and leaf cancellation is everywhere.  What localises is relevance.  v(P(zeta_n)) depends only on the deciding leaves (1..8 of n/2) and
+          on l_min.  There the cancellation is absent, or exactly one digit (Delta = 1) when it lifts l_min, adding n/2 to V.  A single cherry
+          swap clears 67-86% of the sub-floor committees, never all (claim 82: several pairs at once).  The tournament sees one point, zeta_n,
+          while the band law (73) is a statement on the whole u-expansion, so this does not prove the band law.  Link (C) still needs (F') in
+          u-form and T''s Newton deficit below n.  The prize is not proved.
+Runtime: about 100 s.  The prize is not proved.
 """
 import collections
 import itertools
@@ -1592,6 +1641,277 @@ def band_claims(t0):
     print(f"(79)-(82) one committee's single carries lie within 2^(d_B - 1) below its leading u-index [{time.time() - t0:.0f} s]")
 
 
+
+# ---- claims (83)-(89): interference symbols in characteristic 2 ----
+LTE = 200  # pi-adic precision of the eta series (x = 1 + pi)
+
+
+def eta_series(k, mod):
+    """x^k + x^-k at x = 1 + pi, coefficients mod `mod`, truncated at pi^LTE"""
+    return np.array([(comb(k, j) + (-1) ** j * comb(k + j - 1, j)) % mod for j in range(LTE)], dtype=np.int64)
+
+
+def smul_t(a, b, mod):
+    return np.convolve(a, b)[:LTE] % mod
+
+
+def fpoly_mul(a, b):
+    """carry-less product of F2[w] polynomials stored as ints"""
+    r = 0
+    while b:
+        if b & 1:
+            r ^= a
+        a <<= 1
+        b >>= 1
+    return r
+
+
+_DK = [0, 2]
+
+
+def dickson(n):
+    """D_n(w) over F2: D_0 = 0, D_1 = w, D_(n+1) = w D_n + D_(n-1)"""
+    while len(_DK) <= n:
+        _DK.append(fpoly_mul(_DK[-1], 2) ^ _DK[-2])
+    return _DK[n]
+
+
+def word(p):
+    return None if p == 0 else v2(p)
+
+
+def e2box_dickson(js):
+    """ord_w e2(Box) from w^2 e2(Box) = A^2 + Delta^4"""
+    A = Dl = 0
+    for a, b in itertools.combinations(js, 2):
+        A ^= dickson(1 + 2 * (a + b))
+        Dl ^= dickson(abs(a - b))
+    num = fpoly_mul(A, A) ^ fpoly_mul(fpoly_mul(Dl, Dl), fpoly_mul(Dl, Dl))
+    return A, Dl, (None if num == 0 else word(num) - 2)
+
+
+def least_c(vals, cmax=400):
+    for c in range(cmax):
+        if sum(comb(s + c, 2 * c) % 2 for s in vals) % 2:
+            return c
+    return None
+
+
+def e2box_tree(js):
+    """closed tree formula (87): min(4 c_A, 4 min_e 2^e (2 c_e + 1) - 2)"""
+    cA = least_c([a + b for a, b in itertools.combinations(js, 2)])
+    lev = collections.defaultdict(list)
+    for a, b in itertools.combinations(js, 2):
+        d = abs(a - b)
+        lev[v2(d)].append(((d >> v2(d)) - 1) // 2)
+    oD = [(1 << e) * (2 * c + 1) for e, vals in lev.items() for c in [least_c(vals)] if c is not None]
+    cands = ([4 * cA] if cA is not None else []) + ([4 * min(oD) - 2] if oD else [])
+    return min(cands) if cands else None
+
+
+def interference_claims(t0):
+    rnd = random.Random(83)
+    # (83) E_m = T^(2m) e2(Box^m')^(2^s) mod 2, coefficientwise in F2[[pi]]; (89) the order formula
+    Tm2 = (eta_series(1, 4) - 2 * (np.arange(LTE) == 0)) % 2  # T = x + 1/x - 2 mod 2
+    def bpow(a, e):
+        r = np.zeros(LTE, dtype=np.int64)
+        r[0] = 1
+        for _ in range(e):
+            r = smul_t(r, a, 2)
+        return r
+    orders = collections.defaultdict(set)
+    Q = 1 << 16
+    for N in (5, 7, 9, 13):
+        for _ in range(8):
+            n = rnd.choice([64, 128])
+            js = rnd.sample(range(n // 4), N)
+            ks = [1 + 4 * j for j in js]
+            et = [eta_series(k, Q) for k in ks]
+            cur = [np.eye(1, LTE, dtype=np.int64)[0] for _ in ks]
+            psum = {}
+            for m in range(1, 13):
+                cur = [smul_t(c, e, Q) for c, e in zip(cur, et)]
+                psum[m] = sum(cur) % Q
+            boxes = []
+            for k in ks:
+                b = np.eye(1, LTE, dtype=np.int64)[0]
+                for i in range(1, (k - 1) // 2 + 1):
+                    b = (b + eta_series(i, 2)) % 2
+                boxes.append(b)
+            _, _, oe2 = e2box_dickson(js)
+            if N % 4 == 3:
+                assert oe2 == 0
+            for m in range(1, 7):
+                E = (smul_t(psum[m], psum[m], Q) - psum[2 * m]) % Q
+                assert np.all(E % 2 == 0)
+                E = (E // 2) % 2
+                s = v2(2 * m)
+                ym = [bpow(b, (2 * m) >> s) for b in boxes]
+                e2 = np.zeros(LTE, dtype=np.int64)
+                for a, b in itertools.combinations(range(N), 2):
+                    e2 = (e2 + smul_t(ym[a], ym[b], 2)) % 2
+                assert np.array_equal(E, smul_t(bpow(Tm2, 2 * m), bpow(e2, 1 << s), 2)), (N, m)
+                o = next((j for j in range(LTE) if E[j]), None)
+                pred = 4 * m + 2 ** (1 + v2(m)) * oe2
+                if pred < LTE:
+                    assert o == pred, (N, js, m, o, pred)
+                orders[(N, m)].add(o)
+    assert orders[(7, 1)] == {4} and orders[(7, 3)] == {12}
+    assert all(len(orders[(N, 1)]) >= 2 for N in (5, 9, 13)), dict(orders)
+    # (84)-(88) on random sets: identity, no-tie rule, w A = A'^2, Delta's coset recursion, tree formula
+    for N in (3, 5, 6, 7, 8, 9, 11, 13):
+        for _ in range(25):
+            n = rnd.choice([64, 128, 256])
+            js = rnd.sample(range(n // 4), N)
+            A, Dl, oe2 = e2box_dickson(js)
+            assert A == 0 or word(A) % 2 == 1
+            if A and Dl:
+                assert oe2 == min(2 * word(A), 4 * word(Dl)) - 2
+            Ap = 0
+            for a, b in itertools.combinations(js, 2):
+                Ap ^= dickson(a + b + 1) ^ dickson(a + b)
+            assert fpoly_mul(A, 2) == fpoly_mul(Ap, Ap)
+            J0 = [j // 2 for j in js if j % 2 == 0]
+            J1 = [j // 2 for j in js if j % 2]
+            X = 0
+            for a in js:
+                for b in js:
+                    if a % 2 == 0 and b % 2:
+                        X ^= dickson(abs(a - b))
+            h = 0
+            for Jc in (J0, J1):
+                for a, b in itertools.combinations(Jc, 2):
+                    h ^= dickson(abs(a - b))
+            assert Dl == X ^ fpoly_mul(h, h)
+            assert oe2 == e2box_tree(js)
+            assert (word(A) == 1) == (comb(N, 2) % 2 == 1)
+    # the Box coefficient rule (87)
+    for s in range(200):
+        p = dickson(2 * s + 1)
+        assert all(((p >> (2 * c + 1)) & 1) == comb(s + c, 2 * c) % 2 and not (p >> (2 * c)) & 1 for c in range(s + 1))
+    print(f"(83)-(89) E_m = T^(2m) e2(Box^m')^(2^s) mod 2; w^2 e2(Box) = A^2 + Delta^4 with no tie; tree formula; "
+          f"ord E_m = 4m + 2^(1+v2 m) ord e2(Box) [{time.time() - t0:.0f} s]")
+
+
+# ---- claims (90)-(92): the tournament at zeta_n and the hybrid census ----
+def diam_leaves(p, R):
+    """l_r data: D_r = C_r - C_(r+R/2) mod 2^PK, C_r the coefficient sum over exponents = r mod R (array index = exponent + offset)"""
+    C = [0] * R
+    for e, c in enumerate(p):
+        C[e % R] = (C[e % R] + int(c)) % PMOD
+    return [(C[r] - C[r + R // 2]) % PMOD for r in range(R // 2)]
+
+
+TINF = 10 ** 6
+
+
+def lval(d):
+    d %= PMOD
+    return TINF if d == 0 else v2(d)
+
+
+def tval(D, R):
+    """tropical FRI tournament (o026qr claim 11) in level-R ticks"""
+    if R == 2:
+        return lval(D[0])
+    a, b = tval(D[0::2], R // 2), tval(D[1::2], R // 2)
+    return 2 * min(a, b) + (1 if a == b < TINF else 0)
+
+
+def dec_leaves(D, R, idx):
+    if R == 2:
+        return list(idx)
+    a, b = tval(D[0::2], R // 2), tval(D[1::2], R // 2)
+    return (dec_leaves(D[0::2], R // 2, idx[0::2]) if a <= b else []) + (dec_leaves(D[1::2], R // 2, idx[1::2]) if b <= a else [])
+
+
+def ord_x1(Z):
+    """order at X = 1 of sum_(r in Z) X^r over F2"""
+    p, t = sum(1 << r for r in Z), 0
+    while bin(p).count("1") % 2 == 0:
+        q = c = 0
+        for i in range(p.bit_length() - 1, 0, -1):
+            c ^= (p >> i) & 1
+            q |= c << (i - 1)
+        p, t = q, t + 1
+    return t
+
+
+def cherry_pairs(js):
+    out = []
+    for a, b in itertools.combinations(range(len(js)), 2):
+        d = v2(abs(js[a] - js[b]))
+        if all(v2(abs(js[a] - js[c])) < d and v2(abs(js[b] - js[c])) < d for c in range(len(js)) if c not in (a, b)):
+            out.append((a, b))
+    return out
+
+
+def hybrid_row(ks, n):
+    N = len(ks)
+    subs = list(itertools.combinations(range(N), 5))
+    D = diam_leaves(P_np(ks) % PMOD, n)
+    cD = {S: diam_leaves(P_np(ks, [S]) % PMOD, n) for S in subs}
+    assert all(sum(cD[S][r] for S in subs) % PMOD == D[r] for r in range(n // 2))
+    V = tval(D, n)
+    ls = [lval(d) for d in D]
+    lmin = min(ls)
+    assert V == (n // 2) * lmin + ord_x1([r for r in range(n // 2) if ls[r] == lmin])
+    dl = dec_leaves(D, n, list(range(n // 2)))
+    assert all(ls[r] == lmin for r in dl)
+    js = [((k % n) - 1) // 4 for k in ks]
+    chs = cherry_pairs(js)
+    dec = collections.Counter()
+    pos = tot = low_n = clr = 0
+    for r in range(n // 2):
+        if ls[r] >= TINF:
+            continue
+        cm = min(lval(cD[S][r]) for S in subs)
+        tot += 1
+        pos += ls[r] > cm
+        if r in dl:
+            dec[(ls[r], ls[r] - cm)] += 1
+            for S in subs:
+                if lval(cD[S][r]) < ls[r]:
+                    low_n += 1
+                    clr += any(lval(cD[S][r] + cD[tuple(sorted(set(S) ^ {p, q}))][r]) >= ls[r]
+                               for p, q in chs if (p in S) != (q in S))
+    return V, len(dl), dec, pos, tot, low_n, clr
+
+
+def pexact(ks, n):
+    p, O, a = P_np(ks), max(ks), [0] * n
+    for i, c in enumerate(p):
+        e, s = (2 * (i - O)) % (2 * n), 1
+        if e >= n:
+            e, s = e - n, -1
+        a[e] += s * int(c)
+    return cyc(n).val(a)
+
+
+def tournament_claims(t0):
+    named = [(64, [1, 5, 17, 21, 25, 33, 37, 49, 53]), (64, [1, 5, 9, 77, 17, 21, 25, 33, 37, 105, 109, 49, 57]),
+             (128, [153, 37, 61, 81, 229, 233, 125])]
+    rows = [(n, sorted(ks, key=lambda k: k % n)) for n, ks in named]
+    rnd = random.Random(90)
+    for n, cnt, Ns, pool in ((64, 8, (7, 9, 11), 16), (128, 6, (7, 9), 32)):
+        for _ in range(cnt):
+            N = rnd.choice(Ns)
+            js = rnd.sample(range(pool), N)
+            rows.append((n, sorted((1 + 4 * j + n * rnd.randrange(2) for j in js), key=lambda k: k % n)))
+    res = []
+    for i, (n, ks) in enumerate(rows):
+        r = hybrid_row(ks, n)
+        if i < 3:
+            assert 2 * r[0] == pexact(ks, n)
+        res.append((n, len(ks)) + r)
+    assert [x[2:4] + (dict(x[4]), x[7], x[8]) for x in res[:3]] == [
+        (72, 2, {(2, 1): 2}, 80, 64), (66, 2, {(2, 1): 2}, 1232, 1060), (66, 2, {(1, 1): 2}, 24, 16)]
+    assert all(set(x[4]) == ({(1, 0)} if x[0] == 64 else {(0, 0)}) for x in res[3:])
+    assert sorted({x[3] for x in res}) == [1, 2, 4, 8]
+    assert (sum(x[5] for x in res), sum(x[6] for x in res)) == (436, 751)
+    print(f"(90)-(92) v(P(zeta_n)) = (n/2) l_min + tau(Z) on 17 rows; deciding leaves 1-8 of n/2 carry (l, Delta) = (1,0) at 64, (0,0) at 128, "
+          f"(l, Delta) = (l_min, 1) on the three deep rows; cancellation Delta >= 1 on 436 of 751 leaves [{time.time() - t0:.0f} s]")
+
 if __name__ == "__main__":
     t0 = time.time()
 
@@ -1694,4 +2014,6 @@ if __name__ == "__main__":
     onset_claims(t0)
     pair_identity_claims(t0)
     band_claims(t0)
+    interference_claims(t0)
+    tournament_claims(t0)
     print("all claims pass.  The prize is not proved.")
