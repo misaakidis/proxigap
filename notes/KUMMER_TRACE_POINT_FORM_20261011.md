@@ -2797,6 +2797,25 @@ multi-way ties were found, 8 of them checked by series.
 - The remainder `R₀` when the full class has several cherries `[T]`.
 - Split families touching the tie outside `N₂` (the digit bound suffices there, `[T]`).
 
+**The split part at a tie, completed within one slot `[P]` / `[T]` / `[X]`** (harness `experiments/o026qj_two_tree_cap.py`, claims 30–31).
+1. *`R₀` for a full class of several cherries `[P]`.*
+   - The full class's own row `R₀` is the split family seen from the centre `z`. In the `5×5` determinant, the row `x + k` splits into a `G`-row and a
+     `d_k`-row, so `R₀ = Σ V(z, K, p, q)`.
+   - Put `z` on a cherry of the class across the full class's node. Then the full class is a single `z`-class at depth `s`, and the bivector bound
+     keeps its code weight. The one-lone digit bound with `z` as the lone point gives `R₀ ≥ min(CL₁₃, CL₂₃) + 2^{f+1} + 4μ`.
+   - So the margin of claim 29 holds for every full class.
+   - `[X]` Centring on a cherry of the full class itself loses that class's code weight. Example: `B = {1,3}` with `z = 1` gives order 8, against
+     10.
+2. *Families touching a tie, all three classes in one slot `[P]`.* Here `x` lies outside the trio's upper node, so it is at infinity for the trio,
+   and the family is at least `F + 2^{f+1}` for a family `F` at that node.
+   - If `F` is still live, then `F ≥` the final value.
+   - If `F` was absorbed, it merged at some level `λ ≤ f`, so the final value is at most `F + 2^{λ+1} − 1`.
+   - Either way the split family lies above the final value. This covers `N₂`, `N₁` and the rest of the tie's slot.
+3. *Trios across two slots `[T]`.* A route through the outside class is live, because no tie crosses slots. The open case is a route through an
+   absorbed family inside the slot. There the digit bound beat the final value in all 7,119 scratch families.
+
+*Consequence.* With one lone point, the law at ties is `[P]` except for two-slot trios whose route goes through an absorbed family.
+
 *What carries over beyond the basic model:* the row identity, the pole form, the product law, linear loss with pairing, and the parity of
 deeper diagonals. *What does not yet:* the case tables, which use the basic model's slot facts (one lone point, two perfect trees,
 `t ≥ κ + 1`, `β ≥ t + 2`). Open: several lone points (a parity version of the odd-led residue), demoted (non-perfect) cherries, more than two

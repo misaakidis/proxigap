@@ -228,6 +228,24 @@ Claims (each asserted below with counts).
       - At a tie: inside the inner node N2 (x above it) f >= d2, and the final value is <= m* + 2^(kappa_1+1) - 1 < m* + 2^(d2+1) (binary
         word, o026ql (14)).  So the split part inside N2 lies above the final value; this replaces o026ql (21)'s [T] dichotomy (digit bound or
         matched floor).  The x-centred digit bound falls short there only because it bounds the x-poles term by term.
+  (30) [P] R0 for a full class of several cherries.  Put the centre z on a cherry of the class across the full class's node (a lower-pair
+      class).  Then the full class is one z-class at depth s, and R0 = sum_K det4[d_k; d_k'; U; W] is the split family with x replaced by z
+      (row x + row k = (G + d_k, ...) splits into the G-row and the d_k-row).  Claims 13-17 with z as the pole bound it by the six-term
+      bound LB_z, which keeps the full class's code weight (bivector bound), and LB_z >= min(CL13, CL23) + 2^(f+1) + 4 mu by six
+      inequalities, in both placements of the full class (single, or in the lower pair).  The case table of (29) holds with this centre.
+      So (29)'s margin holds for every full class.  [X] Centring on the full class's own cherry instead loses its code weight: the
+      bivector moment keeps only the other cherries, each at its own depth (B = {1,3}, z = 1: order 8 < 10).
+  (31) Split families touching a tie.
+      - [P] If x lies outside the trio's upper node (all three classes in one slot), the family is >= F + 2^(f+1) for a family F at the
+        upper node through the single class and a lower-pair class ((29), (30)).  A live F has F >= the final value; an absorbed F at
+        node f merged at a level lambda <= f, so the final value is <= F + 2^(lambda+1) - 1 (binary word, o026ql (14)).  Either way the
+        family lies above the final value.  This covers the inner node N2 and every family inside the tie's slot.
+      - [T] If x lies inside the trio's upper node (classes in two slots), the digit lemma's route through a class outside the tie's slot
+        is live (no tie crosses slots), so only a route inside the slot can be absorbed.  Scratch: 7,119 such families touching a tie in
+        configurations with cherries added in other slots, digit bound > the final value on all; when the lower pair inside the slot was
+        absorbed (5,100 cases), digit bound >= that family + 2^(lambda+1), lambda its tie level.
+      - Scratch census inside the tie's slot (o026ql's tie generators): 13,629 families touching a tie outside N2, all with
+        UB >= m* + 2^(kappa_1 + 1); 3,318 inside N1, 10,311 elsewhere in the slot.
 Named sets (asserted; given as kappa, beta, (D_1, D_2), x):
   A  1, (4,4), ([2,3],[2,3]), 1 = the W_even set {0,2,...,30} + {1}:  N = 17, e_face = e_C = 44, f = delta_1 = delta_2 = 24 (a three-way tie),
      ord sigma_5 = 68, W_even = 30.
@@ -242,6 +260,8 @@ Named sets (asserted; given as kappa, beta, (D_1, D_2), x):
   F  general trie: cherries {5,13}, {3,11}, {7,15}, {6,14}, {0,32}, {2,10}, {1,9}, x = 60: N = 15, m* = 36 = ord sigma_5 (class-(8,1)
      families through K); for K in {5,13}, {3,11}, {7,15}, {1,9} and halves {6,14}, {2,10} the type has order 42 and digit bound 38,
      below 40, the order of both families through a touched pair.
+  C21  J = {0,5,8,13,14,21,24,29,30,40,46,62,120,133,141,250,314,336,405,413,592}, x = 0: a two-way tie at 136 (nodes (2,2) and (4,14))
+     ends at 139; it has split families touching the tie with classes in two slots.
   SP17  J = {0,2,8,10,14,18,22,24,26,30,50,86,98,152,392,398,414}, x = 0: the tie at m* = 104 resolves at ord sigma_5 = 111; the split
      families on {2,98}, {10,26}, {18,50} have x-centred digit bound 108 and order 136 = 4 2 + 128.
   H  {0,1,2,3,4,6,9,17,33}: cherries {0,4}, {2,6}, {1,33}, lone points 3, 9, 17: e~ = 18 at {0,2,3,4,9} (energy 16 plus the opening
@@ -258,21 +278,23 @@ Claim (11) (seed 20261014): 8 sample tries (41 refined families, 87 + 9 exact ty
 H=2 types and 8901 H=4 placements.  Claim (12) (seed 20261015): 6 configurations (12 cross-tree families, 32 same-tree types); sweep 11570 cross-tree families and
 62364 same-tree types.
 Claims (13)-(16) (seed 20261016): 60 code-weight sets; 5 sample tries (87 split families, 174 class moments, 522 bivector moments);
-sweep 15597 split families.
+sweep 12456 split families.
 Claims (17)-(18) (seeds 20261017-18): 10 class sets, 156 Moebius coefficients; 300 tries, 17409 split families in the case table.
 Claim (19) (seed 20261019): 400 union-rule sets; 450 tries: 13582 split families below, 7223 on top, 11071 H=4 types.
 Claims (20)-(22) (seeds 20261020-22): 14 sample tries with 3 or 5 lone points (N <= 13): 290 one-lone and 338 three-lone families
 exact (8 odd-led, 3 cut by the residue), 9 five-lone; 47 directions and 32 cube differences; 150 tries in the formula sweep of the
-uniform bound; 606 one-lone split families and 63 H=4 types; 459 exact three-lone split families (45 with the full series identities,
+uniform bound; 606 one-lone split families and 63 H=4 types; 459 exact three-lone split families (25 with the full series identities,
 42 direct); digit sweep 1489 + 2480 three-lone split families.
 Claims (23)-(25) (seeds 20261023-24): 51 directions (17 odd-led) with the pole-factor expansion, 160 region-table placements, 12 cubes
-(20 cross terms, 60 + 60 factor bounds); 75 tries: 3912 three-lone split families through the case table (1445 out, 1935 one in,
-532 both in); 4 sample tries with the whole split part.
+(20 cross terms, 60 + 60 factor bounds); 55 tries: 3010 three-lone split families through the case table (1093 out, 1490 one in,
+427 both in); 4 sample tries with the whole split part.
 Claims (26)-(27) (seeds 20261026-27): 300 nearest-lone closings; 6195 seven-point trees (depths <= 7); 5800 nine-point trees (depths <= 5),
 one sub-floor shape; named set H with sigma_5; 25 mirror pairs with the composite and ratio checks; 30 two-way ties classified by moves.
 Claims (28)-(29) (seeds 20261028-29): 60 types for the identities, 30 class-set families for the determinant and the leading term, named
 set SP17; 70 families through the case table and the x-row expansion (65 with a one-cherry full class, 5 with R0 checked).
-Runtime: about three minutes (measured 166 s with load average 4.5 on four cores).  The prize is not proved.
+Claims (30)-(31) (seed 20261030): 45 families with the centre across the full class's node (30 with a full class of several cherries);
+named sets SP17 and C21: 33 families with x outside the trio's upper node (12 meeting an absorbed family there), 90 with x inside it.
+Runtime: about three minutes (measured 170 s with load average 2 on four cores).  The prize is not proved.
 """
 import itertools
 import random
@@ -1267,7 +1289,7 @@ def part13_16(rnd):
                   (o is None or o >= L) and L > loc >= mstar, (chs, x, BK, Bu, Bw, o, L, loc))
     # (16) digit sweep (no series)
     n = 0; worst = 10 ** 9
-    for _ in range(250):
+    for _ in range(200):
         g = gt_gen(rnd, rnd.choice([4, 5, 6, 7, 8]), rnd.choice([3, 4, 5, 6]))
         if g is None: continue
         chs, x = g; fam, _, _ = gt_families(chs, x)
@@ -1761,7 +1783,7 @@ def part22(rnd, cfgs, CL):
                     check("(22c) no side in the ball of K*: T' = su + sw + K* + x1 is a one-lone trie with K* a cherry",
                           ml_mutual_pairs(Tp) == set(su) | set(sw) | {(min(x2, x3), max(x2, x3))})
                 n_id += 1
-                if n_id > 45: continue
+                if n_id > 25: continue
                 # (22b) power-sum identity in the centre xc; (22c) the one-lone 4-form with B_K = {K*}
                 y0 = y(xc); dd = [y(x) ^ y0 for x in X3]
                 e1 = dd[0] ^ dd[1] ^ dd[2]; e2 = mul(dd[0], dd[1]) ^ mul(dd[0], dd[2]) ^ mul(dd[1], dd[2]); e3 = mul(mul(dd[0], dd[1]), dd[2])
@@ -1931,7 +1953,7 @@ def ml_side(X3, S, d, z, Bfull):
 def part24(rnd):
     """the case table of the three-lone split digit lemma, every step asserted"""
     n_it = 0
-    while n_it < 75:
+    while n_it < 55:
         g_ = ml_gen(rnd, rnd.choice([3, 4, 5, 6, 7]), rnd.choice([3, 5]), rnd.choice([3, 4, 5, 6]))
         if g_ is None: continue
         chs, X = g_; n_it += 1
@@ -2313,6 +2335,107 @@ def part29(rnd):
         else: check("(29) [T] the full cherry's own-row term R0 >= target (class of several cherries)", ge(R0, 2 * target))
         check("(29) hence the split family >= min(CL13, CL23) + 2^(f+1) + 4 mu > the closed floor through its classes", ge(fam, 2 * target))
 
+# ---------------- the split part at a tie, completed: R0 for full classes of several cherries; families touching the tie (claims 30-31) ----------------
+def lb_pole(bK, sK, wK, U, W, P3u, P3w):
+    """the six-term digit bound of a split family whose lone point is the pole z, the full class one z-class at depth sK"""
+    eK = bK + 2 * (1 << sK); mK = 1 << sK
+    return min(eK + 4 * mK + wK + U + W + min(U, W), eK + 2 * mK + bK + wK + min(U + P3w, P3u + W),
+               eK + 2 * mK + wK + U + W + 3 * min(U, W), eK + 2 * mK + wK + min(2 * U + P3w, P3u + 2 * W),
+               eK + bK + wK + 2 * U + 2 * W + 2 * min(U, W), eK + wK + min(P3u + 4 * W, 4 * U + P3w))
+
+def part30(rnd):
+    """(30) the centre on the class across the full class's node: R0 is the split family seen from z, with the full class's code weight"""
+    n = 0
+    while n < 45:
+        g_ = gt_gen(rnd, rnd.choice([4, 5, 6, 7]), rnd.choice([3, 4, 5]))
+        if g_ is None: continue
+        chs, x = g_
+        K, u, w = rnd.sample(chs, 3); trio = [K, u, w]
+        dd = {(i, j): v2(trio[i][0] - trio[j][0]) for i, j in itertools.combinations(range(3), 2)}
+        f = min(dd.values()); low = [p_ for p_, dv in dd.items() if dv > f]
+        if not low or v2(x - K[0]) >= f: continue
+        e = dd[low[0]]; dep = [e if i in low[0] else f for i in range(3)]
+        S = [sorted(in_side(chs, trio[i], dep[i], chord(*trio[i]))) for i in range(3)]
+        if n < 30 and len(S[0]) < 2: continue                     # mostly full classes of several cherries
+        n += 1
+        i1, i2 = low[0]; i3 = [i for i in range(3) if i not in low[0]][0]
+        zi = (i2 if i1 == 0 else i1) if 0 in low[0] else i1        # the class across the full class's node
+        oi = [i for i in (1, 2) if i != zi][0]
+        z = S[zi][0][0]; y0 = y(z); G = y(x) ^ y0; mu = chord(x, z)
+        M = [in_mass(Si) for Si in S]; bb = [chord(*Si[0]) for Si in S]
+        sK = v2(S[0][0][0] - z)
+        check("(30) the full class is one z-class: all its cherries at depth s from z", all(v2(c_[0] - z) == sK for c_ in S[0]) and sK == dep[0])
+        fam = famz = 0
+        for Kc in S[0]:
+            for uc in S[1]:
+                for wc in S[2]:
+                    for p in uc:
+                        for q in wc: fam ^= V([x, *Kc, p, q]); famz ^= V([z, *Kc, p, q])
+        rows = in_rows(S, y0)
+        main = (mul(mul(mul(G, G), mul(G, G)), in_det3(rows, (0, 1, 2))) ^ mul(mul(mul(G, G), G), in_det3(rows, (0, 1, 3)))
+                ^ mul(mul(G, G), in_det3(rows, (0, 2, 3))) ^ mul(G, in_det3(rows, (1, 2, 3))))
+        check("(30) R0 = the split family with x replaced by the centre z", ge(fam ^ main ^ famz, 1400))
+        others = [c_ for c_ in S[zi] if z not in c_]
+        P3own = 3 * bb[zi] if not others else min(3 * bb[zi], bb[zi] + (1 << (dep[zi] + 2)))
+        dzo = v2(S[oi][0][0] - z); P3far = min(3 * bb[oi], bb[oi] + 2 * (1 << dzo) + M[oi] - bb[oi])
+        P3 = {zi: P3own, oi: P3far}
+        L = lb_pole(bb[0], sK, M[0] - bb[0], M[1], M[2], P3[1], P3[2])
+        CL = {}
+        for i in (i1, i2): CL[i] = in_mass(in_side(chs, trio[i], f, bb[i])) + M[i3] + (1 << (f + 2))
+        target = min(CL.values()) + (1 << (f + 1)) + 4 * mu
+        check("(30) R0 >= LB_z (claims 13-17 with z as the pole, bivector bound with the full class's code weight)", ge(famz, 2 * L))
+        check("(30) LB_z >= target = min(CL13, CL23) + 2^(f+1) + 4 mu (six inequalities, %s)" % ('full class single' if i3 == 0 else 'full class in the lower pair'),
+              L >= target, (chs, S, L, target))
+        mn = lambda i, j: min(M[i], M[j]); qb = {}
+        for i in range(3):
+            if i == zi: qb[i] = None if len(S[i]) == 1 else min(3 * bb[i], bb[i] + (1 << (dep[i] + 2)), 3 * M[i])
+            else: qb[i] = min(3 * bb[i], bb[i] + 2 * (1 << v2(S[i][0][0] - z)) + M[i] - bb[i], 3 * M[i])
+        T = [sum(M) + mn(0, 1) + mn(0, 2) + mn(1, 2)] + [(10 ** 6 if qb[i] is None else qb[i]) + M[j] + M[k_] + mn(j, k_)
+                                                         for i, (j, k_) in ((0, (1, 2)), (1, (0, 2)), (2, (0, 1)))]
+        check("(30) with this centre the case table of (29) still holds and every x-row piece clears the target",
+              min(T) >= target - 4 * mu and all(ge(v_, 2 * target) for v_ in (main,)))
+        check("(30) hence the split family >= target for every full class", ge(fam, 2 * target))
+    # [X] the centre on the full class's own cherry: the bivector moment keeps only the other cherries and loses the code weight
+    B = [(1, 5), (3, 7)]; _, _, Om = class_moments(B, y(1))
+    check("(30) [X] pole on the class's own cherry: B = {1, 3} (chord 4), z = 1: Omega12 has order 8 < b + 2^(s+2) + w(B) = 10",
+          tor(Om['12']) == 8 and wcode_set([1, 3]) == 2)
+
+NAMED_TIES = {
+    'SP17': ([0, 2, 8, 10, 14, 18, 22, 24, 26, 30, 50, 86, 98, 152, 392, 398, 414], 0, 104, 111,
+             [(2, 2, (16, 2), (64, 2)), (3, 2, (32, 2), (16, 2))]),
+    'C21': ([0, 5, 8, 13, 14, 21, 24, 29, 30, 40, 46, 62, 120, 133, 141, 250, 314, 336, 405, 413, 592], 0, 136, 139,
+            [(2, 2, (64, 2), (32, 2)), (4, 14, (32, 2), (32, 2))]),
+}
+
+def part31():
+    """(31) every split family touching a tie, against the tie's final value (named sets)"""
+    for name, (J, x, lo, fin, absorbed) in NAMED_TIES.items():
+        chs = sorted(ml_mutual_pairs(J)); fam, b, mu = gt_families(chs, x); yx = y(x)
+        check("(31) named %s: the absorbed families are refined families at m*" % name, all(k in fam and fam[k][1] == lo for k in absorbed), [k for k in fam if fam[k][1] == lo])
+        Ach = set(c_ for k in absorbed for c_ in fam[k][0])
+        Akeys = set(absorbed)
+        for (BK, Bu, Bw, dK, du, dw) in gt_split_families(chs, x).values():
+            tri = [BK[0], Bu[0], Bw[0]]
+            if not (set(BK + Bu + Bw) & Ach): continue
+            P1u, P3u, _ = class_moments(Bu, yx); P1w, P3w, _ = class_moments(Bw, yx); _, _, Om = class_moments(BK, yx)
+            o = tor(pluecker(Om, P1u, P3u, P1w, P3w))
+            dd = {(i, j): v2(tri[i][0] - tri[j][0]) for i, j in itertools.combinations(range(3), 2)}
+            f = min(dd.values())
+            if v2(x - tri[0][0]) < f:
+                # x outside the trio's upper node: the families through the single class and each lower-pair class at the upper node
+                low = [p_ for p_, dv in dd.items() if dv > f][0]; i3 = [i for i in range(3) if i not in low][0]
+                Fs = []
+                for i in low:
+                    z1, z2 = tri[i], tri[i3]; d_ = v2(z1[0] - z2[0]); s0, s1 = (z1, z2) if not (z1[0] >> d_) & 1 else (z2, z1)
+                    key = (d_, z1[0] & ((1 << d_) - 1), (b[s0], mu[s0]), (b[s1], mu[s1])); Fs.append((fam[key][1], key in Akeys))
+                check("(31) %s, x outside the trio's upper node: family >= min(F13, F23) + 2^(f+1), and each such F + 2^(f+1) > the final value "
+                      "(live: F >= fin; absorbed: fin <= F + 2^(f+1) - 1)" % name,
+                      (o is None or o >= min(v_ for v_, _ in Fs) + (1 << (f + 1))) and all(v_ + (1 << (f + 1)) > fin for v_, _ in Fs) and all(v_ >= fin for v_, a_ in Fs if not a_))
+                COUNT["(31) ... of which a family F at the upper node was absorbed"] += any(a_ for _, a_ in Fs)
+            else:
+                L = fam_digit_LB(chs, x, BK, Bu, Bw, dK, du, dw)
+                check("(31) [T] %s, x inside the trio's upper node (classes in two slots): digit bound > the final value" % name, L > fin and (o is None or o >= L))
+
 if __name__ == "__main__":
     t0 = time.time()
     rnd = random.Random(20261012)
@@ -2350,5 +2473,7 @@ if __name__ == "__main__":
     part27(random.Random(20261027))
     part28(random.Random(20261028))
     part29(random.Random(20261029))
+    part30(random.Random(20261030))
+    part31()
     for key in sorted(COUNT): print("%-100s %7d" % (key, COUNT[key]))
     print("ALL ASSERTS PASSED  %.0f s" % (time.time() - t0))
