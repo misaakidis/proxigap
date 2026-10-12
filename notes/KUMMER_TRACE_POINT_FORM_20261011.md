@@ -4338,6 +4338,16 @@ independent `ξ_k` and Box points `y_k = c(ξ_k + 1/ξ_k)`, `D_conj = Σ_k ξ_k^
   under (H1). The data fit: aligned sets (`ord_u σ₅` even) give equality, misaligned ones a strictly deeper `R` (claim 43). So the squeeze `d(J) ≥ 0` is (Γ) for
   the Wronskian quotient `Q`. The prize is not proved.
 
+**Removing the reflected chords `[P]` / `[T]` / `[X]`** (harness `experiments/o026qo_lift_depth.py`, claim 46).
+- `[P]` With `s = x^{1/2} = 1 + t` (`T = x − 1 = t²`) and `ξ_k = s^k`, each Box chord is `y_a + y_b = c(ξ_a + ξ_b)(1 + 1/(ξ_aξ_b))`, `c = s/(s² + 1)`, so
+  `a_B = c^{10}V_ξ(B)·Π_{a<b∈B}(1 + s^{−(k_a+k_b)})`: the Box committee sum is the geometric committee sum `Σ_B V_ξ(B)` reweighted by reflected-chord products, each
+  committee keeping its order (`ord_t c = −2`, `ord_t(1 + s^{−(k_a+k_b)}) = 2` since `k_a + k_b ≡ 2 mod 4`).
+- `[T]` (orders in `t`, the 13 sets of claims 43–45) the 11 aligned sets have `ord σ₅^Box = ord σ₅^geo = ord R`; misaligned seven points 132 / 136 / 168, eleven points
+  108 / 112 / 144: the geometric sum is 4 deeper (the odd-led extra of (Γ): the reflected chords kill the deciding pair once), `R` 36 deeper than the Box sum.
+- `[X]` `R = Σ_B a_B Π(1 + 1/(ξ_aξ_b))^{−1}·w_B` with `w_B = 1` fails (`R` is 32 deeper than the geometric sum on the misaligned sets); no explicit per-committee weight
+  found. So the squeeze is (Γ) for the Wronskian quotient `Q`, not the weaker (Γ) of the plain geometric committee sum; 32 of its 36 are unexplained by the
+  reflected chords. The prize is not proved.
+
 **What remains, in CORE2's terms.**
 - CORE2 (framework §§166, 178) needs `G ≠ 0` and a seed birth bound `B(n)` linear in `n`. The data give `B(64) = 184` and `B(128) ≥ 344`.
 - Skeleton half: `[P]` wherever the uniform law is proved (`≤ 2n − 36`). It transfers to the true skeleton below `3n/4` `[P]`, and above `3n/4` by

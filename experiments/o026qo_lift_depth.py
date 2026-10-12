@@ -654,6 +654,19 @@ Claims.
       no odd-led direction is used, which is [P] only in the one-lone-point model under (H1) and [C] in general (o026qm claims 12d-12f).  The data
       match that reading: equality on aligned sets (ord_u sigma5 even, no odd-led direction), strictly deeper on the misaligned ones (claim 43).
       So the squeeze d(J) >= 0 is (Gamma) for the Wronskian quotient, not proved here.
+  (46) Removing the reflected chords: the geometric committee sum is not the root R.
+      In the half-angle variable s = x^(1/2) = 1 + t (so T = x - 1 = t^2), xi_k = s^k and the Box chord is y_a + y_b = c (xi_a + xi_b)(1 + 1/(xi_a xi_b)),
+      c = s/(s^2 + 1), so a_B = c^10 V_xi(B) prod_(a<b in B)(1 + s^-(k_a+k_b)): the Box committee sum is the geometric committee sum
+      sum_B V_xi(B) reweighted by the reflected-chord products (ord_t c = -2 and ord_t(1 + s^-(k_a+k_b)) = 2 since k_a + k_b = 2 mod 4, so each committee
+      keeps its order).
+      [T] (scratch geo.py, the 13 sets of claims 43-45, orders in t):
+          aligned sets (11): ord sigma5^Box = ord sigma5^geo = ord R;
+          misaligned named sets: ord sigma5^Box = 132, 108; ord sigma5^geo = 136, 112 (4 deeper: the odd-led extra of (Gamma), the reflected chords
+          kill the deciding pair once); ord R = 168, 144 (36 deeper).
+      [X] So R is not the unweighted geometric committee sum (task: R = sum_B a_B prod (1 + 1/(xi_a xi_b))^-1 w_B with w_B = 1 fails on the misaligned
+      sets, where R lies 32 deeper than the geometric sum); an explicit per-committee weight w_B reproducing R was not found.  The tier
+      comparison by the cherry-swap law therefore explains the first 4 of the 36 (the geometric sum's odd-led extra), not the rest; the
+      one-lone-point reproduction of (Gamma) was not attempted.
 Runtime: about 115 s (at load about 1).  The prize is not proved.
 """
 import itertools
@@ -2629,6 +2642,24 @@ def part45():
     print(f"(45) N = 5: D_conj(K F) vanishes on xi_a = xi_b (4 of 4), not on xi_a = 1/xi_b (0 of 4): geometric, not Box [{time.time() - t:.0f} s]")
 
 
+def part46():
+    t = time.time()
+    import o026qp_no_carry as qp
+    fm, fo = qp.fmul, qp.ford
+    for ks, delta in ((SEVEN, 4), ([1, 9, 13, 21, 45], 0)):
+        geo = 0
+        box = 0
+        for a, M in qp.fdata(ks).values():
+            box ^= a
+        for B in itertools.combinations(ks, 5):
+            p_ = 1
+            for a_, b_ in itertools.combinations(B, 2):
+                p_ = fm(p_, qp.fxpow(a_) ^ qp.fxpow(b_))
+            geo ^= p_
+        assert fo(geo) - 2 * fo(box) == delta
+    print(f"(46) geometric committee sum: equal order on an aligned set, 4 deeper (in t) on the misaligned seven-point set [{time.time() - t:.0f} s]")
+
+
 if __name__ == "__main__":
     t0 = time.time()
     F7, F11 = part1_2_3()
@@ -2670,4 +2701,5 @@ if __name__ == "__main__":
     part43()
     part44()
     part45()
+    part46()
     print(f"all claims hold [{time.time() - t0:.0f} s].  The prize is not proved.")
