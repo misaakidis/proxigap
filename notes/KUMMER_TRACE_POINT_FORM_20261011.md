@@ -616,7 +616,7 @@ Neither is proved here. (S-univ) involves only universal objects and is the natu
 section 25), `experiments/o026qg_square_root_jets.py` (about 2 min; section 26), `experiments/o026qh_nine_point_fold.py` (about 3 min;
 section 27), `experiments/o026qi_dilation_every_odd_n.py` (about 4 min; sections 27.5e and 27.5g), `experiments/o026qj_two_tree_cap.py`
 (about 2 min; section 27.5f), `experiments/o026qk_even_ties.py` (about 50 s; section 27.5f), `experiments/o026ql_general_trie.py` (about 90 s;
-section 27.5f) and `experiments/o026qm_direction_twist.py` (about 70 s; sections 27.5g–27.5j). The model is that of addenda 2–3: `x = 1 + π` over `F₂[[π]]`, `T = x + 1/x`, all
+section 27.5f) and `experiments/o026qm_direction_twist.py` (about 100 s; sections 27.5g–27.5j). The model is that of addenda 2–3: `x = 1 + π` over `F₂[[π]]`, `T = x + 1/x`, all
 orders are `T`-orders, `y(j) = Box_{1+4j}`, `S = s_{4321}(y)`, skeleton `= ord S − e_min`, `W` = the largest 2- or 4-sum order (§16). New notation:
 `C_m = Box_{2m+1}` (with `C_{−1−m} = C_m`), `D_m = x^m + x^{−m}`, `S_m = D_m/T` (the sine), `parent(j) = j/2` for even `j` and `(−1−j)/2` for odd `j`,
 `φ(m) = x^m/(1 + x^m)`, and `θ = x·d/dx`. The results come from three lines of attack run in parallel on a scratch workbench: the generic order
@@ -2956,7 +2956,9 @@ first, and assume `ord σ₅ = V` at `J` and at `2J`. Then the process of `2J` i
      has `u = 0` and an even value.
    - `[P]` Ties stay inside one slot, and path families never tie.
    - `[P]` A group with an odd-led merge sits at the slot's top node. There it can be neither the inner item nor the outer one.
-   - Path families at the minimum have `u ≤ 1`. This is `[P]` at the first step and `[T]` in later rounds.
+   - Path families at the minimum have `u ≤ 1`. This is `[P]` at the first step, and `[P]` in later rounds by the cap lemma (claim 18a): a slot
+     holding a cascaded class set resolves at or below its cap `2A + 2`, while a two-cascade path family costs `2^{d+2} + A₀ + A₁`, more than
+     either cap.
 3. `[P]` *The process doubles,* by induction on the steps:
    - the minimum at `2J` is `2·lo`, reached exactly by the doubles of the tied items;
    - the deepest-first order is preserved;
@@ -3138,8 +3140,8 @@ pattern. What it still needs:
    Theorem 27.11. By the square law, the parity rule R(k) and the bit-0 lemma (§27.5e), it reduces to a single input, a clean
    condensation pair at every level (Theorem 27.15).
    It is proved for every odd `N` and every trie, given only an odd least-family count (Theorem 27.19, §27.5g). The proof uses
-   `value(2F) = 2·value(F) + u(F)`. Even least counts are covered with one lone point by Theorem 27.20, using one later-round `[T]` input. With
-   several lone points they are `[T]`, holding on 2,194 tries. In general,
+   `value(2F) = 2·value(F) + u(F)`. Even least counts are covered with one lone point by Theorem 27.20 (its tie bookkeeping is `[P]` with
+   claim 18a; it assumes `ord σ₅ = V`, whose split part at a tie is `[T]`). With several lone points they are `[T]`, holding on 2,194 tries. In general,
    in the Artin–Schreier coordinate (§27.5g) it reduces instead to (Γ): the minor has the order of the geometric Schur minor
    `s_{δ_m}(x^K)/V(x^K)`, except for odd sine-led sets. This needs no clean pairs. The direction twist proves (Γ) one direction at a time,
    and in the code-weight models given two inputs. (Γ) is proved at `m = 2, 3` for every `K` (Theorem 27.18). At every odd `m` it reduces to the
@@ -3172,6 +3174,97 @@ gives `≤ 2n − 36` ticks uniformly in `N` `[T]`, a two-turn bound, so lemma (
 pure tensor faces, and tested on about 2,900 adversarial configurations up to twenty-one points.
 
 The nine-point upper half, uniformity in `N`, lemma (U) and the carries are open. **The prize is not proved.**
+
+### 27.7 The binary picture, end to end
+
+This section reads §§18–27.5j as one argument. The prize is not proved. Every step is tagged `[P]` (proved) or `[T]` (computed only) and
+names the result behind it.
+
+**The picture.** A point is a binary word on the 2-adic circle; a chord's size is the depth where two words split, its unit the angle of
+their half-sum. One fold (a square root) moves every point one level up the trie and adds one sine bit. σ₅ is a sum of binary weights,
+one per varying level, read off cherries and lone points. Its order is the cheapest family unless families tie; a tie is a carry, and the
+carries chain into a tournament. Doubling the configuration doubles every weight and adds the odd bits; there is at most one, the sine.
+
+**1. The fold.**
+- `[P]` Chord law: `y_a + y_b = D_{a−b}·y(parent(a+b))` (Theorem 18.1(2)). The half-difference sets the depth and the half-sum sets the unit.
+- `[P]` One fold is one square root: `√y = parent point + √T·sine` (§18, §26.1). The square root of a committee sum is a committee sum
+  over the parent configuration, and its chords carry additive sines.
+- `[P]` Artin–Schreier line (§27.5g): `z_j(v) = C_j + vD_j` meets the roots of `v² + v = 1/T` at the geometric points `x^j`; the Gram
+  minor is `M_K(π^{−1/2})`, the geometric minor `Γ_k = M_K(0) = s_{δ_m}(x^K)/V(x^K)` folds by Frobenius: a fold is Frobenius plus one sine bit.
+- (Γ), Box order = geometric order except on odd sine-led sets: `[P]` at m = 2, 3 for every K (Theorem 27.18); at odd m `[P]` reduced to
+  (A)–(C) (§27.5i), which are `[T]`.
+- `[P]` Both sides are Lucas words. The Box minor is a Dickson injection sum (§27.5h). The Hasse operators are binary-digit projections
+  (§27.5j).
+
+**2. Cherries, lone points, and families as binary weights.**
+- `[P]` Every J is its mutual-nearest pairs (cherries) plus an odd number of lone points. A closed committee is one of: x + two cherries,
+  X₃ + one cherry, or X₅ (o026qj (20)).
+- `[P]` Family values are sums of binary digits: ε₀ + ε₁ + 2^{d+2} + w₀ + w₁ with one lone point (Theorem 27.16, intrinsic to J_x),
+  e(X₃) + ε_c + w_c(B) with three (o026qj claims 20, 23), e(X₅) with five.
+- `[P]` Every varying level l costs 2^l. The one odd digit is the odd-led cascade 2^{t+1} − 1 = 1 + 2 + … + 2^t, at the level just below a
+  lone point. The residue mass of the other lone points can cut it to the even 2^{t+1} − 2^{e₂+1} (o026qj (20d)).
+
+**3. Code weights, W_even, and the uniform law.**
+- `[P]` The code weight w(A) is a Lucas weight: the least d with an odd number of words containing d as a submask.
+- `[P]` W_even is the largest code weight of an even subset, and it is computed by the tree recursion (o026qh (14)).
+- `[P]` Whenever the least family is attained an odd number of times, ord σ₅ = m* ≤ e_C + W_even − 1. This holds for every trie and any odd
+  number of lone points: Theorem 27.16 and o026qj claims 21 and 25.
+- `[T]` Binary core (§27.5h, claim 13f; it rests on (Γ) at m = 5): cosine-led K satisfy w(E₅) ≤ e_C + W_even − 1; sine-led K need
+  the flip word.
+- `[X]` The square-wave law skeleton ≤ W − 1 fails at nine points (§24), and the cherry-floor law with W − 1 fails at seventeen
+  (§27.5d). `[T]` Both kinds of counterexample satisfy the uniform law (claim 13f).
+
+**4. G2: derivative rows are one fold up.**
+- A committee that splits a cherry is a derivative along the dipole. Since √ is additive, its jet sits one fold up, and so above the least
+  closed family.
+- `[P]` One lone point, every trie (o026qj claims 13–19 and (22a)).
+- `[P]` Three-lone split families (o026qj (24)).
+- At a tie's final value: `[X]` the plain digit bound is not enough (SP17); `[P]` away from the tie; `[T]` for split families touching
+  the tie (about 60,000 families, §27.5f).
+
+**5. Ties are carry chains and tournaments.**
+- `[P]` A two-way tie is a nested near-twin pair. A merge at level λ adds g_λ: 2^λ, or 2^{λ+1} − 1 when x sits at depth λ − 1
+  (o026ql (16)–(17), the relocation lemma).
+- `[P]` The rounds form a tournament on x's path inside one slot. No tie crosses slots, and multi-way ties split into nested pairs
+  (o026ql (14), (18), (19)).
+- `[P]` The cap is never absorbed (§27.5f).
+- `[P]` The cap lemma: a slot holding a cascaded class set resolves at or below its cap 2A + 2 (claim 18a).
+- With one lone point, ord σ₅ equals the tournament's final value given the split part at the tie, which is `[T]`.
+- Several lone points: a two-way tie is one mirror move (o026qj (27)). Its depth g_κ(x₁) is `[P]` for one cherry and `[T]` otherwise.
+
+**6. Doubling and the sine bit.**
+- `[P]` value(2F) = 2·value(F) + u(F). Every depth shifts by one, every digit 2^l doubles, and the odd-led digit becomes
+  2(2^{t+1} − 1) + 1 (claims 12f, 16a).
+- `[P]` A least family uses at most one odd digit (the double odd-led lemma 12e, claim 16c).
+- `[P]` A merge depth doubles plus its own odd bit (claim 17a).
+- `[P]` No odd bit ever enters a tie: all odd digits of a slot sit at the level m + 1, and ties happen below it (claim 17b).
+- `[P]` A two-cascade path family never reaches the running minimum (claim 18a). This closes the last `[T]` of Theorem 27.20's tie
+  bookkeeping.
+- So the sine bit is the parity of the final value, and one fold appends it: ord σ₅(2J) = 2·ord σ₅(J) + (ord σ₅(J) mod 2).
+  `[P]` with an odd least count, every odd N and every trie (Theorem 27.19); `[P]` with even ties and one lone point (Theorem 27.20 with
+  claim 18a), given the split part at the tie (`[T]`, §4); `[T]` with even ties and several lone points (2,194 tries).
+
+**7. What stands between this and the prize.**
+1. **ẽ against e_C.** The law was conjectured with the cherry floor ẽ ≤ e_C (Theorem 24.2) and is proved with e_C. `[P]` ẽ = e_C for
+   N ≤ 7; `[P]` ẽ < e_C first at N = 9 (o026qj (26c), set H, e_C − ẽ = 2). `[C]` The ẽ-form of the law. `[T]` It holds on all 87
+   sub-floor nine-point shapes with depths ≤ 7, with slack ≥ 29.
+2. **The ticks the law gives.**
+   - `[T]` Read as a skeleton bound, (e_C − e_min) + W_even − 1 has maximum 2n − 36 ticks at levels 64 and 128, exhaustive over tree
+     shapes. That is 20 below the excess target 2n − 16.
+   - At level 256 only N ≤ 21 has been computed exhaustively (468 ticks). Reaching 2n − 36 there needs more points.
+   - It is a two-turn bound.
+3. **The lift part u in the framework's accounting (S) + (U).**
+   - The route to excess ≤ 2n − 16 splits it as (S), skeleton ≤ n − 20 on seven-point seeds, plus (U), u ≤ n + 4.
+   - For N ≥ 9 the true skeleton already reaches 5n/4 − 8 at nine points, so that split cannot close. The excess must be accounted
+     directly (framework §173: at nine points u = 0 except on three-pair seeds).
+   - So the law does not yet give lemma (S) in the framework's form.
+4. **The remaining `[T]` links of this chain:** the split part at a tie's final value; even ties with several lone points (mirror-pair
+   depths); (Γ) at m = 5 through (A)/(B) (§27.5i–j), which the dilation route for σ₅ no longer needs but the Artin–Schreier route does.
+5. **From orders to the prize.**
+   - These are orders of σ₅ and of facet sums. What turns them into the certificate's excess at the prize level is the framework's
+     content/turn/lift accounting at n = 128. That accounting is not closed.
+
+**The prize is not proved.**
 
 **Status of addendum 4.**
 - *New `[P]`:*

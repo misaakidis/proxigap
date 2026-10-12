@@ -116,7 +116,14 @@ Claims (each asserted below with counts; seed 5).
   (17d) [T] exact sigma_5 = V at J and 2J on even-tie tries; NT9 100 -> 103 -> 207; R17 399 -> 799; MW17 (four-way) 1167 -> 2335.
   (17e) [T] Several lone points, even ties: the tie value is even (no odd bit), and the depth delta = V - m* satisfies
         delta(2J) = 2 delta + (delta mod 2), so sigma_5 dilates (tie kinds (3,3), (3,3,3,3), (1,3), (1,1,1,3), (3,5), (1,1), ...).
-Runtime: about 95 seconds.  The prize is not proved.
+  (18a) [P] The cap lemma closes the later-round input of Theorem 27.20 (given o026ql (8), (11), (14), (18)).  A slot T_s holding a cascaded
+        class set B (mass A odd; its halves at the slot's top have equal weight omega) has the cap: the top-node family on B's two halves, of
+        value 2A + 2.  The slot's own resolution ends at V_s <= 2A + 2: if the top node's least family T* < cap, both are = 0 mod 2^(s+2) and the
+        only possible top group T* + 2^(s+2) - 1 < cap never ties; if T* = cap, class range and class separation make c the slot's least class,
+        so the slot is inert and its odd minimum is the cap.  The whole process ends no later than any slot's own resolution (no tie across
+        slots, path families never tie), so a two-cascade path family P = 2^(d+2) + A0 + A1 > min(2A0 + 2, 2A1 + 2) >= V never reaches the
+        running minimum.  [T] 480 caps (134 with T* < cap), 93 two-cascade path families; scratch 204,355 + 219,171 runs.
+Runtime: about 100 seconds.  The prize is not proved.
 """
 import os, sys, random, itertools, collections
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -914,6 +921,58 @@ def part17e(rnd):
     check("(17e) sample of 24 several-lone even ties", n == 24 and len(kinds) >= 2, (n, dict(kinds)))
 part17(random.Random(17))
 part17e(random.Random(170))
+
+# ---------------- (18a) the cap lemma: a two-cascade path family never reaches the running minimum. ----------------
+def _slot_end18(QL, ch, x, form, s):
+    f = {k: v for k, v in form.items() if (x % (1 << k[0])) != k[1] and QL.v2(x - k[1]) == s}
+    if not f: return None
+    fin, log, end = QL.process(ch, x, f, assert_inv=False, split_multi=True)
+    return fin if end == 'odd' else None
+def part18(rnd):
+    import o026ql_general_trie as QL
+    v2 = QL.v2; ncap = n2c = 0; cases = _col.Counter()
+    for it in range(2400):
+        which = it % 4
+        if which == 0: ch, x, J = QL.make_slots(rnd)
+        elif which == 1: ch, x, J = QL.chain_config(rnd)
+        elif which == 2: ch, x, J = QL.make(rnd, rnd.randrange(3, 14), rnd.choice([4, 5, 6, 7]), xtra=rnd.choice([0, 1, 2, 3]))
+        else: ch, x, J = QL.window_config(rnd)
+        fam, form, sides, E = QL.families(ch, x)
+        V, log, end = QL.process(ch, x, form, assert_inv=False, split_multi=True)
+        info, P, hc = QL.slot_info(ch, x, form)
+        slots = _col.defaultdict(lambda: _col.defaultdict(list))
+        for a, a2, beta in ch: slots[v2(x - a)][(beta, v2(x - a))].append(a)
+        Vs = {}
+        for s, cls in slots.items():
+            top = (s + 1, (x ^ (1 << s)) % (1 << (s + 1))); Ttop = [v for k, v in form.items() if k[:2] == top]
+            for c, B in cls.items():
+                B = sorted(B)
+                if len(B) < 2 or QL.wf(B, s) == QL.cw(B): continue
+                A = (1 << c[0]) + (1 << (s + 1)) + QL.wf(B, s); cap = 2 * A + 2; Ts = min(Ttop)
+                if s not in Vs: Vs[s] = _slot_end18(QL, ch, x, form, s)
+                ncap += 1
+                check("(18a) [P] the cap (B's two halves at the slot's top node) is a top-node family of value 2A + 2", cap in Ttop)
+                if Ts < cap:
+                    cases["T* < cap"] += 1
+                    check("(18a) [P] T* < cap: both = 0 mod 2^(s+2), so the top group T* + 2^(s+2) - 1 stays below the cap",
+                          Ts % (1 << (s + 2)) == 0 and cap % (1 << (s + 2)) == 0 and Ts + (1 << (s + 2)) - 1 < cap)
+                else:
+                    cases["T* = cap"] += 1
+                    check("(18a) [P] T* = cap: class range and class separation make c the least class, so the slot is inert (alpha = A odd)",
+                          info[s]['casc'] and info[s]['alpha'] == A and info[s]['h'] == cap and hc[s] % 2 == 1)
+                check("(18a) [P] cap lemma: the slot's own resolution ends at V_s <= cap = 2A + 2", Vs[s] is not None and Vs[s] <= cap, (ch, x, s))
+                check("(18a) [P] the whole process ends no later than any slot's own resolution", V <= Vs[s])
+        for k, v in form.items():
+            d, pre, c0, c1 = k
+            if (x % (1 << d)) != pre: continue
+            B0, B1 = sides[k]
+            if not (QL.wf(B0, c0[1]) != QL.cw(B0) and QL.wf(B1, c1[1]) != QL.cw(B1)): continue
+            A0 = (1 << c0[0]) + (1 << (c0[1] + 1)) + QL.wf(B0, c0[1]); A1 = (1 << c1[0]) + (1 << (c1[1] + 1)) + QL.wf(B1, c1[1])
+            n2c += 1
+            check("(18a) [P] two-cascade path family: P = 2^(d+2) + A0 + A1 > min(cap0, cap1) >= V: it never reaches the running minimum",
+                  v == (1 << (d + 2)) + A0 + A1 and v > min(2 * A0 + 2, 2 * A1 + 2) >= V, (ch, x, k))
+    check("(18a) sample: caps of both kinds and two-cascade path families", ncap >= 300 and cases["T* < cap"] >= 50 and n2c >= 50, (ncap, dict(cases), n2c))
+part18(random.Random(18))
 
 for k in sorted(COUNT): print("%5d  %s" % (COUNT[k], k))
 print("all claims asserted.  The prize is not proved.")
