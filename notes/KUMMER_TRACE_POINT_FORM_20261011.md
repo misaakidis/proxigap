@@ -4479,6 +4479,31 @@ claim 27).
   needs an analogue of the root-multiplicity dichotomy (claim 135) for glued unweighted sums. Also the `τ` gluing for `m ≥ 5` and claim 123's
   increments. o026qr claim 12 remains `[C]`. The prize is not proved.
 
+**Committee sums as root multiplicities; the top-split excess is `2d − 1` `[P]` / `[T]` / `[D]`** (harness `experiments/o026qp_no_carry.py`, claims 142–145).
+- `[P]` (142) *The chord in even/odd form.* Put `x = 1 + ε` and `s = a + b`. From `x^{2s+1} + 1 = (1 + x^s)² + εx^{2s}`:
+  **`y_a + y_b = (x^a + x^b)²(1 + κ_ab)`, with `κ_ab = (1 + x^s)²/(εx^{2s})`.**
+  - The first factor is an even square carrying the difference class, of `ε`-order `2^{v₂(a−b)+1}`.
+  - `κ_ab` is `ε⁻¹` times a square carrying the sum class, of odd `ε`-order `2^{v₂(s)+1} − 1`.
+  - So `V(B) = Vand(x^{j_B})²·Π_{a<b}(1 + κ_ab)`.
+- `[P]` (143) **Every committee sum's order is a root multiplicity.** Expanding `Π(1 + κ)` over sets `S` of pairs, even `|S|` gives squares
+  and odd `|S|` gives `ε⁻¹`-squares, so `σ_m = E_m² + ε⁻¹O_m²`. Even and odd `ε`-orders cannot cancel, and `σ_m ∈ F₂[[u]]`, so
+  `ord_u σ_m = ord_ε E_m = mult_{x=1}(ε^M x^L E_m) − M` with `M = ⌊C(m,2)/2⌋`. This is the multiplicity of `x = 1` in a Laurent polynomial
+  built from the class set alone; at `m = 2` it is claim 134.
+  - `[T]` Checked on 108 sums in the harness (`m ≤ 4`) and 518 in scratch (`m ≤ 5`).
+  - The pure term `S = ∅` (the Vandermonde committee sum of the monomials `x^j`) alone gives the order in about 98% of cases; the
+    sum-class corrections are needed for the rest.
+  - Claim 135's `0 or δ` dichotomy does not carry over directly. It used the even/odd split in `η = x^{2^b} − 1` at the top bit, and the
+    `κ` factors depend on `j_a + j_b`, whose low bits lie below the fold.
+- `[T]` (144) **The top-split excess is `0` or exactly `2d − 1`.** The true `ord σ_m` exceeds the tropical value of o026qr claim 15 by `0` or
+  exactly `2d − 1`, `d` the top chord. The excess appears only at a unique minimiser; two-way ties are always exact.
+  - Seen: `d = 1 → 1`, `d = 2 → 3`, `d = 4 → 7`, `d = 8 → 15` (scratch). 180 committee sizes in the harness, 374 in scratch, `d ≤ 16`.
+  - So the one tick of claims 124–129 is the `d = 1` case of a run of `2d − 1` binary ones, the same run as the cherry tie of o026qn claim 29.
+    For plain sums (`m = 2`) the dichotomy is `(0, d)` (claim 135).
+  - `[X]` The `2d − 1` is not `κ`'s order `2^{v₂(s)+1} − 1`: they disagree when the shared low bits `r ≠ 0`.
+- `[D]` (145) *What remains.* A proof of (144), meaning why the multiplicity of `E_m(K₀ ⊔ K₁)` is the tropical minimum or exactly `2d − 1`
+  above it. Also the `τ` analogue and the induction to claim 123's increments. The natural move is claim 135's `η`-parity argument applied
+  to `E_m`, with the low-bit `κ` terms treated separately. o026qr claim 12 remains `[C]`. The prize is not proved.
+
 **The resonance route: the frequency-pulling series `[P]` / `[T]` / `[D]` / `[C]`** (harness `experiments/o026qo_lift_depth.py`, claim 17).
 *Dictionary.* `P(u) = Σ_{j≤8} h_j u^j` is the response function, `u₀ = w₀ − 1` the commensurate driving frequency, `r₁` the natural frequency,
 and `excess = v(u₀ − r₁) − 16` the small divisor. Nothing below uses Liouville, the product formula or norms.

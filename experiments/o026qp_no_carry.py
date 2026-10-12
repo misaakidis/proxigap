@@ -691,7 +691,28 @@ Claims added for (C_lin) (Kummer note section 27.9, continued).
  (141) [D] Status.  The remaining single-cluster input is the weighted law (139) for m >= 3; it is self-similar (a cluster's weighted sums
           glue from its halves' by (140)), so the induction up the tree needs only the analogue of the cancellation lemma (claim 135) for
           the glued unweighted sums.  Claim 123's increments and the tau-profile are not done.  The prize is not proved.
-Runtime: about 2.2 minutes (133 s measured).  The prize is not proved.
+ (142) [P] The chord in even/odd form.  With x = 1 + eps and eps y_j = x^(2j+1) + x^(-2j) (claim 134), for classes a, b and s = a + b,
+              y_a + y_b = (x^a + x^b)^2 (1 + kappa_ab),     kappa_ab = (1 + x^s)^2 / (eps x^(2s)),
+          since x^(2s+1) + 1 = (1 + x^s)^2 + eps x^(2s).  The first factor is an even square (the difference class, of eps-order
+          2^(v2(a - b) + 1)); kappa is eps^-1 times a square (the sum class), of odd eps-order 2^(v2(s) + 1) - 1.  So
+              V(B) = Vand(x^(j_B))^2 prod_(a<b in B) (1 + kappa_ab).
+ (143) [P] Every committee sum's order is a root multiplicity.  Expanding prod (1 + kappa) over subsets S of the pairs, terms with |S|
+          even are squares and terms with |S| odd are eps^-1 times squares, so sigma_m(K) = E_m^2 + eps^-1 O_m^2 with
+              E_m(K) = sum_(|B| = m) Vand(x^(j_B)) sum_(S even) eps^(-|S|/2) prod_(a<b in S) (1 + x^-(j_a + j_b)).
+          An even eps-order and an odd one cannot cancel, and sigma_m lies in F2[[u]] (even eps-order), so ord_u sigma_m(K) = ord_eps E_m(K)
+          = mult_(x=1)(eps^M x^L E_m) - M (M = floor(C(m,2)/2)): the order of sigma_m is the multiplicity of x = 1 in an explicit Laurent
+          polynomial built from the class set alone.  For m = 2 this is claim 134.  Checked on 108 committee sums (m <= 4) here and
+          518 (m <= 5) in scratch.  The pure part (S empty) is the Vandermonde committee sum of the monomials x^j; the S-terms are the
+          sum-class corrections that the ablations of claim 101 and the o026qr note showed to be essential.
+ (144) [T] The top-split excess.  The actual order of sigma_m(K) exceeds the tropical value of o026qr claim 15 by 0 or by exactly 2d - 1
+          (d = the top chord, u-order), and only at a unique minimiser; ties are exact.  Here 180 committee sizes on 60 sets with d = 1, 2, 4:
+          excess 1 (d = 1) 4 times, 3 (d = 2) twice, 7 (d = 4) once; scratch 374 with d up to 16 (excess 3, 7, 15 at d = 2, 4, 8).  So the
+          "one tick" of claims 124-129 is the d = 1 case of a 2d - 1 law: the run of binary ones of the cherry tie (o026qn claim 29),
+          not a single tick.  For m = 2 (sums) the dichotomy is (0, d) instead (claim 135).
+ (145) [D] Status.  (143) turns the profile into root multiplicities, but the gluing step, i.e. why the multiplicity of E_m(K0 + K1)
+          is the tropical minimum or exactly 2d - 1 above it, is not proved; nor are the tau-profile's analogue and the induction to
+          claim 123's increments.  o026qr claim 12 remains [C].  The prize is not proved.
+Runtime: about 2.2 minutes (131 s measured).  The prize is not proved.
 """
 import collections
 import itertools
@@ -3346,6 +3367,90 @@ def weighted_law_claims(t0):
     print(f"(138)-(141) m = 5, j = 1 expansion exact, excess iff fold-critical e2 tie ({tally[True]} / {tally[False]}); "
           f"weighted law ord sum V e_lambda >= ord sum V + |lambda| delta/2, equality only at lambda = (2) [{time.time() - t0:.0f} s]")
 
+
+# ---- claims (142)-(145): the chord in even/odd form, and sigma_m's order as a root multiplicity ----
+def poly_mult_at_one(p):
+    """multiplicity of x = 1 as a root of an F2 polynomial p (int bits), None for p = 0"""
+    if p == 0:
+        return None
+    m = 0
+    while bin(p).count("1") % 2 == 0:
+        q = c = 0
+        for i in range(p.bit_length() - 1, 0, -1):
+            c ^= (p >> i) & 1
+            q |= c << (i - 1)
+        p, m = q, m + 1
+    return m
+
+
+def even_part_order(js, m, L=3000):
+    """ord_eps E_m = mult_(x=1)(eps^M x^L E_m) - M, E_m = sum_B Vand(x^(j_B)) sum_(S even) eps^(-|S|/2) prod_S (1 + x^-(j_a + j_b))"""
+    M = (m * (m - 1) // 2) // 2
+    epsp = [1]
+    for _ in range(M + 1):
+        epsp.append(fpoly_mul(epsp[-1], 3))
+    total = 0
+    for B in itertools.combinations(range(len(js)), m):
+        pairs = list(itertools.combinations(B, 2))
+        vand = 1
+        for a, b in pairs:
+            vand = fpoly_mul(vand, (1 << js[a]) ^ (1 << js[b]))
+        poly = {0: 1 << L}
+        for a, b in pairs:
+            s_ = js[a] + js[b]
+            new = collections.defaultdict(int)
+            for i, p in poly.items():
+                new[i] ^= p
+                new[i + 1] ^= fpoly_mul(p, (1 << s_) ^ 1) >> s_
+            poly = new
+        acc = 0
+        for i, p in poly.items():
+            if i % 2 == 0 and p:
+                acc ^= fpoly_mul(p, epsp[M - i // 2])
+        total ^= fpoly_mul(vand, acc)
+    mm = poly_mult_at_one(total)
+    return None if mm is None else mm - M
+
+
+def even_part_claims(t0):
+    rnd = random.Random(142)
+    # (142) chord in even/odd form, as F2[x, 1/x] identities times eps = x + 1: eps (y_a + y_b) x^(2s) = (x^a + x^b)^2 (eps x^(2s) + (1 + x^s)^2)
+    for _ in range(200):
+        a, b = rnd.sample(range(200), 2)
+        s_ = a + b
+        # eps y_j = x^(2j+1) + x^(-2j); multiply both sides by x^(2s)
+        lhs = (1 << (2 * a + 1 + 2 * s_)) ^ (1 << (2 * s_ - 2 * a)) ^ (1 << (2 * b + 1 + 2 * s_)) ^ (1 << (2 * s_ - 2 * b))
+        za = (1 << a) ^ (1 << b)
+        rhs = fpoly_mul(fpoly_mul(za, za), fpoly_mul(3, 1 << (2 * s_)) ^ fpoly_mul((1 << s_) ^ 1, (1 << s_) ^ 1))
+        assert lhs == rhs
+    # (143) ord_u sigma_m = ord_eps E_m
+    cnt = 0
+    for _ in range(40):
+        n = rnd.choice([3, 4, 5, 6])
+        js = rnd.sample(range(rnd.choice([16, 32, 64])), n)
+        w = [ubox(1 + 4 * j) for j in js]
+        for m in range(2, min(n, 4) + 1):
+            s_ = 0
+            for B in itertools.combinations(range(n), m):
+                s_ ^= uV([w[i] for i in B])
+            assert uord(s_) == even_part_order(js, m), (js, m)
+            cnt += 1
+    # (144) top-split excess 0 or exactly 2d - 1, only at a unique minimiser
+    ex = collections.Counter()
+    for _ in range(60):
+        sh = rnd.choice([0, 1, 2])
+        js = [(j << sh) | (1 if sh else 0) for j in rnd.sample(range(rnd.choice([8, 16, 32])), 7)]
+        ks = [1 + 4 * j for j in js]
+        bit, I0, I1 = split_halves(ks)
+        d = 1 << bit
+        for m, act, trop, nmin in gluing_profile(ks):
+            exc = act - trop
+            assert exc in (0, 2 * d - 1) and (exc == 0 or nmin == 1), (js, m, exc, d)
+            ex[(d, exc)] += 1
+    assert cnt == 108 and ex == {(4, 0): 62, (1, 0): 68, (2, 0): 43, (2, 3): 2, (4, 7): 1, (1, 1): 4}, (cnt, ex)
+    print(f"(142)-(145) chord = (x^a + x^b)^2 (1 + kappa), kappa of odd eps-order; ord_u sigma_m = ord_eps E_m on {cnt} sums; "
+          f"top-split excess in {{0, 2d - 1}}: {dict(ex)} [{time.time() - t0:.0f} s]")
+
 if __name__ == "__main__":
     t0 = time.time()
 
@@ -3462,4 +3567,5 @@ if __name__ == "__main__":
     single_cluster_claims(t0)
     lucas_claims(t0)
     weighted_law_claims(t0)
+    even_part_claims(t0)
     print("all claims pass.  The prize is not proved.")
