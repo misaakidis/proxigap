@@ -10430,5 +10430,41 @@ bits, which on the orbit must reproduce §212's orientation-parity law; then use
 configuration is two points. Not done here. The (O) residual at kinks and (D) are untouched. The prize is not proved.
 
 
+## 217. The lift law as parity halves: a lift is a sign flip, the lifted certificate is the difference of the two parity halves of the plain one, the flip acts only when the halves agree beyond one turn past their depth, random halves never agree beyond one turn, and the orbit's accidents are the halves agreeing to one and a half, one and three quarters, and two turns `[P]` / `[T]` / `[D]` harness `o026qx`
+
+*Continuing §216's programme (the second Witt coordinate as a function of the lift bits) by the shortest route: at the sampling point a lift of
+the points `A` by `n` is exactly the sign flip `x_a ↦ −x_a`, so no δ-ring computation is needed to see how the lift bits enter.* `[D]`
+
+**The lift law** `[P]` (claim 1). Split the certificate by the parity of the `A`-exponent of its monomials, `G = G_e + G_o`. Then
+`G^A := G(−x_A) = G_e − G_o`, with `G_e = (G + G^A)/2`, `G_o = (G − G^A)/2`; equivalently `G^A = Σ_d (−2)^d D_A^{(d)}G` with `D_A` the
+Hasse–Euler derivatives along `A`, so the odd half is the Euler derivative to leading order, `G_o = E_A − 2E_A^{(2)} + …`. With `c = v(G_e)`,
+`c′ = v(G_o)`, `d = v(G_e − G_o)`:
+
+**`v(G) = min(n + c, d)` when `c = c′` (off the tie `d = n + c`); the flip changes the depth iff the halves agree beyond one turn past their
+common depth, and then the two readings are `n + c` and `d`.** If `c ≠ c′` both readings are `min(c, c′)`.
+
+This is §162's "lifts act only at equality" with its mechanism: the lift bits enter the certificate through the parity split of the wound
+counts, and a sign flip is invisible unless the two halves cancel each other to more than a turn.
+
+**The orbit's 128 sign patterns** `[T]` (claims 2, 3). Plain depth `164 = n + 100`. Sixty-four patterns are active: `c = c′ = 100` and
+`d = 196` (32 patterns, §212's loss class), `212` (16), `220` (8), `228` (8), the lift accidents; fifty-six are inactive: `c = c′ ∈ {132, 148, 156}`
+with `d = 164`; eight are degenerate (`A` empty or full, and six with `c ≠ c′`). The counts are symmetric under complement, a global sign. In
+ratio form, `v(G_o/G_e − 1) = d − c` takes only the values `8, 16, 32` (inactive, inside the first turn) and `96, 112, 120, 128` (active: one and a
+half turns for the loss class, then `+16, +24, +32`, which are §213's accidents, up to exactly two turns). **The orbit's accident is the two
+parity halves of its certificate agreeing to two turns, `228 = 100 + 2n`; the loss class is agreement to exactly a turn and a half.**
+
+**Random halves agree by at most one turn** `[T]` (claim 4). On every sign pattern of ten random chiral seven-sets and ten two-pair seeds at
+`64` and thirty random seven-sets at `32` (6400 certificates), `d − c ≤ n`, with the maximum `n` attained at both levels; nothing between
+a turn and the orbit's turn and a half. So the orbit is exceptional twice over: its halves agree past one turn at all (the loss class), and
+then past one and a half (the accidents).
+
+**Reading** `[D]`. §216 asked for the second Witt coordinate as a function of the lift bits; the answer is that the lift bits act by signs on
+monomials, so the mod-4 layer of a lifted certificate is read off the parity split of the plain one, and the accident is how far the two
+halves agree modulo `4` beyond their common depth. (W\*) on sign flips is the statement **`v(G_o/G_e − 1) ≤ 2n`: the two parity halves of a
+certificate are never congruent modulo `8` relative to their size.** The data say `≤ n` generically and `= 2n` only on the one shape of §214,
+so the symbolic question is now about the parity split of the §204 closed form: the odd-`A` monomials of the Vandermonde sum against the
+even ones, and why their ratio can reach `1 + 4·unit` only when two squares of one octagon counter-rotate. The prize is not proved.
+
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
