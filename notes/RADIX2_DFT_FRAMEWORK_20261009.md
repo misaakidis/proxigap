@@ -11245,5 +11245,27 @@ pair-sums exhaust the arc, and the complementary-angle identity does the whole j
 is consistent with the 16-gon arcs producing no accident in §235's census. The prize is not proved.
 
 
+## 237. The phase resonance: an accident needs a square, an antipodal pair and a point at the octave phases `0, π/16, π/8`; with the square's lifts fixed, the pair at phase `+4` and the point at `+8` modulo the octagon's cell produce accidents on a quarter of the readings and every other phase combination produces none; a full octagon one fold down produces none in any chirality class `[T]` / `[D]` harness `o026rx`
+
+**The census** `[T]` (claims 1–3). Fix the half-octagon arc `{1, 17, 33, 49}`, the lifts of a square one fold down, with all sixteen lifts of its
+vertices, and add an antipodal pair `(p, p+32)` at phase `f_p` and a singleton at phase `f_q`, phases taken modulo `16`, the octagon's cell,
+relative to the anchor, each at two absolute placements. Of the nine combinations `f_p, f_q ∈ {4, 8, 12}`, exactly one is resonant:
+**`(f_p, f_q) = (4, 8)`, the pair at `π/16` and the point at `π/8` from the square, with `16` deviations in `64` readings**; the other
+eight give none in `416`. This is the orbit's own pattern, `1, 5, 9` with the square at `1`. Half-octagons with three random extras give
+no deviation at level `32` (`112` readings) or `64` (`192`), and in §235's half-octagon census the one deviating base is the one whose extras
+happen to realise `(4, 8)` — square at `9`, pair at `13`, point at `1` — while the base with the same pole order and phases `(8, 12)` is
+silent. A full octagon one fold down, the half-16-gon with one extra and all `128` sign patterns on its vertices, gives no deviation in any
+chirality class of its signed resultant.
+
+**The reading** `[D]` (claim 4). The square is the fourth harmonic of the circle, the antipodal pair the second, the point the first. Placed
+at the partial rotations of consecutive octaves, `0, π/16, π/8`, they alias onto one phase under the fold and interfere at the sampling
+point; at any other phases they do not. The flip parity of §236 is the half-turn rotation of the square's resultant that switches the
+interference from constructive to destructive, and the pole order of §234, two here, counts the independent collisions available for the
+tie. So the hard case of the whole problem is a resonance condition: finitely many phase equations between sub-polygons of consecutive
+sizes, one partial rotation per octave, which is why random configurations never deviate and why the deviations of §235 all came from one
+shape. The mass of the accident should then be a function of three resultants at three angles, the trigonometry of §236 extended by one
+octave. The prize is not proved.
+
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
