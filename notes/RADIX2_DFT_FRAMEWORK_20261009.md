@@ -10910,5 +10910,53 @@ is never divisible by one more power of two than its Lucas order allows — turn
 about `log₂ N` octaves of integer coordinates built from complement paths and carry runs. The prize is not proved.
 
 
+## 228. Least action and Noether for the fold: the depth is the least action over the coefficients, position plus turns; the symmetry that trades a turn of position for a factor two is anomalous by the turn unit `u_n = c_n^{2^k}/2 ≡ −1` to exactly one and a half turns; a two-coefficient tie cancels by exactly one turn, or one and a half when the residues agree modulo four, and the depth after a tie is the least action of what remains `[P]` / `[T]` / `[D]` harness `o026ro`
+
+*The variational reading of §§226–227.* `[D]`
+
+**The action** `[P]` (claim 1). For the real certificate `Q = Ψ/y₂ ∈ Z[c]` at level `n = 8·2^k`, give each coefficient the action
+**`S_k(e) = e + 2^k·v₂(Q_e)`**, its position plus its turns (a turn is `2^k` positions, `v(2) = 2^k`). Then `d_n(Q) ≥ min_e S_k(e)`, with
+equality when the minimiser is unique: this is the ultrametric inequality, the Newton polygon of §205 read with the fold slope `−2^k`. As a
+function of the level the depth is the Legendre transform of the polygon `{(e, v₂(Q_e))}`: the support line of slope `−2^k` touches it at
+the minimising coefficient, and the slope conjugate to the level, `∂d/∂(2^k)`, is that coefficient's number of turns — the turn count is the
+momentum conjugate to fold time. The classical limit is a level above the Lucas order: then the carry-free coefficient `e = j` with
+`v₂ = 0` has the least action `j` alone, and the depth is the Lucas order (the one-turn lemma, §226). Below the Lucas order several
+coefficients compete at the same action and the depth is a question of interference. On the sixteen lifts of the orbit at `256, 128, 64`
+the minimiser is unique on `44` of the `48` readings and the depth is the least action there; the four others are the two-coefficient ties
+at `64` of the lifts with Lucas order `24` of `Q`, between `(24, Q₂₄ odd)` and `(16, Q₁₆ ≡ 2 mod 4)`.
+
+**The symmetry and its anomaly** `[P]`/`[T]` (claim 2). The action is invariant under `(e, m) ↦ (e − 2^k, m + 1)`: a full turn of position
+for one factor of two. Noether's theorem would make this a conservation law if the symmetry were exact in the ring; it is not. It is
+realised by the unit **`u_n = c_n^{2^k}/2`**, the ratio of a turn of position to the factor two, and the unit is not one:
+**`v(u_n − 1)` = one turn and `v(u_n + 1)` = three halves of a turn, exactly**, for `k = 2, …, 6` (at `k = 1`, `u = 1`: `√2² = 2`). In
+the adder, `c^{2^k}` is the sum of the runs of `2^k` ones; the classical run counts to the top and drops there, giving `2`; the rest are deeper;
+and the sign comes from `c^{2^{k−1}} = φ^{k−1}(c) + 2A`, which gives `c^{2^k} − 2 = 4A(φ^{k−1}(c) + A)`, two turns exactly. So the turn unit
+is minus one to a turn and a half: the anomaly of the turn symmetry is `u_n + 1`, and its depth, three halves of a turn, is the number that
+governs every tie.
+
+**The tie** `[P]` (claim 3). A tie between `e` (`Q_e` odd) and `e − 2^k` (`Q_{e−2^k} ≡ 2 mod 4`) sums to
+`Q_e c^e + Q_{e−2^k} c^{e−2^k} = 2c^{e−2^k}·(u_n Q_e + Q_{e−2^k}/2)`,
+and since `u_n ≡ −1` to a turn and a half, the bracket has valuation `v₂(Q_{e−2^k}/2 − Q_e)` turns when that is one, and exactly three halves
+of a turn when the two odd residues agree modulo four. **A two-coefficient tie cancels by exactly one turn, or exactly one and a half**; it
+cannot cancel more, because the anomaly is exactly that deep, and it cannot cancel less, because the residues are both odd. On the four ties
+at `64`: three agree modulo four and the pair cancels to `36 = 24 + 12`, one differs and the pair cancels to `32 = 24 + 8`; in all four the
+pair is deeper than the rest, so the depth is the depth of the remaining coefficients — `26, 26, 28, 27` — whose own least action, `25`, is
+itself a tie that cancels. Ties nest: the depth is the first action at which the interference is not complete.
+
+**Noether's charge** `[D]`. The quantity the symmetry conserves is the alternating parity of the turn index: since `u_n ≡ −1`, a set of
+coefficients tied at one action interferes as `Σ (−1)^{m_i}·(odd residues)` modulo the anomaly; the tie is destructive when this charge is even,
+and the strength of the destruction is the order of vanishing of the tied residues' polynomial at `u_n`, with the Taylor coefficients at `−1`
+the binomial moments of the turn indices — Pascal across the mods once more. For two coefficients the charge is always even and the order is
+one or three halves. This is the mechanism behind the half-turn cap of §222 and the `3n/4` of §225, which are the same number in the two
+normalisations.
+
+**What turn conservation needs** `[D]` (claim 4). After a tie at action `S` inside the `q`-th turn, the depth is decided by the remaining
+coefficients; turn conservation holds iff some remaining coefficient has action below `(q+1)·2^k`, i.e. the Lucas skeleton has a coefficient
+within the turn beside the tied ones, or a deeper coefficient within reach. On the orbit the next odd coefficients of the skeleton, at
+`26, 27, 28`, provide it. The open statement is therefore not about the size of a cancellation — that is fixed at one or one and a half turns
+by the anomaly — but about the spacing of the certificate's coefficients: no gap of a full turn in the Newton polygon right after a tie. The
+prize is not proved.
+
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
