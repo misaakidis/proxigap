@@ -10714,5 +10714,44 @@ the monomial cloud reads "at a tie the doubled cloud's sum is at most half a tur
 on the Lucas order's radii `a + b` (§XXIII (G1)). The prize is not proved.
 
 
+## 224. The Witt vector of the certificate: the fold chain is the ghost vector of one Witt vector whose coordinates are the arithmetic jets of the certificate, integral and never undefined; the depth at every fold is the ghost odometer; a conserved fold has no tie, an accident is the minimal ghost terms tying and cancelling by half a turn, and a death is the minimal terms cancelling completely `[P]` / `[T]` / `[D]` harness `o026rk`
+
+*The expert framing: `Z[ζ]` with the Frobenius lift `φ(ζ) = ζ²` is a δ-ring (Joyal, Buium), `δ(a) = (φ(a) − a²)/2`, and the fold of a
+configuration is `φ` applied to its certificate. The extremal and undefined situations of the chain (ties, deaths, the `None` valuations)
+are glued by passing from the chain to the Witt vector behind it.* `[D]`
+
+**The Witt vector** `[P]` (claims 1, 2). The ghost components `w_h = φ^h(Ψ) = Ψ(S^{2^h})` are the certificates along the fold chain. By the
+Dwork–Joyal lemma they are the ghosts of a Witt vector with integral coordinates, `w_h = Σ_{i≤h} 2^i x_i^{2^{h−i}}`, and the coordinates are the
+arithmetic jets of the certificate:
+
+**`x₀ = Ψ`, `x₁ = δΨ` (`= −e₂` of the monomial cloud, §222's defect halved), `x₂ = Ψ²δΨ + (δΨ)² + δ²Ψ`, …**
+
+universal polynomials in `Ψ, δΨ, δ²Ψ, …`. Checked exactly, with integrality of `x₁, x₂, x₃`, on the orbit, its accident lift and four random
+sets at `256`. The Witt coordinates are finite for every configuration, including the dead ones: they are the object that never becomes
+undefined, and the chain's depths are read from them.
+
+**The ghost odometer** `[P]` / `[T]` (claim 3). In level units, `v(w_h) = min_i (i·n + 2^{h−i}·v(x_i))` at every fold without a tie: the
+`i`-th coordinate contributes `i` turns plus its own depth doubled `h − i` times, which is §§105, 210's "turns plus doubled positions" as the
+Witt formula. `v_n(w_h) = 2^h·(depth at level `n/2^h`)` wherever that level is live, so the ghost vector *is* the chain.
+
+**The extremal situations, glued** `[T]` (claim 4). On the orbit's accident lift `(1, 5, 9, 17, 33, 37, 113)` at `h = 2` (the fold into `64`) the
+terms `x₀⁴` and `2x₁²` tie at `784` (`4x₂` sits at `976`) and cancel to `848`: the accident is a tie of the minimal ghost terms cancelling by
+`64`, half a turn of the level entered. At `h = 3` (the dead fold into `32`) the two minimal terms `2x₁⁴` and `8x₃` tie at `1312` and cancel
+completely, `w₃ = 0`, while `x₀⁸` and `4x₂²` sit at `1568` and `1440`; on the plain orbit all four terms tie at `1312` and cancel. So the
+hierarchy of the chain is one rule read on the ghost sum: *no tie* (conserved), *tie with partial cancellation* (accident, bounded), *tie
+with complete cancellation* (death, a wall). The `None` of a dead level is not undefined: it is a ghost component equal to zero with finite
+coordinates behind it.
+
+**The tie lemma in jet form** `[C]`. §223's one open statement reads: **when minimal terms of a ghost sum tie, they cancel by at most half a
+turn unless they cancel completely.** In the cloud's symmetric functions the first case is `v(p₁⁴ + 2e₂²) ≤ v(2e₂²) + n/2` at the tie
+`4v(p₁) = n + 2v(e₂)`, i.e. the fourth power of the certificate against twice the square of its pair sum. Complete cancellation is the
+wall (an antipodal pair in the fold, §116), so the lemma is a dichotomy: a tie is either a wall or costs at most one Gauss sum.
+
+**Reading** `[D]`. This is the framing the experts would reach for: the certificate's Witt vector in the δ-ring `Z[ζ_{2^∞}]`, whose tilt is the
+ray `F₂[[T^{1/2^∞}]]` of §200 with the fold as its Frobenius; the Witt coordinates are iterated `p`-derivations (Buium's arithmetic jets);
+the ghost formula is the odometer; the walls are the ghosts' zeros; and the whole safety half is one dichotomy about ties among the terms of
+a ghost sum of Teichmüller representatives. The prize is not proved.
+
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
