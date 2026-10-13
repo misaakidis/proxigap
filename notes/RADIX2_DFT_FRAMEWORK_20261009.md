@@ -11149,5 +11149,30 @@ the constant made local: the torsion point repels the zeros of the certificate t
 configuration. What is proved here is the decomposition; what is open is the bound on the mass. The prize is not proved.
 
 
+## 233. The accident is a regular orbit: the `2^k` zeros that enter the residue disk sit at one common distance from the torsion point, one per Galois conjugate, the mass is `2^k` times the common approach, and the half-turn law is a per-zero statement — no zero of the Pell product approaches a 2-power torsion point by more than half a side beyond its radius `[P]` / `[T]` / `[C]` harness `o026rt`
+
+**The tree** `[P]` (claim 1). The conjugates of `c_n` sit at distances `2^{v₂(t)+1} + 1` from it (§232), the nearest at `3`. A zero `ρ` of `Q` with
+`v(ρ − c_n) = 1 + a` and `a < 2` is therefore at the same distance `1 + a` from every conjugate. If the zeros in the residue disk form one
+orbit with one zero attached to each conjugate at a common approach `a`, then every zero is at distance `1 + a` from `c_n` and
+**mass `= 2^k·a`**. An approach `a ≥ 2` would put zeros inside the Krasner radius of the torsion point, the orbit would weigh at least
+`2^{k+1}`, two turns, and turn conservation forbids it. So turn conservation is `a < 1` and the half-turn law is `a ≤ 1/2`, per zero.
+
+**The orbit is regular** `[T]` (claims 2, 3). On the four accident lifts of the orbit at `64` the Newton polygon of the Taylor expansion at
+`c_n` is a single segment from `(0, depth)` to `(8, mean value)`: every intermediate point lies on or above the line of slope `−(1 + a)`,
+`a = mass/8`, and the endpoints lie on it. The eight zeros are at the common distance `1 + a` with **`a = 1/4, 1/4, 3/8, 1/2`**, the orbit is
+regular, and the mass `2, 2, 3, 4` is `8a`. The derivative is at most one side shallower than the certificate, `v(Q′) − v(Q) ∈ {+2, 0, 0, −1}`,
+never below `−(1 + a)`: Rolle's form of the same fact. On the twelve other lifts at `64` and all sixteen at `128` the residue disk is empty.
+
+**What the mass quantum is** `[D]`. The mass is an integer number of sides, trivially, and the approach `a = mass/2^k` is a multiple of
+`1/2^k`: one side shared by the whole orbit. There is no mass gap beyond one side; the content of the problem is entirely the upper bound.
+Note the gap between the observed bound `a ≤ 1/2` and the Krasner radius `a < 2`: the zeros of the certificate stay a factor four away from
+the distance at which they would have to contain the field of the level.
+
+**The conjecture, per zero** `[C]` (claim 4). *For every live configuration and level and every zero `ρ` of the Pell product,
+`v(ρ − c_n) ≤ v(c_n) + 1/2` in `c`-units*, i.e. `v₂(ρ − c_n) ≤ 3/2^{k+1}` in absolute terms, uniformly in the configuration. This is the
+sharpest form the session has reached: one inequality about one zero and one torsion point, with a constant that is the midpoint of a side.
+It implies the half-turn law (mass `≤ 2^{k−1}`), hence turn conservation, hence §223's bound with no chain. The prize is not proved.
+
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
