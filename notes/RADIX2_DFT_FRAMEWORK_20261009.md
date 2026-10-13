@@ -10753,5 +10753,37 @@ the ghost formula is the odometer; the walls are the ghosts' zeros; and the whol
 a ghost sum of Teichmüller representatives. The prize is not proved.
 
 
+## 225. The tie lemma as an approximation of the sine unit: at a tie the certificate squared over its p-derivation is equidistant from the two square roots of `−2`, the gain is twice its closeness to them minus a turn, and the half-turn cap says that closeness never exceeds three quarters of a turn `[P]` / `[T]` / `[C]` harness `o026rl`
+
+*The one open statement of §§222–224 in its sharpest form, as one number per configuration.* `[D]`
+
+**The invariant** `[P]` (claim 1). With `x₀ = Ψ`, `x₁ = δΨ` the first two Witt coordinates (§224) and `√−2 = ζ₈ − ζ₈^{−1}` the sine unit of the
+octagon (§XXII), put
+
+**`ρ(S) = v(x₀² − √−2·x₁) − v(x₁)`.**
+
+The two roots `±√−2` differ by `2√−2`, at `3n/2` relative to `x₁`, so `ρ` is the same for either sign whenever it is below `3n/2`: the ratio
+`Ψ²/δΨ` is equidistant from the two square roots of `−2`. The minimal ghost terms at the second fold are `x₀⁴` and `2x₁²`; a tie is
+`v(x₀²) = v(√−2 x₁)`, i.e. `ρ ≥ n/2`, and the gain at the tie is **`2ρ − n`**. Off a tie, `ρ = min(2v(Ψ) − v(δΨ), n/2)`: below `n/2` in the
+conserved class (`ρ = n −` the margin `v(δ) − 2v(Ψ)` of §222), exactly `n/2` in the capped class.
+
+**The data** `[T]` (claims 2, 3). On the sixteen lift patterns of the orbit at `256`: `ρ = n/4` on the eight plain patterns, `n/2` on the four
+loss patterns, and `160, 160, 176, 192` on the four accident patterns (gains `64, 64, 96, 128`), i.e. `5n/8, 5n/8, 11n/16, 3n/4`. On forty
+random seven-sets and the two-pair seeds live through level `64`: `ρ ∈ {4, 16, 32, 64, 112}`, no ties, all conserved. One instructive
+failure on the way: a random set with `ρ = 208 > 3n/4` turned out to have two points coinciding at level `64` (`9 ≡ 137 mod 128`), an event
+whose jump is the restriction rule's, not a tie; the invariant is a statement about live folds, as in §223.
+
+**The lemma** `[C]` (claim 4). **`ρ(S) ≤ 3n/4` for every configuration and level.** Equivalently: a tie cancels by at most half a turn
+(§222); the gain at a seed level is at most half a turn of that level (§223); the two parity halves agree by at most two turns (§217). In
+words: *the certificate squared over its own p-derivation never agrees with the sine of 45° beyond three quarters of a turn.* The cap is
+attained exactly once in the data, on the orbit's pattern with gain `128`.
+
+**Why this is the right form** `[D]`. It is one valuation of one element of `Z[ζ]`, `x₀² − √−2x₁ = Ψ² − √−2·δΨ`, built from the certificate
+and its first arithmetic jet; the constant `3n/4` is the octagon's own length (`√−2` is a half turn, `1 − ζ₈` a quarter turn); and the
+statement is the same for every `N` and every level. Its exact-equality case, `Ψ² = √−2·δΨ` to infinite order, is the wall (an antipodal
+pair in the fold, where the ghost vanishes), so the lemma is the quantitative shadow of Lam–Leung in the variables of §224. The prize is not
+proved.
+
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
