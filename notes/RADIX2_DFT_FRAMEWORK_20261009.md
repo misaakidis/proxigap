@@ -11005,5 +11005,60 @@ anomaly and deaths appear. The critical parameter is the Lucas order per turn, `
 live reading and infinite at a death. The prize is not proved.
 
 
+## 230. The core as a diagonal argument with infinite descent: at a live level the rows below the Lucas row are divisible by two to their distance in turns, every ray carries two bits — the parity of the Lucas row and whether the lower rows reach the Lucas turn — the depth is the first ray where they disagree, and turn conservation says the early coefficients never predict the Lucas row on every ray; the descent between levels is exact; what Iwasawa's μ = 0, Birch–Swinnerton-Dyer and Siegel say about it `[P]` / `[T]` / `[D]` harness `o026rq`
+
+*The matrix of the level.* `[D]` Write the coefficients of `Q = Ψ/y₂` as the matrix of the level `n = 8·2^k`, `M[q][r] = Q_{q·2^k + r}`, rows the
+turns and columns the rays of §229. The Lucas entry `(q₀, r₀)` is the first odd entry in reading order; every entry before it is even.
+
+**Descent** `[P]` (claim 1). The Euler characteristics of consecutive levels are tied exactly:
+**`χ^{(k−1)}_{r′} = Q_{r′}(4) − 2·Q_{r′+2^{k−1}}(4)`**
+with the column polynomials of level `k`: the level below reads each column at the square of the square and pairs the antipodal rays with the
+weight `−2`. This is the ghost relation `Ψ(S²) = Ψ² + 2δΨ` of §224 on the polar plane: the square is `X ↦ X²`, the defect is the antipodal
+partner weighted by `−2`. Exact on every level pair of thirty-two sets.
+
+**The staircase** `[T]` (claim 2). At every live level, **every entry below the Lucas row is divisible by `2^{q₀−q}`**: the Newton polygon lies
+above the staircase of slope `−1/2^k` through the Lucas point. This holds at every live level of thirty-two sets, at every scale from `2^k = 4`
+to `64`, and fails only at dead levels, where the coincidence or the antipodal pair has already collapsed the certificate. So no ray is early:
+the lower rows of every ray have at least `q₀` turns, and the depth at a live level is never below the Lucas turn.
+
+**The two bits** `[P]` (claim 3). Given the staircase, each ray `r` carries `d(r) = M[q₀][r] mod 2`, the parity of the Lucas row, and
+`e(r) = [ the lower rows of the ray sum, with weight (−2)^q, to exactly q₀ turns ]`; the rows above the Lucas row contribute multiples of
+`2^{q₀+1}`. Hence
+**`v₂(χ_r) = q₀ ⟺ d(r) ≠ e(r)`,**
+and by §229 the depth is `r* + 2^k·q₀` with `r*` the first disagreeing ray. A loss is a disagreement before the Lucas ray (`r* < r₀`: the
+lower rows reach the turn where the Lucas row is even); a tie at the Lucas ray is `e(r₀) = 1`; a gain is a tie at `r₀` with the first
+disagreement after it. On the `42` live readings below the Lucas order (`26` with `q₀ = 1`, `8` with `q₀ = 2`, `8` with `q₀ = 3`) the number
+of disagreeing rays is between `1` and `11`, never `0`; the tie at the Lucas ray occurs on the four accident lifts and on two of the four loss
+lifts at `64`; the four losses are disagreements at `r* = 0`.
+
+**The diagonal** `[D]` (claim 4). Turn conservation at a live level is now one sentence: *the bit function `e`, computed from the rows below the
+Lucas row, differs from the Lucas row's parity `d` on at least one ray.* Its negation is a configuration whose early coefficients predict its
+own Lucas row column by column — a fixed point of self-prediction across a full turn. Cantor's argument would exhibit the ray where they must
+differ; what it needs is an invariant that the two bit functions cannot share, and the candidates are the parities `Σ_r d(r)` (the weight of the
+Lucas row of the skeleton, a function of the exponents' bits by Lucas's theorem) and `Σ_r e(r)` (a function of the second 2-adic digit of
+the certificate). The descent (claim 1) carries the question from level to level: the level below reads the same columns at `4` instead of
+`−2`, so a fixed point at level `n` is a constraint on the level `n/2` reading as well, and the staircase (claim 2) is what the descent
+preserves at live levels. Fermat's descent would close if a fixed point at `n` forced one at `n/2` down to the bottom, where the ring is `Z`
+and no cancellation is possible; the gap is that a loss (a disagreement before `r₀`) breaks the chain, and §223's geometric series is the
+quantitative form of what survives it. Not proved.
+
+**What the three theories say** `[D]`. *Iwasawa and Ferrero–Washington.* The chain of levels is the cyclotomic `Z₂`-tower, the certificates
+along it are an Euler system in the sense of the norm relation `Ψ(S²) ≡ N(Ψ(S)) mod 2` (the defect is the Euler factor), and the depth along the
+tower is an Iwasawa invariant: turn conservation says the 2-adic valuation of the certificate stays within one turn of the Lucas order at every
+level, i.e. **`μ = 0`** for this Euler system. Ferrero and Washington proved `μ = 0` for abelian fields by showing that the `p`-adic digits of
+the relevant sums cannot all vanish — a Lucas-digit argument of the same shape as the diagonal above; Sinnott's algebraic proof via
+`Γ`-transforms of rational functions applies to exactly the kind of object the certificate is, a rational function (the Pell product) read
+along the tower. That is the technique the diagonal is asking for. *Birch and Swinnerton-Dyer.* The analytic order of vanishing is the
+depth; the algebraic rank is the Lucas order `4N + a + b`, counted from the configuration and its two radii; the excess is the Tate–Shafarevich
+part, and §228 says the invisible part is finite and bounded — at most one and a half turns per tie, resolved by spacing. Kolyvagin's method
+bounds Sha by an Euler system with a descent along the levels: the structure is ours, with the Witt coordinates of §224 as the compatible
+classes. *Siegel.* Two things. The tie lemma is a unit equation: the residues of the certificate approximate the turn unit `u_n` 2-adically,
+and Siegel–Mahler finiteness is the qualitative version of the bound `v(u_n + 1) = 3/2` turns; the quantitative constant comes from the adder,
+not from heights (Liouville is a full turn too weak). And Siegel's local–global principle is the product formula for the certificate: the depth
+is `v₂` of the norm, the norm is the product of the archimedean sizes of the Galois conjugates (§XXIV, §200), so the 2-adic mass at a level is
+the archimedean mass of the orbit; the ineffective exceptional case — a Siegel zero — is a configuration with one abnormally deep level, and
+the repulsion of exceptional zeros is §223's geometric series: the gains of a chain sum to less than a turn. The prize is not proved.
+
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
