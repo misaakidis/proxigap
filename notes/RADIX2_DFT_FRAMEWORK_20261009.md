@@ -10383,5 +10383,52 @@ one polynomial of degree `n` in `Z₂[T]` whose mod-4 layer is set by the lift b
 reproduces the sampling polynomial modulo `4` through that digit. The prize is not proved.
 
 
+## 216. The polygon in Pascal's triangle, the collision signature, and the Witt window: read modulo `2^{h+1}` the row of the level is the polygon folded `m − h` times, modulo `4` it is an antipodal pair, a horizon factor's mod-4 layer is Frobenius-invariant along the chain, and the accident is the order at which the second Witt coordinate departs from the collision signature `[P]` / `[T]` / `[D]` harness `o026qw`
+
+*The user asked to see the polygon in Pascal's triangle and then how to use it. This section is the answer and the first use: (W\*) on the
+orbit as a departure from a collision signature.* `[D]`
+
+**The polygon is a row of the triangle** `[P]` (claim 1). The `2n`-gon is the root set of `x^{2n} − 1`, which in the level's expansion unit
+`π = x − 1` is row `2n` of Pascal without its leading `1`; the odd vertices, the chiral points, are the roots of `(1 + π)^n + 1`, row `n` with `1`
+added at the constant term, the sampling polynomial of §215. Read modulo `2` the row is `1 + T^n`: every vertex collapses onto `1`. Read modulo
+`2^{h+1}` the surviving entries are exactly the positions that are multiples of `n/2^h`, and their values are the entries of row `2^h`:
+
+**`(1 + T)^n + 1 ≡ (1 + Y)^{2^h} + 1 (mod 2^{h+1})`, `Y = T^{n/2^h}`,**
+
+i.e. `C(2^m, i·2^{m−h}) ≡ C(2^h, i) (mod 2^{h+1})` (checked for `m ≤ 10`). So the Kummer layers of the level's row are the polygons of the
+earlier levels: modulo `4` the 2-gon, modulo `8` the square, modulo `16` the octagon, the full `2n`-gon only at the top digit. Reading one more
+digit of the row undoes one fold; this is §XVII's ruler upgraded from valuations to entries, and the Galois filtration of §XVIII read on
+coefficients. **Modulo `4` the sampling polynomial is `2 + 2T^{n/2} + T^n = x^n + 1`, the certificate of an antipodal pair** (§116), the one exact
+right angle. Hence the forbidden pattern of §215 — the horizon factor congruent to the sampling polynomial modulo `(4, T^{n/2+1})` — is the
+signature of an antipodal collision: an accident beyond the half turn needs a non-collision to carry a collision's mod-4 signature on the
+half-turn window.
+
+**A horizon factor's mod-4 layer is Frobenius-invariant along the chain** `[P]` / `[T]` (claim 2). Folding the exponent vector sends
+`g_k(T)` to `g_{2k}(T) = g_k(2T + T²) ≡ g_k(T²) + 2T·g_k′(T²) (mod 4)`. A slope factor whose skeleton is `T^{2^a}` has even derivative, so its
+layer moves by Frobenius alone, `A ↦ A(T²)`, while the accident doubles with the level units. On the pattern `(1, 5, 9, 17, 33, 37, 113)` the
+doubled vector at `128` has `j₀ = 392`, a horizon cluster of `128` zeros, accident `32 = 2·16`, and its window is the level-64 window in `T²`
+with every odd position zero. So whether a cluster carries the collision signature is decided once, by the integer exponent vector (the lift
+bits, §212), and transported; the accident appears when the shell reaches the cluster (§213). For the whole series the derivative term is the
+derivative of the Lucas skeleton, which §204 gives in closed form: the second Witt coordinate evolves by Frobenius plus the derivative of a
+known Vandermonde.
+
+**The Witt window against the collision signature** `[T]` (claim 3). With `W = Q·T^{n−j₀}` restricted to degrees `≤ n/2` (`Q = g₁/U₀` the
+second Witt coordinate divided by the mod-2 unit, §215), on all sixty-four edge choices of the orbit's three squares at `64`:
+
+**`acc = ord_T( W + 1 + T^{n/2} )`**
+
+whenever a horizon cluster exists (sixteen edges: `16` on eight, `24` on four, `32` on four, the last the saturated case with no `T^{n/2}` term),
+and on the other forty-eight edges `Q` has no term at `T^{j₀−n}` (no cluster on the shell). The accident is the order at which the certificate's
+second Witt coordinate departs from the antipodal signature; (W\*) upward on this orbit is `W ≠ 1 + T^{n/2}`.
+
+**How to use it** `[D]`. (W\*) is now a statement about one object with a closed-form input: on the half-turn window below the first-turn
+position, the second Witt coordinate of a collision-free configuration is never the 2-gon pattern. The route: compute `g₁` symbolically from
+the δ-ring form (the peer lane's `S₁ = T^{10}((1 − 2c_N)σ² + 2W_sign − 4F)`, §27.8 of the Kummer note) and read its window as a polynomial in the
+exponents, as §204 did for `g₀`; subtract the antipodal signature of §116 and compute the order of the difference as a function of the lift
+bits, which on the orbit must reproduce §212's orientation-parity law; then use claim 1 as the induction, a mod-`2^{h+1}` statement about the
+`2n`-gon being a full-precision statement about the `2^{h+1}`-gon, to push the window condition down to level `2`, the end of time, where the
+configuration is two points. Not done here. The (O) residual at kinks and (D) are untouched. The prize is not proved.
+
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
