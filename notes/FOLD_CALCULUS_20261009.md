@@ -690,5 +690,28 @@ analogue: how deeply the differences of a subcube-free `N`-set can be balanced. 
 uniform in `N`, and the orbit's `t* = 10` is where seven points balance their differences modulo `16`. The prize is not proved.
 
 
+## XXVI. The first radius censused: over every live seven-set at level 64 the first unbalanced pattern depth is at most 16, so the first Gram radius is at most 60; every deeper balance contains an antipodal pair; the distribution decays geometrically; and the maximum grows with the number of points and the level `[T]` harness `o026rj` / `[D]`
+
+*§XXV's closed form `a = 4t* − 4` made exhaustive at one level.*
+
+**The census** `[T]` (claims 1–3). With `t*(S) = min{t : Σ_{i<j}s_t(j_i − j_j) odd}` and a set *live* when it has no antipodal pair:
+
+- Level `64`, `N = 7`: of the `3,365,856` seven-sets, `1,464,320` are live (the count of the peer census, §120). On the live sets `t*` takes the
+  values `4, 6, 8, 10, 12, 14, 16` with counts `720896, 360448, 212992, 81920, 40960, 24576, 22528`: roughly half, a quarter, an eighth and so on,
+  a geometric series over the pattern depth, the Igusa series of §XIX's discussion in its simplest form. The maximum `16` is attained first
+  at `(0, 1, 2, 3, 4, 6, 9)`, so **the first Gram radius of every live seven-set at `64` is at most `60`** (the unit corrections of §XXV only
+  lower it). The `31,456` sets with `t* > 16` all contain an antipodal pair: beyond `n/4` a balanced pair-difference multiset forces a
+  coset, which is Lam–Leung for the difference multiset at this level.
+- Level `64`, `N = 5`: live sets reach `t* = 24` at `(0, 2, 4, 8, 28)`; the bound is not monotone in `N`.
+- Samples of `200,000` live sets: `N = 9` at `64` reaches `42`, `N = 7` at `128` reaches `32`: the maximum grows with `N` and with the level.
+
+**Reading** `[D]`. The first radius is now a finite combinatorial quantity with an exhaustive bound at the prize-relevant level for seven
+points, obtained from the closed form alone, without a certificate computation. The bound `t* ≤ n/4` for live seven-sets at `64` is the
+statement that a difference multiset balanced for all patterns `t ≤ n/4`, i.e. for all `s_t` of period dividing `n/2`, is the difference
+multiset of a set with an antipodal pair; whether that is a theorem for all `n` (and with what dependence on `N`) is the linear-algebra
+question of which parity patterns on `Z/(n/2)` lie in the common kernel of the `s_t`, and which sets realise them. The second radius is the
+same question for the order-four correlation `A₄`. The prize is not proved.
+
+
 *Status: technique note. §§I, II, IV, V, VIII (given §15), IX are the technique's own theorems; §§III, VI, VII, X, XI, XII are classical
 theorems placed in it; §XIII is the open statement. **The prize is not proved.***
