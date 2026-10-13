@@ -10466,5 +10466,42 @@ so the symbolic question is now about the parity split of the §204 closed form:
 even ones, and why their ratio can reach `1 + 4·unit` only when two squares of one octagon counter-rotate. The prize is not proved.
 
 
+## 218. The Pascal lift law: a lift is a Taylor series along the Euler field of the lifted points, modulo `4` the powers of the lift unit are `T^{mn} + 2mT^{mn−n/2}`, the lifted skeleton reads the binary digits of the A-exponent sums of the wound counts one turn per digit, the odd parity half is the Euler derivative, and the first digit already separates losses from accidents `[P]` / `[T]` / `[D]` harness `o026qy`
+
+*The symbolic form of §217's lift bits. A lift of the points `A` multiplies each `x_a`, `a ∈ A`, by the same `(1 + T)^n = 1 + u`, so the lifted
+series is the plain one moved along the one-parameter family `x_A ↦ x_A(1 + u)`: its Taylor series in `u` along the Euler field of `A`.* `[D]`
+
+**The law** `[P]` (claim 1). With `D_A^{(m)}` the `m`-th Hasse derivative along the Euler field of `A` (coefficientwise the binomial `C(e_A, m)`
+of the monomial's `A`-exponent sum `e_A = Σ_{a∈A} e_a`),
+
+**`g^A = Σ_m u^m D_A^{(m)} g`, and modulo `4`: `u^m ≡ T^{mn} + 2m·T^{mn − n/2}`, so `g^A ≡ Σ_m (T^{mn} + 2m T^{mn−n/2}) D_A^{(m)} g (mod 4)`,
+`g^A ≡ Σ_m T^{mn} D_A^{(m)} g (mod 2)`.**
+
+By Lucas, `C(e_A, m)` is odd iff the bits of `m` lie among the bits of `e_A`, so **the mod-2 skeleton of the lifted configuration reads the
+binary digits of the `A`-exponent sums of the wound counts, digit `m` shifted by `m` turns**: the lift bits enter the Lucas layer through
+Pascal's triangle on the exponent sums, exactly as §216's polygon enters through Pascal's rows. Below `T^{2n}` only `m ≤ 1` survives and the
+dependence on the lift bits is affine with increment `u·E_A`, `E_A` the Euler derivative, with no cross terms between lifted points; on the
+window of the accidents (above `2n`) the second and third derivatives enter, two and three turns down. Checked with jets of order `3` on the
+orbit `(1, 5, 9, 17, 33, 37, 49)` at `64`: the mod-4 identity holds on all `4n` coefficients for every single, double and triple lift (63 patterns).
+
+**The odd half is the Euler derivative** `[T]` (claim 2). For every single lift, `v(G_o) = n + v(E_a)` in the normalisation `G = 2i^NΨ`: the odd
+parity half of §217 is the Euler derivative exactly to leading order (the next Hasse term is two turns down). The values `v(E_a) − n` are `36`
+on the active singles `1, 17, 33, 49` (`= j₀ − 2n`), `68` on `5, 37` (`j₀ − 3n/2`), `116` on `9` (`j₀ − 3n/4`): the Euler derivative along an
+active point is exactly two turns shallower than the certificate, and §217's active condition `c = j₀ − n` is `v(E_a) = j₀ − 2n`.
+
+**The lifted skeleton and the first digit** `[T]` (claim 3). The Weierstrass degree of the lifted vector is the order of `Σ_m T^{mn} D^{(m)}ḡ`:
+`212, 228, 196, 196` for the singles `1, 17, 33, 49` and `164` for `5, 37, 9`. The first-derivative term alone gives `212, 220, 196, 196`: the
+first binary digit of the exponent sums already separates the loss class (carry-free order above the depth; the singles `1`, `17`, whose
+translation bit is set) from the accident class (`196`; the singles `33`, `49`); the second Hasse derivative, two turns down, only moves the
+lift of `17` from `220` to `228`.
+
+**Reading** `[D]`. §217 showed the lift bits act by signs on monomials; this section says how: as a Taylor expansion whose `m`-th term is the
+`m`-th binary digit of the `A`-exponent sums, placed `m` turns down, and whose mod-4 correction is the half-turn shift `2mT^{mn−n/2}` of the same
+digit. The symbolic question of §216 is now explicit: the Witt window of a lifted configuration is the window of `ḡ + T^nĒ_A + T^{2n}D^{(2)}ḡ`
+(mod 2) and its mod-4 companion, and the §212 law (orientation parity, translation) must be the statement that the first digit of `e_A` on the
+`4`-tuple monomials of §204 cancels the skeleton over one turn exactly when the two class-1 squares counter-rotate. Not derived here; the
+object is now a finite computation on the §204 monomials. The prize is not proved.
+
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
