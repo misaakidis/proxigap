@@ -11174,5 +11174,25 @@ sharpest form the session has reached: one inequality about one zero and one tor
 It implies the half-turn law (mass `≤ 2^{k−1}`), hence turn conservation, hence §223's bound with no chain. The prize is not proved.
 
 
+## 234. The order of the Landau pole: the torsion point of a level is a root of the certificate of multiplicity exactly one less than the number of antipodal pairs at that level; the pole is glued with the hole by dividing out the level's minimal polynomial, and the residue is the certificate of the restricted configuration `[T]` / `[D]` harness `o026ru`
+
+**The order** `[T]` (claim 1). At level `64`, on `36` constructed seven-sets with exactly one, two or three antipodal pairs `{a, a+64}` and
+the remaining points random, the multiplicity of `c₆₄` as a root of `Q = Ψ/y₂` — the first Hasse derivative that does not vanish there — is
+`0, 1, 2` respectively, with no exception. With §232's census (one pair never kills, two always do):
+
+**order of the pole = number of antipodal pairs − 1.**
+
+The orbit, with three pairs at `32`, has the double root found in §233's correction; a single pair is not a pole at all.
+
+**Landau poles and holes** `[D]` (claim 2). The deaths are the Landau poles of the fold: the finite levels where the depth, the running
+coupling, is infinite. They are glued with the hole of the level — the hole is the equation `φ^k(c_n) = 0` of the level — by dividing the
+certificate by `φ^k(c)` as many times as the order of the pole; the quotient is finite at `c_n` and is, up to a unit, the certificate of the
+configuration with the antipodal pairs merged: the restriction rule of §223 and the step in `N` of §XXIV. So the first antipodal pair only
+collapses a factor of the Pell product (the collapse at the hole of §205), and every further pair is one independent collision contributing
+one zero of the whole certificate at the torsion point. For the prize: a live configuration has no pole, which is the qualitative core
+`(Core_2)`; the half-turn law is the statement that the coupling stays bounded at every live level; and the poles cost nothing because their
+residues are smaller instances of the same problem. The order law is measured, not proved. The prize is not proved.
+
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
