@@ -513,5 +513,36 @@ through its cosines and through its sines; that discrepancy is one turn times th
 of the same polynomial. The prize is not proved.
 
 
+## XXI. The Pell coordinates are the vanishing polynomial at the octagon's vertices `[P]` identities / `[T]` harness `o026re` / `[D]` reading
+
+*Why the octagon keeps appearing, and the certificate as chords from four fixed vertices.*
+
+**The identity** `[P]` (claim 1). The Pell recursion of the cosine channel is multiplication by `J − η_i` with `J² = 2 = (2cos 45°)²`, so the
+Pell product of a configuration is its cosine-vanishing-polynomial `Π(X − η_i)` at `X = √2 = η(ζ₈)`. Since `√2 − η(x) = −x^{−1}(x − ζ₈)(x − ζ₈^{−1})`,
+
+**`b + a√2 = (−1)^N e_N^{−1}·V_S(ζ₈)·V_S(ζ₈⁷)`, and in the sine channel (`J′² = −2`, `√−2 = y(ζ₈)`) `b′ + a′√−2 = (−1)^N e_N^{−1}·V_S(ζ₈)·V_S(ζ₈³)`,**
+
+with `V_S(X) = Π(X − x_i)` the configuration's vanishing polynomial and `ζ₈, ζ₈³, ζ₈⁵, ζ₈⁷` the odd vertices of the octagon. The identities hold
+at the sampling point, in `Z[ζ_{2n}]`, where `η(i) = 0`; on the ray `η₈² = 2 + η(i)` and they fail, a pitfall. Checked on the orbit, six random
+sets at `64` and two at `128`.
+
+**The Witt reading** `[P]` (claim 2). `V_η(J) = A + BJ` with `A` the even and `B` the odd part of `V_η` at `X = J`, applied to the initial vector
+`(0, 1)`: `a = (−1)^{N−1}Σ_j 2^j e_{N−1−2j}(η)`, `b = (−1)^N Σ_j 2^j e_{N−2j}(η)`, and in the sine channel the same with `(−2)^j` and the `e(y)`.
+Modulo `2` the Pell coordinates are `e_N` and `e_{N−1}` of the cosines, and each further turn brings in the elementary symmetric function two
+steps down: the mod induction on the Pell coordinates is the descent `e_N, e_{N−2}, e_{N−4}, …`, one turn per step.
+
+**The stars** `[T]` (claim 3). Every chord from an odd octagon vertex to a chiral point has depth exactly `1`, so `v(V_S(ζ₈^u)) = N` for each odd
+`u` and both Pell products have depth exactly `2N`: the *lengths* of the four stars of chords are universal, only their *directions* carry the
+configuration, and the certificate's depth is cancellation among those directions.
+
+**Reading** `[D]`. The certificate is a bilinear form, with coefficients `e₁, e₂, e₃` of the cosines, in two numbers: the product of the chords
+from the octagon vertex `ζ₈` to the configuration times the same from `ζ₈⁷` (the cosine star: `Π(cos 45° − cos θ_i)`), and the product from `ζ₈`
+times the one from `ζ₈³` (the sine star: `Π(sin 45° − sin θ_i)`). The `45°` is the fold plane's diagonal, where §XVIII put the 2-adic sign; the
+octagon is the certificate's own figure, present before any configuration is chosen, and §214's orbit is the one shape whose points
+`1, 17, 33, 49` are four consecutive vertices of a rotated copy of that very octagon: the configuration's stars then fall onto the
+octagon's own diagonals, and the directions conspire. In these terms the safety half reads: the four stars of chords from the odd octagon
+vertices to a configuration not lying on an octagon are never aligned beyond the chord structure plus half a turn. The prize is not proved.
+
+
 *Status: technique note. §§I, II, IV, V, VIII (given §15), IX are the technique's own theorems; §§III, VI, VII, X, XI, XII are classical
 theorems placed in it; §XIII is the open statement. **The prize is not proved.***
