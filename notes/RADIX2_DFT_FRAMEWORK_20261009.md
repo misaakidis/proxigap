@@ -10853,5 +10853,62 @@ conservation is the statement that the vector `(a_w)` is never divisible by `2^{
 §225 are the same statement in other coordinates. The prize is not proved.
 
 
+## 227. The octave-chord ring and the induction across mods: multiplication is the binary adder with dropped carries, the odd steps are complement recursions with coefficients ±1, and the reading of the certificate at every level is one series over the octaves above the level — the hole kills, the square gives −2, every point gives +2 — whose finite form is the degree `[P]` / `[T]` harness `o026rn`
+
+*The series in fold calculus with all mods, and what cancels.* `[D]` §226 put the certificate in the octave-chord basis `β_w = Π_i φ^i(c)^{w_i}`
+(the chord products of the octaves in the bits of the address `w`), where the depth is the first nonzero digit. This section writes the
+arithmetic of that basis: the powers of two are the octaves, the odds are the exponents of the configuration, and the mods are the levels.
+
+**Powers of two: the adder** `[P]` (claim 1). The only relation among the octave chords is `φ^i(c)² = φ^{i+1}(c) + 2`: a collision in octave
+`i` either carries into octave `i+1` or is dropped for a factor `2`. Hence
+`β_u·β_v = Σ_{runs of the binary adder u+v, each carry propagated or dropped} 2^{#dropped} β_{result}`,
+and a carry out of the top octave dies, because `φ^k(c_n) = c_8 = 0` (the hole). Valuations add: the carry-free run `β_{u+v}` has `v = u+v`,
+a dropped carry at octave `i` trades `2^{i+1}` of position for a `2`, which is at least as deep since `v(2) = 2^k ≥ 2^{i+1}`. Checked on all
+`256` pairs at four octaves. This is Witt-vector addition and Kummer's carries in one picture: the 2-adic digits of a coordinate are the
+numbers of runs by their number of drops, the carry-free runs being the mod-2 layer — the carry-free law of §179.
+
+**Odds: the complement recursion** `[P]` (claim 2). The cosine of an odd step `k = 2^i + r` (`0 < r < 2^i`, `r` odd) is
+`T̃_k = Z_i·T̃_r − T̃_{2^i − r}` with `Z_i = φ^i(c)` the octave chord: at every octave the odd remainder is either kept, which sets the address
+bit, or replaced by its complement `2^i − r` with a sign — the "negatives are the opposite vertex" rule of §XXII. Even steps are octave
+shifts, `T̃_{2m} = φ(T̃_m)`. Every odd cosine below `128` has coefficients in `{0, ±1}`, e.g. `T̃₃ = β₃ − β₁`, `T̃₇ = β₇ − β₅ − β₁`,
+`T̃₁₅ = β₁₅ − β₁₃ − β₉ − β₁`, `T̃₆₃ = β₆₃ − β₆₁ − β₅₇ − β₄₉ − β₃₃ − β₁`: the all-ones steps read the leading chord product minus the products
+with the bits `1..j` cleared. The configuration enters the certificate through these: the Pell product (§204) multiplies the `T̃_{k_i}` in
+the adder, so every coordinate of the certificate is a sum of `±2^{drops}` over the complement paths of the exponents and the carry runs of the
+products.
+
+**Mods: the universal fold** `[P]` (claim 3). The three octaves above a level are the three smallest polygons: `φ^k(c_n) = c_8 = 0` (the
+hole), `φ^{k+1}(c_n) = c_4 = −2` (the square), `φ^{k+2}(c_n) = c_2 = 2` and every higher one `= 2` (the point). So a chord product with the
+hole bit set vanishes, and otherwise folds to its low address with the weight `(−1)^{u_{k+1}} 2^{s₂(u ≫ (k+1))}`. For any integer polynomial
+with octave coordinates `a^{(∞)}` (enough octaves that nothing wraps), the reading at level `n = 8·2^k` is
+
+**`a^{(n)}_w = Σ_{u ≡ w mod 2^k} χ_k(u) a^{(∞)}_u`, `χ_k(u) = [u_k = 0]·(−1)^{u_{k+1}}·2^{s₂(u ≫ (k+1))}`.**
+
+One formula for the whole chain of levels: fold the infinite coordinate vector modulo `2^k` with the weight two to the digit sum of the high
+part. The weight `2^{s₂(m)}` is the 2-part of `2^m/m!` (Legendre), i.e. the Taylor shift by one turn, `E(c+2) = Σ_m (2^m/m!) E^{(m)}(c)`,
+done octave by octave: the mod changes the expansion unit, and the series over all higher octaves is the exponential of the fold. It converges
+2-adically, and its finite form is the degree of the certificate: above the level there are only `log₂(deg)/(…)` octaves, about `log₂ N` at the
+prize, so the series has that many terms and most of it is `2^{s₂}`-deep. Exact on the sixteen lifts of the orbit at `256, 128, 64`.
+
+**The real certificate** `[P]` (claim 4). With `y₂ = t² − t^{−2}`, `y₂² = c − 2`, so `Ψ = y₂³P̃ = y₂·Q` with
+**`Q = Ψ/y₂ = (c − 2)·P̃ ∈ Z[c]`**, and `depth(Ψ) = 4 + 8·d_n(Q)` in level units. Hence the turn count of the certificate is the 2-content of
+`Q` in `Z[c_n]` with no offset, and the Lucas order of `Q` is `j' + 1`. Turn conservation (§226) reads: **the content of `Q` at level `n` is
+`⌊ord_c(Q mod 2)/2^k⌋`**; on the sixteen lifts at `64` the content is `2` on the eight lifts with Lucas order `20` of `Q` and `3` on the eight
+with Lucas orders `24, 24, 24, 24, 26, 26, 27, 28`.
+
+**Consecutive levels** `[P]` (claim 5). Splitting the series at the two octaves above the level,
+`a^{(n)}_w = â_w − 2·â_{w + 2^{k+1}} + 4·R_w`,
+where `â` is the level-`2n` fold evaluated also at the hole addresses and `R` the next layer. The square term and the defect term of §222
+are the level-`2n` coordinate at `w` and the level-`2n` coordinate at the hole address `w + 2^{k+1}`, weighted `−2`; a tie is
+`v₂(â_w) = 1 + v₂(â_{w+2^{k+1}})`. On the eight plain lifts at `64`, at the Lucas address `4` of `Q`: `v₂(â₄) = 1 = v₂(2â₂₀)`, a tie that
+cancels to exactly `2`, the content — the skeleton's second turn is itself a tie of the square and the defect, resolved by exactly one digit.
+On the eight other lifts the depth of `Q` moves from the Lucas orders `24, 24, 24, 24, 28, 27, 26, 26` to `26, 26, 28, 27, 24, 24, 24, 24`,
+inside the third turn.
+
+**What cancels and what is left** `[D]`. In the series with all mods the mod-2 layer is the carry-free runs (the Lucas order), the hole kills
+every coordinate with its bit set, and the square and the points fold the rest with `±2^{s₂}`. What is left to prove is that the folded vector
+is never divisible by one more power of two than its Lucas order allows — turn conservation for `Q` — and the series makes it a statement
+about `log₂ N` octaves of integer coordinates built from complement paths and carry runs. The prize is not proved.
+
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
