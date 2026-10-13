@@ -11298,5 +11298,36 @@ zero off the resonant family of §237 and at most half a turn on it, the per-zer
 first term and the structure of the second; the third is the conjecture. The prize is not proved.
 
 
+## 239. The design identity at `p` and the second digit: the subset sums of the 2-power subgroup of `F_p` have every moment of order not divisible by `2n` equal to zero — a design of strength `2n − 1` — while silence is the moment of order `p − 1`; the Teichmüller second digit separates structural silence (all digits zero) from accidental silence, and its law is Pascal's row `p` over `p` `[P]` / `[T]` / `[X]` harness `o026rz`
+
+**The identity that exists** `[P]` (claim 1). For `H = μ_{2n} ⊂ F_p^×`, `Π_{h∈H}(X − h) = X^{2n} − 1`, so `Π_{h∈H}(1 + zh) = 1 − z^{2n}`: every
+elementary symmetric function of the subgroup vanishes modulo `p` except `e_{2n} = −1`. Hence for every `j` and every `m` not divisible by
+`2n`, **`Σ_{|S|=j} (Σ_{h∈S} h)^m ≡ 0 mod p`**: the moment is a symmetric function of `H` of degree `m`, a polynomial in the `e_k(H)`, and
+only powers of `e_{2n}` survive, which have degree a multiple of `2n`. The subset sums of the subgroup are a design of strength `2n − 1`
+modulo `p`, exactly and for every subset size. Checked at four `(p, |H|, j)`: every moment below `2n` and the two above vanish, the moment `2n`
+does not. This is the Pascal row of the subgroup, `1, 0, …, 0, −1`.
+
+**Why it does not count silences** `[D]`. The indicator of zero is `1 − x^{p−1}` (Fermat), so the silent count `N_j(0) = C(2n, j) −
+Σ_S (Σh)^{p−1}` is the moment of order `p − 1`. The design strength is `2n − 1`, about `255` at the prize's conductor; the moment needed is
+of order `2^{255}`. That gap is the quantitative form of the field-side wall: the subgroup equidistributes its subset sums exactly up to
+order `2n − 1` and says nothing beyond. In the dense regime the gap is harmless; in the sparse regime it is the whole problem.
+
+**The second function** `[P]`/`[T]` (claims 2, 3). Lift each `h` to its Teichmüller representative `ω(h) ∈ Z_p`. The sum `Σ_{h∈S} ω(h)` has
+first `p`-adic digit the silence `x₀ = Σh mod p` and second digit `x₁ = (Σ ω(h))/p mod p` when `x₀ = 0`, given by the Witt addition
+polynomials, whose two-term form is `S₁(a,b) = −Σ_{0<i<p} (C(p,i)/p)·a^i b^{p−i}` with **`C(p,i)/p ≡ (−1)^{i−1}/i mod p`**: Pascal's row
+`p` divided by `p`, the harmonic numbers. A structural silence, a union of antipodal pairs, has `Σ ω(h) = 0` exactly, since `ω(−h) = −ω(h)`:
+every digit zero, the death at `p`. An accidental silence has `x₀ = 0` and `x₁ ≠ 0` generically: depth one, the accident at `p`. At `p = 257`,
+`|H| = 16`, `j = 6`: exactly `56 = C(8,3)` silent subsets, all structural, all with second digit `0`, and no accidental silence at all.
+
+**A correction** `[X]` (claim 4). A chat claim of this session, never banked, said the antipodal pairing gives a fold identity for the
+characteristic function in `F_p`. It does not: the antipode of `g^a` is the residue `−g^a` and `cos` is even, so the two factors coincide and
+the pair contributes `(1 + 2cos t)²`, the pentary weights `1, 2, 3, 2, 1`. There is no fold identity for additive characters; the fold's
+only relation at `p` is multiplicative, the identity above.
+
+**What the second function is for** `[D]`. It is the `p`-adic analogue of the lift law: the prize's silences are the accidental ones, and the
+second digit is the first invariant that sees them as different from the deaths. Counting them is still the moment of order `p − 1`. The
+prize is not proved.
+
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
