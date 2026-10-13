@@ -482,5 +482,36 @@ is known exactly; the prize is its sampling at one shell.
 items O5, O6. The prize is not proved.
 
 
+## XX. The mod induction is a Taylor expansion along the conjugate field `[P]` identities / `[T]` harness `o026rd` / `[D]` reading
+
+*The three inductions of the calculus (mod, lift, harmonic) in the vectors of the fold plane.*
+
+**The vectors.** For a point `x` of the circle: the cosine vector `η = x + x̄` (twice the real part), the sine vector `y = x − x̄` (twice `i`
+times the imaginary part), the fold vectors `η′ = η² − 2`, `y′ = ηy` (the double-angle formulas), on the Pell hyperbola `η² − y² = 4`
+(Pythagoras). Two trivial identities carry the section:
+
+**`y = η − 2x̄`** (sine = cosine minus one turn times the conjugate point) and **`η′ = η² − 2`** (the cosine's Frobenius defect is exactly
+`−2`, one turn, constant: the simplest case of §222's `δ = −2e₂`, the cloud `{x, x̄}` having one pair with bisector product `1`).
+
+**The plane in two turns** `[P]`. Modulo `2` sine equals cosine: the plane is its diagonal (§XVII). Modulo `4` the difference is the conjugate
+point, which is the whole point: the plane is the two Witt coordinates `(η, x̄)` and is exhausted in two turns, §216's "nothing new past two
+turns". The fold is Frobenius on both coordinates with the one constant carry `−2` on the cosine.
+
+**The certificate** `[P]` / `[T]` (claims 2–5). The certificate is bilinear in the cosine-channel Pell coordinates `q` and the sine-channel ones
+`m`, and `m` is `q` with every `η_a` replaced by `η_a − 2x̄_a`, up to the sign term of the sine recursion. On the orbit and on random sets:
+`m ≡ q (mod 2)`; `(m − q)/2 ≡ −Σ_a x̄_a ∂q/∂η_a (mod 2)`; `m₁ ≡ q₁(η − 2x̄) (mod 4)` exactly, the sign term first appearing modulo `8`. Hence
+**`Ψ̄ = q̄₂D₁ + q̄₁D₂ = Σ_a x_a^{−1}∂(q̄₁q̄₂)/∂η_a`**: §204's closed form is the first-order Taylor term of the Pell product along the conjugate
+field `Σ_a x̄_a ∂/∂η_a`, and the `h`-th Witt coordinate of the certificate is the `h`-th order term along that field with the sign-term
+corrections, one turn per order.
+
+**One mechanism** `[D]`. A turn is a derivative along an explicit field: mod = derivative along the conjugate field (this section); lift =
+derivative along the Euler field of the lifted points, one harmonic per order (§218); harmonic = derivative along the splitting field at a
+birth (§221); fold = Frobenius with a constant carry (§222). The regularity the prize needs (§221's Bernstein inequality, §222's half turn at
+the tie) is therefore one question about one object: how fast the derivatives of the Pell product `q₁q₂`, a symmetric polynomial in the
+cosines, can lose depth along these three fields. Euclidean sentence: the certificate is the discrepancy between reading the configuration
+through its cosines and through its sines; that discrepancy is one turn times the conjugate points; every deeper digit is a higher derivative
+of the same polynomial. The prize is not proved.
+
+
 *Status: technique note. §§I, II, IV, V, VIII (given §15), IX are the technique's own theorems; §§III, VI, VII, X, XI, XII are classical
 theorems placed in it; §XIII is the open statement. **The prize is not proved.***
