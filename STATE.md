@@ -1,5 +1,47 @@
 # Current state and next action (handoff)
 
+**2026-10-12 CHECKPOINT 5 (Kummer trace note §§27.8–27.9, harnesses `o026qn` claims 11–28, `o026qo` claims 17–35, `o026qp` claims 7–54).**
+- *New [P] that change the frontier:*
+  - **Top law** (o026qo 27–28): mod 4 the certificate is a Wronskian, `B_J/2 ≡ D(K_{N−1}F_N) mod 2`, whose unique heaviest monomial gives `B_J/2 ≢ 0 mod 2` for
+    every odd `N` (given the §60 degree structure). With Weierstrass (o026qo 24): for fixed integer exponents `G ≠ 0` above `n*(J) ≤ λ(J) ≤ 2D(J)`,
+    and accidents are confined to about `log₂(8N + 12)` octaves above birth.
+  - **Cluster criterion** (o026qo 26): an accident at level `n` needs a slope `−1/n` segment of length `≥ n` in the polygon of `B_J(1 + T)`; off kinks
+    `v(G)` is read off the polygon. **(O) holds off kinks** (o026qo 33): the polygon value is monotone in the level (content 2).
+  - **Half-turn parity lemma** (o026qo 34): `τⁿ = −2w`, `v(w − 1) = n/2`; at a kink the least odd-count offset `o* ≤ n/2` gives `G ≠ 0` and closeness
+    `o*` (all 16 seven-point kink lifts, 28 of 31 eleven-point ones). Iterating it (o026qo 35) is evaluation, not an obstruction.
+  - **Link (C):** Witt/δ-ring form `S₁ = T^{10}((1 − 2c_N)σ² + 2W_sign − 4F)` with Theorem C2 (`e₂ = c_Nσ₅²` in char 2, `σ₅ = 0` for even `N`);
+    fold doubling (F′) proved below `3n/4` by a Box-chord Proposition B; the tangent twist `tan(kα)/tan α` is a Frobenius square of a derivation of
+    `σ₅`; the pair recursion (o026qp 43) peels (Tw-formal) on 228 of 320 census configurations.
+  - **Squeeze:** stable `u = d(J)` above `j_B` is a char-2 Lucas-weight inequality; an odd least committee tier gives `d = 0` (o026qn 27).
+  - **Decidability** (o026qo 31): for each `N` the accident predicate is a regular language in the exponents' digits (automaton too large to build).
+- *[X] this round:* `2n − 16` for every `N`; Walsh, Padé/Heine, APWW decimation, negacyclic Smith form, Fox congruences, Hilbert symbols, Newton
+  above Hodge, log-linearisation of `u`, Schwarzian normalisation, cherry-tree automaton: each banked with its reason.
+- *Frontier (two residuals):* (R1) doubly cancelling kinks at seed births (every offset up to the half turn cancels in pairs); (R2) char-2 whole-sum
+  cancellation: the unit-weighted committee sum cancels as far as `σ₅`'s (even least tier; (Tw-formal) block-dominant; (F′) above `3n/4`). No
+  local/per-point/divisibility/symmetry argument works for (R2) (claims 14, 23c, 24, 37, 47).
+- *Update (o026qo claims 30, 41):* `R5 = p^{20} + (weight ≥ 28)` proves the char-2 five-point lemma and the cherry-swap pair law; **(Tw-formal) is
+  proved**: the twist is `x·dσ₅/dx` and `σ₅ ∈ F₂[x + 1/x]`, so the derivative cannot lower its order. Link (C) needs only (F′) above `3n/4` and `T′`'s deficit
+  below `n`.
+- *Update (Kummer note §§27.8–27.11; harnesses o026qn 35–46, o026qo 47–59, o026qp 83–122, o026qr 1–15).*
+  - **R2, the squeeze, for every odd `N`, follows from one conjecture:** the 2-adic Stieltjes property of Box points (o026qr claim 12 `[C]`).
+    For centred Box points, the S-fraction of `ρ = f_odd/(z f_even)` has `u`-integral coefficients. No failure in about 16,800 sets.
+    The reduction is `[P]` (o026qp 105–121: Hankel/committee dictionary, Hensel weight series, Newton recurrence, closed generating function).
+    At `N = 7` there is also a direct tree route (o026qn 46), down to one separation lemma.
+    *Update (o026qp 158–167, o026qn 54):* the first two Stieltjes coefficients are proved `u`-integral: `g₁ ≥ 1` `[P]` and `g₂ ≥ 1` `[P]`
+    (via o026qn 54d's carry law); `σ₃`'s top-split law is `[P]` at every node. Open: `g₃` onward (Hankel ties), `S_k` and the carry law for `k ≥ 7`.
+  - **R1, the lift kinks, at every `e = 1` odd-attainment vertex tie,** rests on one five-point statement (o026qo claim 59). On the antipodal
+    locus, `B₅`'s first Hasse derivative sits at its height-1 vertex, and higher ones pay a full turn each. Proved at late fold-time; no
+    exception at levels 32, 64 and 128.
+    *Update (o026qo 62–65):* (M2-G) is proved for two pairs whenever `tgt < n`, for three pairs when `3m > 36 + E_ss + 2E_min`, for four
+    and five pairs at `n ≥ 128`, and for six or more always; `n = 64` is claim 58's census. Open: the deep regimes of two and three pairs
+    (mod-4 layers).
+    *Update (o026qo 66):* the second 2-adic layer factors like the first, so (M2-G) holds for every `|A|` at every `n ≥ 128`: **lemma (F) for `e = 1`
+    odd-attainment seed births is proved at `n ≥ 128`** (`n = 64` by census).
+  - *Session synthesis (O026 §172, `notes/ANTIPODAL_POSITIVITY_20261012.md`, harness o026qs):* one principle, antipodal positivity; next directions ranked there
+    (butterfly-pair positivity by induction across folds; the exchange lemma for (K1); reflection inheritance; weighted Lam–Leung; Cartwright).
+  - Not covered: even attainment, `e = 2`, coincidence folds.
+- *Finished:* `N = 7` complete level-128 census `c128all` (scratch run): 105,183 necklace representatives × 64 lifts = 6,731,712 certificates, **no zero certificate**, maximum excess 144 (histogram 0..144 in steps of 8). R2 at `N = 7` now reduces to one Hankel-minor inequality, `ord det[[P₃,P₅],[P₇,P₉+P₃³]] ≥ ord det[[P₃,P₅],[P₅,P₇]] + 2` (o026qn claim 40); R1 to the second-order term at Kummer closeness `3n/2` (o026qo claims 47–52). **The prize is not proved.**
+
 **2026-10-10 CHECKPOINT 4 (collaboration round 2; framework §§122–127 (mine: 123, 125, 127; peer: 122, 124, 126), harnesses `o026jl`–`o026jq`; head bcc348fa).**
 - *Frontier fixed as two seed lemmas* (§121, §124): (S) the Vandermonde committee sum is at most one turn deeper than its cheapest committee's energy,
   `v(S_1) ≤ E_min + n` (seven points; equality on three Galois classes at 64, slack 16 at 128 over all 14,560 three-pair seeds; skeleton_max = 3n/4 − 4
