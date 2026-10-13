@@ -11221,5 +11221,29 @@ census, of §231's census and of the orbit family satisfies it, and the ceiling 
 the ceiling. The prize is not proved.
 
 
+## 236. The chirality of the half-octagon: the orbit's accident rule is the chirality of the signed resultant of its arc — angle `3π/8` modulo a quarter turn for an even number of flips, `π/8` for an odd number — because `cos(3π/8) = sin(π/8)` makes the odd resultant a `45°` rotation, the factor `1 ± i`, the half-turn chord of the square; the slope `1 + √2 = cot(π/8)` is the plain direction `[P]` / `[T]` harness `o026rw`
+
+**The rule in the orbit** `[T]` (claim 2). At level `64` a lift by `64` multiplies the point by `ζ₁₂₈^{64} = −1`: a sign flip of both Pell
+coordinates (§217). The orbit's accidents and losses occur iff an odd number of the arc points `17, 33, 49` is flipped, and the Lucas order
+of the lift is `164` on all eight even patterns and `196, 212, 220, 228` on all eight odd ones: the odd chirality raises the Lucas order by at
+least half a turn.
+
+**The trigonometry** `[P]` (claim 1). The arc is `ζ·{1, z, z², z³}` with `z = ζ₈`. With the anchor fixed and signs `ε₁, ε₂, ε₃` on the other
+three vertices, pair the ends and the middle: `1 + ε₃z³ = z^{3/2}·A` with `A ∈ {2cos(3π/8), −2i·sin(3π/8)}`, and `ε₁z + ε₂z² = z^{3/2}·B` with
+`B ∈ {±2cos(π/8), ∓2i·sin(π/8)}`. An even number of flips makes `A` and `B` both real or both imaginary, so the resultant keeps the arc's axis,
+angle `3π/8` modulo a quarter turn; an odd number makes one real and one imaginary, and then **`|A| = |B|` because `cos(3π/8) = sin(π/8)`**, so
+`A + B = (1 ± i)·|A|`: the resultant is rotated by `45°` to angle `π/8` modulo a quarter turn. The factor `1 ± i` is the half-turn chord of the
+square, `v(1 + i) = n/2`, which is why the Lucas order jumps by half a turn. Checked on all eight patterns; the length is `csc(π/8)` on four of them and `sec(π/8)` on the other four.
+
+**The slope** `[P]` (claim 3). `cot(π/8) = 1 + √2` is the direction of the plain arc, `tan(π/8) = √2 − 1` the odd one — the two chiralities
+of §231 glued by tan and cotan — and the plain arc's length is `csc(π/8)`, the hypotenuse over the legs `1` and `1 + √2`:
+`csc²(π/8) = 1 + cot²(π/8)`.
+
+**Where it stops** `[T]` (claim 4). The rule does not extend verbatim to the half-16-gon: with seven free signs, half of the even patterns
+have resultant angle `33.75°` modulo `45°` and half of the odd ones `11.25°`, the rest scatter. The octagon is special because its two
+pair-sums exhaust the arc, and the complementary-angle identity does the whole job. For longer arcs the chirality is a finer invariant, which
+is consistent with the 16-gon arcs producing no accident in §235's census. The prize is not proved.
+
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
