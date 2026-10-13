@@ -341,5 +341,56 @@ statement about leading units of five-point certificates. The square-class dicho
 
 The prize is not proved.
 
+## XVII. The even/odd split of Pascal's triangle, placed in the plane `[P]` identities / `[T]` harness `o026qu` / `[D]` reading
+
+*The user asked to study the split between evens and odds on Pascal's triangle as part of the fold calculus, to position it in Euclidean
+geometry, and to express the binomial distribution on the plane. Two different splits are meant by "even and odd", and both are folds.*
+
+**The value split: Lucas and Kummer are the ruler, and height is fold-time** `[P]`. `C(n, j)` is odd iff the bits of `j` sit among the bits
+of `n`, and `v₂ C(n, j)` is the number of carries in `j + (n − j)`. At a level `n = 2^m` this is the ruler of the binary subdivision of the
+segment `[0, n]`: **`v₂ C(n, j) = m − v₂(j)`**, the tick at the midpoint has height `1`, the quarter points `2`, the atoms `m`. And `m − v₂(j)`
+is the number of folds `j ↦ 2j (mod n)` until the position lands on the top vertex: **the 2-adic height of an entry is the fold-time of its
+position**. This is the carry-free/carry dichotomy of the framework (§§209, 210) read on one row: the only odd entries of a level's row are
+its two ends (`(1 + T)^n ≡ 1 + T^n`, the square wave with one period), and everything between is heat, i.e. carries, with the half turn the
+shallowest.
+
+**Sierpinski is the fold** `[P]`. Row `2n` is row `n` in `T²` modulo `2` (Frobenius), so the odd entries of the triangle are a set invariant
+under the dilation `(n, j) ↦ (2n, 2j)`: the Sierpinski gasket drawn in the Euclidean plane with row `n` at height `n` and `j` as abscissa. Its
+three-copy law is Pascal's recursion with Lucas: for `n < 2^m`, `C(n + 2^m, j) ≡ C(n, j) + C(n, j − 2^m)`, so the odd set of the first
+`2^{m+1}` rows is three translates of the odd set of the first `2^m` rows (dimension `log 3 / log 2`); the number of odd entries in row `n` is
+`2^{s(n)}`, `s` the digit sum, rows `2^m − 1` are all odd and rows `2^m` are two ones. In the framework this is the §21 Sierpinski matrix and
+the tier law of §XVI; the fold acting on rows is the self-similarity of the gasket.
+
+**The position split: a hyperbolic rotation whose doubling is the fold** `[P]`. Let `E_n`, `O_n` be the even- and odd-degree parts of
+`(1 + x)^n`. Then `E_n + O_n = (1 + x)^n` and `E_n − O_n = (1 − x)^n` are the **chords from the point `x` to the two poles `−1` and `+1`**,
+`E_n² − O_n² = (1 − x²)^n` is a Pell identity, and the fold `n ↦ 2n` is the doubling `E_{2n} = E_n² + O_n²`, `O_{2n} = 2E_nO_n`: the ratio
+`t = O/E` obeys `t_{2n} = 2t/(1 + t²) = tanh(2 artanh t)`, the Einstein sum of the peer note's B3. So the even/odd split of a binomial row is
+a hyperbolic rotation, cosine channel and sine channel, and the fold is its angle doubling, the fold-plane doubling `ρ ↦ ρ²` of framework
+§211 on Pascal's rows. Modulo `2` the two chords coincide, `(1 − x)^n ≡ (1 + x)^n`: the poles merge, the sign is lost, and the plane is a
+line. This is the exact sense in which the fold-plane coordinate is a sign (the pole) plus digits.
+
+**The binomial distribution on the Euclidean plane** `[P]` / `[T]`. Three placements, one object.
+- *Galton board.* Row `n` at height `n`, entry `j` at abscissa `j − n/2`: the random walk, whose limit is the Gaussian of variance `n/4`
+  (de Moivre–Laplace; at `n = 256` the two differ by `5·10⁻⁵` pointwise). This is the heat kernel; its 2-adic digits are the carries above.
+- *A chord to a pole, raised to the `n`-th power.* At a vertex `x = e^{iθ}` of the circle the whole row is one vector,
+  **`(1 + x)^n = (2 cos(θ/2))^n · e^{inθ/2}`**: its length is the chord from `x` to `−1` to the `n`-th power, its direction is `n` half-angles.
+  The two chords `|1 ± x| = 2cos(θ/2), 2sin(θ/2)` have ratio `tan(θ/2)`, the stereographic coordinate. The DFT of the binomial row is
+  therefore `cos^n` of the half angle, which is the Fourier transform of the heat kernel: Fourier's heat and Pascal's carries are the same
+  Gaussian seen from the circle and from the 2-adic tree.
+- *In the expansion unit.* In the level's unit `π = x − 1` the row is the vertex itself, `(1 + π)^n = x^n`, equal to `−1` at the odd
+  vertices of the `2n`-gon: the sampling polynomial of framework §215 is Pascal's row of the level written in the unit of the level, and
+  its Newton polygon is the Eisenstein segment from `(0, 1)` to `(n, 0)` with the ruler above it, the points `(j, m − v₂(j))`, layer `h` first
+  at position `n/2^h`, the half turn at `3n/2` first. The accident ladder of §215 is the ruler.
+
+**Reading** `[D]`. Pascal's triangle enters the certificate twice: through its columns (the series' coefficients are binomial moments of
+the wound counts, framework §210) and through the level's own row (the sampling polynomial). The value split says where the mod-2
+skeleton is (the ends) and how deep the heat is at every position (the ruler, fold-time); the position split says that the sine and cosine
+channels of the fold plane are the chords to the two poles and that the fold is their hyperbolic doubling, with the sign the first thing
+the modulus `2` forgets. Placed in the plane, the same row is a Gaussian on the line, a gasket on the triangle, and a chord-power on the
+circle; the fold is the dilation of the gasket, the doubling of the chord's angle, and the convolution square of the Gaussian. Nothing here
+is new as mathematics; what is new is the placement in the calculus: height = fold-time, and the sampling ruler = the level's row.
+The prize is not proved.
+
+
 *Status: technique note. §§I, II, IV, V, VIII (given §15), IX are the technique's own theorems; §§III, VI, VII, X, XI, XII are classical
 theorems placed in it; §XIII is the open statement. **The prize is not proved.***
