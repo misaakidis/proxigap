@@ -610,5 +610,40 @@ tie, and for every antipodal pair; the remaining content is (G1) for pair-free c
 proved.
 
 
+## XXIV. The antipodal event: the excess is a difference of floors, and the chord tree caps it below two turns `[P]` / `[T]` harness `o026rg`
+
+*The one step of §XXIII's induction that is now proved rather than measured: what happens at the fold where a pair becomes antipodal.*
+
+**The identity** `[P]` (claims 1, 2). Let `S = {x, −x} ∪ rest` be a seven-point configuration with one antipodal pair at level `n`. By §116,
+`G₇(S) = −y(x)⁴G₅(rest)`, and by §202 `depth₅(rest) = E(rest) + 20`; `v(y⁴) = 8`. Hence `depth(S) = E(rest) + 28`, and the excess over the
+chord floor is
+
+**`excess(S) = 28 + (E(rest) − floor(S))`,**
+
+a constant plus a *difference of two floors*: the rest's chord energy minus the cheapest five-point committee of the whole set. No
+cancellation enters; the only question is how much cheaper a committee that uses the pair can be. Since a chord to `−x` equals the chord to
+`x` below one turn and the antipodal chord is exactly one turn,
+
+`floor(S) = min( E(rest), min_Q [star(x, Q) + E(Q)], min_T [n + 2·star(x, T) + E(T)] )`
+
+over 4-subsets `Q` and 3-subsets `T` of the rest, where `star(p, Q) = Σ_{q∈Q} chord(p, q)`. So `E(rest) − floor(S)` is the larger of two
+star differences: `star(y, Q) − star(x, Q)` (the omitted rest point `y` against the pair point `x`, on the same four points) and
+`star(y₄, T) + star(y₅, T) + chord(y₄, y₅) − n − 2·star(x, T)`. Checked exactly on sixty random one-antipodal-pair sets at `64`.
+
+**The caps** `[T]` at `64`, `[P]` as a tree count (claim 3). A chiral point has at most one partner at chord depth `n/2`, two at `n/4`, four at
+`n/8`, and chiral chords are at least the atom `4`; so a star on four points lies in `[16, 72]` at `64` (`[16, 9n/8]` in general), and the
+seven-chord sum is at most `128`. Hence `E(rest) − floor(S) ≤ max(72 − 16, 128 − 64 − 24) = 56` and
+
+**`excess(S) ≤ 84 < 2n = 128` for every one-antipodal-pair configuration at `64`** (observed maximum `76`), and `28 + 9n/8 − 16 < 2n` in general.
+
+**What it means for the induction** `[D]`. Every chain ends; fold a configuration until its first antipodal event. Along the stretch without
+quarter-turn pairs the excess is conserved (no ties: `[T]`, a tie needs a square); at the seed level the fold trichotomy of §222 applies, and in
+the conserved and tie cases the unfolded depth is at most the fold's depth in own units; at the antipodal event the excess is the star difference
+above, bounded by the tree. So the two-turn cap is proved along every chain *except* through the capped class at a seed level (the losses: a
+depth above the defect that the fold forgets, where the depth is the Lucas order and the bound needed is on the Gram radii, §XXIII (G1)), and
+except for configurations with two or more quarter-turn pairs, whose fold dies instead of reducing (the seed births, (G2)). The prize is not
+proved.
+
+
 *Status: technique note. §§I, II, IV, V, VIII (given §15), IX are the technique's own theorems; §§III, VI, VII, X, XI, XII are classical
 theorems placed in it; §XIII is the open statement. **The prize is not proved.***
