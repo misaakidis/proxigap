@@ -10677,5 +10677,42 @@ and bounding the cancellation at the tie by the half turn, is (W\*) in its most 
 `2v(Ψ(S)) = v(δ)`.** Not proved. The prize is not proved.
 
 
+## 223. The octave induction from infinity: the depth starts at the Lucas order, is conserved or lost at every live fold, gains only at a tie by at most half a turn of the level entered, and the gains form a geometric series, so the depth at any level is the Lucas order plus less than one turn, uniformly in the number of points `[P]` / `[T]` / `[C]` harness `o026rh`
+
+*The user asked for a proof covering all cases without case analysis in N. This is its assembly; the one lemma it rests on is named.* `[D]`
+
+**The chain, read from the top.** Fix an integer exponent vector `k` and read it at levels `n, n/2, n/4, …`. A level is *live* when the points are
+distinct and no pair is antipodal; the chain is followed down to its first non-live level, an *event*, where a coincidence or an antipodal pair
+reduces the configuration to `N − 2` points with an explicit factor (§§116, 204, XXIV): the induction on `N`. On the live stretch:
+
+1. *Infinity.* The depth at the infinite level is the Lucas order `j₀ = 4N + a + b` (§208), a closed form. `[P]`
+2. *Folds.* `Ψ(S²) = Ψ(S)² + δ`, so in own units a fold conserves the depth, loses (the capped class, the depth above the defect is forgotten),
+   or gains, and it gains only at a tie `2v(Ψ) = v(δ)` (§222). `[P]`
+3. *The tie lemma.* At a tie the gain is at most half a turn of the level entered: `v(Ψ² + δ) ≤ v(δ) + n/2`. `[C]`, the (W\*) of §213 in fold form.
+4. *The series.* Ties occur only at folds into seed levels, at decreasing levels `n_t`, so the gains along a chain sum to at most
+   `Σ n_t/2 ≤ n/2 + n/4 + … < n`. Hence
+
+**`depth(n) ≤ j₀ + Σ_{ties above n} n_t/2 < j₀ + n`.**
+
+Nothing in steps 2–4 depends on `N`: the fold relation is an identity for one series, the trichotomy is the ultrametric inequality, and the
+series is the octave structure. `N` enters only through `j₀` and through the proof of the tie lemma.
+
+**The data** `[T]` (claims 1–3). Twenty-eight chains (the sixteen lift patterns of the §110 orbit and twelve random chiral seven-sets with
+representatives below `512`) over the levels `256 > 128 > 64 > 32`: forty-eight live folds, of which `40` conserved, `4` capped, `4` gains; every
+gain at a tie and at most half a turn of the level entered (the orbit's accidents, `16, 16, 24, 32` at `64`); every top-level depth at most
+`j₀`; every depth at most `j₀` plus the half turns of the ties above it. Thirty-six chain ends are events. One instructive failure on the way:
+a random chain gained `24 > 16` at the fold into `32`, where three of its points coincide (`165, 357, 485 ≡ 37 mod 64`): the jump is the
+collision depth of the restriction rule, not an accident, which is why the statement is about live folds and the events are the step in `N`.
+
+**Why this covers all cases** `[D]`. It never splits on `N`, never chooses committees, and never classifies figures: every configuration runs
+the same chain, and the configurations differ only in which rungs are seed levels and where their event is. The octagon of §§214, XXI is not
+an exception to exclude but the extremal case *inside* the half-turn allowance of step 3. The antipodal event of §XXIV is the step in `N`
+at the chain's end, with its excess a difference of floors bounded by the chord tree.
+
+**What remains.** Exactly two statements, both about one series and uniform in form: the tie lemma (step 3), which in Newton's variables of
+the monomial cloud reads "at a tie the doubled cloud's sum is at most half a turn deeper than the square of the undoubled sum", and the bound
+on the Lucas order's radii `a + b` (§XXIII (G1)). The prize is not proved.
+
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
