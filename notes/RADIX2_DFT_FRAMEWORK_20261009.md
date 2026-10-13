@@ -11267,5 +11267,36 @@ shape. The mass of the accident should then be a function of three resultants at
 octave. The prize is not proved.
 
 
+## 238. The universal product formula: the Pell coordinates are the two parts of `Π(√2 − η_i)` and `Π(√−2 − y_i)`, the configuration's characteristic polynomials at the octagon's cosine and sine; every factor is two chords to the octagon of valuation one, so the Lucas order's `4N` is the chords and the radii are the resultants; intervals have no overshoot, a five-pair interval is alive, and the naive dyadic extension of the orbit does not resonate at `128` `[P]` / `[T]` / `[D]` harness `o026ry`
+
+**The formula** `[P]` (claims 1, 2). The Pell matrices of §204 are `M(v) = J − vI` with `J² = 2s·I`; they commute, so the Pell recursion is the
+characteristic polynomial of the configuration evaluated at `J`, `Π(J − v_i) = Σ_r (−1)^r e_r J^{N−r}`, and the two Pell coordinates are
+**`b + √(2s)·a = Π_i (√(2s) − v_i)`:** on the cosine side `Π(√2 − η_i)` with `√2 = ζ₈ + ζ₈⁻¹`, on the sine side `Π(√−2 − y_i)` with
+`√−2 = ζ₈ − ζ₈⁻¹`. The certificate is the fold-plane inner product of these two products and their Galois partners at `−√2, −√−2`, with the
+weights `e₁, e₂, e₃`. Each factor is two chords to the octagon, `√2 − η = (ζ₈ − x)(ζ₈x − 1)/(ζ₈x)`, each of valuation one for a chiral point,
+so **`v(Π(√2 − η_i)) = v(Π(√−2 − y_i)) = 2N`** and the Lucas order's leading term `4N` is the chords of the configuration to the octagon.
+Exact in `Z[ζ₁₂₈]` on the orbit and three random sets. In DFT terms, by Newton's identities the `e_r` are polynomials in the power sums
+`p_m = Σ_i x_i^m = f̂_S(m)`, the DFT of the configuration's indicator, and `f̂_S(2^j u) = σ_u(f̂_S(2^j))`: the certificate is one universal
+polynomial `U_N` in the DFT of the configuration at the octaves and their odd multiples — the Galois orbit of the fold chain of the
+configuration's resultant. The first Pell coordinate reads `q₁ = [V₊(√2 + e₁) + V₋(√2 − e₁)]/(2√2)` with `V_± = Π(±√2 − η_i)`: the two
+octagon directions weighted by the octagon's chord plus or minus the configuration's resultant `e₁ = 2Re f̂_S(1)`; the first radius is the
+cancellation between them.
+
+**Intervals and the caveat** `[T]` (claim 3). Consecutive chiral points `{1, 5, …}` of odd length `5` to `27` at level `64`: depth equals Lucas order
+on every one — the complete wave read at its edge has no overshoot — and lengths `29, 31` are exact zeros. The interval of length `21`
+contains five antipodal pairs at level `64` and is alive with depth `18`: the order law of §234, `pairs − 1`, holds for seven-point sets with
+random complements and is not general.
+
+**Two negatives** `[T]` (claim 4). The canonical four-harmonic stack at `128`, `{j ≡ m mod 2^{m+2}}`, fifteen points, with the lifts of its
+16-gon half: depth equals Lucas order on every reading (`32`, two turns, on the plain one); the orbit's own tower, its level-`128` lifts
+lifted again to `256` on the arc and read at `128`: the same. The naive dyadic extension of the orbit does not resonate one octave up; the
+resonance at `128` needs its own phase census, with the pair and the point at that level's partial rotations.
+
+**The universal formula** `[D]` (claim 5). **`depth(S, n) = 4N + a(S) + b(S) + δ(S, n)`**: the chords to the octagon, the two radii as the
+valuations of the first harmonics' resultants and the cancellation between the two octagon directions (§XXV), and the resonance term `δ`,
+zero off the resonant family of §237 and at most half a turn on it, the per-zero law of §233. The floor is the staircase. What is proved is the
+first term and the structure of the second; the third is the conjecture. The prize is not proved.
+
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
