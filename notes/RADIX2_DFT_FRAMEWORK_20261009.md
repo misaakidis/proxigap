@@ -11377,5 +11377,34 @@ halves of a turn (§228) seen from the hole. With it and the floor, `d_n(Q)` is 
 crossing, and (Core₂) is the statement that no zero lands on the hole exactly at a live level. The prize is not proved.
 
 
+## 242. The general pencil in the fold's variables: the piercing determinant of any word is the Vandermonde times the word's `h`-transform on the set, Schur functions of one-row partitions, so a bad `γ` is minus a ratio of `h`-transforms and the attack's is `h_{rm−k}/h_{(r−1)m−k}`; pierced sets fold to pierced sets at the same `γ` on their full pairs, and the fold-invisible pierced sets are the pair-free ones; a toy census shows the structured pencil's pierced sets are exactly its fibre unions and random pencils have none `[P]` / `[T]` / `[D]` harness `o026sc`
+
+**The certificate of a general pencil** `[P]` (claim 1). For a word `f = Σ_j a_j x^j` and a `(k+1)`-set `S`, the column `x^j` against the
+Vandermonde of degrees below `k` is the Schur function of the one-row partition `(j − k)`, which is the complete homogeneous `h_{j−k}(S)`:
+**`det[V_k(S) | f|_S] = V(S)·Σ_j a_j h_{j−k}(S)`.** So at rung one a pencil `(f₁, f₂)` pierces `S` at `γ_S = −F₁(S)/F₂(S)` with `F_i` the
+`h`-transform of the word on `S`, and the attack's two-monomial pencil is the ratio `h_{rm−k}(S)/h_{(r−1)m−k}(S)`; KKH's `c₁ = −Σ_{x∈T} x` is the
+case `r = 1`. Along a ray `t ↦ (t^{k_i})` the `h`-transform is the Euler product `Π_i 1/(1 − z t^{k_i})`, Pascal across all mods, and the
+certificate is a Laurent polynomial in `t` whose zeros flow under `t ↦ t²`: the orbit formula of §241 extends to every pencil with integer
+coefficients. Checked over `F₉₇` on every `5`-subset of `μ₁₆` for three random words.
+
+**Fold covariance of piercing** `[P]` (claim 2). If `f₁ + γf₂ = P` on `S` with `deg P < k` and `{x, −x} ⊆ S`, then for every folding
+parameter `α` the folded pencil `f_i^α = f_{i,e} + α·f_{i,o}` satisfies `f₁^α + γf₂^α = P_e + αP_o` at `x²`, of degree below `k/2`. Pierced sets
+fold to pierced sets of the folded pencil, at the same `γ`, on their full antipodal pairs. The fold induction for pencils is therefore:
+`Bad_{2n}(f₁, f₂) ⊆ Bad_n(f₁^α, f₂^α)` as far as the pierced sets carry enough full pairs to determine `γ`, and what the fold cannot see are
+the pair-free pierced sets — exactly the lane's objects, which for the structured pencil do not exist (`(Core₂)`) and for a general pencil
+are the uniform statement (O2).
+
+**The toy** `[T]` (claim 3). Over `F₉₇` on `μ₁₆`, the attack pencil `(x⁸, x⁴)` at `k = 1`, `|S| = 8`: six pierced sets, exactly the unions of
+two fibres of `x ↦ x⁴`, each with four antipodal pairs, five distinct bad `γ` — the one collision is Lam–Leung's, the two antipodal
+pair-sums of `G = μ₄` both vanish. Three random pencils: no pierced set. The pencil `(x⁸ + x, x⁴)` at `|S| = 4`: none. Over the field the
+pierced sets are deaths, and only structure produces them.
+
+**What the try settles** `[D]` (claim 4). The fold's identities extend to every pencil, and its dynamics to every cyclotomic pencil. Over
+`F_p` the words' coefficients carry no valuation, so "nearly pierced" has no meaning and only exact zeros at torsion points exist; the uniform
+statement over all `F_p`-pencils is a statement about how many torsion points a polynomial with field coefficients and structured support can
+vanish at, which is NS1001's design theorem and not a fold question. The fold reduces (O2) to its pair-free part and no further. The prize is
+not proved.
+
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
