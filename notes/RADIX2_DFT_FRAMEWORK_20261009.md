@@ -11329,5 +11329,24 @@ second digit is the first invariant that sees them as different from the deaths.
 prize is not proved.
 
 
+## 240. Binary digits at the prime: the 2-power subgroup of `F_p` is a numeral system only where a small integer generates it — Goldilocks to six octaves, KoalaBear and BabyBear fully but wrapping after three digits, BLS12-381 `r` not at all; the technique is a digit calculus across places with the product formula as its budget `[T]` / `[D]` harness `o026sa`
+
+**The table** `[T]` (claim 1). Among integers below `2000`: Goldilocks has `8` of order `64` and nothing deeper, six octaves out of thirty-two;
+KoalaBear has `958` generating its entire `2^{24}` subgroup and BabyBear `137` generating its entire `2^{27}`; BLS12-381 `r`, the prize's named
+field, has no integer below `2000` in its `2^{32}` subgroup, consistent with O026 §107(c); the Fermat prime `65537` has `3` generating everything.
+Where a small generator `g` exists the elements of the subgroup are the residues of `g^a` and a silence is a signed numeral
+`Σ ε_a g^a ≡ 0 mod p`; the numerals stay below `p` only for `a < log_g p`, three digits in the 31-bit fields, twenty-one in Goldilocks,
+after which the binary structure wraps modulo `p` and is lost.
+
+**The technique, named** `[D]` (claim 2). What the session has been building is a digit calculus across the places: at `2` the fold, the binary
+digits of the exponents, exact and structural (Lucas and Kummer as carries, the staircase as a floor); at `∞` the same bits read as the binary
+expansion of the angle, in reverse order, the FFT's bit reversal; at `p` the Teichmüller–Witt digits of the lifts (§239), exact for the depth of
+a silence, blind for its count, with Pascal's row `p` over `p` as the carry law. The product formula ties the three: the 2-adic depth and the
+`p`-adic depth of a certificate, in bits, are drawn from one archimedean budget, the mass of the Galois orbit. The technique certifies what
+has structure — the configurations whose spectra are uneven, whose masses are small, whose 2-adic depth is known — and it reaches into `F_p`
+exactly as far as a small generator carries binary digits before wrapping. At the prize's named field there is no such generator, so the
+generic configurations at a 256-bit prime are beyond every digit calculus, and remain the named computation. The prize is not proved.
+
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
