@@ -10536,5 +10536,54 @@ a statement about `∂_pQ_N` for `p` on the two squares of one octagon, four der
 Not derived here. The prize is not proved.
 
 
+## 220. The four-moment form of the mod-2 certificate: §204's 840 terms are one bilinear form in four symmetric functions of the units and four weighted moments, the first digit of the lift law is its variation, explicit in seven global series, the power sums are exponential sums in the atom unit with Lucas counts as coefficients, and the cancellation is two-stage `[P]` / `[T]` / `[D]` harness `o026ra`
+
+*Analytic work on §204's closed form, the identity to prove being §219's. Everything is modulo `2` on the ray `x_i = (1 + T)^{k_i}`.* `[D]`
+
+**Units.** For a chiral point `η_i = x_i^{−1}(1 + x_i)²` has order exactly `2`; write `η_i = T²ω_i` with `ω_i` a unit. Every four-tuple term is a
+product of fifteen `η`'s, hence `T^{30}` times a unit, and the entire cancellation lives among the units.
+
+**The collapse of the triple sum** `[P]`. `∂_pQ_N = T^{30}(Πω)²·F(p)` with `F(p) = Σ_{(b,c,d)} ω_b^{−2}ω_cω_d²` over ordered distinct triples
+avoiding `p`. Inclusion–exclusion over the coincidences `b = c`, `b = d`, `c = d` (the triple coincidence has coefficient `2` and dies;
+`|X| = N − 1` is even) gives `F(p) = P_{−2}P_1P_2 + P_{−1}P_2 + P_{−2}P_3 = P_{−1}²P_1³ + P_{−1}P_1² + P_{−1}²P_3` in the power sums over the
+points other than `p`, and `P_m(p) = P_m + ω_p^m` with `P_m` the global power sums. Expanding in `ω_p`, the coefficients of `ω_p³` and `ω_p^{−1}`
+cancel, and summing against the prefactors:
+
+**`Ψ̄ = T^{30}(Πω)²·[K₀M₀ + K₁M₁ + K₂M₂ + K_{−2}M_{−2}]`, `M_r = Σ_p x_p^{−1}ω_p^r`,**
+**`K₀ = P_{−1}²P_1³ + P_1 + P_{−1}P_1² + P_{−1}²P_3`, `K₁ = P_{−1}²P_1² + 1`, `K₂ = P_{−1}(P_{−1}P_1 + 1)`, `K_{−2} = P_1³ + P_3`.**
+
+Checked against the Lucas skeleton on the orbit `(1, 5, 9, 17, 33, 37, 49)` at `64`, its lift `(…, 113)` and three random chiral seven-sets. The
+four moments are §208's harmonic rows `1/x, η/x, η²/x, 1/(xη²)` up to powers of `T`; the four `K`'s are the symmetric side of §208's Gram
+form.
+
+**The first digit of the lift law** `[P]` (claim 2). A lift of `a` sends `ω_a ↦ ω_a(1 + T^n)` and `x_a^{−1} ↦ x_a^{−1}(1 + T^n)` to first order
+(§219). Squares have zero variation, so only the odd power sums `P_{−1}, P_1, P_3` and the even moments `M₀, M₂, M_{−2}` vary, and with `w = ω_a`:
+
+`O_a = T^{30}(Πω)²·[(P_{−1}²P_1²w + w + P_1²w^{−1} + P_{−1}²w³)M₀ + (P_{−1}²w + w^{−1})M₂ + (P_1²w + w³)M_{−2} + x_a^{−1}(K₀ + K₂w² + K_{−2}w^{−2})]`,
+
+which equals §219's odd half `P_a + C_a` on all seven single lifts of the orbit. The orientation law of §212 is the statement
+`Ψ̄ ≡ T^n O_a` over one turn for `a` an octagon point, now between two explicit expressions in seven global series and one local unit.
+
+**Exponential sums and Lucas counts** `[P]` / `[T]` (claim 4). With `x_i = x·u^{j_i}`, `u = 1 + T⁴` (§219), put `E = Σ_i u^{j_i} = Σ_t c_tT^{4t}`
+with `c_t = #{i : bits(t) ⊆ bits(j_i)} (mod 2)` by Lucas, `E^− = Σ u^{−j_i}`, `E₃^− = Σ u^{−3j_i}`. Then `P_1 = T^{−2}(xE + x^{−1}E^−)`,
+`M₀ = x^{−1}E^−`, `M₁ = T^{−2}(1 + x^{−2}(E^−)²)`, `M₂ = T^{−4}(xE + x^{−3}E₃^−)`. On the orbit, `j = {0, 1, 2, 4, 8, 9, 12}` and
+`E = 1 + T⁸ + T^{32} + T^{36} + T^{48}`: the exponents `0, 2, 8, 9, 12` are exactly the bit-patterns contained in an odd number of the `j`'s.
+The configuration enters the certificate through the parities of its bit-pattern counts: Pascal's triangle on the exponents, as in §§216, 218.
+(`P_{−1}` and `M_{−2}` involve the inverse units and are not pure exponential sums.)
+
+**Two-stage cancellation** `[T]` (claim 3). The power sums and moments are units. On the orbit `K₂` and `K_{−2}` have order `40`: `P_{−1}P_1 ≡ 1`
+and `P_3 ≡ P_1³` to forty digits, **the seven units behave as a single point to that depth** (the expansion about the collapsed configuration,
+the singularity); `K₀` has order `48`, `K₁` order `80`, and the bilinear sum order `134`: tiers `40 → 48 → 80 → 134`, then `+30 = 164`. On random
+sets the `K` orders are always of the form `(2m, 3m, m, m)` (`m = 24, 40, 40` in the sample), so the first stage is one number `m` per
+configuration, the depth to which the configuration is one point.
+
+**Reading** `[D]`. §204's 840 monomials, each at the collapse constant, are now four products of global series, and the first digit of a lift
+is their variation. The dyadic geometry enters only through `E, E^−, E₃^−` and the inverse-unit sums, i.e. through Lucas counts of the
+exponents' bits, and the two stages of the cancellation are (i) the configuration collapsing to one point to depth `m` (the `K`'s) and
+(ii) the bilinear sum, where the orbit's `134` is made. The symbolic question of §219 is now: compute `m` and the second stage from the
+bit-pattern counts, and show that `Ψ̄ ≡ T^nO_a` over a turn exactly when `a` sits on an edge of one of two counter-rotating squares of one
+octagon. Not derived here. The prize is not proved.
+
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
