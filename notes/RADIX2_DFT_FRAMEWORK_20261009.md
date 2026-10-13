@@ -10585,5 +10585,58 @@ bit-pattern counts, and show that `Ψ̄ ≡ T^nO_a` over a turn exactly when `a`
 octagon. Not derived here. The prize is not proved.
 
 
+## 221. The harmonic induction: digits are folds, the step at every harmonic is the Pascal lift law along the new bit, the base is the degenerate configuration one harmonic down, the leading birth jet is set by the coincidence structure through the restriction rule and the Vandermonde, and the orbit's seed anomaly is an anomalously deep leading jet `[P]` / `[T]` / `[D]` harness `o026rb`
+
+*The induction the user asked for, replacing the case-work of §§219–220 by one variable (the harmonic), one step (§218's lift law), and one base
+(the singularity). With a correction to §218's harness recorded below.* `[D]`
+
+**Digits are folds** `[P]`. Two points whose exponents agree modulo `2^a` are 2-adically equal to depth `2^a`, so the certificate modulo
+`π^{2^a}` depends only on the configuration folded to level `2^{a−1}`. The first turn of the certificate is therefore built harmonic by
+harmonic, the block of digits `[2^a, 2^{a+1})` seeing one more bit of each exponent (§XVIII's filtration read on the certificate); beyond
+one turn the blocks are the Kummer layers, and §216 says the sampling ruler modulo `2^{h+1}` is the polygon folded `m − h` times: mod and
+fold are the same variable there too.
+
+**The step** `[P]` / `[T]` (claim 1). At harmonic `q = 2^a` write `k_i = t_i + q·h_i`, `t_i = k_i mod q` the folded configuration lifted
+canonically and `h_i` the quotient. On the ray `x_i = (1 + T)^{t_i}(1 + u)^{h_i}`, `u = (1 + T)^q − 1 ≡ T^q (mod 2)`, so
+
+**`g_k = Σ_m u^m D^{(m)} g_t`, `D^{(m)}` the `m`-th Hasse derivative of `g_t` along `x_i ↦ x_i(1 + ε)^{h_i}`** (exact over `Z`),
+
+and modulo `2` the skeleton of the configuration is `Σ_m T^{qm} D^{(m)}ḡ_t`, of order `min_m (qm + ord D^{(m)})` off ties. §218's lift at the
+top harmonic (`q = n`, `h_i ∈ {0, 1}`) is the last step; the same formula at every harmonic is the induction. Checked modulo `2` to `T^{7q}` on
+the orbit at `q = 32` and on three random seven-sets at `q = 32` and `16`.
+
+*Correction to §218.* Its harness had expanded along `x_a(1 + ε)^{k_a}`, a reparametrisation of the lift's family that agrees with
+`x_a(1 + ε)` to first order modulo `2` but not beyond; the harness now uses the multiplicative family, so `D^{(m)}` is coefficientwise
+`C(e_A, m)` as the section states, and all its claims re-verify.
+
+**The base: births** `[P]` / `[T]` (claim 2). Where the folded configuration has coincident points its skeleton vanishes (the restriction rule
+`Ψ̄(x, x, rest) = η⁴Ψ̄(rest)` of §204 and `Ψ̄₃ = Ψ̄₁ = 0`), and the certificate is *born* at this harmonic as the leading jet. Its order is
+set by the coincidence structure:
+
+**`m₀ = min over a coincident pair {a, b}, restricted for free, of Σ over the remaining coincident pairs {c, d} of `2^{v₂(h_c − h_d)}`,**
+
+the restricted pair contributing `η⁴` and every other coincidence the Vandermonde order of the five-point certificate along the separating
+field. Exact on all seven (set, harmonic) cases: `m₀ = 2` on the orbit (three pairs of separation `1`, one restricted), and `2, 5, 0, 1, 0, 1`
+on the random sets (a triple counts as a pair plus a point, the cheapest point split off). So a configuration's birth is governed by Pascal
+on the quotients `h`, through the atom-separations `2^{v₂(Δh)}`: §214's midpoint chain bottoming out at the atom, in the induction's terms.
+
+**The position, and the orbit's anomaly** `[T]` (claim 3). `j₀ = min_m (qm + ord D^{(m)})`. On random sets consecutive jets lose at most the
+harmonic in order, so the leading jet sets the position (`148 = 2·32 + 84 = 5·16 + 68`, `92 = 92 = 16 + 76`). On the orbit the leading jet
+(`m = 2`) has order `116` while the next has `68`, a drop of `48` beyond the harmonic `32`, so the *third* jet sets the position:
+`164 = 3·32 + 68` against `64 + 116 = 180`. The orbit's seed anomaly is not a cancellation but an anomalously deep leading birth jet, sixteen
+digits beyond the tie value `100` at which the two jets would share the position; beyond it the jets lose one atom per derivative
+(`68, 64, 60, 56`). Sixteen is §213's accident on this orbit.
+
+**Techniques for the calculus, and where it stops** `[D]`. The induction uses four tools, all banked: the restriction rule (coincidence
+reduces `N` by two with a factor `η⁴`, §204; antipodes likewise with `y⁴`, §116), the lift law (a bit is a Taylor expansion along its Euler
+field, §218), the ruler (the sampling kernel's digits are the folded polygons, §216), and Jensen (depth is the flux of zeros through the
+level's shell, §§200, 215). What it needs and does not have is a **Bernstein inequality for the jets**: that consecutive Hasse derivatives of
+the certificate along a separating field lose at most the harmonic in order, `ord D^{(m+1)} ≥ ord D^{(m)} − q`, with the leading jet at its
+regular depth. On random sets this holds; on the orbit the leading jet is sixteen digits too deep, and that excess is the accident. The
+calculus stops exactly there: it can compute every jet (the four-moment form of §220 makes them explicit in the exponential sums), it can
+locate the birth, and it reduces (W\*) and the seed bound (S) to the regularity of the jets at the singularity, which it cannot yet prove.
+(O) at kinks and (D) are the same regularity one harmonic apart. The prize is not proved.
+
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*

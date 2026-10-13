@@ -20,6 +20,9 @@ Claims.
           separates the loss class (carry-free order above the depth, singles 1 and 17) from the accident class (196, singles 33 and 49);
           the second Hasse derivative, two turns down, only moves the lift of 17 from 220 to 228.
 Runtime: about 5 min.
+Correction (same day): the jets are taken along x_a -> x_a (1 + eps), the multiplicative family of the lift, so that D^(m) is
+coefficientwise C(e_A, m); an earlier version expanded along x_a (1 + eps)^(k_a), a reparametrisation that agrees to first order
+modulo 2 but not beyond; all claims re-verified with the corrected family.
 """
 import itertools
 import sys
@@ -77,7 +80,8 @@ def binom_series(S, k, d):
 
 
 def jets(ks, A, M):
-    """[g, D^(1) g, D^(2) g, D^(3) g] along the Euler field of A (x_a -> x_a (1 + eps) for a in A)."""
+    """[g, D^(1) g, D^(2) g, D^(3) g] along the Euler field of A: x_a -> x_a (1 + eps) for a in A, so the jet of x_a is (x_a, x_a, 0, 0)
+    and of x_a^(-1) is x_a^(-1) (1, -1, 1, -1); coefficientwise D^(m) multiplies a monomial by C(e_A, m)."""
     J = Jet(M)
     S = J.S
     N = len(ks)
@@ -85,8 +89,8 @@ def jets(ks, A, M):
     for i, k in enumerate(ks):
         xp, xm = S.mono(k), S.mono(-k)
         if i in A:
-            xpj = [S.scal(binom_series(S, k, d), xp) for d in range(ORDER)]
-            xmj = [S.scal(binom_series(S, -k, d), xm) for d in range(ORDER)]
+            xpj = [S.scal(binom_series(S, 1, d), xp) for d in range(ORDER)]
+            xmj = [S.scal(binom_series(S, -1, d), xm) for d in range(ORDER)]
         else:
             xpj, xmj = J.const(xp), J.const(xm)
         eta.append(J.add(xpj, xmj))
