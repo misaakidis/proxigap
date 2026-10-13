@@ -22,7 +22,8 @@ Claims.
           <= 2^(k-1) on all 42 readings, the bound attained on both sides.  [T] random census at the sets' own level (seed 2311): N = 7, 5, 9 at
           level 64 and N = 7 at level 128 (counts printed): |d - j| <= half a turn on every live finite reading.
   (4) [P] the octave identities above (checked numerically at k = 1 .. 5).
-  (5) [C] at every live level, |d_n(Q) - ord_c(Q mod 2)| <= 2^(k-1): in absolute 2-adic terms the clustering excess of the zeros of the
+  (5) [C] at every live level, |d_n(Q) - ord_c(Q mod 2)| <= 2^(k-1) -- [X] retracted on the loss side by o026rv: (5, 9, 17, 37, 65, 97, 113)
+          at 64 loses seven sides inside its turn; the corrected law is q0 2^k <= d <= j + 2^(k-1) (section 235).  As originally stated: in absolute 2-adic terms the clustering excess of the zeros of the
           Pell product at the torsion point c_n is at most one half, uniformly in the configuration (a uniform Tate-Voloch bound), and the
           loss is at most one half as well.  With this, depth(n) <= j0 + n/2 at every live level with no chain, no series and no min.
 Runtime: about 8 min.

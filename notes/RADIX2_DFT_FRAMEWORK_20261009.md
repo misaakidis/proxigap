@@ -11078,7 +11078,10 @@ further argument, on only `10` of `42`. Whenever the Lucas action `j` itself is 
 seven-sets at `128`, all live and finite — `d = j` on every single set: random configurations never deviate from their Lucas order at all,
 and the deviations live only in the structured orbit family, the lifts of a death.
 
-**The conjecture** `[C]` (claim 5). *At every live level, `|d_n(Q) − ord_c(Q mod 2)| ≤ 2^{k−1}`.* In level units of `Ψ`: `|depth(n) − j₀| ≤ n/2`.
+**The conjecture** `[C]` (claim 5). *At every live level, `|d_n(Q) − ord_c(Q mod 2)| ≤ 2^{k−1}`.* `[X]` Retracted on the loss side in
+§235: the set `(5, 9, 17, 37, 65, 97, 113)` at `64` has Lucas order `31` and depth `24`, a loss of seven sides inside its turn; the
+staircase and the turn count hold there. The corrected form is asymmetric, `q₀·2^k ≤ d ≤ j + 2^{k−1}` (§235). The gain side, what follows,
+stands on all data. In level units of `Ψ`: `|depth(n) − j₀| ≤ n/2`.
 This is stronger than turn conservation (§226), stronger than the one-sided half-turn cap of §222, and stronger than the geometric series of
 §223, which it makes unnecessary: the depth at any live level is within half a turn of the Lucas order with no chain, no sum over seeds, and no
 minimum. It also bounds the losses: a live fold never loses more than half a turn either.
@@ -11192,6 +11195,30 @@ collapses a factor of the Pell product (the collapse at the hole of §205), and 
 one zero of the whole certificate at the torsion point. For the prize: a live configuration has no pole, which is the qualitative core
 `(Core_2)`; the half-turn law is the statement that the coupling stays bounded at every live level; and the poles cost nothing because their
 residues are smaller instances of the same problem. The order law is measured, not proved. The prize is not proved.
+
+
+## 235. Structured accidents and the asymmetric law: accidents live on arcs of regular sub-polygons, every one of them a regular orbit of `2^k` zeros with approach at most one half; losses can take the depth to the start of its turn but never below it; the two-sided half-turn law is retracted and replaced by `q₀·2^k ≤ d ≤ j + 2^{k−1}` `[T]` / `[X]` / `[C]` harness `o026rv`
+
+**Where accidents are** `[T]` (claims 1–3). Random deaths lift with no accident: twelve configurations dead at `32`, all `1536` live lifts to
+`128` read at `64`, depth equal to the Lucas order throughout. Arcs of regular sub-polygons do produce them. Twelve half-octagons — four
+consecutive octagon vertices `a + 16{0,1,2,3}` — with three random extras and all sixteen lifts of the arc: `160` readings, gains of two and
+three sides (twice each), losses of two and three (twice each), every accident a regular orbit of eight zeros, maximal approach `a = 3/8`.
+The orbit's own shape `{0,1,2,4,8,9,12}` under the odd multipliers `1, 3, 5, 7, 9, 11` and three shifts, with the lifts of its half-octagon:
+`288` readings, gains of two, three and four (`8, 6, 2`), all regular eight-zero orbits, maximal approach exactly `a = 1/2`, and losses of two,
+three, four and seven (`8, 6, 1, 1`). Arcs of three vertices of the 16-gon and pairs of quarter-turn pairs give nothing. In the orbit the
+rule is exact: an accident or a loss occurs iff an odd number of the arc points `17, 33, 49` is lifted, and the quarter-turn partner `37` is
+irrelevant — the accident is a parity of how the arc is lifted.
+
+**The retraction** `[X]` (claim 4). The set `(5, 9, 17, 37, 65, 97, 113)` at `64` has Lucas order `31`, position `7` of the third turn, and
+reads `24`, position `0` of the same turn: a loss of seven sides. The staircase holds, there are no early coefficients, the turn count is
+conserved, and there is no mass — the loss is entirely in the mean value. So the two-sided law of §231, `|d − j| ≤ 2^{k−1}`, is false on the
+loss side; §231's claim (5) is retracted to that extent.
+
+**The asymmetric law** `[C]` (claim 5). *At every live level, `q₀·2^k ≤ d_n(Q) ≤ j + 2^{k−1}`.* The floor is the staircase of §230, Newton
+above Hodge: the depth never leaves the Lucas turn downward. The ceiling is the per-zero law of §233: an accident is a regular orbit of `2^k`
+zeros, each approaching the torsion point by at most half a side beyond its radius, so the mass is at most half a turn. Every reading of this
+census, of §231's census and of the orbit family satisfies it, and the ceiling is attained exactly once, on the orbit. What the prize needs is
+the ceiling. The prize is not proved.
 
 
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
