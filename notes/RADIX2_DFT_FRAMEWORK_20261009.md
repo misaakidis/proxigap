@@ -11348,5 +11348,34 @@ exactly as far as a small generator carries binary digits before wrapping. At th
 generic configurations at a 256-bit prime are beyond every digit calculus, and remain the named computation. The prize is not proved.
 
 
+## 241. The orbit formula: the depth at level `8·2^k` is the 2-adic valuation of the resultant of the level polynomial with the certificate, hence the sum over the zeros of the certificate of the size of their `k`-th fold; the chain of levels is the 2-adic dynamics of `c ↦ c² − 2` on one zero set, the Lucas order is the number of zeros inside the disk, an accident is one zero passing the critical point, and the ceiling is an exclusion radius `2^{−3/2}` around it `[P]` / `[T]` / `[C]` harness `o026sb`
+
+**The formula** `[P]` (claim 1). Since `N(c_n) = ±2`, the `c`-adic depth is the 2-adic valuation of the norm; since `φ^k(c)` is the minimal
+polynomial of `c_n`, the norm is a resultant; and a resultant is a product over the roots:
+**`d_n(Q) = v₂ N(Q(c_n)) = v₂ Res(φ^k, Q) = Σ_{Q(ρ)=0} v₂(φ^k(ρ)) + 2^k·v₂(lead Q).`**
+Checked by computing the norm as the determinant of multiplication by `Q` on `Z[c]/(φ^k)`: `v₂(norm)` equals the depth on the four orbit
+lifts at `64` and `128` and on six random live sets at `64`. The formula replaces "the depth at every level" by "the orbit of every zero of one
+fixed polynomial under one fixed map".
+
+**The dynamics** `[P]` (claim 2). The fold is `φ(c) = c² − 2`, the hole `0` is its critical point, the torsion points `c_n` are the backward
+orbit of the hole (`φ^k(c_n) = 0`), the square `−2` is the critical value and the point `2` the fixed point where orbits settle. One line of
+valuation gives the whole chain per zero: if `v₂(x) > 1/2` then `v₂(x² − 2) = 1` exactly, and if `v₂(x) < 1/2` then `v₂(x² − 2) = 2v₂(x)`. So a
+zero `ρ` sitting at the shell of level `8·2^m` contributes `2^{k−m}` sides at every level `8·2^k` with `k < m` — a loss, doubling each level —
+then `1 + a` sides at `k = m` if its `m`-th fold passes within `2^{−1−a}` of the hole, then exactly one side at every level above, forever. An
+accident is confined to the one level where the zero crosses the hole; it does not accumulate because the next fold settles it. The Lucas
+order is the number of zeros inside the open unit disk, each settled zero contributing one side: Weierstrass preparation read on the orbits.
+Losses are the zeros not yet settled, gains are zeros crossing the hole, and §233's regular orbit of `2^k` zeros at a common distance is one
+Galois orbit crossing together.
+
+**The clean part** `[T]` (claim 3). The odd part of the norm is small on these sets, `9` to `14` bits at `64` and `45` to `64` at `128`: structured
+configurations are Liouville-clean at every prime above `2^{64}` at level `128`, as §239 predicted from their uneven spectra.
+
+**The ceiling, in one sentence** `[C]` (claim 4). **No iterate of a zero of any live configuration's certificate lands within `2^{−3/2}` of
+the critical point:** `v₂(φ^k(ρ)) ≤ 3/2` for every zero and every `k`. This is the per-zero law `a ≤ 1/2` of §233, now a statement about one
+map, one point and one radius, uniform in the configuration, the level and the number of points; the radius `2^{−3/2}` is the anomaly's three
+halves of a turn (§228) seen from the hole. With it and the floor, `d_n(Q)` is the number of settled zeros plus at most half a side per zero
+crossing, and (Core₂) is the statement that no zero lands on the hole exactly at a live level. The prize is not proved.
+
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
