@@ -10785,5 +10785,73 @@ pair in the fold, where the ghost vanishes), so the lemma is the quantitative sh
 proved.
 
 
+## 226. The radix law and the octave-chord basis: the depth is the first nonzero digit of the certificate in a basis adapted to the valuation, with no ties; in the polygon a tie costs exactly one side, in the real tower there are no ties at all, the depth equals the Lucas order whenever the Lucas order is below the level, and on every live reading the depth completes the same number of turns as the Lucas order `[P]` / `[T]` / `[M]` harness `o026rm`
+
+*What the min is, and what replaces it.* `[D]` Every bound of §§222–225 contained a minimum, and the reader was right to ask what mechanism
+it stood for. Here is the mechanism, proved, and the form in which the minimum disappears.
+
+**The parity tree of the polygon** `[P]` (claim 1). At level `n` the certificate is `Ψ = Σ_{a<n} L(a) ζ^a` in the power basis of `Z[ζ_{2n}]`,
+`L(a) = C(a) − C(a+n)` the antipodal differences of the counts of the ray polynomial reduced modulo `2n` (the exponents are `≡ 2 mod 4`, so
+`L` lives on one residue class in four). Split the exponents by parity: `Ψ = E + ζ·O` with `E, O` on the polygon with half the vertices.
+If the two halves have different depths, the parent has the depth of the shallower: `Ψ = E(1 + ζO/E)` and the bracket is a unit. This is the
+only minimum there is, and it is not a choice: the first nonzero digit of a sum is the first nonzero digit of the summand that starts first.
+If the halves have the same depth `d` (in their own units), write `E = π^d(2−π)^d ε_E`, `O = π^d(2−π)^d ε_O` with `π = 1 − ζ` the side and
+`ε` units of the half polygon, hence `≡ 1` modulo its side `π²`; rotation by one side is `ζ = 1 − π`; so
+`Ψ = π^d(2−π)^d (ε_E + (1−π) ε_O) ≡ π^d(2−π)^d (2 − π) mod π^{2d+2}`, and since `2` is at least two sides deep on every polygon with four or
+more vertices, **a tie costs exactly one side, never more**: the symmetric part `E + O` cancels deeper because the halves are mirror images
+modulo the side, and what survives is the odd half rotated by one side. The leaves are the integers `L(a)`, whose depth is `v₂`. Unrolled:
+
+**`depth(n) = n·μ + Σ_{tie nodes} n / (node size)`, i.e. `depth/n = μ . t₁ t₂ t₃ … ` in binary,**
+
+with `μ = min_a v₂(L(a))` the 2-content of `Ψ mod (xⁿ + 1)` and `t_j` the tie bit at the node of size `2^{j+1}` on the first-digit path; in
+particular `n·μ ≤ depth < n(μ + 1)`. Checked exactly against `Cyc(n).val` on the orbit's sixteen lift patterns at `256, 128, 64` and on thirty
+random live sets at five, seven and nine points; the orbit at `256` ties at the nodes of size `2, 8, 64`, and `128 + 32 + 4 = 164` is its
+Lucas order read off as binary digits. A tie at the node of size two is worth half a turn, at size four a quarter turn, and so on: the
+half-turn cap of §222 is the largest single tick, and the geometric series of §223 is the sum of all the ticks of one path.
+
+**The real tower** `[P]` (claim 2). Along the Chebyshev line (§205) `Ψ = t^{−6}(t⁴−1)³ P̃(c)`, `c = t⁴ + t^{−4}`, and at level `n = 8·2^k`
+the point is `c_n = 2cos(4π/n)`, a uniformiser of `Z[c_n]` with `v(c_n) = 1`, `v(2) = 2^k`. The fold `φ(c) = c² − 2` is the Frobenius lift
+and it is also the inclusion of the levels: `c_{2n}² = c_n + 2`, so `P(c_n) = φ(P)(c_{2n})`. Every polynomial splits uniquely as
+`P = φ(A) + c·φ(B)` with `A = E_P(c+2)`, `B = O_P(c+2)` the even and odd parts shifted by two, and
+
+**`d_{2n}(P) = min(2·d_n(A), 1 + 2·d_n(B))`, even against odd, never a tie; `d_8(P) = v₂(P(0))`.**
+
+Unrolled over `k` levels: `P̃ = Σ_w β_w a_w` with `β_w = Π_i φ^i(c)^{w_i}`, the products of the chords of the octaves selected by the bits of
+the address `w ∈ [0, 2^k)`, of valuations `0, 1, …, 2^k − 1`, all distinct (the `β_w` are a basis of `Z[c_n]` adapted to the valuation, and
+`φ^k(c)` is the minimal polynomial of `c_n`), and `a_w ∈ Z`. Hence
+
+**`depth(n) = 12 + 8·min_w ( w + 2^k·v₂(a_w) )` — the first nonzero digit: turns = `v₂` of the least divisible coordinate, position = its address.**
+
+There is no minimum of competing quantities left: the digits `(v₂(a_w), w)` are all at different places and the depth is the first one that
+is nonzero. The ties of the polygon were an artefact of the power basis of the full cyclotomic field; in the real subfield, with the odd part
+carrying half a unit, even and odd never meet. Exact on every live reading of thirty-six sets.
+
+**The one-turn lemma** `[P]` (claim 3). If the Lucas order is below the level, `j₀ < n`, then `depth(n) = j₀`: `Ψ = (x+1)^{j₀} U + 2V` with
+`U` a unit modulo `(2, x+1)`, and `2V` is a full turn deep. No accident of any kind is possible at a level above the Lucas order. This is the
+regime of the prize whenever the radii are bounded (`j₀ = 4N + a + b`, §XXV), so the whole difficulty above the Lucas order is the radii bound
+`(G1)`, and the tie lemma is needed only at levels at or below the Lucas order.
+
+**Turn conservation** `[M]` (claim 4). On every live reading tested — the sixteen lifts at `256, 128, 64`, forty random seven-sets, twenty
+seven-sets below `256`, ten five-sets and ten nine-sets across `256, 128, 64, 32`, 192 readings in the scratch run and 91 in the harness —
+
+**`⌊depth(n)/n⌋ = ⌊j₀/n⌋`: the depth completes exactly as many turns as the Lucas order.**
+
+Consequently `depth(n) ≤ n⌊j₀/n⌋ + n − 1 = j₀ + n − 1 − (j₀ mod n) < j₀ + n`, the bound of §223, now as an invariant with no reference to
+ties: a fold can rewrite the binary digits of the position inside the turn, it never completes the turn. In the orbit family the sixteen
+lifts have Lucas orders `164` (eight), `196` (four), `212` (two), `220`, `228`; at `256` and at `128` every lift reads its Lucas order — the
+reading `196` of the lift `113` at `128`, called an accident in §§222–225, is that lift's Lucas order, not a fold event — and the events all
+sit at the fold `128 → 64`: the four lifts with `j₀ = 196` read `212, 212, 228, 220` (gains `16, 16, 32, 24`; the half-turn cap `32` of
+§222 is attained), the lifts with `j₀ = 212, 220, 228` read `196` (losses), all inside the third turn `[192, 256)`. The two caps differ: at a
+tie at depth `D` in turn `q` the tie lemma allows a gain of `n/2` and turn conservation allows `n(q+1) − 1 − D`; the data satisfy both and
+attain only the first. Not proved; this is the form of the open statement that the octave-chord basis suggests, since it is a statement about
+the 2-content of the integer vector `(a_w)`.
+
+**What is open, in the new variables** `[D]`. The depth is `12 + 8·min_w(w + 2^k v₂(a_w))` with `a_w` the coordinates of `P̃` in the
+octave-chord basis; mod `2` the basis is the power basis (`φ^i(c) ≡ c^{2^i}`), so `a_w ≡ P̃_w mod 2` and `μ = 0` exactly when `j' < 2^k`; mod
+`4`, `φ^i(c) ≡ c^{2^i} + 2` for `i ≥ 1`, so `β_w ≡ c^w + 2·Σ_{i≥1, w_i = 1} c^{w − 2^i}` — the Pascal lift law of §218 in this basis. Turn
+conservation is the statement that the vector `(a_w)` is never divisible by `2^{⌊j₀/n⌋+1}`; the Witt coordinates of §224 and the sine unit of
+§225 are the same statement in other coordinates. The prize is not proved.
+
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
