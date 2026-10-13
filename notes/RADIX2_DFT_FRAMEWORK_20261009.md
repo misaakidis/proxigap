@@ -10303,5 +10303,85 @@ among seven points at `64`, it does not survive a change of level, and at `128` 
 inequality of §213 is therefore, for seven points, a finite statement about this one shape plus the absence of others; for more points the
 question is which shapes bottom out at the atom. The prize is not proved.
 
+## 215. The horizon seen from the sampling point: the accident is the 2-adic distance of the horizon zeros to the sampling point, Galois makes it one distance per orbit, it is born at the last fold, it is read on the mod-4 layer of the series without roots, and (W\*) upward says the horizon factor never imitates the sampling polynomial through the half turn `[P]` / `[T]` / `[D]` harness `o026qt`
+
+*The user asked to see the object progress in time, at the singularity and at the horizon, with a binary digit mechanism, and to connect the
+clear infinite-level statement to the finite sampling. This section is §200's zero picture told from the sampling point, with the exact
+identities it yields and what it leaves open.* `[D]`
+
+**Time, horizon, singularity, infinity** `[D]`. One series `g_k(π) = Ψ((1 + π)^k) ∈ Z[[π]]` per configuration; its zeros in the open disc
+`|π| < 1` are fixed once and for all. Time is the fold: level `n` is sampled at `π_n = ζ_{2n} − 1`, and the fold `n → n/2` sends the sampling
+point to `2π_n + π_n²`, doubling its valuation. The horizon at level `n` is the circle `|π| = |π_n|`, and each fold shrinks it by one octave
+toward the singularity `π = 0` (`x = 1`, all points collided); level `1` is the end of time, where the sampling point is `−1` and everything has
+folded onto `±1`. Infinity is the other end: as `n → ∞` the horizon fills the disc and the depth is the number of zeros in the disc, the
+Weierstrass degree `j₀`, the carry-free order with its closed form `4N + a + b` (§208): at the infinite level the problem is clear. At a finite
+level the sampling point sees the zeros by radius (§200): `v_n(G) = tropical(n) + acc(n)`, with `tropical(n) = min_j (n·v₂(c_j) + j)` exact off
+the horizon, and the only non-tropical quantity is the accident of the zeros on the horizon itself,
+
+**`acc(n) = Σ_{v(α) = 1} (v_n(π_n − α) − 1) ≥ 0`,**
+
+their 2-adic distance to the sampling point beyond the radius of the circle. Losses are zeros the horizon has not yet reached
+(`0 < v(α) < 1`), counted by their valuation; they only lower the depth. The danger is entirely in `acc`.
+
+**Galois makes the accident one number per orbit** `[P]` / `[T]` (claims 1, 2, 4). The sampling points of level `n` are the `n` conjugates
+`π_u = ζ^u − 1`, a binary tree with `v(π_u − π_{u'}) = 2^{v₂(u − u')} ∈ {2, 4, …, n}`. A horizon zero `α` has degree a multiple of `n` over `Q₂`
+(its valuation `1/n` forces ramification `n`), and valuation is Galois invariant, so the double sum over an orbit `O` and over the sampling
+conjugates can be taken in either order:
+
+**`acc_O = (|O|/n)·(v_n(Ψ_{2n}(α)) − n)` for any `α ∈ O`, `Ψ_{2n}(T) = (1 + T)^n + 1` the sampling polynomial.**
+
+Reading `v(Ψ_{2n}(α)) = Σ_u v(α − π_u)` on the tree: if the nearest sampling point is at distance `d ≤ 2`, every conjugate is at distance `d`
+from `π_n` and `acc_O = |O|·(d − 1)`; beyond `d = 2` the branches enter (`n/2` conjugates at distance `2`, …). The sampling point itself has
+`v(π_n^n + 2) = 3n/2` exactly, the half-turn digit `C(n, n/2)` of the binomial expansion, so `v_n(α^n + 2) − n = min(n(d − 1), n/2)`: the
+`n`-th power stops seeing the distance at `3/2`. On the Taylor polygon of `g` at the sampling point, `H(σ) = g(π_n(1 + σ))` with coefficients
+the Hasse derivatives `h_i = D^{(i)}g(π_n)·π_n^i`, the negative-slope segments are exactly the horizon zeros of residue `1`, slope `−(d − 1)`.
+On the four accident patterns of the §110 orbit at `64` the polygon has one negative segment of length `64`, the whole horizon cluster, of slope
+`−1/4, −1/4, −3/8, −1/2`: all sixty-four zeros at the same distance `5/4, 5/4, 11/8, 3/2` from the sampling point, `acc = 16, 16, 24, 32`; the
+twelve other patterns have no negative segment; the flat part sits at the tropical value and `v(h_{j₀}) = j₀`. On all sixty-four edge choices of
+the orbit's three squares (§214) `acc ∈ {0, 16, 24, 32}`, `acc > 0` exactly when a horizon cluster exists (`L = 64`), and `acc ≤ L/2` with equality
+four times. (§214's negative accidents are the tropical losses, zeros beyond the circle; in this accounting `acc ≥ 0`.)
+
+**The accident is born at the last fold** `[P]` (claim 3). With `x_α = 1 + α` the virtual sampling point, `Ψ_{2n}(α) = x_α^n + 1`: the accident
+of an orbit is the depth to which the virtual point, folded all the way down to level `1`, approximates `−1` beyond one turn,
+`acc_O = (|O|/n)·(v_n(x_α^n + 1) − n)`. Before the last fold nothing distinguishes it from a real sampling point:
+`v_n(x_α^m + 1) = m = v_n(ζ_{2n}^m + 1)` for every `m = 2^t < n`, since `(1 + α)^m + 1 = 2 + α^m + …` with `v(α^m) = m < n = v(2)`. Only at level
+`1`, at the singularity, does the real point land on `−1` while the virtual one misses it by `n + min(κ, n/2)` off the half-turn tie:
+`x_α^n + 1 = (x_α^{n/2} + 1)² − 2x_α^{n/2}`, both terms one turn deep, and the accident is the cancellation between the square of the half-way
+image and twice the half-way point. Along the chain the configuration looks the same at every intermediate time; the accident is a property of
+the end of time, read back at the horizon.
+
+**The accident without roots: the mod-4 layer** `[P]` / `[T]` (claim 6). Let `P_O ∈ Z₂[T]` be the minimal polynomial of a horizon orbit of
+size `n`, `P_O ≡ T^n (mod 2)` and `P_O ≡ T^n + 2A(T) (mod 4)`; and `Ψ_{2n} ≡ T^n + 2(1 + T^{n/2}) (mod 4)`, whose only odd binomial digit
+below the top is the half turn. `R = P_O − Ψ_{2n}` has degree `< n`, so in `Q₂(ζ_{2n})` no two of its terms can tie, and
+
+**`acc_O = min_{j<n} (n·v₂(r_j) + j) − n` exactly; below `n`, `acc_O = ord_T((A + 1 + T^{n/2}) mod 2)`.**
+
+The accident is the `T`-adic order at which the mod-4 layer of the horizon factor departs from the mod-4 layer of the sampling polynomial, and
+**`acc_O ≤ n/2` unless `A ≡ 1 + T^{n/2} (mod 2, T^{n/2+1})`: an accident beyond the half turn needs the horizon factor to imitate the sampling
+polynomial modulo `4` through the half turn.** Multiplying the slope factors modulo `4`, the halved mod-4 layer of the series divided by its
+mod-2 unit, `Q = g₁/U₀ mod (2, T^{j₀})`, is the sum of the factors' `A_i` shifted to `T^{j₀ − L_i}`: §210's first-turn position `j₁*` is
+`j₀ − L` for the largest cluster with an odd constant term, and the accident is read on the series itself. On the sixteen patterns: `ord Q = 132`
+throughout, which is `j₀ − 32` on the plain patterns (the `96`-zero cluster at level `32`), `j₀ − 64` on the accident patterns (the horizon orbit's
+odd constant term) and `j₀ − L` on the loss patterns (`L = 80, 88, 96`); `Q·T^{n − j₀} = 1 + T^{16} + …`, `1 + T^{16} + …`, `1 + T^{24} + …` on the
+three accident patterns below the half turn, and `1 + T^{60} + …` on the `acc = 32` pattern: no odd coefficient below the half turn and an even
+one at it, the saturated case. On the accident and the loss patterns the level-`32` cluster has `64` zeros against `96` on the plain ones: the
+lift moves `32` zeros from the fold's circle out to the horizon or beyond it.
+
+**(W\*) upward in three equivalent forms** `[D]` (claim 5). For a horizon cluster of `n` zeros: `acc ≤ n/2` ⟺ no horizon zero within `3/2` of
+the sampling point ⟺ every Hasse derivative obeys `v(D^{(i)}g(π_n)) ≥ v(G) − 3i/2` (the first slope of the Taylor polygon is `≥ −1/2`; equality
+at `i = 64` on the `acc = 32` pattern) ⟺ the horizon factor is not `≡ Ψ_{2n} (mod 4, T^{n/2+1})`. The three readings are one inequality; none is
+proved here. What is proved is the exactness: the accident is a single tie-free digit position of the mod-4 layer; and a horizon cluster of odd
+rise always has residue `1` (its initial form on the segment is `1 + Y + … + Y^r`, zero at `Y = 1` iff `r` is odd), so a rise-`1` cluster always
+produces some accident, the open question being only its size.
+
+**Reading** `[D]`. In the geometry of §214 the sampling lattice at level `n` is the set of chiral vertices themselves, and a horizon zero is a
+virtual vertex at the same radius; the accident is how many binary digits the virtual vertex shares with a real one, which Galois reads as how
+closely the virtual vertex's end-of-time image approximates `−1`. The square wave `(1 + T)^n + 1`, with its Sierpinski digits at the half turn,
+the quarter turns, …, is the ruler; its first digit is the half turn, and (W\*) says a virtual vertex never agrees with a real one past the
+ruler's first digit. The open base of the octave induction (§213) is now the statement that the slope-`1/n` factor of the certificate series,
+one polynomial of degree `n` in `Z₂[T]` whose mod-4 layer is set by the lift bits (§212, the orientation and translation of the squares), never
+reproduces the sampling polynomial modulo `4` through that digit. The prize is not proved.
+
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
