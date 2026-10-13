@@ -361,3 +361,12 @@ as an exact per-prime certificate "`p ∤ N(e₃(T))`". As an exact statement th
 rows above are corrected; the old wording is left in the note and banners with this pointer.
 
 **ℤ-safety(3) is proved. Mod-4 safety(3) is not proved. Safety(`j ≥ 4`) is not proved. The prize is not proved.**
+
+## 8. Ledger of the 2-adic certificate lane (framework §§204–238; 2026-10-13; a later statement wins)
+
+- **Object.** `Q = Ψ/y₂ = (c − 2)P̃(c) ∈ Z[c]` on the Chebyshev line; depth `d_n(Q)` at level `n = 8·2^k` (`c`-units, turn `2^k`); Lucas order `j = ord_c(Q mod 2)`. Place in this chain: the ring side of (O2) for cyclotomic pencils (NS1001 §1); not (O3), not ★.
+- **[P]** radix law (first nonzero digit, no ties in the real tower; one side per tie in the polygon) §226; one-turn lemma §226; octave ring and universal fold §227; anomaly `u_n ≡ −1` to `3/2` turns and the two-coefficient tie theorem §228; depth = least action of the column Euler characteristics at the square §229 (proved as identity, exact on all finite readings); descent relation §230; mean value = least action and excess = residue-disk mass §232; the product formula and the chords' valuation `2N` per side §238; half-octagon chirality §236.
+- **[T]** the staircase at every live level §230; turn conservation 192/192 §226; the asymmetric law `q₀2^k ≤ d ≤ j + 2^{k−1}` on every reading §§231, 235; regular orbits of `2^k` zeros with `a ≤ 1/2` §§233, 235; the phase resonance census §237; pole order = pairs − 1 for seven points §234, with the interval caveat §238.
+- **[C]** the ceiling **(T4-ζ)**: no zero of the Pell product within half a side of the torsion point beyond its radius; equivalently residue-disk mass `≤ 2^{k−1}`; needed only on the resonant family. This is the lane's whole open item; with it and the staircase the chain's excess bound `w̃ + excess ≤ 4N + E_min + c` follows with `c` one turn.
+- **[X]** two-sided half-turn law (§235); midpoint-shadow lemma, Puiseux-splitting mechanism, naive dyadic stack (CHECKPOINT 6). The Stickelberger family is a floor tool; it is not to be searched for the ceiling.
+- **The prize is not proved.**
