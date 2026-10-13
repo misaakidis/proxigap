@@ -10958,5 +10958,52 @@ by the anomaly — but about the spacing of the certificate's coefficients: no g
 prize is not proved.
 
 
+## 229. The Euler characteristic on the polar fold plane: wrap the certificate's coefficients around the polygon of the level, give each ray the Euler characteristic of its column with weight `−2` per turn (the square), and the depth is the least action over the rays — exact on every finite reading; a dead reading is the anomaly cancelling the Euler characteristic completely; the phase transition is at the Lucas order and the critical parameter is the Lucas order per turn `[P]` / `[T]` / `[D]` harness `o026rp`
+
+*The polar fold plane, read.* `[D]` On the polar plane the angle is the position within a turn and the radius is the number of turns. At
+level `n = 8·2^k` the coefficient `c^e` of the real certificate `Q = Ψ/y₂` sits on the ray `r = e mod 2^k` at radius `q = e ≫ k`.
+
+**Each fold at its own mod** `[P]` (claim 1). By §228 the turn unit is `c_n^{2^k} = −2(1 + ε)` with `ε` three halves of a turn deep, so
+`c^{q·2^k + r} = c^r·(−2)^q·(1 + ε)^q`, and the reading of the ray is
+**`Q(c_n) = Σ_r c_n^r · [ χ_r + (−2)ε·Q_r′(−2) + … ]`, `χ_r = Q_r(−2) = Σ_q Q_{q·2^k + r}·(−2)^q`.**
+The leading term of every ray is the Euler characteristic of its column with the weight `(−2)^q` at radius `q`: the square octave, read at
+every turn. The corrections are the jets of the column at the square (§221), each weighted by a power of the anomaly, at least three halves of
+a turn deeper. So the induction runs fold by fold at the fold's own mod: at level `n` the octave `k` is the hole and kills, the octave `k+1`
+is the square and weights `−2`, and every higher octave is a point — and on the polar plane this is one rule: each turn of radius costs a
+factor `−2`.
+
+**The depth is the least action of the Euler characteristics** `[T]` (claim 2).
+**`d_n(Q) = min_r ( r + 2^k·v₂(χ_r) )`**
+on every finite reading tested: the sixteen lifts of the orbit at `256, 128, 64, 32` and thirty random chiral sets at five, seven and nine points
+at `256, 128, 64` — `121` finite readings, the ties of §228 included, with no exception. On the `36` readings where `Q(c_n) = 0` exactly
+(coincidences and antipodal pairs, the events), the least action of the Euler characteristics is finite: a death is the anomaly cancelling the
+Euler characteristic of every ray completely, the only way the corrections of (1) ever reach the leading term in the data.
+
+**The sign of the square is visible only at a tie** `[T]` (claim 3). With the classical weight `(−1)^q` the prediction fails on every
+reading: the Euler characteristic must be taken with a turn, not a sign. With the point's weight `(+2)^q` it agrees on all but one reading,
+the random seven-set `(141, 173, 213, 229, 269, 441, 505)` at `64`, where the sign decides between `26` and `27` — a tie, where §228 says the
+sign of the residues modulo four fixes one turn or one and a half.
+
+**Turn conservation in these variables** `[P]` (claim 4). Given (2), the depth completes at most `q₀ = ⌊j/2^k⌋` turns at a live level iff
+**some ray has `v₂(χ_r) ≤ q₀`**: the column Euler characteristics are never all divisible by `2^{q₀+1}`. On the Lucas ray `r₀ = j mod 2^k`
+the terms below radius `q₀` are even and the term at `q₀` is odd, so `v₂(χ_{r₀}) = q₀` unless a term at radius `q₀ − 1` that is `2 mod 4`
+ties with it — the two-coefficient tie of §228. Checked on every live reading. What is open is exactly this statement about the integers
+`χ_r`, one per ray, built from the coefficients of the Pell product.
+
+**The three questions** `[D]`. *Can `e` be replaced by the powers of two as the mod changes?* Yes, and the replacement is forced: the fold
+is the Taylor shift by one turn, `E(c + 2) = Σ_m (2^m/m!)·E^{(m)}(c)`, whose coefficients have 2-adic valuation `s₂(m)` (Legendre), the digit
+sum; so the exponential of the fold calculus is the one with integral 2-adic coefficients, `exp` with `2^m/m!` replaced by `2^{s₂(m)}`
+(Artin–Hasse), and after the octave recursion only the three smallest polygons survive: the hole, the square and the point. On the polar
+plane the whole exponential collapses to `(−2)^q`. *Shall each fold be studied at its own mod in the recursion?* That is what the universal
+fold of §227 and the rays of (1) do: at level `n` every octave above `k+1` is already folded to a point, the octave `k+1` is the square, and
+the recursion `d_{2n}(P) = min(2·d_n(E(c+2)), 1 + 2·d_n(O(c+2)))` reads one octave per step at that octave's mod. *Is there a phase
+transition, and what are the critical parameters?* There is, at the Lucas order. Above it (`2^k > j`, one turn holds the whole Lucas order)
+the Lucas ray has `v₂(χ_{r₀}) = 0` and the depth is the Lucas order exactly: no interference, no accidents, the classical phase of §228. At
+and below it (`q₀ ≥ 1`) every ray's Euler characteristic is even, the depth is decided by interference among the columns, and ties, the
+anomaly and deaths appear. The critical parameter is the Lucas order per turn, `j/2^k`, equivalently `(4N + a + b)/n` in the variables of
+§XXV: the number of points per level and the two radii. The order parameter of the conserved phase is `min_r v₂(χ_r) − q₀`, zero on every
+live reading and infinite at a death. The prize is not proved.
+
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
