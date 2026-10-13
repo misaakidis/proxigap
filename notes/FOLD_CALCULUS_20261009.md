@@ -645,5 +645,50 @@ except for configurations with two or more quarter-turn pairs, whose fold dies i
 proved.
 
 
+## XXV. The Möbius transform on the hypercube: the exponential sum is the zeta transform of the configuration, the certificate is quadratic and quartic in it, the Pell coordinates are ratio correlations of order two and four, and the first Gram radius is the first bit-pattern depth at which the pair-difference multiset is unbalanced, for every odd `N` `[P]` / `[T]` harness `o026ri`
+
+*The user asked to study the Möbius transform on the hypercube. Here is what it is in the calculus, what it does not do, and what it does.*
+
+**What it is** `[P]` (claim 1). With `x_k = x·u^j`, `u = 1 + T⁴`, `j` the exponent's bit string, `u^j = Σ_{t⊆j}T^{4t}`, so §220's
+`E = Σ_t c_tT^{4t}` has `c_t = #{i : t ⊆ j_i} (mod 2)`: the superset-sum (zeta) transform of the indicator of `S` on the Boolean cube, which
+modulo `2` is an involution (`μ ≡ ζ` on the Boolean lattice). Its low-integer part `t < 2^b` is the transform of the fold to level `2^{b+2}`
+(digits are folds). A subcube with `s` fixed one-bits has zeta-weight `2^s`: subcubes, i.e. coset unions, are the sparse functions, and
+sparse zeta-transform is exact Lam–Leung on the cube. Random seven-sets have zeta-weight `8` to `26` (mean `15.5` of `32`); the §110 orbit has
+`5`, support `{0, 2, 8, 9, 12}`.
+
+**What it does not do** `[T]` (claim 2). Zeta-weight does not determine depth: on `200` random sets the depth `164` occurs at weights
+`8, 11, 14, 16, 22` and the mean depth is flat across weights. The certificate is not linear in `E`.
+
+**What it does: the Pell coordinates are ratio correlations** `[P]` (claim 3). For every odd `N`,
+
+**`q̄₁ = e_N·R₂`, `R₂ = Σ_{i≠j} η_i/η_j`; `q̄₂ = e_N·T⁴·R₄`, `R₄ = Σ_{a<b<c, i∉abc} ω_aω_bω_c/ω_i` (mod 2),**
+
+since `e₁e_{N−1} = e_N Σ_{i,j}η_i/η_j` and `e₃e_{N−1} = e_N[(N−2)e₂ + Σ_{abc,i}]`, with `N ± 1` even. The mod-2 certificate
+`Σ_a x_a^{−1}∂_a(q̄₁q̄₂)` is therefore a function of the two ratio correlations of the cosines, of order two and four; §220's four-moment form
+is their expansion. Checked bitwise on twenty-one sets.
+
+**Their orders are difference correlations on the cube** `[T]` (claim 4). With `A₂ = Σ_{i≠j}u^{j_j−j_i}` and `A₄ = Σ_{a<b<c,i}u^{j_i−j_a−j_b−j_c}`:
+`ord q̄₁ − 2N = ord A₂` on `20` of `21` sets and `ord q̄₂ − 2N = ord A₄ + 4` on all `21`. The exception, `(13, 49, 89, 101, 117, 121, 125)`, has
+`ord A₂ = 40` against `36`: the ratios `η_i/η_j = u^{j_j−j_i}·(1 + O(T⁴))` carry unit corrections that can win when the correlation is deep.
+So the Lucas order is, up to these corrections, **`j₀ = 4N + 4 + ord A₂ + ord A₄ + e_cf`** (from §§208, 211): the constant, the two
+difference-correlation orders, and the carry-free angle. The radii are Möbius transforms of the difference multisets of the configuration.
+
+**The first radius in closed form** `[P]` / `[T]` (claim 5). The coefficient of `T^{4t}` in `A₂` is `Σ_{i<j}s_t(j_i − j_j)` with
+`s_t(d) = C(d, t) + (−1)^tC(d + t − 1, t) (mod 2)`, a function of `d` modulo `2^{bits(t)+1}`. For odd `N` the sums at `t = 1, 2, 3` vanish
+(`Σd = 0`, `Σd² ≡ (N−1)Σj`), and `s₄(d) = [d ≢ 0 (mod 4)]`, so
+
+**`ord A₂ = 4t*`, `t* = min{t : Σ_{i<j}s_t(j_i − j_j) odd} ≥ 4`, and `t* = 4` iff `Σ_c C(n_c, 2)` is even over the class counts modulo `4`;**
+
+hence `a = ord q̄₁ − (2N + 4) = 4t* − 4` up to the unit corrections. On the twenty-one sets `t* ∈ {4, 6, 8, 10, 12}`, always even, the orbit at
+`10` (`a = 36`). The derivation uses only that `N` is odd: **the first Gram radius is the first bit-pattern depth at which the configuration's
+pair-difference multiset is unbalanced, for every odd `N`.**
+
+**Reading** `[D]`. The uncertainty principle of the last discussion is now concrete: the certificate's excess over the floor is the depth to
+which the pair and triple-over-one difference multisets of the configuration are balanced on the cube, and a multiset of differences is
+balanced to depth `t` only by near-subcube structure. The bound (G1) of §XXIII is therefore a statement about `t*` and its order-four
+analogue: how deeply the differences of a subcube-free `N`-set can be balanced. That is a Reed–Muller question on the difference multiset,
+uniform in `N`, and the orbit's `t* = 10` is where seven points balance their differences modulo `16`. The prize is not proved.
+
+
 *Status: technique note. §§I, II, IV, V, VIII (given §15), IX are the technique's own theorems; §§III, VI, VII, X, XI, XII are classical
 theorems placed in it; §XIII is the open statement. **The prize is not proved.***
