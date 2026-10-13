@@ -11060,5 +11060,94 @@ the archimedean mass of the orbit; the ineffective exceptional case — a Siegel
 the repulsion of exceptional zeros is §223's geometric series: the gains of a chain sum to less than a turn. The prize is not proved.
 
 
+## 231. The window law and the two-sided half-turn law: in the Lucas turn only the odd entries of the Lucas row and the staircase entries have an action, the depth is the first action hit by an odd number of coefficients, the Lucas coefficient's only tie partner is the coefficient one turn below with `v₂ = 1`, and on every live reading the depth stays within half a turn of the Lucas order in both directions — the open statement as a uniform Tate–Voloch bound, the points at infinity, and the circle of the octaves `[P]` / `[T]` / `[C]` harness `o026rr`
+
+**The window** `[P]` (claim 1). By the staircase (§230) no coefficient of `Q = Ψ/y₂` has action `S(e) = e + 2^k·v₂(Q_e)` below the Lucas
+turn `[q₀·2^k, (q₀+1)·2^k)`, and the coefficients whose action lies in it are exactly the odd entries of the Lucas row and the staircase entries
+below it (row `q < q₀`, `v₂ = q₀ − q`). With `N_k(S)` the number of coefficients of action `S`, the disagreement bit of §230 is the parity of
+`N_k`: **`v₂(χ_r) = q₀ ⟺ N_k(q₀2^k + r)` is odd**, and **the depth is the first action in the Lucas turn hit by an odd number of
+coefficients** — the stationary-phase count, with no valuation left to compute. Checked on all `42` live readings below the Lucas order.
+
+**The multiplicities** `[T]` (claim 2). The largest multiplicity in the turn is `1` on `32` readings, `2` on `7`, `3` on `3`; nested ties
+(even-multiplicity actions) number `0` on `32` readings and up to `5`; the total count of the turn is odd, which forces an odd action with no
+further argument, on only `10` of `42`. Whenever the Lucas action `j` itself is tied — six readings — its partner is exactly the coefficient
+`j − 2^k` with `v₂ = 1`, never anything else: the two-coefficient tie of §228 is the only tie the Lucas coefficient ever has.
+
+**The two-sided half turn** `[T]` (claim 3). On the `42` readings, `d − j` in eighths of a turn is `0` (34), `+2` (2), `+3` (1), `+4` (1),
+`−2` (2), `−3` (1), `−4` (1): **`|d − j| ≤ 2^{k−1}`**, attained on both sides. On a random census at the sets' own level — `300` seven-sets, `150` five-sets and `40` nine-sets at `64`, `80`
+seven-sets at `128`, all live and finite — `d = j` on every single set: random configurations never deviate from their Lucas order at all,
+and the deviations live only in the structured orbit family, the lifts of a death.
+
+**The conjecture** `[C]` (claim 5). *At every live level, `|d_n(Q) − ord_c(Q mod 2)| ≤ 2^{k−1}`.* In level units of `Ψ`: `|depth(n) − j₀| ≤ n/2`.
+This is stronger than turn conservation (§226), stronger than the one-sided half-turn cap of §222, and stronger than the geometric series of
+§223, which it makes unnecessary: the depth at any live level is within half a turn of the Lucas order with no chain, no sum over seeds, and no
+minimum. It also bounds the losses: a live fold never loses more than half a turn either.
+
+**What it is in algebra** `[D]`. Three readings, all exact translations.
+*Quantitative Lam–Leung.* The layer `K_k = Q(c_{8·2^k}) = Q(ζ_{2^{k+2}})⁺` is the `k`-th layer of the cyclotomic `Z₂`-tower of `Q`, totally
+ramified at `2`, with Galois group `Z/2^k` acting by the odd Chebyshev polynomials `c ↦ T̃_u(c)`, `u ≡ 1 mod 4` — the odds of §227 are the
+Galois group. A chiral configuration is a subset `A` of that group, its cosines are the conjugates `σ_a(η)`, and the certificate is a fixed
+symmetric polynomial (the Pell inner product) in a *subset* of the conjugates: a partial Galois sum. For `A` a union of cosets of the antipodal
+subgroup it vanishes (Lam–Leung; the deaths); the conjecture is the quantitative version: the 2-adic order of the partial sum is within half a
+layer unit of its Lucas order, the first bit-pattern depth at which `A`'s correlations are unbalanced (§XXV).
+*Iwasawa.* Along the tower the certificates form an Euler system (§230) with a characteristic power series whose Weierstrass degree is the
+Lucas order: `λ = j₀`, `μ = 0`, and §200's zero count by radius is Iwasawa's formula `v(f(ζ_{2^k} − 1)) = λ·v(ζ − 1)` read before the
+asymptotic regime. The conjecture is the non-asymptotic statement: at every layer the Jensen sum of the zeros differs from the Weierstrass count
+by at most half a unit.
+*Diophantine.* The depth is `Σ_ρ v(c_n − ρ)` over the zeros `ρ` of the Pell product `P̃_S` (§205), and the excess over the Lucas order is the
+clustering of those zeros at the sampling point. In absolute 2-adic valuation the conjecture reads
+**`Σ_ρ max(0, v₂(c_n − ρ) − min(v₂(c_n), v₂(ρ))) ≤ 1/2` for every live configuration and level**:
+the 2-power torsion points of the Chebyshev line are 2-adically bounded away from the zero set of the certificate, with the constant `1/2`
+uniform in the configuration. Tate–Voloch (proved by Scanlon for semiabelian varieties) gives such a bound with a constant depending on the
+variety; the conjecture is its uniform version for the family of Pell products, and it is sharp: the orbit's accident lift attains `1/2`.
+
+**The points at infinity** `[D]`. They are the places, and each is a boundary of the polar fold plane. *Archimedean.* `c_n = 2cos(4π/n) → 2`,
+the fixed point of the fold and the point polygon `c₂ = 2`: on the circle everything is smooth, the certificate is a trigonometric polynomial,
+and Jensen's formula counts its zeros by radius. *Two-adic.* `v₂(c_n) = 2^{−k} → 0`: the uniformisers climb to the boundary of the unit disk
+along the backward orbit of the hole `c₈ = 0` under the fold (the dyadic points of the Julia segment `[−2, 2]` of `c ↦ c² − 2`); at the top of
+the tower the Lucas order is read and nothing can interfere — infinity is clear because the mod-2 skeleton is all there is. *Odd primes.* An odd
+prime `p ≡ 1 mod 2n` splits completely in the layer, its Frobenius is an odd Galois element, and the reduction of the certificate modulo a prime
+above `p` is its reading in `F_p` — the prize's own field. The product formula ties the three: the 2-adic depth plus the odd-prime masses equals
+the archimedean mass of the Galois orbit (§XXIV, §200).
+
+**The circle of the octaves** `[P]` (claim 4). `x² + fold²` is not a circle: `η² − φ(η) = 2` is the adder's line (a collision is the next
+octave plus two). The circle is `cos² + sin²` at each octave: `φ^i(η)² − (y·β_{2^i−1})² = 4`, because
+**`sin(2^iθ) = sin θ·Π_{j<i} 2cos(2^jθ) = sin θ·β_{2^i−1}(η)`:** the sine of octave `i` is the base sine times the chord product of all lower
+octaves, the top address. On the polar fold plane the circle at radius `i` is the base circle folded `i` times, and the Pythagorean identity is
+transported by the fold. The same product is the derivative of the fold, `(φ^i)′ = 2^i·β_{2^i−1}`: the Jacobian of `i` folds is `i` turns times
+the top address, which is the different of the layer (§227: discriminant `2^{k·2^k + 2^k − 1}`). The prize is not proved.
+
+
+## 232. Harmonic forms on the fold plane: the valuation of the certificate is harmonic on the Berkovich line away from its zeros, the least action is its mean value on the disk of the level, the depth exceeds the mean value by the mass of the zeros inside the residue disk of the torsion point, and an accident is a full orbit of `2^k` zeros entering that disk `[P]` / `[T]` / `[C]` harness `o026rs`
+
+**The harmonic function** `[P]` (claim 1). On the Berkovich affine line over `Q₂` the function `x ↦ v(Q(x))` of the real certificate
+`Q = Ψ/y₂` is harmonic away from the zeros of `Q`, and its Laplacian is the sum of point masses at the zeros (Poincaré–Lelong, which here is
+Jensen's formula on the tree). Its value at the Gauss point of the disk of radius `|c_n|` is the sup norm of `Q` on that disk, which is
+`min_e (e + 2^k v₂(Q_e))` by the expansion at `0` — **the least action of §228 is the harmonic mean value** — and equally
+`min_m (m + v(Q^{[m]}(c_n)))` by the expansion at `c_n` in Hasse derivatives (the jets of §215, §221). The value at the point `c_n` is
+`v(Q(c_n)) = Σ_ρ v(c_n − ρ) + v(lead)`, the mean value is `Σ_ρ min(v(c_n), v(ρ)) + v(lead)`, so
+**`depth − least action = Σ_{ρ ∈ D} (v(c_n − ρ) − 1)`,** the mass of the zeros of `Q` in the residue disk `D = {x : v(x − c_n) > 1}`, and
+the number of zeros in `D` is the least index attaining the mean value in the Taylor expansion at `c_n` (Weierstrass). The two expansions agree
+on all thirty-two readings of the orbit's lifts at `128` and `64`.
+
+**The accident is a full orbit** `[T]` (claim 2). The residue-disk mass is zero on `28` of the `32` readings. On the four accident lifts at `64`
+the number of zeros in `D` is exactly `8 = 2^k`, the degree of the level, and the mass is `2, 2, 3, 4`, the gains of §226. On the four loss
+lifts at `64` no zero enters `D` and the mean value itself is `24`, below the Lucas order: **a loss is in the harmonic part, a gain is
+residue-disk mass.** The residue disk contains the whole Galois orbit of `c_n`, since `v(c_n − T̃_u(c_n)) = 2^{v₂(t)+1} + 1` for `u = 1 + 4t`
+(claim 3: `3, 5, 3, 9, 3, 5, 3, 17` at level `128`), so a zero near `c_n` is near every conjugate, the mass is Galois-invariant, and the `2^k`
+zeros that enter are one orbit: the horizon zeros of §215, born at the last fold, one per Galois element of the level.
+
+**What kills** `[T]` (claim 4). At level `64`, among `150` random chiral seven-sets with distinct classes, the `68` with no antipodal pair
+and the `65` with exactly one are all finite, and the `17` with two antipodal pairs all vanish exactly: one antipodal pair does not kill the
+certificate, two do. The "live" of §§229–231 (no coincidence, no antipodal pair) is therefore safe but stricter than needed, and a death is a
+pair of pairs — two kernels of the double cover at once.
+
+**The conjecture in harmonic form** `[C]` (claim 5). The two-sided half-turn law of §231 reads: *the mass of the zeros of the Pell product
+in the residue disk of the torsion point is at most half a turn, and the mean value is at most half a turn below the Lucas order.* Per zero:
+the average approach of a horizon zero beyond the radius of the level is at most one half of a `c`-unit. This is the Tate–Voloch form with
+the constant made local: the torsion point repels the zeros of the certificate to a distance it fixes by its own radius, uniformly in the
+configuration. What is proved here is the decomposition; what is open is the bound on the mass. The prize is not proved.
+
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
