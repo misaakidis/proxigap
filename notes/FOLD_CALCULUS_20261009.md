@@ -392,5 +392,95 @@ is new as mathematics; what is new is the placement in the calculus: height = fo
 The prize is not proved.
 
 
+## XVIII. Sign as sine, orbits and their symmetries, the Jensen shells `[P]` identities / `[T]` harness `o026qv` / `[D]` reading
+
+*The user asked to see the 2-adic sign as a sine that smooths as the modulus grows, to say what orbits are and what their symmetries are,
+and compared the shells of sampling points to a Dyson sphere. This section places the three pictures in the calculus.*
+
+**Sign as sine: the Galois filtration** `[P]`. Two sampling conjugates differ by `v(ζ^u − ζ) = 2^{v₂(u − 1)}` level units. So modulo `π²`
+only `u mod 4` is visible, the mirror bit; modulo `π⁴` the group modulo `8`; and the whole group `(Z/2n)^×` only at one turn. Raising the
+modulus reveals the sinusoid one harmonic per doubling of the depth, and past one turn no new symmetry appears, only turns (the regime of
+the 2-adic exponential). Classically the same statement is the Fourier series of the square wave, `sign(sin t) = (4/π) Σ_{u odd} sin(ut)/u`:
+the sign is the sine summed over its Galois orbit, and the sine is the sign with the orbit collapsed to one representative. The ruler of
+§XVII (`v₂ C(n, j) = m − v₂(j)`) is the same filtration read on positions.
+
+**The sine channel, with a correction** `[P]`. The sine coordinate `y_k = ζ^k − ζ^{−k}` is `−kπ²(1 + O(π))` for every odd `k`: depth
+exactly `2`, leading unit `1`, no sign at the top. Its mirror image is exact, `y_{−k} = −y_k`, and `v(y_k − y_{−k}) = n + 2`: **the sign of
+the sine, which is the chirality, is a full turn deep.** In conversation the chirality had been called the first digit of the sine; it is the
+last digit of its first turn. It is the first digit of the *point*: `v(ζ^k − ζ^{k'}) = 2` exactly when `k ≢ k' (mod 4)`. The sine is also
+invariant under `k ↦ −k − n` (`sin(π − t) = sin t`), and for all other pairs the sine filtration is
+`v(y_k − y_{k'}) = 2^{v₂(k − k')} + 2^{v₂(k + k' + n)}`. So in the real picture the sign is the first thing one sees and 2-adically it is
+the last, which is why the fold plane is "a sign plus digits" with the digits in front (§XVII).
+
+**Orbits** `[P]` / `[T]`. Three kinds act on a configuration.
+- *Galois orbits*: `u ∈ (Z/2n)^×` by `k ↦ uk` (bin `1 ↦` bin `u` of the DFT). Valuation is invariant, so depth, excess and accident are class
+  functions; every odd bin has the same depth. Chirality-preserving conjugations are `u ≡ 1 (mod 4)`, cyclic of order `n/2`; `u = −1` is the
+  mirror and swaps the chirality classes unless combined with a translation by `2 mod 4`.
+- *Fold orbits* (time): `x, x², …, −1, 1`, the chain. Galois and fold commute, so the chain of an orbit is the orbit of the chain.
+- *Lift orbits* (signs): `(Z/2)^N` by `k ↦ k + n`, the edge choices of framework §214, erased by one fold: the aliasing of the next horizon.
+The full symmetry group of the vertex set is the affine group `k ↦ uk + c`. For the §110 set `{1, 5, 9, 17, 33, 37, 49}` at `64`: `32` images under
+the chiral Galois group (trivial stabiliser), `64` under the chirality-preserving dihedral group, `256` under the chiral affine group
+(stabiliser of order `4`), all of the same depth. **Fold-symmetric configurations are the attacks**: a set invariant under the fold up to
+Galois is a union of cosets of a 2-power subgroup, the condensate comb of framework §§206–207 and the KKH coset families; the exact zeros
+(two antipodal pairs, §116) are the Nyquist-invariant sets. Everything without fold symmetry dies along the chain. `[D]` for the last sentence.
+
+**The Jensen shells (the Dyson sphere)** `[P]` / `[D]`. The singularity `x = 1` is the star, its own order `j_min` the luminosity, the carries
+its radiation. The shells are the circles `|π| = |π_n|`, one per level, nested dyadically, contracting toward the star as time (the fold)
+runs; the outermost shell is the boundary of the residue disc, the infinite level, where everything is enclosed and the flux is `j₀`. The
+collectors on a shell are the `2n` sampling conjugates, the Galois orbit, and they all read the same flux. The dust is the zeros of the series:
+chord zeros at dyadic radii and the configuration-dependent clusters at radii such as `80, 88, 96`. The flux through a shell counts the dust
+inside fully and the dust outside by its valuation, `v(π_n − a) = min(1, v(a))` off the shell: this is the ultrametric Jensen formula, framework
+§§200 and 215. A grain exactly on a shell next to a collector is an accident, read by its binary closeness, and only dust at dyadic radii can
+ever sit on a shell; the rest crosses between shells as the losses of a fold. Where the picture stops: outside dust contributes a fraction, and
+the shell is a tree, so "next to a collector" means shared digits, not angular proximity. The prize is not proved.
+
+## XIX. The prize proof seen in the calculus and in Euclidean geometry `[D]` placement of banked links / `[C]` the open ones
+
+*The user asked to see the prize proof in terms of the fold calculus and of Euclidean geometry. This is the chain of `PRIZE_GRAPH.md` and
+`THE_COMPLETE_CHAIN.md` told in the two languages, with each link's status; no link changes status here.*
+
+**The statement.** The smooth domain is a regular `2n`-gon inside the prize field; an attack is a line in word space, the pencil
+`ϱ₀ + γϱ₁`; a bad challenge is where the line meets the code, which forces an error set `S` of vertices on which the pencil agrees with a
+codeword; the certificate of `S` is the polynomial in those vertices whose vanishing modulo `p` says so. Two-sided at `ε* = 2^{−128}`: an attack
+half (enough vanishing certificates just above the answer point `δ* = 1 − ρ − a*/n`) and a safety half (few below it).
+
+**The attack half.** The configurations with vanishing certificates at the prize prime are the fold-symmetric ones: unions of cosets of
+2-power subgroups, polygons inscribed in the polygon (the KKH families, the condensate comb). The rung `a* = 2^{s*} + 1` is pinned for two-term
+lines and the periodic side is closed (O026 §§115–116); the count at `8193` rests on (★′), an 84-dimensional lattice statement that is generic
+but uncertified (§157). `[T]` / `[C]`.
+
+**The safety half in the calculus.**
+1. *Certificate = cosine of the fold plane.* The two Pell vectors of the configuration (the cosine and sine channels, the chords to the two
+   poles of §XVII) make an angle; the certificate is their inner product, the anti-certificate their determinant, the Pythagorean identity ties
+   them (framework §§47, 211). Vanishing is a right angle. `[P]`
+2. *Jensen shells.* The certificate along its ray is one series with fixed zeros; the depth at level `n` is the flux through the shell of that
+   level; at infinity it is the Weierstrass degree `j₀ = 4N + a + b` with the Gram-radii closed form (§§200, 208, 215, §XVIII). `[P]`
+3. *The floor.* The mod-2 skeleton is exact for every odd `N`, a sum over ordered 4-tuples, a Vandermonde on chiral sets (§204); the floor is
+   the energy of the cheapest five-point committee (§XVI). `[P]`
+4. *The fold conserves.* Off accidents the depth is Frobenius-stable along the chain; the fold shifts the binary point and loses only through
+   dust between two shells (§§209, 213). `[P]` off ties.
+5. *Three residuals, each one digit.* **(O)**, octave transfer: no zeros between a collision-free configuration's shell and its fold's; proved
+   off the polygon's kinks, open at them. **(W\*)**, the half turn: a horizon zero never comes within `3/2` of a collector, i.e. the slope-`1/n`
+   factor of the series never imitates the sampling square wave `(1 + T)^n + 1` modulo `4` through its first carry (§215); on the one shape
+   that attains the bound it is the octagon with one edge from each square, the single at the midpoint and the third square through the
+   chiral neighbour (§214); `[T]` at `64` and `128`, not proved. **(D)**, the even-tier descent: how far the residue of two cancelling committees
+   of equal energy descends, reduced to the square-class dichotomy on two vectors (§49). `[C]`
+6. *From depth to the prize.* A certificate of bounded 2-adic depth and bounded archimedean size vanishes at few primes; the product formula
+   over all places turns the per-configuration bound and the census of configurations into the bad fraction, the budget comparison of the
+   scoreboard (`2^{124.5}` against `2^{126.86}` at `8193`, with (IB′) open). `[T]` / `[C]`
+
+**The same chain in Euclidean geometry.** A configuration is a set of vertices of a regular polygon; its chords are distances, and the dyadic
+depth of a chord is the number of angle doublings its two vertices survive before coinciding. The fold is one operator: the Chebyshev map on
+the cosine line, the doubling of the fold-plane angle, the dilation of the Sierpinski gasket, the convolution square of the Gaussian. Danger is
+a right angle in the fold plane. The known exact right angles are antipodal pairs (§116); squares (quarter-turn pairs) are right angles one fold
+later, so seeds die two folds after birth. The whole open content is one question: **how close to a right angle a configuration can be without
+being one, measured in binary digits, and whether the fold can ever sharpen that closeness.** (O) says the fold never sharpens it, (W\*) says the
+sharpest it can be born is half a turn past its carry-free value, (D) says cancellation between committees cannot fake it. At infinity the angle
+is known exactly; the prize is its sampling at one shell.
+
+**Not in this chain.** The list side's (K1) middle layer (the exchange lemma), the general-line bridge (weighted Lam–Leung), and the bookkeeping
+items O5, O6. The prize is not proved.
+
+
 *Status: technique note. §§I, II, IV, V, VIII (given §15), IX are the technique's own theorems; §§III, VI, VII, X, XI, XII are classical
 theorems placed in it; §XIII is the open statement. **The prize is not proved.***
