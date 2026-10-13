@@ -10638,5 +10638,44 @@ locate the birth, and it reduces (W\*) and the seed bound (S) to the regularity 
 (O) at kinks and (D) are the same regularity one harmonic apart. The prize is not proved.
 
 
+## 222. The fold reads the minimum of the Frobenius square and the defect, the two unfoldings of one fold are tied by the difference of their defects, the defect's depth is lift-invariant, and the lift accident is the tie between the square and the defect, with the cancellation at the tie capped by half a turn `[P]` / `[T]` / `[D]` harness `o026rc`
+
+*The Basel/lighthouse reading of §XIX made exact: the two readings of one folded configuration are its two unfoldings, and the right angle
+between them is the Frobenius defect. With a census note on dyadic clusters.* `[D]`
+
+**The identity** `[P]` (claim 1). Let `δ(S) = Ψ(S²) − Ψ(S)²` be the Frobenius defect, `Ψ(S²)` the certificate of the squared points read in the
+same ring (the fold, whose own depth is half of it). A sign flip does not change the fold, so for any `A`
+
+**`Ψ(S)² − Ψ(S^A)² = δ(S^A) − δ(S)`,**
+
+the inverse Pythagorean theorem of the fold: two lamps above one lamp. Since `Ψ(S²) = Ψ(S)² + δ(S)`, **the fold reads `min(2v(Ψ), v(δ))` off
+the tie `2v(Ψ) = v(δ)`**, and gains only at the tie. At level `64` the orbit's fold dies (three antipodal pairs), `δ = −Ψ²` exactly and the
+identity is empty; the accident lives one octave up.
+
+**The sixteen lift patterns at `128`** `[T]` (claim 2). On every pattern `v(δ) = 392 = 3n + 8`: **the defect's depth is lift-invariant.** The
+level-128 depth is `164` (plain, eight), `196` (accident, four) or `228, 220, 212, 212` (loss, four). The fold reading is `2·164 = 328` on the
+plain patterns (conserved), `392 = v(δ)` on the loss patterns (the depth above the defect is cut off: the loss), and at the tie `2·196 = 392`
+the square and the defect cancel to `424, 456, 440, 424`: the level-64 depths `212, 228, 220, 212` of §§200, 212. So **the lift accident is the
+tie between the Frobenius square and the defect**, the three classes of §212 are the three positions of `2v(Ψ)` against the one number
+`v(δ)`, and the cancellation at the tie is `32, 64, 48, 32 ≤ n/2 = 64`, attained once: the half-turn cap of §213 read at the octave above.
+(W\*) in this form: at a tie between the square and the defect, the two cancel by at most half a turn.
+
+**Random sets at `128`** `[T]` (claim 3). Twelve random chiral seven-sets without antipodal pairs: ten are conserved (`2v(Ψ) < v(δ)`, the fold
+is the square to leading order, §213's conservation), two have a dying fold (two quarter-turn pairs, where `δ = −Ψ²` exactly), none is at the
+tie. The capped class `v(δ) < 2v(Ψ)` occurs only on the orbit's loss patterns, whose level-128 depth is a lifted carry-free order sitting above
+the defect. So the generic chain is "square below defect"; losses are depths above the defect being cut; accidents are the tie.
+
+**Dyadic clusters are the chain itself** `[T]` (claim 4). Every random set at `64` has a cluster of at least sixteen zeros at level `4`: seven
+chiral points collapse onto the two chiral vertices of the octagon. A cluster at a dyadic radius is therefore not an event but the chain's
+depth profile (Jensen, §200), and the retracted conjecture H has no repair restricted to dyadic radii; the content stays in the regularity of
+the birth jets (§221).
+
+**Reading** `[D]`. The whole lift law of §§212–218 is now one number per exponent ray, the depth of the defect, against which the lifted
+depths are read: below it the fold conserves, above it the fold cuts, at it the fold cancels. The defect is `−2e₂` of the certificate's own
+monomial cloud (Newton), so `v(δ)` is a pair energy of the monomials, lift-invariant on the orbit; proving its lift-invariance in general,
+and bounding the cancellation at the tie by the half turn, is (W\*) in its most compact form: **`v(Ψ(S)² + δ) ≤ v(δ) + n/2` whenever
+`2v(Ψ(S)) = v(δ)`.** Not proved. The prize is not proved.
+
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
