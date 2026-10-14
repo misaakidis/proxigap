@@ -11631,5 +11631,15 @@ content 0 (max valuation 6, 6, 2 of a turn of 18); random 3-adic sections at con
 Full text in `notes/PLACES_AND_TRANSFORMS_20261014.md` §20. The prize is not proved.
 
 
+## 252. The induction across digits: the carry ladder `v₂(C(h,i)/2) = k − 1 − v₂(i)`, the turn-to-turn formula `R/2 ≡ K + P₁ + t^{h/2}Q₀` with its dichotomy (an accident is a tie between the raw second digit and the square-rotated first digit), and the Frobenius tower identity composed to the third digit `[P]` / `[T]` harness `o026sn`
+
+**Carry ladder** `[P]`. The odd rotations of the `2^{m+1}`-gon enter the carry polynomial at digit `m` (Kummer); the square's coefficient is
+`−1 mod 4`. **Turn-to-turn** `[P]`: `R/2 ≡ K + P₁ + t^{h/2}Q₀ (mod 2, (t+1)^h)`; `J₁ = J₀` (no accident), `< J₀` (loss), or a tie
+`ord(K + P₁) = J₀` giving `J₁ = min(ord(K + P₁ − Q₀), J₀ + h/2)` unless the two coincide. `[T]` exact on 32 readings at 128: 6/9/4/0.
+**Frobenius tower** `[P]`/`[T]`: `e_j^{(N)} = (e_j^{(2N)})² + 2(−1)^jΣ(−1)^i e_i^{(2N)}e_{2j−i}^{(2N)}` (155/155 twice); composed, the record mod 8 in
+the conductor-`4n` records (75/75). Digits are octaves of the lift; `(K1⁺⁺)` is a parity identity at conductor `4n`. Full text in
+`notes/PLACES_AND_TRANSFORMS_20261014.md` §21. The prize is not proved.
+
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*

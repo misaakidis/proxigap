@@ -1013,4 +1013,35 @@ throughout. The depth-two phenomenon of the 2-adic rigid fold is the alias-const
 **Parametric reading** `[D]`. Three value digits and one position digit at every prime: `(K1⁺⁺)` is "no record vanishes in characteristic
 `ℓ³`" and the ceiling is "the last partial alignment is worth one position digit". The accident sizes of §233 and §244, `1/4, 3/8, 1/2` of a
 turn, are the digits of `S₂` itself: `S₂ ≡ Σ_{m≥1} 2^{m−1} Σ_{u odd} t^{uh/2^m}` (Kummer), digit `m` the odd rotations of the `2^{m+1}`-gon, so
-the carry polynomial is the whole ladder of sub-polygons, one per digit. The prize is not proved.
+the carry polynomial is the whole ladder of sub-polygons, one per digit. 
+
+---
+
+## 21. The induction across digits: the carry ladder, the turn-to-turn formula, the Frobenius tower to the third digit
+
+**The carry ladder** `[P]` (`o026sn`). `S = Σ_{0<i<h} C(h, i)/2 · t^i` has `v₂(S_i) = k − 1 − v₂(i)` (Kummer): the odd rotations of the `2^{m+1}`-gon
+enter the carry at digit `m`, the square at digit 1 with coefficient `−1 mod 4`, the octagon's `ζ₈, ζ₈³` at digit 2, the 16-gon at digit 3.
+The accident sizes `1/2, 1/4, 3/8` of §233 and §244 are the digits of one polynomial.
+
+**The turn-to-turn formula and the dichotomy** `[P]`/`[T]`. When the reduced record `R = P mod (t^h + 1)` is even, with `P = P₀ + 2P₁`,
+`Q₀ = P₀/(t^h + 1)` over `F₂`, `K = (P₀ − (t + 1)^h Q₀)/2`,
+
+> `R/2 ≡ K + P₁ + t^{h/2}·Q₀  (mod 2, (t + 1)^h)`,
+
+the next digit is the raw data plus the square-rotated raw digit. With `J₀ = J − h` the order of `Q₀`: `J₁ = J₀` if `ord(K + P₁) > J₀`;
+`J₁ = ord(K + P₁) < J₀` is a loss; and a **tie** `ord(K + P₁) = J₀` is the accident, with `J₁ = min(ord(K + P₁ − Q₀), J₀ + h/2)` unless the two
+coincide, the only way past the half turn. An accident is the raw second digit agreeing with the square-rotated first digit: the record
+Teichmüller-like for one more digit. At conductor 128 (rigid fold with 13 sections, a defect with 6, four layers) the formula is exact on
+all 32 single-turn readings: 6 no-accident, 9 losses, 4 ties with `J₁ = 12, 14, 16, 38` against `J₀ + h/2 = 42, 42, 42, 66`, no double
+coincidence.
+
+**The Frobenius tower** `[P]`/`[T]` (NS1003 §54, re-derived and checked). `E^{(2N)}(X)E^{(2N)}(−X) = E^{(N)}(−X²)` gives
+
+> `e_j^{(N)}(S̃) = e_j^{(2N)}(S̃)² + 2(−1)^j Σ_{i<j} (−1)^i e_i^{(2N)}(S̃) e_{2j−i}^{(2N)}(S̃)`,
+
+exact in `Z[ζ_{2N}]` for a set of integers `S̃` (155/155 at `(32, 64)` and `(64, 128)`): the record one conductor down is the Frobenius
+square of the record plus twice an **interference of the layers `i` and `2j − i`**. Composed once more, modulo 8 the record is a polynomial in
+the conductor-`4n` records of the lift (75/75 exact). **Induction across digits is induction across octaves of the integer lift**: the `r`-th
+digit at conductor `n` is a Lucas parity of bit-containment counts at conductor `2^{r−1}n`; three digits are two octaves up; and `(K1⁺⁺)` is
+one parity identity in the conductor-`4n` shadows of layers up to `4j`. The second-digit carry law `ē_j(T̃) = z^h(1 + z^{h/2})·Fr^{−1}(R)` is
+the turn-to-turn formula in the `z`-basis, and its third-digit analogue is the lemma that remains. The prize is not proved.
