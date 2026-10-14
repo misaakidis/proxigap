@@ -754,4 +754,39 @@ piercing. Built in exact cyclotomic arithmetic with valuations by the Pascal tra
   sheets: a decoder for a plain pencil, monomial or Chebyshev, does not see it.
 
 So the π-adic decoder is the right object for the structural statement (fibre unions exact, everything else finite) and for the folded
-decoding of §10, and the accident is a feature of the chiral certificate specifically. The prize is not proved.
+decoding of §10, and the accident is a feature of the chiral certificate specifically. 
+
+---
+
+## 12. Modified kernels, π in place of e, alternatives to frequency, and what "dual" means
+
+**Dual** `[P]`. Pontryagin: the dual of a group is its character group, subgroups go to annihilators, and the Fourier transform of the
+indicator of a subgroup is the indicator of its annihilator: comb ↔ sub-polygon is subgroup ↔ annihilator, which is why KKH's comb pencil
+has the fibre unions as its pierced sets. Applying the transform twice is the reflection `f(x) ↦ f(−x)`: **Fourier of Fourier is the
+antipode**, `F² = the pair`, `F⁴ = 1`, and the eigenvalues of the DFT are the fourth roots of unity, the square. The self-dual objects are
+the combs of spacing `√N` and the theta/Gaussian kernels (`θ(−1/τ) ∼ θ(τ)`), the uncertainty principle is the duality's quantitative form
+(§1.1), and dilations act compatibly on both sides, so Galois orbits are self-dual.
+
+**Kernels modified for aliasing** `[P]`/`[D]`. Chebyshev's cosine kernel makes aliasing a folding (§11.1). The chirp kernel `e^{iπj²/N}`,
+quadratic in the frequency, is the theta kernel (Bluestein: the DFT is two chirp multiplications around a chirp convolution); it aliases
+with a sign, periodic for even `N` and antiperiodic for odd, the even/odd dichotomy, and over `F_p` it is the Gauss sum, theta at a cusp
+(§4.4). Hermite nodes (confluent Vandermonde, Hasse derivatives) are the polynomial method's kernel (§5). Lagrange at the integers is
+Mahler's binomial basis, the 2-adic Lagrange (§2.1). Padé is Berlekamp–Massey (§2.3).
+
+**π in place of e, three ways** `[P]`. (i) Angular: `ζ = 1 + π`, the kernel `(1 + π)^{jk}` is Pascal in the digits, the DFT modulo `π^{2^e}` is
+the folded DFT (§10). (ii) Radial: the kernel `π^{jk}` samples along the scale ladder instead of the angle, the Laplace–Mellin side; its
+valuation is bilinear, `v(π^{jk}) = jk`, so its tropical form is `v(Σ_k a_k π^{jk}) = min_k (v(a_k) + jk)`: **the Legendre transform of the
+coefficient valuations, which is the Newton polygon**; the depth formulas of §229–§230 are the tropical Fourier transform with the radial
+kernel, and the theta kernel `Σ q^{n²}z^n` is the two ladders in one function. (iii) **Dwork's π.** At a prime `ℓ` the `p`-adic "`2πi`" is
+Dwork's constant with `π_D^{ℓ−1} = −ℓ`, a uniformiser of `Q_ℓ(ζ_ℓ)`, and the additive character is `exp(π_D(x − x^ℓ))`. At `ℓ = 2`:
+`π_D = −2`. **The alias weight `−2` at the ramified point (§229, `c^{2^k} ≈ −2`) is Dwork's constant for the prime `2`**, a turn is one
+factor of Dwork's π, and the sine side `√−2` is its square root, the half turn. The lane's calculus is Dwork theory at `2` with the fold
+`x − x²` as its Artin–Schreier term `[D]`.
+
+**Alternatives to frequency** `[D]`. Sequency (Walsh: the character of the Boolean cube, carry-free frequency); scale (wavelets, the octave
+index, Mellin); chirp rate (theta, quadratic phase); the Galois character (Dirichlet, multiplicative frequency on the dilations); the
+valuation slope (the Legendre dual variable, the tropical frequency). **Frequency of frequency** is `F²`, the antipode, trivially; the
+non-trivial second-order transform is the cepstrum, the Fourier transform of `log|Q(e^{iθ})|`: its coefficients are the power sums of the
+zeros inside and outside the unit circle (Newton's identities), its zeroth coefficient is the Mahler measure (§1.3), and its
+minimum-phase/maximum-phase split, zeros inside against outside the circle, is the archimedean twin of the Lucas order (the number of
+zeros inside the open 2-adic unit disk, §241); its 2-adic form is the Newton polygon. The prize is not proved.
