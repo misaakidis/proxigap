@@ -905,4 +905,27 @@ turn.** NS1003 §61(iii)'s defect census at conductor 128 is reproduced exactly 
 turn and bounded by half a turn) and `(K1⁺⁺)` (the records never reach the third turn) are the same statement, "the third turn is
 bounded", for the certificate and for the records. Both are three-digit statements about binomial moments of subset sums, Granville's
 three-bit windows, and the single carry across a turn is the square (§244). The whole characteristic-zero content of the safety half is
-this one statement at conductor 256, and the field-side residue beyond it is the Gauss-sum phase of §13. The prize is not proved.
+this one statement at conductor 256, and the field-side residue beyond it is the Gauss-sum phase of §13. 
+
+---
+
+## 17. Characteristics as digits, the octave before p, and NS1003's exact law as the half-turn ceiling
+
+**Characteristic 2^r is r bits.** The content `r` of a record is the largest `r` with the record zero in characteristic `2^r` (§16); the
+induction over `r` is Witt lifting, over the values' digits with positions fixed; its `p`-adic twin is Teichmüller and the Witt digits at `p`
+(§239). The octave induction is over positions. The two are perpendicular ladders. Seen from the octave ladder `p` is a point of the tower:
+the field holds `v₂(p − 1)` octaves and above them Frobenius at `p` is the dilation by `p`'s angle (§247), each further octave a quadratic
+extension. The only characteristic-`p` fact is the wrap of values at `2^{256}` (§240).
+
+**The octave before `p`, three ways** `[D]`. (1) In the field: the domain stops at `v₂(p − 1)` octaves. (2) In the proof: (TOE) descends every
+general line to conductor 256, the critical polygon with `≈ log₂|F|` vertices, so the characteristic-zero content of the safety half is
+`(K1⁺⁺)` at conductor 256: no record of characteristic 8 on an 8-octave polygon. (3) In the budget: a record vanishes at `p` only if
+`log₂ p ≤ chord mass − depth` (§7), the chord mass is linear in the level, and the free regime reaches conductor 32 with the crude bound
+(NS1003 §103) and about 64 with the exact chord mass. **The open window is conductors 64 to 256, three octaves, and three digits deep.**
+
+**NS1003's exact law is the half-turn ceiling** `[D]`. The maximal record depth obeys `M(h) = min(h/2 + 2M(h/2), 5h/2 − 6)` (NS1003 §58). In
+turns: one octave up doubles the previous maximum (the settling of §241, a zero below its shell doubles per level) and adds half a turn (the
+carry of §244, the square); uncapped this reaches three turns by conductor `2^{12}`, and the cap `5h/2 − 6` is **two turns and a half**: the
+third turn cut off at the half. This is the lane's ceiling measured on the records as their exact law, and it is why the depth saturates at
+characteristic 8 at every conductor: structural two turns plus one bounded carry. The digit depth does not grow with the octave, which is
+what makes stopping at the critical octave legitimate. The prize is not proved.
