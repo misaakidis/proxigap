@@ -206,4 +206,72 @@ stage cannot see, and those are the lane's objects.
   dilations give the multiplicative one (Galois orbits against characters, where the norm lives); the product formula is the bridge, and
   divisibility is where the statistics come from.
 
+---
+
+## 2. The kernel, and the one operator behind decoding, Lagrange, Fourier and Pascal
+
+### 2.1 What replaces `e^{−st}`
+
+The Laplace kernel `e^{−st}` is the character of the additive line; Fourier is the same kernel with `s` imaginary; the one-sided
+transform of a sequence is its generating function, the `z`-transform `Σ a_j z^j`. Each place has its own version of this kernel, and they
+are one object `[P]`:
+
+| place | kernel | name | what it does here |
+|---|---|---|---|
+| `∞` | `x^j` at `x ∈ μ_n`, i.e. `e^{ijθ}` | DFT | positions against frequencies; the code is the low band |
+| `∞`, generating | `Π_{s∈S} 1/(1 − s t) = Σ_j h_j(S) t^j` | `z`-transform of the configuration | the `h`-transform of §242 as an Euler product with poles at the points of `S` |
+| `2` | `(1 + T)^s = Σ_k C(s, k) T^k` | Mahler / Amice / Iwasawa | the exponential does not converge 2-adically; the binomial kernel does; **Pascal is the kernel** |
+| `2`, specialised | `ζ^s = (1 + π)^s`, `π = ζ − 1` | the framework's `π`-expansion (§ "coefficient of `π^j`") | the DFT kernel written in the Pascal basis in powers of the uniformiser |
+| Galois / `p` | `n^{−s}`, Dirichlet characters | Mellin | dilations against characters; the norm, the product formula, the `L`-function |
+
+The decisive line is the fourth: with `T = π = ζ − 1` the 2-adic kernel **is** the DFT kernel, `ζ^s = Σ_k C(s, k) π^k`. So the binomial
+expansion of a character is its 2-adic digit expansion, and Lucas's theorem, `C(s, k)` odd iff the bits of `k` are among the bits of `s`,
+says the kernel factorises over the binary digits modulo 2:
+
+> `(1 + T)^s ≡ Π_i (1 + T^{2^i})^{s_i}  (mod 2)`.
+
+That is the Hadamard tensor structure `H₂^{⊗k}` with `T^{2^i}` as the `i`-th Rademacher variable: **Lucas is the 2-adic FFT**, and
+Kummer's carries are its twiddles. The master kernel is therefore `(1 + π)^s`: specialise `π = e^{iθ} − 1` and it is Fourier, keep `π` the
+uniformiser at `2` and it is Pascal, reduce `π = ζ − 1` modulo a prime above `p` and it is Teichmüller (§239). Iwasawa's theory is exactly the
+statement that the Mellin transform of an Amice measure is a `p`-adic `L`-function, i.e. the three columns are one object `[D]`.
+
+### 2.2 The one operator: the divided difference over the configuration
+
+The piercing determinant of §242, `det[V_k(S) | f] = V(S) Σ_j a_j h_{j−k}(S)`, is the `k`-th **divided difference** of the word over the set:
+the leading coefficient of the interpolant of `f` on `k + 1` points is `f[s_0, …, s_k] = Σ_s f(s)/V_S'(s)`, and for a monomial this is
+`h_{j−k}(S)` `[P]`. So one operator carries all three names:
+
+- **Lagrange**: `h_{j−k}(S) = Σ_s s^j / V_S'(s)`; the weights `1/V_S'(s)` are the residues of the `z`-transform `1/Π(1 − s t)` in partial
+  fractions, and on a full polygon they are the `1/n s^{n−1}` of §1.1;
+- **Fourier**: on `S ⊆ μ_n` the divided difference is the DFT of `f|_S` at frequency `k`, taken with the Lagrange weights; a set is pierced
+  when this Fourier coefficient vanishes though the word has frequencies above `k`;
+- **Pascal**: when nodes coalesce the divided difference becomes the Hasse derivative, `D^{(k)} x^n = C(n, k) x^{n−k}`, which is the
+  correct derivative in characteristic `p` and is the multiplicity condition of Guruswami–Sudan and Koetter–Vardy; in binary, Lucas says the
+  `k`-th Hasse derivative of `x^n` vanishes mod 2 unless the bits of `k` are among the bits of `n`, so a multiplicity condition in
+  characteristic 2 is a subset condition on binary digits, and Pascal's triangle mod 2 is the inclusion matrix of the Boolean lattice,
+  the Möbius structure of the hypercube (§XXV).
+
+The fold covariance of §242 is the chain rule for divided differences over fibres: on a union of `m`-gons an aliased word's divided
+difference factors through the coarse polygon.
+
+### 2.3 Reed–Solomon decoding in the same words
+
+Every classical decoder is a reading of this operator `[P]`:
+
+- **syndromes** are the DFT of the error pattern at the frequencies the code does not use;
+- the **error locator** `Λ(z) = Π_i (1 − X_i z)` is the `z`-transform of the error positions, the same Euler product as the `h`-transform;
+  its coefficients are elementary symmetric functions of the positions and the syndromes are their power sums, tied by **Newton's
+  identities**, a Pascal-type recursion;
+- **Berlekamp–Massey** finds the shortest recurrence, i.e. the Padé approximant, the continued fraction of the syndrome series;
+- **Forney's formula** `Y_i = −Ω(X_i^{−1}) / Λ'(X_i^{−1})` is Lagrange interpolation at the error positions: the derivative of the locator is
+  the Lagrange denominator `V_S'(s)`;
+- **Guruswami–Sudan** interpolates with multiplicity, and multiplicity is Hasse derivatives, i.e. Pascal; in characteristic 2 the
+  multiplicity conditions are Lucas conditions on bits.
+
+So RS decoding is: Fourier to see the error (syndromes), the `z`-transform to locate it (locator, Newton, Padé), Lagrange to evaluate it
+(Forney), and Pascal to decode with multiplicity (Hasse). The prize's object, the pierced set, is the same operator read the other way: not
+"given a word, find the set" but "given a pencil, how many sets make the divided difference vanish", and its 2-adic depth is the first
+nonzero Pascal coefficient of the divided difference in the `π`-expansion, which is the radix law of §226 with the Lucas order of the lane as
+its mod-2 shadow `[D]`.
+
 The prize is not proved.
