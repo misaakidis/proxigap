@@ -1277,3 +1277,37 @@ explicit integer. The question "how deep can a square root of zero be" now has t
 least on the rigid fold; for another pair-free fold the count is another integer (the number of layers whose folded record is a unit),
 to be read off the same identity. The field side is untouched: at `p` the count `h/4` is a unit and the whole mechanism is silent, so
 the safety half cannot come from digit bounds at all; it must come from counting at `p`. The prize is not proved.
+
+## 28. The count law in general, in the language of ideals
+
+**One identity for every configuration** `[P]`. For `T` of even size `n`, middle layer `j = n/2`, `ω = Π t`:
+
+    Σ_{i=0}^{n} (−1)^i |e_i(T)|² = (−1)^j ω̄ · e_j^{(h)}(T²).
+
+Positive at ∞ on the left, one record one fold down on the right. On a dead-middle fold the right side is zero and the depth of the
+middle record is `(h + v(Σ_{<j}))/2`, `Σ_{<j}` the alternating energy below the middle.
+
+**Lists are half-turn balls for every `T`** `[P]`. `E_T² ≡ E_{T²}(X²) mod 2` and squaring is additive, so each record is the Frobenius square
+root of the folded record to a half turn. The leading term of `Σ_{<j}` is therefore a quantity of the fold alone, the count
+`K(W) = Σ_{i<j}(−1)^i |√e_i^{(h)}(W)|²`, and the depth potential of the whole list over `W` is `(h + v(K(W)))/2`, attained unless the corrections
+tie the count.
+
+**The count is the number of unit layers of the fold** `[T]`. For the half polygon minus the `2^a`-torsion the folded generating function is
+`(1 − X^h)/(1 − X^{2^a})`, a geometric series, the unit layers are the multiples of `2^a`, the count is `h/2^{a+1}`, and the maximal depth is
+at most `(k−a)h/2` (harness o026ss), attained at `h = 32` (`64, 48, 32`), `h = 64` (`160, 128, 96`) and for `a = 1, 3` at `h = 128` (`384, 256`);
+at `h = 128, a = 2` the sample stops at `308 = 320 − 12`, the base-type deficit, so the potential is an upper bound there. For `a = 0` the count is 1 and
+every section of the full half polygon has depth exactly `h/2`. The rigid fold is the deepest member because its fold is the most regular
+generating function there is, and each further torsion level costs half a turn. The same count explains the layer scan of §25: at an odd
+layer `j` the count is `(j+1)/2`, deep only when `j + 1` is a large power of two.
+
+**Ideals** `[D]`. `(e_j(T)) = (π)^v 𝔞`: the exponent of the one ramified prime is the content, the odd part `𝔞` is supported on degree-one primes,
+exactly the prize fields in which `T` is an orphan configuration, with `N𝔞` bounded by the chord mass. The sheet involution fixes `(e_j)` and
+its relative norm is `(e_j)²`; on a dead fold `(e_j)² = (2)(Σ)`, so `(Σ) = (π)^{2v−h} 𝔞𝔞̄`: the odd part of the alternating energy is a norm from
+`K` to `K⁺` and every odd prime in it comes with its conjugate; the count is the pure ideal `(π)^{(k−2)h}` with no odd part. Weber: the units
+of the smooth domain are (where known) the chord ratios, so a record is `π`-power × odd primes × chords. Stickelberger is the model for an
+ideal law at `p` (Gauss sums' exponents are digit sums); the record's law at 2 has the same shape with the count in place of the digit sum.
+
+**The trace is a collision count** `[P]`. `Tr(ζ^m)` is `h, −h, 0` for `ζ^m = 1, −1`, other, so `Tr(|e_i(T)|²) = h(A_i(0) − A_i(h))`, collisions
+of subset sums minus antipodal collisions, and `Tr(Σ) = h𝒜` with `𝒜` the alternating collision count. A record of `m` turns forces
+`2^{m−k} | 𝒜`: depth forces collisions. A tie beyond the count would need `C ≡ −2^{k−2}` modulo `π^{(k−2)h+1}` simultaneously for all Galois
+twists of the configuration, a Galois-invariant cancellation, and then an even collision count. The prize is not proved.

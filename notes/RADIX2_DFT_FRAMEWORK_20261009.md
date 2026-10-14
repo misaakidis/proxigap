@@ -11717,5 +11717,27 @@ cannot at `k = 7`, where the ceiling is exactly `3h` and no certificate of any d
 (the count there is a different integer); the field side, where the count is a `p`-unit and the mechanism is silent. Full text in
 `notes/PLACES_AND_TRANSFORMS_20261014.md` §27. The prize is not proved.
 
+## 257. The count law in general: for every configuration `Σ_i(−1)^i|e_i(T)|² = ±ω̄·e_j^{(h)}(T²)`, the half-turn lemma holds for every `T` (records are Frobenius square roots of the folded records), the depth potential of a dead-middle fold is half the depth of its alternating count of unit layers, `(k−a)h/2` on the half polygon minus the `2^a`-torsion, and the Galois trace of an energy is a collision count `[P]` / `[T]` harness `o026ss`
+
+`[P]` for any `T` of even size `n`, middle layer `j = n/2`, `ω = Π t`: particle–hole `e_{n−i} = ω ē_i` and the Newton identity at degree `n` give
+`Σ_{i=0}^n (−1)^i |e_i(T)|² = (−1)^j ω̄ e_j^{(h)}(T²)` (`[T]` exact, 24 random configurations at 16, 32): the alternating energy of any
+configuration is the middle record of its fold. Splitting at the middle, `|e_j|² = 2|Σ_{i<j}(−1)^i|e_i|²| ± ω̄ e_j^{(h)}(T²)`, so on a dead-middle
+fold the depth is `(h + v(Σ_{<j}))/2`. `[P]` `E_T(X)² ≡ E_{T²}(X²) mod 2` and squaring is additive, so `e_i(T) ≡ √(e_i^{(h)}(T²)) mod π^{h/2}` for every
+`T`: lists are half-turn balls in general, and the leading term of the alternating energy is a quantity of the fold alone, the count
+`K(W) = Σ_{i<j}(−1)^i |√e_i^{(h)}(W)|²`, so `v(e_j(T)) ≤ (h + v(K(W)))/2` for every lift `T` of `W` unless the corrections tie `K`. `[T]` on the
+half polygon minus the `2^a`-torsion (fold `μ_h` minus the `2^a`-torsion, generating function `(1 − X^h)/(1 − X^{2^a})`, unit layers the multiples
+of `2^a`, count `h/2^{a+1}`) the maximal depth over mod-8-periodic and random sections is at most `(k−a)h/2`, attained at `h = 32` (`64, 48, 32`),
+`h = 64` (`160, 128, 96`) and for `a = 1, 3` at `h = 128` (`384, 256`), while at `h = 128, a = 2` the sample reaches `308 = 320 − 12`, the base-type
+deficit, so the potential is a bound not attained there (mod-16-periodic sections untested); for `a = 0` (count 1) every section has depth
+exactly `h/2`: no accident on the full half polygon. The rigid fold (`a = 1`) is the deepest of the family and each torsion level removed
+costs half a turn. `[P]`
+`Tr_{K/Q}(|e_i(T)|²) = h(A_i(0) − A_i(h))`, `A_i(d) = #{(I, I′): |I| = |I′| = i, ΣI − ΣI′ ≡ d mod 2h}` (`[T]` exact at 16): the Galois trace of an
+energy is the number of collisions of subset sums minus antipodal collisions, so `Tr(Σ) = h·𝒜` with `𝒜` the alternating collision count and a
+record of `m` turns forces `2^{m−k} | 𝒜`: depth forces collisions. `[D]` ideals: `(e_j(T)) = (π)^v 𝔞`, `𝔞` odd and supported on degree-one primes,
+the prize fields where `T` is an orphan configuration; on a dead fold `(e_j)² = (2)(Σ)` hence `(Σ) = (π)^{2v−h} 𝔞𝔞̄`, the odd part of the
+alternating energy is a norm from `K` to `K⁺`, and the count is the pure ideal `(π)^{(k−2)h}`; a tie beyond the count would need a
+Galois-invariant cancellation `C ≡ −2^{k−2}` for all twists `T^a`. Full text in `notes/PLACES_AND_TRANSFORMS_20261014.md` §28. The prize is
+not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*

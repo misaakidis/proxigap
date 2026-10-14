@@ -1,6 +1,6 @@
 # Current state and next action (handoff)
 
-## 2026-10-14 (2-adic certificate lane, after checkpoint 7): sections 254–256, harnesses o026sp–o026sr, places note §§24–27
+## 2026-10-14 (2-adic certificate lane, after checkpoint 7): sections 254–257, harnesses o026sp–o026ss, places note §§24–28
 
 - **Theorem by certificate (o026sp, §254):** on the rigid fold `V = [0,h) ∖ {0,h/2}` at conductor 128, every section has content ≤ 2 at the
   middle layer (exact linear certificate on the content-two kernel, rank 10, dimension 52) and ≤ 1 at every other layer (o026sq, §255: the
@@ -15,6 +15,10 @@
   conductor (24, 64, 160, 384), because `e_j² = ±2Σ` with `Σ = h/4 + corrections` and the count `h/4` sits at `(k−2)h`. (K1) stands, the 128
   certificate stands (there `5h/2 < 3h`). Open on this family: the tie `v(C) = (k−2)h`. Next action: the count for other pair-free folds
   from the same identity; the field side cannot come from digit bounds (the count is a `p`-unit).
+- **General count law (§257, o026ss):** `Σ_i(−1)^i|e_i(T)|² = ±ω̄ e_j^{(h)}(T²)` for every `T`; lists are half-turn balls for every `T`; on the
+  half polygon minus the `2^a`-torsion the maximal depth is at most `(k−a)h/2` (attained except at `h = 128, a = 2`: 320 − 12), and on the
+  full half polygon every section has depth `h/2`.
+  `Tr(|e_i|²) = h(A_i(0) − A_i(h))`: depth forces 2-adic divisibility of the alternating collision count. Ideal form in places §28.
 - Do not repeat: the "degree-2 certificate" with the constant as an unknown (trivial, retracted); certificate supports are not canonical
   (35-dimensional family at 128).
 - Discussion ledger in places §26 (constants e/π/i at 2, decoder dictionary, two-frequency, three directions at 2, transfer to p).
