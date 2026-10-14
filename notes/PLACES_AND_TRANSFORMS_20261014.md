@@ -672,4 +672,32 @@ identity whose Mellin side is §243's budget.
 
 **The S-plane of a pencil.** The bad `γ` are poles of the pencil's list polynomial; the pierced points on a ray are zeros of the
 certificate on the imaginary axis of its S-plane; the band `|Re s| ≤ log(1 + √2)/2^k` of §7 is a stability strip around the axis,
-dilated by `2` per octave. The prize is not proved.
+dilated by `2` per octave. 
+
+---
+
+## 10. π in the DFT and in the decoder: precision is level, Fourier becomes wavelets, decoding becomes FRI
+
+**π in the DFT** `[P]`. `ζ^{ij} = (1 + π)^{ij} = Σ_m C(ij, m) π^m`: the character table is Pascal's matrix in the digits. Since `ζ^a ≡ ζ^{a'}
+mod π^{2^e}` iff `2^e | a − a'`, the DFT modulo `π^{2^e}` depends on `ij` modulo `2^e` only: **the DFT modulo `π^{2^e}` is the DFT of the
+domain folded to level `e`**; modulo `π` it is the all-ones matrix (the polygon is one point), and each doubling of the precision is one
+octave. The 2-adic distance between vertices is the level at which they merge, a tree metric, so the π-adic DFT is Fourier analysis on
+the binary tree, the Walsh and Haar bases scale by scale; archimedean Fourier sees all frequencies at once, the DFT with `π` sees them
+octave by octave, and the FFT is the bridge (Haar steps plus twiddles, the twiddles being the carries). Lucas and Granville compute the
+digits.
+
+**Decoding modulo π** `[D]`. Syndromes modulo `π^{2^e}` are the syndromes of the folded word at level `e`; the locator `Π(1 − ζ^i z)` is
+`(1 − z)^{weight}` modulo `π` and reveals one more bit of the error positions per precision step: decoding modulo `π` is decoding the
+positions from the coarsest scale down, Hensel lifting along the tower, which is FRI's architecture. The depth is the precision at which
+the folded decoder first sees that a configuration is not pierced, the Lucas order is where it should, and an accident is the decoder
+fooled for up to half a turn longer, i.e. the configuration coinciding with its quarter rotation at that precision (§244).
+
+**At `p`** there is no uniformiser for the polygon, which is Teichmüller; the refinement there is in the value, `Z/p^M`, Galois-ring
+decoding with Witt-vector syndromes, the second digit of §239. The two refinements are orthogonal and are the two ladders of §4.1: `π`
+refines positions (angles, levels), `p` refines values (digits); the full object is the DFT over `Z_p[ζ_{2^∞}]`, and the prize's quantity is
+its corner at position precision `2^{−k}` and value precision `p^{−1}`, coupled by the product formula.
+
+**To build** `[D]`: a π-adic decoder, Berlekamp–Welch over `Z₂[ζ]` modulo `π^{2^e}` for increasing `e`, whose list at each precision is the set
+of configurations consistent with piercing at that level, the residue-disk mass of §232 as a function of `e`; for a cyclotomic pencil the
+full-precision list is the structural one, its first Teichmüller digit at `p` is the prize's count, and the MCA quantity is the number of
+`γ` whose list survives to the prize's precision: the decoding form of the budget identity of §7. The prize is not proved.
