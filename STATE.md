@@ -1,5 +1,22 @@
 # Current state and next action (handoff)
 
+## 2026-10-14 (2-adic certificate lane, after checkpoint 7): sections 254–255, harnesses o026sp–o026sq, places note §§24–26
+
+- **Theorem by certificate (o026sp, §254):** on the rigid fold `V = [0,h) ∖ {0,h/2}` at conductor 128, every section has content ≤ 2 at the
+  middle layer (exact linear certificate on the content-two kernel, rank 10, dimension 52) and ≤ 1 at every other layer (o026sq, §255: the
+  content-two set is empty off the middle layer at h = 32, 64, 128, and empty everywhere at h = 16). (K1++) holds on this family at conductor 128.
+- **One norm, energy identity, ladder, jets (§254, places §24):** all sections share `E(X)E(−X) = (1−X^{2h})/(1−X⁴)`; `|e_j|² = 2Σ(−1)^i|e_i|²`;
+  base depth `min((k−1)h/2, 5h/2 − 6)` with the corrections exactly `4h − 12`; universal half-turn digit = parity of the pair count;
+  forces = Dirichlet kernels `ζ^v(1 − i^v)/(1 − ζ^{2v})`, which derive the 18 force classes.
+- **Galois move (§255, places §25):** `e_j² = [Y^{h/2−2}](2Λ + 2N₀D_e + D_e²)`: the middle layer reduces to one congruence in the even
+  deviations; content is `v₂` of a product of energies over the octave twists.
+- **OPEN at conductor 256 (§255):** middle-layer kernel dimension 108, quadric space 56, no zero sampled, NO certificate of degree ≤ 2.
+  Content three there is neither proved nor refuted. Next action: the structure of `D_e²` (Frobenius squares + Basel cross terms) uniform
+  in h; or a SAT/Gröbner search for a common zero at 256 (z3 not installed).
+- Do not repeat: the "degree-2 certificate" with the constant as an unknown (trivial, retracted); certificate supports are not canonical
+  (35-dimensional family at 128).
+- Discussion ledger in places §26 (constants e/π/i at 2, decoder dictionary, two-frequency, three directions at 2, transfer to p).
+
 **2026-10-14 CHECKPOINT 7 (2-adic certificate lane; framework note `notes/RADIX2_DFT_FRAMEWORK_20261009.md` §§239–250, new note `notes/PLACES_AND_TRANSFORMS_20261014.md` §§0–19, harnesses `o026rz`–`o026sl`; head ad1c9289).** The lane moved from the certificate's depth to the analytic continuation across the places and then to the load-bearing statement of the whole safety half.
 - *The scope audit (§249):* NS1003's named-prime certificate proves the **attack half** at `r_{BLS12-381}` (exact enumeration, NS1003 §71) and bounds the safety residue **on the structured family only** (§72, §76). A general line is open in characteristic zero and at `p`; its characteristic-zero content is **(K1)** at conductor 256 (`e_j(U) ≠ 0` for every pair-free `U ⊂ μ₂₅₆`), quantitatively **(K1⁺⁺)** `8 ∤ e_j(T)` and **(TOE⁺⁺)** for minors. Uniformity over all pencils is load-bearing; the ring side is one of its sub-problems.
 - *New [P]:* the orbit formula `d = v₂ Res(φ^k, Q) = Σ_ρ v₂(φ^k(ρ))` (§241) and the identity `Π_τ(c − τ) = φ^k(c)`, sampling is folding, so the norm's valuation at every place is the sum over the certificate's zeros of `log|φ^k(ρ)|_v` (§243); the fold of the certificate is Coleman's norm `(FQ)(c² − 2) = Q(c)Q(−c)`, the Lucas order a tower invariant, the depth the constant term of the iterated norm (`o026se`); the **turn recursion** in the frequency basis, `8d + 4 = n·r + J_r` with no ties (§244, `o026sf`), and the second Witt digit of `t^n + 1` is `t^{n/2}` (Kummer): the only carry across a turn is the square; the **budget identity** chord mass `= d + Σ_{p : S pierced at p} log₂ p` (§245, `o026sg`); the general pencil's certificate `det[V_k(S)|f] = V(S)·Σ a_j h_{j−k}(S)` (§242); the design identity at `p` (§239).

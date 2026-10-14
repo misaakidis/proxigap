@@ -1146,3 +1146,109 @@ lifts and random pair-free sets never exceeded content 1 in 15,000 records at `h
 where the residue ring `F_p^h` is reduced and perfect, the fold's pullback (even functions) and squaring are different maps, and the
 only bridge is the integer `N(T)` through the product formula; and the general orphan count beyond two-frequency pencils. The prize is
 not proved.
+
+## 25. The Galois move: adjoin the sheet, read the discriminant
+
+**The move** `[P]`. The ambiguity is the sheet; adjoin it. The records of a pair of sheets are the two roots of one quadratic over the
+ring of sheet-invariants, which is the ring of functions of the fold:
+
+    Z² − 2P(X²)·Z + N(X²) = 0,   E(±X) = P ± √(P² − N),   P² − N = X²·R(X²)².
+
+The invariants are the trace `2P` (the live layers) and the norm `N` (the fold); the odd part `R` (the dead layers) is the square root of
+the discriminant, and "a list is a half-turn ball" is "a square root of a discriminant is determined modulo 2 up to the kernel of
+squaring". The depth of the uncertain part is half the depth of the discriminant, `AM² − GM²`, Landen's gap.
+
+**The square of the uncertain coefficient** `[P]`. With `P = N₀ + D_e`, `N₀ = 1 + Y + ⋯ + Y^{h/2−1}` and `D_e` the even deviations (half a
+turn deep), `P² − N = 2Λ + 2N₀D_e + D_e²`, and the coefficient of `Y^{h/2−1}` of `P² − N = YR²` is `Σ_{a+b=h/2−2} e_{2a+1}e_{2b+1}`, so at the
+middle layer (exact, harness o026sq)
+
+    e_j²/2 = h/4 + Σ_m d_{2m} + Σ_{m<m′} d_{2m}d_{2m′} − Σ_{a<b, a+b=h/2−2} e_{2a+1}e_{2b+1}.
+
+The count `h/4`, the even deviations, their pairwise products, minus the pairwise products of the lower odd records at particle–hole
+partner layers (`e_{2b+1} = ±ē_{2a+1}`): the holomorphic twin of the energy identity, which it reproduces by conjugation. Content two is
+the right side `≡ 0 mod π^{3h}`, content three `≡ 0 mod π^{5h}`. The dead layers do not disappear, but they enter only in pairs and one
+turn deeper than the live ones; the uncertain coefficient itself has been replaced by its square, a symmetric function of the two
+sheets. (A first draft claimed the odd layers drop out; the harness caught it `[X]`.)
+
+**Two bases of the sheet cube** `[P]`. On the cube the record is homogeneous, `e_j(T_s) = Σ_{|J|=j} ζ^{ΣJ} χ_J(s)` with
+`χ_J(s) = (−1)^{Σ_{v∈J}s_v}`: a Walsh polynomial of degree exactly `j`, unit coefficients, no 2-adic information. The digits appear only
+in the monomial basis through `(−1)^{s_v} = 1 − 2s_v`, which produces §253's `Σ_I (−2)^{|I|} s_I ζ^{ΣI} e_{j−|I|}(V∖I)`. Content `r` is
+the vanishing of the Möbius expansion below degree `r`, and the number 2 is the conversion factor per variable between the
+multiplicative basis (characters, Fourier, Galois) and the additive basis (monomials, radix, carries). It is the same binomial transform
+that gives the position digit on the polygon's index bits; the turn digits are the sheet-cube transform, the position digit the index
+transform: "three value digits × one position digit" with both transforms named.
+
+**The norm** `[P]`. Over `Gal = (Z/2h)^× = {±1} × ⟨5⟩` the conjugation factor is the energy and the octave factors are the twists `σ_a`,
+so `N(e_j(T_s)) = Π_{a∈⟨5⟩} |σ_a e_j(T_s)|² ∈ Z` with `v₂(N) = v(e_j)` in turns: content is the number of times 2 divides a product of
+`h/2` energies of twisted configurations, and the energy identity is Galois-equivariant. Depth has become divisibility of a rational
+integer, the form the field side reads (`p | N` is the orphan at `p`).
+
+**Three mirrors, three prices** `[D]`. The antipode `x ↦ −x` squares the signs away (`E(X)E(−X) = N`) and localizes the uncertainty to a
+half-turn ball at the price of halving the information; conjugation (particle–hole `e_{n−i} = ±ē_i`) turns the Newton identity at the
+dead degree into the energy identity at the price of a turn and another halving (`2v(e_j) = h + v(Σ)`); the reflection `v ↦ h − v` gives
+`F_{h−v} = −conj F_v`, mirror pairs share a force, and shapes the quadric's bilinear part. The transfer is square root → energy → count plus
+corrections, each step a symmetrization over the ambiguity; what the symmetric functions cannot see is exactly the list.
+
+**Status by layer and conductor** `[T]` (harness o026sq). A layer is alive iff `j ≡ 3 mod 4` (the pair-count parity). The content-two
+set is empty at every alive layer except the middle, at `h = 32, 64` for all odd layers and at `h = 128` for the middle, and at `h = 16`
+it is empty at the middle as well (content ≤ 1 everywhere, as the first test found); at the middle for `h ≥ 32` it is a subspace of
+codimension `h/8 + 2`, dimension `7h/8 − 4`. Linear certificates are exact at `h = 32, 64`. At `h = 128`
+(conductor 256) the quadric space has dimension 56 on the 108-dimensional kernel, no zero was sampled, and no certificate of degree one
+or two exists: the constant is independent of the quadrics and their pairwise products. An earlier claim of a degree-two certificate was
+the trivial solution with the constant as an unknown `[X]`. Content three at conductor 256 is open; a random model would allow `2^{52}`
+zeros among `2^{108}` kernel points, invisible to sampling, so the uniform proof must come from the structure of `D_e²` (Frobenius
+squares and Basel-weighted cross terms), not from linear algebra on the quadrics. The prize is not proved.
+
+## 26. Discussion ledger: constants, decoder, two frequencies, the three directions at 2, the transfer to p
+
+`[D]` throughout; nothing here is banked as a theorem.
+
+- **e, π, i at the prime 2.** `e` is the radix 2 (the discrete exponential, `Δ2^s = 2^s`; Mahler's binomials replace `1/k!` because
+  `v₂(k!) = k − s₂(k)`); Dwork's `π` is `−2` (`π^{p−1} = −p`), so `π = −e`; `i` is one half turn from 1 and `(1−i)² = −2i`, so Dwork's `π` is
+  the square of the half-turn chord up to `i`. Euler's identity is `(1+π)^h = −1`, i.e. the carry polynomial `π^h = −2S₂(π)`, and Dwork's
+  `exp(−2(x − x²))` takes the value `−1` at `x = 1` (checked: the partial sums converge 2-adically). The periods: `π/2` is the DFT as the
+  quarter turn of the time–frequency plane (`F² = parity = the antipode`, `F⁴ = 1`, trace of the unitary DFT `1 + i` = the half-turn
+  chord, eigenvalue multiplicities the quadrant counts); `π` is the turn `v(2) = h`; `2π` is `ζ^{2h} = 1`, and 2-adically `log ζ = 0`:
+  no period, torsion instead; `π²` is the Gaussian/chirp, `e^{−πx²}` the fixed point of `F`, Bluestein's `xy = (x² + y² − (x−y)²)/2` with
+  the chirp living one octave up, and 2-adically `4 = π²`, the threshold where `exp` and `log` exist, the Klein group `(Z/8)^×`.
+- **Square the roots.** `P(X)P(−X) = Q(X²)`: FRI on the word, Graeffe on the locator (the tower identity), the binary shift on the index.
+  Expands the circle, contracts the tree: the product formula for the number 2. Fixed points 0, 1, ∞; critical value `−2`; only
+  diameters balance. Lists are fibres of squaring, half-turn balls mod 2. Decoding is inverting it: fold to `(1 − X)^n` (the Hamming
+  weight is the locator at the bottom), unfold by Hensel with one sheet bit per root, pay in turns; the Jacobian is the force matrix.
+- **The decoder dictionary.** Distance = degree of the locator; the fold = Graeffe image minus coherent cancellations (a lone error cancels
+  only at `γ = −x`, a pair only at the Möbius value `x(ρ+1)/(ρ−1)`); proximity gap = no loss beyond coherent cancellations; CA = one
+  agreement set upstairs; MCA = no orphans (the list of the fold is the fold of the list); list decoding = the tower carries lists down
+  and up. A radix-2 list decoder (fold with two `γ`, recurse, pair lists by agreement set, lift) is correct exactly when MCA holds; the
+  Grand MCA challenge is its failure probability. The three thresholds are the three means of `(1, R)`: unique `(1+R)/2`, Johnson `√R`,
+  capacity `R`; the fold squares a random-like agreement density, so Johnson is the agreement that one fold sends to the floor; lists
+  over one folded set are a Plotkin code of sections; Hensel: unique = simple root, list = multiple root, Reed–Muller levels.
+- **Two frequencies.** `x^a + γx^b = x^b(x^{a−b} + γ)`: Ptolemy's epicycle, beat at `a − b`, zeros on a coset of `μ_{gcd(a−b,N)}`: the exact
+  orphans are sub-polygons, pair-free removes them. Each level has its Euler identity `1 + x^{2^s·odd} = 0` on a coset. The fold drops
+  the low bit of a frequency; `γ` enters only at the bits where `a, b` differ (their Hamming distance); frequencies merge after
+  `k + 1 − v₂(a − b)` folds, the FFT's bit reversal being point/frequency duality. Odd frequencies are Galois conjugates `σ_a`, chirality is
+  the sign digit, the lane's family (exponents `≡ 1 mod 4`) is one fibre of `x ↦ x^{h/2}` over `i`, a 2-adic quarter. Real form: a Lissajous
+  figure cut by a line; Fourier dual: a two-point configuration, orphans = two translates of `1̂_S` in the low-pass span; rank one of the
+  general line-meets-subspace problem.
+- **The budget.** Chord mass `= v₂(N(T)) + Σ_{odd q} v_q log₂ q`; an integer below `p` is a `p`-unit, so configurations with odd leak
+  below 256 bits are immune outright (the deterministic radius, small); beyond it the budget `2^{−128} = p^{−1/2}` is the Weil error term
+  of the point count on `{p | N(T)}`, the answer point; `2^{−128}` is also 128 turns of absolute depth, more than the field's tower, so
+  the field-side budget is counting, not depth.
+- **The three directions at 2.** Unramified: `F_{2^n}`, Galois rings `GR(4,n)`, Kerdock/Preparata, odd polygons, Frobenius an automorphism.
+  Ramified: `F₂[i] = F₂[ε]/(ε²)` the dual numbers, `F₂[ζ_{2h}] = F₂[ε]/(ε^h)` the jets of the fat point at 1, forces are first-order jets,
+  Frobenius `ε ↦ ε²` is the fold with kernel the half-turn ideal. Both: `Z₂[ζ_{2h}]` bigraded by turns and positions, glued by
+  `ε^h = −2S₂(ε)`. At `p` all three collapse: `F_p^h` is reduced and perfect, the fold's pullback (even functions) and squaring are
+  different maps, so "the second digit is a square hence linear" has no translation; what transfers is the pullback halving in the
+  Galois–Fourier (resolvent) basis, where Gross–Koblitz makes the character index `a/2h` a literal valuation, and the integer `N(T)`.
+- **Radix-2 arithmetic.** Both operations are shifts with carries as the only coupling; `p_{2^s u}(T) = p_u(T^{2^s})` decomposes the
+  moments by level, `E_T = exp(Σ_u [p_u(T)X^u − Σ_s p_u(T^{2^s})X^{2^s u}/2^s]/u)` with Artin–Hasse's shape and integrality by the
+  Frobenius congruences; on the rigid fold level 1 vanishes and every level `≥ 2` gives `−1/2`, the fixed factor being the random
+  walk's return series. The Pell butterfly: `(P, R)` additive, `N` multiplicative, `P² − YR² = N`, content the 2-adic AGM gap. Content as a
+  carry chain through levels (generate/propagate = the Frobenius congruences). Signed digits (NAF) as the real form at every level.
+- **The corrections.** `Σ_{even}(|e_i|² − 1) − Σ_{odd}|e_i|²` is a truncated Witten index, energies are products of distances to `±2` on
+  the Chebyshev line, and by `E² = N exp(2Y)` the alternating energy is `±[X^{h−2}]N sinh²(Y)`, a sum over pairs of odd frequencies with
+  Basel weights `1/(mm′)`, the two removed points giving the leading phases `(1 + i^m)(1 + i^{m′})`; periodic flip sets have odd
+  spectrum `2Σ_a ζ^{am}/(1 − ζ^{8m})`, two turns minus 8 deep, the Gibbs leakage of the half window, which is why they are deep. Content
+  two is linear because the quadratic term in the flips is a Frobenius square: `Λ(s)² ≡ M(s) mod 2` with `Λ(s) ≈ Σ_{v∈s} artanh_{<h/2}(ζ^v)`;
+  the second digit sees the flip set only through one fold (`δ_u² ≡ δ_{2u}`), the third is the first to see the sheets.
+
+The prize is not proved.

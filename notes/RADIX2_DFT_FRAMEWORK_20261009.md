@@ -11674,5 +11674,30 @@ coset of the half-turn ideal; the three thresholds are the three means of `(1, R
 in `notes/PLACES_AND_TRANSFORMS_20261014.md` §24. Open: every other layer and conductor, every other pair-free fold, the field side.
 The prize is not proved.
 
+## 255. The Galois move: the two sheets' records are the roots of `Z² − 2P(X²)Z + N(X²)`, the odd part is the square root of the discriminant, so the content of a dead record is half the content of `AM² − GM²`; `e_j² = [Y^{h/2−1}](2Λ + 2N₀D_e + D_e²) − 2Σ_{a<b} e_{2a+1}e_{2b+1}` expresses the middle record's square through the even deviations and one turn times the products of lower odd records; the content-two set is empty off the middle layer at every conductor tested; at conductor 256 no certificate of degree ≤ 2 exists and content three is OPEN `[P]` / `[T]` harness `o026sq`
+
+`[P]` over the ring of sheet-invariants (functions of the fold) the records of a sheet pair are conjugate roots of `Z² − 2PZ + N`, `P` the
+even part, `N = E(X)E(−X)`; `P² − N = X²R(X²)²`, so the odd part is `√disc` and `v(R) = (v(P² − N) − v(X²))/2`: Landen's gap `AM² − GM²`
+halved. With `P = N₀ + D_e`, the coefficient of `Y^{h/2−1}` of `P² − N = YR²` gives, at the middle layer (`[T]` exact at 32),
+`e_j² = [Y^{h/2−1}](2Λ + 2N₀D_e + D_e²) − 2Σ_{a<b, a+b=h/2−2} e_{2a+1}e_{2b+1}`, i.e.
+`e_j²/2 = h/4 + Σ_m d_{2m} + Σ_{m<m′} d_{2m}d_{2m′} − Σ_{a<b} e_{2a+1}e_{2b+1}`: the count `h/4`, the sum of the even deviations, their pairwise
+products, minus the pairwise products of lower odd records at particle–hole-partner layers (`e_{2b+1} = ±ē_{2a+1}`, so this is the holomorphic
+twin of the energy identity). Content two is this expression `≡ 0 mod π^{3h}`, content three `≡ 0 mod π^{5h}`: the odd layers enter only
+in pairs and one turn deeper. (A first version of this section claimed the odd layers drop out entirely; the harness caught it `[X]`.) `[P]` on the sheet cube `e_j(T_s) = Σ_{|J|=j} ζ^{ΣJ} χ_J(s)` is a
+homogeneous Walsh polynomial of degree `j` with unit coefficients; the digits appear only in the monomial basis through `(−1)^s = 1 − 2s`,
+which is §253's inclusion–exclusion: content `r` is the vanishing of the Möbius expansion below degree `r`, and 2 is the conversion factor
+between the multiplicative (character, Galois) and additive (monomial, carry) bases, the same binomial transform that gives the position
+digit on the index bits. `[P]` over `Gal = {±1} × ⟨5⟩`, `N(e_j) = Π_{a∈⟨5⟩}|σ_a e_j|²`, so content is `v₂` of a product of energies of the
+octave twists, and the energy identity is Galois-equivariant. `[T]` layers: a layer is alive (`e_j(V) ≡ 0 mod 2`) iff `j ≡ 3 mod 4`; the
+content-two set is EMPTY at every alive layer except the middle at `h = 32, 64` (all odd layers) and at `h = 128` (middle), and at `h = 16` it is
+empty at the middle too (content ≤ 1 everywhere); at the middle for `h ≥ 32` it is a subspace of codimension `h/8 + 2` (ranks 6, 10, 18; 4 at 16),
+dimension `7h/8 − 4`. `[P]` linear certificates exist and are exact at
+`h = 32` and `h = 64`; `[T]` at `h = 128` (conductor 256) none exists, and none of degree two: the constant is independent of the 56 basis
+quadrics and their 1540 pairwise products on 3000 kernel samples (the earlier "degree-2 certificate" was the trivial solution with the
+constant as an unknown, retracted `[X]`). Content three at conductor 256 is therefore OPEN: no zero sampled, no certificate of degree
+`≤ 2`, and a random model of 56 quadrics on `F₂^{108}` would allow `2^{52}` zeros; whatever proves it must use the Frobenius-square
+structure of `D_e²`, not linear algebra on the quadrics. Full text in `notes/PLACES_AND_TRANSFORMS_20261014.md` §25; the discussion ledger
+(constants, decoder dictionary, two-frequency, the three directions at 2, the transfer to `p`) in §26. The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
