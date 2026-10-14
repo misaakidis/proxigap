@@ -1,6 +1,6 @@
 # Current state and next action (handoff)
 
-## 2026-10-14 (2-adic certificate lane, after checkpoint 7): sections 254–257, harnesses o026sp–o026ss, places note §§24–28
+## 2026-10-14 (2-adic certificate lane, after checkpoint 7): sections 254–258, harnesses o026sp–o026st, places note §§24–29
 
 - **Theorem by certificate (o026sp, §254):** on the rigid fold `V = [0,h) ∖ {0,h/2}` at conductor 128, every section has content ≤ 2 at the
   middle layer (exact linear certificate on the content-two kernel, rank 10, dimension 52) and ≤ 1 at every other layer (o026sq, §255: the
@@ -19,6 +19,11 @@
   half polygon minus the `2^a`-torsion the maximal depth is at most `(k−a)h/2` (attained except at `h = 128, a = 2`: 320 − 12), and on the
   full half polygon every section has depth `h/2`.
   `Tr(|e_i|²) = h(A_i(0) − A_i(h))`: depth forces 2-adic divisibility of the alternating collision count. Ideal form in places §28.
+- **Move at every place (§258, o026st):** `N(e_j) = 2^{h/2}N⁺(Σ)`; fibre averages are fold invariants (`𝔼_s e_ae_b = [a=b]e_a(T²)`,
+  `𝔼_s|e_j|² = C(|T|,j)`, orphan count mod `p` = `2^m − Σ_s e_j^{p−1}`, a universal polynomial in the folded records, Hasse–Witt shape);
+  `e_j(T) = (−1)^j h_j(D∖T)` (records of the agreement set = complete symmetric functions of the error set); two errors orphan iff
+  `(t₁/t₂)^{j+1} = 1`; deficit 12 = the tie of the half window's harmonics 1 and `h−3` with the bulk. Field side: Weil needs `2h > √p`.
+  Next: the `(p−1)`-th fibre moment as a product over folded errors; the Boolean exponential sum on the half polygon.
 - Do not repeat: the "degree-2 certificate" with the constant as an unknown (trivial, retracted); certificate supports are not canonical
   (35-dimensional family at 128).
 - Discussion ledger in places §26 (constants e/π/i at 2, decoder dictionary, two-frequency, three directions at 2, transfer to p).

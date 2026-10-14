@@ -11739,5 +11739,29 @@ alternating energy is a norm from `K` to `K⁺`, and the count is the pure ideal
 Galois-invariant cancellation `C ≡ −2^{k−2}` for all twists `T^a`. Full text in `notes/PLACES_AND_TRANSFORMS_20261014.md` §28. The prize is
 not proved.
 
+## 258. The signature move read at every place: `N(e_j) = 2^{h/2} N⁺(Σ)`, fibre averages are fold invariants (`𝔼_s e_a e_b = [a=b] e_a(T²)`, `𝔼_s |e_j|² = C(|T|, j)`, orphan count mod `p` = a Fermat moment of the fibre), records of the agreement set are complete symmetric functions of the error set, a two-error orphan is a period, and the deficit 12 is the tie between the half window's first and last harmonics `[P]` / `[T]` harness `o026st`
+
+`[P]` the identity `Σ_i (−1)^i e_i(T)e_i(T^{−1}) = ±ω̄ e_{n/2}(T²)` holds in `Z[ζ]`, hence at 2 (a count plus Gibbs corrections, depth half the
+count's, born only where the fold dies and never growing on the way up: `v₂(e_j(T)) ≤ v₂(e_j(T²))` off ties), at ∞ (a sum of squares) and at `p`
+(a unit equation: orphan `⟺ Σ_{<j} = 0 ⟺ corrections = −count` in `F_p`). `[P]`/`[T]` `N_{K/Q}(e_j) = Π_{a∈⟨5⟩}|σ_a e_j|² = 2^{h/2} N_{K⁺/Q}(Σ)`: the odd
+primes of a record are the primes of the real norm of its alternating energy, and `|Σ| ≤ Σ_i|e_i|² ≤ 4^n` by Parseval bounds the number of
+prize-size primes by `hn/log₂p`. `[P]`/`[T]` fibre averages (orthogonality of the Walsh characters on the sheet cube): `𝔼_s[e_a(T_s)e_b(T_s)] =
+[a = b] e_a^{(h)}(T²)` (the mean square of a list is the folded record; on a dead fold the squares of the middle record sum to zero over the cube),
+`𝔼_s[e_j(T_s)e_j(T_s^{−1})] = C(|T|, j)` (the mean energy of a list is the number of `j`-subsets; on the rigid fold the count `h/4` is the mean
+alternating energy to leading 2-adic order), every even moment is a universal polynomial in the folded records, and the joint generating
+function factors over the fold, `𝔼_s Π_r E_{T_s}(X_r) = Π_{w∈T²} (Π_r(1+√wX_r) + Π_r(1−√wX_r))/2`, a resultant with `Y^h − 1` over a full
+polygon. `[P]`/`[T]` at `p ≡ 1 mod 2h` the orphan count over the cube is `2^m − Σ_s e_j(T_s)^{p−1} mod p`, the `(p−1)`-th fibre moment, a
+universal polynomial in the folded records: the shape of a Hasse–Witt invariant of the family of records over the fold (checked at
+`h = 8`, `p = 17, 97`). `[P]`/`[T]` complement duality: `E_D = 1 − X^{2h}` gives `e_j(T) = (−1)^j h_j(D∖T)`, the record of an agreement set is the
+complete symmetric function of its error set, i.e. the divided difference `[t_1..t_e]x^{j+e−1}`, which is §246's piercing condition from the
+other side; two errors: `h_j({t₁,t₂}) = 0 ⟺ (t₁/t₂)^{j+1} = 1`, an orphan is an error pair on a sub-polygon of the layer's period; the fibre
+moments of a large agreement set are the full polygon's closed form divided by `e` factors, one per folded error. `[D]` the √p threshold:
+counting solutions of a divided-difference equation on `μ_{2h}^e` by characters of `F_p^×` trivial on the polygon beats the main term only when
+`2h > √p`; the prize fields have `2h = 2^{32} ≪ 2^{128}`, which is why `ε* = p^{−1/2}` is the scale and why the count must come from the
+polygon's structure. `[T]` the deficit 12: the corrections' Basel-weighted part splits into window×window (`4h − 12`), window×two-point
+(`4h − 10`) and two-point×two-point (`(k−1)h`, a count); within window×window the single extreme pair `(1, h−3)` and the bulk are both at
+`3h − 2` and cancel to `4h − 12` at `h = 32, 64`: the overshoot of the truncated half window, fixed in chord positions like the archimedean
+Gibbs constant; the base's deficit 6 is its square root. Full text in `notes/PLACES_AND_TRANSFORMS_20261014.md` §29. The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*

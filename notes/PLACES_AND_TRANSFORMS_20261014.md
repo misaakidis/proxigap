@@ -1311,3 +1311,47 @@ ideal law at `p` (Gauss sums' exponents are digit sums); the record's law at 2 h
 of subset sums minus antipodal collisions, and `Tr(Σ) = h𝒜` with `𝒜` the alternating collision count. A record of `m` turns forces
 `2^{m−k} | 𝒜`: depth forces collisions. A tie beyond the count would need `C ≡ −2^{k−2}` modulo `π^{(k−2)h+1}` simultaneously for all Galois
 twists of the configuration, a Galois-invariant cancellation, and then an even collision count. The prize is not proved.
+
+## 29. The move at every place, the fibre's statistics, and the complement
+
+**The signature move.** Pair each layer with its hole, alternate, and the sum folds:
+`Σ_i (−1)^i e_i(T) e_i(T^{−1}) = ± ω̄ e_{n/2}(T²)`, one identity in `Z[ζ]`, read at three places. At 2: a count plus Gibbs corrections, depth
+born only where the fold dies and never growing on the way up (`v₂(e_j(T)) ≤ v₂(e_j(T²))` off ties). At ∞: a sum of squares, and
+`N(e_j) = 2^{h/2} N⁺(Σ)`, so the record's integer is the real norm of its energy and size pays for every orphan. At `p`: a unit equation,
+orphan `⟺` the corrections equal minus the count, and counting orphans is a Boolean exponential sum on the half polygon, a spin chain with
+polygon-covariant couplings whose ordered states are the Walsh sections that are deepest at 2; the second half of the move at `p` is to
+count by characters on both sides at once, `λ ∈ F_p` and `s` on the cube, so a count becomes a partition function, then diagonalize the
+couplings by the DFT. What the move cannot remove is the Boolean constraint on the spins; that constraint is the list.
+
+**Fibre averages are fold invariants** `[P]`. On the sheet cube `e_j(T_s) = Σ_{|J|=j} x_J χ_J(s)` and the Walsh characters are orthogonal, so
+`𝔼_s[e_a e_b] = [a = b] e_a(T²)`: the mean square of a list is the folded record, zero on a dead fold. Pairing with the inverted configuration,
+`𝔼_s[e_j(T_s) e_j(T_s^{−1})] = C(|T|, j)`: the mean energy of a list is a binomial coefficient, and on the rigid fold the count `h/4` is the mean
+alternating energy to leading 2-adic order, so depth at 2 is the mean's and the deep sections are those whose correction equals the mean
+correction. All even moments are universal polynomials in the folded records, odd moments vanish, and the joint generating function
+factors over the fold: `𝔼_s Π_r E_{T_s}(X_r) = Π_{w∈T²} F_R(w; X)`, `F_R` the even part of `Π_r(1 + √w X_r)`, whose roots in `√w` are the points
+where `Σ_r artanh(yX_r)` is a half period: Euler's identity in the `X`-variables. Over a full polygon the product is a resultant with
+`Y^h − 1`, a closed form.
+
+**The orphan count is a Fermat moment** `[P]`. At `p ≡ 1 mod 2h`: `#{s : e_j(T_s) = 0} ≡ 2^m − Σ_s e_j(T_s)^{p−1} ≡ 2^m(1 − M_{p−1}(T²)) mod p`, with
+`M_{p−1}` the `(p−1)`-th fibre moment, a universal polynomial in the folded records: the number of orphan sections modulo `p` is an invariant of
+the base point, with the shape of a Hasse–Witt invariant (points of a curve mod `p` are 1 minus a coefficient of a power of its equation).
+Averaging over the whole tower of fibres gives the universal count of random configurations, the answer point.
+
+**The complement** `[P]`. `E_D(X) = 1 − X^{2h}` on the full polygon, so `e_j(T) = (−1)^j h_j(D∖T)`: the record of an agreement set is the complete
+symmetric function of its error set, the divided difference `[t_1, …, t_e] x^{j+e−1}`, which is §11's piercing condition seen from the other
+side of the polygon; the sheet cube passes to the complement. Two errors: `h_j = (t₁^{j+1} − t₂^{j+1})/(t₁ − t₂) = 0 ⟺ (t₁/t₂)^{j+1} = 1`: an orphan
+is an error pair on a sub-polygon of the layer's period, the Euler identity of that level; over the four sheet choices the count is 0, 2 or 4
+by whether the ratio is `(j+1)`- or `2(j+1)`-torsion. For `e` errors the condition is a Vandermonde-weighted power sum vanishing, a
+hypersurface of degree about `j + e` whose exact solutions are the sub-polygon configurations. The fibre moments of a large agreement set are
+the full polygon's closed form divided by `e` factors, one per folded error.
+
+**The √p threshold** `[D]`. Counting solutions on `μ_{2h}^e` by the characters of `F_p^×` trivial on the polygon gives `(p−1)/2h` characters per
+coordinate and Weil bounds of size `p^{e/2}`, which beat the main term `(2h)^e/p` only when `2h > √p`. The prize polygon is `2^{32}` against
+`√p = 2^{128}`: Weil is useless, `ε* = p^{−1/2}` is the scale at which it would stop being so, and below it the count must come from the
+polygon's own structure, torsion configurations plus whatever the field adds.
+
+**The deficit 12** `[T]`. The Basel-weighted corrections split as window×window at `4h − 12`, window×two-point at `4h − 10`, two-point×two-point
+at `(k−1)h` (a count, one turn below `h/4`, the 2-adic Basel problem: a Basel sum over a dyadic block is as deep as the block). Inside
+window×window the single extreme pair `(1, h−3)` and the bulk are both at `3h − 2` and cancel to `4h − 12`: the overshoot of the truncated half
+window, fixed in chord positions as the archimedean Gibbs constant is fixed in amplitude. The base's deficit 6 is its square root. Not the
+Basel denominators (those are units 2-adically); the chords. The prize is not proved.
