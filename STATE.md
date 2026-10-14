@@ -1,6 +1,6 @@
 # Current state and next action (handoff)
 
-## 2026-10-14 (2-adic certificate lane, after checkpoint 7): sections 254–258, harnesses o026sp–o026st, places note §§24–29
+## 2026-10-14 (2-adic certificate lane, after checkpoint 7): sections 254–259, harnesses o026sp–o026su, places note §§24–30
 
 - **Theorem by certificate (o026sp, §254):** on the rigid fold `V = [0,h) ∖ {0,h/2}` at conductor 128, every section has content ≤ 2 at the
   middle layer (exact linear certificate on the content-two kernel, rank 10, dimension 52) and ≤ 1 at every other layer (o026sq, §255: the
@@ -24,6 +24,10 @@
   `e_j(T) = (−1)^j h_j(D∖T)` (records of the agreement set = complete symmetric functions of the error set); two errors orphan iff
   `(t₁/t₂)^{j+1} = 1`; deficit 12 = the tie of the half window's harmonics 1 and `h−3` with the bulk. Field side: Weil needs `2h > √p`.
   Next: the `(p−1)`-th fibre moment as a product over folded errors; the Boolean exponential sum on the half polygon.
+- **Residue balance (§259, o026su):** middle record `h_j(E) = 2Σ_{t on one sheet} Res_t x^{e/2−1}/Λ_E(x)` (sheet-twisted alternant); one-sheet
+  error sets vanish identically; four-error exact orphans = parallelograms `t₁t₂ = t₃t₄` with same-sheet pairs, nothing else; at `p` the
+  middle-layer orphans are ALL exact (mean 0.93 completions per mixed triple, not `1/p`); non-torsion orphans (primitive divisors of the
+  syndrome sequence) live off the middle layer at density `1/p`. Regime `e ≪ h` (not pair-free); `[X]` the first draft's "pair-free" wording.
 - Do not repeat: the "degree-2 certificate" with the constant as an unknown (trivial, retracted); certificate supports are not canonical
   (35-dimensional family at 128).
 - Discussion ledger in places §26 (constants e/π/i at 2, decoder dictionary, two-frequency, three directions at 2, transfer to p).

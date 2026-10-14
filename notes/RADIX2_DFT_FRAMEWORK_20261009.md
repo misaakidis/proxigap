@@ -11763,5 +11763,25 @@ polygon's structure. `[T]` the deficit 12: the corrections' Basel-weighted part 
 `3h − 2` and cancel to `4h − 12` at `h = 32, 64`: the overshoot of the truncated half window, fixed in chord positions like the archimedean
 Gibbs constant; the base's deficit 6 is its square root. Full text in `notes/PLACES_AND_TRANSFORMS_20261014.md` §29. The prize is not proved.
 
+## 259. The orphan equation at the middle layer is a residue balance between the sheets: `h_j(E) = 2Σ_{t even-sheet} Res_t x^{e/2−1}/Λ_E(x)`, the sheet-twisted alternant; one-sheet error sets vanish identically, the exact four-error orphans are the multiplicative parallelograms `t₁t₂ = t₃t₄` with same-sheet pairs, at `p` the middle-layer orphans are all of this exact kind (not random), and a mixed-sheet set has at most `2(e−2)` completions per `(e−1)`-subset at every prime `[P]` / `[T]` / `[X]` harness `o026su`
+
+`[P]` for an error set `E` of even size `e ≪ h` (agreement sets far from pair-free; the lane's (K1) concerns `e ≥ h`), the middle record of the
+agreement set is `h_j(E) = Σ_t Res_t x^{j+e−1}/Λ_E(x)`, `j = h − e/2`; on the polygon `t^h = ε_t` is the sheet sign, so `h_j(E)V(E) =
+det[ε_i t_i^{e/2−1}, t_i^{e−2}, …, 1] = −2·det[[t_i odd]t_i^{e/2−1}, t_i^{e−2}, …, 1]` (`[T]` exact), and since the residues of `x^{e/2−1}/Λ_E` sum to zero
+(`e/2 − 1 < e − 1`), `h_j(E) = 2Σ_{t∈E_even} Res_t x^{e/2−1}/Λ_E(x)` (`[T]` in `F_97`, `F_193`): the middle record is twice the residue sum over one sheet,
+and an orphan is a configuration whose residues balance between the sheets. `[P]` one-sheet error sets vanish identically (column one zero
+or proportional; `h_{h−m} = h_{−m} = 0`), and a set with a single error on a sheet never vanishes. `[P]`/`[T]` `e = 4`: the condition is the divided
+difference `[t₃,t₄] x/((x−t₁)(x−t₂)) = 0 ⟺ t₃t₄ = t₁t₂` with `{t₁,t₂}` on one sheet and `{t₃,t₄}` on the other: the exact middle-layer orphans are
+the multiplicative parallelograms with same-sheet pairs (100% vanish; the mixed pairing never; random mixed non-parallelogram sets never,
+exact at `h = 16, 32`). `[T]` at `p` the middle-layer orphans are all exact: exhaustive at `h = 16`, `F_97`: the 1120 one-sheet triples each have a
+full coset of completions, every mixed triple has at most one, the parallelogram point `t₁t₂/t₃` when it is new, mean 0.933, far above the
+random density `1/p`; at `h = 32`, `F_193` the same (`e = 4, 5`); off the middle layer the counts are at the random density `1/p` and rise to 2–5.
+`[P]` Weil-free bound: per sheet the equation has degree `≤ e − 2` in any one error, so at most `2(e−2)` completions per `(e−1)`-subset for
+mixed-sheet sets at every prime. `[X]` the first draft of this section called the one-sheet sets "the non-pair-free configurations" and the
+mixed-sheet bound a bound for pair-free sets; for `e ≪ h` no agreement set is pair-free, and the correct dichotomy is one-sheet vs
+mixed-sheet. `[D]` the middle layer, deepest at 2, is where the lacunary term is a sign at `p`, and there the single-record orphans are
+torsion-type (parallelograms, cosets): the non-torsion orphans, the primitive prime divisors of the syndrome sequence, live off the middle
+layer. Full text in `notes/PLACES_AND_TRANSFORMS_20261014.md` §30. The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*

@@ -1355,3 +1355,35 @@ at `(k−1)h` (a count, one turn below `h/4`, the 2-adic Basel problem: a Basel 
 window×window the single extreme pair `(1, h−3)` and the bulk are both at `3h − 2` and cancel to `4h − 12`: the overshoot of the truncated half
 window, fixed in chord positions as the archimedean Gibbs constant is fixed in amplitude. The base's deficit 6 is its square root. Not the
 Basel denominators (those are units 2-adically); the chords. The prize is not proved.
+
+## 30. The residue balance: the middle layer at the prime p
+
+**The divisibility series** `[P]`. Across layers the records of an agreement set are the syndrome sequence of the error locator,
+`j ↦ h_j(E) = Σ_t Res_t x^{j+e−1}/Λ_E(x)`, a cyclotomic recurrence of order `e`, periodic in `j` with period `2h`. Two errors give the Lucas
+sequence `U_{j+1}(t₁,t₂)` with norms that are powers of two: no odd orphan primes at all. From three errors on the norms acquire primitive
+prime divisors `≡ 1 mod` the order of the polygon they see (§243's census): the non-torsion orphans are the primitive divisors of a periodic
+cyclotomic Lucas sequence of order `e`. (All of this is the regime `e ≪ h`; the lane's pair-free sets have `e ≥ h`.)
+
+**The residue balance** `[P]`. At the middle layer `j = h − e/2` the exponent is `h + e/2 − 1`, `t^h = ε_t` is the sheet sign, and the residues of
+`x^{e/2−1}/Λ_E` sum to zero, so
+
+    h_j(E) = 2 · Σ_{t on one sheet} Res_{x=t} x^{e/2−1} / Π_{k∈E}(x − t_k).
+
+The middle record is one turn times the residue sum over a sheet; an orphan is a configuration whose residues balance between the two
+sheets. In alternant form `h_j V = −2·det[[odd]_i t_i^{e/2−1}, t_i^{e−2}, …, 1]`. One-sheet error sets vanish identically; a set with one error
+alone on a sheet never does. For four errors the condition is the divided difference `[t₃,t₄] x/((x−t₁)(x−t₂)) = 0`, which is `t₃t₄ = t₁t₂`:
+the exact middle-layer orphans are the multiplicative parallelograms with same-sheet pairs, and nothing else (exact, `h = 16, 32`).
+
+**What the field shows** `[T]`. At `h = 16`, `e = 4`, `F_97`, exhaustively: one-sheet triples have a full coset of completions, mixed triples at most
+one, the parallelogram point `t₁t₂/t₃` when it is new, mean 0.933 against the random density `1/p ≈ 0.3`. So at the middle layer the orphans
+at `p` are all exact ones, torsion-type, with no random component; the random `1/p` density, the primitive divisors, appears only off the
+middle layer, where the lacunary gap is not a turn. On each sheet the equation has degree `≤ e − 2` in any one error, so mixed-sheet sets have
+at most `2(e−2)` completions per `(e−1)`-subset at every prime, Weil-free.
+
+**Correction** `[X]`. A first draft identified one-sheet sets with "non-pair-free" and claimed the bound for pair-free sets; for `e ≪ h` no
+agreement set is pair-free. The dichotomy is one-sheet versus mixed-sheet, and the residue balance is the general statement.
+
+**Where this leaves the field side** `[D]`. The single-record question at the middle layer is now exactly solved for four errors and
+structurally described for all `e`: residues balancing across the two sheets, torsion-type solutions. The non-torsion orphans are a
+divisibility-sequence phenomenon off the middle layer, and the pair-free regime `e ≥ h` is where the lane's (K1) lives, where the same
+residue balance has `h` terms per sheet and the count is the question. The prize is not proved.
