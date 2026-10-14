@@ -11801,5 +11801,25 @@ expectation `C(24,w)2^w/p` to 1% (scratch, meet in the middle). `[D]` so at a cy
 the cyclotomic relations of the radix, exceeding chance at small support, and a random remainder at density `1/p`; the named primes are of
 this kind with `x` sparse in place of `2`. Full text in `notes/PLACES_AND_TRANSFORMS_20261014.md` §31. The prize is not proved.
 
+## 261. The two cycles together: the free-layer partition function of the polygon is a cyclotomic unit of the odd subfield of `Q(ζ_p)`, its conjugates are the cosine products over the cosets with product exactly `±1`, the layer-1 orphan count of the full sheet cube is `(2^N + N·Tr u)/p` exactly, the excess over random is the resonant coset's conjugate, and the two-frequency pencil's only lists are the zero codeword on the vanishing coset (cusps give nothing) `[P]` / `[T]` / `[X]` harness `o026sw`
+
+`[P]` with `p − 1 = N·m`, `H = μ_N ⊂ F_p^×` and `K_m = Q(ζ_p)^H` the odd subfield, the product `P_c = Π_{x∈cH}(ζ_p^x + ζ_p^{−x})` over a coset is a
+real cyclotomic integer whose `m` conjugates are the `P_c`; `[T]` their product is exactly `±1` in `Z[ζ_p]` (`p = 97, 193`): the free-layer
+partition function `Π_{x∈H} 2cos(2πλx/p)` is a unit of the odd field. Since `S_1(λ) = P_{λH}`, the layer-1 orphan count of the full sheet
+cube `{±x : x ∈ H}` is exactly `(2^N + N·Tr_{K_m/Q}(u))/p` with the trace a rational integer: `44278048` at `p = 97` (random `2^{32}/97 = 44278013.4`)
+and `95578984837942144` at `p = 193`. `[T]` the excess over random is `N·P_max/p` to 1%, carried by the resonant coset, the one concentrated
+near 0: at `p = 97` the coset containing 2 (`P = 104.2`, 8 of 32 elements within `p/8` of 0; the others `0.81`, `0.012`), at `p = 193` the
+polygon itself, which contains `8 = 2³` (`P = 2^{17.7}`, 20 of 64 within `p/8`; the others `2^{−23.5}`, `56`). Resonance is the coset holding the
+radix-type small integers, and it is the whole excess. `[P]`/`[T]` the free-layer Fourier identity `#{e_1 = 0} = (1/p)Σ_λ Π_v(ζ^{λv} + ζ^{−λv})` is
+exact against brute force (rigid fold, `h = 16`, `p = 97`: 176). `[T]` the pencil `x^{11} + γx³` on `μ_{32}` over `F_{97}` with `k = 3`: the maximal
+agreement with a codeword over all 97 values of `γ` is `8 = gcd(8, 32)`, attained exactly at the four zero-set values `γ ∈ −μ_{32}^8` (the zero
+codeword on the coset where the pencil vanishes), the four cusp values `γ ∈ −(11/3)μ_{32}^8` have agreement 5, and every other `γ` at most 5,
+the noise level `k + 2`; for `x^7 + γx³` (gcd 4) the zero-set agreement 6 is matched by generic noise. `[X]` the epitrochoid reading of §31/§32
+predicted lists at the cusp values; they give nothing: the lists of a two-frequency pencil are the vanishing cosets, period. `[D]` in the
+polygon lattice `L_ω = {c : c(ω) ≡ 0 mod p}` the exact sublattice `I = (x^{N/2} + 1)` is where all places vanish at once (pair-complete,
+Lam–Leung); pair-free histograms lie outside `I`, their 2-adic content is their 2-adic distance to `I` (`Δ ∈ I + 2^rZ^N`) and their orphan
+status at `p` is membership in `L_ω`: two independent coordinates tied only by the size `‖Δ‖₁` through the norm. Full text in
+`notes/PLACES_AND_TRANSFORMS_20261014.md` §32. The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*

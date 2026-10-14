@@ -1416,3 +1416,32 @@ operation `ψ²` of the λ-ring of symmetric functions (a Galois automorphism on
 2-part). Non-abelian structure enters three times: the Clifford/Heisenberg phases of the `Z/4` refinement at the third digit (Brown's
 invariant, the octagon), the symmetric group in the alternants at `p`, and the affine group `F_p ⋊ F_p^×` behind the exponential sum over a
 small subgroup, which is the sum-product obstruction and the one place no abelian argument reaches. The prize is not proved.
+
+## 32. The two cycles together, and geometry on F_p^×
+
+**The two cycles** `[P]`. `F_p^× ≅ μ_{2^v} × μ_m`, the polygon and the odd cycles, and by Kronecker–Weber `Q(ζ_p)` contains `K₂`, cyclic of
+degree `2^v` with Galois group the polygon (the fold tower reappears as `Q ⊂ Q(√p*) ⊂ … ⊂ K₂`, Gauss's sign at the first step, Matthews'
+quartic sign at the second, the `2^k`-order phases open beyond: the lane's item (iii) is this tower read at `p`), and `K_m`, the odd field fixed
+by the polygon. The Gauss-sum transform exchanges the cycles: the polygon's additive sums are built from the odd-order Gauss sums, the
+odd cycles' from the 2-power ones. Goldilocks is the regular case: its odd part is `3·5·17·257·65537`, the Fermat primes, each a field whose
+unit group is itself a pure 2-power polygon.
+
+**The free layer is a unit of the odd field** `[P]`/`[T]`. `Π_{x∈H}2cos(2πλx/p)` is, in absolute value, a cyclotomic unit of `K_m`, its `m`
+conjugates are the cosine products over the cosets, their product is exactly `±1` (verified in `Z[ζ_p]` at `p = 97, 193`), and the layer-1
+orphan count of the full sheet cube is `(2^N + N·Tr u)/p`, an integer (`44278048`; `95578984837942144`). The excess over random is the
+resonant conjugate, the coset concentrated near 0, holding the radix-type small integers (2 at 97; 8 at 193), and it is `N·P_max/p` to 1%.
+This is the first exact 2-and-`p` measurement: the resonance of the 2-cycle inside the additive circle of `p` is one conjugate of one unit.
+
+**Geometry on `F_p^×`** `[D]`. Two circles, additive `x/p` and multiplicative `log x/(p−1)`, embed `F_p^×` in a torus equidistributed at scale
+`p^{−1/2}`; the polygon is a horizontal slice and the field side is the distribution of its vertical projection. The geometry that computes
+is the polygon lattice `L_ω = {c ∈ Z^N : c(ω) ≡ 0 mod p}`, determinant `p`, the preimage of the prime above `p` in `Z[ζ_N]`: a record is a
+closed loop on the additive circle with polygon edges weighted by the histogram, an orphan is a lattice point, the exact sublattice
+`I = (x^{N/2} + 1)` is the pair-complete part (vanishing at every place, Lam–Leung), pair-free means `Δ ∉ I`, content at 2 is the 2-adic
+distance to `I`, orphan at `p` is membership in `L_ω`, and the Gaussian heuristic is the random count `1/p`. Resonance is a short vector of
+`L_ω` outside `I`: Goldilocks' triangle `2^{64} − 2^{32} + 1`, BLS's triangle in `μ₄ × μ₃`. A third geometry, the word metric of double-and-add,
+has resonance as the small ball around 1 and MCA as the spectral gap of the Cayley graph, which is the equidistribution of `⟨2⟩`.
+
+**The pencil sweep** `[T]`/`[X]`. For `x^{11} + γx³` on `μ_{32}` over `F_{97}` the only lists beyond noise are the zero codeword on the coset where
+the pencil vanishes, agreement `gcd(a−b, N) = 8`, at the four zero-set values of `γ`; the cusp values give the noise level. The epitrochoid's
+cusps are not list-creating; its passages through the origin are. "Lists are polygons" holds in the only form it was ever true: the
+vanishing cosets. The prize is not proved.

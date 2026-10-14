@@ -1,6 +1,6 @@
 # Current state and next action (handoff)
 
-## 2026-10-14 (2-adic certificate lane, after checkpoint 7): sections 254–260, harnesses o026sp–o026sv, places note §§24–31
+## 2026-10-14 (2-adic certificate lane, after checkpoint 7): sections 254–261, harnesses o026sp–o026sw, places note §§24–32
 
 - **Theorem by certificate (o026sp, §254):** on the rigid fold `V = [0,h) ∖ {0,h/2}` at conductor 128, every section has content ≤ 2 at the
   middle layer (exact linear certificate on the content-two kernel, rank 10, dimension 52) and ≤ 1 at every other layer (o026sq, §255: the
@@ -31,6 +31,10 @@
 - **Layer 2 is a Gauss sum (§260, o026sv):** `e_2 = (e_1² − p_2)/2`, `p_2` fold-invariant, so `max_λ|S_2|/2^m ≈ p^{−1/2}`: the Weil scale is the
   quadratic layer's character sum; free layer = product of cosines; pair-free regime: orphan counts random at every layer (h = 16, p = 97, 193).
   Toy radix lattice of 241: short vectors = cyclotomic polynomials in the radix; random from support 5. Resonance = the radix block.
+- **Two cycles (§261, o026sw):** the free-layer partition function is a unit of the odd field `K_m ⊂ Q(ζ_p)`, conjugates = cosine products over
+  cosets, product `±1` exact; layer-1 orphan count of the full cube `= (2^N + N·Tr u)/p` exactly; excess = the resonant coset (small radix-type
+  integers). Pencil sweep: lists only on the vanishing cosets (`gcd(a−b,N)`), cusps give nothing `[X]`. Polygon lattice `L_ω ⊃ I = (x^{N/2}+1)`:
+  pair-free = outside the overlap of the places; content = 2-adic distance to `I`, orphan = membership in `L_ω`.
 - Do not repeat: the "degree-2 certificate" with the constant as an unknown (trivial, retracted); certificate supports are not canonical
   (35-dimensional family at 128).
 - Discussion ledger in places §26 (constants e/π/i at 2, decoder dictionary, two-frequency, three directions at 2, transfer to p).
