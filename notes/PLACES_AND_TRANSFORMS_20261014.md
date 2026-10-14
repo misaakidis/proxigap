@@ -1044,4 +1044,57 @@ square of the record plus twice an **interference of the layers `i` and `2j − 
 the conductor-`4n` records of the lift (75/75 exact). **Induction across digits is induction across octaves of the integer lift**: the `r`-th
 digit at conductor `n` is a Lucas parity of bit-containment counts at conductor `2^{r−1}n`; three digits are two octaves up; and `(K1⁺⁺)` is
 one parity identity in the conductor-`4n` shadows of layers up to `4j`. The second-digit carry law `ē_j(T̃) = z^h(1 + z^{h/2})·Fr^{−1}(R)` is
-the turn-to-turn formula in the `z`-basis, and its third-digit analogue is the lemma that remains. The prize is not proved.
+the turn-to-turn formula in the `z`-basis, and its third-digit analogue is the lemma that remains. 
+
+---
+
+## 22. The smallest move: forces, the affine subspace of content two, the quadric of content three
+
+**The smallest move is the Euler derivation** `[P]` (`o026so`). Moving one point by one vertex, `x_a ↦ ζx_a`, changes a record by `π·D_a e_j`
+with `D_a = x_a ∂/∂x_a`; Euler's identity `Σ_a D_a e_j = j·e_j` says the sum of all single-point forces is the degree times the record. A
+sheet flip `x_v ↦ −x_v` is `h` smallest moves at once and contributes `(1 − x_vX)/(1 + x_vX) = 1 − 2x_vX/(1 + x_vX)`, so for a fold image `V`
+and a section `s`:
+
+> `e_j(T_s) = e_j(V) − 2Σ_{v∈s} F_v + 4Σ_{u<v∈s} G_{uv} (mod 8)`, with `F_v = D_v e_j(V) = x_v·e_{j−1}(V∖v)`, `G_{uv} = x_ux_v·e_{j−2}(V∖{u,v})`,
+
+exactly, since `E_V/(1 + x_vX) = E_{V∖v}`; in full, `e_j(T_s) = Σ_{I ⊆ flipped} (−2)^{|I|} x_I e_{j−|I|}(V∖I)`, the inclusion–exclusion over the
+flipped set: **digit `r + 1` is the removal of `r` points, one turn each**, Pascal's rule for symmetric functions run from the ground state.
+
+**Content two is a linear subspace** `[T]`. Rigid fold at conductor 128, middle layer: `e_j(V) ≡ 0 mod 4`, so content `≥ 2` is the kernel
+`Σ_{v∈s} f_v = 0` of the force matrix mod 2, which has rank 10 on 62 columns: a subspace of dimension 52, density `2^{−10}` (19 of 20000
+random sections; §250's 3 of 1500). The forces fall into 18 classes: the 14 points of the 16-gon have force 0 (hence those single flips keep
+content two), the 16 points `≡ 2 mod 4` share one force, and the odd points form 16 mirror pairs `{v, 64 − v}` with equal forces spanning 9
+dimensions; the forces sum to zero on every residue class mod 8, which is why every section periodic mod 8 lies in the kernel. The force
+of a point depends only on its orbit under reflection and the sub-polygon structure, and the forces are in equilibrium on every crease of
+the third fold.
+
+**Content three is a quadric** `[T]`. On the kernel, content `≥ 3` is the zero set of the 64 quadrics `Q(s) = b + Σ_{v∈s} g_v + Σ_{u<v∈s}(G_{uv} +
+f_uf_v)` (`b` the third digit of `e_j(V)`, `g_v` the second digit of the force, `f_uf_v` the binary carry of adding forces). On 3000 sampled
+points of the kernel the quadric has no zero, as `(K1⁺⁺)` requires, and no coordinate of it is identically 1: the 64 equations exclude
+content three only jointly, there is no one-line certificate of the kind NS1003 found at conductor 64. The lemma that remains is that this
+system has no `F₂`-point on the kernel for every pair-free fold and layer. The prize is not proved.
+
+---
+
+## 23. The folding picture and the square-wave limit
+
+**Folds and creases** `[D]`. Fold the circular sheet in half: the crease is the diameter, and the first digit of a subset count is the parity of
+the signed count by crossings of that crease (`t^h = −1`). Fold again: the creases are the two perpendicular diameters, the square, the
+carry of the second digit. A third time: the four diameters of the octagon, the carry of the third digit (§252's ladder, digit `m` the
+`2^{m+1}`-gon). A record of content `r` is one whose signed crossing counts are balanced through `r` folds. The number of crossings of a
+single subset path is unbounded and irrelevant; what is bounded is the number of successive folds at which balance can persist, and the
+claim is two. A diameter in the set, an antipodal pair, balances at every fold forever: structure, infinite content, the fibre unions.
+Without one, balance at fold `r` is bought by symmetry of the configuration one fold deeper (§22: content two needs sections periodic mod
+8, the creases of the third fold, and the forces are in equilibrium on those creases), and symmetry two folds deeper does not buy balance at
+the third fold because the third digit is quadratic in the sheets.
+
+**Square waves** `[D]`. A square wave is the signal antisymmetric under the half-period shift, hence with only odd harmonics: that is
+`t^h = −1`. Reducing the records modulo `t^h + 1` projects the subset-sum distribution onto the `−1`-eigenspace of the antipodal shift, its
+square-wave component, which is the antipodal imbalance `Δ_j`; a union of pairs is even (no square-wave content, the record vanishes), a
+pair-free set has square-wave content, and the depth is its 2-adic size. The sections periodic mod `2^r` are the Rademacher–Walsh square
+waves on the sheet cube; §250 is square-wave sampling: period 8 buys the second digit, finer periods add nothing. **The square-wave limit is
+the octagon**: three folds, three digits, with the octagon the last whose square waves balance a digit and the first that cannot balance
+fully. The polygon's Nyquist frequency is `n` (the code is the low band, the attack words sit just above it and alias onto the coarse
+polygon, the fold tower has `log₂ n` rungs); the field's is `p` (Fermat aliasing `x^p = x`), never approached by degrees below `2^{40}`, so
+the field is static and contributes only the cutoff `v₂(p − 1)` on the rungs. The Gibbs overshoot is the archimedean analogy: a fixed
+fraction of the jump at every resolution, as the half turn is a fixed fraction of a turn at every level. The prize is not proved.

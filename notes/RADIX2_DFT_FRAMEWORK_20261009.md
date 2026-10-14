@@ -11641,5 +11641,15 @@ the conductor-`4n` records (75/75). Digits are octaves of the lift; `(K1⁺⁺)`
 `notes/PLACES_AND_TRANSFORMS_20261014.md` §21. The prize is not proved.
 
 
+## 253. The smallest move: the forces `F_v = x_v e_{j−1}(V∖v)` are removal records, a section's record is the inclusion–exclusion `Σ_I (−2)^{|I|} x_I e_{j−|I|}(V∖I)`, content two is the kernel of the force matrix (rank 10, dimension 52, density `2^{−10}`, forces balanced on every residue class mod 8), and content three is a quadric with no zero on 3000 sampled points and no one-coordinate certificate `[P]` / `[T]` harness `o026so`
+
+`[P]` `D_v = x_v∂_{x_v}`, `Σ_v D_v e_j = j e_j`; sheet flips give `e_j(T_s) = e_j(V) − 2Σ_s F_v + 4Σ_{u<v∈s} G_{uv} mod 8` with `F_v = x_v e_{j−1}(V∖v)`,
+`G_{uv} = x_ux_v e_{j−2}(V∖{u,v})` exactly (digit `r + 1` = removal of `r` points). `[T]` rigid fold at 128, middle layer: `e_j(V) ≡ 0 mod 4`;
+force matrix rank 10 of 62; 18 force classes (16-gon zero, `2 mod 4` constant, odd points in mirror pairs spanning 9); residue-class sums
+mod 8 all zero; periodic-mod-8 sections 256/256 in the kernel, random 19/20000, agreement with the turn recursion 100/100; the quadric of
+content three has no zero on 3000 points of the kernel and no identically-1 coordinate. Full text in
+`notes/PLACES_AND_TRANSFORMS_20261014.md` §22; the folding and square-wave picture in §23. The prize is not proved.
+
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
