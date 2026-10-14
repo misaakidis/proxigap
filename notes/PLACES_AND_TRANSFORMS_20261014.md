@@ -1445,3 +1445,25 @@ has resonance as the small ball around 1 and MCA as the spectral gap of the Cayl
 the pencil vanishes, agreement `gcd(a−b, N) = 8`, at the four zero-set values of `γ`; the cusp values give the noise level. The epitrochoid's
 cusps are not list-creating; its passages through the origin are. "Lists are polygons" holds in the only form it was ever true: the
 vanishing cosets. The prize is not proved.
+
+## 33. The whole chain in the key-equation basis, and the one place it stops
+
+**Three facts, each one line.** Agreement on `S` is the vanishing of the window `[t, t+g)` of `Λ_E^{rev}·ā`, the error locator times the
+reversed syndrome (framework §262.1): the code is the kernel of `g` divided differences, and the only thing the field knows about the
+domain is that `Λ_E` divides `Z^n − 1`. A bad `γ` is a set `S` whose two windows `u_S, w_S ∈ F^g` are parallel (§262.2); the whole prize is
+"how many torsion secant planes of the rational normal curve does a line meet". And the locator of a periodic set is a polynomial in the
+period (§262.3), so a periodic set pierces at level `n` iff its fold pierces the `ℓ` folded sub-pencils at level `n/ℓ` with one common `γ`.
+
+**The signature move, once more.** Squaring the roots is `Λ_E(Z)Λ_E(−Z) = ±Λ_{E²}(Z²)`; in the key-equation basis it says the conditions
+descend without loss, the periodic part of a set becoming a polynomial in `Z²` and the pair-free part a twist of the syndrome. The attacks
+are the pencils supported on one frequency class, the eigenvectors of the shift `x ↦ −x`: for them all sub-pencils but one vanish, the
+common-`γ` constraint is void, and after `log₂(n/N)` descents one equation on `μ_N` is left, whose exact solutions on the Boolean cube are the
+`3^{N/2}/N` family. Fixed points of the symmetry on one side, free orbits counted by Burnside on the other: the MCA count and the list
+count are the two terms of the same orbit count.
+
+**Where it stops.** Everything with a pair-free part of size at least two is the twist, and (Twist) says it costs more conditions than it
+frees. In characteristic zero this is Manin–Mumford for an explicit determinantal variety in `G_m^t` (Laurent: the exact solutions sit on
+finitely many torsion cosets of subtori; the subtori cut by the shifts are the periodic families); at `p` it is the equidistribution of
+`⟨ζ_n⟩` in `g − 1` conditions, below `√p`, which is open for generic `p` and false at the named primes. The three periods, `2`, odd `ℓ`,
+and `p − 1` itself, are one descent: the smooth domain is the fold of `F_p^×` by its odd part. The chain is now one lemma long and the
+lemma is the prize. The prize is not proved.

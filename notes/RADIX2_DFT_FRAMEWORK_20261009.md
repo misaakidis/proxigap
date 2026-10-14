@@ -11821,5 +11821,111 @@ Lam–Leung); pair-free histograms lie outside `I`, their 2-adic content is thei
 status at `p` is membership in `L_ω`: two independent coordinates tied only by the size `‖Δ‖₁` through the norm. Full text in
 `notes/PLACES_AND_TRANSFORMS_20261014.md` §32. The prize is not proved.
 
+## 262. One chain for the whole prize: the dual-code form, the ℓ-fold descent, the symmetry count, and the one lemma left (symbolic, no harness) `[P]` / `[C]` / `[D]`, symbolic only, no harness
+
+*Written symbolically only, at the user's instruction: no program was run; every `[P]` below is a proof on the page, every number is a
+consequence of a displayed identity, and nothing is tagged `[T]`.*
+
+**0. Conventions.** `n = |ℒ|`, `ℒ = μ_n ⊂ F^×` (a coset is a scaling and changes nothing), `k = ρn`, `m = n − k`. Words are polynomials of
+degree `< n`. An agreement set `S` has size `s = k + g` (`g` = the rung, the number of agreements beyond the degree), its complement `E`
+has size `t = n − s = δn`, so `m = t + g` and `2t > m` beyond the unique-decoding radius. `Λ_S = Π_{x∈S}(X − x)`, `Λ_E` likewise,
+`Λ_SΛ_E = X^n − 1`; `f^{rev}` is the reversed polynomial, `h_r`, `e_r` the complete and elementary symmetric functions.
+
+**1. The dual-code form** `[P]`. `f` agrees with a codeword on `S` iff the `g` numbers
+
+    λ_i(f) := Σ_{x∈S} f(x) x^i / Λ_S'(x),   0 ≤ i < g,
+
+all vanish. Proof: `f ↦ (λ_i(f))_i` factors through `F^S`; on `F^S` the `g` functionals are independent (the matrix `(x^i/Λ_S'(x))` has
+Vandermonde rank `g`), and they kill `F^{<k}|_S` because `λ_i(P) = [X^{s−1}]P` for `deg P < s` (Lagrange) and `deg(f x^i) ≤ k−1+g−1 = s−2`;
+the kernel on `F^S` has dimension `s − g = k = dim RS[F,S,k]`, so it is exactly `RS[F,S,k]`. For a monomial, `λ_i(X^N) = h_{N+i−s+1}(S)`,
+and `h_r(S) = (−1)^r e_r(E)` for `r < n` because `Λ_S^{rev}(Z)Λ_E^{rev}(Z) = Π_{x∈μ_n}(1 − xZ) = 1 − Z^n`. Hence, with `a_l := f_{k+l}`
+(`0 ≤ l < m`, the high coefficients, the syndrome) and `ā(Z) := Σ_l a_l Z^{m−1−l}`,
+
+    λ_i(f) = [Z^{t+i}] ( Λ_E^{rev}(Z) · ā(Z) ),   0 ≤ i < g :
+
+**agreement on `S` is the vanishing of the window `[t, t+g)` of the product of the error locator with the reversed syndrome**, the key
+equation `Λ_E^{rev} ā ≡ Ω mod Z^m`, `deg Ω < t`, with the one extra fact that `Λ_E` divides `Z^n − 1`. Only the torsion matters: without
+it (any `Λ` of degree `t`) the condition is `rank H(a) ≤ t` for the `g × (t+1)` Hankel matrix of `a`, automatic when `g ≤ t`, which is the
+whole regime of the prize. The code of the prize is a question about torsion points of the rational normal curve, nothing else.
+
+**2. The pencil and the count** `[P]`. For the line `f₁ + γf₂` and a set `S` put `u_S = (λ_i(f₁))_i`, `w_S = (λ_i(f₂))_i ∈ F^g`. Then
+`γ` is bad with witness `S` iff `u_S + γw_S = 0` and `(u_S, w_S) ≠ (0,0)`; so `w_S ≠ 0`, `γ = −u_S/w_S` is determined by `S`, and
+
+    ε_mca(C, δ)·|F| = max_{f₁,f₂} #{bad γ} ≤ max_{f₁,f₂} #{S : rank[u_S; w_S] = 1} =: B(n, k, g).
+
+(`S` pierces the pencil.) Projectively: in `P^{m−1}` the sets `E` give the `C(n,t)` secant `(t−1)`-planes `Π_E` spanned by the torsion
+points `ν(E)` of the rational normal curve `ν(x) = (1 : x : … : x^{m−1})`; the pencil is the line `⟨[a₁],[a₂]⟩`; a bad `γ` is a point of
+the line on some `Π_E` not containing the line, and a list of size `L` at `γ` is a point on `L` of the planes. Both grand challenges are
+incidence counts of one line, or one point, against the torsion secant planes. The random count of a pierced `S` is `p^{−(g−1)}` (rank one
+of a `g × 2` matrix), so the random part of `B` is `C(n,t)p^{1−g}`, below `1` exactly when `g − 1 > nH(δ)/log₂p`: the Elias radius is the
+rung at which a single random pencil stops being pierced by chance. Everything above it is structure, and structure is torsion.
+
+**3. The ℓ-fold descent, parametric in the period** `[P]`. Let `ℓ | n` and let `E` be a union of cosets of `μ_ℓ` (so `ℓ | t`), `Ē = E^ℓ ⊂ μ_{n/ℓ}`,
+`|Ē| = t/ℓ`. Then `Λ_E^{rev}(Z) = L̄(Z^ℓ)` with `L̄ = Λ_Ē^{rev}`, a polynomial in `Z^ℓ`: the locator of a periodic set is a polynomial in the
+period. Split the reversed syndrome by residue, `ā(Z) = Σ_{c<ℓ} Z^c ā_c(Z^ℓ)`; then
+
+    [Z^{t+i}](L̄(Z^ℓ) ā(Z)) = [Y^{t/ℓ + (i−c)/ℓ}] ( L̄(Y) ā_c(Y) ),   c ≡ i (mod ℓ),
+
+so the `g` window coefficients at level `n` are the `ℓ` windows `[t/ℓ, t/ℓ + g_c)` of the sub-syndromes `ā_c` at level `n/ℓ`, with
+`g_c = ⌈(g − c)/ℓ⌉`, `Σ_c g_c = g`. The sub-syndrome `ā_c` is the component of the word on the frequency class `≡ n − 1 − c (mod ℓ)`, i.e.
+the `c`-th folded word `f^{(c)}` on `μ_{n/ℓ}`. Therefore
+
+    a μ_ℓ-periodic S pierces (f₁, f₂) at level n  ⟺  Ē pierces, with ONE common γ, the ℓ sub-pencils (f₁^{(c)}, f₂^{(c)}) at level n/ℓ,
+    error count t/ℓ, rungs g_c.
+
+This is exact for every `ℓ` (even, odd, prime power) and iterates down the tower of `n`. **Twist.** For a general `E` write `E = P ⊔ U` with
+`P` the largest `μ_ℓ`-periodic subset and `U` the `ℓ`-free remainder (`|U| = u`, no coset of `μ_ℓ` inside `U`, `t ≡ u mod ℓ`); then
+`Λ_E^{rev} = Λ_P^{rev}Λ_U^{rev}` and `E` pierces `(ā₁, ā₂)` iff `P̄` pierces, with one common `γ`, the `ℓ` folded sub-pencils of the **twisted**
+syndromes `b_i := Λ_U^{rev}ā_i mod Z^m`, each on the window `[(t−u)/ℓ + u/ℓ, …)` of length `g_c`: relative to the natural window of the
+folded locator (degree `(t−u)/ℓ`) every sub-window is shifted up by `u/ℓ`, so the twist replaces the lowest `u` of the `g` natural conditions
+by `u` higher ones and leaves `g` conditions in total, `g − 1` after the common `γ`. Nothing is lost or gained in the number of conditions
+by descending; what changes is the object that carries them, which now depends on `U`.
+
+**4. The attack half from the descent** `[P]`. Take `f₁, f₂` both supported on a single frequency class mod `ℓ` (the free-row pencils of §123,
+KKH's words, the two-term line of §115). Then all sub-pencils but one are `(0, 0)`, pierced by everything, the common-`γ` constraint is void,
+and the pierced family at level `n` contains every `μ_ℓ`-periodic lift of a pierced set of the one live sub-pencil at level `n/ℓ` and rung
+`⌈g/ℓ⌉`. Iterating to the level `N` where the rung is `2` leaves a **single** equation, `u_1w_2 = u_2w_1` on `F^2`, in the elementary symmetric
+functions of `Ē ⊂ μ_N`: an exact polynomial identity over `Z[ζ_N]` on the Boolean cube, whose solution set is not random but the `3^{N/2}/N`
+family of §115 (its proof is in §§115–116 and is not repeated). This is why the census at the answer point is set by the tower: the periodic
+families are the fixed loci of the shifts `x ↦ ζ_ℓ x`, the only symmetries of the problem (the code is cyclic; `x ↦ x^u` changes the degree),
+and a pencil supported on one frequency class is an eigenvector of the shift, `f_i(ζ_ℓx) = c_if_i(x)`, so its pierced family is shift-invariant
+and is a union of orbits: the fixed points are the periodic sets, the free orbits come in blocks of `ℓ` with `γ` multiplied by `(c₂/c₁)^j`
+along the orbit, distinct `γ`'s when the two words sit in different classes and one `γ` carrying a list of size `ℓ` when they sit in the same
+class. The MCA count and the list count are the two Burnside terms of one orbit count.
+
+**5. The safety half reduced to one lemma** `[P ⇐ (Twist)]`. Write every `t`-set as `E = P ⊔ U` as in 3 with `ℓ = 2` (`P` = the antipodal pairs,
+`U` = the pair-free part, `U ∩ −U = ∅`). Then, exactly,
+
+    B(n,k,g) ≤ Σ_{u ≡ t (2)} Σ_{|U| = u, pair-free} #{ P̄ ⊂ μ_{n/2} ∖ Ū, |P̄| = (t−u)/2 : P̄ pierces both twisted sub-pencils of U with a common γ }.
+
+The `u = 0` term is the periodic family, handled by the same inequality one level down (the common-`γ` double pencil at level `n/2`); the
+`u = 1` term is a point and a periodic set, which is the shape of the `C(128, 62)` family at the odd rung `8193` of §123; everything with
+`u ≥ 2` is the twist proper. **(Twist) `[C]`** (the lane's (S1-rec) in the key-equation basis). *For every pencil at level `n` and rung `g ≥ 2`
+the terms `u ≥ 2` are at most `C(n,t)p^{1−g}` plus a quantity bounded by the `u ∈ {0,1}` terms of the same pencil one level down: a pair-free
+part of size two or more costs more conditions on `P̄` than it frees.* If (Twist) holds at every level of the tower, `B(n,k,g)` is the
+periodic-plus-one-point census plus the random term, the attack half of §116 (exact over `Z[ζ]`) gives the lower bound, and the answer
+point is the rung at which that census crosses `2^{−128}|F|`: at rate `½` and `|F|` in `[2^{252.2}, 2^{256})` this is the rung `8193` of §123
+(periodic census `2^{195}` at `8192`, `2^{124.2}` at `8193`; the random term `C(n,t)p^{1−g} ≤ 2^{−128}|F|` already for `log₂|F| ≥ 128(1 + 128/n)`).
+For smaller `|F|` the same chain gives the answer point as the crossing of the same census, lower on the tower. So (Twist), in this
+quantitative form with the single-point twists kept, is the whole of the safety half, at every rate and every `|F|`; I cannot certify its
+constant, and the margin at `8193` is `3.8` bits, so no polynomial loss per level is affordable.
+
+**6. What (Twist) is, and why it is not proved here** `[D]`. Over `C` the exactly pierced `t`-sets of a pencil are the torsion points of the
+gap variety `{u ∥ w} ⊂ G_m^t` (the rank-one determinantal variety of a `g × 2` matrix of linear forms in `e_1(E), …, e_t(E)`, codimension
+`g − 1`, degree `g`); Laurent's theorem says they lie on finitely many torsion cosets of subtori, and the periodic families are exactly the
+cosets of the subtori `{x_i = ζ x_j}` cut out by the shifts. The characteristic-zero half of (Twist) is therefore a statement with a proof
+strategy (Manin–Mumford for `G_m^t` with the determinantal variety explicit) but no effective form: the number and the dimensions of the
+torsion cosets of a determinantal variety of codimension `g − 1` in `G_m^t`, `t ≈ n/2`, are not known to be bounded by the periodic count.
+At `p` the second half, "accidents have density `p^{1−g}`", is the equidistribution of the subgroup `⟨ζ_n⟩` inside `g − 1` conditions, which
+for `n > √p` is beyond Weil and for generic `p` is the open item (3) of §261 (Bourgain gives `p^{−ε}`, not `p^{1−g}`), and at the named primes
+it is false in the stated form (the radix block of §260). The descent of 3 is the signature move of this lane in the key-equation basis
+(`Λ_E(Z)Λ_E(−Z) = (−1)^tΛ_{E²}(Z²)` is the Graeffe identity `E_T(X)E_T(−X) = E_{T²}(X²)` of §254), and it shows what the move does and does
+not do: it carries the `g` conditions down the tower without loss, but it sees the pair-free part only through the twist, and the twist is
+where every approach of this lane has stopped. The three regimes are one statement: the fold by `ℓ` is the quotient by the shift of
+order `ℓ`; the smooth domain is the fold of `F_p^×` by its odd part `m` (the prize's code is the `m`-fold of the full-group RS code of length
+`p − 1`, and its pierced sets are the `μ_m`-periodic pierced sets of the lifted pencil, so "even, odd and the prime" are the `2`-part, the odd
+part and the whole of `p − 1` in one descent); and over an extension field the Frobenius joins the shifts as a symmetry whose fixed sets
+are those with `Λ_E ∈ F_p[Z]`, with the same descent. The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
