@@ -11651,5 +11651,28 @@ content three has no zero on 3000 points of the kernel and no identically-1 coor
 `notes/PLACES_AND_TRANSFORMS_20261014.md` §22; the folding and square-wave picture in §23. The prize is not proved.
 
 
+## 254. Square roots of zero: every section of the rigid fold has one norm `E(X)E(−X) = (1 − X^{2h})/(1 − X⁴)`, the odd records are square roots of a dead fold, the middle record's energy is one turn times the alternating energy of the live layers, the half-turn digit of every record is the pair count `c_n = #{m < m′ < h/2 : m + m′ = n}`, the forces are Dirichlet kernels `ζ^v(1 − i^v)/(1 − ζ^{2v})`, and at conductor 128 an exact linear certificate excludes content three on the whole family `[P]` / `[T]` harness `o026sp`
+
+`[P]` signs square away, so `E_{T_s}(X)E_{T_s}(−X) = Σ_{r<h/2} X^{4r}` for every section (the fold of `V` is `μ_h ∖ {±1}`); modulo 2 this is
+`E² ≡ (1 + X² + ⋯ + X^{h−2})²`, hence `e_m(T_s) ≡ [m even] mod π^{h/2}` (sharp), and with `e_{n−i} = ±ē_i` (particle–hole) the Newton identity
+at degree `h − 2` is `|e_j|² = 2Σ_{i<j}(−1)^i|e_i|²` at the middle layer. `[P]` the ladder: `e_j^{(2^a)}(V) = [X^j](1 − X^{2^a})^{h/2^a}/(1+X)²`
+for `2^a ≤ h/2`, middle value `±2^a C(h/2^a − 2, h/2^{a+1} − 1)` of 2-adic valuation `k − 1` (Kummer: an all-ones block), exactly `0` at
+conductor `h`; `[T]` at `2h` the base's depth is `24, 64, 154, 314` for `h = 16..128`, i.e. `min((k−1)h/2, 5h/2 − 6)`: the alternating
+energy is `h/4` plus half-turn corrections whose valuation is exactly `4h − 12` at every `h` (deficit 12 universal; the constant `h/4` masks it
+below `h = 64`). `[P]` the jet recursion: `E = N₀ + π^{h/2}G` with `G(X)G(−X) + π^{h/2}wN₀G_even = −wΛ`, `Λ = (N₀² − N)/2`, so
+`e_n(T_s) ≡ [n even] + [c_n odd]π^{h/2} mod π^{3h/4}` for every section and layer (`[T]` 1260/1260 at 64); the removal norm `N/(1 − ζ^{2v}X²)`
+is a Frobenius square mod 2, so `F_v ≡ ζ^v Σ_{r<h/4} ζ^{2vr} = ζ^v(1 − i^v)/(1 − ζ^{2v}) mod π^{h/2}`: valuation exactly `h/2 − 2` on odd `v`,
+exactly `h − 4` on `v ≡ 2 mod 4`, beyond a turn on the 16-gon, `F_{h−v} = −conj F_v` exactly, which is o026so's 18 force classes; the double
+removal is the double Dirichlet kernel. `[P]` CERTIFICATE at conductor 128, layer 31: on the content-two kernel (force rank 10, dimension 52)
+the sum of the third-digit coordinates `m ∈ {2,6,10,12,14,16,18,20,22,26,30}` (ζ-basis) is identically `1`, verified by exact expansion in
+the 52 kernel coordinates (constant 1, no linear, no bilinear part); in the π-basis a certificate with support `{2,4,12,20,24,32}`, all even
+positions (the Frobenius image), is exact as well; the quadrics span 29 dimensions on the kernel, so certificates form a 35-dimensional
+family. Hence no section of the rigid fold reaches three turns at this conductor and layer: (K1++) holds on this family at 128. `[T]` random
+pair-complete folds with random lifts (5815 dead-layer records at `h = 16, 32`) and random pair-free sets never exceed content 1. `[P]`
+Graeffe's recurrence `q_j = e_j² − 2e_{j−1}e_{j+1} + ⋯` is the tower identity; `[D]` lists are fibres of squaring and modulo 2 a fibre is a
+coset of the half-turn ideal; the three thresholds are the three means of `(1, R)`: unique `(1+R)/2`, Johnson `√R`, capacity `R`. Full text
+in `notes/PLACES_AND_TRANSFORMS_20261014.md` §24. Open: every other layer and conductor, every other pair-free fold, the field side.
+The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*

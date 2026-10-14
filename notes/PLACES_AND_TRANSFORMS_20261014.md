@@ -1098,3 +1098,51 @@ fully. The polygon's Nyquist frequency is `n` (the code is the low band, the att
 polygon, the fold tower has `log₂ n` rungs); the field's is `p` (Fermat aliasing `x^p = x`), never approached by degrees below `2^{40}`, so
 the field is static and contributes only the cutoff `v₂(p − 1)` on the rungs. The Gibbs overshoot is the archimedean analogy: a fixed
 fraction of the jump at every resolution, as the half turn is a fixed fraction of a turn at every level. The prize is not proved.
+
+## 24. Square the roots: one norm for every section, the jet recursion, and the certificate
+
+**The move** `[P]`. `P(X)P(−X) = Q(X²)`. On the word it is the FRI fold, on the error locator it is Graeffe's root-squaring (the recurrence
+`q_j = e_j² − 2e_{j−1}e_{j+1} + 2e_{j−2}e_{j+2} − ⋯` is §252's tower identity, exact), on the index it is the binary shift that drops the sheet
+bit. In the plane it doubles angles and separates nothing on the unit circle; in the tree it squares every chord, one turn closer to 1 per
+step: the same derivative `2t` read at the two places of the number 2. Its fibre is a sheet choice per root, and modulo 2 the fibre of
+squaring is a coset of the half-turn ideal, since `(x + d)² ≡ x²` exactly when `v(d) ≥ h/2`: a list is a half-turn ball. The three
+decoding thresholds are the three means of `(1, R)`: unique decoding `(1+R)/2` (the butterfly, arithmetic mean), Johnson `√R` (the Coleman
+norm, geometric mean: a random-like agreement set of density `α` folds to density `α²`), capacity `R` (the AGM limit, the whole tower).
+
+**One norm** `[P]`. On the rigid fold `V = [0,h) ∖ {0, h/2}` every section has `E(X)E(−X) = (1 − X^{2h})/(1 − X⁴)`, because the fold of `V` is
+`μ_h ∖ {±1}`, pair-complete: the odd records are square roots of zero one fold up. Consequences, all exact: the half-turn lemma
+`e_m ≡ [m even] mod π^{h/2}`, sharp; the energy identity `|e_j|² = 2Σ_{i<j}(−1)^i|e_i|²` at the middle layer, a vanishing Witten index under
+particle–hole `e_{n−i} = ±ē_i`; and `E² = N·exp(2Y)`, `Y = Σ_{u odd} p_u X^u/u`, so the section enters only through the odd moments, with a
+turn in front. Even moments are shifts down the tower, `p_{2^s u}(T) = p_u(T^{2^s})`; on the rigid fold level 1 vanishes and every level
+`s ≥ 2` contributes `−1/2`, so the section-independent factor is `(1 − X⁴)^{−1/2}(1 − X^{2h})^{1/2}`, the random walk's return series.
+
+**The ladder** `[P]`/`[T]`. Folded to conductor `2^a ≤ h/2` the rigid fold has `e_j^{(2^a)}(V) = [X^j](1 − X^{2^a})^{h/2^a}/(1+X)²`, middle value
+`±2^a C(h/2^a − 2, h/2^{a+1} − 1)`, 2-adic valuation `k − 1` by Kummer (an all-ones block of digits), frozen at every conductor up to `h/2`;
+at conductor `h` the record is exactly `0`; at `2h` it is resurrected with depth `min((k−1)h/2, 5h/2 − 6)` (24, 64, 154, 314 at `h = 16..128`).
+The interference at conductor `h` is the pure count `h/4`, and at `2h` the alternating energy is `h/4` plus half-turn corrections of
+valuation exactly `4h − 12` at every `h`: the deficit 12 is universal and masked by the constant below `h = 64`. The corrections are a sum
+over pairs of odd frequencies of products of odd moments with Basel weights `1/(mm′)`, the two removed points contributing the leading
+phases `(1 + i^m)(1 + i^{m′}) ∈ {2, ±2i}`.
+
+**The jet recursion** `[P]`. Write `E = N₀ + π^{h/2}G`, `N₀ = 1 + X² + ⋯ + X^{h−2}`. Then `G(X)G(−X) + π^{h/2}wN₀G_even = −wΛ` exactly, with
+`2 = π^h w` and `Λ = (N₀² − N)/2 = Σ c_n X^{2n}`, `c_n = #{m < m′ < h/2 : m + m′ = n}`. Squaring is additive at this precision, so the digit of
+every record at the half turn is universal, `e_n(T_s) ≡ [n even] + [c_n odd]π^{h/2} mod π^{3h/4}`, and iterating places the universal
+digits at `h − h/2^r`, a geometric series of square roots that sums to exactly one turn, where the sections begin. The removal norm
+`N/(1 − ζ^{2v}X²)` is a Frobenius square mod 2, so the force is a Dirichlet kernel to a half turn, `F_v ≡ ζ^v(1 − i^v)/(1 − ζ^{2v})`, the
+end-of-window phase over the chord of `2v`: zero phase on the 16-gon, phase 2 on `v ≡ 2 mod 4` (valuation exactly `h − 4`), a half-turn
+phase on odd `v` (valuation exactly `h/2 − 2`), and `F_{h−v} = −conj F_v` exactly, so mirror pairs share a force. This is §22's table of 18
+force classes derived from one formula. The double removal is the double Dirichlet kernel and is as shallow as the forces.
+
+**The certificate** `[P]`. At conductor 128, layer 31, the third digit on the content-two kernel (rank 10, dimension 52) is a quadric whose
+constant term is the base's jet `e_j(V)/4 mod 2`, of order `h/2 − 6`. The sum of its ζ-basis coordinates over `{2,6,10,12,14,16,18,20,22,26,30}`
+is identically `1`: expanded exactly in the 52 kernel coordinates it has constant 1 and no linear or bilinear part. In the π-basis the
+support `{2,4,12,20,24,32}` works, all even positions, the Frobenius image. The 64 quadrics span 29 dimensions on the kernel, so the
+certificates form a 35-dimensional family and no support is canonical. Content three is therefore impossible on the whole family at this
+conductor and layer. The reading `[D]`: each squaring makes one digit additive, but the additive room halves with each Frobenius (positions
+`h/2`, then `h/4`) while the bilinear interference grows, so the third digit is overdetermined. Random pair-complete folds with random
+lifts and random pair-free sets never exceeded content 1 in 15,000 records at `h = 16, 32`.
+
+**What this does not prove.** The same bound at every layer, every conductor and every pair-free fold, which is (K1++); the field side,
+where the residue ring `F_p^h` is reduced and perfect, the fold's pullback (even functions) and squaring are different maps, and the
+only bridge is the integer `N(T)` through the product formula; and the general orphan count beyond two-frequency pencils. The prize is
+not proved.
