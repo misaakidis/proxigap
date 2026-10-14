@@ -951,5 +951,35 @@ section is a stabilizer state of the shift by its period (§: the Heisenberg ker
 `c(v) ∈ [0, 2^a)`, conductors 128, 256, 512) leaves the records' maximal valuation fixed in absolute units, 64 (rigid fold), 31 (ground
 state), 56 (two-point defect): **depth is intrinsic to the base conductor**, in agreement with the one-turn lemma. The harmonics `p_j(T) =
 Σ_t ζ^{jt}` have content at most one, with exactly one turn attained at the octagon frequency `j = h'/8` on the rigid fold, and the fold
-covariance `p_{2j}(T) = p_j(T²)` holds on every even harmonic tested: subharmonics are the harmonics of the fold, exactly. The prize is not
-proved.
+covariance `p_{2j}(T) = p_j(T²)` holds on every even harmonic tested: subharmonics are the harmonics of the fold, exactly. 
+
+---
+
+## 19. The parametric picture
+
+**Parameters.** The base prime `ℓ` (here `2`); the octave `k`, `h = 2^k`, conductor `2h`; the digit depth `r`, characteristic `ℓ^r`; the layer or
+frequency `j`; the section `s`; the place `v ∈ {∞, 2, p}`; for the field `v₂(p − 1)` and the angle of `p`.
+
+**Master law** `[D]`, with `[T]` on every census of §§244–250 and `[P]` for the structural turns:
+
+> `v = h·r + J_r`, `r` = the number of nested alignments of the configuration with sub-polygons, each full alignment one turn (one carry, one
+> digit, read by Granville's `r`-bit windows of the binomial moments of the subset sums), the last partial alignment at most the half turn,
+> the rotation by `i`, Pascal's central coefficient: `J_r ≤ h/2` at the last turn.
+
+Ground state `r = 0`; a defect that is an antipodal coset `r = 1`; a periodic section on that fold `r = 2`; never `r = 3`. This is `(K1⁺⁺)`, the
+lane's ceiling and NS1003's exact law in one line; the unproved part is the half: a partial alignment never pays a full turn.
+
+**Every constant is a parameter value.** `8 = ℓ³` (three digits); `5/2 = 2 + 1/2`; `h/2` the half turn; `−6` a base-section offset gone over all
+sections; `3/2 = 1 + 1/2` the anomaly; `1/4, 3/8, 1/2` the octagon's rotations as accident sizes; `−2` the alias weight and Dwork's `π`; `−1` the
+pair, `F²`; `i` the square and the carry; `√2, √2 − 1, 1 + √2` the singular moduli at `τ = i, √−2`; `π/8, π/16` the first non-Clifford phases;
+`256` the critical polygon `log₂|F|`; `32, 27, 24` the octaves a field sees; `192` with Goldilocks `= Φ₁₉₂(2)`.
+
+**Even/odd, fractions, negatives, complex.** Even harmonics descend, odd are newborn; even moduli are tails, odd are cycles and units; even
+characteristic carries digits, odd `p` is static; the parity section is the first resonant one. Fractions: dyadic angles are tails, odd
+denominators cycles, fractions of a turn are digit positions, the accident sizes are `1/4, 3/8, 1/2`. Negatives: sheet signs, the antipode,
+Dwork's constant, the alias weight, all the pair. Complex: `i` the carry, `√−2` the sine side and the Kummer ladder's first rung, chirality
+the sign of the imaginary part; the Tate curve with nome `−2` holds both ladders.
+
+**Prediction** `[C]`. For an `ℓ`-power domain the same law with the turn `v(ℓ)`, the carry the `ℓ`-gon's rotation `ζ_ℓ` (the central multinomial
+coefficient of row `ℓ^k`), the partial alignment worth `1/ℓ` or `1 − 1/ℓ` of a turn (indistinguishable at `ℓ = 2`), and no record vanishing in
+characteristic `ℓ³`. The prize is not proved.
