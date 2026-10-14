@@ -928,4 +928,28 @@ turns: one octave up doubles the previous maximum (the settling of §241, a zero
 carry of §244, the square); uncapped this reaches three turns by conductor `2^{12}`, and the cap `5h/2 − 6` is **two turns and a half**: the
 third turn cut off at the half. This is the lane's ceiling measured on the records as their exact law, and it is why the depth saturates at
 characteristic 8 at every conductor: structural two turns plus one bounded carry. The digit depth does not grow with the octave, which is
-what makes stopping at the critical octave legitimate. The prize is not proved.
+what makes stopping at the critical octave legitimate. 
+
+---
+
+## 18. The sheet cube at 128 and 256, the sections that reach content two, lifts over octaves, harmonics and subharmonics
+
+**Cubes** `[T]` (`o026sl`). Over 64 sections (four structured, sixty random) and every layer at conductor 128: rigid fold `[0,64)∖{0,32}`
+content `{0: 2944, 1: 956, 2: 4}` with max `v = 154 = 5h/2 − 6`; defect `{0,8}` `{0: 3712, 1: 192}`, max 114; defect `{0,8,16}` `{0: 3456, 1: 384}`,
+max 90; ground state `{0: 4032}`, max `63 = h − 1`. At conductor 256 (16 sections) the same pattern: rigid fold `{0: 1504, 1: 492, 2: 4}`, max
+`314 = 5h/2 − 6`; defect `{0,16}` max 214; ground state max 127. **(K1⁺⁺) holds throughout**, and content two appears only on the rigid fold,
+only at the middle layer, and only for the structured sections (base, parity, mod-4, half), all four with the same `(r, J)`.
+
+**Which sections reach content two** `[T]`. Rigid fold at 128, middle layer: **every** section that is a function of `v mod 8` (all 256) has
+`r = 2`, with `J ∈ {22, 26, 32}`; every sampled section that is a function of `v mod 16` (600) has `r = 2`; random sections have `r = 1` on
+1497 of 1500 (with `J = 30, 34, 38, …` in halving counts, the valuation law again) and `r = 2` on 3; single flips of the base reach `r = 2` on
+14 of 62. The maximal valuation over all sections is **`160 = 5h/2` exactly**, `J₂ = h/2`: two turns and a half on the nose, which sharpens
+NS1003's base-section law `5h/2 − 6` to the clean half turn. So content two is a resonance of the *section* with a sub-polygon: a periodic
+section is a stabilizer state of the shift by its period (§: the Heisenberg kernel), and that resonance is what the second turn needs.
+
+**Lifts over octaves, harmonics, subharmonics** `[T]`. Lifting a base configuration at `h₀ = 32` over `a = 1, 2, 3` octaves (sub-sheets
+`c(v) ∈ [0, 2^a)`, conductors 128, 256, 512) leaves the records' maximal valuation fixed in absolute units, 64 (rigid fold), 31 (ground
+state), 56 (two-point defect): **depth is intrinsic to the base conductor**, in agreement with the one-turn lemma. The harmonics `p_j(T) =
+Σ_t ζ^{jt}` have content at most one, with exactly one turn attained at the octagon frequency `j = h'/8` on the rigid fold, and the fold
+covariance `p_{2j}(T) = p_j(T²)` holds on every even harmonic tested: subharmonics are the harmonics of the fold, exactly. The prize is not
+proved.

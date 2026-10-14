@@ -11603,5 +11603,21 @@ carry is the square; the characteristic-zero content of the safety half is this 
 `notes/PLACES_AND_TRANSFORMS_20261014.md` §16. The prize is not proved.
 
 
+## 250. The sheet cube at 128 and 256 and the lifts over octaves: (K1⁺⁺) holds throughout, content two is the resonance of a periodic section with a sub-polygon on the rigid fold's middle layer, the exact ceiling over sections is two turns and a half, depth is intrinsic to the base conductor, and harmonics fold exactly `[T]` / `[D]` harness `o026sl`
+
+**Cubes** `[T]`. Conductor 128, 64 sections, every layer: rigid fold `{0: 2944, 1: 956, 2: 4}` (max `154`), defect `{0,8}` `{0: 3712, 1: 192}`,
+defect `{0,8,16}` `{0: 3456, 1: 384}`, ground state `{0: 4032}`; conductor 256, 16 sections: rigid `{0: 1504, 1: 492, 2: 4}` (max `314`),
+defect `{0,16}` `{0: 1888, 1: 112}`, ground `{0: 2032}`. Content two only on the rigid fold's four structured sections at the middle layer.
+
+**Sections** `[T]`. Rigid fold at 128, middle layer: all 256 sections periodic mod 8 have `r = 2` (`J ∈ {22, 26, 32}`), all 600 sampled
+periodic mod 16 have `r = 2`, random sections `r = 2` on 3 of 1500, single flips on 14 of 62; max `v = 160 = 5h/2` exactly (`J₂ = h/2`).
+`[D]` content two is the resonance of the section with a sub-polygon (a stabilizer state of the shift by its period); the exact ceiling
+over sections is two turns and a half, sharpening `5h/2 − 6`.
+
+**Lifts, harmonics** `[T]`. Base `h₀ = 32` lifted over 1, 2, 3 octaves: records' max valuation fixed at 64, 31, 56 in absolute units;
+harmonics content `≤ 1`, exactly one turn at `j = h'/8` on the rigid fold; `p_{2j}(T) = p_j(T²)` exact. Full text in
+`notes/PLACES_AND_TRANSFORMS_20261014.md` §18. The prize is not proved.
+
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
