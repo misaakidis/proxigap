@@ -881,5 +881,28 @@ frequencies in `Z[1/2]`, all octaves at once.
 **With the prime, and all primes** `[P]`. Adjoin `Q_p` and the plane is `(R × Q₂ × Q_p)/Z[1/2p]`; adjoin all primes and it is the adele class
 group `A/Q`, dual to `Q`. Tate's thesis is the Fourier analysis on it and the product formula (§8's balance) is its Poisson summation. The
 smooth domain is the pure 2-adic fibre of the solenoid; the prime is a static third coordinate; the resonances that matter are the
-periodic orbits the field can see (the divisors of `p − 1`) and the carries between adjacent octaves along the fibre. The prize is not
-proved.
+periodic orbits the field can see (the divisors of `p − 1`) and the carries between adjacent octaves along the fibre. 
+
+---
+
+## 16. The scope audit, and (K1⁺⁺) as the turn recursion
+
+**What the named-prime certificate covers** (from `STATE.md` and `notes/PRIZE_PROOF_NS1003_20260907.md`). The attack half is proved at
+`r_{BLS12-381}`: `ε_mca > 2^{−128}` for every `δ > δ*` by exact lattice enumeration (NS1003 §71). The safety half's named-prime residue is
+bounded on the **structured family only**, every line the attack uses (§72, scope-corrected in §76); a general line is open in
+characteristic zero and modulo `p` alike, and its characteristic-zero content is **(K1)** at conductor 256: every pair-free `U ⊂ μ₂₅₆` and
+every `j` has `e_j(U) ≠ 0`, with the quantitative forms **(K1⁺⁺)**, `8 ∤ e_j(T)` for every fold-injective `T`, and **(TOE⁺⁺)** for rectangular
+minors. So uniformity over all pencils is load-bearing, and the ring side is one of its sub-problems.
+
+**(K1⁺⁺) is a turn recursion** `[P]`/`[T]` (`o026sk`). With `ζ = ζ_{2h} = 1 + π`, `e_j(T) = Σ_{|I|=j} ζ^{ΣI}`, so its π-adic coefficients are the
+binomial moments `Σ_I C(ΣI, m)` of the subset sums, its reduction modulo `t^h + 1` is NS1003's antipodal imbalance vector
+`Δ_j(m) = #{I : ΣI ≡ m} − #{I : ΣI ≡ m + h}`, and its valuation is `v = h·r + J_r` with `2^r` the content of `Δ_j` and `J_r` the
+multiplicity of `t = 1` of the primitive part mod 2 (§3.5). Hence `(K1) ⟺ Δ_j ≠ 0` and **`(K1⁺⁺) ⟺ r ≤ 2`: the records never reach a third
+turn.** NS1003 §61(iii)'s defect census at conductor 128 is reproduced exactly with this machinery: 3843 records, turn histogram
+`{0: 3794, 1: 48, 2: 1}`, the one two-turn record at `(w, j) = (32, 31)` with `v = 154 = 5h/2 − 6`, and `v = h·r + J_r` on every record.
+
+**One statement, two instances** `[D]`. The lane's ceiling (§244: one and two turns exact for the certificate, every deviation at the third
+turn and bounded by half a turn) and `(K1⁺⁺)` (the records never reach the third turn) are the same statement, "the third turn is
+bounded", for the certificate and for the records. Both are three-digit statements about binomial moments of subset sums, Granville's
+three-bit windows, and the single carry across a turn is the square (§244). The whole characteristic-zero content of the safety half is
+this one statement at conductor 256, and the field-side residue beyond it is the Gauss-sum phase of §13. The prize is not proved.

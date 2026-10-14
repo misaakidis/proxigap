@@ -11587,5 +11587,21 @@ is retracted; the deviation lives in the carries of the reduction by `t^n + 1` (
 `notes/PLACES_AND_TRANSFORMS_20261014.md` §14. The prize is not proved.
 
 
+## 249. The scope audit and (K1⁺⁺) as the turn recursion: the named-prime certificate proves the attack half and the safety residue on the structured family only, the characteristic-zero content of the safety half is (K1) at conductor 256, and (K1⁺⁺) is "the records never reach a third turn", the same statement as the lane's ceiling `[P]` / `[T]` / `[D]` harness `o026sk`
+
+**Scope** (NS1003 §71, §72, §76). Attack half proved at `r_{BLS12-381}` by exact enumeration; safety residue bounded on the structured
+family; general lines open in characteristic zero and at `p`, content `(K1)`: `e_j(U) ≠ 0` for every pair-free `U ⊂ μ₂₅₆`; quantitative forms
+`(K1⁺⁺)` `8 ∤ e_j(T)` and `(TOE⁺⁺)` for minors. Uniformity over pencils is load-bearing.
+
+**Identification** `[P]`. `e_j(T) = Σ_I ζ^{ΣI}` with `ζ = 1 + π`: π-coefficients are the binomial moments of the subset sums; reduction mod
+`t^h + 1` is the antipodal imbalance `Δ_j`; `v(e_j) = h·r + J_r` (§244's recursion). `(K1) ⟺ Δ_j ≠ 0`, `(K1⁺⁺) ⟺ r ≤ 2`. `[T]` the conductor-128
+defect census of NS1003 §61(iii) reproduced: 3843 records, turns `{0: 3794, 1: 48, 2: 1}`, the single two-turn record `(32, 31)` with
+`v = 154 = 5h/2 − 6`, and the recursion exact on every record.
+
+**Reading** `[D]`. The lane's ceiling and `(K1⁺⁺)` are one statement, "the third turn is bounded", for the certificate and the records; the
+carry is the square; the characteristic-zero content of the safety half is this statement at conductor 256. Full text in
+`notes/PLACES_AND_TRANSFORMS_20261014.md` §16. The prize is not proved.
+
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
