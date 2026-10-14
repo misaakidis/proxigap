@@ -1,6 +1,6 @@
 # Current state and next action (handoff)
 
-## 2026-10-14 (2-adic certificate lane, after checkpoint 7): sections 254–255, harnesses o026sp–o026sq, places note §§24–26
+## 2026-10-14 (2-adic certificate lane, after checkpoint 7): sections 254–256, harnesses o026sp–o026sr, places note §§24–27
 
 - **Theorem by certificate (o026sp, §254):** on the rigid fold `V = [0,h) ∖ {0,h/2}` at conductor 128, every section has content ≤ 2 at the
   middle layer (exact linear certificate on the content-two kernel, rank 10, dimension 52) and ≤ 1 at every other layer (o026sq, §255: the
@@ -10,9 +10,11 @@
   forces = Dirichlet kernels `ζ^v(1 − i^v)/(1 − ζ^{2v})`, which derive the 18 force classes.
 - **Galois move (§255, places §25):** `e_j² = [Y^{h/2−2}](2Λ + 2N₀D_e + D_e²)`: the middle layer reduces to one congruence in the even
   deviations; content is `v₂` of a product of energies over the octave twists.
-- **OPEN at conductor 256 (§255):** middle-layer kernel dimension 108, quadric space 56, no zero sampled, NO certificate of degree ≤ 2.
-  Content three there is neither proved nor refuted. Next action: the structure of `D_e²` (Frobenius squares + Basel cross terms) uniform
-  in h; or a SAT/Gröbner search for a common zero at 256 (z3 not installed).
+- **RETRACTED (§256, o026sr):** the ceiling conjecture. At conductor 256, middle layer, 32 mod-8-periodic sections of the rigid fold have
+  `v(e_63) = 3h` exactly (content three, exact arithmetic). The true law: `v(e_j) ≤ (k−1)h/2` with equality on periodic sections at every
+  conductor (24, 64, 160, 384), because `e_j² = ±2Σ` with `Σ = h/4 + corrections` and the count `h/4` sits at `(k−2)h`. (K1) stands, the 128
+  certificate stands (there `5h/2 < 3h`). Open on this family: the tie `v(C) = (k−2)h`. Next action: the count for other pair-free folds
+  from the same identity; the field side cannot come from digit bounds (the count is a `p`-unit).
 - Do not repeat: the "degree-2 certificate" with the constant as an unknown (trivial, retracted); certificate supports are not canonical
   (35-dimensional family at 128).
 - Discussion ledger in places §26 (constants e/π/i at 2, decoder dictionary, two-frequency, three directions at 2, transfer to p).

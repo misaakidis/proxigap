@@ -1252,3 +1252,28 @@ squares and Basel-weighted cross terms), not from linear algebra on the quadrics
   the second digit sees the flip set only through one fold (`δ_u² ≡ δ_{2u}`), the third is the first to see the sheets.
 
 The prize is not proved.
+
+## 27. The count ceiling: content three exists at conductor 256, and the depth is half the depth of the count
+
+**The fact** `[T]` (harness o026sr, exact). At conductor 256, middle layer, 32 of the 256 mod-8-periodic sections of the rigid fold have
+`v(e_63) = 384 = 3h`: pair-free subsets of `μ_256` whose middle record is divisible by 8. Over the periodic sections the maximal depth
+is `24, 64, 160, 384` at `h = 16, 32, 64, 128`, which is `(k−1)h/2`; `5h/2` was its value at `k = 6` only. Random sections never exceed it.
+
+**The law** `[P]`. `e_j² = ±2Σ` and `Σ = h/4 + C`: the count of even layers below the middle, a power of 2 sitting at `(k−2)h`, plus the
+half-turn corrections. When the corrections cancel below the count, the count alone sets the depth, `v(e_j) = (k−1)h/2`: a square root of
+zero is exactly as deep as the square root of the number of live layers. The periodic sections are those whose corrections cancel that
+far (`[T]` all maximal sections have `v(C) > (k−2)h`); the base's corrections stop at `4h − 12`, giving `min((k−1)h/2, 5h/2 − 6)`. The
+ceiling can fail only at a tie `v(C) = (k−2)h`, the one open case on this family. Quantization in the plainest sense: the depth is the
+2-adic size of a count.
+
+**What it retracts** `[X]`. The half-turn ceiling per zero, "the third turn is bounded", (K1++) as `8 ∤ e_j(T)` for pair-free `T`, and §25's
+expectation that content three at 256 is excluded. What it keeps: (K1), since the count is nonzero; the certificate at 128, which is the
+shadow of `5h/2 < 3h` at `k = 6`; every identity of §§24–25. What it explains: why a parity certificate exists at 128 and no certificate of
+any degree at 256 (the ceiling there is exactly `3h`), and why the content-three sections are the periodic ones (their odd spectrum is
+the Gibbs leakage of the half window, two turns minus 8 deep, so their corrections are the deepest).
+
+**Where this leaves the chain** `[D]`. The ring-side item was a fixed bound on digits; the true statement is a logarithmic bound set by one
+explicit integer. The question "how deep can a square root of zero be" now has the answer "half as deep as the count, unless a tie", at
+least on the rigid fold; for another pair-free fold the count is another integer (the number of layers whose folded record is a unit),
+to be read off the same identity. The field side is untouched: at `p` the count `h/4` is a unit and the whole mechanism is silent, so
+the safety half cannot come from digit bounds at all; it must come from counting at `p`. The prize is not proved.

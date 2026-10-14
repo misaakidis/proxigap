@@ -11699,5 +11699,23 @@ constant as an unknown, retracted `[X]`). Content three at conductor 256 is ther
 structure of `D_e²`, not linear algebra on the quadrics. Full text in `notes/PLACES_AND_TRANSFORMS_20261014.md` §25; the discussion ledger
 (constants, decoder dictionary, two-frequency, the three directions at 2, the transfer to `p`) in §26. The prize is not proved.
 
+## 256. The count ceiling: the depth of a square root of zero is half the depth of the count, `v(e_j) ≤ (k−1)h/2` with equality on the periodic sections, so at conductor 256 content THREE exists (32 pair-free sections of `μ_256` with `v = 3h` exactly) and the ceiling conjecture "the third turn is bounded" is retracted `[P]` / `[T]` / `[X]` harness `o026sr`
+
+`[T]` exact in `Z[ζ_{2h}]`: over all 256 mod-8-periodic sections of the rigid fold at the middle layer the maximal depth is `24, 64, 160, 384` at
+`h = 16, 32, 64, 128`, i.e. `(k−1)h/2` with `k = log₂h`, attained by `256, 256, 64, 32` sections; at `h = 128` this is `3h`: 32 sections have
+`e_63(T_s) ≡ 0 mod 8`, three full turns, position digit zero (e.g. the pattern `00001010` on `v mod 8`). 60 random sections per conductor
+never exceed `(k−1)h/2`. `[P]` the mechanism is the energy identity read once more: `e_j² = ±2Σ`, `Σ = h/4 + C` with `h/4` the number of even
+layers below the middle, a power of 2 of valuation `(k−2)h`, and `C` the half-turn corrections; whenever `v(C) > (k−2)h` the count alone sets
+the depth, `v(e_j) = (h + (k−2)h)/2 = (k−1)h/2`, and `[T]` every maximal section has `v(C) > (k−2)h`; the base has `v(C) = 4h − 12`, hence
+`min((k−1)h/2, 5h/2 − 6)` as in §254. So the content of a square root of zero grows like `(log₂h − 1)/2` turns and is set by one explicit
+integer, the count; the ceiling `(k−1)h/2` can fail only at a tie `v(C) = (k−2)h` between the corrections and the count. `[X]` retracted:
+"max `v = 5h/2` at every conductor" (§250's value is `(k−1)h/2` at `k = 6`); "content never reaches three turns", "the third turn is bounded",
+the half-turn ceiling per zero (§233, §235) and (K1++) in the form `8 ∤ e_j(T)` for pair-free `T` (§249, places §§16–19, §24–§25); the
+expectation in §255 that content three at 256 is excluded. (K1) stands (the depth is finite because the count is nonzero), and the §254
+certificate at 128 stands: there the ceiling `5h/2 < 3h` forbids content three, which is why a parity certificate exists at `k = 6` and
+cannot at `k = 7`, where the ceiling is exactly `3h` and no certificate of any degree can exist. Open: the tie; every other pair-free fold
+(the count there is a different integer); the field side, where the count is a `p`-unit and the mechanism is silent. Full text in
+`notes/PLACES_AND_TRANSFORMS_20261014.md` §27. The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
