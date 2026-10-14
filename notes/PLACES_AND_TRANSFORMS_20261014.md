@@ -700,4 +700,58 @@ its corner at position precision `2^{−k}` and value precision `p^{−1}`, coup
 **To build** `[D]`: a π-adic decoder, Berlekamp–Welch over `Z₂[ζ]` modulo `π^{2^e}` for increasing `e`, whose list at each precision is the set
 of configurations consistent with piercing at that level, the residue-disk mass of §232 as a function of `e`; for a cyclotomic pencil the
 full-precision list is the structural one, its first Teichmüller digit at `p` is the prize's count, and the MCA quantity is the number of
-`γ` whose list survives to the prize's precision: the decoding form of the budget identity of §7. The prize is not proved.
+`γ` whose list survives to the prize's precision: the decoding form of the budget identity of §7. 
+
+---
+
+## 11. Aliasing, and the π-adic decoder built
+
+### 11.1 The aliasing picture
+
+**Domain and kernel.** Sampling on `N` points identifies frequencies `j` and `j + N`: the aliasing domain is the frequency line folded onto
+`Z/N`, the kernel the multiples of `N`, the fundamental domain the Nyquist zone, the formula Poisson's (the sampled spectrum at `j` is the
+sum over the alias class), the interpolation kernel the aliased sinc, Dirichlet's, the Lagrange basis of §1.1. A code of rate `ρ` is a band
+inside the zone, alias-free by construction.
+
+**On the interval aliasing is folding.** On Chebyshev points `T_{2n±m} ≡ T_m`: the frequency line is reflected at `0` and `n`, a dihedral
+quotient, and `T_m ∘ T_2 = T_{2m}`: the fold `c ↦ c² − 2` is Chebyshev's `T₂`, decimation on the interval is composition with it, and the fold
+calculus is the aliasing calculus of Chebyshev sampling, one reflection per level. The frequency basis in `t` wraps (`t^n = −1`), the real
+basis in `c` folds, which is where the ties and the anomaly come from.
+
+**The weight at the three sampling points** `[P]`. With `Q(c) = Σ_r c^r Q_r(c^{2^k})` the `Q_r` are the alias sums (polyphase components) and
+the alias weight is the value of `c^{2^k}` at the sampling point: `1` on the polygon (Poisson), `−1` at a primitive `2n`-th root, `−2u` at the
+ramified point (§228–§229: `d = min_r (r + 2^k v₂(Q_r(−2)))`), and `−2 ≡ C(2^k, 2^{k−1}) mod 8` is Pascal's central coefficient, as the square
+carry `t^{n/2}` of §244 is the central coefficient of row `n`. Alias weights and carries are the same Pascal entries: every wrap counts once
+at infinity and costs a turn at `2`.
+
+**Geometry: circle, strip, spiral** `[D]`. At infinity aliasing wraps the frequency line onto a circle; on the interval it folds it into a
+strip; at `2` it wraps it onto a spiral staircase, each wrap one turn lower by a factor `2`. A turn is one wrap, the Lucas order is the first
+wrap with an odd coefficient, an accident is two wraps interfering through the staircase's single carry. The aliasing plane (frequency
+against level) is the binary tree again: alias classes are branches, the fold is the parent map, and since the DFT exchanges position and
+frequency, aliasing in frequency is folding in position (decimation in time against decimation in frequency; FRI's fold against the comb).
+
+**Properties.** Aliasing is a ring homomorphism commuting with the Galois dilations, the alias sum a trace over the fibre; the polygon's
+spectrum is a comb (§239), and by Poisson duality comb in frequency ↔ sub-polygon in position: KKH's pencil, a comb at multiples of `m`, has
+as pierced sets exactly the fibre unions, so **the attack is the Fourier dual of aliasing** and the proximates `V_T(x^m)` are pull-backs
+from the coarse polygon. Even moments descend, odd moments are killed by pairs (§8). At finite 2-adic precision the character table itself
+aliases, `ζ^{ij} mod π^{2^e}` depending on `ij mod 2^e` (§10).
+
+### 11.2 The decoder, and what it sees `[T]` (`o026sh`)
+
+For a pencil `(x^a, x^b)` over `Z[ζ]` and a set `S` of `k + 1 + e` points, the **piercing precision** `M*(S)` is the largest `M` such that some
+`γ` makes every `k`-th divided difference of `x^a + γ x^b` over `S` vanish modulo `π^M`; the divided differences are `V(S')h_{j−k}(S')` over the
+`(k+1)`-subsets, and `M*` is read off the valuations of the `2×2` minors against the subset of minimal `v(B)`, with `M* = ∞` for exact
+piercing. Built in exact cyclotomic arithmetic with valuations by the Pascal transform.
+
+- **KKH on antipodal pairs** (`μ₃₂`, `m = 2`, `r = 3`, `k = 4`, words `x⁶, x⁴`): all 560 unions of three pairs are pierced exactly; 300 random
+  6-sets have precisions between 18 and 58 π-units (one to 3.6 turns, `v(2) = 16`), none exact.
+- **KKH on four-point fibres** (`m = 4`, `r = 2`, `k = 4`, words `x⁸, x⁴`, `e = 3`): all 28 fibre unions exact; random 8-sets between 24 and 40,
+  107 of 300 exactly at 24, one and a half turns, none exact.
+- **The lane's accidents are invisible to two-word pencils.** At level 64 with `k = 5`, the orbit, the two accidents (`d = 28, 26`) and the
+  loss set (`d = 24`) have one and the same precision for each of twelve monomial pencils and the same twelve with Chebyshev words
+  `y^a, y^b` at `y = x + 1/x`, and no pencil's precision equals `8d` plus a constant on the random sets. The lane's certificate is the
+  real-form alternant with chirality sheets `s_u` (framework §, "`[C^j | s_u x_u C^j | Q | R]`"), and the half-turn accident lives in the
+  sheets: a decoder for a plain pencil, monomial or Chebyshev, does not see it.
+
+So the π-adic decoder is the right object for the structural statement (fibre unions exact, everything else finite) and for the folded
+decoding of §10, and the accident is a feature of the chiral certificate specifically. The prize is not proved.

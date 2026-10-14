@@ -11529,5 +11529,25 @@ archimedean side alone does not prove it, and the remaining argument is §244's 
 `notes/PLACES_AND_TRANSFORMS_20261014.md` §7. The prize is not proved.
 
 
+## 246. The π-adic decoder and the aliasing picture: fibre unions of the KKH pencil are pierced exactly, random sets only to a finite precision of one to four turns, and the lane's half-turn accidents are invisible to every two-word pencil, monomial or Chebyshev; the alias weight at the ramified point is Pascal's central coefficient and the 2-adic frequency line is a spiral staircase, one wrap per turn `[T]` / `[D]` harness `o026sh`
+
+**Decoder.** For `(x^a, x^b)` over `Z[ζ]` and `|S| = k + 1 + e`, the piercing precision `M*(S)` is the largest `M` with some `γ` killing every
+`k`-th divided difference of `x^a + γx^b` over `S` modulo `π^M` (`π = ζ − 1`), computed from the valuations of the `2×2` minors of the pairs
+`(V(S')h_{a−k}(S'), V(S')h_{b−k}(S'))` over the `(k+1)`-subsets; `∞` is exact piercing.
+
+**Census** `[T]`. KKH on antipodal pairs in `μ₃₂` (`m = 2, r = 3, k = 4`, words `x⁶, x⁴`): 560/560 unions of three pairs exact, 300 random
+6-sets between 18 and 58 π-units (`v(2) = 16`), none exact. KKH on four-point fibres (`m = 4, r = 2, k = 4`, words `x⁸, x⁴`): 28/28 exact,
+random 8-sets between 24 and 40 with 107 at 24, none exact. At level 64 (`k = 5`) the orbit, the accidents `d = 28, 26` and the loss `d = 24`
+have identical precision for each of twelve monomial pencils and the same twelve with Chebyshev words `y^a, y^b`, `y = x + 1/x`, and no
+pencil's precision is `8d` plus a constant on six random sets: the lane's accident lives in the chirality sheets of its real-form alternant,
+not in a plain pencil.
+
+**Aliasing** `[D]`. The alias weight at the sampling point is the value of `c^{2^k}` there: `1` on the polygon, `−1` at a primitive `2n`-th
+root, `−2u` at the ramified point, with `−2 ≡ C(2^k, 2^{k−1}) mod 8`; on the interval aliasing is folding (`T_{2n±m} ≡ T_m`, `T_m∘T₂ = T_{2m}`), at
+`2` it is a spiral staircase with a factor `2` per wrap, a turn is one wrap, the Lucas order the first odd wrap, an accident two wraps
+interfering through the single carry (the square, §244). Comb in frequency is dual to sub-polygon in position, so the attack is the
+Fourier dual of aliasing. Full text in `notes/PLACES_AND_TRANSFORMS_20261014.md` §11. The prize is not proved.
+
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
