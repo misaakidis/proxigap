@@ -370,3 +370,13 @@ rows above are corrected; the old wording is left in the note and banners with t
 - **[C]** the ceiling **(T4-ζ)**: no zero of the Pell product within half a side of the torsion point beyond its radius; equivalently residue-disk mass `≤ 2^{k−1}`; needed only on the resonant family. This is the lane's whole open item; with it and the staircase the chain's excess bound `w̃ + excess ≤ 4N + E_min + c` follows with `c` one turn.
 - **[X]** two-sided half-turn law (§235); midpoint-shadow lemma, Puiseux-splitting mechanism, naive dyadic stack (CHECKPOINT 6). The Stickelberger family is a floor tool; it is not to be searched for the ceiling.
 - **The prize is not proved.**
+
+## 9. Ledger of the 2-adic certificate lane, continued (framework §§239–250, places note §§0–19; 2026-10-14; a later statement wins)
+
+- **Scope (§249).** The named-prime certificate (NS1003 §71) proves the attack half at `r_{BLS12-381}`; the safety residue is bounded on the structured family only (§72, §76); general lines are open in characteristic zero and at `p`, content `(K1)` at conductor 256, quantitatively `(K1⁺⁺)` `8 ∤ e_j(T)`. The ring side of (O2) is a sub-problem of this.
+- **[P]** orbit formula §241; general-pencil certificate §242; product formula at the torsion point and sampling = folding §243; Coleman norm of the certificate (`o026se`); turn recursion without ties and the square as the only carry §244; budget identity §245; `(K1⁺⁺) ⟺ r ≤ 2` §249.
+- **[T]** odd primes of the norm are the split primes §243; factor structure with one leaking core §245; odd-torsion zeros are collisions modulo `4m` §248; sheet-cube evenness and the valuation law §247; the decoder's invisibility of the accident §246; NS1003's census reproduced §249; content two only for periodic sections of the rigid fold, max `5h/2` exactly, depth intrinsic to the base conductor, harmonics fold exactly §250.
+- **[C]** the half: a partial alignment pays at most the half turn (`J_r ≤ h/2` at the last turn); equivalently `(K1⁺⁺)` for the records and (T4-ζ) for the certificate.
+- **[X]** clean accident orbits §245; two-charge sheet ties §247; the Witt-coordinate order §248; the per-orbit band as sharp §245.
+- **Open beyond the ring:** uniformity over all pencils (O2) and the first digit at the named prime (the Gauss-sum phase; Gross–Koblitz exact, not fast).
+- **The prize is not proved.**
