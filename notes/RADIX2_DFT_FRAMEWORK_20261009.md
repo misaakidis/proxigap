@@ -11406,5 +11406,78 @@ vanish at, which is NS1001's design theorem and not a fold question. The fold re
 not proved.
 
 
+## 243. The analytic continuation across the places: the norm of the certificate at the torsion point is one integer whose 2-part is the depth, whose odd part is carried only by the primes at which the polygon exists, and whose archimedean size is the sum of the logarithms of the certificate's values on the polygon; the ceiling is a divisibility floor on the split primes; octaves add a bit and primes add a dimension `[P]` / `[T]` / `[D]` harness `o026sd`
+
+**The continuation** `[D]`. Every "mod" of the campaign is one feature of the orbit structure of a single map, the doubling map `θ ↦ 2θ`
+on the circle, which in the fold's coordinate `c = 2cos θ` is `c ↦ c² − 2`. Even mods are its preperiodic tail: an angle with
+denominator `2^k` lands on the critical point `0` (the hole) or the fixed point `2` after `k` steps, and these are the levels of the chain.
+Odd mods are its cycles: `a/m` with `m` odd lies on a cycle of length `ord_m(2)`, the multiplicative order of `2` modulo `m`, so each odd
+modulus contributes exactly one new harmonic with that period, and `n = 2^k·m` is a tail of length `k` into a cycle of length `ord_m(2)`.
+Fractions are the torsion points, all of `Q/Z`, the direct limit over all moduli; irrational angles have positive height and satisfy no
+relation (Kronecker). Negatives are the reflection `θ ↦ −θ`, already quotiented by `c = 2cos θ`, which is why the first fold's kernel is
+the antipodal pair. The imaginary side is the sine side, `√−2` against `√2`, the chirality of §236, a quadratic twist of the same orbit.
+The prime `p` with `n | p − 1` is where the whole Galois orbit reduces at once, since `p` splits completely in `Q(ζ_n)`; mod `p` the
+iteration `c ↦ c² − 2` is the Lucas–Lehmer iteration, and the small generators of §240 are the points whose orbits still carry binary
+digits before the structure wraps. The archimedean limit `n → ∞` is the shift on the binary expansion of the angle.
+
+**Octaves add a bit, primes add a dimension** `[P]`. For `n = 2^k` the only vanishing sums of `n`-th roots of unity are sums of antipodal
+pairs, because `Φ_{2^k}(x) = x^{2^{k−1}} + 1` is the pair relation read one octave up; every octave refines the same relation by one binary
+digit of the angle. A new minimal relation appears only when a new prime divides `n` (the triangle at `3`, the pentagon at `5`), and powers
+of a prime add nothing, `Φ_{p^k}(x) = Φ_p(x^{p^{k−1}})`. So the ladder point, pair, union of pairs, list is the whole relation theory of a
+2-power polygon, the ring side of (O2) collapses to its pair-free part (§242) exactly for this reason, and a fibre of the KKH projection
+`x ↦ x^m` with `m = 2^k` is the `k`-fold iterate of the fold.
+
+**The product formula at the torsion point** `[P]` (claim 1). Let `N = Res(φ^k, Q) = Π_τ Q(τ)` over the `2^k` torsion points
+`τ = 2cos((2a + 1)π/2^{k+1})` of level `n = 8·2^k`, the norm of §241. Then
+
+> `v₂(N) log 2 + Σ_{p odd} v_p(N) log p = Σ_τ log|Q(τ)|_∞`,
+
+the left side divisibility, the right side the archimedean size of the certificate on the polygon, which by §238 is a sum of logarithms of
+chords from the polygon's vertices to the configuration and to the octagon. `v₂(N)` is the depth. An odd prime divides `N` exactly when
+the certificate vanishes at a torsion point modulo a prime above `p`, a collision at `p` in the sense of the prize. The identity is exact and
+checked in 300-digit arithmetic against the integer on every set below.
+
+**The archimedean side is small** `[T]` (claims 2, 5). On 106 readings at level 64 (40 random live chiral seven-sets, the 64 resonant
+readings of §237, the loss set, the orbit), certificates of degree 100 to 370 evaluated at eight points of modulus up to 2 have
+`log₂|N|` between 20 and 51; on four resonant readings `N = 2^d` exactly (`d = 20, 20, 26, 27`, the last two accidents) and the budget is spent entirely at 2. At 128 the orbit and its
+two lifts have 82 to 86 bits. The mass sits on few vertices: on the orbit at 64, 18.4 of 31.6 bits on the vertex nearest the fixed point
+`2` and under six bits on each of the other seven (the vertex carrying the maximum varies with the set, the one nearest `2` on 25 of 106).
+The certificate is a Chebyshev-like object, nearly vanishing on the polygon, and that is what makes the product formula a usable ceiling.
+A chat reading of this session that the archimedean side could be read off numerical zeros of `Q` is wrong: float roots of a degree-300
+integer polynomial gave 1700 bits against an exact 39; the geometry is in the values at the vertices, i.e. the chords of §238.
+
+**The odd divisors are the split primes** `[T]` (claim 3). Every odd prime dividing `N` enters with exponent a multiple of its residue
+degree in `Q(ζ_{n/2})^+`, the order of `p` in `(Z/(n/2))^× / ±1`, as it must. What is measured is that the exponent is almost always
+exactly one and the degree one: of 164 odd prime factors at level 64, 163 are `≡ ±1 mod 32` with the single exception `≡ 17 mod 32`
+of residue degree two, entering squared; at 128 all six odd primes of the three sets are `≡ ±1 mod 64` with exponent one. So the odd
+budget is spent only at the primes where the level's polygon exists modulo `p`, the prize's own primes, and a collision at such a prime is a
+root of the certificate at a vertex of the polygon in `F_p`. The product formula therefore reads
+
+> depth at 2 + Σ_{p : polygon exists mod p} (collisions at p)·log₂ p = Σ_τ log₂|Q(τ)|_∞,
+
+the structural depth at the ramified place and the counts at the split places as complementary parts of one budget set by chord geometry
+at infinity, with the inert primes absent.
+
+**The ceiling as a divisibility floor** `[T]` / `[D]` (claim 4). `d ≤ j + half turn` holds on all 106 readings; the resonant family's
+`d − j` takes the values `{−7, −4, −3, −2, 0, 2, 3, 4}`, the maximal accident saturating the half turn exactly, and no random set deviates.
+In the variables of the product formula the ceiling is `odd bits ≥ log₂|N|_∞ − j − n/2`: the split primes must carry at least everything
+the archimedean size has beyond the Lucas order and half a turn. This is a change of variables, not a proof; its content is that both sides
+are computable independently of the depth, the right by trigonometry (chord products over a Galois orbit, Gauss's `Π 2sin(πa/n) = n`
+and its cyclotomic-unit relatives) and the left by the gcd of the certificate with `Φ_n` at the split primes. For a 2-power polygon every
+chord is a unit times a power of 2, so the odd part cannot come from the chords of §238 themselves; it comes from the cross term of the
+two Pell coordinate vectors in `Ψ = ((q₂ + (N−1)q₁)m₁ − q₁(m₂ − (N−1)m₁))/2`.
+
+**What it says for the fundamental theorem** `[D]`. The fundamental theorem of the prize, that a line lands on the code without its pencil
+landing there only through a sub-polygon relation plus a bounded number of accidents, splits by place. At height zero it is Kronecker plus
+de Bruijn and Lam–Leung: the structural collisions are fibre unions, proved. On average over primes it is the product formula plus the prime
+number theorem in progressions: the squarefree part of the list polynomial `Λ(z) = Π_S (z − γ_S)` has a fixed nonzero integer discriminant,
+so only boundedly many primes `p ≡ 1 mod n` carry a collision, with total weight the archimedean log-energy of the list; this is the exact
+form of "the statistical part comes from prime divisibility", the statistics being over primes, not configurations, and it is the same
+theorem KKH use (via Thorner–Zaman) to find a prime where the structural count is large. At the named prime it is an instance, as a
+Lang–Trotter statement is an instance of Chebotarev: free inside the budget `s^{s/2} < p` (KKH Lemma 1) and a certificate beyond it, which
+is the field-side wall. At 2 it cannot be a density statement, there being one prime 2, so it is the structural ceiling above, a
+Lehmer-type exclusion for the Chebyshev map whose canonical height is the Weil height of `x` in `c = x + 1/x`. The prize is not proved.
+
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
