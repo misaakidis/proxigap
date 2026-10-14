@@ -11574,5 +11574,18 @@ coordinates with the Artin–Hasse exponential `exp(Σ x^{2^i}/2^i)` as the inte
 `notes/PLACES_AND_TRANSFORMS_20261014.md` §13. The prize is not proved.
 
 
+## 248. Resonance across odd mods: every odd-torsion zero of the certificate is the configuration aliased onto the `4m`-gon and dying there (a collision modulo `4m`), neutral at every place; the order of the second Witt coordinate is 264 on accident and loss alike and does not decide the third turn `[T]` / `[X]` harness `o026sj`
+
+**Odd zeros** `[T]`. On the orbit, the two accidents, the loss set, the third accident and four random live sets at level 64, `Ψ` vanishes at a
+primitive `4m`-th root of unity (odd `m < 40`) exactly when two exponents are coincident, conjugate or antipodal modulo `4m`: orbit `{3, 13}`,
+acc2 `{3, 5}`, acc3 `{3}`, random `{5}`, `{3, 5, 9, 11, 33}`, `{3, 5}`, the others none; no unexplained zero. These are §245's odd-torsion factors:
+resonance across odd mods is aliasing to a smaller polygon with a death, with no mass at 2, at infinity or at any odd prime.
+
+**Second Witt coordinate** `[T]`/`[X]`. `δ(Ψ) = (Ψ(t²) − Ψ(t)²)/2` has order 264 at `t = 1` modulo 2 on the orbit (`d = 20`), the accident `d = 28`
+and the loss `d = 24`; its two parts modulo 2 have equal order (8, 40, 24). The hypothesis that this order decides the third-turn deviation
+is retracted; the deviation lives in the carries of the reduction by `t^n + 1` (§244). Full text in
+`notes/PLACES_AND_TRANSFORMS_20261014.md` §14. The prize is not proved.
+
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*

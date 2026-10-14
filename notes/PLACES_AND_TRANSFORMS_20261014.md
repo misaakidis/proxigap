@@ -830,4 +830,28 @@ the statistical part is the equidistribution of Gauss-sum phases over primes and
 one carry per turn, lives in Witt coordinates linearised by the ghost map (§224) and exponentiated by the **Artin–Hasse exponential**
 `E(x) = exp(Σ_i x^{2^i}/2^i)`, integral at `2`, whose logarithm is the fold summed over all octaves with the turn weight `2^{−i}`: the universal
 formula as a classical function, with Dwork's `exp(π_D(x − x²))` its twin. At infinity the same Gamma is Euler's, with Chowla–Selberg and
-Kronecker's limit formula as the budget. One transform, three places. The prize is not proved.
+Kronecker's limit formula as the budget. One transform, three places. 
+
+---
+
+## 14. Resonance across mods
+
+**What it is.** An angle `a/(2^k m)` with `m` odd has a 2-part, the binary tail, and an `m`-part, the cycle of length `ord_m(2)` (§0.1). Resonance
+across mods is commensurability between these: the `m`-gon lives in `F_{2^k}` exactly when `m | 2^k − 1` (the Mersenne divisors are the odd
+moduli that resonate with `k` octaves); the `2^k`-gon and the `m`-gon live in `F_p` exactly when they divide `p − 1`, so the factorisation of
+`p − 1` is the field's spectrum of resonant moduli (BLS12-381 `r`: `2^{32}·3·11²·19·…`); and the Frobenius at `p` permutes the `m`-gon in
+cycles of length `ord_m(p)`, Chebotarev's quantity. The resonance of §237 (square, pair, point at consecutive octave phases) is resonance
+across the 2-power mods, three consecutive bits of one carry chain.
+
+**Odd mods in the certificate** `[T]` (`o026sj`). The certificate of a chiral seven-point configuration at level 64 vanishes exactly at the
+`m`-gon's cosine for odd `m` (the odd-torsion factors of §245) **exactly when the configuration read modulo `4m` has a collision**: two
+exponents coincident, conjugate (`a + b ≡ 0`) or antipodal (`a − b ≡ 2m`) modulo `4m`. On nine sets and all odd `m` below 40 every odd-torsion
+zero is explained by such a collision and none is unexplained (orbit: `m = 3, 13`; a random set: `3, 5, 9, 11, 33`). So resonance across odd
+mods is aliasing of the configuration onto a smaller polygon where it dies, neutral at every place: no 2-adic mass, no archimedean mass,
+no odd leak. Odd mods enter the prize only through the field (`p − 1`'s odd part) and through these neutral zeros.
+
+**The second Witt coordinate** `[T]`/`[X]`. `δ(Ψ) = (Ψ(t²) − Ψ(t)²)/2` has `(t + 1)`-adic order 264 modulo 2 (four turns plus 8) on the orbit, on
+the accident `d = 28` and on the loss `d = 24` alike, and its two parts modulo 2 (the second bits of the coefficients at even positions, and
+`e₂` of the odd support) always have the same order (8, 24, 40, …). The chat hypothesis that the order of one Witt coordinate decides the
+third-turn deviation is retracted `[X]`: the deviation is in the carries of the reduction by `t^n + 1` (§244), not in `δ(Ψ)`'s order; the
+Artin–Hasse coordinates of §13 would have to carry the reduction, not only the certificate. The prize is not proved.
