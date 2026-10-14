@@ -789,4 +789,45 @@ valuation slope (the Legendre dual variable, the tropical frequency). **Frequenc
 non-trivial second-order transform is the cepstrum, the Fourier transform of `log|Q(e^{iθ})|`: its coefficients are the power sums of the
 zeros inside and outside the unit circle (Newton's identities), its zeroth coefficient is the Mahler measure (§1.3), and its
 minimum-phase/maximum-phase split, zeros inside against outside the circle, is the archimedean twin of the Lucas order (the number of
-zeros inside the open 2-adic unit disk, §241); its 2-adic form is the Newton polygon. The prize is not proved.
+zeros inside the open 2-adic unit disk, §241); its 2-adic form is the Newton polygon. 
+
+---
+
+## 13. Four explorations: the sheet cube, the collision budget, the primes' angles, Dwork at 2; and the transform that would give the missing piece
+
+**The sheet cube** `[T]` (`o026si`). At level 64 lifting an exponent by 64 flips the point to its antipode, the other sheet of the real form.
+On the 128 sheet patterns of the orbit base the certificate is an **even function of the sheet signs**: its Walsh transform over the cube is
+supported in degrees 0, 2, 4, 6 (1, 21, 35, 7 coefficients), so the sheets enter only through products `s_u s_v`, a `Z/2`-cocycle on pairs.
+The minimal Walsh charge (68 π-units) is carried by eight pair-characters; every pattern's depth exceeds it by 96 to 160 π-units; pairs of
+minimal charges agree to exactly 32, 48 or 56 (half turn, three quarters, seven eighths), never less. The sheet basis is a basis of
+massive ties, like the DFT at 2, so monodromy does not isolate the accident as a two-term cancellation `[X]` for the chat idea "the
+accident is a two-charge tie on the sheets". What it does give: the depths over the cube are 164, 196, 212, 220, 228 π-units on 64, 32, 16,
+8, 8 patterns, i.e. an excess of 0, 4, 6, 7, 8 c-units over the base with weights 1/2, 1/4, 1/8, 1/16, 1/16: **the law of the 2-adic valuation
+of a uniformly random element**, the geometric-series thesis measured on the sheet cube.
+
+**The exact collision budget** `[T]`. For three-subset sums of the 16-gon the 2-adic valuation of the norm of a difference is distributed as
+`2^{1−m}` over pairs, 115 of 60,000 pairs collide exactly over `Z`, and the largest odd part of any norm is `4097 = 17 × 241`, both primes `≡ 1
+mod 16`: no prime above 241 sees a collision among those pairs, against KKH's budget `s^{s/2} = 2^{32}`. The exact chord budget is nineteen
+bits tighter at `s = 16`.
+
+**The primes' angles** `[T]`. The bits of `(p − 1)/2^{v₂(p−1)}` just above the trailing zeros are all ones for every FFT-friendly prime tested
+(BLS12-381 `r`, Goldilocks, BabyBear, KoalaBear, Mersenne31): each is `2^{v+a} − 2^v + 1`, 2-adically close to `1 − 2^v`, the antipode one level
+up. The element `2` generates 28 of the 32 octaves of BLS `r`, 6 of Goldilocks' (2 has order 192 there), 26 of 27 in BabyBear, 20 of 24 in
+KoalaBear, none in Mersenne31.
+
+**Dwork at 2 and the Tate curve with nome −2** `[M]`/`[P]`. The coefficients of `exp(−2(x − x²))` have valuations `0 1 2 4 2 3 4 6 3 4 5 7 …`, a
+carry pattern in the binary digits of the index above Dwork's bound `m/4`. The Tate curve `G_m/(−2)^Z` over `Q₂` has `2^k`-torsion field
+`Q₂(ζ_{2^k}, (−2)^{1/2^k})`: the cyclotomic ladder and a Kummer ladder whose first rung is `√−2`, the sine side; its nontrivial 2-torsion
+points are `−1` (the pair) and `±√−2` (the chirality).
+
+**The transform that would give the missing piece** `[D]`. The field-side instance is a count of zeros of polynomials on the polygon
+`μ_{2^k} ⊂ F_p`, hence Gauss's cyclotomy: moments of Gauss periods, polynomials in Jacobi sums of order `2^k`. Stickelberger gives their
+valuations (floors); **Gross–Koblitz gives their exact `p`-adic value** as products of Morita's `Γ_p` at the fractions `a/2^k` with Dwork's
+`π` as uniformiser: the `p`-adic Mellin transform of the additive character, Gamma as the Mellin transform of exp. It is exact, every
+Teichmüller digit (§239's second digit is its first nontrivial term), and not fast: the instance becomes the **phase of the `2^k`-th-order
+Gauss sum at the named prime**, Kummer's problem in the cubic case, known there only statistically (Heath-Brown–Patterson equidistribution):
+the statistical part is the equidistribution of Gauss-sum phases over primes and the instance is one phase. The ring-side missing piece,
+one carry per turn, lives in Witt coordinates linearised by the ghost map (§224) and exponentiated by the **Artin–Hasse exponential**
+`E(x) = exp(Σ_i x^{2^i}/2^i)`, integral at `2`, whose logarithm is the fold summed over all octaves with the turn weight `2^{−i}`: the universal
+formula as a classical function, with Dwork's `exp(π_D(x − x²))` its twin. At infinity the same Gamma is Euler's, with Chowla–Selberg and
+Kronecker's limit formula as the budget. One transform, three places. The prize is not proved.

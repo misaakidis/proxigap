@@ -11549,5 +11549,30 @@ interfering through the single carry (the square, §244). Comb in frequency is d
 Fourier dual of aliasing. Full text in `notes/PLACES_AND_TRANSFORMS_20261014.md` §11. The prize is not proved.
 
 
+## 247. The sheet cube, the exact collision budget, the primes' angles, Dwork at 2: the certificate is an even function of the sheet signs, the depths over the sheet cube follow the law of the 2-adic valuation of a random element, three-subset sums of the 16-gon collide at no prime above 241, every FFT-friendly prime is 2-adically close to 1 − 2^v, and the missing piece is a Gauss-sum phase `[T]` / `[M]` / `[X]` / `[D]` harness `o026si`
+
+**Sheet cube** `[T]`. Lifting an exponent by 64 flips the point to its antipode. Over the 128 sheet patterns of the orbit base the Walsh
+transform of `Ψ` is supported in even degrees (1, 21, 35, 7 coefficients in degrees 0, 2, 4, 6), minimal charge 68 π-units on eight
+pair-characters, constant term 284; all 128 patterns live with `v(Ψ) = 8d + 4`; depths 164, 196, 212, 220, 228 on 64, 32, 16, 8, 8 patterns,
+excess 0, 4, 6, 7, 8 c-units with weights 1/2, 1/4, 1/8, 1/16, 1/16: the valuation law of a random 2-adic element; pairs of minimal charges
+agree to 32, 48 or 56, never less than the half turn. The chat idea "accident = two-charge tie on the sheets" is retracted `[X]`: the sheet
+basis has massive ties (depth exceeds the minimal charge by 96 to 160).
+
+**Collision budget** `[T]`. Three-subset sums of `μ₁₆`, 60,000 pairs: 115 exact collisions over `Z`, valuations of the difference norms
+distributed as `2^{1−m}`, largest odd part `4097 = 17·241` (primes `≡ 1 mod 16`): no collision at any prime above 241; KKH's `s^{s/2} = 2^{32}`.
+
+**Primes' angles** `[T]`. `v₂(p − 1)` and the next eight bits: BLS `r` (32, all ones), Goldilocks (32, all ones), BabyBear (27, 00001111),
+KoalaBear (24, 01111111), Mersenne31 (1, all ones): all of the form `2^{v+a} − 2^v + 1`. The 2-part of `ord_p(2)`: `2^{28}` in BLS `r`, `2^6` in
+Goldilocks (order 192), `2^{26}` in BabyBear, `2^{20}` in KoalaBear, `1` in Mersenne31.
+
+**Dwork at 2** `[M]`. `v₂` of the coefficients of `exp(−2(x − x²))`: `0 1 2 4 2 3 4 6 3 4 5 7 5 6 7 9 5 6 7 9 7 8 9 11 8`. The Tate curve with
+nome `−2` has torsion field `Q₂(ζ_{2^k}, (−2)^{1/2^k})`, Kummer ladder starting at the sine side `[P]`.
+
+**Reading** `[D]`. The field-side instance is the phase of the `2^k`-th-order Gauss sum at the named prime, exact by Gross–Koblitz (Morita's
+`Γ_p` at `a/2^k`), statistical over primes (Heath-Brown–Patterson), an instance at one; the ring side's one carry per turn lives in Witt
+coordinates with the Artin–Hasse exponential `exp(Σ x^{2^i}/2^i)` as the integral exponential of the fold tower. Full text in
+`notes/PLACES_AND_TRANSFORMS_20261014.md` §13. The prize is not proved.
+
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
