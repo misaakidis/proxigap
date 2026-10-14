@@ -11619,5 +11619,17 @@ harmonics content `≤ 1`, exactly one turn at `j = h'/8` on the rigid fold; `p_
 `notes/PLACES_AND_TRANSFORMS_20261014.md` §18. The prize is not proved.
 
 
+## 251. The carry polynomial for every prime: the second ℓ-adic digit of the level polynomial has a universal support, the ℓ-gon rotations at `j/(ℓ−1)` with Witt coefficients `(−1)^j/(j+1)` and the ℓ²-gon rotations at `(ℓ−2)/(ℓ−1) + u/(ℓ(ℓ−1))`; the only cancelling carry is the ℓ²-gon with gain one position digit `h/ℓ`; the 3-adic rigid family produces no turn `[P]` / `[T]` / `[X]` harness `o026sm`
+
+`Φ_{ℓh}(1 + π) = π^{(ℓ−1)h} + ℓ S_ℓ(π)`, `h = ℓ^k`, turn `(ℓ − 1)h`. `[P]` support of `S_ℓ mod ℓ` independent of `k`: `t^{jh}` (`j ≤ ℓ − 2`) with
+coefficient `C(ℓ, j+1)/ℓ ≡ (−1)^j/(j+1)`, and `t^{(ℓ−2)h + uh/ℓ}` (`u = 1..ℓ−1`); checked exactly for `ℓ = 2, 3, 5`. A carry cancels a raw
+digit iff its coefficient is `−1`, gain `ℓ^{v_ℓ(s)}`; `(−1)^j/(j+1) ≡ −1` only at `ℓ = 2, j = 0`; the `ℓ²`-gon positions with coefficient `−1` give
+gain `h/ℓ = turn/(ℓ(ℓ−1))`: the half turn and the square at `2`, a sixth and the 9-gon at `3`, a twentieth and the 25-gon at `5`. `[X]` the
+prediction "`1/ℓ` of a turn, carry the `ℓ`-gon" (places note §19). `[T]` at `ℓ = 3`, `h = 9`, every section of the three defect families has
+content 0 (max valuation 6, 6, 2 of a turn of 18); random 3-adic sections at conductors 27 and 81 have content 0. `[P]` `S₂ ≡ Σ_m 2^{m−1}
+Σ_{u odd} t^{uh/2^m}`: the digits of the carry polynomial are the odd rotations of the `2^{m+1}`-gons, the accident sizes `1/4, 3/8, 1/2`.
+Full text in `notes/PLACES_AND_TRANSFORMS_20261014.md` §20. The prize is not proved.
+
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*

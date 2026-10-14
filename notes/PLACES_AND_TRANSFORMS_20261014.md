@@ -982,4 +982,35 @@ the sign of the imaginary part; the Tate curve with nome `−2` holds both ladde
 
 **Prediction** `[C]`. For an `ℓ`-power domain the same law with the turn `v(ℓ)`, the carry the `ℓ`-gon's rotation `ζ_ℓ` (the central multinomial
 coefficient of row `ℓ^k`), the partial alignment worth `1/ℓ` or `1 − 1/ℓ` of a turn (indistinguishable at `ℓ = 2`), and no record vanishing in
-characteristic `ℓ³`. The prize is not proved.
+characteristic `ℓ³`. 
+
+---
+
+## 20. The carry polynomial for every prime: the prediction of §19 tested symbolically
+
+**Statement** `[P]` (`o026sm`). With `h = ℓ^k`, `π = ζ_{ℓh} − 1`, a turn `v(ℓ) = (ℓ − 1)h`, the level polynomial is Eisenstein,
+`Φ_{ℓh}(1 + π) = π^{(ℓ−1)h} + ℓ·S_ℓ(π)`, and the **carry polynomial** `S_ℓ mod ℓ` has a support independent of `k`:
+
+- the `ℓ`-gon rotations `t^{jh}` at the fractions `j/(ℓ − 1)` of a turn, `j = 0, …, ℓ − 2`, with coefficients `C(ℓ, j + 1)/ℓ ≡ (−1)^j/(j + 1)`, the
+  Witt addition polynomial of §239 (hockey stick over Lucas);
+- the `ℓ²`-gon rotations `t^{(ℓ−2)h + uh/ℓ}` at the fractions `(ℓ − 2)/(ℓ − 1) + u/(ℓ(ℓ − 1))`, `u = 1, …, ℓ − 1`.
+
+`ℓ = 2`: `{0, 1/2}`. `ℓ = 3`: `{0, 1/2, 2/3, 5/6}`. `ℓ = 5`: `{0, 1/4, 1/2, 3/4, 4/5, 17/20, 9/10, 19/20}`. Checked exactly for `k` up to 5, 3, 2.
+
+**Cancellation** `[P]`. A carry term `c·t^s·raw` cancels the raw digit's leading term iff `c ≡ −1 mod ℓ`, and then the gain is `v((1 + π)^s − 1)
+= ℓ^{v_ℓ(s)}`. The coefficient `(−1)^j/(j + 1)` equals `−1` only at `ℓ = 2, j = 0` (the alias constant); at the `ℓ²`-gon positions the
+coefficient is `−1` for `u = 1` (`ℓ = 2`), `u = 1, 2` (`ℓ = 3`), `u = 1, 4` (`ℓ = 5`), with gain `h/ℓ`. **So, for every prime, the only cancelling
+carry is at the `ℓ²`-gon and it is worth one position digit, `h/ℓ = turn/(ℓ(ℓ − 1))`**: the half turn and the square at `ℓ = 2`, a sixth of a
+turn and the 9-gon at `ℓ = 3`, a twentieth and the 25-gon at `ℓ = 5`. The prediction "`1/ℓ` of a turn, carry the `ℓ`-gon" of §19 is corrected
+`[X]`: the carry is the `ℓ²`-gon and the fraction is `1/(ℓ(ℓ − 1))`. The prime `2` is the worst case, and the only prime at which the alias
+constant itself cancels, which is what produces the second turn of the rigid fold.
+
+**The 3-adic rigid family produces no turn** `[T]`. At `h = 9` (conductor 27) every one of the 729 sections of `[0, 9) ∖ {0, 3, 6}` has content
+0 at every layer with maximal valuation 6, a third of a turn; so do all 2187 sections of `[0, 9) ∖ {0, 3}` and of `[0, 9) ∖ {0, 1}` (max 6, 2);
+at `h = 27` sampled sections give content 0 with max 30 of 54. Random 3-adic sections and subsets at conductors 27 and 81 have content 0
+throughout. The depth-two phenomenon of the 2-adic rigid fold is the alias-constant cancellation, which has no odd-prime analogue.
+
+**Parametric reading** `[D]`. Three value digits and one position digit at every prime: `(K1⁺⁺)` is "no record vanishes in characteristic
+`ℓ³`" and the ceiling is "the last partial alignment is worth one position digit". The accident sizes of §233 and §244, `1/4, 3/8, 1/2` of a
+turn, are the digits of `S₂` itself: `S₂ ≡ Σ_{m≥1} 2^{m−1} Σ_{u odd} t^{uh/2^m}` (Kummer), digit `m` the odd rotations of the `2^{m+1}`-gon, so
+the carry polynomial is the whole ladder of sub-polygons, one per digit. The prize is not proved.
