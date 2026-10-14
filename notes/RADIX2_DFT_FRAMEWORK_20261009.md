@@ -11479,5 +11479,55 @@ is the field-side wall. At 2 it cannot be a density statement, there being one p
 Lehmer-type exclusion for the Chebyshev map whose canonical height is the Weil height of `x` in `c = x + 1/x`. The prize is not proved.
 
 
+## 244. The turn recursion in the frequency basis: the depth is the content of the reduced certificate plus the multiplicity of `t = 1` in its primitive part mod 2, with no ties, and the only carry across a turn is the square, the second Witt digit `t^{n/2}` of the level polynomial, so an accident is the raw digit meeting its own quarter-rotated copy and the half turn is Pascal's central coefficient `[P]` / `[T]` / `[C]` harness `o026sf`
+
+**Statement** `[P]`. At level `n = 8·2^k`, `t = ζ_{2n}`, the certificate `Ψ` lies in `Z[t]/(t^n + 1)`. Its reduction `R` has the `Z`-basis `t^i`,
+`i < n`, Pascal-equivalent to the basis `(t − 1)^m`, `m < n`, of distinct valuations in a totally ramified extension of degree `n`; by the
+ultrametric inequality the valuation of a combination is the minimum of `m + n v₂(coefficient)` with no ties, hence
+
+> `8d + 4 = n·r + J_r`, `2^r` the content of `R`, `J_r = ord_{t=1}(R/2^r mod 2)`,
+
+with the `(t − 1)`-coefficients the binomial transform of the aliased frequency coefficients (Hasse derivatives at `t = 1`: Pascal on the
+aliased spectrum, Lucas mod 2, Granville mod 4). Checked on 96 readings at level 64 (30 random, the 64 resonant readings of §237, the loss
+set, the orbit). The one-turn lemma of §226 is the case `J_raw < n`.
+
+**The carry is the square** `[P]`. `t^n + 1 = (t + 1)^n − 2S` with `S = Σ (C(n, i)/2) t^i ≡ t^{n/2} mod 2`, since `v₂ C(n, i) = k' − v₂(i)` is `1`
+only at the centre (Kummer, one carry in `n/2 + n/2`). Dividing out a turn adds `t^{n/2}·q` to the next digit, `q` the quotient, the raw
+digit's continuation: the carry is the raw digit rotated by `i`. Meeting its own copy, `raw·(1 + t^{n/2}) ≡ raw·(t − 1)^{n/2}`, raises the order
+by exactly `n/2`.
+
+**Census** `[T]`. One and two turns are exact on all 79 readings with `J_raw < 3n`; every reading at the third turn deviates (17 readings): raw
+order `4` is realised as `20, 28, 36 = 4 + n/4, 4 + 3n/8, 4 + n/2` (the rotations `ζ₈, ζ₈³, i`, §233's masses `1/4, 3/8, 1/2`) and raw orders
+`20, 28, 36, 60` are realised as `4` (the carry of order `4` dominating: the losses). The anomaly `3/2` turns of §228 is the same central
+coefficient read in the `c`-basis after the unit's Frobenius cancels its half-turn term.
+
+**The ceiling** `[C]`. `a ≤ 1/2` is the statement that the binary carries of the subtraction and the raw second digit never cancel the term
+`raw·(t − 1)^{J_0 + n/2}`: one Pascal carry per turn, and it is the square; a second quarter-rotation would be `i² = −1 = t^n`, the
+reduction itself. Not proved. Full text in `notes/PLACES_AND_TRANSFORMS_20261014.md` §3.5. The prize is not proved.
+
+
+## 245. The Euclidean budget: the chord mass of the certificate equals the depth plus the logarithms of the primes at which the configuration is pierced; the certificate factors into exact 2-power torsion (mass 15), odd-torsion units, and one core that carries the Lucas remainder, the accident and the whole odd leak; the per-orbit band is true but not sharp `[P]` / `[T]` / `[X]` harness `o026sg`
+
+**Budget** `[P]`. `Σ_a log₂|Q(τ_a)| = d + Σ_{p : S pierced at p} log₂ p`, the product formula for `Q(c_n)` with §243's identification of the
+odd primes. `[T]` the orbit: `31.57 = 20 + log₂ 3041`. A configuration is pierced at `p` only if `log₂ p ≤ chord mass − d`; none of the five
+sets at level 64 is pierced above `2^31`. The 2-adic accident and the piercing primes compete for one Euclidean budget.
+
+**Factor structure** `[T]`. On the orbit, three accidents and the loss set: `(c − 2)(c + 2)⁴(c² − 2)(c⁴ − 4c² + 2)²` (fixed point, square four times, octagon, 16-gon) with 2-adic mass `= degree
+= 15` and archimedean mass `15`; odd-torsion factors with mass `0` at every place; one irreducible core of degree `81, 149, 146, 219, 141`
+with 2-adic mass `5, 13, 11, 9, 12 = d − 15`, archimedean mass `16.6` to `30.3`, odd leak `7.6` to `21.3` bits. The accident orbit is the
+core and it leaks: the chat conjecture "accident orbits are clean" is retracted `[X]`; the per-orbit band `a ≤ (geometric mean of the
+orbit's chord products) − 1` holds but is not sharp (26 bits against 12).
+
+**Vertex formula** `[P]`. At a real vertex the cosine-side Pell coordinates are `b ± √2 a = Π(±√2 − η_a)`, the products of distances from
+the projections `η_a = 2cos(k_aθ)` to the lines `x = ±√2`, the projections of the primitive 8th roots; the sine side likewise with
+`y = ±√2`; `Ψ` is half the cross product of the two Pell vectors plus `(N − 1)` times the product of their first coordinates. Checked at
+every vertex of the five sets. On coset unions the products collapse to single chords at the coarse level (`Π_j(x − 2cos(α + 2πj/m)) =
+2T_m(x/2) − 2cos(mα)`): the chord mass is fold-covariant.
+
+**Consequence** `[D]`. The ceiling is `Σ_{pierced p} log₂ p ≥ chord mass − j − n/2`, a lower bound on the split primes' share; the
+archimedean side alone does not prove it, and the remaining argument is §244's one carry per turn. Full text in
+`notes/PLACES_AND_TRANSFORMS_20261014.md` §7. The prize is not proved.
+
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*

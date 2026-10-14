@@ -274,4 +274,402 @@ So RS decoding is: Fourier to see the error (syndromes), the `z`-transform to lo
 nonzero Pascal coefficient of the divided difference in the `π`-expansion, which is the radix law of §226 with the Lucas order of the lane as
 its mod-2 shadow `[D]`.
 
-The prize is not proved.
+---
+
+## 3. The certificate as a Coleman system
+
+### 3.1 The tower is Lubin–Tate for the prime 2
+
+The 2-power torsion of the formal multiplicative group is `{ζ − 1 : ζ ∈ μ_{2^∞}}`, the tower `Q₂(μ_{2^k})` is the Lubin–Tate extension of `Q₂`
+for the uniformiser `2` and the formal group `Ĝ_m`, its Galois group acts by `[u]`, `u ∈ Z₂^×`, the dilations, and the endomorphism `[2](T) =
+(1 + T)² − 1` is the fold. In the coordinate `c = x + 1/x`, which is `Ĝ_m` modulo `±1`, `[2]` is `c ↦ c² − 2` and the `2^k`-torsion is the
+level polygon. The identity of §0.2, `Π_τ (c − τ) = φ^k(c)`, is `[2^k](T) = (1 + T)^{2^k} − 1 = Π_{ζ^{2^k} = 1} ((1 + T) − ζ)` read in `c` `[P]`.
+The odd torsion `μ_m` lies in the unramified extensions, where the fold is Frobenius and permutes the `m`-gon in cycles of length
+`ord_m(2)`, the residue degree of `2` in `Q(ζ_m)`: this is the table of §0.1 with its reason, odd mods are unramified cycles and even mods are
+ramified tails, and the same power series below evaluated at odd torsion is a unit with no depth, only a Frobenius orbit.
+
+### 3.2 The fold of the certificate is Coleman's norm operator
+
+Coleman's theorem: every norm-compatible system along the tower is one power series evaluated at `ζ_{2^k} − 1`, and the norm operator `N`,
+`(N f)([2]T) = Π_{ζ² = 1} f(ζ(1 + T) − 1)`, sends the value at level `k + 1` to its relative norm at level `k`. In the `c`-coordinate, with
+`c_{2n}² − 2 = c_n` and conjugate `−c_{2n}` over `Q(c_n)`, the norm operator on a polynomial `Q` is
+
+> `(F Q)(c² − 2) = Q(c) Q(−c)`,  i.e.  `(F Q)(y) = Q_e(y + 2)² − (y + 2) Q_o(y + 2)²`  for `Q = Q_e(c²) + c Q_o(c²)`.
+
+Three identities follow `[P]`, checked by `o026se` on the orbit, its lift and three random live sets:
+
+1. **the depth folds**: `d_{2n}(Q) = d_n(F Q)`, because the relative norm of `Q(c_{2n})` is `(F Q)(c_n)` and in a totally ramified quadratic
+   step the valuations in the two uniformisers agree;
+2. **the Lucas order is invariant**: `F Q ≡ Q mod 2` as polynomials, since `Q(c)Q(−c) ≡ Q(c)² ≡ Q(c²) mod 2` over `F₂` and `c² ≡ y`; the norm
+   operator is Frobenius-compatible, as Coleman's is;
+3. **the tower is a sequence of constant terms**: `d_{8·2^k}(Q) = v₂((F^k Q)(0)) = v₂ Res(φ^k, Q)`, because level `8` is the hole itself,
+   `c₈ = 0`, and the `k`-th norm's constant term is the absolute norm of `Q(c_n)`.
+
+The system `(Q(c_n))_n` is Coleman's power series `f(T) = Q(2 + T²/(1 + T))`, since `c = (1 + T) + (1 + T)^{−1}` with `T = ζ_{n/2} − 1`. One
+power series carries the whole tower, its Amice measure is the configuration's transform, and the depth at level `k` is the valuation of
+the product of `f` over the `2^k`-torsion. This is the universal formula of the earlier sessions in its native form.
+
+**The radix law in one line** `[P]`. The octave-chord basis `β_w = Π φ^i(c)^{w_i}`, `w < 2^k`, has `v(β_w) = w` because `v(φ^i(c_n)) =
+v(c_{n/2^i}) = 2^i`; these are `2^k` distinct valuations `0, …, 2^k − 1` in a totally ramified extension of degree `2^k`, so the ultrametric
+inequality gives `v(Σ a_w β_w) = min_w (w + 2^k v₂(a_w))` with no ties, which is §226. The basis is the Lubin–Tate integral basis of the
+tower, the sub-level uniformisers multiplied together.
+
+### 3.3 The depth is the Newton polygon of the polyphase components at the alias point
+
+Write `Q(c) = Σ_{r < 2^k} c^r Q_r(c^{2^k})`: the `Q_r` are the **polyphase components** of `Q` for decimation by `2^k`, the filter-bank
+decomposition of signal processing, and `c_n^{2^k} ≈ −2` (the turn unit `u = c^{2^k}/(−2)` is `1` to three half-turns, §228). §229 computed
+`[T]`, exactly on every finite reading, that
+
+> `d_n(Q) = min_r ( r + 2^k v₂(Q_r(−2)) )`,
+
+the polyphase components evaluated at the alias value of `c^{2^k}`. To leading order `Q_r(−2)` is the `r`-th Lagrange resolvent of
+`Q(c_n)` over the cyclic Galois group `Z/2^k` of `Q₂(c_n)/Q₂`, the Galois-side DFT of §1.1 `[D]`. In this language:
+
+- the **Lucas order** `j` is the first position with an odd coefficient; its column `r = j mod 2^k` has `Q_r(−2) ≡ q_j·(−2)^{m_j} mod` higher
+  terms, `m_j = (j − r)/2^k` its turn count;
+- a **loss** (`d < j`) is an even, lower component winning: `r' + 2^k v₂(Q_{r'}(−2)) < j` for some `r'`, which needs `j ≥` one turn, the
+  one-turn lemma of §226;
+- an **accident** (`d > j`) is the Lucas component vanishing at the alias point beyond its forced order, `v₂(Q_r(−2)) > m_j`, with no other
+  component below; the two-coefficient tie of §228 is the cancellation between the `m_j`-th and `(m_j − 1)`-th coefficients of that one
+  column, forced whenever `q_{j − 2^k} ≡ 2 mod 4`, and §231's "Lucas tie partner always present" says this is the generic situation, so the
+  Lucas column generically cancels at least one turn and the depth is decided by the **neighbouring components**;
+- the **ceiling** `d ≤ j + 2^{k−1}` is therefore the statement: *whenever the Lucas column cancels, some component within half a turn above it
+  has valuation `≤ m_j` at the alias point.* It is a statement about two digits: `Q mod 4` decides whether the Lucas column cancels (the
+  second digit of `q_{j−2^k}`), `Q mod 2` decides where the next odd component sits (the first digit). The first digit has a closed form on
+  the Chebyshev line (§204). What the ceiling needs is the **second digit**, the Witt coordinate `δ(Q)` of the fold as Frobenius lift
+  (§M25), Pascal's row `2` over `2`: the second digit of a product is the carry of the first digits. The reading on record `[C]`: the Lucas
+  column cancels exactly when a carry from the square-and-pair sub-polygon of §237 lands on it, and a carry has its source within half a
+  turn, the resonance at `π/16` and `π/8` being one and two octave-digits above the square.
+
+### 3.5 Granville mod 4 on the chord digits: the turn recursion, and the carry is the square
+
+Take the frequency basis seriously. At level `n = 8·2^k` the point is `t = ζ_{2n}` and the certificate `Ψ` lives in `Z[t]/(t^n + 1)`, whose
+`Z`-basis `t^i`, `i < n`, is unimodularly equivalent (Pascal's matrix) to the basis `(t − 1)^m`, `m < n`, of **distinct valuations** `m` in a
+totally ramified extension of degree `n`. So the valuation of any combination is the minimum of `m + n·v₂(coefficient)` with no ties ever,
+and the depth is a two-step recursion `[P]`, checked on 96 readings at level 64 (`o026sf`):
+
+> `8d + 4 = n·r + J_r`,  `2^r` the content of the reduced certificate `R = Ψ mod (t^n + 1)`, `J_r` the multiplicity of `t = 1` in `R/2^r mod 2`.
+
+The coefficients of `R` in the `(t − 1)`-basis are the binomial transform `Σ_i a_i C(i, m)` of the aliased frequency coefficients `a_i =
+Σ_s (−1)^s ψ°_{i + sn}`, i.e. the Hasse derivatives of `R` at `t = 1`: Pascal on the aliased spectrum. Mod 2 this is Lucas (the Möbius
+transform of §XXV); mod 4 it is Granville's two-bit window.
+
+**The one-turn lemma and the two-turn lemma.** If the unreduced Lucas multiplicity `J_raw = 8j + 4` is below `n`, the reduced
+certificate is odd and `J_0 = J_raw`: depth = Lucas order (§226, reproved in one line). The census says more `[T]`: on all 79 readings with
+`J_raw < 3n` the depth is the Lucas order, and **every reading at the third turn deviates**, as an accident or a loss (17 readings, `r = 3`).
+
+**The carry across a turn is the square.** The reduction is division by `t^n + 1 = (t + 1)^n − 2S`, and the second Witt digit of the level
+polynomial is `[P]`
+
+> `S = Σ_{0<i<n} (C(n, i)/2)·t^i ≡ t^{n/2} (mod 2)`,
+
+because `v₂ C(n, i) = k' − v₂(i)` (Kummer: the carries in `i + (n − i)`) equals `1` only at the central coefficient. So dividing out one
+turn adds `S·q ≡ t^{n/2}·q` to the next digit, where `q ≡ (t + 1)^{J − n}·u` is the quotient, the raw digit's continuation: **the carry is the
+raw digit rotated by `t^{n/2} = i`, a quarter turn of the circle, the square.** When the rotated copy meets the raw digit,
+
+> `raw + raw·t^{n/2} = raw·(1 + t^{n/2}) ≡ raw·(t − 1)^{n/2} (mod 2)`,
+
+the order rises by exactly `n/2`: the half turn, and nothing in the reduction supplies more. The census shows exactly this `[T]`: at
+`r = 3`, a raw order `J_0 = 4` (the collapse order, `v(y₂)`) is realised as `20, 28, 36` (8 readings), i.e. `4 + n/4, 4 + 3n/8, 4 + n/2`, the rotations
+`ζ₈, ζ₈³, i` of the octagon, which are §233's masses `a ∈ {1/4, 3/8, 1/2}`; and a raw order `20, 28, 36, 60` is realised as `4` (9 readings), the carry
+of order `4` dominating (the losses). The partial accidents are the rotated copy spoiled by the octagon's terms `C(n, n/4)/2·t^{n/4}`,
+which enter one 2-adic digit later. The anomaly `3/2` turns of §228 is this same central coefficient read in the `c`-basis after the unit's
+Frobenius cancels its half-turn term.
+
+**What the ceiling is now.** The raw digit, its `i`-rotated copy from the central binomial, and the binary carries `K = q̂ ∧ t^n q̂` of the
+subtraction together with the raw second digit `Ψ'`. The order of `raw + raw·t^{n/2}` is `J_0 + n/2`; the ceiling `a ≤ 1/2` says `K + Ψ'`
+never cancels that term, i.e. no second half-turn shift exists in the carries. Since the only coefficient of Pascal's row `n` with a single
+carry is the central one, the only quarter-rotation available is `i`, and a second one would need `i²  = −1`, which is `t^n = −1`, the
+reduction itself. The proof should be: one Pascal carry per turn, and it is the square `[C]`. Why the third turn: the raw degree must exceed
+`2n` for `q̂ ∧ t^n q̂` to be nonzero and for the rotated copy to land on the Lucas digit; at seven points and level 64 that is three turns.
+
+### 3.4 What is proved, what is the target
+
+Proved here: the fold of the certificate is the Coleman norm, the Lucas order is a tower invariant, the depth is the constant term of the
+iterated norm, the radix law is the ultrametric inequality on the Lubin–Tate basis. Reformulated exactly: the depth is the Newton polygon
+of the polyphase components at the alias point, and the ceiling is a two-digit statement, first digit against second digit, in the Lucas
+column and its half-turn neighbourhood. Target: the second-digit closed form on the Chebyshev line, by Witt's addition polynomial applied
+to the Pell product `b + √2 a = Π(√2 − η_i)`, from which the carry into the Lucas column is read. Not done. 
+
+---
+
+## 4. Theta functions and the modular lambda function: the fold is Landen's transformation
+
+### 4.1 The duplication formulas are the fold, the norm and the odd part
+
+Jacobi's theta nulls `θ₂, θ₃, θ₄` at `2τ` are the arithmetic mean, the geometric mean and the half-difference of `θ₃², θ₄²` at `τ` `[P]`
+(classical):
+
+> `θ₃²(2τ) = (θ₃²(τ) + θ₄²(τ))/2`,  `θ₄²(2τ) = θ₃(τ) θ₄(τ)`,  `θ₂²(2τ) = (θ₃²(τ) − θ₄²(τ))/2`.
+
+This is Gauss's arithmetic–geometric mean, and it is Landen's transformation `τ ↦ 2τ` of the modulus, `λ(2τ) = ((1 − k')/(1 + k'))²` with
+`k' = √(1 − λ)`. The three outputs are exactly the three operations of §1.4 and §3.2: the FFT butterfly keeps the sum and the difference
+(FRI's even and odd parts), the Coleman norm keeps the product. **The fold is one Landen step; the FFT and the Coleman norm are the arithmetic
+and the geometric halves of the AGM** `[D]`. Jensen's inequality, AM `≥` GM, is entropy `≤` energy (§1.3), and the AGM's quadratic convergence
+is one octave per step. Summing the fold to infinity computes a period, `K(k) = (π/2)/M(1, k')`: the universal formula summed to infinity is a
+period, which is the geometric-series thesis in its classical form.
+
+The circle is the cusp. As `q → 0` the elliptic functions degenerate to trigonometric ones (`sn → sin`, `cn → cos`), the Landen step degenerates
+to the double-angle formula `cos 2θ = 2cos²θ − 1`, i.e. `c ↦ c² − 2`, the Tate curve `G_m/q^Z` degenerates to `G_m`, and its torsion
+`μ_n × ⟨q^{1/n}⟩`, two ladders, degenerates to the one ladder `μ_n`. The second ladder is the radial direction, the "imaginary mod" of §0.1
+with a parameter attached. Jacobi's identity `θ₃⁴ = θ₂⁴ + θ₄⁴`, i.e. `λ + (1 − λ) = 1`, is the Pythagorean relation of the two sides, and its
+degenerate form is the Pythagorean identity of the two Pell coordinates, cosine side against sine side (Refl-4 real form, §238).
+
+### 4.2 The lane's constants are singular moduli
+
+| lane constant | where it appears | modular identity |
+|---|---|---|
+| `cos(π/4) = 1/√2` | the octagon, level 16, the base of the chain | `k(i) = 1/√2`, `λ(i) = 1/2`, the lemniscatic point, the square lattice `Z[i]` |
+| `tan(π/8) = √2 − 1`, slope `cot(π/8) = 1 + √2` | the half-octagon chirality of §236 | `k(√−2) = √2 − 1`, the lattice `Z[√−2]`, discriminant `−8` |
+| `u = 3 + 2√2 = (1 + √2)²` | the turn unit at level 32, `c₃₂⁴ = 2u` (§228) | `1/k(2i) = (1 + √2)²`, one Landen step from the lemniscatic point |
+| `√2` and `√−2` | the cosine and sine sides of the Pell product (§238) | the two quadratic subfields of `Q(ζ₈)` besides `Q(i)`, the Klein-four level-2 structure |
+
+`[P]` for the identities, `[D]` for the dictionary. The three quadratic subfields `Q(i), Q(√2), Q(√−2)` of the octagon field are the three
+nontrivial 2-torsion points of the `λ`-structure, permuted by the anharmonic group of `λ ↦ 1 − λ, 1/λ, …`. By complex multiplication the
+singular moduli `λ(2^m i)` generate the ray class fields of `Q(i)` of 2-power conductor, which are the fields `Q(ζ_{2^k})`: **the Chebyshev
+tower `c_n` and the Landen tower `λ(2^m i)` are two coordinates on the same tower of fields**, and the fold `c ↦ c² − 2` is the level-2 modular
+polynomial `Φ₂(λ(τ), λ(2τ)) = 0` read at the cusp. Abel's division of the lemniscate (constructible iff `n` is a 2-power times distinct Fermat
+primes, the same law as Gauss's for the circle) is the elliptic form of the statement that the 2-power tower is the whole story.
+
+### 4.3 The half turn is the self-dual point
+
+At `τ = i` the modulus is self-dual, `k = k' = 1/√2`, `λ = 1/2`: the cosine and the sine side have equal weight, the Fricke involution
+`τ ↦ −1/τ` fixes the point, and `cos(3π/8) = sin(π/8)` (§236) is its shadow on the circle. In the Ising model this is the Kramers–Wannier
+self-dual point, where the high- and low-temperature expansions coincide, and Onsager's solution is written in exactly these elliptic
+moduli. Reading `[C]`: the excess `a` of an accident is a modulus with the duality `a ↔ 1 − a` (cosine side against sine side, even against odd
+flips), the depth reads the smaller of the two, and the ceiling `a ≤ 1/2` is the statement that an accident can be pushed to the self-dual
+point and no further, because beyond it duality reflects it back. The anomaly `v(u + 1) = 3/2` turns of §228 is `1 + 1/2`: one turn plus the
+distance to the self-dual point. Not proved.
+
+### 4.4 Theta at the prime: Gauss sums, Dwork, Gross–Koblitz, and the square-root barrier
+
+Theta at a cusp is a Gauss sum (`θ(a/N)` by the modular transformation, Landsberg–Schaar's reciprocity is `τ ↦ −1/τ`), so the additive
+character sums over the 2-power subgroup of §239 are theta nulls at cusps reduced mod `p`. The `p`-adic theta is Dwork's exponential
+`exp(π(x − x^p))`, `π^{p−1} = −p`, which lifts the additive character of `F_p` to a `p`-adic analytic function on the Teichmüller points: it is
+to `e^{−st}` at `p` what `(1 + T)^s` is at `2`, with Frobenius `x − x^p` built in. Gross–Koblitz writes a Gauss sum as a product of `p`-adic
+Gamma values with valuation the digit sum of the index: the `p`-adic Chowla–Selberg, and Stickelberger's floor (ledger: floors only).
+
+What the modular picture adds to the wall `[D]`: counting pierced sets at `p` for a cyclotomic pencil is counting `F_p`-points on a curve cut
+out of a modular curve by the configuration, and Hasse–Weil counts them with error `√p`. At `|F| = 2^256` that error is `2^128 = ε*|F|`: the
+prize's parameters sit exactly at the Weil bound, which is why the structural count must be exact and why no character-sum argument can
+decide the instance.
+
+### 4.5 The inspiration for the ceiling: theta functions have no accidental zeros
+
+A theta function vanishes only at the lattice translates of its half-period, simply, by the triple product `Π(1 − q^{2n})(1 + q^{2n−1}z)(1 +
+q^{2n−1}/z)`. The certificate's chords `2sin((θ − φ)/2)` are degenerate thetas, the Pell product `Π(√2 − η_i)` is a truncated triple product,
+and the zeros of `Q` off the interval, the ones that carry the archimedean budget and can produce accidents, are what the truncation
+creates. The elliptic lift of the exclusion radius, "no zero of a live certificate within half a side of a torsion point", is the theorem
+that a theta function's zeros are exactly the structural ones. The suggestion `[C]`: `q`-deform the configuration, each point of the polygon
+weighted on the second ladder `q^{j/n}` of the Tate curve, so that the certificate becomes a theta quotient whose zero set is controlled by
+the triple product, and recover the circle's statement as `q → 0`, with the second ladder's coordinate `j` the digit position of §240. The
+two ladders of the Tate curve's torsion are the angle and the radius; the Weil pairing couples them; the product formula across places is
+the degenerate form of that coupling. Not done.
+
+---
+
+## 5. The hidden property: image and fibre of the moment map
+
+On a fibre union `S = ψ^{−1}(T)` the attack pencil's bad `γ` is `−e₁(T)`, and for a `q`-monomial pencil the bad values are
+`(e₁, …, e_q)(T)`. So the MCA count is the **image** of the moment map `T ↦ (e₁, …, e_q)(T)` on `r`-subsets of the small polygon `G`, and
+the list size at `γ` is its **fibre**. KKH's useful families are large fibres, their distinct sums a large image, and since fibres partition,
+
+> `(number of bad γ) × (largest list) ≥ C(s, r)`.
+
+The two grand challenges are conjugate. The prize demands both below `ε*|F| = |F|^{1/2}`, the geometric-mean split of the configuration
+count: the same self-dual point as `λ = 1/2`, the Weil scale `√p`, the half turn `[D]`.
+
+Additively, `e₁(T)` is a subset sum of a multiplicative subgroup of `F_p`: the sum-product phenomenon. Safety at `δ` is the dissociativity
+of the 2-power subgroup at the corresponding `r`; over `Z` it is Lam–Leung, within KKH's budget it is the product formula, beyond it the
+instance. In AIR terms a bad `γ` is a batching randomness at which two aliased constraint quotients cancel on a coset union: pole-zero
+cancellation along a fibre, the only cancellation aligned with the domain because the vanishing minors of the DFT matrix of `Z/2^k` are
+coset unions. Over `C` the moment values are endpoints of `r`-step walks with unit steps at the polygon's angles, dense in a disk; an
+archimedean near-collision is, by the product formula, a collision at some prime. In the certificate's zeros the same duality is mass of
+zeros in a residue disk (list, §232) against the number of residue disks with a zero (MCA), and the fold conserves `γ` (§242): the bad set is
+a tower invariant plus the pair-free newborns.
+
+The regime: the critical polygon has `s ≈ log p` vertices, below every sum-product threshold `p^ε` and just past the resultant budget
+`s log s < 2 log p`. The prize lives in the gap between the two methods. The one sum-product tool without a threshold is Stepanov's
+polynomial method (Heath-Brown–Konyagin: additive energy of a subgroup `≪ s^{5/2}` for every `s`), which uses `x^s = 1` as a degree reducer,
+i.e. the fold's kernel, and Hasse derivatives, i.e. Pascal; Guruswami–Sudan is it with multiplicities and Guruswami–Rudra's folded codes
+are it with the fold handed to the decoder. Not tried here `[D]`.
+
+---
+
+## 6. Integrals and derivatives, and the geometry of sum-product on the polar fold plane
+
+**Derivatives.** The fold's derivative is `2c`: zero at the hole (the critical point), `4` at the fixed point `2` (multiplier `2²`), and in the
+angle it is uniform doubling, one octave; the entropy of the map is `log 2`, one bit per fold. At `2` the derivative is the finite difference
+`Δf(x) = f(x + 1) − f(x)`, and Mahler's theorem `f(x) = Σ_k Δ^k f(0)·C(x, k)` is Taylor's theorem with the binomial kernel: the Hasse
+derivatives of §2.2, the binomial transform of §3.5. On the circle the logarithmic derivative of a chord is `½cot(θ/2)`, and the slope
+`1 + √2 = cot(π/8)` of §236 is this derivative at the octagon's angle.
+
+**Integrals.** At infinity the invariant measure of the fold is the arcsine law `dc/(π√(4 − c²))`, the equilibrium measure of `[−2, 2]`
+and the limiting density of the torsion points, for which the Chebyshev polynomials are the orthogonal family: the integral is the trace
+over the tower. At `2` the integral is Volkenborn's, `∫f = lim 2^{−k} Σ_{a<2^k} f(a)`, the limit of averages over the `2^k`-polygon, whose
+moments are the Bernoulli numbers. The fundamental theorem of calculus on the polygon, `Σ_{a<2^k} Δf(a) = f(2^k) − f(0)`, is the telescoping
+of digit increments over a turn: turn conservation is the FTC. The integral of the log-chord over an arc is Clausen's function, so the Mahler
+measure of a sum of roots of unity is a sum of Clausen values, Bloch–Wigner dilogarithms, hyperbolic volumes (Smyth's `m(1 + x + y)`), and
+the discrete version, the sum over the polygon, is Gauss's `Σ log 2sin(πa/n) = log n`. **Euler–Maclaurin** relates the sum over the polygon
+(the certificate's norm) to the integral (the Mahler measure) with Bernoulli corrections (Volkenborn): it is the product formula in analytic
+form, the archimedean and 2-adic integrals as its two sides `[D]`.
+
+**Sum-product on the polar fold plane.** In log-polar coordinates `(log r, θ)` multiplication is translation and the fold `z ↦ z²` is a
+homothety by `2`; vector addition is the transcendental operation `log|z₁ + z₂| = ρ₁ + log|1 + e^{Δρ + iΔθ}|`, whose integral is Clausen.
+Sum-product is the clash of the two group laws on the plane. The regular polygon is at once the minimum of the logarithmic energy on the
+circle (Fekete) and the maximum-entropy step distribution, so its sumsets spread the most: expansion is the entropy of a random walk with
+Haar steps. The sumset `rG` is the set of endpoints of `r`-step walks; its size is the support of the `r`-fold convolution of the uniform
+measure on `G`; mod `p` the walk is tree-like (all endpoints distinct, dissociation) until `C(s, r) ≈ p` and then mixes: a cutoff. The
+answer point is `128` bits before the cutoff, where `log C(s, r) = log p − 128`, and the fundamental theorem is "tree-like until the cutoff".
+Over `C` the `C(s, r)` endpoints fill a disk of radius `r` and are distinguishable at resolution `ε*·r` iff `C(s, r) ≤ ε*^{−2} = |F|`: the
+same crossing, so the pair `(ε*, |F|) = (2^{−128}, 2^{256})` is self-dual under the product formula `[D]`.
+
+**Incidences.** Pencils are lines, configurations are points, a pencil passes through a configuration when the set is pierced; the MCA
+error is the richest line, and a proximity gap is a gap theorem for rich lines: a line is either poor (`≤ ε`) or full (in the code). Elekes'
+proof of sum-product counts points on lines of a grid, and the Elekes–Szabó theorem says a surface with many grid points is locally a
+group law, with the degeneracy decided by a differential criterion (Elekes–Rónyai: `f` is a function of `x + y` or `xy` iff a second
+logarithmic derivative vanishes). For us: a pencil with abundant pierced sets is the group law of the fold, the fibre structure of
+`x ↦ x^m` `[D]`. Over `F_p` these theorems exist only with polynomial savings for large sets (Bourgain–Katz–Tao, Stevens–de Zeeuw), so
+again the principle transfers and the quantitative form does not.
+
+---
+
+## 7. The Euclidean statement: the chord budget, the factor structure, and what the ceiling costs at infinity
+
+### 7.1 The budget identity
+
+The product formula for the single element `Q(c_n)` reads `[P]`
+
+> **chord mass** `= Σ_a log₂|Q(τ_a)|` `=` **depth** `+ Σ_{p : S pierced at p} log₂ p`,
+
+because the odd primes dividing the norm are, by §243, the primes at which the certificate vanishes at a vertex modulo a prime above `p`, which
+is the prize's own event "the configuration is pierced at `p`" for the cyclotomic pencil. `[T]` (`o026sg`): the orbit configuration has
+chord mass `31.57 = 20 + log₂ 3041`: it is pierced at exactly one odd prime. So the 2-adic accident and the piercing primes compete for one
+Euclidean budget: the deeper the accident at `2`, the fewer and smaller the primes at which the configuration is pierced, and a
+configuration is pierced at `p` only if `log₂ p ≤ chord mass − depth`. At level 64 no seven-point set tested is pierced above `2^31`; the
+chord mass is the Euclidean quantity that bounds the primes, and KKH's Lemma 1 is its coarse form.
+
+### 7.2 What the certificate is made of
+
+Factoring `Q` over `Z` on the orbit, three accidents and the loss set `[T]`:
+
+- the **2-power torsion factors** `(c − 2)(c + 2)⁴ (c² − 2)(c⁴ − 4c² + 2)²`, the fixed point, the square (the critical value `−2`, four times), the
+  octagon and the 16-gon, with 2-adic mass equal to their degree, `1 + 4 + 2 + 8 = 15` on every set, and archimedean mass `15`: exact structure, the same on all five sets;
+- the **odd-torsion factors** (the point `−1`, the 3-, 5-, 7-, 9-, 11-, 13-gons): 2-adic mass `0`, archimedean mass `0`, units at every place,
+  the cycles of §0.1 made visible: odd mods contribute nothing to the depth, nothing to the budget;
+- exactly **one core**, irreducible, of degree `81, 149, 146, 219, 141`, carrying 2-adic mass `5, 13, 11, 9, 12`, i.e. depth minus `15`,
+  archimedean mass `16.6` to `30.3` and the entire odd leak, `7.6` to `21.3` bits.
+
+So `depth = 15 + (core mass)`, the Lucas order predicts a core mass of `j − 15`, and the accident or loss is the core alone. The accident
+orbit is the core, and it is not clean: the chat conjecture of this session that an accident orbit leaks nothing is refuted `[X]`. The
+per-orbit band of the signature move is true but not sharp: the core's archimedean mass (26 bits on the `d − j = 4` reading) is far above
+`2^k·3/2 = 12`, the difference being its odd leak. The ceiling cannot be read on one orbit at infinity alone; it is a statement about how
+the core's budget splits between `2` and the split primes. Per zero, most of the core is neutral at every place (`|φ^k(ρ)| ≈ 1`, 2-adic
+unit): only a few charged zeros carry the Lucas remainder and the accident, and the average Green's function of the core is about `0.02`,
+the zeros hug the plate.
+
+### 7.3 The certificate at a vertex as Euclidean geometry
+
+At a real vertex `t = e^{iθ}` project the configuration onto the two axes: `η_a = 2cos(k_aθ)`, `s_a = 2sin(k_aθ)`. The primitive 8th roots
+project to `±√2` on both axes. The cosine-side Pell coordinates are the two products of signed distances to the lines `x = ±√2` `[P]`,
+
+> `b + √2 a = Π_a (√2 − η_a)`,  `b − √2 a = Π_a (−√2 − η_a)`,
+
+the sine side the same with `√−2` and the lines `y = ±√2`, and the certificate is the fixed bilinear expression
+`Ψ = ((q₂ + (N−1)q₁)m₁ − q₁(m₂ − (N−1)m₁))/2` in `(q₁, q₂) = (e₁a + b, e₃a + e₂b)` and the sine-side `(m₁, m₂)`, i.e. half the
+cross product of the two Pell vectors plus `(N − 1)` times the product of their first coordinates, checked at every vertex `[T]`. So
+`|Q(τ_a)|` is a Euclidean function of four distance products to the square of primitive 8th roots and of the first three symmetric
+functions of the projections, and the chord mass is the sum of its logarithms over the polygon. On a union of cosets the products
+collapse by `Π_j (x − 2cos(α + 2πj/m)) = 2T_m(x/2) − 2cos(mα)` to single chords at the coarse level: the chord mass is fold-covariant,
+which is §242's covariance at infinity.
+
+### 7.4 What this does to the ceiling
+
+The ceiling `a ≤ 1/2` is, by §7.1, `Σ_{pierced p} log₂ p ≥ chord mass − j − n/2`: a lower bound on how much of the Euclidean budget the
+split primes must absorb. It is not an archimedean inequality by itself, and the clean-orbit shortcut is closed. What remains is the
+ramified-place argument of §244, one Pascal carry per turn, with the Euclidean budget as the exact accounting of what that carry costs
+at the other places. 
+
+---
+
+## 8. Balance: per orbit, per octave, per harmonic, and what balance is in the smooth domain
+
+**Three decompositions, three symmetries** `[D]`. The torsion of the circle carries three commuting-up-to-intertwining actions: rotations
+`x ↦ ζx`, dilations `x ↦ x^u` (Galois), and the fold `x ↦ x²` (dilation by `2`, the Frobenius, not invertible). Working per harmonic
+diagonalises rotation (the DFT), per orbit diagonalises dilation (irreducible factors over `Z`), per octave follows the fold (the tower).
+Each decomposition has its own exact balance, and each balance is a theorem:
+
+- **per orbit**: the product formula for the orbit's norm, `Σ_v log|N|_v = 0`, which is unique factorisation of one integer; the budget
+  splits into the 2-adic mass, the split primes and the chord mass (§7);
+- **per octave**: Coleman's norm compatibility, the depth at `2n` is the depth at `n` of the normed certificate (§3.2), and the Frobenius
+  congruence `Ψ(t²) ≡ Ψ(t)² mod 2`, which gives the settling lemma; the turn recursion `8d + 4 = n·r + J_r` (§3.5);
+- **per harmonic**: Plancherel at infinity (the energy of the values on the polygon equals the energy of the Chebyshev coefficients),
+  and at `2` the ultrametric rule on the Lubin–Tate basis, where the "energy" is a minimum rather than a sum: no interference between
+  distinct valuations (§226, §3.2). The DFT matrix of a 2-group is maximally non-unitary at `2` (its determinant is a power of `2`), which
+  is why the archimedean balance is a sum and the 2-adic balance is a minimum.
+
+So the belief that they balance is not a belief: each is an identity. What is not an identity is how the budget splits, and that is the
+ceiling.
+
+**What balance is in the smooth domain** `[D]`. The polygon's own balance is the vanishing of its power sums: `Σ_{x∈μ_n} x^j = 0` for every `j`
+not divisible by `n`. The polygon is the most balanced configuration there is, a design of maximal strength, white in the frequency
+domain; its sub-polygons are balanced at every frequency not divisible by their order, and an antipodal pair is balanced at every odd
+frequency. For a configuration `S` the moments `p_j(S) = Σ_{s∈S} s^j` are the DFT of its indicator; the `h`- and `e`-transforms of §2.2 are
+functions of the moments by Newton's identities; so **a set is pierced when a nonlinear condition on its moments holds, and KKH's useful
+families are the sets balanced in their first `q` moments relative to one another**. The two challenges are the image and the fibre of
+the moment map (§5), i.e. how many distinct balances and how many sets share one. Over the integers every balanced configuration of a
+2-power polygon (every vanishing sum of distinct `2^k`-th roots of unity) is a union of antipodal pairs (de Bruijn); at the prime a
+balanced configuration is a silence of §239, structural or accidental.
+
+**Balance folds** `[P]`. `p_{2j}(S) = p_j(S^{(2)})`, the even moments of a set are the moments of its fold (with multiplicity), and the odd
+moments are killed by antipodal pairs. So across an octave the even harmonics descend exactly and the odd harmonics are the pair-free
+information: this is §242's covariance of piercing in the language of moments, and it is why the only newborn pierced sets at a level
+are pair-free.
+
+**Where the three accountings put the accident.** Per orbit it is in the core (§7.2). Per octave it is at the third turn (§3.5). Per
+harmonic it is the Lucas column and its half-turn neighbour, the square's quarter rotation (§3.3). A proof of the ceiling must say the
+same thing in all three: one carry per turn (octave), charge `i` (harmonic), paid for out of the core's budget (orbit). 
+
+---
+
+## 9. Exp and mod are inverse: the S-plane, the three decompositions of the unit group, and the tropical limit
+
+**The S-plane is the log coordinate, and the fold is linear there** `[P]`. `z = e^s`: the exponential is reduction modulo `2πi`, the
+logarithm is the lift, the S-plane is the universal cover of the punctured `z`-plane. Positions on the circle are the imaginary axis,
+scale (the Green's function `log|z|`) is the real axis, the unit circle is `Re s = 0`, the poles `0, ∞` are `Re s = ∓∞`. The fold `z ↦ z²` is
+`s ↦ 2s`, a homothety; the Galois dilations are `s ↦ us`; rotations are translations `s ↦ s + 2πi a/n`: the symmetry semigroup is the affine
+semigroup of the line, and the level-`n` polygon is the lattice `2πi(1/n)Z` on the imaginary axis. This is the Böttcher–Green coordinate
+of the dynamics: external rays `Im s = const` land on the plate at `2cos(2πθ)`, equipotentials `Re s = const` are the Bernstein ellipses,
+and the binary digits of the external angle are the kneading itinerary, which side of the hole each iterate falls on (Douady–Hubbard).
+The lane's "binary digits of the angle = octave digits" is kneading theory for the Chebyshev map.
+
+**At each place the unit group splits into a torsion part (mod) and an exponential part (exp)** `[P]`:
+
+| place | unit group | mod part | exp part | where the polygon sits |
+|---|---|---|---|---|
+| `∞` | `C^× = S¹ × R_{>0}` | the circle | the radial direction | in the mod part, as torsion of the circle |
+| `p` | `Z_p^× = μ_{p−1} × (1 + pZ_p)` | the Teichmüller polygon | the domain of `log_p` | entirely in the mod part |
+| `2` | `Z₂^× = {±1} × (1 + 4Z₂)` | the antipodal pair | `4Z₂` via the 2-adic log | in the exp part, `ζ = 1 + π`, except the pair |
+
+This is the precise sense in which exp and mod are inverse between the two primes: at `p` the polygon is pure torsion, Frobenius is
+static, and the count is a first-digit question inside the kernel of the logarithm, which no logarithm sees; at `2` the polygon is pure
+exponential, `(1 + π)^s` with Pascal's digits, Frobenius is the fold, and the calculus works. The pair is the one remnant of torsion at
+`2`, which is why it is the only relation there. The wall of §0.4 is the kernel of `log_p`: the prize's count is whether a Teichmüller
+digit vanishes, and the second digit on (§239) is where `log_p` begins to see.
+
+**Tropical limit** `[D]`. In log coordinates multiplication is addition and vector addition is `log(e^{s₁} + e^{s₂}) = s₁ + log(1 + e^{s₂−s₁})`,
+the log-sum-exp, whose large-scale limit is `max(s₁, s₂)`, the tropical semiring. The ultrametric rule "valuation of a sum is the
+minimum" is this limit holding exactly, so the 2-adic calculus is the tropicalisation of the archimedean one: the radix law is the
+tropical sum on the Lubin–Tate basis, the Newton polygons of §229–§230 are tropical polynomials, a tie is a point of the tropical
+hypersurface, and the tropical balancing condition at a vertex is the balance of §8 in its 2-adic form. The accidents live on the
+tropical hypersurface of the certificate, and the ceiling is a statement about how far the valuation can exceed the tropical value there,
+i.e. about the carries.
+
+**Mellin and Fourier are conjugate by exp** `[P]`. Dilations are diagonalised by Mellin (characters mod `n`, the Galois side, where norms
+and the product formula live), rotations by Fourier (frequencies, the DFT, where the code and the moments live); the exponential
+relates them, and the bridge is the theta–`L`-function correspondence (Poisson, Hecke). The design of §239 is the Fourier side of the
+identity whose Mellin side is §243's budget.
+
+**The S-plane of a pencil.** The bad `γ` are poles of the pencil's list polynomial; the pierced points on a ray are zeros of the
+certificate on the imaginary axis of its S-plane; the band `|Re s| ≤ log(1 + √2)/2^k` of §7 is a stability strip around the axis,
+dilated by `2` per octave. The prize is not proved.
