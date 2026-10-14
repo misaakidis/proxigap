@@ -854,4 +854,32 @@ no odd leak. Odd mods enter the prize only through the field (`p − 1`'s odd pa
 the accident `d = 28` and on the loss `d = 24` alike, and its two parts modulo 2 (the second bits of the coefficients at even positions, and
 `e₂` of the odd support) always have the same order (8, 24, 40, …). The chat hypothesis that the order of one Witt coordinate decides the
 third-turn deviation is retracted `[X]`: the deviation is in the carries of the reduction by `t^n + 1` (§244), not in `δ(Ψ)`'s order; the
-Artin–Hasse coordinates of §13 would have to carry the reduction, not only the certificate. The prize is not proved.
+Artin–Hasse coordinates of §13 would have to carry the reduction, not only the certificate. 
+
+---
+
+## 15. The transform that makes resonance commensurable across mods: CRT, the solenoid, the adeles
+
+**Finite: CRT and Good–Thomas** `[P]`. A polygon of order `2^k m` is the torus `Z/2^k × Z/m` with the circle as a closing diagonal; the DFT
+factors accordingly (prime-factor FFT); the fold is a shift on the 2-coordinate and a permutation on the `m`-coordinate (Fitting
+decomposition of multiplication by `2`). Structural relations are Möbius inversion over the divisor lattice, `Φ_n = Π(x^{n/d} − 1)^{μ(d)}`;
+for a 2-power the lattice is a chain and the inversion is the pair.
+
+**Which moduli resonate with which primes** `[P]`. `m` resonates with `k` octaves iff `m | 2^k − 1`, and with a prime `p` iff `p | Φ_m(2)`, i.e.
+the element `2` is a primitive `m`-th root of unity in `F_p` (Zsigmondy: every `m ≥ 7` has its own primitive resonant prime). The
+FFT-friendly primes that are cyclotomic values of `2` are those where the number `2` itself sits on a polygon: Mersenne `Φ_q(2)`, Fermat
+`Φ_{2^{k+1}}(2)`, and **Goldilocks `= Φ₁₉₂(2) = 2^{64} − 2^{32} + 1`**, where `2` has order 192 and `8 = 2³` generates the 64-gon (§240, §247).
+
+**Infinite: the solenoid** `[P]`. The inverse limit of circles under the fold is the dyadic solenoid `(R × Q₂)/Z[1/2]`: the natural extension
+in which the fold is invertible, a point being an angle with a coherent choice of all backward images, a 2-adic integer. Locally a circle
+times a Cantor set, path components dense lines, cross-section `Z₂`; geometrically the Smale–Williams attractor of the fold on a solid torus.
+**The plane is `R × Q₂`**, the polar fold plane with its two readings of the binary angle made into one space. Periodic orbits are the odd
+mods (period `ord_m(2)`), the dyadic angles are the fibres over the 2-power torsion, the tower is a fibre, a Coleman power series is a
+function on the fibre, the Amice transform (§2.1) is the Fourier transform on the fibre, and the solenoid's Fourier transform has
+frequencies in `Z[1/2]`, all octaves at once.
+
+**With the prime, and all primes** `[P]`. Adjoin `Q_p` and the plane is `(R × Q₂ × Q_p)/Z[1/2p]`; adjoin all primes and it is the adele class
+group `A/Q`, dual to `Q`. Tate's thesis is the Fourier analysis on it and the product formula (§8's balance) is its Poisson summation. The
+smooth domain is the pure 2-adic fibre of the solenoid; the prime is a static third coordinate; the resonances that matter are the
+periodic orbits the field can see (the divisors of `p − 1`) and the carries between adjacent octaves along the fibre. The prize is not
+proved.
