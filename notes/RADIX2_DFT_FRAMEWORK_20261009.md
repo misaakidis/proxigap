@@ -11783,5 +11783,23 @@ mixed-sheet. `[D]` the middle layer, deepest at 2, is where the lacunary term is
 torsion-type (parallelograms, cosets): the non-torsion orphans, the primitive prime divisors of the syndrome sequence, live off the middle
 layer. Full text in `notes/PLACES_AND_TRANSFORMS_20261014.md` §30. The prize is not proved.
 
+## 260. The field side at small primes: layer 2 is a Gauss sum, so the Weil scale `p^{−1/2}` is the partition function of the quadratic layer; in the pair-free regime the orphan counts sit at the random value at every layer; and the short vectors of the radix lattice of a cyclotomic prime are the cyclotomic polynomials in the radix `[P]` / `[T]` harness `o026sv`
+
+`[P]` by Newton, `e_2(T_s) = (e_1(T_s)² − p_2)/2` with `p_2 = Σ x_v²` a fold invariant, so the distribution of the second record over the sheet cube
+is the pushforward of the first's under a quadratic map, and the partition function at imaginary temperature `S_j(λ) = Σ_s ψ(λe_j(T_s))` is at
+layer 2 a Gauss sum: `[T]` `max_λ|S_2(λ)|/2^m = p^{−1/2}` within a factor 1.6 at `h = 16`, `p = 97, 193`, for the rigid fold and a random 14-set.
+The free layer is a product, `S_1(λ) = Π_v 2cos(2πλx_v/p)`, exponentially small in `|V|` once the polygon is not concentrated; the higher layers
+are smaller than layer 2 (`≤ 0.03`); the middle layer `≈ 0.026`. So the scale `ε* = p^{−1/2}` of the prize is the character sum of the quadratic
+layer, the first layer in which the sheet signs enter non-linearly. `[T]` in the pair-free regime (`|V| = 14 < h = 16`, `e = 18 ≥ h` errors) the
+orphan counts at layers 1, 2, 3, middle, `|V|−1` are at the random value `2^m/p` within 35% at both primes, with the layer-2 count twice the
+layer-1 count when `p_2` is a nonzero square and equal to it when `p_2 = 0` (rigid fold): no excess orphans at generic small primes, in
+contrast with the small-error regime of §259 where the middle-layer orphans are all exact. `[T]` the radix lattice of `p = 241 = Φ₂₄(2)`
+(`ord_p 2 = 24`): Boolean vectors `c ∈ {−1,0,1}^{24}` with `Σ c_i 2^i ≡ 0` number `24, 112, 840` at supports 2, 3, 4, of which `24, 64, 264` vanish
+exactly at `ζ₂₄`; the weight-2 ones are `2^{12} + 1 = Φ₈(2³)` with shifts and signs, the weight-3 ones are `Φ₂₄(2) = 2^8 − 2^4 + 1` (48) and
+`Φ₃(2^8) = 2^{16} + 2^8 + 1` (16): the short vectors are cyclotomic polynomials in the radix, and from weight 5 on the counts match the random
+expectation `C(24,w)2^w/p` to 1% (scratch, meet in the middle). `[D]` so at a cyclotomic prime the orphans split into a structured block,
+the cyclotomic relations of the radix, exceeding chance at small support, and a random remainder at density `1/p`; the named primes are of
+this kind with `x` sparse in place of `2`. Full text in `notes/PLACES_AND_TRANSFORMS_20261014.md` §31. The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*

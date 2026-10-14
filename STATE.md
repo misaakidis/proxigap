@@ -1,6 +1,6 @@
 # Current state and next action (handoff)
 
-## 2026-10-14 (2-adic certificate lane, after checkpoint 7): sections 254–259, harnesses o026sp–o026su, places note §§24–30
+## 2026-10-14 (2-adic certificate lane, after checkpoint 7): sections 254–260, harnesses o026sp–o026sv, places note §§24–31
 
 - **Theorem by certificate (o026sp, §254):** on the rigid fold `V = [0,h) ∖ {0,h/2}` at conductor 128, every section has content ≤ 2 at the
   middle layer (exact linear certificate on the content-two kernel, rank 10, dimension 52) and ≤ 1 at every other layer (o026sq, §255: the
@@ -28,6 +28,9 @@
   error sets vanish identically; four-error exact orphans = parallelograms `t₁t₂ = t₃t₄` with same-sheet pairs, nothing else; at `p` the
   middle-layer orphans are ALL exact (mean 0.93 completions per mixed triple, not `1/p`); non-torsion orphans (primitive divisors of the
   syndrome sequence) live off the middle layer at density `1/p`. Regime `e ≪ h` (not pair-free); `[X]` the first draft's "pair-free" wording.
+- **Layer 2 is a Gauss sum (§260, o026sv):** `e_2 = (e_1² − p_2)/2`, `p_2` fold-invariant, so `max_λ|S_2|/2^m ≈ p^{−1/2}`: the Weil scale is the
+  quadratic layer's character sum; free layer = product of cosines; pair-free regime: orphan counts random at every layer (h = 16, p = 97, 193).
+  Toy radix lattice of 241: short vectors = cyclotomic polynomials in the radix; random from support 5. Resonance = the radix block.
 - Do not repeat: the "degree-2 certificate" with the constant as an unknown (trivial, retracted); certificate supports are not canonical
   (35-dimensional family at 128).
 - Discussion ledger in places §26 (constants e/π/i at 2, decoder dictionary, two-frequency, three directions at 2, transfer to p).
