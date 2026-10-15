@@ -1831,3 +1831,45 @@ backtracking only in the 2-power polygon and by regular `q`-gons when `q | n`. L
 turns, §33), the discrete logarithm at `p`. The Gauss sum is the exponential-of-logarithm transform between the last two readings on the
 same field, which is why it has absolute value `√p`: it is the change of angle from hyperbolic to circular, paid at the geometric mean of
 the two periods `p` and `p − 1`. The prize is not proved.
+
+## 51. Two trees, and the Iwasawa dictionary: content is μ, J is λ, the fold is the norm, Ferrero–Washington is the model theorem
+
+**Why the shapes do not give one geometric proof.** The polygon is anisotropic at `∞` and at `2` and split at `p` (§50). At the anisotropic
+places there is compactness and an argument principle: zeros are counted by radius, which is the Newton polygon, which is the 2-adic
+method. At the split place there is none, and the count is a value-distribution problem. Over `C` the exact half *is* geometric: the
+pierced 2-torsion points of `G_m^N` on the determinantal variety lie on finitely many torsion cosets (Laurent), with effective bounds for
+hypersurfaces (Aliev–Smyth), doubly exponential in `N` and so not usable at the prize's size but of the right kind. Over `F_p` the accidents
+are torsion points `P` with `𝔭 | f(P) ≠ 0` for the lifted minor `f`, and no cohomology sees a 0-dimensional set.
+
+**All p-adics are ultrametric, so there are two trees.** The 2-adic tree is on the *domain*: the polygon is ramified at 2 and its vertices
+are leaves of a binary trie (§33). The `p`-adic tree is on the *values*: the polygon is unramified at `p`, its vertices are all at distance
+one from each other at the root, but the window determinants, syndromes and records are elements of `Z_p` with `p`-adic digits, and
+"pierced mod `𝔭`" means value-depth at least one. The field half is a statement about the value tree: how often does the window minor
+have `p`-adic depth `≥ 1` over the `2^N` sheet patterns. Stickelberger is the one known formula that computes value-depths from domain
+digits: the `p`-adic valuation of a Gauss sum is a digit sum of the index of its character. An analogue for the Boolean sums of the higher
+layers, value-depths from the domain's binary digits, is the theorem that would close the field half, and §§46–47 say what its first
+instance beyond the Gauss-sum layer must look like.
+
+**Zeta functions, three readings.** The Hasse–Weil zeta of the orphan set is `(1 − T)^{−#}` because every torsion point is `F_p`-rational:
+nothing. The Ihara zeta of the polygon's Cayley graph on the additive circle has as primes the primitive closed walks, the minimal Boolean
+relations `c(ω) ≡ 0 mod p`, the short vectors of `L_ω` (§38), and the Riemann hypothesis for it, the Ramanujan property, is the
+equidistribution of §32; the spectral bounds for Ramanujan graphs come from Deligne, so it is Weil again. The reading that computes is the
+**Iwasawa dictionary** `[P]` for the identifications marked:
+
+- The fold tower `μ_{2^∞}` is the cyclotomic `Z_2`-extension; `π = ζ − 1` is Iwasawa's variable `T`; a record `e_j(T)` as a function of the level is
+  an element of `Z_2[[T]]`, its `π`-adic expansion (§45) being its Mahler/Iwasawa series.
+- **Weierstrass preparation is the turn recursion** `[P]`: `F = 2^μ P(T) U(T)` with `P` distinguished of degree `λ`, and at level `K`, `v(F(π)) = hμ + λ`
+  in `π`-units (`v(π − α_i) = v(π)` for the `λ` roots once the level is large). The lane's `v = h·r + J_r` of harness o026sk, content `r` and order
+  `J_r`, is exactly `(μ, λ)`. The retracted ceiling "content `≤ 2`" was the statement `μ ≤ 2`; content three at 256 says the extremal sections are
+  not one fixed Iwasawa element but change with the level, which is why their depth has slope `(k−1)/2` rather than a constant `μ`.
+- The Graeffe identity `E_T(X)E_T(−X) = E_{T²}(X²)` is norm compatibility down the tower, so a periodic configuration's locators form a
+  norm-compatible system, an Euler-system-shaped object, and the chords are the cyclotomic units, the Euler system of the tower.
+- The Kubota–Leopoldt `ζ_2` interpolates `ζ(1 − k) = −B_k/k` along this tower, and the Bernoulli numbers are the chord power sums of the
+  polygon (`Σ_{a=1}^{n−1} csc²(πa/n) = (n² − 1)/3` is `B_2`): the "2-adic Basel part" of §258 is a Bernoulli denominator, von Staudt's `2`.
+- **Ferrero–Washington is the model theorem**: `μ = 0` for the Iwasawa series of abelian `p`-adic `L`-functions, i.e. the series is not divisible
+  by `p`, proved by the equidistribution of `p`-adic digits (Ferrero–Washington) or algebraically by the independence of rational functions
+  under the Γ-transform (Sinnott). It is a "digits are not all divisible" theorem of exactly the shape the field half needs, and §230's
+  pointer to it is now a dictionary entry rather than a hope: the quantity whose `μ` must vanish is the Iwasawa series of the window minor
+  of a pair-free witness along the tower.
+
+The prize is not proved.
