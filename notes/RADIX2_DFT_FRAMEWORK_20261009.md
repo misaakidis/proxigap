@@ -12913,5 +12913,111 @@ elementary divisor is the twist ideal; the twist costs of §§267–268 are its 
 is unchanged: it concerns the third regime, the unpierced closure, where there is no link matrix and the whole `2 × g` matrix must be
 equidistributed. The prize is not proved.
 
+## 285. Three textbook pages read against the problem (modules, the universal coefficient theorem, the DFT): the mod-2 group algebra is uniserial and the turn recursion is its chain, exact kernels are ideal classes (free only below conductor 64), the bad `γ` is the Ext-dual of the accident, the Bockstein spectral sequence counts turns, the uncertainty principle's equality cases are the periodic sets, the recurrence module is the graph of the sheet map, and the link minors are the level sets of the evaluator ratio `[P]` / `[D]`, symbolic only, no harness
+
+**From the module page.**
+
+*Submodules, lattice, modular law* `[P]`. The syndrome space `O^g` carries three submodules at a configuration `E = P ⊔ U`: the row space `im φ_P` (rank 2),
+the recurrence module `K_U` (rank `u`), and the polyphase splitting `O^{g_0} ⊕ O^{g_1}`. Piercing at `𝔭` is `(im φ_P + K_U) ⊗ k_𝔭` of dimension `< 2 + u`,
+i.e. `im φ_P ∩ K_U ≠ 0` mod `𝔭`, the dimension formula of the lattice. Under the splitting, a `U`-recurrence `s_i = Σ_y c_y y^i` has even part
+`s_{2j} = Σ c_y (y²)^j` and odd part `s_{2j+1} = Σ (y c_y)(y²)^j`, so **`K_U` is the graph of the sheet map** `τ : K_{U²} → K_{U²}`, `(c_{y²}) ↦ (y·c_{y²})`,
+defined by the choice of square root `y` of each `y²`: the submodule `K_U ⊂ K_{U²}^{even} ⊕ K_{U²}^{odd}` of rank `u` inside rank `2u`, cut out by the `u`
+conditions "odd `=` sheet-twisted even". This is §268's link "odd window = square root of even window, `X_i`-component `× x_i`" and §269's "error
+vanishes on the mirror sheet", as one submodule.
+
+*Projective is not free* `[P]`, `[P mod tables]`. Over the Dedekind domain `O = Z[ζ_n]` every finitely generated torsion-free module is projective
+and is a direct sum of ideals, which is why the UCT holds (§282), but it is free only when those ideals are principal. The exact kernel
+`H_1(C_E)` of a pierced configuration is a saturated rank-one submodule of `O²`, `H_1(C_E) = 𝔞·v` with `v ∈ K²` and `𝔞` a fractional ideal whose
+class is an invariant of the configuration; a primitive integral kernel vector `(α, β)` exists iff `𝔞` is principal. For `n ≤ 32` the class
+number of `Q(ζ_n)` is `1`; `h(Q(ζ_64)) = 17`, `h(Q(ζ_128)) = 359057` (Washington's tables), and at the prize's conductors the class group is
+astronomically large. So the normalisation `κ_c = (1, γ_c)` of §284 is the class-number-one simplification; the general statements are the
+ideal ones, which are basis-free: the chordal distance of two sub-kernels is the ideal `𝔩_{cc'} = ( det[κ, κ'] : κ ∈ H_1(C^c), κ' ∈ H_1(C^{c'}) ) =
+𝔞_c𝔞_{c'}·(det[v_c, v_{c'}])`, the link torsion has order `Σ_{c<c'} 𝔩_{cc'}`, and the twist ideal is `I_2(Φ_U)` as an ideal. The `γ` of a pierced
+configuration is a point of `P¹(K)` in every case; only its integral representatives carry the class.
+
+*Uniserial* `[P]`. The mod-2 group algebra `F_2[C_n] = F_2[ε]/ε^n` and the first digit of the ramified ring `O/2 = F_2[ε]/ε^h` are local rings whose
+submodules form a chain, `(ε^j)`, `j = 0, …`: uniserial, hence uniform (every two nonzero submodules meet) and indecomposable but not simple,
+the opposite of the semisimple `F_p[C_n] ≅ F_p^n` (Maschke, `p ∤ n`). The chain is indexed by the order of vanishing at `ε = 0`, i.e. at `t = 1`, and
+the turn recursion of the records, `v_π(e) = h·r + J_r` (harness o026sk), reads: `r` full chains (the content, the power of `2`) plus the position
+`J_r` in the chain of the primitive part. **Depth is "turns plus position" because the first digit is a uniserial module and the digits are its
+copies stacked by the carries.** This is the module form of §281's "the subgroup lattice is a chain": the submodule lattice of the mod-2 word
+space is a chain too, and both fail for composite `n`.
+
+*Representation theory* `[P]`. A pencil is a two-dimensional subspace of the `F_p[C_n]`-module of words under the shift; the DFT is the
+decomposition of that module into its `n` simple summands (the frequencies); a pencil's stabiliser `μ_M` (§281) is the largest subgroup for
+which the pencil lies in one isotypic component of the restriction to `F_p[μ_M]`; restriction of scalars along `O → O/2` and `O → k_𝔭` are the
+two readings of §282. Nothing new, but the vocabulary is exact.
+
+**From the universal coefficient page.**
+
+*The Ext version: the bad `γ` is the dual of the accident* `[P]`. The cohomology UCT, `0 → Ext¹(H_0(C), O) → H^1(C; O) → Hom(H_1(C), O) → 0`, applied to
+`C_E` gives, when `H_1(C_E) = 0`, `H^1(C_E; O) = Ext¹(H_0(C_E), O) = (H_0(C_E)_tors)^∨`, the Pontryagin-type dual `Hom(T, K/O)` of the torsion. Concretely
+`H^1(C_E; O)` is the cokernel of the transpose `O^g → O²`, `(c_i) ↦ (Σc_iu_i, Σc_iw_i)`, i.e. `O²` modulo the span of the columns `(u_i, w_i)`, whose
+order ideal is again the `2 × 2` minors `I_2(M_E)`. Its `𝔭`-torsion is nonzero iff the columns fail to span `k_𝔭²` iff some functional `(α, β)`
+kills every column iff `αu + βw ≡ 0`: **the `𝔭`-torsion of the dual module is the bad `γ` at `𝔭`, as a point of `P¹(k_𝔭)`.** The page's sentence
+"torsion in degree `i − 1` reappears in degree `i`" is, here, "the accident on the syndrome side reappears as the bad `γ` on the parameter
+side"; one finite module, two readings, and the census of bad `γ`'s is the census of these dual torsion modules. The splitting of both UCT
+sequences is non-natural, which here says: when the whole pencil is killed at `𝔭` (`𝔭 ⊇ I_1`), the bad set is all of `P¹(k_𝔭)` and an exact `γ`,
+if there is one, has no canonical complement in it.
+
+*Bockstein spectral sequence counts turns* `[P]` / `[C]`. For `Z/2` coefficients the page points to the Bockstein spectral sequence: the `r`-th
+Bockstein detects the `Z/2^r` summands of the integral torsion, a class surviving to page `r` being one that lifts modulo `2^r`. For the DFT
+complex, `E^1 = ker(D ⊗ F_2) = F_2^h` (the mod-2 balanced words), and the number of classes surviving to page `r` is the number of cyclic summands
+of `Q_K` of order `≥ 2^r`; the conjectured structure `Q_K ≅ Z/2^K ⊕ ⊕_{j=1}^{K−1}(Z/2^{K−j})^{2^{j−1}}` of §282 is equivalent to `dim E^r = 2^{K−r}`, **the
+mod-2 kernel halves at every Bockstein page**, a geometric series over digits that sums to the single `Z/2^K` of the trivial character. For
+a record `e_j(E)`, the page at which its class dies is its content `r`, the number of turns. The Bockstein is the connecting map of
+`0 → Z/2 → Z/4 → Z/2 → 0`: the carry from the first digit to the second, in the page's own words.
+
+*Betti numbers over fields* `[P]`. "With field coefficients the Betti numbers differ from the integral ones only at primes with torsion": for
+`C_E`, `dim_{k_𝔭} H_1(C_E ⊗ k_𝔭) − rank H_1(C_E)` is nonzero exactly at the places dividing the torsion order, which is the accident. The prize's
+safety statement is a statement about how often a mod-`𝔭` Betti number of a relation complex exceeds its integral one.
+
+**From the DFT page.**
+
+*Convolution theorem and the key equation* `[P]`. The key equation (§262) is the circular convolution theorem over `O`: the window of
+`Λ_E^{rev} * ā` is the inverse DFT of the pointwise product `Λ_E·f`, and the inverse carries the `1/n` whose integral failure is `Q_K`; the
+orthogonality relation `Σ_m ζ^{(k−k')m} = nδ_{kk'}` is the same `n`. The shift theorem is the stabiliser calculus of §281 (a word in one frequency
+class modulo `M` is an eigenvector of rotation by `ζ_M`); the non-uniqueness of the trigonometric interpolant by aliasing (`k ↦ k + n`) is the
+spiral staircase of o026sh (4), with alias weights `x^n = 1` on the polygon, `−1` at primitive `2n`-th roots, `−2u` at the ramified point.
+
+*The DFT has order four, and its square is the inversion* `[P]`. `U⁴ = I`, eigenvalues `±1, ±i`, and `U²` is the reversal `m ↦ −m`, which on the
+circle is `x ↦ 1/x`: complex conjugation, the real form. The Chebyshev words `y = x + 1/x` are the `+1`-eigenspace of `U²` (the real pencils of
+o026sh), the fold plane of the lane (cosine and sine sides) is the `±1` decomposition under `U²`, and the duality `j ↔ e − j` of the layers used
+in §279 (inversion duality) is `U²` acting on the records. The DFT's own torsion is `Z/4`.
+
+*Uncertainty principles: the attack half is the set of equality cases* `[P mod citation]` / `[D]`. Donoho–Stark: `‖x‖₀·‖X‖₀ ≥ n`, with equality
+exactly for the picket fences, modulated and shifted indicators of subgroups; Hirschman's entropic form, `H(x) + H(X) ≥ ln n`, with equality for
+Kronecker combs of period `A | n`. On a 2-power domain the equality cases are the periodic configurations, the cosets of `μ_{2^j}`, which are
+the exactly pierced sets of the attacks (§262.3, §281); on a prime-order domain Tao's theorem (`‖x‖₀ + ‖X‖₀ ≥ n + 1`, every minor of the DFT
+matrix nonzero; not on the page) says there are none. **The exact half of the prize is the census of near-equality cases of the discrete
+uncertainty principle on the smooth domain**, and the smooth domain is the domain with the most of them; the field half is the statement that
+away from the equality cases the uncertainty principle holds with the random slack `p^{1−g}`. The vanishing minors of the 2-power DFT matrix
+(a frequency window `J` against a point set `E` with `det DFT[J, E] = 0`) are the exact relations; for prime `n` there are no such minors and no
+structured attack, but also no fast transform and no `μ_n ⊂ F_p^×` with `n | p − 1` at a useful size.
+
+*Number-theoretic transform* `[P]`. The page's condition for a DFT over another field is a primitive `n`-th root of unity; over a ring one also
+needs `n` invertible. Over `F_p` with `n | p − 1` both hold and the transform is the integral one reduced (§282); over `O = Z[ζ_n]` the root exists and
+`n` is not invertible, which is the torsion `Q_K`; over the Fermat-type rings of Schönhage–Strassen the root of unity is a power of `2`, twiddles are
+shifts and the transform is carries in a radix, which is the radix lattice and resonance of §260 and places §74 (Goldilocks: `μ_64 = ⟨8⟩`). The
+page's "large-integer multiplication: evaluate at the base, transform, multiply, propagate carries" is the digit picture of the chain in one
+line: the carries are `Q_K`.
+
+**The Forney form of the link minors, and the level sets** `[P]` / `[D]`. With `Ē` the closure and `Ω_i` the evaluator of the word `f_i` relative
+to `Ē`, Forney's formula gives `e^i(y) = −Ω_i(1/y)/Λ_Ē'(1/y)`, so the link minor at two mirror points `y, y'` is
+
+    e¹(y)e²(y') − e¹(y')e²(y)  =  [ Ω₁(1/y)Ω₂(1/y') − Ω₁(1/y')Ω₂(1/y) ] / [ Λ_Ē'(1/y) Λ_Ē'(1/y') ] ,
+
+which vanishes iff the ratio `R = Ω₁/Ω₂` takes the same value at `1/y` and `1/y'`. So `I_2(Φ_U) ⊆ 𝔭` iff the `u` mirror points lie in one level set
+of `R` mod `𝔭`: the link matrix of §284 and the one-rung telescope of §280 (the `g` remaining points in one level set of the residual-ratio map)
+are the same statement, the level-set map being the evaluator ratio of the closure. The exact census at a twist step is therefore a count of
+torsion points on the curves `R(X) = R(X')`, and for a curve in `G_m²` that is not a torsion translate of a subtorus the number of torsion points is
+bounded uniformly in terms of its degree (Beukers–Smyth, `O(deg²)`, with `deg R < t + u`): the uniform Laurent census of §273 C now names its
+curve. The curve varies with the closure, so the count over closures is the count of §274's cell, not a single bound `[D]`.
+
+**What the three pages contribute, in one line each** `[D]`. Modules: the right objects are ideals and ideal classes, not vectors, and the
+first digit is a chain. UCT: the accident and the bad `γ` are one finite module read from its two ends, and the turns are its Bockstein pages.
+DFT: the attack half is the uncertainty principle's equality cases and the smooth domain is the domain that has them. None of the three
+counts; (E) and (F) stand as before. The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
