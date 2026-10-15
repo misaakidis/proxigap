@@ -1949,3 +1949,39 @@ plain integers below `2^{63}` for `i ≤ 21`: a third of the 64-gon is a radix-8
 KoalaBear `2^{31} − 2^{24} + 1` (`p − 1 = 2^{24}·127`, `ord_p(2) = 2^{20}·127 = (p−1)/16`) and BabyBear `2^{31} − 2^{27} + 1` (`p − 1 = 2^{27}·15`,
 `ord_p(2) = 2^{26}·15 = (p−1)/2`) the order of `2` is large (computed exactly), so they are generic in this respect; Goldilocks is the deployed prime where the field half must be checked rather than assumed, by an exact census of
 the structured attacks at levels 16 and 64 over `F_p`. The prize is not proved.
+
+## 54. Five theorems about torsion, and what each one says to the chain
+
+**Torsion modules (the structure theorem).** Over the Iwasawa algebra `Λ = Z₂[[T]]` a finitely generated torsion module has characteristic
+ideal `(2^μ · Π f_j^{m_j})` with `f_j` distinguished; `μ` and `λ = Σ deg f_j` are its invariants. Over the group ring `F[Z]/(Z^n − 1)` the whole word
+space is a torsion module whose primary decomposition is the DFT, the code being the part annihilated by the window's characters. Says:
+the content and order of a record (§51, Weierstrass = turn recursion) are the invariants of the `Λ`-module its norm-compatible system
+generates; a bound on content is a bound on `μ`; the retracted ceiling was the claim that one module serves all levels.
+
+**Universal coefficient theorem** `[P]`. For the record map `φ : Z^{(sets)} → Z[ζ]` with kernel `K` (the exact relations) and cokernel `C`, the
+snake lemma gives `0 → K ⊗ F_p → ker(φ ⊗ F_p) → C[p] → 0`: **the kernel modulo `p` is the exact kernel reduced, extended by the `p`-torsion of the
+cokernel.** Accidental orphans are a Tor term: they exist linearly only at primes dividing the index of the record lattice `span_Z{e_j(E)}` in
+`Z[ζ]`, and the orphan lattice of §38 is this extension written out (`ker ψ ⊃ K + pZ^{(sets)}` for the composite to one degree-one prime). The UCT's
+degree shift, `Tor` of the *previous* degree, has the shape of the dichotomy of §269, where a witness at rung `g` is a periodic witness at a
+lower rung plus mirror conditions; a chain complex graded by rung whose homology counts pierced sets, with UCT relating its mod-`p` and
+integral homology, is the structure to look for `[D]`.
+
+**Jordan–Schur and Burnside.** Finite linear groups in characteristic `0` have an abelian normal subgroup of bounded index (Jordan–Schur),
+finitely generated torsion linear groups are finite (Burnside–Schur), and in characteristic `p` both fail exactly for the `p`-part. The
+symmetry group of the problem is the affine group `Z/n ⋊ (Z/n)^×` in characteristic `0`, abelian normal part the shifts, quotient the Galois
+group, and `F_p ⋊ F_p^×` at `p`, where the additive circle is the Sylow `p`-subgroup: the "affine group at `p`" obstruction of the dictionary is
+the part of the symmetry that Jordan's theorem does not control. Brauer's decomposition theory, ordinary characters reduced modulo `p`
+against Brauer characters, with blocks and defect groups, is the representation-theoretic UCT; the Gauss sums are the change of basis between
+the additive and multiplicative bases of the affine group's irreducible of degree `p − 1` (§52, item 11). Burnside–Schur says the structured
+families are finite because torsion is linear-algebraically rigid, which is Laurent's theorem in group-theoretic words.
+
+**Analytic torsion** `[P]` for the anchors. Franz computed the Reidemeister torsion of lens spaces as products of chords `Π(ζ^{r} − 1)`, and
+Franz's independence lemma says the chords satisfy no multiplicative relation beyond the trivial ones: **the characteristic-zero
+multiplicative relation lattice of §39 is exactly Franz's**, and the field half is Franz's lemma modulo `𝔭`, which fails at the radix primes.
+Cheeger–Müller, analytic torsion equals combinatorial torsion, is the product formula of §245 in this setting: the analytic side is the sum
+of log-chords, the chord mass, and the combinatorial side is the integer resultant whose `2`-adic part is the depth and whose odd part is
+the orphan primes. The Laplacian of the polygon graph has eigenvalues `|1 − ζ^a|²`, so its determinant is `n²`, the chord product squared,
+Kirchhoff's `n` spanning trees times `n`; the analytic torsion of the polygon is the chord mass of the full configuration. What this
+suggests: the certificate is a torsion in the Reidemeister sense, an alternating product of determinants of a complex (the resultants
+`Res(φ^k, Q)` of §§241, 245 are such), and its invariance properties, the lane's turn conservation, are the invariance of torsion under
+simple homotopy. The prize is not proved.
