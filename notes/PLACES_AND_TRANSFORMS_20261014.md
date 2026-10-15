@@ -2250,3 +2250,14 @@ decomposition isolates the gauge-invariant part, whose Hamiltonian is explicit, 
 `2`, where the orphan counts by depth are a computable series of higher Arf-type invariants, and non-perturbative at `p`, where the same
 partition function at the special base `V` is the open problem. The pushforward does not evaluate itself at a torsion point; it says
 precisely that the field half is the strong-coupling limit of a hierarchical `Z/2` gauge theory at the polygon. The prize is not proved.
+
+## 66. The direction of the fold: down from the prime, up by Kummer, and two maps between the places
+
+A fold is a quotient, so it descends: `μ_{p−1} → μ_{2^v} → μ_{2^K} → … → μ_2 → 1`, odd folds and 2-folds commuting (abelian group, a product of
+towers). The smooth domain is the prime's group with its odd part folded out (§32); the prize's level `n` sits in the middle, the structured
+families are born at a bottom level `N`, the safety argument descends `n → N` (§§262–271) and the attack ascends `N → n` by pullback (§116).
+Ascending is Kummer/Verschiebung, adjoining roots, ramified at the prime of the root: wild at 2 for the 2-folds (one digit per halving),
+tame for the odd folds; at `p` the whole tower is split and the direction is invisible. Between the places there are two maps, not inverse
+to each other: reduction `Z[ζ] → F_p` (from 2 to `p`, exact on groups, lossy on digits, §64) and the Jacobi sums of 2-power order (from `p` to 2,
+`p`'s primes written in the polygon's ring with Stickelberger digit sums, §46), the Gauss-sum transform exchanging the polygon's tower
+`Q ⊂ Q(i) ⊂ Q(ζ_8) ⊂ …` with the 2-power subfield tower of `Q(ζ_p)`. The prize is not proved.
