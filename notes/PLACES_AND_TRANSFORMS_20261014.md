@@ -2417,3 +2417,32 @@ the fold, the pair `(A, B)` with `A` and `B` each antipodally balanced in base `
 is the twiddle condition `A(ω²) = −ωB(ω²)`, a carry between the two halves through the base itself. The representation count `r(v) = #{c :
 c(ω) = v}` has additive Fourier transform `Π_m(1 + ψ(λω^m))`, the free layer of §261: the redundancy profile of the digit system is the
 twisted free layer, Dirichlet-kernel-like when positional and a small unit when not (§§38, 47). The prize is not proved.
+
+## 75. Pascal's triangle at 2 and at p, in the ζ-ary picture
+
+**Pascal is the change of base from ζ-ary to π-ary** `[P]`. `ζ^m = (1 + π)^m = Σ_r C(m,r)π^r`, so a digit string `A` in base `ζ` becomes the string
+`B_r = Σ_m A(m)C(m,r)` in base `π`: the binomial transform of harness o026sk, with the matrix `(C(m,r))` unitriangular. At 2 Kummer's theorem,
+`v₂(C(m,r)) =` the number of carries when adding `r` and `m − r` in binary, makes the transform a *filtration*: the depth of the record is
+`min_r (r + h·v₂(B_r))`, and the rows of Pascal modulo 2 up to row `n = 2^K` form the Sierpiński gasket of depth `K`, the tree of §33 drawn as
+a triangle. At `p` the same transform is the same unitriangular matrix, but since `p > n` no entry `C(m,r)` with `m < n` is divisible by `p`:
+**the first `n` rows of Pascal are solid modulo `p`**, Lucas's gasket begins at row `p`, beyond the horizon, which is §40's "a prime sees its
+first digit at layer `p`" seen in the triangle. The ζ-ary string and its π-ary image are the same element either way; only at 2 does the
+image carry valuations.
+
+**The fold is Sierpiński's self-similarity** `[P]`. The fold squares the vertex, `ζ^{2a} = (ζ^a)²`, so on Pascal rows it is Vandermonde's
+self-convolution, `C(2a,r) = Σ_iC(a,i)C(a,r−i)`; modulo 2 this reads `C(2a,r) ≡ C(a,r/2)` for even `r` and `0` for odd `r` (Lucas): row `2a` is
+row `a` spread out by two with the odd positions empty, the butterfly of §73 on rows, and zooming the gasket out by a factor two is one fold.
+Modulo `p`, rows below `p` have no scale-two self-similarity; their first self-similar scale is `p`.
+
+**The annihilation carry in Pascal** `[P]`. `1 + ζ^{N/2} = 0` reads `Σ_r (C(m,r) + C(m+N/2,r))π^r = 0`: in base `ζ` the carry is local, two antipodal
+positions, and in base `π` it is global, two entire rows summing to a representation of zero; local in one base is global in the dual base,
+the carry ladder of §21. At `p` the local form survives (`ω^{N/2} = −1`) and the global form is an identity among units.
+
+**Pascal entries are mean energies** `[P]`. `E_s|e_j(T_s)|² = C(N, j)` (§258). At 2, `v₂(C(2^k, j)) = k − v₂(j)`: the mean energy of layer `j` has
+depth `k − v₂(j)`, the alive and dead layers of §§255, 257, the count `K` of unit layers. At `p` every `C(N,j)` is a unit: no dead layers, the count
+is a unit, the mechanism is silent (§27).
+
+**Two extreme rows.** Row `N/2` at 2 is the half turn: `C(2^{K−1}, m)` is odd only at `m = 0` and `m = 2^{K−1}`, the sparsest row, `−1 = 1 + π^{N/2} + …`.
+Row `p − 1` at `p` is Fermat's exponent: `C(p−1, m) ≡ (−1)^m`, the fullest row, every entry a unit with alternating sign, which is why the
+Fermat moment `Σ_s e_j^{p−1}` expands with unit coefficients and no sparsity. The vertex `−1` and the exponent `p − 1` are the two ends of
+the same triangle, read at the two places. The prize is not proved.
