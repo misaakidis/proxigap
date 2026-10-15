@@ -2,7 +2,7 @@
 
 ## 2026-10-15 §262 (symbolic only, no harness): the prize in one chain, the ℓ-fold descent in the key-equation basis, and the one lemma left
 
-Framework §262 and places note §33, written without running anything (user's instruction). Proved on the page: agreement on `S` = the
+§263 (balance theorem of the prime-power polygon, chords to a sub-polygon, dual weights as chords, places §34; geometric, [P]) added the same day. Framework §262 and places note §33, written without running anything (user's instruction). Proved on the page: agreement on `S` = the
 window `[t, t+g)` of `Λ_E^{rev}·ā` (dual-code form, `h_r(S) = (−1)^r e_r(E)`); bad `γ` ⟺ parallel windows, so `ε_mca|F| ≤ B(n,k,g)` = the
 max number of pierced `t`-sets (torsion secant planes met by a line); the exact `ℓ`-fold descent for every `ℓ | n` (periodic locator = a
 polynomial in `Z^ℓ`; periodic `S` pierces at `n` ⟺ its fold pierces the `ℓ` folded sub-pencils at `n/ℓ` with one common `γ`, rungs

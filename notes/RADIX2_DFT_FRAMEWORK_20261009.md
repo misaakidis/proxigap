@@ -11927,5 +11927,53 @@ order `ℓ`; the smooth domain is the fold of `F_p^×` by its odd part `m` (the 
 part and the whole of `p − 1` in one descent); and over an extension field the Frobenius joins the shifts as a symmetry whose fixed sets
 are those with `Λ_E ∈ F_p[Z]`, with the same descent. The prize is not proved.
 
+## 263. A geometric proof: the balance theorem of the prime-power polygon, its three corollaries, and the geometric form of the one lemma left `[P]` / `[D]`, symbolic only, no harness
+
+*Written symbolically only; every claim is proved on the page or tagged `[D]`.*
+
+**Theorem 1 (balance).** Let `n = q^K` with `q` prime, `ζ = ζ_n`, and let `m : μ_n → Z` be a weight on the vertices of the `n`-gon. The weighted
+configuration balances at the centre, `Σ_x m(x) x = 0`, if and only if it is invariant under the rotation by `2π/q`: `m(ζ_q x) = m(x)`.
+
+*Proof.* Put `P(Z) = Σ_{a<n} m(ζ^a) Z^a`. Balancing is `P(ζ) = 0`, so the minimal polynomial `Φ_n(Z) = Φ_q(Z^{n/q}) = 1 + Z^{n/q} + … + Z^{(q−1)n/q}`
+divides `P` in `Q[Z]`, hence in `Z[Z]` (monic). Write `P = Φ_n Q` with `deg Q < n/q`. Every `a < n` is uniquely `a = i·n/q + b` with `b < n/q`,
+and the product has `P_a = Q_b`: the weight depends only on `a mod n/q`, i.e. is invariant under `a ↦ a + n/q`, the rotation by `ζ_q`. The
+converse is the rotation trick: a `ζ_q`-invariant sum equals `ζ_q` times itself. ∎
+
+For `q = 2` this reads: **a weighted subset of the `2^K`-gon balances at the centre iff it is centrally symmetric**, `m(−x) = m(x)`. For `K = 1`
+and `q = p` odd: iff all weights are equal. Composite `n` with two or more primes has exotic balanced configurations; the prime-power polygon
+is the regular case, which is the precise sense in which the smooth domain is the most regular.
+
+**Corollary 2 (frequencies).** For `E ⊂ μ_n`, `n = q^K`, and `r = q^j r'` with `q ∤ r'`: the power sum `p_r(E) = Σ_{x∈E} x^r` vanishes iff the
+multiplicity function of the fold `E ↦ E^{q^j} ⊂ μ_{n/q^j}` is `ζ_q`-invariant (the twist by `y ↦ y^{r'}` is an automorphism and changes
+nothing). In particular for `r` prime to `q`, `p_r(E) = 0` iff `E` is a union of cosets of `μ_q`. For `q = 2`: **a set with a nonempty pair-free
+part has no vanishing odd power sum, and its even power sums are those of its fold**, which is §129's statement with a two-line proof.
+
+**Corollary 3 (records).** `e_j(E) = Σ_{|I|=j} ζ^{ΣI}` is a weighted configuration with weight `A_j(m) = #{I ⊂ E : |I| = j, ΣI ≡ m}`, the subset-sum
+histogram; so `e_j(E) = 0` iff `A_j(m) = A_j(m + n/2)` for all `m`, and the `2`-adic depth of `e_j` is the depth of the imbalance `A_j(m) − A_j(m+n/2)`
+(the `Δ_j` of harness o026sk, §249). A record is a balance of a histogram.
+
+**Theorem 4 (chords to a regular sub-polygon).** For `y ∈ μ_{n/ℓ}` the `ℓ` vertices with `x^ℓ = y` form a regular `ℓ`-gon and `Π_{x^ℓ=y}(Z − x) = Z^ℓ − y`:
+the product of the distances from a point to the vertices of an inscribed regular `ℓ`-gon depends only on the `ℓ`-th power of the point. Hence a
+union of such `ℓ`-gons has locator `Π_y(Z^ℓ − y) = L̄(Z^ℓ)`, and the window conditions split by residue class mod `ℓ`: this is §262.3, and it is a
+theorem about chords.
+
+**Theorem 5 (dual-code weights are chords to the errors).** Since `(Z^n − 1)' = nZ^{n−1} = Λ_S'Λ_E + Λ_SΛ_E'`, at `x ∈ S` one has
+`1/Λ_S'(x) = x Λ_E(x)/n`, and because `Λ_E` vanishes on `E` the dual-code sum extends over the polygon:
+
+    λ_i(f) = Σ_{x∈S} f(x)x^i/Λ_S'(x) = (1/n) Σ_{x∈μ_n} f(x) x^{i+1} Λ_E(x).
+
+The weight of a point is the product of its chords to the error set. Archimedean: sines. Two-adic: the tree mass of `E` seen from `x`. At `p`:
+a unit times distinct differences.
+
+**The geometric chain** `[D]`. The code is the circle's coordinate ring in degree `d` (trigonometric polynomials; Singleton is Bézout); agreement
+sets are polygon subsets failing to impose independent conditions on a pencil of curves (Cayley–Bacharach); piercing is a Ptolemy relation
+(a `2 × 2` minor) among chord-weighted moments; the fold is the inscribed-angle doubling; periodic sets are unions of inscribed regular
+sub-polygons, the fixed loci of the rotations; and by Theorem 1 the exactly vanishing frequencies of a configuration are exactly its
+rotational symmetries. **(Twist) in geometric form** `[C]`: for an integer pencil, exact piercing is the central symmetry of a signed
+histogram, the convolution of two chord-product histograms minus its transpose; (Twist) says this histogram is never centrally symmetric
+for a configuration with two or more vertices missing their antipodes, up to the periodic count. Theorem 1 proves it for the linear
+histograms (one frequency). The quadratic case is open, and at `p` the balance must hold only modulo `𝔭`, which Theorem 1 does not see.
+The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*

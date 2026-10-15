@@ -1467,3 +1467,18 @@ finitely many torsion cosets of subtori; the subtori cut by the shifts are the p
 `⟨ζ_n⟩` in `g − 1` conditions, below `√p`, which is open for generic `p` and false at the named primes. The three periods, `2`, odd `ℓ`,
 and `p − 1` itself, are one descent: the smooth domain is the fold of `F_p^×` by its odd part. The chain is now one lemma long and the
 lemma is the prize. The prize is not proved.
+
+## 34. The balance theorem: what the polygon proves by itself
+
+**One theorem, three sizes.** A weighted subset of the `q^K`-gon balances at the centre iff it is invariant under the rotation by `2π/q`
+(framework §263, Theorem 1; the proof is the factorisation `Φ_{q^K}(Z) = Φ_q(Z^{n/q})` read coefficient by coefficient). For the `2^K`-gon:
+iff centrally symmetric. For the `p`-gon: iff all weights equal. Everything the lane calls pair-free, dead fold, imbalance vector, "the odd
+frequencies belong to the twist", is this theorem applied to a histogram: power sums are balances of the fold's multiplicities, records are
+balances of subset-sum histograms, and depth at `2` is how far a histogram is from balanced.
+
+**The other two classical facts.** The product of distances from a point to an inscribed regular `ℓ`-gon depends only on the point's `ℓ`-th
+power, which is the descent; and the dual-code weight of a point is the product of its chords to the errors, which is the key equation.
+
+**What geometry still owes.** (Twist) asks for the balance theorem of a *quadratic* histogram, the signed convolution of two chord-product
+histograms, and asks for it only modulo `𝔭`. The linear case is Theorem 1, the quadratic case over `Z[ζ]` is open, and modulo `𝔭` the
+balance has to be replaced by a count, which is the field half. The prize is not proved.
