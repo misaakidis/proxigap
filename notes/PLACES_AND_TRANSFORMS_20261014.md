@@ -2104,3 +2104,32 @@ of index `p`); the count becomes module-theoretic only through Poisson summation
 short vectors of the dual lattice, the same open statement. What it organises: the safety half as a theorem over `Z[ζ][1/R]`, `R` the
 resonant primes, with a finite check at `R`; checks A and B and §55 say `R` is small and its effect a constant factor. The prize is not
 proved.
+
+## 60. The Boolean ring: digits are Boolean degree, periodic sets are clopens, and the Iwasawa algebra is the dual of the tower's Boolean ring
+
+**The Möbius expansion of a record** `[P]`. Write the sheet signs as `s_i = 1 − 2b_i` with `b ∈ F₂^N`, so the sheet cube is the Boolean ring
+`B = F₂^N` and functions on it are multilinear polynomials in the `b_i` (the algebraic normal form, the Möbius basis `b_J = Π_{i∈J}b_i`). From
+`e_j(T_s) = Σ_{|I|=j} x_I χ_I(s)` and `χ_I = Π_{i∈I}(1 − 2b_i) = Σ_{J⊂I}(−2)^{|J|}b_J`,
+
+    e_j(T_s) = Σ_{J ⊂ V} (−2)^{|J|} · x_J · e_{j−|J|}(V ∖ J) · b_J .
+
+The coefficient of the Boolean monomial of degree `d` is `(−2)^d` times a record of the base with `d` points removed, so **modulo `2^k` a record
+is a Boolean polynomial of degree at most `k − 1` in the sheet bits**: the first digit is the constant `e_j(V)`, the second is affine with the
+forces `x_v e_{j−1}(V ∖ v)` of §254 as its linear coefficients, the third is a quadric (§22), and in general the `k`-th 2-adic digit has Boolean
+degree `k − 1`. Flipping a sheet changes a record by a multiple of the antipodal chord `2 = π^h`, one turn, so **turns are Boolean degree**,
+and the content-`r` locus of the sheet cube is an `F₂`-variety of degree `r − 1`, countable by Gauss sums over `F₂` and `Z/4` (the Brown
+formula of the checkpoint). This is the Boolean ring as the home of the 2-adic half. At `p` the same expansion holds with `(−2)^d` a unit:
+the degree filtration collapses, every Boolean degree contributes at the same scale, and the orphan locus is the zero set of a multilinear
+polynomial of full degree `j`, which is the Boolean-ring reason the field half has no digit structure.
+
+**Boolean Chevalley–Warning** `[P]`. For a multilinear `g` on `{0,1}^N`, `Σ_b (−1)^{|b|} g(b) = (−1)^N·[b_1⋯b_N]g`. With `g = 1 − e_j^{p−1}` the orphan
+indicator over `F_p`, of Boolean degree at most `j(p−1)`: if `j(p − 1) < N` then `Σ_b (−1)^{|b|}[e_j(T_s) ≡ 0] ≡ 0 mod p`, the orphans are balanced
+between even and odd sheet parity modulo `p`; and without the sign, `#orphans ≡ 2^N − Σ_s e_j(T_s)^{p−1} mod p`, the Fermat moment of §258.
+Exact congruences, not bounds.
+
+**Stone duality** `[P]`. The Boolean rings of the sheet cubes up the fold tower form an inverse system whose Stone space is the boundary of
+the binary tree, the Cantor set `Z₂(1)` of §45; the limit Boolean ring is the ring of clopen subsets of `Z₂`, i.e. finite unions of balls
+`a + 2^kZ₂`, which are the periodic sets: **periodic means clopen**, and the pair-free part of a set is what is not a union of balls. The dual
+of this Boolean ring, the `Z₂`-valued measures on `Z₂`, is the Iwasawa algebra `Λ = Z₂[[T]]` (Mahler's theorem is the Möbius basis of the
+Boolean ring; measures are power series), so a record along the tower is a measure on the Cantor set, and §51's dictionary is Stone duality
+applied to the tower. The prize is not proved.
