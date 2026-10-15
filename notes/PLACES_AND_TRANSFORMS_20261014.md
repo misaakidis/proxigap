@@ -2881,3 +2881,24 @@ the field prime, which is why the field half has none.
 at most `2^{128}` unless the scroll is torus-symmetric. The scroll has a degree and the divisor set has a torus, and no theorem relates them.
 Everything proved in this chain sits on one side or the other: Burnside and Laurent on the torus side, prime averaging and Schwartz–Zippel
 on the degree side. The prize is not proved.
+
+## 95. Lines and circles, and what the standard theorems say
+
+**The relationship you expect is there, exactly.** In the prize's fields the circle is split: it is the multiplicative group, the torus of
+the Weil representation, with the polygon as its `2`-power torsion and, dynamically, the preperiodic set of `z ↦ z²`. The parameter `γ` lives
+on the projective line, which contains the circle. A rotation of the polygon leaves every pencil's bad set unchanged, and for a symmetric
+pencil it rotates `γ`, so the bad set is a union of cosets of the circle inside the line: circles on the line. The inverse theorem asks whether
+a large bad set must be a union of circles; the Cayley transform of the lane is the same line-to-circle map, with the accident at `−1`.
+
+**Which theorems fit.** The circle method: major arcs are the torsion cosets, computed exactly; minor arcs are (F), a Weyl-sum bound over the
+sheet cube, and the missing piece is a mean value theorem for symmetric-function Weyl sums. Weyl and Myerson: at a fixed level, as the
+prime grows, the additive angles of the polygon equidistribute because a nonzero algebraic integer has finitely many prime factors, so (F)
+is a theorem in the limit; the prize couples the prime to the level, and the averaging of §88 is the effective form. The replica identity:
+every moment of the records over the sheet cube is a symmetric function of the folded points, the second moment is the record of the fold,
+and the accidental count at a bottom level is a `(p − 1)`-th moment, which determines it exactly when the cube is smaller than the prime.
+Furstenberg and sum–product: the sheet locators are the subset products of fixed units in the truncated polynomial ring, and (F) says they
+avoid an additive subspace as a random set would. Renormalisation: the fold is the group, the periodic parts are relevant, the pair-free
+parts irrelevant, one turn per fold is the exponent, and the answer point is where the irrelevant operator is marginal.
+
+**Which do not.** Weil on a subgroup below `√p`, Guruswami–Sudan beyond Johnson, Gowers norms at degree `t`, Dvir without a low-degree
+vanishing polynomial. The residue stands as in §94. The prize is not proved.
