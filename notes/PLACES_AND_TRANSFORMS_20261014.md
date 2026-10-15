@@ -2360,3 +2360,29 @@ order `j`, the vanishing of the first `j` iterates, is exactly `μ_{2^j}`-period
 No locator is a heat flow in the Buium–Simanca sense, so the turn recursion is not a heat equation; it is the quadratic Graeffe identity
 `φ(u) = u²exp(2ψ₂(u))` read coefficient by coefficient, which the linear theory of characters does not contain. Linear for the periodic
 part, quadratic for the count. The prize is not proved.
+
+## 73. Digits in other bases: base p on values has one digit, mixed radix is the CRT of the folds, base ω mod p is a redundant non-positional system, and the fold on digit strings is the FFT butterfly
+
+**Base `p` on the values.** The records' `p`-adic digits are the value tree of §51: the first digit is orphan or not, the deeper ones are
+deeper divisibility at density `p^{−r}` with no structure, because Frobenius at `p` fixes the polygon (§275). One meaningful digit. And the
+`p`-fold itself, `x ↦ x^p`, is the identity on `μ_n` for `p ≡ 1 mod n`: folding by the prime does nothing.
+
+**Mixed radix on the domain.** `F_p^× = Π_ℓ μ_{ℓ^{a_ℓ}}` over the primes of `p − 1`, and an element's "digits" are its components, each with its own
+`ℓ`-adic expansion; the `ℓ`-fold `x ↦ x^ℓ` is §262.3 for the period `ℓ`, exact and parametric. Odd folds are tame at 2 (one Teichmüller digit, §45)
+and wild at `ℓ`; the prize's code uses only the 2-part, the ambient odd parts carry the resonances (Goldilocks's 6-gon, §55). At Goldilocks
+the odd part is `3·5·17·257·65537`, Fermat primes, whose character groups `F_ℓ^×` are 2-power polygons, so the Gauss sums of the odd folds lie
+in 2-power cyclotomic fields: at that prime the odd digits are binary again, and the whole tower is one radix.
+
+**Base `ω` modulo `p`.** Writing an element of `F_p` as `Σ_m c_mω^m` with `ω` of order `N` and digits `c_m ∈ {−1,0,1}` is a balanced,
+redundant, non-positional digit system: `3^N` strings onto `p` values, each value hit about `3^N/p` times, and the orphans are the strings
+representing `0`, the Boolean points of the polygon lattice `L_ω` (§38). **The field half is the uniform redundancy of the `ω`-ary digit
+system.** At a radix prime `ω = 2` the system is positional, the strings are binary numbers, and "orphan" is "divisible by `p`": resonance is
+the digit system becoming positional. For generic `ω` there are no carries and no positions, which is why there are no digits at `p`.
+
+**The fold on digit strings is the butterfly** `[P]`. `Σ_m c_mω^m = A(ω²) + ω·B(ω²)` with `A, B` the even- and odd-position substrings read in
+base `ω²`: the fold deinterleaves a length-`N` string into two length-`N/2` strings one level down with the twiddle `ω`, Cooley–Tukey's radix-2
+step, the FFT's own index map (the bit the fold removes is the lowest position bit, §45). An orphan at level `n` is therefore either two
+orphans at level `n/2` (`A(ω²) = B(ω²) = 0`, the descended, periodic case) or a pair of non-orphan halves whose ratio is minus the twiddle,
+`A(ω²) = −ω·B(ω²)`: **the twist is the twiddle condition**, the `γ`-map of §269 in the FFT's language, the twiddle being the sheet. Digits
+in any other base along the fold are this same binary index map; the only positional systems in the problem are base 2 on angles and
+base `p` on values, and they never meet. The prize is not proved.
