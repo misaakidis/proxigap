@@ -12351,5 +12351,43 @@ single-sheet zero count is at most the random `|Ẽ|/p`.* Over `Z[ζ]` this is t
 of the polygon's ring for each torsion `Y`, except on identically vanishing families (a balance question, §263); modulo `𝔭` it is the
 non-vanishing beyond chance, the field half. The prize is not proved.
 
+## 273. The exact half: what is proved and what it reduces to. One-class pencils have no twists at any prime; the exact census is a polynomial in n whose exponent is the dimension of the largest torsion coset in the gap variety (uniform Laurent); a torsion coset lies in the pierced locus iff the window functionals annihilate the record variety's affine hull, whose codimension is the number of Lam–Leung cancellations in the subset-sum histogram of the exponent vectors `[P]` / `[C]`, symbolic only, no harness
+
+**Theorem A (one-class pencils never twist)** `[P]`, any field. Let `f_i(−x) = c f_i(x)` for both words with the same `c`, and let `S` be a
+maximal agreement set of a point `f₁ + γf₂` with codeword `Q`. Then `Q̃(x) := c^{−1}Q(−x)` is a codeword agreeing with the same point on `−S`. If
+the twist of `S` is at most `g`, then `|S ∩ −S| ≥ k`, so `Q̃ = Q`, so `Q` agrees on `S ∪ −S`, so by maximality `S = −S`. Hence every maximal witness
+of a one-class pencil is centrally symmetric or pair-free (twist `> g`), the structured part of §269 is entirely periodic for such pencils,
+and their MCA problem descends exactly to the common-`γ` double pencil at level `n/2` with no mirror conditions at all, at every prime.
+(This sharpens §264.3: the "mirror pairs" of maximal sets there can only occur in the pair-free regime.)
+
+**Theorem C (the exact census is a polynomial in `n`)** `[P]` modulo the cited results. Over `Q̄`, for a fixed point `f` of the line, the
+exactly pierced `t`-sets are the torsion points of order dividing `n` on the linear variety `X_f = {Λ : window(Λ·ā_f) = 0}` (Witt coordinates,
+§262), and for the whole line on the rank-one variety. By Laurent they lie on finitely many torsion cosets `T_iH_i ⊂ X_f`, and by the
+uniform versions (Bombieri–Zannier, Schmidt, Evertse; explicit in Aliev–Smyth) the number of maximal torsion cosets is bounded by a
+function of the degree and the ambient dimension alone, independent of `f`. Hence
+
+    #{exactly pierced t-sets of f} ≤ c(t, g) · n^{D(f)},      D(f) = max dim H_i,
+
+uniformly in the pencil. The exact half is therefore the two statements: (i) the subtori `H_i` of large dimension that can occur are the
+periodic ones, and (ii) on a periodic coset the count is the product census, not `n^{dim}`. Neither is proved here; (i) is reduced below.
+
+**Theorem D (the coset criterion)** `[P]`. A torsion coset `T·H_Γ` (subtorus `H_Γ` cut out by the monomial relations in a lattice `Γ ⊂ Z^t` of
+rank `t − D`, parametrised by `x_i = τ_i y^{a^{(i)}}`, `a^{(i)} ∈ Z^D`) is contained in the pierced locus of the point `f` iff the `g` window
+functionals of `f` vanish on the affine hull of the **record variety** `R_Γ = {(e_j(x))_j : x ∈ T·H_Γ}`. The records along the coset are
+`e_j(y) = Σ_m A_j(m) y^m` with `A_j(m) = Σ_{|I|=j, Σ_{i∈I}a^{(i)} = m} τ_I`, the torsion-weighted histogram of subset sums of the exponent vectors
+by size; the linear relations among the `e_j` valid on the whole coset are the left kernel of the matrix `(A_j(m))`, and so **the codimension
+of the hull is the number of independent Lam–Leung cancellations** among the torsion weights `τ_I` of same-size, same-exponent-sum subsets
+(for `2`-power torsion: antipodal pairs `τ_I = −τ_{I'}`). For the periodic lattice (`M` points per coset sharing one free variable) every
+`A_j(m)` with some `m_c ∉ {0, M}` is a full coset sum and vanishes, giving `e_j ≡ 0` for `M ∤ j`: codimension `(1 − 1/M)t`, which is why one
+frequency class of a pencil can annihilate it (§262.4). For a lattice with no periodicity the exponent vectors have no repeated direction,
+subset sums coincide only by additive accident, and each cancellation costs a Lam–Leung pair of subsets.
+
+**The reduction** `[D]`. Statement (i) of Theorem C is now: *a relation lattice `Γ` whose record variety has linear defect at least `g` contains
+a periodic sublattice whose own defect accounts for all but `O(corank)` of it.* That is a theorem about subset-sum coincidences of exponent
+vectors with antipodal torsion weights, additive combinatorics over `Z^D` with signs: a configuration of `t` vectors in `Z^D` with many
+same-size subset-sum coincidences is, by Freiman-type structure, nearly a union of repeated vectors, i.e. nearly periodic. Statement (ii)
+is the KKH count on the periodic cosets, exact over `Z[ζ]` (§116). What is proved: A, C, D. What is not: the Freiman step in (i). The
+prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
