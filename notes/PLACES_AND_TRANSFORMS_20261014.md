@@ -2296,3 +2296,36 @@ cell adds exactly two accidental counts: accidental interleaved CA events one le
 witnesses at the level itself (A2), which is (Twist). The step from 2 to `p` is "add (A1) and (A2)", the step back is "keep the Galois-stable
 members". Depth at 2 and orphan status at `p` are independent, so there is no digit step between the places. The prize is the Freiman step
 at 2 and (A2) at `p`, and nothing else. The prize is not proved.
+
+## 69. The cell drawn: the fold is value plus derivative along the fibre, a twist is a residual segment touching zero at one end, a bad γ is a direction in the residual plane, and the digits are the finite differences along the cube
+
+**Picture 1, the fold of a configuration.** A configuration is `2h` vertices on a circle, red errors and blue agreements. Squaring doubles
+angles: the circle wraps twice onto a circle of half the size and each antipodal pair lands on one vertex of the `h`-gon, which now carries
+a mark: `2` if both preimages were red, `0` if both blue, `1` if one of each. The periodic part is the vertices marked `0` and `2`; the twist is
+the vertices marked `1`; the closure `Ẽ` paints every `1` as a `2`.
+
+**Picture 2, the fold of a function.** A word on the `2h`-gon becomes, on the `h`-gon, a pair of values at each vertex, `f(±y) = f_e(X) ± y·f_o(X)`:
+a little segment centred at the even part with half-length the sheet times the odd part. The even part is the mean over the fibre and the
+odd part is the difference quotient across the pair, `(f(y) − f(−y))/2y`: **the fold is value plus derivative along the fibre.** The residual
+`e = f − C` of the line point against the codeword of the closure folds the same way into a residual segment at every vertex of `Ẽ`. An
+agreement pair is a segment collapsed to `0`; an error pair is a segment not touching `0`; **a twist point is a segment touching `0` at exactly
+one end**, `e(−y) = 0 ⟺ e_e(X) = y·e_o(X)`, value equals sheet times derivative: the first-order extrapolation across the pair lands on zero at
+the other sheet. That is the mirror condition of §§268–271, drawn.
+
+**Picture 3, where the bad `γ`'s come from.** At a vertex `y` of a jointly-good closure the two words have residuals `e¹(y), e²(y)`; plot the
+point `(e²(y), e¹(y))` in the residual plane. The line point `f₁ + γf₂` has residual `e¹ + γe²`, which vanishes at `y` exactly when the point
+lies on the line of slope `−γ` through the origin. So each vertex of `Ẽ` is a point in the plane, **a bad `γ` is a direction through the origin
+that hits at least one of them**, the count of bad `γ`'s from `Ẽ` is the number of distinct directions among its `|Ẽ|` points, proportional
+errors put all points on one line (one direction, the linear floor of §265), and a twist of `u` points is `u` points on one direction. At `p`
+the directions are the `p + 1` points of `P¹(F_p)`.
+
+**Picture 4, the pair-free witnesses.** The window of a configuration is two vectors `u_E, w_E` in `F^g`; the configuration pierces when they
+are parallel, i.e. when the point `(u_E, w_E) ∈ F^{2g}` lies on the rank-one cone, codimension `g − 1`. A nearly periodic configuration gets
+there by descent, through Pictures 2 and 3. A pair-free configuration gets there only by landing on the cone: (A2) of §274 is the number of
+configurations whose window point falls on a codimension-`(g−1)` cone, expected `p^{1−g}` each.
+
+**Picture 5, the digits as derivatives.** On the sheet cube the Möbius coefficients of a record are its finite differences along the cube
+directions, `c_J = Δ_J e_j`, and §60 says `Δ_J e_j = (−2)^{|J|}x_Je_{j−|J|}(V ∖ J)`: **the `d`-th order finite difference carries `2^d`.** At 2 each order
+shrinks by a turn, the record is "analytic" on the cube, its Taylor series in the sheet variables converges, and the `k`-th digit is the
+`(k−1)`-th order of the expansion (the fold's "value plus derivative" iterated). At `p` the orders do not shrink, the record is rough on the
+cube, and no finite expansion sees the count. The same two pictures, one convergent and one not, are the two halves. The prize is not proved.
