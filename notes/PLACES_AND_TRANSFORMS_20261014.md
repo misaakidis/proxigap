@@ -2133,3 +2133,14 @@ the binary tree, the Cantor set `Z₂(1)` of §45; the limit Boolean ring is the
 of this Boolean ring, the `Z₂`-valued measures on `Z₂`, is the Iwasawa algebra `Λ = Z₂[[T]]` (Mahler's theorem is the Möbius basis of the
 Boolean ring; measures are power series), so a record along the tower is a measure on the Cantor set, and §51's dictionary is Stone duality
 applied to the tower. The prize is not proved.
+
+## 61. How to prove the prize: the plan in six steps
+
+Steps 0 and 1 are proved: the reformulation and the descent with its dichotomy (every bad `γ` is an evaluator ratio on a jointly-good
+periodic set some levels down, or rides a pair-free witness). Step 2, the exact half, is reduced to one additive-combinatorics statement, that
+a relation lattice whose record variety has a large linear defect contains a periodic sublattice, plus the product count on periodic cosets.
+Step 3, the field half for sparse pencils and low layers, is proved modulo Bourgain's equidistribution of sparse odd polynomials on the
+polygon. Step 4, the field half for dense pencils in the pair-free regime, is the open problem; its shape is an inverse theorem, many
+pair-free witnesses force a structured spectral component, with random and sparse pencils as the two proved ends. Step 5, the named primes,
+is a finite check at the resonant primes with the lattice measure saying there are few. Step 6 is the certificate. The plan is in STATE.md.
+The prize is not proved.

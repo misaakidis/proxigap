@@ -1,4 +1,35 @@
 # Current state and next action (handoff)
+## 2026-10-15 THE PROOF PLAN (after framework §§262–273, places §§33–60): six steps, two done, one reduced, one open
+
+**Target.** Attack half: exact over `Z[ζ]` (§116), done. Safety half at the answer point: for every pencil and every prime of the range,
+`#bad γ ≤ 2^{−128}|F|` at `δ ≤ δ*`, where `δ*` is where the periodic-plus-single-point census crosses `2^{−128}|F|` (rung 8193 at rate ½ near `2^{256}`).
+
+0. **Reformulation** `[P]` (§262): bad `γ` = pierced set = torsion locator in the window kernel; only the torsion of the locator matters.
+1. **Descent and dichotomy** `[P]` (§§262–271): every bad `γ` is (B) an evaluator ratio at a jointly-good periodic set of the descended pencil at
+   some level, counted by interleaved lists down the tower times `t`, or (C) carried by a pair-free witness (twist > rung). One-class pencils
+   have no twists at all (§273 A).
+2. **Exact half (the structured part over `Z[ζ]`)** `[P ⇐ Freiman step]` (§273): census `≤ c(t,g)·n^{D(f)}` by uniform Laurent; a torsion coset
+   is pierced iff the window functionals kill the record variety's hull, whose codimension is the number of Lam–Leung cancellations in the
+   subset-sum histogram of the exponent vectors. **Missing:** (2a) *large defect ⟹ periodic sublattice* (additive combinatorics over `Z^D` with
+   signs, Freiman/BSG), (2b) the product count on periodic cosets in general (KKH for coordinate lines, §116; general periodic cosets open).
+   First move: census of relation lattices with defect `≥ g` at conductors 32–64, to see whether any non-periodic lattice reaches the defect.
+3. **Field half, sparse pencils and low layers** `[P ⇐ (EQ)]` (§270): Weil kernel times cyclotomic unit; random to `p^{−δ}` given Bourgain-type
+   equidistribution of odd sparse polynomials on `μ_n`. **Missing:** the exact citation and hypotheses of (EQ) for exponents `1, 3, …` on `μ_{2^K}`,
+   and the passage from single layers to the window functionals of a sparse syndrome (finitely many records per functional: same argument).
+4. **Field half, dense pencils, pair-free witnesses** `[C]` — **the open problem.** Random pencils are safe by counting (expected witnesses
+   `p^{2m}C(n,t)p^{1−g} ≪ p^{2m}`), sparse pencils by 3; the worst case needs an **inverse theorem**: a pencil with `≥ 2^{127}` pair-free witnesses has
+   a large spectral component on one frequency class (is nearly sparse). Shape of a proof: the pair-free count as a uniformity-type functional of
+   the syndrome; large value ⟹ correlation with a structured pencil ⟹ descent. Test first: how fast the pair-free count of a sparse pencil
+   collapses to random under a dense perturbation at small `p` (if immediately, the dichotomy is sharp and an inverse theorem is plausible).
+   Fallback, weaker but valuable: the prize for all pencils outside an explicit sparse family, plus random pencils.
+5. **Named primes** `[T]` (§§55, 272): lattice-generic at every 2-power level by the Gaussian heuristic; the field half as a theorem over
+   `Z[ζ][1/R]` with a finite census at the resonant primes `R` (§59); checks A and B show no full-base resonance and constant-factor small-support excess.
+6. **Certificate.** Attack half and the structured census at the bottom level are finite computations over `Z[ζ]` (Lean-certifiable); steps 3 and
+   5 cite Bourgain; step 4 is the part that is a theorem still to be found.
+
+**What to do first:** (2a) census at 32–64; the (EQ) citation; the perturbation test of step 4. Do-not-repeat: metric/SDP bounds (dead at the answer
+point, §268); the rung-complex UCT (§55); single-configuration inductions between 2 and `p` (§57). Next free letter o026sy.
+
 
 ## 2026-10-15 §262 (symbolic only, no harness): the prize in one chain, the ℓ-fold descent in the key-equation basis, and the one lemma left
 
