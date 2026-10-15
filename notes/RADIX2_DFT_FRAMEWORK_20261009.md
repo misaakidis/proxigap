@@ -12094,5 +12094,46 @@ Cauchy–Schwarz form makes exact piercing an equality case, and equality cases 
 theorem again, with the Gram determinant as the explicit function on `G_m^t`. And the Verblunsky transform is a candidate for the "transform
 that makes periodicity a sparsity" asked for in §32, nonlinear but triangular. The prize is not proved.
 
+## 266. Duality, three ways: restriction against extension by zero, the reciprocal lattice of the polygon lattice (resonance is a short dual vector, the random term is Poisson's zero term), and what is covariant in the chain `[P]` / `[D]`, symbolic only, no harness
+
+**1. Dual space: the descent is an adjunction** `[P]`. Words are vectors, dual codewords are covectors, `γ` is a scalar. Restriction to an
+agreement set `res_A : F^n → F^A` is dual to extension by zero `𝔢_A ↪ (F^n)^*`, so `(C|_A)^⊥ = C^⊥ ∩ 𝔢_A`: the `g` piercing functionals are the
+dual codewords supported on `A`, which is §262.1 in one line. The fold `ψ : μ_n → μ_{n/ℓ}` pulls words back (`ψ^*F = F(x^ℓ)`, the one-class
+words) and pushes functionals forward (`ψ_*u(Y) = Σ_{x^ℓ=Y} u(x)`), with `⟨ψ^*F, u⟩_n = ⟨F, ψ_*u⟩_{n/ℓ}`; since `ψ^*RS[μ_{n/ℓ},k'] ⊂ RS[μ_n, ℓk']`,
+annihilators push forward, `ψ_*(C_n^⊥) ⊂ C_{n/ℓ}^⊥`. Sets push forward (`E ↦ E^ℓ`) and periodic sets are pullbacks (`E = ψ^{−1}Ē`). The exact
+descent of §262.3 is the naturality of the pairing under this adjunction, and the twist is exactly the failure of a set to be a pullback.
+Covariance in the chain: under the shift `x ↦ ζx` words transform by `f(ζx)`, syndromes by `a_l ↦ ζ^{k+l}a_l` (covariantly, frequency by
+frequency), sets by `E ↦ ζ^{−1}E`, records by `e_j ↦ ζ^{−j}e_j`, and `γ` is invariant for a one-class pencil (§264.3) and scales by `c₂/c₁`
+otherwise. The Christoffel function of §265 is the dual norm of the evaluation covector `δ_x` on `C|_A`: the contravariant size of a point.
+
+**2. Reciprocal lattice: resonance is a short dual vector** `[P]`. Let `ω` be a primitive `N`-th root of unity in `F_p` and `L_ω = {c ∈ Z^N :
+c(ω) ≡ 0 mod p}` the polygon lattice of §32, index `p` in `Z^N`. Its reciprocal lattice is
+
+    L_ω^* = Z^N + Z · v_ω/p,      v_ω = (1, ω, ω², …, ω^{N−1}) (integer representatives),
+
+one generator beyond `Z^N`, the moment-curve vector of the polygon divided by `p`. Poisson summation on `L_ω` against a box `B = Π_j B_j` of
+integers (finite form, exact):
+
+    #(L_ω ∩ B) = |B|/p + (1/p) Σ_{a ∈ F_p^×} Π_{j<N} D_{B_j}(aω^j/p),      D_{B_j}(θ) = Σ_{c∈B_j} e(cθ).
+
+The zero term is the random count `|B|/p`. The `a`-th term is a product of `N` Dirichlet kernels evaluated along the coset `a·μ_N` of the
+polygon in the additive circle of `p`; it is large only when `aω^j mod p` is small for most `j`, i.e. when the coset is concentrated near `0`,
+which is precisely a short vector `a v_ω/p mod Z^N` of the reciprocal lattice. For `B = {±1}^N` the kernel is `2cos(2πaω^j/p)` and the identity
+is the free-layer count of §261, `(2^N + N·Tr u)/p`: the cyclotomic unit there is the `a`-sum collected into Galois orbits, and the excess
+`N·P_max/p` is the most concentrated coset, the shortest dual vector. A short dual vector `v` layers the lattice into the hyperplanes
+`⟨c, v⟩ ∈ Z`, so a resonant prime is one whose polygon lattice is layered, and the Boolean points of the box then sit on few layers. The
+Mahler measure of `1 + z` is `0`, so for a non-concentrated coset the product of cosines has typical size `e^{O(√N)}`, negligible against
+`2^N`: at the free layer the field half holds at every prime with an exact error term indexed by the concentrated cosets.
+
+**3. What this says about the field half** `[D]`. The "random term" of (Twist) is Poisson's zero term, and the corrections are indexed by the
+reciprocal lattice, i.e. by the cosets `a·μ_N ⊂ F_p^×` and their concentration in short intervals of the additive circle: the classical
+problem of multiplicative subgroups in short intervals (Bourgain, Konyagin, Shparlinski), where the known bounds are of the shape `p^{−ε}`
+for `N > p^{ε}`. At the free layer the box is a box and Poisson is exact; at layer `j` the box is replaced by the image of the cube under the
+subset-sum map, which is not a box, and the Dirichlet kernels are replaced by the lane's Boolean exponential sums; the Gaussian heuristic
+of open item (2) is Poisson summation with a Gaussian weight on the histogram box, and its validity is the non-concentration of every
+coset. Transference (Banaszczyk, `λ_1(L)λ_N(L^*) ≤ N`) ties the shortest Boolean relation of a named prime (its radix block, §260) to the
+covering radius of the reciprocal lattice, which is the quantitative form of "a structured prime is a layered lattice". The prize is not
+proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*

@@ -1548,3 +1548,18 @@ the twisted syndromes are the orthogonal-polynomial coefficients of the word in 
 the two words, projected onto the high-degree orthogonal polynomials of `A`, are parallel, an equality in Cauchy–Schwarz. Periodic sets have
 sparse Verblunsky sequences, `α_j = 0` unless `j ≡ −1 mod ℓ`, so the Schur transform of a set makes its period a sparsity and its twist the
 rest. The prize is not proved.
+
+## 38. Duality: the descent is an adjunction, resonance is a short reciprocal vector, the random term is Poisson's zero term
+
+Words are vectors, dual codewords are covectors, `γ` is a scalar. Restriction to an agreement set is dual to extension by zero, which is why
+the piercing functionals are the dual codewords supported on the set; the fold pulls words back and pushes functionals forward, and the
+pairing is natural, which is the exact descent; periodic sets are pullbacks and the twist is the failure to be one (framework §266.1).
+
+The polygon lattice `L_ω` of §32 has reciprocal lattice `Z^N + Z·v_ω/p` with `v_ω` the moment-curve vector of the polygon. Poisson summation
+on it against any box is exact and finite: the count is `|box|/p` plus one term per nonzero `a ∈ F_p`, a product of `N` Dirichlet kernels along
+the coset `a·μ_N` in the additive circle. The free-layer count of §261 is this identity with the cube as the box, the cyclotomic unit is the
+`a`-sum in Galois orbits, and the excess is the most concentrated coset, the shortest reciprocal vector. So resonance is a short dual vector,
+a resonant prime is a layered lattice, and the random term of the field half is Poisson's zero term. What is open is the higher layers,
+where the box is the image of the cube under the subset-sum map and the Dirichlet kernels become Boolean exponential sums; the
+non-concentration of every coset of `μ_N` below the Weil scale, the subgroups-in-short-intervals problem, is the field half in its oldest
+form. The prize is not proved.
