@@ -13200,5 +13200,75 @@ not to the rate-½ piercing, where supports are `n/2` and the uncertainty princi
 random term `2^{−10^6}`) is algebraic, not analytic, and open; the gap-of-a-product form `(X^d + γ)Λ_E` lacunary (§286) is its cleanest
 statement for monomial pencils. The prize is not proved.
 
+## 289. Three pictures and one definition of resonance: the Pythagoras tree is the fold tower (Parseval at every node, periodicity depth is the stick at the root, accident is the right angle, the integral tree's torsion is `2` per internal node), the pizza theorem is fold-then-Nyquist (its proof is one antipodal fold followed by band-limited cancellation, and its failure at four cuts is the bottom of the tower), the needle is the pencil as a line in syndrome space threading the `t`-secant planes of the polygon on the rational normal curve, and resonance is coherence of two periodicities, of which the problem has three kinds `[P]` / `[C]` / `[D]`, symbolic only, no harness
+
+**The Pythagoras tree** `[P]`. At each node of the radix-2 tower a string `W` of length `2m` splits into its fold `F = W(·) + W(· + m)` and its
+imbalance `Δ = W(·) − W(· + m)`, and `‖W‖² = (‖F‖² + ‖Δ‖²)/2`: a right triangle with hypotenuse `‖W‖` and legs `‖F‖/√2, ‖Δ‖/√2`. The square on
+the hypotenuse is the energy at the node and the two leg-squares are the energies of the two children; Parseval is the conservation of
+area level by level, which is the Pythagoras tree of depth `K` with the right angle split by the node angle `θ`, `tan θ = ‖Δ‖/‖F‖`. The leaves
+are the `n` frequencies and the leaf areas are the power spectrum. Three readings of the shape:
+
+- *Periodic is a stick.* A periodic string has `Δ = 0` at the root, `θ = 0`, all area in the fold branch, and the same at every level down to
+  its period: the periodicity depth of §281 is the length of the stick at the root. A twist is the first node whose imbalance branch has area.
+- *Accident is the right angle.* In the certificate's fold plane the two legs are `T` (certificate) and `D` (anti-certificate), the node angle is
+  the Cayley parameter `ρ = (T + ζD)/(T − ζD)` of §170, and `ρ = −1` is `θ = 90°`: all area in the imbalance leg. Depth at 2 is the `2`-adic
+  closeness to the right angle (§170, claim 4), and at `p` the angle is a fair dart on the multiplicative circle (§170, claim 2). The tree
+  interpolates between the exact half (`θ = 0`, sticks, torsion cosets) and the accidents (`θ = 90°`).
+- *The integral tree.* Without the `1/√2`, the butterfly `(a, b) ↦ (a + b, a − b)` is the index-2 sublattice `{u ≡ v mod 2}`, rotation by `45°` and
+  dilation by `√2`; the unitary tree scales sides by `1/√2` per level and its leaves have side `1/√n`, the unitary DFT's normalisation, while
+  the integral tree keeps side `1` and its leaf lattice is coarser by `√n`. A complete binary tree with `n` leaves has `n − 1` internal nodes, and
+  **the torsion of the integral DFT is the product of one factor `2` per internal node**: `|Q_K| = 2^{n−1}` (§282) is the count of butterflies.
+  The `1/√2` that the unitary tree needs at every node is the ramified `π`: `√2 ∈ Z[ζ_8]`, so over `O` the energy-preserving butterfly is
+  integral up to the uniformiser, and the Pell/fold-plane coordinates of the lane are the unitary tree's coordinates.
+
+The conjectured structure of `Q_K` (§282) reads in the tree as one cyclic summand per node of the fold tree of order `2^{height}`: equivalently
+
+    Q_K  ≅  ⊕_{d | n, d < n} (Z/(n/d))^{φ(d)}  =  ⊕_{d < n} O_d/(n/d)O_d   `[C]`,
+
+each proper component reduced modulo the number of levels above it (`Σ_{d<n}φ(d) = h` summands, exponent `n`, order `2^{Σφ(d)log₂(n/d)} = 2^{n−1}`,
+the three proved invariants), and the restatement `2Q_K ≅ Q_{K−1}` (doubling every summand and adding `(Z/2)^{h/2}` for the new component)
+is what remains to prove.
+
+**The pizza theorem** `[P]`. Cut a disc by `n = 4k` equally spaced chords through a point `P` off centre; for `k ≥ 2` the alternating sum of
+the slice areas vanishes. The proof is the tower: with `r(θ)` the distance from `P` to the circle in direction `θ`, `r(θ)²` has a part odd
+under `θ ↦ θ + π` (the square-root term) and an even part `R² + d²cos 2(θ − α)`; the antipodal pairing `(j, j + 2k)` has equal signs in the
+alternating sum, so the odd part cancels (the fold kills the twist) and what remains is the alternating sum over `2k` equally spaced angles of
+a trigonometric polynomial of degree `2`, which vanishes unless the harmonic `2` aliases to the sign character of order `2k`, i.e. unless
+`2k = 2`. **Fold once, then Nyquist.** This is the balance theorem's cousin at the bottom character: the balance theorem says the top
+component vanishes iff the string is antipodally symmetric (comb spectrum, no odd frequencies); the pizza theorem says the sign character
+vanishes when the folded string is band-limited below it. Its failure at four cuts, where the band reaches the Nyquist frequency, is the
+bottom of the tower, where strings are short and the balance equation has genuine solutions, the ternary family `3^{N/2}/N` of §116: the
+attack half of the prize is the regime where the pizza theorem fails.
+
+**The needle** `[P]` / `[D]`. Mod the code, a word is its syndrome `s ∈ F_p^{n−k} = F_p^{t+g}`, and the syndrome of a unit error at `x ∈ μ_n` is
+`v_x = (x^k, …, x^{n−1})`, the point `x` of the rational normal curve of degree `t + g − 1`. A word is `t`-close with error set `E` iff its syndrome
+lies in the `t`-secant plane `W_E = span{v_x : x ∈ E}`, a linear recurrence with roots `E` (Prony, Berlekamp–Massey, places §35; the
+recurrence module `K_E` of §283 is `W_E`). The pencil is the line `s₁ + γs₂`, the needle, and **a bad `γ` is an incidence of the needle with one
+of the `C(n, t)` secant planes of the polygon's points on the curve**. A line meets a `(t−1)`-plane in `P^{t+g−1}` in codimension `g − 1`, which is
+Buffon's needle in this space: the random term `p^{1−g}` is the probability that a random needle crosses a fixed plane. The shift `x ↦ ζx` acts
+on the curve as the torus element `diag(ζ^k, …, ζ^{n−1})`, the polygon is a torus orbit, and the attack pencils are the lines that are
+eigen-lines of a subgroup of the torus (§281): needles aligned with the arrangement, threading `2^{124}` planes. Beyond Johnson the planes are
+no longer in general position with respect to each other (`|E ∪ E'| > t + g` for the attack lists, so `W_E ∩ W_{E'} ≠ W_{E∩E'}`), which is why the
+pairwise arguments stop there. The inverse theorem is a Furstenberg-type rigidity: a needle threading many secant planes of a torus orbit
+is torus-symmetric. Dvir's polynomial method (a low-degree polynomial vanishing on a small set vanishes along every line in it) does not
+transfer: the relevant polynomials in the configuration have degree `t`, the configuration space is a cube with `2^n` points inside a field of
+size `2^{256}`, and the needle meets the arrangement in `2^{128}` points out of `p`, a fraction no polynomial of controllable degree sees.
+
+**Resonance** `[D]`. In every use the word means one thing: *two periodicities are coherent, so a character sum does not cancel because its
+phases lie on a lattice.* For the DFT it is a signal with an integer number of periods in the window, one bin, no leakage, the Dirichlet
+kernel collapsed; off the lattice, leakage. The problem has three kinds:
+
+1. *Configuration against the tower* (archimedean and 2-adic): a string coherent with the fold, a stick in the Pythagoras tree, a picket
+   fence, the equality case of the uncertainty principle (§285). This resonance is the exact half, wanted and completely described: torsion
+   cosets, orbits, the Burnside census.
+2. *Polygon against the additive circle* (unramified): the multiplicative angles `m/n` coherent with the additive angles `ω^m/p`, a radix
+   progression of positions, a short vector of the prime ideal `𝔭` (§287), the product of Dirichlet kernels along a coset not cancelling (§38).
+   This resonance is the failure mode of the field half; it is a property of the prime, and §288 bounds its density by `2^{−93}`.
+3. *Needle against the arrangement* (the pencil): a line threading many secant planes. The attacks are needles with kind-1 resonance; the
+   prize is the claim that kind 3 never occurs without kind 1 at a non-resonant prime: that is the inverse theorem in one sentence.
+
+The DFT's own resonance, a function equal to its transform, is the self-dual comb of period `√n`, the configuration that is its own
+spectrum, the midpoint of the tower; the attack families at the answer point sit lower, at period `2^{13}` in `2^{20}`. The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*

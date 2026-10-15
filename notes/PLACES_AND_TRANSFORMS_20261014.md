@@ -2741,3 +2741,31 @@ integral transform is the Walsh–Hadamard transform with the same butterfly tor
 independent chance, which is the gcd of values of two coprime polynomials at torsion points, which is the Fitting ideal, which is (F). And
 the top level is not a distribution question at all: the random term there is `2^{−10^6}`, and what is needed is that the lacunary product
 `(X^d + γ)Λ_E` has no pair-free solutions, an algebraic statement that nothing in the chain reaches. The prize is not proved.
+
+## 89. Three pictures: the tree, the pizza, the needle; and what resonance means
+
+**The Pythagoras tree is the tower.** At every node a string splits into its fold and its imbalance, and the energies make a right triangle:
+Parseval is the area conservation of the Pythagoras tree. A periodic string is a stick, all area in the fold branch for as many levels as its
+period, and the length of the stick is the periodicity depth. An accident is the right angle, all area in the imbalance leg; the lane's depth
+is how close to a right angle the node is, 2-adically, and at the field prime the angle is a fair dart. The integral tree has no `1/√2`, so
+each butterfly coarsens the lattice by a factor `2`, and the torsion of the DFT over `Z` is one factor `2` per internal node of the tree:
+`2^{n−1}`. The carry conjecture reads as one cyclic summand per node, of order two to the height of the node.
+
+**The pizza theorem is fold-then-Nyquist.** Its proof pairs antipodal slices, which kills the part of the radius that is odd under a half
+turn, the twist, and then applies band-limited cancellation to what remains, a degree-two harmonic against the sign character, which works
+whenever the number of cuts exceeds four. The balance theorem is the same mechanism at the top character; the pizza theorem is it at the
+bottom one. Where the pizza theorem fails, at four cuts, the harmonic reaches the Nyquist frequency, and that is the bottom of the tower,
+where the balance equation has its genuine solutions, the ternary family. The attack half of the prize is the regime where the pizza theorem
+fails.
+
+**The needle is the pencil in syndrome space.** Modulo the code a word is a point of a space of dimension `t + g`, a unit error at a vertex
+is a point of the rational normal curve, and a `t`-close word is a point on a `t`-secant plane of the polygon's points. The pencil is a line, a
+bad `γ` is the line meeting one of the planes, and the random term is Buffon's needle: the chance that a random line crosses a fixed plane of
+codimension `g`. The shift is a torus acting on the curve, the polygon is an orbit, and the attacks are the lines that are eigen-lines of a
+subgroup, threading `2^{124}` planes. The inverse theorem says a needle that threads many planes of a torus orbit is itself torus-symmetric.
+Dvir's method does not carry over; the degrees are too high and the set too thin.
+
+**Resonance.** Two periodicities coherent, so phases lie on a lattice and a character sum does not cancel. The problem has three kinds: the
+configuration coherent with the tower (a stick, the exact half, completely described), the polygon coherent with the additive circle (a
+radix prime, the failure mode of the field half, now with a density bound), and the needle coherent with the arrangement (the attack). The
+prize is the claim that the third kind never happens without the first, at a prime free of the second. The prize is not proved.
