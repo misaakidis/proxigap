@@ -2386,3 +2386,34 @@ orphans at level `n/2` (`A(ω²) = B(ω²) = 0`, the descended, periodic case) o
 `A(ω²) = −ω·B(ω²)`: **the twist is the twiddle condition**, the `γ`-map of §269 in the FFT's language, the twiddle being the sheet. Digits
 in any other base along the fold are this same binary index map; the only positional systems in the problem are base 2 on angles and
 base `p` on values, and they never meet. The prize is not proved.
+
+## 74. Carries and positions at p: the Fourier transform is evaluation at the base, the inherited carry is antipodal annihilation, the new carries are the short vectors of the polygon lattice, and positional means geometric positions on the additive circle
+
+**The transform is the digital operation** `[P]`. A record is `e_j(T) = Σ_m A_j(m)ζ^m`: the subset-sum histogram `A_j` is a digit string, the
+vertices `ζ^m` are the positions, and the record is "the number with digits `A_j` in base `ζ`", which is the Fourier transform of the string at
+the frequency `ζ`. Four digit systems are four choices of base for the same string: base `ζ` on the unit circle (Fourier: cyclic positions),
+base `e^{−s}` inside the disc (Laplace: positional, overflow carries `β·1_m = 1_{m−1}`), base `π = ζ − 1` (the 2-adic expansion: positional,
+Pascal carries, §45), and base `ω` modulo `p` (the reduction `ζ ↦ ω`: cyclic positions, the system of §73). So the exact mechanisms of the
+`ζ`-ary system at 2 are the ones that survive at `p`, and the mechanisms of the `π`-ary system are the ones that do not.
+
+**Positions at `p`.** The positions of base `ω` are the vertices `ω^m ∈ F_p`, and as points of the additive circle they sit at `ω^m/p mod 1`. A
+digit system is positional when its positions form a geometric progression, `1/p, 2/p, 4/p, …`, which happens exactly when `ω` is a small
+integer: **resonance is the positions of the polygon lining up geometrically on the additive circle**, the concentrated coset of §38 seen
+as a place-value system. At a generic prime the positions are scattered (the equidistribution of §§38, 53) and there is no place value.
+
+**Carries at `p`** `[P]`. In base `ζ` over `Z[ζ]` the digit set `{−1, 0, 1}` is not closed under addition and the carry rule is not an overflow
+but an annihilation: `ζ^m + ζ^{m+N/2} = 0`, a unit at a position plus a unit at the antipodal position is zero, and Lam–Leung (§263) says this
+is the *only* carry rule of a 2-power polygon: a string represents `0` iff it is antipodally balanced. This rule survives reduction
+(`ω^{N/2} = −1`), so **the antipodal carry is inherited at `p`**. The new carries at `p` are the representations of `0` that are not antipodal:
+the vectors of the polygon lattice `L_ω = {c : c(ω) ≡ 0 mod p}` outside the ideal `(x^{N/2} + 1)`, and the representation of the integer `2`,
+`2 ≡ Σ d_mω^m`, is the carry rule `1 + 1 = (that string)`. At a radix prime the string is short and local (`2 = ω` at `ω = 2`, or `2^8 − 2^4 + 1 = 0`
+at `241`: a three-position rule), and the system is positional; at a generic prime the shortest representation of `2`, and of every small
+integer, is a generic vector of a lattice of determinant `p` in dimension `N`, long and global, and every carry involves the whole string.
+**The field half is the statement that all new carries are long**: the Gaussian heuristic for `L_ω` (§38), the absence of short vectors
+(§55), the non-concentration of cosets (§53), in one phrase.
+
+**The fold is the butterfly, with the carries.** By §73, `c(ω) = A(ω²) + ω·B(ω²)`; the inherited antipodal carry at level `n` becomes, after
+the fold, the pair `(A, B)` with `A` and `B` each antipodally balanced in base `ω²` (positions `ω^{2m}`, antipode `ω^{2m+N/2}`), and the twist
+is the twiddle condition `A(ω²) = −ωB(ω²)`, a carry between the two halves through the base itself. The representation count `r(v) = #{c :
+c(ω) = v}` has additive Fourier transform `Π_m(1 + ψ(λω^m))`, the free layer of §261: the redundancy profile of the digit system is the
+twisted free layer, Dirichlet-kernel-like when positional and a small unit when not (§§38, 47). The prize is not proved.
