@@ -2902,3 +2902,23 @@ parts irrelevant, one turn per fold is the exponent, and the answer point is whe
 
 **Which do not.** Weil on a subgroup below `√p`, Guruswami–Sudan beyond Johnson, Gowers norms at degree `t`, Dvir without a low-degree
 vanishing polynomial. The residue stands as in §94. The prize is not proved.
+
+## 96. A prediction tried: linearise the cube by its odd moments
+
+**The prediction.** The locator of a sheet pattern is the square root of the folded locator times the exponential of the odd power sums,
+and the odd power sums are linear in the signs. So the sheet cube maps linearly, and injectively, into the space of odd moments, the pierced
+patterns are the preimage of a variety of codimension `g`, the Fourier transform of the cube's image is a product of cosines, which is the
+free layer of §270 with its polynomial named, and the Fourier transform of the variety is the Weil kernel. The elegant technique would be
+Plancherel plus Deligne: main term the random count, error controlled by square-root cancellation on the variety.
+
+**The trial.** The error is at most the square root of the cube's size times the largest Fourier coefficient of the variety. Perfect
+square-root cancellation on the variety gives `p^{(h/2 − g)/2}`; the main term needs `2^{h/2}p^{−g}`. The gap is `2^{63h}`. The cube has `2^h` points
+in a space of `p^{h/2}`, a density of `2^{−127h}`, and Fourier analysis cannot count the points of a set that thin on any variety, however
+well the variety behaves. The technique is dead on arrival, and the computation says why: the hardness is not in the variety, it is in the
+thinness of the set of configurations. For words with arbitrary error values the set is the whole space and the count is trivial.
+
+**What survives.** Distinct sheet patterns have distinct odd moments, and the odd moments are the twist. The attack mechanism in one
+sentence: one frequency class modulo the period kills every polyphase sub-pencil but one, so periodic sets need no link, and a band shorter
+than the period gives the survivor rung one, so every periodic set is a witness. And the smallest form of the inverse theorem, with no `γ`
+and no cube in it: a quadric in record space that contains a positive fraction of the divisors of `X^N − 1` must be invariant under the
+torus. That is the next prediction to try. The prize is not proved.

@@ -13699,5 +13699,64 @@ Meshulam (uncertainty on the chain), Berlekamp–Massey (the Padé module), Eago
 unity), `q`-Lucas and Kummer (arcs), Weyl–Myerson (the limit), and the Weil representation (the two cycles); all are on the page, and the
 residue (H) of §294 stands. The prize is not proved.
 
+## 296. A prediction and its trial: the odd-moment linearisation of the sheet cube. Exact: the locator of a sheet pattern is the square root of the folded locator times the exponential of the odd power sums, the odd-moment map is linear on the cube and injective, and the Fourier transform of its image is the free layer of §270. Predicted: Fourier analysis in moment space with Deligne's bound on the bad variety gives the random term. Trial: the error term exceeds the main term by `2^{≈63h}` even with perfect square-root cancellation, because the cube has `2^h` points in a space of `p^{h/2}`; no Fourier-analytic argument in moment space can work `[P]` / `[X]` / `[D]`, symbolic only, no harness
+
+**The exact part** `[P]`. Over the base points `Y ⊂ μ_h` (`|Y| = h − g = t`) with chosen roots `a_y`, `a_y² = y`, and a sheet pattern `s ∈ {±1}^Y`,
+`E_s = {s_ya_y}`. Taking logarithms modulo `X^N`, `N = t + g = h < p`,
+
+    Λ_{E_s}^{rev}(X) = Π_y (1 + s_ya_yX) = exp( Σ_{m≥1} (−1)^{m−1} X^m/m · Σ_y s_y^m a_y^m )
+                     = √( Π_y (1 − yX²) ) · exp( Σ_{m odd} p_m(E_s) X^m / m ) ,
+
+since `s_y^m = 1` for even `m` (giving the even power sums of `Y`, i.e. the square root of the folded locator `Λ_Y^{rev}(X²)`) and
+`Σ_y s_y a_y^m = Σ_{x∈E_s} x^m = p_m(E_s)` for odd `m`. **The sheet dependence of the locator is entirely through the odd power sums of the
+configuration**, §263's "odd power sums belong to the twist" and §276's `½log(u(−q)/u(q))` in one formula, exact over any field of
+characteristic `> N`. The odd-moment map
+
+    P : {±1}^Y → F_p^{h/2} ,   P(s) = ( p_m(E_s) )_{m odd < h} = Σ_y s_y c_y ,   c_y = a_y·(1, y, y², …, y^{h/2−1}) ,
+
+is the restriction of a linear map whose matrix is a scaled Vandermonde in the distinct `y`, hence of full rank `h/2` on any `h/2` columns. It
+is **injective on the cube**: `P(s) = P(s')` gives equal power sums `p_m` for all `m < h` (the even ones agree automatically), hence equal
+`e_1, …, e_t` by Newton (`t < h < p`), hence `Λ_{E_s} = Λ_{E_{s'}}` and `s = s'`. The pierced patterns are therefore `P^{−1}(𝔅_γ)` with
+
+    𝔅_γ = { v ∈ F_p^{h/2} : the g window coefficients of  √Λ_Y^{rev}(X²) · exp(Σ_{m odd} v_m X^m/m) · ŝ_γ(X)  vanish } ,
+
+a variety defined by `g` polynomials in `h/2` unknowns (the coefficient of `X^j` in the exponential is a polynomial in `v` of weighted degree
+`j`, ordinary degree `≤ j`), of codimension `g` and size `≈ p^{h/2 − g}`. The Fourier transform of the cube's image factorises because the map
+is linear and the cube is a product:
+
+    F(λ) := Σ_s ψ(λ·P(s)) = Π_{y∈Y} 2cos( 2π a_yQ_λ(y)/p ) ,   Q_λ(y) = Σ_{r < h/2} λ_{2r+1} y^r ,
+
+which is the twisted free layer `Π 2cos(2πQ(x_v)/p)` of §270 with the polynomial `Q_λ` named: the free layer is the Fourier transform of the
+sheet cube in odd-moment coordinates, and §270's "Weil kernel" is the Fourier transform of the bad variety.
+
+**The prediction** `[X]`. By Plancherel, `#{s pierced} = p^{−h/2} Σ_λ 1̂_{𝔅_γ}(λ) F(λ)^*`. The term `λ = 0` is `p^{−h/2}|𝔅_γ|·2^t ≈ 2^t p^{−g}`, the
+Cohen–Lenstra count. The prediction was that Deligne's bound on the exponential sums defining `1̂_𝔅(λ)` (square-root cancellation in
+dimension `h/2`, `|Σ_v ψ(μ·F(v) − λ·v)| ≤ (D − 1)^{h/2} p^{h/4}` for a nonsingular leading form) would control the rest.
+
+**The trial** `[P]`. The error is at most `p^{−h/2}·max_{λ≠0}|1̂_𝔅(λ)|·Σ_λ|F(λ)|`, and by Cauchy–Schwarz and injectivity
+`Σ_λ|F(λ)| ≤ (p^{h/2} Σ_λ|F(λ)|²)^{1/2} = (p^{h/2}·p^{h/2}·#{(s,s') : P(s) = P(s')})^{1/2} = p^{h/2}·2^{t/2}`. So
+
+    error  ≤  2^{t/2} · max_{λ≠0} |1̂_{𝔅_γ}(λ)| ,
+
+and for this to lie below the main term `2^t p^{−g}` one needs `|1̂_𝔅(λ)| ≤ 2^{t/2}p^{−g}` for every `λ ≠ 0`. But `1̂_𝔅(λ)` is a sum of `|𝔅_γ| ≈ p^{h/2−g}`
+unit terms, and even *perfect* square-root cancellation gives `p^{(h/2−g)/2} = 2^{128(h/2 − g)}`, against the requirement `2^{t/2 − 256g} ≈ 2^{h/2}`:
+the method fails by a factor `2^{≈ 63h}` at the prize's parameters, before any question about the nonsingularity of the leading forms. The
+reason is not the variety but the cube: `2^h` points in a space of `p^{h/2}` is a set of density `2^{h}/p^{h/2} = 2^{−127h}`, and a Fourier-analytic
+count of a set's points on a variety needs the set's density to exceed the variety's Fourier decay, `p^{−(h/2−g)/2}`; here it is smaller by
+`2^{63h}`. **No Fourier-analytic argument in odd-moment space can reach the random term, whatever bound is proved for the variety.** The
+same computation shows where the method does work: for configurations with arbitrary error values (words rather than sheet patterns, the
+coset-leader count), the "cube" is all of `F_p^Y` and the count is exact by linear algebra, which is the trivial half of the problem.
+
+**What the trial leaves standing** `[P]` / `[D]`. (i) The factorisation and the injectivity of the odd-moment map are exact and new as
+statements: distinct sheet patterns have distinct odd moments, and the odd moments are the twist. (ii) The attack mechanism in one
+sentence: for a pencil whose words lie in one frequency class modulo `ℓ`, every polyphase sub-pencil but one is zero, so `ℓ`-periodic sets
+need no link, and when the band is shorter than the period the surviving class has rung one, so every periodic set of the right size is a
+witness; a pencil with `c` nonzero classes pays `p^{−(c−1)}` per periodic set unless the `c` class-wise `γ`-maps `Ē ↦ −u^{(c)}(Ē)/w^{(c)}(Ē)` coincide
+on most sets. (iii) The smallest form of the inverse theorem: *two rung-one classes have coinciding `γ`-maps on a `2^{−4}`-fraction of the
+`t'`-subsets `Ē` of `μ_N` iff a quadratic form `u^{(c)}w^{(c')} − w^{(c)}u^{(c')}` in the records vanishes on that fraction of the divisor set `V_N`*;
+the claim to prove is that a quadric containing a positive fraction of `V_N` is torus-invariant (weight-homogeneous, `q_{jj'} ≠ 0` only for
+`j + j'` constant modulo `N`), which forces the two classes to be proportional words. This is a statement about quadrics and the divisor set
+alone, with no `γ` and no cube, and it is the next prediction to test. The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
