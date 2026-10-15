@@ -12601,5 +12601,33 @@ conclusion stands. What does not survive is the claim that this places the polyg
 variable needs a δ-ring, the unramified `W(F̄_p)`, and the 2-adic lane's ring is precisely the ramified one where that structure fails.
 Buium's `δ_p` at `p` (§275, second part) is unaffected: `p` is unramified in `Z[ζ_n]` and `φ_p = id` is a genuine lift. The prize is not proved.
 
+## 279. (E) at one record: the class descent of a vanishing record, and the theorem that a pair-free set never has a vanishing record at layers 1, 2, e−2, e−1, at every 2-power conductor `[P]`, symbolic only, no harness
+
+*`n = 2^K`, `h = n/2`, `E ⊂ μ_n` pair-free (`E ∩ −E = ∅`), `|E| = e`. Split by the parity of the exponent: `E = E_0 ⊔ E_1` with `E_0 = E ∩ μ_h` and
+`E_1 = ζ_n·E_1'`, `E_1' ⊂ μ_h`; both `E_0` and `E_1'` are pair-free subsets of `μ_h` (an antipodal pair in either is one in `E`).*
+
+**The class descent of one record** `[P]`. `Z[ζ_n] = Z[ζ_h] ⊕ ζ_n·Z[ζ_h]` (the minimal polynomial of `ζ_n` over `Q(ζ_h)` is `x² − ζ_h`), and
+`Λ_E^{rev}(Z) = Λ_{E_0}^{rev}(Z)·Λ_{E_1'}^{rev}(ζ_nZ)`, so `e_j(E) = Σ_{a+b=j} e_a(E_0)·ζ_n^b·e_b(E_1')`, and the two components give
+
+    e_j(E) = 0   ⟺   Σ_{b even} ζ_h^{b/2} e_{j−b}(E_0) e_b(E_1') = 0   and   Σ_{b odd} ζ_h^{(b−1)/2} e_{j−b}(E_0) e_b(E_1') = 0 :
+
+one vanishing record at level `n` is two polynomial relations at level `h` between the records of the two exponent classes. This is §262.3
+for a single record, with the twist carried by the odd-`b` relation.
+
+**Theorem** `[P]`. *For every `K` and every pair-free `E ⊂ μ_{2^K}` with `e ≥ 2`: `e_1(E), e_2(E), e_{e−2}(E), e_{e−1}(E)` are all nonzero.*
+
+*Proof.* Layer 1 is §263 Theorem 1: `e_1(E) = 0` forces `E = −E`. Layer 2: the odd-`b` relation is `e_1(E_0)·e_1(E_1') = 0`, and `Z[ζ_h]` is a domain,
+so `e_1(E_0) = 0` or `e_1(E_1') = 0`; by Theorem 1 at level `h` a vanishing first record of a nonempty pair-free set is impossible, so one class
+is empty: `E ⊂ μ_h`, or `E = ζ_nE_1'` with `e_2(E) = ζ_h e_2(E_1')`. Either way a pair-free subset `F ⊂ μ_h` of the same size `e` has `e_2(F) = 0` one
+level down. Induct on `K`: a pair-free set in `μ_h` has at most `h/2` points, so the descent stops with a contradiction as soon as `e > h/2`, and
+at `K = 2` the pair-free sets of size `2` in `μ_4` are `{1, ±i}` and `{−1, ±i}` with `e_2 = ±i ≠ 0`. Layers `e − 1` and `e − 2`: inversion `x ↦ x^{−1}`
+is a Galois automorphism, `E^{−1}` is pair-free, and `e_{e−j}(E) = e_e(E)·e_j(E^{−1})` with `e_e(E)` a root of unity. ∎
+
+**Status of the middle layers** `[D]`. For `j = 3` the two relations are `e_2(E_0)e_1(E_1') + ζ_he_3(E_1') = 0` and `e_3(E_0) + ζ_he_1(E_0)e_2(E_1') = 0`;
+each has two terms, so the domain argument no longer isolates a vanishing first record, and the induction does not close by itself. Check A
+of §272 says no pair-free set of size `≤ 8` has a vanishing record at any layer at conductor 32, and the count law gives the result for the
+sections of the rigid fold modulo the tie (§257). The single-record form of (E) is therefore proved at the four extreme layers for all sizes
+and conductors, and open at the middle layers, where the lane's content bound is the only tool. The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*

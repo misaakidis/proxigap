@@ -2489,3 +2489,13 @@ not exist there; the identification of `δ₂` with the alternating energy and t
 convolution of §255, which never needed a derivation. The octave equation and "harmonicity is periodicity" of §72 stand with the Graeffe
 operator in place of a Frobenius; the `p`-derivation of §70 stands, `p` being unramified. None of this touches §76: balance, the butterfly
 and the polygon lattice are what the proof skeleton uses, and (E) and (F) are its final form. The prize is not proved.
+
+## 78. One record, two classes: the second layer never dies on a pair-free set
+
+Split a configuration by the parity of its exponents and the ring splits with it, `Z[ζ_n] = Z[ζ_h] ⊕ ζ_nZ[ζ_h]`: a vanishing record at level `n`
+becomes two relations at level `h` between the records of the two classes (framework §279). At layer 2 the odd relation is the product of
+the two first records, a domain forces one factor to vanish, the balance theorem forces that class to be empty, and the set descends intact
+one level down until it is too big to be pair-free there. So a pair-free set of size at least two never has a vanishing second record, at
+any 2-power conductor, and by inversion duality never a vanishing `(e−2)`-nd one; layers `1` and `e − 1` are the balance theorem. The middle
+layers have two-term relations and remain open; check A covers sizes up to 8. (E) for one record is proved at the four extreme layers. The
+prize is not proved.
