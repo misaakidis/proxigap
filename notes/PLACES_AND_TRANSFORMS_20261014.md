@@ -2213,3 +2213,40 @@ cosets are invisible to the window (the vanishing DFT minors of §52), and those
 have none, and no FFT. Too much closeness at `2`: all vertices are infinitesimally close to `1`, everything is digits, depth is a weak
 invariant. Too little at `p`: all vertices equidistant, no notion of near, only the two cycles of `F_p^×` and their sum–product interaction.
 The count is wanted at `p`, where the torsion is flat. The prize is not proved.
+
+## 65. Quantization as pushforward, worked out: the fold is a Galois cover, the orphan count is the gauge-invariant part, and the theory is weakly coupled at 2 and strongly coupled at p
+
+**The pushforward** `[P]`. The fold `π : G_m^N → G_m^N`, `x ↦ x²`, is a finite étale Galois cover with group the sheet cube `C = μ_2^N` acting by
+`s·x = (s_vx_v)`, and its fibre over the folded point `V` is the sheet cube of the base. For the Artin–Schreier sheaf `L_ψ(λe_j)` on the total
+space, the trace of the pushforward `π_*L_ψ(λe_j)` at `V` is `Σ_{s∈C}ψ(λe_j(s·x)) = S_j(λ)`: **the Boolean layer sum is the Frobenius trace of
+the fold-pushforward sheaf at the base**, a function of `V` alone (which is why the twisted free layers of §270 did not depend on the
+section), and the orphan count is the trace of `π_*(𝟙_{e_j=0})`, Fourier inversion `(1/p)Σ_λ`. Expanding `s ↦ ψ(λe_j(s·x))` in the characters
+of `C` (Walsh), the sum is `2^N` times the coefficient of the trivial character: **the orphan count is the gauge-invariant projection of the
+record's additive character**, the integral over the `Z/2` gauge field of §63. Deligne's equidistribution for the traces of `π_*L` over
+`V ∈ G_m^N(F_p)` gives the random count for a generic base (the mean square over `V` is `2^N p^N` plus Deligne-small cross terms); the
+polygon is one special point of the folded torus, and the pushforward's value there is the whole question.
+
+**The Hamiltonian** `[P]`. By §60, `e_j(s·x) = Σ_J c_J b_J` with `c_J = (−2)^{|J|} x_J e_{j−|J|}(V ∖ J)` in the Boolean coordinates `b ∈ F₂^N`. So the
+Boolean sum is the partition function `Σ_b ψ(λH(b))` of a `Z/2` spin system on the complete hypergraph of the base with a `|J|`-body coupling
+`c_J` on every subset `J`, at imaginary temperature: a lattice gauge theory on the fold cover, hierarchical along the tower. **At `2` it is
+weakly coupled**: the `d`-body coupling carries `2^d`, `d` turns, so perturbation theory in the coupling `−2` converges and its orders are the
+digits (the dictionary's "digits as degenerate perturbation theory", now exact). **At `p` it is strongly coupled**: `(−2)^d` is a unit, every
+order of interaction enters at the same scale, and there is no expansion. The fold is the renormalisation step that integrates out one
+gauge field (§§264, 271); its fixed points are the periodic configurations.
+
+**The weak-coupling computation** `[P]`. The number of sheet patterns of depth at least `r` turns (content `≥ r`) is the number of `b` with
+`H(b) ≡ 0 mod 2^r`, and modulo `2^r` the Hamiltonian truncates to Boolean degree `r − 1`; Fourier inversion modulo `2^r` gives
+
+    #{b : H(b) ≡ 0 mod 2^r} = 2^{−r} Σ_{λ ∈ Z/2^r} Σ_b e(λ H_r(b)/2^r),
+
+a sum of Boolean Gauss sums of degree `r − 1` with values in `Z/2^r`. For `r = 2` the polynomial is affine and the count is `2^{N − rank}` or `0`
+(the affine subspace of content two, §§22, 254); for `r = 3` it is a `Z/4`-valued quadratic form and the count is Brown's Gauss sum, the Pin⁻
+invariant (the checkpoint's formula, §63); for `r ≥ 4` it is a `Z/2^r`-valued form of degree `r − 1`, whose Gauss sums have no general closed
+form: the content-three ceiling and its failure at 256 (§256) are the first non-Gaussian order of this perturbation theory. Degree equals
+modulus exponent minus one along the whole series, which is the Nygaard-type coupling of depth to interaction order.
+
+**What this buys** `[D]`. A single object, the fold-pushforward sheaf, whose trace at a generic base is random (Deligne), whose Walsh
+decomposition isolates the gauge-invariant part, whose Hamiltonian is explicit, and whose two regimes are the two halves: perturbative at
+`2`, where the orphan counts by depth are a computable series of higher Arf-type invariants, and non-perturbative at `p`, where the same
+partition function at the special base `V` is the open problem. The pushforward does not evaluate itself at a torsion point; it says
+precisely that the field half is the strong-coupling limit of a hierarchical `Z/2` gauge theory at the polygon. The prize is not proved.
