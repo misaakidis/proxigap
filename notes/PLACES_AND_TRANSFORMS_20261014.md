@@ -2519,3 +2519,29 @@ horizon or from the singularity. For a pencil whose words share a frequency clas
 pierced sets, and a witness with trivial stabiliser, every pair-free one, is discounted by `1/M`; for words in different classes the bad
 `γ`'s form torsion cosets of `F_p^×`. Symmetry forces structure, exactly. The converse, that many bad `γ`'s force symmetry, is the inverse
 theorem the plan still lacks. The prize is not proved.
+
+## 81. Which stabiliser, and what a generic pencil is
+
+**Three stabilisers, one chain, the antipode at its root.** The shift group `μ_n` acts on words by `f(x) ↦ f(ζx)`, on sets by `E ↦ ζE`, and on
+the line's parameter by Möbius maps (§266). The stabiliser of a *set* is some `μ_{2^j}` and equals its periodicity depth (§281); its root is
+the antipodal map: a set is stabilised by `−1` iff it is paired, `E = −E`, and a pair-free set has trivial stabiliser, since `E ∩ −E = ∅` and
+`E = −E` cannot both hold. The stabiliser of a *pencil* is the largest `μ_M` such that both words are eigenvectors of rotation by `ζ_M`, i.e.
+each word's frequencies lie in one class modulo `M`; its root is again the antipode: stabilised by `−1` iff both words have a definite parity,
+which is the trichotomy of §§264–273, one-class (same parity), mixed (opposite parities), general (no parity, trivial antipodal stabiliser).
+The stabiliser of the *bad-`γ` set* is the image of the pencil's stabiliser under the Möbius action: trivial action for one-class pencils
+(bad `γ`'s are orbits of sets), `γ ↦ −γ` for mixed ones (the `±γ` of §265), cosets of a subgroup of `μ_M` in general. So yes, "they are antipodals":
+the antipode is the first rung of every one of these chains, and the fold is the quotient by it.
+
+**What needs which stabiliser.** The descent (§§262–271) needs none: the closure `E ∪ −E` is an agreement complement of the point whenever
+twist `≤` rung, for every pencil, because agreeing off `E` implies agreeing off the larger set. The Burnside count of §281 needs the *pencil's*
+stabiliser: only then does rotation carry witnesses of `γ` to witnesses of the same `γ`. The torsion-coset structure of the bad set needs the
+pencil's stabiliser with different classes. (E) and (F) are about the *witnesses'* stabilisers being trivial (pair-free) while the pencil's
+is arbitrary.
+
+**Generic pencils.** A pencil is generic when its stabiliser is trivial and its spectrum is not close to any single class modulo any `M ≥ 2`:
+dense syndromes with no arithmetic concentration, the Kronecker form of its Hankel pencil balanced. For such a pencil `f_i(−x)` is a
+different word, the mirror of a witness is a witness of the *mirror pencil*, not of the pencil, and no orbit identification exists. Random
+pencils are generic and safe by counting (expected bad `γ`'s `≈ C(n,t)p^{1−g}`); the attacks are at the opposite end, stabilisers `μ_{4096}` for
+the two-term line and `μ_M` with different classes for the free-row pencils (one word a single frequency, hence an eigenvector of every
+rotation). The prize's worst case is whatever lies between: pencils with trivial stabiliser but a large structured component, and the
+inverse theorem of step 4 is the claim that their census is governed by the nearest symmetric pencil. The prize is not proved.
