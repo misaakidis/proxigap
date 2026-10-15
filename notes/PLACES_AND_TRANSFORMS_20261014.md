@@ -2480,3 +2480,12 @@ attack half gives the matching lower bound. **That is the proof, and (E) and (F)
 now statements about one vector per configuration: its vanishing, and its value at the base. At 2 the lane measures `Δ` by its content and
 proves the count law; at `p` `Δ` is measured by one residue, and the claim is that the residue is random unless the base is a radix. The prize
 is not proved.
+
+## 77. Correction: no Frobenius lift at 2 on the polygon's ring; and yes, §76 is the final form
+
+`ζ ↦ ζ²` is not a ring map on `Z[ζ_{2^K}]` (it would send `−1` to `1`), no Frobenius lift exists on that ramified ring, and Buium's `δ₂` of §275 does
+not exist there; the identification of `δ₂` with the alternating energy and the differential form of the count law are withdrawn
+(framework §278). The fold acts on configurations and on `q`, as Graeffe, and the count law's quadratic identity is the off-diagonal
+convolution of §255, which never needed a derivation. The octave equation and "harmonicity is periodicity" of §72 stand with the Graeffe
+operator in place of a Frobenius; the `p`-derivation of §70 stands, `p` being unramified. None of this touches §76: balance, the butterfly
+and the polygon lattice are what the proof skeleton uses, and (E) and (F) are its final form. The prize is not proved.

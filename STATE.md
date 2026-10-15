@@ -29,6 +29,8 @@
 
 **The cell (§274):** one fold gives `bad(n) ≤ bad₂(h) + Σ_{J(h)} #(evaluator ratios) + pf(n)` at every place; the field half is exactly the accidental members of `J(h)` (A1, dominated) and of `pf(n)` (A2 = (Twist)); the exact half is the Freiman step.
 
+**Correction (§278):** no Frobenius lift on `Z₂[ζ_{2^K}]`, Buium δ₂ withdrawn; Graeffe on configurations is the operator. Do not repeat: treating the fold as a ring endomorphism of the coefficient ring.
+
 **What to do first:** (2a) census at 32–64; the (EQ) citation; the perturbation test of step 4. Do-not-repeat: metric/SDP bounds (dead at the answer
 point, §268); the rung-complex UCT (§55); single-configuration inductions between 2 and `p` (§57). Next free letter o026sy.
 

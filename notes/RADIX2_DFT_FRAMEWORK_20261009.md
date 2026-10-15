@@ -12572,5 +12572,34 @@ other half.
 the quadratic Graeffe structure, where the sheet enters as a sign and the digits as carries. Two theories, linear and quadratic, for the two
 parts of a configuration, and the linear one is the one the paper develops. The prize is not proved.
 
+## 278. Correction to §§275–277: there is no Frobenius lift on the ramified ring, so Buium's δ₂ does not exist there; what survives is Graeffe on configurations, and the octave equation and "harmonicity is periodicity" stand as Graeffe identities `[X]` / `[P]`, symbolic only, no harness
+
+**The error** `[X]`. §275 asserted that `φ(ζ) = ζ²` is a ring endomorphism of `Z[ζ_n]`, `n = 2^K`, with `φ(x) ≡ x² mod 2`. It is not: `Z[ζ_n] = Z[x]/(x^{n/2}+1)`
+and `ζ²` is not a root of `x^{n/2} + 1` (`(ζ²)^{n/2} + 1 = 2`), so `ζ ↦ ζ²` is not well defined on the quotient; concretely it would send `−1 = ζ^{n/2}`
+to `ζ^n = 1`. The `Z`-linear map `ζ^i ↦ ζ^{2i}` on the basis does satisfy `φ(x) ≡ x² mod 2`, but it is not multiplicative (`φ(ζ^{n/4})² = 1 ≠ φ(−1)`).
+More generally no Frobenius lift exists on `Z₂[ζ_{2^K}]` for `K ≥ 2`: a lift would send `ζ` to a primitive `n`-th root `ζ^u` with `ζ^u ≡ ζ² mod 2`, i.e.
+`v(1 − ζ^{u−2}) ≥ v(2)`, i.e. `2^{K−1} | u − 2` with `u` odd, impossible. The ramified ring is not a δ-ring, Buium's `δ₂` is not defined on it, and the
+sentences of §275 defining `δ₂` on the polygon's ring, identifying it with minus the alternating energy, and writing the count law as
+`v(e) = (v(2) + v(δ₂e))/2`, are withdrawn, together with §276's remark that `δ₂` "exists although the ring is ramified". (A direct check that
+exposes it: for `T = {1, −1}`, `e_1(T) = 0` while `e_1(T²) = 2`, so no ring map sends the record of `T` to the record of `T²`.)
+
+**What is true instead** `[P]`. The fold acts on *configurations* and on the *formal variable* `q`, not on the coefficient ring. On locators it
+is Graeffe, `u(q) ↦ u(q)u(−q) = Π_v(1 − x_v²q²)`, a well-defined operation on the specific element `u = Π(1 − x_vq)`, and the quadratic
+identity behind the count law is the convolution
+
+    [Z^{2j}](Λ_T(Z)Λ_T(−Z)) = Σ_i (−1)^i e_i(T)e_{2j−i}(T) = ± e_j(T²),
+
+i.e. `e_j(T)² = ±e_j(T²) − 2Σ_{i<j}(−1)^ie_i(T)e_{2j−i}(T)`: the square of a record is the folded record minus twice the *off-diagonal alternating
+energy* (§255 with its odd cross terms), a quadratic identity among the records, not a derivation of one record. §256's `e_j² = ±2Σ` on a dead
+fold and §257's count law are unaffected; they never used a δ-structure.
+
+**What survives of §§276–277** `[P]`. The "characters" there were computed on `u` with `φ(u)` *meaning* `u(q)u(−q)`: `ψ_q(u) = δ_qu/u = −Σ_rp_r(T)q^r`
+and `½log(u(−q)/u(q)) = Σ_{r odd}p_r(T)q^r/r` are identities about this element, true as written. So the octave equation of §277,
+`ψ_q(u) + Σ_k G^k(δ_qψ(u)) = 0` with `G` the Graeffe operator on configurations (`x_v ↦ x_v²`, `q ↦ q²`), and "harmonic to order `j` iff
+`μ_{2^j}`-periodic" remain correct, now as statements about the Graeffe operator rather than about a Frobenius lift; and the no-heat-equation
+conclusion stands. What does not survive is the claim that this places the polygon's ring inside the Buium–Simanca theory: their space
+variable needs a δ-ring, the unramified `W(F̄_p)`, and the 2-adic lane's ring is precisely the ramified one where that structure fails.
+Buium's `δ_p` at `p` (§275, second part) is unaffected: `p` is unramified in `Z[ζ_n]` and `φ_p = id` is a genuine lift. The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
