@@ -12312,5 +12312,44 @@ coefficient involves few records and the method applies: the field half of the s
 object is the duplication of the **kernel** down the fold tower: `K_j` at level `n` against `K_{j/2}` at level `n/2`, the analogue of
 `g(χ)² = J(χ,χ)g(χ²)` of §46, which would carry the layer index with the fold and make the range of 3 self-similar. The prize is not proved.
 
+## 271. The renormalisation step made exact: twists are single-sheet zeros of the error functions of periodic witnesses, the criterion is "the ratio of the folded evaluators at the inverse point is a square root of the point", and (Twist) is a statement about zeros of evaluators on torsion `[P]` / `[D]` / `[C]`, symbolic only, no harness
+
+**1. The exact recursion** `[P]`. Let `E` be a pierced `t`-set of twist `u` with parameter `γ`, `Ẽ = E ∪ (−E)` its periodic closure (size `t + u`,
+rung `g − u`), and `Y = Ẽ ∖ E` the `u` mirror points, pair-free. Then `E ↦ (Ẽ, Y)` is a bijection onto pairs (periodic agreement complement of
+`f₁ + γf₂` at rung `g − u`, pair-free `u`-subset of it on which the error vanishes), because the codeword agreeing off `E` agrees off `Ẽ` and is
+therefore the codeword `C_Ẽ` of the closure (uniqueness needs `g ≥ u`). Writing `e_Ẽ = f₁ + γf₂ − C_Ẽ` for the error on the closure and
+`N_u(n,g)` for the number of pierced sets of twist `u`:
+
+    N_u(n,g) = Σ_{Ẽ periodic bad witness, rung g−u} #{Y ⊂ Ẽ : |Y| = u, Y ∩ −Y = ∅, e_Ẽ|_Y = 0}
+             + Σ_{Ẽ jointly good periodic, rung g−u} #{(Y, γ) : |Y| = u, Y ∩ −Y = ∅, (e¹ + γe²)|_Y = 0}.
+
+In the first sum `γ` is the witness's own and no new bad `γ` arises; in the second `γ = −e¹(y)/e²(y)` must be the same for all `y ∈ Y`
+(§269.3). The periodic witnesses of either kind at level `n` are the common-`γ` (resp. jointly good) sets of the double sub-pencil at level
+`h` by §262.3, so this is a recursion down the tower: **a twist is a single-sheet zero of the error function of a periodic witness.**
+
+**2. The criterion through the fold** `[P]`. With `Ω_γ = Λ_Ẽ^{rev}(ā₁ + γā₂) mod Z^m` the evaluator of the closure and `Ω_γ(Z) = Ω_e(Z²) + ZΩ_o(Z²)`
+its split into the two folded evaluators (those of the two sub-pencils at level `h`), Forney gives `e_Ẽ(y) = 0 ⟺ Ω_γ(1/y) = 0`, i.e.
+
+    e_Ẽ(y) = 0   ⟺   Ω_o(1/Y) = y·Ω_e(1/Y),   Y = y²  :  the ratio of the folded evaluators at the inverse point is the square root `y` of the point.
+
+Both sheets vanish iff `Ω_e(1/Y) = Ω_o(1/Y) = 0`, and then the pair leaves the closure. So the twist statistics of a pencil are the statistics of
+the points `Y` of its folded error sets at which `(Ω_o/Ω_e)(1/Y)² = Y`, one equation per point, and the renormalisation weight of an unpaired
+point is the probability that a torsion point satisfies it.
+
+**3. The flow and its fixed points** `[D]`. Per level the rung drops by the twist, the level halves, and each unpaired point carries one
+equation `(Ω_o/Ω_e)(1/Y)² = Y` on the folded error set: at a generic prime a torsion point satisfies it with probability about `2/p`, and since
+`|Ẽ| ≤ t ≪ p`, a random periodic witness has **no** single-sheet zero and hence no twists; the relevant directions are the periodic ones, the
+irrelevant ones decay at rate `1/p` per point, which is the renormalisation statement of §48. The fixed points are the pencils whose folded
+evaluators satisfy `Ω_o² = YΩ_e²` on a structured subset of the error set: there is no identity `R(Y)² = Y` in `F(Y)`, and on a full coset of
+`μ_{2^j}` the square root `Y^{1/2} = Y^{(2^j+1)/2}` has a half-integral exponent, so no coherent sheet choice on a coset is a rational function
+of bounded degree; the structured twist families therefore come from *incoherent* sheet patterns on cosets, which is the sheet cube of
+§§254–258 and the content of the single-point family at the odd answer rung.
+
+**(Twist), renormalisation form** `[C]`. *The error function of a periodic bad witness vanishes at a point of its support, and the evaluator
+ratio of a jointly good periodic set repeats a value on its support, only for structural reasons: beyond the structured families the
+single-sheet zero count is at most the random `|Ẽ|/p`.* Over `Z[ζ]` this is the non-vanishing of `Ω_o(1/Y)² − YΩ_e(1/Y)²`, an explicit element
+of the polygon's ring for each torsion `Y`, except on identically vanishing families (a balance question, §263); modulo `𝔭` it is the
+non-vanishing beyond chance, the field half. The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*

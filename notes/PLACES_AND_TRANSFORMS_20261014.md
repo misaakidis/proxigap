@@ -1781,3 +1781,15 @@ configuration's ribbon on the circle is a question, not a result. The one piece 
 decimation step of real-space renormalisation (§264.1 is the transfer matrix along the tower), the structured families are its fixed
 points, periodic directions are relevant and twists irrelevant, and (Twist) says the irrelevant directions decay at rate `p^{−1}` per point.
 The prize is not proved.
+
+## 49. The renormalisation step: an unpaired point is a zero of an error function on one sheet
+
+Close a pierced set under the antipode and the closure is a periodic witness one rung down for every unpaired point; the set itself is the
+closure minus the mirror points, and it pierces exactly when the error function of the closure vanishes at those mirrors (framework §271).
+So the twist census of a pencil is the census of single-sheet zeros of the error functions of its periodic witnesses, one equation per
+unpaired point, "the ratio of the two folded evaluators at the inverse point is a square root of the point", `Ω_o(1/Y) = y·Ω_e(1/Y)`. At a
+generic prime a torsion point satisfies that with probability `2/p`, the support has at most `t ≪ p` points, so a random periodic witness
+has no twists at all: periodic directions are relevant, unpaired points are irrelevant and decay at `1/p` each. The fixed points cannot be
+coherent sheet choices on cosets, since a square root on a coset is not a rational function of bounded degree; they are the incoherent
+patterns, the sheet cube. (Twist) in this form: evaluators vanish, or their ratio repeats, on torsion only for structural reasons. The prize
+is not proved.
