@@ -2329,3 +2329,15 @@ directions, `c_J = Δ_J e_j`, and §60 says `Δ_J e_j = (−2)^{|J|}x_Je_{j−|J
 shrinks by a turn, the record is "analytic" on the cube, its Taylor series in the sheet variables converges, and the `k`-th digit is the
 `(k−1)`-th order of the expansion (the fold's "value plus derivative" iterated). At `p` the orders do not shrink, the record is rough on the
 cube, and no finite expansion sees the count. The same two pictures, one convergent and one not, are the two halves. The prize is not proved.
+
+## 70. Derivation and integration with the prime as the variable
+
+The fold `ζ ↦ ζ²` is a ring endomorphism of `Z[ζ_{2^K}]` congruent to squaring modulo 2, a Frobenius lift, so Buium's arithmetic derivation
+`δ₂(x) = (φ(x) − x²)/2` exists on the polygon's ring (framework §275). For a section of the sheet cube, `φ` of its record is the base's record,
+hence `e² = e(V) − 2δ₂(e)`: the record's square is the folded record minus twice its 2-derivative, and on a dead fold `δ₂(e)` is minus the
+alternating energy, the count plus the corrections. The count law is the first-order arithmetic differential equation
+`v(e) = (v(2) + v(δ₂e))/2`; integration along the tower is the quadratic formula with the sheet as the sign; the iterated derivation is the
+digit. At `p` with `p ≡ 1 mod n` the Frobenius lift is the identity, the derivation is the Fermat quotient `(x − x^p)/p`, the Fermat moment's
+first digit is the orphan count and its second the integral of the `p`-derivative over the non-orphans, and no equation relates levels. The
+two derivations commute and do not couple. One infinitesimal step at a time exists at each place, along different trees, and never between
+them. The prize is not proved.

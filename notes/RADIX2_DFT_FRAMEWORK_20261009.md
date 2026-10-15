@@ -12464,5 +12464,42 @@ the unfolded configuration vanishes", a relation between the orphan sets of adja
 `p` are independent coordinates of one configuration (§57), so there is no digit step between the places; the only transfer is exact
 vanishing. The prize, localised: the Freiman step at 2, and (A2) at `p`. The prize is not proved.
 
+## 275. Arithmetic differential calculus: the fold is a Frobenius lift at 2, Buium's 2-derivation of a record is minus its alternating energy, the count law is a first-order arithmetic differential equation, and at p the derivation is the Fermat quotient with a trivial Frobenius `[P]` / `[D]`, symbolic only, no harness
+
+**The 2-derivation** `[P]`. On `R = Z[ζ_n]`, `n = 2^K`, the fold `φ(ζ) = ζ²` is a ring endomorphism with `φ(x) ≡ x² mod 2R` (for `x = Σa_iζ^i`,
+`x² ≡ Σa_i²ζ^{2i} ≡ Σa_iζ^{2i} = φ(x)` since `a² ≡ a mod 2`): a lift of Frobenius at 2. Buium's 2-derivation is therefore defined on `R`,
+
+    δ₂(x) = (φ(x) − x²)/2 ∈ R,
+
+with the usual rules (`δ(xy) = x²δy + y²δx + 2δxδy`, `δ(x+y) = δx + δy − xy`). For a section `T_s` of the sheet cube over a base `V` the
+fold of its record is the base's record, `φ(e_j(T_s)) = e_j(V)`, so
+
+    e_j(T_s)² = e_j(V) − 2·δ₂(e_j(T_s)),
+
+the arithmetic Taylor expansion of the record to first order in the prime `2`. On a dead fold (`e_j(V) = 0`) this is `e_j² = −2δ₂(e_j)`, and
+comparing with §256, `e_j² = ±2Σ`, `Σ = h/4 + C`: **Buium's 2-derivation of a dead-fold record is minus its alternating energy, count plus
+corrections.** The count law `v(e_j) = (h + v(K + C))/2` of §257 is the first-order arithmetic differential equation
+`v(e) = (v(2) + v(δ₂e))/2`, and the energy identity of §258 is the computation of `δ₂` of the middle record. Integration along the tower is the
+inverse, `e = ±√(φ(e) − 2δ₂e)`, the quadratic formula of §67 with the sheet as the sign; the iterated derivation `δ₂^k` is the `k`-th digit
+(the Möbius order `k`, §60), which is why the digits are "derivatives" (§69, Picture 5).
+
+**The `p`-derivation** `[P]`. On `R` with `p ≡ 1 mod n` the Frobenius lift is `φ_p(ζ) = ζ^p = ζ`, the identity, so `δ_p(x) = (x − x^p)/p`, the Fermat
+quotient: for a unit `e` mod `𝔭`, `e^{p−1} = 1 − p·δ_p(e)/e`; for an orphan of order one, `δ_p(e) ≡ e/p mod 𝔭`, a unit, the derivation lowering
+the order of vanishing by one as `d/dx` does. The Fermat moment of §258 expands as
+
+    M_{p−1} = Σ_s e_j(T_s)^{p−1} = (2^N − #orphans) − p·Σ_{units} δ_p(e)/e + O(p²):
+
+the first `p`-adic digit is the orphan count, the second is the integral over the non-orphans of the `p`-derivative. **At `p` the derivation
+has no geometry**: its Frobenius lift fixes the polygon, `δ_p` sees only the residue of one record, and there is no equation relating levels.
+
+**The asymmetry, and the mixed jets** `[D]`. The 2-derivation is geometric because its Frobenius is the fold, two-to-one on the domain: it
+relates a record to the folded record and gives the tower its differential equation. The `p`-derivation is arithmetic only, because its
+Frobenius is trivial on the domain: it relates a record to its own `p`-th power. Buium's derivations for distinct primes commute, and here
+trivially so (`φ_p = id`), so the mixed jets `δ₂δ_p = δ_pδ₂` carry no coupling: the splitting of §57 in differential form. "One infinitesimal
+step at a time" is therefore well defined at each place, `δ₂` along the domain tower and `δ_p` along the value digits, and there is no
+step between the places: the primes are not infinitesimally close in `Spec Z`, and the only continuous parameter the moments admit is the
+exponent `k` of `M_k`, interpolable `p`-adically on units by Mazur's construction, which reproduces the Fermat moment and nothing more. The
+prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
