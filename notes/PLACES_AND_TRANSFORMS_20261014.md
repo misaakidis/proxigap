@@ -1946,6 +1946,6 @@ this is a normality question beyond current technology when `ord_p(2) < √p`. *
 gives `2^{96} ≡ −1`, so `ord_p(2) = 192`, `⟨2⟩ = μ_{192}`, and the 64-gon inside the prize's polygon is `μ_{64} = ⟨8⟩`, whose vertices `8^i` are
 plain integers below `2^{63}` for `i ≤ 21`: a third of the 64-gon is a radix-8 digit system, the 16-gon is `⟨4096⟩`. Both relation lattices of
 §39 have short vectors there, and the random heuristic for accidental piercings at the bottom of the tower cannot hold at Goldilocks. For
-KoalaBear `2^{31} − 2^{24} + 1` and BabyBear `2^{31} − 2^{27} + 1` the order of `2` is large (computed: 2 is not a low-order vertex), so they are
-generic in this respect; Goldilocks is the deployed prime where the field half must be checked rather than assumed, by an exact census of
+KoalaBear `2^{31} − 2^{24} + 1` (`p − 1 = 2^{24}·127`, `ord_p(2) = 2^{20}·127 = (p−1)/16`) and BabyBear `2^{31} − 2^{27} + 1` (`p − 1 = 2^{27}·15`,
+`ord_p(2) = 2^{26}·15 = (p−1)/2`) the order of `2` is large (computed exactly), so they are generic in this respect; Goldilocks is the deployed prime where the field half must be checked rather than assumed, by an exact census of
 the structured attacks at levels 16 and 64 over `F_p`. The prize is not proved.
