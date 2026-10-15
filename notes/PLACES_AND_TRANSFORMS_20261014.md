@@ -2160,3 +2160,16 @@ filtration; and in Katz's monodromy language the `λ`-family is abelian and taut
 count for a generic base only, the polygon being a torsion point, the special locus of the DFT. **The framework-level form of (Twist): the
 exceptional locus of the Boolean-sum sheaf on the torus meets the torsion points only along the periodic subtori**, a big-monodromy statement
 of Katz's type. A reformulation, not a proof. The prize is not proved.
+
+## 63. Higher categories and physics: three exact contacts, one gauge picture, and why traces are not sups
+
+Exact: the quadratic Gauss sum is the partition function of abelian Chern–Simons at level `p` on a lens space (Jeffrey), its S-matrix
+`e(2ab/p)/√p` is the Weil scale of §260, and the Reidemeister torsion of the lens space is the chord product of §54; the content-three count
+of the checkpoint, a sum of `Z/4` Gauss sums with Brown's invariant, is a Pin⁻ bordism invariant; the free layer is a free spin system, layer 2
+is Gaussian, layers `≥ 3` are interacting, which is why Stickelberger stops at layer 2. Gauge picture: the sheet sign is a `Z/2` gauge field on
+the fibres of the fold cover, periodic sets are gauge-invariant, twist points are symmetry-breaking defects priced at `1/p` (§268), the mirror
+condition is the boundary condition at the defect, and (Twist) says the defect-free phase dominates below the Elias melting point (§48).
+Why not a proof: extended TQFTs assign traces, traces are signed counts, the Witten index of the orphan theory is the Boolean
+Chevalley–Warning (§60), and the prize is an unsigned cardinality, a 0-categorical quantity that no higher invariant protects. The one
+higher idea with content is quantization as pushforward (Hopkins–Singer): the orphan count is the pushforward of the record's additive
+character along the cube, Fourier inversion (§35), and evaluating it at a torsion point of the torus is the open step. The prize is not proved.
