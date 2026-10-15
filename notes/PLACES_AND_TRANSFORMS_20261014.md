@@ -1996,7 +1996,7 @@ shape would have, the Gaussian heuristic `λ₁ ≈ √(N/2πe)·p^{1/N}`. At Go
 | 16 (`μ_16 = ⟨2^{12}⟩`) | 15.5 | `p = 16·(2^{12})^5 − 256·(2^{12})^2 + 1` | 256.5 |
 | 64 (`μ_64 = ⟨8⟩`) | 3.9 | `p = 2·8^{21} − 4·8^{10} + 1` | 4.6 |
 | 256 | 4.6 | no power of 2 beyond `μ_64` | — |
-| 1024 | 7.1 | — | — |
+| 1024 | 8.1 | — | — |
 
 At no 2-power level is the radix relation shorter than generic: the vertices `8^i` are small integers, but the relation that makes `p` out of
 them has coefficients `2, −4, 1`, not `±1`, and a lattice of determinant `2^{64}` in dimension `64` has vectors of norm about `4` anyway. The
