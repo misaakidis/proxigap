@@ -12216,5 +12216,53 @@ bound built from distances can see the torsion. The SDP suggestion of the previo
 coset enumerator `W_f(β)` of a word with a non-periodic list has zeros approaching the positive axis near `β* = argmin β^{−t}W_f(β)`, while a
 word whose density of states is log-concave has none; this is a diagnostic to run, not a theorem. The prize is not proved.
 
+## 269. The links read through error values: a twist is "the error vanishes on the mirror sheet", every bad γ is a ratio of evaluators at an inverse error location, and the dichotomy theorem (structured part = lists down the tower, pair-free part = the random term) `[P]` / `[X]` / `[D]`, symbolic only, no harness
+
+**1. What §268 says in plain words** `[P]`. Let `E = P ⊔ U` and let `Ẽ = P ∪ U ∪ (−U)` be its periodic closure. "`f₁ + γf₂` agrees with a codeword off
+`E`" is the conjunction of "it agrees with a codeword `C` off `Ẽ`" and "`C` also agrees at the `u` mirror points `−x_i`". Condition (i) of §268 is
+the first clause; the links (ii), `Q_γ = √_U P_γ`, are the second: with `e = f₁ + γf₂ − C` the error on `Ẽ` and `e(±x) = e_Q(X) ± x·e_P(X)` its split
+into the components, `e_Q(X_i) = x_i e_P(X_i)` says exactly `e(−x_i) = 0`. (The eigen-coefficients are `α_i = κ_i · e_P(X_i)`, `α'_i = κ_i · e_Q(X_i)`
+with one unit `κ_i = X_iΛ_Ē'(X_i)/(h·Π_{j≠i}(X_i − X_j))`, by partial fractions of the evaluator `Ω = Λ_Ē^{rev}ā mod Y^{m'}` and Forney's formula.)
+So the "square root of the even window" is the statement that the error vanishes on the sheet not in `E`. The content of §268 is the
+window form of this and the counting of the two regimes; the theorem itself is this decomposition.
+
+**2. Parity labels** `[X]`. In §§264–265 "even word" was defined by `ā_o = 0`; since `ā` is the reversed syndrome and `m` is even, `ā_o = 0` means
+odd frequencies, `f(−x) = −f(x)`. The theorems hold verbatim with the parities of the two words swapped (equivalently `γ ↦ 1/γ`); nothing
+else changes. From here on components are named by the syndrome parts `P` (even part of `ā`) and `Q` (odd part), not by frequency.
+
+**3. Every bad γ is a ratio of evaluators** `[P]`. In the jointly-good regime both words agree off `Ẽ`, with codewords `C₁, C₂` and errors
+`e^i = f_i − C_i` supported on `Ẽ`; then `f₁ + γf₂ = C₁ + γC₂` off `Ẽ` for every `γ`, and the mirror conditions read `e¹(y) + γe²(y) = 0` at each
+mirror point `y`. Hence
+
+    γ = −e¹(y)/e²(y) = −Ω₁(1/y)/Ω₂(1/y)      for every y ∈ Ẽ ∖ E,
+
+the ratio of the two error-evaluator polynomials at the inverse error location (Forney: `e^i(y) = −y·Ω_i(1/y)/Λ_Ẽ'(y)` up to one common
+normalisation), and a twist of `u` points is a `u`-subset of `Ẽ` on which this ratio is constant, lifted to the sheets that are *not* in the
+subset. The `γ`-map of §265 is this ratio (`x·C̃₁/C̃₂ = −e¹(−x)/e²(−x)`), and §265.2 is the case `e² = λe¹`. For a pencil with a jointly-good
+periodic set `Ẽ`, the bad `γ`'s it generates are the values of `−Ω₁/Ω₂` on `1/Ẽ`, at most `|Ẽ|` of them, and never more than `n` when the two
+evaluators are proportional.
+
+**4. The dichotomy theorem** `[P]`. Let `γ` be bad with witness `E` of twist `u`, rung `g`. If `u ≤ g`, the closure `Ẽ` is an agreement complement
+for the point `f₁ + γf₂` at rung `g − u ≥ 0`, and either (A) it is a periodic *bad* witness, so `γ` is its parameter and descends by §262.3 to a
+common-`γ` witness of the double sub-pencil at level `h` (where the same dichotomy applies to the `2`-component pencil, with twists measured
+at level `h`), or (B) it is jointly good, and `γ` is an evaluator ratio at a mirror point by 3. If `u > g`, the closure has more than `m` errors
+and carries no information: `E` is a **pair-free witness**, its twist exceeds its rung. Iterating (A) down the tower (the rung at level `n/2^j`
+is `(g − Σ twists)/2^j`), **every bad `γ` of every pencil is either (B) a value of the evaluator ratio of the descended `2^{j+1}`-component pencil
+at an inverse error location of one of its jointly-good periodic sets, at some level `j`, or (C) carried by a witness whose twist exceeds its
+rung at some level.** Consequently
+
+    #bad γ  ≤  Σ_j  Σ_{jointly-good periodic Ẽ at level j} |Ẽ|   +   #{bad γ of type (C)},
+
+and the first sum is bounded by `t` times the **interleaved lists** `|Λ(C_{n/2^j}^{≡2^{j+1}}, rung r_j)|` of the descended components, which
+[GGR11] Lemma 2.10 bounds by the plain list at that level and rung: the structured part of the MCA challenge is the list-decoding
+challenge down the tower, with polynomial factors.
+
+**5. Where the random term lives** `[D]`. Type (C) is the pair-free regime: witnesses with more unpaired points than rung, at the level where
+this first happens. A generic `t`-set at the answer point has twist about `n/2` against rung `n/128`, so type (C) is the bulk of all sets,
+and its expected count is the random term `C(n,t)p^{1−g}` of §262.5; type (B) at level `j` has random count about `2^{n/2^j} p^{−2(g−Σu)}`,
+negligible, and its structured instances are the KKH-type families. So (Twist) is exactly: *type (C) contributes no more than the random
+term.* The structured half of the prize is now a theorem modulo list sizes; the pair-free half is untouched by everything in §§262–268, and
+it is the half that the 2-adic machinery of §§254–261 (the count law, the pair-free regime `e ≥ h`) was built for. The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
