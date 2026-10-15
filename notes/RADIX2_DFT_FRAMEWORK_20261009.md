@@ -13142,5 +13142,63 @@ and the needed cancellation in `Σ_E e_p(λ·det M_E(ω))` is square-root. There
 the additive circle, one per sheet pattern, and the claim is that they avoid `0` as a random set would. Check B of §272 is this statement
 measured at `N = 64` for primes below `3500`, ratios `0.95–1.07` of the expectation. The prize is not proved.
 
+## 288. Two ideas for the field half: averaging the Euclidean budget over the admissible primes proves (F) at the bottom levels for all but a `2^{−93}` fraction of primes (for fixed integer pencils), and (F) at one level is "the prime does not divide one integer", the resonance integer, a norm from the group ring of the sheet cube; the obstruction beyond level 256 is the gcd of two minors, and the obstruction for general pencils is that they vary with the prime `[P]` / `[D]`, symbolic only, no harness
+
+**Averaging over primes** `[P]`. Fix a pencil defined over `Z` (or over `O` with bounded height) and a level `N | n`, and let `𝓔_N` be a
+Galois-stable family of configurations of `μ_N` that are not exactly pierced (`H_1(C_E) = 0`, so `𝔡_2(E) ≠ 0`, §282). For a prime `p ≡ 1 mod n` the
+places above `p` have degree one, and by Galois averaging the accidental count at one place is `acc(𝔭₀) = (1/h_N)Σ_{E∈𝓔_N} ω_p(𝔡_2(E))`, `h_N = N/2`.
+Summing over the admissible primes in a window `[P₀, P₁)`:
+
+    Σ_{p ≡ 1 (n), P₀ ≤ p < P₁}  acc(𝔭₀)  =  (1/h_N) Σ_{E} #{𝔭 | 𝔡_2(E) : N𝔭 ∈ [P₀, P₁)}  ≤  (1/h_N) Σ_E log₂N(𝔡_2(E)) / log₂P₀  ≤  |𝓔_N| · H_N / (h_N log₂P₀) ,
+
+where `H_N` bounds `log₂N` of any nonzero `2 × 2` minor: with entries that are records or integer combinations of records of height `h_f`,
+`|σ(m)| ≤ 2·(2^t h_f)²` at each of the `h_N` embeddings, so `H_N ≤ h_N(2t + 2 + 2log₂h_f)` and the bound is `|𝓔_N|(2t + 2 + 2log₂h_f)/log₂P₀`.
+At the prize's window, `n = 2^{20}`, `[P₀, P₁) = [2^{252}, 2^{256})`: the number of primes `≡ 1 mod 2^{20}` there is `≈ 2^{256}/(2^{19}·256 ln 2) ≈ 2^{229.5}`
+(Dirichlet), so the *average* accidental count at one place is at most `|𝓔_N|·(2t + 2 + 2log₂h_f)·2^{−237.5}`. With `|𝓔_N| ≤ 2^N`, `t ≤ N/2`, `h_f = 1`:
+
+| level `N` | rung `g_N ≈ 8193N/2^{20}` | average `acc(𝔭₀)` | fraction of primes with `acc ≥ 2^{120}` (Markov) | heuristic `2^N p^{1−g_N}` |
+|---|---|---|---|---|
+| 128 | 1 | exact level, no accidents possible (a `2 × 1` matrix always has rank `≤ 1`) | — | — |
+| 256 | 2 | `≤ 2^{256+8−237.5} = 2^{26.5}` | `≤ 2^{−93.5}` | `2^{256−256} = 1` |
+| 512 | 4 | `≤ 2^{512+9−237.5} = 2^{283.5}` | no information | `2^{512−768} = 2^{−256}` |
+
+For the sheet cube (`|𝓔_N| = 2^{N/2}`, the pair-free sets of size `N/2`) the covered range extends one level, to `512`. So: **for all but a
+`2^{−93}` fraction of the admissible primes, the level-256 accidental count of any fixed integer pencil is below `2^{120}`, and the margin of
+`3.8` bits at the answer point survives** (`2^{124.2} + 2^{120} < 2^{128}`). This is the Euclidean budget, which is useless at a single prime
+(§282), made useful by the fact that a nonzero algebraic integer of `H` bits has at most `H/252` prime factors in the window while the window
+holds `2^{229.5}` primes: the budget is a density statement about primes, not about configurations. The primes it excludes are those dividing
+unusually many `𝔡_2(E)`, i.e. those whose degree-one prime ideal has unusually many short vectors against the record lattice of the family:
+the resonant primes of §55, now with a density bound.
+
+**What it does not cover** `[D]`. (i) Levels `≥ 512` (`≥ 1024` for the sheet cube): there `|𝓔_N|` exceeds the number of primes and the budget of
+one minor cannot see the rung; the heuristic count is `2^{−256}` and below, and the proof needs the *joint* divisibility of two minors,
+`𝔭 | m₁₂(E)` and `𝔭 | m₁₃(E)`, to be nearly independent, i.e. `Σ_E log N(m₁₂(E), m₁₃(E))` (the ideal gcd) to be small: the gcd of values of two
+coprime polynomials at torsion points, which is the Fitting ideal `I_2(M_E)` itself and is (F). (ii) General pencils over `F_p`: the pencil
+changes with `p`, so there is no fixed integer object to average; the theorem covers the attack families and any fixed integer pencil, which is
+the attack half's robustness (the lower bound of the two-sided prize is prime-independent off a `2^{−93}` set), not the safety half.
+
+**The resonance integer** `[P]`. At one level, with the family parametrised by the sheet cube `s ∈ {±1}^m` (`m = N/2`, `E_s = {v·s(v)}`), the
+minor `F(s) = det M_{E_s}` of the rung-2 matrix is a polynomial in the signs with coefficients in `O`, i.e. an element of the group ring
+`O[(Z/2)^m]` through its Walsh–Möbius expansion (places §60, coefficients `(−2)^{|J|}`), and the sign patterns are the characters of `(Z/2)^m`. Hence
+
+    R_N  :=  N_{K/Q}( Π_{s∈{±1}^m} F(s) )  =  N_{K/Q}( N_{O[(Z/2)^m]/O}(F) )  ∈ Z ,   log₂|R_N| ≤ 2^m·H_N ,
+
+the norm of a norm, and **a prime `p` has an accidental witness at level `N` at some place above it iff `p | R_N`**: (F) at level `N` for a
+specific prime is the statement `p ∤ R_N`, one integer per level and pencil, with `2^{m}·H_N` bits (`2^{143}` bits at `N = 256`). The
+prime-averaging theorem is the trivial bound on its number of prime factors in the window. Its structure is the structure of `F` in the sheet
+group ring: the integral DFT of `(Z/2)^m` is the Walsh–Hadamard transform, with its own torsion `2^{m2^{m−1}}` (the same Milnor-square
+mechanism as §282, now for an elementary abelian 2-group, where every butterfly is the same `Z[C_2] = Z ×_{F_2} Z`), and the 2-adic part of
+`R_N` is the depth sum of the family (the chord-mass identity of o026sg summed over the cube) while its odd part is the total accidental mass.
+A proof of (F) at level `N` for all primes in the window would be a proof that `R_N` has no prime factor `≡ 1 mod 2^{20}` in `[2^{252}, 2^{256})`
+beyond those forced by the structured sub-families; nothing in the chain computes or constrains `R_N` beyond its size `[D]`.
+
+**Verdicts on the other routes** `[D]`. The inverse theorem (step 4) in the module language is "a two-dimensional subspace of the word module
+with `≥ 2^{128}` `t`-close points on its projective line is nearly a submodule for a large subgroup"; the pairwise structure of agreement sets is
+useless beyond Johnson (intersections `≈ n/4 < k` for the attack lists), so the proof must be arithmetic. The uncertainty-stability route
+(near-equality in Meshulam forces near-picket-fences) applies to sparse relations, i.e. single records, where it is the balance theorem, and
+not to the rate-½ piercing, where supports are `n/2` and the uncertainty principle is slack. "No solutions" at the top (`N = n`, rung `8193`,
+random term `2^{−10^6}`) is algebraic, not analytic, and open; the gap-of-a-product form `(X^d + γ)Λ_E` lacunary (§286) is its cleanest
+statement for monomial pencils. The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*

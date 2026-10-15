@@ -2718,3 +2718,26 @@ polygon angle is rigid, the additive angle is pseudo-random, and (F) says the ad
 configurations equidistribute. This is literal only where the telescope bottoms out, at the small levels of the answer point, where the
 configurations are the sheet patterns of a polygon with a few hundred vertices and the needed cancellation is square-root; at the top the
 random term is already astronomically small and the statement is not about distribution at all. The prize is not proved.
+
+## 88. Average over the primes, and the resonance integer
+
+**The budget works on average.** At a single prime the Euclidean budget is useless: a configuration has far more archimedean mass than one
+prime needs, so nothing stops it from being pierced there. But a nonzero algebraic integer of `H` bits has at most `H/252` prime factors of
+`252` bits, and the window of admissible primes holds `2^{229}` of them. Summing the accidental count over the window and dividing, the average
+prime sees, at the level where the rung is two, at most `2^{27}` accidental witnesses of a fixed integer pencil, so all but a `2^{−93}` fraction
+of the admissible primes keep the answer point's margin. The bad primes are the resonant ones, whose prime ideal has too many short vectors
+against the records: resonance now has a density. This is the attack half made robust, the lower bound of the two-sided prize holding at
+almost every prime. It is not the safety half: a general pencil changes with the prime and cannot be averaged, and from the level where the
+rung is four the configurations outnumber the primes and the budget of one minor cannot see the rung.
+
+**One integer per level.** The product of the rung-two minor over all sheet patterns of a level is the norm of an element of the group ring
+of the sheet cube, and its norm down to `Z` is one integer, the resonance integer of the level. A prime has an accidental witness at that
+level iff it divides that integer. So (F) at a level, for a specific prime, is "the prime does not divide one number", of `2^{143}` bits at
+level 256; the averaging theorem is the trivial bound on how many primes of the window can divide it. Its 2-adic part is the depth sum of the
+family, its odd part is all the accidents, and its structure is the structure of the minor in the Walsh basis of the cube, where the
+integral transform is the Walsh–Hadamard transform with the same butterfly torsion as the polygon's.
+
+**Where the two ideas stop.** Beyond the covered levels the proof needs two minors to be divisible by the same prime no more often than
+independent chance, which is the gcd of values of two coprime polynomials at torsion points, which is the Fitting ideal, which is (F). And
+the top level is not a distribution question at all: the random term there is `2^{−10^6}`, and what is needed is that the lacunary product
+`(X^d + γ)Λ_E` has no pair-free solutions, an algebraic statement that nothing in the chain reaches. The prize is not proved.
