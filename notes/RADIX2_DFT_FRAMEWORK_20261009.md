@@ -12035,5 +12035,64 @@ sets, single twists exactly a list count at level `n/2`, higher twists a list co
 sub-pencils live, the common-`γ` constraint active). The list challenge at level `n/2` and rung `(g−1)/2` therefore bounds the single-twist
 MCA count of every mixed pencil at level `n` and rung `g`, with the factor two of the sheet. The prize is not proved.
 
+## 265. The joint kernel, the corrected count of §264, the linear floor from proportional folded words, and the reproducing-kernel reading (piercing is equality in Cauchy–Schwarz) `[P]` / `[X]` / `[D]`, symbolic only, no harness
+
+**1. Correction to §264.4** `[X]`. The bijection there is between single-twist pierced sets at level `n` and triples `(Ē, X₀, ±)` with `Ē` a
+common error set of the two folded words at level `h` (`|Ē| = q + 1 = (t+1)/2`), `X₀ ∈ Ē` the point lifted to one sheet and `±` its sheet;
+the other points of `Ē` are lifted as full pairs. The sentence "one bad `γ` per sheet sign per common agreement set" undercounted: a common
+error set yields `2(q+1)` pierced sets, not two, and their `γ`'s are in general distinct. Exactly, with `C_i := Λ_Ē^{rev}·(folded syndrome of
+`f_i`)` (both with vanishing windows `[q+1, q+1+g')`, `g' = (g−1)/2`) and the truncated reversal `C̃_i(X) := Σ_{j≤q} X^{q−j} C_{i,j}`,
+
+    γ(Ē, X₀, ±) = ±√X₀ · C̃₁(X₀)/C̃₂(X₀),      so      #bad γ (single twists) ≤ 2·#{(Ē, X₀) : X₀ ∈ Ē} ≤ 2(q+1)·M,
+
+`M` the number of common error sets. The statement "MCA for a mixed pencil is twice a list count one fold down" is therefore true for
+pierced sets up to the factor `q + 1` and is retracted as a statement about bad `γ`'s; the exact statement is the formula for `γ`.
+
+**2. Proportional folded words give only the linear floor** `[P]`. If the folded syndromes are proportional, `C₂ = λC₁` for every `Ē`
+(e.g. `f₂^{(o)} = λ f₁^{(e)}` modulo the code), then `γ² = X₀/λ²` for every single-twist pierced set, so the bad `γ`'s of all single twists
+lie in `±√(μ_h)/λ`: **at most `n` bad `γ`'s, however large the common list.** This is the linear floor of [ABF26] Lemma 4.16 realised by a
+mixed pencil, and it shows that a large common list is necessary but not sufficient: the `γ`'s must also be separated by the rational
+function `X ↦ X·C̃₁(X)²/C̃₂(X)²` on the points of the common error sets. The MCA count of a mixed pencil is the number of distinct values of
+this function on the incidence set `{(Ē, X₀)}`, a question about a rational map on torsion points, not only about a list.
+
+**3. The joint kernel** `[P]`. With `C_h = RS[μ_h, k']`, `C_h^⊥ = {YR : deg R < m'}`, `s' = k' + g'`, the common agreement count is
+
+    M_{s'}(F₁,F₂) = Σ_{|A|=s'} [F₁|_A ∈ C|_A][F₂|_A ∈ C|_A] = p^{−2g'} Σ_{u,u'∈C_h^⊥} ψ(⟨F₁,u⟩ + ⟨F₂,u'⟩) · C(h − |supp u ∪ supp u'|, s' − |supp u ∪ supp u'|),
+
+the joint weight enumerator of MacWilliams–Mallows–Sloane with the agreement kernel in the joint support. The `(0,0)` term is `p^{−2g'}C(h,s')`,
+the random count; the terms with one of `u, u'` zero give `p^{−g'}(N_{s'}(F₁) + N_{s'}(F₂))`; the cross terms are the shared dual structure.
+Equivalently `M_{s'} = Σ_{c₁∈C_h} N_{s'}(F₂|_{Agr(F₁,c₁)})`, a list of lists: for each codeword near `F₁`, the agreement count of `F₂` restricted
+to that agreement set, with respect to `RS[Agr, k']`. The maximum over pairs is attained at `F₂ ≡ λF₁` (then `M = N_{s'}(F₁)`), which by 2 is
+exactly the case with no `γ`-separation. So the two requirements of a large MCA count for a mixed pencil pull against each other: a large
+common list wants proportional folded words, distinct `γ`'s want non-proportional ones. Quantifying this trade-off is the mixed form of
+(Twist) at `u = 1`, and it is now a statement about one rational function on the common error sets.
+
+**4. The reproducing-kernel reading** `[P]`/`[D]`. Over `C` with `⟨f,g⟩_A = Σ_{x∈A} f(x)ḡ(x)`, the code `C|_A` is a finite-dimensional reproducing
+kernel space. On the full polygon its kernel is the Dirichlet kernel `K(x,y) = Σ_{j<k}(xȳ)^j = (1 − (xȳ)^k)/(1 − xȳ)`, whose Christoffel
+function `K(x,x) = k` is constant: every vertex has the same leverage, which is the symmetry of the smooth domain in kernel language, and the
+code is the annihilator of the complementary Dirichlet kernel (§262). On a subset `A` of size `s`, the monic orthogonal polynomials
+`Φ_0, …, Φ_{s−1}, Φ_s` of the uniform measure on `A` (Szegő, orthogonal polynomials on the unit circle) exist, **`Φ_s = Λ_A` is the locator**
+(the monic polynomial of zero norm), `C|_A = span(Φ_0..Φ_{k−1})`, and
+
+    F|_A ∈ C|_A   ⟺   ⟨F, Φ_j⟩_A = 0 for k ≤ j < s :
+
+the `g` twisted syndromes are the orthogonal-polynomial coefficients of `F` on `A` in degrees `[k, s)`, a triangular change of basis from
+§262.1. The reproducing kernel of the complement `(C|_A)^⊥` is `K_A^⊥(x,y) = Σ_{k≤j<s} Φ_j(x)Φ̄_j(y)/‖Φ_j‖²` (Christoffel–Darboux gives it in
+closed form from `Φ_k, Φ_k^*` and `Φ_s, Φ_s^*`), and **a pencil is pierced by `A` iff Cauchy–Schwarz is an equality for the projections
+`π_A f₁, π_A f₂` onto that complement**: `|⟨π f₁, π f₂⟩_A|² = ‖π f₁‖²_A ‖π f₂‖²_A`, the angle between the two words seen through the
+high-degree orthogonal polynomials of `A` is zero. Over `F_p` the same statement is "rank one"; over `Z[ζ]` the `2`-adic depth of the Gram
+determinant is how nearly parallel the two projections are. The Verblunsky coefficients `α_j = −Φ̄_{j+1}(0)` of the measure on `A` are a
+nonlinear transform of the set into `s` numbers of the disc (the Schur algorithm, the continued fraction of Berlekamp–Massey in another
+dress; they appear once in GEOMETRIC_PRIZE.md), and **for a `μ_ℓ`-periodic `A` the measure is rotation-invariant, `Φ_j(ζ_ℓx) = ζ_ℓ^jΦ_j(x)`,
+so `α_j = 0` unless `j ≡ −1 mod ℓ`: periodicity is sparsity of the Verblunsky sequence**, and the twist is its non-sparse part. On the sheet
+cube the feature map `s ↦ (e_j(T_s))_j` has Gram kernel `⟨Λ_{T_s}, Λ_{T_{s'}}⟩ = (1/n)Σ_{x∈μ_n}Λ_{T_s}(x)Λ̄_{T_{s'}}(x)`, a chord kernel, and by
+§258 its Walsh coefficients are the `|x_J|²`, so it is positive definite on the cube and its diagonal is the fold invariant `C(|T|, j)`.
+
+**5. What the reading buys** `[D]`. Three things, none of them yet a bound. The Christoffel function of `C|_A` at a point is the price of
+that point for interpolation, and for the structured families it is constant on cosets, which is why they interpolate cheaply. The
+Cauchy–Schwarz form makes exact piercing an equality case, and equality cases of Cauchy–Schwarz are rigid: over `C` this is Laurent's
+theorem again, with the Gram determinant as the explicit function on `G_m^t`. And the Verblunsky transform is a candidate for the "transform
+that makes periodicity a sparsity" asked for in §32, nonlinear but triangular. The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*

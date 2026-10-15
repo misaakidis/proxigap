@@ -1529,3 +1529,22 @@ agreement set one fold down, with `u − 1` consistency conditions left over; (T
 theorem says the simplest of them are lists one level down, and the list challenge is the easier of the two grand challenges. The chain
 now reads: MCA at `(n, g)` for mixed pencils ≤ 2 × lists at `(n/2, (g−1)/2)` for single twists, plus the consistency count. The prize is
 not proved.
+
+## 37. Kernels on pairs: the joint enumerator, the γ-map, and piercing as an equality in Cauchy–Schwarz
+
+**Correction first.** §36 said a mixed pencil's single-twist MCA count is twice a list count one fold down. That is the count of pierced
+sets up to a factor `q + 1`, not of bad `γ`'s: each common error set `Ē` at level `h` lifts in `2|Ē|` ways, one for each choice of the point
+that stays on one sheet, and the `γ` of a lift is `±√X₀ · C̃₁(X₀)/C̃₂(X₀)`, a rational function of the chosen point. When the two folded
+words are proportional the function is `±√X₀/λ`, the bad `γ`'s lie in a coset of `μ_h`, and the pencil realises exactly the linear floor `n`
+and nothing more. So a large common list is necessary for a large MCA count and never sufficient; the `γ`'s must be separated by a rational
+map on torsion points, and that map is now written down.
+
+**The joint kernel.** The common agreement count of two words is the joint weight enumerator with the agreement kernel in the joint
+support, or, read the other way, a list of lists: for each codeword near the first word, the agreement count of the second word restricted
+to that agreement set. Its maximum is at proportional words, where the `γ`-map degenerates. The two needs of a mixed pencil pull apart.
+
+**Reproducing kernels.** The code on a subset is a reproducing kernel space whose orthogonal polynomials end with the locator, `Φ_s = Λ_A`;
+the twisted syndromes are the orthogonal-polynomial coefficients of the word in degrees `[k, s)`; and a pencil is pierced by `A` exactly when
+the two words, projected onto the high-degree orthogonal polynomials of `A`, are parallel, an equality in Cauchy–Schwarz. Periodic sets have
+sparse Verblunsky sequences, `α_j = 0` unless `j ≡ −1 mod ℓ`, so the Schur transform of a set makes its period a sparsity and its twist the
+rest. The prize is not proved.
