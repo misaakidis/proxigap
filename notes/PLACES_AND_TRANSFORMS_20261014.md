@@ -1917,3 +1917,35 @@ The prize is not proved.
 each identification is a classical theorem. The prize's two halves are the two halves of this list: items 2–6 and 10–12 are the exact half,
 over `Z[ζ]`, where torsion is rigid (height `0`, vanishing sums are pairs, torsion cosets are finite in number); items 7–9 and 11 are the
 field half, where the torsion is flat at `p` and the only structure is what Gauss sums and Stickelberger carry across. The prize is not proved.
+
+## 53. Mod 0, mod 1, the fold plane, and the binary digits of 1/p
+
+**Mod 0** is `Z[ζ]` itself, the exact half: Lam–Leung, Laurent, Weber's units, check A of §272 (no pair-free set of size `≤ 8` has a vanishing
+record at conductor 32). **Mod 1** is the real circle `R/Z`, and it appears twice. On the *domain* side the angle `a/n mod 1` is the
+archimedean reading of a vertex, the fold is the doubling map `θ ↦ 2θ mod 1`, the binary digits of the angle (§45) are the itinerary of the
+doubling map, the `2`-power torsion is the backward orbit of the fixed point `0` (a complete binary tree of depth `K`, the trie of §33), and
+the odd-order torsion is the periodic orbits, with period the order of `2` modulo the odd order. On the *value* side, `x/p mod 1` is the
+additive circle of §32, and the field half is Weyl equidistribution there: the polygon's vertices `x_v/p` and their odd-polynomial twists
+`Q(x_v)/p` must equidistribute mod 1 (§§38, 47). The classical results are exactly those: a complete sum over a subgroup `H` is a Gauss
+period, `|Σ_{x∈H}e(ax/p)| ≤ √p`, nontrivial only for `|H| > √p`; Korobov and Vinogradov for the orbit of `2` in ranges above `p^{1/2+ε}`;
+Bourgain–Glibichuk–Konyagin `p^{−δ}` for `|H| > p^ε`, which §270 showed suffices for the low layers. The product formula ties the four
+readings: for one configuration, archimedean size = depth at `2` + `Σ log p` over the orphan primes (§245), so mod 1 bounds mod 2 and
+mod `p` together, which is why it cannot separate them.
+
+**The fold plane** is the Minkowski plane of the real subfield: for the octagon `Q(√2)`, coordinates `(a, b) ↦ (b + √2a, b − √2a)`, the two real
+embeddings. The two sheets are the two embeddings, the fold is the norm `(b + √2a)(b − √2a) = b² − 2a²`, Pell's form (§50), so at the
+archimedean place "squaring the roots" is literally taking the norm, and the Pell coordinates of the lane are coordinates in this plane.
+Mod 1 in the fold plane is Dirichlet's logarithmic embedding: the chord ratios are the units, they form a lattice on the line `x + y = 0`
+with spacing the regulator `log(1 + √2)`, which is the archimedean turn, and the archimedean digits are the continued fraction of `√2`,
+`[1; 2, 2, 2, …]`, whose convergents are the units and whose recursion `a_{k+1} = 2a_k + a_{k−1}` is the archimedean carry. For the `2^k`-gon the
+plane becomes `R^{2^{k−2}}`, the unit lattice has rank `2^{k−2} − 1`, and Weber's problem (§52, item 12) asks whether the chord ratios fill it.
+
+**The binary digits of `1/p`** `[P]`. Open item (3), the equidistribution of `⟨2⟩` below `√p`, is the same as the equidistribution of the
+binary digits of `1/p`: the expansion has period `ord_p(2)` and its `i`-th digit is the parity of `⌊2·(2^{i−1} mod p)/p⌋`. For a generic prime
+this is a normality question beyond current technology when `ord_p(2) < √p`. **At Goldilocks it fails outright**: `p = 2^{64} − 2^{32} + 1 = Φ_6(2^{32})`
+gives `2^{96} ≡ −1`, so `ord_p(2) = 192`, `⟨2⟩ = μ_{192}`, and the 64-gon inside the prize's polygon is `μ_{64} = ⟨8⟩`, whose vertices `8^i` are
+plain integers below `2^{63}` for `i ≤ 21`: a third of the 64-gon is a radix-8 digit system, the 16-gon is `⟨4096⟩`. Both relation lattices of
+§39 have short vectors there, and the random heuristic for accidental piercings at the bottom of the tower cannot hold at Goldilocks. For
+KoalaBear `2^{31} − 2^{24} + 1` and BabyBear `2^{31} − 2^{27} + 1` the order of `2` is large (computed: 2 is not a low-order vertex), so they are
+generic in this respect; Goldilocks is the deployed prime where the field half must be checked rather than assumed, by an exact census of
+the structured attacks at levels 16 and 64 over `F_p`. The prize is not proved.
