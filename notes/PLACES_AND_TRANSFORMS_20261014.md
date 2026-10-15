@@ -1740,3 +1740,15 @@ with a torsion phase in place of a Jacobi sum. What is missing is the duplicatio
 phases would be higher Jacobi-type sums, and the Stickelberger for them, the digit-sum formula for their `p`-adic valuation, which is the
 Newton-above-Hodge statement of §§38, 40. That formula is the first new theorem to aim for, and it is of the same kind as Stickelberger,
 not of the kind of Weil. The prize is not proved.
+
+## 47. Weil kernel times cyclotomic unit: why the low layers are random at every prime
+
+Expand the character of a record in characters of its odd power sums (framework §270): every Boolean layer is a complete exponential sum in
+`⌈j/2⌉` variables, a Weil kernel of size `p^{⌈j/2⌉/2}`, applied to the free layer twisted by an odd polynomial, `Π_v 2cos(2πQ(x_v)/p)`. Layer 2
+is the quadratic Gauss transform of the free layer, layer 3 the cubic one with the twist `x_v(μ + λv/3)`, the affine group in person. The
+twisted free layers do not depend on the sheets, because `Q` is odd and cosine is even, and they are cyclotomic units of `Q(ζ_p)`, of size
+`2^{o(N)}` whenever the twist equidistributes and near `2^N` only when it concentrates. So the field half at a fixed low layer is "polynomial
+loss from the kernel against exponential gain from the unit", and it is a theorem at every prime once sparse odd polynomials
+equidistribute on the polygon (a Bourgain-type input whose exact hypotheses are not checked here). What it does not reach is the middle
+layers of a dense pencil, where the kernel has `N` variables and the Weil loss is `p^{N/2}`: the pair-free regime again. The structured attacks
+are sparse pencils, so their field half is the low-layer case. The prize is not proved.

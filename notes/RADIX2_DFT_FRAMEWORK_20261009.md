@@ -12264,5 +12264,53 @@ negligible, and its structured instances are the KKH-type families. So (Twist) i
 term.* The structured half of the prize is now a theorem modulo list sizes; the pair-free half is untouched by everything in §§262–268, and
 it is the half that the 2-adic machinery of §§254–261 (the count law, the pair-free regime `e ≥ h`) was built for. The prize is not proved.
 
+## 270. The duplication formula one layer up: every Boolean layer is a Weil kernel applied to twisted free layers, the twisted free layers are cyclotomic units, and the low layers are random at every prime given Bourgain-type equidistribution of odd sparse polynomials on the polygon `[P]` / `[D]` / `[C]`, symbolic only, no harness
+
+*Setting (§§258–261). `V ⊂ μ_h`, `|V| = N`, a section `X = {x_v}` with `x_v² = v`, the sheet cube `T_s = {s_vx_v}`, records `e_j(T_s) = e_j(s ⊙ x)`,
+`ψ` the additive character of `F_p`, `S_j(λ) = Σ_s ψ(λe_j(T_s))`, orphan count `#{s : e_j(T_s) ≡ 0} = (1/p)Σ_λ S_j(λ)`.*
+
+**1. Linearisation** `[P]`. By Newton, `e_j = F_j(p_1, p_3, …; p_2, p_4, …)` with the even power sums `p_{2i} = Σ_v v^i` constants of the fold and the
+odd ones linear forms on the cube, `L_r(s) = Σ_v s_v x_v^r = Σ_v s_v x_v v^{(r−1)/2}`. Expanding `ψ(λF_j(u))` in additive characters of
+`u ∈ F_p^{⌈j/2⌉}`,
+
+    S_j(λ) = p^{−⌈j/2⌉} Σ_{μ} K_j(λ; μ) · U(Q_μ),     K_j(λ;μ) = Σ_u ψ(λF_j(u) − μ·u),     U(Q) = Π_{v∈V} 2cos(2πQ(x_v)/p),
+
+with `Q_μ(x) = Σ_{r odd ≤ j} μ_r x^r = x·R_μ(x²)`, `deg R_μ < j/2`. The kernel `K_j` is a complete exponential sum of a polynomial in `⌈j/2⌉`
+variables, bounded by Weil–Deligne by `c_j p^{⌈j/2⌉/2}` when nondegenerate; the factor `U(Q)` is the **free layer twisted by an odd polynomial**,
+a product over the base of cosines of `Q` at the sheet points. Layer 1 is `U(λx)` (§261), layer 2 is the quadratic Gauss transform
+`S_2(λ) = ψ(−λp_2/2)(g(λ/2)/p)Σ_μ ψ(−μ²/2λ)U(μx)` (§260), and **layer 3 is the cubic (Airy) Gauss transform of the affinely twisted free layer**:
+
+    S_3(λ) = (1/p) Σ_μ A_λ(μ) · U(μx + (λ/3)x³),     A_λ(μ) = Σ_u ψ(λ(u³ − 3p_2u)/6 − μu),   |A_λ| ≤ 2√p,
+
+because `e_3 = (p_1³ − 3p_1p_2 + 2p_3)/6` and `x³ = x·v`: the twist is `x_v(μ + λv/3)`, an affine function of the folded point times the sheet
+point, which is the affine group of the lane's dictionary written out.
+
+**2. The twisted free layers are cyclotomic units, independent of the section** `[P]`. Since `Q` is odd and `cos` is even, `U(Q)` does not
+depend on the choice of sheets: it is a function of the base `V` alone, and for the full base it is the square root of the product over the
+whole polygon. And `2cos(2πa/p) = ζ_p^{−a}(1 + ζ_p^{2a})` with `1 + ζ_p^{b} = (1 − ζ_p^{2b})/(1 − ζ_p^{b})` a cyclotomic unit for `b ≢ 0`, so
+`U(Q)` is a root of unity times a cyclotomic unit of `Q(ζ_p)` whenever `Q` has no zero on `X`. Its size is `exp Σ_x log|2cos(2πQ(x)/p)|`, and the
+mean of `log|2cos 2πθ|` over uniform `θ` is `0`: **an equidistributed twist gives `|U(Q)| = 2^{o(N)}`, the product is a small unit, and only a
+concentrated twist, `Q(X)` piling up near `0` or `p/2`, can bring it anywhere near `2^N`.** This is the resonance of §§38–39 for every twist.
+
+**3. The low layers are random at every prime, conditionally** `[P ⇐ (EQ)]`. Suppose (EQ): for the subgroup `H = μ_n` and every nonzero odd
+polynomial `Q(x) = Σ_{r odd ≤ j} μ_r x^r`, `#{x ∈ H : Q(x) ∈ I} ≤ (|I|/p)|H| + |H|p^{−δ}` for intervals `I`. Then for the full base a positive
+fraction of `x ∈ X` have `|cos(2πQ(x)/p)| ≤ 1 − η`, so `|U(Q)| ≤ 2^{N(1−c)}` with `c > 0` uniformly in `Q ≠ 0`, and
+
+    |S_j(λ) − (μ = 0 term)| ≤ p^{−⌈j/2⌉} · p^{⌈j/2⌉} · c_j p^{⌈j/2⌉/2} · 2^{N(1−c)},      so      #orphans_j = 2^N/p · (1 + O(c_j p^{⌈j/2⌉/2 + 1} 2^{−cN})),
+
+random to relative error `2^{−cN}p^{O(j)}`, negligible for `j ≲ 4cN/log₂p`. (The `μ = 0` term is `K_j(λ;0)U(0)/p^{⌈j/2⌉}` with `U(0) = 2^N`, and
+`K_j(λ;0)` is a complete sum of size `p^{⌈j/2⌉/2}`, so it is `2^N p^{−⌈j/2⌉/2}`, below the random count for `j ≥ 3`.) (EQ) is a Bourgain-type
+statement, sparse polynomial values on a multiplicative subgroup of size `≥ p^ε` equidistribute with a power saving; its exact hypotheses
+for the exponents `1, 3, …, j` and `H = μ_{2^K}` must be checked against the literature and are not verified here. With it, the lane's
+"moment-curve walk" of §261 becomes a one-line mechanism: polynomial loss from the kernel, exponential gain from the unit.
+
+**4. What this does and does not reach** `[D]`. The pierced condition at fixed `γ` is `Σ_r (−1)^r e_r(E)·(a¹ + γa²)_{g−1−i+r} = 0`, `i < g`: a linear
+functional of the whole record vector `e_0, …, e_t`, so for a **dense** syndrome it involves the middle layers, where `⌈j/2⌉ ≈ N` odd power sums
+enter, the kernel is a complete sum in `N` variables, and the Weil loss `p^{N/2}` swamps the gain `2^N`: that is the pair-free regime of
+§269 for dense pencils, untouched. For a **sparse** syndrome (the structured attacks: two-term lines, KKH words, few nonzero `a_l`) each window
+coefficient involves few records and the method applies: the field half of the structured attacks is the low-layer theorem. The next
+object is the duplication of the **kernel** down the fold tower: `K_j` at level `n` against `K_{j/2}` at level `n/2`, the analogue of
+`g(χ)² = J(χ,χ)g(χ²)` of §46, which would carry the layer index with the fold and make the range of 3 self-similar. The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
