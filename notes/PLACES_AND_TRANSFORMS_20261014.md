@@ -2446,3 +2446,37 @@ is a unit, the mechanism is silent (§27).
 Row `p − 1` at `p` is Fermat's exponent: `C(p−1, m) ≡ (−1)^m`, the fullest row, every entry a unit with alternating sign, which is why the
 Fermat moment `Σ_s e_j^{p−1}` expands with unit coefficients and no sparsity. The vertex `−1` and the exponent `p − 1` are the two ends of
 the same triangle, read at the two places. The prize is not proved.
+
+## 76. The proof in the digit framing: one object, the imbalance of the window strings, and two statements about it
+
+**The object.** A configuration `E` has, for each layer `r`, the digit string `A_r(E)`, the histogram of its `r`-subset sums on the positions
+`m ∈ Z/N`; the record is the base-`ζ` number `Â_r(ζ)`. The `g` window functionals of a pencil point are integer combinations of records, so
+each is a base-`ζ` number whose digit string `W_i(E) = Σ_r a'_{i,r}A_r(E)` is an integer combination of the histograms. **`E` pierces the point iff
+its `g` window strings all represent zero.** Every string splits into its balanced part and its imbalance `Δ_i(E)(m) = W_i(E)(m) − W_i(E)(m + N/2)`
+(the imbalance vectors of harness o026sk), and the record's value depends only on `Δ`: `Ŵ(ζ) = Δ̂(ζ)` up to the balanced part, which is zero.
+
+**Step 1, exact piercing is balance** `[P]`. In base `ζ` over `Z[ζ]` the only carry is antipodal annihilation (§§263, 74), so `E` is exactly
+pierced iff all `Δ_i(E) = 0`: `g` integer-linear conditions on the histograms, i.e. on polynomials of degree `≤ t` in the indicator of `E`.
+
+**Step 2, the butterfly descends balance** `[P]`. Balance of a string at level `n` is balance of its even-position and odd-position
+substrings at level `n/2` (positions `2m` and `2m + N/2 = 2(m + N/4)` are antipodal one level down), and for a periodic set the odd-frequency
+substrings vanish identically (its locator is a polynomial in `q²`), so periodic sets descend with no condition; a twist leaves both halves
+alive and ties them by the twiddle (§73). This is §262.3 in digit language, and the attack half is its bottom: at the last level one balance
+equation on a short string remains, whose solutions are the ternary family `3^{N/2}/N` (§116), exactly.
+
+**Step 3, modulo `p` the strings gain carries** `[P]`. A string represents zero modulo `𝔭` iff it lies in the polygon lattice `L_ω`, which is the
+balanced sublattice plus the new carries (§74). So `E` pierces modulo `𝔭` iff `Δ̂_i(E)(ω) ≡ 0` for all `i`: the exactly pierced sets (`Δ = 0`) plus the
+accidental ones, those whose imbalance, evaluated at the base `ω`, vanishes in `F_p`.
+
+**Step 4, what is left: two statements about `Δ`** `[C]`.
+  (E) *Balanced means periodic:* the configurations with `Δ_i(E) = 0` for all `i` are, after the descent, pullbacks of bottom-level families
+      up to bounded twists (the Freiman step of §273; large families of solutions of integer-linear balance equations on subset-sum
+      histograms are near-periodic).
+  (F) *Unbalanced imbalances equidistribute at the base:* as `E` ranges over the `C(n,t)` configurations with `Δ ≠ 0`, the vectors
+      `(Δ̂_i(E)(ω))_i ∈ F_p^g` hit zero no more often than `p^{1−g}` plus the resonant correction, i.e. the new carries of base `ω` are long (§74:
+      the Gaussian heuristic for `L_ω`, no short vectors, non-concentration of cosets).
+With (E) and (F): `#bad γ ≤ (periodic-plus-single-point census, exact, §116) + C(n,t)p^{1−g}(1 + o(1))`, the answer point follows, and the
+attack half gives the matching lower bound. **That is the proof, and (E) and (F) are its two unproved lemmas**, the same two as in §§273–274,
+now statements about one vector per configuration: its vanishing, and its value at the base. At 2 the lane measures `Δ` by its content and
+proves the count law; at `p` `Δ` is measured by one residue, and the claim is that the residue is random unless the base is a radix. The prize
+is not proved.
