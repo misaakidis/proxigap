@@ -2144,3 +2144,19 @@ polygon. Step 4, the field half for dense pencils in the pair-free regime, is th
 pair-free witnesses force a structured spectral component, with random and sparse pencils as the two proved ends. Step 5, the named primes,
 is a finite check at the resonant primes with the lattice measure saying there are few. Step 6 is the certificate. The plan is in STATE.md.
 The prize is not proved.
+
+## 62. The elaborate frameworks: what each makes exact, and the one statement they all point to
+
+Covering spaces and Grothendieck's Galois theory: the fold is the Kummer double cover, the tower its iterates, the Tate module the fibre
+functor, the sheet cube the sections over the base; the descent of §262 is effective descent along the cover, periodic sets are the descended
+objects, twists the non-descendable sections, mirror conditions the gluing on the other sheet; split at `p`, wildly ramified at `2`. q-de Rham
+and prismatic cohomology: `q = ζ`, `q − 1 = T`, the q-difference operator annihilates one-class words, Frobenius is the fold, and the Nygaard
+filtration is "depth is born where the fold dies" (§29): the 2-adic half is the q-deformation of the torus's de Rham cohomology and the count
+law a Nygaard divisibility. Stone duality: periodic means clopen, measures are the Iwasawa algebra (§60). Lefschetz: signed counts are top
+coefficients, the Fermat moments and Boolean Chevalley–Warning. The straightforward proof in this language, count = trace of the
+fold-Frobenius, periodic part = fixed points, twist = filtered correction, fails for three reasons stated by the frameworks themselves: the
+prize is an unsigned sup and homology gives signed counts; at `p` the Boolean degree carries the unit `(−2)^d` and there is no Nygaard
+filtration; and in Katz's monodromy language the `λ`-family is abelian and tautological while the base family over the torus gives the random
+count for a generic base only, the polygon being a torsion point, the special locus of the DFT. **The framework-level form of (Twist): the
+exceptional locus of the Boolean-sum sheaf on the torus meets the torsion points only along the periodic subtori**, a big-monodromy statement
+of Katz's type. A reformulation, not a proof. The prize is not proved.
