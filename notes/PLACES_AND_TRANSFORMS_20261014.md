@@ -1611,3 +1611,14 @@ locator, seen by the descent), `A² + YB²` and `AB` (the twist). Periodic sets 
 proportional to `Λ_{P̄}²` with coefficients `(X₀ − Y), (X₀ + Y), −x₀`, which is §264's theorem in feature language. A hyperplane for MCA lives
 in the symmetric square of the sheet representation, dimension about `t²/2`, and the price of linearity is counting torsion points on a
 Veronese image, which is the same count. The prize is not proved.
+
+## 41. MCA lives a fold and one point above correlated agreement
+
+For every pencil, a bad `γ` whose witness has exactly one unpaired point is, one rung down, a periodic agreement set of the same point of
+the line, together with one link equation `x₀·P_{γ,q} = Q_{γ,q}` tying the unpaired point to the leading window coefficients of the two folded
+sub-pencils (framework §267). Two regimes: if the periodic set was already a bad witness, the link fixes the point and the `γ` is not new;
+if the periodic set was jointly good, a correlated agreement of the folded components, the link fixes `γ` from the point, and each such set
+yields `2(q+1)` bad `γ`'s. So MCA at `(n, g)` with single twists is MCA at `(n, g−1)` on periodic sets plus `2(q+1)` times the interleaved list of
+the folded components at `(n/2, (g−1)/2)`: a fold, plus one point, above correlated agreement. The two grand challenges meet here: the
+second term is a list count, and the first is the same statement one rung lower. Not covered: twists of two or more points. The prize is
+not proved.

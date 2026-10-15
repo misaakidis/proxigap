@@ -12135,5 +12135,38 @@ coset. Transference (Banaszczyk, `λ_1(L)λ_N(L^*) ≤ N`) ties the shortest Boo
 covering radius of the reciprocal lattice, which is the quantitative form of "a structured prime is a layered lattice". The prize is not
 proved.
 
+## 267. The single-twist theorem for every pencil: a bad γ with one unpaired point is a periodic agreement one rung down plus one link equation, so MCA at rung g is MCA at rung g − 1 plus (fold + 1) times correlated agreement `[P]` / `[D]`, symbolic only, no harness
+
+*Conventions of §§262, 264. `n = 2h`; `ā_i = ā_{ie}(Y) + Zā_{io}(Y)`; `E = P ⊔ {x₀}`, `P = −P`, `P̄ = P²`, `q = |P̄| = (t−1)/2`, `X₀ = x₀²`, `L̄ = Λ_{P̄}^{rev}`;
+`g` odd. Put `P_γ := L̄(ā_{1e} + γā_{2e})` and `Q_γ := L̄(ā_{1o} + γā_{2o})`, the folded sub-pencil points at `γ` times the folded locator.*
+
+**Theorem** `[P]`. `E` pierces `(f₁, f₂)` at level `n` and rung `g` with parameter `γ` if and only if
+
+  (i) `(1 − X₀Y)P_γ` and `(1 − X₀Y)Q_γ` have vanishing windows `[q+1, q+1+(g−1)/2)`, i.e. the periodic set `P ∪ {±x₀}` is an agreement set of the
+      point `f₁ + γf₂` at rung `g − 1` (equivalently `Ē = P̄ ∪ {X₀}` pierces both folded sub-pencils at level `h`, rung `(g−1)/2`, with this `γ`), and
+  (ii) the **link** `x₀ · P_{γ,q} = Q_{γ,q}`.
+
+*Proof.* The twisted syndromes are `b_i = (ā_{ie} − x₀Yā_{io}, ā_{io} − x₀ā_{ie})`. The odd window `j ∈ [q, q+(g+1)/2)` reads `Q_{γ,j} − x₀P_{γ,j} = 0`,
+the even window `j ∈ [q+1, q+1+(g−1)/2)` reads `P_{γ,j} − x₀Q_{γ,j−1} = 0`. For `j ≥ q+1` both hold, so `Q_{γ,j} = X₀Q_{γ,j−1}` and `P_{γ,j} = X₀P_{γ,j−1}`,
+which is (i); the odd window at `j = q` is (ii); conversely (i) and (ii) give both windows by induction on `j`. The count is `(g−1)/2 + (g−1)/2 + 1 = g`. ∎
+
+**Two regimes** `[P]`. If the periodic set in (i) is a *bad* witness at rung `g − 1`, its `γ` is already determined by `Ē`, and (ii) determines
+`x₀ = Q_{γ,q}/P_{γ,q}`: at most one single-twist set per periodic bad set, with the **same** `γ`; no new bad `γ` (this is §264.3 for every
+pencil, not only one-class ones). If the periodic set is *jointly good* (both words agree on it, `γ` free), (ii) determines `γ` from `x₀`:
+`γ = (x₀A_{1,q} − B_{1,q})/(B_{2,q} − x₀A_{2,q})` with `A_i = L̄ā_{ie}`, `B_i = L̄ā_{io}`, one `γ` per choice of `X₀ ∈ Ē` and sheet, `2(q+1)` in all; this is
+the mixed-pencil theorem of §§264–265 (`A₂ = B₁ = 0`). Hence, for every pencil,
+
+    #{bad γ with a single-twist witness at rung g}  ≤  #{bad γ with a periodic witness at rung g−1}  +  2(q+1) · #{jointly good periodic sets at rung g−1},
+
+and the second count is, by §264.2, the number of common agreement sets at level `h` and rung `(g−1)/2` of the four folded components,
+the **interleaved list** `|Λ(C_h^{≡4}, δ', (f₁^{(e)}, f₁^{(o)}, f₂^{(e)}, f₂^{(o)}))|`, bounded by [GGR11] Lemma 2.10 in terms of the plain list at level `h`.
+
+**Reading** `[D]`. MCA at rung `g` with one unpaired point is MCA at rung `g − 1` on periodic sets, which is the folded double pencil at
+`(h, (g−1)/2)`, plus a correlated-agreement event of the folded components, the joint agreement, multiplied by the `2(q+1)` ways of attaching
+the unpaired point, which carries `γ` on its sheet. In the language of [ABF26] §2.4: on a smooth domain a mutual-correlated-agreement failure
+with one unpaired point is a correlated-agreement success one fold down plus one point, and the two notions, whose converse relation is
+open in general (Fact 4.5), are connected here by the link equation. What is not covered: twists of two or more points, where §264.5 leaves
+`u − 1` consistency conditions, and the even rungs, where single twists cannot occur (`t ≡ u mod 2`). The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
