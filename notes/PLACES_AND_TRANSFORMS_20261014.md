@@ -2286,3 +2286,13 @@ exact, e.g. "the fold is an orphan iff the alternating energy of the unfolded co
 canonical lift is nontrivial, and the count is a Frobenius trace. For the prize the field has odd characteristic `p`, the AGM of the fold
 lives at `2`, the polygon's lift is the trivial Teichmüller lift, and the count is not a Frobenius trace since Frobenius is trivial on
 `μ_n ⊂ F_p`. A `p`-adic AGM would need the polygon's tower to ramify at `p`, which it does not. The prize is not proved.
+
+## 68. The cell
+
+One fold, any place (framework §274): the bad `γ`'s at level `n` are at most the common-`γ` bad `γ`'s of the double sub-pencil at level `h`,
+plus the distinct evaluator ratios on the jointly-good periodic sets, plus the bad `γ`'s carried only by pair-free witnesses. An identity,
+no prime in it. The exact cell over `Z[ζ]` is the same inequality with exact objects, and its open content is the Freiman step. The field
+cell adds exactly two accidental counts: accidental interleaved CA events one level down (A1), dominated, and accidental pair-free
+witnesses at the level itself (A2), which is (Twist). The step from 2 to `p` is "add (A1) and (A2)", the step back is "keep the Galois-stable
+members". Depth at 2 and orphan status at `p` are independent, so there is no digit step between the places. The prize is the Freiman step
+at 2 and (A2) at `p`, and nothing else. The prize is not proved.

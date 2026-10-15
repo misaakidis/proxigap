@@ -12425,5 +12425,44 @@ primes 257 and 641 included, and the joint counts sit at expectation. **On a ful
 range**, in agreement with §270 (a twisted free layer over a full base is a small unit) and with the lattice measure of §55: radix structure is
 a small-support, bottom-of-tower effect of constant factor. The prize is not proved.
 
+## 274. The cell: one fold, one pencil, one level, and the two accidental counts that are the whole field half `[P]` / `[C]`, symbolic only, no harness
+
+**One fold, any place** `[P]` (§§262–271). For a pencil at level `n = 2h` with double sub-pencil at level `h`, write `bad(n)` for its bad `γ`'s,
+`bad₂(h)` for the common-`γ` bad `γ`'s of the double sub-pencil (the periodic bad witnesses at `n`), `J(h)` for the jointly-good periodic
+sets at `n` (the common error sets of all four folded components at `h`, the interleaved CA events, `|Ẽ| = t + u`), and `pf(n)` for the bad `γ`'s
+carried only by pair-free witnesses (twist `> g`). Then, exactly and at every place,
+
+    bad(n)  ≤  bad₂(h)  +  Σ_{Ẽ ∈ J(h)} #{distinct values of −e¹_Ẽ(y)/e²_Ẽ(y), y ∈ Ẽ}  +  pf(n).
+
+The first term descends (same `γ`'s), the second is the evaluator-ratio map on the CA events (at most `|Ẽ|` values each, at most `n` when the
+two errors are proportional, §265), the third does not descend. The step is an identity; no prime enters.
+
+**The exact cell (at 2, over `Z[ζ]`)** `[P]`/`[C]`. Over `Q̄` the same inequality holds with exact objects: exact `bad₂`, exact `J`, exact `pf`. The
+middle term is bounded by `(t + u)·|J^{ex}(h)|`, an exact interleaved list one level down; the last by the exact pair-free witnesses. Both are
+torsion-point counts on the gap varieties (§273 C), and the open content is the Freiman step of §273: non-periodic torsion cosets of large
+dimension do not occur. (A would-be Galois shortcut is retracted here before it is used `[X]`: for a pencil with coefficients in the folded
+ring `Z[ζ_h]` the sheet swap `σ : ζ_n ↦ −ζ_n` is a Galois automorphism, so a twisted witness `E` of `f₁ + γf₂` gives the mirror witness `−E` of
+`f₁ + σ(γ)f₂`; this kills exact twists only when `γ` is fixed by `σ`, and the evaluator ratios `−e¹(y)/e²(y)` are in general not fixed, so
+exact single-sheet zeros do exist for irrational `γ`. Theorem A of §273, where the *point* `f₁ + γf₂` is itself a shift eigenvector for every
+`γ`, stands.)
+
+**The field cell (at `p`)** `[C]`. Modulo `𝔭` the three terms acquire accidental members: `bad₂^{(p)}(h) = bad₂^{ex}(h) ∪ {accidental periodic bad
+witnesses}`, `J^{(p)}(h) = J^{ex}(h) ∪ {accidental CA events}`, `pf^{(p)}(n) = pf^{ex}(n) ∪ {accidental pair-free witnesses}`. The first is the same
+cell one level down. So **the whole field half is two accidental counts at one level**:
+
+    (A1)  accidental interleaved CA events at level h:  Ē ⊂ μ_h with all folded components agreeing off Ē mod 𝔭 but not exactly
+          (2·rung conditions, expected C(h,|Ē|)·p^{−2r}),
+    (A2)  accidental pair-free witnesses at level n:   twist > g, g − 1 conditions, expected C(n,t)·p^{1−g}.
+
+The step from 2 to `p` adds (A1) and (A2); the step from `p` to 2 removes them (keeps the Galois-stable members). Nothing else distinguishes
+the places in the inequality: the descent, the evaluator-ratio map and the mirror conditions are identical at both. (A1) is a list-type
+accident with twice the conditions of (A2) and is dominated by it; (A2) is (Twist). At the answer point the expectations are `≈ 2^{−n}`.
+
+**The digit cell** `[P]`/`[D]`. At 2 one fold acts on depths by the AGM: `Σ_i(−1)^i|e_i(T)|² = ±ω̄e_{n/2}(T²)` gives `v(e_{n/2}(T)) = (h + v(K + C))/2`
+on a dead fold (§257), depth doubles per fold off ties. At `p` the same identity reads "the fold is an orphan iff the alternating energy of
+the unfolded configuration vanishes", a relation between the orphan sets of adjacent levels, not a count. Depth at 2 and orphan status at
+`p` are independent coordinates of one configuration (§57), so there is no digit step between the places; the only transfer is exact
+vanishing. The prize, localised: the Freiman step at 2, and (A2) at `p`. The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*

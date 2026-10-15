@@ -27,6 +27,8 @@
 6. **Certificate.** Attack half and the structured census at the bottom level are finite computations over `Z[ζ]` (Lean-certifiable); steps 3 and
    5 cite Bourgain; step 4 is the part that is a theorem still to be found.
 
+**The cell (§274):** one fold gives `bad(n) ≤ bad₂(h) + Σ_{J(h)} #(evaluator ratios) + pf(n)` at every place; the field half is exactly the accidental members of `J(h)` (A1, dominated) and of `pf(n)` (A2 = (Twist)); the exact half is the Freiman step.
+
 **What to do first:** (2a) census at 32–64; the (EQ) citation; the perturbation test of step 4. Do-not-repeat: metric/SDP bounds (dead at the answer
 point, §268); the rung-complex UCT (§55); single-configuration inductions between 2 and `p` (§57). Next free letter o026sy.
 
