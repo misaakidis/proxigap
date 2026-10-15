@@ -12539,5 +12539,38 @@ are flows on locators that could be written out (a `[C]` to pursue: whether the 
 `ψ_q¹ + λψ₂²` on the locator). On coupling the primes it is explicit: two primes as space variables do not combine non-trivially, and there
 is no Laplacian; that is §§57, 275 said by the authors of the calculus. The prize is not proved.
 
+## 277. The locator's arithmetic PDE: the Kolchin derivative is minus the sum over octaves of the Frobenius iterates of the arithmetic character, periodicity of order 2^j is harmonicity to order j, and the turn recursion is not a heat equation but the coefficient shadow of the Graeffe ratio `[P]` / `[D]`, symbolic only, no harness
+
+*Conventions of §276: `u = Λ_T^{rev}(q) = Π_v(1 − x_vq)`, `ψ_q(u) = δ_qu/u = −Σ_{r≥1}p_r(T)q^r`, `ψ₂(u) = ½log(φ(u)/u²) = Σ_{r odd}p_r(T)q^r/r`, `φ` the fold on
+`q` and on coefficients, `δ_q∘φ = 2·φ∘δ_q`.*
+
+**The octave equation** `[P]`. Since `φ^k(p_r(T)q^r) = p_{2^kr}(T)q^{2^kr}` (`φ` squares the points and `q`), `φ^k(ψ₂(u)) = Σ_{r odd} p_{2^kr}(T)q^{2^kr}/r`, and
+`δ_q` multiplies by the frequency, every `m ≥ 1` being uniquely `2^k·(odd)`:
+
+    ψ_q(u) + Σ_{k≥0} φ^k( δ_q ψ₂(u) ) = 0 ,       equivalently    −Σ_m p_m(T)q^m = −Σ_k Σ_{r odd} p_{2^kr}(T) q^{2^kr} .
+
+The Kolchin (time) derivative of every locator is minus the sum over all octaves of the Frobenius iterates of the time derivative of the
+arithmetic (space) character: the `k`-th term is the content of the `k`-th octave, the frequencies of 2-adic valuation exactly `k`. An
+exact linear arithmetic PDE of infinite order in `φ`, satisfied by every configuration, with no free parameter: the equation of the tower.
+
+**Harmonicity is periodicity** `[P]`. For `T` a union of cosets of `μ_{2^j}`, `p_m(T) = 0` unless `2^j | m`, so `φ^kψ₂(u) = 0` for `k < j`; conversely
+`φ^kψ₂(u) = 0` for all `k < j` means `p_m(T) = 0` for every `m` of 2-adic valuation below `j`, which by §263 Corollary 2 applied level by level
+(odd `m` forces `T = −T`, then `m ≡ 2 mod 4` forces the folded multiset to be symmetric, i.e. cosets of `μ_4`, and so on) forces `T` to be a
+union of cosets of `μ_{2^j}`. **A locator is arithmetically harmonic to order `j`, `ψ₂ = φψ₂ = … = φ^{j−1}ψ₂ = 0`, iff its configuration is
+`μ_{2^j}`-periodic.** The order of harmonicity is the depth of periodicity in the tower, and the twist is the first non-vanishing octave.
+
+**No heat equation** `[P]`. Buium–Simanca's heat-type equation on `G_m` is `ψ_q¹(u) + λψ₂²(u) = 0` with `ψ₂²` an order-two space character, for
+`G_m` a combination of `ψ₂` and `φψ₂`. Substituting the octave expansion, the equation forces `p_m(T) = 0` for all `m` odd and all `4 | m`, and
+`p_{2r}(1 − λ/r) = 0` for odd `r`: only the single frequency `2λ` may survive, and no configuration of distinct polygon vertices has that
+power-sum profile (an antipodal pair already has `p_4 ≠ 0`). So **no locator is a heat flow; the turn recursion is not heat-type.** What the
+turn recursion is: the count law `v(e) = (v(2) + v(δ₂e))/2` (§275) is quadratic in the record, the coefficient-level shadow of the
+multiplicative identity `φ(u) = u²·exp(2ψ₂(u)) = u(q)u(−q)` (the Graeffe ratio, §254), and lives in the nonlinear structure that the linear
+theory of characters does not see; the time-Taylor digits of `e_j(q)` at `q = 1` (§276) are its ingredients, the space character `ψ₂` its
+other half.
+
+**Reading** `[D]`. The linear arithmetic PDE theory captures exactly the periodic part (harmonicity) and nothing of the count; the count is
+the quadratic Graeffe structure, where the sheet enters as a sign and the digits as carries. Two theories, linear and quadratic, for the two
+parts of a configuration, and the linear one is the one the paper develops. The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*

@@ -2351,3 +2351,12 @@ time at `q = 1`, the Kolchin derivative of the locator is the ghost map (all fre
 `½ log(φ(u)/u²)` of the locator is the series of its odd power sums, the twist: periodic sets are the arithmetically harmonic locators. At
 `p` the character is the ghost map with the multiples of `p` removed, the trivial Frobenius. The paper is the 2-adic lane in a published
 calculus, and its remark on several primes is the splitting of §57 stated by the calculus's authors. The prize is not proved.
+
+## 72. The equation of the tower
+
+Every locator satisfies `ψ_q(u) + Σ_k φ^k(δ_qψ₂(u)) = 0` (framework §277): its Kolchin derivative, all frequencies, is minus the sum over the
+octaves of the Frobenius iterates of its arithmetic character, each iterate carrying the frequencies of one 2-adic valuation. Harmonicity to
+order `j`, the vanishing of the first `j` iterates, is exactly `μ_{2^j}`-periodicity, and the twist is the first octave that does not vanish.
+No locator is a heat flow in the Buium–Simanca sense, so the turn recursion is not a heat equation; it is the quadratic Graeffe identity
+`φ(u) = u²exp(2ψ₂(u))` read coefficient by coefficient, which the linear theory of characters does not contain. Linear for the periodic
+part, quadratic for the count. The prize is not proved.
