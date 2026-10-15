@@ -13270,5 +13270,70 @@ kernel collapsed; off the lattice, leakage. The problem has three kinds:
 The DFT's own resonance, a function equal to its transform, is the self-dual comb of period `√n`, the configuration that is its own
 spectrum, the midpoint of the tower; the attack families at the answer point sit lower, at period `2^{13}` in `2^{20}`. The prize is not proved.
 
+## 290. The torsion of the integral DFT of a cyclic group, exactly: `coker(Z[C_n] → ⊕_{d|n} Z[ζ_d]) ≅ ⊕_{d|n, d<n} (Z/(n/d))^{φ(d)}` for every `n`, proved by an ultrametric digit recursion through the Milnor square; the kernel of the DFT modulo `2^r` is the ideal of `2`-adically weighted subgroup norms `(N_r, 2N_{r−1}, …, 2^{r−1}N_1, 2^r)`, Lam–Leung modulo `2^r`; the Bockstein halving and the carry conjecture of §§282, 285, 289 are theorems `[P]`, symbolic only, no harness
+
+**The statement** `[P]`. Let `n = 2^K`, `R = Z[C_n]`, `Λ = ⊕_{k=0}^{K} O_k` with `O_k = Z[ζ_{2^k}]`, `D : R → Λ` the integral DFT, `Q_K = Λ/D(R)`. Then
+
+    |Q_K[2^r]| = 2^{n − n/2^r}  (0 ≤ r ≤ K),      Q_K ≅ Z/2^K ⊕ ⊕_{j=1}^{K−1} (Z/2^{K−j})^{2^{j−1}} = ⊕_{d | n, d < n} (Z/(n/d))^{φ(d)} ,
+
+as abelian groups: one cyclic summand of order `n/d` per basis vector of each proper component `O_d`, the number of summands of order `≥ 2^r`
+being `2^{K−r}` (the mod-2 kernel halves at every Bockstein page, §285). The order `2^{n−1}`, exponent `n` and `h` summands of §282 are the
+three invariants this refines.
+
+**The recursion** `[P]`. By the UCT (§282, `H_1(D) = 0`), `Q_K[2^r] = Tor_1(Q_K, Z/2^r) ≅ ker(D ⊗ Z/2^r) =: ker_r(n)`, the words modulo `2^r` all
+of whose spectral values vanish modulo `2^r`. Split `D = (D^{(h)} ∘ fold, twist)` as in the Milnor square (§282): the components `k < K`
+factor through the fold `R → Z[C_h]` (restriction to `μ_h`), and the top component is the twist `R → O_K = Z[t]/(t^h + 1)`, whose power basis is
+a `Z`-basis. For `a = (a_0, a_1) ∈ (Z/2^r)^h × (Z/2^r)^h`:
+
+- `twist(a) ≡ 0 mod 2^r O_K` ⟺ `a_1 = a_0` in `(Z/2^r)^h` (balanced modulo `2^r`), since the coefficients of `twist(a)` in the power basis are
+  `a_m − a_{m+h}`;
+- then `fold(a) = 2a_0`, and `D^{(h)}(2a_0) ≡ 0 mod 2^r` in the free module `⊕_{k<K}O_k` ⟺ `D^{(h)}(a_0) ≡ 0 mod 2^{r−1}` ⟺ `a_0 mod 2^{r−1} ∈ ker_{r−1}(h)`.
+
+So `ker_r(n) = {(a_0, a_0) : a_0 ∈ (Z/2^r)^h, a_0 mod 2^{r−1} ∈ ker_{r−1}(h)}`, and since every element of `(Z/2^{r−1})^h` has `2^h` lifts,
+
+    |ker_r(n)| = 2^h · |ker_{r−1}(h)| ,   |ker_0(·)| = 1 ,   |ker_r(1)| = 1 ,
+
+whence `|ker_r(2^K)| = 2^{2^{K−1} + 2^{K−2} + … + 2^{K−r}} = 2^{n − n/2^r}` for `r ≤ K`, stabilising at `2^{n−1} = |Q_K|` for `r ≥ K`. For a finite abelian
+2-group the number of cyclic summands of order `≥ 2^r` is `log₂|Q[2^r]| − log₂|Q[2^{r−1}]| = n/2^{r−1} − n/2^r = 2^{K−r}`, which gives the structure.
+**One level of the tower consumes one 2-adic digit**: a word has all its spectral values divisible by `2^r` iff it is balanced modulo `2^r` and
+its half is, one level down, divisible by `2^{r−1}` in the spectrum, and so on `r` levels down; the condition is ultrametric, digit by digit,
+with one free digit per level, which is the whole count.
+
+**The kernel ideals, Lam–Leung modulo `2^r`** `[P]`. Unrolling, with `N_s := Σ_{m ∈ (n/2^s)Z/n} t^m = Π_{i=1}^{s}(1 + t^{n/2^i})` the norm element
+(indicator) of the subgroup of order `2^s`:
+
+    ker(D ⊗ Z/2^r)  =  ( N_r, 2N_{r−1}, 4N_{r−2}, …, 2^{r−1}N_1 ) + 2^r R   ⊂ (Z/2^r)[C_n] ,
+
+because balanced means `a = (1 + t^h)a_0` and the recursion multiplies by `(1 + t^{h/2})` one level down or stops with a factor `2`. For `r = 1`
+this is the balanced ideal `(1 + t^h)` modulo 2, Lam–Leung's generator; for general `r` it says: *a string all of whose spectral values are
+divisible by `2^r` is a `Z/2^r`-combination of coset indicators of the 2-power subgroups, a coset of the subgroup of order `2^s` entering with
+the weight `2^{r−s}`.* The deeper the subgroup, the cheaper the coset: an ultrametric price list for relations modulo `2^r`. The class
+`e_s := (1, …, 1, 0, …, 0) ∈ Λ` (ones on the components `k ≤ K − s`) satisfies `2^s e_s = D(N_s)` and `2^{s−1}e_s ∉ D(R)` (its inverse transform is
+`½·1_{H_s}`), so `e_s` has order exactly `2^s` in `Q_K`, `s = 1, …, K`, with `e_K` the trivial-character idempotent of order `n`: the subgroup norms
+realise one generator of each order. The isomorphism is of abelian groups only: as `Z[C_n]`-modules `Q_K` is a non-split extension (at `n = 4`,
+the classes of `(1,0,0)` and `(0,1,0)` both have order `4` with `t = 1` and `t = −1`, their sum has order `2`, and the `Z/2` summand is not
+`t`-stable).
+
+**Every `n`** `[P]`. For `n = q^K`, `q` prime, the same square `Z[C_{qm}] = Z[C_m] ×_{F_q[C_m]} Z[ζ_{qm}]` (§282) gives: twist `≡ 0 mod q^r` ⟺
+`a = Φ_q(t^m)·b` with `b ∈ (Z/q^r)[C_m]` (the ideal `(Φ_q(t^m))` is a free `Z`-module of rank `m`, so this is exact modulo `q^r`), `fold(a) = q·b`,
+hence `|ker_r(q^K)| = q^{m}|ker_{r−1}(q^{K−1})|`, `|Q(q^K)[q^r]| = q^{(n − n/q^r)/(q−1)}`, and `Q(q^K) ≅ ⊕_{d<n}(Z/(n/d))^{φ(d)}` again. For composite `n`,
+`Z[C_n] = ⊗_i Z[C_{q_i^{K_i}}]` and `D` is the tensor product of the prime-power transforms; the quotients of the filtration
+`A' ⊗ B' ⊂ A' ⊗ B ⊂ A ⊗ B` have coprime orders, so the extension splits and `Q(n) ≅ ⊕_i Q(q_i^{K_i})^{n/q_i^{K_i}}`, which is the same formula
+(its `q`-part is `⊕_{a<K}(Z/q^{K−a})^{φ(q^a)·(n/q^K)}`). So for every `n`:
+
+    coker( Z[C_n] → ⊕_{d|n} Z[ζ_d] )  ≅  ⊕_{d | n, d < n} Z[ζ_d] / (n/d) Z[ζ_d]   (as groups),   order  Π_{d<n} (n/d)^{φ(d)} ,   exponent  n .
+
+(The order is the classical index of the group ring in its maximal order; the structure is what the recursion adds.) The carries of a
+domain of order `n` are one copy of each proper cyclotomic component reduced modulo the number of levels above it, at every prime of `n`.
+
+**What it says to the chain** `[P]` / `[D]`. (i) The Bockstein halving of §285 and the tree form of §289 ("one summand per node, of order two to
+the height") are theorems. (ii) The turn recursion `v_π = hr + J` is about one component (the top record); the theorem is about all components
+at once: a configuration's layer-`j` histogram has *all* its fold-records divisible by `2^r` iff the histogram is a `2`-adically weighted sum
+of cosets of 2-power subgroups as above; content `r` at the top alone is weaker, and the gap between the two is the position `J`. (iii) The
+kernel ideals are shift- and Galois-stable, and they are the only relations modulo `2^r`: every exact structure of the attack half modulo a
+power of `2` is a weighted union of torsion cosets, which is Lam–Leung's rigidity with a 2-adic weight attached. (iv) Nothing here touches the
+configuration-dependent torsion of §§282–284; the theorem closes the domain's own torsion completely and leaves (E), (F) as before. The prize
+is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
