@@ -1712,3 +1712,31 @@ which is which.
 histogram with carries, the depth is the first odd moment after the carries, a vanishing record is a histogram balanced in the sense of §34,
 and a union of disjoint sets has records given by the convolution of the two records, the product of locators, which is Witt addition in the
 big Witt ring with no carries in the `e`-coordinates and all the carries in the passage to the ghosts. The prize is not proved.
+
+## 46. Induction between 2 and p: the duplication formula is Graeffe for Gauss sums, and the Jacobi sums are the digits of p in the polygon's ring
+
+**Two things that do not induct.** The product formula (§245: chord mass = depth + Σ log p over the orphan primes) bounds, for one
+configuration, the total of all its bad primes; summed over configurations it gives `C(n,t)·O(n log n)/log p` at a single `p`, useless
+against `C(n,t)/p^{g−1}`. And there is no Frobenius on the polygon at `p`: the fold is a Shnirelman integral there (§44), not a digit map.
+So no induction carries a digit statement at `2` to `p` directly.
+
+**The induction that exists.** Davenport–Hasse duplication, for a character `χ` of `F_p^×` and the quadratic character `ρ`:
+
+    g(χ) g(χρ) = χ̄(4) g(ρ) g(χ²),        equivalently      g(χ)² = J(χ,χ) g(χ²),   J(χ,χ) = χ̄(4) J(χ,ρ).
+
+This is the signature move for Gauss sums: `χ` and `χρ` are the two sheets over `χ²`, the fold is `χ ↦ χ²`, the quadratic Gauss sum
+`g(ρ) = √(±p)` is the half turn at `p` (Gauss's sign, the step `k = 1` of §32), and the twist factor `χ̄(4) = χ̄(2)²` is the antipodal chord `2`
+evaluated by the character, which is where the subgroup `⟨2⟩` of open item (3) enters the tower explicitly. The phases `J(χ_{2^k}, χ_{2^k})` lie in
+`Z[ζ_{2^k}]`, the polygon's own ring, have absolute value `√p`, and generate the primes above `p` there with Stickelberger exponents given by
+`p`-adic digit sums: **the Jacobi sums of 2-power order are the digits of `p` written in the polygon's ring**, `p = JJ̄` at `k = 2` (`p = a² + b²`,
+`J = a + bi`), Matthews' quartic sign at the next step, and the general step is item (5). Their `π`-adic digits at `2` (Pascal rows, §45) are
+how the ramified place reads the prime; a named prime `p = Φ_{2^k}(x)` has `J ~ x + ζ_{2^k}` up to a unit, one digit, which is the resonance of
+§§38–39 seen from inside `Q(ζ_p)`.
+
+**What it carries.** Layer 2 of the lane is a Gauss sum (§260), so the layer-2 orphan counts down the fold tower obey the duplication
+recursion with the phases `J(χ,χ)`: at layer 2 the induction between 2 and `p` is the classical theory, exact, and the Weil scale `√p` is
+`g(ρ)`. The records' own identity `Σ(−1)^i|e_i|² = ±ω̄ e_{n/2}(T²)` (§258) has the same shape, square at level `n` equals a phase times the fold,
+with a torsion phase in place of a Jacobi sum. What is missing is the duplication formula for the layer-`j` Boolean sums with `j ≥ 3`, whose
+phases would be higher Jacobi-type sums, and the Stickelberger for them, the digit-sum formula for their `p`-adic valuation, which is the
+Newton-above-Hodge statement of §§38, 40. That formula is the first new theorem to aim for, and it is of the same kind as Stickelberger,
+not of the kind of Weil. The prize is not proved.
