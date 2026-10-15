@@ -2788,3 +2788,34 @@ carries, and the trivial character's is the one of order `n`.
 **Two warnings.** The isomorphism is of groups, not of modules under the shift: already at `n = 4` the shift glues the summands. And the
 theorem is about the domain alone; it closes the domain's torsion and says nothing new about the torsion of a configuration against a
 pencil, which is where the two lemmas live. The prize is not proved.
+
+## 91. The configuration torsion: what it is, and how it moves
+
+**What it is.** One finite module per configuration and pencil: the torsion of the cokernel of the two syndrome rows. Its order ideal is the
+ideal of `2 × 2` minors of the syndrome pair, its support is the set of places where the configuration is pierced, and its `𝔭`-rank is the
+piercing dimension: none, one bad `γ`, or every `γ`. For a monomial pencil the minors are skew Schur functions of two-column shapes
+evaluated at the points of the configuration, and at rung two the torsion is one Schur value, of the partition whose columns are `t − b` and
+`t − a + 1`. Schur values at roots of unity are classical: a full subgroup gives `0` or `±1`, so subgroups have no accidents, and a union of
+cosets factors over Littlewood's quotient, which is the polyphase descent of §83 in the language of partitions.
+
+**Across the places.** The module is the sum of its primary parts: content plus precision at `2`, the order of the accident at each odd
+place, all of them adding up to the archimedean size. Galois permutes the places and the configurations together; the shift, for a
+symmetric pencil, permutes configurations and keeps the module.
+
+**Across the fold.** Torsion is created at twists and selected at pairs. When the band is shorter than the period, every residue class of the
+band is a sub-pencil of rung at most one, every sub-pencil pierces, and the torsion is pure link torsion. The answer point is this
+resonance: the rung there is one more than the period of the attack family, so the band catches one surviving frequency per class, the
+periodic configurations pierce for free, and the census is a binomial coefficient.
+
+**Along the rung.** Wider bands have more minors and fewer supported places: a decreasing filtration. At rung one everything is pierced;
+in the code-free limit the support is where the complement of the configuration lies in one level set of the ratio of the two words. The
+attractor of the filtration is the level-set census of the pencil's own ratio.
+
+**Dynamics.** Piercing at a column pair is a cross-ratio equal to one; depth is its distance from one. The fold squares the cross-ratio to
+leading order, and squaring a `1`-unit adds to its distance from one the smaller of that distance and one turn. So the depth, in turns,
+doubles until it reaches one turn and then grows by exactly one turn per fold: slope two, then slope one, the kink at the first turn. The
+attractor is one, reached at one turn per fold, and the exact accidents of the tower are the `2`-power roots of unity among the cross-ratios:
+`−1` is pierced now and trivial after one fold, a primitive `2^j`-th root is `j − 1` folds from an accident, and depth at a lower level is
+distance to the corresponding torsion point. At the field prime the angle has no dynamics, but the domain does: the squaring map on the
+multiplicative cycle has the `2`-Sylow subgroup as the basin of `1`, with the polygon at its top, and the odd part as its cycles. The prize is
+not proved.

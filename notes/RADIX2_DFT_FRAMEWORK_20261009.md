@@ -13335,5 +13335,80 @@ power of `2` is a weighted union of torsion cosets, which is Lam–Leung's rigid
 configuration-dependent torsion of §§282–284; the theorem closes the domain's own torsion completely and leaves (E), (F) as before. The prize
 is not proved.
 
+## 291. The configuration torsion `T_E`: definition and formula (Fitting ideal of the syndrome pair; for monomial pencils the ideal of skew Schur functions of two-column shapes at the points of `E`), its reading at the three places (`𝔭`-rank is the piercing dimension), under the fold (Littlewood's quotient is the polyphase descent, subgroups have no accidents, the answer point is the band resonating with the period), along the rung (a filtration whose limit is the level sets of `f₁/f₂`), and its dynamics (the cross-ratio, `τ ↦ τ + min(τ, 1)` in turns, attractor `1`, the `2`-power torsion of the `1`-units as the exact accidents of the tower) `[P]` / `[D]`, symbolic only, no harness
+
+**Definition and local structure** `[P]`. For an integral pencil `(ā¹, ā²)`, a configuration `E ⊂ μ_n` (`|E| = t`) and a rung `g`, the syndrome pair is
+`M_E ∈ O^{2×g}` with rows `u_i = (Λ_E^{rev} * ā¹)_{t+i}`, `w_i = (Λ_E^{rev} * ā²)_{t+i}`, `0 ≤ i < g`, where `Λ_E^{rev}(X) = Π_{x∈E}(1 − xX) = Σ_j(−1)^j e_j(E)X^j`.
+The configuration torsion is `T_E := (O^g / (Ou + Ow))_{tors}`, the torsion of `H_0(C_E)` (§282). Its invariants are the Fitting ideals
+`I_1(M_E) = (u_i, w_i)` and `I_2(M_E) = (u_iw_j − u_jw_i)_{i<j}`; locally at a place with uniformiser `π`, `M_E ~ diag(π^a, π^b)`, `a ≤ b`,
+`T_E ⊗ O_𝔭 ≅ O/π^a ⊕ O/π^b`, `I_1 = (π^a)`, `I_2 = (π^{a+b})`, `𝔡_2 = I_2 : I_1 = (π^b)`. Three facts, each one line:
+- `supp T_E = {𝔭 : 𝔭 ⊇ I_2}` is the set of places where `E` is pierced (when `H_1(C_E) = 0`; if `H_1 ≠ 0` then `I_2 = 0` and `E` is pierced everywhere);
+- `dim_{k_𝔭} T_E[𝔭] ∈ {0, 1, 2}` is the **piercing dimension**: `0` not pierced, `1` one bad `γ` at `𝔭` (the Ext-dual point of §285), `2` iff `𝔭 ⊇ I_1`,
+  both rows vanish and `E` is an error set of the whole pencil modulo `𝔭`, every `γ` bad;
+- `length(T_E) = log N(I_2)` is the chord mass, and the product formula splits it into the depth at `π` and the odd accidents (o026sg, §282).
+
+**The formula for monomial pencils: skew Schur functions** `[P]`. For `(x^a, x^b)`, `a > b`, the rows are single records, `u_i = ±e_{s+i}`,
+`w_i = ±e_{s+d+i}` with `s = t − a`, `d = a − b` (indices outside `[0, t]` give `0`). The minor on columns `i < j` is
+`det[e_{s+i}, e_{s+j}; e_{s+d+i}, e_{s+d+j}]`, and by the dual Jacobi–Trudi formula for skew shapes, `s_{λ/μ} = det(e_{λ'_r − μ'_c − r + c})`, this is
+`±s_{λ/μ}(E)` with `λ' = (s + j + d − 1, s + j)`, `μ' = (j − i − 1)`: a skew Schur function of a two-column shape minus a one-column shape,
+evaluated at the points of `E`. For adjacent columns (`j = i + 1`) it is the straight Schur function of the two-column partition with column
+lengths `(t − b + i, t − a + 1 + i)`. So:
+
+    I_2(M_E)  =  ( s_{λ/μ}(E) : the band's column pairs )  and at rung 2:  𝔡_2(E) = ( s_λ(E) ),  λ' = (t − b, t − a + 1) ,
+
+**the configuration torsion of a monomial pencil is the ideal of two-column skew Schur values of `E`**, and `E` is pierced at `𝔭` iff all of
+them vanish modulo `𝔭`. Schur functions at roots of unity are classical: for `E = μ_m` a full subgroup, `s_λ(μ_m) ∈ {0, ±1}` according to the
+`m`-core of `λ` (Littlewood), so **a subgroup configuration has no accidents**: `I_2(M_{μ_m})` is `0` or the unit ideal, and `μ_m` is pierced at
+every place or at none. For `E = ⊔_c x_c·μ_m` a union of cosets, `s_λ(E) = ±Π_{i} s_{λ^{(i)}}(E^m)` over the `m`-quotient `(λ^{(0)}, …, λ^{(m−1)})` of
+`λ` when the `m`-core is empty, and `0` otherwise `[P mod Littlewood]`: **Littlewood's core–quotient decomposition is the polyphase descent of
+§283**, the `m` components of the quotient being the `m` residue classes of the band, and the vanishing of the core being the condition that
+the band's frequencies fall on multiples of `m`.
+
+**Across the places** `[P]`. `T_E = ⊕_𝔭 T_{E,𝔭}` (a finite module is the sum of its primary parts, places §57): at `π` the length is `a + b`, the
+content plus the decoder precision of o026sh; at `𝔭 | p` the length is the `𝔭`-adic order of the accident, `≥ 2` iff the first-digit coincidence
+lifts through the second Teichmüller digit (§287), with Cohen–Lenstra weight `p^{−2(g−1)}`; at `∞` the lengths sum to the archimedean size.
+Galois moves the primary parts around: `T_{E^σ} = σ(T_E)`, so the `𝔭`-part of `T_E` is the `σ𝔭`-part of `T_{E^σ}` and the census at one place is
+the Galois average (§282). The shift acts on configurations and, for a symmetric pencil, carries `T_E` to `T_{ζE}` isomorphically, so the
+torsion is constant on orbits and the Burnside count of §281 is a count of isomorphism classes weighted by stabilisers.
+
+**Across the fold** `[P]` / `[D]`. §283 is the rule: pairs make `T_P` a submodule of `T_{E⁰} ⊕ T_{E¹}` cut out by `γ`-agreement (the link
+module), twists make `T_E` a quotient of `T_P` by the image of the recurrence module, so torsion is created at twists and selected at pairs.
+Two consequences in frequency language. (i) For `ℓ`-periodic `E` the records vanish off multiples of `ℓ`, so the band `[t, t + g)` splits into
+its `ℓ` residue classes and each class is a sub-pencil at level `n/ℓ` of rung `⌈(g − c)/ℓ⌉`; **when the band is shorter than the period every
+class has rung `≤ 1`, every sub-pencil pierces, and `T_E` is pure link torsion**, `γ`-agreement across the classes, with no block torsion at all.
+(ii) At the answer point the rung is `8193 = 2^{13} + 1`, one more than the period of the attack family: the band catches one surviving
+frequency per class on the periodic part, the one-class pencil descends to rung one there, every periodic configuration of the right shape
+pierces, the one removed point is the single twist the band tolerates, and the census is the combinatorial count `C(128, 62)` of §§115–116.
+**The answer point is the band resonating with the period**: `g = ℓ + 1` is the first rung at which the band can no longer fit inside one
+period, and the census jumps from `2^{194.9}` at `g = ℓ` to `2^{124.2}` at `g = ℓ + 1` because one more column is caught.
+
+**Along the rung** `[P]`. Widening the band adds columns and minors, `I_2(g) ⊆ I_2(g + 1)`, so `supp T_E(g + 1) ⊆ supp T_E(g)`: the configuration
+torsion is a decreasing filtration in the rung (the monotonicity of §280). Its two ends: at `g = 1` the pair is `2 × 1`, `I_2 = 0`, everything
+is pierced and `T_E` is all of `O/(u_1, w_1)`; at the code-free limit `g = n − t` (`k = 0`) the rows are the full products `Λ_E^{rev} * ā^i`, rank `≤ 1`
+means `f₁ ≡ γf₂` on `μ_n ∖ E` with no polynomial to absorb anything, and `supp T_E` is the set of places where the complement of `E` lies in
+one level set of `f₁/f₂`. Between the two, the bad set at rung `g` is `#{γ : some level set of a residual ratio has size ≥ g}` (§280), the
+level sets of `f₁/f₂` being the `S₀ = ∅` case. The attractor of the filtration, as the rung grows, is the level-set census of the pencil's own
+ratio, which for an integer pencil of small height is a characteristic-zero object with no accidents.
+
+**Dynamics: the cross-ratio and its slope** `[P]` / `[D]`. At rung 2 (and for any column pair) the piercing at a place is the vanishing of
+`u_iw_j − u_jw_i`, i.e. the cross-ratio `ρ_{ij}(E) := u_iw_j/(u_jw_i) ∈ K^×` being `1`: exact piercing is `ρ = 1`, piercing at `𝔭` is `ρ ≡ 1 mod 𝔭`,
+and the depth at `π` is `v_π(ρ − 1)` when the denominator is a unit, which is the precision `b`. For a `1`-unit `ρ` the squaring map obeys,
+away from the tie `v_π(ρ − 1) = v_π(2) = h`,
+
+    v_π(ρ² − 1) = v_π(ρ − 1) + v_π(ρ + 1) = v_π(ρ − 1) + min( v_π(ρ − 1), h ) ,   i.e. in turns   τ ↦ τ + min(τ, 1) .
+
+To the extent that the fold squares the cross-ratio (Graeffe at leading order, §§151, 170, with the valuation rescaled by the ramification
+index `2` between `K_n` and `K_h`, which is exactly what the turn units absorb), **the depth of a configuration in turns doubles below one turn
+and then grows by exactly one turn per fold**: a slope of `2` in the transient and a slope of `1` in the stable regime, the kink at the first
+turn. The attractor of `ρ ↦ ρ²` on the `1`-units is `1` (every `1`-unit is in its basin), reached at the rate of one turn per fold; this is the
+"one fold, one turn" of the lane, and the Iwasawa reading of places §51 (`λ = 1` per level, `μ` the content) is this slope. The exact
+accidents of the tower are the **`2`-power torsion of the `1`-units**: a configuration with `ρ(E) = −1` exactly is exactly pierced and becomes
+trivial after one fold (`(−1)² = 1`), one with `ρ(E) = ζ_{2^j}` exactly is `j − 1` folds from an exact accident, and one with `ρ(E)` in the
+`π`-adic ball around `ζ_{2^j}` is `j − 1` folds from an accident of depth `v_π(ρ − ζ_{2^j})`: the depth at level `n/2^{j−1}` is the distance to the
+torsion point of order `2^j`. At the field prime there is no dynamics on the angle (§170, claim 3: the fold is not a map on angles at `p`), but
+the domain itself is the basin: the squaring map on `F_p^× = Z/(p − 1)` has basin of attraction of `1` equal to the `2`-Sylow subgroup, of which
+`μ_n` is the top, and periodic points equal to the odd-order subgroup, the cycles of `⟨2⟩` of places §53; the share `1/(odd part of p − 1)` of
+§170 is the measure of the basin. The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
