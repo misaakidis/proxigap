@@ -1752,3 +1752,32 @@ loss from the kernel against exponential gain from the unit", and it is a theore
 equidistribute on the polygon (a Bourgain-type input whose exact hypotheses are not checked here). What it does not reach is the middle
 layers of a dense pencil, where the kernel has `N` variables and the Weil loss is `p^{N/2}`: the pair-free regime again. The structured attacks
 are sparse pencils, so their field half is the low-layer case. The prize is not proved.
+
+## 48. Two more dictionaries: 2 and p as waves, and the polygon as a double strand
+
+**Waves** `[D]`, with the exact parts marked. The polygon is the overtone series of its fundamental: the 2-power tower is the octaves, the odd
+part of `p − 1` is the pitch classes (a harmonic `k = 2^a·m` has pitch class `m`), a Fermat prime is a pure octave chord, and "digits are
+octaves" is literal. The chord product `Π(1 + xZ)` on the unit circle is a wave whose Fourier coefficients are the records (§127), and depth
+at 2 is the number of octaves a record survives. At `p` the exact statement is this: **a Boolean layer sum is the characteristic function of
+a random walk on the additive circle whose steps are torsion points**, `Π_v 2cos(2πλx_v/p) = E[e(λ·(Σ s_vx_v)/p)]`, the orphan count is the return
+probability `P[walk ≡ 0 mod p] = (1/p)Σ_λ(char. function)`, Fourier inversion, and the field half at the free layer is the local limit theorem
+for that walk, with the Weil scale as its Berry–Esseen error. A named prime is a polygon whose vertices form a radix, so the signed sums
+fill an interval and the characteristic function is a Dirichlet kernel concentrated at `λ ≈ 0`: resonance is commensurate steps. The Gauss
+sum is the minimal-uncertainty wave packet between the additive and multiplicative circles (`|g| = √p` is Heisenberg with equality), which
+is why `√p` is the scale at which the two circles can be heard together.
+
+**The double strand** `[D]`. Sheets are strands, antipodal pairs are base pairs, the fold `x ↦ x²` forgets the strand, the sheet cube is the
+ensemble of strand assignments, a twist point is an unpaired base, a twist is a loop and the periodic part is the stem. RNA folding
+thermodynamics is then the right intuition for (Twist): stems gain, loops cost, and §268 prices a loop of `u` unpaired bases at `p^{1−u}`, a
+loop penalty linear in `u` with coefficient `log p`. The Laplace kernel of §35 is McCaskill's partition function, and **melting is the Elias
+radius**: entropy of configurations `C(n,t)` against energy `(g−1)log p` balance exactly where the random term is `1`, so below Elias the
+structured (double-stranded) phase is the only one, above it everything melts; the answer point `0.492` sits inside the frozen phase, below
+Elias `0.496`, where only the periodic stems carry lists. Chargaff's first rule (exact pairing across strands) is Lam–Leung's balance, his
+second (statistical balance along one strand) is the law of large numbers, the random term. Epistasis of order `j` is Walsh degree `j`: the
+`j`-th record is a fitness landscape with pure `j`-th order interactions, and an orphan locus is a neutral network. White's formula
+`Lk = Tw + Wr`, linking conserved while twist and writhe trade, is the shape of the lane's turn conservation (§§226, 232: depth is a
+conserved integer part plus digits and accidents that redistribute); whether the certificate is literally a linking number of the
+configuration's ribbon on the circle is a question, not a result. The one piece of this dictionary with a method behind it: the fold is a
+decimation step of real-space renormalisation (§264.1 is the transfer matrix along the tower), the structured families are its fixed
+points, periodic directions are relevant and twists irrelevant, and (Twist) says the irrelevant directions decay at rate `p^{−1}` per point.
+The prize is not proved.
