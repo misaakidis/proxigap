@@ -12389,5 +12389,41 @@ same-size subset-sum coincidences is, by Freiman-type structure, nearly a union 
 is the KKH count on the periodic cosets, exact over `Z[ζ]` (§116). What is proved: A, C, D. What is not: the Freiman step in (i). The
 prize is not proved.
 
+## 272. Two checks: no pair-free set of size at most 8 has a vanishing record at conductor 32 (exact), and the full sheet cube is random at every layer at every prime 1 mod 64 below 3500, resonant or not `[T]`, harness o026sx (check A); check B is the scratch run checkB_resonance.py
+
+**Check A** `[T]` (harness o026sx, 3 min). All pair-free subsets of `μ_32` with one vertex per antipodal pair, sizes 4, 6, 8 (29120, 512512,
+3294720 sets), all records `e_j`, `1 ≤ j ≤ e − 1`, exact in `Z[ζ_32]`: **not one vanishes.** Every exact zero of a record of a set of size at most
+8 needs an antipodal pair; Lam–Leung's balance (§263) holds at every layer for small sets, which is the rigidity the exact half predicts and
+the smallest-size statement of (K1).
+
+**Check B** `[T]` (scratch run, 44 min, `2^22` sheet patterns per prime). Polygon `μ_64 ⊂ F_p`, 32 antipodal pairs, the full base; orphan
+counts at layers 1, 2, 3, 4 and the middle layer 16 as ratios to the random `2^22/p`, joint counts for layer pairs against `2^22/p²`;
+`height` = the smallest `min(x, p − x)` over the vertices other than `±1` (2 means the vertex `2` is in the polygon: 257, 641).
+
+| p | height | L1 | L2 | L3 | L4 | mid | (1,3) | (1,mid) | expected 2^22/p^2 |
+|---|---|---|---|---|---|---|---|---|---|
+| 193 | 3 | 1.00 | 1.00 | 1.00 | 2.00 | 1.00 | 126 | 101 | 112.6 |
+| 257 | 2 | 1.00 | 1.00 | 1.01 | 2.00 | 0.99 | 73 | 65 | 63.5 |
+| 449 | 10 | 1.00 | 1.00 | 0.99 | 2.00 | 0.98 | 22 | 15 | 20.8 |
+| 577 | 20 | 1.00 | 1.00 | 1.02 | 1.99 | 0.99 | 10 | 9 | 12.6 |
+| 641 | 2 | 0.99 | 0.99 | 1.00 | 2.00 | 1.02 | 8 | 6 | 10.2 |
+| 769 | 12 | 0.99 | 0.99 | 1.00 | 2.00 | 0.98 | 9 | 13 | 7.1 |
+| 1153 | 43 | 1.00 | 1.00 | 1.02 | 2.00 | 0.99 | 2 | 1 | 3.2 |
+| 1217 | 21 | 0.99 | 0.99 | 1.02 | 2.02 | 1.01 | 3 | 8 | 2.8 |
+| 1409 | 10 | 1.02 | 1.02 | 1.01 | 2.01 | 1.01 | 0 | 1 | 2.1 |
+| 1601 | 13 | 0.97 | 0.97 | 1.05 | 1.97 | 0.97 | 2 | 1 | 1.6 |
+| 2113 | 65 | 1.00 | 1.00 | 0.99 | 2.00 | 1.01 | 0 | 2 | 0.9 |
+| 2689 | 15 | 0.99 | 0.99 | 1.04 | 1.98 | 1.00 | 1 | 0 | 0.6 |
+| 2753 | 6 | 0.98 | 0.98 | 0.93 | 1.97 | 1.01 | 0 | 1 | 0.6 |
+| 3137 | 56 | 1.01 | 1.01 | 0.97 | 2.01 | 0.99 | 0 | 0 | 0.4 |
+| 3329 | 40 | 0.96 | 0.96 | 1.05 | 1.95 | 1.07 | 1 | 0 | 0.4 |
+| 3457 | 39 | 0.95 | 0.95 | 1.04 | 1.90 | 0.99 | 0 | 1 | 0.4 |
+
+Structural, not resonance: on the full base `p_2 = p_4 = 0`, so a layer-1 orphan is a layer-2 orphan (the (1,2) joint count equals the layer-1
+count, omitted) and `e_4 = e_1(e_3 + p_3)/4` doubles layer 4. Everything else is `1.00` within sampling noise at every prime, the vertex-2
+primes 257 and 641 included, and the joint counts sit at expectation. **On a full base there is no visible resonance at any prime in the
+range**, in agreement with §270 (a twisted free layer over a full base is a small unit) and with the lattice measure of §55: radix structure is
+a small-support, bottom-of-tower effect of constant factor. The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*

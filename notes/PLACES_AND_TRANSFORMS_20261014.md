@@ -2084,3 +2084,10 @@ conductor computes both halves' invariant parts at once. A check to run.
 the formal operation that exchanges the roles of the two halves. The only realisation of such an exchange in the chain is the Gauss-sum
 transform, which swaps the two cycles of `F_p^×` (§32) and the additive and multiplicative bases of the affine group's representation (§54).
 The prize is not proved.
+
+## 58. The two checks, in one line each
+
+No pair-free set of size at most 8 in the 32-gon has a vanishing record at any layer, exactly (framework §272, harness o026sx): the exact
+half is rigid at small size. The full sheet cube over the 64-gon is random at layers 1 to 4 and the middle layer, singly and jointly, at
+all sixteen primes `1 mod 64` below 3500, including the two where `2` is a vertex: resonance does not show on a full base, only at small
+support, and then as a constant factor (§55). The prize is not proved.
