@@ -2015,3 +2015,41 @@ nothing at large support (§260: random from support `5`), which is also what ch
 would not: the UCT compares coefficients on one complex, while exact and accidental piercing are two different complexes (the lifted
 pencil's and the reduced pencil's). The exact tool is the snake-lemma statement of §54 for the record map, and no more. The prize is not
 proved.
+
+## 56. Techniques for the torsion, and what the right one should say
+
+**For the exact half (torsion points of the gap variety over `Z[ζ]`).**
+- *Laurent, Beukers–Smyth, Aliev–Smyth.* A torsion point of odd order has its square as a Galois conjugate, so it lies on `X ∩ [2]^{−1}X` and
+  Bézout bounds the sporadic points (`22·deg²` for curves). For `2`-power order squaring is the fold, not a conjugate; the conjugates are
+  `P ↦ P^{±3^j}`, so the trick becomes `X ∩ [3]^{−1}X`, with the fold as a second, non-Galois map. Qualitatively right, quantitatively
+  doubly exponential in `t`: it says *what* is true, not *how many*.
+- *Bilu, Zhang.* Galois orbits of torsion points equidistribute on the polycircle, and a subvariety can carry a dense orbit only if it
+  contains the torsion coset: Lang's conjecture by equidistribution. Same verdict: shape, not count.
+- *Lam–Leung turns the exact half into an integer Boolean system.* Every exact vanishing is a vanishing integer combination of `2`-power
+  roots of unity, hence a sum of antipodal pairs (§263): a link determinant `D(E)` vanishes iff its coefficient histogram is centrally
+  symmetric, `d(m) = d(m + n/2)`, `n/2` integer equations in the `N` Boolean variables of `E`, over `Z` and with no prime in sight. Large
+  solution families of such sumset-symmetry equations are the province of additive combinatorics (Freiman, Balog–Szemerédi–Gowers): many
+  additive coincidences force a near-subgroup structure, and the descent turns near-periodic into periodic.
+- *Entropy.* The extremal families are products over fibres (`3^{N/2}` states at rung 2, KKH's pinned symmetric functions), and Shearer's
+  lemma is the natural tool to show a family with the fibre structure cannot beat the product count.
+- *The descent itself.* Induction down the tower with the balance theorem at each level, the odd frequencies of a configuration being its
+  twist's alone (§263, Corollary 2), so a twist cannot be hidden by the fold.
+
+**For the field half (accidents mod `𝔭`).**
+- *Bourgain's subgroup estimates plus the Weil kernel* (§270): the low layers and every sparse pencil, hence all the structured attacks,
+  random to `p^{−δ}`. Done modulo an exact citation.
+- *The Gauss-sum tower and Stickelberger* (§46): exact at layer 2; the missing theorem is the digit-sum formula for the higher layers.
+- *Second moments and the large sieve.* They control the orphan count only up to `√(excess collisions)`, which loses `√p` against the main
+  term: the field half is a statement about individual Boolean exponential sums, a Weyl-sum problem, not an average.
+- *Structure versus randomness.* For dense pencils in the pair-free regime the sums have full rank in the cube (`≈ N` odd power sums enter),
+  the Weil kernel loses `p^{N/2}`, and the only plausible route is a dichotomy: a pencil with many bad `γ`'s has a large structured component
+  (then it is nearly sparse, handled) or is pseudorandom (then the random count holds). No such dichotomy is proved.
+
+**What the right technique should say.** For the exact half: *every exactly pierced family of a pencil is, after the descent, a pullback of
+a family at the bottom of the tower whose members have pinned low symmetric functions, KKH's `(G, r, q)`-useful families, up to twists of
+bounded size; its census is the product count.* For the field half: *at every prime, the number of pierced sets is the exact census plus
+`C(n,t)p^{1−g}(1 + o(1))`, except at primes with a short vector in a bottom-level polygon lattice, where the correction is the orbit of that
+vector, a constant factor* (the `1.5` of §55). Together: `ε_mca(C,δ)·|F|` equals the periodic-plus-single-point census of §§123, 269 up to a
+constant, and the answer point is where that census crosses `2^{−128}|F|`, for every prime of the prize's range. That is the theorem I
+expect, with the exact half provable by Lam–Leung plus additive combinatorics plus the descent, and the field half provable for sparse
+pencils now and for dense pencils only after a structure-versus-randomness dichotomy that does not yet exist. The prize is not proved.
