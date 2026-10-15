@@ -13079,5 +13079,68 @@ straightforward and not bypassed: the two counts. The honest restatement the fra
 is the union over configurations of the `𝔭`-torsion of a dual module; for symmetric pencils that union is a union of torsion cosets, exactly;
 for generic pencils it is a Cohen–Lenstra family, conjecturally.* The prize is not proved.
 
+## 287. The ω-base digit system and angles: one position has three angle readings (the polygon angle, the binomial row, the additive angle), the additive angle is the first p-adic digit of the Teichmüller lift and its second digit is the Fermat quotient of the vertex, the polygon lattice modulo balance is the prime ideal 𝔭 as a lattice, the two cycles at p are the two angles of §§74 and 170 exchanged by the Gauss sum, and (F) is Weyl equidistribution on the additive circle where the telescope bottoms out `[P]` / `[D]`, symbolic only, no harness
+
+**One string, three bases, three angles** `[P]`. A window string `W ∈ Z^n` (a digit string on the positions `m ∈ Z/n`, places §76) is read as a
+number in three bases, and in each the position `m` is an angle:
+
+| | archimedean, base `ζ` | ramified, base `π = ζ − 1` | unramified, base `ω` mod `p` |
+|---|---|---|---|
+| the position `m` | polygon angle `m/n` on the unit circle | binomial row `ζ^m = Σ_i C(m,i)π^i`: the binary digits of `m` (Lucas) | additive angle `θ_m = {ω^m/p}` on `R/Z` |
+| the value of `W` | the polygon walk `Σ W(m)e^{2πim/n}` | `v_π = h·r + J`: turns and position in the chain | the angle `Σ_m W(m)θ_m mod 1`, i.e. `Ŵ(ω)/p` |
+| zero | closed walk ⟺ balanced (Lam–Leung) | `v = ∞` ⟺ balanced | angle `0` ⟺ `W ∈ L_ω` = balanced + new carries |
+| the antipode `m + h` | angle `+ ½` | the only carry: `1 + t^h` | reflection `θ ↦ −θ`: inherited exactly |
+| the fold | doubling `θ ↦ 2θ mod 1` | Graeffe on configurations (§278) | squaring on the additive circle: not a rotation (§170, claim 3) |
+| the carries | antipodal annihilation only | Pascal's triangle mod `2^r` | the lattice `𝔭`: generic, long; radix at resonant primes |
+| equidistribution | not needed: exact | not needed: exact | (F): Weyl on `R/Z` over pair-free configurations |
+
+The first column is places §53 (the binary digits of the angle are the itinerary of the doubling map, 2-power torsion is the backward orbit of
+`0`), the second is §§45, 75 and the uniserial chain of §285, the third is §74 with one identification added below. The three readings are
+the three places of the one ideal `𝔡_2(E)` of §282; the angle is only ever literal in the first and third columns, and in the second it is
+replaced by depth, which is why "the fold doubles the angle only at 2" (§170): at 2 the angle has become a valuation and Graeffe doubles it;
+at `∞` the doubling map is the fold on the domain; at `p` squaring is not a rotation of the additive circle.
+
+**The polygon lattice modulo balance is the prime ideal** `[P]`. `L_ω = {W ∈ Z^n : Ŵ(ω) ≡ 0 mod p}` is the preimage of `𝔭 = (p, ζ − ω)` under the
+surjection `Z^n → O = Z[ζ_n]`, `W ↦ Ŵ(ζ)`, whose kernel is the balanced lattice `B = (1 + t^h)Z[C_n]`. So `L_ω/B ≅ 𝔭`, as a lattice of rank `h` and
+determinant `N𝔭 = p` in `O ≅ Z^h` (power basis): the "polygon lattice of dimension `N` and determinant `p`" of §§38, 55 is the degree-one prime
+ideal above `p` in the coefficient embedding, the new carries of base `ω` are its vectors, resonance is `𝔭` having a short vector in that
+embedding (Goldilocks: `2·8^{21} − 4·8^{10} + 1 ∈ 𝔭` with `ζ_64 ↦ 8`), and the Gaussian heuristic of §55 is the heuristic for an ideal lattice of
+norm `p` in a cyclotomic field: the shortest vector of a degree-one prime ideal of `Q(ζ_n)` in the coefficient embedding. The angles `θ_m` are
+the images of the power basis under `O → F_p → R/Z`, and an integer relation among the angles is a vector of `𝔭`.
+
+**The additive angle is the first p-adic digit of the vertex, and the second digit is a Fermat quotient** `[P]`. The place `𝔭` is the
+embedding `O → Z_p`, `ζ ↦ τ(ω)`, the Teichmüller lift (`p ≡ 1 mod n`, so `μ_n ⊂ μ_{p−1} ⊂ Z_p^×`). Writing the integer representative `a_m = ω^m mod p ∈
+[0, p)`, the lift of the vertex is `τ(ω^m) = a_m + p·d_1(m) + p²·d_2(m) + …` with, by one Hensel step on `X^n − 1`,
+
+    d_1(m) ≡ − a_m · q_n(a_m) / n  (mod p) ,   q_n(a) = (a^n − 1)/p  the Fermat quotient of the vertex at exponent n ,
+
+equivalently `d_1(m) = −δ_p(a_m)·(…)`, the `p`-derivation of §275 (`δ_p(x) = (x − x^p)/p`, which vanishes on Teichmüller elements and measures
+the integer representative's failure to be one). So: **the additive angle `θ_m = a_m/p` is the first `p`-adic digit of the polygon vertex, the
+second digit is its Fermat quotient**, and the §239 statement "the Teichmüller second digit separates deaths from accidents" is: an accident is
+a first-digit coincidence `Ŵ(ω) ≡ 0 mod 𝔭`, and it lifts to `𝔭²` (precision `v_𝔭(𝔡_2) ≥ 2`, Cohen–Lenstra `p^{−2(g−1)}`) iff the second-digit
+combination `Σ W(m)d_1(m)` also vanishes. At 2 the digits of a vertex are binomial coefficients (exact, structured, no Frobenius); at `p`
+they are the Hensel iterates of the Frobenius `x ↦ x^p`, which fixes the vertex and so computes its lift. The angle at `p` has a Frobenius; the
+angle at 2 has a Pascal triangle.
+
+**The two cycles at `p` are the two angles, and the Gauss sum exchanges them** `[P]`. `F_p` has the additive cycle (`x ↦ x/p ∈ R/Z`, the circle
+of §74 where the window values live) and the multiplicative cycle (`F_p^× ≅ Z/(p − 1)`, the split circle of §170 where the fold-plane angle `ρ`
+lives as a fair dart). The ω-base system is the additive one: `Ŵ(ω)/p` is a point of the additive circle, piercing is the point `0`. The
+Teichmüller lift restores the polygon angle `m/n` to the vertex at the cost of leaving `F_p` for `Z_p`; reduction forgets all but the first
+digit. The Gauss sum `g(χ) = Σ_x χ(x)e_p(x)` is the correlation of the multiplicative angle (`χ` of order `n`: `χ(ω^m) = ζ^m`, the polygon angle)
+with the additive angle (`e_p(ω^m) = e(θ_m)`): `Σ_m e(am/n)·e(bθ_m)` is a Gauss period over `μ_n`, of size `√p` trivially (§53), nontrivial only
+for `n > √p` by Weil and for `n > p^ε` by Bourgain–Glibichuk–Konyagin. **The field half is the independence of the two angle systems**: the
+polygon angle is exact and rigid (antipode only), the additive angle is pseudo-random except at radix primes, and (F) asserts that over
+pair-free configurations the additive angles of the window values `Σ_i λ_iŴ_i(E)/p` equidistribute (Weyl's criterion is the exponential sum
+of §286).
+
+**Where (F) binds** `[D]`. By the telescope of §280 the pair-free random term at level `N` with rung `g_N` is `C(N, t_N)p^{1−g_N}`; at the top
+(`N = n = 2^{20}`, `g = 8193`, `p < 2^{256}`) it is below `1` by a margin of order `2^{−10^6}`, and no equidistribution statement is meaningful there
+(there are far fewer configurations than points of `F_p^g`; the statement is "no solutions", algebraic in kind). (F) is a genuine
+equidistribution statement only at the levels where `C(N, t_N)` is comparable to `p^{g_N − 1}`, the bottom of the telescope at the answer point
+(`N` in the hundreds, rung one or two, the families of the `C(128, 62)` census), where the configurations are the sheet cube of the `N`-gon
+and the needed cancellation in `Σ_E e_p(λ·det M_E(ω))` is square-root. There the angle picture is literal: `2^{N/2}` points `Σ_m W(E)(m)θ_m` on
+the additive circle, one per sheet pattern, and the claim is that they avoid `0` as a random set would. Check B of §272 is this statement
+measured at `N = 64` for primes below `3500`, ratios `0.95–1.07` of the expectation. The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*

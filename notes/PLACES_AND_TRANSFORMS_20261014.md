@@ -2695,3 +2695,26 @@ characteristic zero; the structural form holds exactly for pencils with a symmet
 **So, to the question.** Yes, the framework makes the exact half straightforward and intuitive, and it makes the two remaining lemmas
 precise. No, it does not bypass them, and it says why nothing of its kind can: it produces structure from symmetry, and the lemmas assert
 randomness from its absence. The prize is not proved.
+
+## 87. The ω-base system is the additive circle, and a position has three angles
+
+**Three readings of one position.** A position `m` of the polygon is an angle `m/n` on the unit circle at the archimedean place, a row of
+Pascal's triangle at 2 (the binary digits of `m`, with no angle left, only a depth), and an additive angle `ω^m/p` on the circle `R/Z` at the
+field prime. A digit string is read at each place as a number in the corresponding base, and its value is a closed polygon walk, a
+valuation, and a point of the additive circle respectively. The antipode is the only carry at the first two places and it survives at the
+third as the reflection `θ ↦ −θ`. The fold is the doubling of the angle at the archimedean place, Graeffe at 2, and squaring on the additive
+circle at `p`, which is not a rotation: that is why the angle doubles only at 2, where it has become a depth.
+
+**What the additive angle is.** It is the first `p`-adic digit of the vertex, the vertex being the root of unity in `Z_p` that reduces to
+`ω^m`. The second digit is the Fermat quotient of the vertex; an accident is a coincidence in the first digit, and the second digit says
+whether it lifts. At 2 the digits of a vertex are binomial coefficients and there is no Frobenius; at `p` the digits are produced by the
+Frobenius, which fixes the vertex and computes its lift. The carries of base `ω`, the integer relations among the additive angles, are the
+vectors of the prime ideal above `p` in the coefficient embedding: the polygon lattice of §38 modulo balance is that ideal, of determinant `p`,
+and resonance is the ideal having a short vector, which at Goldilocks is the radix relation.
+
+**Two circles at `p`.** The window values live on the additive circle; the fold-plane angle of §§170–171 lives on the multiplicative circle,
+where it is a fair dart. The Gauss sum is the correlation of the two, and the field half is the statement that they are independent: the
+polygon angle is rigid, the additive angle is pseudo-random, and (F) says the additive angles of the window values of pair-free
+configurations equidistribute. This is literal only where the telescope bottoms out, at the small levels of the answer point, where the
+configurations are the sheet patterns of a polygon with a few hundred vertices and the needed cancellation is square-root; at the top the
+random term is already astronomically small and the statement is not about distribution at all. The prize is not proved.
