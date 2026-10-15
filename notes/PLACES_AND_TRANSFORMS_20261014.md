@@ -1793,3 +1793,41 @@ has no twists at all: periodic directions are relevant, unpaired points are irre
 coherent sheet choices on cosets, since a square root on a coset is not a rational function of bounded degree; they are the incoherent
 patterns, the sheet cube. (Twist) in this form: evaluators vanish, or their ratio repeats, on torsion only for structural reasons. The prize
 is not proved.
+
+## 50. Shapes at the three places: the circle is an ellipse at ∞ and at 2 and a hyperbola at p
+
+**The circle.** `x² + y² = 1` with `x = (ζ + ζ^{−1})/2`, `y = (ζ − ζ^{−1})/2i`. Over `R` it is compact, an ellipse, angles are arguments. Over
+`F_p` with `4 | p − 1` (the prize's case) `−1 = i²`, the conic factors as `(x + iy)(x − iy) = 1`, a **hyperbola**, the split torus `F_p^×` with
+`p − 1` points, and the angle is a discrete logarithm: trigonometry at `p` is hyperbolic, `2cos θ = u + 1/u` with `u ∈ F_p^×`. Over `Q₂`, `−1` is
+not a square and `Q₂(i)` is ramified, so the norm-one torus is anisotropic, compact, an **ellipse** again, and the polygon sits in a disc of
+radius one turn around `1`: angles at 2 are valuations of chords, depths in the tree. The Chebyshev identities `T_m(cos θ) = cos mθ` are
+algebraic and hold at every place; what changes is the meaning of `θ`: argument, discrete log, tree depth. Mod `π` itself (the residue field
+`F₂`) every vertex is `1`: the polygon is a fat point, a jet `F₂[ε]/ε^h`, and all shapes are tangent to each other; the geometry mod 2 is the
+geometry of a formal neighbourhood, which is why digits are the only coordinates there.
+
+**Parabola.** `y = x²` is the fold. The tower is the iterated parabola, the Chebyshev map `c ↦ c² − 2` is the parabola in the real coordinate,
+and the quadratic Gauss sum `Σψ(ax²)` of absolute value `√p` is the parabola's exponential sum: the Weil scale is the parabola at `p`. A
+parabola has `p` points over `F_p`, no more and no less, which is the fold being `2`-to-`1` on `p − 1` points plus the fixed point `0`.
+
+**Hyperbola.** `xy = 1` is the pairing `x ↔ 1/x`, complex conjugation on the circle, the sheet involution of the real form; the Chebyshev line
+`c = x + 1/x` is its quotient. Pell's conic `a² − 2b² = 1` is the octagon's real subfield: its integer points are the units `(1 + √2)^k`, the
+cyclotomic units of `Q(ζ₈)^+`, and the lane's Pell coordinates are coordinates on this hyperbola; at `p ≡ ±1 mod 8` it splits into two lines.
+
+**Lines.** A pencil is a line in syndrome space, with `p` points at `p` and a disc at 2; bad `γ`'s are its meetings with the torsion secant
+planes (§262). A line through the origin in direction `f₂` is the attack with the largest Laplace-sum (§35). Over `F_p` a line and a hyperbola
+meet in at most two points, which is the statement that a two-term pencil has at most two zeros on a coset, the vanishing-coset lists of §32.
+
+**Triangles.** Three-term relations are Ptolemy's, the Plücker relation among `2 × 2` minors, the exchange law of pierced sets (§263). Two-adically
+every triangle is isosceles with the two long sides equal, the ultrametric triangle, which is the sibling structure of the tree: the two
+points of a pair are closer to each other than to anything else. A balanced triangle, centroid at the centre, needs `1 + ω + ω² = 0`, a cube
+root of unity: it exists mod `p` exactly when `3 | p − 1` (Goldilocks has it) and never in a 2-power polygon, by §263 Theorem 1. The
+equilateral triangle is the first shape that 2 forbids and odd `p` allows.
+
+**Polygons and loops.** Regular `m`-gons are the subgroups `μ_m ⊂ F_p^×`, one for each `m | p − 1`; the 2-power ones are the prize's domains,
+the odd ones the pitch classes of §48, `F_p^×` itself the `(p−1)`-gon. A closed polygonal path is a vanishing sum: by Lam–Leung it closes by
+backtracking only in the 2-power polygon and by regular `q`-gons when `q | n`. Loops in the group are the two cycles of §32.
+
+**Angles.** Three notions, one at each place: the argument at `∞`, the valuation of the chord at `2` (an angle is a depth, `2^{v₂(a)+1−K}`
+turns, §33), the discrete logarithm at `p`. The Gauss sum is the exponential-of-logarithm transform between the last two readings on the
+same field, which is why it has absolute value `√p`: it is the change of angle from hyperbolic to circular, paid at the geometric mean of
+the two periods `p` and `p − 1`. The prize is not proved.
