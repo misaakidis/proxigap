@@ -2840,3 +2840,24 @@ any odd prime. Every configuration is a union of arcs, and its records are the c
 starts as phases. So all odd torsion of a configuration is made by the convolution, exact vanishing is a tie among minimal terms, and the
 pair-free exact witnesses are exact cancellations among `q`-binomial products at a root of unity. That is the form in which I would attack
 the middle layers and the field half: closed forms for the atoms, cancellation for the rest. The prize is not proved.
+
+## 93. Two arcs, and the gap
+
+**One gap, one polynomial.** Two arcs with a gap between them have records that are the `q`-Vandermonde sum of the merged arc with each
+term twisted by a power of the gap phase. When the gap is zero the sum closes and the arcs merge; otherwise the phase breaks the summation,
+and that breaking is the only source of odd torsion in the configuration. For fixed lengths and layer, the record is a polynomial in the gap
+phase of degree at most the shorter length, so at most that many gaps have a vanishing record, and at most that many gaps have the record
+divisible by a given prime: a bound that holds at every prime, resonant or not, the first of its kind in the chain, far from the expected
+count but uniform.
+
+**The fold on an arc.** Squaring an arc shorter than a half circle gives an arc, and the `q`-binomial at `q` becomes the same `q`-binomial at
+`q²`; the fold doubles the depth of every record exactly. Arcs shorter than a half circle are shallower than half a turn at every layer;
+the half circle is at least half a turn deep at every layer, the top carry appearing exactly when the arc closes on the antipode of its
+start. That is where the half-turn law comes from.
+
+**Many arcs.** A configuration with `r` arcs of given lengths is a point of a torus of `r − 1` gap phases, a torsion point, and its records are
+polynomials of known degree on that torus. The exactly pierced configurations of a profile are torsion points on a variety of bounded
+degree, so their number is bounded independently of `n` (two arcs: a degree; three: Beukers–Smyth; more: Aliev–Smyth) unless the variety
+contains a torsion coset, which is a repeating-gap structure, a periodic sub-pattern. The periodic witnesses of the attacks have the most
+arcs there are, arcs of length one, so the arc basis is blind exactly where the attack lives: arcs and combs are Fourier duals, and the
+inverse theorem says an exact witness must be a comb. The prize is not proved.

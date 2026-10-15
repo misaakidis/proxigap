@@ -13493,5 +13493,59 @@ field half: a union of two arcs is the simplest configuration with odd torsion, 
 be written down, which is where the equidistribution of (F) can first be studied with a closed form. (4) Keep §288's prime averaging as the
 statement about resonant primes. What none of these does is remove the universal quantifier over `F_p`-pencils. The prize is not proved.
 
+## 293. Two arcs: the records are a `q`-Vandermonde sum twisted by the gap phase, so for fixed lengths every record is a polynomial in `z = ζ^{gap}` and at most `deg` gaps are pierced at a layer, exactly or at any one place; the fold doubles the depth of an arc exactly, arcs shorter than a half circle are shallower than half a turn and the half circle is exactly half a turn deep at every layer; configurations of `r` arcs form a torus of `r − 1` gap phases on which the records are polynomials of known degree, so the exact witnesses with few arcs are bounded uniformly in `n` (Beukers–Smyth) and the exact witnesses of the attacks are at the opposite end, combs, the dual of arcs `[P]` / `[P mod citation]` / `[D]`, symbolic only, no harness
+
+**Two arcs** `[P]`. Rotate so that `E = [0, t₁) ⊔ [s, s + t₂)` (exponents), with gap `d = s − t₁ ≥ 1` between the arcs. Since `Λ_E^{rev} = Λ_{A₁}^{rev}Λ_{A₂}^{rev}`
+and `e_i(A₁) = ζ^{i(i−1)/2}[t₁; i]_ζ`, `e_i(A₂) = ζ^{si + i(i−1)/2}[t₂; i]_ζ` (§292), with `z := ζ^d`,
+
+    e_j(E) = P_j(z) := Σ_{i=0}^{min(j, t₂)} z^i · ζ^{t₁ i + (j−i)(j−i−1)/2 + i(i−1)/2} [t₁; j − i]_ζ [t₂; i]_ζ ,
+
+a polynomial in the gap phase of degree `≤ min(j, t₂)` with coefficients that are units times known powers of `π`. At `z = 1` the arcs touch and
+the sum is the `q`-Vandermonde convolution, `P_j(1) = ζ^{j(j−1)/2}[t₁ + t₂; j]_ζ`, the merged arc; for `d ≠ 0` the phase `z^i` twists the
+Vandermonde terms and the sum has no closed form in general (a terminating `₂φ₁` at a root of unity with a free argument). **All the odd
+torsion of a two-arc configuration is the failure of the twisted `q`-Vandermonde to sum**: the gap is the only source of accidents.
+Consequences, for fixed `(t₁, t₂, j)` as the gap `d` runs over its `n − t₁ − t₂ − 1` values:
+- *Exact:* `e_j(E_d) = 0` iff `ζ^d` is a root of `P_j`, so at most `min(j, t₂)` gaps have a vanishing record at layer `j`; the exact witnesses
+  of a monomial pencil at rung 2 among two-arc configurations are the common roots of two such polynomials (the Schur minor is their
+  combination), at most `2·min(j, t₂)` gaps.
+- *At one place:* `𝔭 | e_j(E_d)` iff `ω^d` is a root of `P_j mod 𝔭` in `F_p`, so **at most `min(j, t₂)` gaps are accidental at `𝔭` at layer `j`**, a
+  Schwartz–Zippel bound in the gap variable, uniform in the prime. It is far above the expected `n/p` and far below the trivial `n`; it is
+  the first bound on accidents that holds at every prime, including the resonant ones, and it is what the arc basis buys for the field half.
+
+**The fold on arcs** `[P]`. Squaring the arc `A = [0, t)` gives the arc `[0, t)` of the `h`-gon when `t ≤ h` (no pair is folded), so `e_j(A²) =
+ζ_h^{j(j−1)/2}[t; j]_{ζ_h}`: **the fold acts on an arc's records by `q ↦ q²`**, and the Graeffe convolution `Σ_i(−1)^ie_ie_{2j−i} = ±e_j(A²)` is the
+`q`-binomial identity `Σ_i (−1)^i q^{(…)}[t; i]_q[t; 2j − i]_q = ±q^{(…)}[t; j]_{q²}`. The valuation formula of §292 is the same number
+`S(t) − S(j) − S(t − j)` at both levels in their own uniformisers, and `v_{π_n} = 2v_{π_h}` on `K_h`, so **the fold doubles the depth of every
+record of an arc exactly**, the `τ ↦ 2τ` regime of §291 with no error term. The regime is forced: the carries of `j + (t − j) = t` reach
+position `b` only if `t ≥ 2^b`, so for `t < h` every record has `v_π ≤ Σ_{b ≤ K−2} 2^{b−1} = h/2 − 1 < h/2`, **shorter than a half circle means
+shallower than half a turn at every layer**, while for `t = h` the top carry (position `K − 1`, weight `h/2`) is present at every layer `0 < j < h`
+and **the half circle is at least half a turn deep at every layer**: `v_π(e_j(half circle)) = h/2 + (the weighted carries of j + (h − j)
+below the top position)`. The half-turn law of the lane is the statement that the
+first antipode closes the half circle.
+
+**`r` arcs: the gap torus** `[P]` / `[P mod citation]`. A configuration with `r` maximal arcs of lengths `t_1, …, t_r` (an *arc profile*) is
+determined, up to rotation, by `r − 1` free gaps `d_1, …, d_{r−1}` (the last gap is `n − Σt_i − Σd_i`), i.e. by the point `z = (ζ^{d_1}, …, ζ^{d_{r−1}})` of
+the torus `G_m^{r−1}`, a torsion point of order dividing `n`. On that torus every record is a polynomial, `e_j(E) = P_j(z_1, …, z_{r−1})`, of
+degree `≤ t_{i+1}` in `z_i` (the `i`-th gap phase enters through the arcs beyond it, with the phases compounding: the phase of arc `A_m` is
+`z_1 ⋯ z_{m−1} ζ^{t_1 + … + t_{m−1}}`), and the exactly pierced configurations of the profile are the torsion points of the variety
+`V_profile = {z : the minors of the pencil vanish}`, of degree bounded by `2t` in each variable and dimension `≤ r − 2` generically. So the
+exact witnesses with a given profile are torsion points on a variety of known degree in a torus of dimension `r − 1`: for `r = 2` at most
+`2 min(j, t₂)` (the bound above); for `r = 3` a curve, with at most `O(deg²)` torsion points not on a torsion coset (Beukers–Smyth), uniformly
+in `n`; for general `r`, uniform bounds in the degree and `r` (Aliev–Smyth), useless as numbers but exact in shape: **the exact census of a
+profile is bounded independently of `n` unless `V_profile` contains a positive-dimensional torsion coset**, and such a coset is a family of
+configurations with a multiplicative relation among the gap phases held identically, which is a periodic sub-structure (the gaps repeat):
+(E1) for the profile. The periodic families themselves have the most arcs possible (a coset of `μ_ℓ` is `ℓ` arcs of length one), so the arc
+basis is useless exactly where the attacks live.
+
+**Arcs and combs are dual** `[D]`. The indicator of an arc has a spread spectrum (a Dirichlet kernel), the indicator of a comb (a union
+of cosets) is a comb; the point basis of the sheet cube is natural for combs and the shift symmetry, the arc basis for intervals and the
+gap phases. A configuration with few arcs is spectrally generic, has records that are nearly units (shallow, `< h/2`) with no odd torsion in
+the atoms, and is an exact witness only at `O(1)` gaps per profile; a configuration that is a comb is spectrally sparse, descends, and is the
+exact witness of the attacks. The inverse theorem in this language: *an exact witness must have many arcs, and many arcs without a comb
+structure is the regime where the twisted Vandermonde sums have no reason to vanish* — the first clause is Beukers–Smyth, uniform in `n`;
+the second is (E2), and its field-half shadow (F) is the equidistribution of `P_j(ω^{d_1}, …)` over the gap torus modulo `𝔭`, a polynomial map
+from `(Z/n)^{r−1}` to `F_p` of degree `≤ t` per variable, where the Schwartz–Zippel bound is the only thing that holds at every prime. The prize
+is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
