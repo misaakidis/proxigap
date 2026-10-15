@@ -1583,3 +1583,31 @@ no short vectors beyond their characteristic-zero sublattices, below the Weil sc
 lattices (additive characters of the vertices against multiplicative characters of their logarithms), and Stickelberger is its exact
 factorisation; this is why layer 2 sits exactly at the Weil scale and why item (5), the `2^k`-order Gauss-sum phases, is the same question
 one lattice over. The prize is not proved.
+
+## 40. The kernel trick on the polygon: ghost against Witt, the universal basis, and which hyperplane one can reach
+
+**Two feature maps, one logarithm apart** `[P]`. Ghost: `x ↦ ν(x) = (x^r)_r`, the moment curve; a set becomes the vector sum `Σ_{x∈E} ν(x)
+= (p_r(E))_r`, the DFT of its indicator, so the **set is linear** and the piercing condition is polynomial (Newton: `e_j` is a polynomial of
+degree `j` in `p_1..p_j`). Witt: `x ↦ [x] = 1 − xZ`, the Teichmüller lift; a set becomes the product `Λ_E^{rev}`, so the **condition is linear**
+(a hyperplane of codimension `g` for each `γ`) and the set is a product. The two are exchanged by `exp`/`log` with the Newton denominators,
+and `v_ℓ(j!) = (j − s_ℓ(j))/(ℓ − 1)` (Legendre) is where every prime's digits come from: **the prime `ℓ` sees its first digit at layer `j = ℓ`.**
+At `2` the first digit is at layer 2, the Gauss-sum layer; at the prize's `p` no layer `j ≤ t < p` has a `p`-adic digit, so modulo `𝔭` the
+records are Newton polynomials with unit coefficients in the DFT of the set and the field half is a characteristic-zero polynomial system
+read modulo `𝔭`, with the idempotent constraint `1̂_E ∗ 1̂_E = 1̂_E` as the only trace of the Boolean cube.
+
+**The universal basis** `[P]`. The binomial (Mahler) basis `C(x, m)` is integral at every prime at once; its coefficients are finite
+differences. At `2` it is the Pascal transform of the subset-sum histogram (`e_j(T) = Σ_r π^r Σ_m A_j(m)C(m,r)`, harness o026sk), and it is the
+same expansion at every `ℓ` with `π_ℓ = ζ_ℓ − 1`. The sheet cube is the inverse of squaring, and in its Walsh basis the `j`-th record is the
+homogeneous degree-`j` part, `e_j(T_s) = e_j(s ⊙ x)`, so the orphan locus at layer `j` is a hyperplane in the degree-`j` Walsh features whose
+normal is the rank-one tensor `x_I = Π_{v∈I}x_v`.
+
+**The kernel** `[P]`/`[D]`. The feature map `E ↦ (s_λ(E))_λ` (all Schur functions) has Gram kernel the Cauchy kernel
+`K(E,E') = Π_{x∈E,y∈E'}(1 − xy)^{−1} = exp(Σ_r p_r(E)p_r(E')/r)`, the reproducing kernel of the Hall inner product; the records `e_j = s_{1^j}` are
+features, so a pencil's piercing at fixed `γ` is a hyperplane in Schur space. On torsion configurations the kernel is a product of inverse
+chords: `2`-adically `exp` of the tree mass between `E` and `E'^{−1}`, at `p` a unit with poles exactly on the collisions `E ∩ E'^{−1} ≠ ∅`, the
+collision count of §258. **The hyperplane one can reach** is the list problem (fixed `γ`); the MCA condition is quadratic in the locator, and
+its quadratic features under the sheet involution `Λ = A(Y) + ZB(Y)` are three: `A² − YB² = Λ_{E²}` (fold-invariant, linear in the folded
+locator, seen by the descent), `A² + YB²` and `AB` (the twist). Periodic sets have only the first; a single-twist set has all three
+proportional to `Λ_{P̄}²` with coefficients `(X₀ − Y), (X₀ + Y), −x₀`, which is §264's theorem in feature language. A hyperplane for MCA lives
+in the symmetric square of the sheet representation, dimension about `t²/2`, and the price of linearity is counting torsion points on a
+Veronese image, which is the same count. The prize is not proved.
