@@ -2819,3 +2819,24 @@ attractor is one, reached at one turn per fold, and the exact accidents of the t
 distance to the corresponding torsion point. At the field prime the angle has no dynamics, but the domain does: the squaring map on the
 multiplicative cycle has the `2`-Sylow subgroup as the basin of `1`, with the polygon at its top, and the odd part as its cycles. The prize is
 not proved.
+
+## 92. Why it is hard, and arcs
+
+**The difficulty.** Four bits of margin, so nothing may be lost. The accidents that matter live where the configurations are as many as the
+field elements, the square-root barrier. The polygon is a tiny subgroup of a huge field, where Weil is silent. The quantifier is over all
+pencils, and a pencil over the field has no characteristic zero. And the dichotomy is sharp, exact symmetry or nothing, which means the
+proof has to be an identity, not an estimate.
+
+**The shape of the problem.** For each `γ` the compatible locators form the kernel of a linear matrix pencil, and `γ` is bad when that kernel
+meets the finite set of degree-`t` divisors of `X^n − 1`. That set has one structure, the torus, and its points are torsion points, so the
+exact half splits into: which torus cosets lie in the determinantal variety (an identity, provable by algebra; the periodic families are
+the known answer), and how many isolated torsion points it has (the pair-free witnesses, where general theorems are hopeless and the
+specific shape of the minors, Schur functions, is the only handle).
+
+**Arcs.** The records of an arc of the polygon are Gaussian binomials at `ζ`. Their valuation is Kummer's carry count with ultrametric
+weights: a carry into binary position `b` costs `2^{b−1}`, a carry into the top position costs half a turn, and the record is a unit exactly
+at the Lucas layers. Every factor is a cyclotomic unit times a power of `π`, so an arc has no vanishing record at any layer and no accident at
+any odd prime. Every configuration is a union of arcs, and its records are the convolution of the arcs' Gaussian binomials with the arc
+starts as phases. So all odd torsion of a configuration is made by the convolution, exact vanishing is a tie among minimal terms, and the
+pair-free exact witnesses are exact cancellations among `q`-binomial products at a root of unity. That is the form in which I would attack
+the middle layers and the field half: closed forms for the atoms, cancellation for the rest. The prize is not proved.

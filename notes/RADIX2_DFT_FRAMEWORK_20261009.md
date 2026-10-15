@@ -13410,5 +13410,88 @@ the domain itself is the basin: the squaring map on `F_p^× = Z/(p − 1)` has b
 `μ_n` is the top, and periodic points equal to the odd-order subgroup, the cycles of `⟨2⟩` of places §53; the share `1/(odd part of p − 1)` of
 §170 is the measure of the basin. The prize is not proved.
 
+## 292. The difficulty, and one lever: the bad set is the incidence of a linear matrix pencil's kernel with the finite variety of divisors of `X^n − 1`, so (E) splits into an identity question (which torus cosets lie in the determinantal variety) and a torsion-point question (isolated solutions); the records of an arc are Gaussian binomials at `ζ`, with `π`-adic valuation the `2`-adically weighted Kummer carries of `j + (t − j)` and no odd support, so arcs have no vanishing records and no accidents; every configuration is a union of arcs and its records are the convolution of Gaussian binomials with phases, so exact vanishing is an ultrametric cancellation `[P]` / `[D]`, symbolic only, no harness
+
+**The difficulty, stated** `[D]`. (i) *The margin is `3.8` bits.* The structured census at the answer point is `2^{124.2}` against `2^{128}`, so a
+proof may lose nothing polynomial in `n`, no constant, no square root: it must be an exact count plus a remainder below `2^{124}`. (ii) *The
+remainder lives at the square-root barrier.* By §288 the only levels where accidents are not astronomically rare are those where the number
+of configurations is comparable to `p`, the regime in which exponential sums over a cube of signs can be estimated neither by algebra (too
+many points) nor by Weil (no variety of controlled degree). (iii) *The domain is a tiny subgroup of a huge field*, `|μ_n| = p^{0.08}`, the
+sum-product regime, where the known bounds (Bourgain–Glibichuk–Konyagin) have ineffective exponents. (iv) *The quantifier is over all
+pencils*, and a pencil over `F_p` has no characteristic zero, so every exact tool (Laurent, orbits, heights) applies only after a lift and
+only to the lift. (v) *The dichotomy is sharp.* A pencil either has exact shift symmetry or none; there is no intermediate structure to
+classify, so the inverse theorem is not a regularity lemma but an identity: a non-symmetric pencil has no reason, and the claim is that it
+has no other reason either. Sharp dichotomies are proved by algebra, not by analysis.
+
+**The incidence formulation** `[P]`. The window condition is `g` linear equations on the `t + 1` coefficients of `Λ`, so for each `γ` the
+locators compatible with `f₁ + γf₂` form the kernel of a `g × (t + 1)` linear matrix pencil, `L_γ = ker(A + γB)`, of dimension `≥ t + 1 − g` (the
+list-decoding regime: the recurrence is far from unique), and
+
+    γ is bad  ⟺  L_γ ∩ V_n ≠ ∅ ,   V_n := { Λ monic of degree t : Λ | X^n − 1, Λ squarefree } = { Λ_E : |E| = t } ,
+
+a finite set of `C(n, t)` points cut out by the `t` coefficients of `X^n mod Λ`, equations of degree `≈ n`. Equivalently, the exactly pierced
+configurations are the torsion points of the determinantal variety `Z = {E : rank[A·e(E) | B·e(E)] ≤ 1} ⊂ G_m^t` (the `2 × 2` minors, quadratic
+in the records). Laurent's theorem says the torsion points of `Z` lie on finitely many torsion cosets of subtori contained in `Z`, so (E) in
+its count form (§286) splits:
+
+- **(E1)** *the positive-dimensional torsion cosets in `Z` are the periodic families* — a question about polynomial identities: on which cosets
+  `c·H` of subtori `H ⊂ G_m^t` do all minors vanish identically; the periodic families (`E = ⊔ x_c μ_ℓ`, the `x_c` free) are such cosets by §262.3,
+  and (E1) claims they are the only ones for a pencil without correlated agreement. This is provable in principle by algebra alone, with no
+  counting, and it is where the attack half's exactness comes from;
+- **(E2)** *the isolated torsion points of `Z` are few* — the pair-free exact witnesses. General Manin–Mumford bounds (Aliev–Smyth) depend
+  on the ambient dimension `t` catastrophically and cannot reach `2^{124}`; (E2) needs the specific form of the minors. For monomial pencils
+  they are two-column skew Schur functions (§291), so (E2) reads: *two-column Schur functions do not vanish simultaneously at a pair-free set
+  of `n`-th roots of unity, except on the periodic families.* The classical theory of Schur functions at roots of unity covers full orbits
+  (Littlewood, cores and quotients) and principal specialisations (hook-content); it says nothing about pair-free subsets, which is why the
+  middle layers of §279 are open.
+
+**The lever: arcs** `[P]`. Let `A = {ζ^s, ζ^{s+1}, …, ζ^{s+t−1}}` be an arc of `t` consecutive vertices, `t < n`. By the `q`-binomial theorem,
+`Π_{i=0}^{t−1}(1 + q^iX) = Σ_j q^{j(j−1)/2}[t; j]_q X^j`, the records of the arc are **Gaussian binomials at `ζ`**:
+
+    e_j(A) = ζ^{sj + j(j−1)/2} · [t; j]_ζ ,   [t; j]_q = Π_{i=1}^{j} (1 − q^{t+1−i})/(1 − q^i) .
+
+Since `t < n`, every factor `1 − ζ^m` with `1 ≤ m ≤ t` is nonzero, so **an arc has no vanishing record at any layer**, extending §279 (layers
+`1, 2, e−2, e−1` for all pair-free sets) to all layers for arcs. Every factor `1 − ζ^m` is supported at `π` only (`n` a `2`-power), so **the
+records of an arc have no odd support: arcs have no accidents at any odd prime, at any layer**, and the configuration torsion of a monomial
+pencil on an arc (skew Schur values, by the hook-content formula likewise products of cyclotomic factors) is purely `2`-adic. Its `π`-adic
+valuation is exact: with `v_π(1 − ζ^m) = 2^{v₂(m)}` for `1 ≤ m < n` (the order of `ζ^m` is `2^{K − v₂(m)}` and `e(K_n/K_{2^j}) = 2^{K−j}`),
+
+    v_π(e_j(A)) = Σ_{i=1}^{j} ( 2^{v₂(t+1−i)} − 2^{v₂(i)} ) = S(t) − S(j) − S(t − j) = Σ_{b ≥ 1} 2^{b−1} · carry_b(j, t − j) ,
+
+where `S(m) = Σ_{i ≤ m} 2^{v₂(i)} = m + Σ_{b≥1} 2^{b−1}⌊m/2^b⌋` and `carry_b ∈ {0, 1}` is the carry into binary position `b` when adding `j` and
+`t − j` (Kummer's identity `⌊t/2^b⌋ − ⌊j/2^b⌋ − ⌊(t−j)/2^b⌋ = carry_b`). **Kummer's theorem with ultrametric weights: a carry into position `b`
+costs `2^{b−1}` units of `π`, and a carry into the top position `K − 1` costs `h/2`, half a turn.** The record is a unit exactly at the Lucas
+layers, `j` a binary sub-pattern of `t` (no carries), which is the Lucas resonance of the Galois lane; the valuation profile `j ↦ v_π(e_j(A))`
+is the weighted-carry fractal, the `2`-adic analogue of the binomial curve. (Check at `n = 8`, `t = 4`, `j = 2`: `e_2 = −1 + ζ² + 2ζ³ = 2 + 8π + 7π² +
+2π³`, valuation `2 = S(4) − 2S(2) = 8 − 6`.)
+
+**Every configuration is a union of arcs, and its records are a convolution** `[P]`. Write `E = ⊔_A A` as its maximal arcs (`r` of them, lengths
+`t_A`, starts `s_A`). Then `Λ_E^{rev} = Π_A Λ_A^{rev}` and
+
+    e_j(E) = Σ_{j_1 + … + j_r = j} Π_A ζ^{s_A j_A + j_A(j_A − 1)/2} [t_A; j_A]_ζ ,
+
+the records of any configuration are the convolution of Gaussian binomials at `ζ`, with the arc starts entering as phases (twiddles) and the
+arc lengths as the binomial parameters. This is the Boolean/Möbius expansion of places §60 in the arc basis instead of the point basis: a
+point is an arc of length one (`[1; j] ∈ {0, 1}`), and the arc basis is the one in which the atoms carry no odd torsion. Three readings:
+- *Ultrametric.* `v_π(e_j(E)) ≥ min` over the splittings of the sum of the arcs' weighted-carry valuations, with equality when the minimum is
+  attained once; a vanishing record, or any excess over the minimum, is a *tie* between minimal terms, which is the tie lemma of the lane
+  (§225) in explicit form. The content and the turns of a record are read off the carry profiles of its arcs.
+- *The odd torsion of a configuration is made only by the convolution.* An arc has none; the odd primes dividing `e_j(E)`, and the odd support
+  of the configuration torsion, come from cancellation across arcs, i.e. from the phases `ζ^{s_A j_A}` and the lengths together. Accidents at
+  `𝔭` are convolution accidents of a sum of at most `C(j + r − 1, r − 1)` terms, each of known `π`-adic size.
+- *(E2) is an exact cancellation statement.* A pair-free configuration (no arc of length `> h`, no two arcs antipodal) has all its records
+  given by this convolution with nonzero atoms, and exact vanishing at a layer, or exact rank one of the Schur minors, is an exact cancellation
+  among products of Gaussian binomials with phases. The periodic families are the cancellations forced by symmetry (the phases of `ℓ` arcs
+  in a coset relation sum to zero); (E2) is the claim that there are no others beyond a small list, a statement about `q`-binomial identities
+  at a root of unity, with the `q`-Lucas theorem (`[t; j]_q` at a primitive `d`-th root equals `C(⌊t/d⌋, ⌊j/d⌋)·[t mod d; j mod d]_q`) as the
+  tool that relates layers across the fold.
+
+**The moves, ranked** `[D]`. (1) Prove (E1) by algebra: classify the torus cosets on which the minors of `[A·e | B·e]` vanish identically, for
+monomial and two-term pencils first. (2) Attack (E2) in the arc basis: records as convolutions of Gaussian binomials, vanishing as ties,
+`q`-Lucas across the fold; the target is the middle layers of §279 and the pair-free Schur vanishing. (3) Use arcs as the test family for the
+field half: a union of two arcs is the simplest configuration with odd torsion, and its torsion is an explicit convolution whose odd part can
+be written down, which is where the equidistribution of (F) can first be studied with a closed form. (4) Keep §288's prime averaging as the
+statement about resonant primes. What none of these does is remove the universal quantifier over `F_p`-pencils. The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
