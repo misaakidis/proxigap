@@ -2091,3 +2091,16 @@ No pair-free set of size at most 8 in the 32-gon has a vanishing record at any l
 half is rigid at small size. The full sheet cube over the 64-gon is random at layers 1 to 4 and the middle layer, singly and jointly, at
 all sixteen primes `1 mod 64` below 3500, including the two where `2` is a vertex: resonance does not show on a full base, only at small
 support, and then as a constant factor (§55). The prize is not proved.
+
+## 59. Can torsion theory and localization prove it? Three theorems, and the boundary
+
+Yes for the linear part, no for the count. **Hasse principle for exact piercing** `[P]`: a configuration is exactly pierced over `Q̄` iff it is
+pierced modulo almost every degree-one prime, since a nonzero algebraic integer has finitely many prime divisors, with the total logarithm
+of its orphan primes bounded by the chord mass (§245). **Elementary divisors** `[P]`: the Smith normal form of an integer pencil's record
+map carries the depth profile (2-adic valuations) and the Galois-invariant accident primes (odd divisors) at once, prime by prime by the
+local-global principle for finitely generated modules. **Splitting** `[P]`: the two halves are the two primary parts of one finite module
+(§57). **The boundary**: sets are not submodules; torsion theory sees the invariant accidents (Tor) and not the ordinary ones (a hyperplane
+of index `p`); the count becomes module-theoretic only through Poisson summation on `φ^{−1}(𝔭)` (§38), which moves the question to the
+short vectors of the dual lattice, the same open statement. What it organises: the safety half as a theorem over `Z[ζ][1/R]`, `R` the
+resonant primes, with a finite check at `R`; checks A and B and §55 say `R` is small and its effect a constant factor. The prize is not
+proved.
