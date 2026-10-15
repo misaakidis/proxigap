@@ -12862,5 +12862,56 @@ exact sub-piercing, whose probability is `1` instead of `p^{1−g_c}`; then the 
 exactly the census of such blocks down the tower, torsion cosets at every level (§273 C), and the count of §274's cell is this sequence
 written as a sum. The module operations organise the two halves; they do not prove either. The prize is not proved.
 
+## 284. Links are pencils in reverse: the multi-block link torsion is the gcd of the pairwise chordal distances of the sub-`γ`'s, the `u`-point twist is a `u × 2` link matrix of Forney error values at the mirror points whose second elementary divisor is the twist, and the three twist costs `p^{1−u}`, `p^{−u}`, `p^{1−g}` are Cohen–Lenstra counts of three matrices `[P]` / `[D]`, symbolic only, no harness
+
+**The link module for `ℓ` blocks** `[P]`. Take the `ℓ`-fold descent of §283 with every block exactly pierced, `H_1(C^c) = O·κ_c`, `κ_c = (α_c, β_c)`
+primitive, `γ_c = β_c/α_c ∈ P¹(K)`. The link module is `L = (O²)^ℓ/(diag(O²) + ⊕_c Oκ_c)`. The generating submodule has rank `ℓ + 2` unless all
+`κ_c` are proportional (a common `γ`, when `H_1(C_P) ≠ 0`), so `L` has rank `ℓ − 2`: finite for `ℓ = 2`, of positive rank for `ℓ ≥ 3`, and the torsion
+of `L` has order ideal the ideal of maximal minors of the `(ℓ + 2) × 2ℓ` generator matrix (rows `e₁, e₂` of the diagonal and the `κ_c` in their
+blocks). A maximal minor is nonzero only if every block contributes a column and exactly two blocks `c, c'` contribute both; expanding along
+the one-column rows gives `±(α_cβ_{c'} − β_cα_{c'})·Π_{d≠c,c'}(α_d or β_d)`, and since each `κ_d` is primitive,
+
+    ord(L_tors)  =  Σ_{c<c'} ( α_cβ_{c'} − β_cα_{c'} )  =  gcd of the pairwise chordal distances of the sub-γ's .
+
+A sum of ideals lies in `𝔭` iff every summand does, so the support of the link torsion is the set of places where *all* the sub-`γ`'s coincide,
+which is the common-`γ` condition of §262.3 again, now with multiplicity: at a place where the `γ_c` agree to depths `v_𝔭(γ_c − γ_{c'})`, the
+precision of the pairs is their minimum, as §283 says. The generic cost at `𝔭` is `p^{−(ℓ−1)}`, `ℓ` points of `P¹(k_𝔭)` coinciding, and the exact
+case (all `γ_c` equal over `K`) is exact piercing of the pairs.
+
+**The twist as a link matrix** `[P]`. Let `E = P ⊔ U` with `U` pair-free and `Ē = E ⊔ (−U)` the closure (an error set with `t + u` points), so that
+`M_Ē = M_E·T_{−U}` at rung `g − u` (§283 with `−U` in the role of the twist). Suppose the closure is pierced over `K` with kernel `H_1(C_Ē)`. For
+`κ ∈ H_1(C_Ē)` the `E`-syndromes `κ·M_E` lie in `K_{−U}`, so they are the syndromes of an error supported on `−U`: `(κ·M_E)_i = Σ_{y∈−U} c_y(κ) y^i`,
+and `c_y(κ)` is the Forney error value at `y` of the word `κ·(f₁, f₂)` with respect to the error set `Ē`, linear in `κ`: `c_y(κ) = αe¹(y) + βe²(y)`
+with `e^i(y)` the error values of the two words (the evaluator ratios of §269, `e^i(y) = −Ω_i(1/y)/Λ_Ē'(1/y)` up to the common normalisation).
+`E` is pierced by `κ` iff `κ·M_E = 0` iff `c_y(κ) = 0` for all `y ∈ −U`. Define the **link matrix** `Φ_U = (e¹(y), e²(y))_{y∈−U} ∈ O^{u×2}`. Then:
+
+- *jointly-good closure* (`H_1(C_Ē) = O²`, both words have `Ē` as error set): `E` is pierced at `𝔭` iff `rank_{k_𝔭} Φ_U ≤ 1` iff `𝔭 ⊇ I_2(Φ_U)`, the
+  ideal of the `u`-point link determinants `e¹(y)e²(y') − e¹(y')e²(y)`, "all evaluator ratios at the mirror points agree"; the bad `γ` is the
+  common ratio. For `u = 2` this is the link determinant of §268; for `u = 1` it is empty, so every `γ = −e¹(y)/e²(y)` is bad, §267's `2(q+1)`
+  bad `γ`'s per set (one per mirror point and normalisation);
+- *singly-good closure* (`H_1(C_Ē) = Oκ`): `E` is pierced at `𝔭` iff the vector `Φ_U(κ) ∈ O^u` vanishes mod `𝔭`, `u` conditions with no free
+  parameter, and the `γ` is the closure's: no new bad `γ`, §267's bad regime;
+- *unpierced closure* (`H_1(C_Ē) = 0`): nothing descends; `E` is pierced at `𝔭` iff `𝔭 | 𝔡_2(M_E)` at the top, the pair-free witness of §269.
+
+**Links are pencils in reverse** `[P]`. The piercing criterion is "the `2 × g` matrix of two words at `g` frequencies has rank `≤ 1`"; the link
+criterion is "the `u × 2` matrix of two words at `u` points has rank `≤ 1`". Both say that the two-dimensional word space meets a subspace,
+once in the frequency domain (the window) and once in the point domain (the mirror points), and the DFT exchanges them. The second
+elementary divisor of `Φ_U` is the twist in the same sense that the second elementary divisor of `M_E` is the piercing: an exact twist is
+`rank_O Φ_U = 1`, which for one-class pencils never happens (§273, Theorem A, in this language: the maximal witness is symmetric, so the
+link matrix of a one-class pencil always has rank two over `K`).
+
+**The three costs are three Cohen–Lenstra counts** `[D]`. For a Haar-random `a × b` matrix over `O_𝔭`, `#{rank ≤ 1 in k^{a×b}}/p^{ab} = (1 + (p^a − 1)(p^b − 1)/(p − 1))/p^{ab}`; with one side equal to `2`
+and the other `m`, this is `p^{1−m}(1 + 1/p − p^{−m})`. So: the top-level piercing of a `2 × g` matrix costs `p^{1−g}`; the `u`-point twist on a
+jointly-good closure, a `u × 2` matrix, costs `p^{1−u}`, which is §268's "twist of `u` points costs `p^{1−u}`", now identified as the generic count
+for the link matrix, neither a lower bound (it is `0` whenever `Φ_U` has rank two mod `𝔭`, the usual case for `u ≥ 2`) nor an upper bound (an
+exact twist, rank one over `K`, is pierced at every place); the twist on a singly-good closure, a vector in `O^u`, costs `p^{−u}` and adds no
+`γ`; and the `ℓ`-block link, `ℓ` points of `P¹`, costs `p^{−(ℓ−1)}`. Every count in §274's cell is one of these four, and the ratios between
+them are the exponents of the plan: a configuration is cheap exactly when its closure is jointly good, which is the exact census of (E).
+
+**What this adds** `[D]`. One matrix per twist, `Φ_U`, with entries the Forney values of the two words at the mirror points, whose second
+elementary divisor is the twist ideal; the twist costs of §§267–268 are its Cohen–Lenstra counts, with exact constants. The open lemma (F)
+is unchanged: it concerns the third regime, the unpierced closure, where there is no link matrix and the whole `2 × g` matrix must be
+equidistributed. The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*

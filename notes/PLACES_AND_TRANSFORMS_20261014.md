@@ -2612,3 +2612,29 @@ all the way down has its accidents made of link ideals of exact sub-piercings at
 a twist at the top has its accidents made at the top. The first kind is the exact half and telescopes; the second is the field half and does
 not. Concatenating random blocks gives a random matrix, so pairing leaves the Cohen–Lenstra term `p^{1−g}` unchanged; structure changes the
 count only through exact sub-piercings, where a block costs nothing and the whole costs its link. The prize is not proved.
+
+## 84. Links are pencils in reverse
+
+**Three or more blocks.** With two sub-pencils the link module is finite and its order is one chordal distance, `γ₁ − γ₀`. With `ℓ` sub-pencils
+it has rank `ℓ − 2` and its torsion has order the gcd of all pairwise chordal distances. A gcd is divisible by a prime only when every term is,
+so the support of the link torsion is where *all* the sub-`γ`'s meet, `ℓ` points of the projective line coinciding, cost `p^{−(ℓ−1)}`, and the
+depth at which they meet is the precision of the pairs. Nothing new is created at a pair step, at any number of blocks.
+
+**The twist is a small matrix.** Take a configuration with `u` pair-free points and its closure by their mirror points. When the closure is
+an error set of the whole pencil, each word has an error value at each mirror point, the Forney value, and the `u × 2` matrix of these values
+is the link matrix. The configuration is pierced at a place iff that matrix has rank one there: all the evaluator ratios at the mirror
+points agree, and the common ratio is the bad `γ`. For one mirror point there is nothing to agree, and every ratio is bad: the single-twist
+theorem. For two, it is the link determinant. For `u`, it is the ideal of all `2 × 2` minors, the second elementary divisor of the link matrix,
+exactly as the piercing itself is the second elementary divisor of the syndrome matrix.
+
+**Reverse.** The piercing criterion is two words at `g` frequencies, rank at most one. The link criterion is two words at `u` points, rank at
+most one. The DFT exchanges frequencies and points, and the two criteria are the same sentence read in the two domains. An exact twist is a
+link matrix of rank one over the field of the polygon, which a one-class pencil never has (Theorem A of §273): its maximal witness is
+symmetric, so its mirror points never agree.
+
+**Four costs, one formula.** The probability that a random matrix with one side `2` and the other `m` has rank at most one at a prime is
+`p^{1−m}` up to the constant `1 + 1/p − p^{−m}`. Top-level piercing is `m = g`; the twist on a jointly-good closure is `m = u`, which is the
+`p^{1−u}` of §268 and is a generic count, not a bound in either direction; the twist on a singly-good closure is a vector, `p^{−u}`, and makes
+no new `γ`; the `ℓ`-block link is `p^{−(ℓ−1)}`. A configuration is cheap exactly when its closure is jointly good, and the census of jointly
+good closures down the tower is the exact half. The field half is the regime with no closure at all, where only the big matrix exists. The
+prize is not proved.
