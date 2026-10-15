@@ -2861,3 +2861,23 @@ degree, so their number is bounded independently of `n` (two arcs: a degree; thr
 contains a torsion coset, which is a repeating-gap structure, a periodic sub-pattern. The periodic witnesses of the attacks have the most
 arcs there are, arcs of length one, so the arc basis is blind exactly where the attack lives: arcs and combs are Fourier duals, and the
 inverse theorem says an exact witness must be a comb. The prize is not proved.
+
+## 94. The heart, in general
+
+**What is left after the fold.** Pairs descend; the new witnesses at every level are pair-free, transversals of the antipodal pairs, and
+their fold covers the lower polygon, so the induction is blind to them. The heart is a top-level statement about an arbitrary pencil over
+the field, and nothing in it can use characteristic zero.
+
+**Its shape.** Pair-free piercing is the norm of the error word to the folded polygon vanishing at every point: `h` quadrics in the `h`
+coefficients of the polynomial, with exactly `2^h` solutions, all rational, one per sheet pattern, Bezout sharp. The further condition, `g`
+more zeros, is the key equation; its dual form says the syndrome series is a multiple of the agreement locator, the two locators of a
+transversal and its opposite being inverse series of each other. For each `γ` the admissible locators are the degree-`t` part of a rank-two
+module with two Berlekamp–Massey generators, the last two convergents of a continued fraction that moves with `γ`; the union over `γ` is a
+scroll of degree `g` and codimension `g − 1`; the witnesses are the points of that scroll among the divisors of `X^n − 1`. A sheet flip
+multiplies the locator by a Blaschke factor, additive to first order at `2`, which is why the lane has linear algebra, and multiplicative at
+the field prime, which is why the field half has none.
+
+**The residue.** One count: the points of a degree-`8193` scroll among the squarefree divisors of `X^n − 1` with no antipodal pair of roots,
+at most `2^{128}` unless the scroll is torus-symmetric. The scroll has a degree and the divisor set has a torus, and no theorem relates them.
+Everything proved in this chain sits on one side or the other: Burnside and Laurent on the torus side, prime averaging and Schwartz–Zippel
+on the degree side. The prize is not proved.
