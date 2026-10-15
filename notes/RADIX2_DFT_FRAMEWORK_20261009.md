@@ -12696,5 +12696,103 @@ many bad `γ`'s force a large stabiliser (or a large structured component). That
 the inverse theorem of the plan's step 4, unproved; FRI and AIR together give the rigidity of the symmetric case and say nothing about a
 pencil with trivial stabiliser, which is the generic one. The prize is not proved.
 
+## 282. The torsion of the integral DFT: the group ring of the smooth domain is a tower of Milnor squares glued over the first digit, the cokernel of the DFT over `Z` is the group of carries (order `2^{n−1}`, exponent `n`, `n/2` cyclic summands), and the universal coefficient theorem over `Z[ζ_n]` reads one relation complex per configuration at the three places: exact piercing is its kernel, depth is its `π`-torsion, accidents are its `𝔭`-torsion at one place `[P]` / `[D]`, symbolic only, no harness
+
+**The DFT as a map of lattices** `[P]`. Let `n = 2^K`, `h = n/2`, `R = Z[C_n] = Z[t]/(t^n − 1)` the integral group ring (integer-valued words on
+`μ_n`, or integer histograms on `Z/n`), and `O_d = Z[ζ_d]`. The DFT is the ring map `D : R → ⊕_{d|n} O_d`, `t ↦ (ζ_d)_d`. Over `Q` it is the Chinese
+remainder isomorphism; over `Z` it is injective (its kernel is killed by every character) with a *finite cokernel* `Q_K`, because its inverse
+is `a_m = (1/n)Σ_χ χ̄(m)â(χ)` and needs `1/n`. Everything the chain has called carries, digits and turns lives in `Q_K`.
+
+**One butterfly is one Milnor square** `[P]`. In `R` the ideals `I = (t^h − 1)` and `J = (t^h + 1)` satisfy `I ∩ J = 0` (a common multiple of two
+coprime primitive polynomials is a multiple of their product, Gauss) and `I + J = (t^h − 1, 2)`, so the Chinese-remainder sequence is exact:
+
+    0 → Z[C_n] → Z[C_h] ⊕ Z[ζ_n] → F_2[C_h] = F_2[ε]/(ε^h) → 0 ,   ε = t − 1 ,
+
+i.e. `Z[C_n] = Z[C_h] ×_{F_2[ε]/ε^h} Z[ζ_n]` is the fibre product of the fold ring and the twist ring over the first digit of the ramified ring
+(`Z[ζ_n]/2 = F_2[ε]/ε^h`, `ε = ζ − 1 = π`). On a window string `W` the two maps are the fold `W(m) + W(m + h)` and the imbalance `Δ(m) = W(m) − W(m + h)`
+of places §76, and the gluing says exactly: **fold and imbalance agree in the first digit**, `W(m) + W(m+h) ≡ W(m) − W(m+h) mod 2`. The cokernel of
+the butterfly `W ↦ (fold, Δ)` is `F_2^h`: the `h` carries of one level. Iterating down the fold ring, `Q_K` is filtered with graded pieces
+`F_2[ε]/ε^{2^{K−k}}`, `k = 1, …, K`, hence
+
+    |Q_K| = 2^{h + h/2 + … + 1} = 2^{n−1} ,   exponent(Q_K) = n ,   dim_{F_2} Q_K[2] = h .
+
+The exponent: `n·(⊕O_d) ⊂ D(R)` by the inverse formula, and the trivial-character idempotent `(1, 0, …, 0)` has `m·(1,0,…,0) ∈ D(R)` iff the constant
+function `m/n` is integral, so its order is exactly `n`. The number of cyclic summands: by the UCT below, `Q_K[2] ≅ ker(D ⊗ F_2)`, and the mod-2 DFT
+`F_2[ε]/ε^n → ⊕_k F_2[ε]/ε^{2^{k−1}}` (reduction modulo each `Φ_{2^k} ≡ ε^{2^{k−1}}`) has kernel `ε^h·F_2[ε]/ε^n`, of dimension `h`. For `K ≤ 3` these
+three numbers force the group: `Z/2`, `Z/4 ⊕ Z/2`, `Z/8 ⊕ Z/4 ⊕ Z/2 ⊕ Z/2`; the pattern `Q_K ≅ Z/2^K ⊕ ⊕_{j=1}^{K−1} (Z/2^{K−j})^{2^{j−1}}` is consistent with all
+three invariants at every `K` and is a conjecture `[C]` beyond `K = 3`. The kernel of the mod-2 DFT is the set of words divisible by `(t+1)^h = t^h + 1`,
+i.e. the words with `W(m) ≡ W(m + h) mod 2`: the balance theorem of §263 (exact kernel of the top character = exactly balanced) has as its mod-2
+shadow "kernel of every character mod 2 = balanced mod 2".
+
+**Odd prime-power domains** `[P]`. For `n = q·m` with `m` a power of the prime `q`, `Φ_q(t^m) ≡ Φ_q(1) = q mod (t^m − 1)`, so the same square reads
+`Z[C_{qm}] = Z[C_m] ×_{F_q[ε]/ε^m} Z[ζ_{qm}]`, the cokernel of the integral DFT of `C_{q^K}` has order `q^{(q^K − 1)/(q − 1)}` and exponent `q^K`, and the
+carries are `q`-adic. For a domain of order `n` the torsion of the integral DFT is supported exactly on the primes dividing `n`: the ramified
+calculus of a domain is the Tor of its own order, and nothing else. This is "evens, odds, and their prime" in one sentence: the digits of the
+domain live at the primes of `n`, the field prime `p ∤ n` sees none of them.
+
+**The universal coefficient theorem, and where to take it** `[P]`. For a chain complex `C` of free modules over a hereditary ring (`Z`, or any
+Dedekind domain `O`) and a module `M`, `0 → H_i(C) ⊗ M → H_i(C ⊗ M) → Tor_1(H_{i−1}(C), M) → 0` is exact (Weibel 3.6.1; boundaries are projective,
+hence flat). For the DFT complex `0 → R → ⊕O_d → 0` with `M = F_p`, `p` odd: `Q_K ⊗ F_p = 0 = Tor_1(Q_K, F_p)`, so `D ⊗ F_p` is an isomorphism — the
+finite-field DFT is the integral DFT reduced, with no torsion correction, and when `p ≡ 1 mod n` it is the split one `F_p[C_n] ≅ F_p^n`. With
+`M = F_2`: `H_1(D ⊗ F_2) = Q_K[2] = F_2^h`, the carries. This is the module-theoretic content of "no digit step between places" (§274): the Tor term
+is supported on the primes of `n`. The UCT retracted in places §§54, 57 was taken over `Z` with coefficients `F_p`, whose target `Z[ζ]/p = Π_{𝔭|p}F_p`
+is all places above `p` at once, so its Tor term saw only Galois-invariant accidents. The repair is to take the complex over `O = Z[ζ_n]`, which
+is Dedekind, and the coefficients `k_𝔭 = O/𝔭` of *one* place: then `Tor_1^O(H_0, k_𝔭) = H_0[𝔭]` is the `𝔭`-torsion at that place and nothing else.
+And it is not the rung-graded complex of the do-not-repeat list: the UCT is in the coefficient direction `O → k_𝔭` at a fixed rung.
+
+**The relation complex of a configuration** `[P]`. Fix a pencil whose two words have integral coefficient vectors `ā¹, ā² ∈ O^n` (monomials,
+Chebyshev words, any lift of an `F_p`-pencil), a configuration `E ⊂ μ_n`, `|E| = t`, and a rung `g`. By the key equation (§262) the agreement
+conditions are the window `[t, t + g)` of `Λ_E^{rev}·ā`, so the pencil's syndromes on `E` form a `2 × g` matrix `M_E` over `O` whose rows `u, w` are
+`O`-linear in the records `e_j(E)` (§263: the dual weights are chords). Let `C_E : 0 → O² → O^g → 0`, `(α, β) ↦ αu + βw`, with `H_1 = ker`, `H_0 = coker`.
+*`E` is pierced at the place `𝔭`* (some `γ ∈ k_𝔭 ∪ {∞}` makes the window of `f₁ + γf₂` vanish mod `𝔭`) iff `u, w` are dependent mod `𝔭` iff
+`H_1(C_E ⊗ k_𝔭) ≠ 0` iff, by the UCT,
+
+    H_1(C_E) ≠ 0   (exact piercing, over Q(ζ_n), at every place at once)     or     𝔭 ⊇ I_2(M_E)   (accidental piercing at 𝔭),
+
+where `I_2(M_E) = Fitt_{g−2}(H_0)` is the ideal of `2 × 2` minors, the order ideal of the torsion of `H_0` when the rows are independent, and
+`H_1 ⊗ k_𝔭 ≠ 0 ⟺ H_1 ≠ 0` because a nonzero torsion-free module over a Dedekind domain survives every residue field. Localised at a place the
+matrix has elementary divisors `𝔭^a | 𝔭^b`, `I_1 = 𝔭^a`, `I_2 = 𝔭^{a+b}`, and the three readings of the chain are the three localisations of the one
+ideal `𝔡_2(E) = I_2 : I_1` (the second elementary divisor):
+
+- at `π` (ramified): `v_π(𝔡_2(E))` is the piercing precision `M*(E)` of the decoder o026sh (its definition, `min v(A_iB_0 − A_0B_i) − v(B_0)`, is
+  `(a + b) − a` in Smith form), and the certificate depth is the `π`-adic reading of the same ideal;
+- at `𝔭 | p` (unramified, one place): `𝔭 | 𝔡_2(E)` is the accident, the orphan of one place, a hyperplane phenomenon as §57 says — here it is the
+  `𝔭`-torsion of `H_0(C_E)`, because the base ring is `O`, not `Z`;
+- at `∞`: the product formula on any nonzero minor `m`, `log₂ N(m) = v_π(m) + Σ_{𝔭 odd} v_𝔭(m) log₂ N𝔭 = Σ_σ log₂|σ(m)|`, is the Euclidean budget
+  of o026sg (chord mass = depth + `Σ log₂ p` over pierced odd primes), and `N(I_2) ≤ N(m)` for every minor gives the ideal form.
+
+The exact half of the census is `#{E : H_1(C_E) ≠ 0}`, a characteristic-zero count, the torsion-coset census of §273 C (Laurent); the accidental
+half is `#{E : H_1 = 0, 𝔭 | 𝔡_2(E)}`.
+
+**Galois averaging** `[P]`. For a pencil defined over `Z` (`ā^i ∈ Z^n`) and `σ ∈ Gal(Q(ζ_n)/Q) = (Z/n)^×`, `M_{E^σ} = σ(M_E)` since records are
+Galois-equivariant and `ā` is fixed, so `E` is pierced at `𝔭` iff `E^σ` is pierced at `σ𝔭`. For `p ≡ 1 mod n` the `h` places above `p` are permuted
+simply transitively, so for any Galois-stable family `𝓔` (all `t`-subsets, all pair-free `t`-subsets, a Galois orbit),
+
+    #{E ∈ 𝓔 : 𝔭 | 𝔡_2(E)}  =  (1/h) · Σ_{E ∈ 𝓔} ω_p(𝔡_2(E)) ,
+
+`ω_p` the number of places above `p` dividing the ideal. The accidental count at one place is the Galois average, over the family, of the
+number of degree-one places above `p` in the support of the second elementary divisor. Through a single minor the budget bounds
+`ω_p ≤ v_p(N 𝔡_2) ≤ (A(m) − v_π(m))/log₂ p` with `A(m) ≤ h(2t + 1)` bits for monomial words, which gives `|𝓔|·(2t+1)/log₂ p`: weaker than the trivial
+count. The budget of one minor cannot see the factor `p^{1−g}`; that factor is the joint vanishing of the `C(g, 2)` minors `[D]`.
+
+**(F) is Cohen–Lenstra** `[D]`. For a Haar-random `2 × g` matrix over `O_𝔭` the probability that its cokernel has `𝔭`-torsion, i.e. rank `≤ 1` mod `𝔭`,
+is `(1 + (p + 1)(p^g − 1))/p^{2g} = p^{1−g}(1 + 1/p − p^{−g})`, which is the random term `C(n, t)p^{1−g}(1 + o(1))` of the plan with its exact constant.
+So the field lemma (F) is the statement that for pair-free `E` the syndrome matrices `M_E mod 𝔭` are equidistributed in `k_𝔭^{2×g}`, the
+Cohen–Lenstra hypothesis for the torsion of `H_0(C_E)`; and (E) is the statement that `H_1(C_E) ≠ 0` only on periodic-plus-bounded-twist `E`. Both
+are statements about one module per configuration. The module does not count; it fixes what is to be counted (places in the support of an
+ideal) and separates exactly the part that is independent of `p` from the part that is not.
+
+**The first digit of the Milnor square is Graeffe** `[P]`. The records `e_j(E) = Σ_m N_j(m)ζ^m` are spectra of the integral histograms `N_j ∈ R`,
+so they satisfy the gluing congruence: in `O/2 = F_2[ε]/ε^h`, `e_j(E)` equals the folded histogram `N_j(m) + N_j(m + h)`, which is the histogram of
+the squared configuration `E² ⊂ μ_h`, *evaluated at `ζ_n`*. Squaring both sides in `F_2[ε]/ε^h` (Frobenius, `ζ_n ↦ ζ_n² = ζ_h`) gives
+`e_j(E)² ≡ e_j(E²) mod 2`, the first digit of the Graeffe convolution `Σ_i(−1)^i e_ie_{2j−i} = ±e_j(E²)` of §278. The Milnor square is the exact
+form of the congruence whose first digit is Graeffe; its higher digits are the carries `Q_K`, and there is no ring endomorphism behind them
+(§278): the tower is a tower of fibre products, not of Frobenius lifts.
+
+**What this changes** `[D]`. Nothing in the counts, and one thing in the bookkeeping: there is now one integral object per configuration and
+pencil, the complex `C_E`, with one ideal `𝔡_2(E)` whose support is the set of places where `E` is pierced, exact piercing being `𝔡_2 = 0`. The
+2-adic lane computed `v_π`, the field half asks for the odd support, the Euclidean place bounds their sum, and the census at a prime is a
+Galois average of `ω_p`. The two open lemmas are now "the kernel is Laurent" and "the torsion is Cohen–Lenstra". The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*

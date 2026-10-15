@@ -2545,3 +2545,40 @@ pencils are generic and safe by counting (expected bad `γ`'s `≈ C(n,t)p^{1−
 the two-term line and `μ_M` with different classes for the free-row pencils (one word a single frequency, hence an eigenvector of every
 rotation). The prize's worst case is whatever lies between: pencils with trivial stabiliser but a large structured component, and the
 inverse theorem of step 4 is the claim that their census is governed by the nearest symmetric pencil. The prize is not proved.
+
+## 82. Torsion is what a scalar can kill: modules, the universal coefficient theorem, and the DFT over the integers
+
+**Scalars that cannot divide.** A vector space is a module over a field, and in a field every nonzero scalar divides. A module over `Z` or over
+`Z[ζ_n]` is the same thing with scalars that sometimes do not divide, and *torsion* is the set of elements some nonzero scalar kills. A lattice
+inside a lattice of the same rank has a finite quotient; that quotient is torsion, and its order is a determinant. Everything the chain calls
+a carry, a digit, a turn, a depth, is an element of such a quotient.
+
+**The DFT over the integers is a lattice inside a lattice.** Over a field the DFT is a change of basis. Over `Z` the DFT of `Z/n` sends integer
+words into the direct sum of the cyclotomic rings `Z[ζ_d]`, `d | n`, injectively, and the quotient is finite: the inverse transform divides by
+`n`. For `n = 2^K` the quotient has order `2^{n−1}`, exponent `n`, and `n/2` cyclic summands (§282). It is built one butterfly at a time, and one
+butterfly is a *Milnor square*: the group ring of `μ_n` is the fibre product of the group ring of `μ_{n/2}` (the fold) and the ring `Z[ζ_n]` (the
+twist) over the ring `F_2[ε]/ε^{n/2}`, the first digit of the ramified ring. In words: a window string is determined by its fold and its
+imbalance, and the only constraint between the two is that they agree in the first digit. The quotient of one butterfly is the `n/2` carries
+of that level. For a domain of order `q^K` the same holds with `q`-adic carries, and for the field prime `p ∤ n` there are no carries: that is
+what "smooth domain" means to a module. The DFT over `F_p` is the integral DFT with nothing lost.
+
+**What a field sees of an integral complex.** The universal coefficient theorem says: homology after changing the coefficients from the ring
+to a residue field is the integral homology reduced, plus the torsion of the degree below. The field cannot see the torsion directly, only its
+shadow one degree up. For the DFT complex the shadow at `F_2` is the `n/2`-dimensional kernel of the mod-2 transform, the balanced-mod-2
+words; at `F_p` there is no shadow. Two earlier attempts at this theorem (§§54, 57) were taken over `Z` with coefficients `F_p`, which is all
+the places above `p` at once, and saw only Galois-invariant accidents. Taken over `Z[ζ_n]`, a Dedekind domain where the theorem holds, with
+coefficients the residue field of *one* place, the Tor term is the torsion at that one place. That is the whole repair.
+
+**One complex per configuration, three places.** The pencil's two syndrome rows on a configuration `E` form a `2 × g` integral matrix; the
+complex is that map. Its kernel is exact piercing, true over `Q(ζ_n)` and hence at every place at once; its cokernel's torsion is the accidents,
+place by place, with order ideal the ideal of `2 × 2` minors. The ramified place reads the `π`-adic valuation of the second elementary divisor,
+which is the decoder's precision; a place above `p` reads whether that prime divides it, which is the orphan; the infinite place reads the
+product formula, which is the Euclidean budget. The census at a prime is the Galois average over configurations of the number of places
+above `p` in the support of this ideal. The exact half of the prize is "the kernel is nonzero only on torsion cosets" (Laurent); the field half
+is "the torsion of a pair-free configuration is as random as the cokernel of a random matrix" (Cohen–Lenstra), and the random term
+`p^{1−g}` is exactly the Cohen–Lenstra probability for a `2 × g` matrix.
+
+**What the module does and does not do.** It separates, exactly and once, the part of the census that does not depend on `p` from the part
+that does; it identifies the three places as three localisations of one ideal; it explains why Graeffe is the first digit (the gluing
+congruence of the Milnor square) and why there is no Frobenius lift behind the higher digits (fibre products are not endomorphisms). It does
+not count. Counting is equidistribution of the minors at `𝔭`, and that is the lemma (F) as before. The prize is not proved.
