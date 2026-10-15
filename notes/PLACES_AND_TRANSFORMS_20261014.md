@@ -2053,3 +2053,34 @@ vector, a constant factor* (the `1.5` of §55). Together: `ε_mca(C,δ)·|F|` eq
 constant, and the answer point is where that census crosses `2^{−128}|F|`, for every prime of the prize's range. That is the theorem I
 expect, with the exact half provable by Lam–Leung plus additive combinatorics plus the descent, and the field half provable for sparse
 pencils now and for dense pencils only after a structure-versus-randomness dichotomy that does not yet exist. The prize is not proved.
+
+## 57. Torsion theory and localization: the two halves are the two primary parts of one finite module, and finite modules split
+
+**A correction to §54** `[X]`. The snake-lemma sequence `0 → K ⊗ F_p → ker(φ ⊗ F_p) → C[p] → 0` is correct for `φ ⊗ F_p`, whose target is
+`Z[ζ]/pZ[ζ] = Π_{𝔭|p}F_p`, all the degree-one primes above `p` at once. So the Tor term `C[p]` governs the *Galois-invariant* accidents, records
+with `e(E) ∈ pZ[ζ]`, vanishing at every prime above `p` simultaneously. An orphan at one prime `𝔭` is the kernel of the composite to one
+factor, `φ^{−1}(𝔭)`, a sublattice of index `p` whatever the cokernel is: the ordinary density-`1/p` orphans are a hyperplane phenomenon, not
+a Tor phenomenon. The sentence in §54 identifying the orphan lattice of §38 with the Tor extension is withdrawn; the UCT statement stands for
+the invariant accidents.
+
+**The primary decomposition of a record** `[P]`. For one configuration the cokernel `Z[ζ]/(e_j(E))` is a finite module of length `log N(e_j(E))`,
+the chord mass of §245, and its primary decomposition is the factorisation `(e_j(E)) = (π)^v · 𝔞` of §28: the `2`-primary part has length `v`,
+the depth, and the `𝔭`-primary part has length `v_𝔭(e_j(E))`, the orphan multiplicity. Localising at `π` (completing at 2) keeps the
+certificate and kills the orphans; localising away from 2, which is inverting the chords since every chord of a `2`-power polygon has norm a
+power of `2`, keeps the orphans and kills the depth. In the language of torsion theories, the two halves of the prize are the torsion
+classes of two hereditary torsion theories on `Z[ζ]`-modules, supported at `(π)` and away from it, and **a finite module is the direct sum of
+its primary parts**: for a single configuration the depth and the orphan structure are independent, tied only through the total length.
+That is the categorical form of §261's "two independent coordinates tied only by size", and the reason no induction between `2` and `p`
+runs through single configurations (§46): the arithmetic square `Z[ζ] = Z[ζ][1/2] ×_{Q_2(ζ)} Z_2[ζ]` has trivial gluing on finite modules. The
+Gauss-sum tower couples the primes only because a Gauss sum is not one configuration but a Galois-equivariant sum over the whole field,
+whose Stickelberger factorisation ties the primes above `p` to each other through the Galois action on the index of the character.
+
+**Elementary divisors** `[D]`. For an integer pencil the record map `Z^{(sets)} → Z[ζ] ≅ Z^{φ(n)}` has a Smith normal form over `Z`; its elementary
+divisors `d_1 | d_2 | …` carry the whole torsion of the cokernel, so the primes with Galois-invariant accidents at layer `j` are the primes
+dividing `Π d_i`, and the `2`-adic valuations of the `d_i` are the depth profile of the record lattice: one normal form per layer and
+conductor computes both halves' invariant parts at once. A check to run.
+
+**Tilting** `[D]`. A torsion pair tilts to a new heart in which the torsion-free class sits in degree `0` and the torsion class in degree `−1`:
+the formal operation that exchanges the roles of the two halves. The only realisation of such an exchange in the chain is the Gauss-sum
+transform, which swaps the two cycles of `F_p^×` (§32) and the additive and multiplicative bases of the affine group's representation (§54).
+The prize is not proved.
