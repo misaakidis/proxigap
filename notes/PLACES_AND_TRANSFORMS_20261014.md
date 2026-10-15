@@ -2341,3 +2341,13 @@ digit. At `p` with `p ≡ 1 mod n` the Frobenius lift is the identity, the deriv
 first digit is the orphan count and its second the integral of the `p`-derivative over the non-orphans, and no equation relates levels. The
 two derivations commute and do not couple. One infinitesimal step at a time exists at each place, along different trees, and never between
 them. The prize is not proved.
+
+## 71. Arithmetic PDEs on the polygon (Buium–Simanca)
+
+Space is a prime with the Fermat-quotient derivation, time is a formal variable `q` with `δ_q = q∂_q`, the Frobenius lift sends `q` to `q^p`,
+and the paper's own verdict on two primes is that they do not combine non-trivially and that there is no arithmetic Laplacian. Read with
+space `= 2` and time `q = ζ` (framework §276): the fold is the Frobenius lift, the 2-adic digits of a record are its Taylor coefficients in
+time at `q = 1`, the Kolchin derivative of the locator is the ghost map (all frequencies), and Buium's arithmetic logarithmic derivative
+`½ log(φ(u)/u²)` of the locator is the series of its odd power sums, the twist: periodic sets are the arithmetically harmonic locators. At
+`p` the character is the ghost map with the multiples of `p` removed, the trivial Frobenius. The paper is the 2-adic lane in a published
+calculus, and its remark on several primes is the splitting of §57 stated by the calculus's authors. The prize is not proved.

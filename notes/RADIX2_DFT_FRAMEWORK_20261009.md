@@ -12501,5 +12501,43 @@ step between the places: the primes are not infinitesimally close in `Spec Z`, a
 exponent `k` of `M_k`, interpolable `p`-adically on units by Mazur's construction, which reproduces the Fermat moment and nothing more. The
 prize is not proved.
 
+## 276. Buium–Simanca's arithmetic PDEs read on the polygon: space is the prime 2, time is q = ζ, the Kolchin derivative of the locator is the ghost map, the arithmetic logarithmic derivative of the locator is the odd-frequency series, periodic sets are the arithmetically harmonic locators, and the paper itself says two primes do not combine `[P]` / `[D]`, symbolic only, no harness
+
+**The framework** (Buium–Simanca, *Arithmetic partial differential equations*, arXiv math/0605107). Two independent variables: a prime `p`
+("space") with the Fermat-quotient operator `δ_p a = (φ(a) − a^p)/p` for a Frobenius lift `φ`, extended to series in a formal variable `q`
+by `φ(q) = q^p`; and the variable `q` ("time") with `δ_q = q·∂_q`. Compatibility `δ_q∘φ = p·φ∘δ_q`. On a group scheme `G` the objects are
+`{δ_p, δ_q}`-characters, additive functions built from the two derivations; for `G_m` the `δ_q`-character of order one is the Kolchin logarithmic
+derivative `δ_q x/x`, and Buium's `δ_p`-character of order one is `ψ_p(x) = (1/p)log(φ(x)/x^p)`. Heat-type (`ψ_q¹ + λψ_p²`) and wave-type
+(`ψ_q² + λψ_p²`) equations have canonical flows; **the paper states that elliptic operators such as the Laplacian have no arithmetic analogue,
+and that with two primes as space variables the solutions take "a rather fundamental divergent form" and there is "no obvious way to
+extend the theory in a non-trivial way".** Their coefficient ring is the completed maximal unramified extension of `Z_p`.
+
+**The dictionary** `[P]`. Take space `= 2` and time `q = ζ`, the polygon's variable; the Frobenius lift `φ(q) = q²` is the fold, and on
+coefficients `φ(ζ) = ζ²` is the fold again (§275: `φ(x) ≡ x² mod 2` on `Z[ζ_{2^K}]`, so `δ₂` exists although the ring is ramified, outside the
+paper's unramified setting). The time derivation `δ_q = q∂_q` on a record `e_j(q) = Σ_m A_j(m)q^m` (the subset-sum histogram's generating
+polynomial) multiplies each term by its frequency, and the binomial jets at `q = 1`, `Σ_m A_j(m)C(m,r)`, are the `2`-adic digits of `e_j(ζ)`
+(harness o026sk): **the 2-adic digits are the Taylor coefficients in time at `q = 1`.** The locator `u = Λ_T^{rev}(q) = Π_v(1 − x_vq)` is a
+point of `G_m` over the series ring, and its two characters are
+
+    ψ_q(u) = δ_q u/u = −Σ_{r≥1} p_r(T) q^r           (the ghost map, all frequencies),
+    ψ₂(u) = ½ log(φ(u)/u²) = ½ Σ_v log((1 + x_vq)/(1 − x_vq)) = Σ_{r odd} p_r(T) q^r / r      (the odd frequencies only),
+
+because `φ(u) = Π(1 − x_v²q²)` and `(1 − x²q²)/(1 − xq)² = (1 + xq)/(1 − xq)`, the Graeffe identity of §254 written as a ratio. By §263
+Corollary 2 the odd power sums of a configuration are those of its twist, so **the arithmetic logarithmic derivative of a locator is its
+twist, and the periodic sets are exactly the locators with `ψ₂ = 0`, the arithmetically harmonic ones**; a twist point is a nonzero `ψ₂`.
+The Kolchin derivative `ψ_q` sees everything, the arithmetic derivative `ψ₂` sees the pair-free part: the two derivations of the paper are
+the fold-invariant and the fold-anti-invariant halves of the ghost coordinates.
+
+**At `p`** `[P]`. With `p ≡ 1 mod n` the lift is `φ_p(ζ) = ζ`, `φ_p(q) = q^p`, and `ψ_p(u) = (1/p)log(φ_p(u)/u^p) = Σ_m (p_m(T) − p_{m/p}(T))q^m/m`
+with `p_{m/p} := 0` for `p ∤ m`; for torsion `x_v` one has `x_v^{pm} = x_v^m`, so the coefficients at `p | m` vanish and `ψ_p(u) = Σ_{p∤m} p_m(T)q^m/m`:
+the `p`-character of a torsion locator is the ghost map with the multiples of `p` removed, no new information, the trivial-Frobenius
+statement of §275 in the paper's language.
+
+**What the paper says about our problem** `[D]`. Its one-prime-plus-time theory is the 2-adic lane: time is the polygon variable, the digits
+are time-Taylor coefficients, the fold is the space Frobenius, periodicity is arithmetic harmonicity, and the heat and wave flows on `G_m`
+are flows on locators that could be written out (a `[C]` to pursue: whether the lane's turn recursion is a heat-type equation
+`ψ_q¹ + λψ₂²` on the locator). On coupling the primes it is explicit: two primes as space variables do not combine non-trivially, and there
+is no Laplacian; that is §§57, 275 said by the authors of the calculus. The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
