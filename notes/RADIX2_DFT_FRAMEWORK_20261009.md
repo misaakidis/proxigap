@@ -11975,5 +11975,65 @@ for a configuration with two or more vertices missing their antipodes, up to the
 histograms (one frequency). The quadratic case is open, and at `p` the balance must hold only modulo `𝔭`, which Theorem 1 does not see.
 The prize is not proved.
 
+## 264. The Laplace kernel folded: decimation, the Burnside count for one-class pencils, and the mixed-pencil theorem (a twist of one point turns MCA at level n into lists at level n/2) `[P]` / `[C]`, symbolic only, no harness
+
+*Written symbolically only. Conventions of §262; `n = 2h`, `ā = ā_e(Z²) + Zā_o(Z²)`, the folded words live on `μ_h`, where both folded codes are
+`RS[μ_h, k/2]`; a word is **even** if `f(−x) = f(x)` (even frequencies, `ā_o = 0`) and **odd** if `f(−x) = −f(x)`.*
+
+**1. Decimation of the coset enumerator** `[P]`. `W_f(β) = Σ_{c∈C} β^{d(f,c)} = p^{−m} Σ_{deg R<m} Π_{x∈μ_n} ψ(f(x)xR(x)) κ_β(R(x))` with
+`κ_β(v) = (1−β) + pβ[v=0]` (places §35). Writing `R = R_e(Y) + xR_o(Y)`, `Y = x²`, and pairing the sheets,
+
+    W_f(β) = p^{−m} Σ_{R_e,R_o} Π_{Y∈μ_h} ψ(2Y(R_e(Y) f_o(Y) + R_o(Y) f_e(Y))) · κ_β(R_e + yR_o) κ_β(R_e − yR_o),
+
+with `f_e, f_o` the folded components (`f(±y) = f_e(Y) ± y f_o(Y)`): the one-body model over `RS[n,m]^⊥` is a two-component one-body model
+over `(RS[h, m/2]^⊥)²` whose phase is the interleaved pairing of `(f_o, f_e)` at level `h` and whose kernel `κκ = (1−β)² + (1−β)pβ([R(y)=0] + [R(−y)=0])
++ p²β²[R_e = R_o = 0]` counts zeros on the two sheets. Expanding the kernel recovers `W_f(β) = Σ_A β^{n−|A|}(1−β)^{|A|}[f agrees on A]`, so the
+identity carries no new information by itself; its use is that the phase folds exactly and the kernel is local on the fibre.
+
+**2. Periodic agreement sets of one word factor over the components** `[P]`. For `A = ψ^{−1}(Ā)` a union of `μ_ℓ`-cosets, `f` agrees with a
+codeword on `A` iff every component `f^{(c)}` agrees with a codeword of `RS[μ_{n/ℓ}, k_c]` on `Ā` (the DFT on each fibre separates the components).
+So the periodic part of a list at level `n` is the intersection of the `ℓ` component lists at level `n/ℓ`, and for a word with one live
+component it is that component's list: KKH's lists are this with `ℓ = m`.
+
+**3. One-class pencils: bad γ's are orbits** `[P]`. If `f_i(−x) = c f_i(x)` with the same `c` for both words, the point `f₁ + γf₂` is a shift
+eigenvector, so with every codeword `Q` agreeing on `S` the codeword `c^{−1}Q(−x)` agrees on `−S` at the same `γ`. Hence the bad `γ`'s are
+counted by antipodal orbits of maximal agreement sets: a maximal set that is not centrally symmetric contributes with its mirror to one `γ`
+and a list of size two, and single-point twists of periodic sets never create a new `γ` (they are subsets of the periodic set one rung up).
+For one-class pencils (Twist) is vacuous at `u = 1`.
+
+**4. The mixed-pencil theorem** `[P]`. Let `f₁` be even and `f₂` odd, `g` odd, and `E = P ⊔ {x₀}` with `P = −P`, `P̄ = P² ⊂ μ_h`, `q = |P̄| = (t−1)/2`,
+`X₀ = x₀²`. Put `A = Λ_{P̄}^{rev}·ā_{1e}`, `B = Λ_{P̄}^{rev}·ā_{2o}` (series in `Y`). The twisted syndromes are `b₁ = (ā_{1e}, −x₀ā_{1e})`, `b₂ = (−x₀Yā_{2o}, ā_{2o})`
+(even, odd parts), and the `g` window conditions of §262.3 read
+
+    −x₀A_j + γB_j = 0  for  q ≤ j ≤ q + (g−1)/2,        A_j − γx₀B_{j−1} = 0  for  q+1 ≤ j ≤ q + (g−1)/2.
+
+Eliminating `γ` on the overlap gives `B_j = X₀B_{j−1}` and `A_j = X₀A_{j−1}` for `q+1 ≤ j ≤ q+(g−1)/2`: both windows are geometric with ratio
+`X₀`, i.e. `(1 − X₀Y)A` and `(1 − X₀Y)B` have vanishing windows `[q+1, q+1+(g−1)/2)`. Conversely, given that, `γ := x₀A_q/B_q` satisfies every
+condition (`B_q ≠ 0`; `B_q = 0` is the degenerate case where one word alone is pierced). Therefore:
+
+> **`E = P ⊔ {x₀}` pierces the mixed pencil at level `n` and rung `g` iff `P̄ ∪ {X₀}` is a common agreement set, at level `h` and rung `(g−1)/2`,
+> of the two folded words `f₁^{(e)}` and `f₂^{(o)}` taken individually, and then `γ = ±√X₀ · A_q/B_q`, one bad `γ` per sheet sign.**
+
+The twist point pays one rung and buys the common-`γ` constraint: it carries `γ` on its sheet. Consequently, for single twists,
+
+    #bad γ  =  2 · #{common agreement sets of f₁^{(e)}, f₂^{(o)} at level h, rung (g−1)/2}  ≤  2 · min(|Λ(f₁^{(e)})|, |Λ(f₂^{(o)})|),
+
+**the MCA count of a mixed pencil at level `n` is twice a list count one fold down.** This is the shape of the odd-rung family `C(128, 62)` of
+§123: two folded words sharing a structured list. Mixed pencils have no periodic bad sets at all (a periodic set would need both words to be
+pierced individually with `γ` free, i.e. the line jointly good), so for them everything is twist, and the single twist is now exact.
+
+**5. General twists of a mixed pencil** `[P]`. For `U` pair-free, `Λ_U^{rev}(Z) = A_U(Y) + ZB_U(Y)` with `A_U² − YB_U² = Λ_{Ū}^{rev}(Y)` (Graeffe on the
+twist). The two window conditions are `B_UA + γA_UB ≡ 0` and `A_UA + γYB_UB ≡ 0` on their windows; multiplying by `A_U` and `B_U` and
+subtracting gives `γ·Λ_{Ū}^{rev}·B ≡ 0`, and symmetrically `Λ_{Ū}^{rev}·A ≡ 0`: **every pierced set with twist `U` projects to a common agreement
+set `P̄ ∪ Ū` of the two folded words at level `h`**, with `g − u` of the `g` conditions used; the remaining `u − 1` are the consistency of `γ`
+between the two windows. (Twist) for mixed pencils is therefore: *the `u − 1` consistency conditions cut the count of lifts `(W, Ū ⊂ W, 2^u
+sheet signs)` of common agreement sets `W` by `p^{1−u}` up to the structured families* `[C]`. At `u = 1` there is nothing to cut and the
+statement is the theorem of 4.
+
+**6. Where this leaves the chain** `[D]`. A pencil is one-class (bad `γ`'s are orbits, no new `γ` from single twists), mixed (no periodic bad
+sets, single twists exactly a list count at level `n/2`, higher twists a list count plus `u − 1` consistency conditions), or general (both
+sub-pencils live, the common-`γ` constraint active). The list challenge at level `n/2` and rung `(g−1)/2` therefore bounds the single-twist
+MCA count of every mixed pencil at level `n` and rung `g`, with the factor two of the sheet. The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*

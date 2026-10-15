@@ -1513,3 +1513,19 @@ union of `g`-planes.
 denominators are torsion, the torsion convergents of the continued fraction that Berlekamp–Massey computes.
 
 Each transform is exact and each moves the whole difficulty into the same phase sums over polygon subsets. The prize is not proved.
+
+## 36. The twist point carries γ on its sheet
+
+**The move.** Fold the Laplace kernel once (framework §264.1): the phase folds exactly into the interleaved pairing of the two components,
+the kernel is local on the fibre. Then sort pencils by how the shift acts. One-class pencils are shift eigenvectors: their bad `γ`'s are
+antipodal orbits of maximal agreement sets, and a single unpaired point never creates a new `γ`. Mixed pencils, one word even and one odd,
+have no periodic bad set at all, and their single twists are exact: `E = P ⊔ {x₀}` pierces at level `n` iff `P̄ ∪ {x₀²}` is a common agreement
+set of the two folded words one fold down, individually, and `γ = ±√X₀ · A_q/B_q`. The unpaired point pays one rung and in exchange
+carries `γ` on its sheet sign, so the common-`γ` constraint disappears: **MCA for a mixed pencil at level `n` is twice a list count at level
+`n/2`.** For larger twists the same elimination (Graeffe on the twist, `A_U² − YB_U² = Λ_{Ū}`) shows every pierced set projects to a common
+agreement set one fold down, with `u − 1` consistency conditions left over; (Twist) is the statement that those cut by `p^{1−u}`.
+
+**Why it matters.** The answer point sits at an odd rung, where periodic sets cannot be maximal, so the extremal families are twists; the
+theorem says the simplest of them are lists one level down, and the list challenge is the easier of the two grand challenges. The chain
+now reads: MCA at `(n, g)` for mixed pencils ≤ 2 × lists at `(n/2, (g−1)/2)` for single twists, plus the consistency count. The prize is
+not proved.
