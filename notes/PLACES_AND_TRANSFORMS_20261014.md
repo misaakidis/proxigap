@@ -1622,3 +1622,15 @@ yields `2(q+1)` bad `γ`'s. So MCA at `(n, g)` with single twists is MCA at `(n,
 the folded components at `(n/2, (g−1)/2)`: a fold, plus one point, above correlated agreement. The two grand challenges meet here: the
 second term is a list count, and the first is the same statement one rung lower. Not covered: twists of two or more points. The prize is
 not proved.
+
+## 42. The odd window is the square root of the even window
+
+Every pierced set of every pencil is now described (framework §268): pair up its unpaired points, and the periodic set so obtained is an
+agreement set of the same line point `u` rungs down; on the window the even and odd folded sub-pencil points are then recurrent with
+characteristic roots the folded twist points `X_i`, and the `u` remaining conditions say that the odd window is the square root of the even
+window, each `X_i`-component multiplied by the sheet `x_i` that was chosen. Single twists have no further condition; a twist of `u` points
+costs `u − 1` link determinants, for a mixed pencil and two points the single equation `α₁β₂x₀ = β₁α₂x₁` on the eigen-coefficients of the two
+folded words, which proportional words can never satisfy. So the twist is priced: `p^{1−u}` per lift, unless a link determinant vanishes
+identically over `Z[ζ]`, and (Twist) is the statement that it does not beyond the periodic families. The metric route (Gram matrices,
+Johnson, semidefinite refinements) is dead at the answer point, where the pairwise constraint is vacuous; the earlier SDP suggestion is
+withdrawn. The prize is not proved.

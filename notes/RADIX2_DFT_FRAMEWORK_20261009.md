@@ -12168,5 +12168,53 @@ with one unpaired point is a correlated-agreement success one fold down plus one
 open in general (Fact 4.5), are connected here by the link equation. What is not covered: twists of two or more points, where §264.5 leaves
 `u − 1` consistency conditions, and the even rungs, where single twists cannot occur (`t ≡ u mod 2`). The prize is not proved.
 
+## 268. The general twist theorem: every pierced set of every pencil is a periodic agreement u rungs down plus u link equations, the links are "the odd window is the square root of the even window", and (Twist) is the non-vanishing of explicit link determinants; the metric route is dead at the answer point `[P]` / `[D]` / `[C]`, symbolic only, no harness
+
+*Conventions of §267. `E = P ⊔ U`, `P = −P`, `U` pair-free of size `u`, `Ū = U² = {X_1, …, X_u} ⊂ μ_h` (distinct), `x_i² = X_i` the chosen sheets,
+`t = 2q + u`, `g ≡ u (mod 2)`; `P_γ = L̄(ā_{1e} + γā_{2e})`, `Q_γ = L̄(ā_{1o} + γā_{2o})` with `L̄ = Λ_{P̄}^{rev}`; `Λ_U^{rev}(Z) = A_U(Y) + ZB_U(Y)`, so that
+`A_U² − YB_U² = Λ_Ū^{rev}(Y)` and `Λ_U^{rev}(1/x_i) = A_U(1/X_i) + B_U(1/X_i)/x_i = 0`.*
+
+**Theorem** `[P]`. `E` pierces `(f₁,f₂)` at level `n`, rung `g`, with parameter `γ`, if and only if
+
+  (i) on the window the sequences `P_γ` and `Q_γ` are `Λ_Ū`-recurrent: `P_{γ,j} = Σ_i α_i X_i^{j−q}`, `Q_{γ,j} = Σ_i α'_i X_i^{j−q}`; equivalently the periodic set
+      `P ∪ U ∪ (−U)` is an agreement set of `f₁ + γf₂` at rung `g − u`, i.e. `Ē = P̄ ∪ Ū` is a common agreement set of both folded sub-pencil
+      points at level `h` with rungs `(g−u)/2`; and
+  (ii) the `u` **links** `α'_i = x_i α_i`: **the odd window is the square root of the even window**, component by component in the eigenbasis of
+      the recurrence, each `X_i`-component multiplied by its chosen sheet `x_i`.
+
+*Proof.* The twisted syndrome of the line point is `(A_U + ZB_U)(P_γ + ZQ_γ) = (A_UP_γ + YB_UQ_γ) + Z(B_UP_γ + A_UQ_γ)`, and the `g` window conditions
+are the vanishing of these two series on windows of length `g/2` starting at `q + u/2` (offset by one for odd `u`). Since `A_U(0) = 1`, the even
+condition solves `P_{γ,j}` and the odd one `Q_{γ,j}` in terms of the previous `u/2` pairs: a vector recurrence of order `u/2`, solution space of
+dimension `u`. The `u` pairs `(X_i^j, x_iX_i^j)` are solutions: with generating functions `1/(1 − X_iY)` and `x_i/(1 − X_iY)` the even series is
+`(A_U + x_iYB_U)/(1 − X_iY)` and the odd one `(B_U + x_iA_U)/(1 − X_iY)`, and both numerators vanish at `Y = 1/X_i` because `Λ_U^{rev}(1/x_i) = 0`, so
+both quotients are polynomials of degree below the window. They are independent since the `X_i` are distinct, so they span the solution
+space, which is (i) and (ii). For `u = 1` this is §267 (`Q = x₀P`); for `u = 2` the recurrence is `(P_j, Q_j) = M(P_{j−1}, Q_{j−1})` with
+`M = [[−x₀x₁, x₀+x₁], [−x₀x₁(x₀+x₁), (x₀+x₁)² − x₀x₁]]`, trace `X₀ + X₁`, determinant `X₀X₁`, eigenvectors `(1, x_i)`. ∎
+
+**The two regimes, counted** `[P]`. In the *bad* regime (the periodic set at rung `g − u` is a bad witness, `γ` fixed by `Ē`) the links are `u`
+equations in the `u` sheet signs: `2^u` candidates, `u` conditions, no new `γ`. In the *jointly good* regime (`P_γ = P₁ + γP₂`, `Q_γ = Q₁ + γQ₂` with
+all four windows `Λ_Ū`-recurrent) the links are `u` equations linear in `γ`: one fixes `γ`, the other `u − 1` are **link determinants** on
+`(Ē, Ū ⊂ Ē, sheets)`. For a mixed pencil and `u = 2`, with eigen-coefficients `(α₁, β₁)` of `F₁ = f₁^{(e)}` and `(α₂, β₂)` of `F₂ = f₂^{(o)}` at the pair
+`{X₀, X₁}`, the single link determinant is
+
+    α₁β₂ x₀ = β₁α₂ x₁,      i.e.     (α₁/β₁)(β₂/α₂) = x₁/x₀,      and then   γ = (α₁x₀ + β₁x₁)/(α₂ + β₂).
+
+**Consequences** `[P]`. Proportional folded words (`α₂ = λα₁`, `β₂ = λβ₁`) would need `x₁ = x₀`: **they have no two-point twists at all**, as
+§265.2 predicted from the `γ`-map. Single twists are the only free ones (no link determinant), which is why the extremal family at the
+odd answer rung is single-point. A twist of size `u` costs `u − 1` determinant conditions beyond the common agreement, so its expected
+contribution is `(number of lifts) · p^{1−u}`, decreasing in `u` for `p ≫ t²`. **(Twist), final form** `[C]`: *the link determinants of §268 vanish
+on no more lifts than the random count `p^{1−u}` plus the lifts on which they vanish identically over `Z[ζ]`.* The exact half is now one
+question: for which configurations does the explicit determinant (for `u = 2`: `α₁β₂x₀ − β₁α₂x₁`, a `Z[ζ]`-combination of records of `Ē`)
+vanish identically, a balance of a histogram in the sense of §263 applied to a quadratic expression; the field half is its non-vanishing
+modulo `𝔭` beyond chance.
+
+**The metric route is dead at the answer point** `[P]`. The Gram-matrix (Johnson) argument uses only `|A_i ∩ A_j| ≤ k − 1` and gives
+`L ≤ 1 + s(n−s)/(s² − n(k−1))` when `s² > n(k−1)`, i.e. `δ < 1 − √ρ = 0.293` at rate `½`; the answer point is `δ* = 0.492`, where `s² ≈ 0.26 n²`
+is far below `n(k−1) ≈ 0.5 n²` and the pairwise constraint is vacuous. Triple constraints (transitivity of the sets `{c_i = c_j}`) and the
+fold decomposition `G = G⁺ + G⁻` of the Gram matrix into folded and twist parts are exact but add nothing in that regime: no semidefinite
+bound built from distances can see the torsion. The SDP suggestion of the previous discussion is withdrawn. **Lee–Yang** `[C]`: the
+coset enumerator `W_f(β)` of a word with a non-periodic list has zeros approaching the positive axis near `β* = argmin β^{−t}W_f(β)`, while a
+word whose density of states is log-concave has none; this is a diagnostic to run, not a theorem. The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
