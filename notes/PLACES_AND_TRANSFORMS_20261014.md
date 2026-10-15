@@ -1648,3 +1648,40 @@ it is carried by a pair-free witness. The first kind is counted by interleaved l
 structured half of MCA is the list challenge, with polynomial factors. The second kind is the bulk of all sets at the answer point, twist
 about `n/2` against rung `n/128`, and its count is the random term; that is (Twist), untouched, and it is what the count law and the pair-free
 regime of §§27–30 are about. The prize is not proved.
+
+## 44. Calculus on the polygon: what ln, e, d/dx, ∮ and lim become, and where they are indeterminate
+
+**ln.** The logarithm is the ghost map: `log Λ_E^{rev} = −Σ_r p_r(E)Z^r/r`, products of chords become the DFT of the indicator, sets become
+linear (§40). Two-adically the logarithm *kills torsion*: `log ζ = 0` for every polygon vertex, so under `ln` the whole polygon collapses to the
+point `1` and the identity `π − π²/2 + π³/3 − … = 0` for `π = ζ − 1` is Euler's formula at 2. The information is not in `ln x` but in the
+digits of `x − 1`, which is why the Witt coordinates and not the ghosts carry the 2-adic structure. At `p` the polygon is prime to `p`, `ln` is
+injective on it (Teichmüller), and the ghosts are the right coordinates: the choice of coordinates is the choice of place.
+
+**e.** The exponential series does not converge at `2` below the threshold `v > 1` (`4 = π²`), so `e` is replaced by the binomial series
+`(1 + π)^x = Σ C(x,m)π^m`, the Mahler basis of §40; "`e → 2`" means "`exp` → binomial, digits → binomial coefficients, carries → Kummer". The
+Dwork exponential `exp(π_D(x − x^p))` with `π_D = −2` converges only because `x − x^p` cancels the first digit; at `x = 1` it is `−1`, the
+additive character of `F_2`.
+
+**d/dx.** `Λ_E'(x)` is the product of chords from `x` to the rest of `E`: Forney's error values, the Szegő quadrature weights `1/Λ_S'(x)` of the
+agreement set (`Σ_{x∈S}P(x)/Λ_S'(x) = [X^{s−1}]P`, exact for `deg P < s`), the dual-code multipliers. The invariant differential `dZ/Z` has
+`∮ Λ_E'/Λ_E · dZ/2πi = |E|`: the argument principle counts the set, and two-adically the argument principle *is* the Newton polygon, the number
+of zeros in a disc being a slope length, which is the lane's "depth = zero count by radius" (§200). On a pair, the odd component is a
+difference quotient over the chord `2x`, `e_P(X) = (e(x) − e(−x))/2x`, a 2-adic derivative to one turn; the twist link `e(−x) = 0` then reads
+`e(x) = 2x·e_P(X)`: the error at an unpaired point is the antipodal chord times a derivative.
+
+**∮.** Sums over the polygon are contour integrals: `Σ_{x∈μ_n}g(x) = n·Σ_{j≡0 (n)}g_j` is Cauchy's theorem aliased modulo `n`, the dual-code
+functionals are residues of `f(z)z^i dz/Λ_S(z)` at the points of `S`, and the key equation is the residue theorem (the sum of residues at `S`
+equals minus the residue at infinity, the window coefficient). At `p` the average over the polygon is a Shnirelman integral, since the
+polygon is prime to `p`: the fold at `p` is analytic, Cauchy applies, and that is why pullback is tame there. At `2` the average over `μ_2` is
+not an integral but a Frobenius: the fold is a digit operation, which is why the digit mechanism lives at `2` only. Evens fold, odds
+integrate, and the prime decides which is which.
+
+**lim, and the indeterminate forms.** Merging two points of a set turns a divided difference into a derivative (Hermite): the quadrature
+weight `1/Λ'` blows up and L'Hôpital replaces it; for torsion sets no two points merge, but antipodal points are *2-adically* nearly confluent,
+one turn apart, which is the half-turn lemma. The evaluator ratio `γ = −Ω₁(1/y)/Ω₂(1/y)` of §43 is `0/0` exactly at the points where both
+words agree, and L'Hôpital gives the ratio of derivatives there, the next-order error. The one genuine discontinuity is the merge of a
+twist point with the mirror of another: the pair-free family does not tend to a pair-free limit, it jumps into the periodic stratum where
+`u` link conditions disappear at once. In intersection-theoretic words the incidence correspondence `{(E, γ) : E pierces}` meets the
+periodic strata improperly: **the periodic families are the excess components, computed by the descent (lists down the tower, §43), and the
+pair-free witnesses are the proper intersection, whose expected count is the random term.** (Twist) is "the proper part obeys Bézout",
+and the reason it is open is that Bézout does not count torsion points. The prize is not proved.
