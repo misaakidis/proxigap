@@ -2582,3 +2582,33 @@ is "the torsion of a pair-free configuration is as random as the cokernel of a r
 that does; it identifies the three places as three localisations of one ideal; it explains why Graeffe is the first digit (the gluing
 congruence of the Milnor square) and why there is no Frobenius lift behind the higher digits (fibre products are not endomorphisms). It does
 not count. Counting is equidistribution of the minors at `𝔭`, and that is the lemma (F) as before. The prize is not proved.
+
+## 83. Two operations on one complex: pairs concatenate, twists quotient
+
+**The split.** Every configuration is its paired part, the points whose antipodes are also in it, and the rest, which is pair-free. The
+locator factors accordingly, and the syndrome matrix of the configuration is the syndrome matrix of the paired part, on a window longer by
+the number of pair-free points, multiplied by the Toeplitz matrix of the pair-free locator. That is one line, and it is the whole tower.
+
+**Pairs concatenate.** The paired part descends: its locator is a polynomial in `X²`, so its syndromes split into the even and the odd
+coefficients of the words, and its complex is the diagonal of the two sub-pencils' complexes on the squared set. Modules have a reflex for a
+diagonal: a short exact sequence of complexes and a long exact sequence of homology. It says three things. The exact kernel of the pairs is
+the intersection of the two sub-kernels, a common `γ`. The cokernel of the pairs is an extension of the two sub-cokernels by a *link module*,
+the quotient of `O²` by the two sub-kernels, which is finite exactly when both sub-pencils pierce exactly with different `γ`'s, with order ideal
+`(γ₁ − γ₀)`: a twist is torsion of the link module. And when no sub-pencil pierces exactly, the link module is free and the torsion of the pairs
+sits inside the torsion of the blocks. In valuations: the precision of the pairs at any place is the minimum of the two block precisions and
+the depth to which the two block `γ`'s agree. Pairing selects torsion; it never adds any. The chord mass of a paired configuration is at most
+that of any of its sub-pencil readings.
+
+**Twists quotient.** The pair-free points act by a surjection whose kernel is the module of linear recurrences with roots at those points.
+The complex of the configuration is the complex of its paired part followed by that surjection, so its kernel is the preimage of the
+recurrence module and its cokernel is the cokernel of the pairs with the recurrence module killed. A configuration is pierced at a place iff
+some word of the pencil has periodic-part syndromes that are a recurrence with roots at the pair-free points. With no pairs at all this is
+Berlekamp–Massey; with no twist at all it is the common-`γ` descent. Killing a module creates torsion, and that is where accidents are made:
+at the twist, by the quotient, never at the pairs.
+
+**The tower, and what it says to the two halves.** Read from the top, a configuration is a word in two letters, pairs and twist, and the
+second elementary divisor is computed by one rule per letter: minimum at a pair step, quotient at a twist step. A configuration that is pairs
+all the way down has its accidents made of link ideals of exact sub-piercings at lower levels, which are torsion cosets; a configuration with
+a twist at the top has its accidents made at the top. The first kind is the exact half and telescopes; the second is the field half and does
+not. Concatenating random blocks gives a random matrix, so pairing leaves the Cohen–Lenstra term `p^{1−g}` unchanged; structure changes the
+count only through exact sub-piercings, where a block costs nothing and the whole costs its link. The prize is not proved.

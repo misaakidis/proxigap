@@ -12794,5 +12794,73 @@ pencil, the complex `C_E`, with one ideal `𝔡_2(E)` whose support is the set o
 2-adic lane computed `v_π`, the field half asks for the odd support, the Euclidean place bounds their sum, and the census at a prime is a
 Galois average of `ω_p`. The two open lemmas are now "the kernel is Laurent" and "the torsion is Cohen–Lenstra". The prize is not proved.
 
+## 283. The relation complex through the tower: pairs make the complex a concatenation (a long exact sequence with a link module, precision a minimum of block precisions and `γ`-agreement depths), pair-free points make it a quotient by the recurrence module of those points, and every configuration is pairs-then-twist, so the second elementary divisor telescopes exactly `[P]` / `[D]`, symbolic only, no harness
+
+**The canonical split** `[P]`. Every `E ⊂ μ_n` is `E = P ⊔ U` with `P = E ∩ (−E)` its paired part and `U = E ∖ P` pair-free, and `Λ_E = Λ_P·Λ_U` with
+`Λ_P(X) = Λ_{P²}(X²)`, `P² ⊂ μ_h` the squared paired part (one point per pair), `deg Λ_U = u = |U|`. In the key equation the window `[t, t + g)` of
+`Λ_E^{rev}*ā = Λ_U^{rev}*(Λ_P^{rev}*ā)` reads `Λ_P^{rev}*ā` on `[t − u, t + g)`, so with `N_P` the `2 × (g + u)` syndrome matrix of `P` (window from `|P| = t − u`,
+rung `g + u`) and `T_U` the `(g + u) × g` banded Toeplitz matrix of `Λ_U^{rev} = Π_{x∈U}(1 − xX)`:
+
+    M_E  =  N_P · T_U .
+
+Two operations, applied in this order, build the complex `C_E` of §282 from complexes at the lower level: the pairs and the twist.
+
+**Pairs: the complex is a concatenation** `[P]`. `Λ_P^{rev}` is supported on even indices, so the entry of index `i` of `Λ_P^{rev}*ā` involves only
+the coefficients `ā_{i−2j}`, the polyphase component of `ā` in the class of `i` mod `2`, i.e. the even or the odd part of the word, the two
+eigen-pencils of the sheet swap (§262.3). After permuting columns, `N_P = [ M⁰ | M¹ ]`, `M^c` the `2 × g_c` syndrome matrix of `P² ⊂ μ_h` for the
+sub-pencil `(f₁^{(c)}, f₂^{(c)})`, `g_0 + g_1 = g + u`. The complex `C_P : O² → O^{g_0} ⊕ O^{g_1}` is the diagonal of the two sub-complexes, and the diagonal
+`O² → O² ⊕ O²` has cokernel `O²`, so there is a short exact sequence of complexes `0 → C_P → C⁰ ⊕ C¹ → [O² in degree 1] → 0` and a long exact sequence
+
+    0 → H_1(C_P) → H_1(C⁰) ⊕ H_1(C¹) →(δ) O² → H_0(C_P) → H_0(C⁰) ⊕ H_0(C¹) → 0 ,   δ(κ₀, κ₁) = κ₁ − κ₀ .
+
+So `H_1(C_P) = H_1(C⁰) ∩ H_1(C¹)`, exact piercing of the pairs is exact piercing of both sub-pencils with a common kernel vector, which is
+§262.3 over `Q(ζ_n)`; and `H_0(C_P)` is an extension of the sum of the two block cokernels by the **link module** `L = O²/δ(H_1(C⁰) ⊕ H_1(C¹))`.
+When both sub-pencils pierce `P²` exactly, `H_1(C^c) = O·κ_c`, `κ_c = (1, γ_c)` after normalising, and `L = O²/(Oκ₀ + Oκ₁)` is finite with order ideal
+`(det[κ₀ κ₁]) = (γ₁ − γ₀)`: the link ideal. Its support is the set of places where the two exact sub-`γ`'s coincide, which is the link
+determinant `α₁β₂x₀ = β₁α₂x₁` of §268 in module form: **a twist is torsion of the link module.** When neither sub-pencil pierces exactly
+(`H_1(C^c) = 0`, the generic case) `δ = 0`, `L = O²` is free, and the torsion of `H_0(C_P)` injects into the sum of the block torsions: the accidents
+of a paired configuration at any place are accidents of both of its sub-pencils, restricted by `γ`-agreement.
+
+**Precision is a minimum** `[P]`. Localise at any place with uniformiser `π`; a `2 × m` block `M^c` of full rank has Smith form `(π^{a_c}, π^{b_c})`,
+content `a_c`, precision `m_c = b_c − a_c`, and `M^c/π^{a_c}` mod `π^{m_c}` has rank one, hence a unique proportionality class `γ_c ∈ P¹(O/π^{m_c})`
+("the `γ` of the block to precision `m_c`"). For the concatenation with global content `a = min_c a_c`, the whole matrix divided by `π^a` has rank
+`≤ 1` mod `π^m` iff every block does and the classes agree, so
+
+    prec(N_P)  =  max { m :  m ≤ b_c − a for all c,  and the congruences γ ≡ γ_c mod π^{m − (a_c − a)} (for the c with m > a_c − a) are jointly solvable } ;
+
+at equal contents, `prec = min( m₀, m₁, v_π(γ₀ − γ₁) )`, the chordal `π`-adic distance of the two sub-`γ`'s capped at `min m_c`. At `π` this is the
+exact telescope of the decoder precision of o026sh through one fold; at an odd place its `m = 1` case is "pierced at `𝔭` iff both sub-pencils
+pierce at `𝔭` with the same `γ` mod `𝔭`". The identity holds for any number of blocks, hence for the `ℓ`-fold descent of §262.3 with `ℓ`
+polyphase sub-pencils. Consequence for the budget: `I_2(N_P) ⊇ I_2(M^c)` for each `c`, so `N(I_2(N_P)) ≤ min_c N(I_2(M^c))`: **the chord mass of a
+paired configuration is at most that of any of its sub-pencil readings**; pairing never adds torsion, it selects it.
+
+**Twist: the complex is a quotient** `[P]`. Right-multiplication by `T_U` is the map `ρ_U : O^{g+u} → O^g` on row vectors; its matrix has a
+unitriangular `g × g` block (constant term `1` of `Λ_U^{rev}`), so `ρ_U` is surjective with kernel `K_U` of rank `u`, the sequences annihilated by
+convolution with `Λ_U^{rev}`: the linear recurrences on the window whose characteristic roots lie in `U`, `s_i = Σ_{x∈U} c_x x^{−i}`. Since
+`φ_E = ρ_U ∘ φ_P`,
+
+    H_1(C_E) = φ_P^{−1}(K_U) ⊇ H_1(C_P) ,          H_0(C_E) = O^{g+u} / (im φ_P + K_U) = H_0(C_P) / (image of K_U) .
+
+So `E` is pierced at `𝔭` iff some word of the pencil has, on the window of length `g + u`, periodic-part syndromes that satisfy a recurrence with
+roots in `U` mod `𝔭`: §269's "every bad `γ` is an evaluator ratio on the closure" in module form, and the pair-free case `P = ∅` is the raw key
+equation (`N_∅` = the coefficient window of the words, `E` pierced iff the window is a `U`-recurrence: Berlekamp–Massey). The twist creates
+torsion: an element of `H_0(C_P)` that is not torsion can become torsion after `K_U` is killed, and these are the accidental twists; the torsion
+already present in `H_0(C_P)` maps forward. The twist cost of §268, `p^{1−u}` for `u` pair-free points, is the codimension count: killing a
+rank-`u` submodule imposes `u` conditions on the `2`-dimensional row space, of which one is spent on `γ`.
+
+**The tower** `[P]`. Iterating on `P²` (its own paired part and twist), every configuration is a word in two letters, pairs and twist, read from
+the top: `C_E = (quotient by K_U) ∘ (diagonal of the polyphase sub-complexes) ∘ (the same at the next level)`, which is the digit form of
+places §76 with one module operation per digit. The second elementary divisor telescopes exactly through the concatenations (the minimum
+formula) and is created only at the twists (the quotient). Two consequences, both at every place: (i) a configuration whose every level is
+pairs has `𝔡_2` equal to a minimum of `γ`-agreement depths over the tower, all of which are link ideals of exact sub-piercings, so its accidents
+are twists of lower levels, §269's first kind; (ii) a configuration with a twist at the top has `𝔡_2` created at the top by `K_U`, §269's second
+kind, the pair-free witnesses, where (F) lives and nothing telescopes, as §280 said.
+
+**Cohen–Lenstra is stable under concatenation** `[D]`. If the blocks are Haar-random, the concatenation is a Haar-random `2 × g` matrix, and
+`Π_c p^{1−g_c}·p^{−(ℓ−1)} = p^{1−g}`: pairing does not change the random term. Structure enters the count only where a block has `H_1(C^c) ≠ 0`,
+exact sub-piercing, whose probability is `1` instead of `p^{1−g_c}`; then the whole costs only the link, `p^{−(ℓ−1)}`. The census of (E) is
+exactly the census of such blocks down the tower, torsion cosets at every level (§273 C), and the count of §274's cell is this sequence
+written as a sum. The module operations organise the two halves; they do not prove either. The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
