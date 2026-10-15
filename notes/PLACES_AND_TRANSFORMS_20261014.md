@@ -2261,3 +2261,28 @@ tame for the odd folds; at `p` the whole tower is split and the direction is inv
 to each other: reduction `Z[ζ] → F_p` (from 2 to `p`, exact on groups, lossy on digits, §64) and the Jacobi sums of 2-power order (from `p` to 2,
 `p`'s primes written in the polygon's ring with Stickelberger digit sums, §46), the Gauss-sum transform exchanging the polygon's tower
 `Q ⊂ Q(i) ⊂ Q(ζ_8) ⊂ …` with the 2-power subfield tower of `Q(ζ_p)`. The prize is not proved.
+
+## 67. The way back along the tower is known (fold calculus); the way back across the places is not. A correction to §§64, 66
+
+**Correction** `[X]`. §§64 and 66 said the fold "eats the top bit" and that "the dive cannot come back". Along the tower that is wrong as
+stated, and §255 is the reason: write the locator as even plus odd part, `E(X) = P(X²) + X·R(X²)`; then `E(−X) = P − XR`, the fold is
+`N = E(X)E(−X) = P² − X²R²` (Graeffe), and the two sheets' locators are the roots of `Z² − 2PZ + N`, the odd part being the square root of the
+discriminant, `R = ±√((P² − N)/X²)`, **the sign of the square root is the sheet**. So the unfold is the quadratic formula: fold plus even part
+plus one sign per point recovers the configuration; the bit the fold removes is not lost, it is the sign, and fold calculus carries it. The
+carries are the binomial transform between the character basis (Walsh, multiplicative, Galois) and the monomial basis (Möbius, additive,
+§60) with `2` as the conversion factor, `(−1)^s = 1 − 2s`. Landen's reading: `P` is the arithmetic mean of the two sheets, `√N` the geometric
+mean, `XR` the gap, and the fold is one step of the arithmetic–geometric mean; the tower is an AGM iteration, which is why depth doubles per
+fold off ties. What §§64 and 66 should have said: the way back *across the places* is what does not exist.
+
+**What the back mechanism is at each place** `[P]`. The identities (Graeffe, the quadratic, the binomial transform, the energy identity of
+§258) hold in `Z[ζ]` and hence at every place. At `2` the conversion factor `2` is `π^h`, one turn, so the carries create digits and the
+unfold is a filtered, perturbative object (§65). At `∞` the unfold is the half-angle formula with a sign, `2cos(θ/2) = ±√(2 + 2cosθ)`, the
+nested radicals of §33, and the AGM converges quadratically. At `p` the same identities hold with `2` a unit: the unfold is the same quadratic
+formula with the discriminant's square root a unit choice, no digits, no filtration; the only relation it transports between levels at `p` is
+exact, e.g. "the fold is an orphan iff the alternating energy of the unfolded configuration vanishes" (§258), the renormalisation step.
+
+**The literature's one cross-place AGM, and why it does not apply.** Mestre's 2-adic AGM computes point counts of elliptic curves over
+`F_{2^n}` by iterating Landen on a 2-adic lift and reading the Frobenius trace: the AGM's place equals the field's characteristic, the
+canonical lift is nontrivial, and the count is a Frobenius trace. For the prize the field has odd characteristic `p`, the AGM of the fold
+lives at `2`, the polygon's lift is the trivial Teichmüller lift, and the count is not a Frobenius trace since Frobenius is trivial on
+`μ_n ⊂ F_p`. A `p`-adic AGM would need the polygon's tower to ramify at `p`, which it does not. The prize is not proved.
