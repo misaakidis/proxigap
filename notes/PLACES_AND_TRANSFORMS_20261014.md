@@ -2638,3 +2638,36 @@ symmetric, so its mirror points never agree.
 no new `γ`; the `ℓ`-block link is `p^{−(ℓ−1)}`. A configuration is cheap exactly when its closure is jointly good, and the census of jointly
 good closures down the tower is the exact half. The field half is the regime with no closure at all, where only the big matrix exists. The
 prize is not proved.
+
+## 85. Three pages read against the problem
+
+**Modules.** Submodules of a module form a lattice under sum and intersection; the whole descent-and-twist calculus of §§83–84 is three
+submodules of the syndrome space, the row space, the recurrence module and the polyphase splitting, and piercing is "two of them meet".
+The recurrence module of the pair-free points is the graph of the sheet map on the recurrence module of their squares: choose a square root
+of each point, multiply the coefficient by it. Over the ring of the polygon, torsion-free modules are sums of ideals and are free only when the
+ideals are principal; the exact kernel of a pierced configuration is an ideal class, principal for every conductor up to `32`, not in general
+from `64` on, where the class number is `17`. The `γ` is a point of the projective line regardless; its integral coordinates carry the class.
+And the mod-2 group algebra is uniserial: its submodules are a single chain indexed by the order of vanishing at `1`. Depth is turns plus
+position because each digit is a copy of that chain, stacked by the carries.
+
+**The universal coefficient theorem.** Its homology form, over the ring of the polygon with coefficients at one place, says accident equals
+`𝔭`-torsion of the syndrome cokernel (§82). Its cohomology form says the same torsion module, read through Ext, is the cokernel on the
+parameter side, and the `𝔭`-torsion there is the bad `γ` itself, a point of the projective line over the residue field. The page's slogan,
+torsion in one degree reappears in the next, is: the accident on the syndrome side is the bad `γ` on the parameter side. For `Z/2`
+coefficients the page points to the Bockstein spectral sequence, whose `r`-th page detects the summands of order `2^r`; the Bockstein is the
+carry from the first digit to the second, a record's content is the page at which its class dies, and the conjectured structure of the DFT's
+torsion says the mod-2 kernel halves at every page.
+
+**The DFT.** The key equation is the convolution theorem, and the `1/n` in the inverse is the torsion. The transform has order four and its
+square is the inversion `x ↦ 1/x`, which is the real form, the Chebyshev words and the duality of the layers. The uncertainty principle,
+support times support at least `n`, is an equality exactly for the picket fences, the cosets of subgroups, which on a 2-power domain are the
+periodic configurations, the exactly pierced sets of every structured attack; on a prime-order domain there are none. So the exact half of
+the prize is the census of the uncertainty principle's equality cases, and the smooth domain is the domain with the most of them. The
+number-theoretic transform needs a root of unity and an invertible `n`: the field has both, the polygon's ring has the root and not the
+inverse, and the difference is the carries. The page's recipe for multiplying large integers, transform, multiply, propagate carries, is the
+digit picture of the chain.
+
+**And the link minors.** Written with Forney's formula, a link minor at two mirror points vanishes iff the evaluator ratio of the closure takes
+the same value at both. The link matrix of §84 and the level sets of §79 are one statement, and the exact census at a twist step is a count of
+torsion points on the curves "same value of the ratio at two points", which is bounded uniformly in the degree. The curve changes with the
+closure; the count over closures is still the cell. The prize is not proved.
