@@ -12629,5 +12629,42 @@ of §272 says no pair-free set of size `≤ 8` has a vanishing record at any lay
 sections of the rigid fold modulo the tie (§257). The single-record form of (E) is therefore proved at the four extreme layers for all sizes
 and conductors, and open at the middle layers, where the lane's content bound is the only tool. The prize is not proved.
 
+## 280. Telescoping: what the fold telescopes (everything with twist at most rung, conditions conserved, top level dominant, bottom level finite), what it cannot (twist above rung), and the one-rung step that applies to everything: a pierced set is a g-fold coincidence of one ratio map, and the bad γ's at rung g are the γ's with a level set of size at least g `[P]` / `[D]`, symbolic only, no harness
+
+**The fold telescopes, and §269 is the telescope** `[P]`. One step is `bad(n) ≤ bad₂(h) + (ratio term on the jointly-good periodic sets) + pf(n)`
+(§274), the first term being a double pencil at level `h` with common `γ`. Iterating, after `j` steps the descended object is a `2^j`-component
+multi-pencil at level `n/2^j` with common `γ`, and **the number of conditions is conserved** (`Σ_c g_c = g` at every step, §262.3), so the
+random term at level `j` is `C(n/2^j, t/2^j)·p^{1−g}`, decreasing geometrically: the sum over levels is the top term times `1 + 2^{−n/2} + …`.
+The telescope bottoms out where the rung per component reaches `1` or `2`, at level `N ≈ n/g` (`256` or `128` at the answer point), where the
+exact census is the finite ternary computation of §116 and the components are the attack's words. Everything with twist at most rung at
+every level is handled this way: the structured half is a telescoped sum of interleaved lists (§269).
+
+**What does not telescope** `[P]`. A configuration whose twist exceeds its rung at the top level has a closure of negative rung: the fold
+carries no information about it, and it never enters the telescope. Both open lemmas live there, the exact ones (E, pair-free) and the
+accidental ones (F), and both are top-level phenomena: the deeper levels contribute geometrically less of each.
+
+**The one-rung step, valid for every configuration** `[P]`. Let `S` be an agreement set of the point `f₁ + γf₂`, `|S| = k + g`, and pick any
+`S₀ ⊂ S` with `|S₀| = k`. Interpolation on `S₀` is linear, so the codeword is `C = C_{S₀}(f₁) + γC_{S₀}(f₂)`, and with the **residuals**
+`e^i_{S₀} := f_i − C_{S₀}(f_i)` (vanishing on `S₀`) the agreement at the `g` remaining points `y ∈ S ∖ S₀` reads `e¹_{S₀}(y) + γe²_{S₀}(y) = 0`. Hence
+
+    S pierces with γ   ⟺   the g points of S ∖ S₀ lie in the level set r_{S₀}^{−1}(γ) of the ratio map  r_{S₀}(y) = −e¹_{S₀}(y)/e²_{S₀}(y)
+
+on `μ_n ∖ S₀` (joint zeros of both residuals count as members of every level set). No fold, no twist, no prime: every pierced set, periodic or
+pair-free, exact or accidental, is a `g`-fold coincidence of one rational function on torsion points, the `γ`-map of §§265, 269 relative to
+an arbitrary `k`-subset instead of a periodic closure. Consequently
+
+    bad(g) = #{ γ ∈ F_p : max_{S₀} |r_{S₀}^{−1}(γ)| ≥ g },
+
+the bad `γ`'s at rung `g` are the values with a level set of size at least `g` for some `k`-subset, and `bad(g+1) ⊂ bad(g)`: **the rung telescopes
+by monotonicity**, one more rung is one more point in the same level set, and the answer point is the rung at which the level-set profile
+of the pencil, `γ ↦ max_{S₀}|r_{S₀}^{−1}(γ)| − k`, drops below `2^{−128}|F|` in count. For the attack pencils the profile is quantised at the
+structured sizes (`2^{195}` values with level sets of size exactly `8192` beyond `k`, `2^{124}` with `8193`), which is the sharp drop between
+the two rungs.
+
+**(E) and (F) as level-set statements** `[D]`. (F): for a dense pencil and generic `p`, the level sets of `r_{S₀}` have size `O(n/p)` beyond the
+joint zeros, for every `S₀`, so no `γ` reaches rung `g`; (E): the large level sets of `r_{S₀}` over `Q̄` are unions of cosets. Telescoping in the
+rung is therefore the right telescope for the open part: it replaces the fold, which fails above the rung, by a step that always exists,
+"one more coincidence", and its per-rung factor is the one quantity the prize asks about. The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*

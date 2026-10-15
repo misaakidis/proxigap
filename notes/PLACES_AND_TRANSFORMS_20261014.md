@@ -2499,3 +2499,14 @@ one level down until it is too big to be pair-free there. So a pair-free set of 
 any 2-power conductor, and by inversion duality never a vanishing `(e−2)`-nd one; layers `1` and `e − 1` are the balance theorem. The middle
 layers have two-term relations and remain open; check A covers sizes up to 8. (E) for one record is proved at the four extreme layers. The
 prize is not proved.
+
+## 79. Two telescopes: the fold, for twist at most rung, and the rung, for everything
+
+The fold telescopes exactly what §269 telescoped: conditions are conserved down the tower, the random terms fall geometrically, the
+bottom is the finite ternary census, and everything with twist at most rung descends. Configurations with twist above rung never enter it,
+and both open lemmas are about them. For those there is a second telescope (framework §280): relative to any `k` points of an agreement
+set, interpolation is linear, so the remaining `g` agreement points must all lie in one level set of the ratio of residuals
+`r_{S₀}(y) = −e¹(y)/e²(y)`; a pierced set is a `g`-fold coincidence of one rational function on torsion points, the bad `γ`'s at rung `g` are the
+values with a level set of size at least `g` for some `k`-subset, and the rung telescopes by monotonicity, one more rung being one more point
+in the same level set. (F) says the level sets are tiny for dense pencils at generic primes; (E) says the large ones over `Q̄` are unions of
+cosets. The prize is not proved.
