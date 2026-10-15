@@ -1482,3 +1482,34 @@ power, which is the descent; and the dual-code weight of a point is the product 
 **What geometry still owes.** (Twist) asks for the balance theorem of a *quadratic* histogram, the signed convolution of two chord-product
 histograms, and asks for it only modulo `𝔭`. The linear case is Theorem 1, the quadratic case over `Z[ζ]` is open, and modulo `𝔭` the
 balance has to be replaced by a count, which is the field half. The prize is not proved.
+
+## 35. Transforms for lists: MacWilliams in agreement form, its Laplace form, the slice, and Padé with torsion poles
+
+**Fourier for lists** `[P]`. For a word `f`, agreement size `s = k + g`, and the dual code `C^⊥ = {xR(x) : deg R < m}`: since `[f|_A ∈ C|_A] =
+p^{−g}Σ_{u∈C^⊥∩𝔢_A}ψ(⟨f,u⟩)` and distinct codewords share no `s`-set,
+
+    Σ_{c∈C} C(n − d(f,c), s) = p^{−g} Σ_{u∈C^⊥} ψ(⟨f,u⟩) · C(n − wt u, s − wt u).
+
+The left side is the list weighted by binomials; the right side is the Fourier transform of `f` on the dual code, with the agreement
+Krawtchouk kernel. The `u = 0` term is the random count `p^{−g}C(n,s)`; only dual shells of weight `k+1 ≤ w ≤ s` contribute, and these are the
+almost-split polynomials `Λ_Z R` with `|Z| = n − w`, `deg R < w − k ≤ g`. Using only `|ψ| ≤ 1` (the shell sizes) is Delsarte's LP and reaches
+Johnson; the prize is the alignment of the phases `ψ(⟨f, Λ_Z R⟩)` on the low shells, i.e. the polygon sums of §263 Theorem 5.
+
+**Laplace for lists** `[P]`. With `κ_β(0) = 1 + (p−1)β`, `κ_β(≠0) = 1 − β`,
+
+    Σ_{c∈C} β^{d(f,c)} = p^{−m} Σ_{deg R < m} Π_{x∈μ_n} ψ(f(x) x R(x)) κ_β(R(x)),
+
+the coset weight enumerator as a one-body spin model over the dual RS code with local fields `f(x)`; `|Λ(f,δ)| ≤ β^{−t}·(this)` for every
+`β ∈ (0,1]` (Chernoff). The exponential kernel factorises over positions, which the hard window does not; the fold acts on `R` by decimation.
+Its zeros in `β` are the Lee–Yang zeros of §31.
+
+**The slice for pencils** `[P]`. `Σ_γ N_s(f₁ + γf₂) = p^{1−g} Σ_{u ∈ C^⊥ ∩ f₂^⊥} ψ(⟨f₁,u⟩) C(n − wt u, s − wt u)`: the pencil's agreement count
+is the restriction of the transform to the hyperplane orthogonal to the second word (Fourier slice theorem over `F_p`). The transform of the
+decodable set `W_t = ∪_E V_E` is supported on the union of the dual secant spaces `V_E^⊥ = C^⊥ ∩ 𝔢_S`, so MCA is a restriction problem for a
+union of `g`-planes.
+
+**Padé with torsion poles** `[P]`. The Cauchy transform `S_f(Z) = Σ_{x∈μ_n} f(x)/(Z − x)` has Laurent coefficients the Fourier coefficients of
+`f`; `f = c + e` with `e` on `E` gives `S_f − S_c = Ω_E/Λ_E`, `deg Ω_E < t`: the list is the set of Padé approximants of the window series whose
+denominators are torsion, the torsion convergents of the continued fraction that Berlekamp–Massey computes.
+
+Each transform is exact and each moves the whole difficulty into the same phase sums over polygon subsets. The prize is not proved.
