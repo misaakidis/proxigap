@@ -2173,3 +2173,43 @@ Why not a proof: extended TQFTs assign traces, traces are signed counts, the Wit
 Chevalley–Warning (§60), and the prize is an unsigned cardinality, a 0-categorical quantity that no higher invariant protects. The one
 higher idea with content is quantization as pushforward (Hopkins–Singer): the orphan count is the pushforward of the record's additive
 character along the cube, Fourier inversion (§35), and evaluating it at a torsion point of the torus is the open step. The prize is not proved.
+
+## 64. Torsion, the dynamics: one tree, three metrics, and why the dive goes down but not up
+
+**The dynamics.** Squaring doubles the angle. On the `2^K`-gon it maps the polygon onto the `2^{K−1}`-gon two-to-one, `x` and `−x` to the same
+point, and iterating it sends every vertex to `1` in `K` steps: 2-power torsion is the backward orbit of the fixed point `1` under squaring,
+a binary tree of depth `K` whose leaves are the polygon, whose parent map is the fold, whose siblings are antipodes. Odd-order torsion is
+the periodic orbits of the same map, cycles of length the order of `2` modulo the odd order. The fold commutes with Galois
+(`(x^u)² = (x²)^u`), so "exact" and "descended" are compatible structures, and the fold halves the order: it eats the top bit of the angle,
+the sheet.
+
+**One tree, three metrics.** The tree is the same at every place; what changes is the distance between leaves. At `2` the distance is the
+tree distance (antipodes are closest, primitive roots farthest): balls are subtrees, periodic sets are unions of balls, the metric *is* the
+tree. At `∞` the distance is the chord, `2|sin|`, the tree is the angle-doubling dynamics on the circle. At `p` the distance is flat: every two
+leaves are at distance one, the tree is present only combinatorially (the fold is still defined, both square roots are still in `F_p`), and
+no metric distinguishes a union of balls from an arbitrary subset. That is the whole difficulty in one sentence: **all the exact structure
+lives on the tree, and at `p` the tree has no metric signature.**
+
+**How torsion links rungs and folds.** A set of `t` leaves folds to a function on the parent polygon with values `0, 1, 2`, how many of the two
+children are in the set. Values `0, 2` are the periodic part, value `1` the twist points. The window's `g` conditions descend exactly through
+the values `0, 2` (the locator of a pair is a polynomial in `Z²`, §262.3), splitting into `⌈g/2⌉ + ⌊g/2⌋` on the two sub-pencils with a common
+`γ`; each value `1` costs one rung and generates one mirror condition, the error vanishing on the absent child (§§268–269). So the fold
+preserves the relative rung `g/n` on the periodic part and spends rung on twists: rungs are the currency, twists the price, and the
+periodic sets are the configurations that descend for free. Down the tower a set becomes a histogram on ever smaller polygons until, at the
+root, only `t` is left; the self-similar part of a pierced family is what survives each parent map, the noisy part what the mirror
+conditions kill.
+
+**Diving between the domains.** The torsion points are the only elements of `F_p^×` with a canonical lift to characteristic zero
+(Teichmüller), so the polygon is the bridge: reduction `Z[ζ] → F_p`, `ζ ↦ ω`, is a ring map that preserves every algebraic relation, every
+locator, every record, every window functional. Diving down is exact for the group structure, hence for periodicity: a union of cosets
+stays a union of cosets. What the dive loses is the digits: a record with `v` vanishing `2`-adic digits is, modulo `𝔭`, one element of `F_p`,
+generic unless it is exactly zero. What the dive cannot do is come back: a pencil over `F_p` has no canonical lift, and the elements of `𝔭`,
+the accidents, are nonzero exact records that reduce to zero. So the certificate (digits, 2-adic) dives down to nothing but "nonzero over
+`Z[ζ]`", which bounds the accident primes in total (§245) and says nothing at one `p`; and the structured families (group-theoretic) dive
+down intact, which is the attack half at every prime. The two "domains" meet exactly on the torsion and nowhere else.
+
+**Why torsion is problematic, geometrically.** Too much symmetry on the circle: the `2^K`-gon has a subgroup for every divisor, unions of
+cosets are invisible to the window (the vanishing DFT minors of §52), and those are the structured lists; a prime-length polygon would
+have none, and no FFT. Too much closeness at `2`: all vertices are infinitesimally close to `1`, everything is digits, depth is a weak
+invariant. Too little at `p`: all vertices equidistant, no notion of near, only the two cycles of `F_p^×` and their sum–product interaction.
+The count is wanted at `p`, where the torsion is flat. The prize is not proved.
