@@ -1985,3 +1985,33 @@ Kirchhoff's `n` spanning trees times `n`; the analytic torsion of the polygon is
 suggests: the certificate is a torsion in the Reidemeister sense, an alternating product of determinants of a complex (the resultants
 `Res(φ^k, Q)` of §§241, 245 are such), and its invariance properties, the lane's turn conservation, are the invariance of torsion under
 simple homotopy. The prize is not proved.
+
+## 55. Resonance measured: Goldilocks is lattice-generic at every 2-power level, and the toy radix excess is a factor 1.5
+
+**The measure.** Resonance (§38) is a vector of the polygon lattice `L_ω` (dimension `N`, determinant `p`) shorter than a generic lattice of that
+shape would have, the Gaussian heuristic `λ₁ ≈ √(N/2πe)·p^{1/N}`. At Goldilocks `p = 2^{64} − 2^{32} + 1`:
+
+| level `N` | generic `λ₁` | the radix relation of `p` in the polygon's generator | its norm |
+|---|---|---|---|
+| 16 (`μ_16 = ⟨2^{12}⟩`) | 15.5 | `p = 16·(2^{12})^5 − 256·(2^{12})^2 + 1` | 256.5 |
+| 64 (`μ_64 = ⟨8⟩`) | 3.9 | `p = 2·8^{21} − 4·8^{10} + 1` | 4.6 |
+| 256 | 4.6 | no power of 2 beyond `μ_64` | — |
+| 1024 | 7.1 | — | — |
+
+At no 2-power level is the radix relation shorter than generic: the vertices `8^i` are small integers, but the relation that makes `p` out of
+them has coefficients `2, −4, 1`, not `±1`, and a lattice of determinant `2^{64}` in dimension `64` has vectors of norm about `4` anyway. The
+one resonant object at Goldilocks is the 6-gon `⟨2^{32}⟩` of the odd part, `Φ_6(2^{32}) = p`, a relation of norm `√3` in dimension `6` against a
+generic `λ₁ ≈ 0.6·p^{1/6} ≈ 950`: that is resonance, and it lives in the odd cycles, outside the prize's polygon. **§53's alarm is reduced
+accordingly**: the deployed 2-power domains at Goldilocks are lattice-generic by this measure; the exact census remains the right check, but
+the expectation is now a modest excess, not a failure.
+
+**Calibration at the toy prime.** At `p = 241 = Φ_{24}(2)` the accidental Boolean relations of §260 (those vanishing mod `241` but not at `ζ_{24}`)
+number `48` at support `3` and `576` at support `4`, against generic expectations `C(24,3)·4/241 ≈ 34` and `C(24,4)·8/241 ≈ 353`: excess factors
+`1.4` and `1.6`, the orbit of the defining relation `2^8 − 2^4 + 1 = 0` under rotations and signs sitting on top of a random background. This is
+what resonance looks like at a named prime: one short vector and its symmetry orbit, a constant-factor excess at small support, and
+nothing at large support (§260: random from support `5`), which is also what check B shows on the full base at `257` and `641`.
+
+**A retraction of a suggestion.** §54 proposed a rung-graded chain complex to which the universal coefficient theorem would apply. It
+would not: the UCT compares coefficients on one complex, while exact and accidental piercing are two different complexes (the lifted
+pencil's and the reduced pencil's). The exact tool is the snake-lemma statement of §54 for the record map, and no more. The prize is not
+proved.
