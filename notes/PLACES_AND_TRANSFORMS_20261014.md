@@ -2510,3 +2510,12 @@ set, interpolation is linear, so the remaining `g` agreement points must all lie
 values with a level set of size at least `g` for some `k`-subset, and the rung telescopes by monotonicity, one more rung being one more point
 in the same level set. (F) says the level sets are tiny for dense pencils at generic primes; (E) says the large ones over `Q̄` are unions of
 cosets. The prize is not proved.
+
+## 80. Shift and fold together: the chain
+
+AIR is the shift, FRI is the fold, and for a 2-power polygon the subgroups form a chain, so the stabiliser of a set under rotations is the same
+thing as the number of folds it survives without twist (framework §281): the two symmetries are one invariant, at every level, from the
+horizon or from the singularity. For a pencil whose words share a frequency class modulo `M`, Burnside counts the bad `γ`'s as orbits of
+pierced sets, and a witness with trivial stabiliser, every pair-free one, is discounted by `1/M`; for words in different classes the bad
+`γ`'s form torsion cosets of `F_p^×`. Symmetry forces structure, exactly. The converse, that many bad `γ`'s force symmetry, is the inverse
+theorem the plan still lacks. The prize is not proved.
