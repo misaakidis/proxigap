@@ -1685,3 +1685,30 @@ twist point with the mirror of another: the pair-free family does not tend to a 
 periodic strata improperly: **the periodic families are the excess components, computed by the descent (lists down the tower, §43), and the
 pair-free witnesses are the proper intersection, whose expected count is the random term.** (Twist) is "the proper part obeys Bézout",
 and the reason it is open is that Bézout does not count torsion points. The prize is not proved.
+
+## 45. Torsion in the digits world
+
+**Angles are finite binary strings.** A vertex `ζ^a` of the `2^K`-gon is the angle `a/2^K`, a `K`-bit string; torsion means the string is finite
+(a dyadic rational), and the whole tower `μ_{2^∞}` is the Prüfer group `Q₂/Z₂`, the finite binary fractions. The group law is binary addition
+of angles, and Kummer says the carries are the turns: `v₂(C(a+b, a))` is the number of carries when adding `a` and `b`. The fold `a ↦ 2a`
+deletes the top bit, the sheet sign *is* the top bit, a coset of `μ_{2^j}` is "low `K − j` bits fixed, top `j` bits free", a subtree of the trie,
+and a twist point is a leaf whose sibling (top bit flipped) is missing. A compatible choice of square roots at every level, a sheet choice all
+the way up the tower, is a 2-adic integer: the inverse limit of the fold tower is the Tate module `Z₂(1)`, an infinite digit string, and the
+sheet cube at one level is one more digit.
+
+**In the uniformizer, a vertex is a row of Pascal mod 2.** With `π = ζ − 1`, `ζ^a = (1 + π)^a = Σ_m C(a,m)π^m`; by Lucas the odd coefficients
+are the `m` whose bits lie inside the bits of `a`, so to the first turn the digits of `ζ^a` are the row `a` of the Sierpiński gasket, `2^{s₂(a)}`
+ones, and the even coefficients are carried to higher turns. `−1 = (1+π)^h = 1 + π^h + …`: the antipode is "one plus one turn", Euler's formula
+at 2, and the chord `2 = 1 − (−1)` is the turn itself. The 2-adic distance between vertices is read off the trailing zeros of the angle
+difference, which is the ultrametric trie of §33.
+
+**At `p`, torsion is a single Witt digit.** The Teichmüller lift of `x ∈ μ_{p−1}` is the Witt vector `(x, 0, 0, …)`: odd-order torsion, unramified,
+is one digit and nothing else. The Witt carry of adding two Teichmüller digits is the polynomial `(x^p + y^p − (x+y)^p)/p`; at `p = 2` it is
+`xy`, the AND gate, so `W(F₂) = Z₂` with binary addition. Two-power torsion at 2 is the ramified kind, a Pascal row in the uniformizer, and
+odd torsion at 2 (the odd cycles) is the unramified kind, one Witt digit in `W(F_{2^f})`: evens are rows, odds are digits, and the prime says
+which is which.
+
+**Records in digits.** `e_j(T) = Σ_m A_j(m)(1+π)^m = Σ_r π^r Σ_m A_j(m)C(m,r)`: the digits of a record are the binomial moments of its subset-sum
+histogram with carries, the depth is the first odd moment after the carries, a vanishing record is a histogram balanced in the sense of §34,
+and a union of disjoint sets has records given by the convolution of the two records, the product of locators, which is Witt addition in the
+big Witt ring with no carries in the `e`-coordinates and all the carries in the passage to the ghosts. The prize is not proved.
