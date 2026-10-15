@@ -1,4 +1,44 @@
 # Current state and next action (handoff)
+## 2026-10-15 CHECKPOINT 9 (2-adic certificate lane, symbolic session): framework §§262–281, places note §§33–81, harness o026sx only (user asked for symbolic work; §272 is the one tested section); next free letter o026sy
+
+**Read first (next session):** this entry; the plan entry below ("THE PROOF PLAN"); places note §§76 (the proof in digit form), 74 (carries and
+positions), 64 (torsion dynamics), 81 (stabilisers); framework §§262 (reformulation), 269 (dichotomy), 274 (the cell), 279 (layer-2 theorem),
+280 (two telescopes), 278 (correction). Everything in §§262–281 except §272 is `[P]` on the page or `[C]`/`[D]`, **untested by harness**; a
+harness pass over the exact identities (descent §262.3, single-twist §267, general twist §268, Burnside §281, layer-2 nonvanishing §279)
+at conductors 16–64 is the first thing to run when runs are allowed.
+
+**Proved this session (on the page).** Dual-code/key-equation form: agreement = window `[t,t+g)` of `Λ_E^{rev}·ā`; bad `γ` ⟺ parallel windows;
+exact `ℓ`-fold descent (periodic locator ∈ `F[Z^ℓ]`, common-`γ` sub-pencils, rungs `⌈(g−c)/ℓ⌉`); single-twist theorem (§267: a witness with one
+unpaired point = periodic agreement one rung down + the link `x₀P_q = Q_q`), general twist theorem (§268: `u` links "odd window = √ even
+window"), the error-value reading (§269: twists are zeros of the closure's error on one sheet, bad `γ`'s from CA events are evaluator ratios
+`−Ω₁(1/y)/Ω₂(1/y)`), the dichotomy (every bad `γ` is an evaluator ratio on a jointly-good periodic set of the descended pencil at some level,
+or rides a pair-free witness with twist > rung); one-class pencils never twist (§273 A); uniform Laurent census `≤ c(t,g)n^{D(f)}` (§273 C);
+coset criterion via the record variety's linear defect (§273 D); Weil-kernel × cyclotomic-unit form of every Boolean layer, low layers random
+given Bourgain-type equidistribution (§270); balance theorem of the prime-power polygon and corollaries (§263); layer-2 nonvanishing for
+pair-free sets at every conductor (§279); the locator's octave equation and harmonicity = periodicity, with Graeffe as the operator (§§277,
+278); Burnside for symmetric pencils and torsion-coset bad sets (§281); the one-rung telescope: pierced set = `g`-fold coincidence of the
+residual-ratio map relative to any `k`-subset, `bad(g) = #{γ : max_{S₀}|level set| ≥ g}` (§280). Exact: Poisson on the polygon lattice with
+reciprocal `Z^N + Z v_ω/p` (§266); Möbius expansion of a record with `(−2)^{|J|}` coefficients, digits = Boolean degree (§60); balance theorem.
+**Tested** (§272, o026sx): no pair-free set of size ≤ 8 has a vanishing record at any layer at conductor 32; check B (scratch): full-base sheet
+cube random at 16 primes `1 mod 64` below 3500, resonant or not.
+
+**Retracted this session.** "MCA = twice a list one fold down" as a `γ` count (§265: the factor `q+1`, the `γ`-map); the SDP/metric route (dead at
+the answer point, §268); the rung-complex UCT (§55); the Tor reading of single-prime orphans (§57); Buium's `δ₂` on the ramified ring and the
+differential form of the count law (§278: no Frobenius lift on `Z₂[ζ_{2^K}]`); the Goldilocks alarm of §53 reduced to a constant-factor
+expectation (§55); the pencil-parity labels of §§264–265 (§269: "even word" there means odd frequencies).
+
+**The final form (§76).** One vector per configuration, the imbalance `Δ` of its window strings. (E) balanced ⟹ periodic up to bounded twists
+(Freiman step on subset-sum histograms, §273); (F) unbalanced imbalances equidistribute at the base `ω` (new carries of base `ω` are long,
+§74). (E)+(F) ⟹ the answer point. Both are top-level, twist > rung, statements; the fold telescopes everything else (§280).
+
+**Next actions.** (1) Harness o026sy: the identities above at conductors 16–64 (exact, minutes). (2) Census of relation lattices with record
+defect `≥ g` at conductors 32–64 (does any non-periodic lattice reach it?). (3) The (EQ) citation (Bourgain, sparse odd polynomials on
+`μ_{2^K}`). (4) The perturbation test of the inverse theorem: how fast the pair-free count of a sparse pencil collapses under a dense
+perturbation at small `p`. (5) The `γ`-map on the `C(128,62)` family: sets or distinct `γ`'s. (6) Goldilocks: exact structured census at levels 16, 64.
+
+**Do not repeat.** Metric/SDP bounds; rung-complex UCT; Frobenius lifts on the ramified ring; single-configuration inductions between 2 and
+`p` (finite modules split, §57); sub-family censuses; mixing the regimes twist ≤ rung (descends) and twist > rung (does not).
+
 ## 2026-10-15 THE PROOF PLAN (after framework §§262–273, places §§33–60): six steps, two done, one reduced, one open
 
 **Target.** Attack half: exact over `Z[ζ]` (§116), done. Safety half at the answer point: for every pencil and every prime of the range,
