@@ -14757,5 +14757,51 @@ For multisets with doubles the doubles enter through `F_{D²}(X²)`, shifting `t
 same. Then by §312 the exact pair-free witnesses of any integer pencil are at most twice the multisets passing the first turn, and the
 exact half reduces to the first-turn count, which is one turn's worth, one level down. The prize is not proved.
 
+## 315. The dyadic blocks of the force are the folds: a flip set balanced modulo `2^a` (every residue class of its exponents of even multiplicity) has force `≡ 0 mod ε^{2^a}` automatically, the digit `2^a` of its force is `[number of odd classes modulo 2^{a+1} is `2 mod 4`]·C(t − 2, j − 1)`, and the digits of the block `[2^a, 2^{a+1})` see the set `T_a` of odd classes read modulo `2^a`; so the `π`-adic expansion of one top-level force, read in dyadic blocks, is the sequence of forces of the successive folds of the flip set, "digits are octaves" made exact at leading order, and the rank statement for pair-free configurations is an induction over the blocks whose closure needs only the self-similarity of the block calculus `[P]` / `[D]`, symbolic only, no harness
+
+**Balanced flip sets are silent to their depth** `[P]`. Let `S ⊆ S_1` be a flip set whose exponents are balanced modulo `2^a` (each residue
+class modulo `2^a` occurs an even number of times), and pair its elements within classes, `S = ⊔_p {x_p, x'_p}`, `x'_p − x_p = 2^a m_p`. In
+`R = F_2[ε]/ε^h`, `u_{x'} = u_x(1 + ε^{2^a})^{m_p}`, so
+
+    u_{x_p} + u_{x'_p} = u_{x_p}·( m_pε^{2^a} + C(m_p, 2)ε^{2^{a+1}} + … ) ≡ [m_p odd]·u_{x_p}·ε^{2^a}   (mod ε^{2^{a+1}}) .
+
+The odd part of `F_S = Π_p(1 + (u_{x_p} + u_{x'_p})X + u_{x_p}u_{x'_p}X²)` consists of the terms with an odd number of pair-sums, each `≡ 0 mod ε^{2^a}`;
+hence **`Φ_j(S) = [X^j]F_{S^c}F_S^{odd} ≡ 0 mod ε^{2^a}` for every layer `j`**: a flip set balanced modulo `2^a` passes the first `2^a` digits of the
+second turn at every layer, by structure. (`a = 0`: every set is balanced modulo `1` and the force is a genuine element; `a = 1`: an even set
+with evenly many odd exponents has force `≡ 0 mod ε²`, matching digit one of §314.)
+
+**The leading digit of the next block** `[P]`. Modulo `ε^{2^{a+1}}` only the pairs split modulo `2^{a+1}` (`m_p` odd) contribute, each once:
+
+    F_S^{odd} ≡ ε^{2^a} · Σ_{p split} u_{x_p} X · Π_{q ≠ p} (1 + u_{x_q}u_{x'_q}X²)   (mod ε^{2^{a+1}}) ,
+
+and reducing the remaining units modulo `ε` (all `≡ 1`) gives the digit `2^a` of the force:
+
+    digit_{2^a} Φ_j(S) = (#split pairs mod 2) · [X^{j−1}](1 + X)^{t−s}(1 + X²)^{s/2 − 1} = (#split pairs mod 2) · C(t − 2, j − 1)   (mod 2) .
+
+The number of split pairs modulo `2` is intrinsic: with `m_c` the multiplicity of the class `c` modulo `2^{a+1}`, the split pairs number
+`½·#{c mod 2^{a+1} : m_c odd} =: ½|T_a|` modulo `2`, the odd classes coming in pairs `{c, c + 2^a}` because `S` is
+balanced modulo `2^a`. So **on a window layer with `(j − 1) ⊆ (t − 2)` bitwise, a flip set balanced modulo `2^a` with `|T_a| ≡ 2 mod 4` has a force of
+valuation exactly `2^a`**; `a = 0` recovers `σ(S)·C(t − 2, j − 1)`.
+
+**The block sees the fold** `[P]` (leading order) / `[D]` (full block). Within the block `[2^a, 2^{a+1})` the force divided by `ε^{2^a}` is
+`[X^{j−1}]F_{S^c}·Σ_{p split}u_{x_p}·Π_{q≠p}(1 + u_{x_q}u_{x'_q}X²)` read modulo `ε^{2^a}`, in which `u_{x_p}` depends on `x_p` modulo `2^a`, the products
+`u_{x_q}u_{x'_q} ≡ (1 + ε²)^{x_q}` are the doubles of the fold, and `F_{S^c}` is the complement's generating function. So the block is the
+digit calculus of §314 applied to the set `T_a` of split representatives (the odd classes, read modulo `2^a`), with the unsplit pairs acting as
+doubles and the complement as before: **the `a`-th dyadic block of the `π`-adic expansion of the force is the force of the `a`-th fold of
+the flip set**, the octave structure of §§46, 227 at the level of forces, exact in its leading digit and self-similar in form. In
+particular, by the digit-one computation of §314 applied inside the block, the next digits detect the parity of odd elements of `T_a`
+modulo `2^a`, and so on: the block is silent iff `T_a` is balanced modulo `2^a`, which for a set of distinct classes means `T_a = ∅`, which means
+`S` is balanced modulo `2^{a+1}`.
+
+**The rank statement, as an induction over blocks** `[D]`. Suppose the window `J` contains, for each `a < log₂h`, a layer with the binomial
+`C(t − 2, j − 1)` (and the block's subsequent binomials) odd. Then: `S` force-free on `J` ⟹ balanced modulo `2` (digit zero, §314) ⟹ the
+block `[1, 2)` is silent ⟹ `T_0 = ∅` ⟹ balanced modulo `4` ⟹ … ⟹ balanced modulo `h` ⟹ `S = ∅`, or `S = S_1` on even layers. The leading
+digit of every block is proved above; the closure of the induction needs the block calculus to be self-similar at all its digits, not only
+the leading one, i.e. that the digits `2^a + k` of the force of `S` are the digits `k` of the force of `T_a` up to odd binomial factors, which
+the leading-order computation exhibits and which is the one statement left to write out. With it, the forces on every pair-free
+configuration have full rank up to the antipodal flip, at most two sheet patterns per multiset pass two turns, and the exact pair-free
+witnesses of any integer pencil are at most twice the first-turn count. The window hypothesis holds at the answer point (§314). The prize
+is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*

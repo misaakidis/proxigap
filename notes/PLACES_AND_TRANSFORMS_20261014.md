@@ -3292,3 +3292,23 @@ layers of `t − 1`, `t − 2`, and so on, which the answer point's window does,
 empty, or the antipodal flip at even layers. That is the rank statement for pair-free configurations, with digits zero and one written and
 the closed form of the higher digits the one step not yet done. With it, the exact pair-free witnesses of any integer pencil are at most
 twice the multisets passing the first turn, and the exact half is the first-turn count. The prize is not proved.
+
+## 115. Digits are octaves, for the forces
+
+**Silent sets.** A flip set balanced modulo `2^a`, each residue class of its exponents even in number, has a force divisible by `ε^{2^a}` at
+every layer, with no condition: pair the elements within classes, and every pair-sum is divisible by `ε^{2^a}` because `u_{x'}/u_x` is a `2^a`-th
+power of a one-unit. Balance to a depth is silence to that depth.
+
+**The next digit.** Modulo the next power only the pairs that split at the next bit speak, each once, and the first digit they produce is
+the parity of their number times a binomial of `t − 2`. So on a layer where that binomial is odd, a set balanced to depth `2^a` whose split
+pairs are odd in number has a force of valuation exactly `2^a`.
+
+**The block is the fold.** Beyond its first digit, the block of digits from `2^a` to `2^{a+1}` is the digit calculus of the set of split
+representatives read modulo `2^a`, the unsplit pairs acting as doubles: the `a`-th dyadic block of one top-level force is the force of the
+`a`-th fold of the flip set. That is the octave structure of the chain, exact in its leading digit. A block is silent iff the split set is
+balanced one level down, iff there are no split pairs, iff the set is balanced at the next bit.
+
+**The induction.** Force-free on a window containing the right Lucas layers means balanced modulo `2`, then modulo `4`, then modulo every
+power up to `h`, hence empty, or the antipodal flip. Each block's leading digit is proved; the self-similarity of the whole block is the one
+statement left to write. With it the forces are independent on every pair-free configuration and the exact pair-free witnesses are at most
+twice the first-turn count. The prize is not proved.
