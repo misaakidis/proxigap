@@ -14803,5 +14803,68 @@ configuration have full rank up to the antipodal flip, at most two sheet pattern
 witnesses of any integer pencil are at most twice the first-turn count. The window hypothesis holds at the answer point (§314). The prize
 is not proved.
 
+## 316. The rank theorem for pair-free configurations: the force in `R` is the record of `F_{S^c}·F_S'` (the formal derivative in characteristic two), its dyadic blocks are self-similar with the one binomial `C(t − 2, j − 1)` at every leading digit, and two nested inductions show that a flip set force-free on a window containing three Lucas layers (`(j₁−1) ⊆ (t−1)`, `(j₂−1) ⊆ (t−2)`, an odd `j₃ ⊆ t`) is empty; hence the force map of a pair-free configuration is injective, at most one sheet pattern per all-singles multiset passes two turns, and the exact pair-free witnesses of any integer pencil are at most the number of `t`-subsets of `μ_h` whose folded histograms are even at the window layers; the answer point's window satisfies the hypothesis `[P]`, symbolic only, no harness
+
+**The force as a derivative** `[P]`. In `R = F_2[ε]/ε^h`, for a flip set `S` inside the singles of a multiset `M`,
+`Φ_j(S) = Σ_{x∈S}u_x e_{j−1}(M ∖ x) = [X^{j−1}] F_{M∖S}(X)·Σ_{x∈S}u_xΠ_{y∈S∖x}(1 + u_yX) = [X^{j−1}] F_{S^c}(X)·F_S'(X)`, the formal derivative, and in
+characteristic two `F_S' = Σ_{b odd}e_b(S)X^{b−1} = F_S^{odd}/X`, which is the gap form of §313. Everything below is for a pair-free
+configuration, `M = S_1` all singles, `|M| = t`, exponents distinct modulo `h`.
+
+**Silence and the leading digit of a block** `[P]` (§315). If `S` is balanced modulo `2^a`, pair it within classes, `S = ⊔_p{x_p, x'_p}`,
+`x'_p = x_p + 2^a m_p`; then `s_p := u_{x_p} + u_{x'_p} = u_{x_p}((1 + ε^{2^a})^{m_p} − 1) ≡ [m_p odd]·u_{x_p}ε^{2^a} mod ε^{2^{a+1}}`, and
+`F_S' = Σ_p s_p Π_{q≠p}(1 + s_qX + q_qX²)` with `q_q = u_{x_q}u_{x'_q}`. Terms with two or more `s`-factors are `O(ε^{2^{a+1}})`, so
+
+    F_S' ≡ ε^{2^a} · Σ_{p split} u_{x_p} · Π_{q≠p} (1 + q_qX²)   (mod ε^{2^{a+1}}) ,   and   q_q ≡ u_{x_q}²   (mod ε^{2^a}) .
+
+Hence `Φ_j(S) ≡ 0 mod ε^{2^a}`, and `Ψ_j := Φ_j(S)/ε^{2^a}` read modulo `ε^{2^a}` is
+
+    Ψ_j ≡ [X^{j−1}] F_{S^c}(X) · Σ_{p∈T} u_{x_p} · Π_{q≠p} (1 + u_{x_q}X)²   (mod ε^{2^a}) ,
+
+with `T` the set of split representatives, one per pair with `m_p` odd, i.e. one per pair `{c, c + 2^a}` of classes of odd multiplicity
+modulo `2^{a+1}`. Reducing every unit to `1`: `digit₀Ψ_j = |T|·C(t − 2, j − 1)`, since `deg F_{S^c} = t − s` and each squared product has
+degree `s − 2`.
+
+**Self-similarity of the block** `[P]`. The expression `Ψ_j` has the same shape as a force: a sum over a set `T` of units `u_{x_p}` times
+generating functions, times a fixed factor `F_{S^c}`. If `T` is balanced modulo `2^b` (`b < a`), pair it within classes, `x_{p'} = x_p + 2^b m`;
+the squared products of the two members agree modulo `ε^{2^{b+1}}` (their ratio is `(1 + u_{x_p}²X²)/(1 + u_{x_{p'}}²X²)` and
+`u_{x_{p'}}²/u_{x_p}² = (1 + ε^{2^{b+1}})^m`), so the paired terms combine into `(u_{x_p} + u_{x_{p'}})·(common) + O(ε^{2^{b+1}})` with
+`u_{x_p} + u_{x_{p'}} ≡ [m odd]u_{x_p}ε^{2^b}`: **`Ψ_j ≡ 0 mod ε^{2^b}`, and its digit `2^b` is `(#pairs of `T` split at bit `b`, mod 2)·C(t − 2, j − 1)`**,
+the same binomial, the squared products still having degree `s − 2`. The sub-block `[2^b, 2^{b+1})` of `Ψ_j` is again of the same shape, for the
+set of split representatives of `T` modulo `2^b`. So every block and sub-block, at every depth, has leading digit (a split count modulo `2`)
+times `C(t − 2, j − 1)`.
+
+**The two inductions** `[P]`. Let `J` contain layers `j₁, j₂, j₃` with `C(t − 1, j₁ − 1)`, `C(t − 2, j₂ − 1)`, `C(t, j₃)` odd and `j₃` odd. Let `S ≠ ∅` be
+force-free on `J`.
+1. `|S|` is even: digit zero of `Φ_{j₁}(S)` is `[|S| odd]·C(t − 1, j₁ − 1)` (§314).
+2. `S ≠ S_1`: the force of the full set at an odd layer is `e_j(M)` (`Φ_j(S) + Φ_j(S^c) = [j odd]e_j(M)`), whose digit zero at `j₃` is `C(t, j₃) = 1`.
+3. Let `a ≥ 1` be maximal with `S` balanced modulo `2^a` (`a ≥ 1` by step 1 and §314's digit one at `j₂`, which forces the parity classes even).
+   Then `T = T_a ≠ ∅`. *Inner induction*: let `b ≤ a` be maximal with `T` balanced modulo `2^b` as a set of classes modulo `2^a`. If `b = a`,
+   `T` is balanced modulo `2^a` with distinct classes, so `T = ∅`, contradiction. If `b < a`, the sub-block `[2^b, 2^{b+1})` of `Ψ_{j₂}` has leading digit
+   `(#split pairs of T at bit b mod 2)·1`; if that count is odd, `v(Φ_{j₂}(S)) = 2^a + 2^b < h`, contradiction; if even, `T`'s split
+   representatives at bit `b` form a nonempty set `T'` of classes modulo `2^b` to which the same step applies inside the sub-block, whose
+   `2^b` digits suffice to resolve `T'` modulo `2^b`; descending, a nonempty set of distinct classes cannot be balanced, so some digit of the
+   block is nonzero, contradiction.
+Hence `S = ∅`: **the force map `(Z/2)^{S_1} → ⊕_{j∈J}R` of a pair-free configuration is injective** under the three-layer hypothesis, and its
+rank is `t`.
+
+**Consequences** `[P]`. By §312, over an all-singles multiset `M` the sheet patterns passing the second turn form an affine subspace of
+dimension `0`: at most one. So for any pencil defined over `Z[ζ_n]`,
+
+    #{ exact pair-free witnesses of size t }  ≤  #{ t-subsets M ⊆ μ_h : the folded window histograms of M are even } ,
+
+with no sheet freedom left: the exact pair-free census is bounded by a first-turn count on sets of the half polygon. At the answer point
+`t = 516095` is odd, `t − 1` has lowest set bit `1`, `t − 2` is odd, so sub-patterns of `t − 1`, `t − 2` and odd sub-patterns of `t` occur with gaps
+at most `4` among consecutive layers, and the window of `8193` consecutive layers contains `j₁, j₂, j₃`: the hypothesis holds for every
+monomial-type pencil there (the window layers being consecutive for each word). For multisets with doubles the same argument runs with
+`F_{S^c}` carrying the doubles as `(1 + u_y²X²)` factors and the binomials replaced by those of the effective degrees; the base symmetries of
+§313 are the configurations where `S^c`'s structure lets a block vanish, which is the paired case the theorem excludes by hypothesis.
+
+**What this closes and what it leaves** `[D]`. The rank statement of §312 for pair-free configurations is proved. The exact half of the
+prize is now: paired census (Burnside, exact) `+` mixed census (`P ⊔ U`, the twist analysis of §311: single twists free, higher ones priced)
+`+` pair-free census `≤` first-turn count. The first-turn count, statement 2 of §312, is the remaining lemma of the exact half: *how many
+`t`-subsets of the half polygon have all their window histograms even?* It is a statement about sets, not sheets, one level down, with
+`hg` parity equations; the one-turn principle says `2^{−h}` of them, which at the answer point is below one for `g ≥ 2`. The field half is
+unchanged. The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*

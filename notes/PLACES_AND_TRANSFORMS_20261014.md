@@ -3312,3 +3312,23 @@ balanced one level down, iff there are no split pairs, iff the set is balanced a
 power up to `h`, hence empty, or the antipodal flip. Each block's leading digit is proved; the self-similarity of the whole block is the one
 statement left to write. With it the forces are independent on every pair-free configuration and the exact pair-free witnesses are at most
 twice the first-turn count. The prize is not proved.
+
+## 116. The forces are independent on pair-free configurations
+
+**The force is a derivative.** In characteristic two the force of a flip set is the record of the complement's generating function times
+the formal derivative of the set's own, and the derivative keeps exactly the odd records. A set balanced to a depth has a derivative
+divisible to that depth, because each within-class pair-sum is a unit times a `2^a`-th power of a one-unit minus one.
+
+**Every block has the same leading digit.** When only the pairs split at the next bit speak, each contributes its vertex times a squared
+generating function of degree `s − 2`, so the leading digit of the block is the parity of the number of split pairs times `C(t − 2, j − 1)`;
+inside the block the split representatives form a set of the same kind, and the same binomial leads every sub-block at every depth.
+
+**Two inductions.** On a window with a layer where `C(t − 1, j − 1)` is odd, one where `C(t − 2, j − 1)` is odd, and an odd layer where
+`C(t, j)` is odd, a force-free flip set is even, is not the whole set, is balanced to some maximal depth, and at that depth its split
+representatives form a nonempty set of distinct classes that the next block resolves bit by bit until a nonempty set would have to be
+balanced, which it cannot. So the set is empty: the forces of a pair-free configuration are independent.
+
+**What follows.** At most one sheet pattern over each all-singles multiset passes two turns, so the exact pair-free witnesses of any
+integer pencil are bounded by the number of `t`-subsets of the half polygon whose window histograms are all even: a first-turn count on
+sets, one level down, with no sheets in it. The answer point's window contains the three layers. The exact half now rests on that one
+count. The prize is not proved.
