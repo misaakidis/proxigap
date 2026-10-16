@@ -3364,3 +3364,14 @@ digit where the pencil is not degenerate. The attack is the pencil that descends
 the period and one turn of digits is the security parameter. Accidents are absent in expectation everywhere, proved absent for almost every
 prime at the bottom, and certifiable per prime below the critical level. What is not proved is a finite count of degenerate digits, the
 field half above the critical level for a given prime, and anything at all for pencils with no characteristic zero. The prize is not proved.
+
+## 119. The period is the degeneracy
+
+A one-class pencil of period `ℓ` has its two words offset by a multiple of `ℓ`, and every binomial of `t − k'` for `k'` below the period has a
+Lucas pattern that such a shift cannot see, because the numbers `t − k'` have every bit set above the period's bit. So the two rows of
+the window matrix agree in every digit below `ℓ`, the minors vanish there for every configuration, and the pencil imposes no condition on
+pair-free sets in its first `ℓ` digits: the digit form of the descent, with the free single point as its first digit. Above the period the
+patterns change and each digit costs a parity. The pair-free first-turn count of the attack pencil is therefore `2^{−(h − ℓ)}` of the sets,
+nothing at the answer point, and the exact census is the descending one with the mechanism now visible. For a general integer pencil the
+degenerate digits are the agreement depth of its two words' Lucas convolutions, and only a pencil whose words agree to within four digits
+of a full turn can threaten the budget, which is a pencil that is nearly one word. The prize is not proved.

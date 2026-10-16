@@ -14981,5 +14981,42 @@ rung-complex UCT (§54), `U_2` as the lane's spectral theory (§301), subfamily 
 unwritten); the field half for a specific prime above the critical level and for general `F_p`-pencils (no characteristic zero, the
 quantifier over pencils); the margin's exact value (the extremal census is only bounded below). The prize is not proved.
 
+## 319. The degenerate digits of a one-class pencil are exactly the digits below its period: for `(x^a, x^b)` with `a − b = ℓm`, `m` even, every binomial `C(t − k', j)` with `k' < ℓ` has a Lucas pattern that the shift by `ℓm` preserves on the window, so the first `ℓ` digits of the window matrix's rows coincide and the minors vanish there identically, while from digit `ℓ` on the patterns of `t − k'` change at bit `log₂ℓ` and the shift breaks them; hence the pair-free first-turn count of the attack pencil is `2^{−(h − ℓ)}·C(h, t)`, negligible, and the exact half for one-class monomial pencils is closed modulo the doubles extension of the rank theorem `[P]` / `[D]`, symbolic only, no harness
+
+**Lucas and the shift** `[P]`. At the answer point `t = 516095` has bits `{0, …, 12} ∪ {14, …, 18}`, and for `0 ≤ k' < ℓ = 2^{13}` the number `t − k'` has
+bits `14..18` set, bit `13` clear, and low bits `8191 − k'`. By Lucas, `C(t − k', j)` is odd iff bit `13` of `j` is clear and the low `13` bits of `j` are a
+sub-pattern of `8191 − k'`, provided `j < 2^{19}`. A shift `j ↦ j + ℓm` with `m` even adds a multiple of `2^{14}`: it leaves bits `0..13` of `j`
+unchanged and alters only bits `≥ 14`, where `t − k'` has every bit set, so **the Lucas test for `C(t − k', ·)` is invariant under the shift for
+every `k' < ℓ`** (both windows lying in `[0, t]`). For `k' ≥ ℓ` the number `t − k'` loses bits at `13` and `14`, the test depends on those bits, and the
+shift changes them.
+
+**Digits below the period are degenerate** `[P]`. Digit `k` of a record `e_j(E)` is `Σ_{|I|=j}C(ΣI, k) mod 2`, and after separating the Lucas
+statistics of the configuration (as in §§314, 317) the pencil-dependent coefficients at digit `k` are binomials `C(t − k', j − k'')` with
+`k', k'' ≤ k`, evaluated on the window for the two words, i.e. at `j = s + i` and `j = s + d + i`. For `k < ℓ` all these coincide by the invariance
+above, so the two rows of the window matrix agree in every digit below `ℓ`, every `2 × 2` minor vanishes modulo `ε^{ℓ}` for every configuration,
+and **the first `ℓ` digits of the first turn are degenerate for the attack pencil**: they impose no condition on any configuration. This is
+the digit form of the descent: a one-class pencil of period `ℓ` cannot distinguish configurations below the period, and the single free
+point of §311 (degeneracy at digit one) is the first instance.
+
+**Digits above the period are not** `[D]`. From digit `ℓ` on, the coefficients involve `t − k'` with `k' ≥ ℓ`, whose Lucas patterns the shift
+breaks, so the minors' digit-`k` conditions are nonzero combinations of Lucas statistics of order `k` of the configuration; each such digit
+costs one parity on pair-free sets, as in §317, when the statistics are independent of the lower ones, which is the generic situation
+(the statistics of order `k` see the exponents modulo `2^{⌊log₂k⌋+1}`, finer at each new bit). Hence
+
+    pair-free first-turn count of a one-class pencil of period ℓ  ≈  2^{−(h − ℓ)} · C(h, t) ,
+
+which at the answer point (`h = 2^{19}`, `ℓ = 2^{13}`) is `2^{−516096}·C(h, t)`: below one. **A one-class pencil is degenerate at exactly the period's
+worth of digits, and non-degenerate for the remaining `h − ℓ`**; the budget's condition "fewer than `h − 4` degenerate digits" (§317) holds with
+room `h − ℓ − 4 > 0` for every period `ℓ < h − 4`, i.e. for every pencil whose period is below the half polygon.
+
+**What this closes** `[D]`. For one-class monomial pencils at the answer point: descending witnesses by Burnside, single twists free with no
+new `γ`, higher twists priced by Schur identities of the fold (§311), pair-free witnesses `≤ 2^{−(h−ℓ)}C(h, t)` by the rank theorem (§316) and
+this section. The exact census is the descending census, `C(128, 63)`-type, as the chain's census found by enumeration, now with the
+mechanism for why nothing else contributes. Still to write: the rank theorem on multisets with doubles (the mixed configurations with
+`u ≥ 3` twist points, priced but not yet by the graded system), and the independence of the Lucas statistics across digits (the "≈"). For
+general integer pencils the same argument gives: the degenerate digits are the digits at which the two words' Lucas convolutions with
+`t − k'` agree on the window, a computable agreement depth, and the budget needs it below `h − 4`, which fails only when the two words agree
+to within four digits of the full turn, i.e. are nearly one word. The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
