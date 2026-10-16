@@ -2922,3 +2922,25 @@ sentence: one frequency class modulo the period kills every polyphase sub-pencil
 than the period gives the survivor rung one, so every periodic set is a witness. And the smallest form of the inverse theorem, with no `γ`
 and no cube in it: a quadric in record space that contains a positive fraction of the divisors of `X^N − 1` must be invariant under the
 torus. That is the next prediction to try. The prize is not proved.
+
+## 97. What one must understand to read the proof
+
+**Five objects.** A configuration and its locator; the syndrome pair and its `2 × 2` minors; the records as base-`ζ` numbers with the
+subset-sum histogram as digits; the sheet cube of pair-free patterns; the parameter line with the circle acting on it.
+
+**Four operations.** The fold, which is the quotient by the antipode and splits a pencil into two with the same `γ`; the twist, which is a
+link, a recurrence module, a Blaschke factor; the carry, which is one antipode at the archimedean place, Pascal's triangle at `2`, and the
+prime ideal at `p`; and the orbit, which is what symmetry does to a bad set.
+
+**Three counts.** Burnside for symmetric pencils, exact. Cohen–Lenstra for the four matrices, heuristic, with the budget averaged over primes
+making it a theorem at the bottom levels for almost all primes. The replica identity, exact, which says the moments of the sheet cube are
+symmetric functions of the fold and the accidental count is a `(p − 1)`-th moment.
+
+**Two statements.** (E): no pencil without correlated agreement beats the symmetric census; its smallest form is that a quadric containing
+a positive fraction of the divisors of `X^N − 1` is torus-invariant. (F): at the levels where configurations are as many as field
+elements, pair-free witnesses are no more frequent than chance; proved in the limit, proved for almost every prime at the bottom, open for
+a given prime and for general pencils.
+
+**One obstruction.** The set of configurations is thin: `2^h` sheet patterns in a moment space of `p^{h/2}` points. Every analytic method
+fails on that thinness, every algebraic method sees only the torus, and the two have no theorem in common. Framework §297 has the table.
+The prize is not proved.

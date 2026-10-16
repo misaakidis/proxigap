@@ -13758,5 +13758,86 @@ the claim to prove is that a quadric containing a positive fraction of `V_N` is 
 `j + j'` constant modulo `N`), which forces the two classes to be proportional words. This is a statement about quadrics and the divisor set
 alone, with no `γ` and no cube, and it is the next prediction to test. The prize is not proved.
 
+## 297. A reader's map of the proof: the eighteen equations, the nine mechanisms and the seven graphs one must understand, with what each proves and where it is, and the two statements that are not proved `[D]` (a map of §§262–296, no new mathematics), symbolic only, no harness
+
+**The proof's shape in one paragraph.** For a pencil `f₁ + γf₂` of words on `μ_n` (`n = 2^K`, rate `½`, rung `g`, radius `t = n/2 − g`), the bad
+`γ`'s are the parameters at which some configuration `E` (an error set of size `t`) is *pierced*. Every configuration splits into pairs and a
+twist; pairs descend one level by the fold and twists are links; so the count telescopes down the tower and at every level the new
+witnesses are the pair-free ones. For a pencil with a shift symmetry the census is exact, an orbit count, and at the answer point it is
+`C(128, 62) ≈ 2^{124.2}` against the budget `2^{128}`: the attack half. The safety half needs two statements: no pencil without correlated
+agreement has a larger exact census than the symmetric ones (E), and the pair-free witnesses at the levels where configurations are as
+numerous as field elements are no more frequent than chance (F). Neither is proved. Everything below is what one must understand to read
+that paragraph with full precision.
+
+**The equations.**
+
+| # | equation | what it does | where |
+|---|---|---|---|
+| 1 | `Λ_E^{rev}·ŝ_γ ≡ Q mod X^N`, `deg Q < t`, `N = t + g` | the key equation: `E` is an error set iff the product has a gap of length `g`; the gap is the `2 × g` syndrome pair `M_E` | §262 |
+| 2 | `Λ_E^{rev}Λ_A^{rev} = 1 − X^n`; `ŝ_γ ≡ Q·Λ_A^{rev}` | the dual key equation: agreement and error locators are inverse series; the full polygon is invisible to the window | §294 |
+| 3 | `e_j(E) = Σ_m A_j(m)ζ^m`; `e_j = 0 ⟺ A_j(m) = A_j(m + n/2)` | records are base-`ζ` numbers with the subset-sum histogram as digits; the only carry is antipodal annihilation (Lam–Leung for `2`-powers) | §263, places §74 |
+| 4 | `Λ_E(X) = Λ_{E²}(X²)` for `E = −E`; band `=` `⊔_c` classes mod `ℓ`, rung `⌈(g − c)/ℓ⌉` | the descent: a paired set folds, the band splits into polyphase sub-pencils, piercing needs a common `γ` | §262.3, §283 |
+| 5 | `M_E = N_P·T_U`; `H_0(C_E) = H_0(C_P)/K_U`; `Φ_U = (e¹(y), e²(y))_{y∈−U}` | the twist: pair-free points act by a recurrence module; the link matrix of Forney values has rank one iff the twist closes; costs `p^{1−u}`, `p^{−u}` | §§283–284 |
+| 6 | `T_E = H_0(C_E)_{tors}`, `I_2(M_E)`, `𝔡_2 = I_2 : I_1`; `dim T_E[𝔭] ∈ {0,1,2}` | the configuration torsion: its support is the pierced places, its `𝔭`-rank the piercing dimension, its length the chord mass; UCT over `Z[ζ_n]` at one place | §§282, 291 |
+| 7 | `0 → Ext¹(H_0, O) → H^1 → Hom(H_1, O) → 0` | the bad `γ` at `𝔭` is the Ext-dual of the accident: one finite module read from both ends | §285 |
+| 8 | `(D^e)² − y(D^o)² ≡ 0 on μ_h` | the norm form: pair-free piercing is the norm of the error to the folded polygon vanishing; `2^h` rational solutions, one per sheet | §294 |
+| 9 | `Λ_{E_s}^{rev} = √Λ_Y^{rev}(X²)·exp(Σ_{m odd} p_m(E_s)X^m/m)` | the sheet dependence is the odd moments, linear in the signs, injective; the twist is the odd moments | §296 |
+| 10 | `K_γ = ⟨Q_γ, Q'_γ⟩_{≤t}`, `deg Q_γ + deg Q'_γ = N + 1` | the Padé module: all locators compatible with `γ`, two Berlekamp–Massey generators; bad iff a member is a pair-free divisor of `X^n − 1` | §294 |
+| 11 | `Z = {Λ : rank[U(Λ) | W(Λ)] ≤ 1}`, codim `g − 1`, degree `g` | the scroll of kernels; witnesses are `Z ∩ V_n`, expected `C(n,t)p^{1−g}` | §§292, 294 |
+| 12 | `v_π(ρ² − 1) = v_π(ρ − 1) + min(v_π(ρ − 1), h)`; `τ ↦ τ + min(τ, 1)` | depth is distance of the cross-ratio from `1`; the fold doubles it below a turn and adds a turn above | §291 |
+| 13 | `coker(Z[C_n] → ⊕Z[ζ_d]) ≅ ⊕_{d<n} Z[ζ_d]/(n/d)`; `ker(D mod 2^r) = (N_r, 2N_{r−1}, …, 2^{r−1}N_1, 2^r)` | the carries of the domain, exactly; Lam–Leung modulo `2^r` with an ultrametric price list | §290 |
+| 14 | `e_j(arc) = ζ^{…}[t; j]_ζ`, `v_π = Σ_b 2^{b−1}carry_b(j, t − j)` | arcs are Gaussian binomials, their depth is weighted Kummer carries, they have no odd torsion; unions of arcs are twisted `q`-Vandermonde sums | §§292–293 |
+| 15 | `bad = (1/M)Σ_{E pierced}|Stab_{μ_M}(E)|` | Burnside: the exact census of a symmetric pencil is an orbit count; the bad set is a union of circles on the line | §281, §295 |
+| 16 | `bad(n) ≤ bad₂(h) + Σ_{jointly-good Ẽ} #ratios + pf(n)` | the cell: the telescope's one-level inequality | §274 |
+| 17 | `P(rank ≤ 1) = p^{1−m}(1 + 1/p − p^{−m})`; `Σ_p acc(𝔭₀) ≤ |𝓔|H/(h log P₀)` | Cohen–Lenstra counts of the four matrices; the budget averaged over primes, effective at the bottom levels | §§284, 288 |
+| 18 | `E_s[Π_i Λ_{E_s}^{rev}(X_i)] = Π_y Σ_{r even} y^{r/2}e_r(X)`; `#pierced ≡ Σ_s Π_i(1 − w_i^{p−1}) mod p` | the replica identity folds; the accidental count at a bottom level is a `(p − 1)`-th moment of the folded points | §295 |
+
+**The mechanisms.**
+
+1. *Fold.* `x ↦ x²` is the quotient by the antipode; it preserves the rate, splits a pencil into two polyphase pencils with the same `γ`, and
+   is the only operator on configurations (no Frobenius lift at `2`, §278). FRI and AIR are one invariant because the subgroup lattice is a chain (§281).
+2. *Twist.* A pair-free point is a link: the odd window must equal the square root of the even window on the right sheet (§§268–269); in
+   module terms a quotient by a recurrence module (§283); in series terms a Blaschke factor, additive to first order at `2`, multiplicative at `p` (§294).
+3. *Carries.* Base `ζ` has one carry (antipode); base `π` has Pascal's carries (depth `= h·r + J`, uniserial chain); base `ω` modulo `p` has the
+   prime ideal `𝔭` as its carry lattice, whose short vectors are resonance (§§74, 287, 290).
+4. *Pairs select, twists create.* Torsion of a configuration is a submodule of the sum of its sub-pencils' torsions cut by `γ`-agreement at a
+   pair step, and a quotient that creates new torsion at a twist step (§283).
+5. *Symmetry gives structure.* A shift stabiliser makes bad sets orbits and censuses Burnside averages; the converse is the inverse theorem (§§281, 286).
+6. *Band against period.* At the answer point the rung is one more than the period of the attack family: the band catches one surviving
+   frequency per class, the one-class pencil descends to rung one, and every periodic set is a witness (§291, §296).
+7. *Three resonances.* Configuration against the tower (sticks, picket fences: the exact half), polygon against the additive circle (radix
+   primes: the failure mode of the field half, density `≤ 2^{−93}`), needle against the arrangement (the attack); the prize is that the third
+   never occurs without the first at a prime free of the second (§289).
+8. *Arcs against combs.* Arcs have no odd torsion and few exact witnesses (torsion points on gap tori); combs are the attacks; they are
+   Fourier duals, and an exact witness must be a comb (§293).
+9. *Thinness.* The sheet cube has `2^h` points in a moment space of `p^{h/2}`; no Fourier-analytic count on that cube can reach the random
+   term, whatever is proved about the variety (§296). The hardness is in the configuration set, not in the equations.
+
+**The graphs.**
+
+1. The *fold tree*: a complete binary tree with `n` leaves; the Pythagoras tree with energies at the nodes; a periodic string is a stick, an
+   accident a right angle; the integral tree has one carry per internal node, `2^{n−1}` in all (§289).
+2. The *subgroup chain* `μ_1 ⊂ μ_2 ⊂ … ⊂ μ_n`, and its images: the uniserial chain of the mod-2 group algebra, the chain of stabilisers (§§281, 285).
+3. The *two cycles* of `F_p`: the additive line and the split circle `F_p^×`, exchanged by the Gauss sum; on the circle the squaring map has
+   the `2`-Sylow subgroup as the basin of `1` (a binary tree with the polygon at its top) and the odd part as its cycles (§§287, 291, 295).
+4. The *orbit graph* of the shift on configurations: orbit sizes `n/|Stab|`, Burnside's census, the bad set of a symmetric pencil as a union of
+   circles on the parameter line (§§281, 295).
+5. The *sheet cube* `{±1}^{h−g}`: configurations as sign patterns, flips as Blaschke factors, the affine content-two locus at `2`, the odd-moment
+   image at `p`, the Walsh basis and the resonance integer (§§288, 294, 296).
+6. The *incidence graph* of the needle and the secant planes: the pencil as a line in syndrome space, witnesses as incidences with the
+   `t`-secant planes of the polygon on the rational normal curve, the torus acting on the curve (§289); equivalently the scroll against the
+   divisor set (§294).
+7. The *continued fraction* of `ŝ_γ`: Euclid on `(X^N, ŝ_γ)`, its last two convergents generate the Padé module, moving with `γ` (§294); and the
+   *carry profile* `j ↦ v_π(e_j)` of an arc, the weighted Kummer fractal with units at the Lucas layers (§292).
+
+**What is proved and what is not.** Proved on the page: equations 1–18 as stated, the descent and twist theorems, the one-class
+no-twist theorem (§273 A), layer-`{1, 2, e−2, e−1}` nonvanishing for pair-free sets (§279), all-layer nonvanishing and no odd torsion for arcs
+(§292), the balance theorem, Burnside for symmetric pencils, the domain's carries, the prime-averaged budget at the bottom levels, the
+Weyl–Myerson limit, the replica identity. Tested: §272 (orphans at conductor 32, resonance scan below 3500). Not proved: **(E)** as a count,
+whose smallest form is "a quadric in record space containing a positive fraction of the divisors of `X^N − 1` is torus-invariant" (§296);
+**(F)** at the bottom levels for a *specific* prime (all but a `2^{−93}` fraction of primes are covered for fixed integer pencils, §288), and for
+general `F_p`-pencils at all; and the universal quantifier over pencils, for which no characteristic-zero object exists. The residue is one
+incidence count, (H) of §294. The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
