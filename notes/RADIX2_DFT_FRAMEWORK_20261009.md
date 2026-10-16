@@ -14407,5 +14407,60 @@ resonance makes family resonance likely but not certain, and family resonance ca
 non-resonant certificate at levels `≤ 512` for the deployed field, plus the rung above, is the field half for the attack families; for
 general pencils the question is unchanged. The prize is not proved.
 
+## 308. The torsion of a resonant prime and the critical level: the radix levels of `p` are the `2`-power torsion of the subgroup `⟨2⟩ ⊂ F_p^×`, the resonance strength is `log₂p` over the odd part of `ord_p(2)`, the resonant primes are the primitive prime divisors of `Φ_{2^v m}(2)` with `m` odd and `m ≤ log₂p/2`, the visible resonance is the binary expansion of `p` modulo the antipodal identification (Fermat invisible, Goldilocks visible); three critical levels `log₂p`, `2log₂p/log₂3`, `2log₂p` are where configurations outnumber the field, where ternary relations appear, and where the first sheet-cube accident is expected; with the rung schedule the random term decays as `2^{256 − 1.5N}` and the field half at the answer point is an absence statement at the bottom, so the prize there is the exact census of the class-wise `γ`-maps at levels `128–256` `[P]` / `[D]`, symbolic only, no harness
+
+**The torsion of a resonant prime** `[P]`. In `F_p^× ≅ Z/(p − 1)` the subgroup `⟨2⟩` has order `e = ord_p(2) = 2^{v}·m`, `m` odd. Its `2`-power torsion
+is `μ_{2^v} = ⟨2⟩ ∩ Syl_2(F_p^×)`, inside the full `2`-torsion `μ_{2^{v₂(p−1)}}`. **The radix levels of `p` are exactly the `2`-power torsion of
+`⟨2⟩`**: `μ_N` consists of powers of two iff `N | 2^v`, and then `ω_N = 2^{e/N}`. At the top radix level `N = 2^v` the spacing is `r = m`, and the
+radix arc has length `⌊log₂p/m⌋`: **the resonance strength of a prime is `log₂p` over the odd part of the order of `2`**. Hence `p` is
+resonant (strength `≥ 2`) iff `m ≤ log₂p/2`, iff `p` is a primitive prime divisor of the cyclotomic number `Φ_{2^v m}(2)` with `m` odd and
+`m ≤ log₂p/2` (Zsigmondy: `ord_p(2) = d` iff `p | Φ_d(2)` primitively). Goldilocks is `Φ_6(2^{32}) = Φ_{192}(2)`: `v = 6`, `m = 3`, strength `64/3 = 21`,
+radix torsion `μ_{64}` inside `μ_{2^{32}}`. BabyBear: `e = 15·2^{26}`, `m = 15`, strength `31/15 = 2`; KoalaBear: `m = 127`, strength `< 1`. Mersenne
+primes `2^q − 1`: `e = q` odd, `v = 0`, no `2`-power torsion at all (and `v₂(p − 1) = 1`). Fermat primes `2^{2^k} + 1`: `e = 2^{k+1}`, `m = 1`, strength
+`2^k`, the whole half-polygon is a radix arc. The radix torsion `μ_{2^v}` sits strictly below the available `2`-torsion `μ_{2^{v₂(p−1)}}` whenever
+`v < v₂(p − 1)`; the levels in between have twiddles that are not shifts. Heuristically the odd part `m` of `ord_p(2)` is of size comparable
+to `(p − 1)_{odd}`, so resonant primes up to `X` number about `log X·log log X` `[D]`: a far thinner set than §288's density bound `2^{−93}`.
+
+**Visible resonance: the binary expansion of `p` modulo the antipode** `[P]`. The short vector of `𝔭_N` from `p = Σ_i c_i2^{n_i}` is `Σ_i c_i2^{s_i}ω^{q_i}`
+with `n_i = rq_i + s_i`; modulo the balanced lattice, positions `q` and `q + N/2` are identified with a sign, and what remains in `O` (power
+basis on `Z/(N/2)`) is the *visible* resonance. For a Fermat prime at its top radix level `N = 2^{k+1}`, `r = 1`, the two terms of `p` sit at
+positions `0` and `N/2`: the vector is the antipodal pair itself, balanced, **invisible**: the strongest radix structure there is, and it
+produces no relation beyond the one every `2`-power polygon has. For Goldilocks at level `64`, `(1 at 0, 2 at 21, −4 at 10)` on `Z/32`, visible,
+norm `√21` against the generic `3.9`: marginal (§55). For a Proth prime `k·2^m + 1` at a radix level with `m = rq + s`, `(1 at 0, k·2^s at q)`,
+visible unless `q = N/2`, of norm `≈ k·2^s`. So the resonance that can act on records is the part of `p`'s sparsity that is not antipodal, and it
+acts (§307) only through histogram imbalances equal to it.
+
+**The dual lattice is the angle vector** `[P]`. `𝔭_N^* = Z^{N/2} + Z·θ` with `θ = (θ_m)_m` the vector of additive angles (places §38): a short vector
+`c ∈ 𝔭_N` is an integer relation `c·θ ∈ Z` among the angles, and resonance is the angle vector being close to a low-dimensional rational
+subspace. Transference (`λ₁(𝔭)·λ_{N/2}(𝔭^*) ≥ 1`) says a resonant lattice is skewed: one short relation forces a long direction in the dual, i.e.
+the angles are nearly dependent in one direction and the remaining directions are stretched.
+
+**Three critical levels** `[P]` / `[D]`. With `p ≈ 2^{256}`, three thresholds of the form `N = c·log₂p` separate the regimes:
+- `N₁ = log₂p = 256`: the configurations of the level, `≈ 2^N` of them, equal the field in number; the Cohen–Lenstra term at rung two,
+  `C(N, N/2)·p^{−1}`, crosses `1`; this is the answer point's window `[2^{252.2}, 2^{256})` (§288);
+- `N_3 = 2log₂p/log₂3 ≈ 323`: the ternary free layer (ternary strings with `Σ_mΔ(m)ω^m ≡ 0`, §303) becomes non-empty, `3^{N/2}/p ≥ 1`;
+- `N* = 2log₂p = 512`: the binary free layer becomes non-empty, `2^{N/2}/p ≥ 1`: **the first accidental layer-one orphan of a full sheet pattern
+  is expected at `N*`**, and this is the same level at which the Gaussian value of `λ₁(𝔭_N)` drops to `O(√N)` (universal lattice resonance,
+  §307) and at which the prime averaging of §288 stops. Three statements, one count: `2^{N/2}` sign patterns against `p` residues.
+Below `N₁` the field is larger than every family of the level; between `N₁` and `N*` configurations outnumber the field but sheet patterns do
+not; above `N*` everything outnumbers the field and only the rung keeps counts down.
+
+**The rung schedule and where the prize lives** `[D]`. With `g_N = 8193·N/2^{20}` (one condition per `2^{20}/8193 ≈ 128` vertices), the
+Cohen–Lenstra count of accidental witnesses at level `N` with all `t_N`-subsets is `log₂ ≈ N − 256(g_N − 1) ≈ 256 − N`, and for the pair-free
+sheet cube `≈ N/2 − 256(g_N − 1) ≈ 256 − 1.5N`: below `1` from `N ≈ 170` on, and super-exponentially small above. So at the answer point:
+- level `128`, rung `1`: every configuration is a witness by definition, `C(128, 63) ≈ 2^{124.5}` of them, the attack census when the pencil is
+  one-class there (every other class is zero, no link); for a pencil with `c ≥ 2` nonzero classes at this level each configuration costs the
+  coincidence of `c` class-wise `γ`-maps, `p^{−(c−1)}` unless the maps coincide identically on a large set;
+- level `256`, rung `2`: `C(256, 127)/p ≈ 2^{−4}` expected accidental witnesses, each worth one bad `γ`: negligible against `2^{124}`;
+- level `512` and above: `2^{−512}` and smaller.
+**The field half at the answer point is an absence statement at levels `256–512`** (no accidental witness at all, expected `2^{−4}` and
+below), which §288 proves for all but a `2^{−93}` fraction of primes for fixed integer pencils and §307's certificate addresses for a given
+prime, **and the prize at the answer point is the exact census at the bottom**: no pencil has more coinciding class-wise `γ`-maps on
+`63`-subsets of `μ_{128}` than the one-class pencil's `C(128, 63)`, plus the margin. That is (E) in its bottom form, the smallest inverse theorem
+of §296, the quadric against the divisor set `V_{128}`, and the two-weight orbit bound of the parallel session's §305 is the first piece of it.
+The configuration torsion at a resonant prime is unchanged by all this: its `𝔭`-part is nonzero only through histogram imbalances equal to
+short vectors of `𝔭`, and at the levels that matter (`128–256`) generic primes have no short vectors and the sparse primes' vectors are not
+histograms. The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
