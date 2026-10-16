@@ -3013,3 +3013,17 @@ the odd parts of the ideal classes of exact kernels along the tower.
 accidents are relations between the pencil and the points, never properties of the points.
 
 The FFT butterfly, Graeffe, and the `Z_2`-tower are the three the chain already runs on. The prize is not proved.
+
+## 101. The `U_2` check
+
+**The sequences do not match.** Buzzard–Calegari's slopes of `U_2` on weight-zero forms are `1 + 2v₂((3n)!/n!)`, which is `4n + 1` minus twice
+the digit sum of `n` plus twice the carries of `n + 2n`: unweighted Kummer carries on a line. The arcs' depth profile is Kummer's carries of
+`j + (t − j)` with the carry into position `b` weighted by `2^{b−1}`, the `π`-adic Kummer theorem: in turns, half for the top carry, a quarter
+for the next, so arcs are shallower than half a turn. Different additions, different weights; the lane's turns are not the slopes of `U_2`.
+
+**The mechanism does.** Their proof factors the operator as unipotent-mod-two times diagonal times unipotent-mod-two and reads the slopes
+off the diagonal because its entries are distinct: no ties. Ours is the same shape: the sheet flips are unipotent modulo two, the arcs are
+the diagonal, the profile of a configuration is the tropical sum of its arcs' profiles when the minimal term is unique, and a tie always
+gains because the residue field has one unit, so equal-valuation terms cancel at least one digit. That is the tie lemma, and symmetric
+configurations always tie, which is why accidents are symmetric. The precedent confirms the digit calculus and closes the identification
+with `U_2`. The prize is not proved.

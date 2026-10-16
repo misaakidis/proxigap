@@ -14020,5 +14020,50 @@ comparison is a finite check: compute whether the arc profile `S(t) − S(j) −
 Buzzard–Calegari slopes; a match would identify the lane's turn theory with a known spectral theory and import its structure theorems. The
 Furstenberg transfer says which domains have an analytic route (odd orders) and which do not (`2`-powers). The prize is not proved.
 
+## 301. The `U_2` comparison done: Buzzard–Calegari's slopes `1 + 2v₂((3n)!/n!) = 4n + 1 − 2s₂(n) + 2·carries(n + 2n)` are unweighted Kummer carries plus a line, the arc profile `Σ_b 2^{b−1}carry_b(j + (t − j))` is the `π`-adic Kummer theorem with position weights, the sequences differ, and the lane's turn theory is not the spectral theory of `U_2`; but the mechanism transfers exactly: a (unipotent mod `2`) × (diagonal) × (unipotent mod `2`) factorisation with no ties reads the slopes off the diagonal, and in our setting the arcs are the diagonal, the flips and phases are the unipotent factors, ties are the only obstruction, and ties always gain because the residue field is `F_2` `[P]` / `[D]`, symbolic only, no harness
+
+**Their sequence** `[P]` (Buzzard–Calegari, arXiv math/0311364, Theorem 1 and Corollary 1). On the Banach space of `2^{−1/2}`-overconvergent
+weight-0 tame-level-1 cusp forms with basis `{g, g², …}`, `g = 2^6 f`, `f = Δ(2τ)/Δ(τ)` the hauptmodul of `X_0(2)`, the operator `U = U_2` has
+matrix `u_{ij} = (i + j − 1)!·3j·2^{2i+2j−1}/((2i − j)!(2j − i)!)` (zero if `i > 2j` or `j > 2i`), it factors as `U = ADB` with `A ≡ B ≡ Id mod 2` and
+`D` diagonal, `d_{jj} = 2^{4j+1}(3j)!²j!²/(3·(2j)!⁴)`, and the Newton polygon of `det(1 − XU)` is that of `D` (Lemma 5), so the non-zero
+eigenvalues `λ_n` have slopes
+
+    v₂(λ_n) = 1 + 2v₂((3n)!/n!) = 4n + 1 − 2s₂(n) + 2c(n, 2n) ,
+
+where `s₂` is the binary digit sum and `c(n, 2n)` the number of carries in adding `n + 2n` in base `2` (from `v₂(m!) = m − s₂(m)` and
+`s₂(3n) = 2s₂(n) − c(n, 2n)`): `3, 7, 13, 15, 21, 23, 29, 35, …`, all distinct, all odd. The proof of distinctness, `(3j+3)!/(j+1)! ÷ (3j)!/j! = 3(3j+2)(3j+1)`
+even, is the no-tie condition.
+
+**Our sequence** `[P]`. The records of an arc of length `t < n` are Gaussian binomials at `ζ = ζ_{2^K}` (§292), and
+
+    v_π( [t; j]_ζ ) = Σ_{b=1}^{K−1} 2^{b−1} · carry_b( j, t − j ) ,      while      v₂( C(t, j) ) = Σ_b carry_b( j, t − j )   (Kummer) :
+
+**the `π`-adic Kummer theorem**: at a primitive `2^K`-th root of unity the `q`-binomial's valuation is Kummer's carry count with the carry into
+position `b` weighted by `2^{b−1}`. In turn units (`÷ h = 2^{K−1}`) the weights are `2^{−(K−b)}`: the top carry is half a turn, the next a quarter,
+and an arc of length `< h` is shallower than half a turn at every layer (§293), with units exactly at the Lucas layers. The two sequences are
+carry counts of different additions, `n + 2n` unweighted plus a linear term against `j + (t − j)` weighted by position; neither is a
+reparametrisation of the other, and the certificate's depth sequence along the tower (one turn per fold, §291) is linear in the level,
+not in `n`. **The lane's turn theory is not the spectral theory of `U_2` on weight-0 forms.** The transfer of the sequence fails.
+
+**The mechanism transfers exactly** `[P]` / `[D]`. Lemma 5 of Buzzard–Calegari is a general principle: *if a `2`-adic operator factors as
+`(≡ Id mod 2) × diagonal × (≡ Id mod 2)` and the diagonal's valuations are pairwise distinct, the Newton polygon is read off the diagonal*,
+because every principal minor of the product is the corresponding minor of the diagonal plus terms of strictly larger valuation, and
+distinctness means the minimal minor is unique. The same shape governs the records:
+- the Blaschke flips are unipotent modulo `2`: `Λ_{E_s}^{rev} = Λ_{E_+}^{rev}·Π_{flips}B_y` with `B_y = 1 + 2(…)` (§294), so every sheet pattern has
+  the same records modulo `2`, and modulo `4` the difference is the forces (o026so), the first-order unipotent correction;
+- the arcs are the diagonal: a configuration's records are the convolution of its arcs' Gaussian binomials with phases of valuation
+  zero (§292), and when the minimal-valuation term of the convolution is unique the valuation profile is read off the arcs' Kummer
+  profiles;
+- ties are the only obstruction, and **a tie always gains**: the residue field at `π` is `F_2`, every unit is `≡ 1 mod π`, so two terms of equal
+  valuation sum to something of strictly larger valuation. This is the tie lemma of the lane (§225) and its mechanism is the same as in
+  Buzzard–Calegari's `Z_2`: a residue field with one unit. Symmetric configurations always tie (the splittings `(j₁, j₂)` and `(j₂, j₁)` of two
+  equal arcs have equal valuation), so **symmetry forces depth**, which is the lane's observation that accidents are symmetric orbits
+  (§§233–237) read as a tie.
+
+So the modular-forms precedent confirms the structure of the digit calculus (unipotent factors, a diagonal with explicit carry-count
+valuations, no-tie dominance, gain at ties from the residue field `F_2`) and rules out an identification of the sequences. Buzzard–Calegari
+obtain the whole spectrum because their diagonal has *distinct* entries, a property of one explicit sequence; our "diagonal" is the arc
+decomposition, and its ties are exactly the configurations with internal symmetry, which are the interesting ones. The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
