@@ -14065,5 +14065,58 @@ valuations, no-tie dominance, gain at ties from the residue field `F_2`) and rul
 obtain the whole spectrum because their diagonal has *distinct* entries, a property of one explicit sequence; our "diagonal" is the arc
 decomposition, and its ties are exactly the configurations with internal symmetry, which are the interesting ones. The prize is not proved.
 
+## 302. The transferred mechanism applied: in base `π` a carry jumps a full turn, so below one turn every digit of a record is a parity (the lane's carry-free model derived); the `π`-adic digits of a root of unity are its Lucas pattern; the arcs are the diagonal, the zero-valuation splittings are counted by `Π_b(1 + X^{2^b})^{μ_b}` with parity `C(t, j)`; a two-term tie gains exactly `2^{v₂(δ − h)}`, the `2`-adic distance of the phase difference from the half turn, so at most half a turn unless the phases coincide (one turn) or are antipodal (vanishing), which is the mechanism of the half-turn law; and the second digit of any record is an explicit affine function of the arc starts modulo `2`, the forces derived for every profile `[P]` / `[D]`, symbolic only, no harness
+
+**Carries in base `π` jump a turn** `[P]`. In the completion `O_π`, residue field `F_2`, every element has a unique expansion `Σ_k d_kπ^k` with
+digits `d_k ∈ {0, 1}`. Adding `m` such elements, position `v` receives a count in `{0, …, m}`; its `1`-bit stays at `v`, its `2`-bit becomes
+`2π^v = ε π^{v+h}` (`2 = επ^h`, `ε` a unit), its `4`-bit lands at `v + 2h`, and so on. **A carry moves up by a full turn.** Hence for `v < h` the digit
+of a sum at position `v` is the parity of the number of summands with a `1` there: below one turn the digit calculus is carry-free, which
+is the carry-free and square-wave model of the lane (§§154–188) with its reason, and the turn `h` is where the first carry can arrive
+(the one-turn lemma, §226). The digits of a root of unity are Lucas's pattern: `ζ^a = (1 + π)^a = Σ_k C(a, k)π^k`, so below one turn
+`d_k(ζ^a) = C(a, k) mod 2 = [k ⊆ a]` (binary sub-pattern), and `ζ^a ≡ 1 + aπ mod π²`.
+
+**Digit zero** `[P]`. Every vertex is `≡ 1 mod π`, so `e_j(E) ≡ e_j(1, …, 1) = C(t, j) mod π`: **the first digit of every record is `C(t, j) mod 2`,
+independent of the configuration**, a unit exactly at the Lucas layers `j ⊆ t`. (The arc machinery reproduces this: the zero-valuation
+splittings of `j` among arcs of lengths `t_i` are counted by `[X^j] Π_b (1 + X^{2^b})^{μ_b}`, `μ_b = #{i : bit b of t_i}`, and modulo `2` this is
+`(1 + X)^{Σ_b 2^bμ_b} = (1 + X)^t`.)
+
+**The diagonal and the ties** `[P]`. For `E = ⊔_i A_i` with arc profile `(t_i)` and starts `(s_i)`, `e_j(E) = Σ_{j⃗} T(j⃗)` over compositions
+`j = Σ j_i`, `0 ≤ j_i ≤ t_i`, with `T(j⃗) = u(j⃗)π^{V(j⃗)}`, `V(j⃗) = Σ_i v_i(j_i)`, `v_i(m) = S(t_i) − S(m) − S(t_i − m)` the `π`-adic Kummer profile of the
+arc (§292), and `u(j⃗) = Π_i ζ^{s_ij_i + C(j_i, 2)}·[t_i; j_i]_ζ/π^{v_i(j_i)}` a unit. Let `V_min(j)` be the minimum and `N(j)` the number of minimal
+splittings. Then `v_π(e_j(E)) = V_min(j)` iff `N(j)` is odd, and `> V_min(j)` iff `N(j)` is even: **the diagonal is read off unless the minimal
+terms tie in even number**, Buzzard–Calegari's Lemma 5 in our setting. Two-term ties are resolved exactly: for phases `ζ^a, ζ^{a'}`,
+
+    v_π( ζ^a + ζ^{a'} ) = 2^{v₂(a − a' − h)} ,     with  2^{v₂(0)} = ∞ ,
+
+since `ζ^a + ζ^{a'} = ζ^a(1 − ζ^{a'−a+h})` and `v_π(1 − ζ^m) = 2^{v₂(m)}`. **A tie gains the `2`-adic distance of the phase difference from the half
+turn**: one unit of `π` for an odd phase difference, `2^{v₂(δ − h)} ≤ h/2` for any `δ ∉ {0, h}`, a full turn `h` when the phases coincide (`2ζ^a`), and
+vanishing when they are antipodal. This is the mechanism of the half-turn law (§§231, 235): a two-term tie never gains more than half a turn
+except at the two exact coincidences. An `m`-term tie of pure phases gains the layer-one depth of the multiset of phases, i.e. the turn
+recursion of that multiset's imbalance (§263, harness o026sk), and vanishes iff the phases are antipodally balanced. Symmetric profiles tie
+by the symmetry: two equal arcs make the splittings `(j₁, j₂)` and `(j₂, j₁)` tie, so symmetric configurations are always deeper than their
+diagonal, which is why the lane's accidents are symmetric orbits.
+
+**The second digit, explicitly** `[P]`. Suppose `C(t, j)` is even and `V_min(j) = 0` with `N(j)` even (the generic first-digit-zero case). Then
+`e_j(E) ≡ π·[ Σ_{V(j⃗)=0} d₁(u(j⃗)) + N₁(j) ] mod π²`, where `N₁(j)` is the number of splittings of valuation exactly `1` and `d₁` is the second digit of
+a unit, which is additive on products. With `d₁(ζ^a) = a mod 2` and, for the cyclotomic units, `d₁((1 − ζ^a)/π^{2^{v₂(a)}}) = ⌊a/2⌋ mod 2` for `a`
+odd and `0` for `a` even (from `(1 − (1+π)^a)/π ≡ −a − C(a,2)π` and `−a ≡ 1 mod π²` for odd `a`, `h ≥ 2`), one gets
+
+    d₁(u(j⃗)) = Σ_i [ s_ij_i + C(j_i, 2) + Σ_{m ≤ j_i, m odd} ⌊m/2⌋ + Σ_{m ≤ j_i, t_i+1−m odd} ⌊(t_i+1−m)/2⌋ ]  mod 2 ,
+
+and summing over the minimal splittings, **the second digit of the record is an affine function of the arc starts `s_i` modulo `2`**,
+`Σ_i s_i·J_i + (a constant of the profile)`, with `J_i = Σ_{minimal j⃗} j_i mod 2`. This is the lane's "forces": the content-two locus is an affine
+subspace of the configuration's parameters (o026so found it on the sheet cube of the rigid fold), now derived for every arc profile, with
+the hyperplane written down. Content three needs the third digit, which involves the second digits of the units of the `V = 1` splittings
+and the first carries if `h` is small; below one turn the rule is the same at every digit: *the digit at position `v` of `e_j(E)` is the parity of
+`Σ_{j⃗} d_{v − V(j⃗)}(u(j⃗))`*, all of whose ingredients are Lucas patterns of phases and digits of cyclotomic units.
+
+**What this gives and does not give** `[D]`. It gives the complete carry-free digit calculus of records below one turn in closed form, in the
+arc basis, with the first two digits explicit and the tie gains quantified; it derives three of the lane's empirical laws (carry-free model,
+half-turn law, affine content-two locus) from one mechanism, the residue field `F_2` and the turn-length carry. For the middle layers of
+§279 (vanishing records of pair-free sets), vanishing requires every digit below a turn to be zero, `h` parity conditions on the profile and
+starts, of which the first two are now written; the conjecture that no pair-free set satisfies all of them at a middle layer is unchanged, but
+it is now a statement about an explicit system of parity equations. For the field half it gives nothing: at an odd prime the residue field
+has `p − 1` units, ties do not gain, and the digits do not add. The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*

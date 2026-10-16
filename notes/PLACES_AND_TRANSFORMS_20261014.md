@@ -3027,3 +3027,27 @@ the diagonal, the profile of a configuration is the tropical sum of its arcs' pr
 gains because the residue field has one unit, so equal-valuation terms cancel at least one digit. That is the tie lemma, and symmetric
 configurations always tie, which is why accidents are symmetric. The precedent confirms the digit calculus and closes the identification
 with `U_2`. The prize is not proved.
+
+## 102. The mechanism at work: digits below a turn are parities
+
+**Why the lane's models are true.** In base `π` the digits are `0` and `1`, and two ones make a `2`, which is a unit times `π` to the turn: a
+carry jumps a full turn. So below one turn there are no carries at all, and every digit of a sum is the parity of the number of summands
+with a one there. That is the carry-free model, and the one-turn lemma is where the first carry can land. The digits of a root of unity
+below a turn are its Lucas pattern, the binary sub-patterns of its exponent.
+
+**The first digit** of every record is `C(t, j)` modulo `2`, because every vertex is `1` modulo `π`: a unit at the Lucas layers, zero elsewhere,
+whatever the configuration.
+
+**The diagonal and its ties.** Write a configuration as arcs; its record at a layer is a sum over the ways of splitting the layer among the
+arcs, each way a unit times `π` to the sum of the arcs' Kummer profiles. The valuation is the minimum unless the minimal ways are even in
+number. A two-term tie gains exactly the `2`-adic distance of the phase difference from the half turn: one for an odd difference, at most
+half a turn for any difference that is neither zero nor a half turn, a full turn when the phases coincide, everything when they are
+antipodal. That is the half-turn law with its reason. Symmetric profiles always tie, so symmetric configurations are always deeper than
+their diagonal, which is why accidents are symmetric.
+
+**The second digit** is explicit: a sum over the minimal splittings of the second digits of the units, which are Lucas parities of the
+phases and a fixed parity of the cyclotomic factors. It is affine in the arc starts modulo `2`: the forces, derived for every profile.
+
+**What remains.** A vanishing record needs every digit below a turn to vanish, `h` parity equations on the profile and the starts, the first
+two now written down. The pair-free conjecture at the middle layers is the claim that no pair-free set satisfies them all. At an odd
+prime none of this exists: many units, no gain at ties, no digit addition. The prize is not proved.
