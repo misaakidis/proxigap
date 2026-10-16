@@ -3199,3 +3199,23 @@ in the bivariate polynomial ring; its zero set is the configurations whose subse
 structure against a hyperplane: the sum–product setting. The dense inverse theorem says a hyperplane catching a `2^{−h}` fraction of the
 subset products must be an eigenfunctional of the rotation, a one-class condition. That is Bourgain's dichotomy in the chord ring, the
 mechanism I see for the dense case, with no proof at the strength the margin needs. The prize is not proved.
+
+## 110. A turn is a degree
+
+**Three facts with one-line proofs.** Modulo `2`, the two points of every antipodal pair have the same image, so the first turn of any
+polynomial in the records depends only on the folded multiset: the sheets are invisible. Modulo `4`, a sheet flip multiplies the locator by
+one plus twice something, so every polynomial in the records is affine in the sheet bits: the forces. Modulo `2^r`, only products of at
+most `r − 1` flips survive, so the `r`-th turn is a Boolean polynomial of degree `r − 1` in the sheets: the arithmetic jets, one degree per
+turn.
+
+**What follows.** Exact vanishing is a graded system of `h` Boolean equations per turn on the sheet cube over each multiset, of degree one
+less than the turn. It degenerates only in two ways: when there are no sheets, the paired family, where the attack lives; or when the
+pattern has a symmetry, where ties make every jet vanish. Otherwise each turn costs, the first the fraction of multisets that pass, the
+second the rank of the forces, the rest by quadrics, cubics and so on. The bound is general: exact zeros are at most the sum over multisets
+of two to the number of singles minus the rank of the forces, over the multisets that pass the first turn. The paired census and the
+one-turn cost `2^{−h}` are the same `h`: the paired multisets are where the first turn is vacuous, and the first turn is `h` equations because
+the residue ring has `h` coefficients.
+
+**The inverse theorem, restated.** The graded system is non-degenerate on every sheet cube over a non-symmetric multiset with singles. The
+first two turns are theorems; the higher turns are an algebraic claim about a graded Boolean system, no longer a count. At the field prime
+there is one coefficient, no gain at ties, and no grading: that is the whole difference between the two halves. The prize is not proved.

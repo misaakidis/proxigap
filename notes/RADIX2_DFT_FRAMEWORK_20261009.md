@@ -14515,5 +14515,53 @@ orbit; why the paired family has the size it has and why the answer point sits a
 family other than the pairing subspaces and their affine images is the zero set of a pencil's minors (the dense case), which is the
 sum–product dichotomy in the chord ring. The prize is not proved.
 
+## 310. The general mechanism: a turn is a degree. For any polynomial `F` in the records, `F(E) mod 2` depends only on the folded multiset of `E` (the sheets are invisible in the first turn), `F(E) mod 4` is affine in the sheet bits (the forces), and `F(E) mod 2^r` is a Boolean polynomial of degree `≤ r − 1` in the sheet bits; exact vanishing is a graded system of `h` Boolean equations per turn, of degree one less than the turn; it degenerates exactly on configurations without sheets or with a symmetry, and otherwise each turn costs; hence `#{E : F(E) = 0} ≤ Σ_M [F̄(M) ≡ 0 mod 2]·2^{s(M) − rank_M(F)}` over folded multisets `M` with `s(M)` singles, a general bound in which the paired family and the one-turn cost `2^{−h}` both appear `[P]` / `[D]`, symbolic only, no harness
+
+**Setting** `[P]`. Over the base `μ_h` a configuration `E ⊂ μ_n` is a folded multiset `M = M(E)` (each `y ∈ μ_h` with multiplicity `0, 1, 2`) together
+with a sheet bit for each single point of `M` (§304); let `s(M)` be the number of singles, so the fibre of the fold over `M` is a cube of `2^{s(M)}`
+configurations. Fix the all-plus pattern `E_+` over `M` and write `σ_y ∈ {0, 1}` for the flip bits. Let `F` be any polynomial in the records
+`e_0, …, e_t` with coefficients in `O` (a window functional, a minor, a Schur function, a link determinant).
+
+**Theorem (a turn is a degree)** `[P]`.
+1. *The first turn is blind to the sheets.* `F(E) mod 2` depends only on `M(E)`. Proof: in `O/2 = F_2[ε]/ε^h`, `ζ = 1 + ε` and `ζ^{m+h} = ζ^m(1 + ε^h) =
+   ζ^m`, so the two points of every pair have the same image and `e_j(E) ≡ Σ_s A_j(s)(1 + ε)^s` depends on `s mod h` only: the records modulo `2`
+   are those of the multiset `E mod h`, evaluated at `1 + ε`. (This is the Milnor congruence `fold ≡ imbalance mod 2` of §282 at the level of
+   records, and §290's one digit per level.)
+2. *The second turn is affine in the sheets.* Flipping the sheet at `y` multiplies the locator by the Blaschke factor `B_y = 1 + 2b_y(X)`,
+   `b_y = −a_yX/(1 + a_yX)` (§294), so `Λ_{E_σ}^{rev} = Λ_{E_+}^{rev}·Σ_{T ⊆ singles} 2^{|T|}(Π_{y∈T}σ_y)(Π_{y∈T}b_y)`, and modulo `4` only `|T| ≤ 1` survives:
+   every record, and every polynomial in the records, is affine in `σ` modulo `4`, with linear part `−2Σ_yσ_y·D_yF` for the forces `D_yF` (the
+   derivative of `F` along the flip at `y`, o026so for the rigid fold, §302 for the arc starts).
+3. *The `r`-th turn has degree `r − 1`.* Modulo `2^r` only `|T| ≤ r − 1` survives in the expansion, and products of such terms keep the grading
+   (`σ_y² = σ_y` merges monomials while the weights `2^{|T|}` add), so `F(E_σ) mod 2^r` is a polynomial of degree `≤ r − 1` in the flip bits with
+   coefficients in `O/2^r`. These are the Witt coordinates of §224 (`x₁ = δΨ`, `x₂ = Ψ²δΨ + (δΨ)² + δ²Ψ`): the arithmetic jets of `F` along the sheet
+   cube, one degree per turn.
+4. *The bound.* Exact vanishing requires vanishing modulo `2` and `4`; the first is a condition on `M` alone, the second cuts the cube over `M`
+   to an affine subspace of codimension `rank_M(F) := rank_{F_2}` of the force map `σ ↦ Σ_yσ_yD_yF mod 2` from `(Z/2)^{s(M)}` to `F_2[ε]/ε^h ≅ F_2^h`.
+   Hence
+       #{ E : F(E) = 0 }  ≤  Σ_{M} [ F̄(M) ≡ 0 mod 2 ] · 2^{s(M) − rank_M(F)} ,
+   and the third turn cuts the surviving affine subspace by `h` quadrics, the fourth by `h` cubics, and so on.
+
+**What the theorem says about the census** `[P]` / `[D]`. Each turn is `h` Boolean equations (the `h` coefficients of `ε^0, …, ε^{h−1}`), so a
+configuration class of `2^{s}` sheet patterns over a multiset `M` survives the turns only if the graded system degenerates on it. It
+degenerates in exactly two ways: *no sheets* (`s(M) = 0`, the paired family, where the system is empty and vanishing is decided by the
+multiset alone: for a one-class pencil's consecutive-column minor every paired `M` passes, which is the attack census), or *symmetry* (a
+symmetric sheet pattern makes the forces, the quadrics and all higher jets vanish identically by the tie mechanism of §§301–302, which is
+why the lane's content-three solutions at `256` were the `32` periodic sections, §256). Otherwise the first turn costs the fraction of
+multisets `M` with `F̄(M) ≡ 0` (heuristically `2^{−h}`), the second costs `2^{−rank_M}` with `rank_M = min(s, h)` when the forces are independent,
+and every further turn costs again. The paired family's size `C(h, t/2) ≈ 2^{−h}C(n, t)` and the one-turn cost `2^{−h}` of §309 are the two faces
+of the same `h`: the paired family is the set of multisets on which the first turn is vacuous, and the first turn is `h` equations because
+`O/2` has `h` coefficients. **The inverse theorem, in this language, is the statement that the graded system is non-degenerate on every
+sheet cube over a non-symmetric multiset with singles**: the forces have full rank and the higher jets cut generically. Its first turn
+(sheet-blindness) and second turn (affineness, the rank bound) are theorems; the non-degeneracy of the higher turns on non-symmetric
+patterns is what is not proved, and it is now an algebraic statement about a graded Boolean system, not a count.
+
+**Why this is the mechanism, and not a subfamily** `[D]`. It applies to every polynomial in the records, every pencil over `O`, every level,
+with no reference to monomials, classes or families: the sheet cube over every multiset carries the same graded structure, the only
+parameters being the multiset's number of singles and the pencil's jets. Symmetric pencils are those whose minors have all their jets in
+the ideal of the pairing (the odd records), so the system degenerates on the paired multisets by structure; asymmetric pencils have jets
+in general position and pay at every turn. At the field prime the theorem has no analogue: `O/𝔭` has one coefficient, a tie does not gain,
+and the "turns" collapse to the single first digit, which is why the field half is a count and the exact half is a graded system. The
+prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
