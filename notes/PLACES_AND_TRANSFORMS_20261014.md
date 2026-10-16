@@ -3088,3 +3088,25 @@ two towers coincide at the first level, differ from the second, and agree modulo
 are `2 = 1 − ζ^h`: a turn is the antipode. Binary is the positional reading, ternary the cyclic one, and the fold is the change of base
 between them. At the field prime the two readings fall apart, since there is no uniformiser, which is why no digit step crosses from `2`
 to `p`. The prize is not proved.
+
+## 105. Two weights, and the third record
+
+**Rotation cuts a quadric into weights.** A record of layer `j` is multiplied by `ζ^j` when the set is rotated. A product of two records is
+one weight, the sum of the layers. The difference of two such products, of weights differing by `d`, vanishes on a free orbit at either no
+point or exactly `gcd(d, N)` points, unless both products are zero. A pair-free set has no symmetry, so its orbit is the whole polygon, and
+the fraction of pair-free sets where the two products agree is at most `gcd(d, N)/N`. At conductor `16` the bound is attained: differences of
+`1`, `2` and `4` really do vanish `1`, `2` and `4` times on some orbit.
+
+**The far pencils.** Two frequency classes, each a single monomial, meet when one minor of four records vanishes. If the monomials sit within
+two places of either end of the locator, those records are the extreme ones, which a pair-free set never kills. The fraction is then exactly
+the orbit bound. It is below the `2^{−4}` of the smallest inverse theorem whenever the two classes are not offset by a high power of `2`.
+Equal weights are the other case: agreement at one point of an orbit is agreement on the whole orbit, a union of circles, and that is what
+remains of the two-class count.
+
+**The third record.** Its first digit is the binomial coefficient `C(t, 3)` modulo `2`, odd exactly when the size is `3` mod `4`, so for those
+sizes the record is a unit. A zero in the other sizes splits into the two parity classes. A class of size one or two cannot occur: it would
+force a second record to vanish on a set large enough that the second record is nonzero. Both classes therefore have size at least `3`, and
+each still has a nonzero third record. The zero has become a ratio, the third record over the first on one class equal to the second record
+of the other. Three roots of unity sum to length `1` only when two of them are antipodal, so a pair-free triple sum is never a torsion unit;
+it can still be a unit, `1 + ζ₈ + ζ₈²` has norm `1`, and the ratio is not forbidden by that. No pair-free set through conductor `32` has a
+vanishing third record. The ratio is the open step, and it is the same shape as the equal-weight minor. The prize is not proved.

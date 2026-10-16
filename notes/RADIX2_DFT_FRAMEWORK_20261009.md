@@ -14230,5 +14230,125 @@ and two sheets at the prime `2`, digits `{0, 1, 2}` with residue field `F_3` and
 three-term ones, half-turn against third-turn laws. The ternary *configuration* digit at `2` (`Δ ∈ {−1, 0, 1}`) and the ternary *valuation*
 digit at `3` are different objects: the first counts sheets of a pair, the second is a residue in `F_3`. The prize is not proved.
 
+## 305. The two-weight orbit bound, and the third record: a difference of two pure-weight record products vanishes on at most `gcd(d, N)/N` of the pair-free sets, outside the locus where both products vanish, and that locus is empty on the extreme layers, so the far half of the smallest inverse theorem is a count; a pair-free third record is a `π`-unit whenever the size is `3` mod `4`; a zero forces both parity classes to have size at least `3`; and no such zero exists at conductor `≤ 32` `[P]` / `[T]`, harness `o026sy`
+
+**The orbit bound** `[P]`. Let `N = 2^K` and let `A, B` be functions of `t`-subsets of `μ_N` with `A(ζE) = ζ^w A(E)` and `B(ζE) = ζ^{w'} B(E)`,
+and write `d = w − w' ≢ 0 (mod N)`. Let `Z` be the pair-free `t`-sets with `A = B`, and `Z₀` those with `A = B = 0`. Then
+
+    |Z ∖ Z₀|  ≤  (gcd(|d|, N) / N) · #{pair-free t-sets}.
+
+A pair-free set has trivial stabiliser (§281: every nontrivial `2`-power stabiliser contains the antipode), so its rotation orbit has size `N`.
+On the orbit of a fixed `E`, `A(ζ^k E) − B(ζ^k E) = ζ^{kw'}(ζ^{kd} A(E) − B(E))`. If `A(E) = B(E) = 0` the whole orbit lies in `Z₀`. If exactly
+one of `A(E), B(E)` is zero the difference never vanishes. If both are nonzero, `ζ^{kd} = B(E)/A(E)` has either no solution or exactly
+`gcd(|d|, N)` solutions, and at those solutions the common value is nonzero. Each orbit therefore contributes at most `gcd(|d|, N)` points to
+`Z ∖ Z₀`. The same identity holds over any field containing `μ_N`, so the bound is the exact coincidence of the two weights, at every place.
+It is sharp as a per-orbit statement: at conductor `16` the products of weights differing by `1`, `2` and `4` attain `1`, `2` and `4` zeros on
+some orbit (harness `o026sy`).
+
+**Two monomial classes** `[P]`. Let two frequency classes mod `ℓ` each be a single monomial, and let the descended rung be one, with `ℓ ≥ g` so
+that each live class reads the top coefficient of `L̄ · ā_c` (§262.3). A monomial `α Y^r` in the sub-syndrome selects the single record
+`e_{t'−r}` of the folded set, of weight `t' − r`. The agreement of the two class-wise `γ`-maps is the vanishing of
+
+    M = αβ' e_{t'−r} e_{t'−r'} − βα' e_{t'−s} e_{t'−s'} ,
+
+of weights `2t' − r − r'` and `2t' − s − s'`. The weight difference is `d = (s + s') − (r + r')`. If `d ≡ 0 (mod N)` the minor is
+weight-homogeneous and its zero set is a union of orbits: `A(E) = B(E) ≠ 0` forces `A = B` at every rotate. That is the equal-gap case
+`r − s = r' − s'`, the torus-invariant quadric of §296(iii). If `d ≢ 0`, the orbit bound applies. The four records lie in
+`{e_0, e_1, e_2, e_{t'−2}, e_{t'−1}, e_{t'}}` precisely when each monomial degree is within `2` of `0` or of `t'`. On a pair-free set of size
+at least `2`, `e_0 = 1` and `e_{t'} = Π roots` never vanish, and `e_1, e_2, e_{t'−2}, e_{t'−1}` never vanish (§279), so both products are
+nonzero, `Z₀` is empty, and the pair-free zero fraction is at most `gcd(|d|, N)/N`. This is at most `2^{−4}` whenever `v₂(d) ≤ K − 4`. Those
+pencils are the ones whose class offsets are not divisible by `N/8`. The pencils that escape the bound are the equal-gap pencils and the
+offsets divisible by a high power of `2`: one neighbourhood of a one-class pencil, and it is a union of orbits.
+
+**The third record, first digit** `[P]`. By §302 every vertex is `≡ 1 (mod π)`, so `e_3(E) ≡ C(t, 3) (mod π)`. Lucas: `C(t, 3)` is odd iff the
+bits of `3` sit inside `t`, iff `t ≡ 3 (mod 4)`. A pair-free set of size `3` mod `4` therefore has `e_3` a `π`-unit, at every `2`-power
+conductor. Vanishing is possible only for the other three residue classes of the size.
+
+**What a zero forces** `[P]`. Let `E ⊂ μ_n` be pair-free of size at least `3` with `e_3(E) = 0`, `n ≥ 8`, and split `E = E₀ ⊔ ζ_n E₁'` as in §279,
+both classes pair-free in `μ_{n/2}`. The two relations are
+
+    e₂(E₀) e₁(E₁') + ζ_h e₃(E₁') = 0,        e₃(E₀) + ζ_h e₁(E₀) e₂(E₁') = 0.
+
+If `E₁' = ∅` the second relation is `e₃(E₀) = 0`, a zero one level down. If `|E₁'| = 1` the first relation forces `e₂(E₀) = 0`, so
+`|E₀| ≤ 1` by §279, and `|E| ≤ 2`. If `|E₁'| = 2` then `e₃(E₁') = 0` and `e₂(E₁') ≠ 0`, so `e₂(E₀) = 0` and `|E₀| ≤ 1`; size at least `3` forces
+`|E₀| = 1`, and the second relation becomes `e₁(E₀) e₂(E₁') = 0`, with both factors nonzero. The symmetric argument bounds `E₀`. So either one
+class is empty and the other is a zero one level down, or both classes have size at least `3`. In the second case the relations give
+`e₃(E₁') = −ζ_h^{−1} e₂(E₀) e₁(E₁')` with every factor on the right nonzero, so neither class has a vanishing third record: a zero does not
+descend to a zero. It descends to a ratio, `e₃/e₁` of one class equal to a unit times `e₂` of the other.
+
+**Three roots** `[P]` / `[T]`. For roots of unity `ω, η`, `|1 + ω + η|² = 1` if and only if `ω = −1` or `η = −1` or `ω = −η`. Clearing the cosine
+form `cos α + cos β + cos(α − β) + 1 = 0` by the monomial `ωη` produces `(η + 1)(ω + 1)(ω + η)`, so a pair-free triple never has sum of absolute
+value `1` and its sum is never a torsion unit. The sum can still be a unit: `N(1 + ζ₈ + ζ₈²) = 1` (the determinant of multiplication in
+`Z[ζ₈]`). Integrality of `e₃/e₁` does not forbid a class of size `3`.
+
+**Through conductor 32** `[T]`, harness `o026sy`. No pair-free subset of size at least `3` of `μ₈` or of `μ₁₆` has `e₃ = 0` (`48` and `6432`
+sets). At conductor `32` a one-class zero would be one of those, and the two relations have no solution on the `6432²` pairs of classes of
+size at least `3`. So no pair-free set at conductor `≤ 32`, of any size, has a vanishing third record. At conductor `16` the same harness
+records the orbit table: on the `256` pair-free eight-subsets every tested quadric, pure-weight included, is nonzero; on all `12870`
+eight-subsets the excess over the both-zero locus is `4, 0, 16, 28, 72` for weight differences `1, 1, 1, 2, 4`, against caps
+`12870 · gcd/16`.
+
+**Where the proof stands** `[D]`. The smallest inverse theorem of §296(iii) is now a dichotomy. A two-monomial minor of unequal weights, reading
+the extreme layers, has pair-free zero fraction at most `gcd(d, N)/N`, below `2^{−4}` unless the offset is divisible by `N/8`. A minor of equal
+weights has a zero set that is a union of orbits, and that is the case still to bound. The unequal-weight fraction is at most `2^{−4}` when
+`v₂(d) ≤ K − 4`, and strictly smaller when `v₂(d) ≤ K − 5`. The third record is a unit for one residue class of the size, and for the other
+three it reduces to a ratio of records between two classes of size at least `3`, tested empty through conductor `32` and open in general: the
+same shape as the equal-weight minor, a ratio of records equal to a root of unity. The prize is not proved.
+
+## 305. Digits across the bases, extended to the prime `p`: one algebraic integer per window, read in base `π` (positional, residue field `F_2`, turn `h`, digits the Lucas pattern of the exponent), in base `ζ` (cyclic, antipodal carry), in base `ω` (cyclic in `F_p`, carry lattice `𝔭`) and in base `p` (positional, Teichmüller digits, turn one, second digit the Fermat quotient); the calculus exists at `2` because the vertex's digits are the exponent's digits, and at `p` only when `ω` is a power of two, which is resonance; the twiddles are the digits; so the exact half is base-`ζ` arithmetic, the field half is the pseudorandomness of the power generator's subset sums at the critical scale, and the inverse theorem is a reverse Hensel, a count and not a lifting `[P]` / `[D]`, symbolic only, no harness
+
+**One integer, four bases** `[P]`. A window functional of a pencil point at a configuration is one element `W = Ŵ(ζ) ∈ O = Z[ζ_n]`, the
+base-`ζ` reading of an integer digit string `W(m)`, `m ∈ Z/n`. The same element has four digit readings, one per place and basis:
+
+| base | place | digits | carry | turn | the vertex `ζ^m` reads as |
+|---|---|---|---|---|---|
+| `π = ζ − 1` | ramified, residue field `F_2` | `{0, 1}`, positional | `1 + 1 = επ^h`, one turn up | `h = n/2` | `Σ_k C(m,k)π^k`: the Lucas pattern of `m` below a turn |
+| `ζ` | the same element, cyclic | `{−1, 0, 1}` on `Z/n` | `1 + 1 = 1 − ζ^h`, an antipodal dipole | the antipode | the position `m` itself |
+| `ω` | unramified `𝔭 | p`, cyclic in `F_p` | `{−1, 0, 1}` on `Z/n` | the prime ideal `𝔭` (no local rule) | — | the residue `a_m = ω^m mod p`, the additive angle |
+| `p` | unramified, positional | `{0, …, p − 1}` | ordinary carry, one position up | `1` | `τ(ω^m) = a_m + p·d₁(m) + …`, `d₁` the Fermat quotient of `a_m` at exponent `n` (§287) |
+
+The first two are the same place; the last two are the same place; the product formula ties the places together with the archimedean size
+(§282). In every base the *first digit* of `W` is a residue, the *carries* encode the ring, and the *depth* is where the digits start. **The
+extension to `p` is formal and exact**: the ties-gain mechanism of §§301–302 reads at `𝔭` as "a tie is an accident": `W ≡ 0 mod 𝔭` is a sum of
+units with residues summing to zero in `F_p`, it has probability `1/p` instead of being forced, and its gain (`W ∈ 𝔭²`) is the vanishing of the
+second Teichmüller digit, the Fermat-quotient combination `Σ_m W(m)d₁(m)`, again probability `1/p`.
+
+**Why the calculus lives at `2`** `[P]`. The reason the base-`π` reading is computable is one congruence: `ζ = 1 + π`, so **the digits of a
+vertex are the digits of its exponent** (`C(m, k) mod 2 = [k ⊆ m]`), and every twiddle of the radix-2 tower is `ζ_{2^j} = 1 + π^{2^{K−j}}·(unit)`: the
+twiddle of stage `j` is one positional digit at the position `2^{K−j}`. The three towers coincide: the binary digits of the index, the stages of
+the FFT, the levels of the fold, the `π`-adic digits of the vertex. At `p` the vertex `a_m = ω^m mod p` is a discrete exponential; its base-`p`
+digit is itself, its binary digits are those of a pseudo-random integer, and its relation to the exponent's digits is the discrete logarithm.
+**There is no digit calculus at a generic `p` because the digits of the vertices are not the digits of the exponents.** The one exception is
+exact: if `ω = 2^r` (the vertex is a power of two) then `ω^m = 2^{rm}` has binary digits a single `1` at position `rm`, the twiddles are shifts,
+the NTT is Schönhage–Strassen's, and the digits of the vertices *are* the exponents again: this is the radix prime, Goldilocks' `μ_64 = ⟨8⟩`
+(places §53), the Fermat-prime transforms, and the resonance of kind two (§289) in digit form: **resonance at `p` is the return of the
+Lucas structure of the place `2` inside `F_p`.** The second `p`-adic digits, the Fermat quotients, are the classical measure of how far the
+`p`-adic expansion of a root of unity is from positional structure, and nothing structural is known about them (Wieferich-type questions).
+
+**The problem in this framing** `[D]`. A pencil point is bad at `𝔭` iff its `g` window elements have first `p`-adic digit zero at `𝔭`; it is
+exactly bad iff they are zero in base `ζ`, i.e. balanced strings (§263); and the tower descends balance (§76). So:
+- *the exact half is base-`ζ` arithmetic*: a string is zero iff it is antipodally balanced at every level after the twist is linked, and the
+  witnesses are the strings with a tie at every level, the symmetric ones, counted by Burnside; the digit calculus at `2` computes their
+  depth (turns and positions, §302) but the exact census needs only the zeros;
+- *the field half is the pseudorandomness of the power generator*: as the sheet or ternary pattern varies, the window values are the
+  signed subset sums of the sequence `(a_m)_m = (ω^m mod p)_m` with the histogram weights, and (F) says they hit `0 ∈ F_p` no more often
+  than a random sequence's would, at the scale where the number of patterns is comparable to `p`; the resonant primes are those where the
+  power generator has digit structure (`ω` a power of two) and the statement can fail; at every other prime it is a pseudorandomness
+  property of `m ↦ ω^m`, true on average over primes (§288) and in the limit (§295), and unconditional proofs of such properties for a
+  specific generator are not available in the literature beyond Weil (subgroups above `√p`) and Bourgain (`p^ε`, ineffective);
+- *the inverse theorem is a reverse Hensel*: Hensel lifts one zero modulo `p` to a `p`-adic zero under non-degeneracy; the inverse theorem
+  asks that *many* first-digit zeros at one place force base-`ζ` zeros, a lift from one residue field to the integer; no lifting principle
+  of this kind exists, and the statement is a count (§286), not a lift. Galois helps only on average: a Galois-stable configuration has a
+  rational window value, for which "zero modulo `𝔭`" is "`p` divides an integer of bounded size", a strong condition, but the Galois-stable
+  configurations are the shells, few in number, and a general configuration's conjugates are other configurations at other places.
+
+**The proof, in digit language** `[D]`. Exact half: the base-`ζ` zeros of the window strings of a symmetric pencil are the orbits of
+balanced strings, their number is the binomial census at the bottom level where the band resonates with the period (§291), and no
+asymmetric pencil has more exact zeros (the count form of (E), §286). Field half: the first `p`-adic digits of the window strings over the
+sheet cube vanish for at most the Cohen–Lenstra number of patterns at every level where that number is at least one, i.e. the power
+generator's subset sums are pseudorandom at the critical scale (F), with the resonant primes excluded by a per-prime certificate. The
+digit framing makes the two halves clean and separates them by one line, "the digits of the vertex are the digits of the exponent at `2` and
+not at `p`"; it does not shorten the proof of either. The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
