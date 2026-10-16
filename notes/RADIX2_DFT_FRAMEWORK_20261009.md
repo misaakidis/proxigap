@@ -14563,5 +14563,57 @@ in general position and pay at every turn. At the field prime the theorem has no
 and the "turns" collapse to the single first digit, which is why the field half is a count and the exact half is a graded system. The
 prize is not proved.
 
+## 311. An attempt to beat the margin, and why it fails: on a paired part the odd records vanish, so a two-column minor `s_λ`, `λ' = (A, B)`, vanishes iff `A − B` is odd; adding one twist point `x` gives `s_λ(P ∪ {x}) = x·[s_{(A−1,B)'} + s_{(A,B−1)'}](P)`, which is identically zero iff the longer column `A` is even (the single twist is free, the mechanism of the attack's one free point); adding two gives `xy(x + y)·(an adjacent minor of the folded paired part)`, never free on all paired parts and free on the `4`-periodic ones iff `A − B ≡ 3 mod 4`; the tower continues with `A − B ≡ −1 mod 2^u` on `2^u`-periodic parts; and free points multiply witnesses, not `γ`'s, since `γ` is fixed by the closure, so no twist construction adds distinct `γ`'s and the margin stands within this mechanism `[P]` / `[D]`, symbolic only, no harness
+
+**The setting** `[P]`. At a level where the pencil's class has two columns, the witness condition for a configuration is the vanishing of one
+two-column Schur minor `s_λ`, `λ' = (A, B)`, `A > B` (§291). Let `P` be paired (`P = −P`), so `e_j(P) = 0` for odd `j` and `e_{2i}(P) = (−1)^ie_i(P²)`. By
+the dual Jacobi–Trudi formula `s_{(C,D)'} = e_Ce_D − e_{C+1}e_{D−1}`:
+
+    s_{(C,D)'}(P) = e_Ce_D(P)     if C, D both even;   = −e_{C+1}e_{D−1}(P)   if both odd;   = 0   if C ≢ D (mod 2).
+
+So **a two-column minor vanishes on every paired configuration iff its columns have different parity**, `A − B` odd (Littlewood's
+non-empty `2`-core, §291), which is the band resonating with the period: consecutive window columns.
+
+**One twist point** `[P]`. By the Pieri rule in one variable, `s_λ(P ∪ {x}) = Σ_{λ/μ horizontal strip} s_μ(P)x^{|λ/μ|}` with `|λ/μ| ≤ 2`; the size-`0`
+and size-`2` terms have columns of different parity and vanish on paired `P`, leaving
+
+    s_λ(P ∪ {x}) = x · [ s_{(A−1,B)'}(P) + s_{(A,B−1)'}(P) ] .
+
+If `A` is even and `B` odd: `s_{(A−1,B)'}(P) = −e_Ae_{B−1}(P)` and `s_{(A,B−1)'}(P) = e_Ae_{B−1}(P)`: **the bracket is identically zero and every
+single twist of every paired part is a witness.** If `A` is odd and `B` even: the bracket is `e_{A−1}e_B − e_{A+1}e_{B−2}`, a nonzero function of
+`P`, and the single twist costs one condition. So the attack's one free point is the parity of the longer column, nothing else: the
+single-twist theorem of §267 with its mechanism named.
+
+**Two twist points** `[P]`. With two variables the skew Schur functions `s_{λ/μ}(x, y)` need at most two cells per column of `λ/μ`; the
+surviving `μ` (columns of equal parity) are the removals `(1,0), (0,1), (2,1), (1,2)` cells from the two columns. The degree-one terms give
+`(x + y)·[the same bracket] = 0` when `A` is even; the degree-three terms give, in every case (`A − B ≥ 2` disconnected, `A − B = 1` the L-shape, both
+`xy(x + y)`),
+
+    s_λ(P ∪ {x, y}) = xy(x + y) · [ s_{(A−2,B−1)'}(P) + s_{(A−1,B−2)'}(P) ] = ± xy(x + y) · det[ e_{(B−3)/2}, e_{(B−1)/2} ; e_{(A−2)/2}, e_{A/2} ](P²) ,
+
+an adjacent two-column minor of the *folded* paired part `P² ⊂ μ_h`, with columns `((A−2)/2, (B−1)/2)`. It is not identically zero on
+paired `P`; it vanishes on all `P` whose fold is itself paired (`P` of period `4`) iff those columns have different parity, i.e. `A − B ≡ 3 mod 4`,
+and otherwise costs one condition on `P²`. **The double twist is never free on the paired family**, and where it is free (period `4`,
+`A − B ≡ 3 mod 4`) the family has `C(h/2, t/4)` paired parts, a factor `2^{−h/2}` smaller. The pattern continues: the `u`-th twist is free on
+`2^u`-periodic parts iff `A − B ≡ −1 mod 2^u`, a tower of ever smaller families, each a half-exponent below the last.
+
+**Witnesses against `γ`'s** `[P]`. A free twist point multiplies *witnesses* and not *bad `γ`'s*: with `P ∪ {x}` a witness for every `x`, the
+kernel vector `(α, β)` is determined by the two-column matrix of `P` (the rows of `P ∪ {x}` are those of `P` with each column followed by `x` times
+itself, which changes nothing), so `γ = γ(P)` is the closure's `γ` and all its twists share it (§267, the "no new `γ`" regime; §284, the
+singly-good closure). The census of bad `γ`'s at the answer point is therefore the number of closures, `C(128, 63)`-type, and no number of
+free points changes it. The only way a twist adds `γ`'s is on a *jointly* good closure (both words with the closure as error set), where
+every mirror point gives its own ratio (§284); for a pencil whose closures are all periodic that would need the second word's syndromes to
+vanish on every periodic set, i.e. the second word to be a codeword, the degenerate pencil.
+
+**Other routes, and the conclusion** `[D]`. Mixed classes (`a ≢ b` modulo the period) put the two words' columns at different band indices
+on periodic sets, so a periodic set is a witness only if a record vanishes: fewer witnesses than one-class, not more (the torus, §309).
+Non-periodic witnesses at rung two need an exact zero of a Schur minor off the paired family, which the graded system of §310 prices at a
+turn per level and the checks of §272 found absent through conductor `32`. Deeper closures (period `4096`) are excluded at the answer point by
+arithmetic: `t = 516095 ≡ −1 mod 4096` is not a multiple of `4096`, so no configuration of that period has the right size, and every witness is
+"periodic up to a few points", which is the twist analysis above. **Within every mechanism the chain has, the margin stands: one free point,
+one `γ` per closure, `C(128, 63)` against `2^{128}`.** What would beat it is a pencil whose `γ`-map depends on the free point, i.e. a
+jointly-good closure structure, and the only such pencils are degenerate; or an exact zero family of a minor outside the paired family
+larger than `2^{−h}` of the level, which is (E2) and has never been seen. The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*

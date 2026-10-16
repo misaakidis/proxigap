@@ -3219,3 +3219,20 @@ the residue ring has `h` coefficients.
 **The inverse theorem, restated.** The graded system is non-degenerate on every sheet cube over a non-symmetric multiset with singles. The
 first two turns are theorems; the higher turns are an algebraic claim about a graded Boolean system, no longer a count. At the field prime
 there is one coefficient, no gain at ties, and no grading: that is the whole difference between the two halves. The prize is not proved.
+
+## 111. Trying to beat the margin
+
+**What the attack's free point is.** On a paired configuration the odd records vanish, so a two-column minor vanishes exactly when its
+columns have different parity: the band meeting the period. Add one point: the minor becomes that point times a bracket of two Schur
+functions of the paired part, and the bracket is identically zero when the longer column is even. That parity is the whole reason the
+attack gets one point for free. Add two points: the minor becomes `xy(x + y)` times an adjacent minor of the folded paired part, never zero
+on all paired parts, zero on the `4`-periodic ones only when the column difference is `3` modulo `4`, and so on up a tower of ever smaller
+families. A second free point does not exist.
+
+**Free points do not add `γ`'s.** The free point multiplies the matrix's column by itself and changes no kernel, so every twist of a closure
+shares the closure's `γ`. The count that the prize budgets is the number of closures, and no number of free points moves it. Only a
+jointly-good closure gives a `γ` per mirror point, and the pencils whose closures are all jointly good are the degenerate ones.
+
+**The other doors are shut.** Mixed classes lose witnesses to the torus; non-periodic exact zeros are priced by the graded system and have
+not been seen; deeper periods cannot have the right size at the answer point. Within every mechanism in the chain the margin stands: one
+free point, one `γ` per closure, `C(128, 63)` against `2^{128}`. The prize is not proved.
