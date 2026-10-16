@@ -14118,5 +14118,64 @@ starts, of which the first two are now written; the conjecture that no pair-free
 it is now a statement about an explicit system of parity equations. For the field half it gives nothing: at an odd prime the residue field
 has `p − 1` units, ties do not gain, and the digits do not add. The prize is not proved.
 
+## 303. Ternary digits: the ternary string of a configuration is its layer-one imbalance, the locator factors as (paired part) × √(twist support) × exp(signed odd moments), the odd moments vanish iff the configuration is paired, the ternary moment map has Fourier transform `Π(1 + 2cos)`, the ternary cube is as thin as the binary one, and the bottom family `3^{N/2}/N` is the ternary strings modulo rotation; at the unramified prime the digit set `{−1, 0, 1}` is redundant and non-positional and ties do not gain; the genuine ternary digit calculus is at the ramified prime `3` of a `3`-power domain, where carries jump a turn, digits add modulo `3`, two-term ties never gain, three-term ties do, the top carry costs a third of a turn, and in general at the prime `q` the weights are `(q − 1)q^{b−1}`, the top carry one `q`-th of a turn, and `q`-fold ties gain `[P]` / `[D]`, symbolic only, no harness
+
+**The ternary string of a configuration** `[P]`. Over each base point `y ∈ μ_h` with chosen root `a_y`, a configuration `E` is in one of four
+states: both `±a_y` (a pair), `+a_y` only, `−a_y` only, neither. The pairs form the paired part `P`; the other three states are the digit
+`Δ(y) = 1_E(a_y) − 1_E(−a_y) ∈ {−1, 0, 1}`, **the layer-one imbalance of places §76**, a ternary string on `μ_h` whose support `U²` is the fold of the
+twist. The fold of the indicator is `W(y) + W(−y) ∈ {0, 1, 2}` and the Milnor congruence (§282) is `fold ≡ Δ mod 2`. The locator factors exactly:
+
+    Λ_E^{rev}(X) = Π_{y∈P²}(1 − yX²) · √( Π_{y∈U²}(1 − yX²) ) · exp( −Σ_{m odd} P_m(Δ) X^m/m ) ,   P_m(Δ) = Σ_y Δ(y) a_y^m ,
+
+the paired part's folded locator, the square root of the twist support's folded locator (from `Δ(y)^m = |Δ(y)|` for even `m`), and the
+exponential of the signed odd moments of the ternary string (§296 was the case of full support). **The odd moments vanish iff the
+configuration is paired**: if `P_m(Δ) = 0` for all odd `m < h` then, since the paired part has no odd moments, the twist `U` has `p_m(U) = 0` for
+odd `m ≤ |U| < h` and `p_{2r}(U) = p_r(U²)`, so by Newton `Λ_U^{rev} = √Π_{y∈U²}(1 − yX²)`, whose square has every root with multiplicity two while
+`Π_{y∈U²}(1 − yX²)` has every root once; hence `U = ∅`. (Converse of §263's "odd power sums belong to the twist".)
+
+**The ternary moment map at the field prime** `[P]` / `[X]`. `Δ ↦ (P_m(Δ))_{m odd < h}` is the restriction to the ternary cube `{−1, 0, 1}^Y` of the
+same linear map as in §296, the signed sub-sums of the scaled Vandermonde columns `c_y`, and the Fourier transform of its image is
+
+    Σ_{Δ} ψ(λ·P(Δ)) = Π_{y∈Y} ( 1 + 2cos(2π a_yQ_λ(y)/p) ) ,
+
+the ternary free layer (the `Π 2cos` of §270 becomes `Π(1 + 2cos)` when the digit `0` is allowed), the Poisson zero term being `3^{|Y|}/p^{…}`. The
+count of ternary strings in the bad variety is as unreachable by Fourier as the binary one: the cube has `3^{h}` points in a space of
+`p^{h/2}`, density `2^{(1.58 − 128)h}`, and the computation of §296 goes through verbatim with `3^{t/2}` in place of `2^{t/2}`. The bottom family of
+the attack census, `3^{N/2}/N` (§116), is this ternary cube at the level where the rung is one: every ternary string over the `N/2` base
+points of the bottom polygon is a witness, and the bad `γ`'s are their rotation orbits (Burnside, §281, with the necklace count of §299 in base
+three: `N_{N/2}(3)` restricted to the right weight).
+
+**The digit set `{−1, 0, 1}` at the unramified prime** `[P]`. In base `ω` modulo `p` a ternary string represents `Σ_m Δ(m)ω^m ∈ F_p`; the system is
+redundant (`3^N` strings, `p` values) and non-positional (places §73), the strings representing `0` are the ternary vectors of the prime
+ideal `𝔭` (§287), and there is no digit calculus: the residue field has `p − 1` units, a tie of two equal residues sums to `2 ≠ 0`, and no
+carry jumps anywhere. The only exact statement is the Poisson count above. **Ternary digits at the field prime are a counting device, not a
+calculus.**
+
+**The ternary digit calculus proper: the ramified prime `3`** `[P]`. Replace the domain by `μ_{3^K}`, the ramified prime by `3`, `π = ζ_{3^K} − 1`,
+`v_π(3) = 2·3^{K−1} =: τ` (one turn), residue field `F_3`, digits `{0, 1, 2}` or balanced `{−1, 0, 1}`. Then, mechanism for mechanism:
+- *carries jump a turn:* `3 = επ^{τ}`, so below one turn the digit of a sum is the digit-sum modulo `3`; the first digit of every record is
+  `C(t, j) mod 3`, Lucas in base three;
+- *the fold is `x ↦ x³`* with three sheets `{a, ζ₃a, ζ₃²a}` over each base point, a configuration has `2³ = 8` states per fibre, the "pair" is the
+  full triple, the twist is a non-full fibre, and the Milnor square is `Z[C_{3m}] = Z[C_m] ×_{F_3[C_m]} Z[ζ_{3m}]` (§282);
+- *the carries of the domain* are `⊕_{d<n}Z[ζ_d]/(n/d)` with `n = 3^K` (§290), the minimal relation is the three-term coset sum
+  `1 + ζ₃ + ζ₃² = 0`, and the kernel of the DFT modulo `3^r` is `(N_r, 3N_{r−1}, …, 3^{r−1}N_1, 3^r)` with `N_s` the norm of the subgroup of order `3^s`;
+- *ties:* a tie gains iff the residues sum to zero in `F_3`; all roots of unity have residue `1`, so **two-term ties never gain and three-term
+  ties do**; the geometric three-term tie `1 + ζ^c + ζ^{2c} = (1 − ζ^{3c})/(1 − ζ^c)` gains `3^{v₃(3c)} − 3^{v₃(c)} = 2·3^{v₃(c)} ≤ 2·3^{K−2} = τ/3`:
+  **the third-turn law**; a general `m`-term tie gains the layer-one depth of its phase multiset and vanishes iff the phases are balanced
+  under rotation by `ζ₃` (the balance theorem for `3`-powers, §263);
+- *arcs:* `e_j(arc) = ζ^{…}[t; j]_ζ` as before, with `v_π(1 − ζ^m) = 3^{v₃(m)}`, so
+  `v_π(e_j(arc_t)) = S₃(t) − S₃(j) − S₃(t − j) = 2·Σ_{b≥1} 3^{b−1}·carry_b(j, t − j)` (carries of `j + (t − j)` in base `3`): the **`3`-adic Kummer theorem
+  with weights `2·3^{b−1}`**, top carry a third of a turn.
+At a general prime `q` and domain `μ_{q^K}`: weights `(q − 1)q^{b−1}`, the top carry costs `τ/q`, two-term ties gain iff `q = 2`, `q`-fold ties always
+gain, and the sheets are `q` per base point. **The `2`-power domain is the extreme case: two sheets, two-term relations, and the only residue
+field in which every two-term tie gains**; that is why its digit calculus is the most rigid, why its accidents are pairs, and why its
+half-turn law is the sharpest of the `1/q`-turn laws.
+
+**What it says to the prize** `[D]`. The ternary string is the right coordinate for *all* configurations with a given paired part (binary
+sheets were the full-support case), the locator factorisation is exact in it, and the odd moments see the twist and nothing else. At the
+field prime ternary digits count (the free layer, the bottom family) but do not calculate, and the thinness obstruction is unchanged. The
+calculus exists at the ramified prime of whichever prime power the domain is, with `q`-fold ties and `1/q`-turn laws, and the `2`-power case
+is its most rigid instance. The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*

@@ -3051,3 +3051,22 @@ phases and a fixed parity of the cyclotomic factors. It is affine in the arc sta
 **What remains.** A vanishing record needs every digit below a turn to vanish, `h` parity equations on the profile and the starts, the first
 two now written down. The pair-free conjecture at the middle layers is the claim that no pair-free set satisfies them all. At an odd
 prime none of this exists: many units, no gain at ties, no digit addition. The prize is not proved.
+
+## 103. Ternary digits
+
+**At the field prime they count, they do not calculate.** Every antipodal pair of the polygon is in one of four states; the pair state
+descends, and the other three make a ternary digit per base point, the layer-one imbalance. The locator of any configuration is the folded
+locator of its pairs, times the square root of the folded locator of its twist's support, times the exponential of the signed odd moments
+of the ternary string; and the odd moments vanish exactly when there is no twist. The ternary moment map is linear, its Fourier transform
+is a product of `1 + 2cos`, the free layer with the digit zero allowed, and the bottom family of the attack, `3^{N/2}/N`, is the ternary cube
+at rung one modulo rotation. But a ternary cube is as thin in moment space as a binary one, so Fourier counts nothing, and in base `ω` the
+digit set `{−1, 0, 1}` is redundant and non-positional with a residue field of `p − 1` units: ties do not gain and no carry jumps. A counting
+device, not a calculus.
+
+**At the ramified prime of a `3`-power domain they calculate.** Replace the polygon by `μ_{3^K}` and the prime `2` by `3`: three sheets per base
+point, the fold `x ↦ x³`, the three-term coset sum as the only relation, carries that jump a turn of `2·3^{K−1}`, digits that add modulo three
+below a turn, first digit `C(t, j)` modulo three, arcs whose depth is Kummer's carries in base three weighted by `2·3^{b−1}`, a top carry
+worth a third of a turn, and ties that gain only in threes. At a general prime `q` the weights are `(q − 1)q^{b−1}`, the top carry is a `q`-th of
+a turn, and only `q`-fold ties gain. The `2`-power domain is the extreme: two sheets, pair relations, and the only residue field where every
+two-term tie gains. That is why its calculus is the most rigid, its accidents are pairs, and its half-turn law is the sharpest. The prize
+is not proved.
