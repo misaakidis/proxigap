@@ -14866,5 +14866,55 @@ prize is now: paired census (Burnside, exact) `+` mixed census (`P ⊔ U`, the t
 `hg` parity equations; the one-turn principle says `2^{−h}` of them, which at the answer point is below one for `g ≥ 2`. The field half is
 unchanged. The prize is not proved.
 
+## 317. The first turn of an exact witness: digit zero is the Lucas string of `t` convolved with the words, so a pencil whose two rows are not proportional modulo `2` on the window has no exact witness of size `t` at all (at the answer point `t` is odd, every witness has an odd twist, and a one-class pencil with `(a − b)/8192` odd has none); modulo `2` the records of `P ⊔ U` are those of `F_{P²}(X²)·F_U(X)`, the fold of the pairs joined with the twist, so descending configurations pass the first turn by descent down to the bottom, which is the attack census; for pair-free sets the digit-`k` condition is a pencil combination of binomials times a Lucas statistic of order `k`, so the first-turn count is `2^{−(number of non-degenerate digits)}·C(h, t)`, and a pencil is structured exactly when it is degenerate at many digits `[P]` / `[D]`, symbolic only, no harness
+
+**Digit zero of an exact witness is about the pencil, not the configuration** `[P]`. An exact witness `E` of size `t` has all `2 × 2` minors of its
+window matrix equal to zero, hence zero in `R = F_2[ε]/ε^h`, hence zero modulo `ε`. Modulo `ε` every vertex is `1`, so `e_j(E) ≡ C(t, j)`, and for
+integer words with coefficient vectors `ā¹, ā²` the rows modulo `ε` are the mod-2 convolutions `c_i = Σ_j ā¹_{i−j}C(t, j)`, `c'_i = Σ_j ā²_{i−j}C(t, j)`
+(for monomials `x^a, x^b`: `c_i = C(t, s + i)`, `c'_i = C(t, s + d + i)` mod `2`, `d = a − b`). All minors vanish modulo `ε` iff the two binary strings
+`(c_i)_{i∈J}`, `(c'_i)_{i∈J}` are proportional over `F_2`: equal, or one identically zero. **A pencil whose Lucas-convolved rows are not
+proportional on the window has no exact witness of size `t`, for any configuration whatever.** At the answer point `t = 516095` has bits
+`{0, …, 12} ∪ {14, …, 18}`, so `C(t, j)` is odd iff bit `13` of `j` is clear; a one-class pencil with `d = 8192k` shifts bit `13` by `k`, so for `k` odd the
+two rows are complementary on a window that straddles a multiple of `8192` (every window of `8193` consecutive layers does), rank two, **no
+exact witnesses**; for `k` even the rows coincide and digit zero passes for every configuration. This is the `2`-core parity of §311 (free
+single twist iff the longer column is even) read at digit zero. Since `t` is odd, no paired configuration has size `t`, and every witness at
+the answer point is `P ⊔ U` with `|U|` odd.
+
+**The first turn of a mixed configuration descends** `[P]`. For `E = P ⊔ U`, `P` paired, in `R` the two points of a pair have the same image
+(`u_{a+h} = u_a(1 + ε^h) = u_a`), so the pair contributes `(1 + u_aX)² = 1 + u_a²X²`, and
+
+    F_E(X) ≡ F_{P²}(X²) · F_U(X)   (mod 2) ,   F_{P²}(Y) = Π_{y∈P²}(1 + u_y^{(h)}Y) ,   u_y^{(h)} = (1 + ε²)^{y} ,
+
+the generating function of the folded paired part at level `h` (in the subring `F_2[ε²] ≅ R_h`) joined with the twist points at level `n`. For
+`U = ∅` this is the Graeffe first digit `e_j(E) ≡ [j even]e_{j/2}(P²)`. For the attack's `U = {x}`, `e_j(E) ≡ e_{j/2}(P²)` at even `j` and `u_x e_{(j−1)/2}(P²)`
+at odd `j`: consecutive columns of the window matrix are proportional (factor `u_x`), and the rank-one condition modulo `2` is the rank-one
+condition of the folded matrix `[e_{j'}(P²); e_{j'+d/2}(P²)]` on the half window at level `h`, in `R_h`. So **the first turn of a configuration
+with a single twist is the first turn of its fold on the halved window**, and iterating to the level where the rung is one, every descending
+configuration passes the first turn: the attack census `C(128, 63)` passes by descent, as it must. The first turn is "one turn's worth" only
+on the part of the configuration that does not descend.
+
+**Pair-free sets, digit by digit** `[P]` / `[D]`. For `M ⊂ Z/h` of size `t` (all singles), the digit-`k` coefficients of the window matrix are the
+Lucas statistics of order `k` of `M` (§314): digit one of `e_j(M)` is `C(t − 1, j − 1)σ(M)`, `σ(M)` the parity of odd exponents; digit two involves
+the parity of exponents `≡ 2, 3 mod 4` together with `C(t − 2, ·)`-type binomials; digit `k` sees `M` modulo `2^{⌊log₂k⌋+1}`. Given digit zero
+passes (rows equal, say), the digit-one minors are `σ(M)·[c_i(C(t−1, s+i'−1) + C(t−1, s+d+i'−1)) + c_{i'}(C(t−1, s+i−1) + C(t−1, s+d+i−1))]`, i.e.
+**(a combination of binomials fixed by the pencil) × (a Lucas statistic of `M`)**, and the same shape persists at every digit. So each digit
+either imposes one parity condition on `M` (the statistic must vanish: half of the sets) or none (the pencil's combination vanishes: a
+*degenerate digit*). Hence
+
+    first-turn count over pair-free sets  ≈  2^{−(number of non-degenerate digits of the pencil on the window)} · C(h, t) ,
+
+exactly `2^{−h}C(h, t)` for a pencil non-degenerate at every digit, which is the one-turn principle, and larger for degenerate pencils.
+**A pencil is structured exactly to the extent that its binomial combinations vanish at many digits**, and the attack pencil, whose
+mixed witnesses need every single point `x` to work, must be degenerate at digit one (otherwise the odd-exponent half of its free points
+would fail the second turn there); whether it is degenerate on pair-free sets at all digits, which would make its pair-free first-turn
+count the full `C(h, t)`, is a question about `q`-binomial minors at `q = 1 + ε`, nonzero on arcs by §292, so no.
+
+**Where the exact half stands** `[D]`. Paired-descending witnesses: Burnside, exact; mixed witnesses with a single twist: free, same `γ` as
+their closure, so no new `γ`'s (§311); higher twists: priced; pair-free witnesses: at most one sheet pattern per first-turn multiset (§316),
+and the first-turn multisets are `2^{−(non-degenerate digits)}` of all `t`-subsets of the half polygon. The exact census of every integer pencil
+is therefore the descending census plus `2^{−(non-degenerate digits)}·C(h, t)`, and the remaining question of the exact half is a count of
+degenerate digits, a finite computation of binomial combinations per pencil: for the answer point's budget it suffices that fewer than
+`h − 4` of the `h` digits are degenerate on the pair-free sets. The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*

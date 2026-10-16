@@ -3332,3 +3332,23 @@ balanced, which it cannot. So the set is empty: the forces of a pair-free config
 integer pencil are bounded by the number of `t`-subsets of the half polygon whose window histograms are all even: a first-turn count on
 sets, one level down, with no sheets in it. The answer point's window contains the three layers. The exact half now rests on that one
 count. The prize is not proved.
+
+## 117. The first turn, and who passes it
+
+**Digit zero is about the pencil.** Modulo the uniformiser every vertex is one, every record is a binomial coefficient of `t`, and the two
+rows of a window matrix are the words convolved with the Lucas string of `t`. If those two binary strings are not proportional on the
+window, no configuration of size `t` is an exact witness, whatever it is. At the answer point `t` is odd, so no paired configuration has the
+right size and every witness carries an odd twist; and a one-class pencil whose offset is an odd multiple of the period has complementary
+rows on every window and no witnesses at all. The free single point of §111 is this parity read at digit zero.
+
+**Descending configurations pass by descent.** Modulo two a pair is a double, a double is a vertex of the fold, and the records of a
+paired part with a twist are the records of the fold joined with the twist. With a single twist point the window's columns pair up
+proportionally and the first turn is the first turn of the fold on the halved window; down the tower to the bottom, where the rung is one,
+everything passes. That is the attack census, passing the first turn as it must.
+
+**Pair-free sets pay digit by digit.** Each digit of the first turn is a combination of binomials fixed by the pencil times a Lucas statistic
+of the set; a digit where the pencil's combination vanishes costs nothing, every other digit costs one parity. The pair-free first-turn
+count is one half per non-degenerate digit, `2^{−h}` of the sets for a pencil non-degenerate everywhere, more for a degenerate one. A pencil is
+structured exactly in the measure of its degenerate digits, and the attack pencil is degenerate at digit one by necessity. What remains
+of the exact half is the count of degenerate digits of a pencil on pair-free sets: a finite computation, and for the budget it suffices that
+fewer than `h − 4` of the `h` digits are degenerate. The prize is not proved.
