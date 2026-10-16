@@ -14350,5 +14350,62 @@ generator's subset sums are pseudorandom at the critical scale (F), with the res
 digit framing makes the two halves clean and separates them by one line, "the digits of the vertex are the digits of the exponent at `2` and
 not at `p`"; it does not shorten the proof of either. The prize is not proved.
 
+## 307. Resonant primes, explored: the additive angles of the `N`-gon are the orbit of `1/p` under the circle map `x ↦ ωx`, resonance is low entropy of that map (a primitive root with a small rational representative, equivalently a two-term short vector of `𝔭`), the vertices are powers of two iff `N | ord_p(2)` and then the angles are samples of the binary expansion of `1/p` at spacing `ord_p(2)/N`, sparse primes are resonant by construction with explicit short vectors from the base-`2^r` expansion of `p`, orphans at a resonant prime are histogram imbalances equal to short vectors up to the affine group, and above the critical level `N* ≈ 2log₂p` every prime is resonant, which is exactly where the prime averaging of §288 stops `[P]` / `[D]`, symbolic only, no harness
+
+**The angles are an orbit** `[P]`. Let `ω ∈ F_p` have order `N` and `θ_m = {ω^m/p} ∈ R/Z` be the additive angle of the vertex (§287). Then
+`θ_{m+1} = {ω·θ_m}`: **the angles of the polygon are the orbit of the point `1/p` under the expanding circle map `x ↦ ωx mod 1`**, periodic of
+period `N`, with `ω` read as its least positive residue. The map has entropy `log ω`, and the orbit of a point with denominator `p` is
+"random" when `ω` is of size `p` and structured when `ω` is small. Rational reconstruction says every residue has a representative `a/b` with
+`|a|, |b| ≤ √p`; the lattice `{(x, y) : x + yω^u ≡ 0 mod p}` on two positions `{0, u}` has determinant `p` and shortest vector `(−a, b)` for the best
+such representative of `ω^u`. So **lattice resonance at level `N` in its two-term form is a primitive `N`-th root of unity with a rational
+representative `a/b`, `a² + b² ≪ p`**, a vector of `𝔭_N` of norm `√(a² + b²)` on two positions; the general form is `λ₁(𝔭_N) ≪` the Gaussian value
+`√(N/(4πe))·p^{2/N}` (§§55, 287). Goldilocks: `ω = 8` at level `64`, representative `8/1`, vector `(−8, 1)` of norm `8` against `√p = 2^{32}`.
+
+**Powers of two, and the binary digits of `1/p`** `[P]`. The vertices of `μ_N` are powers of `2` iff `μ_N ⊆ ⟨2⟩` iff `N | e := ord_p(2)`, and then
+`ω = 2^r` with `r = e/N` (up to the Galois choice of generator), `θ_m = {2^{rm}/p}`, which is the binary expansion of `1/p` (period `e`) shifted by
+`rm` digits: **the additive angles of the `N`-gon are `N` equally spaced samples of the binary digits of `1/p`, at spacing `r = e/N`.** The
+*radix arc* is the set of vertices that are honest powers of two below `p`, `{m : rm < log₂p}`, of length `⌊log₂p/r⌋ = ⌊N·log₂p/e⌋`; on it the
+angles form the geometric progression `2^{rm}/p` and the Gauss period `Σ_m e(θ_m)` has a constructive block of that length. Resonance of
+this kind needs `r < log₂p`, i.e. `N > e/log₂p`: only the largest `2`-power divisors of `ord_p(2)` can be radix levels. Goldilocks (`e = 192`,
+`log₂p = 64`): levels `4, …, 64` with `r = 48, …, 3` and radix arcs of lengths `1, 2, 5, 10, 21`; the `64`-gon is a third radix (places §53).
+BabyBear (`e = 15·2^{26}`, `log₂p = 31`): only `N = 2^{26}`, `r = 15`, arc of length `2`; KoalaBear (`e = 127·2^{20}`): `r ≥ 127`, arc of length `1`:
+both non-resonant, as §53 found. For `N ∤ e` the vertices are not powers of two, `ω = g^{(p−1)/N}` for a generator `g`, and the orbit of `1/p`
+under `×ω` has no relation to the binary digits of `1/p`.
+
+**Sparse primes are resonant by construction** `[P]`. If `p = Σ_i c_i2^{n_i}` is sparse in base `2` (Proth `k·2^m + 1`, Solinas `2^a − 2^b + 1`, Fermat,
+Mersenne-type, the NTT-friendly primes, chosen for fast reduction) and `N | e` with `r = e/N`, write `n_i = rq_i + s_i`, `0 ≤ s_i < r`; then
+`Σ_i c_i2^{s_i}·ω^{q_i} ≡ 0 mod p` is a vector of `𝔭_N` with entries `c_i2^{s_i}` on the positions `q_i`: **the base-`2^r` expansion of `p` is a short vector
+of the ideal, of norm `(Σ_i c_i²4^{s_i})^{1/2}`, short whenever the binary terms of `p` sit near multiples of `r`.** Goldilocks in base `8`:
+`2^{64} = 2·8^{21}`, `2^{32} = 4·8^{10}`, giving `2·ω^{21} − 4·ω^{10} + 1 ≡ 0`, norm `√21` (§55). The deployed primes are resonant to the extent of
+their sparsity and of the alignment of their binary terms with the spacing `r`.
+
+**Orphans at a resonant prime** `[P]` / `[D]`. A record `e_j(E) = Σ_m A_j(m)ω^m` vanishes at `𝔭` iff the string `A_j` lies in `𝔭_N` (as a lattice
+on `Z/N`), iff its imbalance `Δ_j = A_j(m) − A_j(m + N/2)` lies in `𝔭_N` modulo balanced strings (§287). A short vector `v` of `𝔭_N` therefore
+produces an orphan at layer `j` exactly when some configuration has `Δ_j(E)` equal to `v` up to the affine group of `Z/N` (rotations and Galois
+dilations, which preserve `𝔭_N` up to conjugation) and modulo balanced strings. For Goldilocks at level `64` the radix vector reads, on `Z/32`,
+`Δ = (1 at 0, −4 at 10, 2 at 21)`: an orphan exists at layer `j` iff some `E ⊂ μ_{64}` has that layer-`j` imbalance up to the affine group. Layer `1`
+is impossible (imbalances are in `{−1, 0, 1}`); higher layers are a finite check, and the measurement of §55 (no short vector of `𝔭_{64}` shorter
+than generic) and check B of §272 (orphan rates `0.95–1.07` of expectation at primes `≡ 1 mod 64`, including the resonant `257` and `641`) say
+that this resonance is too weak to show. **Resonance produces orphans only when a short vector of the ideal is the imbalance of a
+histogram; the radix vectors of the deployed primes have entries `2, 4` at positions that no low-layer histogram realises.**
+
+**The critical level** `[P]` / `[D]`. In the coefficient embedding `𝔭_N` is a lattice of rank `N/2` and determinant `p`, so the Gaussian
+heuristic gives `λ₁ ≈ √(N/(4πe))·p^{2/N}`: for `N/2 < log₂p` the factor `p^{2/N}` is large and short relations are exceptional; for `N/2 > log₂p` it is
+below `2` and **every prime has relations among its `N` vertices of norm `O(√N)`**: resonance is universal above `N* := 2log₂p` (`512` at
+`p ≈ 2^{256}`). This is the same threshold as §288's: prime averaging controls the levels where configurations are fewer than primes,
+`2^N < 2^{log₂p}·…`, i.e. `N ≲ 256–512`, and fails above, where the rung (`≥ 4`) must do the work. Both say that below `N*` the field has more
+bits than the level has degrees of freedom, so generic primes are rigid and the rare resonant ones are the sparse primes; above `N*` the
+level has more degrees of freedom than the field has bits, every prime has short vertex relations, the free layers are full, and only
+the rung keeps the count down. The attack's bottom level `128` and the rung-two level `256` lie below `N*`; the universally resonant levels
+are those where the heuristic is `2^{−256}` and below.
+
+**Two kinds of resonance and their certificates** `[D]`. *Lattice resonance* (a short vector of `𝔭_N`, independent of the pencil) is decidable
+per prime and level by lattice reduction in dimension `N/2`, feasible for `N ≤ 1024`: a finite certificate that a given field is not radix at
+the levels below `N*`, which is the check the prize's named fields deserve (§53 asked for it at Goldilocks levels `16` and `64`). *Family
+resonance* (`p | R_N` for the resonance integer of a specific pencil family, §288) has no small certificate and density `≤ 2^{−93}`. Lattice
+resonance makes family resonance likely but not certain, and family resonance can occur without lattice resonance. For the prize: a
+non-resonant certificate at levels `≤ 512` for the deployed field, plus the rung above, is the field half for the attack families; for
+general pencils the question is unchanged. The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*

@@ -3132,3 +3132,25 @@ power generator `m ↦ ω^m` with histogram weights hit zero no more often than 
 field elements; resonant primes are where the generator has digit structure and the claim can fail. The inverse theorem is a reverse
 Hensel, many residue zeros forcing an integer zero, and no such lifting principle exists: it is a count. The framing makes the two halves
 clean and names the one line that separates them; it does not shorten either proof. The prize is not proved.
+
+## 107. Resonant primes
+
+**What a resonant prime is.** The additive angles of the polygon are the orbit of `1/p` under multiplication by `ω` on the circle, a
+periodic orbit of an expanding map whose entropy is the size of `ω`. When `ω` is small the orbit is structured, when `ω` is of the size of `p`
+it is random; every root of unity has a rational representative of size `√p`, and resonance is a representative far smaller than that: a
+two-term short vector of the prime ideal. The vertices are powers of two exactly when the level divides the order of two, and then the
+angles are samples of the binary digits of `1/p` at a spacing of the order divided by the level; the radix arc, where the vertices are honest
+powers of two below `p`, has length the field's bit size over that spacing. Goldilocks has a radix arc of `21` vertices at level `64`;
+BabyBear and KoalaBear have none worth the name.
+
+**Who is resonant.** The sparse primes, Proth and Solinas, chosen for fast reduction: the base-`2^r` expansion of `p` is a short vector of the
+ideal at every level that divides the order of two, short in proportion to the sparsity and to how well the binary terms of `p` align with
+the spacing. The deployed primes are resonant by construction, weakly.
+
+**What resonance does.** It produces an orphan at a layer only if the short vector is the imbalance of a histogram up to rotation and
+dilation; Goldilocks' radix vector has entries `2` and `4` that no low-layer histogram realises, and the measurements agree. It raises the
+Gauss period by the length of the radix arc. And it has a critical level: once the level exceeds twice the bit size of the field, every prime
+has short relations among its vertices, resonance is universal, and it is exactly there that the averaging over primes stops working and
+the rung alone keeps the count down. Below that level generic primes are rigid and the resonant ones are the sparse ones; a lattice
+reduction in dimension half the level certifies a field non-resonant there, which is the check the named fields deserve. The prize is not
+proved.
