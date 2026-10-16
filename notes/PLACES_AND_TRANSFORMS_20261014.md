@@ -2944,3 +2944,23 @@ a given prime and for general pencils.
 **One obstruction.** The set of configurations is thin: `2^h` sheet patterns in a moment space of `p^{h/2}` points. Every analytic method
 fails on that thinness, every algebraic method sees only the torus, and the two have no theorem in common. Framework §297 has the table.
 The prize is not proved.
+
+## 98. Regular means commuting with the fold
+
+**How far the regularity goes.** The smooth domain is the domain on which one operation, squaring, halves everything at once: the group,
+the code at its rate, the words, the pencils with their parameter, the group ring through the Milnor square, the carries one digit at a time,
+the records by Graeffe, the uncertainty principle along the chain, the orbits of the shift. Every function on the domain and every module
+over its group ring inherits this, and for every one of them the chain has an exact theorem. Ideals apply directly in five places, all
+proved: the relation ideal is the antipode, the prime ideals are the places where configurations are pierced, the carry ideals are the
+weighted subgroup norms, the Fitting ideals are piercing and linking, and the folding ideals of the group ring, the isotypic components of
+subgroups, are where the attacks live. The code is an ideal, the error spaces are spans of group elements, the two bases are mutually
+unbiased, and every sum of the two is direct, so the family the line must avoid is perfectly uniform.
+
+**Where it stops.** A configuration is a subset, not a function, and a subset commutes with the fold only through the norm of its
+indicator, which sees the pairs and loses the rest. The configuration space is a cube bundle over the tower: a base of folded multisets,
+on which all the regular structures act, and fibres that are sheet cubes, on which nothing acts but the flips. Both lemmas live in the
+fibres. The intuition that the domain is the most regular object in mathematics is correct and complete, and it is exactly why the exact
+half is done; the prize quantifies over subsets and over all lines, and a subset of a regular object has no regularity of its own. The
+same is true of cap sets, sum-free sets and Freiman's theorem: symmetry names the extremals, and proving them extremal takes another
+idea. In the language of ideals the inverse theorem reads: the only lines with many witnesses are, up to a negligible census, the lines of
+the folding ideals. That is the right statement, and it is open. The prize is not proved.
