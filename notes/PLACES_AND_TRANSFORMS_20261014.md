@@ -3070,3 +3070,21 @@ worth a third of a turn, and ties that gain only in threes. At a general prime `
 a turn, and only `q`-fold ties gain. The `2`-power domain is the extreme: two sheets, pair relations, and the only residue field where every
 two-term tie gains. That is why its calculus is the most rigid, its accidents are pairs, and its half-turn law is the sharpest. The prize
 is not proved.
+
+## 104. Binary and ternary
+
+**One pair, one butterfly.** A pair of antipodal vertices carries two bits, present or absent on each side. Their sum is the count, `0`, `1`
+or `2`; their difference is the ternary digit, `−1`, `0` or `1`; and the count and the digit have the same parity. That butterfly on two bits is
+the whole correspondence: binary is the sheet, ternary is sheet-or-absent, and the fourth state, the full pair, is the one the fold
+removes. The ternary cube is the union over twist supports of binary cubes.
+
+**Two towers.** Iterating fold and imbalance without twiddles gives digit sets that grow, `2, 3, 5, 9, …` values, and the `k`-fold imbalance at
+a base point is the sum over its fibre weighted by Thue–Morse, the all-ones Walsh character of the bits: zero on a full fibre, maximal on the
+Thue–Morse set, which is the configuration twisted at every level. Iterating with twiddles gives the records, the DFT on the fibres. The
+two towers coincide at the first level, differ from the second, and agree modulo `π` at every level, because every twiddle is `1` modulo
+`π`: the Walsh picture of a configuration is the first digit of its record picture.
+
+**One carry.** In the uniformiser, `1 + 1` is a carry that climbs one turn; in the vertex, `1 + 1` is a `+1` here and a `−1` at the antipode. Both
+are `2 = 1 − ζ^h`: a turn is the antipode. Binary is the positional reading, ternary the cyclic one, and the fold is the change of base
+between them. At the field prime the two readings fall apart, since there is no uniformiser, which is why no digit step crosses from `2`
+to `p`. The prize is not proved.

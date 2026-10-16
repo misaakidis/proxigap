@@ -14177,5 +14177,58 @@ field prime ternary digits count (the free layer, the bottom family) but do not 
 calculus exists at the ramified prime of whichever prime power the domain is, with `q`-fold ties and `1/q`-turn laws, and the `2`-power case
 is its most rigid instance. The prize is not proved.
 
+## 304. The correspondence between binary and ternary digits: per pair it is the integral butterfly on two bits, `(b₊, b₋) ↦ (b₊ + b₋, b₊ − b₋)`, count and ternary imbalance with `count ≡ imbalance mod 2`; iterated without twiddles it is the Walsh hierarchy whose `k`-th digit set is `{−2^{k−1}, …, 2^{k−1}}` and whose `k`-fold imbalance is the Thue–Morse-weighted fibre sum, iterated with twiddles it is the records, and the two agree modulo `π` at every level; the binary carry `1 + 1 = επ^h` (positional, one turn up) and the ternary carry `1 + 1 = 1 − ζ^h` (cyclic, an antipodal dipole) are the one identity `2 = 1 − ζ^h` in two digit systems, so a turn is the antipode; and the ternary cube is the union over twist supports of binary cubes `[P]`, symbolic only, no harness
+
+**One pair, two bits, one butterfly** `[P]`. Over a base point `y ∈ μ_h` a configuration has two bits, `b₊ = 1_E(a_y)` and `b₋ = 1_E(−a_y)`. The
+integral butterfly of §282 applied to them,
+
+    (b₊, b₋)  ↦  ( F = b₊ + b₋ ∈ {0, 1, 2},  Δ = b₊ − b₋ ∈ {−1, 0, 1} ) ,   F ≡ Δ (mod 2) ,
+
+is the correspondence: the *count* `F` is the fold of the indicator (how many of the pair are in `E`), the *ternary digit* `Δ` is its imbalance
+(§303), and the Milnor congruence is the statement that `(F, Δ)` ranges over exactly the four pairs `(0,0), (1,1), (1,−1), (2,0)`. The binary sheet
+cube `{±1}^Y` of §296 is the slice `F = 1` (every base point of `Y` carries exactly one sheet); the ternary cube `{−1, 0, 1}^{μ_h}` adds the state
+`F ∈ {0, 2}` as the digit `0`, and `F` tells which: **the ternary cube is the disjoint union over twist supports `S ⊆ μ_h` of the binary cubes
+`{±1}^S`**, the support being the fold of the twist and the sign being the sheet. So "binary" is the sheet, "ternary" is sheet-or-absent, and
+the fourth state, the full pair, is the one that descends. In the locator (§303) the three factors are the three readings: pairs give
+`Π(1 − yX²)`, supports give `√Π(1 − yX²)`, signs give the exponential of the signed odd moments.
+
+**Iterating without twiddles: the Walsh hierarchy and Thue–Morse** `[P]`. Fold and imbalance applied again to a level-`k` string with digits in
+`{−D, …, D}` give digits in `{−2D, …, 2D}`: the digit sets of the untwiddled tower are `{0,1}`, `{−1,0,1}`, `{−2,…,2}`, …, `{−2^{k−1}, …, 2^{k−1}}`, of
+sizes `2, 3, 5, 9, …, 2^k + 1`. The `k`-fold imbalance of the indicator at a base point `y` of the `k`-th folded polygon is a signed count over the
+fibre `x₀(y)·μ_{2^k}`, the sign at `x₀ζ_{2^k}^m` being the product of the branch signs along the path, one per bit of `m`:
+
+    Δ_k(y) = Σ_{m ∈ Z/2^k} (−1)^{s₂(m)} · 1_E( x₀(y) ζ_{2^k}^m ) ,
+
+**the Thue–Morse character of the fibre**, the all-ones Walsh character of the bits of `m`. A full fibre (periodic configuration) has `Δ_k = 0`
+for all `k ≥ 1`; the Thue–Morse set on the fibre (the `m` of even digit sum) has `|Δ_k| = 2^{k−1}`, the maximum: it is the configuration twisted
+at every level, the opposite of a comb, and the canonical automatic sheet pattern of §300. The `k`-fold imbalances of all the strings of a
+configuration are the coefficients of its Walsh–Hadamard transform along the fibres, `H^{⊗k}` on the bits of `m`.
+
+**Iterating with twiddles: the records** `[P]`. The record `e_1(E) = Σ_{x∈E}x` grouped by pairs is `Σ_{m<h}Δ₁(m)ζ^m`, the ternary string read in
+base `ζ`; grouping again uses `ζ^{m+h/2} = iζ^m`, so the next level's digits are `Δ₁(m) + i·Δ₁(m + h/2) ∈ Z[i]`, and after `k` levels the digits are
+in `Z[ζ_{2^k}]`: the twiddled tower is the DFT on the fibres, the FFT with its twiddle factors (places §73), and its outputs are the records
+rather than integers. The two towers coincide at the first level (`twiddle = −1`) and differ from the second on (`i` against `−1`); **they
+agree modulo `π` at every level**, since every twiddle `ζ_{2^k} ≡ 1 mod π`, which is the Milnor congruence iterated: the Walsh hierarchy of a
+configuration is the first digit of its record hierarchy. This is the exact relation between the lane's sheet-cube and Walsh ("charges")
+computations and its records.
+
+**One identity, two carries** `[P]`. In base `π` with digits `{0, 1}` the carry is `1 + 1 = 2 = επ^h`, one full turn up (§302). In base `ζ` with
+digits `{−1, 0, 1}` the carry is `1·ζ^m + 1·ζ^m = ζ^m − ζ^{m+h}`, a `+1` here and a `−1` at the antipode, an *antipodal dipole*, and the
+representation of zero is `ζ^m + ζ^{m+h} = 0`, the antipodal annihilation of places §74. Both are the single identity
+
+    2 = 1 − ζ^h = (1 − ζ)(1 + ζ + … + ζ^{h−1}) = π^h · ε ,
+
+read positionally (a carry climbs `h` positions) or cyclically (a carry crosses `h` vertices): **a turn is the antipode.** The binary digit
+system is the positional expansion in the uniformiser, the ternary one is the cyclic expansion in the vertex, and the fold tower is the
+sequence of changes of base `ζ_{2^k} ↦ ζ_{2^{k−1}}` that relate them, each change costing one twiddle. At the field prime the same two systems
+exist (binary: the Teichmüller digits of §287; ternary: base `ω`), but the identity `2 = 1 − ω^h` holds in `F_p` without a uniformiser, so the
+cyclic carry is an element of the prime ideal `𝔭` and the positional carry is the ordinary carry of base `p`; the two are unrelated there,
+which is the "no digit step between places" of §274 once more.
+
+**At the ramified primes** `[P]`. The binary/ternary pair is also the pair of ramified calculi of §303: digits `{0, 1}` with residue field `F_2`
+and two sheets at the prime `2`, digits `{0, 1, 2}` with residue field `F_3` and three sheets at the prime `3`; two-term relations against
+three-term ones, half-turn against third-turn laws. The ternary *configuration* digit at `2` (`Δ ∈ {−1, 0, 1}`) and the ternary *valuation*
+digit at `3` are different objects: the first counts sheets of a pair, the second is a residue in `F_3`. The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
