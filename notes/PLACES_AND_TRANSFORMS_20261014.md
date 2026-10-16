@@ -2964,3 +2964,25 @@ half is done; the prize quantifies over subsets and over all lines, and a subset
 same is true of cap sets, sum-free sets and Freiman's theorem: symmetry names the extremals, and proving them extremal takes another
 idea. In the language of ideals the inverse theorem reads: the only lines with many witnesses are, up to a negligible census, the lines of
 the folding ideals. That is the right statement, and it is open. The prize is not proved.
+
+## 99. Residue fields, irreducibles, necklaces and zeta functions
+
+**Three residue fields.** The exact half lives at the generic point, in `Q(ζ_n)`; the digit calculus lives above `2`, where the residue field
+is `F_2` and the local ring is a fat point whose nilpotents are the carries; the prize is stated above `p`, in `F_p`, where piercing is a
+statement in the residue field and the bad `γ` is a residue-field point of the parameter line. A configuration is a closed point of the
+configuration scheme, its residue field is its field of moduli, and the rational points, the configurations stable under every Galois
+dilation, are the unions of shells: the attacks are the rational points.
+
+**One map, two domains.** On exponents the Frobenius of `F_2` is doubling. For odd `n` doubling is a permutation, its cycles are necklaces,
+each necklace is an irreducible factor of `X^n − 1` over `F_2`, the prime `2` is unramified, Frobenius lifts exist, and there is no fold. For a
+`2`-power doubling is a contraction to zero, its paths are the fold tree, `X^n − 1` is `(X − 1)^n`, one fat point, the prime `2` is totally
+ramified (Eisenstein, which is Gauss's lemma), and there is no Frobenius lift. Each domain has one of the two structures, never both. The
+smooth domain traded the Frobenius for the fold, and that trade is the whole shape of the chain.
+
+**Necklaces on a chain.** Shift orbits of configurations are necklaces; the Möbius function of the divisor chain of `2^K` has one nonzero
+step, so inversion is a single difference and the census by stabiliser is "all minus one fold down", level by level: the telescope.
+
+**Zeta functions.** The polygon scheme's zeta function is the product of the cyclotomic Dedekind zetas with `K` Euler factors at `2` removed
+by the gluing; the configuration scheme's is a product of Dedekind zetas of fields of moduli. Both are blind to the nilpotents above `2`,
+which is everything the lane computes, and neither sees the configurations as anything but closed points. Every zeta function in the
+problem is a known object; the difficulty is a thin subset of rational points, which no zeta function counts. The prize is not proved.

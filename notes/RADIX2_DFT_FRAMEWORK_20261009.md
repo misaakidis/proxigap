@@ -13890,5 +13890,63 @@ stability statement for the folding ideals: *the only lines with many witnesses 
 components of subgroups.* It is the natural regularity statement, it is consistent with everything measured and proved, and it is open.
 The prize is not proved.
 
+## 299. Five more pages read against the problem (residue fields, irreducible polynomials, Gauss's lemma, the necklace polynomial, the arithmetic zeta function): the three places are three residue fields and piercing is a statement in one of them; `Φ_{2^k}` is Eisenstein at `2`, which is the total ramification and the fat point `(X − 1)^n` over `F_2`; the doubling map on exponents is a permutation with necklace cycles for odd `n` (unramified at `2`, Frobenius lifts, no fold) and a nilpotent contraction for `2`-powers (ramified, the fold tree, no Frobenius); the Möbius function of the chain is one difference, so the necklace census of configurations by stabiliser telescopes; the arithmetic zeta function of the polygon scheme is the product of the cyclotomic Dedekind zetas with `K` Euler factors at `2` removed, blind to the nilpotents that carry the whole 2-adic calculus; and the rational points of the configuration scheme are the Galois shells of the attacks `[P]` / `[D]`, symbolic only, no harness
+
+**Residue fields** `[P]`. The chain's three places are three residue fields of the arithmetic scheme `Spec Z[ζ_n]`: at the generic point the
+residue field is `Q(ζ_n)`, where the exact half lives; at the unique prime `π` above `2` it is `F_2`, with the non-reduced local structure
+`O/2 = F_2[ε]/ε^h` carrying the digits (the residue field itself sees only the first digit); at a prime `𝔭` above `p ≡ 1 mod n` it is `F_p`,
+degree one, where the prize is stated. **Piercing is a statement in a residue field**: the UCT of §282 is the relation complex tensored with
+`k(𝔭)`, and the Ext-dual of §285 is the bad `γ` as a `k(𝔭)`-point of the parameter line. A configuration `E` is a closed point of the scheme
+`V_n` of squarefree degree-`t` divisors of `X^n − 1`, and its residue field is its *field of moduli* `Q(ζ_n)^{G_E}`, `G_E ⊂ Gal(Q(ζ_n)/Q)` its
+Galois stabiliser; `E` is a rational point iff it is stable under every `x ↦ x^u`, i.e. a union of Galois shells (all roots of unity of given
+orders), which are exactly the structured families of the attack census of §116. **The attacks are the rational points of the
+configuration scheme.** The archimedean place has residue field `C`, where records are polygon walks.
+
+**Irreducible polynomials and Gauss's lemma** `[P]`. `Φ_{2^k}(X) = X^{2^{k−1}} + 1` is irreducible over `Z` because `Φ_{2^k}(X + 1) ≡ X^{2^{k−1}} mod 2`
+with constant term `2` (Eisenstein, via Gauss's lemma); the same congruence says the prime `2` is totally ramified in `Z[ζ_{2^k}]`, with the
+uniserial residue ring of §285. So the proof of irreducibility *is* the ramification. Over `F_p` with `n | p − 1` nothing is irreducible, `X^n − 1`
+splits into `n` distinct linear factors, and the polygon is `n` rational points. Over `F_2`, `X^n − 1 = (X − 1)^n`: one irreducible factor with
+multiplicity `n`, the polygon is a **fat point** `Spec F_2[ε]/ε^n`, and the entire 2-adic calculus of the lane lives in its nilpotents. The
+contrast with odd domains is a single map: on the exponents `Z/n`, the Frobenius of `F_2` acts as `m ↦ 2m`. For odd `n` this is a permutation
+whose cycles are the cyclotomic cosets of `2` modulo `n`, the **necklaces** of the page, one irreducible factor of `X^n − 1` over `F_2` per cycle, of
+degree the cycle length (`ord_d(2)`, the period of the binary expansion of `1/d`): the prime `2` is unramified, the residue fields at `2` are
+`F_{2^d}`, Frobenius lifts exist and Buium's calculus works, and there is no fold. For `n = 2^K` the same map is the nilpotent contraction
+`m ↦ 2m → 0`, its "orbits" are the paths of the binary tree to the root, which is the fold tower, the prime `2` is totally ramified, and there
+is no Frobenius lift (§278). **Each kind of domain has exactly one of the two structures: necklaces and a Frobenius at `2`, or the fold tree
+and ramification.** The smooth domain trades the Frobenius for the fold. Gauss's lemma itself is used in the Milnor square (`I ∩ J = 0` in
+§282); the lane's *content* of a record is Gauss's content of the digit string; and the content ideal is multiplicative over a Dedekind
+domain, so `c(Λ_E^{rev}·ŝ) = c(ŝ)` for the full product: **a window gains content, a product does not**, and the key equation is a window of
+infinite content. Coefficient-wise, Gauss's lemma fails ultrametrically: the content of `e_j(E₁ ⊔ E₂) = Σ e_{j₁}(E₁)e_{j₂}(E₂)` is at least the
+minimum over splittings and equal to it unless the minimal terms tie, which is the tie lemma of the lane (§292).
+
+**The necklace polynomial** `[P]`. The shift orbits of `t`-subsets of `μ_n` are necklaces with `t` black beads, and Burnside gives their number
+as `(1/n)Σ_{d | gcd(n,t)} φ(d)C(n/d, t/d)`, the `N_n` of the page with `φ` weights, which is §281's census. The aperiodic ones (Lyndon words,
+trivial stabiliser) are counted by Möbius inversion, and on the divisor lattice of `2^K`, which is a chain, `μ(1) = 1`, `μ(2) = −1`, `μ(2^j) = 0`
+for `j ≥ 2`: the page's `M_{p^N}(α) = (α^{p^N} − α^{p^{N−1}})/p^N` with `p = 2`. **Möbius inversion on the chain is one difference**: the number of
+configurations with stabiliser exactly `μ_{2^j}` is `C(n/2^j, t/2^j) − C(n/2^{j+1}, t/2^{j+1})`, "all minus one fold down", and the census by
+stabiliser telescopes with no alternating sums, which is the combinatorial form of the telescope of §280 and of "the subgroup lattice is a
+chain". The cyclotomic identity `Π_j(1 − z^j)^{−M_j(α)} = (1 − αz)^{−1}` is the Euler product of the zeta function of the affine line over `F_α`
+over its closed points (irreducible polynomials); for the polygon over `F_2` there is one closed point and no necklace: the identity
+degenerates to the fat point, as above.
+
+**The arithmetic zeta function** `[P]` / `[D]`. The polygon scheme `μ_n = Spec Z[C_n]` has closed points the primes of `Z[C_n]`: away from `2` the
+components `Spec Z[ζ_d]`, `d | n`, are disjoint (`Z[C_n][1/2] = Π_d Z[ζ_d][1/2]`), and above `2` the `K + 1` components are glued at one point by
+the Milnor squares (each `Z[ζ_{2^k}]` has one prime above `2`, all with residue field `F_2`). Hence
+
+    ζ_{μ_n/Z}(s) = (1 − 2^{−s})^{K} · Π_{d | n} ζ_{Q(ζ_d)}(s) ,
+
+the product of the cyclotomic Dedekind zetas with `K` Euler factors at `2` removed by the gluing. The Euler factor at an odd `p` is the
+necklace structure of `p` modulo `n`, `Π_{cycles of m ↦ pm}(1 − p^{−|cycle|s})^{−1}`, which for `p ≡ 1 mod n` is `(1 − p^{−s})^{−n}`, `n` rational
+points. **The zeta function is blind to exactly what the lane computes**: the fibre over `2` is the fat point, its only closed point
+contributes `(1 − 2^{−s})^{−1}`, and the torsion `⊕_{d<n}Z[ζ_d]/(n/d)` of §290, the nilpotents, the carries and the turns leave no trace in it.
+Likewise the configuration scheme `V_n` has `ζ_{V_n}(s) = Π_{Galois orbits O} ζ_{Q(ζ_n)^{G_O}}(s)` (glued at `2`), one Dedekind zeta per field of
+moduli, Euler factor `(1 − p^{−s})^{−C(n,t)}` at split `p`: it counts configurations by their fields of definition and refines the Galois
+averaging of §282 for integer pencils, but it is a product of zetas of number fields, for which everything in the page's conjecture list is
+known except the Riemann hypothesis, which is irrelevant here. The Weil conjectures hold for every variety in the problem; the scroll `Z`
+and the moment variety `𝔅_γ` are fine varieties with square-root cancellation. The difficulty is not in any zeta function because the
+configurations are not the `F_p`-points of a variety but a thin subset of them, the cube of §296, and no zeta function counts a thin subset.
+**Reduced, regular, rational, irreducible: every one of these words applies to the ambient objects and none to the set of configurations.**
+The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
