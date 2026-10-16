@@ -14671,5 +14671,50 @@ With 1 and 2 the exact census of every integer pencil is the paired census plus 
 Statement 1 is linear algebra over a finite ring on explicit vectors; statement 2 is the one-turn principle one level down. Neither is
 proved here. The prize is not proved.
 
+## 313. The force kernel computed: at layer one the forces are the Lucas basis and independent; at layer two the kernel is `{S : v(p₁(S)) + v(p₁(S^c)) ≥ h}`, the flip sets that are paired on the base together with their complements to complementary depths, so `{∅, all}` on a multiset without base symmetry; at layer three the kernel condition is `e₃(S) = e₁(S)e₂(S^c)` and a single flip is force-free only over `4`-periodic doubles; in general the force of `S` at the window is the gap of `G_S = F_{S^c}·F_S^{odd}`, and the force condition folds under Frobenius: force-free at level `n` implies `S²` force-free on the even layers at level `h`, so the kernel telescopes down the tower with the rung halving, and the rank statement of §312 reduces to base symmetry at every level `[P]` / `[D]`, symbolic only, no harness
+
+**Setting** `[P]`. `R = F_2[ε]/ε^h`, `u_x = (1 + ε)^x` for exponents `x ∈ Z/h` (the mod-2 polygon, a cyclic group of order `h` in `R^×`, §310). A multiset
+`M` on the base with singles `S_1` and doubles `D`; the records of `M` in `R` are the coefficients of `F_M(X) = Π_{x∈S_1}(1 + u_xX)·Π_{y∈D}(1 + u_y²X²)`:
+**a double acts in the first turn as a single at twice the exponent** (Frobenius, `(1 + uX)² = 1 + u²X²`). For a flip set `S ⊆ S_1` with
+complement `S^c = M ∖ S` (as multisets), the force of `S` at layer `j` is `Σ_{j−b odd}e_b(S^c)e_{j−b}(S)`, i.e. `[X^j]G_S` with
+`G_S := F_{S^c}(X)·F_S^{odd}(X)`, `F_S^{odd} = Σ_{b odd}e_b(S)X^b` (§312). `S` is in the kernel of the window's force map iff `G_S` has a gap on the
+window's layers `J`. Valuations `v = v_ε` below.
+
+**Layer one** `[P]`. The force of `x` is `u_x`, and `Σ_{x∈S}u_x = Σ_k ε^k Σ_{x∈S}C(x, k)`: zero iff the zeta transform of `1_S` over the bits vanishes
+iff `S = ∅` (Lucas, the Sierpinski matrix is unitriangular). **The forces at layer one are a basis: rank `|S_1|`**, no exceptions.
+
+**Layer two** `[P]`. `P_M(u) = e₁(M) + u`, the force of `S` is `e₁(M)p₁(S) + p₂(S) = p₁(S)·(p₁(S_1) + p₁(S)) = p₁(S)·p₁(S^c ∩ S_1)` (Frobenius `p₂ = p₁²`,
+doubles contribute `2u_y = 0` to `p₁`). In a ring with zero divisors a product vanishes iff the valuations add to `≥ h`, so
+
+    ker₂ = { S ⊆ S_1 : v(p₁(S)) + v(p₁(S_1 ∖ S)) ≥ h } .
+
+Now `v(p₁(S)) ≥ h/2` iff `Σ_{x∈S}C(x, k) ≡ 0` for all `k < h/2` iff every residue of the exponents of `S` modulo `h/2` has even multiplicity iff **`S` is
+paired on the base** (its base points come in antipodal pairs `y, −y ∈ μ_h`). Hence `ker₂ ∋ S` iff `S` and its complement in the singles are
+both base-paired, to depths adding to a full turn; `∅` and `S_1` are always in (the antipodal flip at an even layer), and nothing else is
+**unless the singles contain a base-paired subset**, which is a symmetry of the multiset one level down. On a multiset with no base-paired
+subset of singles, `ker₂ = {∅, S_1}` and the rank is `|S_1| − 1`.
+
+**Layer three** `[P]`. The force of `S` is `e₂(M)p₁ + e₁(M)p₁² + p₃(S)` and by Newton on `S` and the splitting `M = S ⊔ S^c` it reduces to
+`e₃(S) + e₁(S)e₂(S^c)`: the kernel condition is **`e₃(S) = e₁(S)·e₂(S^c)` in `R`**. A single flip `S = {x}` is force-free iff `e₂(S^c) = 0`; if the other
+singles are one point `x'` then `e₂(S^c) = Σ_{y∈D}u_y²`, which vanishes iff the doubles are paired one level down, i.e. the paired part is
+`4`-periodic: the lane's content-three sections (§256) in the smallest case. Symmetry of the doubles, again.
+
+**The force condition folds** `[P]`. Write `G_S = F^{even}_{S^c}F^{odd}_S + F^{odd}_{S^c}F^{odd}_S`, odd and even degrees respectively. Squaring in `R[[X]]`,
+`(F^{odd}_{S^c}F^{odd}_S)² = F^{odd}_{(S^c)²}(X²)·F^{odd}_{S²}(X²)` since `e_b(S)² = e_b(S²)`; so the coefficient of `X^j` in `F^{odd}_{S^c}F^{odd}_S` squares to
+the coefficient of `Y^j` in `F^{odd}_{(S^c)²}(Y)F^{odd}_{S²}(Y)`, which is the even-degree part of `G_{S²}` at level `h`. Hence **if `S` is force-free on
+the window `J` at level `n`, then `S²` is force-free on the even layers of `J` at level `h`** (in the subring `F_2[ε²] ≅ R_h`, the squares of the
+top half of the digits being lost, which is exactly the half the lower level does not have). The odd layers of `J` carry the condition
+`F^{even}_{S^c}F^{odd}_S = 0` there, the link, which does not descend. So the force kernel telescopes down the tower with the window halving at
+each step, as the configurations do (§283): `S ∈ ker_n(J) ⟹ S² ∈ ker_h(J_{even}) ⟹ … ⟹ S^{2^k} ∈ ker_{n/2^k}(…)`, and the squaring map is injective
+on singles as long as no two lie in one coset of `μ_{2^k}`.
+
+**What this does for the rank statement** `[D]`. The kernel at every computed layer consists of flip sets with a symmetry of the multiset
+one level down (base-paired singles, `4`-periodic doubles), and the folding shows that a kernel element at the top projects to kernel elements
+at every level below, so a multiset whose folds have no such symmetry at any level has `ker = {∅, S_1}` on the even layers it reaches. The
+rank statement of §312 is thereby reduced to: *the odd-layer (link) conditions do not create kernel elements that the even layers miss*,
+and *the bottom level, where the window is one layer, has kernel `{∅, S_1}` on non-symmetric multisets*. The first is the twist, as always;
+the second is a finite statement in `F_2[ε]/ε^{h_bottom}`. The elegant proof is an induction up the tower on the force kernel, with the
+symmetric multisets as the exceptional set at every level, which is where the Burnside census lives. The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*

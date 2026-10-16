@@ -3256,3 +3256,22 @@ even layers, being the antipodal symmetry; nothing else is forced.
 **What remains.** Exact witnesses are at most the multisets passing the first turn, each weighted by two to the dimension of its kernel.
 Two statements finish the exact half: the forces are independent on every multiset without symmetry, a Vandermonde statement in a
 finite ring, and the multisets passing the first turn are one turn's worth. Both are precise; neither is proved. The prize is not proved.
+
+## 113. The forces, computed
+
+**Layer one.** The force of a point is its vertex in the mod-2 polygon, the forces of distinct points are the Lucas basis, and the rank is
+full with no exception.
+
+**Layer two.** The force of a flip set is the product of the first power sum of the set and that of its complement among the singles; in
+a ring with zero divisors it vanishes when the two valuations add to a turn, and a power sum is deep to half a turn exactly when the set is
+paired on the base. So the kernel is the empty set, the whole set, and the base-paired subsets with base-paired complements at
+complementary depths: a symmetry of the multiset one level down, and nothing else.
+
+**Layer three.** The kernel condition is one Schur identity, `e₃(S) = e₁(S)e₂(S^c)`, and a single flip is force-free only when the doubles
+are paired one level down, the lane's content-three sections in miniature.
+
+**The fold.** The force condition is a gap of a product of generating functions; squaring it in characteristic two sends the gap on the
+even layers at one level to a gap on the same layers one level down, for the squared flip set. Kernel elements telescope down the tower, and
+a multiset whose folds have no symmetry at any level has only the empty and the full flip in its kernel on every even layer it reaches.
+What remains for the rank statement is the odd layers, the link, and the bottom, where one layer and a finite ring decide. The prize is not
+proved.
