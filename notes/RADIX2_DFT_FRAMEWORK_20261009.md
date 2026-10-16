@@ -14462,5 +14462,58 @@ The configuration torsion at a resonant prime is unchanged by all this: its `�
 short vectors of `𝔭`, and at the levels that matter (`128–256`) generic primes have no short vectors and the sparse primes' vectors are not
 histograms. The prize is not proved.
 
+## 309. The mechanism of the inverse theorem, as far as it is visible: the torus weight (an inhomogeneous condition loses at least a factor `gcd(d, N)/N` on every orbit, a homogeneous one saturates orbits, so one-class pencils are the maximisers among sparse pencils, proved); the one-turn census (the paired configurations are cut out by the `h = N/2` parity conditions `Δ ≡ 0`, a subspace of codimension `h` in the bit space, so they number `2^{−h}·C(N, t)` and the answer point is the level where one turn of digits equals the security parameter, `h = 128`, with the `3.8`-bit margin the central-binomial correction); and the chord ring (a quadric on configurations is a linear functional of the subset product of the chord units `(X − x)(Y − x)`, and the dense inverse theorem is the sum–product dichotomy in that ring, conjectural) `[P]` / `[D]`, symbolic only, no harness
+
+**Setting at the bottom** `[P]`. At the level `N` where the band has at most two columns per polyphase class, each nonzero class `c` of the
+pencil has syndromes `u^{(c)}(Ē) = ⟨α^{(c)}, e(Ē)⟩`, `w^{(c)}(Ē) = ⟨β^{(c)}, e(Ē)⟩`, linear in the record vector `e(Ē) = (e_0, …, e_t)` of a `t`-subset
+`Ē ⊂ μ_N`, with coefficient vectors read off the polyphase components of the words (for monomial words, unit vectors: single records). A
+configuration of period `n/N` is a witness iff all nonzero classes agree on `γ`, i.e. the quadrics `Q_{cc'}(e) = ⟨α^{(c)},e⟩⟨β^{(c')},e⟩ − ⟨β^{(c)},e⟩⟨α^{(c')},e⟩`
+vanish at `e(Ē)`, and at rung two also the minor of each class. The shift acts on records with weights, `e_j(ζĒ) = ζ^je_j(Ē)`, so a monomial
+`e_je_k` has weight `j + k` and every quadric splits into weight components `Q = Σ_d Q_d`.
+
+**Mechanism one, proved: the torus weight** `[P]`. Along an orbit, `Q(ζ^mĒ) = Σ_d ζ^{md}Q_d(Ē)`, a polynomial in `z = ζ^m` with as many terms as
+`Q` has weight components with `Q_d(Ē) ≠ 0`. For two components of weights `d₁ ≠ d₂` the zeros on the orbit are the `z ∈ μ_N` with `z^{d₂−d₁} =
+−Q_{d₁}(Ē)/Q_{d₂}(Ē)`: either none or exactly `gcd(d₂ − d₁, N)` of them, so **the fraction of an orbit on which an inhomogeneous two-component
+quadric vanishes is at most `gcd(d, N)/N`, outside the locus where both components vanish** (the two-weight orbit bound of the parallel
+session's §305, whose "both vanish" locus is empty on the extreme layers by §279). For `k` components the count per orbit is the number of
+`N`-th roots of unity that are roots of a `k`-nomial, bounded by Meshulam's uncertainty inequality (§285) by `N(1 − 1/k)` at worst: a factor
+`1/k`... down to `1/N` depending on the weights. **A weight-homogeneous quadric, by contrast, has a zero set that is a union of whole orbits.**
+The piercing conditions of a one-class pencil are weight-homogeneous (every record of its single class carries one weight, so every minor
+and every link is homogeneous), its witnesses come in full orbits, and its census is Burnside's. A pencil with two classes of different
+weights has every witness on an orbit cut by the factor `gcd/N`. So among sparse pencils (few frequencies per class, few components) the
+one-class pencils are the maximisers, by the torus and nothing else: this is the mechanism, and it is proved at the level of orbits. Its
+limit: for dense pencils the number of components is of order `N` and the per-orbit loss tends to nothing.
+
+**Mechanism two, the magnitude: one turn of digits** `[P]` / `[D]`. The paired configurations at level `N` are those with `Δ ≡ 0` (§303):
+`h = N/2` conditions "both sheets or neither", one per pair, each satisfied by half of the states of a pair; in the bit space `(Z/2)^N` of
+indicators they form the linear subspace `{b₊ = b₋}` of codimension `h`. Their number is `C(h, t/2) ≈ 2^{−h}·C(N, t)·√2`: **the paired
+census is exactly what `h` independent fair parity conditions cost.** For a one-class pencil they are all witnesses (they descend to rung
+one). Now `2^{−h}·C(256, 127) = 2^{251.7 − 128} = 2^{123.7}` and the attack census at the answer point is `C(128, 62) ≈ 2^{124.2}`: **the answer point is
+the level at which one turn of digits, `h = 128`, equals the security parameter `128`, and the `3.8`-bit margin is the central-binomial
+correction `log₂√(πN/2) − log₂√2`.** Read with §302: a record or minor vanishes exactly only if all its `π`-adic digits vanish, the first `h`
+of which (below one turn) are parities of explicit sums; for a symmetric configuration the first turn's ties propagate to every turn (the
+turn conservation of §226, symmetry forces depth, §301), so passing the first turn is passing all of them; for an asymmetric one every
+further turn costs again. In this reading the inverse theorem says: *a witness family of size `2^{N−h}` is a family cut out by one turn of
+parity conditions, and the only such families on which a pencil's minors vanish identically are the pairing subspaces and their images
+under the affine group, i.e. the periodic configurations of a pencil that descends freely, i.e. a one-class pencil.* That is the shape;
+what is proved is the count of the paired family and the digit structure of the conditions, not the claim that no other codimension-`h`
+subspace of the bit space is a zero set of a pencil's minors.
+
+**Mechanism three, conjectural: the chord ring** `[D]`. Any quadric in the records is a linear functional of the product of two locators,
+`Q(e(Ē)) = L( Λ_Ē(X)Λ_Ē(Y) ) = L( Π_{x∈Ē} K(x) )`, `K(x) := (X − x)(Y − x) ∈ A := F_p[X, Y]`, with `L` reading the coefficient array `(q_{jk})`. So **the zero
+set of a quadric on configurations is the set of `t`-subsets whose subset product of the chord units `K(x)` lies in the hyperplane `ker L`**
+of the chord ring `A`: multiplicative structure (subset products of `N` fixed units) against additive structure (a hyperplane), the
+sum–product setting of §295 in a bivariate truncated polynomial ring. The rotation acts on `A` by `(X, Y) ↦ (X/ζ, Y/ζ)` up to a scalar, and `L`
+is weight-homogeneous iff it is an eigenfunctional of that substitution (supported on total degree `d`). The dense inverse theorem is
+then the sum–product dichotomy: *a hyperplane of `A` that contains a `2^{−h}`-fraction of the subset products of the chord units must be an
+eigenfunctional of the torus*, i.e. a one-class condition. This is the exact shape of Bourgain's dichotomy (a set with small sum-set and
+small product-set is near a subring; here, a linear condition catching many products is near a multiplicative one), and in finite rings
+such statements are proved only with ineffective exponents. I see the mechanism; I do not see its proof at the strength the margin needs.
+
+**What is and is not seen** `[D]`. Seen and proved: why symmetric pencils saturate orbits and asymmetric sparse pencils lose a factor per
+orbit; why the paired family has the size it has and why the answer point sits at `h = 128`. Seen and not proved: why no codimension-`h`
+family other than the pairing subspaces and their affine images is the zero set of a pencil's minors (the dense case), which is the
+sum–product dichotomy in the chord ring. The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*

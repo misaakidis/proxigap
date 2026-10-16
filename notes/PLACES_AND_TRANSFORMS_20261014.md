@@ -3176,3 +3176,26 @@ nothing accidental happens at levels `256` to `512`, proved for almost every pri
 the exact census at the bottom: at level `128` the rung is one, every configuration is a witness for a one-class pencil, and the claim is
 that no pencil with several classes has its class-wise `γ`-maps coincide on more configurations than that. That is the inverse theorem in
 its smallest form, and it is what the parallel session's two-weight bound begins. The prize is not proved.
+
+## 109. The mechanism, as far as it shows
+
+**The torus.** A witness of a pencil with several frequency classes must make the classes agree, a quadric in the records; the shift
+multiplies each record by its weight, so along an orbit a quadric becomes a polynomial in a root of unity with one term per weight. A
+homogeneous quadric vanishes on whole orbits; an inhomogeneous two-term one vanishes on at most a `gcd/N` fraction of each orbit, unless
+both terms vanish, which on the extreme layers they never do. One-class pencils are homogeneous in everything, so their witnesses come in
+full orbits and their census is Burnside's; a pencil mixing two weights is cut by the torus on every orbit. That is the mechanism for
+sparse pencils, and it is proved. For dense pencils the quadric has as many terms as there are weights and the torus cuts nothing.
+
+**One turn of digits.** The paired configurations are cut out by `h = N/2` parity conditions, one per pair, each a fair coin, a subspace of
+codimension `h` in the bit space; so they number `2^{−h}` times all configurations. At level `256` that is `2^{−128}`, and `2^{−128}·C(256, 127)` is
+the attack census to within the central-binomial correction of `3.8` bits. The answer point is the level at which one turn of digits is
+exactly the security parameter. In digit language the inverse theorem reads: the only families cut out by one turn of parity conditions
+on which a pencil's minors vanish identically are the pairing subspaces and their images under rotation and dilation, the periodic
+configurations of a pencil that descends freely. The count of the family and the structure of the conditions are proved; the uniqueness
+of the family is not.
+
+**The chord ring.** A quadric in the records is a linear functional of the product over the configuration of the chord units `(X − x)(Y − x)`
+in the bivariate polynomial ring; its zero set is the configurations whose subset product of chords lies in a hyperplane. Multiplicative
+structure against a hyperplane: the sum–product setting. The dense inverse theorem says a hyperplane catching a `2^{−h}` fraction of the
+subset products must be an eigenfunctional of the rotation, a one-class condition. That is Bourgain's dichotomy in the chord ring, the
+mechanism I see for the dense case, with no proof at the strength the margin needs. The prize is not proved.
