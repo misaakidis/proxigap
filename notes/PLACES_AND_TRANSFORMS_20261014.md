@@ -3275,3 +3275,20 @@ even layers at one level to a gap on the same layers one level down, for the squ
 a multiset whose folds have no symmetry at any level has only the empty and the full flip in its kernel on every even layer it reaches.
 What remains for the rank statement is the odd layers, the link, and the bottom, where one layer and a finite ring decide. The prize is not
 proved.
+
+## 114. The forces, digit by digit
+
+**Two corrections.** The force condition folds entirely, but folding is the same condition at half precision, since squaring in the ring
+kills the top half of the digits; so an induction down the tower does not close, and at the lowest level every even flip set is
+force-free. The rank statement must be proved at the top, digit by digit.
+
+**Layer two.** The kernel is a dichotomy: if the singles are paired on the base, every base-paired subset is force-free and `2^{s/2}`
+patterns survive the second turn; if not, only the empty and the full flip survive. A symmetric twist support is the one door.
+
+**The digits.** The force of a flip set is a sum of products of records, and the records expand in the uniformiser with Lucas statistics as
+coefficients: digit zero of the force is the parity of the set's size times a binomial of `t − 1`; digit one, for even sets, is the parity
+of the number of odd exponents times a binomial of `t − 2`; digit `k` sees the exponents modulo `2^k`. On a window that contains the Lucas
+layers of `t − 1`, `t − 2`, and so on, which the answer point's window does, a force-free flip set is balanced modulo every power of two, hence
+empty, or the antipodal flip at even layers. That is the rank statement for pair-free configurations, with digits zero and one written and
+the closed form of the higher digits the one step not yet done. With it, the exact pair-free witnesses of any integer pencil are at most
+twice the multisets passing the first turn, and the exact half is the first-turn count. The prize is not proved.

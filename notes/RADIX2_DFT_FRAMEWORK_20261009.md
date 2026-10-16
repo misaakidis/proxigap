@@ -14716,5 +14716,46 @@ and *the bottom level, where the window is one layer, has kernel `{∅, S_1}` on
 the second is a finite statement in `F_2[ε]/ε^{h_bottom}`. The elegant proof is an induction up the tower on the force kernel, with the
 symmetric multisets as the exceptional set at every level, which is where the Burnside census lives. The prize is not proved.
 
+## 314. The digit calculus of the forces: the whole force condition folds (correcting §313), but the fold is the same condition at half precision and the induction down the tower does not close, since at the lowest level every even flip set is force-free; the layer-two kernel is a dichotomy (singles base-paired: `2^{s/2}` patterns survive the second turn; otherwise two); the digits of the force are Lucas statistics of the flip set, digit zero `[|S| odd]·C(t−1, j−1)`, digit one for even `|S|` the parity of odd exponents in `S` times `C(t−2, j−1)`, and in general digit `k` sees the exponents of `S` modulo `2^k`; so on a window containing the Lucas layers of `t−1, t−2, …` a force-free flip set is balanced modulo every `2^k`, hence empty or the antipodal flip: the rank statement for pair-free configurations, with the higher digits as the one step not written `[P]` / `[D]`, symbolic only, no harness
+
+**Two corrections to §313** `[P]`. (i) The whole force condition folds, not only its even layers: `G_S² = (F_{S^c}F_S^{odd})² = F_{(S^c)²}(X²)F^{odd}_{S²}(X²)
+= G_{S²}(X²)` in `R[[X]]`, so `([X^j]G_S)² = [Y^j]G_{S²}` for every `j`, and a gap of `G_S` on `J` at level `n` gives a gap of `G_{S²}` on all of `J` at level
+`h`. (ii) But squaring `R → R` has image `F_2[ε²]/ε^h ≅ R_h` and kernel `ε^{h/2}R`, so `[Y^j]G_{S²} = 0` says only `v([X^j]G_S) ≥ h/2`: **the folded force
+condition is the original one at half precision.** The induction down the tower therefore does not close: at the lowest level (`h = 1`,
+`R = F_2`, all `u_x = 1`) `F_S = (1 + X)^{|S|}` and its odd part is `X(1 + X)^{|S|−1}` if `|S|` is odd and `0` if `|S|` is even, so every even flip set is
+force-free there and the odd ones are all force-free or none (`C(t − 1, j − 1)` for `j ∈ J`). The information is at the top; the rank statement
+must be proved at the level where it is stated, digit by digit.
+
+**Layer two, completely** `[P]`. From §313, `S ∈ ker₂` iff `v(p₁(S)) + v(p₁(S₁ ∖ S)) ≥ h`, and `v(p₁(S)) = min{k : #{x ∈ S : k ⊆ x} odd}` (Lucas). `v ≥ h/2`
+iff the exponents of `S` are balanced modulo `h/2`, i.e. `S = S₀ ⊔ (S₀ + h/2)`, and then `p₁(S) = ε^{h/2}p₁(S₀)` exactly (`1 + (1 + ε)^{h/2} = ε^{h/2}`), so
+two base-paired sets always have valuations adding to `≥ h`. Hence: **if the singles `S₁` are base-paired, every base-paired `S ⊆ S₁` is in
+`ker₂`, which has dimension `|S₁|/2` and `2^{|S₁|/2}` sheet patterns survive the second turn at layer two; if `S₁` is not base-paired, `ker₂ = {∅, S₁}`.**
+A symmetric twist support (`U² = −U²` in `μ_h`) is the one thing that lets the second turn through; it is the lane's periodic sections.
+
+**The digits of the force** `[P]`. Write `Φ_j(S) = Σ_{b odd}e_b(S)e_{j−b}(S^c) ∈ R` for an all-singles multiset of size `t` (`E` pair-free, `|S| = s`). Since
+`u_x ≡ 1 + xε mod ε²`, the records expand as `e_b(S) = C(s, b) + ε·C(s−1, b−1)·σ(S) + O(ε²)` with `σ(S) := #{x ∈ S : x odd} mod 2` (each `x` lies in
+`C(s−1, b−1)` of the `b`-subsets), and likewise for `S^c`. Then, using `odd((1+X)^s) = [s odd]·X(1+X)^{s−1}` and `even((1+X)^{s−1}) = (1+X)^{s−1−[s even]}`
+in `F_2[X]`:
+
+    digit 0 of Φ_j(S) = [s odd] · C(t − 1, j − 1)  (mod 2) ,
+    digit 1 of Φ_j(S) = σ(S) · C(t − 2, j − 1)   if s is even ,    = σ(S^c)·C(t − 2, j − 2) + σ(S)·C(t − 1, j − 1)   if s is odd .
+
+(Check at layer two: `digit 1 = σ(S)·t` for `s` even, which is `v(p₁(S)p₁(S^c)) = 1` iff `σ(S) = 1` and `t − s` odd, as the exact kernel says.)
+So on a layer `j` with `(j − 1) ⊆ (t − 1)` bitwise, **every odd flip set has a unit force**; on a layer with `(j − 1) ⊆ (t − 2)`, every even flip
+set with an odd number of odd exponents has a force of valuation exactly one. In general digit `k` of `e_b(S)` is a sum over `b`-subsets of
+products of binomials `C(x_i, k_i)`, `Σk_i = k`, i.e. a Lucas statistic of order `k` of `S`: **digit `k` of the force sees the exponents of `S` modulo
+`2^k`**, and a flip set whose force vanishes to depth `k` on the layers of the right Lucas pattern is balanced modulo `2^k`: every residue class
+of its exponents modulo `2^k` has even multiplicity. Balanced modulo `h` means empty, the exponents being distinct modulo `h` `[D` for `k ≥ 2]`.
+
+**The rank statement for pair-free configurations** `[P]`/`[D]`. If the window `J` contains, for each `k ≤ log₂h`, a layer `j` with the
+required binomial odd (the Lucas layers of `t − 1`, `t − 2`, …), then a flip set force-free on `J` is balanced modulo `2^k` for every `k`, hence
+`S = ∅`, or `S = S₁` at the even layers where the antipodal symmetry forces it: `rank = s − [some window layer even and S₁ in ker]`. At the answer
+point `t − 1 = 516094` has lowest set bit `1`, every `t − k` has lowest set bit at most `13`, and a window of `8193` consecutive layers contains the
+Lucas layers of each: the hypothesis holds. What is written: digits `0` and `1`; what is not: the closed form of digit `k ≥ 2` of the force
+(a Lucas statistic of order `k` with a binomial coefficient depending on `t`, `s`, `j`, `k`), which is the one step between this and the theorem.
+For multisets with doubles the doubles enter through `F_{D²}(X²)`, shifting `t` to the effective count at each digit; the structure is the
+same. Then by §312 the exact pair-free witnesses of any integer pencil are at most twice the multisets passing the first turn, and the
+exact half reduces to the first-turn count, which is one turn's worth, one level down. The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
