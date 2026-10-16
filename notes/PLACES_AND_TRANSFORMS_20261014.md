@@ -2986,3 +2986,30 @@ step, so inversion is a single difference and the census by stabiliser is "all m
 by the gluing; the configuration scheme's is a product of Dedekind zetas of fields of moduli. Both are blind to the nilpotents above `2`,
 which is everything the lane computes, and neither sees the configurations as anything but closed points. Every zeta function in the
 problem is a known object; the difficulty is a thin subset of rational points, which no zeta function counts. The prize is not proved.
+
+## 100. What the fold is, in nine theories
+
+**A square root.** The norm to the folded polygon is a sum of hyperbolic planes, its Clifford algebra is a matrix algebra on a spinor
+space whose weight basis is the sheet cube, the position operator is a Dirac operator whose square is the folded position, a sheet pattern
+is a polarisation, a configuration is a coordinate Lagrangian, its records are the characteristic polynomial of the Dirac operator on it,
+a flip is a Pauli conjugation, the Blaschke factor is the ratio, the replica identity is a spinor trace, and the window is a transfer matrix.
+This is the language for exact identities on the cube.
+
+**The operator `U_2`.** On `q`-series the fold is Atkin's `U_2`; its 2-adic spectral theory, slopes as Newton polygons of its characteristic
+series, has explicit answers (Buzzard–Calegari) that are carry counts. The lane's turns are slopes of the fold and the arcs' depth
+profile is a carry count. Whether they coincide with a known slope sequence is a finite check worth making.
+
+**Doubling.** The polygon is the backward orbit of zero, paired configurations are full fibres, the Galois dilations are the maps `×u`, and
+the attacks are the sets invariant under both. Furstenberg rigidity is the shape of the inverse theorem; its effective form by sum–product
+works on odd domains, where doubling is a permutation, and not on `2`-powers, where it is nilpotent and the tower is the substitute.
+
+**The shift.** On binary exponents the fold drops the top bit, periodic sets are cylinder sets, pair-free sets are sections, and the
+structured-but-not-periodic configurations are the automatic ones, Thue–Morse first: the test family for exact witnesses beyond combs.
+
+**A Kummer extension.** Each level adjoins a square root; the swap is the Galois involution; the norm is the form above; Washington bounds
+the odd parts of the ideal classes of exact kernels along the tower.
+
+**No odd geometry.** The discriminant of every sub-polygon is a power of `2`, so configurations have no odd arithmetic of their own; odd
+accidents are relations between the pencil and the points, never properties of the points.
+
+The FFT butterfly, Graeffe, and the `Z_2`-tower are the three the chain already runs on. The prize is not proved.

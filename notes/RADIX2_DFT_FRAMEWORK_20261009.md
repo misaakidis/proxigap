@@ -13948,5 +13948,77 @@ configurations are not the `F_p`-points of a variety but a thin subset of them, 
 **Reduced, regular, rational, irreducible: every one of these words applies to the ambient objects and none to the set of configurations.**
 The prize is not proved.
 
+## 300. Nine properties of the fold and the theories they transfer to: the fold is a square root (Clifford algebras: the sheet cube is the spinor weight basis, the position operator is a Dirac operator, configurations are coordinate Lagrangians, flips are Pauli conjugations, the replica identity is a spinor trace); the fold is the `U_2` operator (2-adic overconvergent modular forms: turns are slopes, and the arc valuations are to be compared with Buzzard–Calegari); the fold is doubling (Furstenberg rigidity: the attacks are the fold-and-Galois invariant sets, and BLMV equidistribution is the odd-domain analogue); the fold is the shift (symbolic dynamics, automatic sets, Christol); the fold is a Kummer extension (norms, Hilbert 90, Washington); the fold leaves no odd geometry on configurations (potential theory: sub-polygon discriminants are pure powers of `2`); and three already in use `[P]` / `[D]`, symbolic only, no harness
+
+**1. The fold is a square root: Clifford algebras and spinors** `[P]` / `[D]`. On the word space `F_p^{μ_n}` the norm form to the folded polygon,
+`N(f)(y) = f(x)f(−x)`, is a direct sum of `h` hyperbolic planes, one per pair `{±√y}`: a split quadratic space of dimension `n = 2h`. Its
+Clifford algebra is the full matrix algebra `M_{2^h}(F_p)` on a spinor module whose weight basis is indexed by sign patterns: **the sheet cube
+is the weight basis of the spin representation of `O_{2h}`**. The position operator `X : f ↦ x·f` (diagonal with eigenvalues `μ_n`) satisfies
+`X² = Y`, the pullback of the folded position operator: `X` is a square root of `Y`, a Dirac operator whose square is the folded Laplacian-like
+`Y`. A sheet pattern `s` is a choice of the sign of `√y` on each `Y`-eigenspace, i.e. a polarisation, and the coordinate subspace
+`L_s = span{δ_{s_y√y}}` is a maximal isotropic subspace, a coordinate Lagrangian; the `2^h` coordinate Lagrangians are the common zero set of
+the `h` local norms, which is §294's "Bezout is sharp". **The records are the characteristic polynomial of the Dirac operator on the
+Lagrangian**: `Λ_{E_s}(X) = det(X − X|_{L_s})`, and in the weight basis `e_j(E_s)` is the `j`-th elementary symmetric polynomial of the `h` commuting
+operators `Z_y = √y·σ_z^{(y)}` (Pauli `z` on the `y`-th qubit, scaled by the position). A sheet flip is conjugation by `σ_x^{(y)}`, which sends
+`1 + Z_yX` to `1 − Z_yX`, and the Blaschke factor `B_y(X)` of §294 is the ratio. The replica identity of §295 is the normalised trace over the
+spinor module, `2^{−h}Tr Π_i Λ(X_i) = Π_y ½Tr_{qubit}(…)`, and the pierced count is `Tr_{spinors}Π_i(1 − w_i(Z)^{p−1})` with `w_i(Z)` diagonal; since
+`Π_y(1 + Z_yX)` is a product of local factors of degree one in `X`, every record is a matrix product operator of bond dimension `j + 1` along the
+chain of base points, and the window operator is a transfer matrix. What this buys: the exact identities (replica, trace, MPO structure)
+and a language in which the `2`-adic affine structure of flips (the forces) and the `p`-adic multiplicative one are the same conjugation read
+in two bases. What it does not buy by itself: the count, because the window operators are diagonal and non-local, and the thinness of
+§296 is the thinness of the weight basis inside the spinor module's dual.
+
+**2. The fold is `U_2`: 2-adic overconvergent modular forms** `[D]`. On `q`-series the fold is Atkin's operator `U_2 : Σa_mq^m ↦ Σa_{2m}q^m` (the
+even part, re-indexed), the pullback `x ↦ x²` is `V_2`, and `T_2 = U_2 + 2^{k−1}V_2`. The configuration's generating function `Σ_{m∈E}q^m` has
+`U_2`-image the folded configuration and the odd part is the twist. Coleman's theory makes `U_2` a compact operator on overconvergent 2-adic
+forms with a characteristic series whose Newton polygon gives the **slopes**, the 2-adic valuations of its eigenvalues; Buzzard–Calegari
+computed them in weight `0`, level `1`, as explicit 2-adic valuations of ratios of factorials, i.e. carry counts. The lane's turns are
+slopes of the fold, and the arc valuations of §292, `v_π(e_j) = Σ_b 2^{b−1}carry_b(j, t − j) = S(t) − S(j) − S(t − j)`, are carry counts of the same
+kind. **To check: whether the depth profile of arcs, or of the certificate along the tower, is a known slope sequence of `U_2`.** If it is,
+the lane's turn theory is a finite shadow of the spectral theory of `U_2` and the "one turn per fold" of §291 is a statement about slopes.
+
+**3. The fold is doubling: Furstenberg rigidity** `[D]`. The fold is `θ ↦ 2θ` on `R/Z`, the polygon is the backward orbit of the fixed point
+`0`, and a configuration is a full fibre of the fold iff it is paired. The Galois dilations `x ↦ x^u` are the maps `×u`, commuting with `×2`.
+Furstenberg's theorem: closed subsets of the circle invariant under two multiplicatively independent maps are finite or everything, and
+Bourgain–Lindenstrauss–Michel–Venkatesh make this effective on `Z/N`: orbits of the semigroup `⟨2, 3⟩` of size `≥ N^ε` equidistribute, by
+sum–product. **The attack configurations are the fold-and-Galois invariant sets** (unions of shells, the rational points of §299), and the
+inverse theorem is a finite rigidity statement of this kind. The transfer is exact in shape and fails in the mechanism for the smooth
+domain: on `Z/2^K` doubling is nilpotent, so `⟨2, u⟩` generates no expanding dynamics and BLMV's method does not apply; it applies to the
+*odd* domains, where `×2` is a permutation (the necklaces of §299) and `×3` an independent one. For odd-order domains the field half has a
+candidate method; for `2`-powers the fold tower is the substitute, and the dynamics is the Galois group alone.
+
+**4. The fold is the shift: symbolic dynamics and automatic sets** `[P]` / `[D]`. On exponents written in binary, `m ↦ 2m mod 2^K` drops the
+top bit: the fold is the shift on `K`-bit strings, the antipode flips the top bit, a configuration is a set of strings, a periodic one is a
+cylinder set (membership depends on the low bits), and a pair-free one is a section of the top-bit projection. The structured families are
+the *regular* (automaton-recognisable) subsets. Christol's theorem: a subset of `N` is `2`-automatic iff its generating function is algebraic
+over `F_2(X)`; so the natural "structured but not periodic" configurations are the automatic ones, Thue–Morse first (the sign pattern
+`s(m) = (−1)^{digit sum}` is the canonical automatic sheet pattern, with a single Walsh character), and they are the right test family for (E2):
+exact witnesses that are regular but not cylinder sets would have to be automatic.
+
+**5. The fold is a quadratic Kummer extension** `[P]`. `K_{2^{k+1}} = K_{2^k}(√ζ_{2^k})`, each level adjoins one square root, the sheet swap is
+the Galois involution, the norm `N(ε) = ε·σ(ε)` is the norm form of item 1, and pair-free piercing is "the error is a zero divisor above
+every place of the lower field". Hilbert 90 parametrises norm-one elements, the Pell equation of places §53 is the norm form at the
+archimedean place, and Washington's theorem (the `ℓ`-part of the class number of `Q(ζ_{2^k})` is bounded as `k → ∞` for `ℓ ≠ 2`) bounds the odd
+part of the ideal classes of exact kernels (§285) along the tower.
+
+**6. Configurations have no odd geometry of their own: potential theory** `[P]`. The discriminant of a sub-polygon, `Π_{x≠x'∈E}(x − x')²`, is a
+product of chords `1 − ζ^k`, each a unit times a power of `π`, so **it is supported at `2` only: no odd prime divides the discriminant of any
+configuration**. The polygon is the Fekete configuration of the circle (maximal Vandermonde, logarithmic capacity one), and every
+sub-configuration's energy is purely `2`-adic. Consequently all odd torsion is in the *interaction* of the pencil with the configuration (the
+syndromes), never in the configuration itself; an odd accident is a relation between words and points, which is why no property of
+configurations alone can decide (F).
+
+**7–9. Already in use.** The fold is the FFT butterfly with twiddles (polyphase sub-pencils, §283), Parseval at every node (the Pythagoras
+tree, §289), and the renormalisation step (§295); it is Graeffe on polynomials, which on arcs is `q ↦ q²` and doubles depth exactly (§293),
+and tropically it acts on valuation profiles by the ultrametric min with ties (§292); and it is the step of the cyclotomic `Z_2`-extension
+whose limit is the dyadic solenoid, Pontryagin dual to `Z[1/2]`, where compatible systems of configurations are closed subsets and the Galois
+group `Z_2^×` is the only dynamics (§51, item 3).
+
+**Which transfers to act on** `[D]`. Two. The Clifford formulation gives exact operator identities and a chain structure (MPO, transfer
+matrix) in which the two places are one conjugation; it is the right language for any further exact identity on the sheet cube. The `U_2`
+comparison is a finite check: compute whether the arc profile `S(t) − S(j) − S(t − j)` or the certificate's depth sequence matches the
+Buzzard–Calegari slopes; a match would identify the lane's turn theory with a known spectral theory and import its structure theorems. The
+Furstenberg transfer says which domains have an analytic route (odd orders) and which do not (`2`-powers). The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
