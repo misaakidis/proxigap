@@ -3098,8 +3098,8 @@ the fraction of pair-free sets where the two products agree is at most `gcd(d, N
 `1`, `2` and `4` really do vanish `1`, `2` and `4` times on some orbit.
 
 **The far pencils.** Two frequency classes, each a single monomial, meet when one minor of four records vanishes. If the monomials sit within
-two places of either end of the locator, those records are the extreme ones, which a pair-free set never kills. The fraction is then exactly
-the orbit bound. It is below the `2^{−4}` of the smallest inverse theorem whenever the two classes are not offset by a high power of `2`.
+two places of either end of the locator, those records are the extreme ones, which a pair-free set never kills. The fraction is then at most
+the orbit bound, and at most `2^{−4}` when the offset is not divisible by `N/8`.
 Equal weights are the other case: agreement at one point of an orbit is agreement on the whole orbit, a union of circles, and that is what
 remains of the two-class count.
 
@@ -3110,3 +3110,25 @@ each still has a nonzero third record. The zero has become a ratio, the third re
 of the other. Three roots of unity sum to length `1` only when two of them are antipodal, so a pair-free triple sum is never a torsion unit;
 it can still be a unit, `1 + ζ₈ + ζ₈²` has norm `1`, and the ratio is not forbidden by that. No pair-free set through conductor `32` has a
 vanishing third record. The ratio is the open step, and it is the same shape as the equal-weight minor. The prize is not proved.
+
+## 106. Digits all the way to `p`
+
+**Four readings of one number.** A window value is one algebraic integer. Read in the uniformiser at `2` it is positional with binary digits,
+the carry climbs a turn, and the vertex's digits are the Lucas pattern of its exponent. Read in the vertex it is cyclic with ternary digits
+and the carry is an antipodal dipole. Read modulo a prime above `p` it is cyclic in the field with the prime ideal as its carry lattice. Read
+`p`-adically through Teichmüller it is positional with digits from `0` to `p − 1`, the carry climbs one position, and the second digit of a
+vertex is its Fermat quotient. The extension to `p` is exact: a tie there is an accident, with probability `1/p` instead of being forced, and
+its gain is the vanishing of a Fermat-quotient combination, again `1/p`.
+
+**Why the calculus is at `2`.** Because `ζ = 1 + π`: the digits of a vertex are the digits of its exponent, and every twiddle of the FFT is one
+positional digit. The binary digits of the index, the stages of the transform, the levels of the fold and the `π`-adic digits of the vertex
+are the same tower. At `p` the vertex is a discrete exponential, its digits are unrelated to its exponent's, and that unrelatedness is the
+discrete logarithm. The one exception is the radix prime, where `ω` is a power of two, the vertices' binary digits are shifted exponents,
+the transform is Schönhage–Strassen's, and the structure of the place `2` returns inside the field: that is resonance, in digit form.
+
+**The problem and the proof, in digits.** Exact piercing is zero in base `ζ`: balanced strings, ties at every level, symmetric
+configurations, Burnside. Piercing at `p` is a first `p`-adic digit equal to zero, and the field half says the signed subset sums of the
+power generator `m ↦ ω^m` with histogram weights hit zero no more often than a random sequence's, at the scale where patterns are as many as
+field elements; resonant primes are where the generator has digit structure and the claim can fail. The inverse theorem is a reverse
+Hensel, many residue zeros forcing an integer zero, and no such lifting principle exists: it is a count. The framing makes the two halves
+clean and names the one line that separates them; it does not shorten either proof. The prize is not proved.
