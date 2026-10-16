@@ -14916,5 +14916,70 @@ is therefore the descending census plus `2^{−(non-degenerate digits)}·C(h, t)
 degenerate digits, a finite computation of binomial combinations per pencil: for the answer point's budget it suffices that fewer than
 `h − 4` of the `h` digits are degenerate on the pair-free sets. The prize is not proved.
 
+## 318. CHECKPOINT 10, the elegant general proof as it stands: shape, mechanism, status, and the insights behind each step (framework §§282–317, places §§82–117, all symbolic; a map of §§282–317 with no new mathematics) `[D]`
+
+**The shape of the proof.** For a pencil on the smooth domain at the answer point (rate `½`, rung `8193`, `t = 516095`, `|F| ∈ [2^{252.4}, 2^{256})`):
+
+    #bad γ  =  #distinct γ of exact witnesses  +  #accidental witnesses ,
+
+and the proof is three statements with their status:
+1. *Exact census (the attack half, proved):* exact witnesses that descend are counted by Burnside on orbits (§281); the one free twist point is
+   the parity of the longer column of the minor's shape (§311) and adds no `γ` (the closure fixes it); the answer point is the band resonating
+   with the period, `g = ℓ + 1` (§291); the census is `C(128, 63)`-type `≈ 2^{124.4}` against `2^{128}`, margin `≤ 3.6` bits at `|F| = 2^{256}`, zero at
+   `2^{252.4}`.
+2. *Exact witnesses of other pencils (the inverse theorem, the exact half):* reduced to a graded Boolean system on the sheet cube (§310) and
+   then to two lemmas; the first, **the rank theorem**, is proved for pair-free configurations (§316); the second, **the first-turn count**,
+   is reduced to a finite count of degenerate digits per pencil (§317). Together: exact witnesses of any integer pencil `≤` descending census
+   `+ 2^{−(non-degenerate digits)}·C(h, t)`.
+3. *Accidents (the field half):* absent in expectation at every level of the answer point (`2^{256−1.5N}`, §308); proved absent for all but a
+   `2^{−93}` fraction of primes at the bottom levels for fixed integer pencils (§288); certifiable per prime by lattice reduction below the
+   critical level `N* = 2log₂p` (§307); not proved for a given prime above it, nor for general `F_p`-pencils, which have no characteristic zero.
+
+**The mechanism, in one line each.**
+- *Regular means commuting with the fold* (§298): every function on the domain and every module over its group ring folds and is understood;
+  configurations are subsets, a cube bundle over the fold tower; the base is regular, the fibres are the problem.
+- *The fold trades the Frobenius for the tower* (§299): doubling on exponents is a permutation with necklace cycles for odd `n` and a nilpotent
+  contraction for `2`-powers; each domain has one of the two structures.
+- *A turn is a degree* (§310): modulo `2^r` any polynomial in the records is a Boolean polynomial of degree `r − 1` in the sheet bits; the first
+  turn is blind to the sheets (Milnor), the second is affine (the forces), exact vanishing is `h` equations per turn.
+- *Ties gain because the residue field is `F_2`* (§301): two units sum to a non-unit; symmetric patterns tie; this is the whole 2-adic calculus
+  and the reason no analogue exists at `p`.
+- *Digits are octaves* (§315): the dyadic blocks of the `π`-adic expansion of a force are the forces of the successive folds of the flip set,
+  with the one binomial `C(t − 2, j − 1)` leading every block; carries jump a full turn, so below one turn digits are parities (§302).
+- *Arcs are the atoms* (§292): records of an arc are Gaussian binomials at `ζ`, their depth is Kummer's carries with weights `2^{b−1}`, no odd
+  torsion; every configuration is a convolution of arcs; arcs and combs are Fourier duals, and the attacks are combs.
+- *The odd moments are the twist* (§296): the locator is the square root of the folded locator times `exp(Σ_{odd}p_mX^m/m)`; injective on the
+  cube; odd moments vanish iff paired (§303).
+- *Symmetry gives structure* (§309): a weight-homogeneous condition saturates orbits, an inhomogeneous one loses `gcd(d, N)/N` per orbit;
+  one-class pencils are the maximisers among sparse pencils by the torus alone.
+- *Three resonances* (§289): configuration against the tower (the exact half), polygon against the additive circle (radix primes, the
+  2-power torsion of `⟨2⟩`, strength `log₂p/odd part of ord_p(2)`, §308), needle against the arrangement (the attack).
+- *Thinness* (§296): `2^h` sheet patterns in a moment space of `p^{h/2}` points; no Fourier count on that cube can reach the random term.
+- *One turn is the budget* (§309): the paired family is cut out by `h` parity conditions, `2^{−h}·C(N, t)`, and at `N = 256` the turn `h = 128` is the
+  security parameter; the margin is the central-binomial correction less the family multiplicity.
+
+**The two lemmas of the exact half, precisely.**
+- *Rank* (§§312–316): the force of a flip set `S` is `[X^{j−1}]F_{S^c}F_S'` in `F_2[ε]/ε^h`; on a pair-free configuration and a window containing a
+  layer with `C(t−1, j−1)` odd, one with `C(t−2, j−1)` odd and an odd layer with `C(t, j)` odd, the force map is injective (two nested inductions
+  over dyadic blocks); hence at most one sheet pattern per all-singles multiset passes two turns. Extension to multisets with doubles: the
+  same argument with `F_{S^c}` carrying `(1 + u_y²X²)` factors; the exceptional set is the base-symmetric multisets (§313), where the Burnside
+  census lives.
+- *First turn* (§317): digit zero is the pencil's Lucas-convolved rows (a pencil with non-proportional rows has no exact witness of size `t`);
+  mixed configurations pass by descent (`F_E ≡ F_{P²}(X²)F_U(X)`); pair-free sets pay one parity per non-degenerate digit; the count is
+  `2^{−(non-degenerate digits)}·C(h, t)`; the budget needs fewer than `h − 4` degenerate digits on pair-free sets, a finite computation of
+  binomial combinations per pencil.
+
+**What a reader should test first (harness o026sz, the next free letter).** (1) The force kernel at layer two on multisets with base-paired
+singles (`2^{s/2}` survivors) and without (`{∅, S_1}`), conductors `32–128`. (2) Digits zero and one of the forces against §314, and the block
+leading digits against §315. (3) The injectivity of the force map on pair-free sets with the three-layer window hypothesis (§316). (4) The
+digit-zero criterion of §317 on the attack pencils (`(a − b)/8192` even). (5) The degenerate-digit count of the attack pencil on pair-free sets.
+(6) The first-turn count on pair-free sets against `2^{−h}C(h, t)` at small conductors. (7) Lattice non-resonance certificates for the named
+fields at levels `≤ 512` (§307). Do not repeat: Fourier on the moment cube (§296), Frobenius lifts at `2` (§278), metric/SDP bounds (§268), the
+rung-complex UCT (§54), `U_2` as the lane's spectral theory (§301), subfamily censuses.
+
+**What is open, honestly.** The degenerate-digit count (finite, unproved); the rank theorem on multisets with doubles (routine extension,
+unwritten); the field half for a specific prime above the critical level and for general `F_p`-pencils (no characteristic zero, the
+quantifier over pencils); the margin's exact value (the extremal census is only bounded below). The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*

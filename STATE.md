@@ -1,4 +1,31 @@
 # Current state and next action (handoff)
+## 2026-10-16 §305: the two-weight orbit bound and the third record; harness o026sy; next free letter o026sz
+
+The far half of the smallest inverse theorem (§296(iii)) is a count. A difference of two pure-weight record products vanishes on at most
+`gcd(d, N)/N` of the pair-free `t`-sets, outside the locus where both products vanish; on the extreme layers that locus is empty (§279).
+At most `2^{−4}` when the class offset is not divisible by `N/8`. Equal weights remain: the zero set is a union of orbits. The third record of a
+pair-free set is a `π`-unit when the size is `3` mod `4`; a zero forces both parity classes to have size at least `3` and descends to a ratio
+of records, not to a smaller zero. No such zero exists at conductor `≤ 32` (`o026sy`). Framework §305, places §105. The prize is not proved.
+
+Next: the equal-gap minor (weight-homogeneous, union of orbits), and the ratio `e₃/e₁ = unit · e₂` for two classes of size `≥ 3`.
+
+## 2026-10-16 CHECKPOINT 10 (2-adic lane, symbolic session continued): framework §§282–318, places §§82–118, no harness; next free letter o026sz (o026sy is the parallel session's)
+
+**Read first:** framework §318 (the proof's shape, mechanism, status, tests, do-not-repeat), then §§310, 312, 316, 317 (a turn is a degree; the
+jet expansion and the two turns; the rank theorem for pair-free configurations; the first turn and degenerate digits), §§282, 290 (UCT at one
+place; the carries of the DFT computed), §§307–308 (resonant primes, the critical level `2log₂p`, where the prize lives), places §§110–118.
+**Proved on the page this session:** the integral DFT's torsion `⊕_{d<n}Z[ζ_d]/(n/d)` (§290); the relation complex and its three places
+(§§282–284); arcs as Gaussian binomials with the π-adic Kummer theorem (§292); the graded structure of exact vanishing (§310); the exact
+jet expansion of the imbalance (§312); the force kernel at layers 1–3 and its fold (§313); the digit formulas of the forces (§314); the
+block self-similarity (§315); **the rank theorem for pair-free configurations** (§316); digit zero of the first turn as a criterion on the
+pencil (§317); the prime-averaged budget (§288); the Weyl–Myerson limit and the replica identity (§295).
+**Corrected:** (E) is a count, not a structure theorem (§286); no Frobenius lift at 2 stands (§278); `U_2` is not the lane's spectral theory
+(§301); the margin is ≤ 3.6 bits at `2^{256}` and the window's lower end `2^{252.4}` (known families only).
+**Open:** the degenerate-digit count of a pencil on pair-free sets (finite); the rank theorem with doubles (routine); the field half for a
+given prime above `N* = 512` and for general `F_p`-pencils.
+**Next:** harness o026sz testing §318's list (1)–(7). Do not repeat: Fourier on the moment cube, Frobenius lifts at 2, metric/SDP, the
+rung-complex UCT, `U_2` identification, subfamily censuses. The prize is not proved.
+
 ## 2026-10-15 CHECKPOINT 9 (2-adic certificate lane, symbolic session): framework §§262–281, places note §§33–81, harness o026sx only (user asked for symbolic work; §272 is the one tested section); next free letter o026sy
 
 **Read first (next session):** this entry; the plan entry below ("THE PROOF PLAN"); places note §§76 (the proof in digit form), 74 (carries and

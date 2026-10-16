@@ -3352,3 +3352,15 @@ count is one half per non-degenerate digit, `2^{−h}` of the sets for a pencil 
 structured exactly in the measure of its degenerate digits, and the attack pencil is degenerate at digit one by necessity. What remains
 of the exact half is the count of degenerate digits of a pencil on pair-free sets: a finite computation, and for the budget it suffices that
 fewer than `h − 4` of the `h` digits are degenerate. The prize is not proved.
+
+## 118. Checkpoint: the proof in six sentences
+
+The smooth domain is regular because everything that is a function on it commutes with the fold, and a configuration is not a function
+but a subset, a cube bundle over the tower whose fibres are the problem. In the fibres the only structure is 2-adic: ties gain because the
+residue field has one unit, a turn is a degree, digits are octaves, and exact vanishing is a graded Boolean system of `h` equations per
+turn. The exact witnesses of any integer pencil are its descending ones, counted by orbits, plus at most one sheet pattern per multiset
+that passes the first turn, because the forces are independent on pair-free configurations; and the first turn is paid one parity per
+digit where the pencil is not degenerate. The attack is the pencil that descends freely at the answer point, where the band resonates with
+the period and one turn of digits is the security parameter. Accidents are absent in expectation everywhere, proved absent for almost every
+prime at the bottom, and certifiable per prime below the critical level. What is not proved is a finite count of degenerate digits, the
+field half above the critical level for a given prime, and anything at all for pencils with no characteristic zero. The prize is not proved.
