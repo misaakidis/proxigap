@@ -3236,3 +3236,23 @@ jointly-good closure gives a `γ` per mirror point, and the pencils whose closur
 **The other doors are shut.** Mixed classes lose witnesses to the torus; non-periodic exact zeros are priced by the graded system and have
 not been seen; deeper periods cannot have the right size at the answer point. Within every mechanism in the chain the margin stands: one
 free point, one `γ` per closure, `C(128, 63)` against `2^{128}`. The prize is not proved.
+
+## 112. Two turns, written out
+
+**The jet expansion.** Flipping one point of a configuration to its antipode changes the imbalance at layer `j` by minus twice the shifted
+imbalance at layer `j − 1` of the configuration without that point, exactly. Flipping a set of points expands over its subsets, each subset
+of size `k` contributing with the coefficient `(−2)^k`, the shift by its sum, and the imbalance `k` layers down of the configuration with it
+removed. That is the whole jet, with its coefficients.
+
+**The first turn.** A record has one full turn of depth iff the folded histogram of the configuration, the subset-sum counts of the
+multiset on the half polygon, is even everywhere: `h` parity equations per layer on the multiset, none on the sheets.
+
+**The second turn.** Given the first, a sheet pattern passes the second turn iff an affine equation in its flip bits holds, whose force at
+a point is the shifted folded histogram one layer down of the configuration without that point. The force of a flip set is the folded
+histogram of the subsets that meet it an odd number of times, and the kernel of the force map is the partial Newton identity in the
+uniserial ring: the flip sets whose power sums, weighted by the multiset's records, vanish modulo `2`. The global flip is in the kernel at
+even layers, being the antipodal symmetry; nothing else is forced.
+
+**What remains.** Exact witnesses are at most the multisets passing the first turn, each weighted by two to the dimension of its kernel.
+Two statements finish the exact half: the forces are independent on every multiset without symmetry, a Vandermonde statement in a
+finite ring, and the multisets passing the first turn are one turn's worth. Both are precise; neither is proved. The prize is not proved.

@@ -14615,5 +14615,61 @@ one `γ` per closure, `C(128, 63)` against `2^{128}`.** What would beat it is a 
 jointly-good closure structure, and the only such pencils are degenerate; or an exact zero family of a minor outside the paired family
 larger than `2^{−h}` of the level, which is (E2) and has never been seen. The prize is not proved.
 
+## 312. Toward the elegant proof: the exact jet expansion of the imbalance under sheet flips, `Δ_j(E_S) = Σ_{T⊆S}(−2)^{|T|}τ_{ΣT}Δ_{j−|T|}(E ∖ T)`; the first turn is "the folded `j`-histogram is even", a condition on the multiset alone; the second turn is affine with force of `x` equal to the shifted folded `(j−1)`-histogram of `E ∖ x`, the force of a flip set `S` is the folded histogram of the `j`-subsets meeting `S` oddly, the kernel of the force map is the partial Newton identity `Σ_{k=1}^{j} e_{j−k}(M)p_k(S) = 0` in `F_2[ε]/ε^h`, and the global flip is in it at even layers; so exact witnesses are at most the multisets passing the first turn times two to the kernel dimension, and the proof reduces to two statements: the force map has rank `min(s, hg)` up to the antipodal flip on every non-symmetric multiset, and the first-turn count over multisets is one turn's worth `[P]` / `[D]`, symbolic only, no harness
+
+**The exact jet expansion** `[P]`. Let `E ⊂ μ_n` and `x ∈ E` with `−x ∉ E`; flipping `x` to `−x` moves every `j`-subset containing `x` by the half
+turn, so with `A'` the histograms of `E ∖ {x}` and `τ_x` the shift of `Z/n` by the exponent of `x`,
+`A_j^{flip}(m) = A_j(m) − A'_{j−1}(m − x) + A'_{j−1}(m − x − h)`, and for the imbalance `Δ_j(m) = A_j(m) − A_j(m + h)`, using `Δ'(m − h) = −Δ'(m)`,
+
+    Δ_j(E with x flipped) = Δ_j(E) − 2·τ_xΔ_{j−1}(E ∖ {x}) ,    exactly.
+
+Iterating over a flip set `S` (each flip acting on the current configuration, the lower imbalances flipping in turn),
+
+    Δ_j(E_S) = Σ_{T ⊆ S} (−2)^{|T|} · τ_{ΣT} Δ_{j−|T|}(E ∖ T) ,
+
+the complete expansion of §310(3) with its coefficients: the term of degree `|T|` in the flip bits carries `2^{|T|}`, the shift by the sum of
+the flipped exponents, and the imbalance of the `(j − |T|)`-th histogram of the configuration with `T` removed. The window functionals, being
+integer combinations of records over layers, expand the same way.
+
+**The first turn** `[P]`. `v_π(e_j(E)) ≥ h` iff `2 | Δ_j(E)` iff `A_j(m) ≡ A_j(m + h) mod 2` for all `m` iff the folded histogram `Ā_j(r) = A_j(r) + A_j(r + h)`
+on `Z/h` is even everywhere (the power basis of `O` is a `Z`-basis). `Ā_j` is the `j`-subset-sum histogram of the folded multiset `M = E mod h`,
+so **the first turn is a parity condition on the multiset alone**, `h` equations per layer, and the sheets are invisible (§310(1) in
+histogram form). For a window of `g` layers it is `hg` equations on `M`. The exact zero `Δ_j = 0` is the balance theorem; the first turn is its
+mod-2 shadow.
+
+**The second turn** `[P]`. Suppose `E_+` passes the first turn at layer `j`, `Δ_j(E_+) = 2δ_j`. For a flip set `S` of singles, modulo `4` the
+expansion stops at `|T| = 1`, and `τ_xΔ_{j−1}(E_+ ∖ x) mod 2 = τ_xĀ_{j−1}(M ∖ x)` depends on `M` only; so
+
+    4 | Δ_j(E_S)   ⟺   δ_j ≡ Σ_{x∈S} τ_x Ā_{j−1}(M ∖ x)   (mod 2) ,
+
+an affine condition in the flip bits with **force of `x` the folded `(j − 1)`-histogram of `E ∖ x` shifted by `x`**, and force of `S` the folded
+histogram of the `j`-subsets of `M` meeting `S` an odd number of times (expanding `e_j(M) = Σ_b e_b(S^c)e_{j−b}(S)` and keeping `j − b` odd). In the
+ring `F_2[ε]/ε^h` with `u_y = (1 + ε)^y` the force of `S` is `Σ_{x∈S} u_x e_{j−1}(M ∖ x) = Σ_{k=1}^{j} e_{j−k}(M)·p_k(S)`, `p_k(S) = Σ_{x∈S}u_x^k` (divide the
+generating function by `1 + u_xX`), so **the kernel of the force map is the set of flip sets satisfying the partial Newton identity
+`Σ_{k=1}^{j} e_{j−k}(M)p_k(S) = 0` in `F_2[ε]/ε^h`**. For `S = ` all singles of a pair-free `E` this is Newton's identity, `j·e_j(M) mod 2`: the global
+flip, which is the antipodal map `E ↦ −E`, lies in the kernel at every even layer (`e_j(−E) = e_j(E)` for `j` even) and nowhere else is forced.
+The force of a single point `x` is `u_x·P_M(u_x)` with `P_M(u) = Σ_{i<j}e_{j−1−i}(M)u^i`, whose constant term is `C(t − 1, j − 1) mod 2`: the forces
+of the points are the values of one polynomial at points of the cyclic group `⟨1 + ε⟩` of order `h` inside the units of the uniserial ring.
+
+**The bound, and the two remaining statements** `[P]` / `[D]`. Over a multiset `M` with `s` singles, the sheet patterns passing both turns at a
+window of `g` layers form an affine subspace of the cube of dimension `dim ker` of the `hg × s` force matrix, so
+
+    #{ exact witnesses }  ≤  Σ_{M passing the first turn}  2^{dim ker(forces at M)} .
+
+A one-class pencil's window on a paired multiset (`s = 0`) has an empty cube and passes by structure; this is the attack. For the elegant
+proof two statements remain, both now precise:
+1. *Rank.* On a multiset with no symmetry the force matrix has rank `min(s, hg)` minus one at even layers (the antipodal flip): the values
+   `u_xP_M(u_x)`, `x ∈ singles`, are linearly independent over `F_2` in `F_2[ε]/ε^h` up to the global relation, a Vandermonde-type statement in a
+   uniserial ring. Then at most two patterns per multiset survive two turns and exact witnesses are at most twice the first-turn count.
+   On a symmetric multiset the kernel is larger (the lane's periodic sections with content three, §256), and those are the structured
+   witnesses, counted by Burnside.
+2. *The first-turn count.* The number of multisets `M` whose folded histograms are even at every window layer is one turn's worth,
+   `2^{−h}` of all multisets weighted by `2^{s(M)}`, plus the paired ones, where it is vacuous. This is a statement about multisets on `Z/h`
+   with multiplicities `0, 1, 2` and `hg` parity equations, with no sheets in it.
+
+With 1 and 2 the exact census of every integer pencil is the paired census plus a negligible remainder, which is (E) in its count form.
+Statement 1 is linear algebra over a finite ring on explicit vectors; statement 2 is the one-turn principle one level down. Neither is
+proved here. The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
