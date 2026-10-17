@@ -15098,5 +15098,34 @@ The prize is not proved.
 
 The prize is not proved.
 
+## 323. Cells unfold: modulo `2` a vertex is the product of its fold-level factors, `ζ^m ≡ Π_s (1 + ε^{2^s})^{bit_s(m)}`, so row `m` of the Sierpiński triangle is the digit-visibility profile of the vertex `ζ^m`, its power-of-two columns are the fold levels (the sheet bits of the tower), its other columns are the interactions of those levels, the top level (the antipode `−1 = ζ^h`) is invisible for a whole turn while `±i` separates from `1` at digit `h/2`; and folding a row is Graeffe's step `F_E(X)F_E(−X) = F_{E²}(−X²)`, an alternating autocorrelation whose self-term is the first turn and whose first cross-term is the second `[P]`, symbolic only, no harness
+
+*Written 2026-10-17, symbolic. The user asked to see each cell of the triangle fold and unfold, and why digit zero is sign-free while the unfolding passes through `−1` and `i`. Both are one identity.*
+
+**1. A vertex is a product of level factors `[P]`.** In `F_2[ε]/ε^h`, `ε = ζ − 1`, write `m = Σ_s 2^s bit_s(m)`. Then
+
+    ζ^m = (1 + ε)^m = Π_s (1 + ε)^{2^s bit_s(m)} = Π_s (1 + ε^{2^s})^{bit_s(m)}   (mod 2),
+
+because `(1 + ε)^{2^s} = 1 + ε^{2^s}` in characteristic `2`. Expanding, the digit `k` of `ζ^m` is `Π_{s ∈ supp(k)} bit_s(m) = C(m, k) mod 2`, Lucas. So:
+
+- **row `m` of the Sierpiński triangle is the unfolding profile of the vertex `ζ^m`:** cell `(m, k)` is `1` iff the vertex differs from the attractor `1` at digit `k`;
+- **the power-of-two columns `k = 2^s` are the fold levels:** cell `(m, 2^s)` is bit `s` of `m`, the sheet choice at the `s`-th fold; the first nonzero cell of the row is at `k = 2^{v₂(m)}`, which is `v_π(ζ^m − 1)` (framework §321.3), the ultrametric read off the row;
+- **the other columns are interactions:** cell `(m, k)` is the product of the level bits in the binary support of `k`, so digit `k` of any record is a polynomial in the level bits of the exponents in which the levels of `supp(k)` interact and no others;
+- **the top level is invisible for a turn:** `−1 = ζ^h` has `(1 + ε^h) = 1` in the ring, so the antipode, the sheet of the last fold, is not seen by any digit below `h`; `i = ζ^{h/2}` is `1 + ε^{h/2}` and separates from `1` at digit `h/2`; the primitive `2^r`-th roots separate at digit `h/2^{r−1}`. Reading the digits of a vertex from `1` upward reveals its exponent's bits from the lowest upward, and the first turn unfolds the tower from its finest level down to the square's `±i` but never to the sheet `±1`. The sheet is the second turn, where it enters affinely (framework §310), which is the exact sense in which digit zero is sign-free and the unfolding passes through `i` before `−1`.
+
+**2. A record in the first turn `[P]`.** `e_j(E) ≡ [X^j] Π_{v∈E} (1 + X Π_s (1 + ε^{2^s})^{bit_s(m_v)})` in `F_2[ε]/ε^h`. The digit `k` of the record is the coefficient of `ε^k`, a sum over `j`-subsets of products of level factors, so the force kernels of framework §313 and the dyadic blocks of §315 are statements about which level interactions survive at digit `k`: a set balanced modulo `2^a` has all its level bits below `a` paired, and the first digit at which the pairing is broken is `2^a`, the first column of that level.
+
+**3. Folding a row is Graeffe's step `[P]`.** `F_E(X)·F_E(−X) = Π_v (1 − x_v²X²) = F_{E²}(−X²)`, so
+
+    (−1)^j e_j(E²) = Σ_{i=0}^{2j} (−1)^i e_i(E) e_{2j−i}(E) = (−1)^j e_j(E)² + 2 Σ_{i<j} (−1)^i e_i(E) e_{2j−i}(E).
+
+The folded cell `(t, j)` is an alternating autocorrelation of the unfolded row about `j`: the self-term `e_j²` is its first turn (`e_j(E²) ≡ e_j(E)² mod 2`, sign-blind), the cross-terms `e_{j−1}e_{j+1}, e_{j−2}e_{j+2}, …` carry the factor `2` and are its second turn. The order of interference is the turn. Unfolding is the inverse: a square root of the folded record modulo the cross-terms, Hensel's lemma run backward with the sheet bits as the ambiguity (framework §306). At one vertex this is `(1 + uX)^a(1 − uX)^b ↦ (1 − u²X²)^t`: the fold forgets `b`, the Krawtchouk row collapses to the unsigned row of the doubled vertex, and the sign bell of §320 is the fibre.
+
+**4. The words of the question, each as an object of this frame.** Periodicity: cell `(m, k)` depends on `m` modulo `2^{⌊log₂k⌋+1}`, the fold level of `k`; layers `j` of row `t` repeat modulo twice the top bit of `g − 1` (§321.1). Frequency: the hue basis `ζ^m` is the Fourier basis of `Z/N`, the digit basis `ε^k` is its 2-adic wavelet basis, and the Pascal matrix is the transform between them (§322). Histogram: the imbalance vector `Δ_j(m)` of `j`-subset products, whose Pascal transform is the digit staircase. Orbit: the Galois group `⟨5⟩` acts on exponents by `m ↦ m + 4m`, a carry automaton on the level bits that fixes the bottom two levels and mixes the rest; records are Galois-equivariant, so exactness is constant on orbits. Energy: the valuation, the lowest point of the staircase, with `h` per turn; archimedean energy is `log|e_j|`, and the product formula makes the chord mass equal the depth plus the odd leak (framework §245), energy conservation across the places. Interaction: a column `k` with several bits set. Interference: the cross-terms of item 3. Resonance: two words whose Lucas convolutions agree on many digits (framework §319), or a prime whose multiplicative order makes the hue wheel close on a power of two (framework §308).
+
+**5. Subspaces.** The image of `μ_N` in the unit group `(F_2[ε]/ε^h)^×` is cyclic of order `h`, generated by `1 + ε`, with kernel `{±1}`; the unit group has order `2^{h−1}`. A configuration is `t` elements of that cyclic subgroup; its records are elementary symmetric functions inside the `h`-dimensional `F_2`-space spanned by `ε^k`; a window is `g` such elements and the pencil asks them to be proportional over the ring. The power-of-two columns span the subspace of level bits, dimension `K`; the rest is interactions. The first-turn problem is therefore a question about a cyclic subgroup of a local ring's unit group, which is the smallest honest statement of the exact half at digit level.
+
+The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
