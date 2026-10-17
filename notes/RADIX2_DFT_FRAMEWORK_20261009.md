@@ -15018,5 +15018,52 @@ general integer pencils the same argument gives: the degenerate digits are the d
 `t − k'` agree on the window, a computable agreement depth, and the budget needs it below `h − 4`, which fails only when the two words agree
 to within four digits of the full turn, i.e. are nearly one word. The prize is not proved.
 
+## 320. The small version: one vertex of the fold is a signed Pascal row, the records are Krawtchouk polynomials of the sheet imbalance, the turns are the diagonals of Pascal's triangle with weight `−2` per step, the exact zeros are integer zeros of Krawtchouk polynomials (forced at imbalance zero, sporadic on the parabolas `d² = t` and `d² = 3t − 2`), the signs are not the degrees of freedom but their histogram is, without signs no window is ever rank one, and the margin is the entropy deficit of the central binomial, `½·log₂(πh/2) ≈ 3.8` bits at `h = 128` `[P]` / `[D]`, symbolic only, no harness
+
+*Written 2026-10-17, symbolic. The parallel session's independent note (`notes/INDEPENDENT_LUCAS_WINDOW_20261016.md`) reads the records through Pascal's triangle: on a Lucas layer `C(t, j)` is odd, the record is a `π`-unit, and the signs (the sheets, `x ↦ −x`) are the remaining freedom. This section takes the smallest case of that picture, all `t` points above one vertex of the fold, where everything is an integer and every object has a classical name. It is the doubles regime, the opposite of pair-free, and it is where the open "doubles extension" of §316 lives.*
+
+**1. The objects.** Let `u ∈ μ_N` be one vertex and put `a` points at `u` and `b` points at `−u`, `t = a + b`, imbalance `d = a − b`. The locator is `F_E(X) = (1 + uX)^a (1 − uX)^b`, and the record at layer `j` is
+
+    e_j(E) = u^j · K_j(b; t),        K_j(b; t) = [X^j] (1 + X)^{t−b} (1 − X)^b = Σ_i (−1)^i C(b, i) C(t − b, j − i),
+
+the binary Krawtchouk polynomial `[P]`. So one vertex is Pascal's row `t` with `b` of its factors sign-flipped, and the root of unity is a phase that never enters a vanishing question: `e_j(E) = 0 ⟺ K_j(b; t) = 0`, an integer statement.
+
+**2. The jet is a diagonal of the triangle.** Write `(1 − X)^b = (1 + X)^b (1 − 2X/(1 + X))^b` and expand:
+
+    K_j(b; t) = Σ_{k ≥ 0} (−2)^k · C(b, k) · C(t − k, j − k)      `[P]`.
+
+The `k`-th term walks `k` steps up the left diagonal of Pascal's triangle from `(t, j)` to `(t − k, j − k)`, weighted by the number of `k`-subsets of the minus signs and by `(−2)^k`. This is §312's jet expansion `Σ_T (−2)^{|T|} τ_{ΣT} Δ_{j−|T|}(E ∖ T)` at one vertex, where every `T` of size `k` has the same removed record. Consequences, each one line:
+
+- digit `0`: `K_j ≡ C(t, j) (mod 2)`, Lucas, sign-blind (§317's first turn);
+- digit `1`: `K_j ≡ C(t, j) − 2b·C(t − 1, j − 1) (mod 4)`, affine in the sign count with the force `C(t − 1, j − 1)` (§313's layer-one force, §314's digit formulas);
+- modulo `2^r` the record is a polynomial of degree `≤ r − 1` in `b`: a turn is a degree (§310), because the `k`-th term carries `2^k` and `C(b, k)` has degree `k`;
+- the force of one sign flip is `K_j(b + 1; t) − K_j(b; t) = −2·K_{j−1}(b; t − 1)`, minus two times the record of the configuration with that point removed, one layer down (§312's `τ_x Δ_{j−1}(E ∖ x)`), and it is the same for every point at the vertex: with doubles the force map is constant on the fibres of the sheet cube over the histogram, so the rank theorem of §316 cannot be injective on sheet patterns and must be stated on imbalances. That is the doubles extension in its correct variable `[D]`.
+
+**3. Exact zeros are integer zeros of Krawtchouk polynomials.** As a polynomial in `d` the record has degree `j`, parity `j`, and leading term `d^j/j!`. The first cases:
+
+    K_2 = (d² − t)/2,        K_3 = d(d² − (3t − 2))/6      `[P]`.
+
+So the forced zeros are `d = 0` on every odd layer, which is the paired family (`t` even, every point with its antipode, `F_E = (1 − u²X²)^{t/2}` even in `X`), and the sporadic zeros of layer two are the perfect squares `t = d²`, of layer three the parabola `3t − 2 = d²`; layer four reduces to a quartic Pell equation and the literature on integral zeros of Krawtchouk polynomials (Krasikov and Litsyn, J. Combin. Theory A 74, 1996; Habsieger and Stanton) treats higher layers as a Diophantine problem with only the forced zero and finitely many sporadic ones expected per degree `[D]`. The lane's "accidents" at one vertex are therefore integer points on explicit plane curves, and the Pell form of §294 is the degree-four case of the toy.
+
+**4. The signs are not the degrees of freedom.** The sheet cube `{±1}^t` has `2^t` patterns, but the record sees them only through `d`, and the fibre over `d` has `C(t, (t − d)/2)` patterns. The free variable at a vertex is one integer with a bell-shaped multiplicity, and across the fold it is the histogram `(d_v)_v ∈ Z^h`, one imbalance per occupied vertex. So the degrees of freedom grow with the number of occupied vertices, not with the number of points, and what grows with the rows of the triangle is the degree of the constraint, one per turn. Pair-free sets are exactly the histograms with `d_v ∈ {−1, 0, 1}`, the ternary vectors of §303, where the fibres are trivial and the sheet cube is honest; the doubles regime is where the cube collapses.
+
+**5. Without signs no window is rank one.** For a monomial pencil `(x^a, x^b)` at one vertex the phases cancel in every `2 × 2` minor, and the window is rank one iff the integer sequence `(K_m)_m` satisfies `K_{m+ℓ} = γ' K_m` on `g` consecutive `m`, `ℓ = a − b`; equivalently `(1 − γ'X^ℓ)(1 + X)^a(1 − X)^b` has a run of `g` zero coefficients `[P]`. With `b = 0` the ratio `C(t, m + ℓ)/C(t, m)` is a product of `ℓ` strictly decreasing factors `(t − m)/(m + 1)`, so no two consecutive minors vanish and no window of length `≥ 2` is ever rank one `[P]`. Sign flips are what create zero runs: a signed Pascal row oscillates (an orthogonal polynomial sequence in `m`), an unsigned one is log-concave. That is the precise sense in which the signs are the problem; the small version of the prize is the question **how long a run of zeros the product of a two-term polynomial and a signed Pascal row can have**, and its answer at the first digit is the peer's: a run can never cover a Lucas layer of `t`.
+
+**6. The margin is the bell's peak.** `2^t/C(t, t/2) = √(πt/2)·(1 + o(1))`, so the entropy deficit of the central binomial at `t = 128` is `½·log₂(64π) = 3.83` bits, and `2^{128}/C(128, 62) = 2^{3.92}` is the same number two steps off centre. The prize margin is the height deficit of the sign bell at the security parameter: the paired family (`d = 0`) sits at the top of the bell, it is the only forced exact family, and its share of the cube is `1/√(πh/2)` `[P]` for the arithmetic, `[D]` for the identification with §309's "margin = central-binomial correction".
+
+**7. The dictionary.** Each framework the campaign has asked for reads the toy without change:
+- *Pascal modulo `2`* is the Sierpiński triangle, its row `t = 516095` has runs of zeros of length exactly `8192` (bit `13` missing), and the window of `8193` always catches a one: the first digit is a picture.
+- *Pascal modulo `4`, `2^r`* (Davis–Webb, Granville's digit windows) is the unsigned part of digits `1, …, r − 1`; the signed part is the diagonal walk of item 2.
+- *Bases.* Over `F_p` the locator factorises digitwise, `(1 + X)^a(1 − X)^b ≡ Π_i (1 + X^{p^i})^{a_i}(1 − X^{p^i})^{b_i}`, with the base-`p` digits of `a` and `b` separately, so the field half of the toy is a finite digit automaton with at most one carry per digit; an imbalance `d ≡ 0 (mod p)` makes `(1 + X)^d` a polynomial in `X^p` and is the field analogue of the paired family `[D]`.
+- *Hues and windings.* With several vertices the record is a histogram of hues `Σ_g m_g ζ^g`; by the peer's Conway–Jones reading it vanishes iff complementary hues balance, and `π^h ∼ 2` says that half a turn of hue is one factor of two (§304).
+- *Branchial graph / dimensions.* The multiway system "add a point with a sign" has the sheet cube as its branchial space; the fold quotients it by `Π_v S_{t_v}` into the Hamming scheme, whose eigenbasis is the Krawtchouk polynomials: the record at layer `j` is the Walsh transform of the Hamming sphere of radius `j` evaluated at the sign vector, `Σ_{|S|=j} Π_{i∈S} s_i = K_j(wt(s); t)` `[P]`; several vertices twist the Walsh transform by the phases `u_v`.
+- *Codes.* A window combination `Σ_j α_j K_j(b; t)` is a Lloyd-type polynomial, and the toy's exact half, "an integer combination of consecutive Krawtchouk polynomials has an integer zero", is the shape of Lloyd's theorem for perfect codes `[D]`.
+
+**8. What the toy misses, in order.** Two vertices of the square `μ_4 → μ_2` put the records in `Z[i]` with `π = 1 + i` and two imbalances; the general fold is the product of `h` Krawtchouk generating functions twisted by the vertex phases, which is where Lam–Leung's weights and the lane's turns enter. The toy has every point doubled; the prize's pair-free regime is the ternary one. The toy's window is a Hankel condition on one integer sequence; the general window is the same condition on a sum of twisted sequences, and the Lucas layers of `t` are what the sum cannot cancel.
+
+**Ideas to try next in this frame.** (i) State and prove the rank theorem with doubles on histograms: the force map `(d_v) ↦ (−2 Σ_v u_v d_v e_{j−1}(E ∖ v)·…)` is injective on imbalance vectors under the three-layer window hypothesis of §316, with the one-vertex recurrence of item 2 as the base case. (ii) The sporadic Krawtchouk zeros as the "accidents of one vertex": check whether the lane's half-turn accidents at level 64 (§§237, 244) project to integer points of the degree-`j` curves at some vertex of the fold. (iii) Use the digitwise factorisation over `F_p` to write the field half of the toy as an automaton and see whether the campaign's resonant-prime strength (§308) is its spectral radius. (iv) Draw row `t` of the signed triangle as a hue-coloured Sierpiński strip for small `N` and watch the zero runs lengthen with `b`: the explanatory picture the user asked for.
+
+The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
