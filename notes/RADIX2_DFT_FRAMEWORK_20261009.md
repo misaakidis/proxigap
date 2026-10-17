@@ -15205,5 +15205,37 @@ cycles (layer, co-layer, deficit) ↦ (co-layer, deficit, layer), fixes the cond
 
 The prize is not proved.
 
+## 327. The first turn is a tower of group rings: `F_2[ε]/ε^h = F_2[Z/h]`, its quotient by `ε^{2^{s+1}}` is the group ring `F_2[Z/2^{s+1}]` of the fold image at level `s + 1` with multiplicities, so the digits of block `s` (`2^s ≤ k < 2^{s+1}`) of every record depend only on the exponents modulo `2^{s+1}`, the fresh information of block `s` is the vector of split imbalances of the `2^s` classes, each block is the toy of §320 with doubles at the `2^{s+1}`-gon, digit one of the first turn is `n_1·C(t − 1, j − 1)`, the same formula as the toy's second 2-adic digit with `(ε, y)` in place of `(2, −1)`, the window condition in `R` is the conjunction of the window conditions in every quotient, and the first-turn count of a pencil factorises along the tower as a product of conditional fractions, the blocks below the pencil's period being degenerate `[P]` for the structure and `[D]` for the count, symbolic only, no harness
+
+*Written 2026-10-17, symbolic. Followed from §323 (level factors), §315 (dyadic blocks), §319 (degenerate digits) and §320 (the toy). The point is that the independence "across digits" that §319 assumed is naturally an independence "across levels of the fold tower", and that each level is a problem already named.*
+
+**1. The ring is the group ring `[P]`.** With `y = 1 + ε`, `F_2[ε]/ε^h = F_2[y]/(y^h − 1) = F_2[Z/h]`: the first-turn ring is the group algebra of the half polygon over `F_2`, the hue basis `y^m` is the group basis, the digit basis `ε^k` is the augmentation-ideal filtration, and the Pascal matrix is the change between them (§322). Since `2` is the order of the group there are no characters into `F_2^×`, the ring is local, and the Pascal base change is what stands in for the Fourier transform. For `E` with exponent multiset `M ⊂ Z/h` (sheets vanish modulo `2`, so pair-free sets are subsets), the record is the subset-sum histogram modulo `2`:
+
+    e_j(E) = Σ_{|S| = j, S ⊆ M} y^{ΣS}  ∈ F_2[Z/h].
+
+**2. The quotients are the fold images `[P]`.** `R/ε^{2^{s+1}} = F_2[ε]/ε^{2^{s+1}} = F_2[y]/(y^{2^{s+1}} − 1) = F_2[Z/2^{s+1}]`, and the quotient map sends `y^m` to `y^{m mod 2^{s+1}}`. So reducing a record modulo `ε^{2^{s+1}}` is computing the record of the fold image `E_s = M mod 2^{s+1}`, a multiset on the `2^{s+1}`-gon with multiplicities `n_c = #{m ∈ M : m ≡ c}`, inside the group ring of that small polygon, which keeps the small polygon's antipode `y^{2^s} = 1 + ε^{2^s} ≠ 1`. Hence **the digits of block `s`, `2^s ≤ k < 2^{s+1}`, of every record depend only on the exponents modulo `2^{s+1}`**, which sharpens §314's "digit `k` sees exponents modulo `2^k`" to modulo `2^{⌊log₂k⌋+1}`, and is the level factorisation of §323 read on records: `y^m ≡ Π_{2^i ≤ k}(1 + ε^{2^i})^{bit_i(m)} (mod ε^{k+1})`.
+
+**3. Each block is the toy with doubles `[P]`.** Passing from level `s` to level `s + 1` splits each class `c < 2^s` into the antipodal pair `c, c + 2^s` of the `2^{s+1}`-gon, with multiplicities `(a_c, b_c)`, `a_c + b_c = n_c^{(s)}`, imbalance `d_c = a_c − b_c`. The locator at level `s + 1` is
+
+    Π_{c < 2^s} (1 + y^c X)^{a_c} (1 + y^{c + 2^s} X)^{b_c} = Π_c (1 + y^cX)^{n_c} · (1 + ε^{2^s} y^c X/(1 + y^cX))^{b_c},
+
+the toy of §320 vertex by vertex with `ε^{2^s}` in place of `2` and `y^{c+2^s} = y^c(1 + ε^{2^s})` in place of `−u`; the lower digits (`k < 2^s`) see only `n_c`, and block `s` sees the `b_c` through the jet `Σ_i (ε^{2^s})^i C(b_c, i) (…)`, Lucas in the binary digits of the multiplicities. At the bottom, `s = 0`, two classes with `n_0 + n_1 = t`:
+
+    e_j(E) ≡ C(t, j) + ε·n_1·C(t − 1, j − 1)   (mod ε²),
+
+**the same formula as the toy's `K_j ≡ C(t, j) − 2b·C(t − 1, j − 1) (mod 4)` with `(ε, y)` for `(2, −1)` and the odd-exponent count `n_1` for the minus count `b`**: the first digit of the first turn and the second 2-adic digit of the one-vertex toy are one identity. In general the leading digit `2^s` of block `s` is `(Σ_c b_c mod 2)·C(t − 1, j − 1)`-type (the parity of the odd splits times a binomial of the row above, §315), and the deeper digits of the block are the sub-blocks, self-similar.
+
+**4. The window is the conjunction over the tower `[P]`.** `e_{j+ℓ} = γ' e_j` in `R` for `j ∈ W` holds iff it holds in every quotient `R/ε^{2^{s+1}}`, `s = 0, …, K − 1`, with `γ'` reduced. The condition at level `s + 1` is a condition on the multiset `E_s` with multiplicities `(n_c)_{c < 2^{s+1}}` alone. Writing `N_s` for the number of multiplicity vectors at level `s + 1` that pass the conditions of blocks `0, …, s`, the number of configurations passing the whole first turn is
+
+    #{E of size t passing} = Σ over passing vectors at the top level of (number of E with those multiplicities),
+
+and the fraction passing is the product over `s` of the conditional fractions `N_s / (N_{s−1} · #splits)`, where `#splits` counts the ways a passing vector at level `s` refines to level `s + 1`. **The count factorises along the fold tower.** Block `s` is degenerate for a pencil (imposes nothing on the splits) iff the pencil's rows agree identically in block `s` for every multiplicity vector; by §319 this is the case for every block below the pencil's period, since the binomials `C(t − k', j)` that carry the block have Lucas patterns invariant under the pencil's shift there. For the live one-class pencils of offset `2^{14}m'` the blocks `s ≤ 12` are degenerate and the blocks `s = 13, …, 18` are not.
+
+**5. What this buys `[D]`.** The count that §319 wrote as `2^{−(non-degenerate digits)}·C(h, t)` under an independence assumption across digits becomes a product of six conditional fractions, one per non-degenerate level, each a statement about the records of a multiset on a `2^{s+1}`-gon with `2^{s+1}` classes of multiplicity about `t/2^{s+1}`, the window asking the block's `2^s` digits of `g` records to be proportional. The fresh variables at level `s + 1` are the `2^s` imbalances `d_c`, each ranging over about `√(t/2^s)` values with binomial weight (the sign bell of §320 at every vertex), so the fresh entropy at block `s` is about `2^s·½log₂(t/2^s)` bits against `g·2^s` digit conditions less the `2^s` digits of `γ'`: every non-degenerate block is overdetermined by a factor of order `g`, and the first-turn count is governed by the first non-degenerate block, `s = 13`, where the fresh entropy is `2^{13}·½·log₂(2^6) = 3·2^{13}` bits against `g·2^{13}` conditions. The claim to prove, now one level at a time, is that block `13`'s conditions have rank at least its fresh entropy on multiplicity vectors, which is the rank theorem with doubles (§316, §324.2) at the `2^{14}`-gon: exactly the lemma already named as open, but now with the small polygon, the large multiplicities, and the Lucas digits of the multiplicities as the explicit data.
+
+**6. The same tower on the field side `[D]`.** Modulo an odd prime `p ≡ 1 (mod N)` there is no filtration: the group ring `F_p[Z/N]` is semisimple, every hue is a scalar, and the tower collapses to one level with one relation (§325.4). The field half is the tower with all its blocks merged, which is why it is a count rather than a structure, and why the resonance strength of a prime (§308) is the only trace of the levels that survives.
+
+The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
