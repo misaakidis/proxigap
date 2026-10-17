@@ -1,3 +1,13 @@
+## 2026-10-17 CHECKPOINT 11 (2-adic lane, symbolic session, sole worker from §336): framework §§319–351, places §§119–135; retractions in §345 and §348; the attack side's distinctness proved by counting (§351); one lattice computation (λ₁ of the level-128 prime ideal for named fields) running; next free letter o026sz
+
+**Read first:** §351 (free-row pencil as O026 §123(b) defines it; pencil-counting theorem: for every prime `p > 2^{249}` all but a `2^{−4}` fraction of free-row pencils have all `C(128,62)` ratios finite and distinct, so the attack half at rung 8193 needs no equidistribution and excludes no prime; "given distinctness" is discharged), then §345 (RETRACTION of §336 Theorem B and §337 B′ as "iff": a window straddling a tooth imposes `c_k = 0` and the amplitudes of the run before it; with them §338.1, §339.1's rung, §342 statements 2 and 4, and §341's scoreboard application fall), §348 (top-window lemma: at the top window the ratio is a constant; §346.2's free-row derivation retracted; every row of period `≤ ℓ₀/2` has valence `≥ 2` per class under every pencil, so rows two and below of the configuration table are never free), §350 (retracted in §351: the subset-sum ratio map has the pair-swap fibres of the `x^k` line).
+
+**Proved this stretch (characteristic-free unless noted):** Theorem A (§336: a one-sheet configuration is a witness iff its holes lie in one coset of `μ_ℓ`); Theorem C (§337: coset union plus fewer than `ℓ₀` points is a Kronecker row, ratio fixed by the union, witness iff a rung-two minor); the polyphase descent and the double-twist law (§339); the level-256 descent and the two-singles law (§340); the invariance theorem for monomial pencils (§341); the hole calculus and `h_j(E) = e_{j mod N}(E^c)` (§345); the monomial pencil's bottom-stratum census `≈ C(64,31)` (§346.1); the valence bound for rows below the first (§348.3); the height horizon `p > 2^{N'(N'+1)/2}` ⟹ no accidents at level `N'`, conductor `≤ 16` at `2^{256}` (§349); the pencil-counting theorem (§351). 2-adic: the degenerate depth `D = ℓ − g + 1` and the leading statistic `C(n_1, D)` (§332); the zone theorem (§335); the tower of group rings (§327–§328); the Pascal structures of §§320–326, §343.
+
+**Open, as sharp as it gets:** safety half = (E) at conductor 128 over `Q(ζ)` (which pencil quadrics vanish on `V_{128}` beyond the census; the free-row family is the known maximum) plus the per-prime accidents at level 256 and above (random model `2^{−4}` at 256, no proof; §340.5, §349.4); exact half for hull-free sets (the Prony form, §336.1); non-monomial words beyond the free-row family. The two halves are the two directions of one incidence graph between pencils and configurations (§351.4).
+
+**Resolved/retracted items of earlier entries:** "Next actions (5) the `γ`-map on the `C(128,62)` family: sets or distinct `γ`'s" — distinct, §351.3. The margin "3.8 bits / 2^{252.2}" lines below are to be read with §351 (distinctness proved, numbers unchanged) and §345/§348 (no halving applies to the free-row census). Do not repeat: Theorems B/B′ as iff; the top-window free row; the subset-sum attack.
+
 # Current state and next action (handoff)
 ## 2026-10-16 §305: the two-weight orbit bound and the third record; harness o026sy; next free letter o026sz
 
@@ -61,7 +71,7 @@ expectation (§55); the pencil-parity labels of §§264–265 (§269: "even word
 **Next actions.** (1) Harness o026sy: the identities above at conductors 16–64 (exact, minutes). (2) Census of relation lattices with record
 defect `≥ g` at conductors 32–64 (does any non-periodic lattice reach it?). (3) The (EQ) citation (Bourgain, sparse odd polynomials on
 `μ_{2^K}`). (4) The perturbation test of the inverse theorem: how fast the pair-free count of a sparse pencil collapses under a dense
-perturbation at small `p`. (5) The `γ`-map on the `C(128,62)` family: sets or distinct `γ`'s. (6) Goldilocks: exact structured census at levels 16, 64.
+perturbation at small `p`. (5) The `γ`-map on the `C(128,62)` family: sets or distinct `γ`'s. [2026-10-17: answered, distinct for all but 1/16 of free-row pencils at every p > 2^249, framework §351.3] (6) Goldilocks: exact structured census at levels 16, 64.
 
 **Do not repeat.** Metric/SDP bounds; rung-complex UCT; Frobenius lifts on the ramified ring; single-configuration inductions between 2 and
 `p` (finite modules split, §57); sub-family censuses; mixing the regimes twist ≤ rung (descends) and twist > rung (does not).
@@ -112,7 +122,7 @@ polynomial in `Z^ℓ`; periodic `S` pierces at `n` ⟺ its fold pierces the `ℓ
 the eigen-pencils of the shift (one live sub-pencil, void common-`γ`), with the Burnside reading (MCA count = orbits, lists = orbit size).
 Left: **(Twist)** `[C]`, the quantitative form of (S1-rec) with the single-point twists kept — pair-free parts of size `≥ 2` cost more
 conditions than they free, up to the random term `C(n,t)p^{1−g}`. (Twist) at every level ⟹ the answer point is where the periodic-plus-one-
-point census crosses `2^{−128}|F|` (rung 8193 at rate ½ for `|F| ∈ [2^{252.2}, 2^{256})`, margin 3.8 bits, so no polynomial loss per level is
+point census crosses `2^{−128}|F|` (rung 8193 at rate ½ for `|F| ∈ [2^{252.2}, 2^{256})`, margin 3.8 bits [distinctness of the census's γ's proved 2026-10-17, framework §351], so no polynomial loss per level is
 affordable). Over `C` (Twist) is Manin–Mumford for the explicit rank-one determinantal variety in `G_m^t` (Laurent: torsion cosets of the
 shift subtori = the periodic families; no effective form known at this size); at `p` it is equidistribution of `⟨ζ_n⟩` in `g − 1` conditions
 below `√p`, open for generic `p`, false at named primes. Not a proof. Next free harness letter still **o026sx**. The prize is not proved.
@@ -180,7 +190,7 @@ unit, exact orphan count, pencil sweep). Commits 27fddf06, 665fa788, 3e1d22f5, f
 6. **Pencils (§123).** The prize quantifies over pairs; §§109–122 treated second word `x^k` only. Free-row pencils realize every
    pierced set as a distinct bad `γ` (census = family size `C(N, r)`, fibre one). At the menu: rungs `4097…8191` attacked by `≈ 2^{254}`,
    rung `8192` by `2^{195}`, rung `8193` has census `C(128,62) ≈ 2^{124.2}`. **The answer point `8193` stands with 3.8 bits of margin,
-   not 33; the safety proof must be exact and fibre-free** (the corpus's own accounting, `keystone_must_be_exact`).
+   not 33; the safety proof must be exact and fibre-free** [fibre one proved by counting the forms, 2026-10-17, framework §351] (the corpus's own accounting, `keystone_must_be_exact`).
 7. **TIV in hand (§125).** The even/odd descent is exact mod `p`: the coordinate line's pierced sets are chains of pair-free defects
    with prescribed odd power sums over a free base, and the prime enters only as "no ternary vector in the intersection of
    `⌊a/2^{k+1}⌋` conjugate primes at conductor `n/2^k`", one statement per level, all of density `0.79` and weight floor `16`. The
