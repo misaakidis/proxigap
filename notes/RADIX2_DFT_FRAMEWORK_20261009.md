@@ -15810,5 +15810,27 @@ The prize is not proved.
 
 The prize is not proved.
 
+## 353. The ground-level resonance of named fields, computed (harness o026sz): the level-`128` prime-ideal lattice `𝔭 ∩ Z[ζ_{128}]` (dimension `64`, determinant `p`) has `λ₁² = 7` for BabyBear and Goldilocks, realised by `−r⁴ + r⁵ + r⁸ − r^{19} + r^{31} + r^{52} + r^{62} ≡ 0` and `−r^{31} + 2r^{36} + r^{58} − r^{63} ≡ 0 (mod p)`, seven- and four-term vanishing sums of `128`th roots of unity, so both small STARK fields are resonant at the ground level; for the BN254 and BLS12-381 scalar fields and for the smallest prime above `2^{255}` that is `1 (mod 2^{20})` a complete enumeration on a BKZ-`20` basis finds no nonzero vector of squared norm `≤ 128`, so `λ₁ > 11.31` and no two subsets of `μ_{128}` have equal subset sums modulo `p`, with BKZ shortest vectors near `36.9` against a Gaussian heuristic near `30.5`: the prize's fields are non-resonant at level `128` and the resonance measure of §307 separates them from the small fields at the lowest level `[T]` (o026sz, about `100 s`, requires fpylll), `[D]` for the reading
+
+*Written 2026-10-17. The computation authorised by the user for §350's criterion; §351 showed that the attack side does not need it, and it is kept as the first computed value of the lane's resonance measure for the fields that matter.*
+
+**1. Setting.** For `p ≡ 1 (mod 128)` and `r` a primitive `128`th root of unity modulo `p`, `L_p = {a ∈ Z^{64} : Σ_g a_g r^g ≡ 0 (mod p)}` is the prime ideal `(p, ζ_{128} − r)` of `Z[ζ_{128}]` in the power basis, `ζ^{64} = −1`, determinant `p`. A nonzero vector is a vanishing sum of `128`th roots of unity modulo `p` with integer multiplicities, the annihilation channels of §352.1 beyond the antipodal one; the collision class of §350 is the vectors with entries in `{−2, …, 2}` and squared norm at most `128`.
+
+**2. Results `[T]`.** fpylll `0.6.4` (LLL, BKZ-`20`, exact enumeration):
+
+| field | `log₂p` | `λ₁` | Gaussian heuristic | finding |
+|---|---|---|---|---|
+| BabyBear `2^{31} − 2^{27} + 1` | `30.9` | `√7` | `2.7` | resonant: `−r⁴ + r⁵ + r⁸ − r^{19} + r^{31} + r^{52} + r^{62} ≡ 0` |
+| Goldilocks `2^{64} − 2^{32} + 1` | `64.0` | `√7` | `3.9` | resonant: `−r^{31} + 2r^{36} + r^{58} − r^{63} ≡ 0` |
+| BN254 scalar | `253.6` | `> 11.31`, `≤ 36.96` | `30.2` | non-resonant: no vector of the collision class |
+| BLS12-381 scalar | `254.9` | `> 11.31`, `≤ 36.84` | `30.6` | non-resonant |
+| control (least prime `> 2^{255}`, `≡ 1 mod 2^{20}`) | `255.0` | `> 11.31`, `≤ 36.80` | `30.6` | non-resonant |
+
+The exact `λ₁` for the three large fields is not pinned (BKZ-`20` stops near `1.2` times the Gaussian heuristic, as it does in dimension `64`); the certificate `λ₁ > 11.31` is a complete enumeration and is exact. The relations for the two small fields depend on the choice of `r` (the harness fixes it by a seeded generator) and on which minimal vector the enumeration returns first; `λ₁² = 7` does not.
+
+**3. Reading `[D]`.** (i) At the ground level the prize's fields behave as generic primes: `λ₁ ≈ 1.2·GH` after BKZ-`20`, no short channel, and in particular the subset sums of `μ_{128}` are injective modulo `p`, the sharpest form of §307's non-resonance and the one §350 asked for; by §351 the attack side does not need it, since the free-row forms are free. (ii) The small STARK fields have a channel of energy `7` at level `128`: seven points of the `128`-gon (or four with one doubled) that annihilate modulo `p`, which the exact vacuum forbids; for them the level-`128` census of any pencil whose ratio map is a subset sum collapses (two subsets differing by the relation's support collide), and §308's "Goldilocks visible resonance" is now a specific vector. (iii) The height horizon of §349.1 puts the exact-equals-field threshold at conductor `16` for `256`-bit primes; this computation is at conductor `128`, four levels above it, and finds no accident of the shortest kind: the first measured point between the two horizons, consistent with §288's density bound (`≤ 2^{−80}` of primes resonant at this level, §350.3) and silent, as expected, about the level-`256` accidents that are not short vectors.
+
+The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
