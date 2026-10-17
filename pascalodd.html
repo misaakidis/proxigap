@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pascal extended</title>
+<style>
+  body { margin: 0; font-family: system-ui, sans-serif; background: #f4f2ee; color: #1c1b19; }
+  .wrap { display: flex; flex-direction: column; gap: 16px; padding: 24px; max-width: 960px; }
+  form { display: flex; flex-wrap: wrap; gap: 16px; align-items: end; }
+  label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: #5c5852; }
+  input, select { font: inherit; color: inherit; padding: 6px 8px; border: 1px solid #c8c4bc; background: #fff; width: 6rem; }
+  button { font: inherit; padding: 7px 12px; border: 0; background: #1c1b19; color: #fff; }
+  #status { margin: 0; font-size: 14px; max-width: 44rem; }
+  .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .sw { width: 12px; height: 12px; display: inline-block; }
+  svg { width: 100%; height: auto; background: #fff; }
+  .u1 { fill: #2f6fed; }
+  .u5 { fill: #1aa6a6; }
+  .u7 { fill: #163a8a; }
+  .u3 { fill: #d4652f; }
+  .oldp { fill: #8eb0f5; }
+  .oldm { fill: #8a93b8; }
+  .pur { fill: #7a3ff2; }
+  .gone { fill: none; stroke: #c8c4bc; stroke-width: 1; }
+  .hole { fill: none; stroke: #7a3ff2; stroke-width: 1.2; }
+  .live { fill: #2f6fed; }
+  .end { fill: #163a8a; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <form id="controls">
+    <label>Rows above
+      <input id="above" type="number" min="1" max="8" value="4">
+    </label>
+    <label>Rows below
+      <input id="below" type="number" min="4" max="32" value="16">
+    </label>
+    <label>Reading
+      <select id="view">
+        <option value="signs" selected>signs mod 2^r</option>
+        <option value="rown">row n mod n</option>
+      </select>
+    </label>
+    <label>Modulus 2^r
+      <select id="mod">
+        <option value="4">4</option>
+        <option value="8" selected>8</option>
+        <option value="16">16</option>
+        <option value="32">32</option>
+      </select>
+    </label>
+    <label>Prime p
+      <input id="prime" type="number" min="3" value="5">
+    </label>
+    <button type="submit">Draw</button>
+  </form>
+  <div class="legend" id="legend-signs">
+    <span><i class="sw u1"></i>unit 1, signs ++</span>
+    <span><i class="sw u5"></i>unit 5, signs +−</span>
+    <span><i class="sw u7"></i>unit 7, signs −+</span>
+    <span><i class="sw u3"></i>unit 3, signs −−</span>
+    <span><i class="sw oldp"></i>old sign only, +</span>
+    <span><i class="sw oldm"></i>old sign only, −</span>
+    <span><i class="sw pur"></i>carry, no sign yet</span>
+    <span><i class="sw gone"></i>erased at this modulus</span>
+    <span><i class="sw hole"></i>divisible by p</span>
+  </div>
+  <div class="legend" id="legend-rown" hidden>
+    <span><i class="sw end"></i>the two ends</span>
+    <span><i class="sw live"></i>nonzero mod n</span>
+    <span><i class="sw gone"></i>0 mod n</span>
+  </div>
+  <p id="status" role="status"></p>
+  <svg id="tri" role="img" aria-label="Pascal triangle colored by 2-adic unit and carry depth"></svg>
+</div>
+<script>
+function isPrime(n) {
+  if (n < 2) return false;
+  if (n % 2 === 0) return n === 2;
+  for (var d = 3; d * d <= n; d += 2) if (n % d === 0) return false;
+  return true;
+}
+
+function binom(n, k) {
+  if (k < 0n || n < k) return 0n;
+  var r = 1n;
+  for (var i = 0n; i < k; i++) r = r * (n - i) / (i + 1n);
+  return r;
+}
+
+function entry(n, k) {
+  if (k < 0) return 0n;
+  if (n >= 0) return k > n ? 0n : binom(BigInt(n), BigInt(k));
+  var m = -n;
+  var c = binom(BigInt(m + k - 1), BigInt(k));
+  return (k % 2 === 0) ? c : -c;
+}
+
+function carryDepth(n) {
+  var a = n < 0n ? -n : n;
+  var v = 0;
+  while (a % 2n === 0n) { a /= 2n; v++; }
+  return v;
+}
+
+function drawRowMod() {
+  var p = Number(document.getElementById("prime").value);
+  var status = document.getElementById("status");
+  document.getElementById("legend-signs").hidden = true;
+  document.getElementById("legend-rown").hidden = false;
+  if (!isPrime(p) || p === 2) {
+    status.textContent = "Use an odd prime.";
+    return;
+  }
+  var rows = p;
+  var cols = p;
+  var svg = document.getElementById("tri");
+  var s = rows > 24 ? 14 : 22;
+  var w = 36 + (cols + 1) * s;
+  var h = 28 + (rows + 1) * s;
+  svg.setAttribute("viewBox", "0 0 " + w + " " + h);
+  svg.replaceChildren();
+  var ns = "http://www.w3.org/2000/svg";
+  function box(x, y, cls, size) {
+    var rect = document.createElementNS(ns, "rect");
+    rect.setAttribute("x", String(x));
+    rect.setAttribute("y", String(y));
+    rect.setAttribute("width", String(size));
+    rect.setAttribute("height", String(size));
+    rect.setAttribute("class", cls);
+    svg.appendChild(rect);
+  }
+  function label(x, y, text, fill) {
+    var t = document.createElementNS(ns, "text");
+    t.setAttribute("x", String(x));
+    t.setAttribute("y", String(y));
+    t.setAttribute("fill", fill || "#5c5852");
+    t.setAttribute("font-size", s >= 20 ? "9" : "7");
+    t.textContent = text;
+    svg.appendChild(t);
+  }
+  var blank = [];
+  for (var n = 0; n <= rows; n++) {
+    label(2, 16 + n * s + 8, String(n));
+    var interior = 0;
+    for (var k = 0; k <= n; k++) {
+      var v = binom(BigInt(n), BigInt(k));
+      var residue = n <= 1 ? v : ((v % BigInt(n)) + BigInt(n)) % BigInt(n);
+      var x = 28 + k * s;
+      var y = 8 + n * s;
+      if (n > 1 && residue === 0n) {
+        box(x, y, "gone", Math.max(8, s - 10));
+        if (k > 0 && k < n) interior++;
+      } else {
+        box(x, y, (k === 0 || k === n) ? "end" : "live", Math.max(8, s - 10));
+        if (s >= 20 && n > 1) label(x + 1, y + 9, String(residue), "#fff");
+      }
+    }
+    if (n > 1 && interior === n - 1) blank.push(n);
+  }
+  status.textContent = "Rows 0 through " + p + ", each row n read modulo n. The interior is entirely 0 exactly on the prime rows: " + blank.join(", ") + ". On row 2^m the odd places are 0 and the even places are row 2^{m−1}, reduced modulo 2^m. Row " + p + " is 1 followed by zeros followed by 1.";
+}
+
+function draw() {
+  var view = document.getElementById("view").value;
+  if (view === "rown") {
+    drawRowMod();
+    return;
+  }
+  document.getElementById("legend-signs").hidden = false;
+  document.getElementById("legend-rown").hidden = true;
+  var above = Number(document.getElementById("above").value);
+  var below = Number(document.getElementById("below").value);
+  var mod = Number(document.getElementById("mod").value);
+  var p = Number(document.getElementById("prime").value);
+  var status = document.getElementById("status");
+  if (!isPrime(p) || p === 2) {
+    status.textContent = "Use an odd prime.";
+    return;
+  }
+  var r = 0;
+  var m = mod;
+  while (m > 1) { m >>= 1; r++; }
+  if ((1 << r) !== mod) {
+    status.textContent = "The modulus must be a power of 2.";
+    return;
+  }
+  var cols = below;
+  var svg = document.getElementById("tri");
+  var s = below > 24 ? 16 : 22;
+  var w = 36 + cols * s;
+  var h = 28 + (above + below) * s;
+  svg.setAttribute("viewBox", "0 0 " + w + " " + h);
+  svg.replaceChildren();
+  var ns = "http://www.w3.org/2000/svg";
+  function box(x, y, cls, size) {
+    var rect = document.createElementNS(ns, "rect");
+    rect.setAttribute("x", String(x));
+    rect.setAttribute("y", String(y));
+    rect.setAttribute("width", String(size));
+    rect.setAttribute("height", String(size));
+    rect.setAttribute("class", cls);
+    svg.appendChild(rect);
+  }
+  function label(x, y, text) {
+    var t = document.createElementNS(ns, "text");
+    t.setAttribute("x", String(x));
+    t.setAttribute("y", String(y));
+    t.setAttribute("fill", "#5c5852");
+    t.setAttribute("font-size", "9");
+    t.textContent = text;
+    svg.appendChild(t);
+  }
+  var Mod = BigInt(mod);
+  var full = 0, oldOnly = 0, bare = 0, erased = 0;
+  for (var n = -above; n < below; n++) {
+    var row = n + above;
+    label(2, 16 + row * s + 8, String(n));
+    var kmax = n >= 0 ? n : cols - 1;
+    for (var k = 0; k <= kmax && k < cols; k++) {
+      var v = entry(n, k);
+      if (v === 0n) continue;
+      var depth = carryDepth(v);
+      var x = 28 + k * s;
+      var y = 8 + row * s;
+      if (depth >= r) {
+        box(x, y, "gone", 12);
+        erased++;
+      } else {
+        var bits = r - depth;
+        var unit = v / (1n << BigInt(depth));
+        var mask = (1n << BigInt(bits)) - 1n;
+        var seen = ((unit % mask) + mask) % mask;
+        var cls;
+        if (bits >= 3) {
+          var u8 = Number(seen % 8n);
+          cls = "u" + u8;
+          full++;
+        } else if (bits === 2) {
+          cls = (seen % 4n === 1n) ? "oldp" : "oldm";
+          oldOnly++;
+        } else {
+          cls = "pur";
+          bare++;
+        }
+        box(x, y, cls, 12);
+        if (depth > 0 && s >= 20) label(x + 2, y + 9, String(depth));
+      }
+      if (v % BigInt(p) === 0n) box(x + 2, y + 2, "hole", 8);
+    }
+  }
+  status.textContent = "Modulus " + mod + ". A cell of carry depth v shows its unit only modulo 2^{" + r + "−v}. The old sign needs two bits past the carry; the new sign, the factor 5, needs three. Here " + full + " cells show both signs, " + oldOnly + " show only the old sign, " + bare + " are carries with no sign, and " + erased + " are erased. Row −1 alternates units 1 and 7, the two units whose new sign is +. A ring marks a cell divisible by " + p + ".";
+}
+
+document.getElementById("controls").addEventListener("submit", function (event) {
+  event.preventDefault();
+  draw();
+});
+draw();
+</script>
+</body>
+</html>
