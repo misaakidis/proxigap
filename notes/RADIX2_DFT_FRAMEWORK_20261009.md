@@ -15237,5 +15237,37 @@ and the fraction passing is the product over `s` of the conditional fractions `N
 
 The prize is not proved.
 
+## 328. The block condition written out: in `R_s = F_2[ε]/ε^{2^{s+1}}` with `δ = ε^{2^s}`, `δ² = 0`, the record of the level-`(s+1)` multiset is exactly `e_j = g_j + δ·Σ_{c'} (b_{c'} mod 2)·y^{c'} e_{j−1}(M_s ∖ c')`, the lifted level-`s` record plus the parity forces of the classes; in the full ring the bit `i'` of the split `b_{c'}` at level `s` first appears at block `s + i'` with the force of the Frobenius image `c'·2^{i'}` in the configuration with `2^{i'}` copies of `c'` removed, `2^{i'}` layers down, and the products of bits are the interaction digits; so the leading map of block `s'` is affine in about `2^{s'+1}` fresh bits, one from each older level per class and the new parities, and the per-level lemma that closes the first turn is the injectivity of that map modulo the `γ`-line on admissible bit vectors; CORRECTION `[X]` of §327.5: the fresh variables of a block are bits, not imbalances, a parity-only bound does not close (`6g` bits against `log₂ C(h, g) ≈ 7.4g`), and the closing argument needs every bit of every split, which the Frobenius structure supplies one block at a time `[P]` / `[D]`, symbolic only, no harness
+
+*Written 2026-10-17, symbolic, continuing §327.*
+
+**1. One level, exactly `[P]`.** Fix `s`, let `R_s = F_2[ε]/ε^{2^{s+1}}`, `y = 1 + ε`, `δ = ε^{2^s}`, so `y^{2^s} = 1 + δ` and `δ² = 0` in `R_s`. A level-`(s+1)` multiset has, over each class `c' < 2^s` of level `s`, `a_{c'}` points in the lower class `c'` and `b_{c'}` in the upper class `c' + 2^s`, with `N_{c'} = a_{c'} + b_{c'}`. Its locator is
+
+    Π_{c'} (1 + y^{c'}X)^{a_{c'}} (1 + y^{c'}(1 + δ)X)^{b_{c'}} = G(X) · Π_{c'} (1 + δ·y^{c'}X/(1 + y^{c'}X))^{b_{c'}} = G(X)·(1 + δ Σ_{c'} b_{c'} y^{c'}X/(1 + y^{c'}X)),
+
+with `G = Π_{c'}(1 + y^{c'}X)^{N_{c'}}` the level-`s` locator computed in `R_s`, the last equality exact because `δ² = 0`. Taking coefficients,
+
+    e_j = g_j + δ · Σ_{c'} (b_{c'} mod 2) · f_{c', j},        f_{c', j} = y^{c'} e_{j−1}(M_s ∖ c')  (mod ε^{2^s}),
+
+where `M_s ∖ c'` removes one copy of the class `c'`. So within `R_s` the level-`(s+1)` record is the lifted level-`s` record plus the parity forces, affine in the parities of the upper counts, and the parities are all `R_s` sees of the split: the formula of §310 (second turn affine in the sheets) and of §312 (force `τ_x Δ_{j−1}(E ∖ x)`) with `δ` for `2`. The sum of forces over a set `S` of classes is `[X^{j−1}] G_{M_s ∖ S}·F_S'` with `F_S = Π_{c'∈S}(1 + y^{c'}X)`, the formula of §316 with the multiset `M_s ∖ S` in place of `S^c`.
+
+**2. The other bits of a split, and where they go `[P]`.** In the full ring `R` the same expansion reads `(1 + y^{c'}(1 + δ)X)^b = Σ_i C(b, i) δ^i (y^{c'}X)^i (1 + y^{c'}X)^{b−i}`, with `C(b, i) ≡ Π_{i'' ∈ supp(i)} bit_{i''}(b)` by Lucas. The term `i = 2^{i'}` is
+
+    bit_{i'}(b_{c'}) · ε^{2^{s+i'}} · y^{c'2^{i'}} X^{2^{i'}} / (1 + y^{c'2^{i'}}X^{2^{i'}}) · G(X),
+
+because `(uX)^{2^{i'}}/(1 + uX)^{2^{i'}} = u^{2^{i'}}X^{2^{i'}}/(1 + u^{2^{i'}}X^{2^{i'}})` in characteristic `2`. Its coefficient at `X^j` is `ε^{2^{s+i'}}·y^{c'2^{i'}}·e_{j − 2^{i'}}(M_s ∖ 2^{i'}·c')`: **bit `i'` of the split at class `c'` of level `s` first appears at the leading digit of block `s + i'`, with the force of the Frobenius image `c'·2^{i'}` in the configuration with `2^{i'}` copies of `c'` removed, `2^{i'}` layers down.** Terms with `i` not a power of two carry `ε^{i·2^s}`, land inside a block but not at its leading digit, and are products of bits: the interaction digits of §323. Hence the leading map of block `s'`, the coefficient of `ε^{2^{s'}}` in the window condition after the lower digits are imposed, is affine in the fresh bits
+
+    { parities of the level-s' splits (2^{s'} bits) } ∪ { bit_{s'−s} of the level-s splits, s < s' (2^s bits each) },
+
+about `2^{s'+1}` bits, with the forces `y^{c'2^{s'−s}} e_{j−2^{s'−s}}(M_s ∖ 2^{s'−s}·c')`, all at layers shifted by at most `2^{s'−13} ≤ 32` inside the window for the live pencils.
+
+**3. Correction of §327.5 `[X]`.** §327.5 said the fresh variables of block `s` are the imbalances `d_c` with entropy `2^s·½log₂(t/2^s)`. Wrong on two counts. The block sees the split only through its parities (item 1), the remaining bits arriving one block each (item 2). And for the dense sets of the answer point (`t = h − g`, `g = 8193` holes) the parity of a class is free only when the class is neither empty nor full, so at most about `g` parities are free at any level: a bound that uses only the parity map costs at most `2^{−6g}` over the six non-degenerate levels against `C(h, t) = C(h, g) ≈ 2^{7.4g}`, and does not close. What closes, if the per-level lemma holds for every fresh bit, is the full tower: the information in a configuration is the hole set, `log₂ C(h, g)` bits, every bit of every split is tested at some block by item 2, and a map that is injective on the admissible bit vectors at each block leaves only the configurations for which every block's unique solution is realised, which is the census. The statement of §327.4 (the count factorises along the tower, degenerate blocks below the period) stands; the number `2^{−(h − ℓ₀)}·C(h, t)` of §319 is what the full tower gives when every block's map has full rank on its fresh bits, and nothing weaker gives it.
+
+**4. The per-level lemma `[D]`.** *For the level-`s'` multiset `M_{s'}` of a configuration of size `t`, on a window containing layers with `C(t − 1, j − 1)`, `C(t − 2, j − 1)` and `C(t, j)` odd (and their Frobenius shifts by `2^{i'} ≤ 32`), the leading map of block `s'` is injective on admissible fresh-bit vectors modulo the `γ`-line.* The parity part is §316's theorem with `M_{s'} ∖ S` for `S^c`; §316's proof uses `F_{S^c}` only through its augmentation `(1 + X)^{t − s}` at the leading digit of every sub-block, which a multiset locator has equally, so that part transfers once that single point is checked on the page. The Frobenius part is the same argument applied to the image classes `c'·2^{i'}` with the layers shifted, since the force of bit `i'` is a parity force of the Frobenius image (item 2). The admissibility constraint (a bit is free only when the class's count allows both values) only shrinks the domain. The interaction digits do not enter the leading map. This is the lemma named open in §316, §324.2 and §327.5, now with its exact statement: one affine map per block, on bits, with forces that are records of the configuration with a few copies of one class removed.
+
+**5. Reading.** Each block of the first turn tests one bit of every earlier split and the parities of the new one, through forces that are the configuration's own records with one class thinned. The fold tower is therefore a shift register: a bit written at level `s` is read at level `s + i'` for `i' = 1, 2, …`, through the `2^{i'}`-th Frobenius power, and the first turn is the register run to the top. The exact witnesses are the configurations whose every bit is the one the register demands, and the periodic families are those for which the demand is met automatically because their records are already sparse at every level.
+
+The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
