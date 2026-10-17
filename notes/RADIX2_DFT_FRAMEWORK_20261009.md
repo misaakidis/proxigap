@@ -15608,5 +15608,37 @@ The prize is not proved.
 
 The prize is not proved.
 
+## 343. Pascal structures of the minors: at the bottom level `t = 63` every layer is Lucas and the digit expansion of a record is the Lucas transform `Σ_{u ⊆ j} S_u^{(k)}` of its statistics; the two-column minors of a `t`-set have digit zero equal to the ballot number `C(t, A)·C(t + 1, B)·(A − B + 1)/(A + 1)` modulo two (hook–content), which is Lucas's theorem for Young diagrams of two columns and reads at `t = 63` as `v₂(B) + v₂(A + 1) − v₂(A − B + 1) = 6`; Pascal's rule on consecutive-record ratios is a Möbius map, `ρ'_n = ρ_{n−1}(ρ_n + x)/(ρ_{n−1} + x)`, so the ratio map is a chain of linear fractional transformations indexed by the points; and the Schur functions of a full sub-polygon are `0` or `±1` by the core criterion, which is why coset unions are sparse `[P]` for the formulas, `[D]` for the readings, symbolic only, no harness
+
+*Written 2026-10-17, symbolic. The user asked to return to the number and digit structures of the Pascal thread. The objects now in view are the rung-one ratio map on `63`-subsets of `μ_{128}` (§341) and the minors of the window matrix (§§291, 311, 317). Each structure below is a digit law of the triangle extended to one of these objects.*
+
+**1. The bottom level is all Lucas `[P]`.** At conductor `128`, `t = 63 = 111111₂`, so `C(63, j)` is odd for every `j ≤ 63`: every layer is Lucas, every record of a `63`-set is a unit in the first-turn ring `F_2[ε]/ε^{64}`, and the rows `t − u = 63 − u` have Lucas patterns `C(63 − u, i) odd iff i ∧ u = 0`, i.e. `iff u ⊆ j` when `i = j − u`. The digit formula of §331.1 becomes
+
+    digit_k e_j(I) = Σ_{u ≤ k, u ⊆ j} S_u^{(k)}(I)        (I ⊂ μ_{128}, |I| = 63):
+
+**the digit expansion of a record at the bottom is the Lucas (subset-inclusion) transform of its statistics**, the same matrix `[u ⊆ j]` that is the Sierpiński triangle, the inverse base change of §322, and the zone matrix of §335. The rung-one ratio `γ(I) = e_k(I)/e_{k−2}(I)` is therefore a ratio of two units whose digits are two Lucas transforms of the same statistics vector, at `j = k` and `j = k − 2`; its first digit is `1`, and its digit `k'` is the difference of the two transforms, which is nonzero only through the `u` with `u ⊆ k` xor `u ⊆ k − 2`.
+
+**2. Lucas for two columns `[P]`.** A `2 × 2` minor of the window matrix is a two-column Schur function `s_λ(E)`, `λ' = (A, B)`, `A ≥ B` (§291). Its first digit is `s_λ(1, …, 1)` modulo two, the number of semistandard tableaux of shape `λ` with entries in `[t]`, which the hook–content formula gives as
+
+    s_{(2^B, 1^{A−B})}(1^t) = C(t, A) · C(t + 1, B) · (A − B + 1)/(A + 1),
+
+a ballot number: two adjacent Pascal rows `t` and `t + 1`, one column from each, times the Catalan-type factor `(A − B + 1)/(A + 1)`. (Check: `B = 0` gives `C(t, A)`; `A = B = 1` gives `C(t + 1, 2)`.) **Lucas's theorem for one column is the parity of `C(t, A)`; for two columns it is the parity of this product**, and §317's criterion (the two rows of the window are proportional modulo `2` iff all minors have even first digit) is the simultaneous evenness of these ballot numbers over the window. The full 2-adic valuation is Kummer's for the shape: `v₂ s_λ(1^t) = Σ_{boxes} [v₂(t + c) − v₂(h)]` with `c` the content and `h` the hook, the carries of the two columns. At `t = 63` the formula collapses, since `C(63, ·)` is odd and `C(64, B) = (64/B)·C(63, B − 1)`:
+
+    v₂ s_{(2^B,1^{A−B})}(1^{63}) = 6 + v₂(A − B + 1) − v₂(B) − v₂(A + 1)   (0 < B ≤ A ≤ 63),
+
+so a two-column minor at the bottom has odd first digit iff `v₂(B) + v₂(A + 1) − v₂(A − B + 1) = 6`, for instance `(A, B) = (63, 2)`; the minors with odd first digit are the ones that can never vanish exactly for any `63`-set, the two-column analogue of the Lucas layers.
+
+**3. Pascal's rule on ratios is a Möbius map `[P]`.** Adding a point `x` to a set with records `e` gives `e' = (1 + xσ)e`, and for the consecutive ratios `ρ_n = e_{n+1}/e_n`:
+
+    ρ'_n = (e_{n+1} + x e_n)/(e_n + x e_{n−1}) = ρ_{n−1}·(ρ_n + x)/(ρ_{n−1} + x).
+
+So the ratio map on configurations is a composition, over the points, of linear fractional transformations in the point, each depending on the previous two ratios: **a continued-fraction structure on the triangle's rows**, the Stieltjes picture of the records as moments. The rung-one ratio of §341 at offset `2` is `e_k/e_{k−2} = ρ_{k−1}ρ_{k−2}`, a product of two consecutive Möbius chains, and the open two-to-one question (`γ(I) = γ(I')` forces `I' = ±I`) is whether the chain of `63` Möbius maps separates sets up to the antipode. The sign law of §325 is visible: `x ↦ −x` conjugates each map by `ρ ↦ −ρ`, so `ρ_n(−I) = −ρ_n(I)` and the offset-two ratio is invariant, which is §341's halving once more.
+
+**4. Schur functions of a full sub-polygon are digits `[P]`.** For the full `n`-gon, `s_λ(μ_n) ∈ {0, ±1}`: it is `0` unless the `n`-core of `λ` is empty, and then `±1` with the sign of the `n`-quotient's permutation (the principal specialisation at a primitive `n`-th root of unity). In particular `e_j(μ_n) = 0` for `0 < j < n` and the two-column minors of a coset union are supported where both columns are multiples of the coset size: this is the sparsity of coset unions (§324.5, §337) in Schur language, and the reason the bottom stratum is free: on a coset union every minor that is not forced to be `±1` by the core criterion is `0`. For a coset union minus a point the minors become monomials in the removed point (§336 Theorem A at `g = 1`), and for a coset union minus half a coset they become the two-column Schur functions of the defect, which is where §311's twist analysis lives.
+
+**5. What to look for next in this thread `[D]`.** (i) The two-set minor `M(I, I') = e_k(I)e_{k−2}(I') − e_k(I')e_{k−2}(I)` whose vanishing is the two-to-one question: for `I' = I ∪ {q} ∖ {q'}` it is a bilinear form in `q, q'` with coefficients the two-column minors of `I ∖ {q'}`, so the fibre of the ratio map through `I` is cut out by two-column Schur functions of `I`'s subsets, and item 2 gives their first digits; a first-turn argument of the §317 type on these could prove that the fibre is `{±I}` for all but a negligible set of `I`, which is the lower bound the attack side needs. (ii) Item 2's ballot factor suggests a lattice-path reading of the minors (pairs of non-crossing paths, Lindström–Gessel–Viennot), in which the sign flips of §322.4 (loss of total positivity) are crossings; the window minors of a configuration would then be signed counts of non-crossing path pairs through the triangle, with the signs from the sheets, and the exact zeros the cancellations of path pairs, a picture to draw when drawing is allowed. (iii) The valuation formula of item 2 is a `v₂`-landscape over the `(A, B)` triangle of two-column shapes, the two-column analogue of the Pascal mountain of §326; its three-fold symmetry, if any, would relate the minors at `(A, B)`, at `(t − B, t − A)` (complementary columns, the mirror) and at a third shape, and would say which minors are forced equal for every set.
+
+The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
