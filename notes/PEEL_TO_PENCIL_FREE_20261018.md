@@ -323,4 +323,42 @@ families: two- and three-point supports on `{0, ∞} ∪ μ_32` with polygon or 
   certificate is an 8-point set (two pairs and a 4-twist) whose even/odd plane meets it. The per-base cap there is the next
   computation.
 
+## 11. The quadratic type: conic pairs on the twist-line arrangement `[P]` reduction, `[M]` per-base estimate, `[C]` classification
+
+*Both sessions; reformulation by the parallel session, 2026-10-18 evening.*
+
+**11.1 The reduction `[P]`.** Take a 60-set `S` that is not pierced at layer 1. The pencil induces on `L_S·F[Y]_{≤2}` one quadratic
+`q_S`, the cross product of `(φ_i(L_S Y^j))_{j = 0, 1, 2}`. Its roots `{u, v}` are the conic pair of §398 for `S`.
+- A 4-twist `c` is pierced with `S` iff `{u, v}` is an orbit of the twist involution `ι_c`.
+- With `σ = u + v` and `π = uv`, that condition is `π = −τ(c)σ + I(c)`, where `τ = e_3/e_1` and `I = (e_1e_4 − e_2e_3)/e_1`. Each twist
+  is a line, and the twists form an arrangement of about `8.5·10^7` lines (classes).
+- Hence
+  > `census_quad = Σ_S N(q_S)`, where `N(q)` is the number of twist lines through `q`. `N` is pencil-free.
+- Layer 1 is the special case in which one conic point is `∞`, i.e. `q_S` is linear.
+
+**11.2 Torus-structured conic-pair maps, and their finite counts.** Two types of map `S ↦ q_S` send large families onto twist lines.
+1. **Constant `q_S = q_0`** (ideal nets, `K ⊇ q_0·F[Y]_{≤60}`). The census is at most `N(q_0)·C(124, 60)`. The five-set gives
+   `N(q_0) = 5`, i.e. `≈ 0.59·C_1`. Pending at `r`: the largest number of twist lines through one finite point. In the dual
+   `(τ, I)`-plane this is a rich-line count, and rotations act by `(τ, I) ↦ (ω²τ, ω⁴I)`.
+2. **One fixed polygon root `u`, with the other root a function of the charge `Π_S`.** The census is at most
+   (largest fibre of `c ↦ ι_c(u)` over a `μ_128`-coset) `× C(124, 60)/128`.
+   - `u = ∞` is the `τ`-fibre: the linear type at polygon `τ`, and at most 7 classes off the polygon (§402).
+   - `u` odd: at most 8 per coset at `r` (§402).
+   - `u` a label, and `u = 0` (where `ι_c(0) = −I/τ`): pending at `r` (parallel session).
+
+**11.3 Inside the per-base cap `[M]`** (scratch `capmix.py`, 1500 bases).
+- Let every 58-base choose an ideal net instead, worth at most `5·C(66, 2) = 10 725`, plus 6 generic quadratic incidences of
+  weight ≤ 5. Then `E[max(cap_lin + 30, 10 725)] = 12 303` against `E[cap_lin] = 12 238`.
+- That adds `0.043·C_1`. A base hosts one net, and the linear cap exceeds `10 725` on 74% of bases.
+- So layer 2 as a whole is `≈ 9.44·C_1` in Monte Carlo terms, given 11.4.
+
+**11.4 Open: the classification `[C]`.** A pencil whose conic-pair map is of neither type sends only a negligible set of `S` onto
+twist lines. A generic `q` lies on a twist line with probability about `8.5·10^7/r`.
+- This is the "only the torus is rich" statement once more, for the quadratic map `S ↦ q_S`.
+- In characteristic zero it is Laurent's theorem applied to the incidence variety. At `r` it has no proof.
+- The "seven lines in a plane" form of §10.7 is the same statement read per base. It cannot be checked by enumeration (one continuous
+  parameter per incidence), so it needs this structure argument.
+- Layers `≥ 3` are a separate open item. Per-base caps fail there: a pair part has only 59 sub-bases, and `γ`'s must be counted, not
+  pierced pairs.
+
 **The prize is not proved.**
