@@ -139,6 +139,7 @@ Fourier on the moment cube (§296), metric/SDP (§268, `K.coding.combinatorial_p
    Untracked files that banked text relies on: `experiments/o026sy_orbit_bound.py` (cited by framework §305), `experiments/o026sz_subgroup_deficit.py`
    (cited by `INDEPENDENT_FOLD_OMEGA_20261016.md`), `notes/INDEPENDENT_LUCAS_WINDOW_20261016.md`, `notes/INDEPENDENT_EQUAL_WEIGHT_20261016.md`.
    The corpus has read nothing after 2026-10-04 (868 commits); framework §385 re-derives `M.transfer_mass_floor`.
+5. **BN254: an attack candidate at rung `8193` (open, not a claim).** The bare-evaluation pencil `(ev_0 + α·ev_∞, ev_y)`, `y` odd in `μ_{256}`, pierces a whole product coset with record point `y` (framework §§397, 400; joint note §4), so a carrier line realising it has census `C_0(1 + λ_2) = 2.906·C_0 = 5.903·C_1 = 2^{125.69}` (base layer free, orthocentre §225.10), above BN254's `B = 2^{125.597}` by `0.09` bits. It becomes "rung `8193` attacked at BN254" (so `δ*_C(BN254) ≤ 1/2 − 8194/n`) once (i) a carrier line realising that horizon pencil is written down, (ii) its `C_0 + λ_2C_0` certificates are shown pairwise distinct modulo `r_{BN254}` (a (★′)-type lattice statement; about `0.08` expected collisions), and (iii) `λ_2` is shown attained (rank two on the whole coset, all reflection twists distinct; checked exactly at conductor `32`). At BLS12-381 nothing changes (`5.90 < 13.28·C_1`).
 
 ## 6. Conflicts between documents that a reader of the proof will meet
 
