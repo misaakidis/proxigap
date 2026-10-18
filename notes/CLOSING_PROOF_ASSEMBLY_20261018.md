@@ -92,6 +92,10 @@ statement seen three ways: (α) no symmetric face resonates at an admissible con
 (γ) the `2`-adic square condition fails.
 *Missing.* The census bound for general carrier lines, uniformly in the horizon pencil; known extremal `1.94·C_1` (twisted layer of the
 π-pencil) against an allowance of about `11.2·C_1`.
+*Conic peeling (framework §398, o026tz).* With §397's form (pierced ⟺ the pencil contains a functional supported on `S`), removing one
+point projects the evaluations onto a conic: at most two `S`-dependent completions per base, over every field, accidents included
+`[P]`; this bounds the twisted layer by `14.36·C_1` (average weighting) against `11.2·C_1`, and the **chord lemma** — on average at most one
+polygon point on the projected line — would give `7.18·C_1`. On this layer the field half is a factor-two statement.
 *Where the twisted layer lives.* It is O026's layer 2: a pair part pierced at layer 1 with rank two, plus a reflection twist
 `{x, κ/x, x', κ/x'}` of four singles — at level `256`, about `60`–`62` antipodal pairs and `2`–`4` singles (framework §389's reflection
 quadruples), not the pair-poor bulk that carries the one-class field half. Its sharpest target is O026 §164's (β″):
