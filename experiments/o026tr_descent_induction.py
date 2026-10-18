@@ -1,4 +1,4 @@
-"""o026tq -- induction on the conductor for the true horizon minor (framework section 390).
+"""o026tr -- induction on the conductor for the true horizon minor (framework section 391; first committed as o026tq in 374e0038, renamed: the letter and section 390 belong to a parallel session).
 E = P + U (pairs with base W, singles U), L_U = A_0(X^2) + X A_1(X^2), W = W_2(Y^2) L_(U_1)(Y) (U_1 the level-1 singles), Y = X^2.
 The true minor is D_n(E) = M_n(W A_0, W A_1), M_n(F, G) = F_n G_(n-2) - F_(n-2) G_n: a two-word pencil minor one level down, whose
 words are the top singles' even and odd parts.
