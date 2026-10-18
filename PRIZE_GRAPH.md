@@ -20,7 +20,7 @@ scoreboard; update it at every wave gate.
 > enumeration whose cost on a BKZ-40 basis is `≈ 2^{84}` nodes — out of reach (O026 §108). In the **dense regime** `3^L ≫ p`
 > (not the prize's arena) the TIV *count* is a theorem at every rung, explicit for `h > \sqrt p` (O026 §§101–103). At the
 > deployed small fields (outside the prize's range) the exact-rung residue is empty by computation (O026 §107), and one
-> bracket up Minkowski certifies every field (O026 §106).
+> bracket up Minkowski certifies every field (O026 §106). [2026-10-18: §106 certifies the base term of O026 §125's level conjunction only; every level of the coordinate line is certified by the multi-place norm bound from rung `39 282` (BN254), `39 088` (BLS12-381), `155 650` (Goldilocks), framework §385, harness o026tm.]
 > **(O4)** at BLS12-381 `r`: no integer below `2^{191}` has order 256 (O026 §107(c)), so ★ is not elementary there; the
 > `N_2`-certificate route stands. **(O2), (O5), (O6): untouched by O026.**
 > **(O2) corrected (O026 §115):** the two-term lines beat the coordinate staircase by one bracket; the answer point is
