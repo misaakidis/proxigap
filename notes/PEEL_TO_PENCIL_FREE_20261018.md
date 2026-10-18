@@ -134,20 +134,29 @@ three or more disjoint label pairs is one of three kinds:
 So **the only involutions of `P^1` that preserve four or more label pairs at the named prime are the torus ones**, and every other
 involution preserves at most three `[T]`. The structure is the torus; the prime adds nothing at this size.
 
-## 6. Open, in the order the census needs them
+## 6. Open, in the order the census needs them (updated after framework §§400–401)
 
-1. `R_3(r, 128) = 3` holds (§5). For the record-point class the census needs the extended polygon (two labels plus one odd
-   point), which is the same code on about `1.4·10^6` points.
-2. The pair plane at `r`: no non-torus involution of `P^1` preserves four or more label pairs. This is a finite check of Möbius
-   coincidences.
-3. No steering (parallel session): the record point `y_C` and the involution `c_C` of a pointed base do not correlate with `C`'s
-   reflection structure, beyond the conserved charge.
-   - The self-certification should apply again. Two pointed bases sharing 57 points with the same `(y, c)` put four extended full
-     sets in `V`, and these are linearly dependent.
-   - So `(y, c)` is either constant along large families (the bare pencil, where `c_C = c/Π_C` is forced) or pinned by pencil-free
-     relations.
-4. Outside this layer, unchanged: (L1) the structure lemma, and the pair-poor bulk of one-class lines (framework §394's (SR)). There
-   a single accident is two equations on `2^{251}` sets, and peeling gives only constant factors.
+1. **Done.**
+   - `R_3(r, 128) = 3`.
+   - The pair plane at `r`: torus involutions only.
+   - The steering question: made unnecessary by the steered cap (§10, framework §§400–401).
+2. **Done at `r` (framework §402).**
+   - The extended fibration run at `L = 256`: 15 660 collinear configurations, all three-point and all-label; none contains an odd
+     point.
+   - The charge-type count: `N_w ≤ 8`, so the charge pencil's quadratic census is at most `0.0074·C_1`.
+   - The non-polygon `τ`-fibres: at most 7 classes.
+   - All three are identical at a 61-bit prime.
+3. **Not yet computed.** The seven-lines-in-a-plane check for the quadratic type, and the control-prime classification of the
+   `L = 256` run.
+4. **Layers `≥ 3`.** These need a global argument, since a layer-`j` pair part passes through fewer 58-bases (parallel session).
+   - Peeling gives the same shape: a twist's multiplier pencil `⟨A_c, B_c⟩` replaces `⟨1, Y⟩`.
+   - Per pair part, a field-free worst case of six incidences (a plane in `P^4` meeting six lines) would cost about `7·C_1` at
+     layer 4.
+   - So the statement needed is that only torus twists give a positive density of incidences: the same rigidity, one level up.
+5. **Outside this layer, unchanged.**
+   - (L1), the structure lemma: beyond the Johnson radius at full scale.
+   - The pair-poor bulk of one-class lines (framework §394's (SR)): a single accident is two equations on `2^{251}` sets, and
+     peeling gives only constant factors.
 
 ## 7. The angles this idea sits on `[D]`
 

@@ -16823,5 +16823,72 @@ generic degree-3 maps are not.
 Not covered: the remaining quadratic-type nets, layers `≥ 3` (which need a global argument), (L1), and the pair-poor bulk. The prize
 is not proved.
 
+## 402. The finite checks at `r`: the linear-type census bound of §§400–401 holds at BLS12-381 with every pencil-free check done, and the charge-type quadratic incidences are negligible (harness o026ud)
+
+**Summary.** Three pencil-free counts at the BLS12-381 scalar `r` complete §§400–401 `[T]`. Each was computed by exhaustive
+256-bit Montgomery arithmetic (programs and logs in `notes/o026_scripts/peel_20261018/`) and agrees exactly with a 61-bit prime, so all
+the structure found is characteristic-zero.
+- **The extended fibration run.** The triples of `μ_{256}` with at least two labels (1 381 760 points, every 3-set through index 0 as
+  `T_1`) have 15 660 collinear disjoint configurations at `r`. These are exactly the all-label configurations of §401 at `L = 128`. Every
+  line has three points, and none contains an odd point.
+  - So no census fibre (two labels plus an odd record point) is ever on a rich line.
+  - A fibration base carries at most two census fibres, as §400.3 assumed.
+- **The record-ratio invariant** `τ = e_3/e_1` of O026 §165, over all 170 688 000 pair-free 4-twists:
+  - the 256 polygon values carry 3 906 or 4 032 classes `{c, −c}` (the reflection families);
+  - every other value carries at most 7 classes (14 twists).
+
+  So the non-polygon weight bound of 20 classes used in §400.2 holds at `r` with room.
+- **The charge-type count** of the quadratic layer-2 incidences (joint note §10.8), for `y = ζ_{256}`.
+  - 8 064 twists have `B_c(y) = 0`: the `κ = −y` reflection family, i.e. the linear type.
+  - Every other `ι_c(y)` lies in a `μ_{128}`-coset holding 2 twists, except 16 000 cosets holding 4 and 64 holding 8.
+
+  So `N_w ≤ 8`, and the charge pencil's quadratic census is at most `8·C(124, 60)/128 = 0.0074·C_1`.
+- Hence the linear-type census bound `≤ 11.72·C_1 = 2^{126.68} < 2^{126.857}` holds at BLS12-381 for every pencil, with every
+  finite check done `[P]+[T]`. The control-prime run of the first count only classifies its configurations as characteristic-zero, and
+  is pending.
+
+**1. The extended run `[T]`** (scratch `colmod2.c`, 1 h 51 min at `r`).
+- **Why it is needed.** A fibration base's census pairs are fibres `\{s, s', x\}` with two free labels and `x` odd in `μ_{256}` (§400.3).
+  Three fibres of one cubic map put their `E`-points on a line (§401.2). So the number of census fibres per fibration base is bounded
+  by the rich lines of the extended point set.
+- **Result at `r`.** The only rich lines are the 15 660 three-point lines of §401's all-label search at `L = 128`, which now appear
+  inside the extended set. No line through a triple with an odd point holds three disjoint triples.
+- **Harness.** It re-derives the archived output for two sets `T_1` with batch inversion in Python.
+
+**2. The `τ`-fibres `[T]`** (scratch `tau256.c`).
+- **Method.**
+  - `c` and `−c` have the same `τ`, so counts are in classes.
+  - The 64-bit fingerprint runs bound the true fibres from above.
+  - The 256 polygon values and every run of 21 or more classes are regrouped exactly.
+- **Result.** The fingerprint-run histogram off the polygon is identical at `r` and at the 61-bit prime 2305843009213704193:
+  1: 76 831 232, 2: 1 673 216, 3: 1 267 712, 4: 43 008, 5: 17 408, 6: 12 288, 7: 2 048. There is no `e_1 = 0`.
+- **Even and odd polygon values.** The polygon fibres are 4 032 classes at the odd values and 3 906 at the even ones, where the
+  reflection has two fixed points and one antipodal orbit.
+- **Comparison with O026 §165.** O026 §165 reported "at most 40 sets (20 classes)" off the polygon at its 61-bit prime. The exact
+  maximum here is 7 classes at both primes, so §165's figure was an upper bound.
+- **Harness.** It recounts `μ_{64}` at `r`: polygon fibres 210 and 240 classes, and at most 7 elsewhere.
+
+**3. The charge-type count `[T]`** (scratch `iota256.c`, the parallel session's `iota_keep.c` ported to 256-bit arithmetic).
+- **Method.** `c` and `−c` give the same `ι_c(y)`. Repeated fingerprints are regrouped exactly.
+- **Result.** The class histogram is identical at `r` and at the 61-bit prime:
+  - 4 032 linear classes;
+  - 16 000 cosets holding two classes and 64 holding four;
+  - every other class alone in its coset.
+
+  This reproduces the parallel session's 61-bit count exactly.
+- **Harness.** It recounts `μ_{64}` at both primes: `{1: 285 520, 2: 928, 4: 16}` with 240 linear classes.
+
+**4. Where this leaves the census-bearing layer `[D]`.**
+- **Closed at BLS12-381.** The linear-type layer 2 is closed for every pencil over `F_r`: `≤ 9.69·C_1`, census `≤ 2^{126.68}`, a
+  margin of 0.18 bits (§§400–401). The charge-type quadratic incidences add at most `0.0074·C_1`.
+- **Open on this layer.**
+  - The ideal-type quadratic nets: about `0.59·C_1` structural.
+  - The seven-lines-in-a-plane check.
+  - Layers `≥ 3`, which need a global argument (joint note §6).
+- **Outside it.** (L1) and the pair-poor bulk (SR) are untouched.
+- **BN254.** It remains an open attack candidate (assembly §5.5).
+
+The prize is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
