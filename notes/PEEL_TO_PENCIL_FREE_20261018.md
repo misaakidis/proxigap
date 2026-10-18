@@ -429,6 +429,30 @@ reach of the present methods.
 - **Fold-step lemmas at `r`.** The polygon is `r`-adically discrete (Teichmüller lifts at mutual distance 1), so no analytic fold
   calculus exists there, unlike at the prime above 2.
 
+**12.4′ The no-go behind the floor: (L1) cannot be field-free** `[P]` arithmetic, `[D]` reading.
+- **Random lines are almost all bad over small fields.** A random line over `F_q` at rung `a = 8193` makes a given `(k + a)`-set a
+  witness with probability about `q^{−(a−1)}` (a rank-one `a × 2` syndrome matrix, with `γ` free). There are
+  `#S = C(2^{20}, 2^{19} + 8193) = 2^{2^{20} − 184.6} = 2^{1 048 391}` such sets.
+  - So the expected number of bad `γ` is `min(q, 2^{1 048 391}/q^{8192})`.
+  - That is `≈ q` for `log₂ q < 1 048 391/8192 = 127.98`: below `|F| ≈ 2^{128}` a random line, which is no carrier line, has
+    essentially every `γ` bad.
+- **Consequence.** "Rich ⇒ carrier" is false over small fields, and every field-uniform bound at the top level is `≥ 2^{128}`. This,
+  not the dimension factor, is the deep reason for the flat-counting floor of 12.4.
+- **At `r`.** Random lines have `2^{1 048 391 − 8192·254.86} ≈ 2^{−1 039 434}` expected accidents, and are safe from rung
+  `≈ n/log₂|F| ≈ 4114`. But beyond 128 bad parameters the conditions on `(s_u, s_w)` are overdetermined (`t·8192` rows against
+  `2^{20}` columns). So richness forces a rank drop of a structured matrix whose minors are polynomials in `(γ_1, …, γ_t)` over
+  `Z[ζ]`, and at `r` that is an elimination-constant question.
+- **The same scale on both sides.** The structured census and the generic-accident threshold are both `2^{n/a}`.
+  - At the horizon the structured census is about `C(L/2, L/4) ≈ 2^{L/2} = 2^{n/a}`, with `L = 2n/a`.
+  - Random lines turn bad below `|F| ≈ 2^{n/a}`.
+  - The answer rung `a* ≈ n/log₂(ε*|F|)` is where both meet the budget. That is why no method that ignores `|F|` can separate
+    safety at 8193 from failure at 8192.
+- **Moments over lines don't supply the principle** (parallel session). The `t`-th moment `Σ_ℓ C(census(ℓ), t)` is dominated by the
+  carrier family (about `r^{120}` lines with census `~2^{125}`), so it never certifies the maximum.
+- **Reading.** Every open piece of §12.5 is arithmetic transversality at one large split prime at the `2^{128}` scale. A closing proof
+  needs an effective "large field ⇒ transversality" principle for systems of this size. The present tools (norm bounds, Galois,
+  sum-product, Stepanov, the polynomial method, moments, peeling) do not supply it.
+
 **12.5 What closing the prize at BLS12-381 still needs.**
 1. (L1): a field-free structure theorem beyond the Johnson radius, "rich lines are carrier lines". It has no arithmetic in it, so a
    combinatorial-algebraic proof is conceivable.
