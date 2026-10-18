@@ -16725,5 +16725,103 @@ Not covered here: layers `≥ 3`, (L1), and the pair-poor bulk of one-class line
 The prize is not proved.
 
 
+## 401. Peeling to the pencil-free level: the field enters the census-bearing layer only through rich lines of the polygon's small configurations, and at `r` they are the torus's (harness o026uc; joint note `notes/PEEL_TO_PENCIL_FREE_20261018.md` §§0–9, 10.4′)
+
+**Summary.**
+- Remove points from a pierced pair part until the system the pencil induces on what is left is spanned by its own fully split
+  members. From then on every further split member is a linear dependence among locators of small subsets of the polygon, a
+  statement that does not mention the pencil `[P]`.
+- At a 58-base the system is a degree-3 map `f_C : P^1 → P^1`. The pierced sets through the base are the pairs in one fibre, and the
+  third point of the fibre is the record point `[P]`.
+  - Three polygon fibres make the points `E(T) = (e_1, e_2, e_3)(T)` of three disjoint triples collinear in `A^3`.
+  - A pointed base (degree 2) is the quotient by an involution, and its census pairs are orbits of that involution, i.e. a line in
+    the pair plane `(e_1, e_2)` (§400.1).
+- So the census-bearing layer depends on the field only through the **rich lines** of these two point sets `[P]`.
+- At the BLS12-381 scalar `r` they are exactly the characteristic-zero ones `[T]`:
+  - no line in the triple space carries more than three disjoint polygon triples (`R_3 = 3`), at `L = 16, 32, 64, 128`;
+  - the only lines of the pair plane carrying four or more disjoint label pairs are the torus involutions: the reflections
+    `s ↦ c/s`, whose orbit `{0, ∞}` is the conserved charge, and the half-turn `s ↦ −s`.
+- With these facts, the exact joint laws of a torus involution and a record reflection (a DP over the dihedral components) and
+  union bounds give the rigorous constant of §400: the polygon-record twisted layer is `≤ 9.222·C_1` for every pencil with
+  steering allowed, and the census is `≤ 11.72·C_1 = 2^{126.68} < 2^{126.857}` at BLS12-381 `[P]+[T]`.
+- This holds modulo the extended fibration run at `L = 256` and the non-polygon fibre check at `r`, both pencil-free `[P T]`.
+
+**1. Peeling `[P]`.** For a base `C` with `|C| = m − j`, put `V_C = \{g ∈ F[Y]_{≤j+1} : L_C g ∈ V\}`, `V = Π^⊥`; then
+`dim V_C = j + dim(Π ∩ span ev_C)`.
+- `j = 1` is §398's conic.
+- `j = 2` gives a pencil of cubics, i.e. `f_C`. Then `C + \{s, s'\}` is pierced iff `f_C(s) = f_C(s')`.
+- The harness checks the fibre test against the determinant on every pair of free labels through 15 bases of a random, the
+  bare-evaluation and a π-type pencil (`L = 32`, `m = 14`, a 61-bit prime). It also checks that the bare pencil points every base at
+  `y` with involution `s ↦ c/s`, `c·Π_C` constant (the conserved charge chooses the reflection), and that random pencils point none.
+
+**2. Self-certification `[P]`.**
+- **Fibration bases.** Two split members span `V_C`, so a third split member is a linear relation among three monic cubic locators,
+  i.e. collinearity of their `E`-points. Hence the polygon fibres through a fibration base number at most
+  `R_3 :=` the largest number of pairwise disjoint polygon triples with collinear `E`, for every pencil.
+- **Pointed bases.** The quadratic pencil `Q_C` defines an involution, and its polygon orbits are the label pairs on one line of the
+  pair plane.
+- So the per-base cap of §400.3 is a function of the 70 free labels and of these two pencil-free invariants.
+
+**3. Rich lines at `r` `[T]`.**
+- **Triples.** The search runs over every 3-set `T_1` containing index 0, which meets every rotation orbit. It hashes the directions
+  `E(T_2) − E(T_1)` with batch inversion, using 256-bit Montgomery arithmetic in C
+  (`notes/o026_scripts/peel_20261018/colmod.c`).
+
+  | `L` | primes | collinear disjoint configurations | max points on a line | identical at both primes |
+  |---|---|---|---|---|
+  | 16 | two 61-bit | 36 | 3 | yes |
+  | 32 | two 61-bit | 540 | 3 | yes |
+  | 64 | `r` and a 255-bit control | 3 276 | 3 | yes |
+  | 128 | `r` and the control | 15 660 | 3 | yes |
+
+  Every collinear configuration found is characteristic-zero structure: three-point lines in families that grow with `L`.
+  - The harness repeats `L = 16, 32` exhaustively at two primes.
+  - It re-derives the archived `L = 128` output at `r` for four sets `T_1`.
+  - The extended set (two labels and a third point anywhere in `μ_{2L}`) at `L = 64`, at `r` and the control: the same 540
+    configurations, none containing an odd point.
+- **Pairs.** Lines of the pair plane at `L = 128` mod `r` through a pair containing index 0, re-derived in the harness and identical
+  at the control prime:
+  - 63 reflection lines `e_2 = c` with 63 pairs and 64 with 64;
+  - the antipodal line `e_1 = 0` with 64;
+  - 26 412 other lines, each with exactly 3.
+
+  So at `r` no non-torus involution preserves four label pairs.
+
+**4. The rigorous constant `[P]+[T]`.**
+- **The cap.** For a 58-base `C`, `cap(C) ≤ max(9, P(C))·W_all(C)`, where:
+  - `P(C)` is the maximum number of free orbits of a torus involution (the 128 reflections and the antipode);
+  - `W_all(C)` is the maximum over the 128 reflection classes of `m(m − 1)`.
+
+  This dominates §400.3's cap, since `m_k(F − a − c) ≤ m_k(F)`.
+- **The joint laws.** For each relative position of `ι` and the record reflection `σ_k` (258 classes up to rotation, each of
+  multiplicity 64), the joint law of `(p_ι, m_k)` over the 58-subsets is computed exactly. The method is a DP walking the paths and
+  cycles of the graph whose edges are the `ι`-orbits and the `σ_k`-orbits.
+- **The bound.** `E[cap] ≤ Σ_{x, m'} 2(m' − 1)·min(1, joint union, marginal unions)`.
+- **Validation at `L = 16`, `K = 5`.** The DP equals brute force, and the union bound is `168.92` against the exact `154.15`.
+- **Result at `L = 128`** (scratch `steer_np2.py`, log archived). `E[cap] ≤ 13 833.7`, so
+  `TW(polygon records) ≤ C(128, 58)·13 833.7/1770 = 9.222·C_1`.
+- **Census.** With the non-polygon records (`≤ 0.467·C_1`, §400.2) and the clique layer `C(128, 63) = 2.0317·C_1`, the census of the
+  linear-type layer is `≤ 11.72·C_1 = 2^{126.68}` against `2^{126.857}`: a margin of 0.18 bits for every pencil over `F_r`.
+
+**5. Reading `[D]`.** The three open lemmas of the assembly are three regimes of one rigidity statement: an algebraic incidence with
+unusually many solutions on the polygon is explained by the rotation torus (an Elekes–Szabó-type principle).
+- **(L2)** After peeling it is a statement in two or three variables, and at `r` it is now checked.
+- **(L1)** It is beyond the Johnson radius at full scale.
+- **The pair-poor bulk.** Peeling leaves rational plane quartics whose polygon nodes are the pierced sets. Constant-factor peeling
+  cannot supply the square root needed there.
+
+The degree-2 level carries the structure because degree-2 maps are Galois (involutions), and the degree-3 level is rigid because
+generic degree-3 maps are not.
+
+**6. Open, pencil-free, at `r`.**
+- The extended fibration run at `L = 256`: about 1.4·10^6 points, two labels plus one odd point (running).
+- The non-polygon `τ`-fibre bound (O026 §165).
+- The charge-type count `ι_c(y) ∈ w·μ_{128}` for the quadratic type: at a 61-bit prime every non-linear twist class lands in a coset
+  holding at most 8 twists (joint note §10.8, parallel session), so that pencil's quadratic census is `≤ 0.0074·C_1`; the re-run at
+  `r` is pending.
+
+Not covered: the remaining quadratic-type nets, layers `≥ 3` (which need a global argument), (L1), and the pair-poor bulk. The prize
+is not proved.
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*

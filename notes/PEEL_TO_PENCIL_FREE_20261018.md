@@ -287,6 +287,17 @@ families: two- and three-point supports on `{0, ∞} ∪ μ_32` with polygon or 
 - So at most one torus component has a core of size ≤ 29, and it is one product coset `{S ⊇ W : π_S = c}` at a fixed `κ`. That is
   the bare pencil when `W = ∅`.
 
+**10.8 The charge-type quadratic incidences are negligible `[T]`** (scratch `iota.c`, a 61-bit prime `p ≡ 1 (mod 512)`, one odd
+`y = ζ_256`, all `170 688 000` pair-free 4-twists of `μ_256`).
+- The layer-2 charge pencil `(ev_0 + α[Y^{62}], ev_y)` has no layer-1 piercing. Its certificates are `(S, c)` with
+  `Π_S = −α/(y·ι_c(y))`, where `ι_c(y) = (B_c(y)e_4 + A_c(y)e_3)/(y·B_c(y))` is the twist involution's image of `y`. So its census
+  is `N_w·C(124, 60)/128 = N_w·9.3·10^{−4}·C_1`, with `N_w` the number of twists whose `ι_c(y)` lies in the `μ_128`-coset `w`.
+- The run gives:
+  - `8064` twists with `B_c(y) = 0`: the `κ = −y` reflection family, i.e. the linear type;
+  - every other twist's image falls in a coset holding exactly 2, 4 or 8 twists (`85 307 712`, `16 000`, `64` cosets);
+  - `c` and `−c` always share a coset.
+- So **`N_w ≤ 8`, four classes, and the charge-type quadratic census is at most `0.0074·C_1`.** It still needs re-running at `r`.
+
 **10.7 Scope.**
 - This closes the **linear-type** part of O026's layer 2 for carrier lines at `r`: pair parts pierced at layer 1, with reflection or
   small-fibre twists. It does so modulo two pencil-free finite checks at `r`:
