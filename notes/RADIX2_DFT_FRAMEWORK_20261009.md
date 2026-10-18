@@ -16646,5 +16646,84 @@ Checked in the conductor-`32` model on `3 000` random integer pencils: `4 839 74
 
 **4. Where the extremal pencils sit, and the remaining step `[D]`.** The π-pencil's second functional `ev_{y_3} + β ev_{y_4}` is `≡ 2ev_1 ≡ 0` modulo `π`: the extremal pencils are 2-adically degenerate. Renormalising, `(ev_{y_3} − ev_{y_4})/(y_3 − y_4)` reduces to the derivative `ev'_1`, and in general a degenerate pencil reduces to jet functionals at the collapse point `1`. In the coordinate `z = x − 1` the polygon points are `z = ζ^a − 1` with `v_π(z) = 2^{v_2(a)}`, an ultrametric tree, and the conic becomes `[1 : z : z²]`. A base with two completions `z_1, z_2` needs the Newton polygon of its normalised quadratic in `z` to have slopes `v(z_1), v(z_2)` from that tree and its roots to land on the tree. The chord lemma for degenerate and tangent pencils is therefore a Newton-polygon count, level by level down the 2-adic tree, of the bases whose line osculates the conic to the required depth: the same digit-by-digit structure as the exact half (§§363, 381–391), now on the conic. This is the general route; it is not yet carried out. The prize is not proved.
 
+## 400. Steering allowed: the linear-type twisted layer bounded through 58-bases by a pencil-free cap, `2^{126.54}` at BLS12-381 (harness o026ub; joint note `notes/PEEL_TO_PENCIL_FREE_20261018.md` §§2, 3, 10)
+
+**Summary.**
+- Peel a pair part `S` to a 58-base `C`. The pencil induces `V_C`, a pencil of cubics, i.e. a degree-3 map `P^1 → P^1` (parallel session).
+- **If `V_C` has a base point `b`, every rank-2 pierced set through `C` has record point `b`, and is `C + \{s, s'\}` with `\{s, s'\}` an orbit of the involution of `V_C/(Y − b)`** `[P]`. Otherwise the pierced sets are fibres of the cubic map.
+- The twist weight follows the record point. So the twist-weighted census through `C` is at most a pencil-free function `cap(C)` of the 70 free labels, where both the record point and the involution may be chosen adversarially on every base `[P]` given the rich-line facts at `r`.
+- Every pierced set is counted at all `1770` of its sub-bases. So the linear-type twisted layer is at most `C(128, 58)·E[cap]/1770` for every pencil `[P]`.
+- Numerical values:
+  - Monte Carlo: `8.60·C_1` `[M]`.
+  - Rigorous, by the parallel session's dihedral DP (§401): `9.69·C_1`.
+  - With the clique layer: `2^{126.54}` and `2^{126.68}` respectively, against `2^{126.857}` at BLS12-381.
+- The steering question of the joint note's §8 is not needed.
+- Not covered: the quadratic-type layer-2 incidences, layers `≥ 3`, (L1) and the pair-poor bulk (SR) `[P T M]`.
+
+**1. The pointed-base structure `[P]`.** Let `S` be pierced with rank two.
+- Every proper sub-base of `S` meets `Π` trivially. If one met it, the functional piercing `S` would be supported on it, giving a zero
+  row and rank at most one (joint note §2).
+- So `dim V_C = 2` on every 58-base `C ⊂ S`, and `S = C + \{s, s'\}` is pierced with record point `x` iff
+  `(Y − s)(Y − s')(Y − x) ∈ V_C`.
+- If every member of `V_C` is divisible by `Y − b`, then `b ∈ \{s, s', x\}`. Suppose `b = s`. Then the member of
+  `Π ∩ (ev_b + span\{ev_C\})` is supported on `C + s`, a proper subset of `S`. That is a capture, so rank is at most one.
+- Hence `b = x`, and `(Y − s)(Y − s')` lies in the pencil of quadratics `Q_C = V_C/(Y − b)`, whose root pairs are the orbits of one
+  involution `ι_C`. If `Q_C` has its own base point, the same argument removes `S`.
+- The harness checks this against the direct determinant on every pair of free labels through 100 bases at 32 labels (`m = 14`, a 61-bit
+  prime). It covers the bare-evaluation pencil, its label version, π-type and random pencils: 309 genuine pierced sets, of which 301
+  pass through pointed bases with record point equal to the base point.
+
+**2. Every record class `[P]`.**
+- **Label record points carry twists too.** For `κ = −b` with `b` a label, the label reflection `s ↦ b^2/s` has two fixed labels,
+  which are unusable at level 256 (they give a fixed point and an antipodal couple), and 63 pairs. The compatible twists number
+  `m(m − 1)` on those pairs, exactly as for odd `κ` (O026 §164(a)).
+- A base pointed at a label can carry a torus involution. Example: `span(ev_0 + α ev_∞, ev_{s_0})` with `s_0` a label, whose genuine
+  sets `S ∌ s_0` with `Π_S = α/s_0` all have record `s_0`. So all 128 reflection classes enter the cap.
+- **Non-polygon record points** have `τ`-fibres of at most 20 classes (O026 §165, at a 61-bit prime; to be re-checked at `r`).
+
+**3. The cap `[P]`, given the rich-line facts of §401.** Let `F = μ_128 ∖ C`, and let `m_k(X)` count the pairs `\{i, k − i\}` inside
+`X` (exponents mod 128).
+
+`cap(C) = \max\big(\max_{ι, k} Σ_{\text{free } ι\text{-orbits } \{a,c\}} m_k(F − a − c)(m_k(F − a − c) − 1),\ 9\max_k m_k(F)(m_k(F) − 1)\big) + 35·20`
+
+The terms:
+- **Pointed base with a torus involution** `ι` (one of the 128 reflections or the antipode): one record class `k` per base.
+- **Pointed base with a non-torus involution:** at most 3 orbits (the pair plane at `r`).
+- **Fibration base:** at most three polygon fibres on a line (`R_3 = 3`). Three full fibres give 9 label-record sets, and a census
+  fibre admits at most one other.
+- **Non-polygon records:** at most 35 sets of weight at most 20.
+
+**4. The constant.**
+- `E[cap − 700] = 12206 ± 25` (3000 uniform bases, scratch), confirmed by the harness on 240 bases. So:
+  - `TW ≤ 8.137 + 0.467 = 8.60·C_1`, against the allowance `B − C_0 = 11.244·C_1`;
+  - census `≤ 10.64·C_1 = 2^{126.54}`, a margin of `0.32` bits `[M]`.
+- The parallel session's exact DP with union bounds gives `TW ≤ 9.689·C_1`, census `≤ 2^{126.68}` (`0.18` bits), rigorous given its
+  finite checks (§401).
+- At BN254 neither the bound nor the extremal line is inside the budget: the bare-evaluation pencil alone gives `5.903·C_1 > 5.542·C_1`.
+  The answer point at BN254 is open in both directions until a line realising that pencil with the full clique layer is written down.
+
+**5. No steering found `[T]`.** At 16 labels (`m = 6`, rank-2 filter), 12 000 structured pencils (scratch) and 800 in the harness were
+tried: two- and three-point supports on `\{0, ∞\} ∪ μ_{32}` with polygon or random coefficients, and perturbations of the bare pencil.
+- None exceeds the bare-evaluation pencil's twist-weighted census.
+- Two-point π-type pencils reach about a third of it.
+
+**6. Scope.** This is the linear-type part of O026 layer 2 (§162(d)(β)) for carrier lines at `r`. It holds modulo:
+- the parallel session's finite checks (§401);
+- the non-polygon fibre bound at `r`.
+
+The quadratic-type incidences (§162(d)(α)) peel the same way. Through a 58-base the pencil induces a net of quartics, and an incidence is
+that net meeting a line `(Y − a)(Y − b)⟨A_c, B_c⟩`. Two kinds of rich nets appear:
+- *Ideal* nets, `q_0·F[Y]_{≤2}`. These are global, contribute at most five twists per pair part (`≈ 0.59·C_1`), and mirror the
+  pointing-member components.
+- *Charge* nets. These reduce to counting the twists with `ι_c(y) ∈ w·μ_{128}`.
+
+A generic base carries at most six incidences, provided no seven lines `(Y − a)(Y − b)⟨A_c, B_c⟩` meet one plane. That is a finite
+statement at `r`, not yet checked.
+
+Not covered here: layers `≥ 3`, (L1), and the pair-poor bulk of one-class lines (§394's (SR)).
+
+The prize is not proved.
+
+
 *Status: framework. Theorems A, B, C are proved and checked; the swap factor is an identity; the uniform turn rule is a reading of
 it. No open link of the organising note changes. The prize is not proved.*
