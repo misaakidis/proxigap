@@ -104,6 +104,12 @@ places) vanishes modulo a prime above `r` (framework §368, §385; earlier `M.tr
 (`K.complexity.the_safety_half_transfers_from_characteristic_zero_but_ineffectively`); the coordinate line safe at every 256-bit prime
 from rung `39 282` (BN254) / `39 088` (BLS12-381) (§385). For one-class lines the field half is exactly (SR) at levels `N ≥ 256`, one
 square root per level (§394).
+*Measured (parallel lane, 2026-10-18, conductor-`32` model of level `256`, pair-poor `13`-subsets, `20M` samples at primes of `20`–`31`
+bits):* every non-zero fibre of the first window minor is below `0.06·√|Z|`, so (SR) holds there with room; the zero fibre at window
+starts `s ≡ 2 mod 4` is `41·√|Z|` at every prime — an *exact* family (virtual pairing, framework §391; at the prize about `2^{243}`
+configurations, density `2^{−8.8}`) that the second minor kills exactly (§395). So (SR) must be read **off the exact zero set**:
+at level `256` the field content is (a) accidents of the second minor on that exact family — one equation on `≈ 2^{243}` sets, where
+(SR) needs `c ≤ 4.4` — and (b) common accidents of both minors off it, `2^{−260}` in the random model.
 *Missing.* Any per-prime statement for general horizon pencils above the height horizon. Closed routes that must not be retried:
 sign-layer anti-concentration (§394.5), moment methods beyond the square root (§394.5, `K.coding.moment_method_closed_with_an_exact_criterion`),
 Fourier on the moment cube (§296), metric/SDP (§268, `K.coding.combinatorial_packing_route_is_dead`), symmetry alone (§§371, 386).
