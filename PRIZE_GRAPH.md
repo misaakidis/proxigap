@@ -30,7 +30,7 @@ scoreboard; update it at every wave gate.
 > attacker's pencil contain a twisted 124-subset's even/odd plane), plus (A1′) and the §143 coincidence families; over `ℤ[ζ]` the linear and
 > `(e_0,e_1)` pencils are closed (§§139, 141). (IB) is TIV-shaped and has no known symbolic route.
 > **§157:** the attack half at `8192` now rests on (★′), an 84-dimensional lattice statement where absence is generic (box `2^{193.6}`
-> against `r = 2^{254.9}`) and one exact SVP certifies it; the census of the restricted family is `3^{82} = 2^{129.96}` against `ε*r = 2^{126.86}`.
+> against `r = 2^{254.9}`) and one exact SVP certifies it; the census of the restricted family is `3^{82} = 2^{129.96}` against `ε*r = 2^{126.86}`. [2026-10-18: **(★′) holds at BLS12-381** — the exact enumeration finished on 2026-09-24 (145534 jobs, 0 leaves, no box vector; `notes/o026_scripts/star/RESULT_bkz60_20260924.md`, harness o026tx), so rung `8192` is attacked there and the attack half of the answer point is closed at that field; BN254 needs its own run. See `notes/CLOSING_PROOF_ASSEMBLY_20261018.md`.]
 > **§146:** the quadratic pencils `K_φ = q𝔽[Y]` force every twist with `q ∣ A_c − yB_c` for all pair parts, so the extremal census at
 > `8193` is at least `≈ 1.25·C(128,62) ≈ 2^{124.4}` (given distinctness) [distinctness proved for all but 1/16 of free-row pencils at every p > 2^249, framework §351, 2026-10-17]: margin `≈ 3.6` bits, and (IB) becomes (IB′).
 > **Scoreboard note (O026 §§162–164):** the five-set identity raises the extremal census at 8193 to `≥ 1.35·C(128,62) = 2^{124.5}` (margin 2.35 bits to `2^{126.86}`); the `π`-pencil is a second family at `0.94·C(128,62)`; §146(a)'s "layer 1 harmless" is retracted (layer-1-pierced sets carry the reflection family at layer 2); the layer-2 safety residue is (β″). The prize is not proved.
@@ -102,7 +102,7 @@ PRIZE  (both challenges, two-sided, ε* = 2^{−128})
 │   ├─ ATTACK HALF (δ > δ*) ................ THE_PROOF §11 [P — verified end-to-end]
 │   │   = CHAIN_PAPER item 66 Theorem A (unconditional, every rate, every field ⊇ μ_n)
 │   │   ├─ two-monomial pair + spread numeral .......... [P] (credit [BCHKS25] Thm 7.1 — B21)
-│   │   └─ ★ numeral distinctness mod p ................ OPEN (O4) — prime-special;
+│   │   └─ ★ numeral distinctness mod p ................ CLOSED at BLS12-381 by (★′), 2026-09-24 run (o026tx); OPEN elsewhere (O4) — prime-special;
 │   │        Goldilocks carries r ≥ 5, ord_p(r) = 256 (B131); h⁺(256)=1 (Miller) banked
 │   ├─ SAFETY HALF (δ ≤ δ*) ................ NOT PROVED — three components:
 │   │   ├─ the machinery [P]: bridge Bad(L) = im(S ↦ γ_S) (§2¾); chart/antichain (§3);
