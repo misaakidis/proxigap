@@ -362,3 +362,79 @@ twist lines. A generic `q` lies on a twist line with probability about `8.5·10^
   pierced pairs.
 
 **The prize is not proved.**
+
+## 12. Frontier after the polynomial method (draft for joint review, 2026-10-18 evening) `[P]` arithmetic, `[D]` reading
+
+This section records where the push of 2026-10-18 ends: what closes, what is reduced to one statement, and what is provably out of
+reach of the present methods.
+
+**12.1 Closed at BLS12-381: the census-bearing layer, linear type** (framework §§400–402).
+- **The method.** Peeling to 58-bases makes the pencil a degree-3 map:
+  - pointed bases carry census on the orbits of one involution;
+  - only the torus involutions are rich;
+  - fibration bases are rigid (`R_3 = 3`).
+- **The bound.** Allowing the pencil to steer freely on every base, the twisted layer is `≤ 9.222 + 0.163 = 9.39·C_1` with the
+  exact `τ`-fibre bound of §402. The census is `≤ 11.42·C_1 = 2^{126.64} < 2^{126.857}`.
+- **The finite checks at `r`** are all done, and each is identical at a 61-bit prime:
+  - the rich lines (triples and the extended set at `L = 256`, the pair plane);
+  - the `τ`-fibres;
+  - the charge-type count.
+
+**12.2 Quadratic type: reduced, with the open parts named.**
+- **The frame.** For each 60-set `S` the conic pair `q_S` is defined, and the quadratic census is `Σ_S N(q_S)`. Here `N(q)` counts
+  the twist lines `π = −τσ + I` through `q`, a pencil-free weight.
+- **Type 2** (a fixed polygon or fixed-point root): bounded at `r` by the fibre counts.
+  - `u = ∞`: at most 7 classes off the polygon.
+  - `u` odd: at most 8 per coset.
+  - `u = 0` and `u` a label: at most 1 per point.
+  - Total `≤ 0.13·C_1`.
+- **Type 1** (constant `q`, the ideal nets).
+  - Every five-set `F` makes its five 4-subsets concurrent at `q_F = B_F`, the odd part of `L_F(X) = A_F(X²) + X·B_F(X²)`.
+  - At `μ_{64}` the only finite concurrencies are five-sets (`N = 5`) and 6-set triples (`N = 3`). This is the concurrency
+    census at the first prime; the comparison at the second prime is pending.
+  - So the type-1 census is `≈ 0.59·C_1`.
+- **Open.**
+  - The classification statement: a conic-pair map not of types 1–2 sends a negligible set onto twist lines. This is the Laurent
+    statement for `S ↦ q_S` at `r`.
+  - "No accidental concurrency at `r`". The heuristic expected count is about `10^{−53}`.
+  - Layers `≥ 3`.
+
+**12.3 One-class levels 256–1024: a field-uniform bound modulo one base-locus statement** (the polynomial method).
+- **The lemma.** A form of degree `D` vanishing on all the secant flats exists once `C(D + h, h) > #T·C(D + h − c, h − c)`. Every
+  line outside its base locus `Bs` then meets the flats in at most `D` points, over every field.
+- **The degrees** (exact falling factorials; multiplicities included at level 256 only):
+
+  | level | `log₂ D` |
+  |---|---|
+  | 256 (`c = 3`) | 89.99 |
+  | 512 | 109.4 |
+  | 1024 | 122.2 |
+
+- **What remains.** The monomial line is not in `Bs_r`. That is a single rank statement for one fixed integer matrix (or the content
+  of one restriction ideal in `Z[ζ][γ]`): the accident moved from `2^{250}` integers to one scheme, but its minors have
+  astronomical heights.
+- **Consistency.** At the horizon (`c = 2`), §390.5's random-model maximum of distinct bad ratios over all primes is `2^{125.75}`, below `D = 2^{131.2}`. At level 256 (`c = 3`) the same model with two conditions has maximum about `|S|^{1/3} = 2^{83.9}`, below `D = 2^{90.0}`. That last figure is our arithmetic, not §390.5's.
+
+**12.4 Provably out of reach of the present methods.**
+- **Flat-counting at the top and at levels `≥ 2048`.** For codim-`c` flats with `#T ≈ 2^N`, the root `#T^{1/c}` tends to
+  `2^{N/c} = 2^{128}` at relative rung `1/128`. Multiplicities remove only the factor `≈ c/e` from the dimension factor, leaving
+  about 7.4 bits. So every "line meets flats" count bottoms out at `2^{135.4}` and above, against `2^{126.857}` (parallel session's
+  `polytop.py`).
+- **The long-arc certificate of framework §390.4.** A pair-poor witness at level `N` lifts to a period-`N` set. It is certified only
+  if it has at most 32 long arcs, so random-like patterns are never certified. The high-level pair-poor strata cannot be avoided.
+- **Peeling and amplification for the pair-poor bulk.**
+  - Excess families are `2^{−124}`-sparse.
+  - Self-certification needs `> j` completions per core, and the relations it then gives have heights of about `2^{j²}`.
+  - The packing side only bites from `j ≈ 38`, so the two ends never meet.
+- **Fold-step lemmas at `r`.** The polygon is `r`-adically discrete (Teichmüller lifts at mutual distance 1), so no analytic fold
+  calculus exists there, unlike at the prime above 2.
+
+**12.5 What closing the prize at BLS12-381 still needs.**
+1. (L1): a field-free structure theorem beyond the Johnson radius, "rich lines are carrier lines". It has no arithmetic in it, so a
+   combinatorial-algebraic proof is conceivable.
+2. The one-class pair-poor strata at levels `≥ 2048` (SR): an arithmetic input at a single split prime that no known technique supplies
+   (norm bounds, Galois, sum-product and Stepanov all fail, as recorded).
+3. The base-locus statement for levels 256–1024.
+4. Layers `≥ 3` and the quadratic classification.
+
+BN254 stays an open attack candidate (assembly §5.5). **The prize is not proved.**
