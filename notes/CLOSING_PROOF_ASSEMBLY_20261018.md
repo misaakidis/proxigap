@@ -92,6 +92,11 @@ statement seen three ways: (α) no symmetric face resonates at an admissible con
 (γ) the `2`-adic square condition fails.
 *Missing.* The census bound for general carrier lines, uniformly in the horizon pencil; known extremal `1.94·C_1` (twisted layer of the
 π-pencil) against an allowance of about `11.2·C_1`.
+*Where the twisted layer lives.* It is O026's layer 2: a pair part pierced at layer 1 with rank two, plus a reflection twist
+`{x, κ/x, x', κ/x'}` of four singles — at level `256`, about `60`–`62` antipodal pairs and `2`–`4` singles (framework §389's reflection
+quadruples), not the pair-poor bulk that carries the one-class field half. Its sharpest target is O026 §164's (β″):
+`Σ_{S pierced at layer 1, rank 2} #{twists on R_S compatible with S} ≤ room`, with §164's Halász-type moment inequality as the proved start.
+Units: `C_1 = \binom{127}{62}`, `C_0 = \binom{128}{63} = 2.0317·C_1` (the clique layer), O026's `\binom{128}{62} = 1.939·C_1`.
 
 ### 4.3 (L3) The field lemma at the named prime `[C]⟨r⟩`
 
@@ -104,7 +109,7 @@ places) vanishes modulo a prime above `r` (framework §368, §385; earlier `M.tr
 (`K.complexity.the_safety_half_transfers_from_characteristic_zero_but_ineffectively`); the coordinate line safe at every 256-bit prime
 from rung `39 282` (BN254) / `39 088` (BLS12-381) (§385). For one-class lines the field half is exactly (SR) at levels `N ≥ 256`, one
 square root per level (§394).
-*Measured (parallel lane, 2026-10-18, conductor-`32` model of level `256`, pair-poor `13`-subsets, `20M` samples at primes of `20`–`31`
+*Measured (framework §396, harness o026tw, 2026-10-18, conductor-`32` model of level `256`, pair-poor `13`-subsets, `20M` samples at primes of `20`–`31`
 bits):* every non-zero fibre of the first window minor is below `0.06·√|Z|`, so (SR) holds there with room; the zero fibre at window
 starts `s ≡ 2 mod 4` is `41·√|Z|` at every prime — an *exact* family (virtual pairing, framework §391; at the prize about `2^{243}`
 configurations, density `2^{−8.8}`) that the second minor kills exactly (§395). So (SR) must be read **off the exact zero set**:
