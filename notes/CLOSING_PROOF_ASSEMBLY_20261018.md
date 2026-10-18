@@ -86,7 +86,10 @@ number at most `(K_L − 2.03)·C_1` with `K_L·C_1 + E_F ≤ B` (chain §3, Ste
 and `128` counted, level `256` at rung three, two minors), their exact half silent below the pair threshold (framework §§383, 389, 391,
 395 — in the conductor-`32` model at every window start, `u = 5` empty to conductor `128`); the inverse theorem reduced to the rank
 theorem (proved for pair-free sets, §316) and a finite first-turn count per pencil (§317); (Core₂) at level `4` reduced to one step
-(the block law, `REFL4_WHAT_TO_PROVE` §5–6), proved for `n_1 = 5`.
+(the block law, `REFL4_WHAT_TO_PROVE` §5–6), proved for `n_1 = 5`, and in the theorems lane's backtrack (`DRAFT_refl4_theorems_20261004.md`
+Θ115, 2026-10-06) closed on infinite classes — relation-free, loose-pair and uncharged types, five points, pure hole sums — with the rest one
+statement seen three ways: (α) no symmetric face resonates at an admissible configuration, (β) some `2`-adic digit is nonzero uniformly,
+(γ) the `2`-adic square condition fails.
 *Missing.* The census bound for general carrier lines, uniformly in the horizon pencil; known extremal `1.94·C_1` (twisted layer of the
 π-pencil) against an allowance of about `11.2·C_1`.
 
@@ -133,5 +136,7 @@ Fourier on the moment cube (§296), metric/SDP (§268, `K.coding.combinatorial_p
   `[CS25]` Thm 2) stands, the numbers need re-reading at `8193`; the interleaved list `C^{≡m}` is O6, open.
 - *The formal statement.* `Proxigap/Challenges.lean` quantifies over all sufficiently large fields (field-uniform); [ABF26] states the
   challenge per code.
+- *A withdrawn citation.* Framework §390.2 cites [JLR26] among the folded-RS capacity proofs; the corpus records it as withdrawn by its
+  authors (`L.jlr26_withdrawn`). The mechanism §390 describes stands on [GG25] and Guruswami–Kopparty.
 
 **The prize is not proved.** The attack half is closed at BLS12-381; the safety half is (RB), whose three lemmas are open in general.
