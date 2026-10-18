@@ -390,14 +390,17 @@ reach of the present methods.
   - Total `≤ 0.13·C_1`.
 - **Type 1** (constant `q`, the ideal nets).
   - Every five-set `F` makes its five 4-subsets concurrent at `q_F = B_F`, the odd part of `L_F(X) = A_F(X²) + X·B_F(X²)`.
-  - At `μ_{64}` the only finite concurrencies are five-sets (`N = 5`) and 6-set triples (`N = 3`). This is the concurrency
-    census at the first prime; the comparison at the second prime is pending.
+  - At `μ_{64}` the only finite concurrencies are five-sets (`N = 5`) and 6-set triples (`N = 3`). The complete concurrency
+    census is identical at two 61-bit primes: 626 942 families, sizes 3 (122 408), 4 (448), 5 (503 784), 7 (240), 210 (30) and
+    240 (32); sizes 4, 7, 210 and 240 are parallel classes (`τ`-fibres, at infinity). So this is characteristic-zero structure.
   - So the type-1 census is `≈ 0.59·C_1`.
 - **Open.**
   - The classification statement: a conic-pair map not of types 1–2 sends a negligible set onto twist lines. This is the Laurent
     statement for `S ↦ q_S` at `r`.
   - "No accidental concurrency at `r`". The heuristic expected count is about `10^{−53}`.
   - Layers `≥ 3`.
+
+- **Control-prime confirmation** (2026-10-19). The extended `L = 256` fibration run of framework §402 gives the identical set of 15 660 configurations at the 255-bit control prime, so all of them are characteristic-zero structure.
 
 **12.3 One-class levels 256–1024: a field-uniform bound modulo one base-locus statement** (the polynomial method).
 - **The lemma.** A form of degree `D` vanishing on all the secant flats exists once `C(D + h, h) > #T·C(D + h − c, h − c)`. Every
