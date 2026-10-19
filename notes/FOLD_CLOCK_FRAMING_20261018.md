@@ -1426,3 +1426,37 @@ by the same `2^{124}` that appears in every other count (the "no spectral side" 
 Reading the three regularity lemmas together: dense regularity gives `ε`, algebraic regularity gives `p^{−1/2}` for bounded complexity,
 and the prize sits at `p^{−1/2}` for unbounded complexity, where the only known input is sum–product (15.3), at `p^{−δ}`. **The prize is
 not proved.**
+
+## 19. Ergodic theory and almost primes, placed `[D]`, with one exact fact `[T]`, 2026-10-19 (on the question "ergodic theory? almost primes?")
+
+**19.1 Ergodic theory.** The fold is the doubling map `θ ↦ 2θ` on the circle, the textbook Bernoulli system: ergodic, mixing, Lebesgue
+measure invariant. The polygon `μ_{2^{20}}` is the backward orbit of the fixed point `1`: exactly the *non-generic* points of the doubling
+map, those whose forward orbit collapses to `1` instead of equidistributing. The inverse limit of the polygon tower under squaring is the
+2-adic solenoid, dual to `Z[1/2]`, and its base is the odometer on `Z_2`; the fold-as-time dynamics of §1 lives on the solenoid, Haar
+measure on it is the random model, and a prime `r` picks one finite quotient, a single periodic orbit. This fixes what ergodic theory can
+give: its theorems are almost-everywhere statements (Birkhoff, unique ergodicity, Furstenberg's correspondence turning Szemerédi into
+multiple recurrence), and the almost-everywhere statement here is the averaged theorem of 12.2 over primes; the single prime is a single
+orbit, about which an ergodic theorem says nothing, as Lebesgue-almost-every point of the circle is normal while every point of the
+polygon is not. The flat Weyl spectra of 10.29 are mixing, the Poisson law is Bernoulli; the rotation orbits are the finite factor of the
+odometer. Furstenberg's correspondence and the Host–Kra structure theory are the qualitative source of the inverse theorems of 16.3,
+and they are qualitative: existence of recurrence, no rate, let alone `p^{−1/2}`. The one ergodic phenomenon with a rate is unique
+ergodicity of an irrational rotation (Weyl, the sunflower of 15.1), and its finite-field shadow is the equidistribution of `ω^j/r`, which is
+BGK (15.3). Ergodic theory names the random model exactly and proves it for almost every point; the prime is not almost every point.
+
+**19.2 Almost primes.** Sieve theory proves theorems about numbers with few prime factors where the corresponding theorems about
+primes are out of reach (Brun, Selberg, Chen), and it is stopped by the parity problem: a sieve cannot tell an odd number of prime
+factors from an even one, so it cannot see a single prime. This is the exact analogue of the wall here: the averaged theorem of 12.2 is a
+sieve statement (how many minors have a prime factor in a window, by the mass `Σ log N(D(T))`), the Mertens law of 12.3 is the sieve's
+main term, and "at the one prime `r`" is the parity problem. Green–Tao's pseudorandom majorant is built from almost primes
+(Goldston–Yıldırım weights), which is the technical form of the W-trick of 15.2; the configurations' majorant would be a weight on the
+cube with checkable linear-forms conditions, and the only candidate, the locator measure, has conditions as hard as the conjecture. A
+cheap signature in this language: the minors should satisfy Erdős–Kac, `ω(N(D(T)))` normal with mean and variance `ln ln N`; the Mertens
+table of 12.3 is its first moment, and the second would be the pair-coprimality statistic again. **One exact fact `[T]`**, since the
+question also asks about the arithmetic of `r` itself: `r − 1 = 2^{32} · 3 · 11 · 19 · 10177 · 125527 · 859267 · 906349² · 2508409 · 2529403 ·
+52437899 · 254760293²` (verified by Pollard rho and primality tests; every odd factor is below `2^{28}`, `Ω(r−1) = 46`). So `r − 1` is
+28-bit-smooth: `F_r^×` is a product of small cyclic groups, discrete logarithms in `F_r` are easy by Pohlig–Hellman, and the character
+group of `F_r^×` splits into pieces of at most 28 bits. None of this is a subfield (subgroups of `F_r^×` are cyclic and carry no additive
+structure), so BGK is untouched; but it means every multiplicative character of `F_r` is cheaply computable, the polygon's dual
+`Z/2^{32}` is one of 12 small factors, and the "almost-prime" reading of `r` is the opposite of almost prime: `r` is a prime whose
+multiplicative group is as reducible as a 255-bit group can be, which is why the problem sees `r` only through addition. **The prize
+is not proved.**
