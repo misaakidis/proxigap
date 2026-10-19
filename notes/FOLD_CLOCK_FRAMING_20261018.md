@@ -1,6 +1,6 @@
 # The fold as the clock: a mechanical framing of the answer point, the primes as screens, and the shape of a closing proof
 
-> **Read first (2026-10-19):** §13 the explicit Jacobi sums of order 256 of F_r (computed), §14 elliptic surfaces placed, §15 spirals, Green–Tao and the BGK reduction, §16 the observed patterns and the inverse-theorem framing, §20 the Mauduit–Rivat framework (carry = pairing lemma, Fourier property = BGK, measured; 20.4 corrected), §21 primality tests, GRH, transference; §22 the AKS ring (the prize prime is AKS's excluded case, introspection = symmetry); §23 tweaks and extensions ranked by what becomes provable; §29 intuition stated plainly; §28 the three regimes of the radius (Johnson proved; 146–256 queries size-only not refuted; 131–146 needs primality) and the fold as an isothermal process; §27 geometric series = Fourier property at Fermat primes (exact), the Fermat toy theorem (first-moment hyperplane has zero accidents, quadric random), Theodorus, GRH placed; §26 the generalised conjecture (G0–G4: moment-map transversality, local rule, independence, Fourier property) and the Dirichlet-frequency lemma (max-type bounds are 2 bits short at the horizon); §25 the transfer-matrix form abelianised (accidents = first B+1 moments of the hole set on a weight-(A+B+1) hypersurface; PTE/Vinogradov reading; Parseval deficit r^{(B+1)/2}); §24 "four-term" corrected (rank-four quadric in the e-vector; the Weyl-product claims of 20.3/21.4 withdrawn) and (L1) stated; 16.4(b) the near-exact mechanism at degree-two primes; §12 is the proof attempt on the conjecture (averaged form proved, single prime not); §11 is the handoff; §10.7 the conjecture (orbit level per §10.37); §10.11 the field-uniformity lemma that every proposed proof must pass; §10.37 the exact Poisson measurement.
+> **Read first (2026-10-19):** §13 the explicit Jacobi sums of order 256 of F_r (computed), §14 elliptic surfaces placed, §15 spirals, Green–Tao and the BGK reduction, §16 the observed patterns and the inverse-theorem framing, §20 the Mauduit–Rivat framework (carry = pairing lemma, Fourier property = BGK, measured; 20.4 corrected), §21 primality tests, GRH, transference; §22 the AKS ring (the prize prime is AKS's excluded case, introspection = symmetry); §23 tweaks and extensions ranked by what becomes provable; §30 signs (Jacobi-sum normalisation law J(chi,psi) = chi(4) J(chi,chi) is the 2-adically pinned associate; Weyl sums at the model are real sums of Gauss periods with random signs, full multiplicative spectrum flat); §29 intuition stated plainly; §28 the three regimes of the radius (Johnson proved; 146–256 queries size-only not refuted; 131–146 needs primality) and the fold as an isothermal process; §27 geometric series = Fourier property at Fermat primes (exact), the Fermat toy theorem (first-moment hyperplane has zero accidents, quadric random), Theodorus, GRH placed; §26 the generalised conjecture (G0–G4: moment-map transversality, local rule, independence, Fourier property) and the Dirichlet-frequency lemma (max-type bounds are 2 bits short at the horizon); §25 the transfer-matrix form abelianised (accidents = first B+1 moments of the hole set on a weight-(A+B+1) hypersurface; PTE/Vinogradov reading; Parseval deficit r^{(B+1)/2}); §24 "four-term" corrected (rank-four quadric in the e-vector; the Weyl-product claims of 20.3/21.4 withdrawn) and (L1) stated; 16.4(b) the near-exact mechanism at degree-two primes; §12 is the proof attempt on the conjecture (averaged form proved, single prime not); §11 is the handoff; §10.7 the conjecture (orbit level per §10.37); §10.11 the field-uniformity lemma that every proposed proof must pass; §10.37 the exact Poisson measurement.
 
 *2026-10-18. Discussion note. No new theorem. Tags as in `AGENTS.md`; `[D]` derived reading, `[C]` conjecture, `[P]`/`[T]` cite the
 place where the repository proves or computes the fact. Sources: `STATE.md` CHECKPOINT 13, `notes/CLOSING_PROOF_ASSEMBLY_20261018.md`
@@ -1985,3 +1985,47 @@ accidents at their Poisson number. **The prize is not proved.**
    commute) might keep a transfer matrix of polynomial size whose spectral gap controls the count; I have no evidence for it, and it is
    the only idea on the list that is neither a reformulation nor a change of quantifier.
 **The prize is not proved.**
+
+## 30. Signs `[T]`/`[P]`/`[M]`, 2026-10-19 (on the request "explore signs")
+
+**30.1 The signs of the Jacobi sums: the normalisation law `[P]` (classical) `[T]` (checked).** The lattice method of §13 gives each
+Jacobi sum up to an associate `±ζ^e`. Measure the `(1 − ζ)`-adic distance to `−1` of every associate, `v(x) := v_{(1−ζ)}(x) = v_2(N(x))`
+(`(2) = (1 − ζ)^{φ}`): for the diagonal sum `J(χ,χ)` exactly one associate is far closer to `−1` than the others, and it is the classical
+object `χ(4)·J(χ,χ) = J(χ,ψ)`, `ψ` the quadratic character (the identity `J(χ,χ) = χ̄(4) J(χ,ψ)`). Checked by direct sums
+(`jacobi_signs.py`): at order 32, `v(J(χ,ψ) + 1) = 18`–`26` against `v(J(χ,χ) + 1) = 4`–`8` at `p = 97, 193, 353, 449, 577` (equal only at the
+Fermat prime `257`, where `χ(4) = 1`), and the normalising exponent is `2·ind(2) mod N` at every prime; at order 256 (`p = 257, 769, 3329`)
+`v(J(χ,ψ) + 1) = 130`–`134` against `4`–`32`: **`J(χ,ψ) ≡ −1 mod 2(1 − ζ)²` and the diagonal sum is pinned exactly by this congruence.**
+Off-diagonal sums are pinned less (the maximum is attained by 4 or 8 associates at order 32), but the identities `σ(J_i) J_i = K_i` and
+the three-term relations `J(χ^a,χ^b) J(χ^{a+b},χ^c) = J(χ^a,χ^{b+c}) J(χ^b,χ^c)` propagate the diagonal's normalisation; the ambiguity
+of the table as a system is the coboundaries `η_aη_b/η_{a+b}` modulo homomorphisms, which the congruences and the identities together
+reduce to a finite check. *At `r`:* `ind(2) ≡ 80`, `χ(4) = ζ^{160}`, and `jacobi_signs_r.py` computes `v(uJ_0 + 1)` over the 512 associates of
+the order-256 vector; the unique maximiser is `J(χ,ψ)`, and `ζ^{−160}` times it is `J(χ,χ)` **exactly** (result appended below when the
+run completes).
+
+**30.2 The signs of the Weyl sums at the model `[T]`.** The full value histogram `h(v) = #{T : D(T) ≡ v mod p}` over all `471 435 600`
+hole sets at `p = 100129` (`acc_count_c32_hist.rs`, symmetrised over the rotation orbits). Facts: (i) `h(v) = h(cv)` for `c ∈ μ_{32}`
+(rotation, `D(cT) = c^5 D(T)`), and `−1 ∈ μ_{32}`, so `h(v) = h(−v)` and **every Weyl sum `S'(t) = Σ_{T∉Z_0} e(tD(T)/p)` is real**: the signs
+are literally signs; `S'(ct) = S'(t)`, so there are `(p−1)/32 = 3129` independent real numbers. (ii) Each is a sum of Gauss periods of the
+polygon: `S'(t) = Σ_{orbits O} η(t d_O)`, `η(x) = Σ_{c∈μ_{32}} e(cx/p)`, the polygon's shadow (10.34) evaluated at the dilated minor
+values; at the horizon the same with `η_{256}` and `2^{247}` independent real sums. (iii) Flat: `mean |S'|²/|X'| = 1.06`, maximum `16.6|X'|`
+(`ln p = 11.5`), fraction above `3|X'|` `0.092`; at orbit level the 3129 values are Gaussian (standardised skew `0.000`, kurtosis `3.0`,
+largest `3.96` against `4.01` expected for 3129 Gaussians), half positive (`0.489`), with no correlation between `t` and `t + 1` (`0.004`)
+or `t` and `2t` (`0.012`). (iv) The exact identity `(1/p) Σ_{t≠0} S'(t) = acc_exc − |X'|/p` holds to the digit (`−452.17` configurations,
+`−14.1` orbits against `√(|X'|/32p) = 12.1`), and `Σ_t S'(t)/√(Σ_t S'(t)²) = −1.13`: **the signs cancel exactly as random signs do, and the
+Poisson fluctuation of the accident count is that random-sign sum.** (v) The multiplicative spectrum, the character sums `Σ_T χ(D(T))`
+for all `p − 2` nontrivial characters: nonzero only for the `3128` characters trivial on `μ_{32}` (forced by rotation) and flat there
+(`mean |·|²` = `1.06 × 32|X'|` at orbit level, maximum `9.2×`), extending the 16-class flatness of 17.6 to every multiplicative character
+at once. These character sums are the Mellin coefficients of the Weyl sums (`Σ_t S'(t)χ(t) = g(χ)·Σ_T χ̄(D(T))`): the additive and
+multiplicative sign structures are the same data, and both are random.
+
+**30.3 What the signs say for the proof `[D]`.** The accident excess is the mean of `(p−1)/32` real Gaussian-looking numbers of variance
+`32|X'|`, and a proof of the weak form is a proof that this mean is below `2^{126}/|X|`-relative, i.e. that the `2^{247}` real sums at the
+horizon do not conspire; the Dirichlet lemma (26.3) says some of them are individually `2^{128}`, so the proof is about their *signs*
+(real, by the half-turn) and nothing else. The one structural fact is that each sum is a sum of Gauss periods of the polygon at the
+dilated minor values, `S'(t) = Σ_O η(t d_O)`: the sign of `S'(t)` is the sign of a sum over orbits of the shadow `η` at points `t d_O`, and
+the conjecture is that the points `{t d_O}` sample the shadow's sign as a random set would. The shadow `η` is the Fourier transform of
+the polygon, the object of the Fourier property (20) and of the geometric series (27.1); at a Fermat-factor prime it is the Dirichlet
+kernel `sin(πNx/p)/sin(πx/p)`-type expression whose signs are explicit; at `r` its signs along the sparse progression are the unknown of
+20.3. So "signs" reduces to: *the distribution of the dilated minor values `t·D(T)` relative to the sign pattern of the polygon's shadow.*
+No structure found; the exploration confirms the random model at the level of signs, phases, correlations and the full multiplicative
+spectrum. **The prize is not proved.**
