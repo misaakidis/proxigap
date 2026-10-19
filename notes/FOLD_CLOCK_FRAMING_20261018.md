@@ -1,6 +1,6 @@
 # The fold as the clock: a mechanical framing of the answer point, the primes as screens, and the shape of a closing proof
 
-> **Read first (2026-10-19):** §13 the explicit Jacobi sums of order 256 of F_r (computed), §14 elliptic surfaces placed, §15 spirals, Green–Tao and the BGK reduction, §16 the observed patterns and the inverse-theorem framing, §20 the Mauduit–Rivat framework (carry = pairing lemma, Fourier property = BGK, measured; 20.4 corrected), §21 primality tests, GRH, transference; §22 the AKS ring (the prize prime is AKS's excluded case, introspection = symmetry); §23 tweaks and extensions ranked by what becomes provable; §24 "four-term" corrected (rank-four quadric in the e-vector; the Weyl-product claims of 20.3/21.4 withdrawn) and (L1) stated; 16.4(b) the near-exact mechanism at degree-two primes; §12 is the proof attempt on the conjecture (averaged form proved, single prime not); §11 is the handoff; §10.7 the conjecture (orbit level per §10.37); §10.11 the field-uniformity lemma that every proposed proof must pass; §10.37 the exact Poisson measurement.
+> **Read first (2026-10-19):** §13 the explicit Jacobi sums of order 256 of F_r (computed), §14 elliptic surfaces placed, §15 spirals, Green–Tao and the BGK reduction, §16 the observed patterns and the inverse-theorem framing, §20 the Mauduit–Rivat framework (carry = pairing lemma, Fourier property = BGK, measured; 20.4 corrected), §21 primality tests, GRH, transference; §22 the AKS ring (the prize prime is AKS's excluded case, introspection = symmetry); §23 tweaks and extensions ranked by what becomes provable; §25 the transfer-matrix form abelianised (accidents = first B+1 moments of the hole set on a weight-(A+B+1) hypersurface; PTE/Vinogradov reading; Parseval deficit r^{(B+1)/2}); §24 "four-term" corrected (rank-four quadric in the e-vector; the Weyl-product claims of 20.3/21.4 withdrawn) and (L1) stated; 16.4(b) the near-exact mechanism at degree-two primes; §12 is the proof attempt on the conjecture (averaged form proved, single prime not); §11 is the handoff; §10.7 the conjecture (orbit level per §10.37); §10.11 the field-uniformity lemma that every proposed proof must pass; §10.37 the exact Poisson measurement.
 
 *2026-10-18. Discussion note. No new theorem. Tags as in `AGENTS.md`; `[D]` derived reading, `[C]` conjecture, `[P]`/`[T]` cite the
 place where the repository proves or computes the fact. Sources: `STATE.md` CHECKPOINT 13, `notes/CLOSING_PROOF_ASSEMBLY_20261018.md`
@@ -1723,3 +1723,59 @@ instances of one statement: (L1) for general lines, the conjecture for carriers;
 `r` for the linear type with finite checks and reduced for the rest. The random-prime theorem of 12.2 covers the carriers (fixed integer
 pencils) and not (L1), because a general line over `F_p` varies with `p` and has no fixed integer object to average (§288(ii), 12.4).
 **The prize is not proved.**
+
+## 25. The transfer-matrix form of the quadric, and its abelianisation `[P]`/`[D]`, 2026-10-19 (on the question "transfer-matrix form of the quadric?")
+
+**25.1 The form.** `e(T) = Π_{y∈T}(I + yS)·e_0`, with `S` the coefficient shift (`S e_j = e_{j+1}`) and `e_0 = (1, 0, …)`; the minor is
+`D(T) = e(T)^T M e(T)` for the symmetric rank-four matrix `M` of `Q = e_A e_{B+1} − e_{A+1} e_B`. Hence
+
+`D(T) = ⟨m, Π_{y∈T} (I + yS)^{⊗2} (e_0 ⊗ e_0)⟩`, `m` the vectorised `M`,
+
+a linear functional of a product of commuting matrices `A_y = (I + yS)^{⊗2}`, one per hole, order irrelevant: a transfer matrix with the
+polygon as the "lattice" and the holes as the sites. Only coefficients `e_j` with `j ≤ B + 1` enter, so `S` can be truncated to the
+nilpotent shift on `e_0, …, e_{B+1}`, and the matrices `I + yS` are unipotent of size `B + 2`; at the model (`A, B = 1, 3`: `e_3e_2 −
+e_4e_1`) they are `5 × 5` and `A_y` is `25 × 25`.
+
+**25.2 The abelianisation `[P]`.** The unipotent group `{1 + a_1 z + … + a_{B+1} z^{B+1}}` under multiplication mod `z^{B+2}` is abelian and
+its logarithm is additive: `log Λ_T(z) = Σ_{y∈T} log(1 + yz) = Σ_k (−1)^{k+1} p_k(T) z^k / k`, with the **power sums** `p_k(T) = Σ_{y∈T} y^k`.
+So the product of transfer matrices is `exp` of a sum, the coefficients `e_1, …, e_{B+1}` are Newton polynomials in `p_1, …, p_{B+1}`, and
+`D(T) = F(p_1(T), …, p_{B+1}(T))` for a fixed polynomial `F`, weighted-homogeneous of weight `A + B + 1` (`p_k` of weight `k`), since
+rotation `T ↦ cT` scales `p_k` by `c^k` and `D` by `c^{A+B+1}`. *At the model* (`B + 1 = 4`, weight 5): verified on 2000 random hole sets at
+`p = 100129` (`D(T) = F(p_1..p_4)` exactly, `F(c·p) = c^5 F(p)`). **So the accident count is**
+
+`#{T ∈ X : F(p_1(T), …, p_{B+1}(T)) ≡ 0 mod 𝔭}`, with `p(T) = (p_k(T))_k ∈ F_r^{B+1}` **linear in the indicator of `T`**,
+
+the number of hole sets whose first `B + 1` moments, as a measure on the polygon, lie on the fixed hypersurface `V_F = {F = 0}`. This is the
+correct version of the withdrawn "four-term" picture: the linear data are the first few power sums `Σ_{y∈T} y^k`, polynomials of
+*low* degree `k ≤ B + 1` on the polygon (four of them at the model, where "four" is simultaneously the rank of the quadric and the number
+of moments), not sparse polynomials with large exponents; and the condition is not the quadric itself but its Newton transform `F`,
+of weight `A + B + 1`. For the monomial pencils of the campaign the indices are small (exponents near `n/2` put the window at the
+low-degree end of the locator, and the reciprocal symmetry `e_j ↔ e_{h−j}` maps the high end to it), so at the horizon the relevant
+moments are the first few as well.
+
+**25.3 Three readings of the abelian form.** (i) *Moment problem.* The accident condition is one polynomial relation among the first
+`B + 1` moments of a 126-point subset of the 256-gon, modulo `𝔭_r`. (ii) *Prouhet–Tarry–Escott and Vinogradov.* The exact collisions
+(`D(T) = D(T')` in characteristic zero, the virtual pairing family of §391) include the pairs with equal first `B + 1` power sums, which are
+Prouhet–Tarry–Escott pairs of degree `B + 1` on the polygon; the second-moment form of the conjecture (10.7) says that modulo `𝔭_r`
+there are no PTE pairs beyond the exact ones, i.e. hole sets whose first four moments agree mod `r` agree in `Z[ζ]`: a Vinogradov
+mean-value statement (`J = #{(T, T') : p_k(T) ≡ p_k(T'), k ≤ 4}`) for `126` variables on the multiplicative subgroup `μ_{256}` of `F_r^×`,
+where the random count `|X|²/r^4 < 1` says the solutions are exactly the exact ones. The additive-energy results for multiplicative
+subgroups (Konyagin, Shkredov) are the known theorems of this type, and they are far from this strength. (iii) *Fourier.* The representation
+numbers `N(a) = #{T : p(T) = a}` have Fourier transform `N̂(ξ) = Σ_T e(⟨ξ, p(T)⟩/r)`, which for the unrestricted subsets is the product
+`Π_{y∈H}(1 + e(f_ξ(y)/r))`, `f_ξ(y) = Σ_{k ≤ B+1} ξ_k y^k` a polynomial of degree `B + 1` on the polygon: the Mauduit–Rivat product of §20
+with the correct polynomial (degree four at the model), and BGK-positive. The accident count is `Σ_a 1_{V_F}(a) N(a) = r^{−(B+1)} Σ_ξ
+\hat{1}_{V_F}(ξ) \overline{N̂(ξ)}`; the main term `|V_F||X|/r^{B+1} ≈ |X|/r`; the error is bounded by `max_{ξ≠0}|\hat{1}_{V_F}(ξ)| · max_{ξ≠0}|N̂(ξ)|`,
+with `|\hat{1}_{V_F}| ≤ C r^{(B+1)/2}`-type by Deligne for a hypersurface of dimension `B` (trivially `≤ r^{B}`), so the weak form
+`acc ≤ |Z_0| + 2^{126}` would follow from `max_{ξ≠0}|N̂(ξ)| ≤ 2^{126}·r^{−(B+1)/2}`; **Parseval forbids this:** `max|N̂| ≥ √|X| = 2^{126}` for
+any family of `|X|` points, so the Fourier route misses by exactly the Deligne factor `r^{(B+1)/2}` (`r^{2}` at the model, `r^{3/2}` if `B = 2`),
+the quantitative content of 21.4 in the correct variables. The subgroup products give at most one bit per polygon point, `|H| = 256`
+points, and the deficit is `(B+1)/2 · 255` bits: the Fourier property of the moment map is positive (BGK) and insufficient by a factor
+that no constant per point can recover.
+
+**25.4 What the form is good for.** It is the right object for a *transfer-matrix / statistical-mechanics* computation of the accident count
+modulo `p`: `acc ≡ |X| − Σ_T F(p(T))^{p−1} mod p` with `p(T)` linear in the indicator, so `Σ_T F(p(T))^{p−1}` is a coefficient extraction
+from `Π_{y∈H}(1 + w·e^{⟨λ, y^{·}⟩})`-type generating functions, a partition function of a one-dimensional system with `p − 1`-fold
+interactions, and no polynomial-size transfer matrix (the Pascal functional is blind below degree `p − 1`, per-prime note §3). It is also
+the right object for the *inverse theorem* of 16.2: "many `T` with `F(p(T)) = 0`" is a statement about the moment map's image meeting
+a hypersurface, and the structured families are the fibres of the moment map (exact PTE pairs, rotation orbits). **The prize is not
+proved.**
