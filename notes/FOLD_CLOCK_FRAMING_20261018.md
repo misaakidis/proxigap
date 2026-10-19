@@ -1,6 +1,6 @@
 # The fold as the clock: a mechanical framing of the answer point, the primes as screens, and the shape of a closing proof
 
-> **Read first (2026-10-19):** §13 the explicit Jacobi sums of order 256 of F_r (computed), §14 elliptic surfaces placed, §15 spirals, Green–Tao and the BGK reduction, §16 the observed patterns and the inverse-theorem framing; §12 is the proof attempt on the conjecture (averaged form proved, single prime not); §11 is the handoff; §10.7 the conjecture (orbit level per §10.37); §10.11 the field-uniformity lemma that every proposed proof must pass; §10.37 the exact Poisson measurement.
+> **Read first (2026-10-19):** §13 the explicit Jacobi sums of order 256 of F_r (computed), §14 elliptic surfaces placed, §15 spirals, Green–Tao and the BGK reduction, §16 the observed patterns and the inverse-theorem framing, §20 the Mauduit–Rivat framework (carry = pairing lemma, Fourier property = BGK, measured); §12 is the proof attempt on the conjecture (averaged form proved, single prime not); §11 is the handoff; §10.7 the conjecture (orbit level per §10.37); §10.11 the field-uniformity lemma that every proposed proof must pass; §10.37 the exact Poisson measurement.
 
 *2026-10-18. Discussion note. No new theorem. Tags as in `AGENTS.md`; `[D]` derived reading, `[C]` conjecture, `[P]`/`[T]` cite the
 place where the repository proves or computes the fact. Sources: `STATE.md` CHECKPOINT 13, `notes/CLOSING_PROOF_ASSEMBLY_20261018.md`
@@ -1460,3 +1460,56 @@ structure), so BGK is untouched; but it means every multiplicative character of 
 `Z/2^{32}` is one of 12 small factors, and the "almost-prime" reading of `r` is the opposite of almost prime: `r` is a prime whose
 multiplicative group is as reducible as a 255-bit group can be, which is why the problem sees `r` only through addition. **The prize
 is not proved.**
+
+## 20. The Mauduit–Rivat framework, applied `[D]`, with the Fourier property measured `[M]`, 2026-10-19 (on the request "use the Mauduit–Rivat framework")
+
+**20.1 The dictionary.** Mauduit–Rivat prove Gelfond's conjecture (the sum of binary digits of primes is equidistributed) by showing
+`Σ_{n ≤ x} Λ(n) f(n) = o(x)` for a digital function `f` from two properties: the **carry property** (`f(n + k)` differs from `f(n) f(k)` only
+when a carry propagates far, which is rare) and the **Fourier property** (over a block of `λ` digits, `|Σ_{u < 2^λ} e(α s(u) − βu)| ≤
+2^{λ(1−c)}` uniformly in `β`), fed through Vaughan's identity into type I and bilinear type II sums. The problem has every ingredient
+in a precise form. A configuration is a binary string of length `n = 2^{20}`, the indicator of the hole set on the polygon `Z/2^{20}`; the
+fold `t ↦ 2t` is the digit shift; the locator `Λ_T(z) = Π_{t∈T}(1 + zω^t)` is a strongly 2-multiplicative function of the string (each digit
+contributes a factor depending on the digit and its position), and disjoint unions multiply locators, which is the type II (bilinear)
+structure `n = mℓ`: split the polygon into digit blocks (cosets of `μ_{2^k}`), `T = ⊔ T_B`, `Λ_T = Π_B Λ_{T_B}`. The syndromes are linear in
+the string and the minor is a quadratic form in them (10.8): `D(T) = Q(s(T))`. The carry property is the exact half: the interactions
+between blocks are the fold and the antipodal involution (the top digit), and the pairing lemma says exactly when they produce a
+"carry", an exact zero or a coset collision. The Fourier property is the per-prime half: for the linear object (the syndrome map), the
+Fourier transform of the uniform measure on configurations at frequency `ξ` is a product over the polygon,
+
+`F(ξ) = Σ_{S ⊂ H} e(ξ·s(S)/p) = Π_{y ∈ H}(1 + e(ξ w(y)/p))`, `|F(ξ)| = 2^{|H|} Π_{y∈H} |cos(π ξ w(y)/p)|`,
+
+exactly the product of cosines by which Mauduit–Rivat prove their Fourier property, where their values `β 2^j mod 1` (the orbit of `β`
+under the doubling map, with independent binary digits) are replaced by `ξ w(y)/p mod 1` for `y` in the polygon, a *dilated
+multiplicative subgroup* of `F_p` placed on the circle `R/Z` through `1/p`. The Fourier property, `max_{ξ≠0} |F(ξ)| ≤ 2^{|H|(1−c)}`, is
+therefore the statement that no dilate of the polygon concentrates near `{0, ½}` on the circle of circumference `p`, which is
+Bourgain–Glibichuk–Konyagin (15.3) in digital clothing, and it fails for a subfield block for the same reason the sum–product theorem
+fails there: the character is trivial on it.
+
+**20.2 Measured `[M]`** (`notes/o026_scripts/fold_clock_20261018/fourier_property_c32.py`, the linear Fourier property of `H = μ_{32}`, maximum
+over all `ξ`): at the five split primes `100129, 100193, 100417, 100609, 100673` the worst frequency gives `|F(ξ)|/2^{32} = 2^{−6.2}, 2^{−6.3},
+2^{−7.6}, 2^{−7.2}, 2^{−6.3}`, a uniform saving of `c = 0.19`–`0.24` per polygon point (against `c = 0.65` for a random frequency); at the
+degree-two primes `1009, 1201, 1297` (`H ⊂ F_{p²}`, character `e(Tr(ξy)/p)`) the saving over the whole polygon is `c = 0.11`–`0.13`, and on the
+subfield block `μ_{16} ⊂ F_p` the maximum is exactly `1`: the Fourier property holds at split primes with a positive uniform constant and
+fails on the subfield block at degree-two primes. This is the field-uniformity lemma (10.11) and the degree-two excess (16.4) seen in the
+Mauduit–Rivat variable, and it is the first measurement in the campaign of a quantity that is *provably* positive at prime fields by a
+theorem that uses primality (BGK gives `c > 0` for `|H| > p^{ε}`).
+
+**20.3 What the framework reduces the conjecture to.** The accident count is the zero-frequency part of the quadratic Weyl sum
+`Σ_T e(t Q(s(T))/p)`; one Weyl differencing (10.7) turns the quadratic phase of a linear function of the string into a sum over ternary
+differences `h` of exactly the Mauduit–Rivat products, `Π_{y∈H} |cos(π (Kh)(y)/p)|`, where `(Kh)(x) = Σ_m s_m(h) x^{e_m}` is the four-term
+sparse polynomial with the window sums of `h` as coefficients. So in Mauduit–Rivat terms: **carry property = the pairing lemma (proved);
+Fourier property = for every ternary `h` outside the exact kernel, the four-term sparse polynomial `(Kh)` does not concentrate the polygon
+near `{0, ½}` on the circle `R/Z` of circumference `p`, with a saving uniform in `h` strong enough to beat the `3^{N}` differences.** The
+linear case (`Kh` of one term) is 20.2, positive by BGK; the four-term case is Bourgain's sparse-polynomial version of the same
+sum–product estimate (Bourgain 2005, "Mordell's exponential sum estimate revisited", and its subgroup form), known with a saving
+`p^{−δ}`, needed at the square root. Mauduit–Rivat prove their Fourier property with a strong constant because the binary digits of
+`β` are independent and the doubling orbit of a non-dyadic `β` cannot sit near a bad set for long (an elementary Diophantine fact);
+the polygon's values `ξ ω^j/p` have no digital independence unless `ω = 2`. **At primes `p | 2^{2^{19}} + 1`, factors of the Fermat number
+`F_{19}`, `ω = 2` and the framework applies verbatim: the polygon is the doubling orbit of `ξ/p`, the Fourier property is Mauduit–Rivat's own
+lemma on the binary expansion of `ξ/p`, and the conjecture becomes a statement about binary digits of rationals with Fermat-factor
+denominators.** At `r`, `ω = 2^{k}` with `k ≈ 2^{231}` (every polygon point is a power of two, 10.23), so the polygon samples the binary
+expansion of `ξ/r` at an arithmetic progression of positions with that common difference: the Fourier property at `r` is a statement about
+the binary digits of `ξ/r` along a sparse progression in a short window of its period `(r−1)/16`, where nothing is known (Korobov-type
+discrepancy bounds need `√r` terms). This is the cleanest statement yet of the per-prime content: *the carries are exact; the only
+per-prime input is the non-concentration of the polygon's dilates on the circle, provably positive by sum–product and needed at the square
+root; and at `r` it reads as the pseudorandomness of the binary expansion of `1/r` sampled at step `2^{231}`.* **The prize is not proved.**
