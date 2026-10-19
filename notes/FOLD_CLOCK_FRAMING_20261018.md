@@ -1,6 +1,6 @@
 # The fold as the clock: a mechanical framing of the answer point, the primes as screens, and the shape of a closing proof
 
-> **Read first (2026-10-19):** §13 the explicit Jacobi sums of order 256 of F_r (computed), §14 elliptic surfaces placed, §15 spirals, Green–Tao and the BGK reduction; §12 is the proof attempt on the conjecture (averaged form proved, single prime not); §11 is the handoff; §10.7 the conjecture (orbit level per §10.37); §10.11 the field-uniformity lemma that every proposed proof must pass; §10.37 the exact Poisson measurement.
+> **Read first (2026-10-19):** §13 the explicit Jacobi sums of order 256 of F_r (computed), §14 elliptic surfaces placed, §15 spirals, Green–Tao and the BGK reduction, §16 the observed patterns and the inverse-theorem framing; §12 is the proof attempt on the conjecture (averaged form proved, single prime not); §11 is the handoff; §10.7 the conjecture (orbit level per §10.37); §10.11 the field-uniformity lemma that every proposed proof must pass; §10.37 the exact Poisson measurement.
 
 *2026-10-18. Discussion note. No new theorem. Tags as in `AGENTS.md`; `[D]` derived reading, `[C]` conjecture, `[P]`/`[T]` cite the
 place where the repository proves or computes the fact. Sources: `STATE.md` CHECKPOINT 13, `notes/CLOSING_PROOF_ASSEMBLY_20261018.md`
@@ -1299,3 +1299,48 @@ of the open problem it reduces to; the exponential-sum community has that questi
 Weil-type bounds give the square root). This refines 14.4: the "breakthrough on exponential sums over small multiplicative subgroups" is
 BGK at square-root strength, and the Archimedean spiral of 15.1 is its picture, the shadow `ω^j/r` winding around the circle `2^{20}`
 times with no short interval overloaded. **The prize is not proved.**
+
+## 16. The patterns observed, and the framing they suggest `[D]`, 2026-10-19 (on the question "what patterns did you observe that can help frame and prove the conjecture?")
+
+**16.1 Patterns, sorted by what they are.** *Exact (usable in a proof).* (a) Rotation quantisation: `D(cT) = c^{deg} D(T)`, so accidents
+come in full rotation orbits and exact zeros in half-orbits; the unit of counting is the orbit and the Poisson parameter is
+`|X|/(|rot|·p)` (10.37). (b) Only symmetry forces divisibility: every measured excess over the random count sits at non-split primes and
+is carried by configurations fixed by the decomposition group (10.27); at split primes, where the decomposition group is trivial, there is
+no excess at any prime measured, resonant ones included (10.6: rate `16n/p` at `w_min = 3`). (c) The per-prime content is concentrated in
+one principal ideal per configuration: ideals of two or more minors are coprime away from 2 in 1 240 samples (10.4), so above the horizon
+the question is coprimality, not divisibility. (d) The ramified prime is deterministic and small: `v_2` of the norm averages `2.1` bits
+(12.3), and all 2-adic structure is removed exactly by the pairing lemma. (e) The fold acts on the per-prime objects by conjugation: the
+duplication identity `σ(J)·J = χ̄(16) r` makes `J(χψ,χψ) = −i·J̄(χ,χ)` at `r` (13.3), and the ideal lattices are rotated cubes (13.2).
+(f) The degree-`(p−1)` identity and the Pascal functional are blind below degree `p − 1` (per-prime note §3).
+*Random-model signatures (true, but they say that, not why).* (g) Poisson with dispersion one at the orbit level at means `10, 1, 0.3,
+0.03`: no correlation between orbits at a fixed prime. (h) Mertens law across windows of primes (12.3): no correlation between primes for
+a fixed configuration. (i) Flat Weyl spectra, mean `|S|²/n ≈ 1`, maximum `≈ ln p` (10.29). (j) Archimedean size: the norm is `45` bits
+against the height bound `256`, each conjugate the size of a random sum of unit vectors (12.3): the minors look random at the infinite
+places as well as the finite ones. (k) The accident array `A(T, 𝔭) = [D(T) ∈ 𝔭]` is, in every moment measured, an independent
+`Bernoulli(1/N𝔭)` array modulo the exact symmetries of (a), (b).
+
+**16.2 The framing the patterns suggest.** The random-model signatures all say one thing: *the symmetry group of the problem (rotation,
+Galois decomposition groups, the antipodal involution) is the complete source of correlation in the accident array.* The exact facts say
+the symmetries are classified: the pairing lemma for antipodal unions, the coset swaps for collisions, the decomposition group for
+non-split excess. So the conjecture is an **inverse theorem**: *if the accident count at `𝔭` exceeds the exact count by more than the
+random fluctuation, the accident set contains a large structured family, and the only structures are the symmetries listed, or a subfield.*
+The subfield clause is forced by the one place where the random model is known to fail: the subfield lines over `F_{q²}` (per-prime note
+§0.2), which are rich "for counting reasons" with no geometric structure. In the conductor-32 model this failure is visible and already
+explained: the degree-two primes are the model's `F_{q²}`, and their excess is exactly the Frobenius-fixed configurations (10.27). This is
+the same shape as the sum–product inverse theorems (Bourgain–Katz–Tao: a set with small sum set and product set is close to a subfield),
+and it is the shape of the only theorem that passes the field-uniformity test (BGK, 15.3), whose structured conclusion is a subfield and
+whose hypothesis is primality. In this framing the field half reads: **`F_r` has no proper subfield containing the polygon, and the
+geometric symmetries are exhausted by the exact half, so there is nothing for an excess to be made of.**
+
+**16.3 The proof shape this gives, and where it stops.** (1) Classify the structured accident families: done for the symmetry types, and
+the subfield type is the content of 10.11. (2) Prove the inverse theorem: many accidents at `𝔭` ⇒ a structured family of comparable
+size inside the accident set. (3) Show no structured family lives at a split prime of a prime field: symmetric families give accidents only
+at primes with nontrivial decomposition group, and there is no subfield. Steps (1) and (3) are available. Step (2) is the whole problem: an
+inverse theorem for one quadratic pattern on the cube image at relative density `2^{−126}`, i.e. at square-root strength in `p`. The
+inverse theorems that exist (Gowers–Green–Tao for linear patterns in the dense regime; Bourgain–Katz–Tao and BGK at `p^{−δ}`) are of the
+right shape and the wrong strength. The patterns therefore frame the conjecture correctly and do not shorten the proof: they locate it as
+the square-root form of the sum–product inverse theorem for the subgroup `μ_{2^{20}}` of `F_r^×`. Two cheap tests remain that could change
+this: the closest-vector test of 13.4 (are the structured pencils' minors short combinations of the Jacobi sums, which would be a hidden
+symmetry at `r`), and an exhaustive decomposition, at the degree-two primes of conductor 32, of the excess into Frobenius-fixed
+configurations with nothing left over, which would confirm that the subfield clause is the only non-geometric structure. **The prize is
+not proved.**
