@@ -7168,3 +7168,240 @@ The prize is not proved.
 - The uniform law at even ties with several lone points.
 - (Γ) at m = 5.
 - **The prize is not proved** (every section says so).
+
+---
+
+## Batch 105 — 2026-10-19: gap backfill 6, merge of banker B10 — the framework note §§0–65 and the smooth-domain toolkit (2026-10-09/10)
+
+**Applied at merge (coordinator).** B10 kept its minted set disjoint from the then-unmerged B7/B8 and listed the links; applied here: the Newton-slope criterion attested from framework §24, §27 and toolkit §19 onto `M.one_series_newton_polygon` (B8), the Okada / Schur-P identification attested from framework §12 and toolkit §22 onto `L.okada_generalised_schur_p_function` (B8), B8's tombstone `M.excess_bound_r_one_carry` pointed at its successor `M.excess_at_most_one_carry_over_the_floor`, and nine `kin`/`uses` links into B7's and B8's nodes (forbidden rotations ↔ the excess as the distance to one root; the Pell-vector determinant ↔ the Pell Wronskian; the exact-copy merge ↔ the exterior-jet wedge and the Lucas stacking rule). The excess-bound chain now reads (R) → (R′) one carry [X `896b5595`] → `n + c` [X `fe9ac92a`] → the content bound [X §131] / `2n − 16` [X `015e443b`] → `αn + c`: four retractions of one target, each a tombstone with its killing commit.
+
+
+**Sources.**
+- `notes/RADIX2_DFT_FRAMEWORK_20261009.md` §§0–65 (digest RX-B; commits `f1b76dce` … `6fb8628f`).
+- `notes/SMOOTH_DOMAIN_TECHNIQUES_20261009.md` §§0–43, the whole note, with two sections numbered 42 (digest SD; `ce7382a5` … `b9847687`).
+
+**Reading.**
+- I re-read these sections in the note: framework §§1–3, 10, 16–17, 21, 22, 24, 40, 47–49, 57 and 64, and toolkit §§0, 8, 12, 17, 20–21, 29 and 40.
+- I also read FOLD_CALCULUS §XIII / §XIII-bis at `1ecb02c1`, `896b5595` and `fe9ac92a`, the source of the two tombstones.
+- Everything else was banked at the readers' verified anchors. Every node is `read_depth: NOTE`.
+
+**Checks.**
+- The dry run `apply_staging.py B10.json --anchors` exits 0 with no REPORT or LINT lines.
+- A planted bad anchor was caught, so the anchor check is live.
+- No collision with the ids in B1, B2, B3, B5, B7, B8 or B9.
+
+**Areas and builder.** Formula areas are `framework` (RX-B) and `smooth` (SD). The builder is `SCRATCH/work_B10/build.py`.
+
+**What the two notes are.**
+- *The framework's opening.* It turns the reflection certificate `G = Φ_N(ζ^k)` (the refl4 lane's `2G''`) into one Fourier bin of an integer "wound" vector, so that an accident is half-turn periodicity of that vector. It proves the radix-2 butterfly theorems (A: stages measure, only stage 0 decides; B: a carry is a half-shift symmetry; C: content plus Lucas order). It then builds the fold plane, in which the certificate is twice an inner product and the excess over the tie is a cotangent depth and then a quadratic-defect conductor.
+- *The toolkit.* It maps classical techniques onto the same certificate. Most of it is `[D]` reading. Its durable content is:
+  - the mod-4 fold law;
+  - the conductor-8 character split of the hole potentials;
+  - the cascade programme: the self-financing budget, the exact-copy merge and the merge polynomial, which reduce everything to the forbidden-rotation hypothesis;
+  - the budget theorem;
+  - Weierstrass at infinity;
+  - the conductor-256 excess tail with its `[X]`;
+  - the birth-level retraction;
+  - the counting verdict.
+
+**Banked.** 3 objects, 1 concept, 37 formulas (2 REFUTED tombstones), 4 claims, 1 question, 4 literature records and 9 steps. Also 25 attestations, 8 edges on existing nodes and 5 updates.
+
+- *Objects.*
+  - `O.iwasawa_element`: `F_k(T)`, one power series for all levels.
+  - `O.fold_plane`: the NOT line separates the configuration's quarter turn from the plane's reflection.
+  - `O.merge_polynomial`: its roots are the forbidden rotations.
+  - The toolkit's "energy-floor excess" was **not** minted. It is `O.depth_excess` (B5), and the symbols bind there.
+- *Concept.* `C.quadratic_defect`, the local square theorem and the defect as a conductor. It is used by the Hensel bound, the dichotomy, the conductor formula, the norm-form mechanism and the Newton clock.
+- *Framework formulas (24).*
+  - The DFT dictionary: `M.certificate_is_the_fundamental_bin`, `M.interference_rule`, `M.butterfly_truncation_theorem`, `M.butterfly_digit_rule`, `M.unit_dft_kernel_is_the_accident_space`, `M.dft_unipotent_at_two_semisimple_at_p`, `M.dft_is_chord_vandermonde_times_sierpinski`.
+  - The unit alphabet `M.hole_shifted_weyl_unit_orbits`.
+  - The Chebyshev form `M.chebyshev_aliasing_certificate_condition`.
+  - Branching and virtual antipodes: `M.staircase_branching_and_virtual_antipodes`, MEASURED because it is a numeric identity at random points.
+  - `M.renormalisation_step`.
+  - `M.iwasawa_weierstrass_depth_law`, which merges framework §22 with toolkit §36 Theorems 1–2.
+  - `M.digit_fold_identity`.
+  - `M.pell_mirror_relation`, MEASURED, with its proof open as a question.
+  - `M.certificate_as_difference_of_folded_hole_chords`.
+  - `M.certificate_is_twice_the_fold_plane_inner_product`, which carries the §57 shear.
+  - `M.hensel_one_turn_bound_over_the_tie`, `M.tie_excess_is_one_turn_minus_twice_the_conductor`, `M.fold_plane_norm_form_one_digit_from_euclidean` and `M.tie_excess_is_the_depth_of_the_cotangent`.
+  - `M.committee_expansion_with_spectator_weights` (MEASURED) and `M.level32_seven_point_census` (MEASURED, exhaustive).
+  - `M.certificate_is_a_determinant_of_two_pell_vectors`.
+  - `M.admissibility_is_a_free_action`, which merges framework §44 with toolkit §34. The two are worded independently on the same day.
+- *Toolkit formulas (11).*
+  - The mod-4 fold law `M.binary_identity_mod4_fold_law`.
+  - The hole-potential character split `M.hole_potentials_split_by_conductor8_characters`.
+  - The cascade programme: `M.self_financing_precision_budget` (a conditional theorem, PROVED), `M.exact_copy_merge_by_charge`, `M.merge_is_a_laurent_polynomial_in_the_turn` and `M.forbidden_rotation_hypothesis` (CONJ, the toolkit's single open lemma).
+  - `M.budget_theorem_depth_plus_vanishing_phases`.
+  - `M.admissible_family_size`.
+  - `M.excess_tail_is_a_coin_per_digit_pair`, MEASURED. It has two evidence records: o026ia at level 64, exhaustive, and the interim conductor-256 census.
+  - `M.newton_step_doubles_the_tie_excess`.
+  - `M.halved_certificate_fold_agreement`, MEASURED. It carries the 3n/4 → n/2 correction and the Witt conjecture.
+- *Claims (4, one per finding).*
+  - `K.cyclotomic.generic_point_arguments_cannot_prove_core2`: torsion is obligatory, and generic-point 2-adic arguments cannot finish.
+  - `K.cyclotomic.trigonometry_proves_the_floor_not_the_unit`: a closed route.
+  - `K.padic.the_uniform_excess_bound_lives_in_the_collision_direction`.
+  - `K.cyclotomic.counting_sees_the_turn_not_the_constant`: a closed route, the entropy half.
+- *Question.* `Q.pell_mirror_relation`, the mirror relation `r_1 r_2 = ζ_n²`. The corpus had no node for it. §71 shows chirality does not force it, and §123 uses it as a mechanism.
+- *Literature (4, all PARTIAL, as_of 2026-10-10).* The note fetched nothing, so every verdict here is recollection, and each summary says so.
+  - `L.super_resolution_rayleigh_limit_recollection`
+  - `L.iwasawa_tools_for_forbidden_rotations_recollection`
+  - `L.named_unlikely_intersection_frames_recollection`
+  - `L.artin_hasse_dwork_fold_integrality`
+- *Steps (9).*
+  - Theorem C → `M.horizon_valuation_reduced` (Lucas, total ramification).
+  - The norm-times-trace form → the inner product (deck descent).
+  - Inner product + Lagrange → Hensel; norm form + 4·odd → dichotomy; dichotomy → conductor (all via `C.quadratic_defect`).
+  - Fundamental bin → Weierstrass law (Newton polygon).
+  - Interference rule → exact-copy merge (ultrametric).
+  - Exact-copy merge → merge polynomial (deck descent).
+  - Fundamental bin → budget theorem (canonical embedding).
+
+**Tombstones (two, both REFUTED, standing in their own records).** No pre-existing node is closed.
+- `M.excess_at_most_one_carry_over_the_floor` is (R′) in its "one carry / no cancellation survives a full turn" form.
+  - Provenance: framework §9 and §31, FOLD_CALCULUS §XIII-bis, toolkit §10.
+  - Killed by `896b5595` (toolkit §40: 144 = n + 16 at conductor 256).
+  - Superseded by the next tombstone.
+  - Its `holds_when` names it the successor of the discussion lane's (R) (B8's `M.excess_bound_r_one_carry`).
+- `M.excess_at_most_one_turn_plus_a_constant` is "excess ≤ n + c, c absolute".
+  - Provenance: toolkit §40, FOLD_CALCULUS's 896b5595 amendment, framework §53.
+  - Killed by `fe9ac92a` (FOLD_CALCULUS §XIII [X], 2026-10-11): the excess grows linearly in the level.
+  - Linked `kin` to B5's 2n − 16 and content-bound tombstones.
+  - The chain is now (R) → (R′) one carry → n + c → content bound → 2n − 16 → `Q.refl_depth_bound`'s αn + c.
+
+These were minted rather than written into `holds_when` because "the excess stays within one carry / one turn" was the stated missing theorem in four notes (framework, toolkit, FOLD_CALCULUS, CORE2). Without a visible marker it is the most likely sentence to be re-derived.
+
+**Attested, not minted (restatements found by the confrontation).**
+
+| existing node | restated at |
+|---|---|
+| `M.horizon_valuation_reduced` | framework §2, Theorem C (content plus Lucas order) |
+| `M.fold_basis_depth_frame` | §21 chord-product basis (`v(G) = min_k(k + n·v₂ s_k)`, no interference); §63 (mod 2^{content+1} the certificate is a chord product) |
+| `M.total_ramification` | §22 Eisenstein helix `(1+π)^n + 1` |
+| `M.energy_is_the_multiplicity_of_one` | §22 "chord valuation = number of torsion zeros it kills" (Strassmann count = multiplicity of x = 1 mod 2) |
+| `M.core2_torsion_coset_form` | §24 Laurent/Lang (the zero-family list is corrected later by §126, already in `M.death_criterion`) |
+| `M.radical_law` | §24 Rédei–de Bruijn–Schoenberg at a 2-power conductor |
+| `M.certificate_norm_times_trace` | §25 fold-trace; toolkit §13 bilinear pairing `G = π(U)^T E^T M E′ π(iU)`; §36 N = 3 empty |
+| `M.ladders_are_pell_coordinates`, `M.graeffe` | §38 Pell norm = folded e_N; §36 Pell coordinates as √2-parts |
+| `M.hole_norm_is_the_floor` | §36 hole potentials |
+| `M.certificate_lagrange_identity` | §47 Pythagorean identity |
+| `M.square_class_dichotomy` | §64 quadratic-defect theorem (the peer session's) |
+| `M.committee_parity_law` | §58 tier law; §59 conductor 256 (verified_how appended) |
+| `M.five_pair_factorisation` | §59 `v(G_5) = n + v(Vand η)`; §61 tie law |
+| `K.combinatorics.safety_is_chebotarev_at_prime_power_order` | §14, §17 restricted uncertainty; toolkit §9, §16 single-centre Frenkel gives only v > 0 |
+| `L.tao_uncertainty_chebotarev`, `L.meshulam_uncertainty_abelian` | framework §17, toolkit §9 |
+| `L.coleman_norm_operator` | toolkit §30 (Coleman power series named) |
+| `L.aubry_langevin_stickelberger_p2` | toolkit §18 (Stickelberger / Gross–Koblitz named) |
+| `K.cyclotomic.the_circle_alone_cannot_prove_core2` | toolkit §0 |
+| `K.crystalline.the_two_primes_are_opposite` | toolkit §17 (star at p), §18 (fat point at 2) |
+| `K.cyclotomic.archimedean_size_bounds_the_depth_only_linearly` | toolkit §29 (the lattice proof fixes the shape), §41 (identities transfer, inequalities do not) |
+| `M.level128_prime_ideal_lambda1` | toolkit §32 (the (O3) weight-15 floor is the budget theorem, p^{1/64} ≈ 15.8) |
+| `M.answer_point_horizon_is_fixed` | toolkit §32 (n = A at conductor 256) |
+| `M.octave_rule` | toolkit §42 correction (holds_when appended with the birth-level counterexample) |
+
+**Updates.**
+- `Q.core2` gets a STATUS append listing the framework's and the toolkit's costumes of the reflection case, plus `about` edges to Theorem A and the branching node and a `kin` edge to the mirror question. The costumes are:
+  - wound counts never half-turn periodic;
+  - the restricted uncertainty principle;
+  - T(5,N) inside T(m,N);
+  - virtual antipodes;
+  - non-reducibility to three charges;
+  - the Rayleigh criterion;
+  - a zero-free half-plane;
+  - dynamical Manin–Mumford.
+- `Q.refl_depth_bound` gets a STATUS append: the earlier constants are tombstoned, the cascade reduction is recorded, and the over-the-tie results are listed. It also gets four `about` edges.
+- `M.octave_rule` holds_when: the toolkit's birth-level transient `(13,17,37,61,93,237,241)`.
+- `M.committee_parity_law` verified_how: conductor 256 (o026gy; fraction 0.3386 in the toolkit census).
+- `M.certificate_norm_times_trace` is set `canonical: true`. The new inner-product node is `equivalent-to` it (on the page: Tr(q₂σq₁) = 2⟨q₁,q₂⟩), and the cluster needs one canonical member.
+- New edge: `M.square_class_dichotomy —implies→ M.hensel_one_turn_bound_over_the_tie`. Non-squares stop at n − 12.
+
+**Confrontations that changed a decision.**
+1. *The chord-product basis is B9's `M.fold_basis_depth_frame`.* It is already the general `v(X) = min_k(k + n v₂ s_k)`. I attested §21 there and minted only the matrix factorisation `V = T·Sᵀ` (with the Walsh form and the p-adic face), which that node lacks.
+2. *The fold-trace (§25) is `M.certificate_norm_times_trace`.* The same identity, `G = i s[Tr(q₂τq₁) + 2(n₁−1)N(q₁)]`. Attested. The inner-product form adds the fold-plane reading and `v(G) = n + v(T̃)` on every configuration, so it is minted with `equivalent-to`.
+3. *The Lagrange identity (§47) is B9's `M.certificate_lagrange_identity`.* That is the hyperbolic Lagrange identity H(v,w)² − det² = H(v,v)H(w,w) on the same Pell pair. Attested, not minted.
+4. *The quadratic-defect theorem (§64) is B5's `M.square_class_dichotomy`, minus the boundary clause.* Attested. Only the discriminant form (excess over the tie = n − 2·conductor) and the §65 mechanism are new nodes, with steps into and out of the dichotomy.
+5. *The Pell ratio as exp of a χ₈-twisted series (toolkit §12) is already inside B9's `M.corner_form_at_the_pell_poles`* (U = e^l, l = G(χ₈)L(P,χ₈)). The minted node is the character split of all four hole potentials plus the Möbius form of R, linked `kin` with a fence saying so.
+6. *"Excess" has a fourth costume here.* The toolkit's "energy-floor excess" is `O.depth_excess`. Every bound over the TIE says so in `holds_when` (Hensel, conductor, cotangent, Newton). The toolkit §40 correction itself distinguishes the two (`K.method.two_results_are_called_excess` already records it).
+7. *Two results are called "hole square".* The framework's §42 square of the four holes (my `M.certificate_as_difference_of_folded_hole_chords`) and B5's `M.hole_square_identity` (a quarter-turn partner running over μ₄). The two nodes are linked `kin` with a fence. No method claim was minted, since both nodes say it.
+8. *The `[X]`s are banked in their surviving forms.*
+   - §8 orbit basis fails above one fold → the unit-orbit node's holds_when.
+   - §12 P_(4,3,2,1) for N ≥ 7 → the branching node.
+   - §19 lift-independence for all sparse sets → the level-32 census node.
+   - §32 trace depth is not the excess → the digit-fold node.
+   - §57 exceptional regime was the shear → the inner-product node.
+   - §60 pair-sum product → the determinant node.
+   - §65 Hensel at m = e → the norm-form node.
+   - §55 hypotenuse shorter than a leg (`857379c7`) and §54 equal legs (`c7127157`) → the cotangent node.
+   - Toolkit §42a level independence → `M.iwasawa_weierstrass_depth_law` and `M.octave_rule`.
+   - Toolkit §42b 3n/4 → the fold-agreement node.
+   
+   None of these was cited outside its note except (R′), which got a tombstone.
+9. *The toolkit's v-normalisation is inconsistent* (§18/§23 write N(G) = 2^{v/2}, §29 writes 2^v). The budget node uses §29's normalisation and says so. Its other inconsistencies, C(64,5) against C(32,7) and n^n against (2n)^{2n}, sit in sections that were not banked.
+
+**The same mechanism under several names (cross-frame links made here).**
+
+| mechanism | costumes (date, frame) | link |
+|---|---|---|
+| depth = n·content + first odd Lucas/fold position | Lucas note L11 (10-04), framework Theorem C and §21 chord basis (10-09), §105 odometer, MOD_FOLD M20 (10-11) | attestations on `M.horizon_valuation_reduced`, `M.fold_basis_depth_frame`; step from the fundamental bin |
+| certificate = Pell product's trace = inner product = determinant | Galois lane `norm_times_trace` (10-04), toolkit bilinear pairing §13 (10-09), framework §25/§47/§60 (10-09/10), MOD_FOLD imaginary part (10-11), Kummer note Pell Wronskian (B7, 10-12) | `equivalent-to`, attestations, `kin` |
+| one series for all levels | discussion lane's one-series Newton polygon (B8, 10-07), framework §22 Iwasawa element (10-09), toolkit §36 Theorems 1–2 (10-10), FOLD_CALCULUS §VII | `O.iwasawa_element` + `M.iwasawa_weierstrass_depth_law`; the Newton-slope criterion is left to B8's node (see below) |
+| admissibility = free action | framework §44 Chebyshev semigroup (10-10), toolkit §34 Γ = 1 + 4Z₂ (10-10), refl4 Lucas–Lehmer fold (10-04) | one node, `uses C.lucas_lehmer_fold`, `kin M.refl4_lucas_lehmer_form` |
+| product-formula depth budget | orthocentre transfer mass floor (09-18), toolkit budget theorem (10-09), framework maximum modulus (10-10), λ₁ at level 128 | `generalizes M.transfer_mass_floor`, `kin M.max_modulus_depth_bound`, attestations |
+| the excess beyond a polygon = closeness of a turn to a root | toolkit forbidden rotations (10-09), Kummer note's "excess is the distance to one root" (B7, 10-12) | `O.merge_polynomial`; the B7 link is deferred (below) |
+| restricted uncertainty / Chebotarev at 2-power order | NS1003 (09-07), framework §14/§17, toolkit §9/§16 | attestations on the claim and both L records |
+| Hensel's two-turn threshold | Frobenius carry one turn lower (B5 `squaring_carry_one_turn`), Hensel over the tie (§49), Newton clock (toolkit §42a) | `kin`, `uses C.quadratic_defect` |
+
+**Contradictions.** None with live nodes. The two the chunk carries internally are resolved by the later text and banked in that form:
+- toolkit §42a's level independence against its own correction;
+- framework §55 against §47 and §157.
+
+**Quarantine.** None.
+
+**Not banked, with reasons.**
+- *Readings and dictionaries.*
+  - Framework: §§6–7, 26, 29, 31, 34, 35, 37–39, 43, 46, 48, 50–53, 56 and 62 (the cotangent fold series and its signed-binary reading are [P]/[T] but have no downstream use).
+  - Toolkit: §§1, 2, 5, 6, 11, 14–16, 18, 22–28, 30–31, 33, 35, 37–39 and 41, beyond the attestations above.
+- *Restated as costumes in question updates rather than minted.*
+  - Framework: T(m,N) (§15), the regress of ties (§17), the renormalisation closure (§20), the first broken digit pair (§30), the ρ-unit form (§47), the even-tier descent (D) (§58).
+  - Toolkit: non-reducibility (§12), Rayleigh (§7), the half-plane (§26), dynamical Manin–Mumford (§24), bounded excess C(d) (§10).
+- *Not minted for other reasons.*
+  - The toolkit's §32 census plan: superseded by later censuses.
+  - The Herbrand negative: carried in the conductor node's `holds_when`.
+  - The Artin–Hasse coefficients: carried in the literature record.
+  - The pair form u = 24e₅ + Σ(ηᵢ−ηⱼ)²∏η: a symmetric-function identity with no downstream use.
+  - The five-point closed form G₅/i: kept inside the determinant node.
+
+**What the chunk says is open.**
+- **(Core₂) itself.** It has no proof, and every framing here restates it. The new question is the mirror relation.
+- **The excess bound.**
+  - The forbidden-rotation hypothesis (CONJ) and the cascade lemma, in a form that must allow linear growth.
+  - Over the tie, the square (split) case: how close the odd channel comes to √M̃.
+  - Hilbert-symbol and unit-filtration leads, not computed.
+- **The Witt-vector reading** of the certificate tower.
+- **The conductor-256 census**, which is still interim.
+
+The prize is not proved.
+
+**For the coordinator.**
+1. **B8 (unmerged) overlaps; I kept the minted set disjoint from it.** I dropped two candidates of mine that are the same result as B8 nodes from earlier dates (DISCUSSION, 10-06/08). Once B8 is merged, please:
+   - (a) **Newton-slope criterion.** Attest these onto `M.one_series_newton_polygon`:
+     - framework §24 `ec4ff88f` "requires the Newton polygon of the Iwasawa element to contain a segment of slope exactly `−1/n`";
+     - §27 `011f0387` "**Consequence: deep coincidences are harmless** `[P]`.";
+     - toolkit §19 `cdc53abe` "`V(1/n) ≤ V(1/2n) + j_0/(2n)`".
+     
+     Then add `M.iwasawa_weierstrass_depth_law —kin→ M.one_series_newton_polygon` and `—uses→ C.clear_at_infinity`. B8's concept is the same mechanism as the one I had drafted, so I did not mint it.
+   - (b) **Okada / Schur-P identification.** Attest these onto `L.okada_generalised_schur_p_function`:
+     - framework §12 `2d1df12a` "the hole-free certificate is, up to the Schur Pfaffian product, Okada's generalised Schur `P`-function";
+     - toolkit §22 `ad418bed` "The certificate is a paired wavefunction with quasiholes".
+     
+     Then add `M.staircase_branching_and_virtual_antipodes —kin→ M.pfaffian_form_of_the_reflection_certificate`.
+   - (c) **The (R) → (R′) chain.** Set B8's tombstone `M.excess_bound_r_one_carry` `superseded_by: M.excess_at_most_one_carry_over_the_floor`; its text names (R′) as the successor.
+   - (d) **Exterior-jet links.**
+     - `M.exact_copy_merge_by_charge —uses→ M.exterior_jet_merge_is_a_wedge` and `—kin→ M.lucas_stacking_rule` (toolkit §20 calls itself "the swap law and the stacked-twin rule in one formula").
+     - `M.merge_is_a_laurent_polynomial_in_the_turn —kin→ M.rotation_polynomial` (fence: whole-configuration rotation against the relative rotation of a sibling pair).
+     - `C.exterior_jet` for steps 8–9.
+2. **B7 (unmerged), later than this chunk.** Add these `kin` links:
+   - `M.forbidden_rotation_hypothesis —kin→ M.excess_is_the_distance_to_one_root`;
+   - `M.halved_certificate_fold_agreement —kin→ M.witt_split_of_the_committee_sum`;
+   - `M.certificate_is_a_determinant_of_two_pell_vectors —kin→ M.certificate_mod2_is_a_pell_wronskian`.
+3. **FOLD_CALCULUS_20261009.md has no digest and no corpus node.** Its §§I–XII are the framework's theorems restated: the chord basis, the relation theorem, the helix, the energy theorem, Weierstrass, the budget. It only needs attestations. Its §XIII/XIII-bis is now the two tombstones.
+4. **`canonical: true` was set on `M.certificate_norm_times_trace`, an older node.** It is required by the new equivalence. The new node could take the flag instead if preferred.

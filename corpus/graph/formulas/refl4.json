@@ -779,6 +779,12 @@
     "commit": "cce0d2ae",
     "date": "2026-10-06",
     "file": "notes/DISCUSSION_core_readings_20261006.md"
+   },
+   {
+    "anchor": "`⟨q_1, q_2⟩² = N(q_1)·N(q_2) + ζ_{n/2}·det²`",
+    "commit": "519faca4",
+    "date": "2026-10-10",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
    }
   ],
   "read_depth": "NOTE",
@@ -884,6 +890,7 @@
  },
  "M.certificate_norm_times_trace": {
   "area": "refl4",
+  "canonical": true,
   "expr": "G = i s [ Tr_{K1/K2}(q_2 tau q_1) + 2(n_1 - 1) N_{K1/K2}(q_1) ],  G'' = -N(Q_1) * Psi,  Psi = -(1/2) Tr_{K1/K2}(C*);  certificate <=> Tr_{Q(zeta_n)/Q(zeta_{n/2})}(Q_2/Q_1) = -2(n_1 - 1)  <=>  C* in zeta_n Q(zeta_{n/2})",
   "holds_in": [
    "G.smooth"
@@ -918,6 +925,24 @@
     "commit": "61c70e98",
     "date": "2026-10-05",
     "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   },
+   {
+    "anchor": "G = ζ_n^{1 + n/4} · ( Tr_σ z + 2(N − 1)·N_σ q_1 )",
+    "commit": "747a2e80",
+    "date": "2026-10-09",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "`G = π(U)^T\\,E^T M\\,E'\\,π(iU)`",
+    "commit": "a616c4bc",
+    "date": "2026-10-09",
+    "file": "notes/SMOOTH_DOMAIN_TECHNIQUES_20261009.md"
+   },
+   {
+    "anchor": "For `N = 3`, `Q_2 = −2Q_1` identically, so `G ≡ 0`",
+    "commit": "f4ddd08a",
+    "date": "2026-10-09",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
    }
   ],
   "read_depth": "NOTE",
@@ -1243,6 +1268,18 @@
     "commit": "c8fc974a",
     "date": "2026-10-11",
     "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "if the cheapest tier is odd, the excess is zero",
+    "commit": "78fcfced",
+    "date": "2026-10-10",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "found excess zero on `0.3386` of them",
+    "commit": "bf3814ad",
+    "date": "2026-10-10",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
    }
   ],
   "read_depth": "NOTE",
@@ -1263,7 +1300,7 @@
     "role": "floor excess, skeleton, lift part"
    }
   },
-  "verified_how": "on the page (CORE2 s38, layer 2 steps 2.3-2.4); the converse at 64 exhaustive in experiments/o026lk_tree_adder.py"
+  "verified_how": "on the page (CORE2 s38, layer 2 steps 2.3-2.4); the converse at 64 exhaustive in experiments/o026lk_tree_adder.py  At conductor 256 (framework section 59, experiments/o026gy_parity_law.py, about 1 min): on 300 random seven-point class sets excess zero iff the cheapest tier is odd, without exception; the toolkit census found excess zero on 0.3386 of 1.2 million class sets."
  },
  "M.complementary_corners_identity": {
   "area": "refl4",
@@ -1600,6 +1637,12 @@
     "commit": "94d592e8",
     "date": "2026-10-06",
     "file": "notes/DISCUSSION_core_readings_20261006.md"
+   },
+   {
+    "anchor": "the torsion points of a subvariety lie on finitely many torsion cosets of subtori contained in it",
+    "commit": "ec4ff88f",
+    "date": "2026-10-09",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
    }
   ],
   "read_depth": "NOTE",
@@ -2483,6 +2526,7 @@
   "read_depth": "NOTE",
   "standing": "REFUTED",
   "status": "CONJ",
+  "superseded_by": "M.excess_at_most_one_carry_over_the_floor",
   "symbols": {
    "e_n(K)": {
     "range": "multiple of 8",
@@ -2758,6 +2802,18 @@
     "commit": "85b1812f",
     "date": "2026-10-12",
     "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "`v(G_5) = n + v(Vand(η)) = n + v(Vand(ξ))` `[T]` (all `1792` configurations at level `32`)",
+    "commit": "bf3814ad",
+    "date": "2026-10-10",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "when they tie (`53` cases) `v(G_5)` is *exactly `8` deeper* than both.",
+    "commit": "abf4f765",
+    "date": "2026-10-10",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
    }
   ],
   "read_depth": "NOTE",
@@ -2902,6 +2958,18 @@
     "commit": "5fc67ce1",
     "date": "2026-10-08",
     "file": "notes/DISCUSSION_core_readings_20261006.md"
+   },
+   {
+    "anchor": "`v(G) = min_k ( k + n·v_2(s_k) )`, exactly, with no interference between depths.",
+    "commit": "1aa6cedb",
+    "date": "2026-10-09",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "**modulo `2^{content+1}` the certificate is always a product of chords**",
+    "commit": "3394d995",
+    "date": "2026-10-10",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
    }
   ],
   "read_depth": "NOTE",
@@ -3258,6 +3326,12 @@
     "commit": "c657b7d0",
     "date": "2026-10-11",
     "file": "notes/MOD_FOLD_PLANE_20261011.md"
+   },
+   {
+    "anchor": "**Hole potentials.** `√2 − η_i = −x_i^{−1}(x_i − ζ_8)(x_i − ζ_8^{7})`",
+    "commit": "f4ddd08a",
+    "date": "2026-10-09",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
    }
   ],
   "read_depth": "NOTE",
@@ -3621,6 +3695,12 @@
     "commit": "333fec63",
     "date": "2026-10-12",
     "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "v(G) = n·c + \\min\\{k : \\#\\{e ∈ M : \\text{digits}(k) ⊆ \\text{digits}(e)\\}",
+    "commit": "f1b76dce",
+    "date": "2026-10-09",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
    }
   ],
   "read_depth": "NOTE",
@@ -3742,6 +3822,18 @@
     "commit": "b56dbd8a",
     "date": "2026-10-06",
     "file": "notes/DISCUSSION_core_readings_20261006.md"
+   },
+   {
+    "anchor": "`b² − 2a² = ∏_i (η_i² − 2) = ∏_i η_i^{(n)} = e_N(folded configuration)`",
+    "commit": "c4486b58",
+    "date": "2026-10-09",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "`Q_1 = −[P·P̄_1]_{√2}`,  `Q_2 + 2Q_1 = −[P·P̄_3]_{√2}`",
+    "commit": "f4ddd08a",
+    "date": "2026-10-09",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
    }
   ],
   "read_depth": "NOTE",
@@ -4842,6 +4934,24 @@
     "commit": "8d5429f3",
     "date": "2026-10-08",
     "file": "notes/DISCUSSION_core_readings_20261006.md"
+   },
+   {
+    "anchor": "requires the Newton polygon of the Iwasawa element to contain a segment of slope exactly `−1/n`",
+    "commit": "ec4ff88f",
+    "date": "2026-10-09",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "**Consequence: deep coincidences are harmless** `[P]`.",
+    "commit": "011f0387",
+    "date": "2026-10-09",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "`V(1/n) ≤ V(1/2n) + j_0/(2n)`",
+    "commit": "cdc53abe",
+    "date": "2026-10-09",
+    "file": "notes/SMOOTH_DOMAIN_TECHNIQUES_20261009.md"
    }
   ],
   "read_depth": "NOTE",

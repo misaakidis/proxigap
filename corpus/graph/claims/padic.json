@@ -1651,6 +1651,54 @@
   "status": "PROVED",
   "verified_how": "The sibling-subtree localisation is exhaustive at n = 64. The residue at odd primes is identified in the same frame as the finite-place failure of the antichain, with the sporadic cases living in the sign sector the frame factors out."
  },
+ "K.padic.the_uniform_excess_bound_lives_in_the_collision_direction": {
+  "concepts": [
+   "C.newton_polygon",
+   "C.ultrametric"
+  ],
+  "domains": [
+   "D.padic",
+   "D.cyclotomic"
+  ],
+  "edges": [
+   {
+    "kind": "uses",
+    "to": "M.iwasawa_weierstrass_depth_law"
+   },
+   {
+    "fence": "the quantitative form of the collision-direction statement",
+    "kind": "kin",
+    "to": "M.forbidden_rotation_hypothesis"
+   },
+   {
+    "fence": "the September reading of the hard direction (horizon to infinity at fixed level); here the non-compact direction is a pair collision",
+    "kind": "kin",
+    "to": "K.coding.horizon_to_infinity_is_the_hard_direction"
+   },
+   {
+    "kind": "about",
+    "to": "Q.refl_depth_bound"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.iwasawa_element",
+  "payoff": "Pins the whole uniformity problem to the boundary of the admissible set where two points approach.",
+  "provenance": [
+   {
+    "anchor": "**the excess is bounded on every such compact piece**",
+    "commit": "7fd1e896",
+    "date": "2026-10-10",
+    "file": "notes/SMOOTH_DOMAIN_TECHNIQUES_20261009.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Content and order of the Iwasawa element are locally constant on the admissible configurations in Z_2^N, so the excess over the floor is bounded on every compact piece where all pair depths are capped. A uniform excess bound is therefore a statement about the collision direction alone, one pair merging 2-adically: the merge law and the forbidden-rotation question.",
+  "status": "DERIV",
+  "verified_how": "on the page (toolkit section 36: compactness of the capped pieces plus Theorems 1-2); no computation"
+ },
  "K.padic.the_valuation_is_tie_free_hence_exact": {
   "concepts": [
    "C.ultrametric",

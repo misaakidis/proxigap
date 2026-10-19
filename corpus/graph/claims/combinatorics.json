@@ -552,6 +552,30 @@
     "commit": "c9082360",
     "date": "2026-10-18",
     "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "(Core₂) is a **restricted uncertainty principle**",
+    "commit": "219f1618",
+    "date": "2026-10-09",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "Chebotarev's theorem (every minor of a prime-order DFT matrix is nonzero) fails at",
+    "commit": "1ddd8bdd",
+    "date": "2026-10-09",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "The theorem is a *restricted* uncertainty principle: configurations",
+    "commit": "ce7382a5",
+    "date": "2026-10-09",
+    "file": "notes/SMOOTH_DOMAIN_TECHNIQUES_20261009.md"
+   },
+   {
+    "anchor": "`G ≡ P_λ(1, …, 1) \\pmod π`, the shifted dimension formula",
+    "commit": "381ddbd3",
+    "date": "2026-10-09",
+    "file": "notes/SMOOTH_DOMAIN_TECHNIQUES_20261009.md"
    }
   ],
   "read_depth": "COMMIT",

@@ -20,6 +20,12 @@
     "commit": "61373eef",
     "date": "2026-09-27",
     "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   },
+   {
+    "anchor": "**the horizon in digits equals the budget in bits**, `n = A`",
+    "commit": "c21273bb",
+    "date": "2026-10-10",
+    "file": "notes/SMOOTH_DOMAIN_TECHNIQUES_20261009.md"
    }
   ],
   "read_depth": "NOTE",

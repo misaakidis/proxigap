@@ -575,6 +575,26 @@
    "returns": "the set of error supports on which e_j vanishes"
   }
  },
+ "O.fold_plane": {
+  "defined_at": {
+   "anchor": "is a plane over the lower field with basis `{1, ζ_n}`",
+   "commit": "dd0c4628",
+   "date": "2026-10-10",
+   "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+  },
+  "definition_quality": "FORMAL",
+  "kin": [
+   "O.refl_certificate"
+  ],
+  "name": "the fold plane: one rung of the tower as a quadratic space",
+  "signature": {
+   "NOT": "NOT the configuration's quarter turn tau (x -> ix on the points), which restricts to sigma, the plane's REFLECTION (framework section 42); NOT the odd-tower lane's Pell conic tower (M.pell_conic_tower), although both carry a Pell form",
+   "of": [
+    "the level n = 2^M, n >= 8"
+   ],
+   "returns": "Q(zeta_n) as a plane over K = Q(zeta_{n/2}) with basis {1, zeta_n}: x = A + zeta_n B (A the even channel, B the odd channel, both two rungs down), norm N(x) = x sigma(x) = A^2 - zeta_{n/2} B^2 (sigma: zeta_n -> -zeta_n, the half turn), polar form <x, y> = A_x A_y - zeta_{n/2} B_x B_y; multiplication by zeta_n is the plane's quarter turn, sigma its reflection; at the bottom rung the form is X^2 - 2Y^2"
+  }
+ },
  "O.folded_multiset": {
   "defined_at": {
    "anchor": "Over the base `μ_h` a configuration `E ⊂ μ_n` is a folded multiset `M = M(E)`",
@@ -731,6 +751,27 @@
    "returns": "B_J in Z[x, 1/x] with G = i B_J(zeta_{2n}) at every level n where J is admissible; 2-content exactly 2 ([T]), B_J(1/x) = -B_J(x), top power x^D with D = 2 sum k + 2k_N + k_{N-1} - 2k_1 - k_2; with B_J(1 + T) = sum c_j T^j, v(G) = min_j (n v_2(c_j) + j) off kinks (a kink = a slope -1/n segment of length n of the Newton polygon); its 2-power cyclotomic part prod_m (x^m + 1)^{e_m} lists the levels at which folds of the configuration vanish exactly"
   }
  },
+ "O.iwasawa_element": {
+  "defined_at": {
+   "anchor": "`F_k(T) = Φ_N((1 + T)^{k_1}, …, (1 + T)^{k_N}) ∈ Z_2[i][[T]]`",
+   "commit": "32ed0de9",
+   "date": "2026-10-09",
+   "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+  },
+  "definition_quality": "FORMAL",
+  "kin": [
+   "O.refl_certificate",
+   "O.refl_configuration"
+  ],
+  "name": "the Iwasawa element F_k(T) of a solenoid configuration",
+  "signature": {
+   "NOT": "NOT the level-n shape polynomial g_K(z) = Phi_N(z^{k_1}, ..., z^{k_N}) (its finite-level wrap on the 2n-clock) and NOT the merge polynomial P_{L,L'}(t) of the cascade (O.merge_polynomial), whose variable is the relative rotation of two clusters, not the horizon",
+   "of": [
+    "a solenoid configuration k = (k_1..k_N) in Z_2^N, k_i = 1 mod 4, admissible at some level (hence at every higher one)"
+   ],
+   "returns": "the power series F_k(T) = Phi_N((1+T)^{k_1}, ..., (1+T)^{k_N}) in Z_2[i][[T]] (Mahler binomial series); the level-n reflection certificate is its value at the level-n uniformiser, G_n = F_k(zeta_{2n} - 1). Weierstrass: F_k = 2^mu P(T) U(T), mu the content, lambda = deg P the order (the number of zeros in the open unit disc)"
+  }
+ },
  "O.kill_target": {
   "defined_at": {
    "anchor": "`t₀ = κ_A + κ_B`, `t₁ = κ_B`",
@@ -849,6 +890,27 @@
     "v"
    ],
    "returns": "a one-parameter family of words"
+  }
+ },
+ "O.merge_polynomial": {
+  "defined_at": {
+   "anchor": "`P_{L,L'}(t) = M(L, tL')` is the merge as a function of the relative rotation",
+   "commit": "3a653651",
+   "date": "2026-10-09",
+   "file": "notes/SMOOTH_DOMAIN_TECHNIQUES_20261009.md"
+  },
+  "definition_quality": "WORKING",
+  "kin": [
+   "O.refl_certificate"
+  ],
+  "name": "the merge polynomial of a sibling pair and its forbidden rotations",
+  "signature": {
+   "NOT": "NOT the Iwasawa element F_k(T) (O.iwasawa_element, one variable = the horizon) and NOT the shape polynomial g_K; a forbidden rotation is a ROOT of P, not a symmetry of the configuration and not an element of the Galois group Gamma = 1 + 4Z_2",
+   "of": [
+    "a sibling pair of clusters (L, L') of a configuration at split scale nu_0",
+    "the field F of the coarser levels"
+   ],
+   "returns": "P_{L,L'}(t) = sum_K +- f_K(L) f_{K^c}(L') t^{-Q(K)} in F[t, 1/t] (K a mode set of the window, Q(K) its charge, f_K the coarse-field jets), equal to the merge M(L, tL') of L with L' turned by t; degree <= 4 for the five-mode window; its roots are the pair's FORBIDDEN ROTATIONS, the cluster-level analogue of the virtual antipodes"
   }
  },
  "O.octave_class": {

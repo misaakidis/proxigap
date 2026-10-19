@@ -66,6 +66,18 @@
     "commit": "7714732b",
     "date": "2026-09-12",
     "file": "experiments/ns1003dw_subring.py"
+   },
+   {
+    "anchor": "the `p`-adic tree of any configuration is a star",
+    "commit": "501ff955",
+    "date": "2026-10-09",
+    "file": "notes/SMOOTH_DOMAIN_TECHNIQUES_20261009.md"
+   },
+   {
+    "anchor": "over `\\mathbb F_2` a *fat point*",
+    "commit": "a2bbcc2b",
+    "date": "2026-10-09",
+    "file": "notes/SMOOTH_DOMAIN_TECHNIQUES_20261009.md"
    }
   ],
   "read_depth": "NOTE",
@@ -370,6 +382,18 @@
     "commit": "b9e069d6",
     "date": "2026-10-10",
     "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "the lattice proof fixes the shape, linear in the horizon with a",
+    "commit": "67b89572",
+    "date": "2026-10-09",
+    "file": "notes/SMOOTH_DOMAIN_TECHNIQUES_20261009.md"
+   },
+   {
+    "anchor": "**Identities transfer, inequalities do not.**",
+    "commit": "bc365c8a",
+    "date": "2026-10-10",
+    "file": "notes/SMOOTH_DOMAIN_TECHNIQUES_20261009.md"
    }
   ],
   "read_depth": "NOTE",
@@ -772,6 +796,75 @@
   "status": "PROVED",
   "verified_how": "assembled on the page from proved sections (Θ63, Θ75.4, Θ77.4, Θ49.4, Θ105.2) in Θ115 L3; symbolic lane, no census; the loose-pair class rests on (Core_2)_5 and the hole proviso of Θ75.4"
  },
+ "K.cyclotomic.counting_sees_the_turn_not_the_constant": {
+  "concepts": [
+   "C.entropy_census"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.combinatorics"
+  ],
+  "edges": [
+   {
+    "kind": "derives-from",
+    "provenance": [
+     {
+      "anchor": "the entropy bounds it by the number of configurations",
+      "commit": "b9847687",
+      "date": "2026-10-10",
+      "file": "notes/SMOOTH_DOMAIN_TECHNIQUES_20261009.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.excess_tail_is_a_coin_per_digit_pair",
+    "verified_how": "read off the measured tail against its extrapolation, on the page"
+   },
+   {
+    "fence": "the product-formula half of the same verdict; this is the entropy half",
+    "kind": "kin",
+    "to": "K.cyclotomic.archimedean_size_bounds_the_depth_only_linearly"
+   },
+   {
+    "kind": "about",
+    "to": "Q.refl_depth_bound"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "b9847687",
+    "file": "experiments/o026ia_log2_counting.py",
+    "kind": "COMPUTATION",
+    "measures": "the excess tail and its entropy extrapolation at level 64; the maximum it predicts against the observed maximum",
+    "null": "entropy extrapolation N ~ 2^{H - k/8}",
+    "scale": "all 11,440 seven-point class sets at level 64, one lift each (four lifts in scratch dist64.py)",
+    "verdict": "extrapolated maximum 120 (one lift) / 136 (four lifts) against observed 112; at conductor 256 about 300 against the interim 144"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.depth_excess",
+  "payoff": "Do not try to reach the excess constant by counting: it overshoots by a digit pair at 64 and by more than a turn at the prize horizon.",
+  "provenance": [
+   {
+    "anchor": "the entropy bounds it by the number of configurations",
+    "commit": "b9847687",
+    "date": "2026-10-10",
+    "file": "notes/SMOOTH_DOMAIN_TECHNIQUES_20261009.md"
+   },
+   {
+    "anchor": "The data cut the tail: the observed extreme is `144`, below the geometric prediction by",
+    "commit": "896b5595",
+    "date": "2026-10-10",
+    "file": "notes/SMOOTH_DOMAIN_TECHNIQUES_20261009.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Counting configurations predicts the shape of the excess tail, about one bit per eight ticks, but not its end: extrapolation gives about 300 at conductor 256 and 120 to 136 at level 64 against observed maxima 144 = n + 16 and 112. The cutoff is structural, so neither the entropy count nor the product-formula budget reaches the floor plus a small constant.",
+  "status": "MEASURED",
+  "verified_how": "harness experiments/o026ia_log2_counting.py claim 1 (about 2 min, exhaustive at level 64) and the interim conductor-256 census of toolkit section 40"
+ },
  "K.cyclotomic.domain_is_one_point": {
   "concepts": [
    "C.total_ramification"
@@ -1122,6 +1215,77 @@
   "states": "M.certificate_norm_times_trace",
   "status": "DERIV",
   "verified_how": "structural argument of the Galois lane (Gamma7), resting on Gamma0.5 (trivial action on first digits), Gamma2.4 (free orbits) and Gamma1.1 (Galois trace = decimation = aliasing; every lower trace of G'' vanishes since G''(it) = -G''(t))."
+ },
+ "K.cyclotomic.generic_point_arguments_cannot_prove_core2": {
+  "concepts": [
+   "C.ultrametric",
+   "C.vanishing_sums",
+   "C.newton_polygon"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.padic"
+  ],
+  "edges": [
+   {
+    "kind": "derives-from",
+    "provenance": [
+     {
+      "anchor": "found admissible configurations whose one-variable certificate `g_K(t)` has roots",
+      "commit": "219f1618",
+      "date": "2026-10-09",
+      "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "K.cyclotomic.refl4_target_is_the_point_not_the_annulus",
+    "verified_how": "the census fact (roots on the horizon circle, none a certificate) is that claim's; the consequence for proof shape is drawn on the page"
+   },
+   {
+    "fence": "that claim closes archimedean smooth-circle arguments; this one closes 2-adic generic-point arguments; both say torsion must enter",
+    "kind": "kin",
+    "to": "K.cyclotomic.the_circle_alone_cannot_prove_core2"
+   },
+   {
+    "fence": "another barrier on proof shape, from the product formula",
+    "kind": "kin",
+    "to": "K.cyclotomic.no_finite_place_only_proof_can_exist"
+   },
+   {
+    "kind": "about",
+    "to": "Q.core2"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.refl_certificate",
+  "payoff": "Rules out every generic-point 2-adic argument; torsion (antipodal balance) is the obligatory ingredient.",
+  "provenance": [
+   {
+    "anchor": "found admissible configurations whose one-variable certificate `g_K(t)` has roots",
+    "commit": "219f1618",
+    "date": "2026-10-09",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "The problem lives in the equality case of the ultrametric inequality**, which no inequality decides",
+    "commit": "e7acf73f",
+    "date": "2026-10-09",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "The conclusion is that there is exactly one such route, that it is forced, and that it is the Newton-polygon route",
+    "commit": "8d56bdd6",
+    "date": "2026-10-09",
+    "file": "notes/SMOOTH_DOMAIN_TECHNIQUES_20261009.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Any proof of (Core_2) must use that zeta_2n is torsion: admissible configurations have certificate zeros on the horizon circle that are not roots of unity, so arguments treating zeta_2n as a generic point of its 2-adic circle (Newton polygon, Gauss norm, ultrametric inequality, Mahler measure) cannot finish. It is an equality case, decided only by an identity: Lam-Leung antipodal balance.",
+  "status": "DERIV",
+  "verified_how": "a reading of the horizon-64 census (Galois lane, REFL4_WHAT_TO_PROVE correction of 2026-10-04) made on the page in framework sections 11 and 17 and the toolkit's section 14; no new computation"
  },
  "K.cyclotomic.kink_accidents_are_confined_and_odd_attainment_births_are_closed": {
   "concepts": [
@@ -2295,6 +2459,12 @@
     "commit": "f2acab6c",
     "date": "2026-10-06",
     "file": "notes/DISCUSSION_core_readings_20261006.md"
+   },
+   {
+    "anchor": "So no smooth argument can exclude a zero by itself.",
+    "commit": "ce7382a5",
+    "date": "2026-10-09",
+    "file": "notes/SMOOTH_DOMAIN_TECHNIQUES_20261009.md"
    }
   ],
   "read_depth": "NOTE",
@@ -3283,6 +3453,55 @@
   "states": "M.mod4_law",
   "status": "PROVED",
   "verified_how": "Exhaustive at h = 8 (all 64 sections) and h = 16 (all 2^14 sections, 212 992 interior records, none vanishing, the mod-4 row exact on every one), sampled at h = 32 and 64. Harness experiments/ns1003cn_ladder.py. The accounting: j even by Lucas; j = 1 mod 4 by this law, corner column included; j = 3 mod 4 off-corner by section 120(c)(ii); j = 3 by O026 section 79(c). Open: 9 175 038 of 1 099 507 433 475 interior pairs at h = 2^20."
+ },
+ "K.cyclotomic.trigonometry_proves_the_floor_not_the_unit": {
+  "concepts": [
+   "C.sine_calculus"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.padic"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.five_pair_factorisation"
+   },
+   {
+    "fence": "that lemma writes G_5 = V U with the same Vandermonde V and studies U under a lift, which is where the unit is handled",
+    "kind": "kin",
+    "to": "M.five_point_odd_part_lemma"
+   },
+   {
+    "fence": "the leading term also escapes additive bases above one fold",
+    "kind": "kin",
+    "to": "M.hole_shifted_weyl_unit_orbits"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.refl_certificate",
+  "payoff": "Closes the 'find a closed form for the five-point unit' route: the floor is trigonometry, the unit is not.",
+  "provenance": [
+   {
+    "anchor": "`2cos θ_i − 2cos θ_j = −4 sin a_ij sin b_ij`",
+    "commit": "3394d995",
+    "date": "2026-10-10",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "**What it cannot give: the unit** `[T]` (claim 2).",
+    "commit": "3394d995",
+    "date": "2026-10-10",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The five-point floor v(G_5) = n + E + 20 is a trigonometric product formula, since 2cos a - 2cos b = -4 sin(half-sum) sin(half-difference) with known depths. The unit G_5/(2 Vand(eta)) is antisymmetric and matches no product of half-angle tangents or cotangents beyond its own root-of-unity depth, so it has no product formula; a symbolic factorisation was abandoned.",
+  "status": "PROVED",
+  "verified_how": "harness experiments/o026hc_trig_unit.py claims 1-2 (about 30 s; level 32/64 named cases); antisymmetry of the quotient on the page"
  },
  "K.cyclotomic.two_is_the_only_prime_with_structure": {
   "concepts": [

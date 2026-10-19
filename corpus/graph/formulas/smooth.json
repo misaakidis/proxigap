@@ -1,0 +1,657 @@
+{
+ "M.admissible_family_size": {
+  "area": "smooth",
+  "edges": [
+   {
+    "fence": "the same ternary alphabet: the ladder (3^{n/4} - 1)/2 counts antipodal-pencil classes, this counts admissible chiral configurations",
+    "kind": "kin",
+    "to": "M.ladder_count"
+   },
+   {
+    "fence": "c = log_2(3)/2 there is the entropy per pair of classes here",
+    "kind": "kin",
+    "to": "M.answer_point_horizon_is_fixed"
+   }
+  ],
+  "expr": "at horizon 2n there are n/4 chiral classes mod n, each absent or one of two lifts:  |admissible family| = 3^{n/4} - 1;  with exactly N points C(n/4, N) 2^N ~ 2^{(n/4) H_2(4N/n) + N};  at conductor 256 (n = 128): 3^32 ~ 2^50.7 in all, ~2^28.7 seven-point and ~2^22.6 five-point configurations",
+  "holds_in": [
+   "G.smooth",
+   "G.prize"
+  ],
+  "holds_when": "admissible = chiral classes mod n with no Klein pair; counting. The prize's c = log_2(3)/2 is this ternary entropy per pair of classes, and the ternary vectors of (O3) the same alphabet. Since 2^50.7 << 2^128, even if every admissible chiral configuration at the core's conductor had an accident at the deployed twin they would cost 51 of the 128 budget bits; the scoreboard's tight census (C(128,62) ~ 2^124.4) is the two-sided family of all odd residues, not this one",
+  "kind": "EQUATION",
+  "payoff": "The core's own family is far below the 2^128 budget: only the two-sided odd-residue family is tight.",
+  "provenance": [
+   {
+    "anchor": "So the admissible family has `3^{n/4}` members (less the empty one)",
+    "commit": "896b5595",
+    "date": "2026-10-10",
+    "file": "notes/SMOOTH_DOMAIN_TECHNIQUES_20261009.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "N": {
+    "range": "odd",
+    "role": "number of points"
+   },
+   "n": {
+    "range": "2^M; 128 at conductor 256",
+    "role": "level (horizon 2n)"
+   }
+  },
+  "verified_how": "on the page (counting)"
+ },
+ "M.binary_identity_mod4_fold_law": {
+  "area": "smooth",
+  "edges": [
+   {
+    "fence": "the Boolean chart's e_3(X) = A(z^2) + (1+z)B(z^2) is the same fold split on one record",
+    "kind": "kin",
+    "to": "M.boolean_fold_identity"
+   },
+   {
+    "fence": "e_1^2 = 2e_2 on a full configuration is the vanishing of the cross term",
+    "kind": "kin",
+    "to": "M.full_config_fold"
+   }
+  ],
+  "expr": "E_Y(w) = prod(1 + y w), H_Y(w) = prod(1 - y w)^{-1}:  H_X(z) = prod_{s>=0} E_{X^{2^s}}(z^{2^s}),  Pi_X(z) := prod (1 + xz)/(1 - xz) = E_X(z) H_X(z) = E_X(z)^2 H_{X^2}(z^2);  since E_X(z)^2 = E_{X^2}(z^2) + 2 C_X(z):  Pi_X(z) = Pi_{X^2}(z^2) + 2 C_X(z) H_{X^2}(z^2)  (mod 4)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "any multiset X in a commutative ring for the exact factorisation; the mod-4 form for integral X; C_X the cross terms of E_X^2; holds at every generation. One-line derivation from 1/(1 - u) = prod_s (1 + u^{2^s}): the first 2-adic digit of the odd-harmonic (BKP) data of X is the data of the fold, the second a cross term times the fold's complete data",
+  "kind": "IDENTITY",
+  "payoff": "The mod-4 fold law and the two-digit structure in one line.",
+  "provenance": [
+   {
+    "anchor": "`Π_X(z) ≡ Π_{X^2}(z^2) + 2\\,C_X(z)\\,H_{X^2}(z^2) \\pmod 4`",
+    "commit": "ce7382a5",
+    "date": "2026-10-09",
+    "file": "notes/SMOOTH_DOMAIN_TECHNIQUES_20261009.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "C_X": {
+    "range": "Z[[z]]",
+    "role": "cross terms of E_X^2"
+   },
+   "Pi_X": {
+    "range": "Z[[z]]",
+    "role": "odd-harmonic generating function, whose Pfaffian minors are Schur P-functions"
+   },
+   "X": "O.refl_configuration"
+  },
+  "verified_how": "on the page (one line); no harness"
+ },
+ "M.budget_theorem_depth_plus_vanishing_phases": {
+  "area": "smooth",
+  "edges": [
+   {
+    "kind": "generalizes",
+    "provenance": [
+     {
+      "anchor": "`v(G) + |J|·log_2 p ≤ log_2 |N(G)| ≤ (n/2)·log_2 ( Σ_e c_e² ) ≤ n·log_2 ‖Φ_N‖_1`",
+      "commit": "67b89572",
+      "date": "2026-10-09",
+      "file": "notes/SMOOTH_DOMAIN_TECHNIQUES_20261009.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.transfer_mass_floor",
+    "verified_how": "setting v(G) = 0 recovers sum c^2 >= p^{2|J|/phi}; same Parseval + AM-GM proof, on the page"
+   },
+   {
+    "fence": "the framework's later sup-norm form of the same product-formula depth bound (section 127, a day later)",
+    "kind": "kin",
+    "to": "M.max_modulus_depth_bound"
+   },
+   {
+    "fence": "accidents are divisibility of the norm; this adds the 2-adic depth to the same divisor",
+    "kind": "kin",
+    "to": "M.accident_is_divisibility"
+   }
+  ],
+  "expr": "G != 0 in Z[zeta_{2n}] with integer wound counts c_e, J the set of twins at which G vanishes mod p:  v(G) + |J| log_2 p <= log_2 |N(G)| <= (n/2) log_2 (sum_e c_e^2) <= n log_2 ||Phi_N||_1;  exactly, v(G) = log_2 |N(G)| - log_2(odd part of N(G)), i.e. sum_{m odd} log|sigma_m G| = v(G) log 2 + #(vanishing phases) log p + (other primes)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "any admissible configuration, any horizon 2n, p = 1 mod 2n; v in pi-units with N(pi) = 2 (the toolkit's sections 18 and 23 write N(G) = 2^{v/2}; section 29 is the consistent normalisation). Proof: 2^{v(G)} p^{|J|} | N(G), AM-GM with Parseval sum_m |sigma_m G|^2 = n sum c_e^2 (trace form makes Z[zeta] = sqrt(n) Z^n), sum |c_e| <= ||Phi_N||_1. Equality in the middle iff G is spectrally flat. Consequences: v(G) <= n log_2 ||Phi_N||_1 (uniform in the horizon, NOT in N, far above the floor); #vanishing phases <= [(n/2) log_2 sum c_e^2 - v(G)]/log_2 p. Measured slack [M] (scratch, nine configurations at 32/64): budget exceeds v(G) by a factor 2 to 6; (17,25,33,45,53) at 32 has N(G) = +-2^{v(G)} exactly",
+  "kind": "INEQUALITY",
+  "payoff": "The only coupling between 2-adic depth, p-adic accidents and archimedean size, in one inequality.",
+  "provenance": [
+   {
+    "anchor": "`v(G) + |J|·log_2 p ≤ log_2 |N(G)| ≤ (n/2)·log_2 ( Σ_e c_e² ) ≤ n·log_2 ‖Φ_N‖_1`",
+    "commit": "67b89572",
+    "date": "2026-10-09",
+    "file": "notes/SMOOTH_DOMAIN_TECHNIQUES_20261009.md"
+   },
+   {
+    "anchor": "`Σ_{m odd} log |σ_m G| = v(G)·log 2 + #(vanishing phases)·log p + (other primes)`",
+    "commit": "6e8cabdd",
+    "date": "2026-10-09",
+    "file": "notes/SMOOTH_DOMAIN_TECHNIQUES_20261009.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "G": "O.refl_certificate",
+   "J": {
+    "range": "subset of the n/2 twins",
+    "role": "twins (phases) where G = 0 mod p"
+   },
+   "Phi_N": {
+    "range": "l1 norm",
+    "role": "universal certificate polynomial"
+   },
+   "c_e": "O.reduced_imbalance",
+   "p": {
+    "range": "p = 1 mod 2n",
+    "role": "prize prime"
+   }
+  },
+  "verified_how": "on the page (short proof: product formula, Parseval, AM-GM); slack from a scratch run, not banked"
+ },
+ "M.exact_copy_merge_by_charge": {
+  "area": "smooth",
+  "edges": [
+   {
+    "kind": "uses",
+    "to": "M.interference_rule"
+   },
+   {
+    "fence": "the same chord arithmetic generates the wall-pair grounds",
+    "kind": "kin",
+    "to": "K.cyclotomic.the_atom_generates_every_ground"
+   },
+   {
+    "kind": "uses",
+    "to": "M.exterior_jet_merge_is_a_wedge"
+   },
+   {
+    "fence": "toolkit 20: the swap law and the stacked-twin rule in one formula -- wired at merge (gap backfill 6)",
+    "kind": "kin",
+    "to": "M.lucas_stacking_rule"
+   }
+  ],
+  "expr": "rotation x -> ux acts diagonally on the exterior algebra of the window: Lambda(u) e_K = u^{Q(K)} e_K, Q(K) = sum_{k in K} k the charge;  merging a cluster L with an exact rotated copy uL (v(u - 1) = nu_0): the pair (K, K^c) contributes a_K a_{K^c} u^{-Q}(1 + u^{2Q}), of valuation v(a_K) + v(a_{K^c}) + min(2^{1 + v_2(Q)} nu_0, n);  charge-0 pairs contribute 2 a_K a_{K^c} (a full carry);  so the cascade for exact copies has depth at most s + 1 before a full carry for the window of 2^s + 1 modes",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "hole-free symmetric window span(x^-2..x^2) (|K||K^c| even, Q(K) + Q(K^c) = 0); exact rotated copy; any cluster size. Resolution order 2 nu_0 for odd charge, 4 nu_0 for +-2, 8 nu_0 for +-4. Hole windows are rotation-covariant only to first order (c(ux) - c(x) has valuation 2 nu_0 against v(c) = 4), so holes enter at the first resolution order. A general congruent sibling is a fine deformation of a rotated copy, and the cascade lemma reduces to charge-class sums plus deformation data (open). The charge is NOT the toolkit's 'charges' of potential theory (point charges of the log potential)",
+  "kind": "IDENTITY",
+  "payoff": "The proved case of the cascade lemma: the swap law and the stacked-twin rule in one formula.",
+  "provenance": [
+   {
+    "anchor": "**the pair `(K, K^c)` contributes `a_Ka_{K^c}\\,u^{−Q}\\,(1 + u^{2Q})`, `Q = Q(K)`, of valuation",
+    "commit": "500eaf61",
+    "date": "2026-10-09",
+    "file": "notes/SMOOTH_DOMAIN_TECHNIQUES_20261009.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "Q(K)": {
+    "range": "Z, |Q| <= 3 for the 5-mode window",
+    "role": "charge of a mode set: sum of its mode indices"
+   },
+   "a_K": {
+    "range": "Z[zeta]",
+    "role": "exterior jet coefficient of the cluster"
+   },
+   "nu_0": {
+    "range": "power of 2",
+    "role": "split scale of the sibling pair"
+   }
+  },
+  "verified_how": "on the page (identity, from the interference rule); no harness"
+ },
+ "M.excess_tail_is_a_coin_per_digit_pair": {
+  "area": "smooth",
+  "edges": [
+   {
+    "fence": "the same level-64 family with all 128 lifts: maximum 112 on one orbit",
+    "kind": "kin",
+    "to": "M.level64_seven_point_excess_census"
+   },
+   {
+    "fence": "the image-level vs family-level budget split",
+    "kind": "kin",
+    "to": "C.two_horn_budget"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "b9847687",
+    "file": "experiments/o026ia_log2_counting.py",
+    "kind": "COMPUTATION",
+    "measures": "the tail N(excess >= k) over all seven-point class sets at level 64 (one lift each)",
+    "null": "entropy extrapolation N ~ 2^{H - k/8} as the upper comparison",
+    "scale": "all 11,440 = C(16,7) class sets at level 64",
+    "verdict": "coin-per-digit-pair slope confirmed; extrapolated maximum 120/136 overshoots the observed 112"
+   },
+   {
+    "commit": "896b5595",
+    "file": "notes/SMOOTH_DOMAIN_TECHNIQUES_20261009.md",
+    "kind": "COMPUTATION",
+    "measures": "excess tail of seven-point class sets at conductor 256",
+    "null": "geometric-tail extrapolation (no random baseline)",
+    "scale": "950,000 of 3,365,856 class sets, one lift each (interim scratch census)",
+    "verdict": "no zero certificate; geometric 11.6 units per bit to 64, cut off near one turn; maximum 144 = n + 16"
+   }
+  ],
+  "expr": "log_2 #{configurations with excess >= x} ~ H - x/8 (about one bit per 8 ticks, a fair coin per digit pair) until a structural wall;  level 64, all 11,440 seven-point class sets (one lift): slope 0.7-1.5 bits per 8 ticks from x = 32, extrapolated maximum 120 (one lift) or 136 (four lifts) against observed 112 = n + 48;  conductor 256 (interim, 950,000 of 3,365,856 seven-point class sets, one lift, no zero): P(excess >= x) ~ 2^{-x/11.6} for 16 <= x <= 64, steepening from about 104, maximum 144 = n + 16 (40 class sets) against a geometric extrapolation of 231 (sample) / 333 (full family)",
+  "holds_in": [
+   "G.smooth",
+   "G.prize"
+  ],
+  "holds_when": "excess over the floor 4N + n + E_min (O.depth_excess), a multiple of 8. Tail at conductor 256: x = 0:1, 8:.66, 16:.56, 24:.34, 32:.23, 48:.097, 64:.032, 80:.011, 96:.0043, 112:.00078, 128:.00026, 136:.00015, 144:.00004. The conductor-256 census is interim and not backed by a harness; the one-bit-per-digit-pair decay is the parity law repeated (residue field F_2)",
+  "kind": "ASYMPTOTIC",
+  "payoff": "The excess tail has a counting shape but a structural end: the constant of the prize is set by a wall counting cannot see.",
+  "provenance": [
+   {
+    "anchor": "**the tail of the excess is a fair coin per digit pair**",
+    "commit": "b9847687",
+    "date": "2026-10-10",
+    "file": "notes/SMOOTH_DOMAIN_TECHNIQUES_20261009.md"
+   },
+   {
+    "anchor": "Between `16` and `64` the tail is geometric with about `11.6` units of excess per bit",
+    "commit": "896b5595",
+    "date": "2026-10-10",
+    "file": "notes/SMOOTH_DOMAIN_TECHNIQUES_20261009.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "MEASURED",
+  "symbols": {
+   "H": {
+    "range": "bits",
+    "role": "log_2 of the family size"
+   },
+   "excess": "O.depth_excess",
+   "x": {
+    "range": "8Z",
+    "role": "excess threshold"
+   }
+  },
+  "verified_how": "harness experiments/o026ia_log2_counting.py claim 1 (about 2 min; exhaustive at level 64); the conductor-256 figures are an interim scratch census (toolkit section 40), not banked"
+ },
+ "M.forbidden_rotation_hypothesis": {
+  "area": "smooth",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "O.merge_polynomial"
+   },
+   {
+    "kind": "about",
+    "to": "Q.refl_depth_bound"
+   },
+   {
+    "fence": "the single chord ratio's distance from 1 is the same ruler arithmetic as v(2/(1 - zeta^m)) = h - 2^{v_2 m}",
+    "kind": "kin",
+    "to": "M.atom_and_its_ruler"
+   },
+   {
+    "fence": "the excess beyond a polygon is the closeness of a turn to a root, in two lanes -- wired at merge (gap backfill 6)",
+    "kind": "kin",
+    "to": "M.excess_is_the_distance_to_one_root"
+   }
+  ],
+  "expr": "for every sibling pair (L, L') of an admissible configuration and every root r of its merge polynomial that is not a root of unity:  v(u - r) - nu_0 <= C nu_0 (a bounded number of scales), C independent of N;  equivalently: products of boundedly many chord ratios do not approach -1 beyond one turn plus a constant, with v((zeta^a - 1)/(zeta^b - 1) - 1) = 2^{v_2(a - b)} - 2^{v_2 a} for one ratio (v_2 a = v_2 b)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the residual of the cascade lemma after the torsion case (at most one carry, M.merge_is_a_laurent_polynomial_in_the_turn) and the exact-copy case (depth <= s + 1); its proof would close the renormalisation (M.renormalisation_step) and the self-financing budget. Costumes: the cascade lemma (a nonzero vector cannot annihilate more than D consecutive Hasse orders of the children's jets), a small linear form in 2-adic logarithms of cyclotomic units (Baker-Yu has the shape with far too weak a degree dependence), KAM's Diophantine condition, 'no element of Gamma moves an admissible configuration by less than a carry'. Whatever form it takes must allow excess linear in the level (M.excess_at_most_one_turn_plus_a_constant is refuted)",
+  "kind": "INEQUALITY",
+  "payoff": "The single open lemma of the toolkit's programme; its proof gives the linear excess bound and closes the renormalisation.",
+  "provenance": [
+   {
+    "anchor": "the forbidden rotations of any sibling pair lie at bounded `2`-adic distance from the roots of unity, uniformly",
+    "commit": "3a653651",
+    "date": "2026-10-09",
+    "file": "notes/SMOOTH_DOMAIN_TECHNIQUES_20261009.md"
+   },
+   {
+    "anchor": "**The cascade lemma** `[C]`. At one merge the tied allocations form a vector of coefficients",
+    "commit": "501ff955",
+    "date": "2026-10-09",
+    "file": "notes/SMOOTH_DOMAIN_TECHNIQUES_20261009.md"
+   },
+   {
+    "anchor": "`v( (ζ^a − 1)/(ζ^b − 1) − 1 ) = v( (ζ^a − ζ^b)/(ζ^b − 1) ) = 2^{v_2(a − b)} − 2^{v_2 a}`",
+    "commit": "a4b4f522",
+    "date": "2026-10-09",
+    "file": "notes/SMOOTH_DOMAIN_TECHNIQUES_20261009.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "CONJ",
+  "symbols": {
+   "P": "O.merge_polynomial",
+   "nu_0": {
+    "range": "power of 2",
+    "role": "split scale"
+   },
+   "r": {
+    "range": "algebraic over F",
+    "role": "forbidden rotation: root of the merge polynomial"
+   },
+   "u": {
+    "range": "2-power root of unity",
+    "role": "actual relative rotation of the pair"
+   }
+  },
+  "verified_how": "none -- a conjecture, singled out in toolkit section 25 as the statement whose proof would move everything; the single-ratio identity is on the page"
+ },
+ "M.halved_certificate_fold_agreement": {
+  "area": "smooth",
+  "edges": [
+   {
+    "fence": "the lighthouse identity's valuation form is the octave rule; this is its element-level agreement depth",
+    "kind": "kin",
+    "to": "M.octave_rule"
+   },
+   {
+    "kind": "uses",
+    "to": "C.witt_cocycle"
+   },
+   {
+    "fence": "the fold agreement and the Witt split of the committee sum -- wired at merge (gap backfill 6)",
+    "kind": "kin",
+    "to": "M.witt_split_of_the_committee_sum"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "bf64dcb6",
+    "file": "experiments/o026hi_artin_hasse.py",
+    "kind": "COMPUTATION",
+    "measures": "relative depth at which H_n(x)^2 / (c H_{n/2}(x^2)) agrees with 1",
+    "null": "none",
+    "scale": "couple-free configurations at levels 64 and 128",
+    "verdict": "always >= n/2; 48 at 64, 80..112 at 128; the earlier 3n/4 fails"
+   }
+  ],
+  "expr": "H_n = G_n/2:  H_n(x)^2 = c H_{n/2}(x^2) + R, c a 4th root of unity (from G_n(x)^2 = 2c G_{n/2}(x^2) + 4R, framework section 67);  the fold of H against its square is a root of unity to relative depth >= n/2 (observed 48 at level 64, 80 to 112 at level 128)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "couple-free configurations, levels 64 and 128. [X] corrects framework section 67 / harness o026hg, which said 'at least 3n/4' (a sample artefact: the agreement is 2(e_R - e_n) of the minimum rule and can be as low as 80 at 128). Reading [C]: the tower (H_{2^j}) behaves like the ghost components of a Witt vector of the configuration, with R the next ghost correction; identifying R from the Pell series would make the fold invariance of the excess, and its failure only through the cap of the 4R term at birth, a theorem of Witt-vector arithmetic (open). The 2-adic exponential in which 'time is the fold' is Artin-Hasse, with Dwork's lemma as the integrality criterion (o026hi claims 1-2)",
+  "kind": "INEQUALITY",
+  "payoff": "Gives the certificate tower a Witt-vector reading and corrects a depth constant 3n/4 -> n/2.",
+  "provenance": [
+   {
+    "anchor": "the fold of `H` against its square a root of unity to a relative depth of at least `n/2`",
+    "commit": "bf64dcb6",
+    "date": "2026-10-10",
+    "file": "notes/SMOOTH_DOMAIN_TECHNIQUES_20261009.md"
+   },
+   {
+    "anchor": "The natural conjecture is that the tower `(H_{2^j})_j` *is* a Witt vector of the configuration",
+    "commit": "bf64dcb6",
+    "date": "2026-10-10",
+    "file": "notes/SMOOTH_DOMAIN_TECHNIQUES_20261009.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "MEASURED",
+  "symbols": {
+   "H_n": "O.refl_certificate",
+   "R": {
+    "range": "Z[zeta]",
+    "role": "remainder of the lighthouse identity"
+   },
+   "n": {
+    "range": "2^M",
+    "role": "level"
+   }
+  },
+  "verified_how": "harness experiments/o026hi_artin_hasse.py claim 3 (seconds; levels 64, 128)"
+ },
+ "M.hole_potentials_split_by_conductor8_characters": {
+  "area": "smooth",
+  "edges": [
+   {
+    "fence": "the Pell ratio as the exponential of the chi_8-twisted series is inside that node (U = exp(l), l = G(chi_8) L(P, chi_8)); this node adds the character split of all four hole potentials and the Mobius form of R",
+    "kind": "kin",
+    "to": "M.corner_form_at_the_pell_poles"
+   },
+   {
+    "kind": "uses",
+    "to": "C.character_panel"
+   },
+   {
+    "fence": "Q_1 = b + e_1 a, Q_2 = e_2 b + e_3 a are the ladder coordinates",
+    "kind": "kin",
+    "to": "M.ladders_are_pell_coordinates"
+   }
+  ],
+  "expr": "psi_j := sum_u log(zeta_8^j - z_u) = const - sum_{k>=1} zeta_8^{-jk} p_k(U)/k:  psi_1 + psi_7 - psi_3 - psi_5 = -2 sqrt2 sum_{k odd} chi_8(k) p_k(U)/k,  psi_5 + psi_7 - psi_1 - psi_3 = -2 sqrt2 sum_{k odd} chi_{-8}(k) p_k(U)/k;  Pell ratio lambda(U) = F_U(sqrt2)/F_U(-sqrt2) = exp(-2 sqrt2 L(U, chi_8)), lambda(iU) = exp(-2 sqrt2 i L(U, chi_{-8})), L(U, chi) := sum_{k odd} chi(k) p_k(U)/k;  certificate ratio R(U) = Q_2/Q_1 = (e_2 + e_3 rho)/(1 + e_1 rho), rho = a/b = (lambda - 1)/(sqrt2 (lambda + 1)), certificate condition R(U) + R(iU) = -2(n_1 - 1)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "U the n_1 unpaired chiral error nodes, no two in one Klein class; holes zeta_8^{1,3,5,7}; formal/convergent log expansion. Under the square's rotations the four hole potentials split into mass (k = 0 mod 4), the d_xy quadrupole (k = 2 mod 4) and two dipoles = the conductor-8 characters chi_8, chi_{-8}; sqrt2 of the Pell vector is the Gauss sum of chi_8. Reading [D]/[C]: U is on the wall iff hole-square-equivalent to its three-charge effective configuration (same e_1, e_2, e_3), which explains G_{<=3} = 0; non-reducibility for n_1 >= 5 is (Core_2) restated, open",
+  "kind": "IDENTITY",
+  "payoff": "The certificate depends on the configuration through three moments and one twisted L-value.",
+  "provenance": [
+   {
+    "anchor": "`ψ_1 + ψ_7 − ψ_3 − ψ_5 = −2\\sqrt2\\;Σ_{k\\ \\rm odd}χ_8(k)\\,p_k(U)/k`",
+    "commit": "1410eea2",
+    "date": "2026-10-09",
+    "file": "notes/SMOOTH_DOMAIN_TECHNIQUES_20261009.md"
+   },
+   {
+    "anchor": "`λ(U) = F_U(\\sqrt2)/F_U(−\\sqrt2) = c_1c_7/(c_3c_5) = \\exp",
+    "commit": "1410eea2",
+    "date": "2026-10-09",
+    "file": "notes/SMOOTH_DOMAIN_TECHNIQUES_20261009.md"
+   },
+   {
+    "anchor": "`R(U) = Q_2/Q_1 = (e_2 + e_3ρ)/(1 + e_1ρ)`",
+    "commit": "1410eea2",
+    "date": "2026-10-09",
+    "file": "notes/SMOOTH_DOMAIN_TECHNIQUES_20261009.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "U": "O.refl_configuration",
+   "chi_8, chi_{-8}": {
+    "range": "Dirichlet characters",
+    "role": "the two real primitive characters of conductor 8"
+   },
+   "e_j": {
+    "range": "Z[zeta]",
+    "role": "elementary symmetric functions of y_u = 2cos theta_u"
+   },
+   "psi_j": {
+    "range": "C or 2-adic log",
+    "role": "log potential of the unpaired charge at the hole zeta_8^j"
+   }
+  },
+  "verified_how": "on the page (identities); no harness"
+ },
+ "M.merge_is_a_laurent_polynomial_in_the_turn": {
+  "area": "smooth",
+  "edges": [
+   {
+    "kind": "uses",
+    "to": "O.merge_polynomial"
+   },
+   {
+    "kind": "uses",
+    "to": "C.deck_descent"
+   },
+   {
+    "fence": "forbidden rotations are the cluster-level virtual antipodes",
+    "kind": "kin",
+    "to": "M.staircase_branching_and_virtual_antipodes"
+   },
+   {
+    "fence": "whole-configuration rotation against the relative rotation of a sibling pair; not the same variable -- wired at merge (gap backfill 6)",
+    "kind": "kin",
+    "to": "M.rotation_polynomial"
+   },
+   {
+    "kind": "uses",
+    "to": "C.exterior_jet"
+   }
+  ],
+  "expr": "tau the level turn (fixing the coarse field F, rotating L's class by u, v(u - 1) = nu_0):  tau(a_K(L)) = u^{Q(K)} a_K(L), so a_K(L) = x_0^{Q(K)} f_K(L) with f_K(L) in F;  the merge M(L, R) = P_{L,L'}(u), P_{L,L'}(t) = sum_K +- f_K(L) f_{K^c}(L') t^{-Q(K)} in F[t, 1/t] (degree <= 4, <= 2^{s-1} at generation s);  P(u) = sum_k P^(k)(1)(u - 1)^k with <= 9 Hasse coefficients, v(M) >= min_k (v(P^(k)(1)) + k nu_0), so the cascade through the polygon has depth <= 8 scales;  excess beyond the polygon = v(u - r) - nu_0 for the nearest root r;  if r is a root of unity in F then v(u - r) <= n unless u = r: at most one carry",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "sibling pair (L, L'), base point x_0 in L, R = u L', 2-power cyclotomic tower; Kummer theory for Q(zeta_{2n})/F. Galois pushes a close forbidden rotation onto its conjugates (the prime above 2 is unique), so a cancellation beyond the polygon is a near multiple root of P: a near-symmetry of the children's coarse jets under the turn. The non-torsion case is the forbidden-rotation hypothesis (open). For the exact copy L' = L, P is palindromic and the vertices are the charge classes",
+  "kind": "IDENTITY",
+  "payoff": "Makes the cascade the Newton polygon of an explicit Laurent polynomial; everything beyond depth 8 is closeness of the turn to a forbidden rotation.",
+  "provenance": [
+   {
+    "anchor": "`a_K(L) = x_0^{Q(K)}\\,f_K(L)`, `f_K(L) ∈ F`:",
+    "commit": "3a653651",
+    "date": "2026-10-09",
+    "file": "notes/SMOOTH_DOMAIN_TECHNIQUES_20261009.md"
+   },
+   {
+    "anchor": "a Laurent polynomial of degree at most `4` (at most `2^{s−1}` for the window of generation `s`)",
+    "commit": "3a653651",
+    "date": "2026-10-09",
+    "file": "notes/SMOOTH_DOMAIN_TECHNIQUES_20261009.md"
+   },
+   {
+    "anchor": "**Galois pushes a close forbidden rotation onto all its conjugates** `[P]`.",
+    "commit": "3a653651",
+    "date": "2026-10-09",
+    "file": "notes/SMOOTH_DOMAIN_TECHNIQUES_20261009.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "P_{L,L'}": "O.merge_polynomial",
+   "a_K": {
+    "range": "x_0^{Q(K)} F",
+    "role": "jet coefficient of charge Q(K)"
+   },
+   "nu_0": {
+    "range": "power of 2",
+    "role": "split scale"
+   },
+   "u": {
+    "range": "root of unity in F",
+    "role": "relative rotation of the pair"
+   }
+  },
+  "verified_how": "on the page (Kummer theory, Newton polygon at t = 1); no harness"
+ },
+ "M.newton_step_doubles_the_tie_excess": {
+  "area": "smooth",
+  "edges": [
+   {
+    "kind": "uses",
+    "to": "C.quadratic_defect"
+   },
+   {
+    "fence": "the same doubling of digits with the carry one turn lower, there for the Frobenius on 1 + pi^j a",
+    "kind": "kin",
+    "to": "M.squaring_carry_one_turn"
+   }
+  ],
+  "expr": "Newton for x^2 = M~:  x' = (x + M~/x)/2  =>  M~ - x'^2 = -(M~ - x^2)^2/(4 x^2);  the relative depth goes r -> 2r - 2e, i.e. the tie excess goes to 2 * excess - n, fixed point one turn;  above one turn the clock runs forward (local square theorem), below it backward",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "K = Q_2(zeta_{n/2}), e = n/4, M~ as in the square-class dichotomy; started at the odd channel D, Newton converges only above one turn, so it misses the boundary squares at n - 4 (all 1024 squares at level 32) and every ramified configuration; the fold-plane step D + T~/d decides the class in one move in every case checked. 'Newton time is Hensel again'",
+  "kind": "IDENTITY",
+  "payoff": "One Newton step is one fold of the tie excess about one turn.",
+  "provenance": [
+   {
+    "anchor": "so the relative depth goes `r ↦ 2r − 2e`, i.e. the tie excess goes to",
+    "commit": "096ffc7c",
+    "date": "2026-10-10",
+    "file": "notes/SMOOTH_DOMAIN_TECHNIQUES_20261009.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "M~": {
+    "range": "K^x",
+    "role": "-N(q_1)N(q~_2)/zeta_{n/2}"
+   },
+   "e": {
+    "range": "Z",
+    "role": "n/4"
+   },
+   "x": {
+    "range": "K",
+    "role": "approximate square root"
+   }
+  },
+  "verified_how": "harness experiments/o026hh_level_independence.py claim 3 (about 50 s; level 32 all 2816 configurations: identity exact, no convergence from D; level 64 60 + 60 + 60 for N = 5, 7, 9)"
+ },
+ "M.self_financing_precision_budget": {
+  "area": "smooth",
+  "edges": [
+   {
+    "kind": "uses",
+    "to": "C.ultrametric"
+   },
+   {
+    "kind": "about",
+    "to": "Q.refl_depth_bound"
+   }
+  ],
+  "expr": "if at every merge of sibling clusters the cascade of cancellations has depth at most D, then v(G) <= E_min + 2D nu_max <= E_min + D n, uniformly in N and the horizon; in particular G != 0",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "admissible configuration; a CONDITIONAL theorem: the hypothesis is the cascade lemma [C]. Proof uses only the strong triangle inequality (isosceles triangles, nested balls), Lucas for the leading digit of a chord, and the doubling of scales down the tree: each merge consumes at most half the precision its children deliver, so the induction closes leaf to root. With D bounded the bound is linear in the level, which is the reachable shape (Q.refl_depth_bound); the 'at most one carry' form of the hypothesis is the retracted absolute-constant form (M.excess_at_most_one_carry_over_the_floor). At the prize prime every chord is a p-adic unit and the tree is a star: nothing is forced there (the statistical half)",
+  "kind": "INEQUALITY",
+  "payoff": "Reduces a linear excess bound to one lemma about cascades at a single merge.",
+  "provenance": [
+   {
+    "anchor": "If at every merge the cascade of cancellations has depth at most `D`, then",
+    "commit": "501ff955",
+    "date": "2026-10-09",
+    "file": "notes/SMOOTH_DOMAIN_TECHNIQUES_20261009.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "D": {
+    "range": "Z_{>=0}",
+    "role": "maximal cascade depth at one merge"
+   },
+   "E_min": {
+    "range": "Z",
+    "role": "energy of the cheapest committee"
+   },
+   "G": "O.refl_certificate",
+   "nu_max": {
+    "range": "<= n/2",
+    "role": "largest pair scale of the configuration"
+   }
+  },
+  "verified_how": "on the page (proof by the ultrametric triangle inequality); no harness"
+ }
+}

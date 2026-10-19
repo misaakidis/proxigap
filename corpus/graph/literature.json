@@ -129,6 +129,26 @@
   "summary": "Aliev-Smyth (Forum Math. 24 (2012) 641-665, arXiv 0704.1747, Thm 1.1) bound the NUMBER of maximal torsion cosets of a hypersurface in n variables of degree d by c_1(n) d^{c_2(n)}, c_1(n) = n^{(3/2)(2+n)5^n}, c_2(n) = (49*5^{n-2} - 4n - 9)/16 (c_2(7) = 9568); Beukers-Smyth treat isolated torsion points of plane curves only. Neither bounds the order of an isolated torsion point of a hypersurface, so Laurent's finiteness stays ineffective here; the framework's earlier sentence claiming a computable level was retracted (section 126 [X]).",
   "verdict": "PARTIAL"
  },
+ "L.artin_hasse_dwork_fold_integrality": {
+  "about": [
+   "C.witt_cocycle",
+   "C.frobenius",
+   "M.halved_certificate_fold_agreement"
+  ],
+  "as_of": "2026-10-10",
+  "edges": [],
+  "provenance": [
+   {
+    "anchor": "`E(x) = exp( Σ_{j≥0} x^{2^j}/2^j ) = exp(x + x²/2 + x⁴/4 + x⁸/8 + ⋯)`",
+    "commit": "bf64dcb6",
+    "date": "2026-10-10",
+    "file": "notes/SMOOTH_DOMAIN_TECHNIQUES_20261009.md"
+   }
+  ],
+  "scope": "Which classical 2-adic exponential and integrality criterion make 'replace e by 2 and time by the fold' exact?",
+  "summary": "Classical facts recalled, not looked up (toolkit section 42b): the Artin-Hasse exponential exp(sum_j x^{2^j}/2^j) has 2-integral coefficients, and Dwork's lemma (f(x^2)/f(x)^2 in 1 + 2x Z_2[[x]]) is the integrality criterion with the fold as Frobenius lift. Harness o026hi checks the coefficients to degree 48 and the criterion to degree 40; that checks the statements, not the sources.",
+  "verdict": "PARTIAL"
+ },
  "L.aubry_langevin_stickelberger_p2": {
   "about": [
    "O.e_j",
@@ -144,6 +164,12 @@
     "commit": "1239913bbde95f914c44159f44b437f66f90c744",
     "date": "2026-09-08",
     "file": "notes/LITREVIEW_20260908_smooth_domain.md"
+   },
+   {
+    "anchor": "*Stickelberger and Gross–Koblitz.* The `p`-adic valuations of Gauss sums",
+    "commit": "a2bbcc2b",
+    "date": "2026-10-09",
+    "file": "notes/SMOOTH_DOMAIN_TECHNIQUES_20261009.md"
    }
   ],
   "queries": [
@@ -469,6 +495,12 @@
     "commit": "1239913bbde95f914c44159f44b437f66f90c744",
     "date": "2026-09-08",
     "file": "notes/LITREVIEW_20260908_smooth_domain.md"
+   },
+   {
+    "anchor": "the cyclotomic structure (Coleman power series, the Iwasawa main conjecture for cyclotomic",
+    "commit": "a4b4f522",
+    "date": "2026-10-09",
+    "file": "notes/SMOOTH_DOMAIN_TECHNIQUES_20261009.md"
    }
   ],
   "queries": [
@@ -1096,6 +1128,38 @@
   "summary": "The capacity transition is a LIST-SIZE transition, not a possibility one -- which is what [KKH26], [DG25] and [CS25] actually prove. 'The prize is quenched, the random-code literature is annealed' is the shortest correct form of the scope argument. Shannon is flagged as the WRONG citation for 'capacity' here.",
   "verdict": "FOUND"
  },
+ "L.iwasawa_tools_for_forbidden_rotations_recollection": {
+  "about": [
+   "O.iwasawa_element",
+   "M.forbidden_rotation_hypothesis",
+   "C.siegel_units"
+  ],
+  "as_of": "2026-10-10",
+  "edges": [
+   {
+    "fence": "the verified Coleman record; this one is the unverified wider toolbox",
+    "kind": "kin",
+    "to": "L.coleman_norm_operator"
+   }
+  ],
+  "provenance": [
+   {
+    "anchor": "Baker–Yu gives a bound of this shape but with a",
+    "commit": "a4b4f522",
+    "date": "2026-10-09",
+    "file": "notes/SMOOTH_DOMAIN_TECHNIQUES_20261009.md"
+   },
+   {
+    "anchor": "model theorems for the shape of such a bound: Ferrero–Washington",
+    "commit": "32ed0de9",
+    "date": "2026-10-09",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "scope": "Do Iwasawa-theoretic tools (Coleman power series, the main conjecture for cyclotomic units, Ferrero-Washington mu = 0, Sinnott, Kubota-Leopoldt, Baker-Yu linear forms in 2-adic logarithms) bound uniformly how close products of boundedly many chord ratios come to -1, or the order lambda of the certificate's Iwasawa element?",
+  "summary": "Recollection only, nothing fetched (toolkit sections 30, 31, 39; framework section 22): Baker-Yu is said to give a bound of the right shape with a degree dependence far too weak at the prize; Ferrero-Washington and Sinnott are named as model theorems for the content mu, none for the order lambda uniformly in the exponents. The only verified record nearby, L.coleman_norm_operator, covers Coleman's norm operator.",
+  "verdict": "PARTIAL"
+ },
  "L.jlr26_withdrawn": {
   "about": [
    "C.retraction_ledger",
@@ -1463,6 +1527,18 @@
     "commit": "74a88522",
     "date": "2026-10-15",
     "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "(Core₂) is a **restricted uncertainty principle**",
+    "commit": "219f1618",
+    "date": "2026-10-09",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "The theorem is a *restricted* uncertainty principle: configurations",
+    "commit": "ce7382a5",
+    "date": "2026-10-09",
+    "file": "notes/SMOOTH_DOMAIN_TECHNIQUES_20261009.md"
    }
   ],
   "queries": [
@@ -1507,6 +1583,43 @@
   "summary": "Myerson (fixed order N, p -> infinity: Gauss periods equidistribute) gives (F) in the limit at every fixed level, non-effectively; Weil's subgroup bound is trivial for n < sqrt p; Bourgain-Glibichuk-Konyagin needs |mu_n| > p^eps with ineffective exponents (the prize has p^{0.08}); the (EQ) citation is unverified.",
   "verdict": "PARTIAL"
  },
+ "L.named_unlikely_intersection_frames_recollection": {
+  "about": [
+   "Q.core2",
+   "C.manin_mumford",
+   "C.lee_yang"
+  ],
+  "as_of": "2026-10-10",
+  "edges": [
+   {
+    "fence": "the verified effective Manin-Mumford verdict (generic route dead)",
+    "kind": "kin",
+    "to": "L.effective_manin_mumford_for_the_prize"
+   },
+   {
+    "fence": "the verified Laurent-count record",
+    "kind": "kin",
+    "to": "L.aliev_smyth_torsion_coset_count"
+   }
+  ],
+  "provenance": [
+   {
+    "anchor": "The same question, in five languages, each exact:",
+    "commit": "ff21642c",
+    "date": "2026-10-09",
+    "file": "notes/SMOOTH_DOMAIN_TECHNIQUES_20261009.md"
+   },
+   {
+    "anchor": "Torsion points have height zero, so the smooth domain exerts no repulsion on them",
+    "commit": "ad418bed",
+    "date": "2026-10-09",
+    "file": "notes/SMOOTH_DOMAIN_TECHNIQUES_20261009.md"
+   }
+  ],
+  "scope": "Is (Core_2) an open case of a named conjecture: dynamical Manin-Mumford for squaring (Zhang, Baker-DeMarco), cyclotomic factors of sparse integer polynomials (Schinzel, Filaseta, Mann), Lee-Yang / Heilmann-Lieb / Borcea-Branden zero-free regions, or height repulsion (Liouville, Bogomolov-Zhang, Bilu)?",
+  "summary": "From memory, nothing fetched (toolkit sections 22, 24, 26): each theory is proved in one direction or for another object but not in the needed one. Baker-DeMarco treats pairs of maps; Mann and Schinzel bound cyclotomic factors by the number of terms (about 9^N, useless); Lee-Yang and Borcea-Branden are archimedean; height repulsion is void on torsion points (height zero). The note marks the attributions unverified.",
+  "verdict": "PARTIAL"
+ },
  "L.okada_generalised_schur_p_function": {
   "about": [
    "O.refl_certificate",
@@ -1525,6 +1638,18 @@
     "commit": "fe140053",
     "date": "2026-10-08",
     "file": "notes/DISCUSSION_core_readings_20261006.md"
+   },
+   {
+    "anchor": "the hole-free certificate is, up to the Schur Pfaffian product, Okada's generalised Schur `P`-function",
+    "commit": "2d1df12a",
+    "date": "2026-10-09",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "The certificate is a paired wavefunction with quasiholes",
+    "commit": "ad418bed",
+    "date": "2026-10-09",
+    "file": "notes/SMOOTH_DOMAIN_TECHNIQUES_20261009.md"
    }
   ],
   "scope": "Is the Pfaffian form of the reflection certificate a known symmetric function, and does the fold have a classical symmetric-function form?",
@@ -1750,6 +1875,32 @@
   "summary": "Yes -- rate-shifting, already worth 1.25x-2.46x. It is the OTHER lever, and it is already deployed.",
   "verdict": "FOUND"
  },
+ "L.super_resolution_rayleigh_limit_recollection": {
+  "about": [
+   "Q.core2",
+   "C.spectral_gap",
+   "O.refl_configuration"
+  ],
+  "as_of": "2026-10-10",
+  "edges": [
+   {
+    "fence": "both concern minors of DFT/Vandermonde systems on 2-power sets: super-resolution is the archimedean conditioning side, Tao the exact prime-order side",
+    "kind": "kin",
+    "to": "L.tao_uncertainty_chebotarev"
+   }
+  ],
+  "provenance": [
+   {
+    "anchor": "**The theorem is a `2`-adic Rayleigh criterion:**",
+    "commit": "ce7382a5",
+    "date": "2026-10-09",
+    "file": "notes/SMOOTH_DOMAIN_TECHNIQUES_20261009.md"
+   }
+  ],
+  "scope": "Does archimedean super-resolution (Moitra's Vandermonde conditioning, Beurling-Selberg extremal functions, the Rayleigh limit) have a 2-adic analogue in which a window of 2^s + 1 modes resolves any number of sources as long as no two are antipodal?",
+  "summary": "From memory, not looked up (toolkit section 7): the archimedean theorem resolves sources iff the minimal separation exceeds about 1/d; the toolkit proposes a 2-adic Rayleigh criterion (the window sees chords, not counts) as an equivalent restatement of (Refl, 4). No 2-adic source was found or searched.",
+  "verdict": "PARTIAL"
+ },
  "L.tao_uncertainty_chebotarev": {
   "about": [
    "O.e_j",
@@ -1764,6 +1915,18 @@
     "commit": "4259fa62f97e9acacfe94e14e8385373b4dd176b",
     "date": "2026-09-07",
     "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   },
+   {
+    "anchor": "(Core₂) is a **restricted uncertainty principle**",
+    "commit": "219f1618",
+    "date": "2026-10-09",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "The theorem is a *restricted* uncertainty principle: configurations",
+    "commit": "ce7382a5",
+    "date": "2026-10-09",
+    "file": "notes/SMOOTH_DOMAIN_TECHNIQUES_20261009.md"
    }
   ],
   "queries": [

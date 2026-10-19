@@ -8460,5 +8460,182 @@
   "via": [
    "C.exact_zero_opening"
   ]
+ },
+ {
+  "from": [
+   "M.certificate_is_the_fundamental_bin",
+   "M.lucas_digits_of_zeta"
+  ],
+  "provenance": [
+   {
+    "anchor": "v(G) = n·c + \\min\\{k : \\#\\{e ∈ M : \\text{digits}(k) ⊆ \\text{digits}(e)\\}",
+    "commit": "f1b76dce",
+    "date": "2026-10-09",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.horizon_valuation_reduced",
+  "verified_how": "framework section 2 Theorem C: B_k = sum_e c_e C(e,k) and Lucas; harness o026gp claim 4 (12 of 12 sets at n = 64)",
+  "via": [
+   "C.lucas",
+   "C.total_ramification"
+  ]
+ },
+ {
+  "from": [
+   "M.certificate_norm_times_trace"
+  ],
+  "provenance": [
+   {
+    "anchor": "**the certificate is twice the fold-plane inner product of the two Pell coordinates**",
+    "commit": "519faca4",
+    "date": "2026-10-10",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.certificate_is_twice_the_fold_plane_inner_product",
+  "verified_how": "framework section 47: Tr(q_2 sigma q_1) = 2<q_1,q_2>; harness o026gv claim 1",
+  "via": [
+   "C.deck_descent"
+  ]
+ },
+ {
+  "from": [
+   "M.certificate_is_twice_the_fold_plane_inner_product",
+   "M.certificate_lagrange_identity"
+  ],
+  "introduces_hypothesis": "the unit part of M~ is not a square in Q_2(zeta_{n/2}); tie case",
+  "provenance": [
+   {
+    "anchor": "If the unit part of `M = −N(q_1)N(q_2)/ζ_{n/2}` is not a square in `Q_2(ζ_{n/2})`, then in the tie case",
+    "commit": "f4eeb325",
+    "date": "2026-10-10",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.hensel_one_turn_bound_over_the_tie",
+  "verified_how": "framework section 49: T^2 = -zeta_{n/2}(M - D^2) plus the local square theorem; on the page",
+  "via": [
+   "C.quadratic_defect"
+  ]
+ },
+ {
+  "from": [
+   "M.fold_plane_norm_form_one_digit_from_euclidean",
+   "M.four_odd_law"
+  ],
+  "provenance": [
+   {
+    "anchor": "`X² − dY² = (X² − Y²) − πY²`",
+    "commit": "57bf46cc",
+    "date": "2026-10-10",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.square_class_dichotomy",
+  "verified_how": "framework section 65 proves the ramified half (delta = 2m + 1 for m < e - 1), section 66 excludes m = e; harness o026he",
+  "via": [
+   "C.quadratic_defect"
+  ]
+ },
+ {
+  "from": [
+   "M.square_class_dichotomy"
+  ],
+  "provenance": [
+   {
+    "anchor": "excess over the tie `= n − 2·v_K(disc K(√M̃)/K)`",
+    "commit": "8a080749",
+    "date": "2026-10-10",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.tie_excess_is_one_turn_minus_twice_the_conductor",
+  "verified_how": "framework section 64: the Eisenstein polynomial of y/pi^{(delta-1)/2} and its different; harness o026hd",
+  "via": [
+   "C.quadratic_defect",
+   "C.ramification_breaks"
+  ]
+ },
+ {
+  "from": [
+   "M.certificate_is_the_fundamental_bin"
+  ],
+  "provenance": [
+   {
+    "anchor": "`v(G_{n'}) = μ n' + λ` exactly for every level `n'` large enough that all zeros are deep",
+    "commit": "32ed0de9",
+    "date": "2026-10-09",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.iwasawa_weierstrass_depth_law",
+  "verified_how": "framework section 22 (Mahler series, Weierstrass preparation, Strassmann); re-derived in toolkit section 36",
+  "via": [
+   "C.newton_polygon"
+  ]
+ },
+ {
+  "from": [
+   "M.interference_rule"
+  ],
+  "provenance": [
+   {
+    "anchor": "**the pair `(K, K^c)` contributes `a_Ka_{K^c}\\,u^{−Q}\\,(1 + u^{2Q})`, `Q = Q(K)`, of valuation",
+    "commit": "500eaf61",
+    "date": "2026-10-09",
+    "file": "notes/SMOOTH_DOMAIN_TECHNIQUES_20261009.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.exact_copy_merge_by_charge",
+  "verified_how": "toolkit section 20: the interference rule with m = 2Q Delta; on the page",
+  "via": [
+   "C.ultrametric"
+  ]
+ },
+ {
+  "from": [
+   "M.exact_copy_merge_by_charge"
+  ],
+  "provenance": [
+   {
+    "anchor": "`a_K(L) = x_0^{Q(K)}\\,f_K(L)`, `f_K(L) ∈ F`:",
+    "commit": "3a653651",
+    "date": "2026-10-09",
+    "file": "notes/SMOOTH_DOMAIN_TECHNIQUES_20261009.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.merge_is_a_laurent_polynomial_in_the_turn",
+  "verified_how": "toolkit section 21: Kummer theory puts each jet in an eigenline of the level turn; on the page",
+  "via": [
+   "C.deck_descent"
+  ]
+ },
+ {
+  "from": [
+   "M.certificate_is_the_fundamental_bin"
+  ],
+  "provenance": [
+   {
+    "anchor": "`v(G) + |J|·log_2 p ≤ log_2 |N(G)| ≤ (n/2)·log_2 ( Σ_e c_e² ) ≤ n·log_2 ‖Φ_N‖_1`",
+    "commit": "67b89572",
+    "date": "2026-10-09",
+    "file": "notes/SMOOTH_DOMAIN_TECHNIQUES_20261009.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.budget_theorem_depth_plus_vanishing_phases",
+  "verified_how": "toolkit section 29: Parseval on the wound counts plus AM-GM and the product formula; on the page",
+  "via": [
+   "C.canonical_embedding"
+  ]
  }
 ]

@@ -308,6 +308,12 @@
     "commit": "2de3834f",
     "date": "2026-10-06",
     "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   },
+   {
+    "anchor": "`b² − 2a² = ∏_i (η_i² − 2) = ∏_i η_i^{(n)} = e_N(folded configuration)`",
+    "commit": "c4486b58",
+    "date": "2026-10-09",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
    }
   ],
   "read_depth": "COMMIT",
@@ -590,6 +596,12 @@
     "commit": "6e60f7af",
     "date": "2026-08-19",
     "file": "INFORMATION_CRYSTALS.md"
+   },
+   {
+    "anchor": "the only coset is the antipodal pair `ζ^a + ζ^{a + n/2}`. So at a power-of-two level the complete relation module",
+    "commit": "ec4ff88f",
+    "date": "2026-10-09",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
    }
   ],
   "read_depth": "COMMIT",

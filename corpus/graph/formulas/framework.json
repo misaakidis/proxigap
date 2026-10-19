@@ -107,6 +107,61 @@
   },
   "verified_how": "on the page (framework 369, 372); exact, no computation"
  },
+ "M.admissibility_is_a_free_action": {
+  "area": "framework",
+  "edges": [
+   {
+    "kind": "uses",
+    "to": "C.lucas_lehmer_fold"
+   },
+   {
+    "fence": "the same Chebyshev line: G'' = i(t^2 - t^-2) P_k(t^4 + t^-4) on c = eta(x^4), whose fold is c -> c^2 - 2",
+    "kind": "kin",
+    "to": "M.refl4_lucas_lehmer_form"
+   },
+   {
+    "fence": "the measured counterpart for the structured line at (32,16,3)",
+    "kind": "kin",
+    "to": "K.coding.only_symmetries_are_deck_and_one_mirror"
+   }
+  ],
+  "expr": "on eta = 2cos theta the fold is T_2(eta) = eta^2 - 2 and the frequency circle acts by the Chebyshev semigroup T_a o T_b = T_{ab} (T_{2^j} = j ticks of time, T_m for odd m the Galois sigma_m);  every nontrivial cyclic subgroup of Gamma = 1 + 4Z_2 contains the half turn 1 + n, so a configuration fixed by sigma in Gamma minus {1} contains an antipodal pair:  an admissible cosine set is invariant under no Chebyshev map other than T_{+-1}, i.e. Gamma acts freely on admissible configurations;  v(eta_a - eta_b) = 2 + nu_ab (sum to product)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "chiral points, 2-power cyclotomic tower, Gamma the principal units; the certificate is Gamma-equivariant (G(sigma K) = sigma(G(K))); quarter turn = 5^{n/8} in Gamma = cos theta -> -sin theta, so the forbidden symmetry the certificate tests is 'the cosine set equals the sine set'. The holes run sqrt2 -> 0 -> -2 -> 2 under T_2 (the backward orbit of the critical point; the nested radical 2cos(pi k/2^M) is the configuration's own fold history). The quantitative form (no element of Gamma moves an admissible configuration by less than a carry in the certificate's metric) is the forbidden-rotation hypothesis",
+  "kind": "IDENTITY",
+  "payoff": "Admissibility is freeness of the Galois action; the certificate is the order parameter of that freeness.",
+  "provenance": [
+   {
+    "anchor": "an admissible cosine set is invariant under no Chebyshev map other than `T_{±1}`",
+    "commit": "493edb4e",
+    "date": "2026-10-10",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "**Admissibility is the statement that the symmetry acts freely**",
+    "commit": "e23e8882",
+    "date": "2026-10-10",
+    "file": "notes/SMOOTH_DOMAIN_TECHNIQUES_20261009.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "Gamma": {
+    "range": "Z_2^x",
+    "role": "principal units 1 + 4Z_2, the Galois group of the chiral tower"
+   },
+   "eta": {
+    "range": "Z[zeta + zeta^-1]",
+    "role": "real coordinate 2cos theta"
+   },
+   "k": "O.refl_configuration"
+  },
+  "verified_how": "on the page (elementary; framework section 44 on 2026-10-10 and toolkit section 34 the same day, independently worded)"
+ },
  "M.almost_all_primes_is_per_pencil_at_level_256": {
   "area": "framework",
   "edges": [
@@ -740,6 +795,91 @@
   },
   "verified_how": "on the page (framework §262-§305 are symbolic only; STATE CHECKPOINT 9: untested by harness except §272)"
  },
+ "M.butterfly_digit_rule": {
+  "area": "framework",
+  "edges": [
+   {
+    "fence": "same residue-field-F_2 parity mechanism (equal-size terms always tie) applied to butterfly bins instead of merge-tree nodes",
+    "kind": "kin",
+    "to": "M.merge_rule_min_plus_parity"
+   },
+   {
+    "fence": "A gives the size of D_j, B which digits carry",
+    "kind": "kin",
+    "to": "M.butterfly_truncation_theorem"
+   }
+  ],
+  "expr": "Theorem B: a bin is minimal at stage j if v(A^{(j)}_e) = D_j;  the carry digit at stage j+1 is 1 iff the set of minimal bins is invariant under the half shift e -> e + n/2^{j+1};  after a carry the minimal set is the set of pairs, after a non-carry the set of unpaired bins;  non-minimal bins never become minimal",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "any shape, any level; h = n/2^{j+1}, v(omega - 1) = h; proof: residue field F_2 (two elements of one valuation sum deeper) and the invariant 'all stage-j valuations are multiples of 2h'",
+  "kind": "IDENTITY",
+  "payoff": "Tie-breaking becomes a symmetry test on the leading pattern at each turn.",
+  "provenance": [
+   {
+    "anchor": "The carry digit at stage `j + 1` is `1` iff the set of minimal bins at stage `j` is invariant under the half shift",
+    "commit": "f1b76dce",
+    "date": "2026-10-09",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "D_j": {
+    "range": "Z_{>=0}",
+    "role": "least valuation at stage j"
+   },
+   "n": {
+    "range": "2^M",
+    "role": "level"
+   }
+  },
+  "verified_how": "harness experiments/o026gp_radix2_butterfly.py claim 3 (n = 64, 12 sets, every stage, including the identity of the new minimal set)"
+ },
+ "M.butterfly_truncation_theorem": {
+  "area": "framework",
+  "edges": [
+   {
+    "fence": "the Boolean depth theorem reads the lowest odd up-set parity in F_2[Z]/(Z^N); Theorem A says the zero question lives entirely in the first (integer) stage",
+    "kind": "kin",
+    "to": "M.depth_theorem"
+   }
+  ],
+  "expr": "Theorem A: stage 0 c_e = u_e - u_{e+n} (e < n), stage j+1 A^{(j+1)}_e = A^{(j)}_e + omega_{j+1} A^{(j)}_{e + n/2^{j+1}} (omega_{j+1} = zeta^{n/2^{j+1}});  D_j := min_e v(A^{(j)}_e) = v(G) rounded down to a multiple of n/2^j;  in particular G = 0 iff the stage-0 integer vector is 0, and no later stage creates or destroys a zero",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "any shape, any level n = 2^M; the bins of stage j are the coordinates of G over Z[omega_j], whose prime has valuation d = n/2^j; proof by the integral unitriangular change of basis zeta^e <-> pi^e (the values v(B_k) + k are distinct). The theorems lane's content law Theta26 is Theorem A at stage 1",
+  "kind": "IDENTITY",
+  "payoff": "All accident content lives at stage 0 in the time domain; finer stages only measure the size of a nonzero certificate.",
+  "provenance": [
+   {
+    "anchor": "**Theorem A (truncation): turns measure, they do not decide.**",
+    "commit": "f1b76dce",
+    "date": "2026-10-09",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "D_j": {
+    "range": "Z_{>=0}",
+    "role": "least valuation among the stage-j bins"
+   },
+   "G": "O.refl_certificate",
+   "c_e": "O.reduced_imbalance",
+   "n": {
+    "range": "2^M",
+    "role": "level"
+   }
+  },
+  "verified_how": "harness experiments/o026gp_radix2_butterfly.py claim 2 (12 sets at n = 64, every stage)"
+ },
  "M.byte_law": {
   "area": "framework",
   "edges": [
@@ -1043,6 +1183,315 @@
   "verified_how": "none that survives (retracted §345.2)",
   "why_closed": "§345.2: the halving was applied to the scoreboard's C(128, 62), which is the census of pencils TUNED to a fixed defect, for which rotation is not a symmetry; the invariance identity itself stands for monomial pencils (M.monomial_pencil_rotation_invariance). STATE's open item 'sets or distinct gammas' was reopened and then settled by counting in framework §351.3: for p > 2^249 all but a 2^-4 fraction of free-row pencils have all C(128, 62) ratios distinct. Do not cite 2^123.5, 'margin >= 4.5 bits' or 'the window moves down one bit'."
  },
+ "M.certificate_as_difference_of_folded_hole_chords": {
+  "area": "framework",
+  "edges": [
+   {
+    "fence": "R +- sqrt2 S = CD/prod sigma, AB/prod sigma there is the same Pell-factor/hole-chord dictionary; this node adds the quarter-turned products and the A calA - B calB form",
+    "kind": "kin",
+    "to": "M.ladders_are_pell_coordinates"
+   },
+   {
+    "fence": "two identities called 'hole square' in the same note: this is the square of the four holes zeta_8^{1,3,5,7}; that one is a quarter-turn pair's partner running over mu_4",
+    "kind": "kin",
+    "to": "M.hole_square_identity"
+   }
+  ],
+  "expr": "H_m = prod_i (x_i - zeta_8^m), X = prod x_i:  P_+ = (-1)^N X^{-1} H_1 H_7, P_- = (-1)^N X^{-1} H_3 H_5;  folded hole chords A = H_1 H_5 = prod(x_i^2 - i), B = H_3 H_7 = prod(x_i^2 + i), AB = prod(x_i^4 + 1);  P_+ tau P_+ = u H_7^2 A, P_+ tau P_- = u H_1^2 B, P_- tau P_+ = u H_5^2 B, P_- tau P_- = u H_3^2 A;  8G = u [A (H_7^2 S_7 + H_3^2 S_3) - B (H_1^2 S_1 + H_5^2 S_5)] = u (A calA - B calB);  tau exchanges A <-> (-1)^N B, so G vanishes identically on quarter-turn-symmetric configurations",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "N odd, n >= 16 (tau fixes zeta_8 and sqrt2); u = (-1)^N X^{-1} tau(X^{-1}) a unit; S_m bilinear forms in the truncated Pell values. The hole square: the four Pell factors are its edges, A and B its diagonals (the folded hole chords to +-i). The four terms have equal depth (v(H_m) = N, v(A) = v(B) = 2N), so the mirror relation is a cancellation statement among them. NOT M.hole_square_identity (B5), which lets a quarter-turn partner run over the four points w in {+-1, +-i}",
+  "kind": "IDENTITY",
+  "payoff": "The certificate as the difference of the two diagonals of the hole square: the tau-oddness made termwise.",
+  "provenance": [
+   {
+    "anchor": "`8G = u·[ A·(H_7² S_7 + H_3² S_3) − B·(H_1² S_1 + H_5² S_5) ]`",
+    "commit": "1ee28bb4",
+    "date": "2026-10-10",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "`P_+ = (−1)^N X^{−1} H_1 H_7`",
+    "commit": "1ee28bb4",
+    "date": "2026-10-10",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "it vanishes identically on a configuration symmetric under the quarter turn",
+    "commit": "91277310",
+    "date": "2026-10-10",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "A,B": {
+    "range": "Z[zeta], depth 2N each",
+    "role": "folded hole chords"
+   },
+   "G": "O.refl_certificate",
+   "H_m": {
+    "range": "Z[zeta]",
+    "role": "potential of the configuration at the hole zeta_8^m"
+   },
+   "tau": {
+    "range": "Gal",
+    "role": "quarter turn x -> ix"
+   }
+  },
+  "verified_how": "harness experiments/o026gu_pell_leading_forms.py claim 6 (seconds; levels 32 and 64, exact; a sign error in the first gate-passing commit 93cd4b75 was corrected in 52469951; the section text lands in 1ee28bb4)"
+ },
+ "M.certificate_is_a_determinant_of_two_pell_vectors": {
+  "area": "framework",
+  "edges": [
+   {
+    "fence": "the inner-product form is this determinant after the quarter turn",
+    "kind": "kin",
+    "to": "M.certificate_is_twice_the_fold_plane_inner_product"
+   },
+   {
+    "fence": "the later derivative/Wronskian form of the same determinant",
+    "kind": "kin",
+    "to": "M.twist_free_transfer"
+   },
+   {
+    "fence": "determinant of two Pell vectors; mod 2 it is the Pell Wronskian -- wired at merge (gap backfill 6)",
+    "kind": "kin",
+    "to": "M.certificate_mod2_is_a_pell_wronskian"
+   }
+  ],
+  "expr": "G_N = i (-1)^{(N-1)/2} [ Q~_2(eta) Q_1^-(xi) - Q~_2^-(xi) Q_1(eta) ],  Q~_2^- = Q_2^- - (N-1) Q_1^-:  the area spanned by the real Pell vector (alphabet eta_i = x_i + 1/x_i at the hole Y^2 = 2) and the imaginary one (xi_i = x_i - 1/x_i at Y^2 = -2), vanishing when they are parallel;  Q_1 = sum_{j odd} 2^{(N-j)/2} F_j (F_j = e_1 e_{j-1} - e_j), Q_2 = sum_{m even} 2^{(N-1-m)/2} K_m (K_m = e_3 e_m - e_2 e_{m+1});  five points: G_5/i = det(w,u) + 12 det(v,u) - 2(w_eta v_xi + w_xi v_eta) + 8 u_eta u_xi - 16 v_eta v_xi and v(G_5) = min(v(det(w,u)), 2n + v(w) + v(v))",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "N odd, n >= 16; the quarter turn swaps the alphabet and the hole (tau Q_1 = +-i Q_1^-(xi)); u = F_5, v = F_3, w = K_4; the five-point depth law is [T] on all 1792 five-point configurations at level 32 (determinant wins 768, cross term 1024). Refined later (framework section 194) to a Wronskian of the cosine Pell vector against the shifted one; [X] section 60 on section 59: the pair-sum product does NOT vanish on couples (that configuration was inadmissible)",
+  "kind": "IDENTITY",
+  "payoff": "The certificate as a 2x2 determinant of Pell vectors at the two holes; the five-point lemma reduced to three symmetric forms.",
+  "provenance": [
+   {
+    "anchor": "`G_N = i·(−1)^{(N−1)/2}·[Q̃_2(η)·Q_1^−(ξ) − Q̃_2^−(ξ)·Q_1(η)]`",
+    "commit": "ba4116f6",
+    "date": "2026-10-10",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "`G_5/i = det(w, u) + 12·det(v, u) − 2(w_ηv_ξ + w_ξv_η) + 8u_ηu_ξ − 16v_ηv_ξ`",
+    "commit": "ba4116f6",
+    "date": "2026-10-10",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "G_N": "O.refl_certificate",
+   "Q_j": {
+    "range": "Z[eta]",
+    "role": "Pell coordinates in the real alphabet"
+   },
+   "Q_j^-": {
+    "range": "Z[xi]",
+    "role": "Pell coordinates in the imaginary alphabet at Y^2 = -2"
+   }
+  },
+  "verified_how": "harness experiments/o026gz_pell_determinant.py claims 1-2 (about 1 min; all 1792 five- and 1024 seven-point configurations at level 32, 21 configurations at 64 with N = 5, 7, 9)"
+ },
+ "M.certificate_is_the_fundamental_bin": {
+  "area": "framework",
+  "edges": [
+   {
+    "fence": "both are Parseval on the Galois orbit; this node is the energy of the antisymmetric part of the wound counts, that one the residue of the energy mod (1 - zeta); no deduction between them",
+    "kind": "kin",
+    "to": "M.parseval_is_the_ramified_residue"
+   },
+   {
+    "fence": "bin 2c' = the certificate of the squared configuration one level down is the identity the octave rule's level reading uses; the rule itself is measured, this is exact",
+    "kind": "kin",
+    "to": "M.octave_rule"
+   }
+  ],
+  "expr": "G = Phi_N(zeta^k) = sum_{e in Z/2n} u_e zeta^e = g_K(zeta),  u_e = sum_{alpha.k = e mod 2n} Phi_alpha (the wound counts):  G is bin 1 of the length-2n DFT of u;  bins c = 1 mod 4 are the Galois twins, c = 3 mod 4 the mirrors (sign change), bin 2c' at length 2n is the level-n/2 certificate of X^2;  sum_{c odd} |g_K(zeta^c)|^2 = n sum_{e<n} |u_e - u_{e+n}|^2;  an accident (G = 0 at every chiral twin) is u half-turn periodic, i.e. the stage-0 vector c_e = u_e - u_{e+n} vanishes",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "any odd N, level n = 2^M, zeta = zeta_{2n}, chiral k_j = 1 mod 4 in distinct Klein classes, Phi_N the universal certificate polynomial (exponents in [-4,4], every exponent sum = 2 mod 4, so every wound exponent is 2 mod 4); <0>. The stage-0 vector c_e is the refl4 lane's reduced imbalance D_r (same vector, two names). Inverse DFT costs M + 1 halvings, one per butterfly stage",
+  "kind": "IDENTITY",
+  "payoff": "Turns a nonlinear certificate into one linear Fourier reading of an integer vector: an accident becomes antipodal balance of integer wound counts.",
+  "provenance": [
+   {
+    "anchor": "The certificate is the **fundamental Fourier coefficient** of",
+    "commit": "f1b76dce",
+    "date": "2026-10-09",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "bin `2c′` at length `2n` is bin `c′` at length `n`, the certificate of the squared configuration `X^2`",
+    "commit": "f1b76dce",
+    "date": "2026-10-09",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "`Σ_{c\\ \\rm odd}|g_K(ζ^c)|^2 = n·Σ_{e<n}|u_e − u_{e+n}|^2`",
+    "commit": "f1b76dce",
+    "date": "2026-10-09",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "G": "O.refl_certificate",
+   "c_e": "O.reduced_imbalance",
+   "g_K": {
+    "range": "Z[i][z, 1/z]",
+    "role": "level-free shape polynomial Phi_N(z^{k_1},...,z^{k_N})"
+   },
+   "k": "O.refl_configuration",
+   "u_e": {
+    "range": "Z[i] with i written as z^{n/2}",
+    "role": "wound count: integer coefficient sum of g_K over exponents = e mod 2n"
+   }
+  },
+  "verified_how": "harness experiments/o026gp_radix2_butterfly.py claims 1 and 7 (about 10 s; exact in Z[zeta] at n = 64, N = 5, 7: the butterfly equals the direct certificate, even bins are the lower levels)"
+ },
+ "M.certificate_is_twice_the_fold_plane_inner_product": {
+  "area": "framework",
+  "edges": [
+   {
+    "kind": "equivalent-to",
+    "provenance": [
+     {
+      "anchor": "**the certificate is twice the fold-plane inner product of the two Pell coordinates**",
+      "commit": "519faca4",
+      "date": "2026-10-10",
+      "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.certificate_norm_times_trace",
+    "verified_how": "Tr(q_2 sigma q_1) = 2<q_1, q_2> and 2(N-1) N(q_1) = 2(N-1)<q_1, q_1>; on the page, harness o026gv claim 1"
+   },
+   {
+    "fence": "an antipodal pair acts by a shear perpendicular to q_1, invisible to this inner product",
+    "kind": "kin",
+    "to": "M.antipodal_pair_is_a_shear"
+   }
+  ],
+  "expr": "G = 2u <q_1, q~_2>,  q~_2 = q_2 + (N-1) q_1,  u = zeta_n^{1 + n/4},  <x, y> = (x sigma y + y sigma x)/2 = A_x A_y - zeta_{n/2} B_x B_y;  so v(G) = n + v(T~), T~ = <q_1, q~_2> = <q_1, q_2> + (N-1) N(q_1), on every configuration;  the perpendicular to q_1 is zeta_n q_1, and G = 0 iff q~_2 in K zeta_n q_1;  M~ := -N(q_1) N(q~_2)/zeta_{n/2} = N(q~_2 sigma q_1 / zeta_n) is a square in K iff q~_2 has the norm class of the perpendicular (the accident read in K^x/K^{x2}, order 2^{n/4 + 2})",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "N odd, n >= 16, Pell coordinates q_j = Q_j/zeta one rung down, K = Q(zeta_{n/2}). The shear q_2 -> q~_2 leaves det(q_1, q~_2) = det(q_1, q_2) and moves only the adjacent leg. N = 3: q~_2 = 0 and G = 0 (all 448 three-point configurations at level 32), which is why the committees are committees of five. [X] (section 57 on sections 25 and 47): the 'regular / exceptional regime' was the shadow of the shear -- trace and constant term can tie and cancel, (5,13,45,61,85,117,121) at 64 has v(G) = 220 > n + v(<q_1,q_2>)",
+  "kind": "IDENTITY",
+  "payoff": "One adjacent leg carries the whole depth: no case split, and the accident is a right angle in a flat plane.",
+  "provenance": [
+   {
+    "anchor": "**the certificate is twice the fold-plane inner product of the two Pell coordinates**",
+    "commit": "519faca4",
+    "date": "2026-10-10",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "`v(G) = n + v(T̃)` on every configuration `[P]`/`[T]`",
+    "commit": "6d80af8e",
+    "date": "2026-10-10",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "iff `q̃_2` has the *same norm class* as the perpendicular",
+    "commit": "6d80af8e",
+    "date": "2026-10-10",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "<,>": "O.fold_plane",
+   "G": "O.refl_certificate",
+   "N": {
+    "range": "odd >= 3",
+    "role": "number of points"
+   },
+   "q_j": {
+    "range": "O.fold_plane",
+    "role": "Pell coordinates one rung down"
+   }
+  },
+  "verified_how": "harness experiments/o026gv_fold_plane_angle.py claim 1 (seconds; levels 32, 64) and experiments/o026gw_square_class.py claims 1 and 6 (about 40 s; all 2816 five- and seven-point configurations at level 32, 300 random at level 64)"
+ },
+ "M.chebyshev_aliasing_certificate_condition": {
+  "area": "framework",
+  "edges": [
+   {
+    "fence": "the same certificate condition: refl4_closed_form is its power-sum image after the main draft's descent removes the full orbits; no new equivalence proof here",
+    "kind": "kin",
+    "to": "M.refl4_closed_form"
+   },
+   {
+    "kind": "uses",
+    "to": "C.lucas_lehmer_fold"
+   }
+  ],
+  "expr": "nodes = roots of T_N (16 | N, H = N/2), agreement set K (|K| = H + 1), error set E, P_+- = W_E(+-cos pi/4) = b +- sqrt2 a:  K is a certificate  <=>  w_{H-4}(P_+ - P_-) = sqrt2 (w_{H-3} - w_{H-1})(P_+ + P_-)  <=>  w_{H-4} a = (w_{H-3} - w_{H-1}) b,  w_j the Chebyshev coefficients of the error locator W_E;  only the four top coefficients w_{H-4..H-1} overflow under reduction mod T_N (T_2(c_0) = 0 silences one);  P_+-(E) P_+-(K) = W_all(+-c_0) = 2^{1-N}",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "Chebyshev form of the refl4 main draft (sections 2, 10.1): K certificate iff J_K(c_0) = J_K(-c_0), J_K the interpolant of sqrt2 T_H T_4 on K; char 0. The identities are [P]; non-vanishing of the relation for a non-even K is NOT proved here. The level enters only as Chebyshev aliasing of four modes; the full polygon's product 2^{1-N} is 'the origin of the 2-adic rigidity in one line'. After the main draft's descent through the full orbits the same condition is M.refl4_closed_form",
+  "kind": "EQUATION",
+  "payoff": "The refl4 certificate in the Chebyshev-coefficient frame: the level enters only as aliasing of four modes.",
+  "provenance": [
+   {
+    "anchor": "`w_{H−4}\\,a = (w_{H−3} − w_{H−1})\\,b`",
+    "commit": "a8ee820a",
+    "date": "2026-10-09",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "`P_±(E)·P_±(K) = 2^{1−N}`",
+    "commit": "a8ee820a",
+    "date": "2026-10-09",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "so the certificate is the aliasing of exactly four Chebyshev coefficients",
+    "commit": "ce7382a5",
+    "date": "2026-10-09",
+    "file": "notes/SMOOTH_DOMAIN_TECHNIQUES_20261009.md"
+   },
+   {
+    "anchor": "w_{H−4}\\,(P_+ − P_−) = \\sqrt2\\,(w_{H−3} − w_{H−1})\\,(P_+ + P_−)",
+    "commit": "ce7382a5",
+    "date": "2026-10-09",
+    "file": "notes/SMOOTH_DOMAIN_TECHNIQUES_20261009.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "K": "O.refl_configuration",
+   "N": {
+    "range": "16 | N",
+    "role": "number of Chebyshev nodes"
+   },
+   "a,b": {
+    "range": "Z[sqrt2]-combinations",
+    "role": "Pell vector of the error locator at the holes"
+   },
+   "w_j": {
+    "range": "Q(sqrt2)",
+    "role": "Chebyshev coefficients of the error locator W_E"
+   }
+  },
+  "verified_how": "identities on the page; numeric check harness experiments/o026gp_radix2_butterfly.py claim 9 (100 random error sets at N = 32, relative error < 1e-4; the note's text says 200 sets, < 1e-6)"
+ },
  "M.chiral_point_one_click": {
   "area": "framework",
   "edges": [
@@ -1190,6 +1639,62 @@
    }
   },
   "verified_how": "on the page (framework §262-§305 are symbolic only; STATE CHECKPOINT 9: untested by harness except §272)"
+ },
+ "M.committee_expansion_with_spectator_weights": {
+  "area": "framework",
+  "edges": [
+   {
+    "kind": "uses",
+    "to": "M.five_pair_factorisation"
+   },
+   {
+    "fence": "the parity law reads this expansion mod the residue field",
+    "kind": "kin",
+    "to": "M.committee_parity_law"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "78fcfced",
+    "file": "experiments/o026gx_committee_expansion.py",
+    "kind": "COMPUTATION",
+    "measures": "the remainder of the committee expansion against the certificate",
+    "null": "none (exact valuations)",
+    "scale": "levels 32 and 64 for N = 7, level 64 for N = 9; sampled configurations",
+    "verdict": "v(remainder) >= floor + n + 32 in every case; v(G_N) <= floor + 48 there"
+   }
+  ],
+  "expr": "G_N = sum_{|S| = 5} G_5(S) prod_{k not in S} w_k + R,  w_k = x_k^{-2} - x_k^2 = i eta_k tau(eta_k) (depth exactly 4),  with v(R) >= 4N + n + E_min + n + 32 in every checked case while v(G_N) <= 4N + n + E_min + 48;  every committee term has depth exactly 4N + n + E(S)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "levels 32, 64 (N = 7) and 64 (N = 9); the remainder bound is certified only in the checked range (an excess beyond n + 32 would need R); sign (-1)^{(N-5)/2} if eta_k tau(eta_k) replaces w_k. Mechanism [D]: Pell coordinates are power series in the turn Y^2 = 2 with symmetric-form coefficients of decreasing degree; Y-form Q_1 = [P L_1]_Y, Q~_2 = [P L~_2]_Y, L~_2 = -T_3(-Y) + (N-3) L_1(Y). Predicted by the N = 7 unit orbits (outsider weight +-2, M.hole_shifted_weyl_unit_orbits). The tier law built on it is M.committee_parity_law; the one-turn gap reduction of the even tier is retracted (framework section 79, d26c1f6b)",
+  "kind": "EQUATION",
+  "payoff": "Reduces every N to sums of five-point certificates with spectator weights; the committee floor is then immediate.",
+  "provenance": [
+   {
+    "anchor": "`G_N ≡ Σ_{|S|=5} G_5(S)·∏_{k∉S} w_k`",
+    "commit": "78fcfced",
+    "date": "2026-10-10",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "MEASURED",
+  "symbols": {
+   "E_min": {
+    "range": "Z",
+    "role": "energy of the cheapest five-point committee"
+   },
+   "G_5": "O.refl_certificate",
+   "G_N": "O.refl_certificate",
+   "w_k": {
+    "range": "depth 4",
+    "role": "spectator weight of a point outside the committee"
+   }
+  },
+  "verified_how": "harness experiments/o026gx_committee_expansion.py (seconds; levels 32/64, N = 7, 9)"
  },
  "M.configuration_torsion_is_skew_schur": {
   "area": "framework",
@@ -1808,6 +2313,192 @@
   },
   "verified_how": "on the page (sign changes of G(X) and G(-X))"
  },
+ "M.dft_is_chord_vandermonde_times_sierpinski": {
+  "area": "framework",
+  "edges": [
+   {
+    "fence": "that node is the valuation formula in the chord basis; this one is the matrix factorisation behind it and its p-adic face",
+    "kind": "kin",
+    "to": "M.fold_basis_depth_frame"
+   },
+   {
+    "fence": "the unitriangular survivor M^{tensor kappa} is S",
+    "kind": "kin",
+    "to": "M.anf_is_the_transform"
+   }
+  ],
+  "expr": "V = T S^T:  the DFT matrix V_{ek} = zeta^{ek} = the generalised Vandermonde in nested chords T_{em} = prod_{b in m}(zeta^{e 2^b} - 1) times the 0/1 Sierpinski matrix S_{ek} = [k subset e] (det 1, S_n = [[1,1],[0,1]]^{tensor M});  all 2-adic weight sits in T, none in S;  at a twin, G mod p_j = sum_k s_k prod_{b in k}(omega_j^{2^b} - 1) with the same fold sums s_k on unit chords;  Walsh: H^{tensor M} = S diag-triangular((-2)^{popcount k})",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "n = 2^M; p = 1 mod 2n for the twin reduction; exact over Z. Two worlds sharing only the Sierpinski gasket: Walsh (Z/2)^M (every fold costs one turn, carry-free) and Pascal Z/2^M (a fold at scale b costs 2^b, carries). The chord-product valuation formula itself is M.fold_basis_depth_frame",
+  "kind": "IDENTITY",
+  "payoff": "Separates the 2-adic face (orthogonal chord basis) from the p-adic face (general position) of one transform.",
+  "provenance": [
+   {
+    "anchor": "one factorisation: `V = T·Sᵀ`, the DFT matrix `V_{ek} = ζ^{ek}` equals the generalised Vandermonde",
+    "commit": "1aa6cedb",
+    "date": "2026-10-09",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "`H^{⊗M} = S · (triangular with diagonal (−2)^{popcount k})`",
+    "commit": "db5e784e",
+    "date": "2026-10-09",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "S": {
+    "range": "unimodular over Z",
+    "role": "Sierpinski matrix [k subset e]"
+   },
+   "V": {
+    "range": "M_n(Z[zeta])",
+    "role": "DFT matrix"
+   },
+   "s_k": {
+    "range": "Z",
+    "role": "fold sums sum_{e superset k} c_e"
+   }
+  },
+  "verified_how": "on the page (exact over Z); consistent with harness experiments/o026gp_radix2_butterfly.py claim 4"
+ },
+ "M.dft_unipotent_at_two_semisimple_at_p": {
+  "area": "framework",
+  "edges": [
+   {
+    "fence": "every point of the domain is 1 mod q is the same fact read on the DFT matrix",
+    "kind": "kin",
+    "to": "K.cyclotomic.domain_is_one_point"
+   },
+   {
+    "fence": "(h,1,1) at 2 against (1,1,h) at r is the same split read on the decomposition numbers",
+    "kind": "kin",
+    "to": "K.crystalline.the_two_primes_are_opposite"
+   },
+   {
+    "fence": "Hadamard rank one mod 2 is the length-2 case",
+    "kind": "kin",
+    "to": "M.anf_is_the_transform"
+   }
+  ],
+  "expr": "the length-2n DFT matrix F (FF* = 2n I): over Z_2[zeta] every root of unity is 1 mod pi, so F = J (all ones) mod pi, rank one, UNIPOTENT; v(det F) = n^2(M+1) with symmetric Smith form d_i + d_{2n+1-i} = n(M+1); every eigenvalue +-sqrt(2n), +-i sqrt(2n) and every Gauss sum has the same valuation (n(M+1)/2, nM/2);  over F_p, p = 1 mod 2n, F is the NTT, semisimple and nonsingular on the primitive part, and an accident is one linear condition mod p (heuristically 1/p)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "n = 2^M; p prime = 1 mod 2n; classical. Accidents at 2 are structural (decided by the ultrametric), at p statistical. Same fact as the toolkit's three fibres of mu_{2n}: smooth circle over C, etale circle over F_p, fat point F_2[x]/(x-1)^{2n} over F_2 (DFT = Cartier duality, perfect at p, degenerate at 2), and the 2-adic flag of index-2 steps against n p-adic hyperplanes of index p, each 2-adic ball sliced in proportion 1/p",
+  "kind": "IDENTITY",
+  "payoff": "Why the prize has two halves: the same matrix is unipotent at 2 (a theorem) and generic at p (a count).",
+  "provenance": [
+   {
+    "anchor": "`F ≡ J` (all ones), rank one, **unipotent**; `\\det F` has valuation",
+    "commit": "791f47c8",
+    "date": "2026-10-09",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "over `\\mathbb F_2` a *fat point*",
+    "commit": "a2bbcc2b",
+    "date": "2026-10-09",
+    "file": "notes/SMOOTH_DOMAIN_TECHNIQUES_20261009.md"
+   },
+   {
+    "anchor": "**every ball of the `2`-adic flag is sliced by every `p`-adic hyperplane in the same proportion `1/p`.**",
+    "commit": "479eb9f2",
+    "date": "2026-10-09",
+    "file": "notes/SMOOTH_DOMAIN_TECHNIQUES_20261009.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "F": {
+    "range": "M_{2n}(Z[zeta])",
+    "role": "DFT matrix of length 2n"
+   },
+   "n": {
+    "range": "2^M",
+    "role": "level"
+   },
+   "p": {
+    "range": "p = 1 mod 2n",
+    "role": "prize prime"
+   }
+  },
+  "verified_how": "on the page (classical; exact valuation counts); no harness"
+ },
+ "M.digit_fold_identity": {
+  "area": "framework",
+  "edges": [
+   {
+    "fence": "the shift by zeta_n = 1 + u is rule 60; the fold is its decimated step",
+    "kind": "kin",
+    "to": "M.rule_60"
+   },
+   {
+    "fence": "the depth is again a first odd position, here of adjacent digit pairs",
+    "kind": "kin",
+    "to": "M.depth_theorem"
+   }
+  ],
+  "expr": "half turn sigma on u-expansions (u = zeta_n - 1): (sigma f)_m = sum_{j>=m} (-1)^j C(j,m) 2^{j-m} f_j, so (Tr f)_m / 2 = [m even] f_m - (-1)^{m+1}(m+1) f_{m+1} + sum_{j>=m+2} (-1)^j C(j,m) 2^{j-m-1} f_j = [m even](f_m + f_{m+1}) mod (1+i);  with z = q_2 sigma(q_1) and z' its normalisation: v(G) = [v(z) - v(z')] + n + v(A'), v(A') = 2 j*, j* the first even position whose digit pair (g_{j*}, g_{j*+1}) differs in unit status;  first layer empty iff every pair carries iff g = (1+u) h(u^2)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "level-n field, u-digits in Z[i] truncated below n/4. Carries move down in position and up in layers: the first turn of the chain is pure two-digit matching, beyond it only universal Pascal injections. [X] (section 32, same day, 36042f44): the trace depth v(A') is NOT the excess (at level 32 five points c_z = 48, v(A') = 36 with excess 0) -- the missing bound is relative to the committee prediction. The depth formula assumed the constant term deeper than the trace; the shear (M.certificate_is_twice_the_fold_plane_inner_product) removes the case split. Cellular-automaton form (section 45): shift = rule 60, the fold = decimated rule 60",
+  "kind": "IDENTITY",
+  "payoff": "Reduces the certificate's depth to the first broken digit pair of one explicit element.",
+  "provenance": [
+   {
+    "anchor": "hence `(Tr f)_m / 2 ≡ [m even]·(f_m + f_{m+1}) mod (1 + i)`",
+    "commit": "08713df3",
+    "date": "2026-10-09",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "`v(G) = [v(z) − v(z')] + n + v(A')`",
+    "commit": "08713df3",
+    "date": "2026-10-09",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "is not the excess: `v(G) = c_z + n + v(A')` with",
+    "commit": "36042f44",
+    "date": "2026-10-09",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "The first-layer output is empty iff every pair carries iff `g = (1 + u)·h(u²)` for some row `h`",
+    "commit": "7624c736",
+    "date": "2026-10-10",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "G": "O.refl_certificate",
+   "f": {
+    "range": "Z[i][u]/(u^{n/4})",
+    "role": "element of the level-n field in u-digits"
+   },
+   "j*": {
+    "range": "[0, n/4)",
+    "role": "first broken even digit pair"
+   },
+   "z": {
+    "range": "Q(zeta_n)",
+    "role": "Pell product q_2 sigma(q_1)"
+   }
+  },
+  "verified_how": "harness experiments/o026gt_digit_fold.py claims 1-4 (under a minute; levels 32, 64, 128; held in every sample); the staircase and automaton forms on the page"
+ },
  "M.digit_formula_for_records": {
   "area": "framework",
   "edges": [
@@ -2072,6 +2763,12 @@
     "commit": "25e038cd",
     "date": "2026-10-10",
     "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "chord valuation is the number of `2`-power torsion points the chord kills",
+    "commit": "32ed0de9",
+    "date": "2026-10-09",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
    }
   ],
   "read_depth": "NOTE",
@@ -2195,6 +2892,117 @@
    "Q": "O.true_horizon_minor"
   },
   "verified_how": "on the page (framework 374.1); harness experiments/o026tf_exact_half_horizon16.py (~15 s) for the censuses"
+ },
+ "M.excess_at_most_one_carry_over_the_floor": {
+  "area": "framework",
+  "edges": [
+   {
+    "fence": "an early costume of that question with too small a constant",
+    "kind": "kin",
+    "to": "Q.refl_depth_bound"
+   }
+  ],
+  "expr": "(R') with one carry: v(G) <= 4N + n + E_min + kappa(j) + (n - nu'_max), i.e. the excess over the energy floor never reaches a full turn; 'a cancellation that survives a full turn of depth would make the configuration symmetric under the level turn, so no cancellation survives a full turn'      [REFUTED at conductor 256]",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the 'one carry' constant of the framework's section-9 proof attempt (steps 1-3 theorems, step 4 in pieces, step 5 assumes route ties cannot stack to a full carry), of the renormalisation closure H(s) (section 20), of 'the carry chain stops within one turn' (section 31), of FOLD_CALCULUS XIII/XIII-bis and of the toolkit's bounded-excess C(d) carries (sections 10, 17, 25). It is the successor of the discussion lane's (R) e_n <= n - nu_max (discussion 44.5, refuted at 45.0 for two or more couples). Recorded as a tombstone because it was the stated missing theorem in four notes. NOT the Hensel one-turn bound over the TIE (M.hensel_one_turn_bound_over_the_tie), which is proved and unaffected",
+  "killed_by": "896b5595",
+  "kind": "INEQUALITY",
+  "provenance": [
+   {
+    "anchor": "This gives (R′): `v(G) ≤ 4N + n + E_{\\min} + κ(j) + (n − ν′_{\\max})`, hence `G ≠ 0`.",
+    "commit": "92cda585",
+    "date": "2026-10-09",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "the missing theorem (§30) is that the carry chain across layers stops within one turn",
+    "commit": "7c128923",
+    "date": "2026-10-09",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "configuration symmetric under the level turn; admissibility is the absence of that symmetry; so no cancellation survives a full turn.",
+    "commit": "1ecb02c1",
+    "date": "2026-10-09",
+    "file": "notes/FOLD_CALCULUS_20261009.md"
+   },
+   {
+    "anchor": "exceeds its ground state (the most spread committee) by at most `C(d)`",
+    "commit": "ce7382a5",
+    "date": "2026-10-09",
+    "file": "notes/SMOOTH_DOMAIN_TECHNIQUES_20261009.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "REFUTED",
+  "status": "CONJ",
+  "superseded_by": "M.excess_at_most_one_turn_plus_a_constant",
+  "symbols": {
+   "E_min": {
+    "range": "Z",
+    "role": "cheapest committee energy"
+   },
+   "G": "O.refl_certificate",
+   "excess": "O.depth_excess"
+  },
+  "verified_how": "none -- asserted as the missing theorem, refuted by the interim conductor-256 census (toolkit section 40)",
+  "why_closed": "toolkit section 40 [X] (2026-10-10): at conductor 256 seven-point configurations reach excess 144 = n + 16 over the floor, so the bound must carry a constant beyond one turn; FOLD_CALCULUS XIII-bis amended in the same commit"
+ },
+ "M.excess_at_most_one_turn_plus_a_constant": {
+  "area": "framework",
+  "edges": [
+   {
+    "fence": "the next constant tried (seven points, 2n - 16), refuted for N >= 11",
+    "kind": "kin",
+    "to": "M.excess_bound_2n_minus_16_every_N"
+   },
+   {
+    "fence": "the section-109 replacement for this bound, also refuted",
+    "kind": "kin",
+    "to": "M.content_bound_one_turn_above_floor"
+   }
+  ],
+  "expr": "excess over the floor <= n + c with c an absolute constant (c >= 16 at conductor 256), uniformly in N and the horizon      [REFUTED: the excess grows linearly in the level]",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the toolkit's correction of the one-carry form (section 40) and the framework's 'constants n/2 at 32, at least n + 20 at 64, n + 16 at 128, not yet pinned' (section 53); restated in FOLD_CALCULUS XIII. Refuted 2026-10-11: dilation towers reach 3n/4 - 8 at 256, the maxima are 2n - 16 at 64 and n + 16 at 128, the nine-point skeleton reaches 19n/16 (M.maximal_skeleton_dilation_law); the framework's tier-gap reduction E'_odd <= n + c was retracted the day before (section 79, d26c1f6b). The reachable shape is excess <= alpha n + c (Q.refl_depth_bound). Recorded as a tombstone because the census-backed n + 16 reads like a stable constant",
+  "killed_by": "fe9ac92a",
+  "kind": "INEQUALITY",
+  "provenance": [
+   {
+    "anchor": "`144 = n + 16`",
+    "commit": "896b5595",
+    "date": "2026-10-10",
+    "file": "notes/SMOOTH_DOMAIN_TECHNIQUES_20261009.md"
+   },
+   {
+    "anchor": "configurations with excess `144 = n + 16` over the energy prediction, so the bound reads *one turn plus a constant*",
+    "commit": "896b5595",
+    "date": "2026-10-10",
+    "file": "notes/FOLD_CALCULUS_20261009.md"
+   },
+   {
+    "anchor": "the observed extremes are `n/2` at level `32`, at least `n + 20` at level `64` and",
+    "commit": "198b43c5",
+    "date": "2026-10-10",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "REFUTED",
+  "status": "CONJ",
+  "symbols": {
+   "c": {
+    "range": ">= 16",
+    "role": "claimed absolute constant"
+   },
+   "excess": "O.depth_excess"
+  },
+  "verified_how": "none -- a conjectured constant; refuted by the dilation and nine-point constructions recorded in FOLD_CALCULUS XIII [X]",
+  "why_closed": "FOLD_CALCULUS XIII [X] (2026-10-11, from framework section 178 addendum): an absolute constant is refuted; the excess grows linearly in the level (3n/4 - 8 dilation towers at 256, maxima 2n - 16 at 64 and n + 16 at 128); the reachable statement has the shape excess <= alpha n + c"
  },
  "M.excess_bound_2n_minus_16_every_N": {
   "area": "framework",
@@ -2825,6 +3633,58 @@
   },
   "verified_how": "§253: harness experiments/o026so_forces.py (~5 min, exact; null = random sections, 19/20000 in the kernel vs periodic 256/256); §312: on the page"
  },
+ "M.fold_plane_norm_form_one_digit_from_euclidean": {
+  "area": "framework",
+  "edges": [
+   {
+    "kind": "uses",
+    "to": "C.quadratic_defect"
+   },
+   {
+    "kind": "uses",
+    "to": "O.fold_plane"
+   }
+  ],
+  "expr": "d = zeta_{n/2} = 1 + pi (pi a uniformiser of K):  X^2 - d Y^2 = (X^2 - Y^2) - pi Y^2;  in the tie case t = T~/(dD) in K, m = v_K(t) >= 1 (excess 4m), M~/D^2 = 1 - d t^2, t = pi^m t_0:  v(1 - t_0^2 d) = 1 exactly (v(1 - t_0^2) >= 2 by the residue field, v(d - 1) = 1), so for m < e - 1 the unit 1 - d t^2 has an odd digit at 2m + 1, delta = 2m + 1, K(sqrt M~)/K ramified and excess over the tie = 4m = 2(delta - 1)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "K = Q_2(zeta_{n/2}), e = n/4; m < e - 1 for the ramified case; at m = 0 a tie never has excess 0; at m = e - 1 the two competing terms both have valuation 2e - 1 and cancel (square or unramified; the boundary lemma decides square). [X] inline (written by the section-66 commit 6fb8628f): 'at m >= e Hensel gives a square' is wrong at m = e (1 - dt^2 = 1 + 4w, the unramified class; Hensel needs m >= e + 1), closed by the 4*odd law (m odd, e even)",
+  "kind": "IDENTITY",
+  "payoff": "The dichotomy's mechanism in one line: the plane's -1 is one digit from 1.",
+  "provenance": [
+   {
+    "anchor": "`X² − dY² = (X² − Y²) − πY²`",
+    "commit": "57bf46cc",
+    "date": "2026-10-10",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "(wrong at `m = e`: there `1 − dt² = 1 + 4w` with `w` a unit",
+    "commit": "6fb8628f",
+    "date": "2026-10-10",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "K": {
+    "range": "e = n/4",
+    "role": "Q_2(zeta_{n/2})"
+   },
+   "d": {
+    "range": "1 + pi_K",
+    "role": "zeta_{n/2}, the fold plane's -1 up to sign"
+   },
+   "t": {
+    "range": "K",
+    "role": "T~/(dD), the cotangent of the fold-plane angle"
+   }
+  },
+  "verified_how": "harness experiments/o026he_defect_geometry.py claims 1-2 (about 30 s; all 1792 five- and 1024 seven-point configurations at level 32, 200 at 64); the m = e correction checked directly by experiments/o026hf_conjugation_parity.py (about 15 s)"
+ },
  "M.fold_telescope_distinct_ratios": {
   "area": "framework",
   "edges": [
@@ -3301,6 +4161,54 @@
   },
   "verified_how": "harness experiments/o026tq_kummer_shift_dichotomy.py (~3 s)"
  },
+ "M.hensel_one_turn_bound_over_the_tie": {
+  "area": "framework",
+  "edges": [
+   {
+    "kind": "uses",
+    "to": "C.quadratic_defect"
+   },
+   {
+    "fence": "this bound is over the tie, not over the floor",
+    "kind": "kin",
+    "to": "K.method.two_results_are_called_excess"
+   }
+  ],
+  "expr": "tie case (v(zeta_{n/2} D^2) = v(M~), D = det(q_1, q~_2)):  T~^2 = -zeta_{n/2}(M~ - D^2), so excess over the tie = v(G) - n - w~ = (1/2)[v(M~ - D^2) - v(M~)];  if the unit part of M~ is NOT a square in K = Q_2(zeta_{n/2}) then excess over the tie <= n (one turn), uniformly in N and the horizon;  in the square case M~ = m^2: T~^2 = -zeta_{n/2}(m - D)(m + D), excess = delta for delta <= n and (delta + n)/2 beyond (delta the relative closeness of D to m), and G = 0 iff D = +-m",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "K totally ramified of degree e = n/4 over Q_2; a unit is a square once it is 1 mod pi_K^{2e+1} (local square theorem). The excess here is over the TIE w~ = v(q_1) + v(q~_2), NOT O.depth_excess over the floor (the two differ by w~ - 4N - E_min). Square case <=> zeta_n q_1 q~_2 is a scalar two rungs down times a rotation x/sigma x (Hilbert 90), and then the excess is the depth of the sine of that rotation. Sharpened by M.square_class_dichotomy (non-squares stop at n - 12; squares have excess >= n - 4). Data (o026gv claim 4): both cases occur, e.g. (5,21,25,93,117) at 64 has excess 68 > 64 (a square); every tied excess = 4 mod 8",
+  "kind": "INEQUALITY",
+  "payoff": "The first uniform bound of the right shape obtained from structure rather than from the archimedean budget.",
+  "provenance": [
+   {
+    "anchor": "If the unit part of `M = −N(q_1)N(q_2)/ζ_{n/2}` is not a square in `Q_2(ζ_{n/2})`, then in the tie case",
+    "commit": "f4eeb325",
+    "date": "2026-10-10",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "D": {
+    "range": "K",
+    "role": "odd channel det(q_1, q~_2), the anti-certificate"
+   },
+   "G": "O.refl_certificate",
+   "K": {
+    "range": "e = n/4",
+    "role": "Q_2(zeta_{n/2})"
+   },
+   "M~": {
+    "range": "K^x",
+    "role": "-N(q_1)N(q~_2)/zeta_{n/2}"
+   }
+  },
+  "verified_how": "on the page (local square theorem); data harness experiments/o026gv_fold_plane_angle.py claim 4"
+ },
  "M.hole_calculus": {
   "area": "framework",
   "expr": "adding a point: r'_j = r_j + x r_{j-1}, so every hole [w, w + g) of a record row is eroded by one cell from its LEFT edge (r'_w = x r_{w-1}); removing a point turns a hole into a geometric stretch of ratio -x; a complete sub-polygon of order d multiplies the row by 1 - c X^d (holes of width d - 1 at spacing d);  E = G minus {x}, xi = x^{l0}: q_{k l0 + i} = (-x)^i C_k, C_k = sum_{k' <= k} c_{k'} xi^{k - k'} = c_k + xi C_{k-1}",
@@ -3346,6 +4254,62 @@
    }
   },
   "verified_how": "on the page; hand check at N = 16, l0 = 2, t = 5, window [3, 5]: conditions C_1 = xi + f_1 = 0 and c_2 = 0, and C_1 = 0 says the two intact pairs form a coset of mu_4 (a structural condition); no harness"
+ },
+ "M.hole_shifted_weyl_unit_orbits": {
+  "area": "framework",
+  "edges": [
+   {
+    "fence": "explains the factor S(sigma) of valuation 20 of that node as the forced cancellation among sixteen unit orbits",
+    "kind": "kin",
+    "to": "M.five_pair_factorisation"
+   },
+   {
+    "kind": "about",
+    "to": "Q.vanishing_patterns_of_phi7"
+   }
+  ],
+  "expr": "of the 178 symmetric-group orbits of Phi_5 exactly 16 have unit content (coefficient 2 x a unit of Z[i]): the hole shifts rho - 4*1_T of the Weyl vector rho = (4,3,2,1,0) with t_1 = t_5, coefficients 2i(+-1, +-5, +-25);  G = 2i sum_T m_T(X) mod 4;  each unit orbit is a Vandermonde mod 2, so v(m_T(S)) = E(S) while E(S) < n and v(G_5) = n + E(S) + 20, the hole energy 20 being the forced cancellation among the sixteen",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "N = 5; Phi_5 has 8602 monomials, exponents in [-4,4], content exactly 2, every exponent sum = 2 mod 4. N = 7: 32 of 624 orbits have unit content, each a hole-shifted Weyl five-pattern plus two outsider entries +-2 (scratch orbits7.py, about 10 min, NOT committed); uniformity in N is [C]. [X] above one fold (E(S) >= n) the orbit basis fails for the leading term (m_T = det + 2*(odd permutations), 15 of 25 sets at n = 64): do not use additive bases for the leading term",
+  "kind": "IDENTITY",
+  "payoff": "Identifies the theorems lane's mod-4 shadow with a sum of hole-shifted Weyl monomials and explains the constant 20.",
+  "provenance": [
+   {
+    "anchor": "Exactly `16` orbits have unit content (coefficient `2 × ` unit of `\\mathbb Z[i]`), and they are",
+    "commit": "92cda585",
+    "date": "2026-10-09",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "`Φ_7` has `624` orbits and exactly `32` with unit content",
+    "commit": "a8ee820a",
+    "date": "2026-10-09",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "**Above one fold the orbit basis fails** `[X]` as a basis for the leading term.",
+    "commit": "92cda585",
+    "date": "2026-10-09",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "E": {
+    "range": "sum_{a<b} 2^{v_2(k_a - k_b)}",
+    "role": "tree energy of the five points"
+   },
+   "G": "O.refl_certificate",
+   "m_T": {
+    "range": "Z[x^{+-1}]",
+    "role": "monomial symmetric function of a hole-shifted Weyl exponent"
+   }
+  },
+  "verified_how": "exact orbit enumeration of Phi_5; harness experiments/o026gp_radix2_butterfly.py claims 5 and 8 (about 10 s; 20 random admissible five-sets at n = 128 with E < n); the N = 7 count is a scratch run not in the repository"
  },
  "M.hole_square_identity": {
   "area": "framework",
@@ -3572,6 +4536,137 @@
    }
   },
   "verified_how": "on the page (ultrametric digit recursion, ~20 lines; no harness)"
+ },
+ "M.interference_rule": {
+  "area": "framework",
+  "edges": [
+   {
+    "fence": "the same two-term rule appears there inside a composite node (v(zeta^a + zeta^{a'}) = 2^{v_2(a - a' - h)}); this node is the rule on its own",
+    "kind": "kin",
+    "to": "M.carries_jump_a_turn"
+   },
+   {
+    "fence": "the energy is a sum of exactly these chord valuations",
+    "kind": "kin",
+    "to": "M.ultrametric_energy"
+   }
+  ],
+  "expr": "v(1 + zeta^m) = 2^{v_2(m + n)}  (zeta = zeta_{2n}, v(2) = n),  infinite iff m = n mod 2n;  swap factor: two monomials exchanged by transposing points s, t (d = alpha_s - alpha_t, Delta = k_s - k_t) contribute Phi_alpha zeta^{alpha.k}(1 + zeta^{d Delta}), of valuation 2^{v_2(d Delta + n)}",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "level 2n = 2^{M+1}; opposite phasors cancel exactly, a quarter turn apart (m = n/2) gives 1 + i of valuation n/2, an eighth turn n/4. Antipodal pair Delta = n: 1 + (-1)^d (zero for odd d, a full carry for even d -- the merge law); couple Delta = n/2: half-carry n/2 for odd d, zero for d = 2 mod 4, full carry for d = 0 mod 4; a pair at tree depth r < M - 1: 2^r 2^{v_2 d} below the carry. NOT the atom's ruler v(2/(1 - zeta^m)) of M.atom_and_its_ruler",
+  "kind": "IDENTITY",
+  "payoff": "The single local rule from which the swap factor, the merge law, the tree energy and the couple cost follow.",
+  "provenance": [
+   {
+    "anchor": "`v(1 + ζ^m) = 2^{v_2(m + n)}`, infinite exactly when `m ≡ n \\pmod{2n}`.",
+    "commit": "f1b76dce",
+    "date": "2026-10-09",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "`Φ_αζ^{α·k}(1 + ζ^{dΔ})`, of valuation `2^{v_2(dΔ + n)}` by the interference rule",
+    "commit": "f1b76dce",
+    "date": "2026-10-09",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "m": {
+    "range": "Z/2n",
+    "role": "angular separation of two phasors"
+   },
+   "n": {
+    "range": "2^M",
+    "role": "level"
+   },
+   "zeta": {
+    "range": "Q(zeta_{2n})",
+    "role": "primitive 2n-th root of unity"
+   }
+  },
+  "verified_how": "harness experiments/o026gp_radix2_butterfly.py claim 6 (every m at the harness level) and claim 5 (Phi_5 symmetric under every transposition)"
+ },
+ "M.iwasawa_weierstrass_depth_law": {
+  "area": "framework",
+  "edges": [
+   {
+    "kind": "uses",
+    "to": "C.newton_polygon"
+   },
+   {
+    "fence": "Coleman/Iwasawa theory is the classical home of this power series; that record verified only the norm operator",
+    "kind": "kin",
+    "to": "L.coleman_norm_operator"
+   },
+   {
+    "fence": "the same Newton-slope criterion: one series for every level -- wired at merge (gap backfill 6)",
+    "kind": "kin",
+    "to": "M.one_series_newton_polygon"
+   },
+   {
+    "kind": "uses",
+    "to": "C.clear_at_infinity"
+   }
+  ],
+  "expr": "G_n = F_k(zeta_{2n} - 1);  F_k = 2^mu P(T) U(T) (P distinguished of degree lambda = #zeros in |T| < 1, U a unit);  v(G_n) = mu n + sum_{alpha: P(alpha)=0} v(pi_n - alpha) in level units, each term 1 for zeros deeper than the level-n shell, n v_2(alpha) < 1 for shallow ones, >= 1 on the shell;  hence v(G_n) = mu n + lambda for every n >= n_0(k);  mu(k), lambda(k) are locally constant on {F_k != 0} in Z_2^N, and v(G_n(k)) depends only on k mod 2n",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "fixed solenoid configuration k, F_k != 0 (true once G_n != 0 at one horizon); n_0(k) is NOT uniform in k and NOT the birth level: the toolkit's claim that v(G_n) = mu n + lambda holds from the first admissible level was retracted (6cc085ea): (13,17,37,61,93,237,241), first admissible at 64, has excess 96 there and 80 from 128 on (a zero on the birth shell). Accidents occur only at finitely many small horizons (the lambda zeros, each on one shell); a finite-level accident is a cancellation between different turns of the depth helix, possible only along a Newton segment of slope exactly -1/n (Kapranov; framework section 24 -- the same criterion as the discussion lane's one-series Newton polygon), while near-coincidences deep in the disc cost one digit each (section 27). Classical: Mahler, Weierstrass preparation, Strassmann",
+  "kind": "ASYMPTOTIC",
+  "payoff": "'Fine at infinity, accidents when truncated' as a theorem: no accident beyond a finite horizon, the order conserved along the tower.",
+  "provenance": [
+   {
+    "anchor": "`v(G_{n'}) = μ n' + λ` exactly for every level `n'` large enough that all zeros are deep",
+    "commit": "32ed0de9",
+    "date": "2026-10-09",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "**Theorem 1 (smoothness: the invariants are locally constant)**",
+    "commit": "7fd1e896",
+    "date": "2026-10-10",
+    "file": "notes/SMOOTH_DOMAIN_TECHNIQUES_20261009.md"
+   },
+   {
+    "anchor": "**Theorem 2 (no accidents at infinity; conservation of the order)**",
+    "commit": "7fd1e896",
+    "date": "2026-10-10",
+    "file": "notes/SMOOTH_DOMAIN_TECHNIQUES_20261009.md"
+   },
+   {
+    "anchor": "`(13, 17, 37, 61, 93, 237, 241)` is first admissible at level `64`",
+    "commit": "6cc085ea",
+    "date": "2026-10-10",
+    "file": "notes/SMOOTH_DOMAIN_TECHNIQUES_20261009.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "F_k": "O.iwasawa_element",
+   "G_n": "O.refl_certificate",
+   "k": "O.refl_configuration",
+   "lambda": {
+    "range": "Z_{>=0}",
+    "role": "order: degree of the distinguished polynomial"
+   },
+   "mu": {
+    "range": "Z_{>=0}",
+    "role": "content of F_k"
+   },
+   "n": {
+    "range": "2^M",
+    "role": "level"
+   }
+  },
+  "verified_how": "on the page (classical Weierstrass/Strassmann, re-derived twice: framework section 22 on 2026-10-09 and toolkit section 36 on 2026-10-10); the birth-level qualification by harness experiments/o026hh_level_independence.py claim 5 (about 50 s)"
  },
  "M.krawtchouk_jet_one_vertex": {
   "area": "framework",
@@ -3931,6 +5026,12 @@
     "commit": "1923a734",
     "date": "2026-10-17",
     "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "**the (O3) floor is the budget theorem**",
+    "commit": "c21273bb",
+    "date": "2026-10-10",
+    "file": "notes/SMOOTH_DOMAIN_TECHNIQUES_20261009.md"
    }
   ],
   "read_depth": "NOTE",
@@ -3956,6 +5057,68 @@
    }
   },
   "verified_how": "harness experiments/o026td_norm_bound.py (~90 s, fpylll for the small fields): Parseval checked numerically on 40+ cases, BabyBear/Goldilocks relation vectors recomputed, p | N(alpha) by resultant with Phi_128; the computed values from o026sz (~100 s); corollaries on the page (framework 368)"
+ },
+ "M.level32_seven_point_census": {
+  "area": "framework",
+  "edges": [
+   {
+    "fence": "the same census one level up: maximal excess n + 48, all G != 0",
+    "kind": "kin",
+    "to": "M.level64_seven_point_excess_census"
+   },
+   {
+    "fence": "the uniform excess n/2 is the even-cheapest-tier case of the parity law",
+    "kind": "kin",
+    "to": "M.committee_parity_law"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "df339cc7",
+    "file": "experiments/o026gr_lift_rigidity.py",
+    "kind": "COMPUTATION",
+    "measures": "v(G), content, Lucas order and cheapest-committee count of every admissible seven-point set at n = 32; lift dependence at n = 64",
+    "null": "none (exhaustive, exact valuations)",
+    "scale": "n = 32: all 1024 seven-point sets (and 200 sampled five-point sets); n = 64: N = 5, 7, 9 class sets, 40 per size, all 2^N lifts",
+    "verdict": "v(G) = 140 on 1024/1024; couple-free class sets lift-independent; couple-rich ones lift-dependent"
+   }
+  ],
+  "expr": "all 1024 admissible seven-point sets at n = 32: v(G) = 140 (content 4, Lucas order 12, odd pattern of size 4, E_min = 64, an EVEN number of cheapest committees), excess exactly 16 = n/2 over 4N + n + E_min;  n = 64, N = 15 of the 16 chiral classes: v(G) = 268 for every missing class and every choice of lifts, excess 80 = n + 16",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "level 32 exhaustive (seven points fill seven of the eight chiral classes: the prize rate in miniature); five-point sets obey the five-point lemma (v in {116, 124, 132}); the saturation case is sampled (6 x 3 in the harness, 16 x 12 scratch); Galois permutes the missing classes transitively. Decompositions [D]: 140 = 32 + (3*32 + 12), 268 = 64 + (3*64 + 12). [X] same day (d5e4aeef): lift-independence of v(G) for ALL sparse sets is false -- the two-couple 7-set (5,21,25,33,37,53,61) at n = 64 takes 204 and 228; true on every couple-free class set tested, lift-dependent in couple-rich ones (13 classes with six couples take 252, 268, 276). Reading the excess against an absolute constant is superseded (the excess grows linearly in the level)",
+  "kind": "EQUATION",
+  "payoff": "At the miniature of the prize rate the certificate's depth is a single constant.",
+  "provenance": [
+   {
+    "anchor": "All `1024` admissible `7`-sets at `n = 32` have `v(G) = 140`: content `4`, Lucas order",
+    "commit": "df339cc7",
+    "date": "2026-10-09",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "With `N = 15` of the `16` chiral classes occupied, `v(G) = 268` for every missing class and every",
+    "commit": "df339cc7",
+    "date": "2026-10-09",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "`[X]` The first version of this bullet claimed lift-independence for all sparse sets",
+    "commit": "d5e4aeef",
+    "date": "2026-10-09",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "MEASURED",
+  "symbols": {
+   "G": "O.refl_certificate",
+   "excess": "O.depth_excess",
+   "k": "O.refl_configuration"
+  },
+  "verified_how": "harness experiments/o026gr_lift_rigidity.py (about 2 min; exhaustive at n = 32, corrected in d5e4aeef)"
  },
  "M.level64_seven_point_excess_census": {
   "area": "framework",
@@ -4804,7 +5967,7 @@
   "holds_in": [
    "G.smooth"
   ],
-  "holds_when": "N = 7 at levels 64, 128: 20 random class sets plus 216/216 peer scratch at 64, 50/52 non-seed configurations at 128 (two birth-level transients deeper by 16); 2k is the doubled configuration on the same clock (points squared, eta -> eta^2 - 2). 2-ADIC ONLY: the lighthouse form G_n(x)^2 = 2c G_{n/2}(x^2) + 4R (section 67) has no universal polynomial R (section 73: G^2 - 2c G_f is never divisible by 4 as a polynomial in eta, xi, N = 5 symbolic), and no element identity 2G(2k) = zeta^e N_sigma(G(k)) holds (section 130 [X]: the ratio has depth 0 but is not integral). Its mechanism (exact conservation of the excess in the carry-free model, section 194) lies outside this batch",
+  "holds_when": "N = 7 at levels 64, 128: 20 random class sets plus 216/216 peer scratch at 64, 50/52 non-seed configurations at 128 (two birth-level transients deeper by 16); 2k is the doubled configuration on the same clock (points squared, eta -> eta^2 - 2). 2-ADIC ONLY: the lighthouse form G_n(x)^2 = 2c G_{n/2}(x^2) + 4R (section 67) has no universal polynomial R (section 73: G^2 - 2c G_f is never divisible by 4 as a polynomial in eta, xi, N = 5 symbolic), and no element identity 2G(2k) = zeta^e N_sigma(G(k)) holds (section 130 [X]: the ratio has depth 0 but is not integral). Its mechanism (exact conservation of the excess in the carry-free model, section 194) lies outside this batch  Toolkit section 42 (2026-10-10, o026hh claims 1-5): constant along refinement from the first admissible level on 600/600 scratch and 120 harness configurations, but NOT in general: (13,17,37,61,93,237,241), first admissible at 64 (E_min = 88), has excess 96 there and 80 at 128, 256, 512 -- a birth-level transient, a zero of the Iwasawa element on the birth shell; rare (five failures in a targeted scan of 3,000 level-64 sets, all 96 -> 80).",
   "kind": "EQUATION",
   "payoff": "One of the two measured inheritance laws (with the dilation identity) on which the induction over octaves rests.",
   "provenance": [
@@ -4831,6 +5994,12 @@
     "commit": "8d3bda99",
     "date": "2026-10-10",
     "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "`(13, 17, 37, 61, 93, 237, 241)` is first admissible at level `64`",
+    "commit": "6cc085ea",
+    "date": "2026-10-10",
+    "file": "notes/SMOOTH_DOMAIN_TECHNIQUES_20261009.md"
    }
   ],
   "read_depth": "NOTE",
@@ -5528,6 +6697,66 @@
   },
   "verified_how": "on the page (framework section 69); experiments/o026hj_turn_expansion.py"
  },
+ "M.pell_mirror_relation": {
+  "area": "framework",
+  "edges": [
+   {
+    "fence": "the mirror relation is what makes the Pell product fold-odd to first order, the input of the first broken pair",
+    "kind": "kin",
+    "to": "M.digit_fold_identity"
+   },
+   {
+    "kind": "about",
+    "to": "Q.pell_mirror_relation"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "08713df3",
+    "file": "experiments/o026gt_digit_fold.py",
+    "kind": "COMPUTATION",
+    "measures": "the relation A_1A_2 = (1+w)B_1B_2 between the normalised Pell coordinates (claim 5)",
+    "null": "none (deterministic identity test per configuration)",
+    "scale": "levels 32, 64, 128; N = 5, 7; sampled configurations",
+    "verdict": "holds in every sample; the coordinates individually are not paired"
+   }
+  ],
+  "expr": "normalised Pell coordinates q_j' = A_j(w) + (1+u) B_j(w) mod the half-unit (w = u^2, A, B in F_2[w]):  A_1 A_2 = (1 + w) B_1 B_2,  i.e. r_1 r_2 = zeta_n^2 for the effective points r_j = A_j/B_j (mirror images about zeta_n), so q_1' q_2' = zeta_n (B_1 B_2 / r_1)(zeta_n + r_1)^2 is zeta_n times a unit two rungs down times a square -- the pairing of the digits",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "levels 32, 64, 128, N = 5, 7, every sample; the two coordinates are individually NOT paired and not squares. Reality alone gives c(r_j) = 1/r_j; the mirror relation between the two coordinates is not derived (section 36), and chirality (a conjugation eigenspace of dimension n/8 + 1) does not force it (framework section 71). Where also A_1 B_2 + A_2 B_1 = 0 the pairing moves one half-turn layer deeper",
+  "kind": "EQUATION",
+  "payoff": "The first-layer relation of the fold calculus; proving it makes the first layer of the digit-fold depth a theorem.",
+  "provenance": [
+   {
+    "anchor": "`A_1 A_2 = (1 + w) B_1 B_2` holds, with",
+    "commit": "3de28ff8",
+    "date": "2026-10-09",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "the mirror relation is a second, between the two coordinates, and it has not been derived",
+    "commit": "f4ddd08a",
+    "date": "2026-10-09",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "MEASURED",
+  "symbols": {
+   "q_j'": {
+    "range": "F_2[u]/(u^{n/4})",
+    "role": "normalised Pell coordinate, j = 1, 2"
+   },
+   "w": {
+    "range": "F_2[w]",
+    "role": "u^2"
+   }
+  },
+  "verified_how": "harness experiments/o026gt_digit_fold.py claim 5 (levels 32, 64, 128; every sample); no proof in the repository"
+ },
  "M.pencil_window_as_virtual_polygon": {
   "area": "framework",
   "edges": [
@@ -5949,6 +7178,47 @@
    }
   },
   "verified_how": "on the page (framework §262-§305 are symbolic only; STATE CHECKPOINT 9: untested by harness except §272)"
+ },
+ "M.renormalisation_step": {
+  "area": "framework",
+  "edges": [
+   {
+    "fence": "the fold to the complement's squares is root squaring",
+    "kind": "kin",
+    "to": "M.graeffe"
+   },
+   {
+    "fence": "the same split by parity of mode, one generation down",
+    "kind": "kin",
+    "to": "K.cyclotomic.the_butterfly_is_the_recursion_the_domain_provides"
+   }
+  ],
+  "expr": "G~_{s+1}(X) = sum_{|S| = 2^s} eps(S) A_S(X) G~_s((X minus S)^2):  the odd modes choose a committee of the current generation, the even modes are the whole problem one generation down on the folded complement, A_S a Vandermonde of the folded committee (a product of chords);  fixed point G~_0 = Schur Pfaffian bordered by the mode 1 = kernel product, nonzero on every antipode-free configuration",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "generation s: hole polynomial T_s = x^{2^s} + 1 (T_{s+1} = T_s o (x -> x^2)), kernel K_s = K_0 o phi^s, window of 2^s + 1 modes, G~_s = Pf[K_s | W_s]; exact identity, all s, N, n. Closing the induction needs the ties of generation s+1 to be resolved by the jets of generation s within the precision H(s) carries (the 'one carry' precision is the retracted absolute-constant form, M.excess_at_most_one_carry_over_the_floor)",
+  "kind": "RECURRENCE",
+  "payoff": "The only operation the renormalised proof needs; makes the induction parametric in the generation.",
+  "provenance": [
+   {
+    "anchor": "`G̃_{s+1}(X) = Σ_{|S| = 2^s}ε(S)\\,A_S(X)\\,G̃_s((X ∖ S)^2)`",
+    "commit": "d5e4aeef",
+    "date": "2026-10-09",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "G~_s": {
+    "range": "Z[zeta]",
+    "role": "generation-s certificate (Pfaffian with window W_s)"
+   },
+   "X": "O.refl_configuration"
+  },
+  "verified_how": "on the page (exact identity); no harness"
  },
  "M.richness_theorem_symmetric_functions": {
   "area": "framework",
@@ -6498,6 +7768,22 @@
  },
  "M.square_class_dichotomy": {
   "area": "framework",
+  "edges": [
+   {
+    "kind": "implies",
+    "provenance": [
+     {
+      "anchor": "the excess over the tie is `2(δ(M̃) − 1)` whenever `K(√M̃)/K` is ramified",
+      "commit": "8a080749",
+      "date": "2026-10-10",
+      "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.hensel_one_turn_bound_over_the_tie",
+    "verified_how": "non-squares stop at excess n - 12 < n, which is Hensel's one-turn bound sharpened; framework sections 64 and 71"
+   }
+  ],
   "expr": "tie case of the fold plane:  M~ is a 2-adic square in K  <=>  tie excess >= n - 4;  otherwise K(sqrt M~)/K is RAMIFIED and tie excess = 2(delta(M~) - 1) <= n - 12 (delta the quadratic defect);  the unramified class never occurs",
   "holds_in": [
    "G.smooth"
@@ -6509,6 +7795,12 @@
    {
     "anchor": "`M̃` is a square iff the tie excess is `≥ n − 4`; otherwise `K(√M̃)/K` is ramified",
     "commit": "15cbea02",
+    "date": "2026-10-10",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "the excess over the tie is `2(δ(M̃) − 1)` whenever `K(√M̃)/K` is ramified",
+    "commit": "8a080749",
     "date": "2026-10-10",
     "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
    }
@@ -6658,6 +7950,85 @@
    }
   },
   "verified_how": "harnesses experiments/o026tu_rung_three_exact.py (~2.5 min) and o026tw_sr_measurement.py (~20 s); the 2*10^7-sample run in scratch"
+ },
+ "M.staircase_branching_and_virtual_antipodes": {
+  "area": "framework",
+  "edges": [
+   {
+    "fence": "the leave-one-out locator identity is the same one-point branching, in the coding lane's even/odd locator frame",
+    "kind": "kin",
+    "to": "M.five_set_identity"
+   },
+   {
+    "fence": "the leave-one-out pair map is the branching coefficient map",
+    "kind": "kin",
+    "to": "O.Psi"
+   },
+   {
+    "fence": "the Okada/Schur-P reading and the Pfaffian form of the certificate -- wired at merge (gap backfill 6)",
+    "kind": "kin",
+    "to": "M.pfaffian_form_of_the_reflection_certificate"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "eb1c137b",
+    "file": "experiments/o026gq_schur_p_branching.py",
+    "kind": "COMPUTATION",
+    "measures": "the staircase branching identity, the Laurent branching, valuations of P_delta vs P_321",
+    "null": "none (identity check at random complex points; valuations exact)",
+    "scale": "random complex points; 12 sets at n = 64 with |X| = 4, 6, 8; 33 sets for the Laurent comparison",
+    "verdict": "identities to 1e-12 / 1e-15; v(P_delta(X)) = v(P_321(X)) on 12/12 even sets"
+   }
+  ],
+  "expr": "P_delta(X u {y}) = P_delta(X) + y P_432(X) + y^2 P_431(X) + y^3 P_421(X) + y^4 P_321(X) (delta = (4,3,2,1), all coefficients 1), P_421 = e_1 P_321;  for even |X|: P_delta(X u {y}) = P_321(X) (y^4 + e_1(X) y^3 + b_2 y^2 + b_1 y + a_0), a_0 a unit, roots -z_1..-z_4 the VIRTUAL ANTIPODES of X (e_1(Z) = e_1(X), e_4(Z) = a_0);  the next point is forbidden iff antipodal to a virtual point;  Laurent certificate: P^L_delta(X u {y}) = sum_{j=-2}^{2} y^j P^L_{delta minus j}(X)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the ordinary staircase P_delta is the hole-free certificate's 'cousin': the first version of section 12 (the gauge x^2 turns the Nimmo Pfaffian into the border, so the certificate IS P_(4,3,2,1)) is true only for N = 5 and was RETRACTED the same day for N >= 7 (ratio of bordered Pfaffians not constant); the corrected object is Okada's generalised P^L_delta with the Laurent border (x^-2,..,x^2), literature 'to verify'. v(P^L) and v(P_(4,3,2,1)) agree on 32 of 33 sets, differ on (73,61,113,57,105,89,53) (144 vs 160). |X| = 4: Z(X) = X (five-point theorem); |X| >= 6: Z(X) algebraic over Q(zeta) with denominators dividing P_321(X). Branching makes every tie even: v(P_delta(X)) = v(P_321(X)) for even |X| (12 of 12 at n = 64)",
+  "kind": "IDENTITY",
+  "payoff": "Adding a point is branching with four numbers summarising X: (Core_2) becomes 'no admissible point is the antipode of a virtual point'.",
+  "provenance": [
+   {
+    "anchor": "`P_δ(X ∪ y) = P_δ(X) + y\\,P_{432}(X) + y^2P_{431}(X) + y^3P_{421}(X) + y^4P_{321}(X)`",
+    "commit": "eb1c137b",
+    "date": "2026-10-09",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "The quartic is monic with unit constant term, so its four roots `−z_1, …, −z_4` are the **virtual antipodes** of `X`",
+    "commit": "eb1c137b",
+    "date": "2026-10-09",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "the hole-free certificate is, up to the Schur Pfaffian product, Okada's generalised Schur `P`-function",
+    "commit": "2d1df12a",
+    "date": "2026-10-09",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "The first version of this section claimed that the gauge `x^2` turns this into the border",
+    "commit": "2d1df12a",
+    "date": "2026-10-09",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "MEASURED",
+  "symbols": {
+   "P_delta": {
+    "range": "symmetric polynomials",
+    "role": "Schur P-function of the staircase (4,3,2,1), the hole-free certificate's cousin"
+   },
+   "X": "O.refl_configuration",
+   "z_i": {
+    "range": "algebraic over Q(zeta)",
+    "role": "virtual antipodes of an even configuration"
+   }
+  },
+  "verified_how": "harness experiments/o026gq_schur_p_branching.py claims 1-8 (about 20 s; identities at random complex points to 1e-12, the Laurent branching to 1e-15); valuations 12/12 and 35/36 [T]"
  },
  "M.subset_sum_ratio_map_injective": {
   "area": "framework",
@@ -7004,6 +8375,132 @@
    }
   },
   "verified_how": "on the page (heuristic counts, no harness); level 128 later computed in framework §353 (o026sz)"
+ },
+ "M.tie_excess_is_one_turn_minus_twice_the_conductor": {
+  "area": "framework",
+  "edges": [
+   {
+    "kind": "uses",
+    "to": "C.quadratic_defect"
+   },
+   {
+    "kind": "uses",
+    "to": "C.ramification_breaks"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "8a080749",
+    "file": "experiments/o026hd_quadratic_defect.py",
+    "kind": "COMPUTATION",
+    "measures": "the pair (quadratic defect of M~, excess over the tie) for every tied configuration",
+    "null": "none (exact valuations; the theorem predicts excess = 2(delta - 1) on non-squares)",
+    "scale": "level 32 all 2816 five- and seven-point configurations; level 64 150 + 150 + 60 nine-point; level 128 200 each of N = 5, 7, 9",
+    "verdict": "every non-square obeys excess = 2(delta - 1); level 32: (3,4) x256, (11,20) x512, square at 28 x1024 (five points), (3,4) x1024 (seven); level 128 defects up to 59, excess up to 116 = n - 12; the unramified class never occurs"
+   }
+  ],
+  "expr": "for delta(M~) odd < 2e:  M~ = x^2 (1 + pi_K^delta u), y/pi_K^{(delta-1)/2} uniformises K(sqrt M~) (Eisenstein X^2 + 2 pi_K^{-(delta-1)/2} X - pi_K u), v_K(disc K(sqrt M~)/K) = 2e + 1 - delta, break t = 2e - delta;  with n = 4e:  excess over the tie = 2(delta(M~) - 1) = n - 2 v_K(disc K(sqrt M~)/K)  (one turn minus twice the conductor of the quadratic character of the Pell norm product)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "ramified range (excess over the tie < n - 4), K = Q_2(zeta_{n/2}), tie case; check Q_2(sqrt3), Q_2(i), Q_2(sqrt7): delta = 1, discriminant exponent 2. Hensel's bound = 'the conductor is nonnegative'; the unramified class would sit at exactly one turn and never occurs (M.four_odd_law); five points with M~ non-square: E = w~ + 2 delta(M~) - 22. NOT a Herbrand rung over Q_2: the square class of M~ is sigma_{-1}-stable but not sigma_5-stable in 1280 of the 2816 level-32 configurations (161/180 at 64), so K(sqrt M~)/Q_2 is in general not Galois and converted times are fractional (toolkit section 42, o026hh claim 4). Leads not computed: Hilbert symbols one rung up, Hilbert reciprocity at the odd primes of the Pell norms, the norm on the unit filtration. The theorem and o026hd are a peer session's",
+  "kind": "IDENTITY",
+  "payoff": "Below n - 4 the excess over the tie is a ramification conductor: class-field theory enters the prize.",
+  "provenance": [
+   {
+    "anchor": "excess over the tie `= n − 2·v_K(disc K(√M̃)/K)`",
+    "commit": "8a080749",
+    "date": "2026-10-10",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "Level `32`, all `2816` five- and seven-point configurations: `(δ, excess) = (3, 4)` ×256, `(11, 20)` ×512 and",
+    "commit": "8a080749",
+    "date": "2026-10-10",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "in `1280` of the `2816` level-`32` configurations (`161/180` at `64`",
+    "commit": "096ffc7c",
+    "date": "2026-10-10",
+    "file": "notes/SMOOTH_DOMAIN_TECHNIQUES_20261009.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "M~": {
+    "range": "K^x",
+    "role": "-N(q_1)N(q~_2)/zeta_{n/2}"
+   },
+   "delta": {
+    "range": "odd < 2e, 2e, or infinity",
+    "role": "relative quadratic defect"
+   },
+   "e": {
+    "range": "n/4",
+    "role": "ramification index of K = Q_2(zeta_{n/2})"
+   }
+  },
+  "verified_how": "on the page (O'Meara 63A, Eisenstein different); harness experiments/o026hd_quadratic_defect.py (about 61 s); Herbrand negative by experiments/o026hh_level_independence.py claim 4"
+ },
+ "M.tie_excess_is_the_depth_of_the_cotangent": {
+  "area": "framework",
+  "edges": [
+   {
+    "fence": "the later (section 75) form: the excess over the tie is the number of digits beyond one turn in which the two 2-adic Pell angles agree",
+    "kind": "kin",
+    "to": "M.doubled_angle_excess"
+   },
+   {
+    "fence": "the hypotenuse identity is that Lagrange identity",
+    "kind": "kin",
+    "to": "M.certificate_lagrange_identity"
+   }
+  ],
+  "expr": "the Pell product z = q~_2 sigma(q_1) = T~ + zeta_n D is a right triangle of the fold plane: hypotenuse^2 N(z) = N(q_1) N(q~_2) (a product, depth exactly additive: v(hyp) = w~, never cancels), adjacent leg T~ (the certificate up to 2u), opposite leg D (the anti-certificate up to 2 zeta_n);  tan phi = D/T~, cot phi = T~/D;  in the tie case excess over the tie = v(T~) - v(D) = v(cot phi);  no tie: cot phi a unit, excess 0;  sec^2 = 1 - zeta_{n/2} tan^2, v(sin 2phi) = n + (v(T~) - w~) + (v(D) - w~)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "fold plane, tie case (excess over the tie, not over the floor). Corrections carried here: the sentence 'in the tie case the two legs have equal depth w' is corrected by framework section 149 (c7127157, 2026-10-11): the legs never tie, v(T~) - v(D) = 4 mod 8 and only D matches the hypotenuse; section 55's 'an accident is a right triangle whose hypotenuse is shorter than a leg' is RETRACTED by section 157 (857379c7, 2026-10-11): the 2-adic triangle obeys Cauchy-Schwarz (|T|, |D| <= |h| on 60 configurations at 64), an accident is the adjacent leg shrinking while the opposite leg matches the hypotenuse",
+  "kind": "IDENTITY",
+  "payoff": "Excess over the tie = depth of a cotangent: the cleanest statement of what the prize bounds in the fold-plane frame.",
+  "provenance": [
+   {
+    "anchor": "the tangent of the fold-plane angle of the Pell product is the anti-certificate over the certificate",
+    "commit": "7056fcf1",
+    "date": "2026-10-10",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "certificate over the tie is `v(T) − v(D) = v(cot φ)`: **the excess is the depth of the cotangent",
+    "commit": "7056fcf1",
+    "date": "2026-10-10",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "so its depth is exactly additive, `v(hyp) = w = v(q_1) + v(q_2)`",
+    "commit": "757a4687",
+    "date": "2026-10-10",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "G": "O.refl_certificate",
+   "phi": {
+    "range": "2-adic angle",
+    "role": "fold-plane angle of the Pell product"
+   },
+   "z": {
+    "range": "O.fold_plane",
+    "role": "Pell product q~_2 sigma(q_1)"
+   }
+  },
+  "verified_how": "on the page (exact identities); consistent with harness experiments/o026gv_fold_plane_angle.py; the leg corrections by scratch triangle.py (60 configurations at 64) recorded in framework sections 149 and 157"
  },
  "M.top_window_lemma": {
   "area": "framework",
@@ -7413,6 +8910,50 @@
   },
   "verified_how": "on the page (framework 379.3)",
   "why_closed": "framework 379: the random maximum is 2^129.7, above the budget; replaced by the second-moment framing (M.second_moment_accident_bound). On STATE checkpoint 13's do-not-repeat list."
+ },
+ "M.unit_dft_kernel_is_the_accident_space": {
+  "area": "framework",
+  "edges": [
+   {
+    "fence": "the conductor-8 panel is the bottom of the same character decomposition",
+    "kind": "kin",
+    "to": "C.character_panel"
+   },
+   {
+    "fence": "the eigenbasis reading of 'an accident is a half-turn-periodic wound vector'",
+    "kind": "kin",
+    "to": "M.certificate_is_the_fundamental_bin"
+   }
+  ],
+  "expr": "on functions on the odd residues of Z/n (n = 2^M): F chi = g(chi) conj(chi) for primitive chi (g(chi)^2 = chi(-1) n), F chi = 0 for imprimitive chi;  the unit DFT has rank n/4 and its kernel is the span of the imprimitive characters = the functions invariant under m -> m + n/2 = the accident space;  G vanishes at one chiral twin iff every primitive Lagrange resolvent u^(chi) of the wound counts vanishes",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "n = 2^M; wound counts live on the corners = 2 mod 4 of the 2n-clock, i.e. after halving on the units of Z/n; classical (Gauss sums); scratch gauss.py at n = 64: 16 primitive, 16 imprimitive",
+  "kind": "IDENTITY",
+  "payoff": "Accident space as an eigenspace: (Core_2) says the wound counts always have a primitive component.",
+  "provenance": [
+   {
+    "anchor": "its kernel is the span of the imprimitive characters, which is exactly the space of functions invariant under",
+    "commit": "791f47c8",
+    "date": "2026-10-09",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "chi": {
+    "range": "mod 2^M",
+    "role": "Dirichlet character mod n"
+   },
+   "u": {
+    "range": "Z",
+    "role": "wound counts on the unit corners"
+   }
+  },
+  "verified_how": "classical identities on the page; scratch gauss.py (n = 64), not in the repository"
  },
  "M.valence_at_least_two_per_class": {
   "area": "framework",

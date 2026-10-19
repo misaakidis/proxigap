@@ -410,6 +410,12 @@
     "commit": "bfc20210",
     "date": "2026-08-20",
     "file": "LANDING_DIGITAL.md"
+   },
+   {
+    "anchor": "`(1 + π)^n + 1`, an Eisenstein polynomial, so `π^n = −2·(unit)`",
+    "commit": "32ed0de9",
+    "date": "2026-10-09",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
    }
   ],
   "read_depth": "NOTE",
