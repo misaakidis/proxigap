@@ -1,6 +1,6 @@
 # The fold as the clock: a mechanical framing of the answer point, the primes as screens, and the shape of a closing proof
 
-> **Read first (2026-10-19):** §13 the explicit Jacobi sums of order 256 of F_r (computed), §14 elliptic surfaces placed, §15 spirals, Green–Tao and the BGK reduction, §16 the observed patterns and the inverse-theorem framing, §20 the Mauduit–Rivat framework (carry = pairing lemma, Fourier property = BGK, measured; 20.4 corrected), §21 primality tests, GRH, transference; §22 the AKS ring (the prize prime is AKS's excluded case, introspection = symmetry); §23 tweaks and extensions ranked by what becomes provable; §32 no reduction to RH (GRH controls sums over primes, Weil–Deligne needs positive dimension, the elementary equivalents need all denominators; shared shape only); §31 the spectral-gap route attempted (value of the minor has bond dimension 28, its zero indicator has bond dimension equal to the number of zeros: no transfer matrix for the count); §30 signs (Jacobi-sum normalisation law J(chi,psi) = chi(4) J(chi,chi) is the 2-adically pinned associate; Weyl sums at the model are real sums of Gauss periods with random signs, full multiplicative spectrum flat); §29 intuition stated plainly; §28 the three regimes of the radius (Johnson proved; 146–256 queries size-only not refuted; 131–146 needs primality) and the fold as an isothermal process; §27 geometric series = Fourier property at Fermat primes (exact), the Fermat toy theorem (first-moment hyperplane has zero accidents, quadric random), Theodorus, GRH placed; §26 the generalised conjecture (G0–G4: moment-map transversality, local rule, independence, Fourier property) and the Dirichlet-frequency lemma (max-type bounds are 2 bits short at the horizon); §25 the transfer-matrix form abelianised (accidents = first B+1 moments of the hole set on a weight-(A+B+1) hypersurface; PTE/Vinogradov reading; Parseval deficit r^{(B+1)/2}); §24 "four-term" corrected (rank-four quadric in the e-vector; the Weyl-product claims of 20.3/21.4 withdrawn) and (L1) stated; 16.4(b) the near-exact mechanism at degree-two primes; §12 is the proof attempt on the conjecture (averaged form proved, single prime not); §11 is the handoff; §10.7 the conjecture (orbit level per §10.37); §10.11 the field-uniformity lemma that every proposed proof must pass; §10.37 the exact Poisson measurement.
+> **Read first (2026-10-19):** §13 the explicit Jacobi sums of order 256 of F_r (computed), §14 elliptic surfaces placed, §15 spirals, Green–Tao and the BGK reduction, §16 the observed patterns and the inverse-theorem framing, §20 the Mauduit–Rivat framework (carry = pairing lemma, Fourier property = BGK, measured; 20.4 corrected), §21 primality tests, GRH, transference; §22 the AKS ring (the prize prime is AKS's excluded case, introspection = symmetry); §23 tweaks and extensions ranked by what becomes provable; §33 FLT: mirror image (global easy here, local hard), descent = fold, Kummer = Stickelberger, Wieferich-type certificate absent, Wiles architecture = inverse theorem + non-existence; §32 no reduction to RH (GRH controls sums over primes, Weil–Deligne needs positive dimension, the elementary equivalents need all denominators; shared shape only); §31 the spectral-gap route attempted (value of the minor has bond dimension 28, its zero indicator has bond dimension equal to the number of zeros: no transfer matrix for the count); §30 signs (Jacobi-sum normalisation law J(chi,psi) = chi(4) J(chi,chi) is the 2-adically pinned associate; Weyl sums at the model are real sums of Gauss periods with random signs, full multiplicative spectrum flat); §29 intuition stated plainly; §28 the three regimes of the radius (Johnson proved; 146–256 queries size-only not refuted; 131–146 needs primality) and the fold as an isothermal process; §27 geometric series = Fourier property at Fermat primes (exact), the Fermat toy theorem (first-moment hyperplane has zero accidents, quadric random), Theodorus, GRH placed; §26 the generalised conjecture (G0–G4: moment-map transversality, local rule, independence, Fourier property) and the Dirichlet-frequency lemma (max-type bounds are 2 bits short at the horizon); §25 the transfer-matrix form abelianised (accidents = first B+1 moments of the hole set on a weight-(A+B+1) hypersurface; PTE/Vinogradov reading; Parseval deficit r^{(B+1)/2}); §24 "four-term" corrected (rank-four quadric in the e-vector; the Weyl-product claims of 20.3/21.4 withdrawn) and (L1) stated; 16.4(b) the near-exact mechanism at degree-two primes; §12 is the proof attempt on the conjecture (averaged form proved, single prime not); §11 is the handoff; §10.7 the conjecture (orbit level per §10.37); §10.11 the field-uniformity lemma that every proposed proof must pass; §10.37 the exact Poisson measurement.
 
 *2026-10-18. Discussion note. No new theorem. Tags as in `AGENTS.md`; `[D]` derived reading, `[C]` conjecture, `[P]`/`[T]` cite the
 place where the repository proves or computes the fact. Sources: `STATE.md` CHECKPOINT 13, `notes/CLOSING_PROOF_ASSEMBLY_20261018.md`
@@ -2118,3 +2118,44 @@ signs of `Λ(n)` (Möbius) cancel to the square root in every window, the conjec
 Weyl sums cancel to the square root at one prime. Neither is known to reduce to the other, and the only theorem that proves a
 square-root sign cancellation of this kind at a single prime is Weil's, on varieties, which the problem is not. **The prize is not proved,
 and it is not conditional on the Riemann hypothesis in any form I can state.**
+
+## 33. What transfers from Fermat's Last Theorem `[D]`, 2026-10-19 (on the question "what can we transfer from Fermat's last theorem?")
+
+**33.1 The two problems are mirror images.** FLT's hypothesis, `x^p + y^p = z^p` in `Z`, is *global*: unique factorisation propagates it to
+every prime at once, which is what every method from Kummer to Wiles exploits (`x + ζ^i y` are coprime ideals, hence `p`-th powers; the
+Frey discriminant is a `p`-th power, hence the `p`-torsion representation is unramified outside `2p`; Sophie Germain reduces modulo an
+auxiliary `2p + 1` where `p`-th powers are few; Wieferich and Kummer–Mirimanoff turn a solution into congruences `2^{p−1} ≡ 1 mod p²`).
+FLT's *local* problem, solutions mod `q`, is easy: the Fermat curve has genus `(p−1)(p−2)/2` and Weil gives points for `q` large. The prize
+is the other way round: its global problem, the exact zeros in characteristic zero, is done (Laurent's theorem on torsion points, the
+multiplicative Manin–Mumford, playing the role Faltings plays for Fermat: the solutions are unions of torsion cosets, the antipodal
+unions, 10.11), and its local problem, the accidents at the single prime `r`, is the whole difficulty, with no variety for Weil to act on.
+An accident is one congruence at one prime and propagates nowhere; nothing global follows from it, so nothing of the global machinery
+applies. That is the first and main transfer: a negative one, with the reason.
+
+**33.2 What does transfer, item by item.** (i) *Fermat's descent* (exponent 4, halving) is the fold: the exact half is proved by induction
+on the conductor, the Hensel dichotomy and the pairing lemma (§§381–391), which is infinite descent on the polygon tower. Used. (ii)
+*Kummer's ideals and the class group* of `Q(ζ)`: the Stickelberger factorisation of the Jacobi sums and their computation (§13), the role
+of the class number of `Q(ζ_{256})` (Weber, 27.5) in whether `𝔭_r` is principal, and the regular/irregular dichotomy (10.12: the field half
+as "index of irregularity ≤ √r") are Kummer's theory applied to the problem's ring. Used, and it describes the prime, not the count.
+(iii) *Wieferich, Mirimanoff, Sophie Germain:* the shape of a **computable necessary condition** for a counterexample, a single congruence
+at the prime implied by any solution, verified false by computation. This is exactly the certificate the prize lacks (10.23, 17.3), and
+it exists for FLT because the hypothesis is global; for the accidents the only global reformulation is the average over primes, whose
+"certificate" is the mass bound (12.2), which does not see one prime. (iv) *Faltings* transfers as Laurent, the torsion-coset version:
+finiteness and classification of the exact solutions. Done. (v) *Mason–Stothers* (FLT over function fields by Wronskians) is a depth
+tool, and accidents are depth one (10.24). Nothing. (vi) *Modularity* (10.39, 14): the accident count is the constant term of an Eisenstein
+object, not a cusp form; Ramanujan–Deligne says nothing about constant terms. Nothing.
+
+**33.3 The transfer that matters: the shape of Wiles's proof.** Wiles did not attack `x^p + y^p = z^p`; he proved a general structure
+theorem (semistable elliptic curves are modular) and FLT fell out through Frey–Ribet–Mazur: *a counterexample would force an object (a
+weight-2 newform of level 2) that does not exist.* The prize's proof, if it exists, has the same two-step shape, and the campaign has
+located both steps: **step one is the inverse theorem of 16.2** (an excess of accidents at `𝔭_r` forces a structured family inside the
+accident set, the analogue of "the Frey curve is modular, so the representation comes from a form"), and **step two is the
+non-existence of structured families at a split prime of a prime field** (symmetric families give accidents only at primes with nontrivial
+decomposition group, 16.4(b), and there is no subfield, the analogue of "level 2 carries no form"). Step two is in hand. Step one is the
+field half, and it is an inverse theorem at square-root strength (26, 29.3), where the known inverse theorems (Gowers–Green–Tao,
+Bourgain–Katz–Tao) are of the right shape and the wrong strength. Wiles's further lesson is also the campaign's: the general statement
+(G0, the transversality of the moment map of a small multiplicative subgroup) is not harder than the special case, because the special
+case has no additional structure to use (conservation of excess, 10.1; the flat spectra of 10.29, 17.6, 30.2). So what FLT transfers is
+the **architecture** (structure theorem + non-existence) and the **warning** (prove the general theorem; the special case is not
+easier), and what it does not transfer is any technique, because every technique of FLT lives on the global side, and the prize's
+difficulty is entirely local. **The prize is not proved.**
