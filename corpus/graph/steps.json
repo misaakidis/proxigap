@@ -7361,5 +7361,355 @@
    "C.conic_peeling",
    "C.incidence"
   ]
+ },
+ {
+  "from": [
+   "M.flip_is_a_blaschke_factor"
+  ],
+  "provenance": [
+   {
+    "anchor": "Δ_j(E_S) = Σ_{T ⊆ S} (−2)^{|T|} · τ_{ΣT} Δ_{j−|T|}(E ∖ T)",
+    "commit": "bade3b38",
+    "date": "2026-10-16",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.flip_jet_expansion",
+  "verified_how": "iterating the single-flip identity over the flip set gives the (-2)^{|I|} removal expansion; §253 checks the mod-8 truncation exactly (o026so)",
+  "via": [
+   "C.anf_ladder"
+  ]
+ },
+ {
+  "from": [
+   "M.flip_jet_expansion"
+  ],
+  "provenance": [
+   {
+    "anchor": "`F(E) mod 2^r` is a Boolean polynomial of degree `≤ r − 1` in the sheet bits",
+    "commit": "182b56cb",
+    "date": "2026-10-16",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.a_turn_is_a_degree",
+  "verified_how": "the term of degree |T| in the jet carries 2^{|T|}, so modulo 2^r only flip sets of size <= r - 1 contribute: a Boolean polynomial of degree <= r - 1",
+  "via": [
+   "C.anf_ladder"
+  ]
+ },
+ {
+  "from": [
+   "M.force_digits_and_kernels",
+   "M.dyadic_block_leading_digit"
+  ],
+  "provenance": [
+   {
+    "anchor": "`Φ_j(S) = Σ_{x∈S}u_x e_{j−1}(M ∖ x) = [X^{j−1}] F_{M∖S}(X)·Σ_{x∈S}u_xΠ_{y∈S∖x}(1 + u_yX) = [X^{j−1}] F_{S^c}(X)·F_S'(X)`",
+    "commit": "9463b62d",
+    "date": "2026-10-16",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.rank_theorem_pair_free",
+  "verified_how": "two nested inductions over dyadic blocks, each block's leading digit the split count times C(t - 2, j - 1), on a window with the three Lucas layers",
+  "via": [
+   "C.lucas",
+   "C.quadrature_tower"
+  ]
+ },
+ {
+  "from": [
+   "M.digit_formula_for_records"
+  ],
+  "provenance": [
+   {
+    "anchor": "digit_k (e_{i+ℓ} + e_i) = Σ_{u=1}^{k} C(t + ℓ − u, i + ℓ − u) · S_u^{(k)}(M)      (`ℓ` a power of two).",
+    "commit": "9dbbe5a6",
+    "date": "2026-10-17",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.degenerate_depth",
+  "verified_how": "for a 2-power offset the row difference is a record row of M joined with l copies of 1, and the digit formula with the dark rows t + l - u gives D = l - g + 1",
+  "via": [
+   "C.lucas"
+  ]
+ },
+ {
+  "from": [
+   "M.degenerate_depth",
+   "M.lucas_gap_theorem"
+  ],
+  "provenance": [
+   {
+    "anchor": "below the zone's length the bracket functions are the columns of the Lucas matrix",
+    "commit": "9ee8736c",
+    "date": "2026-10-17",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.zone_theorem",
+  "verified_how": "below the zone's length the bracket functions are the Lucas columns (unitriangular), so induction on r inside a full forbidden zone forces gamma' = 1 to depth l",
+  "via": [
+   "C.lucas",
+   "C.sierpinski"
+  ]
+ },
+ {
+  "from": [
+   "M.polyphase_descent",
+   "M.defect_recursion_and_propagation"
+  ],
+  "provenance": [
+   {
+    "anchor": "A double twist at level `N` is a witness iff `P` is a witness at level `N/2` with rung one higher",
+    "commit": "b6b3724d",
+    "date": "2026-10-17",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.double_twist_law",
+  "verified_how": "b = 2 singles: the odd problem is P, the even problem is P cup {q}; by the defect recursion P cup q is a witness iff d(P) vanishes on the window and its left neighbour",
+  "via": [
+   "C.peeling"
+  ]
+ },
+ {
+  "from": [
+   "M.polyphase_descent"
+  ],
+  "provenance": [
+   {
+    "anchor": "P is a witness iff   e_{n_A+2}(V_A)/e_{n_A}(V_A) = e_{n_B+2}(V_B)/e_{n_B}(V_B)   =: γ.",
+    "commit": "32763575",
+    "date": "2026-10-17",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.level_256_descent",
+  "verified_how": "the window {j, j + 1} has one even and one odd layer, so the two virtual problems are one layer each at offset 2",
+  "via": [
+   "C.peeling"
+  ]
+ },
+ {
+  "from": [
+   "M.level_256_descent"
+  ],
+  "provenance": [
+   {
+    "anchor": "q · [ e_{n_A+1} e_{n_B} − e_{n_A−1} e_{n_B+2} ]  =  e_{n_A} e_{n_B+2} − e_{n_A+2} e_{n_B},",
+    "commit": "32763575",
+    "date": "2026-10-17",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.two_singles_law",
+  "verified_how": "k = 62: V_A = P_0 cup {q}, e_i(P_0 cup q) = e_i + q e_{i-1}, so the ratio equation is linear in q",
+  "via": [
+   "C.peeling"
+  ]
+ },
+ {
+  "from": [
+   "M.theorem_C_kronecker_row",
+   "M.paired_two_column_minor_parity"
+  ],
+  "provenance": [
+   {
+    "anchor": "So the monomial one-class pencil's bottom stratum has at most about `C(64, 31) ≈ 2^{61}` distinct ratios",
+    "commit": "05826ba8",
+    "date": "2026-10-17",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.monomial_bottom_stratum_census",
+  "verified_how": "a coset union minus a point is 62 cosets plus a coset minus its point, a Kronecker row; the straddling window imposes the rung-two minor of the 62-set, which vanishes identically on paired 62-sets by parity",
+  "via": [
+   "C.coset_packet"
+  ]
+ },
+ {
+  "from": [
+   "M.hole_calculus"
+  ],
+  "provenance": [
+   {
+    "anchor": "Corrected statement: `E = G ∖ H` with the window straddling the tooth `kℓ₀` is a witness iff `c_k = 0` and",
+    "commit": "306c0748",
+    "date": "2026-10-17",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.coset_union_minus_defect_needs_amplitudes",
+  "verified_how": "the run before the tooth is a geometric stretch with amplitude C_{k-1}; the window meets it, so its amplitudes are conditions",
+  "via": [
+   "C.rigidity"
+  ]
+ },
+ {
+  "from": [
+   "M.defect_recursion_and_propagation"
+  ],
+  "provenance": [
+   {
+    "anchor": "A(X)·F_H(X) = 1 − γX^ℓ   exactly,   so   F_H | 1 − γX^ℓ,",
+    "commit": "6a24bf79",
+    "date": "2026-10-17",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.theorem_A_one_sheet_witnesses",
+  "verified_how": "propagation on a single run of length h - l - 1 >= g gives Q = A + X^h B with deg A <= l, and A F_H = 1 - gamma X^l exactly",
+  "via": [
+   "C.coset_packet"
+  ]
+ },
+ {
+  "from": [
+   "M.alternating_energy_is_the_folded_middle_record"
+  ],
+  "provenance": [
+   {
+    "anchor": "the maximal depth is `24, 64, 160, 384` at",
+    "commit": "3e1d22f5",
+    "date": "2026-10-14",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.middle_record_count_law",
+  "verified_how": "on a dead-middle fold e_j^2 = +-2 Sigma with Sigma the alternating energy; Sigma = h/4 + C with h/4 of valuation (k - 2)h, so v(e_j) = (h + v(Sigma))/2 unless C ties the count",
+  "via": [
+   "C.graeffe"
+  ]
+ },
+ {
+  "from": [
+   "M.relation_complex_three_places"
+  ],
+  "provenance": [
+   {
+    "anchor": "the level-256 accidental count of any fixed integer pencil is below `2^{120}`",
+    "commit": "842d3758",
+    "date": "2026-10-15",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.prime_averaged_accident_budget",
+  "verified_how": "by Galois averaging the accident count at one place is (1/h_N) sum_E omega_p(d_2(E)); summing over the admissible primes and bounding log2 N(d_2) by H_N gives the Markov bound",
+  "via": [
+   "C.markov_prime_counting"
+  ]
+ },
+ {
+  "from": [
+   "M.twist_theorem",
+   "M.l_fold_descent"
+  ],
+  "provenance": [
+   {
+    "anchor": "Σ_{Ẽ ∈ J(h)} #{distinct values of −e¹_Ẽ(y)/e²_Ẽ(y), y ∈ Ẽ}",
+    "commit": "ea86ef6c",
+    "date": "2026-10-15",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.cell_inequality",
+  "verified_how": "every bad gamma is a periodic bad witness (descends), an evaluator ratio on a jointly good periodic set (the twist theorem's jointly good regime), or carried by a pair-free witness with twist > rung",
+  "via": [
+   "C.peeling"
+  ]
+ },
+ {
+  "from": [
+   "M.integral_dft_cokernel"
+  ],
+  "provenance": [
+   {
+    "anchor": "(accidental piercing at 𝔭)",
+    "commit": "4eb049b3",
+    "date": "2026-10-15",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.relation_complex_three_places",
+  "verified_how": "the torsion of the integral DFT is supported on the primes dividing n, so D (x) F_p is an isomorphism at odd p and the UCT is taken over O at one place",
+  "via": [
+   "C.maschke"
+  ]
+ },
+ {
+  "from": [
+   "M.level_256_descent",
+   "M.two_singles_law"
+  ],
+  "provenance": [
+   {
+    "anchor": "The entire field half for this pencil therefore rests on one statement",
+    "commit": "32763575",
+    "date": "2026-10-17",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.monomial_field_half_at_rung_8192_is_one_minor",
+  "verified_how": "the pure lift gives the attack ratios, the pair-free and two-singles strata contribute nothing, levels >= 512 are 2^-256 in the random model; what remains is the mixed stratum's one coincidence of rung-one ratios (scope: rung 8192, per §392)",
+  "via": [
+   "C.peeling"
+  ]
+ },
+ {
+  "from": [
+   "M.one_class_word_vanishes_on_cosets"
+  ],
+  "provenance": [
+   {
+    "anchor": "`j·C(128 − j, 62)` configurations, which is below `C(127, 62)` for `j ≥ 2`",
+    "commit": "05826ba8",
+    "date": "2026-10-17",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.single_defect_tuning_is_optimal",
+  "verified_how": "a word tuned to j cosets makes every 62-coset union avoiding them a witness for each defect; the binomial comparison does the rest",
+  "via": [
+   "C.coset_packet"
+  ]
+ },
+ {
+  "from": [
+   "M.arc_records_are_gaussian_binomials"
+  ],
+  "provenance": [
+   {
+    "anchor": "at most `min(j, t₂)` gaps are accidental at `𝔭` at layer `j`",
+    "commit": "f11b7b16",
+    "date": "2026-10-15",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.two_arcs_gap_polynomial",
+  "verified_how": "the records of two arcs are a q-Vandermonde convolution of their Gaussian binomials twisted by the gap phase, a polynomial in z of degree <= min(j, t2) whose value at z = 1 is the merged arc",
+  "via": [
+   "C.sine_calculus"
+  ]
  }
 ]

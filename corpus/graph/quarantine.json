@@ -65,5 +65,18 @@
   "question": "Is lambda_2 C_0 (0.953 C_0) the same quantity as framework 397's forced-label weighted count (1.8147 C_1), and if so which is right? Settled by re-deriving O026 164(a)'s lambda_2 with 397's exact DP.",
   "subject": "the pi-pencil's twisted (non-clique) layer: 1.94 C_1 or 1.8147 C_1?",
   "why": "M.answer_point_margin_pi_pencil and the closing-proof assembly use lambda_2 C_0 = 0.953 x 2.0317 C_1 = 1.94 C_1 = 2^124.1 for the pi-pencil's twisted layer (the known lower bound of (RB)); framework 397 calls its exact forced-label twisted count 1.8147 C_1 'the pi-pencil's 0.94 C(128,62)'. The two may be different weightings (lambda_2 vs the forced-label count of one product coset); neither note reconciles them, so the exact value was banked without a refines edge onto the margin node."
+ },
+ {
+  "provenance": [
+   {
+    "anchor": "the exact pair-free accidents at level `256` number at most `2·C(128, 2) = 16 256`",
+    "commit": "32763575",
+    "date": "2026-10-17",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "question": "Do §316's inductions over dyadic blocks go through on the window {j, j+1} at t = 126 with only two Lucas layers, leaving exactly the global flip in the kernel? A hand or harness check at conductor 32 or 64 (pair-free (N/2 - 2)-subsets) would settle the shape.",
+  "subject": "framework §340.3: the exact pair-free accidents at level 256 (126-subsets of mu_256, window {j, j+1}, j = 1 mod 4) number at most 2 C(128, 2) = 16256, each with one ratio",
+  "why": "tagged '[P]-conditional' in the note: it grants that the two nested inductions of the pair-free rank theorem (§316) transfer to this two-layer window at t = 126, where the third Lucas layer (odd j_3 subset t) is absent because t is even; the transfer is asserted, not written"
  }
 ]

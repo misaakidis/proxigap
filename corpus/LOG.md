@@ -6148,3 +6148,269 @@ The rest is carried inside other nodes:
 nets (~0.59 C_1), the seven-lines-in-a-plane check, and layers ≥ 3. At BN254: its own (★′) run and the rung-8193 candidate. O3/TIV at
 BLS12-381 (2^84 nodes). The many-variable Stepanov bound the field half would need. The quantitative (E) for general pencils. The
 per-rate accounting of §§392–394 at rates 1/4 and 1/8. **The prize is not proved.**
+
+---
+
+## Batch 101 — 2026-10-19: gap backfill 6, merge of banker B3 — the framework note §§250–348 (2026-10-14/17)
+
+**Wired at merge (coordinator), B2 × B3.** B2 (batch 100) and B3 were staged in parallel; the cross-chunk links B3 named are drawn here: the deployed-answer-rung claim (§392) `refines` the four rung-8192-scoped nodes of §§340, 367; §387's per-pencil node `specializes` §288's Markov budget (no duplicate kept); §356's free-row closed form `supersedes` the §346.2 tombstone; the §366 sheet formula is `kin` to the flip jet; §353's λ₁ is `kin` to the resonance-certificate claim it discharges; §§381–383 `kin` to the rank theorem; `O.prime_ideal_lattice` bound in the polygon-lattice formula. **Closed:** `K.padic.the_depth_saturates_at_two` SUPERSEDED by `K.padic.the_saturation_law_is_a_ground_not_a_ceiling` (as a ceiling it is refuted twice: k = 6, and §256's content three at conductor 256, `3e1d22f5`).
+
+
+**Source.** `notes/RADIX2_DFT_FRAMEWORK_20261009.md`, digests RX-G (§306–§348, 2026-10-16/17) and RX-F (§250–§305,
+2026-10-14/16). RX-G was banked first and RX-F second, so each correction was read before the text it corrects. Every anchor
+came from the digests and was re-resolved against its blob: 216 entries, 100 commits, 0 failures, dates checked against
+`git log`. Load-bearing sections were re-read in the note: §345–§348 (the retraction, the corrected census, the top-window
+lemma), §316 (rank theorem) and §288 (prime averaging). Everything is `read_depth: NOTE`. Adjudication used STATE
+CHECKPOINTS 8–13 and "THE PROOF PLAN" (2026-10-15) as the spine. Dry run `apply_staging.py B3.json --anchors`: exit 0, no
+REPORT and no LINT lines.
+
+**Counts.**
+- 4 objects, 79 formulas (`area: "framework"`), 11 claims, 8 questions (all new), 5 literature records, 18 steps.
+- 18 attestations onto existing nodes, 19 cross-node edges, 3 question updates, 1 quarantine entry.
+- No pre-existing node is closed. Five tombstones are minted for retractions written inside the chunk: §336/§337 (the
+  B/B′ pair), §338.1, §341, §346.2 and §275–§277.
+
+Granularity: one formula per identity. Where the note re-derives the same identity in two sections, the result is one node
+with two provenance tuples:
+- §253 + §312 → `M.flip_jet_expansion`
+- §305 + §309 → `M.two_weight_orbit_bound`
+- §296 + §303 + §324.2 → `M.locator_odd_moment_factorisation`
+- §282 + §289 + §290 → `M.integral_dft_cokernel`
+- §291 + §343.3 → `M.configuration_torsion_is_skew_schur`
+- §311 + §339.3 → `M.double_twist_law`
+
+Claims are kept to findings that change what one would do (11 across 216 entries).
+
+### Confrontations that changed a decision
+
+- **Restatements were attested, not minted.** These §-results were already in the corpus under older names:
+  - §252's tower identity, §278's Graeffe convolution and §323's Graeffe step are `M.descent_equations`, and §252 also
+    attests `K.padic.the_frobenius_tower_moves_a_layer_to_a_conductor`.
+  - §258's complement duality, §262's `h_r(S) = (−1)^r e_r(E)` and §345.3's "negative rows are complements" are
+    `M.complement_identity_for_records`.
+  - §262's dual-code key equation is `M.dual_is_the_locator`.
+  - §254's one norm `E(X)E(−X) = (1 − X^{2h})/(1 − X^4)` is `K.cyclotomic.the_energy_identity_predates_its_fold_reading`
+    at `d = h/2`. The new general form (§257) `generalizes` it.
+  - §320's Walsh form `Σ_{|S|=j} Π s_i = K_j(wt s; t)` is `M.krawtchouk_first_moment`. The one-vertex 2-adic jet
+    `derives-from` it.
+  - §322's base-change valuation `v_π(Σ c_kπ^k) = min(k + h v₂ c_k)` is `K.padic.the_valuation_is_tie_free_hence_exact`.
+  - §263 Cor 3 is `K.combinatorics.safety_is_a_balance_condition`.
+  - §304's butterfly is `M.ternary_is_binary_through_the_involution`.
+  - §294's Blaschke flip is `K.cyclotomic.a_flip_is_a_blaschke_factor_costing_one_octave`.
+- **The single flip was already banked.** `M.flip_is_a_blaschke_factor` holds the single-flip identity, so the iterated
+  `(−2)^{|I|}` jet was minted with a `generalizes` edge to it. A step then runs from the jet to `M.a_turn_is_a_degree`.
+- **§256 and the depth-saturation nodes.**
+  - §256's maxima 24, 64, 160 at `k = 4, 5, 6` are `M.corner_max_middle_layer_law` at `a = k − 1`, so §256 attests it.
+  - The count law, its mechanism and content three at conductor 256 (32 sections, `v = 3h`) are new:
+    `M.middle_record_count_law`, MEASURED, evidence o026sr and o026ss.
+  - The §256 retraction text was added as provenance to the existing tombstone `M.K1pp_ceiling`.
+  - `K.padic.the_depth_saturates_at_two` stays LIVE. `K.padic.the_saturation_law_is_a_ground_not_a_ceiling` already scopes
+    it to one section, and the new node is linked to both by fenced `kin` edges. See the coordinator items below.
+- **Tuned pencil ↔ proof chain.** §345.4's tuned pencil, whose words vanish at the defect and so repair the row's erosion,
+  is the mechanism of `M.contracted_two_term_lines` (2026-09-20). That node's line `l_D`, with syndrome
+  `(1 + γz^M)Λ_D`, is a pencil tuned to `D`. The link is a fenced `kin` from `K.coding.the_monomial_pencil_is_not_the_adversary`
+  and from `M.one_class_word_vanishes_on_cosets`.
+- **(Twist), (H) and the bottom (E) were not minted as new questions.** They are the same open statement as
+  `Q.fold_loses_nothing_and_step_B` ("(star)/(F) and Step B"). That question got an appended STATUS and two provenance
+  tuples. Two finer questions were minted instead:
+  - `Q.quadric_on_the_divisor_set_is_torus_invariant`: §296's smallest inverse theorem and §309's chord-ring dichotomy, which
+    are the same question.
+  - `Q.prime_does_not_divide_the_resonance_integer`: the per-prime half.
+- **Safety of single records.** `Q.safety_j` got an appended STATUS rather than a new question: extreme layers proved
+  (§279), size ≤ 8 exhaustive at conductor 32 (§272, o026sx), and the `e_3` unit/descent result (§305).
+- **Metric/SDP.** §268 is not a restatement of `K.coding.combinatorial_packing_route_is_dead`: that node is about packing,
+  this one about Gram matrices of agreement sets. It was minted as a TERMINAL claim, with `kin` edges to that node and to
+  `K.coding.three_regimes_and_why_the_window_is_open`.
+
+### Retractions in the chunk, and how each is held
+
+| retracted | killed by | held as |
+|---|---|---|
+| §336 Theorem B, §337 B′ ("one equation, independent of H") | 306c0748 (§345) | tombstone `M.theorem_B_coset_union_minus_defect_one_equation`, superseded by `M.coset_union_minus_defect_needs_amplitudes` (deductive `supersedes`) |
+| §338.1 ratio theorem (`C(128,63)` hull-structured ratios) | 306c0748 | tombstone `M.hull_structured_ratio_theorem` |
+| §341.2–3 census halved, "margin ≥ 4.5 bits", "window moves down one bit" | 306c0748 | tombstone `M.census_halved_by_rotation_invariance`; the identity stands as `M.monomial_pencil_rotation_invariance`; `Q.which_margin…` status note appended |
+| §346.2 free-row ratio at the top window | a9e0d3ee (§348.2) | tombstone `M.free_row_top_window_ratio`, `contradicts` edge from `M.top_window_lemma` |
+| §275–§277 Frobenius lift `ζ ↦ ζ²` and Buium δ₂ | 9dbd4cff (§278) | tombstone `M.frobenius_lift_on_the_ramified_ring` |
+| §339.1 lift-minus-a-point rung, §342 statements 2, 4 | 306c0748 | `holds_when` of `M.polyphase_descent`, `M.hull_defect_strata` |
+| §313 telescoping kernel | §314 | `holds_when` of `M.force_digits_and_kernels` |
+| §327.5 entropy count | §328.3 | `holds_when` of `M.first_turn_group_ring_tower` |
+| §330 depth `2^{14}` for offset `2^{15}` | §332 | `holds_when` of `M.degenerate_depth` (true depth `3·2^{13}`) |
+| §322 / TRIANGLE_REPRESENTATIONS §3 "attack on the Descartes boundary" | §324.6 | `holds_when` of `M.descartes_window_bound_one_vertex` |
+| §333 "≤ 2^32 bad primes per set" | §334.5 | `verified_how` of `K.padic.the_two_adic_calculus_has_no_analogue_at_the_field_prime` |
+| §251 "1/ℓ of a turn"; §255 degree-2 certificate; §259 labels; §261 cusp lists; §264 "twice a list count"; §269 parity labels; §274 Galois shortcut; §286 (E) as a structure theorem; §296 Fourier on the cube | in-section | `holds_when` text, or a claim (`K.coding.e_is_a_count_not_a_structure_theorem`, `K.coding.fourier_on_the_sheet_cube_is_too_thin` TERMINAL) |
+
+Lesson banked once, as `K.method.a_propagation_argument_proves_only_what_it_propagates`: a propagation argument proves what
+it propagates; the vanishing it starts from is a condition that must be counted.
+
+### The same mechanism under several names
+
+| mechanism | here | older / other frames |
+|---|---|---|
+| a flip is a Blaschke factor; the jet in (−2) | `M.flip_jet_expansion`, `M.a_turn_is_a_degree` | `M.flip_is_a_blaschke_factor`, `K.cyclotomic.a_flip_is_a_blaschke_factor_costing_one_octave`, `K.padic.depth_two_for_all_sections_is_one_affine_condition`; framework §366 `M.second_turn_sheet_formula` (B2) |
+| Graeffe on configurations (fold = squaring roots) | attests of `M.descent_equations`; `M.alternating_energy_is_the_folded_middle_record` | `M.frobenius_phase_descent`, `M.mixed_first_turn_descends`, `K.padic.the_frobenius_tower_moves_a_layer_to_a_conductor` |
+| rung = period + 1 ("the band resonating with the period") | `M.lucas_gap_theorem` (Lucas gap + 1), `M.configuration_torsion_is_skew_schur` (band vs period), §330's Nyquist reading | `M.answer_point_margin_trajectory` (2^194.9 → 2^124.2 drop) |
+| a defect-carrying (tuned) pencil | `M.one_class_word_vanishes_on_cosets`, `K.coding.the_monomial_pencil_is_not_the_adversary` | `M.contracted_two_term_lines`; B2's `M.free_row_pencil_closed_form` |
+| symmetry saturates orbits | `M.two_weight_orbit_bound`, `M.monomial_pencil_rotation_invariance`, `M.burnside_census_of_symmetric_pencils` | `M.isometry_invariance`, `M.rotation_rigidity`, `Q.rich_lines_conjecture_III` |
+| the record of a set is the complete function of its complement | attests of `M.complement_identity_for_records`, `M.dual_is_the_locator` | `K.cyclotomic.a_record_is_its_complements_homogeneous_polynomial` |
+| Kummer carries with ultrametric weights | `M.arc_records_are_gaussian_binomials`, `M.carries_jump_a_turn`, `M.carry_polynomial_and_q_adic_turn_laws` | `M.kummer_mask`, `M.depth_theorem`, `M.squaring_carry_one_turn` (B5) |
+| fold doubles depth | `M.two_arcs_gap_polynomial` (exact on arcs) | `M.octave_rule` (B5, reflection certificate) |
+| prime ideal as the polygon lattice; resonance is a short vector | `M.polygon_lattice_is_the_prime_ideal`, `M.radix_levels_are_two_power_torsion_of_two`, `K.lattice.two_kinds_of_resonance_certificate` | `M.tiv_counting_crossing`, `K.lattice.the_two_counts_as_conditions_on_the_prime`; B2's `O.prime_ideal_lattice`, `M.level128_prime_ideal_lambda1` |
+| 2 is the only prime with structure | `K.padic.only_at_two_are_the_digits_of_a_vertex_the_digits_of_its_exponent`, `K.padic.the_two_adic_calculus_has_no_analogue_at_the_field_prime` | `K.cyclotomic.two_is_the_only_prime_with_structure` (reflection lane) |
+
+### Name collisions fenced
+
+- **"Theorem A–D".** The letters name §273's set and §336–§337's set. This is recorded in
+  `K.method.the_framework_reuses_theorem_letters`, with a `kin` edge to `K.method.two_results_are_called_theorem_A`.
+- **"Half-turn".** `M.rigid_fold_sections_even_mod_half_turn` is a sharp congruence and is LIVE. `M.half_turn_law` is a
+  per-zero ceiling and is REFUTED. They are linked by a `kin` edge marked as a name collision only.
+- **"Arc".** `M.arc_records_are_gaussian_binomials` uses "arc" for consecutive vertices. `M.arc_gap` uses it for
+  proximity-gap geometry.
+
+### Not banked (log only)
+
+These entries were left out as vocabulary, maps, toy evidence already absorbed into a banked node, or readings with no
+statement to hold:
+- **Maps and lists:** §306 "reverse Hensel" (framing); §318 proof-shape map and its do-not-repeat list (restated in STATE
+  CHECKPOINTS 10–13); §297 reader map; §344 list-size framing (it restates the prize); §318 closed-routes summary.
+- **Vocabulary:** §307 radix-arc object (inside the radix formula); §345 comb vocabulary (inside `O.lacunary_hull`);
+  §283 pairs/twist module form; §295 renormalisation dictionary; §299 fat-point zeta; §300 Clifford spinor.
+- **Minor identities:** §320 "no rank-one window without signs" (folded into the Descartes node's payoff); §321 Viète and
+  "four moves"; §343 ballot first digit and Möbius ratio chain; §252 carry ladder; §254 depth deficit 12; §255 Galois
+  move; §265 joint kernel.
+- **Toy evidence:** §255 layer scan; §250 content census (absorbed in the count-law node); §260 radix lattice of 241;
+  §261 two-frequency toy.
+- **Moot or pointers:** §341 two-to-one question (moot after §346); §350 pointer (B2's chunk).
+- **Readings:** §286 (F) as an exponential sum (its content sits in `Q.fold_loses_nothing_and_step_B` and
+  `K.coding.fourier_on_the_sheet_cube_is_too_thin`); §291 cross-ratio dynamics ([D], "to the extent the fold squares the
+  cross-ratio", nothing to hold).
+- **Check B (§272):** the scratch run was not committed, so it is recorded only as an evidence record on
+  `K.lattice.two_kinds_of_resonance_certificate`, with that caveat stated.
+
+### Quarantine (1)
+
+§340.3: at most `2·C(128,2) = 16 256` pair-free accidents at level 256. The note tags it "[P]-conditional": it assumes the
+two inductions of §316 transfer to a two-layer window at `t = 126`, where the odd third Lucas layer is absent, and that
+transfer is asserted rather than written. What would settle it: a hand or harness check of the window `{j, j+1}` at
+conductor 32 or 64.
+
+### Harness caveats
+
+- §305's `[T]` results are attributed to o026sy, which is not in the repository at HEAD (`git ls-files` has no
+  `experiments/o026sy*`).
+- Both §305 nodes, `M.two_weight_orbit_bound` and `M.third_record_unit_and_zero_descent`, therefore say "proof on the page,
+  census not in the repo".
+- Every other harness named in this batch was confirmed present at its commit: o026sm, sp, sr, ss, st, su, sv, sw, sx, so.
+
+### For the coordinator: cross-chunk wiring (B2 holds framework §349–§402; its nodes are not in the graph yet)
+
+**§392 / §367: the answer rung.** B2's `K.coding.the_deployed_answer_rung_is_rung_three_at_level_256` should `refine` the
+following nodes. Each already carries §392's anchor in its provenance and the scope sentence in `holds_when`:
+- `M.monomial_field_half_at_rung_8192_is_one_minor` (§340.5, banked LIVE at its correct scope, rung 8192, rather than as a
+  tombstone with no successor);
+- `M.level_256_descent`;
+- `M.three_critical_levels`;
+- `M.valence_at_least_two_per_class`.
+
+**§387: the 2^−93 bound.** B2's `M.almost_all_primes_is_per_pencil_at_level_256` duplicates the level-256 numbers of my
+`M.prime_averaged_accident_budget`. Mine is the §288 source and states the general Markov inequality, with §387's narrowing
+written into `holds_when`. Suggested wiring: B2's node `specializes` mine. Alternatively, attest mine with §387 and drop B2's
+`expr` duplicate. B2's tombstone `M.answer_point_for_almost_every_field_given_E` is the withdrawn reading, so I did not mint
+one.
+
+**§351 / §356: the free-row census.**
+- B2's `M.free_row_pencil_closed_form` is the corrected census formula. It should `supersede` my tombstone
+  `M.free_row_top_window_ratio`, whose formula shape is the same with the top window in place of the point factor.
+- B2's `M.free_row_pencil_distinct_ratios` (§351.3) is the resolution named in `M.census_halved_by_rotation_invariance`'s
+  `why_closed`.
+- §356's correction of "a second class costs a tooth" is in `M.single_defect_tuning_is_optimal`'s `holds_when`. If B2 mints
+  a §356 node, it should `refine` that formula.
+
+**§366: the second turn.** B2's `M.second_turn_sheet_formula` is the mod-4 truncation of `M.flip_jet_expansion` and of the
+second clause of `M.a_turn_is_a_degree`. It is the same identity, so the link should be a `kin` or an attest.
+
+**§353 / §368: the lattice certificates.**
+- B2's `M.level128_prime_ideal_lambda1` discharges the request in `K.lattice.two_kinds_of_resonance_certificate` and
+  `M.radix_levels_are_two_power_torsion_of_two`.
+- B2's `O.prime_ideal_lattice` is the object behind my `M.polygon_lattice_is_the_prime_ideal`; rebind its symbol `p` once the
+  object exists.
+
+**§358 / §360–§361.** B2's `M.richness_theorem_symmetric_functions` is about
+`Q.quadric_on_the_divisor_set_is_torus_invariant`.
+
+**§381–§383.** B2's `M.odd_lucas_lemma`, `M.first_turn_unit_law_model_minor` and `M.pairing_lemma_model_minor` extend
+`M.rank_theorem_pair_free` and `M.first_turn_digit_zero_criterion`, so `kin` edges are the right link. B2's
+`M.virtual_pairing_descent` is `kin` to `M.polyphase_descent`.
+
+**`K.padic.the_depth_saturates_at_two` needs a decision.** Its statement says "maximal valuation" and its payoff says "a
+uniform valuation bound … this says the bound is 2". §256 (content three at conductor 256) is a second refutation of that
+ceiling reading, after the k = 6 one already recorded on `M.K1pp_ceiling`. I left the node LIVE because
+`K.padic.the_saturation_law_is_a_ground_not_a_ceiling` already re-scopes it, but closing it (SUPERSEDED by that ground claim)
+is defensible.
+
+### Ids minted (for other bankers to link, not re-mint)
+
+- **Objects:** O.folded_multiset, O.lacunary_hull, O.resonance_integer, O.divisor_set
+- **Formulas, RX-G (resonant primes, turns, rank theorem):** M.radix_levels_are_two_power_torsion_of_two,
+  M.three_critical_levels, M.two_weight_orbit_bound, M.one_turn_census_is_the_security_parameter, M.a_turn_is_a_degree,
+  M.paired_two_column_minor_parity, M.single_twist_law, M.double_twist_law, M.flip_jet_expansion,
+  M.first_and_second_turn_conditions, M.force_digits_and_kernels, M.dyadic_block_leading_digit, M.rank_theorem_pair_free
+- **Formulas, RX-G (first turn, digits, Lucas):** M.first_turn_digit_zero_criterion, M.mixed_first_turn_descends,
+  M.pair_free_first_turn_count, M.degenerate_depth, M.zone_theorem, M.digit_formula_for_records, M.lucas_gap_theorem,
+  M.krawtchouk_jet_one_vertex, M.descartes_window_bound_one_vertex, M.pencil_window_as_virtual_polygon,
+  M.locator_odd_moment_factorisation, M.first_turn_group_ring_tower, M.window_does_not_descend_over_Fp,
+  M.witnesses_are_divisor_points_on_pencil_quadrics
+- **Formulas, RX-G (Pascal framing, hulls, descents):** M.defect_recursion_and_propagation,
+  M.theorem_A_one_sheet_witnesses, M.theorem_B_coset_union_minus_defect_one_equation (REFUTED), M.hole_calculus,
+  M.coset_union_minus_defect_needs_amplitudes, M.theorem_C_kronecker_row, M.theorem_D_twist_coordinates,
+  M.hull_structured_ratio_theorem (REFUTED), M.census_halved_by_rotation_invariance (REFUTED), M.polyphase_descent,
+  M.level_256_descent, M.two_singles_law, M.monomial_field_half_at_rung_8192_is_one_minor,
+  M.monomial_pencil_rotation_invariance, M.hull_defect_strata
+- **Formulas, RX-G (census and tuned pencils):** M.monomial_bottom_stratum_census, M.one_class_word_vanishes_on_cosets,
+  M.free_row_top_window_ratio (REFUTED), M.single_defect_tuning_is_optimal, M.top_window_lemma,
+  M.valence_at_least_two_per_class
+- **Formulas, RX-F (sheet cube and depth):** M.alternating_energy_is_the_folded_middle_record, M.middle_record_count_law,
+  M.rigid_fold_sections_even_mod_half_turn, M.carry_polynomial_and_q_adic_turn_laws, M.middle_layer_residue_balance,
+  M.free_layer_partition_function_is_a_unit, M.layer_two_is_a_gauss_sum
+- **Formulas, RX-F (the chain, twists, single records):** M.rank_one_incidence_for_mca, M.l_fold_descent,
+  M.burnside_census_of_symmetric_pencils, M.linear_floor_from_proportional_folded_words, M.twist_theorem,
+  M.cell_inequality, M.one_rung_level_set_telescope, M.no_pair_free_zero_record_at_conductor_32,
+  M.one_class_pencils_never_twist, M.exact_census_polynomial_in_n, M.frobenius_lift_on_the_ramified_ring (REFUTED),
+  M.pair_free_extreme_layers_nonvanishing, M.third_record_unit_and_zero_descent
+- **Formulas, RX-F (modules, primes, arcs):** M.integral_dft_cokernel, M.relation_complex_three_places,
+  M.cohen_lenstra_rank_one_probability, M.polygon_lattice_is_the_prime_ideal, M.prime_averaged_accident_budget,
+  M.configuration_torsion_is_skew_schur, M.arc_records_are_gaussian_binomials, M.two_arcs_gap_polynomial,
+  M.sheet_cube_replica_identity, M.carries_jump_a_turn, M.balance_theorem_prime_power_polygon
+- **Claims:** K.padic.only_at_two_are_the_digits_of_a_vertex_the_digits_of_its_exponent,
+  K.padic.the_two_adic_calculus_has_no_analogue_at_the_field_prime,
+  K.method.a_propagation_argument_proves_only_what_it_propagates, K.coding.the_monomial_pencil_is_not_the_adversary,
+  K.method.the_framework_reuses_theorem_letters, K.coding.free_twist_points_add_witnesses_not_ratios,
+  K.lattice.two_kinds_of_resonance_certificate, K.coding.e_is_a_count_not_a_structure_theorem,
+  K.coding.fourier_on_the_sheet_cube_is_too_thin (TERMINAL),
+  K.coding.gram_and_sdp_list_bounds_are_vacuous_at_the_answer_point (TERMINAL),
+  K.cyclotomic.odd_torsion_lives_in_the_pencil_not_the_configuration
+- **Questions:** Q.per_level_lemma_first_turn, Q.rank_theorem_with_doubles, Q.closing_conjecture_hull_defect,
+  Q.prime_does_not_divide_the_resonance_integer, Q.quadric_on_the_divisor_set_is_torus_invariant, Q.count_law_tie,
+  Q.freiman_step_large_defect_is_periodic, Q.eq_sparse_odd_polynomials_equidistribute_on_mu_n
+- **Literature:** L.krawtchouk_integral_zeros, L.buium_simanca_arithmetic_pde, L.buzzard_calegari_u2_slopes,
+  L.furstenberg_blmv_times_two_times_three, L.myerson_gauss_periods_fixed_order
+
+### What the chunk says is open
+
+1. **The exact half for monomial pencils.** Three pieces remain:
+   - the per-level lemma: the reverse inclusion of the combined-force kernel, and windows with no full forbidden zone;
+   - the rank theorem with doubles, stated on imbalances;
+   - the closing conjecture for hull/defect strata above `r₀`, whose three residues are hull-free sets, twist defects with no
+     full coset, and non-monomial words.
+2. **The exact half for the actual adversary.** The adversary is the defect-tuned pencil, and the monomial calculus does not
+   bound it.
+3. **(E) at the bottom.** Over `Q(ζ₁₂₈)` it is a finite statement. Its smallest form is the torus-invariance of quadrics
+   that vanish on many divisors; equal weights are open.
+4. **The field half at a named prime.** It reduces to `p ∤ R_N`. Prime averaging gives it only for most primes, only for one
+   fixed integer pencil, and only at level 256.
+5. **Older open items still standing at the end of the chunk:**
+   - the count-law tie;
+   - the Freiman step;
+   - the (EQ) citation;
+   - middle-layer single-record (E) for `3 ≤ j ≤ e − 3`.
+
+The prize is not proved.

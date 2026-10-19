@@ -711,6 +711,54 @@
   "status": "PROVED",
   "verified_how": "426-J's valuation count"
  },
+ "K.padic.only_at_two_are_the_digits_of_a_vertex_the_digits_of_its_exponent": {
+  "concepts": [
+   "C.total_ramification",
+   "C.lucas",
+   "C.blindness"
+  ],
+  "domains": [
+   "D.padic",
+   "D.cyclotomic"
+  ],
+  "edges": [
+   {
+    "fence": "the same digit / up-set parity calculus at 2 (Lucas in F_2[Z]/(Z^N)); this claim says why it exists only at 2",
+    "kind": "kin",
+    "to": "M.depth_theorem"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "payoff": "Names the single reason the exact half is arithmetic at 2 and the field half is not; it does not shorten either half's proof.",
+  "provenance": [
+   {
+    "anchor": "There is no digit calculus at a generic `p` because the digits of the vertices are not the digits of the exponents.",
+    "commit": "0f166557",
+    "date": "2026-10-16",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "Lucas structure of the place `2` inside `F_p`.** The second `p`-adic digits",
+    "commit": "0f166557",
+    "date": "2026-10-16",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "Quadratic reciprocity's supplements are the sheet action of the modulus on the first two levels of the tower",
+    "commit": "dd3bdd01",
+    "date": "2026-10-17",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The exact half has a digit calculus because zeta = 1 + pi at 2, so the base-pi digits of a vertex are the binary digits of its exponent (C(m,k) mod 2 = [k subset m]). At a generic field prime the digits of the vertices are not the digits of the exponents and there is no such calculus; it returns only at radix primes, where omega is a power of 2.",
+  "states": "M.radix_levels_are_two_power_torsion_of_two",
+  "status": "DERIV",
+  "verified_how": "on the page (§306 table of the four bases: pi, zeta, omega, p; §325 signs as 2-torsion of the modulus); a reading, no computation"
+ },
  "K.padic.safety_is_the_window_never_reaching_the_wall": {
   "concepts": [
    "C.aliasing",
@@ -847,6 +895,7 @@
   "holds_in": [
    "G.smooth"
   ],
+  "killed_by": "3e1d22f5",
   "object": "O.escape_depth",
   "payoff": "Turns the safety half from a search for a vanishing record into a bounded-depth theorem: a uniform valuation bound proves it outright, and this says the bound is 2.",
   "provenance": [
@@ -857,11 +906,13 @@
    }
   ],
   "read_depth": "COMMIT",
-  "standing": "LIVE",
+  "standing": "SUPERSEDED",
   "statement": "For the worst family at the middle layer the maximal valuation obeys M(h) = min(h/2 + 2M(h/2), 5h/2 - 6), so from conductor 64 on it is 5h/2 - 6 -- divisible by 4 and not by 8. The depth therefore SATURATES at 2, and the earlier reading of unbounded depth is refuted.",
   "states": "M.exact_growth_law_depth_saturates",
   "status": "MEASURED",
-  "verified_how": "Exact measurement along the tower plus the self-similar split; the growth law is what later sections call the Q-law and try to promote to a theorem."
+  "superseded_by": "K.padic.the_saturation_law_is_a_ground_not_a_ceiling",
+  "verified_how": "Exact measurement along the tower plus the self-similar split; the growth law is what later sections call the Q-law and try to promote to a theorem.",
+  "why_closed": "As a ceiling ('the maximal valuation saturates at two') it is refuted twice: at k = 6 (M.K1pp_ceiling) and by framework 256 (3e1d22f5: content three at conductor 256, 32 sections at v = 3h). What survives is the single-base-family law, held by the ground claim. Closed at gap backfill 6 merge."
  },
  "K.padic.the_descent_inequality_has_no_mechanism": {
   "concepts": [
@@ -1001,6 +1052,12 @@
     "commit": "dd35c339",
     "date": "2026-09-07",
     "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   },
+   {
+    "anchor": "`e_j^{(N)} = (e_j^{(2N)})² + 2(−1)^jΣ(−1)^i e_i^{(2N)}e_{2j−i}^{(2N)}`",
+    "commit": "ef35d989",
+    "date": "2026-10-14",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
    }
   ],
   "read_depth": "COMMIT",
@@ -1379,6 +1436,65 @@
   "status": "PROVED",
   "verified_how": "N1-N7 proved and verified in experiments/ns1003dn_node.py (1.5 s). The section-blindness threshold is measured: at h = 16 every PROPER subset of the 14 leaves is section-free and only the complete set splits; at h = 32, sign-free through 29 of 30 leaves. Open where it was: when a tie has EVEN multiplicity the profile alone does not determine the parent -- that needs section 88's fine state, measured unbounded (16, 64, at least 172, about 4^level)."
  },
+ "K.padic.the_two_adic_calculus_has_no_analogue_at_the_field_prime": {
+  "concepts": [
+   "C.maschke",
+   "C.blindness"
+  ],
+  "domains": [
+   "D.padic",
+   "D.cyclotomic"
+  ],
+  "edges": [
+   {
+    "fence": "the same diagnosis (2 is the only prime with structure, because the fold is Frobenius only in characteristic 2) reached on the reflection certificate; here on the window minors of a pencil",
+    "kind": "kin",
+    "to": "K.cyclotomic.two_is_the_only_prime_with_structure"
+   },
+   {
+    "fence": "the structure theorem fails over F_97 and F_193 there; here the reason: the first-turn filtration does not exist modulo p",
+    "kind": "kin",
+    "to": "K.coding.e4_needs_a_characteristic_zero_input"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.resonance_integer",
+  "payoff": "The honest limit of the 2-adic direction: it can close the exact half pencil by pencil, never the field half.",
+  "provenance": [
+   {
+    "anchor": "an accidental witness at `p` is a nonzero ideal `I_E ⊂ 𝔭` whose norm's prime support is the set of bad primes of `E`",
+    "commit": "a0d5aaf6",
+    "date": "2026-10-17",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "5. Correction of §333 `[X]`.",
+    "commit": "f6298261",
+    "date": "2026-10-17",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "the window condition does not descend the fold over `F_p`",
+    "commit": "f6298261",
+    "date": "2026-10-17",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "The field half: a per-prime statement, for which the only named object is `p ∤ R_N`.",
+    "commit": "9ee8736c",
+    "date": "2026-10-17",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Modulo a prime p = 1 mod N the group ring F_p[Z/N] is semisimple: turns, Lucas layers, degenerate depth and dyadic blocks all vanish, and the pencil window does not descend the fold. An accidental witness at p is a proper ideal of window minors inside the prime, and for a fixed integer pencil the bad primes are exactly the prime divisors of the resonance integer R_N.",
+  "states": "M.window_does_not_descend_over_Fp",
+  "status": "PROVED",
+  "verified_how": "on the page (§333-§335.4); §333's per-set count 'at most ~2^32 bad primes per set' is retracted in §334.5 (it counted one minor's norm; generic sets have I_E = (1) and are witnesses at no prime)"
+ },
  "K.padic.the_two_adic_place_alone_cannot_finish": {
   "concepts": [
    "C.ultrametric",
@@ -1494,6 +1610,12 @@
     "commit": "40b87098",
     "date": "2026-09-08",
     "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   },
+   {
+    "anchor": "`v_π(Σ c_kπ^k) = min_k (k + h·v₂(c_k))`",
+    "commit": "cbe28583",
+    "date": "2026-10-17",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
    }
   ],
   "read_depth": "COMMIT",

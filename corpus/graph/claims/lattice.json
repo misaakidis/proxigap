@@ -976,6 +976,67 @@
   "verified_how": "asserted when TIV was first named at R413",
   "why_closed": "corrected at R417 / LANDING_DIGITAL: ours is one short element of a rank-1 IDEAL of determinant p, NTRU a short vector in a rank-2 MODULE. The distinction matters because overstretched-NTRU attacks and CDPR-style subexponential ideal-SVP transfer to one and not the other."
  },
+ "K.lattice.two_kinds_of_resonance_certificate": {
+  "concepts": [
+   "C.certify_absence"
+  ],
+  "domains": [
+   "D.lattice",
+   "D.cyclotomic"
+  ],
+  "edges": [
+   {
+    "fence": "both read conditions on the named prime as short-vector statements about its degree-one prime ideal",
+    "kind": "kin",
+    "to": "K.lattice.the_two_counts_as_conditions_on_the_prime"
+   },
+   {
+    "kind": "about",
+    "to": "Q.K3_cleanness"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "1ad309f5",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md",
+    "kind": "COMPUTATION",
+    "measures": "orphan counts of the full-base sheet cube of mu_64 at layers 1-4 and the middle, as ratios to the random density",
+    "null": "random density 2^22/p (2^22 of the 2^32 sheet patterns sampled per prime)",
+    "scale": "16 primes = 1 mod 64 below 3500, including the radix primes 257 and 641",
+    "verdict": "ratios 0.93-1.07 except structural doublings (p_2 = p_4 = 0 on a full base); no visible resonance on a full base -- scratch run checkB_resonance.py (44 min), NOT committed as a harness (framework §272 check B)"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.resonance_integer",
+  "payoff": "States the two certificate types; the lattice one is what later discharged the named fields at level 128.",
+  "provenance": [
+   {
+    "anchor": "per prime and level by lattice reduction in dimension `N/2`, feasible for `N ≤ 1024`",
+    "commit": "8f1a33ec",
+    "date": "2026-10-16",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "the base-`2^r` expansion of `p` is a short vector",
+    "commit": "8f1a33ec",
+    "date": "2026-10-16",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "Resonance produces orphans only when a short vector of the ideal is the imbalance of a",
+    "commit": "8f1a33ec",
+    "date": "2026-10-16",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Lattice resonance (a short vector of the prime ideal at level N) is decidable per prime by lattice reduction in dimension N/2, feasible for N <= 1024, so a named field can be certified non-radix below N* = 2 log2 p. Family resonance, p dividing the resonance integer R_N, has no small certificate. NTT-friendly primes are sparse in base 2 and therefore resonant by construction at their radix levels.",
+  "status": "DERIV",
+  "verified_how": "a reading on the page (§307-§308); the dimension-64 computation was done later (framework §353, o026sz, outside this chunk: lambda_1^2 = 7 for Goldilocks and BabyBear, none <= 128 for BN254, BLS12-381); a lattice short vector produces an orphan only if it is a histogram imbalance (§307)"
+ },
  "K.method.the_recovery_pass_found_a_conflation_and_a_rediscovery": {
   "concepts": [
    "C.representer_transport"

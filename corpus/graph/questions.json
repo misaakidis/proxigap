@@ -293,6 +293,49 @@
   ],
   "settled_by": "OPEN [C]. In characteristic zero it would follow from Theorem A' (framework 397.4: a pencil with no fixed functional of support <= 60 has its S-dependent pierced pair parts on at most two product cosets up to a negligible set, via the uncertainty principle on Z/128; <= 2 x 3.87 = 7.74 C_1) -- a third result carrying the letter A, distinct from both of K.method.two_results_are_called_theorem_A. The tangency dichotomy (M.tangency_dichotomy) proves it base by base for non-tangent pencils through [1:1:1] and reduces it to tangent and degenerate pencils (a Newton-polygon count, not carried out). Its linear-type part is superseded in effect by the pencil-free cap (M.linear_type_twisted_layer_cap, 9.69 C_1). It does not reach the pair-poor bulk (Q.sr_square_root_lemma)."
  },
+ "Q.closing_conjecture_hull_defect": {
+  "about": [
+   "M.hull_defect_strata",
+   "M.hole_calculus",
+   "O.lacunary_hull",
+   "M.theorem_D_twist_coordinates"
+  ],
+  "asks": "Do the amplitudes of a dense record row vanish only by structure or by accident below the margin? For monomial pencils of 2-power offset over every domain: do the strata r > r0 of the hull/defect stratification contribute fewer than 2^128 minus the bottom census distinct ratios -- equivalently, is a configuration whose defect exceeds half a coset a witness only if its defect is itself hull-structured, up to negligible exceptions? The three residues: hull-free sets, twist defects with no full coset, non-monomial words.",
+  "buys": "the exact half for monomial pencils (and the template for defect-carrying pencils)",
+  "edges": [
+   {
+    "fence": "a rich line is a pull-back / lies in a stabiliser eigenspace there; here a witness's defect must itself be hull-structured -- the same 'rich only by symmetry' shape on the error side",
+    "kind": "kin",
+    "to": "Q.rich_lines_conjecture_III"
+   },
+   {
+    "fence": "Conjecture II's 'no non-symmetric coincidences in characteristic zero' is the char-0 half of this conjecture",
+    "kind": "kin",
+    "to": "Q.no_accident_in_characteristic_zero"
+   }
+  ],
+  "provenance": [
+   {
+    "anchor": "*Hull-free sets.* A `t`-subset that meets every coset of `μ_{g−1}` in more than half",
+    "commit": "e799d176",
+    "date": "2026-10-17",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "1. *Hull and defect.* Let `I = π₀(E) ⊂ μ_{N/ℓ₀}`, `r = |I|`, `G = π₀^{−1}(I)` the hull, `H = G ∖ E` the defect.",
+    "commit": "4f024cd0",
+    "date": "2026-10-17",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "The next step in this frame is a Fine–Wilf statement",
+    "commit": "4dbee24e",
+    "date": "2026-10-17",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "settled_by": "§342's closing conjecture as corrected by §345.5 (its statements 2 and 4 are void); a Fine-Wilf statement for record sequences (§324.7) is the same rigidity in another shape; hull-free sets have only the Prony form (§336.1). STATUS 2026-10-17: open."
+ },
  "Q.core2": {
   "about": [
    "O.close_codeword",
@@ -344,6 +387,30 @@
    }
   ],
   "settled_by": "a proof of one of the equivalent forms: no vanishing pattern of Phi_{n_1} is realised by an admissible k (M.certificate_matching_theorem); E_k, O_k not both zero at 2 + c_{n/2} by induction along c_m^2 = 2 + c_{m/2}; or P_k not in (2^{L+1}, V_{n/8}) for a uniform L. A refutation is a characteristic-zero non-even certificate at M >= 4, first conductors (64,4), (64,8). STATUS 2026-10-06 (theorems lane Θ115, 9739a990): the reflection case is reduced by exact equivalences -- L1 the corner form at the two Pell poles (M.corner_form_at_the_pell_poles), L2 Parseval on the type's coset (M.core2_is_parseval_on_the_type_coset), L3 one test function per type -- and closed on relation-free, free-coordinate/loose-pair, uncharged, five-point and pure-hole-sum classes (K.cyclotomic.core2_is_proved_on_five_infinite_classes); the residue (rigid types with a charged short relation) is one statement read three ways [D] whose single missing theorem is Q.deep_face_forms_nonvanish. STATUS 2026-10-11 (CORE2_SHAPE_PROOF, MOD_FOLD_PLANE M1-M29): the quantitative route bounds the floor excess of seeds at their birth level, open as Q.seed_excess_bound ((ET)/(W*)); every level-64 accident is computed in binary. Not proved. STATUS 2026-10-11 (framework sections 115, 126-127, 132): (Core_2) holds on all 1,464,320 seven-point configurations at level 64 by a second independent census (content_census.py, 39 min), and the level-64 and level-128 censuses remain the only unconditional nonvanishing statements for seven points; the certificate's zeros on multisets are exactly those with two disjoint antipodal pairs, coincidences are not zeros (M.death_criterion); excess <= alpha n is free once G != 0 (M.max_modulus_depth_bound), so nonvanishing is the core and the constant is Q.refl_depth_bound."
+ },
+ "Q.count_law_tie": {
+  "about": [
+   "M.middle_record_count_law",
+   "M.alternating_energy_is_the_folded_middle_record"
+  ],
+  "asks": "Can the half-turn corrections C cancel the count K of a dead-middle fold exactly -- a tie v(C) = v(K) = (k - 2)h, i.e. a Galois-invariant cancellation C = -2^{k-2} for all twists? If never, the count law v(e_j) = (h + v(K + C))/2 and its ceiling (k - 1)h/2 are theorems for every dead-middle fold.",
+  "buys": "the 2-adic depth of every dead-middle record as a theorem (a count) rather than a measurement",
+  "edges": [
+   {
+    "fence": "the measured middle-layer maximum law is what the count law explains at a = k - 1; a tie would be an exception to both",
+    "kind": "kin",
+    "to": "M.corner_max_middle_layer_law"
+   }
+  ],
+  "provenance": [
+   {
+    "anchor": "a tie beyond the count would need a",
+    "commit": "fc407cad",
+    "date": "2026-10-14",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "settled_by": "expand C for the periodic sections symbolically (odd spectrum delta_u = 2 sum_a zeta^{au}/(1 - zeta^{8u}), Basel-weighted self-convolution) and show v(C) > (k - 2)h for all of them. Observed: every maximal section in o026sr/o026ss has v(C) > (k - 2)h; a = 2, h = 128 unattained in the sample. STATUS 2026-10-15: open (STATE CHECKPOINT 8, open item 1)."
  },
  "Q.deep_face_forms_nonvanish": {
   "about": [
@@ -458,6 +525,40 @@
   ],
   "settled_by": "one lemma. The 364-389 synthesis compresses the entire residue to this plus one integer N_0(p), plus T5 and the kernel certificate."
  },
+ "Q.eq_sparse_odd_polynomials_equidistribute_on_mu_n": {
+  "about": [
+   "M.free_layer_partition_function_is_a_unit",
+   "M.layer_two_is_a_gauss_sum"
+  ],
+  "asks": "(EQ): for H = mu_n (n = 2^K) and every nonzero odd polynomial Q(x) = sum_{r odd <= j} mu_r x^r over F_p, is #{x in H : Q(x) in I} <= (|I|/p)|H| + |H| p^{-delta} for every interval I (Bourgain-type equidistribution of sparse odd polynomial values on a multiplicative subgroup of size >= p^eps)?",
+  "buys": "the field half for sparse pencils and low layers: given (EQ), orphan counts at layers j <~ 4cN/log2 p are random to relative error 2^{-cN} p^{O(j)} (every Boolean layer is a Weil kernel applied to a twisted free layer, §270)",
+  "edges": [
+   {
+    "fence": "nontrivial subgroup bounds need |G| > p^delta; the prize's mu_256 sits at p^{1/32}, so (EQ) is in the hard regime",
+    "kind": "kin",
+    "to": "M.subgroup_below_gauss_range"
+   },
+   {
+    "kind": "about",
+    "to": "L.korobov_power_generator"
+   }
+  ],
+  "provenance": [
+   {
+    "anchor": "Suppose (EQ): for the subgroup `H = μ_n` and every nonzero odd",
+    "commit": "000f3e56",
+    "date": "2026-10-15",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "The twisted free layers are cyclotomic units, independent of the section",
+    "commit": "000f3e56",
+    "date": "2026-10-15",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "settled_by": "an exact citation with hypotheses for exponents 1, 3, ..., j on mu_{2^K} -- 'not verified here' (STATE 'THE PROOF PLAN' step 3); dense syndromes involve the middle layers where the Weil loss p^{N/2} swamps 2^N and are untouched. STATUS 2026-10-15: open; at the prize mu_n = p^{1/32} is below the known ranges (M.subgroup_below_gauss_range)."
+ },
  "Q.fold_entropy_is_place_dependent": {
   "about": [
    "O.horizon_field",
@@ -520,9 +621,51 @@
     "commit": "08f976db",
     "date": "2026-10-17",
     "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "**(Twist) `[C]`** (the lane's (S1-rec) in the key-equation basis)",
+    "commit": "e02b225e",
+    "date": "2026-10-15",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "(H)  For every pair of syndrome series (ŝ₁, ŝ₂) of length N = t + g over F_p",
+    "commit": "760f1337",
+    "date": "2026-10-15",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
    }
   ],
-  "settled_by": "proved for two-term lines at 2M_i/3 < a <= M_i (window theorem), contracted two-term lines at every M < a <= 2M - 1 (M.contracted_two_term_lines), pencils, rational families, coverings and small-span flats; open in general. By 2026-09-27 the same statement reappears on the error side as (Core_2) / Conjecture I (Q.core2) and as (O2Z); by 2026-09-21 as h^1 = 0 off symmetry (K.alggeom.six_vocabularies_for_one_wall). STATUS 2026-10-18: this is (L2) of the closing-proof assembly (component of Q.rb_non_clique_bad_parameters). Proved since: (F) with equality for contracted two-term lines including 8193; the monomial (one-class) pencils completely at rung 8193 (M.answer_rung_level_ladder; exact half silent below the pair threshold, M.sr_measured_in_the_level256_model); the inverse theorem reduced to the rank theorem plus a finite first-turn count; (Core_2) closed on infinite classes (Theta115); conic peeling (M.conic_peeling_two_completions); the linear-type layer 2 for every pencil (M.linear_type_twisted_layer_cap, 9.69 C_1). Missing: the census for general carrier lines uniformly in the horizon pencil (known extremal 1.94 C_1 against an allowance ~11.2 C_1). The framework's quantitative (E) (373: no pencil has more exact witnesses with distinct ratios than 1.35 C(128,62); scroll form M.one_point_family_matrix_pencil) is this question for one-point families; its qualitative form is M.richness_theorem_symmetric_functions."
+  "settled_by": "proved for two-term lines at 2M_i/3 < a <= M_i (window theorem), contracted two-term lines at every M < a <= 2M - 1 (M.contracted_two_term_lines), pencils, rational families, coverings and small-span flats; open in general. By 2026-09-27 the same statement reappears on the error side as (Core_2) / Conjecture I (Q.core2) and as (O2Z); by 2026-09-21 as h^1 = 0 off symmetry (K.alggeom.six_vocabularies_for_one_wall). STATUS 2026-10-18: this is (L2) of the closing-proof assembly (component of Q.rb_non_clique_bad_parameters). Proved since: (F) with equality for contracted two-term lines including 8193; the monomial (one-class) pencils completely at rung 8193 (M.answer_rung_level_ladder; exact half silent below the pair threshold, M.sr_measured_in_the_level256_model); the inverse theorem reduced to the rank theorem plus a finite first-turn count; (Core_2) closed on infinite classes (Theta115); conic peeling (M.conic_peeling_two_completions); the linear-type layer 2 for every pencil (M.linear_type_twisted_layer_cap, 9.69 C_1). Missing: the census for general carrier lines uniformly in the horizon pencil (known extremal 1.94 C_1 against an allowance ~11.2 C_1). The framework's quantitative (E) (373: no pencil has more exact witnesses with distinct ratios than 1.35 C(128,62); scroll form M.one_point_family_matrix_pencil) is this question for one-point families; its qualitative form is M.richness_theorem_symmetric_functions.  STATUS 2026-10-15/17 (framework §262-§298, §334): the same open statement in the key-equation basis is (Twist) -- pair-free parts of size >= 2 cost more conditions than they free, up to C(n,t)p^{1-g} -- split as (E) exact over Z[zeta] (a COUNT, not a structure theorem: K.coding.e_is_a_count_not_a_structure_theorem) plus (F) equidistribution at p, and reduced to one residue (H): #{gamma : the Pade module of s1 + gamma s2 contains a squarefree divisor of X^n - 1 with no antipodal pair} <= 2^128 minus the paired census, an incidence of a degree-g scroll with the divisor set (M.rank_one_incidence_for_mca). Bottom form (§334): no pencil quadric over F_p vanishes on more points of V_128 than the structured families -- (a) an exact statement over Q(zeta_128), (b) p does not divide R_N (Q.prime_does_not_divide_the_resonance_integer). Smallest form: Q.quadric_on_the_divisor_set_is_torus_invariant."
+ },
+ "Q.freiman_step_large_defect_is_periodic": {
+  "about": [
+   "M.exact_census_polynomial_in_n",
+   "M.balance_theorem_prime_power_polygon"
+  ],
+  "asks": "Freiman step of the exact half: does a relation lattice Gamma subset Z^t whose record variety has linear defect >= g contain a periodic sublattice accounting for all but O(corank) of it -- a configuration of t vectors in Z^D with many same-size subset-sum coincidences being nearly a union of repeated vectors? (A torsion coset T H_Gamma is pierced iff the window functionals vanish on the affine hull of its record variety, whose codimension counts the Lam-Leung cancellations, §273 Theorem D.)",
+  "buys": "(E1): large torsion cosets of the pierced locus are periodic, which with the uniform Laurent census (M.exact_census_polynomial_in_n) gives the exact half",
+  "edges": [
+   {
+    "fence": "every kernel vector a symmetry there; here every large-defect relation lattice nearly periodic -- the same 'coincidence only by symmetry' statement",
+    "kind": "kin",
+    "to": "Q.K1_kernel_law"
+   }
+  ],
+  "provenance": [
+   {
+    "anchor": "What is proved: A, C, D. What is not: the Freiman step in (i).",
+    "commit": "a539f0e5",
+    "date": "2026-10-15",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "**Theorem D (the coset criterion)** `[P]`.",
+    "commit": "a539f0e5",
+    "date": "2026-10-15",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "settled_by": "first test proposed: a census of relation lattices with defect >= g at conductors 32-64 (does any non-periodic lattice reach the defect?) -- not done in this chunk; later attacked through arcs and Schur functions (§292-§293), the rank theorem (§316) and the first-turn count (§317-§319). STATUS 2026-10-15: open (STATE 'THE PROOF PLAN' step 2a)."
  },
  "Q.keystone": {
   "about": [
@@ -769,6 +912,38 @@
   "superseded_by": "K.crystalline.the_locus_generation_conjecture_is_false_at_32",
   "why_closed": "ANSWERED 2026-09-12, commit 00ab2219. |L_32| = 656 in 16 affine orbits, and 11 of the 16 are neither an antipodal wall pair nor a decimation of L_16. The question named its own criterion and both halves fail: the orbit count GREW (1, 4, 16 at h = 8, 16, 32, i.e. 4^(k-3)) and the new orbits are the majority. So the generation conjecture is refuted and (2D) is a CENSUS, conductor by conductor, not a theorem. (2D) itself still holds at h = 32, by sixteen orbit checks. Method used: exhaustive Gray-code walk over all 2^32 subsets with an O(1) update of (e_1,e_2,e_3) in C, then re-verified in stdlib Python by experiments/ns1003ds_locus32.py."
  },
+ "Q.per_level_lemma_first_turn": {
+  "about": [
+   "M.first_turn_group_ring_tower",
+   "M.rank_theorem_pair_free",
+   "M.zone_theorem",
+   "M.pair_free_first_turn_count"
+  ],
+  "asks": "Per-level lemma: for the level-s' multiset of a configuration of size t, on a window containing layers with C(t-1,j-1), C(t-2,j-1), C(t,j) odd (and their Frobenius shifts), is the leading map of block s' injective on admissible fresh-bit vectors modulo the gamma-line? Counting form (§329): how many t-subsets M of Z/h admit a unit gamma' in F_2[Z/h] with e_{j+l}(M) = gamma' e_j(M) on g consecutive layers -- only coset unions with a defect?",
+  "buys": "the first-turn count 2^{-(h - 2^13)} C(h, t) as a product, by proof rather than estimate: the exact half for one-class monomial pencils",
+  "edges": [
+   {
+    "fence": "a rank of sign-pattern survivors in both; there rho(C) over F_2 for Block 2, here the per-level leading map on fresh bits",
+    "kind": "kin",
+    "to": "Q.keystone.K2"
+   }
+  ],
+  "provenance": [
+   {
+    "anchor": "*For the level-`s'` multiset `M_{s'}` of a configuration of size `t`, on a window containing layers with",
+    "commit": "c1b3b6e6",
+    "date": "2026-10-17",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "*Count the `t`-subsets `M ⊆ Z/h` for which there is a unit `γ' ∈ F_2[Z/h]` with",
+    "commit": "407fd3eb",
+    "date": "2026-10-17",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "settled_by": "the parity part for SILENCE is proved (rank theorem for multisets, §329.1); for the pencil combination the leading digits are degenerate below bit 13 (§330), the inclusion of the degenerate directions in the kernel is proved and the reverse inclusion is open (§330.4); windows without a full forbidden zone are open (§335). STATUS at 2026-10-17: open."
+ },
  "Q.phase_word_p2_nonzero": {
   "about": [
    "O.safety",
@@ -822,6 +997,97 @@
    }
   ],
   "settled_by": "a proof, or a counterexample at n = 64"
+ },
+ "Q.prime_does_not_divide_the_resonance_integer": {
+  "about": [
+   "O.resonance_integer",
+   "M.prime_averaged_accident_budget",
+   "M.witnesses_are_divisor_points_on_pencil_quadrics",
+   "M.monomial_field_half_at_rung_8192_is_one_minor"
+  ],
+  "asks": "For a named 256-bit prime p = 1 mod 2^20 and a fixed integer pencil, does p avoid dividing the resonance integer R_N at the levels N = 256, 512 (equivalently: is the field half free of accidents at that prime)? A certificate for one prime is a computation nobody has done; a statement for all primes is a theorem about these integers nobody has.",
+  "buys": "the field half at a given prime for the 2-power-offset family, the one per-prime statement the chain names",
+  "edges": [
+   {
+    "fence": "both ask whether the named prime is clean; K3 at layer one (short ternary vectors of the prime ideal), this one for a pencil's window minors at a level",
+    "kind": "kin",
+    "to": "Q.K3_cleanness"
+   }
+  ],
+  "provenance": [
+   {
+    "anchor": "The field half: a per-prime statement, for which the only named object is `p ∤ R_N`.",
+    "commit": "9ee8736c",
+    "date": "2026-10-17",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "*No nonzero pencil quadric over `F_p` vanishes on more points of `V_{128}` than the structured families",
+    "commit": "f6298261",
+    "date": "2026-10-17",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "settled_by": "for all but a 2^-93 fraction of primes at level 256 for ONE fixed integer pencil, by prime averaging (M.prime_averaged_accident_budget; scope narrowed by framework §387); for F_p-pencils the lift has height 2^256 and averaging says nothing. Bottom form (§334): (E) at conductor 128 splits into (a) an exact statement over Q(zeta_128) and (b) this question. STATUS 2026-10-17: open."
+ },
+ "Q.quadric_on_the_divisor_set_is_torus_invariant": {
+  "about": [
+   "O.divisor_set",
+   "M.two_weight_orbit_bound",
+   "M.witnesses_are_divisor_points_on_pencil_quadrics"
+  ],
+  "asks": "Smallest inverse theorem: must a quadratic form in the records that vanishes on a positive (2^-4) fraction of the divisor set V_N be torus-invariant (weight-homogeneous), forcing the two rung-one classes to be proportional words? Chord-ring form: a hyperplane of A = F_p[X,Y] containing a 2^{-h}-fraction of the subset products of the chord units (X - x)(Y - x) must be an eigenfunctional of the torus.",
+  "buys": "the dense case of the inverse theorem (E) at the bottom level",
+  "edges": [
+   {
+    "fence": "a line with many bad parameters is a pull-back there; a quadric with many divisor points is torus-invariant here -- the same inverse statement, here at its smallest",
+    "kind": "kin",
+    "to": "Q.rich_lines_conjecture_III"
+   },
+   {
+    "kind": "about",
+    "to": "M.richness_theorem_symmetric_functions"
+   }
+  ],
+  "provenance": [
+   {
+    "anchor": "*two rung-one classes have coinciding `γ`-maps on a `2^{−4}`-fraction of the",
+    "commit": "33c45506",
+    "date": "2026-10-15",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "of the chord ring `A`: multiplicative structure (subset products of `N` fixed units)",
+    "commit": "0ace79ee",
+    "date": "2026-10-16",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "settled_by": "unequal weights: answered by the two-weight orbit bound (gcd(d,N)/N, §305, §309). Equal weights (the equal-gap minor, a union of orbits) open; finite-ring sum-product results have ineffective exponents ('I see the mechanism; I do not see its proof', §309). Framework §358-§361 (outside this chunk) attack the same shape (richness, hyperplane inverse theorem)."
+ },
+ "Q.rank_theorem_with_doubles": {
+  "about": [
+   "M.rank_theorem_pair_free",
+   "M.krawtchouk_jet_one_vertex"
+  ],
+  "asks": "Is the force map of a multiset with doubles injective on IMBALANCE vectors (d_v = a_v - b_v) under the three-layer window hypothesis of the pair-free rank theorem, with the one-vertex recurrence K_j(b+1;t) - K_j(b;t) = -2 K_{j-1}(b;t-1) as base case?",
+  "buys": "the exact half for mixed configurations with three or more twist points (priced but not yet bounded by the graded system)",
+  "edges": [
+   {
+    "fence": "pair-freeness is the hypothesis that caps class counts there and makes the force map injective here; doubles break both",
+    "kind": "kin",
+    "to": "M.pairfree_class_cap"
+   }
+  ],
+  "provenance": [
+   {
+    "anchor": "(i) State and prove the rank theorem with doubles on histograms",
+    "commit": "0e6c20ee",
+    "date": "2026-10-17",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "settled_by": "Lucas computations on the rows t - 2 - k' for k' <= 2^13 + 2^b, not done on the page; the class-parity force of any multiset is covered for silence (§329.1); the odd-Vandermonde harmonic form (§324.2) shows the price is the fold-tree distances. Named open in STATE CHECKPOINT 10 ('routine') and §318-§320."
  },
  "Q.rb_non_clique_bad_parameters": {
   "about": [
@@ -1071,8 +1337,21 @@
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   },
+   {
+    "anchor": "`e_1(E), e_2(E), e_{e−2}(E), e_{e−1}(E)` are all nonzero.*",
+    "commit": "2eb5d513",
+    "date": "2026-10-15",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "A pair-free set of size `3` mod `4` therefore has `e_3` a `π`-unit",
+    "commit": "0f166557",
+    "date": "2026-10-16",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
    }
   ],
+  "settled_by": "STATUS 2026-10-16 (framework §272, §279, §305): for pair-free E in mu_{2^K} the four extreme records e_1, e_2, e_{e-2}, e_{e-1} are nonzero at every conductor (M.pair_free_extreme_layers_nonvanishing); exhaustively no record vanishes for pair-free |E| <= 8 at conductor 32 (M.no_pair_free_zero_record_at_conductor_32, o026sx); e_3 is a pi-unit when |E| = 3 mod 4 and a zero of e_3 descends to a ratio of records, not a smaller zero (M.third_record_unit_and_zero_descent; its conductor <= 32 census o026sy is not in the repository). Middle layers 3 <= j <= e - 3 remain open.",
   "what_would_settle_it": "an endgame at |A| >= 5, where both equations of the split are trinomials. The mass bound generalises (|T| <= C(j) with C(j) independent of h, empirically about 8, 24, 45, 80 at j = 3,4,5,6); for j = 4 the ground left is (4,4) at mass 8 -- nothing at h = 16 by exhaustive search -- and masses 10, 11, 16 up to C(4)"
  },
  "Q.seed_excess_bound": {
@@ -1479,6 +1758,6 @@
    }
   ],
   "settled_by": "Recompute the extremal census and the budget at a* = 8193 from the scoreboard's own figures, stating which rung each count belongs to. The two statements may be measuring different rungs of the menu rather than disagreeing; if so, say which rung binds. If they disagree at the same rung, the later reproduction wins and the 3.8 figure is superseded.",
-  "status_note": "Answered from later sources (batches 90 and 93). The 3.8 and 2.78 figures are the same rung (a* = 8193) in two census units: C_1 = C(127,62) = 2^123.126 gives 3.73 bits, C(128,62) = 2^124.08 gives 2.78 -- image note 46.0 fixes the convention ('off by one bit = 26% of the margin'). Neither binds. Lane A's A5.3 (35a0b98f) showed the C(128,62)-unit rows never reserve the hole clique's label (the census of no line) and gave 2.740 C_1; the same day orthocentre 225.10 (e1229a20) counted the free base layer and made the pi-pencil the known extremal: 3.97 C_1 = 2^125.09, margin 3.35x = 1.74 bits. Batch 90 first answered with the 2.74 figure; batch 93 superseded it. M.answer_point_margin_trajectory and M.answer_point_margin_hole_placed are both superseded; M.answer_point_margin_pi_pencil is the live figure."
+  "status_note": "Answered from later sources (batches 90 and 93). The 3.8 and 2.78 figures are the same rung (a* = 8193) in two census units: C_1 = C(127,62) = 2^123.126 gives 3.73 bits, C(128,62) = 2^124.08 gives 2.78 -- image note 46.0 fixes the convention ('off by one bit = 26% of the margin'). Neither binds. Lane A's A5.3 (35a0b98f) showed the C(128,62)-unit rows never reserve the hole clique's label (the census of no line) and gave 2.740 C_1; the same day orthocentre 225.10 (e1229a20) counted the free base layer and made the pi-pencil the known extremal: 3.97 C_1 = 2^125.09, margin 3.35x = 1.74 bits. Batch 90 first answered with the 2.74 figure; batch 93 superseded it. M.answer_point_margin_trajectory and M.answer_point_margin_hole_placed are both superseded; M.answer_point_margin_pi_pencil is the live figure.  2026-10-17 (framework §341, §345): a 'margin >= 4.5 bits' obtained by halving the census through rotation invariance was proposed and retracted the same day -- rotation is not a symmetry of the defect-tuned pencils that carry C(128,62) (M.census_halved_by_rotation_invariance); distinctness of those ratios was then proved by counting (framework §351.3)."
  }
 }

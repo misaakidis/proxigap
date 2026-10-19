@@ -383,6 +383,26 @@
    "returns": "one of two outcomes: MCA holds at the answer point, or an explicit ternary lattice witness"
   }
  },
+ "O.divisor_set": {
+  "defined_at": {
+   "anchor": "γ is bad  ⟺  L_γ ∩ V_n ≠ ∅ ,   V_n := { Λ monic of degree t : Λ | X^n − 1, Λ squarefree }",
+   "commit": "8b392d5a",
+   "date": "2026-10-15",
+   "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+  },
+  "definition_quality": "FORMAL",
+  "kin": [
+   "O.family"
+  ],
+  "signature": {
+   "NOT": "NOT a variety: V_n is a thin finite subset of coefficient space (no zeta function counts it, §299); NOT O.family (the subsets on which ONE record vanishes)",
+   "of": [
+    "n = 2^K",
+    "t"
+   ],
+   "returns": "V_n = {Lambda_E : E subset mu_n, |E| = t}: the C(n,t) monic squarefree degree-t divisors of X^n - 1 (equivalently the record vectors e(E) in F^t); every pencil's bad parameters are incidences of a linear object with this finite set"
+  }
+ },
  "O.domain": {
   "defined_at": {
    "anchor": "the `n`-th roots of unity, with **`n = 2^k`**",
@@ -511,6 +531,27 @@
    "returns": "the set of error supports on which e_j vanishes"
   }
  },
+ "O.folded_multiset": {
+  "defined_at": {
+   "anchor": "Over the base `μ_h` a configuration `E ⊂ μ_n` is a folded multiset `M = M(E)`",
+   "commit": "182b56cb",
+   "date": "2026-10-16",
+   "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+  },
+  "definition_quality": "FORMAL",
+  "kin": [
+   "O.shadow",
+   "O.sign_word"
+  ],
+  "signature": {
+   "NOT": "NOT O.shadow (the shadow T mod h of a pair-free T is a SET; here doubles are kept and the sheet cube is part of the object) and NOT O.sign_word (the sheet bits alone, without the base multiset)",
+   "of": [
+    "E subset mu_n",
+    "n = 2^K"
+   ],
+   "returns": "the fold of a configuration to the half polygon: a multiset M(E) on mu_h (h = n/2) with multiplicities 0, 1, 2, plus one sheet bit per single; s(M) = number of singles, and the fibre of the fold over M is the sheet cube of 2^{s(M)} configurations"
+  }
+ },
  "O.grain": {
   "defined_at": {
    "anchor": "the **grain** [P]",
@@ -621,6 +662,26 @@
     "U"
    ],
    "returns": "t = e_3(U_+)/2 mod 2, a vector of w-digits; the born bound is a unit among its first six w-coordinates at 2, and the 3-adic law a unit leaf at 3"
+  }
+ },
+ "O.lacunary_hull": {
+  "defined_at": {
+   "anchor": "1. *Hull and defect.* Let `I = π₀(E) ⊂ μ_{N/ℓ₀}`, `r = |I|`, `G = π₀^{−1}(I)` the hull, `H = G ∖ E` the defect.",
+   "commit": "4f024cd0",
+   "date": "2026-10-17",
+   "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+  },
+  "definition_quality": "FORMAL",
+  "kin": [
+   "O.crystal"
+  ],
+  "signature": {
+   "NOT": "NOT O.crystal (a COUNT of cell-closed configurations; the period-2 hull is the cell-closed case) and NOT O.escape_depth; the 'valence' of a row is the number of hull teeth under a window of l0 + 1 layers",
+   "of": [
+    "E subset mu_N",
+    "l0 (a power of two dividing N)"
+   ],
+   "returns": "the smallest union G of mu_{l0}-cosets containing E (the hull, r = #cosets, coset polynomial f with F_G = f(X^{l0})) and the defect H = G minus E; the record row of G is a comb: teeth at multiples of l0, holes of width l0 - 1. At the answer point |H| = l0 (r - r0) + 1 with r0 = 63"
   }
  },
  "O.ladder": {
@@ -905,6 +966,29 @@
     "the level n"
    ],
    "returns": "the configuration class with more than (N - 5)/2 quarter-turn pairs {x, ix} and s <= 3 singles: swinging the second point of every pair back by a quarter turn makes each pair a diameter and the certificate exactly zero, so a seed is that exact zero with each pair opened from a straight angle to a right angle; p = number of pairs, e = (5 - s)/2 the order of the zero"
+  }
+ },
+ "O.resonance_integer": {
+  "defined_at": {
+   "anchor": "R_N  :=  N_{K/Q}( Π_{s∈{±1}^m} F(s) )  =  N_{K/Q}( N_{O[(Z/2)^m]/O}(F) )  ∈ Z",
+   "commit": "842d3758",
+   "date": "2026-10-15",
+   "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+  },
+  "definition_quality": "FORMAL",
+  "kin": [
+   "O.harith",
+   "O.N_0",
+   "O.dichotomy"
+  ],
+  "signature": {
+   "NOT": "NOT the resonance of a PRIME (a property of omega: radix levels, short vectors of the prime ideal, M.radix_levels_are_two_power_torsion_of_two); NOT O.harith or O.N_0 (counts at one named prime) -- R_N is one integer per level and pencil whose prime factors are the bad primes",
+   "of": [
+    "a fixed integer pencil",
+    "a level N | n",
+    "a Galois-stable family (the sheet cube)"
+   ],
+   "returns": "R_N = N_{K/Q}(prod_s F(s)) in Z, F(s) the rung-2 window minor on sheet pattern s (an element of the group ring O[(Z/2)^m]); a prime has an accidental witness at level N at some place above it iff it divides R_N"
   }
  },
  "O.rho_sigma": {

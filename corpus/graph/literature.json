@@ -283,6 +283,42 @@
   "summary": "DEEP quotienting -- the root of every later attack -- 1.5 Johnson, Conjecture 2.3, and Lemma 3.3, the CA/list-decoding separation.",
   "verdict": "FOUND"
  },
+ "L.buium_simanca_arithmetic_pde": {
+  "about": [
+   "M.frobenius_lift_on_the_ramified_ring",
+   "M.descent_equations"
+  ],
+  "as_of": "2026-10-15",
+  "provenance": [
+   {
+    "anchor": "**the paper states that elliptic operators such as the Laplacian have no arithmetic analogue,",
+    "commit": "3a36dc0c",
+    "date": "2026-10-15",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "scope": "Do Buium-Simanca's arithmetic PDEs (a prime as space, a formal variable as time) give an operator calculus for the fold of the 2-power polygon?",
+  "summary": "Buium-Simanca, arXiv math/0605107: one prime plus time fits the dictionary (Kolchin psi_q = ghost map, periodic = harmonic), but the paper has no Laplacian and two primes do not combine, and the polygon's ring is ramified with no delta-ring (no Frobenius lift, framework §278), so the import fails; Graeffe on configurations survives.",
+  "verdict": "PARTIAL"
+ },
+ "L.buzzard_calegari_u2_slopes": {
+  "about": [
+   "M.carries_jump_a_turn",
+   "M.arc_records_are_gaussian_binomials"
+  ],
+  "as_of": "2026-10-16",
+  "provenance": [
+   {
+    "anchor": "**The lane's turn theory is not the spectral theory of `U_2` on weight-0 forms.**",
+    "commit": "4c0eacf2",
+    "date": "2026-10-16",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "scope": "Is the lane's turn theory the spectral theory of U_2 on 2-adic overconvergent weight-0 forms (Buzzard-Calegari slopes)?",
+  "summary": "FOUND and reproduced: Buzzard-Calegari (arXiv math/0311364, Thm 1, Cor 1) U = ADB with slopes 1 + 2 v_2((3n)!/n!), all distinct. NOT-FOUND: the identification -- the lane's weighted pi-adic Kummer carries and BC's unweighted carries are carry counts of different additions; the unipotent-diagonal-unipotent / no-tie mechanism transfers, the spectral identification does not (do-not-repeat in STATE CHECKPOINT 10).",
+  "verdict": "MIXED"
+ },
  "L.cghll26_stwo": {
   "about": [
    "O.delta_star",
@@ -582,6 +618,12 @@
     "commit": "5e6d541c",
     "date": "2026-09-16",
     "file": "notes/MANIN_MUMFORD_STEP7_REVIVAL_20260916.md"
+   },
+   {
+    "anchor": "uniform versions (Bombieri–Zannier, Schmidt, Evertse; explicit in Aliev–Smyth)",
+    "commit": "a539f0e5",
+    "date": "2026-10-15",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
    }
   ],
   "queries": [
@@ -698,6 +740,24 @@
   "scope": "What defences exist against the Fiat-Shamir attack line, and which of them reach FRI-family systems?",
   "summary": "The two ends of [KRS25]: its unconditional 2019 prior art, and XFS -- which is 3-MESSAGE PROTOCOLS ONLY, so it does not yet cover FRI, STIR, WHIR or S-two.",
   "verdict": "PARTIAL"
+ },
+ "L.furstenberg_blmv_times_two_times_three": {
+  "about": [
+   "M.burnside_census_of_symmetric_pencils",
+   "K.cyclotomic.odd_torsion_lives_in_the_pencil_not_the_configuration"
+  ],
+  "as_of": "2026-10-16",
+  "provenance": [
+   {
+    "anchor": "Bourgain–Lindenstrauss–Michel–Venkatesh make this effective on `Z/N`",
+    "commit": "286f7498",
+    "date": "2026-10-16",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "scope": "Does Furstenberg's x2 x3 rigidity, made effective on Z/N by Bourgain-Lindenstrauss-Michel-Venkatesh, give an equidistribution route for the field half on the 2-power polygon?",
+  "summary": "The shape transfers (attack configurations = fold-and-Galois invariant sets) but the method applies to ODD domains, where doubling is a permutation; on Z/2^K doubling is nilpotent and <2, u> generates no expanding dynamics. No theorem available for the prize's domain (reading only).",
+  "verdict": "NOT-FOUND"
  },
  "L.gauss_periods_units": {
   "about": [
@@ -1087,6 +1147,12 @@
     "commit": "ccacc4c1",
     "date": "2026-08-11",
     "file": "notes/SCAN_power_generator_literature.md"
+   },
+   {
+    "anchor": "specific generator are not available in the literature beyond Weil (subgroups above `√p`)",
+    "commit": "0f166557",
+    "date": "2026-10-16",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
    }
   ],
   "scope": "Does the power-generator / Korobov lattice literature bound N(p, omega)?",
@@ -1109,6 +1175,24 @@
   "scope": "Is there a single citation that discharges the list-decoding background?",
   "summary": "Yes -- the 2026 survey of list decoding of polynomial codes.",
   "verdict": "FOUND"
+ },
+ "L.krawtchouk_integral_zeros": {
+  "about": [
+   "M.krawtchouk_jet_one_vertex",
+   "M.krawtchouk_root_families"
+  ],
+  "as_of": "2026-10-17",
+  "provenance": [
+   {
+    "anchor": "Krasikov and Litsyn, J. Combin. Theory A 74, 1996",
+    "commit": "0e6c20ee",
+    "date": "2026-10-17",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "scope": "Are the integer zeros of binary Krawtchouk polynomials K_j(b; t) classified -- the one-vertex accidents of the exact half?",
+  "summary": "Cited from memory (Krasikov-Litsyn, J. Combin. Theory A 74, 1996; Habsieger-Stanton): low layers are explicit plane curves, higher layers a Diophantine problem with only the forced zero and finitely many sporadic zeros expected per degree. No search verdict recorded.",
+  "verdict": "PARTIAL"
  },
  "L.krs25_fs_attack": {
   "about": [
@@ -1295,6 +1379,12 @@
     "commit": "1239913bbde95f914c44159f44b437f66f90c744",
     "date": "2026-09-08",
     "file": "notes/LITREVIEW_20260908_smooth_domain.md"
+   },
+   {
+    "anchor": "*Meshulam's uncertainty inequality* `[P mod citation]`.",
+    "commit": "74a88522",
+    "date": "2026-10-15",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
    }
   ],
   "queries": [
@@ -1320,6 +1410,24 @@
   "scope": "Do MMP / minimal-model singularities bear on the prize?",
   "summary": "Six candidate bridges checked, NONE load-bearing. The check was worth running because it corrected a claim elsewhere.",
   "verdict": "NOT-FOUND"
+ },
+ "L.myerson_gauss_periods_fixed_order": {
+  "about": [
+   "M.sheet_cube_replica_identity",
+   "M.subgroup_below_gauss_range"
+  ],
+  "as_of": "2026-10-15",
+  "provenance": [
+   {
+    "anchor": "(Myerson's theorem on Gauss periods of subgroups of fixed order:",
+    "commit": "76081cf2",
+    "date": "2026-10-15",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "scope": "Which Gauss-period / subgroup-sum theorems control the field half at fixed level, and where do they stop short of the prize?",
+  "summary": "Myerson (fixed order N, p -> infinity: Gauss periods equidistribute) gives (F) in the limit at every fixed level, non-effectively; Weil's subgroup bound is trivial for n < sqrt p; Bourgain-Glibichuk-Konyagin needs |mu_n| > p^eps with ineffective exponents (the prize has p^{0.08}); the (EQ) citation is unverified.",
+  "verdict": "PARTIAL"
  },
  "L.padic_newton_polygon_sweep": {
   "about": [

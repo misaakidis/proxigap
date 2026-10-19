@@ -1928,6 +1928,47 @@
   "status": "MEASURED",
   "verified_how": "harness o026fe (image note 89.1); predicted by Lane C (C3.7: '(Rank_2) cannot have a characteristic-free proof') and measured there at the same primes (C23.4). The admissible inputs named: the vanishing-sum principle, the norm gate, the mirror, the twist."
  },
+ "K.coding.e_is_a_count_not_a_structure_theorem": {
+  "concepts": [
+   "C.correlated_agreement",
+   "C.manin_mumford"
+  ],
+  "domains": [
+   "D.coding",
+   "D.combinatorics"
+  ],
+  "edges": [
+   {
+    "fence": "Conjecture III is about lines RICH in bad parameters (above count thresholds); this counterexample has census two, so there is no contradiction -- it says the classification form fails below the thresholds",
+    "kind": "kin",
+    "to": "Q.rich_lines_conjecture_III"
+   },
+   {
+    "fence": "a structure-theorem wording fails in both; there over F_97 and F_193, here already in characteristic zero for dense pencils",
+    "kind": "kin",
+    "to": "K.coding.e4_needs_a_characteristic_zero_input"
+   }
+  ],
+  "holds_in": [
+   "G.general"
+  ],
+  "object": "O.line",
+  "payoff": "(E) must be proved as an extremal count with the structured families as maximisers, not as a classification of witnesses; the structural form holds only for pencils with a stabiliser.",
+  "provenance": [
+   {
+    "anchor": "**Correction: (E) is a count** `[X]` for the structural wording of §76 (E) and §274",
+    "commit": "74a88522",
+    "date": "2026-10-15",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "(E) cannot be a structure theorem: two non-periodic pair-free sets with errors supported on each give a pencil exactly pierced at gamma = 0 and gamma = infinity with no correlated agreement, harmless but non-periodic. What the safety half needs is the count: for every integer pencil without correlated agreement, the exact bad parameters number at most the periodic-plus-single-point census.",
+  "states": "M.exact_census_polynomial_in_n",
+  "status": "PROVED",
+  "verified_how": "explicit construction on the page (§286); STATE CHECKPOINT 10: '(E) is a count, not a structure theorem'"
+ },
  "K.coding.elementary_routes_priced_and_closed": {
   "concepts": [
    "C.second_moment"
@@ -2778,6 +2819,79 @@
   "status": "PROVED",
   "verified_how": "[L] the session's own corrections table, read in full, with the cause recorded for each"
  },
+ "K.coding.fourier_on_the_sheet_cube_is_too_thin": {
+  "concepts": [
+   "C.large_values",
+   "C.moment_method"
+  ],
+  "domains": [
+   "D.coding",
+   "D.combinatorics"
+  ],
+  "edges": [
+   {
+    "fence": "character sums are one of the six techniques recorded there as not reaching the field statement; this is the quantitative reason on the sheet cube",
+    "kind": "kin",
+    "to": "K.coding.six_named_techniques_do_not_reach_the_field_statement"
+   },
+   {
+    "fence": "the injective odd-moment map is the coordinate system in which the count was tried",
+    "kind": "kin",
+    "to": "M.locator_odd_moment_factorisation"
+   }
+  ],
+  "holds_in": [
+   "G.prize_deployed"
+  ],
+  "object": "O.folded_multiset",
+  "payoff": "Do not repeat: Fourier or Deligne counting of the sheet cube. The hardness is the thinness of the configuration set, not the size of the exponential sums.",
+  "provenance": [
+   {
+    "anchor": "No Fourier-analytic argument in odd-moment space can reach the random term",
+    "commit": "33c45506",
+    "date": "2026-10-15",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "configurations  =  ( base: a multiset on μ_h with multiplicities 0, 1, 2 )",
+    "commit": "e70a165a",
+    "date": "2026-10-16",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "TERMINAL",
+  "statement": "No Fourier or Deligne count in odd-moment space reaches the random term at the prize: the sheet cube has 2^h points in a space of p^{h/2}, so even perfect square-root cancellation leaves the error short by about 2^{63h}. The regularity of the smooth domain acts on the base multiset, while both open lemmas live in the fibres, which are too thin to count.",
+  "status": "PROVED",
+  "verified_how": "exponent arithmetic on the page (§296: Plancherel + Cauchy-Schwarz + injectivity of the odd-moment map; §298 the base/fibre reading); do-not-repeat in STATE CHECKPOINTS 10 and 13; the ternary cube is equally thin (§303)"
+ },
+ "K.coding.free_twist_points_add_witnesses_not_ratios": {
+  "concepts": [
+   "C.monomial_pencil"
+  ],
+  "domains": [
+   "D.coding",
+   "D.combinatorics"
+  ],
+  "holds_in": [
+   "G.prize_deployed"
+  ],
+  "payoff": "Closes the route 'beat the margin by constructing extra free points'.",
+  "provenance": [
+   {
+    "anchor": "A free twist point multiplies *witnesses* and not *bad `γ`'s*",
+    "commit": "c5fd261c",
+    "date": "2026-10-16",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "A free twist point multiplies witnesses, not bad ratios: when P cup {x} is a witness for every x, the kernel vector is fixed by the two-column matrix of P, so its ratio is the closure's. Within every mechanism the chain has at the answer point, extra free points cannot beat the margin; only a jointly good closure gives each mirror point its own ratio.",
+  "states": "M.single_twist_law",
+  "status": "DERIV",
+  "verified_how": "on the page (§311); the generalisation to 'free defects add witnesses not ratios' (Theorem B) is retracted by §345, the single-twist statement stands"
+ },
  "K.coding.gamma_is_gauge_on_words_and_a_dial_on_configurations": {
   "concepts": [
    "C.gauge_vs_dial"
@@ -2933,6 +3047,44 @@
   "statement": "The gate-chain rounds correct themselves roughly every third round: a mis-graded threshold, a factor-2 conflation, a void softening, a scope error and a sign-versus-field-condition confusion all inside R210-231.",
   "status": "DERIV",
   "verified_how": "R210 (R197's 2^230 mis-graded), R214 (factor-2 conflation), R227 (R218's 32-bit softening VOID), R231 (R228-230 scope), R213 (sign vs field condition)"
+ },
+ "K.coding.gram_and_sdp_list_bounds_are_vacuous_at_the_answer_point": {
+  "concepts": [
+   "C.gram_convexity",
+   "C.second_moment"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "fence": "the packing route's LP/SDP hierarchy adds nothing there; here the list-side Gram/SDP route is vacuous at the answer point",
+    "kind": "kin",
+    "to": "K.coding.combinatorial_packing_route_is_dead"
+   },
+   {
+    "fence": "Johnson is blind to sections there; here the explicit numbers: 0.293 against 0.492",
+    "kind": "kin",
+    "to": "K.coding.three_regimes_and_why_the_window_is_open"
+   }
+  ],
+  "holds_in": [
+   "G.rate_half"
+  ],
+  "payoff": "Do not repeat: semidefinite or metric bounds past Johnson -- no bound built from distances can see the torsion.",
+  "provenance": [
+   {
+    "anchor": "**The metric route is dead at the answer point** `[P]`.",
+    "commit": "dfc6cf90",
+    "date": "2026-10-15",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "TERMINAL",
+  "statement": "Distance-based list bounds cannot see the answer point: the Gram (Johnson) argument uses only pairwise agreement |A_i cap A_j| <= k - 1 and needs delta < 1 - sqrt(rho) = 0.293 at rate 1/2, while at delta* = 0.492 the pairwise constraint is vacuous. Triple constraints and the fold decomposition of the Gram matrix add nothing.",
+  "status": "PROVED",
+  "verified_how": "Johnson bound computed on the page (§268); listed do-not-repeat in STATE CHECKPOINTS 9, 10 and 13 ('metric/SDP')"
  },
  "K.coding.gyxk26_perturbs_the_code_and_that_is_the_opening": {
   "concepts": [
@@ -5669,6 +5821,12 @@
     "commit": "9fc5b3c",
     "date": "2026-08-25",
     "file": "notes/PRIZE_PROOF_ROUND524_20260825.md"
+   },
+   {
+    "anchor": "The MCA count and the list count are the two Burnside terms of one orbit count.",
+    "commit": "e02b225e",
+    "date": "2026-10-15",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
    }
   ],
   "read_depth": "NOTE",
@@ -6269,6 +6427,62 @@
    {
     "kind": "about",
     "to": "G.prize"
+   },
+   {
+    "kind": "refines",
+    "provenance": [
+     {
+      "anchor": "are withdrawn `[X]`: they are the rung-`8192` statements of this pencil",
+      "commit": "054ff23e",
+      "date": "2026-10-18",
+      "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.monomial_field_half_at_rung_8192_is_one_minor",
+    "verified_how": "framework 392 re-reads these at the deployed rung 8193 (level 256, rung three, two minors); each target already quotes 392 in holds_when -- wired at merge (B2 x B3)"
+   },
+   {
+    "kind": "refines",
+    "provenance": [
+     {
+      "anchor": "are withdrawn `[X]`: they are the rung-`8192` statements of this pencil",
+      "commit": "054ff23e",
+      "date": "2026-10-18",
+      "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.level_256_descent",
+    "verified_how": "framework 392 re-reads these at the deployed rung 8193 (level 256, rung three, two minors); each target already quotes 392 in holds_when -- wired at merge (B2 x B3)"
+   },
+   {
+    "kind": "refines",
+    "provenance": [
+     {
+      "anchor": "are withdrawn `[X]`: they are the rung-`8192` statements of this pencil",
+      "commit": "054ff23e",
+      "date": "2026-10-18",
+      "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.three_critical_levels",
+    "verified_how": "framework 392 re-reads these at the deployed rung 8193 (level 256, rung three, two minors); each target already quotes 392 in holds_when -- wired at merge (B2 x B3)"
+   },
+   {
+    "kind": "refines",
+    "provenance": [
+     {
+      "anchor": "are withdrawn `[X]`: they are the rung-`8192` statements of this pencil",
+      "commit": "054ff23e",
+      "date": "2026-10-18",
+      "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.valence_at_least_two_per_class",
+    "verified_how": "framework 392 re-reads these at the deployed rung 8193 (level 256, rung three, two minors); each target already quotes 392 in holds_when -- wired at merge (B2 x B3)"
    }
   ],
   "holds_in": [
@@ -7254,6 +7468,52 @@
   "statement": "The campaign's universal mod-8 phenomena -- the spectral exclusion local at octave 3, the selection rules, the mass conditions -- are the conductor of the character showing through. One conductor, several appearances.",
   "status": "DERIV",
   "verified_how": "[P] -- stated as a convergence, with each phenomenon named"
+ },
+ "K.coding.the_monomial_pencil_is_not_the_adversary": {
+  "concepts": [
+   "C.monomial_pencil",
+   "C.two_monomial_witness"
+  ],
+  "domains": [
+   "D.coding",
+   "D.combinatorics"
+  ],
+  "edges": [
+   {
+    "fence": "the proof chain's line l_D, syndrome (1 + gamma z^M) Lambda_D, is a pencil tuned to the defect D, and its certificates are coset unions minus D: the same defect-repair mechanism read on the codeword side (2026-09-20) that the framework rederives in the hole calculus. No deduction between the frames.",
+    "kind": "kin",
+    "to": "M.contracted_two_term_lines"
+   },
+   {
+    "fence": "both identify the census-bearing free-row pencils as the general line's owner; this claim adds that the monomial pencil carries ~2^61 ratios only",
+    "kind": "kin",
+    "to": "K.coding.the_live_risk_is_that_safety_at_8193_may_be_false"
+   }
+  ],
+  "holds_in": [
+   "G.prize_deployed"
+  ],
+  "payoff": "Redirects the safety half: the prize's adversary is the defect-carrying pencil, and the monomial calculus of §§320-342 is a bound on the wrong object.",
+  "provenance": [
+   {
+    "anchor": "For a general two-word pencil the virtual polygon is the locator of the words' difference `Ã − γB̃` (§332.1).",
+    "commit": "306c0748",
+    "date": "2026-10-17",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "So the monomial one-class pencil's bottom stratum has at most about `C(64, 31) ≈ 2^{61}` distinct ratios",
+    "commit": "05826ba8",
+    "date": "2026-10-17",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The monomial one-class pencil's bottom stratum has only about C(64,31) ~ 2^61 distinct bad ratios, safe by about 67 bits. The census C(128,62) belongs to pencils tuned to a defect: their words vanish at the missing point, so the defect's erosion of the row is repaired before the window reads it, and monomial-pencil analysis does not bound them.",
+  "states": "M.monomial_bottom_stratum_census",
+  "status": "DERIV",
+  "verified_how": "census [P] on the page (§346.1); the tuned-pencil reading [D] (§345.4), refined by framework §351.1/§356 (outside this chunk: the census words are silent off one residue class; the free-row pencil is the monomial pencil carrying the missing point)"
  },
  "K.coding.the_node_system_has_seven_derivations": {
   "concepts": [
@@ -9963,6 +10223,67 @@
   "statement": "The note that corrected the dirt demand to N_0 <= 6 records, in the same paragraph, that THREE EARLIER ROUNDS STILL CARRY the superseded 2^26.5. A 24-bit correction was published and three documents resting on the old figure were left standing.",
   "status": "PROVED",
   "verified_how": "the note names the three rounds and the superseded figure explicitly"
+ },
+ "K.method.the_framework_reuses_theorem_letters": {
+  "concepts": [
+   "C.naming_guard"
+  ],
+  "domains": [
+   "D.coding",
+   "D.combinatorics"
+  ],
+  "edges": [
+   {
+    "fence": "'Theorem A' already names two unrelated results (O026 2026-09-05; proof chain 2026-09-20); the framework adds two more",
+    "kind": "kin",
+    "to": "K.method.two_results_are_called_theorem_A"
+   },
+   {
+    "kind": "about",
+    "to": "M.theorem_A_one_sheet_witnesses"
+   },
+   {
+    "kind": "about",
+    "to": "M.one_class_pencils_never_twist"
+   },
+   {
+    "kind": "about",
+    "to": "M.theorem_B_coset_union_minus_defect_one_equation"
+   },
+   {
+    "kind": "about",
+    "to": "M.theorem_C_kronecker_row"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "payoff": "Fifth overloaded theorem name; each framework node carries the disambiguation in its holds_when.",
+  "provenance": [
+   {
+    "anchor": "**Theorem A (one-class pencils never twist)** `[P]`, any field.",
+    "commit": "a539f0e5",
+    "date": "2026-10-15",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "A one-sheet configuration is a witness iff its holes lie in one fibre of `x ↦ x^ℓ`",
+    "commit": "6a24bf79",
+    "date": "2026-10-17",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "§338.1's ratio theorem and §342's statements 2 and 4 are void as stated",
+    "commit": "306c0748",
+    "date": "2026-10-17",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "In the framework note the letters A-D name two different theorem sets: §273's (A one-class pencils never twist, C the exact census is polynomial in n, D the coset criterion) and §336-§337's (A one-sheet witnesses, B and B' retracted, C the Kronecker row, D the twist coordinates). The §345 retraction of B and B' hits the second set only.",
+  "status": "PROVED",
+  "verified_how": "both sets read at source (§273 and §336-§337, with §345's list of what falls and what stands)"
  },
  "K.method.the_paper_spine_carries_no_history": {
   "concepts": [

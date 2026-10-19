@@ -857,6 +857,24 @@
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "SAFETY.md"
+   },
+   {
+    "anchor": "`F_E(X)·F_E(−X) = Π_v (1 − x_v²X²) = F_{E²}(−X²)`",
+    "commit": "06fd4c9a",
+    "date": "2026-10-17",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "`e_j^{(N)} = (e_j^{(2N)})² + 2(−1)^jΣ(−1)^i e_i^{(2N)}e_{2j−i}^{(2N)}`",
+    "commit": "ef35d989",
+    "date": "2026-10-14",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "[Z^{2j}](Λ_T(Z)Λ_T(−Z)) = Σ_i (−1)^i e_i(T)e_{2j−i}(T) = ± e_j(T²)",
+    "commit": "9dbd4cff",
+    "date": "2026-10-15",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
    }
   ],
   "read_depth": "NOTE",

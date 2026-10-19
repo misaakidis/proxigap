@@ -128,6 +128,12 @@
     "commit": "dc610c5f",
     "date": "2026-09-10",
     "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   },
+   {
+    "anchor": "piercing is the system of `h` quadrics `N(f_γ − P)(y) = 0`",
+    "commit": "760f1337",
+    "date": "2026-10-15",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
    }
   ],
   "read_depth": "COMMIT",
@@ -1004,6 +1010,46 @@
   "states": "M.middle_record_is_one_real_cosine_mean",
   "status": "PROVED",
   "verified_how": "experiments/ns1003fj_kernel.py (PASS P1-P6, 20 s, stdlib): three explicit non-negative isolating kernels are exhibited and all return the flat-measure value to 1e-9, against a positive non-isolating control that differs by about 0.1; the zero count is verified equal for fold-injective and non-fold-injective sets at three parameter pairs, 8/8 at (h,n) = (4,4), 12/12 at (8,6) and 8/8 at (8,4)."
+ },
+ "K.cyclotomic.odd_torsion_lives_in_the_pencil_not_the_configuration": {
+  "concepts": [
+   "C.blindness",
+   "C.sine_calculus"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.padic"
+  ],
+  "edges": [
+   {
+    "fence": "the accident at p is p | d_2(E), an ideal built from the pencil's syndromes; this claim says the configuration alone contributes no odd prime to it",
+    "kind": "kin",
+    "to": "M.relation_complex_three_places"
+   },
+   {
+    "fence": "characteristic zero is clean there (a pair-free ternary vector is never zero); here the configuration's discriminant is a pure 2-power, so dirt can only come from the pencil",
+    "kind": "kin",
+    "to": "K.lattice.dirt_is_modular"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.T",
+  "payoff": "Locates every odd accident in the syndrome side (the relation complex), so a field-half proof must involve the pencil.",
+  "provenance": [
+   {
+    "anchor": "it is supported at `2` only: no odd prime divides the discriminant of any",
+    "commit": "286f7498",
+    "date": "2026-10-16",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The discriminant of any sub-configuration of the 2-power polygon is a product of chords 1 - zeta^k, each a unit times a power of pi, so no odd prime divides it. All odd torsion therefore lies in the interaction of a pencil with a configuration, never in the configuration alone, and no property of configurations alone can decide the field half.",
+  "status": "PROVED",
+  "verified_how": "on the page (§300.6; the polygon is the Fekete configuration of the circle)"
  },
  "K.cyclotomic.one_identity_replaces_the_wall_calculus": {
   "concepts": [
@@ -2024,6 +2070,12 @@
     "commit": "7078096d",
     "date": "2026-09-09",
     "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   },
+   {
+    "anchor": "`[P]` signs square away, so `E_{T_s}(X)E_{T_s}(−X) = Σ_{r<h/2} X^{4r}` for every section",
+    "commit": "27fddf06",
+    "date": "2026-10-14",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
    }
   ],
   "read_depth": "COMMIT",

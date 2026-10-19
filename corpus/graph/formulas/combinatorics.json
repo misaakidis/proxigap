@@ -64,6 +64,12 @@
     "commit": "8363a696",
     "date": "2026-09-11",
     "file": "THE_OCTAVE_CHAIN.md"
+   },
+   {
+    "anchor": "the record at layer `j` is the Walsh transform of the Hamming sphere of radius `j` evaluated at the sign vector",
+    "commit": "0e6c20ee",
+    "date": "2026-10-17",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
    }
   ],
   "read_depth": "NOTE",

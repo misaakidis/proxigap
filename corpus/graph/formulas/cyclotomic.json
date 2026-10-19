@@ -20,6 +20,12 @@
     "commit": "4daa93e7",
     "date": "2026-09-11",
     "file": "THE_OCTAVE_CHAIN.md"
+   },
+   {
+    "anchor": "can fail only at a tie `v(C) = (k−2)h` between the corrections and the count. `[X]` retracted:",
+    "commit": "3e1d22f5",
+    "date": "2026-10-14",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
    }
   ],
   "read_depth": "NOTE",
@@ -443,6 +449,18 @@
     "commit": "b144ee69",
     "date": "2026-09-10",
     "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   },
+   {
+    "anchor": "h̃_j(E) := [X^j] 1/F_E(X) = e_{j mod N}(E^c)   (up to the sign convention of the records):",
+    "commit": "306c0748",
+    "date": "2026-10-17",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "`E_D = 1 − X^{2h}` gives `e_j(T) = (−1)^j h_j(D∖T)`",
+    "commit": "6caf3659",
+    "date": "2026-10-14",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
    }
   ],
   "read_depth": "COMMIT",
@@ -617,6 +635,12 @@
     "commit": "6f65b5d5",
     "date": "2026-09-11",
     "file": "THE_OCTAVE_CHAIN.md"
+   },
+   {
+    "anchor": "the maximal depth is `24, 64, 160, 384` at",
+    "commit": "3e1d22f5",
+    "date": "2026-10-14",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
    }
   ],
   "read_depth": "NOTE",

@@ -510,6 +510,12 @@
     "commit": "068e4e22",
     "date": "2026-09-10",
     "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   },
+   {
+    "anchor": "a set with a nonempty pair-free",
+    "commit": "38fc8ca5",
+    "date": "2026-10-15",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
    }
   ],
   "read_depth": "COMMIT",
@@ -892,6 +898,50 @@
   "statement": "The pencils split three ways: half dead (j even, family empty), a quarter pinned (j = 1 mod 4, family exactly the torsion locus), a quarter free (j = 3 mod 4). The capacity is decided in the free quarter.",
   "status": "MEASURED",
   "verified_how": "verified at n = 16, 32; the pinned converse is open (R418-F)"
+ },
+ "K.method.a_propagation_argument_proves_only_what_it_propagates": {
+  "concepts": [
+   "C.retraction_ledger"
+  ],
+  "domains": [
+   "D.combinatorics",
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.theorem_B_coset_union_minus_defect_one_equation"
+   },
+   {
+    "kind": "about",
+    "to": "M.hull_structured_ratio_theorem"
+   },
+   {
+    "kind": "about",
+    "to": "M.census_halved_by_rotation_invariance"
+   },
+   {
+    "kind": "about",
+    "to": "M.defect_recursion_and_propagation"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "payoff": "The lane's lesson of 2026-10-17, and the index of which theorems of §336-§342 fell and which stand.",
+  "provenance": [
+   {
+    "anchor": "a propagation argument proves what it propagates, and the vanishing it starts from is a condition that must be counted",
+    "commit": "306c0748",
+    "date": "2026-10-17",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "A propagation argument proves what it propagates; the vanishing it starts from is a condition that must be counted. Framework §336's Theorems B and B' took one tooth equation for the whole witness condition and fell the next day (§345), taking with them the ratio theorem, the attack-tower rung, two structure-theorem statements and a census halving.",
+  "status": "DERIV",
+  "verified_how": "read at source (§345 items 2 and 5); the counterexample is the hand check at N = 16, l0 = 2, t = 5 (two conditions, not one)"
  },
  "K.method.rigidity_is_not_multiplicity": {
   "concepts": [
