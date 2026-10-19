@@ -1,6 +1,6 @@
 # The fold as the clock: a mechanical framing of the answer point, the primes as screens, and the shape of a closing proof
 
-> **Read first (2026-10-19):** §13 the explicit Jacobi sums of order 256 of F_r (computed), §14 elliptic surfaces placed, §15 spirals, Green–Tao and the BGK reduction, §16 the observed patterns and the inverse-theorem framing, §20 the Mauduit–Rivat framework (carry = pairing lemma, Fourier property = BGK, measured; 20.4 corrected), §21 primality tests, GRH, transference; §22 the AKS ring (the prize prime is AKS's excluded case, introspection = symmetry); §23 tweaks and extensions ranked by what becomes provable; §30 signs (Jacobi-sum normalisation law J(chi,psi) = chi(4) J(chi,chi) is the 2-adically pinned associate; Weyl sums at the model are real sums of Gauss periods with random signs, full multiplicative spectrum flat); §29 intuition stated plainly; §28 the three regimes of the radius (Johnson proved; 146–256 queries size-only not refuted; 131–146 needs primality) and the fold as an isothermal process; §27 geometric series = Fourier property at Fermat primes (exact), the Fermat toy theorem (first-moment hyperplane has zero accidents, quadric random), Theodorus, GRH placed; §26 the generalised conjecture (G0–G4: moment-map transversality, local rule, independence, Fourier property) and the Dirichlet-frequency lemma (max-type bounds are 2 bits short at the horizon); §25 the transfer-matrix form abelianised (accidents = first B+1 moments of the hole set on a weight-(A+B+1) hypersurface; PTE/Vinogradov reading; Parseval deficit r^{(B+1)/2}); §24 "four-term" corrected (rank-four quadric in the e-vector; the Weyl-product claims of 20.3/21.4 withdrawn) and (L1) stated; 16.4(b) the near-exact mechanism at degree-two primes; §12 is the proof attempt on the conjecture (averaged form proved, single prime not); §11 is the handoff; §10.7 the conjecture (orbit level per §10.37); §10.11 the field-uniformity lemma that every proposed proof must pass; §10.37 the exact Poisson measurement.
+> **Read first (2026-10-19):** §13 the explicit Jacobi sums of order 256 of F_r (computed), §14 elliptic surfaces placed, §15 spirals, Green–Tao and the BGK reduction, §16 the observed patterns and the inverse-theorem framing, §20 the Mauduit–Rivat framework (carry = pairing lemma, Fourier property = BGK, measured; 20.4 corrected), §21 primality tests, GRH, transference; §22 the AKS ring (the prize prime is AKS's excluded case, introspection = symmetry); §23 tweaks and extensions ranked by what becomes provable; §31 the spectral-gap route attempted (value of the minor has bond dimension 28, its zero indicator has bond dimension equal to the number of zeros: no transfer matrix for the count); §30 signs (Jacobi-sum normalisation law J(chi,psi) = chi(4) J(chi,chi) is the 2-adically pinned associate; Weyl sums at the model are real sums of Gauss periods with random signs, full multiplicative spectrum flat); §29 intuition stated plainly; §28 the three regimes of the radius (Johnson proved; 146–256 queries size-only not refuted; 131–146 needs primality) and the fold as an isothermal process; §27 geometric series = Fourier property at Fermat primes (exact), the Fermat toy theorem (first-moment hyperplane has zero accidents, quadric random), Theodorus, GRH placed; §26 the generalised conjecture (G0–G4: moment-map transversality, local rule, independence, Fourier property) and the Dirichlet-frequency lemma (max-type bounds are 2 bits short at the horizon); §25 the transfer-matrix form abelianised (accidents = first B+1 moments of the hole set on a weight-(A+B+1) hypersurface; PTE/Vinogradov reading; Parseval deficit r^{(B+1)/2}); §24 "four-term" corrected (rank-four quadric in the e-vector; the Weyl-product claims of 20.3/21.4 withdrawn) and (L1) stated; 16.4(b) the near-exact mechanism at degree-two primes; §12 is the proof attempt on the conjecture (averaged form proved, single prime not); §11 is the handoff; §10.7 the conjecture (orbit level per §10.37); §10.11 the field-uniformity lemma that every proposed proof must pass; §10.37 the exact Poisson measurement.
 
 *2026-10-18. Discussion note. No new theorem. Tags as in `AGENTS.md`; `[D]` derived reading, `[C]` conjecture, `[P]`/`[T]` cite the
 place where the repository proves or computes the fact. Sources: `STATE.md` CHECKPOINT 13, `notes/CLOSING_PROOF_ASSEMBLY_20261018.md`
@@ -2000,7 +2000,10 @@ the three-term relations `J(χ^a,χ^b) J(χ^{a+b},χ^c) = J(χ^a,χ^{b+c}) J(χ^
 of the table as a system is the coboundaries `η_aη_b/η_{a+b}` modulo homomorphisms, which the congruences and the identities together
 reduce to a finite check. *At `r`:* `ind(2) ≡ 80`, `χ(4) = ζ^{160}`, and `jacobi_signs_r.py` computes `v(uJ_0 + 1)` over the 512 associates of
 the order-256 vector; the unique maximiser is `J(χ,ψ)`, and `ζ^{−160}` times it is `J(χ,χ)` **exactly** (result appended below when the
-run completes).
+run completes). *Result at `r` (`jacobi_signs_r.out`):* over the 512 associates the valuation `v(uJ_0 + 1)` is maximal, `150`, at exactly one
+element (`u = ζ^{96}`, listed twice as `(1, 96)` and `(−1, 224)`), the next largest being `128`; so `J(χ,ψ) = ζ^{96}·J_0 ≡ −1 mod 2(1 − ζ)^{22}`
+and **`J(χ,χ) = ζ^{−160}·J(χ,ψ) = ζ^{192}·J_0` exactly**, with `J_0` the vector in `jacobi_r_N256.txt` and the convention of §13. The first
+Jacobi sum of order 256 of `F_r` is now known as an element of `Z[ζ_{256}]`, root of unity included `[T]`.
 
 **30.2 The signs of the Weyl sums at the model `[T]`.** The full value histogram `h(v) = #{T : D(T) ≡ v mod p}` over all `471 435 600`
 hole sets at `p = 100129` (`acc_count_c32_hist.rs`, symmetrised over the rotation orbits). Facts: (i) `h(v) = h(cv)` for `c ∈ μ_{32}`
@@ -2029,3 +2032,52 @@ kernel `sin(πNx/p)/sin(πx/p)`-type expression whose signs are explicit; at `r`
 20.3. So "signs" reduces to: *the distribution of the dilated minor values `t·D(T)` relative to the sign pattern of the polygon's shadow.*
 No structure found; the exploration confirms the random model at the level of signs, phases, correlations and the full multiplicative
 spectrum. **The prize is not proved.**
+
+## 31. The spectral-gap route, attempted `[T]`/`[D]`, 2026-10-19 (on the request "attempt the route you suggested for spectral gap controlling the count")
+
+**31.1 What the route has to be.** A transfer-matrix proof writes the accident count as a matrix element `⟨f| Π_{y∈H} T_y |i⟩` of a product
+of site matrices and controls it by the spectrum of the product. Three versions exist, and each is tested below. (a) *Abelian:* state =
+the running moment vector `p(T) ∈ F_p^{B+1}`; `T_y` = translation by `(y, y², …)`; the count is `Σ_{a ∈ V} N(a)`. This is exact and its
+spectral decomposition is the Fourier transform: the eigenvalues of the translations are the characters `e(⟨ξ, y^{·}⟩/p)`, the eigenvalue
+of the product is the subset-sum product `Π_y(1 + e(f_ξ(y)/p))`, the "gap" is the Fourier constant `c` of (G3), and the count's error is
+`Σ_{ξ≠0} \hat{1}_V(ξ) N̂(ξ)`, a signed sum over `p^{B+1}` eigenmodes, which the gap alone does not control (25.3): the Deligne factor and the
+Parseval floor. (b) *Linearised:* write `e(tF(p)/p)` by Hubbard–Stratonovich / additive characters as a sum over auxiliary variables of
+phases linear in `p(T)`; every monomial of weight `≤ 5` needs auxiliary pairs, and the result is the Fourier expansion of `e(tF/p)` in the
+moments, i.e. (a) again with the coefficients `c_t(ξ) = p^{−(B+1)} Σ_a e(tF(a)/p) e(−⟨ξ,a⟩/p)` written out. No gain. (c) *Non-commutative, the
+one I proposed (29.7):* keep a product of *small* site matrices whose matrix element is the indicator `[D(T) ≡ 0]` itself (a matrix-product
+state over the cube), so that the count is a contraction of polynomial size and a spectral gap of the transfer operator controls it.
+Its necessary condition is that the indicator have small **bond dimension**: for any cut of the polygon `H = A ⊔ B`, the matrix
+`M[T_A, T_B] = [D(T_A ∪ T_B) ≡ 0]` must have rank polynomial in `log p`.
+
+**31.2 The bond dimensions, measured `[T]`** (`cut_rank_c16.py`, conductor-16 model: `H = μ_{16} ⊂ F_p`, hole sets of size 6, minor
+`e_3e_2 − e_4e_1`, cut into two 8-point blocks, all `8 008` admissible pairs `(T_A, T_B)`, exact ranks):
+
+| `p` | rank of `[D = 0]`, arc cut | even/odd cut | random 0/1 matrix, same density | rank of the value matrix `D(T_A ∪ T_B)` over `F_p` | zeros |
+|---|---|---|---|---|---|
+| 17 | 127 | 123 | 121 | 28 | 408 |
+| 97 | 91 | 52 | 77 | 28 | 120 |
+| 113 | 87 | 68 | 79 | 28 | 120 |
+| 193 | 72 | 52 | 65 | 28 | 104 |
+| 241 | 69 | 20 | 59 | 28 | 72 |
+| 257 | 56 | 4 | 41 | 28 | 56 |
+| 337 | 56 | 4 | 38 | 28 | 56 |
+
+Two facts. **The value of the minor has bond dimension 28 at every prime:** `D(T_A ∪ T_B) = Σ_{k=1}^{28} u_k(T_A) v_k(T_B)`, a matrix-product
+function of constant bond dimension, which is the transfer-matrix form of §25 (`Q(e_A ∗ e_B)` is bilinear in the pair products of the two
+halves' locator coefficients). **The indicator of its zeros has bond dimension equal to the number of its zeros**, up to the exact part: at
+`257` and `337` there are no accidents, the 56 zeros are the antipodal unions, and their indicator has rank `4` for the cut aligned with the
+antipodal pairing (even/odd: `T_A` and `T_B` are antipodal unions of `a` and `3 − a` pairs, four values of `a`) and rank `56` for the cut that
+breaks every pair; at the other primes the accidents add rank at the rate of one per accident, as a random 0/1 matrix of the same density
+would (the random column), and the arc-cut rank exceeds the random rank slightly because the exact part is a permutation matrix. So the
+indicator is **a low-rank exact part plus rank-one noise, one rank per accident**: no cut compresses it, and any exact matrix-product
+representation of the count has bond dimension at least the accident count itself, which at `r` is the unknown.
+
+**31.3 Verdict `[D]`.** The route fails for a structural reason sharper than the Fourier obstruction: the quantity to be counted, the
+indicator of the zero set, has no low-rank structure beyond the exact half, while the quantity that *has* low-rank structure, the value
+of the minor (bond dimension 28), does not determine the count efficiently (zero-counting of a bond-dimension-2 function over the cube is
+already subset-sum counting). The abelian spectral gap is the Fourier property and is not what controls the count; the non-commutative
+deformation would need to compress an object whose Schmidt ranks are, in the data, those of random noise over the exact part. What the
+attempt adds to the picture: the dichotomy *value = constant bond dimension, zeros = bond dimension equal to their number* is the
+matrix-product form of "the exact half is all mechanism and the field half is noise" (29.4), and the aligned cut (even/odd, rank 4 for the
+exact part) is the fold: the exact zeros are low-rank exactly across the cut that respects the antipodal involution, which is the carry
+structure of §20. I withdraw 29.7 as a route; it stands as a measurement. **The prize is not proved.**
