@@ -1530,7 +1530,7 @@ other near-antipodal shapes, none has an affine symmetry, and every one has `N(D
 a unit-norm-2 factor times an element of the subring `Z[ζ_{16}]`, where the degree-two prime of `Z[ζ_{32}]` restricts to a degree-one prime.
 So near-exact configurations have accident probability `1/p` at degree-two primes, not `1/p²`, and they hit exactly the primes that are
 norms of the `Z[ζ_{16}]`-factor: `2161` and `3121` are norms of sums of 21 sixteenth roots of unity of this shape, and at the other primes
-the shape contributes nothing. At the 3121 dump (`other_3121.txt`), all orbits found are of the six-pairs-plus-two-singles type. **Reading
+the shape contributes nothing. At `3121` the dump (`other_3121.txt`, complete) has `48` orbits, every one of the six-pairs-plus-two-singles type with the singles at odd distance. **Reading
 for the inverse theorem of 16.2:** the structured families are not only the configurations fixed by a symmetry but those whose minor
 *factors through the fixed subring* of a decomposition group, the near-exact ones; at a split prime every subring prime is degree one and
 the mechanism is invisible, which is the subfield clause once more, now with the exact list of what "subfield structure" means at the
@@ -1542,7 +1542,10 @@ this family and nothing in the data is left over.
 orbit itself, the worst frequency gives `Π|cos| = 2^{−32}` exactly, `c = 1` per point (the coset `ξ ≈ p/3`, all cosines `½`), and at `641`
 (`N = 64`) likewise `c = 1`: a geometric progression through every dyadic scale cannot concentrate, so Mauduit–Rivat's own setting has the
 *best possible* Fourier constant, better than the `0.2` of ordinary split primes (20.2), while the accident count at `65537`, measured
-exactly, is what the random model says (see the appended line). So the per-prime content is not the size of the worst block product.
+exactly, is what the random model says (27.2: `18 480 = 11 440 + 7 040` against `7 193`). *Rerun without clipping (`fourier_fermat.out`):* the
+product is exactly `2^{−N}` at every nonzero frequency for `65537` (`N = 32`), `641` and `6 700 417` (`N = 64`) and `274 177` (`N = 128`), as 27.1
+proves; the two factors of `F_7` (`N = 256`, 56 and 73 bits) show `c = 0.99` and `0.86` only because double precision cannot place `ξ·2^j/p` to
+better than `2^{−53}` near `½`, where the identity's cancelling factors live; the identity holds there too. So the per-prime content is not the size of the worst block product.
 (ii) *What the framework outputs is a power saving, not the square root.* Weyl differencing along a set `Λ` of shifts saves at most `√|Λ|`
 (van der Corput), and the products of cosines control the differenced sums uniformly only for shifts inside a block; to reach the square
 root one needs `|Λ| = |X|`, all differences, and then the sum over `3^{N}` ternary `h` of block products must *cancel* (the exact kernel alone

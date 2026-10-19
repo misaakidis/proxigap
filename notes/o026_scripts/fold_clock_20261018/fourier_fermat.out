@@ -1,0 +1,6 @@
+p 65537 (N = 32, exhaustive): max prod|cos| = 2^-32.00, c = 1.000 per point, worst xi = 1 (xi/p = 1.53e-05)
+p 641 (N = 64, exhaustive): max prod|cos| = 2^-64.00, c = 1.000 per point, worst xi = 360 (xi/p = 0.562)
+p 6700417 (N = 64, sampled): max prod|cos| = 2^-64.00, c = 1.000 per point, worst xi = 88 (xi/p = 1.31e-05)
+p 274177 (N = 128, exhaustive): max prod|cos| = 2^-128.00, c = 1.000 per point, worst xi = 136553 (xi/p = 0.498)
+p 59649589127497217 (N = 256, sampled): max prod|cos| = 2^-253.57, c = 0.990 per point, worst xi = 1 (xi/p = 1.68e-17)
+p 5704689200685129054721 (N = 256, sampled): max prod|cos| = 2^-220.47, c = 0.861 per point, worst xi = 1 (xi/p = 1.75e-22)
