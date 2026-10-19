@@ -21,7 +21,7 @@ fn frob17(mask: u32) -> u32 { let mut r = 0u32; for t in 0..32 { if mask >> t & 
 fn orbit_has_fixed(mask: u32) -> bool { let mut m = mask; for _ in 0..32 { if frob17(m) == m { return true; } m = m.rotate_left(1); } false }
 fn main() {
     let args: Vec<String> = env::args().collect();
-    let lo: u64 = args[1].parse().unwrap(); let hi: u64 = args[2].parse().unwrap(); let maxp: usize = args[3].parse().unwrap();
+    let lo: u64 = args[1].parse().unwrap(); let hi: u64 = args[2].parse().unwrap(); let maxp: usize = args[3].parse().unwrap(); let dump = args.len() > 4;
     let mut primes = Vec::new(); let mut p = lo - lo % 32 + 17; if p < lo { p += 32; }
     while p < hi && primes.len() < maxp { if is_prime(p) { primes.push(p); } p += 32; }
     let np = primes.len();
@@ -42,7 +42,7 @@ fn main() {
                 let mut e = [F2 { a: 1, b: 0 }, F2 { a: 0, b: 0 }, F2 { a: 0, b: 0 }, F2 { a: 0, b: 0 }, F2 { a: 0, b: 0 }];
                 for &t in pts.iter() { let x = pwi[t]; for j in (1..5).rev() { e[j] = f2add(e[j], f2mul(e[j - 1], x, p, n), p); } }
                 let m1 = f2mul(e[3], e[2], p, n); let m2 = f2mul(e[4], e[1], p, n);
-                if m1.a == m2.a && m1.b == m2.b { tot[i] += orbit; if !is_exact { if is_fixed { fixed_acc[i] += orbit; } else { other[i] += orbit; } } }
+                if m1.a == m2.a && m1.b == m2.b { tot[i] += orbit; if !is_exact { if is_fixed { fixed_acc[i] += orbit; } else { other[i] += orbit; if dump { println!("M {} {:032b} {}", p, mask, orbit); } } } }
             }
         }
         if mask >= limit { break; }

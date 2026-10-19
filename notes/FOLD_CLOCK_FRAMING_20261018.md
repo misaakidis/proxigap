@@ -1,6 +1,6 @@
 # The fold as the clock: a mechanical framing of the answer point, the primes as screens, and the shape of a closing proof
 
-> **Read first (2026-10-19):** §13 the explicit Jacobi sums of order 256 of F_r (computed), §14 elliptic surfaces placed, §15 spirals, Green–Tao and the BGK reduction, §16 the observed patterns and the inverse-theorem framing, §20 the Mauduit–Rivat framework (carry = pairing lemma, Fourier property = BGK, measured); §12 is the proof attempt on the conjecture (averaged form proved, single prime not); §11 is the handoff; §10.7 the conjecture (orbit level per §10.37); §10.11 the field-uniformity lemma that every proposed proof must pass; §10.37 the exact Poisson measurement.
+> **Read first (2026-10-19):** §13 the explicit Jacobi sums of order 256 of F_r (computed), §14 elliptic surfaces placed, §15 spirals, Green–Tao and the BGK reduction, §16 the observed patterns and the inverse-theorem framing, §20 the Mauduit–Rivat framework (carry = pairing lemma, Fourier property = BGK, measured; 20.4 corrected), §21 primality tests, GRH, transference; 16.4(b) the near-exact mechanism at degree-two primes; §12 is the proof attempt on the conjecture (averaged form proved, single prime not); §11 is the handoff; §10.7 the conjecture (orbit level per §10.37); §10.11 the field-uniformity lemma that every proposed proof must pass; §10.37 the exact Poisson measurement.
 
 *2026-10-18. Discussion note. No new theorem. Tags as in `AGENTS.md`; `[D]` derived reading, `[C]` conjecture, `[P]`/`[T]` cite the
 place where the repository proves or computes the fact. Sources: `STATE.md` CHECKPOINT 13, `notes/CLOSING_PROOF_ASSEMBLY_20261018.md`
@@ -1513,3 +1513,82 @@ the binary digits of `ξ/r` along a sparse progression in a short window of its 
 discrepancy bounds need `√r` terms). This is the cleanest statement yet of the per-prime content: *the carries are exact; the only
 per-prime input is the non-concentration of the polygon's dilates on the circle, provably positive by sum–product and needed at the square
 root; and at `r` it reads as the pseudorandomness of the binary expansion of `1/r` sampled at step `2^{231}`.* **The prize is not proved.**
+
+**16.4(b) The degree-two primes, decomposed exhaustively `[T]`, and the near-exact mechanism `[P]`.** `acc_count_c32_deg2.rs`: all
+`471 435 600` hole sets at primes `p ≡ 17 mod 32` (residue field `F_{p²}`, decomposition group `⟨17⟩`, Frobenius `t ↦ 17t` on exponents),
+every accident classified as exact zero (`11 440`), in a rotation orbit with a Frobenius-fixed member (`3 228 064` such configurations), or
+other. *Fixed orbits hit at the random degree-one rate `1/p`:* ten primes in `[2000, 3300]`, `359` accidental orbits against `377` expected;
+six primes near `2·10^4`, `18` against `29`; six near `10^5`, `2` against `6`; six near `10^6`, `0` against `0.6`. *Other orbits:* at the six primes
+near `2·10^4` and the twelve near `10^5` and `10^6`, none (expected `6.7`, `0.3`, `0.003`); at the ten small primes `120` against `21`, of which
+`100` at two primes, `2161` (`52`) and `3121` (`48`), and `20` at the other eight against `18`. The dump of the `52` orbits at `2161`
+(`other_2161.txt`) explains them completely: `48` are an antipodal union of six pairs plus two singles at odd distance, four are
+other near-antipodal shapes, none has an affine symmetry, and every one has `N(D(T)) = 2·2161²` or `2·17²·2161²·…`, with
+`v_{2161} = 2` exactly. The mechanism is exact: for `T = U ∪ {a, b}` with `U` antipodal, `Λ_U` is even in `z`, and the minor factors,
+
+`D(T) = (ζ^a + ζ^b)·(E_2(U)² − E_4(U)) = (ζ^a + ζ^b)·(Σ_i ζ^{4t_i} + Σ_{i<j} ζ^{2t_i + 2t_j})`,
+
+a unit-norm-2 factor times an element of the subring `Z[ζ_{16}]`, where the degree-two prime of `Z[ζ_{32}]` restricts to a degree-one prime.
+So near-exact configurations have accident probability `1/p` at degree-two primes, not `1/p²`, and they hit exactly the primes that are
+norms of the `Z[ζ_{16}]`-factor: `2161` and `3121` are norms of sums of 21 sixteenth roots of unity of this shape, and at the other primes
+the shape contributes nothing. At the 3121 dump (`other_3121.txt`), all orbits found are of the six-pairs-plus-two-singles type. **Reading
+for the inverse theorem of 16.2:** the structured families are not only the configurations fixed by a symmetry but those whose minor
+*factors through the fixed subring* of a decomposition group, the near-exact ones; at a split prime every subring prime is degree one and
+the mechanism is invisible, which is the subfield clause once more, now with the exact list of what "subfield structure" means at the
+model: antipodal unions plus few singles, the minor splitting as (singles) × (subring element). The classification of 16.3 step (1) gains
+this family and nothing in the data is left over.
+
+**20.4 Correction and sharpening of 20.3 `[X]`/`[D]`, after the Fermat-factor measurement.** Two things in 20.3 were too generous.
+(i) *The maximum-type Fourier property is not the obstacle.* At the Fermat prime `65537`, where the polygon `μ_{32} = {±2^i}` is the doubling
+orbit itself, the worst frequency gives `Π|cos| = 2^{−32}` exactly, `c = 1` per point (the coset `ξ ≈ p/3`, all cosines `½`), and at `641`
+(`N = 64`) likewise `c = 1`: a geometric progression through every dyadic scale cannot concentrate, so Mauduit–Rivat's own setting has the
+*best possible* Fourier constant, better than the `0.2` of ordinary split primes (20.2), while the accident count at `65537`, measured
+exactly, is what the random model says (see the appended line). So the per-prime content is not the size of the worst block product.
+(ii) *What the framework outputs is a power saving, not the square root.* Weyl differencing along a set `Λ` of shifts saves at most `√|Λ|`
+(van der Corput), and the products of cosines control the differenced sums uniformly only for shifts inside a block; to reach the square
+root one needs `|Λ| = |X|`, all differences, and then the sum over `3^{N}` ternary `h` of block products must *cancel* (the exact kernel alone
+contributes more than `|X|`), not merely be small. Mauduit–Rivat's theorems are of the form `x^{1−c}` with small `c`, which is exactly the
+BGK regime `p^{−δ}`; the prize needs `c = ½`. So the framework places the problem (carry = exact, Fourier = sum–product) and reproduces the
+wall rather than removing it. What survives of 20.3 unchanged: the identification of the per-prime half with non-concentration of the
+polygon's dilates, the verbatim applicability at Fermat-factor primes, and the digital reading at `r` (binary expansion of `1/r` sampled
+at step `2^{231}`). **The prize is not proved.**
+
+## 21. Primality tests, GRH, and the transference principle, placed `[D]`, 2026-10-19 (on the question "Miller–Rabin, Solovay–Strassen, Adleman–Pomerance–Rumely? generalized Riemann hypothesis? the Green–Tao transference?")
+
+**21.1 The probabilistic tests.** Miller–Rabin and Solovay–Strassen certify compositeness by a random base: a random `a` is a witness with
+probability at least `¾` (resp. `½`), and primality is the absence of witnesses. The exact analogue here is the averaged theorem of 12.2
+read as a Monte-Carlo statement: *a random admissible 255-bit prime is a "witness" that the structured census is safe, with failure
+probability below `2^{−104}`*, the prime playing the role of the base and the horizon minor family the role of the number under test.
+Miller–Rabin becomes deterministic under GRH (Miller: the least witness is below `2(ln n)²`, by the GRH bound on the least non-residue),
+and that is the honest shape of the question "why `r`": derandomising the averaged theorem to one named prime is the analogue of
+replacing random bases by the first `O((log n)²)` bases, which required GRH there; here no hypothesis of GRH type does it, see 21.3.
+The certificate side is different: `r − 1` is 28-bit-smooth (19.2), so `r` has a tiny Pratt–Pocklington certificate, and the Jacobi
+sums of §13 are, formally, the APR certificate of `r` in the problem's own ring (17.3). Primality of `r` is cheap to *certify* and
+expensive to *use*: every certificate is one congruence per element, and the conjecture needs `2^{252}` independent ones.
+
+**21.2 Adleman–Pomerance–Rumely.** APR tests `n` by Jacobi sums of *small* auxiliary fields `F_q` and checks the Frobenius congruence
+`σ_n(J) ≡ J^{n}` (suitably) in `Z[ζ]/(n)`; a prime passes for every character, a composite fails for some. The problem is the mirror
+image: the Jacobi sums are those of the big field `F_r` itself (13), the modulus is a prime of `Z[ζ_{256}]` above `r`, and what is tested
+is not `r` but `2^{252}` configurations against one prime. APR's power comes from using many small `q` with `q − 1` smooth to cover the
+residues of `n`; the mirror would be to test the configurations against many small primes and infer `r`, which is the averaging that the
+fixed prime forbids (12.4). APR is therefore the cleanest statement of why the Jacobi sums describe `𝔭_r` and cannot count in it.
+
+**21.3 GRH.** The generalized Riemann hypothesis gives effective Chebotarev (Lagarias–Odlyzko): the primes with a given Frobenius in a
+fixed number field are equidistributed with error `O(√x·log(x·disc))`, and the least such prime is `O((log disc)²)`. Divisibility of a fixed
+`D(T)` by a prime is not a Chebotarev condition (it is a finite set of primes), and the accident count is a sum over `2^{252}` different
+`T` of such conditions at one prime: there is no `L`-function whose zeros govern "how many of these integers does `r` divide", and the
+GRH error term per field, `√r`, already exceeds the main term `1` of each summand. GRH would sharpen the *effectivity* of the averaged
+theorem (which primes are exceptional, through the splitting of the resonance integer's field) and does nothing at a single prime. The
+one place where a Riemann hypothesis gives square-root cancellation at a single prime is Weil's (for varieties over `F_r`), and that is
+blocked by the zero-dimensionality of the configuration scheme (10.25(iii), 18). So: GRH is the wrong hypothesis for the field half, by
+type, not by strength.
+
+**21.4 The Green–Tao transference, with the numbers.** Transference needs a majorant `ν ≥ 1_X` with the linear-forms conditions, and then
+transfers Szemerédi/von Neumann counts to `X` with `o(1)` errors. The candidate majorant is the syndrome measure: push the uniform measure
+on configurations to `F_p^4` through the four window syndromes; its Fourier coefficients are exactly the four-term products of 20.3,
+`μ̂(ξ) = Π_{y∈H} cos(π(Σ_m ξ_m w_m(y))/p)` (phase aside), so "linear-forms condition" and "Fourier property" are the same words. If
+`|μ̂(ξ)| ≤ ε` for all `ξ ≠ 0` then the accident count is `|X|·(|{Q = 0}|/p^4 + O(ε·p^{3/2}))`, the `p^{3/2}` being the `ℓ^1` Fourier mass of the
+rank-four quadric. For this to beat the Poisson fluctuation `√(|X|/p)` one needs `ε ≤ |X|^{−1/2} p^{−2}`, while Parseval forces
+`ε ≥ |X|^{−1/2}` for a measure on `|X|` points: the transference argument misses by exactly `p^{2}`, the complexity of the quadric. The
+linear case (`ξ` one-dimensional) has no such floor and is BGK-positive (20.2), and the quadratic case is the Weyl differencing, where the
+`3^{N}` differences must cancel (20.4). So the transference principle is the right philosophy (15.2, 16.2) and its quantitative form
+fails here by the square of the prime: the pattern is quadratic, and transference is a linear-patterns theory. **The prize is not proved.**
