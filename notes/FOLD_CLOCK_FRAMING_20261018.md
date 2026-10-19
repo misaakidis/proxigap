@@ -1,6 +1,6 @@
 # The fold as the clock: a mechanical framing of the answer point, the primes as screens, and the shape of a closing proof
 
-> **Read first (2026-10-19):** §13 the explicit Jacobi sums of order 256 of F_r (computed), §14 elliptic surfaces placed, §15 spirals, Green–Tao and the BGK reduction, §16 the observed patterns and the inverse-theorem framing, §20 the Mauduit–Rivat framework (carry = pairing lemma, Fourier property = BGK, measured; 20.4 corrected), §21 primality tests, GRH, transference; §22 the AKS ring (the prize prime is AKS's excluded case, introspection = symmetry); §23 tweaks and extensions ranked by what becomes provable; §27 geometric series = Fourier property at Fermat primes (exact), the Fermat toy theorem (first-moment hyperplane has zero accidents, quadric random), Theodorus, GRH placed; §26 the generalised conjecture (G0–G4: moment-map transversality, local rule, independence, Fourier property) and the Dirichlet-frequency lemma (max-type bounds are 2 bits short at the horizon); §25 the transfer-matrix form abelianised (accidents = first B+1 moments of the hole set on a weight-(A+B+1) hypersurface; PTE/Vinogradov reading; Parseval deficit r^{(B+1)/2}); §24 "four-term" corrected (rank-four quadric in the e-vector; the Weyl-product claims of 20.3/21.4 withdrawn) and (L1) stated; 16.4(b) the near-exact mechanism at degree-two primes; §12 is the proof attempt on the conjecture (averaged form proved, single prime not); §11 is the handoff; §10.7 the conjecture (orbit level per §10.37); §10.11 the field-uniformity lemma that every proposed proof must pass; §10.37 the exact Poisson measurement.
+> **Read first (2026-10-19):** §13 the explicit Jacobi sums of order 256 of F_r (computed), §14 elliptic surfaces placed, §15 spirals, Green–Tao and the BGK reduction, §16 the observed patterns and the inverse-theorem framing, §20 the Mauduit–Rivat framework (carry = pairing lemma, Fourier property = BGK, measured; 20.4 corrected), §21 primality tests, GRH, transference; §22 the AKS ring (the prize prime is AKS's excluded case, introspection = symmetry); §23 tweaks and extensions ranked by what becomes provable; §28 the three regimes of the radius (Johnson proved; 146–256 queries size-only not refuted; 131–146 needs primality) and the fold as an isothermal process; §27 geometric series = Fourier property at Fermat primes (exact), the Fermat toy theorem (first-moment hyperplane has zero accidents, quadric random), Theodorus, GRH placed; §26 the generalised conjecture (G0–G4: moment-map transversality, local rule, independence, Fourier property) and the Dirichlet-frequency lemma (max-type bounds are 2 bits short at the horizon); §25 the transfer-matrix form abelianised (accidents = first B+1 moments of the hole set on a weight-(A+B+1) hypersurface; PTE/Vinogradov reading; Parseval deficit r^{(B+1)/2}); §24 "four-term" corrected (rank-four quadric in the e-vector; the Weyl-product claims of 20.3/21.4 withdrawn) and (L1) stated; 16.4(b) the near-exact mechanism at degree-two primes; §12 is the proof attempt on the conjecture (averaged form proved, single prime not); §11 is the handoff; §10.7 the conjecture (orbit level per §10.37); §10.11 the field-uniformity lemma that every proposed proof must pass; §10.37 the exact Poisson measurement.
 
 *2026-10-18. Discussion note. No new theorem. Tags as in `AGENTS.md`; `[D]` derived reading, `[C]` conjecture, `[P]`/`[T]` cite the
 place where the repository proves or computes the fact. Sources: `STATE.md` CHECKPOINT 13, `notes/CLOSING_PROOF_ASSEMBLY_20261018.md`
@@ -1909,3 +1909,47 @@ polygon on the circle of circumference `r` (10.32, 10.36); the infinite product 
 "fold as a geometric series" (the user's thesis of 2026-10-04: a geometric series over rungs, `0` 2-adically when summed to infinity,
 exact when truncated at the prize prime), and 27.1 is its finite-field truncation, equal to `1` at every nonzero frequency at Fermat-factor
 primes and to the unknown product of §20 at `r`. **The prize is not proved.**
+
+## 28. Beyond Johnson unconditionally? The three regimes of the radius, and the thermodynamics of the fold `[D]`/`[T]`, 2026-10-19 (on the questions "can we unconditionally prove a better than Johnson bound, with the conjecture taking it to 8193? is the process adiabatic or isothermal?")
+
+**28.1 What is proved for all lines, and what per line.** For *all* lines over `F_r` the proven radius is Johnson, `1 − √½ = 0.2929`, rung
+`217 167`, 256 queries; its proof is field-free (pairwise agreements). Beyond Johnson the repository has per-line results (the coordinate
+line is safe beyond Johnson at every 256-bit prime from rung about `2^{15.25} ≈ 39 000`, framework §385; the reach is `γ`-free windows only,
+§386) and, at the answer point, the structured census for carrier lines (closed for the linear type with all finite checks at `r`). For all
+lines beyond Johnson one needs (L1), rich ⇒ carrier, at the rung in question, and (L1) cannot be field-free at rung 8193 (10.11, 24.2).
+
+**28.2 Where the field-free obstruction lives `[T]`.** The subfield construction refutes any field-uniform proof: over a field of size
+`2^{255}` containing a subfield `F_q ∋ μ_{2^{20}}`, the `F_q`-rational lines are rich at rung `a` iff `log₂ q < log₂ C(n, n/2 + a)/a`. The
+smallest prime `q ≡ 1 mod 2^{20}` is `7 340 033 = 7·2^{20} + 1`, `log₂ q = 22.81`, so size-only arguments are refuted exactly up to rung
+`a = 45 722` (`δ = 0.4564`, `145.6` queries); the quadratic extension with `q ≈ 2^{127.5}` refutes them only up to `a = 8 222`, and the
+threshold moves with the degree of the extension. Three regimes of the radius follow:
+
+| rung `a` | `δ` | queries | status for all lines |
+|---|---|---|---|
+| `≥ 217 167` | `≤ 0.293` | `≥ 256` | **proved** (Johnson, field-free) |
+| `45 722 < a < 217 167` | `0.293 < δ < 0.456` | `146`–`256` | not proved; **a size-only proof is not refuted** (no subfield counterexample); (L1) needed in a form that may use `|F| ≥ 2^{255}` and nothing about primality |
+| `8 193 ≤ a ≤ 45 722` | `0.456 < δ ≤ 0.492` | `131`–`146` | not proved; **every proof must use primality** (subfield lines refute size-only arguments); the conjecture (carriers) plus (L1) (general lines) at `r` |
+
+So: an unconditional improvement over Johnson is conceivable without the conjecture in the middle regime, where no counterexample
+blocks a size-only argument, and it would be worth up to `110` queries (`256 → 146`); the conjecture and its (L1) companion are needed
+only in the last `37 500` rungs, worth `15` queries (`146 → 131`). **The primality content of the prize is 15 queries; the size content is
+110; the campaign has proved neither for all lines.** The conjecture alone does not take the bound to 8193: it controls the carriers at
+8193; (L1) at `r` controls the rest; both are instances of (G0) (26.2, 24.2). Whether the middle regime is actually easier is not known:
+the random-line counting (joint note §12.4′) says a line over a field of size `2^{255}` has no accidental rich parameter set at any rung
+above `4 114`, so the middle regime's (L1) is the statement that *structured* obstructions beyond carriers do not exist there, with no
+subfield to supply them, which is the generic-flatness question with its uncontrolled constant (12.4) but without the subfield primes in
+the constant.
+
+**28.3 Adiabatic or isothermal `[D]`.** In the statistical-mechanics reading (10.40) the temperature is the prime, `β = ln r`, and it is
+the same at every level of the fold, so **the fold is an isothermal process**: the tower is traversed at fixed `r`. Along it, energy
+(`255` bits per condition, `k` conditions at level `L`) and entropy (`≈ L` bits of configurations) both grow and cancel to leading order
+at every level, cost = entropy (10.1): the free energy `F = E − TS` is conserved at zero, the system is on its critical line throughout,
+and conservation of excess is the isothermal statement that the work done by the fold equals the free-energy change, none. What is
+*adiabatic* is the exact half: exact zeros and exact collisions lift through the tower (antipodal unions fold to antipodal unions, the
+virtual pairing of §391, the Hensel dichotomy), so the exact states follow the fold continuously, as in the adiabatic theorem; the
+accidents do not lift (independent level to level, 12.3 and (G2)), they are the non-adiabatic transitions, and they are *quenched*: one
+disorder sample, the prime `r`, with the annealed average over primes being the theorem of 12.2 and the conjecture being self-averaging
+(10.40). So: isothermal in the prime, adiabatic in the exact half, quenched in the accidents; the three regimes of 28.2 are the three
+phases of this one system, Johnson where the entropy is below the budget at every temperature, the middle where only the size of the
+field (the temperature scale) matters, and the last 37 500 rungs where the sample itself, the primality of `r`, is what keeps the
+accidents at their Poisson number. **The prize is not proved.**
