@@ -1655,7 +1655,7 @@ code; it cannot change the strength required.
 |---|---|---|
 | random admissible prime (`p ≡ 1 mod 2^{20}`, 255 bits) | the conjecture for every fixed pencil at all but a `2^{−104}` fraction of primes, `2^{−63}` over all monomial pencils (12.2); the structured census safe at a random prime | the prize names `r`; (L1), two-minor coprimality and layers ≥ 3 remain (12.4) |
 | random line over `F_r` | expected accidents `2^{−3}` per line, Markov: all but a `2^{−100}` fraction of lines safe | the prize quantifies over all lines; the bad lines are the structured ones, which this never sees |
-| random prime **and** adversarial structured line | the whole structured census safe (the only census-bearing lines) | same as row one; this is the strongest honest theorem in hand |
+| random prime **and** adversarial structured line | the horizon-level census safe (`[X]` not the whole census: levels ≥ 512 need (F), 54) | same as row one; this is the strongest honest theorem in hand |
 | extension field `F_{p^d}`, `d ≥ 2`, polygon in the subfield or not | the degree-`d` Frobenius makes AKS-type and Chebotarev-type counting available (22.2); exceptions classified (16.4(b)) | the statement becomes **false**: subfield (descended) words give a census about `p` (per-prime note §0.2); the prime field is forced |
 | binary or tower fields of size `2^{128}`–`2^{256}` | nothing; the same counting predicts failure at the answer point whenever the code has a large subfield subcode | a prediction, not a tweak: the proximity-gap conjecture at capacity-type radii is field-specific, and fields with subfields are the bad case |
 | Fermat-factor prime (`p | 2^{2^{19}} + 1`, `ω = 2`) | the block Fourier property with the best constant (20.4), Mauduit–Rivat verbatim | no 255-bit factor of `F_{19}` is known; and the square root is cancellation among differences, not the block constant |
@@ -2442,7 +2442,9 @@ from the admissible family (`p = k·2^{32} + 1` prime, 255 bits; there are about
 certificate away), the averaged theorem of 12.2 applies: for all but a `2^{−63}` fraction of such primes every monomial pencil has at most
 `|Z_0| + 2^{126}` horizon accidents, so **a random-prime STARK is provably sound at the answer point for the structured census, with a
 `2^{−63}` loss, by a theorem that exists today.** The adversary cannot steer the prime if it comes from public randomness, which a
-transparent protocol has anyway. What this does not buy is (L1) for general lines (24.2, 28.2), the same gap as at `r`, and it costs the
+transparent protocol has anyway. **`[X]` 2026-10-19: "the structured census" overstates 12.2, which covers the horizon level (256) only; the
+levels 512 and up need the two-minor coprimality (F), measured at the model (10.4) and unproved, and layers three and up are open; the
+random-prime theorem is for the horizon census, see 54.** What this does not buy is (L1) for general lines (24.2, 28.2), the same gap as at `r`, and it costs the
 FFT-friendly fixed field that implementations rely on. It is the one place where "statistical" removes the quantifier the prize forbids
 without changing the statement's meaning for a deployed system, and it is, in my judgement, the honest engineering reading of the whole
 campaign: the fixed prime is a convenience that the proof cannot afford, and a random admissible prime is as good for the protocol and
