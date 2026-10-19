@@ -257,6 +257,57 @@
   "status": "PROVED",
   "verified_how": "97, the transfer"
  },
+ "K.cyclotomic.archimedean_size_bounds_the_depth_only_linearly": {
+  "concepts": [
+   "C.archimedean_growth",
+   "C.adelic_prohibition"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.padic"
+  ],
+  "edges": [
+   {
+    "fence": "the same product-formula mechanism (content <= log2 of the maximum conjugate modulus); that claim draws the equivalence with (Core_2), this one the converse limit -- archimedean size can never give the constant",
+    "kind": "kin",
+    "to": "K.cyclotomic.content_bound_is_core2_not_a_step"
+   },
+   {
+    "fence": "a mirror prohibition: there no proof of the accident bound from the finite places alone, here no proof of the depth constant from the archimedean place alone",
+    "kind": "kin",
+    "to": "K.cyclotomic.no_finite_place_only_proof_can_exist"
+   },
+   {
+    "kind": "about",
+    "to": "Q.refl_depth_bound"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.depth_excess",
+  "payoff": "Rules out an archimedean proof of the depth constant and fixes the frontier as nonvanishing plus a 2-adic constant.",
+  "provenance": [
+   {
+    "anchor": "`|N(G)| = ∏_{a} |σ_a(G)| ≤ (sup |G|)^n` over the `n` conjugates",
+    "commit": "04808a9c",
+    "date": "2026-10-10",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "`log_2 ∏_σ |σG| = v(G) + Σ_𝔭 v_𝔭(G)·log_2 N(𝔭)`",
+    "commit": "b9e069d6",
+    "date": "2026-10-10",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Archimedean size bounds the reflection certificate's depth only linearly: once G != 0 the product formula and the maximum modulus give excess <= alpha n with alpha about 28 at seven points. No archimedean bound can reach floor plus a constant, since a level-32 certificate of depth 140 has archimedean norm product 2^202. The constant, and nonvanishing itself, must come from 2-adic structure.",
+  "states": "M.max_modulus_depth_bound",
+  "status": "PROVED",
+  "verified_how": "the linear bound proved on the page (framework section 127, harness o026jq, 25 s); the impossibility by an exact norm (section 77, experiments/o026hr_global_norms.py: 223^8 ~ 2^62 divides a level-32 seven-point certificate of depth 140 = floor + 16)."
+ },
  "K.cyclotomic.block_rigidity_is_proved_in_the_affine_branch": {
   "concepts": [
    "C.frobenius",
@@ -416,6 +467,12 @@
     "commit": "373152ee",
     "date": "2026-10-05",
     "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   },
+   {
+    "anchor": "`|N(G)| = ∏_{a} |σ_a(G)| ≤ (sup |G|)^n` over the `n` conjugates",
+    "commit": "04808a9c",
+    "date": "2026-10-10",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
    }
   ],
   "read_depth": "NOTE",
@@ -1155,6 +1212,12 @@
     "commit": "43eee969",
     "date": "2026-10-04",
     "file": "notes/lanes/drafts/DRAFT_refl4_lucas_20261004.md"
+   },
+   {
+    "anchor": "(`1,464,320` certificates, six cores, `39` minutes): exactly `1,024` violations",
+    "commit": "39eb77de",
+    "date": "2026-10-10",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
    }
   ],
   "read_depth": "NOTE",
@@ -1195,6 +1258,12 @@
     "commit": "f2a05a6c",
     "date": "2026-10-04",
     "file": "notes/lanes/drafts/DRAFT_refl4_lucas_20261004.md"
+   },
+   {
+    "anchor": "The sentence above that an effective form of Laurent \"gives a computable level beyond which",
+    "commit": "40851cb4",
+    "date": "2026-10-10",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
    }
   ],
   "read_depth": "NOTE",
@@ -1690,6 +1759,69 @@
   "status": "MEASURED",
   "verified_how": "The falsifier construction is exact and verified at 36 conductors (ns1003fg_adversary.py, PASS A1-A5); the positive side is an exhaustive census, not a sample; the Weyl-Heisenberg identity at d = 6 and d = 8 is checked relation by relation in ns1003fe_channels.py C1."
  },
+ "K.cyclotomic.the_content_bound_exceptions_are_the_steep_violators": {
+  "concepts": [
+   "C.census_mass_horizon",
+   "C.naming_guard"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.padic"
+  ],
+  "edges": [
+   {
+    "fence": "same census (11,440 class sets x 128 lifts = 1,464,320), same 1,024 configurations; the refl4 claim reads them against the zero-free annulus, the framework against the content bound",
+    "kind": "kin",
+    "to": "K.cyclotomic.refl4_target_is_the_point_not_the_annulus"
+   },
+   {
+    "fence": "the same 128 lifts of the failing fold, read there through the five-point bound (v > max_S V_S iff v != w_0)",
+    "kind": "kin",
+    "to": "K.cyclotomic.five_point_bound_detects_horizon_roots"
+   },
+   {
+    "fence": "the refuted inequality whose violators these are",
+    "kind": "kin",
+    "to": "M.steep_zero_free_annulus"
+   },
+   {
+    "fence": "the refuted bound whose level-64 exceptions these are",
+    "kind": "kin",
+    "to": "M.content_bound_one_turn_above_floor"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.refl_certificate",
+  "payoff": "One phenomenon, not two: the refl4 lane's refutation of the annulus and the framework's failure of the content bound are the same birth-level orientation tie, so work on either transfers.",
+  "provenance": [
+   {
+    "anchor": "(`1,464,320` certificates, six cores, `39` minutes): exactly `1,024` violations",
+    "commit": "39eb77de",
+    "date": "2026-10-10",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "The `16` class sets are `a·(1, 5, 9, 17, 33, 37, 49) mod 64` for `a ≡ 1 (mod 4)`",
+    "commit": "7c2acea4",
+    "date": "2026-10-10",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "are sheet lifts of one fold up to Galois",
+    "commit": "a8984c66",
+    "date": "2026-10-04",
+    "file": "notes/lanes/drafts/DRAFT_refl4_20261002.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The 1,024 level-64 seven-point configurations that break the framework's content bound are exactly the 1,024 that violate (Steep): one Galois orbit of the class set (1,5,9,17,33,37,49) mod 64, selected by the parity of the four lift bits of the square {1,17,33,49}. Their depths agree under G = 2G'': 228 against 164 on the other lifts, 260 to 292 against 196 to 228 on these.",
+  "states": "M.level64_seven_point_excess_census",
+  "status": "DERIV",
+  "verified_how": "read at both sources, no computation rerun: the refl4 examples [-63,-59,-55,-47,-31,-27,49] and [-63,-59,-55,-31,-27,-15,17] reduce mod 64 to (1,5,9,17,33,37,49); the refl4 fold {1,17,33,49}+(5,37)+9 is that class set; both lanes select half the lifts by the same parity; the rigidity lane's 164 / 196..228 on all 128 lifts (o026ga) are the framework's 228 / 260..292 (o026iz) minus n = 64."
+ },
  "K.cyclotomic.the_corner_is_a_containment_and_self_similar": {
   "concepts": [
    "C.quadrature_tower",
@@ -1719,6 +1851,58 @@
   "states": "M.corner_is_a_subgroup_containment",
   "status": "PROVED",
   "verified_how": "Equivalence on all (d,j) at h = 8, 16, 32; factorisation exact on 71 corner triples, in experiments/ns1003cm_tower.py. Reading: deg P_sub = 2^b - 2 while the rigid grid has spacing 2^b, so the layer j+1 = 2^b m falls in the gap, which is why the corner is deep."
+ },
+ "K.cyclotomic.the_depth_bound_reduces_to_seeds": {
+  "concepts": [
+   "C.induction_over_octaves",
+   "C.ultrametric"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.padic"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "Q.refl_depth_bound"
+   },
+   {
+    "kind": "uses",
+    "to": "M.lemma_S_skeleton_bound"
+   },
+   {
+    "kind": "uses",
+    "to": "M.lemma_U_unit_bound"
+   },
+   {
+    "kind": "uses",
+    "to": "M.one_pair_newborn_excess"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.octave_class",
+  "payoff": "Names the whole remaining obligation at seven points: two lemmas about seeds, one on each side of the depth.",
+  "provenance": [
+   {
+    "anchor": "**At most one quarter-turn pair** `[P]` given §112, §114, §116 and the octave rule (claims 1–2).",
+    "commit": "f2ecdd8d",
+    "date": "2026-10-10",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "**Addendum: the gradient along a pair does not determine the skeleton**",
+    "commit": "4ceb628e",
+    "date": "2026-10-10",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Given the measured octave rule, seven-point configurations with at most one quarter-turn pair have excess at most 16, so the reflection depth bound reduces to seeds, the configurations whose first fold is an exact zero. There it splits into (S) on the class set's committee sum and (U) on the lifts, independent coordinates that no pair gradient bridges.",
+  "status": "DERIV",
+  "verified_how": "argued on the page (framework section 121 claims 1-2) from the odd-part margin (section 112), the five-point odd-part lemma (114), the merge rule (116) and the measured octave rule; experiments/o026jk_reduction_to_seeds.py (15 s) with tables from o026jj; section 124 addendum (o026jn, 74 event classes) for the independence of (S) and (U)."
  },
  "K.cyclotomic.the_energy_gate_closes_every_layer_but_one": {
   "domains": [
@@ -2206,6 +2390,12 @@
     "commit": "fb002506",
     "date": "2026-10-05",
     "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   },
+   {
+    "anchor": "the 2-adic depth is shape, the `p`-adic accident is chance",
+    "commit": "7c56e992",
+    "date": "2026-10-10",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
    }
   ],
   "read_depth": "NOTE",
@@ -2458,5 +2648,101 @@
   "states": "M.mod4_law",
   "status": "PROVED",
   "verified_how": "Stated at source in the note and in the handoff: \"banked there and cited by no NS or O026 section until now; the corpus sweep that closed gap backfill 3 is what surfaced it\". The theorem is notes/ORCH_the_valuation_ladder.md Theorem 41, dated 2026-08-30; the law it drives is verified exhaustively at h = 8 and 16 and sampled at 32 and 64 in experiments/ns1003cn_ladder.py."
+ },
+ "K.method.two_results_are_called_excess": {
+  "concepts": [
+   "C.naming_guard"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.padic"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "O.Exc"
+   },
+   {
+    "kind": "about",
+    "to": "M.rung_is_excess_constraints"
+   },
+   {
+    "kind": "about",
+    "to": "M.doubled_angle_excess"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.depth_excess",
+  "payoff": "One more overloaded name (after horizon, window theorem, Theorem A, weight floor); each new node carries the disambiguation in its NOT line or holds_when.",
+  "provenance": [
+   {
+    "anchor": "excess `= v(G) − 4N − n − E_min`",
+    "commit": "072f1086",
+    "date": "2026-10-10",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "`Θ(Z) = Θ(q̃_2) − Θ(q_1)`, and by §75: `n + excess = v(Θ(q̃_2) − Θ(q_1))`",
+    "commit": "40af61e2",
+    "date": "2026-10-10",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "(regime 2 of 87.2, excess `16 = n/4`)",
+    "commit": "a8984c66",
+    "date": "2026-10-04",
+    "file": "notes/lanes/drafts/DRAFT_refl4_20261002.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "'Excess' names four quantities: O.Exc, an accident count of the self-averaging programme; the a - 1 excess constraints of the rung; the refl4 lane's Steep excess v(G'') - w_0; and the framework's 2-adic depth of the reflection certificate over its floor 4N + n + E_min, which that note also takes over the tie. A citation must say which.",
+  "status": "PROVED",
+  "verified_how": "read at source: the framework definition (section 98) and its over-the-tie form (sections 75-77); the refl4 draft section 90.1; O.Exc and M.rung_is_excess_constraints as banked."
+ },
+ "K.method.two_results_are_called_skeleton": {
+  "concepts": [
+   "C.naming_guard"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.padic"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.skeleton_identity"
+   },
+   {
+    "kind": "about",
+    "to": "K.cyclotomic.the_skeleton_leaves_the_same_residue"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.vandermonde_skeleton",
+  "payoff": "Stops a transfer of the wall-pair skeleton's identities to the reflection certificate's skeleton, which share only the word.",
+  "provenance": [
+   {
+    "anchor": "Write `excess = skeleton + u`.",
+    "commit": "154d86c7",
+    "date": "2026-10-10",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "Let `S₁ := Σ_{|S|=5} Vand(η_S)`, the sum over all five-point committees",
+    "commit": "39eb77de",
+    "date": "2026-10-10",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "'Skeleton' names three unrelated things: the six-point skeleton e_3(S_0) = z^2 y V^3 (1 + z^2) of the wall-pair programme, the four one-line identities that leave an empty residue at h = 8, and the framework's Vandermonde skeleton v(S_1) - 20 - E_min, the class-set part of the reflection certificate's excess. A citation must say which.",
+  "status": "PROVED",
+  "verified_how": "read at source: framework sections 94 and 115 against M.skeleton_identity and K.cyclotomic.the_skeleton_leaves_the_same_residue as banked."
  }
 }

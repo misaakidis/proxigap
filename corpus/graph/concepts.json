@@ -263,6 +263,10 @@
   "gloss": "counting point-line incidences; Conj:SA is equivalent to a linear incidence bound on a self-dual configuration",
   "name": "incidence geometry"
  },
+ "C.induction_over_octaves": {
+  "gloss": "lifts inherit the excess from one level down (the octave rule), dilations k -> 2k - 1 double it (Frobenius on the parity polynomial), so a depth bound of the shape excess <= alpha n is inherited while an additive constant is not; the base case is the seeds, configurations whose first fold is an exact zero (two disjoint antipodal pairs after folding)",
+  "name": "the induction over octaves (over digits)"
+ },
  "C.information_crystal": {
   "gloss": "the program's own framing of the object as a crystal with species, orders and forbidden symmetries. A vocabulary and a table of contents, BARRED from theorem hypotheses.",
   "name": "the information crystal"

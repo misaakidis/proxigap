@@ -260,7 +260,7 @@
     "file": "notes/lanes/drafts/DRAFT_refl4_20261002.md"
    }
   ],
-  "settled_by": "a proof of one of the equivalent forms: no vanishing pattern of Phi_{n_1} is realised by an admissible k (M.certificate_matching_theorem); E_k, O_k not both zero at 2 + c_{n/2} by induction along c_m^2 = 2 + c_{m/2}; or P_k not in (2^{L+1}, V_{n/8}) for a uniform L. A refutation is a characteristic-zero non-even certificate at M >= 4, first conductors (64,4), (64,8). STATUS 2026-10-06 (theorems lane Θ115, 9739a990): the reflection case is reduced by exact equivalences -- L1 the corner form at the two Pell poles (M.corner_form_at_the_pell_poles), L2 Parseval on the type's coset (M.core2_is_parseval_on_the_type_coset), L3 one test function per type -- and closed on relation-free, free-coordinate/loose-pair, uncharged, five-point and pure-hole-sum classes (K.cyclotomic.core2_is_proved_on_five_infinite_classes); the residue (rigid types with a charged short relation) is one statement read three ways [D] whose single missing theorem is Q.deep_face_forms_nonvanish. STATUS 2026-10-11 (CORE2_SHAPE_PROOF, MOD_FOLD_PLANE M1-M29): the quantitative route bounds the floor excess of seeds at their birth level, open as Q.seed_excess_bound ((ET)/(W*)); every level-64 accident is computed in binary. Not proved."
+  "settled_by": "a proof of one of the equivalent forms: no vanishing pattern of Phi_{n_1} is realised by an admissible k (M.certificate_matching_theorem); E_k, O_k not both zero at 2 + c_{n/2} by induction along c_m^2 = 2 + c_{m/2}; or P_k not in (2^{L+1}, V_{n/8}) for a uniform L. A refutation is a characteristic-zero non-even certificate at M >= 4, first conductors (64,4), (64,8). STATUS 2026-10-06 (theorems lane Θ115, 9739a990): the reflection case is reduced by exact equivalences -- L1 the corner form at the two Pell poles (M.corner_form_at_the_pell_poles), L2 Parseval on the type's coset (M.core2_is_parseval_on_the_type_coset), L3 one test function per type -- and closed on relation-free, free-coordinate/loose-pair, uncharged, five-point and pure-hole-sum classes (K.cyclotomic.core2_is_proved_on_five_infinite_classes); the residue (rigid types with a charged short relation) is one statement read three ways [D] whose single missing theorem is Q.deep_face_forms_nonvanish. STATUS 2026-10-11 (CORE2_SHAPE_PROOF, MOD_FOLD_PLANE M1-M29): the quantitative route bounds the floor excess of seeds at their birth level, open as Q.seed_excess_bound ((ET)/(W*)); every level-64 accident is computed in binary. Not proved. STATUS 2026-10-11 (framework sections 115, 126-127, 132): (Core_2) holds on all 1,464,320 seven-point configurations at level 64 by a second independent census (content_census.py, 39 min), and the level-64 and level-128 censuses remain the only unconditional nonvanishing statements for seven points; the certificate's zeros on multisets are exactly those with two disjoint antipodal pairs, coincidences are not zeros (M.death_criterion); excess <= alpha n is free once G != 0 (M.max_modulus_depth_bound), so nonvanishing is the core and the constant is Q.refl_depth_bound."
  },
  "Q.deep_face_forms_nonvanish": {
   "about": [
@@ -783,6 +783,66 @@
   ],
   "settled_by": "the one-integer test over the Galois lane's exhaustive census at horizon 64 (all 1,464,320 seven-pair configurations, o026fz), requested in draft 98.3; a proof would need a reason the alternating band sum is never zero. CONTEXT 2026-10-06 (Θ93.3, Θ104.2, Θ111.3): every trace of Phi(k) itself to a subfield of K_0 vanishes identically (tau-oddness), so usable trace criteria live on G''/zeta^2; an accident makes the minimal polynomial of the rapidity psi_0 even, so each odd power trace Tr_{K_1^+/Q}(psi_0^{2j+1}) != 0 is a sufficient criterion (j = 0 is the orbit sum of the rapidities; M.certificate_lagrange_identity) -- a family beside the single integer asked about here."
  },
+ "Q.refl_depth_bound": {
+  "about": [
+   "O.depth_excess",
+   "O.octave_class"
+  ],
+  "asks": "Is the reflection certificate's excess over its energy floor bounded linearly in the level with a small constant -- at seven points excess <= 2n - 16, and for every N a birth bound for seeds linear in n? Costumes in the framework note: the two 2-adic Pell angles agree in at most 2n + c digits over the tie (section 77; the ramified half is proved, c = -12); a seed has excess <= alpha n (section 108); lemmas (S) and (U) for seeds (section 121); nonvanishing plus the constant (sections 126-127).",
+  "buys": "Any bound of this shape implies G != 0, i.e. (Core_2), at every level; the constant fixes the 2-adic share of the certificate's norm to within a turn (one turn of 2-adic excess costs the odd part exactly n bits, framework section 100).",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.lemma_S_skeleton_bound"
+   },
+   {
+    "kind": "about",
+    "to": "M.lemma_U_unit_bound"
+   },
+   {
+    "kind": "about",
+    "to": "M.doubled_angle_excess"
+   },
+   {
+    "kind": "about",
+    "to": "M.square_class_dichotomy"
+   },
+   {
+    "kind": "about",
+    "to": "M.max_modulus_depth_bound"
+   },
+   {
+    "kind": "about",
+    "to": "M.excess_bound_2n_minus_16_every_N"
+   },
+   {
+    "fence": "(Core_2) is the nonvanishing G != 0; a depth bound of any linear shape implies it, and the max-modulus bound shows the converse costs only the constant",
+    "kind": "kin",
+    "to": "Q.core2"
+   }
+  ],
+  "provenance": [
+   {
+    "anchor": "so the missing theorem over the tie reads: *the two Pell angles agree in at most",
+    "commit": "b9e069d6",
+    "date": "2026-10-10",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "statement: *a seed at level `n` has excess `≤ α n`*",
+    "commit": "f971c26b",
+    "date": "2026-10-10",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "Three statements, in decreasing freedom: `excess ≤ 28n` once `G ≠ 0` (free)",
+    "commit": "24302773",
+    "date": "2026-10-10",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "settled_by": "proving (S) (M.lemma_S_skeleton_bound) and a linear unit bound for seeds, with the inheritance laws (M.octave_rule, M.dilation_identity) proved. STATUS 2026-10-11 (framework sections 66-134): the ramified half of the angle form is proved (M.square_class_dichotomy); excess <= alpha n with alpha ~ 28 is free once G != 0 (M.max_modulus_depth_bound); configurations with at most one quarter-turn pair are settled given the octave rule (K.cyclotomic.the_depth_bound_reduces_to_seeds); (S) and (U) are measured, not proved; the content bound is refuted at level 128. LATER (2026-10-12, o026qn): 2n - 16 holds at seven points only (M.excess_bound_2n_minus_16_every_N REFUTED) and (U) as stated fails from N = 11; the N-uniform target is a linear birth bound (U_lin, Kummer trace note section 27.8)."
+ },
  "Q.rich_lines_conjecture_III": {
   "about": [
    "O.line",
@@ -1118,7 +1178,7 @@
     "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
    }
   ],
-  "settled_by": "classifying the vanishing patterns of Phi_7 -- equivalently Theta5.2's finite lattice problem: no lattice Lambda in Z^7 generated by box vectors, free of every e_l - e_i, carries a deep-hole or linked vector for every one of the 21 pairs. STATUS 2026-10-04 (later): Phi_7 is now computed exactly (draft 99, 21788e8d: 442,514 monomials in the box [-4,4]^7, l1-norm 3*2^26, every exponent sum 2 mod 4; no single small relation kills it, the antipodal pair collapsing it to 25,806 monomials, the merge rule). Rank one and rank two are proved for seven pairs (Theta5.3, Theta5.6 by support counting), so every sporadic family has rank >= 3; the near-certificates lie on a rank-four lattice family (Theta5.6' correction); rank three is open, ranks four-five beyond conductor 128 and six-seven below the index bound remain -- a finite problem in the merged coefficients. Quantitative form proposed (Theta10): v(G'') <= v(product of the merge divisors) + B, a 2-adic Lojasiewicz inequality with exponent one; the digit bound d_max(n_1) is finite per n_1 (Lucas L19) but unproved without exception. STATUS 2026-10-06 (Θ75.4, Θ77.4, Θ82, Θ115): a type with a free coordinate or a loose pair has only degenerate vanishing patterns (the antipodal witness, by induction from n_1 - 2, hole proviso); a type whose short relations are all uncharged never vanishes (top harmonic = pair correlation, M.uncharged_top_harmonic); a linked pair e_j + 3e_l of nontrivial character is loose and of trivial character reduces to F_inf of the other n_1 - 2 points (M.linked_pair_reduces_to_f_inf). The residue is the rigid types with a charged relation: Q.deep_face_forms_nonvanish."
+  "settled_by": "classifying the vanishing patterns of Phi_7 -- equivalently Theta5.2's finite lattice problem: no lattice Lambda in Z^7 generated by box vectors, free of every e_l - e_i, carries a deep-hole or linked vector for every one of the 21 pairs. STATUS 2026-10-04 (later): Phi_7 is now computed exactly (draft 99, 21788e8d: 442,514 monomials in the box [-4,4]^7, l1-norm 3*2^26, every exponent sum 2 mod 4; no single small relation kills it, the antipodal pair collapsing it to 25,806 monomials, the merge rule). Rank one and rank two are proved for seven pairs (Theta5.3, Theta5.6 by support counting), so every sporadic family has rank >= 3; the near-certificates lie on a rank-four lattice family (Theta5.6' correction); rank three is open, ranks four-five beyond conductor 128 and six-seven below the index bound remain -- a finite problem in the merged coefficients. Quantitative form proposed (Theta10): v(G'') <= v(product of the merge divisors) + B, a 2-adic Lojasiewicz inequality with exponent one; the digit bound d_max(n_1) is finite per n_1 (Lucas L19) but unproved without exception. STATUS 2026-10-06 (Θ75.4, Θ77.4, Θ82, Θ115): a type with a free coordinate or a loose pair has only degenerate vanishing patterns (the antipodal witness, by induction from n_1 - 2, hole proviso); a type whose short relations are all uncharged never vanishes (top harmonic = pair correlation, M.uncharged_top_harmonic); a linked pair e_j + 3e_l of nontrivial character is loose and of trivial character reduces to F_inf of the other n_1 - 2 points (M.linked_pair_reduces_to_f_inf). The residue is the rigid types with a charged relation: Q.deep_face_forms_nonvanish. STATUS 2026-10-10 (framework sections 126-127): coincident points x_a = x_b are inadmissible but NOT zeros of Phi_5, Phi_7 (20/20); a float check of the simplest positive-dimensional cosets (128 rotation cosets x_2 = zeta_128^c x_1, 128 sum-type cosets x_2 = zeta_128^c/x_1, two-pair rotation cosets) finds only the antipodal ones in V(Phi_5) and V(Phi_7); higher-dimensional relations untested. The merge rule is now M.antipodal_merge_rule."
  },
  "Q.which_floor_assumption_failed": {
   "about": [

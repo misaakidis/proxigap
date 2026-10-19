@@ -114,6 +114,20 @@
     "fence": "the same 'full cells factor out' mechanism in the census generating function",
     "kind": "kin",
     "to": "M.folded_times_squarefree"
+   },
+   {
+    "kind": "refines",
+    "provenance": [
+     {
+      "anchor": "`G(x, −x, r) = −h²·G(r)`,  `G⁻(x, −x, r) = −h²·(G⁻(r) + 2h·N(q₁(r)))`",
+      "commit": "152ca37d",
+      "date": "2026-10-11",
+      "file": "notes/MOD_FOLD_PLANE_20261011.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.antipodal_merge_rule",
+    "verified_how": "the same identity (h = 2 - eta^2 = -c, so h^2 = c^2); the fold-plane form adds the anti-certificate G^- and the shear of q_1, q~_2 -- reconciled at merge of gap backfill 6 (B5 against B9)"
    }
   ],
   "expr": "G(x, -x, r) = -h^2 G(r),  h = 2 - eta^2 = -2cos 2theta (the hole factor);  G^-(x, -x, r) = -h^2 (G^-(r) + 2h N(q_1(r)));  q_1(x, -x, r) = h q_1(r),  q~_2(x, -x, r) = h (q~_2(r) + h q_1(r)):  a shear perpendicular to q_1 in the fold plane, invisible to the certificate (an inner product) and visible to the anti-certificate (a cross product)",
@@ -348,6 +362,12 @@
     "commit": "92b38375",
     "date": "2026-10-04",
     "file": "notes/lanes/drafts/DRAFT_refl4_lucas_20261004.md"
+   },
+   {
+    "anchor": "the `p`-adic depth of an accident comes in whole bytes of eight",
+    "commit": "7c56e992",
+    "date": "2026-10-10",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
    }
   ],
   "read_depth": "NOTE",
@@ -1851,6 +1871,12 @@
     "commit": "296634a3",
     "date": "2026-10-04",
     "file": "notes/lanes/drafts/DRAFT_refl4_20261002.md"
+   },
+   {
+    "anchor": "Let `m = min_e v_2(c_e)` be the content",
+    "commit": "25e038cd",
+    "date": "2026-10-10",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
    }
   ],
   "read_depth": "NOTE",
@@ -3533,6 +3559,10 @@
    {
     "kind": "uses",
     "to": "M.five_pair_factorisation"
+   },
+   {
+    "kind": "uses",
+    "to": "M.antipodal_merge_rule"
    }
   ],
   "expr": "Phi(C) = sum_{s=1..r} eps_s prod_{j<s}(-c_{i_j}^2) Delta_s,  Delta_s the divided difference of Phi_{n_1-2s+2} in y_{l_s} between -y_{i_s} and y_{l_s}, evaluated at C (not on the wall);  last term explicit: Delta_r = prod_f (y_f + y_{i_r})(y_f + y_{l_r}) prod_{a<b}(y_{f_a} + y_{f_b}) S_5(S), of valuation v(Phi_5(S)) + 8(r-1)",

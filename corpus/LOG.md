@@ -5691,3 +5691,173 @@ holding only corpus changes), and the commit was retried after verifying that.
 1. Θ87, Θ89, Θ97 and Θ99 work at horizons 2^27–2^32 over 31- and 64-bit fields (Koala Bear, Baby Bear, Goldilocks). The note says it lacks the prize statement's exact quantifier. `K.coding.prize_prime_accidents_need_a_fraction_bound` is fenced to those fields in `precise`. My own reading, not banked: at the deployed answer point (BLS12-381, n = 2^20) one has `2n ≪ √p`. The Weil saving `(√p/m)^{n_1}` it describes would then not apply there.
 2. There are 50 formulas, above the brief's rough 15–40. That is two digests with 245 entries. I merged where entries were one identity (Θ63 + Θ75.2, Θ110 + Θ113, Θ106 + Θ107, M2 + M8, M20 + M28, M24 + M25). The remaining splits each have their own `holds_when`.
 3. `M.lift_change_lemma` is banked MEASURED, not PROVED. Its proof is `[P]` only given the framework's §114 step 2, which the M23 review downgrades to `[T]`. Upgrade it if a later note proves that step.
+
+---
+
+## Batch 99 — 2026-10-19: gap backfill 6, merge of banker B5 — the framework note §§66–134 (2026-10-10/11)
+
+**Reconciled at merge (coordinator).** B5 was staged before batch 98 landed, so two of its nodes met B9's: (1) the antipodal merge rule — B5's `M.antipodal_merge_rule` (five sources from the refl4 draft 7.5 on) is kept as the identity, and B9's `M.antipodal_pair_is_a_shear` now `refines` it (same identity, `h = 2 − η² = −c`; the shear form adds the anti-certificate); (2) B5's object `O.seed` (the lift/newborn/dilation/seed labels of the induction over octaves) is renamed `O.octave_class` and linked `kin` to B9's `O.refl_seed`, so the name *seed* denotes one object.
+
+
+Source: `notes/RADIX2_DFT_FRAMEWORK_20261009.md` lines 2929–5844 (commits `6fb8628f` … `9960beea`), with a peer session merged
+into §§71, 74, 79, 94–95, 105–112, 114–125, 127, 130. Every PROVED node was read at its section in the note (§§66, 71, 105, 110, 114,
+116, 127, 132 read in full here; the rest at the reader's verified anchors). All provenance tuples resolve (`--anchors` clean), and
+a planted bad anchor was caught, so the check is live. Builder: `SCRATCH/work_B5/build.py`. Formula area `framework`.
+
+**What this chunk is.** The framework's frame for the October reflection certificate `G` (the refl4 lanes' `G''`, with
+`G = 2G''` up to a unit, so `v(G) = v(G'') + n`). It proves the arithmetic of the depth — the 4·odd law, the square-class
+dichotomy — and then measures the depth's structure until the open part has a name: the excess over the floor `4N + n + E_min` is
+a class-set **skeleton** plus a **unit part**, configurations with at most one quarter-turn pair are settled, and what is left is two
+lemmas about **seeds**. In parallel it proves the exact zeros (the merge rule again) and shows that archimedean size gives a
+linear depth bound for free and can never give the constant.
+
+**Banked (minted).** 3 objects, 1 concept, 35 formulas, 6 claims, 1 question, 2 literature records, 7 steps.
+
+- *Square classes* — `M.conjugation_reads_valuation_parity` → `M.four_odd_law` → (with `M.boundary_lemma_real_units`)
+  `M.square_class_dichotomy`; `M.no_small_rotations`; `M.squaring_carry_one_turn`; `M.doubled_angle_excess` (the excess over the
+  tie is the number of digits beyond a turn in which the two 2-adic Pell angles agree). All PROVED on the page, three steps.
+- *Fold-plane dictionary, exact parts only* — `M.pell_fold_is_a_norm`, `M.imaginary_alphabet_turn_expansion`,
+  `M.chiral_point_one_click` (the tick/click/turn vocabulary every later section uses), `M.chord_two_trees`.
+- *Committee sum and skeleton* — `M.cauchy_binet_moment_determinant` (with the Gram norm form), `M.depth_relation_determinant`,
+  `M.vandermonde_sum_law`, `M.skeleton_is_a_tree_shape_invariant`, `M.maximal_skeleton_dilation_law`, `M.byte_law` (with the
+  floor law), `M.energy_is_the_multiplicity_of_one`, `M.parity_polynomial_fourth_power`.
+- *Inheritance* — `M.octave_rule` (MEASURED; carries the §73/§130 negatives: no polynomial `R`, no element identity — the rule is
+  2-adic only), `M.dilation_identity`, `M.odd_part_two_turns`, `M.five_point_odd_part_lemma` (PROVED, step from
+  `M.five_pair_factorisation`), `M.hole_square_identity`, `M.one_pair_newborn_excess`, `M.lift_cube_spread`.
+- *Zeros* — `M.antipodal_merge_rule`, `M.death_criterion` (vanishing direction proved, converse measured; coincidences are not
+  zeros).
+- *Census* — `M.level64_seven_point_excess_census`: 1,464,320 certificates, all nonzero, maximum 112 only on one orbit.
+- *Open, as CONJ formulas* — `M.lemma_S_skeleton_bound` (seven points), `M.lemma_U_unit_bound` (scope narrowed to `N ≤ 9`).
+- *Bounds* — `M.max_modulus_depth_bound` (PROVED), `M.shear_carries_the_prime_three` (MEASURED).
+- Objects: `O.depth_excess`, `O.vandermonde_skeleton`, `O.octave_class` (each with a NOT line). Concept: `C.induction_over_octaves`.
+- Claims: `K.cyclotomic.the_content_bound_exceptions_are_the_steep_violators`,
+  `K.cyclotomic.archimedean_size_bounds_the_depth_only_linearly`, `K.cyclotomic.the_depth_bound_reduces_to_seeds`,
+  `K.padic.committee_cancellation_is_a_whole_tree_phenomenon` (MEASURED, three harnesses against named nulls),
+  `K.method.two_results_are_called_excess`, `K.method.two_results_are_called_skeleton`.
+- Question: `Q.refl_depth_bound`, with its costumes listed in `asks` and edges to S, U, the angle form, the dichotomy, the max-modulus
+  bound and the 2n − 16 tombstone. Literature: `L.aliev_smyth_torsion_coset_count` (PARTIAL), `L.davis_webb_pascal_mod4` (FOUND).
+
+**Tombstones (minted REFUTED, both likely to be re-derived).** `M.content_bound_one_turn_above_floor`: killed by `8d6fb149`
+(§131: fails on 18 Galois orbits of two-pair seeds at level 128, excess up to n + 16). `M.excess_bound_2n_minus_16_every_N`:
+killed by `015e443b` (o026qn: 184 at (64, 11), 344 at (128, 27)). Both killing commits are in B4's range. B4 should **link to
+these ids, not re-mint them**. The intra-chunk retractions (§65 Hensel at m = e, §72/73 polynomial R, §79 tier gap, §89
+hole concentration, §111 lift threshold, §119 `G_∅ = −G_{x′y′}`, §126 coincidences and the Laurent level, §130 norm explanation)
+are carried in the holds_when of the surviving node, or in the negative claim. None got its own tombstone, because none was cited
+outside the note.
+
+**Attested (six).** `K.cyclotomic.refl4_target_is_the_point_not_the_annulus` ← §115, the third independent code path for (Core₂)
+at horizon 64. `M.horizon_valuation_reduced` ← §105: `v(G) = n·m + j*` is Theorem C. `M.certificate_in_horizon_field` ← §128:
+`v_p(Norm G) ∈ 8Z`, the byte equals `[K:L]`. `K.cyclotomic.content_bound_is_core2_not_a_step` ← §127: the same product-formula
+bound. `K.cyclotomic.reflection_manin_mumford_route_is_the_structured_one` ← §126: the Laurent level is not effective.
+`K.cyclotomic.two_is_the_only_prime_with_structure` ← §128: accidents at the prize primes are fair darts.
+
+**Updated.** `Q.core2` and `Q.vanishing_patterns_of_phi7` got STATUS appends (second census; the multiset zeros; float coset
+check). Edge `M.telescoping_rigidity_form —uses→ M.antipodal_merge_rule`.
+
+**Closed.** No pre-existing node: nothing in the chunk overturns a LIVE corpus node.
+
+**Confrontations that changed a decision.**
+1. *The 1,024 (reader: "very likely the same, not checked").* This is now verified at source and banked as a claim, not a fence.
+   - The refl4 examples `[−63,−59,−55,−47,−31,−27,49]` and `[−63,−59,−55,−31,−27,−15,17]` reduce mod 64 to the class set
+     `(1,5,9,17,33,37,49)`.
+   - The refl4 fold `{1,17,33,49}+(5,37)+9` is that class set.
+   - Both lanes select half the lifts by the parity of the four lift bits of the square (`rel(A) ⊕ rel(B)`).
+   - The rigidity lane's valuations on all 128 lifts (164 for the 64 lifts with `v = w_0`, 196..228 for the rest, o026ga) are the
+     framework's 228 and 260..292 (o026iz) minus `n = 64`.
+
+   Result: one birth-level orientation tie, seen against two different inequalities.
+2. *Merge rule.* The corpus has no standalone node for `G_N(…, x, −x, …) = −c² G_{N−2}`. It lives inside
+   `M.telescoping_rigidity_form`, and the matching theorem and the coset form use it. The framework's §116 is the same identity,
+   proved by the same Pell-matrix argument (`(J − η)(J + η) = 2 − η² = −c`). The decision was to mint `M.antipodal_merge_rule`
+   once, with the refl4 draft 7.5 (2026-10-03), Lucas L3.1, rigidity R0 and framework §116 as provenance. Minting it as a
+   framework node would have duplicated it. Its holds_when carries `NOT M.merge_rule_min_plus_parity`, because "merge rule" is a
+   second overloaded name.
+3. *The 4·odd law versus `M.certificate_in_horizon_field`.* It is the same congruence `v ≡ 4 mod 8`, reached by an independent
+   route: conjugation's eigenvalue against the τ-eigenline over the horizon field. It is minted, because it adds
+   `v = n + 4v_K(T)` and the tie parity, and linked `kin` with a fence, so `independence()` can see two routes.
+4. *The content bound versus `K.cyclotomic.content_bound_is_core2_not_a_step`.* These are different statements about the same
+   content. The refl4 claim is that a uniform bound is equivalent to (Core₂). The framework's is the specific bound
+   `m ≤ ⌊floor/n⌋ + 1`, which is refuted. The tombstone carries a NOT pointing at the refl4 claim.
+5. *(U).* The reader recorded it as later partly retracted. It is banked LIVE CONJ with `holds_when` "N ≤ 9 only", citing the
+   `015e443b` text "Link (U) as stated … holds for N ≤ 9 only". The N-uniform consequence 2n − 16 is the tombstone.
+6. *Lighthouse identity.* It is not minted separately. Its valuation form is the octave rule, and its element form is the closed
+   route (no polynomial R, §73), so both live in `M.octave_rule`.
+
+**The same mechanism under several names (cross-frame links made in this batch).**
+
+| mechanism | costumes | link |
+|---|---|---|
+| antipodal pair factors out (merge rule) | refl4 7.5 (10-03), Lucas L3.1, rigidity R0/R2, theorems Θ26.4 (10-04); framework §116 "antipodal factorisation" (10-10); §132 death criterion | one node `M.antipodal_merge_rule`, 5 provenance tuples; `kin` → coset form, five-pair law; telescoping `uses` it |
+| `v ≡ 4 mod 8` | horizon-field eigenline (refl4 L12, 10-04); conjugation parity (framework §66, 10-10); §113 "half-byte marker" | `kin` with fence; byte law `kin` |
+| the level-64 exceptional fold | (Steep) violators (Galois lane, 10-04); five-point-bound failures (rigidity R5); content-bound exceptions / orientation ties (framework §§109–115) | claim `the_content_bound_exceptions_are_the_steep_violators`; attestation |
+| product formula + archimedean size | content bound ⇔ (Core₂) (refl4 97.5, 10-04); maximum modulus (framework §127); "no archimedean bound reaches floor + c" (§77) | attest + claim `archimedean_size_bounds_the_depth_only_linearly` |
+| Theorem C, `v = n·content + position` | `M.horizon_valuation_reduced` (Lucas L11); framework §105 odometer | attestation |
+| accident exponents in bytes of 8 | `[K:L] = 8` (refl4 L12.3); dihedral orbit `{±1 + 32j}` (framework §128) | attestation |
+| a flip costs one octave/turn | Blaschke factor (wall pairs, Sept); odd part two turns deep (framework §112) | `kin` |
+| sign-choice Walsh–Hadamard decomposition | sheet lifts (Lucas L20); orientations of a quarter-turn pair (framework §117) | `kin` |
+| ruler mass `Σ 2^{v₂}` | determinant theorem (engine); multiplicity of `x = 1` in F₂[x] (framework §105) | `kin` |
+| odd-prime accidents have no structure | true by counting (refl4); fair darts at p ≡ 1 mod 128 (§128); the one structured case comes from the shear 2(N − 1) (§134) | attestation + `kin` |
+
+**Naming hazards recorded.**
+- *excess* has four meanings, recorded in `K.method.two_results_are_called_excess` and in the NOT line of `O.depth_excess`. Within
+  the framework note itself, §§57–77 measure it over the tie and §98 onwards over the floor; the nodes say which.
+- *skeleton* has three meanings, recorded in `K.method.two_results_are_called_skeleton`.
+- *lift* is overloaded inside the note: a configuration admissible one level down, and a lift bit. This is recorded in the NOT
+  line of `O.octave_class`.
+- *merge rule* is recorded in the holds_when of `M.antipodal_merge_rule`.
+
+**Contradictions.** None with the corpus. The reader's caveat (the framework's "excess" is not `O.Exc`) is honoured by the object
+NOT line.
+
+**Quarantined.** Nothing.
+
+**Not banked: dictionary or framing with no downstream use in the chunk.** Logged here so the next reader knows it was seen:
+- the glued tan/cot wave and its Fourier series, Weierstrass and second glue, Mercator, the zeta-series area and the 2-adic
+  zeta/Bernoulli face, Dirichlet/Leopoldt in the fold plane;
+- the Weil index (classical Gauss sum mod 2^m) and the reciprocity bridge;
+- `√p` tangent products, tangent numbers mod 2, helix/ruler periodicities, the substitution matrices, the FFT windings, the
+  half-turn deviation;
+- fractional binomial rows, invariant factors (0,a,a,b,b) and even blocks, the sandwich, the pair-sum ceiling;
+- the gradient-mirror closed form, content events, the carry at the maximum (folded into S), the tie chain (folded into U);
+- the prize-prime menu and the "one accident costs p⁸" numbers, and the tail-thins-by-four statistic.
+
+Three named targets are framings and were not minted as questions: effective 2-adic Leopoldt for the committee units, the
+Weil-representation S-element, and RH as "bounded cancellation". They are [D]/[C] with nothing settling them.
+
+**What the chunk says is open.** `Q.refl_depth_bound` has two parts:
+- (S) for seven-point seeds: measured with 16 to spare at level 128, multi-order at equality;
+- a linear unit bound for seeds, uniform in N. (U) as stated holds only for N ≤ 9; this part is open beyond that.
+
+Nonvanishing itself (`Q.core2`) remains unconditional only through the level-64 and level-128 censuses. A linear depth bound is
+free once `G ≠ 0`.
+
+**Ids minted (for B2/B3/B4 and B7–B9 to link, not re-mint):**
+- O.depth_excess, O.vandermonde_skeleton, O.seed
+- C.induction_over_octaves
+- M.conjugation_reads_valuation_parity, M.four_odd_law, M.boundary_lemma_real_units, M.square_class_dichotomy,
+  M.squaring_carry_one_turn, M.doubled_angle_excess, M.no_small_rotations
+- M.pell_fold_is_a_norm, M.imaginary_alphabet_turn_expansion, M.chiral_point_one_click, M.chord_two_trees
+- M.cauchy_binet_moment_determinant, M.depth_relation_determinant, M.vandermonde_sum_law,
+  M.skeleton_is_a_tree_shape_invariant, M.maximal_skeleton_dilation_law, M.byte_law, M.energy_is_the_multiplicity_of_one,
+  M.parity_polynomial_fourth_power
+- M.octave_rule, M.dilation_identity, M.odd_part_two_turns, M.five_point_odd_part_lemma, M.hole_square_identity,
+  M.one_pair_newborn_excess, M.lift_cube_spread
+- M.antipodal_merge_rule, M.death_criterion, M.level64_seven_point_excess_census
+- M.content_bound_one_turn_above_floor (REFUTED), M.lemma_S_skeleton_bound, M.lemma_U_unit_bound,
+  M.excess_bound_2n_minus_16_every_N (REFUTED)
+- M.max_modulus_depth_bound, M.shear_carries_the_prime_three
+- K.cyclotomic.the_content_bound_exceptions_are_the_steep_violators, K.cyclotomic.archimedean_size_bounds_the_depth_only_linearly,
+  K.cyclotomic.the_depth_bound_reduces_to_seeds, K.padic.committee_cancellation_is_a_whole_tree_phenomenon,
+  K.method.two_results_are_called_excess, K.method.two_results_are_called_skeleton
+- Q.refl_depth_bound
+- L.aliev_smyth_torsion_coset_count, L.davis_webb_pascal_mod4
+
+Pointers for B4, which covers §§131, 135–249:
+- §131's census should attest `M.lemma_S_skeleton_bound` and `M.maximal_skeleton_dilation_law`, and close nothing new: the
+  content bound is already a tombstone here.
+- §§154–159 make `M.vandermonde_sum_law` and `M.dilation_identity` theorems in the carry-free model. A `derives-from` step plus
+  a status note is what they need, not new ids.
+- §194 is the mechanism of `M.octave_rule`.
+- o026qn is the source of the two refutations above, and U_lin is the surviving form of `M.lemma_U_unit_bound`.
+
+The prize is not proved.

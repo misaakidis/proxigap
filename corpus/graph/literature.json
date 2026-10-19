@@ -91,6 +91,38 @@
   "summary": "Yes, and it POSTDATES the round: two independent 2025-26 papers report the first examples where finding preimages is easier than solving the corresponding CICO problem -- the round's exact mechanism. Plus the Jarvis/Friday precedent and FreeLunch's lesson that system SHAPE, not nominal degree, decides the cost.",
   "verdict": "FOUND"
  },
+ "L.aliev_smyth_torsion_coset_count": {
+  "about": [
+   "C.manin_mumford",
+   "O.refl_certificate",
+   "Q.core2"
+  ],
+  "as_of": "2026-10-10",
+  "edges": [
+   {
+    "fence": "the September sweep priced effective Manin-Mumford as hopeless for counting certificates at the prize; this October check asks the different question of an order bound per fixed N and finds none",
+    "kind": "kin",
+    "to": "L.effective_manin_mumford_for_the_prize"
+   }
+  ],
+  "provenance": [
+   {
+    "anchor": "The explicit Aliev–Smyth bound (Forum Math. 24 (2012) 641–665, arXiv 0704.1747, Theorem 1.1)",
+    "commit": "40851cb4",
+    "date": "2026-10-10",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "The sentence above that an effective form of Laurent \"gives a computable level beyond which",
+    "commit": "40851cb4",
+    "date": "2026-10-10",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "scope": "Does an effective Laurent / Manin-Mumford theorem bound the ORDER of an isolated torsion zero of the universal reflection certificate Phi_N, i.e. give a computable level beyond which every torsion zero lies on a positive-dimensional (antipodal) coset?",
+  "summary": "Aliev-Smyth (Forum Math. 24 (2012) 641-665, arXiv 0704.1747, Thm 1.1) bound the NUMBER of maximal torsion cosets of a hypersurface in n variables of degree d by c_1(n) d^{c_2(n)}, c_1(n) = n^{(3/2)(2+n)5^n}, c_2(n) = (49*5^{n-2} - 4n - 9)/16 (c_2(7) = 9568); Beukers-Smyth treat isolated torsion points of plane curves only. Neither bounds the order of an isolated torsion point of a hypersurface, so Laurent's finiteness stays ineffective here; the framework's earlier sentence claiming a computable level was retracted (section 126 [X]).",
+  "verdict": "PARTIAL"
+ },
  "L.aubry_langevin_stickelberger_p2": {
   "about": [
    "O.e_j",
@@ -404,6 +436,25 @@
   "scope": "Is a run of consecutive vanishing coefficients a known hypothesis?",
   "summary": "It IS the BCH family's hypothesis. The hierarchy BCH < Hartmann-Tzeng < Roos < van Lint-Wilson is recorded, with HT's stride condition gcd(c,n) < delta reading 2^{v_2(c)} < delta at n = 2^b. The caveat is stated honestly: these bound a CODE's distance from its ZERO SET, not an ERROR SET.",
   "verdict": "PARTIAL"
+ },
+ "L.davis_webb_pascal_mod4": {
+  "about": [
+   "C.lucas",
+   "C.kummer",
+   "M.kummer_mask"
+  ],
+  "as_of": "2026-10-10",
+  "provenance": [
+   {
+    "anchor": "(Davis–Webb; found here as the unique `GF(2)`-linear rule on adjacent digit pairs over all `n < 2048`)",
+    "commit": "6065b84c",
+    "date": "2026-10-10",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "scope": "Is the mod-4 rule for binomial coefficients -- for k a bitwise submask of n, C(n,k) = (-1)^N mod 4 with N counted on adjacent digit windows; one carry gives 2 mod 4 -- known?",
+  "summary": "Pascal mod 4 (Davis-Webb; Granville for mod 2^j): for k a submask of n, C(n,k) = (-1)^N mod 4 with N = #{i : (n_i, n_{i+1}) = (1,1), (k_i, k_{i+1}) in {(0,1),(1,0)}}; one carry gives 2 mod 4, two or more give 0. Found in the framework independently as the unique GF(2)-linear rule on adjacent digit pairs over all n < 2048 (harness o026js); the note names the authors without bibliographic data. The second digit of Pascal lives on two adjacent octaves.",
+  "verdict": "FOUND"
  },
  "L.delvaux_vanbarel_fourier_prime_power": {
   "about": [

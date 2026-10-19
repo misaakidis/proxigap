@@ -388,6 +388,90 @@
   "status": "MEASURED",
   "verified_how": "Exact valuations via repeated division by (1 - X); 872 merges across three conductors and eight random codewords each, with zero nodes excluded rather than silently counted. The rate is measured at small conductors only and is not claimed to be the asymptotic value. Harness experiments/ns1003dw_subring.py part F, PASS."
  },
+ "K.padic.committee_cancellation_is_a_whole_tree_phenomenon": {
+  "concepts": [
+   "C.ultrametric"
+  ],
+  "domains": [
+   "D.padic",
+   "D.cyclotomic"
+  ],
+  "edges": [
+   {
+    "fence": "the same verdict on another expansion: domination is global, not term by term",
+    "kind": "kin",
+    "to": "K.padic.domination_is_global_not_termwise"
+   },
+   {
+    "fence": "cancellation is the rule in the crystalline tower's merges; here it is the rule between committee terms",
+    "kind": "kin",
+    "to": "K.padic.cancellation_is_generic_not_exceptional"
+   },
+   {
+    "kind": "about",
+    "to": "Q.refl_depth_bound"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "76a91521",
+    "file": "experiments/o026it_pair_sum_ceiling.py",
+    "kind": "COMPUTATION",
+    "measures": "gain v(t_S +- t_S') - v(t_S) of tied committee pairs against the swapped points' energy and Galois conjugacy",
+    "null": "two committees cancel only as deep as the swapped points are close; deep agreements are conjugate committees",
+    "scale": "40 random seven-point configurations at level 64, 1,322 tied pairs",
+    "verdict": "gain reaches 88 with the swapped points as far apart as the clock allows; 40 of 47 deep pairs not conjugate: both refuted"
+   },
+   {
+    "commit": "f1028f24",
+    "file": "experiments/o026ht_tier_decomposition.py",
+    "kind": "COMPUTATION",
+    "measures": "the gap E'_odd to the first odd tier against the excess",
+    "null": "excess <= E'_odd <= n + c",
+    "scale": "levels 128, 256 (claim 7) plus energy-only searches",
+    "verdict": "E'_odd reaches 224 at 128 and 448-480 at 256 while excesses stay near one turn: the reduction is false"
+   },
+   {
+    "commit": "433c7c68",
+    "file": "experiments/o026jn_lemma_S_frontier.py",
+    "kind": "COMPUTATION",
+    "measures": "first-order term of the correction sum in the pair-sum deviations at the maximal classes",
+    "null": "(S) is a first-order statement",
+    "scale": "the three maximal level-64 classes and a generic class",
+    "verdict": "first order 46 against 44 for the correction: equality is set by products of two or more deviations"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.vandermonde_skeleton",
+  "payoff": "Do not look for a pairwise, Galois-conjugate or first-order explanation of the committee cancellation.",
+  "provenance": [
+   {
+    "anchor": "**The cancellation between committee terms is not a two-body phenomenon**",
+    "commit": "76a91521",
+    "date": "2026-10-10",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "Retracted: the reduction \"(a) the gap: `E′_odd ≤ n + c`\"",
+    "commit": "d26c1f6b",
+    "date": "2026-10-10",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "On the three maximal classes this first-order term has depth `46`",
+    "commit": "433c7c68",
+    "date": "2026-10-10",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The cancellation in the reflection certificate's committee sum is a whole-tree phenomenon: it is not read off the swapped pair or a Galois-conjugate committee, the gap to the first odd tier does not bound it, and lemma (S) at equality is multi-order in the pair-sum deviations. Two-body and one-step inequalities are closed routes to the depth bound.",
+  "status": "MEASURED",
+  "verified_how": "three harnesses, each against the named null (o026it, about 5 min; o026ht claim 7, about 60 s; o026jn claim 2, 2 min); the tier-gap reduction retracted in framework section 79 itself."
+ },
  "K.padic.corner_constants_are_one_universal_profile": {
   "concepts": [
    "C.carry_law",

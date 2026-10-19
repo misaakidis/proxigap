@@ -6978,5 +6978,142 @@
   "via": [
    "C.exact_zero_opening"
   ]
+ },
+ {
+  "from": [
+   "M.conjugation_reads_valuation_parity"
+  ],
+  "provenance": [
+   {
+    "anchor": "`v(G) = n + 4·v_K(T) ≡ 4 mod 8` for every admissible configuration",
+    "commit": "6fb8628f",
+    "date": "2026-10-10",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.four_odd_law",
+  "verified_how": "framework section 66: kappa T = -d T with -d = zeta_{n/2}^{1+n/4} an odd power, so v_K(T) is odd by the lemma and v(G) = n + 4 v_K(T) = 4 mod 8",
+  "via": [
+   "C.total_ramification"
+  ]
+ },
+ {
+  "from": [
+   "M.four_odd_law",
+   "M.boundary_lemma_real_units",
+   "M.conjugation_reads_valuation_parity"
+  ],
+  "provenance": [
+   {
+    "anchor": "`M̃` is a square iff the tie excess is `≥ n − 4`; otherwise `K(√M̃)/K` is ramified",
+    "commit": "15cbea02",
+    "date": "2026-10-10",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.square_class_dichotomy",
+  "verified_how": "framework section 71: kappa t = d t makes the boundary unit real, the boundary lemma makes 1 - d t^2 a square, the 4*odd law excludes r = 2e",
+  "via": [
+   "C.total_ramification"
+  ]
+ },
+ {
+  "from": [
+   "M.boundary_lemma_real_units",
+   "M.conjugation_reads_valuation_parity"
+  ],
+  "provenance": [
+   {
+    "anchor": "**every norm-one rotation of the fold plane has",
+    "commit": "3bb26206",
+    "date": "2026-10-10",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.no_small_rotations",
+  "verified_how": "framework section 91: 1 + d s^2 a square iff v_K(s) >= e - 1 by the defect and boundary lemmas, v_K(s) = e excluded by parity",
+  "via": [
+   "C.total_ramification"
+  ]
+ },
+ {
+  "from": [
+   "M.five_pair_factorisation"
+  ],
+  "provenance": [
+   {
+    "anchor": "**Statement.** Let `S` be a committee of five chiral points at level `n`",
+    "commit": "a50802d9",
+    "date": "2026-10-10",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.five_point_odd_part_lemma",
+  "verified_how": "framework section 114 step 1 uses the five-point law v(G_5) = n + 20 + E(S) to write G_5 = V U with U twice a unit; the residue field F_2 decides by multiplicity parity",
+  "via": [
+   "C.ultrametric"
+  ]
+ },
+ {
+  "from": [
+   "M.antipodal_merge_rule"
+  ],
+  "provenance": [
+   {
+    "anchor": "The certificate of a multiset of points vanishes iff the multiset contains **two disjoint",
+    "commit": "bb6841e7",
+    "date": "2026-10-11",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.death_criterion",
+  "verified_how": "framework section 132: the factorisation used twice with G_3 = 0 gives the vanishing direction; the converse is measured",
+  "via": [
+   "C.vanishing_sums"
+  ]
+ },
+ {
+  "from": [
+   "M.cauchy_binet_moment_determinant"
+  ],
+  "provenance": [
+   {
+    "anchor": "Let `S₁ := Σ_{|S|=5} Vand(η_S)`, the sum over all five-point committees",
+    "commit": "39eb77de",
+    "date": "2026-10-10",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.vandermonde_sum_law",
+  "verified_how": "framework section 115: D_5 = -sum_S N(Vand(eta_S)) and sigma(x) = x mod (1 - i), so sum x_S^2 = (sum x_S)^2 mod 2 -- guarantees the law to a quarter turn, the rest measured",
+  "via": [
+   "C.frobenius"
+  ]
+ },
+ {
+  "from": [
+   "M.antipodal_merge_rule",
+   "M.octave_rule"
+  ],
+  "provenance": [
+   {
+    "anchor": "**The one-pair newborn in closed form** `[T]` (claim 4). For seven points with one quarter-turn pair",
+    "commit": "5b9a1f72",
+    "date": "2026-10-10",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.one_pair_newborn_excess",
+  "verified_how": "framework section 116: the fold of a one-pair newborn is -c^2 times a five-point certificate (depth 8 + n/2 + 20 + E(rest)), and the newborn sits n/2 above its fold by level independence",
+  "via": [
+   "C.induction_over_octaves"
+  ]
  }
 ]

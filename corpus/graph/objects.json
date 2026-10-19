@@ -344,6 +344,28 @@
    "returns": "a radius, as a fraction of n -- the occupancy-1 / list threshold"
   }
  },
+ "O.depth_excess": {
+  "defined_at": {
+   "anchor": "excess `= v(G) − 4N − n − E_min`",
+   "commit": "072f1086",
+   "date": "2026-10-10",
+   "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+  },
+  "definition_quality": "FORMAL",
+  "kin": [
+   "O.refl_certificate",
+   "O.reduced_imbalance"
+  ],
+  "name": "the framework's excess: depth of the reflection certificate over its energy floor",
+  "signature": {
+   "NOT": "NOT O.Exc (an accident COUNT of the self-averaging programme) and NOT the a - 1 excess constraints of M.rung_is_excess_constraints; NOT the refl4 lane's Steep excess v(G'') - w_0 (w_0 moves with the lift, the floor is a class-set quantity); and NOT the 'excess over the tie' (exc_T + exc_D of the fold-plane triangle, framework sections 57-77), which the same note also calls excess",
+   "of": [
+    "a configuration k (O.refl_configuration) of N odd points",
+    "the level n = 2^M"
+   ],
+   "returns": "an integer in 8Z: excess = v(G) - 4N - n - E_min, the pi-adic depth (v(2) = n) of the reflection certificate G above its energy floor 4N + n + E_min, where E_min = sum_{a<b in S} 2^{v_2(k_a - k_b)} over the cheapest five-point committee S (4 per point, one turn, the cheapest committee's energy); excess = skeleton + u (O.vandermonde_skeleton)"
+  }
+ },
  "O.dichotomy": {
   "defined_at": {
    "commit": "85af366d",
@@ -680,6 +702,28 @@
    "returns": "a one-parameter family of words"
   }
  },
+ "O.octave_class": {
+  "defined_at": {
+   "anchor": "Call a configuration at level `n` a *lift* if it is admissible one level down",
+   "commit": "f971c26b",
+   "date": "2026-10-10",
+   "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+  },
+  "definition_quality": "WORKING",
+  "kin": [
+   "O.depth_excess",
+   "O.refl_configuration",
+   "O.refl_seed"
+  ],
+  "name": "lift / newborn / dilation / seed: the classes of the induction over octaves",
+  "signature": {
+   "NOT": "NOT a 'lift' in the lift-bit sense (k versus k + n: the 2^N lifts of a class set, the sheet lifts of M.exact_fold_sheet_hadamard) -- the note uses 'lift' for both; NOT the corpus rung or level ; NOT O.refl_seed (MOD_FOLD's seed: > (N-5)/2 quarter-turn pairs, s <= 3 singles) -- that is the final, generalised meaning of the SEED label here, registered separately because MOD_FOLD reasons about it alone",
+   "of": [
+    "a configuration k (O.refl_configuration) at level n"
+   ],
+   "returns": "a class label: LIFT if admissible one level down (all pair energies <= n/4); NEWBORN otherwise (some quarter-turn pair, energy n/2, antipodal after one fold); DILATION if every point is 1 mod 8 (the image of k -> 2k - 1); SEED a newborn the induction cannot reduce -- section 108: points in both classes mod 8; from section 121 on (N = 7): two or more quarter-turn pairs, equivalently (section 132) its first fold is an exact zero; later generalised to more than (N - 5)/2 quarter-turn pairs"
+  }
+ },
  "O.one_octave": {
   "defined_at": {
    "anchor": "For every phase member there is a `d < h/2` with `fold(z^d·A)` having a **zero row**",
@@ -1006,6 +1050,27 @@
     "S"
    ],
    "returns": "which of the four named strata a configuration lies in: deep, shallow (min(alpha,beta) = 1), odd-odd, or full-like (p_2 = 0, equivalently delta = 0)"
+  }
+ },
+ "O.vandermonde_skeleton": {
+  "defined_at": {
+   "anchor": "Write `excess = skeleton + u`.",
+   "commit": "154d86c7",
+   "date": "2026-10-10",
+   "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+  },
+  "definition_quality": "WORKING",
+  "kin": [
+   "O.depth_excess"
+  ],
+  "name": "the Vandermonde skeleton of a class set and the unit part u",
+  "signature": {
+   "NOT": "NOT the six-point skeleton e_3(S_0) = z^2 y V^3 (1 + z^2) of the wall-pair programme (M.skeleton_identity), NOT the Frobenius-tower identity M.skeleton_frobenius_tower, NOT the 'skeleton' of four one-line identities in K.cyclotomic.the_skeleton_leaves_the_same_residue",
+   "of": [
+    "a class set (configuration mod n) of N >= 7 chiral points",
+    "the level n"
+   ],
+   "returns": "an integer = 0 or 4 mod 8: skeleton = v(S_1) - 20 - E_min with S_1 = sum_{|S|=5} Vand(eta_S), eta_i = x_i + 1/x_i (equivalently half the excess of the Cauchy-Binet moment determinant D_5 over 2E_min + 40); a class-set invariant, a function of the dyadic tree shape; excess = skeleton + u with u >= 0 the unit part carried by the five-point units"
   }
  },
  "O.wall_pair": {
