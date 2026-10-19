@@ -1410,3 +1410,19 @@ class `1.4`–`2.2` standard deviations. The zero class is `15 344`–`16 304` a
 near `10^5` that are not `≡ 1 mod 512` (`pr_1e5.txt`) the tally is partly forced by the rotation shift and is likewise flat at orbit level.
 **The quadratic, quartic, octic and 16th-power characters of the minor carry no structure: the power-residue refinement of 17.1 is as blind
 as the accident count, and a proof cannot start from a character of the configuration.** *(b) Degree-two primes: see 16.4(b).*
+
+## 18. Regularity lemmas, placed `[D]`, 2026-10-19 (on the question "Szemerédi regularity lemma?")
+
+Szemerédi's lemma partitions any dense graph into `ε`-regular pairs with a number of parts depending only on `ε`, and the counting
+lemma then says pattern counts are what a random graph with those densities would have, up to `ε`. Applied to the accident graph
+(configurations × primes, or lines × configurations) it is the dense-graph form of the Green–Tao transference of 15.2: it describes
+structure plus pseudorandomness, which is the framing of 16.2, with an error that is a constant `ε`, where the prize needs `2^{−126}`;
+sparse regularity (Kohayakawa–Rödl) needs a pseudorandom host, the majorant again. The version with the right strength exists and is
+instructive: **Tao's algebraic regularity lemma** (2012) partitions a graph *definable over `F_p` with bounded complexity* into definable
+pieces that are regular with error `O(p^{−1/2})`, square-root cancellation, proved from Lang–Weil/Deligne. This is exactly the saving the
+field half needs, and it says exactly why the field half does not get it: the configuration set is a zero-dimensional scheme of degree
+`2^{252}`, its complexity is not bounded, and the error term of the lemma is `O_{complexity}(p^{−1/2})` with a constant that exceeds `p^{1/2}`
+by the same `2^{124}` that appears in every other count (the "no spectral side" of 10.25(iii) and the entropy of one parameter per base).
+Reading the three regularity lemmas together: dense regularity gives `ε`, algebraic regularity gives `p^{−1/2}` for bounded complexity,
+and the prize sits at `p^{−1/2}` for unbounded complexity, where the only known input is sum–product (15.3), at `p^{−δ}`. **The prize is
+not proved.**
