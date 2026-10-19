@@ -1507,6 +1507,30 @@
   "summary": "Myerson (fixed order N, p -> infinity: Gauss periods equidistribute) gives (F) in the limit at every fixed level, non-effectively; Weil's subgroup bound is trivial for n < sqrt p; Bourgain-Glibichuk-Konyagin needs |mu_n| > p^eps with ineffective exponents (the prize has p^{0.08}); the (EQ) citation is unverified.",
   "verdict": "PARTIAL"
  },
+ "L.okada_generalised_schur_p_function": {
+  "about": [
+   "O.refl_certificate",
+   "M.pfaffian_form_of_the_reflection_certificate"
+  ],
+  "as_of": "2026-10-08",
+  "provenance": [
+   {
+    "anchor": "(arXiv 1904.03386, Def. 1.2, a Nimmo-type Pfaffian)",
+    "commit": "fe140053",
+    "date": "2026-10-08",
+    "file": "notes/DISCUSSION_core_readings_20261006.md"
+   },
+   {
+    "anchor": "**`G = ±2i^N∏_jc(σ_j)·\\mathrm{Pf}_4(W)`**, with `W(f, g)",
+    "commit": "fe140053",
+    "date": "2026-10-08",
+    "file": "notes/DISCUSSION_core_readings_20261006.md"
+   }
+  ],
+  "scope": "Is the Pfaffian form of the reflection certificate a known symmetric function, and does the fold have a classical symmetric-function form?",
+  "summary": "The discussion note identifies G/prod c with Okada's generalised Schur P-function with a Laurent border (arXiv 1904.03386, Def. 1.2, a Nimmo-type Pfaffian) and reads Littlewood's core-quotient theorem as the symmetric-function form of the fold (the merge law is its t = 2 case). Precise reference, not fetched; the identification is unverified.",
+  "verdict": "PARTIAL"
+ },
  "L.padic_newton_polygon_sweep": {
   "about": [
    "C.total_ramification",
@@ -1766,6 +1790,32 @@
   "scope": "What does the IOP-to-argument transform cost, and where are the round-by-round errors defined?",
   "summary": "The top rung of TABLE_3: state-restoration attacks, Thm 1.2 (IOP -> NIROP), Thm 1.5's tight binomial degradation -- WHY the field needs round-by-round -- CMS19 Defs 8.3-8.5, which is what every eps_pg / eps_ca / eps_mca finally refers to, and the quadratic quantum bound.",
   "verdict": "FOUND"
+ },
+ "L.valuation_theorems_transplanted_to_the_reflection_certificate": {
+  "about": [
+   "O.refl_certificate",
+   "C.newton_polygon",
+   "M.content_law_over_gaussian_integers"
+  ],
+  "as_of": "2026-10-04",
+  "edges": [
+   {
+    "fence": "the transplants bound content from below or identify the digit; a uniform content bound is (Core_2) itself",
+    "kind": "kin",
+    "to": "K.cyclotomic.content_bound_is_core2_not_a_step"
+   }
+  ],
+  "provenance": [
+   {
+    "anchor": "Here all three are transplanted to `G'' = G/2`",
+    "commit": "d16e47d0",
+    "date": "2026-10-04",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   }
+  ],
+  "scope": "Do Stickelberger / Gross-Koblitz, McEliece / Ax-Katz and Adolphson-Sperber transplant to the reflection certificate G'' = Phi/2 at an admissible point, and what does each give?",
+  "summary": "Transplanted and re-proved on the page, no citation checked: Stickelberger gives the relation-free digit formula (exact valuation m*), Ax-Katz the shadow law (content >= 1 needs a box relation matching every unit vertex), Adolphson-Sperber the Hodge bound s_eps <= content of an exposed face. None gives nonvanishing: finiteness of content for every (Lambda, chi) is exactly (Core_2).",
+  "verdict": "PARTIAL"
  },
  "L.voloch_corvaja_zannier_osv": {
   "about": [

@@ -199,6 +199,66 @@
   ],
   "what_would_settle_it": "run the independence query over the derivation steps once both triples are entered as steps: two paths are independent iff they share no intermediate formula and no concept. The corpus has the machinery and not yet the steps -- the three derivations of the answer point were deferred in the original backfill and are still deferred"
  },
+ "Q.archimedean_positivity_route": {
+  "about": [
+   "O.refl_certificate",
+   "M.four_hole_law",
+   "M.couple_chord_law",
+   "M.deep_hole_value"
+  ],
+  "asks": "Archimedean positivity (Route B): does every admissible reflection configuration have a complex embedding at which its energy point E(C) = sum_j e(theta_j) lies off the thickened tropical cross, so that one corner of the four-hole sum dominates and G != 0? Stronger than (Core_2); by dominance every configuration is safe unless each terminal point lies in a couple or a deep-hole character is small at the isolating embedding.",
+  "buys": "(Core_2) by a positivity argument, with the couple residue handled by the peeling descent.",
+  "edges": [
+   {
+    "fence": "stronger than (Core_2): one favourable embedding per configuration",
+    "kind": "kin",
+    "to": "Q.core2"
+   },
+   {
+    "fence": "reads the exact-zero equation at every complex embedding as a growth statement",
+    "kind": "kin",
+    "to": "C.archimedean_growth"
+   },
+   {
+    "fence": "the route escapes that barrier only because the seat is chosen by Galois (bisection points), i.e. by the grid's arithmetic",
+    "kind": "kin",
+    "to": "K.cyclotomic.the_circle_alone_cannot_prove_core2"
+   }
+  ],
+  "provenance": [
+   {
+    "anchor": "*Conjecture* (archimedean positivity) `[C]`. Every admissible configuration has an embedding",
+    "commit": "778dcdc3",
+    "date": "2026-10-06",
+    "file": "notes/DISCUSSION_core_readings_20261006.md"
+   },
+   {
+    "anchor": "**By dominance every configuration is safe unless each terminal point lies in a couple",
+    "commit": "778dcdc3",
+    "date": "2026-10-06",
+    "file": "notes/DISCUSSION_core_readings_20261006.md"
+   },
+   {
+    "anchor": "equidistribution statement on the type's coset (Θ61, Θ97) and is not proved.",
+    "commit": "8aae0c6e",
+    "date": "2026-10-06",
+    "file": "notes/DISCUSSION_core_readings_20261006.md"
+   },
+   {
+    "anchor": "**the edge laws never vanish identically along every couple slice of an admissible coset, at",
+    "commit": "778dcdc3",
+    "date": "2026-10-06",
+    "file": "notes/DISCUSSION_core_readings_20261006.md"
+   },
+   {
+    "anchor": "**H12.3 The seat lemma** `[P]",
+    "commit": "47ecd6f4",
+    "date": "2026-10-06",
+    "file": "notes/DISCUSSION_core_readings_20261006.md"
+   }
+  ],
+  "settled_by": "three missing statements: (i) a crowd lemma -- the far observers' rapidity vectors do not conspire along the Galois orbit (an equidistribution statement for the seats on the type's coset); (ii) a lower bound for the winning weight |W_{-h}| at one seat (one value of the deep-hole character); (iii) the couple descent -- the two-hole edge laws never vanish identically along every couple slice at every level of the peeling. The natural template is the cube-identity argument (M.cube_identity_fails_on_antipode_free_sets). The explicit seat lemma (inscribed angles) proves (Core_2) per configuration only for n > (3pi/2) w prod cot^2(delta_l/2), thresholds about 2^24.4 w, 2^35.4 w, 2^46.5 w for n_1 = 5, 7, 9 -- too weak at the prize for n_1 >= 7. Evidence [M]: a dominant embedding exists for every configuration at n = 32 with the first lift fixed (896 five-point, 512 seven-point; worst margins 1.41, 1.47); random seven-point configurations at n = 64, 128, 256 (worst margins 1.6, 18, 110); structured families at n <= 256 always dominated (scratch, not committed). At the place 2 every configuration sits at the centre (rho(h) are 2-adic units), so positivity is the characteristic-zero input."
+ },
  "Q.bn254_rung_8193_attack_candidate": {
   "about": [
    "O.rung",
@@ -440,6 +500,24 @@
     "fence": "the reflection case's last open link as of 2026-10-06",
     "kind": "kin",
     "to": "Q.deep_face_forms_nonvanish"
+   },
+   {
+    "kind": "about",
+    "to": "M.pfaffian_form_of_the_reflection_certificate"
+   },
+   {
+    "kind": "about",
+    "to": "M.four_hole_law"
+   },
+   {
+    "fence": "Route B (positivity at one embedding), stronger than (Core_2)",
+    "kind": "kin",
+    "to": "Q.archimedean_positivity_route"
+   },
+   {
+    "fence": "on chiral sets (Z1) is (Core_2)",
+    "kind": "kin",
+    "to": "Q.every_reflection_zero_is_a_mirror_pairing"
    }
   ],
   "provenance": [
@@ -455,7 +533,7 @@
     "file": "notes/lanes/drafts/DRAFT_refl4_20261002.md"
    }
   ],
-  "settled_by": "a proof of one of the equivalent forms: no vanishing pattern of Phi_{n_1} is realised by an admissible k (M.certificate_matching_theorem); E_k, O_k not both zero at 2 + c_{n/2} by induction along c_m^2 = 2 + c_{m/2}; or P_k not in (2^{L+1}, V_{n/8}) for a uniform L. A refutation is a characteristic-zero non-even certificate at M >= 4, first conductors (64,4), (64,8). STATUS 2026-10-06 (theorems lane Θ115, 9739a990): the reflection case is reduced by exact equivalences -- L1 the corner form at the two Pell poles (M.corner_form_at_the_pell_poles), L2 Parseval on the type's coset (M.core2_is_parseval_on_the_type_coset), L3 one test function per type -- and closed on relation-free, free-coordinate/loose-pair, uncharged, five-point and pure-hole-sum classes (K.cyclotomic.core2_is_proved_on_five_infinite_classes); the residue (rigid types with a charged short relation) is one statement read three ways [D] whose single missing theorem is Q.deep_face_forms_nonvanish. STATUS 2026-10-11 (CORE2_SHAPE_PROOF, MOD_FOLD_PLANE M1-M29): the quantitative route bounds the floor excess of seeds at their birth level, open as Q.seed_excess_bound ((ET)/(W*)); every level-64 accident is computed in binary. Not proved. STATUS 2026-10-11 (framework sections 115, 126-127, 132): (Core_2) holds on all 1,464,320 seven-point configurations at level 64 by a second independent census (content_census.py, 39 min), and the level-64 and level-128 censuses remain the only unconditional nonvanishing statements for seven points; the certificate's zeros on multisets are exactly those with two disjoint antipodal pairs, coincidences are not zeros (M.death_criterion); excess <= alpha n is free once G != 0 (M.max_modulus_depth_bound), so nonvanishing is the core and the constant is Q.refl_depth_bound."
+  "settled_by": "a proof of one of the equivalent forms: no vanishing pattern of Phi_{n_1} is realised by an admissible k (M.certificate_matching_theorem); E_k, O_k not both zero at 2 + c_{n/2} by induction along c_m^2 = 2 + c_{m/2}; or P_k not in (2^{L+1}, V_{n/8}) for a uniform L. A refutation is a characteristic-zero non-even certificate at M >= 4, first conductors (64,4), (64,8). STATUS 2026-10-06 (theorems lane Θ115, 9739a990): the reflection case is reduced by exact equivalences -- L1 the corner form at the two Pell poles (M.corner_form_at_the_pell_poles), L2 Parseval on the type's coset (M.core2_is_parseval_on_the_type_coset), L3 one test function per type -- and closed on relation-free, free-coordinate/loose-pair, uncharged, five-point and pure-hole-sum classes (K.cyclotomic.core2_is_proved_on_five_infinite_classes); the residue (rigid types with a charged short relation) is one statement read three ways [D] whose single missing theorem is Q.deep_face_forms_nonvanish. STATUS 2026-10-11 (CORE2_SHAPE_PROOF, MOD_FOLD_PLANE M1-M29): the quantitative route bounds the floor excess of seeds at their birth level, open as Q.seed_excess_bound ((ET)/(W*)); every level-64 accident is computed in binary. Not proved. STATUS 2026-10-11 (framework sections 115, 126-127, 132): (Core_2) holds on all 1,464,320 seven-point configurations at level 64 by a second independent census (content_census.py, 39 min), and the level-64 and level-128 censuses remain the only unconditional nonvanishing statements for seven points; the certificate's zeros on multisets are exactly those with two disjoint antipodal pairs, coincidences are not zeros (M.death_criterion); excess <= alpha n is free once G != 0 (M.max_modulus_depth_bound), so nonvanishing is the core and the constant is Q.refl_depth_bound.  STATUS 2026-10-08 (DISCUSSION_core_readings 0-48, banked 2026-10-19 by B8): restated on the chiral grid -- for every antipode-free D in mu_N with |D| odd >= 5, G(zeta_{4N} D) != 0 (20.1). The certificate is an explicit 4x4 Pfaffian for every odd N (M.pfaffian_form_of_the_reflection_certificate); forced zeros are axis-mirror pairings, so (Core_2) is 'no accidental zero' (K.cyclotomic.forced_zeros_are_axis_mirror_pairings, Q.every_reflection_zero_is_a_mirror_pairing). Three routes: A parking (horizon-free, closed on flat cosets, residue the uncharged-relation slices), B positivity (Q.archimedean_positivity_route), C digits (the horizon statements and (R') of Q.refl_depth_bound; characteristic 2 leaves only the horizon, K.cyclotomic.characteristic_two_leaves_only_the_horizon). The coarsest anomaly family is closed at every level. Not proved."
  },
  "Q.count_law_tie": {
   "about": [
@@ -689,6 +767,65 @@
   ],
   "settled_by": "an exact citation with hypotheses for exponents 1, 3, ..., j on mu_{2^K} -- 'not verified here' (STATE 'THE PROOF PLAN' step 3); dense syndromes involve the middle layers where the Weil loss p^{N/2} swamps 2^N and are untouched. STATUS 2026-10-15: open; at the prize mu_n = p^{1/32} is below the known ranges (M.subgroup_below_gauss_range)."
  },
+ "Q.every_reflection_zero_is_a_mirror_pairing": {
+  "about": [
+   "O.refl_certificate",
+   "M.forced_zero_dimension_count",
+   "M.pfaffian_form_of_the_reflection_certificate"
+  ],
+  "asks": "(Z): does G_n(X) = 0 hold if and only if X minus one point splits into (N-1)/2 pairs mirrored in the real axis (x_a x_b = 1) or all into imaginary-axis pairs (x_a x_b = -1)? Weaker (SQ): does G_n(X) = 0 force some pair with x_a x_b in mu_4 (k_a + k_b = 0 mod n/2)? Geometric form (MR): every zero at a torsion point is explained by invisible antipodal pairs and axis pairings, down to the three-point identity. For chiral sets (k_a + k_b = 2 mod 4) either form implies (Core_2) with no exactness statement.",
+  "buys": "(Core_2) for chiral sets at every level, as 'no accidental zero', without any horizon or exactness bound.",
+  "edges": [
+   {
+    "fence": "Conjecture II says every equation a certificate satisfies is satisfied by matching; (Z) is its zero-locus form for the reflection certificate",
+    "kind": "kin",
+    "to": "Q.no_accident_in_characteristic_zero"
+   },
+   {
+    "fence": "on chiral sets (Z1) is (Core_2)",
+    "kind": "kin",
+    "to": "Q.core2"
+   },
+   {
+    "fence": "the lattice-side form: every vanishing pattern of Phi_7 is degenerate",
+    "kind": "kin",
+    "to": "Q.vanishing_patterns_of_phi7"
+   }
+  ],
+  "provenance": [
+   {
+    "anchor": "- **(SQ)** (the parallel lane's conjecture). If `G_n(X) = 0`, then some pair satisfies `x_ax_b ∈ μ_4",
+    "commit": "ba2982c6",
+    "date": "2026-10-08",
+    "file": "notes/DISCUSSION_core_readings_20261006.md"
+   },
+   {
+    "anchor": "> `G_n(X) = 0` if and only if `X` minus one point splits into `(N−1)/2` pairs mirrored in the **real axis**",
+    "commit": "ba2982c6",
+    "date": "2026-10-08",
+    "file": "notes/DISCUSSION_core_readings_20261006.md"
+   },
+   {
+    "anchor": "- **`236` zeros, every one with a mirror pair**; `67` of them at non-coarsest levels.",
+    "commit": "ba2982c6",
+    "date": "2026-10-08",
+    "file": "notes/DISCUSSION_core_readings_20261006.md"
+   },
+   {
+    "anchor": "**(MR), geometric form** `[C]`: every zero at a torsion point is explained by invisible antipodal pairs",
+    "commit": "0d3780a5",
+    "date": "2026-10-06",
+    "file": "notes/DISCUSSION_core_readings_20261006.md"
+   },
+   {
+    "anchor": "The parallel lane's (Z2′), `s_{21}(Y) ≠ 0` for chiral sets, is proved where the thin sieve is odd",
+    "commit": "d767968b",
+    "date": "2026-10-08",
+    "file": "notes/DISCUSSION_core_readings_20261006.md"
+   }
+  ],
+  "settled_by": "a proof of (Z1) 'no straddling radical' (the radical of a singular Cauchy-Gram matrix never mixes the cosine and sine blocks) together with (Z2') s_21(Y) != 0 on chiral cosine multisets; (Z2) is a cube identity (q(Y) = 0 forces s_21(Y) = 0) and (Z2') is proved where the thin sieve is odd (about 90% of chiral sets) and in the solved quad-tie classes. Evidence [T]: 236 zeros found on mixed sets (N = 5, 7, 9; n_0, 2n_0, 4n_0 up to 256), every one with a mirror pair; about 12,200 mirror-free level evaluations and 3800 mixed mirror-free sets with no zero; s_21(Y), s_21(W) nonzero on 1148 chiral sets (scratch, exact zero test validated 30/30). The 'if' direction is proved (M.forced_zero_dimension_count). A natural tool: Frenkel-type descent mod 1 - zeta with the depth lemma in place of the derivative lemma."
+ },
  "Q.fold_entropy_is_place_dependent": {
   "about": [
    "O.horizon_field",
@@ -915,6 +1052,70 @@
    }
   ],
   "settled_by": "SETTLED NEGATIVELY 2026-09-17, commit 41cae8c4, notes/LADDER_RUNGS_ANSWERED_20260917.md. Two corrections to this entry. (1) It is STALE: R426-O already proved the address-digit law AT RUNG 3, and 426-P/Q give the closed form subsuming the whole ladder, so the premise that the range was never touched is false. (2) There is no rung-by-rung structure to find: rungs 1, 2, 3 and every higher rung are ONE law, which is exactly why the question had no downstream. The law is e_j(T) = sum_nu (-1)^nu C(t-nu, j-nu) h_nu with h_nu = e_nu({1 - zeta^c}), an identity over Z verified on 1206 cells with 0 bad; since v(1 - zeta^c) = 2^{v_2(c)}, v(h_nu) is a greedy knapsack on the lowbit census. A TERMINOLOGY COLLISION cost the first pass and is recorded: rung here means the u-adic DIGIT, not safety(a), and most of the corpus's rung-3 hits are the other sense."
+ },
+ "Q.mixed_stratum_reopens_the_answer_point": {
+  "about": [
+   "M.answer_point_corrected",
+   "M.answer_point_16385_candidate",
+   "M.answer_point_margin_pi_pencil",
+   "O.rung"
+  ],
+  "asks": "Does the mixed stratum of the level-2 structured line (ns1011 T2) carry more distinct bad gamma than the budget at rung 8193? The ungated draft (06dd051c) conjectures [C] that at n' = 128 the bad gamma number at least 2^143.08/s against B = 2^126.857 (s = the largest number of skeletons sharing a gamma), so rung 8193 is unsafe at rate 1/2 IF pin sufficiency, per-skeleton distinctness >= 2^m rho, a sharing bound s < 2^16 and the level transfer M = 2 -> 8192 hold. It says image note 42's reversal back to a* = 8193 rested on a two-point extrapolation (n' = 8, 16) that could not see this stratum, empty at n' = 8.",
+  "buys": "Either a second refutation candidate for safety at a* = 8193 that survives the two-point objection (the answer point would move to 16385 or beyond, rate 1/2), or a closed objection that lets the answer point keep its margin.",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.mixed_stratum_per_skeleton_law"
+   },
+   {
+    "kind": "about",
+    "to": "M.mixed_stratum_skeleton_generating_function"
+   },
+   {
+    "kind": "about",
+    "to": "M.mixed_stratum_pin_rule"
+   },
+   {
+    "kind": "about",
+    "to": "M.mixed_stratum_twist_decomposition"
+   },
+   {
+    "fence": "the draft turns this lesson on the reversal itself: the withdrawal of 16385 was also a two-point extrapolation, blind to a stratum absent at the first point",
+    "kind": "kin",
+    "to": "K.method.two_sizes_are_not_a_trend"
+   },
+   {
+    "fence": "the named live risk; this is a concrete candidate for it",
+    "kind": "kin",
+    "to": "K.coding.the_live_risk_is_that_safety_at_8193_may_be_false"
+   },
+   {
+    "fence": "the one-step level inclusion (level 2 inside level 4) the transfer would have to iterate",
+    "kind": "kin",
+    "to": "K.coding.tower_invariance_refutable_half_holds"
+   }
+  ],
+  "provenance": [
+   {
+    "anchor": "On this line at `n' = 128` the bad `γ` number at least `2^{143.08}/s > B = 2^{126.857}`",
+    "commit": "06dd051c",
+    "date": "2026-10-05",
+    "file": "notes/lanes/drafts/DRAFT_mixed_stratum_20261004.md"
+   },
+   {
+    "anchor": "A direct check needing none of 1–3: sample pin-admissible configurations at `n = 256`, confirm each is a certificate, and",
+    "commit": "06dd051c",
+    "date": "2026-10-05",
+    "file": "notes/lanes/drafts/DRAFT_mixed_stratum_20261004.md"
+   },
+   {
+    "anchor": "| 128 | `1.02·10^6` | **143.08** | 123.13 | G28: `2^{142.91}`; **over by 16.2 bits** |",
+    "commit": "06dd051c",
+    "date": "2026-10-05",
+    "file": "notes/lanes/drafts/DRAFT_mixed_stratum_20261004.md"
+   }
+  ],
+  "settled_by": "The draft's own direct check, needing none of pin sufficiency, distinctness or sharing: sample pin-admissible configurations at n = 256, confirm each is a certificate, and estimate distinctness by collision counting -- [M] at the prize size. Then the level transfer: FINAL_IDEAS 2 proves level 2 inside level 4 for one step (K.coding.tower_invariance_refutable_half_holds); iterating it to M = 8192 is not written. Whether the framework's fold telescope (392, 394: a one-class line at rung 8193 descends to level 256 at rung three) covers this line is not examined. Rungs 8194..16384 are not examined. Draft LB / C_1: 0.2022 (n' = 16, exact), 5.67 (32), 492 (64), 1.02e6 (128) = 2^143.08 [sampled admissibility, fixed seed]; G28 gave 2^142.91. STATUS 2026-10-19: no later note addresses the draft; the closing-proof assembly (2026-10-18) keeps a* = 8193 with about 1.74 bits of margin."
  },
  "Q.mod3_incompatibility_law": {
   "about": [
@@ -1410,6 +1611,8 @@
    "O.reduced_imbalance",
    "O.refl_certificate"
   ],
+  "answered": true,
+  "answered_by": "M.refl4_trace_vanishes_on_68_orbits",
   "asks": "Does the single integer Tr_{L/Q}(Z) = (N/2) sum_r D_r (the alternating band sum of the certificate's sine coefficients) vanish on any admissible configuration? Sampled nonzero on 328 configurations; small values occur, so a vanishing somewhere is expected by chance.",
   "buys": "if it never vanishes, (Core_2) reduces to one alternating sum of coefficients -- no horizon field, no digits; if it vanishes somewhere, the reduction dies and (Core_2) is untouched.",
   "edges": [
@@ -1420,6 +1623,10 @@
    {
     "kind": "about",
     "to": "M.certificate_lagrange_identity"
+   },
+   {
+    "kind": "about",
+    "to": "M.refl4_trace_vanishes_on_68_orbits"
    }
   ],
   "provenance": [
@@ -1429,7 +1636,8 @@
     "file": "notes/lanes/drafts/DRAFT_refl4_20261002.md"
    }
   ],
-  "settled_by": "the one-integer test over the Galois lane's exhaustive census at horizon 64 (all 1,464,320 seven-pair configurations, o026fz), requested in draft 98.3; a proof would need a reason the alternating band sum is never zero. CONTEXT 2026-10-06 (Θ93.3, Θ104.2, Θ111.3): every trace of Phi(k) itself to a subfield of K_0 vanishes identically (tau-oddness), so usable trace criteria live on G''/zeta^2; an accident makes the minimal polynomial of the rapidity psi_0 even, so each odd power trace Tr_{K_1^+/Q}(psi_0^{2j+1}) != 0 is a sufficient criterion (j = 0 is the orbit sum of the rapidities; M.certificate_lagrange_identity) -- a family beside the single integer asked about here."
+  "settled_by": "the one-integer test over the Galois lane's exhaustive census at horizon 64 (all 1,464,320 seven-pair configurations, o026fz), requested in draft 98.3; a proof would need a reason the alternating band sum is never zero. CONTEXT 2026-10-06 (Θ93.3, Θ104.2, Θ111.3): every trace of Phi(k) itself to a subfield of K_0 vanishes identically (tau-oddness), so usable trace criteria live on G''/zeta^2; an accident makes the minimal polynomial of the rapidity psi_0 even, so each odd power trace Tr_{K_1^+/Q}(psi_0^{2j+1}) != 0 is a sufficient criterion (j = 0 is the orbit sum of the rapidities; M.certificate_lagrange_identity) -- a family beside the single integer asked about here.  ANSWERED 2026-10-04 (theorems Θ11.6, de778149; banked 2026-10-19 by B8): YES, it vanishes -- on 68 seven-pair orbits at horizon 64 (Galois lane's exhaustive scan, script not in the repository), where G''(zeta_128) != 0. The 2-adic lane's 328 samples had missed these orbits. So the one-integer reduction dies, as the buys line foresaw; (Core_2) itself is untouched (M.refl4_trace_vanishes_on_68_orbits).",
+  "status_note": "Answered in the negative for the reduction, 2026-10-04 (theorems Θ11.6, de778149): the alternating band sum vanishes on 68 seven-pair orbits at n = 64, by the Galois lane's exhaustive scan, while G'' != 0 on all 45,760 orbits there. The trace criterion stands as a sufficient implication but cannot be the route; (Core_2) is untouched."
  },
  "Q.refl_depth_bound": {
   "about": [
@@ -1467,6 +1675,35 @@
     "fence": "(Core_2) is the nonvanishing G != 0; a depth bound of any linear shape implies it, and the max-modulus bound shows the converse costs only the constant",
     "kind": "kin",
     "to": "Q.core2"
+   },
+   {
+    "kind": "about",
+    "to": "M.excess_bound_r_one_carry"
+   },
+   {
+    "kind": "about",
+    "to": "M.exterior_jet_merge_is_a_wedge"
+   },
+   {
+    "kind": "about",
+    "to": "M.lucas_stacking_rule"
+   },
+   {
+    "kind": "about",
+    "to": "M.root_acceptance_rule"
+   },
+   {
+    "kind": "about",
+    "to": "M.couple_row_law"
+   },
+   {
+    "kind": "about",
+    "to": "M.one_series_newton_polygon"
+   },
+   {
+    "fence": "the same excess-over-the-committee-floor bound in two lanes: (R') of the discussion lane (2026-10-08) and (ET)/(W*) of MOD_FOLD (2026-10-11); no deduction between them",
+    "kind": "kin",
+    "to": "Q.seed_excess_bound"
    }
   ],
   "provenance": [
@@ -1489,7 +1726,7 @@
     "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
    }
   ],
-  "settled_by": "proving (S) (M.lemma_S_skeleton_bound) and a linear unit bound for seeds, with the inheritance laws (M.octave_rule, M.dilation_identity) proved. STATUS 2026-10-11 (framework sections 66-134): the ramified half of the angle form is proved (M.square_class_dichotomy); excess <= alpha n with alpha ~ 28 is free once G != 0 (M.max_modulus_depth_bound); configurations with at most one quarter-turn pair are settled given the octave rule (K.cyclotomic.the_depth_bound_reduces_to_seeds); (S) and (U) are measured, not proved; the content bound is refuted at level 128. LATER (2026-10-12, o026qn): 2n - 16 holds at seven points only (M.excess_bound_2n_minus_16_every_N REFUTED) and (U) as stated fails from N = 11; the N-uniform target is a linear birth bound (U_lin, Kummer trace note section 27.8)."
+  "settled_by": "proving (S) (M.lemma_S_skeleton_bound) and a linear unit bound for seeds, with the inheritance laws (M.octave_rule, M.dilation_identity) proved. STATUS 2026-10-11 (framework sections 66-134): the ramified half of the angle form is proved (M.square_class_dichotomy); excess <= alpha n with alpha ~ 28 is free once G != 0 (M.max_modulus_depth_bound); configurations with at most one quarter-turn pair are settled given the octave rule (K.cyclotomic.the_depth_bound_reduces_to_seeds); (S) and (U) are measured, not proved; the content bound is refuted at level 128. LATER (2026-10-12, o026qn): 2n - 16 holds at seven points only (M.excess_bound_2n_minus_16_every_N REFUTED) and (U) as stated fails from N = 11; the N-uniform target is a linear birth bound (U_lin, Kummer trace note section 27.8).  EARLIER COSTUMES (discussion note, 2026-10-07/08; banked 2026-10-19 by B8): the precision window (P) ord sigma - m < n - max(nu_max, 20) (23.6) was superseded by three level-free horizon statements on the first two digit rows of one series (26.6): (R2) the second row starts at 4N + m_fat, (E) e < 2n_0 (no root of valuation <= 1/(2n_0)), (U) at a resonance e = n_0 the tie does not cancel to all orders (w != u eps_{n_0}). Data: every e a multiple of 8, worst e/nu_max = 3.5 on the three-couple cascade, < 4 nu_max on about 3000 configurations (28.3). (R) e_n(K) <= n - nu_max (44.5) is REFUTED by 45.0 for two or more couples (M.excess_bound_r_one_carry); its successor (R') v(G) <= 4N + n + E_min + kappa(j) + (n - nu'_max), kappa(j) = (n/2){0,1,2,4,6}[j], holds with negative slack in every exact case at n = 64, 128 [T, scratch] and is open. The local rules are proved -- merging is a wedge with the couple law (M.exterior_jet_merge_is_a_wedge), stacked twins cost the chord times the lowest zero bit of the Hasse order (M.lucas_stacking_rule), the top octave is a finite table (M.rung_scale_cluster_cost_table), the root accepts J = {0,1,2,a,b} (M.root_acceptance_rule) -- and the missing piece is the SUM RULE: the costs add along the tree with no conspiracy across octaves below one carry. The framework note (9) later calls route ties stacking to a full carry 'the one statement to prove'."
  },
  "Q.rich_lines_conjecture_III": {
   "about": [
@@ -1968,6 +2205,14 @@
    {
     "kind": "about",
     "to": "M.uncharged_top_harmonic"
+   },
+   {
+    "kind": "about",
+    "to": "M.face_formula_and_quarter_turn_kill"
+   },
+   {
+    "kind": "about",
+    "to": "M.cyclotomic_balance_criterion"
    }
   ],
   "provenance": [
@@ -1983,7 +2228,7 @@
     "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
    }
   ],
-  "settled_by": "classifying the vanishing patterns of Phi_7 -- equivalently Theta5.2's finite lattice problem: no lattice Lambda in Z^7 generated by box vectors, free of every e_l - e_i, carries a deep-hole or linked vector for every one of the 21 pairs. STATUS 2026-10-04 (later): Phi_7 is now computed exactly (draft 99, 21788e8d: 442,514 monomials in the box [-4,4]^7, l1-norm 3*2^26, every exponent sum 2 mod 4; no single small relation kills it, the antipodal pair collapsing it to 25,806 monomials, the merge rule). Rank one and rank two are proved for seven pairs (Theta5.3, Theta5.6 by support counting), so every sporadic family has rank >= 3; the near-certificates lie on a rank-four lattice family (Theta5.6' correction); rank three is open, ranks four-five beyond conductor 128 and six-seven below the index bound remain -- a finite problem in the merged coefficients. Quantitative form proposed (Theta10): v(G'') <= v(product of the merge divisors) + B, a 2-adic Lojasiewicz inequality with exponent one; the digit bound d_max(n_1) is finite per n_1 (Lucas L19) but unproved without exception. STATUS 2026-10-06 (Θ75.4, Θ77.4, Θ82, Θ115): a type with a free coordinate or a loose pair has only degenerate vanishing patterns (the antipodal witness, by induction from n_1 - 2, hole proviso); a type whose short relations are all uncharged never vanishes (top harmonic = pair correlation, M.uncharged_top_harmonic); a linked pair e_j + 3e_l of nontrivial character is loose and of trivial character reduces to F_inf of the other n_1 - 2 points (M.linked_pair_reduces_to_f_inf). The residue is the rigid types with a charged relation: Q.deep_face_forms_nonvanish. STATUS 2026-10-10 (framework sections 126-127): coincident points x_a = x_b are inadmissible but NOT zeros of Phi_5, Phi_7 (20/20); a float check of the simplest positive-dimensional cosets (128 rotation cosets x_2 = zeta_128^c x_1, 128 sum-type cosets x_2 = zeta_128^c/x_1, two-pair rotation cosets) finds only the antipodal ones in V(Phi_5) and V(Phi_7); higher-dimensional relations untested. The merge rule is now M.antipodal_merge_rule."
+  "settled_by": "classifying the vanishing patterns of Phi_7 -- equivalently Theta5.2's finite lattice problem: no lattice Lambda in Z^7 generated by box vectors, free of every e_l - e_i, carries a deep-hole or linked vector for every one of the 21 pairs. STATUS 2026-10-04 (later): Phi_7 is now computed exactly (draft 99, 21788e8d: 442,514 monomials in the box [-4,4]^7, l1-norm 3*2^26, every exponent sum 2 mod 4; no single small relation kills it, the antipodal pair collapsing it to 25,806 monomials, the merge rule). Rank one and rank two are proved for seven pairs (Theta5.3, Theta5.6 by support counting), so every sporadic family has rank >= 3; the near-certificates lie on a rank-four lattice family (Theta5.6' correction); rank three is open, ranks four-five beyond conductor 128 and six-seven below the index bound remain -- a finite problem in the merged coefficients. Quantitative form proposed (Theta10): v(G'') <= v(product of the merge divisors) + B, a 2-adic Lojasiewicz inequality with exponent one; the digit bound d_max(n_1) is finite per n_1 (Lucas L19) but unproved without exception. STATUS 2026-10-06 (Θ75.4, Θ77.4, Θ82, Θ115): a type with a free coordinate or a loose pair has only degenerate vanishing patterns (the antipodal witness, by induction from n_1 - 2, hole proviso); a type whose short relations are all uncharged never vanishes (top harmonic = pair correlation, M.uncharged_top_harmonic); a linked pair e_j + 3e_l of nontrivial character is loose and of trivial character reduces to F_inf of the other n_1 - 2 points (M.linked_pair_reduces_to_f_inf). The residue is the rigid types with a charged relation: Q.deep_face_forms_nonvanish. STATUS 2026-10-10 (framework sections 126-127): coincident points x_a = x_b are inadmissible but NOT zeros of Phi_5, Phi_7 (20/20); a float check of the simplest positive-dimensional cosets (128 rotation cosets x_2 = zeta_128^c x_1, 128 sum-type cosets x_2 = zeta_128^c/x_1, two-pair rotation cosets) finds only the antipodal ones in V(Phi_5) and V(Phi_7); higher-dimensional relations untested. The merge rule is now M.antipodal_merge_rule.  STATUS 2026-10-04/05 (theorems Θ11.6-Θ60, banked 2026-10-19 by B8): closed shapes -- two-block families vanish only on merge components (Kronecker), block-balanced lattices with a pair or two singleton blocks, same-sign 4+3 and 3+3+1 at seven points, rank-one lattices (K.cyclotomic.merge_rigidity_is_proved_for_block_balanced_and_two_block_families). Retracted on the way (Θ18.6): the mu_16 reduction of block points as a general linked-lattice theorem, 'Klein-free => receded factors nonzero' (M.klein_free_receded_factors_nonvanish), and the slicing-coverage dichotomy merge-or-block-balanced (a merge-free linked flat c = (1,1,2,2,4,4,5) exists, not K_n-realisable). Named residue: the realisable killed-flat lemma (either block-balanced, or a surviving face direction, or a 4v violating the augmentation lemma), which needs factor-specific cyclotomic balance and the next coefficient on each exceptional balance. The slicing induction is unconditional at seven points (Θ29.2, base (Core_2)_5); Θ60.2 conjectures no positive-dimensional torsion coset in Z(G''_{n_1}) for n_1 >= 7 -- read literally false (two disjoint antipodal pairs reduce Phi_7 to Phi_3 = 0), intended as 'none meeting the admissible set'."
  },
  "Q.which_floor_assumption_failed": {
   "about": [

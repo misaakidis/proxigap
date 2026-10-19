@@ -7905,5 +7905,282 @@
   "via": [
    "C.conic_peeling"
   ]
+ },
+ {
+  "from": [
+   "M.four_hole_law"
+  ],
+  "provenance": [
+   {
+    "anchor": "H = Tr_{K/K_0}\\big(W_{h_1}ρ(h_1)\\big) = 4\\,[W_{h_1}ρ(h_1)]_0",
+    "commit": "91971c27",
+    "date": "2026-10-05",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.hole_sum_is_a_galois_trace",
+  "verified_how": "the quarter turn permutes the four corner terms cyclically (tau(W_h rho(h)) = W_{-ih} rho(-ih)), so the four-term sum is the relative trace of one corner term (Θ49.1)",
+  "via": [
+   "C.deck_descent"
+  ]
+ },
+ {
+  "from": [
+   "M.four_hole_law"
+  ],
+  "provenance": [
+   {
+    "anchor": "a `k`-substitution layer pairs only with the hole-frequency `−k \\bmod 4` of `W_h`",
+    "commit": "d901950b",
+    "date": "2026-10-04",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.selection_law_coefficient_formula",
+  "verified_how": "orthogonality of the four primitive eighth roots (sum_h h^m = 4 zeta_8^m [m = 0 mod 4]) applied to the hole expansion of each monomial (Θ17.3, Θ23)",
+  "via": [
+   "C.vanishing_sums"
+  ]
+ },
+ {
+  "from": [
+   "M.four_hole_law"
+  ],
+  "provenance": [
+   {
+    "anchor": "H_{n_1}(…, σ, −σ, …) = H_{n_1−2}(\\text{rest})",
+    "commit": "ed0af0a7",
+    "date": "2026-10-05",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.hole_sum_is_merge_invariant",
+  "verified_how": "an antipodal pair drops out of every rho(h) and W_h is merge-stable, so H = G/(-(i^{n_1}/8) prod c) is invariant (Θ45.1)",
+  "via": [
+   "C.peeling"
+  ]
+ },
+ {
+  "from": [
+   "M.hole_sum_is_merge_invariant"
+  ],
+  "provenance": [
+   {
+    "anchor": "`d` is a slope of the Newton polygon of `P`",
+    "commit": "aed4e979",
+    "date": "2026-10-05",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.deep_pair_rigidity",
+  "verified_how": "H along a near-antipodal displacement is a unit times a degree-<= 8 polynomial with constant term H_{n_1-2}(R); interpolation at nine admissible torsion displacements bounds every coefficient (Θ51-Θ52)",
+  "via": [
+   "C.newton_polygon"
+  ]
+ },
+ {
+  "from": [
+   "M.reflection_shadow_formula"
+  ],
+  "provenance": [
+   {
+    "anchor": "is **not identically zero on the coset**, for every odd `n_1 ≥ 5`",
+    "commit": "f1db88a1",
+    "date": "2026-10-04",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.rank_one_lattices_are_shallow",
+  "verified_how": "merge descent mod eps to five points and toric limits sending free points to infinity, ending in p^2 = (1/y_c + 1/y_{c'})^2 != 0 (Θ34.1)",
+  "via": [
+   "C.frobenius"
+  ]
+ },
+ {
+  "from": [
+   "M.content_law_over_gaussian_integers",
+   "M.reflection_shadow_formula"
+  ],
+  "provenance": [
+   {
+    "anchor": "a collision can kill the certificate only when the rest already carries a generalized collision of comparable depth",
+    "commit": "dead9549",
+    "date": "2026-10-05",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.relation_free_valuation_window",
+  "verified_how": "the relation-free digit m* of the content law is a Lucas parity count; the pairing lemma (zeta transform on the Boolean lattice) bounds it by twice the shadow's generalized collision depth, and the shadow's pair-difference form bounds it below (Θ53-Θ54)",
+  "via": [
+   "C.lucas"
+  ]
+ },
+ {
+  "from": [
+   "M.anomaly_certificate_is_level_free",
+   "M.level_free_valuation_envelope"
+  ],
+  "provenance": [
+   {
+    "anchor": "This is the first family of configurations closed at every level.",
+    "commit": "0c7530e4",
+    "date": "2026-10-08",
+    "file": "notes/DISCUSSION_core_readings_20261006.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.anomaly_split_double_root",
+  "verified_how": "the Taylor coefficients at the coset point are fixed Laurent polynomials over Z[zeta_16], so their valuations are lines in n; root depths verified at n = 2^8..2^16 are fixed beyond the last crossing (44.3, harness o026gk)",
+  "via": [
+   "C.clear_at_infinity",
+   "C.newton_polygon"
+  ]
+ },
+ {
+  "from": [
+   "M.pfaffian_form_of_the_reflection_certificate"
+  ],
+  "provenance": [
+   {
+    "anchor": "> `H(X) = Σ_{|S|=5}H(S)\\,∏_{b∉S}ρ_S(σ_b)^{−1}`,  `ρ_S(t) = ∏_{a∈S}\\frac{t − a}{t + a}`.",
+    "commit": "5e0ec476",
+    "date": "2026-10-07",
+    "file": "notes/DISCUSSION_core_readings_20261006.md"
+   },
+   {
+    "anchor": "> `G·e_5^4 = 2i·∏_{a<b}(σ_a + σ_b)·\\hat P`.",
+    "commit": "5e0ec476",
+    "date": "2026-10-07",
+    "file": "notes/DISCUSSION_core_readings_20261006.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.byte_field_alignment",
+  "verified_how": "Laplace expansion of the bordered Pfaffian over five-point committees plus Schur's Pfaffian Pf[(x_a - x_b)/(x_a + x_b)] gives the committee form G = sum_S T_S that the byte-field alignment reads (discussion 23.2, 38.4)",
+  "via": [
+   "C.exterior_jet"
+  ]
+ },
+ {
+  "from": [
+   "M.pfaffian_form_of_the_reflection_certificate"
+  ],
+  "provenance": [
+   {
+    "anchor": "**`G = 2i^N\\sum_{a<b}R_{ab}\\,E_2(X∖\\{a,b\\})\\,\\big(c_4(x_a) − c_4(x_b)\\big)",
+    "commit": "cc0c41d6",
+    "date": "2026-10-08",
+    "file": "notes/DISCUSSION_core_readings_20261006.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.two_point_reduction",
+  "verified_how": "Pfaffian Cauchy-Binet Pf_4(V^T R V) = sum_{|S|=4} det V_S Pf R_S with V = (delta_a, delta_b, y, w) (discussion 37.1)",
+  "via": [
+   "C.exterior_jet"
+  ]
+ },
+ {
+  "from": [
+   "M.pfaffian_form_of_the_reflection_certificate",
+   "M.couple_row_law"
+  ],
+  "provenance": [
+   {
+    "anchor": "Merging is a wedge:** `E(L ∪ R) = E(L) ∧ E(R)`",
+    "commit": "4596b4f9",
+    "date": "2026-10-08",
+    "file": "notes/DISCUSSION_core_readings_20261006.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.exterior_jet_merge_is_a_wedge",
+  "verified_how": "the degree-5 part of wedge_{x}(1 + r(x)) is the committee sum; the wedge of two couple factors reproduces the couple row law with its half-carry and quadrupole terms (45.1-45.2, harness o026gl)",
+  "via": [
+   "C.exterior_jet"
+  ]
+ },
+ {
+  "from": [
+   "M.exterior_jet_merge_is_a_wedge"
+  ],
+  "provenance": [
+   {
+    "anchor": "\\bigwedge_{a=1}^rρ_m(c_a) = \\sum_{k_1<\\dots<k_r}",
+    "commit": "83df49f6",
+    "date": "2026-10-08",
+    "file": "notes/DISCUSSION_core_readings_20261006.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.lucas_stacking_rule",
+  "verified_how": "Hasse translation rho_m(c_a) = sum_k binom(m+k, k) h_a^k rho_{m+k}(c) and multilinearity; the binomial depends only on the column, so it factors out of the determinant; Lucas decides its parity (46.1-46.2)",
+  "via": [
+   "C.lucas",
+   "C.exterior_jet"
+  ]
+ },
+ {
+  "from": [
+   "M.odd_power_sums_are_flat_on_mechanisms"
+  ],
+  "provenance": [
+   {
+    "anchor": "> **Theorem.** If `X` consists of `n ≥ 2` distinct `2`-power roots of unity, no two antipodal, then",
+    "commit": "985fd672",
+    "date": "2026-10-06",
+    "file": "notes/DISCUSSION_core_readings_20261006.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.cube_identity_fails_on_antipode_free_sets",
+  "verified_how": "a rational identity holds at every odd dilation; |P_3| <= n bounds |P_1|^2 by n^{2/3} at every dilation while the dilation mean of |P_1|^2 is exactly n (19.4)",
+  "via": [
+   "C.archimedean_growth"
+  ]
+ },
+ {
+  "from": [
+   "M.four_hole_law"
+  ],
+  "provenance": [
+   {
+    "anchor": "Θ19.4 The descent theorem",
+    "commit": "a5254bba",
+    "date": "2026-10-04",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.deep_hole_divisor_descent",
+  "verified_how": "D(h_0) occurs in three of the four hole terms, so on the frozen divisor sigma_i = h_0 the remaining term must vanish; iterating on torsion cosets (Laurent: zero loci of torsion are cosets) gives the descent (Θ18-Θ19)",
+  "via": [
+   "C.manin_mumford"
+  ]
+ },
+ {
+  "from": [
+   "M.four_hole_law"
+  ],
+  "provenance": [
+   {
+    "anchor": "> **`W_h = 4m\\,\\big(1 + \\mathrm{Re}(P_1\\bar h)\\big) − 4\\,\\mathrm{Re}\\big(δ\\,h^2\\,\\overline{(P_1 + h)}\\big)`.**",
+    "commit": "b56dbd8a",
+    "date": "2026-10-06",
+    "file": "notes/DISCUSSION_core_readings_20261006.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.corner_weights_are_odd_spectrum",
+  "verified_how": "symbolic expansion of the moment prefactor W_h of Θ17.2 on the unit circle (discussion H1)",
+  "via": [
+   "C.pell_ladder"
+  ]
  }
 ]

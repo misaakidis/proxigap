@@ -6624,3 +6624,369 @@ wrong form named in `holds_when`:
 7. **BN254**: open in both directions.
 
 The prize is not proved.
+
+---
+
+## Batch 103 — 2026-10-19: gap backfill 6, merge of banker B8 — the discussion of the core readings (§§0–48, 2026-10-06/08), theorems lane Θ12–Θ60, the mixed-stratum draft
+
+
+**Sources.**
+- `notes/DISCUSSION_core_readings_20261006.md` §0–§48 (2026-10-06 to 10-08; digests DI-A and RF-A). This note had no node in the corpus before this batch.
+- `notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md` Θ11.6–Θ60 (2026-10-04/05). The corpus held Θ0–Θ11, and B9 (batch 98) banked Θ61–Θ115.
+- `notes/lanes/drafts/DRAFT_mixed_stratum_20261004.md` (06dd051c, 2026-10-05, ungated). I read all of it myself.
+- `notes/lanes/drafts/DRAFT_refl4_lucas_20261004.md` L23 (c14b6fb4).
+
+**Provenance.** All 225 provenance tuples carry an anchor that resolves in its blob (`apply_staging.py --anchors`, exit 0, plus a separate pass over every tuple, quarantine included). Every node is at `read_depth: NOTE`. I re-read these sections myself: Θ11.6, Θ17, Θ19.4/Θ21, Θ33, Θ52, discussion §44.3–§45.1, the closing-proof assembly's margin line, and framework §392.
+
+**Formula area.** `refl4`, except the four mixed-stratum formulas. Those are filed `census` beside `M.answer_point_16385_candidate`, because they are not about the reflection certificate. The brief said `refl4`, so the coordinator may refile them.
+
+**Notation.** The discussion lane's `G` is the Pfaffian certificate. Its relation to the theorems lane is `G = Φ = 2G''`, so `v(G) = n + v(G'')`, and `N = n_1`. This is the same identification B9 used, so no second certificate object was minted.
+
+**Banked:**
+
+| kind | count |
+|---|---|
+| objects | 2 |
+| concepts | 2 |
+| formulas | 54 (2 closed on arrival as tombstones) |
+| claims | 5 |
+| questions | 3 |
+| literature | 2 |
+| steps | 14 |
+| attestations | 26 |
+| edges on existing nodes | 14 |
+| updates | 5 (3 questions, 1 formula, 1 answered question) |
+| quarantine | 1 |
+
+#### What was minted
+
+- **Objects.**
+  - `O.refl_couple`: `{a, ia}`. Its NOT line separates it from an antipodal pair, which is a merge, and from a sibling pair. It is the framework's and MOD_FOLD's "quarter-turn pair" and the building block of `O.refl_seed`.
+  - `O.refl_char2_shadow`: the shadow `T` of Θ33, with `G'' = e_{n_1}^2·T mod (1+i)`. Its NOT line separates it from `O.shadow`, the wall-pair index shadow, which shares the name.
+- **Concepts.**
+  - `C.clear_at_infinity`: a bounded family has one polynomial for every level, so its valuation is an envelope of lines in `n`.
+  - `C.exterior_jet`: merging clusters is a wedge.
+  - No existing concept carried either. `C.newton_polygon` and `C.lucas` are used beside them.
+- **Galois tower and level-free closure (discussion §41–§44).**
+  - `M.square_symmetries_are_galois_over_k`: `C_2 × C_4 = Gal(L/K)`, abelian, not `D_4`.
+  - `M.different_of_the_chiral_tower`: `d = 2n + 8`.
+  - `M.eisenstein_carry_is_a_quarter_turn`: `(ζ−1)^n = −2i(1+O(π^{n/2}))` and the resonance comparison (U).
+  - `M.rung_expansion_needs_subfield_coefficients`.
+  - `M.anomaly_coset_law` (MEASURED): `excess = 3n/4 + [H2]·min(2ℓ−8, n/4)`.
+  - `M.anomaly_split_double_root` (MEASURED): a deep pair at the non-dyadic depth `n/8+4`.
+  - `M.anomaly_certificate_is_level_free`.
+  - `M.level_free_valuation_envelope`.
+- **The local rules (discussion §45–§48).**
+  - `M.exterior_jet_merge_is_a_wedge`, which carries the couple law and the pigeonhole `κ(j)`.
+  - `M.lucas_stacking_rule`: a merge costs the chord times the lowest zero bit of the Hasse order.
+  - `M.rung_scale_cluster_cost_table`.
+  - `M.root_acceptance_rule`: `W_J` is a unit iff `J = {0,1,2,a,b}`.
+- **Theorems lane Θ11.6–Θ60.**
+  - Two census formulas from Θ11.6:
+    - `M.refl4_trace_vanishes_on_68_orbits`.
+    - `M.seven_pair_lojasiewicz_census`: `v − P ≤ −4` on all 45,760 orbits.
+  - The face programme:
+    - `M.face_formula_and_quarter_turn_kill` (refines `M.newton_polytope_face_lemma`).
+    - `M.cyclotomic_balance_criterion`.
+    - `M.four_hole_law`, the lane's central closed form, with the Cayley cocycle and the Pell-plane bilinear form in its `holds_when`.
+    - `M.selection_law_coefficient_formula`, which includes the receded vertex and the root edge.
+    - `M.deep_hole_divisor_descent`.
+    - `M.receded_face_schur_character`.
+  - The 2-adic side:
+    - `M.content_law_over_gaussian_integers` (refines `M.horizon_valuation_reduced`).
+    - `M.couple_chord_law`, merged with discussion §23.5's gauge form and H10's two-hole limit.
+    - `M.reflection_shadow_formula`, which includes the "content is never one" result of Θ36.
+    - `M.rank_one_lattices_are_shallow`.
+    - `M.collapse_law`.
+    - `M.hole_sum_is_merge_invariant`.
+    - `M.hole_sum_is_a_galois_trace`, which also attests discussion §33.2.
+    - `M.deep_pair_rigidity`.
+    - `M.relation_free_valuation_window`: Θ53 and Θ54 merged.
+  - The rest:
+    - `M.certificate_norm_is_a_graeffe_iterate`.
+    - `M.finite_field_equivalence_frobenius_is_quarter_turn`.
+    - `M.certificate_at_the_total_collision`.
+- **Discussion §0–§40.**
+  - The archimedean side:
+    - `M.polar_divisor_lemma`.
+    - `M.corner_weights_are_odd_spectrum` (refines the four-hole law).
+    - `M.deep_hole_value`.
+    - `M.cube_identity_fails_on_antipode_free_sets`.
+    - `M.flat_cosets_are_never_real`.
+    - `M.odd_power_sums_are_flat_on_mechanisms`.
+  - The characteristic-2 / 2-adic side:
+    - `M.pfaffian_form_of_the_reflection_certificate`, the base of the whole committee machinery.
+    - `M.char2_certificate_never_cancels`: the beats theorem.
+    - `M.one_series_newton_polygon`.
+    - `M.forced_zero_dimension_count`.
+    - `M.q_integer_depth_lemma`.
+    - `M.two_point_reduction`.
+    - `M.swap_law_twin_committees`.
+    - `M.couple_row_law`.
+    - `M.rotation_polynomial`.
+    - `M.hole_free_pfaffian`, which includes the five-point chord product.
+- **Mixed stratum (all MEASURED, except the generating function, which is PROVED as a counting identity).**
+  - `M.mixed_stratum_twist_decomposition`.
+  - `M.mixed_stratum_pin_rule`: necessity [P]; sufficiency [T] at n′ = 16 and [M] at n′ = 32.
+  - `M.mixed_stratum_per_skeleton_law`.
+  - `M.mixed_stratum_skeleton_generating_function`: `(1+3y+y²)^{K−1}`, with only the exact n′ = 16 value of LB.
+- **Claims (5).**
+  - `K.cyclotomic.coarsest_anomaly_family_is_zero_free_at_every_level`: the first family closed at every level. The ×5-twin reading is noted as level-specific.
+  - `K.cyclotomic.the_total_collision_expansion_cannot_decide_core2`: a route closed.
+  - `K.cyclotomic.forced_zeros_are_axis_mirror_pairings`: chirality is the hypothesis that removes the forced zeros.
+  - `K.cyclotomic.merge_rigidity_is_proved_for_block_balanced_and_two_block_families`.
+  - `K.cyclotomic.characteristic_two_leaves_only_the_horizon` (DERIV).
+- **Questions (3 new).**
+  - `Q.mixed_stratum_reopens_the_answer_point`.
+  - `Q.every_reflection_zero_is_a_mirror_pairing`: (Z), (SQ), (MR) in geometric form, (Z1), (Z2′).
+  - `Q.archimedean_positivity_route`: Route B, the crowd lemma, the winning weight, the couple descent, and the seat lemma's thresholds.
+- **Literature (2).**
+  - `L.valuation_theorems_transplanted_to_the_reflection_certificate` (PARTIAL): Stickelberger, Ax–Katz and Adolphson–Sperber, re-proved on the page.
+  - `L.okada_generalised_schur_p_function` (PARTIAL): a precise reference that was not fetched.
+
+#### The two items that needed care
+
+**(1) The mixed-stratum draft.** It is not resolved here.
+- *Banked as measured facts on the level-2 line (rate ½):*
+  - the twist decomposition (mirror ∪ mixed gives every twist γ at both conductors);
+  - the pin rule;
+  - the per-skeleton law;
+  - the generating function.
+- *Kept out of LIVE formulas on purpose.* The draft's LB values at n′ = 32, 64 and 128 (5.67, 492 and 1.02e6 C_1, i.e. 2^143.08) rest on sampled admissibility. A LIVE number "2^143.08 against B" would read as contradicting the LIVE `M.answer_point_margin_pi_pencil` (1.74 bits), even though the two are on different objects until the level transfer is proved. These values sit only in `Q.mixed_stratum_reopens_the_answer_point`.
+- *The question.*
+  - `about`: `M.answer_point_corrected`, `M.answer_point_16385_candidate`, `M.answer_point_margin_pi_pencil` and `O.rung`.
+  - `asks`: the conjecture, with its four conditions.
+  - `settled_by`: the draft's direct check (sample pin-admissible configurations at n = 256, confirm each is a certificate, estimate distinctness by collisions), then the transfer.
+  - Two leads are noted there without being resolved. FINAL_IDEAS §2 is a one-step inclusion. Framework §392/§394 descends a one-class line at rung 8193 to level 256 at rung three. Whether that covers the ns1011 T2 line is not examined.
+  - `kin` edges go to `K.method.two_sizes_are_not_a_trend` (the draft turns that lesson against the reversal itself), `K.coding.the_live_risk_is_that_safety_at_8193_may_be_false` and `K.coding.tower_invariance_refutable_half_holds`.
+- *The quarantine entry* records the draft against the spine, with five anchored tuples: the draft §7 and §6, the closing-proof margin line, framework §392 and image note §42's "un-refuted".
+- *Nothing LIVE contradicts anything LIVE.* No `contradicts` edge was drawn, and no existing answer-point node was touched.
+
+**(2) Θ11.6.**
+- `Q.refl4_trace_never_vanishes` is set `answered: true`, with `answered_by: M.refl4_trace_vanishes_on_68_orbits`, a `status_note`, and an ANSWERED line appended after B9's CONTEXT line.
+- The trace vanishes on 68 seven-pair orbits at n = 64 where `G'' ≠ 0`.
+- `M.refl4_trace_criterion_normalised` is refined in two ways:
+  - a `refines` edge from the new MEASURED formula, which narrows its use as a decision procedure while leaving its implication intact;
+  - a STATUS sentence appended to its payoff.
+- The superseded `M.refl4_trace_criterion` cannot take a support edge, so it was left alone.
+
+#### Attested, not minted
+
+| existing node | restated at |
+|---|---|
+| `M.certificate_in_horizon_field` | §41.2 (`g = G/c(ζ) ∈ K`), §41.3 (`v ≡ 4 mod 8` via `e(L/K) = 8`), §20.2 (mirror parity) |
+| `M.antipodal_merge_rule` | discussion §24 II.1 (four-hole proof); Θ17.4 / Θ26.4 (merge additivity `v = 8 + v(rest)`) |
+| `M.antipodal_pair_is_a_shear` | discussion §39.1 (Pell-ladder proof by Pythagoras, `y² + w² = 4`) |
+| `M.committee_parity_law` | §24 IV.3 (sieve theorem), §38.5 (five-point lemma), §38.6 (parity law), §26.4 (sieve at every radius) |
+| `M.five_pair_factorisation` | §23.3 (five-point theorem), Θ49.4 (unit theorem: 20 = 4n_1), Θ32 (pair-sum law) |
+| `M.chord_two_trees` | Lucas L23.1 (`v(y_l − y_i) = 2^{v_2} + 2`, the 20 as the twenty 2's of the inverse-pair factors) |
+| `M.hole_sum_elementary_function` | Θ24.2 (first section of that number) / Θ50.1, the residue identity: the same Lagrange-average formula at a = 2 |
+| `M.exact_fold_sheet_hadamard` | Θ12 (lifts of a fold are a Walsh transform) |
+| `M.certificate_norm_times_trace` | Θ57.0 |
+| `M.core2_torsion_coset_form` | Θ60.1; H14.1 (mechanism ⇔ wall) |
+| `M.ladders_are_pell_coordinates` | §11.1 (Pell norm = hole content); H6 (Pell pole = relativistic sum) |
+| `M.diagonal_certificate_at_the_hole` | §11.1 (all points at ζ_8) |
+| `M.pell_fold_is_a_norm` | §17.2 (Graeffe `P_C(Y)P_C(−Y) = ±P_{C²}(Y² − 2)`) |
+| `M.horizon_valuation_eisenstein_tree` | §22.6 (leaves `v_L(Z) = min_S(...)`) |
+| `M.horizon_valuation_reduced` | §9 (coefficient space D) |
+| `M.certificate_lagrange_identity` | §20.4 (`Δ = W² − G² = −4N(Q_1F)`) |
+| `M.corner_form_at_the_pell_poles` | §13.3 (three-term skewness form) |
+| `M.squaring_carry_one_turn` | §36.1 (fold law `d ↦ min(2d, d + n)`) |
+| `M.fold_basis_depth_frame` | §41.4 (`ε_{j+1}² = ε_j − 2ε_{j+1}` is its `π_i² = 2π_i − π_{i+1}`) |
+| `M.byte_field_alignment` | §23.2 / §38.4 (committee form) |
+| `M.parity_polynomial_fourth_power` | §27.1 (`G(iX) = −G(X)`, `G_n = ζ_n H(ζ_{n/2})`) |
+| `M.newton_polytope_face_lemma` | Θ11.6 (exact support of Φ_7 confirms the vertex structure) |
+| `K.cyclotomic.galois_group_cannot_see_the_second_digit` | §41.8 (Galois alone cannot exclude accidental zeros) |
+| `K.cyclotomic.the_circle_alone_cannot_prove_core2` | H12.4 (no purely metric statement), §21.3 (no rotation-invariant template) |
+| `K.cyclotomic.two_is_the_only_prime_with_structure` | H13.4 (the imaginary does not protect primes) |
+| `K.cyclotomic.core2_is_proved_on_five_infinite_classes` | Θ60.3 (antipodal degeneration, the earlier form of the free-coordinate class) |
+
+#### Confrontations that changed a decision
+
+1. **The merge rule.** B9's note asked for attestation onto `M.antipodal_pair_is_a_shear`. The corpus also holds the plain rule as `M.antipodal_merge_rule` (framework), which the shear `refines`. I split the texts by form: statements of the plain rule and its valuation (`8 + v(rest)`) go to the merge-rule node, and §39.1's Pythagoras proof goes to the shear. Nothing was minted.
+2. **The committee expansion is already banked.** `M.byte_field_alignment` (B9, MOD_FOLD) carries "the exact Pfaffian committee form". So the §23.2/§38.4 expansion was attested there, and a step `M.pfaffian_form_… → M.byte_field_alignment` now records where it comes from.
+3. **Lucas L23.1 is the framework's chord identity.** It is the chord identity `M.chord_two_trees` at chiral points (`k_i + k_j ≡ 2 mod 4`). The "20" of the five-pair law is `v(U_S) = 20` there. I attested it rather than minting it. L23.2 (the law is a cancellation, not a product) and L23.3 (a twelve-node interpolation, retracted the same day and never committed) are left in the note.
+4. **The receded face, the hole-free Pfaffian and the five-point chord product are one symmetric function.** That function is `s_21(X)s_21(1/X) − (P_1P_{−1} − 1)²`, i.e. `|s_21|² − (|P_1|² − 1)²` on the circle. The three frames are Θ18.2, discussion §35.2 and §38.3, and `H_5 = ∏(x_i + x_j)` agrees across them. The two normalisations are not compared on either page, so they are two nodes joined by `kin` with a fence, not `equivalent-to`.
+5. **The excess bound has a home.** `Q.refl_depth_bound` already holds the framework's excess-bound lineage (`2n − 16` [X], the content bound [X], (S) and (U)). The discussion lane's lineage was appended to it instead of minting a question for (R′): (P) → (R2), (E), (U) → (R) [X] → (R′) and the sum rule. It also gained `kin Q.seed_excess_bound`, the MOD_FOLD costume of the same bound. (R) was banked as a REFUTED tombstone (`M.excess_bound_r_one_carry`, killed_by 4596b4f9), because "bounded by one carry" is the natural reading of the coset law.
+6. **Fold ladder and fold law.** The fold-ladder identity (§41.4) and the fold law (§36.1) are both already in the framework nodes. Only the Eisenstein / quarter-turn carry was minted.
+7. **Chirality's identity half is banked; its zeros are new.** `G(iX) = −G(X)` is `M.parity_polynomial_fourth_power`, so it was attested. The mixed-set zeros are new, and they carry `K.cyclotomic.forced_zeros_are_axis_mirror_pairings`.
+8. **Θ60.2 is false as worded.** Read literally, it fails at n_1 = 7, because two disjoint antipodal pairs reduce Φ_7 to Φ_3 = 0. The intended reading ("no admissible positive-dimensional torsion coset") is written into the `Q.vanishing_patterns_of_phi7` update. No question was minted.
+
+#### Closed on arrival (tombstones; no pre-existing node is closed)
+
+- `M.excess_bound_r_one_carry`: REFUTED by discussion §45.0 (4596b4f9), with counterexamples of excess n + 16 at n = 64 and n + 8 at n = 128.
+- `M.klein_free_receded_factors_nonvanish`: REFUTED by Θ18.6.2 (fedd4b2b). It fails as `3e_3 − e_1e_2 = 0` on `{1, ζ_8, ζ_8³}`.
+- *Other in-chunk [X] items*, banked in their surviving form with the retraction written into that form's `holds_when`:
+  - Θ14.1 μ_16 reduction (in `M.cyclotomic_balance_criterion`);
+  - Θ18.6.3 slicing dichotomy (in the merge-rigidity claim);
+  - Θ24.3 rank-one hyperplane (in `M.rank_one_lattices_are_shallow`);
+  - Θ46.3 one-coordinate injectivity (in `M.hole_sum_is_merge_invariant`);
+  - the ×5-twin reading (in `M.anomaly_coset_law` and the anomaly claim);
+  - §23.2's conditional Pfaffian, promoted by §32;
+  - §31.3's quad-tie baseline (not banked).
+
+#### The same mechanism under several names
+
+| mechanism | costumes (date, frame) | link |
+|---|---|---|
+| one polynomial for every level | resultant `g_K(z)` (CORE2, 10-08); one series `GG(s) = g_K(1+s)` (disc. §26); level-free `Ψ(U,W)` over ℤ[ζ_16] (§44.1); envelope "clear at infinity" (§44.4) | `C.clear_at_infinity`, `kin` ×3 |
+| the antipodal merge | four-hole proof (§24); Pell-ladder Pythagoras (§39.1); merge additivity +8 (Θ26.4); invariance of H after dividing by ∏c (Θ45); the shear (MOD_FOLD) | attestations + `kin` |
+| a couple costs its hole content / half a carry | chord law (Θ26.5); kernel regauge (§23.5); two-hole edge law (H10); row law `(1−i)o + (1−i)²e` (§40); couple law in exterior jets (§45.2) | `O.refl_couple`, one node for the first three, `kin` between chord, row and jet |
+| `\|s_21\|² − (\|P_1\|²−1)²` | receded Schur face (Θ18.2); hole-free Pfaffian (§35.2); five-point chord product (§38.3) | `kin` with fence |
+| the certificate is a quarter-turn trace of one hole term | Galois trace `Tr_{K/K_0}(W_{h_1}ρ(h_1))` (Θ49); `8G = (1−τ_0)(1+τ_0²)T` (§33.2); `G = A − σA` (MOD_FOLD) | one node, attested twice; `kin` |
+| a depth of `2^{v_2(u−1)}` | ramification number of `σ_u` (§41.4); q-integer depth lemma (§31/§33.1); the framework's tick/click/turn | `kin` ×2 |
+| characteristic-2 shadow | `T` mod (1+i) (Θ33); Gram model `σ(X)` (§23.4); perfect square over F_2 (Galois lane); `G = x²P(x⁴)` (framework) | `O.refl_char2_shadow`, `kin` ×2 |
+| flatness against a Galois-invariant bound | cube identity (§19.4); `s ≠ 0` for r ≥ 6 (H15.6); odd power sums flat on mechanisms (§21.2); `M.galois_energy_is_a_pair_count` (Sept, wall pairs) | a step via `C.archimedean_growth`, `kin` |
+| the root relation `σ_{c′} = σ_c^{−3}` | root edge `2i^{n_1}(1−u)` (Θ24); blocking relations of the descent (Θ21); deep blocking edges (Θ76+) | `kin` ×2 |
+
+#### Contradictions
+
+None live. The one unresolved tension is the mixed-stratum draft against the answer point. It is quarantined and asked as a question, and it is not banked as a LIVE number.
+
+#### What the chunk says is open
+
+- **(R′)** and the sum rule: route ties do not stack to a full carry. Also the mixed-order leading term (§46.4), and whether the cascade stops at one carry for general shapes (§42.5).
+- **(E)** e < 2n_0 and **(U)** at a resonance (§26.6).
+- **(Z1)** no straddling radical, and **(Z2′)** `s_21(Y) ≠ 0` on chiral sets.
+- The sibling-tie lemma (§29.6).
+- The crowd lemma, the winning-weight bound and the couple descent (Route B).
+- Route A's uncharged-relation slices (H15.8).
+- The realisable killed-flat lemma (Θ18.6), and Θ60.2 in its intended reading.
+- The finite window `4 ≤ d ≤ v(rest) + C(n_1)` of deep-pair rigidity.
+- The domino obstruction (Θ58.4), and the effective p in the finite-field equivalence (Θ59.2).
+- The mixed-stratum conjecture and its four conditions.
+
+The prize is not proved.
+
+#### Left out, with reasons
+
+*Framings and dictionaries:*
+- the orbifold / Chebyshev dictionary (§2);
+- the SO(3) character with the Adams route (§3);
+- the technique scan (§4);
+- the Euler-spiral miniature (§7, H7);
+- the topology of the wall (H4);
+- the rapidity "no sign law" (H13.1);
+- the nested-radical Gray code (H13.2);
+- ω-circulant Plancherel (H13.6);
+- the Viète bridge (§22.2);
+- the share law (§23.1).
+
+*Superseded within the chunk or recorded elsewhere:*
+- the window (P) (§23.6, §25.5);
+- the cascade cap 3.5ν_max (§28.3, kept as a number in the `Q.refl_depth_bound` STATUS);
+- the thin sieve for `s_21` and the quad-tie law (§29, §31.3′);
+- the even-case frequency, the staircase polynomial and the tree-matching sieve (§24 IV.4–5, §27.4);
+- the unit Wronskian (§28.1);
+- the parking leading monomial and the E_4 template (§18.2, §21.5–21.6);
+- the amphitheater (H11);
+- hole expansions (§35.5);
+- the anomaly node cascade (§37.4).
+
+*Theorems lane:*
+- Θ13 (the defect-ratio form, `kin` to `M.refl4_closed_form` in content);
+- Θ16 (Pell product form);
+- Θ22 (curve-branch coverage law);
+- Θ25 (law of scales);
+- Θ37–38 (third digit and τ-commutator; the third digit is noted in the shadow formula);
+- Θ47–48 (hyperbolic forms);
+- Θ50 (domain transfers);
+- Θ55–56 (illustrations, per Θ56.0);
+- Θ59.3–5 (the first-order zero-displacement law).
+
+*Literature quoted from memory and marked "to verify"* (the orbifold dictionary, Hurwitz–Markov, the circulant-Hadamard template) was not banked.
+
+#### For B7 (KUMMER_TRACE_POINT_FORM, same lane): my minted ids, for reconciliation
+
+- **Objects and concepts:** `O.refl_couple`, `O.refl_char2_shadow`, `C.clear_at_infinity`, `C.exterior_jet`.
+- **Questions:** `Q.mixed_stratum_reopens_the_answer_point`, `Q.every_reflection_zero_is_a_mirror_pairing`, `Q.archimedean_positivity_route`.
+- **Literature:** `L.valuation_theorems_transplanted_to_the_reflection_certificate`, `L.okada_generalised_schur_p_function`.
+- **Claims:**
+  - `K.cyclotomic.coarsest_anomaly_family_is_zero_free_at_every_level`
+  - `K.cyclotomic.the_total_collision_expansion_cannot_decide_core2`
+  - `K.cyclotomic.forced_zeros_are_axis_mirror_pairings`
+  - `K.cyclotomic.merge_rigidity_is_proved_for_block_balanced_and_two_block_families`
+  - `K.cyclotomic.characteristic_two_leaves_only_the_horizon`
+- **Formulas:**
+  - **Galois tower and level-free closure:**
+    - `M.square_symmetries_are_galois_over_k`
+    - `M.different_of_the_chiral_tower`
+    - `M.eisenstein_carry_is_a_quarter_turn`
+    - `M.rung_expansion_needs_subfield_coefficients`
+    - `M.anomaly_coset_law`
+    - `M.anomaly_split_double_root`
+    - `M.anomaly_certificate_is_level_free`
+    - `M.level_free_valuation_envelope`
+    - `M.excess_bound_r_one_carry` [X]
+  - **Local rules:**
+    - `M.exterior_jet_merge_is_a_wedge`
+    - `M.lucas_stacking_rule`
+    - `M.rung_scale_cluster_cost_table`
+    - `M.root_acceptance_rule`
+  - **Θ-lane census and faces:**
+    - `M.refl4_trace_vanishes_on_68_orbits`
+    - `M.seven_pair_lojasiewicz_census`
+    - `M.face_formula_and_quarter_turn_kill`
+    - `M.cyclotomic_balance_criterion`
+    - `M.klein_free_receded_factors_nonvanish` [X]
+    - `M.four_hole_law`
+    - `M.selection_law_coefficient_formula`
+    - `M.deep_hole_divisor_descent`
+    - `M.receded_face_schur_character`
+  - **Θ-lane 2-adic side:**
+    - `M.content_law_over_gaussian_integers`
+    - `M.couple_chord_law`
+    - `M.reflection_shadow_formula`
+    - `M.rank_one_lattices_are_shallow`
+    - `M.collapse_law`
+    - `M.hole_sum_is_merge_invariant`
+    - `M.hole_sum_is_a_galois_trace`
+    - `M.deep_pair_rigidity`
+    - `M.relation_free_valuation_window`
+    - `M.certificate_norm_is_a_graeffe_iterate`
+    - `M.finite_field_equivalence_frobenius_is_quarter_turn`
+    - `M.certificate_at_the_total_collision`
+  - **Mixed stratum:**
+    - `M.mixed_stratum_twist_decomposition`
+    - `M.mixed_stratum_pin_rule`
+    - `M.mixed_stratum_per_skeleton_law`
+    - `M.mixed_stratum_skeleton_generating_function`
+  - **Discussion archimedean side:**
+    - `M.polar_divisor_lemma`
+    - `M.corner_weights_are_odd_spectrum`
+    - `M.deep_hole_value`
+    - `M.cube_identity_fails_on_antipode_free_sets`
+    - `M.flat_cosets_are_never_real`
+    - `M.odd_power_sums_are_flat_on_mechanisms`
+  - **Discussion characteristic-2 / 2-adic side:**
+    - `M.pfaffian_form_of_the_reflection_certificate`
+    - `M.char2_certificate_never_cancels`
+    - `M.one_series_newton_polygon`
+    - `M.forced_zero_dimension_count`
+    - `M.q_integer_depth_lemma`
+    - `M.two_point_reduction`
+    - `M.swap_law_twin_committees`
+    - `M.couple_row_law`
+    - `M.rotation_polynomial`
+    - `M.hole_free_pfaffian`
+- **Likely touch points with the KUMMER note.**
+  - Its (W*)/(U_lin) material belongs on `Q.seed_excess_bound`, which `Q.refl_depth_bound` now links to by `kin`.
+  - Any "excess bounded by one carry" statement should check `M.excess_bound_r_one_carry` [X] first.
+  - Kummer-tower / Cayley-cocycle identities: the Θ30 cocycle is inside `M.four_hole_law`'s `holds_when`.
+
+#### For the coordinator
+
+1. **The mixed-stratum draft (quarantined).** It is the one item in this chunk that bears on the headline number. The cheapest settlement is the draft's own [M] check at n = 256.
+2. **The mixed-stratum area.** The four mixed-stratum formulas are filed `area: census`, not `refl4`. Refile them if the brief's `refl4` was meant literally.
+3. **Over the formula budget.** There are 54 formulas, above the 15–40 aim, from two digests with about 190 entries. I merged where the entries were one identity:
+   - Θ33 + Θ36;
+   - Θ53 + Θ54;
+   - Θ17 + Θ30 + §16.3;
+   - Θ17.3 + Θ23 + Θ24;
+   - Θ26.5 + §23.5 + H10;
+   - §19.4 + H15.6;
+   - §35.2 + §38.3;
+   - §45.1–45.3;
+   - §46 + §45.4.
+4. **The merge rule is held by two nodes.** `M.antipodal_merge_rule` and `M.antipodal_pair_is_a_shear` both hold it, the shear refining the rule. I attested to both, split by form. This deviates slightly from the brief's "attest onto the shear".
+5. **Two identifications are left as readings.** `O.refl_char2_shadow`'s identification with the discussion lane's σ(X), and the receded face against the hole-free Pfaffian, are `kin` only. A one-line normalisation check in the notes would upgrade either to `equivalent-to`.

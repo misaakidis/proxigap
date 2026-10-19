@@ -58,6 +58,67 @@
   "status": "PROVED",
   "verified_how": "Follows from M.efg_conservation, which is standard and is checked numerically on twelve conductors in experiments/ns1003dt_polyfold.py (0.3 s, PASS). The instance-forcing step is the prize statement itself: the smooth domain is mu_{2^20} in F_r, so n = 2^20 and the odd part is trivial."
  },
+ "K.cyclotomic.characteristic_two_leaves_only_the_horizon": {
+  "concepts": [
+   "C.frobenius",
+   "C.newton_polygon"
+  ],
+  "domains": [
+   "D.padic",
+   "D.cyclotomic"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.char2_certificate_never_cancels"
+   },
+   {
+    "kind": "about",
+    "to": "M.one_series_newton_polygon"
+   },
+   {
+    "fence": "the same diagnosis in the image-note frame: along the tower everything strengthens, and the hard direction is the horizon at fixed level",
+    "kind": "kin",
+    "to": "K.coding.horizon_to_infinity_is_the_hard_direction"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.refl_certificate",
+  "payoff": "Redirects the 2-adic effort from 'does the certificate cancel' (no) to 'can a root of one series sit exactly at the level's radius' -- the horizon statements (R2), (E), (U) of Q.refl_depth_bound.",
+  "provenance": [
+   {
+    "anchor": "Then `σ_0 = Σ_{|S|=5}∏_{a<b∈S}(x_a + x_b) ≠ 0` in `𝔽_2[[s]]`.",
+    "commit": "fa3cb968",
+    "date": "2026-10-08",
+    "file": "notes/DISCUSSION_core_readings_20261006.md"
+   },
+   {
+    "anchor": "> For `N ≥ 5` odd and any lifts `k_j > 0",
+    "commit": "fa3cb968",
+    "date": "2026-10-08",
+    "file": "notes/DISCUSSION_core_readings_20261006.md"
+   },
+   {
+    "anchor": "G_n(X)` can vanish only at a level `n` such that `NP(𝒢)` has an edge of slope exactly `−1/n`.",
+    "commit": "8d5429f3",
+    "date": "2026-10-08",
+    "file": "notes/DISCUSSION_core_readings_20261006.md"
+   },
+   {
+    "anchor": "**Proved.** At infinite precision, in char 2, both the moment-curve certificate and the true certificate",
+    "commit": "fa3cb968",
+    "date": "2026-10-08",
+    "file": "notes/DISCUSSION_core_readings_20261006.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "In characteristic 2 at infinite precision the reflection certificate never cancels: its top beat has odd multiplicity. Every level of one exponent set is the same series evaluated at that level's uniformiser, so (Core_2) can fail at level n only where the series has a root of valuation exactly 1/n; what remains is the horizon (wrap-around), not cancellation.",
+  "status": "DERIV",
+  "verified_how": "both ingredients proved on the page (discussion 25.2-25.3 beats theorem, 26.2 Newton-polygon consequence); the reading that only the horizon remains is the note's own (25.5-25.6, 26.6)"
+ },
  "K.method.a_unique_minimum_is_the_engine_of_every_proved_case": {
   "concepts": [
    "C.ultrametric",

@@ -946,6 +946,27 @@
    "returns": "i times an integer Laurent polynomial f(t) (exponents = 2 mod 4, f antisymmetric under t -> 1/t); the configuration is a non-even close codeword -- a counterexample to (Refl) at level 4 -- exactly when G''(zeta_{2n}) = 0. Universal form: G''_C(zeta_{2n}) = Phi_{n_1}(zeta^{k_1},...,zeta^{k_{n_1}}), Phi a Laurent polynomial over Z[i] invariant under the hyperoctahedral group"
   }
  },
+ "O.refl_char2_shadow": {
+  "defined_at": {
+   "anchor": "The deep-hole content splits off",
+   "commit": "d6fb95bc",
+   "date": "2026-10-04",
+   "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+  },
+  "definition_quality": "FORMAL",
+  "kin": [
+   "O.refl_certificate",
+   "O.shadow"
+  ],
+  "name": "the characteristic-2 shadow T of the reflection certificate",
+  "signature": {
+   "NOT": "NOT O.shadow (the wall-pair index shadow S = T mod h) and NOT the fold of the certificate: it is the reduction mod (1 + i) of the reflection certificate with the deep-hole content e_{n_1}^2 divided out. The discussion lane's char-2 Gram model sigma(X) (v(G) = n + 4N + ord sigma) plays the same role; their identification is a reading, not checked on either page",
+   "of": [
+    "the y-coordinates y_i = sigma_i + 1/sigma_i of a configuration"
+   ],
+   "returns": "T := sum_i sigma_i d/dy_i [(e_3 p + e_2)(e_1 p + 1)] in F_2[sigma^{+-1}], p = sum 1/y_i, with G'' = e_{n_1}^2 T mod (1 + i); for a trivial small lattice v(G''(P_k)) = 4 n_1 + ord_{t=1} T(t^{k_1}, ..., t^{k_{n_1}}); integral lift S with G'' = iS mod 2; T = D_sigma(u w) with u, w sums over pair differences"
+  }
+ },
  "O.refl_configuration": {
   "defined_at": {
    "anchor": "A **configuration** is a set of `n_1` corners",
@@ -967,6 +988,29 @@
     "n_1 odd, n_1 >= 5"
    ],
    "returns": "positions k_1..k_{n_1} on the 2n-gon with every k_i = 1 mod 4 and no two in the same Klein orbit (k_i != +-k_l mod n): the UNPAIRED reflection pairs of a candidate error set after the full orbits are eliminated"
+  }
+ },
+ "O.refl_couple": {
+  "defined_at": {
+   "anchor": "A **couple** is `\\{a, ia\\}`, two points a quarter turn apart.",
+   "commit": "91f4ee4c",
+   "date": "2026-10-08",
+   "file": "notes/DISCUSSION_core_readings_20261006.md"
+  },
+  "definition_quality": "FORMAL",
+  "kin": [
+   "O.refl_configuration",
+   "O.refl_seed"
+  ],
+  "name": "a couple of a chiral reflection configuration: two points a quarter turn apart",
+  "separation": "one half-carry (n/2 digits) per couple slot in a committee; two couple slots reach the full carry n",
+  "signature": {
+   "NOT": "NOT an antipodal pair {a, -a} (a merge: the certificate spins freely and drops by -c^2) and NOT a sibling pair at depth d < n/2; it is what MOD_FOLD and the framework call a quarter-turn pair, the building block of a seed (O.refl_seed)",
+   "of": [
+    "a chiral configuration (O.refl_configuration) at horizon n",
+    "a point a of it"
+   ],
+   "returns": "the pair {a, ia}: separation v(a - ia) = v(1 - i) = n/2, the deepest admissibility allows; a half-orbit of the quarter turn that squares to an antipodal pair; K(a, ia) = -i exactly; x^4 is constant on it; in a committee determinant it acts as the row r(a) - r(ia) = (1 - i) o_a + (1 - i)^2 e_a (one half-carry)"
   }
  },
  "O.refl_relation_type": {

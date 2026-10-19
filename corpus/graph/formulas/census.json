@@ -1300,6 +1300,228 @@
   },
   "verified_how": "derived, then audited"
  },
+ "M.mixed_stratum_per_skeleton_law": {
+  "area": "census",
+  "edges": [
+   {
+    "fence": "G28's closed form K, which the withdrawn candidate rested on, was an upper count over all skeletons (16 vs 10 at n' = 8, 15968 vs 4241 at n' = 16); this law restricts to pin-admissible skeletons and counts 2^m rho each",
+    "kind": "kin",
+    "to": "M.answer_point_16385_candidate"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "06dd051c",
+    "file": "experiments/o026gb_mixed_stratum.py",
+    "kind": "COMPUTATION",
+    "measures": "certificates and distinct gamma per mixed skeleton, and skeletons sharing a gamma",
+    "null": "brute-force ground truth (gt.py) at (32,16)",
+    "scale": "every mixed skeleton at (32,16); 40 random skeletons and a 40,000-certificate collision sample at (64,32)",
+    "verdict": "law exact where measurable; at most 5 skeletons share a gamma at (32,16); no collision in the (64,32) sample"
+   }
+  ],
+  "expr": "mixed skeleton with m mirror pairs and a antipodal pairs:  #certificates = 2^m * #{eps in {+-1}^a : pin},  #distinct gamma = 2^m * rho * comp,  rho = 1 for O_0 in {B, X}, rho = 1/2 for O_0 in {L, A}, comp = number of components of the pinned sign vectors under flipping zero-sum blocks (offsets summing to 0 mod n);  sharing at (32,16): skeletons per gamma 1:940, 2:70, 3:17, 4:2, 5:1",
+  "holds_in": [
+   "G.rate_half"
+  ],
+  "holds_when": "level-2 structured line at rate 1/2; exact on every mixed skeleton at (32,16) (1760 certificates, skeleton-sum of distinct gamma 1144 against 1030 mixed gamma) and on 40 random skeletons at (64,32); 0 cross-skeleton collisions in a seeded 40,000-certificate sample at (64,32) (the scratch 'max 6' counted a mirror skeleton and is superseded). [D] reading: the 2^m is the sheet Z/2 of image note 43 and does NOT collapse; the antipodal signs collapse to the components of the pin. Per-skeleton distinctness >= 2^m rho in general, and a sharing bound, are UNPROVED. UNGATED DRAFT",
+  "kind": "EQUATION",
+  "payoff": "An exact skeleton calculus for the mixed stratum: certificates and distinct gamma per skeleton in closed form.",
+  "provenance": [
+   {
+    "anchor": "#certificates = 2^m · #{ε ∈ {±1}^a : pin}",
+    "commit": "06dd051c",
+    "date": "2026-10-05",
+    "file": "notes/lanes/drafts/DRAFT_mixed_stratum_20261004.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "MEASURED",
+  "symbols": {
+   "a": {
+    "range": ">= 1",
+    "role": "antipodal pairs of the skeleton"
+   },
+   "gamma": {
+    "range": "F",
+    "role": "bad parameter of the line"
+   },
+   "m": {
+    "range": ">= 2",
+    "role": "mirror pairs of the skeleton"
+   }
+  },
+  "verified_how": "harness experiments/o026gb_mixed_stratum.py claims G5-G6 (about 3 min): exact against brute force at (32,16), 40 skeletons at (64,32)"
+ },
+ "M.mixed_stratum_pin_rule": {
+  "area": "census",
+  "edges": [
+   {
+    "fence": "the pin is the image note's angular-centroid / phase condition, here read only on the antipodal pairs",
+    "kind": "kin",
+    "to": "M.twist_defect_is_the_phase_angle"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "06dd051c",
+    "file": "experiments/o026gb_mixed_stratum.py",
+    "kind": "COMPUTATION",
+    "measures": "whether every mixed Klein-profiled set satisfying the pin congruence is a certificate",
+    "null": "sets violating the congruence are not certificates (necessity, proved in the image note)",
+    "scale": "all 97,216 mixed sets at (32,16); 1500 random mixed sets at (64,32)",
+    "verdict": "sufficiency holds on every set tested"
+   }
+  ],
+  "expr": "a mixed Klein-profiled set (>= 1 antipodal pair, >= 2 mirror pairs for O_0 of type B or X, >= 3 for type L or A) is a certificate  IFF  sum_i u_i = c(O_0) (mod n),  u_i = +-(2s - 1) mod n the signed offsets of its antipodal pairs, c = 0 for O_0 of type B or A, c = 1 for type L or X",
+  "holds_in": [
+   "G.rate_half"
+  ],
+  "holds_when": "level-2 structured line at rate 1/2. NECESSITY is [P] (image note 57.1, 58.2: the angular-centroid condition sum theta_i = 2pi(j - e')/n + pi deg G read on the antipodal pairs; mirror pairs contribute 0 because each is symmetric about the axis). SUFFICIENCY is [T] exhaustive at n' = 16 (all 97,216 mixed sets at (32,16)) and [M] sampled at n' = 32 (1500 random sets at (64,32), 272 certificates); in general 'to be written' (a direct calculation from 58.1's chord-product form of gamma). UNGATED DRAFT",
+  "kind": "EQUATION",
+  "payoff": "A one-congruence decision rule for the mixed stratum.",
+  "provenance": [
+   {
+    "anchor": "`Σ_i u_i ≡ c(O_0) (mod n)`",
+    "commit": "06dd051c",
+    "date": "2026-10-05",
+    "file": "notes/lanes/drafts/DRAFT_mixed_stratum_20261004.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "MEASURED",
+  "symbols": {
+   "O_0": {
+    "range": "type B, L, A or X",
+    "role": "Klein orbit containing the hole"
+   },
+   "n": {
+    "range": "n = 2n', polygon size",
+    "role": "parameter"
+   },
+   "u_i": {
+    "range": "Z/n, odd",
+    "role": "signed offset of an antipodal pair"
+   }
+  },
+  "verified_how": "harness experiments/o026gb_mixed_stratum.py claim G4 (about 3 min total)"
+ },
+ "M.mixed_stratum_skeleton_generating_function": {
+  "area": "census",
+  "edges": [
+   {
+    "fence": "same generating function as G28's reflection-stratum census; G28's withdrawn closed form K was the unrestricted upper count",
+    "kind": "kin",
+    "to": "M.answer_point_16385_candidate"
+   }
+  ],
+  "expr": "per Klein orbit O != O_0 the options weigh 1 (empty), 2y (mirror pair, two sheets), y (antipodal pair), y^2 (full):  skeleton generating function (1 + 3y + y^2)^{K-1},  K = n/4 = n'/2;  LB(n') := sum over pin-admissible mixed skeletons of 2^m rho (comp >= 1), a lower bound on the skeleton-sum of distinct mixed gamma;  LB(16)/C_1 = 1012/5005 = 0.2022 exactly",
+  "holds_in": [
+   "G.rate_half"
+  ],
+  "holds_when": "level-2 structured line at rate 1/2, C_1 = binom(n'-1, k'-2). The generating function is the counting identity of the per-orbit options (PROVED on the page); it is the same function as G28's (1/4)[t^{m'}](1 + 3t + t^2)^{n'/2}. Only the n' = 16 value of LB is exact; the draft's values at n' = 32, 64, 128 use sampled admissibility and are NOT banked here -- they are the content of Q.mixed_stratum_reopens_the_answer_point. LB bounds the skeleton-sum, not the number of distinct gamma (divide by the sharing s). UNGATED DRAFT",
+  "kind": "GENERATING-FUNCTION",
+  "payoff": "Explains why G28's generating function was right while its closed form over-counted: the pin and the mirror-pair thresholds bite hardest at small K.",
+  "provenance": [
+   {
+    "anchor": "`(1 + 3y + y²)^{K−1}`",
+    "commit": "06dd051c",
+    "date": "2026-10-05",
+    "file": "notes/lanes/drafts/DRAFT_mixed_stratum_20261004.md"
+   },
+   {
+    "anchor": "| 16 | `0.2022` (`1012/5005`) | 9.98 | 12.29 | |",
+    "commit": "06dd051c",
+    "date": "2026-10-05",
+    "file": "notes/lanes/drafts/DRAFT_mixed_stratum_20261004.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "C_1": {
+    "range": "integer",
+    "role": "census unit binom(n'-1, k'-2)"
+   },
+   "K": {
+    "range": "n/4",
+    "role": "number of Klein orbits"
+   },
+   "y": {
+    "range": "formal",
+    "role": "size variable"
+   }
+  },
+  "verified_how": "on the page (per-orbit weights); LB(16) exact in harness experiments/o026gb_mixed_stratum.py claim G7"
+ },
+ "M.mixed_stratum_twist_decomposition": {
+  "area": "census",
+  "edges": [
+   {
+    "fence": "that census at (32,16,3) found only the deck involution and one productive reflection axis; the mirror family here is the sets symmetric under that axis",
+    "kind": "kin",
+    "to": "K.coding.only_symmetries_are_deck_and_one_mirror"
+   },
+   {
+    "fence": "the withdrawn candidate's ground truth (26 = 16 + 10; 6271 = 2030 + 4241) is the same census this decomposition splits",
+    "kind": "kin",
+    "to": "M.answer_point_16385_candidate"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "06dd051c",
+    "file": "experiments/o026gb_mixed_stratum.py",
+    "kind": "COMPUTATION",
+    "measures": "distinct bad gamma by family (mirror, mixed, layer one) on the level-2 structured line",
+    "null": "the Klein-restricted census must reproduce the brute-force ground truth (gt.py) BAD and twist counts",
+    "scale": "(n, k) = (16,8), (16,4), (32,16), (32,8), (32,12), (32,20), exhaustive",
+    "verdict": "reproduced exactly; every twist gamma is mirror or mixed at (16,8) and (32,16)"
+   }
+  ],
+  "expr": "level-2 structured line (ns1011 T2): twist gamma (bad gamma outside layer one) = mirror gamma u mixed gamma, at both measurable conductors;  (32,16): |(mirror u mixed) minus layer one| = 4241 = the twist count, |mixed| = 1030, |mixed n layer one| = 223, |mixed n mirror| = 129;  (16,8): mixed stratum empty, 10 twists = 16 mirror gamma - 6 in layer one;  mirror family: every T u {hole} symmetric under s -> c - s is a certificate, binom(n'-1, k'+1) of them (= C_1 at rate 1/2)",
+  "holds_in": [
+   "G.rate_half"
+  ],
+  "holds_when": "the line of ns1011 T2 at n = 2n', rate 1/2 (N = n'), level M = 2, rung a = 3, hole at 0; Klein group V generated by the productive reflection s -> c - s (c = n/2 + 1) and the antipode, K = n/4 orbits. Ground truth (16,8,3): BAD = 26 on 138 certificates = 16 + 10; (32,16,3): 6271 on 55310 = 2030 + 4241 (image note 42.1). The Klein-restricted census reproduces BAD, layer one and the twist count exactly at (16,8), (16,4), (32,16), (32,8), (32,12), (32,20). UNGATED DRAFT: no round-note section, audit row or chart bullet",
+  "kind": "EQUATION",
+  "payoff": "Exact counts of the twist gamma on the structured line by family, and the observation that the mixed stratum is absent at the first conductor -- so a rate fitted to n' = 8, 16 sees the mirror family only.",
+  "provenance": [
+   {
+    "anchor": "Every set `T ∪ {hole}` symmetric under `s ↦ c − s` is a certificate",
+    "commit": "06dd051c",
+    "date": "2026-10-05",
+    "file": "notes/lanes/drafts/DRAFT_mixed_stratum_20261004.md"
+   },
+   {
+    "anchor": "So at both conductors **every twist `γ` is a mirror or a mixed `γ`**.",
+    "commit": "06dd051c",
+    "date": "2026-10-05",
+    "file": "notes/lanes/drafts/DRAFT_mixed_stratum_20261004.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "MEASURED",
+  "symbols": {
+   "C_1": {
+    "range": "integer",
+    "role": "census unit binom(n'-1, k'-2)"
+   },
+   "gamma": {
+    "range": "F",
+    "role": "bad parameter of the line"
+   },
+   "n'": {
+    "range": "8, 16",
+    "role": "half the polygon"
+   }
+  },
+  "verified_how": "harness experiments/o026gb_mixed_stratum.py claims G1-G3, G6 (about 3 min): exact bitset / brute-force census against ground truth"
+ },
  "M.octave": {
   "area": "census",
   "expr": "n_max / n_clean ~ A log2 Q / (2 H(1-rho) Q) = 1.99 at the instance; band empty once E >= Q(1 - 2H/log2 Q)",

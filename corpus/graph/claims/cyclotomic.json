@@ -544,6 +544,62 @@
   "status": "DERIV",
   "verified_how": "derived from the one-point fact"
  },
+ "K.cyclotomic.coarsest_anomaly_family_is_zero_free_at_every_level": {
+  "concepts": [
+   "C.clear_at_infinity",
+   "C.newton_polygon"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.padic"
+  ],
+  "edges": [
+   {
+    "fence": "the level-64 exhaustive census (every seven-pair configuration nonzero) is the n = 64 input of this every-level closure",
+    "kind": "kin",
+    "to": "K.cyclotomic.refl4_target_is_the_point_not_the_annulus"
+   },
+   {
+    "kind": "about",
+    "to": "M.anomaly_coset_law"
+   },
+   {
+    "kind": "about",
+    "to": "M.anomaly_certificate_is_level_free"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.refl_certificate",
+  "payoff": "The template 'bounded family => one level-free polynomial => envelope => finite check' -- and a do-not-repeat: the level-64 reading 'accidents are overlaps with the x5 Galois twin' was level-specific (retracted in discussion 41.7).",
+  "provenance": [
+   {
+    "anchor": "This is the first family of configurations closed at every level.",
+    "commit": "0c7530e4",
+    "date": "2026-10-08",
+    "file": "notes/DISCUSSION_core_readings_20261006.md"
+   },
+   {
+    "anchor": "Equivalently, `b·x_0^3 ∈ μ_{n/8}`.",
+    "commit": "8af21d7b",
+    "date": "2026-10-08",
+    "file": "notes/DISCUSSION_core_readings_20261006.md"
+   },
+   {
+    "anchor": "`×5` reading is `[X]` (organising note, 2.6).",
+    "commit": "5fc67ce1",
+    "date": "2026-10-08",
+    "file": "notes/DISCUSSION_core_readings_20261006.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The coarsest anomaly family of seven-point reflection configurations (sibling couples an eighth turn apart, a root couple, a lone point) is zero-free at every level: its certificate is one Laurent polynomial over Z[zeta_16], and its deep ties sit on the torsion coset b x_0^3 = 1 at the non-dyadic depth n/8 + 4, out of reach of every admissible spin. It is the first family closed at every level.",
+  "states": "M.anomaly_split_double_root",
+  "status": "PROVED",
+  "verified_how": "harness experiments/o026gk_level_free.py claim (2) for n >= 256 (root depths of the 16 class polynomials verified n = 2^8..2^16, fixed beyond the last crossing); n = 128 by the complete check of o026gj (256/256); n = 64 by the exhaustive census of 16,384 sets (scratch famscan.py, slice in o026gd); n = 32 the shape does not exist"
+ },
  "K.cyclotomic.content_bound_is_core2_not_a_step": {
   "concepts": [
    "C.adelic_prohibition",
@@ -700,6 +756,12 @@
    {
     "anchor": "**rigid types that contain a charged short relation.**",
     "commit": "4f85e671",
+    "date": "2026-10-05",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   },
+   {
+    "anchor": "(Core₂) ⟺ for every admissible `P`, `G''_{n_1}` does not vanish identically on `C_P`",
+    "commit": "b9d766b0",
     "date": "2026-10-05",
     "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
    }
@@ -900,6 +962,57 @@
   "status": "MEASURED",
   "verified_how": "harnesses experiments/o026lb_fold_plane_dilation.py (about 2 s) and o026lc_dilation_towers.py (about 2 s); one tower at three levels plus 250 random sets 64 -> 128"
  },
+ "K.cyclotomic.forced_zeros_are_axis_mirror_pairings": {
+  "concepts": [
+   "C.vanishing_sums"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.combinatorics"
+  ],
+  "edges": [
+   {
+    "fence": "the mirror-oddness of the certificate is behind both: it forces a whole wall of zeros on the circle, and the axis-mirror pairings are the configurations that wall's symmetry fixes",
+    "kind": "kin",
+    "to": "K.cyclotomic.the_circle_alone_cannot_prove_core2"
+   },
+   {
+    "kind": "about",
+    "to": "M.forced_zero_dimension_count"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.refl_certificate",
+  "payoff": "Says what any proof must use: the chirality condition k = 1 mod 4 is not a convenience but the one hypothesis that excludes the forced zeros; a proof that does not use it proves something false.",
+  "provenance": [
+   {
+    "anchor": "- **Theorem.** If all points but one form `ι`-pairs `\\{a, ιa\\}` and `\\dim V_+ − \\dim V_− − 1 > 0",
+    "commit": "d767968b",
+    "date": "2026-10-08",
+    "file": "notes/DISCUSSION_core_readings_20261006.md"
+   },
+   {
+    "anchor": "[M]` Mixed configurations with `G = 0` exist at their coarsest level, e.g. `[277, 463, 223, 497, 289]` (`n = 32`)",
+    "commit": "fe140053",
+    "date": "2026-10-08",
+    "file": "notes/DISCUSSION_core_readings_20261006.md"
+   },
+   {
+    "anchor": "- This is the symmetry type of `xy` (a `d_{xy}` quadrupole, the representation `B_2` with the axes as `σ_v`).",
+    "commit": "4848bc6b",
+    "date": "2026-10-08",
+    "file": "notes/DISCUSSION_core_readings_20261006.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The forced zeros of the reflection certificate are the axis-mirror pairings (all points but one paired by x -> 1/x or x -> -1/x), proved by a dimension count; diagonal mirrors and antipodal pairs force nothing. Mixed-class sets do vanish at their coarsest level while no chiral zero was found, so chirality is what removes the forced mechanism and (Core_2) is 'no accidental zero'.",
+  "states": "M.forced_zero_dimension_count",
+  "status": "PROVED",
+  "verified_how": "dimension count [P] on the page (discussion 34.1); mixed zeros exact at their coarsest level, e.g. [277,463,223,497,289] at n = 32 and [37,69,123,155,89,121,71] at n = 64 [M]; no chiral vanishing in the zero survey of 28.5 (scratch, not committed)"
+ },
  "K.cyclotomic.four_corner_depth_models_are_dead": {
   "concepts": [
    "C.ultrametric"
@@ -995,6 +1108,12 @@
     "commit": "b1688462",
     "date": "2026-10-04",
     "file": "notes/lanes/drafts/DRAFT_refl4_galois_20261004.md"
+   },
+   {
+    "anchor": "It does not by itself exclude accidental zeros",
+    "commit": "5fc67ce1",
+    "date": "2026-10-08",
+    "file": "notes/DISCUSSION_core_readings_20261006.md"
    }
   ],
   "read_depth": "NOTE",
@@ -1085,6 +1204,67 @@
   "statement": "At horizon 64 every accident of the seven-point reflection certificate is computed in binary without the certificate: an accident iff the cheapest-committee count is even, tree accidents by counting, digit accidents exactly on the top quads by bitmasks of relative digits, lifts through one handedness bit. At 128 the sizes become cascades, not XORs, so a uniform rule is the open part.",
   "status": "MEASURED",
   "verified_how": "harnesses experiments/o026ln_accident_taxonomy.py, o026lu_accident_predictor.py, o026mb_handedness_lift_law.py, o026mo_lift_law_128.py; exhaustive scratch runs archived in notes/o026_scripts/mod_fold_20261011/"
+ },
+ "K.cyclotomic.merge_rigidity_is_proved_for_block_balanced_and_two_block_families": {
+  "concepts": [
+   "C.kronecker_endgame",
+   "C.vanishing_sums"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.alggeom"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.face_formula_and_quarter_turn_kill"
+   },
+   {
+    "kind": "about",
+    "to": "M.cyclotomic_balance_criterion"
+   },
+   {
+    "fence": "the two-block closure is the Kronecker endgame shape: e_1(omega)e_1(omega^-1) = 1 forces a root of unity, hence an antipodally balanced vanishing sum",
+    "kind": "kin",
+    "to": "C.kronecker_endgame"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.refl_certificate",
+  "payoff": "Fixes which lattices the face / descent programme has closed and names the residue: linked non-block-balanced lattices (Θ18.6.3 shows slicing coverage does not force block balance).",
+  "provenance": [
+   {
+    "anchor": "every two-block family (a pair strictly above an odd block) is a vanishing datum only on its merge components",
+    "commit": "e628ffba",
+    "date": "2026-10-04",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   },
+   {
+    "anchor": "every admissible block-balanced lattice whose couple partition contains a pair or two singleton points",
+    "commit": "3ac56d30",
+    "date": "2026-10-04",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   },
+   {
+    "anchor": "every vanishing pattern contains two coincident points or an antipodal pair",
+    "commit": "2714f1e7",
+    "date": "2026-10-04",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   },
+   {
+    "anchor": "Slicing coverage does not force a merge-or-block-balanced matroid dichotomy",
+    "commit": "fedd4b2b",
+    "date": "2026-10-04",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Merge rigidity of the universal reflection certificate is proved, uniformly in n_1 and at every 2-power conductor, for two-block families (a pair above an odd block, by Kronecker), for block-balanced lattices whose couple partition has a pair or two singletons, and for rank-one lattices; at seven points also same-sign 4+3 and 3+3+1. Linked lattices that are not block-balanced remain open.",
+  "status": "PROVED",
+  "verified_how": "hand derivations on the page (face formula + antipodal theorem + Kronecker, Θ11.7-11.9, Θ14.7, Θ16.6) with the conductor-uniform re-proof of Θ18.6; same-sign 4+3 and 3+3+1 faces verified against the exact support of Phi_7 by the Galois lane [T]; the Θ14.7 proof as first written used the retracted mu_16 bound"
  },
  "K.cyclotomic.middle_layer_is_safe_whenever_four_does_not_divide_d": {
   "concepts": [
@@ -1981,6 +2161,24 @@
     "commit": "3796a19e",
     "date": "2026-10-08",
     "file": "notes/CORE2_SHAPE_PROOF_20261008.md"
+   },
+   {
+    "anchor": "**no purely metric statement proves (Core₂).**",
+    "commit": "47ecd6f4",
+    "date": "2026-10-06",
+    "file": "notes/DISCUSSION_core_readings_20261006.md"
+   },
+   {
+    "anchor": "**38.1 The circle alone cannot finish** `[P]`.",
+    "commit": "3796a19e",
+    "date": "2026-10-08",
+    "file": "notes/DISCUSSION_core_readings_20261006.md"
+   },
+   {
+    "anchor": "**21.3 No pointwise template certifies `G`** `[P]`.",
+    "commit": "f2acab6c",
+    "date": "2026-10-06",
+    "file": "notes/DISCUSSION_core_readings_20261006.md"
    }
   ],
   "read_depth": "NOTE",
@@ -2601,6 +2799,47 @@
   "status": "MEASURED",
   "verified_how": "Exhaustive at n = 64; the ground-state closed form and its valuation law are proved from the q-binomial theorem in the same section. The section's own further reading that the tower's depth is unbounded is itself refuted one section later by the growth law."
  },
+ "K.cyclotomic.the_total_collision_expansion_cannot_decide_core2": {
+  "concepts": [
+   "C.newton_polygon"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.padic"
+  ],
+  "edges": [
+   {
+    "fence": "another closed route to (Core_2), by a different mechanism: soft arguments fail by sparsity / compactness, this one because the collision is a degenerate centre",
+    "kind": "kin",
+    "to": "K.cyclotomic.soft_routes_to_core2_are_closed"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.refl_certificate",
+  "payoff": "Do-not-repeat: saves the next agent the t = 1 Taylor route.",
+  "provenance": [
+   {
+    "anchor": "is dead at every low order, and the expansion of Θ25.3/Θ26",
+    "commit": "85e635e5",
+    "date": "2026-10-04",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   },
+   {
+    "anchor": "Φ = c_{n_1}\\,(e_1e_2 − e_3)(u) + O(u^4)",
+    "commit": "85e635e5",
+    "date": "2026-10-04",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Expanding the reflection certificate at the total collision sigma = (1,...,1) cannot decide (Core_2): it vanishes there to order exactly three with initial form c_{n_1}(e_1e_2 - e_3)(u), c_{n_1} of 2-adic content 2^{n_1+3}, and the diagonal term has content at least 2^4. The Fox / Tao-style leading-coefficient test is dead at every low order; expansions must be centred at the deep holes.",
+  "states": "M.certificate_at_the_total_collision",
+  "status": "PROVED",
+  "verified_how": "hand derivation on the page (Θ27.0(b), Θ32.1); no computation needed"
+ },
  "K.cyclotomic.the_wall_pair_theorem": {
   "concepts": [
    "C.fold",
@@ -2725,6 +2964,12 @@
     "commit": "7c56e992",
     "date": "2026-10-10",
     "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "**The imaginary does not protect** `[M]`.",
+    "commit": "94d592e8",
+    "date": "2026-10-06",
+    "file": "notes/DISCUSSION_core_readings_20261006.md"
    }
   ],
   "read_depth": "NOTE",

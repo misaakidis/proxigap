@@ -436,6 +436,18 @@
     "commit": "5b9a1f72",
     "date": "2026-10-10",
     "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "> **`G(X ∪ \\{a, −a\\}) = −c(a)^2·G(X)`**, independently of `X`.",
+    "commit": "fa3cb968",
+    "date": "2026-10-08",
+    "file": "notes/DISCUSSION_core_readings_20261006.md"
+   },
+   {
+    "anchor": "v_π\\big(G''_{n_1}(P_k)\\big) = 8 + v_π\\big(G''_{n_1−2}(\\text{rest})\\big)",
+    "commit": "d16e47d0",
+    "date": "2026-10-04",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
    }
   ],
   "read_depth": "NOTE",
@@ -1111,6 +1123,12 @@
     "commit": "ac0eee25",
     "date": "2026-10-11",
     "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "**`v(y_l − y_i) = v(w_l − w_i) = 2^{v_2(k_l−k_i)} + 2`**",
+    "commit": "c14b6fb4",
+    "date": "2026-10-04",
+    "file": "notes/lanes/drafts/DRAFT_refl4_lucas_20261004.md"
    }
   ],
   "read_depth": "NOTE",
@@ -5417,6 +5435,18 @@
     "commit": "25e038cd",
     "date": "2026-10-10",
     "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "- *Identity.* For every odd `N` and all points, **`G(iX) = −G(X)`**.",
+    "commit": "fe140053",
+    "date": "2026-10-08",
+    "file": "notes/DISCUSSION_core_readings_20261006.md"
+   },
+   {
+    "anchor": "> **`G_n(X) = ζ_n·H(ζ_{n/2})`**, an element of `ζ_n·\\mathbb Q(ζ_{n/2})`.",
+    "commit": "fe140053",
+    "date": "2026-10-08",
+    "file": "notes/DISCUSSION_core_readings_20261006.md"
    }
   ],
   "read_depth": "NOTE",
@@ -5465,6 +5495,12 @@
     "commit": "c6b05ce0",
     "date": "2026-10-10",
     "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "Graeffe's identity, `P_C(Y)P_C(−Y) = (−1)^{n_1}P_{C²}(Y² − 2)",
+    "commit": "b9f12ae9",
+    "date": "2026-10-06",
+    "file": "notes/DISCUSSION_core_readings_20261006.md"
    }
   ],
   "read_depth": "NOTE",
@@ -6515,6 +6551,12 @@
     "commit": "40af61e2",
     "date": "2026-10-10",
     "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "> **`d ↦ \\min(2d,\\ d + n)`**, `f` times.",
+    "commit": "4848bc6b",
+    "date": "2026-10-08",
+    "file": "notes/DISCUSSION_core_readings_20261006.md"
    }
   ],
   "read_depth": "NOTE",

@@ -107,6 +107,10 @@
   "gloss": "z_j = i y_j - 2i sigma_j^{-1} exactly, so expanding the certificate in the z-variables around the chiral diagonal z = iy writes its 2-adic digits as layers indexed by the chirally defective points; the universal first-digit cancellations (i = 1 mod pi) never appear, layer 0 is the value at the point at infinity (zero mod 2) and layer 1 is the shadow -- the faces of the Newton polytope seen from infinity",
   "name": "chiral layers"
  },
+ "C.clear_at_infinity": {
+  "gloss": "a family of configurations with a bounded description (fixed 2-adic digits, fixed small offsets, rung offsets q n/2^j with j <= J) has ONE certificate polynomial over Z[zeta_{2^J}] for every level, so its valuation is a lower envelope of lines in n and eventually affine; an accident can occur only at a crossing level, and n being a power of two makes most crossings harmless. The same move as reading all levels of one exponent set as one series evaluated at the tower's uniformisers. It closes every bounded family and isolates the prize regime (N ~ n/4) as the unbounded one",
+  "name": "clear at infinity: a bounded family is one polynomial for all levels"
+ },
  "C.co_ruler": {
   "gloss": "over Z the reduction is not by a clean power: the wrap deposits C(2h,j) with 2-adic weight (kappa+1) - v_2(j), so the weights are the ruler read upside down and the UNIQUE weight-1 coordinate is j = h -- the mid band is the only window where the wrap is barely even",
   "name": "the wrap weights as the co-ruler"
@@ -190,6 +194,10 @@
  "C.exposure_tier": {
   "gloss": "which deployed proof systems actually depend on a past-Johnson proximity statement: none, via a conjecture with a published price, or by hypothesis. The tiers are NOT closed under composition -- code-switching decouples the encoding code from the proximity code",
   "name": "exposure tiers of deployed systems"
+ },
+ "C.exterior_jet": {
+  "gloss": "the committee (Laplace / Pfaffian) expansion of the reflection certificate written in the exterior algebra of the border: E(L) = wedge_{x in L}(1 + r(x)) and E(L u R) = E(L) ^ E(R), so the induction over the 2-adic digit tree is a product of local factors; at a cluster centre the coefficients in Hasse rows are alternants whose leading digits are Lucas parities, a couple costs one half-carry, and stacked twins cost the chord times the lowest zero bit of the Hasse order",
+  "name": "exterior jets: merging clusters is a wedge"
  },
  "C.f9_leaf_collapse": {
   "gloss": "1 + iota^b is in mu_8 for odd b, so mod 3 a two-point leaf sums to a root of unity and a doubled leaf contributes one root of unity and one label bit; turns the Teichmuller condition into a mod-3 counting statement on the 3-fold sumset of the leaf set",

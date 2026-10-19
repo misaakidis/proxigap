@@ -91,5 +91,42 @@
   "question": "Does some nonzero t make all 256 factors |cos(pi t omega^i/r)| large enough that |prod (1 + e(t omega^i/r))| exceeds 2^126 (e.g. via the antipodal symmetry, 128 effective coordinates, and Minkowski on the frequency lattice), and what is the corrected shortfall in bits? Until then the '2-bit Dirichlet shortfall' is not banked; the Parseval floor in moment space (fold-clock 25.3(iii)) carries the conclusion in K.cyclotomic.amplitude_methods_cannot_reach_the_horizon.",
   "subject": "the fold-clock Dirichlet-frequency lemma (26.3) and its consequence 'every amplitude method is at least 2 bits short at the horizon' (reused as the '2-bit Dirichlet shortfall' in 43.5, 45.3, 47.4, 52.2, 56)",
   "why": "The lemma as stated is false: |H| = 1, p = 3, f = 1 satisfies |H| <= log2 p + 1, yet ||t/3|| = 1/3 > 1/4 for t = 1, 2. The proof's pigeonhole puts p points into 2^|H| boxes of side 1/2 assuming only p > 2^{|H|-1}, and two points in one box differ by < 1/2 per coordinate, not <= 1/4. A side-1/4 pigeonhole needs p > 4^{|H|}. At the horizon log2 r = 254.86 < 255, so even the stated hypothesis fails for |H| = 256."
+ },
+ {
+  "provenance": [
+   {
+    "anchor": "On this line at `n' = 128` the bad `γ` number at least `2^{143.08}/s > B = 2^{126.857}`",
+    "commit": "06dd051c",
+    "date": "2026-10-05",
+    "file": "notes/lanes/drafts/DRAFT_mixed_stratum_20261004.md"
+   },
+   {
+    "anchor": "**§42** (reversal back to `a^* = 8193` from the growth `×1.78`/octave at `n' = 8 → 16`)",
+    "commit": "06dd051c",
+    "date": "2026-10-05",
+    "file": "notes/lanes/drafts/DRAFT_mixed_stratum_20261004.md"
+   },
+   {
+    "anchor": "the whole safety margin at the answer point is about `1.74` bits",
+    "commit": "3adc739a",
+    "date": "2026-10-18",
+    "file": "notes/CLOSING_PROOF_ASSEMBLY_20261018.md"
+   },
+   {
+    "anchor": "and level `256` at **rung three**",
+    "commit": "054ff23e",
+    "date": "2026-10-18",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "> **`a^* = 8193`, `δ^* = 0.4921865` is un-refuted",
+    "commit": "1fd0baae",
+    "date": "2026-09-21",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   }
+  ],
+  "question": "Run the draft's direct check: sample pin-admissible mixed configurations at n = 256 on the level-2 line, confirm each is a certificate, and estimate the number of distinct gamma by collision counting; then decide whether the level transfer to M = 8192 (or the framework's fold telescope for one-class lines) applies to this line.",
+  "subject": "the mixed-stratum draft (06dd051c) against the standing answer point a* = 8193",
+  "why": "The ungated draft conjectures that on the level-2 structured line the mixed stratum alone carries at least 2^143.08/s distinct bad gamma at n' = 128 against the budget 2^126.857, which -- if pin sufficiency, distinctness, a sharing bound and the level transfer hold -- makes rung 8193 unsafe at rate 1/2, and it says image note 42's reversal of the 16385 candidate (the basis of M.answer_point_16385_candidate's withdrawal) rested on a two-point extrapolation. No later note addresses it: the closing-proof assembly (2026-10-18) keeps a* = 8193 with about 1.74 bits of margin (M.answer_point_margin_pi_pencil), and framework 392 descends the deployed answer rung to rung three at level 256 -- the same n = 256, rung-three setting as the draft. The draft's facts are banked as MEASURED formulas on the line; its conclusion is banked only as Q.mixed_stratum_reopens_the_answer_point. Neither side is adjudicated."
  }
 ]
