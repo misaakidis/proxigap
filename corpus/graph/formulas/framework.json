@@ -1,4 +1,256 @@
 {
+ "M.accident_polynomial_coefficient_criterion": {
+  "area": "framework",
+  "edges": [
+   {
+    "fence": "an accident is p | N(v) there; here the whole family's accidents are the low coefficients of one integer polynomial",
+    "kind": "kin",
+    "to": "M.accident_is_divisibility"
+   },
+   {
+    "kind": "about",
+    "to": "Q.accident_budget_conjecture_IV"
+   }
+  ],
+  "expr": "P_D(T) = prod_E (T - D(E)) over the dilation-stable family has integer coefficients; the accident count at p is the T-adic order of P_D mod p, so safety at the horizon <=> p does not divide all of c_0, ..., c_{2^128 - 1} (equivalently p does not divide their gcd G_{2^128}); c_0 = +-prod D(E) has norm the resonance integer of framework 288; on a one-point family the minor is quadratic in the moving point, so <= 2 accidents unless its three coefficients all lie in the prime (density <= 2/131 off singular pencils)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "monomial pencil, the level-256 one-minor form -- by framework 392 the rung-8192 statement (a sufficient condition at rung 8193); exact and uncomputable (degree 2^252)",
+  "kind": "IDENTITY",
+  "payoff": "Exact arithmetic restatement of the field half: p must not divide a run of 2^128 consecutive coefficients of one integer polynomial.",
+  "provenance": [
+   {
+    "anchor": "`p` does not divide all of `c_0, …, c_{2^{128}−1}`",
+    "commit": "2ab6eed4",
+    "date": "2026-10-17",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "D": "O.true_horizon_minor",
+   "c_i": {
+    "range": "Z",
+    "role": "coefficients of P_D"
+   },
+   "p": {
+    "range": "p = 1 mod N (256-bit prize fields named)",
+    "role": "prime"
+   }
+  },
+  "verified_how": "on the page (framework 369, 372); exact, no computation"
+ },
+ "M.almost_all_primes_is_per_pencil_at_level_256": {
+  "area": "framework",
+  "edges": [
+   {
+    "fence": "the August Theorem 143-A fraction 2^-101.7 is filed in its own source under 'safety: structured' with 'all words' open; this is the October fraction's scope, per pencil and per level -- same shape of statement, not shown to share the defect",
+    "kind": "kin",
+    "to": "M.mca_almost_all_fields"
+   },
+   {
+    "fence": "the per-size Markov over primes whose output this scopes",
+    "kind": "kin",
+    "to": "C.markov_prime_counting"
+   }
+  ],
+  "expr": "framework 288's Markov bound over the ~2^229.5 admissible primes in [2^252, 2^256): for ONE fixed integer pencil at level 256 all but a 2^-93.5 fraction of primes have accident count <= 2^26.5 (margin 2^124.2 + 2^120 < 2^128); a union over the 2^40 monomial pencils (x^a, x^b), a, b < 2^20, leaves 2^-53.5; nothing for levels >= 512 (the family outnumbers the primes), for pencils of unbounded integer height, or for F_p-pencils",
+  "holds_in": [
+   "G.prize_deployed"
+  ],
+  "holds_when": "per fixed integer pencil, level 256 only; a risk about the choice of field, not a soundness term of the protocol. The level-256 one-minor form is itself the rung-8192 statement (framework 392); at rung 8193 level 256 is rung three",
+  "kind": "INEQUALITY",
+  "payoff": "Fixes what the almost-all theorem actually covers: one integer pencil at one level, not 'the answer point for almost every field'.",
+  "provenance": [
+   {
+    "anchor": "for the monomial pencils at level `256`, all but a `2^{−53.5}` fraction of admissible primes keep the margin",
+    "commit": "c29bc697",
+    "date": "2026-10-18",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "**[X] §387: §288's `2^{−93}` covers level `256` for one fixed integer pencil",
+    "commit": "c29bc697",
+    "date": "2026-10-18",
+    "file": "STATE.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "p": {
+    "range": "p = 1 mod N (256-bit prize fields named)",
+    "role": "prime"
+   },
+   "pencil": "O.line"
+  },
+  "verified_how": "on the page (framework 387.1); arithmetic on 288's bound"
+ },
+ "M.answer_point_for_almost_every_field_given_E": {
+  "area": "framework",
+  "edges": [
+   {
+    "fence": "the withdrawn headline and its corrected scope",
+    "kind": "kin",
+    "to": "M.almost_all_primes_is_per_pencil_at_level_256"
+   }
+  ],
+  "expr": "with (E) closed, a* = 8193 is the exact threshold for every admissible prime outside a set of density 2^-93 [WITHDRAWN]",
+  "holds_in": [
+   "G.prize_deployed"
+  ],
+  "holds_when": "stated in framework 373.4 and repeated in 380.3, 384.4, 386.4 and STATE; withdrawn in 387: 288's fraction is per fixed integer pencil at level 256 (2^-53.5 over the monomial pencils), and levels >= 512 and F_p-pencils are outside it",
+  "killed_by": "c29bc697",
+  "kind": "INEQUALITY",
+  "provenance": [
+   {
+    "anchor": "the answer point `a* = 8193` is the exact threshold for every admissible prime outside a set of density `2^{−93}` (§288)",
+    "commit": "08f976db",
+    "date": "2026-10-17",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "REFUTED",
+  "status": "CONJ",
+  "symbols": {
+   "a*": "O.rung",
+   "p": {
+    "range": "p = 1 mod N (256-bit prize fields named)",
+    "role": "prime"
+   }
+  },
+  "verified_how": "on the page (framework 387.1 withdraws it)",
+  "why_closed": "framework 387: the almost-all theorem covers one fixed integer pencil at level 256; the correct scope is M.almost_all_primes_is_per_pencil_at_level_256. Repeated four times before the withdrawal, so kept as a tombstone."
+ },
+ "M.answer_point_in_stark_terms": {
+  "area": "framework",
+  "edges": [
+   {
+    "kind": "uses",
+    "to": "M.answer_point_corrected"
+   },
+   {
+    "fence": "the Johnson rung a_J used here is where Johnson becomes non-vacuous",
+    "kind": "kin",
+    "to": "M.johnson_nonvacuous"
+   },
+   {
+    "fence": "which deployed systems depend on the past-Johnson statement",
+    "kind": "kin",
+    "to": "C.exposure_tier"
+   }
+  ],
+  "expr": "delta* = 1 - rho - a*/n with a* = 8193 at 256-bit prime fields (lambda = 128): 0.49219 / 0.74219 / 0.86719 at rates 1/2, 1/4, 1/8 (a* = 4097 at 1/16); proved safety is Johnson only, a_J = 217,167 ~ 2^17.73 at rate 1/2 (4.73 brackets above 2^13; 5.00, 4.87, 5.58 at 1/4, 1/8, 1/16), covering 60-80% of the conjectured radius; FRI queries (1 - delta)^q <= 2^-128 at rate 1/2: 309 unique decoding / 256 Johnson / 131 delta* / 128 capacity (rate 1/4: 189/128/66/64; 1/8: 155/86/44/43), so delta* costs +3 queries over capacity",
+  "holds_in": [
+   "G.prize_deployed"
+  ],
+  "holds_when": "BN254 and BLS12-381 scalar fields (A = log2|F| - lambda = 125.6 / 126.9), n = 2^20; attack distinctness a theorem only for p > 2^249; framework 387's small-prime extension-field rows (a* = 32769) are withdrawn in 393, where base-field Elias binds (M.extension_field_elias_threshold). Deployed parameters are unchanged (Johnson)",
+  "kind": "IDENTITY",
+  "payoff": "Translates the answer point into proof-system terms: +3 FRI queries over capacity at 256-bit fields, and the proved Johnson safety sits 4.7-5.6 brackets above it.",
+  "provenance": [
+   {
+    "anchor": "is `a* = 8193` at the 256-bit prime fields with `λ = 128`",
+    "commit": "c29bc697",
+    "date": "2026-10-18",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "the proved safety sits `4.7` to `5.6` brackets above the answer point",
+    "commit": "0b5d441d",
+    "date": "2026-10-17",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "DERIV",
+  "symbols": {
+   "a*": "O.rung",
+   "delta*": "O.delta_star",
+   "q": {
+    "range": "positive integers",
+    "role": "FRI query count"
+   },
+   "rho": {
+    "range": "1/2, 1/4, 1/8, 1/16",
+    "role": "rate"
+   }
+  },
+  "verified_how": "harness experiments/o026to_stark_parameters.py (<1 s; formulas); the Johnson rungs computed on the page (framework 372)"
+ },
+ "M.answer_rung_level_ladder": {
+  "area": "framework",
+  "edges": [
+   {
+    "kind": "derives-from",
+    "provenance": [
+     {
+      "anchor": "are withdrawn `[X]`: they are the rung-`8192` statements of this pencil",
+      "commit": "054ff23e",
+      "date": "2026-10-18",
+      "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.confinement_lemma_interleaved",
+    "verified_how": "framework 392: the strata of a one-class line from the confinement lemma"
+   },
+   {
+    "fence": "the horizon mu_128 at the answer point; the ladder adds which rung each level carries",
+    "kind": "kin",
+    "to": "M.answer_point_horizon_is_fixed"
+   },
+   {
+    "kind": "about",
+    "to": "Q.n256_decision"
+   }
+  ],
+  "expr": "for the monomial pencil 1 - gamma X^{2^14} (one-class mod 2^14) at a = 8193, k = 2^19: level n/m carries rung ceil(a/m) with ceil(a/m) - 1 window minors -- level 64 rung 1 (0 minors, <= 2^60.62), level 128 rung 2 (1 minor, <= C(128,65) = 2^124.15), level 256 RUNG THREE: J is a witness iff rank[e_{s+i}(E), e_{s+i+4}(E)]_{i=0,1,2} <= 1 for a 125-subset E of mu_256 with fewer than 61 antipodal pairs (two minors, random weight 2^{251.57} p^-2 ~ 2^-256), level 512 rung 5 (4 minors), level 2^{20-j} rung ceil(8193/2^j)",
+  "holds_in": [
+   "G.prize_deployed"
+  ],
+  "holds_when": "a codeword agreeing with the one-class word on 130 full cosets of mu_4096 plus one point agrees on that point's whole coset (k + 8193 = 130 * 4096 + 1), so >= 128 full cosets force >= 131. The 126-subset one-minor statement (framework 340.5, 367.1) is the rung-8192 problem; as a sufficient condition it stands (a rung-three witness makes every 130-subset a rung-two witness with its ratio). A 125-set has odd size, so the fully paired stratum is absent at rung three",
+  "kind": "IDENTITY",
+  "payoff": "Corrects which equation is the answer-rung field half: two minors on 125-subsets (random weight ~2^-256), not one minor on 126-subsets (2^-4).",
+  "provenance": [
+   {
+    "anchor": "are withdrawn `[X]`: they are the rung-`8192` statements of this pencil",
+    "commit": "054ff23e",
+    "date": "2026-10-18",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "## 2026-10-17 CHECKPOINT 13",
+    "commit": "2aaf4a53",
+    "date": "2026-10-18",
+    "file": "STATE.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "E": {
+    "range": "subsets of mu_N",
+    "role": "configuration"
+   },
+   "a": "O.rung",
+   "gamma": {
+    "range": "F",
+    "role": "ratio of the line"
+   },
+   "p": {
+    "range": "p = 1 mod N (256-bit prize fields named)",
+    "role": "prime"
+   }
+  },
+  "verified_how": "harness experiments/o026tt_interleaved_strata.py (~4 s; toy dictionary at n = 64, k = 32, m = 4, line x^41, x^57, p = 193: the 296 rung-two coset witnesses are the window-of-two witnesses of the complementary 6-sets, the 48 rung-three ones the window-of-three witnesses of the 5-sets)"
+ },
  "M.antipodal_merge_rule": {
   "area": "framework",
   "edges": [
@@ -71,6 +323,93 @@
    }
   },
   "verified_how": "derived three times by the same Pell-matrix argument (refl4 draft 7.5; Lucas note L3.1, exact on the 32-gon; framework section 116, exact on 48 configurations N = 5, 6, 7, 9 at levels 32, 64 by experiments/o026jf_antipodal_factorisation.py, 6 s); used by the rigidity lane's telescoping (R2) and the theorems lane (Theta 26.4)"
+ },
+ "M.bezoutian_pairing_minor": {
+  "area": "framework",
+  "edges": [
+   {
+    "fence": "Res(A_U, B_U) = +-prod(u_i + u_j) is the resultant of the same even/odd parts whose Bezoutian appears here",
+    "kind": "kin",
+    "to": "M.two_determinants"
+   },
+   {
+    "fence": "the factor L_P(X)L_P(Z) is the folded part of E_T = (folded) x (square-free)",
+    "kind": "kin",
+    "to": "M.folded_times_squarefree"
+   }
+  ],
+  "expr": "for E = P u U (P antipodal pairs, U pair-free) and any pencil: R_1(X)R_2(Z) - R_1(Z)R_2(X) = L_P(X) L_P(Z) (X - Z) B_U(X, Z), B_U the Bezoutian of the two words' images under L_U (nonsingular iff U pair-free); the rung-two minor is its [X^n Z^{n-2}] coefficient. Model minor, four singles: e_n e_{n-3} - e_{n-2} e_{n-1} = s_1 (p_n p_{n-4} - p_{n-2}^2) + s_3 (p_n p_{n-6} - p_{n-2} p_{n-4}) + (s_1 s_4 - s_2 s_3)(p_{n-4}^2 - p_{n-2} p_{n-6}); two singles {u, v}: (u + v)(p_n p_{n-4} - p_{n-2}^2)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "any pencil and size, over Q(zeta) or F_p; the four- and two-singles closed forms are for the MODEL minor (positions n, n - 2; s_i the singles' symmetric functions, p_j the paired records; n even for two singles); the number of singles is a parameter of the one pairing (rank 1 at u = 2, 3 at u = 4)",
+  "kind": "IDENTITY",
+  "payoff": "One pairing formula carries every stratum identity; the number of singles is a parameter of it, which closes the stratum-by-stratum line.",
+  "provenance": [
+   {
+    "anchor": "D(E) = [X^nZ^{n−2}]L_P(X)L_P(Z)(X − Z)B_U(X, Z)",
+    "commit": "08f976db",
+    "date": "2026-10-17",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "the `(0,1)` minor is `(u + v)·(p_np_{n−4} − p_{n−2}²)`",
+    "commit": "c1c08cfc",
+    "date": "2026-10-17",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "B_U": {
+    "range": "bilinear form",
+    "role": "Bezoutian of the words under L_U"
+   },
+   "E": {
+    "range": "subsets of mu_N",
+    "role": "configuration"
+   },
+   "L_P": {
+    "range": "even polynomial",
+    "role": "locator of the paired part"
+   }
+  },
+  "verified_how": "on the page (framework 373.3(iii), 378, 379.1 with sympy irreducibility, 380.2); consistent with harnesses o026tg / o026th"
+ },
+ "M.binary_factorisation_of_records": {
+  "area": "framework",
+  "edges": [
+   {
+    "fence": "the leading-order law that suggests this factorisation, and holds only to order eps^{2^s+2}",
+    "kind": "kin",
+    "to": "M.first_turn_octave_law"
+   }
+  ],
+  "expr": "e_j = prod_{s in bits(j)} e_{2^s} at the first turn [FALSE beyond h = 4]",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "suggested by the leading-order multiplicativity e_{a+2^s} = e_a e_{2^s} mod eps^{2^s+2}; holds for every odd size at h = 4 only; at h = 8 only 0.386 of configurations have e_3 = e_1 e_2",
+  "killed_by": "c0367f9b",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "anchor": "The full factorisation `e_j = Π_{s∈bits j}e_{2^s}`, which the leading orders suggest, is false",
+    "commit": "c0367f9b",
+    "date": "2026-10-17",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "REFUTED",
+  "status": "CONJ",
+  "symbols": {
+   "e_j": "O.e_j"
+  },
+  "verified_how": "harness experiments/o026tb_odd_law_half_period.py (exhaustive at h = 8)",
+  "why_closed": "framework 363.3: false beyond h = 4 (0.386 at h = 8); listed as retracted in STATE checkpoints 12 and 13. Kept as a tombstone because the leading orders keep suggesting it."
  },
  "M.boundary_lemma_real_units": {
   "area": "framework",
@@ -327,6 +666,118 @@
    "k": "O.refl_configuration"
   },
   "verified_how": "on the page (framework sections 122, 125, 133); experiments/o026jl_carry_and_seeds128.py, o026jo_polar_two_trees.py, o026jw_fold_carry.py"
+ },
+ "M.confinement_lemma_interleaved": {
+  "area": "framework",
+  "edges": [
+   {
+    "fence": "both read a structured family as the interleaved base code (cosets here, an extension field there)",
+    "kind": "kin",
+    "to": "K.coding.elias_ceiling_is_set_by_the_base_field"
+   },
+   {
+    "fence": "interleaved codes",
+    "kind": "kin",
+    "to": "L.ggr11_interleaved"
+   }
+  ],
+  "expr": "at scale m | k a codeword is f = sum_{r < m} X^r f_r(X^m) with rows of degree < k/m; if f agrees with w = u + gamma v on >= k/m full cosets of mu_m, every row outside the line's rows vanishes; so a one-class line agrees with such a codeword on each coset entirely or not at all, and a two-class line (rows r, r + delta) on a non-full coset in 0 or gcd(delta, m) points; a witness of a line one-class up to scale M has a unique scale m(A) <= M at which its agreement set is a union of cosets with fewer than k/(2m) antipodal pairs of them, and there it is a witness of RS[mu_{n/m}, k/m] at rung ceil(a/m)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "any prime; checked at n = 64, k = 32, p = 193 on 300 random (J, gamma), m = 4, 8, 16, two-class delta = 1, 2. Framework 346.2's one-class lemma read on the codeword",
+  "kind": "IDENTITY",
+  "payoff": "Reduces one-class lines to the base code RS[mu_{n/m}, k/m] at relative rung; the level ladder and the fold telescope follow.",
+  "provenance": [
+   {
+    "anchor": "agrees with such a codeword on every coset entirely or not at all",
+    "commit": "054ff23e",
+    "date": "2026-10-18",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "a": "O.rung",
+   "f": {
+    "range": "deg < k",
+    "role": "codeword"
+   },
+   "line": "O.line",
+   "m": {
+    "range": "2-powers dividing k",
+    "role": "coset scale"
+   }
+  },
+  "verified_how": "harness experiments/o026tt_interleaved_strata.py (~4 s)"
+ },
+ "M.conjugacy_lever_coordinate_line": {
+  "area": "framework",
+  "edges": [
+   {
+    "kind": "derives-from",
+    "provenance": [
+     {
+      "anchor": "The coordinate line's pierced family at rung `a` modulo `p` equals its pierced family over `C`",
+      "commit": "c9082360",
+      "date": "2026-10-18",
+      "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.transfer_mass_floor",
+    "verified_how": "the multi-place inequality is the orthocentre note's floor r^{2|J|/phi}, re-derived in framework 385; o026tm checks it on 40 cases"
+   }
+  ],
+  "expr": "alpha in P_{j_1} n ... n P_{j_K}, alpha != 0 => ||a||_2^2 >= p^{2K/phi}; applied level by level to the coordinate line (window e_1 = ... = e_{a-1} = 0, whose odd power sums at each level are K_k = floor(h_k/2) conjugates of one element): for p = 1 mod 2^20 and a >= a_cert(p) the coordinate line's F_p-pierced family at rung a equals its C-family and the line is safe at delta = 1 - rho - a/n, with a_cert = 39,282 (BN254, delta' = 0.4625), 39,088 (BLS12-381, 0.4627), 155,650 (Goldilocks, 0.3516), 322,306 (BabyBear, 0.1926); a_cert ~ n log2(n/2) / (2 log2 p)",
+  "holds_in": [
+   "G.prize_deployed"
+  ],
+  "holds_when": "the coordinate line and its reversal only: all levels close iff C_1 + gamma C_2 = const mod X^a (gamma-free conjugate windows); n = 2^20, rate 1/2 (Johnson 0.2929, answer point 0.4922). At rung 8193 the floor is 16 and levels k <= 12 are uncertified; at 16385 levels k <= 11 (k = 11 by a hair, 249 against 256 classes). For middle bands -- the extremal pencils at the answer point -- the lever is the single-element bound: at most floor(64 * 125 / log2 p) = 31 accidents per dilation orbit of 64 at level 128, about one bit",
+  "kind": "INEQUALITY",
+  "payoff": "The first per-prime safety theorem beyond Johnson: one line, every 256-bit prime, from rung ~2^15.25 (2.26 brackets above 8193); and the proof that size and conjugates give nothing for the extremal pencils.",
+  "provenance": [
+   {
+    "anchor": "The coordinate line's pierced family at rung `a` modulo `p` equals its pierced family over `C`",
+    "commit": "c9082360",
+    "date": "2026-10-18",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "closure at every level is equivalent to `C_1 + γC_2 ≡ const mod X^a`, the coordinate line, together with its reversal",
+    "commit": "bfa55d06",
+    "date": "2026-10-18",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "**Per-prime theorem (§385, o026tm): the conjugacy lever.**",
+    "commit": "2aaf4a53",
+    "date": "2026-10-18",
+    "file": "STATE.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "K": {
+    "range": "1..phi",
+    "role": "number of conjugate primes containing alpha"
+   },
+   "a_cert": "O.rung",
+   "alpha": {
+    "range": "nonzero",
+    "role": "element of Z[zeta]"
+   },
+   "delta": "O.delta_star",
+   "p": {
+    "range": "p = 1 mod N (256-bit prize fields named)",
+    "role": "prime"
+   }
+  },
+  "verified_how": "harnesses experiments/o026tm_conjugacy_lever.py (~10 s; 40 exhaustive cases: ternary vectors at conductor 16, weights <= 5 at 32, K = 1..4) and o026tn_lever_dichotomy.py (~1 s; n = 16 exhaustive, two 31-bit proxy primes: the gamma-free window certified from p > 4096, the gamma-dependent one clean at the same primes with nothing certifying it)"
  },
  "M.conjugation_reads_valuation_parity": {
   "area": "framework",
@@ -699,6 +1150,68 @@
   },
   "verified_how": "on the page (framework section 105); experiments/o026iu_turns_and_position.py (10 s)"
  },
+ "M.exact_half_histogram_balance": {
+  "area": "framework",
+  "edges": [
+   {
+    "fence": "the same Lam-Leung principle (vanishing in Z[zeta_N] iff the histogram is N/2-periodic), there for one record, here for a minor (a product of records)",
+    "kind": "kin",
+    "to": "M.record_is_a_vanishing_sum_of_roots_of_unity"
+   },
+   {
+    "fence": "same group-ring kernel (y^h + 1)",
+    "kind": "kin",
+    "to": "M.vanishing_equivalence_chain"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "75053d18",
+    "file": "experiments/o026tf_exact_half_horizon16.py",
+    "kind": "COMPUTATION",
+    "measures": "exact zero sets of the horizon MODEL minor e_n e_{n-3} - e_{n-2} e_{n-1}",
+    "null": "no random zero over Q(zeta)",
+    "scale": "all 8,008 6-subsets at N = 16; 3,000 random 14-subsets plus all 11,440 paired at N = 32",
+    "verdict": "a generic pencil's exact witnesses are the fully paired stratum C(N/2, t/2) and nothing else; tuned pencils differ (104, 122, 266)"
+   }
+  ],
+  "expr": "with the integer group-ring locator L_E(X) = prod (1 + y^m X) in Z[Z/N][X] and the rung-two minor Q(E) in Z[Z/N] (products of records = convolutions of subset-sum histograms): Q(E) = 0 in Z[zeta_N] <=> Q(E)(m) = Q(E)(m + N/2) for every m (the kernel of Z[Z/N] -> Z[zeta_N] is (y^{N/2} + 1))",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "N a power of 2, any pencil: the exact half (E) is a statement about balanced integer histograms, with no prime, sheet or height",
+  "kind": "IDENTITY",
+  "payoff": "Turns (E) into integer combinatorics: which configurations make the minor's histogram N/2-periodic.",
+  "provenance": [
+   {
+    "anchor": "`Q(E) = 0` in `Z[ζ_N]` iff the histogram of `Q(E)` is `N/2`-periodic",
+    "commit": "75053d18",
+    "date": "2026-10-17",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "For a generic pencil the exact witnesses are the paired stratum and nothing else",
+    "commit": "75053d18",
+    "date": "2026-10-17",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "E": {
+    "range": "subsets of mu_N",
+    "role": "configuration"
+   },
+   "N": {
+    "range": "2-powers",
+    "role": "conductor"
+   },
+   "Q": "O.true_horizon_minor"
+  },
+  "verified_how": "on the page (framework 374.1); harness experiments/o026tf_exact_half_horizon16.py (~15 s) for the censuses"
+ },
  "M.excess_bound_2n_minus_16_every_N": {
   "area": "framework",
   "edges": [
@@ -743,6 +1256,309 @@
   "verified_how": "refuted by experiments/o026qn_bridge_excess.py (exhaustive over Galois orbits for N <= 13 at level 64)",
   "why_closed": "Harness o026qn claims 1, 6, 7 (framework sections 157, 166, 178 addenda, 2026-10-12): seeds with N >= 11 exceed 2n - 16 at their birth level -- 184 = 2n + 56 at (64, 11), 176 at (64, 13), 344 = 2n + 88 at (128, 27); B(64) = 184 is exhaustive over Galois orbits for N <= 13. 2n - 16 is the seven-point value; the induction over N needs only a birth bound linear in n."
  },
+ "M.extension_field_elias_threshold": {
+  "area": "framework",
+  "edges": [
+   {
+    "fence": "the same base-field Elias radius (0.4680 at rate 1/2 over 2^31 - 1 there, 0.4677-0.4678 here)",
+    "kind": "kin",
+    "to": "M.lit.elias_ceiling_values"
+   },
+   {
+    "kind": "uses",
+    "to": "M.lit.cs25_entropy_ceiling"
+   }
+  ],
+  "expr": "for F containing a small prime field B that contains the domain, [CS25] Thm 3 ([ABF26] Thm 4.18) gives >= |F| - |F|^2 |B|^{n-f-k} g(f(n-f)/|B|) / C(n, f) bad challenges, g(x) = exp(2 sqrt x)/(sqrt(2 pi) floor(sqrt x)), so eps_mca -> 1 once log2 C(n, f) - (n - f - k) log2|B| - log2 g > log2|F|: delta_CS = 0.4678 (KoalaBear^6), 0.4677 (BabyBear^4, ^5), 0.4844 (Goldilocks^2, ^3) at rate 1/2; 0.7225, 0.7224, 0.7370 at rate 1/4; the same at n = 2^20 and 2^21; hence delta*_C <= delta_CS",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "extension fields of small primes with the domain in the base field; the Elias radius of the BASE code; moving the error from 1/2 to 2^-128 moves delta by < 1e-5. The two-term families of O026 115 have certificates in B (<= |B| bad challenges) and never bind there. Supersedes framework 387's extension-field rows",
+  "kind": "INEQUALITY",
+  "payoff": "Fixes the binding threshold for the prize document's own stake (KoalaBear^6): there the answer is the base code's Elias radius, and safety needs list decoding of the smooth base code to it.",
+  "provenance": [
+   {
+    "anchor": "`δ_CS = 0.4678` (KoalaBear⁶)",
+    "commit": "8f6014b1",
+    "date": "2026-10-18",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "B": {
+    "range": "|B| < 2^64",
+    "role": "base prime field"
+   },
+   "F": {
+    "range": "F contains B",
+    "role": "extension challenge field"
+   },
+   "eps_mca": "O.eps_mca",
+   "f": {
+    "range": "f < n - k",
+    "role": "number of errors"
+   }
+  },
+  "verified_how": "harness experiments/o026ts_extension_field_threshold.py (<1 s; evaluates the published bound)"
+ },
+ "M.first_turn_minor_quadratic_in_T1": {
+  "area": "framework",
+  "edges": [
+   {
+    "kind": "generalizes",
+    "provenance": [
+     {
+      "anchor": "`Q = Q_0 + T_1Q_1 + T_1²Q_2`",
+      "commit": "04203458",
+      "date": "2026-10-17",
+      "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.first_turn_unit_law_model_minor",
+    "verified_how": "the unit law is the even x odd case with Q_1 a unit"
+   },
+   {
+    "fence": "the tuned families are the second root of this quadratic",
+    "kind": "kin",
+    "to": "M.tuned_pencil_ratio_collapse"
+   }
+  ],
+  "expr": "for any words C_i = C_{i0}(X^2) + X C_{i1}(X^2) and M = S u 2 S_2: the first-turn rung-two minor is exactly Q = Q_0 + T_1 Q_1 + T_1^2 Q_2 in R (T_1 = e_1(S), Q_j minors of even data); even x even: Q = Q_0; odd x odd: Q = T_1^2 Q_2; even x odd: Q = T_1 Q_1 (pairing type); mod eps, Q = q_0 is a constant of pencil and position, and q_0 = 1 => no exact witness of that size at any conductor",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "first turn, any pencil words; the tuned (a+b)(b+c)(c+a) families are the second root Q_1 + T_1 Q_2 = 0; the pairing lemma holds verbatim whenever Q_1 is a unit (an odd Lucas binomial)",
+  "kind": "IDENTITY",
+  "payoff": "The general first-turn shape of the exact half for any pencil; the next step named is the valuation of Q_0 for even x even words.",
+  "provenance": [
+   {
+    "anchor": "`Q = Q_0 + T_1Q_1 + T_1²Q_2`",
+    "commit": "04203458",
+    "date": "2026-10-17",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "M": {
+    "range": "multiplicities 0, 1, 2 (a double = an antipodal pair)",
+    "role": "unsigned multiset of Z/h"
+   },
+   "Q": {
+    "range": "R",
+    "role": "first-turn rung-two minor"
+   },
+   "R": {
+    "range": "R = Z[zeta_N]/(2) = F_2[eps]/eps^h, y = zeta = 1 + eps, h = N/2",
+    "role": "first-turn ring"
+   },
+   "T_1": {
+    "range": "R",
+    "role": "e_1 of the singles"
+   }
+  },
+  "verified_how": "harness experiments/o026tl_minor_quadratic_in_T1.py (~1 s; against the direct minor on 300 random pencils and multisets at h = 16)"
+ },
+ "M.first_turn_octave_law": {
+  "area": "framework",
+  "edges": [
+   {
+    "kind": "uses",
+    "to": "M.lucas_criterion"
+   },
+   {
+    "fence": "same first-turn digit calculus of framework 362-363: shells of one layer vs agreement of two layers an octave apart",
+    "kind": "kin",
+    "to": "M.first_turn_shell_law"
+   }
+  ],
+  "expr": "if bit s of j is 0: e_{j+2^s}(M) = e_j(M) mod eps^{2^s}, with digit 2^s equal to bit_s(n_1) (n_1 = number of odd exponents of M); and e_{a+2^s} = e_a e_{2^s} mod eps^{2^s+2} when bit s of a is 0 (Lucas makes T_{2^s+u} = T_{2^s} T_u mod eps^{2^s+u+1}). So a <y>-ratio between rows of a pencil of offset 2^s lies in <y^{2^s}>, and at the half period only the units {1, y^{h/2}} occur",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "|M| = h - 1, multiset of Z/h with multiplicities <= 2, every 2-power conductor. The half-period defect T_{h/2+u} - T_{h/2}T_u has minimal valuation exactly h/2 + u + 1 and depends only on the fold M mod h/2 [T at h = 8, 16]; the '32x half-period enhancement' (fraction 1/33 vs 2^-7 at h = 16) is this law plus coarse digits. The full factorisation e_j = prod e_{2^s} is false (M.binary_factorisation_of_records)",
+  "kind": "IDENTITY",
+  "payoff": "Explains the dead pencils of offset 2^s (their rows agree on 2^s digits); generalises framework 331's 'live rows agree mod eps^{2^13}'.",
+  "provenance": [
+   {
+    "anchor": "`e_{j+2^s} − e_j = Σ_{u ⊆ j}T_{u+2^s} ∈ ε^{2^s}R`",
+    "commit": "c0367f9b",
+    "date": "2026-10-17",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "e_{a+2^s} ≡ e_a·e_{2^s} mod ε^{2^s+2}",
+    "commit": "c0367f9b",
+    "date": "2026-10-17",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "the digit `h/2 + k` of the top half depends only on `M mod 2^{bitlength(k+1)}`",
+    "commit": "c0367f9b",
+    "date": "2026-10-17",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "M": {
+    "range": "multiplicities 0, 1, 2 (a double = an antipodal pair)",
+    "role": "unsigned multiset of Z/h"
+   },
+   "R": {
+    "range": "R = Z[zeta_N]/(2) = F_2[eps]/eps^h, y = zeta = 1 + eps, h = N/2",
+    "role": "first-turn ring"
+   },
+   "e_j": "O.e_j",
+   "n_1": {
+    "range": "0..h-1",
+    "role": "number of odd exponents of M"
+   }
+  },
+  "verified_how": "harness experiments/o026tb_odd_law_half_period.py (~4 min; exact for every s, j at h = 8, 16)"
+ },
+ "M.first_turn_shell_law": {
+  "area": "framework",
+  "edges": [
+   {
+    "kind": "uses",
+    "to": "M.lucas_criterion"
+   },
+   {
+    "fence": "both read the first-turn digits of a record through Lucas (up-set parities); this gives the image size of each layer",
+    "kind": "kin",
+    "to": "M.depth_theorem"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "95327f8d",
+    "file": "experiments/o026ta_first_turn_images.py",
+    "kind": "COMPUTATION",
+    "measures": "image size of every first-turn record e_j(M)",
+    "null": "uniform on the image",
+    "scale": "exhaustive: 1,016 unsigned configurations at h = 8, 4,969,152 at h = 16",
+    "verdict": "exactly 2^{h - d(j)} elements for every j"
+   },
+   {
+    "commit": "441c182c",
+    "file": "experiments/o026tc_first_turn_entropy.py",
+    "kind": "COMPUTATION",
+    "measures": "Shannon, collision and min-entropy of each first-turn layer",
+    "null": "uniform on the image",
+    "scale": "exhaustive at h = 8, 16",
+    "verdict": "within 1.3 bits of uniform in Shannon entropy, up to 5.4 bits below in min-entropy: Shannon-uniform, min-entropy-cold"
+   }
+  ],
+  "expr": "in R = F_2[eps]/eps^h, for an unsigned multiset M of Z/h of size h - 1: j even, v = v_2(j): digits 1 .. 2^v - 1 of e_j(M) vanish identically (e_j(M) in 1 + eps^{2^v} R); j odd with b trailing ones, H = 2^b: e_j(M) = y^{sum M} mod eps^H. Hence the first-turn image of e_j has exactly 2^{h - d(j)} elements, d(j) = 2^{v_2(j)} (j even), 2^b - b (j odd: 1, 2, 5, 12 for b = 1..4); e_{h-1}(M) = y^{sum M}",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "every 2-power conductor, first turn (mod 2) only; proofs by the Lucas transform (framework 343.1), reversal e_{n-k}(M) = y^{sum M} e_k(-M) and the even law. Corrects framework 361.3's conjecture that only the top record and its neighbours are coarse: the coarse statistics are the shells of the layer index (the middle record e_{h/2} is as coarse as the product)",
+  "kind": "IDENTITY",
+  "payoff": "Quantifies the first-turn blindness of every record; the exact half's digit calculus starts here.",
+  "provenance": [
+   {
+    "anchor": "digits `1, …, 2^v − 1` of `e_j(M)` vanish identically",
+    "commit": "95327f8d",
+    "date": "2026-10-17",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "for every `j` with `b` trailing ones",
+    "commit": "c0367f9b",
+    "date": "2026-10-17",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "§361 conjectured that the only coarse first-turn readings are the top and its neighbours. False",
+    "commit": "95327f8d",
+    "date": "2026-10-17",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "M": {
+    "range": "multiplicities 0, 1, 2 (a double = an antipodal pair)",
+    "role": "unsigned multiset of Z/h"
+   },
+   "R": {
+    "range": "R = Z[zeta_N]/(2) = F_2[eps]/eps^h, y = zeta = 1 + eps, h = N/2",
+    "role": "first-turn ring"
+   },
+   "e_j": "O.e_j",
+   "h": {
+    "range": "h = N/2, a power of 2",
+    "role": "half conductor"
+   }
+  },
+  "verified_how": "harnesses experiments/o026ta_first_turn_images.py (~60 s) and o026tb_odd_law_half_period.py (~4 min), exhaustive at h = 8, 16; the odd law upgraded from census to proof in framework 363"
+ },
+ "M.first_turn_unit_law_model_minor": {
+  "area": "framework",
+  "edges": [
+   {
+    "fence": "framework 385.2 reads 381-383 as the 2-power analogue of Frenkel's ramified-prime proof of Chebotarev's lemma: the minor's leading term at the ramified place is a unit times ebar_1",
+    "kind": "kin",
+    "to": "K.combinatorics.safety_is_chebotarev_at_prime_power_order"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "f426c24d",
+    "file": "experiments/o026ti_first_turn_unit_law.py",
+    "kind": "COMPUTATION",
+    "measures": "v(Dbar(M)) against v(ebar_1(M))",
+    "null": "none (an identity)",
+    "scale": "all 784 multisets at h = 8, all 4,343,160 at h = 16",
+    "verdict": "equal everywhere; zero sets 56 and 11,440, the paired multisets"
+   }
+  ],
+  "expr": "for the model minor Dbar = e_n e_{n-3} - e_{n-2} e_{n-1} (n = h/2) on multisets M of Z/h of size h - 2: v(Dbar(M)) = v(ebar_1(M)) in R = F_2[eps]/eps^h, i.e. Dbar = ebar_1 x (unit), with ebar_1(M) = sum over the singles of y^m, zero iff M has no singles",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "every 2-power h >= 4 (proved in framework 382-383 from the odd Lucas lemma; Xi = C(2nu - 1, nu)^2 = 1 mod eps); the horizon MODEL minor only (positions n, n - 2), not the prize's true minor (O.true_horizon_minor)",
+  "kind": "IDENTITY",
+  "payoff": "Reduces the exact half of the model monomial pencil to a first-turn valuation law at the ramified place.",
+  "provenance": [
+   {
+    "anchor": "`v(D̄(M)) = v(ē_1(M))` for every multiset `M` of `Z/h`",
+    "commit": "f426c24d",
+    "date": "2026-10-17",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "Dbar": {
+    "range": "R",
+    "role": "first turn of the model minor"
+   },
+   "M": {
+    "range": "multiplicities 0, 1, 2 (a double = an antipodal pair)",
+    "role": "unsigned multiset of Z/h"
+   },
+   "R": {
+    "range": "R = Z[zeta_N]/(2) = F_2[eps]/eps^h, y = zeta = 1 + eps, h = N/2",
+    "role": "first-turn ring"
+   }
+  },
+  "verified_how": "harness experiments/o026ti_first_turn_unit_law.py (~30 s; exhaustive at h = 8, 16); proof for all h in framework 382-383 (harnesses o026tj, o026tk)"
+ },
  "M.five_point_odd_part_lemma": {
   "area": "framework",
   "expr": "committee S of five chiral points at level n, G_5^{(a)} the certificate with x_a -> -x_a, e*(a) the largest pair energy 2^{v_2(k_a - k_b)} of a that occurs an ODD number of times among its four chords:  v(G_5 - G_5^{(a)}) = v(G_5) + n - e*(a);  if every multiplicity is even, v(G_5 - G_5^{(a)}) >= v(G_5) + n",
@@ -775,6 +1591,58 @@
    }
   },
   "verified_how": "proved on the page (framework section 114); experiments/o026jd_five_point_odd_part.py (10 s): equality on 400 + 150 cases at 64, 128 and the bound on the all-even cases"
+ },
+ "M.fold_telescope_distinct_ratios": {
+  "area": "framework",
+  "edges": [
+   {
+    "fence": "both telescope one fold per level: the earlier one counts configurations by carry word, this one distinct ratios through pair-rich witnesses -- different counted objects",
+    "kind": "kin",
+    "to": "M.family_telescope"
+   },
+   {
+    "kind": "uses",
+    "to": "M.clique_layer_count"
+   },
+   {
+    "kind": "about",
+    "to": "Q.sr_square_root_lemma"
+   }
+  ],
+  "expr": "B(N, r) <= T(N, r) + B(N/2, ceil(r/2)) for a line one-class mod 2 (B distinct bad ratios, T those of pair-poor witnesses); for the monomial pencil of offset 2^14: B <= C(128,65) + sum over N = 256, 512, ..., 2^20 of T(N, N/128 + 1); rotation by mu_{N/64} fixes every ratio and acts freely on the odd-size error sets, so each level may carry 2^{rem+1} witness configurations: 2^125.94 (BN254), 2^127.62 (BLS12-381), against |S_N| <= C(N, N/2 - r_N) (2^251.57 at N = 256)",
+  "holds_in": [
+   "G.prize_deployed"
+  ],
+  "holds_when": "one-class lines (mu = 14 for the monomial pencil); a witness whose agreement set holds >= k/2 full antipodal pairs is a union of pairs and folds to a witness of the halved line at rung ceil(r/2) with the same ratio; every top stratum is the same problem -- pair-poor agreement sets of size N/2 + N/128 + 1, N/128 window minors, random weight ~2^{-0.98 N}",
+  "kind": "RECURRENCE",
+  "payoff": "Reduces the one-class safety half to one pair-poor top stratum per level plus the counted base -- the shape a closing proof for one-class lines would take.",
+  "provenance": [
+   {
+    "anchor": "`B(N, r) ≤ T(N, r) + B(N/2, ⌈r/2⌉)`",
+    "commit": "4039aaec",
+    "date": "2026-10-18",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "B": {
+    "range": "non-negative integers",
+    "role": "distinct bad ratios"
+   },
+   "N": {
+    "range": "256 .. 2^20",
+    "role": "level"
+   },
+   "T": {
+    "range": "non-negative integers",
+    "role": "distinct ratios of pair-poor witnesses"
+   },
+   "r": "O.rung"
+  },
+  "verified_how": "harness experiments/o026tv_telescope_targets.py (<1 s; arithmetic); the fold step on the page (framework 392.1, 394)"
  },
  "M.four_odd_law": {
   "area": "framework",
@@ -841,6 +1709,165 @@
    }
   },
   "verified_how": "proved on the page from the conjugation parity lemma (framework section 66, restated sections 71, 113); experiments/o026hf_conjugation_parity.py (15 s) exact on all 2816 configurations at level 32 and samples at 64, 128 (N = 5, 7, 9)"
+ },
+ "M.free_row_pencil_closed_form": {
+  "area": "framework",
+  "edges": [
+   {
+    "fence": "the chain's Theorem A family at D = {x_0} (sixty-three cliques with one hole at rung 8193) is this pencil's certificate set; Theorem A proves exactness in characteristic 0, framework 356 writes out the window ratio",
+    "kind": "kin",
+    "to": "M.contracted_two_term_lines"
+   },
+   {
+    "fence": "both make a pencil's bad set a set of distinct symmetric-function values; here for the point-factor pencil",
+    "kind": "kin",
+    "to": "M.pencil_realization"
+   }
+  ],
+  "expr": "O026 123(b)'s free-row pencil is the monomial pencil of offset m l_0 times the point factor: words (x^a (1 + x_0 x), x^{a + m l_0}(1 + x_0 x)); with Y = X^{l_0}, C = ctilde(Y)(1 + x_0 X) gives C * V_T = ctilde(Y) f_G(Y) on T = G minus {x_0}, so gamma(G) = -(ctilde_1 * f_G)_k / (ctilde_2 * f_G)_k (= -f_{k-s_1}(G) / f_{k-s_2}(G) for ctilde_i = Y^{s_i}); every 63-coset union G containing x_0's coset is a witness: C(127,62) = C_1 configurations",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "any field containing mu_n; l_0 = 8192, 128 cosets, a window of l_0 + 1 positions with one multiple k l_0. Corrections in the text: 346.3 / 348.2's 'a second residue class costs a second tooth' is false for the defect's own factor ((1 + x_0 X) F_{coset minus x_0} = 1 - xi Y is a comb, 356.3); 356.4-5's 'two points put two teeth under the ruler, census maximal at one defect point' is false (a tooth is shaped, rank one: a word with one point per coset is free on each carried family, 357.3)",
+  "kind": "IDENTITY",
+  "payoff": "Gives the census-bearing pencil a closed form: its ratio is a ratio of two linear forms in the base locator, so the comb-mechanism safety reduces to the characteristic-zero statement (E).",
+  "provenance": [
+   {
+    "anchor": "the monomial pencil of offset `mℓ₀` times the linear factor of the missing point",
+    "commit": "d52ad777",
+    "date": "2026-10-17",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "The second class of the point factor `(1 + x₀X)` is absorbed by the block",
+    "commit": "d52ad777",
+    "date": "2026-10-17",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "§356.4 claimed a word carrying two points",
+    "commit": "5f0946ce",
+    "date": "2026-10-17",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "G": {
+    "range": "unions of cosets of mu_8192",
+    "role": "63-coset union"
+   },
+   "gamma": {
+    "range": "F",
+    "role": "ratio of the line"
+   },
+   "l_0": {
+    "range": "8192",
+    "role": "hole period"
+   },
+   "x_0": {
+    "range": "mu_n",
+    "role": "the defect point"
+   }
+  },
+  "verified_how": "symbolic on the page (framework 356 item 2; corrections 356.3 and 357.3); no harness"
+ },
+ "M.free_row_pencil_distinct_ratios": {
+  "area": "framework",
+  "edges": [
+   {
+    "kind": "uses",
+    "to": "M.free_row_pencil_closed_form"
+   },
+   {
+    "fence": "both are attack-side distinctness statements: this one for the free-row census at rung 8193 by counting the adversary's freedom at every large prime, (star') for the two-term line at rung 8192 by lattice enumeration at one prime",
+    "kind": "kin",
+    "to": "M.star_prime_distinctness_at_bls12_381"
+   }
+  ],
+  "expr": "for every prime p > 2^249: #{bad pairs of forms (l_1, l_2) in F_p^63 x F_p^63} <= [2 C(|Y|, 2) + |Y|] p^125 < p^126 with |Y| = C(128,62), so all but a fraction <= 2^248.4 / p <= 2^-4 of free-row pencils gamma_T = -l_1(W) / l_2(W) have all C(128,62) ratios finite and pairwise distinct",
+  "holds_in": [
+   "G.prize_deployed"
+  ],
+  "holds_when": "given O026 123(b)'s free-row pencil with all r + 1 = 63 coefficients of l_1, l_2 free; Schwartz-Zippel on quadrics and hyperplanes; existence over pencils, not a statement about a specified pencil; the same count covers any family with pairwise independent window vectors and 2|F|^2 < p. This is the rung-8193 census's distinctness; the rung-8192 two-term-line distinctness is the separate (star') statement",
+  "kind": "INEQUALITY",
+  "payoff": "Discharges 'given distinctness' for the attack-side census at rung 8193 at every prime above 2^249, with no equidistribution input.",
+  "provenance": [
+   {
+    "anchor": "for which the free-row pencil of item 1 has all `C(128, 62)` ratios finite and pairwise distinct",
+    "commit": "f8616f3a",
+    "date": "2026-10-17",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "W": {
+    "range": "leading coefficient 1",
+    "role": "base locator of a 62-set of mu_128"
+   },
+   "l_i": {
+    "range": "F_p^63",
+    "role": "linear forms in the base locator"
+   },
+   "p": {
+    "range": "p = 1 mod N (256-bit prize fields named)",
+    "role": "prime"
+   }
+  },
+  "verified_how": "on the page, framework 351 item 3: a counting argument, no harness"
+ },
+ "M.frobenius_shift_on_kummer_fibre": {
+  "area": "framework",
+  "edges": [
+   {
+    "fence": "the capacity line whose folding mechanism this identity is",
+    "kind": "kin",
+    "to": "L.gg25_optimal_gaps"
+   },
+   {
+    "fence": "folded RS codes",
+    "kind": "kin",
+    "to": "L.folded_rs_ring"
+   }
+  ],
+  "expr": "p = 1 mod n, omega of exact order n' | n, c with c^{(p-1)/n'} = omega: in F_p[X]/(X^{n'} - c) (a field F_{p^{n'}}), f(X)^p = f(omega X) for every f in F_p[X]; on the split fibre over 1 (the domain mu_n) f^p = f",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "Guruswami-Rudra's folding identity read as Artin reciprocity on the Kummer cover X -> X^n (the Frobenius at the inert place T = c is the power-residue symbol); checked at (p, n') = (97, 32), (257, 256), (7681, 512), (12289, 1024); a square c halves the orbit. Folded-RS proofs meet p only as a residue-field size. Framework 390.2 also cites [JLR26] among the capacity proofs using it; [JLR26] is withdrawn (L.jlr26_withdrawn) and the mechanism stands on [GG25] and Guruswami-Kopparty",
+  "kind": "IDENTITY",
+  "payoff": "Explains why capacity theorems never see the prime and what Frobenius does on the domain (nothing).",
+  "provenance": [
+   {
+    "anchor": "`f(X)^p ≡ f(ωX) mod (X^{n'} − c)`",
+    "commit": "7b0dfdd3",
+    "date": "2026-10-18",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "f": {
+    "range": "F_p[X]",
+    "role": "polynomial"
+   },
+   "omega": {
+    "range": "mu_n",
+    "role": "root of unity of order n'"
+   },
+   "p": {
+    "range": "p = 1 mod N (256-bit prize fields named)",
+    "role": "prime"
+   }
+  },
+  "verified_how": "harness experiments/o026tq_kummer_shift_dichotomy.py (~3 s)"
  },
  "M.hole_square_identity": {
   "area": "framework",
@@ -1029,6 +2056,110 @@
    }
   },
   "verified_how": "measured at N = 7 (experiments/o026jk_reduction_to_seeds.py, 15 s; exhaustive tables of o026jj; o026jm for the tie chain); refuted as an N-uniform statement by experiments/o026qn_bridge_excess.py"
+ },
+ "M.level128_prime_ideal_lambda1": {
+  "area": "framework",
+  "edges": [
+   {
+    "kind": "specializes",
+    "provenance": [
+     {
+      "anchor": "no signed configuration of weight `w < p^{2/φ(N')}` has a vanishing first record modulo `𝔭`",
+      "commit": "244c32f1",
+      "date": "2026-10-17",
+      "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.transfer_mass_floor",
+    "verified_how": "the |J| = 1 case of the same inequality (Parseval, AM-GM, p | N(alpha)), re-derived in framework 368 without citing the orthocentre note"
+   },
+   {
+    "fence": "the same canonical-embedding floor lambda_1 >= sqrt(d) N(I)^{1/d}, read in the power basis of a 2-power cyclotomic field where the embedding is an isometry up to sqrt(phi)",
+    "kind": "kin",
+    "to": "M.lambda1"
+   },
+   {
+    "fence": "the same floor w >= p^{2/d} for ternary vectors; this node states it for signed configurations at levels 128 / 256 / 512 and adds the place count",
+    "kind": "kin",
+    "to": "M.weight_floor"
+   },
+   {
+    "fence": "both read the named-prime accident as membership in the prime ideal (p, zeta - r); this node adds its minimum for the named fields",
+    "kind": "kin",
+    "to": "K.lattice.the_named_prime_count_is_an_ideal_lattice"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "c0dbbc6a",
+    "file": "experiments/o026sz_level128_lattice.py",
+    "kind": "COMPUTATION",
+    "measures": "lambda_1 of the level-128 prime ideal (p, zeta_128 - r) for BabyBear, Goldilocks, BN254, BLS12-381 and a control prime",
+    "null": "the Gaussian heuristic (~30.5)",
+    "scale": "complete enumeration on a BKZ-20 basis to squared norm 128; five fields",
+    "verdict": "BabyBear and Goldilocks resonant (lambda_1^2 = 7); the 256-bit fields have no vector of squared norm <= 128 (BKZ shortest ~36.9)"
+   },
+   {
+    "commit": "08f976db",
+    "file": "experiments/o026te_prime_axis_spectroscopy.py",
+    "kind": "COMPUTATION",
+    "measures": "layer-one, -two and -three accidents of the records of pair-free 7-subsets of mu_32 (1,464,320 sets) against lambda_1 of each prime",
+    "null": "Poisson with mean |S|/(32 p)",
+    "scale": "1,147 primes p = 1 mod 32 in [10^4, 4*10^5] (full scan in scratch spectro.py; harness: 81 primes)",
+    "verdict": "layer one exactly as the norm bound predicts (none at the 383 primes with lambda_1^2 >= 8); layers 2, 3 Poisson with dispersion ~1, uncorrelated with lambda_1"
+   }
+  ],
+  "expr": "lambda_1(Lambda_r) >= p^{1/phi(N')} (the norm bound: Parseval + AM-GM + p | N(alpha)); at level N' = 128: lambda_1 >= 15.59 (BN254 scalar), >= 15.80 (BLS12-381 scalar), superseding the BKZ-certified > 11.31; lambda_1 = sqrt 7 for BabyBear and Goldilocks (explicit 7- and 4-term vanishing sums of 128th roots of unity mod p, above their floors 1.40, 2.00). Corollaries for 256-bit p: no signed configuration of weight < p^{2/phi} has a vanishing first record mod the prime -- weight <= 255 at level 128 (every signed subset), <= 15 at 256, <= 3 at 512; an element of l2-norm H lies in at most floor(phi log2 H / log2 p) of the phi places (the level-256 rung-two minor, height ~2^117, in at most 29 of 64)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "p = 1 mod N' (N' = 2^k), r a primitive N'-th root of unity mod p, power basis of Z[zeta_{N'}]; the inequality is M.transfer_mass_floor at |J| = 1 (any prime, any level). Its weak form came first (framework 349: p > 2^{N'(N'+1)/2} => no accident at level N', which covers only conductors <= 16 at 2^256). The minor's height 2^117 (not 2^122) is the CLT size of its antipodal-imbalance vector (framework 376.4, which lowers 368's 31 places to 29). The BKZ-20 shortest vector (~36.9) and the Gaussian heuristic (~30.5) are upper-side figures; lambda_1 for the 256-bit fields is not pinned",
+  "kind": "INEQUALITY",
+  "payoff": "Closes layer one (every signed subset) at level 128 for every 256-bit prime with no computation, and fixes the resonance measure of the named fields: the prize fields are generic at level 128, the small STARK fields resonant.",
+  "provenance": [
+   {
+    "anchor": "no signed configuration of weight `w < p^{2/φ(N')}` has a vanishing first record modulo `𝔭`",
+    "commit": "244c32f1",
+    "date": "2026-10-17",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "has `λ₁² = 7` for BabyBear and Goldilocks",
+    "commit": "c0dbbc6a",
+    "date": "2026-10-17",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "sees at level `N'` exactly the exact half's witnesses and no accident, at every one of its primes `𝔭`",
+    "commit": "1923a734",
+    "date": "2026-10-17",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "H": {
+    "range": "positive reals",
+    "role": "l2-norm of an element"
+   },
+   "Lambda_r": "O.prime_ideal_lattice",
+   "lambda_1": {
+    "range": "l2 norm",
+    "role": "first minimum"
+   },
+   "p": {
+    "range": "p = 1 mod N (256-bit prize fields named)",
+    "role": "prime"
+   },
+   "phi": {
+    "range": "powers of 2",
+    "role": "phi(N') = N'/2"
+   }
+  },
+  "verified_how": "harness experiments/o026td_norm_bound.py (~90 s, fpylll for the small fields): Parseval checked numerically on 40+ cases, BabyBear/Goldilocks relation vectors recomputed, p | N(alpha) by resultant with Phi_128; the computed values from o026sz (~100 s); corollaries on the page (framework 368)"
  },
  "M.level64_seven_point_excess_census": {
   "area": "framework",
@@ -1380,6 +2511,53 @@
   },
   "verified_how": "measured (framework sections 67, 108, 130), experiments/o026jt_octave_identity.py (5 s) and o026hg_lighthouse.py (15 s)"
  },
+ "M.odd_lucas_lemma": {
+  "area": "framework",
+  "edges": [
+   {
+    "kind": "uses",
+    "to": "M.lucas_criterion"
+   },
+   {
+    "fence": "the step P_l = sigma_l(P_1) mod eps^{v+1} is the statement that odd sigma_l act trivially at that depth of the ramification filtration",
+    "kind": "kin",
+    "to": "M.ramification_filtration_jumps_at_octaves"
+   }
+  ],
+  "expr": "for S in Z/h of even size, z_m = y^m + 1, T_k = e_k(z): v(T_{2i+1}) > v(T_1) for every i >= 1 -- from the exact characteristic-two identity T_{2i+1} = sum_{j=0}^{2i} T_j p_{2i+1-j} and p_{2r+1} in eps^{v+1} R for r >= 1 (odd power sums of y^m - 1 beyond the first are Galois conjugates of the first and cancel in pairs)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "R = F_2[eps]/eps^h, any 2-power h, |S| even; no induction. P_l = sigma_l(P_1) = P_1 mod eps^{v+1} for odd l, and the number of odd submasks of 2r + 1 >= 3 is even",
+  "kind": "INEQUALITY",
+  "payoff": "The one valuation inequality on which the unit law and the pairing lemma rest.",
+  "provenance": [
+   {
+    "anchor": "so `v(T_{2i+1}) > v(T_1)` for all `i ≥ 1`",
+    "commit": "d14dff97",
+    "date": "2026-10-17",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "R": {
+    "range": "R = Z[zeta_N]/(2) = F_2[eps]/eps^h, y = zeta = 1 + eps, h = N/2",
+    "role": "first-turn ring"
+   },
+   "T_k": {
+    "range": "R",
+    "role": "elementary symmetric functions of the z_m"
+   },
+   "p_r": {
+    "range": "R",
+    "role": "power sums of the z_m"
+   }
+  },
+  "verified_how": "harnesses experiments/o026tj_unit_law_proof.py (~4 s; all 22,818 even subsets of Z/16) and o026tk_odd_lucas_lemma.py (~20 s; the same plus 600 random at h = 32, 64); proof on the page (framework 383)"
+ },
  "M.odd_part_two_turns": {
   "area": "framework",
   "edges": [
@@ -1483,6 +2661,99 @@
   },
   "verified_how": "measured (framework section 116 claim 4), experiments/o026jf_antipodal_factorisation.py (6 s)"
  },
+ "M.one_point_family_matrix_pencil": {
+  "area": "framework",
+  "edges": [
+   {
+    "fence": "both make the census a count of distinct values of a pencil on a family; this one through the Kronecker form of the matrix pencil",
+    "kind": "kin",
+    "to": "M.pencil_realization"
+   },
+   {
+    "kind": "about",
+    "to": "Q.fold_loses_nothing_and_step_B"
+   }
+  ],
+  "expr": "on a one-point family {E' u {x}} the window rows are M_i f' (M_i the (l_0+1) x 63 polyphase matrices of the deconvolved words, f' the 62-set locator): #{distinct ratios on the family} = #{gamma in F u {inf} : K_gamma meets V}, K_gamma = ker(M_1 - gamma M_2); a regular pencil gives <= 63 ratios per family (<= 63 * 2^20 in all); a singular pencil of corank kappa sweeps a rational scroll of dimension kappa + 1 (kappa = 62 the free row, hyperplanes; kappa = 61 quadric hypersurfaces); a word with c residue classes has polyphase rank <= 2c, so kappa >= 63 - 2(c_1 + c_2) on every family",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "any field; one-point families; only accumulation over the 2^20 one-point families threatens the margin. The quantitative (E) in this form: a codimension-c subspace of F^63 containing many 62-subset locators must be a level set of the coarse statistics",
+  "kind": "IDENTITY",
+  "payoff": "Turns the census into a Kronecker/scroll count: the quantitative (E) asks which quadrics and hyperplanes contain many 62-subset locators.",
+  "provenance": [
+   {
+    "anchor": "#{distinct ratios on the family} = #{γ ∈ F ∪ {∞} : K_γ ∩ 𝓥 ≠ ∅}",
+    "commit": "6274484f",
+    "date": "2026-10-17",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "M_i": {
+    "range": "(l_0+1) x 63",
+    "role": "polyphase matrix of a deconvolved word"
+   },
+   "f'": {
+    "range": "F^63",
+    "role": "62-set locator"
+   },
+   "gamma": {
+    "range": "F u {inf}",
+    "role": "ratio"
+   }
+  },
+  "verified_how": "symbolic on the page (framework 360); no harness"
+ },
+ "M.pairing_lemma_model_minor": {
+  "area": "framework",
+  "edges": [
+   {
+    "fence": "Lam-Leung for one record (vanishing iff antipodally balanced); here the same conclusion for a 2x2 minor of records",
+    "kind": "kin",
+    "to": "M.record_is_a_vanishing_sum_of_roots_of_unity"
+   }
+  ],
+  "expr": "N = 2^k, h = N/2, E in mu_N of size h - 2, n = h/2: e_n(E) e_{n-3}(E) = e_{n-2}(E) e_{n-1}(E) in Q(zeta_N) <=> E is a union of antipodal pairs; exact witnesses C(h, h/2 - 1) (56, 11,440, ..., C(128,63)), with distinct ratios",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the horizon MODEL minor (positions differing by 2), every 2-power conductor; more generally at (t, n), n = 2 nu, whenever C(t/2, nu-1) C(t/2-1, nu-1) + C(t/2, nu) C(t/2-1, nu-2) is odd. NOT the prize's true horizon minor e_{2n}e_{2n-3} - e_{2n-4}e_{2n+1} (O.true_horizon_minor): calling it the prize's minor (framework 381, 383) and the consequence that the horizon exact half of the monomial pencil is closed (383.4) are withdrawn in 389",
+  "kind": "IDENTITY",
+  "payoff": "Complete exact-half theorem for the model minor, proved from the ramified place alone; the template for the true-minor induction.",
+  "provenance": [
+   {
+    "anchor": "a configuration `E ⊂ μ_N` of size `h − 2`, and `n = h/2`",
+    "commit": "d14dff97",
+    "date": "2026-10-17",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "**[X] §389: the minor of §§381–383 is the horizon *model* minor",
+    "commit": "2aaf4a53",
+    "date": "2026-10-18",
+    "file": "STATE.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "E": {
+    "range": "subsets of mu_N",
+    "role": "configuration"
+   },
+   "N": {
+    "range": "2-powers",
+    "role": "conductor"
+   },
+   "e_j": "O.e_j"
+  },
+  "verified_how": "harnesses experiments/o026ti, o026tj, o026tk (unit law, its proof, the odd Lucas lemma); proof on the page (framework 383); census at h = 8..256"
+ },
  "M.parity_polynomial_fourth_power": {
   "area": "framework",
   "edges": [
@@ -1584,6 +2855,165 @@
   },
   "verified_how": "on the page (framework section 69); experiments/o026hj_turn_expansion.py"
  },
+ "M.richness_theorem_symmetric_functions": {
+  "area": "framework",
+  "edges": [
+   {
+    "fence": "both read the window minors as polynomials in the elementary symmetric functions of a subset; this is the vanishing (independence) statement for them",
+    "kind": "kin",
+    "to": "K.combinatorics.the_minors_are_rectangular_schur_functions"
+   },
+   {
+    "kind": "about",
+    "to": "Q.fold_loses_nothing_and_step_B"
+   }
+  ],
+  "expr": "P(e_1(S), ..., e_r(S)) = 0 for every r-subset S of an n-point set Omega and total degree of P <= n - r  =>  P = 0",
+  "holds_in": [
+   "G.general"
+  ],
+  "holds_when": "any field, any n-point set Omega, 1 <= r <= n; proof: P times the Vandermonde has degree < n in each variable and vanishes on the grid Omega^r. Qualitative only: a nonzero quadric can vanish on a positive fraction (f'_62^2 = c on 1/64 of the one-point family), so the quantitative (E) stays open",
+  "kind": "IDENTITY",
+  "payoff": "Makes 357's freeness criterion unconditional and gives the qualitative bottom statement (E) at every level and prime: no pencil quadric vanishes on all 62-subsets of 127 points (degree 65 allowed), nor at level 256 (degree up to 130).",
+  "provenance": [
+   {
+    "anchor": "impose independent conditions on polynomials of degree at most `n − r` in the elementary symmetric functions",
+    "commit": "f9bb3581",
+    "date": "2026-10-17",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "Omega": {
+    "range": "n points of a field",
+    "role": "point set"
+   },
+   "P": {
+    "range": "total degree <= n - r",
+    "role": "polynomial in the elementary symmetric functions"
+   },
+   "e_i": "O.e_j"
+  },
+  "verified_how": "two-line proof on the page (framework 358); no harness"
+ },
+ "M.second_moment_accident_bound": {
+  "area": "framework",
+  "edges": [
+   {
+    "fence": "that claim: the second moment of agreement overlaps is blind at capacity; here the second moment is of the minor's value distribution at one prime -- different objects, same tool",
+    "kind": "kin",
+    "to": "K.coding.second_moment_blind"
+   },
+   {
+    "fence": "a large-values / mean-square estimate for a Weyl sum over the domain, in the earlier self-averaging frame",
+    "kind": "kin",
+    "to": "M.sa_is_large_values"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "422db9fc",
+    "file": "experiments/o026th_weyl_strata32.py",
+    "kind": "COMPUTATION",
+    "measures": "normalised Weyl maxima max_{a != 0} |Phi_k(a)| / sqrt(n_k) of the minor per singles stratum",
+    "null": "complex-Gaussian maximum over p frequencies, random-map baseline 3.04-3.12",
+    "scale": "conductor 16 (135 primes, harness o026tg) and 32 (30 primes, 1,500 configurations per stratum; 73 primes in scratch)",
+    "verdict": "every stratum at the baseline at conductor 32; the conductor-16 two-pairs coherence (14.85) is a small-family effect, so 378.3's 'the stratum's Weyl sum can reach its size' is withdrawn"
+   }
+  ],
+  "expr": "#acc(p) = h(0) <= sqrt(sum_v h(v)^2) = sqrt(|S| + C), C = #{(E, E') : E != E', D(E) = D(E')}; #acc = |S|/p + p^{-1} sum_{a != 0} Phi(a) with Phi(a) = sum_{E in S} psi(a D(E)); so #acc < 2^128 follows from C <= 2^256 - 2^252 (random C = |S|^2/p = 2^248): the minor map at most 2^8 times as clumped as uniform, i.e. sum_{a != 0} |Phi(a)|^2 <= 16 p |S|; Cauchy-Schwarz gives #{distinct values} >= p / C_clump",
+  "holds_in": [
+   "G.prize_deployed"
+  ],
+  "holds_when": "S the 126-subsets of mu_256 (|S| = 2^252), p ~ 2^256: the level-256 one-minor form, i.e. the rung-8192 statement (framework 392); framework 288's height average does NOT transfer to C (E_p[C] <= 2^282 > 2^256). Replaces framework 377.3's uniform Weyl-maximum hypothesis (M.uniform_weyl_maximum_bound), which is unattainable",
+  "kind": "INEQUALITY",
+  "payoff": "The statement analytic methods are built for (mean-square cancellation with a factor 16); still open at one prime.",
+  "provenance": [
+   {
+    "anchor": "#acc ≤ √(Σ_vh(v)²) = √(|S| + C)",
+    "commit": "422db9fc",
+    "date": "2026-10-17",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "#{ionized cells} = #{γ : n_γ > 0}",
+    "commit": "f5cfc008",
+    "date": "2026-10-17",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "D": "O.true_horizon_minor",
+   "S": {
+    "range": "126-subsets of mu_256",
+    "role": "the slice of configurations"
+   },
+   "h(v)": {
+    "range": "non-negative integers",
+    "role": "fibre size of the minor map"
+   },
+   "p": {
+    "range": "p = 1 mod N (256-bit prize fields named)",
+    "role": "prime"
+   }
+  },
+  "verified_how": "on the page (framework 379.3, 380.1, 354); measurements by harnesses experiments/o026tg_weyl_strata16.py and o026th_weyl_strata32.py (seconds)"
+ },
+ "M.second_turn_sheet_formula": {
+  "area": "framework",
+  "edges": [
+   {
+    "fence": "the same linearisation of sign (sheet) flips with one-point amplitudes, F(delta) = C + 2 sum delta_i R(x_i) mod q^{2h} in the earlier digital Littlewood-Offord frame, here mod 4 on the unsigned multiset; not checked to be the same identity",
+    "kind": "kin",
+    "to": "M.sign_linearization"
+   },
+   {
+    "fence": "both decompose a record linearly along a partition of the configuration: pairs vs core there, sheets here",
+    "kind": "kin",
+    "to": "M.peeling"
+   }
+  ],
+  "expr": "for E = E_0 u (-E_1) with unsigned multiset M and sheet-one exponents S_1: e_j(E) = e_j(M) - 2 sum_{c in S_1} zeta^c e_{j-1}(M minus c) mod 4 -- linear in the sheet indicator, the amplitudes the first-turn records with one slit closed; p_k(E) = p_k(E_0) + (-1)^k p_k(E_1)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "R = Z[zeta_N]/4, any layer j; the third turn is quadratic in the sheet set; digit k of any first-turn quantity depends on M mod 2^{bitlength k} only",
+  "kind": "IDENTITY",
+  "payoff": "The exact half's second-turn tool: the sheets enter mod 4 affinely, with one-point holes as amplitudes.",
+  "provenance": [
+   {
+    "anchor": "e_j(E) ≡ e_j(M) − 2Σ_{c∈S₁}ζ^ce_{j−1}(M∖c) mod 4",
+    "commit": "5810b200",
+    "date": "2026-10-17",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "E": {
+    "range": "subsets of mu_N",
+    "role": "configuration"
+   },
+   "M": {
+    "range": "multiplicities 0, 1, 2 (a double = an antipodal pair)",
+    "role": "unsigned multiset of Z/h"
+   },
+   "S_1": {
+    "range": "a sub-multiset of M",
+    "role": "sheet-one exponents"
+   },
+   "e_j": "O.e_j"
+  },
+  "verified_how": "symbolic on the page (framework 366); a scratch check exact on 264 random layers at h = 8, 16 (no harness)"
+ },
  "M.shear_carries_the_prime_three": {
   "area": "framework",
   "edges": [
@@ -1645,6 +3075,109 @@
    }
   },
   "verified_how": "measured (framework section 134), experiments/o026jx_three_adic.py (about 3 min)"
+ },
+ "M.shift_operator_kernel_bound": {
+  "area": "framework",
+  "edges": [
+   {
+    "fence": "the interleaved list bound that governs coset unions",
+    "kind": "kin",
+    "to": "L.ggr11_interleaved"
+   },
+   {
+    "fence": "coset unions see the m-interleaved base code",
+    "kind": "kin",
+    "to": "C.interleaved_code"
+   }
+  ],
+  "expr": "L(f) = sum_{i <= s} A_i(X) f(omega^{i-1} X), omega of order m, B(T) = sum_i A_i(0) T^{i-1} != 0: dim ker(L on F[X]_{<k}) <= #{j < k : B(omega^j) = 0} <= (s - 1) ceil(k/m); for m < k shift-invariant agreement sets are unions of cosets of mu_m and RS[mu_n, k] on them is RS[mu_{n/m}, k/m] interleaved m times",
+  "holds_in": [
+   "G.general"
+  ],
+  "holds_when": "any field; L is triangular in the monomial basis with diagonal B(omega^j); the capacity (list-in-kernel) mechanism needs m >= k (at rate 1/2 only generators of mu_n and mu_{n/2}); checked n = 64, k = 32, m = 64..4",
+  "kind": "INEQUALITY",
+  "payoff": "Why the capacity mechanism needs shifts of order >= k and why coset unions escape it.",
+  "provenance": [
+   {
+    "anchor": "dim ker(L on F[X]_{<k}) ≤ #{j < k : B(ω^j) = 0} ≤ (s − 1)⌈k/m⌉",
+    "commit": "7b0dfdd3",
+    "date": "2026-10-18",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "L": {
+    "range": "F[X] -> F[X]",
+    "role": "shift operator"
+   },
+   "k": {
+    "range": "k = n/2 (rate 1/2)",
+    "role": "dimension"
+   },
+   "m": {
+    "range": "divisors of n",
+    "role": "order of the shift"
+   }
+  },
+  "verified_how": "harness experiments/o026tq_kummer_shift_dichotomy.py (~3 s; kernel dimensions and the interleaving identity at m = 8, 4)"
+ },
+ "M.shift_window_certifies_no_coset_union": {
+  "area": "framework",
+  "edges": [
+   {
+    "fence": "the position/frequency uncertainty on Z/n that separates what interpolation protects from what the attack uses",
+    "kind": "kin",
+    "to": "M.uncertainty_relation"
+   },
+   {
+    "fence": "framework 390 calls this 'the window theorem': a third result of that name, unrelated to SAFETY.md's and the orthocentre note's",
+    "kind": "kin",
+    "to": "K.method.two_results_are_called_the_window_theorem"
+   }
+  ],
+  "expr": "shift-window interpolation certifies an agreement set E at rung a only if |E_short| + (s - 1) #long <= a - floor((n - k + 1)/(s + 1)) (arcs in the u-order of Z/n of a generator omega = zeta^u); at n = 2^20, k = 2^19, a = 8193 this forces s >= 63 and at most 32 long arcs, so no union of cosets of mu_m with m >= 64, with or without one extra point, is certified by any generator, window or prime -- none of the attack families nor any level-256 horizon configuration; a single arc of classes is certified from 21 extra cosets of mu_4096 (rung 2^16.39) or 14 of mu_8192 (2^16.81)",
+  "holds_in": [
+   "G.prize_deployed"
+  ],
+  "holds_when": "n = 2^20, k = 2^19, a = 8193, any prime; the answer point is made of periodic (frequency-localised) sets while the capacity mechanism protects position-localised ones. Framework 390.5's BN254-vs-BLS12-381 distinction for a characteristic-free bound is withdrawn in 392.6: with all levels the random-model maximum of distinct bad ratios is 2^127.96 at p = 2^127.96, so any characteristic-free bound below 2^128 needs |F| >= 2^129 for both fields, above which the model leaves only the counted 2^124.15",
+  "kind": "INEQUALITY",
+  "payoff": "No folded-RS / interpolation proof can bypass the field half for the answer point's configurations.",
+  "provenance": [
+   {
+    "anchor": "no union of cosets of `μ_m` with `m ≥ 64`, with or without one extra point, is certified at the answer rung",
+    "commit": "7b0dfdd3",
+    "date": "2026-10-18",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "the BN254/BLS12-381 distinction of §390.5 was an artifact of the one-level model and is withdrawn",
+    "commit": "054ff23e",
+    "date": "2026-10-18",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "E": {
+    "range": "subsets of mu_N",
+    "role": "configuration"
+   },
+   "a": "O.rung",
+   "m": {
+    "range": "2-powers",
+    "role": "coset scale"
+   },
+   "s": {
+    "range": "positive integers",
+    "role": "window length"
+   }
+  },
+  "verified_how": "harness experiments/o026tq_kummer_shift_dichotomy.py (~3 s; arc formula against direct window counts, an n = 64, k = 16, s = 3 interpolation check)"
  },
  "M.skeleton_is_a_tree_shape_invariant": {
   "area": "framework",
@@ -1786,6 +3319,277 @@
   },
   "verified_how": "on the page (three lines, framework section 76); experiments/o026hq_digits_carries.py"
  },
+ "M.sr_measured_in_the_level256_model": {
+  "area": "framework",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "Q.sr_square_root_lemma"
+   },
+   {
+    "fence": "the zero fibre measured here is the virtual-pairing family at the parity the window reads",
+    "kind": "kin",
+    "to": "M.virtual_pairing_descent"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "7357995b",
+    "file": "experiments/o026tu_rung_three_exact.py",
+    "kind": "COMPUTATION",
+    "measures": "exact rung-three witnesses of the level-256 model at every window start",
+    "null": "none below the pair threshold",
+    "scale": "conductor 32: 3,465,840 sheet-blind multisets, 3,168-20,576 lifts tested exactly with two 31-bit proxy primes; u = 5 to conductor 128 (243,984,384 sets)",
+    "verdict": "exactly the 1,120 coset-plus-point configurations; nothing silent below the pair threshold"
+   },
+   {
+    "commit": "e63838c3",
+    "file": "experiments/o026tw_sr_measurement.py",
+    "kind": "COMPUTATION",
+    "measures": "fibres of the first window minor on the pair-poor slice",
+    "null": "Poisson fibres (mean 19) at the sqrt|Z| scale",
+    "scale": "2*10^7 uniform samples (scratch srsample.py) at 20-, 24-, 28-, 31-bit primes; the harness reproduces both facts on 2*10^6",
+    "verdict": "nonzero fibres < 0.06 sqrt|Z|; the zero fibre at s = 2 mod 4 is 41 sqrt|Z|, all of it the exact 4-pair family"
+   }
+  ],
+  "expr": "conductor-32 model of level 256 (13-subsets, window rank[e_{s+i}, e_{s+i+4}] <= 1): (i) the exact witnesses at every window start s = 0..7 are exactly the 1,120 = C(8,3) x 20 configurations of three mu_4-cosets plus one free point, none with <= 5 pairs, and the u = 5 descent case (p_2 = p_1^2, p_3 = p_1^3) has no pair-free solution at conductors 32, 64, 128; (ii) on the pair-poor slice (<= 4 pairs, 341,447,680 sets) every NONZERO fibre of the first window minor is < 0.06 sqrt|Z| at 20-31-bit primes, while the zero fibre at s = 2 mod 4 is 41 sqrt|Z| -- an exact virtual-pairing family (4 pairs, proportional rows, density 2^-8.8, ~2^243 configurations at the prize) killed exactly by the second minor",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the model only (conductor 32 for level 256; the u = 5 sub-search to conductor 128); primes of 20-31 bits. So (SR) holds there with room (c <= -4 on nonzero fibres) and must be stated off the exact zero set: at level 256 the field content is the second minor's accidents on the exact family (one equation on ~2^243 sets, needs c <= 4.4) plus common accidents of both minors off it (2^-260 random)",
+  "kind": "INEQUALITY",
+  "payoff": "First measurement of (SR): it holds with room off the exact zero set, and at level 256 the top stratum has no exact part to subtract below the pair threshold.",
+  "provenance": [
+   {
+    "anchor": "exactly the `1 120 = C(8, 3) × 20` configurations made of three `μ_4`-cosets and one free point",
+    "commit": "7357995b",
+    "date": "2026-10-18",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "the zero fibre at window starts `s ≡ 2 (mod 4)` is `41·√|Z|` at every prime",
+    "commit": "e63838c3",
+    "date": "2026-10-18",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "So (SR) must be read **off the exact zero set**",
+    "commit": "ef9ec3a3",
+    "date": "2026-10-18",
+    "file": "notes/CLOSING_PROOF_ASSEMBLY_20261018.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "MEASURED",
+  "symbols": {
+   "Z": {
+    "range": "sets of 13-subsets of mu_32",
+    "role": "pair-poor slice / zero set of the first minors"
+   },
+   "c": {
+    "range": "reals",
+    "role": "the constant of (SR)"
+   }
+  },
+  "verified_how": "harnesses experiments/o026tu_rung_three_exact.py (~2.5 min) and o026tw_sr_measurement.py (~20 s); the 2*10^7-sample run in scratch"
+ },
+ "M.subset_sum_ratio_map_injective": {
+  "area": "framework",
+  "edges": [
+   {
+    "fence": "the retracted route and the theorem that replaced it, same distinctness question",
+    "kind": "kin",
+    "to": "M.free_row_pencil_distinct_ratios"
+   }
+  ],
+  "expr": "the census's ratio map is a subset-sum map gamma(G) = u (e_1(G^{+-1}) + c), injective over Q(zeta) off the paired sets, so census distinctness = non-resonance of the level-128 prime-ideal lattice [RETRACTED]",
+  "holds_in": [
+   "G.prize_deployed"
+  ],
+  "holds_when": "framework 350.4; false: the x^k line's fibres are the pair-swap tiles (at most 3^64/128 ~ 2^100.4 values on C(128,62) ~ 2^124.2 base sets), already 2^24-to-one over Q(zeta). Its counting of resonant primes stands as a bound; the lattice survives as the resonance measure lambda_1",
+  "killed_by": "f8616f3a",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "anchor": "two configurations collide iff a nonzero vector with entries in `{−1, 0, 1}` lies in the lattice",
+    "commit": "aefc008b",
+    "date": "2026-10-17",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "§350.4's claim that the subset-sum map is injective over `Q(ζ)` off the paired sets is false",
+    "commit": "f8616f3a",
+    "date": "2026-10-17",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "REFUTED",
+  "status": "CONJ",
+  "symbols": {
+   "G": {
+    "range": "subsets of mu_128",
+    "role": "62-coset image"
+   },
+   "gamma": {
+    "range": "F",
+    "role": "ratio of the census pencil"
+   }
+  },
+  "verified_how": "on the page (framework 351.2 retracts 350.4 the next section)",
+  "why_closed": "framework 351: the subset-sum choice is the x^k line, whose fibres are pair-swap tiles; the attack-side distinctness is instead M.free_row_pencil_distinct_ratios. On STATE checkpoints 11-12 do-not-repeat lists."
+ },
+ "M.true_minor_special_subtori": {
+  "area": "framework",
+  "edges": [
+   {
+    "kind": "uses",
+    "to": "M.pairing_lemma_model_minor"
+   },
+   {
+    "kind": "uses",
+    "to": "M.reflection_twist_line"
+   },
+   {
+    "fence": "another pencil minor that vanishes identically on a family of few unpaired points",
+    "kind": "kin",
+    "to": "M.five_set_identity"
+   }
+  ],
+  "expr": "true horizon minor D_n(E) = e_{2n}e_{2n-3} - e_{2n-4}e_{2n+1}: (i) E = P u {u, v} with pair base records w: D_n = (u + v) uv (w_{n-1} w_{n-2} - w_n w_{n-3}), the model minor one level down, so the two-singles witnesses are exactly pair bases forming mu_4-cosets with both singles free; (ii) pairs forming mu_4-cosets plus one pair {+-e} and singles U = {x, kappa/x, x', kappa/x'}, kappa = e^2: D_n = 0 identically at odd n (the odd-in-Y part of the second row is e_3(U) - e^2 e_1(U) = 0); (iii) at t/2 = 2^k - 1 the first-turn unit C(t/2, n)C(t/2-1, n-2) + C(t/2, n-2)C(t/2-1, n) = 0 mod 2, so the first turn does not decide",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "t/2 = 2^k - 1 (126 at the horizon), pair-free singles; counts: conductor 16, 240 = 4 x 60 two-singles witnesses (plus 56 paired); conductor 32, 10,080 = C(8,3) x 180 for every n, and all 704 four-singles witnesses found among the first 3,004,320 of 23,063,040 candidates are reflection quadruples; at the prize ~2^74 and ~2^78 configurations, far below 2^124.6, so the census is unchanged",
+  "kind": "IDENTITY",
+  "payoff": "The true minor's hypersurface carries torsion subtori beyond the pairing cosets; its exact half is the classification of the special subtori the descent produces.",
+  "provenance": [
+   {
+    "anchor": "D_n = (u + v)·uv·(w_{n−1}w_{n−2} − w_nw_{n−3})",
+    "commit": "2aaf4a53",
+    "date": "2026-10-18",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "the minor vanishes identically at odd `n`, because the odd-in-`Y` part of the second row",
+    "commit": "2aaf4a53",
+    "date": "2026-10-18",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "in §§381 and 383 is withdrawn",
+    "commit": "2aaf4a53",
+    "date": "2026-10-18",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "D_n": "O.true_horizon_minor",
+   "kappa": {
+    "range": "e^2",
+    "role": "reflection parameter"
+   },
+   "w_j": {
+    "range": "Z[zeta]",
+    "role": "records of the pair base"
+   }
+  },
+  "verified_how": "harness experiments/o026tp_true_minor_special_subtori.py (~5 s; conductors 16, 32 exhaustive for these families); symbolic with free complex parameters on the page (framework 389)"
+ },
+ "M.tuned_pencil_ratio_collapse": {
+  "area": "framework",
+  "edges": [
+   {
+    "fence": "a pencil minor on a few unpaired points factoring into pair sums; different minor",
+    "kind": "kin",
+    "to": "M.five_set_identity"
+   },
+   {
+    "fence": "|Bad| = |F| / <fibre>: the census counts ratios, and here a fibre is large",
+    "kind": "kin",
+    "to": "M.census_identity"
+   }
+  ],
+  "expr": "tuned pencil C_i = X^{k_i}(1 + y^{x_0} X), shift pair (1, 2): on E' = E u {x_0} = P u {a, b, c} (P paired) the minor e_3(E') - e_1(E') e_2(E') = abc - (a + b + c)(ab + bc + ca) = -(a + b)(b + c)(c + a), so every E = P u {-x_0, v} is a witness: 266 witnesses with 11 distinct ratios at N = 16; at the prize ~254 C(126,62) ~ 2^130 witnesses carrying only 254 ratios",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the identity at every N; counts exhaustive at conductor 16 (ratio gamma = v on 210 witnesses, x_0 on the 56 paired, R_1[n] = y^gamma R_2[n] verified in Z[zeta_16])",
+  "kind": "IDENTITY",
+  "payoff": "(E) must count distinct ratios, never witnesses: a witness family above the budget can carry 254 ratios.",
+  "provenance": [
+   {
+    "anchor": "`266` witnesses, `11` distinct ratios",
+    "commit": "75053d18",
+    "date": "2026-10-17",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "a,b,c": {
+    "range": "mu_N",
+    "role": "the unpaired points"
+   },
+   "x_0": {
+    "range": "mu_N",
+    "role": "tuning point"
+   }
+  },
+  "verified_how": "harness experiments/o026tf_exact_half_horizon16.py (~15 s; exhaustive at N = 16)"
+ },
+ "M.uniform_weyl_maximum_bound": {
+  "area": "framework",
+  "edges": [
+   {
+    "fence": "the withdrawn pointwise form and the mean-square form that replaced it",
+    "kind": "kin",
+    "to": "M.second_moment_accident_bound"
+   }
+  ],
+  "expr": "max_{a != 0} |Phi(a)| <= 2^128 for Phi(a) = sum_{E in S} psi(a D(E)) over the 126-subset slice -- the one-prime conjecture for the field half [WITHDRAWN: unattainable even for a random map]",
+  "holds_in": [
+   "G.prize_deployed"
+  ],
+  "holds_when": "framework 377.3; for a random map the |Phi(a)|^2 are exponential with mean |S| and the maximum over p frequencies is sqrt(|S| ln p) ~ 2^129.7 > 2^128, so the implication #acc <= |S|/p + max|Phi| is vacuous",
+  "killed_by": "422db9fc",
+  "kind": "INEQUALITY",
+  "provenance": [
+   {
+    "anchor": "max_{a≠0}|Φ(a)| ≤ 2^{128} = |S|^{0.508}` suffices and is essentially necessary",
+    "commit": "0442205e",
+    "date": "2026-10-17",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "§377.3's uniform conjecture `max_{a≠0}|Φ(a)| ≤ 2^{128}` is withdrawn too",
+    "commit": "422db9fc",
+    "date": "2026-10-17",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "REFUTED",
+  "status": "CONJ",
+  "symbols": {
+   "Phi": {
+    "range": "C",
+    "role": "Weyl sum of the minor over the slice"
+   },
+   "S": {
+    "range": "|S| = 2^252",
+    "role": "the slice"
+   }
+  },
+  "verified_how": "on the page (framework 379.3)",
+  "why_closed": "framework 379: the random maximum is 2^129.7, above the budget; replaced by the second-moment framing (M.second_moment_accident_bound). On STATE checkpoint 13's do-not-repeat list."
+ },
  "M.vandermonde_sum_law": {
   "area": "framework",
   "evidence": [
@@ -1829,5 +3633,56 @@
    "skeleton": "O.vandermonde_skeleton"
   },
   "verified_how": "measured exactly (framework section 115), experiments/o026je_vandermonde_sum.py (about 4 min)"
+ },
+ "M.virtual_pairing_descent": {
+  "area": "framework",
+  "edges": [
+   {
+    "fence": "the reflection quadruples of 389 are the torsion solutions of the virtual-pairing equations at four singles",
+    "kind": "kin",
+    "to": "M.true_minor_special_subtori"
+   },
+   {
+    "fence": "induction down the conductor by splitting off the pair base, in the October deck-descent frame of the reflection lane",
+    "kind": "kin",
+    "to": "C.deck_descent"
+   }
+  ],
+  "expr": "descent by conductor: E = P u U, pair base W, L_U = A_0(Y) + X A_1(Y), D_n(E) = M_n(W A_0, W A_1) with M_n(F, G) = F_n G_{n-2} - F_{n-2} G_n; splitting W = W_2(Z) L_{U_1}(Y), Z = Y^2, hands a two-word pencil to the next base; two singles: v(Dbar) = v(T_1(U_0)) + 2 v(T_1(U_1)); VIRTUAL PAIRING: if A_1(Y) = s_1 L_{U_1}(-Y) (i.e. s_{2i+1}(U_0) = s_1(U_0) e_i(U_1)), then B = W A_1 is even and D_n = 0 at every odd n for every W_2",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "true minor, t = 2^k - 2, pair-free singles; the two-level valuation law holds on the two-singles stratum only -- its additive extension over the full 2-adic squarefree decomposition is refuted beyond two singles (framework 396: residuals {1,2,4} on four singles, up to 21 values per stratum at h = 16). Torsion solutions at conductor 32: four singles 1,344 = 16 x 84 (exactly the reflection quadruples), six singles none among 512,512 x 112 candidates. Remaining: no torsion solution of the virtual-pairing equations for u >= 6, and the adjacent-position minor at the next level",
+  "kind": "IDENTITY",
+  "payoff": "Organises the true-minor exact half into finitely many same-shaped induction steps; the virtual-pairing family is the exact zero family the (SR) measurement meets.",
+  "provenance": [
+   {
+    "anchor": "if `A_1(Y) ∝ L_{U_1}(−Y)`, the virtual configuration `B`",
+    "commit": "48e854a0",
+    "date": "2026-10-18",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "The additive valuation law, refuted beyond two singles",
+    "commit": "e63838c3",
+    "date": "2026-10-18",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "D_n": "O.true_horizon_minor",
+   "U_0,U_1": {
+    "range": "pair-free sets",
+    "role": "singles at levels 0 and 1"
+   },
+   "W": {
+    "range": "even polynomial",
+    "role": "pair-base locator"
+   }
+  },
+  "verified_how": "harness experiments/o026tr_descent_induction.py (~10 s; exhaustive at h = 16 for the two-singles law; conductor-32 torsion search with two 31-bit proxy primes)"
  }
 }

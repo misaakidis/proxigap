@@ -540,6 +540,12 @@
     "commit": "4259fa62",
     "date": "2026-09-07",
     "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   },
+   {
+    "anchor": "the field half is **Chebotarev's lemma modulo an unramified prime**",
+    "commit": "c9082360",
+    "date": "2026-10-18",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
    }
   ],
   "read_depth": "COMMIT",

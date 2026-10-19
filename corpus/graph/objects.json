@@ -745,6 +745,29 @@
    "returns": "a witness (s, d) with d < h/2 such that fold(z^d A) has a zero row where fold(z^d t) is 1; equivalently the firing set of the twisted probes"
   }
  },
+ "O.prime_ideal_lattice": {
+  "defined_at": {
+   "anchor": "is the prime ideal `(p, ζ_{128} − r)` of `Z[ζ_{128}]` in the power basis",
+   "commit": "c0dbbc6a",
+   "date": "2026-10-17",
+   "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+  },
+  "definition_quality": "FORMAL",
+  "kin": [
+   "O.TIV",
+   "O.N_0"
+  ],
+  "name": "the prime-ideal lattice Lambda_r = (p, zeta_N' - r)",
+  "signature": {
+   "NOT": "NOT the dirt count O.N_0 (a count of ternary vectors in such an ideal) and NOT the yes/no O.TIV (whether it holds a short ternary vector); NOT the rank-84 lattice of (star'), which is a box-enumeration lattice for the two-term line's certificates",
+   "of": [
+    "p = 1 mod N'",
+    "r a primitive N'-th root of unity mod p",
+    "level N' = 2^k"
+   ],
+   "returns": "Lambda_r = {a in Z^{phi(N')} : sum_g a_g r^g = 0 mod p}: the degree-one prime ideal (p, zeta_{N'} - r) of Z[zeta_{N'}] in the power basis, rank phi(N'), determinant p; a nonzero vector is a vanishing sum of N'-th roots of unity modulo p with integer multiplicities, and lambda_1(Lambda_r) is the framework's resonance measure"
+  }
+ },
  "O.r_E": {
   "NOT": "not the Elias-Bassalygo bound, and not delta*: it is a published CEILING that any delta* claim at rho = 1/2 will be read against first",
   "defined_at": {
@@ -1050,6 +1073,28 @@
     "S"
    ],
    "returns": "which of the four named strata a configuration lies in: deep, shallow (min(alpha,beta) = 1), odd-odd, or full-like (p_2 = 0, equivalently delta = 0)"
+  }
+ },
+ "O.true_horizon_minor": {
+  "defined_at": {
+   "anchor": "D_n(E) = e_{2n}e_{2n−3} − e_{2n−4}e_{2n+1}",
+   "commit": "2aaf4a53",
+   "date": "2026-10-18",
+   "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+  },
+  "definition_quality": "FORMAL",
+  "kin": [
+   "O.e_j",
+   "O.witness"
+  ],
+  "name": "the true horizon minor D_n(E)",
+  "signature": {
+   "NOT": "NOT the horizon MODEL minor e_n e_{n-3} - e_{n-2} e_{n-1} (positions differing by 2) of framework 374 and 381-384, for which the pairing lemma is proved -- calling that one the prize minor was withdrawn in framework 389; NOT the reflection certificate O.refl_certificate",
+   "of": [
+    "a level-N configuration E (a t-subset of mu_N, t/2 = 2^k - 1; 126 at the horizon)",
+    "window position n"
+   ],
+   "returns": "D_n(E) = e_{2n}e_{2n-3} - e_{2n-4}e_{2n+1} in Z[zeta_N] (positions differing by 4): the (n, n-2) minor M_n(W A_0, W A_1) of the polyphase rows; its vanishing (modulo p: an accident) makes E a window-of-two witness of the monomial pencil, which is the rung-8192 statement and the first of the two rung-three minors at the answer rung 8193"
   }
  },
  "O.vandermonde_skeleton": {

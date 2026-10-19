@@ -1066,6 +1066,73 @@
   "status": "PROVED",
   "verified_how": "Proved in three steps and exact at h = 32, 64 for wall sets of size 1-4 and three layers; harness experiments/ns1003bn_master.py."
  },
+ "K.cyclotomic.one_prime_offers_only_size_and_conjugates": {
+  "concepts": [
+   "C.adelic_prohibition",
+   "C.large_values",
+   "C.incidence"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "fence": "an earlier list of techniques that stop short of the same residual field statement",
+    "kind": "kin",
+    "to": "K.coding.six_named_techniques_do_not_reach_the_field_statement"
+   },
+   {
+    "fence": "the adelic barrier: the product formula fixes totals, never distributions",
+    "kind": "kin",
+    "to": "K.cyclotomic.no_finite_place_only_proof_can_exist"
+   },
+   {
+    "kind": "about",
+    "to": "Q.accident_budget_conjecture_IV"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "29adeaec",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md",
+    "kind": "COMPUTATION",
+    "measures": "the 2-part of records of pair-free 7-subsets of mu_32 inside the 2-Sylow subgroup mu_{2^k} of F_p^x",
+    "null": "uniform on mu_{2^k}",
+    "scale": "4 primes (k = 8, 9, 10), 1.46*10^6 sets, 2*10^5 records each of e_1, e_3, e_4 (scratch, no harness)",
+    "verdict": "uniform; fraction inside mu_32 equal to 2^{-(k-5)} to three digits; max fibre within 1.15x: records carry no memory of where the smooth domain sits"
+   }
+  ],
+  "holds_in": [
+   "G.prize_deployed"
+  ],
+  "payoff": "Do-not-repeat list for the per-prime field half: the only productive direction left is the exact half for general pencils, or new conjugate structure in a pencil's window.",
+  "provenance": [
+   {
+    "anchor": "No symmetry gives a straightforward bound at one prime, for the structural reason in 3",
+    "commit": "2c8950fc",
+    "date": "2026-10-17",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "a sparse family, one residue class, no map between places but the norm",
+    "commit": "08f976db",
+    "date": "2026-10-17",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "equidistributed over all of `μ_{2^k}`",
+    "commit": "29adeaec",
+    "date": "2026-10-17",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "At one unramified prime an element has two usable invariants, its size (the norm bound) and its Galois conjugates; conservation laws, fold symmetry, periodicity transformations, smooth-domain properties, incidence bounds, the large sieve, Deligne, Bourgain-Konyagin-Glibichuk, Chebotarev density and lattice methods all return the trivial bound for a sparse family in one residue class.",
+  "status": "DERIV",
+  "verified_how": "assessments on the page (framework 359, 371, 373, 375, 376), each route followed to the step where it returns the trivial bound; one scratch measurement (376)"
+ },
  "K.cyclotomic.one_wall_function_generates_every_record": {
   "concepts": [
    "C.fold",
@@ -2083,6 +2150,55 @@
   "states": "M.spectral_gap_theorem_on_a_cyclic_2group",
   "status": "PROVED",
   "verified_how": "Proved and sharp; exhaustive at n = 16 over five fields and sampled at n = 32; harness experiments/ns1003aj_frobenius_shells.py. The finite field loses exactly e(p) - 1 levels of the fold tower."
+ },
+ "K.cyclotomic.the_pairing_lemma_closes_only_the_model_minor": {
+  "concepts": [
+   "C.manin_mumford",
+   "C.total_ramification"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.pairing_lemma_model_minor"
+   },
+   {
+    "kind": "about",
+    "to": "M.true_minor_special_subtori"
+   },
+   {
+    "fence": "another pair of distinct objects sharing a name in this programme (here: the horizon minor)",
+    "kind": "kin",
+    "to": "K.method.two_results_are_called_theorem_A"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.true_horizon_minor",
+  "payoff": "Do-not-repeat: citing the pairing lemma as closing the prize's exact half; the true minor's exact half is the classification of its special subtori.",
+  "provenance": [
+   {
+    "anchor": "in §§381 and 383 is withdrawn",
+    "commit": "2aaf4a53",
+    "date": "2026-10-18",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "**[X] §389: the minor of §§381–383 is the horizon *model* minor",
+    "commit": "2aaf4a53",
+    "date": "2026-10-18",
+    "file": "STATE.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The pairing lemma (exact zeros are the unions of antipodal pairs) is a theorem about the horizon model minor e_n e_{n-3} - e_{n-2} e_{n-1}, not the prize's true minor e_{2n}e_{2n-3} - e_{2n-4}e_{2n+1}, whose first-turn unit vanishes at the horizon size and whose hypersurface carries further torsion subtori. The exact half of the monomial pencil at the horizon is therefore not closed.",
+  "status": "PROVED",
+  "verified_how": "framework 389 [X] for the identification, [P] for the first-turn unit and the subtori; harness experiments/o026tp_true_minor_special_subtori.py (~5 s); STATE checkpoint 13 carries the retraction"
  },
  "K.cyclotomic.the_peel_moves_the_problem_onto_reflection_symmetry": {
   "domains": [

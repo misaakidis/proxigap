@@ -14,6 +14,12 @@
     "commit": "0f40e9f",
     "date": "2026-08-26",
     "file": "refs/lit/README.md"
+   },
+   {
+    "anchor": "requires specifying a `δ*_C` along with a proof that for all `δ > δ*_C`",
+    "commit": "8f6014b1",
+    "date": "2026-10-18",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
    }
   ],
   "scope": "What exactly do the two Grand Challenges ask, and what ceiling does the prize document itself state?",
@@ -412,6 +418,12 @@
     "commit": "0f40e9f",
     "date": "2026-08-26",
     "file": "refs/lit/README.md"
+   },
+   {
+    "anchor": "`δ_CS = 0.4678` (KoalaBear⁶)",
+    "commit": "8f6014b1",
+    "date": "2026-10-18",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
    }
   ],
   "scope": "What did Crites-Stewart refute, and what closed form do they put in its place?",
@@ -958,6 +970,12 @@
     "commit": "0f40e9f",
     "date": "2026-08-26",
     "file": "refs/lit/README.md"
+   },
+   {
+    "anchor": "(`L.jlr26_withdrawn`)",
+    "commit": "ea5b67cd",
+    "date": "2026-10-18",
+    "file": "notes/CLOSING_PROOF_ASSEMBLY_20261018.md"
    }
   ],
   "scope": "Is [JLR26] citable?",

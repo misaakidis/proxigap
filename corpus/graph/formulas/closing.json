@@ -1,0 +1,612 @@
+{
+ "M.clique_layer_count": {
+  "area": "closing",
+  "edges": [
+   {
+    "fence": "M.clique_bound bounds the agreement structure (M <= t + 1); this counts the distinct ratios of full-coset certificates. Both say clique; no deduction between them",
+    "kind": "kin",
+    "to": "M.clique_bound"
+   },
+   {
+    "kind": "substitutes-into",
+    "provenance": [
+     {
+      "anchor": "a factor `3.35` more census would refute safety at `8193`",
+      "commit": "c845895d",
+      "date": "2026-10-18",
+      "file": "notes/CLOSING_PROOF_ASSEMBLY_20261018.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.answer_point_margin_pi_pencil",
+    "verified_how": "the assembly reads C_0 = C(128,63) = 2.03 C_1 as the free base layer of the pi-pencil census"
+   }
+  ],
+  "expr": "for ANY line over any field and any 2-power scale m | k: the bad parameters having a certificate whose agreement set contains >= k/m + 1 full cosets of mu_m number at most C(n/m, k/m + 1); at the answer rung (n = 2^20, k = 2^19) m = 8192 gives C(128,65) = C(128,63) = 2^124.15 = 2.0317 C_1 (the clique layer: k'+1 full cliques of mu_8192 and a hole), m = 16384 gives C(64,33) = 2^60.62",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "any field, any line: full agreement on k/m + 1 cosets imposes one linear condition c + gamma d = 0 per polyphase row, fixing gamma unless every row's condition vanishes (correlated agreement). The same count as framework 357's comb-type bound (comb-type witnesses of any pencil carry one ratio per 63-coset union; attained by a word with one point per coset, distinct for p > 2^250; unconditional after the richness theorem) and Lane G G1.2. Leaves 2^124.94 (BN254) and 2^126.62 (BLS12-381) of the budget for everything else",
+  "kind": "INEQUALITY",
+  "payoff": "The part of every line's census that needs no field half: C_0 = 2.0317 C_1 is the free base layer of M.answer_point_margin_pi_pencil, and (RB) is what remains above it.",
+  "provenance": [
+   {
+    "anchor": "the witnesses whose agreement set contains at least `k/m + 1` full cosets give at most `C(n/m, k/m + 1)` distinct ratios",
+    "commit": "054ff23e",
+    "date": "2026-10-18",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "produce at most `#{63-coset unions} = C(128, 63) ≈ 2^{124.5}` distinct ratios",
+    "commit": "5f0946ce",
+    "date": "2026-10-17",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "The clique layer is counted, for every line",
+    "commit": "c845895d",
+    "date": "2026-10-18",
+    "file": "notes/CLOSING_PROOF_ASSEMBLY_20261018.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "C_1": {
+    "range": "2^123.126",
+    "role": "census unit binom(127,62)"
+   },
+   "k": {
+    "range": "k = n/2 (rate 1/2)",
+    "role": "dimension"
+   },
+   "line": "O.line",
+   "m": {
+    "range": "2-powers dividing k",
+    "role": "coset scale"
+   },
+   "n": {
+    "range": "n = 2^20 at the deployed instance",
+    "role": "block length"
+   }
+  },
+  "verified_how": "harness experiments/o026tt_interleaved_strata.py (~4 s; n = 64, k = 32, p = 193 on 300 random (J, gamma), m = 4, 8, 16); symbolic on the page in framework 357 (comb form), 358 and 392.2; closing-proof assembly 3.2 cites Lane G G1.2 for the same count"
+ },
+ "M.conic_peeling_two_completions": {
+  "area": "closing",
+  "edges": [
+   {
+    "kind": "derives-from",
+    "provenance": [
+     {
+      "anchor": "at most two, in every field, accidents included",
+      "commit": "2f7fe175",
+      "date": "2026-10-18",
+      "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.layer_one_piercing_is_support",
+    "verified_how": "framework 398 divides 397's support form by the base's evaluations"
+   },
+   {
+    "fence": "shares the word only: C.peeling splits a configuration into antipodal pairs and a pair-free core; conic peeling removes labels from a pierced pair part (C.conic_peeling)",
+    "kind": "kin",
+    "to": "C.peeling"
+   }
+  ],
+  "expr": "for a base P (|P| = m - 1) the quotient of the dual by span{ev_s : s in P} is (V_P F[Y]_{<=2})^* = F^3, each ev_x (x not in P) becomes the point [1 : x : x^2] of a conic and the pencil the line Pi~_P = span(phi~_1, phi~_2), phi~_i = (phi_i(V_P), phi_i(Y V_P), phi_i(Y^2 V_P)); the completions x with P u {x} pierced by an S-dependent functional are the polygon points of the conic on that line: at most two, in every field, accidents included -- unless Pi meets span{ev_P}, when one fixed functional pierces every completion with one certificate; hence <= 2 C(N, m) / (N - m + 1) S-dependent pierced pair parts (density 2/69 at N = 128, m = 60)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "any field, layer-one piercing; with the exact twisted weight it bounds the twisted layer by 14.36 C_1 against the allowance 11.2 C_1 (assuming pierced sets carry the average twist weight of their product coset); the pi-pencil averages 0.31 S-dependent completions per base at N = 32 and 0.253 at the prize, 2.98 bits below the bound",
+  "kind": "INEQUALITY",
+  "payoff": "On the census-bearing layer the field half becomes a factor-two statement (the chord lemma), not a square-root one.",
+  "provenance": [
+   {
+    "anchor": "at most two, in every field, accidents included",
+    "commit": "2f7fe175",
+    "date": "2026-10-18",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "On this layer the field half is a factor-two statement.",
+    "commit": "2f7fe175",
+    "date": "2026-10-18",
+    "file": "notes/CLOSING_PROOF_ASSEMBLY_20261018.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "P": {
+    "range": "(m-1)-subsets of the labels",
+    "role": "base (a pair part minus one label)"
+   },
+   "Pi": {
+    "range": "span(phi_1, phi_2) of functionals on F[Y]_{<=61}",
+    "role": "horizon pencil"
+   },
+   "x": {
+    "range": "mu_N minus P",
+    "role": "completion label"
+   }
+  },
+  "verified_how": "harness experiments/o026tz_conic_peeling.py (~3 s; N = 32, m = 14, 32-bit prime, 400 bases per pencil: the direct determinant equals the conic roots on every base)"
+ },
+ "M.layer_one_piercing_is_support": {
+  "area": "closing",
+  "edges": [
+   {
+    "fence": "the pi-pencil's layer-one piercing is the evaluation-capture mechanism named here",
+    "kind": "kin",
+    "to": "K.coding.pi_pencil_layer1_not_harmless"
+   },
+   {
+    "kind": "about",
+    "to": "Q.chord_lemma"
+   }
+  ],
+  "expr": "horizon pencil P = span(phi_1, phi_2) on F[Y]_{<=61}, pair part S a 60-subset of the labels mu_128 with locator W~_S: the annihilator of W~_S F[Y]_{<=1} is span{ev_s : s in S}, so S is pierced at layer one (det[[phi_i(W~_S), phi_i(Y W~_S)]] = 0) iff P contains a functional supported on S, uniquely represented since |S| < 62; mechanisms: evaluation captures (a fixed small-support functional in P, one certificate for every S containing its support) and product cosets {prod S = c} (the extreme-moment functionals [Y^0], [Y^61] give a determinant affine in prod S)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "any field; checked by linear algebra on 8,040 (pencil, pair part) cases at conductor 32",
+  "kind": "IDENTITY",
+  "payoff": "Layer-one piercing becomes a support statement -- the basis of conic peeling.",
+  "provenance": [
+   {
+    "anchor": "the annihilator of `W̃_S·F[Y]_{≤1}` is `span{ev_s : s ∈ S}`",
+    "commit": "a0595263",
+    "date": "2026-10-18",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "P": {
+    "range": "span(phi_1, phi_2) of functionals on F[Y]_{<=61}",
+    "role": "horizon pencil"
+   },
+   "S": {
+    "range": "m-subsets of the labels mu_128 (m = 60 at the prize)",
+    "role": "pair part"
+   },
+   "ev_s": {
+    "range": "dual of F[Y]_{<=61}",
+    "role": "evaluation functional"
+   }
+  },
+  "verified_how": "harness experiments/o026ty_layer1_support.py (~15 s)"
+ },
+ "M.linear_type_twisted_layer_cap": {
+  "area": "closing",
+  "edges": [
+   {
+    "fence": "an upper bound on the linear-type census of EVERY pencil (11.72 C_1) beside the known extremal lower bound (the pi-pencil, 3.97 C_1)",
+    "kind": "kin",
+    "to": "M.answer_point_margin_pi_pencil"
+   },
+   {
+    "kind": "about",
+    "to": "Q.rb_non_clique_bad_parameters"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "3bbc37fd",
+    "file": "experiments/o026ub_pointed_base_cap.py",
+    "kind": "COMPUTATION",
+    "measures": "E[cap - 700] over uniform 58-bases",
+    "null": "none: the expectation of an upper bound; no steering found among 12,000 structured pencils at 16 labels (scratch) and 800 in the harness",
+    "scale": "3,000 uniform bases (scratch), 240 in the harness",
+    "verdict": "12,206 +- 25, so TW <= 8.60 C_1 [M]"
+   },
+   {
+    "commit": "fdbce3b8",
+    "file": "experiments/o026uc_peel_pencil_free.py",
+    "kind": "COMPUTATION",
+    "measures": "the dihedral DP bound on E[cap] (scratch steer_np2.py, log archived)",
+    "null": "brute force at L = 16, K = 5",
+    "scale": "all 258 relative classes of (iota, sigma_k) up to rotation",
+    "verdict": "DP equals brute force at L = 16; union bound 168.92 vs exact 154.15; E[cap] <= 13,833.7"
+   }
+  ],
+  "expr": "for every pencil over F_r (BLS12-381): linear-type twisted layer TW <= C(128,58) E[cap(C)] / 1770 with cap(C) <= max(9, P(C)) W_all(C) (P(C) the max number of free orbits of a torus involution -- 128 reflections and the antipode -- and W_all(C) the max over the 128 reflection classes of m(m-1)); the exact dihedral DP over 258 relative classes with union bounds gives E[cap] <= 13,833.7, TW(polygon records) <= 9.222 C_1, with non-polygon records (<= 0.467 C_1) 9.689 C_1; with the clique layer 2.0317 C_1 the linear-type census is <= 11.72 C_1 = 2^126.68 < B = 2^126.857 (margin 0.18 bit); Monte Carlo 8.60 C_1, census 2^126.54",
+  "holds_in": [
+   "G.prize_deployed"
+  ],
+  "holds_when": "the linear-type part of O026 layer 2 (162(d)(beta)) for carrier lines at r, every pencil (steering allowed); every pierced set counted at all 1770 of its 58-sub-bases; given the finite checks at r (framework 401-402, done). Not covered: quadratic-type layer-2 incidences (ideal nets ~0.59 C_1 and the seven-lines-in-a-plane check; charge nets <= 0.0074 C_1 at r), layers >= 3, (L1), the pair-poor bulk (SR). At BN254 (B = 5.542 C_1) neither this bound nor the extremal line is inside the budget",
+  "kind": "INEQUALITY",
+  "payoff": "Closes the linear-type part of the census-bearing layer for every pencil at BLS12-381 (census <= 2^126.68 < 2^126.857); the no-steering lemma is unnecessary.",
+  "provenance": [
+   {
+    "anchor": "`TW(polygon records) ≤ C(128, 58)·13 833.7/1770 = 9.222·C_1`",
+    "commit": "fdbce3b8",
+    "date": "2026-10-18",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "If `V_C` has a base point `b`, every rank-2 pierced set through `C` has record point `b`",
+    "commit": "3bbc37fd",
+    "date": "2026-10-18",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "linear-type twisted layer is at most `9.69·C_1`",
+    "commit": "3bbc37fd",
+    "date": "2026-10-18",
+    "file": "notes/CLOSING_PROOF_ASSEMBLY_20261018.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "B": {
+    "range": "2^126.857 = 13.28 C_1",
+    "role": "budget eps*|F|"
+   },
+   "C_1": {
+    "range": "2^123.126",
+    "role": "census unit binom(127,62)"
+   },
+   "TW": {
+    "range": "multiples of C_1",
+    "role": "twist-weighted census of the linear-type layer"
+   },
+   "cap(C)": {
+    "range": "non-negative reals",
+    "role": "pencil-free cap of a 58-base"
+   }
+  },
+  "verified_how": "rigorous constant from the parallel session's exact dihedral DP (scratch steer_np2.py, validated against brute force at L = 16); harnesses experiments/o026ub_pointed_base_cap.py (~25 s) and o026uc_peel_pencil_free.py (~3 min); finite checks by o026ud"
+ },
+ "M.pointed_base_record_point": {
+  "area": "closing",
+  "edges": [
+   {
+    "kind": "generalizes",
+    "provenance": [
+     {
+      "anchor": "pierced with record point `x` iff",
+      "commit": "3bbc37fd",
+      "date": "2026-10-18",
+      "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.conic_peeling_two_completions",
+    "verified_how": "the 58-base (j = 2) case of the same quotient construction whose j = 1 case is the conic"
+   }
+  ],
+  "expr": "peel a rank-2 pierced pair part S (|S| = 60) to a 58-base C: V_C = {g in F[Y]_{<=3} : L_C g in Pi^perp} is a pencil of cubics (a degree-3 map P^1 -> P^1) and S = C + {s, s'} is pierced with record point x iff (Y - s)(Y - s')(Y - x) in V_C; if V_C has a base point b, every rank-2 pierced set through C has record point b and {s, s'} is an orbit of the involution of V_C/(Y - b); otherwise (a fibration base) the pierced sets are fibres of the cubic map",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "any field; every proper sub-base of a rank-2 pierced S meets Pi trivially (else a capture and rank <= 1), so a base point inside S is impossible; the twist weight follows the record point; for j-bases dim V_C = j + dim(Pi n span ev_C) (the conic of framework 398 is j = 1)",
+  "kind": "IDENTITY",
+  "payoff": "Makes the twist-weighted census through a base a pencil-free function of its free labels: the pencil can steer, but only through the record point and one involution.",
+  "provenance": [
+   {
+    "anchor": "If `V_C` has a base point `b`, every rank-2 pierced set through `C` has record point `b`",
+    "commit": "3bbc37fd",
+    "date": "2026-10-18",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "pierced with record point `x` iff",
+    "commit": "3bbc37fd",
+    "date": "2026-10-18",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "C": {
+    "range": "58-subsets of the labels",
+    "role": "58-base"
+   },
+   "Pi": {
+    "range": "span(phi_1, phi_2) of functionals on F[Y]_{<=61}",
+    "role": "horizon pencil"
+   },
+   "V_C": {
+    "range": "dim 2",
+    "role": "induced pencil of cubics"
+   }
+  },
+  "verified_how": "harness experiments/o026ub_pointed_base_cap.py (~25 s): direct determinant on every pair of free labels through 100 bases at 32 labels (m = 14, 61-bit prime): 309 genuine pierced sets, 301 through pointed bases with record point = base point"
+ },
+ "M.rich_lines_at_r_are_torus_lines": {
+  "area": "closing",
+  "edges": [
+   {
+    "kind": "refines",
+    "provenance": [
+     {
+      "anchor": "line has three points, and none contains an odd point.",
+      "commit": "3adc739a",
+      "date": "2026-10-18",
+      "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.reflection_twist_line",
+    "verified_how": "framework 402: the non-polygon tau-fibre bound 'at most 40 sets' is an upper bound; the exact maximum at r is 7 classes (14 twists)"
+   },
+   {
+    "fence": "Theorem R: in characteristic zero rich pencils are folds; here, at the named prime and for small configurations, the rich lines are exactly the torus lines -- a finite check, not a transfer",
+    "kind": "kin",
+    "to": "M.theorem_R_rich_pencils_are_folds"
+   },
+   {
+    "kind": "about",
+    "to": "Q.rich_lines_conjecture_III"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "fdbce3b8",
+    "file": "experiments/o026uc_peel_pencil_free.py",
+    "kind": "COMPUTATION",
+    "measures": "R_3 and the richness of pair-plane lines (direction hashing with 256-bit Montgomery arithmetic, colmod.c)",
+    "null": "characteristic-zero structure (the torus lines)",
+    "scale": "L = 16, 32 exhaustive at two primes; L = 64, 128 at r and a 255-bit control",
+    "verdict": "the rich lines at r are exactly the characteristic-zero ones"
+   },
+   {
+    "commit": "3adc739a",
+    "file": "experiments/o026ud_finite_checks_at_r.py",
+    "kind": "COMPUTATION",
+    "measures": "the extended fibration run (colmod2.c, 1 h 51 min), tau-fibres over all pair-free 4-twists, the charge-type coset count",
+    "null": "the identical histogram at the 61-bit prime 2305843009213704193",
+    "scale": "exhaustive 256-bit runs at r",
+    "verdict": "all structure characteristic zero: no census fibre on a rich line, tau <= 7 classes off the polygon, N_w <= 8"
+   }
+  ],
+  "expr": "at r (BLS12-381 scalar), identical at a 255-bit control and at 61-bit primes: R_3 = 3 -- no line of the triple space carries more than three pairwise disjoint polygon triples with collinear E-points (e_1, e_2, e_3)(T) (L = 16, 32, 64, 128: 36, 540, 3,276, 15,660 collinear configurations, all characteristic-zero structure); the only lines of the pair plane with >= 4 disjoint label pairs are the torus involutions (63 reflection lines with 63 pairs, 64 with 64, the antipodal line with 64; 26,412 other lines with exactly 3); the extended fibration run (triples of mu_256 with >= 2 labels, 1,381,760 points) finds the same 15,660 configurations, none through an odd point; tau = e_3/e_1 over all 170,688,000 pair-free 4-twists: every non-polygon value carries <= 7 classes; charge type: N_w <= 8, so the charge pencil's quadratic census <= 8 C(124,60)/128 = 0.0074 C_1",
+  "holds_in": [
+   "G.prize_deployed"
+  ],
+  "holds_when": "BLS12-381 scalar r (and the control primes); L <= 128 labels, mu_256 for the extended run; O026 165's 'at most 40 sets (20 classes)' for non-polygon tau-fibres is an upper bound, the exact maximum being 7 classes; the 255-bit control of the extended run only classifies its configurations as characteristic-zero, pending",
+  "kind": "INEQUALITY",
+  "payoff": "The field enters the census-bearing layer only through rich lines of the polygon's small configurations, and at the named prime those are the torus's -- every finite check the cap needs.",
+  "provenance": [
+   {
+    "anchor": "no line in the triple space carries more than three disjoint polygon triples (`R_3 = 3`), at `L = 16, 32, 64, 128`",
+    "commit": "fdbce3b8",
+    "date": "2026-10-18",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "line has three points, and none contains an odd point.",
+    "commit": "3adc739a",
+    "date": "2026-10-18",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "R_3": {
+    "range": "non-negative integers",
+    "role": "max disjoint polygon triples on one line"
+   },
+   "r": {
+    "range": "2^254.86",
+    "role": "BLS12-381 scalar field order"
+   },
+   "tau": {
+    "range": "F_r",
+    "role": "record ratio e_3/e_1 of a 4-twist"
+   }
+  },
+  "verified_how": "harnesses experiments/o026uc_peel_pencil_free.py (~3 min) and o026ud_finite_checks_at_r.py (~2 min) re-derive the archived outputs (notes/o026_scripts/peel_20261018/) and recount the mu_64 versions at r; the full runs (up to 1 h 51 min) are archived, not re-run"
+ },
+ "M.star_prime_distinctness_at_bls12_381": {
+  "area": "closing",
+  "edges": [
+   {
+    "fence": "two independent certificates of the same attack half at the named prime: NS1003's odd-complement family (margin 2^127.55) and the two-term line's 3^82 ternary family here -- different families, different lattices",
+    "kind": "kin",
+    "to": "K.lattice.the_lower_half_is_proved_at_the_named_prime"
+   },
+   {
+    "kind": "uses",
+    "to": "M.ca_fails_by_degree_count"
+   },
+   {
+    "kind": "uses",
+    "to": "M.E0_mca_is_the_certificate_census"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "c845895d",
+    "file": "experiments/o026tx_star_prime_certificate.py",
+    "kind": "COMPUTATION",
+    "measures": "the archived 2026-09-24 enumeration: re-verifies the BKZ-60 basis in exact arithmetic (84 rows in the lattice, |det| = r), its hash against the run's state header, and the run logs",
+    "null": "expected number of box vectors 2^-61 (the question's own estimate)",
+    "scale": "one lattice, the full box; ~2^41.3 nodes, about four days at five threads",
+    "verdict": "COMPLETE, 0 leaves: no nonzero vector in the box"
+   }
+  ],
+  "expr": "(star') at r = BLS12-381 scalar: the rank-84 lattice {(d, delta') in Z^82 x Z^2 : sum_a d_a g^a + delta'_1 g^127 + delta'_2 g^126 = 0 mod r} has NO nonzero vector in the box {-2..2}^82 x {-1,0,1}^2, so the 3^82 = 2^129.96 ternary certificates of the two-term line (e_0, e_4096) at rung 8192 are pairwise distinct mod r and eps_mca(C, 1/2 - 8192/n) >= 2^129.96 / 2^254.86 > 2^-128",
+  "holds_in": [
+   "G.prize_deployed"
+  ],
+  "holds_when": "the named prime r only (|F| = 2^254.86), n = 2^20, rate 1/2, rung 8192; certificates = unions of diameters of the 256-gon with gamma = e_1(Y), no correlated agreement by the degree count. Exact enumeration 2026-09-20..24 (145,534 jobs, ~2^41.3 nodes after a Hoelder cut and a BKZ-60 basis), COMPLETE, no lattice vector reaching a leaf; the enumerator's cuts are floating point with margin 1e-6, leaves exact, no cross-check run. BN254 needs its own run on the BN254 lattice",
+  "kind": "INEQUALITY",
+  "payoff": "Closes the attack half of the answer point at BLS12-381 (delta*_C <= 1/2 - 8193/2^20), independently of NS1003's odd-complement certificate; the question had been listed open after the run had finished.",
+  "provenance": [
+   {
+    "anchor": "The attack half is a theorem at BLS12-381",
+    "commit": "c845895d",
+    "date": "2026-10-18",
+    "file": "notes/CLOSING_PROOF_ASSEMBLY_20261018.md"
+   },
+   {
+    "anchor": "pairwise distinct mod `r` (no non-zero vector of the rank-`84` lattice in the box)",
+    "commit": "c845895d",
+    "date": "2026-10-18",
+    "file": "notes/CLOSING_PROOF_ASSEMBLY_20261018.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "d": {
+    "range": "{-2..2}^82",
+    "role": "difference coordinates of two ternary certificates"
+   },
+   "eps_mca": "O.eps_mca",
+   "g": {
+    "range": "F_r",
+    "role": "primitive 256th root of unity mod r"
+   },
+   "n": {
+    "range": "n = 2^20 at the deployed instance",
+    "role": "block length"
+   },
+   "r": {
+    "range": "2^254.86",
+    "role": "BLS12-381 scalar field order"
+   }
+  },
+  "verified_how": "harness experiments/o026tx_star_prime_certificate.py (~1 s) re-verifies the archived run (notes/o026_scripts/star/RESULT_bkz60_20260924.md); the enumeration itself was not re-run"
+ },
+ "M.tangency_dichotomy": {
+  "area": "closing",
+  "edges": [
+   {
+    "kind": "uses",
+    "to": "M.conic_peeling_two_completions"
+   },
+   {
+    "fence": "the remaining case is a Newton-polygon count of chords",
+    "kind": "kin",
+    "to": "C.newton_polygon"
+   },
+   {
+    "kind": "about",
+    "to": "Q.chord_lemma"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "b05cf571",
+    "file": "experiments/o026ua_parametric_l2.py",
+    "kind": "COMPUTATION",
+    "measures": "completions per (pencil, base) by first-turn class",
+    "null": "the dichotomy's prediction",
+    "scale": "3,000 random integer pencils in the conductor-32 model",
+    "verdict": "4,839,744 pairs with no completion in the misses class; 2,437,344 in the through-not-tangent class never two; two completions only in the tangent (582) and degenerate (892) classes"
+   }
+  ],
+  "expr": "in characteristic zero every label is 1 mod pi, so every locator is (Y - 1)^r at the first turn; two distinct polygon completions of a base force its normalised quadratic q_P = n_2 (x^2 + 1) mod pi (the line tangent to the conic at [1:1:1]); so by the first-turn line n^0: misses [1:1:1] -> no completion (the pencil pierces nothing); through [1:1:1], not tangent -> at most one completion per base; tangent or degenerate -> up to two; rotation-orbit lemma w_j(omega S) = omega^{r-j} w_j(S)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "characteristic zero (Z[zeta] pencils), labels mu_L, L a power of 2; the extremal pencils are 2-adically degenerate (the pi-pencil's ev_{y_3} + beta ev_{y_4} = 2 ev_1 = 0 mod pi), so the chord lemma reduces to tangent and degenerate pencils -- a Newton-polygon count of chords of the conic in z = x - 1, not yet carried out",
+  "kind": "INEQUALITY",
+  "payoff": "The 2-adic route to the chord lemma in characteristic zero: it is proved base by base except for tangent and degenerate pencils, which include the extremal ones.",
+  "provenance": [
+   {
+    "anchor": "every pencil whose first-turn line passes through `[1:1:1]` without being tangent has at most one completion per base",
+    "commit": "b05cf571",
+    "date": "2026-10-18",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "pi": {
+    "range": "Z[zeta]",
+    "role": "uniformiser 1 - zeta above 2"
+   },
+   "q_P": {
+    "range": "Z[zeta][x]",
+    "role": "normalised quadratic of a base"
+   }
+  },
+  "verified_how": "harness experiments/o026ua_parametric_l2.py (~1 min); proof on the page (framework 399)"
+ },
+ "M.twisted_weight_of_a_product_coset": {
+  "area": "closing",
+  "edges": [
+   {
+    "kind": "refines",
+    "provenance": [
+     {
+      "anchor": "`3.8713·C_1` on every product coset and `1.8147·C_1` with one forced label",
+      "commit": "a0595263",
+      "date": "2026-10-18",
+      "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "K.coding.pi_pencil_layer1_not_harmless",
+    "verified_how": "framework 397 computes the forced-label twisted count exactly, 1.8147 C_1 = 0.936 C(128,62), against the claim's 0.94 C(128,62)"
+   },
+   {
+    "fence": "that node's twisted layer lambda_2 C_0 = 0.953 x 2.0317 = 1.94 C_1; the forced-label count here is 1.8147 C_1 -- the notes do not reconcile the two weightings (see the batch log's quarantine item)",
+    "kind": "kin",
+    "to": "M.answer_point_margin_pi_pencil"
+   }
+  ],
+  "expr": "the reflection s -> kappa^2/s (kappa^2 = zeta_128^k, k odd) splits mu_128 into 64 label pairs; for pair parts of size r of mu_L: sum_{prod S = c} m_S(m_S - 1) = (L/2)(L/2 - 1) C(L - 4, r) / L averaged over c, and (L/2 - 1)(L/2 - 2) C(L - 5, r - 1) / L with one forced label, uniform in c to ~2^{-(L/2 - 2.5)}; at the prize (L = 128, r = 60): 3.8713 C_1 on every product coset and 1.8147 C_1 with one forced label, uniform in c and kappa to 2^-61.5",
+  "holds_in": [
+   "G.prize_deployed"
+  ],
+  "holds_when": "m_S the number of reflection pairs disjoint from S; an exact DP over the 64 label pairs (the generating function of (|S|, prod S, m_S) factorises), checked k = 1, 3, 63; the closed form by double counting over ordered pairs of reflection pairs. The forced-label value is O026 164(a)'s 0.94 C(128,62), now exact",
+  "kind": "IDENTITY",
+  "payoff": "Exact twisted weights for every bound on the census-bearing layer: the product value and the reflection do not interact.",
+  "provenance": [
+   {
+    "anchor": "`3.8713·C_1` on every product coset and `1.8147·C_1` with one forced label",
+    "commit": "a0595263",
+    "date": "2026-10-18",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "every pencil whose first-turn line passes through `[1:1:1]` without being tangent has at most one completion per base",
+    "commit": "b05cf571",
+    "date": "2026-10-18",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "C_1": {
+    "range": "2^123.126",
+    "role": "census unit binom(127,62)"
+   },
+   "L": {
+    "range": "2-powers (128 at the prize)",
+    "role": "number of labels"
+   },
+   "S": {
+    "range": "m-subsets of the labels mu_128 (m = 60 at the prize)",
+    "role": "pair part"
+   },
+   "m_S": {
+    "range": "0..64",
+    "role": "reflection pairs disjoint from S"
+   }
+  },
+  "verified_how": "harnesses experiments/o026ty_layer1_support.py (exact DP) and o026ua_parametric_l2.py (~1 min; the DP reproduces the closed forms at (L, r) = (32,12), (64,28), (128,60))"
+ }
+}

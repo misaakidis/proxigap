@@ -995,6 +995,51 @@
   "status": "PROVED",
   "verified_how": "[L] read in the information-theory entry, which also flags Shannon as the wrong citation for 'capacity' here"
  },
+ "K.coding.capacity_proofs_cannot_certify_the_answer_points_periodic_sets": {
+  "concepts": [
+   "C.interleaved_code",
+   "C.frobenius"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "fence": "another reason the published capacity machinery does not reach the prize's proximity statement",
+    "kind": "kin",
+    "to": "K.coding.gaps_are_not_local_properties"
+   },
+   {
+    "fence": "folded RS codes and the two challenges",
+    "kind": "kin",
+    "to": "L.folded_rs_ring"
+   }
+  ],
+  "holds_in": [
+   "G.prize_deployed"
+  ],
+  "payoff": "Closes the capacity-proof route to the answer point: its configurations are frequency-localised and escape position-localised certification.",
+  "provenance": [
+   {
+    "anchor": "no union of cosets of `μ_m` with `m ≥ 64`, with or without one extra point, is certified at the answer rung",
+    "commit": "7b0dfdd3",
+    "date": "2026-10-18",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "`f(X)^p ≡ f(ωX) mod (X^{n'} − c)`",
+    "commit": "7b0dfdd3",
+    "date": "2026-10-18",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Folded-RS and subspace-design capacity proofs use the Frobenius shift f(X)^p = f(omega X) and meet the prime only as a residue-field size; at the answer rung their shift-window interpolation certifies no union of cosets of mu_m with m >= 64, so none of the attack families or horizon configurations. The answer point is made of periodic sets, which that mechanism cannot see.",
+  "states": "M.shift_window_certifies_no_coset_union",
+  "status": "PROVED",
+  "verified_how": "framework 390 [P]; harness experiments/o026tq_kummer_shift_dichotomy.py (~3 s)"
+ },
  "K.coding.census_and_residue_land_on_one_bracket": {
   "concepts": [
    "C.certify_absence"
@@ -1016,6 +1061,7 @@
   "holds_in": [
    "G.prize"
   ],
+  "killed_by": "c9082360",
   "object": "O.delta_star",
   "payoff": "two obstructions that had been tracked independently turn out to be one line -- which is either a coincidence worth explaining or the mechanism, and either way it is the sharpest structural fact the correction produced",
   "provenance": [
@@ -1027,10 +1073,12 @@
    }
   ],
   "read_depth": "NOTE",
-  "standing": "LIVE",
+  "standing": "SUPERSEDED",
   "statement": "The corrected rung coincides with the Minkowski-certified rung for the 256-bit fields: the bracket the two-term line attacks is exactly the bracket whose TIV residue Minkowski could not certify, and the rung it cannot reach is the rung where the residue is already empty. The census and the residue now sit on the same bracket line.",
   "status": "PROVED",
-  "verified_how": "[P] the two rungs are computed independently and coincide at a' = 2 a*_old - 1 = 8193"
+  "superseded_by": "K.coding.the_conjugacy_lever_certifies_one_line_beyond_johnson",
+  "verified_how": "[P] the two rungs are computed independently and coincide at a' = 2 a*_old - 1 = 8193",
+  "why_closed": "framework 385.5 (closing-proof assembly 6, 'the residue at 8193'): the one-bracket-up Minkowski certificate of O026 106 is only the base term of O026 125's conjunction; at rung 8193 the levels k <= 12 are uncertified and at 16385 the levels k <= 11, and the whole conjunction (the coordinate line) is certified only from a_cert = 39,282 (BN254) / 39,088 (BLS12-381). So 'the rung it cannot reach is where the residue is already empty' overstates; the coincidence of the two rungs at 8193 stands as arithmetic."
  },
  "K.coding.census_target_is_crystal": {
   "concepts": [
@@ -1956,6 +2004,18 @@
     "commit": "0f40e9f",
     "date": "2026-08-26",
     "file": "refs/lit/README.md"
+   },
+   {
+    "anchor": "`δ_CS = 0.4678` (KoalaBear⁶)",
+    "commit": "8f6014b1",
+    "date": "2026-10-18",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "requires specifying a `δ*_C` along with a proof that for all `δ > δ*_C`",
+    "commit": "8f6014b1",
+    "date": "2026-10-18",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
    }
   ],
   "read_depth": "NOTE",
@@ -3187,6 +3247,12 @@
     "commit": "0f40e9f",
     "date": "2026-08-26",
     "file": "refs/lit/README.md"
+   },
+   {
+    "anchor": "(`L.jlr26_withdrawn`)",
+    "commit": "ea5b67cd",
+    "date": "2026-10-18",
+    "file": "notes/CLOSING_PROOF_ASSEMBLY_20261018.md"
    }
   ],
   "read_depth": "NOTE",
@@ -3561,6 +3627,12 @@
     "commit": "673d9802",
     "date": "2026-08-15",
     "file": "notes/PRIZE_SYNTHESIS_20260815.md"
+   },
+   {
+    "anchor": "A bound on the witness probability per pattern, averaged over patterns, must reach `2^{−125.63}` at BN254",
+    "commit": "4039aaec",
+    "date": "2026-10-18",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
    }
   ],
   "read_depth": "COMMIT",
@@ -3931,6 +4003,55 @@
   "statement": "The O lane's antipode symmetry is NOT the corpus's TIV. The normative statement puts TIV's seat in the sign word -- the datum quantified over -- while the O lane's object is a symmetry of the shadow; no identification is established.",
   "status": "PROVED",
   "verified_how": "stated in the canonical document as a fence; the O lane's sign word freedom is b -> b + ker A, which is not TIV's seat"
+ },
+ "K.coding.on_the_census_layer_the_field_half_is_a_factor_two_statement": {
+  "concepts": [
+   "C.conic_peeling"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "Q.chord_lemma"
+   },
+   {
+    "kind": "about",
+    "to": "Q.rb_non_clique_bad_parameters"
+   }
+  ],
+  "holds_in": [
+   "G.prize_deployed"
+  ],
+  "object": "O.safety",
+  "payoff": "Moves the census-bearing layer out of the open field half at BLS12-381 with 0.18 bit to spare; the open field content is now the pair-poor bulk.",
+  "provenance": [
+   {
+    "anchor": "at most two, in every field, accidents included",
+    "commit": "2f7fe175",
+    "date": "2026-10-18",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "line has three points, and none contains an odd point.",
+    "commit": "3adc739a",
+    "date": "2026-10-18",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "linear-type twisted layer is at most `9.69·C_1`",
+    "commit": "3bbc37fd",
+    "date": "2026-10-18",
+    "file": "notes/CLOSING_PROOF_ASSEMBLY_20261018.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Conic peeling turns the field half of the census-bearing layer (layer 2) from a square-root statement into a factor-two one, and the pointed-base cap closes its linear-type part for every pencil over F_r at BLS12-381 (census at most 2^126.68 against 2^126.857). Ideal-type nets, layers three and up, (L1) and the pair-poor bulk (SR) remain open.",
+  "states": "M.linear_type_twisted_layer_cap",
+  "status": "PROVED",
+  "verified_how": "framework 398-402 [P]+[T]: harnesses o026tz, o026ua, o026ub, o026uc, o026ud; the rigorous constant from the dihedral DP; every finite check at r done (402)"
  },
  "K.coding.one_lemma_one_dictionary_one_map_one_integer": {
   "concepts": [
@@ -5211,6 +5332,44 @@
   "status": "PROVED",
   "verified_how": "harness o026bj_three_adic_refuted.py part (5): all 16,777,216 phase words of the h = 64 shallow stratum have e_3 outside p_3, in 44 s"
  },
+ "K.coding.sign_layer_anticoncentration_cannot_supply_sr": {
+  "concepts": [
+   "C.littlewood_offord",
+   "C.moment_method"
+  ],
+  "domains": [
+   "D.coding",
+   "D.combinatorics"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "Q.sr_square_root_lemma"
+   },
+   {
+    "fence": "the moment method closed by Theorem P-M1 earlier; here the same wall appears as the diagonal term of every fibre moment",
+    "kind": "kin",
+    "to": "K.coding.moment_method_closed_with_an_exact_criterion"
+   }
+  ],
+  "holds_in": [
+   "G.prize_deployed"
+  ],
+  "payoff": "Prevents re-trying anti-concentration or moment methods for the pair-poor bulk; (SR) must be an algebraic statement.",
+  "provenance": [
+   {
+    "anchor": "A bound on the witness probability per pattern, averaged over patterns, must reach `2^{−125.63}` at BN254",
+    "commit": "4039aaec",
+    "date": "2026-10-18",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Sign-layer anti-concentration cannot supply (SR): the needed average witness probability per class pattern, 2^-125.63 at BN254, is within 2^0.63 of the smallest nonzero value 2^-s >= 2^-125, Littlewood-Offord and Halasz bounds are polynomial in 1/s, and every moment bound on a fibre is at least |Z_j|^{1/2}. The statement has to be that almost every pattern has no witness at all.",
+  "status": "PROVED",
+  "verified_how": "arithmetic on the page (framework 394.5); cited as a closed route in closing-proof assembly 4.3"
+ },
  "K.coding.six_named_techniques_do_not_reach_the_field_statement": {
   "concepts": [
    "C.large_values",
@@ -6043,6 +6202,101 @@
   "status": "PROVED",
   "verified_how": "[P] each step marked in the session's own ledger, with the residues it is proved modulo named"
  },
+ "K.coding.the_conjugacy_lever_certifies_one_line_beyond_johnson": {
+  "concepts": [
+   "C.canonical_embedding",
+   "C.certify_absence"
+  ],
+  "domains": [
+   "D.coding",
+   "D.lattice"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "Q.reduction_adds_nothing_K"
+   }
+  ],
+  "holds_in": [
+   "G.prize_deployed"
+  ],
+  "object": "O.safety",
+  "payoff": "Corrects the bracket coincidence of 2026-09-02 and closes the conjugacy handle: no per-prime safety for the extremal pencils from size and conjugates.",
+  "provenance": [
+   {
+    "anchor": "The coordinate line's pierced family at rung `a` modulo `p` equals its pierced family over `C`",
+    "commit": "c9082360",
+    "date": "2026-10-18",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "closure at every level is equivalent to `C_1 + γC_2 ≡ const mod X^a`, the coordinate line, together with its reversal",
+    "commit": "bfa55d06",
+    "date": "2026-10-18",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "is weakened by framework §385",
+    "commit": "c845895d",
+    "date": "2026-10-18",
+    "file": "notes/CLOSING_PROOF_ASSEMBLY_20261018.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "At one unramified prime the multi-place norm bound certifies the coordinate line from rung a_cert (about 39,100 = 2^15.25 at 256-bit primes, 2.26 brackets above 8193, beyond Johnson), but it closes only gamma-free conjugate windows; the extremal pencils at the answer point get at most one bit. The one-bracket-up Minkowski certificate covers only the base term of the residue at 8193 and 16385.",
+  "states": "M.conjugacy_lever_coordinate_line",
+  "status": "PROVED",
+  "verified_how": "framework 385-386 [P] with harnesses experiments/o026tm_conjugacy_lever.py and o026tn_lever_dichotomy.py; the weakening of the one-bracket statement is the assembly's own conflict entry (6)"
+ },
+ "K.coding.the_deployed_answer_rung_is_rung_three_at_level_256": {
+  "concepts": [
+   "C.interleaved_code",
+   "C.fold"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "Q.n256_decision"
+   },
+   {
+    "kind": "about",
+    "to": "Q.which_level_does_G_prize_describe"
+   },
+   {
+    "kind": "about",
+    "to": "G.prize"
+   }
+  ],
+  "holds_in": [
+   "G.prize_deployed"
+  ],
+  "object": "O.rung",
+  "payoff": "Retargets the per-prime field half at the answer rung: two minors on 125-subsets, the paired stratum absent; every one-minor level-256 statement is a sufficient condition only.",
+  "provenance": [
+   {
+    "anchor": "are withdrawn `[X]`: they are the rung-`8192` statements of this pencil",
+    "commit": "054ff23e",
+    "date": "2026-10-18",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "describe the rung-`8192` bracket",
+    "commit": "c845895d",
+    "date": "2026-10-18",
+    "file": "notes/CLOSING_PROOF_ASSEMBLY_20261018.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "At the deployed rung 8193 a one-class line descends to level 256 at rung three: 125-subsets of mu_256 with two window minors (random weight about 2^-256), not one minor on 126-subsets. The one-minor level-256 statement of framework 340.5 / 367.1 and of the base-level reading of G.prize is the rung-8192 bracket, which is attacked at BLS12-381.",
+  "states": "M.answer_rung_level_ladder",
+  "status": "PROVED",
+  "verified_how": "framework 392 [P] with harness experiments/o026tt_interleaved_strata.py (~4 s, toy dictionary); flagged as a cross-document conflict in closing-proof assembly 6"
+ },
  "K.coding.the_deployed_hazard_is_not_proximity": {
   "concepts": [
    "C.fiat_shamir"
@@ -6757,6 +7011,12 @@
     "commit": "7bb63e0d",
     "date": "2026-09-11",
     "file": "THE_OCTAVE_CHAIN.md"
+   },
+   {
+    "anchor": "a factor `3.35` more census would refute safety at `8193`",
+    "commit": "c845895d",
+    "date": "2026-10-18",
+    "file": "notes/CLOSING_PROOF_ASSEMBLY_20261018.md"
    }
   ],
   "read_depth": "NOTE",
@@ -7388,6 +7648,62 @@
   "status": "PROVED",
   "verified_how": "Checked on all full sections at n = 16 and samples at 32, and on 2144 AP folds; exact valuation on every Toeplitz window of interval-profile sets, by Bareiss over Z[zeta]; carry valuations of 18 496 records of all 3 904 balanced-fold sets at n = 16 and 6 121 at n = 32. Harnesses ns1003as_row_rung.py and ns1003at_balance.py. Section 77(b)'s clause that every interior record of a full section is even was corrected in place here."
  },
+ "K.coding.the_safety_half_is_reduced_to_one_statement_rb": {
+  "concepts": [
+   "C.certify_absence"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "Q.rb_non_clique_bad_parameters"
+   },
+   {
+    "kind": "uses",
+    "to": "M.clique_layer_count"
+   },
+   {
+    "kind": "uses",
+    "to": "M.E0_mca_is_the_certificate_census"
+   },
+   {
+    "fence": "the monotonicity link of the reduction (safety at one rung propagates)",
+    "kind": "kin",
+    "to": "K.coding.one_rung_suffices"
+   },
+   {
+    "fence": "the same thin margin, now as the room of (RB)",
+    "kind": "kin",
+    "to": "K.coding.the_live_risk_is_that_safety_at_8193_may_be_false"
+   }
+  ],
+  "holds_in": [
+   "G.prize_deployed"
+  ],
+  "object": "O.safety",
+  "payoff": "Names the one statement whose truth is the prize at BLS12-381, so every later piece is filed as a sub-class of (L1), (L2) or (L3).",
+  "provenance": [
+   {
+    "anchor": "The repository does not contain a closing proof.",
+    "commit": "c845895d",
+    "date": "2026-10-18",
+    "file": "notes/CLOSING_PROOF_ASSEMBLY_20261018.md"
+   },
+   {
+    "anchor": "at most `2^{126.62}` of them on any line over `F_r` at rung `8193`",
+    "commit": "c845895d",
+    "date": "2026-10-18",
+    "file": "notes/CLOSING_PROOF_ASSEMBLY_20261018.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The repository has no closing proof: the attack half is complete at BLS12-381, and the safety half reduces by proved links (monotonicity, the exact certificate identity, the clique layer counted for every line) to one statement (RB) on the non-clique bad parameters. Its three lemmas are each proved only on sub-classes, and the known margin at the answer point is about 1.74 bits.",
+  "status": "PROVED",
+  "verified_how": "closing-proof assembly 0-4: each reduction step is cited to a [P] source (chain 0, NS1001, Lane G G1.2, framework 357 / 392.2); the attack half rests on the (star') enumeration (harness o026tx)"
+ },
  "K.coding.the_safety_half_must_be_field_free": {
   "concepts": [
    "C.representer_transport"
@@ -7406,6 +7722,12 @@
     "commit": "a16ba6b4",
     "date": "2026-09-06",
     "file": "notes/PRIZE_PROOF_NS1001_20260906.md"
+   },
+   {
+    "anchor": "so it must hold for lines with no structured lift",
+    "commit": "c845895d",
+    "date": "2026-10-18",
+    "file": "notes/CLOSING_PROOF_ASSEMBLY_20261018.md"
    }
   ],
   "read_depth": "COMMIT",

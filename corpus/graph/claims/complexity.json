@@ -256,6 +256,12 @@
     "commit": "f08ef763",
     "date": "2026-09-06",
     "file": "notes/PRIZE_PROOF_NS1001_20260906.md"
+   },
+   {
+    "anchor": "with `P_0` ineffective",
+    "commit": "c845895d",
+    "date": "2026-10-18",
+    "file": "notes/CLOSING_PROOF_ASSEMBLY_20261018.md"
    }
   ],
   "read_depth": "COMMIT",

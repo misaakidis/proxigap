@@ -162,6 +162,12 @@
     "commit": "5624d2fa",
     "date": "2026-09-06",
     "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   },
+   {
+    "anchor": "the minor vanishes identically at odd `n`, because the odd-in-`Y` part of the second row",
+    "commit": "2aaf4a53",
+    "date": "2026-10-18",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
    }
   ],
   "read_depth": "NOTE",

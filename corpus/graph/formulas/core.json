@@ -19,6 +19,12 @@
     "commit": "bb96b091",
     "date": "2026-09-18",
     "file": "notes/THE_STATEMENT_20260918.md"
+   },
+   {
+    "anchor": "`ε_mca(C, 1 − ρ − a/n) = \\max_ℓ |\\mathrm{Cert}_a(ℓ)|/|F|`",
+    "commit": "c845895d",
+    "date": "2026-10-18",
+    "file": "notes/CLOSING_PROOF_ASSEMBLY_20261018.md"
    }
   ],
   "read_depth": "NOTE",
@@ -112,6 +118,12 @@
     "commit": "5b58d721",
     "date": "2026-09-02",
     "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   },
+   {
+    "anchor": "`δ*_C = 1 − ½ − 8193/n = 0.4921865`",
+    "commit": "c845895d",
+    "date": "2026-10-18",
+    "file": "notes/CLOSING_PROOF_ASSEMBLY_20261018.md"
    }
   ],
   "read_depth": "NOTE",
@@ -645,16 +657,22 @@
   "holds_in": [
    "G.smooth"
   ],
-  "holds_when": "an almost-every-field statement; says nothing about a NAMED field",
+  "holds_when": "an almost-every-field statement; says nothing about a NAMED field SCOPE (2026-10-19 re-read): THE_ANSWERS' own table files the 2^-101.7 under 'safety: structured' with 'safety: all words' OPEN, and it is the August n = 256 instance; the October analogue (framework 288's 2^-93.5) is per fixed integer pencil at level 256, 2^-53.5 over the monomial pencils, with levels >= 512 and F_p-pencils outside (framework 387; M.almost_all_primes_is_per_pencil_at_level_256). Do not read it as 'the Grand MCA answer for almost every field'.",
   "kind": "INEQUALITY",
   "provenance": [
    {
     "commit": "6bef1bea",
     "date": "2026-08-16",
     "file": "THE_ANSWERS.md"
+   },
+   {
+    "anchor": "**Theorem 143-A** (R143)",
+    "commit": "6bef1bea",
+    "date": "2026-08-16",
+    "file": "THE_ANSWERS.md"
    }
   ],
-  "read_depth": "COMMIT",
+  "read_depth": "NOTE",
   "standing": "LIVE",
   "status": "PROVED",
   "symbols": {

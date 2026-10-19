@@ -166,9 +166,15 @@
     "commit": "f11ba3b4",
     "date": "2026-10-04",
     "file": "notes/lanes/drafts/DRAFT_refl4_lucas_20261004.md"
+   },
+   {
+    "anchor": "framework §394's (SR) for one-class lines",
+    "commit": "c845895d",
+    "date": "2026-10-18",
+    "file": "notes/CLOSING_PROOF_ASSEMBLY_20261018.md"
    }
   ],
-  "settled_by": "[T] for, on the line without reflections at (32, 4); [T] AGAINST on the line with reflections (j = 6 at rung 4 exceeds candidates/q^3 several times at the larger primes) unless the count of equations is taken after the reflections act. The reflection lane's form: the roots of the core are equidistributed in F_q^x, and the dyadic rung series m/2^V distributes them (Lucas L14.4, L15.4); at the prize this is an exponential sum over a multiplicative subgroup of size ~q^{1/4}, the Bourgain-Glibichuk-Konyagin regime."
+  "settled_by": "[T] for, on the line without reflections at (32, 4); [T] AGAINST on the line with reflections (j = 6 at rung 4 exceeds candidates/q^3 several times at the larger primes) unless the count of equations is taken after the reflections act. The reflection lane's form: the roots of the core are equidistributed in F_q^x, and the dyadic rung series m/2^V distributes them (Lucas L14.4, L15.4); at the prize this is an exponential sum over a multiplicative subgroup of size ~q^{1/4}, the Bourgain-Glibichuk-Konyagin regime. STATUS 2026-10-18: this is (L3) of the closing-proof assembly together with the chain's (K) (Q.reduction_adds_nothing_K) and, for one-class lines, framework 394's (SR) (Q.sr_square_root_lemma). Proved: the norm bound and its multi-place form (M.level128_prime_ideal_lambda1, M.conjugacy_lever_coordinate_line); elementary defects are units; characteristic-zero proofs transfer for p > P_0 ineffectively. Measured: (SR) in the level-256 model. Closed routes: sign-layer anti-concentration, moments beyond the square root, Fourier on the moment cube, metric/SDP, symmetry alone (K.cyclotomic.one_prime_offers_only_size_and_conjugates)."
  },
  "Q.answer_point_independence": {
   "about": [
@@ -193,6 +199,45 @@
   ],
   "what_would_settle_it": "run the independence query over the derivation steps once both triples are entered as steps: two paths are independent iff they share no intermediate formula and no concept. The corpus has the machinery and not yet the steps -- the three derivations of the answer point were deferred in the original backfill and are still deferred"
  },
+ "Q.bn254_rung_8193_attack_candidate": {
+  "about": [
+   "O.rung",
+   "O.line",
+   "O.delta_star"
+  ],
+  "asks": "At the BN254 scalar field (B = 2^125.597 = 5.542 C_1): is rung 8193 attacked? The bare-evaluation horizon pencil (ev_0 + alpha ev_inf, ev_y), y odd in mu_256, pierces a whole product coset with record point y; a carrier line realising it would have census C_0(1 + lambda_2) = 2.906 C_0 = 5.903 C_1 = 2^125.69, 0.09 bit above the budget.",
+  "buys": "delta*_C(BN254) <= 1/2 - 8194/n: the answer point would differ by one rung between the two 254-bit fields (nothing changes at BLS12-381, 5.90 < 13.28 C_1).",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.answer_point_margin_pi_pencil"
+   },
+   {
+    "kind": "about",
+    "to": "M.answer_point_corrected"
+   },
+   {
+    "fence": "the same kind of lattice distinctness certificate, needed at BN254 for both rungs",
+    "kind": "kin",
+    "to": "Q.star_prime_ternary_lattice"
+   }
+  ],
+  "provenance": [
+   {
+    "anchor": "the bare-evaluation pencil alone gives `5.903·C_1 > 5.542·C_1`",
+    "commit": "3bbc37fd",
+    "date": "2026-10-18",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "BN254: an attack candidate at rung `8193` (open, not a claim).",
+    "commit": "d60b611b",
+    "date": "2026-10-18",
+    "file": "notes/CLOSING_PROOF_ASSEMBLY_20261018.md"
+   }
+  ],
+  "settled_by": "three things (closing-proof assembly 5.5): (i) a carrier line realising that horizon pencil written down; (ii) its C_0 + lambda_2 C_0 certificates pairwise distinct mod r_BN254 (a (star')-type lattice statement, ~0.08 expected collisions); (iii) lambda_2 attained (rank two on the whole coset, all reflection twists distinct; checked exactly at conductor 32). Also open at BN254: its own (star') run for the rung-8192 attack half (Q.star_prime_ternary_lattice). An attack candidate, not a claim; the answer point at BN254 is open in both directions."
+ },
  "Q.cascade_residue_lands_one_eighth_above": {
   "about": [
    "M.runner_up_descent_inequality",
@@ -209,6 +254,44 @@
    }
   ],
   "settled_by": "A proof that the sum of beta's even-multiplicity levels has valuation exactly h/8 above the unique top term, or a counterexample section on which the residue lands elsewhere. A proof would give the tower law 13h/4 - 12 outright, since its other two inputs are already proved."
+ },
+ "Q.chord_lemma": {
+  "about": [
+   "O.safety",
+   "O.line"
+  ],
+  "asks": "Chord lemma: for every horizon pencil with no functional of support <= m in it (no evaluation capture), is the mean over bases P (|P| = m - 1) of the number of polygon points on the projected line Pi~_P -- weighted by the twisted weight of P u {x} -- at most one?",
+  "buys": "the twisted layer <= 7.18 C_1 inside the allowance 11.2 C_1 (B minus the clique layer), closing the census-bearing layer with its field half included: a factor-two improvement of the proved conic bound (14.36 C_1), not a square-root saving.",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.conic_peeling_two_completions"
+   },
+   {
+    "kind": "about",
+    "to": "M.tangency_dichotomy"
+   },
+   {
+    "fence": "the chord lemma is the census-layer piece of (L2) with its field accidents included",
+    "kind": "kin",
+    "to": "Q.fold_loses_nothing_and_step_B"
+   }
+  ],
+  "provenance": [
+   {
+    "anchor": "(Chord lemma.)* For every pencil with no functional of support `≤ m` in it",
+    "commit": "2f7fe175",
+    "date": "2026-10-18",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "If a pencil `P` contains no fixed functional of support `≤ 60` (no evaluation capture)",
+    "commit": "a0595263",
+    "date": "2026-10-18",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "settled_by": "OPEN [C]. In characteristic zero it would follow from Theorem A' (framework 397.4: a pencil with no fixed functional of support <= 60 has its S-dependent pierced pair parts on at most two product cosets up to a negligible set, via the uncertainty principle on Z/128; <= 2 x 3.87 = 7.74 C_1) -- a third result carrying the letter A, distinct from both of K.method.two_results_are_called_theorem_A. The tangency dichotomy (M.tangency_dichotomy) proves it base by base for non-tangent pencils through [1:1:1] and reduces it to tangent and degenerate pencils (a Newton-polygon count, not carried out). Its linear-type part is superseded in effect by the pencil-free cap (M.linear_type_twisted_layer_cap, 9.69 C_1). It does not reach the pair-poor bulk (Q.sr_square_root_lemma)."
  },
  "Q.core2": {
   "about": [
@@ -425,9 +508,21 @@
     "commit": "7523d387",
     "date": "2026-09-20",
     "file": "notes/THE_PROOF_CHAIN_20260920.md"
+   },
+   {
+    "anchor": "### 4.2 (L2) The census in characteristic zero — Step B",
+    "commit": "c845895d",
+    "date": "2026-10-18",
+    "file": "notes/CLOSING_PROOF_ASSEMBLY_20261018.md"
+   },
+   {
+    "anchor": "The missing piece that is *finite and algebraic* is the exact half `(E)` at conductor `128`",
+    "commit": "08f976db",
+    "date": "2026-10-17",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
    }
   ],
-  "settled_by": "proved for two-term lines at 2M_i/3 < a <= M_i (window theorem), contracted two-term lines at every M < a <= 2M - 1 (M.contracted_two_term_lines), pencils, rational families, coverings and small-span flats; open in general. By 2026-09-27 the same statement reappears on the error side as (Core_2) / Conjecture I (Q.core2) and as (O2Z); by 2026-09-21 as h^1 = 0 off symmetry (K.alggeom.six_vocabularies_for_one_wall)."
+  "settled_by": "proved for two-term lines at 2M_i/3 < a <= M_i (window theorem), contracted two-term lines at every M < a <= 2M - 1 (M.contracted_two_term_lines), pencils, rational families, coverings and small-span flats; open in general. By 2026-09-27 the same statement reappears on the error side as (Core_2) / Conjecture I (Q.core2) and as (O2Z); by 2026-09-21 as h^1 = 0 off symmetry (K.alggeom.six_vocabularies_for_one_wall). STATUS 2026-10-18: this is (L2) of the closing-proof assembly (component of Q.rb_non_clique_bad_parameters). Proved since: (F) with equality for contracted two-term lines including 8193; the monomial (one-class) pencils completely at rung 8193 (M.answer_rung_level_ladder; exact half silent below the pair threshold, M.sr_measured_in_the_level256_model); the inverse theorem reduced to the rank theorem plus a finite first-turn count; (Core_2) closed on infinite classes (Theta115); conic peeling (M.conic_peeling_two_completions); the linear-type layer 2 for every pencil (M.linear_type_twisted_layer_cap, 9.69 C_1). Missing: the census for general carrier lines uniformly in the horizon pencil (known extremal 1.94 C_1 against an allowance ~11.2 C_1). The framework's quantitative (E) (373: no pencil has more exact witnesses with distinct ratios than 1.35 C(128,62); scroll form M.one_point_family_matrix_pencil) is this question for one-point families; its qualitative form is M.richness_theorem_symmetric_functions."
  },
  "Q.keystone": {
   "about": [
@@ -613,9 +708,15 @@
     "commit": "d98f1006",
     "date": "2026-08-20",
     "file": "notes/PRIZE_PROOF_ROUND425_20260820.md"
+   },
+   {
+    "anchor": "describe the rung-`8192` bracket",
+    "commit": "c845895d",
+    "date": "2026-10-18",
+    "file": "notes/CLOSING_PROOF_ASSEMBLY_20261018.md"
    }
   ],
-  "settled_by": "the conjunction of Q.keystone and Q.tiv at that one instance. The octave theorem says eps* = 2^-128 over a sub-2^256 field is exactly the ratio making the undecided band ONE OCTAVE wide, so there is exactly one power of two inside it."
+  "settled_by": "the conjunction of Q.keystone and Q.tiv at that one instance. The octave theorem says eps* = 2^-128 over a sub-2^256 field is exactly the ratio making the undecided band ONE OCTAVE wide, so there is exactly one power of two inside it. STATUS 2026-10-18 (framework 392; closing-proof assembly 6): read at the deployed instance, '(256, 1/2) at rung 2' is the rung-8192 bracket (level 256 carries rung ceil(a/4096) = 2), and rung 8192 is attacked at BLS12-381 (M.star_prime_distinctness_at_bls12_381); at the deployed answer rung 8193 a one-class line descends to level 256 at RUNG THREE (125-subsets, two window minors; M.answer_rung_level_ladder, K.coding.the_deployed_answer_rung_is_rung_three_at_level_256). The open statement at deployed scale is (RB) (Q.rb_non_clique_bad_parameters). Whether the August standalone n = 256 instance is decided is not re-examined there."
  },
  "Q.no_accident_in_characteristic_zero": {
   "about": [
@@ -722,6 +823,55 @@
   ],
   "settled_by": "a proof, or a counterexample at n = 64"
  },
+ "Q.rb_non_clique_bad_parameters": {
+  "about": [
+   "O.safety",
+   "O.line",
+   "O.rung"
+  ],
+  "asks": "(RB), at the BLS12-381 scalar r and rung 8193: does every line over F_r have at most B - C(128,63) = 2^126.857 - 2^124.15 = 2^126.62 non-clique bad parameters (bad parameters with no certificate of k'+1 full cliques of mu_8192 and a hole)? With monotonicity, the exact certificate identity and the counted clique layer this is equivalent to safety at the answer point 1/2 - 8193/2^20.",
+  "buys": "the safety half of the prize at BLS12-381 -- with the attack half (closed at r) the whole answer point delta*_C = 0.4921865.",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.clique_layer_count"
+   },
+   {
+    "kind": "about",
+    "to": "M.linear_type_twisted_layer_cap"
+   },
+   {
+    "kind": "about",
+    "to": "M.answer_point_margin_pi_pencil"
+   },
+   {
+    "kind": "about",
+    "to": "Q.rich_lines_conjecture_III"
+   },
+   {
+    "kind": "about",
+    "to": "Q.fold_loses_nothing_and_step_B"
+   },
+   {
+    "kind": "about",
+    "to": "Q.accident_budget_conjecture_IV"
+   },
+   {
+    "fence": "the same margin seen from the census side",
+    "kind": "kin",
+    "to": "K.coding.the_live_risk_is_that_safety_at_8193_may_be_false"
+   }
+  ],
+  "provenance": [
+   {
+    "anchor": "at most `2^{126.62}` of them on any line over `F_r` at rung `8193`",
+    "commit": "c845895d",
+    "date": "2026-10-18",
+    "file": "notes/CLOSING_PROOF_ASSEMBLY_20261018.md"
+   }
+  ],
+  "settled_by": "the three lemmas of the closing-proof assembly: (L1) structure over any field = Q.rich_lines_conjecture_III; (L2) the census in characteristic zero (Step B) = Q.fold_loses_nothing_and_step_B; (L3) the field lemma at r = Q.accident_budget_conjecture_IV (the chain's (K) = Q.reduction_adds_nothing_K; for one-class lines Q.sr_square_root_lemma). Known lower bound about 2^124.1 (the pi-pencil's twisted layer ~1.94 C_1): about 2.5 bits of room, answer-point margin ~1.74 bits; a factor 3.35 more census refutes safety at 8193. Proved on sub-classes: the linear-type part of layer 2 for every pencil (M.linear_type_twisted_layer_cap), the coordinate line from a_cert (M.conjugacy_lever_coordinate_line). Must hold for lines with no structured lift (field-free). STATUS 2026-10-18: OPEN [C]."
+ },
  "Q.reduction_adds_nothing_K": {
   "about": [
    "O.harith",
@@ -754,7 +904,7 @@
     "file": "notes/THE_PROOF_CHAIN_20260920.md"
    }
   ],
-  "settled_by": "proved pieces: no alias below the gates ||c||_2^2 < r^{2/h_v} (249.7 on the 128-gon), elementary defects are units, all p > P_0 (ineffective, NS1001 9(b)); for the concurrency family the transfer is proved below the mass floor (M.transfer_mass_floor, r^{4/nu} > 144) and fails above it (384 accidents at p = 97). Nothing tagged characteristic-0 transfers by itself: the Frobenius of r is the identity on the polygon. The October form is Conjecture IV's per-equation rate (Q.accident_budget_conjecture_IV)."
+  "settled_by": "proved pieces: no alias below the gates ||c||_2^2 < r^{2/h_v} (249.7 on the 128-gon), elementary defects are units, all p > P_0 (ineffective, NS1001 9(b)); for the concurrency family the transfer is proved below the mass floor (M.transfer_mass_floor, r^{4/nu} > 144) and fails above it (384 accidents at p = 97). Nothing tagged characteristic-0 transfers by itself: the Frobenius of r is the identity on the polygon. The October form is Conjecture IV's per-equation rate (Q.accident_budget_conjecture_IV). STATUS 2026-10-18: the multi-place floor (this question's 'gates') certifies the coordinate line's whole mod-p content from rung a_cert = 39,282 (BN254) / 39,088 (BLS12-381) (M.conjugacy_lever_coordinate_line); for the extremal pencils at the answer point size and conjugates give at most one bit (K.coding.the_conjugacy_lever_certifies_one_line_beyond_johnson). Part of (L3) of the closing-proof assembly."
  },
  "Q.refl4_trace_never_vanishes": {
   "about": [
@@ -866,9 +1016,15 @@
     "commit": "934623fe",
     "date": "2026-09-27",
     "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   },
+   {
+    "anchor": "There is `T_1 ≤ 2^{126.6}` such that every line over `F_r` with more than `T_1` non-clique bad parameters",
+    "commit": "c845895d",
+    "date": "2026-10-18",
+    "file": "notes/CLOSING_PROOF_ASSEMBLY_20261018.md"
    }
   ],
-  "settled_by": "the step-0 residue: (0-i) the non-clique bad parameters of a line not rank one on any coordinate flat; (0-ii) a general carrier line with an arbitrary horizon pencil. Every rank-one lemma concludes a general carrier line, never the chain's lines (G35.4)."
+  "settled_by": "the step-0 residue: (0-i) the non-clique bad parameters of a line not rank one on any coordinate flat; (0-ii) a general carrier line with an arbitrary horizon pencil. Every rank-one lemma concludes a general carrier line, never the chain's lines (G35.4). STATUS 2026-10-18: this is (L1) of the closing-proof assembly (component of Q.rb_non_clique_bad_parameters): is there T_1 <= 2^126.6 such that every line over F_r with more than T_1 non-clique bad parameters at rung 8193 is a carrier line u = c(X)U(X^{M_h}), w = c(X)W(X^{M_h})? Proved: G3_Omega, G4, G5 (many CLIQUE certificates force rank one), Theorem R in characteristic 0, G6.6, G15.1-3, G16, G18.1, Theorem C, the spread inequality, E_k. Missing: the same conclusion from many TWISTED certificates. At r the rich lines of the polygon's small configurations are exactly the torus lines (M.rich_lines_at_r_are_torus_lines)."
  },
  "Q.s9_rate_independence": {
   "about": [
@@ -965,11 +1121,62 @@
   ],
   "settled_by": "a proof of (W*) for all p, or of (ET) directly. STATUS 2026-10-11: (W*) holds [T] on all 315 seed representatives at 64 and 7,500 sampled certificates at 128, exhaustively for two pairs (7,168 at 64, 177,152 at 128); two pairs: the same-handed half is proved given (K) (M27), the opposite-handed half reduces to one F_2 cell -- column ord M of Theta, [T] 0 at every tie computed (M29); the mixed wall (R) is proved in the carry-free model (M26) and rests on (T194^2) in the true ring; three pairs and uniformity in N open (the corner route gives only v(G) <= v(Delta_full) + (p - e) n/2). The framework notes keep (ET)/(W*) open through 2026-10-18."
  },
+ "Q.sr_square_root_lemma": {
+  "about": [
+   "O.true_horizon_minor",
+   "O.safety"
+  ],
+  "asks": "(SR): for every level N >= 256 and every j < N/128, does every fibre of the (j+1)-st adjacent window minor on Z_j (pair-poor configurations of level N on which the first j minors vanish mod p) have at most 2^c |Z_j|^{1/2} elements outside the exact zero set? Sufficient form: pairs E != E' in Z_j with equal next minor number at most (2^{2c} - 1)|Z_j| (near-injectivity in L^2).",
+  "buys": "the field half of every one-class line (the monomial pencil of offset 2^14) at every level: with c <= 8 the per-level target is met after ceil(log2(N/126)) <= 14 of the N/128 minors; at level 256 one minor suffices if c <= 0.15 (BN254) or 1.83 (BLS12-381), and two minors leave ~2^63 of room.",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.fold_telescope_distinct_ratios"
+   },
+   {
+    "kind": "about",
+    "to": "M.sr_measured_in_the_level256_model"
+   },
+   {
+    "fence": "the assembly names (SR) as Conjecture IV's form for one-class lines: a per-minor square-root budget",
+    "kind": "kin",
+    "to": "Q.accident_budget_conjecture_IV"
+   },
+   {
+    "fence": "(K) asks that reduction adds nothing; (SR) prices what it adds per minor",
+    "kind": "kin",
+    "to": "Q.reduction_adds_nothing_K"
+   }
+  ],
+  "provenance": [
+   {
+    "anchor": "For every level `N ≥ 256` and every `j < N/128`, every fibre of the `(j + 1)`-st minor on `Z_j`",
+    "commit": "4039aaec",
+    "date": "2026-10-18",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "So (SR) must be read **off the exact zero set**",
+    "commit": "ef9ec3a3",
+    "date": "2026-10-18",
+    "file": "notes/CLOSING_PROOF_ASSEMBLY_20261018.md"
+   },
+   {
+    "anchor": "The field half needs a square-root bound, not a Poisson one",
+    "commit": "cebcfe6a",
+    "date": "2026-10-17",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "settled_by": "OPEN [C]. Measured in the conductor-32 model of level 256 with room off the exact zero set (M.sr_measured_in_the_level256_model: nonzero fibres < 0.06 sqrt|Z|; the zero fibre at s = 2 mod 4 is an exact virtual-pairing family killed by the second minor), so it must be stated off Z^ex; at level 256 the field content is one equation on ~2^243 sets (c <= 4.4) plus common accidents of both minors (2^-260 random). It is framework 367's square-root bound for one polynomial on a Boolean slice, needed once per minor, uniformly in N. Closed routes: sign-layer anti-concentration and moments (K.coding.sign_layer_anticoncentration_cannot_supply_sr). The (L3) of the closing-proof assembly for one-class lines."
+ },
  "Q.star_prime_ternary_lattice": {
   "about": [
    "O.TIV",
    "O.rung"
   ],
+  "answered": true,
+  "answered_by": "M.star_prime_distinctness_at_bls12_381",
   "asks": "(star') over F_r: does the rank-84 lattice {(d, delta') in Z^82 x Z^2 : sum d_a g^a + delta'_1 g^127 + delta'_2 g^126 = 0 mod r} have a non-zero vector in the box {-2..2}^82 x {-1,0,1}^2? Its absence certifies that the 3^82 = 2^129.96 ternary certificates at rung 8192 are distinct mod r, i.e. that rung 8192 is attacked at the named prime.",
   "buys": "the attack side of the answer point at the named prime (a* >= 8193 there), finite and checkable -- the same species as Q.tiv (a short vector in an ideal lattice of determinant r).",
   "edges": [
@@ -989,9 +1196,21 @@
     "commit": "7523d387",
     "date": "2026-09-20",
     "file": "notes/THE_PROOF_CHAIN_20260920.md"
+   },
+   {
+    "anchor": "The attack half is a theorem at BLS12-381",
+    "commit": "c845895d",
+    "date": "2026-10-18",
+    "file": "notes/CLOSING_PROOF_ASSEMBLY_20261018.md"
+   },
+   {
+    "anchor": "still list (★′) as open",
+    "commit": "c845895d",
+    "date": "2026-10-18",
+    "file": "notes/CLOSING_PROOF_ASSEMBLY_20261018.md"
    }
   ],
-  "settled_by": "one exact box enumeration (~2^55 nodes; a rigorous Hoelder cut brings it to ~2^39, orthocentre 214; resumable run in notes/o026_scripts/star/, started 2026-09-20, result not banked); expected count 2^-61."
+  "settled_by": "one exact box enumeration (~2^55 nodes; a rigorous Hoelder cut brings it to ~2^39, orthocentre 214; resumable run in notes/o026_scripts/star/, started 2026-09-20, result not banked); expected count 2^-61. STATUS 2026-10-18 (closing-proof assembly, c845895d): ANSWERED at BLS12-381 -- the exact enumeration finished on 2026-09-24, COMPLETE (145,534 jobs, ~2^41.3 nodes, Hoelder cut + BKZ-60 basis), no nonzero vector in the box; banked by harness o026tx (M.star_prime_distinctness_at_bls12_381). The corpus, STATE and PRIZE_GRAPH lagged the finished run. BN254 needs its own run (same code, the BN254 lattice; Q.bn254_rung_8193_attack_candidate)."
  },
  "Q.symmetry_conjecture_I": {
   "about": [
@@ -1064,9 +1283,15 @@
     "commit": "bfc20210",
     "date": "2026-08-20",
     "file": "LANDING_DIGITAL.md"
+   },
+   {
+    "anchor": "**O3 / TIV at BLS12-381**",
+    "commit": "c845895d",
+    "date": "2026-10-18",
+    "file": "notes/CLOSING_PROOF_ASSEMBLY_20261018.md"
    }
   ],
-  "settled_by": "Computation for any named prime — absence is decidable. Prime-intrinsic form: p does not divide Res(x^{n/2}+1, e(x)) for every nonzero ternary e of weight <= n/4."
+  "settled_by": "Computation for any named prime — absence is decidable. Prime-intrinsic form: p does not divide Res(x^{n/2}+1, e(x)) for every nonzero ternary e of weight <= n/4. STATUS 2026-10-18: the norm bound covers signed weight <= 15 only at level 256 for 256-bit primes (M.level128_prime_ideal_lambda1); O3/TIV at BLS12-381 (no ternary vector of weight <= 64 in (r, zeta_256 - g)) remains a ~2^84-node enumeration on a BKZ-40 basis, and the Hoelder cut and BKZ-60 basis that cut (star') by ~2^15 have not been tried on it (closing-proof assembly 5.2)."
  },
  "Q.two_tiv_characterisations": {
   "about": [
@@ -1223,10 +1448,16 @@
     "commit": "61373eef",
     "date": "2026-09-27",
     "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   },
+   {
+    "anchor": "describe the rung-`8192` bracket",
+    "commit": "c845895d",
+    "date": "2026-10-18",
+    "file": "notes/CLOSING_PROOF_ASSEMBLY_20261018.md"
    }
   ],
   "settled_by": "reading each node's own holds_when and expr for its block length: those quoting a* = 8193, 2^20, 2^126.857 against C(127,62)/C(128,62) or the rung 8192/8193 move to G.prize_deployed (e.g. M.answer_point_margin_trajectory, K.coding.the_live_risk_is_that_safety_at_8193_may_be_false); those quoting Z[zeta_256], m = 126, rung 2 stay. A mechanical first pass is a grep of each node for '8193' and '2^20'.",
-  "status_note": "First mechanical pass run 2026-10-04 (grep of each node's statement/expr/holds_when for deployed markers 8193, 8192, 2^20, C(127,62), 126.857 and base markers Z[zeta_256], conductor 256, m = 126, rung 2): 5 deployed-only (K.lattice.the_lower_half_is_proved_at_the_named_prime, K.cyclotomic.three_quarters_of_every_wall_closes_by_one_formula, M.lit.kkh26_instantiation, M.answer_point_margin_trajectory, M.mod4_law), 6 base-only, 2 both, ~73 with neither -- most of these are statements about the named prime, independent of the level. Not re-filed: a marker is not a scope (e.g. 'h = 2^20' inside a wall-pair statement is a parameter, not the deployed instance), so each move needs the node read. Only the new M.answer_point_margin_hole_placed was filed under G.prize_deployed at birth."
+  "status_note": "First mechanical pass run 2026-10-04 (grep of each node's statement/expr/holds_when for deployed markers 8193, 8192, 2^20, C(127,62), 126.857 and base markers Z[zeta_256], conductor 256, m = 126, rung 2): 5 deployed-only (K.lattice.the_lower_half_is_proved_at_the_named_prime, K.cyclotomic.three_quarters_of_every_wall_closes_by_one_formula, M.lit.kkh26_instantiation, M.answer_point_margin_trajectory, M.mod4_law), 6 base-only, 2 both, ~73 with neither -- most of these are statements about the named prime, independent of the level. Not re-filed: a marker is not a scope (e.g. 'h = 2^20' inside a wall-pair statement is a parameter, not the deployed instance), so each move needs the node read. Only the new M.answer_point_margin_hole_placed was filed under G.prize_deployed at birth. 2026-10-18: framework 392 makes the conflation concrete for the field half: a rung-2 statement at the base (conductor 256) is the rung-8192 bracket at the deployed size, while the deployed answer rung 8193 is rung THREE at level 256 (K.coding.the_deployed_answer_rung_is_rung_three_at_level_256); the closing-proof assembly lists this as its first cross-document conflict."
  },
  "Q.which_margin_holds_at_the_answer_point": {
   "about": [

@@ -123,6 +123,10 @@
   "gloss": "the z = 0 stratum that carries the maximum: exactly the mu_{d0}-coset count, and the extremal rather than a typical configuration",
   "name": "the condensate"
  },
+ "C.conic_peeling": {
+  "gloss": "remove points from a pair part pierced at layer one: dividing the dual by the base's evaluations leaves a small space in which the remaining evaluations are the points of a rational normal curve -- the conic [1:x:x^2] for one removed point, a degree-3 map P^1 -> P^1 for two -- and the pencil becomes a line, so completions are line-curve intersections (at most two per base in every field, accidents included) and a base point fixes the record point and an involution. Framework 398-402 and the joint note PEEL_TO_PENCIL_FREE (2026-10-18). NOT C.peeling, which splits a configuration into antipodal pairs and a pair-free core",
+  "name": "conic peeling (peeling a pierced pair part to a base)"
+ },
  "C.constant_weight_code": {
   "gloss": "codes whose words all have the same weight; the fibre turns out to be one, which is why the packing bound IS its Johnson bound",
   "name": "constant-weight codes"
@@ -270,6 +274,10 @@
  "C.information_crystal": {
   "gloss": "the program's own framing of the object as a crystal with species, orders and forbidden symmetries. A vocabulary and a table of contents, BARRED from theorem hypotheses.",
   "name": "the information crystal"
+ },
+ "C.interleaved_code": {
+  "gloss": "on unions of cosets of mu_m the code RS[mu_n, k] is RS[mu_{n/m}, k/m] interleaved m times (f = sum_r X^r f_r(X^m)), so a line one-class modulo m confines its witnesses to whole cosets and lives at the relative rung ceil(a/m) of the base code; an extension code's list is likewise the interleaved base code's ([ABF26] Lem 2.21). The mechanism behind the level ladder at the answer rung, the shift-window theorem and the base-field Elias ceiling",
+  "name": "the interleaved base code"
  },
  "C.invisibility_budget": {
   "gloss": "the Vandermonde's valuation is the total ruler mass, and a nonzero move can hide only that deep -- so the budget is the inequality the digit ladder cannot supply from inside itself, and pair-freeness is exactly the cap that keeps it finite",

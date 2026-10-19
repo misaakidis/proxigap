@@ -7115,5 +7115,251 @@
   "via": [
    "C.induction_over_octaves"
   ]
+ },
+ {
+  "from": [
+   "M.star_prime_distinctness_at_bls12_381",
+   "M.E0_mca_is_the_certificate_census",
+   "M.ca_fails_by_degree_count"
+  ],
+  "introduces_hypothesis": "the named prime r = BLS12-381 scalar; the attack half (rung 8192 attacked) only",
+  "provenance": [
+   {
+    "anchor": "The attack half is a theorem at BLS12-381",
+    "commit": "c845895d",
+    "date": "2026-10-18",
+    "file": "notes/CLOSING_PROOF_ASSEMBLY_20261018.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.answer_point_corrected",
+  "verified_how": "closing-proof assembly 2: monotonicity, the exact identity and the degree count [P], (star') [T] by exact enumeration (harness o026tx)",
+  "via": [
+   "C.certify_absence"
+  ]
+ },
+ {
+  "from": [
+   "M.odd_lucas_lemma"
+  ],
+  "provenance": [
+   {
+    "anchor": "so `v(T_{2i+1}) > v(T_1)` for all `i ≥ 1`",
+    "commit": "d14dff97",
+    "date": "2026-10-17",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.first_turn_unit_law_model_minor",
+  "verified_how": "framework 382 proves the unit law modulo the odd Lucas lemma, 383 proves the lemma; harnesses o026tj, o026tk",
+  "via": [
+   "C.lucas",
+   "C.total_ramification"
+  ]
+ },
+ {
+  "from": [
+   "M.first_turn_unit_law_model_minor"
+  ],
+  "introduces_hypothesis": "the model minor only",
+  "provenance": [
+   {
+    "anchor": "a configuration `E ⊂ μ_N` of size `h − 2`, and `n = h/2`",
+    "commit": "d14dff97",
+    "date": "2026-10-17",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.pairing_lemma_model_minor",
+  "verified_how": "reduction mod pi is a ring homomorphism, so an exact zero forces ebar_1 = 0, i.e. no singles (framework 383)",
+  "via": [
+   "C.total_ramification",
+   "C.vanishing_sums"
+  ]
+ },
+ {
+  "from": [
+   "M.transfer_mass_floor"
+  ],
+  "provenance": [
+   {
+    "anchor": "no signed configuration of weight `w < p^{2/φ(N')}` has a vanishing first record modulo `𝔭`",
+    "commit": "244c32f1",
+    "date": "2026-10-17",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.level128_prime_ideal_lambda1",
+  "verified_how": "framework 368: Parseval for the 2-power cyclotomic basis, AM-GM, p | N(alpha); harness o026td",
+  "via": [
+   "C.canonical_embedding"
+  ]
+ },
+ {
+  "from": [
+   "M.transfer_mass_floor"
+  ],
+  "introduces_hypothesis": "the coordinate line (gamma-free conjugate windows)",
+  "provenance": [
+   {
+    "anchor": "The coordinate line's pierced family at rung `a` modulo `p` equals its pierced family over `C`",
+    "commit": "c9082360",
+    "date": "2026-10-18",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.conjugacy_lever_coordinate_line",
+  "verified_how": "framework 385.4: the multi-place floor applied level by level along O026 125's descent of the coordinate line; harness o026tm",
+  "via": [
+   "C.canonical_embedding",
+   "C.fold"
+  ]
+ },
+ {
+  "from": [
+   "M.confinement_lemma_interleaved"
+  ],
+  "introduces_hypothesis": "a line one-class modulo 2^14 (the monomial pencil)",
+  "provenance": [
+   {
+    "anchor": "are withdrawn `[X]`: they are the rung-`8192` statements of this pencil",
+    "commit": "054ff23e",
+    "date": "2026-10-18",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.answer_rung_level_ladder",
+  "verified_how": "framework 392.3-4; toy dictionary in harness o026tt",
+  "via": [
+   "C.interleaved_code"
+  ]
+ },
+ {
+  "from": [
+   "M.confinement_lemma_interleaved"
+  ],
+  "provenance": [
+   {
+    "anchor": "the witnesses whose agreement set contains at least `k/m + 1` full cosets give at most `C(n/m, k/m + 1)` distinct ratios",
+    "commit": "054ff23e",
+    "date": "2026-10-18",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.clique_layer_count",
+  "verified_how": "framework 392.2: one linear condition per polyphase row fixes gamma unless correlated agreement; harness o026tt",
+  "via": [
+   "C.interleaved_code"
+  ]
+ },
+ {
+  "from": [
+   "M.richness_theorem_symmetric_functions"
+  ],
+  "provenance": [
+   {
+    "anchor": "produce at most `#{63-coset unions} = C(128, 63) ≈ 2^{124.5}` distinct ratios",
+    "commit": "5f0946ce",
+    "date": "2026-10-17",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.clique_layer_count",
+  "verified_how": "framework 357-358: comb-type witnesses carry one ratio per 63-coset union once no pencil quadric vanishes on the one-point family (richness)",
+  "via": [
+   "C.monomial_pencil"
+  ]
+ },
+ {
+  "from": [
+   "M.confinement_lemma_interleaved",
+   "M.clique_layer_count"
+  ],
+  "introduces_hypothesis": "one-class lines",
+  "provenance": [
+   {
+    "anchor": "`B(N, r) ≤ T(N, r) + B(N/2, ⌈r/2⌉)`",
+    "commit": "4039aaec",
+    "date": "2026-10-18",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.fold_telescope_distinct_ratios",
+  "verified_how": "framework 394: the fold of a pair-rich witness keeps its ratio; telescoping to the counted base; harness o026tv",
+  "via": [
+   "C.fold"
+  ]
+ },
+ {
+  "from": [
+   "M.layer_one_piercing_is_support"
+  ],
+  "provenance": [
+   {
+    "anchor": "at most two, in every field, accidents included",
+    "commit": "2f7fe175",
+    "date": "2026-10-18",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.conic_peeling_two_completions",
+  "verified_how": "framework 398: quotient of the dual by the base evaluations; harness o026tz checks the conic roots against the direct determinant",
+  "via": [
+   "C.conic_peeling"
+  ]
+ },
+ {
+  "from": [
+   "M.conic_peeling_two_completions"
+  ],
+  "introduces_hypothesis": "characteristic zero",
+  "provenance": [
+   {
+    "anchor": "every pencil whose first-turn line passes through `[1:1:1]` without being tangent has at most one completion per base",
+    "commit": "b05cf571",
+    "date": "2026-10-18",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.tangency_dichotomy",
+  "verified_how": "framework 399: every label is 1 mod pi, so two completions force tangency at [1:1:1]; harness o026ua",
+  "via": [
+   "C.total_ramification",
+   "C.conic_peeling"
+  ]
+ },
+ {
+  "from": [
+   "M.pointed_base_record_point",
+   "M.twisted_weight_of_a_product_coset",
+   "M.rich_lines_at_r_are_torus_lines",
+   "M.clique_layer_count"
+  ],
+  "introduces_hypothesis": "the named prime r; linear-type layer 2 only",
+  "provenance": [
+   {
+    "anchor": "`TW(polygon records) ≤ C(128, 58)·13 833.7/1770 = 9.222·C_1`",
+    "commit": "fdbce3b8",
+    "date": "2026-10-18",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.linear_type_twisted_layer_cap",
+  "verified_how": "framework 400-402: pointed-base structure, exact twisted weights, the rich-line facts at r and the dihedral DP; harnesses o026ub, o026uc, o026ud",
+  "via": [
+   "C.conic_peeling",
+   "C.incidence"
+  ]
  }
 ]

@@ -5861,3 +5861,290 @@ Pointers for B4, which covers §§131, 135–249:
 - o026qn is the source of the two refutations above, and U_lin is the surviving form of `M.lemma_U_unit_bound`.
 
 The prize is not proved.
+
+---
+
+## Batch 100 — 2026-10-19: gap backfill 6, merge of banker B2 — the spine: framework §§349–402, the closing-proof assembly, STATE checkpoints 11–13 (2026-10-17/18)
+
+
+Source: `notes/RADIX2_DFT_FRAMEWORK_20261009.md` lines 15747–end (commits `1923a734` … `3adc739a`), `notes/CLOSING_PROOF_ASSEMBLY_20261018.md`
+(`c845895d` and its five amendments `ea5b67cd`, `ef9ec3a3`, `dd32927a`, `2f7fe175`, `3bbc37fd`, `d60b611b`, `3adc739a`), and `STATE.md`
+checkpoints 11–13. Digest `SCRATCH/digests/RX-H.md` (92 entries, every anchor re-verified against its blob). I read the closing-proof
+assembly in full, and these framework sections at source: §351, §357, §358, §368, §385–386 (full text), the headings of §389, §392, §394
+and §397–402, the body of §400, and the summary of §401. Everything else was banked at the reader's verified anchors. All
+provenance tuples resolve: the dry run with `--anchors` is clean, with no REPORT and no LINT line. Builder: `SCRATCH/b2work/build_b2.py`.
+Formula areas: `closing` for the (RB), peeling and cap material, and `framework` for the rest.
+
+**What this chunk is.** This is the program's current reference frame (Gate 2). The **attack half is closed at BLS12-381**: rung
+8192 is attacked by the two-term line's 3^82 ternary certificates, which are distinct modulo r by the finished (★′) enumeration.
+The **safety half** reduces, by proved links, to one statement **(RB)**: at most 2^126.62 non-clique bad parameters on every line
+over F_r at rung 8193. (RB) splits into three lemmas:
+- (L1) structure, over any field;
+- (L2) Step B, in characteristic 0;
+- (L3) the field lemma at r.
+
+Each lemma is proved on sub-classes and open in general. The margin at the answer point is about 1.74 bits. The framework part
+supplies the pieces:
+- *per-prime tools*: the norm bound, and the conjugacy lever, which reaches one line beyond Johnson and nothing extremal;
+- *exact-half tools*: the first-turn shell and octave laws, the unit law, the odd Lucas lemma, the pairing lemma for the *model*
+  minor, the true minor's special subtori, and the virtual-pairing descent;
+- *the interleaved-code reading of the answer rung*: confinement, the clique layer C(128,63), level 256 at **rung three** with two
+  minors, and the fold telescope down to one square-root lemma **(SR)**;
+- *the census-bearing layer*: support form, conic peeling, the tangency dichotomy, the pointed base, and the pencil-free cap. The
+  linear-type twisted layer is at most 9.69 C_1, so the census is at most 2^126.68 against 2^126.857 at BLS12-381, with every
+  finite check at r done.
+
+The BN254 attack candidate is recorded as a question, not a claim.
+
+**Banked (minted).** 2 objects, 2 concepts, 43 formulas (39 LIVE, 4 tombstones), 9 claims, 4 questions, 12 steps, 1 quarantine item.
+
+- *Per-prime.*
+  - `M.level128_prime_ideal_lambda1`: the named-field values. λ₁ ≥ 15.59 at BN254 and 15.80 at BLS12-381, against √7 at BabyBear
+    and Goldilocks. Weight thresholds 255, 15 and 3; at most 29 places for the level-256 minor. It `specializes`
+    `M.transfer_mass_floor`, and its evidence includes o026sz and the 1,147-prime spectroscopy.
+  - `M.conjugacy_lever_coordinate_line`: a_cert = 39,282 at BN254 and 39,088 at BLS12-381. It `derives-from` `M.transfer_mass_floor`.
+  - `M.almost_all_primes_is_per_pencil_at_level_256`.
+  - `M.second_moment_accident_bound`.
+  - `M.accident_polynomial_coefficient_criterion`.
+- *Attack side.*
+  - `M.star_prime_distinctness_at_bls12_381` (closing; PROVED by exact enumeration, with an evidence record citing o026tx).
+  - `M.free_row_pencil_closed_form`.
+  - `M.free_row_pencil_distinct_ratios` (the pencil-counting theorem, p > 2^249).
+  - `M.answer_point_in_stark_terms` (DERIV).
+  - `M.extension_field_elias_threshold`.
+- *Exact half.*
+  - `M.richness_theorem_symmetric_functions` and `M.one_point_family_matrix_pencil`.
+  - `M.first_turn_shell_law` and `M.first_turn_octave_law`.
+  - `M.second_turn_sheet_formula`, `M.bezoutian_pairing_minor`, `M.exact_half_histogram_balance` and `M.tuned_pencil_ratio_collapse`.
+  - `M.first_turn_unit_law_model_minor`, `M.odd_lucas_lemma`, `M.pairing_lemma_model_minor` and `M.first_turn_minor_quadratic_in_T1`.
+  - `M.true_minor_special_subtori` and `M.virtual_pairing_descent`.
+- *Interleaving and the answer rung.*
+  - `M.frobenius_shift_on_kummer_fibre`, `M.shift_operator_kernel_bound` and `M.shift_window_certifies_no_coset_union`.
+  - `M.confinement_lemma_interleaved`, `M.clique_layer_count` (closing) and `M.answer_rung_level_ladder`.
+  - `M.fold_telescope_distinct_ratios` and `M.sr_measured_in_the_level256_model` (MEASURED: o026tu and o026tw, with nulls).
+- *Census layer (closing).*
+  - `M.layer_one_piercing_is_support`, `M.twisted_weight_of_a_product_coset` and `M.conic_peeling_two_completions`.
+  - `M.tangency_dichotomy` and `M.pointed_base_record_point`.
+  - `M.linear_type_twisted_layer_cap` (9.689 C_1 rigorous, census 2^126.68) and `M.rich_lines_at_r_are_torus_lines` (the finite
+    checks at r).
+- *Objects.*
+  - `O.true_horizon_minor`: D_n = e_{2n}e_{2n−3} − e_{2n−4}e_{2n+1}. Its NOT line is the model minor.
+  - `O.prime_ideal_lattice`: Λ_r = (p, ζ_{N'} − r). Its NOT lines are N_0, TIV and the (★′) lattice.
+- *Concepts.*
+  - `C.conic_peeling`: NOT `C.peeling`, which peels antipodal pairs off a configuration.
+  - `C.interleaved_code`: one mechanism behind the level ladder, the shift-window theorem and the base-field Elias ceiling.
+- *Claims (9).*
+  - `K.coding.the_safety_half_is_reduced_to_one_statement_rb`.
+  - `K.coding.the_deployed_answer_rung_is_rung_three_at_level_256`.
+  - `K.cyclotomic.the_pairing_lemma_closes_only_the_model_minor`.
+  - `K.coding.the_conjugacy_lever_certifies_one_line_beyond_johnson`.
+  - `K.cyclotomic.one_prime_offers_only_size_and_conjugates`: closed routes, gathered from §§359, 371, 373, 375 and 376.
+  - `K.coding.on_the_census_layer_the_field_half_is_a_factor_two_statement`.
+  - `K.coding.sign_layer_anticoncentration_cannot_supply_sr`.
+  - `K.alggeom.the_exact_half_is_effective_manin_mumford_on_the_witness_hypersurface`.
+  - `K.coding.capacity_proofs_cannot_certify_the_answer_points_periodic_sets`.
+
+  None is within Jaccard 0.3 of an existing claim.
+- *Questions (4 new).* `Q.rb_non_clique_bad_parameters`, `Q.sr_square_root_lemma`, `Q.chord_lemma` (Theorem A′ is folded into its
+  settled_by) and `Q.bn254_rung_8193_attack_candidate`.
+- *Steps (12).*
+  - The attack half at r: (★′) + E0 + degree count → `M.answer_point_corrected`, via `C.certify_absence`.
+  - Odd Lucas → unit law → pairing lemma (model minor).
+  - `M.transfer_mass_floor` → λ₁ values, and → conjugacy lever.
+  - Confinement → level ladder; confinement → clique layer; richness → clique layer.
+  - Confinement + clique layer → fold telescope.
+  - Support → conic → tangency.
+  - Pointed base + twisted weights + rich lines at r + clique layer → cap.
+
+  `independence(M.clique_layer_count)` now returns **2 independent paths**: richness via `C.monomial_pencil`, and confinement via
+  `C.interleaved_code`. `independence(M.answer_point_corrected)` also returns 2.
+
+**Tombstones (REFUTED, each likely to be re-derived).**
+
+| tombstone | source | killed by | why it is likely to recur |
+|---|---|---|---|
+| `M.subset_sum_ratio_map_injective` | §350.4 | `f8616f3a` | on STATE's do-not-repeat list |
+| `M.binary_factorisation_of_records` | §363.3 | `c0367f9b` | the leading orders keep suggesting it |
+| `M.uniform_weyl_maximum_bound` | §377.3 | `422db9fc` | on STATE checkpoint 13's do-not-repeat list |
+| `M.answer_point_for_almost_every_field_given_E` | §373.4, repeated in 380.3, 384.4, 386.4 and STATE | `c29bc697` (§387) | stated four times before the withdrawal |
+
+The other in-chunk retractions are carried in the holds_when of the surviving node, because none is cited outside the note:
+
+| retraction | carried by |
+|---|---|
+| §346.3 / §348.2 second class; §356.4–5 two points | `M.free_row_pencil_closed_form` |
+| §361.3 coarse readings | `M.first_turn_shell_law` |
+| §378.3 stratum coherence | the second-moment node's evidence verdict |
+| §381/§383 "the prize's minor" | the pairing-lemma node, plus a claim |
+| §390.5 BN254-vs-BLS (withdrawn in §392.6) | `M.shift_window_certifies_no_coset_union` |
+| §396 additive valuation law | `M.virtual_pairing_descent` |
+| §387's small-field rows | `M.answer_point_in_stark_terms` and `M.extension_field_elias_threshold` |
+
+**Attested (26 nodes).**
+
+| attested node | from |
+|---|---|
+| `M.transfer_mass_floor` | §368 and §385 |
+| `M.answer_point_corrected` | assembly §1 |
+| `M.E0_mca_is_the_certificate_census` | assembly 2.2 |
+| `M.answer_point_margin_pi_pencil` | assembly §3 |
+| `K.coding.the_live_risk_is_that_safety_at_8193_may_be_false` | assembly §3 |
+| `K.coding.the_safety_half_must_be_field_free` | assembly §3 |
+| `M.theorem_R_rich_pencils_are_folds` | assembly 4.1 |
+| `K.lattice.the_lower_half_is_proved_at_the_named_prime` | assembly 2.4, as the independent NS1003 certificate |
+| `M.contracted_two_term_lines` | assembly 4.2: (F) with equality including 8193 |
+| `K.complexity.the_safety_half_transfers_from_characteristic_zero_but_ineffectively` | assembly 4.3 |
+| `K.combinatorics.safety_is_chebotarev_at_prime_power_order` | §385: Chebotarev's lemma modulo an unramified prime |
+| `K.coding.elias_ceiling_is_set_by_the_base_field` | §393 |
+| `L.abf26_prize_document` | §393: the challenge is per code and two-sided |
+| `L.cs25_crites_stewart` | §393 |
+| `L.jlr26_withdrawn` and `K.coding.jlr26_is_withdrawn` | assembly §6: §390.2's citation is flagged |
+| `K.coding.moment_method_closed_with_an_exact_criterion` | §394.5 |
+| `M.reflection_twist_line` | §389 |
+| `M.mca_almost_all_fields` | its own THE_ANSWERS anchor, now read |
+| `Q.star_prime_ternary_lattice`, `Q.rich_lines_conjecture_III`, `Q.fold_loses_nothing_and_step_B`, `Q.accident_budget_conjecture_IV`, `Q.tiv`, `Q.n256_decision` and `Q.which_level_does_G_prize_describe` | the assembly |
+
+**Closed.** `K.coding.census_and_residue_land_on_one_bracket` is now SUPERSEDED by
+`K.coding.the_conjugacy_lever_certifies_one_line_beyond_johnson` (killed_by `c9082360`). Its sentence "the rung it cannot reach is where
+the residue is already empty" overstates the case. Framework §385.5 shows that O026 §106's one-bracket-up Minkowski certificate is
+only the base term of §125's conjunction:
+- at rung 8193, levels k ≤ 12 are uncertified;
+- at rung 16385, levels k ≤ 11 are uncertified;
+- the coordinate line is certified only from a_cert ≈ 2^15.25.
+
+The assembly lists this as conflict 6(b). The coincidence of the two rungs as arithmetic stands.
+
+**Updated.**
+
+| node | change |
+|---|---|
+| `Q.star_prime_ternary_lattice` | `answered: true`, `answered_by: M.star_prime_distinctness_at_bls12_381`; STATUS: complete 2026-09-24, BN254 open |
+| `Q.n256_decision` | STATUS: at deployed scale "rung 2 at level 256" is the rung-8192 bracket, which is attacked at r. The answer rung is rung three, and the open statement is (RB). Not closed: whether the August standalone n = 256 instance is decided is not re-examined in the notes |
+| `Q.which_level_does_G_prize_describe` | `status_note` |
+| `Q.rich_lines_conjecture_III` | STATUS: this is (L1) |
+| `Q.fold_loses_nothing_and_step_B` | STATUS: this is (L2), plus the quantitative (E) of §373 |
+| `Q.accident_budget_conjecture_IV` | STATUS: this is (L3) |
+| `Q.reduction_adds_nothing_K` | STATUS: the lever |
+| `Q.tiv` | STATUS: the norm bound covers weight ≤ 15 at level 256 only; O3 is still a 2^84-node run |
+| `M.mca_almost_all_fields` | `read_depth` → NOTE; holds_when SCOPE append |
+| `G.prize.note` | the rung-2 = rung-8192 remark |
+
+### The named open statements — ids for other bankers (the fold-clock banker links here)
+
+| statement | id | status |
+|---|---|---|
+| (RB) the non-clique census on every line over F_r at 8193 | **`Q.rb_non_clique_bad_parameters`** (new) | OPEN |
+| (L1) structure over any field (Lane G (0-i), Conjecture III) | **`Q.rich_lines_conjecture_III`** (existing; STATUS appended) | OPEN |
+| (L2) census in char 0 = Step B, (★)/(F); quantitative (E) | **`Q.fold_loses_nothing_and_step_B`** (existing; STATUS appended) | OPEN |
+| (L3) field lemma at r = Conjecture IV | **`Q.accident_budget_conjecture_IV`** (existing; STATUS appended); its (K) costume `Q.reduction_adds_nothing_K` | OPEN |
+| (SR) square-root lemma, one-class lines, every level | **`Q.sr_square_root_lemma`** (new) | OPEN; measured in the model |
+| chord lemma (with Theorem A′, its char-0 route) | **`Q.chord_lemma`** (new) | OPEN |
+| BN254 attack at rung 8193 | **`Q.bn254_rung_8193_attack_candidate`** (new) | OPEN, both directions |
+| (★′) at BLS12-381 | `Q.star_prime_ternary_lattice` | ANSWERED (BN254 run pending) |
+
+(L1), (L2) and (L3) were **not** minted as new questions. Each is the same statement as an existing question: the assembly itself
+says "this is Lane G's (0-i) and the master plan's Conjecture III", "(chain §3, Step B and (★)/(F))" and "the chain's (K), the
+master plan's Conjecture IV, and framework §394's (SR)". The brief's rule is to prefer updating over minting a near-copy. Each
+existing question now carries an "(Lk) of the closing-proof assembly" STATUS, and `Q.rb_non_clique_bad_parameters` points `about`
+all three. The fold-clock note's own hypothesis (H) is not in this chunk. By its own statement it is a costume of (SR) and of the
+second-moment form: "(H) follows from (C12): collisions of the minor at r within 12× of random" is `M.second_moment_accident_bound`'s
+"2^8 times as clumped". Its banker should `kin` it to `Q.sr_square_root_lemma` and `M.second_moment_accident_bound`.
+
+### Confrontations that changed a decision
+
+1. **The norm bound is the fourth costume of one inequality.** Its earlier forms:
+   - `M.lambda1` (classical);
+   - `M.weight_floor` (TIV, Aug);
+   - `M.accident_is_divisibility` (R534, "Parseval + AM-GM");
+   - `M.transfer_mass_floor` (orthocentre §253, 2026-09-20, which already has the multi-place form r^{2|J|/φ}).
+
+   Framework §368 and §385 re-derive it without citing those. So the inequality is **not** minted. The two framework anchors attest
+   `M.transfer_mass_floor`, and only the new numeric content is minted: the named fields' λ₁ and the place count. That node
+   `specializes` the floor.
+2. **(★′) against `K.lattice.the_lower_half_is_proved_at_the_named_prime`.** Both say the attack half is proved at the named prime,
+   with two independent certificates: NS1003's odd-complement family (margin 2^127.55) and the two-term line's 3^82 family. I minted
+   the (★′) computation as a formula, because it settles a corpus question. I linked it `kin`, attested the old claim, and minted no
+   claim restating "attack half closed".
+3. **The clique layer has three costumes:** framework §357's comb-type bound C(128,63) (= C_1·128/63), §392.2's C(n/m, k/m + 1)
+   (C(128,65) = C(128,63)), and Lane G G1.2 / assembly 3.2. They are banked as one node with two derivation steps from different
+   concepts, so `independence()` sees two routes. It `substitutes-into` `M.answer_point_margin_pi_pencil`, as that node's free base
+   layer C_0.
+4. **`M.mca_almost_all_fields` is not given a deductive `refines`.** §387 narrows framework §288's 2^−93, not THE_ANSWERS'
+   Theorem 143-A, whose 2^−101.7 is the August n = 256 instance. Reading THE_ANSWERS (6bef1bea) showed that its own table files the
+   fraction under "safety: structured", with "all words" open. The scope correction is therefore sourced from both documents and
+   appended to holds_when, and the new per-pencil node is linked `kin`. Its `read_depth` is raised to NOTE.
+5. **The pairing lemma** is minted as a theorem about the **model** minor, with the true minor registered as an object whose NOT line
+   names the model. A claim records that the horizon exact half is not closed. STATE checkpoint 13 already says "in the horizon
+   model", so it does not conflict.
+6. **`Q.n256_decision` is not closed.** At deployed scale its rung-2 statement is the rung-8192 bracket, and that bracket is attacked
+   at r (★′). But the question was posed in August for an n = 256 code, and no note re-decides that instance. Closing it on my own
+   inference would bank an unsourced conclusion.
+7. **Naming hazards.**
+   - "Window theorem" now names a third result (§390), linked `kin` to `K.method.two_results_are_called_the_window_theorem`.
+   - "Theorem A′" is a third A, kept inside `Q.chord_lemma`'s settled_by rather than minted.
+   - "Peeling" now has two meanings, separated by a new concept with a NOT line.
+   - "Horizon" (height horizon, configuration horizon, horizon minor, `O.horizon_field`) is handled by object NOT lines only.
+
+   The two `K.method.two_results_are_called_*` claims still say "two". The coordinator may wish to amend them.
+8. **BN254 regime not registered.** Only one node is BN254-specific: the attack-candidate question. a_cert and the budgets are
+   multi-field tables. That is below the brief's threshold of 3.
+
+### The same mechanism under several names (links made in this batch)
+
+| mechanism | costumes (date, frame) | link |
+|---|---|---|
+| norm floor, Parseval + AM-GM + p \| N(α) | `M.lambda1`; TIV weight floor (08-20); R534 divisibility; orthocentre mass floor and (K)'s gates (09-20); framework height horizon §349, norm bound §368, multi-place §385 (10-17/18) | 2 attestations on `M.transfer_mass_floor`; `specializes`; `derives-from`; `kin` ×2 |
+| the clique layer C(128,63) | Lane G G1.2; comb-type bound §357; coset count §392.2; pi-pencil free base layer C_0 | one node, two independent steps, `substitutes-into` |
+| attack-half certificate at r | NS1003 odd-complement (09); (★′) two-term line (enumerated 09-24, banked 10-18) | `kin` + attestation; question answered |
+| Lam–Leung: vanishing ⇔ N/2-periodic histogram | `M.record_is_a_vanishing_sum…`, `M.vanishing_equivalence_chain`; framework §374.1 (minor); pairing lemma §383 | `kin` ×3 |
+| Chebotarev / Frenkel at the ramified prime | `K.combinatorics.safety_is_chebotarev_at_prime_power_order`; §385.2 "Chebotarev modulo an unramified prime"; unit law §381–383 | attestation + `kin` |
+| sign flips enter linearly with one-point amplitudes | `M.sign_linearization` (digital Littlewood–Offord); §366 second-turn sheet formula | `kin`, fenced: same identity not checked |
+| one fold per level, telescoped | `M.family_telescope` (carry words), `M.telescoping_unique_decoding`; §394 fold telescope of ratios | `kin` |
+| the interleaved base code | `K.coding.elias_ceiling_is_set_by_the_base_field` ([ABF26] L2.21); §390 shift kernel; §392 confinement; §393 δ_CS | new `C.interleaved_code`; `kin` ×4 |
+| torsion cosets (Manin–Mumford / Laurent) | `M.core2_torsion_coset_form`, the reflection lane's route, `L.effective_manin_mumford_for_the_prize`; §388 witness hypersurface; §389/391 subtori | claim + `kin` ×3 |
+| moments stop at the square root | `K.coding.moment_method_closed_with_an_exact_criterion` (TERMINAL); §394.5 sign-layer anti-concentration | claim + attestation |
+| rich ⇒ symmetric | Theorem R in char 0 (09-19); rich lines at r = torus lines (§401–402) | `kin`; (L1) STATUS |
+| base-field Elias radius | `M.lit.elias_ceiling_values` (0.4680); §393 δ_CS (0.4677–0.4678) | formula + `kin` + attestation |
+| reflection twist e_3 = κe_1 | `M.reflection_twist_line` (O026 §162(c)); reflection quadruples on the true minor §389; τ-fibres ≤ 7 classes §402 | attestation, `uses`, `refines` |
+
+### Contradictions and quarantine
+
+- **Quarantined: the pi-pencil's twisted layer.** Two figures name it:
+  - λ₂C_0 = 0.953 × 2.0317 C_1 = **1.94 C_1**, used by `M.answer_point_margin_pi_pencil` and by the assembly as (RB)'s lower bound;
+  - framework §397's exact forced-label count **1.8147 C_1**, which it calls "the π-pencil's 0.94·C(128, 62)".
+
+  They may be different weightings, but no note reconciles them. So the exact value `refines` only O026's 0.94·C(128,62) claim
+  (`K.coding.pi_pencil_layer1_not_harmless`), and it sits `kin`-fenced beside the margin node. The question is written down.
+- The digest's flags are resolved by "a later statement wins" or by scope:
+  - *the almost-all fractions* (§367.4 2^−98, §372/373 2^−93, §387 2^−93.5 / 2^−53.5, corpus 2^−101.7): handled by scope, as above;
+  - *the 3.6–3.8-bit vs 1.74-bit margin*: already answered in the corpus (`Q.which_margin_holds_at_the_answer_point`: units, and
+    the pi-pencil supersedes);
+  - *31 vs 29 places*: §376.4 is later, so 29 is banked;
+  - *the model minor vs the prize minor*: §389 wins;
+  - *(★′) open vs closed*: c845895d wins.
+- No LIVE pair contradicts.
+
+### Not banked, and why
+
+These are [D] readings with no new exact content:
+- the physics dictionaries of §§352, 354 (clumping kept inside the second-moment node), 355, 365 and 366;
+- §364's Pascal-at-2 = DFT-at-p dictionary;
+- §369's Spec Z[ζ] framing.
+
+Exact, but with no per-prime or census content:
+- §373's witness polynomial W_{2,1}, whose constant term is a cyclotomic unit;
+- §370's relative-norm descent, which gains no bound.
+
+The rest is carried inside other nodes:
+- §364.5's "exceptional = resonant": in the λ₁ evidence verdict;
+- §376's smooth-domain measurements: as evidence on the route-closure claim;
+- §365's entropy profile: as evidence on the shell law;
+- the half-period enhancement: in the octave law.
+
+### What the chunk says is open
+
+(RB), with (L1), (L2) and (L3) open in general. For one-class lines, (SR) at every level N ≥ 256; at level 256 it is one equation on
+~2^243 exact-family sets plus common accidents of two minors. The chord lemma or Theorem A′. On layer 2: the ideal-type quadratic
+nets (~0.59 C_1), the seven-lines-in-a-plane check, and layers ≥ 3. At BN254: its own (★′) run and the rung-8193 candidate. O3/TIV at
+BLS12-381 (2^84 nodes). The many-variable Stepanov bound the field half would need. The quantitative (E) for general pencils. The
+per-rate accounting of §§392–394 at rates 1/4 and 1/8. **The prize is not proved.**

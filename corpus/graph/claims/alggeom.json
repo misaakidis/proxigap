@@ -101,5 +101,48 @@
   "states": "M.fold_on_the_error_side",
   "status": "DERIV",
   "verified_how": "image note 35-36: the hyperelliptic classification is [P as cited] (ACGH; Hartshorne IV.5); the trichotomy identification and the vacuity on regime (a) are [D]/[C], ungated."
+ },
+ "K.alggeom.the_exact_half_is_effective_manin_mumford_on_the_witness_hypersurface": {
+  "concepts": [
+   "C.manin_mumford"
+  ],
+  "domains": [
+   "D.alggeom",
+   "D.cyclotomic"
+  ],
+  "edges": [
+   {
+    "fence": "the reflection lane's (Core_2) as the same torsion-coset statement for its certificate hypersurface",
+    "kind": "kin",
+    "to": "M.core2_torsion_coset_form"
+   },
+   {
+    "fence": "the same frame in the reflection lane; generic effective bounds are hopeless, the structured route survives",
+    "kind": "kin",
+    "to": "K.cyclotomic.reflection_manin_mumford_route_is_the_structured_one"
+   },
+   {
+    "fence": "literature verdict on effective Manin-Mumford at the prize's dimension",
+    "kind": "kin",
+    "to": "L.effective_manin_mumford_for_the_prize"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "payoff": "Names the exact half as a torsion-coset classification and the missing per-prime tool as a many-variable Stepanov / Corvaja-Zannier bound.",
+  "provenance": [
+   {
+    "anchor": "the attack families are **positive-dimensional subtori inside `W`**",
+    "commit": "07a57533",
+    "date": "2026-10-18",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The attack families are positive-dimensional torsion subtori inside the witness hypersurface of G_m^t, so the exact half is effective Manin-Mumford for tori, with the pairing lemma an instance. Modulo p every point is torsion and the field half becomes its mod-p analogue, which needs a many-variable Stepanov-type bound that is not known.",
+  "status": "DERIV",
+  "verified_how": "symbolic check on the page (framework 388: the even-locator coset lies in the hypersurface at size 6, n = 4); a reading, no harness"
  }
 }

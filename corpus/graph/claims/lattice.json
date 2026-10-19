@@ -782,6 +782,12 @@
     "commit": "2d0bc31c",
     "date": "2026-09-08",
     "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   },
+   {
+    "anchor": "pairwise distinct mod `r` (no non-zero vector of the rank-`84` lattice in the box)",
+    "commit": "c845895d",
+    "date": "2026-10-18",
+    "file": "notes/CLOSING_PROOF_ASSEMBLY_20261018.md"
    }
   ],
   "read_depth": "COMMIT",

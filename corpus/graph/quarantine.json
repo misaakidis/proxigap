@@ -46,5 +46,24 @@
   "question": "re-run the verification with the depths tested JOINTLY on the 128 nodes at (8,13) and (13,8). If they survive, the theorem stands and its refutation is the error; if they do not, the refutation stands and the diagnosis needs replacing",
   "subject": "the Mersenne-pinning theorem: false as stated, but its refutation is also suspect",
   "why": "the ledger reports 128 of 384 interior nodes violating the theorem at (alpha,beta) = (8,13) and (13,8) -- and then flags its own diagnosis: those nodes have alpha+beta >= m-1, where the elimination used to diagnose them is VACUOUS, so the verification script's filter (which tested the depths separately rather than jointly) may have misfiled them. The document's own instruction is that neither the theorem nor its refutation should be built on until this is re-run"
+ },
+ {
+  "provenance": [
+   {
+    "anchor": "`3.8713·C_1` on every product coset and `1.8147·C_1` with one forced label",
+    "commit": "a0595263",
+    "date": "2026-10-18",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "a factor `3.35` more census would refute safety at `8193`",
+    "commit": "c845895d",
+    "date": "2026-10-18",
+    "file": "notes/CLOSING_PROOF_ASSEMBLY_20261018.md"
+   }
+  ],
+  "question": "Is lambda_2 C_0 (0.953 C_0) the same quantity as framework 397's forced-label weighted count (1.8147 C_1), and if so which is right? Settled by re-deriving O026 164(a)'s lambda_2 with 397's exact DP.",
+  "subject": "the pi-pencil's twisted (non-clique) layer: 1.94 C_1 or 1.8147 C_1?",
+  "why": "M.answer_point_margin_pi_pencil and the closing-proof assembly use lambda_2 C_0 = 0.953 x 2.0317 C_1 = 1.94 C_1 = 2^124.1 for the pi-pencil's twisted layer (the known lower bound of (RB)); framework 397 calls its exact forced-label twisted count 1.8147 C_1 'the pi-pencil's 0.94 C(128,62)'. The two may be different weightings (lambda_2 vs the forced-label count of one product coset); neither note reconciles them, so the exact value was banked without a refines edge onto the margin node."
  }
 ]

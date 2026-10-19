@@ -121,6 +121,12 @@
     "commit": "7523d387",
     "date": "2026-09-20",
     "file": "notes/THE_PROOF_CHAIN_20260920.md"
+   },
+   {
+    "anchor": "including `8193`",
+    "commit": "c845895d",
+    "date": "2026-10-18",
+    "file": "notes/CLOSING_PROOF_ASSEMBLY_20261018.md"
    }
   ],
   "read_depth": "NOTE",
@@ -522,6 +528,12 @@
     "commit": "acc20e94",
     "date": "2026-09-19",
     "file": "notes/THE_ORTHOCENTRE_THEOREM_20260918.md"
+   },
+   {
+    "anchor": "Rich pencils are folds:",
+    "commit": "c845895d",
+    "date": "2026-10-18",
+    "file": "notes/CLOSING_PROOF_ASSEMBLY_20261018.md"
    }
   ],
   "read_depth": "NOTE",
@@ -580,6 +592,18 @@
     "commit": "3f434c69",
     "date": "2026-09-20",
     "file": "notes/THE_ORTHOCENTRE_THEOREM_20260918.md"
+   },
+   {
+    "anchor": "no signed configuration of weight `w < p^{2/φ(N')}` has a vanishing first record modulo `𝔭`",
+    "commit": "244c32f1",
+    "date": "2026-10-17",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "The coordinate line's pierced family at rung `a` modulo `p` equals its pierced family over `C`",
+    "commit": "c9082360",
+    "date": "2026-10-18",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
    }
   ],
   "read_depth": "NOTE",
