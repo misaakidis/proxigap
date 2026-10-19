@@ -1,6 +1,6 @@
 # The fold as the clock: a mechanical framing of the answer point, the primes as screens, and the shape of a closing proof
 
-> **Read first (2026-10-19):** §13 the explicit Jacobi sums of order 256 of F_r (computed), §14 elliptic surfaces placed, §15 spirals, Green–Tao and the BGK reduction, §16 the observed patterns and the inverse-theorem framing, §20 the Mauduit–Rivat framework (carry = pairing lemma, Fourier property = BGK, measured; 20.4 corrected), §21 primality tests, GRH, transference; §22 the AKS ring (the prize prime is AKS's excluded case, introspection = symmetry); §23 tweaks and extensions ranked by what becomes provable; §41 no general proof; what induction (level, points = local limit theorem, density increment, Hensel), deduction, trigonometry (Chebyshev = exact half, Gauss periods = field half) and series (geometric, logarithmic, Dirichlet, r-adic, telescoping) each do; the untried technique is finite-field decoupling for the moment curve; §40 orbits = gauge volume of the clock symmetry, harmonics = Fourier coefficients of the configuration (the minor is a resonant five-wave coupling of the first four, by the Frobenius formula), resonance = alignment of the prime with the polygon (Frobenius, digital, norm), periodicities = commensurability N | r-1 and the 32 octaves; §39 statistics (soundness is a statistic over the challenge, the field half its worst case; randomising the prime at setup makes the structured census provably sound at the answer point with a 2^-63 loss; coarse-scale distribution of the minor at r measured); §38 meta-insight (order by construction, disorder by counting: normality, Chaitin, spin glasses, derandomisation; crystal vs gas; the uncertainty principle and interference); §37 three corrections (local rule confirmed in the generic stratum, refined elsewhere: 2-smooth never-accidental family, decomposition types of the minor's primes; Hankel profile has a large unclassified exact half; all diagonals of the Jacobi table pinned); §36 creating counterexamples (shared factors from the skew expansion; clumps; compound Poisson; why none exists at a split prime beyond two singles); §35 the minor is the Schur function s_(2,2,1) (character of U(126); pairing lemma = odd weight; field half = non-vanishing of the character mod r at torsion elements), four clear restatements, exploration list; §34 forbidden moves (catalogue; archimedean surrogate run: the small-value tail is the near-exact family, minors of norm 2 exist; the fold past the prime's own splitting horizon, r becomes degree two at conductor 2^33); §33 FLT: mirror image (global easy here, local hard), descent = fold, Kummer = Stickelberger, Wieferich-type certificate absent, Wiles architecture = inverse theorem + non-existence; §32 no reduction to RH (GRH controls sums over primes, Weil–Deligne needs positive dimension, the elementary equivalents need all denominators; shared shape only); §31 the spectral-gap route attempted (value of the minor has bond dimension 28, its zero indicator has bond dimension equal to the number of zeros: no transfer matrix for the count); §30 signs (Jacobi-sum normalisation law J(chi,psi) = chi(4) J(chi,chi) is the 2-adically pinned associate; Weyl sums at the model are real sums of Gauss periods with random signs, full multiplicative spectrum flat); §29 intuition stated plainly; §28 the three regimes of the radius (Johnson proved; 146–256 queries size-only not refuted; 131–146 needs primality) and the fold as an isothermal process; §27 geometric series = Fourier property at Fermat primes (exact), the Fermat toy theorem (first-moment hyperplane has zero accidents, quadric random), Theodorus, GRH placed; §26 the generalised conjecture (G0–G4: moment-map transversality, local rule, independence, Fourier property) and the Dirichlet-frequency lemma (max-type bounds are 2 bits short at the horizon); §25 the transfer-matrix form abelianised (accidents = first B+1 moments of the hole set on a weight-(A+B+1) hypersurface; PTE/Vinogradov reading; Parseval deficit r^{(B+1)/2}); §24 "four-term" corrected (rank-four quadric in the e-vector; the Weyl-product claims of 20.3/21.4 withdrawn) and (L1) stated; 16.4(b) the near-exact mechanism at degree-two primes; §12 is the proof attempt on the conjecture (averaged form proved, single prime not); §11 is the handoff; §10.7 the conjecture (orbit level per §10.37); §10.11 the field-uniformity lemma that every proposed proof must pass; §10.37 the exact Poisson measurement.
+> **Read first (2026-10-19):** §13 the explicit Jacobi sums of order 256 of F_r (computed), §14 elliptic surfaces placed, §15 spirals, Green–Tao and the BGK reduction, §16 the observed patterns and the inverse-theorem framing, §20 the Mauduit–Rivat framework (carry = pairing lemma, Fourier property = BGK, measured; 20.4 corrected), §21 primality tests, GRH, transference; §22 the AKS ring (the prize prime is AKS's excluded case, introspection = symmetry); §23 tweaks and extensions ranked by what becomes provable; §42 finite-field decoupling attempted (base case = the 2-adic shadow: small-s Vinogradov counts of the polygon are structured, 0 or 8! accidental against random), §43 gas formulas (Parseval sum rules; the energy bound acc ≤ sqrt(collisions) gives the weak form from the second-moment form with 1.9 bits of room, an L² target immune to the uncertainty principle; only the second moment has room; virial = clumps); §41 no general proof; what induction (level, points = local limit theorem, density increment, Hensel), deduction, trigonometry (Chebyshev = exact half, Gauss periods = field half) and series (geometric, logarithmic, Dirichlet, r-adic, telescoping) each do; the untried technique is finite-field decoupling for the moment curve; §40 orbits = gauge volume of the clock symmetry, harmonics = Fourier coefficients of the configuration (the minor is a resonant five-wave coupling of the first four, by the Frobenius formula), resonance = alignment of the prime with the polygon (Frobenius, digital, norm), periodicities = commensurability N | r-1 and the 32 octaves; §39 statistics (soundness is a statistic over the challenge, the field half its worst case; randomising the prime at setup makes the structured census provably sound at the answer point with a 2^-63 loss; coarse-scale distribution of the minor at r measured); §38 meta-insight (order by construction, disorder by counting: normality, Chaitin, spin glasses, derandomisation; crystal vs gas; the uncertainty principle and interference); §37 three corrections (local rule confirmed in the generic stratum, refined elsewhere: 2-smooth never-accidental family, decomposition types of the minor's primes; Hankel profile has a large unclassified exact half; all diagonals of the Jacobi table pinned); §36 creating counterexamples (shared factors from the skew expansion; clumps; compound Poisson; why none exists at a split prime beyond two singles); §35 the minor is the Schur function s_(2,2,1) (character of U(126); pairing lemma = odd weight; field half = non-vanishing of the character mod r at torsion elements), four clear restatements, exploration list; §34 forbidden moves (catalogue; archimedean surrogate run: the small-value tail is the near-exact family, minors of norm 2 exist; the fold past the prime's own splitting horizon, r becomes degree two at conductor 2^33); §33 FLT: mirror image (global easy here, local hard), descent = fold, Kummer = Stickelberger, Wieferich-type certificate absent, Wiles architecture = inverse theorem + non-existence; §32 no reduction to RH (GRH controls sums over primes, Weil–Deligne needs positive dimension, the elementary equivalents need all denominators; shared shape only); §31 the spectral-gap route attempted (value of the minor has bond dimension 28, its zero indicator has bond dimension equal to the number of zeros: no transfer matrix for the count); §30 signs (Jacobi-sum normalisation law J(chi,psi) = chi(4) J(chi,chi) is the 2-adically pinned associate; Weyl sums at the model are real sums of Gauss periods with random signs, full multiplicative spectrum flat); §29 intuition stated plainly; §28 the three regimes of the radius (Johnson proved; 146–256 queries size-only not refuted; 131–146 needs primality) and the fold as an isothermal process; §27 geometric series = Fourier property at Fermat primes (exact), the Fermat toy theorem (first-moment hyperplane has zero accidents, quadric random), Theodorus, GRH placed; §26 the generalised conjecture (G0–G4: moment-map transversality, local rule, independence, Fourier property) and the Dirichlet-frequency lemma (max-type bounds are 2 bits short at the horizon); §25 the transfer-matrix form abelianised (accidents = first B+1 moments of the hole set on a weight-(A+B+1) hypersurface; PTE/Vinogradov reading; Parseval deficit r^{(B+1)/2}); §24 "four-term" corrected (rank-four quadric in the e-vector; the Weyl-product claims of 20.3/21.4 withdrawn) and (L1) stated; 16.4(b) the near-exact mechanism at degree-two primes; §12 is the proof attempt on the conjecture (averaged form proved, single prime not); §11 is the handoff; §10.7 the conjecture (orbit level per §10.37); §10.11 the field-uniformity lemma that every proposed proof must pass; §10.37 the exact Poisson measurement.
 
 *2026-10-18. Discussion note. No new theorem. Tags as in `AGENTS.md`; `[D]` derived reading, `[C]` conjecture, `[P]`/`[T]` cite the
 place where the repository proves or computes the fact. Sources: `STATE.md` CHECKPOINT 13, `notes/CLOSING_PROOF_ASSEMBLY_20261018.md`
@@ -2560,3 +2560,86 @@ archimedean geometry of the curve (curvature, scales), and modulo `r` there is n
 known technique that proves square-root-type counts for the moment curve by a mechanism other than Fourier amplitudes, which is the
 exact profile of what 26.3 says the proof must be; if there is a general proof of (G0) within reach of present ideas, it is a
 finite-field decoupling theorem for the moment curve at the roots of unity, and nobody has one. **The prize is not proved.**
+
+## 42. Finite-field decoupling for the moment curve, attempted `[D]`/`[T]`, 2026-10-19 (on the request "attempt finite-field decoupling for the moment curve")
+
+**42.1 What it would be.** Over `R`, Bourgain–Demeter–Guth decouple the exponential sum over the moment curve `γ(t) = (t, …, t^k)` into
+its restrictions to small arcs, with `ε`-losses per scale, and Vinogradov's mean value `J_{s,k}(N) = #{Σ_{i≤s} γ(x_i) = Σ γ(y_i), x, y ≤ N}
+≈ N^s + N^{2s − k(k+1)/2}` follows. The polygon's version: `H = μ_N ⊂ F_p`, `J_{s,k}(H) = Σ_v r_s(v)²` with `r_s(v) = #{(x_1..x_s) ∈ H^s :
+Σ γ(x_i) = v}`; the conjecture's second-moment form is `J_{126,4}` on *sets* (distinct points, 25.3). The scales are the fold tower:
+`H = μ_{N/2} ⊔ c·μ_{N/2}`, and on the coset `γ(cy) = D_c γ(y)` with `D_c = diag(c, c², c³, c⁴)`, so the curve on each coset is a diagonal-linear
+image of the curve on the subgroup, a self-similarity under the fold. A decoupling inequality along the tower would bound `J(μ_N)` by
+`J(μ_{N/2})` with a constant per level, and `20` levels give `C^{20}`: a *power* loss unless `C = 1 + o(1)`, which in BDG comes from
+flatness at small scales. Here the base of the induction is `J_{s,k}(μ_{2^j})` for small `j`, and that is where the attempt stops.
+
+**42.2 The base case is the 2-adic shadow `[T]`.** Measured (`vinogradov_c32.py`, `N = 32`, `p = 100129`, all ordered tuples, exact
+decomposition into diagonal, exact-in-`Z[ζ]` (PTE) and accidental-mod-`p`):
+
+| `s` | `k` | `J_{s,k}` | diagonal | exact | accidental | random accidental `N^{2s}/p^k` |
+|---|---|---|---|---|---|---|
+| 2 | 1 | 2 976 | 2 016 | 960 | **0** | 10.5 |
+| 2 | 2–4 | 2 016 | 2 016 | 0 | 0 | ≤ 0.0001 |
+| 3 | 1 | 487 040 | 187 520 | 259 200 | **40 320** | 10 724 |
+| 3 | 2 | 187 520 | 187 520 | 0 | 0 | 0.1 |
+| 4 | 1 | 124 972 960 | 22 889 440 | 67 999 680 | **34 083 840** | 10 980 951 |
+| 4 | 2, 3 | 22 921 696 | 22 889 440 | 32 256 | **0** | 110, 0.001 |
+| 4 | 4 | 22 889 440 | 22 889 440 | 0 | 0 | 0 |
+
+The accidental part is *not* at its random value for small `s`: at `k = 1` it is `0` against `10.5` (`s = 2`), `3.8×` the random value
+(`s = 3`, and exactly `8! = 40 320`, a structured family), `3.1×` (`s = 4`); at `k = 2`, `0` against `110`. The reason is that `J_{s,1}` counts the
+additive relations `x_1 + … + x_s ≡ y_1 + … + y_s mod p` among roots of unity, i.e. which short cyclotomic sums vanish modulo `p`, which
+is the **2-adic shadow** of 10.25(ii) (the table of residues of `1 + ω^m` and their ratios): a handful of accidental relations at a given
+prime, each generating a large orbit under rotation and permutation (`8!`), and no relation at all for the shortest sums at this prime.
+So the small-`s` inputs of any decoupling induction are structured and prime-specific, the random model applies only once the number
+of free points is large (the `126`-subsets, 10.37), and the per-level constants of a fold-tower decoupling would be the resonance
+content of the prime, not a universal `1 + o(1)`. (For comparison the known bound at `s = 2`, `k = 1`, Heath-Brown–Konyagin's
+`|H|^{5/2} = 5 792`, is twice the truth `2 976` here; the conjectured `|H|^{2+ε}` for the additive energy of a multiplicative subgroup is the
+`k = 1, s = 2` case of finite-field decoupling and is itself open.)
+
+**42.3 Verdict.** Finite-field decoupling for the polygon's moment curve has a natural formulation along the fold tower with exact
+self-similarity between levels, and it fails at its base: the lowest level is the additive energy of the polygon modulo `p`, whose
+accidental part is the arithmetic of the prime (resonant relations among few roots of unity), not a flat-arc triviality. BDG's induction
+starts from nothing and ends at the square root; the finite-field version would start from the prime's shadow and could at best
+propagate it. The one true statement it leaves is structural: the accidents of the conjecture (many free points) and the resonances of
+the shadow (few points) are the two ends of one hierarchy `J_{s,k}`, with the random model valid at the top and the arithmetic
+visible at the bottom, and no inequality is known that connects them. **The prize is not proved.**
+
+## 43. Properties and formulas of the gas, and which of them bound `[D]`/`[P]`, 2026-10-19 (on the question "what properties/formulas on the gas can we use, that would help understand the conjecture and even provide a bound?")
+
+**43.1 Sum rules (exact identities).** With `h(v) = #{T : D(T) ≡ v mod 𝔭}` and `S(t) = Σ_T e(tD(T)/p)`: Parseval `Σ_t |S(t)|² = p Σ_v h(v)²`;
+the accident count `h(0) = (1/p) Σ_t S(t)`; the collision count `C_𝔭 := #{(T, T') : D(T) ≡ D(T')} = Σ_v h(v)² = (1/p) Σ_t |S(t)|²`; and the
+**energy bound** `h(0)² ≤ Σ_v h(v)² = C_𝔭` (Cauchy–Schwarz: the occupancy of the zero cell is at most the square root of the pair energy).
+Measured at the model (30.2): all exact.
+
+**43.2 The one gas formula that bounds, with its room `[P]`.** By 43.1, `acc(𝔭) ≤ √C_𝔭`. The exact collisions (classes of `κ ≈ 70`
+configurations with equal minors in `Z[ζ]`, the virtual pairing) must be quotiented first: on the classes `X̄ = X/∼`, `|X̄| = |X|/κ`, with
+`h̄` the class histogram, `acc = κ·h̄(0) ≤ κ √(Σ_v h̄(v)²)`. If the class collision count is at its random value, `Σ_v h̄(v)² ≈ |X̄|²/r + |X̄|`,
+then `acc ≤ κ·|X̄|/√r·(1 + o(1)) = |X|/√r = 2^{251.6 − 127.5} = 2^{124.1}`, **inside the weak form's `2^{126}` with `1.9` bits of room.** So
+the weak form follows from the **second-moment form of the conjecture at `r` alone** (collisions between exact-collision classes at most
+`2^{3.8}` times random), which is 10.7's second-moment form, and the Cauchy–Schwarz step costs nothing that the room cannot pay. Two
+features make this the right formula: it is an `L²` statement, so the uncertainty principle (26.3) does not obstruct it (individual Weyl
+sums of size `2^{128}` are allowed; only their *energy* `Σ_t |S(t)|²` must be at most `1.3·p|X|`, and the random model has `2^{225}` such
+large sums with total energy well inside), and `L²` is the regime of the large sieve, of Vinogradov's method and of decoupling. What it
+does not change: the collision count is the count of pairs on a common fibre of the degree-5 map `F∘P`, and bounding it through the
+four-moment Vinogradov count loses the fibre size (`C_𝔭 ≤ r³·J_{126,4}`, Cauchy–Schwarz over fibres), while bounding it through the
+Fourier transform meets the Deligne factor of the hypersurface (25.3). The energy is the right target and it is as open as the count.
+
+**43.3 The moment hierarchy, and why only the second moment has room.** The `k`-th collision statistic (`k`-tuples with
+`D(T_1) ∓ … ≡ 0`) has random size `|X|^k/r` and bounds `acc` by its `k`-th root; the weak form needs the root `≤ 2^{126}`, i.e. the statistic
+`≤ 2^{126k}`; the ratio random/needed is `2^{125.6k − 255}`: below one only for `k = 2` (`2^{−3.8}`). Higher Gowers-type moments have no
+room; the first moment is the count itself; the second is the unique usable formula. Over *primes* the hierarchy is different: the `k`-th
+moment `Σ_p acc(p)^k` is the `k`-fold gcd mass of the minors (12.5), the first is the mass theorem (12.2, exceptional density `2^{−104}`),
+and the second would need the pair-gcd mass, which the resultant bound (17.5) overestimates by `2^{40}`; the random model says the
+pair-gcd mass in the window is `2^{240}` pairs sharing a prime, negligible per prime, i.e. the gas is ideal to second order over primes,
+unproved.
+
+**43.4 Virial corrections `[D]`.** The gas is not ideal in the configuration variable: it is compound Poisson, with clumps given exactly by
+the skew Schur expansion (36.1), `C(N − |U|, 2)`-fold for an antipodal core with two singles, rotation-closed (36.4); the second virial
+coefficient of the accident count is the clump second moment, `2%` at the model and `2^{−100}` relative at the horizon. The equation of
+state is cost = entropy at every level (10.1): the free energy is zero along the isothermal fold (28.3). The equipartition statement, the
+minor's residue uniform at every scale, holds at `r` down to `r/1024` and frequency `63` (39.3); the conjecture is equipartition at scale `1`.
+
+**43.5 Bounds from below (what the gas cannot do).** The Dirichlet-frequency lemma (26.3): some Weyl sums are at least `2^{128}`, so no
+`L^∞` bound closes; Parseval then forces `Σ_t |S|² ≥ 2^{256}·#{Dirichlet frequencies}`, consistent with the energy budget only because
+those frequencies are few. The never-accidental families (2-smooth minors, norms below `r`, 37.1) are rigorous lower bounds on safety
+of measure zero. **The prize is not proved.**
