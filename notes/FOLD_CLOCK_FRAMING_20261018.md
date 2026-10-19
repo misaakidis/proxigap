@@ -1,6 +1,6 @@
 # The fold as the clock: a mechanical framing of the answer point, the primes as screens, and the shape of a closing proof
 
-> **Read first (2026-10-19):** §13 the explicit Jacobi sums of order 256 of F_r (computed), §14 elliptic surfaces placed, §15 spirals, Green–Tao and the BGK reduction, §16 the observed patterns and the inverse-theorem framing, §20 the Mauduit–Rivat framework (carry = pairing lemma, Fourier property = BGK, measured; 20.4 corrected), §21 primality tests, GRH, transference; §22 the AKS ring (the prize prime is AKS's excluded case, introspection = symmetry); §23 tweaks and extensions ranked by what becomes provable; §28 the three regimes of the radius (Johnson proved; 146–256 queries size-only not refuted; 131–146 needs primality) and the fold as an isothermal process; §27 geometric series = Fourier property at Fermat primes (exact), the Fermat toy theorem (first-moment hyperplane has zero accidents, quadric random), Theodorus, GRH placed; §26 the generalised conjecture (G0–G4: moment-map transversality, local rule, independence, Fourier property) and the Dirichlet-frequency lemma (max-type bounds are 2 bits short at the horizon); §25 the transfer-matrix form abelianised (accidents = first B+1 moments of the hole set on a weight-(A+B+1) hypersurface; PTE/Vinogradov reading; Parseval deficit r^{(B+1)/2}); §24 "four-term" corrected (rank-four quadric in the e-vector; the Weyl-product claims of 20.3/21.4 withdrawn) and (L1) stated; 16.4(b) the near-exact mechanism at degree-two primes; §12 is the proof attempt on the conjecture (averaged form proved, single prime not); §11 is the handoff; §10.7 the conjecture (orbit level per §10.37); §10.11 the field-uniformity lemma that every proposed proof must pass; §10.37 the exact Poisson measurement.
+> **Read first (2026-10-19):** §13 the explicit Jacobi sums of order 256 of F_r (computed), §14 elliptic surfaces placed, §15 spirals, Green–Tao and the BGK reduction, §16 the observed patterns and the inverse-theorem framing, §20 the Mauduit–Rivat framework (carry = pairing lemma, Fourier property = BGK, measured; 20.4 corrected), §21 primality tests, GRH, transference; §22 the AKS ring (the prize prime is AKS's excluded case, introspection = symmetry); §23 tweaks and extensions ranked by what becomes provable; §29 intuition stated plainly; §28 the three regimes of the radius (Johnson proved; 146–256 queries size-only not refuted; 131–146 needs primality) and the fold as an isothermal process; §27 geometric series = Fourier property at Fermat primes (exact), the Fermat toy theorem (first-moment hyperplane has zero accidents, quadric random), Theodorus, GRH placed; §26 the generalised conjecture (G0–G4: moment-map transversality, local rule, independence, Fourier property) and the Dirichlet-frequency lemma (max-type bounds are 2 bits short at the horizon); §25 the transfer-matrix form abelianised (accidents = first B+1 moments of the hole set on a weight-(A+B+1) hypersurface; PTE/Vinogradov reading; Parseval deficit r^{(B+1)/2}); §24 "four-term" corrected (rank-four quadric in the e-vector; the Weyl-product claims of 20.3/21.4 withdrawn) and (L1) stated; 16.4(b) the near-exact mechanism at degree-two primes; §12 is the proof attempt on the conjecture (averaged form proved, single prime not); §11 is the handoff; §10.7 the conjecture (orbit level per §10.37); §10.11 the field-uniformity lemma that every proposed proof must pass; §10.37 the exact Poisson measurement.
 
 *2026-10-18. Discussion note. No new theorem. Tags as in `AGENTS.md`; `[D]` derived reading, `[C]` conjecture, `[P]`/`[T]` cite the
 place where the repository proves or computes the fact. Sources: `STATE.md` CHECKPOINT 13, `notes/CLOSING_PROOF_ASSEMBLY_20261018.md`
@@ -1953,3 +1953,35 @@ disorder sample, the prime `r`, with the annealed average over primes being the 
 phases of this one system, Johnson where the entropy is below the budget at every temperature, the middle where only the size of the
 field (the temperature scale) matters, and the last 37 500 rungs where the sample itself, the primality of `r`, is what keeps the
 accidents at their Poisson number. **The prize is not proved.**
+
+## 29. My intuition, stated plainly `[D]`, 2026-10-19 (on the question "what is your intuition?")
+
+1. *The statement is true at `r`.* Safety at `½ − 8193/2^{20}` holds over BLS12-381. Every measurable instance of the mechanism is Poisson
+   to the last digit, every deviation ever found has an algebraic cause that is absent at a split prime of a prime field, and failure
+   would need `2^{126}` configurations to agree on one weight-5 relation among their first four moments for no reason.
+2. *The proof is not about codes.* The field half is a theorem about prime fields: the first few moments of subsets of a small
+   multiplicative subgroup are arithmetically generic against a fixed variety (26.2). Codes, lines, folds and polygons are the way the
+   prize happens to encode it. Anyone who proves it will prove (G0), and (G0) will be cited for other reasons.
+3. *The proof must be about signs, not sizes.* At the horizon Dirichlet's theorem gives frequencies whose Weyl sums are `2^{128}`, two
+   bits above what the weak form allows (26.3). So no bound on individual exponential sums, however clever, closes it; the proof must
+   show cancellation among `2^{255}` sums, which is an inverse theorem at square-root strength, and that is a kind of statement the
+   subject does not yet know how to prove for anything of this complexity. My estimate: not within the present toolbox, and not
+   soon.
+4. *The hardness is that the field half is the absence of a mechanism.* The exact half is all mechanism (2-adic, digital, adiabatic, the
+   carry property), and it is done. The accidents have no mechanism, and a proof that something has no mechanism is the hardest kind
+   there is: it is the content of pseudorandomness, which every theory in this area assumes (through a majorant) rather than proves.
+   The user's instinct that "the true cause of irrationality, frequencies, octaves" is at the bottom was right about the exact half and,
+   I think, misleading about the field half: the field half is noise, and the only thing one can say about `r` is negative, that it has
+   no subfield, which sum–product turns into estimates at power strength and no further.
+5. *Where I would bet on unconditional progress.* The middle regime of 28.2: rungs `45 722` to `217 167`, where no subfield counterexample
+   exists and a size-only structure theorem may be provable; a result like "safe at 160 queries for every field of size `≥ 2^{255}`"
+   would be new, honest and useful, and it is the only unconditional improvement over Johnson that the no-gos permit. The last 15 queries
+   are the primality content and I do not expect them to be proved by anyone with present methods.
+6. *What I would publish now.* The random-prime theorem for the structured census (12.2), the exact half at `r`, the orbit-level
+   conjecture with its evidence, the (G) formulation, the Dirichlet-frequency lemma, and the three-regime table. For deployment: rung
+   8192 or below with a claim of about 125 bits (10.35); the question "is 8193 safe" is, in my judgement, true and not provable today.
+7. *The one speculative route I would still try.* The abelianisation (25.2) killed the transfer matrix by turning it into a sum; a
+   non-commutative deformation of the locator product (a `q`-deformed or quantum-group version in which the site matrices no longer
+   commute) might keep a transfer matrix of polynomial size whose spectral gap controls the count; I have no evidence for it, and it is
+   the only idea on the list that is neither a reformulation nor a change of quantifier.
+**The prize is not proved.**
