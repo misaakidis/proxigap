@@ -1344,3 +1344,69 @@ this: the closest-vector test of 13.4 (are the structured pencils' minors short 
 symmetry at `r`), and an exhaustive decomposition, at the degree-two primes of conductor 32, of the excess into Frobenius-fixed
 configurations with nothing left over, which would confirm that the subfield clause is the only non-geometric structure. **The prize is
 not proved.**
+
+**16.4 The two tests, run `[T]`/`[X]`.** *(a) The closest-vector test of 13.4 is withdrawn `[X]`.* The prime `𝔭_r = (r, ζ − w)` has index `r`
+in `Z^{128}`, so its first minimum is tiny: LLL finds a vector of coefficient norm² `1226` (norm `2^{5.1}`, against the Gaussian heuristic
+`2^{3.4}`), with the next five at `1278 … 1476`. The horizon minors have conjugates of about `2^{120}` and the Jacobi sums have coefficient
+norm `√r = 2^{127.4}`: the Jacobi sums are not short vectors of `𝔭_r` at all (they are the shortest vectors of the 64-fold product ideals,
+where LLL stops at `166·r` against the true `r`, the LIP wall of 13.2), and every element of `𝔭_r` is a `Z[ζ]`-combination of them with
+coefficients of size `|D|/√r < 1`. "Short combination of Jacobi sums" has no content; the accident condition is membership of a vector
+of length `2^{120}` in a lattice whose short vectors have length `2^{5}`, which is the random model's `1/r` and nothing more. The explicit
+generators describe the prime perfectly and are blind to which minors it contains, as 13.4 feared.
+
+## 17. Divisibility, primality, quadratic and quasi-criteria: what each could give `[D]`, 2026-10-19 (on the question "any ideas on divisibility / primality / quadratic (mod 4) / quasi / other criterion that could help the proof?")
+
+**17.1 Power-residue refinement of the accident (quadratic, quartic, …, 16th) `[D]`, measured below.** The accident is the event
+`D(T) ∈ 𝔭`; the natural refinement is the class of `D(T)` in `F_r^×/(F_r^×)^{2^k}`, i.e. the power-residue symbol `(D(T)/𝔭)_{2^k}`. Rotation
+`T ↦ T + c` multiplies the minor by `ω^{5c}`, so within an orbit the class shifts by `5c(p−1)/2^{k+1}`; at primes `p ≡ 1 mod 2^{k+5}` the shift
+vanishes and the class is an orbit invariant, which makes the tally an honest test. Random model: the `2^k` classes are equally
+populated to `√` accuracy. A bias would be a structure of a new kind (a quadratic character of the configuration), and the quadratic
+case has a classical shape: the character sum `Σ_T (D(T)/𝔭)` is the "squares minus non-squares" of the minor, the Weil-type sum of
+which the accident count is the zero part; both are `2^{126}` in the random model. *Conductor-32 enumeration `acc_count_c32_pr.rs`, 17
+classes (16 cosets of 16th powers and zero), primes `≡ 1 mod 512` so the class is rotation-invariant: results appended in 17.6.*
+
+**17.2 Reciprocity and the exchange of prime and configuration `[D]`.** Artin reciprocity in `Q(ζ_{256})` relates `(α/𝔭)_{256}` to a symbol
+modulo `α`; for a principal prime it would read the residue of a generator of `𝔭_r` modulo the minor `D(T)`, exchanging the roles of the
+prime and the configuration: "does `D(T)` lie in `𝔭_r`" becomes "what is `π_r mod D(T)`", a question about a 255-bit element modulo a
+`2^{120}`-sized one. The exchange is real and is the same move as `p | N(D(T))` ⇔ `p` has a prime above it dividing `(D(T))`, a
+Chebotarev-type statement about `p` relative to the fixed ideal `(D(T))`; but vanishing is the degenerate value of every symbol, so
+reciprocity sees the accident only through its absence, and a generator of `𝔭_r` is not in hand (the Jacobi sums generate the 64-fold
+products, 13.3; `𝔭_r` itself is principal iff its class in a group of order about `2^{?}` is trivial, unknown).
+
+**17.3 Primality as a criterion: Fermat in the ring, Pocklington through the 2-part, APR `[D]`.** Primality of `r` enters the ring as
+`α^r ≡ α mod r` for every `α ∈ Z[ζ_{256}]` (since `r ≡ 1 mod 256`, Frobenius is the identity), which is the degree-`(p−1)` identity
+`acc = |X| − Σ_T D(T)^{p−1} mod p` and is blind below degree `p − 1` (per-prime note §3). The Adleman–Pomerance–Rumely primality test uses
+exactly the Jacobi-sum congruences `σ_r(J) ≡ J^r mod r`, so the table of §13 is, formally, a primality certificate for `r` in the problem's
+own ring; and `r = 2^{32} m' + 1` has a Pocklington certificate through its 2-part. Neither gives a counting handle: the certificates
+*use* primality through one congruence per element, and the conjecture needs `2^{252}` of them to be independent. The Wieferich/Buium
+reading (10.23–10.24) is the same point: `(α^r − α)/r` is a `p`-derivation, depth two, and accidents are depth one.
+
+**17.4 The quadratic Gauss-sum sign and its 2-power ascent: where elliptic curves pin a per-prime root of unity `[D]`.** The archetypal
+"mod 4 criterion" is Gauss's sign of the quadratic Gauss sum, decided by `p mod 4`. One level up, the argument of the quartic Gauss sum
+is *not* decided by a congruence: Cassels's conjecture, proved by Matthews (1979), gives it through the lemniscatic elliptic curve
+`y² = x³ − x` (CM by `Z[i]`) evaluated at a division point, and the same mechanism (CM elliptic curves, Gross–Koblitz for the Teichmüller
+digits) governs the normalisation of the 2-power Gauss and Jacobi sums. This is the one honest place where an elliptic curve carries
+per-prime information about `r` into the problem's ring: it would pin the roots of unity left open in 13.4, making the table of §13 exact
+rather than up-to-associates. It is a normalisation, not a count; but it is the kind of object (a root of unity of order 512 depending on `r`
+through elliptic functions) that a certificate at `r` would have to be built from.
+
+**17.5 Quasi-randomness is the coprimality statement `[D]`.** Chung–Graham–Wilson quasi-randomness of the accident graph
+(configurations × primes, edge iff `𝔭 | D(T)`) is the 4-cycle count, `Σ_{T ≠ T'} C(#{𝔭 | gcd(D(T), D(T'))}, 2)`: pairs of configurations
+sharing two primes, the ideal gcd of two minors again (12.5, §288(i)). So every pseudorandomness criterion of the Chung–Graham–Wilson
+family reduces to the same characteristic-zero object, the gcd of two values of the minor; and that object is accessible by a *resultant*:
+`D(T) = F_T(ζ)` with `F_T ∈ Z[x]`, so `(D(T), D(T')) ∋ Res_x(F_T, F_{T'})`, an integer of about `2^{16}` bits, and every prime dividing both
+minors divides it. The mass bound this gives on the second moment over primes is void (`|X|²` pairs against `2^{229}` primes), but the
+*structure* is new: common prime factors of two minors are roots of a resultant, and the question "when do two configurations share a
+large prime" is "when does `Res(F_T, F_{T'})` have a large prime factor", a statement about the resultant of two sparse integer
+polynomials of degree `< 256`, i.e. about the intersection of the two curves `F_T = 0`, `F_{T'} = 0` modulo `p` at the point `ω`. I would
+try the resultant form on the two-minor coprimality of 10.4 first: there the two polynomials come from the same configuration and the
+resultant may have a closed form.
+
+**17.6 Measured `[M]`.** *(a) Power-residue classes, flat.* `acc_count_c32_pr.rs`, all `471 435 600` hole sets, class of
+`D(T)^{(p−1)/16}` in the 16 cosets of 16th powers plus zero, at the six primes `p ≡ 1 mod 512` in `[10^5, 1.2·10^5]` (`101377, 102913,
+112129, 113153, 114689, 115201`), where the class is a rotation invariant and the counts are orbit counts (`÷ 32`): per class about
+`920 740` orbits, chi-square on 15 degrees of freedom `21.1, 22.1, 18.3, 15.7, 9.6, 15.6` (expected `15 ± 5.5`), largest deviation of any
+class `1.4`–`2.2` standard deviations. The zero class is `15 344`–`16 304` against `11 440 + |X'|/p ≈ 16 000`. At the six primes `≡ 1 mod 32`
+near `10^5` that are not `≡ 1 mod 512` (`pr_1e5.txt`) the tally is partly forced by the rotation shift and is likewise flat at orbit level.
+**The quadratic, quartic, octic and 16th-power characters of the minor carry no structure: the power-residue refinement of 17.1 is as blind
+as the accident count, and a proof cannot start from a character of the configuration.** *(b) Degree-two primes: see 16.4(b).*
