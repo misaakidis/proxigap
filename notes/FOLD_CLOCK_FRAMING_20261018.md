@@ -1189,7 +1189,10 @@ exactly the `±J(ζ^m ± ζ^{−m})`) recovers `J` at every entry.
 (ii) *Galois and the row.* `J(χ^a, χ^b) = σ_a J(χ, χ^{b/a})` for `a` odd, and lives one level down for `a, b` even; so the table at order
 `N` is the row `J(χ, χ^i)`, `i = 1..N−2`, with `J(χ,χ^i) = χ(−1) J(χ, χ^{−1−i})` halving it (`χ(−1) = 1` at `r`, since `2^{32} | r − 1`).
 The recursion over the tower `2 → 4 → … → 256` was validated at `p = 7681` on 128 random entries of the order-256 table against direct
-sums (128/128 agree up to a root of unity, 447 s), and is running at `r` (`jacobi_table_r.log`; level 128 at 3.5 s per entry).
+sums (128/128 agree up to a root of unity, 447 s), and is complete at `r` (`jacobi_table_r.json`, `jacobi_table_r.log`): every row entry `J(χ_N, χ_N^i)`, `1 ≤ i ≤ N − 2`, at every level
+`N = 4, 8, …, 256` (`2 + 6 + 14 + 30 + 62 + 126 + 254 = 494` entries), each certified `J·J̄ = r` in `Z[ζ_N]`, total 14 100 s. **The complete
+table of Jacobi sums of 2-power order up to 256 of the BLS12-381 scalar field is on disk**, each entry up to a root of unity, with the
+diagonal at order 256 pinned exactly (30.1).
 
 **13.3 Exact facts at `r` `[T]`.** `ind(2) ≡ 80 mod 256` (so `2` is a 16th but not a 32nd power, as 10.23 found, and `χ(16) = ζ^{64} = i`
 in the convention above); `χ(−1) = 1`; the duplication constant `χ̄(16)` has square `−1`, so `J(χ,χ)` and `σ(J(χ,χ)) = J(χψ,χψ)` satisfy
@@ -2308,6 +2311,19 @@ honest statement of why the conjecture is not proved: "no mechanism" is what can
 (independent) + Σ_{clumps} (size × indicator)`, with clump sizes given by the skew expansion (`C(N − |U|, 2)` for the two-singles family,
 and the analogous counts for the symmetric families at non-split primes). The mean is unchanged; the variance gains the clump second
 moment; at the horizon both corrections are below `2^{−100}` relative. The orbit-level Poisson law of 10.37 is exact in the limit where the
-near-exact fraction vanishes, and the model's `2%` is its finite-size correction. *Construction run at the model (36.4, appended when
-the exhaustive count finishes): an antipodal union `U` with `N(x_U) = 18 433²`, so the split prime `18 433` divides `x_U` at a prime above it,
-and the clump of `180` configurations is predicted to appear in full at that prime.*
+near-exact fraction vanishes, and the model's `2%` is its finite-size correction. *Construction run at the model (36.4).*
+
+**36.4 The constructed counterexample, exhaustively counted `[T]`.** `U = {3,4,6,7,8,13} ∪ (+16)`, `x_U = E_2(U)² − E_4(U) ∈ Z[ζ_{16}]` has
+`N_{16}(x_U) = 18 433`, a prime `≡ 1 mod 32`, so `x_U` generates a degree-one prime `𝔮` of `Z[ζ_{16}]` below two of the sixteen primes of
+`Z[ζ_{32}]` above `18 433`. Exhaustive count of the minor's zeros at one fixed prime `𝔭` above `18 433` (`acc_count_c32_dump`): `40 208 =
+11 440 + 28 768` against the random `25 575 ± 905`, an excess of `3 193` configurations, `99.8` orbits, **`3.5σ`**. The dump explains it: `2 880`
+accidental configurations contain an affine image `13·U + c` of the designed union (the Galois conjugate `13` is the one whose prime
+is the counted `𝔭`; conjugate primes carry conjugate clumps), i.e. the clump is rotation-closed and has `180 × 32/2 = 2 880` configurations
+(the half-turn fixes `U`), `90` orbits, not the `5.6` of the naive count; by shape, the accidental configurations with six antipodal pairs
+and two singles number `2 880` against `78` expected at random, and every other shape is at its random level (`160/107, 1472/1618,
+6816/6673, 9952/10010, 6208/5839, 1280/1251`). So a split prime chosen as the norm of one shared factor shows a `3.5σ` excess made
+entirely of the designed clump: **the recipe of 36.1 produces counterexamples to the random model at split primes on demand, and they
+are exactly the near-exact clumps, nothing else.** Scaled to the horizon: a clump is `8 600 × 128 ≈ 2^{20}` configurations, `4 300` orbits, a
+gigantic deviation from the Poisson mean `2^{−11}` if it occurred, and still `2^{106}` times too small to threaten the weak form; the
+expected number of clumps at `r` is `2^{−130}`. The counterexamples refine the conjecture's error term (compound Poisson, 36.3) and leave
+its weak form, and the prize, untouched.
