@@ -811,6 +811,24 @@
     "commit": "dd3bdd01",
     "date": "2026-10-17",
     "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "positional with digits from `0` to `p − 1`, the carry climbs one position",
+    "commit": "cc3e7190",
+    "date": "2026-10-16",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
+   },
+   {
+    "anchor": "At `p` the vertex is a discrete exponential, its digits are unrelated to its exponent's",
+    "commit": "cc3e7190",
+    "date": "2026-10-16",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
+   },
+   {
+    "anchor": "The prize's primes fix every sheet, so the field half has the same signs as the exact half",
+    "commit": "dd3bdd01",
+    "date": "2026-10-17",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
    }
   ],
   "read_depth": "NOTE",
@@ -934,6 +952,58 @@
   "states": "M.antipodal_tower_depth_law",
   "status": "MEASURED",
   "verified_how": "experiments/ns1003fu_tower.py: U5 tabulates the tower against the four banked climbs and asserts it exceeds each; U6 asserts, against the claim, that the tower is NOT the maximum, citing the exhaustive h = 16 global maximum of 30 and section 106(d)'s 406 at h = 128."
+ },
+ "K.padic.the_carry_depth_labels_a_field_zero_but_cannot_exclude_it": {
+  "concepts": [
+   "C.total_ramification"
+  ],
+  "domains": [
+   "D.padic",
+   "D.cyclotomic"
+  ],
+  "edges": [
+   {
+    "fence": "the framework's statement that turns and digits vanish over F_p; this one adds that the 2-adic depth survives as a label of each field zero",
+    "kind": "kin",
+    "to": "K.padic.the_two_adic_calculus_has_no_analogue_at_the_field_prime"
+   },
+   {
+    "fence": "2 has structure, odd primes are chance; here the two are read on one vector at once",
+    "kind": "kin",
+    "to": "K.cyclotomic.two_is_the_only_prime_with_structure"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.K_kernel",
+  "payoff": "Says exactly what the 2-adic depth contributes at the field prime: a label, never an exclusion.",
+  "provenance": [
+   {
+    "anchor": "Every odd-step traversal of the weighted polygon misses the origin.",
+    "commit": "a18a4e5c",
+    "date": "2026-10-17",
+    "file": "notes/INDEPENDENT_FOLD_OMEGA_20261016.md"
+   },
+   {
+    "anchor": "The simultaneous reading therefore labels a field zero by its carry depth.",
+    "commit": "a18a4e5c",
+    "date": "2026-10-17",
+    "file": "notes/INDEPENDENT_FOLD_OMEGA_20261016.md"
+   },
+   {
+    "anchor": "A radix-\\(p\\) butterfly on the address group does not exist",
+    "commit": "a18a4e5c",
+    "date": "2026-10-17",
+    "file": "notes/INDEPENDENT_FOLD_OMEGA_20261016.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Read at 2 and at a split prime, a cyclotomic integer outside the antipodal ideal is nonzero with finite 2-adic carry depth, yet it may lie in a prime above p, as 1 + zeta_16 + zeta_16^3 does at 17. Weak approximation makes a prescribed depth at 2 and a zero at p compatible, so the depth only labels a field zero; only the product-formula budget can exclude one.",
+  "states": "M.split_prime_kills_a_three_term_sum_at_mu16",
+  "status": "PROVED",
+  "verified_how": "proof on the page (INDEPENDENT 20, 22-23: Eisenstein on Phi(x + 1), weak approximation, the product formula; Hensel lifts mu_{2^k} uniquely to Z/p^2 so a field zero carries a second digit p * unit or 0)"
  },
  "K.padic.the_depth_saturates_at_two": {
   "concepts": [
@@ -1547,6 +1617,18 @@
     "commit": "9ee8736c",
     "date": "2026-10-17",
     "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "the open mechanism is passing from few primes per set to few sets per prime",
+    "commit": "a0d5aaf6",
+    "date": "2026-10-17",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
+   },
+   {
+    "anchor": "Corrected: §133's bound of `2^{32}` primes per set counts one minor",
+    "commit": "f6298261",
+    "date": "2026-10-17",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
    }
   ],
   "read_depth": "NOTE",
@@ -1725,6 +1807,12 @@
     "commit": "cbe28583",
     "date": "2026-10-17",
     "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "v_π(Σ_{k<h} c_k π^k) = min_k ( k + h·v₂(c_k) )",
+    "commit": "cbe28583",
+    "date": "2026-10-17",
+    "file": "notes/TRIANGLE_REPRESENTATIONS_20261017.md"
    }
   ],
   "read_depth": "COMMIT",

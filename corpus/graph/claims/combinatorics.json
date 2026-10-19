@@ -206,6 +206,41 @@
   "status": "PROVED",
   "verified_how": "The rank-g recurrence verified exactly on 16 602 checks over all subsets at n = 8 and 16. The exclusion at index 1 and 2 follows from a collision between the archimedean bound on power sums and the Galois-mean identity that pins them."
  },
+ "K.combinatorics.ax_katz_cannot_count_the_sheet_cube": {
+  "concepts": [
+   "C.anf_transform"
+  ],
+  "domains": [
+   "D.combinatorics",
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "fence": "both close a counting route on the sheet cube for the same reason, the fibre is thin against the digit ring; there Fourier/Deligne in odd-moment space, here mod-2 divisibility",
+    "kind": "kin",
+    "to": "K.coding.fourier_on_the_sheet_cube_is_too_thin"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.sign_word",
+  "payoff": "Do-not-repeat: 2-divisibility (Ax-Katz, Chevalley-Warning) of the sheet-cube zero count says nothing at the prize; the digits are h bits each.",
+  "provenance": [
+   {
+    "anchor": "the `gh` coordinates swamp the `t` variables and Ax–Katz says nothing",
+    "commit": "cbe28583",
+    "date": "2026-10-17",
+    "file": "notes/TRIANGLE_REPRESENTATIONS_20261017.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "TERMINAL",
+  "statement": "With the folded multiset fixed, each record's digit-r map is a Reed-Muller codeword of order r - 1 in the sheet bits, valued in R = F_2[eps]/eps^h. Ax-Katz gives 2-divisibility of zero counts only over F_2 (h = 1); over R the gh digit coordinates swamp the t sheet variables, so the sheet-cube count is not a counting-mod-2 problem.",
+  "states": "M.a_turn_is_a_degree",
+  "status": "DERIV",
+  "verified_how": "a reading on the page (TRIANGLE 4, cbe28583) of framework 310's turn-degree law; Ax-Katz cited, no computation"
+ },
  "K.combinatorics.cell_paired_is_the_kernel": {
   "concepts": [
    "C.pair_free",

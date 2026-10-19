@@ -145,6 +145,54 @@
   },
   "verified_how": "proofs on the page (Moebius transform over the Boolean lattice of bits); harness experiments/o026qd_accident_law.py (about 80 s)"
  },
+ "M.blaschke_fibres_carry_clark_designs": {
+  "area": "kummer",
+  "edges": [
+   {
+    "fence": "a sheet flip multiplies the locator by a Blaschke factor; here whole error sets are Blaschke fibres",
+    "kind": "kin",
+    "to": "M.flip_is_a_blaschke_factor"
+   },
+   {
+    "fence": "rich pencils are folds X^M up to Mobius; here the same 'the attack is the fold' in the disc",
+    "kind": "kin",
+    "to": "M.theorem_R_rich_pencils_are_folds"
+   }
+  ],
+  "expr": "B a Blaschke product with an L-fold zero at the centre: every boundary fibre B^{-1}(w), |w| = 1, carries a positive design of strength L - 1 (Clark measures);  error sets of long gaps are boundary fibres of Blaschke products: the attack is the fold z^M (fibres = cosets = 2-adic balls) and safety is Blaschke rigidity (weighted Lam-Leung)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "unit disc; the design statement is classical (Clark) and cited; the dictionary to error sets is a reading of the corpus's squeeze [D]. Equal weights is a theorem (fold + Lam-Leung); unequal weights (off-centre zeros) are open, first case rho = z^L (z - a)/(1 - abar z) (Q.weighted_lam_leung_blaschke_rigidity).",
+  "kind": "IDENTITY",
+  "payoff": "A disc-geometry dictionary: attacks are the folds z^M, safety is rigidity of Blaschke fibres.",
+  "provenance": [
+   {
+    "anchor": "**Clark**: the boundary fibre of a Blaschke product with an `L`-fold zero at the centre",
+    "commit": "1e5d4b63",
+    "date": "2026-10-12",
+    "file": "notes/ANTIPODAL_POSITIVITY_20261012.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "B": {
+    "range": "degree M",
+    "role": "finite Blaschke product"
+   },
+   "L": {
+    "range": "1..M",
+    "role": "order of the zero at 0"
+   },
+   "w": {
+    "range": "|w| = 1",
+    "role": "boundary point"
+   }
+  },
+  "verified_how": "classical theorem (Clark measures) cited on the page (ANTIPODAL B9); no harness"
+ },
  "M.box_order_equals_geometric_order": {
   "area": "kummer",
   "edges": [
@@ -242,6 +290,11 @@
     "standing": "LIVE",
     "to": "M.twist_free_transfer",
     "verified_how": "the note says its Wronskian identity (27) and top law (28) prove the layer v(G) = n + ord D(q_1 q_2) that was [T] in the framework and MOD_FOLD; the proof holds where the minimum is unique (off kinks, and every level above n*(J)), so it adds that hypothesis"
+   },
+   {
+    "fence": "the Pell Wronskian and the imaginary-alphabet turn expansion -- wired at merge (B6 x B7); no deduction asserted",
+    "kind": "kin",
+    "to": "M.imaginary_alphabet_turn_expansion"
    }
   ],
   "expr": "B_J = 0 mod 2 and B_J/2 = sum_j x^{-k_j} d_{eta_j}(K_{N-1} F_N)(eta) = e_N^2 D(Q) mod 2,  Q = e_1 e_3 eps^2 + (e_3 + e_1 e_2) eps + e_2,  eps = sum_j 1/eta_j,  D = sum_j y_j^{-1} d/d eta_j (the Wronskian of the two leading Pell forms along the quarter-turn direction);  D_0 Q = 0 (uniform translation kills the form);  top law: B_J/2 mod 2 has the unique heaviest monomial x^D, D = 2 sum k + 2k_N + k_{N-1} - 2k_1 - k_2, coefficient 1, so B_J/2 != 0 mod 2 and lambda(J) <= 2D(J) for every admissible J with odd N >= 5",
@@ -479,6 +532,66 @@
    "sigma_r": "O.box_committee_sum"
   },
   "verified_how": "proofs on the page (Q-identity, pair-closing swaps); harness experiments/o026qe_fold_halves.py claim 10 (about 2 min); floor attained on 344 of 400 seven-point and 724 of 950 nine-point sets; nine-point census in o026qj claim 26 and o026qm claim 19"
+ },
+ "M.circle_formula_for_sigma_moments": {
+  "area": "kummer",
+  "edges": [
+   {
+    "fence": "t-integers [x]_t as the weights of arcs; here the twist W(B) of a sum class",
+    "kind": "kin",
+    "to": "M.arc_records_are_gaussian_binomials"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "1e5d4b63",
+    "file": "experiments/o026qs_antipodal_positivity.py",
+    "kind": "COMPUTATION",
+    "measures": "the circle formula against direct committee sums",
+    "null": "the untwisted formula (W dropped), which fails",
+    "scale": "4 point sets",
+    "verdict": "formula exact on 4 sets; untwisted form off by 4 at (25,57,69,81,113)"
+   }
+  ],
+  "expr": "sigma_m(K) = t^{C(m,2)} sum_B SV(p_B) W(B)^2,  p_a = t^a, SV the symmetric Vandermonde Vand/(prod p)^{m-1}, W(B) = prod_{a<b} [(a+b)/2]_t the sum-class twist",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "Box points, m points. The literal form 'the sum class is invisible' (dropping W) is [X]: on K = (25,57,69,81,113), m = 3, it moves the order from 52 (box) to 56 (untwisted, e-units).",
+  "kind": "IDENTITY",
+  "payoff": "A closed form of the sigma-moments as a sum over the circle, with the twist that cannot be dropped.",
+  "provenance": [
+   {
+    "anchor": "σ_m(K) = t^{C(m,2)} Σ_B SV(p_B)·W(B)²",
+    "commit": "1e5d4b63",
+    "date": "2026-10-12",
+    "file": "notes/ANTIPODAL_POSITIVITY_20261012.md"
+   },
+   {
+    "anchor": "in its literal form: dropping `W` moves",
+    "commit": "1e5d4b63",
+    "date": "2026-10-12",
+    "file": "notes/ANTIPODAL_POSITIVITY_20261012.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "MEASURED",
+  "symbols": {
+   "K": {
+    "range": "class exponents",
+    "role": "Box point set"
+   },
+   "W": {
+    "range": "product of t-integers",
+    "role": "sum-class twist"
+   },
+   "t": {
+    "range": "F_2[[t]]",
+    "role": "formal parameter of the circle"
+   }
+  },
+  "verified_how": "checked on 4 sets by experiments/o026qs_antipodal_positivity.py (A7); tagged [P]/[T] in the note with no proof written, so filed MEASURED"
  },
  "M.committee_sum_moment_collapse": {
   "area": "kummer",
@@ -1699,6 +1812,43 @@
   },
   "verified_how": "none as a proof (a conjecture); the rows are exhaustive at level 64 (harness experiments/o026qn_bridge_excess.py claim 1, 40-70 s)"
  },
+ "M.middle_record_is_a_hafnian": {
+  "area": "kummer",
+  "edges": [
+   {
+    "fence": "another closed form of the middle layer, through |e_u|^2; both make the middle record a quadratic object in the points",
+    "kind": "kin",
+    "to": "M.real_form_middle_layer"
+   }
+  ],
+  "expr": "|T| = 2J, z_s = zeta^s:  J! e_J(T) = haf[z_a + z_b]_{a, b in T}, the hafnian of the half-angle cosine Gram matrix (T pair-free iff no entry z_a + z_b vanishes)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "⟨0⟩ exact. 2-adically the hafnian is forced divisible by J!, so as an honest sum it is worse than e_J; checked numerically on 4 sets (o026qs B2). Archimedean positivity of this hafnian fails (K.cyclotomic.archimedean_positivity_cannot_prove_record_nonvanishing).",
+  "kind": "IDENTITY",
+  "payoff": "A closed form for the middle record, which is the layer where (K1) is open.",
+  "provenance": [
+   {
+    "anchor": "**Wick**: `J!·e_J(T) = haf[z_a + z_b]`",
+    "commit": "1e5d4b63",
+    "date": "2026-10-12",
+    "file": "notes/ANTIPODAL_POSITIVITY_20261012.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "J": {
+    "range": ">= 1",
+    "role": "half the size of T"
+   },
+   "T": "O.T",
+   "e_J": "O.e_j"
+  },
+  "verified_how": "proof on the page (Wick's theorem, ANTIPODAL B2); numeric check in experiments/o026qs_antipodal_positivity.py (B2)"
+ },
  "M.no_carry_below_three_quarter_turn": {
   "area": "kummer",
   "edges": [
@@ -1775,6 +1925,112 @@
    }
   },
   "verified_how": "proofs on the page; census harness experiments/o026qp_no_carry.py claims 1-6, 27-34 (about 13-40 s)"
+ },
+ "M.one_tick_law": {
+  "area": "kummer",
+  "edges": [
+   {
+    "fence": "the same class descent Z[zeta_n] = Z[zeta_h] + zeta_n Z[zeta_h]; there used to prove the extreme layers, here with the valuation made explicit",
+    "kind": "kin",
+    "to": "M.pair_free_extreme_layers_nonvanishing"
+   },
+   {
+    "fence": "the radix split E_T = E_S(X) E_U(zeta X) at the level of locators",
+    "kind": "kin",
+    "to": "M.butterfly_split_by_parity"
+   }
+  ],
+  "expr": "T pair-free in Z[zeta_{2h}] (v(pi) = 1, v(2) = h), radix split e_j(T) = P + zeta Q with P, Q in Q(zeta^2) (even valuations):  v(e_j(T)) in {min(v P, v Q), min(v P, v Q) + 1}, and e_j(T) = 0 iff P = Q = 0",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "⟨0⟩ 2-power cyclotomic ring; P, Q the two parity-class wings of the record. The vanishing clause is the class descent of M.pair_free_extreme_layers_nonvanishing; the valuation clause (within one tick of the wings) is new here.",
+  "kind": "IDENTITY",
+  "payoff": "The valuation of a record is within one tick of its radix wings, and it vanishes only if both wings do: the inductive handle of the butterfly-pair route.",
+  "provenance": [
+   {
+    "anchor": "**One-tick law.** The radix split `e_j(T) = P + ζQ`",
+    "commit": "1e5d4b63",
+    "date": "2026-10-12",
+    "file": "notes/ANTIPODAL_POSITIVITY_20261012.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "P": {
+    "range": "Q(zeta^2)",
+    "role": "even-class wing"
+   },
+   "Q": {
+    "range": "Q(zeta^2)",
+    "role": "odd-class wing"
+   },
+   "T": "O.T",
+   "e_j": "O.e_j"
+  },
+  "verified_how": "proof on the page (ANTIPODAL B1); checked by experiments/o026qs_antipodal_positivity.py (B1)"
+ },
+ "M.pair_free_record_cancellation_census": {
+  "area": "kummer",
+  "edges": [
+   {
+    "fence": "the framework's exhaustive non-vanishing census at conductor 32 (o026sx); here conductor 16 with the cancellation structure recorded",
+    "kind": "kin",
+    "to": "M.no_pair_free_zero_record_at_conductor_32"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "1e5d4b63",
+    "file": "experiments/o026qs_antipodal_positivity.py",
+    "kind": "COMPUTATION",
+    "measures": "vanishing and cancelling records of pair-free sets; minimum-swap pairings of vanishing records of sets with antipodes; self-conjugate vs reflective classes",
+    "null": "none: exhaustive at h = 8; small classes up to rotation and Galois at h = 16",
+    "scale": "h = 8 all sets; h = 16, |T'| = 5 (292 classes)",
+    "verdict": "no pair-free record vanishes at h = 8; 131/131 single-swap pairings; 12 = 12 self-conjugate = reflective at |T'| = 5 (not a test of (RSC) at |T'| = 9, where it is false)"
+   }
+  ],
+  "expr": "h = 8 exhaustive: no record of a pair-free set vanishes; a whole parity class with terms present cancels in 64 records, always inside a 3-term radix expansion (two-term relations inherited from one level down), while classes of >= 3 terms (128) and 4-term expansions (1792) never cancel;  sets WITH antipodes: every vanishing record's minimum-swap antipodal pairing of j-subsets contains a single swap a -> a + h (131 of 131);  h = 16: deepest record v = 24 (1.5 turns), exactly one record past one turn;  (RSC)/(DAP) data at h = 16, |T'| = 5: 292 classes, 12 self-conjugate = 12 reflective, DAP holds",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "⟨0⟩ h = 8 exhaustive (B6, B7), h = 16 (B4, B8); scratch values (h = 16, |T'| = 7: 36/36; h = 32, |T'| = 5: 33/33; middle-layer cancellations 67 of 72 with both halves reflective, 5 balanced exceptions) are not asserted by the harness. SCOPE: the (RSC) numbers are small-size data only and do NOT re-establish (RSC): 'self-conjugate implies reflective' is FALSE at |T'| = 9, n = 64 (notes/RSC_REFUTED_20260917.md, 5130410d, adversarial witnesses W1, W2 that random sampling does not find); (DAP) survives there.",
+  "kind": "INEQUALITY",
+  "payoff": "Shows where cancellations of pair-free records can live (inside 3-term radix expansions) and reformulates (K1) as the exchange lemma.",
+  "provenance": [
+   {
+    "anchor": "**Fold-by-fold inheritance**, `h = 8` exhaustive: no record vanishes",
+    "commit": "1e5d4b63",
+    "date": "2026-10-12",
+    "file": "notes/ANTIPODAL_POSITIVITY_20261012.md"
+   },
+   {
+    "anchor": "**Shortest swap**: for sets *with* antipodes",
+    "commit": "1e5d4b63",
+    "date": "2026-10-12",
+    "file": "notes/ANTIPODAL_POSITIVITY_20261012.md"
+   },
+   {
+    "anchor": "**RSC and DAP** at `h = 16`, `|T'| = 5`: 292 classes",
+    "commit": "1e5d4b63",
+    "date": "2026-10-12",
+    "file": "notes/ANTIPODAL_POSITIVITY_20261012.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "MEASURED",
+  "symbols": {
+   "T": "O.T",
+   "e_j": "O.e_j",
+   "h": {
+    "range": "8, 16",
+    "role": "half the conductor"
+   }
+  },
+  "verified_how": "harness experiments/o026qs_antipodal_positivity.py (B4, B6, B7, B8; ~3 s)"
  },
  "M.point_form_cauchy_weights": {
   "area": "kummer",
@@ -1901,6 +2157,61 @@
   },
   "verified_how": "proofs on the page; harness experiments/o026qo_lift_depth.py claims 20-23 (about 40 s)"
  },
+ "M.record_tangent_is_an_einstein_sum": {
+  "area": "kummer",
+  "edges": [
+   {
+    "fence": "Graeffe: E_T(X) E_T(-X) = E_{2T}(-X^2) is the square-root factor here",
+    "kind": "kin",
+    "to": "M.descent_equations"
+   },
+   {
+    "fence": "the fold as a norm on the Pell hyperbola; here as tanh doubling",
+    "kind": "kin",
+    "to": "M.pell_fold_is_a_norm"
+   }
+  ],
+  "expr": "E_T(X) = E_{2T}(-X^2)^{1/2} exp(sum_{k odd} p_k(T) X^k / k), A, B the even and odd parts of E_T:  X B/A = tanh( sum_{s in T} artanh(zeta^s X) ) -- the Einstein (Mobius) sum of the points, a composition of hyperbolic translations along one geodesic, whose Lambert continued fraction is the S-fraction;  one-point rows: E_n, O_n the even and odd parts of (1 + x)^n, E_n + O_n = (1 + x)^n, E_n - O_n = (1 - x)^n, E_n^2 - O_n^2 = (1 - x^2)^n, E_{2n} = E_n^2 + O_n^2, O_{2n} = 2 E_n O_n, so t = O/E obeys t_{2n} = 2t/(1 + t^2) = tanh(2 artanh t)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "⟨0⟩ formal power series; the exp factorisation is M.locator_odd_moment_factorisation (attested from ANTIPODAL B3); checked numerically at X = 0.3 e^{0.7i} (o026qs B3). Mod 2 the two chords (1 +- x)^n coincide: the poles merge and the sign is lost (FOLD_CALCULUS XVII, o026qu).",
+  "kind": "IDENTITY",
+  "payoff": "Records as hyperbolic geometry: the fold is angle doubling of the record's tangent, the even/odd channels are the chords to the two poles.",
+  "provenance": [
+   {
+    "anchor": "`XB/A = tanh Σ_s artanh(ζ^s X)`",
+    "commit": "1e5d4b63",
+    "date": "2026-10-12",
+    "file": "notes/ANTIPODAL_POSITIVITY_20261012.md"
+   },
+   {
+    "anchor": "the fold `n ↦ 2n` is the doubling `E_{2n} = E_n² + O_n²`, `O_{2n} = 2E_nO_n`",
+    "commit": "361094f4",
+    "date": "2026-10-13",
+    "file": "notes/FOLD_CALCULUS_20261009.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "E_T": {
+    "range": "Z[zeta][X]",
+    "role": "locator prod_{s in T}(1 + zeta^s X)"
+   },
+   "T": "O.T",
+   "p_k": {
+    "range": "Z[zeta]",
+    "role": "k-th power sum of T"
+   },
+   "t": {
+    "range": "formal",
+    "role": "odd/even ratio of a binomial row"
+   }
+  },
+  "verified_how": "proof on the page (ANTIPODAL B3; FOLD_CALCULUS XVII); numeric checks in experiments/o026qs_antipodal_positivity.py (B3) and experiments/o026qu_pascal_split.py"
+ },
  "M.restriction_ideal_of_openings": {
   "area": "kummer",
   "edges": [
@@ -1940,6 +2251,81 @@
    }
   },
   "verified_how": "proof on the page"
+ },
+ "M.sigma_profile_convexity": {
+  "area": "kummer",
+  "edges": [
+   {
+    "fence": "the same min-plus gluing of valuations with a parity correction at ties; there the wall-pair merge tree (2026-09), here committee sums glued at a root split with the convex cross term j(m - j)d",
+    "kind": "kin",
+    "to": "M.merge_rule_min_plus_parity"
+   },
+   {
+    "fence": "a tropical min over resolutions for the reflection certificate's valuation; the same shape of statement on a different object",
+    "kind": "kin",
+    "to": "M.tropical_valuation_conjecture"
+   },
+   {
+    "fence": "the sigma-profile convexity and the min-plus gluing of committee orders -- wired at merge (B6 x B7); no deduction asserted",
+    "kind": "kin",
+    "to": "M.tropical_committee_gluing"
+   },
+   {
+    "fence": "second differences >= 2 are the Stieltjes property read on profiles -- wired at merge (B6 x B7); no deduction asserted",
+    "kind": "kin",
+    "to": "Q.two_adic_stieltjes_property"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "1e5d4b63",
+    "file": "experiments/o026qs_antipodal_positivity.py",
+    "kind": "COMPUTATION",
+    "measures": "second differences of sigma-profiles; gap between true and tropical gluing order at depth-1 births",
+    "null": "random centred points fail the Stieltjes property (A1), so the structure is Box-specific; no null for convexity itself",
+    "scale": "every tree with N = 3..6, bits <= 5; N = 5, bits <= 6 for births",
+    "verdict": "second differences >= 2 with minimum 2; births tropical or one tick above"
+   }
+  ],
+  "expr": "f(j) = ord sigma_j(X) (j = |X| mod 2) has second differences >= 2, with minimum exactly 2, for both parities of |X|;  at a root split of depth d = 1, ord sigma_m(K) = min_j [ord sigma_j(A) + ord sigma_{m-j}(B) + j(m - j)] or one more (a birth costs at most one tick);  equivalently ord g_{2k-1} + ord g_{2k} >= 2 for the S-fraction coefficients",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "characteristic-2 Stieltjes data of centred Box points (F_2[[u]], y_k = D_k(s)/s); every tree with 3 <= N <= 6, bits <= 5 (A6) and N = 5, bits <= 6 (A5). Proved for every N modulo (L2) by inf-convolution of convex profiles [D] (Q.birth_tick_lemma_L2). The identity ord g_i = F_{i+1} - F_i (tropical Hermite-Biehler, A4: Stieltjes iff the sigma- and tau-slopes interlace strictly), 'Stieltjes is not generic' (A1) and the [X] of exact fold-time doubling K -> 2K - 1 (A2; the exact Frobenius is K -> 2K, chord_{2K} = s chord_K^2) belong to the Kummer-trace lane's Stieltjes nodes.",
+  "kind": "INEQUALITY",
+  "payoff": "The inductive invariant of the sigma half of the 2-adic Stieltjes property, measured exhaustively at small N.",
+  "provenance": [
+   {
+    "anchor": "**A birth costs at most one tick**: at a root split of depth `d = 1`",
+    "commit": "1e5d4b63",
+    "date": "2026-10-12",
+    "file": "notes/ANTIPODAL_POSITIVITY_20261012.md"
+   },
+   {
+    "anchor": "every σ-profile `f(j) = ord σ_j(X)`",
+    "commit": "1e5d4b63",
+    "date": "2026-10-12",
+    "file": "notes/ANTIPODAL_POSITIVITY_20261012.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "MEASURED",
+  "symbols": {
+   "X": {
+    "range": "centred, class exponents = 1 mod 4",
+    "role": "Box point set"
+   },
+   "g_i": {
+    "range": "F_2((u))",
+    "role": "S-fraction coefficient"
+   },
+   "sigma_j": {
+    "range": "F_2[[u]]",
+    "role": "committee sum of size j"
+   }
+  },
+  "verified_how": "harness experiments/o026qs_antipodal_positivity.py (A5, A6; exhaustive over trees)"
  },
  "M.skeleton_dilation_law": {
   "area": "kummer",

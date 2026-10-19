@@ -1,0 +1,1036 @@
+{
+ "M.asymmetric_blank_run_census": {
+  "area": "independent",
+  "edges": [
+   {
+    "fence": "the same counting heuristic: 2^M sign patterns against p^L residues here, 3^L ternary vectors against p there",
+    "kind": "kin",
+    "to": "M.tiv_counting_crossing"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "a18a4e5c",
+    "file": "experiments/o026ta_asymmetric_run.py",
+    "kind": "COMPUTATION",
+    "measures": "longest blank / odd run of the power-sum tape of asymmetric subsets and full sheet choices",
+    "null": "none: exhaustive over subsets / sign patterns at each listed prime",
+    "scale": "mu_8 at 101 primes; mu_16 at 17 and 15 proper primes; mu_32 at 97 and the 67 norm primes; mu_64 at 193 and 257; mu_128 at 257 (one sheet)",
+    "verdict": "runs 1 / 2 / 3 / 5, odd run 3 at mu_64 and mu_128; the bounds 2 and k - 2 fail at k = 5"
+   },
+   {
+    "commit": "a18a4e5c",
+    "file": "notes/INDEPENDENT_FOLD_OMEGA_20261016.md",
+    "kind": "COMPUTATION",
+    "measures": "29 table: longest odd run over every placement of the block at mu_64 (2^32 sign patterns by splitting the string in half)",
+    "null": "uniform-independent heuristic L ~ M/log2 p",
+    "scale": "p = 193, 257, 1153, 7681; a few hundred thousand samples at mu_128",
+    "verdict": "4, 4, 3, 2 against predicted 4.2, 4, 3.2, 2.5; mu_128 samples stop at 3 against a predicted ~8"
+   }
+  ],
+  "expr": "longest consecutive blank run of the power sums of a subset meeting each antipodal pair at most once:  mu_8 (101 primes p < 3000): 1;  proper mu_16 (15 primes 97..929): 2;  mu_16 = F_17^x: 3;  mu_32 in F_97: 5 (a full sheet, odd run 2);  full sheets on mu_32 at the 67 primes = 1 mod 32 dividing a norm: blank run <= 5, <= 3 off p = 97;  full sheets on mu_64: odd run 3 at p = 193 and 257, exhaustively 4 (never 5) at 193 and 257, 3 at 1153, 2 at 7681;  mu_128 in F_257: odd run 3 (exponents 77, 79, 81), not inherited from the child fold",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "⟨r⟩ small smooth domains at small primes. Every positive even bin of a full sheet choice is a structural zero (INDEPENDENT 26 [P]), so L odd zeros make a blank block 2L + 1. The odd run grows with the domain at a fixed small prime and matches the uniform-independent heuristic L ~ M/log2 p (M = 2^{k-1}) within 1 at mu_64; at the prize (M = 2^19, log2 p ~ 256) the heuristic gives L ~ 2048, half of the 4096 the window asks for. The hoped-for bounds 'run <= 2' and 'run <= k - 2' both fail at k = 5.",
+  "kind": "INEQUALITY",
+  "payoff": "Small-domain calibration of the odd run: it grows with the domain and is not inherited by folding.",
+  "provenance": [
+   {
+    "anchor": "The one run of length \\(3\\) occurs when the smooth domain is the whole multiplicative group.",
+    "commit": "a18a4e5c",
+    "date": "2026-10-17",
+    "file": "notes/INDEPENDENT_FOLD_OMEGA_20261016.md"
+   },
+   {
+    "anchor": "\\{17,97,113,193,241,337,353,401,433,577,881\\}",
+    "commit": "a18a4e5c",
+    "date": "2026-10-17",
+    "file": "notes/INDEPENDENT_FOLD_OMEGA_20261016.md"
+   },
+   {
+    "anchor": "The bound \\(2\\) and the bound \\(k-2\\) both fail at \\(k=5\\)",
+    "commit": "a18a4e5c",
+    "date": "2026-10-17",
+    "file": "notes/INDEPENDENT_FOLD_OMEGA_20261016.md"
+   },
+   {
+    "anchor": "Every positive even bin of a full sheet choice is a structural zero.",
+    "commit": "a18a4e5c",
+    "date": "2026-10-17",
+    "file": "notes/INDEPENDENT_FOLD_OMEGA_20261016.md"
+   },
+   {
+    "anchor": "In \\(\\mathbb{F}_{193}\\), where \\(64\\) divides \\(192\\)",
+    "commit": "a18a4e5c",
+    "date": "2026-10-17",
+    "file": "notes/INDEPENDENT_FOLD_OMEGA_20261016.md"
+   },
+   {
+    "anchor": "so the same count gives an odd run of about \\(2^{11}=2048\\) and a blank run of about \\(4097\\)",
+    "commit": "a18a4e5c",
+    "date": "2026-10-17",
+    "file": "notes/INDEPENDENT_FOLD_OMEGA_20261016.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "MEASURED",
+  "symbols": {
+   "H": "O.domain",
+   "L": {
+    "range": ">= 0",
+    "role": "odd run (consecutive vanishing odd power sums)"
+   },
+   "M": {
+    "range": "2^{k-1}",
+    "role": "sheet length"
+   }
+  },
+  "verified_how": "harness experiments/o026ta_asymmetric_run.py (claims (1)-(9), under a minute; covers INDEPENDENT 24-28 -- the stem o026ta is shared with the 2-adic lane's o026ta_first_turn_images.py); the 29 table at mu_64 was computed in the session with no script in the repository"
+ },
+ "M.character_sign_patterns_have_no_odd_zero": {
+  "area": "independent",
+  "edges": [
+   {
+    "fence": "the Walsh / Hadamard decomposition of sheet patterns; here its characters factor as products over bits and have no odd zero",
+    "kind": "kin",
+    "to": "M.exact_fold_sheet_hadamard"
+   },
+   {
+    "fence": "the even gadget (1 + X)^{2^m} = 1 + X^{2^m} in characteristic 2 is the structural zero; characters are the Walsh basis of the same cube",
+    "kind": "kin",
+    "to": "M.anf_is_the_transform"
+   }
+  ],
+  "expr": "sigma_i = prod_{b : bit_b(i) = 1} eps_b (eps_b = +-1):  sum_{i < 2^{k-1}} sigma_i X^i = prod_{b=0}^{k-2} (1 + eps_b X^{2^b}), and no factor vanishes at an odd power omega = zeta^j (omega^{2^b} = +-1 is impossible for b <= k - 2, j odd): a character has odd run 0 at every odd prime;  the smallest odd-zero pattern is a flat of four characters sigma = (1 + chi_a + chi_b - chi_{a+b})/2, whose odd-vanishing equation for adjacent bits is the cubic U^3 - U^2 - U - 1 = 0 (U = omega^{2^b}); two consecutive odd zeros need rho^6 + 4rho^5 + 11rho^4 + 12rho^3 + 11rho^2 + 4rho + 1 = 0, coprime to Phi_{2^k} for 3 <= k <= 9, so they are impossible at every prime except possibly 257;  disjoint supports A, B: 2 E_odd(A) E_odd(B) = prod_{b in A cup B}(1 + X^{2^b}) (odd gadget twice = even gadget)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "⟨r⟩ mu_{2^k} in F_p^x, p odd; the rank-4 two-zero statement is for two adjacent bits (bits at distance c give (U - 1)(U^{2^c} - 1) = 2). Character checks at p = 97, 193 are stated with no script in the repository; the patterns attaining odd run 3 on mu_64 have Walsh rank 23 and 32 of 32 -- an odd zero uses the whole bit group.",
+  "kind": "IDENTITY",
+  "payoff": "Characters never vanish at odd roots, so every odd zero is an interference of at least four characters; the smallest interference cannot make two consecutive odd zeros except at 257.",
+  "provenance": [
+   {
+    "anchor": "A character has odd-run \\(0\\) at every odd prime.",
+    "commit": "a18a4e5c",
+    "date": "2026-10-17",
+    "file": "notes/INDEPENDENT_FOLD_OMEGA_20261016.md"
+   },
+   {
+    "anchor": "two consecutive odd zeros are impossible at every prime except possibly \\(257\\)",
+    "commit": "a18a4e5c",
+    "date": "2026-10-17",
+    "file": "notes/INDEPENDENT_FOLD_OMEGA_20261016.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "U": {
+    "range": "F_p",
+    "role": "omega^{2^b}"
+   },
+   "omega": {
+    "range": "F_p",
+    "role": "odd power of a generator of mu_{2^k}"
+   },
+   "rho": {
+    "range": "root of unity, rho != 1",
+    "role": "step between consecutive odd roots"
+   },
+   "sigma": "O.sign_word"
+  },
+  "verified_how": "proof on the page (INDEPENDENT 31-33); the sextic's norm computation is stated, no script in the repository"
+ },
+ "M.coset_deficit_bound": {
+  "area": "independent",
+  "edges": [
+   {
+    "fence": "S(lambda) is a Gauss period, i.e. an adjacency eigenvalue of the Cayley graph; D is the matching Laplacian eigenvalue",
+    "kind": "kin",
+    "to": "M.gauss_periods_are_eigenvalues"
+   },
+   {
+    "fence": "the same obstruction: at the prize the subgroup is below the size where Gauss-sum completion beats the trivial bound",
+    "kind": "kin",
+    "to": "M.subgroup_below_gauss_range"
+   }
+  ],
+  "expr": "D(lambda) = sum_{y in H}(1 - cos(2 pi lambda y/p)) = |H| - S(lambda):  |F_H(lambda)| <= 2^{|H|} exp(-D(lambda)/4);  the error of N_H below the mean 2^{|H|}/p is at most max_{lambda != 0} |F_H(lambda)|, within the mean once D(lambda) >= 4 ln p for every lambda != 0 (about 710 at p ~ 2^256);  D_H(lambda) = D_{H_0}(lambda) + D_{H_0}(lambda omega) (the deficit adds across the fold)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "⟨r⟩ the inequality for any subgroup H of F_p^x (-log cos x >= x^2/2 on |x| <= pi/2, |sin x| <= |x|); fold additivity for 2-power H. The second moment sum_lambda S(lambda)^2 = p|H| puts a typical S at sqrt|H|; completing to a Gauss sum gives sqrt p, worse than the trivial |S| <= |H| whenever |H| < sqrt p (the prize: |H| = 2^20, p ~ 2^256). A spike (D < 4 ln p) is a coset lambda H pressed against 0 on the circle; D is the Laplacian eigenvalue of the Cayley graph of H (INDEPENDENT 14).",
+  "kind": "INEQUALITY",
+  "payoff": "Reduces the linear field half at a named prime to one lower bound: the additive deficit of every nonzero coset of H exceeds 4 ln p.",
+  "provenance": [
+   {
+    "anchor": "\\lvert F_H(\\lambda)\\rvert\\le 2^{|H|}\\exp(-D(\\lambda)/4)",
+    "commit": "a18a4e5c",
+    "date": "2026-10-17",
+    "file": "notes/INDEPENDENT_FOLD_OMEGA_20261016.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "D": {
+    "range": "[0, 2|H|]",
+    "role": "additive deficit of the coset lambda H"
+   },
+   "H": "O.domain",
+   "S": {
+    "range": "[-|H|, |H|]",
+    "role": "cosine sum = Gauss period"
+   },
+   "lambda": {
+    "range": "F_p minus 0",
+    "role": "frequency"
+   },
+   "p": {
+    "range": "p = 1 mod |H|",
+    "role": "odd prime"
+   },
+   "zeta": {
+    "range": "complex p-th root of unity",
+    "role": "e^{2 pi i/p}"
+   }
+  },
+  "verified_how": "proof on the page (INDEPENDENT 8, about 20 lines)"
+ },
+ "M.coset_deficit_scan": {
+  "area": "independent",
+  "edges": [
+   {
+    "kind": "uses",
+    "to": "M.coset_deficit_bound"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "a18a4e5c",
+    "file": "experiments/o026sz_subgroup_deficit.py (untracked; numbers from the note)",
+    "kind": "COMPUTATION",
+    "measures": "min over nonzero frequencies of the additive deficit D(lambda), and the slack of |F_H| <= 2^{|H|} exp(-D/4)",
+    "null": "the threshold 4 ln p at which the error is within the mean; no random model",
+    "scale": "|H| = 32..256; every prime p = 1 mod |H| below 5000 / 8000 / 12000 (21, 14, 8 primes); all frequencies",
+    "verdict": "threshold met with surplus 10.6, 55.4, 180.1 at |H| = 64, 128, 256; not met at |H| = 8 (p = 41)"
+   }
+  ],
+  "expr": "min over nonzero lambda and over primes p = 1 mod |H| of D(lambda) >= 4 ln p once |H| >= 64:  |H| = 64, 21 primes p < 5000: worst p = 4993, min D = 44.70 vs 34.1;  |H| = 128, 14 primes p < 8000: worst 7937, 91.27 vs 35.9;  |H| = 256, 8 primes p < 12000: worst 7937, 216.00 vs 35.9;  below: p = 41, |H| = 8, min D = 4.94 vs 14.9;  slack of the deficit bound negative throughout (-17.6 at (193, 64) and (449, 64), -53.2 at (641, 128), -11.1 at (97, 32))",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "⟨r⟩ every frequency and every prime in the stated ranges. In this range the deficit is |H| - O(sqrt|H|), the size the second moment suggests and far above 4 ln p; whether that persists to |H| = 2^20 at p ~ 2^256 is Q.coset_deficit_separation.",
+  "kind": "INEQUALITY",
+  "payoff": "Numerical support for the deficit threshold at small orders; the extrapolation to 2^20 is the open spike question.",
+  "provenance": [
+   {
+    "anchor": "The minimal deficit, over every frequency and over every prime",
+    "commit": "a18a4e5c",
+    "date": "2026-10-17",
+    "file": "notes/INDEPENDENT_FOLD_OMEGA_20261016.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "MEASURED",
+  "symbols": {
+   "D": {
+    "range": "[0, 2|H|]",
+    "role": "additive deficit"
+   },
+   "H": "O.domain",
+   "p": {
+    "range": "p = 1 mod |H|",
+    "role": "odd prime"
+   },
+   "zeta": {
+    "range": "complex p-th root of unity",
+    "role": "e^{2 pi i/p}"
+   }
+  },
+  "verified_how": "harness named in the note, experiments/o026sz_subgroup_deficit.py, is NOT in the repository (untracked; listed as untracked-but-cited by notes/CLOSING_PROOF_ASSEMBLY_20261018.md 5 item 4; the tracked o026sz_level128_lattice.py is a different script). The numbers are as stated on the page and cannot be recomputed from the tree."
+ },
+ "M.doubling_evaluates_the_linear_coefficient": {
+  "area": "independent",
+  "edges": [
+   {
+    "fence": "dual conditions on ord_p(2): there mu_N lies inside <2> (N | ord_p 2: the vertices are powers of 2), here <2> lies inside H (ord_p 2 | |H|); both say the place 2 reappears inside F_p, neither implies the other",
+    "kind": "kin",
+    "to": "M.radix_levels_are_two_power_torsion_of_two"
+   },
+   {
+    "fence": "the linear statistic of H is the Gauss-period / Cayley-graph spectrum; the doubling identity evaluates it exactly when 2 is in H",
+    "kind": "kin",
+    "to": "M.gauss_periods_are_eigenvalues"
+   }
+  ],
+  "expr": "F_H(lambda) = prod_{y in H}(1 + zeta^{lambda y}) = prod_{u in 2H}(1 - zeta^{lambda u}) / prod_{u in H}(1 - zeta^{lambda u});  F_H(lambda) = 1 for every lambda != 0  iff  2H = H  iff  2 in H  iff  ord_p(2) divides |H|",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "⟨r⟩ p odd, H the subgroup of order 2^k of F_p^x; the linear statistic only (T = 1) -- for a general cardinality variable the algebra is (1 - T^2 z^2) = (1 - Tz)(1 + Tz) and returns the product to itself, so doubling evaluates no other coefficient. At the answer point (|H| = 2^20) it applies only to the primes p = 1 mod 2^20 dividing 2^{2^20} - 1 (INDEPENDENT 6); on every other prime the coefficient stays a ratio of two products of length 2^20, which the fold splits into two ratios of half the length. The amplitude is a cyclotomic unit and the identity is the distribution relation with multiplier 2 (INDEPENDENT 7).",
+  "kind": "IDENTITY",
+  "payoff": "Settles the linear field statistic by an identity on every prime where 2 lies in the domain, and names the complement (the escape primes) as the whole difficulty of that coefficient.",
+  "provenance": [
+   {
+    "anchor": "These two products are equal for every \\(\\lambda\\) if and only if \\(2H = H\\)",
+    "commit": "a18a4e5c",
+    "date": "2026-10-17",
+    "file": "notes/INDEPENDENT_FOLD_OMEGA_20261016.md"
+   },
+   {
+    "anchor": "Those are the primes, congruent to \\(1\\) modulo \\(2^{20}\\), that divide \\(2^{2^{20}}-1\\).",
+    "commit": "a18a4e5c",
+    "date": "2026-10-17",
+    "file": "notes/INDEPENDENT_FOLD_OMEGA_20261016.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "F_H": {
+    "range": "C",
+    "role": "Fourier multiplier of the subset-sum law"
+   },
+   "H": "O.domain",
+   "lambda": {
+    "range": "F_p",
+    "role": "frequency"
+   },
+   "p": {
+    "range": "p = 1 mod |H|",
+    "role": "odd prime"
+   },
+   "zeta": {
+    "range": "complex p-th root of unity",
+    "role": "e^{2 pi i/p}"
+   }
+  },
+  "verified_how": "proof on the page (INDEPENDENT 3, a18a4e5c)"
+ },
+ "M.fri_fold_zero_survives_one_challenge": {
+  "area": "independent",
+  "edges": [
+   {
+    "fence": "the per-round FRI error; this is the single-zero mechanism behind it on a sheet",
+    "kind": "kin",
+    "to": "M.fri_round_error"
+   },
+   {
+    "fence": "the fold's loss of zeros, here read as exactly one challenge per zero",
+    "kind": "kin",
+    "to": "K.coding.fold_is_faithful_on_locators_and_lossy_on_sets"
+   },
+   {
+    "fence": "the same one-challenge mechanism: there a merged class {x, -x} is erased by exactly one challenge (MOD_FOLD M29), here a single odd zero survives the fold for exactly one challenge gamma = x",
+    "kind": "kin",
+    "to": "M.two_fold_erasable_error_sets"
+   }
+  ],
+  "expr": "f(X) = sum_{i<M} sigma_i X^i on mu_{2M} (rate 1/2), FRI fold f'(x^2) = (f(x) + f(-x))/2 + gamma (f(x) - f(-x))/(2x):  if f(x) = 0 and f(-x) != 0 then f'(x^2) = f(-x)(x - gamma)/(2x), zero for exactly one challenge gamma = x; a zero descends for every challenge only if f(x) = f(-x) = 0;  a run of consecutive odd exponents steps by 2 and contains no antipodal pair (partner j + M) for M >= 4, so a run of L odd zeros asks for L different challenges",
+  "holds_in": [
+   "G.rate_half"
+  ],
+  "holds_when": "⟨r⟩ odd characteristic, M >= 4. Example on the page: p = 97, sheet mask 5335, odd zeros at exponents 15 and 17, partners 31 and 1 evaluate to 12 and 67, so the children vanish at two different challenges. The reference prover (rust/crystalline: air.rs BLOWUP = 4 with a terminal word of length 2; fri.rs DEFAULT_LOG_BLOWUP = 3) runs the same fold integrally on Hensel-lifted values at every round, and its terminal layer decides only the first digit (INDEPENDENT 21).",
+  "kind": "IDENTITY",
+  "payoff": "Ties an odd run of the sheet to the verifier's walk: one challenge per layer, so a run of L odd zeros is L different challenges, not one.",
+  "provenance": [
+   {
+    "anchor": "so it vanishes for exactly one challenge, \\(\\gamma=x\\)",
+    "commit": "a18a4e5c",
+    "date": "2026-10-17",
+    "file": "notes/INDEPENDENT_FOLD_OMEGA_20261016.md"
+   },
+   {
+    "anchor": "In `rust/crystalline/src/air.rs` the domain is \\(\\mu_n\\) with \\(n=4L\\)",
+    "commit": "a18a4e5c",
+    "date": "2026-10-17",
+    "file": "notes/INDEPENDENT_FOLD_OMEGA_20261016.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "f": {
+    "range": "degree < M",
+    "role": "sheet polynomial"
+   },
+   "gamma": {
+    "range": "F_p",
+    "role": "FRI challenge"
+   },
+   "x": {
+    "range": "mu_{2M}",
+    "role": "domain point"
+   }
+  },
+  "verified_how": "proof on the page (INDEPENDENT 45); the Rust constants were confirmed against rust/crystalline/src/air.rs and fri.rs by the reader"
+ },
+ "M.gap_merge_formula": {
+  "area": "independent",
+  "edges": [
+   {
+    "fence": "the same arithmetic 8193 = (2^13 - 1) + 2: 2-adically the rung is the Lucas gap plus one, here on the power-sum tape over F_p it is one spike past the gap of mu_{2^13}",
+    "kind": "kin",
+    "to": "M.lucas_gap_theorem"
+   },
+   {
+    "fence": "a gap of length L certifies period 2^{ceil log2(L+1)}; the merge formula is the converse construction of long gaps from coset unions",
+    "kind": "kin",
+    "to": "M.fold_descent_is_tight"
+   },
+   {
+    "fence": "periodic configurations resonate with every multiple of their period (PLACES 124); here the same resonance read on power sums",
+    "kind": "kin",
+    "to": "M.pencil_window_as_virtual_polygon"
+   }
+  ],
+  "expr": "H = mu_{2^v} subset F_p^x: sum_{h in H} h^j = |H| [2^v | j];  E a union of cosets of H with representatives R:  u_j(E) = 0 for 2^v not dividing j and u_{2^v i}(E) = |H| u_i(R);  a run of L(R) vanishing representative sums merges the structural gaps into a run of length  L(E) = 2^v (L(R) + 1) - 1  (one vanished spike: 2^{v+1} - 1)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "⟨r⟩ p odd (X^{2^v} - 1 separable). Example in F_17: E = {1,4,6,7,10,11,13,16} (stabiliser mu_4) vanishes off the multiples of 4 and at the spike j = 8, a run 4(1 + 1) - 1 = 7. At the answer point the window 8193 = 2^13 + 1 is one past the structural gap 2^13 - 1 of mu_{2^13} and short of 2^14 - 1: one vanished spike on the representatives covers it, and the witnesses are lifts through mu_{2^v} of quotient configurations meeting the shortened window, down to a set stabilised by nothing. The spike is the 0/0 of the Dirichlet kernel, D_{2m} = 2cos(m eps/2) D_m (INDEPENDENT 16).",
+  "kind": "IDENTITY",
+  "payoff": "Explains why the answer rung 2^13 + 1 is one vanished spike past a structural gap on the power-sum tape.",
+  "provenance": [
+   {
+    "anchor": "L(E)=2^v\\bigl(L(R)+1\\bigr)-1.",
+    "commit": "a18a4e5c",
+    "date": "2026-10-17",
+    "file": "notes/INDEPENDENT_FOLD_OMEGA_20261016.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "E": {
+    "range": "subset of F_p^x",
+    "role": "union of cosets of H"
+   },
+   "H": "O.domain",
+   "L": {
+    "range": ">= 0",
+    "role": "length of a run of vanishing power sums"
+   },
+   "R": {
+    "range": "subset of F_p^x",
+    "role": "coset representatives"
+   }
+  },
+  "verified_how": "proof on the page (INDEPENDENT 15-16); the F_17 example checkable by hand"
+ },
+ "M.index_two_subgroup_product_sign": {
+  "area": "independent",
+  "edges": [
+   {
+    "kind": "derives-from",
+    "provenance": [
+     {
+      "anchor": "Thus for \\(p \\equiv 3 \\pmod 8\\), \\(p > 3\\), one has \\(\\alpha = \\pm 1\\).",
+      "commit": "a18a4e5c",
+      "date": "2026-10-17",
+      "file": "notes/INDEPENDENT_FOLD_OMEGA_20261016.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.doubling_evaluates_the_linear_coefficient",
+    "verified_how": "for p = +-1 mod 8 the field element 2 is a square, so the doubling identity gives alpha = 1"
+   }
+  ],
+  "expr": "H = (F_p^x)^2, alpha = prod_{h in H}(1 + zeta^h):  prod_{u=1}^{p-1}(1 + zeta^u) = 1, so the other coset gives alpha^{-1};  alpha = 1 for p = +-1 mod 8;  alpha = -1 for p = 3 mod 8, p > 3 (alpha^2 = gamma^{-2}, gamma = prod_u (1 - zeta^u)^{(u/p)} = -1 for p = 3 mod 4, p > 3, and alpha = 2^{(p-1)/2} = (2/p) mod (1 - zeta));  p = 5 mod 8: alpha real, not forced to +-1;  p = 3: alpha = e^{i pi/3}",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "⟨0⟩ in Z[zeta_p], p an odd prime, H the index-2 subgroup (a 2-power subgroup only when p - 1 is a power of 2). Exact arithmetic in Z[x]/(Phi_p) is stated on the page: alpha = 1 at p = 7, 23, 31 and -1 at p = 11, 19, 43 (no script in the repository).",
+  "kind": "IDENTITY",
+  "payoff": "Evaluates the subset-sum Fourier product of the index-2 subgroup in three of the four classes mod 8; p = 5 mod 8 is left as a genuine ratio of cyclotomic units.",
+  "provenance": [
+   {
+    "anchor": "Thus for \\(p \\equiv 3 \\pmod 8\\), \\(p > 3\\), one has \\(\\alpha = \\pm 1\\).",
+    "commit": "a18a4e5c",
+    "date": "2026-10-17",
+    "file": "notes/INDEPENDENT_FOLD_OMEGA_20261016.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "alpha": {
+    "range": "cyclotomic unit",
+    "role": "product over the squares"
+   },
+   "gamma": {
+    "range": "Z[zeta_p]^x",
+    "role": "Legendre-weighted cyclotomic unit"
+   },
+   "p": {
+    "range": "p > 3 for the -1 case",
+    "role": "odd prime"
+   },
+   "zeta": {
+    "range": "C",
+    "role": "e^{2 pi i/p}"
+   }
+  },
+  "verified_how": "proof on the page (INDEPENDENT 5)"
+ },
+ "M.logistic_chord_doubling": {
+  "area": "independent",
+  "edges": [
+   {
+    "fence": "the same double-angle map: T(c) = c^2 - 2 on c = 2cos, here on the squared chord q = 2 - c of the p-gon",
+    "kind": "kin",
+    "to": "M.lucas_lehmer_fold_law"
+   },
+   {
+    "fence": "root squaring: the fold of a locator squares its roots; here doubling squares the p-gon's vertices",
+    "kind": "kin",
+    "to": "M.graeffe"
+   }
+  ],
+  "expr": "q(x) = 2(1 - cos(2 pi x/p)) (squared chord from 1 to e^{2 pi i x/p}):  q(2x) = q(x)(4 - q(x)) (the logistic map at 4, conjugate to angle doubling);  0 <= q <= 1  =>  q(2x) >= 3 q(x), so in every doubling orbit of cosets of H (period the order of 2 in F_p^x/H) some coset meets the complement of the cap dist(x/p, Z) <= 1/6 and its own sagitta contributes more than 1/2 to the deficit;  2 in H  =>  prod_{h in H} |e^{2 pi i h/p} + 1| = 1",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "⟨r⟩ p odd, H a 2-power subgroup. It bounds the LARGEST deficit in a doubling orbit, not the smallest, which is what Q.coset_deficit_separation needs: a cluster at 1 doubles to a wider cluster but its preimage sits at -1; for |H| = 2^20 the deficit is under 710 only on an arc of half-width ~p/170, on which products of two points wrap once p > ~3e4, so the Euclidean (segment) argument stops for every prize prime (INDEPENDENT 12).",
+  "kind": "IDENTITY",
+  "payoff": "The one deterministic statement about doubling orbits of cosets: their largest deficit is bounded below; shows exactly why it does not reach the smallest.",
+  "provenance": [
+   {
+    "anchor": "q(2x)=q(x)\\bigl(4-q(x)\\bigr)",
+    "commit": "a18a4e5c",
+    "date": "2026-10-17",
+    "file": "notes/INDEPENDENT_FOLD_OMEGA_20261016.md"
+   },
+   {
+    "anchor": "Above that size the product wraps, the segment is no longer a Euclidean object",
+    "commit": "a18a4e5c",
+    "date": "2026-10-17",
+    "file": "notes/INDEPENDENT_FOLD_OMEGA_20261016.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "H": "O.domain",
+   "p": {
+    "range": "p = 1 mod |H|",
+    "role": "odd prime"
+   },
+   "q": {
+    "range": "[0, 4]",
+    "role": "squared chord length"
+   },
+   "x": {
+    "range": "F_p",
+    "role": "residue"
+   },
+   "zeta": {
+    "range": "complex p-th root of unity",
+    "role": "e^{2 pi i/p}"
+   }
+  },
+  "verified_how": "proof on the page (INDEPENDENT 11-12)"
+ },
+ "M.odd_power_sums_see_only_the_asymmetric_part": {
+  "area": "independent",
+  "edges": [
+   {
+    "fence": "the sheet dependence of a locator is entirely in its odd power sums (characteristic 0); here the same split read as a window of odd power sums over F_p",
+    "kind": "kin",
+    "to": "M.locator_odd_moment_factorisation"
+   },
+   {
+    "fence": "characteristic 0: an odd power sum vanishes only on symmetric sets",
+    "kind": "kin",
+    "to": "M.lam_leung_product_invariant"
+   }
+  ],
+  "expr": "j odd: x^j + (-x)^j = 0, so u_j(E) = u_j(E_asym) (E_sym = E cap -E drops out) and on mu_{2^k} u_j(E) is the centroid of the automorphic copy phi_j(E_asym), phi_j(x) = x^j;  over Z[zeta_{2^k}] it vanishes for one odd j iff for every odd j iff E_asym is empty;  in a window of g consecutive exponents the odd ones give u_{a+2t}(E) = sum_{x in E_asym} x^a (x^2)^t, a window of half the length for a signed configuration on the squares;  g = 8193: 4096 or 4097 odd exponents, one past the structural gap 4095 of mu_{2^12}",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "⟨any⟩ field containing mu_{2^k}; over F_p the centroid of one automorphic copy may vanish while E is unbalanced -- that is the field half's odd subwindow (Q.asymmetric_gauge_odd_window). PLACES 124 states the same split in characteristic 0 (odd power sums linear in the sheet signs).",
+  "kind": "IDENTITY",
+  "payoff": "Reduces the answer-point window to its asymmetric sheet on a half-length odd subwindow, one step past a structural gap one fold down.",
+  "provenance": [
+   {
+    "anchor": "The symmetric part is invisible to every odd frequency",
+    "commit": "a18a4e5c",
+    "date": "2026-10-17",
+    "file": "notes/INDEPENDENT_FOLD_OMEGA_20261016.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "E": {
+    "range": "subset of mu_{2^k}",
+    "role": "configuration"
+   },
+   "E_asym": {
+    "range": "pair-free part",
+    "role": "points whose antipode is absent"
+   },
+   "u_j": {
+    "range": "F",
+    "role": "power sum"
+   }
+  },
+  "verified_how": "proof on the page (INDEPENDENT 17)"
+ },
+ "M.odd_run_character_sum": {
+  "area": "independent",
+  "edges": [
+   {
+    "fence": "one count, 2^M sign patterns against p^L residues, again pinning the answer point",
+    "kind": "kin",
+    "to": "K.coding.both_halves_of_the_prize_are_one_count"
+   }
+  ],
+  "expr": "N(L) = #{sheets of length M with L given consecutive odd roots zero} = p^{-L} sum_{lambda in F_p^L} prod_{i<M} (e(beta_i(lambda)) + e(-beta_i(lambda))),  beta_i(lambda) = sum_{t<L} lambda_t alpha_t^i;  the lambda = 0 term 2^M/p^L is < 1 iff L > M/log2 p (M = 2^19, log2 p = 256: L ~ 2048, blank run ~ 4097);  with square-root cancellation (p^{L/2}) the threshold is L = 4096 exactly: 2^19 - 128 * 4096 = 0 and the exponent is -128 at L = 4097;  each factor is a chord 2cos(2 pi beta/p) whose geometric mean is 1 (Mahler measure of 1 + z)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "⟨r⟩ full sheets on mu_{2M}; for lambda != 0 beta_i is a nontrivial combination of L geometric progressions vanishing at at most L - 1 indices, so every other factor is below 2 in modulus. The cut bound L <= M/2 - 2 is this estimate with no cancellation; the character sum is where a cancellation would have to be proved (Q.odd_run_square_root_cancellation).",
+  "kind": "IDENTITY",
+  "payoff": "Shows the square-root threshold of the odd-run count and the answer window meet the 2^-128 budget at the same place.",
+  "provenance": [
+   {
+    "anchor": "A square-root bound on \\(N(L)\\) therefore meets the window and the budget \\(2^{-128}\\) at the same place.",
+    "commit": "a18a4e5c",
+    "date": "2026-10-17",
+    "file": "notes/INDEPENDENT_FOLD_OMEGA_20261016.md"
+   },
+   {
+    "anchor": "So the geometric mean of the chord length is \\(1\\), not \\(2\\).",
+    "commit": "a18a4e5c",
+    "date": "2026-10-17",
+    "file": "notes/INDEPENDENT_FOLD_OMEGA_20261016.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "L": {
+    "range": ">= 1",
+    "role": "number of prescribed odd zeros"
+   },
+   "M": {
+    "range": "2^19 at the prize",
+    "role": "sheet length"
+   },
+   "N": {
+    "range": ">= 0",
+    "role": "count of sheets"
+   },
+   "p": {
+    "range": "log2 p ~ 256",
+    "role": "prize prime"
+   }
+  },
+  "verified_how": "proof on the page (INDEPENDENT 51-52; the exponent arithmetic 2^19 - 128 * 4096 = 0 checks by hand)"
+ },
+ "M.odd_run_count_small_prime_calibration": {
+  "area": "independent",
+  "edges": [
+   {
+    "kind": "uses",
+    "to": "M.odd_run_character_sum"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "a18a4e5c",
+    "file": "notes/INDEPENDENT_FOLD_OMEGA_20261016.md",
+    "kind": "COMPUTATION",
+    "measures": "N(L): sheets of length 16 with L prescribed consecutive odd roots zero, and the products of chords per frequency",
+    "null": "main term 2^M/p^L (the uniform heuristic)",
+    "scale": "p = 97 and 193, M = 16, L = 1, 2, 3; every sheet and every frequency",
+    "verdict": "97: 672 vs 675.6, 32 vs 6.97; 193: 288 vs 339.6, 0 vs 1.76, 0 vs 0.009"
+   }
+  ],
+  "expr": "M = 16:  one odd root: p = 97: 672 sheets vs main term 675.6; p = 193: 288 vs 339.6;  two consecutive odd roots: p = 97: 32 vs 6.97 (largest product 6110 < 2^16); p = 193: 0 vs 1.76 (the moving phases cancel the standing term; the Wick-rotated sum of moduli is 46.9);  three: p = 193: 0 vs 0.009;  per-frequency geometric mean of the chord length in [0.870, 1.156] at 97 and [0.662, 1.390] at 193",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "⟨r⟩ p = 97, 193, sheets of length 16, one to three consecutive odd roots. The sign of the correction to the main term differs between the two primes (up at 97, down to zero at 193); absolute values keep 46.9 and lose the cancellation, so a positivity bound cannot see the count.",
+  "kind": "INEQUALITY",
+  "payoff": "Calibrates how far the nonzero frequencies move the odd-run count from its main term at the smallest primes.",
+  "provenance": [
+   {
+    "anchor": "So the geometric mean of the chord length is \\(1\\), not \\(2\\).",
+    "commit": "a18a4e5c",
+    "date": "2026-10-17",
+    "file": "notes/INDEPENDENT_FOLD_OMEGA_20261016.md"
+   },
+   {
+    "anchor": "The exact count of sheets is \\(0\\).",
+    "commit": "a18a4e5c",
+    "date": "2026-10-17",
+    "file": "notes/INDEPENDENT_FOLD_OMEGA_20261016.md"
+   },
+   {
+    "anchor": "The sum of the moduli is \\(46.9\\).",
+    "commit": "a18a4e5c",
+    "date": "2026-10-17",
+    "file": "notes/INDEPENDENT_FOLD_OMEGA_20261016.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "MEASURED",
+  "symbols": {
+   "M": {
+    "range": "16",
+    "role": "sheet length"
+   },
+   "p": {
+    "range": "97, 193",
+    "role": "prime"
+   }
+  },
+  "verified_how": "computed in the session, stated exhaustive over sheets and frequencies; no script in the repository"
+ },
+ "M.odd_run_is_a_wronskian_run": {
+  "area": "independent",
+  "edges": [
+   {
+    "fence": "there a gap is a Wronskian critical point (Riemann-Hurwitz) of the record polynomial; here an odd run is a run of zeros of the two-half Wronskian over F_p",
+    "kind": "kin",
+    "to": "K.combinatorics.a_gap_has_four_equivalent_forms_and_none_counts"
+   }
+  ],
+  "expr": "B(X) = B_e(X^2) + X B_o(X^2) (the sheet's even/odd halves), Y = omega^2:  an odd zero is B_e(Y) = -omega B_o(Y) (squaring adds the extraneous branch B_e = +omega B_o, and one upstairs zero is the square condition Y (B_o(Y) - B_e(Y))^2 = (1 - B_e(Y) + Y B_o(Y))^2 downstairs);  L consecutive odd zeros at omega, omega eta, ..., omega eta^{L-1} are L - 1 zeros of the Wronskian  eta B_e(Y) B_o(Y rho) - B_e(Y rho) B_o(Y),  rho = eta^2, stepped by zeta^4;  proportional halves (a character) give no second odd zero",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "⟨r⟩ sheets of length M split into halves of length M/2 on the half-size coset; every odd zero found lies on the first branch (rank-4 patterns at p = 97, both odd runs of length 3 at p = 193). The Wronskian's coefficients sum_{i+j=k} a_i b_j (eta rho^j - rho^i) are sums of roots of unity, not signs, so the half-size odd run does not bound it (K.coding.no_halving_induction_bounds_the_odd_run).",
+  "kind": "IDENTITY",
+  "payoff": "Rewrites an odd run of length L as a run of L - 1 zeros of a two-half Wronskian: the precise object a halving induction would have to control.",
+  "provenance": [
+   {
+    "anchor": "Y\\bigl(B_{\\mathrm{o}}(Y)-B_{\\mathrm{e}}(Y)\\bigr)^2",
+    "commit": "a18a4e5c",
+    "date": "2026-10-17",
+    "file": "notes/INDEPENDENT_FOLD_OMEGA_20261016.md"
+   },
+   {
+    "anchor": "So \\(L\\) odd zeros are \\(L-1\\) zeros of the Wronskian of the two halves",
+    "commit": "a18a4e5c",
+    "date": "2026-10-17",
+    "file": "notes/INDEPENDENT_FOLD_OMEGA_20261016.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "B": "O.sign_word",
+   "Y": {
+    "range": "half-size coset",
+    "role": "square of an odd root"
+   },
+   "eta": {
+    "range": "zeta^2",
+    "role": "step between consecutive odd roots"
+   },
+   "rho": {
+    "range": "root of unity",
+    "role": "eta^2"
+   }
+  },
+  "verified_how": "proof on the page (INDEPENDENT 34-35); the branch observation is [T] on samples at p = 97, 193 with no script in the repository"
+ },
+ "M.power_sum_recurrence_run_bound": {
+  "area": "independent",
+  "edges": [
+   {
+    "fence": "the characteristic-zero classification of all gaps; this node is the field statement, which keeps only the extremal case",
+    "kind": "kin",
+    "to": "M.spectral_gap_theorem_on_a_cyclic_2group"
+   },
+   {
+    "fence": "a run of consecutive vanishing coefficients is the BCH / Hartmann-Tzeng hypothesis",
+    "kind": "kin",
+    "to": "L.cyclic_bounds"
+   },
+   {
+    "fence": "the Prony / Hankel form of a gap is this recurrence",
+    "kind": "kin",
+    "to": "K.combinatorics.a_gap_has_four_equivalent_forms_and_none_counts"
+   }
+  ],
+  "expr": "E subset F^x, |E| = T, char F not dividing T:  u_j = sum_{x in E} x^j satisfies the linear recurrence with characteristic polynomial prod_{x in E}(t - x), so no T consecutive u_j vanish;  u_1 = ... = u_{T-1} = 0  iff  prod(t - x) = t^T - c  iff  E is a coset of mu_T (a run of T - 1 and a spike at multiples of T);  squaring (Graeffe) sends a run of length g to a run of length floor(g/2) of the squared multiset, u_{2i}(E) = sum_z m(z) z^i, m(z) in {0, 1, 2}",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "⟨any⟩ field (the BCH bound read on the cyclic group). On the smooth domain mu_{2^k} T is a power of 2 and the coset is the unique subgroup of that order (the subgroup lattice is a chain). In characteristic 0 the descent classifies EVERY run (M.spectral_gap_theorem_on_a_cyclic_2group); over F_p only the extremal runs (length |E| - 1) keep the classification: from mu_16 on a split prime can divide a folded three-term sum (M.split_prime_kills_a_three_term_sum_at_mu16).",
+  "kind": "INEQUALITY",
+  "payoff": "The structural zero-run theorem of the power-sum tape in any field, with the smooth domain entering only through its equality case.",
+  "provenance": [
+   {
+    "anchor": "No such set has \\(T\\) consecutive vanishing power sums.",
+    "commit": "a18a4e5c",
+    "date": "2026-10-17",
+    "file": "notes/INDEPENDENT_FOLD_OMEGA_20261016.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "E": {
+    "range": "|E| = T",
+    "role": "finite subset of a field"
+   },
+   "T": {
+    "range": "char F does not divide T",
+    "role": "size of E"
+   },
+   "u_j": {
+    "range": "F",
+    "role": "j-th power sum of E"
+   }
+  },
+  "verified_how": "proof on the page (INDEPENDENT 13; Newton's identities)"
+ },
+ "M.sign_cut_bound": {
+  "area": "independent",
+  "edges": [
+   {
+    "fence": "a signed Pascal row in both: there the one-vertex record K_j(b; t), here the odd bin of a full sheet written through its cuts",
+    "kind": "kin",
+    "to": "M.krawtchouk_jet_one_vertex"
+   }
+  ],
+  "expr": "full sheet sigma_0..sigma_{M-1} with R runs [a_s, a_{s+1}) of signs eps_s, alpha an odd root (alpha^M = -1, alpha != 1):  (1 - alpha) sum_i sigma_i alpha^i = eps_0 + eps_{R-1} + 2 sum_{s=1}^{R-1} eps_s alpha^{a_s} (one term per run; in Pascal form b_r = sigma_{M-1} C(M, r+1) + sum_j (sigma_{j-1} - sigma_j) C(j, r+1));  the alpha^{a_s} on consecutive odd roots form a full-rank Vandermonde, so an odd run has L <= R - 1 (R odd), L <= R - 2 (R even), L = 0 for R <= 2;  the least-bit character sigma_i -> (-1)^i sigma_i sends R to M + 1 - R and keeps L, so for 4 | M:  L <= M/2 - 2  (blank run <= M - 3)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "⟨any⟩ odd prime p with such alpha; M = 2^{k-1}. Small cases: M = 4: L = 0; M = 8 allows 2, the longest is 1 (p = 17) and 0 at proper primes; M = 16, p = 97 allows 6, the longest occurring is 2. At the prize M = 2^19: L <= 2^18 - 2, while the answer window needs the odd run to stop before 4096 -- the integer triangle sees the cuts and not the prime; the rhombus law H(t+1, n+1) - H(t+1, n) = q^n (H(t, n+1) - H(t, n)) of the odd tape is an identity and forces nothing (INDEPENDENT 44).",
+  "kind": "INEQUALITY",
+  "payoff": "The only prime-free bound on the odd run, and the measure of how far it is from the prize: 2^18 against 2^12.",
+  "provenance": [
+   {
+    "anchor": "(1-\\alpha)\\sum_{i=0}^{M-1}\\sigma_i\\alpha^i",
+    "commit": "a18a4e5c",
+    "date": "2026-10-17",
+    "file": "notes/INDEPENDENT_FOLD_OMEGA_20261016.md"
+   },
+   {
+    "anchor": "the length \\(L\\) of an odd run satisfies \\(L\\le R-1\\) when \\(R\\) is odd and \\(L\\le R-2\\)",
+    "commit": "a18a4e5c",
+    "date": "2026-10-17",
+    "file": "notes/INDEPENDENT_FOLD_OMEGA_20261016.md"
+   },
+   {
+    "anchor": "The law is an identity. It holds whether or not the rightmost column is zero",
+    "commit": "a18a4e5c",
+    "date": "2026-10-17",
+    "file": "notes/INDEPENDENT_FOLD_OMEGA_20261016.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "L": {
+    "range": ">= 0",
+    "role": "odd run"
+   },
+   "R": {
+    "range": "1..M",
+    "role": "number of sign runs"
+   },
+   "alpha": {
+    "range": "F_p",
+    "role": "odd root of mu_{2M}"
+   },
+   "sigma": "O.sign_word"
+  },
+  "verified_how": "proof on the page (INDEPENDENT 42, 44; hockey stick and a Vandermonde rank count); small cases from the scan"
+ },
+ "M.split_prime_kills_a_three_term_sum_at_mu16": {
+  "area": "independent",
+  "edges": [
+   {
+    "fence": "a short {0, +-1} vector in a prime ideal above 17 at conductor 16 is a TIV of weight 3; the crossing count predicts such vectors once 3^L/p >= 1",
+    "kind": "kin",
+    "to": "M.tiv_counting_crossing"
+   },
+   {
+    "fence": "Lam-Leung decides vanishing in characteristic 0; this element passes it and still vanishes at a split prime",
+    "kind": "kin",
+    "to": "M.lam_leung_product_invariant"
+   }
+  ],
+  "expr": "1 + zeta_16 + zeta_16^3 != 0 in Z[zeta_16] (unequal antipodal weights: every odd-step traversal of a weighted polygon outside (x^{N/2} + 1) misses the origin), yet it lies in a prime above 17, which splits completely in Q(zeta_16): with zeta_16 -> 11 in F_17, 1 + 11 + 5 = 17 = 0;  'every nonzero subset sum of 2-power roots of unity is a unit times a power of 1 - zeta' holds for mu_4 and fails from mu_16 on",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "⟨r⟩ p = 17 (11 has order 16 mod 17); the characteristic-0 non-vanishing outside I = (x^{N/2} + 1) is Eisenstein on Phi(x + 1) (INDEPENDENT 22). The smallest field zero of a nonzero cyclotomic integer of finite carry depth: the exact structural guarantee of the power-sum recurrence stops at runs of length |E| - 1.",
+  "kind": "IDENTITY",
+  "payoff": "Locates exactly where the characteristic-zero classification and the field half part: a three-term subset sum on the 16-gon already dies at a split prime.",
+  "provenance": [
+   {
+    "anchor": "the three-term sum \\(1+\\zeta_{16}+\\zeta_{16}^3\\) is divisible by \\(17\\)",
+    "commit": "a18a4e5c",
+    "date": "2026-10-17",
+    "file": "notes/INDEPENDENT_FOLD_OMEGA_20261016.md"
+   },
+   {
+    "anchor": "Every odd-step traversal of the weighted polygon misses the origin.",
+    "commit": "a18a4e5c",
+    "date": "2026-10-17",
+    "file": "notes/INDEPENDENT_FOLD_OMEGA_20261016.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "p": {
+    "range": "p = 17",
+    "role": "split prime"
+   },
+   "zeta_16": {
+    "range": "Z[zeta_16]",
+    "role": "primitive 16th root of unity"
+   }
+  },
+  "verified_how": "one-line check on the page (INDEPENDENT 13, 22): 11 has order 16 mod 17 and 1 + 11 + 5 = 17"
+ },
+ "M.subset_sum_law_folds_by_twisted_autocorrelation": {
+  "area": "independent",
+  "edges": [
+   {
+    "fence": "the same split of a set into the two cosets of the index-2 subgroup; there for one configuration's locator over Z[zeta], here for the subset-sum law of the whole subgroup over F_p",
+    "kind": "kin",
+    "to": "M.butterfly_split_by_parity"
+   },
+   {
+    "fence": "fold zero, pure imbalance: PLACES 103-104 read on configurations, INDEPENDENT 1 on the vertex sequence",
+    "kind": "kin",
+    "to": "M.ternary_is_binary_through_the_involution"
+   },
+   {
+    "kind": "uses",
+    "to": "M.butterfly"
+   }
+  ],
+  "expr": "H = <omega>, |H| = 2^k, H_0 = H^2:  sum_m W(m) omega^m = sum_{m < 2^{k-1}} (W(m) - W(m + 2^{k-1})) omega^m (a character sum against the vertices sees only the imbalance of the weight);  N_H(a) = sum_b N_{H_0}(b) N_{H_0}(omega^{-1}(a - b)),  prod_{y in H}(1 + T X^y) = prod_{z in H_0}(1 + T X^z) prod_{z in H_0}(1 + T X^{omega z});  with N_H = 2^{|H|}/p + e_H:  e_H = e_{H_0} * (e_{H_0} o omega^{-1})",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "⟨r⟩ p odd, p = 1 mod 2^k; N_H(a) = number of subsets of H with sum a in F_p. Every layer (coefficient of T^t) folds by the same convolution; base H = {1}. The same coset split over Z[zeta] for one configuration's locator is M.butterfly_split_by_parity. Written by a session independent of the framework (INDEPENDENT 1-2).",
+  "kind": "RECURRENCE",
+  "payoff": "The recursion of the independent field-half session: the subset-sum law of a 2-power subgroup over F_p is two half-size laws and one twisted autocorrelation of their errors.",
+  "provenance": [
+   {
+    "anchor": "A character sum against the vertices therefore sees only the imbalance of the weight.",
+    "commit": "a18a4e5c",
+    "date": "2026-10-17",
+    "file": "notes/INDEPENDENT_FOLD_OMEGA_20261016.md"
+   },
+   {
+    "anchor": "The discrepancy at one level is the \\(\\omega\\)-twisted autocorrelation of the discrepancy one level down.",
+    "commit": "a18a4e5c",
+    "date": "2026-10-17",
+    "file": "notes/INDEPENDENT_FOLD_OMEGA_20261016.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "H": "O.domain",
+   "N_H": {
+    "range": "a in F_p",
+    "role": "subset-sum count"
+   },
+   "e_H": {
+    "range": "sums to 0",
+    "role": "discrepancy from the mean 2^{|H|}/p"
+   },
+   "omega": {
+    "range": "order 2^k",
+    "role": "generator of H"
+   },
+   "p": {
+    "range": "p = 1 mod |H|",
+    "role": "odd prime"
+   },
+   "zeta": {
+    "range": "complex p-th root of unity",
+    "role": "e^{2 pi i/p}"
+   }
+  },
+  "verified_how": "proof on the page (INDEPENDENT 1-2, a18a4e5c; a small induction)"
+ },
+ "M.subset_sums_take_two_consecutive_values": {
+  "area": "independent",
+  "edges": [
+   {
+    "kind": "derives-from",
+    "provenance": [
+     {
+      "anchor": "The subset sums of \\(H\\) take two values, differing by \\(1\\).",
+      "commit": "a18a4e5c",
+      "date": "2026-10-17",
+      "file": "notes/INDEPENDENT_FOLD_OMEGA_20261016.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.doubling_evaluates_the_linear_coefficient",
+    "verified_how": "Fourier inversion with F_H(lambda) = 1 for every lambda != 0"
+   }
+  ],
+  "expr": "if ord_p(2) divides |H|:  N_H(0) = (2^{|H|} + p - 1)/p  and  N_H(a) = (2^{|H|} - 1)/p for a != 0 (two consecutive integers; error (p - 1)/p at 0 and -1/p elsewhere)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "⟨r⟩ under the hypothesis of M.doubling_evaluates_the_linear_coefficient, which also gives 2^{|H|} = 1 mod p so both values are integers. The note enumerates p = 17 (ord 8): all subsets of F_17^x give 3856 / 3855, the subgroup <2> of order 8 gives 16 / 15.",
+  "kind": "IDENTITY",
+  "payoff": "The linear case of the field half settled exactly on every prime where 2 is a power of omega.",
+  "provenance": [
+   {
+    "anchor": "The subset sums of \\(H\\) take two values, differing by \\(1\\).",
+    "commit": "a18a4e5c",
+    "date": "2026-10-17",
+    "file": "notes/INDEPENDENT_FOLD_OMEGA_20261016.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "H": "O.domain",
+   "N_H": {
+    "range": "a in F_p",
+    "role": "subset-sum count"
+   },
+   "p": {
+    "range": "p = 1 mod |H|",
+    "role": "odd prime"
+   },
+   "zeta": {
+    "range": "complex p-th root of unity",
+    "role": "e^{2 pi i/p}"
+   }
+  },
+  "verified_how": "proof on the page (Fourier inversion, INDEPENDENT 4); the p = 17 enumeration is stated in the note with no script in the repository"
+ }
+}

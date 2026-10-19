@@ -7405,3 +7405,290 @@ The prize is not proved.
    - `M.certificate_is_a_determinant_of_two_pell_vectors —kin→ M.certificate_mod2_is_a_pell_wronskian`.
 3. **FOLD_CALCULUS_20261009.md has no digest and no corpus node.** Its §§I–XII are the framework's theorems restated: the chord basis, the relation theorem, the helix, the energy theorem, Weierstrass, the budget. It only needs attestations. Its §XIII/XIII-bis is now the two tombstones.
 4. **`canonical: true` was set on `M.certificate_norm_times_trace`, an older node.** It is required by the new equivalence. The new node could take the flag instead if preferred.
+
+---
+
+## Batch 106 — 2026-10-19: gap backfill 6, merge of banker B6 — places §§103–135, the independent fold-ω session, the triangle and antipodal-positivity notes, the fold calculus (2026-10-09..17)
+
+**Wired at merge (coordinator), B6 × B7:** σ-profile convexity `kin` the tropical committee gluing and the 2-adic Stieltjes question; the one-tick lemma (L2) `kin` the Stieltjes question (one open statement in two notes); the Pell Wronskian `kin` the imaginary-alphabet turn expansion.
+
+
+**Sources.** Digest `SCRATCH/digests/PL-B.md` (174 entries, every anchor re-resolved against its blob before use: 0 failures,
+dates checked against `git log`). The notes:
+- `notes/PLACES_AND_TRANSFORMS_20261014.md` §§103–135 (2026-10-16/17);
+- `notes/TRIANGLE_REPRESENTATIONS_20261017.md` (read in full);
+- `notes/INDEPENDENT_FOLD_OMEGA_20261016.md` (a18a4e5c, one commit; §§1–19 read in full, the rest at the reader's anchors);
+- `notes/ANTIPODAL_POSITIVITY_20261012.md` and round note §172 (1e5d4b63; read in full);
+- `notes/FOLD_CALCULUS_20261009.md` (§§XVII–XXVI read in full, §§I–XVI at the headings and anchors).
+
+Everything is `read_depth: NOTE`. Builder: `SCRATCH/work_B6/build.py`. The dry run `apply_staging.py B6.json --anchors` exits 0,
+with no REPORT and no LINT line. Formula areas:
+- `places` for TRIANGLE;
+- `independent` for INDEPENDENT_FOLD_OMEGA;
+- `foldcalc` for FOLD_CALCULUS;
+- `kummer` for ANTIPODAL, which is the Kummer-trace session's wrap-up and owns its harnesses.
+
+**Counts.**
+- 33 formulas, 6 claims, 8 questions (all new), 8 steps.
+- 76 provenance tuples attested onto 41 existing nodes.
+- 4 standalone edges, plus the edges carried inline on every new node.
+- 3 updates, 1 quarantine item.
+- No pre-existing node is closed, and no object or concept is minted.
+
+#### 1. Places §§103–135: attested, not minted (the parallel note)
+
+Places §n is framework §(n+200) in this range: the same commit writes both. B3 banked every one of these framework sections
+(batch 101). So each places section became a provenance tuple on the framework node, with nothing minted. That is 59 tuples onto 33
+nodes; the largest ones:
+
+| places | framework node |
+|---|---|
+| §103 | `M.locator_odd_moment_factorisation` |
+| §104 | `M.ternary_is_binary_through_the_involution` |
+| §105, §109 | `M.two_weight_orbit_bound`, `M.third_record_unit_and_zero_descent` |
+| §106, §125 | `K.padic.only_at_two_are_the_digits_of_a_vertex_the_digits_of_its_exponent` |
+| §107–§108 | `M.radix_levels_are_two_power_torsion_of_two`, `M.three_critical_levels` |
+| §109 | `M.one_turn_census_is_the_security_parameter`, `Q.quadric_on_the_divisor_set_is_torus_invariant` |
+| §110 | `M.a_turn_is_a_degree` |
+| §111 | `M.double_twist_law`, `K.coding.free_twist_points_add_witnesses_not_ratios` |
+| §112 | `M.flip_jet_expansion`, `M.first_and_second_turn_conditions` |
+| §113–§114 | `M.force_digits_and_kernels` (§113's telescope `[X]` is already in its `holds_when`) |
+| §115 | `M.dyadic_block_leading_digit` |
+| §116, §129 | `M.rank_theorem_pair_free` |
+| §117, §119 | `M.first_turn_digit_zero_criterion`, `M.mixed_first_turn_descends`, `M.pair_free_first_turn_count` |
+| §120 | `M.krawtchouk_jet_one_vertex`, `M.one_turn_census_is_the_security_parameter` (the 3.8-bit sign-bell margin) |
+| §121, §126 | `M.lucas_gap_theorem` |
+| §123 | `M.first_turn_group_ring_tower`, `M.descent_equations` |
+| §124 | `M.pencil_window_as_virtual_polygon`, `M.descartes_window_bound_one_vertex` (the `[X]`) |
+| §127–§128 | `M.first_turn_group_ring_tower` (§127's entropy `[X]` already held there) |
+| §130–§132 | `M.degenerate_depth`, `M.digit_formula_for_records` |
+| §133–§134 | `K.padic.the_two_adic_calculus_has_no_analogue_at_the_field_prime`, `M.window_does_not_descend_over_Fp`, `M.witnesses_are_divisor_points_on_pencil_quadrics` |
+| §135 | `M.zone_theorem` |
+| §129, §131, §135 | `Q.per_level_lemma_first_turn` (the reverse inclusion, still open) |
+
+One note defect was banked as an update rather than a claim. Places §108 says the pair-free count "falls like `2^{256−1.5N}` … `2^{-4}` at
+level 256". That exponent gives −128 at N = 256, so the `2^{-4}` must be the different one-pencil-quadric figure (2^252 divisors
+against 2^256). The text is appended to the `holds_when` of `M.three_critical_levels`.
+
+Not banked, logged only:
+- §106's "reverse Hensel" is a framing, which B3 also left out at §306.
+- §118 is a checkpoint summary.
+
+#### 2. TRIANGLE: the Pascal base change minted, the staircase attested
+
+- `M.pascal_matrix_is_the_base_change` is new, from TRIANGLE §§1–2. It covers:
+  - `ζ^m = Σ C(m,k)π^k`, so record digits are `c = ΔP`;
+  - `P^{-1} = DPD` (the antipode is the inverse base change);
+  - the one-parameter group `P^s = exp(sL)`, with `P^2 ≡ I` mod 2;
+  - a configuration as a `t × h` submatrix of the triangle, and the fold spreading its columns.
+- The staircase `v_π(Σc_kπ^k) = min(k + h·v₂c_k)` was not minted.
+  - **Confrontation.** This formula is already in the corpus four times:
+    - `K.padic.the_valuation_is_tie_free_hence_exact`, which B3 attested from framework §322 (same commit, cbe28583);
+    - `M.fold_basis_depth_frame`, i.e. FOLD_CALCULUS §II in the chord-product basis;
+    - `M.horizon_valuation_reduced`, on the reflection certificate;
+    - `M.escape_digit_law`, in the safety lane.
+  - TRIANGLE's form is the one reduced below h, which is the fix for the ties that sank `M.tie_free_coordinates`.
+  - Decision: attest it on the claim, and link the new node `kin` to `M.fold_basis_depth_frame`. The fence says the two
+    bases differ by a unitriangular matrix that is ≡ I mod 2.
+- The Descartes lemma, the one-vertex theorem and the `[X]` "attack on the boundary" were attested onto
+  `M.descartes_window_bound_one_vertex`, which already holds the retraction.
+- `M.unsigned_row_window_is_never_rank_one` is minted: the total positivity of `(1+X)^t`. Every one-vertex cancellation is a sign.
+- `K.combinatorics.ax_katz_cannot_count_the_sheet_cube` is minted TERMINAL, `kin` to
+  `K.coding.fourier_on_the_sheet_cube_is_too_thin`.
+- `Q.archimedean_replacement_for_descartes` is minted, from TRIANGLE §6 item 1.
+
+#### 3. INDEPENDENT_FOLD_OMEGA: the linear field half, minted
+
+This is an independent session on the vertex sequence `ω^m` of the 2-power subgroup of F_p^×. The corpus had none of it. What was
+minted:
+- *The recursion.*
+  - `M.subset_sum_law_folds_by_twisted_autocorrelation` (§§1–2).
+  - `M.doubling_evaluates_the_linear_coefficient` (§3): `F_H ≡ 1` iff `ord_p 2 | |H|`.
+  - `M.subset_sums_take_two_consecutive_values` (§4).
+  - `M.index_two_subgroup_product_sign` (§5).
+- *The deficit.*
+  - `M.coset_deficit_bound` (§8): `|F_H| ≤ 2^{|H|}e^{-D/4}`, with the threshold `4 ln p ≈ 710`.
+  - `M.coset_deficit_scan` (§9, MEASURED).
+  - `M.logistic_chord_doubling` (§§11–12).
+  - The named open lemma, as `Q.coset_deficit_separation` (§10).
+- *The power-sum tape.*
+  - `M.power_sum_recurrence_run_bound` (§13).
+  - `M.split_prime_kills_a_three_term_sum_at_mu16` (§§13, 22): `1 + ζ₁₆ + ζ₁₆³ ≡ 0` above 17.
+  - `M.gap_merge_formula` (§15): `L(E) = 2^v(L(R)+1) − 1`.
+  - `M.odd_power_sums_see_only_the_asymmetric_part` (§17).
+- *The sheet.*
+  - `M.asymmetric_blank_run_census` (§§18, 24–29, MEASURED).
+  - `M.character_sign_patterns_have_no_odd_zero` (§§31–33).
+  - `M.odd_run_is_a_wronskian_run` (§§34–35).
+  - `M.sign_cut_bound` (§§42, 44): `L ≤ M/2 − 2`.
+- *FRI and the count.*
+  - `M.fri_fold_zero_survives_one_challenge` (§§21, 45).
+  - `M.odd_run_character_sum` (§§51–52).
+  - `M.odd_run_count_small_prime_calibration` (§§52–53, 57, MEASURED).
+- *Named open lemmas, as questions.*
+  - `Q.asymmetric_gauge_odd_window` (§19): 4096 consecutive odd zeros.
+  - `Q.odd_run_square_root_cancellation` (§51): the square-root threshold meets 2^-128 at L = 4096.
+- *Claims (3).*
+  - `K.coding.soft_routes_to_the_coset_deficit_are_closed` (TERMINAL; §§7, 12, 14).
+  - `K.coding.no_halving_induction_bounds_the_odd_run` (TERMINAL). The note refutes its own hoped bounds: run ≤ 2, ≤ k−2,
+    L(M) ≤ L(M/2)+1 and pencil run ≤ 2, at F_97, F_193 and F_257.
+  - `K.padic.the_carry_depth_labels_a_field_zero_but_cannot_exclude_it` (§§20, 22–23).
+
+Attested from this note:
+- §13's characteristic-0 classification goes onto `M.spectral_gap_theorem_on_a_cyclic_2group`.
+- §7 goes onto `M.subgroup_below_gauss_range`.
+
+Harness caveats, written into `verified_how`:
+- `experiments/o026sz_subgroup_deficit.py` is **untracked**. The tracked `o026sz_level128_lattice.py` is a different script.
+- §§29, 36, 47, 52–55 name no script in the repository.
+- `o026ta_asymmetric_run.py` is tracked. It shares its stem with the 2-adic lane's `o026ta_first_turn_images.py`.
+- §55's second witness sheet is printed with 15 symbols. That is a note defect, recorded in the claim.
+
+Not banked, logged only:
+- §30 (automata), §40 (higher signs and Gauss sums), §47 (the odd tiling), §48 (the p-force: see the quarantine), §54 (the
+  length-8 slope census), §62 (the minors restatement), §16 (folded into the gap-merge `holds_when`).
+
+#### 4. ANTIPODAL_POSITIVITY and round note §172
+
+**The reader's flag about (K1) is respected.** The note's "(K1)" is `e_j(T) ≠ 0` for pair-free `T`, which is
+`Q.safety_j`. It is **not** `Q.keystone.K1`. Every link goes to `Q.safety_j`, and the fence says so.
+
+Minted:
+- the principle, `K.cyclotomic.antipodal_positivity_is_the_remaining_principle` (§0 together with R§172);
+- `M.one_tick_law` (B1), linked `kin` to the class descent of `M.pair_free_extreme_layers_nonvanishing`;
+- `M.middle_record_is_a_hafnian` (B2);
+- `M.record_tangent_is_an_einstein_sum` (B3, merged with FOLD_CALCULUS §XVII's position split, which cites it). Its exp half is
+  `M.locator_odd_moment_factorisation`, so it was attested there and connected by a step;
+- `M.pair_free_record_cancellation_census` (B4, B6, B7, B8; MEASURED, o026qs);
+- `M.sigma_profile_convexity` (A5–A6, MEASURED);
+- `M.circle_formula_for_sigma_moments` (A7, MEASURED; its literal `[X]` is in `holds_when`);
+- `M.blaschke_fibres_carry_clark_designs` (B9);
+- `K.cyclotomic.archimedean_positivity_cannot_prove_record_nonvanishing` (B10 together with INDEPENDENT §57, TERMINAL);
+- three questions: `Q.exchange_lemma_shortest_swap`, `Q.weighted_lam_leung_blaschke_rigidity` and `Q.birth_tick_lemma_L2`.
+
+Directions 1, 3 and 5 (butterfly-pair positivity, reflection inheritance, Cartwright) went into a STATUS append on `Q.safety_j`,
+not into new questions.
+
+**RSC (B4) is held as data only.** The corpus has **no** RSC node, so there was nothing to link to. The census node's `holds_when` carries the scope
+warning:
+- (RSC) is false at |T′| = 9, n = 64 (`notes/RSC_REFUTED_20260917.md`, 5130410d);
+- (DAP) survives.
+
+Left to B7, the Kummer-trace banker, whose staging already carries the Stieltjes nodes:
+- A1 "not generic";
+- A2's `[X]` on fold-time doubling (B7 has it on `M.skeleton_dilation_law`);
+- A4, tropical Hermite–Biehler;
+- §1 R1/R2, and §5's retraction list (B7 has `M.weighted_single_cluster_law` REFUTED).
+
+The "disk and tree" reading of §3 was not banked; it is a reading.
+
+#### 5. FOLD_CALCULUS
+
+**Sections I–XVI restate framework §§0–25 and SMOOTH_DOMAIN_TECHNIQUES §§0–28.** Those are digests RX-B and SD, which other
+bankers are banking now, and their nodes are not yet in the graph. Minting them here would duplicate those nodes. Attested
+instead:
+- §§I–II go onto `M.fold_basis_depth_frame`. Its own `holds_when` already says "restated from FOLD_CALCULUS §II".
+- §XX goes onto `M.imaginary_alphabet_turn_expansion`. **Confrontation:** `ξ = η − 2x⁻¹` with the Hasse expansion along
+  `D = Σx⁻¹∂/∂η` is exactly §XX's "Taylor expansion along the conjugate field".
+- §XXI goes onto `M.ladders_are_pell_coordinates`. **Confrontation:** `R ± √2 S = CD, AB / Πσ`, through the diagonal eighth
+  roots, is §XXI's octagon-star factorisation.
+
+Minted from §§XVII–XXVI, which are the note's own and have their own harnesses:
+- `M.ruler_of_the_two_power_row`: `v₂C(2^m, j) = m − v₂(j)` is the fold time. One node carries three provenance tuples, from
+  FOLD_CALCULUS §XVII, INDEPENDENT §43 and INDEPENDENT §38, because it was derived three times.
+- `M.chirality_is_a_full_turn_deep`: `v(y_k − y_{−k}) = n + 2`.
+- `M.octagon_dictionary_for_the_stars`, linked `kin` to `M.spectral_certificate`, which holds the same bilinear `W`.
+- `M.antipodal_event_excess`: `excess = 28 + (E(rest) − floor)`, at most 84, which is below 2n at 64. It `derives-from`
+  `M.antipodal_merge_rule` in the Ψ normalisation.
+- `M.first_gram_radius_is_a_difference_correlation`.
+- `M.first_gram_radius_census_level64`, MEASURED (o026rj). It is `kin` to `M.level64_seven_point_excess_census`: the same
+  1,464,320 live sets.
+- `Q.first_gram_radius_bound`, which is (G1).
+
+§XIII's `[X]` and §§XIX/XXIII went into a STATUS append and attestations on `Q.refl_depth_bound`:
+- the absolute constant c is refuted, and the excess is linear in n;
+- the octagon induction, where steps 1–4 are exact and (G1), (G2) remain;
+- the three residual digits (O), (W\*) and (D).
+
+No tombstone was minted for "excess ≤ one carry", because RX-B's banker holds "(R′) retracted as an absolute constant" from the
+framework side.
+
+#### Quarantine (1)
+
+- *The claim.* FOLD_CALCULUS §XXII says "Mersenne fields are the extreme attack case".
+- *What it conflicts with.* INDEPENDENT §48: a Mersenne prime has a 2-Sylow subgroup of order 2, so no smooth domain of order ≥ 4
+  lives in F_p^×. A prize prime `p ≡ 1 mod 2n` cannot be Mersenne.
+- *What is banked.* Neither statement as a live claim.
+- *What would settle it.* Which setting the sentence means: the circle group of order dividing p + 1, which lives in F_{p²}, or
+  something else.
+
+#### The same mechanism under several names (links made in this batch)
+
+| mechanism | here | older or other frames |
+|---|---|---|
+| the coset split of a 2-power set (butterfly) | `M.subset_sum_law_folds_by_twisted_autocorrelation` (the subset-sum law over F_p) | `M.butterfly_split_by_parity` (one locator over Z[ζ]); `M.ternary_is_binary_through_the_involution` |
+| 2 inside the domain / the domain inside ⟨2⟩ | `M.doubling_evaluates_the_linear_coefficient` | `M.radix_levels_are_two_power_torsion_of_two` (the dual condition, fenced) |
+| the rung is one past a structural gap | `M.gap_merge_formula` (power-sum tape over F_p) | `M.lucas_gap_theorem` (2-adic), `M.fold_descent_is_tight`, `M.pencil_window_as_virtual_polygon` |
+| odd power sums see only the asymmetric sheet | `M.odd_power_sums_see_only_the_asymmetric_part` | `M.locator_odd_moment_factorisation` (places §124, char 0) |
+| a zero survives a fold for one challenge | `M.fri_fold_zero_survives_one_challenge` | `M.two_fold_erasable_error_sets` (MOD_FOLD M29) |
+| the no-interference valuation staircase | TRIANGLE §1 (attested) | `K.padic.the_valuation_is_tie_free_hence_exact`, `M.fold_basis_depth_frame`, `M.horizon_valuation_reduced`, `M.escape_digit_law` |
+| the Kummer ruler at a 2-power row | `M.ruler_of_the_two_power_row` (three derivations) | `M.kummer_mask`, `M.displacement_calculus`, PLACES §75 (PL-A) |
+| min-plus gluing with a parity correction | `M.sigma_profile_convexity` | `M.merge_rule_min_plus_parity`, `M.tropical_valuation_conjecture` |
+| the fold is root squaring | `M.logistic_chord_doubling` (`q(2x) = q(4 − q)`), `M.record_tangent_is_an_einstein_sum` (tanh doubling) | `M.lucas_lehmer_fold_law`, `M.graeffe`, `M.descent_equations`, `M.pell_fold_is_a_norm` |
+| archimedean input alone cannot decide | `K.cyclotomic.archimedean_positivity_cannot_prove_record_nonvanishing` | `K.cyclotomic.the_circle_alone_cannot_prove_core2`, `K.cyclotomic.archimedean_size_bounds_the_depth_only_linearly` |
+| one-challenge / one-ratio budgets | `M.odd_run_character_sum` (2^M against p^L) | `M.tiv_counting_crossing` (3^L against p), `K.coding.both_halves_of_the_prize_are_one_count` |
+
+#### Contradictions
+
+- None against a live corpus node.
+- The reader's two intra-chunk tensions:
+  - §108's number is held as an update;
+  - the Mersenne sentence is in quarantine.
+
+#### For the coordinator
+
+**B7 (KUMMER_TRACE) links**, to add once both batches are merged:
+- `M.sigma_profile_convexity` `kin` `M.tropical_committee_gluing` and `M.two_adic_stieltjes_property`.
+- `Q.birth_tick_lemma_L2` `kin` `Q.two_adic_stieltjes_property`.
+- FOLD_CALCULUS §XXIII step 4 is B7's `M.quarter_turn_pair_trichotomy`. Attest the FC anchor "The fold relation `Ψ(S²) = Ψ(S)² + δ`
+  gives three cases" there.
+- B7's `M.certificate_mod2_is_a_pell_wronskian` is `kin` to `M.imaginary_alphabet_turn_expansion`, which now carries FC §XX.
+
+**RX-B and SD bankers.** FOLD_CALCULUS §§I–XVI should be attested onto their nodes, not minted. The anchors are verified in
+`SCRATCH/work_B6/dig.json`, under ids `f3`–`f16`:
+
+| FOLD_CALCULUS | RX-B node |
+|---|---|
+| §III | `rdbs-power-of-two-relations-are-antipodal` |
+| §IV | `eisenstein-helix` |
+| §V | `energy-is-torsion-zero-count` |
+| §VII | `weierstrass-linear-growth-and-shell-zeros` / `iwasawa-element` |
+| §IX | `fold-trace-of-the-pell-product` |
+| §X | (budget) |
+| §XIII | the (R′) retraction |
+| §XV | (the 64+20 floor) |
+| §XVI | `committee-expansion-with-spectator-weights` |
+| §XIX (D) | `even-tier-descent-statement-D` |
+
+**PL-A banker.**
+- PLACES §75 (aa95ceb6) states the Pascal change of base, and the ruler `v₂C(2^k, j) = k − v₂(j)`.
+- If PL-A mints these, it should attest `M.pascal_matrix_is_the_base_change` and `M.ruler_of_the_two_power_row` instead, or the
+  coordinator should merge the nodes.
+
+**RSC.** The corpus has no node for (RSC) or its 2026-09-17 refutation. A tombstone REFUTED by 5130410d would let the B4 data
+link to it. That note is outside this chunk.
+
+**FOLD_CALCULUS (W\*).** FOLD_CALCULUS's (W\*) ("a horizon zero never within 3/2 of a collector", framework §215) carries the same
+label as MOD_FOLD's (W\*) in `Q.seed_excess_bound`. I did not check that they are the same inequality, so they are not linked.
+
+#### What the chunk says is open
+
+1. **The exact half.** The reverse inclusion of the kernel lemma (`Q.per_level_lemma_first_turn`), and (E) at conductor 128.
+2. **The field half's linear coefficient.** The coset-deficit separation at |H| = 2^20 (`Q.coset_deficit_separation`).
+3. **The field half's window.** The odd subwindow of 4096 (`Q.asymmetric_gauge_odd_window`) and its counting form
+   (`Q.odd_run_square_root_cancellation`).
+4. **Pair-free records.** (K1) through the exchange lemma, butterfly-pair positivity and (L2).
+5. **The certificate's two-turn cap.** (G1) Gram radii (`Q.first_gram_radius_bound`) and (G2) seed births.
+6. **The archimedean replacement of Descartes** for several vertices.
+
+The prize is not proved.

@@ -868,6 +868,12 @@
     "commit": "8866f52f",
     "date": "2026-10-16",
     "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "and the count and the digit have the same parity",
+    "commit": "8866f52f",
+    "date": "2026-10-16",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
    }
   ],
   "read_depth": "NOTE",

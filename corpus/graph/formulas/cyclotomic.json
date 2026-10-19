@@ -2177,6 +2177,12 @@
     "commit": "d0417d29",
     "date": "2026-09-08",
     "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   },
+   {
+    "anchor": "cannot have a zero run of length \\(2^v-1\\) in characteristic zero",
+    "commit": "a18a4e5c",
+    "date": "2026-10-17",
+    "file": "notes/INDEPENDENT_FOLD_OMEGA_20261016.md"
    }
   ],
   "read_depth": "COMMIT",

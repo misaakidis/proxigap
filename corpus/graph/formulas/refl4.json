@@ -2970,6 +2970,18 @@
     "commit": "3394d995",
     "date": "2026-10-10",
     "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "`v(G) = n·c + min{k : #{e ∈ M : k ⊆ e} odd}`",
+    "commit": "b25c2253",
+    "date": "2026-10-09",
+    "file": "notes/FOLD_CALCULUS_20261009.md"
+   },
+   {
+    "anchor": "`v(G) = min_k ( k + n·v_2(s_k) )`, exactly, with no interference between depths.",
+    "commit": "b25c2253",
+    "date": "2026-10-09",
+    "file": "notes/FOLD_CALCULUS_20261009.md"
    }
   ],
   "read_depth": "NOTE",
@@ -3834,6 +3846,12 @@
     "commit": "f4ddd08a",
     "date": "2026-10-09",
     "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "b + a√2 = (−1)^N e_N^{−1}·V_S(ζ₈)·V_S(ζ₈⁷)",
+    "commit": "b93ec01b",
+    "date": "2026-10-13",
+    "file": "notes/FOLD_CALCULUS_20261009.md"
    }
   ],
   "read_depth": "NOTE",

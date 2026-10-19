@@ -1,4 +1,109 @@
 {
+ "K.coding.no_halving_induction_bounds_the_odd_run": {
+  "concepts": [
+   "C.fold"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.combinatorics"
+  ],
+  "edges": [
+   {
+    "fence": "why the induction fails: the Wronskian's coefficients are sums of roots of unity, not signs",
+    "kind": "kin",
+    "to": "M.odd_run_is_a_wronskian_run"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.sign_word",
+  "payoff": "Do-not-repeat: odd-run <= 2, <= k - 2, L(M) <= L(M/2) + 1 and pencil-run <= 2 are each refuted at the next fold; only the length-4 pencil prohibition survives (INDEPENDENT 55).",
+  "provenance": [
+   {
+    "anchor": "The bound \\(2\\) and the bound \\(k-2\\) both fail at \\(k=5\\)",
+    "commit": "a18a4e5c",
+    "date": "2026-10-17",
+    "file": "notes/INDEPENDENT_FOLD_OMEGA_20261016.md"
+   },
+   {
+    "anchor": "The numbers refuse the inequality \\(L(M)\\le L(M/2)+1\\).",
+    "commit": "a18a4e5c",
+    "date": "2026-10-17",
+    "file": "notes/INDEPENDENT_FOLD_OMEGA_20261016.md"
+   },
+   {
+    "anchor": "On length \\(16\\) the bound \\(2\\) is false",
+    "commit": "a18a4e5c",
+    "date": "2026-10-17",
+    "file": "notes/INDEPENDENT_FOLD_OMEGA_20261016.md"
+   },
+   {
+    "anchor": "In \\(\\mathbb{F}_{193}\\), where \\(64\\) divides \\(192\\)",
+    "commit": "a18a4e5c",
+    "date": "2026-10-17",
+    "file": "notes/INDEPENDENT_FOLD_OMEGA_20261016.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "TERMINAL",
+  "statement": "No halving induction bounds the odd run of a sheet on the smooth domain at an odd prime: the asymmetric blank run reaches 5 on mu_32 in F_97 (refuting 2 and k - 2), a mu_32 sheet at 97 has odd run 2 while every mu_16 sheet has 0, and at 193 two length-16 sheets share a pencil slope on three consecutive odd roots. Odd zeros are cancellations between the halves, not inherited from the child.",
+  "states": "M.asymmetric_blank_run_census",
+  "status": "PROVED",
+  "verified_how": "explicit witnesses: experiments/o026ta_asymmetric_run.py (claims 4, 7-9) for the mu_32 / mu_64 / mu_128 ones; the L(M) <= L(M/2) + 1 and length-16 pencil counterexamples are stated exhaustive with no script in the repository (the printed second sheet of INDEPENDENT 55 has 15 symbols, a note defect)"
+ },
+ "K.coding.soft_routes_to_the_coset_deficit_are_closed": {
+  "concepts": [
+   "C.siegel_units"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "fence": "the same size obstruction: at the prize the domain is p^{1/32}, below every completion range",
+    "kind": "kin",
+    "to": "M.subgroup_below_gauss_range"
+   },
+   {
+    "fence": "the open separation these routes fail to reach",
+    "kind": "kin",
+    "to": "Q.coset_deficit_separation"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.domain",
+  "payoff": "Do-not-repeat list for the linear field half at a named prime: what remains is a genuinely additive separation (Q.coset_deficit_separation).",
+  "provenance": [
+   {
+    "anchor": "The angles \\(\\lambda\\omega^{m}/p\\) are a geometric progression in \\(\\mathbb{F}_p\\).",
+    "commit": "a18a4e5c",
+    "date": "2026-10-17",
+    "file": "notes/INDEPENDENT_FOLD_OMEGA_20261016.md"
+   },
+   {
+    "anchor": "Above that size the product wraps, the segment is no longer a Euclidean object",
+    "commit": "a18a4e5c",
+    "date": "2026-10-17",
+    "file": "notes/INDEPENDENT_FOLD_OMEGA_20261016.md"
+   },
+   {
+    "anchor": "none of them is a finite configuration and none of them enlarges the census.",
+    "commit": "a18a4e5c",
+    "date": "2026-10-17",
+    "file": "notes/INDEPENDENT_FOLD_OMEGA_20261016.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "TERMINAL",
+  "statement": "For a 2-power subgroup H with |H| < sqrt p no soft route bounds the additive deficit of its cosets: Gauss-sum completion and Hasse-Davenport give sqrt p, worse than the trivial |H|; the cyclotomic-unit telescope evaluates only when 2 lies in H; the Euclidean sagitta stops once products wrap. Laplacian and transfer-operator frames name the deficit and enlarge no census.",
+  "states": "M.coset_deficit_bound",
+  "status": "DERIV",
+  "verified_how": "readings on the page (INDEPENDENT 7, 12, 14); no computation"
+ },
  "K.crystalline.the_locus_generation_conjecture_is_false_at_32": {
   "concepts": [
    "C.enumeration_is_forced",
@@ -339,6 +444,103 @@
   "statement": "The domain offers two independent directions: angular is Galois, radial is the fold. That is why folding can never reach what only Galois sees, and it is the structural reason the two halves need different tools.",
   "status": "PROVED",
   "verified_how": "97, the transfer"
+ },
+ "K.cyclotomic.antipodal_positivity_is_the_remaining_principle": {
+  "concepts": [
+   "C.vanishing_sums",
+   "C.pair_free"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.padic"
+  ],
+  "edges": [
+   {
+    "fence": "the note's '(K1)' is e_j(T) != 0 for pair-free T at 2-power conductor, which is Q.safety_j; it is NOT Q.keystone.K1 (a count of cell-sets passing the horizon condition)",
+    "kind": "kin",
+    "to": "Q.safety_j"
+   },
+   {
+    "fence": "Conjecture II's matching thesis in its record-level form; neither is deduced from the other",
+    "kind": "kin",
+    "to": "Q.no_accident_in_characteristic_zero"
+   },
+   {
+    "fence": "Lam-Leung is the exact pairwise-cancellation law the principle extends from roots of unity to records",
+    "kind": "kin",
+    "to": "M.lam_leung_product_invariant"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.e_j",
+  "payoff": "Names the one principle the 2026-10-12 session reduced the non-certificate part of the prize to, and the 2-adic sign it uses.",
+  "provenance": [
+   {
+    "anchor": "Every remaining piece of the prize outside the prime certificate is one principle",
+    "commit": "1e5d4b63",
+    "date": "2026-10-12",
+    "file": "notes/ANTIPODAL_POSITIVITY_20261012.md"
+   },
+   {
+    "anchor": "a sum of 2-power roots of unity cancels only through antipodal pairs inherited from antipodal points",
+    "commit": "1e5d4b63",
+    "date": "2026-10-12",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Outside the prime certificate every remaining piece of the prize is one principle, antipodal positivity: a sum of 2-power roots of unity cancels only through antipodal pairs, which must be inherited from antipodal pairs of points, so the records of a pair-free configuration never cancel completely. The 2-adic substitute for a sign is the parity of the valuation across each fold.",
+  "status": "DERIV",
+  "verified_how": "a synthesis on the page (ANTIPODAL 0, restated as round note 172 in the same commit 1e5d4b63); its parts are checked by experiments/o026qs_antipodal_positivity.py (claims A1-A7, B1-B10, ~3 s)"
+ },
+ "K.cyclotomic.archimedean_positivity_cannot_prove_record_nonvanishing": {
+  "concepts": [
+   "C.vanishing_sums"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.combinatorics"
+  ],
+  "edges": [
+   {
+    "fence": "the same moral for the reflection certificate's wall; here for records and their hafnian",
+    "kind": "kin",
+    "to": "K.cyclotomic.the_circle_alone_cannot_prove_core2"
+   },
+   {
+    "fence": "archimedean size bounds the depth only linearly; here it cannot even give non-vanishing",
+    "kind": "kin",
+    "to": "K.cyclotomic.archimedean_size_bounds_the_depth_only_linearly"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.e_j",
+  "payoff": "Do-not-repeat: positivity from archimedean sizes alone, for records or for the field count; any Cartwright-type sampling input must be combined with the fold's arithmetic.",
+  "provenance": [
+   {
+    "anchor": "**Archimedean positivity fails**: real lines at 0°, 1°, 32° and ≈103°",
+    "commit": "1e5d4b63",
+    "date": "2026-10-12",
+    "file": "notes/ANTIPODAL_POSITIVITY_20261012.md"
+   },
+   {
+    "anchor": "The sum of the moduli is \\(46.9\\).",
+    "commit": "a18a4e5c",
+    "date": "2026-10-17",
+    "file": "notes/INDEPENDENT_FOLD_OMEGA_20261016.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "TERMINAL",
+  "statement": "No purely archimedean positivity argument can prove that pair-free records are nonzero: real lines at 0, 1, 32 and about 103 degrees, with |cos| >= 0.2 for every pair, have a vanishing middle hafnian. Absolute values destroy the cancellation that decides the field count too (at p = 193 the oscillatory sum is 0, the sum of moduli 46.9); the truth is arithmetic.",
+  "states": "M.middle_record_is_a_hafnian",
+  "status": "PROVED",
+  "verified_how": "explicit counterexample in experiments/o026qs_antipodal_positivity.py (B10); the p = 193 numbers are INDEPENDENT 57 with no script in the repository"
  },
  "K.cyclotomic.archimedean_size_bounds_the_depth_only_linearly": {
   "concepts": [

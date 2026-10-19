@@ -1,0 +1,321 @@
+{
+ "M.antipodal_event_excess": {
+  "area": "foldcalc",
+  "edges": [
+   {
+    "kind": "derives-from",
+    "provenance": [
+     {
+      "anchor": "`excess(S) = 28 + (E(rest) − floor(S))`",
+      "commit": "25272730",
+      "date": "2026-10-13",
+      "file": "notes/FOLD_CALCULUS_20261009.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.antipodal_merge_rule",
+    "verified_how": "the merge rule G_7(S) = -y(x)^4 G_5(rest) (framework 116) with the five-point depth law"
+   },
+   {
+    "kind": "uses",
+    "to": "M.five_pair_factorisation"
+   }
+  ],
+  "expr": "S = {x, -x} cup rest, seven chiral points at level n:  G_7(S) = -y(x)^4 G_5(rest), depth_5(rest) = E(rest) + 20, v(y^4) = 8, so depth(S) = E(rest) + 28 and  excess(S) = 28 + (E(rest) - floor(S)),  floor(S) = min( E(rest), min_Q [star(x, Q) + E(Q)], min_T [n + 2 star(x, T) + E(T)] ) over 4-subsets Q and 3-subsets T of the rest, star(p, Q) = sum_{q in Q} chord(p, q);  tree caps: a four-point star lies in [16, 9n/8], so excess(S) <= 84 < 2n at n = 64 (observed maximum 76) and 28 + 9n/8 - 16 < 2n in general",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "⟨0⟩ chiral seven-point configurations with exactly one antipodal pair (the merge rule in the Psi normalisation); no cancellation enters, the excess is a difference of two floors. With it the two-turn cap v(Psi(S)) <= floor(S) + 2n of FOLD_CALCULUS XXIII holds along every fold chain except through the capped class at a seed level ((G1), the Gram radii, Q.first_gram_radius_bound) and configurations with two or more quarter-turn pairs ((G2), seed births, Q.seed_excess_bound).",
+  "kind": "INEQUALITY",
+  "payoff": "The one step of the octagon induction proved outright: at an antipodal event the excess is a floor difference capped below two turns.",
+  "provenance": [
+   {
+    "anchor": "`excess(S) = 28 + (E(rest) − floor(S))`",
+    "commit": "25272730",
+    "date": "2026-10-13",
+    "file": "notes/FOLD_CALCULUS_20261009.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "E": {
+    "range": "level units",
+    "role": "chord energy of a committee"
+   },
+   "G": "O.refl_certificate",
+   "S": "O.refl_configuration",
+   "n": {
+    "range": "2^M",
+    "role": "level"
+   }
+  },
+  "verified_how": "proof on the page (FOLD_CALCULUS XXIV); harness experiments/o026rg_antipodal_event.py (~6 s; sixty random one-antipodal-pair sets at 64 checked exactly)"
+ },
+ "M.chirality_is_a_full_turn_deep": {
+  "area": "foldcalc",
+  "edges": [
+   {
+    "fence": "chirality is invisible mod 2 on gap coordinates under tripling; here its exact depth n + 2 on the sine coordinate",
+    "kind": "kin",
+    "to": "M.chirality_invisible_mod2"
+   },
+   {
+    "fence": "v(tan theta_k +- 1) = n/2 for a chiral point; the same filtration of the fold plane at half a turn",
+    "kind": "kin",
+    "to": "M.chiral_point_one_click"
+   }
+  ],
+  "expr": "v(zeta^u - zeta) = 2^{v_2(u - 1)} level units: modulo pi^2 only u mod 4 is visible, modulo pi^4 the group mod 8, the whole (Z/2n)^x only at one turn;  y_k = zeta^k - zeta^{-k} = -k pi^2 (1 + O(pi)) has depth exactly 2 for odd k (leading unit 1, no sign at the top);  y_{-k} = -y_k and v(y_k - y_{-k}) = n + 2: the sign of the sine (the chirality) is a full turn deep;  v(zeta^k - zeta^{k'}) = 2 exactly when k != k' mod 4;  for other pairs v(y_k - y_{k'}) = 2^{v_2(k - k')} + 2^{v_2(k + k' + n)}, the sine being invariant under k -> -k - n",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "⟨0⟩ zeta a primitive 2n-th root of unity, n = 2^M, odd k, k'. Corrects an in-conversation statement: the chirality is not the first digit of the sine but the last digit of its first turn, and the first digit of the POINT.",
+  "kind": "IDENTITY",
+  "payoff": "Where the sign sits in the 2-adic filtration: invisible for a whole turn on the sine, visible at depth 2 on the point.",
+  "provenance": [
+   {
+    "anchor": "`v(y_k − y_{−k}) = n + 2`",
+    "commit": "7430cf28",
+    "date": "2026-10-13",
+    "file": "notes/FOLD_CALCULUS_20261009.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "k": {
+    "range": "Z/2n",
+    "role": "odd exponent"
+   },
+   "y_k": {
+    "range": "Z[zeta]",
+    "role": "sine coordinate zeta^k - zeta^{-k}"
+   },
+   "zeta": {
+    "range": "n = 2^M",
+    "role": "primitive 2n-th root of unity"
+   }
+  },
+  "verified_how": "proof on the page (FOLD_CALCULUS XVIII); harness experiments/o026qv_sign_as_sine.py (~2 s)"
+ },
+ "M.first_gram_radius_census_level64": {
+  "area": "foldcalc",
+  "edges": [
+   {
+    "fence": "the same 1,464,320 live seven-sets at level 64; there the certificate's excess, here the closed-form first radius",
+    "kind": "kin",
+    "to": "M.level64_seven_point_excess_census"
+   },
+   {
+    "kind": "uses",
+    "to": "M.first_gram_radius_is_a_difference_correlation"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "ed680a48",
+    "file": "experiments/o026rj_tstar_census.py",
+    "kind": "COMPUTATION",
+    "measures": "t* of every chiral seven-set at level 64",
+    "null": "none: exhaustive",
+    "scale": "all 3,365,856 seven-sets at 64 (1,464,320 live); 200,000-set samples for N = 9 at 64 and N = 7 at 128",
+    "verdict": "t* <= 16 on live seven-sets at 64; every t* > 16 contains an antipodal pair"
+   }
+  ],
+  "expr": "level 64, N = 7: of 3,365,856 chiral seven-sets, 1,464,320 are live (no antipodal pair); on them t* takes the values 4, 6, 8, 10, 12, 14, 16 with counts 720896, 360448, 212992, 81920, 40960, 24576, 22528 (geometric); the maximum 16 is first attained at (0,1,2,3,4,6,9), so the first Gram radius of every live seven-set at 64 is <= 60;  the 31,456 sets with t* > 16 all contain an antipodal pair;  N = 5 live sets reach t* = 24 at (0,2,4,8,28);  samples of 200,000 live sets: N = 9 at 64 reaches 42, N = 7 at 128 reaches 32",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "⟨0⟩ level 64, N = 7 exhaustive; N = 5 at 64 and N = 9, level 128 sampled. The bound t* <= n/4 holds for live seven-sets at 64 and is not monotone in N; the maximum grows with N and with the level.",
+  "kind": "INEQUALITY",
+  "payoff": "An exhaustive finite bound on the first Gram radius at a prize-relevant level for seven points, from the closed form alone.",
+  "provenance": [
+   {
+    "anchor": "`720896, 360448, 212992, 81920, 40960, 24576, 22528`",
+    "commit": "ed680a48",
+    "date": "2026-10-13",
+    "file": "notes/FOLD_CALCULUS_20261009.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "MEASURED",
+  "symbols": {
+   "N": {
+    "range": "5, 7, 9",
+    "role": "number of points"
+   },
+   "t*": {
+    "range": "even, >= 4",
+    "role": "first unbalanced bit-pattern depth"
+   }
+  },
+  "verified_how": "harness experiments/o026rj_tstar_census.py (about 1 min)"
+ },
+ "M.first_gram_radius_is_a_difference_correlation": {
+  "area": "foldcalc",
+  "edges": [
+   {
+    "fence": "the superset-sum transform mod 2 is the Mobius / ANF transform of the cube",
+    "kind": "kin",
+    "to": "M.anf_is_the_transform"
+   },
+   {
+    "fence": "depth as the lowest odd up-set parity; here applied to the pair-difference multiset",
+    "kind": "kin",
+    "to": "M.depth_theorem"
+   }
+  ],
+  "expr": "x_k = x u^{j_k}, u = 1 + T^4:  E = sum_t c_t T^{4t}, c_t = #{i : t subset j_i} mod 2 (the superset-sum / zeta transform of S on the cube of exponent bits, an involution mod 2; subcubes = coset unions have weight 2^s);  for odd N: q1bar = e_N R_2, R_2 = sum_{i != j} eta_i/eta_j, and q2bar = e_N T^4 R_4, R_4 = sum_{a<b<c, i not in abc} omega_a omega_b omega_c / omega_i (mod 2);  A_2 = sum_{i != j} u^{j_j - j_i}: ord A_2 = 4 t*, t* = min{t : sum_{i<j} s_t(j_i - j_j) odd} >= 4, s_t(d) = C(d, t) + (-1)^t C(d + t - 1, t) mod 2, and t* = 4 iff sum_c C(n_c, 2) is even over the class counts mod 4;  first Gram radius a = 4 t* - 4 up to unit corrections; Lucas order j_0 = 4N + 4 + ord A_2 + ord A_4 + e_cf",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "⟨0⟩ odd N, chiral configurations; the closed form uses only that N is odd [P]. The link ord q1bar - 2N = ord A_2 holds on 20 of 21 test sets (exception (13,49,89,101,117,121,125): 40 against 36, unit corrections), ord q2bar - 2N = ord A_4 + 4 on all 21 [T]; zeta-weight does not determine depth (depth 164 at weights 8 to 22 over 200 random sets).",
+  "kind": "IDENTITY",
+  "payoff": "Turns the first Gram radius into a combinatorial quantity: the first bit-pattern depth at which the configuration's pair-difference multiset is unbalanced, for every odd N.",
+  "provenance": [
+   {
+    "anchor": "`t* = min{t : Σ_{i<j}s_t(j_i − j_j) odd} ≥ 4`",
+    "commit": "d869dc98",
+    "date": "2026-10-13",
+    "file": "notes/FOLD_CALCULUS_20261009.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "A_2": {
+    "range": "F_2[[T]]",
+    "role": "order-two difference correlation"
+   },
+   "N": {
+    "range": "odd",
+    "role": "number of points"
+   },
+   "S": "O.refl_configuration",
+   "t*": {
+    "range": ">= 4, even on the tests",
+    "role": "first unbalanced bit-pattern depth"
+   }
+  },
+  "verified_how": "derivation on the page (FOLD_CALCULUS XXV); harness experiments/o026ri_mobius_hypercube.py (~10 s; 21 sets, 200 random sets)"
+ },
+ "M.octagon_dictionary_for_the_stars": {
+  "area": "foldcalc",
+  "edges": [
+   {
+    "fence": "the Pell coordinates as products of chords from the diagonal eighth roots; this node adds how negatives and fractions move those chords",
+    "kind": "kin",
+    "to": "M.ladders_are_pell_coordinates"
+   },
+   {
+    "fence": "the same bilinear form q_2 m_1 + q_1 m_2 + 2(N - 1) q_1 m_1 with the shear term, there along the spectral line u = omega^2",
+    "kind": "kin",
+    "to": "M.spectral_certificate"
+   }
+  ],
+  "expr": "V_S(X) = prod (X - x_i), stars V_S(zeta_8^u) at the odd octagon vertices:  negatives -x = zeta_8^4 x re-root a lift pattern A at the opposite vertex, V_{S^A}(zeta_8^u) = (-1)^{|A|} prod_{i not in A}(zeta_8^u - x_i) prod_{i in A}(zeta_8^{u+4} - x_i);  fractions: V_{1/S}(zeta_8^u) = (-1)^N zeta_8^{uN} e_N^{-1} V_S(zeta_8^{-u});  the cosine star pairs zeta_8 with zeta_8^7, the sine star with zeta_8^3, and zeta_8^3, zeta_8^7 are antipodal hence congruent mod 2, so the stars agree mod 2 and Psi = W/2, W = q_2 m_1 - q_1 m_2 + 2(N - 1) q_1 m_1, G = i^N W;  mod 2 the four stars are one, mod 4 antipodal vertices separate (the sign), mod 8 mirror vertices (sqrt2 and sqrt-2 differ by 2 zeta_8^7)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "⟨0⟩ zeta_8 in Z[zeta_{2n}], chiral N-configurations; q (cosine channel) and m (sine channel) are the Pell coordinates of M.ladders_are_pell_coordinates, whose factorisation R +- sqrt2 S = CD, AB / prod sigma through the diagonal eighth roots is FOLD_CALCULUS XXI (attested there; every chord from an odd octagon vertex to a chiral point has depth exactly 1, so each star has depth N). The bilinear form is M.spectral_certificate's up to the channel sign convention. The section's closing remark on the moduli 2^m +- 1 is quarantined.",
+  "kind": "IDENTITY",
+  "payoff": "Exact formulas converting lifts, mirrors and the four stars of the certificate; the halving Psi = W/2 is explained by an antipodal pair of octagon vertices.",
+  "provenance": [
+   {
+    "anchor": "`W = q₂m₁ − q₁m₂ + 2(N−1)q₁m₁`",
+    "commit": "dd7c8929",
+    "date": "2026-10-13",
+    "file": "notes/FOLD_CALCULUS_20261009.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "G": "O.refl_certificate",
+   "S": "O.refl_configuration",
+   "V_S": {
+    "range": "Z[zeta][X]",
+    "role": "vanishing polynomial of S"
+   },
+   "m": {
+    "range": "Z[zeta]",
+    "role": "sine-channel Pell coordinates"
+   },
+   "q": {
+    "range": "Z[zeta]",
+    "role": "cosine-channel Pell coordinates"
+   }
+  },
+  "verified_how": "proof on the page (FOLD_CALCULUS XXII); harness experiments/o026rf_octagon_dictionary.py (~1 s)"
+ },
+ "M.ruler_of_the_two_power_row": {
+  "area": "foldcalc",
+  "edges": [
+   {
+    "fence": "the same ruler read on the row 3h/2: v_2 C(3h/2, b) = log2(h/2) - v_2(b)",
+    "kind": "kin",
+    "to": "M.displacement_calculus"
+   },
+   {
+    "fence": "the next digit: the mod-4 rule for binomial coefficients",
+    "kind": "kin",
+    "to": "L.davis_webb_pascal_mod4"
+   },
+   {
+    "kind": "uses",
+    "to": "M.kummer_mask"
+   }
+  ],
+  "expr": "C(n, j) odd iff bits(j) subset bits(n), v_2 C(n, j) = number of carries in j + (n - j);  at n = 2^m:  v_2 C(2^m, j) = m - v_2(j) (1 <= j <= 2^m), the number of folds j -> 2j mod 2^m until j lands on the top vertex (height = fold-time);  (1 + X)^{2^m} = (1 + X^2)^{2^{m-1}} mod 2^m (the odd places of row 2^m are 0 mod 2^m with valuation exactly m);  exactly one interior cell of row 2^m has valuation 1 (the centre) and two have valuation 2 (j = 2^{m-2}, 3 * 2^{m-2});  for n < 2^m, C(n + 2^m, j) = C(n, j) + C(n, j - 2^m) mod 2, and row n has 2^{s(n)} odd entries",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "⟨0⟩ integers (Lucas, Kummer). Derived independently three times in this chunk: FOLD_CALCULUS XVII (2026-10-13, harness o026qu), INDEPENDENT 38-43 (2026-10-17, every entry through row 256 checked) and inside TRIANGLE 2's P^2 = (2^{i-j} C(i, j)); also PLACES 75 (PL-A chunk). The measured centre-cell law v_2(u_m - u_{m-1}) = 3m - 4 (odd part u_m, m = 3..16, constant 8483 mod 2^16 past row 2^6) is NOT proved for every m.",
+  "kind": "IDENTITY",
+  "payoff": "Places the Kummer ruler inside the fold calculus: the 2-adic height of a binomial at a power-of-two row is the fold time of its position.",
+  "provenance": [
+   {
+    "anchor": "At a level `n = 2^m` this is the ruler of the binary subdivision of the",
+    "commit": "361094f4",
+    "date": "2026-10-13",
+    "file": "notes/FOLD_CALCULUS_20261009.md"
+   },
+   {
+    "anchor": "(1+X)^{2^m}\\equiv(1+X^2)^{2^{m-1}}\\pmod{2^m}",
+    "commit": "a18a4e5c",
+    "date": "2026-10-17",
+    "file": "notes/INDEPENDENT_FOLD_OMEGA_20261016.md"
+   },
+   {
+    "anchor": "The higher signs of the centre settle: past row \\(2^6\\) the unit is constant modulo \\(2^{16}\\)",
+    "commit": "a18a4e5c",
+    "date": "2026-10-17",
+    "file": "notes/INDEPENDENT_FOLD_OMEGA_20261016.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "j": {
+    "range": "0..n",
+    "role": "column index"
+   },
+   "m": {
+    "range": ">= 1",
+    "role": "log2 of a power-of-two row"
+   },
+   "n": {
+    "range": ">= 0",
+    "role": "row index"
+   }
+  },
+  "verified_how": "classical (Lucas, Kummer) on the page; harness experiments/o026qu_pascal_split.py (~2 s); INDEPENDENT states an entry check through row 256 with no script in the repository"
+ }
+}

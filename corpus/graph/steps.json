@@ -8637,5 +8637,158 @@
   "via": [
    "C.canonical_embedding"
   ]
+ },
+ {
+  "from": [
+   "M.doubling_evaluates_the_linear_coefficient"
+  ],
+  "provenance": [
+   {
+    "anchor": "The subset sums of \\(H\\) take two values, differing by \\(1\\).",
+    "commit": "a18a4e5c",
+    "date": "2026-10-17",
+    "file": "notes/INDEPENDENT_FOLD_OMEGA_20261016.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.subset_sums_take_two_consecutive_values",
+  "verified_how": "Fourier inversion of the subset-sum law with every nonzero multiplier equal to 1",
+  "via": [
+   "C.siegel_units"
+  ]
+ },
+ {
+  "from": [
+   "M.doubling_evaluates_the_linear_coefficient"
+  ],
+  "provenance": [
+   {
+    "anchor": "Thus for \\(p \\equiv 3 \\pmod 8\\), \\(p > 3\\), one has \\(\\alpha = \\pm 1\\).",
+    "commit": "a18a4e5c",
+    "date": "2026-10-17",
+    "file": "notes/INDEPENDENT_FOLD_OMEGA_20261016.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.index_two_subgroup_product_sign",
+  "verified_how": "the index-2 subgroup contains 2 iff p = +-1 mod 8; the other classes by the Legendre-weighted unit",
+  "via": [
+   "C.siegel_units"
+  ]
+ },
+ {
+  "from": [
+   "M.subset_sum_law_folds_by_twisted_autocorrelation"
+  ],
+  "provenance": [
+   {
+    "anchor": "\\lvert F_H(\\lambda)\\rvert\\le 2^{|H|}\\exp(-D(\\lambda)/4)",
+    "commit": "a18a4e5c",
+    "date": "2026-10-17",
+    "file": "notes/INDEPENDENT_FOLD_OMEGA_20261016.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.coset_deficit_bound",
+  "verified_how": "the cosine sum splits as the generating function does, so the deficit adds across the fold",
+  "via": [
+   "C.butterfly"
+  ]
+ },
+ {
+  "from": [
+   "M.power_sum_recurrence_run_bound"
+  ],
+  "provenance": [
+   {
+    "anchor": "L(E)=2^v\\bigl(L(R)+1\\bigr)-1.",
+    "commit": "a18a4e5c",
+    "date": "2026-10-17",
+    "file": "notes/INDEPENDENT_FOLD_OMEGA_20261016.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.gap_merge_formula",
+  "verified_how": "a coset union's power sums are the representatives' at multiples of 2^v and structural zeros elsewhere",
+  "via": [
+   "C.fold"
+  ]
+ },
+ {
+  "from": [
+   "M.kummer_mask"
+  ],
+  "provenance": [
+   {
+    "anchor": "At a level `n = 2^m` this is the ruler of the binary subdivision of the",
+    "commit": "361094f4",
+    "date": "2026-10-13",
+    "file": "notes/FOLD_CALCULUS_20261009.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.ruler_of_the_two_power_row",
+  "verified_how": "Kummer's carry count specialised to n = 2^m: v_2(2^m - i) = v_2(i) for 1 <= i < 2^m",
+  "via": [
+   "C.kummer"
+  ]
+ },
+ {
+  "from": [
+   "M.locator_odd_moment_factorisation"
+  ],
+  "provenance": [
+   {
+    "anchor": "`XB/A = tanh Σ_s artanh(ζ^s X)`",
+    "commit": "1e5d4b63",
+    "date": "2026-10-12",
+    "file": "notes/ANTIPODAL_POSITIVITY_20261012.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.record_tangent_is_an_einstein_sum",
+  "verified_how": "split the locator into its Graeffe square root and the odd-moment exponential; the odd/even ratio is a tanh of the summed artanh",
+  "via": [
+   "C.graeffe"
+  ]
+ },
+ {
+  "from": [
+   "M.antipodal_merge_rule",
+   "M.five_pair_factorisation"
+  ],
+  "provenance": [
+   {
+    "anchor": "`excess(S) = 28 + (E(rest) − floor(S))`",
+    "commit": "25272730",
+    "date": "2026-10-13",
+    "file": "notes/FOLD_CALCULUS_20261009.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.antipodal_event_excess",
+  "verified_how": "peel the antipodal pair (merge rule, depth 8) and use the five-point depth law E + 20 on the rest",
+  "via": [
+   "C.peeling"
+  ]
+ },
+ {
+  "from": [
+   "M.anf_is_the_transform"
+  ],
+  "provenance": [
+   {
+    "anchor": "`t* = min{t : Σ_{i<j}s_t(j_i − j_j) odd} ≥ 4`",
+    "commit": "d869dc98",
+    "date": "2026-10-13",
+    "file": "notes/FOLD_CALCULUS_20261009.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.first_gram_radius_is_a_difference_correlation",
+  "verified_how": "u^j = sum_{t subset j} T^{4t}: the exponential sum is the superset-sum transform of the indicator on the bit cube",
+  "via": [
+   "C.anf_transform"
+  ]
  }
 ]

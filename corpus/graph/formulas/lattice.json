@@ -641,6 +641,12 @@
     "commit": "b697e03",
     "date": "2026-08-25",
     "file": "notes/PRIZE_PROOF_ROUND537_20260825.md"
+   },
+   {
+    "anchor": "The angles \\(\\lambda\\omega^{m}/p\\) are a geometric progression in \\(\\mathbb{F}_p\\).",
+    "commit": "a18a4e5c",
+    "date": "2026-10-17",
+    "file": "notes/INDEPENDENT_FOLD_OMEGA_20261016.md"
    }
   ],
   "read_depth": "NOTE",

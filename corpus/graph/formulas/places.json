@@ -1,0 +1,138 @@
+{
+ "M.pascal_matrix_is_the_base_change": {
+  "area": "places",
+  "edges": [
+   {
+    "fence": "the same no-interference valuation formula in a different integral basis (Taylor pi^k here, chord products B_k there); the bases differ by a unitriangular matrix = I mod 2",
+    "kind": "kin",
+    "to": "M.fold_basis_depth_frame"
+   },
+   {
+    "fence": "mod 2 the Pascal matrix in binary indexing is the tensor power of [[1,0],[1,1]], the Mobius/ANF transform; nothing about P^s or the antipode is deduced from it",
+    "kind": "kin",
+    "to": "M.anf_is_the_transform"
+   },
+   {
+    "fence": "content-0 case: v = min{j : up-set parity odd} is the staircase's first-turn reading",
+    "kind": "kin",
+    "to": "M.depth_theorem"
+   },
+   {
+    "fence": "rows of P^u and of the signed triangle are the one-vertex locators (1 + uX)^a (1 - uX)^b whose coefficients are the Krawtchouk records",
+    "kind": "kin",
+    "to": "M.krawtchouk_jet_one_vertex"
+   },
+   {
+    "kind": "uses",
+    "to": "M.lucas_criterion"
+   }
+  ],
+  "expr": "zeta^m = (1 + pi)^m = sum_k C(m, k) pi^k, so a hue histogram Delta = sum_m Delta(m) zeta^m (any record) has pi-adic digit vector c = Delta P, c_k = sum_m Delta(m) C(m, k);  P^{-1} = D P D, D = diag((-1)^i): the inverse base change is the signed triangle, i.e. the antipode x -> -x;  P^s = exp(s L) (L_{i,i-1} = i), (P^s)_{ij} = s^{i-j} C(i, j), P^s P^{s'} = P^{s+s'}, P^2 = (2^{i-j} C(i, j)) = I mod 2;  a configuration E is the t x h submatrix M_E = (C(m, k))_{m in E, k < h} of the triangle (mod 2 the Lucas matrix [k subset m]), the fold m -> 2m spreads its columns (C(2m, 2k) = C(m, k) mod 2), and F_E = prod_v Row_{t_v}(P^{u_v})",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "⟨0⟩ Z[zeta_N], N = 2h, h = 2^K, pi = zeta - 1, pi^h = 2 * unit; the group law over any commutative ring. Read with the digit staircase v_pi(sum_{k<h} c_k pi^k) = min_k (k + h v_2(c_k)) once the digits are reduced below h (TRIANGLE 1, attested on K.padic.the_valuation_is_tie_free_hence_exact; reducing first is what removes the ties that sank M.tie_free_coordinates). FOLD_CALCULUS II states the same orthogonality in the chord-product basis prod_{b in k}(zeta^{2^b} - 1) (M.fold_basis_depth_frame); the two bases differ by a unitriangular matrix congruent to I mod 2. PLACES 75 (aa95ceb6, PL-A chunk) states the change of base first.",
+  "kind": "IDENTITY",
+  "payoff": "Makes 'digits across bases' literal: the base-zeta and base-pi expansions of one record differ by the Pascal matrix, the antipode is its inverse, and digit zero is sign-blind because P^2 = I mod 2.",
+  "provenance": [
+   {
+    "anchor": "ζ^m = (1 + π)^m = Σ_k C(m, k) π^k",
+    "commit": "cbe28583",
+    "date": "2026-10-17",
+    "file": "notes/TRIANGLE_REPRESENTATIONS_20261017.md"
+   },
+   {
+    "anchor": "the Sierpiński matrix is an involution modulo `2`",
+    "commit": "cbe28583",
+    "date": "2026-10-17",
+    "file": "notes/TRIANGLE_REPRESENTATIONS_20261017.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "D": {
+    "range": "the antipode",
+    "role": "diag((-1)^i)"
+   },
+   "Delta": {
+    "range": "Z^N",
+    "role": "hue histogram of a record"
+   },
+   "L": {
+    "range": "L_{i,i-1} = i",
+    "role": "creation matrix"
+   },
+   "M_E": {
+    "range": "rows m in E",
+    "role": "t x h submatrix of the triangle"
+   },
+   "P": {
+    "range": "lower unitriangular, integer",
+    "role": "Pascal matrix (C(i, j))"
+   },
+   "pi": {
+    "range": "v(pi) = 1",
+    "role": "uniformiser zeta - 1"
+   },
+   "zeta": {
+    "range": "N = 2h = 2^{K+1}",
+    "role": "primitive N-th root of unity"
+   }
+  },
+  "verified_how": "proof on the page (TRIANGLE 1-2, cbe28583, symbolic only, no harness); the staircase it feeds is what experiments/o026sk_k1_turn_recursion.py computes"
+ },
+ "M.unsigned_row_window_is_never_rank_one": {
+  "area": "places",
+  "edges": [
+   {
+    "fence": "both are one-vertex archimedean statements; Descartes bounds the zero run of a signed row times a pencil factor, total positivity says the unsigned row has no rank-one window at all",
+    "kind": "kin",
+    "to": "M.descartes_window_bound_one_vertex"
+   },
+   {
+    "fence": "the window minors are Schur functions; at one vertex on one sheet they are minors of a PF Toeplitz matrix, hence positive",
+    "kind": "kin",
+    "to": "K.combinatorics.the_minors_are_rectangular_schur_functions"
+   }
+  ],
+  "expr": "the Toeplitz matrix of (1 + X)^t is totally positive (its coefficients are a Polya frequency sequence): every minor >= 0 and every interior 2 x 2 minor > 0, so no window of an unsigned row is rank one;  (1 - X)^b is the Toeplitz inverse of the PF series (1 - X)^{-b} and (1 + X)^a (1 - X)^b is not PF, so every exact cancellation in a one-vertex window is a sign (Lindstrom-Gessel-Viennot: minors of the unsigned triangle count non-intersecting lattice paths)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "⟨0⟩ real coefficients; one vertex, one sheet (unsigned rows). The matrix form of framework 320's monotone-ratio statement. 'Accidents are the minors that total positivity no longer protects' is a [D] reading; which ternary sign strings d keep all interior 2 x 2 minors of prod_v (1 + u_v X)^{d_v} nonzero on the window is TRIANGLE 6 item 3, open.",
+  "kind": "INEQUALITY",
+  "payoff": "Certifies 'no accident' for the unsigned row outright and locates every one-vertex cancellation in the signs.",
+  "provenance": [
+   {
+    "anchor": "Accidents are the minors that total positivity no longer protects",
+    "commit": "cbe28583",
+    "date": "2026-10-17",
+    "file": "notes/TRIANGLE_REPRESENTATIONS_20261017.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "X": {
+    "range": "formal",
+    "role": "record variable"
+   },
+   "a": {
+    "range": ">= 0",
+    "role": "points on the + sheet"
+   },
+   "b": {
+    "range": ">= 0",
+    "role": "points on the - sheet"
+   },
+   "t": {
+    "range": "t >= 1",
+    "role": "row length (points on one sheet)"
+   }
+  },
+  "verified_how": "classical theorems (Polya frequency sequences, Lindstrom-Gessel-Viennot) applied on the page (TRIANGLE 4, cbe28583); no harness"
+ }
+}

@@ -875,6 +875,12 @@
     "commit": "9dbd4cff",
     "date": "2026-10-15",
     "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "Folding a row is Graeffe's step",
+    "commit": "06fd4c9a",
+    "date": "2026-10-17",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
    }
   ],
   "read_depth": "NOTE",

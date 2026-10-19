@@ -38,6 +38,24 @@
     "commit": "182b56cb",
     "date": "2026-10-16",
     "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "the `r`-th turn is a Boolean polynomial of degree `r − 1` in the sheets",
+    "commit": "182b56cb",
+    "date": "2026-10-16",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
+   },
+   {
+    "anchor": "The bound is general: exact zeros are at most the sum over multisets",
+    "commit": "182b56cb",
+    "date": "2026-10-16",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
+   },
+   {
+    "anchor": "The graded system is non-degenerate on every sheet cube over a non-symmetric multiset",
+    "commit": "182b56cb",
+    "date": "2026-10-16",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
    }
   ],
   "read_depth": "NOTE",
@@ -2175,6 +2193,24 @@
     "commit": "6ec8945d",
     "date": "2026-10-17",
     "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "the leading digit of every block is degenerate, which corrects §129's hypothesis",
+    "commit": "6ec8945d",
+    "date": "2026-10-17",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
+   },
+   {
+    "anchor": "the rows agree modulo `ε^{2^{13}}` and their difference at digit `2^{13}` is `C(n_1, 2^{13})`",
+    "commit": "411291b9",
+    "date": "2026-10-17",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
+   },
+   {
+    "anchor": "the degenerate depth is `D = ℓ − g + 1`",
+    "commit": "9dbbe5a6",
+    "date": "2026-10-17",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
    }
   ],
   "read_depth": "NOTE",
@@ -2294,6 +2330,30 @@
     "commit": "cbe28583",
     "date": "2026-10-17",
     "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "Retracted: §122's remark that the attack sits on the Descartes boundary",
+    "commit": "4dbee24e",
+    "date": "2026-10-17",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
+   },
+   {
+    "anchor": "Σ over interior gaps of (r − 1 if r is odd, r if r is even)  ≤  n − ρ_G",
+    "commit": "cbe28583",
+    "date": "2026-10-17",
+    "file": "notes/TRIANGLE_REPRESENTATIONS_20261017.md"
+   },
+   {
+    "anchor": "then `g ≤ ℓ + 1 − ρ`: at most `ℓ` for `ℓ` odd",
+    "commit": "cbe28583",
+    "date": "2026-10-17",
+    "file": "notes/TRIANGLE_REPRESENTATIONS_20261017.md"
+   },
+   {
+    "anchor": "retracted 2026-10-17, framework §324.6: the live one-class pencils have offset an even multiple of",
+    "commit": "4dbee24e",
+    "date": "2026-10-17",
+    "file": "notes/TRIANGLE_REPRESENTATIONS_20261017.md"
    }
   ],
   "read_depth": "NOTE",
@@ -2527,6 +2587,12 @@
     "commit": "f41382a1",
     "date": "2026-10-17",
     "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "the rows agree modulo `ε^{2^{13}}` and their difference at digit `2^{13}` is `C(n_1, 2^{13})`",
+    "commit": "411291b9",
+    "date": "2026-10-17",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
    }
   ],
   "read_depth": "NOTE",
@@ -2622,6 +2688,12 @@
     "commit": "b6b3724d",
     "date": "2026-10-17",
     "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "A second free point does not exist.",
+    "commit": "c5fd261c",
+    "date": "2026-10-16",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
    }
   ],
   "read_depth": "NOTE",
@@ -2718,6 +2790,18 @@
     "commit": "5a1b0cca",
     "date": "2026-10-16",
     "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "Balance to a depth is silence to that depth.",
+    "commit": "5a1b0cca",
+    "date": "2026-10-16",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
+   },
+   {
+    "anchor": "the `a`-th dyadic block of one top-level force is the force of the",
+    "commit": "5a1b0cca",
+    "date": "2026-10-16",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
    }
   ],
   "read_depth": "NOTE",
@@ -3130,6 +3214,12 @@
     "commit": "bade3b38",
     "date": "2026-10-16",
     "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "A record has one full turn of depth iff the folded histogram of the configuration,",
+    "commit": "bade3b38",
+    "date": "2026-10-16",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
    }
   ],
   "read_depth": "NOTE",
@@ -3177,6 +3267,18 @@
     "commit": "4dbee24e",
     "date": "2026-10-17",
     "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "a one-class pencil whose offset is an odd multiple of the period has complementary",
+    "commit": "b599ee4d",
+    "date": "2026-10-16",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
+   },
+   {
+    "anchor": "A pencil's window is rank one iff the record sequence is `γ`-periodic with period `ℓ` on the window",
+    "commit": "4dbee24e",
+    "date": "2026-10-17",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
    }
   ],
   "read_depth": "NOTE",
@@ -3246,6 +3348,30 @@
     "commit": "c1b3b6e6",
     "date": "2026-10-17",
     "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "ζ^m = Π_s (1 + ε^{2^s})^{bit_s(m)}",
+    "commit": "06fd4c9a",
+    "date": "2026-10-17",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
+   },
+   {
+    "anchor": "The first-turn ring is the group algebra",
+    "commit": "da1803bc",
+    "date": "2026-10-17",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
+   },
+   {
+    "anchor": "Corrected: §127's entropy count",
+    "commit": "c1b3b6e6",
+    "date": "2026-10-17",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
+   },
+   {
+    "anchor": "the record of the level-`(s+1)` multiset is the lifted level-`s` record plus the parity forces",
+    "commit": "c1b3b6e6",
+    "date": "2026-10-17",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
    }
   ],
   "read_depth": "NOTE",
@@ -3609,6 +3735,12 @@
     "commit": "bade3b38",
     "date": "2026-10-16",
     "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "Flipping one point of a configuration to its antipode changes the imbalance",
+    "commit": "bade3b38",
+    "date": "2026-10-16",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
    }
   ],
   "read_depth": "NOTE",
@@ -3776,6 +3908,18 @@
     "commit": "713b666f",
     "date": "2026-10-16",
     "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "Kernel elements telescope down the tower, and",
+    "commit": "5a467fbb",
+    "date": "2026-10-16",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
+   },
+   {
+    "anchor": "The kernel is a dichotomy: if the singles are paired on the base",
+    "commit": "713b666f",
+    "date": "2026-10-16",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
    }
   ],
   "read_depth": "NOTE",
@@ -4453,6 +4597,12 @@
     "commit": "c6b05ce0",
     "date": "2026-10-10",
     "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "Σ_a x_a^{−1}∂(q̄₁q̄₂)/∂η_a",
+    "commit": "7b6570e6",
+    "date": "2026-10-13",
+    "file": "notes/FOLD_CALCULUS_20261009.md"
    }
   ],
   "read_depth": "NOTE",
@@ -4722,6 +4872,18 @@
     "commit": "0e6c20ee",
     "date": "2026-10-17",
     "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "K_j = Σ_k (−2)^k C(b, k) C(t − k, j − k)",
+    "commit": "0e6c20ee",
+    "date": "2026-10-17",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
+   },
+   {
+    "anchor": "sporadic points on the plane curves `d² = t`, `d² = 3t − 2`, a quartic Pell equation at layer four",
+    "commit": "0e6c20ee",
+    "date": "2026-10-17",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
    }
   ],
   "read_depth": "NOTE",
@@ -5378,6 +5540,18 @@
     "commit": "4dbee24e",
     "date": "2026-10-17",
     "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "times the square root of the folded locator of its twist's support",
+    "commit": "fcfe053b",
+    "date": "2026-10-16",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
+   },
+   {
+    "anchor": "`XB/A = tanh Σ_s artanh(ζ^s X)`",
+    "commit": "1e5d4b63",
+    "date": "2026-10-12",
+    "file": "notes/ANTIPODAL_POSITIVITY_20261012.md"
    }
   ],
   "read_depth": "NOTE",
@@ -5442,6 +5616,24 @@
     "commit": "a06418fa",
     "date": "2026-10-17",
     "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "and the longest run of non-Lucas layers is exactly `g − 1`",
+    "commit": "d7f5a963",
+    "date": "2026-10-17",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
+   },
+   {
+    "anchor": "The valuation of `ζ^g − ζ^{g'}` is `2^{v₂(g − g')}`",
+    "commit": "d7f5a963",
+    "date": "2026-10-17",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
+   },
+   {
+    "anchor": "has the three-fold symmetry `(n, k) ↦ (2^K − 1 − k, n − k)`",
+    "commit": "a06418fa",
+    "date": "2026-10-17",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
    }
   ],
   "read_depth": "NOTE",
@@ -5707,6 +5899,12 @@
     "commit": "b599ee4d",
     "date": "2026-10-16",
     "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "Descending configurations pass by descent.",
+    "commit": "b599ee4d",
+    "date": "2026-10-16",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
    }
   ],
   "read_depth": "NOTE",
@@ -6375,6 +6573,18 @@
     "commit": "0ace79ee",
     "date": "2026-10-16",
     "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "The answer point is the level at which one turn of digits is",
+    "commit": "0ace79ee",
+    "date": "2026-10-16",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
+   },
+   {
+    "anchor": "The margin is the peak of the sign bell",
+    "commit": "0e6c20ee",
+    "date": "2026-10-17",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
    }
   ],
   "read_depth": "NOTE",
@@ -6468,6 +6678,18 @@
     "commit": "03f8a5d1",
     "date": "2026-10-16",
     "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "count is one half per non-degenerate digit, `2^{−h}` of the sets for a pencil",
+    "commit": "b599ee4d",
+    "date": "2026-10-16",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
+   },
+   {
+    "anchor": "the minors vanish there for every configuration, and the pencil imposes no condition on",
+    "commit": "03f8a5d1",
+    "date": "2026-10-16",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
    }
   ],
   "read_depth": "NOTE",
@@ -6785,6 +7007,12 @@
     "commit": "9dbbe5a6",
     "date": "2026-10-17",
     "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "A pencil's window is rank one iff the record sequence is `γ`-periodic with period `ℓ` on the window",
+    "commit": "4dbee24e",
+    "date": "2026-10-17",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
    }
   ],
   "read_depth": "NOTE",
@@ -6996,6 +7224,18 @@
     "commit": "cae5e31b",
     "date": "2026-10-16",
     "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "every root of unity has a rational representative of size `√p`",
+    "commit": "8f1a33ec",
+    "date": "2026-10-16",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
+   },
+   {
+    "anchor": "Goldilocks is `Φ_{192}(2)`, radix torsion `μ_{64}` inside `μ_{2^{32}}`, strength `21`",
+    "commit": "e4ce660e",
+    "date": "2026-10-16",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
    }
   ],
   "read_depth": "NOTE",
@@ -7108,6 +7348,24 @@
     "commit": "407fd3eb",
     "date": "2026-10-17",
     "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "So the set is empty: the forces of a pair-free configuration are independent.",
+    "commit": "9463b62d",
+    "date": "2026-10-16",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
+   },
+   {
+    "anchor": "At most one sheet pattern over each all-singles multiset passes two turns",
+    "commit": "9463b62d",
+    "date": "2026-10-16",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
+   },
+   {
+    "anchor": "the pencil needs the silence of the combination `e_{j+ℓ} + γe_j`",
+    "commit": "407fd3eb",
+    "date": "2026-10-17",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
    }
   ],
   "read_depth": "NOTE",
@@ -8304,6 +8562,12 @@
     "commit": "0f166557",
     "date": "2026-10-16",
     "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "No pair-free set through conductor `32` has a",
+    "commit": "0f166557",
+    "date": "2026-10-16",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
    }
   ],
   "read_depth": "NOTE",
@@ -8331,7 +8595,7 @@
   "holds_in": [
    "G.prize_deployed"
   ],
-  "holds_when": "Gaussian heuristic and random model at a 256-bit prime; N a power of two. 'Three statements, one count: 2^{N/2} sign patterns against p residues.' The rung schedule here puts level 256 at rung 2 (C(256,127)/p ~ 2^-4): that is the window-of-two problem; framework §392 (054ff23e, outside this chunk) puts the ANSWER rung at level 256 at rung three (two minors, random model 2^-256). The reading 'level 128, rung 1: every configuration is a witness' is the one-class-pencil statement, not the monomial pencil's (§345-§346).",
+  "holds_when": "Gaussian heuristic and random model at a 256-bit prime; N a power of two. 'Three statements, one count: 2^{N/2} sign patterns against p residues.' The rung schedule here puts level 256 at rung 2 (C(256,127)/p ~ 2^-4): that is the window-of-two problem; framework §392 (054ff23e, outside this chunk) puts the ANSWER rung at level 256 at rung three (two minors, random model 2^-256). The reading 'level 128, rung 1: every configuration is a witness' is the one-class-pencil statement, not the monomial pencil's (§345-§346).  PLACES 108 (e4ce660e) states the same pair-free law with 'below one from level 170, 2^-4 at level 256'; the exponent 256 - 1.5N gives -128, not -4, at N = 256, so the 2^-4 there is the different one-pencil-quadric figure (2^252 divisors against 2^256, STATE CHECKPOINT 12) -- read the two numbers as two counts.",
   "kind": "ASYMPTOTIC",
   "payoff": "Places the three regimes at 256, 323, 512: below N* the field has more bits than the level has sign patterns; the field half at the answer point is an absence statement at levels 256-512.",
   "provenance": [
@@ -8358,6 +8622,18 @@
     "commit": "054ff23e",
     "date": "2026-10-18",
     "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "At twice the bit size the first sign pattern summing to zero is expected",
+    "commit": "e4ce660e",
+    "date": "2026-10-16",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
+   },
+   {
+    "anchor": "the expected number of accidental witnesses falls like",
+    "commit": "e4ce660e",
+    "date": "2026-10-16",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
    }
   ],
   "read_depth": "NOTE",
@@ -8840,6 +9116,24 @@
     "commit": "0ace79ee",
     "date": "2026-10-16",
     "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "the fraction of pair-free sets where the two products agree is at most",
+    "commit": "0f166557",
+    "date": "2026-10-16",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
+   },
+   {
+    "anchor": "those records are the extreme ones, which a pair-free set never kills",
+    "commit": "0f166557",
+    "date": "2026-10-16",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
+   },
+   {
+    "anchor": "a pencil mixing two weights is cut by the torus on every orbit",
+    "commit": "0ace79ee",
+    "date": "2026-10-16",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
    }
   ],
   "read_depth": "NOTE",
@@ -9126,6 +9420,12 @@
     "commit": "f6298261",
     "date": "2026-10-17",
     "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "Graeffe's cross term survives so the window condition does not descend the fold",
+    "commit": "f6298261",
+    "date": "2026-10-17",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
    }
   ],
   "read_depth": "NOTE",
@@ -9166,6 +9466,12 @@
     "commit": "f6298261",
     "date": "2026-10-17",
     "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "Graeffe's cross term survives so the window condition does not descend the fold",
+    "commit": "f6298261",
+    "date": "2026-10-17",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
    }
   ],
   "read_depth": "NOTE",
@@ -9228,6 +9534,12 @@
     "commit": "9ee8736c",
     "date": "2026-10-17",
     "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "On a window containing a full forbidden zone, the bracket functions below the zone's length",
+    "commit": "9ee8736c",
+    "date": "2026-10-17",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
    }
   ],
   "read_depth": "NOTE",
