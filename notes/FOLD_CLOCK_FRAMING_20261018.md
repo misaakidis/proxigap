@@ -1,6 +1,6 @@
 # The fold as the clock: a mechanical framing of the answer point, the primes as screens, and the shape of a closing proof
 
-> **Read first (2026-10-19):** §12 is the proof attempt on the conjecture (averaged form proved, single prime not); §11 is the handoff; §10.7 the conjecture (orbit level per §10.37); §10.11 the field-uniformity lemma that every proposed proof must pass; §10.37 the exact Poisson measurement.
+> **Read first (2026-10-19):** §13 the explicit Jacobi sums of order 256 of F_r (computed), §14 elliptic surfaces placed; §12 is the proof attempt on the conjecture (averaged form proved, single prime not); §11 is the handoff; §10.7 the conjecture (orbit level per §10.37); §10.11 the field-uniformity lemma that every proposed proof must pass; §10.37 the exact Poisson measurement.
 
 *2026-10-18. Discussion note. No new theorem. Tags as in `AGENTS.md`; `[D]` derived reading, `[C]` conjecture, `[P]`/`[T]` cite the
 place where the repository proves or computes the fact. Sources: `STATE.md` CHECKPOINT 13, `notes/CLOSING_PROOF_ASSEMBLY_20261018.md`
@@ -1137,3 +1137,117 @@ with the prize's numbers in it, and it is the robustness statement of the attack
 `F_r` by Gross–Koblitz and check whether the horizon minors of the structured pencils reduce to short combinations of them; it is the one
 computation that sees `r` and has not been done. (3) Stop looking for the sharp law at one prime; it is the index of irregularity of a
 family with no Kummer structure, and the Bernoulli case is open with far more structure. **The prize is not proved.**
+
+## 13. The Jacobi sums of order 256 of `F_r`, by Gross–Koblitz and by Stickelberger, 2026-10-19 (on the request "compute the order-256 Jacobi sums of `F_r` by Gross–Koblitz")
+
+*Scripts `notes/o026_scripts/fold_clock_20261018/jacobi/jacobi_tower.py` (calibration at `p = 7681`, `12289`; the diagonal sum at `r`)
+and `jacobi_table.py` (the complete table at every level `4, 8, …, 256`; validated at `7681`; results for `r` in `jacobi_table_r.json`,
+`jacobi_r_N256.txt`, log `jacobi_table_r.log`). Conventions: `w` a primitive 256th root of unity in `F_r`, `χ(x) = ζ^e` where
+`x^{(r−1)/256} = w^e`, `𝔭 = 𝔭_1 = (r, ζ − w)`, `𝔭_t = (r, ζ − w^t)`; `J(a, b) = Σ_{x ≠ 0,1} χ^a(x) χ^b(1 − x) ∈ Z[ζ_256]`, in the basis
+`ζ^0, …, ζ^{127}`, `ζ^{128} = −1`. Every computed sum is certified in the ring by `J·J̄ = r` and lies in the correct Stickelberger ideal,
+which determines it up to a root of unity; the root of unity is not pinned (see 13.4).*
+
+**13.1 What Gross–Koblitz says here `[P]`, and what it computes `[D]`.** With the Teichmüller character `ω_T` of `F_r`, `χ = ω_T^{(r−1)/256}`;
+for `0 ≤ a' < r − 1` the Gauss sum is `g(ω_T^{−a'}) = −π^{a'} Γ_r(a'/(r−1))`, `π^{r−1} = −r`, `Γ_r` Morita's `r`-adic Gamma function, and the
+Jacobi sum of two such characters with `a' + b' < r − 1` is
+
+`J = −Γ_r(a'/(r−1)) Γ_r(b'/(r−1)) / Γ_r((a'+b')/(r−1))` in `Z_r`, embedded by `ζ ↦ ω_T(w)`;
+
+for `a' + b' ≥ r − 1` the same with a factor `−π^{r−1} = r`, i.e. `J ∈ 𝔭`. The first `r`-adic digit is elementary: `J mod 𝔭_t =
+Σ_x x^{A}(1−x)^{B}` with `A = ⟨ta/256⟩(r−1)`, `B = ⟨tb/256⟩(r−1)`, which is `0` when `A + B < r − 1` (Stickelberger: `J ∈ 𝔭_t` exactly for
+`⟨ta/256⟩ + ⟨tb/256⟩ < 1` in this convention) and `−(−1)^A C(B, r−1−A)` otherwise. *Checked at `p = 7681`, `N = 256`, `J(χ,χ)`:* the direct
+sum agrees with the Stickelberger support, with the binomial digit, and with `−Γ_p(a/(p−1))²/Γ_p(2a/(p−1)) mod p` at all 64 conjugates
+where the digit is nonzero. **What this computes at `r`: nothing.** `Γ_r(j/256) mod r` is `(n−1)!` for `n ≡ j/256 mod r`, an integer of
+size `r·j/256`; a factorial of `2^{255}` terms modulo `r` costs `2^{128}` operations by the fastest known method (Bostan–Gaudry–Schost /
+Costa–Gerbicz–Harvey, `O(√r)`), and the second digit costs the same again. Gross–Koblitz is an identity between two objects that are both
+uncomputable at this size; it gives the Jacobi sums as *`r`-adic numbers*, which is the wrong representation for a 255-bit prime. The
+object that is computable is the Jacobi sum as an *element of `Z[ζ_256]`*, 128 integers of 128 bits, from which the `r`-adic expansion
+follows by evaluation (`ζ ↦ ω_T(w)` mod `r^k`), so the Gamma values at the dyadic rationals `j/256` mod `r^k` come out as a corollary
+(13.3), not as an input.
+
+**13.2 How they were computed `[T]`.** Stickelberger gives the ideal `(J(a,b)) = Π_{t ∈ S} 𝔭_t`, `S` half of `(Z/256)^×`, and `J J̄ = r`
+forces `|σ_t(J)|² = r` at every embedding. In the coefficient coordinates the ideal `I = (J) = J·Z[ζ]` is a rotated copy of `√r·Z^{128}`
+(the power basis of a 2-power cyclotomic ring is orthogonal in the canonical embedding, 10.38), so `J` and its `256` associates `±ζ^m J` are
+the shortest vectors of `I`, of coefficient norm `√r`, with the next layer `√2` longer, and *any* vector of `I` of coefficient norm exactly
+`√r` is an associate of `J` (AM–GM over the embeddings). The computation is therefore the recovery of the hidden orthogonal basis of a
+rotated cube, `Z^n`-LIP in dimension `n = 128`. LLL finds it through order `128` (`n ≤ 64`) and fails at order `256` even at `p = 7681`;
+the failure is the dimension, not the prime. Two reductions make it feasible:
+
+(i) *The duplication fold.* The Hasse–Davenport product formula at `m = 2`, `g(χ) g(χψ) = χ̄(4) g(χ²) g(ψ)` (`ψ` quadratic), gives for
+`σ: ζ ↦ −ζ`, which is `χ ↦ χψ` on characters, the exact identities
+
+`σ(J(χ,χ))·J(χ,χ) = χ̄(16)·r`, and in general `σ(J(χ,χ^i))·J(χ,χ^i) = K_i` with
+`K_i = χ̄(4)^{i+1} r J(χ², χ^{2i}) / J(χ^{i+1}, χ^{i+1})` (`i` odd), `K_i = χ(4)^i J(χ², χ^{2i}) J(χ^i, χ^i)` (`i` even),
+
+all of order `128` (checked against direct sums at `7681`; the `i = 1` case was checked at `7681` and `12289`). Hence `J` is fixed by the
+`Q`-linear involution `τ(x) = (K_i/r)·σ(x̄)`, whose fixed lattice in `Z[ζ_256]` has rank `64`, and inside it the Stickelberger congruences
+cut out exactly `J·O_{K'}`, `K'` the fixed field of `σ∘conj` (`ζ ↦ −ζ^{−1}`), a rotated copy of `√r·(Z ⊕ √2 Z^{63})` whose unique shortest
+vectors are `±J`. For `i = 1`, `K_1` is a root of unity times `r`, `τ` is a signed permutation of the monomials, the fixed lattice has an
+explicit orthogonal basis, and LLL finds `J(χ,χ)` at `r` in 41 s (`jacobi_r_N256.txt`). For general `i` the basis is dense and LLL returns
+vectors `60` times too long; reducing in coefficient coordinates with BKZ (fplll, block 10–30) and peeling the norm-`2r` vectors (they are
+exactly the `±J(ζ^m ± ζ^{−m})`) recovers `J` at every entry.
+(ii) *Galois and the row.* `J(χ^a, χ^b) = σ_a J(χ, χ^{b/a})` for `a` odd, and lives one level down for `a, b` even; so the table at order
+`N` is the row `J(χ, χ^i)`, `i = 1..N−2`, with `J(χ,χ^i) = χ(−1) J(χ, χ^{−1−i})` halving it (`χ(−1) = 1` at `r`, since `2^{32} | r − 1`).
+The recursion over the tower `2 → 4 → … → 256` was validated at `p = 7681` on 128 random entries of the order-256 table against direct
+sums (128/128 agree up to a root of unity, 447 s), and is running at `r` (`jacobi_table_r.log`; level 128 at 3.5 s per entry).
+
+**13.3 Exact facts at `r` `[T]`.** `ind(2) ≡ 80 mod 256` (so `2` is a 16th but not a 32nd power, as 10.23 found, and `χ(16) = ζ^{64} = i`
+in the convention above); `χ(−1) = 1`; the duplication constant `χ̄(16)` has square `−1`, so `J(χ,χ)` and `σ(J(χ,χ)) = J(χψ,χψ)` satisfy
+`J(χψ,χψ) = −i·J̄(χ,χ)` up to the convention's sign: at `r` the fold maps the diagonal Jacobi sum to its own conjugate. Consequences:
+`g(χ)^{256} = −Π_{j=0}^{7} J(χ^{2^j}, χ^{2^j})^{2^{7−j}}` is a product of the diagonal sums of the tower, so the 256th power of the Gauss sum
+of order 256 of `F_r` is explicit in `Z[ζ_256]`; the Stickelberger element is realised by explicit generators `J(χ,χ^i)` of the ideals
+`Π_{t∈S_i} 𝔭_t`, products of 64 of the 128 primes above `r`, and `𝔭_r` itself is the gcd of the ideals of any two sums whose supports meet
+in `{1}`; and the `r`-adic Gamma values `Γ_r(j/256) mod r^k`, for every `j`, follow from the table by evaluation (Gross–Koblitz read
+backwards), with the first digits the binomials of 13.1. The 2-adic shadow of `r` of 10.25(ii) is now a finite object on disk.
+
+**13.4 What is not pinned, and what they are good for `[D]`.** The root of unity: `J·J̄ = r` and the ideal determine `J` up to `μ_{512}`;
+the identities of 13.2 pin each entry to `±` given the lower level, and the sign needs `J mod (1 − ζ)^{129}`, i.e. the exact 2-adic
+normalisation of 2-power Jacobi sums, which I have not written down; the table is consistent up to one root of unity per entry, and the
+`r`-adic digits of 13.3 inherit that ambiguity. *Use.* An accident `D(T) ∈ 𝔭_r` is now `D(T) ∈ (J_S) + (J_{S'})` for any two supports with
+`S ∩ S' = {1}`, a membership statement in an explicit lattice of rank 128 with a known short basis; whether the horizon minors of the
+structured pencils are *short* combinations of the Jacobi sums is a closest-vector question that can be asked and was not before. I see no
+counting use: the Jacobi sums describe `𝔭_r` perfectly and say nothing about which of the `2^{252}` configurations land in it, which is
+the whole conjecture. **The prize is not proved.**
+
+## 14. Elliptic surfaces, Shioda–Tate, Artin–Tate: the analogy placed `[D]`, 2026-10-19 (on the question "translate elliptic curves into elliptic surfaces, Shioda–Tate, BSD/Artin–Tate over function fields")
+
+**14.1 The dictionary, as far as it goes.** A line `ℓ = {u + t w}` is a `P^1`-family over the parameter `t`; the bad parameters are the
+`F_r`-points of a fibration over `P^1_{F_r}`, and the natural function field is `F_r(t)`. Over `F_q(t)` an elliptic surface `E → P^1` has
+Shioda–Tate, `ρ(E) = 2 + Σ_v (m_v − 1) + rank E(F_q(t))`: the Néron–Severi rank is the geometric part (`2` plus the reducible fibres) plus
+the Mordell–Weil rank; and Artin–Tate: the Tate conjecture for `E` is BSD for `E/F_q(t)`, with `|Br(E)| = |Ш|` entering the leading term of
+the zeta function. In the prize's language the structured census is the Néron–Severi part: sections that exist geometrically, in
+characteristic zero, by Laurent (10.11), counted by the fold telescoping; the accidents are the arithmetic part, sections that exist only
+over the one finite field, which is where `Br`/`Ш` sits; and "the accident count is a constant term of a theta function" (10.39) is the
+same shape as "`|Ш|` is a factor of `L^*(E,1)`". The analogy is faithful at the level of *where* the two halves live.
+
+**14.2 Why it does not transfer `[D]`, three reasons, each a fence.** (i) *No group law.* The witness conditions are determinantal, the
+rank-four quadric `L_1L_4 − L_2L_3` in the Plücker coordinates of the line (10.16), not an abelian fibration; Shioda–Tate needs the Néron
+model and the height pairing, Artin–Tate needs `H²` of a surface with the Tate conjecture, and a zero-dimensional condition over `P^1` of
+degree `2^{252}` has neither. (ii) *Field-uniformity.* Artin–Tate, BSD over function fields, Tate's conjecture, Lang–Weil, and every
+cohomological count hold for every finite field, in particular for `F_{q²}` with `q ≈ 2^{127.5}`, where the prize statement is false (per-prime
+note §0.2). A proof routed through them would prove the false statement unless the surface itself were built from `r` (a Frobenius of
+degree `r`, an Artin–Schreier cover `y^r − y`), in which case its degree is `r` and the counts are void. This is the test of 10.11 and it
+fails here as it fails for Weil over the polygon (10.10). (iii) *No spectral side.* The accident set is a 0-dimensional scheme of degree
+`2^{252}` (10.25(iii)); surfaces have a spectral side (eigenvalues of Frobenius on `H²`) because their points are organised by a
+two-dimensional geometry of small degree; the configurations are organised by a cube, whose "cohomology" is the Walsh spectrum, and that
+spectrum is flat (10.29). Entropy forbids a small-degree surface through the configurations: one parameter per base.
+
+**14.3 What does transfer `[D]`.** Two things, neither of them the field half. (a) *A second derivation of the exact half.* The Tate
+conjecture for the surfaces that *do* appear (the torus-structured carriers are rational curves on a surface of small degree over `Z[ζ]`)
+computes the Néron–Severi rank as a Lefschetz number, `ρ = ` multiplicity of the eigenvalue `q` of Frobenius on `H²`; this would re-derive
+the structured census as a geometric invariant, uniform in the field, which is exactly the half that is already done. (b) *The height-two
+code* (10.22). On the ECFFT code the evaluation domain is `E[2^k](F_r)` and the fold is a 2-isogeny; the lines become sections of line
+bundles on `E`, the witness configurations effective divisors in a linear system, and the ambient object is genuinely an elliptic surface
+(the isogeny tower over the modular curve, or `E × P^1`). There, and only there, Shioda–Tate counts the structured sections and Artin–Tate
+is the shape of the arithmetic part; but the arithmetic part is still a 0-dimensional count at one prime and 14.2(ii) applies verbatim.
+
+**14.4 What will close the prize, in my judgement `[D]`.** Not this, and not any theorem that is uniform in the finite field. The one
+statement that separates `F_r` from `F_{q²}` is that the polygon `μ_{2^{20}}` is not contained in a proper subfield, which is the
+sum–product phenomenon of Bourgain–Katz–Tao: the prize's field half is a square-root-cancellation statement for the values of a
+four-term sparse polynomial on a multiplicative subgroup of size `2^{20} ≈ r^{0.08}` of `F_r^×` (10.7), and the known technology gives
+savings `r^{−ε}` where `r^{−1/2}` is needed. So the honest answer is: a breakthrough on exponential sums over small multiplicative subgroups
+of prime fields at the square-root level, which is a different problem from the one the prize names and is open in that community; or a
+structural miracle at `r` (the accident set at `𝔭_r` empty for an algebraic reason, which 13.4 now allows one to test on the structured
+pencils with the explicit generators); or a change of the quantifier (§12.2, which the prize forbids) or of the code (height two, which is a
+different prize). I would spend effort in that order: the membership test of 13.4 is cheap and decisive one way; the exponential-sum
+problem is where the mathematics is; the rest is reformulation. **The prize is not proved.**
