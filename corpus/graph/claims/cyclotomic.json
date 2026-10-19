@@ -1123,6 +1123,65 @@
   "status": "DERIV",
   "verified_how": "structural argument of the Galois lane (Gamma7), resting on Gamma0.5 (trivial action on first digits), Gamma2.4 (free orbits) and Gamma1.1 (Galois trace = decimation = aliasing; every lower trace of G'' vanishes since G''(it) = -G''(t))."
  },
+ "K.cyclotomic.kink_accidents_are_confined_and_odd_attainment_births_are_closed": {
+  "concepts": [
+   "C.newton_polygon",
+   "C.exact_zero_opening"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.padic"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.frozen_excess_above_the_birth_window"
+   },
+   {
+    "kind": "about",
+    "to": "M.lemma_F_for_odd_attainment_seed_births"
+   },
+   {
+    "kind": "about",
+    "to": "Q.doubly_cancelling_kinks"
+   },
+   {
+    "fence": "the horizon-64 census there, the exhaustive seven-point level-128 census here: the same nonvanishing evidence one level up",
+    "kind": "kin",
+    "to": "K.cyclotomic.refl4_target_is_the_point_not_the_annulus"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.refl_certificate",
+  "payoff": "What remains of nonvanishing for fixed lifts is a finite window of kink levels, and its odd-attainment seed births are done.",
+  "provenance": [
+   {
+    "anchor": "**Conclusion** `[P]` (given the §60 degree structure of the Pell forms",
+    "commit": "c93f3bca",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "**With claims 57–58 and 61, lemma (F) for `e = 1` odd-attainment seed births is proved at `n ≥ 128`",
+    "commit": "accc0ded",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "105,183 Galois-necklace representatives × 64 lift patterns = 6,731,712 certificates",
+    "commit": "42c3f868",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "For fixed integer lifts the certificate is nonzero at every level above lambda(J) <= 2D(J), so accidents can only sit at kinks in a window of about log2(8N + 12) octaves above the birth level. At kinks of e = 1 seed births with odd attainment nonvanishing is proved for n >= 128, and the seven-point census at level 128 (6,731,712 certificates) has no zero.",
+  "status": "PROVED",
+  "verified_how": "top law and lemma (F) proved on the page (top law given the Pell-form degree structure, [T] on 15 sets); the census an exhaustive scratch run (c128all, about 3.3 h on 4 cores) recorded in the note"
+ },
  "K.cyclotomic.level64_accidents_are_binary_rules": {
   "concepts": [
    "C.lucas",
@@ -1351,6 +1410,57 @@
   "states": "M.middle_record_is_one_real_cosine_mean",
   "status": "PROVED",
   "verified_how": "experiments/ns1003fj_kernel.py (PASS P1-P6, 20 s, stdlib): three explicit non-negative isolating kernels are exhibited and all return the flat-measure value to 1e-9, against a positive non-isolating control that differs by about 0.1; the zero count is verified equal for fold-injective and non-fold-injective sets at three parameter pairs, 8/8 at (h,n) = (4,4), 12/12 at (8,6) and 8/8 at (8,4)."
+ },
+ "K.cyclotomic.no_symmetry_separates_the_root_from_the_root_of_unity": {
+  "concepts": [
+   "C.galois_fixed_field",
+   "C.newton_polygon"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.padic"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.excess_is_the_distance_to_one_root"
+   },
+   {
+    "fence": "the Galois group decides ties and eigen-types but cannot bound the second digit; here every available symmetry fixes both the root and the root of unity, the same limit seen on the lift side",
+    "kind": "kin",
+    "to": "K.cyclotomic.galois_group_cannot_see_the_second_digit"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.refl_certificate",
+  "payoff": "Two coordinator proposals (a quarter-turn selection rule; sigma maps u_0 to the other orientation) are closed: the resonance needs arithmetic input.",
+  "provenance": [
+   {
+    "anchor": "- `[P]` *How the symmetries act.* `σ(G) = −G`, `τ(G) = G` and `κ(G) = G`.",
+    "commit": "0e50d795",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "*Support:* exactly the even-weight characters, all of them (64 of 64 at seven points",
+    "commit": "ff99f881",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "- `[X]` *\"On `V_max`, `G` is a pair factor times `G_{N−2}` times a unit.\"*",
+    "commit": "b28756d6",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "On the deepest lift level the certificate vanishes iff the pair polynomial's unique root of valuation n/2 equals u_0 = zeta^m - 1, and the quarter turn, the global flip and conjugation fix both, so symmetry gives only v(u_0 - r_1) = 0 mod 4. Excluding this resonance needs arithmetic about r_1 beyond first order; no Walsh character of the lift cube certifies it either.",
+  "status": "PROVED",
+  "verified_how": "symmetry actions proved on the page; first-order and Walsh statements exact on the named sets (harness experiments/o026qo_lift_depth.py claims 13-16, 22)"
  },
  "K.cyclotomic.odd_torsion_lives_in_the_pencil_not_the_configuration": {
   "concepts": [
@@ -1672,6 +1782,12 @@
     "commit": "39eb77de",
     "date": "2026-10-10",
     "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "| 64 | 11 | `184 = 2n + 56` | `(65,5,73,13,17,85,25,37,113,117,57)` | 44 | 140 | 60 |",
+    "commit": "015e443b",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
    }
   ],
   "read_depth": "NOTE",
@@ -2532,6 +2648,124 @@
   "status": "PROVED",
   "verified_how": "Exact at 11 conductors over p = 2, 3, 5, 7, 11, 13; harnesses for the odd-prime-power face and the Frobenius tower at every prime were committed alongside."
  },
+ "K.cyclotomic.the_kummer_trace_forms_keep_the_cancellation": {
+  "concepts": [
+   "C.deck_descent",
+   "C.butterfly"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.padic"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.hole_form_kummer_trace"
+   },
+   {
+    "kind": "about",
+    "to": "M.point_form_cauchy_weights"
+   },
+   {
+    "fence": "two reformulations that move (Core_2) without shrinking it: a uniform content bound is (Core_2), and an exact few-term form still has to cancel to the same depth",
+    "kind": "kin",
+    "to": "K.cyclotomic.content_bound_is_core2_not_a_step"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.refl_certificate",
+  "payoff": "Do not expect a fixed-term Galois form to supply the depth; what a proof via these forms must show is the deep cancellation itself.",
+  "provenance": [
+   {
+    "anchor": "> `v(y₀) = 2n + 20 + E_min + excess`,   `y₀ = ¼ Σ_{h⁴=−1} m_h T_h = Σ_j ω_j m_j`.",
+    "commit": "51dfe8c7",
+    "date": "2026-10-11",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "`8G = −(−i)^N X^{−2} Π · Σ_{r=0}^{3} m(i^rX) T_{ζ_8}(i^rX)`",
+    "commit": "51dfe8c7",
+    "date": "2026-10-11",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The certificate has an exact four-term form, a quartic Kummer trace over Q(zeta_2n)/Q(zeta_n/2), and an exact N-term point form with unit Cauchy weights, dual by residues. Neither removes the cancellation: the terms agree to about 2n + 20 + E_min digits beyond their own size, and the committee expansion stays the only form whose terms sit at their own depth.",
+  "states": "M.hole_form_kummer_trace",
+  "status": "DERIV",
+  "verified_how": "a reading of the depth bookkeeping on the page (section 5), with the forms proved in sections 2-4 and checked by experiments/o026qa_kummer_trace_point_form.py"
+ },
+ "K.cyclotomic.the_lift_part_is_no_determinant_carry_or_quadratic_form": {
+  "concepts": [
+   "C.sign_coherence",
+   "C.ultrametric"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.padic",
+   "D.combinatorics"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.cos_sin_gram_minus_skeleton_square"
+   },
+   {
+    "kind": "about",
+    "to": "M.lift_flag_chain"
+   },
+   {
+    "fence": "another do-not-repeat list for (Core_2): soft routes (uncertainty principle, compactness, at infinity) there, carry, quadratic-form and determinant routes for the lift part here; no deduction between them",
+    "kind": "kin",
+    "to": "K.cyclotomic.soft_routes_to_core2_are_closed"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.refl_certificate",
+  "payoff": "Do-not-repeat list for the lift side: carry, Gauss sum, determinant and local routes are all closed.",
+  "provenance": [
+   {
+    "anchor": "**`[X]` `u` is not a carry of `σ₅`** (claim 5).",
+    "commit": "015e443b",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "the five-point certificates break the square-ratio law at relative depth",
+    "commit": "f754f9fc",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "No `5 × N` matrix (`N ≥ 7`) has all maximal minors `≡ ±1 mod π`",
+    "commit": "4ad6943d",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "- `[X]` *The squeeze is not local* (claim 14).",
+    "commit": "fffa5e63",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "**`[X]` routes closed:** `2n − 16` for all `N` and `u ≤ n + 4`",
+    "commit": "f6870364",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The lift part u is not a carry of the committee sum sigma_5, not a Gauss-sum or Arf quadratic form, not a Pluecker, block-spin, Gram, Hankel or Pade determinant, and not reachable by a linear Cauchy-Binet identity, since no 5 x N matrix with N >= 7 has all maximal minors units. The squeeze u >= 0 is not local, so a proof must go through an identity for the whole sum.",
+  "status": "PROVED",
+  "verified_how": "exact counterexamples and one proof on the page (harnesses experiments/o026qn_bridge_excess.py claims 5, 10, 13-21 and experiments/o026qo_lift_depth.py); the note's own index of closed routes at 8d33892d"
+ },
  "K.cyclotomic.the_ntt_friendly_primes_lose_the_whole_fold_tower": {
   "concepts": [
    "C.frobenius",
@@ -2719,6 +2953,83 @@
   "status": "PROVED",
   "verified_how": "b = 2 is proved (three terms of the flip expansion, with the ground at h from the functional equation and the t = 1 term killed by Lucas); a = 2 is section 114's domination, confirmed by L14's table on all five a = 2 cells to h = 128. Harness experiments/ns1003cs_corner_b2.py (15 s). The same table AGREES with section 114's off-diagonal law on all 21 cells in its regime -- an independent confirmation -- and DISAGREES on 5 of 8 diagonal cells; that discrepancy is recorded as a question, not a retraction."
  },
+ "K.cyclotomic.the_skeleton_half_closes_and_the_lift_half_does_not": {
+  "concepts": [
+   "C.lucas",
+   "C.ultrametric"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.padic"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.uniform_law_W_even"
+   },
+   {
+    "kind": "about",
+    "to": "M.lift_part_linear_birth_bound"
+   },
+   {
+    "kind": "about",
+    "to": "Q.seed_excess_bound"
+   },
+   {
+    "fence": "another split of the floor excess that cannot be bounded half by half (tie offset and excess over the tie in the fold plane; skeleton and lift part here); no deduction between them",
+    "kind": "kin",
+    "to": "K.cyclotomic.fold_plane_halves_cannot_be_bounded_separately"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "015e443b",
+    "file": "experiments/o026qn_bridge_excess.py",
+    "kind": "COMPUTATION",
+    "measures": "largest birth-level excess, skeleton and lift part per (level, N)",
+    "null": "none: exhaustive over Galois orbits and lifts at 64",
+    "scale": "level 64, N = 7..15; level 128, N = 27 (one row)",
+    "verdict": "excess 112, 72, 184, 176, 80 at N = 7, 9, 11, 13, 15; >= 344 at (128, 27); skeletons 44, 72, 44, 68, 80, 196; no zero"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.refl_certificate",
+  "payoff": "Retargets the depth bound: linear in n at seed births, with the lift part as the open half.",
+  "provenance": [
+   {
+    "anchor": "| 64 | 11 | `184 = 2n + 56` | `(65,5,73,13,17,85,25,37,113,117,57)` | 44 | 140 | 60 |",
+    "commit": "015e443b",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "**`[X]` The target `2n − 16` for every `N`, and link (U) `u ≤ n + 4`** (claim 6).",
+    "commit": "015e443b",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "- Hence the proved law bounds the skeleton by `2n − 36` ticks at levels 64 and 128, 20 below the excess target.",
+    "commit": "8f6ba0d5",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "**The picture.** A point is a binary word on the 2-adic circle; a chord's size is the depth where two words split",
+    "commit": "9cce4672",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The carry-free committee sum bounds the skeleton uniformly in N, at most 2n - 36 ticks wherever the uniform law is proved, but the birth-level excess passes 2n - 16 from eleven points on through the lift part alone (184 at level 64, at least 344 at 128). The bridge to (Core_2) needs a birth bound linear in n, and the split into lemmas (S) and (U) cannot close for N >= 9.",
+  "states": "M.lift_part_linear_birth_bound",
+  "status": "MEASURED",
+  "verified_how": "exhaustive level-64 rows and the tick table are harness-asserted (experiments/o026qn_bridge_excess.py claim 1, experiments/o026ql_general_trie.py claim 22); the uniform law proved where stated"
+ },
  "K.cyclotomic.the_skeleton_leaves_the_same_residue": {
   "concepts": [
    "C.frobenius",
@@ -2760,6 +3071,68 @@
   "states": "M.skeleton_frobenius_tower",
   "status": "PROVED",
   "verified_how": "Exhaustive at h = 8, where the residue is empty. At h = 16, over 4000 folds and 36 016 (fold, layer) cells, S1+S2 leave 191, duality 74, the proved layers 59 -- concentrated at (m,j) in {(8,4),(10,5),(12,5),(12,6),(13,6),(14,7)}, every residual layer within 1 of m/2 where duality gives nothing. The (14,7) cells are exactly the wall pairs Z/h minus {c, c+h/4}, i.e. a = k-2, b = 3, a+b = k+1. Harness experiments/ns1003cz_skeleton.py (5 s)."
+ },
+ "K.cyclotomic.the_squeeze_reduces_to_the_two_adic_stieltjes_property": {
+  "concepts": [
+   "C.two_adic_stieltjes",
+   "C.frobenius"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.padic",
+   "D.combinatorics"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.stieltjes_implies_the_squeeze"
+   },
+   {
+    "kind": "about",
+    "to": "M.two_adic_stieltjes_property"
+   },
+   {
+    "fence": "both locate the structure at 2 alone: there odd primes carry no mechanism, here Gauss sums and Stickelberger (which spread over several primes) explain nothing because 2 is totally ramified",
+    "kind": "kin",
+    "to": "K.cyclotomic.two_is_the_only_prime_with_structure"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.box_committee_sum",
+  "payoff": "The whole certificate-side squeeze rests on one named hypothesis, and that hypothesis is not a general-position fact.",
+  "provenance": [
+   {
+    "anchor": "**the 2-adic Stieltjes property (o026qr claim 12) implies R2 for every odd `N`**",
+    "commit": "db4cbb75",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "Integrality needs the whole torus structure: ablations of the chord law",
+    "commit": "95915346",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "`Box_{2s+1}(x) = Σ_c ((2s+1)/(2c+1))·C(s+c, 2c)·T^c`",
+    "commit": "c32387ee",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "`[X]` A Gauss-sum or `Γ₂` explanation of the accidents.",
+    "commit": "c32387ee",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "At stable levels the squeeze u >= 0 is a characteristic-2 inequality on one derivation, ord Lambda >= ord sigma_5 - 1, and for every odd N it follows from the 2-adic Stieltjes property, whose first two coefficients are proved. Integrality fails for random points and under any change of the chord law, so a proof must use the torus addition laws, not Gauss sums, Gamma_2 or Stickelberger.",
+  "status": "DERIV",
+  "verified_how": "the implication proved on the page (o026qp claims 105-122); the ablations measured (scratch jetR2 counts against perturbed models); the Gauss-sum closure a reading [D] with the Kummer/Morita factorisation of the Box coefficients checked for s < 300"
  },
  "K.cyclotomic.the_strengthened_safety_condition_is_false": {
   "concepts": [
@@ -2970,6 +3343,12 @@
     "commit": "94d592e8",
     "date": "2026-10-06",
     "file": "notes/DISCUSSION_core_readings_20261006.md"
+   },
+   {
+    "anchor": "Nonzero certificates are occasionally divisible by 3: 2 of 31 at level 32",
+    "commit": "531547b7",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
    }
   ],
   "read_depth": "NOTE",
@@ -3356,5 +3735,45 @@
   "statement": "'Skeleton' names three unrelated things: the six-point skeleton e_3(S_0) = z^2 y V^3 (1 + z^2) of the wall-pair programme, the four one-line identities that leave an empty residue at h = 8, and the framework's Vandermonde skeleton v(S_1) - 20 - E_min, the class-set part of the reflection certificate's excess. A citation must say which.",
   "status": "PROVED",
   "verified_how": "read at source: framework sections 94 and 115 against M.skeleton_identity and K.cyclotomic.the_skeleton_leaves_the_same_residue as banked."
+ },
+ "K.method.two_traces_are_called_the_trace_of_the_certificate": {
+  "concepts": [
+   "C.naming_guard"
+  ],
+  "domains": [
+   "D.cyclotomic"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.hole_form_kummer_trace"
+   },
+   {
+    "kind": "about",
+    "to": "M.refl4_trace_criterion_normalised"
+   },
+   {
+    "kind": "about",
+    "to": "Q.refl4_trace_never_vanishes"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.refl_certificate",
+  "payoff": "A citation of \"the trace criterion\" must say which trace: one is an iff, the other only sufficient.",
+  "provenance": [
+   {
+    "anchor": "`8G = −(−i)^N X^{−2} Π · Σ_{r=0}^{3} m(i^rX) T_{ζ_8}(i^rX)`",
+    "commit": "51dfe8c7",
+    "date": "2026-10-11",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Two different traces of the reflection certificate are in the corpus. The absolute trace Tr_{L/Q}(Z) is one alternating band sum and its nonvanishing is only sufficient for (Core_2); the relative trace over the cyclic quartic Kummer extension Q(zeta_2n)/Q(zeta_n/2) vanishes exactly when the certificate does.",
+  "status": "PROVED",
+  "verified_how": "both texts read: the hole form (Theorem 1 and its Kummer reading) here, and the normalised trace criterion of the refl4 draft (M.refl4_trace_criterion_normalised)"
  }
 }

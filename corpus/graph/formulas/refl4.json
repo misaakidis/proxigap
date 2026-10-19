@@ -336,6 +336,12 @@
     "commit": "8f02baab",
     "date": "2026-10-08",
     "file": "notes/DISCUSSION_core_readings_20261006.md"
+   },
+   {
+    "anchor": "Hence `G(X ∪ {x, −x}) = −(x² + x^{−2})² G(X)`.",
+    "commit": "51dfe8c7",
+    "date": "2026-10-11",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
    }
   ],
   "read_depth": "NOTE",
@@ -506,6 +512,12 @@
     "commit": "5e0ec476",
     "date": "2026-10-07",
     "file": "notes/DISCUSSION_core_readings_20261006.md"
+   },
+   {
+    "anchor": "- If the skeleton is `≡ 0 mod 8`, then `u = 0`, so `excess = skeleton ≤ B ≤ 2n − 36`.",
+    "commit": "015e443b",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
    }
   ],
   "read_depth": "NOTE",
@@ -1225,6 +1237,12 @@
     "commit": "8d5429f3",
     "date": "2026-10-08",
     "file": "notes/DISCUSSION_core_readings_20261006.md"
+   },
+   {
+    "anchor": "**Corollary 7.2 (the five-point lemma, binary proof).** `v(G_5) = n + 20 + E`",
+    "commit": "c8fc974a",
+    "date": "2026-10-11",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
    }
   ],
   "read_depth": "NOTE",
@@ -2728,6 +2746,18 @@
     "commit": "7a1a43b8",
     "date": "2026-10-04",
     "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   },
+   {
+    "anchor": "**`B₅ = Π_{i<j}(X_i + X_j)·2M₁/(X₀⋯X₄)⁸`**",
+    "commit": "03965084",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "Hence `ord R5 = 20` on every five-point set of exponents `≡ 1 mod 4`",
+    "commit": "85b1812f",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
    }
   ],
   "read_depth": "NOTE",
@@ -3579,6 +3609,18 @@
     "commit": "0d3780a5",
     "date": "2026-10-06",
     "file": "notes/DISCUSSION_core_readings_20261006.md"
+   },
+   {
+    "anchor": "`[P]` *Theorem A (Newton criterion).* For `f ∈ Z[x, 1/x]`",
+    "commit": "c49a4a70",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "`[P]` *One fixed polynomial.* In the Pell series of framework §60",
+    "commit": "333fec63",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
    }
   ],
   "read_depth": "NOTE",
@@ -3972,6 +4014,7 @@
    "G.smooth"
   ],
   "holds_when": "seeds; assumes the shallow orientation sits at order e + 1 whenever u > 0 ([M] 40/40); concerns even ties only; zero-pair transients (u up to 92 at 128) are not seeds and are carried by the induction. Table: e = 1: N = 7 at 64 max u 28, at 128 max u 68 = n/2 + 4 (W = 72 band), N = 9 at 64 max u 12; e = 2: N = 7 at 64 max u 68 = n + 4 (section-110 orbit), at 128 max 36, N = 9 at 64 max 0",
+  "killed_by": "015e443b",
   "kind": "INEQUALITY",
   "payoff": "Reduces lemma (U) to the single wall statement (W) and makes it uniform in N.",
   "provenance": [
@@ -3995,8 +4038,9 @@
    }
   ],
   "read_depth": "NOTE",
-  "standing": "LIVE",
+  "standing": "REFUTED",
   "status": "CONJ",
+  "superseded_by": "M.lift_part_linear_birth_bound",
   "symbols": {
    "G": "O.refl_certificate",
    "e": {
@@ -4008,7 +4052,8 @@
     "role": "lift part fe - sk"
    }
   },
-  "verified_how": "none as a proof (an extrapolation); harness experiments/o026mt_opening_of_exact_zero.py asserts the table"
+  "verified_how": "none as a proof (an extrapolation); harness experiments/o026mt_opening_of_exact_zero.py asserts the table",
+  "why_closed": "The cap u <= e n/2 + 4, read as lemma (U) u <= n + 4 uniformly in N, fails at seeds at their birth level from eleven points on: u = 140 at (64, 11) (excess 184 = 2n + 56, skeleton 44), u = 108 at (64, 13), u = 148 at (128, 27) (KUMMER_TRACE_POINT_FORM section 27.8 claims 1 and 6, harness o026qn, exhaustive at 64; the framework note section 178 carries the matching [X]: link (U) as stated holds for N <= 9 only). The seven- and nine-point data it was read from stand; the replacement is (U_lin), u <= c n on half-byte seeds."
  },
  "M.linked_pair_reduces_to_f_inf": {
   "area": "refl4",
@@ -4837,6 +4882,12 @@
     "commit": "11efa7e8",
     "date": "2026-10-11",
     "file": "notes/MOD_FOLD_PLANE_20261011.md"
+   },
+   {
+    "anchor": "`c_A = Σ_{B⊆A}(−1)^{|A−B|}W^B` is divisible by `(x^{n/2}+1)^{|A|}`.",
+    "commit": "208e7eb8",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
    }
   ],
   "read_depth": "NOTE",

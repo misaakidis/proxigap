@@ -603,6 +603,10 @@
   "gloss": "the certificate operator is the twisted inverse-Kummer part plus a filtration-raising remainder, so the certificate space is a convergent triangular recursion -- and the leading twisted-Kummer part carries ALL the detection at the ring level, the triangular corrections adding none",
   "name": "the twisted Kummer kernel"
  },
+ "C.two_adic_stieltjes": {
+  "gloss": "the S-fraction rho/s = r_1/(1 + g_1 s/(1 + g_2 s/(1 + ...))) of rho = F_odd/F_even of the centred boxcar points has every g_i of u-order >= 1: the interleaved committee-sum profile (ord sigma_1, ord tau_1, ord sigma_3, ord tau_3, ...) is strictly convex at every step (a tropical Hermite-Biehler interlacing). A positivity statement for a 2-adic moment problem, carried by the exact torus addition laws: it fails for random points and for linear digit models",
+  "name": "the 2-adic Stieltjes property"
+ },
  "C.two_horn_budget": {
   "gloss": "the operative budget is IMAGE-level, not family-level: the family excess grows about 3.2 bits per doubling while the image excess stays flat, so a bound on the kernel alone cannot close it and the fibre side is the other required half",
   "name": "the two-horn budget"

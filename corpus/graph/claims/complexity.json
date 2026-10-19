@@ -1,4 +1,49 @@
 {
+ "K.complexity.core2_at_fixed_n_points_is_a_finite_computation": {
+  "concepts": [
+   "C.carry_law",
+   "C.certify_absence"
+  ],
+  "domains": [
+   "D.complexity",
+   "D.cyclotomic"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "Q.core2"
+   },
+   {
+    "fence": "both say the accidents are a binary computation on the configuration's digits: computed at horizon 64 there, decidable per N at every level here",
+    "kind": "kin",
+    "to": "K.cyclotomic.level64_accidents_are_binary_rules"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.refl_certificate",
+  "payoff": "Per N, (Core_2) is a finite (if huge) computation; a proof for all N must still be uniform.",
+  "provenance": [
+   {
+    "anchor": "**The accident predicate is regular for each `N`",
+    "commit": "718e2868",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "level 32 all 1,024 configurations (excess 16 everywhere)",
+    "commit": "c1b6b358",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "For each fixed number N of points, the admissible digit strings whose certificate vanishes at their own level form a regular language, so (Core_2) at that N, birth levels included, is decidable by one finite computation. The automaton is astronomically large (Phi_5 alone has 8,602 monomials), and the excess itself is not finite-state.",
+  "status": "PROVED",
+  "verified_how": "proof on the page (G = 0 iff the wound counts are antipodally balanced, a condition read digit by digit with carry <= 8N); harness experiments/o026qo_lift_depth.py claims 31-32"
+ },
  "K.complexity.pte_is_the_barrier_on_both_sides": {
   "concepts": [
    "C.pte",

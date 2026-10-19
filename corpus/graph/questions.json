@@ -518,6 +518,19 @@
     "fence": "on chiral sets (Z1) is (Core_2)",
     "kind": "kin",
     "to": "Q.every_reflection_zero_is_a_mirror_pairing"
+   },
+   {
+    "kind": "about",
+    "to": "M.integer_polynomial_cyclotomic_nondivisibility"
+   },
+   {
+    "kind": "about",
+    "to": "M.frozen_excess_above_the_birth_window"
+   },
+   {
+    "fence": "the nonvanishing at the kink levels of fixed integer lifts, the only levels the freeze leaves open (2026-10-12)",
+    "kind": "kin",
+    "to": "Q.doubly_cancelling_kinks"
    }
   ],
   "provenance": [
@@ -533,7 +546,7 @@
     "file": "notes/lanes/drafts/DRAFT_refl4_20261002.md"
    }
   ],
-  "settled_by": "a proof of one of the equivalent forms: no vanishing pattern of Phi_{n_1} is realised by an admissible k (M.certificate_matching_theorem); E_k, O_k not both zero at 2 + c_{n/2} by induction along c_m^2 = 2 + c_{m/2}; or P_k not in (2^{L+1}, V_{n/8}) for a uniform L. A refutation is a characteristic-zero non-even certificate at M >= 4, first conductors (64,4), (64,8). STATUS 2026-10-06 (theorems lane Θ115, 9739a990): the reflection case is reduced by exact equivalences -- L1 the corner form at the two Pell poles (M.corner_form_at_the_pell_poles), L2 Parseval on the type's coset (M.core2_is_parseval_on_the_type_coset), L3 one test function per type -- and closed on relation-free, free-coordinate/loose-pair, uncharged, five-point and pure-hole-sum classes (K.cyclotomic.core2_is_proved_on_five_infinite_classes); the residue (rigid types with a charged short relation) is one statement read three ways [D] whose single missing theorem is Q.deep_face_forms_nonvanish. STATUS 2026-10-11 (CORE2_SHAPE_PROOF, MOD_FOLD_PLANE M1-M29): the quantitative route bounds the floor excess of seeds at their birth level, open as Q.seed_excess_bound ((ET)/(W*)); every level-64 accident is computed in binary. Not proved. STATUS 2026-10-11 (framework sections 115, 126-127, 132): (Core_2) holds on all 1,464,320 seven-point configurations at level 64 by a second independent census (content_census.py, 39 min), and the level-64 and level-128 censuses remain the only unconditional nonvanishing statements for seven points; the certificate's zeros on multisets are exactly those with two disjoint antipodal pairs, coincidences are not zeros (M.death_criterion); excess <= alpha n is free once G != 0 (M.max_modulus_depth_bound), so nonvanishing is the core and the constant is Q.refl_depth_bound.  STATUS 2026-10-08 (DISCUSSION_core_readings 0-48, banked 2026-10-19 by B8): restated on the chiral grid -- for every antipode-free D in mu_N with |D| odd >= 5, G(zeta_{4N} D) != 0 (20.1). The certificate is an explicit 4x4 Pfaffian for every odd N (M.pfaffian_form_of_the_reflection_certificate); forced zeros are axis-mirror pairings, so (Core_2) is 'no accidental zero' (K.cyclotomic.forced_zeros_are_axis_mirror_pairings, Q.every_reflection_zero_is_a_mirror_pairing). Three routes: A parking (horizon-free, closed on flat cosets, residue the uncharged-relation slices), B positivity (Q.archimedean_positivity_route), C digits (the horizon statements and (R') of Q.refl_depth_bound; characteristic 2 leaves only the horizon, K.cyclotomic.characteristic_two_leaves_only_the_horizon). The coarsest anomaly family is closed at every level. Not proved."
+  "settled_by": "a proof of one of the equivalent forms: no vanishing pattern of Phi_{n_1} is realised by an admissible k (M.certificate_matching_theorem); E_k, O_k not both zero at 2 + c_{n/2} by induction along c_m^2 = 2 + c_{m/2}; or P_k not in (2^{L+1}, V_{n/8}) for a uniform L. A refutation is a characteristic-zero non-even certificate at M >= 4, first conductors (64,4), (64,8). STATUS 2026-10-06 (theorems lane Θ115, 9739a990): the reflection case is reduced by exact equivalences -- L1 the corner form at the two Pell poles (M.corner_form_at_the_pell_poles), L2 Parseval on the type's coset (M.core2_is_parseval_on_the_type_coset), L3 one test function per type -- and closed on relation-free, free-coordinate/loose-pair, uncharged, five-point and pure-hole-sum classes (K.cyclotomic.core2_is_proved_on_five_infinite_classes); the residue (rigid types with a charged short relation) is one statement read three ways [D] whose single missing theorem is Q.deep_face_forms_nonvanish. STATUS 2026-10-11 (CORE2_SHAPE_PROOF, MOD_FOLD_PLANE M1-M29): the quantitative route bounds the floor excess of seeds at their birth level, open as Q.seed_excess_bound ((ET)/(W*)); every level-64 accident is computed in binary. Not proved. STATUS 2026-10-11 (framework sections 115, 126-127, 132): (Core_2) holds on all 1,464,320 seven-point configurations at level 64 by a second independent census (content_census.py, 39 min), and the level-64 and level-128 censuses remain the only unconditional nonvanishing statements for seven points; the certificate's zeros on multisets are exactly those with two disjoint antipodal pairs, coincidences are not zeros (M.death_criterion); excess <= alpha n is free once G != 0 (M.max_modulus_depth_bound), so nonvanishing is the core and the constant is Q.refl_depth_bound.  STATUS 2026-10-08 (DISCUSSION_core_readings 0-48, banked 2026-10-19 by B8): restated on the chiral grid -- for every antipode-free D in mu_N with |D| odd >= 5, G(zeta_{4N} D) != 0 (20.1). The certificate is an explicit 4x4 Pfaffian for every odd N (M.pfaffian_form_of_the_reflection_certificate); forced zeros are axis-mirror pairings, so (Core_2) is 'no accidental zero' (K.cyclotomic.forced_zeros_are_axis_mirror_pairings, Q.every_reflection_zero_is_a_mirror_pairing). Three routes: A parking (horizon-free, closed on flat cosets, residue the uncharged-relation slices), B positivity (Q.archimedean_positivity_route), C digits (the horizon statements and (R') of Q.refl_depth_bound; characteristic 2 leaves only the horizon, K.cyclotomic.characteristic_two_leaves_only_the_horizon). The coarsest anomaly family is closed at every level. Not proved. STATUS 2026-10-12 (KUMMER_TRACE_POINT_FORM sections 0-27.11): (Core_2) is one DC bin of a quartic Kummer trace (M.hole_form_kummer_trace) and a cyclotomic non-divisibility of one integer polynomial (M.integer_polynomial_cyclotomic_nondivisibility); for fixed integer lifts G != 0 at every level above lambda(J) <= 2D(J) (M.frozen_excess_above_the_birth_window), so accidents sit only at kinks in a short window (M.kink_cluster_criterion, M.half_turn_parity_lemma); lemma (F) closes e = 1 odd-attainment seed births at n >= 128; the seven-point level-128 census (6,731,712 certificates) has no zero; per N the question is decidable by one finite computation. Open: Q.doubly_cancelling_kinks (nonvanishing at kinks), Q.two_adic_stieltjes_property (the squeeze), Q.link_C_beyond_three_quarter_turn, and the linear birth bound (Q.seed_excess_bound). Not proved."
  },
  "Q.count_law_tie": {
   "about": [
@@ -702,6 +715,57 @@
    }
   ],
   "settled_by": "re-running the September section (|F| = 13 at h = 32, d = 16, j = 7; harness experiments/ns1003aw_tie_free.py) with the record reduced modulo zeta^h = -1 to exponents in [0, h) before the Hasse expansion, and comparing min_i(i + h v_2(r_i)) with the true valuation 49."
+ },
+ "Q.doubly_cancelling_kinks": {
+  "about": [
+   "O.integer_lift_polynomial",
+   "O.refl_certificate",
+   "M.half_turn_parity_lemma",
+   "M.kink_cluster_criterion",
+   "M.lemma_F_for_odd_attainment_seed_births"
+  ],
+  "asks": "At a kink of B_J at a seed birth, can the offset-n/2 group of Taylor terms have odd size while every smaller offset has even size (a doubly cancelling kink), and can such a kink be an accident? Equivalently the residue of R1: even attainment of the least five-point energy, e = 2 seeds, coincidence folds; and (DK): at an s = 3 seed birth with odd attainment, level n is not a kink.",
+  "buys": "the octave rule (O) at the kink levels, hence (Core_2)'s nonvanishing at every level for fixed lifts (the freeze covers every level above lambda(J)).",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.half_turn_parity_lemma"
+   },
+   {
+    "kind": "about",
+    "to": "M.kink_cluster_criterion"
+   },
+   {
+    "kind": "about",
+    "to": "M.lemma_F_for_odd_attainment_seed_births"
+   },
+   {
+    "fence": "the nonvanishing half of the reflection case at the only levels the freeze leaves open",
+    "kind": "kin",
+    "to": "Q.core2"
+   }
+  ],
+  "provenance": [
+   {
+    "anchor": "*Open for (R1):* why the offset-`n/2` group cannot have odd size",
+    "commit": "14edeb39",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "Open in R1: even attainment (equal residuals cancel; (F) must be replaced by a statement",
+    "commit": "accc0ded",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "**(DK)** At an `s = 3` seed birth where the least `E_as` is attained an odd number of times",
+    "commit": "3cb7c081",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   }
+  ],
+  "settled_by": "a structural reason why some layer of the half-turn recursion has an odd count (the coincidence of the kink pair's residual with the offset-n/2 group's residual), or lemma (F) extended to even attainment and e = 2 seeds. STATUS 2026-10-12: the first doubly cancelling kinks on record are at eleven points, level 64 (lifts 172, 444, 0; closeness 40, 48, 104), all nonzero; an accident at a kink needs Kummer closeness kappa = 3n/2 exactly; lemma (F) is proved for e = 1 odd-attainment births at n >= 128 and holds at 64 by census; all 240 odd-attainment s = 3 orbits at 64 have no kink."
  },
  "Q.dust_list": {
   "about": [
@@ -1052,6 +1116,57 @@
    }
   ],
   "settled_by": "SETTLED NEGATIVELY 2026-09-17, commit 41cae8c4, notes/LADDER_RUNGS_ANSWERED_20260917.md. Two corrections to this entry. (1) It is STALE: R426-O already proved the address-digit law AT RUNG 3, and 426-P/Q give the closed form subsuming the whole ladder, so the premise that the range was never touched is false. (2) There is no rung-by-rung structure to find: rungs 1, 2, 3 and every higher rung are ONE law, which is exactly why the question had no downstream. The law is e_j(T) = sum_nu (-1)^nu C(t-nu, j-nu) h_nu with h_nu = e_nu({1 - zeta^c}), an identity over Z verified on 1206 cells with 0 bad; since v(1 - zeta^c) = 2^{v_2(c)}, v(h_nu) is a greedy knapsack on the lowbit census. A TERMINOLOGY COLLISION cost the first pass and is recorded: rung here means the u-adic DIGIT, not safety(a), and most of the corpus's rung-3 hits are the other sense."
+ },
+ "Q.link_C_beyond_three_quarter_turn": {
+  "about": [
+   "O.box_committee_sum",
+   "M.no_carry_below_three_quarter_turn",
+   "M.witt_split_of_the_committee_sum"
+  ],
+  "asks": "Beyond skeleton 3n/4, does the certificate's committee sum S_1 meet no carry at its leading digit (link (C)): the mod-4 band law v_2(r_{i_0 - t}) >= 2 for t >= 3n/16 on the folded committee sum, equivalently (C_lin)/(C_sign) v(W_sign) > v(sigma^2) - n with margin n/4 + 8, or the Witt-tie lemma v(W_R - W_0) > v(sigma^2) - n?",
+  "buys": "true skeleton = carry-free skeleton everywhere, so the proved uniform law bounds the true skeleton by 2n - 36: the skeleton half of the linear birth bound.",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.no_carry_below_three_quarter_turn"
+   },
+   {
+    "kind": "about",
+    "to": "M.witt_split_of_the_committee_sum"
+   },
+   {
+    "fence": "link (C) supplies the skeleton half of the birth bound that question asks for",
+    "kind": "kin",
+    "to": "Q.seed_excess_bound"
+   }
+  ],
+  "provenance": [
+   {
+    "anchor": "**(C_lin).** Beyond `3n/4`, `r₁ ≥ sk − n + n/4 + 8` and `r₂ ≥ −8`.",
+    "commit": "c49a4a70",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "**(F′) `⟺ c_j(P) ≡ 0 mod 4` for every `j ∈ W",
+    "commit": "bf9e19cf",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "*Band law:* `v₂(r_{i₀−t}) ≥ 2` for `t ≥ 3n/16`",
+    "commit": "fc09143e",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "`[C]` **Witt-tie lemma.** `v(W_R − W₀) > v(σ²) − n`, with margin `n/4 + 8` beyond `3n/4`.",
+    "commit": "4ad6943d",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   }
+  ],
+  "settled_by": "a proof of the band law (a cross-committee mod-4 cancellation, not a per-pair statement) and of the T' Newton deficit below n; the Witt-tie lemma alone is circular at a tie. STATUS 2026-10-12: proved below 3n/4 (Theorem A, Proposition B); measured with margin >= n/4 + 8 on 1,126 configurations at 64 and 128; the binding carry is the sign carry at the eighth-turn chord level, never a collision (Theorem C2)."
  },
  "Q.mixed_stratum_reopens_the_answer_point": {
   "about": [
@@ -1627,6 +1742,10 @@
    {
     "kind": "about",
     "to": "M.refl4_trace_vanishes_on_68_orbits"
+   },
+   {
+    "kind": "about",
+    "to": "M.hole_form_kummer_trace"
    }
   ],
   "provenance": [
@@ -1636,7 +1755,7 @@
     "file": "notes/lanes/drafts/DRAFT_refl4_20261002.md"
    }
   ],
-  "settled_by": "the one-integer test over the Galois lane's exhaustive census at horizon 64 (all 1,464,320 seven-pair configurations, o026fz), requested in draft 98.3; a proof would need a reason the alternating band sum is never zero. CONTEXT 2026-10-06 (Θ93.3, Θ104.2, Θ111.3): every trace of Phi(k) itself to a subfield of K_0 vanishes identically (tau-oddness), so usable trace criteria live on G''/zeta^2; an accident makes the minimal polynomial of the rapidity psi_0 even, so each odd power trace Tr_{K_1^+/Q}(psi_0^{2j+1}) != 0 is a sufficient criterion (j = 0 is the orbit sum of the rapidities; M.certificate_lagrange_identity) -- a family beside the single integer asked about here.  ANSWERED 2026-10-04 (theorems Θ11.6, de778149; banked 2026-10-19 by B8): YES, it vanishes -- on 68 seven-pair orbits at horizon 64 (Galois lane's exhaustive scan, script not in the repository), where G''(zeta_128) != 0. The 2-adic lane's 328 samples had missed these orbits. So the one-integer reduction dies, as the buys line foresaw; (Core_2) itself is untouched (M.refl4_trace_vanishes_on_68_orbits).",
+  "settled_by": "the one-integer test over the Galois lane's exhaustive census at horizon 64 (all 1,464,320 seven-pair configurations, o026fz), requested in draft 98.3; a proof would need a reason the alternating band sum is never zero. CONTEXT 2026-10-06 (Θ93.3, Θ104.2, Θ111.3): every trace of Phi(k) itself to a subfield of K_0 vanishes identically (tau-oddness), so usable trace criteria live on G''/zeta^2; an accident makes the minimal polynomial of the rapidity psi_0 even, so each odd power trace Tr_{K_1^+/Q}(psi_0^{2j+1}) != 0 is a sufficient criterion (j = 0 is the orbit sum of the rapidities; M.certificate_lagrange_identity) -- a family beside the single integer asked about here.  ANSWERED 2026-10-04 (theorems Θ11.6, de778149; banked 2026-10-19 by B8): YES, it vanishes -- on 68 seven-pair orbits at horizon 64 (Galois lane's exhaustive scan, script not in the repository), where G''(zeta_128) != 0. The 2-adic lane's 328 samples had missed these orbits. So the one-integer reduction dies, as the buys line foresaw; (Core_2) itself is untouched (M.refl4_trace_vanishes_on_68_orbits). CONTEXT 2026-10-11 (KUMMER_TRACE_POINT_FORM Theorem 1): a RELATIVE trace does decide (Core_2) -- the trace over the cyclic quartic Kummer extension Q(zeta_2n)/Q(zeta_n/2) of a window times a Cayley unit vanishes iff G does (M.hole_form_kummer_trace) -- but its terms cancel as deeply as the certificate; the absolute trace asked about here stays a sufficient criterion only (K.method.two_traces_are_called_the_trace_of_the_certificate). No single odd modulus certifies G either: 2 of 31 nonzero certificates at level 32 are divisible by 3.",
   "status_note": "Answered in the negative for the reduction, 2026-10-04 (theorems Θ11.6, de778149): the alternating band sum vanishes on 68 seven-pair orbits at n = 64, by the Galois lane's exhaustive scan, while G'' != 0 on all 45,760 orbits there. The trace criterion stands as a sufficient implication but cannot be the route; (Core_2) is untouched."
  },
  "Q.refl_depth_bound": {
@@ -1900,6 +2019,14 @@
     "fence": "the quantitative (excess-bound) route to the same nonvanishing",
     "kind": "kin",
     "to": "Q.core2"
+   },
+   {
+    "kind": "about",
+    "to": "M.half_turn_parity_lemma"
+   },
+   {
+    "kind": "about",
+    "to": "M.lift_part_linear_birth_bound"
    }
   ],
   "provenance": [
@@ -1928,7 +2055,7 @@
     "file": "notes/MOD_FOLD_PLANE_20261011.md"
    }
   ],
-  "settled_by": "a proof of (W*) for all p, or of (ET) directly. STATUS 2026-10-11: (W*) holds [T] on all 315 seed representatives at 64 and 7,500 sampled certificates at 128, exhaustively for two pairs (7,168 at 64, 177,152 at 128); two pairs: the same-handed half is proved given (K) (M27), the opposite-handed half reduces to one F_2 cell -- column ord M of Theta, [T] 0 at every tie computed (M29); the mixed wall (R) is proved in the carry-free model (M26) and rests on (T194^2) in the true ring; three pairs and uniformity in N open (the corner route gives only v(G) <= v(Delta_full) + (p - e) n/2). The framework notes keep (ET)/(W*) open through 2026-10-18."
+  "settled_by": "a proof of (W*) for all p, or of (ET) directly. STATUS 2026-10-11: (W*) holds [T] on all 315 seed representatives at 64 and 7,500 sampled certificates at 128, exhaustively for two pairs (7,168 at 64, 177,152 at 128); two pairs: the same-handed half is proved given (K) (M27), the opposite-handed half reduces to one F_2 cell -- column ord M of Theta, [T] 0 at every tie computed (M29); the mixed wall (R) is proved in the carry-free model (M26) and rests on (T194^2) in the true ring; three pairs and uniformity in N open (the corner route gives only v(G) <= v(Delta_full) + (p - e) n/2). The framework notes keep (ET)/(W*) open through 2026-10-18. STATUS 2026-10-12 (KUMMER_TRACE_POINT_FORM section 27.8): the (W*) inequality holds on kinks with a least odd offset o* <= n/2 (M.half_turn_parity_lemma); the birth-level excess passes 2n - 16 from eleven points on (184 at (64, 11), >= 344 at (128, 27)), so the uniform lift cap u <= n + 4 is refuted (M.lift_part_order_bound closed) and only a birth bound linear in n is hoped for: (U_lin) u <= c n on half-byte seeds (M.lift_part_linear_birth_bound); the skeleton half is <= 2n - 36 wherever the uniform law is proved (M.uniform_law_W_even); u = 0 on byte-aligned skeletons [T]."
  },
  "Q.sr_square_root_lemma": {
   "about": [
@@ -2110,6 +2237,51 @@
   ],
   "settled_by": "Computation for any named prime — absence is decidable. Prime-intrinsic form: p does not divide Res(x^{n/2}+1, e(x)) for every nonzero ternary e of weight <= n/4. STATUS 2026-10-18: the norm bound covers signed weight <= 15 only at level 256 for 256-bit primes (M.level128_prime_ideal_lambda1); O3/TIV at BLS12-381 (no ternary vector of weight <= 64 in (r, zeta_256 - g)) remains a ~2^84-node enumeration on a BKZ-40 basis, and the Hoelder cut and BKZ-60 basis that cut (star') by ~2^15 have not been tried on it (closing-proof assembly 5.2). STATUS 2026-10-19 (fold-clock 46-49, 57.6, round-note 173): on AVERAGE it is settled in a stronger form -- for all but 2^-24.7 of the admissible primes in [2^252, 2^256) the prime ideal contains no nonzero ternary vector on the half-system at any weight <= 128 (M.strong_linear_theorem, harness o026uf). At r itself it stays undecided: lambda_1(p_r)^2 >= r^{1/64} = 15.8 rigorously excludes support < 16; BKZ-40 (93 s) reaches norm^2 366 with no ternary vector (Gaussian heuristic 124, LLL 1226), the block-50 line was never appended; heuristic existence probability 2^-52. A G6K sieve at dimension 128 (~2^37 operations, ~25 GB) would exhibit a ternary vector but cannot certify absence (unpruned enumeration is infeasible): 'decidable in principle, unprovable in practice'. Equivalent elementary form: mean over the 2^247 cosets C of mu_256 of prod_{x in C} cos^2(pi x/r) <= 1.25 * 2^-128 (fold-clock 46.2)."
  },
+ "Q.two_adic_stieltjes_property": {
+  "about": [
+   "O.box_committee_sum",
+   "M.two_adic_stieltjes_property",
+   "M.stieltjes_implies_the_squeeze"
+  ],
+  "asks": "For the centred boxcar points of a chiral class set, does every S-fraction coefficient g_i of rho = F_odd/F_even have u-order >= 1 (the 2-adic Stieltjes property; equivalently strict interlacing of the sigma- and tau-slopes, a tropical Hermite-Biehler property)?",
+  "buys": "the squeeze u >= 0 (R2) for every odd N, hence the lower half of the lift side of the (Core_2) bridge.",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.two_adic_stieltjes_property"
+   },
+   {
+    "kind": "about",
+    "to": "M.stieltjes_implies_the_squeeze"
+   },
+   {
+    "fence": "the squeeze is the lower half of the lift part u that the seed-birth bound caps from above",
+    "kind": "kin",
+    "to": "Q.seed_excess_bound"
+   }
+  ],
+  "provenance": [
+   {
+    "anchor": "**2-adic Stieltjes property:** for centred Box points, every S-fraction coefficient `g_i` has `u`-order `≥ 1`.",
+    "commit": "4e90a416",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "**So R2 at `N = 7` and `N = 9` follows from the single conjecture o026qr claim 12**",
+    "commit": "fdedcbcb",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "**Tangent gluing.** For any split `K = A ⊔ B`, `ρ_K = (ρ_A + ρ_B)/(1 + Sρ_Aρ_B)`",
+    "commit": "531547b7",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   }
+  ],
+  "settled_by": "an order statement for the S-fraction of the tangent sum (rho_0 + rho_1)/(1 + S rho_0 rho_1) -- a 2-adic Lambert addition theorem -- carried up the 2-adic tree with the interleaved profile; or a counterexample among centred Box points. STATUS 2026-10-12: g_1 >= 1 and g_2 >= 1 proved; g_3 >= 1 is equivalent to the seven-point squeeze; no failure on about 16,800 sets; fails for random points and digit models."
+ },
  "Q.two_tiv_characterisations": {
   "about": [
    "O.TIV",
@@ -2213,6 +2385,10 @@
    {
     "kind": "about",
     "to": "M.cyclotomic_balance_criterion"
+   },
+   {
+    "kind": "about",
+    "to": "M.antipodal_pair_cyclotomic_multiplicity"
    }
   ],
   "provenance": [
@@ -2228,7 +2404,7 @@
     "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
    }
   ],
-  "settled_by": "classifying the vanishing patterns of Phi_7 -- equivalently Theta5.2's finite lattice problem: no lattice Lambda in Z^7 generated by box vectors, free of every e_l - e_i, carries a deep-hole or linked vector for every one of the 21 pairs. STATUS 2026-10-04 (later): Phi_7 is now computed exactly (draft 99, 21788e8d: 442,514 monomials in the box [-4,4]^7, l1-norm 3*2^26, every exponent sum 2 mod 4; no single small relation kills it, the antipodal pair collapsing it to 25,806 monomials, the merge rule). Rank one and rank two are proved for seven pairs (Theta5.3, Theta5.6 by support counting), so every sporadic family has rank >= 3; the near-certificates lie on a rank-four lattice family (Theta5.6' correction); rank three is open, ranks four-five beyond conductor 128 and six-seven below the index bound remain -- a finite problem in the merged coefficients. Quantitative form proposed (Theta10): v(G'') <= v(product of the merge divisors) + B, a 2-adic Lojasiewicz inequality with exponent one; the digit bound d_max(n_1) is finite per n_1 (Lucas L19) but unproved without exception. STATUS 2026-10-06 (Θ75.4, Θ77.4, Θ82, Θ115): a type with a free coordinate or a loose pair has only degenerate vanishing patterns (the antipodal witness, by induction from n_1 - 2, hole proviso); a type whose short relations are all uncharged never vanishes (top harmonic = pair correlation, M.uncharged_top_harmonic); a linked pair e_j + 3e_l of nontrivial character is loose and of trivial character reduces to F_inf of the other n_1 - 2 points (M.linked_pair_reduces_to_f_inf). The residue is the rigid types with a charged relation: Q.deep_face_forms_nonvanish. STATUS 2026-10-10 (framework sections 126-127): coincident points x_a = x_b are inadmissible but NOT zeros of Phi_5, Phi_7 (20/20); a float check of the simplest positive-dimensional cosets (128 rotation cosets x_2 = zeta_128^c x_1, 128 sum-type cosets x_2 = zeta_128^c/x_1, two-pair rotation cosets) finds only the antipodal ones in V(Phi_5) and V(Phi_7); higher-dimensional relations untested. The merge rule is now M.antipodal_merge_rule.  STATUS 2026-10-04/05 (theorems Θ11.6-Θ60, banked 2026-10-19 by B8): closed shapes -- two-block families vanish only on merge components (Kronecker), block-balanced lattices with a pair or two singleton blocks, same-sign 4+3 and 3+3+1 at seven points, rank-one lattices (K.cyclotomic.merge_rigidity_is_proved_for_block_balanced_and_two_block_families). Retracted on the way (Θ18.6): the mu_16 reduction of block points as a general linked-lattice theorem, 'Klein-free => receded factors nonzero' (M.klein_free_receded_factors_nonvanish), and the slicing-coverage dichotomy merge-or-block-balanced (a merge-free linked flat c = (1,1,2,2,4,4,5) exists, not K_n-realisable). Named residue: the realisable killed-flat lemma (either block-balanced, or a surviving face direction, or a 4v violating the augmentation lemma), which needs factor-specific cyclotomic balance and the next coefficient on each exceptional balance. The slicing induction is unconditional at seven points (Θ29.2, base (Core_2)_5); Θ60.2 conjectures no positive-dimensional torsion coset in Z(G''_{n_1}) for n_1 >= 7 -- read literally false (two disjoint antipodal pairs reduce Phi_7 to Phi_3 = 0), intended as 'none meeting the admissible set'."
+  "settled_by": "classifying the vanishing patterns of Phi_7 -- equivalently Theta5.2's finite lattice problem: no lattice Lambda in Z^7 generated by box vectors, free of every e_l - e_i, carries a deep-hole or linked vector for every one of the 21 pairs. STATUS 2026-10-04 (later): Phi_7 is now computed exactly (draft 99, 21788e8d: 442,514 monomials in the box [-4,4]^7, l1-norm 3*2^26, every exponent sum 2 mod 4; no single small relation kills it, the antipodal pair collapsing it to 25,806 monomials, the merge rule). Rank one and rank two are proved for seven pairs (Theta5.3, Theta5.6 by support counting), so every sporadic family has rank >= 3; the near-certificates lie on a rank-four lattice family (Theta5.6' correction); rank three is open, ranks four-five beyond conductor 128 and six-seven below the index bound remain -- a finite problem in the merged coefficients. Quantitative form proposed (Theta10): v(G'') <= v(product of the merge divisors) + B, a 2-adic Lojasiewicz inequality with exponent one; the digit bound d_max(n_1) is finite per n_1 (Lucas L19) but unproved without exception. STATUS 2026-10-06 (Θ75.4, Θ77.4, Θ82, Θ115): a type with a free coordinate or a loose pair has only degenerate vanishing patterns (the antipodal witness, by induction from n_1 - 2, hole proviso); a type whose short relations are all uncharged never vanishes (top harmonic = pair correlation, M.uncharged_top_harmonic); a linked pair e_j + 3e_l of nontrivial character is loose and of trivial character reduces to F_inf of the other n_1 - 2 points (M.linked_pair_reduces_to_f_inf). The residue is the rigid types with a charged relation: Q.deep_face_forms_nonvanish. STATUS 2026-10-10 (framework sections 126-127): coincident points x_a = x_b are inadmissible but NOT zeros of Phi_5, Phi_7 (20/20); a float check of the simplest positive-dimensional cosets (128 rotation cosets x_2 = zeta_128^c x_1, 128 sum-type cosets x_2 = zeta_128^c/x_1, two-pair rotation cosets) finds only the antipodal ones in V(Phi_5) and V(Phi_7); higher-dimensional relations untested. The merge rule is now M.antipodal_merge_rule.  STATUS 2026-10-04/05 (theorems Θ11.6-Θ60, banked 2026-10-19 by B8): closed shapes -- two-block families vanish only on merge components (Kronecker), block-balanced lattices with a pair or two singleton blocks, same-sign 4+3 and 3+3+1 at seven points, rank-one lattices (K.cyclotomic.merge_rigidity_is_proved_for_block_balanced_and_two_block_families). Retracted on the way (Θ18.6): the mu_16 reduction of block points as a general linked-lattice theorem, 'Klein-free => receded factors nonzero' (M.klein_free_receded_factors_nonvanish), and the slicing-coverage dichotomy merge-or-block-balanced (a merge-free linked flat c = (1,1,2,2,4,4,5) exists, not K_n-realisable). Named residue: the realisable killed-flat lemma (either block-balanced, or a surviving face direction, or a 4v violating the augmentation lemma), which needs factor-specific cyclotomic balance and the next coefficient on each exceptional balance. The slicing induction is unconditional at seven points (Θ29.2, base (Core_2)_5); Θ60.2 conjectures no positive-dimensional torsion coset in Z(G''_{n_1}) for n_1 >= 7 -- read literally false (two disjoint antipodal pairs reduce Phi_7 to Phi_3 = 0), intended as 'none meeting the admissible set'. STATUS 2026-10-12 (KUMMER_TRACE_POINT_FORM): the degenerate patterns are explained in two lines by the hole form -- the Cayley factors of an antipodal pair multiply to 1 and the window is blind to it, so G(X u {x, -x}) = -(x^2 + x^{-2})^2 G(X); in one variable the exact zeros are the cyclotomic factors (x^m + 1)^{e_m} of B_J with e_m = 2, 1, 0, 0 for s = 1, 3, 5, > 5 singles [T] (lower bound [P]); the only-if at s >= 5 is (Core_2) for s points (M.antipodal_pair_cyclotomic_multiplicity)."
  },
  "Q.which_floor_assumption_failed": {
   "about": [

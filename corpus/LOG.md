@@ -6990,3 +6990,181 @@ The prize is not proved.
    - §46 + §45.4.
 4. **The merge rule is held by two nodes.** `M.antipodal_merge_rule` and `M.antipodal_pair_is_a_shear` both hold it, the shear refining the rule. I attested to both, split by form. This deviates slightly from the brief's "attest onto the shear".
 5. **Two identifications are left as readings.** `O.refl_char2_shadow`'s identification with the discussion lane's σ(X), and the receded face against the hole-free Pfaffian, are `kin` only. A one-line normalisation check in the notes would upgrade either to `equivalent-to`.
+
+---
+
+## Batch 104 — 2026-10-19: gap backfill 6, merge of banker B7 — the Kummer trace and point form (2026-10-11/12)
+
+**Applied at merge (coordinator).** B7 staged while B5 (batch 99) was unmerged and held its links to B5's ids aside; applied here: the Gram identity `implies` the Vandermonde-sum law (`M.vandermonde_sum_law` upgraded MEASURED → PROVED, `333fec63`), B5's tombstone `M.excess_bound_2n_minus_16_every_N` attested with claim 6 rather than minted twice, and seven `kin` links (U_lin ↔ Lemma U, Theorem U ↔ Lemma S, the dilation law ↔ the dilation identity and the octave rule, committee orders ↔ the multiplicity of one, the cyclotomic multiplicity ↔ the merge rule, the box committee sum ↔ the Vandermonde skeleton). **A node from this backfill refuted inside it:** B9's `M.lift_part_order_bound` (`u ≤ n + 4` uniformly, LIVE CONJ since batch 98) is REFUTED by the exhaustive birth-level rows (`u = 140` at `(64, 11)`, `108` at `(64, 13)`, `148` at `(128, 27)`; `015e443b`; framework §178's matching [X]); successor `M.lift_part_linear_birth_bound`. Nothing rested on it. Same lesson as batch 96: a CONJ banked from one lane can be closed by the next lane's [X].
+
+
+**Source.** `notes/KUMMER_TRACE_POINT_FORM_20261011.md`, all of it (§0–§27.11, 2026-10-11/12, about 160 commits `51dfe8c7 … accc0ded`), through digests KU-A (lines 1–3622) and KU-B (lines 3623–end). Two anchors point into `notes/ANTIPODAL_POSITIVITY_20261012.md` (`1e5d4b63`), which owns some retractions. Every provenance tuple carries an anchor that resolves in its blob. All 205 digest anchors were re-pinned before building; `apply_staging.py --anchors` exits 0, and a planted bad anchor and a planted dangling edge were both caught, so the check is live. All nodes are `read_depth: NOTE`. I re-read these myself: §0, Theorem 1 with its Kummer reading, §8, the Theorem U statement and status, §27.8's opening (units, rows, claim 6), the freeze and top-law blocks, the half-turn lemma with its (W*) sentence, the Pauli-count block, the §27.10 index, and framework §§60 and 178 for the cross-references. Formula area `kummer`. Builder: `SCRATCH/work_B7/build.py`.
+
+**One object, two notations.** The note's `G = Φ_N(x_1, …, x_N)` is the reflection certificate, `Φ = 2G''` of `O.refl_certificate` up to a unit, so `v(G) = v(G'') + n`. Its `N` is `n_1`. This is the same identification B9 made for CORE2 and MOD_FOLD, so every formula binds `G` to the existing object. Two new objects were needed:
+- `O.integer_lift_polynomial` (`B_J`). This is the one-variable integer polynomial at *unreduced* integer lifts. The freeze, the kink criterion, the half-turn lemma, lemma (F) and the tropical FRI rule are all stated on it.
+- `O.box_committee_sum` (`σ_m`, `τ_m`, `U_5` of the boxcar points over F₂). This is the polynomial whose order is the skeleton.
+
+**Banked: 2 objects, 1 concept, 39 formulas (1 a tombstone on arrival), 8 claims, 3 questions, 14 steps, 8 attestations, 7 edges on existing nodes, 4 question updates, 1 closure of a pre-existing node.**
+
+- *Concept.* `C.two_adic_stieltjes`. No registered concept carried an S-fraction or positivity mechanism. The nearest ones are `C.mahler_moments` (moments) and `C.newton_polygon` (convexity), and neither is the interlacing.
+- *The Kummer trace (§§0–9), 5 formulas.*
+  - `M.hole_form_kummer_trace`: G is the trace over the cyclic quartic Kummer extension Q(ζ_2n)/Q(ζ_n/2). G = 0 iff y₀ = 0.
+  - `M.window_four_power_sums`, which `substitutes-into` the hole form.
+  - `M.point_form_cauchy_weights`.
+  - `M.five_point_hole_frame_closed_form`. It has a step to `M.five_pair_factorisation` via `C.kummer`. That is a third, binary route to the five-point law, independent of the Pfaffian and Taylor routes.
+  - `M.integer_polynomial_cyclotomic_nondivisibility`: (Core₂) ⟺ s^{n/4} + 1 ∤ Φ_a(s). There is a step from the hole form via `C.deck_descent`.
+- *The characteristic-2 skeleton machine (§§10–27.7), 13 formulas.*
+  - Building blocks:
+    - `M.char2_staircase_hankel_form`: Lemma A, the three-term identity and condensation.
+    - `M.fold_parent_square_plus_sine`: the master identity, with the chord law and the trigonometric dictionary.
+    - `M.atom_law_submask_expansion`.
+    - `M.valuated_code_weight`: Lucas weight, W_even, and the accident split.
+    - `M.cherry_closed_floor`.
+    - `M.restriction_ideal_of_openings`.
+  - Laws:
+    - `M.square_wave_law_seven_points` (Theorem U, two proofs; its `holds_when` carries the N = 9 and N = 17 failures).
+    - `M.uniform_law_W_even` (PROVED under an odd least-family count; the general case is CONJ in `holds_when`).
+    - `M.skeleton_dilation_law` (one fold doubles the skeleton and adds the sine bit).
+    - `M.box_order_equals_geometric_order` ((Γ), CONJ, with Theorem 27.18 and the Lucas formula proved).
+  - The squeeze side:
+    - `M.committee_sum_moment_collapse`.
+    - `M.committee_sum_order_is_a_root_multiplicity`.
+    - `M.tropical_committee_gluing` (MEASURED: its proof lemma was refuted).
+- *The bridge, lift side (§27.8), 6 formulas.*
+  - `M.lift_part_linear_birth_bound`: (U_lin), CONJ with the rows as evidence.
+  - `M.lift_flag_chain`.
+  - `M.excess_is_the_distance_to_one_root`.
+  - `M.quarter_turn_pair_trichotomy`.
+  - `M.cos_sin_gram_minus_skeleton_square`.
+  - `M.weighted_single_cluster_law`: tombstone, REFUTED, killed by `bd96c6e7`.
+- *R2, the squeeze in characteristic 2, 5 formulas.*
+  - `M.squeeze_stabilises_to_char2`: u = d(J), and B/2 = x u^{2N+1} Λ².
+  - `M.two_adic_stieltjes_property` (CONJ, with evidence and an explicit "fails for random points").
+  - `M.first_stieltjes_coefficients_integral` (g₁, g₂ proved; it `specializes` the conjecture).
+  - `M.stieltjes_implies_the_squeeze` (the implication is proved for every odd N).
+  - `M.twist_is_the_euler_derivative` ((Tw-formal) is a theorem).
+- *R1 and the certificate polynomial, 8 formulas.*
+  - `M.certificate_mod2_is_a_pell_wronskian` (top law, given the §60 degree structure, as the note says).
+  - `M.frozen_excess_above_the_birth_window`.
+  - `M.kink_cluster_criterion`.
+  - `M.half_turn_parity_lemma`.
+  - `M.antipodal_pair_cyclotomic_multiplicity` (MEASURED; the lower bound is proved).
+  - `M.lemma_F_for_odd_attainment_seed_births` (proved at n ≥ 128).
+  - `M.tropical_fri_rule`.
+- *Link (C), 3 formulas.* `M.no_carry_below_three_quarter_turn` (Theorem A, Proposition B, Corollary T), `M.witt_split_of_the_committee_sum`, `M.char2_collision_identity` (Theorem C2).
+- *Claims (8).* One per section group:
+  - `K.cyclotomic.the_kummer_trace_forms_keep_the_cancellation`
+  - `K.cyclotomic.the_skeleton_half_closes_and_the_lift_half_does_not`
+  - `K.cyclotomic.the_lift_part_is_no_determinant_carry_or_quadratic_form`
+  - `K.cyclotomic.no_symmetry_separates_the_root_from_the_root_of_unity`
+  - `K.cyclotomic.the_squeeze_reduces_to_the_two_adic_stieltjes_property`
+  - `K.cyclotomic.kink_accidents_are_confined_and_odd_attainment_births_are_closed`
+  - `K.complexity.core2_at_fixed_n_points_is_a_finite_computation`
+  - `K.method.two_traces_are_called_the_trace_of_the_certificate` (the naming hazard the readers flagged)
+- *Questions (3 new).* These are the note's three named open fronts that no existing question covered.
+  - `Q.doubly_cancelling_kinks`: R1's residue, (DK), and nonvanishing at kinks.
+  - `Q.two_adic_stieltjes_property`.
+  - `Q.link_C_beyond_three_quarter_turn`: the band law, (C_lin)/(C_sign), Witt-tie.
+- *Updated, not duplicated.* Four questions got dated STATUS or CONTEXT appends: `Q.core2`, `Q.seed_excess_bound`, `Q.vanishing_patterns_of_phi7` and `Q.refl4_trace_never_vanishes`.
+  - (U_lin) and the uniform-in-N lift question went into `Q.seed_excess_bound`, not into a new question.
+  - The early [C]s of §5 (a ramification-break bound for Tr_{K/k}; the octave rule through the octic extension) were superseded in method by §27.8 within a day. They are carried in the hole form's `holds_when`/payoff and not minted.
+
+**Closed: one pre-existing node.**
+- `M.lift_part_order_bound` (B9, merged in batch 98, LIVE CONJ: "u ≤ e·n/2 + 4 at a seed's birth … lemma (U) u ≤ n + 4 uniformly in N") is now **REFUTED**.
+  - `killed_by` is `015e443b` and `superseded_by` is `M.lift_part_linear_birth_bound`.
+  - The note's exhaustive level-64 rows are each "a seed at its birth level" (I read the table at the source).
+  - They give u = 140 at (64, 11), 108 at (64, 13) and 148 at (128, 27).
+  - Claim 6 marks "(U) u ≤ n + 4" `[X]` for N ≥ 11, and the framework note's §178 carries the matching `[X]` ("Link (U) as stated, u ≤ n + 4, holds for N ≤ 9 only").
+  - The seven- and nine-point data the bound was read from stand.
+  - Nothing rests on it by a support edge (checked: there are no incoming edges or steps; `Q.seed_excess_bound` lists it only in `about`).
+
+**Attested, not minted (restatements found in the confrontation).**
+
+| existing node | restated at |
+|---|---|
+| `M.antipodal_pair_is_a_shear` | Cor 2.1, `G(X ∪ {x, −x}) = −(x² + x^{−2})²G(X)`. (x² + x^{−2})² = h² with h = 2 − η², "in two lines" from the hole form |
+| `M.committee_parity_law` | Cor 7.2, the binary proof of v(G₅) = n + 20 + E |
+| `M.byte_field_alignment` | §27.8 alignment law: u ≡ skeleton mod 8, and u = 0 on aligned skeletons. This is the same law, proved through the quarter turn's channel lemma instead of term by term |
+| `M.horizon_valuation_reduced` | Theorem A (Newton criterion, `c49a4a70`) and the "one fixed polynomial" Newton form (`333fec63`) |
+| `M.five_pair_factorisation` | ten-chord divisibility, B₅ = Π(X_i + X_j)·2M₁/(X₀⋯X₄)⁸ with the same 452-term cofactor; the char-2 R₅ with ord 20 |
+| `M.open_pair_decomposition` | lemma (F)'s Möbius inversion c_A = Σ_{B⊆A}(−1)^{\|A−B\|}W^B around the antipodal locus |
+| `K.cyclotomic.two_is_the_only_prime_with_structure` | no single odd modulus certifies G (2 of 31 nonzero certificates at level 32 are divisible by 3) |
+| `K.cyclotomic.refl4_target_is_the_point_not_the_annulus` | the exhaustive level-64 rows, N = 7…15: no certificate vanishes |
+
+**Confrontations that changed a decision.**
+1. *The (W*) link B9 asked for.* Line 5204 says the half-turn lemma "proves the inequality of (W*) of §178" on kinks with a least odd offset o* ≤ n/2. Framework §178 itself has no displayed (W*). It is the campaign's name, and B9's `M.W_star_seed_cap` is that statement.
+   - I banked `M.half_turn_parity_lemma —refines→ M.W_star_seed_cap`, with the note's sentence as provenance.
+   - `verified_how` says plainly that reading "polygon value" as "depth of the fully open piece" is the note's identification, not mine.
+   - `Q.seed_excess_bound` gets an `about` edge and a STATUS append.
+2. *Two traces.* `M.refl4_trace_criterion_normalised` is Tr_{L/Q}(Z): one integer, a sufficient condition. The hole form is Tr_{K/k} over the quartic Kummer extension, and it is an iff.
+   - The separation is written into the hole form's `holds_when` (an explicit NOT), on a `kin` edge with a fence, and in a `K.method` naming claim.
+   - `Q.refl4_trace_never_vanishes` gets CONTEXT, not a change of question.
+3. *"Excess".* It is the 2-adic depth v(G) − (4N + n + E_min), NOT `O.Exc`. Every formula that uses it says so in `holds_when`.
+   - I did not mint an excess, skeleton or lift-part object. `M.committee_parity_law` already defines fe = sk + u.
+   - B5's `O.depth_excess` and `O.vandermonde_skeleton` are pending. B5's `K.method.two_results_are_called_excess` / `…_skeleton` will cover the overload.
+   - `O.box_committee_sum` is the polynomial, not the integer depth, and its NOT line says so.
+4. *Theorem U and its own retraction.* The note proves the square-wave law at N = 7 and refutes it at N = 9 and N = 17. One node carries both. The counterexamples are in `holds_when`, the repair W_even is its own node, and there is no tombstone, because the law is true where it is stated.
+5. *The tropical gluing is MEASURED, not PROVED.* `M.tropical_committee_gluing` was going to rest on the weighted single-cluster law (o026qp claim 139). The note itself refutes claim 139, which makes claim 140 `[X]` as a proof. So the gluing is banked MEASURED with evidence, and claim 139 is a tombstone.
+   - The tombstone exists because the weighted law is the obvious lemma to reach for again.
+   - It names the surviving corrected law (even clusters; Frobenius-power weights) and the sibling retractions: claim 171's node inequality, claim 167's S_k bound, claim 157's [P] part.
+6. *Fold-time doubling (o026qr claim 14).* ANTIPODAL_POSITIVITY (A2) retracted the reading "gap doubles under k → 2k − 1". It is written as a NOT in `M.skeleton_dilation_law`'s `holds_when`, with the A2 anchor, rather than as a tombstone. The exact statement J → 2J is the node itself.
+7. *Conditional proofs are labelled as such.* The top law is `[P]` only given framework §60's Pell-form degree structure, which was checked on 15 random sets. I kept it PROVED and wrote the hypothesis into `holds_when`, because it is the note's own `[P]`. The same holds for lemma (F) (proved at n ≥ 128; census at 64) and for `M.excess_is_the_distance_to_one_root`. The last one is `[P]` only given measured term depths, so it is banked MEASURED.
+
+**The same mechanism under several names (new links).**
+
+| mechanism | costumes | link |
+|---|---|---|
+| certificate = fixed integer polynomial at a root of unity | V_{n/8}(c) ∤ P_k(c) (Lucas–Lehmer, 10-04); Res_z(g_K, z^{n/2} − i) (CORE2, 10-08); s^{n/4} + 1 ∤ Φ_a(s) (hole frame, 10-11); Φ_{2n} ∣ B_J (10-12) | `kin` ×2 + object `O.integer_lift_polynomial` |
+| a Galois trace of a fixed product | quadratic trace q₂τq₁ + norm (`M.certificate_norm_times_trace`); quartic Kummer trace (here); absolute trace (sufficient only) | `kin` ×2 with fences, `K.method` claim |
+| min-plus gluing with a j(m − j) cross term, parity of minimisers | committee energies (`M.tile_tree_adder`); merge tree (`M.merge_rule_min_plus_parity`); committee-sum orders (here) | `kin` ×3 |
+| order of the seed's zero (5 − s)/2 | quarter-turn pairs that may stay open (`M.seed_order_of_zero`); multiplicity of x^m + 1 in B_J (here); openings forced in char 2 (Lemma 24.1) | `kin` ×2 |
+| inclusion–exclusion over open pairs | `M.open_pair_decomposition` (MOD_FOLD); lemma (F)'s Möbius inversion (here) | attestation + `kin` |
+| δ-ring / Frobenius lift x → x² | octave law of the true certificate (`M.frobenius_lift_octave_law`); carry layer W = δ(σ) of the committee sum; exact Frobenius J → 2J of the skeleton | `kin` ×2 |
+| characteristic-2 square plus a collision layer | (−1)^j e_j² + 2Φ_j (wall pairs); e₂ = c_N σ₅² (Theorem C2) | `kin` |
+| v(G) = n + ord D(q₁q₂), the carry-free derivative | `M.twist_free_transfer` ([T], MOD_FOLD/framework §194); B_J/2 = e_N²D(Q) mod 2 (here, proved off kinks) | `refines` (adds "off kinks / above n*") |
+| divisibility × angle | `M.lucas_divisibility_angle_rule`; chord = Dickson factor of the difference × parent unit of the sum | `kin` |
+| the FRI round | soundness error over a field (`M.fri_round_error`); exact 2-adic valuation, a tournament on diameter differences (here) | `kin` |
+| two kinds of accident | tree/digit accidents at 64 (MOD_FOLD); combinatorial/universal accidents of the carry-free sum (here) | `kin` |
+| the five-point law v = n + 20 + E | Pfaffian/Taylor (refl4, 10-02/04); five-point closed form in the hole frame with a carry identity (here); R₅ in char 2 (here) | step (independent route) + attestations |
+
+**Steps (14).** hole form → integer polynomial (`C.deck_descent`); five-point closed form → five-pair factorisation (`C.kummer`, `C.lucas`); fold identity → dilation law (`C.frobenius`, `C.butterfly`); closed floor + code weight → uniform law (hypothesis: odd least count); staircase Hankel → Theorem U (`C.frobenius`); Newton form + Wronskian → freeze (`C.newton_polygon`); tropical FRI → half-turn lemma and → freeze (`C.fold`; a later, independent derivation of each); Wronskian → stable squeeze; moment collapse + stable squeeze → Stieltjes ⇒ squeeze (`C.two_adic_stieltjes`; hypothesis written); five-pair factorisation + open pairs → lemma (F) (`C.exact_zero_opening`); Newton form → no carry below 3n/4 (`C.kummer`); shear → antipodal multiplicity; shear → quarter-turn trichotomy.
+
+**Left out, with reasons.**
+- §6 subset expansion and §9 committee depths (the open step (A) of framework §58 is not proved there).
+- §§12–13 (Lemma C and the deepest-pair retraction): the route was closed inside the note and nothing later cites it.
+- The Moore expansion (not used later).
+- §21 generic order and GP, §22 twin products, §23 two halves, §27.2 tie lemma, §27.3 area form (folded into the closed floor's `holds_when`), §27.5c θ-calculus, §27.5d tensor law, §27.5e cube ties, §27.5j Adams calculus.
+- The (S_comb)/(S_univ) and facet-tensor-law questions: superseded in method by the uniform law within the note.
+- From KU-B: the node sums and rung/separation lemma of the direct R2 route (the note declares it secondary to the Stieltjes route); the pair laws δ_r, halving and μ = (0,0,1,1), whose residual group bound (R2 direct) is open but abandoned as the main line; the Prony form and the ladder (their content sits in the Stieltjes nodes' `holds_when`); interference across folds, the Dickson identity and rigid noise; the pair identities in characteristic 0; the integrality ablations (cited in the Stieltjes node).
+- The intra-chunk `[X]`s are carried in their surviving node's `holds_when`. These are: the 27.2 "unique minimal defect"; the 27.4 peeled-term bound; the 27.5c termwise variation; per-type G2 and the r-tree ceiling; the 27.5f second-round near-twin, multi-way ties, SP17 and the cherry-term mis-statement; the (Γ-par) and power-of-2 escaped zero; plain binary forms; "one series class per flag step"; the 47e/52b/claim-19/claim-89 corrections; "D ≤ n/4"; and R1 as first stated. None was cited outside the note, so none got a tombstone.
+
+**Quarantine.** None. Nothing in the note contradicts a live node. The one live node it overturns, `M.lift_part_order_bound`, is closed with its killing commit.
+
+**Deferred for the coordinator (targets minted by B5, not yet merged).** These are in the staging file under `_deferred_after_B5`. The apply script ignores that key; apply them after B5 merges.
+- `M.cos_sin_gram_minus_skeleton_square —implies→ M.vandermonde_sum_law`. The note: "the Vandermonde-sum law of framework §115 is now proved". Upgrade B5's node's status.
+- Attest B5's tombstone `M.excess_bound_2n_minus_16_every_N` with claim 6 (`015e443b`). The tombstone is killed by a commit in this chunk; I did not mint a second one.
+- `kin` links: (U_lin) ↔ `M.lemma_U_unit_bound` (B5 narrowed (U) to N ≤ 9); Theorem U ↔ `M.lemma_S_skeleton_bound`; the dilation law ↔ `M.dilation_identity` and `M.octave_rule`; root multiplicity ↔ `M.energy_is_the_multiplicity_of_one`; antipodal multiplicity ↔ `M.antipodal_merge_rule`; `O.box_committee_sum` ↔ `O.vandermonde_skeleton`; the Gram identity ↔ `M.cauchy_binet_moment_determinant`.
+- `Q.seed_excess_bound` (B9) and `Q.refl_depth_bound` (B5) overlap. They should be linked `kin` or merged.
+
+**For B8 (same lane, Θ12–Θ60, DISCUSSION_core_readings): ids minted here, for reconciliation.**
+- Objects and concept: `O.integer_lift_polynomial`, `O.box_committee_sum`, `C.two_adic_stieltjes`.
+- Formulas:
+  - `M.hole_form_kummer_trace`, `M.window_four_power_sums`, `M.point_form_cauchy_weights`, `M.five_point_hole_frame_closed_form`, `M.integer_polynomial_cyclotomic_nondivisibility`
+  - `M.char2_staircase_hankel_form`, `M.fold_parent_square_plus_sine`, `M.atom_law_submask_expansion`, `M.valuated_code_weight`, `M.square_wave_law_seven_points`, `M.cherry_closed_floor`, `M.uniform_law_W_even`, `M.skeleton_dilation_law`, `M.box_order_equals_geometric_order`, `M.committee_sum_moment_collapse`, `M.restriction_ideal_of_openings`
+  - `M.two_adic_stieltjes_property`, `M.first_stieltjes_coefficients_integral`, `M.squeeze_stabilises_to_char2`, `M.stieltjes_implies_the_squeeze`, `M.twist_is_the_euler_derivative`, `M.committee_sum_order_is_a_root_multiplicity`, `M.tropical_committee_gluing`, `M.weighted_single_cluster_law` (REFUTED)
+  - `M.lift_part_linear_birth_bound`, `M.lift_flag_chain`, `M.excess_is_the_distance_to_one_root`, `M.quarter_turn_pair_trichotomy`, `M.cos_sin_gram_minus_skeleton_square`
+  - `M.certificate_mod2_is_a_pell_wronskian`, `M.frozen_excess_above_the_birth_window`, `M.kink_cluster_criterion`, `M.half_turn_parity_lemma`, `M.antipodal_pair_cyclotomic_multiplicity`, `M.lemma_F_for_odd_attainment_seed_births`, `M.tropical_fri_rule`
+  - `M.char2_collision_identity`, `M.witt_split_of_the_committee_sum`, `M.no_carry_below_three_quarter_turn`
+- Claims: the eight listed above. Questions: `Q.doubly_cancelling_kinks`, `Q.two_adic_stieltjes_property`, `Q.link_C_beyond_three_quarter_turn`.
+- Where B8's material meets this chunk:
+  - If B8 banks the five-point law (Θ49.4), note that it now has three routes. The step from `M.five_point_hole_frame_closed_form` is one; attest rather than re-mint.
+  - The Pell blocks (Θ57) feed `M.certificate_mod2_is_a_pell_wronskian`, the Wronskian of the two leading Pell forms.
+
+**What the chunk says is open.**
+- Nonvanishing at the kinks of fixed lifts: doubly cancelling kinks; even attainment; e = 2 seeds; coincidence folds (`Q.doubly_cancelling_kinks`).
+- The squeeze: the Stieltjes property from g₃ on (`Q.two_adic_stieltjes_property`).
+- Link (C) above 3n/4 (`Q.link_C_beyond_three_quarter_turn`).
+- A birth bound linear in n, with (U_lin) on half-byte seeds (`Q.seed_excess_bound`).
+- The uniform law at even ties with several lone points.
+- (Γ) at m = 5.
+- **The prize is not proved** (every section says so).

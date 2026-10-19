@@ -8182,5 +8182,283 @@
   "via": [
    "C.pell_ladder"
   ]
+ },
+ {
+  "from": [
+   "M.hole_form_kummer_trace"
+  ],
+  "provenance": [
+   {
+    "anchor": "`G_N = ((−i)^N/2)·X^{−2}·Φ_a(ζ_{n/2})`",
+    "commit": "c8fc974a",
+    "date": "2026-10-11",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.integer_polynomial_cyclotomic_nondivisibility",
+  "verified_how": "Theorem 8.1: the Cayley factors become a polynomial and the Kummer trace is 4[.]_{t^0}; on the page",
+  "via": [
+   "C.deck_descent"
+  ]
+ },
+ {
+  "from": [
+   "M.five_point_hole_frame_closed_form"
+  ],
+  "provenance": [
+   {
+    "anchor": "**Corollary 7.2 (the five-point lemma, binary proof).** `v(G_5) = n + 20 + E`",
+    "commit": "c8fc974a",
+    "date": "2026-10-11",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.five_pair_factorisation",
+  "verified_how": "Corollary 7.2: a binary proof of the five-point law v = n + 20 + E through the carry identity, independent of the Pfaffian and Taylor routes; on the page",
+  "via": [
+   "C.kummer",
+   "C.lucas"
+  ]
+ },
+ {
+  "from": [
+   "M.fold_parent_square_plus_sine"
+  ],
+  "provenance": [
+   {
+    "anchor": "> `G_k(2J) = Φ_k(J)²`,  `Φ_k(J) = Σ_{|S|=k} W_S",
+    "commit": "1e891f64",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.skeleton_dilation_law",
+  "verified_how": "sqrt(y_{2j}) = (C_j + omega D_j)^2 and y_{2a} + y_{2b} = (D_{a-b} sqrt(y_{a+b}))^2 give G_k(2J) = Phi_k(J)^2; on the page",
+  "via": [
+   "C.frobenius",
+   "C.butterfly"
+  ]
+ },
+ {
+  "from": [
+   "M.cherry_closed_floor",
+   "M.valuated_code_weight"
+  ],
+  "introduces_hypothesis": "the least closed family value is attained an odd number of times",
+  "provenance": [
+   {
+    "anchor": "4. `[P]` *Uniform bound.* The least refined family `m*` satisfies `m* − e_C ≤ W_even − 1`.",
+    "commit": "6b5ff957",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.uniform_law_W_even",
+  "verified_how": "refined families have order eps_c + w_c(B) by the code-weight lemma, and the closed floor with G2 makes the least family the order; on the page",
+  "via": [
+   "C.lucas",
+   "C.ultrametric"
+  ]
+ },
+ {
+  "from": [
+   "M.char2_staircase_hankel_form"
+  ],
+  "provenance": [
+   {
+    "anchor": "**Theorem A.** If an odd number (1 or 3) of cherries attain κ_c, then",
+    "commit": "998011fd",
+    "date": "2026-10-11",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.square_wave_law_seven_points",
+  "verified_how": "L0: S = V(J) Delta^2 (Lemma A plus Frobenius), then square-root jets down the trie; on the page, refereed",
+  "via": [
+   "C.frobenius"
+  ]
+ },
+ {
+  "from": [
+   "M.horizon_valuation_reduced",
+   "M.certificate_mod2_is_a_pell_wronskian"
+  ],
+  "provenance": [
+   {
+    "anchor": "*Nonvanishing above `n*`.* If `B_J/2 ≢ 0 mod 2`",
+    "commit": "333fec63",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.frozen_excess_above_the_birth_window",
+  "verified_how": "the Newton form v(G) = min_j (n v_2 c_j + j) with 2-content 2 and B_J/2 != 0 mod 2 gives nonvanishing above n*(J); on the page",
+  "via": [
+   "C.newton_polygon"
+  ]
+ },
+ {
+  "from": [
+   "M.tropical_fri_rule"
+  ],
+  "provenance": [
+   {
+    "anchor": "`v(f(ζ_R)) = 2·min(a, b)` if `a ≠ b`, and `2a + 1` if `a = b`.",
+    "commit": "c9594d7f",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.half_turn_parity_lemma",
+  "verified_how": "a tie at height h of the fold tournament costs 2^{L-1-h} ticks; h = 0 is the half-turn lemma's n/2 (section 27.11, a later and independent derivation)",
+  "via": [
+   "C.fold",
+   "C.total_ramification"
+  ]
+ },
+ {
+  "from": [
+   "M.tropical_fri_rule"
+  ],
+  "provenance": [
+   {
+    "anchor": "`v(f(ζ_R)) = 2·min(a, b)` if `a ≠ b`, and `2a + 1` if `a = b`.",
+    "commit": "c9594d7f",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.frozen_excess_above_the_birth_window",
+  "verified_how": "for n > lambda(J) the tournament gives v(G) = n + lambda, the freeze (section 27.11)",
+  "via": [
+   "C.fold"
+  ]
+ },
+ {
+  "from": [
+   "M.certificate_mod2_is_a_pell_wronskian"
+  ],
+  "provenance": [
+   {
+    "anchor": "Hence **`B/2 = x·u^{2N+1}·Λ²`**",
+    "commit": "b2e558e6",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.squeeze_stabilises_to_char2",
+  "verified_how": "B/2 = e_N^2 D(Q) with eta = u b^2 and Frobenius gives B/2 = x u^{2N+1} Lambda^2; on the page",
+  "via": [
+   "C.frobenius"
+  ]
+ },
+ {
+  "from": [
+   "M.committee_sum_moment_collapse",
+   "M.squeeze_stabilises_to_char2"
+  ],
+  "introduces_hypothesis": "every S-fraction coefficient g_i has u-order >= 1",
+  "provenance": [
+   {
+    "anchor": "`U_m = P₅P_{m+2} + P₃P_{m+4} + P₃²P_{m+1}` for every `m`",
+    "commit": "208e7eb8",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.stieltjes_implies_the_squeeze",
+  "verified_how": "raised minors U_m in the Hankel dictionary, continuants and the generating-function kernel; on the page, exact computer algebra at N = 7, 9, 11",
+  "via": [
+   "C.two_adic_stieltjes"
+  ]
+ },
+ {
+  "from": [
+   "M.five_pair_factorisation",
+   "M.open_pair_decomposition"
+  ],
+  "introduces_hypothesis": "s = 3, e = 1 seed birth, least E_as attained an odd number of times; n >= 128",
+  "provenance": [
+   {
+    "anchor": "**(F₅) proved at every level `n ≥ 64`",
+    "commit": "03965084",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.lemma_F_for_odd_attainment_seed_births",
+  "verified_how": "ten-chord divisibility of the five-point certificate gives (F_5) at every n >= 64; Moebius inversion over open pairs plus (M2-G) gives lemma (F); on the page",
+  "via": [
+   "C.exact_zero_opening"
+  ]
+ },
+ {
+  "from": [
+   "M.horizon_valuation_reduced"
+  ],
+  "provenance": [
+   {
+    "anchor": "`[P]` *Theorem A (Newton criterion).* For `f ∈ Z[x, 1/x]`",
+    "commit": "c49a4a70",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.no_carry_below_three_quarter_turn",
+  "verified_how": "Theorem A is the Newton form; Kummer per chord bounds each committee's carries (Proposition B); on the page",
+  "via": [
+   "C.kummer",
+   "C.newton_polygon"
+  ]
+ },
+ {
+  "from": [
+   "M.antipodal_pair_is_a_shear"
+  ],
+  "provenance": [
+   {
+    "anchor": "`[P]` *\"If\" direction with multiplicity.*",
+    "commit": "bf9e19cf",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.antipodal_pair_cyclotomic_multiplicity",
+  "verified_how": "iterating the antipodal factor G_N = +-prod (2 - eta^2)^2 G_s(singles) with G_1 = G_3 = 0 gives e_m >= (5 - s)/2; on the page",
+  "via": [
+   "C.exact_zero_opening"
+  ]
+ },
+ {
+  "from": [
+   "M.antipodal_pair_is_a_shear"
+  ],
+  "provenance": [
+   {
+    "anchor": "`[P]` *Half nonvanishing, by induction on `N`.*",
+    "commit": "6895dda0",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.quarter_turn_pair_trichotomy",
+  "verified_how": "h_0 = -(2 - eta_a^2)^2 G_{N-2}(rest) is the shear at the antipode; induction on N; on the page",
+  "via": [
+   "C.exact_zero_opening"
+  ]
  }
 ]

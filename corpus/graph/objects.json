@@ -148,6 +148,29 @@
    "returns": "an integer count: sum_u (m_a(u) - m_a(u + N_a/2))^2 over residues mod N_a = 2h/2^a, where m_a counts T in each class"
   }
  },
+ "O.box_committee_sum": {
+  "defined_at": {
+   "anchor": "the committee sum is `S(J) = Σ_{|B|=5} ∏_{a<b∈B}(y_a + y_b)`, and",
+   "commit": "b661562b",
+   "date": "2026-10-11",
+   "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+  },
+  "definition_quality": "FORMAL",
+  "kin": [
+   "O.refl_configuration",
+   "O.refl_certificate",
+   "O.vandermonde_skeleton"
+  ],
+  "name": "the characteristic-2 committee sums of boxcar points",
+  "signature": {
+   "NOT": "NOT the characteristic-0 sum S_1 and NOT the certificate G (they differ by the lift part u); NOT the power sums P_m; NOT O.Exc. The integer depth called skeleton is the framework note's object (banker B5's O.vandermonde_skeleton, pending merge); this node is the polynomial whose order that depth is",
+   "of": [
+    "a class set J of N distinct classes (N odd) of a chiral configuration",
+    "a committee size m"
+   ],
+   "returns": "sigma_m(J) = sum_{|B| = m} prod_{a<b in B} (y_a + y_b) in F_2[[T]], with points y(j) = Box_{1+4j}(x), x = 1 + pi, T = x + 1/x (y = 1 mod T); on centred points also tau_m = sum Vand(w_B) e_{m-1}(w_B) and U_5 = sum Vand(w_B) e_2(w_B). sigma_5 = s_{4321}(y) is the carry-free model of the certificate committee sum S_1 = sum_S Vand(eta_S) (S_1 mod 2 = T^10 sigma_5^2); ord_T sigma_5 - e_min is the skeleton in T-units (4 ticks each), exact below 3n/4"
+  }
+ },
  "O.circle": {
   "defined_at": {
    "anchor": "**Circles**: the `⟨3⟩`-orbits of `ℤ/n`",
@@ -685,6 +708,27 @@
     "the pencil (u, w)"
    ],
    "returns": "an element of Z[zeta_N]: the low 2x2 window minor D(T) = e_2e_3 - e_1e_4 = s_(2,2,1)(T) of a hole set's elementary symmetric functions (fold-clock note's working minor at the horizon N = 256, |T| = 126; a model-type minor, pairing lemma applies), whose membership in a prime ideal above p is an ACCIDENT at p"
+  }
+ },
+ "O.integer_lift_polynomial": {
+  "defined_at": {
+   "anchor": "`[P]` *One fixed polynomial.* In the Pell series of framework §60",
+   "commit": "333fec63",
+   "date": "2026-10-12",
+   "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+  },
+  "definition_quality": "FORMAL",
+  "kin": [
+   "O.refl_certificate",
+   "O.refl_configuration"
+  ],
+  "name": "the certificate's integer polynomial B_J at fixed integer lifts",
+  "signature": {
+   "NOT": "NOT the universal N-variable Laurent polynomial Phi_N of O.refl_certificate (B_J is its one-variable specialisation x_j = x^{k_j} at integer lifts, and k -> k + n gives a different B_J); NOT the slice polynomial Phi_j(x) of the wall-pair records (M.newton_polygon_of_the_slice_polynomial); NOT Phi_a(s) of the hole frame (the same certificate in the twice-folded variable s = t^4 at reduced exponents, M.integer_polynomial_cyclotomic_nondivisibility)",
+   "of": [
+    "an exponent set J = (k_1, ..., k_N) of a chiral configuration (O.refl_configuration), the lifts taken as integers and not reduced mod 2n"
+   ],
+   "returns": "B_J in Z[x, 1/x] with G = i B_J(zeta_{2n}) at every level n where J is admissible; 2-content exactly 2 ([T]), B_J(1/x) = -B_J(x), top power x^D with D = 2 sum k + 2k_N + k_{N-1} - 2k_1 - k_2; with B_J(1 + T) = sum c_j T^j, v(G) = min_j (n v_2(c_j) + j) off kinks (a kink = a slope -1/n segment of length n of the Newton polygon); its 2-power cyclotomic part prod_m (x^m + 1)^{e_m} lists the levels at which folds of the configuration vanish exactly"
   }
  },
  "O.kill_target": {

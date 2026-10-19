@@ -1,0 +1,2963 @@
+{
+ "M.antipodal_pair_cyclotomic_multiplicity": {
+  "area": "kummer",
+  "edges": [
+   {
+    "fence": "the same order of zero e = (5 - s)/2: there as how many quarter-turn pairs of a seed may stay open before G vanishes, here as the multiplicity of x^m + 1 in the one-variable polynomial B_J; no derivation between them recorded",
+    "kind": "kin",
+    "to": "M.seed_order_of_zero"
+   },
+   {
+    "fence": "the exact zeros are the degenerate torsion cosets (disjoint antipodal pairs); here they are read as cyclotomic factors of B_J with multiplicity",
+    "kind": "kin",
+    "to": "M.core2_torsion_coset_form"
+   },
+   {
+    "kind": "about",
+    "to": "Q.vanishing_patterns_of_phi7"
+   },
+   {
+    "fence": "the merge rule iterated gives the lower bound on e_m",
+    "kind": "kin",
+    "to": "M.antipodal_merge_rule"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "bf9e19cf",
+    "file": "experiments/o026qo_lift_depth.py",
+    "kind": "COMPUTATION",
+    "measures": "multiplicity e_m of x^m + 1 in B_J against the number s of singles after folding",
+    "null": "none: exact divisibility over Z at every level, any exception refutes",
+    "scale": "358 cases from 120 random sets of 7, 9, 11 points (exponents < 256, half with quarter-turn pairs), every level m = 1..256 without coincident points",
+    "verdict": "e_m = 2, 1, 0, 0 for s = 1, 3, 5, > 5 on all 358 (15, 21, 40, 282 cases); 13 s = 3 folds all e_m = 1; derivative lemma exact on 45 cases"
+   }
+  ],
+  "expr": "the 2-power cyclotomic part of B_J is prod_m (x^m + 1)^{e_m}, and G = 0 at level m iff x^m + 1 | B_J;  folding J to level m (no coincident points) into p antipodal pairs and s = N - 2p singles:  e_m >= (5 - s)/2 for s in {1, 3}  [P];  exactly e_m = 2, 1, 0, 0 for s = 1, 3, 5, > 5  [T];  at s = 3, if the least E_as(a) = sum_s 2^{v_2(k_s - k_a)} is attained an odd number of times then e_m = 1 (five-point derivative lemma v(D_a) = m + 20 + E_ss + 2E_as(a))",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "folds without coincident points (at coincident-point levels further factors appear); the lower bound by iterating the antipodal factor G_N = +-prod_pairs (2 - eta_a^2)^2 G_s(singles) with G_1 = G_3 = 0. The only-if at s >= 5 is (Core_2) for s points, and at the configuration's own level (p = 0) it is (Core_2) itself; tied s = 3 and the s = 1 second derivative are unproved. Seeds carry their lower-level exact zeros as factors (eleven points: B_J = (x^32 + 1)(x^16 + 1)(x^8 + 1)(x^4 + 1)^14 (x^2 + 1)^3 (x + 1)^3 Q, exact division over Z), and dividing them out leaves the same doubly cancelling kinks",
+  "kind": "EQUATION",
+  "payoff": "Pins the exact cyclotomic factorisation pattern of B_J: (Core_2) is that the cofactor has no further x^m + 1 at an admissible level.",
+  "provenance": [
+   {
+    "anchor": "`e_m = 2, 1, 0, 0` for `s = 1, 3, 5, > 5`",
+    "commit": "bf9e19cf",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "`[P]` *\"If\" direction with multiplicity.*",
+    "commit": "bf9e19cf",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "`v(D_a) = m + 20 + E_ss + 2E_as`, `E_ss` the chord energy among the singles",
+    "commit": "85b1812f",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "**if the least `E_as(a)` over the",
+    "commit": "85b1812f",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "eleven points (every lift tested) `B_J = (x³² + 1)(x¹⁶ + 1)(x⁸ + 1)",
+    "commit": "14edeb39",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "`[X]` *Factoring out the exact-zero shadow does not remove the double cancellation:*",
+    "commit": "14edeb39",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "MEASURED",
+  "symbols": {
+   "B_J": "O.integer_lift_polynomial",
+   "G": "O.refl_certificate",
+   "e_m": {
+    "range": "nonnegative integer",
+    "role": "multiplicity of x^m + 1 in B_J"
+   },
+   "s": {
+    "range": "odd",
+    "role": "number of singles after folding to level m"
+   }
+  },
+  "verified_how": "lower bound and derivative criterion on the page; the exact law measured (harness experiments/o026qo_lift_depth.py claims 36-40)"
+ },
+ "M.atom_law_submask_expansion": {
+  "area": "kummer",
+  "edges": [
+   {
+    "fence": "the Lucas up-set (submask) parity that reads valuations in the Boolean ring; here a point is a submask sum of universal boxcars",
+    "kind": "kin",
+    "to": "M.depth_theorem"
+   },
+   {
+    "kind": "uses",
+    "to": "M.lucas_criterion"
+   }
+  ],
+  "expr": "Box_{1+4j} = sum_{i subset j} T^i Box_{2i+1}  (i over the submasks of the binary word j; ord_T of the atom T^i Box_{2i+1} is i);  over Z: eta_{1+4j} = zeta^{1+4j} + zeta^{-1-4j} = sum_{i subset j} A_i,  A_i = zeta prod_{b in i} g_b + zeta^{-1} prod_{b in i} gbar_b,  g_b = zeta^{2^{b+2}} - 1,  v(A_i) = 4i + 2 ticks",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "characteristic 2 for every class j >= 0; the lift over Z[zeta_{2n}] for 4i + 2 < n. No carries in the expansion (each bit enters with exponent 0 or 1): carries live only in g_{b+1} = g_b^2 + 2g_b and in the integer values of the signed Reed-Muller counts, so every committee sum and the certificate are universal integer polynomials in the atoms",
+  "kind": "IDENTITY",
+  "payoff": "Locates the carries: the expansion of a point is carry-free; carries enter only through g_b^2 + 2g_b and the integer counts.",
+  "provenance": [
+   {
+    "anchor": "> `Box_{1+4j} = Σ_{i ⊆ j} T^i·Box_{2i+1}`   (`i` running over the submasks of `j`).",
+    "commit": "7a981e7f",
+    "date": "2026-10-11",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "> `η_{1+4j} = ζ^{1+4j} + ζ^{−1−4j} = Σ_{i ⊆ j} A_i`,   `A_i = ζ·∏_{b∈i} g_b + ζ^{−1}·∏_{b∈i} ḡ_b`,",
+    "commit": "7a981e7f",
+    "date": "2026-10-11",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "A_i": {
+    "range": "Z[zeta_{2n}]",
+    "role": "atom over Z"
+   },
+   "Box_k": "O.box_committee_sum",
+   "i": {
+    "range": "nonnegative integers",
+    "role": "submask of the class word j"
+   }
+  },
+  "verified_how": "proofs on the page (Moebius transform over the Boolean lattice of bits); harness experiments/o026qd_accident_law.py (about 80 s)"
+ },
+ "M.box_order_equals_geometric_order": {
+  "area": "kummer",
+  "edges": [
+   {
+    "kind": "uses",
+    "to": "M.lucas_criterion"
+   },
+   {
+    "kind": "uses",
+    "to": "C.lucas"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "4f3ee0ae",
+    "file": "experiments/o026qm_direction_twist.py",
+    "kind": "COMPUTATION",
+    "measures": "(Gamma): ord G_k(K) against ord Gamma_k(K) and the parity exception",
+    "null": "none: an exact equality test, any mismatch refutes",
+    "scale": "213 sets (k <= floor(N/2), N = 6..13); census box <= geo on 90,359 sets",
+    "verdict": "holds on every set; equality iff m even or box = 0 mod 4 on all 90,359"
+   }
+  ],
+  "expr": "(Gamma)  ord G_k(K) = ord Gamma_k(K), except when |K| is odd and L = ord G_k(K) is odd, then ord Gamma_k(K) >= L + 1;  Gamma_k(K) = M_K(0) = s_{delta_m}(x^K)/V(x^K) the geometric minor, which is Lucas:  ord_pi Gamma_k(K) = w(E) - e(K),  E = {sum_{i<m} i g(i) : g injects [0, m) into K} taken mod 2",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "characteristic-2 model, m = |K| - 2k. PROVED at m = 2, 3 for every K (Theorem 27.18: box = geo iff box = 0 mod 4 iff L even, ord Gamma - L = 1 + max(0, alpha - h), never 2); the Lucas formula is PROVED for every K; at odd m (Gamma) reduces to three valuation statements (A)-(C) on the flip words R_j, open at m = 5 (k >= 2), where it was the missing step of the Artin-Schreier route -- the sigma_5 dilation no longer needs it. [X] (Gamma-par) (ord Gamma_k(K) even whenever |K| is odd) is false at K = {-18,-15,-9,-5,3,5,6,10,13}; the power-of-2 form of the escaped zero is false; the plain binary form w(E_5) <= e_C + W_even - 1 is false on sine-led sets",
+  "kind": "EQUATION",
+  "payoff": "Identifies the Lucas side of the Box minor; at m = 5 it would have given the sigma_5 dilation by the Artin-Schreier route.",
+  "provenance": [
+   {
+    "anchor": "- `[C]` **(Γ).** `ord G_k(K) = ord Γ_k(K)`, except when `|K|` is odd and `L = ord G_k(K)` is odd",
+    "commit": "b4c785d3",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "1. `[P]` *Lucas formula.* `ord_π Γ_k(K) = w(E) − e(K)` for every `K`.",
+    "commit": "51458c48",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "**Theorem 27.18 ((Γ) at `m = 2` and `m = 3`, every `K`) `[P]`.**",
+    "commit": "4f3ee0ae",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "  - `[X]` (Γ-par) is false: `K = {−18,−15,−9,−5,3,5,6,10,13}` with `k = 1`",
+    "commit": "51458c48",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "1. `[P]` *Pair-moment form.* `σ₅ = S12·(S34 + P·S15) + S14²`",
+    "commit": "e0905250",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "CONJ",
+  "symbols": {
+   "G_k": {
+    "range": "F_2((pi))",
+    "role": "Box-side Gram minor"
+   },
+   "Gamma_k": {
+    "range": "F_2((pi))",
+    "role": "geometric (staircase Schur) minor"
+   },
+   "K": {
+    "range": "finite set of classes",
+    "role": "class set"
+   }
+  },
+  "verified_how": "Theorem 27.18 and the Lucas formula proved on the page; (Gamma) itself [T] 213/213 (experiments/o026qi_dilation_every_odd_n.py claim 11, experiments/o026qm_direction_twist.py claims 12-15)"
+ },
+ "M.certificate_mod2_is_a_pell_wronskian": {
+  "area": "kummer",
+  "edges": [
+   {
+    "kind": "refines",
+    "provenance": [
+     {
+      "anchor": "*For the record:* claims 26–27 overlap the framework's §194 and §200",
+      "commit": "58e7fa31",
+      "date": "2026-10-12",
+      "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.twist_free_transfer",
+    "verified_how": "the note says its Wronskian identity (27) and top law (28) prove the layer v(G) = n + ord D(q_1 q_2) that was [T] in the framework and MOD_FOLD; the proof holds where the minimum is unique (off kinks, and every level above n*(J)), so it adds that hypothesis"
+   }
+  ],
+  "expr": "B_J = 0 mod 2 and B_J/2 = sum_j x^{-k_j} d_{eta_j}(K_{N-1} F_N)(eta) = e_N^2 D(Q) mod 2,  Q = e_1 e_3 eps^2 + (e_3 + e_1 e_2) eps + e_2,  eps = sum_j 1/eta_j,  D = sum_j y_j^{-1} d/d eta_j (the Wronskian of the two leading Pell forms along the quarter-turn direction);  D_0 Q = 0 (uniform translation kills the form);  top law: B_J/2 mod 2 has the unique heaviest monomial x^D, D = 2 sum k + 2k_N + k_{N-1} - 2k_1 - k_2, coefficient 1, so B_J/2 != 0 mod 2 and lambda(J) <= 2D(J) for every admissible J with odd N >= 5",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "admissible J (distinct classes, k_j = 1 mod 4), N odd >= 5, over F_2 with y_j = x^{k_j}, eta_j = y_j + 1/y_j; GIVEN the degree structure of the Pell forms of framework 60 (checked [T] on 15 random sets in claim 27). B_J/2 != 0 mod 2 is also computer-assisted per N for N = 5, 7, 9, 11 (support sizes 1,920 / 53,760 / 774,144 / 8,110,080; N = 11 a scratch run of about 8 min); in general by the deletion pairing, which removes the two naive tops, and tail-sum dominance; [T] the top bit at x^D on random sets N = 13..21. The integer top coefficient 2(-1)^{(N-5)/2} is [T]. The mod-2 model is itself a deep cancellation, not of sigma_5 type",
+  "kind": "IDENTITY",
+  "payoff": "Proves the characteristic-2 model of the certificate is nonzero for every odd N, so G != 0 at every level above lambda(J).",
+  "provenance": [
+   {
+    "anchor": "**`B_J/2 ≡ Σ_j x^{−k_j}·∂_{η_j}(K_{N−1}F_N)(η) mod 2`**",
+    "commit": "ca520ac4",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "**The top law for every odd `N` `[P]` / `[T]`**",
+    "commit": "c93f3bca",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "`B_J/2 = e_N²·D(Q)` with `Q = e₁e₃ε² + (e₃ + e₁e₂)ε + e₂`",
+    "commit": "c93f3bca",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "**Conclusion** `[P]` (given the §60 degree structure of the Pell forms",
+    "commit": "c93f3bca",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "*Content 2 and the char-2 model* (claim 25).",
+    "commit": "00019c88",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "the highest power of `x` in `B_J` is `x^D`, `D = 2Σk + 2k_N + k_{N−1} − 2k₁ − k₂`",
+    "commit": "00019c88",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "`D₀e_k = (N − k + 1)e_{k−1}`",
+    "commit": "be97d74d",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "B_J": "O.integer_lift_polynomial",
+   "D": {
+    "range": "derivation of F_2(eta)",
+    "role": "derivation along the quarter turn"
+   },
+   "N": {
+    "range": "odd, >= 5",
+    "role": "number of chiral points (n_1 of the reflection case)"
+   },
+   "Q": {
+    "range": "F_2(eta)",
+    "role": "the reciprocal Pell quadratic"
+   }
+  },
+  "verified_how": "proofs on the page, conditional as stated; harness experiments/o026qo_lift_depth.py claims 25-28 (about 40 s)"
+ },
+ "M.char2_collision_identity": {
+  "area": "kummer",
+  "edges": [
+   {
+    "fence": "(-1)^j e_j^2 + 2 Phi_j = (-1)^j e_j^{(h)}(V) on wall-pair records: the same split of a square into its characteristic-2 square plus a collision layer one Witt digit up",
+    "kind": "kin",
+    "to": "M.frobenius_identity_minimal_terms_always_tie"
+   }
+  ],
+  "expr": "in any commutative F_2-algebra, with a_B = prod_{a<b in B} (y_a + y_b) over 5-subsets:  sigma_5 = sum_B a_B = 0 for even N;  e_2 = sum_{B < B'} a_B a_{B'} = c_N sigma_5^2, c_N = ((N - 5)/2) mod 2, for odd N >= 5;  in characteristic 0 (y = Box): e_2(A) = c_N sigma^2 + 2F and S_1 = T^10((1 - 2c_N) sigma^2 + 2W_sign - 4F)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "any commutative F_2-algebra (Theorem C2: restriction y_{N-1} = y_N = t and induction from N = 4, 5, with divisibility by prod (y_i + y_j) of degree > 20). The collision carry enters only as 2c_N sigma^2, a full turn below the leading digit, and flips the sign of the leading term for N = 3 mod 4: the collision source of link (C) never binds. Does NOT iterate to the second Witt level (F mod 2 is not a multiple of sigma_5^2 in GR(16, 31)); (C_sign) is not a polynomial identity",
+  "kind": "IDENTITY",
+  "payoff": "The collision carry is exactly c_N sigma_5^2 in characteristic 2.",
+  "provenance": [
+   {
+    "anchor": "**Theorem C2 `[P]`.** Let `y_1, …, y_N` lie in a commutative `F₂`-algebra",
+    "commit": "aff1a385",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "`e₂ = c_N·σ₅²` with `c_N = ((N − 5)/2) mod 2`",
+    "commit": "aff1a385",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "`e₂(A) = c_Nσ² + 2F`, `F` an integer polynomial in the Box values",
+    "commit": "aff1a385",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "N": {
+    "range": "odd, >= 5",
+    "role": "number of chiral points (n_1 of the reflection case)"
+   },
+   "c_N": {
+    "range": "{0, 1}",
+    "role": "((N - 5)/2) mod 2"
+   },
+   "e_2": {
+    "range": "F_2-algebra",
+    "role": "second elementary symmetric function of the committee terms"
+   },
+   "sigma_5": "O.box_committee_sum"
+  },
+  "verified_how": "proof on the page; harness experiments/o026qp_no_carry.py claims 12-15 (about 30 s); [T] n + v(F) - v(sigma^2) >= 36 on 100 configurations"
+ },
+ "M.char2_staircase_hankel_form": {
+  "area": "kummer",
+  "edges": [
+   {
+    "fence": "mod 2 the staircase committee sum is a Hankel determinant of the square-root measure in which only even|odd perfect matchings survive -- the same reading of a determinant as matching parity, on committee sums",
+    "kind": "kin",
+    "to": "M.determinant_is_matching_parity"
+   }
+  ],
+  "expr": "sigma_r := sum_{|B| = r} V(B) = 0 if d = n - r is odd;  sigma_r = Vand(y) det[q_{2(i+j)+1}]_{0 <= i,j < d/2} if d is even,  q_k = sum_a y_a^k / F'(y_a)^2,  F = prod (Y + y_a);  for n = 7, r = 5: s_{4321} = Vand q_1;  three-term identity sigma_r(J) sigma_{r+2}(J \\ xy) = sigma_{r+2}(J) sigma_r(J \\ xy) + (y_x + y_y) sigma_{r+1}(J \\ x) sigma_{r+1}(J \\ y), whose square root is the condensation h(J) = Delta(J) Delta(J \\ xy) + Delta(J \\ x) Delta(J \\ y),  Delta(S) = sum_{j in S} sqrt(y_j)/omega_S'(y_j),  sigma_{|S|-2}(S) = V(S) Delta(S)^2",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "any field of characteristic 2, n points y_a, r <= n (Lemma A: complements, permanent -> Moebius over coincidences, Lagrange kills singletons and even pairs, only even|odd perfect matchings survive); Desnanot-Jacobi on the Hankel form for the three-term identity and the condensation (the condensation checked exactly at nine and eleven points; G_k(J)G_{k-2}(J \\ xy) = G_{k-1}(J)G_{k-1}(J \\ xy) + G_{k-1}(J \\ x)G_{k-1}(J \\ y) for the Gram/Hankel minors at every N = 2k + 5)",
+  "kind": "IDENTITY",
+  "payoff": "The engine of every later condensation, jet and twin-product argument: committee sums are Hankel determinants of the square-root measure.",
+  "provenance": [
+   {
+    "anchor": "`σ_r = Vand(y)·det[q_{2(i+j)+1}]_{0 ≤ i,j < d/2}`,   `q_k = Σ_a y_a^k/F′(y_a)²`,   `F = ∏(Y + y_a)`.",
+    "commit": "b661562b",
+    "date": "2026-10-11",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "*Three-term identity* `σ_r(J)·σ_{r+2}(J∖xy) = σ_{r+2}(J)·σ_r(J∖xy) + (y_x + y_y)·σ_{r+1}(J∖x)·σ_{r+1}(J∖y)`.",
+    "commit": "e41d0b26",
+    "date": "2026-10-11",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "> `h(J) = Δ(J)·Δ(J∖xy) + Δ(J∖x)·Δ(J∖y)`.",
+    "commit": "4a36cd8b",
+    "date": "2026-10-11",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "Delta": {
+    "range": "F_2((T^{1/2}))",
+    "role": "facet root, the divided difference of the square root"
+   },
+   "sigma_r": "O.box_committee_sum",
+   "y_a": {
+    "range": "any field of characteristic 2",
+    "role": "point of a characteristic-2 configuration"
+   }
+  },
+  "verified_how": "proofs on the page; Lemma A checked in GF(2^31) on 132 instances (experiments/o026qc_char2_induction.py, about 25 s); condensation asserted in experiments/o026qh_nine_point_fold.py (about 3 min)"
+ },
+ "M.cherry_closed_floor": {
+  "area": "kummer",
+  "edges": [
+   {
+    "fence": "odd number of minimisers => the valuation is exact, even => strictly deeper; the same parity principle, there on assignment determinants, here on closed committees",
+    "kind": "kin",
+    "to": "M.assignment_lemma"
+   },
+   {
+    "fence": "the true-certificate floor 4N + n + E_min with exactness at an odd cheapest-committee count; this is its carry-free refinement by cherries",
+    "kind": "kin",
+    "to": "M.committee_parity_law"
+   }
+  ],
+  "expr": "ord sigma_r(K) >= e_C >= e~(K, r) >= e*(K, r),  e_C = the least energy of an r-subset holding every cherry fully or not at all;  ord sigma_r(K) = e_C exactly when the number n_0 of such subsets at e_C is odd",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "every |K| and r with |K| - r even, characteristic-2 model; a cherry is a pair whose smallest enclosing 2-adic ball holds no other point; e~ adds to the energy of each r-subset the cost 2^{b_i} - gamma_i of its half-open cherries. Committees splitting a cherry cancel exactly (odd count) or sit strictly above e_C. e~ = e_C for N <= 7 [P]; the first sub-floor shape is at nine points, H = {0,1,2,3,4,6,9,17,33} (e~ = 18 < e_C = 20 = ord sigma_5; 87 such shapes among 107,964 nine-point trees of depth <= 7). Jet proof of the lower half at nine points: every area term of h = Delta_0 Delta_2 + Delta_1^2 is >= e_C",
+  "kind": "INEQUALITY",
+  "payoff": "The closed floor e_C: the committee sum sits exactly there whenever its multiplicity is odd.",
+  "provenance": [
+   {
+    "anchor": "> `ord σ_r(K) ≥ e_C ≥ ẽ ≥ e*`, and `ord σ_r(K) = e_C` exactly when `n₀` is odd.",
+    "commit": "1ba3e5c6",
+    "date": "2026-10-11",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "`h = Σ_{i<j} λ_iλ_j √(y_iy_j)·(y_i + y_j)²`",
+    "commit": "d846cb86",
+    "date": "2026-10-11",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "- *First failure `[P]`.* `H = {0,1,2,3,4,6,9,17,33}`: cherries `{0,4}, {2,6}, {1,33}` and lone points `3, 9, 17`.",
+    "commit": "3c05bf08",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "e_C": {
+    "range": "T-units",
+    "role": "closed (cherry-respecting) committee floor"
+   },
+   "n_0": {
+    "range": "nonnegative integer",
+    "role": "number of closed r-subsets at e_C"
+   },
+   "sigma_r": "O.box_committee_sum"
+  },
+  "verified_how": "proofs on the page (Q-identity, pair-closing swaps); harness experiments/o026qe_fold_halves.py claim 10 (about 2 min); floor attained on 344 of 400 seven-point and 724 of 950 nine-point sets; nine-point census in o026qj claim 26 and o026qm claim 19"
+ },
+ "M.committee_sum_moment_collapse": {
+  "area": "kummer",
+  "edges": [
+   {
+    "fence": "committee sums are Hankel determinants of power sums and, mod 2, matching polynomials in them: the determinant read as matching parity",
+    "kind": "kin",
+    "to": "M.determinant_is_matching_parity"
+   },
+   {
+    "kind": "uses",
+    "to": "C.mahler_moments"
+   }
+  ],
+  "expr": "sigma_5 = Phi(q_1, q_3, q_5, q_7), q_m = sum_a y_a^m (N odd; sigma_5 = 0 for N even);  on centred points sigma_5 = P_3 P_7 + P_5^2 = sum_{a<b} (w_a w_b)^3 (w_a + w_b)^4 = P_3^2 Var_nu;  every Hankel determinant of rho = F_odd/F_even is a committee sum: H_k^(0)(rho) = sigma_{2k+1}, H_k^(1)(rho) = tau_{2k+1} = sum Vand(w_B) e_{2k}(w_B);  mod 2 sigma_m = (N - m + 1) m_{(m-1,...,1)}, tau_m = (N - m + 1) m_{(m,...,2)}, and the staircase Schur s_{(2k,...,1)} = sigma_{2k+1} for odd N",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "characteristic 2, boxcar points y_a = Box_{k_a}, N odd; Frobenius-Andreief collapse sum_{|B|=5} Vand(z_B)^2 = det[p_{i+j}]_{0..4} with p_{2m} = p_m^2, and mod 4 det[p_{i+j}] = N Phi^2; Phi is the odd Newton relation R3 of THE_IMAGE_AND_THE_INDUCTION 13.2 mod 2. Pair form: sigma_5 = S12(S34 + P S15) + S14^2, sigma_2 with squared chords on the configuration of pairs. The staircase identity rests on two classical citations (Macdonald III.8 Ex. 3; P_lambda = m_lambda mod 2 for strict lambda); H^(0) [T] for k <= 5 at N = 11, 13; the tau side is not a single Schur function",
+  "kind": "IDENTITY",
+  "payoff": "Turns the C(N, 5) committee sum into a two-body sum and gives the sigma/tau <-> Hankel dictionary the Stieltjes route uses.",
+  "provenance": [
+   {
+    "anchor": "**`σ₅ = Φ(q₁, q₃, q₅, q₇)`, `q_m = Σ_a y_a^m`, for odd `N`**",
+    "commit": "bce6138d",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "`σ₅ = P₃P₇ + P₅² = Σ_{a<b}(w_aw_b)³(w_a + w_b)⁴ = P₃²·Var_ν`",
+    "commit": "bce6138d",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "`q₁ = Y₁`, `q₃ = (Y₁ + Y₃)/u`, `q₅ = (Y₃ + Y₅)/u²`",
+    "commit": "bce6138d",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "`det[p_{i+j}] ≡ N·Φ² (mod 4)` identically",
+    "commit": "bce6138d",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "1. `[P]` *Pair-moment form.* `σ₅ = S12·(S34 + P·S15) + S14²`",
+    "commit": "e0905250",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "`H_k^{(0)}(ρ) = σ_{2k+1} = Σ_{|B|=2k+1}Vand(w_B)`",
+    "commit": "28d532f4",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "`[T]` `Δ_{2k}(f) = σ_{2k+1}` for `k ≤ 3` at `N = 7, 9`",
+    "commit": "c0fc6eae",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "**`s_{(2k,…,1)}(w) ≡ σ_{2k+1}(w)` mod 2 for odd `N`**",
+    "commit": "4dfe61f0",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "**`σ_m ≡ (N − m + 1)·m_{(m−1,…,1)}` and `τ_m ≡ (N − m + 1)·m_{(m,…,2)}` mod 2.**",
+    "commit": "4dfe61f0",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "**`1/M(t) = 1 + tρ(t²)` with `ρ = F_o/F_e`**",
+    "commit": "c0fc6eae",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "P_m": {
+    "range": "F_2[[u]]",
+    "role": "power sum of the centred points"
+   },
+   "rho": {
+    "range": "F_2((u))[[s]]",
+    "role": "F_odd/F_even for f(z) = prod (1 + w_a z)"
+   },
+   "sigma_m": "O.box_committee_sum"
+  },
+  "verified_how": "identities checked against the direct committee sum on 46 sets N = 5..11 (experiments/o026qr_moment_collapse.py, seconds); Hankel dictionary [P] for k <= 2 and by the staircase citation in general, [T] k <= 5 (o026qn claims 53-54)"
+ },
+ "M.committee_sum_order_is_a_root_multiplicity": {
+  "area": "kummer",
+  "edges": [
+   {
+    "fence": "orders read as the multiplicity of x = 1 of a polynomial over F_2, the Lucas up-set reading of a valuation",
+    "kind": "kin",
+    "to": "M.depth_theorem"
+   },
+   {
+    "fence": "ruler mass and committee orders as the multiplicity of x = 1 over F_2",
+    "kind": "kin",
+    "to": "M.energy_is_the_multiplicity_of_one"
+   }
+  ],
+  "expr": "x = 1 + eps:  y_a + y_b = (x^a + x^b)^2 (1 + kappa_ab), kappa_ab = (1 + x^s)^2/(eps x^{2s}) (s = a + b);  sigma_m = E_m^2 + eps^{-1} O_m^2 and even and odd eps-orders cannot cancel, so ord_u sigma_m = ord_eps E_m = mult_{x=1}(eps^M x^L E_m) - M (M = floor(C(m,2)/2));  for an even class set X, ord_u sum_{j in X} Box_{1+4j}(u) = mult_{x=1} sum_{j in X} x^j over F_2, and two even halves' sums cancel by 0 or exactly delta = 2^b, never in between;  every committee sum is a Frobenius square sigma_m(K) = Z_sigma^2 of the committee sum at the half-fold points sqrt(y)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "chiral Box points (k_j = 1 mod 4), characteristic 2. Consequences: the single-cluster law ord(P_3 + P_1^3) >= ord P_1 + delta for even clusters (not + 2 delta: equality at delta on 180 of 453 nodes; fails for generic points), and at m = 3 the inner sum is never shallower than tropical, deeper exactly at the fold-critical tie. [T] the pure term alone gives the order in about 98% of cases. [X] the 2d - 1 law is not kappa's order 2^{v_2(s)+1} - 1",
+  "kind": "IDENTITY",
+  "payoff": "Orders of committee sums are root multiplicities at x = 1: ties become divisibility by powers of x + 1.",
+  "provenance": [
+   {
+    "anchor": "**`y_a + y_b = (x^a + x^b)²(1 + κ_ab)`, with `κ_ab = (1 + x^s)²/(εx^{2s})`.**",
+    "commit": "2f6efca3",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "**Every committee sum's order is a root multiplicity.**",
+    "commit": "2f6efca3",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "**`ord_u Σ_{j∈X}Box_{1+4j}(u) = mult_{x=1}g_X(x)`**",
+    "commit": "aba165ac",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "So two even halves' sums cancel by **0 or exactly `δ`**",
+    "commit": "aba165ac",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "**Claim 128 is now `[P]`: the `m = 3` rung of the",
+    "commit": "aba165ac",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "**The half-fold root.** In characteristic 2, `Σ_X Box = G² + H²/ε = Z_X²`",
+    "commit": "83df4607",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "**General form.** Frobenius is additive, and `√y_j",
+    "commit": "5332eea6",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "**`ord Q ≥ ord P₁ + δ`**, where `Q(K) = P₃(x) + P₁(x)³`",
+    "commit": "2c4e992f",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "E_m,O_m": {
+    "range": "F_2((eps))",
+    "role": "even and odd parts of the committee sum in eps"
+   },
+   "eps": {
+    "range": "F_2[[eps]]",
+    "role": "x - 1 in characteristic 2"
+   },
+   "sigma_m": "O.box_committee_sum"
+  },
+  "verified_how": "proofs on the page; harness experiments/o026qp_no_carry.py claims 130-157 (3,000 scratch + 1,500 harness sets: cancellation 0 or delta only)"
+ },
+ "M.cos_sin_gram_minus_skeleton_square": {
+  "area": "kummer",
+  "edges": [
+   {
+    "fence": "a Cauchy-Schwarz/Gram gate in both lanes: there it forces equal energies of adjacent records, here the Gram of the committee sum is exactly the square of the skeleton and adds nothing",
+    "kind": "kin",
+    "to": "K.cyclotomic.the_energy_gate_closes_every_layer_but_one"
+   },
+   {
+    "kind": "implies",
+    "provenance": [
+     {
+      "anchor": "`D₅ + S₁² ≡ 0` to depth `n + 2(20 + E_min)`",
+      "commit": "333fec63",
+      "date": "2026-10-12",
+      "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.vandermonde_sum_law",
+    "verified_how": "the note: the Vandermonde-sum law of framework section 115 is now proved (D_5 + S_1^2 = 0 to depth n + 2(20 + E_min)); upgrade that node's status"
+   },
+   {
+    "fence": "the framework's Cauchy-Binet squeeze is exactly u >= 0; its Gram form adds nothing",
+    "kind": "kin",
+    "to": "M.cauchy_binet_moment_determinant"
+   }
+  ],
+  "expr": "D_5 + S_1^2 = 0 to depth n + 2(20 + E_min),  D_5 = det[sum_k eta_k^i xi_k^j] = sum_S Vand(eta_S) Vand(xi_S);  so v(D_5) = 2 v(S_1) when 2 skeleton < n, and the Cauchy-Binet squeeze v(G) >= n + 4(N - 5) + v(D_5)/2 is exactly u >= 0;  G^2 - sum_S T_S^2 has depth >= n + 2 floor, so v(G) = (1/2) v(sum_S T_S^2) when 2 excess < n",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "N odd, k_j = 1 mod 4, 2 skeleton < n (resp. 2 excess < n); the quarter turn gives V(xi_S) = -sigma V(eta_S) and V_S sigma(V_S) = V_S^2 - 2B_S V_S. The Gram/quadratic route adds nothing: the Cauchy-Schwarz target is the linear squeeze squared. The certificate is the square root of a self-Gram, the skeleton the square root of a cross-Gram; the committee terms satisfy the Pluecker relations only to relative depth >= 3n/4, and no linear Cauchy-Binet identity exists (no 5 x N matrix with N >= 7 has all maximal minors = +-1 mod pi)",
+  "kind": "IDENTITY",
+  "payoff": "Proves the framework's Vandermonde-sum law and shows the Gram route to the squeeze is the linear squeeze squared.",
+  "provenance": [
+   {
+    "anchor": "`D₅ + S₁² ≡ 0` to depth `n + 2(20 + E_min)`",
+    "commit": "333fec63",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "on 1,806 random seven-point sets at level 64",
+    "commit": "ff99f881",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "No `5 × N` matrix (`N ≥ 7`) has all maximal minors `≡ ±1 mod π`",
+    "commit": "4ad6943d",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "relative depth at least `3n/4` (24–40 at level 32, 48–104 at level 64)",
+    "commit": "ff99f881",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "so `v(G) = ½v(Σ_S T_S²)` when `2·excess < n`",
+    "commit": "4ad6943d",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "D_5": {
+    "range": "Z[zeta_{2n}]",
+    "role": "cos-sin Gram determinant of the committee sum"
+   },
+   "G": "O.refl_certificate",
+   "S_1": "O.box_committee_sum",
+   "T_S": {
+    "range": "Z[zeta_{2n}]",
+    "role": "committee term of the certificate"
+   }
+  },
+  "verified_how": "identities on the page and asserted on 16 sets at levels 32, 64 (experiments/o026qn_bridge_excess.py claims 15-18, about 40 s); v(D_5) = 2v(S_1) [T] on 1,806 random seven-point sets at 64"
+ },
+ "M.excess_is_the_distance_to_one_root": {
+  "area": "kummer",
+  "edges": [
+   {
+    "kind": "uses",
+    "to": "C.newton_polygon"
+   },
+   {
+    "fence": "the zeros near the horizon circle that refuted the annulus picture reappear here as one root r_1 of the pair polynomial: the target is the point u_0, not the annulus",
+    "kind": "kin",
+    "to": "K.cyclotomic.refl4_target_is_the_point_not_the_annulus"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "ad648abe",
+    "file": "experiments/o026qo_lift_depth.py",
+    "kind": "COMPUTATION",
+    "measures": "excess against v(u_0 - r_1) - 16 and the orientation dichotomy",
+    "null": "none: exact over all lifts of each named class set",
+    "scale": "all 128 lifts of the seven-point set and 64 lifts of the eleven-point set at level 64",
+    "verdict": "excess = v(u_0 - r_1) - 16 on every lift; for each octagon point min(excess(L), excess(L flipped)) = 48 on every lift"
+   }
+  ],
+  "expr": "on the deepest lift level V_max, along a quarter-turn pair, G = w^{-4} sum_{j <= 8} u^j h_j (u = w - 1, v(u) = n/2) has exactly one root r_1 of valuation n/2, simple and in K by Hensel, and excess = v(u_0 - r_1) - 16 on every lift;  the two orientations differ by v(u_0 - u_0') = v(2i) = n, so at most one is closer than n to r_1 and the other has excess exactly n - 16;  r_1 lies on the norm-one torus: 1 + r_1 = 1/kappa(1 + r_1)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the named seven- and eleven-point lift classes at level 64 (V_max of dimension 3 and 1); [P] given the lift-independent term depths of the pair polynomial ([T]): both named sets share the lower Newton polygon (0,16), (1,-16), (2,-24), (4,-32), (8,-40). Pulling series: r_1 = sum_m c(m) A^{M-k+1} prod B_j^{m_j} (Lagrange; Catalan coefficients cost a turn when even), each depth class deciding one flag step at seven points; first order (u_0 ~ -h_0/h_1) does not see the excess. Resonance r_1 = u_0 is what (Core_2) must exclude on V_max",
+  "kind": "EQUATION",
+  "payoff": "Reduces (Core_2) on the deepest stratum to the non-resonance r_1 != u_0.",
+  "provenance": [
+   {
+    "anchor": "  - Hence **`excess = v(u₀ − r₁) − 16`** on every lift.",
+    "commit": "ad648abe",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "and `excess = v(u₀ − r₁) − 16` the small divisor.",
+    "commit": "bda31e7b",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "`r₁ = Σ_m c(m)·A^{M−k+1}·Π B_j^{m_j}`",
+    "commit": "bda31e7b",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "`1 + r₁ = 1/κ(1 + r₁)`: the natural frequency lies on the norm-one torus",
+    "commit": "bda31e7b",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "MEASURED",
+  "symbols": {
+   "G": "O.refl_certificate",
+   "n": {
+    "range": "n = 2^M",
+    "role": "the level (horizon)"
+   },
+   "r_1": {
+    "range": "K = Q_2(zeta_{2n})",
+    "role": "the unique root of valuation n/2 of the pair polynomial (natural frequency)"
+   },
+   "u_0": {
+    "range": "K",
+    "role": "zeta^{m_0} - 1, m_0 = 0 mod 4 (driving frequency)"
+   }
+  },
+  "verified_how": "derivation on the page; harness experiments/o026qo_lift_depth.py claims 10-17 (about 40 s)"
+ },
+ "M.first_stieltjes_coefficients_integral": {
+  "area": "kummer",
+  "edges": [
+   {
+    "kind": "specializes",
+    "provenance": [
+     {
+      "anchor": "**`g₁ ≥ 1`.** By (164), `ord τ₃ ≥ min_ν(ord s_ν + 4d_ν)`",
+      "commit": "adb1fc66",
+      "date": "2026-10-12",
+      "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+     },
+     {
+      "anchor": "**`g₂ ≥ 1`.** `ord g₂ = ord σ₅ − ord σ₃ − ord τ₃`",
+      "commit": "adb1fc66",
+      "date": "2026-10-12",
+      "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.two_adic_stieltjes_property",
+    "verified_how": "g_1 and g_2 are the first two coefficients of the conjectured property, proved on the page (claims 165-166)"
+   }
+  ],
+  "expr": "g_1 >= 1 and g_2 >= 1 (u-order) for every odd class set of chiral boxcar points:  ord tau_3 >= min_nu (ord s_nu + 4 d_nu) > ord sigma_3 (i.e. mult M_tau >= mult M_3 + 2), and ord g_2 = ord sigma_5 - ord sigma_3 - ord tau_3 >= 1 from sigma_5 = F_5^2 + F_3 F_7 and ord F_7 > ord F_5;  F_3 tau_5 + F_5 U_5 = F_7 sigma_5 identically, so g_3 >= 1 <=> ord U_5 >= ord sigma_5 + 1",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "characteristic 2, chiral Box points, N odd; g_2 uses the spine carry law (o026qn 54d, [P]: a tied pair merges at the lead plus the shallower node chord). Ingredients: sigma_3's top-split excess over the tropical value is 0 or exactly 2d - 1 at every node (strong induction), the S_k law (C(k,3) odd iff k = 3 mod 4), the power-sum single-cluster law ord P_m(E - c) >= ord P_1(E) + (m - 1)delta/2. From g_3 on, products of different r_i can tie: g_3 is open and is exactly the seven-point squeeze (claim 40's +2 in eps-order is +1 in u)",
+  "kind": "INEQUALITY",
+  "payoff": "The first two Stieltjes coefficients are integral; the open content is g_3 onward.",
+  "provenance": [
+   {
+    "anchor": "`ord P_m(E − c) ≥ ord P₁(E) + (m − 1)δ/2`",
+    "commit": "adb1fc66",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "so **`ord S_k ≥ ord s + (k − 1)d`** for",
+    "commit": "adb1fc66",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "**`S₅` is exact at `ord s + 4d`.**",
+    "commit": "adb1fc66",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "**`g₁ ≥ 1`.** By (164), `ord τ₃ ≥ min_ν(ord s_ν + 4d_ν)`",
+    "commit": "adb1fc66",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "**`g₂ ≥ 1`.** `ord g₂ = ord σ₅ − ord σ₃ − ord τ₃`",
+    "commit": "adb1fc66",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "**`ord σ₃ = mult M₃ − 1`**",
+    "commit": "d625791f",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "**So the excess is `0`, or exactly `2d − 1` precisely when `K₁` is even|even and fold-critical at chord `2d`",
+    "commit": "d625791f",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "**`σ₃`'s top-split excess is `0` or `2d − 1` at every node**",
+    "commit": "d625791f",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "`ord g₁ = ord τ₃ − ord σ₃ = mult M_τ − mult M₃ − 1`",
+    "commit": "d625791f",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "`F₃τ₅ + F₅U₅ = F₇σ₅` identically",
+    "commit": "29dddc78",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "o026qn's harness measures the order of the centred `x`-polynomial at `x = 1`",
+    "commit": "29dddc78",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "**`C(k, 3)` is odd exactly when `k ≡ 3` mod 4.**",
+    "commit": "31b36a69",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "F_m": {
+    "range": "F_2[[u]]",
+    "role": "centred power sum"
+   },
+   "g_i": {
+    "range": "F_2((u))",
+    "role": "S-fraction coefficient (M.two_adic_stieltjes_property)"
+   },
+   "sigma_m,tau_m,U_5": "O.box_committee_sum"
+  },
+  "verified_how": "proofs on the page; harness experiments/o026qp_no_carry.py claims 158-176 ([T] 301 sets at every spine node; g_3 >= 1 holds on 240 sets)"
+ },
+ "M.five_point_hole_frame_closed_form": {
+  "area": "kummer",
+  "edges": [
+   {
+    "fence": "the five-point valuation 20 + E is the bottom of the five-point bound used there on every rung; here it is derived from a closed form in the hole frame",
+    "kind": "kin",
+    "to": "K.cyclotomic.five_point_bound_detects_horizon_roots"
+   }
+  ],
+  "expr": "G_5 = -2i V X^{-4} N_a(zeta_{n/2}),  V = prod_{a<b}(x_a + x_b),  N_a(s) = sum s^{(A+1)e_0 + sum_j e_j a_j + (e_0 + sum_j e_j)/4} over e_0 in {0,1}, e_1..e_5 in {0..3}, e_0 + sum e_j = 0 mod 4 (512 monomials, coefficient 1);  hence v(G_5) = n + 20 + E, E = v(V) = sum_{a<b} 2^{v_2(k_a - k_b)}, because ord_{s=1} N_a = 5 in F_2[s]/(1 + s)^{n/4} by the carry identity C(A,2) = sum_j C(a_j,2) + e_2(a)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "N = 5, admissible (a_j distinct mod n/4), hole frame x_j = h t s^{a_j}, s = t^4 = zeta_{n/2}, k_j = n/4 + 1 + 4a_j, A = sum a_j; the binary proof needs n >= 32 (w = pi^4 zbar = 1 + pi^3 + pi^4 + c(pi^6 + pi^7) mod pi^8). The depth 20 is eight binary digits; the configuration enters only through the carry identity and the energy only through the sum-chord Vandermonde V",
+  "kind": "IDENTITY",
+  "payoff": "A closed form for the base case of the committee expansion: the energy sits entirely in the sum-chord Vandermonde.",
+  "provenance": [
+   {
+    "anchor": "**`G_5 = −2i·V·X^{−4}·N_a(ζ_{n/2})`**",
+    "commit": "c8fc974a",
+    "date": "2026-10-11",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "**Corollary 7.2 (the five-point lemma, binary proof).** `v(G_5) = n + 20 + E`",
+    "commit": "c8fc974a",
+    "date": "2026-10-11",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "E": {
+    "range": "integer",
+    "role": "tree energy of the five classes"
+   },
+   "G_5": "O.refl_certificate",
+   "V": {
+    "range": "Z[zeta_{2n}]",
+    "role": "sum-chord Vandermonde"
+   },
+   "a_j": {
+    "range": "distinct mod n/4",
+    "role": "hole-frame exponent"
+   },
+   "n": {
+    "range": "n = 2^M >= 32",
+    "role": "the level"
+   }
+  },
+  "verified_how": "proof on the page (point form plus residues at 0, infinity and the holes; binary reduction to ord_{s=1} N_a = 5); harness experiments/o026qb_five_point_binary.py (about 10 s)"
+ },
+ "M.fold_parent_square_plus_sine": {
+  "area": "kummer",
+  "edges": [
+   {
+    "fence": "the fold as parent-square plus sine is the even/odd butterfly read on boxcar points",
+    "kind": "kin",
+    "to": "M.butterfly_split_by_parity"
+   },
+   {
+    "fence": "eta_a - eta_b = (x_a - x_b)(1 - 1/(x_a x_b)), divisibility times angle, in the MOD_FOLD lane; here the chord is a Dickson factor of the difference times the parent unit of the sum -- the same factorisation",
+    "kind": "kin",
+    "to": "M.lucas_divisibility_angle_rule"
+   },
+   {
+    "kind": "uses",
+    "to": "C.sine_calculus"
+   }
+  ],
+  "expr": "y(j) = C_j^2 + T S_j^2,  C_j = y(parent j) (parent j = j/2 for j even, (-1 - j)/2 for j odd),  S_j = D_j/T,  D_j = x^j + x^{-j};  chord law y_a + y_b = D_{a-b} y(parent(a + b));  product law y(j_1) y(j_2) = C_{j_1+j_2}^2 + T S_{j_1-j_2}^2;  so a committee Vandermonde is a type-BC Weyl denominator V(B) = prod_{a<b} D_{a-b} prod_{a<b} y(parent(a + b))",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "characteristic-2 model, every integer j (y(j) = Box_{1+4j}(x), T = x + 1/x); sqrt(y(j)) = y(parent j) + sqrt(T) S_j: a point is its parent squared plus a sine; the odd branch is the new case (the even branch is the dilation butterfly of framework 158). The half-difference sets the size, the half-sum the unit. Characteristic-0 dictionary (x = e^{i phi}): T = -4 sin^2(phi/2), Box_k = sin(k phi/2)/sin(phi/2), eta_a - eta_b = T Box_{a+b} Box_{a-b} (sin^2 A - sin^2 B = sin(A + B) sin(A - B))",
+  "kind": "IDENTITY",
+  "payoff": "The master identity of the lane: depth lives in the difference factors, units in the parent of the sum.",
+  "provenance": [
+   {
+    "anchor": "1. *(A point is its parent squared plus a sine.)* `y(j) = C_j² + T·S_j²` and `C_j = y(parent j)`.",
+    "commit": "c7f0f0e8",
+    "date": "2026-10-11",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "`T·y(j) = T·y(c)² + D_j²`,   `D_j = x^j + x^{−j}`.",
+    "commit": "b661562b",
+    "date": "2026-10-11",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "`T = x + 1/x − 2 = −4 sin²(φ/2)`; `Box_k = sin(kφ/2)/sin(φ/2)`",
+    "commit": "57e188a5",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "D_j": {
+    "range": "F_2[x, 1/x]",
+    "role": "sine (Dickson) factor of the difference"
+   },
+   "T": {
+    "range": "F_2[[pi]]",
+    "role": "x + 1/x, the T-unit (4 ticks)"
+   },
+   "y(j)": "O.box_committee_sum"
+  },
+  "verified_how": "proof on the page (multiply by 1 + x and expand); harness experiments/o026qe_fold_halves.py (about 2 min)"
+ },
+ "M.frozen_excess_above_the_birth_window": {
+  "area": "kummer",
+  "edges": [
+   {
+    "kind": "uses",
+    "to": "C.newton_polygon"
+   }
+  ],
+  "expr": "G = i B_J(zeta_{2n}),  B_J(1 + pi) = sum_j c_j pi^j:  v(G) = min_j (n v_2(c_j) + j) at a unique minimiser off kinks;  if B_J/2 != 0 mod 2 then G != 0 at every level n > n*(J) = max_{s >= 2} (lambda - j_s)/(s - 1), with frozen excess lambda - 4N - E_min (lambda = least j with v_2(c_j) = 1, j_s = least j with v_2(c_j) = s);  with the top law n* <= lambda <= 2D, so the accidents of J lie in the window [n_0, lambda(J)];  off kinks phi(m) = min_j (m(v_2 c_j - 1) + j) is nondecreasing, so at a collision-free fold whose two levels are not kinks the excess does not rise and nonvanishing passes up a level",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "fixed integer lifts J (not reduced), N odd; uses 2-content exactly 2 of B_J ([T] on every case tested). The window [n_0, lambda(J)] spans at most about log_2(8N + 12) octaves. What remains of the octave rule (O) is exactly the kinks: a fold landing on a kink can raise the excess (seven points, 128 -> 64: 80 -> 112 at the seed birth). Freeze by the second level (n* < 2n_0) is circular as stated [C]. Lifting a point is y_a -> y_a x^n, invisible at the first digit, entering one turn later as a derivative. Excess here is the 2-adic depth v(G) - (4N + n + E_min) over the committee floor, NOT O.Exc (excess collinearities).",
+  "kind": "INEQUALITY",
+  "payoff": "Nonvanishing above a threshold is reduced to one characteristic-2 statement (proved by the top law); accidents can only live at kinks in a short window.",
+  "provenance": [
+   {
+    "anchor": "`[P]` *One fixed polynomial.* In the Pell series of framework §60",
+    "commit": "333fec63",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "the **frozen excess is `λ − 4N − E_min`**",
+    "commit": "333fec63",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "*Nonvanishing above `n*`.* If `B_J/2 ≢ 0 mod 2`",
+    "commit": "333fec63",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "`[C]` *Freeze by the second level* (`n* < 2n₀`)",
+    "commit": "333fec63",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "*Off kinks.* `φ(m) = min_j(m·(v₂c_j − 1) + j)` is nondecreasing in `m`",
+    "commit": "58e7fa31",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "B_J": "O.integer_lift_polynomial",
+   "E_min": {
+    "range": "nonnegative integer",
+    "role": "least committee energy in ticks"
+   },
+   "G": "O.refl_certificate",
+   "N": {
+    "range": "odd, >= 5",
+    "role": "number of chiral points (n_1 of the reflection case)"
+   },
+   "lambda": {
+    "range": "even nonnegative integer",
+    "role": "least Taylor index with v_2(c_j) = 1"
+   },
+   "n": {
+    "range": "n = 2^M",
+    "role": "the level (horizon)"
+   }
+  },
+  "verified_how": "proofs on the page (Newton form, Theorem A); harness experiments/o026qo_lift_depth.py claims 24, 33 (about 40 s): over all 128 integer lifts of the seven-point set the excess at 128 equals that at 256; 17 collision-free off-kink folds all non-increasing"
+ },
+ "M.half_turn_parity_lemma": {
+  "area": "kummer",
+  "edges": [
+   {
+    "kind": "refines",
+    "provenance": [
+     {
+      "anchor": "**Half-turn parity lemma.** Let `o*` be the least offset",
+      "commit": "341ed79d",
+      "date": "2026-10-12",
+      "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.W_star_seed_cap",
+    "verified_how": "the note states that on kinks with a least odd offset o* <= n/2, G != 0 with closeness <= n/2, which proves the inequality of (W*) there; the reading of the polygon value as the depth of the fully open piece is the note's, not re-derived here"
+   },
+   {
+    "kind": "uses",
+    "to": "M.total_ramification"
+   },
+   {
+    "kind": "uses",
+    "to": "C.ramification_breaks"
+   }
+  ],
+  "expr": "tau = zeta_{2n} - 1:  tau^n = -2w with v(w - 1) = n/2 exactly (C(n, n/2)/2 is the only odd coefficient);  two Taylor terms of equal offset cancel by >= n/2, exactly n/2 for an odd height step, so the kink pair cancels by exactly n/2;  if o* = the least offset <= n/2 of odd count exists then G != 0, v(G) = N_tie + o*, closeness = o* <= n/2",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "n = 2^M at a kink of B_J (the minimum N_tie of N(j) = n v_2(c_j) + j attained at j_2 with v_2 = 2 and lambda = j_2 + n with v_2 = 1); generalised to any f in Z[X, 1/X] at turn m (o026qp 55). A kink can be an accident only if every offset up to the half turn cancels in pairs (doubly cancelling); on the covered class G != 0 with closeness <= n/2, which the note reads as the (W*) inequality there. Layer 1 has a horizon (monomials), later layers do not: iterating decides each given kink but is evaluation, not obstruction. [T] n = 64: seven points, all 16 kink lifts covered (closeness 16, 24, 32 = o*); eleven points, 28 of 31 covered, 3 doubly cancelling (closeness 40, 48, 104), all nonzero. An accident at a kink also needs Kummer closeness kappa = 3n/2 exactly (psi_n(u) = D_{n/2}(u + 2) gives u_0^{n/2} = -2w_0, v(w_0 - 1) = 3n/2); all 512 seed-birth kinks at seven points, n = 64, have closeness = kappa in {16, 24, 32}",
+  "kind": "INEQUALITY",
+  "payoff": "The precise Eisenstein comparison with Phi_{2n}: an accident at a kink needs a doubly cancelling half-turn matching.",
+  "provenance": [
+   {
+    "anchor": "**Half-turn parity lemma.** Let `o*` be the least offset",
+    "commit": "341ed79d",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "From `Φ_{2n}(1 + τ) = 0`: `τⁿ = −2w`",
+    "commit": "341ed79d",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "`[P]` / `[X]` *Termination is evaluation, not obstruction.*",
+    "commit": "6be3746a",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "*Termination is evaluation, not obstruction.*",
+    "commit": "6be3746a",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "**So an accident at a kink needs `κ = 3n/2` exactly.**",
+    "commit": "1a21d744",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "`ψ_n(u) = D_{n/2}(u + 2)`, the minimal polynomial of `u₀`",
+    "commit": "1a21d744",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "B_J": "O.integer_lift_polynomial",
+   "G": "O.refl_certificate",
+   "n": {
+    "range": "n = 2^M",
+    "role": "the level (horizon)"
+   },
+   "o*": {
+    "range": "ticks",
+    "role": "least offset <= n/2 of odd count"
+   }
+  },
+  "verified_how": "proofs on the page; harness experiments/o026qo_lift_depth.py claims 34-35, 47-51 (about 40 s): all kink lifts of the named sets at 64; eleven-point class set all 2,048 words; seven points 645,120 words at every seed birth"
+ },
+ "M.hole_form_kummer_trace": {
+  "area": "kummer",
+  "edges": [
+   {
+    "fence": "both write the certificate as a Galois trace of a fixed product: there the quadratic relative trace Q(zeta_n)/Q(zeta_{n/2}) of q_2 tau q_1 plus a norm term, here the quartic Kummer trace of a window times a Cayley unit; no derivation between the two forms is recorded",
+    "kind": "kin",
+    "to": "M.certificate_norm_times_trace"
+   },
+   {
+    "fence": "NOT the same trace: that is Tr_{L/Q}(Z) down to Q, a single integer, sufficient only; this is Tr_{K/k} over Q(zeta_{2n})/Q(zeta_{n/2}) and its vanishing is equivalent to G = 0",
+    "kind": "kin",
+    "to": "M.refl4_trace_criterion_normalised"
+   },
+   {
+    "kind": "uses",
+    "to": "C.deck_descent"
+   }
+  ],
+  "expr": "8G = -(-i)^N X^{-2} Pi sum_{r=0..3} m(i^r X) T_{zeta_8}(i^r X),  T_h(X) = prod_j (x_j - h)/(x_j + h),  Pi = prod_j (x_j^4 + 1),  X = prod_j x_j;  for chiral X the bracket is Tr_{K/k}(m T_{zeta_8}), K = Q(zeta_{2n}), k = Q(zeta_{n/2}) (cyclic quartic Kummer, zeta^4 = zeta_{n/2});  G = -((-i)^N/2) Pi X^{-2} y_0 with y_0 the zeta^0 Kummer coordinate of y = m T_{zeta_8}, v(G) = 4N - n + v(y_0);  G = 0 <=> y_0 = 0 <=> y in (sigma - 1)K (additive Hilbert 90) <=> t -> y(tX) has mean zero on mu_4",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "N odd, chiral points (k_j = 1 mod 4), n = 2^M >= 16; a polynomial identity in free x_j with sigma read as X -> iX (the quarter turn). m = (s + e_1)(s e~_2' - e~_3') + (s e~_2 + e~_3)(s - e_1'), e~_2 = e_2 + N - 1, e~_3 = e_3 + (N - 1)e_1, primes the sine alphabet. Tr = (1 + sigma)(1 + sigma^2): a two-stage radix-2 FFT over the hole square. This RELATIVE trace over the quartic Kummer extension K/k is an IFF for (Core_2); it is NOT the absolute trace Tr_{L/Q}(Z) of M.refl4_trace_criterion_normalised, which is one integer and only sufficient. G is the N-point certificate Phi_N = 2G'' of O.refl_certificate up to a unit (v(G) = v(G'') + n). The form does not remove the cancellation: the four conjugate terms agree to about 2n + 20 + E_min digits beyond their own size",
+  "kind": "IDENTITY",
+  "payoff": "(Core_2) becomes one DC bin of a length-4 DFT over a Galois orbit: N enters only through a multiplicative Cayley unit and four power sums.",
+  "provenance": [
+   {
+    "anchor": "`8G = −(−i)^N X^{−2} Π · Σ_{r=0}^{3} m(i^rX) T_{ζ_8}(i^rX)`",
+    "commit": "51dfe8c7",
+    "date": "2026-10-11",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "> `v(y₀) = 2n + 20 + E_min + excess`,   `y₀ = ¼ Σ_{h⁴=−1} m_h T_h = Σ_j ω_j m_j`.",
+    "commit": "51dfe8c7",
+    "date": "2026-10-11",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "G": "O.refl_certificate",
+   "N": {
+    "range": "odd, >= 5",
+    "role": "number of chiral points (n_1 of the reflection case)"
+   },
+   "T_h": {
+    "range": "units of Z[zeta_{2n}]",
+    "role": "product of Cayley transforms, a cyclotomic unit for chiral points"
+   },
+   "m": {
+    "range": "Q(zeta_8)[P_{+-1}, P_{+-3}]",
+    "role": "the window, degree 4 in the odd power sums"
+   },
+   "n": {
+    "range": "n = 2^M",
+    "role": "the level (horizon)"
+   },
+   "x_j": {
+    "range": "k_j = 1 mod 4",
+    "role": "chiral point zeta_{2n}^{k_j} of O.refl_configuration"
+   }
+  },
+  "verified_how": "proof on the page (secant line, hole factorisation of u = P(sqrt 2), w = P(-sqrt 2)); harness experiments/o026qa_kummer_trace_point_form.py (about 5 s): identities by evaluation on grids, configurations at level 32 (N = 5, 7) and 64 (N = 5, 7, 9)"
+ },
+ "M.integer_polynomial_cyclotomic_nondivisibility": {
+  "area": "kummer",
+  "edges": [
+   {
+    "fence": "the same (Core_2) as cyclotomic non-divisibility of one integer polynomial per configuration: there V_{n/8}(c) does not divide P_k(c) in the real coordinate c, here s^{n/4} + 1 does not divide Phi_a(s) in the twice-folded variable; equivalent statements, no derivation between the two polynomials recorded",
+    "kind": "kin",
+    "to": "M.core2_lucas_lehmer"
+   },
+   {
+    "fence": "third and fourth costumes of one fact (a fixed integer polynomial does not vanish at a root of unity): Res_z(g_K, z^{n/2} - i) of CORE2_SHAPE, Phi_a here, and Phi_{2n} | B_J of O.integer_lift_polynomial later in this note",
+    "kind": "kin",
+    "to": "M.core2_resultant_form"
+   }
+  ],
+  "expr": "G_N = ((-i)^N/2) X^{-2} Phi_a(zeta_{n/2}),  Phi_a(s) = [m(t) prod_j (1 - t s^{a_j})^2 (1 + t^2 s^{2a_j})]_{t^0}  ([.]_{t^0}: keep the t-exponents divisible by 4, t^4 -> s);  (Core_2) for a  <=>  s^{n/4} + 1 does not divide Phi_a(s) in Z[s, 1/s];  turn expansion Phi_a = sum_{S subset [N]} (-2)^{|S|} prod_{j not in S}(1 + s^{4a_j + 1}) [m prod_{j in S}(t b_j - t^2 b_j^2 + t^3 b_j^3)]_{t^0}",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "N odd, chiral, s = zeta_{n/2}, hole-frame exponents a_j; window m(t) with u = t alpha_1, v = t^{-1} alpha_{-1}, U = t^3 alpha_3, V = t^{-3} alpha_{-3}, alpha_m = sum_j s^{m a_j}; the S = empty term is 4 Pi (alpha_1 alpha_{-1} - 1). Since v(Phi_a) = 4N + 2n + 20 + E_min + excess is more than two turns, a proof for N >= 7 along this expansion must reach the layers |S| <= 2 (Witt level 3)",
+  "kind": "EQUATION",
+  "payoff": "One explicit integer polynomial per configuration; names the cost (Witt level 3) of going beyond five points by this route.",
+  "provenance": [
+   {
+    "anchor": "`G_N = ((−i)^N/2)·X^{−2}·Φ_a(ζ_{n/2})`",
+    "commit": "c8fc974a",
+    "date": "2026-10-11",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "`Φ_a = Σ_{S ⊆ [N]} (−2)^{|S|}·∏_{j∉S}(1 + s^{4a_j+1})·[m·∏_{j∈S}(tβ_j − t²β_j² + t³β_j³)]_{t⁰}`",
+    "commit": "c8fc974a",
+    "date": "2026-10-11",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "N": {
+    "range": "odd, >= 5",
+    "role": "number of chiral points (n_1 of the reflection case)"
+   },
+   "Phi_a": {
+    "range": "Z[s, 1/s]",
+    "role": "the certificate as one integer Laurent polynomial in the twice-folded variable"
+   },
+   "a": {
+    "range": "distinct mod n/4",
+    "role": "configuration in hole-frame exponents (O.refl_configuration)"
+   },
+   "n": {
+    "range": "n = 2^M",
+    "role": "the level (horizon)"
+   }
+  },
+  "verified_how": "proof on the page (three steps: Cayley factors as geometric series, prod(1 - s^{4a_j+1}) = Pi, insertion into the hole form); harness experiments/o026qb_five_point_binary.py"
+ },
+ "M.kink_cluster_criterion": {
+  "area": "kummer",
+  "edges": [
+   {
+    "fence": "there a TIE is an edge of slope -1/h of the wall-pair record's slice polynomial; here a kink is a segment of slope -1/n of the reflection certificate's one-variable polynomial; same Newton-polygon reading, different objects",
+    "kind": "kin",
+    "to": "M.newton_polygon_of_the_slice_polynomial"
+   },
+   {
+    "kind": "uses",
+    "to": "M.total_ramification"
+   },
+   {
+    "kind": "uses",
+    "to": "C.ramification_breaks"
+   }
+  ],
+  "expr": "B_J(zeta_{2n}) = 0 <=> Phi_{2n} | B_J, which needs a segment of slope exactly -1/n and length >= n in the 2-adic Newton polygon of x^D B_J(1 + T) (a kink);  a segment of slope -1/n and length n is one irreducible, totally ramified Galois orbit of degree n (like Phi_{2n}(1 + T)), so an accident is the equality of two such factors;  at a kink, closeness := v(G) - polygon value = sum_{cluster roots} (distance to zeta - 1) ticks;  for fixed J at most one level ties at the final vertex (lambda, 1)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "Q_2 with v(2) = 1, v(zeta_{2n} - 1) = 1/n; the Newton minimum is unique (Theorem A) exactly when there is no slope -1/n segment. B_J(1/x) = -B_J(x), so B_J/2 mod 2 lies in F_2[u] and lambda = 2 ord_u is even. Polygons of the named sets at n = 64 end at height 1 at lambda = 196, 188, 180 (seven, eleven, nine points). [X] doubly cancelling = trees agree through the second branching. Every other level is decided by Theorem A, the freeze, or a tie only between points of height >= 2",
+  "kind": "EQUATION",
+  "payoff": "An accident at level n needs a kink: the only places the freeze and Theorem A leave open.",
+  "provenance": [
+   {
+    "anchor": "`B_J(ζ_{2n}) = 0` iff `Φ_{2n} | B_J`, which",
+    "commit": "00019c88",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "`[P]` *The cluster is one Galois orbit.*",
+    "commit": "5cd39142",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "`[P]` *Closeness is a sum of distances:*",
+    "commit": "5cd39142",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "`[P]` *Closeness is a sum of distances:*",
+    "commit": "5cd39142",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "`[P]` (b) *One vertex tie per configuration.*",
+    "commit": "0ca6d312",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "B_J": "O.integer_lift_polynomial",
+   "G": "O.refl_certificate",
+   "n": {
+    "range": "n = 2^M",
+    "role": "the level (horizon)"
+   }
+  },
+  "verified_how": "proofs on the page; polygons and cluster distances exact (harness experiments/o026qo_lift_depth.py claims 26, 42, 57)"
+ },
+ "M.lemma_F_for_odd_attainment_seed_births": {
+  "area": "kummer",
+  "edges": [
+   {
+    "fence": "the same inclusion-exclusion over which quarter-turn pairs stay open (Delta_J = sum (-1)^{|J \\ K|} G_K there, c_A = sum (-1)^{|A - B|} W^B here); there it splits a seed into openings, here it shows the one-pair terms dominate at the birth level",
+    "kind": "kin",
+    "to": "M.open_pair_decomposition"
+   }
+  ],
+  "expr": "at an s = 3, e = 1 seed birth (level n, Q = B_J/(x^{n/2} + 1)) whose least E_as is attained an odd number of times, all of Q's mass on the circle v(T) = 2/n sits at the single final vertex (lambda_Q, 1) (lemma (F)), so level n is not a kink and G != 0 there;  mechanism: W = sum_A c_A, c_A = sum_{B subset A} (-1)^{|A - B|} W^B divisible by (x^{n/2} + 1)^{|A|}, c_{a} = prod_{b != a} (2 - eta_b^2)^2 B_5(S_a);  (F_5) each one-pair term has Gauss value n/2 + 20 + E_ss + 2E_as(a) at a single point;  (M2-G) every |A| >= 2 term lies deeper (H_11 = psi + psi^sigma = 2 pi_0(psi), Phi = H_11/2 mod 2 = (1 + y_a)^4 (1 + y_b)^4 W^2, ord Phi >= 36 + 2E_min)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "proved at every n >= 128; at n = 64 by the exhaustive census (all 240 odd-attainment orbits, margin >= 16; (F_5) on all 4,480 one-pair words). With the one-vertex-tie lemma this is R1 (no kink of B_J at a seed birth is an accident) for e = 1 odd-attainment births, by an induction that runs backwards in fold-time ((NR) is R1 for Q one fold back). (F_5) uses the ten-chord factorisation of the five-point certificate over Z (M.five_pair_factorisation). NOT covered: even attainment (equal residuals cancel), e = 2 seeds, coincidence folds, interior ties at exact zeros; (DK) in general. [X] D <= n/4 (classes (105,233|117,245|189,157,93) at n = 256)",
+  "kind": "INEQUALITY",
+  "payoff": "R1 for odd-attainment seed births is a theorem at n >= 128: nonvanishing at their kink level is no longer open.",
+  "provenance": [
+   {
+    "anchor": "**(62) (M2-G) is a cancellation, not a factorisation",
+    "commit": "b08224e5",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "**`H₁₁ = ψ + ψ^σ = 2π₀ψ`**",
+    "commit": "ab1b8c1c",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "**`Φ = (1 + y_a)⁴(1 + y_b)⁴W²`**",
+    "commit": "6b4820f1",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "**Hence `ord Φ ≥ 36 + 2E_min`.**",
+    "commit": "6b4820f1",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "**(M2) for `|A| = 2` holds whenever `tgt < n`, and by 62(b) so does (M2-G)**",
+    "commit": "6b4820f1",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "**So (M2-G) holds for `|A| = 2` at every `n ≥ 128`**",
+    "commit": "accc0ded",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "**`E_ss + 2E_min ≤ 9m/4`** and **`E_ss + E_min + E_ab ≤ 15m/8`**",
+    "commit": "accc0ded",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "**With claims 57–58 and 61, lemma (F) for `e = 1` odd-attainment seed births is proved at `n ≥ 128`",
+    "commit": "accc0ded",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "*Pauli count.* Given (M2)",
+    "commit": "d0613807",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "Lemma (F) as a Pauli count on the Newton polygon",
+    "commit": "208e7eb8",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "`c_A = Σ_{B⊆A}(−1)^{|A−B|}W^B` is divisible by `(x^{n/2}+1)^{|A|}`.",
+    "commit": "208e7eb8",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "**(NR) is R1 for `Q` one fold back.**",
+    "commit": "53a27cac",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "B_J": "O.integer_lift_polynomial",
+   "E_as": {
+    "range": "ticks",
+    "role": "chord energy between a pair point and the singles"
+   },
+   "G": "O.refl_certificate",
+   "Q": {
+    "range": "Z[x, 1/x]",
+    "role": "B_J with the lower exact zero divided out"
+   },
+   "n": {
+    "range": "n = 2^M",
+    "role": "the level (horizon)"
+   }
+  },
+  "verified_how": "proofs on the page (exact division and F_2 computations; the r = 4 content computation re-run in scratch f2r.py, 97 s); harness experiments/o026qo_lift_depth.py claims 55-66 (about 40 s); census 600 / 600 / 150 seeds at 64 / 128 / 256"
+ },
+ "M.lift_flag_chain": {
+  "area": "kummer",
+  "edges": [
+   {
+    "fence": "both bound what changing lift bits does to the certificate: there no lift change is shallower than the floor plus the cheapest committee, here the excess is a depth in a flag of F_2 conditions on the lift bits",
+    "kind": "kin",
+    "to": "M.lift_change_lemma"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "015e443b",
+    "file": "experiments/o026qn_bridge_excess.py",
+    "kind": "COMPUTATION",
+    "measures": "superlevel sets of the excess over the lift cube of one class set",
+    "null": "none: exact affine-span test per level",
+    "scale": "the named seven- and eleven-point class sets at 64 (all lifts); nine named lift-dependent seeds at 128",
+    "verdict": "affine chains of length <= N - 1 on every set; at 128 affine up to 280, one step each (8-48 ticks) on the named seeds"
+   }
+  ],
+  "expr": "over the lift cube F_2^N of one class set, the superlevel sets {L : excess(L) >= e} form a chain of affine subspaces, one F_2-linear condition per step (an XOR of 2 or 4 lift bits), at most N - 1 steps;  window lemma: if every second difference of G over an affine level V lies deeper than floor + e then digit e of G is affine on V, and the next level is V, empty, or a hyperplane;  lift twist: lifting a turns eta_a - eta_b into -(eta_a - eta_b)(1 + t_ab), ord t_ab = n - E_ab >= n/2",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "odd N; [P] the at-most-N-1 bound (G(L + 1) = G(L) under the global flip), the window lemma and the lift twist (a pair's linear twists cancel over F_2 and its orientation bit survives); [T] the chain itself. Seven points: 48 -> 80 -> 96 -> 104 -> 112 on dimensions 7 -> 3; eleven points: 48 -> ... -> 184 on dimensions 11 -> 1; each step costs 8 to 40 ticks (zoom gaps 24, 8, 16, 8, ..., 40 at eleven points, all <= n/2 + 8). [X] one series class per flag step; [X] cost read from the tree level; [X] first-order induction on N for a step's cost. Under dilation the flag collapses (u(2J) in {4, 12}): the deep flag is a birth-level transient. Excess here is the 2-adic depth v(G) - (4N + n + E_min) over the committee floor, NOT O.Exc (excess collinearities).",
+  "kind": "EQUATION",
+  "payoff": "Reduces G != 0 on every lift to G != 0 on the deepest level V_max.",
+  "provenance": [
+   {
+    "anchor": "**The lift flag law `[T]`** (claim 4). Over the lift cube `F₂^N` of one class set, the superlevel sets",
+    "commit": "015e443b",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "The data support gap `≤ n/2 + 8`.",
+    "commit": "57e188a5",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "`[X]` *\"One series class per flag step\"* (claim 17, seven points) is not a law",
+    "commit": "57e188a5",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "`[P]` *Gap identity.* Let `t_i = e_i + 16` be level `i`'s agreement `v(u₀ − r₁)`.",
+    "commit": "d10c0b68",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "`[X]` *First-order induction on `N`.*",
+    "commit": "d10c0b68",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "MEASURED",
+  "symbols": {
+   "G": "O.refl_certificate",
+   "L": {
+    "range": "F_2^N",
+    "role": "lift word of a class set"
+   },
+   "N": {
+    "range": "odd, >= 5",
+    "role": "number of chiral points (n_1 of the reflection case)"
+   },
+   "e": {
+    "range": "ticks",
+    "role": "excess level"
+   }
+  },
+  "verified_how": "window lemma and lift twist on the page; the chain measured (harness experiments/o026qn_bridge_excess.py claim 4, experiments/o026qo_lift_depth.py)"
+ },
+ "M.lift_part_linear_birth_bound": {
+  "area": "kummer",
+  "edges": [
+   {
+    "kind": "supersedes",
+    "provenance": [
+     {
+      "anchor": "**`[X]` The target `2n − 16` for every `N`, and link (U) `u ≤ n + 4`** (claim 6).",
+      "commit": "015e443b",
+      "date": "2026-10-12",
+      "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.lift_part_order_bound",
+    "verified_how": "the Kummer note's claim 6 refutes u <= n + 4 at (64, 11), (64, 13), (128, 27) and names (U_lin) as the replacement; the framework note §178 carries the matching [X]"
+   },
+   {
+    "fence": "both are seed-birth bounds on the lift side: (W*) caps v(G) by the fully open piece plus n/2, (U_lin) caps u linearly in n; no implication between them recorded",
+    "kind": "kin",
+    "to": "M.W_star_seed_cap"
+   },
+   {
+    "fence": "B5 narrowed (U) to N <= 9; (U_lin) is its surviving form for every N",
+    "kind": "kin",
+    "to": "M.lemma_U_unit_bound"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "015e443b",
+    "file": "experiments/o026qn_bridge_excess.py",
+    "kind": "COMPUTATION",
+    "measures": "largest excess at the birth level, with its skeleton and lift part u, per (level, N)",
+    "null": "none: exhaustive over Galois orbits and every lift at level 64",
+    "scale": "level 64: N = 7, 9, 11, 13, 15; level 128: N = 27 (one harness row)",
+    "verdict": "N = 7: excess 112 (u 68); N = 9: 72 (u 0); N = 11: 184 = 2n + 56 (u 140); N = 13: 176 (u 108); N = 15: 80 (u 0); (128, 27): >= 344 (u 148); no certificate vanishes"
+   }
+  ],
+  "expr": "(U_lin)  u <= c n on half-byte seeds at their birth level,  u := excess - skeleton = v(G) - v(S_1) - (4N + n - 20);  sufficient: the lift flag has at most N - 1 steps and each step costs at most s ticks, so u <= 4 + (N - 1)s (the data suggest s <= n/2 + 8)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "half-byte seeds (skeleton = 4 mod 8; on aligned skeletons u = 0 [T]); seeds as in O.refl_seed at their birth level. With S_1 != 0 from the sigma_5 theory, G != 0 is exactly u < infinity, so a bound on u for every configuration would give (Core_2)'s nonvanishing directly, without the octave rule. Replaces the uniform cap u <= n + 4 (M.lift_part_order_bound), which fails from eleven points on; the framework note's link (U) as stated holds for N <= 9 only. Excess here is the 2-adic depth v(G) - (4N + n + E_min) over the committee floor, NOT O.Exc (excess collinearities).",
+  "kind": "INEQUALITY",
+  "payoff": "States exactly what the lift half still owes: a bound on u linear in n at seed births.",
+  "provenance": [
+   {
+    "anchor": "- Lift half, **(U_lin) `[C]`**: on half-byte seeds, `u ≤ c·n`.",
+    "commit": "015e443b",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "| 64 | 11 | `184 = 2n + 56` | `(65,5,73,13,17,85,25,37,113,117,57)` | 44 | 140 | 60 |",
+    "commit": "015e443b",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "**`[X]` The target `2n − 16` for every `N`, and link (U) `u ≤ n + 4`** (claim 6).",
+    "commit": "015e443b",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "The data support gap `≤ n/2 + 8`.",
+    "commit": "57e188a5",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "CONJ",
+  "symbols": {
+   "G": "O.refl_certificate",
+   "S_1": "O.box_committee_sum",
+   "c": {
+    "range": "positive real",
+    "role": "constant independent of N and of the lift"
+   },
+   "n": {
+    "range": "n = 2^M",
+    "role": "the level (horizon)"
+   },
+   "u": {
+    "range": "nonnegative integer (ticks)",
+    "role": "lift part excess - skeleton"
+   }
+  },
+  "verified_how": "none as a proof (a conjecture); the rows are exhaustive at level 64 (harness experiments/o026qn_bridge_excess.py claim 1, 40-70 s)"
+ },
+ "M.no_carry_below_three_quarter_turn": {
+  "area": "kummer",
+  "edges": [
+   {
+    "kind": "uses",
+    "to": "M.kummer_mask"
+   },
+   {
+    "kind": "uses",
+    "to": "C.kummer"
+   }
+  ],
+  "expr": "Theorem A: for f in Z[x, 1/x] with f(1 + pi) = sum c_j pi^j and m_2 the first odd c_j, if N(j) = n v_2(c_j) + j > m_2 for every j < m_2 then v(f(zeta_{2n})) = m_2;  Proposition B: for one committee c_{l_B} is odd and N(j) >= l_B + (l_B - j)(n/2^{v_B - 1} - 1) for j < l_B;  hence min_{j < m_2} N(j) >= floor + 3n/4 and v(S_1) = m_2 (link (C)) whenever skeleton < 3n/4;  the same Box-chord Kummer count gives fold doubling (F') at turn n/2 in the same window",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "Theorem A for every f; the committee statements for k_j = 1 mod 4 (Box_a - Box_b = X^{-h_a} ((X^{Delta k/2} - 1)/(X - 1)) (X^{(k_a + k_b)/2} + 1), leading index 2^v, v = 1 + v_2(Delta j)); sharp (pi^{n+5} + 2pi^3 has v = n + 3). Re-derives the framework's (T). Beyond 3n/4 link (C) is a mod-4 parity law on the coefficients in a window, open (Q.link_C_beyond_three_quarter_turn). [T] v(S_1) = floor + 4(ord_T sigma_5 - e_min) on 388 configurations at 64 (every odd tree shape N = 5..15) and 738 at 128 (376 beyond a turn), carry margin >= 20",
+  "kind": "INEQUALITY",
+  "payoff": "Below 3n/4 the skeleton of the true committee sum is the carry-free one: half of the bridge is a theorem there.",
+  "provenance": [
+   {
+    "anchor": "`[P]` *Theorem A (Newton criterion).* For `f ∈ Z[x, 1/x]`",
+    "commit": "c49a4a70",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "`[P]` *Proposition B (one committee's carries).*",
+    "commit": "c49a4a70",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "*Corollary T.* `min_{j<m₂} N(j) ≥ floor + 3n/4`",
+    "commit": "c49a4a70",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "388 configurations at 64, every odd tree shape with `N = 5…15`",
+    "commit": "c49a4a70",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "*Proposition B for Box chords* (claim 28).",
+    "commit": "3f0b0044",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "**(F′) holds whenever the skeleton is below `3n/4`**",
+    "commit": "3f0b0044",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "S_1": "O.box_committee_sum",
+   "f": {
+    "range": "Z[x, 1/x]",
+    "role": "integer Laurent polynomial"
+   },
+   "m_2": {
+    "range": "nonnegative integer",
+    "role": "index of the first odd Taylor coefficient"
+   },
+   "n": {
+    "range": "n = 2^M",
+    "role": "the level (horizon)"
+   }
+  },
+  "verified_how": "proofs on the page; census harness experiments/o026qp_no_carry.py claims 1-6, 27-34 (about 13-40 s)"
+ },
+ "M.point_form_cauchy_weights": {
+  "area": "kummer",
+  "edges": [
+   {
+    "fence": "the Cauchy weight O(x_j)/(x_j F'(x_j)) is the parity split of the locator, the even/odd butterfly that splits E_T into a folded and an odd part; shared mechanism, different object",
+    "kind": "kin",
+    "to": "M.butterfly_split_by_parity"
+   },
+   {
+    "fence": "the hole sum and the point sum are the two halves of one contour integral of phi/F on P^1",
+    "kind": "kin",
+    "to": "M.hole_form_kummer_trace"
+   }
+  ],
+  "expr": "G = -((-i)^N/2) X^{-2} sum_j (x_j^4 - 1) prod_{l != j}(x_l^4 + 1) C_j m_j,  C_j = prod_{l != j}(x_l + x_j)/(x_l - x_j) = O(x_j)/(x_j F'(x_j))  (F = prod (z - x_l) = E - O split by the parity of the e_k);  y_0 = sum_j omega_j m_j,  omega_j = C_j (x_j^4 - 1)/(x_j^4 + 1) = 1 mod pi^{n - max(4, nu_j)}",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "N odd, chiral, no two points equal or antipodal mod 2n; m_j is the window read in the frame of x_j, m_j = (2/3)[(a^2 + b^2)(ab - 3) - (bA + aB)] in the relative power sums a, b, A, B. Dual to the hole form by the residue theorem on P^1 (kernel 2(t^4 + 1)/(t(t^4 - 1)); the boundary residues cancel). Every weight is a unit of depth exactly 4N equal to 1 to nearly a full turn, so all the depth of (Core_2) must come from cancellation among the N window values; the Cauchy weight is the fold butterfly (E(x_j) = O(x_j) at a node)",
+  "kind": "IDENTITY",
+  "payoff": "Pins where the (Core_2) depth lives: in the cancellation of N shallow window values, not in their unit weights.",
+  "provenance": [
+   {
+    "anchor": "`G = −((−i)^N/2) X^{−2} Σ_j (x_j⁴ − 1) ∏_{l≠j}(x_l⁴ + 1) · C_j · m_j`.",
+    "commit": "51dfe8c7",
+    "date": "2026-10-11",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "`C_j = O(x_j) / (x_j F′(x_j))`.",
+    "commit": "51dfe8c7",
+    "date": "2026-10-11",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "`ω_j ≡ 1 mod π^{n − max(4, ν_j)}`",
+    "commit": "51dfe8c7",
+    "date": "2026-10-11",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "C_j": {
+    "range": "units of Z[zeta_{2n}] at admissible configurations",
+    "role": "Cauchy weight of the point x_j"
+   },
+   "G": "O.refl_certificate",
+   "N": {
+    "range": "odd, >= 5",
+    "role": "number of chiral points (n_1 of the reflection case)"
+   },
+   "n": {
+    "range": "n = 2^M",
+    "role": "the level (horizon)"
+   },
+   "nu_j": {
+    "range": "2-powers",
+    "role": "largest chord 2^{v_2(k_l - k_j)} at x_j"
+   }
+  },
+  "verified_how": "proof on the page (6 steps, residue theorem); harness experiments/o026qa_kummer_trace_point_form.py (about 5 s)"
+ },
+ "M.quarter_turn_pair_trichotomy": {
+  "area": "kummer",
+  "edges": [
+   {
+    "fence": "the same pair polynomial: the trichotomy settles regimes A and C, the root picture describes the remaining deep orientation of regime B",
+    "kind": "kin",
+    "to": "M.excess_is_the_distance_to_one_root"
+   }
+  ],
+  "expr": "P(u_0) = sum_j h_j u_0^j, d_j = v(u_0^j h_j), h_0 = -(2 - eta_a^2)^2 G_{N-2}(rest), u_0 - u_0' = +-2i:  (A) d_0 < d_j for j >= 1 => v(G) = v(G_{N-2}(rest)) + 8 at both orientations;  (C) d_1 < d_0 and d_1 < d_j for j >= 2 => v(G) = d_1;  (B) d_0 = d_1 < d_j => the two orientations are not both zero and the shallower has excess <= lambda_p = excess_{N-2}(rest) + (E_min(rest) - E_min) + n/2",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "configurations with a quarter-turn pair (a, a'), N odd; G - G^flip = sum_{j >= 1} h_j (u_0^j - u_0'^j) with v(u_0^j - u_0'^j) >= n + (j - 1)n/2; the shift n/2 is the fold carry of the quarter-turn chord. So by induction from N - 2, every configuration with a quarter-turn pair has G != 0 in regimes (A) and (C) and at least one nonzero orientation in (B); the deeper orientation of (B) is not controlled, and every deep lift of the named sets is such an orientation. Which regime applies is measured, not proved: [T] survey of 151 pairs at 64: (A) 43, (C) 60, (B) 48; depth law offset 40 = n/2 + 8 on every lift of the named octagon pairs",
+  "kind": "INEQUALITY",
+  "payoff": "Half nonvanishing of any quarter-turn pair by induction on N; the hole is the deeper orientation in the tie regime.",
+  "provenance": [
+   {
+    "anchor": "`[P]` *Trichotomy.* (A) *one-pair value dominates*",
+    "commit": "4ad6943d",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "`[P]` *Orientation-flip lemma.* `u₀ − u₀′ = ±2i`",
+    "commit": "6895dda0",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "`[P]` *Half nonvanishing, by induction on `N`.*",
+    "commit": "6895dda0",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "G": "O.refl_certificate",
+   "N": {
+    "range": "odd, >= 5",
+    "role": "number of chiral points (n_1 of the reflection case)"
+   },
+   "h_j": {
+    "range": "Z[zeta_{2n}]",
+    "role": "coefficients of the pair polynomial (Hasse derivatives at the antipode)"
+   },
+   "n": {
+    "range": "n = 2^M",
+    "role": "the level (horizon)"
+   },
+   "u_0": {
+    "range": "K",
+    "role": "driving frequency of the pair"
+   }
+  },
+  "verified_how": "proofs on the page; harness experiments/o026qo_lift_depth.py claims 20-23 (about 40 s)"
+ },
+ "M.restriction_ideal_of_openings": {
+  "area": "kummer",
+  "edges": [
+   {
+    "fence": "the same count of how many pairs must stay open before the five-point committee sum can be nonzero: there closing quarter-turn pairs of a seed into diameters leaves G_{N-2m}, zero below five points; here closing char-2 pairs leaves s_{4321} of N - 2|C| points; no derivation between them recorded",
+    "kind": "kin",
+    "to": "M.seed_order_of_zero"
+   }
+  ],
+  "expr": "k disjoint pairs {p_i, p_i'} with openings delta_i = y_{p_i'} + y_{p_i}:  S_N lies in the ideal generated by the products of t distinct openings,  t = max(0, k - (N - 5)/2)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "characteristic 2, any N; closing a set C of pairs (delta_i = 0) leaves s_{4321} of N - 2|C| points, zero once fewer than five remain, and the intersection of coordinate ideals is generated by products over supports of size t. Explains why seven is the last good case for the W - 1 law: at N = 7 the forced excess is at most one opening, absorbed by W >= 2^b; at nine points with four pairs and a single, S carries two openings while a cheapest committee may hold no pair chord",
+  "kind": "INEQUALITY",
+  "payoff": "The structural reason the square-wave law stops at seven points.",
+  "provenance": [
+   {
+    "anchor": "**Lemma 24.1.** Take `k` disjoint pairs `{p_i, p_i'}` with openings `δ_i = y_{p_i'} + y_{p_i}`",
+    "commit": "e41d0b26",
+    "date": "2026-10-11",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "N": {
+    "range": "odd, >= 5",
+    "role": "number of chiral points (n_1 of the reflection case)"
+   },
+   "S_N": "O.box_committee_sum",
+   "delta_i": {
+    "range": "F_2[[T]]",
+    "role": "opening of a pair"
+   }
+  },
+  "verified_how": "proof on the page"
+ },
+ "M.skeleton_dilation_law": {
+  "area": "kummer",
+  "edges": [
+   {
+    "fence": "one fold is a lossless Frobenius doubling of the depth plus one sine bit: the power-map reading of the fold, made exact on the skeleton",
+    "kind": "kin",
+    "to": "K.dynamics.fold_is_a_lossless_power_map"
+   },
+   {
+    "fence": "x -> x^2 as Frobenius lift with the carry delta(eta) = -1 on the true certificate; here the exact Frobenius doubling of the carry-free skeleton, the sine bit playing the carry; shared mechanism",
+    "kind": "kin",
+    "to": "M.frobenius_lift_octave_law"
+   },
+   {
+    "fence": "the framework's dilation identity, proved here in the carry-free model",
+    "kind": "kin",
+    "to": "M.dilation_identity"
+   },
+   {
+    "fence": "the depth half of the octave rule in the carry-free model",
+    "kind": "kin",
+    "to": "M.octave_rule"
+   }
+  ],
+  "expr": "skeleton(2J) = 2 skeleton(J) + (skeleton(J) mod 2):  for the facet sums sigma_{N-2} at every odd N (unconditional), and for sigma_5 at every odd N when the least closed family value is attained an odd number of times;  algebraic form G_k(2J) = Phi_k(J)^2, Phi_k(J) = sum_S W_S prod_{j in S}(1 + omega tau_j) prod_{j in S, l not in S}(1 + u tau_{j+l})^{-1}, omega^2 = u^2 + u",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "characteristic-2 model; J -> 2J is the exact Frobenius of the class set (Theorems 27.10, 27.11, 27.19; one lone point at even ties, Theorem 27.20). One fold doubles the skeleton and adds one exactly when the sine half decides. The parity of N enters only through the twist: moving a cherry corrects every direction by 1 + r u with ord u = 2^{l+1} - 1 and r = N mod 2 fixed points, which is the odd-led extra of the uniform law and the sine bit here. NOT the configuration fold k -> 2k - 1: that is not exact doubling (odd excess ticks carried as 2e + 1; the fold-time doubling reading of o026qr claim 14 is retracted by ANTIPODAL_POSITIVITY (A2)). The Artin-Schreier coordinate G_k(K) = M_K(pi^{-1/2}), Phi_k(K) = M_K(pi^{-1/4}) puts every fold on one series",
+  "kind": "IDENTITY",
+  "payoff": "The depth half of the fold induction (the octave rule in the carry-free model) for facet sums and for sigma_5.",
+  "provenance": [
+   {
+    "anchor": "> `skeleton(2J) = 2·skeleton(J) + (skeleton(J) mod 2)`.",
+    "commit": "574225f0",
+    "date": "2026-10-11",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "- **Theorem 27.11, unconditional `[P]`.** For every odd `N` and every `N` distinct classes,",
+    "commit": "d6d3ff70",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "**Theorem 27.19 (`σ₅` dilates for every odd `N`, given an odd least count) `[P]`**",
+    "commit": "646dda75",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "> `G_k(2J) = Φ_k(J)²`,  `Φ_k(J) = Σ_{|S|=k} W_S",
+    "commit": "1e891f64",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "- So every direction is corrected by `1 + r·u`, with `ord u = 2^{ℓ+1} − 1` and `r` the number of fixed points.",
+    "commit": "b4c785d3",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "`[X]` Fold-time `K ↦ 2K−1` is *not* exact doubling",
+    "commit": "1e5d4b63",
+    "date": "2026-10-12",
+    "file": "notes/ANTIPODAL_POSITIVITY_20261012.md"
+   },
+   {
+    "anchor": "- `[P]` *One series.* `G_k(K) = M_K(π^{−1/2})` and `Φ_k(K) = M_K(π^{−1/4})`",
+    "commit": "b4c785d3",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "G_k": {
+    "range": "F_2((T^{1/2}))",
+    "role": "Gram/Hankel minor of the square-root measure (G_1 = Delta, sigma_5 = V G_k^2 at N = 2k + 5)"
+   },
+   "J": {
+    "range": "N distinct classes",
+    "role": "class set (O.refl_configuration reduced to classes)"
+   },
+   "skeleton": {
+    "range": "T-units",
+    "role": "ord_T of the committee sum minus e_min (O.box_committee_sum)"
+   }
+  },
+  "verified_how": "proofs on the page; harnesses experiments/o026qh_nine_point_fold.py claim 11, experiments/o026qi_dilation_every_odd_n.py (about 4 min; N = 5..21, 26,530 pair units, 1,077 matched carry pairs), experiments/o026qm_direction_twist.py claims 16-17 (99,348 process runs all doubling; exact sigma_5 R17 399 -> 799, MW17 1167 -> 2335)"
+ },
+ "M.square_wave_law_seven_points": {
+  "area": "kummer",
+  "edges": [
+   {
+    "fence": "that law gives the floor v(G) >= 4N + n + E_min with equality at an odd cheapest-committee count; this bounds how far above that floor the carry-free committee sum can sit at seven points",
+    "kind": "kin",
+    "to": "M.committee_parity_law"
+   },
+   {
+    "fence": "Theorem U is the seven-point square-wave lemma in the carry-free model; transfer to the true skeleton below 3n/4 by (T)",
+    "kind": "kin",
+    "to": "M.lemma_S_skeleton_bound"
+   }
+  ],
+  "expr": "N = 7:  ord_T sigma_5(J) <= e_min(J) + W(J) - 1  (skeleton <= W - 1),  W = the largest order of a sum of 2 or 4 points (one deepest pair at depth b: 2^b; two or three deepest pairs: 2^b + 2^{a*});  five points: sk_5 <= W - 1 with equality iff a complete quad plus a midpoint single;  the -1 is an angle defect: the odd halves of two tied cherries sit one 2-adic level apart, at -kappa_c + 2^{a+1} - 1",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "exactly N = 7 (and the five-point facet law) in the characteristic-2 carry-free model. NOT N >= 9: J = (0,6,28,30,32,38,52,60,62) has skeleton 56 against W - 1 = 39 and 160 of 950 scratch nine-point sets violate; the W - 1 cherry-floor law fails at N = 17 (J = {0,2,...,30} u {1}: ord sigma_5 = 68 = e_C + W). The repair for every N is W_even (M.uniform_law_W_even). Not covered: lemma (U) and the carry part of the certificate. Maximum skeleton over tree shapes at N = 7 is 3n/4 - 4 (44, 92, 188 at n = 64, 128, 256), and 5n/4 - 8 at N = 9",
+  "kind": "INEQUALITY",
+  "payoff": "The first proved skeleton bound beyond five points; and the proof that the plain W - 1 law is a law of five and seven points only.",
+  "provenance": [
+   {
+    "anchor": "> **Theorem U.** For every seven-point configuration, `ord S(J) ≤ e_min(J) + W(J) − 1`.",
+    "commit": "4c5b318f",
+    "date": "2026-10-11",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "**Theorem A.** If an odd number (1 or 3) of cherries attain κ_c, then",
+    "commit": "998011fd",
+    "date": "2026-10-11",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "The two tied cherries cancel in the even half. Their angles in any frame inside the ball differ by one 2-adic",
+    "commit": "998011fd",
+    "date": "2026-10-11",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "**Theorem 20.2 (five-point facet law, exact).** For five classes `K`, set `sk₅ = ord σ₃(K) − min_{|B|=3} e(B)`.",
+    "commit": "c7f0f0e8",
+    "date": "2026-10-11",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "`J = (0, 6, 28, 30, 32, 38, 52, 60, 62)` has four disjoint pairs at depth `5` and one single.",
+    "commit": "e41d0b26",
+    "date": "2026-10-11",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "**`[X]` The cherry-floor law with `W − 1` fails at `N = 17`.**",
+    "commit": "e5d7715b",
+    "date": "2026-10-11",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "W": {
+    "range": "T-units",
+    "role": "square-wave order"
+   },
+   "e_min": {
+    "range": "T-units",
+    "role": "least committee energy (sum of chords 2^{v_2})"
+   },
+   "sigma_5": "O.box_committee_sum"
+  },
+  "verified_how": "two proofs: computer-assisted (experiments/o026qf_seven_point_law.py, 4-6 min: certificates C1, C*r, Z4, stabilisation lemma G = 5, exhaustive enumeration of the 1,450,650 tries of C_5) and by hand via square-root jets on the 2-adic trie (experiments/o026qg_square_root_jets.py, about 2 min; refereed step by step); counterexamples at N = 9 and 17 exact (o026qe claim 8, o026qh claim 10)"
+ },
+ "M.squeeze_stabilises_to_char2": {
+  "area": "kummer",
+  "edges": [
+   {
+    "fence": "u = -sk mod 8 proved term by term in the byte field there; here the same alignment law is the parity of the single number ord_u sigma_5",
+    "kind": "kin",
+    "to": "M.byte_field_alignment"
+   }
+  ],
+  "expr": "at stable levels n > j_B:  u(n) = d(J) = j_B - j_S - (4N - 20) = w(A_B) - w(A_S) - (4N - 20)  (Lucas weights of the mod-2 exponent supports of B_J/2 and of S);  B/2 = x u^{2N+1} Lambda^2, Lambda = sum_j z_j (dP/d eta_j)(b), so d = 2(ord Lambda - ord sigma_5(b) + 1);  the squeeze u >= 0 is R2: ord Lambda >= ord sigma_5 - 1, equivalently ord_T Q(y)' >= ord_T sigma_5 - 2 with D(Q) = R^2, R = (x + 1) sum_j x^{-(k_j+1)/2} (d_j Q)(y)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "characteristic 2 at stable levels, N odd, k_j = 1 mod 4 (z_j solves x z^2 + (1 + x) b_j z + 1 = 0). The 4N - 20 is Frobenius bookkeeping, not cancellation (Y_k^2 = x eta_k, Vand(eta_S) = x^{-10} Vand(Y_S)^2). An odd least committee tier gives d = 0 exactly. The alignment law is the parity of ord_u sigma_5: skeleton = 4 mod 8 <=> ord_u sigma_5 odd. [T] d >= 0 and d = 0 or 4 mod 8 on 324 random exponent sets; named seven-point set (1,9,17,49,69,97,101): j_B = 196, j_S = 152, d = 36 (its native level 64 is a kink, u = 68); [T] R = (x + 1)^2 Q(y)' through 200 bits on 13 sets, equality ord Q(y)' = ord sigma_5 - 2 on the 11 aligned sets, 18 deeper on the 2 misaligned; Lambda is not a derivative of sigma_5 (ord D_z sigma_5 >= ord sigma_5 + 1 on 33 sets)",
+  "kind": "IDENTITY",
+  "payoff": "Names the exact characteristic-2 statement (R2) that the squeeze u >= 0 is, with no N-dependent constant.",
+  "provenance": [
+   {
+    "anchor": "For `n > j_B` (`j_B` the first index with `v₂c_j(B) = 1`, `j_S` the first odd coefficient of `S`)",
+    "commit": "c93f3bca",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "hence `d(J) = w(A_B) − w(A_S) − (4N − 20)` exactly",
+    "commit": "c1b6b358",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "Hence **`B/2 = x·u^{2N+1}·Λ²`**",
+    "commit": "b2e558e6",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "**`d = 2(ord Λ − ord σ₅(b) + 1)`**",
+    "commit": "b2e558e6",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "**`D(Q) = R²` with `R = (x + 1)·Σ_j x^{−(k_j+1)/2}(∂_jQ)(y)`**",
+    "commit": "31b0ba48",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "**`ord_T Q(y)′ ≥ ord_T σ₅ − 2`**",
+    "commit": "31b0ba48",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "`[P]` *The alignment law is the parity of `ord_u σ₅`.*",
+    "commit": "b695088a",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "an odd least tier gives `d(J) = 0` exactly",
+    "commit": "964f599f",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "`Y_k² = x·η_k` in characteristic 2, so `Vand(η_S) = x^{−10}Vand(Y_S)²`",
+    "commit": "d3b781e7",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "B_J": "O.integer_lift_polynomial",
+   "N": {
+    "range": "odd, >= 5",
+    "role": "number of chiral points (n_1 of the reflection case)"
+   },
+   "d": {
+    "range": "integer",
+    "role": "stable squeeze defect"
+   },
+   "sigma_5": "O.box_committee_sum",
+   "u": {
+    "range": "ticks",
+    "role": "lift part excess - skeleton"
+   }
+  },
+  "verified_how": "proofs on the page; harnesses experiments/o026qn_bridge_excess.py claims 22-36 and experiments/o026qo_lift_depth.py claims 43-44 (about 40 s each)"
+ },
+ "M.stieltjes_implies_the_squeeze": {
+  "area": "kummer",
+  "edges": [
+   {
+    "kind": "implies",
+    "provenance": [
+     {
+      "anchor": "**the 2-adic Stieltjes property (o026qr claim 12) implies R2 for every odd `N`**",
+      "commit": "db4cbb75",
+      "date": "2026-10-12",
+      "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.squeeze_stabilises_to_char2",
+    "verified_how": "under the Stieltjes hypothesis the defect d of the stable squeeze is >= 0 for every odd N; on the page"
+   }
+  ],
+  "expr": "if every S-fraction coefficient g_i of rho has u-order >= 1, then for the raised minors U_m = P_5 P_{m+2} + P_3 P_{m+4} + P_3^2 P_{m+1}:  ord U_{2k+1} - ord sigma_5 >= k - 1 and ord U_{2k} - ord sigma_5 >= k, hence R2 (ord Lambda >= ord sigma_5 - 1) at every odd N;  all pieces at once: sum_n y^n sum_m t^{2m} U_n(H_{2m}) = t^{2N-2} B(s)^2 (1 + y rho(s)) T(v, s)/(y(1 + y rho(v))), T = sigma_5 v^2 s^2 Omega, Omega a polynomial in the g_i",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "characteristic 2, N odd, centred Box points; uses the Hasse expansion P(w + b) = sum_m b^{2m} H_{2m}(w) (only even pieces; top pieces H_{2N-4} = e_3^2, H_{2N-6} = e_3 e_5, H_{2N-8} = sigma_5), the single allowed tick ord a_3 = -1 for every N >= 5 (the Jacobian of the weight's quadratic, by a Hensel series), and the recurrence U_n(H) = sum_{j=2}^N e_j U_{n-j}(H) for n >= N; needs the S-fraction to exist (fails only in degenerate cases such as P_5 = 0). The implication alone is proved; the hypothesis is M.two_adic_stieltjes_property. At N = 7, R2 is ord det[[P_3, P_5], [P_7, P_9 + P_3^3]] >= ord det[[P_3, P_5], [P_5, P_7]] + 1 (u-order)",
+  "kind": "INEQUALITY",
+  "payoff": "Reduces the whole certificate-side squeeze to one named hypothesis, uniformly in N.",
+  "provenance": [
+   {
+    "anchor": "`U_m = P₅P_{m+2} + P₃P_{m+4} + P₃²P_{m+1}` for every `m`",
+    "commit": "208e7eb8",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "then `ord U_{2k+1} − ord σ₅ ≥ k − 1` and `ord U_{2k} − ord σ₅ ≥ k`",
+    "commit": "208e7eb8",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "**So R2 at `N = 7` and `N = 9` follows from the single conjecture o026qr claim 12**",
+    "commit": "fdedcbcb",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "**The 2-adic Stieltjes property implies R2 at `N = 7, 9, 11`** with no interpolation bound.",
+    "commit": "5082d4fd",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "**the 2-adic Stieltjes property (o026qr claim 12) implies R2 for every odd `N`**",
+    "commit": "db4cbb75",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "Then **`P(w + t) = t^{2N−2}B²(e₃ρ + e₂ρ²) + c·t^{2N}A²`**",
+    "commit": "db4cbb75",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "**`Σ_ny^nΣ_mt^{2m}U_n(H_{2m}) = t^{2N−2}B(s)²(1 + yρ(s))T(v, s)/(y(1 + yρ(v)))`**",
+    "commit": "db4cbb75",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "**`ord a₃ = −1` exactly, for every `N ≥ 5`.**",
+    "commit": "35e1747b",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "so every odd piece vanishes. Hence `P(w + b̄) = Σ_m b̄^{2m}H_{2m}(w)` and",
+    "commit": "33be3164",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "**R2 at `N = 7` reads `ord det[[P₃, P₅], [P₇, P₉ + P₃³]] ≥ ord det[[P₃, P₅], [P₅, P₇]] + 2`**",
+    "commit": "42c3f868",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "With `ρ/s = r₁/(1 + g₁s/(1 + g₂s/(1 + …)))`, **`U₅/σ₅ = g₁ + g₂ + g₃`**",
+    "commit": "4e90a416",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "Lambda": {
+    "range": "F_2((u))",
+    "role": "the derivation whose order is the certificate side of the squeeze"
+   },
+   "N": {
+    "range": "odd, >= 5",
+    "role": "number of chiral points (n_1 of the reflection case)"
+   },
+   "U_m": "O.box_committee_sum",
+   "g_i": {
+    "range": "F_2((u))",
+    "role": "S-fraction coefficient"
+   }
+  },
+  "verified_how": "proofs on the page (continuants, generating-function kernel); exact computer algebra at N = 7, 9, 11 (13 in scratch); harness experiments/o026qp_no_carry.py claims 105-122 (about 13 s base)"
+ },
+ "M.tropical_committee_gluing": {
+  "area": "kummer",
+  "edges": [
+   {
+    "fence": "E(v, m) = min_j [E(l, j) + E(r, m - j) + 2^s j(m - j)] is the same min-plus recursion with the j(m - j) cross term, there for committee energies of the true certificate, here for orders of the carry-free committee sums",
+    "kind": "kin",
+    "to": "M.tile_tree_adder"
+   },
+   {
+    "fence": "parent = ultrametric minimum, exact when the minimisers are odd in number; here the excess over the tropical value appears only at a tie or a fold-critical minimiser",
+    "kind": "kin",
+    "to": "M.merge_rule_min_plus_parity"
+   },
+   {
+    "fence": "the tropical gluing gives lower bounds on committee-sum orders; strong convexity controls only products of neighbouring g_i, so it does not reach the Stieltjes property by itself",
+    "kind": "kin",
+    "to": "M.two_adic_stieltjes_property"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "5082d4fd",
+    "file": "experiments/o026qr_moment_collapse.py",
+    "kind": "COMPUTATION",
+    "measures": "true ord sigma_m against the tropical value at the top split",
+    "null": "the tropical value itself (a true order shallower than it would refute the lower bound)",
+    "scale": "60 sets, 180 cases at N = 7; 180 committee sizes in the harness plus 374 scratch for the 2d - 1 law (d <= 16); 1,200 committee sizes for tau",
+    "verdict": "never shallower; exact on 175 of 180; excess 0 or 2d - 1 for sigma, 0 or d for tau, only at a unique minimiser"
+   }
+  ],
+  "expr": "at the top split K = K_0 u K_1 with chord d:  ord sigma_m(K) >= min_j [ord sigma_j(K_0) + ord sigma_{m-j}(K_1) + j(m - j) d]  (never shallower than the tropical value);  the exact coproduct S_j = sum_{|S| = j} I_S(K_0) I_{E \\ S}(K_1), with sigma_m = I_{0..m-1} and tau_m = I_{0,2,...,m} matching polynomials in power sums, makes the j(m - j)d cross term the exponent shift prod w^j;  the true order exceeds the tropical value by 0 or exactly 2d - 1 for sigma, by 0 or exactly d for tau, only at a unique minimiser",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "characteristic 2, chiral Box points, N odd. [P] the coproduct, the matching-polynomial form, the m = 3 excess law (0 or 2d - 1) and sigma_3 at every node; [T] the general lower bound and the excess dichotomies. The lower bound is NOT proved in general: the weighted single-cluster law it was to rest on is false (M.weighted_single_cluster_law). Writing j(m - j) = (m^2 - j^2 - (m - j)^2)/2 the bound is an inf-convolution: strong convexity of committee-sum profiles passes from the halves to the whole; its step-2 form is the Stieltjes ladder [D]. sigma's excess sits in the far factor (an e_2 weight), tau's only at ties (its weights are squares)",
+  "kind": "INEQUALITY",
+  "payoff": "The inf-convolution structure the later tropical Hermite-Biehler induction uses.",
+  "provenance": [
+   {
+    "anchor": "`ord σ_m(K) ≈ min_j[ord σ_j(K₀) + ord σ_{m−j}(K₁) + j(m−j)d]`",
+    "commit": "5082d4fd",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "`I_E(X) ≡ Σ_{partial matchings of E} Π_pairs p_{e+e′}·Π_singles p_e` with `p₀ = |X|`",
+    "commit": "bd96c6e7",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "**`S_j = Σ_{|S|=j} I_S(K₀)·I_{E∖S}(K₁)`** exactly",
+    "commit": "bd96c6e7",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "**So the `j(m−j)d` cross term of o026qr claim 15 is the exponent shift `Π w^j`.**",
+    "commit": "bd96c6e7",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "`ord τ_m(K) = min_{j odd}[ord τ̃_j(K₀) + ord σ_{m−j}(K₁) + (j+1)(m−j)d]`",
+    "commit": "4567e45d",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "**`τ`'s dichotomy is `(0, d)`**",
+    "commit": "7af1f949",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "**`ord g_i = Δ_{i+2} − Δ_i`**",
+    "commit": "40b2f002",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "When it is deeper, it is deeper by exactly 1, and only at a unique minimiser",
+    "commit": "40b2f002",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "MEASURED",
+  "symbols": {
+   "K_0,K_1": {
+    "range": "class sets",
+    "role": "odd and even halves of the class set at its top split"
+   },
+   "d": {
+    "range": "2-powers",
+    "role": "chord of the top split"
+   },
+   "sigma_m,tau_m": "O.box_committee_sum"
+  },
+  "verified_how": "measured (harnesses experiments/o026qr_moment_collapse.py claim 15, experiments/o026qn_bridge_excess.py claims 50-55); proved parts on the page"
+ },
+ "M.tropical_fri_rule": {
+  "area": "kummer",
+  "edges": [
+   {
+    "fence": "the same FRI round f = f_even + x f_odd: there its soundness error over a field, here the exact 2-adic valuation of the folded value -- the tropical shadow of one FRI round",
+    "kind": "kin",
+    "to": "M.fri_round_error"
+   },
+   {
+    "fence": "one radix-2 butterfly read 2-adically",
+    "kind": "kin",
+    "to": "M.butterfly_split_by_parity"
+   },
+   {
+    "kind": "uses",
+    "to": "C.fold"
+   }
+  ],
+  "expr": "f in Z[x], R = 2^k >= 4, a = v(f_even(zeta_{R/2})), b = v(f_odd(zeta_{R/2})) (one FRI round f(zeta_R) = f_even(zeta_{R/2}) + zeta_R f_odd(zeta_{R/2})):  v(f(zeta_R)) = 2 min(a, b) if a != b, and 2a + 1 if a = b;  so v(f(zeta_R)) is a binary tournament on the R/2 diameter differences l_r = v_2(C_r - C_{r+R/2}) of the coefficient classes, doubling per fold and +1 on a tie",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "integer polynomials, R a power of 2 >= 4 (on a tie the residue field F_2 forces v(A + B) >= 2a + 2 while v(pi B) = 2a + 1). Corollaries for the certificate: G != 0 iff some diameter difference of B_J is nonzero; a tie at height h costs 2^{L-1-h} ticks (h = 0 is the half-turn lemma's n/2); for n > lambda(J), v(G) = n + lambda (the freeze); v >= 2n iff every diameter difference is 0 mod 4 iff lambda(J) >= n (the cluster criterion); no cancellation beyond the +1 tie rule. Remains [C]: in the birth window some diameter difference of B_J has small 2-adic valuation, layer by layer in the Witt digits",
+  "kind": "IDENTITY",
+  "payoff": "Unifies Theorem A, the half-turn lemma, the freeze and the cluster criterion as one per-fold rule; recasts what remains as a statement on diameter differences.",
+  "provenance": [
+   {
+    "anchor": "`v(f(ζ_R)) = 2·min(a, b)` if `a ≠ b`, and `2a + 1` if `a = b`.",
+    "commit": "c9594d7f",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "**What remains, as one integer statement.**",
+    "commit": "c9594d7f",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "`v(f(ζ_R)) = 2·min(a, b)` if `a ≠ b`, and `2a + 1` if `a = b`.",
+    "commit": "c9594d7f",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "R": {
+    "range": "2-powers >= 4",
+    "role": "order of the root of unity"
+   },
+   "f": {
+    "range": "Z[x]",
+    "role": "integer polynomial (e.g. B_J of O.integer_lift_polynomial)"
+   },
+   "l_r": {
+    "range": "nonnegative integer or infinity",
+    "role": "diameter difference valuation of the folded coefficient classes"
+   }
+  },
+  "verified_how": "proof on the page; checked against the norm on 160 polynomials, R = 4..32 (harness experiments/o026qr_moment_collapse.py claim 11)"
+ },
+ "M.twist_is_the_euler_derivative": {
+  "area": "kummer",
+  "edges": [
+   {
+    "fence": "the alignment bit (skeleton = 4 mod 8) is exactly where (Tw-formal) is sharp: ord_u sigma_5 odd",
+    "kind": "kin",
+    "to": "M.squeeze_stabilises_to_char2"
+   }
+  ],
+  "expr": "tau = x d sigma_5/dx  (the twist of sigma_5, tau = sum_B a_B sum_{a<b in B} 1/(x^{(k_a + k_b)/2} + 1));  sigma_5 in F_2[u], u = x + 1/x = T^2/(1 + T), so ord_T f' = 2 ord_u (df/du) + 2 >= ord_T f with equality iff ord_u f is odd;  hence (Tw-formal) ord tau >= ord sigma_5 for every configuration, sharp exactly when ord_T sigma_5 = 2 mod 4",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "characteristic 2, chiral Box points, every odd N; pair identity x(y_p' + y_r')/(y_p + y_r) = mu_m/(x + 1), m = (p + r)/2, summed over committees as log-derivatives. Settles the [C] items (Tw-formal) of o026qp claims 26, 38, 42, 46, 50, 54, 58, 66 (a later statement wins) and makes the pair-recursion and near-cube programme of claims 43-54 unnecessary. The template does not transfer to D(Q): every element of F_2[[u^2]] is a u-derivative. [T] tau' = T x sigma_5' exactly on 300 random configurations (sharp on the 9 with ord sigma_5 = 2 mod 4)",
+  "kind": "IDENTITY",
+  "payoff": "Closes (Tw-formal) in one line: a derivative never lowers the order of a palindromic series.",
+  "provenance": [
+   {
+    "anchor": "**(Tw-formal) is a theorem: the twist is the Euler derivative of `σ₅`",
+    "commit": "7bd49aa5",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "`(x + 1)·x·dσ₅/dx = τ′`, i.e. **`τ = x·dσ₅/dx`**",
+    "commit": "7bd49aa5",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "`ord_T f′ = 2·ord_u(df/du) + 2 ≥ ord_T f`",
+    "commit": "7bd49aa5",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "`T′ ≡ τ² mod 2` with `τ = Σ_B a_B Σ_{a<b∈B} 1/(x^{(k_a+k_b)/2} + 1)`",
+    "commit": "9a286776",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "sigma_5": "O.box_committee_sum",
+   "tau": {
+    "range": "F_2((x))",
+    "role": "twist of the committee sum"
+   },
+   "u": {
+    "range": "F_2[[T]]",
+    "role": "palindromic coordinate x + 1/x"
+   }
+  },
+  "verified_how": "proof on the page; harness experiments/o026qo_lift_depth.py claim 41 (60 configurations, 20 pairs; 300 more in scratch)"
+ },
+ "M.two_adic_stieltjes_property": {
+  "area": "kummer",
+  "edges": [
+   {
+    "kind": "uses",
+    "to": "C.two_adic_stieltjes"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "4e90a416",
+    "file": "experiments/o026qr_moment_collapse.py",
+    "kind": "COMPUTATION",
+    "measures": "u-order of every S-fraction coefficient g_i of rho",
+    "null": "random centred points and linear digit models, which violate it (so a pass is not general position)",
+    "scale": "all 11,440 seven-subsets of classes 0..15 plus 3,000 random sets at N = 7; about 2,350 sets at N = 5, 9, 11 (scratch, o026qr claim 12, o026qn claim 43, o026qp claims 97-98)",
+    "verdict": "no failure: every g_i >= 1 and every ladder rung >= 2 on 401 sets; the Galois orbit of {1,5,9,17,33,37,49} has g = (2,11,1,1,7)"
+   }
+  ],
+  "expr": "for the centred boxcar points of a chiral class set, every S-fraction coefficient g_i of rho(s) = f_odd/(z f_even) = sum_i r_i s^i (r = (P_3, P_5, P_7, P_9 + P_3^3, ...)), rho/s = r_1/(1 + g_1 s/(1 + g_2 s/(1 + ...))), has u-order >= 1;  g_{2k-1} = tau_{2k+1} sigma_{2k-1}/(sigma_{2k+1} tau_{2k-1}), g_{2k} = sigma_{2k+3} tau_{2k-1}/(sigma_{2k+1} tau_{2k+1});  equivalently ord g_i = Delta_{i+2} - Delta_i >= 1 on the interleaved profile (ord sigma_1, ord tau_1, ord sigma_3, ord tau_3, ...)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "centred Box points (k_j = 1 mod 4), characteristic 2, N odd. Specific to the cosine/Dickson structure: it FAILS for random centred points and for linear digit models (ANTIPODAL_POSITIVITY A1), and integrality breaks under any perturbation of the chord law (midpoint unit, Dickson unit, whole Dickson factor, u^L with L <= 8) while geometric circle points q^k are integral -- the torus addition laws carry it. g_1 >= 1 and g_2 >= 1 are proved (M.first_stieltjes_coefficients_integral); g_3 >= 1 is equivalent to the seven-point squeeze. Reformulated at 1e5d4b63 as tropical Hermite-Biehler (strict interlacing of the sigma- and tau-slopes). At N = 7 the ladder rungs are committee log-convexities and the squeeze is tight exactly when rung (3,4) is tight",
+  "kind": "INEQUALITY",
+  "payoff": "The single named hypothesis between the proved machinery and the squeeze u >= 0 for every odd N.",
+  "provenance": [
+   {
+    "anchor": "**2-adic Stieltjes property:** for centred Box points, every S-fraction coefficient `g_i` has `u`-order `≥ 1`.",
+    "commit": "4e90a416",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "**So R2 at `N = 7` and `N = 9` follows from the single conjecture o026qr claim 12**",
+    "commit": "fdedcbcb",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "`σ₁ = τ₁ = 1`, `σ₃ = P₃`, `τ₃ = P₅`, `σ₅ = P₃P₇ + P₅²`",
+    "commit": "df07ad08",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "**R2 at `N = 7` is tight exactly when the rung (3,4) is tight**",
+    "commit": "df07ad08",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "Integrality needs the whole torus structure: ablations of the chord law",
+    "commit": "95915346",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "CONJ",
+  "symbols": {
+   "g_i": {
+    "range": "F_2((u))",
+    "role": "S-fraction coefficient of rho"
+   },
+   "sigma_m,tau_m": "O.box_committee_sum",
+   "u": {
+    "range": "F_2[[T]]",
+    "role": "x + 1/x = T^2/(1 + T)"
+   }
+  },
+  "verified_how": "none as a proof; censuses in the harnesses below and in scratch (no failure)"
+ },
+ "M.uniform_law_W_even": {
+  "area": "kummer",
+  "edges": [
+   {
+    "fence": "E_min and the cheapest-committee count of the true certificate come from a min-plus tree recursion; here the closed family values and their multiplicities, computed on the same 2-adic trie, decide ord sigma_5",
+    "kind": "kin",
+    "to": "M.tile_tree_adder"
+   }
+  ],
+  "expr": "ord_T sigma_5 <= e~ + W_even - 1 <= e_C + W_even - 1  (odd N);  proved whenever the least closed family value m* is attained an odd number of times, for every trie of cherries with any odd number of lone points: then e~ <= e_C <= ord sigma_5 = m* <= e~ + W_even - 1;  so the skeleton is <= B := 4[(e_C - e_min) + W_even - 1] <= 2n - 36 ticks at levels 64 and 128",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "characteristic-2 model, odd N, odd least-family count (Theorems 27.14, 27.16, 27.21; G2 -- committees splitting a cherry lie above m* -- for every trie with any odd number of lone points). With one lone point also at even ties: a tie is a nested near-twin cancelling by exactly g_kappa, later rounds a tournament on the lone point's path, no tie crosses slots (split part above the final value [P] within one slot). OPEN [C] in general: even ties with several lone points, faces of lone-point swap pairs, multi-way ties with several lone points; [T] on about 2,900 adversarial configurations up to N = 21 (least slack 2), where the plain W law fails 462 times. The 2n - 36 bound is the exhaustive maximum over tree shapes at 64 and 128 (DP checked against brute force); it is two turns, while the true skeleton already reaches 5n/4 - 8 at nine points, so the framework split (S) skeleton <= n - 20 plus (U) cannot close for N >= 9",
+  "kind": "INEQUALITY",
+  "payoff": "The skeleton half of the (Core_2) bridge is bounded uniformly in N (2n - 36 ticks at 64 and 128) wherever the law is proved.",
+  "provenance": [
+   {
+    "anchor": "> `ord σ₅ ≤ ẽ + W_even − 1 ≤ e_C + W_even − 1`.",
+    "commit": "16f65e9e",
+    "date": "2026-10-11",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "> `ord σ₅ = e_face + min(f, δ₁, δ₂) ≤ e_face + W_even − 1`.",
+    "commit": "06175439",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "4. `[P]` *Uniform bound.* The least refined family `m*` satisfies `m* − e_C ≤ W_even − 1`.",
+    "commit": "6b5ff957",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "**Three lone points: DO, CT and the split digit lemma `[P]`**",
+    "commit": "1d8aca39",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "**Case (d) closed: G2 for every trie with one lone point `[P]`**",
+    "commit": "8199bd8f",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "2. `[P]` *Signatures.* In slot `T_m`, a family at level `λ` is",
+    "commit": "0f1a5c8e",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "- *First failure `[P]`.* `H = {0,1,2,3,4,6,9,17,33}`: cherries `{0,4}, {2,6}, {1,33}` and lone points `3, 9, 17`.",
+    "commit": "3c05bf08",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "- Hence the proved law bounds the skeleton by `2n − 36` ticks at levels 64 and 128, 20 below the excess target.",
+    "commit": "8f6ba0d5",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "W_even": {
+    "range": "T-units",
+    "role": "largest code weight of an even sub-configuration (M.valuated_code_weight)"
+   },
+   "e_C": {
+    "range": "T-units",
+    "role": "closed floor (M.cherry_closed_floor)"
+   },
+   "m*": {
+    "range": "T-units",
+    "role": "least closed (refined) family value"
+   },
+   "sigma_5": "O.box_committee_sum"
+  },
+  "verified_how": "proofs on the page; harnesses experiments/o026qj_two_tree_cap.py (about 2 min), experiments/o026qk_even_ties.py (about 50 s), experiments/o026ql_general_trie.py (70-90 s; DP against brute force for the tick table), experiments/o026qm_direction_twist.py"
+ },
+ "M.valuated_code_weight": {
+  "area": "kummer",
+  "edges": [
+   {
+    "fence": "v(f) = min{j : the up-set parity of j is odd} in the Boolean ring; here the same first odd Lucas count is the T-order of a sum of boxcar points",
+    "kind": "kin",
+    "to": "M.depth_theorem"
+   },
+   {
+    "fence": "two kinds of accident in both lanes: tree and digit accidents of the true certificate at 64 (MOD_FOLD), combinatorial and universal accidents of the carry-free committee sum on 1,100 tries (here); same binary reading, different objects and samples",
+    "kind": "kin",
+    "to": "K.cyclotomic.level64_accidents_are_binary_rules"
+   }
+  ],
+  "expr": "w(A) = ord_T sum_{a in A} y(j_a) = min{ i : #{a in A : i subset j_a} is odd }  for every finite (multi)set A of classes;  sumsets add: w(S_1 + ... + S_k) = sum_i w(S_i);  W_even := the largest code weight of an even sub-configuration = max E_root of the tree recursion E_leaf = {}, E_v = E_L u E_R u {2^d} u {omega + 2^d : omega in E_L n E_R} (node splitting at bit d);  W_even <= n/4 - 1 in T-units",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "characteristic-2 model; the weight is the first nonzero Reed-Muller (Moebius) coefficient of the multiset of class words; unions do not add (two separated sets: the union has the smaller weight); the heaviest even set is a cube of equal-depth pairs, so W_cube = W_even. [T] the skeleton is a function of the code (59 isomorphic pairs) but not of its filtration alone (121 conflicts); accidents of the seven-point square-wave lemma are combinatorial (first odd formal count, 1,027 of 1,100) or universal (atom digits decide, 73 of 1,100, 71 of them exactly at W - 1)",
+  "kind": "IDENTITY",
+  "payoff": "W and e_C become Lucas code weights; W_even is the correct W of the uniform law.",
+  "provenance": [
+   {
+    "anchor": "**Proposition 16.1** `[P]`. `w(A) = min{ i : #{a ∈ A : i ⊆ j_a} is odd }`",
+    "commit": "7a981e7f",
+    "date": "2026-10-11",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "- Put `E_leaf = ∅`, and at a node splitting at bit `d`, `E_v = E_L ∪ E_R ∪ {2^d} ∪ {ω + 2^d : ω ∈ E_L ∩ E_R}`.",
+    "commit": "576aa821",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "1. **Combinatorial accidents.** The depth is the first level at which the *formal* count is odd.",
+    "commit": "7a981e7f",
+    "date": "2026-10-11",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "W_even": {
+    "range": "T-units, <= n/4 - 1",
+    "role": "largest code weight of an even sub-configuration"
+   },
+   "w": {
+    "range": "T-units",
+    "role": "code weight (Lucas weight) of a set of classes"
+   },
+   "y": "O.box_committee_sum"
+  },
+  "verified_how": "proof on the page; harnesses experiments/o026qd_accident_law.py (about 80 s; 1,100 tree-structured seven-point configurations at levels 32/64/128) and experiments/o026qj_two_tree_cap.py"
+ },
+ "M.weighted_single_cluster_law": {
+  "area": "kummer",
+  "edges": [
+   {
+    "fence": "the refuted lemma was the intended proof of the tropical lower bound, which therefore stays measured",
+    "kind": "kin",
+    "to": "M.tropical_committee_gluing"
+   }
+  ],
+  "expr": "for a cluster K with top chord delta, m = |K| mod 2 and any monomial e_lambda:  ord sum_{|B| = m} V(B) e_lambda(B) >= ord sum_{|B| = m} V(B) + |lambda| delta/2, with equality only for lambda = (2)   [REFUTED: the odd cluster {0,4,6,8,12} (delta = 2, m = 3) has ord W_(2) = ord sigma_3 + 1 = 20 < 21]",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "proposed as o026qp claim 139 (chiral Box points, characteristic 2) and used as the lemma under claim 140 (every (m, j) inner sum never shallower than tropical). It survives for even clusters and, on odd clusters, for the Frobenius-power weights that actually occur (e_1^2, e_1^4, e_2^2, (e_2 + e_1^2)^2, e_3^2: 4,200 cases); only odd clusters with bare weights violate (118 of 2,927, every violator has a singleton at the top split)",
+  "killed_by": "bd96c6e7",
+  "kind": "INEQUALITY",
+  "provenance": [
+   {
+    "anchor": "**Weighted single-cluster law.** For a cluster `K` with top chord `δ`",
+    "commit": "83c9bccb",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "`S₁ = Σ_{i=0..4}η^iW_{4,4−i}(K″) + σ₃(K′)W_{4,1}(K″)`",
+    "commit": "83c9bccb",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "**o026qp claim 139 (the weighted single-cluster law) is false in general.**",
+    "commit": "bd96c6e7",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "Retractions owned this session: o026qp claim 139, the node inequality of claim",
+    "commit": "1e5d4b63",
+    "date": "2026-10-12",
+    "file": "notes/ANTIPODAL_POSITIVITY_20261012.md"
+   },
+   {
+    "anchor": "`E(t)^n = (Σ_i e_i^{2^v}t^{i2^v})^o`",
+    "commit": "df807d0b",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "every violator has a singleton at the top split (`1 + even`)",
+    "commit": "df807d0b",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "REFUTED",
+  "status": "CONJ",
+  "symbols": {
+   "V(B)": "O.box_committee_sum",
+   "delta": {
+    "range": "2-powers",
+    "role": "top chord of the cluster"
+   },
+   "e_lambda": {
+    "range": "symmetric functions over F_2",
+    "role": "monomial weight"
+   }
+  },
+  "verified_how": "was [T] on 40 harness clusters (|lambda| <= 3), 150 scratch (m <= 6) and 80 scratch (|lambda| <= 4); refuted by an exact counterexample (experiments/o026qn_bridge_excess.py claims 55-56)",
+  "why_closed": "false in general: the odd cluster {0,4,6,8,12} has ord W_(2) = ord sigma_3 + 1 = 20 where the law needs >= 21, and equality also occurs at lambda = (3), (2,1). Claim 140 is [X] as a proof and the [P] part of claim 157 is [X], so the tropical gluing (o026qr claim 15) is not proved; the corrected law (even clusters, Frobenius-power weights) is [T]. The same note also retracts claim 171's node inequality (J = (1,65,25,97,57,89,61)) and claim 167's S_k upper bound; ANTIPODAL_POSITIVITY section 5 owns the list. Kept as a tombstone because the weighted law is the natural lemma to reach for again."
+ },
+ "M.window_four_power_sums": {
+  "area": "kummer",
+  "edges": [
+   {
+    "fence": "the hole-blind trace of the window is 16(P_1 P_{-1} - 1), the same top harmonic P_1 P_{-1} - 1 that the theorems lane shows nonzero at every admissible k; here it is only the trivial part of the trace, not a certificate",
+    "kind": "kin",
+    "to": "M.uncharged_top_harmonic"
+   },
+   {
+    "kind": "substitutes-into",
+    "provenance": [
+     {
+      "anchor": "`m = (2/3)[(v + 1)(u³ − U) + (u + 1)(v³ − V) + 3(uv − 1)(u + v + 2)]`",
+      "commit": "51dfe8c7",
+      "date": "2026-10-11",
+      "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.hole_form_kummer_trace",
+    "verified_how": "Theorem 2 gives the window m of Theorem 1 in four power sums; on the page"
+   }
+  ],
+  "expr": "m = (2/3)[(v + 1)(u^3 - U) + (u + 1)(v^3 - V) + 3(uv - 1)(u + v + 2)],  u = P_1/h, v = h P_{-1}, U = P_3/h^3, V = h^3 P_{-3}  (h = zeta_8, P_m = sum_j x_j^m);  sum_{r=0..3} m(i^r X) = 16 (P_1 P_{-1} - 1)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "any configuration of N points (odd N for the surrounding hole form). The window depends only on P_{+-1}, P_{+-3}: not on N and not on P_{+-2}, because adding an antipodal pair {x, -x} leaves e_1 and the odd power sums unchanged; rational coefficients in the hole frame. The hole-blind part of the trace (every T_h set to 1) leaves -2(-i)^N Pi X^{-2}(P_1 P_{-1} - 1), of depth about 4N + n + 2 nu_min, shallower than the floor: the Cayley factors do the real work",
+  "kind": "IDENTITY",
+  "payoff": "Uniform-in-N bounds need only 2-adic control of the trace of a fixed degree-4 window times one Cayley unit.",
+  "provenance": [
+   {
+    "anchor": "`m = (2/3)[(v + 1)(u³ − U) + (u + 1)(v³ − V) + 3(uv − 1)(u + v + 2)]`",
+    "commit": "51dfe8c7",
+    "date": "2026-10-11",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "`Σ_{r=0}^{3} m(i^rX) = 16(P_1P_{−1} − 1)`.",
+    "commit": "51dfe8c7",
+    "date": "2026-10-11",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "P_m": {
+    "range": "Z[zeta_{2n}]",
+    "role": "power sum of the points"
+   },
+   "X": {
+    "range": "mu_{2n}",
+    "role": "product of the points"
+   },
+   "m": {
+    "range": "Q(zeta_8)[P_{+-1}, P_{+-3}]",
+    "role": "the window of M.hole_form_kummer_trace"
+   }
+  },
+  "verified_how": "proof on the page (Newton identities plus grid evaluation 5^4 x 2 x 2); the trace identity by four numbered steps; harness experiments/o026qa_kummer_trace_point_form.py (about 5 s)"
+ },
+ "M.witt_split_of_the_committee_sum": {
+  "area": "kummer",
+  "edges": [
+   {
+    "fence": "phi(P) = P^2 + 2 delta(P) with x -> x^2 as Frobenius lift: the same delta-ring structure, there the octave law of the true certificate, here the carry layer of the committee sum",
+    "kind": "kin",
+    "to": "M.frobenius_lift_octave_law"
+   },
+   {
+    "kind": "uses",
+    "to": "C.witt_cocycle"
+   }
+  ],
+  "expr": "S_1 = T^10 (sigma^2 + 2W),  sigma = sum_B A_B, A_B = Vand(Box_B),  W = W_sign - e_2(A) = delta(sigma) = (phi(sigma) - sigma^2)/2 with phi(y_i) = y_i^2 the Frobenius lift (a delta-ring);  link (C) (the true skeleton equals the carry-free one) <=> v(phi(sigma)) = 2 v(sigma), which follows from fold doubling v(sigma(w)) = 2 v(sigma) and the twist (Tw)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "N odd, k_j = 1 mod 4, exact in Z[zeta_{2n}] (every cosine point is 2 + T Box_k^2). Two carry sources: collisions e_2(A) (never binding, M.char2_collision_identity) and sign carries W_sign = sum_{a<b} Box_b Q_ab/(Box_a - Box_b) mod 2, which bind at the eighth-turn chord level on the 320-configuration census at 64 (v(W) = v(W_sign) < v(e_2) on 294). Point twist z_k = u_k w_k, u_k = tan(k alpha)/tan(alpha) = 1 + 2 tau(X_k). Cherry restriction sigma = -sigma_0 + eR + 2Y; the Witt-tie lemma as a reduction is circular at a tie",
+  "kind": "IDENTITY",
+  "payoff": "Link (C) is Frobenius depth doubling: the 2W layer must never reach the leading digit of sigma^2.",
+  "provenance": [
+   {
+    "anchor": "`[P]` *The Witt split* (claim 7).",
+    "commit": "bda31e7b",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "`S₁ = T^{10}(σ² + 2W)`, with `σ = Σ_B A_B`",
+    "commit": "bda31e7b",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "`W = δ(σ) = (φ(σ) − σ²)/2`",
+    "commit": "8300ce57",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "`u_k = (X_k − 1)(x + 1)/((X_k + 1)(x − 1)) = 1 + 2τ(X_k)`",
+    "commit": "45f2381f",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "(C) `⟺ v(φ(σ)) = 2v(σ)`, which follows from **(F)** fold doubling",
+    "commit": "45f2381f",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "S_1": "O.box_committee_sum",
+   "W": {
+    "range": "Z[zeta_{2n}]",
+    "role": "carry layer of the committee sum"
+   },
+   "phi": {
+    "range": "ring endomorphism",
+    "role": "Frobenius lift y -> y^2"
+   }
+  },
+  "verified_how": "on the page; census [T] harness experiments/o026qp_no_carry.py claims 7-26 (320 configurations at 64)"
+ }
+}

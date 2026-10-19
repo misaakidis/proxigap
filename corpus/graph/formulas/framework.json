@@ -2225,6 +2225,12 @@
     "commit": "015e443b",
     "date": "2026-10-12",
     "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "**`[X]` The target `2n − 16` for every `N`, and link (U) `u ≤ n + 4`** (claim 6).",
+    "commit": "015e443b",
+    "date": "2026-10-12",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
    }
   ],
   "read_depth": "NOTE",
@@ -7487,7 +7493,7 @@
   ],
   "read_depth": "NOTE",
   "standing": "LIVE",
-  "status": "MEASURED",
+  "status": "PROVED",
   "symbols": {
    "D_5": {
     "range": "Z[zeta]",
@@ -7499,7 +7505,7 @@
    },
    "skeleton": "O.vandermonde_skeleton"
   },
-  "verified_how": "measured exactly (framework section 115), experiments/o026je_vandermonde_sum.py (about 4 min)"
+  "verified_how": "measured exactly (framework section 115), experiments/o026je_vandermonde_sum.py (about 4 min) UPGRADED at gap backfill 6 (batch 104): proved in the Kummer trace note (333fec63, D_5 + S_1^2 = 0 to depth n + 2(20 + E_min)) via M.cos_sin_gram_minus_skeleton_square."
  },
  "M.virtual_pairing_descent": {
   "area": "framework",
