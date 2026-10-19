@@ -1,6 +1,6 @@
 # The fold as the clock: a mechanical framing of the answer point, the primes as screens, and the shape of a closing proof
 
-> **Read first (2026-10-19):** §13 the explicit Jacobi sums of order 256 of F_r (computed), §14 elliptic surfaces placed, §15 spirals, Green–Tao and the BGK reduction, §16 the observed patterns and the inverse-theorem framing, §20 the Mauduit–Rivat framework (carry = pairing lemma, Fourier property = BGK, measured; 20.4 corrected), §21 primality tests, GRH, transference; 16.4(b) the near-exact mechanism at degree-two primes; §12 is the proof attempt on the conjecture (averaged form proved, single prime not); §11 is the handoff; §10.7 the conjecture (orbit level per §10.37); §10.11 the field-uniformity lemma that every proposed proof must pass; §10.37 the exact Poisson measurement.
+> **Read first (2026-10-19):** §13 the explicit Jacobi sums of order 256 of F_r (computed), §14 elliptic surfaces placed, §15 spirals, Green–Tao and the BGK reduction, §16 the observed patterns and the inverse-theorem framing, §20 the Mauduit–Rivat framework (carry = pairing lemma, Fourier property = BGK, measured; 20.4 corrected), §21 primality tests, GRH, transference; §22 the AKS ring (the prize prime is AKS's excluded case, introspection = symmetry); 16.4(b) the near-exact mechanism at degree-two primes; §12 is the proof attempt on the conjecture (averaged form proved, single prime not); §11 is the handoff; §10.7 the conjecture (orbit level per §10.37); §10.11 the field-uniformity lemma that every proposed proof must pass; §10.37 the exact Poisson measurement.
 
 *2026-10-18. Discussion note. No new theorem. Tags as in `AGENTS.md`; `[D]` derived reading, `[C]` conjecture, `[P]`/`[T]` cite the
 place where the repository proves or computes the fact. Sources: `STATE.md` CHECKPOINT 13, `notes/CLOSING_PROOF_ASSEMBLY_20261018.md`
@@ -1592,3 +1592,44 @@ rank-four quadric. For this to beat the Poisson fluctuation `√(|X|/p)` one nee
 linear case (`ξ` one-dimensional) has no such floor and is BGK-positive (20.2), and the quadratic case is the Weyl differencing, where the
 `3^{N}` differences must cancel (20.4). So the transference principle is the right philosophy (15.2, 16.2) and its quantitative form
 fails here by the square of the prime: the pattern is quadratic, and transference is a linear-patterns theory. **The prize is not proved.**
+
+## 22. The AKS ring, placed `[D]`, 2026-10-19 (on the question "`(x+a)^n ≡ x^n + a mod n`, the reduction mod `x^r − 1` of PRIMES is in P, the quotient ring?")
+
+**22.1 The ring is the problem's ring.** Agrawal–Kayal–Saxena test `n` by the identity `(x + a)^n ≡ x^n + a` in `Z_n[x]/(x^r − 1)` for a small
+auxiliary `r` with `ord_r(n) > log² n` and for `a` up to `√φ(r)·log n`. The quotient ring `F_p[x]/(x^r − 1)` is, for `p ≡ 1 mod r`, the CRT
+ring `F_p^r` (evaluation at the `r`-th roots of unity, the DFT); for `p ≢ 1` it is a product of fields `F_{p^d}`, `d = ord_r(p)`. Rename: their
+auxiliary `r` is the polygon's conductor `N = 2^{20}`, their `n` is the prize prime `r`, and the ring `F_r[x]/(x^N − 1) = F_r^N` is exactly the
+ring in which the syndromes, locators and minors are computed (the DFT of the code). **The prize prime is AKS's excluded case:** AKS
+needs the order of `n` modulo the auxiliary conductor to be large (`d ≥ log² n`) so that the field `F_p[x]/(h)`, `h | Φ_r`, is big; the code
+needs `r ≡ 1 mod N`, order one, so that `x^N − 1` splits completely and the FFT exists. Every structural statement below follows from this
+one inversion.
+
+**22.2 The dictionary.** (i) *Injectivity of products.* AKS's lower bound on `|G|`, `G = ⟨x + a⟩`, is that distinct products of distinct
+linear factors are distinct elements of the field; the locator `Λ_T(z) = Π_{t∈T}(1 + ω^t z)` is the same object, a product of linear
+factors indexed by a configuration, and its injectivity is the (trivial) statement that distinct hole sets give distinct locators.
+(ii) *Introspection.* `m` is introspective for `f` when `f(x)^m = f(x^m)`; primes are introspective for everything (Frobenius), and
+introspective numbers form a multiplicative semigroup acting by `x ↦ x^m`, the Galois action on the polygon. For the Gauss sum, the
+defect of `2` being introspective is the Jacobi sum: `g(χ)² = J(χ,χ)·g(χ²)` (so `J(χ,χ)`, computed in §13, is "how far the fold fails to
+be introspective for `g(χ)`"), and the Hasse–Davenport duplication of 13.2 is the next-order statement. For configurations, `−1 = x ↦
+x^{1+N/2}` (the half-turn) is introspective for `Λ_T` exactly when `Λ_T(−z) = Λ_T(z)`, i.e. `T` is an antipodal union: **the exact zeros are
+the half-turn-introspective configurations**, and the closure of introspection under products is the closure of exact zeros under union
+(the pairing lemma). More generally `u` is introspective for `Λ_T` when `uT = T + c`, the affine symmetries of 16.4(b), and the
+near-exact family of 16.4(b) is "introspective up to the two singles". So AKS's introspective semigroup is the problem's symmetry
+classification, verbatim. (iii) *The pigeonhole.* AKS's upper bound on `|G|` takes two introspective numbers `m_1 ≡ m_2 mod r` (pigeonhole
+among `i^a j^b`), so that every `f ∈ G` is a root of `X^{m_1} − X^{m_2}`, and a polynomial has few roots. This needs the action `x ↦ x^m` to be
+nontrivial on the field, i.e. `d = ord_r(p) ≥ 2`. At a split prime, `d = 1`: the Frobenius is the identity, every element of `F_r^N` is its own
+`r`-th power (17.3), and the pigeonhole has no room. At a non-split prime (`d = 2` at the degree-two primes of the model), the action is
+nontrivial, and that is exactly where the accident rate is `1/p^d` and the exceptions are the introspective (symmetric, or subring-
+factoring) configurations, 16.4(b): the model's non-split primes are the AKS regime, where counting arguments of AKS type *do* control
+the accidents, and the prize prime is the degenerate regime where they vanish.
+
+**22.3 What the ring gives at the split prime, and what it does not.** The accident condition is linear algebra in `F_r^N`: the minor
+`D_T` is a vector of the `N`-dimensional space `F_r[x]/(x^N − 1)` and `D_T ∈ 𝔭` is membership in the hyperplane `ker(ev_ω)`; the conjecture
+is that `2^{252}` vectors from a structured family meet one coordinate hyperplane as if the hyperplane were random. AKS's proof pattern,
+"the set is closed under an action and all its elements satisfy one polynomial of controlled degree, so the set is small", would need
+the accident set to be closed under something; it is closed under rotation (orbits) and under nothing else, because the minor is
+quadratic in the locator and the locator's closure (union of configurations, product of locators) does not preserve the hyperplane. For
+the *linear* syndrome condition the closure holds (disjoint unions add syndromes), and the resulting count is the Fourier property of §20,
+BGK-positive: the AKS-type closure argument reaches exactly the linear object and stops at the quadratic one, as transference does
+(21.4). **Summary:** the AKS ring is the right ring, introspection is the right name for the exact half, and the counting half of AKS
+lives in the field extension that the prize prime, by design, does not have. **The prize is not proved.**
