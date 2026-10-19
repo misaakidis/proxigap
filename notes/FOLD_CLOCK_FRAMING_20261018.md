@@ -2925,7 +2925,7 @@ half-system of size `m` (`c = 1` for every *odd* moment `p_k`, `k` odd, since `y
 general), the candidates number `(2c+1)^m`, each has `|σ| ≤ cm` so at most `m·log₂(cm)/log₂P_0` large prime-ideal divisors, and the
 fraction of bad admissible primes is at most `2^{m·log₂(2c+1) + log₂(m·log₂(cm)/log₂P_0) − log₂Π}`. **Critical conductor:** the theorem is
 nontrivial iff `m·log₂(2c+1) < log₂Π − log₂(m log₂(cm)/log₂P_0)`; in the prize window (`log₂Π = 229.4`): `c = 1` needs `m < 144`, i.e.
-`N ≤ 256`; `c = 2` needs `m < 99`, `N ≤ 128`; `c = 3, 4` need `N ≤ 128, 64`. So **the horizon `N = 256` is exactly the largest 2-power conductor at
+`N ≤ 256`; `c = 2` needs `m < 99`, `N ≤ 128`; `c = 3, 4` need `m < 82, 72`, both `N ≤ 128`. So **the horizon `N = 256` is exactly the largest 2-power conductor at
 which the odd moments have provably zero accidents at almost every admissible prime** (`2^{−24.7}`), the even moments one level lower, and
 the quadric (`c ≈ 2^{114}` effective, `H = 2^{14.9}`) only the averaged weak form of 49.2. The horizon of the cost–entropy accounting
 (10.1: `log₂|X| ≈ L`) and the horizon of the strong linear theorem (`m log₂3 ≈ log₂Π`) are the same level for the same reason: candidates
