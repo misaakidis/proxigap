@@ -2947,3 +2947,18 @@ over a field with subfield `F_q ∋ μ_n` are rich when `log₂q < log₂C(n, n/
 (size-only not refuted), and `a_* ≤ a ≤ a_q` (primality needed), with query counts `128/(−log₂(½ + a/n))`. A random admissible prime at
 setup (39.2) converts the structured census at rung `a_*` into a theorem with loss `2^{−63}` (49.2 summed over `< 2^{40}` pencils) and leaves
 (L1). **The prize is not proved.**
+
+**49.6 The exponent is the entropy–cost accounting of the probabilistic heuristic, made rigorous by the divisor bound `[D]`.** Every
+exponent in this section has the form `log₂(candidates) + log₂(per-candidate mass) − log₂(slots) − threshold`: it is the accounting of
+the probabilistic heuristic for Diophantine problems (Cramér for primes, Hardy–Littlewood for equations, the abc/Szpiro/Vojta
+heuristics, Lang–Weil's `p^{dim − codim}`), which Tao writes as "expected number of solutions = number of candidates × probability that
+a candidate satisfies the conditions", with `log` of that being entropy minus cost. The cost–entropy horizon of 10.1 (`log₂|X| ≈ L`) is the
+same accounting at its critical point, where the expected count is `O(1)`. The one difference, and it is the whole point: in the
+heuristic the per-candidate probability `1/p` is an *assumption* of independence; in 49.2 and 49.3 it is replaced by the **divisor
+bound**, a nonzero algebraic integer of height `H` has at most `H/log P` prime-ideal divisors of norm `≥ P`, which is a deterministic fact,
+and the sum over primes of the heuristic probabilities becomes a sum over candidates of divisor counts, with Markov turning it into a
+theorem. That is why the heuristic exponent is rigorous in the quantifier "for most primes" (the sum over primes is where the divisor
+bound lives) and stays a heuristic in the quantifier "for this prime" (where independence would be needed). The strong linear theorem
+48.2 is the case where the candidates are so few (`3^m`) and the mass so small (`m log₂(cm)`) that the rigorous version has room to spare;
+the quadric is the case where the heuristic and the rigorous accounting differ by the height, `2^{14.9}` bits of mass against the `4`
+bits of a window share (12.3), and the single prime is the case where no accounting applies.
