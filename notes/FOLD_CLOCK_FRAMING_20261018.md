@@ -1,6 +1,6 @@
 # The fold as the clock: a mechanical framing of the answer point, the primes as screens, and the shape of a closing proof
 
-> **Read first (2026-10-19):** §13 the explicit Jacobi sums of order 256 of F_r (computed), §14 elliptic surfaces placed, §15 spirals, Green–Tao and the BGK reduction, §16 the observed patterns and the inverse-theorem framing, §20 the Mauduit–Rivat framework (carry = pairing lemma, Fourier property = BGK, measured; 20.4 corrected), §21 primality tests, GRH, transference; §22 the AKS ring (the prize prime is AKS's excluded case, introspection = symmetry); §23 tweaks and extensions ranked by what becomes provable; 16.4(b) the near-exact mechanism at degree-two primes; §12 is the proof attempt on the conjecture (averaged form proved, single prime not); §11 is the handoff; §10.7 the conjecture (orbit level per §10.37); §10.11 the field-uniformity lemma that every proposed proof must pass; §10.37 the exact Poisson measurement.
+> **Read first (2026-10-19):** §13 the explicit Jacobi sums of order 256 of F_r (computed), §14 elliptic surfaces placed, §15 spirals, Green–Tao and the BGK reduction, §16 the observed patterns and the inverse-theorem framing, §20 the Mauduit–Rivat framework (carry = pairing lemma, Fourier property = BGK, measured; 20.4 corrected), §21 primality tests, GRH, transference; §22 the AKS ring (the prize prime is AKS's excluded case, introspection = symmetry); §23 tweaks and extensions ranked by what becomes provable; §24 "four-term" corrected (rank-four quadric in the e-vector; the Weyl-product claims of 20.3/21.4 withdrawn) and (L1) stated; 16.4(b) the near-exact mechanism at degree-two primes; §12 is the proof attempt on the conjecture (averaged form proved, single prime not); §11 is the handoff; §10.7 the conjecture (orbit level per §10.37); §10.11 the field-uniformity lemma that every proposed proof must pass; §10.37 the exact Poisson measurement.
 
 *2026-10-18. Discussion note. No new theorem. Tags as in `AGENTS.md`; `[D]` derived reading, `[C]` conjecture, `[P]`/`[T]` cite the
 place where the repository proves or computes the fact. Sources: `STATE.md` CHECKPOINT 13, `notes/CLOSING_PROOF_ASSEMBLY_20261018.md`
@@ -1677,3 +1677,49 @@ open problem it is equivalent to: square-root non-concentration of a four-term s
 (15.3, 20.3). If the prize's authors would accept a random prime, the field half is done for the structured lines and the remaining work is
 (L1) at a random prime, which is the same inverse statement for unstructured lines and is the honest frontier. **The prize is not
 proved.**
+
+## 24. "Four-term" corrected `[X]`, the object restated `[P]`, and what (L1) is `[D]`, 2026-10-19 (on the question "why four-term? what is the remaining L1?")
+
+**24.1 Where "four-term" came from, and the correction `[X]`.** The phrase "four-term sparse polynomial on the subgroup" (14.4, 15.3, 20.3,
+21.4, 23.4) was carried over from the Weyl paragraph of 10.7, which 10.8 and the ratio note §8 withdrew: it was derived for the *plain*
+power-sum syndromes `Σ_{x∈S} g(x)x^m`, which are not the code's syndromes. The correct object: the annihilator of the code on the agreement
+set `S` is spanned by the Lagrange-weighted functionals, the window conditions are linear in the **e-vector of the holes** `e(T) =
+(e_j(T))_j`, the coefficients of the locator `Λ_T(z) = Π_{y∈T}(1 + yz)`, and the rung-2 minor of a monomial pencil is the Schur-type form
+
+`D(T) = e_A(T) e_{B+1}(T) − e_{A+1}(T) e_B(T)`,
+
+the rank-four quadric `L_1L_4 − L_2L_3` in the four locator coefficients `e_A, e_{A+1}, e_B, e_{B+1}`. **"Four" is the rank of the quadric in
+the e-vector, not a number of monomials in a polynomial on the polygon.** The `e_j(T)` are not linear in the indicator of `T`; they are
+elementary symmetric functions, `e(T) = Π_{y∈T}(I + yS)·e_0` with `S` the coefficient shift (ratio note §8), so `D(T)` is a quadratic
+functional of a product of `126` commuting matrices, a transfer-matrix object, and there is no cube to Weyl-difference over.
+Consequences for the later sections: (i) the Weyl-differencing-to-products claims in 20.3 and 21.4 are withdrawn with 10.7's paragraph;
+(ii) what is linear in the indicator is the **power-sum vector** `p_k(T) = Σ_{y∈T} y^k`, `k = 1..126`, which determines `e(T)` by Newton's
+identities; so the Mauduit–Rivat Fourier property of §20 applies to the linear functionals of the power sums, `Σ_T e(⟨ξ, p(T)⟩/r) =
+Π_{y∈H}(1 + e(f_ξ(y)/r))` with `f_ξ` a polynomial of degree up to `126 ≈ N/2` on the polygon, not a four-term one; the measured property of
+20.2 is the case `f_ξ = ξ·y` (the first power sum), which is the correct first coordinate of the linear data and not the code's
+syndrome; (iii) the accident count is the zero count of `Q∘Newton`, a polynomial of degree about `126` in the power sums, on the image of
+the hole sets, so the transference miss of 21.4 is not `p²` but the `ℓ¹` Fourier mass of a degree-126 hypersurface in `F_r^{126}`, far larger.
+The *reduction* statements of 15.3, 20.3 and 23.4 survive in weakened form: the per-prime content is still the non-concentration of
+polynomial images of the polygon on the circle of circumference `r` (now polynomials of degree up to `N/2`, for which no uniform
+non-concentration can hold, since such a polynomial can vanish on half the polygon), and the field-uniformity reasons and the `F_{q²}`
+failure are untouched. What this changes in the verdict: nothing about what is proved; it removes the suggestion that the field half is
+"only" a four-term sum–product estimate; the honest form is the one of 10.8 and the joint note §12.4, **a rank-four quadratic form in a
+product of commuting matrices on the slice, with no averaging structure known.** The Jacobi-sum, orbit, Poisson, Mertens, degree-two,
+power-residue and lattice results (§§12, 13, 16, 17) were all computed with the correct `e`-minor and stand.
+
+**24.2 The remaining (L1), stated `[D]`** (closing-proof assembly §4.1). *(L1):* there is a threshold `T_1 ≤ 2^{126.6}` such that every line
+over `F_r` with more than `T_1` non-clique bad parameters at rung `8193` is a **carrier line**, `u = c(X)·U(X^{M_h})`, `w = c(X)·W(X^{M_h})`,
+a pull-back of a horizon pencil through the fold tower. *Proved:* the clique version, many clique certificates force rank one, over any
+field (Lane G, the threshold `0.744` of all label subsets); rich pencils are folds in characteristic zero (`theorem_R`); the forced-twist
+results; Theorem C and the spread inequality. *Missing:* the same conclusion from many **twisted** (non-clique) certificates. *Why it
+cannot be field-free* (joint note §12.4′): over a field of size below `2^{n/a} ≈ 2^{128}` a random line has essentially every parameter bad
+(the ball volume argument), so "rich" does not imply "carrier" there; any proof of (L1) must use `|F_r| > 2^{128}` and, by 10.11, primality.
+*What it is in this note's language:* (L1) is the inverse theorem of 16.2 for **unstructured** lines: the horizon conjecture (10.7) says a
+*structured* line (a carrier) has only the random number of accidental parameters; (L1) says an unstructured line has no rich parameter set
+at all, which in the random model holds because `2^{126}` conditions on a line of `2^{21}` free coordinates are overdetermined by `2^{105}`
+parameters (joint note §12.4′), and in a proof needs the same thing as 10.7 at a larger scale: that the `2^{252}` witness conditions, now
+evaluated on a general line rather than on a carrier, have no accidental common solutions beyond the carriers. So the field half is two
+instances of one statement: (L1) for general lines, the conjecture for carriers; (L2)–(L3) are the exact census on carriers, closed at
+`r` for the linear type with finite checks and reduced for the rest. The random-prime theorem of 12.2 covers the carriers (fixed integer
+pencils) and not (L1), because a general line over `F_p` varies with `p` and has no fixed integer object to average (§288(ii), 12.4).
+**The prize is not proved.**
