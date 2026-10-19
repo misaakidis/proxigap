@@ -2208,3 +2208,17 @@ Gaussian-like sums, with a logarithmic cusp at zero. *What the move exposes:* at
 (nearness to exactness) and a universal density (the cusp); at a split finite place they have neither, and the only bridge between
 the two places is the height, which is the averaged theorem. The forbidden move shows, once more, that the field half is the statement
 that the finite place at `r` sees nothing of the archimedean structure except through the symmetries. **The prize is not proved.**
+
+**34.1 Move 9 run: the model prime past its own splitting horizon `[M]`** (`horizon_fold_c64.py`; `p = 97`, `v_2(p−1) = 5`, so split
+at conductor 32 and of residue degree two at conductor 64, Frobenius `t ↦ 33t` on `Z/64`; hole sets of size 30 in `μ_{64} ⊂ F_{97²}`,
+minor `e_3e_2 − e_4e_1`, `200 000` samples per stratum). *Control at conductor 32 (split):* generic hole sets, `2 070` accidents against
+`200 000/97 = 2 062`. *Conductor 64 (degree two):* generic hole sets (at most 10 antipodal pairs), `20` accidents against `200 000/97² = 21.3`,
+the rate `1/p²`; near-exact hole sets (14 antipodal pairs plus two singles at odd distance), `1 980` against `2 062`, the rate `1/p`;
+Frobenius-fixed hole sets (`a` antipodal pairs on the odd positions plus a subset of `μ_{32}` on the even ones), broken down by `a` with
+the exact zeros `a = 15` removed: rate `× p` = `0.92, 0.98, 1.06, 0.90, 0.93, 0.87, 0.93, 0.98, 0.95, 1.11, 1.17` for `a = 2, …, 12`, the
+rate `1/p` of the local rule, rising to `1.31, 2.91` at `a = 13, 14` (even part of 4 and 2 points, the near-exact end) and `1.77, 3.13` at
+`a = 1, 0` (even part of 28 and 30 points, i.e. the conductor-32 polygon minus 4 or 2 points, the other near-exact end, where the
+subring factor has small norm and `97` is a frequent norm). **So for one and the same prime, folding one level past its splitting
+horizon switches the accidents from the split law (`1/p` for everything) to the local rule of (G1) (`1/p²` generic, `1/p` on the
+Frobenius-fixed and near-exact strata), with the two near-exact ends showing the small-norm enhancement of 16.4(b).** The fold clock
+and the prime's arithmetic meet at `v_2(p − 1)`; for `r` that level is `2^{32}`, twelve folds above the code.
