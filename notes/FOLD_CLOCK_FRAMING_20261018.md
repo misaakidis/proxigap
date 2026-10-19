@@ -4393,3 +4393,16 @@ the exact-zero subtori of the true minor are: the pairing family, the two-single
 six with coset companions — all of dimension at most `t/4 + 3`. The counting that follows is the budget of §351. What is proved: the
 criterion, the shift lemma, the test vectors, the coset table at the model. What is stated: the bound `|P| ≤ 6` for non-coset patterns, whose
 proof is the three-window argument made exact. The prize is not proved.
+
+**84.5 Provenance, on the question "is this new?" `[D]`, 2026-10-20.** Checked against the repository. *Already there:* the Laurent / torsion-coset /
+vanishing-sum frame (`EXACT_SHAPE_20260814`, the AG notes of 2026-08-13, `FOLD_CALCULUS` §XII); the extended Pascal framing with the problem as "a
+row with a rank-one window" and the closing proof as a rigidity theorem "rank-one window ⇒ comb up to a smear" (framework §344); the hole
+calculus — adding a point erodes a hole, removing one makes a geometric stretch, a window straddling a tooth costs two conditions (§345), which
+is the shift lemma of 84.1 in another language; the complement identity `h_j(E) = e_j(E^c)` (§345, so 82.1 is a restatement); the first-turn units
+as binomials (§382); the known exact families (§389). *New in form today:* the leading-term lemma (81.3), the subtorus criterion through the
+self-convolution polynomials and `[y^a]F_m = [y^{a−δ}]F_m` (83.1), the test vectors (84.2), the classification of coset assemblies *from the criterion*
+(84.3), and the exotic zoo of 82.3 (vanishing `e_a` without a symmetry), which the base lemma must now accommodate. *What the user's objection
+applies to:* 84.3 and the conductor-32 enumeration are family enumerations and are stopped; they are not the proof. The family-free target is
+the repository's own §344.4 rigidity theorem, in characteristic zero: **`D ≡ 0` on a subtorus forces a comb assembly (cosets) with at most two
+singles or a reflection smear** — and the criterion of 83.1 is the tool with which to prove it, by the periodicity argument of 83.3, with no
+enumeration anywhere. That theorem, not a table, is what closes the exact half.
