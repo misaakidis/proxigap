@@ -1,6 +1,6 @@
 # The fold as the clock: a mechanical framing of the answer point, the primes as screens, and the shape of a closing proof
 
-> **Read first (2026-10-19):** §13 the explicit Jacobi sums of order 256 of F_r (computed), §14 elliptic surfaces placed; §12 is the proof attempt on the conjecture (averaged form proved, single prime not); §11 is the handoff; §10.7 the conjecture (orbit level per §10.37); §10.11 the field-uniformity lemma that every proposed proof must pass; §10.37 the exact Poisson measurement.
+> **Read first (2026-10-19):** §13 the explicit Jacobi sums of order 256 of F_r (computed), §14 elliptic surfaces placed, §15 spirals, Green–Tao and the BGK reduction; §12 is the proof attempt on the conjecture (averaged form proved, single prime not); §11 is the handoff; §10.7 the conjecture (orbit level per §10.37); §10.11 the field-uniformity lemma that every proposed proof must pass; §10.37 the exact Poisson measurement.
 
 *2026-10-18. Discussion note. No new theorem. Tags as in `AGENTS.md`; `[D]` derived reading, `[C]` conjecture, `[P]`/`[T]` cite the
 place where the repository proves or computes the fact. Sources: `STATE.md` CHECKPOINT 13, `notes/CLOSING_PROOF_ASSEMBLY_20261018.md`
@@ -1251,3 +1251,51 @@ structural miracle at `r` (the accident set at `𝔭_r` empty for an algebraic r
 pencils with the explicit generators); or a change of the quantifier (§12.2, which the prize forbids) or of the code (height two, which is a
 different prize). I would spend effort in that order: the membership test of 13.4 is cheap and decisive one way; the exponential-sum
 problem is where the mathematics is; the rest is reformulation. **The prize is not proved.**
+
+## 15. The Archimedean spiral and Green–Tao, placed `[D]`, 2026-10-19 (on the question "what about Archimedean spiral? Green–Tao theorem?")
+
+**15.1 Spirals.** The fold trajectory of a configuration is a spiral in the plane (angle, log height): the angle of each polygon point
+doubles and, by conservation of excess (10.1), the log height of the minor doubles too, so angle and log radius grow together, a
+*logarithmic* spiral `r = e^{θ/c}`. An *Archimedean* spiral `r = aθ` has radius linear in angle: it is the picture of the additive clock,
+rungs `a = 1, 2, 3, …` in which the budget grows by a constant `255` bits per step while the entropy grows by `252` (10.1), and its
+intersections with a fixed ray are arithmetic progressions, the levels at which the same angle class returns. The two spirals are the two
+halves of the problem: the logarithmic one is the exact half (multiplicative, conserved, field-free), the Archimedean one is the
+accounting of cost against entropy that fixes the critical level. The prime-rich curves of the Ulam and Sacks spirals (quadratic
+polynomials with many prime values) have an exact analogue here, and it is already measured: the Galois-symmetric subfamilies of
+configurations are the "diagonals" with excess accidents at the non-split primes (10.27), structure producing an algebraic reason for
+divisibility, while at the split primes there is no diagonal: the conjecture of 10.7 is the statement that the split-prime spiral has
+no Ulam lines beyond the exact zeros. The sunflower (Vogel) spiral `n ↦ (√n, 2π n φ)` is Weyl equidistribution of an irrational rotation,
+and its finite-field shadow is the object of 10.34: the points `ω^j / r mod 1` of the polygon on the circle of circumference `r`. Their
+equidistribution with square-root discrepancy is Gauss (Weil) for the whole group `F_r^×` and is the content of the next paragraph for the
+subgroup.
+
+**15.2 Green–Tao, three readings.** (i) *Transference and Gowers norms.* Green–Tao prove that a dense subset of a pseudorandom set
+inherits the linear patterns of a dense set, with errors `o(1)` relative to the pattern count, through the generalized von Neumann
+theorem and the inverse theorems for the `U^k` norms. The prize's field half is the count of one quadratic pattern, `D(T) ≡ 0`, inside a
+set that is dense in the cube (every hole set) but sparse and zero-dimensional in the ambient space of locators, and the required error is
+`2^{−126}` relative, square-root in the prime, not `o(1)`: the wrong regime by an exponential margin. The Weyl differencing of 10.7 is the
+`U^2` step of this theory and it stops exactly where the theory stops, at absolute values. (ii) *The finite-field polynomial theory.* In
+"The distribution of polynomials over finite fields" (Green–Tao 2009; Kaufman–Lovett) a polynomial phase of degree `d` on `F_p^n` has bias
+`p^{−c·rank}`; a quadratic form of rank `k` has bias exactly `p^{−k/2}`. The horizon minor is the rank-four quadric `L_1L_4 − L_2L_3`
+(10.16), so with *free* variables its bias is `p^{−2}` and its zero count is `|space|/p` to square-root accuracy: this is where the random
+model's prediction comes from, and it is a theorem for free variables. The whole difficulty is that the variables are not free: they
+are the locator coefficients of a hole set, a zero-dimensional image of the cube, and the bias theory has no version for a polynomial
+restricted to a finite set of large degree. (iii) *The W-trick.* Green–Tao make the primes pseudorandom by removing the biases at small
+primes. The problem's own W-trick is the exact half: the ramified prime 2 produces all the algebraic biases (antipodal unions, coset
+collisions, Lucas/Pascal structure), the pairing lemma removes them exactly, and the measured residue is pseudorandom at every split prime
+down to the orbit-level Poisson law (10.37). The analogy is faithful and it says what the campaign found: after the W-trick there is
+nothing left to remove, and the remaining statement is pseudorandomness itself, which Green–Tao assume (through the majorant) rather than
+prove.
+
+**15.3 The theorem that uses primality, named `[D]`.** The one result in this circle that sees the difference between `F_r` and `F_{q²}` is
+Bourgain–Glibichuk–Konyagin (2006): for a multiplicative subgroup `H ⊂ F_p^×` with `|H| > p^{ε}`, `max_{a ≠ 0} |Σ_{x ∈ H} e(ax/p)| <
+|H| p^{−δ(ε)}`, proved by sum–product, and false in `F_{q²}` for a subgroup inside the subfield (the sum is `|H|` for `a` orthogonal to
+`F_q`). This is the field-uniformity test of 10.11 passed by a theorem. The polygon is `H = μ_{2^{20}}`, `|H| = r^{0.078}`, so BGK applies and
+gives a nontrivial but tiny saving `r^{−δ}`, `δ` of the order of `ε²`. The field half, in its Weyl form (10.7), is the same kind of
+statement one level up: square-root cancellation, saving `|H|^{−1/2}`-type rather than `r^{−δ}`, for the values of a four-term polynomial
+`Σ c_m x^{e_m}` on `H`, uniformly enough in `c` to control a sum over `2^{252}` configurations. So the prize's field half is a quantitative
+sharpening of Bourgain–Glibichuk–Konyagin from `p^{−δ}` to the square root for a subgroup of size `p^{0.08}`, and that is the precise name
+of the open problem it reduces to; the exponential-sum community has that question open for `|H| < p^{1/2}` in general (for `|H| > p^{1/2}`
+Weil-type bounds give the square root). This refines 14.4: the "breakthrough on exponential sums over small multiplicative subgroups" is
+BGK at square-root strength, and the Archimedean spiral of 15.1 is its picture, the shadow `ω^j/r` winding around the circle `2^{20}`
+times with no short interval overloaded. **The prize is not proved.**
