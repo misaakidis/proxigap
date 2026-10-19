@@ -1,0 +1,5 @@
+samples 300000
+uniformity in 1024 bins: chi2/dof = 0.972 (1 expected), max |dev|/sqrt(mean) = 3.50
+low-frequency Fourier |sum e(tD/r)|/sqrt(n), t = 1..63: mean 0.849 (random: ~0.89), max 2.39
+16th-power classes: chi2/dof = 1.421, max |dev|/sqrt(mean) = 2.22
+small-value tail P(D < r/2^k), k=1..8: ['0.5016', '0.2509', '0.1249', '0.0621', '0.0309', '0.0155', '0.0078', '0.0039'] (expected 2^-k)

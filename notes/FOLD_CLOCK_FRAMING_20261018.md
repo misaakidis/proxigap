@@ -2451,4 +2451,12 @@ far better for the proof.
 **39.3 What can be seen statistically at `r` itself `[M]`** (`stat_at_r.py`, random 126-subsets of `μ_{256} ⊂ F_r`, the minor `s_{(2,2,1)}(T)`
 modulo the prime above `r`). The zero count is invisible to sampling (`2^{−3}` expected among `2^{252}`), but the distributional content of
 (G0) at coarse scales is testable: uniformity of the residue in `1 024` bins, the low-frequency Fourier coefficients `Σ e(tD/r)`, the
-16th-power residue classes, the small-value tail `P(D < r/2^k)`. *Results appended when the run completes.*
+16th-power residue classes, the small-value tail `P(D < r/2^k)`. *Results* (`stat_at_r.out`, `300 000` samples, `8 · 10^7` field multiplications at 255 bits): uniformity
+`χ²/dof = 0.972` over `1 024` bins (largest bin deviation `3.5σ`, as expected for 1 024 bins); low-frequency Fourier coefficients
+`|Σ e(tD/r)|/√n` for `t = 1..63`: mean `0.849` against the random `0.886`, largest `2.39`; 16th-power residue classes `χ²/dof = 1.42` on 15 degrees
+of freedom (largest deviation `2.2σ`); small-value tail `P(D < r/2^k) = 0.5016, 0.2509, 0.1249, 0.0621, 0.0309, 0.0155, 0.0078, 0.0039` for
+`k = 1..8` against `2^{−k}`. **At the real prime, the minor's residue is uniform on every scale a sample of this size can see: in bins
+of width `r/1024`, at every frequency below 64, in every power-residue class, and in the tail down to `r/256`.** This is the first
+measurement of the conjecture's object at `r` rather than at a model; it cannot see the zero count, and it sees no resonance anywhere
+above it. The accident conjecture is the statement that this uniformity continues down to width `1`, i.e. to scale `2^{−255}`, where the
+sample can never look and where the Dirichlet frequencies of 26.3 live.
