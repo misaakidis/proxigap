@@ -1,6 +1,6 @@
 # The fold as the clock: a mechanical framing of the answer point, the primes as screens, and the shape of a closing proof
 
-> **Read first (2026-10-19):** §13 the explicit Jacobi sums of order 256 of F_r (computed), §14 elliptic surfaces placed, §15 spirals, Green–Tao and the BGK reduction, §16 the observed patterns and the inverse-theorem framing, §20 the Mauduit–Rivat framework (carry = pairing lemma, Fourier property = BGK, measured; 20.4 corrected), §21 primality tests, GRH, transference; §22 the AKS ring (the prize prime is AKS's excluded case, introspection = symmetry); 16.4(b) the near-exact mechanism at degree-two primes; §12 is the proof attempt on the conjecture (averaged form proved, single prime not); §11 is the handoff; §10.7 the conjecture (orbit level per §10.37); §10.11 the field-uniformity lemma that every proposed proof must pass; §10.37 the exact Poisson measurement.
+> **Read first (2026-10-19):** §13 the explicit Jacobi sums of order 256 of F_r (computed), §14 elliptic surfaces placed, §15 spirals, Green–Tao and the BGK reduction, §16 the observed patterns and the inverse-theorem framing, §20 the Mauduit–Rivat framework (carry = pairing lemma, Fourier property = BGK, measured; 20.4 corrected), §21 primality tests, GRH, transference; §22 the AKS ring (the prize prime is AKS's excluded case, introspection = symmetry); §23 tweaks and extensions ranked by what becomes provable; 16.4(b) the near-exact mechanism at degree-two primes; §12 is the proof attempt on the conjecture (averaged form proved, single prime not); §11 is the handoff; §10.7 the conjecture (orbit level per §10.37); §10.11 the field-uniformity lemma that every proposed proof must pass; §10.37 the exact Poisson measurement.
 
 *2026-10-18. Discussion note. No new theorem. Tags as in `AGENTS.md`; `[D]` derived reading, `[C]` conjecture, `[P]`/`[T]` cite the
 place where the repository proves or computes the fact. Sources: `STATE.md` CHECKPOINT 13, `notes/CLOSING_PROOF_ASSEMBLY_20261018.md`
@@ -1633,3 +1633,47 @@ the *linear* syndrome condition the closure holds (disjoint unions add syndromes
 BGK-positive: the AKS-type closure argument reaches exactly the linear object and stops at the quadratic one, as transference does
 (21.4). **Summary:** the AKS ring is the right ring, introspection is the right name for the exact half, and the counting half of AKS
 lives in the field extension that the prize prime, by design, does not have. **The prize is not proved.**
+
+## 23. Tweaks and extensions of the problem, and what each makes provable `[D]`, 2026-10-19 (on the question "how can we tweak/extend the problem to prove the conjecture?")
+
+**23.1 The constraint every tweak must respect.** The field half needs a saving of `2^{126}` out of `2^{252}` configurations at one prime, which
+is the square root; the random model delivers exactly the square root and no more (the Weyl sum is `√|X| = |X|·r^{−0.49}`, 10.7); and
+cost equals entropy at every level (10.1), so moving the radius does not create slack until the Johnson regime, where the configuration
+family is already below the budget. There is no room between what is true and what is needed, and every known theorem that uses primality
+saves `r^{−δ}` with small `δ`. A tweak therefore either changes the quantifier, changes the field (and the truth value), or changes the
+code; it cannot change the strength required.
+
+**23.2 Tweaks ranked by what becomes a theorem.**
+
+| tweak | what becomes provable | what it costs |
+|---|---|---|
+| random admissible prime (`p ≡ 1 mod 2^{20}`, 255 bits) | the conjecture for every fixed pencil at all but a `2^{−104}` fraction of primes, `2^{−63}` over all monomial pencils (12.2); the structured census safe at a random prime | the prize names `r`; (L1), two-minor coprimality and layers ≥ 3 remain (12.4) |
+| random line over `F_r` | expected accidents `2^{−3}` per line, Markov: all but a `2^{−100}` fraction of lines safe | the prize quantifies over all lines; the bad lines are the structured ones, which this never sees |
+| random prime **and** adversarial structured line | the whole structured census safe (the only census-bearing lines) | same as row one; this is the strongest honest theorem in hand |
+| extension field `F_{p^d}`, `d ≥ 2`, polygon in the subfield or not | the degree-`d` Frobenius makes AKS-type and Chebotarev-type counting available (22.2); exceptions classified (16.4(b)) | the statement becomes **false**: subfield (descended) words give a census about `p` (per-prime note §0.2); the prime field is forced |
+| binary or tower fields of size `2^{128}`–`2^{256}` | nothing; the same counting predicts failure at the answer point whenever the code has a large subfield subcode | a prediction, not a tweak: the proximity-gap conjecture at capacity-type radii is field-specific, and fields with subfields are the bad case |
+| Fermat-factor prime (`p | 2^{2^{19}} + 1`, `ω = 2`) | the block Fourier property with the best constant (20.4), Mauduit–Rivat verbatim | no 255-bit factor of `F_{19}` is known; and the square root is cancellation among differences, not the block constant |
+| a prime with `𝔭_r` principal with known generator | reciprocity exchange (17.2) becomes explicit | vanishing is the degenerate symbol; nothing counts |
+| lower the radius by `k` rungs | the exact census falls, the accident family shrinks (`C(256, 128 − a)`) | the needed saving stays the square root of the family until the family is `2^{128}`, i.e. Johnson (10.35) |
+| restrict the adversary to carrier lines with a certified structure (the "exact half" as the statement) | proved at `r` with every finite check done (framework §400–402) | not the prize: the accidents are exactly the lines this excludes |
+| replace the single prime by the pair `(r, r')` and demand safety at both | nothing new: the events are independent across primes (12.3), the conjunction is harder | — |
+
+**23.3 Extensions that add structure rather than change the quantifier.** (i) *Codes whose minors have Stickelberger-type
+factorisations.* The Jacobi sums are the one family of cyclotomic sums with an explicit prime factorisation, and Gauss periods (sums over
+cosets of a subgroup of the polygon) inherit it; a code whose witness configurations are forced to be unions of cosets of a fixed subgroup
+would have minors with explicit factorisations, and the field half would be a theorem (Stickelberger decides which primes divide). Such a
+code is a subcode (symmetric words), and its proximity gap is a different statement; but it is the only extension in which "which primes
+divide the minor" has a closed form. (ii) *The height-two code* (10.22, 14.3(b)): witness conditions become sections of line bundles on an
+elliptic curve, minors become theta values, and Gross–Zagier-type formulas (the prime factorisation of differences of singular moduli)
+are the model of what a per-prime formula would look like; this is a research programme, the one place where the arithmetic of the
+single prime is known to be describable, and it is a different code. (iii) *Symmetrise the code by the Galois group.* Averaging over
+the 128 conjugate primes gains nothing (`acc(σ𝔭) = acc(𝔭)`); averaging over twists of the line by `Z[ζ]`-units gains nothing (units do
+not change membership); the only averaging with content is over primes, row one.
+
+**23.4 What I would actually do.** Publish the theorem of row three as the deliverable the campaign can stand behind (safety of the
+structured census at the answer point for a random admissible prime, exceptional density `2^{−63}`, with the exact half at `r` complete),
+state the field half at `r` as the conjecture in the orbit-level form with the measured evidence (10.37, 16.4, 17.6, 20.2), and name the
+open problem it is equivalent to: square-root non-concentration of a four-term sparse polynomial on the subgroup `μ_{2^{20}}` of `F_r^×`
+(15.3, 20.3). If the prize's authors would accept a random prime, the field half is done for the structured lines and the remaining work is
+(L1) at a random prime, which is the same inverse statement for unstructured lines and is the honest frontier. **The prize is not
+proved.**
