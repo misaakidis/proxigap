@@ -302,6 +302,12 @@
     "commit": "594cf117",
     "date": "2026-08-18",
     "file": "notes/PRIZE_PROOF_ROUND242_20260818.md"
+   },
+   {
+    "anchor": "P(t)P(−t) = E(x)^2 − x\\,O(x)^2`, `x = t^2`, the norm form `N_{ℚ(\\sqrt x)/ℚ}(E + \\sqrt x\\,O)`",
+    "commit": "2de3834f",
+    "date": "2026-10-06",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
    }
   ],
   "read_depth": "COMMIT",

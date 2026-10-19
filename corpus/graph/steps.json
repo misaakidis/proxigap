@@ -6644,5 +6644,339 @@
    "C.frobenius",
    "C.lucas"
   ]
+ },
+ {
+  "from": [
+   "M.odd_rung_stone"
+  ],
+  "provenance": [
+   {
+    "anchor": "Q_k := Σ_{r}|a'_r|^2 = Σ_{γ ∈ Λ^4(k)}χ_k(γ)\\,A(γ)",
+    "commit": "f17a32b5",
+    "date": "2026-10-05",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.core2_is_parseval_on_the_type_coset",
+  "verified_how": "Poisson summation of the stone over the odd rung gives Q_k = sum chi_k(gamma) A(gamma) (Θ63.1); Θ75.2 reads the same sum as Parseval on the coset's Haar measure",
+  "via": [
+   "C.coset_witness",
+   "C.vanishing_sums"
+  ]
+ },
+ {
+  "from": [
+   "M.core2_is_parseval_on_the_type_coset"
+  ],
+  "provenance": [
+   {
+    "anchor": "Q(T) = ‖RΦ‖^2 ≥ \\dfrac{|⟨RΦ, Rv⟩|^2}{‖Rv‖^2}",
+    "commit": "5102a1b9",
+    "date": "2026-10-05",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.coset_test_function_bound",
+  "verified_how": "Cauchy-Schwarz in L^2(C_T) applied to R Phi and R v (Θ93.1)",
+  "via": [
+   "C.coset_witness"
+  ]
+ },
+ {
+  "from": [
+   "M.core2_is_parseval_on_the_type_coset"
+  ],
+  "introduces_hypothesis": "every short relation uncharged",
+  "provenance": [
+   {
+    "anchor": "Φ^{(2n_1)} = −2i^{n_1}\\,e_{n_1}(σ)^2\\,(P_1P_{−1} − 1)",
+    "commit": "4f85e671",
+    "date": "2026-10-05",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.uncharged_top_harmonic",
+  "verified_how": "the uniform rotation lies in Lambda_T^perp, the top homogeneous part is a nonzero witness by the Lam-Leung pair-correlation lemma (Θ77.4)",
+  "via": [
+   "C.coset_witness",
+   "C.vanishing_sums"
+  ]
+ },
+ {
+  "from": [
+   "M.newton_polytope_face_lemma",
+   "M.relation_lattice_dichotomy"
+  ],
+  "introduces_hypothesis": "n > 2C(n_1)",
+  "provenance": [
+   {
+    "anchor": "for `n > 2C(n_1)`, an admissible accident forces a relation `γ = α − β ∈ F − F ⊂ [−8, 8]^{n_1}` with `γ·k ≡ 0 \\pmod n`",
+    "commit": "58901d67",
+    "date": "2026-10-05",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.laurent_threshold_face_resonance",
+  "verified_how": "Laurent puts the n/2 Galois-conjugate torsion zeros on a positive-dimensional coset once n > 2C(n_1); the boundary principle exposes a face whose fold must be antipodally balanced (Θ85.4)",
+  "via": [
+   "C.manin_mumford",
+   "C.vanishing_sums"
+  ]
+ },
+ {
+  "from": [
+   "M.closed_face_family"
+  ],
+  "provenance": [
+   {
+    "anchor": "v\\big(𝔉_∞^{(2)}(σ_1, σ_2)\\big) = n + 4 + d_{12}` exactly, hence `𝔉_∞^{(2)} ≠ 0` at every admissible pair",
+    "commit": "3aa36714",
+    "date": "2026-10-05",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.f_inf_two_point_valuation",
+  "verified_how": "valuation bookkeeping of the three terms of F_inf at one, two and m points (Θ82.3-82.4)",
+  "via": [
+   "C.ultrametric"
+  ]
+ },
+ {
+  "from": [
+   "M.closed_face_family",
+   "M.core2_is_parseval_on_the_type_coset"
+  ],
+  "provenance": [
+   {
+    "anchor": "a linked pair of trivial character and no other relation on the pair: `𝔉_∞(R^0) ≠ 0 ⟹ Φ_{n_1}(σ^0) ≠ 0`",
+    "commit": "3aa36714",
+    "date": "2026-10-05",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.linked_pair_reduces_to_f_inf",
+  "verified_how": "the wave sigma^0 e^{i w phi} along w = e_l - 3e_j stays in C_T and its top harmonic is a sequential-limit face, i F_inf(R^0) (Θ82.2)",
+  "via": [
+   "C.coset_witness"
+  ]
+ },
+ {
+  "from": [
+   "M.ladders_are_pell_coordinates",
+   "M.pell_coordinates_nonzero_at_odd_counts"
+  ],
+  "introduces_hypothesis": "odd n_1",
+  "provenance": [
+   {
+    "anchor": "G = a(y)\\,a(z)\\;Ψ(v_0^y, v_0^z)`,  `Ψ(v, v') := Ξ_2 + Ã\\,v + A\\,v' + \\tfrac B2\\,vv'",
+    "commit": "185517c2",
+    "date": "2026-10-06",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.corner_form_at_the_pell_poles",
+  "verified_how": "Q_1 = -a(v_R - v_0), F = -beta a (v_F - v_0) (Θ110) substituted in G = Q_1 F~ + Q~_1 F; a(y) a(z) != 0 at odd admissible counts (Θ94.3) gives the equivalence (Θ113.1)",
+  "via": [
+   "C.pell_ladder"
+  ]
+ },
+ {
+  "from": [
+   "M.corner_form_at_the_pell_poles",
+   "M.chiral_expansion_of_the_certificate"
+  ],
+  "provenance": [
+   {
+    "anchor": "\\dfrac Ψ2 ≡ −i\\,𝔅 + Ã_1\\,v_0 + A\\,v_1' + (|P_1|^2 − 1)\\,v_0v_0' \\pmod 2",
+    "commit": "185517c2",
+    "date": "2026-10-06",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.corner_form_second_digit",
+  "verified_how": "the chiral identity A~ = iA + 2A~_1, v_0^z = -i v_0^y + 2v_1' makes the first digit of Psi cancel universally and leaves the explicit second digit (Θ113.4)",
+  "via": [
+   "C.chiral_layers"
+  ]
+ },
+ {
+  "from": [
+   "M.hole_sum_elementary_function"
+  ],
+  "provenance": [
+   {
+    "anchor": "v_π\\big(H_2(k)\\big) = 2n` exactly at every admissible configuration with `n_1` odd",
+    "commit": "3fa611cf",
+    "date": "2026-10-06",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.pure_level4_hole_sum_valuation",
+  "verified_how": "H_2 = 4 sum_j w_j (-i tan 2theta_j) with every w_j and tan 2theta_j = 1 mod pi, so the sum is n_1 = 1 mod pi (Θ105.2)",
+  "via": [
+   "C.ultrametric"
+  ]
+ },
+ {
+  "from": [
+   "M.spectral_certificate"
+  ],
+  "provenance": [
+   {
+    "anchor": "If `v_π(c_0) < nm + v_π(c_m)` for every `1 ≤ m ≤ n_1 − 2`",
+    "commit": "1102e6f8",
+    "date": "2026-10-06",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.spectral_scale_criterion",
+  "verified_how": "the Newton polygon of sum (c_m/2) u^m from the axis: slopes = minus the root valuations; no root at scale n means G = L prod(2 - u_r) != 0 (Θ108)",
+  "via": [
+   "C.newton_polygon"
+  ]
+ },
+ {
+  "from": [
+   "M.certificate_lagrange_identity"
+  ],
+  "provenance": [
+   {
+    "anchor": "G^2 − 𝒲^2 = 4\\,Q_1Q̃_1\\,FF̃ = (2Q_1F)(2Q̃_1F̃) = 4Q_1^2Q̃_1^2\\,ψ_0\\,τψ_0",
+    "commit": "9a10053d",
+    "date": "2026-10-06",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.square_obstruction_perfect_square_norm",
+  "verified_how": "at G = 0 the identity reads W^2 = -4 Q_1 Q~_1 F F~, the square class of the relative norm with W as its root (Θ111 consequence (i))",
+  "via": [
+   "C.deck_descent"
+  ]
+ },
+ {
+  "from": [
+   "M.antipodal_pair_is_a_shear"
+  ],
+  "provenance": [
+   {
+    "anchor": "`e = (5 − s)/2`: `e = 1` with three singles",
+    "commit": "61f059c7",
+    "date": "2026-10-11",
+    "file": "notes/MOD_FOLD_PLANE_20261011.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.seed_order_of_zero",
+  "verified_how": "closing m pairs leaves -h^2-weighted G_{N-2m}, and G_m = 0 for odd m < 5; a polynomial vanishing whenever fewer than e opening variables are nonzero has only monomials in >= e of them (M23 claim 1)",
+  "via": [
+   "C.exact_zero_opening"
+  ]
+ },
+ {
+  "from": [
+   "M.seed_order_of_zero"
+  ],
+  "provenance": [
+   {
+    "anchor": "`G = Σ_J Δ_J` exactly (inclusion–exclusion)",
+    "commit": "11efa7e8",
+    "date": "2026-10-11",
+    "file": "notes/MOD_FOLD_PLANE_20261011.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.open_pair_decomposition",
+  "verified_how": "inclusion-exclusion over the closed/open states of the pairs; pieces with fewer than e open pairs vanish by the order of the zero (M24 claim 1)",
+  "via": [
+   "C.exact_zero_opening"
+  ]
+ },
+ {
+  "from": [
+   "M.five_pair_factorisation"
+  ],
+  "provenance": [
+   {
+    "anchor": "v(G) ≥ 4N + n + E_{\\min}`, with equality, and so `G ≠ 0` at every level",
+    "commit": "3796a19e",
+    "date": "2026-10-08",
+    "file": "notes/CORE2_SHAPE_PROOF_20261008.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.committee_parity_law",
+  "verified_how": "the five-point law gives each committee's depth; the certificate is a sum over committees and a minimum attained an odd number of times survives (residue field F_2)",
+  "via": [
+   "C.ultrametric"
+  ]
+ },
+ {
+  "from": [
+   "M.certificate_is_an_imaginary_part"
+  ],
+  "provenance": [
+   {
+    "anchor": "`H(X²) = H·(Π + κΠ)(X) + 2i(δΠ − δκΠ)(X)`",
+    "commit": "036e58a2",
+    "date": "2026-10-11",
+    "file": "notes/MOD_FOLD_PLANE_20261011.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.frobenius_lift_octave_law",
+  "verified_how": "apply the Frobenius lift phi(P) = P^2 + 2 delta(P) to H = i(Pi - kappa Pi) (M25 claims 1-2)",
+  "via": [
+   "C.frobenius",
+   "C.witt_cocycle"
+  ]
+ },
+ {
+  "from": [
+   "M.odd_part_lemma"
+  ],
+  "provenance": [
+   {
+    "anchor": "`v(G^L − G^{L⊕a}) ≥ 4N + 2n + min(E_min, min_{S∋a}(E(S) − ν_max(a; S)))`",
+    "commit": "f4270f22",
+    "date": "2026-10-11",
+    "file": "notes/MOD_FOLD_PLANE_20261011.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.lift_change_lemma",
+  "verified_how": "the difference of two lifts is 2O_a; the cross weights at a move by relative depth >= n - nu_max (M21 claim 3, given the section-114 step that review M23 marks [T])",
+  "via": [
+   "C.ultrametric"
+  ]
+ },
+ {
+  "from": [
+   "M.open_pair_decomposition"
+  ],
+  "provenance": [
+   {
+    "anchor": "`i^{p−1}·G(F) − G(F^c) = i^{p−1}(1 − i)·Δ_full + R_F`",
+    "commit": "863cb0bc",
+    "date": "2026-10-11",
+    "file": "notes/MOD_FOLD_PLANE_20261011.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.complementary_corners_identity",
+  "verified_how": "every opening has t(-i) = i t(i) and every piece of a seven-point seed has |J| in {p-1, p}, so the minimal openings cancel between complementary corners (M27 claim 2)",
+  "via": [
+   "C.exact_zero_opening"
+  ]
  }
 ]

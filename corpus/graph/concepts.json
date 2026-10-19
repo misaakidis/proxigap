@@ -103,6 +103,10 @@
   "gloss": "phase is exactly the failure of the triple-angle identity T_3 for a sum, mod 4, and darkness the same mod 8 -- so the safety question is a statement about how badly a Chebyshev polynomial fails on a sum of roots of unity",
   "name": "phase as the failure of Chebyshev T_3"
  },
+ "C.chiral_layers": {
+  "gloss": "z_j = i y_j - 2i sigma_j^{-1} exactly, so expanding the certificate in the z-variables around the chiral diagonal z = iy writes its 2-adic digits as layers indexed by the chirally defective points; the universal first-digit cancellations (i = 1 mod pi) never appear, layer 0 is the value at the point at infinity (zero mod 2) and layer 1 is the shadow -- the faces of the Newton polytope seen from infinity",
+  "name": "chiral layers"
+ },
  "C.co_ruler": {
   "gloss": "over Z the reduction is not by a clean power: the wrap deposits C(2h,j) with 2-adic weight (kappa+1) - v_2(j), so the weights are the ruler read upside down and the UNIQUE weight-1 coordinate is j = h -- the mid band is the only window where the wrap is barely even",
   "name": "the wrap weights as the co-ruler"
@@ -130,6 +134,10 @@
  "C.coset_packet": {
   "gloss": "the only phase-capable symmetric structures are equal-size coset packets with aligned leading units, and a phase packet is itself a configuration one octave-block down -- so the analysis recurses. But the recursion preserves a FAMILY rather than the statement: safety must be proved for the twisted family closed under it",
   "name": "coset packets and the twisted family"
+ },
+ "C.coset_witness": {
+  "gloss": "the Galois orbit of an admissible configuration samples the certificate on the torsion coset fixed by its short-relation type, and Parseval makes the orbit's energy the certificate's L^2 mass on that coset; so one witness point anywhere on the coset (admissible or not, torsion or not), or one test function with nonzero pairing, proves nonvanishing for the whole type at every horizon. Every class closed by the reflection theorems lane -- relation-free, loose pair, uncharged -- is a choice of witness",
+  "name": "the coset witness (Parseval on the type's coset)"
  },
  "C.crystallography": {
   "gloss": "systematic absences, extinction groups, Wilson statistics, Rietveld refinement -- the discipline that already solves 'infer the structure from which reflections vanish'",
@@ -170,6 +178,10 @@
  "C.esseen": {
   "gloss": "anticoncentration read as flatness of a characteristic function; at x = 1/2 the inequality is an identity",
   "name": "Esseen / inverse Littlewood-Offord"
+ },
+ "C.exact_zero_opening": {
+  "gloss": "closing a seed's quarter-turn pairs into diameters kills the reflection certificate exactly (an antipodal pair is a shear the certificate cannot see), so the seed is that exact zero with each pair opened by a right angle worth half a turn; depth is graded by the number of open pairs, the right angle's orientation is the lift, and the lift part measures how closely the opened family follows the zero",
+  "name": "a seed as an opened exact zero"
  },
  "C.exposure_tier": {
   "gloss": "which deployed proof systems actually depend on a past-Johnson proximity statement: none, via a conjecture with a published price, or by hypothesis. The tiers are NOT closed under composition -- code-switching decouples the encoding code from the proximity code",

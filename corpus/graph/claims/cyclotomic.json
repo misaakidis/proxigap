@@ -410,6 +410,12 @@
     "commit": "038538b7",
     "date": "2026-10-04",
     "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   },
+   {
+    "anchor": "A uniform bound on `v_2(Q_k)` is therefore exactly (Core₂), not a weaker intermediate statement",
+    "commit": "373152ee",
+    "date": "2026-10-05",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
    }
   ],
   "read_depth": "NOTE",
@@ -418,6 +424,114 @@
   "states": "M.horizon_valuation_reduced",
   "status": "PROVED",
   "verified_how": "symbolic (2^{(n/8)s} <= |N(Z)| <= max|sigma Z|^{n/8}); the trade-off is visible in the data: the near-certificate has Z = 394216 with s = 3, the control Z = -22.7 with s = 1 (draft 97.5); the Lucas lane reaches the same caution independently (L15.3)."
+ },
+ "K.cyclotomic.core2_is_proved_on_five_infinite_classes": {
+  "concepts": [
+   "C.coset_witness",
+   "C.vanishing_sums"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.alggeom"
+  ],
+  "edges": [
+   {
+    "kind": "derives-from",
+    "provenance": [
+     {
+      "anchor": "The known test functions close the chain for: relation-free types",
+      "commit": "9739a990",
+      "date": "2026-10-06",
+      "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.core2_is_parseval_on_the_type_coset",
+    "verified_how": "each class is closed by one witness / test function on the type's coset (L2-L3)"
+   },
+   {
+    "kind": "derives-from",
+    "provenance": [
+     {
+      "anchor": "every admissible configuration all of whose short relations are uncharged satisfies (Core₂), at every horizon",
+      "commit": "4f85e671",
+      "date": "2026-10-05",
+      "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.uncharged_top_harmonic",
+    "verified_how": "the uncharged class"
+   },
+   {
+    "kind": "derives-from",
+    "provenance": [
+     {
+      "anchor": "v_π\\big(H_2(k)\\big) = 2n` exactly at every admissible configuration with `n_1` odd",
+      "commit": "3fa611cf",
+      "date": "2026-10-06",
+      "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.pure_level4_hole_sum_valuation",
+    "verified_how": "the pure hole-sum class"
+   },
+   {
+    "kind": "about",
+    "to": "Q.core2"
+   },
+   {
+    "kind": "about",
+    "to": "Q.vanishing_patterns_of_phi7"
+   },
+   {
+    "kind": "about",
+    "to": "M.five_pair_factorisation"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.refl_certificate",
+  "payoff": "Fixes what is still open in the reflection case: only rigid types with a charged short relation, the class Θ115's deep face forms address.",
+  "provenance": [
+   {
+    "anchor": "the chain is closed on an infinite class (relation-free, loose, uncharged, five points, pure sums)",
+    "commit": "9739a990",
+    "date": "2026-10-06",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   },
+   {
+    "anchor": "The known test functions close the chain for: relation-free types",
+    "commit": "9739a990",
+    "date": "2026-10-06",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   },
+   {
+    "anchor": "a loose pair implies `Φ_{n_1}(σ^0) ≠ 0`.**",
+    "commit": "e0608d3d",
+    "date": "2026-10-05",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   },
+   {
+    "anchor": "every admissible configuration all of whose short relations are uncharged satisfies (Core₂), at every horizon",
+    "commit": "4f85e671",
+    "date": "2026-10-05",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   },
+   {
+    "anchor": "**rigid types that contain a charged short relation.**",
+    "commit": "4f85e671",
+    "date": "2026-10-05",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "(Core_2) is proved at every horizon for five infinite classes of admissible configurations: relation-free types, types with a free coordinate or a loose pair (by induction from five points, up to a hole proviso), types whose short relations are all uncharged, five points, and the pure hole sums. What remains is the rigid types that carry a charged short relation.",
+  "status": "PROVED",
+  "verified_how": "assembled on the page from proved sections (Θ63, Θ75.4, Θ77.4, Θ49.4, Θ105.2) in Θ115 L3; symbolic lane, no census; the loose-pair class rests on (Core_2)_5 and the hole proviso of Θ75.4"
  },
  "K.cyclotomic.domain_is_one_point": {
   "concepts": [
@@ -502,6 +616,65 @@
   "states": "M.telescoping_rigidity_form",
   "status": "MEASURED",
   "verified_how": "rigidity lane R5 and R5.1 (487a76b8, 86fd3c92), harness experiments/o026ga_rigidity_rungs.py; the upper bound as a theorem would be (Core_2) with a number and is not proved."
+ },
+ "K.cyclotomic.fold_plane_halves_cannot_be_bounded_separately": {
+  "concepts": [
+   "C.fold"
+  ],
+  "domains": [
+   "D.cyclotomic"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.hole_norm_is_the_floor"
+   },
+   {
+    "kind": "about",
+    "to": "M.certificate_is_an_imaginary_part"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "fa526c6d",
+    "file": "experiments/o026lc_dilation_towers.py",
+    "kind": "COMPUTATION",
+    "measures": "(tie offset, excT) along the dilation tower k -> 2k - 1",
+    "null": "the dilation law excT -> 2 excT + 4 (off octagons and the square class)",
+    "scale": "tower of [1,5,9,17,25,49,57] at n = 64, 128, 256; 250 random lift-0 sets 64 -> 128 (o026lb)",
+    "verdict": "(-28, 68) -> (-60, 148) -> (-124, 308): each step gains 8 over the dilation law; tie offset -> 2 offset - 4 on every tie case"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.refl_certificate",
+  "payoff": "Closes the route of bounding the fold-plane halves (tie offset, square class, root approximation) separately; the proof route moved to the seed induction.",
+  "provenance": [
+   {
+    "anchor": "`(−28, 68) → (−60, 148) → (−124, 308)`",
+    "commit": "fa526c6d",
+    "date": "2026-10-11",
+    "file": "notes/MOD_FOLD_PLANE_20261011.md"
+   },
+   {
+    "anchor": "**The tie offset is therefore not bounded by a constant across levels:**",
+    "commit": "7ad3508a",
+    "date": "2026-10-11",
+    "file": "notes/MOD_FOLD_PLANE_20261011.md"
+   },
+   {
+    "anchor": "So in the tie case the Pell tie dilates exactly, `w ↦ 2w − 4N − 4`",
+    "commit": "7ad3508a",
+    "date": "2026-10-11",
+    "file": "notes/MOD_FOLD_PLANE_20261011.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The fold-plane split of the floor excess into tie offset and excess over the tie cannot be bounded half by half: along dilation towers the halves diverge linearly in opposite directions, -(n/2 - 4) and 5n/4 - 12 at n = 64, 128, 256, with fixed sum 3n/4 - 8. Only the sum, the floor excess, can be bounded, and its natural size is linear in n.",
+  "status": "MEASURED",
+  "verified_how": "harnesses experiments/o026lb_fold_plane_dilation.py (about 2 s) and o026lc_dilation_towers.py (about 2 s); one tower at three levels plus 250 random sets 64 -> 128"
  },
  "K.cyclotomic.four_corner_depth_models_are_dead": {
   "concepts": [
@@ -606,6 +779,88 @@
   "states": "M.certificate_norm_times_trace",
   "status": "DERIV",
   "verified_how": "structural argument of the Galois lane (Gamma7), resting on Gamma0.5 (trivial action on first digits), Gamma2.4 (free orbits) and Gamma1.1 (Galois trace = decimation = aliasing; every lower trace of G'' vanishes since G''(it) = -G''(t))."
+ },
+ "K.cyclotomic.level64_accidents_are_binary_rules": {
+  "concepts": [
+   "C.lucas",
+   "C.butterfly"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.combinatorics"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.committee_parity_law"
+   },
+   {
+    "kind": "about",
+    "to": "M.tile_tree_adder"
+   },
+   {
+    "kind": "about",
+    "to": "M.lucas_divisibility_angle_rule"
+   },
+   {
+    "fence": "the same horizon-64 space (11,440 seven-class sets x 128 lifts = 1,464,320 configurations)",
+    "kind": "kin",
+    "to": "K.cyclotomic.refl4_target_is_the_point_not_the_annulus"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "b34fe134",
+    "file": "experiments/o026lu_accident_predictor.py",
+    "kind": "COMPUTATION",
+    "measures": "floor excess predicted by the binary rules against the certificate",
+    "null": "none: exhaustive at one horizon, any mismatch refutes a rule",
+    "scale": "all 11,440 seven-class sets at horizon 64, lift 0 (scratch predictor_full_check.py 11 s); two-pair lift laws on all 128 lifts of the 56 Galois representatives (7,168 certificates); 1,397,760 two-pair certificates at 128",
+    "verdict": "11,438 of 11,440 from the rules, the last two with a fitted bit; 7,856 accidents = the even-count sets, 6,480 tree / 1,376 digit accidents, max excess 112 = 7n/4; at 128 sizes are cascades (F_2-rank test fails)"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.refl_certificate",
+  "payoff": "The 2-adic accidents belong to the configuration's digits, not to the field: the level-64 problem is a finite binary computation, and the prize needs the same uniformly in n.",
+  "provenance": [
+   {
+    "anchor": "The floor excess of every configuration is produced without computing a certificate",
+    "commit": "b34fe134",
+    "date": "2026-10-11",
+    "file": "notes/MOD_FOLD_PLANE_20261011.md"
+   },
+   {
+    "anchor": "*The 2-adic accidents belong to the configuration.*",
+    "commit": "b34fe134",
+    "date": "2026-10-11",
+    "file": "notes/MOD_FOLD_PLANE_20261011.md"
+   },
+   {
+    "anchor": "**Two kinds of accident**",
+    "commit": "d8dae0c3",
+    "date": "2026-10-11",
+    "file": "notes/MOD_FOLD_PLANE_20261011.md"
+   },
+   {
+    "anchor": "`u = 4 + 8·b(S)·[h = h*(S)]`",
+    "commit": "95c0db2f",
+    "date": "2026-10-11",
+    "file": "notes/MOD_FOLD_PLANE_20261011.md"
+   },
+   {
+    "anchor": "*The sizes do not stay XORs.*",
+    "commit": "f4270f22",
+    "date": "2026-10-11",
+    "file": "notes/MOD_FOLD_PLANE_20261011.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "At horizon 64 every accident of the seven-point reflection certificate is computed in binary without the certificate: an accident iff the cheapest-committee count is even, tree accidents by counting, digit accidents exactly on the top quads by bitmasks of relative digits, lifts through one handedness bit. At 128 the sizes become cascades, not XORs, so a uniform rule is the open part.",
+  "status": "MEASURED",
+  "verified_how": "harnesses experiments/o026ln_accident_taxonomy.py, o026lu_accident_predictor.py, o026mb_handedness_lift_law.py, o026mo_lift_law_128.py; exhaustive scratch runs archived in notes/o026_scripts/mod_fold_20261011/"
  },
  "K.cyclotomic.middle_layer_is_safe_whenever_four_does_not_divide_d": {
   "concepts": [
@@ -782,6 +1037,82 @@
   "status": "PROVED",
   "verified_how": "Proved by Lagrange and checked for 2, 3 and 4 walls; v(Q(zeta^d)) = 3h/2 - 6 + v(1 - zeta^d) for 8 &lt;= v &lt;= h/4, the coincident value at 2h - 6 and the antipodal wall at 5h/2 - 6 by a tie; band digits 11, 12, 15, 16 at h = 64..512. Harness experiments/ns1003bk_wall.py. The archimedean picture (one cosine, Catalan's constant) gives the shape and no digits; section 96(f) records that the wall moments' Taylor series converges too slowly in the band."
  },
+ "K.cyclotomic.refl4_residue_is_one_statement_with_three_faces": {
+  "concepts": [
+   "C.manin_mumford",
+   "C.chiral_layers"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.alggeom",
+   "D.padic"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "Q.deep_face_forms_nonvanish"
+   },
+   {
+    "kind": "about",
+    "to": "M.laurent_threshold_face_resonance"
+   },
+   {
+    "kind": "about",
+    "to": "M.tropical_valuation_conjecture"
+   },
+   {
+    "kind": "about",
+    "to": "M.square_obstruction_perfect_square_norm"
+   },
+   {
+    "fence": "face (alpha) is that structured Manin-Mumford route carried to its last step",
+    "kind": "kin",
+    "to": "K.cyclotomic.reflection_manin_mumford_route_is_the_structured_one"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.refl_certificate",
+  "payoff": "Names the one theorem the theorems lane says remains and the order in which to run the chain (L0 <- L1 <- L2 <- L4 with the face family, organised by chiral layers).",
+  "provenance": [
+   {
+    "anchor": "These are the same statement: a symmetric face is a half-period symmetry of a fold (Θ90.3)",
+    "commit": "9739a990",
+    "date": "2026-10-06",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   },
+   {
+    "anchor": "**Open link (α):** `Φ_F ≠ 0` at those torsion points for every symmetric face `F` compatible with an admissible `k`",
+    "commit": "9739a990",
+    "date": "2026-10-06",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   },
+   {
+    "anchor": "**Open link (β):** for every admissible `k` some digit is nonzero, uniformly",
+    "commit": "9739a990",
+    "date": "2026-10-06",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   },
+   {
+    "anchor": "**Open link (γ):** one place where the condition fails for every admissible configuration",
+    "commit": "9739a990",
+    "date": "2026-10-06",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   },
+   {
+    "anchor": "the single missing theorem is the nonvanishing of the two deep face forms at the torsion points produced by symmetric",
+    "commit": "9739a990",
+    "date": "2026-10-06",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Beyond the closed classes the reflection core is one statement read three ways: no symmetric Newton face resonates at an admissible configuration; some 2-adic digit of the certificate is nonzero uniformly; the 2-adic square condition fails. Their identity is a reading, not a proof; the single missing theorem is nonvanishing of the deep face forms F_1, F_inf at symmetric-face torsion points.",
+  "status": "DERIV",
+  "verified_how": "a reading on the page (Θ115 'What the backtracking shows' [D]); cited unchanged by notes/CLOSING_PROOF_ASSEMBLY_20261018.md s4.2"
+ },
  "K.cyclotomic.refl4_target_is_the_point_not_the_annulus": {
   "concepts": [
    "C.newton_polygon",
@@ -946,6 +1277,80 @@
   "status": "MEASURED",
   "verified_how": "exact arithmetic (o026fe (c)); image note 88.3, after Lane R's review R18 retracted 'accidents stop' as a reading. Proved alongside: alpha = -c^2 x^{m'} zeta^j conj(alpha) for every set, so q^2 | N(alpha) for a completely split q."
  },
+ "K.cyclotomic.seeds_must_be_bounded_at_their_birth_level": {
+  "concepts": [
+   "C.exact_zero_opening",
+   "C.frobenius"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.padic"
+  ],
+  "edges": [
+   {
+    "kind": "derives-from",
+    "provenance": [
+     {
+      "anchor": "Over `Z₂`, `G(X)² = G(X²) −",
+      "commit": "11efa7e8",
+      "date": "2026-10-11",
+      "file": "notes/MOD_FOLD_PLANE_20261011.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.frobenius_lift_octave_law",
+    "verified_how": "the Z_2 octave identity is empty at a seed"
+   },
+   {
+    "kind": "about",
+    "to": "M.octave_dilation_on_classes"
+   },
+   {
+    "kind": "about",
+    "to": "M.twist_free_transfer"
+   },
+   {
+    "kind": "about",
+    "to": "Q.seed_excess_bound"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.refl_seed",
+  "payoff": "Tells a proof where to spend: a direct bound is needed only for the seeds born at each level (one new two-pair family per pair scale).",
+  "provenance": [
+   {
+    "anchor": "Over `Z₂`, `G(X)² = G(X²) −",
+    "commit": "11efa7e8",
+    "date": "2026-10-11",
+    "file": "notes/MOD_FOLD_PLANE_20261011.md"
+   },
+   {
+    "anchor": "Let `D` send `k` at level `n` to `k² mod 4n` at level `2n`",
+    "commit": "11efa7e8",
+    "date": "2026-10-11",
+    "file": "notes/MOD_FOLD_PLANE_20261011.md"
+   },
+   {
+    "anchor": "Among two-pair seeds there is one new family per pair scale, `log₂ n − 4` in all.",
+    "commit": "036e58a2",
+    "date": "2026-10-11",
+    "file": "notes/MOD_FOLD_PLANE_20261011.md"
+   },
+   {
+    "anchor": "The true depth is `v(G) = n + ord D(q₁q₂)`, the carry-free derivative",
+    "commit": "863cb0bc",
+    "date": "2026-10-11",
+    "file": "notes/MOD_FOLD_PLANE_20261011.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The fold gives no recursion at a seed: the octave identity is empty there because a seed folds to an exact zero, and +-i is not a Teichmuller point, so no Frobenius lift fixes its right angles. Where the twist-free transfer holds the fold conserves the excess, so only seeds new at their level need a direct bound: B(n) <= max(2B(n/2) + 4, B_new(n)).",
+  "status": "DERIV",
+  "verified_how": "the octave identity and the dilation image are [P] on the page; the excess conservation rests on the twist-free transfer, [T] on two-pair seeds (o026ne); per-seed eps_D <= 0 is false (M25) but the max form survives on the data"
+ },
  "K.cyclotomic.smoothness_is_what_kills_transfer": {
   "concepts": [
    "C.total_ramification",
@@ -994,6 +1399,122 @@
   "states": "M.transfer_mass_floor",
   "status": "DERIV",
   "verified_how": "orthocentre section 240 as summarised in the RANKCORE handoff section 3 (the factorisation (Rank-core)_r <=> (Rank-core)_0 on the stratum and no alias cores; the alias term is the second summand of (Match)_r); the name of (K) as a uniform effective Tate-Voloch bound for G_m^N is [S]."
+ },
+ "K.cyclotomic.soft_routes_to_core2_are_closed": {
+  "concepts": [
+   "C.coset_witness"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.signal"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.core2_is_parseval_on_the_type_coset"
+   },
+   {
+    "kind": "about",
+    "to": "M.hole_sum_elementary_function"
+   },
+   {
+    "fence": "Tao's prime-order uncertainty principle is exactly what fails at 2-power order",
+    "kind": "kin",
+    "to": "L.tao_uncertainty_chebotarev"
+   },
+   {
+    "fence": "another 'reframing, not a reduction' verdict on the same certificate",
+    "kind": "kin",
+    "to": "K.cyclotomic.content_bound_is_core2_not_a_step"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.refl_certificate",
+  "payoff": "Do-not-repeat map: the coefficients and admissibility must enter any proof; the content is entirely the finite truncation.",
+  "provenance": [
+   {
+    "anchor": "the sparse signals with vanishing odd spectrum are exactly the sparse periodic ones, which exist",
+    "commit": "e7358626",
+    "date": "2026-10-05",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   },
+   {
+    "anchor": "no argument that uses only sparsity and the group can work; the coefficients and the admissibility must enter",
+    "commit": "e7358626",
+    "date": "2026-10-05",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   },
+   {
+    "anchor": "Accidents never accumulate sporadically; they come as whole types",
+    "commit": "a351bf5a",
+    "date": "2026-10-05",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   },
+   {
+    "anchor": "Both infinities give zero: the infinite level",
+    "commit": "3358aeb0",
+    "date": "2026-10-06",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   },
+   {
+    "anchor": "There is no asymptotic statement waiting for an error term",
+    "commit": "795f4d34",
+    "date": "2026-10-05",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Three soft routes to (Core_2) are closed: sparsity-plus-group (uncertainty-principle) arguments fail because sparse periodic folds have vanishing odd spectrum; compactness fails because accidents come as whole types, never sporadically; and 'prove it at infinity' fails because both infinities (infinite level, point at infinity) give zero.",
+  "status": "PROVED",
+  "verified_how": "on the page (Θ90, Θ92, Θ96.3, Θ87.1); each is an exact statement (sparse periodic signals exist; Parseval all-or-nothing per type; Grandi's 1/2 and G_0 = 0 mod 2)"
+ },
+ "K.cyclotomic.square_class_cancellation_is_not_torsion_approximation": {
+  "concepts": [
+   "C.manin_mumford"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.alggeom"
+  ],
+  "edges": [
+   {
+    "fence": "that route uses exact torsion cosets of exact zeros above the Laurent threshold; this is about the depth of non-zeros -- compatible, different questions",
+    "kind": "kin",
+    "to": "M.laurent_threshold_face_resonance"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "038f0d6b",
+    "file": "notes/MOD_FOLD_PLANE_20261011.md",
+    "kind": "COMPUTATION",
+    "measures": "distance of each harmonic ratio Q^(3)/Q^(1) to the nearest root of unity of its coset, against the excess over the tie",
+    "null": "torsion approximation would put the harmonic ratios at least as deep as the product",
+    "scale": "the 120 two-pair seeds of M1 at horizon 64, e.g. [1,5,9,17,25,49,57] (excT = 68)",
+    "verdict": "torsion depths (24,24), (40,40), (48,48), (56,56), each below the row's excT 60-76"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.refl_certificate",
+  "payoff": "Do-not-repeat: do not model the square-class cancellation as approach to a torsion point.",
+  "provenance": [
+   {
+    "anchor": "*The square class is not torsion approximation.*",
+    "commit": "038f0d6b",
+    "date": "2026-10-11",
+    "file": "notes/MOD_FOLD_PLANE_20261011.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The deepest fold-plane cancellations at horizon 64 (the square class) are not approximations of torsion: each harmonic ratio lies only 24 to 56 ticks from the nearest root of unity of its coset, while their product is 60 to 76 ticks from 1. The cancellation is between two non-torsion units, so Tate-Voloch or Laurent torsion-approximation statements do not see it.",
+  "status": "MEASURED",
+  "verified_how": "scratch torsion64.py (4.6 s) recorded on the page; sample of the 120 two-pair seeds of M1, depth list corrected in M20; no committed harness"
  },
  "K.cyclotomic.the_atom_generates_every_ground": {
   "concepts": [
@@ -1081,6 +1602,49 @@
   "states": "M.butterfly_split_by_parity",
   "status": "PROVED",
   "verified_how": "Both the identity and the fold-injectivity equivalence are proved; the parity argument is three lines. Diagnosis of the failed earlier induction recorded in the same section."
+ },
+ "K.cyclotomic.the_circle_alone_cannot_prove_core2": {
+  "concepts": [
+   "C.archimedean_growth"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.padic"
+  ],
+  "edges": [
+   {
+    "fence": "the target is the exact point on the grid, not a neighbourhood or an annulus",
+    "kind": "kin",
+    "to": "K.cyclotomic.refl4_target_is_the_point_not_the_annulus"
+   },
+   {
+    "fence": "the archimedean proofs there are not circle-only: they use the relation lattice of k (the grid's arithmetic) through Parseval on the type's coset",
+    "kind": "kin",
+    "to": "K.cyclotomic.core2_is_proved_on_five_infinite_classes"
+   },
+   {
+    "kind": "about",
+    "to": "Q.core2"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.refl_certificate",
+  "payoff": "Explains why 2-adic divisibility (the tree, the carries) is unavoidable in any proof of the reflection core.",
+  "provenance": [
+   {
+    "anchor": "`G` is real on the circle and flips under the mirror, so it vanishes on a whole wall",
+    "commit": "3796a19e",
+    "date": "2026-10-08",
+    "file": "notes/CORE2_SHAPE_PROOF_20261008.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "No argument on the smooth circle alone can prove (Core_2): the certificate is real on the circle and odd under the mirror, so it vanishes on a whole wall of configuration space, and admissible grid points approach that wall as n grows. Off the mirror shapes the wall is excluded only by divisibility on the grid, so a 2-adic input is unavoidable.",
+  "status": "PROVED",
+  "verified_how": "on the page (CORE2 layer 1, step 1.6); mirror shapes are the symmetry-forced (Curie) zeros"
  },
  "K.cyclotomic.the_conductor_acceptance_test_screens_every_import": {
   "domains": [
@@ -1636,6 +2200,12 @@
     "commit": "0434f463",
     "date": "2026-10-04",
     "file": "notes/lanes/drafts/DRAFT_refl4_20261002.md"
+   },
+   {
+    "anchor": "cannot be realised at an odd prime (half the configurations pass) nor at the first layer of `2`",
+    "commit": "fb002506",
+    "date": "2026-10-05",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
    }
   ],
   "read_depth": "NOTE",

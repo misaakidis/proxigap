@@ -5551,3 +5551,143 @@ exactly on the near-certificates, which locates their excess in the double-wall 
 lanes reached from their own sides. Watermark moved to `86fd3c92`. During the close a concurrent commit by another session in this
 worktree made `git pull` report the branch moving under the fetch; nothing was lost (HEAD equal to `origin/main`, the worktree
 holding only corpus changes), and the commit was retried after verifying that.
+
+---
+
+## Batch 98 — 2026-10-19: GAP BACKFILL 6 opens (2026-10-04 → 2026-10-20, 977 commits); merge of banker B9 — the reflection case from Θ61 to the October-11 seed induction
+
+**Method of this backfill.** The gap is 977 commits and ~5 MB of notes, so it was read in 18 chunks by reader agents (each wrote a digest of verified anchors, checking later sections for [X] corrections), then banked lane by lane by banker agents writing staging files that are applied through `corpuslib.mint` and the full linter with `--anchors`. Merge order follows readiness; the newest-first discipline is kept inside each lane (the digests report standing at HEAD) and across lanes by a second wave banked against the merged first wave.
+
+
+**Sources.** `notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md` Θ61–Θ115 (2026-10-05/06; digest RF-B), `notes/CORE2_SHAPE_PROOF_20261008.md` (2026-10-08) and `notes/MOD_FOLD_PLANE_20261011.md` M1–M29 (2026-10-11; digest MF). The corpus held this lane up to Θ11 (2026-10-04). Every provenance tuple carries an anchor, checked in its blob (`apply_staging.py --anchors`, exit 0). All nodes are `read_depth: NOTE`: the readers read the notes, and I re-read the load-bearing sections myself (Θ113.1, Θ94.3, Θ104.1, Θ115 in full, M23's picture and order-of-zero claim, the CORE2 preface). Formula area `refl4`.
+
+**One object, two notations.** The `G` of CORE2 and MOD_FOLD is the reflection certificate `Φ = 2G''` (`O.refl_certificate`). Their `N` is `n_1`, and "level 64" is horizon 64. The check is that "11,440 seven-class sets × 128 lifts" equals the 1,464,320 configurations of `K.cyclotomic.refl4_target_is_the_point_not_the_annulus`. So everything here hangs on the existing object. No second certificate object was minted.
+
+**Banked: 2 objects, 3 concepts, 50 formulas (4 closed on arrival), 9 claims, 2 questions, 17 steps, 8 attestations, 7 edges on existing nodes, 3 question updates.**
+
+- *Objects.*
+  - `O.refl_relation_type` is the short-relation type `T(k)` and its coset `C_T`, with the loose / rigid / charged / free vocabulary. Θ63–Θ115 reason about it throughout.
+  - `O.refl_seed` (WORKING) is a configuration with more than `(N−5)/2` quarter-turn pairs and `s ≤ 3` singles. Its NOT line separates it from the framework's "newborn" and from the square class.
+- *Concepts.*
+  - `C.coset_witness`: Parseval on the type's coset, so one witness point or one test function decides the type.
+  - `C.exact_zero_opening`: a seed is an opened exact zero, graded by its open pairs.
+  - `C.chiral_layers`: `z = iy − 2iσ⁻¹`, the 2-adic digits as layers.
+  - No existing concept carried any of the three. `C.hilbert_90` and `C.coinvariants` are wall-pair mechanisms with the same names.
+- *Theorems lane (25 formulas).*
+  - The links of Θ115's backtracked chain:
+    - L1 is `M.corner_form_at_the_pell_poles` (canonical) and rests on `M.pell_coordinates_nonzero_at_odd_counts`.
+    - L2 is `M.core2_is_parseval_on_the_type_coset` (canonical).
+    - L3 is `M.coset_test_function_bound`.
+    - L4 is `M.laurent_threshold_face_resonance` with `M.closed_face_family`, `M.f_inf_two_point_valuation` and `M.linked_pair_reduces_to_f_inf`.
+    - L5 is `M.chiral_expansion_of_the_certificate`, `M.corner_form_second_digit` and `M.tropical_valuation_conjecture` (CONJ).
+    - L6 is `M.square_obstruction_perfect_square_norm`, `M.certificate_lagrange_identity` and `M.accident_forces_totally_nonpositive_norm`.
+  - The closing mechanisms are `M.uncharged_top_harmonic`, `M.blocking_edges_are_deep_relations`, `M.hole_sum_elementary_function` and `M.pure_level4_hole_sum_valuation`.
+  - The spectral line is `M.spectral_certificate` and `M.spectral_scale_criterion`; `M.pell_ladder_transfer_matrix` is the ladder in matrix form.
+  - The rest: `M.odd_rung_stone`, `M.diagonal_certificate_at_the_hole`, `M.two_adic_gap_no_almost_accidents` and `M.mod4_collision_criterion_primitive`.
+- *CORE2 and MOD_FOLD (25 formulas).*
+  - The universal equation is `M.core2_resultant_form`. It is attested also from Θ104.1(ii), the same resultant over Q instead of Q(i).
+  - The fold plane: `M.hole_norm_is_the_floor`, `M.certificate_is_an_imaginary_part`, `M.antipodal_pair_is_a_shear`.
+  - The binary floor: `M.committee_parity_law`, `M.tile_tree_adder`, `M.lucas_divisibility_angle_rule` (MEASURED), `M.fold_basis_depth_frame`.
+  - Where a lift acts: `M.byte_field_alignment`, `M.odd_part_lemma`, `M.lift_change_lemma` (MEASURED, because its proof uses one step that review M23 marks `[T]`).
+  - The seed induction:
+    - `M.seed_order_of_zero`, `M.open_pair_decomposition`, `M.octave_dilation_on_classes`, `M.frobenius_lift_octave_law`, `M.complementary_corners_identity`.
+    - `M.mixed_term_depth` and `M.twist_free_transfer` (both MEASURED).
+    - `M.W_star_seed_cap` and `M.lift_part_order_bound` (both CONJ with evidence).
+  - FRI: `M.two_fold_erasable_error_sets`.
+- *Questions.*
+  - `Q.deep_face_forms_nonvanish` is the single missing theorem Θ115 names. It asks for nonvanishing of `F_1` (even counts) and `F_∞` (≥ 3 points) at the torsion points produced by symmetric faces. The first case is `F_∞` at three points, where the leading digit cancels universally.
+  - `Q.seed_excess_bound` is the MOD_FOLD lane's one missing statement, (ET) / (W*).
+- *Claims (9, one per section group).*
+  - `K.cyclotomic.core2_is_proved_on_five_infinite_classes`: relation-free, loose pair / free coordinate, uncharged, five points, pure hole sums.
+  - `K.cyclotomic.refl4_residue_is_one_statement_with_three_faces` (DERIV).
+  - `K.cyclotomic.soft_routes_to_core2_are_closed`: uncertainty principle, compactness, "at infinity".
+  - `K.coding.prize_prime_accidents_need_a_fraction_bound`.
+  - `K.cyclotomic.the_circle_alone_cannot_prove_core2`.
+  - `K.cyclotomic.level64_accidents_are_binary_rules`.
+  - `K.cyclotomic.fold_plane_halves_cannot_be_bounded_separately`.
+  - `K.cyclotomic.square_class_cancellation_is_not_torsion_approximation`.
+  - `K.cyclotomic.seeds_must_be_bounded_at_their_birth_level`.
+
+**Updated rather than duplicated** (Θ115 is the lane's endpoint, as the brief asked). Each update appends a dated STATUS to `settled_by`:
+- `Q.core2` gets 2026-10-06 (chain L1–L3, the five closed classes, the residue, the missing theorem) and 2026-10-11 (the seed route, open as `Q.seed_excess_bound`). It also gains `about` edges to the L1/L2/L4 formulas and a `kin` edge to the new question.
+- `Q.vanishing_patterns_of_phi7`: loose and free-coordinate patterns are degenerate; uncharged types never vanish; a linked pair reduces to `F_∞` of `n_1 − 2` points; the residue is the new question.
+- `Q.refl4_trace_never_vanishes` gets CONTEXT. Traces of `Φ` itself vanish by τ-oddness. The odd power traces of the rapidity form a family of sufficient criteria beside the one integer that question asks about.
+
+**Attested, not minted (restatements found by the confrontation).**
+
+| existing node | restated at |
+|---|---|
+| `M.newton_polytope_face_lemma` | Θ76.1 (edge criterion; in_w commutes with restriction) |
+| `M.core2_torsion_coset_form` | Θ67.1 (Pontryagin dictionary) |
+| `M.exact_fold_sheet_hadamard` | Θ69.3 (parent recursion), Θ94.1 (Hadamard siblings) |
+| `M.certificate_norm_times_trace` | Θ76.3 (Lorentzian rapidity form `ψ_0(θ + π/2) ≠ −ψ_0(θ)`) |
+| `M.graeffe` | Θ104.1(iii) ("Graeffe is Pell") |
+| `M.five_pair_factorisation` | CORE2 step 2.3, Θ68 (five-point law `v = 20 + n + E(S)`) |
+| `K.cyclotomic.two_is_the_only_prime_with_structure` | Θ84.2 (no odd prime and no first 2-adic layer can decide) |
+| `K.cyclotomic.content_bound_is_core2_not_a_step` | Θ81.1 (a uniform `v_2(Q_k)` bound is (Core₂)) |
+
+**Closed on arrival (tombstones; no pre-existing node is closed).**
+- `M.mod4_collision_criterion_for_phi` is SUPERSEDED by `…_primitive` (Θ81.3, `373152ee`). It is empty for `Φ = 2G''`. It is kept because the mistake of using `Φ` where `G''` belongs is the kind that gets re-derived.
+- `M.lift_part_cap_grows_with_pairs` is SUPERSEDED by `M.lift_part_order_bound` (M23, `61f059c7`).
+- `M.hidden_excess_half_turn_per_fold` is REFUTED by framework §194 (marker written in M24 at `6a656985`); its successor is `M.twist_free_transfer`.
+- `M.naive_tie_lemma` is REFUTED by M27 (`863cb0bc`): 684 of 3,850 and 228 of 2,428 ties fail.
+- Every other in-chunk `[X]` is banked only in its surviving form, with the retraction noted in that form's `holds_when`. These are:
+  - MOD_FOLD: M2 "(iii) small"; M3 "v₂ = log₂(n/8)"; M5 "every tower reaches 3n/4"; M6 newborn; M11 "the cross term is a carry"; M12 "skeleton cut by the second digit"; M13 Galois invariance of relative digits; M14 the Walsh identification; M20's two readings; M21 zero-pair padding; M22 "e ↦ 2e"; M25 "every deep lift is an O–M tie" and per-seed ε_D ≤ 0; M27 (H) for three pairs.
+  - CORE2: "accidents are ×5 twins".
+
+**Confrontations that changed a decision.**
+1. *Dropped as a restatement.* The antipodal merge rule `Φ(R, σ, −σ) = −c²Φ_{n_1−2}(R)` has no node of its own. It appears only inside step texts and the telescoping form. I banked it once, as `M.antipodal_pair_is_a_shear`, which is MOD_FOLD M3's form. That form adds content: the anti-certificate feels the shear even though the certificate does not. I attached CORE2 39.1 and Θ85.1(b) as provenance, instead of minting three costumes.
+2. *Two results share the letter Ψ.* The corner form `Ψ(v, v')` of Θ113 is not the deck-average `Ψ = −½Tr(C*)` of `M.certificate_norm_times_trace`. Both write `G` as a Pell factor times a residual. The two are linked `kin` with a fence, and the corner form's `holds_when` says NOT. A `K.method.two_results_are_called_psi` claim seemed unnecessary because both nodes now say it; the coordinator may want one.
+3. *A sign convention.* Θ110–Θ113 use `∏(ω + y_j) = b + ωa`, opposite in `b` to Θ0's `∏(Y − y_i) = Ya + b`. This is recorded in the corner form's `holds_when`. Nothing in the corpus contradicts it.
+4. *The circle-only claim against the archimedean proofs.* CORE2 1.6 says no smooth-circle argument alone can prove (Core₂). The theorems lane closes classes by archimedean witnesses (Θ63, Θ75, Θ77). These do not contradict each other: Θ's witnesses use the relation lattice of `k`, which is the grid's arithmetic, through Parseval on the coset. The fence is written on the `kin` edge between the two claims.
+5. *The square class against Laurent.* M2's negative (square-class cancellation is not torsion approximation) is compatible with Θ85.4's Laurent route, which concerns exact torsion cosets of exact zeros. M2 is about the depth of non-zeros. Linked `kin` with a fence.
+6. *Generalisation, not a duplicate.* MOD_FOLD M20 restates FOLD_CALCULUS §II and the framework's §105 claim 1. `M.fold_basis_depth_frame` is the general fact `v(X) = min_k(k + n·v₂(s_k))` for any `X ∈ ℤ[ζ_{2n}]`. It `generalizes` the existing `M.horizon_valuation_reduced`, which is that fact applied to one element.
+
+**The same mechanism under several names (new links).**
+
+| mechanism | costumes (date, frame) | link |
+|---|---|---|
+| min-plus valuation with parity ties | wall-pair merge tree (`M.merge_rule_min_plus_parity`, Sept); five-point committees' parity law (CORE2, 10-08); tile-tree adder (M11, 10-11); tropical conjecture (Θ103, 10-06) | `kin` ×3, `substitutes-into`, a step |
+| the fold's carry is the −2 of `2cos 2θ = (2cos θ)² − 2` | Lucas–Lehmer fold law mod 4 (10-04); Frobenius-lift octave law `δη = −1` (M25, 10-11) | `kin` with fence |
+| Pell coordinates | ladders (10-04); secant at the hole (M1); ω-deformation, the spectral certificate (Θ106); transfer matrix (Θ114); exact valuations at odd counts (Θ94.3) | 4 × `refines` on `M.ladders_are_pell_coordinates` |
+| the certificate lies in the τ-odd eigenline | horizon field `G'' = 2cos(2π/n)Z` (10-04); `G = A − σA = 2R₂(A)` (M8); `Φ ∈ ζ²K_0` (Θ83.1, Θ104.2) | `kin` ×2 |
+| v ≡ 4 mod 8 | conjugation in the horizon field (10-04); term by term in the byte field (M21) | `kin` |
+| one resultant | `Res_z(g_K, z^{n/2} − i)` (CORE2); `Res_t(P_k, t^n + 1)` (Θ104.1(ii)) | one node, two attestations |
+| Laurent / Manin–Mumford | effective bound dead (literature, 09-16); the structured route survives (10-04); its threshold `2C(n_1)` made explicit (Θ85.4) | `refines`, `kin` ×2 |
+| bad challenges | gcd of batched pencils (chain); FRI fold per merged class (M29) | `kin` |
+
+**Steps** (17, each with its concept). The chain links are stone → Parseval → test function / uncharged; face lemma + dichotomy → Laurent face resonance; face family → `F_∞` bases and the linked pair; Pell coordinates + odd-count valuations → corner form → second digit (`C.chiral_layers`); elementary hole-sum function → `v(H_2) = 2n`; spectral certificate → scale criterion; Lagrange → square obstruction (`C.deck_descent`). The seed chain is shear → order of zero → open pairs → complementary corners (`C.exact_zero_opening`), plus five-point law → committee parity, imaginary part → Frobenius octave law (`C.frobenius`, `C.witt_cocycle`), and odd-part lemma → lift-change lemma.
+
+**Left out, with reasons.**
+- The concentration theorem Θ61–62 is `[P]` but covers only the relation-free regime that Θ63 already closes; Θ62.5 says so itself. It is weak.
+- The QFT dictionary Θ73, the GWS mean-field Θ76.2 and the sampling/crystal framings Θ91–92 are framing. Θ92's exact half sits in the soft-routes claim.
+- The `μ_8`-supported witness chain Θ65 is an obligation Θ115 does not use.
+- Not banked from Θ: the FFT dictionary Θ80; Gauss sums and Stickelberger Θ98; Gauss periods Θ100; the rung recursion Θ78; the four-hole centre series Θ71–72.
+- Not banked from CORE2: the exterior-jet merge; (R′) and the swap law (`[C]`/`[T]` on scratch scripts not in the repository, superseded in method by the seed programme); the Lucas rule for stacked twins.
+- Not banked from MOD_FOLD: the tile dictionary, binary trigonometry, the hooks / Cauchy–Schwarz defect and the tier law of M1–M10; the per-family lift tables M13, M18, M19, M22 (they are the evidence of `K.cyclotomic.level64_accidents_are_binary_rules`); the orbit frame M21.4.
+- The open questions of Θ74.4 (`Q(T)` is a dimension), Θ79.4 (an exact merge for charged relations) and Θ94.4 / Θ106.4 (`(Core_a)` for `a ≥ 3`) are mentioned in `holds_when` fields but not minted as questions. They are side conjectures with no later work.
+
+**Quarantine.** None. Nothing in these notes contradicts a live node.
+
+**For the parallel bankers (same lane) — links to make.**
+- **B8** (DISCUSSION_core_readings, Θ12–Θ60):
+  - If you mint the antipodal merge rule (Θ41), attest it onto `M.antipodal_pair_is_a_shear` or edge it `specializes`. The shear node already carries the merge-rule form in its `holds_when`.
+  - If you mint the five-point law (Θ49.4), note that `M.five_pair_factorisation` was attested from Θ68 and CORE2 here.
+  - If you mint the Pascal / no-tie expansion (Θ50.2), it is `kin` to `M.fold_basis_depth_frame`.
+  - The Pell blocks (Θ57), the shadow (Θ33) and deep-pair rigidity (Θ52) are what `M.chiral_expansion_of_the_certificate`, `M.pell_coordinates_nonzero_at_odd_counts` and `M.tropical_valuation_conjecture` cite.
+  - DISCUSSION §11.4 rechecks `M.diagonal_certificate_at_the_hole`. §12 and §13 cite Θ110–Θ115 and the Pell-pole sign convention.
+- **B7** (KUMMER_TRACE_POINT_FORM): its ~line 5204 proves "the inequality of (W*) of §178" on the class of covered kinks. Link it `about` / `refines` to `M.W_star_seed_cap` and `Q.seed_excess_bound`.
+- Minted ids, for linking: `O.refl_relation_type`, `O.refl_seed`, `C.coset_witness`, `C.exact_zero_opening`, `C.chiral_layers`, `Q.deep_face_forms_nonvanish`, `Q.seed_excess_bound`, `M.corner_form_at_the_pell_poles`, `M.core2_is_parseval_on_the_type_coset`, `M.closed_face_family`, `M.tropical_valuation_conjecture`, `M.W_star_seed_cap`, `M.open_pair_decomposition`, `M.antipodal_pair_is_a_shear`, `M.fold_basis_depth_frame`.
+
+**What the chunk says is open.**
+- *Theorems lane.* One statement read three ways, (α) / (β) / (γ), with the identity only `[D]`. Its missing theorem is `Q.deep_face_forms_nonvanish`, first at `F_∞^{(3)}`. Below the Laurent and Hadamard thresholds `max(2C(n_1), 4M(n_1))` the horizons are finitely many per `n_1`, but `C(n_1)` is not computed.
+- *MOD_FOLD.*
+  - (ET) / (W*), with two-pair (W*) down to one `F_2` cell and (T194²).
+  - The generating rule of the lift-part cascades at every level.
+  - Uniformity in N: (W*) weakens as about log₂N folds accumulate.
+- **The prize is not proved** (every section says so).
+
+**For the coordinator.**
+1. Θ87, Θ89, Θ97 and Θ99 work at horizons 2^27–2^32 over 31- and 64-bit fields (Koala Bear, Baby Bear, Goldilocks). The note says it lacks the prize statement's exact quantifier. `K.coding.prize_prime_accidents_need_a_fraction_bound` is fenced to those fields in `precise`. My own reading, not banked: at the deployed answer point (BLS12-381, n = 2^20) one has `2n ≪ √p`. The Weil saving `(√p/m)^{n_1}` it describes would then not apply there.
+2. There are 50 formulas, above the brief's rough 15–40. That is two digests with 245 entries. I merged where entries were one identity (Θ63 + Θ75.2, Θ110 + Θ113, Θ106 + Θ107, M2 + M8, M20 + M28, M24 + M25). The remaining splits each have their own `holds_when`.
+3. `M.lift_change_lemma` is banked MEASURED, not PROVED. Its proof is `[P]` only given the framework's §114 step 2, which the M23 review downgrades to `[T]`. Upgrade it if a later note proves that step.

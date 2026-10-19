@@ -797,6 +797,49 @@
    "returns": "positions k_1..k_{n_1} on the 2n-gon with every k_i = 1 mod 4 and no two in the same Klein orbit (k_i != +-k_l mod n): the UNPAIRED reflection pairs of a candidate error set after the full orbits are eliminated"
   }
  },
+ "O.refl_relation_type": {
+  "defined_at": {
+   "anchor": "The type is `T(k) = \\{(γ, χ_k(γ)) : γ ∈ Λ(k), |γ|_∞ ≤ 8\\}` (Θ63.2), `Λ_T ⊆ Λ(k)` the lattice spanned by its vectors",
+   "commit": "e0608d3d",
+   "date": "2026-10-05",
+   "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+  },
+  "definition_quality": "FORMAL",
+  "kin": [
+   "O.refl_configuration",
+   "O.refl_certificate"
+  ],
+  "name": "the short-relation type of an admissible reflection configuration, and its coset",
+  "signature": {
+   "NOT": "NOT the relation lattice Lambda_n(k) itself (unbounded; the type keeps only the |gamma|_inf <= 8 part, which is all the certificate's autocorrelation can see) and NOT a torsion coset contained in {Phi = 0} (C_T is the type's coset whether or not Phi vanishes on it)",
+   "of": [
+    "an admissible configuration k (O.refl_configuration) at horizon n"
+   ],
+   "returns": "T(k) = {(gamma, chi_k(gamma)) : gamma in Lambda(k), |gamma|_inf <= 8}, Lambda(k) = {gamma : gamma.k = 0 mod n/2}, chi_k(gamma) = i^{2 gamma.k/n} -- a subset of the finite set [-8,8]^{n_1} x mu_4 -- together with its coset C_T = sigma^0 S in G_m^{n_1} (S dual to Z^{n_1}/Lambda_T). Vocabulary: a coordinate in no short relation is FREE; a pair is LOOSE if C_T meets its antipodal locus off the holes; a type is RIGID if every coordinate is covered and no pair is loose; a relation is CHARGED if sum_j gamma_j != 0 (charge in 4Z)"
+  }
+ },
+ "O.refl_seed": {
+  "defined_at": {
+   "anchor": "A seed has more than `(N − 5)/2` quarter-turn pairs and `s ≤ 3` singles",
+   "commit": "61f059c7",
+   "date": "2026-10-11",
+   "file": "notes/MOD_FOLD_PLANE_20261011.md"
+  },
+  "definition_quality": "WORKING",
+  "kin": [
+   "O.refl_configuration",
+   "O.refl_certificate"
+  ],
+  "name": "a seed of the reflection certificate",
+  "signature": {
+   "NOT": "NOT a 'newborn' of the framework note (seeds are a proper subclass; the identification was retracted in M20) and NOT the square class of M2 (a fold-plane accident class at level 64 that contains seed rows but is defined by excT >= n - 4)",
+   "of": [
+    "a configuration of N chiral points (O.refl_configuration)",
+    "the level n"
+   ],
+   "returns": "the configuration class with more than (N - 5)/2 quarter-turn pairs {x, ix} and s <= 3 singles: swinging the second point of every pair back by a quarter turn makes each pair a diameter and the certificate exactly zero, so a seed is that exact zero with each pair opened from a straight angle to a right angle; p = number of pairs, e = (5 - s)/2 the order of the zero"
+  }
+ },
  "O.rho_sigma": {
   "defined_at": {
    "commit": "421eb147",

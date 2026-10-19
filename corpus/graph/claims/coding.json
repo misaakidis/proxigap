@@ -4309,6 +4309,75 @@
   "status": "PROVED",
   "verified_how": "the synthesis's own reckoning of what the two refutations cost"
  },
+ "K.coding.prize_prime_accidents_need_a_fraction_bound": {
+  "concepts": [
+   "C.aliasing"
+  ],
+  "domains": [
+   "D.coding",
+   "D.cyclotomic"
+  ],
+  "edges": [
+   {
+    "fence": "the same accident budget at the prime: one draw per equation at rate 1/q",
+    "kind": "kin",
+    "to": "Q.accident_budget_conjecture_IV"
+   },
+   {
+    "fence": "the character-sum literature this saving would come from",
+    "kind": "kin",
+    "to": "L.green_character_sums"
+   },
+   {
+    "fence": "that claim's counting is at inert primes p^{n/8} > #configurations; this one is at the split field prime",
+    "kind": "kin",
+    "to": "K.cyclotomic.two_is_the_only_prime_with_structure"
+   }
+  ],
+  "holds_in": [
+   "G.general"
+  ],
+  "object": "O.refl_certificate",
+  "payoff": "Separates domain aliasing (the characteristic-zero core) from range aliasing at the prime, and says when Deligne reaches the count.",
+  "precise": "The note's fields are Koala Bear (n = 2^23, m = 127), Baby Bear (n = 2^26, m = 15), Goldilocks (n = 2^31) and horizons 2^27..2^32; the programme's answer point (n = 2^20 over a ~255-bit field) is not the field these sections treat.",
+  "provenance": [
+   {
+    "anchor": "about `n^{n_1}/p` prize-prime accidents: at `p ≈ 2^{64}`, `n ≈ 2^{32}`, `n_1 = 5`, about `2^{96}` of them",
+    "commit": "d9a5ac7d",
+    "date": "2026-10-05",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   },
+   {
+    "anchor": "a fraction of order `n^{n_1}/p` that no characteristic-zero statement removes",
+    "commit": "84e85cb4",
+    "date": "2026-10-05",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   },
+   {
+    "anchor": "\\dfrac{2n}{p − 1} = \\dfrac1m`,  `\\dfrac np = \\dfrac{1}{2m}\\Big(1 − \\dfrac1p\\Big)",
+    "commit": "3e14a1b8",
+    "date": "2026-10-06",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   },
+   {
+    "anchor": "saving `(\\sqrt p/m)^{n_1}`",
+    "commit": "3e14a1b8",
+    "date": "2026-10-06",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   },
+   {
+    "anchor": "at the prize field the fraction of prize-prime accidents among admissible configurations is `1/q` up to lower order",
+    "commit": "3e14a1b8",
+    "date": "2026-10-06",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Characteristic-zero (Core_2) cannot give nonvanishing modulo the field prime for every configuration: about n^{n_1}/p prime-field accidents are expected, so the field side needs a fraction bound. A Weil-Deligne saving (sqrt p/m)^{n_1} exists iff 2n > sqrt p (p - 1 = 2n m, m odd), which covers 31-bit fields like Koala Bear but not Goldilocks.",
+  "status": "DERIV",
+  "verified_how": "heuristic counting plus Adolphson-Sperber quoted on the page (Θ89.3, Θ91, Θ99); the Deligne constant C of Phi_{n_1} is not computed (Θ101 C1); the note says it does not have the prize statement's exact quantifier"
+ },
  "K.coding.problem_collapses_to_one_point": {
   "concepts": [
    "C.entropy_census"

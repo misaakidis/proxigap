@@ -1,4 +1,235 @@
 {
+ "M.W_star_seed_cap": {
+  "area": "refl4",
+  "edges": [
+   {
+    "kind": "uses",
+    "to": "M.open_pair_decomposition"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "036e58a2",
+    "file": "experiments/o026mz_fold_carry_full_piece.py",
+    "kind": "COMPUTATION",
+    "measures": "v(G) - v(Delta_full) over seed certificates",
+    "null": "none: a single exceedance of n/2 refutes",
+    "scale": "all 315 seed representatives at 64 (4,095 certificates incl. deepest lifts) and 7,500 certificates of 1,500 sampled seeds at 128; two pairs exhaustively: 7,168 lifted equality seeds at 64 and 177,152 at 128 (lane scratch)",
+    "verdict": "holds everywhere; slack >= 24 (64) and >= 8 (128) on deep two-pair lifts; tight on the section-110 orbit (80 + 32 = 112)"
+   }
+  ],
+  "expr": "(W*)  v(G) <= v(Delta_full) + n/2  -- a seed's certificate is at most half a turn deeper than its fully open piece (Delta_full = M for two pairs, Delta_ABT for three);  common form (ET): v(G) - (4N + n + e_lead) <= kappa n + c with kappa, c independent of N, p and the lift",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "seeds; stated for all N, p, n. Two pairs: the same-handed half is [P] given (K) (M27), the opposite-handed half reduces to one F_2 cell (M29); three pairs open; for general N the complementary-corner route gives only v(G) <= v(Delta_full) + (p - e) n/2, not uniform. Data: kappa n + c <= 2n - 16 for seven points and 72 for nine points at 64. (W) bounds only the orientation-dependent terms; the orientation-free part of an even tie is a separate statement (review 3 of M23)",
+  "kind": "INEQUALITY",
+  "payoff": "Bounds the lift part of a seed by half a turn above a five-point quantity of the folded set: with the octave recursion it would bound the floor excess uniformly, hence (Core_2).",
+  "provenance": [
+   {
+    "anchor": "(W*) A seed's certificate is at most half a turn deeper than its fully open piece:**",
+    "commit": "036e58a2",
+    "date": "2026-10-11",
+    "file": "notes/MOD_FOLD_PLANE_20261011.md"
+   },
+   {
+    "anchor": "`v(G) − (4N + n + e_lead) ≤ κn + c`",
+    "commit": "759b316a",
+    "date": "2026-10-11",
+    "file": "notes/MOD_FOLD_PLANE_20261011.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "CONJ",
+  "symbols": {
+   "Delta_full": {
+    "range": "Z[zeta]",
+    "role": "fully open piece of the open-pair decomposition"
+   },
+   "G": "O.refl_certificate",
+   "N": {
+    "range": "number of chiral points, = n_1 of the reflection case; odd >= 5",
+    "role": "parameter"
+   },
+   "e_lead": {
+    "range": "integer",
+    "role": "energy of the leading opening"
+   }
+  },
+  "verified_how": "none as a proof; the inequality is checked: harness experiments/o026mz_fold_carry_full_piece.py re-checks the orbit at all 128 lifts"
+ },
+ "M.accident_forces_totally_nonpositive_norm": {
+  "area": "refl4",
+  "edges": [
+   {
+    "fence": "the archimedean half of link L6; Lagrange gives the size condition |W| = 2 sqrt(...), this the sign condition",
+    "kind": "kin",
+    "to": "M.certificate_lagrange_identity"
+   }
+  ],
+  "expr": "Phi = Q_1 Q~_1 (psi_0(y) + psi_0(z)) with psi_0 = F/Q_1 real;  Phi(sigma^0) = 0  =>  psi_0^(m)(y) psi_0^(m)(z) <= 0 at every Galois conjugate m;  so one conjugate with psi_0^(m)(y) psi_0^(m)(z) > 0 (e.g. Tr_{K_0^+/Q}(psi_0 tau psi_0) >= 0) proves (Core_2) at k;  prod_j c_j(y) prod_j c_j(z) = -prod_j (y_j^2 - 2)^2 < 0",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "any admissible k, all real embeddings of K_1^+; c_j = y_j^2 - 2 the Pell norm factors; the two sides always have opposite Pell type, which blocks a naive Hodge-index / positivity argument on raw Pell vectors; no mod-p analogue (residues have no sign, Θ89.2); open (Θ88.4): whether every rigid charged coset contains a same-sign point",
+  "kind": "INEQUALITY",
+  "payoff": "An archimedean sign criterion for the core and the precise sign-witness form of the rigid charged residue.",
+  "provenance": [
+   {
+    "anchor": "an accident forces `ψ_0^{(m)}(y)·ψ_0^{(m)}(z) ≤ 0` at every conjugate",
+    "commit": "4a592e73",
+    "date": "2026-10-05",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   },
+   {
+    "anchor": "∏_jc_j(y)·∏_jc_j(z) = −∏_j(y_j^2 − 2)^2 < 0",
+    "commit": "4a592e73",
+    "date": "2026-10-05",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "Phi": "O.refl_certificate",
+   "k": "O.refl_configuration",
+   "psi_0": {
+    "range": "K_1^+, real",
+    "role": "rapidity"
+   }
+  },
+  "verified_how": "on the page (Θ88.1-88.3)"
+ },
+ "M.antipodal_pair_is_a_shear": {
+  "area": "refl4",
+  "edges": [
+   {
+    "fence": "the telescoping form is this merge rule iterated as divided differences off the wall",
+    "kind": "kin",
+    "to": "M.telescoping_rigidity_form"
+   },
+   {
+    "fence": "the same 'full cells factor out' mechanism in the census generating function",
+    "kind": "kin",
+    "to": "M.folded_times_squarefree"
+   }
+  ],
+  "expr": "G(x, -x, r) = -h^2 G(r),  h = 2 - eta^2 = -2cos 2theta (the hole factor);  G^-(x, -x, r) = -h^2 (G^-(r) + 2h N(q_1(r)));  q_1(x, -x, r) = h q_1(r),  q~_2(x, -x, r) = h (q~_2(r) + h q_1(r)):  a shear perpendicular to q_1 in the fold plane, invisible to the certificate (an inner product) and visible to the anti-certificate (a cross product)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "any N, any level, an exact antipodal pair; equivalently Phi(R, sigma, -sigma) = -c(sigma)^2 Phi_{n_1 - 2}(R), c(sigma)^2 = (sigma^4 + 1)^2/sigma^4 -- the merge rule, whatever the pair's angle (Pythagoras for the pair's two projections); two antipodal pairs on three points give G = 0 while G^- != 0; a quarter-turn pair (x, +-ix) is the near-shear (2 +- i eta xi) - (eta +- i xi) Y mod Y^2 - 2, its Y-term of relative depth n/2 - 2",
+  "kind": "IDENTITY",
+  "payoff": "Antipodal pairs peel off exactly; enough of them give an exact zero, which is where seeds come from.",
+  "provenance": [
+   {
+    "anchor": "`G(x, −x, r) = −h²·G(r)`,  `G⁻(x, −x, r) = −h²·(G⁻(r) + 2h·N(q₁(r)))`",
+    "commit": "152ca37d",
+    "date": "2026-10-11",
+    "file": "notes/MOD_FOLD_PLANE_20261011.md"
+   },
+   {
+    "anchor": "multiplies `G` by the fixed number `−(2\\cos 2θ_a)^2`",
+    "commit": "b435d188",
+    "date": "2026-10-08",
+    "file": "notes/CORE2_SHAPE_PROOF_20261008.md"
+   },
+   {
+    "anchor": "Φ(σ, −σ, R) = −c(σ)^2Φ_{n_1−2}(R)` with `c(σ)^2 = (σ^4 + 1)^2/σ^4`",
+    "commit": "58901d67",
+    "date": "2026-10-05",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "G": "O.refl_certificate",
+   "h": {
+    "range": "v(h) = 4",
+    "role": "hole factor of the pair"
+   },
+   "r": {
+    "range": "N - 2 points",
+    "role": "the rest of the configuration"
+   }
+  },
+  "verified_how": "on the page; harness experiments/o026la_shear_and_seed_regime.py (about 10 s); CORE2 cites a sympy free-variable check (s39.1)"
+ },
+ "M.blocking_edges_are_deep_relations": {
+  "area": "refl4",
+  "edges": [
+   {
+    "kind": "refines",
+    "provenance": [
+     {
+      "anchor": "every blocking edge direction is a `2`-adically deep relation of the configuration, of depth at least `n/(2M(n_1))`",
+      "commit": "d90385ae",
+      "date": "2026-10-05",
+      "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.relation_lattice_dichotomy",
+    "verified_how": "the dichotomy's alternative (b) bounds the index by (2d)^{n_1} n_1^{n_1/2}; Θ76.1 bounds it by (8 sqrt n_1)^{n_1} for the type lattice and lists the edge shapes that survive"
+   },
+   {
+    "kind": "refines",
+    "provenance": [
+     {
+      "anchor": "If `Φ_{n_1}` vanishes on `C_T`, some edge direction of `\\text{Newt}(Φ_{n_1})` lies in `Λ_T ⊗ ℚ`.",
+      "commit": "d90385ae",
+      "date": "2026-10-05",
+      "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.newton_polytope_face_lemma",
+    "verified_how": "the face lemma's edge criterion (Θ11) restated in initial-form language, plus the 2-adic depth of a blocking edge"
+   }
+  ],
+  "expr": "[Lambda_T^sat : Lambda_T] <= M(n_1) := (8 sqrt n_1)^{n_1};  every edge direction e of Newt(Phi_{n_1}) lying in Lambda_T tensor Q has 2^{v_2(e.k)} >= n/(2 M(n_1));  for n > 4 M(n_1) only e_j - e_l (a deep pair), e_j + 3 e_l (a linked pair) and four-term e_a + e_b - e_c - e_d can block",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "Lambda_T generated by vectors of the box [-8,8]^{n_1} (Hadamard on the index); admissibility (sum gamma_j = 0 mod 4) excludes e_j, e_j + e_l, e_j - 3e_l, 2e_j + 2e_l once n > 4M(n_1). At the note's horizons (2^27 to 2^32) the threshold is borderline at n_1 = 7 (M(7) ~ 2^31) and fails for n_1 >= 9 unless the crude Hadamard bound is replaced by the actual indices (Θ87.2)",
+  "kind": "INEQUALITY",
+  "payoff": "Explicit threshold above which only three edge shapes can block the boundary principle, and those are the deep pairs, linked pairs and charged four-term relations.",
+  "provenance": [
+   {
+    "anchor": "every blocking edge direction is a `2`-adically deep relation of the configuration, of depth at least `n/(2M(n_1))`",
+    "commit": "d90385ae",
+    "date": "2026-10-05",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   },
+   {
+    "anchor": "If `Φ_{n_1}` vanishes on `C_T`, some edge direction of `\\text{Newt}(Φ_{n_1})` lies in `Λ_T ⊗ ℚ`.",
+    "commit": "d90385ae",
+    "date": "2026-10-05",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "M(n_1)": {
+    "range": "(8 sqrt n_1)^{n_1}",
+    "role": "Hadamard index bound"
+   },
+   "Phi": "O.refl_certificate",
+   "T": "O.refl_relation_type",
+   "e": {
+    "range": "primitive vector of Z^{n_1}",
+    "role": "edge direction of the Newton polytope"
+   },
+   "k": "O.refl_configuration"
+  },
+  "verified_how": "on the page (Θ76.1 arithmetic consequence)"
+ },
  "M.boolean_resonance_balance": {
   "area": "refl4",
   "expr": "over F_2: Gbar = Y^2 (a perfect square);  ord Gbar = 4 * alpha_min(J),  alpha_min = min{alpha : N_J(alpha) odd},  N_J(alpha) = #{j in J : j constant (all ones or all zeros) on the bits of alpha},  J = {(m-1)/2 : m in M, m < 64}",
@@ -35,6 +266,60 @@
    }
   },
   "verified_how": "symbolic by Lucas' theorem (Galois lane Gamma12.1-12.2); exact on the base lift and all seven single flips of the failing fold and on a generic configuration (lucas1-3.py). In the Lucas-Lehmer form J is the support of P_k mod 2 and w_0 = 4 + 8 ord Pbar_k (draft 97.3)."
+ },
+ "M.byte_field_alignment": {
+  "area": "refl4",
+  "edges": [
+   {
+    "fence": "v = 4 mod 8 is proved there by conjugation in the horizon field; here term by term in the byte field",
+    "kind": "kin",
+    "to": "M.certificate_in_horizon_field"
+   },
+   {
+    "kind": "uses",
+    "to": "C.ramification_breaks"
+   }
+  ],
+  "expr": "G = C Gamma,  C = prod_t c(x_t) (lift-invariant, v(C) = 4N),  Gamma = sum_S Gamma_S in Q_2(zeta_{n/2})^+,  v(Gamma_S) = n + E(S);  the real subfield has ramification index n/8, so valuations lie in 8Z and fe in 8Z at every lift;  u = -sk (mod 8), and u = 4 (mod 8) <=> sk = 4 (mod 8) <=> S_1 is led by its rho-even part",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "any level, general N; exact Pfaffian committee form T_S = i^{N-5} G(S) prod_{t not in S} c(x_t) prod_{s in S, t not in S} K(s, t), each T_S real, invariant under the lift of every point and odd under the quarter turn; cross pairs between classes 1 and 5 mod 8 number a(5 - a) in {0, 4, 6}, so E(S) = 0 mod 8; re-proves v(G) = 4 mod 8 term by term; [T] stronger: u = 0 at every lift whenever sk = 0 mod 8 (715 representatives x 128 lifts)",
+  "kind": "IDENTITY",
+  "payoff": "The lift part's residue mod 8 is forced by the skeleton; the half-byte marker is an eigenspace statement.",
+  "provenance": [
+   {
+    "anchor": "`G = C·Γ`,  `Γ = Σ_S Γ_S`,  `Γ_S = T_S/C ∈ Q₂(ζ_{n/2})⁺`,  `v(Γ_S) = n + E(S)`",
+    "commit": "f4270f22",
+    "date": "2026-10-11",
+    "file": "notes/MOD_FOLD_PLANE_20261011.md"
+   },
+   {
+    "anchor": "`u ≡ −sk mod 8`,  and  `u ≡ 4 mod 8 ⟺ sk ≡ 4 mod 8 ⟺ S₁ is led by S₁⁺`",
+    "commit": "f4270f22",
+    "date": "2026-10-11",
+    "file": "notes/MOD_FOLD_PLANE_20261011.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "G": "O.refl_certificate",
+   "Gamma": {
+    "range": "Q_2(zeta_{n/2})^+",
+    "role": "committee sum in the byte field"
+   },
+   "N": {
+    "range": "number of chiral points, = n_1 of the reflection case; odd >= 5",
+    "role": "parameter"
+   },
+   "u,sk": {
+    "range": "integers",
+    "role": "lift part, skeleton"
+   }
+  },
+  "verified_how": "on the page; harness experiments/o026mn_byte_form_lift_change.py (about 15 s)"
  },
  "M.certificate_in_horizon_field": {
   "area": "refl4",
@@ -86,6 +371,125 @@
    }
   },
   "verified_how": "symbolic (eigenline of tau in K^+ over L); all eleven known horizon valuations are 4 mod 8 and all eleven observed accident primes are +-1 mod n/2 (Lucas note L12.2-L12.3); norms checked on four configurations."
+ },
+ "M.certificate_is_an_imaginary_part": {
+  "area": "refl4",
+  "edges": [
+   {
+    "fence": "the same tau-odd eigenline: there G'' = 2cos(2pi/n) Z with Z in the horizon field, here G = 2R_2(A) in zeta^2 K",
+    "kind": "kin",
+    "to": "M.certificate_in_horizon_field"
+   },
+   {
+    "fence": "both split G by the relative quadratic/quartic structure of Q(zeta_{2n}) over the quarter-turn fixed field",
+    "kind": "kin",
+    "to": "M.certificate_norm_times_trace"
+   }
+  ],
+  "expr": "Q(zeta_{2n}) = K + zeta K + zeta^2 K + zeta^3 K  (K = Q(zeta_{n/2}), the quarter turn sigma acting by 1, i, -1, -i);  G = 2i(Pi - kappa Pi) = -4 Im Pi,  Pi = Q_1^(1) Q~_2^(1);  with A := Q~_2 sigma(Q_1):  G = A - sigma A = 2 R_2(A) in zeta^2 K (the up-and-down mode),  G^- = A + sigma A = 2 R_0(A) in K (the still mode)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "any level (algebra); exact at 64 and 128 (o026kv); R_r = (1/4) sum_j i^{-rj} sigma^j the weight-r Kummer projector of the cyclic quartic Q(zeta_{2n})/K, R_r(f) = the part of f with exponents = r mod 4; the Pell coordinates are pure weights 1 and 3, their product A has weights 0 and 2 only; kappa = complex conjugation; the certificate's rotation-pencil degrees are 2 mod 4",
+  "kind": "IDENTITY",
+  "payoff": "The certificate is an imaginary part -- the up-and-down mode of a product of two circles -- and the anti-certificate the still mode; the square class is 'Pi is real to one turn'.",
+  "provenance": [
+   {
+    "anchor": "`G = 2i(Π − κΠ) = −4·Im Π`,   `G⁻ = Q̃₂σQ₁ − σQ̃₂Q₁",
+    "commit": "038f0d6b",
+    "date": "2026-10-11",
+    "file": "notes/MOD_FOLD_PLANE_20261011.md"
+   },
+   {
+    "anchor": "`Q(ζ_{2n}) = K ⊕ ζK ⊕ ζ²K ⊕ ζ³K`",
+    "commit": "012a8724",
+    "date": "2026-10-11",
+    "file": "notes/MOD_FOLD_PLANE_20261011.md"
+   },
+   {
+    "anchor": "`G = A − σA = 2R₂(A)`  (up and down),   `G⁻ = A + σA = 2R₀(A) ∈ K`  (still)",
+    "commit": "012a8724",
+    "date": "2026-10-11",
+    "file": "notes/MOD_FOLD_PLANE_20261011.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "G": "O.refl_certificate",
+   "G^-": {
+    "range": "K",
+    "role": "anti-certificate"
+   },
+   "Pi": {
+    "range": "Q(zeta_{2n})",
+    "role": "harmonic product Q_1^(1) Q~_2^(1)"
+   }
+  },
+  "verified_how": "on the page; harness experiments/o026kv_square_class_rule.py (about 20 min, exact at 64 and 128) and o026lg (under 1 s)"
+ },
+ "M.certificate_lagrange_identity": {
+  "area": "refl4",
+  "edges": [
+   {
+    "kind": "implies",
+    "provenance": [
+     {
+      "anchor": "G^2 − 𝒲^2 = 4\\,Q_1Q̃_1\\,FF̃ = (2Q_1F)(2Q̃_1F̃) = 4Q_1^2Q̃_1^2\\,ψ_0\\,τψ_0",
+      "commit": "9a10053d",
+      "date": "2026-10-06",
+      "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.square_obstruction_perfect_square_norm",
+    "verified_how": "Θ111 consequence (i): the square obstruction of Θ84 in closed form, with W as the square root"
+   }
+  ],
+  "expr": "G^2 - W^2 = 4 Q_1 Q~_1 F F~ = 4 Q_1^2 Q~_1^2 psi_0 tau(psi_0),  W := Q_1 Q~_2 - Q_2 Q~_1 (tau-even, in K_0),  G = Q_1 F~ + Q~_1 F (tau-odd);  accident <=> W^2 = -4 Q_1 Q~_1 F F~;  psi_0, tau psi_0 are the roots of X^2 - s X + g over K_0 with s = G/(Q_1 Q~_1), so an accident makes the minimal polynomial of psi_0 over Q even and every odd power trace Tr_{K_1^+/Q}(psi_0^{2j+1}) vanish",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "admissible k with Q_1 Q~_1 != 0 (always at odd admissible counts); F = Q_2 + (n_1 - 1) Q_1; the hyperbolic Lagrange identity H(v,w)^2 - det(v,w)^2 = H(v,v) H(w,w); G != 0 whenever 2 v_pi(W) != 2n + v_pi(Q_1 Q~_1 F F~) or |W| != 2 sqrt(|Q_1 F| |Q~_1 F~|) at one real embedding; along the spectral line G(u)^2 - W(u)^2 = 4 Q_1^y Q_1^z F^y F^z (Θ112), with W dropping a degree because the Pell-moment vectors are parallel at infinity",
+  "kind": "IDENTITY",
+  "payoff": "Adds the antisymmetric companion W and a square-root form of the accident, with 2-adic and archimedean size criteria and a countable family of odd-power-trace criteria.",
+  "provenance": [
+   {
+    "anchor": "G^2 − 𝒲^2 = 4\\,Q_1Q̃_1\\,FF̃ = (2Q_1F)(2Q̃_1F̃) = 4Q_1^2Q̃_1^2\\,ψ_0\\,τψ_0",
+    "commit": "9a10053d",
+    "date": "2026-10-06",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   },
+   {
+    "anchor": "the minimal polynomial of `ψ_0` over `ℚ` is even",
+    "commit": "9a10053d",
+    "date": "2026-10-06",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   },
+   {
+    "anchor": "𝒢(u)^2 − 𝒲(u)^2 = 4\\,Q_1^y(u)Q_1^z(u)F^y(u)F^z(u)",
+    "commit": "90527529",
+    "date": "2026-10-06",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "G": "O.refl_certificate",
+   "Q_1,Q_2": {
+    "range": "K_1",
+    "role": "Pell-moment coordinates of the y-side"
+   },
+   "W": {
+    "range": "K_0",
+    "role": "Wronskian of the two sides' Pell-moment vectors"
+   },
+   "k": "O.refl_configuration"
+  },
+  "verified_how": "on the page (Θ111-112)"
  },
  "M.certificate_matching_theorem": {
   "area": "refl4",
@@ -154,6 +558,12 @@
     "commit": "a8984c66",
     "date": "2026-10-04",
     "file": "notes/lanes/drafts/DRAFT_refl4_20261002.md"
+   },
+   {
+    "anchor": "(Core₂) ⟺ `ψ_0(θ + \\tfrac π2) ≠ −ψ_0(θ)`",
+    "commit": "d90385ae",
+    "date": "2026-10-05",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
    }
   ],
   "read_depth": "NOTE",
@@ -183,6 +593,296 @@
    }
   },
   "verified_how": "symbolic; identity checked in harness experiments/o026fz_galois_orbit.py (Galois lane Gamma1); the same object is the main draft's relative trace (89.2) and the Lucas lane's G/(F Q_1) in rapidities -- three lanes, one statement (draft 91.4)."
+ },
+ "M.chiral_expansion_of_the_certificate": {
+  "area": "refl4",
+  "edges": [],
+  "expr": "y_j - i z_j = 2 sigma_j,  y_j + i z_j = 2 sigma_j^{-1},  so z_j = i y_j - 2i sigma_j^{-1};  Phi(sigma) = sum_{T subset [n_1]} 2^{|T|} sum_{mu: supp mu = T, mu_j in {1,2}} (prod_{j in T} c_{mu_j} sigma_j^{-mu_j}) d_z^mu G(y, iy),  c_1 = -i, c_2 = -1;  v_pi(G(y^0, i y^0)) >= n at every admissible configuration;  G'' = Phi/2 = L_1 := -i sum_j sigma_j^{-1} d_{z_j} G(y, z)|_{z = iy} (mod 2)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "exact identity (G has degree <= 2 in each z_j); torsion-point statements at admissible k, where v_pi(Phi(k)) >= n + 4 n_1; the first chiral layer is the shadow of Θ33 (relation-free regime: v(G'') = 4 n_1 + ord T); the expansion G'' = sum_t 2^t l_t can tie two layers t < t' only when v(l_t) - v(l_t') = (t' - t) n -- the intermediate-regime gap of Θ102.3; layer 0 G(y, iy) is the y-only Wronskian of the sqrt2- and sqrt(-2)-Pell-moment vectors (Θ102.1)",
+  "kind": "IDENTITY",
+  "payoff": "The coordinate in which the universal first-order cancellation i = 1 mod pi disappears; every 2-adic digit of the certificate is a layer, and the faces of the Newton polytope are the layers seen from infinity.",
+  "provenance": [
+   {
+    "anchor": "`z_j = iy_j − 2iσ_j^{−1}`:** the `z`-coordinates",
+    "commit": "3358aeb0",
+    "date": "2026-10-06",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   },
+   {
+    "anchor": "Φ(σ) = Σ_{T ⊆ [n_1]}\\;2^{|T|}\\;Σ_{μ: \\text{supp}μ = T,\\,μ_j ∈ \\{1,2\\}}",
+    "commit": "3358aeb0",
+    "date": "2026-10-06",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   },
+   {
+    "anchor": "G'' = Φ/2 ≡ L_1 := −i\\,Σ_jσ_j^{−1}\\,∂_{z_j}G(y, z)\\big|_{z = iy} \\pmod 2",
+    "commit": "22a7c119",
+    "date": "2026-10-06",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "G''": "O.refl_certificate",
+   "Phi": "O.refl_certificate",
+   "y_j,z_j": {
+    "range": "Z[zeta]",
+    "role": "the two real coordinates 2cos theta_j and its quarter turn"
+   }
+  },
+  "verified_how": "on the page (Θ96.2, Θ102.2)"
+ },
+ "M.closed_face_family": {
+  "area": "refl4",
+  "edges": [
+   {
+    "kind": "refines",
+    "provenance": [
+     {
+      "anchor": "𝔉_∞(R) = 2P_{−1}\\,aã + bã + i\\,ab̃",
+      "commit": "29f9ee28",
+      "date": "2026-10-05",
+      "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.newton_polytope_face_lemma",
+    "verified_how": "gives the face polynomials that the face lemma quantifies over, as two universal forms of fewer points"
+   },
+   {
+    "kind": "uses",
+    "to": "M.ladders_are_pell_coordinates"
+   }
+  ],
+  "expr": "F_1(R) = 2|P_1|^2 a a~ + e_1 b a~ + e~_1 a b~  (sigma_l -> infinity: n_1 - 1 points, times -sigma_l^4);  F_inf(R) = 2 P_{-1} a a~ + b a~ + i a b~  (one more limit, times i sigma_r^3; stable under every further coordinate limit);  every face of Newt(Phi_{n_1}) reached by sequential coordinate limits lies in {Phi, F_1, F_inf} up to phases and monomial factors",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "all n_1; (a, b) and (a~, b~) the Pell coordinates of the y- and z-sides of the sub-configuration R; sigma -> 0 gives the same forms by Phi(sigma^{-1}) = -Phi(sigma). Open (Θ79): the edge lists of the three polytopes, whether the faces of a general direction (ties) are sequential-limit faces, odd-order torsion points from unsaturated lattices (the induction hypothesis must then cover a larger class of torsion points), base cases of F_inf",
+  "kind": "IDENTITY",
+  "payoff": "The boundary of the Newton polytope closes on three universal forms, so the face induction through the boundary principle has a finite alphabet.",
+  "provenance": [
+   {
+    "anchor": "𝔉_∞(R) = 2P_{−1}\\,aã + bã + i\\,ab̃",
+    "commit": "29f9ee28",
+    "date": "2026-10-05",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   },
+   {
+    "anchor": "𝔉_1(R) = 2|P_1|^2\\,aã + e_1\\,bã + ẽ_1\\,ab̃",
+    "commit": "29f9ee28",
+    "date": "2026-10-05",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "Phi": "O.refl_certificate",
+   "R": {
+    "range": "subset of the points",
+    "role": "sub-configuration left after the limits"
+   },
+   "a,b": {
+    "range": "prod(sqrt2 + y_j) = b + sqrt2 a",
+    "role": "Pell coordinates of the y-side"
+   },
+   "a~,b~": {
+    "range": "as a, b with z_j",
+    "role": "Pell coordinates of the z-side (quarter turn)"
+   }
+  },
+  "verified_how": "on the page (Θ79.1 steps 4-5: limits of the bilinear Pell form)"
+ },
+ "M.committee_parity_law": {
+  "area": "refl4",
+  "edges": [
+   {
+    "fence": "the same ultrametric minimum + parity of the minimisers, there on wall-pair records, here on five-point committees",
+    "kind": "kin",
+    "to": "M.merge_rule_min_plus_parity"
+   },
+   {
+    "fence": "a parity certificate for nonvanishing of the same kind (odd binomial times odd sigma)",
+    "kind": "kin",
+    "to": "M.lam_leung_product_invariant"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "61346d12",
+    "file": "experiments/o026lk_tree_adder.py",
+    "kind": "COMPUTATION",
+    "measures": "floor excess against the parity of the cheapest-committee count N(root, 5)",
+    "null": "none: exhaustive at one horizon, a single mismatch refutes the converse",
+    "scale": "all 11,440 seven-class sets at horizon 64, lift 0 (scratch treebirth.py 9.1 s)",
+    "verdict": "3,584 odd counts all at excess 0; 7,856 even counts all at excess > 0; the cancellation is born at one of the bottom two tree digits"
+   }
+  ],
+  "expr": "five points: v(G(S)) = 20 + n + E(S),  E(S) = sum_{pairs s<t} 2^{v_2(k_s - k_t)} (the tree energy);  N points: v(G) >= 4N + n + E_min (E_min = least committee energy), with equality -- so G != 0 at every level -- whenever the number of cheapest committees is odd;  floor excess fe := v(G) - (4N + n + E_min) = sk + u (sk the characteristic-2 skeleton, u the lift part)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "chiral, N odd >= 5, any level; the holes do not change the leading coin (the five points huddle at distance >= pi^4, far from the corners at distance pi); E_min and the committee count are computed on the binary tree by M.tile_tree_adder. At horizon 64 the converse also holds on all data: fe = 0 iff N(root, 5) is odd",
+  "kind": "INEQUALITY",
+  "payoff": "Kills every non-accident configuration at every level: an accident needs an even number of cheapest committees.",
+  "provenance": [
+   {
+    "anchor": "`v(G(S)) = 20 + n + E(S)`, with `E(S) = Σ_{pairs}ν` the tree energy",
+    "commit": "3796a19e",
+    "date": "2026-10-08",
+    "file": "notes/CORE2_SHAPE_PROOF_20261008.md"
+   },
+   {
+    "anchor": "v(G) ≥ 4N + n + E_{\\min}`, with equality, and so `G ≠ 0` at every level",
+    "commit": "3796a19e",
+    "date": "2026-10-08",
+    "file": "notes/CORE2_SHAPE_PROOF_20261008.md"
+   },
+   {
+    "anchor": "floor excess `0 ⟺ N(root, 5)` odd",
+    "commit": "61346d12",
+    "date": "2026-10-11",
+    "file": "notes/MOD_FOLD_PLANE_20261011.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "E(S)": {
+    "range": "sum of pair depths",
+    "role": "tree energy of a five-point committee"
+   },
+   "G": "O.refl_certificate",
+   "N": {
+    "range": "number of chiral points, = n_1 of the reflection case; odd >= 5",
+    "role": "parameter"
+   },
+   "fe,sk,u": {
+    "range": "fe in 8Z, sk, u >= 0",
+    "role": "floor excess, skeleton, lift part"
+   }
+  },
+  "verified_how": "on the page (CORE2 s38, layer 2 steps 2.3-2.4); the converse at 64 exhaustive in experiments/o026lk_tree_adder.py"
+ },
+ "M.complementary_corners_identity": {
+  "area": "refl4",
+  "edges": [
+   {
+    "kind": "uses",
+    "to": "M.open_pair_decomposition"
+   }
+  ],
+  "expr": "for a corner F of a seven-point seed and its complement F^c (every orientation flipped):  i^{p-1} G(F) - G(F^c) = i^{p-1} (1 - i) Delta_full + R_F  (all minimal openings cancel; R_F holds the cofactors' orientation changes);  two-pair corner identity: G(s_a, s_b) = Sigma_0 + s_a Lambda_a + s_b Lambda_b + pi^2 i^{s_a + s_b} K",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "seven-point seeds (p = 2, 3; every piece has |J| in {p - 1, p}; every opening has t(-i) = i t(i)); the lift digits Lambda sit exactly half a turn below the openings, so (W*) can fail only at an O-M tie followed by cancellation past v(M) + n/2. For two pairs (W*) follows from (H) complementary corners of equal depth ([T] 2,240 pairs at 64) and (C) ([T]), neither derived; (H) FAILS for three pairs (the orbit's complementary corners differ on 32 of 128 lifts)",
+  "kind": "IDENTITY",
+  "payoff": "The mirror half of the seed made exact: (W*) for two pairs from two checked inputs, and the place where the three-pair case breaks.",
+  "provenance": [
+   {
+    "anchor": "`i^{p−1}·G(F) − G(F^c) = i^{p−1}(1 − i)·Δ_full + R_F`",
+    "commit": "863cb0bc",
+    "date": "2026-10-11",
+    "file": "notes/MOD_FOLD_PLANE_20261011.md"
+   },
+   {
+    "anchor": "`G(s_a, s_b) = Σ₀ + s_aΛ_a + s_bΛ_b + π²i^{s_a+s_b}K`",
+    "commit": "edd44fa3",
+    "date": "2026-10-11",
+    "file": "notes/MOD_FOLD_PLANE_20261011.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "Delta_full": {
+    "range": "Z[zeta]",
+    "role": "fully open piece"
+   },
+   "F": {
+    "range": "{+-i}^p",
+    "role": "a corner (orientation choice of every open pair)"
+   },
+   "G": "O.refl_certificate"
+  },
+  "verified_how": "on the page; harness experiments/o026nh_corner_identities.py (about 8 s)"
+ },
+ "M.core2_is_parseval_on_the_type_coset": {
+  "area": "refl4",
+  "canonical": true,
+  "edges": [
+   {
+    "fence": "same coset geometry: the torsion-coset form classifies which cosets lie in {Phi = 0}; this one measures Phi's L^2 mass on the type's coset and needs a single witness",
+    "kind": "kin",
+    "to": "M.core2_torsion_coset_form"
+   },
+   {
+    "fence": "both read the certificate through the relation lattice of k; matching is the vanishing-sum side, Parseval the energy side",
+    "kind": "kin",
+    "to": "M.certificate_matching_theorem"
+   }
+  ],
+  "expr": "Q_k := (2/n) sum_{m = 1 mod 4} |g_m Phi(k)|^2 = int_{C_T} |Phi_{n_1}(sigma^0 s)|^2 ds = sum_{gamma in T(k)} chi_k(gamma) A(gamma),  A(gamma) = sum_alpha Phi_alpha Phi_{alpha + gamma};  (Core_2) <=> Q(T) >= 1 for each of the finitely many realisable types T  <=>  Phi_{n_1} not identically 0 on C_T  <=>  some sigma^1 in C_T (admissible or not, torsion or not) has Phi_{n_1}(sigma^1) != 0",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "any odd n_1 >= 5, any admissible k at any horizon; T(k) = {(gamma, chi_k(gamma)) : gamma in Lambda(k), |gamma|_inf <= 8}, chi_k(gamma) = i^{2 gamma.k/n} (O.refl_relation_type); Haar probability on the diagonalizable group S dual to Z^{n_1}/Lambda_T; A is supported on |gamma|_inf <= 8 so Q depends on k only through its type and takes finitely many values per n_1. Exact: the horizon only decides which types are realisable ('there is no asymptotic statement waiting for an error term'). Relation-free type T = {0}: Q = ||Phi_{n_1}||_2^2 > 0",
+  "kind": "IDENTITY",
+  "payoff": "The usable form of the torsion-coset equivalence: (Core_2) is a finite list of universal integers Q(T) per n_1, and one witness point anywhere on a type's coset decides that type at every horizon.",
+  "provenance": [
+   {
+    "anchor": "**(Core₂) ⟺ `Q_k ≥ 1` for every admissible `k`,  and  `Q_k = A(0) + Σ_{γ ∈ Λ^4(k),\\,0 < |γ|_∞ ≤ 8}χ_k(γ)A(γ)`.**",
+    "commit": "f17a32b5",
+    "date": "2026-10-05",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   },
+   {
+    "anchor": "∫_S|Φ_{n_1}(σ^0s)|^2\\,ds = Σ_{γ ∈ Λ_T}A(γ)\\,σ^{0\\,γ} = Σ_{γ ∈ T}χ_k(γ)A(γ) = Q(T) = Q_k",
+    "commit": "e0608d3d",
+    "date": "2026-10-05",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   },
+   {
+    "anchor": "Φ_{n_1}(σ^0) ≠ 0 ⟺ Φ_{n_1} ≢ 0 \\text{ on } C_T ⟺ ∃\\,σ^1 ∈ C_T \\text{ with } Φ_{n_1}(σ^1) ≠ 0",
+    "commit": "e0608d3d",
+    "date": "2026-10-05",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   },
+   {
+    "anchor": "**L2** `[P]` (Θ63.2, Θ75.2).",
+    "commit": "9739a990",
+    "date": "2026-10-06",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "A": {
+    "range": "integer, supported in [-8,8]^{n_1}",
+    "role": "autocorrelation of the coefficient array"
+   },
+   "C_T": "O.refl_relation_type",
+   "Phi": "O.refl_certificate",
+   "Q": {
+    "range": "nonnegative integer",
+    "role": "Parseval integer of the type"
+   },
+   "T": "O.refl_relation_type",
+   "k": "O.refl_configuration"
+  },
+  "verified_how": "on the page (Poisson summation of the stone, Θ63; Parseval on the coset, Θ75.2); link L2 of the backtracked chain Θ115; no harness"
  },
  "M.core2_lucas_lehmer": {
   "area": "refl4",
@@ -231,6 +931,70 @@
   },
   "verified_how": "the equivalence is symbolic (minimal polynomial of 2cos(4pi/n)); the statement itself, (Core_2), is OPEN -- this node is the equivalence only. Stated in draft 97.2 and in Lucas note L15.1-L15.2."
  },
+ "M.core2_resultant_form": {
+  "area": "refl4",
+  "edges": [
+   {
+    "fence": "the same nonvanishing target per shape; the coset form quantifies over all shapes of size N (Laurent), the resultant over the levels of one shape",
+    "kind": "kin",
+    "to": "M.core2_torsion_coset_form"
+   },
+   {
+    "fence": "the resultant's (1+i)-adic valuation is the valuation the reduced-imbalance digit expansion computes",
+    "kind": "kin",
+    "to": "M.horizon_valuation_reduced"
+   }
+  ],
+  "expr": "g_K(z) := G(z^{k_1}, ..., z^{k_N}) = sum_m alpha_m z^m (alpha_m in Z[i], the same at every level);  G_n(K) = g_K(zeta_{2n}) = sum_{e mod n/2} A_e zeta^e,  A_e = sum_j i^j alpha_{e + j n/2};  G_n(K) = 0  <=>  (z^{n/2} - i) | g_K(z)  <=>  Res_z(g_K, z^{n/2} - i) = 0;  v_{(1+i)}(Res) = v_n(G) (leading-coefficient factors aside)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "any N, any n = 2^M, a fixed chiral pattern K; z^{n/2} - i is the minimal polynomial of zeta_{2n} over Q(i) and L/Q(i) is totally ramified of degree n/2 with f = 1; for a fixed shape the accident levels are the 2-power roots of unity among the roots of g_K, finitely many; forced (mirror) zeros are g_K = 0 identically; level n is a fold of g_K with a quarter-turn twist (comb 1/(1 - i z^{n/2})); the same statement over Q is Res_t(P_k(t), t^n + 1) != 0, whose Smith normal form over Z_2 lists the digits (Θ104.1(ii)); archimedeanly (2/n) log|Res| is a Riemann sum of the Mahler measure",
+  "kind": "IDENTITY",
+  "payoff": "Turns 'G_n(K) != 0 for all n' into a statement about the roots of one fixed polynomial of the shape: every 2-adic section computes the (1+i)-adic size of this one resultant.",
+  "provenance": [
+   {
+    "anchor": "(z^{n/2} − i) \\mid g_K(z) \\iff \\mathrm{Res}_z\\big(g_K(z),\\ z^{n/2} − i\\big) = 0",
+    "commit": "d080d6ee",
+    "date": "2026-10-08",
+    "file": "notes/CORE2_SHAPE_PROOF_20261008.md"
+   },
+   {
+    "anchor": "A_e = Σ_ji^j\\,α_{e + jn/2}",
+    "commit": "d080d6ee",
+    "date": "2026-10-08",
+    "file": "notes/CORE2_SHAPE_PROOF_20261008.md"
+   },
+   {
+    "anchor": "v_{(1+i)}(\\mathrm{Res}) = v_n(G)",
+    "commit": "d080d6ee",
+    "date": "2026-10-08",
+    "file": "notes/CORE2_SHAPE_PROOF_20261008.md"
+   },
+   {
+    "anchor": "Φ(ζ^k) ≠ 0 ⟺ \\mathrm{Res}_t(P_k(t), t^n + 1) ≠ 0",
+    "commit": "2de3834f",
+    "date": "2026-10-06",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "G": "O.refl_certificate",
+   "K": "O.refl_configuration",
+   "N": {
+    "range": "number of chiral points, = n_1 of the reflection case; odd >= 5",
+    "role": "parameter"
+   },
+   "g_K": {
+    "range": "Z[i][z^{+-1}]",
+    "role": "the shape's level-free Laurent polynomial"
+   }
+  },
+  "verified_how": "on the page (CORE2 preface, one paragraph; Θ104.1(ii)); no harness"
+ },
  "M.core2_torsion_coset_form": {
   "area": "refl4",
   "edges": [
@@ -266,6 +1030,12 @@
     "commit": "43eee969",
     "date": "2026-10-04",
     "file": "notes/lanes/drafts/DRAFT_refl4_lucas_20261004.md"
+   },
+   {
+    "anchor": "the fold of the fixed finite array `Φ_{n_1}` along `Λ` with twist `χ` is not identically zero",
+    "commit": "24ace180",
+    "date": "2026-10-05",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
    }
   ],
   "read_depth": "NOTE",
@@ -280,6 +1050,213 @@
    }
   },
   "verified_how": "the equivalence is symbolic (Lucas note L9.3, draft 93.1); with the matching theorem the coset of any 2-power torsion zero is written down explicitly (L10.2). The classical proof of Lang's theorem for tori is the descent P -> P^2, i.e. the fold."
+ },
+ "M.corner_form_at_the_pell_poles": {
+  "area": "refl4",
+  "canonical": true,
+  "edges": [
+   {
+    "kind": "uses",
+    "to": "M.ladders_are_pell_coordinates"
+   },
+   {
+    "fence": "both write G as a Pell-type factor times a residual whose vanishing is the accident; the residuals are different objects that share the letter Psi",
+    "kind": "kin",
+    "to": "M.certificate_norm_times_trace"
+   }
+  ],
+  "expr": "v_0 := -b/a = -omega coth(l/2) = -omega (U + 1)/(U - 1)  (the Pell pole; U = P_y(omega)/P_y(-omega), l = 2 sum_{m odd} p_m(y)/(m omega^m));  G = a(y) a(z) Psi(v_0^y, v_0^z),  Psi(v, v') := Xi_2 + A~ v + A v' + (B/2) v v',  B/2 = 2(|P_1|^2 - 1);  (Core_2) <=> Psi(v_0^y, v_0^z) != 0 <=> the pole pair is off the hyperbola (v + 2A/B)(v' + 2A~/B) = (4 A A~ - 2 B Xi_2)/B^2",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "odd n_1, admissible configurations (a(y) a(z) != 0 by M.pell_coordinates_nonzero_at_odd_counts); omega = sqrt2 at the prize level, v_0 = -sqrt2 coth(l/2), l = G(chi_8) L(P, chi_8); sign convention prod(omega + y_j) = b + omega a, opposite in b to Θ0's prod(Y - y_i) = Y a + b (DISCUSSION_core_readings s13); the four coefficients Xi_2, A, A~, B are the four corner weights of the four-hole law; this Psi is NOT the deck-average Psi of M.certificate_norm_times_trace. The top-face theorem is the slice v_0 -> infinity on both sides",
+  "kind": "IDENTITY",
+  "payoff": "What is left in one formula: one explicit bilinear form with moment coefficients must not vanish at the two sides' Pell poles -- two L-values of a configuration and its quarter turn never satisfy a bilinear relation with coefficients in its low moments.",
+  "provenance": [
+   {
+    "anchor": "G = a(y)\\,a(z)\\;Ψ(v_0^y, v_0^z)`,  `Ψ(v, v') := Ξ_2 + Ã\\,v + A\\,v' + \\tfrac B2\\,vv'",
+    "commit": "185517c2",
+    "date": "2026-10-06",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   },
+   {
+    "anchor": "(Core₂) ⟺ `Ψ(v_0^y, v_0^z) ≠ 0`:** the open core is that one bilinear form",
+    "commit": "185517c2",
+    "date": "2026-10-06",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   },
+   {
+    "anchor": "\\big(v_0^y + \\tfrac{2A}B\\big)\\big(v_0^z + \\tfrac{2Ã}B\\big) = κ := \\dfrac{4AÃ − 2BΞ_2}{B^2}",
+    "commit": "185517c2",
+    "date": "2026-10-06",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   },
+   {
+    "anchor": "v_0(ω) := −b/a = −ω\\coth(ℓ/2) = −ω\\,\\dfrac{𝔲 + 1}{𝔲 − 1}",
+    "commit": "1137184e",
+    "date": "2026-10-06",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   },
+   {
+    "anchor": "**L1** `[P]` (Θ113.1, Θ94.3). `⟺ Ψ(v_0^y, v_0^z) ≠ 0`",
+    "commit": "9739a990",
+    "date": "2026-10-06",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "G": "O.refl_certificate",
+   "Psi": {
+    "range": "coefficients polynomial in the low moments",
+    "role": "corner form (bilinear in the two poles)"
+   },
+   "v_0": {
+    "range": "-b/a, v_pi(v_0) = 2 at the prize level",
+    "role": "Pell pole of one side"
+   }
+  },
+  "verified_how": "on the page (Θ110, Θ113.1); link L1 of Θ115"
+ },
+ "M.corner_form_second_digit": {
+  "area": "refl4",
+  "edges": [],
+  "expr": "psi_ax^z = -psi_ax^y (mod 2) for every configuration (the universal reversal);  Psi = 0 (mod 2)  and  Psi/2 = -i B_ + A~_1 v_0 + A v_1' + (|P_1|^2 - 1) v_0 v_0' (mod 2),  A~_1 = (A~ - iA)/2,  v_1' = (v_0^z + i v_0^y)/2,  B_ = e_3(y) P_{-1} - e_1(y) sum_j sigma_j^{-1} e_2(y^(j)) the cubic-harmonic bracket;  hence the shadow G'' = a a~ Psi/2 (mod 2)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "odd n_1, admissible; psi_ax = w^/u + (n_1 - 1) the axis rapidity; valuations v(Xi_2) = n + v(B_) >= n + 7, v(A), v(A~) >= 6, v(B/2) = n + 2 d_min (unique shallowest pair), v(v_0) = 2; every admissible configuration is an accident to first order -- the core is that the reversal is never exact at the prize level",
+  "kind": "IDENTITY",
+  "payoff": "An explicit general formula for the second digit of the certificate in four named quantities, i.e. for the shadow.",
+  "provenance": [
+   {
+    "anchor": "\\dfrac Ψ2 ≡ −i\\,𝔅 + Ã_1\\,v_0 + A\\,v_1' + (|P_1|^2 − 1)\\,v_0v_0' \\pmod 2",
+    "commit": "185517c2",
+    "date": "2026-10-06",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   },
+   {
+    "anchor": "which is the accident condition at the prize level, holds identically at the axis level modulo `2`",
+    "commit": "90527529",
+    "date": "2026-10-06",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   },
+   {
+    "anchor": "**L5** `[P]` (Θ50.2, Θ102, Θ112–113).",
+    "commit": "9739a990",
+    "date": "2026-10-06",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "G''": "O.refl_certificate",
+   "Psi": {
+    "range": "see M.corner_form_at_the_pell_poles",
+    "role": "corner form"
+   },
+   "pi": {
+    "range": "pi = zeta - 1, v(pi) = 1, v(2) = n",
+    "role": "uniformiser"
+   }
+  },
+  "verified_how": "on the page (Θ112.2, Θ113.4)"
+ },
+ "M.coset_test_function_bound": {
+  "area": "refl4",
+  "edges": [],
+  "expr": "Q(T) = ||R Phi||^2 >= |<R Phi, R v>|^2 / ||R v||^2  for every v with R v != 0;  R c := c|_{C_T},  R^*R = sum_{gamma in Lambda_T} chi(gamma) S_gamma (kernel: the lattice ideal I_T = <x^gamma - chibar(gamma)>);  so int_{C_T} Phi vbar != 0 for ONE test function v proves (Core_2) for the whole type",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "any admissible type; the known theorems are choices of v: v = Phi (relation-free), the antipodal witness delta (loose pair, Θ75.4), the top homogeneous part Phi^(2n_1) (uncharged, Θ77.4), a face vertex x^beta (boundary principle, Θ76.1), x^beta with odd class coefficient sum (parity, Θ81.3); in the trace-form Hilbert space of K_1^+ an accident is psi_0 orthogonal to K_0^+",
+  "kind": "INEQUALITY",
+  "payoff": "A proof principle: one computable nonzero pairing per rigid charged type would close it; it classifies every prior closing theorem as a choice of test vector.",
+  "provenance": [
+   {
+    "anchor": "Q(T) = ‖RΦ‖^2 ≥ \\dfrac{|⟨RΦ, Rv⟩|^2}{‖Rv‖^2}",
+    "commit": "5102a1b9",
+    "date": "2026-10-05",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   },
+   {
+    "anchor": "R^*R = Σ_{γ ∈ Λ_T}χ(γ)S_γ",
+    "commit": "5102a1b9",
+    "date": "2026-10-05",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   },
+   {
+    "anchor": "The known test functions close the chain for: relation-free types",
+    "commit": "9739a990",
+    "date": "2026-10-06",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "Phi": "O.refl_certificate",
+   "R": {
+    "range": "operator C[x^{+-1}] -> L^2(C_T)",
+    "role": "restriction to the type's coset"
+   },
+   "T": "O.refl_relation_type",
+   "v": {
+    "range": "Laurent polynomial in n_1 variables",
+    "role": "test function"
+   }
+  },
+  "verified_how": "on the page (Cauchy-Schwarz in L^2(C_T), Θ93.1); link L3 of Θ115"
+ },
+ "M.diagonal_certificate_at_the_hole": {
+  "area": "refl4",
+  "edges": [
+   {
+    "kind": "uses",
+    "to": "M.ladders_are_pell_coordinates"
+   }
+  ],
+  "expr": "Phi_{n_1}(zeta_8, ..., zeta_8) = -(4/3) 8^{n_1 - 1} (n_1 - 1)^2 (n_1 + 1)(n_1 - 3) = -2^{3 n_1 + 5} dim S_{(2,2)}(C^m),  m = (n_1 - 1)/2;  Phi_5 = -2^20,  Phi_7 = -3 * 2^27",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "odd n_1; zero exactly for n_1 in {1, 3}; the point (zeta_8, ..., zeta_8) is NOT admissible (class 0 mod 4): it is the witness / centre point on the smooth domain. Derivation at y = sqrt2, z = -sqrt2 through the Pell coordinates; the same value is the polarised mean-field function at (sqrt2, sqrt2, -sqrt2, -sqrt2) (Θ76.2); Q^(4)(k) = (this value)^2 when all k_j lie in one class mod 8 (Θ78.2)",
+  "kind": "IDENTITY",
+  "payoff": "Nonvanishing diagonal for every odd n_1 >= 5: the witness point of the concentration theorem and the base energy of the rung recursion; its Schur-dimension form motivates the conjecture that Q(T) is a dimension (Θ74.4).",
+  "provenance": [
+   {
+    "anchor": "G_{n_1}(ζ_8, …, ζ_8) = −\\tfrac43\\,8^{\\,n_1−1}\\,(n_1−1)^2\\,(n_1+1)\\,(n_1−3)",
+    "commit": "7efc88e3",
+    "date": "2026-10-05",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   },
+   {
+    "anchor": "= −2^{3n_1+5}\\,\\dim S_{(2,2)}(ℂ^m)`,  `m = \\tfrac{n_1 − 1}2`",
+    "commit": "2aa4e9ff",
+    "date": "2026-10-05",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "Phi": "O.refl_certificate",
+   "S_(2,2)": {
+    "range": "dim = m^2 (m^2 - 1)/12",
+    "role": "Schur functor of the 2x2 Young diagram"
+   },
+   "n_1": {
+    "range": "odd, >= 5 (number of unpaired reflection pairs)",
+    "role": "parameter"
+   }
+  },
+  "verified_how": "on the page (about twelve lines); rechecked [M] at n_1 = 5, 7, 9 in notes/DISCUSSION_core_readings_20261006.md s11.4 (no harness named); the identity 16 m^2 (m^2 - 1) = (n_1-1)^2 (n_1+1)(n_1-3) checked arithmetically by the reader"
  },
  "M.exact_fold_sheet_hadamard": {
   "area": "refl4",
@@ -310,6 +1287,18 @@
     "commit": "3fe09101",
     "date": "2026-10-04",
     "file": "notes/lanes/drafts/DRAFT_refl4_lucas_20261004.md"
+   },
+   {
+    "anchor": "Σ_ε|Φ(εσ)|^2 = 2^{n_1}Σ_ρ|σ^ρΦ_ρ(s)|^2",
+    "commit": "a22b94f1",
+    "date": "2026-10-05",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   },
+   {
+    "anchor": "Φ(σ) = Σ_{ρ ∈ \\{0,1\\}^{n_1}}σ^ρ\\,Φ_ρ(σ^2)",
+    "commit": "040f42b6",
+    "date": "2026-10-05",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
    }
   ],
   "read_depth": "NOTE",
@@ -333,6 +1322,56 @@
   },
   "verified_how": "symbolic, Lucas note L20 (3fe09101), nothing run."
  },
+ "M.f_inf_two_point_valuation": {
+  "area": "refl4",
+  "edges": [],
+  "expr": "F_inf^(1) = 2 sigma^{-1} - (y + i z) = 0 identically;  v(F_inf^(2)(sigma_1, sigma_2)) = n + 4 + d_12 exactly (d_12 = 2^{v_2(k_1 - k_2)}), so F_inf^(2) != 0 at every admissible pair;  for odd m >= 3: F_inf^(m) ~ 2 e_m(y) e_m(z) [ i S_4 + P_{-1} (sum_j 1/y_j)(sum_j 1/z_j) ], all three pieces at valuation n + 4m - 4 with leading residues i m + m^3 = 0 mod pi: v >= n + 4m - 3, decided by the later Pascal-Lucas digits",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "admissible points at horizon n, 4 <= d_12 < n for the pair; the three terms of F_inf^(2) have valuations 2n + d, n + 4 + d, n + 3d + 4; S_4 = sum_j sigma_j/(sigma_j^4 - 1); the one-point vanishing is consistent with Phi_3 = 0. The uniform-rotation top harmonic of F_inf cancels, so the uncharged theorem does not transfer",
+  "kind": "IDENTITY",
+  "payoff": "Base cases of the face induction (one and two points); the three-point case is exactly where it first meets a universally cancelling digit.",
+  "provenance": [
+   {
+    "anchor": "v\\big(𝔉_∞^{(2)}(σ_1, σ_2)\\big) = n + 4 + d_{12}` exactly, hence `𝔉_∞^{(2)} ≠ 0` at every admissible pair",
+    "commit": "3aa36714",
+    "date": "2026-10-05",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   },
+   {
+    "anchor": "The leading residues are `i·m + m^3 ≡ i + 1 ≡ 0 \\pmod π`: the first digit cancels",
+    "commit": "3aa36714",
+    "date": "2026-10-05",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   },
+   {
+    "anchor": "the deep face form of a single point vanishes, consistently with `Φ_3 ≡ 0`",
+    "commit": "3aa36714",
+    "date": "2026-10-05",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "F_inf": {
+    "range": "Z[zeta]",
+    "role": "deep face form of M.closed_face_family"
+   },
+   "d_12": {
+    "range": "2^{v_2(k_1 - k_2)}",
+    "role": "pair depth"
+   },
+   "k": "O.refl_configuration",
+   "n": {
+    "range": "n = 2^M, the horizon (clock 2n, zeta = zeta_{2n})",
+    "role": "parameter"
+   }
+  },
+  "verified_how": "on the page (valuation bookkeeping by hand, Θ82.3-82.4)"
+ },
  "M.five_pair_factorisation": {
   "area": "refl4",
   "expr": "n_1 = 5:  det[c sigma, c/sigma, 1, c, c^2]_{i=1..5} = prod_{i<l}(sigma_i - sigma_l) * S(sigma) * (monomial),  v(S(sigma)) = 20;  w_0 = sum_{i<l} 2^{v_2(k_i - k_l)} + 20;  no five-pair set is a certificate in Z[zeta]",
@@ -353,6 +1392,18 @@
     "commit": "2304c962",
     "date": "2026-10-04",
     "file": "notes/lanes/drafts/REFL4_WHAT_TO_PROVE_20261004.md"
+   },
+   {
+    "anchor": "`v(G(S)) = 20 + n + E(S)`, with `E(S) = Σ_{pairs}ν` the tree energy",
+    "commit": "3796a19e",
+    "date": "2026-10-08",
+    "file": "notes/CORE2_SHAPE_PROOF_20261008.md"
+   },
+   {
+    "anchor": "`v(G_5) = n + Σ_{j<l}d_{jl} + 20`: the sum of all pairwise branching levels",
+    "commit": "fd1d6fbc",
+    "date": "2026-10-05",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
    }
   ],
   "read_depth": "NOTE",
@@ -378,6 +1429,297 @@
    }
   },
   "verified_how": "finite symbolic Taylor check at the coincident configuration (proof5.py); census law w_0 = sum + 20 on 1792/1792 configurations of the 32-gon and 150 sampled at 64 (j5.py); draft section 4 and REFL4_WHAT_TO_PROVE section 4."
+ },
+ "M.fold_basis_depth_frame": {
+  "area": "refl4",
+  "edges": [
+   {
+    "kind": "generalizes",
+    "provenance": [
+     {
+      "anchor": "`v(X) = min_k (k + n·v₂(s_k)) = n·m + j*`",
+      "commit": "52b15676",
+      "date": "2026-10-11",
+      "file": "notes/MOD_FOLD_PLANE_20261011.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.horizon_valuation_reduced",
+    "verified_how": "the reduced-imbalance digit expansion of G'' is this frame applied to one element with fold sums c_j^red"
+   },
+   {
+    "fence": "the same Mobius/up-set parity reading of depth, there in F_2[Z]/(Z^N), here over Z with the 2-adic content as the row",
+    "kind": "kin",
+    "to": "M.depth_theorem"
+   },
+   {
+    "kind": "uses",
+    "to": "M.lucas_criterion"
+   }
+  ],
+  "expr": "pi_i = 1 - zeta^{2^i},  B_k = prod_{i in bits(k)} pi_i (v(B_k) = k, an integral basis):  X = sum_e c_e zeta^e = sum_k (-1)^{|k|} s_k B_k with fold sums s_k = sum_{e superset k} c_e,  v(X) = min_k (k + n v_2(s_k)) = n m + j*;  pi_i^2 = 2 pi_i - pi_{i+1};  equivalently, with m the content and f(x) = sum x^e over the exponents where X/2^m is odd, f = x^a (x + 1)^c h(x), h(1) = 1, and v(X) = n m + c whenever c < n",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "any X in Z[zeta_{2n}], n = 2^M; restated from FOLD_CALCULUS s II and the framework's s105; multiplication in the basis is binary addition with carry pi_{i+1} = pi_i(2 - pi_i), the fold (1 - y)(1 + y) = 1 - y^2; mod 2 (x + 1)^c is Pascal row c, by Lucas the cube prod_{2^j in bits(c)} (1 + x^{2^j}); an accident is a ROW SKIP (the leading pattern cancels mod 2: one turn) or a COLUMN DOUBLING (an extra factor 1 + x^{2^j}; 1 + x^{n/2} = 1 + i is half a turn)",
+  "kind": "IDENTITY",
+  "payoff": "The depth frame in which every later section works: the certificate's 2-adic depth is one binary number, accidents are row skips or column doublings.",
+  "provenance": [
+   {
+    "anchor": "`v(X) = min_k (k + n·v₂(s_k)) = n·m + j*`",
+    "commit": "52b15676",
+    "date": "2026-10-11",
+    "file": "notes/MOD_FOLD_PLANE_20261011.md"
+   },
+   {
+    "anchor": "`π_i² = 2π_i − π_{i+1}`, i.e. `π_{i+1} = π_i(2 − π_i)`",
+    "commit": "52b15676",
+    "date": "2026-10-11",
+    "file": "notes/MOD_FOLD_PLANE_20261011.md"
+   },
+   {
+    "anchor": "`f(x) = x^a·(x + 1)^c·h(x)`,  `h(1) = 1`,  and  `v(G) = n·m + c`  whenever `c < n`",
+    "commit": "96c2ad02",
+    "date": "2026-10-11",
+    "file": "notes/MOD_FOLD_PLANE_20261011.md"
+   },
+   {
+    "anchor": "Only two kinds of accident occur:",
+    "commit": "96c2ad02",
+    "date": "2026-10-11",
+    "file": "notes/MOD_FOLD_PLANE_20261011.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "X": {
+    "range": "Z[zeta_{2n}]",
+    "role": "any element of Z[zeta_{2n}] (the certificate in use)"
+   },
+   "n": {
+    "range": "n = 2^M, the horizon (clock 2n, zeta = zeta_{2n})",
+    "role": "parameter"
+   },
+   "s_k": {
+    "range": "integers",
+    "role": "fold sums"
+   }
+  },
+  "verified_how": "on the page; harnesses experiments/o026mk_lift_margins.py and o026nm_fold_tree_pascal.py (about 2 s each)"
+ },
+ "M.frobenius_lift_octave_law": {
+  "area": "refl4",
+  "edges": [
+   {
+    "fence": "the same carry: the -2 of 2cos 2theta = (2cos theta)^2 - 2; there on P_k(c) mod 4 as the derivative term, here on the point Laurent polynomials with delta explicit",
+    "kind": "kin",
+    "to": "M.lucas_lehmer_fold_law"
+   },
+   {
+    "kind": "uses",
+    "to": "C.witt_cocycle"
+   }
+  ],
+  "expr": "phi(x) = x^2 is a Frobenius lift: phi(P) = P^2 + 2 delta(P), delta(eta) = -1 (eta(x^2) = eta^2 - 2), delta(x_s +- x_t) = -+ x_s x_t;  with H = G/2 = i(Pi - kappa Pi):  H(X^2) = H (Pi + kappa Pi)(X) + 2i (delta Pi - delta kappa Pi)(X) exactly in Z[zeta_{2n}];  at a seed H(X^2) = 0, so H (Pi + kappa Pi) = -2i (delta Pi - delta kappa Pi) (the carry identity);  over Z_2: G(X)^2 = G(X^2) - (1 + i) G_1(X^2) + 2 Delta(X), empty at a seed",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "Laurent polynomials in the points; exact; mod 2 it is the carry-free octave law; fe = max((c + n)/2, c) - 4 with c = v(delta Pi - delta kappa Pi) - 2 v(Pi) is [T] on 12 seed rows (o026mz); +-i is not a Teichmuller point (v(i^2 - i) = n/2), so no Frobenius lift fixes the right angle and the identity gives no recursion at a seed; the route '(Z4) as a characteristic-2 statement about delta P_1' fails (at a seed delta P = -P^2/2)",
+  "kind": "IDENTITY",
+  "payoff": "The lift part is a carry of the fold; the octave law with one carry replaces the false 'seed is a tie A = I B' shortcut.",
+  "provenance": [
+   {
+    "anchor": "`H(X²) = H·(Π + κΠ)(X) + 2i(δΠ − δκΠ)(X)`",
+    "commit": "036e58a2",
+    "date": "2026-10-11",
+    "file": "notes/MOD_FOLD_PLANE_20261011.md"
+   },
+   {
+    "anchor": "`δη = −1`, because `η(x²) = η² − 2`",
+    "commit": "036e58a2",
+    "date": "2026-10-11",
+    "file": "notes/MOD_FOLD_PLANE_20261011.md"
+   },
+   {
+    "anchor": "Over `Z₂`, `G(X)² = G(X²) −",
+    "commit": "11efa7e8",
+    "date": "2026-10-11",
+    "file": "notes/MOD_FOLD_PLANE_20261011.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "G": "O.refl_certificate",
+   "Pi": {
+    "range": "Q(zeta_{2n})",
+    "role": "harmonic product"
+   },
+   "delta": {
+    "range": "delta(eta) = -1",
+    "role": "2-derivation of the Frobenius lift"
+   }
+  },
+  "verified_how": "on the page; harness experiments/o026mz_fold_carry_full_piece.py (about 10 s)"
+ },
+ "M.hidden_excess_half_turn_per_fold": {
+  "area": "refl4",
+  "edges": [],
+  "expr": "ex(X) <= [E_min(T(X)) - E_min(X)] + H_n(X) + B(n_T),  with H_n(X) < n the excess hidden by the folds, half a turn per level   [REFUTED: the half turn per fold is an artifact of the twisted model]",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "fold chain of X down to its first seed T(X) at birth level n_T (or five points); B = the seed birth bound; derived in the twisted carry-free model (framework s179). The energy bracket (telescoping to <= 5n/4 - 64) and the B(n) recursion survive; only H_n is withdrawn",
+  "killed_by": "6a656985",
+  "kind": "INEQUALITY",
+  "payoff": "Do-not-repeat: 'half a turn of excess is hidden per fold'.",
+  "provenance": [
+   {
+    "anchor": "`ex(X) ≤ [E_min(T(X)) − E_min(X)] + H_n(X) + B(n_T)`",
+    "commit": "11efa7e8",
+    "date": "2026-10-11",
+    "file": "notes/MOD_FOLD_PLANE_20261011.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "REFUTED",
+  "status": "DERIV",
+  "superseded_by": "M.twist_free_transfer",
+  "symbols": {
+   "H_n": {
+    "range": "integer",
+    "role": "hidden excess per fold"
+   },
+   "ex(X)": {
+    "range": "integer",
+    "role": "floor excess of a configuration"
+   }
+  },
+  "verified_how": "none -- a model derivation, withdrawn on the page (M24 marker written in 6a656985 after framework s194)",
+  "why_closed": "framework s194: with the twist-free transfer v(G) = n + ord D(q_1 q_2) the fold conserves the excess exactly wherever the transfer holds, so H_n = 0 there; the half turn per fold was an artifact of the twisted model"
+ },
+ "M.hole_norm_is_the_floor": {
+  "area": "refl4",
+  "edges": [
+   {
+    "kind": "refines",
+    "provenance": [
+     {
+      "anchor": "2√2·q₁ = W₊(e₁ + √2) − W₋(e₁ − √2)",
+      "commit": "c657b7d0",
+      "date": "2026-10-11",
+      "file": "notes/MOD_FOLD_PLANE_20261011.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.ladders_are_pell_coordinates",
+    "verified_how": "the Pell coordinates Q_1, Q_2 read as the secant line through the two hole values, with the hole norm factored out"
+   },
+   {
+    "fence": "the deep-hole factors there are the same hole norms c_y = y^2 - 2 that make up the 4N here",
+    "kind": "kin",
+    "to": "K.cyclotomic.five_point_bound_detects_horizon_roots"
+   }
+  ],
+  "expr": "sqrt2 - eta = -x^{-1}(x - zeta_8)(x - zeta_8^7):  v(omega(sqrt2)) = 2N and v(N_sigma omega(sqrt2)) = 4N exactly at a chiral configuration;  with p = q/omega(sqrt2):  G = N_sigma(omega(sqrt2)) B(p, sigma p),  B(p, p') = p_1 p'_2 + p_2 p'_1,  v(G) = 4N + v(B(p, sigma p));  2 sqrt2 q_1 = W_+(e_1 + sqrt2) - W_-(e_1 - sqrt2),  W_+- = omega(+-sqrt2)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "chiral N-point configuration at any level, sigma = the quarter turn sigma_{1+n/2}, omega(Y) the cosine polynomial mod Y^2 - 2; checked exactly at N = 5 (level 32) and N = 7, 9 (level 64) by o026ks; the Pell coordinates are the secant through (sqrt2, W_+) and (-sqrt2, W_-); the 4N of the floor 4N + n + E_min is the hole norm, not an accident",
+  "kind": "IDENTITY",
+  "payoff": "Isolates all the difficulty in n + E_min + excess = the depth of B(p, sigma p): the certificate reads the cosine polynomial only at the hole +-sqrt2.",
+  "provenance": [
+   {
+    "anchor": "`G = N_σ(ω(√2))·B(p, σp)`,   `v(G) = 4N + v(B(p, σp))`",
+    "commit": "c657b7d0",
+    "date": "2026-10-11",
+    "file": "notes/MOD_FOLD_PLANE_20261011.md"
+   },
+   {
+    "anchor": "2√2·q₁ = W₊(e₁ + √2) − W₋(e₁ − √2)",
+    "commit": "c657b7d0",
+    "date": "2026-10-11",
+    "file": "notes/MOD_FOLD_PLANE_20261011.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "B": {
+    "range": "Z[zeta]",
+    "role": "fold-plane bilinear pairing"
+   },
+   "G": "O.refl_certificate",
+   "N": {
+    "range": "number of chiral points, = n_1 of the reflection case; odd >= 5",
+    "role": "parameter"
+   },
+   "omega": {
+    "range": "Z[zeta][Y]/(Y^2 - 2)",
+    "role": "cosine polynomial prod (Y - eta_j) mod Y^2 - 2"
+   }
+  },
+  "verified_how": "on the page; harness experiments/o026ks_hole_fold_plane.py (about 3 s, exact at N = 5/32 and N = 7, 9/64)"
+ },
+ "M.hole_sum_elementary_function": {
+  "area": "refl4",
+  "edges": [
+   {
+    "fence": "both write the certificate as a sum over the points of 2cos-type data; that one over full orbits, this one with cocycle weights at the antipodes",
+    "kind": "kin",
+    "to": "M.refl4_closed_form"
+   }
+  ],
+  "expr": "H_a := sum_{h^{2^a} = -1} W(h) rho_sigma(h) = 2^a M_inf(W) - 2^{a+1} sum_j r_a(sigma_j) W(-sigma_j) w_j,  r_a(sigma) = sigma^{2^a}/(1 + sigma^{2^a}),  w_j = prod_{l != j} (sigma_j + sigma_l)/(sigma_j - sigma_l)  (sum_j w_j = 1 for odd n_1);  pure sum (W = 1): H_a = 2^a sum_j w_j (-i tan(2^{a-1} theta_j)), identically 0 beyond the horizon (2^a >= 2n);  prize certificate: Phi_{n_1} = -(i^{n_1}/8)(prod_j c_j) * 4[Phi_inf - i sum_j w_j tan(2 theta_j) W(-sigma_j)]",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "W a Laurent prefactor of order <= 2 at 0, a >= 2, sigma_j != +-sigma_l (the admissible locus); residue theorem with kernel 2^a z^{2^a - 1}/(z^{2^a} + 1); rho_sigma(h) = prod_j (h - sigma_j)/(h + sigma_j) the holonomy; level 4 is a = 2 and recovers Θ50.1; Phi_inf is a polynomial in integral moments, the right side carries Pell norms c_j (v = 4) in denominators",
+  "kind": "IDENTITY",
+  "payoff": "One elementary function of all certificates, levels and prefactors -- a cocycle-weighted average over the points -- and the exact statement that 'zero when summed to infinity' is Grandi's 1/2.",
+  "provenance": [
+   {
+    "anchor": "H_a := Σ_{h^{2^a}=−1}W(h)ρ_σ(h) = 2^aM_∞(W) − 2^{a+1}Σ_j r_a(σ_j)\\,W(−σ_j)\\,w_j",
+    "commit": "19d5c451",
+    "date": "2026-10-05",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   },
+   {
+    "anchor": "H_a = 2^aΣ_jw_j\\big(1 − 2r_a(σ_j)\\big) = 2^aΣ_jw_j\\frac{1 − σ_j^{2^a}}{1 + σ_j^{2^a}} = 2^a\\big⟨−i\\tan(2^{a−1}θ)\\big⟩_w",
+    "commit": "19d5c451",
+    "date": "2026-10-05",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   },
+   {
+    "anchor": "H = 4\\big[Φ_∞ − i\\,Σ_jw_j\\tan(2θ_j)\\,W(−σ_j)\\big]",
+    "commit": "19d5c451",
+    "date": "2026-10-05",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "Phi": "O.refl_certificate",
+   "W": {
+    "range": "Laurent polynomial",
+    "role": "moment prefactor"
+   },
+   "rho_sigma": {
+    "range": "unit at torsion points",
+    "role": "Cayley holonomy of the configuration"
+   },
+   "w_j": {
+    "range": "i^{n_1-1} prod cot((theta_l - theta_j)/2)",
+    "role": "cocycle weights"
+   }
+  },
+  "verified_how": "on the page (Θ95.1-95.5)"
  },
  "M.horizon_valuation_eisenstein_tree": {
   "area": "refl4",
@@ -612,6 +1954,348 @@
   },
   "verified_how": "symbolic, draft section 100 (1ef353b8); the Pell structure of the chord vector was first seen in draft 52 ('the chord vector is a Pell vector with norm the product of the unpaired doubled cosines')."
  },
+ "M.laurent_threshold_face_resonance": {
+  "area": "refl4",
+  "edges": [
+   {
+    "kind": "refines",
+    "provenance": [
+     {
+      "anchor": "for `n > 2C(n_1)`, an admissible accident forces a relation `γ = α − β ∈ F − F ⊂ [−8, 8]^{n_1}` with `γ·k ≡ 0 \\pmod n`",
+      "commit": "58901d67",
+      "date": "2026-10-05",
+      "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.relation_lattice_dichotomy",
+    "verified_how": "the dichotomy's coset alternative made explicit by Laurent with threshold 2C(n_1), plus the face that must resonate"
+   },
+   {
+    "fence": "that claim says the structure-specific Manin-Mumford route survives; this is that route made explicit above the Laurent horizon",
+    "kind": "kin",
+    "to": "K.cyclotomic.reflection_manin_mumford_route_is_the_structured_one"
+   },
+   {
+    "fence": "the same effective Laurent bound, priced there as hopeless at the prize; here it only fixes a threshold, never computed",
+    "kind": "kin",
+    "to": "L.effective_manin_mumford_for_the_prize"
+   }
+  ],
+  "expr": "n > 2 C(n_1) (C(n_1) = number of isolated torsion points of Z(Phi_{n_1})):  an admissible accident sigma^0 lies on a positive-dimensional torsion coset D subset Z(Phi), a face F of Newt(Phi) with edges in Lambda_D tensor R has Phi_F(sigma^0) = 0 antipodally balanced, hence k has a short relation gamma = alpha - beta in F - F subset [-8,8]^{n_1} with gamma.k = 0 mod n (character +-1, a parent-level relation);  corollary: (Core_2) holds at every admissible k whose short relations all have character +-i",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "n > 2 C(n_1); C(n_1) finite by Laurent (Manin-Mumford for tori), effective by Aliev-Smyth but not computed -- generic effective bounds are far beyond any horizon of interest (L.effective_manin_mumford_for_the_prize); the Galois orbit of an accident has n/2 torsion zeros; the top face is excluded (never balanced at admissible points), so the resonant face is a deeper one of the F_1 / F_inf family; horizons below the threshold are finitely many per n_1 (link L7)",
+  "kind": "IDENTITY",
+  "payoff": "Recasts every accident above the Laurent threshold as a face resonance with a parent-level relation and closes the character-+-i-only types there.",
+  "provenance": [
+   {
+    "anchor": "for `n > 2C(n_1)`, an admissible accident forces a relation `γ = α − β ∈ F − F ⊂ [−8, 8]^{n_1}` with `γ·k ≡ 0 \\pmod n`",
+    "commit": "58901d67",
+    "date": "2026-10-05",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   },
+   {
+    "anchor": "for `n > 2C(n_1)`, (Core₂) holds at every admissible `k` all of whose short relations have character `±i`",
+    "commit": "58901d67",
+    "date": "2026-10-05",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   },
+   {
+    "anchor": "**L4** `[P]` (Θ76.1, Θ85.4).",
+    "commit": "9739a990",
+    "date": "2026-10-06",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "C(n_1)": {
+    "range": "finite integer, not computed",
+    "role": "isolated torsion zeros of Phi_{n_1}"
+   },
+   "F": {
+    "range": "face of Newt(Phi_{n_1})",
+    "role": "face of the Newton polytope exposed by the coset"
+   },
+   "Phi": "O.refl_certificate",
+   "k": "O.refl_configuration"
+  },
+  "verified_how": "on the page (Θ85.4, using Θ76.1 and Lam-Leung balance Θ76.5); link L4 of Θ115"
+ },
+ "M.lift_change_lemma": {
+  "area": "refl4",
+  "edges": [
+   {
+    "kind": "uses",
+    "to": "M.odd_part_lemma"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "f4270f22",
+    "file": "experiments/o026mn_byte_form_lift_change.py",
+    "kind": "COMPUTATION",
+    "measures": "single-lift differences v(G^L - G^{L+a}) against the bound",
+    "null": "none: any violation refutes the inequality",
+    "scale": "320,320 single-lift differences at 64 (715 representatives x 128 lifts) and 4,480 at 128 (scratch census_lifts64.py, census_lifts128.py)",
+    "verdict": "no violation; equality on 76,800 at 64; every increase under a single lift at 64 is an F_2 tie"
+   }
+  ],
+  "expr": "v(G^L - G^{L + a}) >= 4N + 2n + min( E_min, min_{S containing a} (E(S) - nu_max(a; S)) ),  nu_max(a; S) = max_{b in S} 2^{v_2(k_a - k_b)};  hence no lift changes fe while fe < n/2, and lifting a point without a quarter-turn partner changes nothing while fe < 3n/4",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "any level; lifting a inverts the cross weights at a (K^-2 - 1 has valuation 2n - 2nu >= n) and moves G(S), S containing a, by relative depth >= n - nu_max(a; S). Proved on the page GIVEN the framework's section-114 step 2, which the M23 review downgrades to [T] (a mod-2 argument applied to U = G5/Vand, not a polynomial) -- hence MEASURED here; trichotomy for G' = G - 2O_D: deeper / shallower / an F_2 tie that deepens G",
+  "kind": "INEQUALITY",
+  "payoff": "Where a lift can act: only at relative depth n - nu_max, so the lift part lives in the first turn above the floor.",
+  "provenance": [
+   {
+    "anchor": "`v(G^L − G^{L⊕a}) ≥ 4N + 2n + min(E_min, min_{S∋a}(E(S) − ν_max(a; S)))`",
+    "commit": "f4270f22",
+    "date": "2026-10-11",
+    "file": "notes/MOD_FOLD_PLANE_20261011.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "MEASURED",
+  "symbols": {
+   "G": "O.refl_certificate",
+   "L": {
+    "range": "{0,1}^N",
+    "role": "lift pattern"
+   },
+   "N": {
+    "range": "number of chiral points, = n_1 of the reflection case; odd >= 5",
+    "role": "parameter"
+   },
+   "a": {
+    "range": "index",
+    "role": "the lifted point"
+   }
+  },
+  "verified_how": "proof on the page modulo one [T] input; harness experiments/o026mn_byte_form_lift_change.py (about 15 s)"
+ },
+ "M.lift_part_cap_grows_with_pairs": {
+  "area": "refl4",
+  "edges": [],
+  "expr": "u <= (p - 1) n/2 + 4  (p = number of quarter-turn pairs)   [SUPERSEDED: extrapolated from two maxima; not uniform in N]",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "seeds, as first proposed in M21 from the two-pair and three-pair maxima at 64; at N = 9 the four-pair seeds have u = 0, so a bound growing with p is the wrong shape",
+  "killed_by": "61f059c7",
+  "kind": "INEQUALITY",
+  "payoff": "Do-not-repeat: lift-part bounds that grow with the number of pairs.",
+  "provenance": [
+   {
+    "anchor": "`u ≤ (p − 1)·n/2 + 4`.",
+    "commit": "f4270f22",
+    "date": "2026-10-11",
+    "file": "notes/MOD_FOLD_PLANE_20261011.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "SUPERSEDED",
+  "status": "CONJ",
+  "superseded_by": "M.lift_part_order_bound",
+  "symbols": {
+   "p": {
+    "range": "integer",
+    "role": "number of quarter-turn pairs"
+   },
+   "u": {
+    "range": "nonnegative integer",
+    "role": "lift part"
+   }
+  },
+  "verified_how": "none -- extrapolated from two maxima, retracted on the page (review M23)",
+  "why_closed": "M23 review: extrapolated from two maxima; four-pair seeds at N = 9 have u = 0; replaced by u <= e n/2 + 4, e = (5 - s)/2, uniform in N"
+ },
+ "M.lift_part_order_bound": {
+  "area": "refl4",
+  "edges": [
+   {
+    "kind": "supersedes",
+    "provenance": [
+     {
+      "anchor": "`u ≤ e·n/2 + 4`  at a seed's birth,  with `e = (5 − s)/2 ∈ {1, 2}`.",
+      "commit": "61f059c7",
+      "date": "2026-10-11",
+      "file": "notes/MOD_FOLD_PLANE_20261011.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.lift_part_cap_grows_with_pairs",
+    "verified_how": "M23 replaces M21's pair-count cap with the order-of-zero cap"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "f4270f22",
+    "file": "experiments/o026mo_lift_law_128.py",
+    "kind": "COMPUTATION",
+    "measures": "lift part u = fe - sk over two-pair seeds at every lift",
+    "null": "none: exhaustive census, any u above the cap refutes",
+    "scale": "all 10,920 two-pair Galois representatives x 128 lifts = 1,397,760 certificates at 128 (scratch census2p.py, ~8 min on five processes); 715 representatives x 128 lifts at 64",
+    "verdict": "max u = 68 = n/2 + 4 at 128 (W = 72 band); 68 = n + 4 at 64 on the orbit only; u = 0 off the equality bands"
+   }
+  ],
+  "expr": "u <= e n/2 + 4 at a seed's birth,  e = (5 - s)/2 in {1, 2}:  lemma (U) u <= n + 4 uniformly in N;  observed 0 <= u <= n + 4 in all data",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "seeds; assumes the shallow orientation sits at order e + 1 whenever u > 0 ([M] 40/40); concerns even ties only; zero-pair transients (u up to 92 at 128) are not seeds and are carried by the induction. Table: e = 1: N = 7 at 64 max u 28, at 128 max u 68 = n/2 + 4 (W = 72 band), N = 9 at 64 max u 12; e = 2: N = 7 at 64 max u 68 = n + 4 (section-110 orbit), at 128 max 36, N = 9 at 64 max 0",
+  "kind": "INEQUALITY",
+  "payoff": "Reduces lemma (U) to the single wall statement (W) and makes it uniform in N.",
+  "provenance": [
+   {
+    "anchor": "`u ≤ e·n/2 + 4`  at a seed's birth,  with `e = (5 − s)/2 ∈ {1, 2}`.",
+    "commit": "61f059c7",
+    "date": "2026-10-11",
+    "file": "notes/MOD_FOLD_PLANE_20261011.md"
+   },
+   {
+    "anchor": "**The bound.** `max u = 68 = n/2 + 4` (on `W = 72`",
+    "commit": "f4270f22",
+    "date": "2026-10-11",
+    "file": "notes/MOD_FOLD_PLANE_20261011.md"
+   },
+   {
+    "anchor": "Across them, `0 ≤ u ≤ n + 4`.",
+    "commit": "f4270f22",
+    "date": "2026-10-11",
+    "file": "notes/MOD_FOLD_PLANE_20261011.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "CONJ",
+  "symbols": {
+   "G": "O.refl_certificate",
+   "e": {
+    "range": "{1, 2}",
+    "role": "order of the seed's zero"
+   },
+   "u": {
+    "range": "nonnegative integer",
+    "role": "lift part fe - sk"
+   }
+  },
+  "verified_how": "none as a proof (an extrapolation); harness experiments/o026mt_opening_of_exact_zero.py asserts the table"
+ },
+ "M.linked_pair_reduces_to_f_inf": {
+  "area": "refl4",
+  "edges": [
+   {
+    "kind": "uses",
+    "to": "M.closed_face_family"
+   }
+  ],
+  "expr": "gamma = e_j + 3 e_l in T with character chi = i^{2(k_j + 3 k_l)/n}:  chi in {i, -1, -i}  =>  the pair (j, l) is loose (S contains (t^{-3}, t)), so (Core_2) at n_1 - 2 gives Phi(sigma^0) != 0;  chi = 1  =>  along w = e_l - 3 e_j the top harmonic of Phi(sigma^0 e^{i w phi}) is i F_inf(R^0) on the other n_1 - 2 points, so F_inf(R^0) != 0 => Phi(sigma^0) != 0",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "n_1 >= 7, no other short relation involving j or l; chi = 1 iff k_j + 3 k_l = 0 mod 2n, the one case where the degenerate point lands on a hole -- exactly where the hole proviso of the loose-pair induction fails; exponents (4,-4) absent and (3,-4) present uniquely (coefficient 15) in the wave's top harmonic",
+  "kind": "IDENTITY",
+  "payoff": "The first charged relation becomes either a closed case or a statement about the deep face form of n_1 - 2 points.",
+  "provenance": [
+   {
+    "anchor": "for `χ ∈ \\{i, −1, −i\\}` the pair is loose and Θ75.4 proves (Core₂) at `σ^0` from (Core₂) at `n_1 − 2`",
+    "commit": "3aa36714",
+    "date": "2026-10-05",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   },
+   {
+    "anchor": "a linked pair of trivial character and no other relation on the pair: `𝔉_∞(R^0) ≠ 0 ⟹ Φ_{n_1}(σ^0) ≠ 0`",
+    "commit": "3aa36714",
+    "date": "2026-10-05",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "F_inf": {
+    "range": "Z[zeta]",
+    "role": "deep face form"
+   },
+   "Phi": "O.refl_certificate",
+   "T": "O.refl_relation_type",
+   "k": "O.refl_configuration",
+   "w": {
+    "range": "integer vector",
+    "role": "motion direction in Lambda_T^perp"
+   }
+  },
+  "verified_how": "on the page (Θ82.1-82.2)"
+ },
+ "M.lucas_divisibility_angle_rule": {
+  "area": "refl4",
+  "edges": [
+   {
+    "kind": "uses",
+    "to": "M.lucas_criterion"
+   },
+   {
+    "fence": "the same Lucas up-set parity deciding a depth, there in F_2[Z]/(Z^N), here for the certificate's committee units",
+    "kind": "kin",
+    "to": "M.depth_theorem"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "fcff0874",
+    "file": "experiments/o026lw_lucas_divisibility_angle.py",
+    "kind": "COMPUTATION",
+    "measures": "skeleton predicted by the binary rule against the certificate's computed skeleton",
+    "null": "none: exhaustive comparison at one horizon, any mismatch refutes the rule",
+    "scale": "all 11,440 seven-class sets at horizon 64 (scratch lucasrule.py, 316 s) and 100 sets at 128 including skeleton 92 = 3n/4 - 4 on dilated octagons",
+    "verdict": "agreement on 11,440 of 11,440 at 64 and 100 of 100 at 128"
+   }
+  ],
+  "expr": "eta_a - eta_b = (x_a - x_b)(1 - 1/(x_a x_b)) = +- x_b (x^{k_a - k_b} - 1)(x^{-(k_a + k_b)} - 1)  (divisibility x angle);  writing each committee as pi^{E(S)} times its ten chord units and expanding (1 + pi)^m = sum_{j subset m} pi^j mod 2 (Lucas), the skeleton is the first power of pi above the floor hit an odd number of times",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the characteristic-2 model, exact below 3n/4 above the floor (the window containing every observed skeleton); lift-independent (a lift multiplies by (1 + pi)^n = 1 mod 2); computed with integers and carry-less products only; the lift part u is the same construction one binary digit up (binomials mod 4) [D]",
+  "kind": "IDENTITY",
+  "payoff": "The skeleton of every accident at every level tested is read off the binary digits of the differences (divisibility) and sums (angle) alone.",
+  "provenance": [
+   {
+    "anchor": "`η_a − η_b = (x_a − x_b)(1 − 1/(x_ax_b)) = ± x_b·(x^{k_a − k_b} − 1)·(x^{−(k_a + k_b)} − 1)`",
+    "commit": "fcff0874",
+    "date": "2026-10-11",
+    "file": "notes/MOD_FOLD_PLANE_20261011.md"
+   },
+   {
+    "anchor": "**the skeleton is the first power of `π` above the floor that is hit an odd number",
+    "commit": "fcff0874",
+    "date": "2026-10-11",
+    "file": "notes/MOD_FOLD_PLANE_20261011.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "MEASURED",
+  "symbols": {
+   "G": "O.refl_certificate",
+   "sk": {
+    "range": "nonnegative integer",
+    "role": "skeleton"
+   },
+   "x": {
+    "range": "(1 + pi)^k",
+    "role": "a point zeta^k"
+   }
+  },
+  "verified_how": "the chord factorisation is an identity on the page; the rule is checked, not derived: harness experiments/o026lw_lucas_divisibility_angle.py (about 15 s)"
+ },
  "M.lucas_lehmer_fold_law": {
   "area": "refl4",
   "edges": [
@@ -727,6 +2411,197 @@
   },
   "verified_how": "symbolic, a telescoping product; Lucas note L15.3. It is draft 66.4's binary geometric series 1 + 2 + ... + n/2 = n - 1 read in the horizon field (divide by 8)."
  },
+ "M.mixed_term_depth": {
+  "area": "refl4",
+  "edges": [
+   {
+    "kind": "uses",
+    "to": "M.ladders_are_pell_coordinates"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "96c2ad02",
+    "file": "experiments/o026nm_fold_tree_pascal.py",
+    "kind": "COMPUTATION",
+    "measures": "v(M) and ord M_flat against 2n + 28 + 2 d_l + 2 d",
+    "null": "none: exact identity checked row by row",
+    "scale": "every lifted two-pair equality seed: 112 rows at 64 and 2,768 at 128 (cousins and octagons)",
+    "verdict": "exact on all rows; deviations -8, +8, +24 occur only on non-equality seeds (u = 0)"
+   }
+  ],
+  "expr": "two-pair seed split G = O_a + O_b + M:  v(M) = 2n + 28 + 2 d_l(F) + 2 d(F)  (F the folded five-point set, d_l its leading pair depth, d the depth of its folded Pell coordinate);  M/2 = i^N M_flat (mod 2), M_flat the carry-free second difference of D(q_1 q_2) over the four corners;  so (W*) reads fe <= 3n/2 + 2 d_l + 2 d - E(F), with E_min = E(F)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "two-pair seeds at skeleton W - 4, every lift; the reduction to the folded set is [P] in characteristic 2 (the four committees taking one point of each pair share one chord-level profile); in the true ring it rests on (T194^2) 'half the mixed term is carry-free' [C]; in the carry-free model the folded Pell law d >= min(E(r), d_l + 2 e_min, 2 d_l) proves the mixed wall (R) v(M) > floor + 3n/4 for octagons with margin >= 16; (R) fails on cousins at leading order",
+  "kind": "IDENTITY",
+  "payoff": "Every depth in a two-pair seed is a five-point quantity of the folded configuration: the fold recursion for seven points ends after one fold, at a five-point set where the five-point law leaves no accidents.",
+  "provenance": [
+   {
+    "anchor": "`v(M) = 2n + 28 + 2d_l(F) + 2d(F)`",
+    "commit": "edd44fa3",
+    "date": "2026-10-11",
+    "file": "notes/MOD_FOLD_PLANE_20261011.md"
+   },
+   {
+    "anchor": "`fe ≤ 3n/2 + 2d_l + 2d − E(F)`",
+    "commit": "edd44fa3",
+    "date": "2026-10-11",
+    "file": "notes/MOD_FOLD_PLANE_20261011.md"
+   },
+   {
+    "anchor": "**`d ≥ min(E(r), dl + 2e_min, 2dl)`**",
+    "commit": "edd44fa3",
+    "date": "2026-10-11",
+    "file": "notes/MOD_FOLD_PLANE_20261011.md"
+   },
+   {
+    "anchor": "(T194²) half the mixed term is carry-free",
+    "commit": "96c2ad02",
+    "date": "2026-10-11",
+    "file": "notes/MOD_FOLD_PLANE_20261011.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "MEASURED",
+  "symbols": {
+   "F": {
+    "range": "pairs collapsed to leaders",
+    "role": "folded five-point set"
+   },
+   "G": "O.refl_certificate",
+   "M": {
+    "range": "Z[zeta]",
+    "role": "mixed term of the two-pair split"
+   }
+  },
+  "verified_how": "harness experiments/o026nd_mixed_square_one_fold.py (about 2 s) and o026nm (about 2 s); exact on every row; the carry-free reduction on the page"
+ },
+ "M.mod4_collision_criterion_for_phi": {
+  "area": "refl4",
+  "edges": [],
+  "expr": "Q_k = kappa(n_1) - 2 c_k (mod 4)  and  c_k != kappa(n_1)/2 (mod 2) => Phi_{n_1}(k) != 0   [EMPTY as written: Phi = 2G'', so kappa = c_k = 0 and Q_k = 0 mod 4 for every k]",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "as first stated for Phi (Θ80.3); kappa = number of odd coefficients of Phi_{n_1}, c_k = colliding pairs of odd monomials in the parent fold. Withdrawn on the page by Θ81.3: every d(r) is even because Phi = 2 G'' with G'' in Z[zeta]",
+  "killed_by": "373152ee",
+  "kind": "IDENTITY",
+  "payoff": "Do-not-repeat: normalise to the primitive certificate G'' before any odd-square or mod-4 argument.",
+  "provenance": [
+   {
+    "anchor": "Q_k ≡ κ(n_1) − 2c_k \\pmod 4`,  and  `c_k ≢ κ(n_1)/2 \\pmod 2 ⟹ Q_k ≢ 0 \\pmod 4 ⟹ Φ_{n_1}(k) ≠ 0`",
+    "commit": "2d7187ed",
+    "date": "2026-10-05",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "SUPERSEDED",
+  "status": "PROVED",
+  "superseded_by": "M.mod4_collision_criterion_primitive",
+  "symbols": {
+   "Phi": "O.refl_certificate",
+   "Q_k": {
+    "range": "nonnegative integer",
+    "role": "Parseval integer"
+   },
+   "k": "O.refl_configuration"
+  },
+  "verified_how": "on the page, then withdrawn on the page (Θ81.3, 373152ee)",
+  "why_closed": "Θ81.3: Phi = 2G'' with G'' in Z[zeta], so every d(r) is even, kappa = c_k = 0 and the congruence decides nothing ('empty as written'); the corrected criterion is on Q''_k = Q_k/4"
+ },
+ "M.mod4_collision_criterion_primitive": {
+  "area": "refl4",
+  "edges": [
+   {
+    "kind": "supersedes",
+    "provenance": [
+     {
+      "anchor": "is empty as written, because `κ = 0` and `c_k = 0` for `Φ`",
+      "commit": "373152ee",
+      "date": "2026-10-05",
+      "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.mod4_collision_criterion_for_phi",
+    "verified_how": "Θ81.3 withdraws Θ80.3 on the page and restates it for G''"
+   },
+   {
+    "fence": "same mechanism (Galois energy parity = unit at the ramified prime) one digit further, in the reflection certificate",
+    "kind": "kin",
+    "to": "K.cyclotomic.the_galois_energy_and_the_ramified_residue_are_one"
+   }
+  ],
+  "expr": "Q''_k := Q_k/4 = sum_r (d(r)/2)^2 = kappa''(n_1) - 2 c''_k (mod 4);  c''_k != kappa''(n_1)/2 (mod 2)  =>  G''(k) != 0",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "primitive certificate G'' = Phi/2, any admissible k; kappa''(n_1) = number of odd coefficients of G''_{n_1} (even, Θ54.3), c''_k = number of colliding pairs of odd monomials of G'' in the parent fold; odd squares are 1 mod 8 and d/2 mod 2 is the parent fold of G'' mod 2; silent where v_pi(G''(k)) >= n (all coordinates of G''(k) even), as it must be",
+  "kind": "IDENTITY",
+  "payoff": "The correct first digit of the Galois energy: a collision-count parity decides nonvanishing in half the cases where the certificate is shallower than one turn.",
+  "provenance": [
+   {
+    "anchor": "Q''_k ≡ κ''(n_1) − 2c''_k \\pmod 4`, and `c''_k ≢ κ''(n_1)/2 \\pmod 2 ⟹ G''(k) ≠ 0`** `[P]`",
+    "commit": "373152ee",
+    "date": "2026-10-05",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "G''": "O.refl_certificate",
+   "Q''_k": {
+    "range": "nonnegative integer",
+    "role": "Parseval integer of the primitive certificate"
+   },
+   "k": "O.refl_configuration"
+  },
+  "verified_how": "on the page (Θ81.3)"
+ },
+ "M.naive_tie_lemma": {
+  "area": "refl4",
+  "edges": [
+   {
+    "fence": "the local tie bound that fails, beside the global half-turn cap that holds on all data",
+    "kind": "kin",
+    "to": "M.W_star_seed_cap"
+   }
+  ],
+  "expr": "two tied partial sums of the open-pair decomposition cancel at most n/2 past the tie   [REFUTED: fails on 684 of 3,850 two-pair and 228 of 2,428 three-pair ties at 64]",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "seeds at 64, as proposed in M26 as the uniform-in-N tie lemma; on the orbit at the lift of 33, Delta_AT + Delta_BT and Delta_AB + Delta_ABT tie at floor + 72 and G lands at 112, 40 past the tie",
+  "killed_by": "863cb0bc",
+  "kind": "INEQUALITY",
+  "payoff": "Do-not-repeat: a local tie bound of n/2 is false; only the global (W*) holds on the data.",
+  "provenance": [
+   {
+    "anchor": "**a tie lemma**: whenever two layers of the open-pair decomposition tie",
+    "commit": "edd44fa3",
+    "date": "2026-10-11",
+    "file": "notes/MOD_FOLD_PLANE_20261011.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "REFUTED",
+  "status": "CONJ",
+  "symbols": {
+   "Delta_J": {
+    "range": "Z[zeta]",
+    "role": "open-pair pieces"
+   },
+   "G": "O.refl_certificate"
+  },
+  "verified_how": "refuted by enumeration of the ties at 64 (harness experiments/o026nh_corner_identities.py, lane L3)",
+  "why_closed": "M27 claim 3: fails on 684 of 3,850 two-pair and 228 of 2,428 three-pair ties at 64; what holds [T] is (W*) itself on all 4,095 certificates at 64"
+ },
  "M.newton_polytope_face_lemma": {
   "area": "refl4",
   "edges": [
@@ -757,6 +2632,18 @@
     "commit": "c27aef4a",
     "date": "2026-10-04",
     "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   },
+   {
+    "anchor": "If `Φ_{n_1}` vanishes on `C_T`, some edge direction of `\\text{Newt}(Φ_{n_1})` lies in `Λ_T ⊗ ℚ`.",
+    "commit": "d90385ae",
+    "date": "2026-10-05",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   },
+   {
+    "anchor": "`\\operatorname{in}_w(Φ|_{C_T}) = (\\operatorname{in}_wΦ)|_{C_T}`",
+    "commit": "d90385ae",
+    "date": "2026-10-05",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
    }
   ],
   "read_depth": "NOTE",
@@ -778,6 +2665,345 @@
    }
   },
   "verified_how": "symbolic, theorems lane Theta11 (c27aef4a), nothing computed; the vertices of the Pell polytopes of Q_1, Q_2 derived by hand there."
+ },
+ "M.octave_dilation_on_classes": {
+  "area": "refl4",
+  "edges": [
+   {
+    "fence": "the same intertwining of the power map with a dilation, there on the affine branch's fibre values, here on configuration classes",
+    "kind": "kin",
+    "to": "M.galois_dilation_intertwines_with_the_power_map"
+   }
+  ],
+  "expr": "D: k -> k^2 mod 4n (level n -> 2n):  v_2(k^2 - k'^2) = v_2(k - k') + 1 for odd k, k' (every chord valuation doubles) and quarter-turn pairs map to quarter-turn pairs with their orientations;  up to Galois the image of D is exactly the configurations whose class differences are all 0 mod 8;  sk(DX) = 2 sk(X) + 4 on equality seeds",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the valuation doubling and the image are [P]; the skeleton law is [T] (56/56 equality seeds at 64, o026my); individual lift parts do not simply double (D swaps deep and shallow handedness on all 24 level-64 octagons); D is squaring, the fold-adjoint on classes, NOT the unfold k -> 2k - 1 of M4; each octave has its own new seeds -- among two-pair seeds one new family per pair scale, log2 n - 4 in all",
+  "kind": "IDENTITY",
+  "payoff": "B(n) <= max(2B(n/2) + 4, B_new(n)): only the seeds new at their level need a direct bound.",
+  "provenance": [
+   {
+    "anchor": "Let `D` send `k` at level `n` to `k² mod 4n` at level `2n`",
+    "commit": "11efa7e8",
+    "date": "2026-10-11",
+    "file": "notes/MOD_FOLD_PLANE_20261011.md"
+   },
+   {
+    "anchor": "Among two-pair seeds there is one new family per pair scale, `log₂ n − 4` in all.",
+    "commit": "036e58a2",
+    "date": "2026-10-11",
+    "file": "notes/MOD_FOLD_PLANE_20261011.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "D": {
+    "range": "level n -> 2n",
+    "role": "octave dilation on classes"
+   },
+   "k": "O.refl_configuration",
+   "sk": {
+    "range": "integer",
+    "role": "skeleton"
+   }
+  },
+  "verified_how": "on the page; harness experiments/o026my_open_pairs_and_octave.py (about 25 s)"
+ },
+ "M.odd_part_lemma": {
+  "area": "refl4",
+  "edges": [
+   {
+    "fence": "the sheet lifts there are the Walsh-Hadamard transform of all components at once; here one coordinate at a time, with the fibre norm",
+    "kind": "kin",
+    "to": "M.exact_fold_sheet_hadamard"
+   }
+  ],
+  "expr": "G = E_a + O_a (even / odd in x_a); the lift of a gives E_a - O_a:  G(L) - G(L + a) = 2 O_a,  v(G(L)) + v(G(L + a)) = v(G(x_a) G(-x_a))  (the one-point fibre norm, a function of x_a^2);  if the two lifts differ in depth, the shallower sits exactly at n + v(O_a)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "any configuration, any lift cube L, any single point a; recasts lemma (U): u(L) <= [v(G(x_a) G(-x_a)) - 2(floor + skeleton)] - u(L + a) given u >= 0 ([T]); on two-pair octagons at 64 each pair point's fibre norm has the same depth for all lifts of the others (M18's handedness law = toggling between the two members of a fixed fibre)",
+  "kind": "IDENTITY",
+  "payoff": "Where a single lift can act: the deeper lift of a point is a further cancellation of its even part against its odd part.",
+  "provenance": [
+   {
+    "anchor": "`G(L) − G(L ⊕ a) = 2O_a`,   `v(G(L)) + v(G(L ⊕ a)) = v(G(x_a)·G(−x_a))`",
+    "commit": "52b15676",
+    "date": "2026-10-11",
+    "file": "notes/MOD_FOLD_PLANE_20261011.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "G": "O.refl_certificate",
+   "L": {
+    "range": "{0,1}^N",
+    "role": "a lift pattern (sign choice of every point)"
+   },
+   "a": {
+    "range": "index",
+    "role": "one point"
+   }
+  },
+  "verified_how": "on the page; harness experiments/o026mk_lift_margins.py (about 2 s)"
+ },
+ "M.odd_rung_stone": {
+  "area": "refl4",
+  "edges": [
+   {
+    "fence": "same lattice of relations of k; the dichotomy bounds its index, the stone weights its vectors by characters -- no deduction between them",
+    "kind": "kin",
+    "to": "M.relation_lattice_dichotomy"
+   },
+   {
+    "fence": "both compute a Galois-orbit mean square; that one in the wall-pair ring Z[z]/(z^h+1) mod the ramified prime, this one exactly over the odd rung",
+    "kind": "kin",
+    "to": "M.parseval_is_the_ramified_residue"
+   }
+  ],
+  "expr": "sum_{m odd mod 2n} e(m a/2n) = n (-1)^{a/n} [n | a];  hence  sum_{m odd} psi(m k/2n) = n sum_{alpha in Lambda_n(k)} (-1)^{alpha.k/n} psihat(alpha),  Lambda_n(k) = {alpha in Z^{n_1} : alpha.k = 0 mod n}",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "n = 2^M, any k in Z^{n_1}, psi a trigonometric polynomial or L^1 function on T^{n_1}; exact at finite horizon, no error term and no limit: the alpha = 0 term is the equidistribution main term n int psi, every other term is a collision (a relation of k). Restated as the base lemma of Θ62-63 and of the exact accident ledger Θ97.2",
+  "kind": "IDENTITY",
+  "payoff": "The relation lattice is the only obstruction to equidistribution of the Galois orbit; Parseval on the rung, the concentration theorem and the exact accident ledger all follow from it.",
+  "provenance": [
+   {
+    "anchor": "Σ_{m \\text{ odd} \\bmod 2n}e(ma/2n) = n·(−1)^{a/n}[n \\mid a]",
+    "commit": "48d82b33",
+    "date": "2026-10-05",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   },
+   {
+    "anchor": "There is no Riemann hypothesis to invoke for the orbit",
+    "commit": "83490551",
+    "date": "2026-10-06",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "Lambda_n(k)": {
+    "range": "sublattice of Z^{n_1}",
+    "role": "relation lattice"
+   },
+   "k": "O.refl_configuration",
+   "n": {
+    "range": "n = 2^M, the horizon (clock 2n, zeta = zeta_{2n})",
+    "role": "parameter"
+   },
+   "psi": {
+    "range": "trigonometric polynomial / L^1 on T^{n_1}",
+    "role": "test function"
+   }
+  },
+  "verified_how": "on the page (Weyl sum of the odd rung, three lines); no harness -- the lane is symbolic"
+ },
+ "M.open_pair_decomposition": {
+  "area": "refl4",
+  "edges": [
+   {
+    "kind": "uses",
+    "to": "C.exact_zero_opening"
+   }
+  ],
+  "expr": "G = sum_J Delta_J,  Delta_J = sum_{K subset J} (-1)^{|J \\ K|} G_K  (G_K: the pairs outside K closed into diameters);  Delta_J = 0 for |J| < e;  for |J| = e, Delta_J = G_J = (prod of the closed pairs' -h^2) x one five-point certificate, at its exact depth 28 + n + E at every lift;  flipping an open pair's orientation moves a minimal Delta_J by exactly n/2, flipping a closed pair does not move it",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "seeds, any N, any level (inclusion-exclusion); Delta_J vanishes whenever a pair of J is closed, so it carries one opening of depth n/2 per open pair; 384/384 orientation flips on the section-110 orbit (o026my). The right grading of the expansion around the exact zero is the number of open pairs, each worth half a turn, not the Taylor degree; the depths of pieces beyond |J| = e are NOT pinned ('each closing step costs half a turn' retracted in M25)",
+  "kind": "IDENTITY",
+  "payoff": "Fixes the grading in which the seed bound (W*) is stated; every floor excess of the deepest level-64 family is a piece depth or an orientation layer.",
+  "provenance": [
+   {
+    "anchor": "`G = Σ_J Δ_J` exactly (inclusion–exclusion)",
+    "commit": "11efa7e8",
+    "date": "2026-10-11",
+    "file": "notes/MOD_FOLD_PLANE_20261011.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "Delta_J": {
+    "range": "Z[zeta]",
+    "role": "open-pair piece"
+   },
+   "G": "O.refl_certificate",
+   "J": {
+    "range": "subset of the p pairs",
+    "role": "set of open quarter-turn pairs"
+   }
+  },
+  "verified_how": "on the page; harness experiments/o026my_open_pairs_and_octave.py (about 25 s)"
+ },
+ "M.pell_coordinates_nonzero_at_odd_counts": {
+  "area": "refl4",
+  "edges": [
+   {
+    "kind": "refines",
+    "provenance": [
+     {
+      "anchor": "hence `a, b, ã, b̃ ≠ 0` at every admissible configuration with an odd number of points",
+      "commit": "a22b94f1",
+      "date": "2026-10-05",
+      "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.ladders_are_pell_coordinates",
+    "verified_how": "exact valuations of the Pell coordinates at odd admissible configurations"
+   }
+  ],
+  "expr": "for m odd admissible points:  v_pi(b) = 2m,  v_pi(a) = 2m - 2  (same for b~, a~), hence a, b, a~, b~ != 0;  u = L_+/L_- = 1 mod pi^{n/2 - 2}",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "odd number of admissible points, n > 4; each 1/y_j = pi^{-2} times a unit = 1 mod pi, so v(sum_j 1/y_j) = -2; Pell blocks n - 4 apart (Θ57). Even counts (the facet F_1) stay open because the secant sum can cancel",
+  "kind": "IDENTITY",
+  "payoff": "Removes the Pell-coordinate degeneracy, so the core is exactly the corner-form statement at odd counts and F_inf has all four Pell factors nonzero.",
+  "provenance": [
+   {
+    "anchor": "hence `a, b, ã, b̃ ≠ 0` at every admissible configuration with an odd number of points",
+    "commit": "a22b94f1",
+    "date": "2026-10-05",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "a,b": {
+    "range": "Z[zeta]",
+    "role": "Pell coordinates prod(sqrt2 + y_j) = b + sqrt2 a"
+   },
+   "k": "O.refl_configuration",
+   "pi": {
+    "range": "pi = zeta - 1, v(pi) = 1, v(2) = n",
+    "role": "uniformiser"
+   }
+  },
+  "verified_how": "on the page (Θ94.3)"
+ },
+ "M.pell_ladder_transfer_matrix": {
+  "area": "refl4",
+  "edges": [
+   {
+    "kind": "refines",
+    "provenance": [
+     {
+      "anchor": "M(y) = \\begin{pmatrix}−y & 1\\\\ 2 & −y\\end{pmatrix} = −y\\,I + J",
+      "commit": "3f0342aa",
+      "date": "2026-10-06",
+      "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.ladders_are_pell_coordinates",
+    "verified_how": "matrix form of the Pell ladder: the coordinates as a transfer product"
+   },
+   {
+    "fence": "the Pell norm b^2 - 2a^2 = prod c_j is the determinant of the ladder; Graeffe is the same norm form with 2 replaced by t^2",
+    "kind": "kin",
+    "to": "M.graeffe"
+   }
+  ],
+  "expr": "(a, b)^T = M(y_{n_1}) ... M(y_1) (0, 1)^T,  M(y) = [[-y, 1], [2, -y]] = -y I + J,  J^2 = 2I,  det M(y) = y^2 - 2 = c_y;  G = (a, b) E_y S E_z^T (a~, b~)^T,  E_y = [[e_1, e_3], [1, e_2]],  S = [[2(n_1 - 1), 1], [1, 0]],  det(E_y S E_z^T) = -alpha_1^y alpha_1^z,  alpha_1 = e_3(R) = p_3(R)/3 for R = y u {-e_1} (the skewness of the configuration re-centred at its centroid)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "all odd n_1; the M(y) commute, with common eigenvectors on the light cone a/b = +-1/sqrt2, and in U = (1 + sqrt2 r)/(1 - sqrt2 r) each step multiplies by the chord ratio (sqrt2 - y)/(-sqrt2 - y), so the Pell holonomy is the ladder diagonalised; when alpha_1^y alpha_1^z != 0 the accident G = 0 is a bijective Mobius correspondence (a~ : b~) = N_G(a : b); v(alpha_1) >= 7 with the leading digit cancelling, its exact nonvanishing not proved",
+  "kind": "IDENTITY",
+  "payoff": "The whole certificate as two commuting 2x2 transfer products paired by a fixed moment matrix whose determinant is the product of the two skewnesses.",
+  "provenance": [
+   {
+    "anchor": "M(y) = \\begin{pmatrix}−y & 1\\\\ 2 & −y\\end{pmatrix} = −y\\,I + J",
+    "commit": "3f0342aa",
+    "date": "2026-10-06",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   },
+   {
+    "anchor": "𝐆 = E_ySE_z^{\\mathsf T}`, `\\det𝐆 = −α_1^yα_1^z",
+    "commit": "3f0342aa",
+    "date": "2026-10-06",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   },
+   {
+    "anchor": "the cubic defect `α_1 = (p_3 − p_1^3)/3` is `e_3(R) = p_3(R)/3`, the skewness of the re-centred configuration",
+    "commit": "3f0342aa",
+    "date": "2026-10-06",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   },
+   {
+    "anchor": "the accident `G = 0` is the bijective Möbius correspondence",
+    "commit": "3f0342aa",
+    "date": "2026-10-06",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "G": "O.refl_certificate",
+   "M(y)": {
+    "range": "2x2 integer-coefficient matrix in y",
+    "role": "ladder step"
+   },
+   "alpha_1": {
+    "range": "Z[zeta]",
+    "role": "cubic defect / skewness"
+   }
+  },
+  "verified_how": "on the page (Θ114.1-114.4)"
+ },
+ "M.pure_level4_hole_sum_valuation": {
+  "area": "refl4",
+  "edges": [],
+  "expr": "v_pi(H_2(k)) = 2n exactly at every admissible configuration with n_1 odd  (w_j = 1 and tan 2 theta_j = 1 mod pi, so sum_j w_j tan 2 theta_j = n_1 = 1 mod pi)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "n_1 odd, admissible; the pure level-4 hole sum with no moment prefactor (H_2 = 4 sum_j w_j (-i tan 2 theta_j)); each (sigma_j + sigma_l)/(sigma_j - sigma_l) = -1 mod pi^{n - d_jl}; the prize prefactor W(-sigma_j) is what moves the residue to 0 mod 2 and starts the digit hierarchy; (Core_a) for a >= 3 is open (spectrum avoidance, Θ106.4)",
+  "kind": "IDENTITY",
+  "payoff": "Fifth class closed: one resolution, constant 2n, no pair weights and no intermediate regime -- the parity of the point count alone; isolates what the moment prefactor adds.",
+  "provenance": [
+   {
+    "anchor": "v_π\\big(H_2(k)\\big) = 2n` exactly at every admissible configuration with `n_1` odd",
+    "commit": "3fa611cf",
+    "date": "2026-10-06",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "H_2": {
+    "range": "Z[zeta]",
+    "role": "pure level-4 hole sum"
+   },
+   "k": "O.refl_configuration",
+   "n": {
+    "range": "n = 2^M, the horizon (clock 2n, zeta = zeta_{2n})",
+    "role": "parameter"
+   },
+   "pi": {
+    "range": "pi = zeta - 1, v(pi) = 1, v(2) = n",
+    "role": "uniformiser"
+   }
+  },
+  "verified_how": "on the page (Θ105.2)"
  },
  "M.refl4_closed_form": {
   "area": "refl4",
@@ -1044,6 +3270,218 @@
   },
   "verified_how": "symbolic (index multiplicative in a chain; gcd of maximal minors bounded by Hadamard); theorems lane Theta3.1, Theta4.2. Census consequence (Theta4.3): the exhaustive census at 64 and samples at 128 exclude sporadic families of conductor <= 128 only."
  },
+ "M.seed_order_of_zero": {
+  "area": "refl4",
+  "edges": [],
+  "expr": "G_N(x, -x, rest) = -h^2 G_{N-2}(rest) and G_m = 0 for odd m < 5, so closing m quarter-turn pairs of a seed into diameters leaves G_{N-2m}: G vanishes iff at most e - 1 pairs stay open, e = (5 - s)/2;  in the opening variables t_j = u_j - 1, G vanishes to order >= e and its order-e part is the signed sum over the C(p, e) minimal openings (five-point certificate of the singles and e opened pairs times the closed pairs' -eta(x^2)^2)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "seeds (O.refl_seed): any N, p quarter-turn pairs, s in {1, 3} singles; e = 1 with three singles, e = 2 with one, independent of N and p; a closed pair contributes -eta(x^2)^2, which equals eta(x^4) only mod 2, and the true G5 of an opening adds order-e+1 terms. That the order-e part LEADS the depth (skeleton = this order) is [P] only given (D), proved for two and three pairs: an order is not a depth (order x n/2 + coefficient valuation); a peer measured the remainder deeper than the order-e sum on 131 of 135 random seeds [M]",
+  "kind": "IDENTITY",
+  "payoff": "The order of the zero depends only on how many singles are left, so every bound built on it is uniform in N.",
+  "provenance": [
+   {
+    "anchor": "`e = (5 − s)/2`: `e = 1` with three singles",
+    "commit": "61f059c7",
+    "date": "2026-10-11",
+    "file": "notes/MOD_FOLD_PLANE_20261011.md"
+   },
+   {
+    "anchor": "Once enough pairs are diameters, the certificate is exactly zero.",
+    "commit": "61f059c7",
+    "date": "2026-10-11",
+    "file": "notes/MOD_FOLD_PLANE_20261011.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "G": "O.refl_certificate",
+   "N": {
+    "range": "number of chiral points, = n_1 of the reflection case; odd >= 5",
+    "role": "parameter"
+   },
+   "e": {
+    "range": "(5 - s)/2 in {1, 2}",
+    "role": "order of the zero"
+   },
+   "t_j": {
+    "range": "u_j - 1, u_j in {+-i} at a seed",
+    "role": "opening variable of pair j"
+   }
+  },
+  "verified_how": "on the page; harness experiments/o026mt_opening_of_exact_zero.py (about 6 s)"
+ },
+ "M.spectral_certificate": {
+  "area": "refl4",
+  "edges": [
+   {
+    "kind": "refines",
+    "provenance": [
+     {
+      "anchor": "𝒢_{n_1}(u) := 𝒬_2^y𝒬_1^z + 𝒬_2^z𝒬_1^y + 2(n_1 − 1)\\,𝒬_1^y𝒬_1^z ∈ ℤ[y, z][u]`,  so that `G(y, z) = 𝒢_{n_1}(2)`",
+      "commit": "0e325c47",
+      "date": "2026-10-06",
+      "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.ladders_are_pell_coordinates",
+    "verified_how": "the omega-deformation of the Pell coordinates Q_1, Q_2, F; omega = sqrt2 recovers them"
+   }
+  ],
+  "expr": "G_{n_1}(u) := Q_2^y(u) Q_1^z(u) + Q_2^z(u) Q_1^y(u) + 2(n_1 - 1) Q_1^y(u) Q_1^z(u) in Z[y, z][u],  u = omega^2,  G(y, z) = G_{n_1}(2);  G(sigma) = L prod_{r=1}^{n_1 - 2} (2 - u_r(sigma)),  L = -2 alpha_1^y alpha_1^z,  alpha_1 = e_3 - e_1 e_2;  v_pi(G) = n + v_pi(alpha_1^y) + v_pi(alpha_1^z) + sum_r v_pi(2 - u_r);  G_3(u) = 2(2 - u)(e_3 - e_1 e_2)^y (e_3 - e_1 e_2)^z",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "real configuration y with z its quarter turn; Pi_y(omega) = prod_j (omega + y_j) = b(omega) + omega a(omega), the Pell blocks with 2 replaced by omega^2; degree n_1 - 2 in u; where alpha_1^y alpha_1^z = 0 the next leading coefficient replaces L. The prize level u = 2 is a spectral root for n_1 = 3 (the structural reason Phi_3 = 0); the quarter turn acts on the spectral line by u -> 4 - u (fixing u = 2) and the chiral map by u -> -u; G is tau-odd at every level; the 2-adic digits of G are the Taylor coefficients at the axis level u = 0",
+  "kind": "IDENTITY",
+  "payoff": "Embeds the certificate in a one-parameter family in the level: the valuation is the total 2-adic distance of the spectrum from the prize level, and (Core_2) says u = 2 is never a spectral root at admissible torsion points.",
+  "provenance": [
+   {
+    "anchor": "𝒢_{n_1}(u) := 𝒬_2^y𝒬_1^z + 𝒬_2^z𝒬_1^y + 2(n_1 − 1)\\,𝒬_1^y𝒬_1^z ∈ ℤ[y, z][u]`,  so that `G(y, z) = 𝒢_{n_1}(2)`",
+    "commit": "0e325c47",
+    "date": "2026-10-06",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   },
+   {
+    "anchor": "G(σ) = 𝒢_{n_1}(2; σ) = L\\,∏_{r=1}^{n_1−2}\\big(2 − u_r(σ)\\big)",
+    "commit": "b989f9fc",
+    "date": "2026-10-06",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   },
+   {
+    "anchor": "𝒢_3(u) = 2(2 − u)\\,(e_3 − e_1e_2)^y\\,(e_3 − e_1e_2)^z",
+    "commit": "0e325c47",
+    "date": "2026-10-06",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   },
+   {
+    "anchor": "the quarter turn acts on the spectral line by `u ↦ 4 − u`,** exchanging the axis level `0`",
+    "commit": "281a7849",
+    "date": "2026-10-06",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "G": "O.refl_certificate",
+   "u": {
+    "range": "u = 2 the prize level, u = 0 the axis",
+    "role": "spectral level omega^2 = 4cos^2 phi"
+   },
+   "u_r(sigma)": {
+    "range": "n_1 - 2 roots over the splitting field",
+    "role": "spectral roots"
+   }
+  },
+  "verified_how": "on the page (Θ106-107, Θ109.3; n_1 = 3, 5 by hand expansion)"
+ },
+ "M.spectral_scale_criterion": {
+  "area": "refl4",
+  "edges": [],
+  "expr": "c_m := [u^m] G_{n_1}(u) = 0 (mod 2) and v_pi(c_m) >= n for every m;  if v_pi(c_0) < n m + v_pi(c_m) for every 1 <= m <= n_1 - 2 then every spectral root has v(u_r) < n and G(sigma) != 0;  c_0 = e_{n_1}(y) e_{n_1}(z) (w^^y u^z + w^^z u^y + 2(n_1 - 1) u^y u^z)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "admissible configurations; a per-configuration sufficient criterion, uniform in the horizon, from two universal polynomials (u = e_1 p - 1, w^ = e_3 p - e_2, p = sum_j 1/y_j); v_pi(G'') = 2 v_pi(alpha_1) + sum_r min(n, v_pi(u_r)) when no root sits exactly at scale n; an accident needs the axis certificate c_0 a full power of 2 per unit of m deeper than some block pairing c_m",
+  "kind": "INEQUALITY",
+  "payoff": "Explicit checkable sufficient condition: the prize level is reached only when some spectral root climbs to scale n.",
+  "provenance": [
+   {
+    "anchor": "c_m ≡ 0 \\pmod 2`, `v_π(c_m) ≥ n`, for every `m`",
+    "commit": "1102e6f8",
+    "date": "2026-10-06",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   },
+   {
+    "anchor": "If `v_π(c_0) < nm + v_π(c_m)` for every `1 ≤ m ≤ n_1 − 2`",
+    "commit": "1102e6f8",
+    "date": "2026-10-06",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   },
+   {
+    "anchor": "v_π(G'') = 2v_π(α_1) + Σ_{r=1}^{n_1−2}\\min\\big(n, v_π(u_r)\\big)",
+    "commit": "1102e6f8",
+    "date": "2026-10-06",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   },
+   {
+    "anchor": "c_0 = e_{n_1}(y)\\,e_{n_1}(z)\\,\\big(ŵ^yu^z + ŵ^zu^y + 2(n_1 − 1)u^yu^z\\big)",
+    "commit": "1102e6f8",
+    "date": "2026-10-06",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "G": "O.refl_certificate",
+   "c_m": {
+    "range": "Z[zeta], even",
+    "role": "block pairing, Taylor coefficient at the axis level"
+   }
+  },
+  "verified_how": "on the page (Θ108)"
+ },
+ "M.square_obstruction_perfect_square_norm": {
+  "area": "refl4",
+  "edges": [
+   {
+    "fence": "same relative norm/trace structure of K_1/K_0; there the accident is a trace equation, here its square-class shadow",
+    "kind": "kin",
+    "to": "M.certificate_norm_times_trace"
+   }
+  ],
+  "expr": "Phi(sigma^0) = 0  =>  psi_0 = zeta^2 kappa (kappa in K_0)  =>  -q N_{K_1/K_0}(psi_0) in (K_0^x)^2  =>  N(k) := N_{K_1/Q}(F'(k)) N_{K_1/Q}(Q_1'(k)) is a perfect square;  valuation corollary: an accident needs v_pi(F) - v_pi(Q_1) = 0 mod 4",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "any admissible k, n >= 8; q = zeta^4, psi_0 = F/Q_1 the rapidity, F = zeta F', Q_1 = zeta Q_1' (Hilbert 90 for K_1/K_0, Grunwald-Wang: squares are local-global); the converse fails. The local condition cannot decide at an odd prime (about half of the configurations pass, Chebotarev) nor at the first 2-adic layer (deep certificates pass); only the full condition modulo 4 p_0 can",
+  "kind": "IDENTITY",
+  "payoff": "A Diophantine sufficient criterion uniform in all primes: (Core_2) holds wherever the integer N(k) is not a perfect square.",
+  "provenance": [
+   {
+    "anchor": "N_{K_1/K_0}(ψ_0) = ψ_0\\,τψ_0 = −ψ_0^2 = −qκ^2`,  i.e.  `−q·N_{K_1/K_0}(F/Q_1) ∈ (K_0^×)^2`",
+    "commit": "80b3ec9d",
+    "date": "2026-10-05",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   },
+   {
+    "anchor": "an accident forces the rational integer `𝒩(k) := N_{K_1/ℚ}(F'(k))·N_{K_1/ℚ}(Q_1'(k))` to be a perfect square",
+    "commit": "fb002506",
+    "date": "2026-10-05",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   },
+   {
+    "anchor": "(Core₂) ⟸ `N_{K_1/ℚ}(F')·N_{K_1/ℚ}(Q_1')` is never a perfect square at an admissible configuration",
+    "commit": "fb002506",
+    "date": "2026-10-05",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "K_0": {
+    "range": "Q(zeta_{2n})^tau",
+    "role": "fixed field of the quarter turn"
+   },
+   "Phi": "O.refl_certificate",
+   "k": "O.refl_configuration",
+   "psi_0": {
+    "range": "K_1",
+    "role": "rapidity F/Q_1"
+   }
+  },
+  "verified_how": "on the page (Θ83.2-84.1)"
+ },
  "M.steep_zero_free_annulus": {
   "area": "refl4",
   "expr": "(Steep)  all w_0 zeros of G'' in the 2-adic unit disc lie strictly inside the horizon circle nu = 1/n   <=>   v(G''(zeta_{2n})) = w_0      [REFUTED at horizon 64]",
@@ -1138,6 +3576,368 @@
    }
   },
   "verified_how": "the rigidity lane (proxigap-21), recorded in Lucas note L14.2's retraction (ca540d67); checked on every configuration of the 32-gon."
+ },
+ "M.tile_tree_adder": {
+  "area": "refl4",
+  "edges": [
+   {
+    "kind": "substitutes-into",
+    "provenance": [
+     {
+      "anchor": "floor excess `0 ⟺ N(root, 5)` odd",
+      "commit": "61346d12",
+      "date": "2026-10-11",
+      "file": "notes/MOD_FOLD_PLANE_20261011.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.committee_parity_law",
+    "verified_how": "N(root, 5) is the count whose parity decides the floor (M11 claim 3)"
+   },
+   {
+    "kind": "uses",
+    "to": "M.lucas_criterion"
+   }
+  ],
+  "expr": "E(v, m) = min_j [ E(l, j) + E(r, m - j) + 2^s j (m - j) ],  N(v, m) = sum_{minimising j} N(l, j) N(r, m - j);  E(root, 5) = E_min,  N(root, 5) = the number of cheapest committees",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "chiral classes ordered by a binary tree (root splits at digit 2, deepest split at digit M - 1); a pair separates at exactly one node, its first differing digit s, and pays 2^s; energies combine min-plus, counts by convolution (mod 2: XOR of ANDs = Lucas restricted to cheapest splits); j_l j_r counts cross pairs, NOT a carry of the counts (that gloss was retracted in M20); the recurrence is a radix-2 decimation-in-frequency butterfly on the row of classes (M14)",
+  "kind": "RECURRENCE",
+  "payoff": "E_min and the parity of the cheapest committees are computed on a binary tree without any certificate.",
+  "provenance": [
+   {
+    "anchor": "`E(v, m) = min_j [E(l, j) + E(r, m − j) + 2^s·j(m − j)]`",
+    "commit": "61346d12",
+    "date": "2026-10-11",
+    "file": "notes/MOD_FOLD_PLANE_20261011.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "E(v,m)": {
+    "range": "nonnegative integer",
+    "role": "least energy of an m-committee in the subtree at v"
+   },
+   "N": {
+    "range": "number of chiral points, = n_1 of the reflection case; odd >= 5",
+    "role": "parameter"
+   },
+   "N(v,m)": {
+    "range": "nonnegative integer",
+    "role": "number of least-energy m-committees"
+   }
+  },
+  "verified_how": "brute force on all 11,440 level-64 sets (scratch treeadd.py 5.4 s); harness experiments/o026lk_tree_adder.py (about 1 s, 200 sets)"
+ },
+ "M.tropical_valuation_conjecture": {
+  "area": "refl4",
+  "edges": [
+   {
+    "fence": "the same min-plus-with-parity-ties shape, proved there for the wall-pair records' merge tree; conjectured here for the reflection certificate",
+    "kind": "kin",
+    "to": "M.merge_rule_min_plus_parity"
+   },
+   {
+    "fence": "the proved tie-free digit expansion v = min_j(j + n v_2(c_j)) of the same certificate; the conjecture says which j wins, by collision counts",
+    "kind": "kin",
+    "to": "M.horizon_valuation_reduced"
+   }
+  ],
+  "expr": "v_pi(G''_{n_1}(k)) = min_R [ c_R + sum_{a >= 2} 2^{a-1} N_a^R(k) ]  over a universal finite set of resolutions R per n_1 (N_a^R(k) the counts of the collisions R selects at tree level a), ties broken by the next collision digit and never exact (the leading-unit ratio U != -1);  cf. sum_{j<l} d_jl = C(n_1, 2) + sum_{a >= 1} 2^{a-1} N_a(k)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "[C] for every admissible k at every horizon, odd n_1 >= 5; resolutions are defined AFTER the universal congruences are factored out (Θ105.4: cancellations through i = 1 mod pi are universal, not configurational), equivalently in chiral coordinates. Consistent with every exact result on record: five points (one resolution, c = 60), the relation-free bound 4n_1 + 4d_min + 2, deep-pair merge piece + 8, the two-point deep face n + 4 + d_12. Falsifiable at n_1 = 7, large horizon: 4*7 + 4 d_min + 2 <= v_pi(G''_7(k)) <= 28 + min_{(j,l)} sum_{pairs a<b of R_jl} d_ab; never infinite",
+  "kind": "EQUATION",
+  "payoff": "Open link (beta) of Θ115 in one formula: min-plus in the collision counts with ties broken by the next digit; it would give (Core_2) as 'the valuation is finite'.",
+  "provenance": [
+   {
+    "anchor": "v_π\\big(G''_{n_1}(k)\\big) = \\min_{ℛ}\\Big[c_ℛ + Σ_{a ≥ 2}2^{a−1}N_a^{ℛ}(k)\\Big]",
+    "commit": "abd74b2b",
+    "date": "2026-10-06",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   },
+   {
+    "anchor": "`U ≠ −1` at every admissible configuration, and `v(U + 1) = (\\text{the first tree level at which",
+    "commit": "abd74b2b",
+    "date": "2026-10-06",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   },
+   {
+    "anchor": "Σ_{j<l}d_{jl} = \\binom{n_1}2 + Σ_{a ≥ 1}2^{a−1}N_a(k)",
+    "commit": "abd74b2b",
+    "date": "2026-10-06",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   },
+   {
+    "anchor": "So the resolutions of Θ103.2 must be defined after the universal congruences are factored out",
+    "commit": "3fa611cf",
+    "date": "2026-10-06",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   },
+   {
+    "anchor": "4·7 + 4d_{\\min} + 2 ≤ v_π(G''_7(k)) ≤ 28 + \\min_{(j,l)}Σ_{\\text{pairs of }R_{jl}}d_{ab}",
+    "commit": "3fa611cf",
+    "date": "2026-10-06",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "CONJ",
+  "symbols": {
+   "G''": "O.refl_certificate",
+   "N_a^R": {
+    "range": "nonnegative integer",
+    "role": "collision count at tree level a under resolution R"
+   },
+   "c_R": {
+    "range": "integer",
+    "role": "resolution constant"
+   },
+   "k": "O.refl_configuration"
+  },
+  "verified_how": "none -- a conjecture; checked for consistency against the exact results on the page (Θ105.1); no census was run in this lane"
+ },
+ "M.twist_free_transfer": {
+  "area": "refl4",
+  "edges": [
+   {
+    "kind": "supersedes",
+    "provenance": [
+     {
+      "anchor": "The true depth is `v(G) = n + ord D(q₁q₂)`, the carry-free derivative",
+      "commit": "863cb0bc",
+      "date": "2026-10-11",
+      "file": "notes/MOD_FOLD_PLANE_20261011.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.hidden_excess_half_turn_per_fold",
+    "verified_how": "with the twist-free transfer the fold conserves the excess, so the hidden half turn per fold is H_n = 0 where the transfer holds"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "ab76451d",
+    "file": "experiments/o026ne_twist_free_transfer.py",
+    "kind": "COMPUTATION",
+    "measures": "v(G) against n + ord D(q_1 q_2)",
+    "null": "none: exact identity, any mismatch is recorded",
+    "scale": "every two-pair class set at 64 and all 1,000 two-pair seeds; 5,760 corners at 128 (M29)",
+    "verdict": "exact except 8 class sets of the section-110 orbit at the lifts where u = n + 4"
+   }
+  ],
+  "expr": "v(G) = n + ord D(q_1 q_2):  the true depth is the carry-free derivative of the cosine Pell product in F_2[[pi]] (true exponents and lifts, no quarter-turn twist);  G = -2 i^N (q_2 D q_1 - q_1 D q_2) (mod 4) for every configuration",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the mod-4 congruence is [P] for every configuration (M28); the depth identity is [T] on two-pair seeds; where it holds the fold conserves the excess exactly (no hidden half turn per fold) and the two-pair lift part is a characteristic-2 computation in which a lift is x -> x(1 + pi^n); exceptions: 8 class sets of the section-110 orbit at the lifts where u reaches n + 4",
+  "kind": "IDENTITY",
+  "payoff": "Converts the lift part of two-pair seeds into a characteristic-2 statement and shows the fold conserves the excess.",
+  "provenance": [
+   {
+    "anchor": "The true depth is `v(G) = n + ord D(q₁q₂)`, the carry-free derivative",
+    "commit": "863cb0bc",
+    "date": "2026-10-11",
+    "file": "notes/MOD_FOLD_PLANE_20261011.md"
+   },
+   {
+    "anchor": "`G ≡ −2i^N(q₂Dq₁ − q₁Dq₂) mod 4`",
+    "commit": "96c2ad02",
+    "date": "2026-10-11",
+    "file": "notes/MOD_FOLD_PLANE_20261011.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "MEASURED",
+  "symbols": {
+   "D": {
+    "range": "derivation",
+    "role": "carry-free derivative in F_2[[pi]]"
+   },
+   "G": "O.refl_certificate",
+   "q_1,q_2": {
+    "range": "Z[zeta]",
+    "role": "cosine Pell coordinates"
+   }
+  },
+  "verified_how": "harness experiments/o026ne_twist_free_transfer.py (framework section 194) and o026nm; the mod-4 congruence on the page"
+ },
+ "M.two_adic_gap_no_almost_accidents": {
+  "area": "refl4",
+  "edges": [
+   {
+    "kind": "uses",
+    "to": "M.total_ramification"
+   },
+   {
+    "fence": "same verdict reached through the Parseval integer instead of the content s(k): a uniform 2-adic bound is (Core_2)",
+    "kind": "kin",
+    "to": "K.cyclotomic.content_bound_is_core2_not_a_step"
+   }
+  ],
+  "expr": "Phi(k) = 0  or  v_pi(Phi(k)) <= n log2 ||Phi_{n_1}||_1  (i.e. |Phi(k)|_2 >= 1/||Phi_{n_1}||_1);  and 0 <= Q_k = sum_r d(r)^2 <= mu(n_1) ||Phi_{n_1}||_1^2, so a uniform bound on v_2(Q_k) is (Core_2) itself, not a weaker step",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "all n_1, n; v_pi(x) = v_2(N_{K/Q}(x)) by total ramification and |N(Phi(k))| <= ||Phi||_1^n since every conjugate is a sum of ||Phi||_1 roots of unity; mu(n_1) = #supp Phi_{n_1}; consistent with v(G_5) = n + sum d_jl + 20 <= 5n/2 + 20",
+  "kind": "INEQUALITY",
+  "payoff": "Exact or loud: a nonzero certificate is never 2-adically smaller than a universal constant, so every accident is exact; and 'bound the digits uniformly' is a reframing of the core, not a route.",
+  "provenance": [
+   {
+    "anchor": "either `Φ(k) = 0` or `v_π(Φ(k)) ≤ n\\log_2‖Φ_{n_1}‖_1`, i.e. `|Φ(k)|_2 ≥ 1/‖Φ_{n_1}‖_1`",
+    "commit": "373152ee",
+    "date": "2026-10-05",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   },
+   {
+    "anchor": "0 ≤ Q_k = Σ_rd(r)^2 ≤ μ(n_1)\\,‖Φ_{n_1}‖_1^2",
+    "commit": "373152ee",
+    "date": "2026-10-05",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   },
+   {
+    "anchor": "A uniform bound on `v_2(Q_k)` is therefore exactly (Core₂), not a weaker intermediate statement",
+    "commit": "373152ee",
+    "date": "2026-10-05",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "Phi": "O.refl_certificate",
+   "Q_k": {
+    "range": "nonnegative integer",
+    "role": "Parseval integer"
+   },
+   "k": "O.refl_configuration",
+   "n": {
+    "range": "n = 2^M, the horizon (clock 2n, zeta = zeta_{2n})",
+    "role": "parameter"
+   },
+   "pi": {
+    "range": "pi = zeta - 1, v(pi) = 1, v(2) = n",
+    "role": "uniformiser"
+   }
+  },
+  "verified_how": "on the page (Θ81.1-81.2)"
+ },
+ "M.two_fold_erasable_error_sets": {
+  "area": "refl4",
+  "edges": [
+   {
+    "fence": "bad challenges as the roots of a common factor; here per merged class and per fold level",
+    "kind": "kin",
+    "to": "M.batching_is_a_gcd"
+   },
+   {
+    "fence": "the per-round FRI error the bad challenges feed",
+    "kind": "kin",
+    "to": "M.fri_round_error"
+   }
+  ],
+  "expr": "FRI fold f'(x^2) = f_e(x^2) + gamma f_o(x^2): it drops the top bit of every domain index and consumes the low bit of every coefficient index (after r folds sum_t a_t prod_{i in bits(t)} gamma_i);  a merged class {x, -x} is erased by exactly one challenge gamma = -x (e(x) + e(-x))/(e(x) - e(-x)), a lone error at x only by gamma = -x;  an error set can be erased completely by two folds with tuned values iff after merging at most two lone positions remain",
+  "holds_in": [
+   "G.general"
+  ],
+  "holds_when": "FRI as implemented in rust/crystalline/src/fri.rs (pair i with i + m/2); the error left in a class after two folds is (1/4) sum e(x)(1 + gamma_1/x)(1 + gamma_2/x^2); in bit-reversed order fold partners are Merkle siblings; example over F_257: the orbit positions (1, 5, 9, 17, 97, 37, 49) have exactly 513 = 257 + 257 - 1 erasing challenge pairs among 66,049 (exhaustive), a two-pair seed none; with random error values nothing special happens",
+  "kind": "IDENTITY",
+  "payoff": "Ties the certificate's fold to the repository's prover: the lane's accident configurations are the error patterns a prover can hide behind a bad challenge [D].",
+  "provenance": [
+   {
+    "anchor": "**the fold drops the top bit of every domain index**",
+    "commit": "cd6d294b",
+    "date": "2026-10-11",
+    "file": "notes/MOD_FOLD_PLANE_20261011.md"
+   },
+   {
+    "anchor": "**the fold consumes the low bit of every coefficient index.**",
+    "commit": "cd6d294b",
+    "date": "2026-10-11",
+    "file": "notes/MOD_FOLD_PLANE_20261011.md"
+   },
+   {
+    "anchor": "`γ = −x(e(x) + e(−x))/(e(x) − e(−x))`",
+    "commit": "cd6d294b",
+    "date": "2026-10-11",
+    "file": "notes/MOD_FOLD_PLANE_20261011.md"
+   },
+   {
+    "anchor": "iff after merging **at most two lone positions** remain",
+    "commit": "cd6d294b",
+    "date": "2026-10-11",
+    "file": "notes/MOD_FOLD_PLANE_20261011.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "e": {
+    "range": "F_p",
+    "role": "error values on the domain"
+   },
+   "gamma": {
+    "range": "F_p",
+    "role": "fold challenge"
+   }
+  },
+  "verified_how": "on the page; harness experiments/o026np_fri_folds_away.py (about 2 s, exhaustive over 66,049 challenge pairs)"
+ },
+ "M.uncharged_top_harmonic": {
+  "area": "refl4",
+  "edges": [
+   {
+    "fence": "both rest on Lam-Leung (a vanishing sum of 2-power roots of unity pairs antipodally); there on records e_j, here on the pair correlation P_1 P_{-1}",
+    "kind": "kin",
+    "to": "M.lam_leung_product_invariant"
+   }
+  ],
+  "expr": "P_1 P_{-1} - 1 = (n_1 - 1) + sum_{i != l} q^{(k_i - k_l)/4} != 0  (q = zeta^4) at every admissible k;  if every short relation of k is uncharged (sum_j gamma_j = 0), Phi(lambda sigma^0) = sum_d lambda^d Phi^{(d)}(sigma^0) on C_T with top part  Phi^{(2 n_1)} = -2 i^{n_1} e_{n_1}(sigma)^2 (P_1 P_{-1} - 1) != 0",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "admissible k, odd n_1 >= 5, every horizon n >= 32; P_m = sum_j sigma_j^m; the uniform rotation w = (1, ..., 1) lies in Lambda_T^perp exactly when all short relations are uncharged; the pair-correlation lemma is Lam-Leung (n_1 - 1 >= 1 copies of q^0 would need antipodal pairs, excluded by admissibility); equivalently |P_1|^2 != 1, B = 4(|P_1|^2 - 1) != 0. Does NOT transfer to the deep face form F_inf, whose uniform-rotation top harmonic cancels (Θ82.4)",
+  "kind": "IDENTITY",
+  "payoff": "Closes, with no induction and no valuation, every admissible configuration whose short relations are all uncharged -- pair relations and balanced multi-term relations; the extremal-depth crystalline configurations are of this kind (Θ81.4).",
+  "provenance": [
+   {
+    "anchor": "*Lemma.* `P_1P_{−1} ≠ 1` at every admissible configuration.",
+    "commit": "4f85e671",
+    "date": "2026-10-05",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   },
+   {
+    "anchor": "Φ^{(2n_1)} = −2i^{n_1}\\,e_{n_1}(σ)^2\\,(P_1P_{−1} − 1)",
+    "commit": "4f85e671",
+    "date": "2026-10-05",
+    "file": "notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "P_m": {
+    "range": "Z[zeta]",
+    "role": "power sum sum_j sigma_j^m"
+   },
+   "Phi": "O.refl_certificate",
+   "e_{n_1}": {
+    "range": "Z[zeta]",
+    "role": "elementary symmetric function"
+   },
+   "k": "O.refl_configuration"
+  },
+  "verified_how": "proof on the page (about fifteen lines, Θ77.4); no harness"
  },
  "M.wall_expansion_inequality": {
   "area": "refl4",
