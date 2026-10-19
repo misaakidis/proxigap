@@ -1,6 +1,6 @@
 # The fold as the clock: a mechanical framing of the answer point, the primes as screens, and the shape of a closing proof
 
-> **Read first (2026-10-19):** §13 the explicit Jacobi sums of order 256 of F_r (computed), §14 elliptic surfaces placed, §15 spirals, Green–Tao and the BGK reduction, §16 the observed patterns and the inverse-theorem framing, §20 the Mauduit–Rivat framework (carry = pairing lemma, Fourier property = BGK, measured; 20.4 corrected), §21 primality tests, GRH, transference; §22 the AKS ring (the prize prime is AKS's excluded case, introspection = symmetry); §23 tweaks and extensions ranked by what becomes provable; §26 the generalised conjecture (G0–G4: moment-map transversality, local rule, independence, Fourier property) and the Dirichlet-frequency lemma (max-type bounds are 2 bits short at the horizon); §25 the transfer-matrix form abelianised (accidents = first B+1 moments of the hole set on a weight-(A+B+1) hypersurface; PTE/Vinogradov reading; Parseval deficit r^{(B+1)/2}); §24 "four-term" corrected (rank-four quadric in the e-vector; the Weyl-product claims of 20.3/21.4 withdrawn) and (L1) stated; 16.4(b) the near-exact mechanism at degree-two primes; §12 is the proof attempt on the conjecture (averaged form proved, single prime not); §11 is the handoff; §10.7 the conjecture (orbit level per §10.37); §10.11 the field-uniformity lemma that every proposed proof must pass; §10.37 the exact Poisson measurement.
+> **Read first (2026-10-19):** §13 the explicit Jacobi sums of order 256 of F_r (computed), §14 elliptic surfaces placed, §15 spirals, Green–Tao and the BGK reduction, §16 the observed patterns and the inverse-theorem framing, §20 the Mauduit–Rivat framework (carry = pairing lemma, Fourier property = BGK, measured; 20.4 corrected), §21 primality tests, GRH, transference; §22 the AKS ring (the prize prime is AKS's excluded case, introspection = symmetry); §23 tweaks and extensions ranked by what becomes provable; §27 geometric series = Fourier property at Fermat primes (exact), the Fermat toy theorem (first-moment hyperplane has zero accidents, quadric random), Theodorus, GRH placed; §26 the generalised conjecture (G0–G4: moment-map transversality, local rule, independence, Fourier property) and the Dirichlet-frequency lemma (max-type bounds are 2 bits short at the horizon); §25 the transfer-matrix form abelianised (accidents = first B+1 moments of the hole set on a weight-(A+B+1) hypersurface; PTE/Vinogradov reading; Parseval deficit r^{(B+1)/2}); §24 "four-term" corrected (rank-four quadric in the e-vector; the Weyl-product claims of 20.3/21.4 withdrawn) and (L1) stated; 16.4(b) the near-exact mechanism at degree-two primes; §12 is the proof attempt on the conjecture (averaged form proved, single prime not); §11 is the handoff; §10.7 the conjecture (orbit level per §10.37); §10.11 the field-uniformity lemma that every proposed proof must pass; §10.37 the exact Poisson measurement.
 
 *2026-10-18. Discussion note. No new theorem. Tags as in `AGENTS.md`; `[D]` derived reading, `[C]` conjecture, `[P]`/`[T]` cite the
 place where the repository proves or computes the fact. Sources: `STATE.md` CHECKPOINT 13, `notes/CLOSING_PROOF_ASSEMBLY_20261018.md`
@@ -1842,3 +1842,70 @@ specialisation. **The heart, in one sentence: the first few moments of a subset 
 are arithmetically generic against every fixed variety, at every prime, modulo the symmetries of the subgroup and the subrings of the
 decomposition group; and the proof must use the signs of the Weyl sums, because at the horizon their sizes are two bits too large.**
 **The prize is not proved.**
+
+## 27. The geometric series, the Fermat-prime toy theorem, Theodorus, and GRH, placed `[P]`/`[M]`/`[D]`, 2026-10-19 (on the intuitions "1/(r−x) or 1/(1−x); a geometric/infinite power series with e, i, π; GRH on powers of 2 in the cyclotomic field and their residues; the spiral of Theodorus")
+
+**27.1 The geometric series is the Fourier property at Fermat-factor primes `[P]`.** `Π_{j=0}^{N−1}(1 + x^{2^j}) = (1 − x^{2^N})/(1 − x)`, the
+binary expansion (every `n < 2^N` is a unique sum of distinct powers of two) read as a geometric series. At a prime `p | 2^{N/2} + 1` the
+polygon is `μ_N = ⟨2⟩ = {2^j}`, `2^N ≡ 1 mod p`, and at `x = e(ξ/p)`, `ξ ≠ 0`, the right side is `1`: **`|Π_{y∈μ_N}(1 + e(ξy/p))| = 1` for every
+nonzero frequency.** Verified at `65537` (`N = 32`) and `641` (`N = 64`) to floating precision at every `ξ`. This is why 20.4 measured `c = 1`
+at these primes, and it is exact, not a maximum: the subset sums of the polygon represent every residue class mod `p` equally, to within
+one, because they are the binary integers below `2^N`. So the user's `1/(1 − x)` is precisely the Mauduit–Rivat Fourier property in the
+case where the polygon is the doubling orbit; and `1/(x^n − 1) = (1/n) Σ_{y∈μ_n} y/(x − y)` is the partial-fraction form of the Lagrange
+weights that the correct syndromes carry (ratio note §8).
+
+**27.2 A toy theorem: at a Fermat prime the first-moment hyperplane has no accidents `[P]`, measured `[T]`.** Let `p = 2^{N/2} + 1` be
+prime (`65537`, `N = 32`), `T ⊂ μ_N = {2^j}` of size `h`, and `p_1(T) = Σ_{j∈T} 2^j = A + 2^{N/2} B ≡ A − B mod p` with `A, B < 2^{N/2}` the
+low and high halves of the binary integer `n_T`. Then `p_1(T) ≡ 0 mod p` iff `A = B` (as `|A − B| < p`), iff `T` is an antipodal union.
+So `#{T : p_1(T) ≡ 0} = #{antipodal unions}` exactly: `11 440` at `h = 14`, **zero accidents**, against the random `|X|/p ≈ 7 193`. Measured:
+the residue classes of `p_1` over all `471 435 600` hole sets of size 14 (`gelfond_65537.rs`) have mean `7 193`, minimum `4 081`, maximum
+`11 440` (the class `0`, exactly the antipodal unions), chi-square per degree of freedom `13.7`: the first moment at the Fermat prime is
+*highly structured*, not random, because the carry structure of `A − B` is digital. **And the quadric at the same prime is random:** the
+exact count of the minor's accidents at `65537` (`fermat_65537.txt`, `acc_count_c32`) is `18 480 = 11 440 + 7 040` against `11 440 + 7 193`
+(ratio `0.98`). So the digital structure resolves the *linear* statistic completely (a theorem, with zero accidents) and leaves the
+*nonlinear* one exactly random. This is the cleanest demonstration in the campaign that the heart of the problem is the nonlinearity
+of the condition, not the arithmetic of the prime: at the one kind of prime where the linear data are a solved digital problem
+(Gelfond's digit sums in residue classes), the weight-5 hypersurface in the four moments is as random as anywhere.
+
+**27.3 The digital form of the moment map at Fermat-factor primes `[D]`.** `p_k(T) = Σ_{j∈T} 2^{kj}` is the binary integer `n_T` with its
+digits dilated by `k` (digit `j` moved to position `kj`), reduced mod `2^{N/2} + 1`, i.e. the alternating sum of its `N/2`-bit blocks: the
+moment map is a *digital* map, each coordinate computable by a finite automaton over the digits with carries, which is the
+transfer-matrix form of §25 made literal (a digit DP, polynomial size, for every hyperplane count of every single moment). The
+conjecture at a Fermat-factor prime is then: *integers `n < 2^N` of binary weight `h` whose digit dilations `(n^{(1)}, …, n^{(4)}) mod p` satisfy
+one polynomial relation of weight 5 are as many as for random `n`, modulo the antipodal unions.* This is the setting of
+Mauduit–Rivat, Drmota–Mauduit–Rivat (digits of polynomial values), Bourgain and Maynard (primes with prescribed or restricted digits):
+digitally defined sets with product-form Fourier transforms meeting an arithmetic condition, with power savings. The arithmetic
+condition there is primality, here a hypersurface mod `p`; the technology is the same and its strength is the same, a power saving
+against the required square root. At `r` the digit positions are the sparse progression `kj`, `k ≈ 2^{231}` (20.3), and the digital
+structure is lost: only Fermat-factor primes have it, and no 255-bit one is known.
+
+**27.4 Theodorus `[D]`.** The spiral of Theodorus has `r_n² = n`: each step is a unit segment *perpendicular* to the current radius, so the
+squared radius grows by exactly one per step (Pythagoras), the radius is `√n`, and the angle is `≈ 2√n`, asymptotically Archimedean. It is
+the exact picture of square-root cancellation: a sum of `n` unit vectors has modulus `√n` precisely when each new term is orthogonal, on
+average, to the running sum, i.e. when the pair correlations vanish; the random walk achieves it statistically, Theodorus deterministically,
+and the Cornu (Euler) spiral of the partial sums of a quadratic Gauss sum achieves it by the curlicue structure of quadratic phases. The
+conjecture's Weyl sums (`2^{252}` unit steps) are conjectured to trace a Theodorus-type spiral of radius `2^{126}`; the structured
+families are the segments where consecutive steps align (the exact zeros add `|Z_0|` collinearly). The campaign's exact-half certificate
+was a Pythagorean identity of Pell coordinates with the fold-plane inner product (fold-calculus checkpoint), which is Theodorus one rung
+at a time: `r² = n` is the additive clock of 15.1 in the squared radius, and conservation of excess (log height doubles) is the
+logarithmic spiral of the other clock. The three spirals (Theodorus, Archimedean, logarithmic) are the three clocks: squared radius,
+radius, log radius.
+
+**27.5 GRH and "powers of 2 in the cyclotomic field" `[D]`.** Three honest places. (i) *Artin's conjecture* (Hooley, under GRH): the density
+of primes for which `2` is a primitive root is Artin's constant; at `r`, `2` has index 16 (13.3, 19.2), a fact, not a density; GRH says
+nothing at one prime. (ii) *Weber's class number problem*: `h^+(Q(ζ_{2^n})^+) = 1` is known for small `n` and for `n = 8` (conductor 256)
+only under GRH or with heavy computation (Miller 2014 and later work); it decides whether every unit of `Z[ζ_{256}]` is a cyclotomic unit
+times a root of unity, hence whether the associates of the Jacobi sums are controlled by the cyclotomic units `(1 − ζ^a)/(1 − ζ)`, the
+"powers of 2" in the field (`2 = unit·(1 − ζ)^{128}`); the certificate `J J̄ = r` already pins each Jacobi sum to a root of unity (13.4), so
+this enters only the question of whether `𝔭_r` itself is principal (17.2), through the relative class number `h^−`, which is large and
+not a GRH matter. (iii) *Effective Chebotarev* (Lagarias–Odlyzko under GRH): the exceptional primes of the averaged theorem are
+located effectively; nothing at `r`. The residues of `2^j mod r` themselves are governed by Gauss sums over `F_r` (Weil), not by GRH; their
+equidistribution along the full period is Korobov's, and along the sparse polygon progression it is BGK (15.3). **GRH is the wrong
+hypothesis by type (21.3), and "the generalised Riemann hypothesis for powers of 2 in the cyclotomic field" has, as far as I can see, exactly
+two concrete meanings here, Artin–Hooley and Weber–Miller, neither of which touches the residues of the minors at the single prime.**
+
+**27.6 e, i, π `[D]`.** They enter through the additive character `e^{2πi x/r}` and the Gauss sum `√r`, i.e. through the shadow of the
+polygon on the circle of circumference `r` (10.32, 10.36); the infinite product `Π_{j≥0}(1 + x^{2^j}) = 1/(1 − x)` is the archetype of the
+"fold as a geometric series" (the user's thesis of 2026-10-04: a geometric series over rungs, `0` 2-adically when summed to infinity,
+exact when truncated at the prize prime), and 27.1 is its finite-field truncation, equal to `1` at every nonzero frequency at Fermat-factor
+primes and to the unknown product of §20 at `r`. **The prize is not proved.**
