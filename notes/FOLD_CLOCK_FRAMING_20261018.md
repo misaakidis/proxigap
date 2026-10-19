@@ -1,6 +1,6 @@
 # The fold as the clock: a mechanical framing of the answer point, the primes as screens, and the shape of a closing proof
 
-> **Read first (2026-10-19):** §13 the explicit Jacobi sums of order 256 of F_r (computed), §14 elliptic surfaces placed, §15 spirals, Green–Tao and the BGK reduction, §16 the observed patterns and the inverse-theorem framing, §20 the Mauduit–Rivat framework (carry = pairing lemma, Fourier property = BGK, measured; 20.4 corrected), §21 primality tests, GRH, transference; §22 the AKS ring (the prize prime is AKS's excluded case, introspection = symmetry); §23 tweaks and extensions ranked by what becomes provable; §34 forbidden moves (catalogue; archimedean surrogate run: the small-value tail is the near-exact family, minors of norm 2 exist; the fold past the prime's own splitting horizon, r becomes degree two at conductor 2^33); §33 FLT: mirror image (global easy here, local hard), descent = fold, Kummer = Stickelberger, Wieferich-type certificate absent, Wiles architecture = inverse theorem + non-existence; §32 no reduction to RH (GRH controls sums over primes, Weil–Deligne needs positive dimension, the elementary equivalents need all denominators; shared shape only); §31 the spectral-gap route attempted (value of the minor has bond dimension 28, its zero indicator has bond dimension equal to the number of zeros: no transfer matrix for the count); §30 signs (Jacobi-sum normalisation law J(chi,psi) = chi(4) J(chi,chi) is the 2-adically pinned associate; Weyl sums at the model are real sums of Gauss periods with random signs, full multiplicative spectrum flat); §29 intuition stated plainly; §28 the three regimes of the radius (Johnson proved; 146–256 queries size-only not refuted; 131–146 needs primality) and the fold as an isothermal process; §27 geometric series = Fourier property at Fermat primes (exact), the Fermat toy theorem (first-moment hyperplane has zero accidents, quadric random), Theodorus, GRH placed; §26 the generalised conjecture (G0–G4: moment-map transversality, local rule, independence, Fourier property) and the Dirichlet-frequency lemma (max-type bounds are 2 bits short at the horizon); §25 the transfer-matrix form abelianised (accidents = first B+1 moments of the hole set on a weight-(A+B+1) hypersurface; PTE/Vinogradov reading; Parseval deficit r^{(B+1)/2}); §24 "four-term" corrected (rank-four quadric in the e-vector; the Weyl-product claims of 20.3/21.4 withdrawn) and (L1) stated; 16.4(b) the near-exact mechanism at degree-two primes; §12 is the proof attempt on the conjecture (averaged form proved, single prime not); §11 is the handoff; §10.7 the conjecture (orbit level per §10.37); §10.11 the field-uniformity lemma that every proposed proof must pass; §10.37 the exact Poisson measurement.
+> **Read first (2026-10-19):** §13 the explicit Jacobi sums of order 256 of F_r (computed), §14 elliptic surfaces placed, §15 spirals, Green–Tao and the BGK reduction, §16 the observed patterns and the inverse-theorem framing, §20 the Mauduit–Rivat framework (carry = pairing lemma, Fourier property = BGK, measured; 20.4 corrected), §21 primality tests, GRH, transference; §22 the AKS ring (the prize prime is AKS's excluded case, introspection = symmetry); §23 tweaks and extensions ranked by what becomes provable; §35 the minor is the Schur function s_(2,2,1) (character of U(126); pairing lemma = odd weight; field half = non-vanishing of the character mod r at torsion elements), four clear restatements, exploration list; §34 forbidden moves (catalogue; archimedean surrogate run: the small-value tail is the near-exact family, minors of norm 2 exist; the fold past the prime's own splitting horizon, r becomes degree two at conductor 2^33); §33 FLT: mirror image (global easy here, local hard), descent = fold, Kummer = Stickelberger, Wieferich-type certificate absent, Wiles architecture = inverse theorem + non-existence; §32 no reduction to RH (GRH controls sums over primes, Weil–Deligne needs positive dimension, the elementary equivalents need all denominators; shared shape only); §31 the spectral-gap route attempted (value of the minor has bond dimension 28, its zero indicator has bond dimension equal to the number of zeros: no transfer matrix for the count); §30 signs (Jacobi-sum normalisation law J(chi,psi) = chi(4) J(chi,chi) is the 2-adically pinned associate; Weyl sums at the model are real sums of Gauss periods with random signs, full multiplicative spectrum flat); §29 intuition stated plainly; §28 the three regimes of the radius (Johnson proved; 146–256 queries size-only not refuted; 131–146 needs primality) and the fold as an isothermal process; §27 geometric series = Fourier property at Fermat primes (exact), the Fermat toy theorem (first-moment hyperplane has zero accidents, quadric random), Theodorus, GRH placed; §26 the generalised conjecture (G0–G4: moment-map transversality, local rule, independence, Fourier property) and the Dirichlet-frequency lemma (max-type bounds are 2 bits short at the horizon); §25 the transfer-matrix form abelianised (accidents = first B+1 moments of the hole set on a weight-(A+B+1) hypersurface; PTE/Vinogradov reading; Parseval deficit r^{(B+1)/2}); §24 "four-term" corrected (rank-four quadric in the e-vector; the Weyl-product claims of 20.3/21.4 withdrawn) and (L1) stated; 16.4(b) the near-exact mechanism at degree-two primes; §12 is the proof attempt on the conjecture (averaged form proved, single prime not); §11 is the handoff; §10.7 the conjecture (orbit level per §10.37); §10.11 the field-uniformity lemma that every proposed proof must pass; §10.37 the exact Poisson measurement.
 
 *2026-10-18. Discussion note. No new theorem. Tags as in `AGENTS.md`; `[D]` derived reading, `[C]` conjecture, `[P]`/`[T]` cite the
 place where the repository proves or computes the fact. Sources: `STATE.md` CHECKPOINT 13, `notes/CLOSING_PROOF_ASSEMBLY_20261018.md`
@@ -2222,3 +2222,55 @@ subring factor has small norm and `97` is a frequent norm). **So for one and the
 horizon switches the accidents from the split law (`1/p` for everything) to the local rule of (G1) (`1/p²` generic, `1/p` on the
 Frobenius-fixed and near-exact strata), with the two near-exact ends showing the small-norm enhancement of 16.4(b).** The fold clock
 and the prime's arithmetic meet at `v_2(p − 1)`; for `r` that level is `2^{32}`, twelve folds above the code.
+
+## 35. Restatements where the problem is clear, and what to explore `[P]`/`[D]`, 2026-10-19 (on the question "any intuition on what to explore? any re-statements of the conjecture where the problem is clear?")
+
+**35.1 The minor is a Schur function `[P]`.** By the dual Jacobi–Trudi formula, `e_3e_2 − e_4e_1 = det[[e_3, e_4],[e_1, e_2]] = s_{λ}` with
+`λ' = (3, 2)`, i.e. **`D(T) = s_{(2,2,1)}(T)`**, the Schur polynomial of the partition `(2,2,1)` evaluated at the hole set; in general the
+rung-2 minor `e_A e_{B+1} − e_{A+1} e_B` is `± s_λ(T)` for the two-column partition with `λ' = (B, A+1)`, of weight `A + B + 1`, and the
+rung-`a` rank conditions are `a × a` Jacobi–Trudi minors, Schur functions with `a` columns. Checked numerically (bialternant formula and
+the Frobenius formula `s_λ = Σ_μ χ^λ(μ) p_μ/z_μ` with the `S_5` character of `(2,2,1)`, whose value `0` at the 5-cycle is why `p_5` is absent
+and `F` of §25 depends on `p_1, …, p_4` only). By the involution `ω` (`e_j(T) = ± h_j(S)` for the agreement set `S`, since `Λ_T Λ_S = 1 − (−z)^N`),
+`D = ± s_{(3,2)}(S)`. Consequences, all classical: (i) *the exact half in one line:* a hole set with `T = −T` is the eigenvalue set of a
+unitary matrix `g` conjugate to `−g`; `s_λ(T) = χ_λ(g)` is a character of `U(126)` and `χ_λ(−g) = (−1)^{|λ|} χ_λ(g)`, so odd-weight
+characters vanish on such `g`: the pairing lemma is "`|λ| = 5` is odd" (equivalently, Littlewood: `s_λ` on an alphabet closed under
+negation vanishes unless the 2-core of `λ` is empty, and `(2,2,1)` has 2-core `(1)`). (ii) *The near-exact family:* `s_λ(U ∪ {a,b}) = Σ_μ
+s_{λ/μ}(U) s_μ(a, b)` and for `U = −U` only the terms with `λ/μ` of empty 2-core survive, which is the factorisation of 16.4(b).
+(iii) *The field half:* **the character `χ_{(2,2,1)}` of `U(126)` does not vanish modulo `𝔭_r` at any torsion element of order 256 (eigenvalue
+set a 126-subset of `μ_{256}`) other than those conjugate to their negatives, up to `O(1)` exceptions.** Equivalently, in the Schur–Weyl
+form: the `S_5`-character combination `Σ_μ χ^{(2,2,1)}(μ) p_μ(T)/z_μ` of the first four power sums of `T` is a unit at `𝔭_r`.
+
+**35.2 Four restatements, each with the problem visible.**
+- *Subset sums on the rational normal curve.* `P(T) = Σ_{y∈T} (y, y², y³, y⁴)`: the 126-fold subset sums of the 256 points of the
+  moment curve at the 256th roots of unity in `F_r^4`. The conjecture: this `2^{252}`-point set meets the weight-5 hypersurface `s_{(2,2,1)} = 0`
+  (in Newton coordinates) only at the antipodal-union sums, up to `O(1)`. "A specific exponentially large subset-sum set is in general
+  position with respect to a specific hypersurface." Vinogradov's mean value theorem is the archetype of statements about subset sums
+  of the moment curve, over `Z`; here the ambient is `F_r^4` and the points are torsion.
+- *Berlekamp–Massey is not fooled.* The power sums `p_k(T)` are the syndromes; the minor is a `2 × 2` Hankel-type block whose vanishing
+  is a spurious short linear recurrence at the window, a jump in the linear-complexity profile of the syndrome sequence, equivalently a
+  degenerate partial quotient in the continued fraction of `Σ_{y∈T} 1/(z − y)` over `F_r`. The conjecture: the continued fraction of this
+  rational function with poles at a 126-subset of `μ_{256}` has non-degenerate first partial quotients modulo `𝔭_r` except for the antipodal
+  unions (where the function is odd and the expansion degenerates) and `O(1)` accidents. Niederreiter's exact count of sequences by
+  linear-complexity profile is the random model here, and the full profile (all window positions = all rungs at once) is measurable.
+- *No accidental Prouhet–Tarry–Escott pairs* (25.3): no two 126-subsets of `μ_{256}` with the same first four power sums modulo `𝔭_r`
+  beyond those with the same power sums in `Z[ζ]`.
+- *Signs* (30.3): the `2^{247}` real numbers `S'(t) = Σ_O η_{256}(t·d_O)` (Gauss periods of the polygon at the dilated minor values) have
+  average below `2^{126}·256/r`.
+
+**35.3 What to explore, in order of expected yield.**
+1. *The full linear-complexity profile* of the syndrome sequences of hole sets at the model against Niederreiter's distribution: every
+   rung's accident statistics at once, in a classical exactly-solved random model; any deviation would be a structure the single minor
+   cannot see.
+2. *The Schur-function calculus of the census.* Identify the partitions of all window minors (rungs `≥ 3`, several minors), use the
+   2-core/2-quotient theory (Littlewood) to re-derive the exact zeros and collisions at every rung in one stroke, and the Cauchy identity
+   `Σ_λ s_λ(T) s_λ(T') = Π 1/(1 − yy')` to express pair statistics of minors across configurations; this may give the two-minor
+   coprimality statement of 10.4 a symmetric-function proof (the ideal `(s_λ(T), s_μ(T))` for two partitions), which is the open item
+   above the horizon.
+3. *Characters at torsion elements modulo `r`.* `χ_λ(g) mod 𝔭_r` for `g` of order 256 is, by Brauer, the Brauer character of the reduction
+   mod `r` of the Weyl module at the `r`-regular element `g`; for `r > |λ|` the module stays irreducible and this is a tautology, but it
+   places the field half inside modular representation theory of `GL_{126}(F_r)` at a semisimple element, where the vanishing of a Brauer
+   character at a specific element is a question with its own literature (e.g. vanishing of character values of finite groups of Lie type).
+4. *Cyclic sieving.* Reiner–Stanton–White evaluate `s_λ` at full sets of roots of unity as orbit counts; the subset versions
+   (`T` a union of cosets, or a coset minus a few points) are the structured families, and a sieving formula for them would be the exact
+   half of the near-exact family (16.4(b)) in closed form.
+**The prize is not proved.**
