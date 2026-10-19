@@ -2895,7 +2895,7 @@ tightens the upper bound and would exhibit a ternary vector if one were among th
 true with overwhelming heuristic confidence*, which is the sharpest form of "the prize's quantifier" I can state: the same statement
 over a random admissible prime is Theorem 48.2.
 
-**48.4 BKZ on `𝔭_r` `[T]`.** *(appended when the run completes).*
+**48.4 BKZ on `𝔭_r` `[T]`** (`jacobi/bkz_prime_r.py`, rank-128 basis of `𝔭_r = (r, ζ − ω)` in the power basis, fpylll). Shortest basis vector after LLL: norm² `1226` (max entry `11`, support `78`); BKZ-10: `948`; BKZ-20: `532`; BKZ-30: `465`; BKZ-40 (`93 s`): `366` (max entry `6`, support `103`). No ternary vector among the basis vectors at any stage. The Gaussian heuristic for the first minimum is norm² `124` (57.6; the `118` above is the `√(n/2πe)` approximation), so BKZ-40 sits at ratio `1.7`, the normal Hermite factor for block 40 at dimension 128: nothing anomalous, nothing decided. Block 50 is running (over an hour at the time of writing; its line is appended here when it ends). By 57.6 no block size certifies absence; the run can only exhibit a ternary vector, and the heuristic expectation of one is `2^{−52}`.
 
 **48.5 What this attempt proves about the attempt.** The reason the linear warm-up yields to the mass method is that its accidents are
 *small vectors* of the prime ideal, where the height is tiny (`≤ 128`) and the union bound over candidates (`3^{128}`) beats the number of
