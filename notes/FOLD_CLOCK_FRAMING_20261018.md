@@ -1,6 +1,6 @@
 # The fold as the clock: a mechanical framing of the answer point, the primes as screens, and the shape of a closing proof
 
-> **Read first (2026-10-19):** §13 the explicit Jacobi sums of order 256 of F_r (computed), §14 elliptic surfaces placed, §15 spirals, Green–Tao and the BGK reduction, §16 the observed patterns and the inverse-theorem framing, §20 the Mauduit–Rivat framework (carry = pairing lemma, Fourier property = BGK, measured; 20.4 corrected), §21 primality tests, GRH, transference; §22 the AKS ring (the prize prime is AKS's excluded case, introspection = symmetry); §23 tweaks and extensions ranked by what becomes provable; §31 the spectral-gap route attempted (value of the minor has bond dimension 28, its zero indicator has bond dimension equal to the number of zeros: no transfer matrix for the count); §30 signs (Jacobi-sum normalisation law J(chi,psi) = chi(4) J(chi,chi) is the 2-adically pinned associate; Weyl sums at the model are real sums of Gauss periods with random signs, full multiplicative spectrum flat); §29 intuition stated plainly; §28 the three regimes of the radius (Johnson proved; 146–256 queries size-only not refuted; 131–146 needs primality) and the fold as an isothermal process; §27 geometric series = Fourier property at Fermat primes (exact), the Fermat toy theorem (first-moment hyperplane has zero accidents, quadric random), Theodorus, GRH placed; §26 the generalised conjecture (G0–G4: moment-map transversality, local rule, independence, Fourier property) and the Dirichlet-frequency lemma (max-type bounds are 2 bits short at the horizon); §25 the transfer-matrix form abelianised (accidents = first B+1 moments of the hole set on a weight-(A+B+1) hypersurface; PTE/Vinogradov reading; Parseval deficit r^{(B+1)/2}); §24 "four-term" corrected (rank-four quadric in the e-vector; the Weyl-product claims of 20.3/21.4 withdrawn) and (L1) stated; 16.4(b) the near-exact mechanism at degree-two primes; §12 is the proof attempt on the conjecture (averaged form proved, single prime not); §11 is the handoff; §10.7 the conjecture (orbit level per §10.37); §10.11 the field-uniformity lemma that every proposed proof must pass; §10.37 the exact Poisson measurement.
+> **Read first (2026-10-19):** §13 the explicit Jacobi sums of order 256 of F_r (computed), §14 elliptic surfaces placed, §15 spirals, Green–Tao and the BGK reduction, §16 the observed patterns and the inverse-theorem framing, §20 the Mauduit–Rivat framework (carry = pairing lemma, Fourier property = BGK, measured; 20.4 corrected), §21 primality tests, GRH, transference; §22 the AKS ring (the prize prime is AKS's excluded case, introspection = symmetry); §23 tweaks and extensions ranked by what becomes provable; §32 no reduction to RH (GRH controls sums over primes, Weil–Deligne needs positive dimension, the elementary equivalents need all denominators; shared shape only); §31 the spectral-gap route attempted (value of the minor has bond dimension 28, its zero indicator has bond dimension equal to the number of zeros: no transfer matrix for the count); §30 signs (Jacobi-sum normalisation law J(chi,psi) = chi(4) J(chi,chi) is the 2-adically pinned associate; Weyl sums at the model are real sums of Gauss periods with random signs, full multiplicative spectrum flat); §29 intuition stated plainly; §28 the three regimes of the radius (Johnson proved; 146–256 queries size-only not refuted; 131–146 needs primality) and the fold as an isothermal process; §27 geometric series = Fourier property at Fermat primes (exact), the Fermat toy theorem (first-moment hyperplane has zero accidents, quadric random), Theodorus, GRH placed; §26 the generalised conjecture (G0–G4: moment-map transversality, local rule, independence, Fourier property) and the Dirichlet-frequency lemma (max-type bounds are 2 bits short at the horizon); §25 the transfer-matrix form abelianised (accidents = first B+1 moments of the hole set on a weight-(A+B+1) hypersurface; PTE/Vinogradov reading; Parseval deficit r^{(B+1)/2}); §24 "four-term" corrected (rank-four quadric in the e-vector; the Weyl-product claims of 20.3/21.4 withdrawn) and (L1) stated; 16.4(b) the near-exact mechanism at degree-two primes; §12 is the proof attempt on the conjecture (averaged form proved, single prime not); §11 is the handoff; §10.7 the conjecture (orbit level per §10.37); §10.11 the field-uniformity lemma that every proposed proof must pass; §10.37 the exact Poisson measurement.
 
 *2026-10-18. Discussion note. No new theorem. Tags as in `AGENTS.md`; `[D]` derived reading, `[C]` conjecture, `[P]`/`[T]` cite the
 place where the repository proves or computes the fact. Sources: `STATE.md` CHECKPOINT 13, `notes/CLOSING_PROOF_ASSEMBLY_20261018.md`
@@ -2081,3 +2081,40 @@ attempt adds to the picture: the dichotomy *value = constant bond dimension, zer
 matrix-product form of "the exact half is all mechanism and the field half is noise" (29.4), and the aligned cut (even/odd, rank 4 for the
 exact part) is the fold: the exact zeros are low-rank exactly across the cut that respects the antipodal involution, which is the carry
 structure of §20. I withdraw 29.7 as a route; it stands as a measurement. **The prize is not proved.**
+
+## 32. Can the conjecture be reduced to the Riemann hypothesis? `[D]`, 2026-10-19 (on the question "can we deduce the conjecture to the Riemann hypothesis?")
+
+**32.1 No reduction is visible, and the reasons are structural.** There are three Riemann hypotheses that could be meant, and each
+controls the wrong sum. (i) *GRH for number fields* (Dedekind zeta and Hecke/Artin `L`-functions of `Q(ζ_{256})` and its extensions)
+controls sums **over primes** for a fixed object: effective Chebotarev, the least prime with a given Frobenius, the least non-residue,
+Artin's conjecture, Miller's deterministic primality test. The conjecture is a sum **over `2^{252}` objects at one fixed prime**. Divisibility
+`𝔭_r | D(T)` for fixed `T` is not a Chebotarev condition (it is a finite set of primes), and the symbol sums `Σ_{N𝔭 ≤ x} (D(T)/𝔭)` that GRH
+does control are the dual direction of the character sums `Σ_T (D(T)/𝔭)` of 30.2, with no duality relating them (21.3). (ii) *Weil–Deligne*
+(the Riemann hypothesis over finite fields) is the one that controls sums over objects at a fixed prime, with square-root strength, and it
+is a theorem; it needs the objects to be the points of a variety of positive dimension and bounded complexity, and the configuration
+scheme is zero-dimensional of degree `2^{252}` (10.25(iii), 18, 25.3). The full-group shadow `{ξ x/p : x ∈ F_p^×}` is Weil-controlled
+(Gauss sums); the subgroup shadow is not, and that is BGK (15.3). (iii) *The elementary equivalents of RH* (Franel–Landau: square-root
+equidistribution of the Farey fractions; Nyman–Beurling and Báez-Duarte: approximation by dilations of the fractional part; Robin,
+Lagarias) are archimedean statements over **all denominators or all integers**; the conjecture's circle is the circle of circumference `r`,
+one denominator, where the analogous equidistribution is finite-field and proven for the full group (Weil) and open for the subgroup.
+The only Riemann-type statement whose *form* matches the data is **Katz–Sarnak**: the family of real Weyl sums `S'(t)`, `t` over the
+`(p−1)/32` rotation cosets, is Gaussian with the right variance (30.2(iii)), which is the shape of a Katz–Sarnak equidistribution theorem
+for a family of exponential sums; but those theorems need a sheaf of rank bounded relative to `p`, and the sheaf here has rank `|X| = 2^{252}`
+against `p = 2^{255}`: the "family" is a single sum repeated `(p−1)/32` times with no monodromy structure of bounded rank.
+
+**32.2 Where a Riemann hypothesis could enter conditionally, and what it would buy.** (a) In the averaged theorem (12.2): GRH-type
+effective Chebotarev would locate the exceptional primes only if "`p` is exceptional" were a splitting condition in a fixed field; it is
+"`p | R_N`" for the resonance integer (§288), not a splitting condition, so GRH does not sharpen even the average. (b) Weber's class number
+problem (27.5(ii)): under GRH, `h^+(Q(ζ_{256})^+) = 1`, which pins the unit group and hence the associates of the Jacobi sums (now pinned
+anyway by 30.1) and whether `𝔭_r` is principal in the plus part; no counting consequence. (c) Artin–Hooley: densities of primes by the
+order of `2`; at `r` the order is a fact. So a "conditional on RH" field half would use RH only through densities over primes, the
+quantifier the prize forbids, or through class numbers, which do not count configurations.
+
+**32.3 The converse, and the honest placement.** The conjecture does not imply RH either: it is a statement at one prime about one
+polynomial, and RH-equivalent statements require all primes or all integers. The two problems share a *shape*, square-root cancellation
+of a signed sum whose terms are individually too large (26.3: the Dirichlet frequencies are `2^{128}` where `2^{126}` is needed; for `ζ(s)` the
+partial sums of `n^{−s}` are individually of order `x^{1−σ}`), and the shape is the entire content of both: RH is the statement that the
+signs of `Λ(n)` (Möbius) cancel to the square root in every window, the conjecture is the statement that the signs of the `2^{247}` real
+Weyl sums cancel to the square root at one prime. Neither is known to reduce to the other, and the only theorem that proves a
+square-root sign cancellation of this kind at a single prime is Weil's, on varieties, which the problem is not. **The prize is not proved,
+and it is not conditional on the Riemann hypothesis in any form I can state.**
