@@ -1,6 +1,6 @@
 # The fold as the clock: a mechanical framing of the answer point, the primes as screens, and the shape of a closing proof
 
-> **Read first (2026-10-19):** §13 the explicit Jacobi sums of order 256 of F_r (computed), §14 elliptic surfaces placed, §15 spirals, Green–Tao and the BGK reduction, §16 the observed patterns and the inverse-theorem framing, §20 the Mauduit–Rivat framework (carry = pairing lemma, Fourier property = BGK, measured; 20.4 corrected), §21 primality tests, GRH, transference; §22 the AKS ring (the prize prime is AKS's excluded case, introspection = symmetry); §23 tweaks and extensions ranked by what becomes provable; §33 FLT: mirror image (global easy here, local hard), descent = fold, Kummer = Stickelberger, Wieferich-type certificate absent, Wiles architecture = inverse theorem + non-existence; §32 no reduction to RH (GRH controls sums over primes, Weil–Deligne needs positive dimension, the elementary equivalents need all denominators; shared shape only); §31 the spectral-gap route attempted (value of the minor has bond dimension 28, its zero indicator has bond dimension equal to the number of zeros: no transfer matrix for the count); §30 signs (Jacobi-sum normalisation law J(chi,psi) = chi(4) J(chi,chi) is the 2-adically pinned associate; Weyl sums at the model are real sums of Gauss periods with random signs, full multiplicative spectrum flat); §29 intuition stated plainly; §28 the three regimes of the radius (Johnson proved; 146–256 queries size-only not refuted; 131–146 needs primality) and the fold as an isothermal process; §27 geometric series = Fourier property at Fermat primes (exact), the Fermat toy theorem (first-moment hyperplane has zero accidents, quadric random), Theodorus, GRH placed; §26 the generalised conjecture (G0–G4: moment-map transversality, local rule, independence, Fourier property) and the Dirichlet-frequency lemma (max-type bounds are 2 bits short at the horizon); §25 the transfer-matrix form abelianised (accidents = first B+1 moments of the hole set on a weight-(A+B+1) hypersurface; PTE/Vinogradov reading; Parseval deficit r^{(B+1)/2}); §24 "four-term" corrected (rank-four quadric in the e-vector; the Weyl-product claims of 20.3/21.4 withdrawn) and (L1) stated; 16.4(b) the near-exact mechanism at degree-two primes; §12 is the proof attempt on the conjecture (averaged form proved, single prime not); §11 is the handoff; §10.7 the conjecture (orbit level per §10.37); §10.11 the field-uniformity lemma that every proposed proof must pass; §10.37 the exact Poisson measurement.
+> **Read first (2026-10-19):** §13 the explicit Jacobi sums of order 256 of F_r (computed), §14 elliptic surfaces placed, §15 spirals, Green–Tao and the BGK reduction, §16 the observed patterns and the inverse-theorem framing, §20 the Mauduit–Rivat framework (carry = pairing lemma, Fourier property = BGK, measured; 20.4 corrected), §21 primality tests, GRH, transference; §22 the AKS ring (the prize prime is AKS's excluded case, introspection = symmetry); §23 tweaks and extensions ranked by what becomes provable; §34 forbidden moves (catalogue; archimedean surrogate run: the small-value tail is the near-exact family, minors of norm 2 exist; the fold past the prime's own splitting horizon, r becomes degree two at conductor 2^33); §33 FLT: mirror image (global easy here, local hard), descent = fold, Kummer = Stickelberger, Wieferich-type certificate absent, Wiles architecture = inverse theorem + non-existence; §32 no reduction to RH (GRH controls sums over primes, Weil–Deligne needs positive dimension, the elementary equivalents need all denominators; shared shape only); §31 the spectral-gap route attempted (value of the minor has bond dimension 28, its zero indicator has bond dimension equal to the number of zeros: no transfer matrix for the count); §30 signs (Jacobi-sum normalisation law J(chi,psi) = chi(4) J(chi,chi) is the 2-adically pinned associate; Weyl sums at the model are real sums of Gauss periods with random signs, full multiplicative spectrum flat); §29 intuition stated plainly; §28 the three regimes of the radius (Johnson proved; 146–256 queries size-only not refuted; 131–146 needs primality) and the fold as an isothermal process; §27 geometric series = Fourier property at Fermat primes (exact), the Fermat toy theorem (first-moment hyperplane has zero accidents, quadric random), Theodorus, GRH placed; §26 the generalised conjecture (G0–G4: moment-map transversality, local rule, independence, Fourier property) and the Dirichlet-frequency lemma (max-type bounds are 2 bits short at the horizon); §25 the transfer-matrix form abelianised (accidents = first B+1 moments of the hole set on a weight-(A+B+1) hypersurface; PTE/Vinogradov reading; Parseval deficit r^{(B+1)/2}); §24 "four-term" corrected (rank-four quadric in the e-vector; the Weyl-product claims of 20.3/21.4 withdrawn) and (L1) stated; 16.4(b) the near-exact mechanism at degree-two primes; §12 is the proof attempt on the conjecture (averaged form proved, single prime not); §11 is the handoff; §10.7 the conjecture (orbit level per §10.37); §10.11 the field-uniformity lemma that every proposed proof must pass; §10.37 the exact Poisson measurement.
 
 *2026-10-18. Discussion note. No new theorem. Tags as in `AGENTS.md`; `[D]` derived reading, `[C]` conjecture, `[P]`/`[T]` cite the
 place where the repository proves or computes the fact. Sources: `STATE.md` CHECKPOINT 13, `notes/CLOSING_PROOF_ASSEMBLY_20261018.md`
@@ -2162,3 +2162,49 @@ case has no additional structure to use (conservation of excess, 10.1; the flat 
 the **architecture** (structure theorem + non-existence) and the **warning** (prove the general theorem; the special case is not
 easier), and what it does not transfer is any technique, because every technique of FLT lives on the global side, and the prize's
 difficulty is entirely local. **The prize is not proved.**
+
+## 34. Forbidden moves for an intuitive study of the core conjecture `[D]`, with the archimedean surrogate run `[M]`, 2026-10-19 (on the question "what 'forbidden move' can we do for an intuitive study of the core conjecture?")
+
+A forbidden move breaks the quantifier (one prime), the field (prime, no subfield), or the place (finite, not archimedean) that a proof
+must respect, and shows what the legal move would have to overcome. The catalogue, with what each exposes:
+
+1. *Anneal over the prime* (12.2, 12.3): the forbidden quantifier. Exposes that the per-prime content is the window share of the
+   minors' mass, Mertens-distributed, and that the single prime is the parity problem of sieve theory (19.2).
+2. *Replace reduction mod `𝔭_r` by a random projection* (the Cramér move, 10.40): `ω` as a random point, `D(T) mod 𝔭` i.i.d. uniform.
+   Exposes the Poisson law and its orbit quantisation, and nothing else, because it assumes the conclusion; its refinements (independence
+   only across orbits, only across primes) are (G0) and (G2).
+3. *Go to the solvable prime* (Fermat factors, 27.1–27.3): the polygon becomes the doubling orbit, the subset sums become binary
+   integers, the first moment becomes Gelfond's digit sum and is exactly solved with **zero** accidents, while the quadric stays random.
+   Exposes that the heart is the nonlinearity of the condition, not the arithmetic of the prime.
+4. *Go to the counterexample field* (`F_{q²}`, 10.11; the model's degree-two primes, 16.4(b)): the forbidden field. Exposes the local rule
+   (G1): accidents are forced exactly by the subrings of the decomposition group, through symmetric and near-exact configurations, and
+   nowhere else.
+5. *The replica trick* (10.40, 17.5): `E_p[acc^n]` for integer `n` is the `n`-fold coprimality statistic of the minors, the replica-symmetric
+   solution is Poisson, and replica symmetry breaking is the appearance of structured families (the glassy states) at non-split primes.
+   Exposes why moments over primes reduce to gcds (12.5) and why the quenched prime is one sample.
+6. *Differentiate with respect to the prime* (Buium's `δ_r`, Wieferich, 10.23–10.24, 17.3): exposes that primality is used up in one
+   congruence per element and that accidents are depth one.
+7. *Interchange the quantifiers over lines and primes* (random line, 23.2): exposes that the bad lines are the structured ones and that
+   (L1) is the inverse statement for unstructured lines (24.2).
+8. *The archimedean surrogate* (new, below): replace `D(T) ≡ 0 mod 𝔭` by `|σ(D(T))|` small, or `N(D(T))` small.
+9. *Fold the same prime past its own splitting horizon* (new): a prime `p` with `v_2(p − 1) = k` is split at every conductor `≤ 2^k` and has
+   residue degree 2 at `2^{k+1}`, 4 at `2^{k+2}`, …; the model prime `100129` (`k = 5`) is the split model at conductor 32 and *is itself* a
+   degree-two prime at conductor 64; `r` (`k = 32`) is split 12 levels above the code's conductor and becomes degree two at `2^{33}`. So the
+   non-split mechanism of (G1) is not a different prime's behaviour but the same prime's behaviour further up the fold: **every prime has
+   a splitting horizon in the fold clock, above which its accidents acquire the mechanism of 16.4(b).** The code sits 12 levels below `r`'s
+   horizon. This is the forbidden move I would take next for intuition: run the conductor-64 model at `100129` and watch (G1) switch on.
+
+**The archimedean surrogate, run `[M]`** (conductor-32 model, `60 000` random hole sets, exact norms and the modulus at `ζ ↦ e(1/32)`).
+`log₂ N(D(T))`: mean `44.6`, median `45.1`, but a heavy lower tail: `1%` below `20.5` bits, `0.1%` below `9.2`, minimum **`1.0`**, i.e. minors
+of norm `2`, a unit times `(1 − ζ)`. The 30 smallest norms are 28 configurations with six antipodal pairs plus two singles, one with five,
+one with four; among the `1 890` samples of norm below `2^{26}`, the pairs distribution is `5: 1168, 4: 472, 6: 185, 3: 54, 2: 11` against `3`
+pairs as the mode of all samples. So **the small-value tail of the minor is exactly the near-exact family of 16.4(b)**, graded by the number
+of antipodal pairs: the archimedean picture of the accidents at non-split primes is "the minor is small because the configuration is
+nearly exact". Two consequences a proof *can* use: a minor of norm `2` is divisible by no odd prime, so those configurations are never
+accidental anywhere; and no configuration with `N(D(T)) < r` can be accidental at `r` (a rigorous, negligible, exact-half-type statement).
+At a single embedding the values are concentrated near zero relative to a uniform disc, `P(|σ_1 D| < ε·median) = 0.188, 0.039, 0.0043`
+for `ε = 0.3, 0.1, 0.03` against `ε² = 0.09, 0.01, 0.0009`, the ratio growing like `log(1/ε)`: the density of a difference of products of
+Gaussian-like sums, with a logarithmic cusp at zero. *What the move exposes:* at the archimedean place the accidents have a mechanism
+(nearness to exactness) and a universal density (the cusp); at a split finite place they have neither, and the only bridge between
+the two places is the height, which is the averaged theorem. The forbidden move shows, once more, that the field half is the statement
+that the finite place at `r` sees nothing of the archimedean structure except through the symmetries. **The prize is not proved.**
