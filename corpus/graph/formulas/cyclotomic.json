@@ -461,6 +461,12 @@
     "commit": "6caf3659",
     "date": "2026-10-14",
     "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "> **`e_a(G) = (−1)^a h_a(H)`** for `a < N`, `h_a` the complete homogeneous function.",
+    "commit": "91b42c11",
+    "date": "2026-10-20",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
    }
   ],
   "read_depth": "COMMIT",

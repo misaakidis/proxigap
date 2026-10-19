@@ -460,6 +460,12 @@
     "commit": "bfc20210",
     "date": "2026-08-20",
     "file": "LANDING_DIGITAL.md"
+   },
+   {
+    "anchor": "satisfies rigorously `λ_1² ≥ r^{1/64} = 15.8` (AM–GM over the 128",
+    "commit": "93347c5e",
+    "date": "2026-10-19",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
    }
   ],
   "read_depth": "NOTE",

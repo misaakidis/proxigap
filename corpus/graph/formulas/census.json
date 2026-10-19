@@ -277,6 +277,12 @@
     "commit": "c845895d",
     "date": "2026-10-18",
     "file": "notes/CLOSING_PROOF_ASSEMBLY_20261018.md"
+   },
+   {
+    "anchor": "gives margins `−`, `0.9`, `1.74`, `2.9` bits at `253, 254,",
+    "commit": "285748c4",
+    "date": "2026-10-19",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
    }
   ],
   "read_depth": "NOTE",

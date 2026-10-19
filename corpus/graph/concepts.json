@@ -211,6 +211,10 @@
   "gloss": "pair each x with -x, pair the cells, recurse; the tree FRI folds along, which is also the q-adic tree",
   "name": "the fold"
  },
+ "C.fold_clock": {
+  "gloss": "the fold tower read as a clock: one tick is Graeffe on the locator (decimation on the moments), odd power sums are the twist content, a certificate at rung a is a dial position common to all descendants, and cost (255 bits per condition) meets entropy at exactly one level, the horizon. Exact half = the clock (2-adic, characteristic zero); field half = one split prime. The framing of notes/FOLD_CLOCK_FRAMING_20261018.md",
+  "name": "the fold clock"
+ },
  "C.frobenius": {
   "gloss": "in characteristic 2, (1+xz)^2 = 1 + x^2 z^2: doubling a cell is squaring; acts on the degree as well as the domain",
   "name": "Frobenius / squaring-is-doubling"

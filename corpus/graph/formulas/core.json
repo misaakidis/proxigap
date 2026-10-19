@@ -124,6 +124,12 @@
     "commit": "c845895d",
     "date": "2026-10-18",
     "file": "notes/CLOSING_PROOF_ASSEMBLY_20261018.md"
+   },
+   {
+    "anchor": "`δ^* = ½ − 8193/2^{20} = ½ − 2/N − 1/D` exactly",
+    "commit": "a03edc7c",
+    "date": "2026-10-19",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
    }
   ],
   "read_depth": "NOTE",

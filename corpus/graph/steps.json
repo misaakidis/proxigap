@@ -7711,5 +7711,199 @@
   "via": [
    "C.sine_calculus"
   ]
+ },
+ {
+  "from": [
+   "M.first_moment_ternary_reduction"
+  ],
+  "introduces_hypothesis": "odd moments; prime window [2^252, 2^256)",
+  "provenance": [
+   {
+    "anchor": "the linear warm-up, strong form, for all but `2^{−24.7}` of the admissible primes) `[P]`",
+    "commit": "9cd8b2b6",
+    "date": "2026-10-19",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.strong_linear_theorem",
+  "verified_how": "norm bound N(c) <= 128^128 plus a union bound over (vector, ideal) pairs; o026uf checks the reduction at N = 16",
+  "via": [
+   "C.markov_prime_counting"
+  ]
+ },
+ {
+  "from": [
+   "M.weyl_sum_count_identities"
+  ],
+  "provenance": [
+   {
+    "anchor": "**`acc = κ·h(0) ≤ κ(\\sqrt{\\text{Coll}} + 1)`.**",
+    "commit": "827e09c2",
+    "date": "2026-10-19",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.offdiagonal_energy_bound",
+  "verified_how": "h(0)(h(0) - 1) <= Coll on class representatives",
+  "via": [
+   "C.second_moment"
+  ]
+ },
+ {
+  "from": [
+   "M.one_point_extension_quadratic"
+  ],
+  "provenance": [
+   {
+    "anchor": "The unconditional field-free bound, and what it is",
+    "commit": "93349016",
+    "date": "2026-10-19",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.extension_schwartz_zippel_bound",
+  "verified_how": "counting (core, accidental extension) incidences, each zero h times",
+  "via": [
+   "C.peeling"
+  ]
+ },
+ {
+  "from": [
+   "M.one_point_extension_quadratic"
+  ],
+  "provenance": [
+   {
+    "anchor": "> **`Φ(T_0) := D^N + B^N − W_N ∈ Z[ζ_N]`, `W_N` obtained from `−A` by `n = \\log_2 N` doublings",
+    "commit": "38b5c020",
+    "date": "2026-10-19",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.lucas_form_of_extension",
+  "verified_how": "resultant of x^N - 1 with the extension quadratic by Lucas doubling; exact on 2e5 cores (lucas_form.py)",
+  "via": [
+   "C.lucas_lehmer_fold"
+  ]
+ },
+ {
+  "from": [
+   "M.one_point_extension_quadratic",
+   "M.lucas_form_of_extension"
+  ],
+  "provenance": [
+   {
+    "anchor": "> `Z(𝔭) ≤ \\dfrac{2}{h}\\,\\#\\{T_0 : Φ(T_0) ∈ 𝔭\\} + \\dfrac{N − h + 1}{h}\\,\\#\\{\\text{degenerate cores}\\}`.",
+    "commit": "e42c111f",
+    "date": "2026-10-19",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.descent_lemma_cores",
+  "verified_how": "each zero has h cores, each non-degenerate core at most two zeros",
+  "via": [
+   "C.peeling"
+  ]
+ },
+ {
+  "from": [
+   "M.core_singles_decomposition"
+  ],
+  "provenance": [
+   {
+    "anchor": "> **accident**`(T)` ⟺ `M(B) ∈ L_U`, and `(H)` ⟺ `Σ_a I(P_a, L_a) ≤ \\sqrt{|X|}`,",
+    "commit": "ca811451",
+    "date": "2026-10-19",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.incidence_form_of_H",
+  "verified_how": "the decomposition is linear in (e_1(B), h_2(B)) for fixed singles",
+  "via": [
+   "C.incidence"
+  ]
+ },
+ {
+  "from": [
+   "M.core_singles_decomposition"
+  ],
+  "provenance": [
+   {
+    "anchor": "> `S(ξ) = Σ_T e(ξD(T)/p) = Σ_U e(ξD(U)/p)·P̂_U(ξ·v_U)`, `v_U = (−e_3(U), e_1(U))`",
+    "commit": "776eb335",
+    "date": "2026-10-19",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.weyl_sum_core_transform_factorisation",
+  "verified_how": "substitute the decomposition into the Weyl sum; identity to 1e-11 at the model",
+  "via": [
+   "C.peeling"
+  ]
+ },
+ {
+  "from": [
+   "M.answer_point_leading_exponent_crossing"
+  ],
+  "provenance": [
+   {
+    "anchor": "i.e. **`L^* ≈ b`**, `a^* = 2n/L^*`,",
+    "commit": "6781b6b5",
+    "date": "2026-10-19",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.answer_point_bit_length_map",
+  "verified_how": "horizon census C(L, L/2 - 2) against the budget 2^b, parametric in b and d",
+  "via": [
+   "C.entropy_census"
+  ]
+ },
+ {
+  "from": [
+   "M.subtorus_criterion"
+  ],
+  "provenance": [
+   {
+    "anchor": "**85.1 Correction to the shift lemma `[X]`→`[P]`.**",
+    "commit": "5df40359",
+    "date": "2026-10-20",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.shift_lemma_with_mixed_conditions",
+  "verified_how": "expansion of the minor in the new pattern's scalar, coefficients of the criterion",
+  "via": [
+   "C.manin_mumford"
+  ]
+ },
+ {
+  "from": [
+   "M.rich_lines_at_r_are_torus_lines",
+   "M.pointed_base_record_point"
+  ],
+  "introduces_hypothesis": "census-bearing pair parts pierced at layer 1; BLS12-381 budget",
+  "provenance": [
+   {
+    "anchor": "The census is `≤ 11.42·C_1 = 2^{126.64} < 2^{126.857}`.",
+    "commit": "e6a7e5f9",
+    "date": "2026-10-18",
+    "file": "notes/PEEL_TO_PENCIL_FREE_20261018.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.census_linear_type_layer_bound",
+  "verified_how": "per-base caps (pointed bases: torus involutions only; fibration bases: R_3 = 3) summed over 58-bases, rigorous DP; o026ub/uc/ud",
+  "via": [
+   "C.conic_peeling"
+  ]
  }
 ]

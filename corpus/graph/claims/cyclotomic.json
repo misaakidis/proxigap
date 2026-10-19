@@ -212,6 +212,71 @@
   "status": "PROVED",
   "verified_how": "Proved and checked on random sections of two-, three- and four-wall sets; harness experiments/ns1003bw_complement.py. The note also records what the language still lacks: transversality is not a theorem in it."
  },
+ "K.cyclotomic.amplitude_methods_cannot_reach_the_horizon": {
+  "concepts": [
+   "C.large_values",
+   "C.sign_coherence"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.signal"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.weyl_sum_count_identities"
+   },
+   {
+    "fence": "Conj:SA was posed as a large-values estimate for a quadratic Weyl sum; this says large values are the bulk at the horizon level, so the needed statement is about signs",
+    "kind": "kin",
+    "to": "M.sa_is_large_values"
+   },
+   {
+    "kind": "kin",
+    "to": "L.bgk_subgroup_sums_at_the_prize"
+   },
+   {
+    "kind": "about",
+    "to": "M.uniform_weyl_maximum_bound"
+   }
+  ],
+  "holds_in": [
+   "G.prize_deployed"
+  ],
+  "object": "O.horizon_window_minor",
+  "payoff": "Closes max-Weyl, Mauduit-Rivat, transference and Bourgain-type inverse theorems as routes to the horizon, with the reason; the per-prime-Pascal note withdraws the max-Weyl closing statement of fold-clock 12.",
+  "provenance": [
+   {
+    "anchor": "**Parseval forbids this:** `max|N̂| ≥ √|X| = 2^{126}` for",
+    "commit": "214eb18a",
+    "date": "2026-10-19",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   },
+   {
+    "anchor": "`max_{t≠0}|G_ρ(t)| ≤ 2^{126}` for the quadratic Weyl sums over the horizon slice is withdrawn",
+    "commit": "285748c4",
+    "date": "2026-10-19",
+    "file": "notes/PER_PRIME_PASCAL_FOLD_20261018.md"
+   },
+   {
+    "anchor": "**At the prize's level the large spectrum is the bulk of the field, and the framework has no object to act",
+    "commit": "ccbf353b",
+    "date": "2026-10-19",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   },
+   {
+    "anchor": "`Σ_{t≠0} S(t) = Σ_v h(v)(p[v = 0] − 1) = p·acc − |X|`",
+    "commit": "b15657d8",
+    "date": "2026-10-19",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Bounds via the size of Fourier coefficients cannot close the horizon: in moment space Parseval forces a nonzero frequency with |N^| >= sqrt|X| = 2^125.8, and the large spectrum at the prize level is the bulk of the field. The sum of the Weyl sums is the count itself (p acc - |X|), so a proof must control their signs, which measure as structureless.",
+  "status": "DERIV",
+  "verified_how": "Parseval in F_r^4 (fold-clock 25.3(iii)); extreme-value arithmetic (per-prime-Pascal 0.1); Gaussian spectrum measured at the model (0.092 vs 0.09 predicted, fold-clock 57.3); sign sequence measured structureless (53.2). The fold-clock's own 'Dirichlet frequency' argument for the same conclusion is quarantined (see the staging quarantine)"
+ },
  "K.cyclotomic.angular_is_galois_radial_is_fold": {
   "concepts": [
    "C.angular_radial",
@@ -313,6 +378,55 @@
   "states": "M.max_modulus_depth_bound",
   "status": "PROVED",
   "verified_how": "the linear bound proved on the page (framework section 127, harness o026jq, 25 s); the impossibility by an exact norm (section 77, experiments/o026hr_global_norms.py: 223^8 ~ 2^62 divides a level-32 seven-point certificate of depth 140 = floor + 16)."
+ },
+ "K.cyclotomic.averaging_proves_the_family_never_the_instance": {
+  "concepts": [
+   "C.markov_prime_counting"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.mass_theorem_horizon_average"
+   },
+   {
+    "kind": "about",
+    "to": "M.ratio_average_accident_bound"
+   }
+  ],
+  "holds_in": [
+   "G.prize_deployed"
+  ],
+  "object": "O.horizon_window_minor",
+  "payoff": "The single criterion for which averaging a proof may use, and the scope correction of the random-prime protocol theorem.",
+  "provenance": [
+   {
+    "anchor": "so the step is *consistent* with the family only when `Φ ≫ |X|·H/2^{w} ≈ 2^{130}`",
+    "commit": "a03edc7c",
+    "date": "2026-10-19",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   },
+   {
+    "anchor": "12.2 covers the horizon level (256, one minor per configuration) only",
+    "commit": "9fd88aa3",
+    "date": "2026-10-19",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   },
+   {
+    "anchor": "\"the structured census\" overstates 12.2, which covers the horizon level (256) only; the",
+    "commit": "0b60ff5c",
+    "date": "2026-10-19",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The mass method proves the horizon field half at all but 2^-103.8 of admissible primes and bounds the ratio-average at r by 5N times random, but averaging is consistent only over families of size >> |X|H/2^w ~ 2^130. Conjugates, cosets, 2-Sylow ratios and the BLS family (2^40) are too thin: r is a family of size one, and the random-prime corollary covers the horizon level only.",
+  "status": "DERIV",
+  "verified_how": "on the page (fold-clock 12.2, 54.1, 61.2, 61.4; the 23.2/39.2 'structured census' overstatement carries [X] tags)"
  },
  "K.cyclotomic.block_rigidity_is_proved_in_the_affine_branch": {
   "concepts": [
@@ -622,6 +736,53 @@
   "states": "M.total_ramification",
   "status": "PROVED",
   "verified_how": "follows from total ramification and F_2^x = {1}"
+ },
+ "K.cyclotomic.five_correlation_mechanisms_are_excluded_at_r": {
+  "concepts": [
+   "C.certify_absence",
+   "C.fold_clock"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.lattice"
+  ],
+  "edges": [
+   {
+    "fence": "absence of an accident at a fixed instance is genericity, not hardness; the five-mechanism list is what has been checked absent",
+    "kind": "kin",
+    "to": "K.lattice.absence_not_hardness"
+   },
+   {
+    "kind": "kin",
+    "to": "K.cyclotomic.coarse_statistics_blind"
+   },
+   {
+    "kind": "about",
+    "to": "M.skew_schur_shared_factor"
+   },
+   {
+    "kind": "about",
+    "to": "M.bls12_381_scalar_structure"
+   }
+  ],
+  "holds_in": [
+   "G.prize_deployed"
+  ],
+  "object": "O.horizon_window_minor",
+  "payoff": "The explicit list of excluded mechanisms; a counterexample to (H) would have to come with a sixth.",
+  "provenance": [
+   {
+    "anchor": "there are exactly five known ways a family of",
+    "commit": "4faaf16a",
+    "date": "2026-10-19",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Five known mechanisms correlate a family of cyclotomic integers with a prime: Galois/Frobenius symmetry, a subfield, digital structure, a factor shared by a large family, a short vector of the prime ideal. At r each is excluded or negligible (r split, F_r prime, polygon at step 2^231, clumps 2^-130, no ternary vector to BKZ-40), leaving genericity of one object at one prime.",
+  "status": "DERIV",
+  "verified_how": "on the page: a list of earlier tested items (fold-clock 10.37, 12.3, 30.2, 39.3, 42.4, 48.4) and the crystal threshold (62)"
  },
  "K.cyclotomic.five_point_bound_detects_horizon_roots": {
   "concepts": [
@@ -2816,6 +2977,44 @@
   "states": "M.mod4_law",
   "status": "PROVED",
   "verified_how": "Stated at source in the note and in the handoff: \"banked there and cited by no NS or O026 section until now; the corpus sweep that closed gap backfill 3 is what surfaced it\". The theorem is notes/ORCH_the_valuation_ladder.md Theorem 41, dated 2026-08-30; the law it drives is verified exhaustively at h = 8 and 16 and sampled at 32 and 64 in experiments/ns1003cn_ladder.py."
+ },
+ "K.method.three_things_are_called_crystal": {
+  "concepts": [
+   "C.naming_guard"
+  ],
+  "domains": [
+   "D.cyclotomic"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "O.crystal"
+   },
+   {
+    "kind": "about",
+    "to": "M.crystal_prime_theorem"
+   }
+  ],
+  "object": "O.crystal_prime",
+  "provenance": [
+   {
+    "anchor": "`p = Φ_N(y) = y^{N/2} + 1`, the generalised Fermat primes.",
+    "commit": "aa1eb02d",
+    "date": "2026-10-19",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   },
+   {
+    "anchor": "complexity theory, where it has a name: **derandomisation.** The conjecture says that one explicit",
+    "commit": "e38e0bd1",
+    "date": "2026-10-19",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Three things are called crystal: O.crystal, the count C(n/2, n/4 - 1) of cell-closed configurations; the fold-clock 'crystal' phase (digital, the prime 2) opposed to the gas of a split prime; and a crystal prime, a generalised Fermat prime y^{N/2} + 1 with y above a family's coefficient height. The crystal-prime theorem is about the third and says nothing about O.crystal.",
+  "status": "DERIV",
+  "verified_how": "definitions compared on the page (fold-clock 38, 62.1) against O.crystal's defined_at"
  },
  "K.method.two_results_are_called_excess": {
   "concepts": [

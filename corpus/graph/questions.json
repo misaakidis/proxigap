@@ -220,6 +220,10 @@
     "fence": "the same kind of lattice distinctness certificate, needed at BN254 for both rungs",
     "kind": "kin",
     "to": "Q.star_prime_ternary_lattice"
+   },
+   {
+    "kind": "about",
+    "to": "M.answer_point_margin_bare_evaluation"
    }
   ],
   "provenance": [
@@ -275,6 +279,10 @@
     "fence": "the chord lemma is the census-layer piece of (L2) with its field accidents included",
     "kind": "kin",
     "to": "Q.fold_loses_nothing_and_step_B"
+   },
+   {
+    "kind": "about",
+    "to": "M.census_linear_type_layer_bound"
    }
   ],
   "provenance": [
@@ -289,9 +297,15 @@
     "commit": "a0595263",
     "date": "2026-10-18",
     "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "`m·|𝒮| = #{P : c(P) ≥ 1} + C(m + 1, 2)·|𝒵|` and `(m + 1)·|𝒵| = |𝒮_lab|`",
+    "commit": "3bbc37fd",
+    "date": "2026-10-18",
+    "file": "notes/PEEL_TO_PENCIL_FREE_20261018.md"
    }
   ],
-  "settled_by": "OPEN [C]. In characteristic zero it would follow from Theorem A' (framework 397.4: a pencil with no fixed functional of support <= 60 has its S-dependent pierced pair parts on at most two product cosets up to a negligible set, via the uncertainty principle on Z/128; <= 2 x 3.87 = 7.74 C_1) -- a third result carrying the letter A, distinct from both of K.method.two_results_are_called_theorem_A. The tangency dichotomy (M.tangency_dichotomy) proves it base by base for non-tangent pencils through [1:1:1] and reduces it to tangent and degenerate pencils (a Newton-polygon count, not carried out). Its linear-type part is superseded in effect by the pencil-free cap (M.linear_type_twisted_layer_cap, 9.69 C_1). It does not reach the pair-poor bulk (Q.sr_square_root_lemma)."
+  "settled_by": "OPEN [C]. In characteristic zero it would follow from Theorem A' (framework 397.4: a pencil with no fixed functional of support <= 60 has its S-dependent pierced pair parts on at most two product cosets up to a negligible set, via the uncertainty principle on Z/128; <= 2 x 3.87 = 7.74 C_1) -- a third result carrying the letter A, distinct from both of K.method.two_results_are_called_theorem_A. The tangency dichotomy (M.tangency_dichotomy) proves it base by base for non-tangent pencils through [1:1:1] and reduces it to tangent and degenerate pencils (a Newton-polygon count, not carried out). Its linear-type part is superseded in effect by the pencil-free cap (M.linear_type_twisted_layer_cap, 9.69 C_1). It does not reach the pair-poor bulk (Q.sr_square_root_lemma). STATUS 2026-10-18 (peel note 4, parallel session): the UNWEIGHTED count is settled field-free -- m|S| = #{P : c(P) >= 1} + C(m+1, 2)|Z| and (m+1)|Z| = |S_lab| give |S_nonlab| + (1/2)|S_lab| <= C(L, m-1)/m for every pencil over every field, so the unweighted chord bound holds for every pierced set with a non-label record point (every census-bearing set); the twist-WEIGHTED mean asked here is not implied. For the linear type the peel note's final cap is 11.42 C_1 (M.census_linear_type_layer_bound)."
  },
  "Q.closing_conjecture_hull_defect": {
   "about": [
@@ -335,6 +349,61 @@
    }
   ],
   "settled_by": "§342's closing conjecture as corrected by §345.5 (its statements 2 and 4 are void); a Fine-Wilf statement for record sequences (§324.7) is the same rigidity in another shape; hull-free sets have only the Prony form (§336.1). STATUS 2026-10-17: open."
+ },
+ "Q.collision_statement_C12": {
+  "about": [
+   "O.horizon_window_minor",
+   "O.SA"
+  ],
+  "asks": "(C12): is the off-diagonal collision count of the horizon minor on exact-collision class representatives at most 12.1 times its random value, Coll <= (2^126/kappa - 1)^2 = 2^239.7 = 12.1 |Xbar|^2/p (kappa = 70, |Xbar| = 2^245.5, random 2^236.1)? Multiplicative form: is the mean square of the 2^247 multiplicative character sums S_chi = sum_T chi(D(T)) over characters trivial on mu_256 at most 4.45 |Xbar|?",
+  "buys": "(H) at r with 1.8 bits of room (acc <= 2^124.2), by one inequality; an additive-energy statement about an explicit multiset in F_p, the shape the sum-product literature handles.",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.offdiagonal_energy_bound"
+   },
+   {
+    "kind": "about",
+    "to": "M.weyl_sum_core_transform_factorisation"
+   },
+   {
+    "kind": "implies",
+    "provenance": [
+     {
+      "anchor": "**`acc = κ·h(0) ≤ κ(\\sqrt{\\text{Coll}} + 1)`.**",
+      "commit": "827e09c2",
+      "date": "2026-10-19",
+      "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "Q.no_resonance_at_the_horizon_H",
+    "verified_how": "acc = kappa h(0) <= kappa(sqrt(Coll) + 1) <= 2^126 when Coll <= 2^239.7"
+   },
+   {
+    "fence": "Conj:SA was a large-values/sixth-moment statement for a quadratic Weyl sum; (C12) is a second-moment (energy) statement for the minor's Weyl sums with a constant-factor target",
+    "kind": "kin",
+    "to": "M.sa_is_large_values"
+   },
+   {
+    "fence": "framework 392's form needs C <= 2^8 x uniform for #acc < 2^128; (C12) is the off-diagonal, class-level version with target 12.1x for the budget 2^126",
+    "kind": "kin",
+    "to": "M.second_moment_accident_bound"
+   },
+   {
+    "kind": "kin",
+    "to": "Q.sr_square_root_lemma"
+   }
+  ],
+  "provenance": [
+   {
+    "anchor": "> **(C12)** `\\text{Coll} ≤ (2^{126}/κ − 1)^2 = 2^{239.7} = 12.1 × |X̄|^2/p`.",
+    "commit": "827e09c2",
+    "date": "2026-10-19",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   }
+  ],
+  "settled_by": "Head form of the energy chain (fold-clock 43.2 -> 52.1 [X] -> 67.1). Coll is the accident count of D(T) - D(T') on 2^491 ordered pairs, below the pair family's own square root 2^245.5; at the model the Weyl energy is within 1e-5 of random where 12x is allowed. The core-singles factorisation reduces it to square-root cancellation of 2^150 pair-free singles phases against Gauss-averaged moment-curve products (69.3, a reading). Every known method loses p^gamma (BGK, fold-clock 57); the identity dilation class is not excluded by counting."
  },
  "Q.core2": {
   "about": [
@@ -466,6 +535,67 @@
    }
   ],
   "settled_by": "the face list (Θ101 B1: finite per n_1, computable from the exact polytope of Phi_7) plus the chiral-layer induction (B2) on the number of points through F_1 and F_inf, with bases Θ94.3 (Pell coordinates at odd counts), Θ82.3 (F_inf at two points, v = n + 4 + d_12), Θ105.2 (pure hole sums) and five points; also closure of the family under non-sequential faces and the odd-order torsion points of unsaturated lattices (Θ79 (b), (c)). Equivalent readings asserted [D]: face (beta) M.tropical_valuation_conjecture, face (gamma) the 2-adic square condition. STATUS 2026-10-06: open; F_inf^(2) and the top face proved."
+ },
+ "Q.degree_one_prime_genericity": {
+  "about": [
+   "O.horizon_window_minor",
+   "O.SA"
+  ],
+  "asks": "Conjecture (genericity of a degree-one prime on a small subgroup; earlier forms: the uniform Poisson law at split primes, and (G0) transversality of the moment map). For N = 2^n, p = 1 mod N, p a degree-one prime of Z[zeta_N] above p, F a symmetric integer polynomial, X_h the h-subsets of mu_N and Z_h its characteristic-zero zeros: are the accidental zeros A_h(p) = {T in X_h minus Z_h : F(T) in p} Poisson over the N rotation orbits with mean |X_h minus Z_h|/(Np), in particular |A_h(p)| <= |X_h|/p + sqrt|X_h|?",
+  "buys": "The field half of the prize at every level (the prize is N = 256, h = 126, F = s_(2,2,1), p = r, where sqrt|X_h| = 2^125.8 against 2^126 and the Poisson form gives O(1) accidents with a 124-bit margin) -- and, with its polynomial form at other levels, everything arithmetic in the closing chain.",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.orbit_level_poisson_law_at_model"
+   },
+   {
+    "kind": "about",
+    "to": "M.crystal_prime_theorem"
+   },
+   {
+    "kind": "about",
+    "to": "M.strong_linear_theorem"
+   },
+   {
+    "kind": "about",
+    "to": "M.mass_theorem_horizon_average"
+   },
+   {
+    "kind": "about",
+    "to": "M.fermat_prime_first_moment_exact"
+   },
+   {
+    "fence": "Conjecture IV prices certificates not holding in Z[zeta] at q^{-s} per independent equation; this is the same genericity of reduction stated for a symmetric family on the polygon slice; neither implies the other as stated",
+    "kind": "kin",
+    "to": "Q.accident_budget_conjecture_IV"
+   },
+   {
+    "fence": "(K) asks that reduction adds NO certificate at the worst line; this conjecture allows Poisson noise at rate 1/p",
+    "kind": "kin",
+    "to": "Q.reduction_adds_nothing_K"
+   }
+  ],
+  "provenance": [
+   {
+    "anchor": "**Conjecture (genericity of a degree-one prime on a small subgroup).**",
+    "commit": "fe16a5a4",
+    "date": "2026-10-19",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   },
+   {
+    "anchor": "**Conjecture (uniform Poisson law at split primes).** Let `N = 2^k`, `h < N`",
+    "commit": "285748c4",
+    "date": "2026-10-19",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   },
+   {
+    "anchor": "(G0) Transversality at a split prime.* **`[X]` 2026-10-19 (50.1): false for linear `V` at the Fermat primes",
+    "commit": "89515df2",
+    "date": "2026-10-19",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   }
+  ],
+  "settled_by": "Known (2026-10-19): true at every crystal prime with zero noise (M.crystal_prime_theorem); true on average over primes for the horizon family (M.mass_theorem_horizon_average) and for F = p_k, k odd, at all but 2^-24.7 of primes (M.strong_linear_theorem); exact at the orbit level at every model prime tested (M.orbit_level_poisson_law_at_model); reducible at any prime to (C12) or the incidence form. FALSE over F_{p^2} (field-uniformity) and false for hyperplanes at Fermat primes in the other direction (fewer zeros, M.fermat_prime_first_moment_exact), so (G0) must exclude linear V at digital primes; the (G1) local rule needs the decomposition-type refinement of fold-clock 37.1. The kernel-based error-term constants of the first statement (10.7(ii)) are retracted."
  },
  "Q.does_reduction_cure_the_wall_pair_tie": {
   "about": [
@@ -889,6 +1019,69 @@
   ],
   "settled_by": "for sums at 2-power order the additive half is Lam-Leung (K.combinatorics.416A_is_lam_leung) and is exact for the reflection certificate (M.certificate_matching_theorem); the multiplicative half is Lane A's Lemma U (chord products from a deep hole factor uniquely, from the independence of cyclotomic units). Open: that matching exhausts the equations at the bottom of a tower for the dense stratum."
  },
+ "Q.no_resonance_at_the_horizon_H": {
+  "about": [
+   "O.horizon_window_minor"
+  ],
+  "asks": "(H) no resonance at the horizon: for the degree-one prime p = (p, zeta_N - omega) above an admissible p, X the hole sets T of mu_N with |T| = N/2 - 2, Z_0 the antipodal unions and D(T) = e_2e_3 - e_1e_4: is #{T in X minus Z_0 : D(T) in p} <= sqrt|X|? At the prize N = 256, |X| = 2^251.6, sqrt|X| = 2^125.8 against the budget 2^126, p = p_r.",
+  "buys": "Closes the horizon with 0.2 bits to spare; with its polynomial form at the other levels, everything arithmetic in the chain. Proved, it would be the first square-root-strength statement about one prime ideal and one explicit thin set in a prime field.",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.descent_lemma_cores"
+   },
+   {
+    "kind": "about",
+    "to": "M.incidence_form_of_H"
+   },
+   {
+    "kind": "about",
+    "to": "M.extension_schwartz_zippel_bound"
+   },
+   {
+    "kind": "about",
+    "to": "M.weyl_sum_count_identities"
+   },
+   {
+    "kind": "specializes",
+    "provenance": [
+     {
+      "anchor": "**Conjecture (genericity of a degree-one prime on a small subgroup).**",
+      "commit": "fe16a5a4",
+      "date": "2026-10-19",
+      "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "Q.degree_one_prime_genericity",
+    "verified_how": "(H) is the conjecture's bound at N = 256, h = 126, F = s_(2,2,1), p = p_r (fold-clock 68.3)"
+   },
+   {
+    "fence": "the undecided instance (256, 1/2) of August is decided at the horizon by (H) together with the exact half",
+    "kind": "kin",
+    "to": "Q.n256_decision"
+   },
+   {
+    "fence": "the closing assembly reads (H) as a costume of (SR): both are square-root statements about one prime on a pair-poor family; (H) is the horizon (one minor), (SR) every level's adjacent-minor fibres; neither is deduced from the other here",
+    "kind": "kin",
+    "to": "Q.sr_square_root_lemma"
+   },
+   {
+    "fence": "(L3) of the closing assembly: the field lemma at r; (H) is its horizon instance for the fold-clock window",
+    "kind": "kin",
+    "to": "Q.accident_budget_conjecture_IV"
+   }
+  ],
+  "provenance": [
+   {
+    "anchor": "(H) — no resonance at the horizon.",
+    "commit": "6832544c",
+    "date": "2026-10-19",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   }
+  ],
+  "settled_by": "Equivalent or sufficient faces (2026-10-19/20): the collision statement (C12) with 3.6 bits of room; square-root discrepancy of the Lucas element over cores with constant 2^6.2, or its collision count within 2^15.7 of random (M.descent_lemma_cores); an incidence count between core moment images and singles' lines (M.incidence_form_of_H); the roots of the extension quadratics landing in mu_N at the random rate (equidistribution of an algebraic function of the moments in F_p^x/mu_N); the sign balance of 2^247 real class-Weyl sums; 'r is not an atom of the factor measure'. Belief: zero accidents at r (orbit-level Poisson probability 1 - 2^-11.3); every known method loses p^gamma or more."
+ },
  "Q.orbit_count_of_L_32": {
   "about": [
    "M.locus_L_h",
@@ -911,6 +1104,45 @@
   "standing": "SUPERSEDED",
   "superseded_by": "K.crystalline.the_locus_generation_conjecture_is_false_at_32",
   "why_closed": "ANSWERED 2026-09-12, commit 00ab2219. |L_32| = 656 in 16 affine orbits, and 11 of the 16 are neither an antipodal wall pair nor a decimation of L_16. The question named its own criterion and both halves fail: the orbit count GREW (1, 4, 16 at h = 8, 16, 32, i.e. 4^(k-3)) and the new orbits are the majority. So the generation conjecture is refuted and (2D) is a CENSUS, conductor by conductor, not a theorem. (2D) itself still holds at h = 32, by sixteen orbit checks. Method used: exhaustive Gray-code walk over all 2^32 subsets with an O(1) update of (e_1,e_2,e_3) in C, then re-verified in stdlib Python by experiments/ns1003ds_locus32.py."
+ },
+ "Q.pair_statement_above_the_horizon": {
+  "about": [
+   "O.horizon_window_minor"
+  ],
+  "asks": "The pair statement: are all but a 2^-rho fraction of the level-2L configurations free of prime factors of norm >= P_0 in the pair (D_1(T), D_2(T)) of consecutive window minors (D_1 = e_2e_3 - e_1e_4, D_2 = e_3e_4 - e_2e_5), i.e. is the rank-one condition of the window [[e_1,e_2,e_3],[e_3,e_4,e_5]] met mod p only at the codimension-two rate on average over primes? (rho ~ 148 at level 512 with the naive slice count; random fraction ~P_0^-1 = 2^-252.)",
+  "buys": "Upgrades the random-prime protocol theorem from the horizon to every level of the census (two-minor coprimality (F) of framework 288(i)).",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.exact_rank_one_locus_is_antipodal"
+   },
+   {
+    "kind": "about",
+    "to": "M.rung3_ideal_codimension_two_rate"
+   },
+   {
+    "kind": "about",
+    "to": "M.common_root_of_two_windows"
+   },
+   {
+    "fence": "at the deployed rung level 256 already carries two window minors; the pair statement is the averaged coprimality those need",
+    "kind": "kin",
+    "to": "K.coding.the_deployed_answer_rung_is_rung_three_at_level_256"
+   },
+   {
+    "kind": "kin",
+    "to": "M.answer_rung_level_ladder"
+   }
+  ],
+  "provenance": [
+   {
+    "anchor": "> **the pair statement:** all but a `2^{−ρ}` fraction of the level-`2L` configurations have",
+    "commit": "78ee6fb4",
+    "date": "2026-10-19",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   }
+  ],
+  "settled_by": "Needs the JOINT incidence count sum_T omega_{P_0}((D_1, D_2)); the mass method on either minor gives only the one-condition rate 1/p. The exact half is free (M.exact_rank_one_locus_is_antipodal); a near-unit element of I_T would be a Bezout certificate I_T = (1), which no formal elimination produces; the codimension-two rate is measured at conductors 16 and 32 (M.rung3_ideal_codimension_two_rate); the rung-3 event is p | Res(Q_1, Q_2) AND the common root in mu_N (M.common_root_of_two_windows). Called 'the most provable-looking arithmetic statement left in the chain'."
  },
  "Q.per_level_lemma_first_turn": {
   "about": [
@@ -1292,6 +1524,67 @@
   ],
   "settled_by": "the step-0 residue: (0-i) the non-clique bad parameters of a line not rank one on any coordinate flat; (0-ii) a general carrier line with an arbitrary horizon pencil. Every rank-one lemma concludes a general carrier line, never the chain's lines (G35.4). STATUS 2026-10-18: this is (L1) of the closing-proof assembly (component of Q.rb_non_clique_bad_parameters): is there T_1 <= 2^126.6 such that every line over F_r with more than T_1 non-clique bad parameters at rung 8193 is a carrier line u = c(X)U(X^{M_h}), w = c(X)W(X^{M_h})? Proved: G3_Omega, G4, G5 (many CLIQUE certificates force rank one), Theorem R in characteristic 0, G6.6, G15.1-3, G16, G18.1, Theorem C, the spread inequality, E_k. Missing: the same conclusion from many TWISTED certificates. At r the rich lines of the polygon's small configurations are exactly the torus lines (M.rich_lines_at_r_are_torus_lines)."
  },
+ "Q.rigidity_rank_one_window_implies_comb": {
+  "about": [
+   "O.true_horizon_minor",
+   "C.manin_mumford"
+  ],
+  "asks": "The rigidity theorem for the true horizon minor (framework 344.4: 'rank-one window implies comb up to a smear'): does D_n = 0 on a subtorus force a comb assembly (cosets) with at most two free singles or a reflection smear (e_3 = kappa e_1), so that every exact-zero subtorus other than the pairing family has dimension <= t/4 + O(1)? And are there sporadic exact zeros (isolated maximal one-dimensional cosets allowed by Laurent) at conductor >= 32?",
+  "buys": "The exact half for the true minor and for every pencil with a Hurwitz-type minor: the count C(N/2, t/2) + N^{t/4 + O(1)} < 2^w, with no census and no prime.",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.subtorus_criterion"
+   },
+   {
+    "kind": "about",
+    "to": "M.leading_term_lemma"
+   },
+   {
+    "kind": "about",
+    "to": "M.shift_lemma_with_mixed_conditions"
+   },
+   {
+    "kind": "about",
+    "to": "M.coset_assembly_test_vectors"
+   },
+   {
+    "kind": "about",
+    "to": "M.vanishing_elementary_functions_of_polygon_sets"
+   },
+   {
+    "fence": "(Core_2) asks the same rigidity for close codewords of a structured line (reflection certificate Phi_{n_1}); this is the horizon minor's version",
+    "kind": "kin",
+    "to": "Q.core2"
+   },
+   {
+    "fence": "merge rigidity for Phi_7 is the reflection lane's finite instance of 'only degenerate torsion cosets'",
+    "kind": "kin",
+    "to": "Q.vanishing_patterns_of_phi7"
+   }
+  ],
+  "provenance": [
+   {
+    "anchor": "**84.5 Provenance, on the question \"is this new?\" `[D]`, 2026-10-20.**",
+    "commit": "5d0a0a6f",
+    "date": "2026-10-20",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   },
+   {
+    "anchor": "*a pattern with a single vanishing coefficient enters a subtorus of the hypersurface only through an assembly whose",
+    "commit": "91b42c11",
+    "date": "2026-10-20",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   },
+   {
+    "anchor": "**85.3 The part I do not see from here: sporadic exact zeros `[D]`.**",
+    "commit": "5df40359",
+    "date": "2026-10-20",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   }
+  ],
+  "settled_by": "Status 2026-10-20: the subtorus criterion, leading-term lemma, corrected shift lemma and test vectors are proved; the coset assemblies at the model are exactly the pairing and two-singles families; positive-dimensional part 'yes, by induction on the number of patterns, mechanical' (sketched, not written: the conditions Delta_sigma = 0 are linear in the pattern's self-convolution coefficients and force periodicity, hence coset structure, except the reflection smear when the rest pins offsets mod 4); the non-coset bound |P| <= 6 (three-window argument) is stated, not proved; sporadic exact zeros are not reachable by the torus criterion and need the 2-adic second turn (framework 366.2, the campaign's own open item) or an archimedean argument. None at conductor 16 (exhaustive, framework 389); open at 32 above four singles. The prize-size coset table (t = 126) was started and never reported."
+ },
  "Q.s9_rate_independence": {
   "about": [
    "O.delta_star",
@@ -1554,6 +1847,14 @@
    {
     "kind": "about",
     "to": "K.lattice.bls12_381_condition"
+   },
+   {
+    "kind": "about",
+    "to": "M.strong_linear_theorem"
+   },
+   {
+    "kind": "about",
+    "to": "M.first_moment_ternary_reduction"
    }
   ],
   "provenance": [
@@ -1570,7 +1871,7 @@
     "file": "notes/CLOSING_PROOF_ASSEMBLY_20261018.md"
    }
   ],
-  "settled_by": "Computation for any named prime — absence is decidable. Prime-intrinsic form: p does not divide Res(x^{n/2}+1, e(x)) for every nonzero ternary e of weight <= n/4. STATUS 2026-10-18: the norm bound covers signed weight <= 15 only at level 256 for 256-bit primes (M.level128_prime_ideal_lambda1); O3/TIV at BLS12-381 (no ternary vector of weight <= 64 in (r, zeta_256 - g)) remains a ~2^84-node enumeration on a BKZ-40 basis, and the Hoelder cut and BKZ-60 basis that cut (star') by ~2^15 have not been tried on it (closing-proof assembly 5.2)."
+  "settled_by": "Computation for any named prime — absence is decidable. Prime-intrinsic form: p does not divide Res(x^{n/2}+1, e(x)) for every nonzero ternary e of weight <= n/4. STATUS 2026-10-18: the norm bound covers signed weight <= 15 only at level 256 for 256-bit primes (M.level128_prime_ideal_lambda1); O3/TIV at BLS12-381 (no ternary vector of weight <= 64 in (r, zeta_256 - g)) remains a ~2^84-node enumeration on a BKZ-40 basis, and the Hoelder cut and BKZ-60 basis that cut (star') by ~2^15 have not been tried on it (closing-proof assembly 5.2). STATUS 2026-10-19 (fold-clock 46-49, 57.6, round-note 173): on AVERAGE it is settled in a stronger form -- for all but 2^-24.7 of the admissible primes in [2^252, 2^256) the prime ideal contains no nonzero ternary vector on the half-system at any weight <= 128 (M.strong_linear_theorem, harness o026uf). At r itself it stays undecided: lambda_1(p_r)^2 >= r^{1/64} = 15.8 rigorously excludes support < 16; BKZ-40 (93 s) reaches norm^2 366 with no ternary vector (Gaussian heuristic 124, LLL 1226), the block-50 line was never appended; heuristic existence probability 2^-52. A G6K sieve at dimension 128 (~2^37 operations, ~25 GB) would exhibit a ternary vector but cannot certify absence (unpruned enumeration is infeasible): 'decidable in principle, unprovable in practice'. Equivalent elementary form: mean over the 2^247 cosets C of mu_256 of prod_{x in C} cos^2(pi x/r) <= 1.25 * 2^-128 (fold-clock 46.2)."
  },
  "Q.two_tiv_characterisations": {
   "about": [
@@ -1749,6 +2050,16 @@
   "answered_by": "M.answer_point_margin_pi_pencil",
   "asks": "Is the margin at the answer point a* = 8193 equal to 3.8 bits or to 2.78 bits before the later families, and what accounts for the difference? The banked claim gives 3.8 bits from the counts 2^254, 2^195 and 2^124.2 at the menu rungs; the 2026-09-11 reproduction gives 1.00 x C(128,62) = 2^124.08 against 2^126.857, i.e. 2.78 bits, at section 123 and says it matches the scoreboard to rounding.",
   "buys": "The margin is the number that decides whether the answer point survives. A bit and a half of discrepancy is a third of the remaining slack, and the trajectory 2.78 to 2.34 means the difference between the two figures is larger than everything the last three rounds of family-finding consumed.",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.answer_point_margin_bare_evaluation"
+   },
+   {
+    "kind": "about",
+    "to": "M.census_linear_type_layer_bound"
+   }
+  ],
   "provenance": [
    {
     "anchor": "Reproduced independently; my arithmetic matches the scoreboard's to rounding. **The binding risk is",
@@ -1758,6 +2069,6 @@
    }
   ],
   "settled_by": "Recompute the extremal census and the budget at a* = 8193 from the scoreboard's own figures, stating which rung each count belongs to. The two statements may be measuring different rungs of the menu rather than disagreeing; if so, say which rung binds. If they disagree at the same rung, the later reproduction wins and the 3.8 figure is superseded.",
-  "status_note": "Answered from later sources (batches 90 and 93). The 3.8 and 2.78 figures are the same rung (a* = 8193) in two census units: C_1 = C(127,62) = 2^123.126 gives 3.73 bits, C(128,62) = 2^124.08 gives 2.78 -- image note 46.0 fixes the convention ('off by one bit = 26% of the margin'). Neither binds. Lane A's A5.3 (35a0b98f) showed the C(128,62)-unit rows never reserve the hole clique's label (the census of no line) and gave 2.740 C_1; the same day orthocentre 225.10 (e1229a20) counted the free base layer and made the pi-pencil the known extremal: 3.97 C_1 = 2^125.09, margin 3.35x = 1.74 bits. Batch 90 first answered with the 2.74 figure; batch 93 superseded it. M.answer_point_margin_trajectory and M.answer_point_margin_hole_placed are both superseded; M.answer_point_margin_pi_pencil is the live figure.  2026-10-17 (framework §341, §345): a 'margin >= 4.5 bits' obtained by halving the census through rotation invariance was proposed and retracted the same day -- rotation is not a symmetry of the defect-tuned pencils that carry C(128,62) (M.census_halved_by_rotation_invariance); distinctness of those ratios was then proved by counting (framework §351.3)."
+  "status_note": "Answered from later sources (batches 90 and 93). The 3.8 and 2.78 figures are the same rung (a* = 8193) in two census units: C_1 = C(127,62) = 2^123.126 gives 3.73 bits, C(128,62) = 2^124.08 gives 2.78 -- image note 46.0 fixes the convention ('off by one bit = 26% of the margin'). Neither binds. Lane A's A5.3 (35a0b98f) showed the C(128,62)-unit rows never reserve the hole clique's label (the census of no line) and gave 2.740 C_1; the same day orthocentre 225.10 (e1229a20) counted the free base layer and made the pi-pencil the known extremal: 3.97 C_1 = 2^125.09, margin 3.35x = 1.74 bits. Batch 90 first answered with the 2.74 figure; batch 93 superseded it. M.answer_point_margin_trajectory and M.answer_point_margin_hole_placed are both superseded; M.answer_point_margin_pi_pencil is the live figure.  2026-10-17 (framework §341, §345): a 'margin >= 4.5 bits' obtained by halving the census through rotation invariance was proposed and retracted the same day -- rotation is not a symmetry of the defect-tuned pencils that carry C(128,62) (M.census_halved_by_rotation_invariance); distinctness of those ratios was then proved by counting (framework §351.3). STATUS 2026-10-18/19 (peel note 4, 10-12; closing-proof assembly 5.5): a heavier candidate extremal -- the bare-evaluation pencil span(ev_0 + alpha ev_inf, ev_y) gives C_0 + 3.8713 C_1 = 5.903 C_1 = 2^125.69 (margin 1.17 bits at BLS12-381; 0.09 bits OVER the BN254 budget 5.542 C_1), CONDITIONAL on a carrier line realising it with distinct certificates (M.answer_point_margin_bare_evaluation, which refines the pi-pencil figure rather than superseding it). The matching UPPER bound for the census-bearing carrier layer of linear type is now proved at r: <= 11.42 C_1 = 2^126.64 < 2^126.857 with the pencil allowed to steer (M.census_linear_type_layer_bound); quadratic-type layer-2, layers >= 3, (L1) and (SR) are not covered."
  }
 }

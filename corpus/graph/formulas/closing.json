@@ -1,4 +1,164 @@
 {
+ "M.answer_point_margin_bare_evaluation": {
+  "area": "closing",
+  "edges": [
+   {
+    "kind": "refines",
+    "provenance": [
+     {
+      "anchor": "`C_0 + 3.8713·C_1 = 5.903·C_1 = 2^{125.69}`",
+      "commit": "3bbc37fd",
+      "date": "2026-10-18",
+      "file": "notes/PEEL_TO_PENCIL_FREE_20261018.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.answer_point_margin_pi_pencil",
+    "verified_how": "same rung, budget and C_0-unit convention (base layer free, orthocentre 225.10); a heavier pencil, conditional on its realisation by a line, so it adds a candidate extremal rather than replacing the realised one"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "3bbc37fd",
+    "file": "notes/PEEL_TO_PENCIL_FREE_20261018.md",
+    "kind": "COMPUTATION",
+    "measures": "twisted census of structured pencils at small size, and the pointing behaviour of the bare-evaluation pencil",
+    "null": "random pencils (point none of 40 bases); two-point pi-type pencils",
+    "scale": "pointed.py at L = 32 (40 bases); wsearch2.py: labels mu_16, m = 6, rank-2 filter, 12 000 structured pencils; the 3.8713 C_1 product-coset weight is framework 397's exact DP at (128, 60) (harness o026ty)",
+    "verdict": "the bare pencil points every base at y with c_C Pi_C constant on 40/40 bases; its twisted census 3424 is the maximum over 12 000 pencils (pi-type reach 1236); no pencil steers its record point to a heavier reflection"
+   }
+  ],
+  "expr": "at a* = 8193: the bare-evaluation pencil span(ev_0 + alpha ev_infinity, ev_y), y odd in mu_256, points every base at y and pierces a whole product coset {Pi_S = c}: census C_0 (1 + lambda_2) = 2.906 C_0 = C_0 + 3.8713 C_1 = 5.903 C_1 = 2^125.69 IF a carrier line realises it;  BLS12-381 (budget 13.28 C_1): margin 1.17 bits (vs 1.74 for the pi-pencil's 3.97 C_1);  BN254 (budget 5.542 C_1 = 2^125.597): exceeds by 0.09 bits",
+  "holds_in": [
+   "G.prize_deployed"
+  ],
+  "holds_when": "rate 1/2, n' = 128; a LOWER bound on the extremal census CONDITIONAL on (i) a carrier line realising this horizon pencil being written down, (ii) its certificates pairwise distinct mod the prime (a (star')-type lattice statement), (iii) lambda_2 attained (checked exactly at conductor 32). The peel note: 'not to be entered in the assembly until the realising line is written down'",
+  "kind": "INEQUALITY",
+  "payoff": "Raises the known (conditional) extremal at the answer point by a factor 1.49 and is the open attack candidate at BN254; at BLS12-381 the answer point stands with 1.17 bits under the conditional extremal and 0.21 bits under the proved linear-type cap.",
+  "provenance": [
+   {
+    "anchor": "`C_0 + 3.8713·C_1 = 5.903·C_1 = 2^{125.69}`",
+    "commit": "3bbc37fd",
+    "date": "2026-10-18",
+    "file": "notes/PEEL_TO_PENCIL_FREE_20261018.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "MEASURED",
+  "symbols": {
+   "C_0": {
+    "range": "2.0317 C_1",
+    "role": "free base (clique) layer"
+   },
+   "C_1": {
+    "range": "2^123.126",
+    "role": "census unit C(127,62)"
+   },
+   "a*": "O.rung",
+   "lambda_2": {
+    "range": "1.906",
+    "role": "layer weight of the pencil"
+   }
+  },
+  "verified_how": "framework 397 exact DP (o026ty) for the product-coset weight; the peel note's scratch pointed.py and wsearch2.py; the closing-proof assembly (5.5) lists the three conditions that would make it an attack at BN254"
+ },
+ "M.carrier_line_ratio_characterisation": {
+  "area": "closing",
+  "edges": [
+   {
+    "fence": "theorem R says a rich degree-M rational function with polygon fibres is X^M up to Mobius; carriers are ratios constant on mu_M cosets; same fold structure, not deduced",
+    "kind": "kin",
+    "to": "M.theorem_R_rich_pencils_are_folds"
+   }
+  ],
+  "expr": "line (u, w), ratio rho = u/w (census invariant under adding codewords, rescaling w, rotating the polygon):  carrier lines u = c(X)U(X^M), w = c(X)W(X^M) (M = 8192) are EXACTLY the lines whose ratio is constant on the cosets of H* = mu_8192, i.e. whose ratio has spectrum on the 128 frequencies divisible by 8192; a coset-constant ratio is a pull-back of a horizon pencil up to the factor c = w/W(X^M)",
+  "holds_in": [
+   "G.prize_deployed"
+  ],
+  "holds_when": "n = 2^20, M = 8192; elementary. The ratio note's isotropy-of-1_S witness condition (its 1) is RETRACTED by its 8 (Lagrange weights); this characterisation stands",
+  "kind": "EQUATION",
+  "provenance": [
+   {
+    "anchor": "**Carrier lines are exactly the lines whose ratio is constant on the cosets of `H* = μ_{8192}`**",
+    "commit": "285748c4",
+    "date": "2026-10-19",
+    "file": "notes/RATIO_FUNCTION_20261018.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "M": {
+    "range": "8192 at the prize",
+    "role": "fold depth"
+   },
+   "rho": {
+    "range": "function on mu_n",
+    "role": "ratio u/w of a line"
+   }
+  },
+  "verified_how": "on the page (elementary)"
+ },
+ "M.census_linear_type_layer_bound": {
+  "area": "closing",
+  "edges": [
+   {
+    "kind": "refines",
+    "provenance": [
+     {
+      "anchor": "The census is `≤ 11.42·C_1 = 2^{126.64} < 2^{126.857}`.",
+      "commit": "e6a7e5f9",
+      "date": "2026-10-18",
+      "file": "notes/PEEL_TO_PENCIL_FREE_20261018.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.linear_type_twisted_layer_cap",
+    "verified_how": "peel 12.1 replaces the non-polygon-record term 0.467 C_1 by framework 402's exact tau-fibre bound 0.163 C_1: census 11.72 -> 11.42 C_1 (margin 0.18 -> 0.21 bits)"
+   }
+  ],
+  "expr": "carrier lines of linear type at a* = 8193, the pencil allowed to steer record point and involution on every base:  twist-weighted census TW <= C(128,58) E_C[cap(C)]/1770 uniformly in the pencil;  TW(polygon records) <= 9.222 C_1 (exact DP over 258 classes, E[B] <= 13 833.7) + 0.163 C_1 (exact tau-fibre bound, framework 402) = 9.39 C_1;  census <= C_0 + 9.39 C_1 = 11.42 C_1 = 2^126.64 < 2^126.857 (BLS12-381 budget 13.28 C_1);  chain: 11.96 C_1 (peel 4, no-steering assumed) -> 10.64 (Monte Carlo TW 8.60) -> 11.72 (rigorous DP) -> 11.42 (final)",
+  "holds_in": [
+   "G.prize_deployed"
+  ],
+  "holds_when": "carrier lines, census-bearing layer pierced at layer 1 (reflection or small-fibre twists), L = 128 labels, r. Does NOT cover quadratic-type layer-2 incidences, layers >= 3, (L1), or the pair-poor bulk (SR). At BN254 (budget 5.542 C_1) the bound fails",
+  "kind": "INEQUALITY",
+  "payoff": "Closes the census-bearing carrier layer of linear type at the answer point at BLS12-381 unconditionally, with 0.21 bits to spare.",
+  "provenance": [
+   {
+    "anchor": "The census is `≤ 11.42·C_1 = 2^{126.64} < 2^{126.857}`.",
+    "commit": "e6a7e5f9",
+    "date": "2026-10-18",
+    "file": "notes/PEEL_TO_PENCIL_FREE_20261018.md"
+   },
+   {
+    "anchor": "`TW ≤ C(128, 58)·E_C[cap(C)] / 1770`, uniformly in the pencil",
+    "commit": "3bbc37fd",
+    "date": "2026-10-18",
+    "file": "notes/PEEL_TO_PENCIL_FREE_20261018.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "C_0": {
+    "range": "2.0317 C_1",
+    "role": "free base (clique) layer"
+   },
+   "C_1": {
+    "range": "2^123.126",
+    "role": "census unit C(127,62)"
+   },
+   "TW": {
+    "range": "units of C_1",
+    "role": "twist-weighted census of the linear-type layer"
+   }
+  },
+  "verified_how": "harnesses experiments/o026ub_pointed_base_cap.py (~25 s), o026uc_peel_pencil_free.py (~3 min), o026ud_finite_checks_at_r.py (~2 min); DP validated against brute force at L = 16; every finite check at r identical at a 61-bit prime"
+ },
  "M.clique_layer_count": {
   "area": "closing",
   "edges": [
@@ -303,6 +463,12 @@
     "commit": "3bbc37fd",
     "date": "2026-10-18",
     "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "Hence **`b = x`: the record point",
+    "commit": "3bbc37fd",
+    "date": "2026-10-18",
+    "file": "notes/PEEL_TO_PENCIL_FREE_20261018.md"
    }
   ],
   "read_depth": "NOTE",
@@ -323,6 +489,142 @@
    }
   },
   "verified_how": "harness experiments/o026ub_pointed_base_cap.py (~25 s): direct determinant on every pair of free labels through 100 bases at 32 labels (m = 14, 61-bit prime): 309 genuine pierced sets, 301 through pointed bases with record point = base point"
+ },
+ "M.polynomial_method_base_locus_degree": {
+  "area": "closing",
+  "edges": [
+   {
+    "kind": "uses",
+    "to": "C.second_moment"
+   }
+  ],
+  "expr": "a form of degree D vanishing on all secant flats exists once C(D + h, h) > #T C(D + h - c, h - c); every line outside its base locus meets the flats in <= D points over every field;  exact falling-factorial degrees: log2 D = 89.99 (level 256, c = 3), 109.4 (512), 122.2 (1024); at the horizon (c = 2) D = 2^131.2 against 2^126.857 (4.3 bits short);  flat counting at the top and at levels >= 2048 bottoms out at 2^135.4",
+  "holds_in": [
+   "G.prize_deployed"
+  ],
+  "holds_when": "any field, lines outside the base locus Bs. What remains for one-class levels 256-1024: the monomial line is not in Bs_r -- one rank statement for one fixed integer matrix, with minors of astronomical height",
+  "kind": "INEQUALITY",
+  "provenance": [
+   {
+    "anchor": "A form of degree `D` vanishing on all the secant flats exists once `C(D + h, h) > #T·C(D + h − c, h − c)`.",
+    "commit": "e6a7e5f9",
+    "date": "2026-10-18",
+    "file": "notes/PEEL_TO_PENCIL_FREE_20261018.md"
+   },
+   {
+    "anchor": "bottoms out at `2^{135.4}` and above, against `2^{126.857}`",
+    "commit": "e6a7e5f9",
+    "date": "2026-10-18",
+    "file": "notes/PEEL_TO_PENCIL_FREE_20261018.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "D": {
+    "range": "integer",
+    "role": "degree of the vanishing form"
+   },
+   "c": {
+    "range": "2 at the horizon, 3 at level 256",
+    "role": "codimension of the secant flats"
+   }
+  },
+  "verified_how": "exact falling-factorial arithmetic (scratch polytop.py of the parallel session)"
+ },
+ "M.quadratic_type_census_reduction": {
+  "area": "closing",
+  "edges": [
+   {
+    "fence": "the twist lines here are lines of the same reflection/twist family in the (sigma, pi) plane",
+    "kind": "kin",
+    "to": "M.reflection_twist_line"
+   },
+   {
+    "fence": "concurrent chords of the regular polygon; the concurrency census is its finite-field analogue",
+    "kind": "kin",
+    "to": "L.poonen_rubinstein_polygon_diagonals"
+   }
+  ],
+  "expr": "a 60-set S not pierced at layer 1: the pencil-induced quadratic q_S has roots {u, v} (the conic pair of framework 398); a 4-twist c pierces with S iff {u, v} is an orbit of iota_c, i.e. the line pi = -tau(c) sigma + I(c) (sigma = u + v, pi = uv, tau = e_3/e_1, I = (e_1e_4 - e_2e_3)/e_1);  census_quad = sum_S N(q_S), N(q) the number of twist lines through q (pencil-free, ~8.5e7 lines);  torus-structured maps: type 1 (q_S constant) <= N(q_0) C(124,60) ~ 0.59 C_1 (N = 5), type 2 <= 0.13 C_1, charge pencil <= 0.0074 C_1",
+  "holds_in": [
+   "G.prize_deployed"
+  ],
+  "holds_when": "carrier lines, quadratic type at layer 2; layer 1 is the case q_S linear. Concurrency census at mu_64: only five-sets (N = 5) and 6-set triples (N = 3) are finite concurrencies, identical at two 61-bit primes; charge pencil: all 170 688 000 pair-free 4-twists of mu_256 at a 61-bit prime, re-run at r. The classification of pencils of neither type is open (peel 11.4)",
+  "kind": "EQUATION",
+  "provenance": [
+   {
+    "anchor": "> `census_quad = Σ_S N(q_S)`, where `N(q)` is the number of twist lines through `q`. `N` is pencil-free.",
+    "commit": "c1286262",
+    "date": "2026-10-18",
+    "file": "notes/PEEL_TO_PENCIL_FREE_20261018.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "C_1": {
+    "range": "2^123.126",
+    "role": "census unit C(127,62)"
+   },
+   "N(q)": {
+    "range": "integer",
+    "role": "number of twist lines through q"
+   },
+   "q_S": {
+    "range": "P^2",
+    "role": "conic-pair point of a pair part"
+   }
+  },
+  "verified_how": "harness experiments/o026ud_finite_checks_at_r.py (~2 min; mu_64 histograms identical at r and a 61-bit prime) and scratch iota.c"
+ },
+ "M.random_line_bad_parameters_small_field": {
+  "area": "closing",
+  "edges": [
+   {
+    "fence": "the SUPERSEDED a* - 1 = n/log2|F| is this random-line threshold read as the answer point; organisational link only",
+    "kind": "kin",
+    "to": "M.answer_point_general"
+   }
+  ],
+  "expr": "a random line over F_q at rung a = 8193 (n = 2^20): #witness sets C(2^20, 2^19 + 8193) = 2^{1 048 391}, each a witness with probability ~q^{-(a-1)}, so E[#bad gamma] = min(q, 2^{1 048 391}/q^{8192}): essentially every gamma is bad for log2 q < 1 048 391/8192 = 127.98;  at r the expectation is 2^{-1 039 434} and random lines are safe from rung ~n/log2|F| ~ 4114;  subfield form: over F_{q^2} with q ~ 2^127.5, q = 1 mod 2^20, an F_q-valued line is rich once log2 q < 1 048 391/8193 = 127.96 (census ~q > 2^126.86)",
+  "holds_in": [
+   "G.prize_deployed"
+  ],
+  "holds_when": "counting over random lines (and over subfield lines of F_{q^2}); the same scale 2^{n/a} appears on both sides: the structured census ~2^{L/2} = 2^{n/a} and the random-line threshold |F| ~ 2^{n/a}",
+  "kind": "ASYMPTOTIC",
+  "payoff": "The deep reason every field-uniform bound at the top level is >= 2^128, and why no method ignoring |F| can separate safety at 8193 from failure at 8192.",
+  "provenance": [
+   {
+    "anchor": "**Random lines are almost all bad over small fields.**",
+    "commit": "18c89bc5",
+    "date": "2026-10-18",
+    "file": "notes/PEEL_TO_PENCIL_FREE_20261018.md"
+   },
+   {
+    "anchor": "**Field size is not enough; primality is needed** `[D]`.",
+    "commit": "285748c4",
+    "date": "2026-10-19",
+    "file": "notes/PER_PRIME_PASCAL_FOLD_20261018.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "a": "O.rung",
+   "gamma": {
+    "range": "F_q",
+    "role": "line parameter"
+   },
+   "q": {
+    "range": "q = 1 mod 2^20",
+    "role": "field (or subfield) size"
+   }
+  },
+  "verified_how": "arithmetic on the page (peel 12.4'; per-prime-Pascal 0.2 by ball volume)"
  },
  "M.rich_lines_at_r_are_torus_lines": {
   "area": "closing",
@@ -390,6 +692,18 @@
     "commit": "3adc739a",
     "date": "2026-10-18",
     "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "> `R_3 :=` the largest number of pairwise disjoint 3-subsets of the polygon whose `E`-points are collinear,",
+    "commit": "3bbc37fd",
+    "date": "2026-10-18",
+    "file": "notes/PEEL_TO_PENCIL_FREE_20261018.md"
+   },
+   {
+    "anchor": "**the only involutions of `P^1` that preserve four or more label pairs at the named prime are the torus ones**",
+    "commit": "3bbc37fd",
+    "date": "2026-10-18",
+    "file": "notes/PEEL_TO_PENCIL_FREE_20261018.md"
    }
   ],
   "read_depth": "NOTE",

@@ -2588,6 +2588,121 @@
   "status": "PROVED",
   "verified_how": "the ladder count against eps*|F| ~ 2^127"
  },
+ "K.coding.field_size_is_not_enough_safety_needs_primality": {
+  "concepts": [
+   "C.blindness",
+   "C.fold_clock"
+  ],
+  "domains": [
+   "D.coding",
+   "D.cyclotomic"
+  ],
+  "edges": [
+   {
+    "fence": "E4 is false over F_97 and F_193 (small fields); here the failure is over a field of the prize's own size, so the missing input is primality, not only characteristic zero",
+    "kind": "kin",
+    "to": "K.coding.e4_needs_a_characteristic_zero_input"
+   },
+   {
+    "fence": "digital (2-adic) arguments never see the denominator |F|; field-uniform arguments see |F| but not primality; two halves of one blindness",
+    "kind": "kin",
+    "to": "K.coding.no_purely_digital_eps_bound"
+   }
+  ],
+  "holds_in": [
+   "G.prize_deployed"
+  ],
+  "object": "O.delta_star",
+  "payoff": "The master test every later route in the fold-clock note applies: if a proof goes through over F_{q^2} it is wrong. It kills field-uniform (L1), flatness at almost all primes and size-only proofs below rung 45 722.",
+  "provenance": [
+   {
+    "anchor": "**No, and the reason is a field-uniformity lemma.** Every statement derived from the polygon's combinatorics",
+    "commit": "285748c4",
+    "date": "2026-10-19",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   },
+   {
+    "anchor": "**Field size is not enough; primality is needed** `[D]`.",
+    "commit": "285748c4",
+    "date": "2026-10-19",
+    "file": "notes/PER_PRIME_PASCAL_FOLD_20261018.md"
+   },
+   {
+    "anchor": "**Random lines are almost all bad over small fields.**",
+    "commit": "18c89bc5",
+    "date": "2026-10-18",
+    "file": "notes/PEEL_TO_PENCIL_FREE_20261018.md"
+   },
+   {
+    "anchor": "for every admissible prime `q` below `2^{127.96}`, the subfield lines",
+    "commit": "285748c4",
+    "date": "2026-10-19",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Every argument built from the polygon's combinatorics, the 2-adic arithmetic of Z[zeta] and reduction modulo a prime ideal holds verbatim over F_{q^2} with q ~ 2^127.5, a field of the prize's size where subfield lines are rich and the gap at delta* fails. So a proof of safety at a* = 8193 must use that F_r is prime (no subfield containing the polygon), not only its size.",
+  "states": "M.random_line_bad_parameters_small_field",
+  "status": "PROVED",
+  "verified_how": "ball-volume arithmetic on the page (per-prime-Pascal 0.2, fold-clock 10.11 and 28.2, peel 12.4'); the same no-go retracted the 'generic flatness gives (L1) at almost every prime' route (fold-clock 12.4). No harness"
+ },
+ "K.coding.field_uniform_counting_bottoms_out_above_the_budget": {
+  "concepts": [
+   "C.second_moment"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.polynomial_method_base_locus_degree"
+   },
+   {
+    "kind": "about",
+    "to": "M.random_line_bad_parameters_small_field"
+   },
+   {
+    "kind": "kin",
+    "to": "K.coding.the_structured_case_must_count_exactly"
+   },
+   {
+    "kind": "about",
+    "to": "Q.sr_square_root_lemma"
+   }
+  ],
+  "holds_in": [
+   "G.prize_deployed"
+  ],
+  "object": "O.line",
+  "payoff": "Do-not-repeat for the pair-poor bulk and the top level: a counting argument must use primality or |F| >= 2^255.",
+  "provenance": [
+   {
+    "anchor": "bottoms out at `2^{135.4}` and above, against `2^{126.857}`",
+    "commit": "e6a7e5f9",
+    "date": "2026-10-18",
+    "file": "notes/PEEL_TO_PENCIL_FREE_20261018.md"
+   },
+   {
+    "anchor": "**Random lines are almost all bad over small fields.**",
+    "commit": "18c89bc5",
+    "date": "2026-10-18",
+    "file": "notes/PEEL_TO_PENCIL_FREE_20261018.md"
+   },
+   {
+    "anchor": "the obstruction is a structure theorem over `Q(ζ)` that has not been proved",
+    "commit": "a5f43bde",
+    "date": "2026-10-19",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Every field-uniform counting route at the answer point ends above the budget: flat counting at 2^135.4 and the line polynomial method at 2^131.2 against 2^126.857, long-arc certificates only for <= 32 arcs, peeling and amplification never meet. The reason is the small-field no-go: below |F| ~ 2^128 a random line has essentially every parameter bad.",
+  "status": "PROVED",
+  "verified_how": "falling-factorial arithmetic (polytop.py) and counting on the page (peel 12.3-12.4'; fold-clock 71(iii))"
+ },
  "K.coding.fifth_family_agrees_across_classifications": {
   "concepts": [
    "C.coinvariants",
@@ -2707,6 +2822,47 @@
   "states": "M.galois_dilation_intertwines_with_the_power_map",
   "status": "DERIV",
   "verified_how": "Each route is followed to the precise step where it stops, and the stopping step is named rather than the route merely being abandoned. A companion result adds that every algebraic-geometric count of this kind is at least a million bits off, local linear-algebraic structure saving only a constant factor."
+ },
+ "K.coding.fold_induction_carries_only_pair_rich_witnesses": {
+  "concepts": [
+   "C.fold",
+   "C.fold_clock"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "Q.rich_lines_conjecture_III"
+   },
+   {
+    "kind": "kin",
+    "to": "Q.fold_loses_nothing_and_step_B"
+   },
+   {
+    "kind": "about",
+    "to": "M.witness_relations_and_overlap_lemma"
+   }
+  ],
+  "holds_in": [
+   "G.prize_deployed"
+  ],
+  "object": "O.line",
+  "payoff": "Names exactly what the fold induction cannot carry; reduces (L1) to (L1)_0 plus one-prime genericity of elimination constants.",
+  "provenance": [
+   {
+    "anchor": "the obstruction is a structure theorem over `Q(ζ)` that has not been proved",
+    "commit": "a5f43bde",
+    "date": "2026-10-19",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Induction across the fold carries a witness only if it is pair-rich: at delta* a pair-poor witness folds to agreement density 1/4, so the fold, the rung ladder and the numerical base all keep the carrier lines and drop the same accidental part. (L1) cannot come from fold induction; it needs a characteristic-zero theorem on overdetermined witnesses plus elimination constants prime to r.",
+  "status": "DERIV",
+  "verified_how": "on the page (fold-clock 71.3-71.5; folded agreement S ∩ (-S) has density ~rho^2)"
  },
  "K.coding.fold_is_faithful_on_locators_and_lossy_on_sets": {
   "concepts": [
@@ -8562,6 +8718,51 @@
   "states": "M.binomial_ladder",
   "status": "PROVED",
   "verified_how": "term counting on the rung split, uniform in j; harness experiments/o026bq_general_rung.py"
+ },
+ "K.coding.the_window_minor_is_quadratic_in_the_locator": {
+  "concepts": [
+   "C.retraction_ledger"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.minor_as_subset_sum_of_rank_one_matrices"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.horizon_window_minor",
+  "payoff": "Prevents a fourth re-derivation of the additive picture; the honest object is a quadratic functional of a product of commuting matrices with no known averaging structure.",
+  "provenance": [
+   {
+    "anchor": "the syndromes carry Lagrange weights, so the minor is quadratic in the locator, not in the indicator",
+    "commit": "285748c4",
+    "date": "2026-10-19",
+    "file": "notes/RATIO_FUNCTION_20261018.md"
+   },
+   {
+    "anchor": "Correction of 10.7(ii), 10.7(iii) and the Weyl paragraph.",
+    "commit": "285748c4",
+    "date": "2026-10-19",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   },
+   {
+    "anchor": "The phrase \"four-term sparse polynomial on the subgroup\" (14.4, 15.3, 20.3,",
+    "commit": "d7c70cc9",
+    "date": "2026-10-19",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Three October derivations (ternary-kernel lemma, 'four-term sparse polynomial', subset sums of rank-one matrices) used plain power-sum syndromes. The code's syndromes carry Lagrange weights, so the window minor is a rank-four quadric in the locator's coefficients, not additive over the points of a hole set. All three were retracted: Fourier analysis is valid on the e-vector only.",
+  "states": "M.horizon_minor_rank_four_quadric",
+  "status": "PROVED",
+  "verified_how": "annihilator of the evaluation code computed on the page (ratio note 8); direct check that a full mu_4-coset swap changes the e-minor in 300/300 trials (fold-clock 10.8)"
  },
  "K.coding.the_witness_is_an_extension_after_all": {
   "concepts": [

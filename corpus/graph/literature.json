@@ -265,6 +265,53 @@
   "summary": "The foundational positive result: Thm 1.2/1.4, the repaired Polishchuk-Spielman Lemma 4.3, the eight-step Guruswami-Sudan-over-F_q(Z) proof, Claim 8.1 (folding) and Conjecture 8.4. Carries a numbering warning: there is no 'Conjecture 1' and no 'Lemma 3'.",
   "verdict": "FOUND"
  },
+ "L.bgk_subgroup_sums_at_the_prize": {
+  "about": [
+   "M.subgroup_below_gauss_range",
+   "C.large_values",
+   "O.horizon_window_minor"
+  ],
+  "as_of": "2026-10-19",
+  "edges": [
+   {
+    "fence": "that node's 'nontrivial bounds need |G| > p^delta, delta ~ 1/4' is right for Gauss-sum/Stepanov power savings; BGK gives a NONTRIVIAL but negligible p^-gamma saving at every fixed delta > 0 -- a refinement of the wording, not a contradiction",
+    "kind": "kin",
+    "to": "M.subgroup_below_gauss_range"
+   },
+   {
+    "fence": "same 'p^{1/32} vs p^{1/4}' obstruction; BGK is the one theorem below p^{1/4} and it is too weak by 126 bits",
+    "kind": "kin",
+    "to": "K.lattice.residue_is_blocked_for_stated_reasons"
+   },
+   {
+    "kind": "kin",
+    "to": "L.green_character_sums"
+   }
+  ],
+  "provenance": [
+   {
+    "anchor": "BGK Theorems 5–6 (Green's Theorem 1.2): for a subgroup",
+    "commit": "ccbf353b",
+    "date": "2026-10-19",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   },
+   {
+    "anchor": "Bourgain–Glibichuk–Konyagin (2006): for a multiplicative subgroup `H ⊂ F_p^×` with `|H| > p^{ε}`,",
+    "commit": "ae49aff8",
+    "date": "2026-10-19",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   },
+   {
+    "anchor": "**At the prize's level the large spectrum is the bulk of the field, and the framework has no object to act",
+    "commit": "ccbf353b",
+    "date": "2026-10-19",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   }
+  ],
+  "scope": "Do Bourgain-Glibichuk-Konyagin subgroup exponential-sum bounds (and the Stepanov / Heath-Brown-Konyagin / Shparlinski power savings) reach the field half at the prize's subgroups mu_{2^20} and mu_256 of F_r^x?",
+  "summary": "FOUND and read (refs/bourgain2006.pdf; Green's exposition arXiv 0904.2075; 2026-10-19): max_{xi != 0} |sum_{x in H} e(x xi/p)| <= |H| p^{-gamma}, gamma = exp(-C_1/delta^{C_2}), for every subgroup with |H| >= p^delta -- so the Fourier property IS a theorem at r, the first in the chain using primality (Cauchy-Davenport) -- but at delta = 0.0785 (mu_{2^20}) and 0.0314 (mu_256) the saving is 7e-4 and 4e-12 bits against 126 needed even with C_1 = C_2 = 1. Stepanov-type power savings need |H| >= p^{1/4+} (clock 44 bits, polygon 56 bits short). Wrong TYPE as well: the method acts on the large spectrum, which at the prize level is the bulk of the field; the prize needs the signs of equal-size Weyl sums. BGK's Lemma 3 is the mass method in miniature (quantifier over the dilation, not the prime). Earlier recalled as 'the named open problem: sharpen p^-delta to the square root for |H| ~ p^0.08'.",
+  "verdict": "PARTIAL"
+ },
  "L.bgks20_deep_fri": {
   "about": [
    "C.correlated_agreement",
@@ -282,6 +329,37 @@
   "scope": "Where does DEEP quotienting come from, and where is CA separated from list decoding?",
   "summary": "DEEP quotienting -- the root of every later attack -- 1.5 Johnson, Conjecture 2.3, and Lemma 3.3, the CA/list-decoding separation.",
   "verdict": "FOUND"
+ },
+ "L.bounded_complexity_equidistribution_at_one_prime": {
+  "about": [
+   "O.horizon_window_minor",
+   "C.equidistribution"
+  ],
+  "as_of": "2026-10-19",
+  "edges": [
+   {
+    "fence": "the August check found the Green-Tao hypotheses fail over F_q for the configuration; this sweep finds the bounded-complexity hypothesis fails for the slice",
+    "kind": "kin",
+    "to": "L.green_tao"
+   }
+  ],
+  "provenance": [
+   {
+    "anchor": "a quadratic form of rank `k` has bias exactly `p^{−k/2}`.",
+    "commit": "ae49aff8",
+    "date": "2026-10-19",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   },
+   {
+    "anchor": "Tao's algebraic regularity lemma** (2012) partitions a graph",
+    "commit": "c4dcbb6f",
+    "date": "2026-10-19",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   }
+  ],
+  "scope": "Do bias/regularity/Weil-Deligne theorems (Green-Tao and Kaufman-Lovett on the distribution of polynomials over finite fields, Tao's algebraic regularity lemma, Katz-Sarnak, Deligne) give square-root equidistribution of the horizon minor on the slice at one prime?",
+  "summary": "Each gives p^{-1/2}-type savings only for bounded-complexity or positive-dimensional objects: a rank-four quadric in FREE variables has bias exactly p^{-2} (the source of the random model), but the variables are locator coefficients of hole sets, a zero-dimensional scheme of degree 2^252 with unbounded complexity; algebraic regularity needs bounded complexity; Katz-Sarnak matches the form (Gaussian family of real Weyl sums) but needs a sheaf of bounded rank. Recalled in the session, not looked up.",
+  "verdict": "NOT-FOUND"
  },
  "L.buium_simanca_arithmetic_pde": {
   "about": [

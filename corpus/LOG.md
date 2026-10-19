@@ -6414,3 +6414,213 @@ is defensible.
    - middle-layer single-record (E) for `3 ≤ j ≤ e − 3`.
 
 The prize is not proved.
+
+---
+
+## Batch 102 — 2026-10-19: gap backfill 6, merge of banker B1 — the head: the fold-clock note (§§0–85, 2026-10-18..20), the peel, ratio-function and per-prime-Pascal notes, round note §173
+
+
+Source: `notes/FOLD_CLOCK_FRAMING_20261018.md` (commits `285748c4` … `5df40359`), `notes/PEEL_TO_PENCIL_FREE_20261018.md`
+(`3bbc37fd` … `2f9f210a`), `notes/RATIO_FUNCTION_20261018.md` and `notes/PER_PRIME_PASCAL_FOLD_20261018.md` (both `285748c4`),
+`notes/PRIZE_PROOF_O026_20260902.md` §173 (`0dafe6fc`). Digests `SCRATCH/digests/FC-B.md` (newest first) and `FC-A.md`.
+I read these at source: fold-clock §§12.2, 25.3, 26.3, 35.1, 36.1, 48–49, 57.3, 62, 65–68, 72.1, 76–78, 81–85, and peel §§0–5 together with
+the BN254 passages in framework §§397/402 and closing-proof assembly §5.5. Everything else is banked at the readers' verified anchors.
+Builder: `SCRATCH/work_B1/build_B1.py`. The dry run (`apply_staging.py --anchors`) against the live graph after batch 100 (B2 merged)
+is clean: no REPORT lines, no LINT lines, exit 0. Formula areas: `foldclock` for the note, `closing` for the peel-note census material.
+
+**What this chunk is.** It is the head of the repository, a day and a half of "continue / attempt" turns on the two halves left
+by B2's spine.
+- *Field half* (§§1–80): the accidents of the horizon window minor `D(T) = e₂e₃ − e₁e₄ = s_(2,2,1)(T)` at the one split prime r.
+  Every route reduces to one property (H), and every technique in the literature is tested against it and closed with its reason.
+  There is one new theorem, the strong linear theorem (the linear shadow, almost every prime), and one structural theorem, the
+  crystal-prime theorem (the field half is the exact half when y > B).
+- *Exact half* (§§81–85, 2026-10-20): the true minor's exact zeros as subtori. The leading-term lemma, the subtorus criterion
+  (an extended-Pascal identity), the shift lemma (corrected), test vectors, the model coset table, and the rigidity theorem, whose
+  positive-dimensional part is sketched and whose sporadic zeros are open.
+- *Peel note*: the census-bearing carrier layer of linear type is closed at r at 11.42 C₁.
+
+The prize is not proved (every source says so).
+
+### Banked
+
+- **Objects (2).**
+  - `O.horizon_window_minor`: the fold-clock window minor. Its `NOT` points at B2's `O.true_horizon_minor`.
+  - `O.crystal_prime`: a generalised Fermat prime. `NOT O.crystal`.
+- **Concept (1).** `C.fold_clock`: the note's frame; the cost = entropy accounting of fold-clock 10.1 lives in its gloss.
+- **Formulas (47; 45 LIVE, 2 tombstones).**
+  - *The minor's exact algebra.* `M.window_minor_is_schur_221`, `M.minor_is_a_polynomial_in_four_power_sums`,
+    `M.skew_schur_shared_factor`, `M.core_singles_decomposition`, `M.one_point_extension_quadratic` (with the pair step folded in),
+    `M.extension_schwartz_zippel_bound`, `M.lucas_form_of_extension`, `M.descent_lemma_cores` (the descent lemma),
+    `M.arc_minor_is_deaf`, `M.common_root_of_two_windows`, `M.exact_rank_one_locus_is_antipodal`,
+    `M.accident_is_membership_in_an_index_p_hyperplane`, `M.horizon_minor_rank_four_quadric`.
+  - *Counting at a prime.* `M.accident_count_fermat_congruence`: the degree-(r−1) wall, one formula with five attestations
+    from four notes. Also `M.weyl_sum_count_identities`, `M.offdiagonal_energy_bound`, `M.weyl_sum_core_transform_factorisation`,
+    `M.incidence_form_of_H`, `M.ratio_average_accident_bound`.
+  - *Averaging and the linear shadow.* `M.first_moment_ternary_reduction`, `M.strong_linear_theorem` (with the o026uf evidence),
+    `M.small_vector_prime_fraction_parametric` (critical conductor 256), `M.mass_theorem_horizon_average`.
+  - *Crystal.* `M.crystal_prime_theorem` and `M.fermat_prime_first_moment_exact` (which `specializes` it).
+  - *The answer point, parametrically.* `M.answer_point_bit_length_map`, `M.three_regimes_of_the_radius_at_r`,
+    `M.random_line_bad_parameters_small_field`.
+  - *Lines.* `M.carrier_line_ratio_characterisation`, `M.witness_relations_and_overlap_lemma`,
+    `M.bad_parameter_divided_difference_and_sparse_recovery`.
+  - *Exact half.* `M.leading_term_lemma`, `M.subtorus_criterion`, `M.vanishing_elementary_functions_of_polygon_sets` (the three
+    involutions and the zoo of 72), `M.shift_lemma_with_mixed_conditions` (the corrected form), `M.coset_assembly_test_vectors`
+    (with the t = 14 coset table as evidence).
+  - *The prime r.* `M.jacobi_sums_generate_p_r`, `M.bls12_381_scalar_structure`, `M.height_excess_conserved_under_fold`.
+  - *Measured.* `M.orbit_level_poisson_law_at_model`, `M.rung3_ideal_codimension_two_rate`.
+  - *Peel (`closing`).* `M.census_linear_type_layer_bound`, `M.answer_point_margin_bare_evaluation` (MEASURED, conditional),
+    `M.quadratic_type_census_reduction`, `M.polynomial_method_base_locus_degree`.
+  - *Tombstones.* `M.energy_route_room_diagonal_omitted` (REFUTED, `581fec06`) and `M.minor_as_subset_sum_of_rank_one_matrices`
+    (REFUTED, `285748c4`).
+- **Claims (10).**
+  - `K.coding.field_size_is_not_enough_safety_needs_primality`
+  - `K.coding.the_window_minor_is_quadratic_in_the_locator`
+  - `K.cyclotomic.averaging_proves_the_family_never_the_instance`
+  - `K.cyclotomic.five_correlation_mechanisms_are_excluded_at_r`
+  - `K.cyclotomic.amplitude_methods_cannot_reach_the_horizon`
+  - `K.alggeom.the_exact_half_is_a_subtorus_classification`
+  - `K.alggeom.only_the_torus_is_rich_after_peeling`
+  - `K.coding.field_uniform_counting_bottoms_out_above_the_budget`
+  - `K.coding.fold_induction_carries_only_pair_rich_witnesses`
+  - `K.method.three_things_are_called_crystal`
+- **Questions (5 new).**
+  - `Q.degree_one_prime_genericity`: the paper conjecture of 68.3. Its earlier forms carry three attestations: the uniform
+    Poisson law of 10.7, and (G0) of 26.2, amended at 50.1.
+  - `Q.no_resonance_at_the_horizon_H`: (H).
+  - `Q.collision_statement_C12`: (C12), the head of the energy chain. It `implies` (H).
+  - `Q.rigidity_rank_one_window_implies_comb`: the rigidity theorem, including the sporadic zeros.
+  - `Q.pair_statement_above_the_horizon`.
+- **Updated (3).**
+  - `Q.tiv`: a STATUS append. The strong linear theorem settles a stronger form on average. At r it stays undecided: BKZ-40 reaches
+    norm² 366, the block-50 line never appeared, and a G6K sieve could exhibit a vector but not certify absence.
+  - `Q.which_margin_holds_at_the_answer_point`: a status_note append with the bare-evaluation figure and the 11.42 C₁ upper bound.
+  - `Q.chord_lemma`: the field-free unweighted identity of peel §4.
+- **Literature (2).**
+  - `L.bgk_subgroup_sums_at_the_prize` (PARTIAL; read in full 2026-10-19).
+  - `L.bounded_complexity_equidistribution_at_one_prime` (NOT-FOUND; recalled, not looked up).
+- **Steps (10).** Reduction → strong linear theorem; identities → off-diagonal bound; extension quadratic → Schwartz–Zippel bound,
+  Lucas form, descent lemma; core–singles → incidence form, Weyl factorisation; leading-exponent crossing → bit-length map;
+  criterion → shift lemma; B2's rich-lines and pointed-base nodes → the 11.42 C₁ census bound.
+- **Attested (8).**
+  - `M.lambda1` (fold-clock 42.4)
+  - `M.answer_point_corrected` (61.1)
+  - `M.complement_identity_for_records` (82.1: a restatement, as 84.5 says)
+  - `M.answer_point_margin_pi_pencil` (10.30: 1.74 bits)
+  - B2's `M.rich_lines_at_r_are_torus_lines` (peel §§3, 5): **not re-minted**
+  - B2's `M.pointed_base_record_point` (peel 10.1)
+  - B2's `M.uniform_weyl_maximum_bound` (per-prime-Pascal 0.1 withdraws the same statement in fold-clock 12)
+  - B2's `Q.chord_lemma` (peel §4)
+- **Closed:** none. **Quarantined:** 1 (below).
+
+### Confrontations that changed a decision
+
+1. **The bare-evaluation pencil against `M.answer_point_margin_pi_pencil`: REFINE, not supersede.** The peel note's 5.903 C₁ = 2^125.69
+   is C₀(1 + λ₂) with λ₂ = 1.906. It would cut the BLS12-381 margin from 1.74 to 1.17 bits and break BN254's 5.542 C₁ by 0.09 bits.
+   But peel §4 says "not to be entered in the assembly until the realising line is written down", and closing-proof assembly §5.5
+   lists three conditions:
+   - (i) a carrier line realising the pencil;
+   - (ii) its certificates distinct modulo the prime (a (★′)-type statement);
+   - (iii) λ₂ attained.
+
+   The π-pencil's 3.97 C₁ is the census of a realised line. So the new node is a *conditional candidate extremal* with a `refines`
+   edge, and the π-pencil node stays LIVE as the known realised extremal. B2's `Q.bn254_rung_8193_attack_candidate` now points
+   `about` it. The matching upper bound moved too: the peel note's final 11.42 C₁ (exact τ-fibre bound) `refines` B2's
+   `M.linear_type_twisted_layer_cap` (11.72 C₁). If the coordinator prefers the trajectory precedent (hole_placed → π-pencil was a
+   supersession), the switch is one `close` on `M.answer_point_margin_pi_pencil`. I recommend waiting for (i)–(iii).
+2. **The provenance map (fold-clock 84.5) wired as kin/attest.**
+   - Laurent frame → `kin` `M.core2_torsion_coset_form`, `C.manin_mumford` (uses), and B2's
+     `K.alggeom.the_exact_half_is_effective_manin_mumford_on_the_witness_hypersurface`.
+   - Complement identity → attest of `M.complement_identity_for_records`. It was not minted.
+   - Known families → `kin` B2's `M.true_minor_special_subtori`.
+   - Pairing lemma → `kin` B2's `M.pairing_lemma_model_minor` (the Schur proof is an independent argument for a different window).
+   - Framework-section nodes to wire when their bankers mint them:
+     - **§344 / §344.4** (extended Pascal, "rank-one window ⇒ comb") ↔ `Q.rigidity_rank_one_window_implies_comb`,
+       `M.subtorus_criterion`;
+     - **§345** (hole calculus = the shift lemma; complement identity) ↔ `M.shift_lemma_with_mixed_conditions`. The digest says §345
+       carries its own retraction; link it to the 85.1 correction;
+     - **§382.3** (first-turn unit C(2ν−1,ν)² ≡ 1) ↔ `M.subtorus_criterion` (its example);
+     - **§374** (parity rule) ↔ `M.subtorus_criterion`;
+     - **§366.2** (second turn) ↔ `Q.rigidity_rank_one_window_implies_comb`;
+     - **§288(i)** (F) ↔ `Q.pair_statement_above_the_horizon`;
+     - **§353** (λ₁(𝔭₁₂₈) > 11.31) ↔ already B2's `M.level128_prime_ideal_lambda1`.
+3. **The strong linear theorem against the TIV family.**
+   - It is TIV on the half-system (weight ≤ 128, stronger than ≤ n/4), proved on average over primes. So `Q.tiv` is updated and
+     points `about` it; no new question was minted.
+   - `M.tiv_counting_crossing` (heuristic crossing 161.5 per prime) and `M.one_vector_one_prime` are `kin` with fences: the
+     provable crossing m < 144 counts candidates against the *number of primes*.
+   - `M.subgroup_below_gauss_range` is **refined, not contradicted**. Its "nontrivial bounds need |G| > p^{1/4}" is right for
+     Gauss-sum/Stepanov savings. BGK gives a nontrivial but negligible p^{−γ} at every δ > 0 (7·10⁻⁴ bits at the prize). This is
+     carried as a fenced `kin` from the new literature node, and `K.lattice.residue_is_blocked_for_stated_reasons` is linked the
+     same way. FC-A had flagged this as a possible contradiction: it is wording, not substance.
+4. **The energy chain 43.2 → 52.1 [X] → 67.1.**
+   - The head form is banked: `M.offdiagonal_energy_bound` and `Q.collision_statement_C12`.
+   - There is one tombstone, `M.energy_route_room_diagonal_omitted`. Its `why_closed` records both turns: 52.1 "kept the
+     diagonal, route dead"; 67.1 "subtract it". The head `supersedes` the tombstone.
+   - The head `refines` B2's `M.second_moment_accident_bound` (framework 392's sqrt(|S| + C) with the 2^8 clumping target). As B2
+     asked, (H) and (C12) are `kin` to `Q.sr_square_root_lemma` and `M.second_moment_accident_bound`, with fences saying costume,
+     not equality.
+5. **"Crystal prime" is not `O.crystal`.** A new object with `NOT O.crystal`, plus `K.method.three_things_are_called_crystal`:
+   the census count, the crystal/gas phase of the framing, and the prime class.
+6. **B2 merged mid-batch: copies removed.**
+   - My R₃ = 3 and pair-plane nodes were dropped in favour of attestations of `M.rich_lines_at_r_are_torus_lines`.
+   - The exact-half nodes bind `D` to `O.true_horizon_minor`.
+   - My minor object is rescoped to the fold-clock window, with `NOT O.true_horizon_minor`.
+   - `M.mass_theorem_horizon_average` (fold-clock 12.2: 2^−103.8 with C(256,126)) `refines` B2's
+     `M.almost_all_primes_is_per_pencil_at_level_256` (framework 288: 2^−93.5 with 2^256). The note itself says 12.2 is §288 with the
+     hole-set count.
+7. **The plain-power-sum error is recorded once.** The ternary-kernel lemma (10.7(ii), retracted 10.8), "four-term" (24.1) and the
+   subset-sum form (ratio §7, retracted §8) are one error made three times. This gives one claim
+   (`K.coding.the_window_minor_is_quadratic_in_the_locator`), one tombstone, and the correct form
+   (`M.horizon_minor_rank_four_quadric`).
+
+### Quarantine (1): the Dirichlet-frequency lemma, fold-clock 26.3
+
+**The lemma is false as stated.** Take |H| = 1, p = 3, f = 1. The hypothesis |H| ≤ log₂p + 1 holds, yet ‖t/3‖ = 1/3 > 1/4 for both
+t ≠ 0. The proof has two mistakes:
+- it puts p points into 2^|H| boxes assuming only p > 2^{|H|−1};
+- two points in a side-½ box differ by < ½ per coordinate, not ≤ ¼.
+
+A side-¼ pigeonhole needs p > 4^|H|. At the horizon even the stated hypothesis fails (log₂ r = 254.86 < 255 = |H| − 1).
+
+**What it affects.** The "2-bit Dirichlet shortfall" (43.5, 45.3, 47.4, 52.2, 56) is narrative, not a step of any [P] result. I did
+not bank the lemma. `K.cyclotomic.amplitude_methods_cannot_reach_the_horizon` rests instead on:
+- the Parseval floor in moment space (25.3(iii), correct);
+- the bulk large spectrum (57.3);
+- the per-prime-Pascal 0.1 extreme-value argument.
+
+**What would settle it.** A corrected statement. For example, the antipodal symmetry leaves 128 effective coordinates, and Minkowski
+on the frequency lattice looks to give a Weyl sum near 2^126.6 rather than 2^128. That is the banker's arithmetic, not banked.
+
+### The same mechanism under several names
+
+| mechanism | costumes in this chunk | pre-existing / B2 node |
+|---|---|---|
+| degree-(r−1) wall | fold-clock 12.5, 45.3, 58.2; ratio §4; per-prime-Pascal §3 | `K.coding.moment_method_closed_with_an_exact_criterion` (TERMINAL), `M.accident_polynomial_coefficient_criterion` |
+| count = Fourier average = sign balance | 43.1, 52.2, 53.1; BS n = 2 (47.1); PS 0.1 | `M.second_moment_accident_bound`, `M.uniform_weyl_maximum_bound` [X], `M.sa_is_large_values` |
+| mass method / divisor bound over primes | 12.2, 49.2, 48.2 (on small vectors), BGK Lemma 3 (57.4) | `M.almost_all_primes_is_per_pencil_at_level_256`, `C.markov_prime_counting`, `M.one_vector_one_prime` |
+| torsion cosets / Laurent | 81.2, 83.1, peel "only the torus is rich", ratio §3 | `C.manin_mumford`, `M.core2_torsion_coset_form`, B2's effective-MM claim |
+| field-uniformity (F_{q²}) no-go | 10.11, 12.4, 28.2, per-prime-Pascal 0.2, ratio §2, peel 12.4′ | `K.coding.e4_needs_a_characteristic_zero_input` (small-field cousin) |
+| "conservation of excess" (two objects, one name) | 10.1 (cost vs entropy) and per-prime-Pascal §1 (height vs minimum) | recorded inside `M.height_excess_conserved_under_fold`; no `K.method` minted |
+| ternary vector in the prime ideal | 46.2 (cos² coset mean), 48.1, 57.6, 58.4, 59.2 (theta) | `O.TIV`, `Q.tiv`, `Q.star_prime_ternary_lattice` |
+
+### Contradictions
+
+None live. The two internal retractions are banked as tombstones. The other corrections are banked in their correct form, with the
+wrong form named in `holds_when`:
+- the shift-lemma "iff" (84.1 → 85.1);
+- the c = 3, 4 thresholds (49.3, `8c6d9e74`);
+- the structured-census overstatement (23.2 / 39.2 → 54.1);
+- the size-only threshold (45 722 at 28.2/70 vs 45 975 from §72's approximation).
+
+### What the chunk says is open
+
+1. **(H) at r**, or (C12) with 12× room. Every known method loses p^γ.
+2. **The linear shadow at r.** Is there a ternary half-system vector in 𝔭_r? It is decidable, not certifiable.
+3. **The rigidity theorem for the true minor.** The positive-dimensional part is sketched by induction. The non-coset bound |P| ≤ 6
+   is stated. The sporadic exact zeros need the 2-adic second turn. The prize-size coset table was never reported.
+4. **The pair statement**: averaged two-minor coprimality above the horizon.
+5. **(L1)₀**, a characteristic-zero structure theorem plus elimination constants prime to r.
+6. **Peel**: the quadratic-type classification, layers ≥ 3, and the base-locus statement at levels 256–1024.
+7. **BN254**: open in both directions.
+
+The prize is not proved.

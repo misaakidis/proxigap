@@ -1,4 +1,61 @@
 {
+ "K.alggeom.only_the_torus_is_rich_after_peeling": {
+  "concepts": [
+   "C.peeling",
+   "C.manin_mumford"
+  ],
+  "domains": [
+   "D.alggeom",
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.rich_lines_at_r_are_torus_lines"
+   },
+   {
+    "kind": "about",
+    "to": "Q.rich_lines_conjecture_III"
+   },
+   {
+    "kind": "about",
+    "to": "Q.sr_square_root_lemma"
+   },
+   {
+    "kind": "kin",
+    "to": "M.theorem_R_rich_pencils_are_folds"
+   },
+   {
+    "fence": "the closing assembly's census-layer statement; the torus principle is the reason the peeled per-base caps are bounded",
+    "kind": "kin",
+    "to": "K.coding.on_the_census_layer_the_field_half_is_a_factor_two_statement"
+   }
+  ],
+  "holds_in": [
+   "G.prize_deployed"
+  ],
+  "object": "O.line",
+  "payoff": "The unifying principle of the closing-proof assembly's (L1)-(L3): checkable after peeling, unproved where the incidence is at full scale.",
+  "provenance": [
+   {
+    "anchor": "unusually many solutions on the polygon is explained by the rotation torus `G_m` acting on `P^1`.**",
+    "commit": "3bbc37fd",
+    "date": "2026-10-18",
+    "file": "notes/PEEL_TO_PENCIL_FREE_20261018.md"
+   },
+   {
+    "anchor": "until the linear system the pencil induces on what is left is spanned by its own fully split members.",
+    "commit": "3bbc37fd",
+    "date": "2026-10-18",
+    "file": "notes/PEEL_TO_PENCIL_FREE_20261018.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "After peeling a pencil to 58-point bases, census-bearing incidences live in the polygon's pair plane and triple space, where at r the rich lines are exactly the torus involutions and no line holds four disjoint triples (R_3 = 3), identically at a control prime. The same 'only the torus is rich' principle is unproved for (L1), the quadratic-type classification and the pair-poor bulk.",
+  "status": "DERIV",
+  "verified_how": "the checkable instances by finite computation at r (R_3 = 3; pair-plane lines) with harnesses o026uc and o026ud; the principle itself is a reading (Elekes-Szabo type)"
+ },
  "K.alggeom.six_vocabularies_for_one_wall": {
   "concepts": [
    "C.speciality",
@@ -101,6 +158,75 @@
   "states": "M.fold_on_the_error_side",
   "status": "DERIV",
   "verified_how": "image note 35-36: the hyperelliptic classification is [P as cited] (ACGH; Hartshorne IV.5); the trichotomy identification and the vacuity on regime (a) are [D]/[C], ungated."
+ },
+ "K.alggeom.the_exact_half_is_a_subtorus_classification": {
+  "concepts": [
+   "C.manin_mumford",
+   "C.vanishing_sums"
+  ],
+  "domains": [
+   "D.alggeom",
+   "D.cyclotomic"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.subtorus_criterion"
+   },
+   {
+    "kind": "about",
+    "to": "M.leading_term_lemma"
+   },
+   {
+    "fence": "the reflection lane placed the reflection certificate's exact zeros in Manin-Mumford; this places the horizon minor's; same frame, different hypersurface",
+    "kind": "kin",
+    "to": "K.cyclotomic.reflection_manin_mumford_route_is_the_structured_one"
+   },
+   {
+    "fence": "Core_2 at every horizon as a torsion-coset statement for Phi_{n_1}; the subtorus classification is the same statement for D_n",
+    "kind": "kin",
+    "to": "M.core2_torsion_coset_form"
+   },
+   {
+    "fence": "framework 388's reading of the exact half as torsion subtori of the witness hypersurface; the fold-clock adds the leading-term lemma, the subtorus criterion and the rigidity status; same frame",
+    "kind": "kin",
+    "to": "K.alggeom.the_exact_half_is_effective_manin_mumford_on_the_witness_hypersurface"
+   },
+   {
+    "kind": "kin",
+    "to": "K.cyclotomic.the_pairing_lemma_closes_only_the_model_minor"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.true_horizon_minor",
+  "payoff": "Fixes what remains on the characteristic-zero side: the rigidity theorem 'rank-one window implies comb' (framework 344.4) for subtori, plus exclusion of sporadic zeros; family enumerations are not the proof.",
+  "provenance": [
+   {
+    "anchor": "**The open exact half is the classification of the exact zeros of `D_n` over `Q(ζ)`, with the count of",
+    "commit": "1ba162ac",
+    "date": "2026-10-20",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   },
+   {
+    "anchor": "**84.5 Provenance, on the question \"is this new?\" `[D]`, 2026-10-20.**",
+    "commit": "5d0a0a6f",
+    "date": "2026-10-20",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   },
+   {
+    "anchor": "**85.2 The positive-dimensional part: yes, by induction on the number of patterns `[D]`, mechanical.**",
+    "commit": "5df40359",
+    "date": "2026-10-20",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The open exact half is the classification of the exact zeros of the TRUE horizon minor D_n over Q(zeta): by Laurent they lie on torsion cosets, and the subtorus criterion turns positive-dimensional cosets into extended-Pascal binomial identities (model: only the pairing and two-singles families). Positive-dimensional rigidity is sketched by induction; sporadic zeros need the 2-adic second turn.",
+  "status": "DERIV",
+  "verified_how": "on the page (fold-clock 81-85); the frame is old (EXACT_SHAPE_20260814, the Core_2 lane), the criterion, test vectors and zoo are new in form (84.5); positive-dimensional part 'I see this part', not written"
  },
  "K.alggeom.the_exact_half_is_effective_manin_mumford_on_the_witness_hypersurface": {
   "concepts": [

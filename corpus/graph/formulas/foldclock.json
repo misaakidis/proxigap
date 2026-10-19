@@ -1,0 +1,2158 @@
+{
+ "M.accident_count_fermat_congruence": {
+  "area": "foldclock",
+  "edges": [
+   {
+    "fence": "that TERMINAL claim closed the moment route; the degree-(r-1) congruence is the reason it had to close; organisational link only",
+    "kind": "kin",
+    "to": "K.coding.moment_method_closed_with_an_exact_criterion"
+   },
+   {
+    "kind": "uses",
+    "to": "C.fermat_quotient"
+   },
+   {
+    "fence": "the integral form (prod over non-exact E of D(E) a rational integer with v_r = acc) is that criterion's T-adic order at T = 0",
+    "kind": "kin",
+    "to": "M.accident_polynomial_coefficient_criterion"
+   }
+  ],
+  "expr": "acc + #exact = |X| - sum_{T in X} D(T)^{p-1}  (mod p), and since the count is below p the congruence determines it;  the accident count is the moment of degree p - 1 of the minor on the slice: no identity of degree < p - 1 in the symmetric functions (Pascal functional L(x^b) = C(N - |supp b|, h - |supp b|) Z(b), lattice norms, Galois averages, fold identities) sees it",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "|X| < p (2^251.6 < r); a slice X of the polygon, not a variety, so no resultant-style product formula; also over Z: for a Galois-stable family prod_{E non-exact} D(E) is a rational integer of ~2^259 bits whose r-adic valuation is acc when accidents are simple",
+  "kind": "EQUATION",
+  "payoff": "The exact reason moment, Pascal, height and Galois-average methods are blind to the accident count, and why Chevalley-Warning/Ax-Katz do not apply (degree 5(r-1)).",
+  "provenance": [
+   {
+    "anchor": "The degree-`(p−1)` identity `acc = |X| − Σ_T D(T)^{p−1} mod p` is exact and blind below degree `p − 1`",
+    "commit": "285748c4",
+    "date": "2026-10-19",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   },
+   {
+    "anchor": "`acc ≡ |X| − Σ_T D(T)^{r−1} mod r` (the Fermat-quotient identity, per-prime note",
+    "commit": "270f1caa",
+    "date": "2026-10-19",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   },
+   {
+    "anchor": "`Σ_T (1 − D(T)^{r−1}) ≡ acc_0 (mod r)`",
+    "commit": "a2386ac8",
+    "date": "2026-10-19",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   },
+   {
+    "anchor": "By Fermat, `#acc + #exact = |V| − Σ_T D(T)^{r−1}` in `F_r`",
+    "commit": "285748c4",
+    "date": "2026-10-19",
+    "file": "notes/RATIO_FUNCTION_20261018.md"
+   },
+   {
+    "anchor": "**But the accident count is the moment of degree `r − 1`.**",
+    "commit": "285748c4",
+    "date": "2026-10-19",
+    "file": "notes/PER_PRIME_PASCAL_FOLD_20261018.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "D": "O.horizon_window_minor",
+   "X": {
+    "range": "|X| = C(256,126) = 2^251.6 at the prize",
+    "role": "the slice: hole sets T of mu_N with |T| = h = N/2 - 2"
+   },
+   "acc": {
+    "range": "non-negative integer",
+    "role": "accident count #{T in X minus Z_0 : D(T) in p} (exact zeros Z_0 excluded)"
+   },
+   "p": {
+    "range": "|X| < p",
+    "role": "admissible prime"
+   }
+  },
+  "verified_how": "Fermat's little theorem on the page; stated independently in four notes (fold-clock 12.5, 45.3, 58.2; ratio-function 4; per-prime-Pascal 3). The proposed Pascal-functional check at conductor 16 was not run"
+ },
+ "M.accident_is_membership_in_an_index_p_hyperplane": {
+  "area": "foldclock",
+  "edges": [
+   {
+    "fence": "same identification of the per-prime question with the prime ideal (p, zeta - omega) as a lattice; that claim for the ternary certificate count, this for the horizon minors; not deduced",
+    "kind": "kin",
+    "to": "K.lattice.the_named_prime_count_is_an_ideal_lattice"
+   }
+  ],
+  "expr": "D(T) = sum_{j<N/2} c_j(T) zeta^j with c(T) in Z^{N/2} prime-free (the fold of E_3*E_2 - E_4*E_1 of subset-sum counts);  accident(T, p) iff lambda_omega(c(T)) = sum_j c_j omega^j = 0 mod p iff c(T) in p_p (a sublattice of index p);  exact zero iff c(T) = 0;  acc(p) = #(C ∩ p_p) for the FIXED finite set C = {c(T)} of 2^251.6 integer vectors of bounded height",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "any admissible prime; exact. The same predicate reads as p | Q_T(omega), gcd(Q_T, x^{N/2} + 1) != 1 in F_p[x], p | N(D(T)) (accident at SOME conjugate), 1 - Q_T(omega)^{p-1}, or the crystal digit form",
+  "kind": "EQUATION",
+  "payoff": "The prize is not configuration-specific: one fixed prime-free finite set against one hyperplane of index p.",
+  "provenance": [
+   {
+    "anchor": "⟺ `c(T) ∈ 𝔭_p`; **exact zero** ⟺ `c(T) = 0`",
+    "commit": "9a3d9abc",
+    "date": "2026-10-19",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "D": "O.horizon_window_minor",
+   "acc": {
+    "range": "non-negative integer",
+    "role": "accident count #{T in X minus Z_0 : D(T) in p} (exact zeros Z_0 excluded)"
+   },
+   "c(T)": {
+    "range": "Z^{N/2}, height B(256,126) between 2^14.9 (sampled) and 2^31.8 (proved)",
+    "role": "power-basis coordinates of the minor"
+   },
+   "p": {
+    "range": "p = 1 mod N; p_r above the BLS12-381 scalar r",
+    "role": "degree-one prime ideal (p, zeta_N - omega) above an admissible prime p"
+   }
+  },
+  "verified_how": "identities on the page; c(T) computed by the harness genfermat/height_256.py"
+ },
+ "M.answer_point_bit_length_map": {
+  "area": "foldclock",
+  "edges": [
+   {
+    "kind": "refines",
+    "provenance": [
+     {
+      "anchor": "i.e. **`L^* ≈ b`**, `a^* = 2n/L^*`,",
+      "commit": "6781b6b5",
+      "date": "2026-10-19",
+      "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.answer_point_leading_exponent_crossing",
+    "verified_how": "same single crossing a* = n/n'* + 1 with L = 2n' and log2 C_1 against the budget; adds the dependence on b, the margin formula, the trivial-fold and size-only thresholds"
+   },
+   {
+    "kind": "kin",
+    "to": "M.answer_point_horizon_is_fixed"
+   }
+  ],
+  "expr": "b = log2 p, n = 2^d, rate 1/2, rung a (delta = 1/2 - a/n): horizon conductor L = 2n/a, |X_L| = C(L, L/2 - 2) ~ 2^{L - (1/2)log2(pi L/2)}, carrier census ~2^{L/2};  answer point L*(b) = largest 2-power with |X_L| <= 2^b (L* ~ b), a* = 2n/L*, delta* = 1/2 - 2/L* - 1/n  (b = 255: L* = 256, a* = 8193, delta* = 1/2 - 8193/2^20 = 0.49219);  margin (1/4)log2(pi L*/2) + (b - L*)/2: 1.1-3.2 bits just below a 2-power, 34 / 66 bits at b = 192 / 384;  trivial fold at L <= b/2;  random lines safe from a = n/b;  size-only proofs refuted up to a_size = n/log2 q_min(n)",
+  "holds_in": [
+   "G.rate_half"
+  ],
+  "holds_when": "rate 1/2, 128-bit soundness (budget 2^w ~ p^{1/2}); the carrier census ~2^{L/2} is the structured census; table 72.2 for b = 31..4096. 'The radius of the prize is half minus two over the bit length of the field'; a 255-bit field is the worst case of its answer point",
+  "kind": "EQUATION",
+  "payoff": "Closed-form dial of the whole programme in field and domain size: the prize lives in the single fold between L = b/2 and L = b.",
+  "provenance": [
+   {
+    "anchor": "i.e. **`L^* ≈ b`**, `a^* = 2n/L^*`,",
+    "commit": "6781b6b5",
+    "date": "2026-10-19",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   },
+   {
+    "anchor": "`δ^* = ½ − 8193/2^{20} = ½ − 2/N − 1/D` exactly",
+    "commit": "a03edc7c",
+    "date": "2026-10-19",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   },
+   {
+    "anchor": "the finest polygon on which the worst line's Nyquist-plus-one sampling sets outnumber the budget,",
+    "commit": "285748c4",
+    "date": "2026-10-19",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "L": {
+    "range": "2-power",
+    "role": "horizon conductor of a rung"
+   },
+   "a*": "O.rung",
+   "b": {
+    "range": "254.86 for r",
+    "role": "field bits"
+   },
+   "delta*": "O.delta_star",
+   "n": {
+    "range": "2^20",
+    "role": "domain size 2^d"
+   }
+  },
+  "verified_how": "on the page (formulas; table 72.2 computed from them)"
+ },
+ "M.arc_minor_is_deaf": {
+  "area": "foldclock",
+  "edges": [
+   {
+    "kind": "uses",
+    "to": "C.lucas"
+   },
+   {
+    "kind": "kin",
+    "to": "C.sierpinski"
+   }
+  ],
+  "expr": "arc T = {omega^a, ..., omega^{a+h-1}}: e_k(T) = omega^{ka + k(k-1)/2} [h choose k]_omega and D(arc) = omega^{5a+4} [h]^2 [h-1][h-2][h+1] / ([2][3][4]) (q-analogue of h^2(h-1)(h-2)(h+1)/24), [n] = (1 - omega^n)/(1 - omega) of 2-power norm: an arc minor has norm a power of 2 (exactly 2 for the 126-arc at 256) and is never accidental at any odd prime;  q-Lucas: every symmetric function of an arc or coset is a unit at every odd prime",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "arcs and cosets of the polygon; odd primes. Lucas and Kummer at r are empty (every C(m,j), m < r, is a unit mod r): the Pascal triangle carrying the polygon is the Gaussian one; the prime enters only through the convolution of >= 2 Gaussian rows",
+  "kind": "IDENTITY",
+  "payoff": "Arcs are crystals inside the gas: one-arc obstructions are units; the field half begins at two-arc convolutions.",
+  "provenance": [
+   {
+    "anchor": "The q-Pascal triangle: arcs",
+    "commit": "2f9e83fb",
+    "date": "2026-10-19",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   },
+   {
+    "anchor": "Lucas and Kummer at `r` are empty: every binomial `C(m, j)` with `m < r` is a unit modulo `r`",
+    "commit": "285748c4",
+    "date": "2026-10-19",
+    "file": "notes/PER_PRIME_PASCAL_FOLD_20261018.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "D": "O.horizon_window_minor",
+   "a": {
+    "range": "Z/N",
+    "role": "arc start"
+   },
+   "h": {
+    "range": "h = N/2 - 2 = 126 at the prize",
+    "role": "hole-set size"
+   }
+  },
+  "verified_how": "q-Pascal identity verified on 400 arcs at two conductors (pascal_fold.py); per-prime note 2 states the same arc facts independently"
+ },
+ "M.bad_parameter_divided_difference_and_sparse_recovery": {
+  "area": "foldclock",
+  "edges": [
+   {
+    "fence": "coset-supported extremals of the uncertainty principle are the carrier family; organisational",
+    "kind": "kin",
+    "to": "L.meshulam_uncertainty_abelian"
+   },
+   {
+    "kind": "kin",
+    "to": "M.census_identity"
+   }
+  ],
+  "expr": "u[Q] = sum_{y in Q} u(y)/Z_Q'(y) ((n/2)-th divided difference, |Q| = n/2 + 1):  gamma is bad at rung a iff some (n/2 + a)-set S has u[Q] = gamma v[Q] for all (n/2 + 1)-subsets Q of S;  one reference set yields <= n/(2a) bad parameters (64 at the answer point);  equivalently gamma is bad iff sigma(u) + gamma sigma(v) is the half-spectrum of a rho-sparse signal on mu_n (rho = n/2 - a);  affine-line lemma: for a >= n/3 a non-degenerate line has <= rho + 1 bad parameters",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "RS[F, mu_n, n/2], any field, exact. The carrier family is the extremal family of the uncertainty principle on Z/2^k (Donoho-Stark-Meshulam: unions of cosets)",
+  "kind": "EQUATION",
+  "provenance": [
+   {
+    "anchor": "> **`γ` is bad at rung `a` iff some `(n/2 + a)`-set `S` has `u[Q] = γ·v[Q]` for all `(n/2+1)`-subsets `Q ⊂ S`.**",
+    "commit": "4c369461",
+    "date": "2026-10-19",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   },
+   {
+    "anchor": "> **`γ` is bad iff `μ + γν` is the half-spectrum of a `ρ`-sparse signal on `μ_n`**",
+    "commit": "48be3f0d",
+    "date": "2026-10-19",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "a": "O.rung",
+   "gamma": {
+    "range": "F",
+    "role": "line parameter"
+   },
+   "rho": {
+    "range": "integer",
+    "role": "sparsity n/2 - a"
+   }
+  },
+  "verified_how": "on the page; known cases framework 116 and toy (16, 8, 4) over F_17"
+ },
+ "M.bls12_381_scalar_structure": {
+  "area": "foldclock",
+  "edges": [
+   {
+    "fence": "that claim's 'r splits completely' follows from 2^20 | r - 1; here 2^32 || r - 1 is computed with the rest of r's structure",
+    "kind": "kin",
+    "to": "K.crystalline.the_two_primes_are_opposite"
+   }
+  ],
+  "expr": "r = Phi_12(x_0) = x_0^4 - x_0^2 + 1, x_0 = -(2^63 + 2^62 + 2^60 + 2^57 + 2^48 + 2^16);  2^32 || r - 1;  r - 1 = 2^32 * 3 * 11 * 19 * 10177 * 125527 * 859267 * 906349^2 * 2508409 * 2529403 * 52437899 * 254760293^2 (odd part 28-bit smooth);  v_2(ord_r 2) = 28, so mu_{2^28} ⊂ <2> (every polygon point is a power of 2 mod r, at step 2^231);  ind(2) = 80 mod 256;  r is not Wieferich",
+  "holds_in": [
+   "G.prize_deployed"
+  ],
+  "holds_when": "the BLS12-381 scalar field order. The sparse structure is invisible above the 4-torsion: in base x_0, r reads 1,0,-1,0,1 and reduction mod r is a fold of base-x_0 digits, exact only for folded digits below x_0/2 (the minors' norms have folded sums ~10 x_0); the BLS family r(u) = Phi_12(2^16 u) has ~2^40 primes in the window. r splits completely to level 2^32, degree two from 2^33",
+  "kind": "IDENTITY",
+  "payoff": "Exact arithmetic of the one prime; nothing of its structure reaches the window minor (the polygon is not digital at r).",
+  "provenance": [
+   {
+    "anchor": "`r = Φ_{12}(x_0) = x_0^4 − x_0^2 + 1` with the sparse parameter",
+    "commit": "3150d5ab",
+    "date": "2026-10-19",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   },
+   {
+    "anchor": "`r − 1 = 2^{32} · 3 · 11 · 19 · 10177 · 125527 · 859267 · 906349² · 2508409 · 2529403 ·",
+    "commit": "1ed3df2d",
+    "date": "2026-10-19",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   },
+   {
+    "anchor": "is not Wieferich and the Fermat quotients of `2, 3, 5, 7, 11, 13` are all nonzero",
+    "commit": "285748c4",
+    "date": "2026-10-19",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "r": {
+    "range": "log2 r = 254.86, 2^32 || r - 1",
+    "role": "the BLS12-381 scalar field prime"
+   },
+   "x_0": {
+    "range": "six-bit sparse 64-bit integer",
+    "role": "BLS parameter"
+   }
+  },
+  "verified_how": "arithmetic on the page (Pollard rho and primality tests for r - 1; modular exponentiations); no harness"
+ },
+ "M.common_root_of_two_windows": {
+  "area": "foldclock",
+  "edges": [
+   {
+    "fence": "two extension quadratics at once; the common-root identity is elimination between them",
+    "kind": "kin",
+    "to": "M.one_point_extension_quadratic"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "0a9b15e7",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md",
+    "kind": "COMPUTATION",
+    "measures": "cores with R(T_0) = 0 and common roots in the polygon",
+    "null": "random 4.0 generic cores",
+    "scale": "4e5 cores at the model (conductor 32)",
+    "verdict": "177 cores with R = 0: 173 antipodal-union-minus-one plus 4 generic; none with the common root in the polygon; x_c verified on all 173 hits"
+   }
+  ],
+  "expr": "T = T_0 ∪ x is a rung-3 accident (p contains (D_1, D_2), D_1 = e_2e_3 - e_1e_4, D_2 = e_3e_4 - e_2e_5) iff x is a common root of D_i(T_0) + x A_i + x^2 B_i mod p, iff p | R(T_0) = Res_x(Q_1, Q_2), and then x = x_c(T_0) = (D_1B_2 - D_2B_1)/(B_1A_2 - B_2A_1), a rational function of the core's five moments",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "exact identity; R vanishes identically on antipodal-union-minus-one cores (common root = the missing antipode). Every level of the census then has the same field half: an explicit algebraic function of a core's moments lands in mu_N mod p at the random rate N/p",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "anchor": "> **`x_c(T_0) = (D_1B_2 − D_2B_1)/(B_1A_2 − B_2A_1)`**, a rational function of the core's five moments",
+    "commit": "0a9b15e7",
+    "date": "2026-10-19",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "D_1": "O.horizon_window_minor",
+   "D_2": {
+    "range": "Z[zeta_N]",
+    "role": "second window minor e_3e_4 - e_2e_5"
+   },
+   "T_0": {
+    "range": "subset of mu_N",
+    "role": "core of size h - 1"
+   }
+  },
+  "verified_how": "harness notes/o026_scripts/fold_clock_20261018/extension/common_root.py (4e5 cores at the model)"
+ },
+ "M.core_singles_decomposition": {
+  "area": "foldclock",
+  "edges": [
+   {
+    "kind": "generalizes",
+    "provenance": [
+     {
+      "anchor": "**`D(T) = D(U) + e_1(U)·h_2(B) − e_1(B)·e_3(U)`**",
+      "commit": "ca811451",
+      "date": "2026-10-19",
+      "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.skew_schur_shared_factor",
+    "verified_how": "the |U| = 2 case is D = (u+v) h_2(B), the clump of FC 36.1"
+   },
+   {
+    "fence": "both read the core of a configuration through its fold; M.fold_of_core is the 2-adic twist host e_3(Cbar) = F(pbar) e_1(Cbar), this is an exact identity for the window minor; not deduced",
+    "kind": "kin",
+    "to": "M.fold_of_core"
+   },
+   {
+    "kind": "uses",
+    "to": "C.peeling"
+   },
+   {
+    "kind": "uses",
+    "to": "C.pair_free"
+   }
+  ],
+  "expr": "T = A ⊔ U (A = -A the core of a antipodal pairs, U the pair-free singles, B = A^2 in mu_{N/2}):  D(T) = D(U) + e_1(U) h_2(B) - e_1(B) e_3(U),  h_2(B) = e_1(B)^2 - e_2(B);  |U| = 0: D = 0 (exact zeros);  |U| = 2: D = (u + v) h_2(B), a product (the clump);  |U| >= 3: no factorisation",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "any T in mu_N (N a 2-power), any ring; model window minor e_2e_3 - e_1e_4. The core enters only through its first two moments at conductor N/2",
+  "kind": "IDENTITY",
+  "payoff": "Reduces (H) to a statement about the two-moment images of cores against the parameters of the singles; the vocabulary of FC 66-80.",
+  "provenance": [
+   {
+    "anchor": "**`D(T) = D(U) + e_1(U)·h_2(B) − e_1(B)·e_3(U)`**",
+    "commit": "ca811451",
+    "date": "2026-10-19",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "A": {
+    "range": "a pairs",
+    "role": "core: the antipodal pairs of T"
+   },
+   "B": {
+    "range": "subset of mu_{N/2}",
+    "role": "fold-down of the core, one square per pair"
+   },
+   "D": "O.horizon_window_minor",
+   "T": "O.T",
+   "U": {
+    "range": "|U| = h - 2a",
+    "role": "singles: the pair-free part"
+   }
+  },
+  "verified_how": "harness notes/o026_scripts/fold_clock_20261018/coresingles/core_singles.py: identity on 700 random hole sets at three primes, conductors 32 and 256"
+ },
+ "M.coset_assembly_test_vectors": {
+  "area": "foldclock",
+  "edges": [
+   {
+    "kind": "derives-from",
+    "provenance": [
+     {
+      "anchor": "*three singles at half weight* gives `y^{2n−3}(1+y)^3`, `1 ≠ 0`, so **at most two free singles**",
+      "commit": "7e28bf11",
+      "date": "2026-10-20",
+      "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.subtorus_criterion",
+    "verified_how": "the criterion applied to coset patterns (Q_s = 1 + y^s, Q_2s = y^s)"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "7e28bf11",
+    "file": "notes/o026_scripts/fold_clock_20261018/exact/coset_assemblies.py",
+    "kind": "COMPUTATION",
+    "measures": "coset assemblies of the true minor passing the criterion, every binary partition of t into coset sizes and every (j, k)",
+    "null": "none (exhaustive over binary partitions)",
+    "scale": "t = 14 (conductor 32), windows n = 2..6; the prize size t = 126 (25 510 partitions) was started and its line never appended",
+    "verdict": "exactly eight assemblies pass, the same at every window: the all-pairs and its mu_4/mu_8 coarsenings, and {1^2,4^3}, {1^2,4,8} -- the pairing and two-singles families of framework 389"
+   }
+  ],
+  "expr": "assembly of cosets with counts n_s (sum s n_s = t):  D ≡ 0 iff for every j_s <= n_s at half weight and k_s <= n_s - j_s at full weight with sum s j_s + 2 sum s k_s = a + b:  W_j(a - K) = W_j(a - delta - K), K = sum s k_s, W_j(X) = [y^X] prod_s (1 + y^s)^{j_s};  true minor (2n, 2n-3, 4): a free single and a free pair never coexist ([y^{2n}] = 1 != 0), at most two free singles, a single with a mu_4-coset allowed",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "coset assemblies, true minor, whenever the rest can supply K (true in the bulk); the mixed-condition correction of 85.1 does not affect these negatives",
+  "kind": "EQUATION",
+  "provenance": [
+   {
+    "anchor": "*three singles at half weight* gives `y^{2n−3}(1+y)^3`, `1 ≠ 0`, so **at most two free singles**",
+    "commit": "7e28bf11",
+    "date": "2026-10-20",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "D": "O.true_horizon_minor",
+   "W_j": {
+    "range": "non-negative integer",
+    "role": "extended-Pascal count of sums of distinct coset sizes"
+   },
+   "n_s": {
+    "range": "sum s n_s = t",
+    "role": "number of mu_s-cosets in the assembly"
+   }
+  },
+  "verified_how": "on the page (criterion applied); coset table at the model by exact/coset_assemblies.py"
+ },
+ "M.crystal_prime_theorem": {
+  "area": "foldclock",
+  "edges": [
+   {
+    "fence": "dirt (accidental zeros) is purely modular; at a crystal prime it vanishes identically for bounded height; not deduced",
+    "kind": "kin",
+    "to": "K.lattice.dirt_is_modular"
+   },
+   {
+    "kind": "uses",
+    "to": "C.kummer"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "aa1eb02d",
+    "file": "notes/o026_scripts/fold_clock_20261018/genfermat/genfermat_theorem.py",
+    "kind": "COMPUTATION",
+    "measures": "accidents of the window minor at generalised Fermat primes, and the coefficient height of the minors",
+    "null": "none (exact claims)",
+    "scale": "conductor 16: 110 primes y^8 + 1, y < 3000, all hole sets; conductor 32: y = 47 146 (249 bits), 20 000 hole sets; conductor 256: 20 000 hole sets for the height",
+    "verdict": "zero accidents at every tested crystal prime (including two with y <= B); sampled height 2^14.9 at the prize slice (genfermat/height_256.py, 4 min)"
+   }
+  ],
+  "expr": "N = 2^n, p = y^{N/2} + 1 prime (y >= 2), alpha = sum_{j<N/2} c_j zeta_N^j with |c_j| < y:  alpha in p = (zeta - y)  iff  alpha = 0  (|sum c_j y^j| < p, then base-y digit uniqueness);  corollary: for a family of coefficient height B and y > B the accidents at p are exactly the exact zeros at every conductor dividing N;  prize: B(256,126) >= 2^14.9 sampled, <= 2^31.8 proved, so crystal needs p of 1 903 (heuristic) to 4 096 (proved) bits; r has 254.86/128 = 1.99 bits per antipodal pair: 13-30 bits per pair below the crystal line",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "p = y^{N/2} + 1 prime; the family's coefficients below y. 'Kummer at base y': the exact half's digit uniqueness at 2 transported to p, possible iff log2 y > log2 B. NOT the BLS family (conductor 12; at conductor 256 r is a gas, not a crystal)",
+  "kind": "EQUATION",
+  "payoff": "Above the crystal line the field half IS the exact half (one theorem); below it the digits overflow and the count becomes the random model -- the crystal/gas transition located at log2 y = log2 B.",
+  "provenance": [
+   {
+    "anchor": "**62.2 Theorem (crystal primes) `[P]`.**",
+    "commit": "aa1eb02d",
+    "date": "2026-10-19",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   },
+   {
+    "anchor": "sampled height `B ≥ 29 843 = 2^{14.9}` over `20 000` hole sets",
+    "commit": "aa1eb02d",
+    "date": "2026-10-19",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "B": {
+    "range": "2^14.9..2^31.8 for the horizon minors",
+    "role": "coefficient height of the family"
+   },
+   "alpha": {
+    "range": "coefficients |c_j| < y",
+    "role": "cyclotomic integer in the power basis"
+   },
+   "p": "O.crystal_prime",
+   "y": {
+    "range": "y >= 2",
+    "role": "base of the generalised Fermat prime"
+   }
+  },
+  "verified_how": "proof on the page (two lines); harnesses genfermat/genfermat_theorem.py (20 s) and genfermat/height_256.py (4 min)"
+ },
+ "M.descent_lemma_cores": {
+  "area": "foldclock",
+  "edges": [],
+  "expr": "Z(p) <= (2/h) #{T_0 : Phi(T_0) in p} + ((N - h + 1)/h) #{degenerate cores};  hence (H) follows from a square-root discrepancy for Phi over cores with constant 2^6.2 (#{Phi in p} <= (h/2) 2^w = 2^132 vs sqrt(#cores) = 2^125.8), or from the collision count of Phi within 2^15.7 of random (needed 2^248.0, random 2^232.3) -- against 2^0.2 and 2^3.6 for the minor itself",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "horizon slice, any prime; each zero has h cores and each non-degenerate core carries at most two zeros. Descending two points buys less (5.1 bits): one point is optimal",
+  "kind": "INEQUALITY",
+  "payoff": "The last exact move of the field-half attack: (H) becomes a statement with 6 bits (count) or 16 bits (energy) of room about one weight-4N rotation-invariant element per core.",
+  "provenance": [
+   {
+    "anchor": "> `Z(𝔭) ≤ \\dfrac{2}{h}\\,\\#\\{T_0 : Φ(T_0) ∈ 𝔭\\} + \\dfrac{N − h + 1}{h}\\,\\#\\{\\text{degenerate cores}\\}`.",
+    "commit": "e42c111f",
+    "date": "2026-10-19",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "N": {
+    "range": "N = 2^n; 256 at the prize horizon",
+    "role": "polygon order"
+   },
+   "Phi": {
+    "range": "Z[zeta_N]",
+    "role": "Lucas element of a core (M.lucas_form_of_extension)"
+   },
+   "Z(p)": {
+    "range": "integer",
+    "role": "zeros of the minor mod p on the slice"
+   },
+   "h": {
+    "range": "h = N/2 - 2 = 126 at the prize",
+    "role": "hole-set size"
+   }
+  },
+  "verified_how": "on the page (counting through the extension quadratic and the off-diagonal inequality)"
+ },
+ "M.energy_route_room_diagonal_omitted": {
+  "area": "foldclock",
+  "expr": "[RETRACTED as derived] acc <= kappa sqrt(sum_v hbar(v)^2) with random collisions sum hbar^2 = |Xbar|^2/r (diagonal dropped) gives acc <= |X|/sqrt(r) = 2^124.1: '1.9 bits of room' under the weak form's 2^126 (fold-clock 43.2; reused as the 3.8-bit second-moment step of 51.2(c) and the 'most elementary proof' of 51.4)",
+  "holds_in": [
+   "G.prize_deployed"
+  ],
+  "holds_when": "horizon, kappa = 70, |X| = 2^251.6 < r (sparse histogram, where the diagonal dominates)",
+  "killed_by": "581fec06",
+  "kind": "INEQUALITY",
+  "provenance": [
+   {
+    "commit": "4ca8b1b4",
+    "date": "2026-10-19",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   },
+   {
+    "anchor": "the room claimed here is wrong, the diagonal of the collision count was omitted",
+    "commit": "581fec06",
+    "date": "2026-10-19",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   },
+   {
+    "anchor": "**52.1 Retraction `[X]` of the room claimed in 43.2, 51.2(c) and 51.4.**",
+    "commit": "581fec06",
+    "date": "2026-10-19",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "REFUTED",
+  "status": "PROVED",
+  "superseded_by": "M.offdiagonal_energy_bound",
+  "symbols": {
+   "acc": {
+    "range": "non-negative integer",
+    "role": "accident count #{T in X minus Z_0 : D(T) in p} (exact zeros Z_0 excluded)"
+   },
+   "hbar": {
+    "range": "integers",
+    "role": "class histogram"
+   },
+   "kappa": {
+    "range": "70",
+    "role": "exact-collision classes"
+   }
+  },
+  "verified_how": "retraction on the page (52.1), itself corrected by 67.1",
+  "why_closed": "Fold-clock 52.1 (581fec06): the diagonal |Xbar| of the collision count was omitted; kept, the bound is sqrt(kappa|X|) = 2^128.9, 2.9 bits short, and 52.1 declared the energy route dead. 67.1 (827e09c2) corrected 52.1 in turn: the diagonal must be SUBTRACTED, acc <= kappa(sqrt(Coll) + 1) = 2^124.2 under random collisions. 43.2 was right in conclusion and wrong in derivation and stays [X] as written. HEAD form: M.offdiagonal_energy_bound and Q.collision_statement_C12."
+ },
+ "M.exact_rank_one_locus_is_antipodal": {
+  "area": "foldclock",
+  "edges": [],
+  "expr": "Z(D_1, D_2) = Z(D_1) = {antipodal unions} on the horizon slice (D_1 = e_2e_3 - e_1e_4, D_2 = e_3e_4 - e_2e_5: the rank-one locus of [[e_1,e_2,e_3],[e_3,e_4,e_5]]);  syzygy e_3 D_1 + e_1 D_2 = -e_2(e_1e_5 - e_3^2);  small-element criterion: if I_T = (D_1(T), D_2(T)) contains a nonzero element of norm < P_0 no prime of norm >= P_0 divides I_T",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "horizon slice, characteristic zero (pairing lemma): the second condition adds no exact zeros, so the codimension-two rate 1/p^2 has its exact half for free. No formal elimination produces a near-unit Bezout certificate I_T = (1); that is the pair statement itself",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "anchor": "`Z(D_1, D_2) = Z(D_1) = \\{\\text{antipodal unions}\\}`",
+    "commit": "48be3f0d",
+    "date": "2026-10-19",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "D_1": "O.horizon_window_minor",
+   "D_2": {
+    "range": "Z[zeta_N]",
+    "role": "second window minor"
+   },
+   "I_T": {
+    "range": "ideal of Z[zeta_N]",
+    "role": "ideal of the two minors"
+   }
+  },
+  "verified_how": "on the page (both minors are odd in the odd elementary functions; pairing lemma)"
+ },
+ "M.extension_schwartz_zippel_bound": {
+  "area": "foldclock",
+  "edges": [],
+  "expr": "Z(p) <= (2/(N - h + 1)) |X| + ((N - h - 1)/h) #{degenerate cores},  every field, every prime;  at the prize 2|X|/131 = 2^245.6 plus the degenerate term: 6 bits below the trivial |X|",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "counting (core, accidental extension) incidences, each zero counted h times; field-free one-variable Schwartz-Zippel (degree 2 over 131 points). The best unconditional configuration count at r the note proves; the line polynomial method of the peel note (2^131.2 vs 2^126.857) does better",
+  "kind": "INEQUALITY",
+  "payoff": "Unconditional but far from the budget: the gap between 2/131 and 2^-125.6 is exactly (H).",
+  "provenance": [
+   {
+    "anchor": "The unconditional field-free bound, and what it is",
+    "commit": "93349016",
+    "date": "2026-10-19",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "N": {
+    "range": "N = 2^n; 256 at the prize horizon",
+    "role": "polygon order"
+   },
+   "X": {
+    "range": "|X| = C(256,126) = 2^251.6 at the prize",
+    "role": "the slice: hole sets T of mu_N with |T| = h = N/2 - 2"
+   },
+   "Z(p)": {
+    "range": "integer",
+    "role": "number of zeros of the minor mod p on the slice"
+   },
+   "h": {
+    "range": "h = N/2 - 2 = 126 at the prize",
+    "role": "hole-set size"
+   }
+  },
+  "verified_how": "on the page (counting argument from the extension quadratic)"
+ },
+ "M.fermat_prime_first_moment_exact": {
+  "area": "foldclock",
+  "edges": [
+   {
+    "kind": "specializes",
+    "provenance": [
+     {
+      "anchor": "**62.2 Theorem (crystal primes) `[P]`.**",
+      "commit": "aa1eb02d",
+      "date": "2026-10-19",
+      "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.crystal_prime_theorem",
+    "verified_how": "the crystal theorem with y = 2 and coefficient height B = 1 (binary uniqueness), as 62.2 states"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "4550e527",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md",
+    "kind": "COMPUTATION",
+    "measures": "residue classes of p_1 and the quadric's zero count at 65537",
+    "null": "random |X'|/p = 7 193 per class",
+    "scale": "all 471 435 600 hole sets of size 14 of mu_32 (Rust gelfond_65537.rs, acc_count_c32)",
+    "verdict": "class 0 = exactly the 11 440 antipodal unions (15 sigma deficit); classes chi^2/dof 13.7 (digital carries); quadric 18 480 = 11 440 + 7 040 vs 7 193 (random)"
+   }
+  ],
+  "expr": "p = 2^{N/2} + 1 prime, mu_N = {2^j}:  p_1(T) = A + 2^{N/2} B = A - B mod p (A, B < 2^{N/2} the halves of the binary integer n_T), so p_1(T) = 0 mod p iff A = B iff T is an antipodal union: ZERO accidents;  at 65537 (N = 32, h = 14): 11 440 zeros = exactly the antipodal unions vs random 7 193 extra; the quadric at the same prime is random (18 480 = 11 440 + 7 040)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "Fermat primes with the polygon = <2> (3, 5, 17, 257, 65537); at 641 | 2^32 + 1 the halves are 32-bit and the hyperplane is not exceptional. Makes (G0) false for linear V at Fermat primes (fewer zeros than random)",
+  "kind": "EQUATION",
+  "payoff": "Cleanest demonstration that linear data can be a solved digital problem while the weight-5 hypersurface stays random: the heart of the problem is the nonlinearity, not the prime.",
+  "provenance": [
+   {
+    "anchor": "Then `p_1(T) ≡ 0 mod p` iff `A = B` (as `|A − B| < p`), iff `T` is an antipodal union.",
+    "commit": "4550e527",
+    "date": "2026-10-19",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   },
+   {
+    "anchor": "So **(G0) is false for linear `V` at the Fermat primes**, a finite, explained family",
+    "commit": "89515df2",
+    "date": "2026-10-19",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "N": {
+    "range": "N = 2^n; 256 at the prize horizon",
+    "role": "polygon order"
+   },
+   "T": "O.T",
+   "p": "O.crystal_prime"
+  },
+  "verified_how": "proof on the page; exhaustive Rust enumeration at conductor 32"
+ },
+ "M.first_moment_ternary_reduction": {
+  "area": "foldclock",
+  "edges": [
+   {
+    "fence": "the same antipodal pairing sends 4^{n/2} subsets to 3^{n/2} ternary values; not deduced",
+    "kind": "kin",
+    "to": "M.ternary_is_binary_through_the_involution"
+   },
+   {
+    "fence": "that is the unweighted ternary zero count as an orthogonality product; this is the subset count with weights 2^{128-|S|}; same objects, different weighting",
+    "kind": "kin",
+    "to": "M.accident_count_orthogonality"
+   }
+  ],
+  "expr": "#{T in mu_256 : sum_{y in T} y = 0 mod p} = sum_S 2^{128 - |S|} Z(S),  Z(S) = #{eps in {+-1}^S : sum_{i in S} eps_i omega^i = 0 mod p};  Z(empty) = 1 gives the 2^128 antipodal unions (exact zeros: the zeta^i, i < 128, are a Z-basis);  every other term is a nonzero ternary vector c = sum eps_i zeta^i in p supported on the half-system i < 128",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "any admissible prime; first moment, and every ODD moment (y -> y^k permutes mu_N and preserves pairs); every slice |T| = h inherits it. The weak form (<= 2^126 accidental) fails only on a 2^160-fold excess of ternary vectors over the random count C(128,s)2^s/p",
+  "kind": "IDENTITY",
+  "payoff": "Converts the linear statistic's accident count into the ternary-vector-in-ideal question (TIV on the half-system).",
+  "provenance": [
+   {
+    "anchor": "and `Z(∅) = 1` gives the `2^{128}` antipodal unions",
+    "commit": "9cd8b2b6",
+    "date": "2026-10-19",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "S": {
+    "range": "subset of the 128 pairs",
+    "role": "set of antipodal pairs contributing one point"
+   },
+   "T": "O.T",
+   "p": {
+    "range": "p = 1 mod N; p_r above the BLS12-381 scalar r",
+    "role": "degree-one prime ideal (p, zeta_N - omega) above an admissible prime p"
+   }
+  },
+  "verified_how": "on the page; checked at N = 16 by two independent exact counts in experiments/o026uf_strong_linear_theorem.py"
+ },
+ "M.height_excess_conserved_under_fold": {
+  "area": "foldclock",
+  "edges": [
+   {
+    "kind": "uses",
+    "to": "M.lambda1"
+   },
+   {
+    "fence": "the norm route saturates; conservation of excess says it saturates at every level by the same amount",
+    "kind": "kin",
+    "to": "K.lattice.norm_route_saturated"
+   }
+  ],
+  "expr": "the primes above r form a tower p_{2^k} = p_{2^{k+1}} ∩ Z[zeta_{2^k}] (lattices of covolume r in Z^{phi(2^k)}), relative norm a -> a sigma(a) (sigma: zeta -> -zeta) is the fold on the prime, minima obey lambda_k ~ lambda_{k+1}^2;  excess X_k = phi(2^k)(log2 H - log2 lambda_k) is CONSERVED, X_{k-1} = X_k (height squares, minimum squares, dimension halves);  horizon X = 128(117 - 2) ~ 14 700 bits = conductor 16's 8(1872 - 32)",
+  "holds_in": [
+   "G.prize_deployed"
+  ],
+  "holds_when": "obstruction values of height H at level 2^k, fold tower of primes above r. The height method works exactly when X < 0 (atoms of conductor <= 16 and polygon differences); the only way to make X negative is a low-rank sublattice with a small box, as (star') did at rank 84. Not to be confused with fold-clock 10.1, also called 'conservation of excess' there: a death at level L costs 255(L/128 - 1) bits against ~L bits of configurations, so cost meets entropy only at the horizon (random-model accounting)",
+  "kind": "EQUATION",
+  "payoff": "Why height and lattice-norm methods fail equally at every level of the tower.",
+  "provenance": [
+   {
+    "anchor": "**Conservation.** Under one fold the height squares (`log H` doubles)",
+    "commit": "285748c4",
+    "date": "2026-10-19",
+    "file": "notes/PER_PRIME_PASCAL_FOLD_20261018.md"
+   },
+   {
+    "anchor": "A death at a middle level `L` costs `255·(L/128 − 1)` bits against",
+    "commit": "285748c4",
+    "date": "2026-10-19",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "H": {
+    "range": "2^117 per embedding at the horizon",
+    "role": "height of the obstruction values"
+   },
+   "X_k": {
+    "range": "bits",
+    "role": "height excess at level 2^k"
+   },
+   "lambda_k": {
+    "range": "~ r^{1/2^{k-1}}",
+    "role": "Gaussian first minimum of p_{2^k}"
+   }
+  },
+  "verified_how": "on the page; the two numbers agree to rounding (14 700 vs 8 x 1840 = 14 720)"
+ },
+ "M.horizon_minor_rank_four_quadric": {
+  "area": "foldclock",
+  "edges": [
+   {
+    "fence": "the Hankel/Prony rank-drop forms of a gap; here the rank drop of the 2x2 window; same rank-one condition, not deduced",
+    "kind": "kin",
+    "to": "K.combinatorics.a_gap_has_four_equivalent_forms_and_none_counts"
+   }
+  ],
+  "expr": "rung 2, one window: D(T) = L_1(Lambda_T) L_4(Lambda_T) - L_2(Lambda_T) L_3(Lambda_T), Lambda_T(z) = prod_{x in T}(1 + xz), L_1, L_2 (resp. L_3, L_4) the window syndrome functionals of u (resp. w), LINEAR in the coefficient vector e(T) of the locator: a rank-four quadric in locator space (for the monomial line, the determinant of the window [[e_1,e_2],[e_3,e_4]]);  census <= #{T : phi(Lambda_T) = psi(Lambda_T)}, phi = -L_1/L_3, psi = -L_2/L_4;  e(T ∪ {y}) = (I + yS) e(T), a product of commuting matrices",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "horizon rung 2, any line; an accident is a rank drop of the 2x2 window mod p, i.e. (e_3, e_4) = lambda (e_1, e_2) for some lambda in P^1(F_p): a pencil of r+1 planes in F_r^4 through the Boolean image. All rung-a minors are rank-four quadrics on one four-dimensional row space",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "anchor": "`D(T) = L_1(Λ_T)L_4(Λ_T) − L_2(Λ_T)L_3(Λ_T)`,",
+    "commit": "285748c4",
+    "date": "2026-10-19",
+    "file": "notes/RATIO_FUNCTION_20261018.md"
+   },
+   {
+    "anchor": "`D(T) = e_2e_3 − e_1e_4` is the determinant of the `2×2` window",
+    "commit": "a2386ac8",
+    "date": "2026-10-19",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   },
+   {
+    "anchor": "The phrase \"four-term sparse polynomial on the subgroup\" (14.4, 15.3, 20.3,",
+    "commit": "d7c70cc9",
+    "date": "2026-10-19",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "D": "O.horizon_window_minor",
+   "L_i": {
+    "range": "linear forms on e(T)",
+    "role": "window syndrome functionals"
+   },
+   "T": "O.T"
+  },
+  "verified_how": "on the page (ratio note 3, reaffirmed by its 8; fold-clock 24.1 and 58.6)"
+ },
+ "M.incidence_form_of_H": {
+  "area": "foldclock",
+  "edges": [
+   {
+    "kind": "uses",
+    "to": "C.incidence"
+   }
+  ],
+  "expr": "M(B) = (e_1(B), h_2(B)) in F_p^2 (the core's fold-down moment image), L_U: e_1(U) q - e_3(U) e + D(U) = 0 (the singles' line):  accident(T) iff M(B) in L_U;  (H) iff sum_a I(P_a, L_a) <= sqrt|X|  (point multisets P_a <= 2^124, line families L_a ~ 2^150 at the bulk a ~ 31; random |P_a||L_a|/p ~ 2^3)",
+  "holds_in": [
+   "G.prize_deployed"
+  ],
+  "holds_when": "horizon N = 256, any prime. Finite-field Szemeredi-Trotter (Stevens-de Zeeuw, (|P||L|)^{11/15}) gives 2^184 against 2^126 needed: polynomial savings where square root is needed; averaged over all (alpha, beta) in F_p^2 the count is exactly |P_a|/p",
+  "kind": "EQUATION",
+  "provenance": [
+   {
+    "anchor": "> **accident**`(T)` ⟺ `M(B) ∈ L_U`, and `(H)` ⟺ `Σ_a I(P_a, L_a) ≤ \\sqrt{|X|}`,",
+    "commit": "ca811451",
+    "date": "2026-10-19",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "I": {
+    "range": "integer",
+    "role": "point-line incidence count"
+   },
+   "L_U": {
+    "range": "line in F_p^2",
+    "role": "line of the singles"
+   },
+   "M(B)": {
+    "range": "F_p^2",
+    "role": "moment image of the core"
+   }
+  },
+  "verified_how": "on the page (from the core-singles decomposition)"
+ },
+ "M.jacobi_sums_generate_p_r": {
+  "area": "foldclock",
+  "edges": [
+   {
+    "kind": "uses",
+    "to": "L.aubry_langevin_stickelberger_p2"
+   }
+  ],
+  "expr": "p_r = (J(chi, chi^i))_i: the prime of Z[zeta_256] above r is generated by Jacobi sums of order 256 (21 of them already intersect to {1});  Stickelberger: (J(chi^a, chi^b)) = prod_{t in S(a,b)} p^(t), S(a,b) = {t odd : <ta/256> + <tb/256> < 1} (Jacobi-sum valuations at a degree-one prime are carries);  each generator has coefficient norm sqrt r = 2^127.4",
+  "holds_in": [
+   "G.prize_deployed"
+  ],
+  "holds_when": "r the BLS12-381 scalar; conductor 256 (the support intersection is {1} at every conductor 8..256). A description of the prime, not a decision procedure: generators are 2^117 times longer than a ternary vector and 2^92 times longer than a minor",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "anchor": "**`𝔭_r = (J(χ,χ^i))_{i}`: the prime above `r` is the ideal generated by Jacobi sums of order `256`**",
+    "commit": "9b511846",
+    "date": "2026-10-19",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   },
+   {
+    "anchor": "(`2 + 6 + 14 + 30 + 62 + 126 + 254 = 494` entries), each certified `J·J̄ = r` in `Z[ζ_N]`, total 14 100 s.",
+    "commit": "61aad132",
+    "date": "2026-10-19",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "chi": {
+    "range": "fixed generator",
+    "role": "character of order 256 of F_r^x"
+   },
+   "r": {
+    "range": "log2 r = 254.86, 2^32 || r - 1",
+    "role": "the BLS12-381 scalar field prime"
+   }
+  },
+  "verified_how": "harness notes/o026_scripts/fold_clock_20261018/jacobi/prime_generated_by_jacobi.py (10 s) on the table jacobi_table_r.json (494 Jacobi sums of 2-power order of F_r, each certified J conj(J) = r; computed by LIP/LLL/BKZ in 14 100 s; diagonals pinned exactly in fold-clock 30.1)"
+ },
+ "M.leading_term_lemma": {
+  "area": "foldclock",
+  "edges": [
+   {
+    "fence": "both are tropical/face arguments for a Laurent polynomial vanishing on a torsion coset; that for the reflection certificate Phi_{n_1}, this for Hurwitz minors D_n; not deduced",
+    "kind": "kin",
+    "to": "M.newton_polytope_face_lemma"
+   },
+   {
+    "kind": "uses",
+    "to": "C.manin_mumford"
+   }
+  ],
+  "expr": "torsion coset {x_i = u_i z^{m_i}} in {D_n = 0}, generic weight w; tied groups G_j = coordinates with equal character m_i:  the two products of D_n = e_{2n}e_{2n-3} - e_{2n-4}e_{2n+1} have leading weights differing by w_(2n-3) - w_(2n+1) >= 0, so EITHER the five window positions 2n-3..2n+1 lie in one tied group G with offset r and e_r(G)e_{r-3}(G) - e_{r-4}(G)e_{r+1}(G) = 0, OR some pattern G adjacent to the window has e_a(G) = 0 with 0 < a < |G|",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "Hurwitz-type minors on torsion cosets of subtori of {D_n = 0} (Laurent frame); the recursion on patterns terminates in the base case 'classify (G, a) with e_a(G) = 0'. Reproves the pairing lemma for the model minor; the counting step (a subtorus has <= t/2 free parameters, equality only for the all-antipodal assembly) is sketched, not proved",
+  "kind": "EQUATION",
+  "payoff": "Reduces the subtorus classification of the true minor's hypersurface to patterns smaller than the configuration.",
+  "provenance": [
+   {
+    "anchor": "equality iff the five positions `2n−3, …, 2n+1` lie in one tied group `G`",
+    "commit": "1ba162ac",
+    "date": "2026-10-20",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "D_n": "O.true_horizon_minor",
+   "G": {
+    "range": "subset of mu_N",
+    "role": "tied group / pattern, up to scale"
+   },
+   "w": {
+    "range": "R^d",
+    "role": "generic weight on the coset's characters"
+   }
+  },
+  "verified_how": "on the page (concavity of the top-k weight sum); fold-clock 81.5: 'not finished: the base lemma is stated, the counting step sketched'"
+ },
+ "M.lucas_form_of_extension": {
+  "area": "foldclock",
+  "edges": [
+   {
+    "kind": "uses",
+    "to": "C.lucas_lehmer_fold"
+   }
+  ],
+  "expr": "Phi(T_0) := D^N + B^N - W_N in Z[zeta_N], W_1 = -A, W_{2k} = W_k^2 - 2(BD)^k (W_N after n = log2 N doublings);  T_0 has an extension in mu_N iff Phi(T_0) in p  (Res_x(x^N - 1, Bx^2 + Ax + D) = B^N (x_+^N - 1)(x_-^N - 1));  Dickson form W_N = B^N D_N(-A/B, D/B)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "exact for any field; membership in the 2-power polygon is n squarings of the root (the fold clock acting on the root instead of the configuration)",
+  "kind": "IDENTITY",
+  "payoff": "(H) as an orbit statement for the squaring map on one explicit element per core: #{T_0 : Phi(T_0) in p} <~ h 2^w.",
+  "provenance": [
+   {
+    "anchor": "> **`Φ(T_0) := D^N + B^N − W_N ∈ Z[ζ_N]`, `W_N` obtained from `−A` by `n = \\log_2 N` doublings",
+    "commit": "38b5c020",
+    "date": "2026-10-19",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "A": {
+    "range": "Z[zeta_N]",
+    "role": "e_2^2 - e_4 of the core"
+   },
+   "B": {
+    "range": "Z[zeta_N]",
+    "role": "e_1e_2 - e_3 of the core"
+   },
+   "D": "O.horizon_window_minor",
+   "N": {
+    "range": "N = 2^n; 256 at the prize horizon",
+    "role": "polygon order"
+   },
+   "Phi": {
+    "range": "Z[zeta_N], rotation-invariant (A, B, D scale by omega^4, omega^3, omega^5)",
+    "role": "Lucas element of a core"
+   }
+  },
+  "verified_how": "harness notes/o026_scripts/fold_clock_20261018/extension/lucas_form.py: exact agreement on 2e5 cores at the model"
+ },
+ "M.mass_theorem_horizon_average": {
+  "area": "foldclock",
+  "edges": [
+   {
+    "kind": "uses",
+    "to": "C.markov_prime_counting"
+   },
+   {
+    "kind": "refines",
+    "provenance": [
+     {
+      "anchor": "(1/128) Σ_{T ∉ Z_0} log₂ N(D(T)) / 252 ≤ 2^{251.59}",
+      "commit": "285748c4",
+      "date": "2026-10-19",
+      "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.almost_all_primes_is_per_pencil_at_level_256",
+    "verified_how": "fold-clock 12.2 is framework 288 with the hole-set count C(256,126) in place of 2^256 and the orbit reading: exceptional fraction 2^-103.8 (2^-63 over monomial pencils) against 2^-93.5 (2^-53.5)"
+   }
+  ],
+  "expr": "fixed integer pencil over Z[zeta_256], W = [2^252, 2^256) (2^229.43 primes = 1 mod 256):  sum_{p in W} acc_exc(p) = (1/128) sum_{T not in Z_0} #{p : Np in W, p | D(T)} <= (1/128) sum_T log2 N(D(T))/252 <= 2^251.59  (log2 N(D(T)) <= 31 407);  mean acc_exc <= 2^22.2, fraction with acc_exc >= 2^126 <= 2^-103.8 (< 2^-63 over all < 2^40 monomial pencils at once);  parametric: fraction <= 2^{log2|X| + log2 H - log2 m - log2 log2 P_0 - w - log2 Pi}, nontrivial iff log2|X| + log2 H < w + log2 Pi + 15, at the answer point ~2^{-b/2 + d + O(log b)}: needs b > 2d",
+  "holds_in": [
+   "G.prize_deployed"
+  ],
+  "holds_when": "the HORIZON level only (256, one minor per configuration): levels >= 512 need two-minor coprimality (fold-clock 54.1 corrects 23.2 and 39.2), and (L1) for general lines is not covered (12.4). A fixed pencil over Z[zeta_N]; averaged over primes, never at a named prime",
+  "kind": "INEQUALITY",
+  "payoff": "The only field-half statement with the prize's numbers that is a theorem: safe at all but a 2^-63 fraction of admissible primes; the random-prime protocol corollary, at the horizon level only.",
+  "provenance": [
+   {
+    "anchor": "(1/128) Σ_{T ∉ Z_0} log₂ N(D(T)) / 252 ≤ 2^{251.59}",
+    "commit": "285748c4",
+    "date": "2026-10-19",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   },
+   {
+    "anchor": "`Σ_{p ∈ window} acc_exc(p) ≤ |X|·H/(m·log₂ P_0)`",
+    "commit": "5e99febf",
+    "date": "2026-10-19",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   },
+   {
+    "anchor": "12.2 covers the horizon level (256, one minor per configuration) only",
+    "commit": "9fd88aa3",
+    "date": "2026-10-19",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "D": "O.horizon_window_minor",
+   "H": {
+    "range": "<= 2^14.9",
+    "role": "height log2 N(D(T))"
+   },
+   "W": {
+    "range": "[2^252, 2^256)",
+    "role": "prime window"
+   },
+   "acc_exc": {
+    "range": "integer",
+    "role": "accidents beyond the exact zeros at p"
+   }
+  },
+  "verified_how": "on the page (divisor bound + Markov); no harness (fold-clock 12.6 proposes one). The note calls it framework 288 with C(256,126) in place of 2^256"
+ },
+ "M.minor_as_subset_sum_of_rank_one_matrices": {
+  "area": "foldclock",
+  "expr": "[RETRACTED] D(E) = det sum_{x in E} g(x), g(x) = (U(x), W(x))^T ⊗ (x^t, x^{t+1}) in F_r^{2x2}: the horizon census as the number of h-subsets of the polygon whose sum of rank-one matrices is singular (subset sums of N' vectors of F_r^4 landing on the cone ad = bc), with the cone's Fourier transform on F_r^4 and a 'linear subset-sum Weyl sum'",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "would need the window functionals additive over the points of a hole set, which the code's Lagrange-weighted syndromes are not",
+  "killed_by": "285748c4",
+  "kind": "EQUATION",
+  "provenance": [
+   {
+    "anchor": "the number of `h`-subsets of the polygon whose sum of the rank-one matrices `g(x)` is singular**",
+    "commit": "285748c4",
+    "date": "2026-10-19",
+    "file": "notes/RATIO_FUNCTION_20261018.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "REFUTED",
+  "status": "DERIV",
+  "symbols": {
+   "E": {
+    "range": "subset of mu_256",
+    "role": "h-subset of the polygon"
+   },
+   "g(x)": {
+    "range": "F_r^{2x2}",
+    "role": "rank-one matrix per polygon point"
+   }
+  },
+  "verified_how": "retraction on the page (ratio note 8); the Jensen remark of the same section survives in fold-clock 58.5",
+  "why_closed": "Ratio note 8 (same commit): the annihilator of the code on S carries Lagrange weights w_S(x) = x Lambda_T(x)/n, so the window functionals are linear in the locator coefficients e(T), not additive over the points of S; the minor is a quadric in the locator (M.horizon_minor_rank_four_quadric). The same plain-power-sum error was retracted twice more: the ternary-kernel lemma of fold-clock 10.7(ii) (10.8; a full mu_4-coset swap changed the minor in 300/300 trials) and the 'four-term sparse polynomial on the subgroup' (fold-clock 24.1)."
+ },
+ "M.minor_is_a_polynomial_in_four_power_sums": {
+  "area": "foldclock",
+  "edges": [
+   {
+    "fence": "both express the window through moments of the configuration; M.window_moments is the generating identity for locators of subsets, this is the abelianised minor; not deduced",
+    "kind": "kin",
+    "to": "M.window_moments"
+   },
+   {
+    "kind": "uses",
+    "to": "C.mahler_moments"
+   }
+  ],
+  "expr": "D(T) = F(p_1(T), ..., p_{B+1}(T)) for a fixed polynomial F, weighted-homogeneous of weight A+B+1 (p_k of weight k; rotation T -> cT scales D by c^{A+B+1});  at the horizon window B+1 = 4, weight 5, and p_5 is absent because chi^(2,2,1)(5-cycle) = 0;  the power sums p_k(T) = sum_{y in T} y^k are LINEAR in the indicator of T",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "monomial pencil, rung 2, window near the low-degree end (reciprocity e_j <-> e_{h-j} handles the high end); any prime or characteristic zero. The unipotent group {1 + a_1 z + ... + a_{B+1} z^{B+1}} mod z^{B+2} is abelian with logarithm log Lambda_T = sum (-1)^{k+1} p_k z^k / k",
+  "kind": "IDENTITY",
+  "payoff": "The correct replacement of the withdrawn 'four-term sparse polynomial': the accident count is the number of hole sets whose first four moments lie on a weight-5 hypersurface -- the moment map used through FC 26-85.",
+  "provenance": [
+   {
+    "anchor": "`D(T) = F(p_1(T), …, p_{B+1}(T))` for a fixed polynomial `F`, weighted-homogeneous of weight `A + B + 1`",
+    "commit": "214eb18a",
+    "date": "2026-10-19",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "D": "O.horizon_window_minor",
+   "F": {
+    "range": "weighted-homogeneous, weight 5 at the window",
+    "role": "fixed integer polynomial"
+   },
+   "T": "O.T",
+   "p_k": {
+    "range": "k <= B+1 = 4",
+    "role": "power sum of the hole set"
+   }
+  },
+  "verified_how": "on the page (abelianisation of the unipotent group); checked exactly on 2000 random hole sets at p = 100129 (script not named)"
+ },
+ "M.offdiagonal_energy_bound": {
+  "area": "foldclock",
+  "edges": [
+   {
+    "kind": "supersedes",
+    "provenance": [
+     {
+      "anchor": "see 67.1: the diagonal must be subtracted, not kept",
+      "commit": "827e09c2",
+      "date": "2026-10-19",
+      "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.energy_route_room_diagonal_omitted",
+    "verified_how": "fold-clock 67.1 subtracts the diagonal the 43.2/52.1 accounting omitted or kept"
+   },
+   {
+    "kind": "refines",
+    "provenance": [
+     {
+      "anchor": "**`acc = κ·h(0) ≤ κ(\\sqrt{\\text{Coll}} + 1)`.**",
+      "commit": "827e09c2",
+      "date": "2026-10-19",
+      "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.second_moment_accident_bound",
+    "verified_how": "same Cauchy-Schwarz/collision accounting; subtracting the diagonal (h(0)(h(0)-1) <= C) and working on the kappa = 70 exact-collision classes turns sqrt(|S| + C) into kappa(sqrt(Coll) + 1), with the target (C12) at 12.1x random"
+   }
+  ],
+  "expr": "h(v) on exact-collision class representatives (kappa = 70 classes, |Xbar| = |X|/kappa = 2^245.5), Coll = sum_v h(v)(h(v) - 1) the OFF-DIAGONAL collision count:  acc = kappa h(0) <= kappa (sqrt(Coll) + 1);  random Coll = |Xbar|^2/p = 2^236.1 gives acc <= 2^124.2, 1.8 bits inside 2^126;  the budget is met iff Coll <= (2^126/kappa - 1)^2 = 2^239.7 = 12.1 |Xbar|^2/p  (C12)",
+  "holds_in": [
+   "G.prize_deployed"
+  ],
+  "holds_when": "sparse histogram |Xbar| < p (the horizon at r); exact inequality h(0)(h(0)-1) <= Coll. Corrects fold-clock 52.1, which kept the diagonal |Xbar| and landed at 2^128.9, 2.9 bits short. The model's Weyl energy is 4709.23|X'| vs random 4709.17: Coll within 1e-5 of random where 12x is needed",
+  "kind": "INEQUALITY",
+  "payoff": "Restores the second-moment route with the correct accounting: (H) (0.2 bits, one fibre) is implied by (C12) (3.6 bits of room vs random, all fibres).",
+  "provenance": [
+   {
+    "anchor": "**`acc = κ·h(0) ≤ κ(\\sqrt{\\text{Coll}} + 1)`.**",
+    "commit": "827e09c2",
+    "date": "2026-10-19",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   },
+   {
+    "anchor": "see 67.1: the diagonal must be subtracted, not kept",
+    "commit": "827e09c2",
+    "date": "2026-10-19",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "Coll": {
+    "range": "accident count of D(T) - D(T') on 2^491 ordered pairs",
+    "role": "off-diagonal collision count of the minor mod p"
+   },
+   "acc": {
+    "range": "non-negative integer",
+    "role": "accident count #{T in X minus Z_0 : D(T) in p} (exact zeros Z_0 excluded)"
+   },
+   "kappa": {
+    "range": "70 at the horizon",
+    "role": "number of exact-collision classes"
+   },
+   "p": {
+    "range": "p = 1 mod N; p_r above the BLS12-381 scalar r",
+    "role": "degree-one prime ideal (p, zeta_N - omega) above an admissible prime p"
+   }
+  },
+  "verified_how": "on the page (one inequality); model Weyl-energy measurement of fold-clock 52.1"
+ },
+ "M.one_point_extension_quadratic": {
+  "area": "foldclock",
+  "edges": [
+   {
+    "fence": "same one-point quadratic structure (B_c = -e_1(c)(Y + k) for a 4-twist); there for the pencil's twist line, here for the extension of a core; not deduced",
+    "kind": "kin",
+    "to": "M.reflection_twist_line"
+   },
+   {
+    "kind": "uses",
+    "to": "C.peeling"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "93349016",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md",
+    "kind": "COMPUTATION",
+    "measures": "accidental one-point extensions of random cores at the model",
+    "null": "random 380 accidental extensions plus ~920 exact (antipodal cores); random expectation of cores with two accidental extensions 0.03",
+    "scale": "conductor 32, p = 100129, 2e6 random cores x 19 extensions; identity on 38 000 (core, point) pairs",
+    "verdict": "1 267 accidental extensions; NO core with two accidental extensions, no degenerate core"
+   }
+  ],
+  "expr": "core T_0, |T_0| = h - 1, point x not in T_0:  D(T_0 ∪ x) = D(T_0) + x A(T_0) + x^2 B(T_0),  A = e_2^2 - e_4,  B = e_1e_2 - e_3;  so at most TWO accidental extensions per core unless the core is degenerate (D = A = B = 0 mod p); in characteristic zero B = D = 0 on antipodal cores and A = h_2(T_0^2); partners satisfy x_1 + x_2 = -A/B, x_1 x_2 = D(T_0)/B",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "model window minor; e_k(T_0 ∪ x) = e_k + x e_{k-1}; any field. At r sums of two polygon points are distinct residues (a support-4 vector of p_r is excluded since 4^64 < r), so a core's partner pair is unique if it exists. Pair step (fold-clock 80.1, harness pascal_fold.py): D(T ∪ {x, -x}) = D(T) - y e_3(T) + y^2 e_1(T), y = x^2, with degenerate locus e_1 = e_3 = D = 0 exactly the antipodal unions -- the exact half is the degenerate locus of the pair descent",
+  "kind": "IDENTITY",
+  "payoff": "The exact local form of (H): it holds iff the roots of the C(N, h-1) extension quadratics land in mu_N at the random rate 2(N-h+1)/p -- an algebraic function of the moments equidistributed in F_p^x/mu_N (index 2^247).",
+  "provenance": [
+   {
+    "anchor": "> **`D(T_0 ∪ x) = D(T_0) + x·A(T_0) + x^2·B(T_0)`**, `A = e_2^2 − e_4`, `B = e_1e_2 − e_3`",
+    "commit": "93349016",
+    "date": "2026-10-19",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   },
+   {
+    "anchor": "On the configuration size: `e(T ∪ y) = (I + yS)e(T)`, so `D(T ∪ y)` is a quadratic in the new point `y`",
+    "commit": "285748c4",
+    "date": "2026-10-19",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   },
+   {
+    "anchor": "> **`D(T ∪ \\{x, −x\\}) = D(T) − y·e_3(T) + y^2·e_1(T)`, `y = x^2`.**",
+    "commit": "2f9e83fb",
+    "date": "2026-10-19",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "D": "O.horizon_window_minor",
+   "T_0": {
+    "range": "subset of mu_N",
+    "role": "core of size h - 1"
+   },
+   "x": {
+    "range": "mu_N minus T_0",
+    "role": "added polygon point"
+   }
+  },
+  "verified_how": "harness notes/o026_scripts/fold_clock_20261018/extension/extension_quadratic.py (identity on 38 000 pairs; counts on 2e6 cores); first stated in FC 10.13(c) at 285748c4 without the explicit coefficients"
+ },
+ "M.orbit_level_poisson_law_at_model": {
+  "area": "foldclock",
+  "edges": [
+   {
+    "fence": "that claim warns Poisson is locally meaningless at toy scale for ternary-vector counts; this measurement is exhaustive at 4.7e8 configurations and counts orbits, not vectors -- the warning applies to extrapolating it to the prize, not to the measurement",
+    "kind": "kin",
+    "to": "K.lattice.poisson_calibration_fences_the_evidence"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "285748c4",
+    "file": "notes/o026_scripts/fold_clock_20261018/irreg/acc_count_c32.rs",
+    "kind": "COMPUTATION",
+    "measures": "exact accident counts of the model minor over all hole sets at one prime ideal per prime",
+    "null": "Poisson at the orbit level with mean |X'|/(32 p)",
+    "scale": "all 471 435 600 hole sets of size 14 of mu_32; 100 split primes near 4.70e7 and 200 in [4.7e8, 6e8]",
+    "verdict": "counts exactly 0 (74), 32 (22), 64 (4): orbit mean 0.300 vs 0.313, histogram 74/22/4/0 vs 73.1/22.9/3.6/0.4; second window 191/9/0 vs 193.8/6.1/0.1; every excess a multiple of 32"
+   }
+  ],
+  "expr": "acc_exc(p) = |rot| x Poisson(|X'|/(|rot| p)) at split primes (accidents come in full rotation orbits since D(cT) = c^deg D(T); dispersion index = rotation order);  prize orbit mean |X|/(256 r) = 2^-11.3",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "measured at conductor 32 (the model), line (x^20, x^18), Poisson regime p ~ 4.7e7..6e8; the model is NOT the prize (one prime, conductor 256)",
+  "kind": "EQUATION",
+  "payoff": "The strongest direct evidence for the genericity conjecture: exact Poisson statistics at the orbit level where counts are small integers.",
+  "provenance": [
+   {
+    "anchor": "the accidental counts are exactly `0` (74 primes), `32` (22 primes) and `64`",
+    "commit": "285748c4",
+    "date": "2026-10-19",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "MEASURED",
+  "symbols": {
+   "acc_exc": {
+    "range": "multiple of |rot|",
+    "role": "accidents beyond exact zeros"
+   },
+   "rot": {
+    "range": "|rot| = 32 at the model, 256 at the horizon",
+    "role": "rotation group mu_N acting on hole sets"
+   }
+  },
+  "verified_how": "exhaustive Rust enumeration (seconds per prime), scratch notes/o026_scripts/fold_clock_20261018/irreg/acc_count_c32.rs (no asserts)"
+ },
+ "M.ratio_average_accident_bound": {
+  "area": "foldclock",
+  "edges": [],
+  "expr": "D(T) = P_T(omega), P_T(x) = (e_3e_2 - e_1e_4)({x^i : i in T}) in Z[x] of degree <= 5(N - 1);  sum_{x in F_p^x} acc(x) <= 5N |X|: the average over ratios x of the accident count is <= 5N/(p-1) |X| = 5N x random -- at the prize prime, with no averaging over primes",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "any prime p (degree bound). The polygon ratio is visibly exceptional (2^{N/2-1}-type exact zeros vs ~2^11 per ratio on average); the mass bound allows up to 5N|X|/2^w = 2^136.6 exceptional ratios; restricted to the 2-Sylow ratios it is vacuous (2^230.6)",
+  "kind": "INEQUALITY",
+  "payoff": "A prize-prime theorem without averaging over primes -- but it averages over ratios (forbidden move 10), so it says nothing about the polygon ratio.",
+  "provenance": [
+   {
+    "anchor": "`Σ_{x ∈ F_p^×} acc(x) ≤ 5N·|X|`, the ratio-average of the accident count is at most",
+    "commit": "a03edc7c",
+    "date": "2026-10-19",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "N": {
+    "range": "N = 2^n; 256 at the prize horizon",
+    "role": "polygon order"
+   },
+   "X": {
+    "range": "|X| = C(256,126) = 2^251.6 at the prize",
+    "role": "the slice: hole sets T of mu_N with |T| = h = N/2 - 2"
+   },
+   "acc": {
+    "range": "non-negative integer",
+    "role": "accident count #{T in X minus Z_0 : D(T) in p} (exact zeros Z_0 excluded)"
+   },
+   "x": {
+    "range": "F_p^x",
+    "role": "ratio of the geometric progression replacing the polygon"
+   }
+  },
+  "verified_how": "on the page (each P_T has at most 5(N-1) roots)"
+ },
+ "M.rung3_ideal_codimension_two_rate": {
+  "area": "foldclock",
+  "edges": [],
+  "evidence": [
+   {
+    "commit": "9fd88aa3",
+    "file": "notes/o026_scripts/fold_clock_20261018/unit_ideal_rung3.py",
+    "kind": "COMPUTATION",
+    "measures": "norm of the rung-3 minor ideal by Hermite normal form",
+    "null": "two-condition random model 16/p^2 per ideal",
+    "scale": "conductor 16: all 4368 hole sets of size 5; conductor 32: 3000 random hole sets of size 13; rung 4: 1000 hole sets",
+    "verdict": "conductor 16: N = 1 for 4304, 49 = 7^2 for 64; conductor 32: 12 exceptions (97 x5, 193, 257, 449 x2, 289, 2401, 9409), at p = 97 5/3000 = 1.7e-3 vs 1.7e-3 predicted; rung 4: N = 1 throughout"
+   }
+  ],
+  "expr": "above the horizon (rung a >= 3, a - 1 independent window conditions) the minor ideal I_T is non-unit at a prime ideal p at the random codimension rate p^{-(a-1)} (rung 3: three 2x2 minors of [[e_1,e_2,e_3],[e_3,e_4,e_5]] with syzygy e_3 m_01 - e_2 m_02 + e_1 m_12 = 0, rate 1/p^2 per ideal, 16/p^2 over sixteen conjugates);  at r rung 3 is 2^-510 against 2^-255 at the horizon;  mass bound max_{Np >= r} #acc(p) <= sum_E log_r N(I_E)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "measured at conductors 16 (exhaustive) and 32 (3000 samples); the codimension-two rate is a random-model statement, not an identity: the earlier 'unit ideal for every configuration' (fold-clock 10.4-10.6, first 400 samples) is false",
+  "kind": "EQUATION",
+  "payoff": "'The horizon is the only per-prime place' is measured, not proved; fixes the rate for levels >= 512 and is what the pair statement must prove on average.",
+  "provenance": [
+   {
+    "anchor": "`unit_ideal_rung3.py`: the syndrome matrix at rung",
+    "commit": "9fd88aa3",
+    "date": "2026-10-19",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   },
+   {
+    "anchor": "`max_{N𝔭 ≥ r} #acc(𝔭) ≤ Σ_{N𝔭 ≥ r} #acc(𝔭) ≤ Σ_E log_r N(I_E)`,",
+    "commit": "285748c4",
+    "date": "2026-10-19",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "MEASURED",
+  "symbols": {
+   "I_T": {
+    "range": "ideal of Z[zeta_N]",
+    "role": "ideal of the window minors of a hole set"
+   },
+   "a": "O.rung"
+  },
+  "verified_how": "scratch notes/o026_scripts/fold_clock_20261018/unit_ideal_rung3.py (minutes)"
+ },
+ "M.shift_lemma_with_mixed_conditions": {
+  "area": "foldclock",
+  "edges": [],
+  "expr": "pattern P with free scalar s added to an assembly R:  D(sP ⊔ R) = sum_sigma s^sigma Delta_sigma,  Delta_sigma = sum_{i+j=sigma} e_i(P) e_j(P) M^R_ij,  M^R_ij = e_{a-i}(R) e_{b-j}(R) - e_{a-delta-i}(R) e_{b+delta-j}(R);  subtorus iff every Delta_sigma ≡ 0;  Delta_0 = D(R) (the window), Delta_{2g} = e_g(P)^2 D^{(a-g, b-g)}(R) (the shifted window), the intermediate Delta_sigma are MIXED conditions not implied by the pure ones;  for a mu_s-coset only Delta_0, Delta_s, Delta_{2s} are nonzero",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "patterns with free scalars; exact. The shift lemma as first written (fold-clock 84.1, 7e28bf11: A ⊔ coset in {D = 0} iff A in {D^(a,b,delta) = 0} ∩ {D^(a-s,b-s,delta) = 0}) is INCOMPLETE without the mixed condition ([X] 2026-10-20, corrected in 85.1); the coset table and test vectors are unaffected. Fold-clock 84.5: this is framework 345's hole calculus in another language",
+  "kind": "EQUATION",
+  "payoff": "The correct induction hypothesis for the positive-dimensional rigidity theorem: the conditions are linear in the pattern's self-convolution coefficients.",
+  "provenance": [
+   {
+    "anchor": "**85.1 Correction to the shift lemma `[X]`→`[P]`.**",
+    "commit": "5df40359",
+    "date": "2026-10-20",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   },
+   {
+    "anchor": "> **Shift lemma.** `A ⊔ (\\text{one } μ_s\\text{-coset}) ⊂ \\{D^{(a,b,δ)} = 0\\}` iff",
+    "commit": "7e28bf11",
+    "date": "2026-10-20",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "D": "O.true_horizon_minor",
+   "P": {
+    "range": "subset of mu_N up to scale",
+    "role": "added pattern"
+   },
+   "R": {
+    "range": "assembly of patterns",
+    "role": "rest of the assembly"
+   },
+   "s": {
+    "range": "G_m",
+    "role": "free scalar"
+   }
+  },
+  "verified_how": "on the page (expansion in the new scalar)"
+ },
+ "M.skew_schur_shared_factor": {
+  "area": "foldclock",
+  "edges": [
+   {
+    "kind": "kin",
+    "to": "M.peeling"
+   },
+   {
+    "kind": "uses",
+    "to": "C.peeling"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "61aad132",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md",
+    "kind": "COMPUTATION",
+    "measures": "exact count of zeros of the model minor at one designed prime ideal above 18 433 = N_16(x_U), U = {3,4,6,7,8,13} + 16",
+    "null": "random model 25 575 +- 905 accidental configurations",
+    "scale": "all 471 435 600 hole sets of size 14 of mu_32 (Rust acc_count_c32_dump)",
+    "verdict": "40 208 = 11 440 + 28 768 zeros: excess 3 193 = 3.5 sigma, made entirely of the designed clump (2 880 configurations containing an affine image of U); every other shape at random level"
+   }
+  ],
+  "expr": "U = -U antipodal, {a, b} two singles:  D(U ∪ {a,b}) = (zeta^a + zeta^b) x_U,  x_U = E_2(U)^2 - E_4(U) in Z[zeta_{N/2}] the SAME for every pair (a,b)  (skew expansion s_lambda(V ∪ W) = sum_mu s_{lambda/mu}(V) s_mu(W): only mu = (1), (2,1) survive);  with >= 3 singles, or V not antipodal, no common factor",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "model window minor; identity over any ring. Consequence: any prime dividing x_U makes ~C(N - |U|, 2) configurations accidental at once (a clump); the near-exact family is the ONLY family with a shared factor; at the horizon it is 2^-114 of all configurations and the expected number of clumps at r is 2^-130",
+  "kind": "IDENTITY",
+  "payoff": "Classifies everything that can FORCE accidents at a split prime: shared factors come only from antipodal cores with at most two singles; fixes the compound-Poisson error term of the conjecture.",
+  "provenance": [
+   {
+    "anchor": "**any prime dividing `x_U` makes every `U ∪ {a,b}` accidental at once**",
+    "commit": "3b368341",
+    "date": "2026-10-19",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   },
+   {
+    "anchor": "`D(T) = (ζ^a + ζ^b)·(E_2(U)² − E_4(U)) = (ζ^a + ζ^b)·(Σ_i ζ^{4t_i} + Σ_{i<j} ζ^{2t_i + 2t_j})`,",
+    "commit": "868adb20",
+    "date": "2026-10-19",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "D": "O.horizon_window_minor",
+   "U": {
+    "range": "U = -U in mu_N",
+    "role": "antipodal core"
+   },
+   "x_U": {
+    "range": "Z[zeta_{N/2}]",
+    "role": "shared cofactor"
+   }
+  },
+  "verified_how": "exact algebra on the page; exhaustive Rust counts at conductor 32 (acc_count_c32_deg2.rs at degree-two primes, acc_count_c32_dump at the designed prime 18 433)"
+ },
+ "M.small_vector_prime_fraction_parametric": {
+  "area": "foldclock",
+  "edges": [
+   {
+    "kind": "generalizes",
+    "provenance": [
+     {
+      "anchor": "which the odd moments have provably zero accidents at almost every admissible prime",
+      "commit": "5e99febf",
+      "date": "2026-10-19",
+      "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.strong_linear_theorem",
+    "verified_how": "48.2 is the case c = 1, m = 128 in the prize window"
+   }
+  ],
+  "expr": "fraction of admissible p in [P_0, P_1) (Pi of them) with a nonzero vector of p_p with entries in [-c, c] on the half-system (m = N/2) <= (2c+1)^m * m log2(cm) / (log2 P_0 * Pi);  nontrivial iff m log2(2c+1) < log2 Pi - log2(m log2(cm)/log2 P_0);  prize window (log2 Pi = 229.4): c = 1 needs m < 144 (N <= 256), c = 2 needs m < 99, c = 3, 4 need m < 82, 72 (all N <= 128)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "p = 1 mod M, M >= N a 2-power, p_p degree one. The horizon N = 256 is exactly the largest 2-power conductor at which the odd moments have provably zero accidents at almost every admissible prime; the even moments one level lower; the quadric only the averaged weak form. The c = 3, 4 thresholds were corrected at 8c6d9e74",
+  "kind": "INEQUALITY",
+  "payoff": "Critical conductor: the cost-entropy horizon (log2|X| ~ log2 p) and the strong linear theorem's horizon (m log2 3 ~ log2 Pi) are the same level for the same reason -- candidates against primes.",
+  "provenance": [
+   {
+    "anchor": "which the odd moments have provably zero accidents at almost every admissible prime",
+    "commit": "5e99febf",
+    "date": "2026-10-19",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   },
+   {
+    "anchor": "fraction of admissible primes with some nonzero small vector in `𝔭_p` ≤ `(2c_0+1)^m · m\\log_2(c_0 m) / (\\log_2 P_0 · Π)`",
+    "commit": "0dafe6fc",
+    "date": "2026-10-19",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "Pi": {
+    "range": "2^229.4 at the prize",
+    "role": "number of admissible primes in the window"
+   },
+   "c": {
+    "range": "positive integer",
+    "role": "coefficient box (c = 1 odd moments, c = 2 for p_2, c = 2^{v_2(k)} in general)"
+   },
+   "m": {
+    "range": "128 at the horizon",
+    "role": "half-system size N/2"
+   }
+  },
+  "verified_how": "on the page; o026uf asserts nontrivial() at (m,c) = (128,1) true, (256,1) and (128,2) false"
+ },
+ "M.strong_linear_theorem": {
+  "area": "foldclock",
+  "edges": [
+   {
+    "fence": "both put a ternary cube against a covolume: the heuristic crossing L* = 161.5 is per prime (3^L/p = 1), the provable crossing here is m < 144 because 3^m * (divisors) must stay below the NUMBER of admissible primes 2^229.4",
+    "kind": "kin",
+    "to": "M.tiv_counting_crossing"
+   },
+   {
+    "fence": "both count prime divisors of a fixed ternary vector; this one allows < 3.56 large divisors per vector and sums over all 3^128 vectors; not deduced",
+    "kind": "kin",
+    "to": "M.one_vector_one_prime"
+   },
+   {
+    "kind": "uses",
+    "to": "C.markov_prime_counting"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "0dafe6fc",
+    "file": "experiments/o026uf_strong_linear_theorem.py",
+    "kind": "COMPUTATION",
+    "measures": "the reduction (zero count = 2^8 + sum over ternary c in p of 2^{8-|supp c|}) and the bad-prime fraction at small conductor",
+    "null": "heuristic 3^8/p per prime (6.6e-4 in the window)",
+    "scale": "N = 16 at primes 97..673 = 1 mod 16 (including bad 577: 320 zeros vs 256); Bareiss norms of 60 ternary vectors at N = 32; all 7 713 primes = 1 mod 16 in [1e7, 1.1e7)",
+    "verdict": "reduction exact at every prime; 0 bad primes in the window against the theorem's bound 0.878; prize exponent asserted < -24"
+   }
+  ],
+  "expr": "for all but at most 2^-24.7 of the primes p = 1 mod 2^20 in [2^252, 2^256), p_p = (p, zeta_256 - omega) contains no nonzero ternary vector on a half-system; at such p every odd moment of every subset of mu_256, of any size, vanishes mod p_p exactly at the antipodal unions (zero accidents on every slice).  Proof count: a ternary c of support s <= 128 has |sigma(c)| <= 128, N(c) <= 128^128, < 3.56 prime-ideal divisors of norm >= 2^252; (vector, ideal) pairs <= 3^128 * 3.56 = 2^204.7 against 2^229.4 admissible primes",
+  "holds_in": [
+   "G.prize_deployed"
+  ],
+  "holds_when": "odd moments p_k (k odd) of subsets of mu_256; window [2^252, 2^256), M = 2^20. A bound, not the expectation (expected ternary vectors in p_p ~ 3^128/p = 2^-52). Does NOT extend to p_2 (5^128 = 2^297 candidates > 2^229 primes) nor to the quadric (2^120-sized elements). At r itself undecided (Q.tiv)",
+  "kind": "INEQUALITY",
+  "payoff": "The only new theorem of the fold-clock session with the prize numbers in it; shows the mass method wins exactly when the accident is a SMALL element (height <= 128) of the ring.",
+  "provenance": [
+   {
+    "anchor": "the linear warm-up, strong form, for all but `2^{−24.7}` of the admissible primes) `[P]`",
+    "commit": "9cd8b2b6",
+    "date": "2026-10-19",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   },
+   {
+    "anchor": "fraction of admissible primes with some nonzero small vector in `𝔭_p` ≤ `(2c_0+1)^m · m\\log_2(c_0 m) / (\\log_2 P_0 · Π)`",
+    "commit": "0dafe6fc",
+    "date": "2026-10-19",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "N": {
+    "range": "N = 2^n; 256 at the prize horizon",
+    "role": "polygon order"
+   },
+   "p": {
+    "range": "p = 1 mod N; p_r above the BLS12-381 scalar r",
+    "role": "degree-one prime ideal (p, zeta_N - omega) above an admissible prime p"
+   }
+  },
+  "verified_how": "proof on the page (norm bound + union bound); harness experiments/o026uf_strong_linear_theorem.py (~8 s), banked as round-note 173 with an audit row"
+ },
+ "M.subtorus_criterion": {
+  "area": "foldclock",
+  "edges": [
+   {
+    "kind": "generalizes",
+    "provenance": [
+     {
+      "anchor": "**`D(E) ≡ 0` on the coset iff for every `m` with `|m| = a + b`:  `[y^a]F_m(y) = [y^{a−δ}]F_m(y)`",
+      "commit": "a31dad6f",
+      "date": "2026-10-20",
+      "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.leading_term_lemma",
+    "verified_how": "fold-clock 83.1: 'the leading-term lemma of 81 made exact at every order at once'"
+   },
+   {
+    "fence": "same Laurent/torsion-coset frame (fold-clock 84.5: already in EXACT_SHAPE_20260814 and the Core_2 lane); there for the reflection certificate Phi_{n_1}, here for Hurwitz minors of the horizon; not deduced",
+    "kind": "kin",
+    "to": "M.core2_torsion_coset_form"
+   },
+   {
+    "fence": "both write vanishing on a torsion coset as coefficient matching; that by collision classes of the certificate, this by self-convolution polynomials of patterns",
+    "kind": "kin",
+    "to": "M.certificate_matching_theorem"
+   },
+   {
+    "kind": "uses",
+    "to": "C.lucas"
+   },
+   {
+    "kind": "uses",
+    "to": "C.manin_mumford"
+   },
+   {
+    "fence": "the criterion reproduces these families (and only these, at the model) as the coset assemblies of the true minor; framework 389 found them by census",
+    "kind": "kin",
+    "to": "M.true_minor_special_subtori"
+   }
+  ],
+  "expr": "E = ⊔_j c_j P_j (patterns P_j in mu_N up to scale, c_j free), Hurwitz-type minor D = e_a e_b - e_{a-delta} e_{b+delta} (true (2n, 2n-3, 4); model (n-2, n-1, 1)):  D(E) ≡ 0 on the coset  iff  for every m with |m| = a + b:  [y^a] F_m(y) = [y^{a-delta}] F_m(y),  F_m = prod_j Q_{j,m_j},  Q_{j,mu}(y) = sum_alpha e_alpha(P_j) e_{mu-alpha}(P_j) y^alpha (palindromic, degree mu);  a mu_{2^j}-coset of size s has Q_s = gamma(1 + y^s), Q_{2s} = gamma^2 y^s, a free single Q_1 = x(1 + y), Q_2 = x^2 y: for coset assemblies the coefficients of F_m count sums of distinct coset sizes (the extended Pascal triangle)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "patterns with free scalars; exact. Examples: pairing gives F_m even in y while a + b is odd (0 = 0, the parity rule of framework 374); mu_4-cosets plus two singles gives C(2k-1, k) = C(2k-1, k-1), the first-turn unit of framework 382.3; the reflection pattern passes at odd n only (framework 389.3)",
+  "kind": "EQUATION",
+  "payoff": "The exact half's 2-adic 'units' become binomial identities of the extended Pascal triangle read without the prime 2; the tool for the rigidity theorem.",
+  "provenance": [
+   {
+    "anchor": "**`D(E) ≡ 0` on the coset iff for every `m` with `|m| = a + b`:  `[y^a]F_m(y) = [y^{a−δ}]F_m(y)`",
+    "commit": "a31dad6f",
+    "date": "2026-10-20",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "D": "O.true_horizon_minor",
+   "P_j": {
+    "range": "subset of mu_N up to scale",
+    "role": "pattern"
+   },
+   "Q_{j,mu}": {
+    "range": "Z[zeta_N][y]",
+    "role": "self-convolution polynomial of a pattern"
+   }
+  },
+  "verified_how": "harness notes/o026_scripts/fold_clock_20261018/exact/assembly.py: checked against direct evaluation on random assemblies; the three known families verified as identities in free (non-torsion) scalars"
+ },
+ "M.three_regimes_of_the_radius_at_r": {
+  "area": "foldclock",
+  "edges": [
+   {
+    "kind": "uses",
+    "to": "M.johnson_nonvacuous"
+   },
+   {
+    "kind": "kin",
+    "to": "K.coding.johnson_is_untouched_by_the_parametric_system"
+   }
+  ],
+  "expr": "all lines over F_r, n = 2^20, rate 1/2:  a >= 217 167 (delta <= 0.293): proved (Johnson, field-free, 256 queries);  45 722 < a < 217 167 (0.293 < delta < 0.456): not proved, a size-only proof is NOT refuted (~110 queries);  8193 <= a <= 45 722 (0.456 < delta <= 0.492): every proof must use primality (~15 queries).  Threshold: over a field containing F_q ⊃ mu_{2^20} the F_q-rational lines are rich at rung a iff log2 q < log2 C(n, n/2 + a)/a; q_min = 7 340 033 = 7*2^20 + 1, log2 q = 22.81",
+  "holds_in": [
+   "G.prize_deployed"
+  ],
+  "holds_when": "n = 2^20, 255-bit prime field; fold-clock 72 approximates the size-only threshold as n/log2 q_min = 45 975, 28.2 and 70 use the exact rich-line condition (45 722). Status at r besides (fold-clock 70): coordinate line proved from a >= 39 088 (framework 385); carrier lines of linear type closed at a* = 8193 (peel 12.1); random admissible prime: horizon level proved on average",
+  "kind": "INEQUALITY",
+  "payoff": "Where an unconditional improvement over Johnson is conceivable (size-only middle regime, up to 110 queries) and where primality is unavoidable (15 queries).",
+  "provenance": [
+   {
+    "anchor": "smallest prime `q ≡ 1 mod 2^{20}` is `7 340 033 = 7·2^{20} + 1`, `log₂ q = 22.81`",
+    "commit": "aa28618f",
+    "date": "2026-10-19",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   },
+   {
+    "anchor": "**closed at `r`** unconditionally (peel §12.1, census `2^{126.64} < 2^{126.857}`",
+    "commit": "776eb335",
+    "date": "2026-10-19",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "a": "O.rung",
+   "delta": "O.delta_star",
+   "q": {
+    "range": "q = 1 mod 2^20",
+    "role": "subfield size containing the polygon"
+   }
+  },
+  "verified_how": "arithmetic on the page (subfield construction + Johnson)"
+ },
+ "M.vanishing_elementary_functions_of_polygon_sets": {
+  "area": "foldclock",
+  "edges": [
+   {
+    "kind": "uses",
+    "to": "C.vanishing_sums"
+   },
+   {
+    "fence": "Lam-Leung classifies vanishing sums at 2-power order; the zoo shows vanishing elementary functions of sets are not reducible to it",
+    "kind": "kin",
+    "to": "M.lam_leung_product_invariant"
+   },
+   {
+    "fence": "the complement duality used here IS that identity (fold-clock 84.5 says so); attested there",
+    "kind": "kin",
+    "to": "M.complement_identity_for_records"
+   }
+  ],
+  "expr": "G in mu_N, 0 < a < |G|:  e_a(G) = 0 by (A) antipodal: G = -G, a odd;  (B) coset: G a union of mu_{2^j}-cosets, 2^j ∤ a;  (C) reflection: G = kappa/G with both square roots of kappa in G, a = |G|/2 (e_a = (prod_G x)^{-1} kappa^a e_{g-a}, prod_G x = -kappa^{g/2});  complement duality e_a(G) = (-1)^a h_a(mu_N minus G);  at mu_16 (every subset, exact): of 2 841 vanishing pairs (G, a) with 0 in G all but 72 are explained by (A), (B), (C) and product closure; the 72 are 6 patterns up to rotation and inversion, |G| = 9, a in {2, 7}: 7-point H with h_2(H) = 0 (8-periodic pairwise-sum histogram), e.g. H = {1,2,4,7,8,9,15}",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "2-power N; the zoo is exhaustive at mu_16 only. For a = 1 nothing is exotic (e_1 = 0 iff antipodal); the first exotic level is a = 2, the clump equation h_2 = 0. The vanishing-sum principle (Lam-Leung) classifies vanishing SUMS of roots of unity, not vanishing elementary functions of SETS",
+  "kind": "EQUATION",
+  "payoff": "The base lemma of the exact half has solutions beyond symmetries, which the assembly lemma must accommodate; complement duality identifies the exact half with the clump stratum.",
+  "provenance": [
+   {
+    "anchor": "(C) *Reflection:* `G = κ/G` with both square roots of `κ` in `G`",
+    "commit": "91b42c11",
+    "date": "2026-10-20",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   },
+   {
+    "anchor": "> **`e_a(G) = (−1)^a h_a(H)`** for `a < N`, `h_a` the complete homogeneous function.",
+    "commit": "91b42c11",
+    "date": "2026-10-20",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "G": {
+    "range": "subset of mu_N",
+    "role": "set of N-th roots of unity"
+   },
+   "a": {
+    "range": "0 < a < |G|",
+    "role": "degree of the elementary function"
+   }
+  },
+  "verified_how": "mechanisms by sign-reversing involutions on the page; zoo by harness notes/o026_scripts/fold_clock_20261018/exact/base_lemma.py (every subset of mu_16, exact arithmetic in Z[zeta_16])"
+ },
+ "M.weyl_sum_core_transform_factorisation": {
+  "area": "foldclock",
+  "edges": [],
+  "evidence": [
+   {
+    "commit": "776eb335",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md",
+    "kind": "COMPUTATION",
+    "measures": "the factorisation and the energy split between core and singles",
+    "null": "random |S|^2/|X_a| = 1",
+    "scale": "conductor 32, slice 14, p = 100129, stratum a = 5, 400 of 4368 cores, 2.1e6 configurations, 40 random xi",
+    "verdict": "identity to 1e-11; |S|^2/|X_a| = 0.91; the core transform cancels 2^6.5 of 2^21.0, the singles supply 2^14.5 = the number of distinct singles keys: cancellation across singles complete"
+   }
+  ],
+  "expr": "on a stratum (a pairs, singles U):  S(xi) = sum_U e(xi D(U)/p) Phat_U(xi v_U),  v_U = (-e_3(U), e_1(U)),  Phat_U(eta) = sum_{B compatible with U} e((eta_1 e_1(B) + eta_2 h_2(B))/p), the 2-D Fourier transform of the core's moment image at conductor N/2;  Coll + |Xbar| = (1/p) sum_xi |S(xi)|^2",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "exact identity; with h_2 = (p_1^2 + p_2)/2 the quadratic phase linearises by a Gauss sum into the moment-curve products of fold-clock 42/46",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "anchor": "> `S(ξ) = Σ_T e(ξD(T)/p) = Σ_U e(ξD(U)/p)·P̂_U(ξ·v_U)`, `v_U = (−e_3(U), e_1(U))`",
+    "commit": "776eb335",
+    "date": "2026-10-19",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "B": {
+    "range": "subset of mu_{N/2}",
+    "role": "fold-down of the core"
+   },
+   "S": {
+    "range": "C",
+    "role": "Weyl sum of the minor"
+   },
+   "U": {
+    "range": "pair-free part",
+    "role": "singles"
+   }
+  },
+  "verified_how": "harness notes/o026_scripts/fold_clock_20261018/coresingles/weyl_factor.py (model)"
+ },
+ "M.weyl_sum_count_identities": {
+  "area": "foldclock",
+  "edges": [
+   {
+    "fence": "the same orthogonality expansion of a zero count; that formula for ternary vectors vanishing at omega, this for the horizon minor's values; not deduced",
+    "kind": "kin",
+    "to": "M.accident_count_orthogonality"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "b15657d8",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md",
+    "kind": "COMPUTATION",
+    "measures": "the sign-count identity and the signs of the real class-Weyl sums of the minor",
+    "null": "random +-1 signs (balance +-0.018)",
+    "scale": "conductor 32, p = 100129, all configurations",
+    "verdict": "identity to the unit (-45 275 136 both ways); fraction positive 0.4886, additive and multiplicative spectra of the sign sequence flat, autocorrelations < 0.04: structureless"
+   }
+  ],
+  "expr": "h(v) = #{T : D(T) = v mod p}, S(t) = sum_T e(t D(T)/p):  sum_t |S(t)|^2 = p sum_v h(v)^2;  h(0) = (1/p) sum_t S(t);  sum_{t != 0} S(t) = sum_v h(v)(p[v = 0] - 1) = p acc - |X|  -- so the 'sign balance' of the Weyl sums is the count divided by their L1 norm",
+  "holds_in": [
+   "G.general"
+  ],
+  "holds_when": "any finite multiset of residues; exact. On exact-collision classes (kappa = 70 at the horizon) the class sums are real and the weak form reads: the 2^247 real class-Weyl sums carry at most 58.5% of their absolute mass on one sign",
+  "kind": "IDENTITY",
+  "payoff": "Closes count <-> Fourier average <-> sign balance as one chain with no free handle: the only non-tautological content is the L1 norm, which sits at its random value.",
+  "provenance": [
+   {
+    "anchor": "**energy bound** `h(0)² ≤ Σ_v h(v)² = C_𝔭` (Cauchy–Schwarz",
+    "commit": "4ca8b1b4",
+    "date": "2026-10-19",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   },
+   {
+    "anchor": "`Σ_{t≠0} S(t) = Σ_v h(v)(p[v = 0] − 1) = p·acc − |X|`",
+    "commit": "b15657d8",
+    "date": "2026-10-19",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "D": "O.horizon_window_minor",
+   "S(t)": {
+    "range": "real on exact-collision classes (half-turn)",
+    "role": "Weyl sum of the minor"
+   },
+   "X": {
+    "range": "|X| = C(256,126) = 2^251.6 at the prize",
+    "role": "the slice: hole sets T of mu_N with |T| = h = N/2 - 2"
+   },
+   "acc": {
+    "range": "non-negative integer",
+    "role": "accident count #{T in X minus Z_0 : D(T) in p} (exact zeros Z_0 excluded)"
+   },
+   "h(v)": {
+    "range": "integers",
+    "role": "value histogram of the minor mod p"
+   }
+  },
+  "verified_how": "orthogonality on the page; checked to the unit at the model (fold-clock 53.1); Weyl sums real and Gaussian at the model over all 471 435 600 hole sets (fold-clock 30.2, Rust acc_count_c32_hist.rs)"
+ },
+ "M.window_minor_is_schur_221": {
+  "area": "foldclock",
+  "edges": [
+   {
+    "fence": "same dual Jacobi-Trudi mechanism; that claim is about the rectangular Schur minors of the DFT minor condition, this is the two-column partition (2,2,1) of the horizon window; neither is deduced from the other",
+    "kind": "kin",
+    "to": "K.combinatorics.the_minors_are_rectangular_schur_functions"
+   },
+   {
+    "kind": "uses",
+    "to": "C.reciprocity"
+   },
+   {
+    "fence": "the Schur reading reproves the pairing lemma for odd-weight windows (|lambda| = 5) by a character sign; framework 381-383 prove it 2-adically for the model minor at every odd first-turn position; independent arguments, different windows",
+    "kind": "kin",
+    "to": "M.pairing_lemma_model_minor"
+   }
+  ],
+  "expr": "D(T) = e_2e_3 - e_1e_4 = det[[e_3,e_4],[e_1,e_2]] = s_(2,2,1)(T);  in general the rung-2 minor e_A e_{B+1} - e_{A+1} e_B = +-s_lambda(T), lambda' = (B, A+1), weight A+B+1;  with the agreement set S (Lambda_T Lambda_S = 1 - (-z)^N) D = +-s_(3,2)(S);  pairing lemma in one line: T = -T is the eigenvalue set of a unitary g conjugate to -g and chi_lambda(-g) = (-1)^|lambda| chi_lambda(g) with |lambda| = 5 odd",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "monomial pencil at rung 2 (the model window minor); identity over any ring. The pairing-lemma reading needs T = -T. Not the TRUE horizon minor D_n of framework 389 (see O.horizon_window_minor), whose exact half is larger",
+  "kind": "IDENTITY",
+  "payoff": "Pairing lemma = odd weight; near-exact family = 2-core factorisation (skew expansion); the field half = non-vanishing of a U(126) character mod p_r at torsion elements.",
+  "provenance": [
+   {
+    "anchor": "i.e. **`D(T) = s_{(2,2,1)}(T)`**, the Schur polynomial of the partition `(2,2,1)` evaluated at the hole set",
+    "commit": "198b649d",
+    "date": "2026-10-19",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "D": "O.horizon_window_minor",
+   "S": {
+    "range": "subset of mu_N",
+    "role": "agreement set, complement of T"
+   },
+   "T": "O.T",
+   "lambda": {
+    "range": "(2,2,1) at the fold-clock window",
+    "role": "partition"
+   }
+  },
+  "verified_how": "dual Jacobi-Trudi on the page; checked numerically with the bialternant and Frobenius formulas (script not named in the note)"
+ },
+ "M.witness_relations_and_overlap_lemma": {
+  "area": "foldclock",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "Q.rich_lines_conjecture_III"
+   }
+  ],
+  "expr": "RS[F, mu_n, n/2], line u + gamma v, gamma_i bad: u + gamma_i v = c_i + w_i (c_i in C, supp w_i = T_i, |T_i| = n/2 - a):  (gamma_i - gamma_j) v = w_i - w_j mod C;  Omega_ijk = (gamma_j - gamma_k) w_i + (gamma_k - gamma_i) w_j + (gamma_i - gamma_j) w_k in C, supported on T_i ∪ T_j ∪ T_k, and Omega_ijk = 0 when |T_i ∪ T_j ∪ T_k| <= n/2 (overlap lemma);  t > n/a witnesses overdetermine the syndrome (ta conditions on n unknowns): nonzero only on the determinantal locus of M(T_1..T_t; gamma_1..gamma_t), minors polynomial in the gamma_i over Z[zeta_n]",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "any field; exact. At the answer point n/a = 128; a rich line has 2^126.9 witnesses, 2^140 conditions on 2^20 unknowns. The char-0 form (L1)_0 asks that every component of the rank-drop locus be a carrier component",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "anchor": "> `Ω_{ijk} = (γ_j − γ_k)w_i + (γ_k − γ_i)w_j + (γ_i − γ_j)w_k ∈ C`, supported on `T_i ∪ T_j ∪ T_k`.",
+    "commit": "78ee6fb4",
+    "date": "2026-10-19",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "a": "O.rung",
+   "gamma_i": {
+    "range": "F",
+    "role": "bad parameter"
+   },
+   "w_i": {
+    "range": "supported on T_i",
+    "role": "error of the i-th witness"
+   }
+  },
+  "verified_how": "on the page"
+ }
+}
