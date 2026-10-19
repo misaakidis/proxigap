@@ -1,6 +1,6 @@
 # The fold as the clock: a mechanical framing of the answer point, the primes as screens, and the shape of a closing proof
 
-> **Read first (2026-10-19):** §13 the explicit Jacobi sums of order 256 of F_r (computed), §14 elliptic surfaces placed, §15 spirals, Green–Tao and the BGK reduction, §16 the observed patterns and the inverse-theorem framing, §20 the Mauduit–Rivat framework (carry = pairing lemma, Fourier property = BGK, measured; 20.4 corrected), §21 primality tests, GRH, transference; §22 the AKS ring (the prize prime is AKS's excluded case, introspection = symmetry); §23 tweaks and extensions ranked by what becomes provable; §25 the transfer-matrix form abelianised (accidents = first B+1 moments of the hole set on a weight-(A+B+1) hypersurface; PTE/Vinogradov reading; Parseval deficit r^{(B+1)/2}); §24 "four-term" corrected (rank-four quadric in the e-vector; the Weyl-product claims of 20.3/21.4 withdrawn) and (L1) stated; 16.4(b) the near-exact mechanism at degree-two primes; §12 is the proof attempt on the conjecture (averaged form proved, single prime not); §11 is the handoff; §10.7 the conjecture (orbit level per §10.37); §10.11 the field-uniformity lemma that every proposed proof must pass; §10.37 the exact Poisson measurement.
+> **Read first (2026-10-19):** §13 the explicit Jacobi sums of order 256 of F_r (computed), §14 elliptic surfaces placed, §15 spirals, Green–Tao and the BGK reduction, §16 the observed patterns and the inverse-theorem framing, §20 the Mauduit–Rivat framework (carry = pairing lemma, Fourier property = BGK, measured; 20.4 corrected), §21 primality tests, GRH, transference; §22 the AKS ring (the prize prime is AKS's excluded case, introspection = symmetry); §23 tweaks and extensions ranked by what becomes provable; §26 the generalised conjecture (G0–G4: moment-map transversality, local rule, independence, Fourier property) and the Dirichlet-frequency lemma (max-type bounds are 2 bits short at the horizon); §25 the transfer-matrix form abelianised (accidents = first B+1 moments of the hole set on a weight-(A+B+1) hypersurface; PTE/Vinogradov reading; Parseval deficit r^{(B+1)/2}); §24 "four-term" corrected (rank-four quadric in the e-vector; the Weyl-product claims of 20.3/21.4 withdrawn) and (L1) stated; 16.4(b) the near-exact mechanism at degree-two primes; §12 is the proof attempt on the conjecture (averaged form proved, single prime not); §11 is the handoff; §10.7 the conjecture (orbit level per §10.37); §10.11 the field-uniformity lemma that every proposed proof must pass; §10.37 the exact Poisson measurement.
 
 *2026-10-18. Discussion note. No new theorem. Tags as in `AGENTS.md`; `[D]` derived reading, `[C]` conjecture, `[P]`/`[T]` cite the
 place where the repository proves or computes the fact. Sources: `STATE.md` CHECKPOINT 13, `notes/CLOSING_PROOF_ASSEMBLY_20261018.md`
@@ -1779,3 +1779,66 @@ interactions, and no polynomial-size transfer matrix (the Pascal functional is b
 the right object for the *inverse theorem* of 16.2: "many `T` with `F(p(T)) = 0`" is a statement about the moment map's image meeting
 a hypersurface, and the structured families are the fibres of the moment map (exact PTE pairs, rotation orbits). **The prize is not
 proved.**
+
+## 26. The generalised conjecture: arithmetic transversality of the moment map of a small multiplicative subgroup `[C]`, with one elementary lemma `[P]`, 2026-10-19 (on the request "generalize the conjecture, keeping the heart of the problem, with intuition from all patterns and mechanisms")
+
+**26.1 Setting.** `p` a prime, `H ⊂ F_p^×` a multiplicative subgroup of order `N` (the polygon; `H = μ_N` is the reduction of `μ_N ⊂ Z[ζ_N]`
+at a degree-one prime `𝔭`), `X_h = {T ⊂ H : |T| = h}`, the **moment map** `P_m : X_h → F_p^m`, `T ↦ (p_1(T), …, p_m(T))`, `p_k(T) = Σ_{y∈T} y^k`,
+linear in the indicator of `T` (25.2), and `V ⊂ A^m` a subvariety of codimension `c` defined over `Z[ζ_N]`, weighted-homogeneous for the
+weights `(1, …, m)` so that the dilation group `H` acts on it (the rotation symmetry). The **exact part** `Z_0 = {T : P_m(T) ∈ V}` with the
+moments taken in `Z[ζ_N]`; it is field-free and, for the prize's `V = {F = 0}`, is the antipodal-union family by the pairing lemma. The
+prize is the case `N = 256`, `h = 126`, `m = 4`, `V` the weight-5 hypersurface `F = e_3e_2 − e_4e_1` in Newton coordinates, `p = r`.
+
+**26.2 The conjecture (G), in four parts.**
+*(G0) Transversality at a split prime.* `#{T ∈ X_h : P_m(T) ∈ V(F_p)} = |Z_0| + (|X_h| − |Z_0|)·|V(F_p)|/p^m + E`, where at the level of
+`H`-orbits the excess count is Poisson with mean `(|X_h| − |Z_0|)·|V(F_p)|/(N p^m)` and `E` is its fluctuation; uniformly in `(N, h, m, V)`
+of bounded complexity, for every prime `p ≡ 1 mod N`. Heart: *the image of the moment map of a subset family of a small multiplicative
+subgroup meets a fixed variety as a random set of the same size would, at every prime, modulo the exact solutions.*
+*(G1) The local rule at a general prime (any residue degree, any finite field).* Let `𝔓` be a prime of `Z[ζ_N]` of residue degree `f`, `D`
+its decomposition group. For each `T` let `R_T` be the smallest `D`-stable subring such that the vector `P_m(T)`, or the value `F(P_m(T))`
+for a hypersurface, lies in `u·R_T` for a unit `u`, and `k_T` the residue field of `𝔓 ∩ R_T`. Then `T` is accidental independently with
+probability `|V(k_T)|/|k_T|^m`, the accidents being counted on orbits of the group generated by `H` and `D`. At a split prime every `k_T =
+F_p` and (G1) is (G0); at the model's degree-two primes `k_T ∈ {F_p, F_{p²}}` and (G1) is the measured decomposition of 16.4(b): the
+Frobenius-fixed and the near-exact configurations (minor `= (ζ^a + ζ^b)·(subring element)`) at rate `1/p`, the rest at `1/p²`, nothing
+left over. The subfield failure of 10.11 is (G1) with `R_T` the subfield for *every* `T` of a descended family: (G1) says the subfield
+words are rich *because the rule says so*, not in spite of it.
+*(G2) Independence across primes.* For fixed `T ∉ Z_0`, the prime ideals dividing `F(P_m(T))` (or the "distance to `V`") are distributed
+as those of a random algebraic integer of the same height: Mertens in every window (measured, 12.3), Erdős–Kac in the limit; and the
+accident array `A(T, 𝔓)` has no correlation beyond the exact symmetries `A(cT, 𝔓) = A(T, 𝔓)`, `A(uT, σ_u 𝔓) = A(T, 𝔓)`, and the exact PTE
+collisions `P_m(T) = P_m(T')`. (Equivalently: the accident graph is quasirandom, 17.5, and the two-minor gcds are trivial away from the
+ramified prime, 10.4.)
+*(G3) The Fourier property of the moment map.* For every nonzero polynomial `f` of degree `≤ m` that is not a function of a proper
+quotient of `H` (not of the form `g(y^d)`, `d | N`, `d > 1`, which is the subgroup/coset degeneracy), `max_{t ≠ 0} Π_{y∈H}|cos(π t f(y)/p)| ≤
+2^{−c|H|}` with `c > 0` depending only on `|H|/log p`; positive by Bourgain–Glibichuk–Konyagin for `|H| > p^ε`, best possible (`c = 1`,
+20.4) when `H = ⟨2⟩` and `f = y`; and **no `c > ½` is possible when `|H| ≤ log₂p + 1`** (26.3).
+*(G4) What is proved and what is not.* (G2) on average over primes is the mass theorem (12.2) and the Mertens law is measured; (G1)'s
+structured part is exact (pairing lemma, near-exact factorisation); (G3) is a theorem at `p^{−δ}` strength; (G0) for `V` a *hyperplane* in a
+fixed direction would follow from (G3) at strength `c > ½ + 2/|H|`, which 26.3 forbids at the horizon; (G0) for a *hypersurface* needs in
+addition the Deligne factor `p^{(m−c)/2}` (25.3) and is the inverse theorem of 16.2. The prize's field half is (G0) at one point of this
+space; (L1) is (G0) for the moment maps of general lines (24.2).
+
+**26.3 Lemma (the Dirichlet frequency) `[P]`, elementary.** Let `f : H → F_p` be any function and `|H| ≤ log₂p + 1`. Then there is `t ≠ 0`
+with `‖t f(y)/p‖ ≤ ¼` for every `y ∈ H`, hence `Π_{y∈H}|cos(π t f(y)/p)| ≥ 2^{−|H|/2}` and `|Σ_{T⊂H} e(t Σ_{y∈T} f(y)/p)| ≥ 2^{|H|/2}`.
+*Proof.* The `p` points `(t f(y)/p)_{y∈H}`, `0 ≤ t < p`, lie in the torus `(R/Z)^{|H|}`; cut it into `2^{|H|}` boxes of side `½`; since
+`p > 2^{|H|−1}` (that is `|H| ≤ log₂p + 1`), two points share a box, their difference `t ≠ 0` has every coordinate within `½` of `0` in
+absolute value, i.e. `‖·‖ ≤ ¼`; `|cos(πθ)| ≥ cos(π/4) = 2^{−1/2}` for `‖θ‖ ≤ ¼`. ∎ *Consequence at the horizon.* `|H| = 256`, `log₂ r = 255`:
+every direction `ξ` has a frequency `t` with `|N̂(tξ)| ≥ 2^{128}`, while the weak form needs the error `≤ 2^{126}`: **any method that bounds
+the accident count by the largest Fourier coefficient (Weyl sums, Mauduit–Rivat products, transference) is at least 2 bits short at
+the horizon, for purely Diophantine reasons, independent of the arithmetic of `r`.** This is the per-prime note's §0.1 (the Weyl
+maximum exceeds `√|X|`) made exact, and it is the reason the horizon is the hard level: above it (`|H| ≫ log p`) the Dirichlet frequencies
+disappear but the families grow (cost = entropy, 10.1); below it the families are small and the exact census suffices (Johnson). The
+horizon is where `|H| = log₂ p`, where Dirichlet's theorem just reaches and where a proof must use the *signs* of `2^{255}` Weyl sums
+rather than their sizes, which is the cancellation of 20.4(ii).
+
+**26.4 Intuition, pattern by pattern, for why (G) is the right generalisation.** Rotation quantisation (16.1a) is the `H`-action on the
+weighted variety; symmetry-only excess (16.1b) and the near-exact mechanism (16.4b) are (G1)'s local rule; one principal ideal per
+configuration (16.1c) and quasirandomness (17.5) are (G2); flat power-residue classes (17.6) are (G0) for the varieties `{F = λ·square}`,
+i.e. (G0) is stable under replacing `V` by its multiplicative twists; the Mertens law is (G2); the Jacobi sums (13) are the one family
+of moment-type sums with an explicit factorisation and they do not meet the moment map of the polygon (16.4a), so (G) has no
+"explicit prime" input; the fold acts on moments by `p_k(T²) = p_{2k}(T)`, projecting to the even moments, so the tower is a system of
+(G0)'s at different `(N, V)` with no implication between levels (conservation of excess, 10.1); the AKS/introspection reading (22) is
+(G1) for `f ≥ 2`; and the `F_{q²}` failure is the statement that (G1), not (G0), is the true conjecture, with (G0) its prime-field
+specialisation. **The heart, in one sentence: the first few moments of a subset of a small multiplicative subgroup of a prime field
+are arithmetically generic against every fixed variety, at every prime, modulo the symmetries of the subgroup and the subrings of the
+decomposition group; and the proof must use the signs of the Weyl sums, because at the horizon their sizes are two bits too large.**
+**The prize is not proved.**
