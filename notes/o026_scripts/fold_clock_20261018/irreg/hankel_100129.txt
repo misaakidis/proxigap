@@ -1,0 +1,8 @@
+p 100129 total 471435600 random |X'|/p 4708.2
+k 1 H_k = 0: 21040 (antipodal unions among them 11440) excess 9600 
+k 2 H_k = 0: 5024 (antipodal unions among them 0) excess 5024 
+k 3 H_k = 0: 17008 (antipodal unions among them 11440) excess 5568 
+k 4 H_k = 0: 5360 (antipodal unions among them 48) excess 5312 
+k 5 H_k = 0: 33968 (antipodal unions among them 11440) excess 22528 
+k 6 H_k = 0: 22928 (antipodal unions among them 16) excess 22912 
+k 7 H_k = 0: 470864 (antipodal unions among them 11440) excess 459424 

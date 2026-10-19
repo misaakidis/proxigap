@@ -1,0 +1,7 @@
+N   4: max v(uJ0+1) =  32 at [(-1, 3), (1, 1)] ; runner-up   2 ; chi_N(4) = zeta_N^0 ; so J(chi,chi) = zeta_N^(e_win - 0) J0
+N   8: max v(uJ0+1) =  14 at [(-1, 4), (1, 0)] ; runner-up   4 ; chi_N(4) = zeta_N^0 ; so J(chi,chi) = zeta_N^(e_win - 0) J0
+N  16: max v(uJ0+1) =  22 at [(-1, 0), (1, 8)] ; runner-up   8 ; chi_N(4) = zeta_N^0 ; so J(chi,chi) = zeta_N^(e_win - 0) J0
+N  32: max v(uJ0+1) =  46 at [(-1, 16), (1, 0)] ; runner-up  16 ; chi_N(4) = zeta_N^0 ; so J(chi,chi) = zeta_N^(e_win - 0) J0
+N  64: max v(uJ0+1) =  54 at [(-1, 0), (1, 32)] ; runner-up  32 ; chi_N(4) = zeta_N^32 ; so J(chi,chi) = zeta_N^(e_win - 32) J0
+N 128: max v(uJ0+1) =  86 at [(-1, 32), (1, 96)] ; runner-up  64 ; chi_N(4) = zeta_N^32 ; so J(chi,chi) = zeta_N^(e_win - 32) J0
+N 256: max v(uJ0+1) = 150 at [(-1, 160), (1, 32)] ; runner-up 128 ; chi_N(4) = zeta_N^160 ; so J(chi,chi) = zeta_N^(e_win - 160) J0

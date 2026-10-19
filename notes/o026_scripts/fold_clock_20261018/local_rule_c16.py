@@ -87,7 +87,7 @@ def irreducible_factor(p, f):   # an irreducible factor of degree f of x^8+1 mod
         r = [random.randrange(p) for _ in range(len(cur)-1)]
         h = ppow(r, (p**f - 1)//2, cur, p); h = [c for c in h] + [0]*(len(cur)-1-len(h)); h[0] = (h[0] - 1) % p
         g = pgcd(cur, h, p)
-        if 1 < len(g)-1 < len(cur)-1: cur = g
+        if 1 <= len(g)-1 < len(cur)-1: cur = g
         if len(cur)-1 == f: return cur
 def isprime(n):
     if n < 2: return False
