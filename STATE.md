@@ -1,3 +1,11 @@
+## 2026-10-20 peel note §13 (o026ug): the base-locus statement (§12.3, item 3 of §12.5) is a characteristic-zero content statement; next free letter o026uh
+
+An integer form vanishing on all secant flats in characteristic zero vanishes on them modulo every prime, so the monomial line leaves `Bs_p`
+whenever `p` does not divide its restriction content `c_L(D)`, a char-0 integer (non-increasing in `D` under divisibility). Exact toys
+(`N = 8, 16`; forms verified on every flat modulo the BLS12-381 scalar) have contents in `{1, 2, 3}`, all primes `≤ D`. Conjecture: `c_L(D)` is
+supported on primes `≤ D` and 2, which would close item 3 at every prime above `2^{122.2}`. The toys are far from the prize regime (`c = 3`,
+`h + 1 = 128`). The prize is not proved.
+
 ## 2026-10-17 CHECKPOINT 13 (2-adic lane, symbolic session, sole worker): framework §§363–380, harnesses o026tb–o026th; next free letter o026ti; user direction (after §379): no subfamily/stratum censuses, proofs general and elegant
 
 **Read first:** §372 (status in rungs: proved = attack half at every prime `> 2^{249}` and Johnson safety; Johnson is `4.7`–`5.6` brackets above the answer point; field half necessary = `(E)` for every pencil + `|F| > 2^{252.4}` + `p ∤ G_{2^{128}}`; sufficient = `(E)` + accident budget), §367 (the core at the horizon: one equation `D(E) ≡ 0 mod 𝔭` on `2^{252}` `126`-subsets of `μ_{256}`, budget `2^{128} ≈ p^{1/2}`), §368 (**norm bound** `‖a‖ ≥ p^{1/φ(N')}` for `a ∈ 𝔭`: layer one closed at level `128` for every `256`-bit prime; supersedes o026sz's certificate), §379.3 (the second-moment framing: `#acc ≤ √(|S| + C)`, collisions at most `2^8 ×` random suffice) with §380.1 (the second moment has no almost-all theorem by heights; the accident count has §288's), §374.1 (`(E)` is an integer statement: the minor vanishes in `Z[ζ_N]` iff its group-ring histogram is `N/2`-periodic).

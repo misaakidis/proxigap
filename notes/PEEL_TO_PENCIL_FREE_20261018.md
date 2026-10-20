@@ -465,3 +465,45 @@ reach of the present methods.
 4. Layers `≥ 3` and the quadratic classification.
 
 BN254 stays an open attack candidate (assembly §5.5). **The prize is not proved.**
+
+## 13. The base-locus statement of §12.3 is a characteristic-zero content statement (harness o026ug, 2026-10-20) `[P]` reduction, `[T]` toys, `[C]` support
+
+**13.1 The reduction `[P]`.** Write `I_D` for the degree-`D` forms vanishing on every secant flat `span\{c_x : x ∈ T\}` (§12.3) and
+`L` for the monomial line. A monomial's syndrome is a coordinate vector, so `L` is a coordinate line `L(j_1, j_2)`.
+- `I_D` is defined over `Q`: Galois permutes the flats. The torus `z_j ↦ ω^j z_j` (`ω ∈ μ_N`) preserves the union of the flats, and its
+  weight spaces are coordinate subspaces. So `I_D` has a basis of weight-homogeneous **integer** forms, and each restricts to `L` as
+  `γ^{i_0}P(γ^m)`, `m = N/\gcd(j_2 − j_1, N)`.
+- An integer form vanishing on every flat in characteristic zero vanishes on every flat over `F_p` for every `p` with `μ_N ⊂ F_p`: reduce
+  the identity `F(Σλ_xc_x) = 0` in `Z[ζ][λ]` modulo a prime above `p`.
+- Put `c_L(D) = \gcd` of the coefficients of `F|_L` over the integer forms `F ∈ I_D`. Then **`p ∤ c_L(D)` ⟹ `L ∉ Bs_{F_p}`**, and
+  `c_L(D') | c_L(D)` for `D' ≥ D` (multiply by `z_{j_1}^{D'−D}`).
+
+So "the monomial line is not in `Bs_r`" does not need a minor of astronomical height to be a unit at `r`. It needs `r` not to divide one
+characteristic-zero integer, the restriction content, which can be certified by a single integer form with a small coefficient on `L`.
+Item 3 of §12.5 thereby moves from the field half to characteristic zero (with the char-0 statement `L ∉ Bs_Q` as recorded in §12.3).
+
+**13.2 Toys `[T]`** (o026ug, exact: CRT over 12 primes, rational reconstruction, then exact vanishing on every flat modulo the
+BLS12-381 scalar `r` by grid evaluation).
+
+| `N` | `c` | `D` | `dim I_D` | lines outside `Bs` | contents |
+|---|---|---|---|---|---|
+| 8 | 2 | 7 | 2 (weights 6, 7) | 6 / 6 | all 1; e.g. `F|_{L(0,2)} = γ^7 − γ^3` |
+| 16 | 6 | 3 | 20 | 25 / 28 | all 1 |
+| 16 | 6 | 4 | 130 | 28 / 28 | 1, and `\| 2` on `L(6,7)` |
+| 16 | 5 | 5, 6 | — | 18, 25 / 28 | in `\{1, 3\}` |
+
+The whole forms (in the reconstructed basis) are larger, up to `69 = 3·23` at `c = 5`, `D = 6`, a prime above `D`; their restrictions
+to the coordinate lines use only the primes 2 and 3, both `≤ D`. The restrictions vanish at the line's bad
+parameters, which are torus orbits, and look like products of `γ^m − κ` with `κ` a root of unity.
+
+**13.3 Conjecture `[C]`.** `c_L(D)` is supported on the primes `≤ D` and on 2. Under it, §12.3's base-locus statement holds at every
+prime above `2^{122.2}`, BLS12-381 and BN254 included, from characteristic zero alone.
+
+**13.4 Limits `[D]`.**
+- The toys with `c = 5, 6` are far from the prize regime (`c = 3` with `h + 1 = 128`).
+- The closest computable analogue, `N = 16, c = 2`, has `I_D = 0` up to `D = 8` (scratch), out of reach here.
+- The reported contents are gcds over a `Q`-basis; the lattice content divides them.
+- A proof of 13.3 at the prize needs an explicit or structural integer certificate in degree `≈ 2^{90}`–`2^{122}`. This section supplies
+  the reduction and the evidence, not the certificate.
+
+**The prize is not proved.**
