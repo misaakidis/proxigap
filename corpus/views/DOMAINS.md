@@ -7,13 +7,13 @@
 
 curves, divisors, Riemann-Roch, Brill-Noether, Prym varieties, isogenies and torsion points on subvarieties of tori (Manin-Mumford / Lang-Laurent). Reached for from 2026-09-20 when the census was read as speciality of a divisor and certificates as torsion points on a hypersurface.
 
-- 14 claim(s)
+- 16 claim(s)
 
 ## `D.coding` — coding theory
 
 Reed-Solomon codes, list decoding, proximity gaps, FRI. The program's home domain and where the prize is posed.
 
-- 382 claim(s)
+- 385 claim(s)
 
 ## `D.combinatorics` — combinatorics
 
@@ -55,7 +55,7 @@ ideal lattices, Ring-SIS, SWIFFT, short-vector questions.
 
 q-adic valuation, the ultrametric, digit expansions, the tree.
 
-- 139 claim(s)
+- 140 claim(s)
 
 ## `D.physics` — statistical physics
 

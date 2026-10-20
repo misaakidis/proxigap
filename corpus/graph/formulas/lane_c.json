@@ -800,7 +800,7 @@
   "holds_in": [
    "G.smooth"
   ],
-  "holds_when": "any field containing mu_n (char != 2) for Pade, (Fib) and the descent machine; the gate substitute needs a split prime and the stated inequality",
+  "holds_when": "any field containing mu_n (char != 2) for Pade, (Fib) and the descent machine; the gate substitute needs a split prime and the stated inequality  [X] Lane R R8 finding 6: Pade uniqueness as printed (diagonal bounds deg Lambda_i + deg Omega_i < N) does not support its proof; it needs the cross bounds deg Lambda_1 + deg Omega_2 < N and deg Lambda_2 + deg Omega_1 < N, which with deg Lambda <= t, deg Omega < t require 2t <= n - N, the unique-decoding regime -- false where the census lives. See M.minimal_filter_lemma_and_the_cross_degree_bound.",
   "kind": "IDENTITY",
   "payoff": "the staircase has two proofs and the second (product-side) one transfers to F_r with a gate in place of its characteristic-zero base",
   "provenance": [
@@ -1194,7 +1194,7 @@
   "holds_in": [
    "G.smooth"
   ],
-  "holds_when": "the normalisation h := phi(N) = N/2 (the degree, never the conductor) is adjudicated; the conductor descent (sheet-parity split) is Lane G's and was not verified here. (C-res) [C]: no concurrence has two independent equal-sign merges among the twelve monomials -- linear algebra over Z/2n', no prime",
+  "holds_when": "the normalisation h := phi(N) = N/2 (the degree, never the conductor) is adjudicated; the conductor descent (sheet-parity split) is Lane G's and was not verified here. (C-res) [C]: no concurrence has two independent equal-sign merges among the twelve monomials -- linear algebra over Z/2n', no prime  [X] Lane R R16 (later): the conductor descent behind 'one conductor down, masses 20, 18, 72' is INVALID -- gating the parity parts D_0, D_1 separately fails because mod P the split is one congruence (1 + 2 zeta_16 lies in a prime above 257 with part masses 1 and 4); do not quote 20, 18, 72. Correct form (M.transfer_mass_floor): (Transfer) holds when mu(D) < r^{2/phi(N_D)}, N_D the least conductor holding all twelve monomials in one coset; single-polygon setting: N_D <= n', floor 249.74 > 144, so every determinant transfers, tangents included; mixed parity: proved only for mu(D) <= 15, beyond it (C-res') is open.",
   "kind": "INEQUALITY",
   "payoff": "the first closed instance of (K): three-incidence concurrences add nothing mod r",
   "provenance": [

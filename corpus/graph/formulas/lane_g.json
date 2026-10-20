@@ -651,7 +651,7 @@
   "holds_in": [
    "G.smooth"
   ],
-  "holds_when": "any field for the involution and the arrangement; the antipodal pairing over Q. (Inv) 'only dihedral triples up to O(1)' was conjectured here and RETRACTED in G27: over Q the classification is Theorem O (centre, parallel, altitudes, mirror) with Theta(n'^3) non-dihedral loci; what is true is multiplicity <= 3 (Inv'), so R_2 <= 10 nu^2 off (E1). (C-res) answered in G22: same-sign multiplicity is capped at 3, so mass <= 20, and every merge pattern clears the gate -- (Inv) holds over F_r",
+  "holds_when": "any field for the involution and the arrangement; the antipodal pairing over Q. (Inv) 'only dihedral triples up to O(1)' was conjectured here and RETRACTED in G27: over Q the classification is Theorem O (centre, parallel, altitudes, mirror) with Theta(n'^3) non-dihedral loci; what is true is multiplicity <= 3 (Inv'), so R_2 <= 10 nu^2 off (E1). (C-res) answered in G22: same-sign multiplicity is capped at 3, so mass <= 20, and every merge pattern clears the gate -- (Inv) holds over F_r  [X] Lane R R16: G22.4(b)'s box '(C-res) is negative: no merge pattern defeats the gate' and the clause '(Inv) holds over F_r' are retracted -- the sheet-parity descent is invalid; what is open is (C-res') for mixed-parity determinants of mass >= r^{2/n'}.",
   "kind": "IDENTITY",
   "payoff": "turns the round note's Moebius-rigidity residue into an explicit line arrangement and a finite matching problem",
   "provenance": [

@@ -9126,3 +9126,40 @@ Source: `notes/lanes/LANE_I_CODING.md`, which was entirely uncited (23 of 23 sec
 **Questions:**
 - Q.configurations_one_pencil_can_carry;
 - Q.pade_block_plus_defect_law.
+
+## Batch 144 — Lane R (review), R0–R24 (synthesis scan, 2026-10-20)
+
+Source: `notes/lanes/LANE_R_REVIEW.md`, which was not cited before (67 sections). Most of it is errata already folded into the notes. Banked here are only the reviewer's own derivations and the corrections that later statements make to nodes in this corpus: 6 formulas, 4 claims, 3 questions and three [X] updates.
+
+**Formulas:**
+- **The minimal-filter lemma.** Every split locator has a filter of degree a with A(0) ≠ 0 for the same window, so the retraction of §245.4 is total.
+- **Padé uniqueness needs the cross-degree bounds.** These fail in the census regime.
+- **The shifted-window census at n = 32** (MEASURED). It has 34042 unstructured sets with e ∈ {2, 3}, which refutes (PA1) and (SST). Also:
+  - the lifted gap (e₀+1)M − 1 − d;
+  - the gap law with its max(q, ·) branch;
+  - e + def_M + 2(q_ext − h) = M − 1.
+- **Mirror closure at rung M+1.** α = −c²x^{m'}ζ^j ᾱ for every set, so an accident needs a conjugate prime pair. A mass bound turns the structural census into a proof.
+- **(H) follows from E4 on its strata.** The first non-implied test is at (64, 8), M' = 2. Barrier repairs: F_{97²}, and twist-fixed sets as a third case.
+- **Close codewords:**
+  - they are self-inversive;
+  - a reflection exchanges the two centres;
+  - the stabiliser surplus table (M ≥ 4 is s(⟨ρ⟩) ≥ 1);
+  - the error set is pair-free on at least M + 3 classes;
+  - hole-blind certificates are codewords with one pole.
+- **The fibre as a modulated filter bank.** Equations left = active channels − 1. A phase of order ≥ 4 never comes alone in characteristic 0.
+
+**Claims:**
+- the exact-identities pattern is half fair (this narrows K.coding.the_programme_advances_on_exact_identities);
+- the recurring slips the gate catches;
+- symmetry and induction explain families, not dense cores;
+- where the ground is firm.
+
+**Questions:**
+- Q.stab_every_certificate_is_a_fixed_point;
+- Q.hb_hole_blind_certificates_are_padding;
+- Q.c_res_prime_mixed_parity_determinants.
+
+**[X] updates (later statements win):**
+- M.pade_uniqueness_and_the_fibre_theorem: the cross-degree bounds.
+- M.twelve_term_concurrence_transfers_at_the_quotient_conductor: the conductor descent is invalid, so 20/18/72 must not be quoted. The correct form is M.transfer_mass_floor.
+- M.record_ratio_is_a_moebius_involution_and_incidences_are_lines: G22.4(b)'s "(C-res) negative" is retracted.

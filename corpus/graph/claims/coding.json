@@ -6288,6 +6288,47 @@
   "status": "PROVED",
   "verified_how": "the normative document files all eighteen with load-bearing / superseded verdicts and the link each serves"
  },
+ "K.coding.symmetry_and_induction_explain_families_not_dense_cores": {
+  "concepts": [
+   "C.certify_absence"
+  ],
+  "domains": [
+   "D.coding",
+   "D.cyclotomic"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "Q.dense_core_law_at_level_two"
+   },
+   {
+    "kind": "about",
+    "to": "Q.symmetry_conjecture_I"
+   },
+   {
+    "kind": "about",
+    "to": "M.close_codewords_two_centres_and_the_stabiliser_surplus"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.close_codeword",
+  "payoff": "names the one place the symmetry-and-induction programme is untested: the dense cores at the base",
+  "provenance": [
+   {
+    "anchor": "## R24. Round 8 (2026-09-27)",
+    "commit": "ed797774",
+    "date": "2026-09-27",
+    "file": "notes/lanes/LANE_R_REVIEW.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Every family with no equation left is explained by a symmetry and an induction: the free stratum by rotation, the reflection stratum and its lifts by reflection with rotation, the singularity by a count. The dense cores of level 2 hold in Z[zeta] with one equation left and no known symmetry of the set, and every sub-period stratum without a reflection is a lift of them.",
+  "status": "DERIV",
+  "verified_how": "reviewer's test of the user's conviction (R24 item 10)"
+ },
  "K.coding.symmetry_kills_rows_and_the_field_fills_the_rest": {
   "concepts": [
    "C.aliasing"
@@ -11459,6 +11500,61 @@
   "status": "PROVED",
   "verified_how": "[L] the count of six files is the note's own"
  },
+ "K.method.recurring_slips_the_gate_catches": {
+  "concepts": [
+   "C.certify_absence"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "fence": "the gate's track record",
+    "kind": "kin",
+    "to": "K.method.the_review_gate_was_right_each_time"
+   },
+   {
+    "kind": "about",
+    "to": "M.field_tags_of_the_safety_branch"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.line",
+  "payoff": "a checklist for any agent banking a result",
+  "provenance": [
+   {
+    "anchor": "## R0. The gate, and what it checks",
+    "commit": "08031065",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_R_REVIEW.md"
+   },
+   {
+    "anchor": "## R1. Review of §221",
+    "commit": "08031065",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_R_REVIEW.md"
+   },
+   {
+    "anchor": "## R7. §227 second pass",
+    "commit": "4d67c722",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_R_REVIEW.md"
+   },
+   {
+    "anchor": "## R11. §248 re-submitted",
+    "commit": "de566782",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_R_REVIEW.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The gate's recurring catches: the hypothesis n = 2^m dropped in transit (three times); a field tag <any> on a step that secretly uses conjugation, Galois, Lucas or Kronecker; ordered against unordered counts; and a 'new' result banked one lane over (four times). The reviewer's own error (a constant back-solved from the draft) gave the rule: anchor every constant in the corpus, never in the draft.",
+  "status": "PROVED",
+  "verified_how": "the gate's findings across R1-R12"
+ },
  "K.method.the_2_26_5_figure_outlived_its_basis": {
   "concepts": [
    "C.retraction_ledger",
@@ -11584,6 +11680,43 @@
   "statement": "The early chains reuse labels for unrelated results. 'Theorem A' is also the top-gap crystal theorem (08-13), a ternary class sum (R111-A) and the product-word attack (CHAIN C6); 'Theorem B' is a Banaszczyk bound and a conditional safety theorem; 'L1' names four different steps; the keystones (K1)/(K2) and Theorems C/D each name two.",
   "status": "PROVED",
   "verified_how": "read in the notes during the 2026-10-20 banking; each node carries the disambiguation in its holds_when"
+ },
+ "K.method.the_exact_identities_pattern_is_half_fair": {
+  "concepts": [
+   "C.certify_absence"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "fence": "R12 narrows I17.4's claim to the gate and Halasz",
+    "kind": "kin",
+    "to": "K.coding.the_programme_advances_on_exact_identities"
+   },
+   {
+    "kind": "about",
+    "to": "M.floor_audit_reach_index_and_the_degree_wall"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.line",
+  "payoff": "keeps the next round from abandoning G2.2, the programme's most productive tool",
+  "provenance": [
+   {
+    "anchor": "## R12. §249, §250, §251",
+    "commit": "9ad3e52e",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_R_REVIEW.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Lane I's rule that the programme advances on exact identities is half fair. Fair: the mass gate and Halasz closed nothing alone, for two diagnosed reasons (degree, not size; a missing node count). Unfair: G2.1 and G2.2 are inequalities and carry the geometry lane, and the identity list omits identities that led nowhere (the arc law, the 224 reflection), which is survivorship.",
+  "status": "DERIV",
+  "verified_how": "review of the cross-cutting question (R12)"
  },
  "K.method.the_framework_reuses_theorem_letters": {
   "concepts": [
@@ -11988,6 +12121,46 @@
   "states": "M.answer_point_16385_candidate",
   "status": "DERIV",
   "verified_how": "rule adopted in image note 26.1(i) after the net excess (#Bad - C_1)/C_1 was read as the twist term (10/21 = 0.476 and 4241/5005 = 0.847 at n' = 8, 16 while layer one fell 0.762 -> 0.406); applied against the conjecture's own side in 42.3 (two-point extrapolation is not evidence for n' = 128)."
+ },
+ "K.method.where_the_ground_is_firm": {
+  "concepts": [
+   "C.certify_absence"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "Q.accident_budget_conjecture_IV"
+   },
+   {
+    "kind": "about",
+    "to": "Q.core2"
+   },
+   {
+    "kind": "about",
+    "to": "M.mirror_closure_and_the_accident_prime_pair"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.close_codeword",
+  "payoff": "tells a newcomer which banked results to build on and which to re-test first",
+  "provenance": [
+   {
+    "anchor": "## R24. Round 8 (2026-09-27)",
+    "commit": "ed797774",
+    "date": "2026-09-27",
+    "file": "notes/lanes/LANE_R_REVIEW.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Trusted most: the error side (support stable under rotations iff the codeword is a polynomial in the power), the two-sheet form and the singularity, and the mirror (phase law, extra row, the prime pair). Trusted least: the accident rate q^-s (measured q^-2 where q^-3 was predicted, on sets), (H) and what rests on it, and (Core) at every conductor (its evidence is one conductor, (32, 4)).",
+  "status": "DERIV",
+  "verified_how": "the reviewer's list (R24)"
  },
  "K.programme.state": {
   "concepts": [],

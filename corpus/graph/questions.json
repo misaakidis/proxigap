@@ -421,6 +421,28 @@
   ],
   "settled_by": "three things (closing-proof assembly 5.5): (i) a carrier line realising that horizon pencil written down; (ii) its C_0 + lambda_2 C_0 certificates pairwise distinct mod r_BN254 (a (star')-type lattice statement, ~0.08 expected collisions); (iii) lambda_2 attained (rank two on the whole coset, all reflection twists distinct; checked exactly at conductor 32). Also open at BN254: its own (star') run for the rung-8192 attack half (Q.star_prime_ternary_lattice). An attack candidate, not a claim; the answer point at BN254 is open in both directions."
  },
+ "Q.c_res_prime_mixed_parity_determinants": {
+  "asks": "(C-res'): is no mixed-parity twelve-term concurrence determinant of mass >= r^{2/n'} a non-zero element of P? Mixed-parity determinants of every even mass from 16 to 46 exist (n_2 = 16) and persist at the prize conductor; each same-sign merge is one monomial relation, so the uncovered set is a union of codimension >= 2 monomial families.",
+  "buys": "(Transfer) in the two-polygon setting, i.e. term (C) over F_r reduces to characteristic 0",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.transfer_mass_floor"
+   },
+   {
+    "kind": "about",
+    "to": "M.twelve_term_concurrence_transfers_at_the_quotient_conductor"
+   }
+  ],
+  "provenance": [
+   {
+    "anchor": "## R16. What §252 left conditional",
+    "commit": "3f434c69",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_R_REVIEW.md"
+   }
+  ]
+ },
  "Q.cascade_residue_lands_one_eighth_above": {
   "about": [
    "M.runner_up_descent_inequality",
@@ -1417,6 +1439,34 @@
     "commit": "b803988f",
     "date": "2026-09-20",
     "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   }
+  ]
+ },
+ "Q.hb_hole_blind_certificates_are_padding": {
+  "asks": "(HB): for M >= 4, is every hole-blind certificate padded, i.e. no element of the code with a simple pole allowed at a hole is close to the word unless its residue vanishes? Test: for each multiset certificate, is its support a certificate one rung up. At the base level at least 339 are not, so the statement concerns levels above it.",
+  "buys": "brings nearly half the certificates of the main line under the structure theorem",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.close_codewords_two_centres_and_the_stabiliser_surplus"
+   },
+   {
+    "kind": "about",
+    "to": "Q.core2"
+   }
+  ],
+  "provenance": [
+   {
+    "anchor": "## R21. Round 7 (2026-09-27)",
+    "commit": "91475d19",
+    "date": "2026-09-27",
+    "file": "notes/lanes/LANE_R_REVIEW.md"
+   },
+   {
+    "anchor": "## R24. Round 8 (2026-09-27)",
+    "commit": "ed797774",
+    "date": "2026-09-27",
+    "file": "notes/lanes/LANE_R_REVIEW.md"
    }
   ]
  },
@@ -3256,6 +3306,28 @@
    }
   ],
   "settled_by": "OPEN [C]. Measured in the conductor-32 model of level 256 with room off the exact zero set (M.sr_measured_in_the_level256_model: nonzero fibres < 0.06 sqrt|Z|; the zero fibre at s = 2 mod 4 is an exact virtual-pairing family killed by the second minor), so it must be stated off Z^ex; at level 256 the field content is one equation on ~2^243 sets (c <= 4.4) plus common accidents of both minors (2^-260 random). It is framework 367's square-root bound for one polynomial on a Boolean slice, needed once per minor, uniformly in N. Closed routes: sign-layer anti-concentration and moments (K.coding.sign_layer_anticoncentration_cannot_supply_sr). The (L3) of the closing-proof assembly for one-class lines."
+ },
+ "Q.stab_every_certificate_is_a_fixed_point": {
+  "asks": "(Stab): is every close codeword in characteristic zero fixed by a non-trivial element of the symmetry group of its word (rotations, reflections, octave maps s -> zeta^c s^k on set and coefficients)? First test, no new engine run: the stabiliser of every core (not set) at the base level on the theta = 0 line at n = 16, 32. One core in Z[zeta] with trivial stabiliser refutes it.",
+  "buys": "either the structure theorem as a list of fixed loci, or proof that the base needs an arithmetic explanation",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "K.coding.symmetry_and_induction_explain_families_not_dense_cores"
+   },
+   {
+    "kind": "about",
+    "to": "Q.symmetry_conjecture_I"
+   }
+  ],
+  "provenance": [
+   {
+    "anchor": "## R24. Round 8 (2026-09-27)",
+    "commit": "ed797774",
+    "date": "2026-09-27",
+    "file": "notes/lanes/LANE_R_REVIEW.md"
+   }
+  ]
  },
  "Q.star_prime_ternary_lattice": {
   "about": [

@@ -1,0 +1,309 @@
+{
+ "M.close_codewords_two_centres_and_the_stabiliser_surplus": {
+  "area": "lane_r",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "Q.core2"
+   },
+   {
+    "fence": "the two centres +-c_R",
+    "kind": "kin",
+    "to": "M.sheet_form_of_the_word_and_the_three_term_identity"
+   },
+   {
+    "fence": "the fold on the error side",
+    "kind": "kin",
+    "to": "M.fold_on_the_error_side"
+   },
+   {
+    "kind": "about",
+    "to": "M.deck_dividend_and_the_core_count"
+   }
+  ],
+  "expr": "every close codeword is self-inversive in characteristic 0: with c*(z) = z^{N-M} conj(c)(1/z), R_gamma* = x^{-m'} R_{gamma'} and the phase law force c = x^{m'} c*, and c_e, c_o, u = c - R_gamma, v = c + R_gamma are self-inversive separately -- after one phase the problem is a real trigonometric polynomial between two real centres +-R_gamma;  a reflection lift rho(z) = kappa'/z (kappa'^M = x^2) EXCHANGES the sheets and, at theta = 0, the centres; a non-even close codeword has trivial deck stabiliser, so its deck orbit is M distinct close codewords of one gamma;  STABILISER SURPLUS s(H) = equations - unknowns for H-fixed codewords: s(mu_M) = 0, s(<rho, mu_{M/2}>) = 0, s(mu_P) = M/P - 1, s(<rho>) = M/2 - 1, s(1) = M - 1; at M = 2, s(<rho>) = 0 (the reflection stratum is a square system), so 'M >= 4' is the inequality s(<rho>) >= 1 -- a count says where to look, not what holds (at M = 4 mu_2 occurs with s = 1, rho does not);  a non-even close codeword has errors in at least n/4 + M/2 + 1 of the n/2 antipodal classes: its error set is pair-free on at least M + 3 classes;  a hole-blind certificate is an element of the code with one simple pole allowed at the hole (r_gamma = c'' + t/(z - h)), padded iff t = 0;  the 2-adic 'two centres congruent mod 2' mechanism applies verbatim at M = 2, where the conclusion is false, so it cannot be the whole proof",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "self-inversiveness and the reflection action characteristic 0 (the reflection map on the list is any field); the surplus table is a count; reviewer's derivations, ungated",
+  "kind": "IDENTITY",
+  "payoff": "names what M >= 4 is in equations and turns (Core_2) into a statement about nearly pair-free error sets",
+  "provenance": [
+   {
+    "anchor": "## R20. Second pass on §88–§89",
+    "commit": "91475d19",
+    "date": "2026-09-27",
+    "file": "notes/lanes/LANE_R_REVIEW.md"
+   },
+   {
+    "anchor": "## R21. Round 7 (2026-09-27)",
+    "commit": "91475d19",
+    "date": "2026-09-27",
+    "file": "notes/lanes/LANE_R_REVIEW.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "rho": {
+    "role": "reflection lift"
+   },
+   "s(H)": {
+    "role": "equations minus unknowns for H-fixed codewords"
+   }
+  },
+  "verified_how": "derivations in the review lane (R20 finding 12, R21)"
+ },
+ "M.fibre_as_a_modulated_filter_bank": {
+  "area": "lane_r",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.uncertainty_on_a_fibre_is_reversed_and_the_fourier_minor"
+   },
+   {
+    "fence": "Meshulam's refinement",
+    "kind": "kin",
+    "to": "L.meshulam_uncertainty_abelian"
+   },
+   {
+    "kind": "about",
+    "to": "Q.symmetry_conjecture_I"
+   }
+  ],
+  "expr": "the polygon is Z/n, a fibre a coset of the decimation lattice, the phases c_r the POLYPHASE components, the deck group the modulation group of an M-channel uniformly modulated maximally decimated filter bank; the word is the alias of the codeword R_gamma under the two sheets with opposite signs (a quadrature-mirror pair); a close codeword is alias cancellation on a non-uniform sampling set;  [P] for a codeword with active phases the multiples of M/p, agreement on a coset of mu_{M/p} inside a fibre is one equation on the p channel values, and equations left = active channels - 1 = the number of alias terms (R21's s(mu_P) read by channels);  in characteristic 0 a phase of order >= 4 never comes alone (c_{M-r} = x^{m'} c_r*, |c_{M-r}(y)| = |c_r(y)| on the horizon), so the two-phase uncertainty bound of 8.3 has content only over finite fields; Donoho-Stark/Meshulam give e_y >= 3M/8 at three phases, so no size bound reaches a three-phase codeword; with the real form, A + B(-1)^k + C cos(2 pi r k/M + beta) has at most 3M/4, M/2, 4M/L zeros for L = 4, 8, >= 16;  Conjecture I in this language [C]: a close codeword has at most two active channels (DC and Nyquist), at most one alias term cancelled -- the idea explains why one bit CAN be lost, not why two cannot",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the channel count any field; the conjugate-pair statement characteristic 0; literature (Donoho-Stark, Meshulam, QMF banks) from memory; reviewer's, ungated",
+  "kind": "IDENTITY",
+  "payoff": "a signal-processing name for the certificate (alias cancellation) with one proved count and a sharpened uncertainty bound",
+  "provenance": [
+   {
+    "anchor": "## R24. Round 8 (2026-09-27)",
+    "commit": "ed797774",
+    "date": "2026-09-27",
+    "file": "notes/lanes/LANE_R_REVIEW.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "L": {
+    "role": "order of the active character"
+   },
+   "c_r": {
+    "role": "polyphase component r"
+   }
+  },
+  "verified_how": "argument in the review lane (R24)"
+ },
+ "M.h_follows_from_e4_on_its_strata": {
+  "area": "lane_r",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "Q.bad_gamma_lies_in_the_horizon_field_H"
+   },
+   {
+    "fence": "Lane C's proof on the sub-period shape",
+    "kind": "kin",
+    "to": "M.h_on_the_sub_period_shape_and_the_cost_of_an_accident"
+   },
+   {
+    "kind": "about",
+    "to": "K.coding.e4_needs_a_characteristic_zero_input"
+   }
+  ],
+  "expr": "reviewer's lemma <0>: if the phase span V_S of a certificate is spanned by polynomials with coefficients in F_h and V_S is not inside W', then gamma lies in F_h (take Q in V_S n F_h[y] outside W': gamma = -Q(x)/(Q_0 + zeta^j Q_{m'}));  it covers every stratum E4 reports at M = 4 -- free V_S = <G>, pinned <G, yG>, sub-period <G^e, G^o> or <G^e, G^o, yG^o> -- so (H)'s [T] evidence at (32, 4) is IMPLIED by the E4 classification and is not independent of it ((32, 8) is the singularity m' = 1, all free); the first non-implied test is a period M' < M/2 stratum, first at (n, M) = (64, 8), M' = 2;  (H) is <0> only: the twist images of small-field extras are certificates on 22 of 322 down to 0 of 11, the <r> failure;  barrier repairs: F_97 contains mu_32 but not mu_64, so the barrier example must be read over mu_n or over F_{97^2} (extension of scalars preserves certificates); twist-fixed sets (tau S = S, e.g. every S in mu_{n/2} at M = 4) form a third case of E4 covered by neither half, and the '1208 extras' evidence for the twist half is vacuous (the premise never occurs among them)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "characteristic 0; the strata classification at (32, 4) is [T] (quoted for j = 3, 6); reviewer's derivation, ungated",
+  "kind": "IDENTITY",
+  "payoff": "(H) is a corollary of E4 where E4 is known, so its tests say nothing new until a period-M/4 stratum appears",
+  "provenance": [
+   {
+    "anchor": "## R18. Round 5 (2026-09-27)",
+    "commit": "cff6382e",
+    "date": "2026-09-27",
+    "file": "notes/lanes/LANE_R_REVIEW.md"
+   },
+   {
+    "anchor": "## R19. Gate on the draft of image note §88",
+    "commit": "cff6382e",
+    "date": "2026-09-27",
+    "file": "notes/lanes/LANE_R_REVIEW.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "V_S": {
+    "role": "phase span of the certificate"
+   },
+   "W'": {
+    "role": "the null subspace"
+   }
+  },
+  "verified_how": "reviewer's lemma and audit (R18 finding 2, R19 findings 2-3)"
+ },
+ "M.minimal_filter_lemma_and_the_cross_degree_bound": {
+  "area": "lane_r",
+  "edges": [
+   {
+    "fence": "the diagonal-bound statement corrected here",
+    "kind": "kin",
+    "to": "M.pade_uniqueness_and_the_fibre_theorem"
+   },
+   {
+    "fence": "the same boundary",
+    "kind": "kin",
+    "to": "K.coding.classical_deconvolution_dies_at_unique_decoding"
+   },
+   {
+    "kind": "about",
+    "to": "M.key_equation_scroll_three_names_and_the_vacuous_gap"
+   }
+  ],
+  "expr": "for a split locator Lambda (monic, deg t) and a window [t, t + a) of a gap conditions on A Lambda: (i) deg A >= a is FORCED (deg(A Lambda) = t + deg A would lie inside the gap); (ii) deg A = a is achievable for EVERY split Lambda (the a x (a+1) system is triangular of full rank a, a line of solutions); (iii) with deg A <= a + 1 the solution space has dimension 2 while those with A(0) = 0 form a line, so some filter with A(0) != 0 exists for the SAME window -- every T, periodic or not, has a minimal filter, and a gap statement that removes deg A points from a set of size t >> a says nothing: the retraction of 245.4 is total;  Pade uniqueness needs the CROSS bounds deg Lambda_1 + deg Omega_2 < N and deg Lambda_2 + deg Omega_1 < N (the diagonal bounds deg Lambda_i + deg Omega_i < N do not suffice: N - 1 + 0 against 0 + N - 1 breaks it); with deg Lambda <= t, deg Omega < t they require 2t <= n - N, the unique-decoding regime, false in the census regime (1032190 <= 524288 fails at the prize) -- 'cores-and-padding IS Pade uniqueness' holds only there;  (GR_r) gives the AGGREGATE census bound, not pointwise deconvolution (finite flatness permits pointwise failures);  (Comb-q) [C]: on a comb line of period P the window conditions factor through F[z]/(1 - z^P) with O(1) residual freedom without forcing c(gamma) << a; without it the excess law is a toy observation (q <~ M against a = M + 1 gives e <= 1)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "any field; reviewer's derivations in the gate (R8 finding 2, R9 finding 1); the Pade correction applies to the diagonal-bound statements banked from 246 item 4 and Lane C C18.1",
+  "kind": "IDENTITY",
+  "payoff": "closes the pointwise deconvolution question for every line and fences Pade uniqueness to the regime where it is true",
+  "provenance": [
+   {
+    "anchor": "## R8. Review of the §246 draft",
+    "commit": "02508f7c",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_R_REVIEW.md"
+   },
+   {
+    "anchor": "## R9. §246 revised",
+    "commit": "02508f7c",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_R_REVIEW.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "A": {
+    "role": "filter polynomial"
+   },
+   "a": {
+    "role": "number of gap conditions"
+   }
+  },
+  "verified_how": "re-derivation in the review gate"
+ },
+ "M.mirror_closure_and_the_accident_prime_pair": {
+  "area": "lane_r",
+  "edges": [
+   {
+    "fence": "the mirror and phase law",
+    "kind": "kin",
+    "to": "M.locator_mirror_and_the_frequency_rung_step"
+   },
+   {
+    "kind": "about",
+    "to": "M.minor_ideal_of_a_set_and_its_three_symmetries"
+   },
+   {
+    "kind": "about",
+    "to": "Q.bad_gamma_lies_in_the_horizon_field_H"
+   }
+  ],
+  "expr": "(mirror closure at rung M + 1, reviewer's [P] <0>): with |S| = M(m'+1) - 2, R_{M-2-q} = c x^{m'} conj(R_q), L_{M-2-q} = c zeta^j conj(L_q) for q <= M - 2, and the extra row (x R_{M-1}, zeta^j P_{M-1+M(m'-1)}) is the mirror of the top row; so if the M phase rows hold and some L_q != 0 (q <= M - 2), the phase law holds and the extra row follows -- except on the hidden stratum L_q = R_q = 0 for all q <= M - 2; over F_q rows q and M - 2 - q are unrelated;  for EVERY set (certificate or not) at a = M = 2: alpha = -c^2 x^{m'} zeta^j conj(alpha), so alpha in P => alpha in conj(P) and q^2 | N(alpha) is [P] (an accident costs a prime pair);  a cheap [P] for 'structural = identity in Z[zeta]': a set that is a certificate at seven primes has prod q^2 ~ 2^280 dividing N(alpha) <= mass^16, so every set whose alpha has coefficient mass < 2^17.5 is structural by proof;  the mirror (sigma_-1 plus reversal P_{S^-1}(z) = conj(c) z^|S| P_S(1/z), valid for every set) is the twist transport at k = -1 -- the twist has no such identity, which is why the phase law is a theorem and (H) a conjecture",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "characteristic 0 for the mirror statements; reviewer's derivations, ungated; the prime-pair divisibility is <r>-usable at every split prime",
+  "kind": "IDENTITY",
+  "payoff": "the extra row costs nothing in characteristic 0, every accident needs a conjugate prime pair, and a computable mass bound would turn the [M] structural census into a proof",
+  "provenance": [
+   {
+    "anchor": "## R18. Round 5 (2026-09-27)",
+    "commit": "cff6382e",
+    "date": "2026-09-27",
+    "file": "notes/lanes/LANE_R_REVIEW.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "alpha": {
+    "role": "the rung-2 minor"
+   },
+   "c": {
+    "role": "(-1)^|S| omega, the self-inversive constant"
+   }
+  },
+  "verified_how": "re-derivation in the review lane (R18 findings 6, 15, 17, 18)"
+ },
+ "M.shifted_window_census_at_n32": {
+  "area": "lane_r",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.excess_is_a_pade_block_and_the_three_roles_of_z2"
+   },
+   {
+    "kind": "about",
+    "to": "M.minimal_filter_lemma_and_the_cross_degree_bound"
+   },
+   {
+    "kind": "about",
+    "to": "Q.pade_block_plus_defect_law"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "b6cf218b",
+    "file": "notes/lanes/LANE_R_REVIEW.md",
+    "kind": "COMPUTATION",
+    "measures": "q = 0 interior gaps of every subset of mu_32 containing 1, with structure classification",
+    "null": "(SST)/(PA1): every set with e >= 2 is a lift plus fewer than M points or has excess 1",
+    "scale": "n = 32, all 2^31 sets, two primes, exact re-verification in Z[zeta_32] per class",
+    "verdict": "34042 unstructured sets with e in {2, 3}; (PA1) and (SST) refuted"
+   }
+  ],
+  "expr": "exhaustive q = 0 gap search over every subset of mu_32 containing 1 (2^31 sets, two primes, one instance per class re-verified exactly in Z[zeta_32]): 34042 UNSTRUCTURED sets with interior gap e >= 2 (24898 with e = 2, 9144 with e = 3, none with e >= 4; by size k = 21: 21336, 20: 8960, 19: 2280, 11: 968, ...); smallest witnesses T = {0,5,7,8,14,20,21,23,28} (e_4 = e_5 = 0) and T = {0,6,7,8,14,20,22,23,24,26} (excess 3); 33272 of them have no mirror symmetry (mechanism unknown) -- so (PA1) 'primitive accidents have excess exactly 1' and (SST)'s dichotomy are refuted at the size A25 named; at n = 16 the 40 deletion-form exceptions are all lifts at M = 2 (A25.4 confirmed exhaustively);  a lift T = pi_M^-1(T_0) u D (|D| = d < M) has E_T = G(z^M) E_D (any field) and p_j(T) = p_j(D) off multiples of M; a run of e_0 vanishing g's gives a lifted gap (e_0 + 1)M - 1 - d (so (A)'s bound e <= M - 1 is wrong; e <= 2M - 1 - d at e_0 = 1);  the gap law is L = max(q, max_{M,C}[M - 1 - d - (q - h)]) (600/635 at n = 8; the free branch q of the minimal-filter lemma was missing); on stratum (N) the true identity is e + def_M + 2(q_ext - h) = M - 1 (q_int = 2 deg H: every unit of filter beyond the holes costs two), correcting 247 item 6';  the banked (Deconv'') record holds vacuously whenever e + min(k, n - k) <= n - 1, so 'zero violations' tests only e >= n/2",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "characteristic 0 (exact in Z[zeta_32]); none of the 34042 violates (Deconv''), whose honest form needs U != empty and M < n; the reviewer's toys are private (scratchpad r13/), not banked",
+  "kind": "INEQUALITY",
+  "payoff": "the first census of shifted windows at n = 32, the datum any structure theorem for gaps must explain",
+  "provenance": [
+   {
+    "anchor": "## R13. Lane A's A25",
+    "commit": "b6cf218b",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_R_REVIEW.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "MEASURED",
+  "symbols": {
+   "def_M": {
+    "role": "periodicity defect"
+   },
+   "e": {
+    "role": "maximal interior gap"
+   },
+   "q_ext, h": {
+    "role": "filter degree and holes absorbed"
+   }
+  },
+  "verified_how": "exhaustive exact census by the review lane (R13)"
+ }
+}
