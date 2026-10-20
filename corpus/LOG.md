@@ -8977,3 +8977,22 @@ Links worth knowing:
   - **the record ratio is a Möbius involution** and incidences are lines (linked to the round note's `M.moebius_rigidity_of_the_record_ratio` and to Theorem O);
   - the arc law has no lift, and unit-entry minors have v_u ≥ j − 1 (the minor route to (Rank-core) is closed);
   - claim: (Rank-core) and (K) are torsion on and torsion near the variety; incidence proofs transfer to F_r and height proofs do not.
+
+## Batches 137–138 — Lane G, G23–G55 (synthesis scan, 2026-10-20)
+
+- **137:**
+  - **the key-equation module is the kernel scroll** (Berlekamp–Massey = T3(c)'s scroll; per-parameter and census extremality are different phenomena);
+  - (Loc), the inverse theorem for the flat census, in its first cases (c = 1 exact; half-coset flats (2/3)^{m−j} below and moment flats (ν/2)^{c−1} below), with the question `Q.loc_inverse_theorem_for_the_flat_census` (bottleneck: the d-point Littlewood–Offord bound);
+  - the non-clique condition is an octave condition, with the census squaring each octave.
+- **138:**
+  - full cosets are strippable, and e₃ = 0 iff the triple-sums are antipodally balanced (the octave relaxation of ℤ-safety(3) is [X]);
+  - **the census by generic rank**, #Bad ≤ r·binom(ν, d), over every field, with the question (Drop);
+  - the twist acts on words, not on lines modulo the code (over F_r only the dihedral group acts on a line);
+  - **the fusion lemma and the inversion row count** (M/2 − 1 equations left after a reflection, over every field; the norm form of (Core₂)), with the question (Mirror-4);
+  - **time reversal fixes every close codeword** (real form, antiperiodic word, the runs bound; (No doublet) [C]);
+  - claim: time reversal is the only symmetry that can carry (Core₂).
+- **Links found:**
+  - G46's row count and image note §63 / §75 are one statement in three languages (phases, matrices, rows);
+  - G41's fusion lemma and `M.census_as_a_sum_over_the_pointwise_stabiliser`;
+  - G51's time reversal and the image note's locator mirror (§84);
+  - G23's scroll and the image note's directrix lemma (§25).

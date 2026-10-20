@@ -974,6 +974,34 @@
   ],
   "settled_by": "a structural reason why some layer of the half-turn recursion has an odd count (the coincidence of the kink pair's residual with the offset-n/2 group's residual), or lemma (F) extended to even attainment and e = 2 seeds. STATUS 2026-10-12: the first doubly cancelling kinks on record are at eleven points, level 64 (lifts 172, 444, 0; closeness 40, 48, 104), all nonzero; an accident at a kink needs Kummer closeness kappa = 3n/2 exactly; lemma (F) is proved for e = 1 odd-attainment births at n >= 128 and holds at 64 by census; all 240 odd-attainment s = 3 orbits at 64 have no kink."
  },
+ "Q.drop_excess_kernel_is_a_fold": {
+  "asks": "(Drop): for every pencil on locators with generic rank r >= 2, are all but (r/theta) binom(nu, d)/binom(m, d) + E parameters carried by certificates containing a bounded set Y_0 with r(Y_0) = 1 (rank one on a coordinate flat)? At level M this is (D') and (Loc) counted in parameters and is not needed for the budget; below level M the right alternative is 'the generic kernel at level M' is pulled back from level 2M'', which was not yet correctly stated. First test: the two-mode lines with Kronecker indices (1,1) at (nu, m) = (8, 3) and (16, 7).",
+  "buys": "a chain on one mechanism (finiteness in gamma): periodic layers bounded by generic rank, structure as folds, and the non-periodic accidents left to one size statement over F_r",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.census_by_generic_rank"
+   },
+   {
+    "kind": "about",
+    "to": "Q.loc_inverse_theorem_for_the_flat_census"
+   }
+  ],
+  "provenance": [
+   {
+    "anchor": "### G38. Q2 and Q3",
+    "commit": "cff6382e",
+    "date": "2026-09-27",
+    "file": "notes/lanes/LANE_G_GEOMETRY.md"
+   },
+   {
+    "anchor": "### G35. Step 0: the strongest proved form",
+    "commit": "cff6382e",
+    "date": "2026-09-27",
+    "file": "notes/lanes/LANE_G_GEOMETRY.md"
+   }
+  ]
+ },
  "Q.dust_list": {
   "about": [
    "O.dichotomy",
@@ -1573,6 +1601,40 @@
   ],
   "settled_by": "a proof of the band law (a cross-committee mod-4 cancellation, not a per-pair statement) and of the T' Newton deficit below n; the Witt-tie lemma alone is circular at a tie. STATUS 2026-10-12: proved below 3n/4 (Theorem A, Proposition B); measured with margin >= n/4 + 8 on 1,126 configurations at 64 and 128; the binding carry is the sign carry at the eighth-turn chord level, never a collision (Theorem C2)."
  },
+ "Q.loc_inverse_theorem_for_the_flat_census": {
+  "asks": "(Loc): does a codimension-c flat of F[Y]_{<=m} with more than (1 - delta) binom(nu - c, m - c) split locators over the n'-gon have all but O(1) of its c defining conditions equal to evaluations (eps(Sigma) >= c - O(1))? First missing input: the d-point Littlewood-Offord bound (Loc-1 sharp) Z(phi) <= binom(nu - 2, m - 2) + E for a functional that is not an evaluation.",
+  "buys": "(MC-sharp) and the sharpening of the 1.512 C_1 and 0.740 C_1 thresholds of the rank-one lemmas toward their natural values; the localisation step of deconvolution",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.loc_inverse_flat_census_first_cases"
+   },
+   {
+    "kind": "about",
+    "to": "M.key_equation_module_is_the_kernel_scroll"
+   }
+  ],
+  "provenance": [
+   {
+    "anchor": "## G23. §244 (deconvolution) in this lane's coordinates",
+    "commit": "02508f7c",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_G_GEOMETRY.md"
+   },
+   {
+    "anchor": "## G24. (Loc) at its first cases",
+    "commit": "02508f7c",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_G_GEOMETRY.md"
+   },
+   {
+    "anchor": "## G25. The CLT route",
+    "commit": "02508f7c",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_G_GEOMETRY.md"
+   }
+  ]
+ },
  "Q.lucas_order_radii_bound": {
   "about": [
    "O.lucas_order"
@@ -1609,6 +1671,34 @@
    }
   ],
   "settled_by": "a bound on the parity cascade of chord depths (the first radius a) and on the second Pell coordinate plus the carry-free depth of the fold-plane angle's cosine (the second radius b), M.lucas_order_is_gram_smith_form. STATUS 2026-10-14: open; the 31-point full house at level 128 has (a, b) = (124, 148) against E_min = 64, excess 208 = 13n/8."
+ },
+ "Q.mirror_4_the_one_equation_at_m4": {
+  "asks": "(Mirror-4): at M = 4 and theta = 0, for every S = kappa/S in mu_n with |S| = N - 2, kappa^2 = -x and Q_3 != 0, is Q_0(x) l'(Q_3) != Q_3(x) l'(Q_0) in Z[zeta]? This is (Core_2) on the inversion-fixed codewords at the level where a single equation protects it. Predicted place of failure if (Core_2) fails: (64, 4), theta = 0, on a mirror-invariant set (2 binom(32,15) sets per line); also sets with Q_3 identically zero and Q_1 != 0.",
+  "buys": "(Core_2) on the inversion-fixed stratum at M = 4; with time reversal both candidate parameters are real up to one root of unity, so it is one real inequality per embedding",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.fusion_lemma_and_the_inversion_row_count"
+   },
+   {
+    "kind": "about",
+    "to": "Q.core2"
+   }
+  ],
+  "provenance": [
+   {
+    "anchor": "### G48. My idea toward (Core₂)",
+    "commit": "91475d19",
+    "date": "2026-09-27",
+    "file": "notes/lanes/LANE_G_GEOMETRY.md"
+   },
+   {
+    "anchor": "### G55. Most promising ideas and directions",
+    "commit": "ed797774",
+    "date": "2026-09-27",
+    "file": "notes/lanes/LANE_G_GEOMETRY.md"
+   }
+  ]
  },
  "Q.mixed_stratum_reopens_the_answer_point": {
   "about": [

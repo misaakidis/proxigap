@@ -46,6 +46,51 @@
   },
   "verified_how": "proofs on the page (Lane G rounds 6-7)"
  },
+ "M.census_by_generic_rank": {
+  "area": "lane_g",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.split_locator_census_on_hypersurfaces_and_flats"
+   },
+   {
+    "kind": "about",
+    "to": "M.key_equation_module_is_the_kernel_scroll"
+   },
+   {
+    "fence": "the function-field step of the proximity-gap literature",
+    "kind": "kin",
+    "to": "M.rung_one_is_free"
+   }
+  ],
+  "expr": "F any field, labels Omega (|Omega| = nu), K_m = F[Y]_{<=m}, P(gamma) = U^ + gamma W^ : K_m -> F^R; for Y in Omega, r(Y) = rank of P on H_Y over F(gamma) and d(Y) = dim H_Y - r(Y) (generic kernel dimension); r = r(empty), d = m + 1 - r:  THEOREM G37: #Bad <= r binom(nu, d) for every instance, and <= r binom(nu, m)/binom(nu - m + r - 1, r - 1) if every d-subset is general;  a flat with d(Y) = 0 carries at most dim H_Y parameters (a nonzero maximal minor); a primitive kernel curve v(gamma) of degree eps has at most eps(nu - m + 1) split specialisations (pseudo-division and Gauss's lemma -- the function-field principle); a flat of defect one carries at most r(Y)(nu - m + 2);  checks: r = 1 (a general carrier line) gives the trivial binom(nu, m), attained; higher rank costs the attacker: at (nu, m) = (128, 63) the bound drops below binom(128, 63) for r >= 13 and below C_1 for r >= 16, and in general position r = 2 already gives (2/66) binom(128, 63) = 0.062 C_1",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "any field; unreviewed when written (Lane G round 5). At level 1 (the whole problem) the bound a binom(n, t + 1 - a) is below trivial but far above the budget: the theorem bounds PERIODIC layers and not the non-periodic layer. What it supplies there is a field-free definition: a certificate has structure iff it contains Y with d(Y) > max(0, d - |Y|)",
+  "kind": "INEQUALITY",
+  "payoff": "a field-free finiteness theorem in gamma: parameters are eigenvalues of general flats (few) or come from excess generic kernel (structure)",
+  "provenance": [
+   {
+    "anchor": "### G37. The census of any line in its generic rank",
+    "commit": "cff6382e",
+    "date": "2026-09-27",
+    "file": "notes/lanes/LANE_G_GEOMETRY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "d(Y)": {
+    "role": "generic kernel dimension"
+   },
+   "r(Y)": {
+    "role": "generic rank on the flat H_Y"
+   }
+  },
+  "verified_how": "proofs on the page"
+ },
  "M.forced_twist_envelope_criterion_and_dichotomy": {
   "area": "lane_g",
   "edges": [
@@ -99,6 +144,130 @@
   },
   "verified_how": "proofs on the page (Lane G rounds 3-4)"
  },
+ "M.full_cosets_are_strippable_and_e3_is_an_antipodal_balance": {
+  "area": "lane_g",
+  "edges": [
+   {
+    "fence": "Cotes on a coset",
+    "kind": "kin",
+    "to": "M.cotes_gamma_power_and_the_classical_equivalence"
+   },
+   {
+    "kind": "about",
+    "to": "Q.safety_j"
+   },
+   {
+    "fence": "the octave condition that does not transfer to safety",
+    "kind": "kin",
+    "to": "M.non_clique_is_an_octave_condition"
+   }
+  ],
+  "expr": "for a full mu_d-coset C = {xi : xi^d = c}: prod_{x in C}(1 + zeta^x t) = 1 - (-1)^d c t^d, so for d >= 4 there is no t, t^2, t^3 term and e_3(C u B) = e_3(B) exactly (full cosets are STRIPPABLE), and for d = 2 it is 1 - c t^2, even in t, so a union of antipodal pairs kills every odd e_k;  e_3(T) = 0 iff the multiset of triple-sums of T is antipodally balanced mod n;  [X] the octave relaxation 'T_m empty' of Z-safety(3) is false at the smallest conductor: T = {0,1,4,5} on mu_8 has T_2 empty and e_3(T) = 0 (4 such at n = 8, 200 at n = 16, exhaustive), since T_1 empty implies T_2 empty and relaxing m admits the antipodally closed sets",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "any field for the coset product; characteristic 0 for the balance criterion. [T] at n = 16 only 1.41% of sets have e_3 = 0 against a hypothesis class of 9.8%; cosets and antipodal closures are two families that miss 35% of the locus at n = 16 -- the corrected open question is to characterise the antipodally balanced sets. Cotes on one full coset is this identity (image note 82)",
+  "kind": "IDENTITY",
+  "payoff": "why full cosets never matter to a record below their size, and the exact criterion for a vanishing third record",
+  "provenance": [
+   {
+    "anchor": "## G31–G33. Ground truth at two conductors",
+    "commit": "b5b1883d",
+    "date": "2026-09-21",
+    "file": "notes/lanes/LANE_G_GEOMETRY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "C": {
+    "role": "full mu_d-coset"
+   },
+   "e_3": {
+    "role": "third record"
+   }
+  },
+  "verified_how": "proofs on the page; exhaustive at n = 8, 16 (harness o026dg)"
+ },
+ "M.fusion_lemma_and_the_inversion_row_count": {
+  "area": "lane_g",
+  "edges": [
+   {
+    "fence": "the same M/2 - 1 agreements in phase language",
+    "kind": "kin",
+    "to": "M.paired_phase_identity_and_reflection_closes_only_at_m2"
+   },
+   {
+    "fence": "the same symmetry in matrix form",
+    "kind": "kin",
+    "to": "M.reflection_lift_matrix_form"
+   },
+   {
+    "kind": "about",
+    "to": "Q.core2"
+   },
+   {
+    "fence": "the pointwise stabiliser selects the layers",
+    "kind": "kin",
+    "to": "M.census_as_a_sum_over_the_pointwise_stabiliser"
+   }
+  ],
+  "expr": "fusion (G41): m' odd, eta in mu_{2n'} \\ mu_{n'}, sigma: G -> Y^{m'} G(eta^2/Y), mirror z -> -eta/z on mu_{2n'} (fixed-point-free): for ANY horizon pencil Lambda = <lambda_1, lambda_2> with lambda_i o sigma = eta^{m'} lambda_i, every mirror-invariant T_2 (|T_2| = 2m') is a certificate with gamma = -lambda_1(B)/lambda_2(B): a mirror layer has the size of the clique layer (binom(n', m') sets, C_1 through a half-label) for every pencil in the (m'+1)/2-dimensional eigenspace;  inversion symmetry of the pencil of words (G45): for kappa^M = x^2 and zeta^{2 theta} = 1, z^{N-M} r_gamma(kappa/z) = -x^{m'} r_{gamma'}(z), gamma' = zeta^theta gamma = +-gamma, so at theta = 0 a dihedral group of order 2M acts on the list of close codewords of every gamma over EVERY field (no conjugation needed);  row count (G46): a mirror-invariant set at rung M + 1 is a certificate iff M/2 + [s = +1] linear conditions on gamma hold, so after eliminating gamma M/2 - 1 equations remain (s = -1): none only at M = 2 (the reflection stratum), one at M = 4 (a minor that is not a binomial), >= 3 at M >= 8, against M - 1 for a set with no symmetry;  norm form: with P_e = U(w'), P_o = z V(w'), a set is a certificate iff U, V, w'V lie in the half-level kernel and U^2 - w'V^2 = prod_{s in S}(w' - s^2); (Core_2) is: for M >= 4 no such triple has V != 0",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "any field (char != 2); unreviewed. [T] by hand: the extra quoted at q = 97, n = 32, M = 4, j = 6, rung 5 (indices 3,4,10,15,21,22,23,24,25,28,29, holes 0,1,2) is invariant under a -> 25 - a, the inversion z -> zeta^25/z, with exactly one equation left that vanishes mod the prime above 97 -- one set, not a census. [X] the conic form 'the word lies on Y^2 - 2Q_1 Y + Q_2' is empty as stated (every word lies on such conics through N/2 + M/2 + 2 points once n' >= 8); its content is the discriminant Q_1^2 - Q_2 = w' g^2, i.e. (Core_2) verbatim. Reading: the horizon pencil of an extremal line is spanned by evaluations at the fixed points of its own pointwise stabiliser",
+  "kind": "IDENTITY",
+  "payoff": "the matrix-free reason reflection closes a certificate only at M = 2, valid over every field, and the exact equation that protects (Core_2) at M = 4",
+  "provenance": [
+   {
+    "anchor": "### G41. The fusion lemma, and what selects the horizon pencil",
+    "commit": "cff6382e",
+    "date": "2026-09-27",
+    "file": "notes/lanes/LANE_G_GEOMETRY.md"
+   },
+   {
+    "anchor": "### G45. The inversion symmetry of the pencil of words",
+    "commit": "91475d19",
+    "date": "2026-09-27",
+    "file": "notes/lanes/LANE_G_GEOMETRY.md"
+   },
+   {
+    "anchor": "### G46. The rows of a mirror-invariant set",
+    "commit": "91475d19",
+    "date": "2026-09-27",
+    "file": "notes/lanes/LANE_G_GEOMETRY.md"
+   },
+   {
+    "anchor": "### G47. The extra quoted in the brief is mirror-invariant",
+    "commit": "91475d19",
+    "date": "2026-09-27",
+    "file": "notes/lanes/LANE_G_GEOMETRY.md"
+   },
+   {
+    "anchor": "### G49. The conic form (6.2), the attempt (6.3), and (Sub-2)",
+    "commit": "91475d19",
+    "date": "2026-09-27",
+    "file": "notes/lanes/LANE_G_GEOMETRY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "kappa": {
+    "role": "inversion centre"
+   },
+   "s": {
+    "role": "kappa^{M/2}/x = +-1"
+   },
+   "sigma": {
+    "role": "horizon reflection on F[Y]_{<=m'}"
+   }
+  },
+  "verified_how": "proofs on the page (Lane G rounds 6-7)"
+ },
  "M.galois_orbits_of_holes_over_the_horizon_field": {
   "area": "lane_g",
   "edges": [
@@ -140,6 +309,122 @@
    }
   },
   "verified_how": "proof on the page"
+ },
+ "M.key_equation_module_is_the_kernel_scroll": {
+  "area": "lane_g",
+  "edges": [
+   {
+    "fence": "the scroll's directrix lines",
+    "kind": "kin",
+    "to": "M.certificate_scroll_directrix_lemma"
+   },
+   {
+    "fence": "the window pencil",
+    "kind": "kin",
+    "to": "M.pencil_is_its_bezoutian"
+   },
+   {
+    "fence": "deconvolution's localisation is (Loc)",
+    "kind": "kin",
+    "to": "K.coding.classical_deconvolution_dies_at_unique_decoding"
+   }
+  ],
+  "expr": "syndromes are linear in the word, so the gap conditions of the key equation S_gamma Lambda_T = Omega mod z^N (deg Lambda_T = t, conditions in degrees [t, N), a' := N - t of them) are a pencil of Hankel matrices:  K_gamma := {Lambda : [z^j](S_gamma Lambda) = 0, t <= j < N} = ker(M_u + gamma M_w), and the union of P(K_gamma) is the kernel scroll of chain note T3(c) -- the Berlekamp-Massey solution module IS the scroll, with G3's Kronecker reading and G6's transversal flats as its rulings;  G2.2 gives, over every field, #{certificates of one gamma} <= binom(n - a', t - a'), with equality iff K_gamma is a coordinate flat H_{X_0}, iff the syndrome is a sum of a' geometric sequences (Vandermonde factorisation), iff f_gamma is within distance a' of the code -- a gamma counted at a far higher rung: per-parameter extremality and census extremality are different phenomena",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "any field. The gap alone forces nothing on Lambda (S := Omega Lambda^{-1} mod z^N exists for every Lambda with Lambda(0) != 0, so the gap hypothesis is empty); what forces structure is gap PLUS splitness, which is what the flat census measures. Two-term lines escape (Loc) because their flat IS a coordinate flat: they are its equality case",
+  "kind": "IDENTITY",
+  "payoff": "one object for deconvolution, Berlekamp-Massey and the certificate scroll",
+  "provenance": [
+   {
+    "anchor": "## G23. §244 (deconvolution) in this lane's coordinates",
+    "commit": "02508f7c",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_G_GEOMETRY.md"
+   },
+   {
+    "anchor": "## G24. (Loc) at its first cases",
+    "commit": "02508f7c",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_G_GEOMETRY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "K_gamma": {
+    "role": "Hankel kernel of the pencil at gamma"
+   },
+   "a'": {
+    "role": "N - t, the number of gap conditions"
+   }
+  },
+  "verified_how": "proofs on the page (Lane G round 9)"
+ },
+ "M.loc_inverse_flat_census_first_cases": {
+  "area": "lane_g",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.split_locator_census_on_hypersurfaces_and_flats"
+   },
+   {
+    "fence": "the two-point functional bound of O026 169",
+    "kind": "kin",
+    "to": "M.shift_recursion_linear_capture"
+   },
+   {
+    "fence": "Halasz-type concentration",
+    "kind": "kin",
+    "to": "M.explicit_moment_concentration"
+   },
+   {
+    "fence": "the d-point Littlewood-Offord bottleneck",
+    "kind": "kin",
+    "to": "C.littlewood_offord"
+   }
+  ],
+  "expr": "(Loc) [C]: a flat of codimension c in F[Y]_{<=m} holding more than (1 - delta) binom(nu - c, m - c) split locators is H_{Y_0} up to a bounded correction -- the inverse theorem for the flat census, the same statement as (MC-sharp) and the stability of G2.1;  c = 1 [P]: with the derived functional phi^{(y)}(G) := phi((Y - y)G) and m Z(phi) = sum_y Z(phi^{(y)}), a functional proportional to no evaluation has Z(phi) <= (1 - (nu - m)/(m(nu - 1))) binom(nu - 1, m - 1), so above that it IS an evaluation, exactly; iterated: Z > (1 - delta) binom forces phi Omega-apolar (Prony/Hankel) of rank r <~ delta m(nu - 1)/(nu - m);  general invariant eps(Sigma) := #{y : ev_y in Sigma^perp} <= c with equality iff Sigma = H_{Y_0}, so (Loc) reads 'Z near-maximal => eps >= c - O(1)';  test families far below the threshold: half-coset/twist flats by a factor <= (2/3)^{m-j}; moment flats (first c coefficients prescribed: Halasz with w = c, tilted decoupling to constant weight) Z = O(binom(nu, m)/nu^{c-1}), a factor ~ (nu/2)^{c-1} below",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "any field for c = 1 and the half-cosets; the moment-flat bound over F_p from the Lean-checked Halasz input (notes/halasz_w2_proof.md). The proved c = 1 window is narrow (delta_0 ~ 2/nu); the sharp form (Loc-1 sharp) Z(phi) <= binom(nu-2, m-2) + E needs the d-point Littlewood-Offord bound of O026 169 -- the single bottleneck of (Loc), (MC-sharp) and (Deconv'). Correctly posed, (Loc) is a dichotomy: every condition is linear in the subset-products prod_{y in I}(u - y), a multiplicative walk whose only degeneracy is a node on the polygon (the coordinate flat); non-degenerate walks are a factor of the group size below. d (points per functional) and c (number of conditions) are the two axes; Halasz runs along c at d = 1, O026 169 along d at c = 1",
+  "kind": "INEQUALITY",
+  "payoff": "the inverse theorem every census route needs, with its two proved test families and its one missing lemma named",
+  "provenance": [
+   {
+    "anchor": "## G23. §244 (deconvolution) in this lane's coordinates",
+    "commit": "02508f7c",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_G_GEOMETRY.md"
+   },
+   {
+    "anchor": "## G24. (Loc) at its first cases",
+    "commit": "02508f7c",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_G_GEOMETRY.md"
+   },
+   {
+    "anchor": "## G25. The CLT route",
+    "commit": "02508f7c",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_G_GEOMETRY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "Z(Sigma)": {
+    "role": "split locators on the flat"
+   },
+   "eps(Sigma)": {
+    "role": "number of evaluation conditions"
+   }
+  },
+  "verified_how": "proofs on the page (Lane G rounds 9-11)"
  },
  "M.multi_form_census_and_transverse_twist_flats": {
   "area": "lane_g",
@@ -187,6 +472,51 @@
    }
   },
   "verified_how": "proofs on the page (Lane G round 3)"
+ },
+ "M.non_clique_is_an_octave_condition": {
+  "area": "lane_g",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.octave_decomposition_and_profiles"
+   },
+   {
+    "kind": "about",
+    "to": "M.certificate_scroll_directrix_lemma"
+   },
+   {
+    "fence": "the per-Klein-orbit role generating function 1 + 3t + t^2",
+    "kind": "kin",
+    "to": "M.mixed_stratum_skeleton_generating_function"
+   }
+  ],
+  "expr": "with the octave fold T_{s+1} := {x^2 : x, -x in T_s}: T contains a full mu_{2^s}-coset iff T_s is nonempty, so at rung M + 1 (M = 2^m) T is non-clique iff T_m is empty iff the octave profile vanishes from level m on;  free recursion F_m(x; n) = (1 + 2x)^{n/2} F_{m-1}(x^2/(1 + 2x); n/2) = prod_{s<m}(1 + 2 x_s)^{n/2^{s+1}}, x_{s+1} = x_s^2/(1 + 2 x_s) -- the octave map on the describing variable;  on a mirror-family certificate T = pi^{-1}(T_2) \\ {x_0}: T non-clique iff T_2 is pair-free, so layer one is the maximally CLIQUE stratum; non-clique census N(n') = 2^{m'} binom(h, m') = n' 2^{n'/2 - 2} at rate 1/2, with N(n') = 16 N(n'/2)^2/n' (it squares each octave from a base 2^{-h} lower): at n' = 128, N = 2^69, 14 N = 2^72.81 against B = 2^126.86 and C_1 = 2^123.13",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "any field for the octave condition and the recursion; exhaustive checks at n = 4, 8, 16 (harness experiments/o026df_nonclique_octaves.py). Verdict: every certificate on a clique pencil contains a full coset, so the side T3(e) bounds (non-clique directrix lines) carries 2^{-73.9} of the mirror family's mass, and the scroll reduction #Bad <= 14 #(non-clique lines) + #(clique parameters) cannot reach the mirror twists; the live quantity is the number of split members on CLIQUE pencils. Corroboration: at n' = 256 the non-clique side alone breaks rung 4096, already banked false through the two-term lines",
+  "kind": "EQUATION",
+  "payoff": "clique-ness is read off the octave profile, and it shows which part of the scroll reduction can matter",
+  "provenance": [
+   {
+    "anchor": "## G30. The non-clique directrix lines, counted by induction across octaves",
+    "commit": "c5597412",
+    "date": "2026-09-21",
+    "file": "notes/lanes/LANE_G_GEOMETRY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "N(n')": {
+    "role": "non-clique census"
+   },
+   "T_s": {
+    "role": "octave fold of T"
+   }
+  },
+  "verified_how": "proofs on the page; exhaustive at n <= 16 (o026df)"
  },
  "M.null_clique_unions_and_the_monodromy": {
   "area": "lane_g",
@@ -483,6 +813,79 @@
   },
   "verified_how": "audit of orthocentre 206.3 / 222.1 (Lane G, round 2)"
  },
+ "M.time_reversal_fixes_every_close_codeword": {
+  "area": "lane_g",
+  "edges": [
+   {
+    "fence": "the locator mirror and phase law, here on codewords",
+    "kind": "kin",
+    "to": "M.locator_mirror_and_the_frequency_rung_step"
+   },
+   {
+    "kind": "about",
+    "to": "M.orbit_principle"
+   },
+   {
+    "kind": "about",
+    "to": "Q.core2"
+   },
+   {
+    "kind": "about",
+    "to": "M.pulled_back_word_lists_and_stars"
+   }
+  ],
+  "expr": "with (Tc)(z) := z^d conj(c(z)) on the unit circle (the mirror on codewords, d = N - M): T r_gamma = x^{-m'} r_gamma iff gamma/conj(gamma) = zeta^{-theta} (the phase law), so on a certificate c = x^{m'} T c for every close codeword: C := e^{-i phi_0} z^{-d/2} c and R := e^{-i phi_0} z^{-d/2} c_R are REAL trigonometric polynomials of degree <= d/2, |c^{(q)}| = |c^{(-q)}| at every point, and R(omega z) = -R(z) (the real word is antiperiodic along the fibre);  runs: #runs(A) >= |A| - d - Z_A(R) >= M + 1 - Z_A(R), Z_A(R) the sign changes of R inside the runs of the agreement set (a band-limited real field pays one node per step of a staggered pattern);  (No doublet) [C]: the symmetry group mu_M x {1, T} is magnetic, its corepresentations are one-dimensional on the real characters q = 0, M/2 and doublets {q, -q} otherwise; a close codeword has no component in a doublet -- c = c^{(0)} + c^{(M/2)}, Conjecture I verbatim",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the time-reversal identity and the runs bound over Q (archimedean); (No doublet) conjectured. T is antilinear and absent over F_r, and over F_97 doublets occur, so if symmetry is to carry a proof of (Core_2) it must be T: every remaining equation is real and could be definite in sign (not computed). [C] predictions at n = 32 (P1: a phase M/2 is active only on lines with zeta^{2 theta} = 1; P4: over F_q non-even extras of one gamma come in multiples of M). [P] The uncertainty principle on one fibre is inverted (|errors| |phases| >= M bounds codewords with FEW phases); its content is between fibres, a phase having at most m' zeros on the horizon",
+  "kind": "IDENTITY",
+  "payoff": "the one symmetry a finite field lacks, made explicit on codewords: the candidate mechanism for a characteristic-zero proof of (Core_2)",
+  "provenance": [
+   {
+    "anchor": "### G51. The dictionary, and what it proves",
+    "commit": "ed797774",
+    "date": "2026-09-27",
+    "file": "notes/lanes/LANE_G_GEOMETRY.md"
+   },
+   {
+    "anchor": "### G52. The idea: no doublet",
+    "commit": "ed797774",
+    "date": "2026-09-27",
+    "file": "notes/lanes/LANE_G_GEOMETRY.md"
+   },
+   {
+    "anchor": "### G53. Predictions at `n = 32`",
+    "commit": "ed797774",
+    "date": "2026-09-27",
+    "file": "notes/lanes/LANE_G_GEOMETRY.md"
+   },
+   {
+    "anchor": "### G54. Attack on 8.3",
+    "commit": "ed797774",
+    "date": "2026-09-27",
+    "file": "notes/lanes/LANE_G_GEOMETRY.md"
+   },
+   {
+    "anchor": "### G55. Most promising ideas and directions",
+    "commit": "ed797774",
+    "date": "2026-09-27",
+    "file": "notes/lanes/LANE_G_GEOMETRY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "R": {
+    "role": "real form of the pulled-back word"
+   },
+   "T": {
+    "role": "time reversal z^d conj(c)"
+   }
+  },
+  "verified_how": "identities proved on the page; the conjecture and predictions [C] (Lane G round 8)"
+ },
  "M.transversal_flats_and_the_envelope_rank": {
   "area": "lane_g",
   "edges": [
@@ -531,5 +934,46 @@
    }
   },
   "verified_how": "proofs on the page"
+ },
+ "M.twist_acts_on_words_not_on_lines_modulo_the_code": {
+  "area": "lane_g",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.octave_galois_group_is_the_deck_group"
+   },
+   {
+    "fence": "the holomorph acting on certificates over one folded point",
+    "kind": "kin",
+    "to": "M.twist_defect_is_the_phase_angle"
+   }
+  ],
+  "expr": "tau_k: s -> s^k, k = 1 + 2n'i: (a) preserves every fibre of z -> z^{M/2} (on the fibre s -> s chi(s)^i); (b) fixes exactly the frequencies j = 0 mod M/2; (c) for 2 <= N <= n/2 and k != 1 mod n, tau_k^* C != C for C = RS[mu_n, N]: the twist is an operation on words (full spectra), not on lines modulo the code;  over K = Q(zeta_{2n}) the semilinear transport (Tw_k w)(s^k) := sigma_k(w(s)) preserves C (x) K and acts on every line; over F_r (no automorphisms) only the bare permutation is left;  the grading is field-free: e_k^{(rho)}(S) (sum over k-subsets with chi(prod A) = varpi^rho) are the isotypic components of (V_{tau S})_tau, e_k^{(rho)}(S) = (2/M) sum_i varpi^{-i rho} e_k(tau_{k_i} S) when char F does not divide M; what characteristic 0 adds is only that Z[zeta_n] = (+) zeta^rho Z[zeta_{2n/M}] is direct;  what acts on EVERY line over every field: the rotations f -> f(omega .) and the inversion with multiplier f -> s^{N-1} f(1/s) -- a dihedral group",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "(a)-(c) and the dihedral action over any field; the semilinear transport over Q(zeta_{2n}). Consequence for step 0: neither the twist nor the Kummer grading acts on a general line; they are available after the reduction to carrier lines, not for it. The mirror of image note 84 is the inversion composed with complex conjugation",
+  "kind": "IDENTITY",
+  "payoff": "draws the exact line between symmetries of the problem (all lines over a cyclotomic field) and symmetries of one line (over F_r only the dihedral group)",
+  "provenance": [
+   {
+    "anchor": "### G36. The twist and the grading on general lines",
+    "commit": "cff6382e",
+    "date": "2026-09-27",
+    "file": "notes/lanes/LANE_G_GEOMETRY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "Tw_k": {
+    "role": "semilinear transport"
+   },
+   "tau_k": {
+    "role": "twist s -> s^k"
+   }
+  },
+  "verified_how": "proofs on the page (Lane G round 5)"
  }
 }

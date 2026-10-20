@@ -10059,6 +10059,53 @@
   "status": "PROVED",
   "verified_how": "[L] all three passages read at source"
  },
+ "K.coding.time_reversal_is_the_only_symmetry_that_can_carry_core2": {
+  "concepts": [
+   "C.certify_absence"
+  ],
+  "domains": [
+   "D.coding",
+   "D.cyclotomic"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.time_reversal_fixes_every_close_codeword"
+   },
+   {
+    "kind": "about",
+    "to": "K.coding.e4_needs_a_characteristic_zero_input"
+   },
+   {
+    "kind": "about",
+    "to": "Q.mirror_4_the_one_equation_at_m4"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.close_codeword",
+  "payoff": "names the characteristic-zero input the barrier demands, and a decisive test: the sign of one real minor at (32, 4)",
+  "provenance": [
+   {
+    "anchor": "### G52. The idea: no doublet",
+    "commit": "ed797774",
+    "date": "2026-09-27",
+    "file": "notes/lanes/LANE_G_GEOMETRY.md"
+   },
+   {
+    "anchor": "### G55. Most promising ideas and directions",
+    "commit": "ed797774",
+    "date": "2026-09-27",
+    "file": "notes/lanes/LANE_G_GEOMETRY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Every linear symmetry of the word (rotations, reflections) survives over F_97, where (Core_2) is false and doublets occur. The mirror T (inversion with complex conjugation) fixes every close codeword in characteristic zero and is the one symmetry a finite field lacks. So if symmetry carries a proof of (Core_2), T must: the equations left are real, and the claim is that they do not change sign.",
+  "status": "DERIV",
+  "verified_how": "the argument on the page; the sign was not computed"
+ },
  "K.coding.tiv_is_the_entire_prime_dependence": {
   "concepts": [
    "C.fermat_quotient",
