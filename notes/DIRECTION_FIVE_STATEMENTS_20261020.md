@@ -342,6 +342,22 @@ ratio of two `e_m(T^M)`, the margin-2 value `γ = ∓1/(εe₁(T))` and the Klei
 earlier consequence "(b): mixed types never raise the challenge count above the pure types" is withdrawn: it applied only to product cosets of
 shape (α), and read on the Klein-four-group family (shape β) it would cap the challenges near `2^{N/2}` against the computed `2^{0.56N}`.
 
+**Programme for Statement 4, restated (2026-10-20, night; round note §185, harness `o026ut`).** Conjecture A is Manin–Mumford for the
+incidence varieties `V_ℓ ⊂ G_m^t` of a line with the torsion secant flats of the rational normal curve, **uniform in `t` and for every
+line**. Two line-free engines, in this order. *Torus engine* (positive-dimensional part): Laurent's maximal torsion cosets; the
+initial-form theorem of §179 forces ties; M1 and M2 open give `A_pos`; on each coset the span and slice lemmas, Flanders–Atkinson and
+`\lemBilinear` give the strong clause. *Galois engine* (isolated points): `σ_u` for `u = 1 + N/2^j` multiplies each coordinate by a
+`2^j`-th root of unity read off the `j` lowest binary digits of its exponent; `j = 1` is the parity descent, a pair of bilinear equations in
+the Schur vectors of the two parity classes, for every line. Proved in this form: a closed odd class kills the odd component for every
+line over `Q(ζ_{N/2})` (coset families are universal), reflection graphs only on lines with the matching reciprocity (line-specific); the
+forced dichotomy holds only in degree 2; and the engine acts on isolated points only, because free coordinates of positive-dimensional
+cosets have no parity (`31 232` of `76 318` zeros at `N = 16` in no first-step branch `[T]`). *Subset-sum form* (coordinate lines): `T` is bad
+iff `r_j ∗ r_{j′} − r_{j−1} ∗ r_{j′+1}` is invariant under the half-shift, so Conjecture A is an inverse theorem for signed convolutions of
+subset-sum counts, Lam–Leung being its linear case. **Open, in this form:** M1, M2; and `A_spor` in descent form `[C]`: every isolated torsion
+point reaches, within `log₂N` steps, a closed class or the graph of a dihedral element, except for `2^{o(N)}` configurations. The
+line-specific results below (`\lemScalar`, `\lemKleinFactor`, the `(256, 3)` counts) are checks of the programme on one line; Conjecture U is
+an input of the attack side, beside Conjecture B.
+
 *`\lemParity` — the 2-adic descent for the sporadic part `[P]`, its open step `[C]` (round note §182, harness `o026uq`).* Split `T = T_e ⊔ ζT_o`
 by the parity of the exponents. The branching rule gives `s_λ(T) = Σ_μ ζ^{|λ/μ|}s_μ(T_e)s_{λ/μ}(T_o)`, so a zero at level `N` is a pair at level
 `N/2` on two bilinear equations, the even and odd components over `Q(ζ_{N/2})`. For `h₂`: `h₂(T) = h₂(T_e) + ζ_{N/2}h₂(T_o) + ζp₁(T_e)p₁(T_o)`,
