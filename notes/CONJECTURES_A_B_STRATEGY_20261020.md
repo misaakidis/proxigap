@@ -393,6 +393,23 @@ suggest stating A/AB for error sets with multiplicity. Li–Wan Thm 1.3, `|N_m(k
 height lemma makes that set explicit. Garcia–Voloch / Heath-Brown–Konyagin / Corvaja–Zannier are the only small-subgroup bounds, for curves;
 fibred they give `N^{t − 4/3}` against AB's `N^{t/2}`, so AB is beyond every published bound once `t ≥ 3`.
 
+**How the cells travel along the fold tower, and what must be proved (2026-10-20 night).** Pull-back along `x ↦ x^P` maps the cell
+`(N′, a)` to `(N, Pa)` at the same radius. *Attacks travel up* (Statement 2): one horizon cell decides the attack side at every length, no
+induction (`(256, 2)` proved at `r`; `(512, 5)` certificate running; `(256, 3)` `[C]`). The deployed rung 8193 is the horizon cell `(256, 3)`
+(`⌈8193/4096⌉ = 3`). *Safety travels down* (the contrapositive): safety at the deployed length implies safety at every divisor level, but
+it must be proved at the top, for every line. Along the tower each level splits into
+(a) **pull-back lines**, whose bad error sets are fibre-pair-rich or singles-rich. **Fold invariance on the pair-rich stratum `[P]`:** if
+`u(x²) + γw(x²)` agrees with a codeword `c = c₀(x²) + xc₁(x²)` off `T`, with `f` fibres outside `T` and `h` half fibres, then `2f + h ≥ 2k + 2a`; for
+`h ≤ 2a` this gives `f ≥ k`, so `c₁` vanishes on `≥ k` points and `c₁ ≡ 0`, and `c₀` agrees with `U + γW` on `f + h ≥ k + a` points downstairs — the
+same `γ` at margin `≥ a`. New challenges can come only from singles-rich error sets (`h > 2a`), where `c₁ ≠ 0` (the known limit of fold
+induction; at the horizon the measured counts stay equal, 26 = 26 = 26 at levels 16, 32, 64, §176(c)).
+(b) **primitive lines** (not pull-backs up to a cofactor): Statement S.
+Above the horizon the margin scales (`a′ = aN′/N`), so the random term `C(N′, t′)/|F|^{a′−1}` is far below 1 and (a)/(b) are **structure statements
+at high margin**, with no square-root precision needed; the square-root count (Conjecture AB) is needed at the horizon level only. *The list
+rung:* by §174(b) the list of `RS[k+1]` at `u` is the union over `γ` of the lists of `RS[k]` at `u + γx^k`, and by Goyal–Guruswami a list bound one
+notch up plus line decodability gives MCA for every line; so working at the list rung is legitimate and turns the quadric into a linear
+space at every level, but the list problem has the same tower (product words lift, §175) and the same two inductive pieces.
+
 ## 3. What A without B gives, and what B is worth
 
 Attack side (no conjecture): `δ* ≤ 1 − ρ − 2/N*(b, λ)`, `N* = 2^{⌈log₂(2(b−λ)/log₂3)⌉}` for `ρ ∈ [⅓, ⅔]` — proved via the height lemma
