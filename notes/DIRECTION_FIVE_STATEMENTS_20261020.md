@@ -342,6 +342,15 @@ ratio of two `e_m(T^M)`, the margin-2 value `γ = ∓1/(εe₁(T))` and the Klei
 earlier consequence "(b): mixed types never raise the challenge count above the pure types" is withdrawn: it applied only to product cosets of
 shape (α), and read on the Klein-four-group family (shape β) it would cap the challenges near `2^{N/2}` against the computed `2^{0.56N}`.
 
+*`\lemParity` — the 2-adic descent for the sporadic part `[P]`, its open step `[C]` (round note §182, harness `o026uq`).* Split `T = T_e ⊔ ζT_o`
+by the parity of the exponents. The branching rule gives `s_λ(T) = Σ_μ ζ^{|λ/μ|}s_μ(T_e)s_{λ/μ}(T_o)`, so a zero at level `N` is a pair at level
+`N/2` on two bilinear equations, the even and odd components over `Q(ζ_{N/2})`. For `h₂`: `h₂(T) = h₂(T_e) + ζ_{N/2}h₂(T_o) + ζp₁(T_e)p₁(T_o)`,
+the odd component is a product, and by antipodal balance every zero has an antipodally closed parity class, the other class solving
+the same equation with an inhomogeneous term one level down; the exotic zeros at `N = 16` (fold-clock §82.3) are of this kind. The next
+step is a product of two subset sums equal to a given subset sum; the conjecture that it has `M^{O(1)}` solutions up to antipodal pairs
+gives the sporadic count `N^{O(log N)} = 2^{o(N)}` for this window, and its bilinear analogue is the general step. This is the π-adic
+half of the proof shape; the initial-form theorem of §179 is the torus half.
+
 **Conjecture A tested (lane T) `[T]`.** Formulation checked against the certificate engine (the `(16, 8, 3)` structured line: 138 certificates,
 26 challenges, Plücker-sum form = rank form). At `N = 16`: all 28 monomial lines at `a = 2` (`|Z₀| ∈ {0, 56, 296, 392}`, the maximum decomposing
 exactly as 56 antipodal + 240 `μ₄`-coset-plus-two-singles + 96 reflection quadruples, 40 challenges) and at `a = 3` (`|Z₀| ∈ {0, 48}`, one
