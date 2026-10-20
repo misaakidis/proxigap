@@ -1,3 +1,20 @@
+## 2026-10-20 (late night, session proxigap-05) — CHECKPOINT: Conjecture A assembled as the equivariant count; §§187–196 banked
+
+**Read first:** the direction note's Statement 4 paragraphs "The equivariant count" and "Programme for Statement 4, restated", then round
+note §§187–196 in order. **Proved, line-free:** polyphase reduction (§187: invariant sets on a line in one polyphase class are the quotient
+problem at codimension = rows in the class); effective margin `a_eff(L)` = joint Hankel image dimension, bad iff `≤ 1` (§188); Schur-lemma
+bound for every subgroup of `D_N`, attained for generic syndromes (§194); existence for monomial lines at every margin: bad sets exist iff
+the band minus the frequencies has no `t`-subset balanced at every 2-adic scale, the first `t` van der Corput points then bad (§193, lane G);
+structured count in closed form, translation part exact, variational exponents at all four rates (§189, lane A). **Measured at
+`N = 32` (§191, §196):** the equivariant count explains 77 % of minimal supports of margin-2 monomial lines; the residue concentrates on
+lines whose condition is one `e_j = 0`; on the dominant line (`e₇` of 14 points) product closure, a new recursive mechanism (exotic core with
+`e₆ = 0` plus a mirror pair of fixed product) and 13 affine orbits of candidate isolated zeros, not built from the 16-point zoo.
+**Dead ends recorded:** the 2-adic leading-term (Lucas) filter (§195); the Galois-stabiliser prediction for unexplained zeros (§191, `[X]`).
+**Open:** M1/M2 (completeness of selection rules, now including support-based reductions of special lines); `A_spor′` = growth of the
+isolated `e_j` zeros and of the recursive layer with `N`. **Next:** the recursive mechanism as a lemma across degrees; isolated `e₇` zeros vs
+`N = 64` sampling; binomial-line existence (only the safe direction holds). Two sessions write sections concurrently: check the last
+heading and `ls experiments/o026v*` immediately before writing; letter `va` is used twice. Next free: §197, letter `ve`. The prize is not proved.
+
 ## 2026-10-20 (evening, session proxigap-05) — §181 and §182 banked; the 8193 test passed; the 2-adic descent for the sporadic part
 
 **§181 (`o026up`):** the exact distinct-challenge count of the Klein-four-group family at `(64, 32, 3)` is `1 686 268 908 = 2^{30.65}`
