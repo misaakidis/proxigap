@@ -9,7 +9,7 @@ equation on `μ_{2^k}` is two bilinear equations one level down; every zero of `
 class solves the inhomogeneous equation one level down (the exotic zeros of fold-clock §82.3 included); the open step is a product of
 two subset sums equal to a given one, conjectured `2^{o(M)}` solutions per level (`M^{O(1)}` refuted: `24, 304, 13 920` unit
 `{0, ±1}`-vectors at `M = 8, 16, 32`). **Next:** the bilinear form of the open step for the general margin-2 window; the peer owns M1/M2 of
-§179; the Lean agreement-131 arm. Next free: §183, harness letter `ur`. The prize is not proved.
+§179; the Lean agreement-131 arm. **§184 (`o026us`, later the same evening):** the Klein-four-group challenge factors over the orbits as a product of cyclotomic numbers over a dipole sum; the `(256, 3)` count rests on unit relations among dipole sums (Conjecture U, the same associate-class question as §182's open step). Two sessions write round-note sections concurrently: check the last heading and `ls experiments/o026u*` immediately before writing (a §183 collision was renumbered on 2026-10-20). The prize is not proved.
 
 ## 2026-10-20 (late, session proxigap-05) — §178 banked; the Klein-four-group family is a product torsion coset; the strong-clause reduction's lemmas proved
 
