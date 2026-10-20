@@ -528,9 +528,11 @@ nothing field-free is known.
 2. Conjecture A's refutation test at `N ≤ 64` in the explicit-constant form (lane T: done at `N = 16` for all sparse lines, Statement 4; `N = 32` monomial sweep unfinished); Conjectures B/B′ across all primes `≡ 1 (mod N)`
    up to `2·10^6` at `N = 16, 32` (lane C, done, Statement 5); the exact Klein-four-group count at `(64, 32, 3)` (lane X: the certificate
    count is exact, `3 865 732 032 = 2^{31.85}`, with no non-certificate and no degenerate leaf, so pin sufficiency is exhaustive `[T]`; the
-   distinct count `|V|` is bracketed `2^{29.6} [M] ≤ |V| ≤ 2^{31.85} [T]`, final count pending; at `(32, 16, 3)` `1760` certificates, `1030`
-   distinct, `s = 1.71` `[T]`; the lower bound at `(128, 64, 3)` is now exact, `492.184·C₁ = 2^{68.521}` `[T]`; the verdict rule for `8193` is
-   `s(128) ≤ 2^{16.2}`); the extension-graph
+   distinct count is exact, `|V| ≥ 1 686 268 908 = 2^{30.65}` `[T]` (distinct modulo `q₁`, hence in characteristic zero; round note §181,
+   harness `o026up`), `2.29` certificates per challenge against `1.71` at `(32, 16, 3)` (`1760` certificates, `1030` distinct); the lower
+   bound at `(128, 64, 3)` is now exact, `492.184·C₁ = 2^{68.521}` `[T]`; the verdict rule for `8193`: certificates per challenge at
+   `n = 256` at most `2^{25.25}`, observed `+0.42` bits per doubling, `+12.0` needed — **the count does not refute `8193`**, the two
+   remaining doublings are extrapolation `[D]`); the extension-graph
    tabulation and the Newton-polytope test of `A_pos` at `N = 16` (peer lanes K, L).
 3. Bank: ~~the height lemma and `E_fam`~~ (done, §178, `o026um`; `E_lin` still `[D]`, its lists are not on file); the list version of Statement 2; the DKT frontier row; Statement 3½ in its
    MDS form; `\lemRowId`.
@@ -558,7 +560,7 @@ challenge is `m`-free. Regime (I). Units: `C₁ = C(127, 62) = 2^{123.13}`.
 | entry | `δ` | deployed margin | MCA lower bound | MCA upper bound | list lower bound | status |
 |---|---|---|---|---|---|---|
 | `(256, 2)` | `0.4922` | `8192` | `3^{82} = 2^{129.97}` (pull-back of the line `X^{129} + εX^{255}, X^{128}` on `μ_{256}`); `E_fam ∩ [2^{252}, 2^{256})` of density `≤ 2^{−35.9}` (`s = 84`, `Q = 330`, `64·log₂330 = 535.44` bits, two primes per box vector, `2^{192.57}` boxes); `r ∉ E(g₀)` certified | — | `≥` the same | **attacked** `[P]`; refutes `terminal-lean` T4 |
-| `(256, 3)` | `0.4883` | `12288` | Klein-four-group family **set count** `≥ 2^{143.08}/s` `[C]`; membership rule exact on 68 000 samples, no collisions, per-orbit law confirmed at `N = 128` `[M]`; exact certificate count at `N = 64` `2^{31.85}` `[T]`, distinct count pending (`≥ 2^{29.6}` `[M]`), `s(32) = 1.71` `[T]`; **attacked at all but `2^{−91.5}` of admissible primes given the characteristic-zero count `[P \| count]` (§178, `o026um`); at `r` `[D]`** (ratio values, no feasible certificate) | partial strata at the deployed margin: coset-union `2.03·C₁`, linear-type incidences with two unpaired points (O026 "layer 2") `≤ 11.42·C₁` for `p ≥ 2^{254.64}`, `p ∉ E_lin` (density `≤ 2^{−139}`) | | **decisive, open** |
+| `(256, 3)` | `0.4883` | `12288` | Klein-four-group family **set count** `≥ 2^{143.08}/s` `[C]`; membership rule exact on 68 000 samples, no collisions, per-orbit law confirmed at `N = 128` `[M]`; exact counts at `n = 32, 64`: `1030` and `1 686 268 908 = 2^{30.65}` distinct challenges, `1.71` and `2.29` certificates per challenge `[T]` (§181, `o026up`), so `|V(256)| ≥ 2^{128}` needs at most `2^{25.25}` certificates per challenge at `n = 256` against `+0.42` bits per doubling observed `[D]`; **attacked at all but `2^{−91.5}` of admissible primes given the characteristic-zero count `[P \| count]` (§178, `o026um`); at `r` `[D]`** (ratio values, no feasible certificate) | partial strata at the deployed margin: coset-union `2.03·C₁`, linear-type incidences with two unpaired points (O026 "layer 2") `≤ 11.42·C₁` for `p ≥ 2^{254.64}`, `p ∉ E_lin` (density `≤ 2^{−139}`) | | **decisive, open** |
 | `(256, a ≥ 4)` | `≤ 0.484375` | `≥ 16384` | not examined | — | | open |
 | `(128, 3)` | `0.4766` | `24576` | `492.184·C₁(64) = 2^{68.521}` exact lower bound `[T]` | — | | below allowance `[T]` |
 | `(512, 1)` | `0.498` | `2048` | trivial | — | `C(255, 128) = 2^{250.67}` | attacked (list) `[P]`; dominated by product words at margin 8191 |
