@@ -8415,3 +8415,28 @@ today through the enumeration that finished four days later. Many proved mechani
 M3 the twist, M5 rung one, T2 transport, T3's bridge lemma / kernel scroll / rank-one lemma, the exterior chain's E4 and E6, the
 ternary chain's link 4 and link 6, THE_REDUCTION's Theorems A and B. The cosine-mean step carries a note tying it to
 `M.interference_rule` (the same two-beam factor, read at the archimedean and the 2-adic place).
+
+---
+
+## Batch 112 — 2026-10-20: the chain atlas, third sitting — six early-September chains (09-01 .. 09-11)
+
+**Ingested, as written:** `X.complete0907` (`THE_COMPLETE_CHAIN.md` read with its audit `notes/AUDIT_COMPLETE_CHAIN_SCOPE_20260911.md`:
+(E0), the gap, (C), (K1), (K2), the bridge), `X.proposal0908` (`notes/PROOF_CHAIN_PROPOSAL_20260908.md`: L1–L6 and (Θ1)),
+`X.safetychain0901` (`SAFETY_CHAIN.md`: Safety(3) mod 4, the safety criterion, (MK)), `X.geometric0905` (`THE_GEOMETRIC_PROOF.md`:
+Z-safety(3) in six steps and the five-step simplification), `X.crystalline0911` (`notes/CRYSTALLINE_SAFETY_PLAN_20260911.md`: binding,
+two-digit binding, the Newton-polygon route), `X.octave0911` (`THE_OCTAVE_CHAIN.md`: the (K1) wall, T1, T2, the residual corner, the
+ceiling route, the descent inequality (D)). 31 steps; 19 new cross-chain links. Totals: 15 chains, 110 steps.
+
+**What compiles.** The octave chain's ceiling route and (D) compile **BROKEN**: each rests on a node the corpus has since refuted
+(`M.K1pp_ceiling`, `M.descent_inequality_D`). The proposal's (Θ1) is `same_statement` with the ceiling, so the atlas shows that
+statement has one open route and one broken route. Safety(3) **mod 4** stays OPEN: its only proved route (the mass bound, O026 77–79)
+proves the strictly weaker Z-form. It is entered as `partial` with a `stronger_than` link to Z-safety(3), and it clusters with the
+general chain's mod-4 step and crystalline two-digit binding. Z-safety(3) now has two parallel proved routes: the general chain's links
+0–4 and the geometric proof.
+
+**New clusters.** Fifteen `same_statement` clusters (from eight). The newly visible ones: (C) across three eras (09-07, 09-16, 09-18);
+(K1) across three; the bridge = proposal L4 = the 09-18 remainder (open and unowned in all three); (★′) = proposal L5; (E0) = the
+closing assembly's exact identity; the general chain's link 3 = geometric step 1; Newton polygon = (TIV).
+
+**Unbanked, newly seen:** the complete chain's gap lemma (proved for cyclotomic lines per the audit), proposal L1, the safety criterion,
+geometric step 5. Nothing banked; lint 0 problems.

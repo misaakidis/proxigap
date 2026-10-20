@@ -20,6 +20,35 @@
   "target": "delta*_C = 1/2 - 8193/2^20 at BLS12-381: the attack half is a theorem there, the safety half reduces by proved links to (RB)",
   "title": "The closing proof, assembled from the repository"
  },
+ "X.complete0907": {
+  "date": "2026-09-07",
+  "file": "THE_COMPLETE_CHAIN.md",
+  "note": "audited 2026-09-11 (AUDIT_COMPLETE_CHAIN_SCOPE): the gap form is derived only for cyclotomic lines X^m E_D; the sufficient half is (K1) + (K2) + propagation + s' != 1 + the general-line bridge, four or five inputs, not two",
+  "source": [
+   {
+    "anchor": "> **THEOREM (conditional).** *Assume `(K1)` and `(K2)`.",
+    "commit": "12bafaca",
+    "date": "2026-09-07",
+    "file": "THE_COMPLETE_CHAIN.md"
+   }
+  ],
+  "target": "assume (K1) and (K2): delta*_C = 1 - rho - a*/n two-sided, a* = 8193 at rate 1/2 (BLS12-381)",
+  "title": "THE COMPLETE CHAIN: the prize as one theorem with two hypotheses"
+ },
+ "X.crystalline0911": {
+  "date": "2026-09-11",
+  "file": "notes/CRYSTALLINE_SAFETY_PLAN_20260911.md",
+  "source": [
+   {
+    "anchor": "## 0. What is already a theorem, and what is actually open",
+    "commit": "64565d4c",
+    "date": "2026-09-11",
+    "file": "notes/CRYSTALLINE_SAFETY_PLAN_20260911.md"
+   }
+  ],
+  "target": "binding at the ramified place already holds at 3 log2 h digits (a theorem); left: (2D) two-digit binding (a census) and (NP) the named-prime count",
+  "title": "How to prove Crystalline safety: the route, with the reductions already made"
+ },
  "X.exterior0916": {
   "date": "2026-09-16",
   "file": "notes/THE_EXTERIOR_CHAIN_20260916.md",
@@ -49,6 +78,20 @@
   "target": "the safety side is Z-safety(3) (links 1-4, proved) plus TIV, the count of p-silent records against the budget (open)",
   "title": "THE GENERAL CHAIN: one proof chain for the smooth domain"
  },
+ "X.geometric0905": {
+  "date": "2026-09-05",
+  "file": "THE_GEOMETRIC_PROOF.md",
+  "source": [
+   {
+    "anchor": "**Theorem.** Let `h = 2^m ≥ 4`.",
+    "commit": "ea401835",
+    "date": "2026-09-05",
+    "file": "THE_GEOMETRIC_PROOF.md"
+   }
+  ],
+  "target": "no pair-free set of >= 3 vertices of the 2h-gon has its triple-angle unit vectors summing to zero (Z-safety(3)), with four geometric tools",
+  "title": "THE GEOMETRIC PROOF: safety(3) on the regular 2^m-gon with circles, triangles and one tree"
+ },
  "X.master": {
   "date": "2026-09-27",
   "file": "notes/MASTER_PLAN_20260927.md",
@@ -64,6 +107,35 @@
   "target": "the safety half through the core problem: which codewords of degree <= N - M agree with the pulled-back word r_gamma on N + 1 points",
   "title": "Master plan: one parametric chain, built from the core problem"
  },
+ "X.octave0911": {
+  "date": "2026-09-11",
+  "file": "THE_OCTAVE_CHAIN.md",
+  "note": "an autonomous session's chain, not merged at the time; trusts nothing it did not re-derive",
+  "source": [
+   {
+    "anchor": "**What is therefore proved — the wall-pair theorem.**",
+    "commit": "618aff92",
+    "date": "2026-09-11",
+    "file": "THE_OCTAVE_CHAIN.md"
+   }
+  ],
+  "target": "(K1) on the wall-pair family V_d, every section, every layer: proved on all but one (a, b) class per a; the residue is one valuation coincidence",
+  "title": "THE OCTAVE CHAIN: (K1) on the wall-pair family"
+ },
+ "X.proposal0908": {
+  "date": "2026-09-08",
+  "file": "notes/PROOF_CHAIN_PROPOSAL_20260908.md",
+  "source": [
+   {
+    "anchor": "## 0. The organizing principle",
+    "commit": "7bae7b54",
+    "date": "2026-09-08",
+    "file": "notes/PROOF_CHAIN_PROPOSAL_20260908.md"
+   }
+  ],
+  "target": "the arithmetic of Z[zeta_n] at its three places: Galois decides (S/Q-bar) for coset lines, the ramified prime decides (K1) by bounded depth, the split primes decide (O2p)/(Cp)",
+  "title": "The proof chain, proposed in full: one organizing principle, seven links, two theorems, one computation"
+ },
  "X.reduction0816": {
   "date": "2026-08-16",
   "file": "THE_REDUCTION.md",
@@ -78,6 +150,21 @@
   ],
   "target": "(old target n = 256, delta* = 1 - rho - 2/n) the attack half reduced to one number rho_sigma(p minus 0) <= 6.2147, closed by semistability + the RSD conjecture; the safety half untouched",
   "title": "THE REDUCTION: from the Proximity Prize to a single lattice theta inequality"
+ },
+ "X.safetychain0901": {
+  "date": "2026-09-01",
+  "file": "SAFETY_CHAIN.md",
+  "note": "banner 2026-09-05: Z-safety(3) proved (O026 77-79); the mod-4 form of 0 is strictly stronger and not proved",
+  "source": [
+   {
+    "anchor": "> **Safety(3).** For every *pair-free* set",
+    "commit": "9d600788",
+    "date": "2026-09-01",
+    "file": "SAFETY_CHAIN.md"
+   }
+  ],
+  "target": "Safety(3): for every pair-free T, |T| >= 3, the triple-sum counts are never h-periodic mod 4 -- 'the whole prize obligation on the safety side'",
+  "title": "SAFETY_CHAIN: the elementary chain (S lane)"
  },
  "X.statement0918": {
   "date": "2026-09-18",
