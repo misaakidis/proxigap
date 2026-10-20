@@ -1,3 +1,16 @@
+## 2026-10-20 (evening, session proxigap-05) — §181 and §182 banked; the 8193 test passed; the 2-adic descent for the sporadic part
+
+**§181 (`o026up`):** the exact distinct-challenge count of the Klein-four-group family at `(64, 32, 3)` is `1 686 268 908 = 2^{30.65}`
+among `3 865 732 032` members (all certificates), `2.29` per challenge against `1.71` at `(32, 16, 3)`; the `(256, 3)` attack needs at most
+`2^{25.25}` per challenge at `n = 256`, so the count does not refute `a* = 8193`; the last two doublings are extrapolation `[D]`. Engine,
+generator, per-task log and per-bucket summaries in `notes/o026_scripts/klein_census_20261020/`; the raw 59 GB is in
+`~/.cache/laneX_mixed64` and can be deleted (the harness `--full` regenerates it). **§182 (`o026uq`):** the parity descent: a Schur
+equation on `μ_{2^k}` is two bilinear equations one level down; every zero of `h₂` has an antipodally closed parity class and the other
+class solves the inhomogeneous equation one level down (the exotic zeros of fold-clock §82.3 included); the open step is a product of
+two subset sums equal to a given one, conjectured `2^{o(M)}` solutions per level (`M^{O(1)}` refuted: `24, 304, 13 920` unit
+`{0, ±1}`-vectors at `M = 8, 16, 32`). **Next:** the bilinear form of the open step for the general margin-2 window; the peer owns M1/M2 of
+§179; the Lean agreement-131 arm. Next free: §183, harness letter `ur`. The prize is not proved.
+
 ## 2026-10-20 (late, session proxigap-05) — §178 banked; the Klein-four-group family is a product torsion coset; the strong-clause reduction's lemmas proved
 
 **Read first:** `notes/DIRECTION_FIVE_STATEMENTS_20261020.md` Statement 4 (`\lemBilinear`, `\lemRatio`, `\lemScalar`, the (β₁) test, the slice
