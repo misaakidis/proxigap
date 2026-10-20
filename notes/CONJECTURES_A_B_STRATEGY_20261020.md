@@ -335,6 +335,25 @@ phase-matched to the antipodal family (`[Z[ζ₁₆] : L_Δ] = 2`, `[P]`). One d
 accident counts or in `K(p)`. Reading: at the first conductor where B is testable, the accident and collision statistics are those of
 random speckle to the precision measured.
 
+**Smooth-domain tools not yet used (2026-10-20 night) `[P]` formulas, `[D]` readings.**
+*(T1) Cyclic sieving (Reiner–Stanton–White) and the `q`-Lucas theorem* give the coset part of Conjecture AB's structured term in closed
+form: the `t`-subsets of `μ_N` fixed by `x ↦ ζ_N^{N/M}x` (unions of `μ_M`-cosets) number `[N choose t]_q` at a primitive `M`-th root of unity,
+`= C(N/M, t/M)·[M | t]`; with `j` defect points, Littlewood + branching gives the near-coset divisors as `C(N/M, ⌊t/M⌋)·C(N − M⌊t/M⌋, j)`-type terms
+with the collapse criterion. So `Σ_𝓕 |𝓕|` over coset-type families is an explicit function of `(N, t, M)`; only the reflection-type families
+need the orbit generating functions of Statement 4.
+*(T2) Gauss periods give the linear layer exactly.* `Σ_{|T|=t} ψ(a·e₁(T)) = [y^t] exp(Σ_{k≥1}(−1)^{k+1}(y^k/k)·η(ka))`, `η(a) = Σ_{x∈μ_N}ψ(ax)` the
+Gaussian periods of `μ_N`; Jensen's formula makes it `e^{o(N)}` on minor arcs — the linear statistic is solved in closed form, and only the
+quadratic minor is open.
+*(T3) Duke–Garcia–Lutz / Myerson: equidistribution of Gaussian periods* — for fixed `N` and `p → ∞` the probe points `θ_a = a(1, ω, …)/p`
+equidistribute on the torus (Weyl's criterion; a frequency `h` is seen iff `h ∈ 𝔭_p`, never for `‖h‖ < p^{1/n}` by the norm bound — the probe is an
+exact lattice rule for low frequencies). A theorem about the probe as `p` varies: the averaged reduction in another language, not the
+single-field statement.
+*(T4) The automorphism group of the code* (rotations `x ↦ cx`, and `x ↦ 1/x` with reversal) acts on lines; bad-challenge counts are constant
+on orbits, so Statement S may be stated per orbit. The FFT/FRI fold is the polyphase recursion — the fold calculus, with its known limit
+(only pair-rich configurations transport).
+*What none of them gives:* the field enters only through `|F|`; one-point rigidity and every Schwartz–Zippel-type count are field-free and
+cap at density `≈ 2/(N − t)`; exponential smallness must use the field size (the field-free no-go), so the single-field term of AB stays the core.
+
 ## 3. What A without B gives, and what B is worth
 
 Attack side (no conjecture): `δ* ≤ 1 − ρ − 2/N*(b, λ)`, `N* = 2^{⌈log₂(2(b−λ)/log₂3)⌉}` for `ρ ∈ [⅓, ⅔]` — proved via the height lemma
