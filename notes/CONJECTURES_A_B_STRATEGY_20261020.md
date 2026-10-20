@@ -299,7 +299,18 @@ with `g = 7`, `ω = g^{(r−1)/512}`, the 127 units `(1 − ω^a)/(1 − ω)` (`
 expected lattice count `≈ 2^{−51}`: a box-emptiness certificate of the same size as the existing `(256, 2)` one (rank 84). If it holds,
 **`δ* < 1/2 − 5/512 = 0.490234` at `r` `[P]`**, improving the proved bound `0.4922`. General-first form: the certificate is computable at every
 prime with `p − 1` smooth; for the others §180 gives almost all primes. It does not reach `(256, 3)` (ratio values: one CVP per pair of
-denominator classes) and gives nothing on the safety side. Lane M running.
+denominator classes) and gives nothing on the safety side. *Status:* not started — the lane assigned to it stopped before
+any computation; awaiting a decision on who runs it.
+
+**Collision check at conductors 16 and 32 (2026-10-20 night, `[T]`; lane draft `…/c8845839-…/scratchpad/lanes/M/DRAFT_collision_check.md`).**
+`(16, 2)`, all 9761 admissible primes `< 10^6`: no prime with excess zeros beyond `3σ` (above 1000: 3 excess zero-orbits against 40.7
+expected — the norm wall); the collision ratio falls with `p` (645 primes below `−3σ`, 2 above `+3σ`). `(32, 2)`, 22 primes × 5 windows:
+no excess zeros beyond `3σ`; **the digital primes `65537 = 2^{16} + 1` and `21523361 | 3^{16} + 1` are `+11.2σ, +4.7σ` and `+13.8σ, +6.4σ` in
+collisions on the odd windows**, their generic neighbours of the same size are not. Reading `[D]`: at `p | y^{N/2} + 1` with small `y` the
+ideal contains `ζ − y`, a vector of length `≈ y`, so coefficient differences of size `≈ y` (carries) collide — the protection inequality
+fails for short *differences* although it holds for the values, which is why zeros are unaffected. The prize prime is not digital at
+`N = 256` (fold-clock §60), so this resonance does not reach `r`; it is the first measured resonance of the collision statistic and the
+regime any proof of the collision form of B must exclude explicitly.
 
 ## 3. What A without B gives, and what B is worth
 
