@@ -1,0 +1,21 @@
+|X| = 8008, sqrt|X| = 89.5, exact zeros D = 0: 296
+distinct nonzero D values: 6112 (sum mult^2 = 15200, effective sqrt = 123.3); distinct nonzero e_1 values: 3024 (sum mult^2 = 44912, effective sqrt = 211.9); max mult D 9, e_1 15
+exact zeros of e_1: 56
+P1 p=10177 (omega=495): accidents 0, |X|/p=0.79; minor spikes 128 at [22, 25, 50, 72, 99, 241, 291, 313, 350, 390, 400, 406]...; linear spikes 384 at [25, 77, 146, 226, 251, 285, 303, 313, 390, 406, 430, 449]...; shared 32; max_a>0 |S_D|/sqrt|X| = 6.95, max |S_e1|/sqrt|X| = 28.01; p^-1 sum_{a!=0} S_D(a) over D != 0 = accidents - |X'|/p = -0.76
+P1 p=257 (omega=2): accidents 0, |X|/p=31.16; minor spikes 0 at []; linear spikes 0 at []; shared 0; max_a>0 |S_D|/sqrt|X| = 2.28, max |S_e1|/sqrt|X| = 2.47; p^-1 sum_{a!=0} S_D(a) over D != 0 = accidents - |X'|/p = -30.01
+P1 p=193 (omega=3): accidents 0, |X|/p=41.49; minor spikes 0 at []; linear spikes 0 at []; shared 0; max_a>0 |S_D|/sqrt|X| = 2.07, max |S_e1|/sqrt|X| = 0.90; p^-1 sum_{a!=0} S_D(a) over D != 0 = accidents - |X'|/p = -39.96
+P1 p=113 (omega=35): accidents 80, |X|/p=70.87; minor spikes 0 at []; linear spikes 0 at []; shared 0; max_a>0 |S_D|/sqrt|X| = 1.80, max |S_e1|/sqrt|X| = 0.66; p^-1 sum_{a!=0} S_D(a) over D != 0 = accidents - |X'|/p = 11.75
+P2 p=10177: 0 accidents, their log2|N| in [nan, nan]; sets with log2|N(D)| < log2 p (no accident possible): 6304 of 7712; max log|N|/log p = 1.20
+P2 p=257: 0 accidents, their log2|N| in [nan, nan]; sets with log2|N(D)| < log2 p (no accident possible): 2464 of 7712; max log|N|/log p = 2.00
+P2 p=193: 0 accidents, their log2|N| in [nan, nan]; sets with log2|N(D)| < log2 p (no accident possible): 2144 of 7712; max log|N|/log p = 2.10
+P2 p=113: 80 accidents, their log2|N| in [9.8, 15.4]; sets with log2|N(D)| < log2 p (no accident possible): 2144 of 7712; max log|N|/log p = 2.34
+P2 log2|N(D)| over D != 0: min 3.0, median 9.1, max 16.0
+P3 p=97 over 6112 distinct nonzero D: cells 0/1/2/3+ = 4705/3536/960/208 vs Poisson 4914/3192/1037/266; max cell 4; column 0 = 0, row 0 = 0
+P3 p=97: column 0 = 296 (exact zeros 296 + accidents 0), row 0 = 296, (0,0) = 296, cells 0/1/2/3+ = 4704/3152/864/689 vs Poisson 4017/3419/1455/518; max cell 296
+P3 p=193 over 6112 distinct nonzero D: cells 0/1/2/3+ = 31521/5360/352/16 vs Poisson 31612/5187/426/24; max cell 3; column 0 = 0, row 0 = 0
+P3 p=193: column 0 = 296 (exact zeros 296 + accidents 0), row 0 = 296, (0,0) = 296, cells 0/1/2/3+ = 31520/4656/752/321 vs Poisson 30043/6459/694/53; max cell 296
+P3 p=113 over 6112 distinct nonzero D: cells 0/1/2/3+ = 7745/4112/752/160 vs Poisson 7912/3787/906/164; max cell 4; column 0 = 80, row 0 = 80
+P3 p=113: column 0 = 376 (exact zeros 296 + accidents 80), row 0 = 376, (0,0) = 296, cells 0/1/2/3+ = 7744/3536/960/529 vs Poisson 6820/4277/1341/330; max cell 296
+P3 p=241 over 6112 distinct nonzero D: cells 0/1/2/3+ = 52097/5856/128/0 vs Poisson 52280/5502/289/10; max cell 2; column 0 = 0, row 0 = 0
+P3 p=241: column 0 = 296 (exact zeros 296 + accidents 0), row 0 = 296, (0,0) = 296, cells 0/1/2/3+ = 52096/5120/576/289 vs Poisson 50601/6977/481/23; max cell 296
+done

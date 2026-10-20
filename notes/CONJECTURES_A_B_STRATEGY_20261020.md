@@ -83,6 +83,15 @@ approximated by a function constant on cosets of a sublattice of `Z[ζ_N]`, by g
 parametric theorem is the random-prime form: with probability `1 − 2^{−(b−λ)+O(log)}` over an admissible prime, the field half holds; for a
 named field B stays the campaign's one named conjecture, in the class of single-prime equidistribution over small subgroups.
 
+**Pictures at `N = 16` (cell (16, 2), 8008 error sets; `notes/o026_scripts/conjB_plots_20261020/`, 2026-10-20 night) `[T]`.** Spectrum: at a generic
+prime in the horizon regime (`p = 10177`, `|X|/p ≈ 0.8`) the quadratic minor has fewer and lower Fourier spikes than the linear statistic
+(128 vs 384 above `4√|X|`, max `≈ 7√|X|` vs `28√|X|`) and only a quarter of them at the linear (Dirichlet) frequencies — so the aliasing route
+cannot borrow the linear statistic's frequencies; it needs the quadratic spikes' own lattice. Small-`ω` primes (`257`, `ω = 2`; `193`, `ω = 3`):
+flat spectra and **zero accidents against 31 and 41 expected** — at this height they are already crystal primes, the safest, not the
+dangerous ones; the digital regime proper needs larger `N`. Height: at `p ≈ |X|` 82 % of the sets are protected by the norm bound (each
+such minor in at most one prime of that size). Two conjugate prime ideals: uniform Poisson scatter at 97, 113, 193, 241, no structure; the
+only over-dispersion is value sharing within rotation orbits (113: 80 accidents = 5 orbits, Poisson 68).
+
 ## 3. What A without B gives, and what B is worth
 
 Attack side (no conjecture): `δ* ≤ 1 − ρ − 2/N*(b, λ)`, `N* = 2^{⌈log₂(2(b−λ)/log₂3)⌉}` for `ρ ∈ [⅓, ⅔]` — proved via the height lemma
