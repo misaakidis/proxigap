@@ -423,6 +423,17 @@ subfamilies have low-rank values `D = (x₁ + x₂)x₁x₂Δ(Y)` (rank 8), so p
 stratifies them. *Proof idea (lane B):* a Stepanov auxiliary polynomial on `μ_N^t` using `x_i^N = 1` in every coordinate — it would give savings in
 powers of `N`, so it bears on the structure statements above the horizon rather than on the single-field count.
 
+**G4′ counterexample search at N = 32 (2026-10-20 night, `[T]`; lane K, `…/lanes/K/DRAFT_g4prime_test.md`, scripts k7–k10).** No
+counterexample: unrelated pairs share large-prime ideals at the chance rate in every stratum — `10^8` pairs of uniform sets: 84 shared against
+86.5 expected at `≥ 2^{16}`, 7 against 4.6 at `2^{20}`, 0 against 0.18 at `2^{24}`; above `2^{26}` every shared ideal belongs to a Galois-related pair;
+the largest shared prime between unrelated sets is `5 115 937`. One flag (shape `(9, 4)` at `2^{20}`, 5 against 0.89) did not replicate on a fresh
+sample (2 against 2.1): with expectations below 1 a test must use the Poisson tail and replication, not a ratio. **`[X]` G4′ as worded (§190):**
+its notion of "unrelated" misses one structural family — bulks `A` and `κ/A` with a self-complementary quotient shape give minors with the same
+odd ideal. **G4″ `[C]`:** relatedness is checked at every level of the fold tower, with reflections counted at a level whenever the shape there
+is self-complementary; mirror-law partners `(λ, λ^∨)` are one test (conjugate ideals); shared singles need no exclusion at `M = 2` (2-power factor),
+and the low-rank fixed-singles values are a Galois-stability that the chance count already uses. A test of the structured strata needs
+`N ≥ 64` (at `N = 32` they have no split prime `≥ 2^{16}`).
+
 ## 3. What A without B gives, and what B is worth
 
 Attack side (no conjecture): `δ* ≤ 1 − ρ − 2/N*(b, λ)`, `N* = 2^{⌈log₂(2(b−λ)/log₂3)⌉}` for `ρ ∈ [⅓, ⅔]` — proved via the height lemma
