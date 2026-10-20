@@ -52,6 +52,11 @@ moves down again.
 - **Next:** the draft's own check — sample pin-admissible configurations at n = 256, confirm each is a certificate,
   count collisions. The weakest hypothesis is the level transfer; transfers are where this repository has erred before
   (`K.coding.the_deployed_answer_rung_is_rung_three_at_level_256`).
+- **Result (2026-10-20) `[M]`:** the check was run at n = 128 and n = 256 (lane X; details in the spine §6.4). Pin sufficiency and
+  necessity exact on 68 000 / 17 000 samples, the per-skeleton law confirmed at n = 128, zero collisions. The draft survives; its
+  stratum is O026 layers ≥ 3 (a mirror pair = two singles), outside every proved bound. **The decisive remaining hypothesis is the
+  level transfer M = 2 → 8192** (tower invariance, `K.coding.tower_invariance_refutable_half_holds`, one step by the fold lemma,
+  no written proof, no iteration). Until it is settled, 8193 is a candidate, not a target.
 
 ### L1 · Every rich line is a carrier line — open
 
