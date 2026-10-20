@@ -325,6 +325,16 @@ a shared periodic bulk **or** from conjugation — `D(κ/T) = κ^{|λ|}·conj(D(
 when the ideal `(D(T))` is conjugation-stable (e.g. `D(T)` real up to a root of unity); such pairs are joint accidents at every prime ideal,
 and like rotation pairs they cost at most a first moment (`≤ N` mirror images per set).
 
+**Conductor-32 sweep, first plots (2026-10-20 night, `[M]`, 600 of 17 662 primes; lane B, `…/c8845839-…/scratchpad/lanes/B/sweep32/RESONANCE.md`).**
+Accidents are Poisson **in rotation-orbit units** (orbits of 32, so `Var A = 32μ`; `|z| > 2` at 4.3 % of primes against 4.6 % Gaussian).
+The structure factor is real (the coefficient set is symmetric under negation), so the speckle law is **Porter–Thomas**, not exponential:
+contrast 1.397 against `√2 = 1.414`, `⟨I⟩ = 1.004·Coll(0)` — `[X]` on "contrast 1" in the physics formulas above, which holds for complex fields
+only. Collision ratio `K(p) = 1 ± 2·10^{−5}`. `Λ_C = (1 − ζ)³` again, coefficient covariance `≈ 1.03·10^5·I` (isotropic). No odd prime can be
+phase-matched to the antipodal family (`[Z[ζ₁₆] : L_Δ] = 2`, `[P]`). One departure: large spectral values exceed the Gaussian tail count by
+`≈ 1.8×` and are not near `Λ_C^*` (distance `≈ 0.8` against a grain `5·10^{−4}`) — a mild heavy tail, not a Bragg peak; it does not show in the
+accident counts or in `K(p)`. Reading: at the first conductor where B is testable, the accident and collision statistics are those of
+random speckle to the precision measured.
+
 ## 3. What A without B gives, and what B is worth
 
 Attack side (no conjecture): `δ* ≤ 1 − ρ − 2/N*(b, λ)`, `N* = 2^{⌈log₂(2(b−λ)/log₂3)⌉}` for `ρ ∈ [⅓, ⅔]` — proved via the height lemma
