@@ -129,6 +129,36 @@ prime computable from `W(32)`. (2) Field-free: `μ̂` at random `θ ∈ T^{16}` 
 from many starts; classify every large value as (a), (b) or unexplained — an unexplained one refutes (IT) and names the primes whose `L_p`
 pass near it. (3) Bump profiles at `𝔞 = (1 − ζ)^j`, `j ≤ 6`, and small split primes: heights = biases of `D mod 𝔞`, widths vs `1/W`.
 
+**B as a physics problem (2026-10-20 night) `[D]` — one dictionary, one inequality.**
+*Optics of a bad challenge.* For an error set `T` the syndrome quotient `V_T` is the space of observable modes; the line's two words give
+two fields `ū, w̄ ∈ V_T`. `γ` is bad iff `ū + γw̄ = 0` with `w̄ ≠ 0`: **complete destructive interference** of the two beams at relative
+amplitude `γ` — a dark fringe — although neither beam is dark (both dark = correlated agreement). Rank exactly one = the two fields are
+parallel, i.e. carry the same polarization state in mode space, and `γ` is that state as a point of `P¹(F)` (the Poincaré/Riemann sphere);
+at margin 2 the window minor is the `2 × 2` determinant whose vanishing is the light-cone condition of fully polarized light. MCA safety =
+"no accidental dark fringes"; Conjecture B = dark fringes modulo the prime are no more frequent than `1/p`.
+*Diffraction.* `μ̂` is the structure factor of the scatterer set `C = c(X) ⊂ Z^n`; the accident count is its average over the reciprocal
+lattice of the probe sublattice `𝔭_p` (Poisson summation, (R1)). Bragg peaks = the biases of `D` modulo small ideals (arithmetic long-range
+order; `(1 − ζ)³` at `N = 16`), Debye–Scherrer ridges = the orbit families (crystalline grains, each with its own value lattice), diffuse
+background = the amorphous bulk. Peak width `≈ 1/W` is the Scherrer finite-size width; (R2) says the probe's reciprocal points never
+satisfy a Bragg condition of a small ideal.
+*Speckle — the physical reason for the Poisson form.* The diffuse background of an amorphous scatterer set is fully developed speckle:
+Rayleigh amplitudes, exponential intensities, contrast 1, grain size `≈ 1/W`. The norm bound makes the probe spacing `p^{−1/n}` exceed the
+grain size whenever **`W ≫ p^{1/n}`** (the minor's coefficients are far larger than the Minkowski radius of the prime: `2^{40}` vs `4` at the
+prize, `11` vs `3` at `N = 16`, where it fails and the norm wall governs). Then the `p − 1` samples are independent grains, and
+`A(p) − |Z₀| − |X|/p = p^{−1}Σ_{a≠0} μ̂(θ_a)` is a sum of independent speckle amplitudes: Gaussian with variance `Coll(0)/p ≈ |X|/p` — the
+**Poisson law**, much stronger than the `√|X|` of B. One inequality gives both "no Bragg hit" and "independent grains".
+*Failure modes = partial coherence.* A crystalline grain (orbit family `𝓕`) adds a coherent amplitude on its ridge; a probe point near the
+ridge sees Fano interference between that discrete contribution and the speckle continuum, with asymmetry parameter `q ≈ |𝓕|/√|X|`.
+Coherent build-up over many probe points needs **phase matching**: the probe is a rank-one lattice, a closed line wound on the torus with
+direction `v_ω`, and it stays on a ridge only if the family's value lattice lies in `𝔭_p` — the exceptional set `E` is the set of
+phase-matched primes, decided by B′.
+*Polarization channels.* A split prime has `n` conjugate degree-one ideals (the `n` identifications of `ω`), counts are Galois-invariant
+(unpolarized light); an accident in one channel requires `p | N(D)`, the product over all channels — the norm wall is the statement that a
+dark fringe needs enough total intensity across the channels. The linear statistic is the opposite extreme: its structure factor is
+*stealthy* (super-cancellation by Jensen's formula, far below the speckle floor) — B needs only speckle, not stealth.
+*Tests.* Speckle contrast `C = σ_I/⟨I⟩` on random `θ` (prediction 1), grain size vs `1/W`, gradient search for unexplained peaks, Fano scans
+across a family ridge (lane B, conductor 32).
+
 ## 3. What A without B gives, and what B is worth
 
 Attack side (no conjecture): `δ* ≤ 1 − ρ − 2/N*(b, λ)`, `N* = 2^{⌈log₂(2(b−λ)/log₂3)⌉}` for `ρ ∈ [⅓, ⅔]` — proved via the height lemma
