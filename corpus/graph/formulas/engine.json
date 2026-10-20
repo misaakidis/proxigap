@@ -292,6 +292,12 @@
  },
  "M.cascade_collapse": {
   "area": "engine",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.coboundary_digit_law"
+   }
+  ],
   "expr": "v(G_k) = 2^{v_2(Delta)} * (2^{v_2(k)} - 1)",
   "holds_in": [
    "G.smooth"
@@ -449,6 +455,13 @@
  },
  "M.coboundary_2power_law": {
   "area": "engine",
+  "edges": [
+   {
+    "fence": "the coboundary's 2-adic digits",
+    "kind": "kin",
+    "to": "M.coboundary_digit_law"
+   }
+  ],
   "expr": "v(c(y^j)) = 2^{v_2(j) + 1}",
   "holds_in": [
    "G.smooth"
@@ -1002,6 +1015,12 @@
  },
  "M.dihedral_band_laws": {
   "area": "engine",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "C.relative_engine"
+   }
+  ],
   "expr": "under reflection the bands swap 0 <-> 2 off the DC class and TWIST 1 <-> 2 on it;  columns are rho-equivariant, so reflection plus translations act dihedrally on the engine",
   "holds_in": [
    "G.smooth"
@@ -1132,6 +1151,12 @@
  },
  "M.exact_completeness_fails": {
   "area": "engine",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.containment_law"
+   }
+  ],
   "expr": "exact completeness FAILS on 248 of 544 states, on both strata -- the sufficient condition is strictly NOT necessary",
   "holds_in": [
    "G.smooth"
@@ -1607,6 +1632,12 @@
  },
  "M.isosceles_bound": {
   "area": "engine",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "C.ramification_breaks"
+   }
+  ],
   "expr": "d* = max_x v(R k + Psi x)  satisfies  d* <= H - 3  at both conductors",
   "holds_in": [
    "G.smooth"
@@ -1820,6 +1851,12 @@
  },
  "M.line_laws": {
   "area": "engine",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "O.line"
+   }
+  ],
   "expr": "phase  <=>  (1+q)^h divides Etilde_3;   and then spread >= h, diameter >= h/3, with the solo window and the companion law",
   "holds_in": [
    "G.smooth"
@@ -1986,6 +2023,12 @@
  },
  "M.mirror_law": {
   "area": "engine",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "K.method.two_laws_are_called_mirror_and_two_are_called_corner"
+   }
+  ],
   "expr": "the mirror law      [FALSE at h = 32]",
   "holds_in": [
    "G.smooth"
@@ -2630,6 +2673,12 @@
  },
  "M.section_word_lemma": {
   "area": "engine",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "O.sign_word"
+   }
+  ],
   "expr": "every full-section +-1 word has  v(d) = n - 1  EXACTLY,  with d = -2[1 + (zeta - 1) g] / (zeta - 1)",
   "holds_in": [
    "G.smooth"
@@ -2898,6 +2947,13 @@
  },
  "M.stationary_states_are_kummer": {
   "area": "engine",
+  "edges": [
+   {
+    "fence": "sigma_3 v = E_2 v as an eigenvalue law; at rung 3 the unit criterion sigma_3(f) = f (p_2 - e_2) is the same Frobenius-at-3 eigen-equation on the resultant",
+    "kind": "kin",
+    "to": "M.unit_criterion_at_rung_three"
+   }
+  ],
   "expr": "the stationary states are the Kummer kernels:  sigma_3 v = E_2 v  -- the eigenvalue equation, with E_2 the Bloch phase;  T-invariant ones only at the quarter-turn shells",
   "holds_in": [
    "G.smooth"
@@ -3114,6 +3170,16 @@
  },
  "M.tiv_is_topological_charge": {
   "area": "engine",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "O.TIV"
+   },
+   {
+    "kind": "about",
+    "to": "Q.two_tiv_characterisations"
+   }
+  ],
   "expr": "TIV = the TOPOLOGICAL PARITY CHARGE: superselected, non-radiating, and born at conductor 8",
   "holds_in": [
    "G.smooth"
@@ -3427,6 +3493,12 @@
  },
  "M.unit_digit_ladder": {
   "area": "engine",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.merge_rule_min_plus_parity"
+   }
+  ],
   "expr": "U_i / U_{i+1} = F_2, so equal-valuation elements ALWAYS cancel one step;  the units' own exchange rule: squaring doubles digits below the break h and shifts by h above",
   "holds_in": [
    "G.smooth"
@@ -3504,6 +3576,12 @@
  },
  "M.window_criterion": {
   "area": "engine",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "C.gauge_term"
+   }
+  ],
   "expr": "the window criterion      [RETRACTED -- image tails]",
   "holds_in": [
    "G.smooth"

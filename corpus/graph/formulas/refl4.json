@@ -5841,6 +5841,13 @@
  },
  "M.refl4_trace_criterion": {
   "area": "refl4",
+  "edges": [
+   {
+    "fence": "the normalised form",
+    "kind": "kin",
+    "to": "M.refl4_trace_criterion_normalised"
+   }
+  ],
   "evidence": [
    {
     "commit": "787cd0f8",

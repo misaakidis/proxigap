@@ -1,6 +1,13 @@
 {
  "M.coboundary_holography": {
   "area": "arith",
+  "edges": [
+   {
+    "fence": "holography",
+    "kind": "kin",
+    "to": "M.holography_is_capacity"
+   }
+  ],
   "expr": "the coboundary theorem: holography lands exactly; flat primes = Mersenne divisors",
   "holds_in": [
    "G.smooth"

@@ -207,6 +207,16 @@
    "D.cyclotomic",
    "D.coding"
   ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.corner_depth_recursion_refuted"
+   },
+   {
+    "kind": "about",
+    "to": "M.ground_component_law_9h_over_4_refuted"
+   }
+  ],
   "evidence": [
    {
     "commit": "32e7c5a7",
@@ -248,6 +258,12 @@
    "D.padic",
    "D.cyclotomic",
    "D.complexity"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.K1pp_ceiling"
+   }
   ],
   "evidence": [
    {
@@ -294,6 +310,12 @@
    "D.padic",
    "D.coding",
    "D.lattice"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "O.N_0"
+   }
   ],
   "holds_in": [
    "G.general"
@@ -392,6 +414,17 @@
    "D.padic",
    "D.lattice",
    "D.coding"
+  ],
+  "edges": [
+   {
+    "fence": "blocks of a collinear locator",
+    "kind": "kin",
+    "to": "K.cyclotomic.block_rigidity_is_proved_in_the_affine_branch"
+   },
+   {
+    "kind": "about",
+    "to": "C.tiling_rigidity"
+   }
   ],
   "holds_in": [
    "G.smooth"
@@ -732,6 +765,13 @@
    "D.padic",
    "D.cyclotomic"
   ],
+  "edges": [
+   {
+    "fence": "one product identity, priced differently",
+    "kind": "kin",
+    "to": "M.the_one_equation_with_three_costs"
+   }
+  ],
   "holds_in": [
    "G.smooth"
   ],
@@ -945,6 +985,13 @@
    "D.signal",
    "D.coding"
   ],
+  "edges": [
+   {
+    "fence": "the window Q + m <= h never reaching the wall zeta^h = -1",
+    "kind": "kin",
+    "to": "M.toe_aliasing_threshold"
+   }
+  ],
   "evidence": [
    {
     "commit": "9e5778c7",
@@ -986,6 +1033,12 @@
    "D.padic",
    "D.combinatorics"
   ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.exact_growth_law_depth_saturates"
+   }
+  ],
   "holds_in": [
    "G.smooth"
   ],
@@ -1009,6 +1062,13 @@
   "domains": [
    "D.padic",
    "D.cyclotomic"
+  ],
+  "edges": [
+   {
+    "fence": "the antipodal tower's depth",
+    "kind": "kin",
+    "to": "M.antipodal_tower_depth_law"
+   }
   ],
   "evidence": [
    {
@@ -1110,6 +1170,13 @@
    "D.padic",
    "D.coding"
   ],
+  "edges": [
+   {
+    "fence": "the saturation M(h) = 5h/2 - 6",
+    "kind": "kin",
+    "to": "M.exact_growth_law_depth_saturates"
+   }
+  ],
   "evidence": [
    {
     "harness": "the section's own measurement, later re-derived through the band certificate",
@@ -1157,6 +1224,13 @@
    "D.padic",
    "D.cyclotomic",
    "D.coding"
+  ],
+  "edges": [
+   {
+    "fence": "the descent inequality (D)",
+    "kind": "kin",
+    "to": "M.descent_inequality_D"
+   }
   ],
   "evidence": [
    {
@@ -1208,6 +1282,17 @@
    "D.cyclotomic",
    "D.combinatorics"
   ],
+  "edges": [
+   {
+    "fence": "three quarters of an octave",
+    "kind": "kin",
+    "to": "K.padic.depth_theorem_gives_safety_for_three_quarters_of_walls"
+   },
+   {
+    "kind": "about",
+    "to": "O.domain"
+   }
+  ],
   "holds_in": [
    "G.smooth"
   ],
@@ -1235,6 +1320,13 @@
   "domains": [
    "D.padic",
    "D.coding"
+  ],
+  "edges": [
+   {
+    "fence": "the band law and its two speeds",
+    "kind": "kin",
+    "to": "M.band_law_and_the_two_speeds"
+   }
   ],
   "evidence": [
    {
@@ -1394,6 +1486,12 @@
    "D.padic",
    "D.cyclotomic"
   ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.ground_component_law_9h_over_4_refuted"
+   }
+  ],
   "evidence": [
    {
     "harness": "experiments/ns1003be_ground_tower.py",
@@ -1461,6 +1559,13 @@
    "D.padic",
    "D.cyclotomic"
   ],
+  "edges": [
+   {
+    "fence": "self-similar open statements",
+    "kind": "kin",
+    "to": "K.coding.the_ledgers_are_self_similar"
+   }
+  ],
   "holds_in": [
    "G.smooth"
   ],
@@ -1484,6 +1589,13 @@
   "domains": [
    "D.padic",
    "D.cyclotomic"
+  ],
+  "edges": [
+   {
+    "fence": "parity breaking ties at the ramified prime",
+    "kind": "kin",
+    "to": "K.padic.a_tie_at_the_ramified_prime_is_broken_by_parity"
+   }
   ],
   "evidence": [
    {
@@ -1530,6 +1642,13 @@
    "D.coding",
    "D.complexity"
   ],
+  "edges": [
+   {
+    "fence": "the digit path",
+    "kind": "kin",
+    "to": "M.digit_path_staircase"
+   }
+  ],
   "holds_in": [
    "G.smooth",
    "G.general"
@@ -1555,6 +1674,12 @@
   "domains": [
    "D.padic",
    "D.cyclotomic"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "K.padic.the_g_expansion_ceiling_is_one_sub_problem"
+   }
   ],
   "evidence": [
    {
@@ -1678,6 +1803,13 @@
    "D.cyclotomic",
    "D.complexity"
   ],
+  "edges": [
+   {
+    "fence": "a node is h bits",
+    "kind": "kin",
+    "to": "M.node_is_h_bits"
+   }
+  ],
   "evidence": [
    {
     "commit": "1e3a8270",
@@ -1797,6 +1929,13 @@
    "D.combinatorics",
    "D.graph"
   ],
+  "edges": [
+   {
+    "fence": "what the 2-adic place alone cannot do",
+    "kind": "kin",
+    "to": "K.coding.the_digit_ladder_cannot_finish"
+   }
+  ],
   "holds_in": [
    "G.smooth"
   ],
@@ -1862,6 +2001,12 @@
   "domains": [
    "D.padic",
    "D.combinatorics"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "C.ultrametric_energy"
+   }
   ],
   "holds_in": [
    "G.smooth"
@@ -2002,6 +2147,12 @@
   "domains": [
    "D.padic",
    "D.combinatorics"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "K.padic.depth_two_walls_are_closed_for_every_section"
+   }
   ],
   "evidence": [
    {

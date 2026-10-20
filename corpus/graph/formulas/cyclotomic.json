@@ -150,6 +150,13 @@
  },
  "M.antipodal_ladder_graded_by_merges": {
   "area": "cyclotomic",
+  "edges": [
+   {
+    "fence": "merge-graded ladder at the antipodal wall",
+    "kind": "kin",
+    "to": "M.antipodal_one_merge_multiset"
+   }
+  ],
   "expr": "at d = h/2:  P_T(X) = prod_{c=1}^{h/2-1} (1 + delta_c X + u_c X^2) with v(delta_c) = h/2 exactly, so an odd e_j uses an ODD number r of deltas and its r-merge term sits at v &gt;= r h/2; the r = 1 term determines everything below 3h/2",
   "holds_in": [
    "G.smooth"
@@ -196,6 +203,13 @@
  },
  "M.antipodal_one_merge_multiset": {
   "area": "cyclotomic",
+  "edges": [
+   {
+    "fence": "term valuations",
+    "kind": "kin",
+    "to": "M.depth_theorem_term_valuations"
+   }
+  ],
   "expr": "v( delta_c . E_{c,(j-1)/2} ) = h/2 + 2^{v_2(c)+1} ( 2^{b-1} - 1 ),   b = v_2(j+1),  with h/2^{r+2} terms at each r = v_2(c)",
   "holds_in": [
    "G.smooth"
@@ -329,6 +343,12 @@
  },
  "M.bounded_flip_weight_suffices": {
   "area": "cyclotomic",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "O.wall_pair"
+   }
+  ],
   "expr": "max over all 2^{h-2} sections is attained by the ground or by a section of bounded flip weight      [REFUTED]",
   "holds_in": [
    "G.smooth"
@@ -364,6 +384,13 @@
  },
  "M.brahmagupta_composition": {
   "area": "cyclotomic",
+  "edges": [
+   {
+    "fence": "even/odd parts of a product",
+    "kind": "kin",
+    "to": "M.odd_run_is_a_wronskian_run"
+   }
+  ],
   "expr": "with A = A_e(Y) + X A_o(Y), B = B_e(Y) + X B_o(Y), Y = X^2:   P_e = A_e B_e + Y A_o B_o,   P_o = A_e B_o + A_o B_e;   and the fold norms multiply, Q_A . (1 + Y^{h/2}) = Q",
   "holds_in": [
    "G.smooth",
@@ -688,6 +715,12 @@
  },
  "M.corner_max_two_parameter_law": {
   "area": "cyclotomic",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.corner_max_middle_layer_law"
+   }
+  ],
   "expr": "max_F v(e_j(T)) = (a + b - k + 2) h/2 - 2^a      [REFUTED off the middle layer]",
   "holds_in": [
    "G.smooth"
@@ -735,6 +768,13 @@
  },
  "M.corner_recursion_is_v_of_2": {
   "area": "cyclotomic",
+  "edges": [
+   {
+    "fence": "the corner against the rest of the wall",
+    "kind": "kin",
+    "to": "K.coding.safety_off_the_corner_by_domination"
+   }
+  ],
   "expr": "in the corner (q_j = 0):   2 v(e_j(T)) = h + v(Sigma_j(T)),   Sigma_j(T) = sum_{u &lt; j} (-1)^u e_u(T) e_{2j-u}(T)",
   "holds_in": [
    "G.smooth"
@@ -1041,6 +1081,13 @@
  },
  "M.flip_ladder_degree": {
   "area": "cyclotomic",
+  "edges": [
+   {
+    "fence": "a flip as a Blaschke factor",
+    "kind": "kin",
+    "to": "M.flip_is_a_blaschke_factor"
+   }
+  ],
   "expr": "e_j(T) mod 2^{r+1} is a polynomial of degree at most r in the flip indicator f in F_2^V:  level 0 CONSTANT (rigidity), level 1 F_2-AFFINE (= S1'), level 2 QUADRATIC (open -- this is where the census came from)",
   "holds_in": [
    "G.smooth"
@@ -1396,6 +1443,13 @@
  },
  "M.half_circle_functional_equation": {
   "area": "cyclotomic",
+  "edges": [
+   {
+    "fence": "valuations of the atom 2/(1 - zeta^m)",
+    "kind": "kin",
+    "to": "M.atom_and_its_ruler"
+   }
+  ],
   "expr": "Phi(zeta X) (1 + X) = Phi(X) (1 - X),   Phi(X) = prod_{c &lt; h} (1 + zeta^c X);   hence phi_t = (-1)^t prod_{s &lt;= t} (zeta^{s-1}+1)/(zeta^s-1)  and  v(phi_t) = h - 2^{v_2(t)}",
   "holds_in": [
    "G.smooth",
@@ -1441,6 +1495,12 @@
  },
  "M.half_circle_partial_sum_law": {
   "area": "cyclotomic",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.half_circle_functional_equation"
+   }
+  ],
   "evidence": [
    {
     "commit": "a54e7d8b",
@@ -1497,6 +1557,13 @@
  },
  "M.klein_parity_gate": {
   "area": "cyclotomic",
+  "edges": [
+   {
+    "fence": "Lam-Leung parity",
+    "kind": "kin",
+    "to": "M.lam_leung_product_invariant"
+   }
+  ],
   "expr": "s_2(J) = 1  (J a power of two)  =&gt;  sigma(U) EVEN;   equivalently the self-conjugacy rotation m is even, via v_2 C(2J,J) = s_2(J) and 4 | C(2J,J) when sigma(U) is odd",
   "holds_in": [
    "G.smooth"
@@ -1713,6 +1780,12 @@
  },
  "M.one_point_family_is_free": {
   "area": "cyclotomic",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "O.wall_pair"
+   }
+  ],
   "expr": "|R| = 1  =&gt;  q_j = zeta_h^{wj} is a UNIT at every layer  =&gt;  v(e_j(T)) = 0  for every section and every layer",
   "holds_in": [
    "G.smooth",
@@ -1789,6 +1862,16 @@
  },
  "M.product_form_and_the_witt_ladder": {
   "area": "cyclotomic",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "O.ladder"
+   },
+   {
+    "kind": "about",
+    "to": "C.witt_components"
+   }
+  ],
   "expr": "P_T(X) = P_V(X) prod_{c in F} (1 - 2 w_c),   w_c = zeta^c X/(1 + zeta^c X);  level r of the digit ladder is e_r({w_c}_{c in F}), the divided-power (Witt) grading",
   "holds_in": [
    "G.smooth"
@@ -2212,6 +2295,13 @@
  },
  "M.section_moments": {
   "area": "cyclotomic",
+  "edges": [
+   {
+    "fence": "what the fold remembers of a section",
+    "kind": "kin",
+    "to": "M.fold_forgets_the_section"
+   }
+  ],
   "expr": "sum_T e_j(T)^2 = 2^m (-1)^j q_j     (zero EXACTLY in the corner);     sum_T e_j(T) conj(e_j(T)) = 2^m C(m,j)",
   "holds_in": [
    "G.smooth"
@@ -2459,6 +2549,12 @@
  },
  "M.v_e1_is_two_to_the_a": {
   "area": "cyclotomic",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.T2_corner_b2"
+   }
+  ],
   "expr": "v(e_1(T)) = 2^{v_2(d)},  INCLUDING at the corner:  e_1(T) = 2/(1-zeta) - (1+zeta^d) - 2 sum_{c in F} zeta^c  has term valuations h-1, 2^{v_2(d+h)} = 2^a and at least h, and 2^a &lt;= h/2 &lt; h-1, so the middle term is the unique minimum",
   "holds_in": [
    "G.smooth"

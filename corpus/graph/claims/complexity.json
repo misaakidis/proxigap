@@ -145,6 +145,12 @@
    "D.lattice",
    "D.coding"
   ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "C.certify_absence"
+   }
+  ],
   "holds_in": [
    "G.prize"
   ],
@@ -175,6 +181,17 @@
    "D.complexity",
    "D.padic",
    "D.coding"
+  ],
+  "edges": [
+   {
+    "fence": "the multiplicity of the assignment optimum",
+    "kind": "kin",
+    "to": "M.checkerboard_multiplicity"
+   },
+   {
+    "kind": "about",
+    "to": "M.toe"
+   }
   ],
   "holds_in": [
    "G.smooth"
@@ -212,6 +229,17 @@
    "D.complexity",
    "D.padic",
    "D.cyclotomic"
+  ],
+  "edges": [
+   {
+    "fence": "a node is h bits, so the state grows with the conductor",
+    "kind": "kin",
+    "to": "M.node_is_h_bits"
+   },
+   {
+    "kind": "about",
+    "to": "C.carry_automaton"
+   }
   ],
   "evidence": [
    {
@@ -325,6 +353,13 @@
    "D.complexity",
    "D.padic"
   ],
+  "edges": [
+   {
+    "fence": "unbounded state, two readings of the tower",
+    "kind": "kin",
+    "to": "K.complexity.the_merkle_step_has_no_bounded_state_automaton"
+   }
+  ],
   "evidence": [
    {
     "harness": "experiments/ns1003bc_transducer.py",
@@ -391,6 +426,12 @@
   "domains": [
    "D.complexity",
    "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.anf_is_the_transform"
+   }
   ],
   "object": "O.crystal",
   "payoff": "The corpus exists to stop exactly this, and here it failed in the only way it can: the node was correct, PROVED and indexed, and simply was not read. The cost was three re-derivations of a known obstruction plus one overreaching generalisation from it. The operational lesson is the one PLAN.md already states -- call dossier or search BEFORE deriving, not after the third measurement -- and this is the first recorded instance of ignoring it at length.",

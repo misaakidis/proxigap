@@ -208,6 +208,13 @@
    "D.coding",
    "D.padic"
   ],
+  "edges": [
+   {
+    "fence": "T1 in general form",
+    "kind": "kin",
+    "to": "M.general_T1"
+   }
+  ],
   "holds_in": [
    "G.smooth",
    "G.general"
@@ -314,6 +321,13 @@
    "D.cyclotomic",
    "D.combinatorics",
    "D.padic"
+  ],
+  "edges": [
+   {
+    "fence": "the complement identity for records",
+    "kind": "kin",
+    "to": "M.complement_identity_for_records"
+   }
   ],
   "holds_in": [
    "G.smooth"
@@ -1431,6 +1445,13 @@
    "D.cyclotomic",
    "D.padic"
   ],
+  "edges": [
+   {
+    "fence": "refuted corner-depth models",
+    "kind": "kin",
+    "to": "M.corner_depth_recursion_refuted"
+   }
+  ],
   "evidence": [
    {
     "harness": "experiments/ns1003cm_tower.py; scratch runs explore173.py, explore175.py, explore176.py, explore177.py",
@@ -1469,6 +1490,16 @@
    "D.cyclotomic",
    "D.padic",
    "D.combinatorics"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "O.wall_pair"
+   },
+   {
+    "kind": "about",
+    "to": "C.galois_fixed_field"
+   }
   ],
   "evidence": [
    {
@@ -2016,6 +2047,13 @@
    "D.padic",
    "D.coding"
   ],
+  "edges": [
+   {
+    "fence": "the middle layer of a wall",
+    "kind": "kin",
+    "to": "M.corner_max_middle_layer_law"
+   }
+  ],
   "holds_in": [
    "G.smooth"
   ],
@@ -2071,6 +2109,17 @@
   "domains": [
    "D.cyclotomic",
    "D.signal"
+  ],
+  "edges": [
+   {
+    "fence": "positivity cannot certify a record nonzero",
+    "kind": "kin",
+    "to": "K.cyclotomic.archimedean_positivity_cannot_prove_record_nonvanishing"
+   },
+   {
+    "kind": "about",
+    "to": "O.K_kernel"
+   }
   ],
   "holds_in": [
    "G.smooth"
@@ -2195,6 +2244,16 @@
    "D.padic",
    "D.coding"
   ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "O.one_octave"
+   },
+   {
+    "kind": "about",
+    "to": "O.wall_pair"
+   }
+  ],
   "holds_in": [
    "G.smooth"
   ],
@@ -2224,6 +2283,18 @@
    "D.cyclotomic",
    "D.padic",
    "D.coding"
+  ],
+  "edges": [
+   {
+    "fence": "one generating polynomial for every record",
+    "kind": "kin",
+    "to": "M.master_equation_for_every_record"
+   },
+   {
+    "fence": "the wall-function form of the same generation",
+    "kind": "kin",
+    "to": "K.cyclotomic.one_wall_function_generates_every_record"
+   }
   ],
   "holds_in": [
    "G.smooth"
@@ -2542,6 +2613,13 @@
   "domains": [
    "D.cyclotomic",
    "D.padic"
+  ],
+  "edges": [
+   {
+    "fence": "transversal rigidity",
+    "kind": "kin",
+    "to": "M.every_transversal_is_rigid"
+   }
   ],
   "holds_in": [
    "G.smooth"
@@ -2925,6 +3003,13 @@
    "D.padic",
    "D.coding"
   ],
+  "edges": [
+   {
+    "fence": "which primes a band can see",
+    "kind": "kin",
+    "to": "M.exceptional_primes_per_dyadic_band"
+   }
+  ],
   "holds_in": [
    "G.smooth",
    "G.prize"
@@ -3047,6 +3132,17 @@
    "D.cyclotomic",
    "D.padic"
   ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "Q.safety_j"
+   },
+   {
+    "fence": "safety fails at composite conductors: F_T is lacunary at Z/12 and Z/20",
+    "kind": "kin",
+    "to": "M.f_t_dictionary_and_the_non_lacunarity_conjecture"
+   }
+  ],
   "evidence": [
    {
     "harness": "experiments/ns1003fd_repdict.py (PASS D1-D8), ns1003fe_channels.py (PASS C1-C9), ns1003fn_qi_tools.py (PASS W1-W5), ns1003fb_noimports.py -- all stdlib, all re-run green",
@@ -3159,6 +3255,13 @@
    "D.cyclotomic",
    "D.padic",
    "D.coding"
+  ],
+  "edges": [
+   {
+    "fence": "the corner as a subgroup containment",
+    "kind": "kin",
+    "to": "M.corner_is_a_subgroup_containment"
+   }
   ],
   "holds_in": [
    "G.smooth"
@@ -3440,6 +3543,17 @@
    "D.padic",
    "D.coding"
   ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "C.merkle_collision"
+   },
+   {
+    "fence": "depth on the Merkle tree of subfields",
+    "kind": "kin",
+    "to": "M.merkle_depth"
+   }
+  ],
   "holds_in": [
    "G.smooth"
   ],
@@ -3467,6 +3581,13 @@
   "domains": [
    "D.cyclotomic",
    "D.padic"
+  ],
+  "edges": [
+   {
+    "fence": "the ground-state law at every prime",
+    "kind": "kin",
+    "to": "M.ground_state_law_at_every_prime"
+   }
   ],
   "holds_in": [
    "G.general",
@@ -3706,6 +3827,17 @@
    "D.cyclotomic",
    "D.coding",
    "D.complexity"
+  ],
+  "edges": [
+   {
+    "fence": "what a finite field's prime does to the fold tower",
+    "kind": "kin",
+    "to": "K.coding.safety_cannot_be_domain_only_for_all_primes"
+   },
+   {
+    "kind": "about",
+    "to": "M.shell_is_ramification_depth"
+   }
   ],
   "holds_in": [
    "G.general",
@@ -3949,6 +4081,12 @@
    "D.cyclotomic",
    "D.padic"
   ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "K.cyclotomic.the_energy_gate_closes_every_layer_but_one"
+   }
+  ],
   "evidence": [
    {
     "harness": "the harnesses of commits 1b0a09e9 and d0343ccc",
@@ -3991,6 +4129,13 @@
    "D.cyclotomic",
    "D.padic"
   ],
+  "edges": [
+   {
+    "fence": "trace forms of the certificate",
+    "kind": "kin",
+    "to": "K.method.two_traces_are_called_the_trace_of_the_certificate"
+   }
+  ],
   "evidence": [
    {
     "harness": "experiments/ns1003ay_dropout.py, ns1003az_component.py",
@@ -4030,6 +4175,13 @@
    "D.cyclotomic",
    "D.coding",
    "D.padic"
+  ],
+  "edges": [
+   {
+    "fence": "T2 closes the corner stratum b = 2",
+    "kind": "kin",
+    "to": "M.T2_corner_b2"
+   }
   ],
   "holds_in": [
    "G.smooth",
@@ -4242,6 +4394,17 @@
    "D.cyclotomic",
    "D.padic"
   ],
+  "edges": [
+   {
+    "fence": "records reach depth 2",
+    "kind": "kin",
+    "to": "M.exact_growth_law_depth_saturates"
+   },
+   {
+    "kind": "about",
+    "to": "K.padic.the_depth_saturates_at_two"
+   }
+  ],
   "evidence": [
    {
     "harness": "the section's own exhaustive search",
@@ -4324,6 +4487,17 @@
    "D.coding",
    "D.padic"
   ],
+  "edges": [
+   {
+    "fence": "the wall-pair family's strata",
+    "kind": "kin",
+    "to": "M.wall_pair_escape_stratum"
+   },
+   {
+    "kind": "about",
+    "to": "O.wall_pair"
+   }
+  ],
   "holds_in": [
    "G.smooth"
   ],
@@ -4361,6 +4535,18 @@
    "D.cyclotomic",
    "D.coding",
    "D.padic"
+  ],
+  "edges": [
+   {
+    "fence": "three quarters of every wall closed",
+    "kind": "kin",
+    "to": "K.padic.depth_theorem_gives_safety_for_three_quarters_of_walls"
+   },
+   {
+    "fence": "the mod-4 law as the closed form",
+    "kind": "kin",
+    "to": "M.mod4_law"
+   }
   ],
   "holds_in": [
    "G.smooth",
@@ -4694,6 +4880,17 @@
    "D.padic",
    "D.combinatorics"
   ],
+  "edges": [
+   {
+    "fence": "the corner maximum",
+    "kind": "kin",
+    "to": "M.corner_max_is_level1_filtration_distance"
+   },
+   {
+    "kind": "about",
+    "to": "M.corner_max_two_parameter_law"
+   }
+  ],
   "evidence": [
    {
     "commit": "6f65b5d5",
@@ -4741,6 +4938,12 @@
    "D.cyclotomic",
    "D.coding",
    "D.combinatorics"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.mod4_law"
+   }
   ],
   "holds_in": [
    "G.smooth"

@@ -429,6 +429,12 @@
   ],
   "asks": "Why does the cancellation cascade in beta land exactly h/8 above its unique top term? Equivalently: prove the runner-up descent inequality (D') and its equality on the residual branch. Every ingredient is now a closed form -- the odd factor's valuation profile, the dyadic multiplicities of the term levels, and the ground-state law -- so what is owed is the residue of one cancelling ladder, not a statement about the safety condition in general.",
   "buys": "Closes the one measured input in the antipodal tower's closed-form depth law, turning it from a nine-conductor measurement into a theorem, and supplies a descent with a proved constant to replace the one that failed.",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.runner_up_descent_inequality"
+   }
+  ],
   "provenance": [
    {
     "commit": "f7308741",
@@ -1985,6 +1991,12 @@
   ],
   "asks": "How many affine orbits does the locus L_32 = {V subset Z/32 : e_3(V) = 0 in F_2[y]/(y^32 - 1)} have, and is every orbit an antipodal wall pair or a decimation of a smaller locus? L_8 is exactly one orbit (the wall pair); L_16 is four, containing the wall pair and 2.L_8 plus two orbits not yet identified.",
   "buys": "It decides whether the two-digit binding statement is a theorem or a census. If the orbit count stays small and every orbit is a wall pair or a decimation, the decimation induction closes (2D) parametrically; if it grows with h, (2D) likely has no parametric proof and stays conductor-by-conductor. The note calls it the single most informative number in the plan.",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.locus_L_h"
+   }
+  ],
   "killed_by": "00ab2219",
   "provenance": [
    {
@@ -3129,6 +3141,12 @@
   ],
   "asks": "Which reading of section 114's diagonal clause is right, and does the diagonal law survive? L14's table agrees with the off-diagonal law h + 2^b + 2^min(a,b) - 6 on all 21 cells in its regime but disagrees with the diagonal clause \"one 2^a - 2 deeper\" on 5 of 8 cells: (k,a,b) = (4,3,3) measured 24 vs 32, (5,3,3) 40 vs 48, (5,4,4) 64 vs 72, (6,5,5) 154 vs 152, (7,6,6) 314 vs 312. Four of the five are a = b = k-1, the edge of the family.",
   "buys": "The diagonal is where the deepest corner values live, so it is where any bound on the corner maximum is decided. Until it is settled, the diagonal cells of the residual corner rest on two incompatible numbers.",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.corner_valuation_splits_into_three"
+   }
+  ],
   "provenance": [
    {
     "anchor": "Four of the five are `a = b = k−1`, the edge of the family. This is flagged for **reconciliation,",
@@ -3284,6 +3302,12 @@
   ],
   "asks": "Compute v(e_r(g)) for g = {1 - zeta^c : c in T}, T fold-injective. This is the whole gap between the g-expansion route's measured 99 per cent ceiling and what it actually delivers. The factors have explicitly graded valuations v(1 - zeta^c) = 2^{v_2(c)}, so the object is far more structured than the record itself, and its second digit is already derived on the all-odd stratum from the cyclotomic units.",
   "buys": "Closes about 99 per cent of layers for the valuation, against the r-star theorem's 77 per cent, and does so on an object whose factors are explicitly graded. The literature verdict is attached: the exact question is an upper bound on the 2-adic valuation of a cyclotomic integer indexed by an ANTIPODAL TRANSVERSAL, and it is not in the literature -- Lam-Leung is complete only at v = infinity, Littlewood factorisation needs a full orbit rather than a transversal, small-norm results are archimedean, and Stickelberger, Ax-Katz, McEliece, Adolphson-Sperber and Newton polygons all bound valuations from BELOW. What is wanted is a quantitative Lam-Leung for transversals.",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "K.padic.the_g_expansion_ceiling_is_one_sub_problem"
+   }
+  ],
   "provenance": [
    {
     "commit": "3cd10577",

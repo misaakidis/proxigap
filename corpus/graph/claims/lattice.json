@@ -501,6 +501,12 @@
    "D.lattice",
    "D.cyclotomic"
   ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "C.galois_fixed_field"
+   }
+  ],
   "holds_in": [
    "G.smooth"
   ],
@@ -1222,6 +1228,13 @@
   "domains": [
    "D.lattice",
    "D.coding"
+  ],
+  "edges": [
+   {
+    "fence": "recovery passes over retired results",
+    "kind": "kin",
+    "to": "K.coding.three_proved_results_never_used"
+   }
   ],
   "holds_in": [
    "G.prize"

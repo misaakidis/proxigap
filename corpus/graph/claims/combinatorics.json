@@ -152,6 +152,13 @@
    "D.coding",
    "D.padic"
   ],
+  "edges": [
+   {
+    "fence": "flip-weight classes forced by a gap, as Krawtchouk roots",
+    "kind": "kin",
+    "to": "M.krawtchouk_root_families"
+   }
+  ],
   "holds_in": [
    "G.general",
    "G.smooth"
@@ -382,6 +389,13 @@
   "domains": [
    "D.combinatorics",
    "D.cyclotomic"
+  ],
+  "edges": [
+   {
+    "fence": "block rigidity, first branch against the affine branch",
+    "kind": "kin",
+    "to": "K.cyclotomic.block_rigidity_is_proved_in_the_affine_branch"
+   }
   ],
   "evidence": [
    {
@@ -642,6 +656,13 @@
    "D.cyclotomic",
    "D.signal"
   ],
+  "edges": [
+   {
+    "fence": "the Galois mean of the squared record as a pair count",
+    "kind": "kin",
+    "to": "M.galois_energy_is_a_pair_count"
+   }
+  ],
   "holds_in": [
    "G.smooth"
   ],
@@ -719,6 +740,13 @@
    "D.combinatorics",
    "D.padic"
   ],
+  "edges": [
+   {
+    "fence": "mod 4 the flip ladder is affine in the flip indicator",
+    "kind": "kin",
+    "to": "M.flip_ladder_degree"
+   }
+  ],
   "holds_in": [
    "G.smooth"
   ],
@@ -752,6 +780,18 @@
    "D.combinatorics",
    "D.cyclotomic"
   ],
+  "edges": [
+   {
+    "fence": "the Lucas criterion, here with no fold-injectivity hypothesis",
+    "kind": "kin",
+    "to": "M.lucas_criterion"
+   },
+   {
+    "fence": "antipodal balance of subset-sum counts",
+    "kind": "kin",
+    "to": "K.combinatorics.safety_is_a_balance_condition"
+   }
+  ],
   "holds_in": [
    "G.smooth",
    "G.general"
@@ -780,6 +820,12 @@
    "D.combinatorics",
    "D.cyclotomic",
    "D.signal"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "C.tiling_rigidity"
+   }
   ],
   "holds_in": [
    "G.smooth"
@@ -839,6 +885,12 @@
    "D.padic",
    "D.coding"
   ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "Q.ladder_rungs"
+   }
+  ],
   "evidence": [
    {
     "harness": "experiments/ns1003bu_rank_law.py",
@@ -875,6 +927,13 @@
   "domains": [
    "D.combinatorics",
    "D.padic"
+  ],
+  "edges": [
+   {
+    "fence": "coordinate systems of one equation",
+    "kind": "kin",
+    "to": "K.coding.two_coordinate_systems_are_one_equation"
+   }
   ],
   "evidence": [
    {

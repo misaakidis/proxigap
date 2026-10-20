@@ -74,6 +74,13 @@
  },
  "M.explicit_moment_concentration": {
   "area": "harith",
+  "edges": [
+   {
+    "fence": "the Halasz-type moment inequality",
+    "kind": "kin",
+    "to": "M.signed_relation_counts_and_halasz_moment"
+   }
+  ],
   "expr": "rho <= e^{-n/2} + e^{-n/4} + (1/4) Int_0^n e^{-t/4} min(1, R_k^pm/(2^{2k}(n-t)^{2k})) dt ; at n=128 relation-free: rho <= 2^{-14.2}, 2^{-19.8}, 2^{-24.85}, 2^{-29.5} for k=2,3,4,5 (times R_k^pm/R_k^triv, plus 2^-33)",
   "holds_in": [
    "G.smooth"

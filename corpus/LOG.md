@@ -8947,3 +8947,14 @@ Most of the 2-adic arc (§§0–86) is in the corpus under other names, cited th
 The transfer technique is the one general method in this batch. It works for any symmetric family's minor, discriminant or resultant: energy bounds the norm, the norm bounds the bad primes, and symmetry transfers the count.
 
 The views were rebuilt after batch 132: 0 problems. README counts updated to 533 claims, 1349 formulas, 88 questions and 118 closed.
+
+## Batch 134 — every isolated node linked (synthesis scan, 2026-10-20)
+
+Before this batch, 120 nodes had no edge in or out: 74 claims, 42 formulas and 4 questions, mostly from the 2-adic wall-pair era (THE_OCTAVE_CHAIN, SAFETY.md, the engine and crystalline lanes). Each got at least one edge (146 in all). Candidates were ranked by TF-IDF similarity and every edge was checked by hand: a `kin` edge with a fence where two nodes state the same thing in different costumes, and an `about` edge to the object, concept or question otherwise. Now 0 claims, formulas or questions are isolated.
+
+Links worth knowing:
+- **A tension, not an agreement.** `K.coding.the_safety_half_must_be_field_free` (a general F_p line has no lift) against `K.coding.e4_needs_a_characteristic_zero_input` (E4 on carrier lines is false over F_97 and F_193). They apply to different line classes; a proof must treat the two classes differently.
+- **Two refutations attached to their repairs.** The refuted (TOE) and its refutation claim now point to the repair (TOE≤), `M.toe_aliasing_threshold`. `K.padic.safety_is_the_window_never_reaching_the_wall` is the same window condition.
+- **An eigenvalue law.** `M.stationary_states_are_kummer` (σ₃v = E₂v) and `M.unit_criterion_at_rung_three` (σ₃f = f(p₂ − e₂)) are one Frobenius-at-3 eigen-equation.
+- **Composite conductors.** `K.cyclotomic.the_conductor_acceptance_test_screens_every_import` and the F_T non-lacunarity counterexamples at ℤ/12 and ℤ/20 are the same fact.
+- **Refuted tombstones.** Each now points at the node that superseded it: the corner two-parameter law, v ≤ i₀, bounded flip weight, the mirror law, the window criterion.

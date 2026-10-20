@@ -8,6 +8,13 @@
    "D.combinatorics",
    "D.coding"
   ],
+  "edges": [
+   {
+    "fence": "packing arguments do not reach the census",
+    "kind": "kin",
+    "to": "K.coding.combinatorial_packing_route_is_dead"
+   }
+  ],
   "holds_in": [
    "G.smooth"
   ],
@@ -31,6 +38,18 @@
   "domains": [
    "D.graph",
    "D.combinatorics"
+  ],
+  "edges": [
+   {
+    "fence": "the matching graph of subset sums",
+    "kind": "kin",
+    "to": "M.determinant_is_matching_parity"
+   },
+   {
+    "fence": "graph tools on the census",
+    "kind": "kin",
+    "to": "K.graph.the_graph_tools_see_only_packing"
+   }
   ],
   "holds_in": [
    "G.smooth"
