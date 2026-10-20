@@ -138,6 +138,21 @@
   "target": "on the coordinate line the census is (3^{n/2a} - 1)/2 at a power of two and 0 otherwise; at the prize a* = 8193 nothing pierces the coordinate line",
   "title": "The exterior-algebra chain, and the rate-1/2 census in closed form"
  },
+ "X.foldclock1019": {
+  "date": "2026-10-19",
+  "file": "notes/FOLD_CLOCK_FRAMING_20261018.md",
+  "note": "65 selects the one property (H); 68 states the final conjecture (genericity of a degree-one prime on a small subgroup); 70 tabulates what is proved without it. Caution from the corpus: the pairing lemma closes only the model minor (K.cyclotomic.the_pairing_lemma_closes_only_the_model_minor)",
+  "source": [
+   {
+    "anchor": "## 64. Assuming the missing property: the conditional chain and what it leaves",
+    "commit": "5bad4d03",
+    "date": "2026-10-19",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   }
+  ],
+  "target": "assume (A_r) [(A1) square-root discrepancy at the degree-one prime of r, (A2) r divides no named census integer]: the structured census at delta* = 1/2 - 8193/2^20 fits, leaving finitely many characteristic-zero statements",
+  "title": "The fold clock, 64: assuming the missing property -- the conditional chain"
+ },
  "X.general": {
   "date": "2026-09-05",
   "file": "THE_GENERAL_CHAIN.md",
@@ -167,6 +182,21 @@
   "target": "no pair-free set of >= 3 vertices of the 2h-gon has its triple-angle unit vectors summing to zero (Z-safety(3)), with four geometric tools",
   "title": "THE GEOMETRIC PROOF: safety(3) on the regular 2^m-gon with circles, triangles and one tree"
  },
+ "X.handoff0920": {
+  "date": "2026-09-20",
+  "file": "notes/HANDOFF_20260920_CHAIN.md",
+  "note": "a handoff, superseded after 204 by HANDOFF_20260920_LANES; read with X.y0920. Its 'mirror law' (e_{t-j} = e_t conj(e_j), self-inversive locators) is not the refuted M.mirror_law of SAFETY.md (09-05): same name, different statements",
+  "source": [
+   {
+    "anchor": "**The prize is not proved.** Open: **(★)/(F)**, **Step B**, **(K)**, **(★′)**.",
+    "commit": "807e2ee2",
+    "date": "2026-09-20",
+    "file": "notes/HANDOFF_20260920_CHAIN.md"
+   }
+  ],
+  "target": "the Y of THE_PROOF_CHAIN_20260920 with the half-session's theorems; open: (star)/(F), Step B, (K), (star')",
+  "title": "HANDOFF 2026-09-20, second half: the orthocentre note 183-204 and the proof chain"
+ },
  "X.landing0820": {
   "date": "2026-08-20",
   "file": "LANDING_DIGITAL.md",
@@ -181,6 +211,36 @@
   ],
   "target": "delta* = (n - kappa - 2)/n (rung a = 2); the attack side finished; the safety side reduced to the Keystone (K1), (K2) and TIV(n, p)",
   "title": "LANDING_DIGITAL: the capacity of smooth domains, in its fundamental form"
+ },
+ "X.lean0825": {
+  "date": "2026-08-25",
+  "file": "notes/LEAN_THE_PROOF_20260825.md",
+  "note": "Lean routes are checked by the corpus lint (declaration present, no sorry in the file); rebuilt 2026-10-20 in a fresh container (lean v4.32.0, mathlib v4.32.0): 3037 jobs, no sorry, LOG batch 115. Scope as the note states: the gapped locator for the monomial pair, the carry tree one level; the corner theorem needs 0 < a, which the prose omits",
+  "source": [
+   {
+    "anchor": "## 1 · THE_PROOF § ↦ Lean, as of today",
+    "commit": "93ed32d5",
+    "date": "2026-08-25",
+    "file": "notes/LEAN_THE_PROOF_20260825.md"
+   }
+  ],
+  "target": "THE_PROOF's elementary lemmas machine-checked in terminal-lean (Chain/*): 3034 jobs, 0 sorries, axioms-clean",
+  "title": "The Lean side of THE_PROOF: sections 2 3/4, 5, 7, 8 landed"
+ },
+ "X.ledger0820": {
+  "date": "2026-08-20",
+  "file": "CHAIN.md",
+  "note": "A1-A18, B1-B141, C1-C21 with per-item provenance, revised through late August; 'a later statement always wins'. Mapped at its top level (C16 and Part D); its items B1-B141 are the ledger the later chains cite",
+  "source": [
+   {
+    "anchor": "**C16 · What the chain establishes** `[P, as scoped]`",
+    "commit": "9f14d695",
+    "date": "2026-08-20",
+    "file": "CHAIN.md"
+   }
+  ],
+  "target": "Theorem A outright; Theorem B (delta*_mca = 1 - rho - 2/n in the band) modulo K1 + K3 + the quotient collapse; Theorem C at a named prime",
+  "title": "CHAIN: from the grand challenges to the digits, parametrically (the ledger of record)"
  },
  "X.links0814": {
   "date": "2026-08-14",

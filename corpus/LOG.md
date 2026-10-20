@@ -8506,3 +8506,46 @@ linked `same_role` with a note, never `same_statement`.
 
 The 08-14 chain's "poly(n)/q, 83 bits to spare" carries a note: the later census is exponential at the answer point
 (`K.coding.the_census_is_tight_not_a_bound`). Nothing banked; lint 0 problems.
+
+---
+
+## Batch 115 — 2026-10-20: the chain atlas, sixth sitting — the 09-20 handoff, the Lean side of THE_PROOF, the fold-clock conditional chain, CHAIN.md
+
+**Ingested, as written:**
+- `X.handoff0920` (`notes/HANDOFF_20260920_CHAIN.md`: the four open items, Theorems R, C, D, the window theorem; its "tried and
+  failing" list as gap routes);
+- `X.lean0825` (`notes/LEAN_THE_PROOF_20260825.md`: eight THE_PROOF sections mapped to `terminal-lean/TerminalLean/Chain/*`);
+- `X.foldclock1019` (`notes/FOLD_CLOCK_FRAMING_20261018.md` §64, with §65's (H), §68's final conjecture and §70's
+  what-is-proved-without-it table);
+- `X.ledger0820` (`CHAIN.md` at its top level: C6, C16, C15, Part D's K1, K3–K6).
+
+38 steps; totals 29 chains, 245 steps; 28 `same_statement` clusters.
+
+**Schema: the LEAN status.** A route may name Lean declarations (`lean: ["path::name"]`). The lint checks that each file exists,
+declares the name, and has no `sorry`. A route with Lean declarations and no corpus discharge compiles **LEAN** 🔷: machine-checked,
+not banked. It ranks just below PROVED. A Lean route that states a scope gap does not count. The atlas view and the MCP card show
+the declarations.
+
+**The build was run, not trusted.** `terminal-lean` was rebuilt from scratch in this container (elan installed, `lake exe cache get`,
+`lake build`): **3037 jobs, success, no `sorry`**. Its declarations:
+- THE_PROOF's fold (full-rank transfer), pin-or-pay, slack law + corner + overshoot, and the bridge → `same_statement`, so those
+  clusters carry a LEAN member;
+- the chart (Pascal/Lucas clause), the antichain (root by root), the gapped locator (monomial pair, one level) and the gate (row,
+  window, sign and corner-carry laws) → `weaker_than` the THE_PROOF step, because each covers only part of it.
+
+THE_PROOF's fold step was UNBANKED with no corpus node; its statement is now machine-checked.
+
+**What the atlas now shows.**
+- **The fold-clock conditional chain:** under (A_r), the horizon, the levels above it, the quadratic types and the one-class levels
+  compile CONDITIONAL. The census-bearing layer is PROVED unconditionally (`M.census_linear_type_layer_bound`). (L1) and the pair-poor
+  strata stay OPEN, because their reduction to transversality "is a reading". The characteristic-zero remainder stays OPEN, with
+  `K.cyclotomic.the_pairing_lemma_closes_only_the_model_minor` recorded as a tried route: the pairing lemma covers the model minor,
+  not the prize's true minor.
+- (H) is linked by role to the closing assembly's (L3) and to THE_PROOF's August residue.
+- (L1) is one statement in three chains: closing L1 = master step 6 = fold-clock 64.2.6.
+- CHAIN.md's K3 joins the five-member field-half cluster.
+
+**Name clash recorded.** The handoff's mirror law (self-inversive locators, e_{t−j} = e_t·ē_j) is not the refuted `M.mirror_law` of
+SAFETY.md (09-05). The two are not linked.
+
+**Not ingested, by decision:** `LANDING.md` (a survey of the field, not a proof chain). Nothing banked; lint 0 problems.

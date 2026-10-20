@@ -2067,6 +2067,388 @@
   "statement": "e_{t/2}(T) = 0: three families proved sufficient (antipodal, coset, reflective = (RSC)); exhaustiveness REFUTED at (32, 8): 384 unexplained",
   "tag": "[P] sufficiency; [X] exhaustiveness; S2 unowned"
  },
+ "X.foldclock1019.A": {
+  "chain": "X.foldclock1019",
+  "kind": "ASSUMPTION",
+  "label": "(A_r) arithmetic transversality at the square-root scale",
+  "source": [
+   {
+    "anchor": "**64.1 The property, stated once, parametrically `[D]`.**",
+    "commit": "5bad4d03",
+    "date": "2026-10-19",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   }
+  ],
+  "statement": "(A1) |#(C cap p) - |C|/p| <= sqrt|C| for explicit families; (A2) p divides no named census integer",
+  "tag": "[D]: proved on average over primes, not at r"
+ },
+ "X.foldclock1019.H": {
+  "chain": "X.foldclock1019",
+  "kind": "LEMMA",
+  "label": "65 (H) no resonance at the horizon",
+  "links": [
+   {
+    "note": "(H) is the horizon instance of the field half (L3)/(K)",
+    "rel": "same_role",
+    "to": "X.closing.L3"
+   },
+   {
+    "note": "the field half at one named prime: August's accident question, October's square-root statement",
+    "rel": "same_role",
+    "to": "X.proof0825.residue"
+   }
+  ],
+  "open_as": "Q.no_resonance_at_the_horizon_H",
+  "routes": [
+   {
+    "gap": "conjecture; true at crystal primes, on average, in the random model",
+    "name": "the final conjecture (68.3): Poisson at rate 1/p over rotation orbits",
+    "open_as": "Q.degree_one_prime_genericity",
+    "partial": [
+     "M.orbit_level_poisson_law_at_model"
+    ]
+   },
+   {
+    "gap": "collisions within 12x of random (67)",
+    "name": "incidence form (66.4) / collision form (C12)",
+    "open_as": "Q.collision_statement_C12",
+    "partial": [
+     "M.incidence_form_of_H"
+    ]
+   },
+   {
+    "gap": "odd moments at all but 2^-24.7 of primes; the minor is not linear",
+    "name": "the strong linear theorem (odd moments)",
+    "partial": [
+     "M.strong_linear_theorem"
+    ]
+   }
+  ],
+  "source": [
+   {
+    "anchor": "> **(H) — no resonance at the horizon.**",
+    "commit": "6832544c",
+    "date": "2026-10-19",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   }
+  ],
+  "statement": "#{T in X minus Z_0 : D(T) in p} <= sqrt|X|, D = e_2e_3 - e_1e_4",
+  "tag": "[C]"
+ },
+ "X.foldclock1019.L1": {
+  "chain": "X.foldclock1019",
+  "kind": "LEMMA",
+  "label": "64.2.6 (L1) rich lines are carrier lines",
+  "links": [
+   {
+    "note": "(L1): rich lines are carrier lines",
+    "rel": "same_statement",
+    "to": "X.closing.L1"
+   }
+  ],
+  "open_as": "Q.rich_lines_conjecture_III",
+  "routes": [
+   {
+    "children": [
+     "X.foldclock1019.A"
+    ],
+    "gap": "the overdetermined-rank formulation of peel 12.4' is a reading, not a theorem",
+    "name": "(A1) on the minors"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "6. *(L1), rich lines are carrier lines*",
+    "commit": "5bad4d03",
+    "date": "2026-10-19",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   }
+  ],
+  "statement": "over F_r richness beyond 128 bad parameters is a rank drop of a structured matrix; (A1) in polynomial form bounds it",
+  "tag": "[D] under (A1), via a reading"
+ },
+ "X.foldclock1019.SR": {
+  "chain": "X.foldclock1019",
+  "kind": "LEMMA",
+  "label": "64.2.7 pair-poor strata (SR) and layers >= 3",
+  "open_as": "Q.sr_square_root_lemma",
+  "routes": [
+   {
+    "children": [
+     "X.foldclock1019.A"
+    ],
+    "gap": "the reduction to transversality is a reading",
+    "name": "(A1)"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "7. *Pair-poor strata at levels `≥ 2048` (SR)*",
+    "commit": "5bad4d03",
+    "date": "2026-10-19",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   }
+  ],
+  "statement": "closed by (A1) if every open piece is arithmetic transversality at r",
+  "tag": "[D], via a reading"
+ },
+ "X.foldclock1019.above": {
+  "chain": "X.foldclock1019",
+  "kind": "LEMMA",
+  "label": "64.2.2 levels above the horizon",
+  "open_as": "Q.pair_statement_above_the_horizon",
+  "routes": [
+   {
+    "children": [
+     "X.foldclock1019.A"
+    ],
+    "name": "(A1) twice"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "2. *Levels above the horizon (§54).*",
+    "commit": "5bad4d03",
+    "date": "2026-10-19",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   }
+  ],
+  "statement": "two-minor conditions: |X|/p^2 + sqrt(|X|/p) + |X|^{1/4}",
+  "tag": "[D] under (A1)"
+ },
+ "X.foldclock1019.arith": {
+  "chain": "X.foldclock1019",
+  "kind": "LEMMA",
+  "label": "64.2 what (A_r) closes",
+  "routes": [
+   {
+    "children": [
+     "X.foldclock1019.horizon",
+     "X.foldclock1019.above",
+     "X.foldclock1019.layer",
+     "X.foldclock1019.quad",
+     "X.foldclock1019.oneclass",
+     "X.foldclock1019.L1",
+     "X.foldclock1019.SR"
+    ],
+    "name": "items 1-7"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "**64.2 What (A_r) closes, in the order of the chain `[D]`.**",
+    "commit": "5bad4d03",
+    "date": "2026-10-19",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   }
+  ],
+  "statement": "every level of the census within budget at r: the horizon, the levels above, the census layer, quadratic types, one-class levels, (L1), (SR), layers >= 3",
+  "tag": "[D]"
+ },
+ "X.foldclock1019.char0": {
+  "chain": "X.foldclock1019",
+  "kind": "LEMMA",
+  "label": "64.4 what (A_r) does not close",
+  "links": [
+   {
+    "note": "the characteristic-zero remainder",
+    "rel": "same_role",
+    "to": "X.closing.L2"
+   }
+  ],
+  "open_as": "Q.no_accident_in_characteristic_zero",
+  "routes": [
+   {
+    "gap": "the pairing lemma is about the model minor, not the prize's true minor; general pencils open",
+    "name": "the pairing lemma at the horizon",
+    "partial": [
+     "M.exact_rank_one_locus_is_antipodal"
+    ],
+    "tried": [
+     "K.cyclotomic.the_pairing_lemma_closes_only_the_model_minor"
+    ]
+   }
+  ],
+  "source": [
+   {
+    "anchor": "**64.4 What (A_r) does not close `[D]`.**",
+    "commit": "5bad4d03",
+    "date": "2026-10-19",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   }
+  ],
+  "statement": "the exact half (E) for general pencils; the field-free content of (L1); the global argument for layers >= 3 -- finite algebraic questions over Q(zeta_N)",
+  "tag": "[D] open"
+ },
+ "X.foldclock1019.horizon": {
+  "chain": "X.foldclock1019",
+  "kind": "LEMMA",
+  "label": "64.2.1 the horizon",
+  "routes": [
+   {
+    "children": [
+     "X.foldclock1019.A"
+    ],
+    "name": "(A1) on the window minors"
+   },
+   {
+    "children": [
+     "X.foldclock1019.H"
+    ],
+    "name": "(H) alone (65)"
+   },
+   {
+    "gap": "the family, never the instance",
+    "name": "averaged over primes: all but 2^-103.8 (12)",
+    "partial": [
+     "M.mass_theorem_horizon_average"
+    ]
+   }
+  ],
+  "source": [
+   {
+    "anchor": "1. *The horizon (10.7, §367 of the framework).*",
+    "commit": "5bad4d03",
+    "date": "2026-10-19",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   }
+  ],
+  "statement": "#(C cap p) <= 2^{251.6}/r + 2^{125.8} < 2^126: the window minor's accidents fit, 0.2 bits to spare",
+  "tag": "[D] under (A1)"
+ },
+ "X.foldclock1019.layer": {
+  "chain": "X.foldclock1019",
+  "kind": "LEMMA",
+  "label": "64.2.3 the census-bearing layer",
+  "links": [
+   {
+    "note": "the census-bearing layer counted at r",
+    "rel": "same_role",
+    "to": "X.closing.clique"
+   }
+  ],
+  "routes": [
+   {
+    "discharged_by": [
+     "M.census_linear_type_layer_bound"
+    ],
+    "name": "peel note 12.1"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "3. *The census-bearing layer*",
+    "commit": "5bad4d03",
+    "date": "2026-10-19",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   }
+  ],
+  "statement": "closed at r unconditionally: 2^{126.64} < 2^{126.857}",
+  "tag": "[P]"
+ },
+ "X.foldclock1019.oneclass": {
+  "chain": "X.foldclock1019",
+  "kind": "LEMMA",
+  "label": "64.2.5 one-class levels 256-1024",
+  "open_as": "Q.prime_does_not_divide_the_resonance_integer",
+  "routes": [
+   {
+    "children": [
+     "X.foldclock1019.A"
+    ],
+    "name": "(A2)"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "5. *One-class levels 256–1024*",
+    "commit": "5bad4d03",
+    "date": "2026-10-19",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   }
+  ],
+  "statement": "the monomial line is not in the base locus at r: one integer minor nonzero mod r",
+  "tag": "[D] under (A2)"
+ },
+ "X.foldclock1019.quad": {
+  "chain": "X.foldclock1019",
+  "kind": "LEMMA",
+  "label": "64.2.4 quadratic types",
+  "routes": [
+   {
+    "children": [
+     "X.foldclock1019.A"
+    ],
+    "name": "(A) for explicit resultant families"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "4. *Quadratic type* (peel §12.2)",
+    "commit": "5bad4d03",
+    "date": "2026-10-19",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   }
+  ],
+  "statement": "the Laurent statement for S -> q_S and no accidental concurrency at r",
+  "tag": "[D] under (A1)/(A2)"
+ },
+ "X.foldclock1019.theorem": {
+  "chain": "X.foldclock1019",
+  "kind": "THEOREM",
+  "label": "64.3 the conditional theorem",
+  "links": [
+   {
+    "rel": "same_role",
+    "to": "X.closing.theorem"
+   }
+  ],
+  "routes": [
+   {
+    "children": [
+     "X.foldclock1019.arith",
+     "X.foldclock1019.char0"
+    ],
+    "name": "the arithmetic half under (A_r) + the characteristic-zero remainders"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "**64.3 The conditional theorem and its parametric shape `[D]`.**",
+    "commit": "5bad4d03",
+    "date": "2026-10-19",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   }
+  ],
+  "statement": "under (A_r) and the recorded readings, the structured census at delta* is within budget at r and the proximity gap holds for RS[F_r, mu_D, D/2]",
+  "tag": "[D]; the prize is not proved"
+ },
+ "X.foldclock1019.uncond": {
+  "chain": "X.foldclock1019",
+  "kind": "LEMMA",
+  "label": "70 how far delta* is proved without the conjecture",
+  "routes": [
+   {
+    "discharged_by": [
+     "M.three_regimes_of_the_radius_at_r",
+     "M.conjugacy_lever_coordinate_line",
+     "M.census_linear_type_layer_bound",
+     "M.mass_theorem_horizon_average"
+    ],
+    "name": "the three regimes + the conjugacy lever + the layer bound + the mass theorem"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "## 70. How far `δ^*` is proved without the conjecture",
+    "commit": "776eb335",
+    "date": "2026-10-19",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   }
+  ],
+  "statement": "all lines to Johnson; the coordinate line to 0.4627 at r; carrier lines of linear type at 8193; a random prime at the horizon",
+  "tag": "[P]/[D]"
+ },
  "X.general.link0": {
   "chain": "X.general",
   "kind": "LEMMA",
@@ -2503,6 +2885,260 @@
   "statement": "e_3(T) != 0 for pair-free T, |T| >= 3, h = 2^m >= 4",
   "tag": "[P]"
  },
+ "X.handoff0920.CD": {
+  "chain": "X.handoff0920",
+  "kind": "LEMMA",
+  "label": "204 Theorems C and D",
+  "links": [
+   {
+    "note": "Theorem C is the first <any> statement of type (F)",
+    "rel": "same_role",
+    "to": "X.y0920.F"
+   }
+  ],
+  "routes": [
+   {
+    "name": "degree counts + the mirror law",
+    "unbanked": true
+   }
+  ],
+  "source": [
+   {
+    "anchor": "| §204 | blocks",
+    "commit": "807e2ee2",
+    "date": "2026-09-20",
+    "file": "notes/HANDOFF_20260920_CHAIN.md"
+   }
+  ],
+  "statement": "C <any>: at most one missing clique => no new parameter (valid over F_r); D <0>: the mirror law gives a second relation; two missing cliques => periodic unless |mu_0| = |mu_1|",
+  "tag": "[P]"
+ },
+ "X.handoff0920.F": {
+  "chain": "X.handoff0920",
+  "kind": "LEMMA",
+  "label": "(star)/(F) <0>",
+  "links": [
+   {
+    "rel": "same_statement",
+    "to": "X.y0920.F"
+   }
+  ],
+  "open_as": "Q.fold_loses_nothing_and_step_B",
+  "routes": [
+   {
+    "gap": "two-term lines only",
+    "name": "Theorem A (contracted two-term lines): (F) with equality at every M < a <= 2M - 1"
+   },
+   {
+    "gap": "one missing clique only; unbanked",
+    "name": "Theorem C <any>: at most one missing clique adds no parameter"
+   },
+   {
+    "gap": "the exceptional circles; general e",
+    "name": "Theorem D <0>: two missing cliques => periodic unless |mu_0| = |mu_1|"
+   },
+   {
+    "gap": "TRIED, fails: for a general line the head of S_gamma Lambda_T has length t (5)",
+    "name": "a general moment-window theorem"
+   },
+   {
+    "gap": "TRIED, fails: the Pade pair need not be integral (5)",
+    "name": "a Pade window theorem (islands and holes together)"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "1. **(★)/(F)** `⟨0⟩`",
+    "commit": "807e2ee2",
+    "date": "2026-09-20",
+    "file": "notes/HANDOFF_20260920_CHAIN.md"
+   }
+  ],
+  "statement": "bad gamma with no certificate of fold shape number <= E_F, with K_L C_1 + E_F <= B; faces (D'), (Sym), pure tensors, (S1-rec)",
+  "tag": "open"
+ },
+ "X.handoff0920.K": {
+  "chain": "X.handoff0920",
+  "kind": "LEMMA",
+  "label": "(K) <r>",
+  "links": [
+   {
+    "rel": "same_statement",
+    "to": "X.y0920.K"
+   }
+  ],
+  "open_as": "Q.reduction_adds_nothing_K",
+  "routes": [
+   {
+    "gap": "TRIED, fails: dependence of conditions is the problem (187.4)",
+    "name": "first-moment arguments"
+   },
+   {
+    "gap": "TRIED, fails",
+    "name": "Bezout / Aliev-Smyth in dimension 62(a-1) - 1"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "3. **(K)** `⟨r⟩`",
+    "commit": "807e2ee2",
+    "date": "2026-09-20",
+    "file": "notes/HANDOFF_20260920_CHAIN.md"
+   }
+  ],
+  "statement": "no route at the named prime; sub-goal (K-a): any bound <= 2^100 on certificates of an F_r-line that do not lift together",
+  "tag": "open"
+ },
+ "X.handoff0920.R": {
+  "chain": "X.handoff0920",
+  "kind": "LEMMA",
+  "label": "183 Theorem R",
+  "links": [
+   {
+    "note": "T3(e): rich pencils are folds",
+    "rel": "same_role",
+    "to": "X.y0920.T3"
+   }
+  ],
+  "routes": [
+   {
+    "discharged_by": [
+     "M.theorem_R_rich_pencils_are_folds"
+    ],
+    "name": "half-turn descent"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "| §183 | **Theorem R**",
+    "commit": "807e2ee2",
+    "date": "2026-09-20",
+    "file": "notes/HANDOFF_20260920_CHAIN.md"
+   }
+  ],
+  "statement": "a degree-M rational function with k full polygon fibres has k <= 14(1 - |Gamma|/M); k >= 14 => X^M or dihedral; (R'), (R+)",
+  "tag": "[P]"
+ },
+ "X.handoff0920.open": {
+  "chain": "X.handoff0920",
+  "kind": "THEOREM",
+  "label": "6 the open statements, sharpest forms",
+  "links": [
+   {
+    "note": "the four open items",
+    "rel": "same_role",
+    "to": "X.y0920.prize"
+   }
+  ],
+  "routes": [
+   {
+    "children": [
+     "X.handoff0920.F",
+     "X.handoff0920.stepB",
+     "X.handoff0920.K",
+     "X.handoff0920.starp"
+    ],
+    "name": "the four open items"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "## 6. Open statements, sharpest forms",
+    "commit": "807e2ee2",
+    "date": "2026-09-20",
+    "file": "notes/HANDOFF_20260920_CHAIN.md"
+   }
+  ],
+  "statement": "(star)/(F), Step B, (K), (star') -- the prize modulo these four",
+  "tag": "the prize is not proved"
+ },
+ "X.handoff0920.starp": {
+  "chain": "X.handoff0920",
+  "kind": "LEMMA",
+  "label": "(star') <r>",
+  "links": [
+   {
+    "rel": "same_statement",
+    "to": "X.y0920.star_prime"
+   }
+  ],
+  "routes": [
+   {
+    "discharged_by": [
+     "M.star_prime_distinctness_at_bls12_381"
+    ],
+    "name": "the enumeration (run 09-24)"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "4. **(★′)** `⟨r⟩`",
+    "commit": "807e2ee2",
+    "date": "2026-09-20",
+    "file": "notes/HANDOFF_20260920_CHAIN.md"
+   }
+  ],
+  "statement": "the 84-dimensional lattice statement of O026 157, a ~2^55-node enumeration",
+  "tag": "open (only on request)"
+ },
+ "X.handoff0920.stepB": {
+  "chain": "X.handoff0920",
+  "kind": "LEMMA",
+  "label": "Step B <0>",
+  "links": [
+   {
+    "rel": "same_statement",
+    "to": "X.y0920.stepB"
+   }
+  ],
+  "open_as": "Q.fold_loses_nothing_and_step_B",
+  "routes": [
+   {
+    "gap": "open",
+    "name": "bound the free twists via 202's Walsh form"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "2. **Step B** `⟨0⟩`",
+    "commit": "807e2ee2",
+    "date": "2026-09-20",
+    "file": "notes/HANDOFF_20260920_CHAIN.md"
+   }
+  ],
+  "statement": "the folded problem with holes, layers 1 + 2: for how many twists (Q, s) can q(Q,s) lie in span(U_R, W_R) for all R containing Q",
+  "tag": "open"
+ },
+ "X.handoff0920.window": {
+  "chain": "X.handoff0920",
+  "kind": "LEMMA",
+  "label": "192 the window theorem",
+  "links": [
+   {
+    "note": "the window theorem",
+    "rel": "same_statement",
+    "to": "X.y0920.T1"
+   }
+  ],
+  "routes": [
+   {
+    "discharged_by": [
+     "M.orthocentre_window_theorem"
+    ],
+    "name": "four mechanisms"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "| §192 | **window theorem**",
+    "commit": "807e2ee2",
+    "date": "2026-09-20",
+    "file": "notes/HANDOFF_20260920_CHAIN.md"
+   }
+  ],
+  "statement": "e_i(T) = 0 on (d, d+a'), a' > 2d => d islands + cosets of mu_M",
+  "tag": "[P]"
+ },
  "X.landing0820.answer": {
   "chain": "X.landing0820",
   "kind": "LEMMA",
@@ -2753,6 +3389,531 @@
   ],
   "statement": "does p contain a nonzero {0, +-1} vector of weight <= n/4? cleanness is not-TIV; NP, Ring-SIS-shaped; unconditional above w >= p^{2/d}",
   "tag": "[O; ideal-only]"
+ },
+ "X.lean0825.antichain": {
+  "chain": "X.lean0825",
+  "kind": "LEMMA",
+  "label": "3 the antichain: the one determinant",
+  "links": [
+   {
+    "note": "the one determinant, root by root -- one clause of section 3",
+    "rel": "weaker_than",
+    "to": "X.proof0825.chart"
+   }
+  ],
+  "routes": [
+   {
+    "lean": [
+     "terminal-lean/TerminalLean/Chain/Polyphase.lean::two_mul_oddHalf_eval",
+     "terminal-lean/TerminalLean/Chain/Polyphase.lean::oddHalf_eval_ne_zero"
+    ],
+    "name": "terminal-lean Chain/*"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "| §3 antichain |",
+    "commit": "93ed32d5",
+    "date": "2026-08-25",
+    "file": "notes/LEAN_THE_PROOF_20260825.md"
+   }
+  ],
+  "statement": "Res(A_U, B_U) = +-prod(u_i + u_j) != 0 for pair-free U (root by root)",
+  "tag": "P (Lean)"
+ },
+ "X.lean0825.bridge": {
+  "chain": "X.lean0825",
+  "kind": "LEMMA",
+  "label": "2 3/4 the bridge, every pair",
+  "links": [
+   {
+    "rel": "same_statement",
+    "to": "X.proof0825.bridge"
+   }
+  ],
+  "routes": [
+   {
+    "lean": [
+     "terminal-lean/TerminalLean/Chain/Bridge.lean::mcaBadSet_eq_image",
+     "terminal-lean/TerminalLean/Chain/Bridge.lean::mcaBadCount_eq_ncard_image",
+     "terminal-lean/TerminalLean/Chain/Bridge.lean::set_trichotomy"
+    ],
+    "name": "terminal-lean Chain/*"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "| **§2¾** | **the bridge",
+    "commit": "64b80f88",
+    "date": "2026-08-25",
+    "file": "notes/LEAN_THE_PROOF_20260825.md"
+   }
+  ],
+  "statement": "Bad(L) = image(S -> gamma_S); the bad count is the cardinality of the image; the rank trichotomy",
+  "tag": "P (Lean)"
+ },
+ "X.lean0825.chart": {
+  "chain": "X.lean0825",
+  "kind": "LEMMA",
+  "label": "3 the chart: Pascal is the leading theory",
+  "links": [
+   {
+    "note": "the Pascal / Lucas clause of section 3, without the antichain",
+    "rel": "weaker_than",
+    "to": "X.proof0825.chart"
+   },
+   {
+    "note": "the digital theorem and the even-j kill",
+    "rel": "same_statement",
+    "to": "X.landing0820.digital"
+   }
+  ],
+  "routes": [
+   {
+    "lean": [
+     "terminal-lean/TerminalLean/Chain/Digital.lean::digital_congruence",
+     "terminal-lean/TerminalLean/Chain/Lucas.lean::odd_choose_iff",
+     "terminal-lean/TerminalLean/Chain/Lucas.lean::even_family_empty"
+    ],
+    "name": "terminal-lean Chain/*"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "| §3 chart | `e_j(T) ≡ C(m,j)` mod `𝔮`",
+    "commit": "93ed32d5",
+    "date": "2026-08-25",
+    "file": "notes/LEAN_THE_PROOF_20260825.md"
+   }
+  ],
+  "statement": "e_j(T) = C(m, j) mod q; which j survive (Lucas); m = 2^r - 2 => even j die",
+  "tag": "P (Lean)"
+ },
+ "X.lean0825.fold": {
+  "chain": "X.lean0825",
+  "kind": "LEMMA",
+  "label": "5 the fold preserves the gap",
+  "links": [
+   {
+    "rel": "same_statement",
+    "to": "X.proof0825.fold"
+   }
+  ],
+  "routes": [
+   {
+    "lean": [
+     "terminal-lean/TerminalLean/Chain/Transfer.lean::no_row_dependency",
+     "terminal-lean/TerminalLean/Chain/Transfer.lean::polyphase_no_row_dependency",
+     "terminal-lean/TerminalLean/Chain/Polyphase.lean::pell_gen",
+     "terminal-lean/TerminalLean/Chain/Polyphase.lean::isRelPrime_polyphase_gen"
+    ],
+    "name": "terminal-lean Chain/*"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "| **§5** | **the fold preserves the gap",
+    "commit": "93ed32d5",
+    "date": "2026-08-25",
+    "file": "notes/LEAN_THE_PROOF_20260825.md"
+   }
+  ],
+  "statement": "full row rank of the band stack: from pB + qA = 0, coprimality and deg p < deg A force p = q = 0; the Pell coupling",
+  "tag": "P (Lean)"
+ },
+ "X.lean0825.gap": {
+  "chain": "X.lean0825",
+  "kind": "LEMMA",
+  "label": "4 a lie is a gapped locator",
+  "links": [
+   {
+    "note": "the monomial pair and one level of the carry tree, not the general locator",
+    "rel": "weaker_than",
+    "to": "X.proof0825.gap"
+   }
+  ],
+  "routes": [
+   {
+    "gap": "the monomial pair; the carry tree at one level",
+    "lean": [
+     "terminal-lean/TerminalLean/Chain/BinomialLine.lean::binomial_line_witness",
+     "terminal-lean/TerminalLean/Chain/Stratum.lean::gen_carry"
+    ],
+    "name": "terminal-lean Chain/*"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "| §4 | a lie is a gapped locator",
+    "commit": "93ed32d5",
+    "date": "2026-08-25",
+    "file": "notes/LEAN_THE_PROOF_20260825.md"
+   }
+  ],
+  "statement": "the locator dictionary (A9) and the binomial-line witness; the carry tree V_T = prod_b D_{U_b}(X^{2^b})",
+  "tag": "P (Lean)"
+ },
+ "X.lean0825.gate": {
+  "chain": "X.lean0825",
+  "kind": "LEMMA",
+  "label": "8 the gate: row, window, sign and corner-carry laws",
+  "links": [
+   {
+    "note": "the row / window / sign / corner-carry laws; 'off-lattice masses land corner-early' is not formalised",
+    "rel": "weaker_than",
+    "to": "X.proof0825.gate"
+   }
+  ],
+  "routes": [
+   {
+    "lean": [
+     "terminal-lean/TerminalLean/Chain/Gate.lean::alive_run",
+     "terminal-lean/TerminalLean/Chain/Gate.lean::run_law",
+     "terminal-lean/TerminalLean/Chain/Gate.lean::window_law",
+     "terminal-lean/TerminalLean/Chain/Gate.lean::sign_law",
+     "terminal-lean/TerminalLean/Chain/Gate.lean::corner_carry_free"
+    ],
+    "name": "terminal-lean Chain/*"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "| **§8** | **row law",
+    "commit": "93ed32d5",
+    "date": "2026-08-25",
+    "file": "notes/LEAN_THE_PROOF_20260825.md"
+   }
+  ],
+  "statement": "alive runs have length exactly 2^{v2(m)}; a rung-a window is alive iff 2^{ceil(log2 a)} | m; even mass => odd live index; a corner is carry-free iff a = 2^k",
+  "tag": "P (Lean)"
+ },
+ "X.lean0825.pinpay": {
+  "chain": "X.lean0825",
+  "kind": "LEMMA",
+  "label": "6 pin or pay",
+  "links": [
+   {
+    "rel": "same_statement",
+    "to": "X.proof0825.pinpay"
+   }
+  ],
+  "routes": [
+   {
+    "lean": [
+     "terminal-lean/TerminalLean/Chain/Slack.lean::pinned_rung_le",
+     "terminal-lean/TerminalLean/Chain/Slack.lean::free_payment_eq_carry",
+     "terminal-lean/TerminalLean/Chain/Slack.lean::free_slack_eq"
+    ],
+    "name": "terminal-lean Chain/*"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "| **§6** | **pin or pay**",
+    "commit": "181f03c8",
+    "date": "2026-08-25",
+    "file": "notes/LEAN_THE_PROOF_20260825.md"
+   }
+  ],
+  "statement": "pinned => the rung does not grow; the free branch pays exactly the carry",
+  "tag": "P (Lean)"
+ },
+ "X.lean0825.slack": {
+  "chain": "X.lean0825",
+  "kind": "LEMMA",
+  "label": "7 the slack law, the corner, overshoot",
+  "links": [
+   {
+    "rel": "same_statement",
+    "to": "X.proof0825.slack"
+   }
+  ],
+  "routes": [
+   {
+    "lean": [
+     "terminal-lean/TerminalLean/Chain/Slack.lean::slack_renormalization",
+     "terminal-lean/TerminalLean/Chain/Slack.lean::slack_terminates",
+     "terminal-lean/TerminalLean/Chain/Corner.lean::locator_corner",
+     "terminal-lean/TerminalLean/Chain/Corner.lean::corner_coset",
+     "terminal-lean/TerminalLean/Chain/Corner.lean::overshoot_empty"
+    ],
+    "name": "terminal-lean Chain/*"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "| **§7** | **the slack law",
+    "commit": "181f03c8",
+    "date": "2026-08-25",
+    "file": "notes/LEAN_THE_PROOF_20260825.md"
+   }
+  ],
+  "statement": "sigma' = sigma/2 - u and termination; V = X^a + c is a mu_a-coset (0 < a); overshoot => empty",
+  "tag": "P (Lean)"
+ },
+ "X.ledger0820.C15": {
+  "chain": "X.ledger0820",
+  "kind": "LEMMA",
+  "label": "C15 interleaving",
+  "routes": [
+   {
+    "name": "LANDING 2.2 / [Jo26] Thm 4.7",
+    "unbanked": true
+   }
+  ],
+  "source": [
+   {
+    "anchor": "**C15 · Interleaving** `[P]`",
+    "commit": "9f14d695",
+    "date": "2026-08-20",
+    "file": "CHAIN.md"
+   }
+  ],
+  "statement": "eps_mca(C^{=d}, delta) = eps_mca(C, delta) for every F-additive code and degree d",
+  "tag": "[P]"
+ },
+ "X.ledger0820.C16": {
+  "chain": "X.ledger0820",
+  "kind": "THEOREM",
+  "label": "C16 what the chain establishes",
+  "routes": [
+   {
+    "children": [
+     "X.ledger0820.thmA",
+     "X.ledger0820.thmB",
+     "X.ledger0820.K4",
+     "X.ledger0820.K5"
+    ],
+    "name": "A + B + C"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "**C16 · What the chain establishes** `[P, as scoped]`",
+    "commit": "9f14d695",
+    "date": "2026-08-20",
+    "file": "CHAIN.md"
+   }
+  ],
+  "statement": "Theorem A outright; Theorem B modulo K1 + K3 + the quotient collapse; Theorem C for a named prime",
+  "tag": "[P, as scoped]"
+ },
+ "X.ledger0820.K1": {
+  "chain": "X.ledger0820",
+  "kind": "LEMMA",
+  "label": "K1 the kernel law",
+  "links": [
+   {
+    "note": "the Keystone (08-20 morning) became the kernel law K1 (CHAIN revision b)",
+    "rel": "same_role",
+    "to": "X.landing0820.keystone"
+   },
+   {
+    "rel": "same_role",
+    "to": "X.parametric0820.K1"
+   }
+  ],
+  "open_as": "Q.K1_kernel_law",
+  "routes": [
+   {
+    "gap": "the depth bookkeeping of B38's (n, t)-induction",
+    "name": "the kernel functional law, renormalization-closed (B38)",
+    "partial": [
+     "M.kernel_functional_law"
+    ]
+   }
+  ],
+  "source": [
+   {
+    "anchor": "K1   THE KERNEL LAW",
+    "commit": "1209fdee",
+    "date": "2026-08-20",
+    "file": "CHAIN.md"
+   }
+  ],
+  "statement": "every kernel vector is a symmetry: rank = 2t - 1 - #(independent local symmetries) (Prouhet rigidity on 2-power domains)",
+  "tag": "[O]; done t = 1, 2"
+ },
+ "X.ledger0820.K3": {
+  "chain": "X.ledger0820",
+  "kind": "LEMMA",
+  "label": "K3 cleanness at the named prime",
+  "links": [
+   {
+    "rel": "same_statement",
+    "to": "X.paper0823.clean"
+   }
+  ],
+  "routes": [
+   {
+    "gap": "the computation",
+    "name": "C2, C4, C5",
+    "partial": [
+     "M.accident_is_divisibility",
+     "K.lattice.cleanness_is_single_level"
+    ]
+   }
+  ],
+  "source": [
+   {
+    "anchor": "K3   cleanness at the named prime (C2)",
+    "commit": "9f14d695",
+    "date": "2026-08-20",
+    "file": "CHAIN.md"
+   }
+  ],
+  "statement": "decidable per instance; unconditional above the weight floor; no averaging over primes",
+  "tag": "[O]"
+ },
+ "X.ledger0820.K4": {
+  "chain": "X.ledger0820",
+  "kind": "LEMMA",
+  "label": "K4 the list side's universal half",
+  "links": [
+   {
+    "rel": "same_role",
+    "to": "X.paper0823.listside"
+   }
+  ],
+  "routes": [
+   {
+    "gap": "open",
+    "name": "the same census one condition earlier (C14)"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "K4   the list side's universal half (T3)",
+    "commit": "9f14d695",
+    "date": "2026-08-20",
+    "file": "CHAIN.md"
+   }
+  ],
+  "statement": "every word, not only the monomials of B6",
+  "tag": "[O]"
+ },
+ "X.ledger0820.K5": {
+  "chain": "X.ledger0820",
+  "kind": "LEMMA",
+  "label": "K5 the interleaved list",
+  "links": [
+   {
+    "note": "the interleaved list",
+    "rel": "same_role",
+    "to": "X.answers0816.list_m"
+   }
+  ],
+  "routes": [
+   {
+    "gap": "blows up as delta -> delta_min",
+    "name": "[GGR11]"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "K5   the interleaved list, every constant degree d (T5)",
+    "commit": "8c6238e3",
+    "date": "2026-08-20",
+    "file": "CHAIN.md"
+   }
+  ],
+  "statement": "every constant degree d",
+  "tag": "[O], the list challenge only"
+ },
+ "X.ledger0820.K6": {
+  "chain": "X.ledger0820",
+  "kind": "LEMMA",
+  "label": "K6 the fibre law",
+  "links": [
+   {
+    "note": "the fibre law (image side) became CHAIN_PAPER's census law",
+    "rel": "same_role",
+    "to": "X.paper0823.census"
+   }
+  ],
+  "routes": [
+   {
+    "gap": "family-level K2 is dead (R436); the image law is open",
+    "name": "ties of the mid-index window; anchor transport",
+    "partial": [
+     "M.fibre_collapse",
+     "K.coding.the_budget_cannot_close_on_the_kernel_alone"
+    ],
+    "tried": [
+     "M.K2_family_decay"
+    ]
+   }
+  ],
+  "source": [
+   {
+    "anchor": "K6   THE FIBRE LAW",
+    "commit": "d5936933",
+    "date": "2026-08-20",
+    "file": "CHAIN.md"
+   }
+  ],
+  "statement": "per-stratum IMAGE bounds for the asymmetric deep strata; the budget cannot close on K1 alone",
+  "tag": "[O]"
+ },
+ "X.ledger0820.thmA": {
+  "chain": "X.ledger0820",
+  "kind": "THEOREM",
+  "label": "C6 Theorem A, the attack",
+  "links": [
+   {
+    "note": "CHAIN C6 = CHAIN_PAPER item 66",
+    "rel": "same_statement",
+    "to": "X.paper0823.thmA"
+   }
+  ],
+  "routes": [
+   {
+    "name": "product word + quotient line",
+    "unbanked": true
+   }
+  ],
+  "source": [
+   {
+    "anchor": "**C6 · Theorem A — the attack** `[P]`",
+    "commit": "9f14d695",
+    "date": "2026-08-20",
+    "file": "CHAIN.md"
+   }
+  ],
+  "statement": "the product word x^{n-1} + x^kappa has C(n, s)/n list elements; its quotient line gives as many bad challenges: delta*_mca, delta*_list <= 1 - (kappa+2)/n",
+  "tag": "[P] unconditional"
+ },
+ "X.ledger0820.thmB": {
+  "chain": "X.ledger0820",
+  "kind": "THEOREM",
+  "label": "Theorem B (rung 2, in the band)",
+  "links": [
+   {
+    "rel": "same_role",
+    "to": "X.paper0823.thmB"
+   }
+  ],
+  "routes": [
+   {
+    "children": [
+     "X.ledger0820.K1",
+     "X.ledger0820.K6",
+     "X.ledger0820.K3",
+     "X.ledger0820.C15"
+    ],
+    "name": "A12 + Part B + C7, the two-horn image budget"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "**C16 · What the chain establishes** `[P, as scoped]`",
+    "commit": "9f14d695",
+    "date": "2026-08-20",
+    "file": "CHAIN.md"
+   }
+  ],
+  "statement": "at a clean prime, modulo K1: delta*_mca = 1 - rho - 2/n for n in the band C10",
+  "tag": "modulo K1 + K3 + the quotient collapse"
  },
  "X.links0814.avg": {
   "chain": "X.links0814",

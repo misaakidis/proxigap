@@ -1140,8 +1140,8 @@ def mint(g, collection, node_id, record, allow_overwrite=False):
 CHAIN_KINDS = ["THEOREM", "LEMMA", "ASSUMPTION"]
 CHAIN_RELS = ["same_statement", "same_role", "same_method", "stronger_than",
               "weaker_than", "splits_into"]
-CHAIN_SEVERITY = {"PROVED": 0, "CONDITIONAL": 1, "ASSUMED": 1, "UNBANKED": 2,
-                  "OPEN": 3, "BROKEN": 4}
+CHAIN_SEVERITY = {"PROVED": 0, "LEAN": 1, "CONDITIONAL": 2, "ASSUMED": 2, "UNBANKED": 3,
+                  "OPEN": 4, "BROKEN": 5}
 DISCHARGING_STATUS = {"PROVED", "THM"}
 
 
@@ -1154,7 +1154,10 @@ def compile_chains(g):
     marked `unbanked` (the chain proves it, the corpus holds no node for it);
     else BROKEN when its discharge rests on a dead node; else OPEN.  A step
     takes its best route (ANY), and is BROKEN outright when a LIVE corpus node
-    in its `refuted_by` shows the statement as written is false."""
+    in its `refuted_by` shows the statement as written is false.  A route
+    naming Lean declarations (`lean`: ["path::name"], checked by the lint to
+    exist with no `sorry` in the file) and no corpus discharge is LEAN:
+    machine-checked, not banked."""
     S = g.get("chain_steps", {})
     ns = nodes(g)
     steps, routes = {}, {}
@@ -1191,6 +1194,9 @@ def compile_chains(g):
                 v["status"] = "OPEN"
                 v["open"] = v["open"] | {tag}
             return v
+        if r.get("lean") and not r.get("gap"):
+            # a Lean route with a stated gap covers only part of the statement
+            return dict(empty(), status="LEAN")
         if r.get("unbanked"):
             return dict(empty(), status="UNBANKED", unbanked={tag})
         if d == "BROKEN":
@@ -1256,6 +1262,27 @@ def chain_clusters(g):
     return sorted((sorted(c) for c in comp.values() if len(c) > 1), key=len, reverse=True)
 
 
+def lean_ref_problems(ref):
+    """'path/to/File.lean::decl' -> problems: missing file, undeclared name, or a sorry in the file."""
+    import re
+    if "::" not in ref:
+        return [f"lean ref {ref!r} is not 'path::name'"]
+    path, name = ref.split("::", 1)
+    f = os.path.join(ROOT, path)
+    if not os.path.isfile(f):
+        return [f"lean file {path} does not exist"]
+    src = open(f, encoding="utf-8").read()
+    out = []
+    short = name.split(".")[-1]
+    if not re.search(r"(theorem|lemma|def|abbrev|instance)\s+(\S+\.)?" + re.escape(short) + r"\b", src):
+        out.append(f"lean name {name} is not declared in {path}")
+    code = re.sub(r"/-.*?-/", "", src, flags=re.S)
+    code = re.sub(r"--[^\n]*", "", code)
+    if re.search(r"\bsorry\b", code):
+        out.append(f"lean file {path} contains sorry")
+    return out
+
+
 def lint_chains(g, deep=True, anchors=False):
     p = []
     X, S, T = g.get("chains", {}), g.get("chain_steps", {}), g.get("topics", {})
@@ -1307,6 +1334,8 @@ def lint_chains(g, deep=True, anchors=False):
                 exist(w, f, r.get(f))
             if r.get("open_as") and r["open_as"] not in g["questions"]:
                 p.append(f"{w}: open_as {r['open_as']} is not a registered question")
+            for ref in r.get("lean") or []:
+                p.extend(f"{w}: {x}" for x in lean_ref_problems(ref))
             for m in r.get("mechanisms") or []:
                 if m not in g["concepts"]:
                     p.append(f"{w}: mechanism {m} is not a registered concept")

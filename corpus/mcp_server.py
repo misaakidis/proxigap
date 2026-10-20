@@ -825,7 +825,7 @@ def t_chain_step(a):
                                "proved_by": [_brief(ns, x) for x in r.get("discharged_by") or []],
                                "partial": [_brief(ns, x) for x in r.get("partial") or []],
                                "open_as": _brief(ns, r["open_as"]) if r.get("open_as") else None,
-                               "gap": r.get("gap"), "mechanisms": r.get("mechanisms") or [],
+                               "gap": r.get("gap"), "mechanisms": r.get("mechanisms") or [], "lean": r.get("lean") or [],
                                "tried": [_brief(ns, x) for x in r.get("tried") or []]})
     rel = C.chain_step_related(g, sid)
     card["also_linked_in_the_corpus"] = {"live": [_brief(ns, x) for x in rel["live"]],

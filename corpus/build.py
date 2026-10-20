@@ -300,7 +300,7 @@ def view_dossiers(g, deep=True):
     _w("DOSSIERS.md", "\n".join(out))
 
 
-_ICON = {"PROVED": "✅", "CONDITIONAL": "🟨", "ASSUMED": "🟪", "UNBANKED": "📄",
+_ICON = {"PROVED": "✅", "LEAN": "🔷", "CONDITIONAL": "🟨", "ASSUMED": "🟪", "UNBANKED": "📄",
          "OPEN": "⬜", "BROKEN": "❌"}
 
 
@@ -324,8 +324,8 @@ def view_chain_atlas(g):
            "",
            "Each chain keeps its own steps and words; nothing is normalised. Status is computed against the corpus "
            "as it stands now, beside the chain's own tag: "
-           + " · ".join(f"{_ICON[k]} {k}" for k in ("PROVED", "CONDITIONAL", "ASSUMED", "UNBANKED", "OPEN", "BROKEN"))
-           + ". UNBANKED = the chain proves it but the corpus has no node to check it against; BROKEN = the chain "
+           + " · ".join(f"{_ICON[k]} {k}" for k in ("PROVED", "LEAN", "CONDITIONAL", "ASSUMED", "UNBANKED", "OPEN", "BROKEN"))
+           + ". LEAN = machine-checked in Lean (declarations named, no `sorry`) but not banked as a corpus node; UNBANKED = the chain proves it but the corpus has no node to check it against; BROKEN = the chain "
            "relied on a node that has since died, or a live corpus node shows the statement as written is false "
            "(`refuted_by`). Steps of different chains meet only through typed links; "
            "clusters of `same_statement` links are the candidates for a canonical step (not chosen here).",
@@ -377,6 +377,8 @@ def view_chain_atlas(g):
                 bits = []
                 if r.get("discharged_by"):
                     bits.append("proved by " + ", ".join(nid(x) for x in r["discharged_by"]))
+                if r.get("lean"):
+                    bits.append("Lean: " + ", ".join(f"`{x}`" for x in r["lean"]))
                 if r.get("partial"):
                     bits.append("partial: " + ", ".join(nid(x) for x in r["partial"]))
                 if r.get("open_as"):
