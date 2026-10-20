@@ -430,6 +430,14 @@ norm bound, which holds from a margin `a_cert(n, b) ≈ n·log₂(n/2)/(2b)`). (
 Markov over the primes in a window bounds the excess zeros for all but a fraction `≈ 2^{−(b−λ)+(first moment)}` of admissible primes
 (`M.mass_theorem_horizon_average`) — per line, hence evidence only.
 
+*`\lemKleinFactor` — the Klein-four-group challenge factors over the orbits `[P]` (round note §183, harness `o026ur`).* On the level-2 line,
+`γ(T) = ω·C(hole)·Π_o (1 − ζ^{a_o})^{n_o}/Dip(T)` with `ω ∈ μ_{2n}`, `a_o` the odd class of orbit `o`, `n_o` its number of pairs and
+`Dip(T) = 1 + Σ_{τ∈T}τ^{−1}`; by cyclotomic-unit independence distinct multiplicity vectors give non-associate constants. So the
+characteristic-zero distinct count at `(256, 3)` splits into an exact multiplicative part, capped at `3^{K−1}·2n = 2^{108.85}` for any fixed
+dipole sum, and an additive part: the attack needs `≥ 2^{19.15}` dipole sums with no relation `Dip′/Dip = root·Π u_a^{d_a}`, and such relations
+occur (`22 %` over-count at `n = 32`). **Conjecture U `[C]`** (one obstruction on both sides): every associate class of `{0, ±1}`-vectors in the
+power basis of `Z[ζ_M]` has `2^{o(M)}` elements; it is the open step of `\lemParity` (safety) and the dipole-sum distinctness here (attack).
+
 > **Conjecture B (reduction), parametric form with the random term** (peer session f8; the `√|X|` form is its case `p ≈ |X|`, `a = 2`, and is
 > false at small `p` without the random term): for every `(N, a)` and every line of Conjecture A's strong form,
 > `#{T ∈ X : D(T) ≡ 0 (mod 𝔭_p)} ≤ |Z₀| + |X|/p^{a−1} + C·√|X|` for every `p ∉ E(N, a)` with `E` explicit. Equivalent or neighbouring forms:
