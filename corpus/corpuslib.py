@@ -123,6 +123,8 @@ REQUIRED = {
     "concept": ["name"],
     "bridge":  ["type", "domains", "provenance"],
     "question": ["asks"],
+    "topic": ["name", "gloss"],
+    "proof": ["goal", "kind"],
     "literature": ["about", "scope", "verdict", "as_of", "provenance"],
 }
 
@@ -131,7 +133,7 @@ REQUIRED = {
 # --------------------------------------------------------------------------
 
 SINGLE = ["domains", "regimes", "objects", "concepts", "steps", "bridges",
-          "questions", "literature", "quarantine"]
+          "questions", "literature", "quarantine", "topics", "proof"]
 SHARDED = ["formulas", "claims"]
 
 
@@ -203,7 +205,8 @@ def nodes(g):
                       ("objects", "object"), ("concepts", "concept"),
                       ("domains", "domain"), ("regimes", "regime"),
                       ("bridges", "bridge"), ("questions", "question"),
-                      ("literature", "literature")):
+                      ("literature", "literature"), ("topics", "topic"),
+                      ("proof", "proof")):
         for k, v in g.get(coll, {}).items():
             r = dict(v)
             r["_type"] = typ
@@ -680,6 +683,7 @@ def lint(g, deep=True, anchors=False):
     for h in presentation_truncation():
         p.append(f"presentation truncates a text field — {h}")
 
+    p.extend(lint_proof(g, deep=deep, anchors=anchors))
     return p
 
 
@@ -1092,3 +1096,228 @@ def mint(g, collection, node_id, record, allow_overwrite=False):
             f"Pass allow_overwrite=True only to edit the incumbent deliberately.")
     g.setdefault(collection, {})[node_id] = record
     return record
+
+
+# --------------------------------------------------------------------------
+# the proof layer: topics (T.*) and the step graph (P.*)
+# --------------------------------------------------------------------------
+#
+# The knowledge graph records what is known; this layer records how it
+# COMPILES into a proof, and keeps every parallel attempt visible so the most
+# elegant route can be chosen.  It is an AND-OR graph:
+#
+#   STEP  P.*   a goal of the argument.  Fields: goal, kind (THEOREM | LEMMA |
+#               ASSUMPTION), topics [T.*], open_as (the Q.* that asks it),
+#               assumes (for an ASSUMPTION: the conjecture's Q.*), costumes
+#               (the same statement elsewhere: ids), tried (closed attempts at
+#               THIS step: REFUTED / TERMINAL / SUPERSEDED nodes and the claims
+#               that record a dead route), holds_in, note.
+#   ROUTE       one way to prove a step, listed in the step's `routes` (ANY of
+#               them suffices).  Fields: name, idea, source (provenance: where
+#               the route is proposed or carried out), children [P.*] (ALL
+#               needed), discharged_by (LIVE PROVED/THM nodes that close the
+#               route outright), partial (proved sub-cases that do not close
+#               it), open_as, mechanisms [C.*], tried, gap (what is missing).
+#
+# Status is COMPUTED, never stored.  A route is PROVED when it is discharged,
+# or when all its children are PROVED; CONDITIONAL when they are proved given
+# ASSUMED steps; otherwise OPEN.  A step takes its best route; an ASSUMPTION
+# step is ASSUMED (the conjecture is kept, and the graph shows exactly where it
+# is used).  A reduction the notes only READ, never prove, is never hidden in a
+# route: it is an explicit child step with its own status.
+#
+# A topic T.* is a problem category: name, gloss, members (corpus ids).
+
+PROOF_KINDS = ["THEOREM", "LEMMA", "ASSUMPTION"]
+PROOF_RANK = {"PROVED": 3, "CONDITIONAL": 2, "ASSUMED": 2, "OPEN": 0}
+DISCHARGING_STATUS = {"PROVED", "THM"}
+
+
+def _discharges(ns, ids):
+    return bool(ids) and all(
+        i in ns and ns[i].get("standing") == "LIVE"
+        and ns[i].get("status") in DISCHARGING_STATUS for i in ids)
+
+
+def compile_proof(g):
+    """{'steps': pid -> verdict, 'routes': (pid, i) -> verdict}; a verdict is
+    {status, assumptions: set, open: set}."""
+    P = g.get("proof", {})
+    ns = nodes(g)
+    steps, routes = {}, {}
+
+    def route(pid, i, r, stack):
+        if r.get("children"):
+            subs = [step(c, stack) for c in r["children"]]
+            sts = [x["status"] for x in subs]
+            st = ("OPEN" if "OPEN" in sts else
+                  "CONDITIONAL" if any(x in ("ASSUMED", "CONDITIONAL") for x in sts)
+                  else "PROVED")
+            v = {"status": st,
+                 "assumptions": set().union(*(x["assumptions"] for x in subs)),
+                 "open": set().union(*(x["open"] for x in subs))}
+            if st == "PROVED" or not r.get("discharged_by"):
+                return v
+        if _discharges(ns, r.get("discharged_by")):
+            return {"status": "PROVED", "assumptions": set(), "open": set()}
+        return {"status": "OPEN", "assumptions": set(), "open": {f"{pid}#{i}"}}
+
+    def step(pid, stack=()):
+        if pid in steps:
+            return steps[pid]
+        if pid in stack or pid not in P:
+            return {"status": "OPEN", "assumptions": set(), "open": {pid}}
+        rec = P[pid]
+        if rec.get("kind") == "ASSUMPTION":
+            v = {"status": "ASSUMED", "assumptions": {pid}, "open": set()}
+        else:
+            rs = [route(pid, i, r, stack + (pid,)) for i, r in enumerate(rec.get("routes") or [])]
+            for i, x in enumerate(rs):
+                routes[(pid, i)] = x
+            if not rs:
+                v = {"status": "OPEN", "assumptions": set(), "open": {pid}}
+            else:
+                best = max(rs, key=lambda x: (PROOF_RANK[x["status"]], -len(x["assumptions"])))
+                st = "CONDITIONAL" if best["status"] == "ASSUMED" else best["status"]
+                v = {"status": st, "assumptions": set(best["assumptions"]),
+                     "open": set(best["open"]) if st != "OPEN" else
+                     set().union(*(x["open"] for x in rs))}
+        steps[pid] = v
+        return v
+
+    for pid in P:
+        step(pid)
+    return {"steps": steps, "routes": routes}
+
+
+def proof_roots(g):
+    P = g.get("proof", {})
+    child = {c for v in P.values() for r in (v.get("routes") or [])
+             for c in (r.get("children") or [])}
+    return sorted(k for k in P if k not in child)
+
+
+def proof_related(g, pid):
+    """Everything the corpus links to a step that the step does not already
+    list: nodes edge-linked to its questions and costumes, and its topics'
+    members.  This is how the graph reaches ALL the work, not only what was
+    curated into routes."""
+    P, ns = g.get("proof", {}), nodes(g)
+    rec = P.get(pid) or {}
+    listed = set(rec.get("costumes") or []) | set(rec.get("tried") or [])
+    for f in ("open_as", "assumes"):
+        if rec.get(f):
+            listed.add(rec[f])
+    for r in rec.get("routes") or []:
+        for f in ("discharged_by", "partial", "tried"):
+            listed |= set(r.get(f) or [])
+        if r.get("open_as"):
+            listed.add(r["open_as"])
+    seeds = {x for x in listed if x in ns and ns[x]["_type"] in ("question", "formula", "claim")}
+    rel = set()
+    for k, v in ns.items():
+        for e in edges_of(v):
+            if e.get("to") in seeds:
+                rel.add(k)
+            if k in seeds and e.get("to") in ns:
+                rel.add(e["to"])
+    for t in rec.get("topics") or []:
+        rel |= set((g.get("topics", {}).get(t) or {}).get("members") or [])
+    rel -= listed
+    rel = {x for x in rel if x in ns and ns[x]["_type"] in
+           ("formula", "claim", "question", "literature")}
+    live = sorted(x for x in rel if ns[x].get("standing") in (None, "LIVE"))
+    closed = sorted(x for x in rel if ns[x].get("standing") not in (None, "LIVE"))
+    return {"live": live, "closed": closed}
+
+
+def lint_proof(g, deep=True, anchors=False):
+    p = []
+    P, T = g.get("proof", {}), g.get("topics", {})
+    ns = nodes(g)
+
+    def ids(where, f, lst, need=None):
+        for i in lst or []:
+            if i not in ns:
+                p.append(f"{where}: {f} {i} does not exist")
+            elif need == "discharge" and (ns[i].get("standing") != "LIVE"
+                                          or ns[i].get("status") not in DISCHARGING_STATUS):
+                p.append(f"{where}: discharged_by {i} is {ns[i].get('status')}/"
+                         f"{ns[i].get('standing')} -- only LIVE PROVED/THM nodes discharge")
+            elif need == "citable" and ns[i].get("standing") in NOT_CITABLE:
+                p.append(f"{where}: {f} {i} is {ns[i].get('standing')} -- list it under tried")
+            elif need == "closed" and ns[i].get("standing") == "LIVE" and ns[i]["_type"] == "formula" \
+                    and ns[i].get("status") in DISCHARGING_STATUS:
+                p.append(f"{where}: tried {i} is a LIVE proved formula -- a route, not a dead attempt")
+
+    for k, v in T.items():
+        if not k.startswith("T."):
+            p.append(f"{k}: topic ids start with T.")
+        if v.get("parent") and v["parent"] not in T:
+            p.append(f"{k}: parent topic {v['parent']} not registered")
+        ids(k, "member", v.get("members"))
+    for k, v in P.items():
+        if not k.startswith("P."):
+            p.append(f"{k}: step ids start with P.")
+        if v.get("kind") not in PROOF_KINDS:
+            p.append(f"{k}: kind must be one of {PROOF_KINDS}")
+        for f in ("open_as", "assumes"):
+            if v.get(f) and v[f] not in g["questions"]:
+                p.append(f"{k}: {f} {v[f]} is not a registered question")
+        for t in v.get("topics") or []:
+            if t not in T:
+                p.append(f"{k}: topic {t} not registered")
+        for r in v.get("holds_in") or []:
+            if r not in g["regimes"]:
+                p.append(f"{k}: regime {r} not registered")
+        ids(k, "costume", v.get("costumes"))
+        ids(k, "tried", v.get("tried"), "closed")
+        if v.get("kind") == "ASSUMPTION":
+            if not v.get("assumes"):
+                p.append(f"{k}: an ASSUMPTION names the conjecture it keeps (`assumes`)")
+            if v.get("routes"):
+                p.append(f"{k}: an ASSUMPTION has no routes")
+            if deep and v.get("provenance"):
+                check_provenance(v["provenance"], k, p, anchors)
+            continue
+        if not v.get("routes"):
+            p.append(f"{k}: a step needs at least one route (an open one is fine)")
+        for i, r in enumerate(v.get("routes") or []):
+            w = f"{k}#{i} ({r.get('name', '?')})"
+            if not r.get("name"):
+                p.append(f"{w}: a route needs a name")
+            for c in r.get("children") or []:
+                if c not in P:
+                    p.append(f"{w}: child {c} is not a step")
+            ids(w, "discharged_by", r.get("discharged_by"), "discharge")
+            ids(w, "partial", r.get("partial"), "citable")
+            ids(w, "tried", r.get("tried"), "closed")
+            if r.get("open_as") and r["open_as"] not in g["questions"]:
+                p.append(f"{w}: open_as {r['open_as']} is not a registered question")
+            for c in r.get("mechanisms") or []:
+                if c not in g["concepts"]:
+                    p.append(f"{w}: mechanism {c} is not a registered concept")
+            if not (r.get("children") or r.get("discharged_by") or r.get("open_as")
+                    or r.get("gap")):
+                p.append(f"{w}: a route needs children, discharged_by, open_as or gap")
+            if r.get("children") and not r.get("source"):
+                p.append(f"{w}: a route that splits a step is an assertion -- it needs a source")
+            if deep and r.get("source"):
+                check_provenance(r["source"], w, p, anchors)
+    state = {}
+
+    def visit(k):
+        if state.get(k) == 1:
+            p.append(f"{k}: the step graph has a cycle")
+            return
+        if state.get(k) == 2:
+            return
+        state[k] = 1
+        for r in (P.get(k) or {}).get("routes") or []:
+            for c in r.get("children") or []:
+                if c in P:
+                    visit(c)
+        state[k] = 2
+    for k in P:
+        visit(k)
+    return p
