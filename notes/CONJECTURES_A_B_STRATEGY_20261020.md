@@ -299,8 +299,14 @@ with `g = 7`, `ω = g^{(r−1)/512}`, the 127 units `(1 − ω^a)/(1 − ω)` (`
 expected lattice count `≈ 2^{−51}`: a box-emptiness certificate of the same size as the existing `(256, 2)` one (rank 84). If it holds,
 **`δ* < 1/2 − 5/512 = 0.490234` at `r` `[P]`**, improving the proved bound `0.4922`. General-first form: the certificate is computable at every
 prime with `p − 1` smooth; for the others §180 gives almost all primes. It does not reach `(256, 3)` (ratio values: one CVP per pair of
-denominator classes) and gives nothing on the safety side. *Status:* not started — the lane assigned to it stopped before
-any computation; awaiting a decision on who runs it.
+denominator classes) and gives nothing on the safety side. *Status (2026-10-20 night, lane G, `…/c8845839-…/scratchpad/lanes/G/even512/`):*
+(1) membership rule `Σ s ≡ N/8 − 1 (mod N/2)` over the pairs and value formula `γ = C·(±1)·Π ξ_{m′}^{k_O}` (`ξ` real cyclotomic units, `C` one
+constant) `[P]`, reproduced exactly against o026ul at `N = 32` (189/167) and `N = 64` (6 445 565 / 2 426 963), direct window checks at `N = 64` and at
+`N = 512` modulo `𝔭_r` `[T]`; (2) 82 varying orbits plus an 11-orbit gadget covering `Z/512` (both signs) and the free second pair of the hole
+orbit give **`2^{127.745}` values**, above the allowance `2^{126.857}`; (3) the lattice modulus is `(r − 1)/2` (values are real units up to sign),
+so `det L = 2^{253.857}` and the expected number of nonzero points of `L` in `{−2..2}^{82}` is **`2^{−63.46}`**; (4) the box-emptiness enumeration
+runs on a BKZ-60 basis (hash `7d7cc87753af2f8b`), self-test 6/6, harness `harness_even512.py` passes in 54 s, ETA 2–8 days (`status82.sh`;
+resume the lane for the final report). `δ* < 0.490234` at `r` stays `[C]` until the enumeration returns empty.
 
 **Collision check at conductors 16 and 32 (2026-10-20 night, `[T]`; lane draft `…/c8845839-…/scratchpad/lanes/M/DRAFT_collision_check.md`).**
 `(16, 2)`, all 9761 admissible primes `< 10^6`: no prime with excess zeros beyond `3σ` (above 1000: 3 excess zero-orbits against 40.7

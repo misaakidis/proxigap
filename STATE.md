@@ -33,6 +33,8 @@ subgroup part act by scalars); Lean agreement-131 arm. Lane B's closed-form shar
 
 ## 2026-10-20 (night, session f8) — Conjectures A and B strategy note; §179 banked; owed items
 
+**Owed (running, days):** the level-512 margin-5 box-emptiness enumeration at `r` (lane G, `…/c8845839-…/scratchpad/lanes/G/even512/`, `status82.sh`, ETA 2–8 days); if empty, bank it as a round-note section with `harness_even512.py`: `δ* < 0.490234` at `r`. Also `notes/APOLAR_FORM_20261020.md` (the prize in apolar form: Statement S + Conjecture AB).
+
 **Read first:** `notes/CONJECTURES_A_B_STRATEGY_20261020.md` (B with the random term `|X|/p^{a−1} + C√|X|`, six forms, refutation regimes,
 proof levels, the aliasing idea; A split A_pos / A_spor′ with the initial-form theorem of round note §179 / harness `o026un` proved and
 (M2) the one exactly stated missing lemma). **Owed:** §178 (Markov transfer for ratio families, harness `o026um`, lane B draft in session
