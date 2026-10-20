@@ -1,3 +1,55 @@
+## 2026-10-20 CHECKPOINT (orchestrator session proxigap-05 + eight standing lanes; peer session proxigap-f8 collaborating by cross-session messages, user-authorised): the chain restated as five parametric statements in standard terminology; `a^* = 8193` under challenge; three of the day's own `[P]` claims retracted by review
+
+**Read first:** `notes/DIRECTION_FIVE_STATEMENTS_20261020.md` (statement of record: §0 parameters and short names, §1 the five statements,
+§7 the prize instance, §8 glossary — the body uses only standard terms), then `notes/THE_PROVED_SPINE_20261020.md` §6.4 (the mixed-stratum
+check), round note `notes/PRIZE_PROOF_O026_20260902.md` §176 (pull-back lemma, harness `o026uk`) and §177 with its two addenda (attack
+exponents, harness `o026ul`), `notes/AGAINST_THE_PRIZE_PAPER_20261020.md` (position against ePrint 2026/680), `notes/SUBPROBLEM_MAP_20261020.md`
+(R section updated). Lean: `Proxigap/PerCodeChallenge.lean` (the per-code grand challenges; `Challenges.lean`'s uniform predicates documented
+as a different, degenerate statement).
+
+**Proved this day:** `\lemPullback` (§176): badness pulls back along `x ↦ x^P` at the same radius, so the MCA error is non-increasing in the
+conductor at fixed rate, field and radius; the mixed-stratum draft needs no level transfer. `\lemOnePoint` (peer f8, verified): for any linear
+code with `d(C) ≥ t + 3` (RS: margin `≥ 2`), any line, any field, a core has `≤ 2` extensions to a rank-`≤ 1` set or all of them. Statement 3
+coordinate-free: a bad challenge is an incidence of the line's syndrome plane with a `t`-secant flat of the parity-check columns (for RS the
+torsion secant flats of the rational normal curve, Plücker coordinates = Schur polynomials). `\lemSubgroup`, `\lemMirror`, `\lemSlice`,
+`\lemRowId` (reflection and antipodal cases; Klein-four-group family under a freeness proviso), the density-one case of the strong clause
+(Flanders–Atkinson; gap only at general rate). Attack exponents `c(a) = 2a·h(a) ∈ [2.8, 4]` for `a ≤ 8` with rate-free pattern lists, a new even
+family at `a = 5` with cyclotomic-unit values (§177). Mixed-stratum draft survives its direct check at `n = 256` (pin rule exact on 68 000,
+zero collisions) `[M]`.
+
+**Retracted this day `[X]`:** the two-position lemma (replaced by the line-specific support lemma: `R(w) = (e_{t−1}, e_t, 0^{a−4}, e_0, e_1)`,
+no bad challenge at margin `≥ 6` on that line, `(0,0)` at `(32,6),(32,7)`); "the fully degenerate locus is at most a single coset" (it is the
+coset-difference family, `μ_16 ∖ μ_4`); "a unit-product subfamily is certifiably distinct" (non-vanishing is free, distinctness is not); the
+count recursion of 3½ as an induction (vacuous); my reduction of the strong clause needs a frozen-factor lemma for mixed-type cosets.
+
+**Status of the answer point:** unconditional `0.31 ≤ δ*_mca < 0.4922` (Johnson/DKT below; `(256, 2)` attack with `3^{82}` values distinct
+mod `𝔭_r` above). `(256, 3)` (deployed margin 12288, `δ = 0.4883`): characteristic-zero set count `2^{143.08}/s` `[C]` (law confirmed at
+`N = 128`); **given the characteristic-zero distinct count `|V| ≥ 2^{128}`, attacked at all but a `2^{−81}` fraction of admissible primes
+`[P | count]` (Markov form of the height lemma, house `≤ 2^{63}`); at `r` `[D]`, no feasible certificate (ratio values).** The window
+`[0.4842, 0.4883]` is conditional on Conjectures A and B (lower end), on no new row mechanism, and on the `(256, 3)` count (upper end); none
+of its endpoints is asserted by a harness. `a^* = 8193` stands only until the `(64, 32, 3)` exact distinct count (lane X) and the Klein law at
+`N = 128` are in.
+
+**Conjectures named:** A (`A_pos`: positive-dimensional torsion cosets of the incidence variety are of pair/coset type — attack by the
+Newton-polytope form of the torsion-coset criterion; `A_spor′`: maximal cosets of small dimension number `2^{o(N)}` — only an exhaustive count
+can refute, the six seven-sets of fold-clock §82.3 are the known instances); B (excess zeros `≤ √|X|` outside explicit `E`), B′
+(multiplicativity on orbit families), G (sporadic part of the induction run over `F_p` with the gap base certified by `λ₁`).
+
+**Pending at the end of the session (lane scratch dirs under the session scratchpad `…/f1c64680-…/scratchpad/lanes/`, logs persist; the lane
+agents do not):** lane T — Conjecture A refutation test at `N = 16, 32` (monomial, sparse-Plücker, random lines; hyperplane maximum at `N = 16`,
+`a = 2`), `N = 32` enumeration > 2 h; lane C — Conjecture B across all primes `≡ 1 (mod 16)` up to `2·10^6`, B′ factorisation, the parametric
+antipodal-pair family `f₂(N, ρ)`; lane X — exact distinct count at `(64, 32, 3)` (sort-based, `≈ 1.5·10^9` values); lane G — span of κ-symmetric
+locator images = κ-palindromic space at `N = 16, 32`; Flanders conclusion on the Klein line. Peer f8's lanes: K (done), L (Newton-polytope test
+of `A_pos` at `N = 16` incl. the exotic seven-sets, relation lattice of zero sets), B (sharing estimate at `N = 128`).
+
+**Next actions, in order:** (1) read lane X's count; restate `(256, 3)` and the window accordingly; (2) fold in T, C, G, L results; (3) bank the
+height lemma and `E_fam`, `E_lin` with a harness (reviewed, fixes listed by lane R: `E_all` vs `E(g₀)`, PNT `[D]`, `≥ 8` finite inputs), the list
+version of `\lemPullback`, the DKT row once the PDF is in `refs/`; (4) `terminal-lean`: add the agreement-131 arm (cell `(256, 3)`), T4 is refuted by
+the `(256, 2)` attack; (5) A2 for `H = μ_M ⋊ ⟨reflection⟩`; the frozen-factor lemma; then `A_pos` by the Newton-polytope criterion and `A_spor′` by
+exhaustive count at `N = 32`. Rules in force: parametric, instance only in a final section; general first (any linear code → MDS → RS →
+char 0 → all primes outside `E` → instance); standard terms only; no subfamily censuses as arguments; reviewer and harness gates on everything
+including the orchestrator's own lemmas (three were wrong today). **The prize is not proved.**
+
 ## 2026-10-20 (later) — the list follows MCA one rung later (round note §175, harness o026uj; o026ug and o026uh on main are other harnesses; next free letter o026uk)
 
 **`[X]` the note below's "R536 `[X]`" and `[C]` 4114.** Product words attack the list through rung `a^*_{MCA} − 2` at every rate (`8191`; `4095` at 1/16), with lists `≥ 2^{129.98}`; the list answer is `a^*_{MCA} − 1` given CA safety of `RS[n/2−1]` at `a^*_{MCA}`. There is no separate list problem: it is (RB) for the neighbouring dimension. O6 stays closed in the prize range. The prize is not proved.
