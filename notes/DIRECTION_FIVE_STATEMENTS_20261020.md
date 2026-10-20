@@ -81,7 +81,10 @@ on `π^{−1}(S₂)`; likewise joint agreement of the pair (the **polyphase comp
 
 *Scope.* Lower bounds only. Upper bounds must be stated for every line on `μ_n`; only lines of the form `c(x)·U(x^M)` descend to subgroup
 domains (framework §392.1/§394), each level leaving a stratum open. The reduction of upper bounds to subgroup domains is the strong form of
-Conjecture A (the old L1). (The list version of the lemma is one line and is owed as a banked statement.)
+Conjecture A (the old L1). *List version `[P]`:* for a word `f` on `μ_{n′}` and a codeword `g ∈ C′` with `d(f, g) ≤ δ`, the pull-backs
+satisfy `d(f∘π, g∘π) = d(f, g)` (each disagreement is replicated on its fibre of size `P`), `g∘π ∈ C` (degree `< Pk′ = k`), and `g ↦ g∘π` is
+injective; the same holds componentwise for `m`-interleaved words. Hence `Λ_list(n, Pa; ρ, F, m) ≥ Λ_list(n′, a; ρ, F, m)` at equal `δ`,
+and a list-challenge attack on a subgroup domain is an attack on the full domain at the pulled-back margin.
 
 ### Statement 3 — `\lemSecant`: a bad challenge is an incidence of the line with a secant flat `[P]` ⟨any MDS code, any field⟩
 
@@ -296,6 +299,30 @@ sub-domain) and with `A_spor′` (dimension linear in `N`), with the torsion-spe
 the frozen parts. The test: rank of `L_{pq}|_Π` for random non-torsion `p ∈ W₁` and `q ∈ W₂^{(c)}` on the level-2 line at `N = 16, 32`.
 The margin-2 two-term line is the case with `H₁` trivial (lane T, below): its zero set is exactly the charge coset `{T : e_t(T) = ∓ε}`,
 coset type with `M = 1`, the rank condition holding on the linear hyperplane `{λ_t = c′λ_0}` — reading (β₁) there `[P]`.
+
+*`\lemScalar` — the antipodal scalar: why the class congruence is linear, and reading (β₁) for the support-lemma line `[P | window facts]`, confirmed `[T]`.*
+Let `T = A ∪ S` with `A` antipodally closed, `|A| = 2m`, `σ_A(x) = q(x²)`, `q = Σ_{j≤m} q_jx^j`, `q_0 = 1`, `q_m = (−1)^m e_m(θ²) = e_{2m}(A)`. Since
+`λ(T) = q ⋆ λ(S)` with even shifts, the window rows of `T` are `R(·;T) = Σ_j q_j R^{(2j)}(·;S)`, the rows of `S` at the window shifted by `2j`.
+On a line whose first syndrome is geometric in steps of two (`û_{r+2} = y·û_r`: the evaluation of the polyphase components at `y`) and whose
+second has two-end support (support lemma: the window sees only `λ_0, λ_1, λ_{t−1}, λ_t`), this gives **`R(u;T) = q(y)·R(u;S)`** (a row scalar)
+and **`R(w;T) = R(w;S)·diag(1, …, q_m, …)`** (the columns carrying `λ_0, λ_1` of `S` unchanged, those carrying `λ_{t−1}, λ_t` multiplied by `q_m`,
+because the odd coefficients of `q(x²)` vanish). Row scaling does not change rank; so `T` is a certificate iff `R(u;S)` is proportional to
+`R(w;S)` rescaled by `q_m` on the top-end columns. If `S` is itself a certificate with common direction `ℓ` supported on a bottom-end and a
+top-end column (lane G: `ℓ ∝ (1, 0, y)`), this holds **iff `q_m` equals one constant fixed by the line** — the ratio converting the pure
+family's class at size `t₁` into the class at size `t′ = t₁ + 2m` (the mirror law `λ_{t−i} = μκ^{−i}λ_i` has `μ = κ^{t/2}`, so `q_m = κ^m`), i.e.
+**`e_{2m}(A) = κ^m`, equivalently `e_{t′}(T′) = κ^{t′/2}`: the same single class as the pure family** — and then for **every** `q` with
+`q_m = κ^m q_0`, torsion or not, since nothing but `q_0`, `q_m` and the nonzero scalar `q(y)` enters. Hence the charged family is the product coset
+`H₁ × {A : e_{2m}(A) = κ^m}`, its coefficient image is dense in `W₁ × {q_m = κ^m q_0}`, and reading (β₁) holds on this line; `\lemBilinear`
+applies with `W₂^{(c)} = {q_m = κ^m q_0}` and lands in case (i). **Test (lane G) `[T]`:** on the level-2 line, `a = 3`, `κ = −ζ`, at
+`(N, m) = (16, 2), (32, 2), (32, 4)` (`t₁ = 2, 10, 6`), at the primes `1 179 649` and `97`: every torsion set with `Πθ_i² = κ^m` (3, 3 465, 1 605 sets)
+has rank 1, every other charge rank 2 (12, 18 090, all), 20 of 20 random non-torsion `(p, q) ∈ W₁ × W₂^{(c)}` rank 1, 20 of 20 random
+`(p, q) ∈ W₁ × W₂` rank 2 (one accident modulo 97); odd `m` is empty on this line (no charge gives rank 1 for `m = 1, 3`). So the Klein-four-group
+family on this line is **one product coset per even `m`**, at most `t/4` of them, each of positive dimension — `A_spor′` holds for it outright,
+and the strong clause on this line reduces to the span and slice lemmas (the slice lemma with one class condition: fix all roots but one of the
+charged part, the last being determined by the product, a Laurent polynomial of degree `≤ 2d` per free root, so `N/2 ≥ m + 2d` suffices `[D]`),
+Flanders–Atkinson and `\lemBilinear`, all proved. If instead `ℓ`
+were supported on one end only, no charge would arise and the family would be the full product `H₁ × H₂` (`c′` free). The lemma is general:
+on any line of this syndrome shape, antipodally closed parts enter the window only through the three scalars `q(y)`, `q_0`, `q_m`.
 
 *`\lemRatio` — on each torsion coset of the zero set the bad challenge is one linear-fractional function of the error-locator coefficients
 `[P]`.* Write `Π = {v₀ + γv₁}` (challenge `γ` in the affine coordinate of the line). On a coset whose λ-image is dense in a linear space `W`,
