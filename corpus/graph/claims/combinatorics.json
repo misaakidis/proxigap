@@ -152,6 +152,13 @@
    "D.coding",
    "D.padic"
   ],
+  "edges": [
+   {
+    "fence": "flip-weight classes forced by a gap, as Krawtchouk roots",
+    "kind": "kin",
+    "to": "M.krawtchouk_root_families"
+   }
+  ],
   "holds_in": [
    "G.general",
    "G.smooth"
@@ -383,6 +390,13 @@
    "D.combinatorics",
    "D.cyclotomic"
   ],
+  "edges": [
+   {
+    "fence": "block rigidity, first branch against the affine branch",
+    "kind": "kin",
+    "to": "K.cyclotomic.block_rigidity_is_proved_in_the_affine_branch"
+   }
+  ],
   "evidence": [
    {
     "harness": "the section's exhaustive pencil search",
@@ -479,6 +493,12 @@
    },
    {
     "commit": "d8824138",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   },
+   {
+    "anchor": "## 136. THE BLOCK THEOREM",
+    "commit": "624a3e84",
     "date": "2026-09-06",
     "file": "notes/PRIZE_PROOF_O026_20260902.md"
    }
@@ -636,6 +656,13 @@
    "D.cyclotomic",
    "D.signal"
   ],
+  "edges": [
+   {
+    "fence": "the Galois mean of the squared record as a pair count",
+    "kind": "kin",
+    "to": "M.galois_energy_is_a_pair_count"
+   }
+  ],
   "holds_in": [
    "G.smooth"
   ],
@@ -704,6 +731,48 @@
   "status": "MEASURED",
   "verified_how": "[M]; and the same test at j = 5 shows the window tracks the carry-state count rather than the sieve"
  },
+ "K.combinatorics.the_d3_conic_residue_is_the_w2_halasz_problem": {
+  "concepts": [
+   "C.certify_absence"
+  ],
+  "domains": [
+   "D.combinatorics",
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "fence": "the w = 2 theorem",
+    "kind": "kin",
+    "to": "M.halasz_w2_bound"
+   },
+   {
+    "kind": "about",
+    "to": "Q.loc_inverse_theorem_for_the_flat_census"
+   },
+   {
+    "kind": "about",
+    "to": "M.gate_and_halasz_are_one_method_at_two_dual_groups"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.line",
+  "payoff": "an unused in-house supply line for the direct half of (Loc)'s d = 3 residue",
+  "provenance": [
+   {
+    "anchor": "## S14. The July Littlewood–Offord / Halász machinery against (Loc)",
+    "commit": "02508f7c",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_S_SCOUT.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The Halasz parameter w (target dimension), G2.2's codimension c and O026 169's evaluation count d satisfy w = c = d - 1. So 169's open d = 3 conic residue is exactly the w = 2 problem proved in halasz_w2_proof.md on 2026-07-19, which the orthocentre programme never cited. Halasz is a direct bound; the inverse half of (Loc) meets the one real July wall, the poly-count of sign condensates.",
+  "status": "DERIV",
+  "verified_how": "concordance (S14.1-S14.4)"
+ },
  "K.combinatorics.the_depth_two_sections_form_a_linear_subspace": {
   "concepts": [
    "C.anf_transform",
@@ -712,6 +781,13 @@
   "domains": [
    "D.combinatorics",
    "D.padic"
+  ],
+  "edges": [
+   {
+    "fence": "mod 4 the flip ladder is affine in the flip indicator",
+    "kind": "kin",
+    "to": "M.flip_ladder_degree"
+   }
   ],
   "holds_in": [
    "G.smooth"
@@ -746,6 +822,18 @@
    "D.combinatorics",
    "D.cyclotomic"
   ],
+  "edges": [
+   {
+    "fence": "the Lucas criterion, here with no fold-injectivity hypothesis",
+    "kind": "kin",
+    "to": "M.lucas_criterion"
+   },
+   {
+    "fence": "antipodal balance of subset-sum counts",
+    "kind": "kin",
+    "to": "K.combinatorics.safety_is_a_balance_condition"
+   }
+  ],
   "holds_in": [
    "G.smooth",
    "G.general"
@@ -774,6 +862,12 @@
    "D.combinatorics",
    "D.cyclotomic",
    "D.signal"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "C.tiling_rigidity"
+   }
   ],
   "holds_in": [
    "G.smooth"
@@ -833,6 +927,12 @@
    "D.padic",
    "D.coding"
   ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "Q.ladder_rungs"
+   }
+  ],
   "evidence": [
    {
     "harness": "experiments/ns1003bu_rank_law.py",
@@ -869,6 +969,13 @@
   "domains": [
    "D.combinatorics",
    "D.padic"
+  ],
+  "edges": [
+   {
+    "fence": "coordinate systems of one equation",
+    "kind": "kin",
+    "to": "K.coding.two_coordinate_systems_are_one_equation"
+   }
   ],
   "evidence": [
    {

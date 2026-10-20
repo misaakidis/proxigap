@@ -400,6 +400,12 @@
  },
  "M.toe": {
   "area": "coding",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "K.coding.toe_is_false_and_the_s2_row_loses_an_owner"
+   }
+  ],
   "expr": "(TOE)  for pair-free S with |S| = m at most h, every Toeplitz minor tau(Q,w) = det(e_{w+j-i}(S)) of size Q at most m is NONZERO;  equivalently E_S . H has no q+1 consecutive vanishing coefficients for deg H = q &lt; m, H(0) nonzero      [REFUTED]",
   "holds_in": [
    "G.smooth",

@@ -579,6 +579,12 @@
  },
  "M.psi_affine_equivariance": {
   "area": "boolean",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "O.Psi"
+   }
+  ],
   "expr": "Psi_{V+t}(d+t) = y^{3t} Psi_V(d),   Psi_{aV}(ad) = sigma_a( Psi_V(d) ),   and C transforms identically -- so \"C in im Psi\" is an AFFINE INVARIANT and rank Psi is constant on each orbit",
   "holds_in": [
    "G.smooth"

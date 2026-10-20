@@ -1,4 +1,46 @@
 {
+ "K.alggeom.k_is_a_uniform_effective_tate_voloch_statement": {
+  "concepts": [
+   "C.certify_absence"
+  ],
+  "domains": [
+   "D.alggeom",
+   "D.padic"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.alias_core_relations_are_products_of_records"
+   },
+   {
+    "fence": "Voloch's bound in another guise",
+    "kind": "kin",
+    "to": "M.voloch_is_corvaja_zannier"
+   },
+   {
+    "kind": "about",
+    "to": "Q.reduction_adds_nothing_K"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.line",
+  "payoff": "the referee-facing name of the r-side hypothesis, with the literature to cite",
+  "provenance": [
+   {
+    "anchor": "## C16. The map from (Rank-core) to (K)",
+    "commit": "1d8c3b7f",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_C_ARITHMETIC.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "(K) is a uniform effective Tate-Voloch statement for the torus G_m^N over the family of certificate schemes: the qualitative form (torsion points stay P-adically away from a subvariety not containing them) is a theorem of Tate-Voloch and Scanlon, while the uniform effective bound at a named prime is open.",
+  "status": "DERIV",
+  "verified_how": "literature reading on the page (C16.3)"
+ },
  "K.alggeom.only_the_torus_is_rich_after_peeling": {
   "concepts": [
    "C.peeling",
@@ -56,6 +98,43 @@
   "status": "DERIV",
   "verified_how": "the checkable instances by finite computation at r (R_3 = 3; pair-plane lines) with harnesses o026uc and o026ud; the principle itself is a reading (Elekes-Szabo type)"
  },
+ "K.alggeom.pierced_sets_are_torsion_points_on_a_gap_variety": {
+  "concepts": [
+   "C.manin_mumford"
+  ],
+  "domains": [
+   "D.alggeom",
+   "D.cyclotomic"
+  ],
+  "edges": [
+   {
+    "fence": "the same Laurent framing, re-derived for the true horizon minor in October",
+    "kind": "kin",
+    "to": "K.alggeom.the_exact_half_is_a_subtorus_classification"
+   },
+   {
+    "kind": "about",
+    "to": "M.fibre_theorem_swap_classes"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "payoff": "the first appearance (09-06) of the subtorus-classification framing that the October notes adopt",
+  "provenance": [
+   {
+    "anchor": "## 132. ALTERNATIVES TO COUNTING",
+    "commit": "15bc0129",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "A t-set of mu_n is an n-torsion point of the torus G_m^t, and 'pierced by F' is a subvariety of codimension <= a - 1; by Laurent's theorem its torsion points lie on finitely many torsion cosets, and the periodic classes are the block-indicator cosets. So the safety half's right shape is a classification of maximal torsion cosets, which are graded antipodal balancings.",
+  "status": "DERIV",
+  "verified_how": "framing on the page (2026-09-06); quantitative Bombieri-Zannier/Aliev-Smyth constants are exponential in t and useless at the prize"
+ },
  "K.alggeom.six_vocabularies_for_one_wall": {
   "concepts": [
    "C.speciality",
@@ -97,6 +176,44 @@
   "states": "M.fold_on_the_error_side",
   "status": "DERIV",
   "verified_how": "image note 33-34: RR on P^1 ([P], standard); the fold double cover splits H^1 = pi^*H^1(base) + Prym ([P], standard double-cover homology); that the routes are equivalent forms of one statement is the note's reading [C]/[D], ungated."
+ },
+ "K.alggeom.tate_voloch_names_k_but_cannot_close_it": {
+  "concepts": [
+   "C.certify_absence"
+  ],
+  "domains": [
+   "D.alggeom",
+   "D.padic"
+  ],
+  "edges": [
+   {
+    "fence": "the naming, and its limit",
+    "kind": "kin",
+    "to": "K.alggeom.k_is_a_uniform_effective_tate_voloch_statement"
+   },
+   {
+    "kind": "about",
+    "to": "M.liouville_gate_is_the_only_effective_tate_voloch"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.line",
+  "payoff": "the citation for (K) is right as vocabulary and wrong as a proof route; the final theorem stays conditional",
+  "provenance": [
+   {
+    "anchor": "## I12. Effective Tate–Voloch for tori",
+    "commit": "e79f0e3c",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_I_CODING.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Lane C names (K) a uniform effective Tate-Voloch statement for tori; Lane I shows Tate-Voloch bounds how close a torsion point off X can come to X, while (K) concerns torsion points on the fibre at r. Even a uniform effective Tate-Voloch would only rule out near-aliases and make the finite-fibre branch checkable; it says nothing about a vertical component.",
+  "status": "DERIV",
+  "verified_how": "join of I12.4 with Lane C C16.3"
  },
  "K.alggeom.the_core_is_arithmetic_not_geometric": {
   "concepts": [
@@ -270,5 +387,48 @@
   "statement": "The attack families are positive-dimensional torsion subtori inside the witness hypersurface of G_m^t, so the exact half is effective Manin-Mumford for tori, with the pairing lemma an instance. Modulo p every point is torsion and the field half becomes its mod-p analogue, which needs a many-variable Stepanov-type bound that is not known.",
   "status": "DERIV",
   "verified_how": "symbolic check on the page (framework 388: the even-locator coset lies in the hypersurface at size 6, n = 4); a reading, no harness"
+ },
+ "K.alggeom.the_reduction_dichotomy_needs_flatness": {
+  "concepts": [
+   "C.certify_absence"
+  ],
+  "domains": [
+   "D.alggeom",
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "fence": "the dichotomy",
+    "kind": "kin",
+    "to": "M.rank_core_and_k_at_opposite_splitting_types"
+   },
+   {
+    "fence": "the measured excess and the withdrawal",
+    "kind": "kin",
+    "to": "M.final_theorem_over_f_q_with_an_accident_budget"
+   },
+   {
+    "kind": "about",
+    "to": "Q.reduction_adds_nothing_K"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.line",
+  "payoff": "reconciles two lanes: (K) has a dimension half (decided) and a finite-excess half (budgeted)",
+  "provenance": [
+   {
+    "anchor": "## I11. (Rank-core) and (K): two reductions of one object",
+    "commit": "1d8c3b7f",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_I_CODING.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Lane I's dichotomy (census over F_r at most the characteristic-0 degree, or about r^d) needs the special fibre to keep the generic degree: flatness. Lane C measured finite fibres larger than characteristic 0 (45 against 26 at q = 97) and withdrew the finite-flat form of (GR_r). So the switch reading holds for dimension; a finite fibre can still grow, paid from the accident budget.",
+  "status": "DERIV",
+  "verified_how": "join of I11.3 with Lane C C26.4"
  }
 }

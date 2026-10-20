@@ -169,6 +169,12 @@
  },
  "M.condition_family_closed": {
   "area": "safety_chain",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "O.safety"
+   }
+  ],
   "expr": "the condition family C -> V -> Z STABILIZES IN TWO STEPS",
   "holds_in": [
    "G.smooth"
@@ -602,6 +608,13 @@
  },
  "M.no_injective_descent": {
   "area": "safety_chain",
+  "edges": [
+   {
+    "fence": "doubled cells in the shadow",
+    "kind": "kin",
+    "to": "K.coding.every_member_has_a_colliding_pair"
+   }
+  ],
   "expr": "every member's coarser shadow has a DOUBLED CELL -- injective states are sterile",
   "holds_in": [
    "G.smooth"
@@ -763,6 +776,12 @@
  },
  "M.rank_one_master": {
   "area": "safety_chain",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.master_split_equation"
+   }
+  ],
   "expr": "the rank-one master identity, forcing  e_1 divides e_3",
   "holds_in": [
    "G.smooth"

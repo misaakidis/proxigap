@@ -288,6 +288,13 @@
  },
  "M.krawtchouk_second_moment": {
   "area": "combinatorics",
+  "edges": [
+   {
+    "fence": "first and second Krawtchouk moments",
+    "kind": "kin",
+    "to": "M.krawtchouk_first_moment"
+   }
+  ],
   "expr": "N_1 = sum_S eps_S sigma(S) = B . K_{j-1}(f; m-1)  -  A . K_{j-1}(f-1; m-1),   A = sum_{c in F} c,  B = sum_{c not in F} c",
   "holds_in": [
    "G.general",

@@ -1,0 +1,1265 @@
+{
+ "M.anchored_ruler_by_dyadic_power_sums": {
+  "area": "image_octaves",
+  "edges": [
+   {
+    "fence": "the record form of the same ruler",
+    "kind": "kin",
+    "to": "M.top_gap_forces_coset_union"
+   },
+   {
+    "kind": "about",
+    "to": "M.octave_decomposition_and_profiles"
+   },
+   {
+    "fence": "Theorem A/T1's periodicity step, which this replaces",
+    "kind": "kin",
+    "to": "M.orthocentre_window_theorem"
+   }
+  ],
+  "expr": "if p_{2^s}(T) = 0 for every 2^s < M (T a multiset on mu_n), then T is mu_M-periodic;  proof: p_1(T) = p_1(Q_0) and a pair-free multiset with zero sum is empty (the diameter lemma M1), so T is a pull-back, p_2(T) = 2 p_1(Q_1), and so on up the octaves -- only the DYADIC power sums are used, and the only characteristic-0 input is M1 once per octave;  over F_r each step is one instance of 'a pair-free multiset on mu_{n/2^s} of the relevant size has non-zero sum mod P': true inside the injectivity radius (top octaves), open below it -- (K) located octave by octave",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "characteristic 0. Re-derives the ruler of the chain note's M2 by a shorter route, and can replace the periodicity step of Theorem A's proof (Newton -> M3 -> M2), removing the 3-twist and Kronecker from it",
+  "kind": "IDENTITY",
+  "payoff": "periodicity from log2 M vanishing power sums instead of M - 1, and a map of where (K) bites, octave by octave",
+  "provenance": [
+   {
+    "anchor": "## 8. The octave induction",
+    "commit": "a729c4fd",
+    "date": "2026-09-20",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "M": {
+    "role": "period"
+   },
+   "p_k(T)": {
+    "role": "power sums"
+   }
+  },
+  "verified_how": "proof on the page (image note 8.3)"
+ },
+ "M.census_as_a_sum_over_the_pointwise_stabiliser": {
+  "area": "image_octaves",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.twists_are_mirror_certificates_and_symmetries_descend"
+   },
+   {
+    "fence": "Lane G's 'a line is rich only by symmetry'",
+    "kind": "kin",
+    "to": "Q.rich_lines_conjecture_III"
+   },
+   {
+    "kind": "about",
+    "to": "K.alggeom.six_vocabularies_for_one_wall"
+   }
+  ],
+  "expr": "Theorem S (Lane G, G29): the certificate system of a line has generic rank 3 and each rank drop to 1 is forced by an element of the pointwise stabiliser Stab_pt(l) (dihedral g fixing the pencil up to a scalar), so #Bad(l) = sum_{g in Stab_pt(l)} N_g(l): N_1 layer one (the antipodal rotation every pencil carries), N_refl the mirror family, N_rot the comb, and no fourth term (g contributes iff it has a >= 2-dimensional eigenspace on F[Y]_{<=m'}, which forces a reflection or ord <= (m'+1)/2); the set-stabiliser modulo the point-stabiliser acts by gamma -> -gamma and only halves;  Lemma D: p: D_{n'} -> D_{n'/2} has kernel the antipodal rotation (what the fold kills) and preserves reflection type, so Stab_pt(l_1) contains p(Stab_pt(l));  reflections descend cleanly (0 failures over all 65535 sets at n = 16) while odd rotations have no coherent fold (254 naive failures);  hence a line whose HORIZON stabiliser is trivial carries no reflection at any octave: classified by the terminal (horizon) stabiliser, no line acquires a symmetry lower down",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "Theorem S and the forced trichotomy are Lane G's (G29 items 0-3), key-free and untouched by the withdrawal of G28's counts (image note 39.3); Lemma D re-checked on the numbers; the reflection descent [T] at n = 16 (set-level proxy for the pencil stabiliser); horizon-trivial => reflection-free [P]. The partition (a) trivial, (b) reflection, (c) comb by the horizon line's stabiliser is stable under the whole tower",
+  "kind": "IDENTITY",
+  "payoff": "the census of every symmetric line is accounted for by its stabiliser, and the open stratum is exactly the horizon-trivial lines, with no hidden acquired symmetry",
+  "provenance": [
+   {
+    "anchor": "## 27. The induction, continued with G28 accepted",
+    "commit": "d88f5bea",
+    "date": "2026-09-21",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   },
+   {
+    "anchor": "## 28. (Gen) advanced: classify by the *terminal* stabiliser",
+    "commit": "80e387aa",
+    "date": "2026-09-21",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "DERIV",
+  "symbols": {
+   "N_g": {
+    "role": "certificates forced by g"
+   },
+   "Stab_pt(l)": {
+    "role": "pointwise stabiliser of the line"
+   }
+  },
+  "verified_how": "Theorem S cited from Lane G; Lemma D and the terminal-stabiliser lemma proved; descent exhaustive at n = 16"
+ },
+ "M.certificate_scroll_directrix_lemma": {
+  "area": "image_octaves",
+  "edges": [
+   {
+    "fence": "the rank-one locus Z = union of kernels",
+    "kind": "kin",
+    "to": "M.rank_one_incidence_for_mca"
+   },
+   {
+    "fence": "the Segre quadric of the link dichotomy",
+    "kind": "kin",
+    "to": "M.link_dichotomy_segre"
+   },
+   {
+    "kind": "about",
+    "to": "Q.fold_loses_nothing_and_step_B"
+   }
+  ],
+  "expr": "A_u V := (phi_u(X^j V))_{j<a}, A_w likewise; T is a certificate for gamma iff (A_u + gamma A_w) V_T = 0; the kernels L_gamma form a cone with vertex K_0 = ker A_u n ker A_w over the Segre scroll P^1 x P^{a-1};  lemma: for V_i in L_{gamma_i}, gamma_1 != gamma_2, and V(gamma) = V_1 + (gamma - gamma_1) Delta, Delta = (V_2 - V_1)/(gamma_2 - gamma_1):  (A_u + gamma A_w) V(gamma) = (gamma - gamma_1)(gamma - gamma_2) A_w Delta, so the line through two certificates lies in the scroll iff A_w V_1 = A_w V_2;  every certificate lies on exactly one directrix line, labelled by its w-record vector W(T) := A_w V_T; with T3(e) (<= 14 split members on a non-clique pencil):  #Bad(l) <= 14 #{non-clique directrix lines carrying a certificate} + #{parameters on clique pencils}",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "any field. [T] (16,8,3): a generic carrier line has 21 certificates on 21 directrix lines; the twist-rich line 138 certificates on 95 lines (72 with one, 3 with two, 20 with three). So 'the certificates lie on boundedly many rational curves' is FALSE as posed -- for the clique certificates too; the open quantity is the number of distinct w-record vectors realised by non-clique certificates",
+  "kind": "INEQUALITY",
+  "payoff": "turns the curve picture into a count of directrix lines, one per distinct w-record vector",
+  "provenance": [
+   {
+    "anchor": "## 25. \"Boundedly many rational curves\"",
+    "commit": "62ecfb14",
+    "date": "2026-09-20",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "L_gamma": {
+    "role": "kernel of A_u + gamma A_w"
+   },
+   "W(T)": {
+    "role": "w-record vector"
+   }
+  },
+  "verified_how": "lemma proved; census exact (ns1011)"
+ },
+ "M.checkerboard_rank_of_the_folded_syndrome_matrix": {
+  "area": "image_octaves",
+  "edges": [
+   {
+    "fence": "the syndromes interleave the fibre-sum and the twisted fibre-difference",
+    "kind": "kin",
+    "to": "M.fold_of_the_two_polygons"
+   },
+   {
+    "kind": "about",
+    "to": "M.folded_hankel_pencil_degree_rule"
+   }
+  ],
+  "expr": "ordering even indices first, the syndrome matrix H[i,j] = sum_{x in T} c_x x^{i+j} becomes [[A_0, B], [B^T, A_1]], all three syndrome matrices on the folded nodes with weights c_x + c_{-x} (even cells) and (c_x - c_{-x}) x (odd cells);  with u unpaired points and p antipodal pairs:  rank B = u + #{pairs with c_x != c_{-x}},  rank A_0 = u + #{pairs with c_x != -c_{-x}};  so u <= rank B <= u + p, |rank B - rank A_0| <= p, and for unweighted T the odd checkerboard has rank exactly the pair-free part;  on a line c(gamma) = a + gamma b the four special parameters of a pair (kill x, kill -x, hide from B, hide from A_0) form a harmonic quadruple",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "any field of odd characteristic. The note flags that the corpus was not checked for this lemma; NS1002 27 is adjacent. Its later form is the syndrome interleaving of image note 61.2",
+  "kind": "IDENTITY",
+  "payoff": "the rank of the odd block reads the pair-free part of a set directly",
+  "provenance": [
+   {
+    "anchor": "## 1. The image",
+    "commit": "c0b77ef5",
+    "date": "2026-09-20",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "A_0, A_1, B": {
+    "role": "checkerboard blocks"
+   },
+   "p": {
+    "role": "antipodal pairs"
+   },
+   "u": {
+    "role": "unpaired points"
+   }
+  },
+  "verified_how": "elementary proof (image note 1.5)"
+ },
+ "M.delta_star_as_a_right_triangle": {
+  "area": "image_octaves",
+  "edges": [
+   {
+    "fence": "n' as the largest octave whose census fits the budget",
+    "kind": "kin",
+    "to": "M.answer_point_leading_exponent_crossing"
+   },
+   {
+    "kind": "about",
+    "to": "M.answer_point_horizon_is_fixed"
+   }
+  ],
+  "expr": "delta + a/n = 1 - rho; the chords c_delta = 2 sin(pi delta), c_w = 2 sin(pi a/n) obey the addition formula, and at rate 1/2 the capacity arc is the half-circle: c_delta^2 + c_w^2 = 4 (Thales; x = sin^2(pi a/n), 1 - x = sin^2(pi delta));  with a* = M_h + 1: a*/n = 1/n' + 1/n, delta* = (1 - rho) - 1/n' - 1/n -- the shortfall from capacity is one step of the horizon polygon plus one step of the fine polygon (the hole period plus the hole);  the window arc folded log2 n' - 1 times reaches the diameter;  n' is the largest power of two with log2 binom(n'-1, k'-2) <= log2 B, so the horizon polygon has about as many sides as the budget has bits (over H(rho)), and 2 - c_delta ~ (pi/n')^2",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "elementary given the conjectured a* = 8193. Instantiation: delta* = 0.4921865, c_delta = 1.9993976, c_w = 0.0490883 (the side of the 128-gon is 0.0490825); the window arc reaches the half-circle after 6 folds and closes after 7. The diagonal of the syndrome window is a Dirichlet kernel in the doubled angle, vanishing on mu_{2M_h} minus {+-1}: the island period M_i = 2 M_h",
+  "kind": "EQUATION",
+  "payoff": "delta* as capacity minus one horizon step and one fine step: capacity minus about (entropy / budget bits)",
+  "provenance": [
+   {
+    "anchor": "## 17. The diagonal, `δ`, and the window: one right triangle",
+    "commit": "d320aac1",
+    "date": "2026-09-20",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "c_delta, c_w": {
+    "role": "chords of the error and window arcs"
+   },
+   "n'": {
+    "role": "horizon polygon"
+   }
+  },
+  "verified_how": "elementary (image note 17)"
+ },
+ "M.fold_in_six_coordinates": {
+  "area": "image_octaves",
+  "edges": [
+   {
+    "fence": "the logistic coordinate of the same fold",
+    "kind": "kin",
+    "to": "M.logistic_chord_doubling"
+   },
+   {
+    "fence": "the butterfly and the dihedral fold",
+    "kind": "kin",
+    "to": "M.fold_of_the_two_polygons"
+   }
+  ],
+  "expr": "one identity (1 - z)(1 + z) = 1 - z^2 read six ways: angle (the doubling map, Bernoulli shift); probability x = |1 - z|^2/4 = sin^2(theta/2) (the logistic map x -> 4x(1 - x), Thales |1 - z|^2 + |1 + z|^2 = 4); the Thales triangle (|1 - z^2| = ab = 2h, the triangle replaced by twice its altitude); chords P_T(phi) P_T(phi + pi) = P_{T^2}(2 phi); the uniformiser pi = 1 - zeta (E_T(z)^2 = E_{T^2}(z^2) mod 2, Lucas and Kummer); a function on mu_n (the butterfly, radix-2 FFT, FRI's fold);  the locator is the common parent: prod_{y in T} lambda(y) = Lambda_T(u_1)/Lambda_T(u_2), lambda(y) = (u_1 - y)/(u_2 - y) -- records are its coefficients, incidences its values at nodes;  folds carry orders: lambda_u(y) lambda_u(-y) = lambda_{u^2}(y^2), and for the unpaired part lambda(y)^2 = lambda_{u^2}(y^2) CR(u_1, u_2; y, -y), the cross-ratio a ratio of half-angle tangents, so one fold down a relation among unpaired points is a signed sum with the sheets as signs",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "any field for the algebra; the trigonometric readings over C. Viete from a point: u^n - 1 = (u - y) prod_{s<m}(u^{2^s} + y^{2^s}), one factor per ultrametric sphere around y. Every ball (coset of mu_M) sums to zero",
+  "kind": "IDENTITY",
+  "payoff": "the dictionary that lets one mechanism be read as dynamics, probability, geometry, arithmetic or signal processing",
+  "provenance": [
+   {
+    "anchor": "## 1. The image",
+    "commit": "c0b77ef5",
+    "date": "2026-09-20",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "P_T": {
+    "role": "chord product"
+   },
+   "lambda(y)": {
+    "role": "node ratio"
+   }
+  },
+  "verified_how": "elementary; the chord identity checked numerically"
+ },
+ "M.gdl_as_a_gcd_and_accidents_as_momenta": {
+  "area": "image_octaves",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.generalised_diameter_lemma_finiteness_form"
+   },
+   {
+    "fence": "an accident is a fixed algebraic integer divisible by the chosen prime",
+    "kind": "kin",
+    "to": "M.rung_two_accidents_are_prime_specific"
+   }
+  ],
+  "expr": "alpha_Q(x) := sum_{t in Q} x^t; conjugation is substitution, so the obstruction is one polynomial rho_Q(x) := R_d(alpha_Q(x), alpha_Q(x^3), .., alpha_Q(x^{2d+1})) mod Phi_n(x) = x^{n/2} + 1;  in characteristic 0 gcd(rho_Q, Phi_n) is 1 or Phi_n (all or nothing); over F_r gcd(rho_Q-bar, Phi_n-bar) = prod_{a : P_a | rho_Q}(x - g^a): the accident set of Q is a set of MOMENTA;  (i) density: deg gcd <= (n/2) log B_d(u)/log r, B_1 = u^3 + u; (ii) equidistribution: the fraction of pair-free u-sets accidental at the prize's own embedding is at most log B_d(u)/log r; (iii) exact: d = 1, u = 3: alpha^3 - sigma_3 alpha = 3(x+y)(y+z)(z+x), a unit times powers of 1 - zeta, so there is no accident at any prime p not dividing 6, the prize prime included",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "[T] d = 1, n = 16, accidents summed over the eight primes above p, for p = 17 .. 65537: u = 3 none; u = 4, 5, 6 only at p <= 577, multiples of 128 = 16 rotations x 8 primes, none from 1153 on -- the switch-off of orthocentre 253 item 4 for (GDL). Over F_r all conjugates are visible in one field (one number at different primes), which is where accidents come from",
+  "kind": "EQUATION",
+  "payoff": "the accidents of the generalised diameter lemma are a finite list of primes per head degree, and none at the prize prime for d = 1, u = 3",
+  "provenance": [
+   {
+    "anchor": "## 14. (GDL) as a gcd with the prime",
+    "commit": "d40275d1",
+    "date": "2026-09-20",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "B_d(u)": {
+    "role": "coefficient mass bound"
+   },
+   "rho_Q": {
+    "role": "GDL obstruction polynomial"
+   }
+  },
+  "verified_how": "proofs on the page; table exact"
+ },
+ "M.generalised_diameter_lemma_finiteness_form": {
+  "area": "image_octaves",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.window_theorem_by_octaves_and_overfull_octaves"
+   },
+   {
+    "fence": "another Kronecker-type characteristic-zero input at 2-power conductor",
+    "kind": "kin",
+    "to": "M.lemma_U_chord_products_factor_uniquely"
+   }
+  ],
+  "expr": "a window (d, D) at one octave says the odd power sums of the unpaired part agree with those of the d head roots: s_j := p_{2j+1}(Q) = sum_{i<=d} xi_i^{2j+1}, j < floor(D/2), and every s_j = sigma_{2j+1}(alpha), alpha := p_1(Q), is a Galois conjugate of ONE algebraic integer;  odd Newton relation R_d(p_1, p_3, .., p_{2d+1}) = 0 of weight (d+1)(d+2)/2: R_1 = p_1^3 - p_3, R_2 = p_1^6 - 5 p_1^3 p_3 + 9 p_1 p_5 - 5 p_3^2, ...; the pure power p_1^{(d+1)(d+2)/2} has non-zero coefficient;  mass identity sum_sigma |sigma alpha|^2 = (n/2) u for pair-free Q;  (GDL, finiteness form): there is C_d independent of n with u <= C_d^2 for an overfull window with a' >= d + 2: C_0 = 0 (this is M1), C_1 = 1 (GDL holds outright for d = 1), C_2^2 = 7, C_3^2 < 20; so there is no overfull window with a' > max(d + 1, C_d^2), and there the descent is exact",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "characteristic 0: Kronecker's argument in quantitative form (Galois conjugation plus a size bound, the mass identity in place of 'all conjugates of modulus <= 1'); it does not transfer to F_r. [X] the first statement (image note 12.4) was too strong: with h <= d nothing is forced, and every overfull window at n = 16 has a'_s <= d_s + 1 at its first overfull octave -- the content is the over-determined range a' >= d + 2. None of the bounded exceptional cases occurs at n = 16",
+  "kind": "INEQUALITY",
+  "payoff": "each fixed head degree reduced to a bounded, conductor-free vanishing-sum problem; d <= 1 unconditional",
+  "provenance": [
+   {
+    "anchor": "## 12. The descent as a Padé statement",
+    "commit": "920087e7",
+    "date": "2026-09-20",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   },
+   {
+    "anchor": "## 13. The generalised diameter lemma",
+    "commit": "b803988f",
+    "date": "2026-09-20",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "C_d": {
+    "role": "size bound"
+   },
+   "R_d": {
+    "role": "odd Newton relation"
+   },
+   "alpha": {
+    "role": "p_1 of the unpaired part"
+   }
+  },
+  "verified_how": "proof on the page; R_2 by hand, R_3 by elimination"
+ },
+ "M.ground_truth_twist_gammas_and_multiplicities": {
+  "area": "image_octaves",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.answer_point_16385_candidate"
+   },
+   {
+    "kind": "about",
+    "to": "M.mixed_stratum_twist_decomposition"
+   },
+   {
+    "fence": "the rule adopted after the 0.25 retraction",
+    "kind": "kin",
+    "to": "K.method.two_sizes_are_not_a_trend"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "e84d4ea3",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md",
+    "kind": "COMPUTATION",
+    "measures": "bad gamma of the structured line split into layer one and twists, with certificate multiplicities",
+    "null": "G28's closed form K: 16 twists at n' = 8, 15968 at n' = 16",
+    "scale": "(16,8,3) and (32,16,3), one prime, exhaustive",
+    "verdict": "16 + 10 and 2030 + 4241 exactly; the closed form over-counts by x1.60 then x3.77"
+   }
+  ],
+  "expr": "(16,8,3) structured line (phi_1 = evaluation at an odd point of the 2n'-gon, phi_2 = e_0 + zeta^3 e_3, carrier x - 1), q = 1179649: (26 bad gamma, 138 certificates) = 16 layer one + 10 twists (layer one iff T u {hole} is antipodally closed); the ten twist gamma are 178651, 228143, 525090, 559945, 654559, 800419, 848099, 887138, 1050771, 1091420;  multiplicities: twists 10 certificates -> 10 gamma, every multiplicity 1 (no collapse); layer one 128 certificates -> 16 gamma with multiplicities {1 x 10, 2 x 2, 12 x 3, 78 x 1};  (32,16,3): (6271, 55310) = 2030 + 4241, exactly G28 item 3;  twists/C_1 = 0.476 -> 0.847 (x1.78 per octave) while layer one/C_1 falls 0.762 -> 0.406",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "reproduced independently by two sessions from ns1011. The validation gate for any twist family: it must emit exactly these ten gamma at (16,8,3) and 4241 at (32,16,3). (32,16,5) is a different line also with 26 bad gamma (18746 certificates on 15599 directrix lines); both fold to (n', m') = (8, 3). A two-point extrapolation (x1.78) gives 4.8 C_1 at n' = 128, under 13.28 C_1 and beside the pi-pencil's 3.97 C_1 -- explicitly not evidence (G28's own 0.25 retraction was this failure mode)",
+  "kind": "EQUATION",
+  "payoff": "the only exact anchors for the twist stratum; any closed form must reproduce four numbers (certificates 10, 5662; gamma 10, 4241)",
+  "provenance": [
+   {
+    "anchor": "## 40. Ground truth pinned",
+    "commit": "e84d4ea3",
+    "date": "2026-09-21",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   },
+   {
+    "anchor": "## 41. Correction: the twists do NOT collapse",
+    "commit": "d3b31934",
+    "date": "2026-09-21",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   },
+   {
+    "anchor": "## 42. Reversal: ground truth at two conductors supports",
+    "commit": "1fd0baae",
+    "date": "2026-09-21",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "MEASURED",
+  "symbols": {
+   "C_1": {
+    "role": "binom(n'-1, m'-1)"
+   }
+  },
+  "verified_how": "exact (ns1011), two sessions"
+ },
+ "M.layer_one_count_of_a_carrier_line": {
+  "area": "image_octaves",
+  "edges": [
+   {
+    "fence": "the carrier construction whose layer one this counts",
+    "kind": "kin",
+    "to": "M.carrier_transport_of_bad_parameters"
+   },
+   {
+    "kind": "about",
+    "to": "Q.fold_loses_nothing_and_step_B"
+   }
+  ],
+  "expr": "on the folded polygon mu_{n'} the layer-one count of a carrier line with rho roots in distinct cliques is binom(n', k'-1) - binom(n' - rho, k'-1), hence K_1(rho) <= binom(n', k'-1)/binom(n'-1, k'-2) = n'/(k'-1) for every rho;  scale-freeness (I0): full cliques contract, so only the number e of partial cliques matters;  one partial clique creates no new parameter on comb lines with a monomial carrier at full window (Theorem C); two: periodic unless |mu_0| = |mu_1| (Theorem D, characteristic 0)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "rho = 1, 2, 3 reproduced exactly by experiments/ns1011_squeezed_window.py. At the prize n'/(k'-1) = 128/63 = 2.03; (H1) 'every core certificate has e <= 1' is false in its strong form (image note 5), and what the theorem needs is the count (H1') -- certificates with e >= 2 contribute at most kappa C_1, kappa <= 11.2 at the prize",
+  "kind": "EQUATION",
+  "payoff": "layer one costs at most n'/(k'-1) C_1 = 2.03 C_1 at the prize, against a budget of 13.28 C_1",
+  "provenance": [
+   {
+    "anchor": "## 3. The induction: each rung is the horizon after a fold",
+    "commit": "c0b77ef5",
+    "date": "2026-09-20",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   },
+   {
+    "anchor": "## 5. What (H1) is, and what it is not",
+    "commit": "c0b77ef5",
+    "date": "2026-09-20",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   },
+   {
+    "anchor": "## 6. Instantiation (the only place the prize numbers appear)",
+    "commit": "c0b77ef5",
+    "date": "2026-09-20",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "e": {
+    "role": "number of partial cliques"
+   },
+   "rho": {
+    "role": "carrier roots in distinct cliques"
+   }
+  },
+  "verified_how": "count proved; reproduced exactly by harness"
+ },
+ "M.momenta_by_octaves": {
+  "area": "image_octaves",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.octave_decomposition_and_profiles"
+   },
+   {
+    "fence": "the dyadic momenta alone decide periodicity",
+    "kind": "kin",
+    "to": "M.anchored_ruler_by_dyadic_power_sums"
+   }
+  ],
+  "expr": "with the octave decomposition, p_j(T) = p_j(Q_0) + 2 [2 | j] p_{j/2}(T_1), unfolded p_j(T) = sum_{s <= v_2(j)} 2^s p_{j/2^s}(Q_s): momentum j sees exactly the octaves s <= v_2(j) (odd momenta see only the unpaired part);  superpotential W_S(phi) = (1/2) sum_{x in S} cot((phi - theta_x)/2): W_T(phi) = sum_s 2^s W_{Q_s}(2^s phi), from 2 cot 2 theta = cot theta - tan theta, iterated M cot M theta = sum_{k<M} cot(theta + k pi/M);  a structured set has p_j(T) = M [M | j] p_{j/M}(Y) + p_j(islands) - p_j(holes): MOMENTA SEE DEFECTS ADDITIVELY, RECORDS SEE THEM MULTIPLICATIVELY",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "any field for the algebra; verified at n = 64. A window (d, D) in momentum space is p_j(T) = p_j(Xi) for j < D (Newton), split by v_2(j): odd j give GDL's system for Q_0 alone, j = 2 mod 4 bring in Q_1, and so on up",
+  "kind": "IDENTITY",
+  "payoff": "why the comb is exact Fourier inversion while the records needed a descent",
+  "provenance": [
+   {
+    "anchor": "## 15. The momenta: one inductive trigonometric formula",
+    "commit": "46d26aa6",
+    "date": "2026-09-20",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "W_S": {
+    "role": "superpotential"
+   },
+   "p_j": {
+    "role": "power sums (momenta)"
+   }
+  },
+  "verified_how": "elementary; verified at n = 64"
+ },
+ "M.octave_decomposition_and_profiles": {
+  "area": "image_octaves",
+  "edges": [
+   {
+    "fence": "E_{T (+) D} = E_T E_D, the same multiplicativity",
+    "kind": "kin",
+    "to": "M.augmentation_principle"
+   },
+   {
+    "kind": "about",
+    "to": "Q.fold_loses_nothing_and_step_B"
+   }
+  ],
+  "expr": "split T into antipodal pairs and the unpaired part Q_0, fold the pairs, repeat:  E_T(z) = prod_s E_{Q_s}(z^{2^s}), each Q_s pair-free on mu_{n/2^s}, |T| = sum_s 2^s |Q_s| -- a binary expansion of the set, (|Q_s|)_s its octave profile; two full cliques merge exactly when their labels are antipodal, so the clique structure at the next octave is the pairing structure of this octave's labels;  Viete from a point: E_{mu_M \\ {x}}(z) = prod_{s<log2 M}(1 + (xz)^{2^s}): a HOLE is one unpaired point at every octave below the horizon (profile (1,1,...,1)), an ISLAND one unpaired point at octave 0 (slack), a TWIST a pair-free part one octave below the horizon;  (F-oct) [C]: every certificate has islands at octave 0, one tail (1,...,1) per hole, a bounded pair-free part at octave log2 M_h - 1, full cliques at the horizon, and nothing at intermediate octaves",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "odd characteristic for the decomposition (NS1002 27(b) telescoped). [T] at (16,8,3) and its lift (32,16,5) (18746 certificates): every profile is of (F-oct) form, the lift shifts the twist profile by one octave and lengthens each hole tail by one -- the twist rides one octave below the horizon; evidence at two sizes. Where the induction stops: a twist has deg K >= M, its rows are genuine polynomials in w, and the conditions mix them",
+  "kind": "IDENTITY",
+  "payoff": "islands, holes and twists as three octave profiles of one binary expansion",
+  "provenance": [
+   {
+    "anchor": "## 8. The octave induction",
+    "commit": "a729c4fd",
+    "date": "2026-09-20",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "E_T": {
+    "role": "record polynomial"
+   },
+   "Q_s": {
+    "role": "pair-free part at octave s"
+   }
+  },
+  "verified_how": "decomposition proved; profiles exact (ns1011_squeezed_window.py)"
+ },
+ "M.restriction_and_norm_two_ways_to_fold": {
+  "area": "image_octaves",
+  "edges": [
+   {
+    "fence": "two functors on the tower; here the two push-downs of one fold",
+    "kind": "kin",
+    "to": "M.two_functors"
+   },
+   {
+    "fence": "torsion points on the norm curve",
+    "kind": "kin",
+    "to": "C.manin_mumford"
+   },
+   {
+    "kind": "about",
+    "to": "M.fold_of_the_two_polygons"
+   }
+  ],
+  "expr": "the fold is the isogeny [2]: G_m -> G_m with kernel mu_2; a polynomial pushes down two ways: restriction of scalars Res: Lambda -> (Lambda_0, Lambda_1) (linear: a line stays a line, rank doubles, McMillan degree conserved; used by FRI and every descent) and the norm Nm: Lambda -> Lambda(z) Lambda(-z) (quadratic: a line becomes a conic, degree 2^s after s folds; Nm Lambda_T = Lambda_{T^2}; fibre the sheet group (Z/2)^{|T^2|});  the norm cannot carry the certificate conditions: Nm(S_gamma) Lambda_{T^2} = Nm(Omega) mod w^{D/2} is a key equation on a conic, but deg_w Lambda_{T^2} = t while the modulus halved, so its window [t, D/2) is EMPTY whenever a <= N/2 (at the prize t = 516095 >= 262144): the norm keeps the points and loses the equations;  under Nm a pencil becomes a rational curve of degree 2^s and a certificate a split member, so Manin-Mumford applies to LOCATORS, not syndromes",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "any field for the algebra; [T] Nm(Lambda_0 + gamma Lambda_1) = Nm Lambda_0 + gamma B + gamma^2 Nm Lambda_1, degree 8 in gamma after three folds. The torsion reading: T3(e)'s 14 g^2 split members at g = M_h is 2^{29.8}, negligible against 2^{126.9}; over F_r Manin-Mumford is empty and Stepanov-type bounds O(g n^{2/3}) replace it. What is missing is the reduction to boundedly many curves",
+  "kind": "IDENTITY",
+  "payoff": "the induction on conditions must run through restriction of scalars; curves (and torsion-point bounds) apply only to locators",
+  "provenance": [
+   {
+    "anchor": "## 24. The fold as an isogeny with torsion",
+    "commit": "ba5fa385",
+    "date": "2026-09-20",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "Nm": {
+    "role": "norm"
+   },
+   "Res": {
+    "role": "restriction of scalars"
+   }
+  },
+  "verified_how": "proofs on the page (image note 24)"
+ },
+ "M.sharp_descent_and_the_pade_dichotomy": {
+  "area": "image_octaves",
+  "edges": [
+   {
+    "fence": "T1 (a' > 2d), which the octave descent reaches without the ratio condition",
+    "kind": "kin",
+    "to": "M.orthocentre_window_theorem"
+   },
+   {
+    "kind": "about",
+    "to": "M.octave_decomposition_and_profiles"
+   },
+   {
+    "kind": "about",
+    "to": "M.gap_theorem_for_augmented_multisets"
+   }
+  ],
+  "expr": "T = Q_0 (+) pi^{-1}(T_1), u = |Q_0|, A = E_{Q_0} = A_0(w) + z A_1(w), F = E_{T_1}(w): A_0^2 - w A_1^2 = E_{Q_0^2}(w) is squarefree, so A_0, A_1 are coprime;  SHARP DESCENT: if E_T = Xi mod z^D with deg Xi = d and u + d < D, then Xi(z) = E_{Q_0}(z) C(z^2) exactly, u <= d, u = d mod 2, and E_{T_1} = C mod w^{ceil(D/2)}: (d, D) -> ((d-u)/2, ceil(D/2)) with no loss;  PADE DICHOTOMY (no hypothesis): N := A_0 Xi_1 - A_1 Xi_0 has degree <= (u+d-1)/2 and is divisible by w^{floor(D/2)}, so either N = 0 and the window descends exactly, or u >= D - d (the unpaired part is at least as long as the window); on the boundary N is a monomial (neighbouring convergents of tau_{Q_0} = A_1/A_0);  MIXED DESCENT: if E_T = P/Q mod z^D, deg P = d_+, deg Q = d_-, u + d_+ + d_- < D, then P(z) Q(-z) = E_{Q_0}(z) C'(z^2): the unpaired points are islands or antipodes of holes, and (d_+, d_-, D) -> ((d_+ + d_- - u)/2, d_-, ceil(D/2)) -- islands halve, holes persist;  TRANSPARENT FILTER: a filter B_1(z^2) is transparent: E_T B = Xi mod z^D still gives Xi = E_{Q_0} C(z^2) and E_{T_1} B_1 = C mod w^{ceil(D/2)}",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "any field of odd characteristic. Exhaustive at n = 16: 1976 windows, 872 with u + d < D, 0 violations. The mixed descent is one octave of the chain note's Theorem B ('Pade window, attempted, not proved', X.y0920.thmB); the transparent-filter form (lane entry A27.1) corrects the repeated caveat that a general line's windows are filtered: for a COMB line the envelope E_gamma(z^M) is even at every octave below the horizon, so the sub-horizon problem is filter-free; the filter arrives only on the n'-gon",
+  "kind": "IDENTITY",
+  "payoff": "the record window descends exactly octave by octave unless some octave is overfull -- the structural half of (O2Z) for filter-free windows, which covers comb lines below the horizon",
+  "provenance": [
+   {
+    "anchor": "## 10. Interference across octaves: the exact count",
+    "commit": "7da1f02a",
+    "date": "2026-09-20",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   },
+   {
+    "anchor": "## 12. The descent as a Padé statement",
+    "commit": "920087e7",
+    "date": "2026-09-20",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   },
+   {
+    "anchor": "## 16. The `±` principle",
+    "commit": "4bc0dd44",
+    "date": "2026-09-20",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   },
+   {
+    "anchor": "## 22. Corrections and additions from the algebra lane",
+    "commit": "610ad7ab",
+    "date": "2026-09-20",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "A_0, A_1": {
+    "role": "quadratures of the unpaired part"
+   },
+   "D": {
+    "role": "window end"
+   },
+   "Xi": {
+    "role": "head"
+   },
+   "d": {
+    "role": "head degree"
+   }
+  },
+  "verified_how": "proofs on the page; exhaustive check at n = 16; mixed descent checked at n = 64, M = 16"
+ },
+ "M.sheet_collapse_of_twist_certificates": {
+  "area": "image_octaves",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.ground_truth_twist_gammas_and_multiplicities"
+   },
+   {
+    "fence": "the sheet flip negates every sine and leaves prod/sum invariant for p odd",
+    "kind": "kin",
+    "to": "M.structured_line_gamma_is_a_chord_product_wave"
+   },
+   {
+    "kind": "about",
+    "to": "M.dihedral_stratum_outgrows_c1_in_certificates"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "a71531e8",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md",
+    "kind": "COMPUTATION",
+    "measures": "the certificate-to-gamma partition of the twist stratum at two primes",
+    "null": "an accidental (mod-q) collapse would differ between primes",
+    "scale": "(32,16,3), q = 1179649 and 2013265921",
+    "verdict": "identical partitions: structural; sheet flip explains 1049 of 1421 excess"
+   }
+  ],
+  "expr": "twist certificates -> gamma: 10 -> 10 (multiplicity 1.000, n' = 8); 5662 -> 4241 (1.335, n' = 16), histogram {1: 2971, 2: 1175, 3: 61, 4: 21, 5: 8, 6: 2, 7: 2, 8: 1}: certificates grow x2.376 per octave, gamma x1.779, multiplicity x1.335;  the gamma-partition is IDENTICAL at q_1 = 1179649 and q_2 = 2013265921 (4241 classes, same histogram): the collapse is structural (characteristic 0) and the F_r count equals the char-0 count;  primary term, the sheet Z/2: flipping every mirror pair z_j -> -z_j fixes gamma = -eta^{(k-1)/2} prod_Y(eta - y) prod_j w_j/(eta^{m'-1} sum_j w_j) (k odd); on T_2 = T u {hole} it is the shift T_2 -> T_2 + n/2, gamma-preserving 2098/2098 where defined (37%, no fixed points), pairing 2098 certificates -> 1049 gamma of the 1421 excess;  a second structural collapse, not a 2-group (odd multiplicities 3, 5, 7), accounts for the rest",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "(32,16,3) structured line, two primes. The sheet Z/2 alone caps multiplicity at 2. The whole margin between 'a* = 8193 safe' (gamma -> 4.8 C_1) and 'broken' (certificates -> 15.2 C_1) on the two-point trend is this collapse, which G28 item 8 assumed ~ 1. Two-point in n'; not evidence for n' = 128",
+  "kind": "EQUATION",
+  "payoff": "the safety margin at rung 8193 on the measured trend is a structural collapse, half of it named (the sheet) and half not",
+  "provenance": [
+   {
+    "anchor": "## 43. The certificate→γ collapse is the sheet (spin)",
+    "commit": "66100157",
+    "date": "2026-09-21",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   },
+   {
+    "anchor": "## 44. The cert→γ collapse is STRUCTURAL",
+    "commit": "a71531e8",
+    "date": "2026-09-21",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "MEASURED",
+  "symbols": {
+   "T_2": {
+    "role": "T u {hole}"
+   },
+   "w_j": {
+    "role": "mirror-pair resultants"
+   }
+  },
+  "verified_how": "exact at two primes (ns1011); the symbolic invariance proved"
+ },
+ "M.specialization_ordering_of_gamma_counts": {
+  "area": "image_octaves",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.answer_point_16385_candidate"
+   },
+   {
+    "fence": "semicontinuity of the census under specialisation",
+    "kind": "kin",
+    "to": "K.complexity.the_safety_half_transfers_from_characteristic_zero_but_ineffectively"
+   }
+  ],
+  "expr": "reduction Z[zeta] -> F_r is a ring homomorphism: it merges values and never splits them, so for one family  #keys >= #{gamma distinct over C} >= #{gamma distinct over F_r};  #Bad(l) is upper-semicontinuous on line space ({l : #Bad >= k} closed, the generic value the minimum, jumps on the closed symmetric strata) -- the failure of uniform continuity is the census excess;  consequence: archimedean injectivity evidence (|gamma| a monomial in real cyclotomic units) bounds the characteristic-0 count from ABOVE, while the prize's attack needs a LOWER bound on the F_r count, the smallest of the three",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "elementary (a homomorphism cannot split values). It disqualified the archimedean evidence for the 16385 candidate refutation and the 'mod-q over-counts' diagnosis of image note 37 ([X] 38.3): 16 > 10 at n' = 8 cannot be a reduction of a char-0 count of 10, so it was over-generation by the family. At (32,16,3) the ordering is an equality (image note 44.1)",
+  "kind": "INEQUALITY",
+  "payoff": "names which direction each kind of evidence bounds; a refutation needs F_r values, a safety proof needs an upper bound on them",
+  "provenance": [
+   {
+    "anchor": "## 38. Compactness and uniform continuity",
+    "commit": "774eb112",
+    "date": "2026-09-21",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "keys": {
+    "role": "certificate sets of a family"
+   }
+  },
+  "verified_how": "elementary; applied in image notes 38-39"
+ },
+ "M.supercharge_and_the_dirichlet_kernel_of_a_holed_clique": {
+  "area": "image_octaves",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.octave_decomposition_and_profiles"
+   },
+   {
+    "fence": "the sheet Z/2 and the unpaired part",
+    "kind": "kin",
+    "to": "M.ternary_is_the_sheet_channel_and_the_wrap"
+   }
+  ],
+  "expr": "F[z] = F[w] (+) z F[w] is Z/2-graded and multiplication by z is an odd operator Q = [[0, w], [1, 0]] with Q^2 = w (the fold); over a folded point y the eigenstates of Q are +-sqrt y (superpartners are antipodes); the odd power sums of T are those of its pair-free part Q_0 (a supertrace sees only unpaired states), and the diameter lemma M1 says this index vanishes only when nothing is unpaired;  dark spots: the chord product P_T(phi) has nodes at the points of T and dark harmonics at the vanishing records; a clique is a standing wave 2 sin(M psi/2); a clique with one hole is the Dirichlet kernel sin(M psi/2)/sin(psi/2) = prod_{s<log2 M} 2 cos(2^{s-1} psi) = sum_{k<M} z^k (a Riesz product over the octaves: uniqueness of binary expansion);  halving the box is the Chebyshev fold U_{M-1}(c) = 2c U_{M/2-1}(T_2(c)); dark harmonics arise by a selection rule (rotation, reflection through two nodes, full pairing) or by interference between octaves",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "elementary; the physics words are a reading. Grading, inverse (Q^{-1} = conj z, the mirror) and unfolding (a choice of sheet) are three roles of one Z/2. The superpotential -P_T'/P_T = -(1/2) sum cot((phi - theta_x)/2) generates the power sums (Newton)",
+  "kind": "IDENTITY",
+  "payoff": "'rich implies symmetric' in spectral form: many dark harmonics need a selection rule",
+  "provenance": [
+   {
+    "anchor": "## 9. The pairing as a supersymmetry, and the dark spots",
+    "commit": "144890d5",
+    "date": "2026-09-20",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   },
+   {
+    "anchor": "## 14. (GDL) as a gcd with the prime",
+    "commit": "d40275d1",
+    "date": "2026-09-20",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "Q": {
+    "role": "the supercharge, multiplication by z"
+   },
+   "U_{M-1}": {
+    "role": "Chebyshev polynomial of the second kind"
+   }
+  },
+  "verified_how": "elementary (image notes 9, 14.3)"
+ },
+ "M.theorem_l_octave_inequality_for_every_line": {
+  "area": "image_octaves",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.layer_one_count_of_a_carrier_line"
+   },
+   {
+    "kind": "about",
+    "to": "Q.fold_loses_nothing_and_step_B"
+   },
+   {
+    "fence": "Theorem U attains the layer-one term up to the carrier's hole",
+    "kind": "kin",
+    "to": "M.carrier_transport_of_bad_parameters"
+   }
+  ],
+  "expr": "fold the AGREEMENT set: a certificate with v_0 unpaired points is a certificate one octave down at rung (a - v_0)/2, so after log2 M folds the rung is (a - sum_{s<sigma} 2^s v_s)/M, and at a = M + 1 it stays >= 1 only for S = (k'+1 whole cliques) (+) {x_0} (near-periodic); every other certificate is overfull at the horizon;  THEOREM L: for every line l at rung a = M + 1,  #Bad(l) <= binom(n', k'+1) + D(l) + sum_{s<sigma} X_s(l),  D the correlated block (near-periodic certificates on whose cliques u and w are both codewords), X_s the bad gamma whose best certificate first becomes overfull at octave s (twists at s = sigma - 1, interference below);  layer one binom(n', k'+1) = (n'/(k'+1)) binom(n'-1, k') holds for an ARBITRARY line: comb-line domination is not needed for layer one;  conditional lower bound: if D + sum X_s <= B - binom(n', k'+1) for every line then a* <= M_h + 1",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "any field. Proof: 'u + gamma w is a codeword on pi^{-1}(J')' is linear in gamma with M(k'+1) > N points, so it holds for no gamma, one, or all. Instantiation: binom(128, 65) = 2.03 C_1, B = 13.28 C_1, room 11.24 C_1 for D + sum X_s. [T] the exact toy has totals 26 and 46 against binom(8,5) = 56 at (16,8,3) and (32,16,5)",
+  "kind": "INEQUALITY",
+  "payoff": "layer one settled exactly for every line; the open terms isolated as D (a list size), twists, and interference",
+  "provenance": [
+   {
+    "anchor": "## 19. The lower bound by induction across octaves",
+    "commit": "d91e92f7",
+    "date": "2026-09-20",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "D(l)": {
+    "role": "correlated block"
+   },
+   "X_s(l)": {
+    "role": "overfull-at-octave-s terms"
+   }
+  },
+  "verified_how": "proof on the page (image note 19)"
+ },
+ "M.theorem_u_distinct_bad_parameters_by_counting": {
+  "area": "image_octaves",
+  "edges": [
+   {
+    "fence": "the same construction (T2)",
+    "kind": "kin",
+    "to": "M.carrier_transport_of_bad_parameters"
+   },
+   {
+    "fence": "distinct ratios by counting bad pairs of forms",
+    "kind": "kin",
+    "to": "M.free_row_pencil_distinct_ratios"
+   },
+   {
+    "fence": "divided-difference functionals",
+    "kind": "kin",
+    "to": "M.rung_one_is_free"
+   }
+  ],
+  "expr": "pull back along w = z^M with carrier c = prod_{x in Z}(X - x), |Z| = s <= M - 1 inside one clique: gamma_{J'} = -U[J']/W[J'] is bad at rung M + s for every (kappa+1)-set J' of labels;  distinctness: for J != J' the divided-difference functionals are independent, so U[J]W[J'] - U[J']W[J] is a nonzero quadratic form vanishing on at most a fraction 2/q of pairs (U, W); restricting to C_0 = min(C, q/4) sets J', some (U, W) has at least C_0/2 of the gamma_{J'} defined and distinct;  so some line has at least (1/2) min(C, q/4) bad parameters at every rung a <= 2M - 1, C = binom(m-1, kappa+1), and if that exceeds B then delta* <= (1 - rho) - 2M/n",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "any field. Instantiation: M = 4096 has log2 C = 250.65 > log2(2B) = 127.86 and M = 8192 has 123.13, so a* >= 8192 and delta* <= 1/2 - 1/128 = 0.4921875. Toy: at (16, 8), M = 2 the census is binom(7,5) = 21 at the rung with one hole. Not proved: the hole (a* = 2M or 2M + 1, which is (star')) and the lower bound (the prize)",
+  "kind": "INEQUALITY",
+  "payoff": "the attack half of delta* with distinctness by a one-line counting argument, without (star') up to the last fine step",
+  "provenance": [
+   {
+    "anchor": "## 18. The geometric `δ^*`",
+    "commit": "100f16b8",
+    "date": "2026-09-20",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "C": {
+    "role": "binom(m-1, kappa+1)"
+   },
+   "U[J']": {
+    "role": "kappa-th divided difference on J'"
+   }
+  },
+  "verified_how": "proof on the page (image note 18.1)"
+ },
+ "M.three_error_terms_reduced": {
+  "area": "image_octaves",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.theorem_l_octave_inequality_for_every_line"
+   },
+   {
+    "fence": "the packing route saturates",
+    "kind": "kin",
+    "to": "K.coding.combinatorial_packing_route_is_dead"
+   },
+   {
+    "kind": "about",
+    "to": "K.coding.the_safety_half_was_a_bracket_too_optimistic"
+   }
+  ],
+  "expr": "correlated block: a codeword pair agreeing jointly with (u, w) on k'+1 whole cliques contributes exactly the parameters -e_u(x)/e_w(x), so D <= (N - M) L with L the list size of the 2M-interleaved RS[mu_{n'}, k'] at agreement k'+1; two list members share at most k'-1 labels, so L <= binom(n', k')/(k'+1) = 2^{118.2} at the prize against the needed B/(N - M) = 2^{107.9}: the packing bound misses by 10.3 bits; words with L ~ binom(63,32) ~ 2^60 exist;  twists: folding sigma - 1 times makes X_{sigma-1} a rung-two problem on the 2n'-gon with the hole attached, and rung two there is legitimately unsafe (X_{sigma-1} <= #Bad_{2M}, the ternary family has 2^{194.9}): NO ARGUMENT THAT COUNTS OCTAVE BY OCTAVE CAN PROVE THE LOWER BOUND -- the level below the horizon exceeds the budget by itself;  [X] 'the induction has to carry the hole' withdrawn (22.1): in Theorem A the hole is idle",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "[T] exact toy decomposition (ns1011, correlated block in Z[zeta]): at (16,8,3) and (32,16,5) D = 0 and interference = 0 on every line tested; only the twist term is non-zero (10 on the twist-rich line and its lift), unchanged by the lift. Few lines, two sizes",
+  "kind": "INEQUALITY",
+  "payoff": "D is a list-decoding question on the 128-gon within 10.3 bits of the packing bound; the twist saving must come from the extra point, not from an octave count",
+  "provenance": [
+   {
+    "anchor": "## 21. The three error terms",
+    "commit": "aaaec88e",
+    "date": "2026-09-20",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   },
+   {
+    "anchor": "## 22. Corrections and additions from the algebra lane",
+    "commit": "610ad7ab",
+    "date": "2026-09-20",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "L": {
+    "role": "horizon list size"
+   },
+   "X_{sigma-1}": {
+    "role": "twist term"
+   }
+  },
+  "verified_how": "reductions proved; toy census exact (image notes 21, 22.1)"
+ },
+ "M.three_windows_at_the_prize": {
+  "area": "image_octaves",
+  "edges": [
+   {
+    "fence": "the same budget 13.28 C_1",
+    "kind": "kin",
+    "to": "M.answer_point_margin_hole_placed"
+   },
+   {
+    "kind": "about",
+    "to": "Q.reduction_adds_nothing_K"
+   }
+  ],
+  "expr": "combinatorial window B/C_1 = 13.275 against n'/(k'-1) + kappa = 2.03 + kappa (so the twist allowance is kappa <= 11.2);  statistical window B/sqrt(r) = 2^{-0.57}: below 1, so no square-root-cancellation argument resolves the budget and counting must be exact;  arithmetic window r^{4/n'} = r^{4/128} = 249.74 > 144 (the order-two mass), 15.80 at conductor 256, about 1.0007 (vacuous) at the full conductor;  one level up the census is about 2^{250.65}, over budget by 2^{123.8}",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "n = 2^20, N = 2^19, log2 r = 254.857, eps = 2^-128: B = 2^{126.857}, a* = 8193 (conjectured), M_h = 8192, n' = 128, k' = 64, C_1 = binom(127, 62) = 2^{123.126}. The staircase is a step function of B whose plateaux are wide, but the prize sits near an edge of its plateau, which is why the constant matters",
+  "kind": "EQUATION",
+  "payoff": "which kind of argument can reach the prize: exact counting (statistical window closed), arithmetic only at the folded conductor",
+  "provenance": [
+   {
+    "anchor": "## 5. What (H1) is, and what it is not",
+    "commit": "c0b77ef5",
+    "date": "2026-09-20",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   },
+   {
+    "anchor": "## 6. Instantiation (the only place the prize numbers appear)",
+    "commit": "c0b77ef5",
+    "date": "2026-09-20",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "B": {
+    "role": "eps |F|"
+   },
+   "C_1": {
+    "role": "census unit"
+   }
+  },
+  "verified_how": "arithmetic on the page"
+ },
+ "M.transverse_bound_and_the_first_moment_of_bad_lines": {
+  "area": "image_octaves",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.census_as_a_sum_over_the_pointwise_stabiliser"
+   },
+   {
+    "fence": "the dimension-count vocabulary of the same wall",
+    "kind": "kin",
+    "to": "K.alggeom.six_vocabularies_for_one_wall"
+   },
+   {
+    "kind": "about",
+    "to": "M.certificate_scroll_directrix_lemma"
+   }
+  ],
+  "expr": "each distinct bad gamma_i with certificate T_i imposes (A_u + gamma_i A_w) V_{T_i} = 0, a scalar equations on the line (a point of the 2(n - N)-dimensional syndrome space); if the conditions of m distinct bad parameters are independent then m a <= 2(n - N):  #Bad(l) <= 2(n - N)/a ~ n' for a line with TRANSVERSE certificate conditions;  the bad lines of one certificate form a locus of codimension a - 1, so the union over all binom(n, t) certificates has relative measure <= binom(n, t)/q^{a-1} = 2^{-3127750} at the prize;  (Trans) [C]: a line with trivial pointwise stabiliser has transverse certificate conditions;  the Jacobian of roots -> records is the Vandermonde, disc(x^n - 1) = +-n^n, a product of chords, a unit at r: the polygon is etale over F_r",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the bound is proved for transverse lines; (Trans) is the open core in dimension-count words. [T] (16,8,3), bound n' = 8: 40 random lines 0 bad (0 <= 8), carrier 21 > 8, twist-rich 26 > 8; (32,16,5), bound 8: carriers 20, 36, 44. The whole budget 13.28 C_1 is spent only by massively non-transverse lines; eps_mca being a maximum over a compact (finite) line space, a measure-zero stratum is attained",
+  "kind": "INEQUALITY",
+  "payoff": "a line can exceed n' bad parameters only by a rank drop, i.e. a non-transverse (symmetric) configuration",
+  "provenance": [
+   {
+    "anchor": "## 31. The Jacobian determinant",
+    "commit": "1664c7d0",
+    "date": "2026-09-21",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   },
+   {
+    "anchor": "## 32. (Inc′) by dimension count",
+    "commit": "bfcfc12f",
+    "date": "2026-09-21",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "a": {
+    "role": "rung"
+   },
+   "n'": {
+    "role": "horizon polygon"
+   }
+  },
+  "verified_how": "bound proved; toy separation exact (ns1011)"
+ },
+ "M.twists_are_mirror_certificates_and_symmetries_descend": {
+  "area": "image_octaves",
+  "edges": [
+   {
+    "fence": "the same mirror family on the structured line",
+    "kind": "kin",
+    "to": "M.non_periodic_certificates_are_one_mirror_identity"
+   },
+   {
+    "fence": "the Klein-orbit count of the same family",
+    "kind": "kin",
+    "to": "M.dihedral_stratum_outgrows_c1_in_certificates"
+   },
+   {
+    "fence": "the pi-pencil's 3.97 C_1",
+    "kind": "kin",
+    "to": "M.answer_point_margin_pi_pencil"
+   }
+  ],
+  "expr": "if the envelope is kappa-self-reciprocal and T is stable under a fixed-point-free reflection x -> c/x, c^M = kappa, then Lambda_T E(z^M) is (anti)palindromic and the centred window's conditions pair up: on the twist-rich toy line every one of the 10 twist certificates contains the mirror image 9 of the hole 0 and T (+) {0} is stable under t -> 9 - t; all binom(7,2) = 21 mirror-symmetric sets are certificates, 21 = 6 + 3 + 2 + 10;  symmetries descend: T is s_c-stable iff Q_0 is s_c-stable and T_1 is s_{c^2}-stable (same type); stable t-sets: binom(n/M, t/M) for a rotation of order M, binom(n/2, t/2) for a fixed-point-free reflection, (1+x)^2 (1+x^2)^{n/2-1} with fixed points; mirror certificates per (reflection, hole) <= binom(n'-1, k'+1) = C_1 at rate 1/2;  conditional: if every twist of a comb line is stable under a reflection shared with its envelope (A27.4 [C]), for a primitive envelope #Bad <= binom(n', k'+1) + 2 C_1 = 4.03 C_1 against 13.28 C_1",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "lemma and descent proved; censuses exact at n = 16 (descent exhaustive) and against ns1011. The chain note's extremal pi-pencil has 3.97 C_1, so the conditional bound is essentially attained -- evidence that rotations plus reflections are the whole story for comb lines. At the prize a lifted mirror line contributes about binom(126, 62) = 0.51 C_1 twists. Not covered: the hypotheses, non-comb lines, hub lines, D, (K)",
+  "kind": "EQUATION",
+  "payoff": "rotations give layer one and reflections give the twists, with a conditional comb-line bound of 4.03 C_1",
+  "provenance": [
+   {
+    "anchor": "## 22. Corrections and additions from the algebra lane",
+    "commit": "610ad7ab",
+    "date": "2026-09-20",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   },
+   {
+    "anchor": "## 23. The dihedral symmetries, counted by induction across octaves",
+    "commit": "944593b2",
+    "date": "2026-09-20",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "kappa": {
+    "role": "self-reciprocity constant of the envelope"
+   },
+   "s_c": {
+    "role": "reflection x -> c/x"
+   }
+  },
+  "verified_how": "proofs on the page; censuses exact (image notes 22.3, 23)"
+ },
+ "M.vanishing_records_structural_intra_and_interference": {
+  "area": "image_octaves",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.octave_decomposition_and_profiles"
+   },
+   {
+    "fence": "gaps in the record polynomial",
+    "kind": "kin",
+    "to": "K.combinatorics.a_gap_has_four_equivalent_forms_and_none_counts"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "7da1f02a",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md",
+    "kind": "COMPUTATION",
+    "measures": "every vanishing record of every set containing 1, classified by octave representation",
+    "null": "intra-octave zeros would occur if a pair-free set could have a vanishing record",
+    "scale": "n = 8, 16, 32 exhaustive",
+    "verdict": "0 intra-octave zeros at every size; interference = 4, 824, 816184"
+   }
+  ],
+  "expr": "a vanishing record e_j(T), 0 < j < |T|, is STRUCTURAL if j has no representation j = sum 2^s j_s with j_s <= |Q_s|, INTRA-OCTAVE if exactly one, INTERFERENCE if two or more;  exact census (sets containing 1): n = 8: 40 / 0 / 4;  n = 16: 2032 / 0 / 824;  n = 32: 1575080 / 0 / 816184 -- no intra-octave zero ever, so a pair-free set on mu_{2^m} has no vanishing record ([T] n <= 32, [C] in general);  the smallest interference zero is {u, -u, x, y} with xy = u^2 (octave 0 gives xy, octave 1 gives -u^2), exactly n(n-4)/4 such sets;  interference is lift-invariant (E_T(z) = E_{T_1}(z^2) for fully paired T);  the structural gap law is binary expansion: below octave sigma the non-representable indices form gaps of length 2^sigma - 1 - D_sigma",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "every zero tested modulo two 31-bit primes at once (experiments/ns1012_octave_census.c). [X] the 'interference sparsity' conjecture (at most log2 n - 2 interference zeros in a run) was ill-posed: the 36 runs at n = 16 with two adjacent interference zeros are one n = 8 accident seen in both quadratures",
+  "kind": "EQUATION",
+  "payoff": "every accidental record zero is interference between at least two octaves, and its smallest instance is a perpendicular chord",
+  "provenance": [
+   {
+    "anchor": "## 10. Interference across octaves: the exact count",
+    "commit": "7da1f02a",
+    "date": "2026-09-20",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "MEASURED",
+  "symbols": {
+   "D_sigma": {
+    "role": "points outside full mu_{2^sigma}-cliques"
+   },
+   "Q_s": {
+    "role": "pair-free part at octave s"
+   }
+  },
+  "verified_how": "exact census (ns1012_octave_census.c); counts (b) and lift law proved"
+ },
+ "M.window_spectrum_plateau_and_defect_levels": {
+  "area": "image_octaves",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.supercharge_and_the_dirichlet_kernel_of_a_holed_clique"
+   },
+   {
+    "fence": "Parseval on the power sums",
+    "kind": "kin",
+    "to": "M.parseval_bound"
+   }
+  ],
+  "expr": "the Hermitian form of the syndrome matrix is the Toeplitz window G[i,j] = sum_x c_x x^{i-j} = V^* D V; its non-zero eigenvalues are those of the |T| x |T| Dirichlet-kernel matrix K[x,y] = sqrt(c_x c_y) e^{i(L-1)psi/2} sin(L psi/2)/sin(psi/2), psi = theta_y - theta_x, with tr K = L sum c_x and tr K^2 = sum_{|m|<L} (L - |m|) |p_m|^2 (Fejer kernel = windowed energy of the power sums);  flat spectrum = periodicity: one clique gives K = M I, t' cliques give G = M t' I (a plateau);  defects are the eigenvalues off the plateau: one island +M, one hole -M, two islands at separation psi: M +- |sin(M psi/2)/sin(psi/2)|, an island and a hole: +- sqrt(M^2 - |sin(M psi/2)/sin(psi/2)|^2);  the diagonal of the Hankel window is the fold: tr H = sum_x c_x e^{i(L-1)theta_x} sin(L theta_x)/sin(theta_x), the Dirichlet kernel in the doubled angle",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "elementary; all displayed values checked at n = 32, M = 8. [X] the Hankel singular values are not those of a sum-angle kernel (first guess). The number of eigenvalues off the plateau is at most the number of defects: the spectral form of 'periodic up to d points'",
+  "kind": "IDENTITY",
+  "payoff": "periodicity and its defects read as a spectrum: a plateau with one level per defect",
+  "provenance": [
+   {
+    "anchor": "## 11. Overfull windows counted",
+    "commit": "e2c91916",
+    "date": "2026-09-20",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "G": {
+    "role": "Toeplitz window"
+   },
+   "K": {
+    "role": "Dirichlet-kernel matrix"
+   }
+  },
+  "verified_how": "elementary; checked at n = 32 (image note 11.2-11.3)"
+ },
+ "M.window_theorem_by_octaves_and_overfull_octaves": {
+  "area": "image_octaves",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.sharp_descent_and_the_pade_dichotomy"
+   },
+   {
+    "fence": "T1 as the terminal step",
+    "kind": "kin",
+    "to": "M.orthocentre_window_theorem"
+   }
+  ],
+  "expr": "iterate the sharp descent: d_{s+1} = (d_s - q_s)/2, D_{s+1} = ceil(D_s/2); when d_s = 0 the window is anchored and the dyadic ruler finishes;  if E_T = Xi mod z^D, deg Xi = d, and (U) q_s + d_s < D_s at every octave until the head is exhausted, then T = Delta u P with P mu_M-periodic (M = 2^{ceil(log2 D)}), |Delta| = d, Xi = E_Delta;  contrapositive (the proved form of sparsity): INTERFERENCE NEEDS AN OVERFULL OCTAVE -- some s with q_s >= D_s - d_s, a defect mass 2^s(q_s + d_s) >~ D;  extended: under an exact descent a'_1/d_1 = (a' + u)/(d - u) >= a'/d (unpaired islands help), so if (U) holds below octave sigma and at sigma either d_sigma = 0 or a'_sigma > 2 d_sigma, T = Delta u P",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "characteristic 0, the only input being M1. Overfull census (ns1013_overfull_census.c): no never-overfull window contains an interference zero (n = 8, 16); every window with Z >= 4 zeros at n = 16 is never-overfull, since overfull at octave s forces Z <~ 2^s q_s; most interference sits on the boundary q_s + d_s = D_s (728 of 1104). Exhaustive at n = 16: 218 windows in T1's regime, 149 more reached only through the descent, all 367 structured. Not given: a count of overfull configurations",
+  "kind": "EQUATION",
+  "payoff": "an accidental window of Z zeros needs an octave whose unpaired points have mass about Z",
+  "provenance": [
+   {
+    "anchor": "## 10. Interference across octaves: the exact count",
+    "commit": "7da1f02a",
+    "date": "2026-09-20",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   },
+   {
+    "anchor": "## 11. Overfull windows counted",
+    "commit": "e2c91916",
+    "date": "2026-09-20",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   },
+   {
+    "anchor": "## 12. The descent as a Padé statement",
+    "commit": "920087e7",
+    "date": "2026-09-20",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "d_s, D_s": {
+    "role": "descended head and window"
+   },
+   "q_s": {
+    "role": "|Q_s|"
+   }
+  },
+  "verified_how": "proofs on the page; exhaustive at n = 16 (ns1013_overfull_census.c)"
+ }
+}

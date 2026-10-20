@@ -1,6 +1,13 @@
 {
  "M.T1_is_a_tree_distance": {
   "area": "padic",
+  "edges": [
+   {
+    "fence": "valuation as a tree distance",
+    "kind": "kin",
+    "to": "M.valuation_is_tree_metric"
+   }
+  ],
   "expr": "v(e_j(V_d)) = 2^{a+b} - 2^a = v(1 - zeta^{d(j+1)}) - v(1 - zeta^d)",
   "holds_in": [
    "G.smooth"
@@ -1307,6 +1314,13 @@
  },
  "M.rank2_theorem": {
   "area": "padic",
+  "edges": [
+   {
+    "fence": "the checkerboard mod p",
+    "kind": "kin",
+    "to": "M.checkerboard_multiplicity"
+   }
+  ],
   "expr": "for every wall pair, every section, every conductor and every INTERIOR Toeplitz window of any size n:  M mod p is the checkerboard M_{r,l} = [w+r-l even],  and  rank_{F_2}(M mod p) = min(2, n)  EXACTLY",
   "holds_in": [
    "G.smooth"
@@ -1483,6 +1497,12 @@
  },
  "M.two_antipodal_merge_costs": {
   "area": "padic",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.atom_and_its_ruler"
+   }
+  ],
   "evidence": [
    {
     "commit": "92e1911c",
@@ -1573,6 +1593,12 @@
  },
  "M.v_le_i0": {
   "area": "padic",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.i0_is_finite_and_section_free"
+   }
+  ],
   "expr": "v(e_j(T)) &lt;= i_0 = min{ i : N_i odd }     [REFUTED]",
   "holds_in": [
    "G.smooth",

@@ -316,6 +316,34 @@
   ],
   "settled_by": "an odd-run bound below 2^12 on a proper smooth domain at a 256-bit prime. STATUS 2026-10-17 (INDEPENDENT 19-62): the only prime-free bound is L <= M/2 - 2 = 2^18 - 2 (M.sign_cut_bound); halving inductions fail at the next fold (K.coding.no_halving_induction_bounds_the_odd_run); characters never give odd zeros (M.character_sign_patterns_have_no_odd_zero); the count of sheets meets the budget exactly at L = 4096 under square-root cancellation (Q.odd_run_square_root_cancellation). Open."
  },
+ "Q.bad_gamma_lies_in_the_horizon_field_H": {
+  "asks": "(H): on a twist-stable carrier line at level M >= 4, does every bad gamma that holds in Z[zeta] lie in the horizon field F_h = Q(zeta_{2n/M})? Equivalent up to a sign to Res(L_S, z^M - x) in F_h (Lane A). Its n = 32 evidence is implied by the shape classification (88.2); the first test that is not implied is a period-M' < M/2 stratum, first at (n, M) = (64, 8).",
+  "buys": "the splitting of every certificate row by grade: M/2 times as many equations, each a vanishing sum in one graded piece",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.octave_galois_group_is_the_deck_group"
+   },
+   {
+    "kind": "about",
+    "to": "Q.core2"
+   }
+  ],
+  "provenance": [
+   {
+    "anchor": "## 86. One group, two actions",
+    "commit": "2dbee3c2",
+    "date": "2026-09-27",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   },
+   {
+    "anchor": "## 88. Erratum to §79–§87",
+    "commit": "934623fe",
+    "date": "2026-09-27",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   }
+  ]
+ },
  "Q.birth_tick_lemma_L2": {
   "about": [
    "M.sigma_profile_convexity"
@@ -393,6 +421,28 @@
   ],
   "settled_by": "three things (closing-proof assembly 5.5): (i) a carrier line realising that horizon pencil written down; (ii) its C_0 + lambda_2 C_0 certificates pairwise distinct mod r_BN254 (a (star')-type lattice statement, ~0.08 expected collisions); (iii) lambda_2 attained (rank two on the whole coset, all reflection twists distinct; checked exactly at conductor 32). Also open at BN254: its own (star') run for the rung-8192 attack half (Q.star_prime_ternary_lattice). An attack candidate, not a claim; the answer point at BN254 is open in both directions."
  },
+ "Q.c_res_prime_mixed_parity_determinants": {
+  "asks": "(C-res'): is no mixed-parity twelve-term concurrence determinant of mass >= r^{2/n'} a non-zero element of P? Mixed-parity determinants of every even mass from 16 to 46 exist (n_2 = 16) and persist at the prize conductor; each same-sign merge is one monomial relation, so the uncovered set is a union of codimension >= 2 monomial families.",
+  "buys": "(Transfer) in the two-polygon setting, i.e. term (C) over F_r reduces to characteristic 0",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.transfer_mass_floor"
+   },
+   {
+    "kind": "about",
+    "to": "M.twelve_term_concurrence_transfers_at_the_quotient_conductor"
+   }
+  ],
+  "provenance": [
+   {
+    "anchor": "## R16. What §252 left conditional",
+    "commit": "3f434c69",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_R_REVIEW.md"
+   }
+  ]
+ },
  "Q.cascade_residue_lands_one_eighth_above": {
   "about": [
    "M.runner_up_descent_inequality",
@@ -401,6 +451,12 @@
   ],
   "asks": "Why does the cancellation cascade in beta land exactly h/8 above its unique top term? Equivalently: prove the runner-up descent inequality (D') and its equality on the residual branch. Every ingredient is now a closed form -- the odd factor's valuation profile, the dyadic multiplicities of the term levels, and the ground-state law -- so what is owed is the residue of one cancelling ladder, not a statement about the safety condition in general.",
   "buys": "Closes the one measured input in the antipodal tower's closed-form depth law, turning it from a nine-conductor measurement into a theorem, and supplies a descent with a proved constant to replace the one that failed.",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.runner_up_descent_inequality"
+   }
+  ],
   "provenance": [
    {
     "commit": "f7308741",
@@ -555,6 +611,34 @@
    }
   ],
   "settled_by": "Head form of the energy chain (fold-clock 43.2 -> 52.1 [X] -> 67.1). Coll is the accident count of D(T) - D(T') on 2^491 ordered pairs, below the pair family's own square root 2^245.5; at the model the Weyl energy is within 1e-5 of random where 12x is allowed. The core-singles factorisation reduces it to square-root cancellation of 2^150 pair-free singles phases against Gauss-averaged moment-curve products (69.3, a reading). Every known method loses p^gamma (BGK, fold-clock 57); the identity dilation class is not excluded by counting."
+ },
+ "Q.configurations_one_pencil_can_carry": {
+  "asks": "Step B's missing input in coding form: how many configurations (W_R, ([R_y])_y) -- a k-plane of locator polynomials of degree < M with one projective point per partial label, at least e + 1 distinct directions, incidence sum |Z(R_y) n C_y| = eM, and y -> R_y a word of the punctured locator code RS[p, e] -- can one pencil carry? No decoding theorem can bound it (GL_M no-go); it is the moving-base question of 217.IV with no constant in it.",
+  "buys": "the constant of Step B, the one place the conjectured answer can fail",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.gl_m_no_go_and_the_coset_lemma"
+   },
+   {
+    "kind": "about",
+    "to": "M.layer_weights_and_the_two_step_b_mechanisms"
+   }
+  ],
+  "provenance": [
+   {
+    "anchor": "## I3. First results of the lane",
+    "commit": "554d3ef5",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_I_CODING.md"
+   },
+   {
+    "anchor": "## I5. Open targets for the agent taking over",
+    "commit": "554d3ef5",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_I_CODING.md"
+   }
+  ]
  },
  "Q.core2": {
   "about": [
@@ -837,6 +921,30 @@
   ],
   "settled_by": "Known (2026-10-19): true at every crystal prime with zero noise (M.crystal_prime_theorem); true on average over primes for the horizon family (M.mass_theorem_horizon_average) and for F = p_k, k odd, at all but 2^-24.7 of primes (M.strong_linear_theorem); exact at the orbit level at every model prime tested (M.orbit_level_poisson_law_at_model); reducible at any prime to (C12) or the incidence form. FALSE over F_{p^2} (field-uniformity) and false for hyperplanes at Fermat primes in the other direction (fewer zeros, M.fermat_prime_first_moment_exact), so (G0) must exclude linear V at digital primes; the (G1) local rule needs the decomposition-type refinement of fold-clock 37.1. The kernel-based error-term constants of the first statement (10.7(ii)) are retracted."
  },
+ "Q.dense_core_law_at_level_two": {
+  "asks": "On the level-2 structured line, what is the law of the dense cores (residuals with all mirror pairs about -x removed) of size >= 3 -- about a sixth of the dense certificates? At size 5 the admissible residuals outside the (-x pairs + point) family are Q u {sigma_{-x}(q)}, Q mirror about an even axis, q in Q, admissible for 66 of 288 configurations at every even axis, with no single congruence deciding it.",
+  "buys": "the level-2 census over mu_128, which the prize needs right to 2-3 bits",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.residual_rule_and_dense_criterion"
+   }
+  ],
+  "provenance": [
+   {
+    "anchor": "## 77. Every number of the day against its formula",
+    "commit": "372b883a",
+    "date": "2026-09-25",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   },
+   {
+    "anchor": "## 78. The ends points",
+    "commit": "3582bce5",
+    "date": "2026-09-25",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   }
+  ]
+ },
  "Q.does_reduction_cure_the_wall_pair_tie": {
   "about": [
    "O.wall_pair",
@@ -916,6 +1024,34 @@
   ],
   "settled_by": "a structural reason why some layer of the half-turn recursion has an odd count (the coincidence of the kink pair's residual with the offset-n/2 group's residual), or lemma (F) extended to even attainment and e = 2 seeds. STATUS 2026-10-12: the first doubly cancelling kinks on record are at eleven points, level 64 (lifts 172, 444, 0; closeness 40, 48, 104), all nonzero; an accident at a kink needs Kummer closeness kappa = 3n/2 exactly; lemma (F) is proved for e = 1 odd-attainment births at n >= 128 and holds at 64 by census; all 240 odd-attainment s = 3 orbits at 64 have no kink."
  },
+ "Q.drop_excess_kernel_is_a_fold": {
+  "asks": "(Drop): for every pencil on locators with generic rank r >= 2, are all but (r/theta) binom(nu, d)/binom(m, d) + E parameters carried by certificates containing a bounded set Y_0 with r(Y_0) = 1 (rank one on a coordinate flat)? At level M this is (D') and (Loc) counted in parameters and is not needed for the budget; below level M the right alternative is 'the generic kernel at level M' is pulled back from level 2M'', which was not yet correctly stated. First test: the two-mode lines with Kronecker indices (1,1) at (nu, m) = (8, 3) and (16, 7).",
+  "buys": "a chain on one mechanism (finiteness in gamma): periodic layers bounded by generic rank, structure as folds, and the non-periodic accidents left to one size statement over F_r",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.census_by_generic_rank"
+   },
+   {
+    "kind": "about",
+    "to": "Q.loc_inverse_theorem_for_the_flat_census"
+   }
+  ],
+  "provenance": [
+   {
+    "anchor": "### G38. Q2 and Q3",
+    "commit": "cff6382e",
+    "date": "2026-09-27",
+    "file": "notes/lanes/LANE_G_GEOMETRY.md"
+   },
+   {
+    "anchor": "### G35. Step 0: the strongest proved form",
+    "commit": "cff6382e",
+    "date": "2026-09-27",
+    "file": "notes/lanes/LANE_G_GEOMETRY.md"
+   }
+  ]
+ },
  "Q.dust_list": {
   "about": [
    "O.dichotomy",
@@ -945,6 +1081,38 @@
    }
   ],
   "settled_by": "one lemma. The 364-389 synthesis compresses the entire residue to this plus one integer N_0(p), plus T5 and the kernel certificate."
+ },
+ "Q.emergent_symmetry_necessity": {
+  "asks": "Clause (ii) of the emergent-symmetry theorem ((O2Z) on the line): is every certificate of a carrier line (x, j) at rung M + 1 in a rotation stratum Rot_{M'} (2 <= M' | M, defect <= 2M' - 2), or at M = 2 in the reflection stratum Ref_2 -- i.e. does a nontrivial element of the deep-hole stabiliser Gamma_M(x) stabilise the part of S that carries the certificate?",
+  "buys": "steps 2-4 of the remainder-form chain: the census (C_1-shaped plus the M = 2 dihedral count) and field-freeness on carrier lines; Step B and (K) become consequences",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.emergent_symmetry_theorem_for_the_remainder_form"
+   },
+   {
+    "kind": "about",
+    "to": "M.gap_theorem_for_augmented_multisets"
+   },
+   {
+    "kind": "about",
+    "to": "Q.core2"
+   }
+  ],
+  "provenance": [
+   {
+    "anchor": "## 69. The emergent-symmetry theorem for the remainder form",
+    "commit": "aa9d8654",
+    "date": "2026-09-25",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   },
+   {
+    "anchor": "## 66. The remainder form",
+    "commit": "237f167f",
+    "date": "2026-09-25",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   }
+  ]
  },
  "Q.eq_sparse_odd_polynomials_equidistribute_on_mu_n": {
   "about": [
@@ -1238,6 +1406,159 @@
   ],
   "settled_by": "first test proposed: a census of relation lattices with defect >= g at conductors 32-64 (does any non-periodic lattice reach the defect?) -- not done in this chunk; later attacked through arcs and Schur functions (§292-§293), the rank theorem (§316) and the first-turn count (§317-§319). STATUS 2026-10-15: open (STATE 'THE PROOF PLAN' step 2a)."
  },
+ "Q.gamma_collision_residue": {
+  "asks": "On the level-2 line the four proved gamma-collision mechanisms (pinned Moebius merge, antipodal Moebius merge, even-block sheet swap, twist reflection) leave a residue of structural collisions between bases overlapping in 3 or 4 points with no rigid relation (7358 components against 6281 classes at j = 0, 3336 against 2800 at j = 7). What is their law?",
+  "buys": "the free census in gamma rather than in bases in the dense regime, where the prize's C(128,62) lives",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.gamma_collision_mechanisms_on_free_bases"
+   }
+  ],
+  "provenance": [
+   {
+    "anchor": "## 76. The census as a function of the twist phase",
+    "commit": "fa7cb3c1",
+    "date": "2026-09-25",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   }
+  ]
+ },
+ "Q.gap_to_coset_bridge_for_loc": {
+  "asks": "Inverse Littlewood-Offord gives 'all but few coordinates lie in a bounded-rank symmetric GAP', weaker than (Loc)'s coordinate flat: in Z/2^m a coset of mu_M is a rank-1 GAP of 2-power step, but an interval is a rank-1 GAP that is no coset (and no proper symmetric GAP is a subgroup, its size being odd). Does ORTH 194's packing lemma (an interval tiles only with a sublattice) supply GAP => coset under a hypothesis the census provides?",
+  "buys": "the inverse half of (Loc) as a transfer with one in-house lemma rather than a new theorem",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "Q.loc_inverse_theorem_for_the_flat_census"
+   },
+   {
+    "kind": "about",
+    "to": "K.combinatorics.the_d3_conic_residue_is_the_w2_halasz_problem"
+   }
+  ],
+  "provenance": [
+   {
+    "anchor": "## S14. The July Littlewood–Offord / Halász machinery against (Loc)",
+    "commit": "02508f7c",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_S_SCOUT.md"
+   }
+  ]
+ },
+ "Q.gdl_bounded_cases_and_the_free_zone": {
+  "asks": "For the generalised diameter lemma: are the bounded exceptional cases d >= 2 (an overfull window with 4 <= a' <= u <= 7 at d = 2, 5 <= a' <= u <= 19 at d = 3) empty, and how many certificates live in the free zone a' <= d + 1, where nothing is forced and the accidents must be counted?",
+  "buys": "the record window theorem for every head degree outside the free zone, and a count for the zone itself",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.generalised_diameter_lemma_finiteness_form"
+   }
+  ],
+  "provenance": [
+   {
+    "anchor": "## 13. The generalised diameter lemma",
+    "commit": "b803988f",
+    "date": "2026-09-20",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   }
+  ]
+ },
+ "Q.hb_hole_blind_certificates_are_padding": {
+  "asks": "(HB): for M >= 4, is every hole-blind certificate padded, i.e. no element of the code with a simple pole allowed at a hole is close to the word unless its residue vanishes? Test: for each multiset certificate, is its support a certificate one rung up. At the base level at least 339 are not, so the statement concerns levels above it.",
+  "buys": "brings nearly half the certificates of the main line under the structure theorem",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.close_codewords_two_centres_and_the_stabiliser_surplus"
+   },
+   {
+    "kind": "about",
+    "to": "Q.core2"
+   }
+  ],
+  "provenance": [
+   {
+    "anchor": "## R21. Round 7 (2026-09-27)",
+    "commit": "91475d19",
+    "date": "2026-09-27",
+    "file": "notes/lanes/LANE_R_REVIEW.md"
+   },
+   {
+    "anchor": "## R24. Round 8 (2026-09-27)",
+    "commit": "ed797774",
+    "date": "2026-09-27",
+    "file": "notes/lanes/LANE_R_REVIEW.md"
+   }
+  ]
+ },
+ "Q.horizon_lemma_full_form": {
+  "asks": "Horizon lemma, full form: for M >= 4, M' | M with 2 <= M' < M, rung a in {M, M+1}, carriers with or without roots, and S = pi_{M'}^-1(B) u K with |K| < M containing no mu_{M'}-coset, is rank m_S = rank m_B^flat over every field containing mu_n? Proved at M' = M/2, rung M; for M' < M/2 the kernel equation is a sum of two truncated products not yet reduced to a factor of P_K.",
+  "buys": "R's induction for (H), the reduction of E4 to sets with no periodic part, and the reduction of the accident census to bases",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.horizon_lemma_subperiod_shape"
+   },
+   {
+    "kind": "about",
+    "to": "M.h_on_the_sub_period_shape_and_the_cost_of_an_accident"
+   }
+  ],
+  "provenance": [
+   {
+    "anchor": "### C27. Q2 — the route; Q3 — needs",
+    "commit": "cff6382e",
+    "date": "2026-09-27",
+    "file": "notes/lanes/LANE_C_ARITHMETIC.md"
+   },
+   {
+    "anchor": "### C32. To all, (iii): the joint chain I would sign",
+    "commit": "cff6382e",
+    "date": "2026-09-27",
+    "file": "notes/lanes/LANE_C_ARITHMETIC.md"
+   }
+  ]
+ },
+ "Q.ib_incidence_bound_at_conductor_256": {
+  "asks": "(IB/IB') Do fewer than 2^128 - C(128,62) ~ 2^127.9 members of the attacker's pencil of hyperplanes through a codimension-2 K_phi in F_p^63 contain the even/odd plane Pi_{T''} of a twisted 124-subset T'' of the 256-gon (pair-free part of even size >= 2), beyond the incidences a quadratic pencil forces? Equivalently (S1) at rung 2 for decimated F_p-words at conductor 256. Sizes: 2^251.5 twisted sets, <= ~122 designable incidences, expected accidental incidences 2^251.5/p ~ 2^-3.5 at BLS12-381.",
+  "buys": "the field side of the census-bearing free-row pencils at 8193 (round note 145's map)",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.half_coset_twist_plucker_incidence"
+   },
+   {
+    "kind": "about",
+    "to": "K.coding.every_designable_twist_family_is_a_quadratic_pencil"
+   },
+   {
+    "kind": "about",
+    "to": "Q.no_resonance_at_the_horizon_H"
+   }
+  ],
+  "provenance": [
+   {
+    "anchor": "## 142. ONE FREE POINT, TWO SILENT RECORDS",
+    "commit": "ebe7abb7",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   },
+   {
+    "anchor": "## 145. THE FIELD STATEMENT, ISOLATED",
+    "commit": "ace8d96d",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   },
+   {
+    "anchor": "## 146. THE QUADRATIC PENCILS FORCE TWISTS",
+    "commit": "64cdd6e7",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "settled_by": "open; by 145(c) no symbolic tool reaches it (Galois/Kronecker need an automorphism; character sums need density; subspace-design degree arguments are defeated because K_phi meets W~ F[Y]_{<=2} for dimension reasons). Later recast in the closing assembly as part of (L3)/(H)"
+ },
  "Q.keystone": {
   "about": [
    "O.family",
@@ -1408,6 +1729,40 @@
   ],
   "settled_by": "a proof of the band law (a cross-committee mod-4 cancellation, not a per-pair statement) and of the T' Newton deficit below n; the Witt-tie lemma alone is circular at a tie. STATUS 2026-10-12: proved below 3n/4 (Theorem A, Proposition B); measured with margin >= n/4 + 8 on 1,126 configurations at 64 and 128; the binding carry is the sign carry at the eighth-turn chord level, never a collision (Theorem C2)."
  },
+ "Q.loc_inverse_theorem_for_the_flat_census": {
+  "asks": "(Loc): does a codimension-c flat of F[Y]_{<=m} with more than (1 - delta) binom(nu - c, m - c) split locators over the n'-gon have all but O(1) of its c defining conditions equal to evaluations (eps(Sigma) >= c - O(1))? First missing input: the d-point Littlewood-Offord bound (Loc-1 sharp) Z(phi) <= binom(nu - 2, m - 2) + E for a functional that is not an evaluation.",
+  "buys": "(MC-sharp) and the sharpening of the 1.512 C_1 and 0.740 C_1 thresholds of the rank-one lemmas toward their natural values; the localisation step of deconvolution",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.loc_inverse_flat_census_first_cases"
+   },
+   {
+    "kind": "about",
+    "to": "M.key_equation_module_is_the_kernel_scroll"
+   }
+  ],
+  "provenance": [
+   {
+    "anchor": "## G23. §244 (deconvolution) in this lane's coordinates",
+    "commit": "02508f7c",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_G_GEOMETRY.md"
+   },
+   {
+    "anchor": "## G24. (Loc) at its first cases",
+    "commit": "02508f7c",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_G_GEOMETRY.md"
+   },
+   {
+    "anchor": "## G25. The CLT route",
+    "commit": "02508f7c",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_G_GEOMETRY.md"
+   }
+  ]
+ },
  "Q.lucas_order_radii_bound": {
   "about": [
    "O.lucas_order"
@@ -1444,6 +1799,62 @@
    }
   ],
   "settled_by": "a bound on the parity cascade of chord depths (the first radius a) and on the second Pell coordinate plus the carry-free depth of the fold-plane angle's cosine (the second radius b), M.lucas_order_is_gram_smith_form. STATUS 2026-10-14: open; the 31-point full house at level 128 has (a, b) = (124, 148) against E_min = 64, excess 208 = 13n/8."
+ },
+ "Q.mechanism_of_the_lost_bit_at_rate_one_quarter": {
+  "asks": "Which mechanism fixes the lost bit: the two square roots of the folded point (one bit on every line), or (Bit), the index of the stabiliser bounded by the order of the sheet character (two bits allowed at rate one quarter)? The two readings agree at rate one half; the statement at rate one quarter is the symbolic test. (Axis), the two classes of axes, is refuted.",
+  "buys": "the right uniform form of Conjecture I away from rate one half",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "Q.symmetry_conjecture_I"
+   },
+   {
+    "kind": "about",
+    "to": "M.dihedral_inversions_two_classes_of_axes"
+   }
+  ],
+  "provenance": [
+   {
+    "anchor": "## Master plan, section 7 (2026-09-27) — C38",
+    "commit": "ed797774",
+    "date": "2026-09-27",
+    "file": "notes/lanes/LANE_C_ARITHMETIC.md"
+   },
+   {
+    "anchor": "## Round 8 (2026-09-27) — C39–C42",
+    "commit": "ed797774",
+    "date": "2026-09-27",
+    "file": "notes/lanes/LANE_C_ARITHMETIC.md"
+   }
+  ]
+ },
+ "Q.mirror_4_the_one_equation_at_m4": {
+  "asks": "(Mirror-4): at M = 4 and theta = 0, for every S = kappa/S in mu_n with |S| = N - 2, kappa^2 = -x and Q_3 != 0, is Q_0(x) l'(Q_3) != Q_3(x) l'(Q_0) in Z[zeta]? This is (Core_2) on the inversion-fixed codewords at the level where a single equation protects it. Predicted place of failure if (Core_2) fails: (64, 4), theta = 0, on a mirror-invariant set (2 binom(32,15) sets per line); also sets with Q_3 identically zero and Q_1 != 0.",
+  "buys": "(Core_2) on the inversion-fixed stratum at M = 4; with time reversal both candidate parameters are real up to one root of unity, so it is one real inequality per embedding",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.fusion_lemma_and_the_inversion_row_count"
+   },
+   {
+    "kind": "about",
+    "to": "Q.core2"
+   }
+  ],
+  "provenance": [
+   {
+    "anchor": "### G48. My idea toward (Core₂)",
+    "commit": "91475d19",
+    "date": "2026-09-27",
+    "file": "notes/lanes/LANE_G_GEOMETRY.md"
+   },
+   {
+    "anchor": "### G55. Most promising ideas and directions",
+    "commit": "ed797774",
+    "date": "2026-09-27",
+    "file": "notes/lanes/LANE_G_GEOMETRY.md"
+   }
+  ]
  },
  "Q.mixed_stratum_reopens_the_answer_point": {
   "about": [
@@ -1598,6 +2009,40 @@
   ],
   "settled_by": "the conjunction of Q.keystone and Q.tiv at that one instance. The octave theorem says eps* = 2^-128 over a sub-2^256 field is exactly the ratio making the undecided band ONE OCTAVE wide, so there is exactly one power of two inside it. STATUS 2026-10-18 (framework 392; closing-proof assembly 6): read at the deployed instance, '(256, 1/2) at rung 2' is the rung-8192 bracket (level 256 carries rung ceil(a/4096) = 2), and rung 8192 is attacked at BLS12-381 (M.star_prime_distinctness_at_bls12_381); at the deployed answer rung 8193 a one-class line descends to level 256 at RUNG THREE (125-subsets, two window minors; M.answer_rung_level_ladder, K.coding.the_deployed_answer_rung_is_rung_three_at_level_256). The open statement at deployed scale is (RB) (Q.rb_non_clique_bad_parameters). Whether the August standalone n = 256 instance is decided is not re-examined there."
  },
+ "Q.na2_smallest_alias_instance": {
+  "asks": "(NA_2) at (M_1, e) = (4, 2): are the only 8-subsets T of mu_512 with no full mu_4-coset satisfying e_3(T)e_2(T^-1) = e_2(T)e_1(T^-1) and e_3(T)e_3(T^-1) = e_1(T)e_1(T^-1) in F_r those for which both hold in Z[zeta_512]? It lives at conductor 512, above the last effective gate, so gate-transfer cannot prove it even in principle: a finite polygon-only computation (order 2^47) or a hypothesis. Its window sub-stratum is closed.",
+  "buys": "(Rank_2) over F_r at the first instance, by (Rank_2)<0> + (NA_2)",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.gr_r_stratified_and_rank_two_over_f_r"
+   },
+   {
+    "kind": "about",
+    "to": "M.window_gate_for_window_degenerate_sets"
+   }
+  ],
+  "provenance": [
+   {
+    "anchor": "## C7. Open statements in sharpest form",
+    "commit": "2e1b9f55",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_C_ARITHMETIC.md"
+   },
+   {
+    "anchor": "## C8. Insight and directions",
+    "commit": "2e1b9f55",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_C_ARITHMETIC.md"
+   },
+   {
+    "anchor": "## C11. The window stratum",
+    "commit": "e1229a20",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_C_ARITHMETIC.md"
+   }
+  ]
+ },
  "Q.no_accident_in_characteristic_zero": {
   "about": [
    "O.close_codeword",
@@ -1745,6 +2190,44 @@
   ],
   "settled_by": "a proof that the 4.(...) terms of the true lift correct the naive lift's carries exactly off antipodal and three-pair configurations (framework section 194, 'what it gives'). STATUS 2026-10-14 (framework sections 194-205, 222): margins v(2 deltaPsi) - 2 v(Psi) >= 48 at 64 and >= 16 at 128 on every collision-free fold tested; the exception list is explicit (section 199); the route 'every zero at a level at most the finest chord' (conjecture H) is refuted (M.zero_confinement_conjecture_H); no zero between the circles was found in any datum."
  },
+ "Q.odd_phase_termination": {
+  "asks": "For an odd prime p, is there no set S of Z/p^m with |S| >= 3 and e_3(S) = 0 in F_p[Z/p^m]? With the jet principle this gives a four-line proof of safety(3) on cyclic p-groups (and the same two lines at every rung and every abelian p-group). Exhaustive at N = 9, 27 (|S| <= 8), 25 (<= 7), 49 (<= 5), 13000 random sets to size 30; proved at level 1 (all p) and level 2 (p = 5, 7) by the digit system. At p = 2 silent sets exist at every rung.",
+  "buys": "safety(j) at every rung on odd prime-power conductors without energy bounds or pattern lists, and a precise reason why 2 is the hard prime",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.jet_principle_and_frobenius_descent_of_silence"
+   },
+   {
+    "kind": "about",
+    "to": "M.silence_digit_system"
+   },
+   {
+    "kind": "about",
+    "to": "Q.safety_j"
+   }
+  ],
+  "provenance": [
+   {
+    "anchor": "## 87. THE SELF-SIMILARITY LEMMA, IN ITS TRUE FORM",
+    "commit": "863f83b7",
+    "date": "2026-09-05",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   },
+   {
+    "anchor": "## 90. SILENCE IS A DIGIT SYSTEM",
+    "commit": "884e57b1",
+    "date": "2026-09-05",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   },
+   {
+    "anchor": "## 93. SILENCE AT `p = 2` EXISTS AT EVERY RUNG",
+    "commit": "86df7e95",
+    "date": "2026-09-05",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ]
+ },
  "Q.odd_run_square_root_cancellation": {
   "about": [
    "M.odd_run_character_sum",
@@ -1788,6 +2271,12 @@
   ],
   "asks": "How many affine orbits does the locus L_32 = {V subset Z/32 : e_3(V) = 0 in F_2[y]/(y^32 - 1)} have, and is every orbit an antipodal wall pair or a decimation of a smaller locus? L_8 is exactly one orbit (the wall pair); L_16 is four, containing the wall pair and 2.L_8 plus two orbits not yet identified.",
   "buys": "It decides whether the two-digit binding statement is a theorem or a census. If the orbit count stays small and every orbit is a wall pair or a decimation, the decimation induction closes (2D) parametrically; if it grows with h, (2D) likely has no parametric proof and stays conductor-by-conductor. The note calls it the single most informative number in the plan.",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.locus_L_h"
+   }
+  ],
   "killed_by": "00ab2219",
   "provenance": [
    {
@@ -1801,6 +2290,28 @@
   "standing": "SUPERSEDED",
   "superseded_by": "K.crystalline.the_locus_generation_conjecture_is_false_at_32",
   "why_closed": "ANSWERED 2026-09-12, commit 00ab2219. |L_32| = 656 in 16 affine orbits, and 11 of the 16 are neither an antipodal wall pair nor a decimation of L_16. The question named its own criterion and both halves fail: the orbit count GREW (1, 4, 16 at h = 8, 16, 32, i.e. 4^(k-3)) and the new orbits are the majority. So the generation conjecture is refuted and (2D) is a CENSUS, conductor by conductor, not a theorem. (2D) itself still holds at h = 32, by sixteen orbit checks. Method used: exhaustive Gray-code walk over all 2^32 subsets with an O(1) update of (e_1,e_2,e_3) in C, then re-verified in stdlib Python by experiments/ns1003ds_locus32.py."
+ },
+ "Q.pade_block_plus_defect_law": {
+  "asks": "For M the primitive period of a split locator Lambda_T on mu_n, is (Pade block size of Lambda_T) + def_M(T) <= M - 1? Suggested split: a filter of degree q annihilating a window must have q >= def_M(T), and no gap is longer than M - 1. Both equality cases (full coset; coset minus a hole) are tight.",
+  "buys": "a linear-complexity form of the excess law that an induction down the fold tower can carry",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.excess_is_a_pade_block_and_the_three_roles_of_z2"
+   },
+   {
+    "kind": "about",
+    "to": "M.pade_uniqueness_and_the_fibre_theorem"
+   }
+  ],
+  "provenance": [
+   {
+    "anchor": "## I16. The excess is a Padé block",
+    "commit": "02508f7c",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_I_CODING.md"
+   }
+  ]
  },
  "Q.pair_statement_above_the_horizon": {
   "about": [
@@ -1892,6 +2403,35 @@
    }
   ],
   "settled_by": "a proof of the finite identity in the group ring of roots of unity two rungs down, mod 2, in the variables c_l (eta_l = B_l(zeta_n + c_l^2), c_i = zeta_{n/2}^{-(k_i - 1)/4}); termwise the hole-chord form 8G = u(A calA - B calB) shows the mirror-times-square shape, so the statement is that calA/calB is, to leading order, B/A times a square times an even-channel unit. STATUS 2026-10-10: reality gives only c(r_j) = 1/r_j; framework section 71 shows chirality (a conjugation eigenspace of dimension n/8 + 1) does not force it, so it is an extra fact. Measured in every sample at levels 32, 64, 128 (o026gt claim 5)."
+ },
+ "Q.pencil_pierced_family_lies_in_few_classes": {
+  "asks": "(S1, quantitative; SPLIT''') Is every pencil's pierced family at rung 8193 contained in at most 14 periodic-plus-defect classes, up to a census below 2^124? (The largest class has C(128,62) ~ 2^124.2 sets and the budget is 2^128.)",
+  "buys": "the safety half on the integral side, fibre-free and symmetric in the two words",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.pencils_on_a_class_theorem"
+   },
+   {
+    "kind": "about",
+    "to": "Q.rb_non_clique_bad_parameters"
+   }
+  ],
+  "provenance": [
+   {
+    "anchor": "## 123. THE PENCILS `[P]`+`[D]`",
+    "commit": "2ba74b74",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   },
+   {
+    "anchor": "## 124. PENCILS ON A CLASS, CLASSIFIED",
+    "commit": "9f73ede4",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "settled_by": "superseded as the operative target by the closing assembly's (RB) = L1 + L2 + L3 (2026-10-18), which counts the clique layer exactly and asks the rest"
  },
  "Q.per_level_lemma_first_turn": {
   "about": [
@@ -2562,6 +3102,28 @@
   "settled_by": "STATUS 2026-10-16 (framework §272, §279, §305): for pair-free E in mu_{2^K} the four extreme records e_1, e_2, e_{e-2}, e_{e-1} are nonzero at every conductor (M.pair_free_extreme_layers_nonvanishing); exhaustively no record vanishes for pair-free |E| <= 8 at conductor 32 (M.no_pair_free_zero_record_at_conductor_32, o026sx); e_3 is a pi-unit when |E| = 3 mod 4 and a zero of e_3 descends to a ratio of records, not a smaller zero (M.third_record_unit_and_zero_descent; its conductor <= 32 census o026sy is not in the repository). Middle layers 3 <= j <= e - 3 remain open.  STATUS 2026-10-12 (ANTIPODAL_POSITIVITY, 1e5d4b63; its '(K1)' is this question, not Q.keystone.K1): the radix one-tick law (M.one_tick_law); exhaustive non-vanishing at h = 8 with cancellations only inside 3-term radix expansions (M.pair_free_record_cancellation_census); routes ranked: positivity of the butterfly pair (P, Q) by induction across folds (template: the sigma-convexity proof), the exchange lemma (Q.exchange_lemma_shortest_swap), reflection inheritance on the middle layer, and a Cartwright-type sampling bound combined with the fold's arithmetic (archimedean input alone fails: K.cyclotomic.archimedean_positivity_cannot_prove_record_nonvanishing). Field form at a prize prime: Q.asymmetric_gauge_odd_window.",
   "what_would_settle_it": "an endgame at |A| >= 5, where both equations of the split are trinomials. The mass bound generalises (|T| <= C(j) with C(j) independent of h, empirically about 8, 24, 45, 80 at j = 3,4,5,6); for j = 4 the ground left is (4,4) at mass 8 -- nothing at h = 16 by exhaustive search -- and masses 10, 11, 16 up to C(4)"
  },
+ "Q.second_structural_collapse_of_twist_gamma": {
+  "asks": "On the level-2 structured line the twist certificate-to-gamma collapse is structural and its primary term is the sheet Z/2 (shift by n/2 on T u {hole}), which caps multiplicity at 2; a second structural collapse, not a 2-group, produces the odd multiplicities 3, 5, 7 at (32,16,3). What is it, and how does the multiplicity grow with n' (1.000, 1.335 at n' = 8, 16)?",
+  "buys": "the twist gamma-count at n' = 128 from the certificate count, which on the two-point trend decides whether rung 8193 is safe",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.sheet_collapse_of_twist_certificates"
+   },
+   {
+    "kind": "about",
+    "to": "Q.gamma_collision_residue"
+   }
+  ],
+  "provenance": [
+   {
+    "anchor": "## 44. The cert→γ collapse is STRUCTURAL",
+    "commit": "a71531e8",
+    "date": "2026-09-21",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   }
+  ]
+ },
  "Q.seed_excess_bound": {
   "about": [
    "O.refl_seed",
@@ -2632,6 +3194,92 @@
   ],
   "settled_by": "a proof of (W*) for all p, or of (ET) directly. STATUS 2026-10-11: (W*) holds [T] on all 315 seed representatives at 64 and 7,500 sampled certificates at 128, exhaustively for two pairs (7,168 at 64, 177,152 at 128); two pairs: the same-handed half is proved given (K) (M27), the opposite-handed half reduces to one F_2 cell -- column ord M of Theta, [T] 0 at every tie computed (M29); the mixed wall (R) is proved in the carry-free model (M26) and rests on (T194^2) in the true ring; three pairs and uniformity in N open (the corner route gives only v(G) <= v(Delta_full) + (p - e) n/2). The framework notes keep (ET)/(W*) open through 2026-10-18. STATUS 2026-10-12 (KUMMER_TRACE_POINT_FORM section 27.8): the (W*) inequality holds on kinks with a least odd offset o* <= n/2 (M.half_turn_parity_lemma); the birth-level excess passes 2n - 16 from eleven points on (184 at (64, 11), >= 344 at (128, 27)), so the uniform lift cap u <= n + 4 is refuted (M.lift_part_order_bound closed) and only a birth bound linear in n is hoped for: (U_lin) u <= c n on half-byte seeds (M.lift_part_linear_birth_bound); the skeleton half is <= 2n - 36 wherever the uniform law is proved (M.uniform_law_W_even); u = 0 on byte-aligned skeletons [T].  STATUS 2026-10-11..13 (framework sections 176-213): the orientation-free part of (ET) is PROVED in the square-wave model for one- and two-pair openings and every N (M.moment_formula_for_tied_openings: an even tie lands at e + its unique cheapest odd square-wave moment, < n resp. < 2n); u = 0 on odd ties (M.odd_tie_law, given (D)); link (D) proved for two- and three-pair seven-point seeds and, as an identity, for three-single seeds of every N (M.link_D_affine_plane_identity); (W*) at two-pair seeds is a characteristic-2 power-series inequality ord F_0(S) <= ord M_0 + n/2 at an O-M tie (section 198 addendum) and, in fold form, the tie cap (M.tie_lemma_half_turn_cap); its root-approximation base is open (M.root_approximation_at_the_seed_level). Maximal chiral configurations at 128 have birth excess 208 = 13n/8 (N = 31)."
  },
+ "Q.self_pierced_twists_are_finer_aligned_A1_prime": {
+  "asks": "(A1') of round note 138/144: is every coset-free U in mu_n with |U| = qM, q < M, whose polyphase matrix [u_{kappa + jM}] has rank <= q, a level-k union (2^k q sub-cosets of mu_{M/2^k}) up to f(q) points? NOT the fold clock's (A1) of the closing assembly's L1 (a rank-drop reading); same letter, different statement.",
+  "buys": "closes the sporadic self-pierced twists on the ring side of the census-bearing pencils",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.self_piercing_lacunary_criterion"
+   },
+   {
+    "kind": "about",
+    "to": "M.level_k_twists_and_polyphase_self_piercing"
+   }
+  ],
+  "provenance": [
+   {
+    "anchor": "## 138. THE SELF-PIERCED TWISTS ARE THE FINER LAYER",
+    "commit": "5fea03f1",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   },
+   {
+    "anchor": "## 144. THE DEEPER LEVELS AND THE POLYPHASE FORM",
+    "commit": "298277c6",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "settled_by": "open; the level-k unions show the conclusion cannot be mu_M-symmetry; random sets have rank q + 1; Lam-Leung applies coordinatewise once the dependency coefficients are known cyclotomic"
+ },
+ "Q.sheet_exchange_base_case_forces_a_fibre": {
+  "asks": "Base case d = 0 of the sheet-exchange induction: if E_+ (M points) equals its reflection in the bisector of every pair of fibre-mates of A_-, up to a set periodic under their quotient, is E_+ a full fibre? One set of M points; a core at (32,4) or (64,8) with M points on one sheet that are not a fibre refutes it.",
+  "buys": "the base case of a route to (Core_2) whose only characteristic-zero input is Lemma U",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.sheet_exchange_base_case_and_fibre_coincidences"
+   },
+   {
+    "kind": "about",
+    "to": "Q.core2"
+   }
+  ],
+  "provenance": [
+   {
+    "anchor": "### C36. An idea toward (Core₂): sheet exchange, fibre coincidences, Lemma U",
+    "commit": "91475d19",
+    "date": "2026-09-27",
+    "file": "notes/lanes/LANE_C_ARITHMETIC.md"
+   },
+   {
+    "anchor": "### C42. Most promising ideas and directions",
+    "commit": "ed797774",
+    "date": "2026-09-27",
+    "file": "notes/lanes/LANE_C_ARITHMETIC.md"
+   }
+  ]
+ },
+ "Q.split_completely_split_members_of_a_two_generated_module": {
+  "asks": "(SPLIT) For a two-generated module {A u_1 + B u_2} of degree-t polynomials with gcd(u_1, u_2) = 1, how many monic members split completely over mu_n with simple roots, counted by the predicted-slot functional? Is the extremal module {A(X^t - eps) + B X^{a-M}}? Equivalently (round note 122): which binary forms of degree t + a - 2 have more than 2^A cyclotomic Waring decompositions of length t?",
+  "buys": "the x^k-line form of the safety half, stated from the line's side (the descents all start from the set)",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.piercing_is_a_linear_recurrence"
+   },
+   {
+    "kind": "about",
+    "to": "M.piercing_is_a_cyclotomic_waring_decomposition"
+   }
+  ],
+  "provenance": [
+   {
+    "anchor": "## 121. THE CULPRIT, AND THE ANNIHILATOR MODULE",
+    "commit": "a3ebd17d",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   },
+   {
+    "anchor": "## 122. TARGETING (SPLIT)",
+    "commit": "6d7e4ae1",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "settled_by": "superseded in scope by the pencil statement (round note 123) and then by (RB); the module form remains the cleanest single-line target"
+ },
  "Q.sr_square_root_lemma": {
   "about": [
    "O.true_horizon_minor",
@@ -2681,6 +3329,28 @@
   ],
   "settled_by": "OPEN [C]. Measured in the conductor-32 model of level 256 with room off the exact zero set (M.sr_measured_in_the_level256_model: nonzero fibres < 0.06 sqrt|Z|; the zero fibre at s = 2 mod 4 is an exact virtual-pairing family killed by the second minor), so it must be stated off Z^ex; at level 256 the field content is one equation on ~2^243 sets (c <= 4.4) plus common accidents of both minors (2^-260 random). It is framework 367's square-root bound for one polynomial on a Boolean slice, needed once per minor, uniformly in N. Closed routes: sign-layer anti-concentration and moments (K.coding.sign_layer_anticoncentration_cannot_supply_sr). The (L3) of the closing-proof assembly for one-class lines."
  },
+ "Q.stab_every_certificate_is_a_fixed_point": {
+  "asks": "(Stab): is every close codeword in characteristic zero fixed by a non-trivial element of the symmetry group of its word (rotations, reflections, octave maps s -> zeta^c s^k on set and coefficients)? First test, no new engine run: the stabiliser of every core (not set) at the base level on the theta = 0 line at n = 16, 32. One core in Z[zeta] with trivial stabiliser refutes it.",
+  "buys": "either the structure theorem as a list of fixed loci, or proof that the base needs an arithmetic explanation",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "K.coding.symmetry_and_induction_explain_families_not_dense_cores"
+   },
+   {
+    "kind": "about",
+    "to": "Q.symmetry_conjecture_I"
+   }
+  ],
+  "provenance": [
+   {
+    "anchor": "## R24. Round 8 (2026-09-27)",
+    "commit": "ed797774",
+    "date": "2026-09-27",
+    "file": "notes/lanes/LANE_R_REVIEW.md"
+   }
+  ]
+ },
  "Q.star_prime_ternary_lattice": {
   "about": [
    "O.TIV",
@@ -2722,6 +3392,28 @@
    }
   ],
   "settled_by": "one exact box enumeration (~2^55 nodes; a rigorous Hoelder cut brings it to ~2^39, orthocentre 214; resumable run in notes/o026_scripts/star/, started 2026-09-20, result not banked); expected count 2^-61. STATUS 2026-10-18 (closing-proof assembly, c845895d): ANSWERED at BLS12-381 -- the exact enumeration finished on 2026-09-24, COMPLETE (145,534 jobs, ~2^41.3 nodes, Hoelder cut + BKZ-60 basis), no nonzero vector in the box; banked by harness o026tx (M.star_prime_distinctness_at_bls12_381). The corpus, STATE and PRIZE_GRAPH lagged the finished run. BN254 needs its own run (same code, the BN254 lattice; Q.bn254_rung_8193_attack_candidate)."
+ },
+ "Q.step_b2_as_a_power_sum_statement": {
+  "asks": "Can (Step B-2) be reformulated as a statement about power sums of the pair parts (degree one in the points)? As an incidence count among subset-product record ratios it is degree 2c in the points, does not descend one fold and is out of the floor's reach by about 63x in the exponent; as a count of layer-1 label sets it transfers for free; with arbitrary pencil base points it belongs to (IB'').",
+  "buys": "Step B over F_r from the gate, with no (GR_r) clause for it",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.step_b2_gap_in_bits"
+   },
+   {
+    "kind": "about",
+    "to": "M.floor_audit_reach_index_and_the_degree_wall"
+   }
+  ],
+  "provenance": [
+   {
+    "anchor": "## C12. The floor audit",
+    "commit": "4d67c722",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_C_ARITHMETIC.md"
+   }
+  ]
  },
  "Q.stickelberger_for_boolean_layers": {
   "asks": "Is there a duplication (Davenport-Hasse-type) formula for the layer-j Boolean sums S_j(lambda) = sum_s psi(lambda e_j(T_s)) with j >= 3, and a Stickelberger-type digit-sum formula for their p-adic valuation -- an exact passage from the polygon's 2-adic digits to p-adic values beyond layer 2?",
@@ -2792,6 +3484,28 @@
   ],
   "settled_by": "a mechanism for the one bit. Two competing proposals, both unproved: the mirror pairs character k with -k and a deep-hole modulus sees only self-paired characters (Lane A, proved for constant bulk modulus by Lemma M); or the index is bounded by the number of centres of the word (Lane C, (Bit)). They agree at rate 1/2 and differ at rate 1/4 -- a test between them. No lane explains why index 4 never occurs."
  },
+ "Q.tanh_additivity_has_no_off_pole_solution": {
+  "asks": "For p' >= 3, does the tanh-additivity tanh(sum artanh s_i) = sum s_i with s_i = cos(theta_i - psi/2)/cos(psi/2), over a pair-free phi_c-symmetric subset of mu_n (theta_i odd multiples of pi/n), have no solution with cos(psi/2) != 0? Exact at n = 16, 32: every certificate with p' >= 3 has c = -x (7981 of 55310; 21 of 138).",
+  "buys": "clause (ii) at M = 2: (2) splits S, two orbits are impossible, the pole is the reflection stratum",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.m2_extra_row_is_281a_and_the_rank_condition_is_tanh_additive"
+   },
+   {
+    "kind": "about",
+    "to": "Q.emergent_symmetry_necessity"
+   }
+  ],
+  "provenance": [
+   {
+    "anchor": "## 70. Clause (ii) at `M = 2` in closed form",
+    "commit": "d8fdd917",
+    "date": "2026-09-25",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   }
+  ]
+ },
  "Q.the_corner_diagonal_clause": {
   "about": [
    "M.corner_valuation_splits_into_three",
@@ -2801,6 +3515,12 @@
   ],
   "asks": "Which reading of section 114's diagonal clause is right, and does the diagonal law survive? L14's table agrees with the off-diagonal law h + 2^b + 2^min(a,b) - 6 on all 21 cells in its regime but disagrees with the diagonal clause \"one 2^a - 2 deeper\" on 5 of 8 cells: (k,a,b) = (4,3,3) measured 24 vs 32, (5,3,3) 40 vs 48, (5,4,4) 64 vs 72, (6,5,5) 154 vs 152, (7,6,6) 314 vs 312. Four of the five are a = b = k-1, the edge of the family.",
   "buys": "The diagonal is where the deepest corner values live, so it is where any bound on the corner maximum is decided. Until it is settled, the diagonal cells of the residual corner rest on two incompatible numbers.",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.corner_valuation_splits_into_three"
+   }
+  ],
   "provenance": [
    {
     "anchor": "Four of the five are `a = b = k−1`, the edge of the family. This is flagged for **reconciliation,",
@@ -2956,6 +3676,12 @@
   ],
   "asks": "Compute v(e_r(g)) for g = {1 - zeta^c : c in T}, T fold-injective. This is the whole gap between the g-expansion route's measured 99 per cent ceiling and what it actually delivers. The factors have explicitly graded valuations v(1 - zeta^c) = 2^{v_2(c)}, so the object is far more structured than the record itself, and its second digit is already derived on the all-odd stratum from the cyclotomic units.",
   "buys": "Closes about 99 per cent of layers for the valuation, against the r-star theorem's 77 per cent, and does so on an object whose factors are explicitly graded. The literature verdict is attached: the exact question is an upper bound on the 2-adic valuation of a cyclotomic integer indexed by an ANTIPODAL TRANSVERSAL, and it is not in the literature -- Lam-Leung is complete only at v = infinity, Littlewood factorisation needs a full orbit rather than a transversal, small-norm results are archimedean, and Stickelberger, Ax-Katz, McEliece, Adolphson-Sperber and Newton polygons all bound valuations from BELOW. What is wanted is a quantitative Lam-Leung for transversals.",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "K.padic.the_g_expansion_ceiling_is_one_sub_problem"
+   }
+  ],
   "provenance": [
    {
     "commit": "3cd10577",
@@ -3021,6 +3747,28 @@
    }
   ],
   "settled_by": "classifying the vanishing patterns of Phi_7 -- equivalently Theta5.2's finite lattice problem: no lattice Lambda in Z^7 generated by box vectors, free of every e_l - e_i, carries a deep-hole or linked vector for every one of the 21 pairs. STATUS 2026-10-04 (later): Phi_7 is now computed exactly (draft 99, 21788e8d: 442,514 monomials in the box [-4,4]^7, l1-norm 3*2^26, every exponent sum 2 mod 4; no single small relation kills it, the antipodal pair collapsing it to 25,806 monomials, the merge rule). Rank one and rank two are proved for seven pairs (Theta5.3, Theta5.6 by support counting), so every sporadic family has rank >= 3; the near-certificates lie on a rank-four lattice family (Theta5.6' correction); rank three is open, ranks four-five beyond conductor 128 and six-seven below the index bound remain -- a finite problem in the merged coefficients. Quantitative form proposed (Theta10): v(G'') <= v(product of the merge divisors) + B, a 2-adic Lojasiewicz inequality with exponent one; the digit bound d_max(n_1) is finite per n_1 (Lucas L19) but unproved without exception. STATUS 2026-10-06 (Θ75.4, Θ77.4, Θ82, Θ115): a type with a free coordinate or a loose pair has only degenerate vanishing patterns (the antipodal witness, by induction from n_1 - 2, hole proviso); a type whose short relations are all uncharged never vanishes (top harmonic = pair correlation, M.uncharged_top_harmonic); a linked pair e_j + 3e_l of nontrivial character is loose and of trivial character reduces to F_inf of the other n_1 - 2 points (M.linked_pair_reduces_to_f_inf). The residue is the rigid types with a charged relation: Q.deep_face_forms_nonvanish. STATUS 2026-10-10 (framework sections 126-127): coincident points x_a = x_b are inadmissible but NOT zeros of Phi_5, Phi_7 (20/20); a float check of the simplest positive-dimensional cosets (128 rotation cosets x_2 = zeta_128^c x_1, 128 sum-type cosets x_2 = zeta_128^c/x_1, two-pair rotation cosets) finds only the antipodal ones in V(Phi_5) and V(Phi_7); higher-dimensional relations untested. The merge rule is now M.antipodal_merge_rule.  STATUS 2026-10-04/05 (theorems Θ11.6-Θ60, banked 2026-10-19 by B8): closed shapes -- two-block families vanish only on merge components (Kronecker), block-balanced lattices with a pair or two singleton blocks, same-sign 4+3 and 3+3+1 at seven points, rank-one lattices (K.cyclotomic.merge_rigidity_is_proved_for_block_balanced_and_two_block_families). Retracted on the way (Θ18.6): the mu_16 reduction of block points as a general linked-lattice theorem, 'Klein-free => receded factors nonzero' (M.klein_free_receded_factors_nonvanish), and the slicing-coverage dichotomy merge-or-block-balanced (a merge-free linked flat c = (1,1,2,2,4,4,5) exists, not K_n-realisable). Named residue: the realisable killed-flat lemma (either block-balanced, or a surviving face direction, or a 4v violating the augmentation lemma), which needs factor-specific cyclotomic balance and the next coefficient on each exceptional balance. The slicing induction is unconditional at seven points (Θ29.2, base (Core_2)_5); Θ60.2 conjectures no positive-dimensional torsion coset in Z(G''_{n_1}) for n_1 >= 7 -- read literally false (two disjoint antipodal pairs reduce Phi_7 to Phi_3 = 0), intended as 'none meeting the admissible set'. STATUS 2026-10-12 (KUMMER_TRACE_POINT_FORM): the degenerate patterns are explained in two lines by the hole form -- the Cayley factors of an antipodal pair multiply to 1 and the window is blind to it, so G(X u {x, -x}) = -(x^2 + x^{-2})^2 G(X); in one variable the exact zeros are the cyclotomic factors (x^m + 1)^{e_m} of B_J with e_m = 2, 1, 0, 0 for s = 1, 3, 5, > 5 singles [T] (lower bound [P]); the only-if at s >= 5 is (Core_2) for s points (M.antipodal_pair_cyclotomic_multiplicity)."
+ },
+ "Q.we_count_partial_design_rank": {
+  "asks": "(WE-count) in the open range 3w/2 < k <= 2w: is the number of weighted relation tuples on k distinct nodes of mu_n at most C_w n^w for zeta-entangled weights? Equivalently, a rank bound for the system {(1_{A_i} - 1_{A_1}) x^j} when the w-sets overlap in at most (w-1)/2 points. Proved: n^{ceil(3w/2)}; heuristic (n/w)^2.",
+  "buys": "the Halasz route to (GR_r) as a count, with no gate",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.we_count_pencil_prony_and_harmonic_quadruples"
+   },
+   {
+    "kind": "about",
+    "to": "M.gate_and_halasz_are_one_method_at_two_dual_groups"
+   }
+  ],
+  "provenance": [
+   {
+    "anchor": "## C22. (WE) made precise",
+    "commit": "b6cf218b",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_C_ARITHMETIC.md"
+   }
+  ]
  },
  "Q.weighted_lam_leung_blaschke_rigidity": {
   "about": [

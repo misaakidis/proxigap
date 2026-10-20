@@ -149,6 +149,54 @@
   "verified_how": "386-D, by per-size Markov with budgets proportional to C(128,f)2^f",
   "why_closed": "TRUE and verified, but it leads nowhere for the question actually asked. The prize intends reading A -- a GIVEN field (K.coding.the_prize_intends_reading_A) -- and LANDING_DIGITAL retires prime-counting Markov arguments outright: they say NOTHING about a NAMED prime. Cite it freely as a density result; never build the safety argument on it."
  },
+ "K.coding.a_fri_round_is_a_line_and_delta_star_is_its_soundness_parameter": {
+  "concepts": [
+   "C.fold"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.delta_star_as_a_right_triangle"
+   },
+   {
+    "fence": "bits per query in deployed FRI",
+    "kind": "kin",
+    "to": "M.lit.stwo_bits_per_query"
+   },
+   {
+    "fence": "an unpaired zero survives exactly one challenge",
+    "kind": "kin",
+    "to": "M.fri_fold_zero_survives_one_challenge"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.line",
+  "payoff": "the induction across octaves is FRI's own recursion; delta* is the per-round MCA soundness threshold",
+  "provenance": [
+   {
+    "anchor": "## 20. The FRI and AIR polynomials in the image",
+    "commit": "2d7c6c2d",
+    "date": "2026-09-20",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   },
+   {
+    "anchor": "## 20. The FRI/AIR dictionary: a fold round *is* a line",
+    "commit": "32a97a19",
+    "date": "2026-09-20",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "One FRI round f -> f_e + alpha f_o is a line u + gamma w with gamma = alpha in the 2-interleaved code; a cheating prover wins exactly at the line's bad parameters, and an unpaired error is cancelled exactly by alpha = -x. For 2^-128 at rate 1/2 FRI needs 309 queries at unique decoding, 256 at Johnson, 131 at the conjectured delta* = 0.4922, 128 at capacity.",
+  "status": "DERIV",
+  "verified_how": "standard protocol facts; the dictionary is a reading"
+ },
  "K.coding.a_library_bug_claimed_the_wrong_law": {
   "concepts": [
    "C.retraction_ledger",
@@ -525,6 +573,12 @@
    "D.coding",
    "D.combinatorics",
    "D.signal"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "O.wall_pair"
+   }
   ],
   "holds_in": [
    "G.smooth"
@@ -1266,6 +1320,44 @@
   "status": "PROVED",
   "verified_how": "the canonical document states the identification in place and cites the S-lane theorem it re-derives"
  },
+ "K.coding.circle_codes_are_a_customer_not_a_supplier": {
+  "concepts": [
+   "C.certify_absence"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "fence": "the circle STARK paper",
+    "kind": "kin",
+    "to": "L.hlp24_circle_starks"
+   },
+   {
+    "fence": "the fold as the logistic map",
+    "kind": "kin",
+    "to": "M.logistic_chord_doubling"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.line",
+  "payoff": "closes one literature direction and notes that a prize theorem would also cover circle codes",
+  "provenance": [
+   {
+    "anchor": "## I18. The fold as logistic/Chebyshev map",
+    "commit": "b6cf218b",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_I_CODING.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "No proximity-gap, correlated-agreement or list-decoding result for circle or Chebyshev-folded domains goes beyond the domain-agnostic RS results up to Johnson: Circle STARKs prove an isomorphism to RS and carry BCIKS20 over verbatim. Through z = x + iy the circle domain is mu_{2^m} inside F_{p^2}, so a theorem on mu_{2^m} would export to circle codes and nothing pulls back.",
+  "status": "DERIV",
+  "verified_how": "Haboeck-Levit-Papini ePrint 2024/278 opened; search-level negative elsewhere"
+ },
  "K.coding.citation_hazard_split_credit": {
   "concepts": [
    "C.naming_guard"
@@ -1456,6 +1548,44 @@
   "statement": "A law was promoted without a probe and refuted two rounds later -- and the falsifier had been sitting in the coverage table's own branch definition all along. Standing fence: the coverage table is normative, and is to be consulted before any family work.",
   "status": "PROVED",
   "verified_how": "the correction is recorded with the promoting round, the refuting round, and the location of the falsifier"
+ },
+ "K.coding.coordinate_line_extremality_at_rate_half_was_a_modular_accident": {
+  "concepts": [],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.coordinate_line_census_at_rate_half"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "killed_by": "75b550e",
+  "object": "O.line",
+  "payoff": "small-prime scans manufacture fake extremal lines; test integrality before reading a census",
+  "provenance": [
+   {
+    "anchor": "## 110. WHY THE CHAIN STOPS AT COORDINATE LINES",
+    "commit": "8b751318",
+    "date": "2026-09-05",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   },
+   {
+    "anchor": "## 112. THE INTEGRAL/MODULAR DICHOTOMY OF LINES",
+    "commit": "75b550ee",
+    "date": "2026-09-05",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "REFUTED",
+  "statement": "Tombstone: a three-term line at (16, 8, 3) over F_97 with census 5 against the coordinate line's 4 was read as a counterexample to coordinate-line extremality at rate 1/2. Over C those lines pierce nothing and at p >= 1000 their census is <= 1; F_97 is so small that every element has height <= 10.",
+  "status": "PROVED",
+  "verified_how": "retracted the same session by round note 112 (harness o026cv)",
+  "why_closed": "round note 112: the census-5 lines are modular accidents of p = 97"
  },
  "K.coding.corrections_are_forward_linked": {
   "concepts": [
@@ -1665,6 +1795,13 @@
    "D.coding",
    "D.complexity",
    "D.padic"
+  ],
+  "edges": [
+   {
+    "fence": "binding at the ramified place",
+    "kind": "kin",
+    "to": "M.two_digit_binding_2D"
+   }
   ],
   "holds_in": [
    "G.smooth",
@@ -2328,6 +2465,54 @@
   "statement": "The even-split law was probed rather than promoted: a targeted search over exactly what it forbids found 0 of 1,428,051 shadows at h = 32 against about 6,219 expected at the control rate, and 0 of 880,235 at h = 64 against about 977.",
   "status": "MEASURED",
   "verified_how": "the falsifier run, with the control rate priced beside it; still [M], and the calibration against the programme's own record is stated -- two earlier laws died at the first conductor past their evidence base"
+ },
+ "K.coding.every_designable_twist_family_is_a_quadratic_pencil": {
+  "concepts": [
+   "C.monomial_pencil"
+  ],
+  "domains": [
+   "D.coding",
+   "D.alggeom"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.quadratic_pencils_force_twists"
+   },
+   {
+    "kind": "about",
+    "to": "M.locator_spanning_theorem"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "payoff": "what remains on the field side is accidental incidence only ((IB')); structured attacks are enumerated",
+  "provenance": [
+   {
+    "anchor": "## 142. ONE FREE POINT, TWO SILENT RECORDS",
+    "commit": "ebe7abb7",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   },
+   {
+    "anchor": "## 146. THE QUADRATIC PENCILS FORCE TWISTS",
+    "commit": "64cdd6e7",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   },
+   {
+    "anchor": "## 147. THE LOCATOR-SPANNING THEOREM",
+    "commit": "f92cebdc",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "An attacker can force incidences for whole families only three ways: a bigger defect (main family C(128-|A|, 62-|A|), smaller), a correlated line (whole-line, not census), or a quadratic pencil K_phi = q F[Y]_{<=60}, which forces exactly the twists with q | A_c - y B_c. By the locator-spanning theorem a twist forced on any (m+2)-label sub-polygon is forced everywhere, so the list is complete.",
+  "status": "PROVED",
+  "verified_how": "round notes 142(d) (with its [X] corrected by 146), 146(d), 147(b)"
  },
  "K.coding.every_domain_axiom_is_load_bearing": {
   "concepts": [
@@ -3563,6 +3748,46 @@
   "status": "PROVED",
   "verified_how": "explains rather than extends: the classical bounds extract everything the place infinity contains"
  },
+ "K.coding.int_factors_but_the_collapse_cannot_carry_the_proof": {
+  "concepts": [
+   "C.certify_absence"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.sheet_collapse_of_twist_certificates"
+   },
+   {
+    "kind": "about",
+    "to": "M.answer_point_leading_exponent_crossing"
+   },
+   {
+    "kind": "about",
+    "to": "M.gap_theorem_for_augmented_multisets"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.line",
+  "payoff": "tells a safety proof which half to attack: an upper bound on realizing certificates, not a lower bound on coincidences",
+  "provenance": [
+   {
+    "anchor": "## 46. The whole chain as one object",
+    "commit": "e2e42805",
+    "date": "2026-09-21",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Interference gamma = (realizing-certificate count)/(collapse multiplicity), exactly; the count needs an upper bound, the collapse a lower bound (strictly harder: certificates must be shown to coincide). Extrapolated to about 3.2 at n' = 128 the collapse absorbs at most log2 3.2 = 1.68 of the 3.73-bit margin, so the count must carry at least 2.05 bits however the collapse turns out.",
+  "status": "DERIV",
+  "verified_how": "the factorisation and arithmetic on the page; reviewed by the parallel session"
+ },
  "K.coding.interleaving_is_free_for_the_list_in_the_prize_range": {
   "concepts": [
    "C.interleaved_code",
@@ -4298,6 +4523,47 @@
   "status": "PROVED",
   "verified_how": "[L] each verified against the specific version consulted, including 2026-680.pdf for [ABF26]"
  },
+ "K.coding.o2z_has_two_gaps_and_a_field_free_spectral_route": {
+  "concepts": [
+   "C.certify_absence"
+  ],
+  "domains": [
+   "D.coding",
+   "D.signal"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.gap_theorem_for_augmented_multisets"
+   },
+   {
+    "kind": "about",
+    "to": "M.window_spectrum_plateau_and_defect_levels"
+   },
+   {
+    "kind": "about",
+    "to": "M.sharp_descent_and_the_pade_dichotomy"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.line",
+  "payoff": "the one open node of the image note's chain, with its two gaps named and a candidate field-free mechanism for the harder one",
+  "provenance": [
+   {
+    "anchor": "## 47. The two open nodes collapse to one",
+    "commit": "9b8533bb",
+    "date": "2026-09-21",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "(L2b-hi) and (INT) are one statement, (O2Z): a long gap forces periodicity up to a census-free defect. Octave descent proves it only at D empty under (U), leaving two gaps: the overfull case, and E_T -> E_T E_D for a general filtered line. A spectral route may cross the second: cliques are an orthogonal basis of the M-window, so cancelling a plateau M t' needs about t' defects, field-free.",
+  "status": "DERIV",
+  "verified_how": "reviewed by the parallel session (commit with fixes); the route is [C]"
+ },
  "K.coding.octave_explains_the_parameters": {
   "concepts": [
    "C.entropy_census"
@@ -5024,6 +5290,18 @@
    "D.coding",
    "D.lattice",
    "D.complexity"
+  ],
+  "edges": [
+   {
+    "fence": "what a propagation argument can carry",
+    "kind": "kin",
+    "to": "K.method.a_propagation_argument_proves_only_what_it_propagates"
+   },
+   {
+    "fence": "both conclude that the step needs a characteristic-zero input: over the prime field the null sets are accidental and abundant",
+    "kind": "kin",
+    "to": "K.coding.e4_needs_a_characteristic_zero_input"
+   }
   ],
   "holds_in": [
    "G.prize"
@@ -5812,6 +6090,89 @@
   "status": "DERIV",
   "verified_how": "The statement is isolated with its sizes: about 2^251.5 twisted sets, roughly 122 designable incidences, and an expected accident rate of about 2^-3.5. Each of the six techniques is followed to where it stops rather than merely listed."
  },
+ "K.coding.small_field_extras_without_symmetry_exceed_the_q_cubed_rate": {
+  "concepts": [
+   "C.aliasing"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "K.coding.the_twist_test_passes_only_sub_period_extras"
+   },
+   {
+    "kind": "about",
+    "to": "K.coding.e4_needs_a_characteristic_zero_input"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "61373eef",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md",
+    "kind": "COMPUTATION",
+    "measures": "small-field extras by stabiliser type on two level-4 lines",
+    "null": "rate q^-(M-1) times binom(32,12) for trivial stabiliser",
+    "scale": "n = 32, M = 4, six primes 97 .. 577",
+    "verdict": "matches on j = 3; several times above on j = 6, with padding estimated rather than counted"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.line",
+  "payoff": "a calibration of the accident rate by symmetry type; the right test classifies the error support",
+  "provenance": [
+   {
+    "anchor": "## 91. Induction from the singularity along the fold",
+    "commit": "61373eef",
+    "date": "2026-09-27",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Round 7 predicts small-field extras with trivial stabiliser at rate q^-(M-1); on the level-4 line j = 3 (no reflection), rung 4, the extras with no symmetry are 282, 19, 13, 6, 5, 1 at q = 97 to 577 against binom(32,12)/q^3 = 247, 31, 13, 5.1, 2.5, 1.2. On the twist-condition line j = 6 the unpadded count is several times the prediction at the larger primes, unexplained.",
+  "status": "MEASURED",
+  "verified_how": "scratch run stabiliser_types.py; the set, not its error support, classified"
+ },
+ "K.coding.strata_not_lines_are_related_across_octaves": {
+  "concepts": [
+   "C.induction_over_octaves"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.singularity_end_one_coset_plus_free_points"
+   },
+   {
+    "kind": "about",
+    "to": "M.emergent_symmetry_theorem_for_the_remainder_form"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.line",
+  "payoff": "an induction across octaves must carry strata, not lines",
+  "provenance": [
+   {
+    "anchor": "## 62. The unfold, with induction from the singularity",
+    "commit": "8d558f01",
+    "date": "2026-09-25",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "A level-M carrier line unfolds from a level-M/2 line only if its carrier is self-similar, c(x) = c_low(x)(1 + lambda x^{M/2}); a full carrier such as {0,1,2} is not. So the tower of structured lines is not a tower of unfolds: what is related across octaves are the strata (free, pinned, dihedral), not the lines. This is why the old lift of the (16,8,3) line to (32,16,5) could not be reconstructed.",
+  "status": "PROVED",
+  "verified_how": "proof on the page (harness o026dv)"
+ },
  "K.coding.stwo_conjectures_prime_fields_are_different": {
   "concepts": [
    "C.adversarial_judging"
@@ -5927,6 +6288,88 @@
   "status": "PROVED",
   "verified_how": "the normative document files all eighteen with load-bearing / superseded verdicts and the link each serves"
  },
+ "K.coding.symmetry_and_induction_explain_families_not_dense_cores": {
+  "concepts": [
+   "C.certify_absence"
+  ],
+  "domains": [
+   "D.coding",
+   "D.cyclotomic"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "Q.dense_core_law_at_level_two"
+   },
+   {
+    "kind": "about",
+    "to": "Q.symmetry_conjecture_I"
+   },
+   {
+    "kind": "about",
+    "to": "M.close_codewords_two_centres_and_the_stabiliser_surplus"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.close_codeword",
+  "payoff": "names the one place the symmetry-and-induction programme is untested: the dense cores at the base",
+  "provenance": [
+   {
+    "anchor": "## R24. Round 8 (2026-09-27)",
+    "commit": "ed797774",
+    "date": "2026-09-27",
+    "file": "notes/lanes/LANE_R_REVIEW.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Every family with no equation left is explained by a symmetry and an induction: the free stratum by rotation, the reflection stratum and its lifts by reflection with rotation, the singularity by a count. The dense cores of level 2 hold in Z[zeta] with one equation left and no known symmetry of the set, and every sub-period stratum without a reflection is a lift of them.",
+  "status": "DERIV",
+  "verified_how": "reviewer's test of the user's conviction (R24 item 10)"
+ },
+ "K.coding.symmetry_kills_rows_and_the_field_fills_the_rest": {
+  "concepts": [
+   "C.aliasing"
+  ],
+  "domains": [
+   "D.coding",
+   "D.cyclotomic"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.reflection_needs_one_inversion_orbit"
+   },
+   {
+    "kind": "about",
+    "to": "K.coding.superpositions_break_field_freeness"
+   },
+   {
+    "kind": "about",
+    "to": "M.superposition_pin_equation"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.line",
+  "payoff": "why random lines are empty and superposed lines have an excess: the deck group pays for all rows but one, and one generic equation over 5005 blocks is solved about 5005/q times",
+  "provenance": [
+   {
+    "anchor": "## 71. What the superposition test means for the elementary object",
+    "commit": "096012c1",
+    "date": "2026-09-25",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "A rung-a certificate is a - 1 equations. A symmetry of the weights and the wave removes rows; each row left costs 1/q unless it equates roots of unity: free rotation 0 rows, pinned rotation of one atom 1 (field-free), pinned rotation of a superposition 1 (rate 1/q), reflection on one orbit 0, no symmetry a - 1. Random folded lines carry exactly the 5005 cliques; random unfolded lines carry 0.",
+  "status": "DERIV",
+  "verified_how": "row-count table on the page; censuses exact at (32,16,3)"
+ },
  "K.coding.terminal_chain_machine_checked": {
   "concepts": [],
   "domains": [
@@ -5983,6 +6426,58 @@
   "statement": "A self-contained Lean development covers the terminal chain: the prize definitions, T1-T5, 331-A1, the O1/O2 leaves and their compositions into T1/T2, with the Definition-2.8 bridge proved rather than assumed.",
   "status": "THM",
   "verified_how": "terminal-lean, across five review rounds; MuCard/MuSmooth give |mu_256| = 256 and the smoothness witness, Pencil.lean machine-checks T2's engine"
+ },
+ "K.coding.the_16385_candidate_failed_three_independent_ways": {
+  "concepts": [
+   "C.certify_absence"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.answer_point_16385_candidate"
+   },
+   {
+    "kind": "about",
+    "to": "M.specialization_ordering_of_gamma_counts"
+   },
+   {
+    "kind": "about",
+    "to": "M.ground_truth_twist_gammas_and_multiplicities"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.line",
+  "payoff": "a worked example of the corpus's failure modes: an unharnessed closed form, evidence bounding the wrong side, and a leading-term change passed off as a bounded correction",
+  "provenance": [
+   {
+    "anchor": "## 38. Compactness and uniform continuity",
+    "commit": "774eb112",
+    "date": "2026-09-21",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   },
+   {
+    "anchor": "## 39. The candidate refutation is unsupported three ways",
+    "commit": "45a3c370",
+    "date": "2026-09-21",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   },
+   {
+    "anchor": "## 42. Reversal: ground truth at two conductors supports",
+    "commit": "1fd0baae",
+    "date": "2026-09-21",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The candidate refutation a* -> 16385 failed three ways: G28 shipped no harness; its archimedean injectivity evidence bounds the characteristic-0 count from above, while a refutation needs a lower bound over F_r; and its closed form over-counts ground truth (16 against 10 twists at n' = 8, 15968 against 4241 at n' = 16, growing). The mirror stratum is real; only the closed form was wrong.",
+  "status": "PROVED",
+  "verified_how": "ground truth from ns1011 at two conductors, reproduced by two sessions"
  },
  "K.coding.the_answer_point_has_3_8_bits_of_margin_not_33": {
   "concepts": [
@@ -6816,6 +7311,13 @@
    "D.lattice",
    "D.complexity"
   ],
+  "edges": [
+   {
+    "fence": "the same audit verdict in two eras: the descent reaches only coordinate lines",
+    "kind": "kin",
+    "to": "K.coding.the_fold_descent_proves_only_coordinate_lines"
+   }
+  ],
   "holds_in": [
    "G.prize"
   ],
@@ -7103,6 +7605,38 @@
   "status": "PROVED",
   "verified_how": "[L] three families identified with their dates and their motivations as stated by their authors"
  },
+ "K.coding.the_fold_descent_proves_only_coordinate_lines": {
+  "concepts": [
+   "C.fold"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.fold_of_a_line_is_a_conic"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.line",
+  "payoff": "a general-line proof must fold the pair (G_e, G_o) (the interleaved form FRI actually folds) or find a record-side condition the shadow law transports",
+  "provenance": [
+   {
+    "anchor": "## 110. WHY THE CHAIN STOPS AT COORDINATE LINES",
+    "commit": "8b751318",
+    "date": "2026-09-05",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The fold descent (fold the gap, halve the mass, telescope) needs a line at every level, and the fold sends a line to a conic unless the line's word is a monomial. So the descent proves exactly the coordinate lines; the bound for every other line (O2) is a different statement, not a harder instance of the same one.",
+  "status": "PROVED",
+  "verified_how": "from M.fold_of_a_line_is_a_conic"
+ },
  "K.coding.the_fourth_moment_bounds_the_mass_of_a_vanishing_record": {
   "concepts": [
    "C.large_values",
@@ -7145,6 +7679,16 @@
    "D.coding",
    "D.complexity",
    "D.combinatorics"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "O.ladder"
+   },
+   {
+    "kind": "about",
+    "to": "Q.ladder_rungs"
+   }
   ],
   "evidence": [
    {
@@ -7210,6 +7754,82 @@
   "statement": "THE_PROOF's s4 gap condition e_1 = ... = e_{a-1} = 0 is exactly an (G, r, a-1)-useful family in [ABF26] Def C.3's language, and the same object is the moment subset sum problem. Saying so gives the whole s4 normal form a published name in one sentence.",
   "status": "PROVED",
   "verified_how": "[L] Def C.3 read at source, and the moment-subset-sum paper identified on the undigested shelf"
+ },
+ "K.coding.the_gapped_multiple_question_was_asked_refuted_once_and_dropped": {
+  "concepts": [
+   "C.certify_absence"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.minimal_filter_lemma_and_the_cross_degree_bound"
+   },
+   {
+    "kind": "about",
+    "to": "M.fold_descent_for_deconvolution_and_the_tower_filter_lemma"
+   },
+   {
+    "kind": "about",
+    "to": "M.pade_uniqueness_and_the_fibre_theorem"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.line",
+  "payoff": "any deconvolution theorem must admit half-coset unions as exceptions, and a literature remains unsearched",
+  "provenance": [
+   {
+    "anchor": "## S12. Deconvolution / the gapped multiple (§244)",
+    "commit": "5375f68a",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_S_SCOUT.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "O026 109(e) named a bound on gapped multiples of a fixed polynomial by cyclotomic locators as the one theorem the safety side needs; 137(c) restated it with roles reversed (Claim A), and 138(c) refuted that with unions of half-cosets. The general question was never resumed. The lacunary-polynomial literature (Filaseta, Schinzel, Zannier on lacunary factors) is neither cited nor rejected.",
+  "status": "PROVED",
+  "verified_how": "concordance (S12.1-S12.6)"
+ },
+ "K.coding.the_inductive_invariant_is_the_phase_not_the_atom": {
+  "concepts": [
+   "C.induction_over_octaves"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.weighted_wave_harmonics_certificate"
+   },
+   {
+    "kind": "about",
+    "to": "K.coding.strata_not_lines_are_related_across_octaves"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.line",
+  "payoff": "an induction across octaves must carry phases; the question left for the prize is whether some line leaves a single generic row over enough blocks (Step B)",
+  "provenance": [
+   {
+    "anchor": "## 71. What the superposition test means for the elementary object",
+    "commit": "096012c1",
+    "date": "2026-09-25",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The fold transports only the deck-group structure (spectral support mod M) across octaves; reflection and field-freeness belong to one atom at one octave, not to lines. The elementary object is the pair (pole divisor of the weights, circle symmetry preserving it), and a gap has a reason only when the wave is an eigenfunction of that symmetry with matching eigenvalues (the pin).",
+  "status": "DERIV",
+  "verified_how": "the framing on the page, after the superposition test"
  },
  "K.coding.the_interaction_term_is_load_bearing": {
   "concepts": [
@@ -7997,6 +8617,46 @@
   "status": "DERIV",
   "verified_how": "[P] the self-similarity is exact; the RG reading is an identification"
  },
+ "K.coding.the_programme_advances_on_exact_identities": {
+  "concepts": [
+   "C.certify_absence"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.shell_identity_and_shell_blind_macwilliams"
+   },
+   {
+    "kind": "about",
+    "to": "M.gate_and_halasz_are_one_method_at_two_dual_groups"
+   },
+   {
+    "kind": "about",
+    "to": "M.fold_descent_is_restriction_of_scalars"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.line",
+  "payoff": "a working rule for choosing the next attack: look for the exact identity, not a sharper bound",
+  "provenance": [
+   {
+    "anchor": "## I17. Vanishing, not concentration",
+    "commit": "9ad3e52e",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_I_CODING.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Every load-bearing step found so far is an exact identity: the mirror law, Theorem E_k's equality case, the McMillan relation sum eps = N, the norm identity of the fold descent, the L^2 symmetry of 224, the exact subset-product fibre and the shell identity. The gate and Halasz bound; the identities decompose, and only the shell-graded identity shows the fold tower at all.",
+  "status": "DERIV",
+  "verified_how": "reading on the page (I17.4)"
+ },
  "K.coding.the_proof_has_no_bibliography": {
   "concepts": [
    "C.lucas",
@@ -8144,6 +8804,52 @@
   "status": "PROVED",
   "verified_how": "[L] a one-page table, each row checked against the standard source's own definition"
  },
+ "K.coding.the_remainder_form_chain_has_two_open_steps": {
+  "concepts": [
+   "C.certify_absence"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.remainder_form_of_the_certificate"
+   },
+   {
+    "kind": "about",
+    "to": "Q.emergent_symmetry_necessity"
+   },
+   {
+    "kind": "about",
+    "to": "M.superposition_pin_equation"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.line",
+  "payoff": "the image note's map of what is open on the safety side, against the corpus's four open nodes",
+  "provenance": [
+   {
+    "anchor": "## 66. The remainder form",
+    "commit": "237f167f",
+    "date": "2026-09-25",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   },
+   {
+    "anchor": "## 68. The superposition test",
+    "commit": "aa9d8654",
+    "date": "2026-09-25",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "In the remainder-form chain the degree rule, the census given the classification, field-freeness given it, and the leading-exponent crossing are proved; two steps are open: reduce to carrier lines with a two-term twist ((R)/(star)), and necessity of the rotation/reflection classification. Step B and (K) become consequences of the second. Superpositions show step 0 cannot be 'reduce to one atom'.",
+  "status": "DERIV",
+  "verified_how": "the chain on the page"
+ },
  "K.coding.the_route_is_assumption_free_by_repeated_choice": {
   "concepts": [
    "C.certify_absence",
@@ -8278,6 +8984,17 @@
   "domains": [
    "D.coding",
    "D.cyclotomic"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "O.safety"
+   },
+   {
+    "fence": "in TENSION and on different line classes: a general F_p line has no lift, so its safety must be argued field-free; E4 on carrier lines is false over F_97 and F_193, so its proof must use characteristic zero",
+    "kind": "kin",
+    "to": "K.coding.e4_needs_a_characteristic_zero_input"
+   }
   ],
   "holds_in": [
    "G.prize"
@@ -8429,6 +9146,17 @@
    "D.coding",
    "D.combinatorics",
    "D.cyclotomic"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "O.domain"
+   },
+   {
+    "fence": "the single role of the smooth domain",
+    "kind": "kin",
+    "to": "K.coding.a_smooth_domain_can_only_collide_with_itself"
+   }
   ],
   "holds_in": [
    "G.smooth",
@@ -8582,6 +9310,145 @@
   "statement": "The classification is a surgery programme: an index given by the charge residue, three block moves -- lift, packet, parity-coset -- one anomaly-matching lemma per move, and an enumerated base. Two moves are closed and the third has exact counts.",
   "status": "DERIV",
   "verified_how": "the lift move is [T] -- a lifted phase member is dark iff its base is, verified for every twist; the packet move is [T] end to end; the parity-coset counts are [T]. Open in order: connectivity, the sum rule, the quotient bookkeeping, the tower collision, multiset scope"
+ },
+ "K.coding.the_ten_step_chain_ends_in_two_conditions_on_the_prime": {
+  "concepts": [
+   "C.certify_absence"
+  ],
+  "domains": [
+   "D.coding",
+   "D.lattice"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "K.lattice.the_two_counts_as_conditions_on_the_prime"
+   },
+   {
+    "kind": "about",
+    "to": "M.quadratic_pencils_force_twists"
+   },
+   {
+    "kind": "about",
+    "to": "M.star_prime_distinctness_at_bls12_381"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "payoff": "the 09-06 state of the safety half in ten steps; the closing assembly (10-18) is its successor",
+  "provenance": [
+   {
+    "anchor": "## 155. THE CHAIN IN FINAL FORM, WITH THE BUDGET CORRECTED",
+    "commit": "9f4e46bf",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Round note 155's chain: certificates, periodic classes, twists, descent to conductor 256, unaligned sets, forcing, local accident structure and the characteristic-0 count are theorems; the answer point 8193 then rests on two properties of the ideal (r, zeta_256 - g): a short-vector count for the attack and a generalized-weight bound for the safety. The budget is r/2^128 = 2^126.857, not 2^128.",
+  "status": "PROVED",
+  "verified_how": "assembled on the page from round notes 109-154"
+ },
+ "K.coding.the_twist_stratum_is_an_m_equals_two_mechanism": {
+  "concepts": [
+   "C.fold"
+  ],
+  "domains": [
+   "D.coding",
+   "D.cyclotomic"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.paired_phase_identity_and_reflection_closes_only_at_m2"
+   },
+   {
+    "kind": "about",
+    "to": "Q.mixed_stratum_reopens_the_answer_point"
+   },
+   {
+    "kind": "about",
+    "to": "M.dihedral_stratum_outgrows_c1_in_certificates"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.line",
+  "payoff": "the toy lines at (n', m') = (8,3), (16,7) are M = 2 objects; their twist stratum need not exist at the prize rung",
+  "provenance": [
+   {
+    "anchor": "## 63. The open piece closes, negatively",
+    "commit": "d0e3cd20",
+    "date": "2026-09-25",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   },
+   {
+    "anchor": "## 59. The progression/gap distinction for (O2Z)",
+    "commit": "3a746cbd",
+    "date": "2026-09-25",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Pure reflection closes a certificate only at M = 2: at M >= 4 the mirror identity leaves M/2 - 1 phase agreements met only by periodic sets; reflection survives only as a symmetry of a periodic defect. On carrier lines the twist stratum (layer two) is an M = 2 object, and non-clique certificates at the prize rung would be periodic-plus-defect, C_1-shaped. Proved at n = 32; conjecture beyond.",
+  "status": "DERIV",
+  "verified_how": "M = 4 mirror census exact (harness o026dw); the reason proved on the page"
+ },
+ "K.coding.the_twist_test_passes_only_sub_period_extras": {
+  "concepts": [
+   "C.certify_absence"
+  ],
+  "domains": [
+   "D.coding",
+   "D.cyclotomic"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "K.coding.e4_needs_a_characteristic_zero_input"
+   },
+   {
+    "kind": "about",
+    "to": "M.octave_galois_group_is_the_deck_group"
+   },
+   {
+    "kind": "about",
+    "to": "M.horizon_lemma_subperiod_shape"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "934623fe",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md",
+    "kind": "COMPUTATION",
+    "measures": "twist and deck images of every small-field extra certificate",
+    "null": "a structural certificate's twist image is a certificate with the same gamma (on twist-stable lines)",
+    "scale": "n = 32, M = 4, primes 97 .. 577",
+    "verdict": "1208 extras, all pass deck, 37 pass twist, all 37 of sub-period shape"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.line",
+  "payoff": "the Galois twist separates the characteristic-zero census from small-field extras, but filters reduction rather than proving it",
+  "provenance": [
+   {
+    "anchor": "## 89. The barrier and the twist test",
+    "commit": "934623fe",
+    "date": "2026-09-27",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Over F_97 to F_577 the level-4 lines carry 1208 small-field extras beyond the characteristic-zero census; all pass the deck test and 37 pass the Galois twist test. Exactly those 37 have defect_2 <= 1 with twist image a deck rotation (accidents of the base one level down), so the barrier is carried by the other 1171. The twist test is necessary for a structural certificate, not sufficient.",
+  "status": "MEASURED",
+  "verified_how": "six (line, rung) pairs at six primes (harness o026fe; scratch run)"
  },
  "K.coding.the_two_challenges_are_different_questions": {
   "concepts": [
@@ -9351,6 +10218,53 @@
   "status": "PROVED",
   "verified_how": "[L] all three passages read at source"
  },
+ "K.coding.time_reversal_is_the_only_symmetry_that_can_carry_core2": {
+  "concepts": [
+   "C.certify_absence"
+  ],
+  "domains": [
+   "D.coding",
+   "D.cyclotomic"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.time_reversal_fixes_every_close_codeword"
+   },
+   {
+    "kind": "about",
+    "to": "K.coding.e4_needs_a_characteristic_zero_input"
+   },
+   {
+    "kind": "about",
+    "to": "Q.mirror_4_the_one_equation_at_m4"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.close_codeword",
+  "payoff": "names the characteristic-zero input the barrier demands, and a decisive test: the sign of one real minor at (32, 4)",
+  "provenance": [
+   {
+    "anchor": "### G52. The idea: no doublet",
+    "commit": "ed797774",
+    "date": "2026-09-27",
+    "file": "notes/lanes/LANE_G_GEOMETRY.md"
+   },
+   {
+    "anchor": "### G55. Most promising ideas and directions",
+    "commit": "ed797774",
+    "date": "2026-09-27",
+    "file": "notes/lanes/LANE_G_GEOMETRY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Every linear symmetry of the word (rotations, reflections) survives over F_97, where (Core_2) is false and doublets occur. The mirror T (inversion with complex conjugation) fixes every close codeword in characteristic zero and is the one symmetry a finite field lacks. So if symmetry carries a proof of (Core_2), T must: the equations left are real, and the claim is that they do not change sign.",
+  "status": "DERIV",
+  "verified_how": "the argument on the page; the sign was not computed"
+ },
  "K.coding.tiv_is_the_entire_prime_dependence": {
   "concepts": [
    "C.fermat_quotient",
@@ -9400,6 +10314,17 @@
    "D.coding",
    "D.cyclotomic",
    "D.combinatorics"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.toe"
+   },
+   {
+    "fence": "the repair (TOE<=) of the refuted (TOE): a window condition Q + m <= h",
+    "kind": "kin",
+    "to": "M.toe_aliasing_threshold"
+   }
   ],
   "holds_in": [
    "G.smooth",
@@ -9583,6 +10508,13 @@
    "D.coding",
    "D.combinatorics",
    "D.signal"
+  ],
+  "edges": [
+   {
+    "fence": "the affine branch of block rigidity",
+    "kind": "kin",
+    "to": "K.cyclotomic.block_rigidity_is_proved_in_the_affine_branch"
+   }
   ],
   "holds_in": [
    "G.smooth",
@@ -9808,6 +10740,12 @@
   "domains": [
    "D.coding",
    "D.padic"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "C.fold"
+   }
   ],
   "evidence": [
    {
@@ -10039,6 +10977,17 @@
    "D.coding",
    "D.lattice"
   ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "C.merkle_collision"
+   },
+   {
+    "fence": "what a path check authenticates",
+    "kind": "kin",
+    "to": "K.crystalline.the_digit_path_cannot_authenticate_its_own_sibling"
+   }
+  ],
   "evidence": [
    {
     "commit": "7abdeed2",
@@ -10076,6 +11025,13 @@
   "domains": [
    "D.coding",
    "D.complexity"
+  ],
+  "edges": [
+   {
+    "fence": "the fold certified as one polynomial identity at a random point",
+    "kind": "kin",
+    "to": "M.fold_is_a_polynomial_identity"
+   }
   ],
   "object": "O.crystal",
   "payoff": "Stops the 1.3 KB figure from being read as a short unconditional commitment. It is the cost of fold-consistency only. CRYSTALLINE.md already says the FRI commit phase is a randomized shadow of the canonical fold -- the same butterflies, with challenges where crystalline has digits -- so the polynomial route re-derives FRI rather than beating it.",
@@ -10176,6 +11132,61 @@
   "status": "MEASURED",
   "verified_how": "exhaustive enumeration at each prime (draft section 1); not searched: codewords fixed by no reflection, lines with theta != 0."
  },
+ "K.method.a_census_constant_needs_its_power_of_n_prime": {
+  "concepts": [
+   "C.certify_absence"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.layer_weights_and_the_two_step_b_mechanisms"
+   },
+   {
+    "fence": "measurements at small sizes misleading at the prize",
+    "kind": "kin",
+    "to": "K.method.two_sizes_are_not_a_trend"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.line",
+  "payoff": "a standing rule: every census constant carries its power of n', its conductor of verification and a crossover estimate",
+  "provenance": [
+   {
+    "anchor": "## A13. The hub classification re-derived parametrically",
+    "commit": "4d67c722",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_A_ALGEBRA.md"
+   },
+   {
+    "anchor": "## A15. Corrections to A13 called by the §228/§229 review",
+    "commit": "49af28c7",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_A_ALGEBRA.md"
+   },
+   {
+    "anchor": "## S7. Small-conductor extremality: the scaling audit",
+    "commit": "8833598a",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_S_SCOUT.md"
+   },
+   {
+    "anchor": "## S9. STANDING ENTRIES (inherit these)",
+    "commit": "4d67c722",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_S_SCOUT.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "A census constant measured at n'_0 and quoted at n' is safe only if its power of n' is derived. The crossover between the hub (Theta(1)) and constant-term (Theta(n')) mechanisms is n'_x = 44.6, between the campaign's conductors 16, 32, 64 and the prize's 128, so measurements there misled. Two of six census constants were n'^0 by assumption; the prize conductor later settled both.",
+  "status": "PROVED",
+  "verified_how": "the crossover sweep and its review corrections"
+ },
  "K.method.a_commit_said_retracted_while_it_banked": {
   "concepts": [
    "C.naming_guard",
@@ -10220,6 +11231,13 @@
   "domains": [
    "D.coding",
    "D.complexity"
+  ],
+  "edges": [
+   {
+    "fence": "retrieval failures caused by vocabulary",
+    "kind": "kin",
+    "to": "K.method.vocabulary_misses_are_retrieval_failures"
+   }
   ],
   "holds_in": [
    "G.general"
@@ -10467,6 +11485,49 @@
   "status": "PROVED",
   "verified_how": "Judges A-E on the FRI benchmark, the Diamantane note, the transformations survey, the circle transfer and the open-attack bundle; one MAJOR finding (a regime conflation) and errors clustering in the HARSH direction"
  },
+ "K.method.five_census_constants_are_suspect_by_scaling": {
+  "concepts": [
+   "C.certify_absence"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "fence": "the rule this list applies",
+    "kind": "kin",
+    "to": "K.method.a_census_constant_needs_its_power_of_n_prime"
+   },
+   {
+    "kind": "about",
+    "to": "M.layer_weights_and_the_two_step_b_mechanisms"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.line",
+  "payoff": "the list of constants to re-derive parametrically before any use",
+  "provenance": [
+   {
+    "anchor": "## S7. Small-conductor extremality: the scaling audit",
+    "commit": "8833598a",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_S_SCOUT.md"
+   },
+   {
+    "anchor": "## S9. STANDING ENTRIES (inherit these)",
+    "commit": "4d67c722",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_S_SCOUT.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Five load-bearing census constants were verified only below the hub/constant-term crossover n' = 44.6 and quoted at n' = 128: the five-set extremal pencil, the pi-pencil, hub completeness, layer-3 hubs and the layer-1 fibres. Hub minimality is a degree count and survives; completeness does not. The model error is O026 120(b): 3^{N/4} = 2^{0.396N} against the true 2^{0.52N}, caught only at N = 64.",
+  "status": "DERIV",
+  "verified_how": "scaling audit (S7.1-S7.3, S9.2)"
+ },
  "K.method.identities_survive_mechanisms_die": {
   "concepts": [
    "C.retraction_ledger"
@@ -10533,6 +11594,61 @@
   "statement": "The audit that prompted the backwards pass found a CORRECTED CONSTANT still living in six paper-facing files. That happens when supersession is recorded only in prose; the fix adopted was to make it a table.",
   "status": "PROVED",
   "verified_how": "[L] the count of six files is the note's own"
+ },
+ "K.method.recurring_slips_the_gate_catches": {
+  "concepts": [
+   "C.certify_absence"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "fence": "the gate's track record",
+    "kind": "kin",
+    "to": "K.method.the_review_gate_was_right_each_time"
+   },
+   {
+    "kind": "about",
+    "to": "M.field_tags_of_the_safety_branch"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.line",
+  "payoff": "a checklist for any agent banking a result",
+  "provenance": [
+   {
+    "anchor": "## R0. The gate, and what it checks",
+    "commit": "08031065",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_R_REVIEW.md"
+   },
+   {
+    "anchor": "## R1. Review of §221",
+    "commit": "08031065",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_R_REVIEW.md"
+   },
+   {
+    "anchor": "## R7. §227 second pass",
+    "commit": "4d67c722",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_R_REVIEW.md"
+   },
+   {
+    "anchor": "## R11. §248 re-submitted",
+    "commit": "de566782",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_R_REVIEW.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The gate's recurring catches: the hypothesis n = 2^m dropped in transit (three times); a field tag <any> on a step that secretly uses conjugation, Galois, Lucas or Kronecker; ordered against unordered counts; and a 'new' result banked one lane over (four times). The reviewer's own error (a constant back-solved from the draft) gave the rule: anchor every constant in the corpus, never in the draft.",
+  "status": "PROVED",
+  "verified_how": "the gate's findings across R1-R12"
  },
  "K.method.the_2_26_5_figure_outlived_its_basis": {
   "concepts": [
@@ -10659,6 +11775,85 @@
   "statement": "The early chains reuse labels for unrelated results. 'Theorem A' is also the top-gap crystal theorem (08-13), a ternary class sum (R111-A) and the product-word attack (CHAIN C6); 'Theorem B' is a Banaszczyk bound and a conditional safety theorem; 'L1' names four different steps; the keystones (K1)/(K2) and Theorems C/D each name two.",
   "status": "PROVED",
   "verified_how": "read in the notes during the 2026-10-20 banking; each node carries the disambiguation in its holds_when"
+ },
+ "K.method.the_exact_identities_pattern_is_half_fair": {
+  "concepts": [
+   "C.certify_absence"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "fence": "R12 narrows I17.4's claim to the gate and Halasz",
+    "kind": "kin",
+    "to": "K.coding.the_programme_advances_on_exact_identities"
+   },
+   {
+    "kind": "about",
+    "to": "M.floor_audit_reach_index_and_the_degree_wall"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.line",
+  "payoff": "keeps the next round from abandoning G2.2, the programme's most productive tool",
+  "provenance": [
+   {
+    "anchor": "## R12. §249, §250, §251",
+    "commit": "9ad3e52e",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_R_REVIEW.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Lane I's rule that the programme advances on exact identities is half fair. Fair: the mass gate and Halasz closed nothing alone, for two diagnosed reasons (degree, not size; a missing node count). Unfair: G2.1 and G2.2 are inequalities and carry the geometry lane, and the identity list omits identities that led nowhere (the arc law, the 224 reflection), which is survivorship.",
+  "status": "DERIV",
+  "verified_how": "review of the cross-cutting question (R12)"
+ },
+ "K.method.the_fold_test_run_twice": {
+  "concepts": [
+   "C.certify_absence"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "K.method.recurring_slips_the_gate_catches"
+   },
+   {
+    "kind": "about",
+    "to": "K.method.a_census_constant_needs_its_power_of_n_prime"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.line",
+  "payoff": "the cheapest check against re-deriving a banked result",
+  "provenance": [
+   {
+    "anchor": "## S0. The method: the fold test, run twice",
+    "commit": "08031065",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_S_SCOUT.md"
+   },
+   {
+    "anchor": "## S9. STANDING ENTRIES (inherit these)",
+    "commit": "4d67c722",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_S_SCOUT.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Before proving, ask which banked object the statement becomes, twice: through the fold (row space, blocks, conductor h, records) and at the archimedean place (sine products, L^2 norms, Galois averages). Four of the first five re-derivations it caught were banked one lane over, so lane files are searched first; in a sampled corpus stretch 'not found' means unsearched.",
+  "status": "PROVED",
+  "verified_how": "the scout's method and its record (S0, S9.3)"
  },
  "K.method.the_framework_reuses_theorem_letters": {
   "concepts": [
@@ -11063,6 +12258,96 @@
   "states": "M.answer_point_16385_candidate",
   "status": "DERIV",
   "verified_how": "rule adopted in image note 26.1(i) after the net excess (#Bad - C_1)/C_1 was read as the twist term (10/21 = 0.476 and 4241/5005 = 0.847 at n' = 8, 16 while layer one fell 0.762 -> 0.406); applied against the conjecture's own side in 42.3 (two-point extrapolation is not evidence for n' = 128)."
+ },
+ "K.method.what_to_do_first_if_the_work_restarts": {
+  "concepts": [
+   "C.certify_absence"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "Q.core2"
+   },
+   {
+    "kind": "about",
+    "to": "Q.sheet_exchange_base_case_forces_a_fibre"
+   },
+   {
+    "kind": "about",
+    "to": "Q.stab_every_certificate_is_a_fixed_point"
+   },
+   {
+    "kind": "about",
+    "to": "K.cyclotomic.refl_holds_at_64_4_and_64_8"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.close_codeword",
+  "payoff": "a ready priority list for the agent continuing the (Core_2) work",
+  "provenance": [
+   {
+    "anchor": "## 4. What to do first, if the work restarts",
+    "commit": "ed797774",
+    "date": "2026-09-27",
+    "file": "notes/lanes/FINAL_IDEAS_20260927.md"
+   },
+   {
+    "anchor": "## 1. The ranked lists",
+    "commit": "ed797774",
+    "date": "2026-09-27",
+    "file": "notes/lanes/FINAL_IDEAS_20260927.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The closing round's order: (1) the reflection case in real form (one real equation, silent where rotations have order two); (2) the base case of the sheet exchange with the sub-fibre Lemma M; (3) classify cores, not sets, on existing dumps; (4) the first conductor that can refute the plan is n = 64. Every mechanism explains why one bit can be lost; none, why two cannot.",
+  "status": "DERIV",
+  "verified_how": "the closing round's compiled list"
+ },
+ "K.method.where_the_ground_is_firm": {
+  "concepts": [
+   "C.certify_absence"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "Q.accident_budget_conjecture_IV"
+   },
+   {
+    "kind": "about",
+    "to": "Q.core2"
+   },
+   {
+    "kind": "about",
+    "to": "M.mirror_closure_and_the_accident_prime_pair"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.close_codeword",
+  "payoff": "tells a newcomer which banked results to build on and which to re-test first",
+  "provenance": [
+   {
+    "anchor": "## R24. Round 8 (2026-09-27)",
+    "commit": "ed797774",
+    "date": "2026-09-27",
+    "file": "notes/lanes/LANE_R_REVIEW.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Trusted most: the error side (support stable under rotations iff the codeword is a polynomial in the power), the two-sheet form and the singularity, and the mirror (phase law, extra row, the prime pair). Trusted least: the accident rate q^-s (measured q^-2 where q^-3 was predicted, on sets), (H) and what rests on it, and (Core) at every conductor (its evidence is one conductor, (32, 4)).",
+  "status": "DERIV",
+  "verified_how": "the reviewer's list (R24)"
  },
  "K.programme.state": {
   "concepts": [],

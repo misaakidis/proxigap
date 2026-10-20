@@ -1,0 +1,597 @@
+{
+ "M.arena_lattice_minkowski_versus_gaussian": {
+  "area": "tiv_arena",
+  "edges": [
+   {
+    "fence": "the same Minkowski floor read as a weight bound",
+    "kind": "kin",
+    "to": "M.weight_floor"
+   },
+   {
+    "fence": "the same norm floor at level 128",
+    "kind": "kin",
+    "to": "M.level128_prime_ideal_lambda1"
+   },
+   {
+    "kind": "about",
+    "to": "O.prime_ideal_lattice"
+   }
+  ],
+  "expr": "TIV-free is certified iff p^{2/L} > L (Minkowski: lambda_1^2 >= p^{2/L}), i.e. p > L^{L/2};  at the arena L = (1/2) log2 p one has p^{2/L} = 16 for every field, while the Gaussian heuristic gives lambda_1^2 ~ (L/(2 pi e)) p^{2/L} = 0.94 L < L;  2-adic refinement: a TIV needs p <= w^{L/2} / 2^{v_q(v)}",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the kernel lattice {v in Z^L : sum v_i g^i = 0 mod p} is the prime ideal (p, zeta_{2L} - g) of Z[zeta_{2L}] in the power basis; certified only for BabyBear-size L = 15.5; short non-ternary vectors are EXPECTED at the arena, so TIV-freeness says none of them is ternary",
+  "kind": "INEQUALITY",
+  "provenance": [
+   {
+    "anchor": "## 104. TIV-FREENESS, STRUCTURALLY `[P]`",
+    "commit": "e8c16857",
+    "date": "2026-09-05",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "L": {
+    "role": "rank"
+   },
+   "v_q": {
+    "role": "valuation at the prime above 2"
+   },
+   "w": {
+    "role": "weight of a ternary vector"
+   }
+  },
+  "verified_how": "on the page; exhaustive at L = 8, p ~ 2^16 (harness o026cn)"
+ },
+ "M.attack_fibre_constants_and_the_hard_cap": {
+  "area": "tiv_arena",
+  "edges": [
+   {
+    "fence": "v_0 = pi^2/9 = int (log|1 + 2cos 2 pi x|)^2 dx: the hard cap is the variance of the log-amplitude of one ternary factor",
+    "kind": "kin",
+    "to": "M.hard_cap"
+   },
+   {
+    "kind": "about",
+    "to": "K.lattice.the_two_counts_as_conditions_on_the_prime"
+   }
+  ],
+  "expr": "fibre of the ternary map: (1/r) sum_k e(-kv/r) prod_{i<128} D_1(k g^i / r), D_1(x) = 1 + 2 cos 2 pi x;  int |D_1| = 1/3 + 2 sqrt3/pi = 1.43599, int log|D_1| = 0 (Mahler measure of 1 + z + z^2), int (log|D_1|)^2 = pi^2/9;  l^1 bound under independence 1.43599^128 = 2^66.8 (against the requirement 2^76.0), but the true sum is over mu_256-orbits (|Psi_H(3k)/Psi_H(k)|^{1/2}, a Gauss-period product) and unbounded; moment certificates fail (diagonal 19^128 = 2^543.7)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "BLS12-381 scalar field, conductor 256. The corpus's hard cap v_0 = pi^2/9 (M.hard_cap) IS the variance of log|1 + 2 cos 2 pi x|. The (e_0, e_{j'}) pencils with small j' are not census-bearing (certificate a function of one record, coset-swap invariant); the dangerous monomial pencils are the middle ones (j' ~ 31)",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "anchor": "## 156. WHICH MONOMIAL PENCILS ARE CENSUS-BEARING",
+    "commit": "1b9b0615",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "D_1": {
+    "role": "1 + 2cos 2 pi x"
+   },
+   "Psi_H": {
+    "role": "Gauss-period product"
+   }
+  },
+  "verified_how": "constants evaluated on the page; identity checks over F_257"
+ },
+ "M.cleanness_reduces_to_lambda1_above_64": {
+  "area": "tiv_arena",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "O.prime_ideal_lattice"
+   },
+   {
+    "fence": "the attack-side lattice statement (star') was decided by a 145534-job enumeration; the safety-side cleanness here costs 2^84 nodes",
+    "kind": "kin",
+    "to": "M.star_prime_distinctness_at_bls12_381"
+   },
+   {
+    "kind": "about",
+    "to": "M.weight_floor"
+   }
+  ],
+  "expr": "TIV(256, p) (no {0,+-1} vector of weight <= 64 in (p, zeta_256 - g)) <== lambda_1(p)^2 > 64;  Gaussian heuristic 118;  expected count of |v|^2 <= 64 vectors 2^-61;  weight <= 15 certified by the floor;  exact Schnorr-Euchner enumeration at radius^2 64 on the BKZ-40 basis ~ 2^84 nodes (full SVP ~ 2^109)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "admissible prime p in (2^254, 2^256), 256 | p - 1 (BLS12-381's r is one; BN254 and Stark252 are not). BKZ-30/40 at r: shortest squared norms 1232 -> 546 -> 341, l_inf >= 5. Weights 16..64 are neither certified nor heuristically excluded by BKZ-40; BKZ-100 would be needed to see weight 64",
+  "kind": "INEQUALITY",
+  "provenance": [
+   {
+    "anchor": "## 108. THE PRIZE MODULO ONE HYPOTHESIS",
+    "commit": "82a4c8eb",
+    "date": "2026-09-05",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "lambda_1": {
+    "role": "first minimum of the prime ideal lattice"
+   }
+  },
+  "verified_how": "on the page; enumeration self-checked at dim 8; cost from the Gram-Schmidt profile (harness o026cr)"
+ },
+ "M.dft_two_by_two_minor_vanishing": {
+  "area": "tiv_arena",
+  "edges": [
+   {
+    "fence": "full spark for interval difference profiles; here the coupled row/column depth condition",
+    "kind": "kin",
+    "to": "K.coding.the_row_rung_closes_the_interval_profile_families"
+   }
+  ],
+  "expr": "det[[zeta^{tc}, zeta^{tc'}],[zeta^{t'c}, zeta^{t'c'}]] = 0  iff  v_2(t - t') + v_2(c - c') >= m + 1   (N = 2^{m+1})",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "2-power order N = 2^{m+1}; full spark fails already at n = 2. Sampled n = 3, 4 at N = 32, 64: every vanishing minor with fold-injective rows and columns has joint depth >= m + 2 [finite]. CONJECTURE (spark at prime powers): if v_p(t - t') + v_p(c - c') <= a - 1 for all row and column pairs in Z/p^a, the minor is nonzero",
+  "kind": "EQUATION",
+  "payoff": "the usable full-spark families at 2-power order are those with jointly bounded row and column depths (compressed sensing, tomography)",
+  "provenance": [
+   {
+    "anchor": "## 105. FULL SPARK AT PRIME-POWER ORDER",
+    "commit": "e8c16857",
+    "date": "2026-09-05",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "c, c'": {
+    "role": "column indices"
+   },
+   "m": {
+    "role": "N = 2^{m+1}"
+   },
+   "t, t'": {
+    "role": "row indices"
+   }
+  },
+  "verified_how": "exhaustive at N = 16, 32 for n = 2; sampled above (harness o026co)"
+ },
+ "M.minkowski_certified_rank_per_field": {
+  "area": "tiv_arena",
+  "edges": [
+   {
+    "fence": "the same coincidence of rung 8193, banked from the scoreboard",
+    "kind": "kin",
+    "to": "K.coding.census_and_residue_land_on_one_bracket"
+   },
+   {
+    "kind": "about",
+    "to": "M.arena_lattice_minkowski_versus_gaussian"
+   }
+  ],
+  "expr": "L_cert(p) = largest 2-power rank with p^{2/L} > L:  8 (BabyBear, KoalaBear), 16 (Goldilocks), 64 (Stark252, BN254, BLS12-381; 32 under the {-2..2} reading); at every rung a with n/(2(a-1)) <= L_cert the coordinate line's unramified residue is empty by Minkowski",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "n = 2^20; covers the COORDINATE line's residue (O3) only, not every line (round note 109(d): O2 is separate). At 256-bit fields this certified rung is 8193, which round note 115 later made the answer point itself",
+  "kind": "INEQUALITY",
+  "provenance": [
+   {
+    "anchor": "## 106. PROVING THE PRIZE",
+    "commit": "7e539b12",
+    "date": "2026-09-05",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "L_cert": {
+    "role": "certified rank"
+   },
+   "a": "O.rung"
+  },
+  "verified_how": "computed on the page (harness o026cp)"
+ },
+ "M.restricted_two_term_witness_gadget": {
+  "area": "tiv_arena",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.star_prime_distinctness_at_bls12_381"
+   },
+   {
+    "kind": "about",
+    "to": "M.answer_point_corrected"
+   }
+  ],
+  "expr": "at rung 8192 (M = 4096) the two-term line's witnesses are mu_M-coset unions with base Y in mu_256, |Y| = 126, sign condition prod Y = -eps_L, certificate gamma = e_1(Y) exactly;  fixing 82 antipodal pairs A_0 plus a binary gadget {0,1,2,4,...,64}, the parity indices {126,127} and 18 neutral couples, EVERY eps in {-1,0,1}^{A_0} is the ternary vector of a pierced witness, so the census is >= 3^82 = 2^129.96 (3.1 bits above the allowance 2^126.86) given distinctness (star')",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "realization lemma by the explicit gadget; the restriction moves distinctness below the Gaussian threshold (box 2^193.6 against r = 2^254.9, expected 2^-61.3 box points) so one exact SVP in dimension 84 certifies it, instead of the 128-dimensional count N_p < 2^76 with 2^42 expected short vectors",
+  "kind": "EQUATION",
+  "provenance": [
+   {
+    "anchor": "## 157. THE ATTACK AT 8192 ON A GENERIC-ABSENCE LATTICE STATEMENT",
+    "commit": "e584b91e",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "A_0": {
+    "role": "82 chosen antipodal pairs"
+   },
+   "eps": {
+    "role": "ternary vector"
+   }
+  },
+  "verified_how": "proof on the page; toy check over F_193 (n = 64, k = 24, a = 8, M = 4, all 12870 base sets)"
+ },
+ "M.small_fields_are_tiv_free_at_their_arena_rank": {
+  "area": "tiv_arena",
+  "edges": [
+   {
+    "fence": "Goldilocks's digit system is the radix-level structure of p's order of 2",
+    "kind": "kin",
+    "to": "M.radix_levels_are_two_power_torsion_of_two"
+   },
+   {
+    "fence": "same field, lattice view",
+    "kind": "kin",
+    "to": "K.lattice.goldilocks_is_lattice_generic_at_every_two_power_level"
+   },
+   {
+    "kind": "about",
+    "to": "O.TIV"
+   }
+  ],
+  "expr": "BabyBear and KoalaBear: all 3^16 ternary vectors at rank 16, no TIV;  Goldilocks: mu_64 = <8>, rank-32 TIVs are signed base-8 digit strings, meet-in-the-middle 3^16 x 3^16 finds none",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "exact enumeration at the arena rank of R631's formula L = (1/2) log2 p; these fields lie outside the prize range and their binding attack is base-field Elias (M.extension_field_elias_threshold); the 256-bit fields (rank 128) are out of reach this way (3^64 x 3^64)",
+  "kind": "EQUATION",
+  "provenance": [
+   {
+    "anchor": "## 107. THE RESIDUE PER PRIME",
+    "commit": "120ebd50",
+    "date": "2026-09-05",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "L": {
+    "role": "arena rank"
+   }
+  },
+  "verified_how": "exhaustive (3 s) and meet-in-the-middle (2 min), harness o026cq"
+ },
+ "M.smooth_domain_lemmas_coset_invariance_and_upward_tower": {
+  "area": "tiv_arena",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.two_functors"
+   },
+   {
+    "fence": "transfer of the attacker between field and ring",
+    "kind": "kin",
+    "to": "C.toe_transfer"
+   }
+  ],
+  "expr": "(coset invariance) f -> f(c.) is an isomorphism RS[F, cH, k] -> RS[F, H, k] mapping f_1 + gamma f_2 to a line with the same gamma: Bad(l, delta) is unchanged, so every statement may take L = mu_n;  (upward tower) 2^32 | r - 1, so every functional phi in F_r^63 is the reduction of a ternary vector over the 2^32-gon (already sum_{i<255} eps_i 2^i reaches all of F_r): 'cyclotomic attacker' versus 'field attacker' is a difference of height, not of kind",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "BLS12-381 scalar field for the second; any smooth domain for the first. Ring-side theorems are height-bounded; the attacker's height is r; safety needs a height-free statement",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "anchor": "## 159. THE PROBLEM FROM ALL ITS FACES",
+    "commit": "e5c028ed",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "H": {
+    "role": "the 2-power subgroup"
+   },
+   "c": {
+    "role": "coset offset"
+   }
+  },
+  "verified_how": "proofs on the page"
+ },
+ "M.smoothness_kills_frobenius_and_attacker_lifting": {
+  "area": "tiv_arena",
+  "edges": [
+   {
+    "fence": "extension-field Frobenius as a route, closed there",
+    "kind": "kin",
+    "to": "K.coding.five_routes_to_the_safety_half_are_terminal"
+   },
+   {
+    "fence": "the almost-every-prime average that cannot name r",
+    "kind": "kin",
+    "to": "C.markov_prime_counting"
+   },
+   {
+    "kind": "about",
+    "to": "M.smooth_domain_lemmas_coset_invariance_and_upward_tower"
+   }
+  ],
+  "expr": "Frobenius x -> x^r acts on mu_N as zeta -> zeta^r; it is the identity on mu_N iff N | r - 1: the prize's smoothness hypothesis is exactly the condition under which the only automorphism of the coefficient field acts trivially on the polygon;  every phi in F_r^63 lifts to a cyclotomic Phi in Z[zeta]^63 with coordinates of coefficient l2-norm <= the covering radius mu(p) ~ 11 of the coefficient lattice of p",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the FFT condition and the absence of Galois rigidity are the same condition; the lifted attacker pairs with wedges of height 2^124, producing elements of height 2^138, of which p contains ~ 2^{139 * 128}/r. Every transfer of the safety residue either keeps the prime (and the accident) or forgets it (density/char-0 only); average over degree-one primes gives all but 2^-116 safe, barred for the named prime",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "anchor": "## 160. THE TRANSFERS",
+    "commit": "ff638eb7",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "mu(p)": {
+    "role": "covering radius of the prime ideal lattice"
+   }
+  },
+  "verified_how": "two lemmas proved on the page"
+ },
+ "M.sporadic_flat_sets_are_barker_words": {
+  "area": "tiv_arena",
+  "edges": [
+   {
+    "fence": "why no arena vector meets the Minkowski curve",
+    "kind": "kin",
+    "to": "M.arena_lattice_minkowski_versus_gaussian"
+   },
+   {
+    "kind": "about",
+    "to": "M.weight_floor"
+   }
+  ],
+  "expr": "the sporadic flat pair-free sets on 2^m-gons are dilates of Barker-2 (++), Barker-3 (++-), Barker-7 (+++--+-) written on the antipodal classes; one fold sends each to a regular gon minus one vertex (centroid a root of unity); at h = 16 no one-hole word lifts flat (no Barker-15)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "exhaustive at h <= 16 and the conductors tested (round note 97's scan n <= 8); Barker 4, 5, 11, 13 never lift. Consequence: the flat ternary vectors on the arena lattice have weight 2, 3, 7, so no lattice point lies on the Minkowski floor curve (w >= 16); the gap between the curve and the nearest lattice point is the merit-factor gap. PRIZE_GRAPH 6 forbids citing Barker/Hadamard bounds as support",
+  "kind": "EQUATION",
+  "provenance": [
+   {
+    "anchor": "## 114. THE SPORADICS FROM THE HORIZON",
+    "commit": "14cf82b2",
+    "date": "2026-09-05",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "MEASURED",
+  "symbols": {
+   "h": {
+    "role": "half the conductor"
+   }
+  },
+  "verified_how": "exhaustive scans (harness o026cx)"
+ },
+ "M.tiv_count_in_the_dense_regime": {
+  "area": "tiv_arena",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "O.TIV"
+   },
+   {
+    "kind": "about",
+    "to": "M.tiv_count_is_the_rung_one_class_product"
+   }
+  ],
+  "expr": "#TIV + 1 = (3^L/p)(1 + theta),  |theta| <= p e^{-L/4}  (Bourgain-Glibichuk-Konyagin, ineffective), nontrivial iff L > 4 ln p",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "dense regime 3^L >> p only. At the prize arena L = (1/2) log2 p (L = 128 at 256-bit fields) 3^L < p, the expected count is 3^L/p = 2^-53 and the bound says nothing: dense needs L > 86 (BabyBear), 177 (Goldilocks), about 700 (256-bit fields)",
+  "kind": "INEQUALITY",
+  "provenance": [
+   {
+    "anchor": "## 103. THE AUDIT `[P]`",
+    "commit": "2737f0d8",
+    "date": "2026-09-05",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "L": {
+    "role": "rank"
+   },
+   "theta": {
+    "role": "relative error"
+   }
+  },
+  "verified_how": "on the page, BGK cited; class-product bound asserted at p = 17, 97, 257"
+ },
+ "M.tiv_count_is_the_rung_one_class_product": {
+  "area": "tiv_arena",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "O.TIV"
+   },
+   {
+    "fence": "the same TIV count read as norm divisibility",
+    "kind": "kin",
+    "to": "M.accident_is_divisibility"
+   }
+  ],
+  "expr": "1 + #TIV = (1/p) sum_lambda G^(lambda,0,0),  G^(lambda,0,0) = prod_{s<L} (1 + 2 cos(2 pi lambda x_s / p))  (R537's free-strata sum IS the rung-1 class product; #TIV = number of nonzero v in {-1,0,1}^L with sum v_i omega^i = 0 mod p)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "any prime p = 1 mod 2L, H = mu_{2L} in F_p^x with class representatives x_s. Asserted against enumeration at p = 17, L = 8 (harness o026cm)",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "anchor": "## 103. THE AUDIT `[P]`",
+    "commit": "2737f0d8",
+    "date": "2026-09-05",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "G^": {
+    "role": "the class product of round note 101"
+   },
+   "L": {
+    "role": "rank of the arena, number of antipodal classes"
+   },
+   "x_s": {
+    "role": "class representatives of mu_{2L}"
+   }
+  },
+  "verified_how": "identity on the page; asserted at p = 17, L = 8"
+ },
+ "M.tiv_count_is_the_trace_of_one_unit": {
+  "area": "tiv_arena",
+  "concepts": null,
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.tiv_count_is_the_rung_one_class_product"
+   },
+   {
+    "fence": "the same Gauss-period field",
+    "kind": "kin",
+    "to": "M.gauss_periods_are_eigenvalues"
+   },
+   {
+    "kind": "about",
+    "to": "O.TIV"
+   }
+  ],
+  "expr": "u_0 := prod_{i<L} (1 + zeta_p^{x_i} + zeta_p^{-x_i}) = zeta_p^{-sum x_i} sigma_3(eta)/eta,  eta := prod_{i<L} (1 - zeta_p^{x_i})  (a cyclotomic unit; N(u_0) = 1);  1 + #TIV = (3^L + Tr_{Q(zeta_p)/Q}(u_0))/p = (3^L + 2L Tr_{K/Q}(u_0))/p,  K = Q(zeta_p)^H the Gauss-period field;  TIV-free iff Tr_{K/Q}(u_0) = (p - 3^L)/(2L)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "H = mu_{2L} in F_p^x. If 3 in H the unit is +- a root of unity and the count is explicit (Fermat primes 17, 257: Tr = 1 - p). For admissible prize primes 3 has large order and u_0 has infinite order. The unit is the multiplicative 3-cocycle sigma_3(eta)/eta, the unramified counterpart of the ramified additive cocycle sigma_3(e_1)/e_1 = p_2 - e_2 (round note 98). Identified, not computed",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "anchor": "## 113. THE MODULAR RESIDUE IDENTIFIED `[P]`",
+    "commit": "8376dabc",
+    "date": "2026-09-05",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "K": {
+    "role": "Gauss-period field of H"
+   },
+   "eta": {
+    "role": "half-subgroup cyclotomic unit"
+   },
+   "u_0": {
+    "role": "the class-product unit"
+   }
+  },
+  "verified_how": "trace integrality and the count asserted against brute force at p = 17, 97, 65537 and exact Fourier at 257 (harness o026cw)"
+ },
+ "M.tiv_level_conjunction": {
+  "area": "tiv_arena",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "O.TIV"
+   },
+   {
+    "kind": "about",
+    "to": "M.even_odd_descent_of_the_coordinate_line"
+   },
+   {
+    "fence": "that claim says the weight floor strengthens down the tower; this one lists every level's statement with its density",
+    "kind": "kin",
+    "to": "K.lattice.cleanness_is_single_level"
+   },
+   {
+    "fence": "the multi-place norm bound later certified every level of the coordinate line from rung 39,088",
+    "kind": "kin",
+    "to": "K.coding.the_conjugacy_lever_certifies_one_line_beyond_johnson"
+   }
+  ],
+  "expr": "mod p the coordinate line's pierced family equals its C-family iff (TIV^(k)) holds for every level k < s: no nonzero ternary vector on Z/(N_k/2) lies in the intersection of the conjugate primes p_1, p_3, ..., p_{2 floor(h_k/2) - 1} of Z[zeta_{N_k}] (N_k = n/2^k);  every level has density n log2 3 / (a log2 p) = 0.79 and Minkowski floor ~ 16, with expected violations 2^{-52 * 2^{s-1-k}}: 2^-52 at the base (conductor 256), 2^-104 one level up, ..., 2^-214000 at the top",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "coordinate line at rung 8193 (s = 14). The base term is the corpus's TIV/K3; the higher levels are unlisted elsewhere and certifiable by no known method (character sums have error ~ sqrt(C(n,t)) against main term 2^{-10^6}). Round note 130(b): TIV^(k) says a negacyclic Reed-Solomon (BCH) code of length N_k/2 with floor(h_k/2) consecutive zeros g, g eta, ... has no ternary codeword; the BCH bound gives u >= floor(h_k/2) + 1 (4097 at the top level, 2 at the base)",
+  "kind": "EQUATION",
+  "provenance": [
+   {
+    "anchor": "## 125. TIV IN HAND",
+    "commit": "0645e803",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   },
+   {
+    "anchor": "## 130. THE TWIST CONDITION, DIRECTLY",
+    "commit": "d5b3b784",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "N_k": {
+    "role": "conductor at level k"
+   },
+   "h_k": {
+    "role": "window length at level k"
+   },
+   "k": {
+    "role": "level"
+   }
+  },
+  "verified_how": "descent proved; densities and expected counts are the Gaussian/Poisson heuristic with exact floors"
+ }
+}

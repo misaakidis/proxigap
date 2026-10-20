@@ -772,6 +772,12 @@
     "commit": "c845895d",
     "date": "2026-10-18",
     "file": "notes/CLOSING_PROOF_ASSEMBLY_20261018.md"
+   },
+   {
+    "anchor": "## 157. THE ATTACK AT 8192 ON A GENERIC-ABSENCE LATTICE STATEMENT",
+    "commit": "e584b91e",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
    }
   ],
   "read_depth": "NOTE",

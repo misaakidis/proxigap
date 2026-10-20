@@ -8719,3 +8719,520 @@ This corrects batch 118, same day.
 - `X.proof0825.list` gains a route. The attack direction is the new claim; the safety direction leaves a gap: CA safety of RS[n/2−1]
   at a*_MCA, the neighbouring-dimension (RB). The step now compiles OPEN, not BROKEN, which is the honest status: the attack is proved
   and the safety is (RB)-shaped.
+
+## Batches 120–121 — the round note's §§103–124, never banked (synthesis scan, 2026-10-20)
+
+**Why.** A coverage audit mapped each section of `notes/PRIZE_PROOF_O026_20260902.md` to the commit that added it. 104 of its 176
+sections came from commits the corpus never cites, and the pencil arc (§§103–171, 2026-09-05/06) was almost entirely absent. Those
+sections hold the tools that L1–L3 need. These batches bank §§103–124 from the note itself (read in full, anchors = section headings).
+
+**Batch 120 (§§103–114), 13 formulas, 4 claims, new shards `tiv_arena`, `o2_closed_form`:**
+- The TIV count as the rung-1 class product, and the dense-regime count (BGK).
+- Fourier cannot certify TIV-freeness in the sparse regime (kin to the horizon's amplitude no-go).
+- Minkowski against Gaussian at the arena: certified ranks per field; the small fields are TIV-free by enumeration.
+- Cleanness ⟸ λ₁² > 64 at a cost of 2^84 nodes.
+- The syndromes are windows of the high part.
+- **The fold sends a line to a conic** (why the descent proves only coordinate lines), and the conditional Bézout bound.
+- The integral/modular split.
+- **TIV-freeness is the trace of one unit of the Gauss-period field**.
+- The sporadic flat sets are Barker words.
+- A tombstone for the census-5 "non-extremality" (a modular accident of F_97).
+
+**Batch 121 (§§116–124), 17 formulas, 2 claims, 2 questions, 2 attestations:**
+- Lines pierced by every periodic set; the augmentation principle; ground truth (the periodic family is extremal over all lines at conductor 16).
+- Reciprocal duality collapse; the gap theorem for augmented multisets (CONJ).
+- The coordinate descent ends at one silent record; **the terminal family is binomial, 2^{0.52N}** (refuting (L2)'s 3^{N/4}).
+- The mirror theorem (a THIRD "mirror", linked to the naming claim).
+- Cleanness search is cheap but certification is not.
+- **The decimation lemma** (descent on the line, not the set).
+- **Piercing is a linear recurrence, and the annihilators form a two-generated module** (Massey: the window is too short for an ideal).
+- Agreement sets of a rational function; cyclotomic Waring decompositions (apolarity).
+- **Distinct certificates force |T ∩ T'| ≤ t − a** (the bracket is the minimum distance).
+- **The energy-defect theorem** (silent low records force antipodal symmetry up to O(√t)).
+- Census-bearing mechanisms are unit relations.
+- A pencil is its Bézoutian; the rank-one lemma; **the pencils-on-a-class theorem** (with ND₂ by pair variation).
+- Questions: (SPLIT) and the 14-classes form of (S1), each pointed at what superseded it.
+- Attested: `M.top_gap_forces_coset_union` (the Galois-shell proof) and `M.free_row_pencil_closed_form` (its §123 origin).
+
+## Batches 122–125 — the round note's §§125–171, the rest of the pencil arc (synthesis scan, 2026-10-20)
+
+All read in the note and anchored to section headings. 39 formulas, 6 claims, 2 questions, 2 attestations.
+- **122 (§§125–133):**
+  - the even/odd descent of the coordinate line (the shell theorem without Galois);
+  - **the TIV level conjunction** (every level has density 0.79 and floor 16; only the base is computable; TIV^(k) is a BCH code with no ternary codeword);
+  - the pencil descent onto the pair-base;
+  - the Kummer law of a line;
+  - the records as Fourier coefficients of the chord product (the circle decides three records per end, and additive energy governs the middle);
+  - the augmentation principle for every line;
+  - the transfer determinant is a 2-unit;
+  - the odd shell has no archimedean shadow;
+  - **the twist condition as a Wronskian degree** (kin to the October "four forms of a gap");
+  - **the fibre theorem** (swap classes), the distance dichotomy and cores;
+  - pierced sets as torsion points (the first appearance, 09-06, of the October subtorus framing);
+  - **free points** (kin to the framework's spectral-window match).
+- **123 (§§134–148):**
+  - Galois-equivariant free points (PTE for general r);
+  - Galois–norm compatibility;
+  - **the block theorem**, with the self-piercing criterion (and the tombstone of Claim A inside it);
+  - the finer layer closes over the ring;
+  - the Plücker incidence of half-coset twists;
+  - the one-free-point augmentation lemma;
+  - **every designable twist family is a quadratic pencil**;
+  - unaligned sets add no certificate;
+  - level-k twists and the polyphase form;
+  - **the locator-spanning theorem**;
+  - the link dichotomy (Segre quadric).
+  - Questions: (A1′) (flagged as NOT the fold clock's (A1)) and (IB)/(IB′) at conductor 256.
+- **124 (§§149–160):**
+  - the valuation method;
+  - the block theorem for every rank-one word;
+  - the pair split of a silent record (the ring side is a count; twisted certificates exist, ≥ 2^35.2 for (e_0, e_3));
+  - the ten-step chain;
+  - the attack's fibre constants. **Link:** `M.hard_cap`'s v₀ = π²/9 is the variance of log|1 + 2cos 2πx|;
+  - the 82-pair gadget behind (★′) (and an attestation on the (★′) node);
+  - the |c| = 4 point–line incidence (its twist point contains the horizon minor D);
+  - the coset-invariance and upward-tower lemmas;
+  - smoothness kills Frobenius, and the attacker lifts with covering radius about 11;
+  - the finite place gives only size against r.
+- **125 (§§161–171):**
+  - the layer theorem and allowance equation (with the ineffective-transfer theorem);
+  - the twist invariants at conductor 256 (I = (e₂e₃ − e₁e₄)/e₁ has all fibres of size 4);
+  - the layer-2 geometric form;
+  - μ-curves and hubs;
+  - the induced small pencil;
+  - **the shift recursion** (unconditional 1/(N+1−n) anti-concentration);
+  - **Möbius rigidity of the record ratio**;
+  - signed relation counts with the Halász moment inequality.
+
+With batches 120–121, the pencil arc (§§103–171) is now in the corpus. What remains unbanked in the round note is the 2-adic arc §§0–45 (O1, closed in Z-form).
+
+## Batches 126–127 — the image note's structured line, §§48–70 (synthesis scan, 2026-10-20)
+
+Before these batches, only 19 corpus nodes cited `notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md`, and none cited §§48–70. The new formulas live in a new shard, `formulas/structured_line.json`.
+
+- **126 (§§48–57):**
+  - the row-parity trichotomy and the horizon pin;
+  - **the polyphase criterion** (a certificate is a condition on the clique base alone; the defect is census-free);
+  - the structured line's census is the characteristic-zero census;
+  - the non-periodic certificates are one mirror identity (odd number of pairs about the antipode of the folded point);
+  - the folded-Hankel degree rule (the staircase 613, 38, 1, 0);
+  - the twist-phase selection rule (j ≡ e′ mod M), with (Dark) marked [X].
+- **127 (§§58–70):**
+  - γ as a chord-product wave (the pin is an angular centroid; dihedral γ = ∏sin/Σsin);
+  - progression vs gap vs palindrome (gaps do not descend under the fold; the gap→progression conversion needs 281-A);
+  - the dihedral stratum outgrows C₁ in certificates (exact to n = 512);
+  - the fold of the two polygons (D_n → D_{n/2}; the RS code splits into quadratures; a line folds to two lines with the same γ);
+  - the paired-phase identity, and the result that pure reflection closes a certificate only at M = 2 (§60.3 [X]);
+  - the singularity end (one coset plus free points; γ_ω = −(x−ω)/(ζ^j−ω));
+  - the rectangle table and the horizon split;
+  - the ternary as the sheet channel, and the wrap;
+  - **the remainder form**: the locator at the deep holes is proportional to its ends;
+  - the weighted-wave form for any line;
+  - the superposition pin;
+  - **the emergent-symmetry theorem** ((i) and (iii) proved, (ii) a conjecture);
+  - at M = 2, the extra row is 281-A and the rank condition is tanh-additivity.
+  - Questions: `Q.emergent_symmetry_necessity` ((O2Z) on the line) and `Q.tanh_additivity_has_no_off_pole_solution` (image note 70.6).
+  - Claims: the twist stratum is an M = 2 mechanism; strata, not lines, are related across octaves; the remainder-form chain has two open steps.
+- **Links found:**
+  - §59.5's six options per Klein orbit is `M.mixed_stratum_skeleton_generating_function`'s count;
+  - §70's ratio ∏(α − w_i u)/(α + w_i u) is `M.four_hole_law`'s Cayley ratio ρ(h);
+  - the tanh-additivity is the addition law of `M.record_tangent_is_an_einstein_sum`;
+  - the FRI fold is a line through the two quadratures (`M.fri_fold_zero_survives_one_challenge`).
+- **Update:** `M.gap_theorem_for_augmented_multisets` ((O2Z)) now records that its set-level reading fails on the level-2 structured line (image note 59.4); the census-in-γ reading is untouched.
+- **Payoffs:** the six batch-126 formulas now have them.
+
+## Batches 128–129 — the image note's §§71–91, from the superposition test to the error side (synthesis scan, 2026-10-20)
+
+Already in the corpus before these batches: the fold on the error side, the orbit principle, the singularity tower, the twist defect, the answer-point horizon, Lemma U, the barrier, and the rung induction (`M.rung_is_one_phase`, now attested with §72).
+
+- **128 (§§71–78):**
+  - reflection needs one inversion orbit (the evaluation divisor must be two points; one reason for §63 and §68);
+  - symmetry kills rows and the field fills the rest (claim);
+  - the inductive invariant is the phase, not the atom (claim);
+  - the rung-M census closed form and the transfer to rung M+1;
+  - the four γ-collision laws on free bases, with the unexplained residue as a question;
+  - the level-M/2 reading is two antipodal atoms;
+  - the reflection lift in matrix form (symmetry iff ζ^{2j} = x^{2m′}; zero further agreements iff M = 2);
+  - the twist sweep and the minus-twist negation;
+  - the pool formula behind every rotation census;
+  - the residual rule ω(A)X(R) = ζ^j Y(R) and the dense criterion arg X ∈ (2π/64)ℤ, with the dense-core law as a question;
+  - the ends points and the Cayley ratio.
+- **129 (§§79–91, with §88's erratum applied wherever it bears):**
+  - the Cayley chart (free and dihedral are the two ends poles);
+  - the moment form (z^M − x) | P_S + γL_S, which in characteristic zero *is* the certificate;
+  - the code and syndrome bands and the total wave;
+  - Cotes, with γ^M in closed form on every stratum and the Thales/Apollonius equivalence;
+  - rung-2 accidents are prime-specific (seven primes, disjoint accident sets; "accidents stop" kept as [D]);
+  - the locator mirror and the phase law;
+  - a complete periodic family forces a carrier line (marked [X] on novelty: it is O026 §147(a) + §124(a));
+  - the octave Galois group is the deck group (Kummer grading, 1/γ integral away from 2), with (H) as a question;
+  - γ in half-angles and the sign law;
+  - the twist test passes only sub-period extras (claim);
+  - pulled-back words, lists and stars;
+  - close codewords over the horizon field are even when M ≥ 2m′ (conditional on (H));
+  - small-field extras by stabiliser type (claim).
+- **Links found:**
+  - the γ-map's Möbius merges ↔ `M.moebius_rigidity_of_the_record_ratio`;
+  - the level-M/2 reading ↔ `M.horizon_lemma_subperiod_shape`;
+  - the Cayley chart ↔ `K.cyclotomic.the_atom_generates_every_ground` and `M.four_hole_law`;
+  - the octave Galois group ↔ `C.deck_descent`;
+  - Cotes ↔ `M.coset_cosine_product_collapses`;
+  - accidents ↔ `C.aliasing`.
+
+## Batches 130–131 — the image note's octave arc, §§1–25 (synthesis scan, 2026-10-20)
+
+None of §§1–25 had a corpus node. The new formulas live in a new shard, `formulas/image_octaves.json`.
+
+- **130 (§§1–13):**
+  - the fold in six coordinates;
+  - the checkerboard rank of the folded syndrome matrix (the odd block's rank is the pair-free part);
+  - a residue is one eigenvalue of an integer matrix (claim);
+  - the layer-one count of a carrier line (K₁ ≤ n′/(k′−1));
+  - the three windows at the prize (combinatorial 13.275, statistical B/√r = 2^−0.57, arithmetic r^{4/128} = 249.74);
+  - the octave decomposition and profiles (hole/island/twist as three profiles; (F-oct) [C]);
+  - the anchored ruler by dyadic power sums;
+  - the supercharge and the Dirichlet kernel of a holed clique;
+  - the census of vanishing records (structural / intra-octave / interference; 0 intra-octave at n ≤ 32);
+  - **the sharp descent and the Padé dichotomy**, with the mixed descent (one octave of the chain note's Theorem B, "attempted, not proved" there) and the transparent-filter form (comb lines are filter-free below the horizon);
+  - the window theorem by octaves (interference needs an overfull octave);
+  - the window spectrum (plateau and defect levels);
+  - the generalised diameter lemma in finiteness form, with its bounded cases and free zone as a question.
+- **131 (§§14–25):**
+  - GDL as a gcd with Φ_n, where accidents are momenta (none at the prize prime for d = 1, u = 3);
+  - momenta by octaves (momenta see defects additively, records multiplicatively);
+  - structure is pairing within an octave (claim);
+  - δ* as a right triangle;
+  - **Theorem L**: #Bad ≤ C(n′, k′+1) + D + ΣX_s for *every* line, so layer one needs no comb-line domination;
+  - Theorem U with distinctness by counting;
+  - a FRI round is a line, and δ* buys 131 queries (claim);
+  - the three error terms reduced (D is a horizon list size 10.3 bits from the packing bound; no octave-by-octave count can close);
+  - twists are mirror certificates, and symmetries descend (conditional comb-line bound 4.03 C₁ against the π-pencil's 3.97 C₁);
+  - restriction against norm (the norm keeps the points and loses the equations);
+  - the certificate-scroll directrix lemma ("boundedly many rational curves" is false as posed).
+- **Links found:**
+  - the mixed descent ↔ X.y0920.thmB (chain note Theorem B, the Padé window);
+  - the dyadic ruler ↔ `M.top_gap_forces_coset_union` and `M.orthocentre_window_theorem`;
+  - Theorem U ↔ `M.carrier_transport_of_bad_parameters` and `M.free_row_pencil_distinct_ratios`;
+  - the scroll ↔ `M.rank_one_incidence_for_mca` and `M.link_dichotomy_segre`;
+  - the two push-downs ↔ `M.two_functors` and `C.manin_mumford`.
+
+## Batch 132 — the image note's §§26–47: ground truth, the stabiliser census, the collapse (synthesis scan, 2026-10-20)
+
+Already in the corpus: the 16385 candidate's tombstone, the leading-exponent crossing with (H-unif)/(H-few), the six vocabularies, and the core being arithmetic.
+
+- **New entries:**
+  - **the census as a sum over the pointwise stabiliser** (Lane G's Theorem S, Lemma D, reflections descend cleanly, and a horizon-trivial line acquires no symmetry);
+  - the transverse bound #Bad ≤ 2(n−N)/a ≈ n′, with the first moment 2^−3127750;
+  - the specialization ordering, keys ≥ γ over ℂ ≥ γ over F_r (reduction merges and never splits);
+  - **the ground-truth twist γ** at (16,8,3) (the ten values, a validation gate) and at (32,16,3) (2030 + 4241);
+  - the sheet collapse of twist certificates (structural at two primes; the sheet ℤ/2 explains 1049 of 1421; a second non-group collapse is open as a question);
+  - three claims: (INT) factors but the collapse can carry at most 1.68 of the 3.73 bits; (O2Z) has two gaps and a field-free spectral route; the 16385 candidate failed three independent ways.
+
+With batches 126–132, every section of `notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md` (§§1–91) is now cited by the corpus.
+
+## Batch 133 — the round note's §§87–100: gaps in the closed safety(3) arc (synthesis scan, 2026-10-20)
+
+Most of the 2-adic arc (§§0–86) is in the corpus under other names, cited through other files: the L1/L2 laws, the E and N laws, the structure theorem, the cocycle ratio, the antipodal law, the born bounds, the Pell mass. What was missing:
+
+- **the jet principle**: ℤ[ζ_{p^a}] → F_p[ℤ/p^m] is a ring map, and silence descends by Frobenius;
+- the odd-phase termination conjecture, as a question (it gives a four-line proof of safety(3) on cyclic p-groups);
+- **the silence digit system**: multiplier L_n(k) = 3n(n−1) − 3n·2^k + 2·3^k; termination at level 2 for p = 5, 7;
+- the arc lemma (local safety at every conductor);
+- the energy constant 12 is rigid, with the one-dilation alignment conjecture;
+- **the unit criterion** σ₃(f) = f(p₂ − e₂): Kummer and the 2-adic mass law are one augmentation parity;
+- the parity sieve and the geometric kit;
+- **the F_T dictionary and the non-lacunarity conjecture** (safety at every rung as Chebotarev for prime-power DFT minors);
+- **the transfer technique**: count primes by the product formula; ℤ-safety(3) ⟹ at most 5/64 of configurations are silent at the deployed prime.
+
+The transfer technique is the one general method in this batch. It works for any symmetric family's minor, discriminant or resultant: energy bounds the norm, the norm bounds the bad primes, and symmetry transfers the count.
+
+The views were rebuilt after batch 132: 0 problems. README counts updated to 533 claims, 1349 formulas, 88 questions and 118 closed.
+
+## Batch 134 — every isolated node linked (synthesis scan, 2026-10-20)
+
+Before this batch, 120 nodes had no edge in or out: 74 claims, 42 formulas and 4 questions, mostly from the 2-adic wall-pair era (THE_OCTAVE_CHAIN, SAFETY.md, the engine and crystalline lanes). Each got at least one edge (146 in all). Candidates were ranked by TF-IDF similarity and every edge was checked by hand: a `kin` edge with a fence where two nodes state the same thing in different costumes, and an `about` edge to the object, concept or question otherwise. Now 0 claims, formulas or questions are isolated.
+
+Links worth knowing:
+- **A tension, not an agreement.** `K.coding.the_safety_half_must_be_field_free` (a general F_p line has no lift) against `K.coding.e4_needs_a_characteristic_zero_input` (E4 on carrier lines is false over F_97 and F_193). They apply to different line classes; a proof must treat the two classes differently.
+- **Two refutations attached to their repairs.** The refuted (TOE) and its refutation claim now point to the repair (TOE≤), `M.toe_aliasing_threshold`. `K.padic.safety_is_the_window_never_reaching_the_wall` is the same window condition.
+- **An eigenvalue law.** `M.stationary_states_are_kummer` (σ₃v = E₂v) and `M.unit_criterion_at_rung_three` (σ₃f = f(p₂ − e₂)) are one Frobenius-at-3 eigen-equation.
+- **Composite conductors.** `K.cyclotomic.the_conductor_acceptance_test_screens_every_import` and the F_T non-lacunarity counterexamples at ℤ/12 and ℤ/20 are the same fact.
+- **Refuted tombstones.** Each now points at the node that superseded it: the corner two-parameter law, v ≤ i₀, bounded flip weight, the mirror law, the window criterion.
+
+## Batches 135–136 — Lane G (geometry), G1–G22 (synthesis scan, 2026-10-20)
+
+`notes/lanes/LANE_G_GEOMETRY.md` had no corpus citation at all, although the image note and the closing assembly lean on its results. New shard: `formulas/lane_g.json`.
+
+- **135 (G1–G9), all over every field:**
+  - the split-locator dictionary and the hole lemma (C₁ = binom(n′−1, k′+1) parametrically; the corpus's binom(n′−1, k′−2) agrees **only at rate ½**);
+  - the split-locator census on hypersurfaces and flats (G2.1, G2.2: O026 §147(a) holds in every characteristic; the units 1.512 C₁ and 0.740 C₁);
+  - **the quantitative rank-one lemma**: more than 1.512 C₁ clique-layer certificates make the line a carrier line; at a hole the threshold is 0.740 C₁; two rich holes force the carrier globally;
+  - transversal flats and the envelope rank (the carrier pencil A + γB);
+  - null clique unions, and the monodromy as the carry cocycle;
+  - Galois orbits of holes over the horizon field.
+- **136 (G13–G22):**
+  - the R^rel audit (the diagonal must be removed; the restatement in orthocentre §222.1 is off by one; the theorem holds for virtual cliques);
+  - the forced-twist envelope criterion and dichotomy, with (D′₂-dom) marked [X] and repaired;
+  - the multi-form Bézout census and the transversality of twist flats (the twist-gluing route is dead);
+  - **the record ratio is a Möbius involution** and incidences are lines (linked to the round note's `M.moebius_rigidity_of_the_record_ratio` and to Theorem O);
+  - the arc law has no lift, and unit-entry minors have v_u ≥ j − 1 (the minor route to (Rank-core) is closed);
+  - claim: (Rank-core) and (K) are torsion on and torsion near the variety; incidence proofs transfer to F_r and height proofs do not.
+
+## Batches 137–138 — Lane G, G23–G55 (synthesis scan, 2026-10-20)
+
+- **137:**
+  - **the key-equation module is the kernel scroll** (Berlekamp–Massey = T3(c)'s scroll; per-parameter and census extremality are different phenomena);
+  - (Loc), the inverse theorem for the flat census, in its first cases (c = 1 exact; half-coset flats (2/3)^{m−j} below and moment flats (ν/2)^{c−1} below), with the question `Q.loc_inverse_theorem_for_the_flat_census` (bottleneck: the d-point Littlewood–Offord bound);
+  - the non-clique condition is an octave condition, with the census squaring each octave.
+- **138:**
+  - full cosets are strippable, and e₃ = 0 iff the triple-sums are antipodally balanced (the octave relaxation of ℤ-safety(3) is [X]);
+  - **the census by generic rank**, #Bad ≤ r·binom(ν, d), over every field, with the question (Drop);
+  - the twist acts on words, not on lines modulo the code (over F_r only the dihedral group acts on a line);
+  - **the fusion lemma and the inversion row count** (M/2 − 1 equations left after a reflection, over every field; the norm form of (Core₂)), with the question (Mirror-4);
+  - **time reversal fixes every close codeword** (real form, antiperiodic word, the runs bound; (No doublet) [C]);
+  - claim: time reversal is the only symmetry that can carry (Core₂).
+- **Links found:**
+  - G46's row count and image note §63 / §75 are one statement in three languages (phases, matrices, rows);
+  - G41's fusion lemma and `M.census_as_a_sum_over_the_pointwise_stabiliser`;
+  - G51's time reversal and the image note's locator mirror (§84);
+  - G23's scroll and the image note's directrix lemma (§25).
+
+## Batches 139–140 — Lane A (algebra), A1–A48 (synthesis scan, 2026-10-20)
+
+`notes/lanes/LANE_A_ALGEBRA.md` had one corpus citation. New shard: `formulas/lane_a.json`.
+
+- **139:**
+  - the hole lemma and the window lemma for comb lines (one criterion, every rung M..2M−1);
+  - Theorem C⁺, rank one, and **the depth filter** (holes are free below the depth of a base; only primitive bases are constrained);
+  - the punctured-window lemma, with [X] on orthocentre §205.3's F_r claim for interior residues;
+  - the anti-periodicity of rank-two bases (separable records; (Rank₂) is the window theorem at its boundary);
+  - **the layer weights and the two Step B mechanisms**: hub Θ(1) against constant-term Θ(n′), crossing at n′ = 44.6, so the campaign's checks were on the wrong side; exclusivity; the direction lemma;
+  - Step B-2 in bits (0.45 bits short at the mean; 2.98 bits to sharpness);
+  - claim: a census constant needs its power of n′.
+- **140:**
+  - **the matching lemma (Match)** (vanishing sums are involutions; m-free stabilisation);
+  - (Rank-core) over F_r factorises, and the mass gate μ < r^{2/φ(h)} (15.80 at conductor 256, about 1 at the bottom of the tower);
+  - hub rigidity from e₄ (hub multiplicity is 1, over Q and at r);
+  - the fold descent for deconvolution and the tower-filter lemma (the 818 exceptional sets at n = 32 are two-scale products);
+  - Lemma M and the crossing lemma (a family of certificates with frozen ends moves only periodic material);
+  - the agreement-side certificate and its units;
+  - Conjecture I in inertia form, with tower invariance as a counting test.
+
+## Batch 141 — Lane C (arithmetic), C1–C23 (synthesis scan, 2026-10-20)
+
+Source: `notes/lanes/LANE_C_ARITHMETIC.md`, which was almost entirely uncited (116 of 117 sections). Added 17 formulas, 3 claims and 3 questions in the new shard `formulas/lane_c.json`.
+
+- **Constants:** the prize prime's 2-adicity and the gate table (G_7 = 249.74, G_8 = 15.80, multi-prime gate); principality near the gate.
+- **Field tags of the safety branch.** Only three load-bearing ⟨0⟩ steps remain: M3, conjugation, and M1. M2 and §224.1 were mis-tagged.
+- **Lifting lemmas:**
+  - semicontinuity;
+  - Hensel for proper configurations;
+  - set-only transfer to non-alias objects;
+  - the comb-line Bad decomposition.
+- **(GR_r), stratified,** and its finite-flat reformulation. (Rank₂)⟨0⟩ + (NA₂) ⟹ (Rank₂) over F_r.
+- **Short and long vanishing sums.** Layers |c| = 2, 4 of §139 add nothing mod r.
+- **(★′) as ideal-lattice emptiness.** No Minkowski or transference argument can prove it.
+- **Window gate** w·t < q^{2/n'}: the window stratum is empty at (4,2), and (4,3) is retracted.
+- **Floor audit.** The wall is degree, not size. The reach index ϱ, and the mass wall q^{2/n'}, which is constant in the field.
+- **Twelve-term concurrence:** it transfers at the quotient conductor. This is read as "no new concurrence mod r", following the C22 addendum.
+- **Depth and carry:** depth carries t·log₂M bits (16 against 45 at the prize), and the carry is the only channel to the labels.
+- **Alias-core relations** are products of records (at least 1792 terms at the prize). Over F_r the fold survives and the twist does not.
+- **Padé uniqueness and (Fib)** ⟨any⟩. The gap is inert, and §138(c) is the equality case.
+- **Gate and Halász** are one method at two dual groups.
+- **Energy:** the exemption and the fold identity E(T) = M³E(C). (E-inv) is retracted.
+- **(WE-count):** Prony, and harmonic quadruples.
+- **Squeezed-window toy** (MEASURED): K_L ≤ 2.19, and the twist part is stable at about 0.25 C₁.
+- **Claims:**
+  - (K) is a good-reduction statement priced, not structured;
+  - a characteristic-0 proof transfers iff r misses its norm product;
+  - (K) is a uniform effective Tate–Voloch statement.
+- **Questions:**
+  - Q.na2_smallest_alias_instance;
+  - Q.step_b2_as_a_power_sum_statement;
+  - Q.we_count_partial_design_rank.
+
+## Batch 142 — Lane C (arithmetic), C24–C42 (synthesis scan, 2026-10-20)
+
+Rounds 5–8 of `notes/lanes/LANE_C_ARITHMETIC.md`. Before this batch only C26.2 (the horizon lemma) was cited. Added 12 formulas, 3 claims and 3 questions; two updates.
+
+- **The minor ideal I_S and its three symmetries:**
+  - deck ⟨any⟩;
+  - Galois ⟨0⟩;
+  - mirror ⟨0⟩, with the accident floor q^{8/n};
+  - the barrier as a theorem, with one separating ideal 𝔑.
+- **The twist test is membership in the horizon prime 𝔭_h𝒪_0.**
+  - The chain of primes and its floors.
+  - Horizon accidents are invisible to the test.
+  - The caveat M² | 4n, which fails at the prize.
+- **The accident law on average over primes:** X log H / Q. At rung 2 it is the plain first moment.
+- **The final theorem over F_q:** #Bad ≤ B₀ + B₁, split into horizon and twist censuses.
+  - **[X] the finite-flat form of (GR_r) is withdrawn** (45 against 26 at q = 97). This is written into M.gr_r_stratified_and_rank_two_over_f_r.
+- **Uniform coordinates:** X = Φ⁻¹(Y_M) with dim Y_M = 2M. The descent gives equations, not a census.
+- **(H) on the sub-period shape.** An accident costs one or two conditions. Lemma U fails mod 𝔭 by pigeonhole (about 2^9300 equal-bulk pairs at the prize).
+- **The sheet form r_γ = ±c_R:**
+  - the three-term identity;
+  - sheet exchange;
+  - the inversion pairing of zeros;
+  - γ as a quotient of sheet sums.
+- **Sheet-exchange base case:**
+  - fibre coincidences are forced (at least 129 in one fibre at the prize);
+  - the Lemma U hypothesis comes from the certificate alone.
+- **Deck dividend:** (Core₂) ⟺ no free deck orbit, and 𝒩_odd ≤ ℒ_odd/M. Also (Core-count).
+- **Conic form [X]** as an equivalence. **6.3** is circular and blind on the classes of index ≡ 0 mod M/2.
+- **Dihedral inversions and the two classes of axes.** H¹(C₂, μ_M) = ℤ/2. (Axis) is recorded as refuted by the FINAL_IDEAS census.
+- **Fibre uncertainty:** the stated mechanism is reversed; (Minor) is a conjecture.
+- **Claims:**
+  - vanishing sums, irreducibility and Galois are one input;
+  - an accident is an event of the base;
+  - the twist defect has a depth.
+- **Questions:**
+  - Q.horizon_lemma_full_form;
+  - Q.sheet_exchange_base_case_forces_a_fibre;
+  - Q.mechanism_of_the_lost_bit_at_rate_one_quarter.
+- **Updates:** the squeezed-window node now carries the C24 narrowing.
+
+## Batch 143 — Lane I (coding), I1–I19 (synthesis scan, 2026-10-20)
+
+Source: `notes/lanes/LANE_I_CODING.md`, which was entirely uncited (23 of 23 sections). Added 14 formulas, 4 claims and 2 questions in the new shard `formulas/lane_i.json`.
+
+**Formulas:**
+- **The coding dictionary.** Interleaved RS and burst. The full window is the Metzner–Kapturowski radius. The rung is the Singleton defect. Twisted RS and Roth–Lempel. Wei's generalized Singleton bounds for μ and k. Repeated-root cyclic codes for the depth law. Rows with no standard name are listed.
+- **Bases are constant-weight words of short interleaved RS[p, p−e−1].** Every classical radius theorem is vacuous on them.
+- **The GL_M no-go and the coset lemma.**
+  - The twist is the whole gain of the fold.
+  - The coset layers j = −1, 0, ≥ 1.
+  - The direction count: at least e + 1 locator directions.
+- **Collisions are secant-flat incidences, and the ideal-pencil character sum.** Subset-product fibres are exact when gcd(s, N) = 1, so (Step B-2)'s right-hand side is exact at the prize.
+- **The two-parameter layer weight** w(p,e) ≈ ρ^e σ^{p−e}. Lane A's w_j is its diagonal. The GGR frame cannot reach (Step B-2).
+- **(Match):**
+  - it is Rédei–de Bruijn–Schoenberg, not Lam–Leung;
+  - the rank identity ρ_π = K/2 − dim(W_π ∩ ker Aᵀ);
+  - [X] §232 table row 3.
+- **The invariance-group bound and the Smith profile.** No number of bounded-modulus conditions closes a family. The arc and depth laws are uncapped.
+- **(Rank-core) and (K) sit at opposite splitting types** (ramified at 2, split at r). The Bézout/Lang–Weil dichotomy.
+- **The Liouville gate** is the only effective Tate–Voloch. Dvornicich–Zannier is vacuous: 1 + i + i ≡ 0 mod (1+2i).
+- **The key-equation scroll has three names, and the gap alone is vacuous.**
+- **The fold descent is restriction of scalars.** Σε = N is conserved; splitness becomes a norm; the sheet group is the fibre.
+- **The excess is a Padé block.** The three ℤ/2s are an element, an automorphism and a torsor. The third carry is H².
+- **The shell identity:** MacWilliams, Pless and Delsarte are shell-blind.
+- **The Poonen–Rubinstein audit of Theorem O:** a₃ = ¼ Alt + ½ Mir, identically in n.
+
+**Claims:**
+- **The reduction dichotomy needs flatness.** This joins Lane I's I11.3 with Lane C's C26.4.
+- **Tate–Voloch names (K) but cannot close it.** This joins I12.4 with C16.3.
+- The programme advances on exact identities.
+- Circle codes are a customer, not a supplier.
+
+**Questions:**
+- Q.configurations_one_pencil_can_carry;
+- Q.pade_block_plus_defect_law.
+
+## Batch 144 — Lane R (review), R0–R24 (synthesis scan, 2026-10-20)
+
+Source: `notes/lanes/LANE_R_REVIEW.md`, which was not cited before (67 sections). Most of it is errata already folded into the notes. Banked here are only the reviewer's own derivations and the corrections that later statements make to nodes in this corpus: 6 formulas, 4 claims, 3 questions and three [X] updates.
+
+**Formulas:**
+- **The minimal-filter lemma.** Every split locator has a filter of degree a with A(0) ≠ 0 for the same window, so the retraction of §245.4 is total.
+- **Padé uniqueness needs the cross-degree bounds.** These fail in the census regime.
+- **The shifted-window census at n = 32** (MEASURED). It has 34042 unstructured sets with e ∈ {2, 3}, which refutes (PA1) and (SST). Also:
+  - the lifted gap (e₀+1)M − 1 − d;
+  - the gap law with its max(q, ·) branch;
+  - e + def_M + 2(q_ext − h) = M − 1.
+- **Mirror closure at rung M+1.** α = −c²x^{m'}ζ^j ᾱ for every set, so an accident needs a conjugate prime pair. A mass bound turns the structural census into a proof.
+- **(H) follows from E4 on its strata.** The first non-implied test is at (64, 8), M' = 2. Barrier repairs: F_{97²}, and twist-fixed sets as a third case.
+- **Close codewords:**
+  - they are self-inversive;
+  - a reflection exchanges the two centres;
+  - the stabiliser surplus table (M ≥ 4 is s(⟨ρ⟩) ≥ 1);
+  - the error set is pair-free on at least M + 3 classes;
+  - hole-blind certificates are codewords with one pole.
+- **The fibre as a modulated filter bank.** Equations left = active channels − 1. A phase of order ≥ 4 never comes alone in characteristic 0.
+
+**Claims:**
+- the exact-identities pattern is half fair (this narrows K.coding.the_programme_advances_on_exact_identities);
+- the recurring slips the gate catches;
+- symmetry and induction explain families, not dense cores;
+- where the ground is firm.
+
+**Questions:**
+- Q.stab_every_certificate_is_a_fixed_point;
+- Q.hb_hole_blind_certificates_are_padding;
+- Q.c_res_prime_mixed_parity_determinants.
+
+**[X] updates (later statements win):**
+- M.pade_uniqueness_and_the_fibre_theorem: the cross-degree bounds.
+- M.twelve_term_concurrence_transfers_at_the_quotient_conductor: the conductor descent is invalid, so 20/18/72 must not be quoted. The correct form is M.transfer_mass_floor.
+- M.record_ratio_is_a_moebius_involution_and_incidences_are_lines: G22.4(b)'s "(C-res) negative" is retracted.
+
+## Batch 145 — Lane S (scout), S0–S16 (synthesis scan, 2026-10-20)
+
+Source: `notes/lanes/LANE_S_SCOUT.md`, which was not cited before. It is a concordance, so this batch banks its method, its findings about what the corpus already holds, and its attributions. 6 claims, 1 question, 1 attestation and 2 attribution updates.
+
+**Claims:**
+- **The fold test, run twice:** once through the fold and once at the archimedean place. Lane files come first, and "not found" in a sampled stretch means unsearched.
+- **Five census constants are suspect by scaling.** They were verified below the crossover at n' = 44.6 and used at n' = 128. The precedent is O026 §120(b).
+- **Seven vocabularies for the degeneration at r:**
+  - shell closure;
+  - aliases;
+  - accidents;
+  - cleanness/TIV;
+  - the (IB′) rank drop;
+  - (GR_r);
+  - the ineffective P₀.
+- **(K) was once stated as a rank drop** (O026 §153/§161: wedge-lattice cleanness, the second GHW) and never extended.
+- **The gapped-multiple question was asked, refuted once, and dropped.** §109(e) asked it; §138(c)'s half-cosets refuted Claim A. The lacunary literature has not been searched.
+- **The d = 3 conic residue of O026 §169 is the w = 2 Halász problem.** It was proved in July and never cited (w = c = d − 1).
+
+**Question:** Q.gap_to_coset_bridge_for_loc (inverse LO gives a GAP; ORTH §194 packing gives a coset).
+
+**Attestation:** the census-scaling rule now cites S7/S9.
+
+**Attribution updates:**
+- The fold descent's norm is R21 U1–U3; new in it is the conservation law Σε = N.
+- The three carries have seven names; the H² carry is O026 §38's wrap.
+
+## Batch 146 — Kummer trace note gaps, and the restart list (synthesis scan, 2026-10-20)
+
+Source: `notes/KUMMER_TRACE_POINT_FORM_20261011.md`, the sections not yet in the shard `formulas/kummer.json`. Plus the closing round's list in `notes/lanes/FINAL_IDEAS_20260927.md`. The discussion note, the final-ideas tests and the phase-matrix note were checked and found already banked.
+
+**Formulas:**
+- **The θ-calculus and the fold cascade:**
+  - Frobenius halves never cancel;
+  - the pair rule o(k+1) = 2o(k) + 1;
+  - def R(f) = 2^a − 1;
+  - the parallelogram rule;
+  - the quad lemma, where the odd half starts exactly at 2^{a+1} − 1.
+- **The generic order of the committee sum, and twin products.**
+  - Skeleton ≤ W − 1 on generic (GP) configurations.
+  - The bare realisation violates the law on 12 of 19, so the code alone cannot prove it.
+  - M² = S·M.
+- **The fold of a committee sum, the tie lemma and the area form:**
+  - one fold is one square root;
+  - the residue mass of points on the circle;
+  - σ₅ = V·h², with h a sum of dipole × dipole × squared distance.
+- **The Klein cross-ratio and the tensor-tie law.** Independent ties add their crossing digits. [X] W − 1 fails at N = 17, repaired by W_even.
+
+**Claim:** what to do first if the work restarts — reflection in real form; the sheet-exchange base case; classify cores; n = 64.
+
+## Batch 147 — fold-clock note gaps (synthesis scan, 2026-10-20)
+
+Source: `notes/FOLD_CLOCK_FRAMING_20261018.md`. The shard `formulas/foldclock.json` already holds 41 of its results; most of the uncited sections are `[D]` discussion. Added 3 formulas and 1 claim.
+
+**Formulas:**
+- **The Jacobi-sum signs are pinned at r** (MEASURED). The 2-adic distance to −1 picks a unique associate at every level, so J(χ,χ) = ζ¹⁹²·J₀ exactly at order 256.
+- **The Weyl sums of the minor are real and their signs are random** (MEASURED). At the model: Gaussian, flat, and structureless in both the additive and the multiplicative spectrum.
+- **The local rule (G1) tested at conductor 16** (MEASURED). It holds generically. There is a never-accidental 2-smooth family. The ⟨3⟩ class needs the decomposition types of the primes as its invariant. The Hankel profile has a large exact half of its own.
+
+**Claim:** order is proved by construction, disorder by counting — the field half is a derandomisation.
+
+## Batch 148 — mod-fold plane gaps (synthesis scan, 2026-10-20)
+
+Source: `notes/MOD_FOLD_PLANE_20261011.md` M6 and M17, together with the M20 audit's corrections. Added 2 formulas in the `refl4` shard.
+
+- **Binary trigonometry in the fold plane.**
+  - Every pair is a half-angle split of its centre.
+  - A quarter-turn pair is the hole split, a virtual point whose hole ratio is a square one level up.
+  - Fold and dilation are the two binary shifts.
+- **The lift part lives below one turn** (MEASURED). The committee expansion carries the whole depth, and the five-point units are not phases. Lifts are invisible in characteristic 2 [P].
+
+The places and phase-matrix notes were checked: their uncited sections are expository or already banked under other anchors, and one is withdrawn (M.rung_complex_uct_and_tor_reading_of_orphans).

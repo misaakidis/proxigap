@@ -262,6 +262,12 @@
  },
  "M.teleport": {
   "area": "odd_tower",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "O.rung"
+   }
+  ],
   "expr": "the sheet split closes the rung j = 2 at every mass and every conductor, in five lines",
   "holds_in": [
    "G.smooth"
@@ -340,6 +346,13 @@
  },
  "M.total_rigidity": {
   "area": "odd_tower",
+  "edges": [
+   {
+    "fence": "rigidity at small mass",
+    "kind": "kin",
+    "to": "M.minimal_mass_safety"
+   }
+  ],
   "expr": "total rigidity at mass at most 7, at EVERY conductor",
   "holds_in": [
    "G.smooth"

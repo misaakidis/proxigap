@@ -1,0 +1,2303 @@
+{
+ "M.augmentation_lemma_one_free_point": {
+  "area": "o2_closed_form",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.half_coset_twist_plucker_incidence"
+   },
+   {
+    "kind": "about",
+    "to": "M.free_points_reduce_a_middle_gap_to_a_bottom_gap"
+   }
+  ],
+  "expr": "omega_{jj'}(S) = 0 <=> e_{2j}(S) = e_{2j'}(S) = 0, or e_{2j+1}(S (+) {y}) = e_{2j'+1}(S (+) {y}) = 0 for some y;  for every free-row pencil a half-coset twist pierces iff the even records of T'' (+) {y} are killed by both attacker functionals for some y in P^1 (E - yO = O_{T'' (+) {y}});  omega_{0j'}(S) = e_{2j'+1}(S (+) {-e_1(S)});  omega_{01}(T'') = -(1/3)(p_3 - p_1^3) != 0 for |c| even over char 0 (Newton, dilation, Kronecker);  (0,2) minor: 6(sigma_5(x_0) - x_0^5) = 5(x_1 + x_0^2)(sigma_3(x_0) - x_0^3), x_a = p_{2^a}(S) the tower generators",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "any multiset S / free-row pencils with sets containing the defect. Single-generator identities close by Kronecker; multi-generator ones are open over the ring except (0,2), closed by the valuation method (round note 149); solution sets are only dilation-stable",
+  "kind": "EQUATION",
+  "provenance": [
+   {
+    "anchor": "## 141. THE PLÜCKER COORDINATES OF THE DESCENDED SET",
+    "commit": "16e6cf00",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   },
+   {
+    "anchor": "## 142. ONE FREE POINT, TWO SILENT RECORDS",
+    "commit": "ebe7abb7",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "omega_{jj'}": {
+    "role": "2x2 minor of the even/odd record matrix"
+   },
+   "x_a": {
+    "role": "tower generator p_{2^a}"
+   }
+  },
+  "verified_how": "proofs on the page; identity checks on a random rational 7-point multiset"
+ },
+ "M.augmentation_principle": {
+  "area": "o2_closed_form",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "O.line"
+   },
+   {
+    "fence": "the coordinate census it transports",
+    "kind": "kin",
+    "to": "M.coordinate_line_census_at_rate_half"
+   }
+  ],
+  "expr": "E_D(X) = prod_{d in D}(1 + zeta^d X):  E_{T (+) D} = E_T E_D, so the line X^m E_D(X) is pierced by T exactly when the coordinate line X^{m+|D|} is pierced by the multiset T (+) D;  the two-term line is D = a coset of mu_t (1 + eps X^t = E_D)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "any multiset D in Z/n. Every cyclotomic line is a coordinate line on an augmented multiset (round note 128 extends this to every line)",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "anchor": "## 116. THE PERIODIC SIDE OF O2, CLOSED",
+    "commit": "8a315cab",
+    "date": "2026-09-05",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "D": {
+    "role": "a multiset in Z/n"
+   },
+   "E_D": {
+    "role": "its generating polynomial"
+   }
+  },
+  "verified_how": "identity on the page"
+ },
+ "M.augmentation_principle_for_every_line": {
+  "area": "o2_closed_form",
+  "edges": [
+   {
+    "kind": "generalizes",
+    "provenance": [
+     {
+      "anchor": "## 128. THE OVERLAP",
+      "commit": "b899dc9a",
+      "date": "2026-09-06",
+      "file": "notes/PRIZE_PROOF_O026_20260902.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.augmentation_principle",
+    "verified_how": "the cyclotomic case R^ in mu_n is round note 116(e)"
+   },
+   {
+    "kind": "about",
+    "to": "O.line"
+   }
+  ],
+  "expr": "C(X) = c' X^m prod_{rho in R}(1 + rho X), R^ := {-1/rho}:  row_i(C, T) = (unit) row_i(X^{m+|R|}, T (+) R^):  a word is pierced by T iff the coordinate line X^{m+|R|} is pierced by the multiset T (+) R^",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "every line over any field (R in Fbar^x its transformed roots). Dictionary: a defect and an unpaired line root are the same thing; the origin (fixed by rotations and squaring) is the free row of the pencils; aligned defects number at most 2^{#partial orbits of R^}, bounded by the line. The keystone becomes symmetry from lacunarity for a multiset with a fixed part and a torsion part",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "anchor": "## 128. THE OVERLAP",
+    "commit": "b899dc9a",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "R^": {
+    "role": "the line's fixed part"
+   },
+   "m": {
+    "role": "multiplicity of 0"
+   }
+  },
+  "verified_how": "proof on the page"
+ },
+ "M.block_theorem": {
+  "area": "o2_closed_form",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.decimation_lemma"
+   }
+  ],
+  "expr": "word on residue class 0 mod M at rung M + 1, T = P (full mu_M-cosets) u U (coset-free, delta = |U|, q_U = floor(delta/M)), g(s) := sum_q f_q p_{q-s}:  pierced <=> sum_{j >= 0} u_{kappa + jM} g(j+1) = 0 for every kappa in [0, M-1];  gamma_T = +-(g(0) + sum_{j >= 1} u_{jM} g(j));  (i) delta < M: pierced iff g(1) = 0, gamma = +-g(0) (twist free and invisible); (ii) blocks of E_U independent: pierced iff g(1) = ... = g(q_U + 1) = 0, gamma = +-g(0); (iii) otherwise U is self-pierced;  census(F) <= 2^{n/M} + R_sp(F)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "every field of characteristic != 2. The field enters only through R_sp, the certificates of sets whose coset-free part is self-pierced",
+  "kind": "EQUATION",
+  "provenance": [
+   {
+    "anchor": "## 136. THE BLOCK THEOREM",
+    "commit": "624a3e84",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "U": {
+    "role": "coset-free twist"
+   },
+   "g": {
+    "role": "the word's decimated coefficients correlated with the base records"
+   }
+  },
+  "verified_how": "proof on the page"
+ },
+ "M.block_theorem_for_every_rank_one_word": {
+  "area": "o2_closed_form",
+  "edges": [
+   {
+    "kind": "generalizes",
+    "provenance": [
+     {
+      "anchor": "## 150. THE BLOCK THEOREM FOR EVERY CENSUS-BEARING WORD",
+      "commit": "735b6658",
+      "date": "2026-09-06",
+      "file": "notes/PRIZE_PROOF_O026_20260902.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.block_theorem",
+    "verified_how": "the single free row is Delta = X^{i_0}"
+   }
+  ],
+  "expr": "for every rank-one pattern word with direction Delta(X) = sum_{i=1}^{M-1} delta_i X^i (round note 124(b)):  row_i(T) = sum_{lambda=0}^{q} g(lambda) (V_U Delta)_{i + lambda M},  i in [0, M];  Delta-block-independent twists are invisible; the residue is the Delta-self-pierced twists, with rank_Delta(U) <= 2 rank(U) (half-coset unions rank <= 3, level-k unions self-pierced for q >= 2^{k+1})",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "covers every line pierced by a full periodic class (or a class over an (r+2)-label sub-polygon) at 8193; pattern-rank >= 2 pencils pierced by a positive fraction of a class without a full sub-polygon family are an (IB)-type count",
+  "kind": "EQUATION",
+  "provenance": [
+   {
+    "anchor": "## 150. THE BLOCK THEOREM FOR EVERY CENSUS-BEARING WORD",
+    "commit": "735b6658",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "Delta": {
+    "role": "row direction"
+   },
+   "g": {
+    "role": "shifted functionals"
+   }
+  },
+  "verified_how": "proof on the page; identity check over F_97 (n = 32, M = 8, r = 3, q = 0, 1, 2)"
+ },
+ "M.c4_safety_residue_point_line_incidence": {
+  "area": "o2_closed_form",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "Q.ib_incidence_bound_at_conductor_256"
+   },
+   {
+    "fence": "the fold clock's point-line form of (H) at level 256: the same separation of set side and line side into two point sets",
+    "kind": "kin",
+    "to": "M.incidence_form_of_H"
+   },
+   {
+    "fence": "D = e_2e_3 - e_1e_4 appears as a coordinate of I(c)",
+    "kind": "kin",
+    "to": "O.horizon_window_minor"
+   }
+  ],
+  "expr": "|c| = 4: pierced <=> <beta_S, I(c)> = 0,  I(c) := (e_2 e_3 - e_1 e_4, e_3, e_1)(c) in F_r^3 (the twist's Pluecker point),  beta_S := (B_phi(W~_S, Y W~_S), B_phi(W~_S, Y^2 W~_S), B_phi(Y W~_S, Y^2 W~_S)) (three quadratic forms of the pair locator);  (IB') at |c| = 4 <=> no line I(c)^perp carries more than ~2^104.6 of the 2^124 points beta_S (a net of quadrics); quadratic-kernel pencils make all beta_S coincide",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "free-row pencils at 8193; Vinh-type finite-field incidence bounds are trivial at these sizes and a quadric can contain half of all locators, so this locates (IB') without bounding it. The minor D = e_2 e_3 - e_1 e_4 here is the horizon minor of the fold-clock note",
+  "kind": "EQUATION",
+  "provenance": [
+   {
+    "anchor": "## 158. THE SAFETY RESIDUE AT `|c| = 4` IS A POINT",
+    "commit": "e584b91e",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "I(c)": {
+    "role": "twist point"
+   },
+   "beta_S": {
+    "role": "pair-part point"
+   }
+  },
+  "verified_how": "identity check over F_257 with random data"
+ },
+ "M.coordinate_descent_ends_at_one_silent_record": {
+  "area": "o2_closed_form",
+  "edges": [
+   {
+    "fence": "where the staircase's dyadic brackets come from",
+    "kind": "kin",
+    "to": "M.staircase"
+   },
+   {
+    "kind": "about",
+    "to": "M.coordinate_line_census_at_rate_half"
+   }
+  ],
+  "expr": "for mu_2-periodic T with base Y: e_{2j}(T) = +- e_j(Y), e_odd(T) = 0, so a window of length a - 1 at conductor n becomes one of length floor or ceil((a-1)/2) at n/2; iterating, the descent ends at ONE silent record e_j(Y) = 0 at conductor n / 2^{floor(log2(a-1))} (the staircase M_c = 2^{ceil(log2 a)} = the forced halvings plus one).  Terminal family exactly: N = 16, |Y| = 4, e_2 = 0: 52 = 4 cosets of mu_4 + 48 'pair + mirror' sets {y, y+8, y+d, y-d}; N = 32, |Y| = 8, e_4 = 0: 11,188 sets, every one containing an antipodal pair",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "coordinate (x^k-direction) lines; the halving is proved, the terminal counts exact at N = 16, 32. The naive 2-gap lemma 'e_u = e_{u+1} = 0 => mu_2-periodic' fails with defects ({0,1,4,8,12} in Z/16)",
+  "kind": "RECURRENCE",
+  "provenance": [
+   {
+    "anchor": "## 119. THE DESCENT FOR THE COORDINATE LINES",
+    "commit": "e721b91f",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "Y": {
+    "role": "base set"
+   },
+   "a": "O.rung"
+  },
+  "verified_how": "on the page; exhaustive counts (harness o026dc)"
+ },
+ "M.decimation_lemma": {
+  "area": "o2_closed_form",
+  "edges": [
+   {
+    "fence": "the fold folds the set (conic obstruction); decimation folds the line (an identity)",
+    "kind": "kin",
+    "to": "M.fold_of_a_line_is_a_conic"
+   },
+   {
+    "kind": "about",
+    "to": "M.lines_pierced_by_every_periodic_set"
+   }
+  ],
+  "expr": "T = P (+) D with V_P = W(X^M):  C V_T = (C V_D) W(X^M) = sum_{r mod M} X^r (G_r W)(X^M),  C V_D = sum_r X^r G_r(X^M);  T pierces C iff for every r mod M the product G_r W has a gap on the window's r-th residue interval J_r (length floor or ceil((a-1)/M))",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "any line, periodic part P with base locator W, defect D. A descent on the LINE (filter by V_D, decimate mod M), with none of the fold's conic obstruction. [D] reading: a line's census is the product of the prices of its M terminal conditions; the two-term line's price is a sign (1/(n/M)), the cheapest possible",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "anchor": "## 120. THE LATTICE COST RECONCILED",
+    "commit": "8fa195dc",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   },
+   {
+    "anchor": "## 121. THE CULPRIT, AND THE ANNIHILATOR MODULE",
+    "commit": "a3ebd17d",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "G_r": {
+    "role": "the r-th M-decimation of C V_D"
+   },
+   "W": {
+    "role": "base locator"
+   }
+  },
+  "verified_how": "identity on the page"
+ },
+ "M.distance_dichotomy_and_cores": {
+  "area": "o2_closed_form",
+  "edges": [
+   {
+    "kind": "refines",
+    "provenance": [
+     {
+      "anchor": "## 132. ALTERNATIVES TO COUNTING",
+      "commit": "15bc0129",
+      "date": "2026-09-06",
+      "file": "notes/PRIZE_PROOF_O026_20260902.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.distinct_certificates_force_small_intersection",
+    "verified_how": "names the mechanism behind the separation"
+   },
+   {
+    "kind": "about",
+    "to": "M.fibre_theorem_swap_classes"
+   }
+  ],
+  "expr": "two sets pierced by one word of degree d >= a are either far, |T \\ T'| >= a, or close, |T \\ T'| <= d - a; in the close case their core C = T intersect T' is pierced at rung a + s and EVERY t-set C u N' through the core is pierced with the same certificate; so the census is the size of an a-separated system of cores (at d = a distinct pierced sets are a-separated)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "lines through x^k; NL' = DL mod Z^d with deg <= s + d - a. Antichain/Sperner and Johnson-scheme bounds A(n, 2a, t) do not reach (the family is one layer for free; the content is the period)",
+  "kind": "EQUATION",
+  "provenance": [
+   {
+    "anchor": "## 132. ALTERNATIVES TO COUNTING",
+    "commit": "15bc0129",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "C": {
+    "role": "core"
+   },
+   "s": {
+    "role": "|T \\ T'|"
+   }
+  },
+  "verified_how": "proof on the page"
+ },
+ "M.distinct_certificates_force_small_intersection": {
+  "area": "o2_closed_form",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.lines_pierced_by_every_periodic_set"
+   },
+   {
+    "kind": "about",
+    "to": "O.line"
+   }
+  ],
+  "expr": "if T, T' pierce a line with distinct certificates (or the same certificate and different codewords) then |T intersect T'| <= t - a;  the certificate is constant on components of the large-intersection graph, so census <= number of components;  on one sign class of the periodic family |T intersect T'| <= t - 2M, and the bound is met exactly when a <= 2M: the bracket IS the minimum distance of RS[<= k] read on the family",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "any line; the word difference is a nonzero polynomial of degree <= k vanishing off T u T'. The packing bound A(n, 2a, t) over all families is vacuous (NEGATIVE.md)",
+  "kind": "INEQUALITY",
+  "provenance": [
+   {
+    "anchor": "## 122. TARGETING (SPLIT)",
+    "commit": "6d7e4ae1",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "T, T'": {
+    "role": "pierced sets"
+   },
+   "a": "O.rung"
+  },
+  "verified_how": "proof on the page"
+ },
+ "M.energy_defect_theorem": {
+  "area": "o2_closed_form",
+  "edges": [
+   {
+    "fence": "class A is where the energy method stops",
+    "kind": "kin",
+    "to": "M.terminal_family_is_binomial"
+   },
+   {
+    "kind": "about",
+    "to": "M.top_gap_forces_coset_union"
+   }
+  ],
+  "expr": "D := t - 2P (points of T outside antipodal pairs):  sum_{c odd} |p_1(cT)|^2 = (n/2)(t - 2P);  e_2(T) = 0 => D <= sqrt(2t);  e_3(T) = 0 => D <= 3 sqrt(2t) + 2;  generally a row with bounded integer coefficients on records of index <= j forces D <= C_j sqrt(t)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "T in Z/2^m; Newton plus Holder/Cauchy-Schwarz against the Galois energies of the odd dilates. FAILS for middle records (C_j grows; class A has e_{t/2}(Y) = 0 with D = t/2). The case P = 0 is THE_BAND_THEOREM's Theorem A (sections: t <= 20 here, 12 with the sharper accounting)",
+  "kind": "INEQUALITY",
+  "provenance": [
+   {
+    "anchor": "## 122. TARGETING (SPLIT)",
+    "commit": "6d7e4ae1",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "D": {
+    "role": "unpaired points"
+   },
+   "P": {
+    "role": "number of antipodal pairs in T"
+   }
+  },
+  "verified_how": "proof on the page"
+ },
+ "M.even_odd_descent_of_the_coordinate_line": {
+  "area": "o2_closed_form",
+  "edges": [
+   {
+    "fence": "re-derived by linear algebra, no Galois",
+    "kind": "kin",
+    "to": "M.top_gap_forces_coset_union"
+   },
+   {
+    "kind": "about",
+    "to": "M.coordinate_descent_ends_at_one_silent_record"
+   }
+  ],
+  "expr": "T = P (pairs, base P') u U (pair-free): E_P(X) = W(X^2), E_U(X) = A(X^2) + X B(X^2), e_{2i}(T) = [Y^i](WA), e_{2i+1}(T) = [Y^i](WB);  the coordinate line at rung a is pierced iff (i) B = 0 mod Y^{floor(a/2)} (the twist U has p_1 = p_3 = ... = p_{2 floor(a/2) - 1} = 0) and (ii) W = A_U^{-1} mod Y^{ceil(a/2)} (the pair-base's first records prescribed by U); iterating (h_0 = a, h_{k+1} = ceil(h_k/2), s = ceil(log2 a) levels) the pierced sets are chains (U_0, ..., U_{s-1}, Y) with a free base",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "any field of odd characteristic > a (every step is an identity with determinant W(0) = A(0) = 1). Over C, p_1(U) = 0 forces U empty (the antipodal-class vector is a Q-basis expansion), so every defect is empty and T is mu_{2^{ceil(log2 a)}}-periodic: the shell theorem without Galois",
+  "kind": "RECURRENCE",
+  "provenance": [
+   {
+    "anchor": "## 125. TIV IN HAND",
+    "commit": "0645e803",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "A, B": {
+    "role": "even and odd halves of the twist's record polynomial"
+   },
+   "W": {
+    "role": "pair-base locator"
+   },
+   "a": "O.rung"
+  },
+  "verified_how": "proof on the page"
+ },
+ "M.fibre_theorem_swap_classes": {
+  "area": "o2_closed_form",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.top_gap_forces_coset_union"
+   },
+   {
+    "kind": "about",
+    "to": "O.line"
+   }
+  ],
+  "expr": "line {F + gamma} through x^k, d = deg F >= a:  T is pierced iff E~_T F^rev has a gap at [d - a + 1, d - 1] (a Pade condition of type (d - a, d)), certificate gamma_T = -[Z^d](E~_T F^rev);  over Z[zeta], two pierced sets with the same low records e_1..e_{d-a} differ by whole cosets of the subgroup of order M_d = 2^{floor(log2(d-1)) + 1}; on such a swap class the certificate is constant unless d is a power of two (then <= 2^{n/d} values); a word of degree d = a has census <= 1 unless d is a power of two (census <= 2^{n/d}); degree < a pierces nothing",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "lines through x^k; Newton plus Galois on 1_T - 1_T'. Explains census 1 at the rungs 2^j + 1 for single words. For d > a the low records are free and Newton-Galois gives classes, not a count (do not repeat)",
+  "kind": "EQUATION",
+  "provenance": [
+   {
+    "anchor": "## 131. THE FIBRE THEOREM",
+    "commit": "219fe03c",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   },
+   {
+    "anchor": "## 132. ALTERNATIVES TO COUNTING",
+    "commit": "15bc0129",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "F^rev": {
+    "role": "reversed word"
+   },
+   "M_d": {
+    "role": "least power of two >= d"
+   }
+  },
+  "verified_how": "proof on the page"
+ },
+ "M.finer_layer_closes_over_the_ring": {
+  "area": "o2_closed_form",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.self_piercing_lacunary_criterion"
+   },
+   {
+    "kind": "about",
+    "to": "M.top_gap_forces_coset_union"
+   }
+  ],
+  "expr": "two-term line X^M + eps X^{(m+1)M} through x^k at rung M + 1 (class 0), T = lift_{M/2}(T'') minus {x}, T'' in mu_{2N}:  the rows collapse to (A') e_{s''-1}(T'') = -eps e_1(T'') and (B) c_x^2 - e_1(T'') c_x - eps pi_{T''} = 0, certificate gamma_T = e_2(T'') + eps pi_{T''};  Lam-Leung forces the pair-free part of T'' to have at most 2 points, so the certificates are functions of the pair part and census <= 2 C(N, s''/2) (<= 2^125 at the prize): the finer layer adds no certificate",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "over Z[zeta], the class-0 member of the two-term family at the prize's parity t = -1 mod M. Not covered: other self-pierced shapes (A1'), deeper levels, the field (over F_p the balancing steps are the TIV-type accidents at conductor 256)",
+  "kind": "EQUATION",
+  "provenance": [
+   {
+    "anchor": "## 139. THE FINER LAYER CLOSES OVER THE RING",
+    "commit": "30fbeee0",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "T''": {
+    "role": "descended set"
+   },
+   "c_x": {
+    "role": "x^{M/2}"
+   }
+  },
+  "verified_how": "proof on the page; one identity check at n = 32, M = 8 over F_97"
+ },
+ "M.fold_of_a_line_is_a_conic": {
+  "area": "o2_closed_form",
+  "concepts": null,
+  "edges": [
+   {
+    "kind": "about",
+    "to": "O.line"
+   },
+   {
+    "fence": "the gap the fold must transport",
+    "kind": "kin",
+    "to": "M.cyclotomic_line_piercing_is_a_gap"
+   }
+  ],
+  "expr": "N(V_T G) = (-1)^t V_{T^2}(Y) (G_e(Y)^2 - Y G_o(Y)^2),  N(P)(Y) := P(X)P(-X)|_{X^2 = Y};  on G = F_1 + gamma F_2:  N(G) = N(F_1) + gamma M(F_1, F_2) + gamma^2 N(F_2),  M(F_1,F_2) = F_1(X)F_2(-X) + F_2(X)F_1(-X);  after j folds (1, gamma, ..., gamma^{2^j}) -- a rational normal curve of degree 2^j",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "every T and G. The descent is linear at every level iff G is a monomial: N(X^m + gamma) = (Y^{m/2} + gamma)^2 (m even, a double line), gamma^2 - Y^m (m odd). Two-term lines of odd spread fold to two-term lines of the same spread; for a generic two-term line the three folded words are independent (36/50 sampled). [finite] the product-form gap does not descend in >= 95% of random gapped pairs; what descends is the gap in the locator's own records (the shadow law)",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "anchor": "## 110. WHY THE CHAIN STOPS AT COORDINATE LINES",
+    "commit": "8b751318",
+    "date": "2026-09-05",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   },
+   {
+    "anchor": "## 111. WHAT MUST BE PROVED ON THE CONIC",
+    "commit": "8eb9233d",
+    "date": "2026-09-05",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "G_e, G_o": {
+    "role": "even and odd parts of G"
+   },
+   "N": {
+    "role": "the fold (norm) map"
+   },
+   "gamma": {
+    "role": "the line parameter"
+   }
+  },
+  "verified_how": "symbolic check on random G, T (harnesses o026ct, o026cu)"
+ },
+ "M.free_points_are_galois_equivariant": {
+  "area": "o2_closed_form",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.free_points_reduce_a_middle_gap_to_a_bottom_gap"
+   },
+   {
+    "fence": "the Kronecker step: conjugates of modulus one force roots of unity",
+    "kind": "kin",
+    "to": "K.coding.endgame_kills_have_one_shape"
+   },
+   {
+    "fence": "the general-r case is exactly a PTE rigidity",
+    "kind": "kin",
+    "to": "K.complexity.pte_is_the_barrier_on_both_sides"
+   }
+  ],
+  "expr": "cyclotomic word (fixed part R^ in mu_n), d = a + r: sigma~_c Y = Y^c on power sums up to order (d-1)/c for odd c;  if 3r <= d - 1 then Y in mu_infinity (Kronecker on the cubing-invariant moduli);  if r(r+1) <= d - 1 then Y in mu_n u {0} and 1_T + 1_R^ - 1_Y is mu_{M_d}-periodic, so census(F) <= sum_{j <= r} C(n+1, j);  coordinate word at an odd rung: gamma_T = -+ e_a(U), the twist's a-th record alone",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "lines through x^k with cyclotomic words, over Z[zeta]. At the prize (n = 2^20, a = 8193) the structure holds for r <= 90 and the crude census bound is under 2^128 for r <= 7. For 3r > d - 1 the statement is a Prouhet-Tarry-Escott rigidity (two r-multisets with equal power sums to high order). The first unconditional O2Z result off the coordinate strata (2026-09-06)",
+  "kind": "EQUATION",
+  "provenance": [
+   {
+    "anchor": "## 134. THE FREE POINTS ARE GALOIS-EQUIVARIANT",
+    "commit": "6304b518",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "M_d": {
+    "role": "least power of two >= d"
+   },
+   "Y": {
+    "role": "free points"
+   },
+   "r": {
+    "role": "d - a"
+   }
+  },
+  "verified_how": "proof on the page"
+ },
+ "M.free_points_reduce_a_middle_gap_to_a_bottom_gap": {
+  "area": "o2_closed_form",
+  "edges": [
+   {
+    "fence": "the same free-point reduction in the framework's spectral language (mod r free points)",
+    "kind": "kin",
+    "to": "M.piercing_is_a_spectral_window_match"
+   },
+   {
+    "kind": "about",
+    "to": "M.augmentation_principle_for_every_line"
+   }
+  ],
+  "expr": "line through x^k, d = deg F >= a, r := d - a, G := F^rev(0) (F^rev)^{-1} mod Z^d:  T is pierced iff E~_T = L G mod Z^d with deg L <= r;  over C, L = prod_{i <= r'} (1 - y_i Z):  p_m(T) = p_m(G) + p_m(Y) for 1 <= m <= d - 1 (the set augmented by the word's fixed part and diminished by r' <= d - a free points has a bottom gap of length d - 1);  certificate gamma_T = ((-1)^d F^rev(0)/d) (p_d(T) + p_d(R^) - p_d(Y_T)): the first power-sum discrepancy",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "lines through x^k; p > d. If the free points fall on the polygon the pierced set is periodic up to the fixed and free parts. One free point folds as 2 y_e y_o = -p_2(G)_o (a hyperbola)",
+  "kind": "EQUATION",
+  "provenance": [
+   {
+    "anchor": "## 133. THE FREE POINTS",
+    "commit": "2d31e7c1",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "G": {
+    "role": "normalised inverse of the reversed word"
+   },
+   "Y": {
+    "role": "free points"
+   }
+  },
+  "verified_how": "proof on the page"
+ },
+ "M.galois_norm_compatibility": {
+  "area": "o2_closed_form",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.free_points_are_galois_equivariant"
+   },
+   {
+    "fence": "the Galois action by odd dilations used here",
+    "kind": "kin",
+    "to": "M.three_twist_and_mirror_generate"
+   }
+  ],
+  "expr": "(GN) sigma_c(L)(Z^c) = N_c(L)(Z) mod Z^d for every odd c (dilation is the mu_c-norm: sigma_c(E~_A)(Z^c) = prod_{omega in mu_c} E~_A(omega Z));  the solutions form a subgroup of 1 + Z Z[zeta][[Z]] whose untruncated polynomial members are exactly the polygon-type products;  the odd part of the free points is the class multiset of pi_0 = p_1(T u R^) when d >= 2r + 2w;  top-supported words (X^t | F) have census <= 3^{n / 2^{ceil(log2 a)}} (3^64 ~ 2^101 at the prize) at every r",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "cyclotomic words through x^k. Regime map: closed for r <= 7 (under budget), structure to r <= 90, r <= a with small w_j, and top-supported words; the DANGEROUS words are long (r ~ t - a >> a), where the free points are roots of a truncated W(Z^M) and every Pade-uniqueness argument is capped",
+  "kind": "EQUATION",
+  "provenance": [
+   {
+    "anchor": "## 135. GALOIS–NORM COMPATIBILITY",
+    "commit": "1861d640",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "L": {
+    "role": "the Pade numerator"
+   },
+   "N_c": {
+    "role": "the mu_c-norm"
+   }
+  },
+  "verified_how": "proof on the page"
+ },
+ "M.gap_theorem_for_augmented_multisets": {
+  "area": "o2_closed_form",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.augmentation_principle"
+   },
+   {
+    "kind": "about",
+    "to": "M.top_gap_forces_coset_union"
+   }
+  ],
+  "expr": "(O2Z) for a multiset D in Z/2^m and a >= 2: if E_T E_D has an (a-1)-gap then T (+) D is mu_M-periodic with M >= 2^{ceil(log2 a) - 1} up to a defect that carries no census; hence the census of X^m E_D at rung a is at most the two-term line's 3^{n/2M}/(n/M)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "evidence: D empty (round note 99, exhaustive N <= 32); D a coset of mu_t (115-116, exact); D = {n/2} (117(b)-(c)); every <= 3-term ternary line at n = 32; all lines at (16, 8, 4) over F_17. Round note 119(a): the naive 2-gap lemma is false with defects, so the statement is about census, not sets. Superseded as the operative target by the pencil statements of 123-124 (lines with second word x^k only)  Image note 59.4 (2026-09-25): read on SETS, (O2Z) fails on the level-2 structured line -- at (32,16,3) the 5992 = 1.20 C_1 non-periodic certificates are neither periodic nor a small defect; what holds there is periodic OR mirror about the antipode of the folded point with an odd number of pairs (M.dihedral_stratum_outgrows_c1_in_certificates). The census-in-gamma reading is untouched.",
+  "kind": "INEQUALITY",
+  "provenance": [
+   {
+    "anchor": "## 117. THE RECIPROCAL LINES AND THE VANISHING-SUM PRINCIPLE",
+    "commit": "adb7ba51",
+    "date": "2026-09-05",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   },
+   {
+    "anchor": "## 59. The progression/gap distinction for (O2Z)",
+    "commit": "3a746cbd",
+    "date": "2026-09-25",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "CONJ",
+  "symbols": {
+   "D": {
+    "role": "multiset"
+   },
+   "M": {
+    "role": "period"
+   },
+   "a": "O.rung"
+  },
+  "verified_how": "stated; evidence on the page"
+ },
+ "M.half_coset_twist_plucker_incidence": {
+  "area": "o2_closed_form",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.free_row_pencil_closed_form"
+   },
+   {
+    "fence": "the framework's later layer-one form of the same incidence",
+    "kind": "kin",
+    "to": "M.layer_one_piercing_is_support"
+   }
+  ],
+  "expr": "free-row pencil (sets containing the defect), T_0 = lift(T''), V_{T''}(Z) = V_e(Z^2) + Z V_o(Z^2) = W~ (A_c(Z^2) + Z B_c(Z^2)):  pierced <=> the 2-plane Pi_{T''} = span{W~ A_c, W~ B_c} meets K_phi = ker phi^(1) cap ker phi^(2), i.e. <Omega(W', c), Phi> = 0 (Pluecker pairing), gamma_T = -<W~ A_c, phi^(1)>/<W~ A_c, phi^(2)>;  small twists pierce only when the attacker's first delta top coefficients vanish and then carry the aligned certificate;  for monomial pencils Omega_{j1 j2} = -pi^2 conj(omega_{j1 j2}(T'')), omega_{jj'} := e_{2j} e_{2j'+1} - e_{2j'} e_{2j+1}",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "free-row pencils at rung M + 1; c = empty degenerates to the main family (incidence automatic)",
+  "kind": "EQUATION",
+  "provenance": [
+   {
+    "anchor": "## 140. THE CENSUS-BEARING PENCIL, REDUCED",
+    "commit": "03b60e2e",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   },
+   {
+    "anchor": "## 141. THE PLÜCKER COORDINATES OF THE DESCENDED SET",
+    "commit": "16e6cf00",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "K_phi": {
+    "role": "codimension-2 kernel of the attacker's functionals"
+   },
+   "W~": {
+    "role": "pair part"
+   },
+   "c": {
+    "role": "pair-free part"
+   }
+  },
+  "verified_how": "proofs on the page"
+ },
+ "M.ideal_pencils_mu_curve_and_hubs": {
+  "area": "o2_closed_form",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.quadratic_pencils_force_twists"
+   },
+   {
+    "fence": "the five-set pencil's unique minimal hub",
+    "kind": "kin",
+    "to": "M.five_set_identity"
+   }
+  ],
+  "expr": "pencil with kernel q F[Y]_{<=60}, q(X^2) = (X^2 - s^2)(X^2 - s'^2): mu(x) := ((x+s)/(x-s), (x+s')/(x-s')), Gamma := mu(P^1) a (1,1)-curve through (1,1);  a pair-free twist c of any size is forced for every pair part iff prod_{x in c} mu(x) in Gamma;  hubs = odd sets F with prod_F mu = (1,1) (i.e. q | B_F): every F \\ x and F u {x'} is forced, hubs are closed under disjoint union; the five-set pencil's census across layers is 5 C(124,60) + C(123,59);  the bad point of a pierced set is the class [O_T mod K] in P^1, so an ideal pencil's census is the size of a product set in F_r^x",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "checked 5000/5000; random-point signed relation counts at n = 128 are exactly trivial (R_2, R_3, R_4 ratios 0.996, 0.988, 0.977); the (star') reductions were stopped at BKZ-50 after two hours",
+  "kind": "EQUATION",
+  "provenance": [
+   {
+    "anchor": "## 167. THE IDEAL PENCILS IN CLOSED FORM",
+    "commit": "6228d4f1",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "F": {
+    "role": "hub"
+   },
+   "mu": {
+    "role": "the mu-curve map"
+   }
+  },
+  "verified_how": "proof on the page; checks"
+ },
+ "M.induced_small_pencil_self_similar_census": {
+  "area": "o2_closed_form",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.ideal_pencils_mu_curve_and_hubs"
+   },
+   {
+    "kind": "about",
+    "to": "K.coding.pi_pencil_layer1_not_harmless"
+   }
+  ],
+  "expr": "census(P) = sum_{j=0}^{62} sum_{|S| = 62 - j} N_j(P o W~_S):  every pair part S induces on F[Y]_{<=j} the small pencil P o W~_S = span(phi_1(W~_S .), phi_2(W~_S .)), and N_j is the pair-free census of that pencil (the original problem at size 2j with no pair part);  ideal pencils = constant induced pencil; the pi-pencil = degenerate induced pencil at j = 2; degeneracy at layer j costs codimension j - 1, so no constant-term construction works at j >= 3",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "free-row pencils at 8193; the layer-3 reflection family is captured by <(Y+kappa)^2, Y>^perp but needs four conditions on S",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "anchor": "## 168. NON-IDEAL PENCILS: THE INDUCED SMALL PENCIL",
+    "commit": "21f549d7",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "N_j": {
+    "role": "pair-free census of a pencil on F[Y]_{<=j}"
+   }
+  },
+  "verified_how": "proof on the page"
+ },
+ "M.integral_modular_dichotomy_of_pierced_sets": {
+  "area": "o2_closed_form",
+  "edges": [
+   {
+    "fence": "the coordinate line's census is wholly integral",
+    "kind": "kin",
+    "to": "M.coordinate_line_census_at_rate_half"
+   },
+   {
+    "kind": "about",
+    "to": "O.line"
+   }
+  ],
+  "expr": "P_p(l) = P_Z(l) disjoint-union R_p(l):  pierced sets whose window conditions hold in Z[zeta_n] (prime-free) plus the modular residue;  expected residue per line C(n,t)/p^{a-1}/<fibre>, which at the answer rung is 2^{nH(rho) - (a*-1) log2 p} ~ 2^0 (B141: one field element per gap condition)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "lines whose coefficients lift to Z[zeta_n]; tested at (16, 8, 3). O2 = (S2Z) integral lines, prime-free, + (S2p) a per-line equidistribution of a - 1 record windows mod p, which no union bound over the |F|^{2(n-k)} lines can give",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "anchor": "## 112. THE INTEGRAL/MODULAR DICHOTOMY OF LINES",
+    "commit": "75b550ee",
+    "date": "2026-09-05",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "P_Z(l)": {
+    "role": "pierced sets over Z[zeta_n]"
+   },
+   "P_p(l)": {
+    "role": "pierced sets mod p"
+   },
+   "R_p(l)": {
+    "role": "modular residue"
+   }
+  },
+  "verified_how": "exact at (16,8,3) for several primes (harness o026cv)"
+ },
+ "M.kernel_descent_bezout_bound": {
+  "area": "o2_closed_form",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.fold_of_a_line_is_a_conic"
+   },
+   {
+    "fence": "incidence count with Bezout",
+    "kind": "kin",
+    "to": "C.incidence"
+   }
+  ],
+  "expr": "IF a kernel descent holds for general lines (at level j the Veronese point (1, gamma, ..., gamma^{2^j}) lies in the kernel of the level-j window matrix, the window halving a -> ceil(a/2)), THEN at the rung-1 base Bezout gives |Bad(l)| <= 2^{s*} 3^L <= 2^{A - 13.5} at the menu (3^64 = 2^101.4, s* = 13, A = 128)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "conditional on the kernel descent, which fails naively for general lines (product-form gaps do not fold); the statement O2 would need is an incidence of a rational normal curve with a hyperplane arrangement",
+  "kind": "INEQUALITY",
+  "provenance": [
+   {
+    "anchor": "## 111. WHAT MUST BE PROVED ON THE CONIC",
+    "commit": "8eb9233d",
+    "date": "2026-09-05",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "DERIV",
+  "symbols": {
+   "A": {
+    "role": "log2 of the budget"
+   },
+   "L": {
+    "role": "base rank"
+   },
+   "s*": {
+    "role": "number of folds to rung 1"
+   }
+  },
+  "verified_how": "derivation on the page"
+ },
+ "M.kummer_law_of_a_line": {
+  "area": "o2_closed_form",
+  "edges": [
+   {
+    "fence": "THE_PROOF's numeral read at x = 1",
+    "kind": "kin",
+    "to": "M.slack_law"
+   },
+   {
+    "kind": "about",
+    "to": "O.line"
+   }
+  ],
+  "expr": "a word with integer coefficients pierced by T over Z[zeta] (2-power conductor) satisfies sum_u (-1)^u c_{i+u} binom(t, u) = 0 mod 2 for every window row i;  for the coordinate line on the shell window this forces 2^{ceil(log2 a)} | t (Lucas): the mass law",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "every vanishing integer sum of 2-power roots of unity has even augmentation (the relation module is generated by antipodal pairs, augmentation 2); the tree's first digit",
+  "kind": "EQUATION",
+  "provenance": [
+   {
+    "anchor": "## 127. THE FOUR TOOLS ON WHAT REMAINS",
+    "commit": "8a105f71",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "c_i": {
+    "role": "word coefficients"
+   },
+   "t": {
+    "role": "|T|"
+   }
+  },
+  "verified_how": "proof on the page"
+ },
+ "M.layer_theorem_and_allowance_equation": {
+  "area": "o2_closed_form",
+  "edges": [
+   {
+    "fence": "the same ineffective transfer (first-order sentence, semicontinuity)",
+    "kind": "kin",
+    "to": "K.complexity.the_safety_half_transfers_from_characteristic_zero_but_ineffectively"
+   },
+   {
+    "kind": "about",
+    "to": "M.reflection_twist_line"
+   }
+  ],
+  "expr": "for every pencil the census at 8193 is at most sum_j C(128 - 2j, 62 - j) N^(j)_max, N^(j)_max = the largest number of twist subspaces Z_j(c) in P^j(F_r) met by one line (a polygon-only quantity: the attacker enters only through one line per layer);  allowance equation sum_{j >= 2} w_j N^(j)_max <= 4.92, w_j = C(128 - 2j, 62 - j)/C(128, 62); the designed incidences sum to 0.35",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "free-row pencils at 8193 over F_r. [X] (round note 162): the crude layer maximum is vacuous (over C one line carries C(128,2) - 64 = 8064 reflection 4-twists), so the residue couples a line's pair-part count with its twist count. Ineffective theorem: there is r_0 such that for every prime r > r_0 with 256 | r - 1 the incidence maxima equal their C-values; provable r_0 ~ 2^{10^3} and beyond, heuristic r_0 << 2^200 -- the effective constant, not the truth, is missing",
+  "kind": "INEQUALITY",
+  "provenance": [
+   {
+    "anchor": "## 161. THE LAYER THEOREM AND THE EFFECTIVITY FORM OF THE SAFETY HALF",
+    "commit": "0b8e5a2a",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "N^(j)_max": {
+    "role": "max twist subspaces met by one line"
+   },
+   "w_j": {
+    "role": "layer weight"
+   }
+  },
+  "verified_how": "proof on the page"
+ },
+ "M.layer_two_geometric_form_and_cauchy_schwarz": {
+  "area": "o2_closed_form",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.twist_invariants_at_conductor_256"
+   },
+   {
+    "fence": "the same layer-2 point-line picture, here with the twist as a line",
+    "kind": "kin",
+    "to": "M.c4_safety_residue_point_line_incidence"
+   }
+  ],
+  "expr": "T is pierced iff the even/odd line l_T = <E_T, O_T> in P(F_r[Y]_{<=62}) meets the attacker's codimension-2 kernel K; at layer 2, in the (beta, delta)-chart of quadratics q = Y^2 + beta Y + delta, twist c is the line delta = tau(c) beta - I(c) and a pair part is the point q_S; Cauchy-Schwarz (two lines meet once): census_2 <= C(128,60) + 2^88.3 + sum_q (F(q) - 1) N(q), F(q) = #{S : q_S = q} -- every excess over one certificate per pair part is a collision of the annihilator map",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "free-row pencils at 8193; F(q) = N_60(K/q) is the aligned capture of the derived flat; N(q) <= 5 off the line at infinity. The constant-term functional is evaluation at the centre 0, a fixed point of the rotation group",
+  "kind": "INEQUALITY",
+  "provenance": [
+   {
+    "anchor": "## 166. THE GEOMETRIC FORM: EVEN/ODD LINES AGAINST A CODIMENSION-2 FLAT",
+    "commit": "6f678504",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "l_T": {
+    "role": "even/odd line"
+   },
+   "q_S": {
+    "role": "annihilator quadratic of a pair part"
+   }
+  },
+  "verified_how": "proof on the page"
+ },
+ "M.level_k_twists_and_polyphase_self_piercing": {
+  "area": "o2_closed_form",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.self_piercing_lacunary_criterion"
+   },
+   {
+    "kind": "about",
+    "to": "M.half_coset_twist_plucker_incidence"
+   }
+  ],
+  "expr": "a level-k twist (T_0 = lift_{M/2^k}(T^(k))) pierces a free-row pencil iff span{V_0, ..., V_{2^k - 1}} (the residue parts of its locator) lies in one hyperplane of the attacker's pencil: 2^k - 1 conditions;  a coset-free U (|U| = qM) is self-pierced iff its M x (q+1) polyphase matrix has rank <= q iff V_U(X) G~(X^M) has a full-block record gap; q' = 1 is impossible; level-k unions (2^k q sub-cosets of mu_{M/2^k}) have rank <= min(2^k, q + 1), so are self-pierced whenever q >= 2^k",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "free-row pencils; for the monomial (0,1) pencil level k is a (2^k - 1)-free-point statement with a mu_{2^k}-symmetric part (k = 2 open over the ring; over F_p a codimension-3 accident). Identity checks exact over F_193, n = 64, M = 16",
+  "kind": "EQUATION",
+  "provenance": [
+   {
+    "anchor": "## 144. THE DEEPER LEVELS AND THE POLYPHASE FORM",
+    "commit": "298277c6",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "V_rho": {
+    "role": "residue parts of the descended locator"
+   },
+   "k": {
+    "role": "level"
+   }
+  },
+  "verified_how": "proofs on the page"
+ },
+ "M.lines_pierced_by_every_periodic_set": {
+  "area": "o2_closed_form",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.answer_point_corrected"
+   },
+   {
+    "fence": "periodic sets are the coset unions of that theorem",
+    "kind": "kin",
+    "to": "M.top_gap_forces_coset_union"
+   }
+  ],
+  "expr": "the lines pierced by every mu_M-periodic set of one sign class (e_t(T) = omega, |T| = t = rM, r >= 2) form span{X^{t+i} - (-1)^t omega X^i : a - M <= i <= M}, of dimension 2M + 1 - a for a <= 2M and 0 for a > 2M; the certificate is -(-1)^M c_M e_M(T): only the i = M direction (the two-term line) carries a census, the other 2M - a directions are pierced with certificate 0",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "x^k-direction lines; given the linear independence of the base records on a class (rank-checked at n = 64, M = 2, 4, 8, rungs M+1..2M+3). The bracket a <= 2M is exact on periodic sets for lines of every shape",
+  "kind": "EQUATION",
+  "provenance": [
+   {
+    "anchor": "## 116. THE PERIODIC SIDE OF O2, CLOSED",
+    "commit": "8a315cab",
+    "date": "2026-09-05",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "M": {
+    "role": "period, a power of two"
+   },
+   "a": "O.rung",
+   "omega": {
+    "role": "the class value e_t(T)"
+   }
+  },
+  "verified_how": "rank checks (harness o026cz_periodic_lines)"
+ },
+ "M.link_dichotomy_segre": {
+  "area": "o2_closed_form",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "Q.ib_incidence_bound_at_conductor_256"
+   },
+   {
+    "kind": "about",
+    "to": "M.locator_spanning_theorem"
+   }
+  ],
+  "expr": "fixed twist c and core S_0 of m - 1 pair labels: the incident one-label extensions are the polygon points of a line P(K cap U_g) meeting the Segre quadric x_1 x_4 = x_2 x_3 in U_g = g span{A_c, Y A_c, B_c, Y B_c}: at most 2, or the whole star (a ruling: locally forced or correlated; or a plane section: full star with a varying free point);  without full or locally forced stars |F_c| <= 2 C(124, m-1)/m = 2 C(124, m)/(125 - m) (~3.1% at m = 60), sharp for Steiner systems S(m-1, m, 124)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "free-row pencils at 8193; full stars over an (m+2)-label sub-polygon force the twist globally. The local method saturates at one label (k-fold extensions give (k+1)^2/128 of the trivial count). (IB') is the statement that the incidence hypergraphs are nowhere near designs",
+  "kind": "INEQUALITY",
+  "provenance": [
+   {
+    "anchor": "## 148. THE LINK DICHOTOMY",
+    "commit": "619b7779",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "F_c": {
+    "role": "incident pair parts of twist c"
+   },
+   "U_g": {
+    "role": "4-dimensional space of extensions"
+   }
+  },
+  "verified_how": "proof on the page; exact check at conductor 64 over F_193 (random pencil link degrees {0: 2916, 1: 336, 2: 24}; designed pencil every star full)"
+ },
+ "M.locator_spanning_theorem": {
+  "area": "o2_closed_form",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.quadratic_pencils_force_twists"
+   }
+  ],
+  "expr": "for D! != 0 in F and |Omega| >= m + D: the D-th symmetric powers V_S^{(x)D} of the locators of the m-subsets S of an (m+D)-subset of Omega form a BASIS of Sym^D(F[Y]_{<=m}) (C(m+D, m) = dim Sym^D);  so a degree-D form vanishing on all m-subset locators of a set with >= m + D points is zero;  corollary: a twist forced on the pair parts of an (m+2)-label sub-polygon is forced everywhere (by a quadratic-pencil kernel); D = 1: the fibre of a certificate contains no full 63-label sub-family",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "any field of characteristic > D; induction on raised exponents. The polygon-free version of symmetry from lacunarity for forms. Ranks checked exactly over F_97 (m = 3..6 for quadrics, m = 3 for cubics)",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "anchor": "## 147. THE LOCATOR-SPANNING THEOREM",
+    "commit": "f92cebdc",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "D": {
+    "role": "degree of the form"
+   },
+   "V_S": {
+    "role": "locator of S"
+   }
+  },
+  "verified_how": "proof on the page"
+ },
+ "M.mirror_theorem_silent_middle_record": {
+  "area": "o2_closed_form",
+  "edges": [
+   {
+    "fence": "a third 'mirror' result, distinct from both named there",
+    "kind": "kin",
+    "to": "K.method.two_laws_are_called_mirror_and_two_are_called_corner"
+   },
+   {
+    "kind": "about",
+    "to": "M.terminal_family_is_binomial"
+   }
+  ],
+  "expr": "a set Y in Z/N symmetric under x -> 2c - x that contains both fixed points c and c + N/2 has its middle record silent: with X = zeta^{-c} Z, E_Y = (1 - Z^2) x self-reciprocal factors is anti-self-reciprocal, so its middle coefficient is its own negative",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "2-power N. A THIRD use of the word 'mirror' (besides the self-inversive law and the refuted M.mirror_law): this one is a reflection-symmetric set forcing a silent record",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "anchor": "## 120. THE LATTICE COST RECONCILED",
+    "commit": "8fa195dc",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "c": {
+    "role": "reflection centre"
+   }
+  },
+  "verified_how": "proof on the page"
+ },
+ "M.moebius_rigidity_of_the_record_ratio": {
+  "area": "o2_closed_form",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.shift_recursion_linear_capture"
+   },
+   {
+    "kind": "about",
+    "to": "K.coding.pi_pencil_layer1_not_harmless"
+   }
+  ],
+  "expr": "the record ratio of S'' u {x} is the Moebius map M_{S''}(x) = (a_2 - x a_1)/(a_1 - x a_0), a_i = phi(Y^i W~_{S''});  a Moebius map with three polygon incidences is determined by them, and the maps with all incidences are the 512 dihedral maps x -> omega x, x -> omega/x;  M_{S''} is dihedral iff phi o Y (or phi and phi o Y^2) vanish on W~_{S''};  the constant-term functional is exactly the one whose shift vanishes on all of F[Y]_{<=59}",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "free-row pencils at 8193. Residue: the point (a_0 : a_1 : a_2) of S'' on one of 2^45 explicit three-incidence loci in P^2 -- the accident question in its final linear form; handoff notes/HANDOFF_O026_20260906.md",
+  "kind": "EQUATION",
+  "provenance": [
+   {
+    "anchor": "## 170. WHERE THE RECURSION STOPS: MÖBIUS RIGIDITY",
+    "commit": "ba7116ca",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "M_{S''}": {
+    "role": "Moebius record-ratio map"
+   }
+  },
+  "verified_how": "proof on the page"
+ },
+ "M.pair_split_of_a_silent_record": {
+  "area": "o2_closed_form",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "K.lattice.the_first_unconditional_twisted_census"
+   },
+   {
+    "fence": "the quadratic sign form's anticoncentration",
+    "kind": "kin",
+    "to": "C.littlewood_offord"
+   }
+  ],
+  "expr": "S = pairs(L) u R (L the pair labels at conductor N/2, R pair-free):  e_k(S) = sum_i (-1)^i e_i(L) e_{k-2i}(R);  so S is e_2-silent iff e_1(L) = e_2(R), and the label sets with prescribed first record sigma are the forced ternary representative of sigma plus any antipodally balanced set (C(N'/2 - u, (m - u)/2) of them);  iterating gives a tower of weighted silent records, and every monomial-pencil incidence is such a tower;  twisted certificates DO exist over Z[zeta]: for the (e_0, e_3) pencil and |c| = 2, P^2 = (15 of the 32 mu_4-cosets of mu_128) u {s_0} gives >= C(32,15) * 68 ~ 2^35.2 members",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "2-power conductors; Lam-Leung for the first record. Consequence [D]: the characteristic-0 safety theorem at 8193 is a COUNT ((L2) for weighted silent records summed over twists), not a vanishing statement; for the second record the count is a quadratic Littlewood-Offord problem for the sign form Q(eps) = sum eps_l eps_l' sqrt(l l') -- bypassed by the energy bound (round note 154)",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "anchor": "## 152. THE RING SIDE IS A COUNT TOO",
+    "commit": "6f96c9fb",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   },
+   {
+    "anchor": "## 153. (L2) FOR THE SECOND RECORD IS A QUADRATIC LITTLEWOOD",
+    "commit": "9f985fe3",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "L": {
+    "role": "pair labels"
+   },
+   "R": {
+    "role": "pair-free part"
+   }
+  },
+  "verified_how": "proofs on the page; identity checks over F_257"
+ },
+ "M.pencil_descent_on_the_pair_base": {
+  "area": "o2_closed_form",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.even_odd_descent_of_the_coordinate_line"
+   },
+   {
+    "kind": "about",
+    "to": "M.pencils_on_a_class_theorem"
+   },
+   {
+    "fence": "descends one level",
+    "kind": "kin",
+    "to": "M.distinct_certificates_force_small_intersection"
+   }
+  ],
+  "expr": "with E~_T(X) = E_T(-X) = W(X^2)(A(X^2) - X B(X^2)) and C = C_e(X^2) + X C_o(X^2):  C(X) E~_T(1/X) = W(1/Y) G_e(Y) + X W(1/Y) G_o(Y),  G_e = C_e A(1/Y) - C_o B(1/Y),  G_o = C_o A(1/Y) - Y^{-1} C_e B(1/Y);  T pierces a pencil at rung a with certificate gamma iff the pair-base P' pierces the twisted base pencils <G_e^(1), G_e^(2)> at rung ceil(a/2) and <G_o^(1), G_o^(2)> at rung floor(a/2) with the SAME gamma; after s = ceil(log2 a) steps the base pierces 2^s twisted pencils (one per residue class) at rungs <= 2 with one certificate",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "any pencil; the twist (pair-free part U_k) enters only through A_U(1/Y), B_U(1/Y). The distance bound descends: |P' intersect P''| <= |P'| - a/2. (S1-rec): over pair-free U != empty the twisted counts sum to at most a constant times the class size (open)",
+  "kind": "RECURRENCE",
+  "provenance": [
+   {
+    "anchor": "## 126. THE PENCIL DESCENT",
+    "commit": "9811f69e",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "G_e, G_o": {
+    "role": "twisted Laurent words on the pair-base"
+   },
+   "gamma": {
+    "role": "certificate"
+   }
+  },
+  "verified_how": "identities on the page"
+ },
+ "M.pencil_is_its_bezoutian": {
+  "area": "o2_closed_form",
+  "edges": [
+   {
+    "fence": "the Bezoutian factorisation for E = P u U",
+    "kind": "kin",
+    "to": "M.bezoutian_pairing_minor"
+   },
+   {
+    "fence": "the rank-one condition",
+    "kind": "kin",
+    "to": "M.rank_one_incidence_for_mca"
+   }
+  ],
+  "expr": "T yields a bad gamma iff the 2 x a window matrix [win(C1 V_T); win(C2 V_T)] has rank exactly 1, gamma_T = -win(C1 V_T)/win(C2 V_T);  rank one iff the window block of V_T(X) V_T(Y) B(X, Y) vanishes, B = C1(X)C2(Y) - C1(Y)C2(X) = (X - Y) Bez(C1, C2)(X, Y);  the x^k lines are the pencils whose Bezoutian is the Hankel matrix (c_{i+l+1})",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "any pair (f_1, f_2) with syndrome polynomials C1, C2; on every pencil met, MCA, CA and PG coincide (none is jointly close)",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "anchor": "## 123. THE PENCILS `[P]`+`[D]`",
+    "commit": "2ba74b74",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "Bez": {
+    "role": "Bezoutian"
+   },
+   "C1, C2": {
+    "role": "syndrome polynomials of the two words"
+   }
+  },
+  "verified_how": "on the page (THE_PROOF's bridge)"
+ },
+ "M.pencils_on_a_class_theorem": {
+  "area": "o2_closed_form",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.rank_one_lemma_for_pointwise_dependent_maps"
+   },
+   {
+    "kind": "about",
+    "to": "M.free_row_pencil_closed_form"
+   },
+   {
+    "kind": "about",
+    "to": "M.star_prime_distinctness_at_bls12_381"
+   }
+  ],
+  "expr": "a pencil pierced (rank exactly one) by every set P (+) D of a mu_M-periodic-plus-D class with r <= (N-3)/2:  a <= 2M - 1: gamma_T = -l_1(W)/l_2(W) with l_i arbitrary affine functionals of the base locator, census up to C(N, r);  a = 2M: a Moebius function of e_1(Y), census the ternary 3^{N/2}/N per sign class;  a > 2M: constant, census 1.  (ND2, pair variation): a quadratic form in (w_1..w_{r-1}) vanishing on every base locator of a class vanishes on its affine span when r <= (N-3)/2",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "N = n/M, r = (t - d)/M. At the menu's rung 8193, N = 128, r = 62 = (N-4)/2 (inside by one); fails at r = 63 (rungs 8192 and 16383 with M = 8192). Consequence: the attack at a bracket edge (8192 = 2M) is necessarily ternary, so star' (O4) is unavoidable there; at 4097..8191 free-row pencils offer C(256,126) ~ 2^254 candidate values",
+  "kind": "EQUATION",
+  "provenance": [
+   {
+    "anchor": "## 124. PENCILS ON A CLASS, CLASSIFIED",
+    "commit": "9f73ede4",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "N": {
+    "role": "base conductor"
+   },
+   "W": {
+    "role": "base locator"
+   },
+   "a": "O.rung",
+   "r": {
+    "role": "base size"
+   }
+  },
+  "verified_how": "proofs on the page"
+ },
+ "M.periodic_family_is_extremal_in_ground_truth": {
+  "area": "o2_closed_form",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.lines_pierced_by_every_periodic_set"
+   },
+   {
+    "kind": "about",
+    "to": "O.line"
+   }
+  ],
+  "expr": "max census over ALL lines: (16, 8, 4) over F_17 (all 17^7 lines), F_97, F_113 = 4, attained only by the periodic family (X^4 and X^6 - omega X^2: 80 lines over F_17); (16, 8, 5), (16, 8, 6) = 1; rate 1/4 (16, 4, 8), (16, 4, 9) over F_97 = 1 (only hidden-codeword lines C = 1/(1 - omega X) are pierced by many sets, all with one certificate); (32, 16, 8) and (32, 16, 7) two-term +-1 lines = 3, by X^4 +- X^12 only",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "x^k-direction lines only (pencils untested); sparse regime C(16,t)/p^{a-1} <= 0.002 except F_17 (0.37). Exhaustive by pairwise intersections of the W_T. Conductor 16 has <= 2^48 lines; the method scales as C(n,t)^2",
+  "kind": "EQUATION",
+  "provenance": [
+   {
+    "anchor": "## 116. THE PERIODIC SIDE OF O2, CLOSED",
+    "commit": "8a315cab",
+    "date": "2026-09-05",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   },
+   {
+    "anchor": "## 118. GROUND TRUTH IN THE SPARSE REGIME",
+    "commit": "0f32a704",
+    "date": "2026-09-05",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "MEASURED",
+  "symbols": {
+   "(n, k, a)": {
+    "role": "domain, dimension, rung"
+   }
+  },
+  "verified_how": "exhaustive (harnesses o026cz_ground_truth16, o026db_ground_truth_pairs)"
+ },
+ "M.pierced_sets_are_agreement_sets_of_a_rational_function": {
+  "area": "o2_closed_form",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.piercing_is_a_linear_recurrence"
+   },
+   {
+    "fence": "MCA error as an incidence count",
+    "kind": "kin",
+    "to": "M.rank_one_incidence_for_mca"
+   }
+  ],
+  "expr": "on the roots of V_T = A u_1 + B u_2:  u_1/u_2 = -B/A on zeta^T,  so the pierced sets are the agreement sets on mu_n of the line's rational function R = u_1/u_2 with the rational functions -B/A of the module; the census is a list size of this rational code at the same rung",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "x^k-direction lines; the MCA-to-list reduction with the received word named, R = u_1/u_2",
+  "kind": "EQUATION",
+  "provenance": [
+   {
+    "anchor": "## 121. THE CULPRIT, AND THE ANNIHILATOR MODULE",
+    "commit": "a3ebd17d",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "R": {
+    "role": "the line's rational function"
+   }
+  },
+  "verified_how": "on the page"
+ },
+ "M.piercing_is_a_cyclotomic_waring_decomposition": {
+  "area": "o2_closed_form",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.piercing_is_a_linear_recurrence"
+   }
+  ],
+  "expr": "T pierces the line iff y = (c_1, ..., c_{t+a-1}) lies in span{v_xi : xi in zeta^T}, v_xi = (xi^j)_{j <= d}, d = t + a - 2, i.e. iff the binary form F_y has a Waring decomposition F_y = sum_{xi in zeta^T} alpha_xi (X - xi Y)^d; by Sylvester such decompositions correspond to degree-t forms of the apolar ideal F_y^perp = (g_1, g_2), a complete intersection with deg g_1 + deg g_2 = t + a",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "x^k-direction lines; classical (Sylvester's theorem, apolarity). Coordinate line = monomial form X^{d-m} Y^m; two-term line = binomial form, an eigenform of X -> zeta_M X whose invariant decompositions are the periodic family",
+  "kind": "EQUATION",
+  "provenance": [
+   {
+    "anchor": "## 122. TARGETING (SPLIT)",
+    "commit": "6d7e4ae1",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "F_y": {
+    "role": "binary form of degree d"
+   },
+   "F_y^perp": {
+    "role": "its apolar ideal"
+   }
+  },
+  "verified_how": "on the page, classical theorems cited"
+ },
+ "M.piercing_is_a_linear_recurrence": {
+  "area": "o2_closed_form",
+  "edges": [
+   {
+    "fence": "the descent read as Berlekamp-Massey; here the window is too short for uniqueness",
+    "kind": "kin",
+    "to": "M.descent_is_berlekamp_massey"
+   },
+   {
+    "fence": "the same linear condition on the complement's locator",
+    "kind": "kin",
+    "to": "M.list_agreement_is_a_divisor_on_a_hyperplane"
+   }
+  ],
+  "expr": "T pierces the line iff s = (c_0, ..., c_{hi-1}) satisfies sum_{u=0}^{t} v_u s_{m-u} = 0 at m = t+1 .. t+a-1 (V_T = sum v_u X^u), and the certificate is the predicted slot c_0 = -sum_{u<t} v_u c_{t-u};  Ann(s) = kernel of the (a-1) x (t+1) Hankel matrix = {A u_1 + B u_2 : deg A <= alpha, deg B <= beta} (Heinig-Rost): a TWO-GENERATED MODULE, not an ideal, because the window t + a - 1 < 2t (Massey)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "x^k-direction lines. Instances: hidden-codeword lines gcd(u_1, u_2) = V_R != 1 (census 1); coordinate line generators 1, X^{t+a-m}; two-term line Ann = {A(X^t - eps) + B X^{a-M}}, whose split members are W(X^M) with the sign. Every classical tool (Berlekamp-Massey uniqueness, gcd arguments, Guruswami-Sudan above sqrt(kn) ~ 0.71n) lives on the ideal side",
+  "kind": "EQUATION",
+  "provenance": [
+   {
+    "anchor": "## 121. THE CULPRIT, AND THE ANNIHILATOR MODULE",
+    "commit": "a3ebd17d",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "s": {
+    "role": "the line's high coefficients"
+   },
+   "u_1, u_2": {
+    "role": "fundamental pair of the Hankel kernel"
+   }
+  },
+  "verified_how": "identities on the page; fundamental-system theorem cited"
+ },
+ "M.quadratic_pencils_force_twists": {
+  "area": "o2_closed_form",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.half_coset_twist_plucker_incidence"
+   },
+   {
+    "fence": "the margin history these numbers belong to",
+    "kind": "kin",
+    "to": "M.answer_point_margin_trajectory"
+   },
+   {
+    "fence": "the next family (round note 162)",
+    "kind": "kin",
+    "to": "M.five_set_identity"
+   }
+  ],
+  "expr": "K_phi = q F_p[Y]_{<=60} (q monic quadratic): B_phi(W~ A_c, W~ B_c) = N_q(W~) B_phi(A_c, B_c), so for every pair part with gcd(q, W~) = 1, T'' = pairs(S) u c is pierced iff q | A_c - y B_c for some y in P^1;  |c| = 2 twists: Pi_{T''} = W~_S span{1, Y} independent of c, so they add at most C(128,61) certificates (C(128,62) + C(128,61) = C(129,62) ~ 2^125.1 < 2^128: unconditionally harmless);  two twist-classes can be designed together, four with beta = 0 (q = Y^2 + delta), giving census >= C(128,62) + 4 C(124,60) ~ 1.25 C(128,62) ~ 2^124.4 (given distinctness)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "free-row pencils at 8193; [X] round note 142(d)'s 'pair-free subconfigurations cannot be forced'. The extremal census later rose to 1.35 C(128,62) (five-set identity, round note 162) and to 3.97 C_1 with the pi-pencil (orthocentre 2026-09-18 normalisation)",
+  "kind": "EQUATION",
+  "provenance": [
+   {
+    "anchor": "## 146. THE QUADRATIC PENCILS FORCE TWISTS",
+    "commit": "64cdd6e7",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "N_q": {
+    "role": "norm from F[Y]/(q)"
+   },
+   "q": {
+    "role": "monic quadratic"
+   }
+  },
+  "verified_how": "proof on the page; exact identity checks at conductor 16 over F_97"
+ },
+ "M.rank_one_lemma_for_pointwise_dependent_maps": {
+  "area": "o2_closed_form",
+  "edges": [
+   {
+    "fence": "the same rank-one-forces-a-common-direction step, there for carriers",
+    "kind": "kin",
+    "to": "M.rank_one_forces_carrier_times_envelope"
+   }
+  ],
+  "expr": "u, v : W -> F^a linear (or affine), u(W) and v(W) linearly dependent for every W  =>  v = lambda u, or u = lambda v, or u = l_1 delta and v = l_2 delta for one fixed delta in F^a",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "any field, any vector or affine space",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "anchor": "## 124. PENCILS ON A CLASS, CLASSIFIED",
+    "commit": "9f73ede4",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "delta": {
+    "role": "common direction"
+   },
+   "u, v": {
+    "role": "the two window maps"
+   }
+  },
+  "verified_how": "proof on the page"
+ },
+ "M.reciprocal_line_duality_collapse": {
+  "area": "o2_closed_form",
+  "edges": [
+   {
+    "fence": "uses the self-inversive symmetry e_{t-j} = e_t conj(e_j), the proved 'mirror law'",
+    "kind": "kin",
+    "to": "K.method.two_laws_are_called_mirror_and_two_are_called_corner"
+   }
+  ],
+  "expr": "for X^m + eps X^{hi-m} (hi = n - k = t + a):  row_i = eps (-1)^t e_t(T) conj(row_{a-i}),  so the line imposes only ceil((a-1)/2) independent conditions",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "from e_{t-u} = e_t conj(e_u), |e_t| = 1. Explains the runners-up at n = 32 (censuses 77, 68, 63 against the two-term line's 113); X^m(1 + X) is the augmentation by {n/2} and its silent-middle-record family (13 base sets at n = 32, 2797 at n = 64) sits one bracket below the two-term line; every base set with a silent record contains an antipodal pair",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "anchor": "## 117. THE RECIPROCAL LINES AND THE VANISHING-SUM PRINCIPLE",
+    "commit": "adb7ba51",
+    "date": "2026-09-05",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "eps": {
+    "role": "a sign"
+   },
+   "hi": {
+    "role": "n - k"
+   }
+  },
+  "verified_how": "checked at n = 32, rungs 3-5, every m, both signs (harness o026da)"
+ },
+ "M.records_are_fourier_coefficients_of_the_chord_product": {
+  "area": "o2_closed_form",
+  "edges": [
+   {
+    "fence": "the same additive-energy moments, later used as the engine",
+    "kind": "kin",
+    "to": "K.coding.the_fourth_moment_bounds_the_mass_of_a_vanishing_record"
+   },
+   {
+    "kind": "about",
+    "to": "M.energy_defect_theorem"
+   }
+  ],
+  "expr": "Phi_U(phi) := prod_{u in U} 2 cos((phi + theta_u)/2):  E_U(e^{i phi}) = e^{i(sum theta_u + u phi)/2} Phi_U(phi),  so e_{u/2 + k}(U) = zeta^{sum U / 2} Phi^_U(k);  for pair-free U with e_j(U) = 0 (1 <= j <= u/2) the circle gives u^{2 - j/2} <= j * j!: a bound on u for j <= 3 (u <= 4 at j = 2, u <= 324 at j = 3; sharper accounting 2 and 12) and NOTHING for j >= 4, where the competing terms are the additive energies sum_c |p_1(cU)|^{2r} = h E_{2r}(U)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "U a subset of the 2h-gon. Non-lacunarity (round note 99) in this language: the chord product of a pair-free polygon has no silent Fourier coefficient. The circle decides the three records nearest each end; the middle records are governed by the additive energy of the pair-free part",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "anchor": "## 127. THE FOUR TOOLS ON WHAT REMAINS",
+    "commit": "8a105f71",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "E_{2r}(U)": {
+    "role": "additive energy"
+   },
+   "Phi_U": {
+    "role": "the chord product"
+   }
+  },
+  "verified_how": "proof on the page (crude constants)"
+ },
+ "M.self_piercing_lacunary_criterion": {
+  "area": "o2_closed_form",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.block_theorem"
+   },
+   {
+    "kind": "about",
+    "to": "M.pencil_descent_on_the_pair_base"
+   }
+  ],
+  "expr": "U = union over k cosets of (coset_i minus S_i), S = disjoint union S_i, q = floor(|U|/M):  U is self-pierced iff some nonzero Gamma in F[Z]_{<= q} and g~ in F[X]_{<= |S| - M - 1} make X^{|S|-1} Gamma(X^M) - g~(X) vanish on S;  never self-pierced if |S| <= M or q = 1 (every field);  the condition has codimension M - q - 1 (positive at the prize, M = 8192, q <= 63);  block matrix U = X Lambda (X the Vandermonde in -x, x in S; Lambda through the label RS code of length k): self-pierced iff a nonzero label codeword lifted by beta' lies in ker X (a dual GRS code of distance M + 1)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "coset-free U. [X] Claim A (no coset-free self-pierced set with |S| > M, q >= 2) is FALSE: k >= 4 half-cosets in distinct mu_M-cosets are coset-free with rank U <= 2 <= q (smallest: n = 16, M = 4, four antipodal pairs in the four mu_4-cosets). Their residue is the census of the mu_{M/2}-layer under two conditions, i.e. the twisted base pencil at the base conductor with the half-coset labels as the twist",
+  "kind": "EQUATION",
+  "provenance": [
+   {
+    "anchor": "## 137. SELF-PIERCED SETS",
+    "commit": "d8824138",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   },
+   {
+    "anchor": "## 138. THE SELF-PIERCED TWISTS ARE THE FINER LAYER",
+    "commit": "5fea03f1",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "Gamma": {
+    "role": "dependency polynomial"
+   },
+   "S": {
+    "role": "points missing from the touched cosets"
+   }
+  },
+  "verified_how": "proofs on the page"
+ },
+ "M.shift_recursion_linear_capture": {
+  "area": "o2_closed_form",
+  "edges": [
+   {
+    "fence": "an unconditional anti-concentration bound",
+    "kind": "kin",
+    "to": "C.littlewood_offord"
+   },
+   {
+    "fence": "the same one-point extension step, quadratic in x",
+    "kind": "kin",
+    "to": "M.one_point_extension_quadratic"
+   }
+  ],
+  "expr": "phi(W~_S) = phi(Y W~_{S''}) - x phi(W~_{S''}) for S = S'' u {x}:  for every functional phi on F[Y]_{<=n}, #{n-subsets S of mu_N : phi(W~_S) = 0} <= C(N, n)/(N + 1 - n) + #{S'' : phi(W~_{S''}) = phi(Y W~_{S''}) = 0};  for a two-point functional at non-polygon points the zero-fibre is at most 1/(N+1-n) of all n-subsets UNCONDITIONALLY (subset-product ratio anti-concentration);  the layer-1 census equals (1/60) sum_{|S''| = 59} #{polygon roots of the explicit quadratic Q_{S''}}, so P(layer 1) <= 2/69 + P_59(D_1)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "any field. 2/69 = 2^-5.1 is 0.6 to 2.5 bits short of closing (beta''-poly); d-point functionals leave a Littlewood-Offord problem on a conic. Layer-3 hubs complete at conductor 32",
+  "kind": "INEQUALITY",
+  "provenance": [
+   {
+    "anchor": "## 169. THE SHIFT RECURSION",
+    "commit": "5b7b748f",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "S''": {
+    "role": "(n-1)-subset"
+   },
+   "phi": {
+    "role": "linear functional"
+   }
+  },
+  "verified_how": "proof on the page"
+ },
+ "M.signed_relation_counts_and_halasz_moment": {
+  "area": "o2_closed_form",
+  "edges": [
+   {
+    "fence": "a Lean-checked Halasz theorem from July was missed in September; this is the September moment inequality",
+    "kind": "kin",
+    "to": "K.method.vocabulary_misses_are_retrieval_failures"
+   },
+   {
+    "fence": "Halasz-type concentration",
+    "kind": "kin",
+    "to": "C.littlewood_offord"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "c0c186a8",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md",
+    "kind": "COMPUTATION",
+    "measures": "signed relation counts R_2, R_3, R_4 of lambda(s) over mu_128",
+    "null": "trivial (random-point) counts (2k)!/k! n^k",
+    "scale": "n = 128, one 61-bit prime p = 1 mod 256",
+    "verdict": "random exactly trivial; odd polygon point mild; antipodal heavy (harmless by pair-invisibility); polygon-label degenerate"
+   }
+  ],
+  "expr": "lambda(s) = (y_1 - s)/(y_2 - s), s in mu_128: a random point has R_2, R_3, R_4 at 0.996, 0.988, 0.977 of the trivial count; an odd polygon point (g, g^3) is mild (1.49x, 2.44x, 4.18x), the antipodal point (g, -g) heavy (7.9x, 30.5x, 116x);  explicit Halasz-type moment inequality in any finite cyclic group: rho <= 1.355 R_4^+-/(2^8 n^8) + 2^-33 at n = 128, i.e. rho <= 2^-24.85 (R_4^+-/R_4^triv), closing (beta'') for coefficient-type pencils whenever the attacker's points carry <= 14x the trivial 8-term relations",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "counts modulo a 61-bit prime p = 1 mod 256 (notes/o026_scripts/relk.c, relk128.log); the inequality is proved, the counts measured. The relation-count hypothesis fails exactly at the structured points (antipodal), where the structure is known (pair-invisibility)",
+  "kind": "INEQUALITY",
+  "provenance": [
+   {
+    "anchor": "## 164. THE `π`-PENCIL, THE CORRECTED LAYER-2 RESIDUE",
+    "commit": "0fa3de2f",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   },
+   {
+    "anchor": "## 171. THE SIGNED RELATION COUNTS AT `n = 128`",
+    "commit": "c0c186a8",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "MEASURED",
+  "symbols": {
+   "R_k": {
+    "role": "signed k-term relation count"
+   },
+   "rho": {
+    "role": "concentration probability"
+   }
+  },
+  "verified_how": "moment inequality proved (round note 164); relation counts measured (round note 171)"
+ },
+ "M.syndromes_are_windows_of_the_high_part": {
+  "area": "o2_closed_form",
+  "edges": [
+   {
+    "fence": "the gap reading of the same windows",
+    "kind": "kin",
+    "to": "M.cyclotomic_line_piercing_is_a_gap"
+   },
+   {
+    "fence": "E0 counts the gamma these windows pierce",
+    "kind": "kin",
+    "to": "M.E0_mca_is_the_certificate_census"
+   },
+   {
+    "fence": "rank one of the two syndrome vectors is the piercing condition",
+    "kind": "kin",
+    "to": "M.rank_one_incidence_for_mca"
+   }
+  ],
+  "expr": "s_j(f, T) = sum_{i=0}^{t} (-1)^i e_i(T) c_{k+a-1-j+i} = [X^{t+a-1-j}] (V_T(X) F_c(X)),  j = 0..a-1,  F_c(X) = sum_{u < n-k} c_{k+u} X^u",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "RS[F, mu_n, k], agreement k + a, T the complement of the agreement set, |T| = t = n - k - a; codeword coefficients drop out. Coordinate-line corollary: on a prime-power domain a fold-injective T has no zero coefficient in V_T, so it is pierced by NO coordinate line at any rung a >= 2 -- the coordinate census is carried by antipodal pairs",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "anchor": "## 109. THE CHAIN, NECESSARY AND SUFFICIENT",
+    "commit": "f6dd808f",
+    "date": "2026-09-05",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "F_c": {
+    "role": "the high part of the word"
+   },
+   "V_T": {
+    "role": "the locator of T"
+   },
+   "a": "O.rung"
+  },
+  "verified_how": "checked on 300 random instances (harness o026cs)"
+ },
+ "M.terminal_family_is_binomial": {
+  "area": "o2_closed_form",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.coordinate_descent_ends_at_one_silent_record"
+   },
+   {
+    "fence": "why this x^k-line count is not the prize's margin",
+    "kind": "kin",
+    "to": "K.coding.the_answer_point_has_3_8_bits_of_margin_not_33"
+   }
+  ],
+  "expr": "silent middle record e_{N/8}... terminal family at base N: class A (top-record cancellation: P a coset of the order-N/8 subgroup, D any N/8-set with sum D = sum P + N/2) has C(7N/8, N/8)/N ~ 2^{0.52N} members (5,176 at N = 32; 177,561,912 = 2^27.4 at N = 64); class M (anti-palindromes, one antipodal pair) (N/2) C(N/4 - 1, N/8 - 1) 2^{N/8 - 1} (4,480 at 32; 2^24.7 at 64); so the terminal family is >= 2^27.6 at N = 64 against 3^{N/4} = 2^25.4: the coordinate line's census exponent is 0.52 per base unit, not 0.40",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "exact counts of the two visible classes (they overlap; other classes exist: 11,188 at N = 32). Both stay below the two-term family's 3^{N/2}/N = 2^{0.79N}. [X] round note 119(e)'s (L2) bound N^{O(1)} 3^{N/4}. As a MARGIN this is the x^k line's; free-row pencils reach C(128,62) at rung 8193 (round note 123)",
+  "kind": "EQUATION",
+  "provenance": [
+   {
+    "anchor": "## 120. THE LATTICE COST RECONCILED",
+    "commit": "8fa195dc",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "N": {
+    "role": "base conductor"
+   }
+  },
+  "verified_how": "exact class counts (harness o026dd)"
+ },
+ "M.transfer_determinant_is_a_two_unit": {
+  "area": "o2_closed_form",
+  "edges": [
+   {
+    "fence": "the same resultant identity Res(A_e, A_o) = +- prod (t_i + t_j)",
+    "kind": "kin",
+    "to": "M.descent_is_berlekamp_massey"
+   },
+   {
+    "kind": "about",
+    "to": "M.even_odd_descent_of_the_coordinate_line"
+   }
+  ],
+  "expr": "U in mu_n distinct, E_U(X) = A_U(X^2) + X B_U(X^2):  Res_Y(A_U, B_U) = eps prod_{i<j}(u_i + u_j), eps a unit of Z[zeta];  it vanishes iff U contains an antipodal pair, and otherwise (2-power conductor) its norm is a power of 2",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the same holds for the Vandermonde of every subset of mu_n, so the descent and polygon interpolation are invertible mod every odd prime: the prime enters the descent only through values, never a degeneracy; the one non-2-unit determinant of the chain is the covolume p of the prime ideal",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "anchor": "## 129. THE PLACES OF THE DESCENT",
+    "commit": "95d70033",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "A_U, B_U": {
+    "role": "even/odd halves"
+   },
+   "U": {
+    "role": "pair-free set"
+   }
+  },
+  "verified_how": "proof on the page (checked by hand at U = {1, i}, {1, zeta_8, i})"
+ },
+ "M.twist_condition_is_a_wronskian_degree": {
+  "area": "o2_closed_form",
+  "edges": [
+   {
+    "fence": "a gap as a Wronskian critical point, the same object one level up",
+    "kind": "kin",
+    "to": "K.combinatorics.a_gap_has_four_equivalent_forms_and_none_counts"
+   },
+   {
+    "kind": "about",
+    "to": "M.tiv_level_conjunction"
+   },
+   {
+    "kind": "about",
+    "to": "M.transfer_determinant_is_a_two_unit"
+   }
+  ],
+  "expr": "W_U(X) := Wr(V_U(X), V_U(-X)) = -2 V_U(X) V_U(-X) sum_{m odd} p_m(U) X^{-m-1};  hence p_1(U) = p_3(U) = ... = p_{2h-1}(U) = 0  <=>  deg W_U <= 2u - 2 - 2h;  on the shadow S = {g^{2x}}: the twist condition is D_S | F^2 - Y D_S'^2 with deg F <= u - 1 - h (a multipole condition: unit charges g^x whose Cauchy transform vanishes to order h + 1 at infinity)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "any characteristic != 2. W_U = 0 identically iff U = -U; W_U is the diagonal of the Bezoutian of the mirror pencil (U, -U), whose determinant Res(V_U(X), V_U(-X)) is the 2-unit. The only finite-place uncertainty principle is the BCH bound (a function on u points has no u consecutive vanishing frequencies)",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "anchor": "## 130. THE TWIST CONDITION, DIRECTLY",
+    "commit": "d5b3b784",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "V_U": {
+    "role": "locator of the twist"
+   },
+   "h": {
+    "role": "number of dark odd moments"
+   }
+  },
+  "verified_how": "identity proved; checked at N = 8, u = 3 over F_97"
+ },
+ "M.twist_invariants_at_conductor_256": {
+  "area": "o2_closed_form",
+  "edges": [
+   {
+    "fence": "I's numerator is the horizon minor D = e_2e_3 - e_1e_4",
+    "kind": "kin",
+    "to": "O.horizon_window_minor"
+   },
+   {
+    "kind": "about",
+    "to": "K.coding.pi_pencil_layer1_not_harmless"
+   },
+   {
+    "kind": "about",
+    "to": "M.reflection_twist_line"
+   }
+  ],
+  "expr": "over all 170,688,000 pair-free 4-twists of mu_256 (exact, modulo a 61-bit prime): the record-ratio invariant tau = e_3/e_1 has fibres of exactly 8064 at the 256 polygon points and at most 40 sets (20 classes) elsewhere; the beta = 0 invariant I = (e_2 e_3 - e_1 e_4)/e_1 has every fibre of size 4;  so the layer-2 multipliers are m_S(m_S - 1) <= 1122 at polygon ratios and <= 20 otherwise",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "exact enumeration at the prize conductor. The polygon-ratio part of (beta'') is an aligned capture: 61-subsets of mu_256 with at most one odd point whose locator lies in the attacker's kernel; the constant-term functional is the only non-collapsing linear functional with zero-fibre 1/128 on locators; conjectured sharp form of (beta'') 2^115.7 * 308 with the pi-pencil extremal",
+  "kind": "EQUATION",
+  "provenance": [
+   {
+    "anchor": "## 165. THE TWIST INVARIANTS AT THE PRIZE CONDUCTOR",
+    "commit": "f2ba35f3",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "MEASURED",
+  "symbols": {
+   "I": {
+    "role": "(e_2e_3 - e_1e_4)/e_1"
+   },
+   "tau": {
+    "role": "record ratio e_3/e_1"
+   }
+  },
+  "verified_how": "exhaustive over all pair-free 4-twists (harness of round note 165)"
+ },
+ "M.unaligned_sets_add_no_certificate": {
+  "area": "o2_closed_form",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.free_row_pencil_closed_form"
+   },
+   {
+    "kind": "about",
+    "to": "M.distance_dichotomy_and_cores"
+   }
+  ],
+  "expr": "free-row pencil at rung M + 1, T missing m defect points (D_0 = D \\ T): T^u = T u D_0 is pierced at rung M + 1 - m with the same gamma, and the evaluation rows are sum_{x in D_0} rho_x x^{-t-i-1} Theta_gamma(x) = 0;  small non-gapped twists and restricted-block-independent twists carry the certificate of an aligned set (same base, or base extended by any q cosets); the only exceptions are gapped small twists (a middle gap of length >= M/2 in the records of < M polygon points) and restricted self-pierced twists, each pierced only under >= 1 resp. >= M - q further linear coincidences",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "free-row pencils of round note 123 at rung M + 1. Periodic-minus-one-point gapped twists are rigid over the ring (Lam-Leung)",
+  "kind": "EQUATION",
+  "provenance": [
+   {
+    "anchor": "## 143. THE UNALIGNED SETS",
+    "commit": "a9863e72",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "D_0": {
+    "role": "missing defect points"
+   },
+   "Theta_gamma": {
+    "role": "the part of V_P F_gamma above the window"
+   }
+  },
+  "verified_how": "proof on the page; identity check n = 32, M = 8, d = 3 over F_97"
+ },
+ "M.valuation_method_closes_the_02_minor": {
+  "area": "o2_closed_form",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.augmentation_lemma_one_free_point"
+   },
+   {
+    "fence": "the same parity principle",
+    "kind": "kin",
+    "to": "M.kummer_law_of_a_line"
+   }
+  ],
+  "expr": "omega_02(T'') = 0 <=> 6 p_5(c+) = 5 p_3(c+)(p_2(c+) + 2P) (c+ = c (+) {-e_1(c)}, P = e_1 of the squared pair labels);  at the prime above 2 of Z[zeta_256] (v(2) = 128): v(LHS) = 128 + v(x), v(RHS) >= 129 + v(x) because p_2 + e_2 + P is a sum of an even number (62 + 2j^2) of roots of unity: the identity is impossible, so the (e_0, e_2) pencil has no twisted certificates over characteristic 0",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "over every field of characteristic 0; the first multi-generator identity closed, with no Galois-equivariance or Kronecker step (a 2-adic size comparison). The method fails for (0,3), where twisted certificates exist (round note 152). Over F_p there is no prime above 2: (IB) again",
+  "kind": "INEQUALITY",
+  "provenance": [
+   {
+    "anchor": "## 149. THE VALUATION METHOD",
+    "commit": "cfde921c",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "c+": {
+    "role": "augmented twist"
+   },
+   "v": {
+    "role": "valuation at (1 - zeta)"
+   }
+  },
+  "verified_how": "proof on the page; identity checks on a random rational multiset"
+ }
+}

@@ -1,6 +1,13 @@
 {
  "M.bell_surface": {
   "area": "quantum",
+  "edges": [
+   {
+    "fence": "no quantum discount",
+    "kind": "kin",
+    "to": "M.zero_quantum_discount"
+   }
+  ],
   "expr": "a multi-prover game with POINT-MASS questions has entangled value = classical value, because shared randomness realizes every one-question correlation",
   "holds_in": [
    "G.general"

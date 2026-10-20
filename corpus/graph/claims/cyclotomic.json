@@ -208,6 +208,13 @@
    "D.coding",
    "D.padic"
   ],
+  "edges": [
+   {
+    "fence": "T1 in general form",
+    "kind": "kin",
+    "to": "M.general_T1"
+   }
+  ],
   "holds_in": [
    "G.smooth",
    "G.general"
@@ -315,6 +322,13 @@
    "D.combinatorics",
    "D.padic"
   ],
+  "edges": [
+   {
+    "fence": "the complement identity for records",
+    "kind": "kin",
+    "to": "M.complement_identity_for_records"
+   }
+  ],
   "holds_in": [
    "G.smooth"
   ],
@@ -333,6 +347,50 @@
   "states": "M.complement_identity_for_records",
   "status": "PROVED",
   "verified_how": "Proved and checked on random sections of two-, three- and four-wall sets; harness experiments/ns1003bw_complement.py. The note also records what the language still lacks: transversality is not a theorem in it."
+ },
+ "K.cyclotomic.a_residue_is_one_eigenvalue_of_an_integer_matrix": {
+  "concepts": [
+   "C.aliasing"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "Q.reduction_adds_nothing_K"
+   },
+   {
+    "fence": "an accident is a nonzero integer whose fingerprint at the chosen prime is zero",
+    "kind": "kin",
+    "to": "M.rung_two_accidents_are_prime_specific"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.line",
+  "payoff": "why every characteristic-zero tool (size, conjugates, valuations) must be replaced through (K) at the prize prime",
+  "provenance": [
+   {
+    "anchor": "## 1. The image",
+    "commit": "c0b77ef5",
+    "date": "2026-09-20",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   },
+   {
+    "anchor": "## 3. The induction: each rung is the horizon after a fold",
+    "commit": "c0b77ef5",
+    "date": "2026-09-20",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "An element alpha of Z[zeta] is the integer matrix alpha(C) (C = multiplication by zeta): its eigenvalues are the conjugates over C and the residues alpha(g^a) over F_r, and N(alpha) = det alpha(C). The value in F_r is one eigenvalue, a fingerprint: identities survive; size, 2-adic valuation, Galois symmetry and positivity do not. Only metric remnant: reduction is injective below mass r^{4/h}.",
+  "status": "PROVED",
+  "verified_how": "standard; the injectivity radius is orthocentre 253 item 1"
  },
  "K.cyclotomic.amplitude_methods_cannot_reach_the_horizon": {
   "concepts": [
@@ -731,6 +789,50 @@
   "statement": "Every object in both halves of the chain lives in a single group: the cyclotomic Siegel units. The two completions of that group are where the analytic chain terminates, as adelic equidistribution.",
   "status": "PROVED",
   "verified_how": "R219's unified chain; R221 identifies both completions as the Chambert-Loir setting, and the synthesis of 187-211 counts twenty-six proved reductions ending there"
+ },
+ "K.cyclotomic.census_bearing_mechanisms_are_unit_relations": {
+  "concepts": [
+   "C.vanishing_sums"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.mirror_theorem_silent_middle_record"
+   },
+   {
+    "kind": "about",
+    "to": "M.top_gap_forces_coset_union"
+   },
+   {
+    "kind": "about",
+    "to": "M.energy_defect_theorem"
+   },
+   {
+    "kind": "about",
+    "to": "M.augmentation_principle"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "payoff": "names the technique the structure half (L1/L2) asks for: classify unit relations among records and prove they force symmetry",
+  "provenance": [
+   {
+    "anchor": "## 122. TARGETING (SPLIT)",
+    "commit": "6d7e4ae1",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Every census-bearing mechanism found (two-term line, top-record cancellation, anti-palindromes) is a relation between records through roots of unity, never through size, so the archimedean place is blind to it and the ramified place sees one digit at a time. The inverse theorem needed is a unit-relation calculus over Z[zeta]; the shell and mirror theorems are its two proved directions.",
+  "status": "DERIV",
+  "verified_how": "reading of round notes 115-121 on the page"
  },
  "K.cyclotomic.coarse_statistics_blind": {
   "concepts": [
@@ -1343,6 +1445,13 @@
    "D.cyclotomic",
    "D.padic"
   ],
+  "edges": [
+   {
+    "fence": "refuted corner-depth models",
+    "kind": "kin",
+    "to": "M.corner_depth_recursion_refuted"
+   }
+  ],
   "evidence": [
    {
     "harness": "experiments/ns1003cm_tower.py; scratch runs explore173.py, explore175.py, explore176.py, explore177.py",
@@ -1381,6 +1490,16 @@
    "D.cyclotomic",
    "D.padic",
    "D.combinatorics"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "O.wall_pair"
+   },
+   {
+    "kind": "about",
+    "to": "C.galois_fixed_field"
+   }
   ],
   "evidence": [
    {
@@ -1515,6 +1634,88 @@
   "statement": "Any proof of (Core_2) must use that zeta_2n is torsion: admissible configurations have certificate zeros on the horizon circle that are not roots of unity, so arguments treating zeta_2n as a generic point of its 2-adic circle (Newton polygon, Gauss norm, ultrametric inequality, Mahler measure) cannot finish. It is an equality case, decided only by an identity: Lam-Leung antipodal balance.",
   "status": "DERIV",
   "verified_how": "a reading of the horizon-64 census (Galois lane, REFL4_WHAT_TO_PROVE correction of 2026-10-04) made on the page in framework sections 11 and 17 and the toolkit's section 14; no new computation"
+ },
+ "K.cyclotomic.k_is_a_good_reduction_statement_priced_not_structured": {
+  "concepts": [
+   "C.certify_absence"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.alggeom"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.lifting_lemmas_semicontinuity_and_set_only_transfer"
+   },
+   {
+    "kind": "about",
+    "to": "M.gr_r_stratified_and_rank_two_over_f_r"
+   },
+   {
+    "kind": "about",
+    "to": "Q.reduction_adds_nothing_K"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.line",
+  "payoff": "explains why no structural r-side argument exists and why a*=8193 is not in danger on the r-side",
+  "provenance": [
+   {
+    "anchor": "## C8. Insight and directions",
+    "commit": "2e1b9f55",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_C_ARITHMETIC.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "(K) is not an inverse theorem but a good-reduction statement: the certificate scheme depends on the family alone, so (K) is attacker-free. At a completely split prime the symmetries that prove (Q) in characteristic 0 are invisible (D(P) = 1); what makes (K) true at r is price, about 8192 conditions of 255 bits against 2^20 bits of entropy.",
+  "status": "DERIV",
+  "verified_how": "reading on the page (C8.1-8.2)"
+ },
+ "K.cyclotomic.k_was_once_stated_as_a_rank_drop": {
+  "concepts": [
+   "C.certify_absence"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.gr_r_stratified_and_rank_two_over_f_r"
+   },
+   {
+    "kind": "about",
+    "to": "M.rank_core_and_k_at_opposite_splitting_types"
+   },
+   {
+    "kind": "about",
+    "to": "Q.reduction_adds_nothing_K"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.line",
+  "payoff": "an unexploited form of (K): rigidity over Z[zeta] degenerating into a divisibility threshold at one prime",
+  "provenance": [
+   {
+    "anchor": "## S11. (Rank-core) vs (K)",
+    "commit": "1d8c3b7f",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_S_SCOUT.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "O026 153 and 161 already turned the F_r side from a count into a rank drop: the wedge lattice spanned by E_T'' ^ O_T'' has full rank mod P iff p does not divide the gcd of the norms of its maximal minors, and (IB') is a statement on the second generalized Hamming weight of the locator code. This framing was reached once, for (IB') only, and never extended to (K) or connected to (Rank-core).",
+  "status": "DERIV",
+  "verified_how": "concordance (S11.2)"
  },
  "K.cyclotomic.kink_accidents_are_confined_and_odd_attainment_births_are_closed": {
   "concepts": [
@@ -1928,6 +2129,13 @@
    "D.padic",
    "D.coding"
   ],
+  "edges": [
+   {
+    "fence": "the middle layer of a wall",
+    "kind": "kin",
+    "to": "M.corner_max_middle_layer_law"
+   }
+  ],
   "holds_in": [
    "G.smooth"
   ],
@@ -1983,6 +2191,17 @@
   "domains": [
    "D.cyclotomic",
    "D.signal"
+  ],
+  "edges": [
+   {
+    "fence": "positivity cannot certify a record nonzero",
+    "kind": "kin",
+    "to": "K.cyclotomic.archimedean_positivity_cannot_prove_record_nonvanishing"
+   },
+   {
+    "kind": "about",
+    "to": "O.K_kernel"
+   }
   ],
   "holds_in": [
    "G.smooth"
@@ -2107,6 +2326,16 @@
    "D.padic",
    "D.coding"
   ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "O.one_octave"
+   },
+   {
+    "kind": "about",
+    "to": "O.wall_pair"
+   }
+  ],
   "holds_in": [
    "G.smooth"
   ],
@@ -2136,6 +2365,18 @@
    "D.cyclotomic",
    "D.padic",
    "D.coding"
+  ],
+  "edges": [
+   {
+    "fence": "one generating polynomial for every record",
+    "kind": "kin",
+    "to": "M.master_equation_for_every_record"
+   },
+   {
+    "fence": "the wall-function form of the same generation",
+    "kind": "kin",
+    "to": "K.cyclotomic.one_wall_function_generates_every_record"
+   }
   ],
   "holds_in": [
    "G.smooth"
@@ -2255,6 +2496,90 @@
   "states": "M.master_equation_for_every_record",
   "status": "PROVED",
   "verified_how": "Proved by Lagrange and checked for 2, 3 and 4 walls; v(Q(zeta^d)) = 3h/2 - 6 + v(1 - zeta^d) for 8 &lt;= v &lt;= h/4, the coincident value at 2h - 6 and the antipodal wall at 5h/2 - 6 by a tie; band digits 11, 12, 15, 16 at h = 64..512. Harness experiments/ns1003bk_wall.py. The archimedean picture (one cosine, Catalan's constant) gives the shape and no digits; section 96(f) records that the wall moments' Taylor series converges too slowly in the band."
+ },
+ "K.cyclotomic.order_is_proved_by_construction_disorder_by_counting": {
+  "concepts": [
+   "C.certify_absence"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.complexity"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.mass_theorem_horizon_average"
+   },
+   {
+    "kind": "about",
+    "to": "M.weyl_sums_of_the_minor_are_real_with_random_signs"
+   },
+   {
+    "kind": "about",
+    "to": "K.cyclotomic.seven_vocabularies_for_the_degeneration_at_r"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.line",
+  "payoff": "names the kind of statement the field half is, and why averaging proves the family but never the instance",
+  "provenance": [
+   {
+    "anchor": "## 38. Meta-insight",
+    "commit": "e38e0bd1",
+    "date": "2026-10-19",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Everything proved in the campaign is a mechanism (a symmetry, a conserved quantity, a carry, a subring); everything conjectured is an absence of mechanism, which mathematics proves only by counting. The field half asks that one explicit function, the minor mod r, fool one explicit test as a random function would: a derandomisation of the averaged theorem, like proving a specific number normal.",
+  "status": "DERIV",
+  "verified_how": "reading on the page (38.1)"
+ },
+ "K.cyclotomic.rank_core_and_k_are_torsion_on_and_near_the_variety": {
+  "concepts": [
+   "C.manin_mumford"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.alggeom"
+  ],
+  "edges": [
+   {
+    "fence": "rigidity in Z[zeta] against its survival at one prime",
+    "kind": "kin",
+    "to": "K.cyclotomic.smoothness_is_what_kills_transfer"
+   },
+   {
+    "kind": "about",
+    "to": "Q.reduction_adds_nothing_K"
+   },
+   {
+    "fence": "what survives reduction",
+    "kind": "kin",
+    "to": "K.cyclotomic.a_residue_is_one_eigenvalue_of_an_integer_matrix"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.line",
+  "payoff": "a test for every lemma: incidence proofs transfer to F_r, height proofs do not",
+  "provenance": [
+   {
+    "anchor": "## G22. (Rank-core) and (K) are one theorem at two places",
+    "commit": "1d8c3b7f",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_G_GEOMETRY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "In the torus G_m^t a base is a torsion point and every condition cuts a variety X/Q. (Rank-core) asks which torsion points lie ON X (Manin-Mumford/Laurent, effective via Lam-Leung); (K) asks which lie NEAR X at the prime (Tate-Voloch for tori, ineffective). Survival rule: a result holds over F_r iff its proof is pure incidence, and over Q iff it uses the product formula.",
+  "status": "DERIV",
+  "verified_how": "the reading on the page; literature quoted from memory, unverified"
  },
  "K.cyclotomic.refl4_residue_is_one_statement_with_three_faces": {
   "concepts": [
@@ -2455,6 +2780,13 @@
    "D.cyclotomic",
    "D.padic"
   ],
+  "edges": [
+   {
+    "fence": "transversal rigidity",
+    "kind": "kin",
+    "to": "M.every_transversal_is_rigid"
+   }
+  ],
   "holds_in": [
    "G.smooth"
   ],
@@ -2592,6 +2924,49 @@
   "statement": "The fold gives no recursion at a seed: the octave identity is empty there because a seed folds to an exact zero, and +-i is not a Teichmuller point, so no Frobenius lift fixes its right angles. Where the twist-free transfer holds the fold conserves the excess, so only seeds new at their level need a direct bound: B(n) <= max(2B(n/2) + 4, B_new(n)).",
   "status": "DERIV",
   "verified_how": "the octave identity and the dilation image are [P] on the page; the excess conservation rests on the twist-free transfer, [T] on two-pair seeds (o026ne); per-seed eps_D <= 0 is false (M25) but the max form survives on the data"
+ },
+ "K.cyclotomic.seven_vocabularies_for_the_degeneration_at_r": {
+  "concepts": [
+   "C.certify_absence"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.alggeom"
+  ],
+  "edges": [
+   {
+    "fence": "the P_0 vocabulary",
+    "kind": "kin",
+    "to": "K.complexity.the_safety_half_transfers_from_characteristic_zero_but_ineffectively"
+   },
+   {
+    "kind": "about",
+    "to": "M.gr_r_stratified_and_rank_two_over_f_r"
+   },
+   {
+    "fence": "the same many-names pattern for the characteristic-0 wall",
+    "kind": "kin",
+    "to": "K.alggeom.six_vocabularies_for_one_wall"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.line",
+  "payoff": "a search key: a result in any one vocabulary is a result about (K)",
+  "provenance": [
+   {
+    "anchor": "## S11. (Rank-core) vs (K)",
+    "commit": "1d8c3b7f",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_S_SCOUT.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "One phenomenon, the loss of characteristic-zero rigidity at a completely split prime, carries seven names: shell closure failing (N3 65-66), aliases (Lane C), accidents (O026), cleanness/TIV, the (IB') rank drop (O026 153, 161), good reduction (GR_r), and the ineffective threshold P_0 of NS1001 9. The prize prime lies below every known bound on P_0.",
+  "status": "DERIV",
+  "verified_how": "concordance (S11.1, S11.3)"
  },
  "K.cyclotomic.smoothness_is_what_kills_transfer": {
   "concepts": [
@@ -2758,6 +3133,48 @@
   "status": "MEASURED",
   "verified_how": "scratch torsion64.py (4.6 s) recorded on the page; sample of the 120 two-pair seeds of M1, depth list corrected in M20; no committed harness"
  },
+ "K.cyclotomic.structure_is_pairing_and_an_accident_finds_its_partner_an_octave_away": {
+  "concepts": [
+   "C.fold"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.vanishing_records_structural_intra_and_interference"
+   },
+   {
+    "kind": "about",
+    "to": "M.gdl_as_a_gcd_and_accidents_as_momenta"
+   },
+   {
+    "fence": "chord products as the safe factorisation",
+    "kind": "kin",
+    "to": "M.lemma_U_chord_products_factor_uniquely"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.line",
+  "payoff": "a diagnostic for which records can vanish by accident at the prize prime",
+  "provenance": [
+   {
+    "anchor": "## 16. The `±` principle",
+    "commit": "4bc0dd44",
+    "date": "2026-09-20",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Every mechanism of the image is half of a pair whose product or sum lives one octave away (chord and antipodal chord, cos and sin parts, island and hole, records and momenta). Structure is pairing within an octave; an accident is a plus that finds its minus one octave away (xy - u^2 = 0). Over F_r a record is safe at every odd prime exactly when it factors into chords, each a {2}-unit.",
+  "status": "DERIV",
+  "verified_how": "the table and diagnostic on the page; the model case is image note 14.2(iii)"
+ },
  "K.cyclotomic.the_atom_generates_every_ground": {
   "concepts": [
    "C.fold",
@@ -2794,6 +3211,13 @@
    "D.cyclotomic",
    "D.padic",
    "D.coding"
+  ],
+  "edges": [
+   {
+    "fence": "which primes a band can see",
+    "kind": "kin",
+    "to": "M.exceptional_primes_per_dyadic_band"
+   }
   ],
   "holds_in": [
    "G.smooth",
@@ -2917,6 +3341,17 @@
    "D.cyclotomic",
    "D.padic"
   ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "Q.safety_j"
+   },
+   {
+    "fence": "safety fails at composite conductors: F_T is lacunary at Z/12 and Z/20",
+    "kind": "kin",
+    "to": "M.f_t_dictionary_and_the_non_lacunarity_conjecture"
+   }
+  ],
   "evidence": [
    {
     "harness": "experiments/ns1003fd_repdict.py (PASS D1-D8), ns1003fe_channels.py (PASS C1-C9), ns1003fn_qi_tools.py (PASS W1-W5), ns1003fb_noimports.py -- all stdlib, all re-run green",
@@ -3030,6 +3465,13 @@
    "D.padic",
    "D.coding"
   ],
+  "edges": [
+   {
+    "fence": "the corner as a subgroup containment",
+    "kind": "kin",
+    "to": "M.corner_is_a_subgroup_containment"
+   }
+  ],
   "holds_in": [
    "G.smooth"
   ],
@@ -3119,6 +3561,42 @@
   "status": "DERIV",
   "verified_how": "argued on the page (framework section 121 claims 1-2) from the odd-part margin (section 112), the five-point odd-part lemma (114), the merge rule (116) and the measured octave rule; experiments/o026jk_reduction_to_seeds.py (15 s) with tables from o026jj; section 124 addendum (o026jn, 74 event classes) for the independence of (S) and (U)."
  },
+ "K.cyclotomic.the_descent_cannot_shrink_the_field_statement_below_conductor_256": {
+  "concepts": [
+   "C.fold"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "Q.ib_incidence_bound_at_conductor_256"
+   },
+   {
+    "kind": "about",
+    "to": "M.pencil_descent_on_the_pair_base"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "payoff": "do not descend below the horizon looking for an easier field statement",
+  "provenance": [
+   {
+    "anchor": "## 142. ONE FREE POINT, TWO SILENT RECORDS",
+    "commit": "ebe7abb7",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The pencil descent is self-similar: at every level the pair-only sets are unconstrained (the main family C(128,62) has no window at conductor 128) while each twisted set carries one incidence. So the field-side bound must be proved at conductor 256 for twisted sets; folding further does not produce a smaller field statement.",
+  "status": "PROVED",
+  "verified_how": "round note 142(e)"
+ },
  "K.cyclotomic.the_energy_gate_closes_every_layer_but_one": {
   "domains": [
    "D.cyclotomic",
@@ -3193,6 +3671,47 @@
   "status": "PROVED",
   "verified_how": "Proved, with q-Legendre energies of the free modes and the resummation (1 - zeta^d) e_j(V) = e_j(V_0) - zeta^d e_j(V_d), both one-wall records units. Harness experiments/ns1003bf_waves.py. Recorded negative in the same section: the bounce expansion is exact but totally overlapping in Z[zeta_8], so it gives no digits."
  },
+ "K.cyclotomic.the_finite_place_gives_only_size_against_r": {
+  "concepts": [
+   "C.adelic_prohibition"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.lattice"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.two_functors"
+   },
+   {
+    "fence": "the same verdict in the NS lane's words",
+    "kind": "kin",
+    "to": "K.cyclotomic.one_prime_offers_only_size_and_conjugates"
+   },
+   {
+    "kind": "about",
+    "to": "Q.ib_incidence_bound_at_conductor_256"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "payoff": "the attack can be certified by computation; the safety half needs an accumulation theorem nobody has",
+  "provenance": [
+   {
+    "anchor": "## 159. THE PROBLEM FROM ALL ITS FACES",
+    "commit": "e5c028ed",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Every open obligation after the pencil arc is one coincidence: a polygon-derived vector lies in an attacker-chosen subspace. At the finite place the only tool is the size of a family against r, so the attack closes (a 2^194 family against 2^255) and the safety does not (2^251.5 vectors, subspace free). The radial functor (fold) survives reduction mod r; the angular one (Galois) does not.",
+  "status": "DERIV",
+  "verified_how": "the map on the page"
+ },
  "K.cyclotomic.the_galois_energy_and_the_ramified_residue_are_one": {
   "concepts": [
    "C.ultrametric_energy",
@@ -3233,6 +3752,17 @@
    "D.padic",
    "D.coding"
   ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "C.merkle_collision"
+   },
+   {
+    "fence": "depth on the Merkle tree of subfields",
+    "kind": "kin",
+    "to": "M.merkle_depth"
+   }
+  ],
   "holds_in": [
    "G.smooth"
   ],
@@ -3260,6 +3790,13 @@
   "domains": [
    "D.cyclotomic",
    "D.padic"
+  ],
+  "edges": [
+   {
+    "fence": "the ground-state law at every prime",
+    "kind": "kin",
+    "to": "M.ground_state_law_at_every_prime"
+   }
   ],
   "holds_in": [
    "G.general",
@@ -3500,6 +4037,17 @@
    "D.coding",
    "D.complexity"
   ],
+  "edges": [
+   {
+    "fence": "what a finite field's prime does to the fold tower",
+    "kind": "kin",
+    "to": "K.coding.safety_cannot_be_domain_only_for_all_primes"
+   },
+   {
+    "kind": "about",
+    "to": "M.shell_is_ramification_depth"
+   }
+  ],
   "holds_in": [
    "G.general",
    "G.prize"
@@ -3582,6 +4130,53 @@
   "statement": "Read from infinity, the certificate's depth starts at its Lucas order 4N + a + b, is conserved or lost at every live fold, and gains only at a tie, so a half-turn cap at ties plus a bound on the radii a + b would give depth below the Lucas order plus one turn, uniformly in N. The per-zero form of that cap was retracted at conductor 256; the tie cap and the radii bound are open.",
   "status": "DERIV",
   "verified_how": "the assembly read at source (framework section 223: steps 1, 2, 4 proved, step 3 conjectured; section 226: one-turn lemma proved, turn conservation measured); the retraction read in section 256"
+ },
+ "K.cyclotomic.the_odd_shell_has_no_archimedean_shadow": {
+  "concepts": [
+   "C.adelic_prohibition"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.lattice"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.tiv_level_conjunction"
+   },
+   {
+    "kind": "about",
+    "to": "M.transfer_determinant_is_a_two_unit"
+   },
+   {
+    "fence": "the archimedean tools stop at the same place",
+    "kind": "kin",
+    "to": "K.cyclotomic.amplitude_methods_cannot_reach_the_horizon"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "payoff": "the twist count needs a finite-place argument; archimedean volume does not exist mod p",
+  "provenance": [
+   {
+    "anchor": "## 129. THE PLACES OF THE DESCENT",
+    "commit": "95d70033",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   },
+   {
+    "anchor": "## 130. THE TWIST CONDITION, DIRECTLY",
+    "commit": "d5b3b784",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The twist condition of the descent lives only at the finite place: over Z[zeta] every odd frequency of a nonempty pair-free set is nonzero (Lam-Leung), and the norm transfer reaches only weight < 16 at every level of the prize's tower (one or all conjugate primes). Do not repeat any norm or product-formula argument on the tower.",
+  "status": "PROVED",
+  "verified_how": "round note 129(b)-(c) with the correction 130(a)"
  },
  "K.cyclotomic.the_orientation_free_half_of_the_seed_bound_is_proved": {
   "concepts": [
@@ -3695,6 +4290,12 @@
    "D.cyclotomic",
    "D.padic"
   ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "K.cyclotomic.the_energy_gate_closes_every_layer_but_one"
+   }
+  ],
   "evidence": [
    {
     "harness": "the harnesses of commits 1b0a09e9 and d0343ccc",
@@ -3737,6 +4338,13 @@
    "D.cyclotomic",
    "D.padic"
   ],
+  "edges": [
+   {
+    "fence": "trace forms of the certificate",
+    "kind": "kin",
+    "to": "K.method.two_traces_are_called_the_trace_of_the_certificate"
+   }
+  ],
   "evidence": [
    {
     "harness": "experiments/ns1003ay_dropout.py, ns1003az_component.py",
@@ -3776,6 +4384,13 @@
    "D.cyclotomic",
    "D.coding",
    "D.padic"
+  ],
+  "edges": [
+   {
+    "fence": "T2 closes the corner stratum b = 2",
+    "kind": "kin",
+    "to": "M.T2_corner_b2"
+   }
   ],
   "holds_in": [
    "G.smooth",
@@ -3988,6 +4603,17 @@
    "D.cyclotomic",
    "D.padic"
   ],
+  "edges": [
+   {
+    "fence": "records reach depth 2",
+    "kind": "kin",
+    "to": "M.exact_growth_law_depth_saturates"
+   },
+   {
+    "kind": "about",
+    "to": "K.padic.the_depth_saturates_at_two"
+   }
+  ],
   "evidence": [
    {
     "harness": "the section's own exhaustive search",
@@ -4070,6 +4696,17 @@
    "D.coding",
    "D.padic"
   ],
+  "edges": [
+   {
+    "fence": "the wall-pair family's strata",
+    "kind": "kin",
+    "to": "M.wall_pair_escape_stratum"
+   },
+   {
+    "kind": "about",
+    "to": "O.wall_pair"
+   }
+  ],
   "holds_in": [
    "G.smooth"
   ],
@@ -4107,6 +4744,18 @@
    "D.cyclotomic",
    "D.coding",
    "D.padic"
+  ],
+  "edges": [
+   {
+    "fence": "three quarters of every wall closed",
+    "kind": "kin",
+    "to": "K.padic.depth_theorem_gives_safety_for_three_quarters_of_walls"
+   },
+   {
+    "fence": "the mod-4 law as the closed form",
+    "kind": "kin",
+    "to": "M.mod4_law"
+   }
   ],
   "holds_in": [
    "G.smooth",
@@ -4352,6 +5001,46 @@
   "status": "PROVED",
   "verified_how": "The scan is exhaustive at h = 8 and sampled at 16, 32, 64: every uncertified cell has a = v_2(d) at least 4 and every certified one has a at most 3, with the h = 32 d = 16 and h = 64 d = 32, 16 middle layers uncertified and h = 64 d = 8 certified. The 2026-09-10 statement is banked separately as K.padic.depth_two_walls_are_closed_for_every_section, checked at h = 32 to 256 in experiments/ns1003cb_corner_law.py."
  },
+ "K.cyclotomic.vanishing_sums_irreducibility_and_galois_are_one_input": {
+  "concepts": [
+   "C.certify_absence"
+  ],
+  "domains": [
+   "D.cyclotomic"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.minor_ideal_of_a_set_and_its_three_symmetries"
+   },
+   {
+    "kind": "about",
+    "to": "K.cyclotomic.one_prime_offers_only_size_and_conjugates"
+   },
+   {
+    "kind": "about",
+    "to": "M.field_tags_of_the_safety_branch"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.line",
+  "payoff": "the vanishing-sum principle, the twist and Kronecker are one characteristic-zero input, not three, so the barrier needs exactly one",
+  "provenance": [
+   {
+    "anchor": "### C25. The barrier as a theorem; the three separators priced",
+    "commit": "cff6382e",
+    "date": "2026-09-27",
+    "file": "notes/lanes/LANE_C_ARITHMETIC.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Three inputs are equivalent: the powers zeta^i (i < n/2) form a Z-basis of Z[zeta_n], X^{n/2} + 1 is irreducible over Q, and (Z/n)^x acts on Q(zeta_n). At a split prime all three fail together, since O/q is F_q^{n/2} and D(P) = 1. Size is the only one of the three with a meaning at P, and there it is a threshold.",
+  "status": "PROVED",
+  "verified_how": "proof on the page (C25.1(c))"
+ },
  "K.cyclotomic.wall_record_factors_along_the_tower": {
   "concepts": [
    "C.fold",
@@ -4397,6 +5086,89 @@
   "status": "PROVED",
   "verified_how": "Proved in the note; harness experiments/ns1003cm_tower.py checks the factorisation and the unique deficient level exactly on 142 (wall, section) pairs at h = 8, 16, 32, 64; scratch run explore167.py over all d and all sampled sections at h = 8..64."
  },
+ "K.method.a_characteristic_zero_proof_transfers_iff_r_misses_its_norm_product": {
+  "concepts": [
+   "C.certify_absence"
+  ],
+  "domains": [
+   "D.cyclotomic"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.field_tags_of_the_safety_branch"
+   },
+   {
+    "kind": "about",
+    "to": "M.floor_audit_reach_index_and_the_degree_wall"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.line",
+  "payoff": "a discipline on proofs: degree and rotation counts above the horizon, M1 only on short sums at conductors 128 and 256, then (K) is a corollary with a finite certificate list",
+  "provenance": [
+   {
+    "anchor": "## C8. Insight and directions",
+    "commit": "2e1b9f55",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_C_ARITHMETIC.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Every characteristic-0 argument, read over Z[zeta], produces an integer P_proof, the product of the norms of the cyclotomic integers it declares non-zero; it transfers to F_r iff r does not divide P_proof. Field-free degree counts have P = 1, M1 below the gate is prime to r, and a use of the twist, Kronecker, the mirror or Lucas on an unfolded object has no controllable P.",
+  "status": "DERIV",
+  "verified_how": "reading on the page (C8.3)"
+ },
+ "K.method.an_accident_is_an_event_of_the_base": {
+  "concepts": [
+   "C.certify_absence"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "Q.accident_budget_conjecture_IV"
+   },
+   {
+    "kind": "about",
+    "to": "M.horizon_lemma_subperiod_shape"
+   },
+   {
+    "kind": "about",
+    "to": "M.deck_dividend_and_the_core_count"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.line",
+  "payoff": "tells a census how to count accidents: per base orbit against sum q^{-s}, s the rank of the base matrix minus one",
+  "provenance": [
+   {
+    "anchor": "## Master plan, section 7 (2026-09-27) — C38",
+    "commit": "ed797774",
+    "date": "2026-09-27",
+    "file": "notes/lanes/LANE_C_ARITHMETIC.md"
+   },
+   {
+    "anchor": "### C42. Most promising ideas and directions",
+    "commit": "ed797774",
+    "date": "2026-09-27",
+    "file": "notes/lanes/LANE_C_ARITHMETIC.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "An accident is an event of the base, not of the set: padding and rotation carry an accident of a base to every set over it with the same parameter, so accidents are counted per orbit of bases. The equations left after the symmetries are the draws, and equations tied by a symmetry are one draw (the prime and its mirror are). What is assumed is only the independence of the draws.",
+  "status": "DERIV",
+  "verified_how": "reading on the page (C38.1(b), C38.3, C42.3)"
+ },
  "K.method.norm_residue_is_a_naming_collision": {
   "concepts": [
    "C.naming_guard"
@@ -4439,6 +5211,17 @@
    "D.cyclotomic",
    "D.padic",
    "D.combinatorics"
+  ],
+  "edges": [
+   {
+    "fence": "the corner maximum",
+    "kind": "kin",
+    "to": "M.corner_max_is_level1_filtration_distance"
+   },
+   {
+    "kind": "about",
+    "to": "M.corner_max_two_parameter_law"
+   }
   ],
   "evidence": [
    {
@@ -4488,6 +5271,12 @@
    "D.coding",
    "D.combinatorics"
   ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.mod4_law"
+   }
+  ],
   "holds_in": [
    "G.smooth"
   ],
@@ -4507,6 +5296,49 @@
   "states": "M.mod4_law",
   "status": "PROVED",
   "verified_how": "Stated at source in the note and in the handoff: \"banked there and cited by no NS or O026 section until now; the corpus sweep that closed gap backfill 3 is what surfaced it\". The theorem is notes/ORCH_the_valuation_ladder.md Theorem 41, dated 2026-08-30; the law it drives is verified exhaustively at h = 8 and 16 and sampled at 32 and 64 in experiments/ns1003cn_ladder.py."
+ },
+ "K.method.the_twist_defect_has_a_depth": {
+  "concepts": [
+   "C.certify_absence"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.padic"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "Q.symmetry_conjecture_I"
+   },
+   {
+    "kind": "about",
+    "to": "M.conjecture_i_inertia_form_and_tower_invariance"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.line",
+  "payoff": "names a hidden case distinction in every fold induction along the tower",
+  "provenance": [
+   {
+    "anchor": "## Master plan, section 7 (2026-09-27) — C38",
+    "commit": "ed797774",
+    "date": "2026-09-27",
+    "file": "notes/lanes/LANE_C_ARITHMETIC.md"
+   },
+   {
+    "anchor": "### C42. Most promising ideas and directions",
+    "commit": "ed797774",
+    "date": "2026-09-27",
+    "file": "notes/lanes/LANE_C_ARITHMETIC.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The fold can be repeated with the same pencil only while the twist stays in the class of the next polygon. The 2-adic valuation of the twist defect theta is the number of fold steps the pencil survives; beyond it the tower continues over a pencil whose twist has higher order than its polygon. Every induction along the tower, Conjecture I included, should state this depth or it stops there.",
+  "status": "DERIV",
+  "verified_how": "reading on the page (C38.1(a))"
  },
  "K.method.three_things_are_called_crystal": {
   "concepts": [

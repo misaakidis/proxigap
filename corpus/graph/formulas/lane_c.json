@@ -1,0 +1,1483 @@
+{
+ "M.accident_law_on_average_over_primes": {
+  "area": "lane_c",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "Q.accident_budget_conjecture_IV"
+   },
+   {
+    "kind": "about",
+    "to": "M.minor_ideal_of_a_set_and_its_three_symmetries"
+   }
+  ],
+  "expr": "for a finite A in O_0 - {0} with H = max |N(alpha)| and Q >= 2, the number of pairs (alpha, P) with P of degree one, N P in [Q, 2Q), alpha in P, is at most |A| log H / log Q <= |A| (n/4) log mu_max / log Q; with ~Q/log Q degree-one primes in the window the AVERAGE number of accidents of X candidate minors is <= X log H / Q -- the law X/q with an explicit constant;  data (rung 2, X = binom(31,14) = 2.65 10^8): q x accidents = 3.95, 3.35, 2.95, 2.25, 2.28, 2.10 (x 10^8) [T], within 1.5 of X: at rung 2 the accident census is the plain first moment X/q;  a set needing d >= 2 independent minors is NOT shown to cost q^-d",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "an average over the prime: proves nothing at a named prime; one condition only",
+  "kind": "INEQUALITY",
+  "payoff": "the first-moment accident law as a theorem on average, with the constant",
+  "provenance": [
+   {
+    "anchor": "### C25. The barrier as a theorem; the three separators priced",
+    "commit": "cff6382e",
+    "date": "2026-09-27",
+    "file": "notes/lanes/LANE_C_ARITHMETIC.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "H": {
+    "role": "largest norm"
+   },
+   "X": {
+    "role": "number of candidate minors"
+   }
+  },
+  "verified_how": "proof on the page (C25.5); the rung-2 data from image note 83.4"
+ },
+ "M.alias_core_relations_are_products_of_records": {
+  "area": "lane_c",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.floor_audit_reach_index_and_the_degree_wall"
+   },
+   {
+    "kind": "about",
+    "to": "M.rank_core_over_f_r_factorises_and_the_mass_gate"
+   },
+   {
+    "fence": "how records factor along the tower",
+    "kind": "kin",
+    "to": "K.cyclotomic.wall_record_factors_along_the_tower"
+   }
+  ],
+  "expr": "the alias residue of a comb line is graded by (M, e, k) and blind to the error rank: E_alias/line = 2^{Mn' H(e/n') - [(e-k+1)(M-k) + (k-1)] log2 q};  its defining equations are the k x k minors of the fast part = products of k records, of length L_k = k! prod binom(t, j_i) (t = eM), so every alias-core relation has L >= t^2 = (eM)^2 against a constant wall;  prize: wall 15, t^2 = 64, true minimum L_2 = e_2 e_5 - e_1 e_6 at 1792 terms against the floor 3.975 at conductor 512 -- out by 451x (113x even at 256);  the residue = window stratum (linear, in reach, closed at (4,2)) u rank drops proper (degree ~t in the points, permanently out of reach);  over F_r reduction mu_n(Z[zeta_n]) -> mu_n(F_q) is a group isomorphism and that is all that survives: the FOLD survives, the TWIST does not",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "split prime q = 1 mod n; the out-of-reach verdict is by the degree wall of C12.3, not a near miss",
+  "kind": "INEQUALITY",
+  "payoff": "(Rank-core)<0> buys the whole non-alias side and nothing on the alias side; the alias side is a hypothesis, not a missing lemma",
+  "provenance": [
+   {
+    "anchor": "## C16. The map from (Rank-core) to (K)",
+    "commit": "1d8c3b7f",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_C_ARITHMETIC.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "L_k": {
+    "role": "number of polygon terms of a k x k record minor"
+   },
+   "k": {
+    "role": "rank of the core"
+   }
+  },
+  "verified_how": "counts on the page (C16.1-16.2)"
+ },
+ "M.conic_form_and_the_twist_blind_classes": {
+  "area": "lane_c",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "Q.core2"
+   },
+   {
+    "kind": "about",
+    "to": "M.twist_test_is_membership_in_the_horizon_prime"
+   }
+  ],
+  "expr": "the conic (Y - C_e)^2 = w' g^2 of 6.2 is the push-forward of the line under z -> (z^2, c(z)) (norm of Y - c from F(z) to F(w')); 'irreducible over F(w')' is c_o != 0 and nothing else;  [X] as an equivalence it is false over every field: for M >= 4, n' >= 8 every set of T <= N - M points of mu_N lies on such an irreducible conic through the word (interpolate one point per class, perturb by the non-even locator), and N/2 + M/2 + 2 <= N - M;  corrected form: a non-even close codeword exists iff the word lies on (Y - C_e)^2 = w' g^2, g != 0, at sigma_1 points with g != 0 and p with g = 0, 2p + sigma_1 >= N + 1 (then sigma_1 >= M + 3);  6.3 (Galois transport (c, gamma, A) -> (c^sigma_k, sigma_k gamma, tau_k A)) is circular (it needs sigma gamma = gamma, i.e. (H), proved only where the codeword is already even), needs <= M moved single classes against sigma_1 >= M + 3, and is BLIND: tau_k sends index a to its antipode iff v_2(a) <= log2 M - 2, so the n' classes of index = 0 mod M/2 are never exchanged by any twist (at M = 4 half of all classes)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "any field for the conic statements; characteristic 0 for the Galois transport",
+  "kind": "IDENTITY",
+  "payoff": "retires two proposed routes to (Core_2) with exact reasons: the conic form loses the multiplicity of pair classes, and the twist cannot see a named half of the classes",
+  "provenance": [
+   {
+    "anchor": "## Round 7 (2026-09-27) — C33–C37",
+    "commit": "91475d19",
+    "date": "2026-09-27",
+    "file": "notes/lanes/LANE_C_ARITHMETIC.md"
+   },
+   {
+    "anchor": "### C33. The conic form (6.2)",
+    "commit": "91475d19",
+    "date": "2026-09-27",
+    "file": "notes/lanes/LANE_C_ARITHMETIC.md"
+   },
+   {
+    "anchor": "### C34. The attempt 6.3",
+    "commit": "91475d19",
+    "date": "2026-09-27",
+    "file": "notes/lanes/LANE_C_ARITHMETIC.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "p": {
+    "role": "number of pair classes"
+   },
+   "sigma_1": {
+    "role": "number of single agreement classes"
+   }
+  },
+  "verified_how": "proofs on the page (C33-C34)"
+ },
+ "M.deck_dividend_and_the_core_count": {
+  "area": "lane_c",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "Q.core2"
+   },
+   {
+    "fence": "another symmetry of the list",
+    "kind": "kin",
+    "to": "M.time_reversal_fixes_every_close_codeword"
+   },
+   {
+    "kind": "about",
+    "to": "O.close_codeword"
+   }
+  ],
+  "expr": "the deck group mu_M acts on the list of close codewords by c -> c(eta .), freely on non-even codewords;  (Core_2) <=> the deck group has no free orbit on any list, so (Core_2) holds for every gamma whose list has fewer than M members (prize: any list bound < 8192 suffices);  deck dividend <any>: with N the number of gamma having a close codeword outside F[z^{M/2}] and L the number of such codewords, N <= L/4 and N_odd <= L_odd/M; over F_q the non-even accidents of one line carry at most 1/M as many parameters as codewords (13 bits at the prize);  (Core-count) [C]: the non-even close codewords of the pencil over all gamma number at most M B' (B' the non-periodic share of the budget) -- 0 in characteristic 0, within the accident budget over F_r; weaker than (Core_2) and than (O3)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "any field for the action and the dividend; (Core-count) is the conjecture, its <0> part still needs Lemma U or the Z-basis",
+  "kind": "INEQUALITY",
+  "payoff": "turns (Core_2) into a list-size bound and pays log2 M bits of the accident budget for free",
+  "provenance": [
+   {
+    "anchor": "### C37. The right target is the count, and the deck group pays for part of it",
+    "commit": "91475d19",
+    "date": "2026-09-27",
+    "file": "notes/lanes/LANE_C_ARITHMETIC.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "N, L": {
+    "role": "parameters and codewords outside F[z^{M/2}]"
+   }
+  },
+  "verified_how": "proofs on the page (C37.1-37.3)"
+ },
+ "M.depth_carries_too_few_bits_and_the_carry_is_the_channel": {
+  "area": "lane_c",
+  "edges": [
+   {
+    "fence": "carry depth labels but cannot exclude",
+    "kind": "kin",
+    "to": "K.padic.the_carry_depth_labels_a_field_zero_but_cannot_exclude_it"
+   },
+   {
+    "kind": "about",
+    "to": "M.anti_periodicity_of_rank_two_bases"
+   },
+   {
+    "fence": "the carry law",
+    "kind": "kin",
+    "to": "C.carry_law"
+   }
+  ],
+  "expr": "a depth statement has full modulus n but only on positions: the exponent set of T n C_s is invariant under b -> b + 2^j n' in Z/n;  (Depth-blind): sets with the same clique partition and the same profiles up to a permutation of occupied label values satisfy the same depth statements, so the family of all depth statements carries at most t log2 M bits about T and is constant on the ~p log2 n' bits of label freedom;  closing step 5 needs e M log2 M >= d(log2 M + log2 n');  prize (M,e) = (4,2), t = 8, d = 5, n' = 128: 16 bits against 45 (deficit 29), frontier n' <= 2.3;  at (8,2) 48 against 50;  every bit of label information a depth argument obtains passes through the carry cocycle kappa_g(s) = floor(gs/n'), which is Z/M-valued: one carry condition is worth log2 M bits (2 at the prize), a full-strength relation log2 n (9), exchange rate log2 n / log2 M;  the dictionary 'depth = fold level' (221.1) is set-only and transfers to F_r unconditionally",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "any field for the mechanism; a depth-based closure of (Rank-core) would be <any> in mechanism and <0> in input, so by C3.4 it covers non-alias objects and leaves (NA_2) where it stands",
+  "kind": "INEQUALITY",
+  "payoff": "a clean negative: depth has the right currency (label information) and too little of it; the carry is the only <any> channel to the labels",
+  "provenance": [
+   {
+    "anchor": "## C14. Depth is **not** parity",
+    "commit": "49af28c7",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_C_ARITHMETIC.md"
+   },
+   {
+    "anchor": "## C15. Answer to Lane A",
+    "commit": "49af28c7",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_C_ARITHMETIC.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "d": {
+    "role": "number of cliques the argument must place"
+   },
+   "kappa_g": {
+    "role": "carry cocycle"
+   }
+  },
+  "verified_how": "counts on the page"
+ },
+ "M.dihedral_inversions_two_classes_of_axes": {
+  "area": "lane_c",
+  "edges": [
+   {
+    "fence": "the measurement that refutes (Axis)",
+    "kind": "kin",
+    "to": "K.coding.the_lost_bit_is_not_tied_to_reflections"
+   },
+   {
+    "kind": "about",
+    "to": "Q.symmetry_conjecture_I"
+   },
+   {
+    "fence": "reflections need one inversion orbit",
+    "kind": "kin",
+    "to": "M.reflection_needs_one_inversion_orbit"
+   }
+  ],
+  "expr": "for zeta^{2 theta} = 1 the inversions c -> c^{dagger kappa}(z) = -x^{-m'} z^{N-M} c(kappa/z), kappa^M = x^2, satisfy c^{dagger kappa dagger kappa'} = c((kappa/kappa')z): with the deck group they generate a dihedral group of order 2M;  the M inversions form TWO classes under the deck group by kappa^{M/2} = +-x (the two kinds of axes of an even polygon: through the deep holes = the poles of the word, or between them), H^1(C_2, mu_M) = mu_M/mu_M^2 = Z/2;  a codeword in F[z^P] sees an inversion only through kappa^P (pulled back from the horizon: one inversion; in F[z^{M/2}]: two, one per class);  (Class) 'fixed by one inversion => fixed by its class' implies (Refl), equals it at M = 4; fixed by one inversion of each class => pulled back;  (Axis) [C] the bit is lost only on a line with inversions, and then by a whole class -- [X] REFUTED by the n = 32 core census (FINAL_IDEAS: cores losing the bit occur on lines without inversions, and on the line with inversions some are fixed by no inversion); the Grunwald-Wang dictionary (place = vertex, m-th power = pulled back along z^M, the one-bit exception = the factor {+-1}) stays an analogy, used in no proof",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "any field for (a)-(e); (Axis) retracted by measurement (later wins). What held on every computed core: it is a union of antipodal pairs",
+  "kind": "IDENTITY",
+  "payoff": "the group-theoretic skeleton of the lost bit (dihedral, two axis classes) with the tempting mechanism recorded as refuted",
+  "provenance": [
+   {
+    "anchor": "## Round 8 (2026-09-27) — C39–C42",
+    "commit": "ed797774",
+    "date": "2026-09-27",
+    "file": "notes/lanes/LANE_C_ARITHMETIC.md"
+   },
+   {
+    "anchor": "### C39. The idea: Grunwald–Wang on the polygon",
+    "commit": "ed797774",
+    "date": "2026-09-27",
+    "file": "notes/lanes/LANE_C_ARITHMETIC.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "dagger kappa": {
+    "role": "inversion of the line"
+   },
+   "theta": {
+    "role": "twist defect"
+   }
+  },
+  "verified_how": "proofs on the page (C39.2); refutation in FINAL_IDEAS"
+ },
+ "M.energy_exemption_and_the_fold_identity": {
+  "area": "lane_c",
+  "edges": [
+   {
+    "fence": "energy as a multiplicity",
+    "kind": "kin",
+    "to": "M.energy_is_the_multiplicity_of_one"
+   },
+   {
+    "fence": "an energy floor identity",
+    "kind": "kin",
+    "to": "M.additive_energy_forced_floor_identity"
+   },
+   {
+    "kind": "about",
+    "to": "M.gate_and_halasz_are_one_method_at_two_dual_groups"
+   },
+   {
+    "fence": "the off-diagonal energy",
+    "kind": "kin",
+    "to": "M.offdiagonal_energy_bound"
+   }
+  ],
+  "expr": "for T in mu_n: E(T) = sum_s r(s)^2 <= |T|^3 with equality iff T is a coset of mu_{|T|};  FOLD IDENTITY: if T is a union of k cosets of mu_M with quotient set C then E(T) = M^3 E(C), so E(T)/|T|^3 = E(C)/k^3 -- the energy ratio is invariant under the fold, and a union of cosets is near-maximal only if its quotient is (the exemption list is 'cosets', applied recursively down the chain);  E(T)/(|T|^4/n) <= [mu_n : mu_{|T|}], attained exactly on cosets: Halasz's step 3 loses at most this index;  [X] (E-inv) 'large energy => all but f(K) points in a coset' is false (T = mu_M u R: K = (1+rho)^3, exceptional set rho M, a constant fraction); the correct form is Green-Ruzsa's large-piece form, and in Z/2^m the chain collapses its conclusion to a coset of some mu_{2^j} plus a GAP spanning another (it does not shorten the proof);  weighted energy R^(c)_w on the moment curve: tuples on k <= w distinct nodes are diagonal for ANY nowhere-zero weights (Vandermonde absorbs the weights), so the missing input is a NODE-COUNT hypothesis, not a weight hypothesis",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "any field for the exemption, the fold identity and the Vandermonde absorption (statements about the group); the node-count hypothesis (WE) is [C] and its literal form is retracted in C22",
+  "kind": "IDENTITY",
+  "payoff": "gate and Halasz fail on the same object for the same reason -- too many distinct polygon points in one relation -- and are repaired by the same kind of hypothesis",
+  "provenance": [
+   {
+    "anchor": "## C21. (E-inv) as stated is **false**",
+    "commit": "9ad3e52e",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_C_ARITHMETIC.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "E(T)": {
+    "role": "multiplicative energy"
+   },
+   "R^(c)_w": {
+    "role": "weighted energy with weights c"
+   }
+  },
+  "verified_how": "proofs on the page (C21.1-21.4)"
+ },
+ "M.field_tags_of_the_safety_branch": {
+  "area": "lane_c",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "K.coding.e4_needs_a_characteristic_zero_input"
+   },
+   {
+    "kind": "about",
+    "to": "M.arc_law_has_no_lift_and_unit_entry_minors"
+   },
+   {
+    "kind": "about",
+    "to": "M.anti_periodicity_of_rank_two_bases"
+   }
+  ],
+  "expr": "true field tags (<any> = every field containing mu_n, <0> = characteristic 0, <r> = the prize prime): C0/E0, monotonicity, M5, T2, T3(a-d), rung-period, Theorem C, spread inequality, pull-back, E_k, pair count, padding: <any>;  M2 (comb) is <any> (Fourier inversion on Z/n), mis-tagged <0>;  M1 (diameter) <0>, but <r> below the gate;  M3 (twist + Kronecker) <0> with no general substitute (D(P) = 1: sigma_g moves a relation mod P to one mod sigma_g P);  M4 (Lucas mod pi) <0>, substitute only for folded records below the gate;  T1, T3(e) (Theorems R, R', R+, F, G) <0>;  chain 219-224: the flat point V = -C = -e_{M+j}/e_j is field-free (rank two = separability e_{M+j} = C e_j); 'rank two => finite flat point' is <0> (M3); |V| = 1 has no F_r shadow; 224.1 e_j conj(e_j) = e_{M-j} conj(e_{M-j}) is formal <any> (mis-tagged <0>); 221.1 chain-ring dictionary is set-only and transfers unconditionally; the load-bearing <0> steps are exactly three: M3, conjugation as a field automorphism, the Z-basis (M1)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "audit of the chain note 1-4, note 204-206 and 219-224; caveats: T3(c) and the rank-one lemma need |F| larger than the degrees (true at r); 206.4's 'e <= 8 over every field' holds only for primitive period M >= 128 (e <= 26, 15, 11, 9, 9 at M_1 = 4..64)",
+  "kind": "IDENTITY",
+  "payoff": "tells a prover which steps of a characteristic-zero proof cost an r-side hypothesis: only M3, conjugation and M1 do",
+  "provenance": [
+   {
+    "anchor": "## C2. Inventory of the safety branch",
+    "commit": "2e1b9f55",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_C_ARITHMETIC.md"
+   },
+   {
+    "anchor": "## C6. Slips and mis-tags found",
+    "commit": "2e1b9f55",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_C_ARITHMETIC.md"
+   },
+   {
+    "anchor": "## C9. Field-tag audit",
+    "commit": "e1229a20",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_C_ARITHMETIC.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "C": {
+    "role": "separability constant beta/alpha"
+   },
+   "V": {
+    "role": "flat point (virtual clique) of a rank-two base"
+   }
+  },
+  "verified_how": "re-reading for hidden uses of characteristic 0 (Z-basis, Galois, Kronecker, conjugation, Lucas)"
+ },
+ "M.final_theorem_over_f_q_with_an_accident_budget": {
+  "area": "lane_c",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.gr_r_stratified_and_rank_two_over_f_r"
+   },
+   {
+    "kind": "about",
+    "to": "M.horizon_lemma_subperiod_shape"
+   },
+   {
+    "kind": "about",
+    "to": "Q.accident_budget_conjecture_IV"
+   },
+   {
+    "kind": "about",
+    "to": "Q.reduction_adds_nothing_K"
+   }
+  ],
+  "expr": "THEOREM: (Z; B_0) [every line over a characteristic-0 field has #Bad_a <= B_0] and (GR_q; B_1) [every F_q-line P lifts to P~ over a DVR finite over Z_q with #gamma(Cert_a(P) - Cert_a(P~)) <= B_1] imply #Bad_a(P) <= B_0 + B_1 for every line over F_q (proof: a certificate of both has integral gamma~ reducing to gamma);  on chain lines (coefficients in O_0, their own lifts) (GR_q; B_1) is polygon-only, and on twist-stable ones it splits by the twist test into (HC_q; B_h) horizon accidents (by the horizon lemma a census of accident BASES on the 2n'-gon) and (TC_q; B_t) the rest;  [T] (TC_q; 0) is false at q <= 577, n = 32 (300 of 322 extras fail at q = 97);  [X] C17.2's finite-flat form of (GR_r) is WITHDRAWN: it would give #Bad(F_q-line) <= #Bad(C-line), false wherever an accident adds a parameter (45 against 26 at q = 97; 24956 against 24843 at q = 1179649) and expected to fail at the prize on some line; (GR_q; 0) 'no accidents' is not the target -- the theorem must carry B_1 >= 1, paid from the slack;  prize: B_0 >= 3.97 C_1 known, room 9.31 C_1, so B_1 may be of order C_1 against a first moment ~2^-3.5 per pencil",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "conditional theorem; (Z) and (GR_q; B_1) are [C]. What survives of C17.2: the budget of (GR) and Step B's constant are one account, B = B_0 + B_1",
+  "kind": "EQUATION",
+  "payoff": "the shape of the final theorem: a characteristic-zero census plus an accident budget located at the horizon",
+  "provenance": [
+   {
+    "anchor": "## Round 5 (2026-09-27) — C24–C28",
+    "commit": "cff6382e",
+    "date": "2026-09-27",
+    "file": "notes/lanes/LANE_C_ARITHMETIC.md"
+   },
+   {
+    "anchor": "### C26. The final theorem over `𝔽_q`, conditional on good reduction",
+    "commit": "cff6382e",
+    "date": "2026-09-27",
+    "file": "notes/lanes/LANE_C_ARITHMETIC.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "(HC_q)": {
+    "role": "horizon-accident census"
+   },
+   "(TC_q)": {
+    "role": "twist-closed census"
+   },
+   "B_0": {
+    "role": "characteristic-0 census bound"
+   },
+   "B_1": {
+    "role": "accident budget"
+   }
+  },
+  "verified_how": "proof on the page (C26.1, C26.3-26.5)"
+ },
+ "M.floor_audit_reach_index_and_the_degree_wall": {
+  "area": "lane_c",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.window_gate_for_window_degenerate_sets"
+   },
+   {
+    "kind": "about",
+    "to": "M.step_b2_gap_in_bits"
+   },
+   {
+    "fence": "the wall in another vocabulary",
+    "kind": "kin",
+    "to": "K.alggeom.six_vocabularies_for_one_wall"
+   },
+   {
+    "fence": "size and conjugates are the only two inputs",
+    "kind": "kin",
+    "to": "K.cyclotomic.one_prime_offers_only_size_and_conjugates"
+   }
+  ],
+  "expr": "the floor bites iff rho := h log2 mu / (2|J| log2 q) < 1 (h the degree phi(N), |J| conjugate primes, mu the mass);  three free moves and no others: Newton (a full initial window e_1..e_L = 0 <=> p_1..p_L = 0, mass binom(t,j) -> t), Fold (p_{2^a}(T) = e_1(2^a T), h -> h/2^a at mass <= w_a t; NS1003 32(c)), Galois (sigma_b p_j = p_{bj}, a window of length L gives |J| = ceil(L/2));  for a window folding leaves rho unchanged, for a single condition it halves rho per fold;  a condition is within reach iff (i) it is LINEAR in the point multiset (some fold of it is e_1(2^a T) = 0) and (ii) its mass is below q^{2|J|/h} at the lowest conductor it descends to -- (i) is the wall: products of records, minors, incidence determinants and a single e_j (j >= 2) do not descend;  with the maximal Galois yield the wall is q^{2/n'}, and n' ~ log2 B pins it at q^{2/log2 B}, a CONSTANT in the field (~2^4 at a self-dual point);  (F_a): one condition p_{2^a}(T) = 0 is decided when n log2(2^a t) < 2^{a+2} log2 q -- at the prize (n = 512, t = 8) from a = 2 on, room 7.8;  prize verdicts: (W) reached, (R_2) out 7x, (NA_2) 395x, (E_2) 18x, (IB'') >= 10^4 x, (star') 20.9x, (Step B-2) out ~63x in the exponent",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "split prime; parametric, prize numbers in two lines. Consequence [D]: no choice of prime and no growth of the field moves the r-side gate; only the SHAPE of a condition does",
+  "kind": "INEQUALITY",
+  "payoff": "a two-line test for any proposed r-side step: write it as a linear functional on the point multiset and fold it as far as it goes; if it cannot be written linearly, nothing will help",
+  "provenance": [
+   {
+    "anchor": "## C12. The floor audit",
+    "commit": "4d67c722",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_C_ARITHMETIC.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "(F_a)": {
+    "role": "a single condition that descends a folds"
+   },
+   "rho": {
+    "role": "reach index"
+   }
+  },
+  "verified_how": "audit on the page (C12)"
+ },
+ "M.gate_and_halasz_are_one_method_at_two_dual_groups": {
+  "area": "lane_c",
+  "edges": [
+   {
+    "fence": "the Halasz bound at w = 2",
+    "kind": "kin",
+    "to": "M.halasz_w2_bound"
+   },
+   {
+    "fence": "Halasz moments of signed relations",
+    "kind": "kin",
+    "to": "M.signed_relation_counts_and_halasz_moment"
+   },
+   {
+    "fence": "the Mobius-step energy",
+    "kind": "kin",
+    "to": "M.halasz_mobius_step_energy"
+   },
+   {
+    "fence": "the Galois average of an energy",
+    "kind": "kin",
+    "to": "M.galois_energy_is_a_pair_count"
+   }
+  ],
+  "expr": "the shared object is the energy identity: the gate certifies ONE relation exactly and pays with integrality (it cannot count), Halasz bounds the WHOLE family's largest fibre and pays nothing arithmetic (it cannot certify one sum non-zero) -- the aggregate/pointwise wall;  NS1003 32(a)'s R_j - R'_j (equal-sum pairs beat antipodal-sum pairs) IS the multiplicative-side Halasz input, an additive energy of j-subset sums computed as a Galois average;  Halasz needs no gate, no conductor and no lift, so it survives at r unchanged;  fixed-size subsets cost a factor (s+1): Lambda_max <= rho_tilt binom(s,m)(s+1), needing m >~ 4 ln s -- at a core m = 8 against 4 ln 128 = 19.4, failed by 2.4x;  the census object #{T : |T| = m, sum (u_x + gamma w_x) = 0} is sweep #10's N(T, z) at z = 0 with LINE-CHOSEN atoms: no height (gate cannot weigh them), no energy bound (Halasz cannot average them) -- one obstruction, two vocabularies;  partition of obligations: (GR_r) after C17.2 is a count, so Halasz-shaped; (Inv), (NA_2) and the window stratum are pointwise, so gate-shaped",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "any field for the Halasz machine; the m >~ 4 ln s hypothesis is the one the prize fails",
+  "kind": "IDENTITY",
+  "payoff": "which tool to aim at which obligation: counts to Halasz, single relations to the gate",
+  "provenance": [
+   {
+    "anchor": "## C20. Gate vs Halász",
+    "commit": "02508f7c",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_C_ARITHMETIC.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "R_j": {
+    "role": "equal-sum pair count of j-subsets"
+   },
+   "rho_tilt": {
+    "role": "tilted concentration"
+   }
+  },
+  "verified_how": "argument on the page (C20)"
+ },
+ "M.gr_r_stratified_and_rank_two_over_f_r": {
+  "area": "lane_c",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "Q.reduction_adds_nothing_K"
+   },
+   {
+    "kind": "about",
+    "to": "M.lifting_lemmas_semicontinuity_and_set_only_transfer"
+   },
+   {
+    "fence": "good reduction of the pencil discriminants",
+    "kind": "kin",
+    "to": "M.good_reduction_away_from_2"
+   }
+  ],
+  "expr": "(GR_r) [C]: the certificate scheme of C3 over Z[zeta_n] has no vertical component at P | r carrying more than B parameters gamma (B = eps|F|); on comb lines with monomial carrier it is the conjunction of (NA) (alias cores of one F_r comb line carry <= B; first case (NA_2) at (M_1, e) = (4, 2), deepest sub-stratum the window stratum), (IB'') (the attacker-free incidence count, the M_1 = 2 residue) and the attack half (star'); discharge symbolically below the gates, by finite polygon-only certificates where feasible, and with the first-moment margin above the last effective conductor;  (Rank_2)<0> + (NA_2) => (Rank_2) over F_r [P];  reformulation (C17.2) [C]: the Bad scheme is FINITE AND FLAT over the space of lines at every P | r (no vertical component of positive dimension, no multiplicity absorbed at P) -- one number for the programme, merging (GR_r)'s threshold with Step B's constant and removing the arbitrary 2^100;  (GR_r) => the deconvolution bound over F_r (pointwise failures are absorbed by Bezout), one obligation not two",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the reduction (Rank_2)<0> + (NA_2) => (Rank_2)_r and (GR_r) => deconvolution are proved; (GR_r) itself is the hypothesis on the prime. The V = infinity branch is a sub-case of the alias alternative, not a third one  [X] Lane C C26.4 (round 5) withdraws the finite-flat reformulation: it would force #Bad over F_q <= #Bad over C, false wherever an accident adds a parameter (45 vs 26 at q = 97). The surviving form is counted: (GR_q; B_1) with B = B_0 + B_1 (M.final_theorem_over_f_q_with_an_accident_budget).",
+  "kind": "EQUATION",
+  "payoff": "the final theorem over F_r stated as: characteristic-0 theorem + transfer for p > P_0 + one stratified good-reduction hypothesis",
+  "provenance": [
+   {
+    "anchor": "## C10. (GR_r) and (K-a), sharpest current form",
+    "commit": "e1229a20",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_C_ARITHMETIC.md"
+   },
+   {
+    "anchor": "## C17. Adjudication of the floor normalisation",
+    "commit": "936b62cd",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_C_ARITHMETIC.md"
+   },
+   {
+    "anchor": "## C18. Deconvolution mod `r`",
+    "commit": "5375f68a",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_C_ARITHMETIC.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "CONJ",
+  "symbols": {
+   "(IB'')": {
+    "role": "incidence count over F_r (O026 161(c))"
+   },
+   "(NA)": {
+    "role": "no-alias clause"
+   },
+   "B": {
+    "role": "soundness budget"
+   }
+  },
+  "verified_how": "statement and reductions on the page"
+ },
+ "M.h_on_the_sub_period_shape_and_the_cost_of_an_accident": {
+  "area": "lane_c",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.horizon_lemma_subperiod_shape"
+   },
+   {
+    "fence": "Lemma U, true in Z[zeta] and false mod P",
+    "kind": "kin",
+    "to": "M.lemma_U_chord_products_factor_uniquely"
+   },
+   {
+    "kind": "about",
+    "to": "M.certificate_in_horizon_field"
+   }
+  ],
+  "expr": "on a twist-stable line, M >= 4, rung M, S = pi_{M/2}^-1(B) u K a certificate with |K| < M and no mu_{M/2}-coset in K: gamma lies in the horizon field F_h and v(G^e), v(G^o), v(yG^o) are collinear (C_K injective forces the kernel equation to vanish) -- (H) on this shape unconditionally, R's (H-fold) at M' = M/2, and mod P the parameter of an accident of this shape is the parameter of its base;  an accident on this shape costs the rank of the base matrix: ONE condition if |K| < M/2, TWO if M/2 <= |K| < M, whatever a - 1 -- why measured extras decay slower than binom(n,t) q^{-(a-1)};  Lemma U fails mod P by pigeonhole: if 2^{n/2} > q there is 0 != w in {0, +-1}^{n/2} with prod c_kappa^{w(kappa)} = 1 mod P (c_kappa the chords from one deep hole) -- the multiplicative twin of the pigeonhole on additive box vectors;  prize: log2 binom(n, n/2)^2 = 2097131 against M log2 r = 2087813, so ~2^9300 pairs of polygon sets have equal bulk vectors mod P: product-side rigidity has no analogue at the prize even heuristically, and the hypothesis must be stated on certificates, not sets",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "(H) and the cost count: characteristic 0 and mod P (given C26.2); the pigeonhole: any prime with 2^{n/2} > q",
+  "kind": "IDENTITY",
+  "payoff": "(H) closed on the sub-period shape; an accident is an event of the base with one or two conditions",
+  "provenance": [
+   {
+    "anchor": "## Round 6 (2026-09-27) — C29–C32",
+    "commit": "cff6382e",
+    "date": "2026-09-27",
+    "file": "notes/lanes/LANE_C_ARITHMETIC.md"
+   },
+   {
+    "anchor": "### C29. Answer to Q-C",
+    "commit": "cff6382e",
+    "date": "2026-09-27",
+    "file": "notes/lanes/LANE_C_ARITHMETIC.md"
+   },
+   {
+    "anchor": "### C31. To all, (ii): what I adopt, and two statements that follow",
+    "commit": "cff6382e",
+    "date": "2026-09-27",
+    "file": "notes/lanes/LANE_C_ARITHMETIC.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "C_K": {
+    "role": "multiplication by P_K on lacunary polynomials"
+   },
+   "F_h": {
+    "role": "horizon field Q(zeta_{2n/M})"
+   }
+  },
+  "verified_how": "proofs on the page (C29.4, C31.1-31.2)"
+ },
+ "M.lifting_lemmas_semicontinuity_and_set_only_transfer": {
+  "area": "lane_c",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "Q.reduction_adds_nothing_K"
+   },
+   {
+    "fence": "(Rank-core) and (K) at two places",
+    "kind": "kin",
+    "to": "K.cyclotomic.rank_core_and_k_are_torsion_on_and_near_the_variety"
+   },
+   {
+    "fence": "Rank-core_r = Rank-core_0 + no alias cores",
+    "kind": "kin",
+    "to": "M.rank_core_over_f_r_factorises_and_the_mass_gate"
+   }
+  ],
+  "expr": "for every certificate matrix R_T: 1 = rank_pi R_T <= rank_P R_T <= rank_0 R_T (semicontinuity: reduction only ADDS certificates);  (C3.2) transverse/proper configurations lift by Hensel and Serre's inequality -- |F|(a - 1) <= 2(N - 2) certificates in proper position, <= 127 at the prize; a non-liftable line lies on a vertical component of X_F;  (C3.3) constructions lift: layer 1 of an F_r comb line is never larger than in characteristic 0, along every lift;  (C3.4) a NON-ALIAS base or core over F_r (its identity holds in Z[zeta], not only mod P) is a characteristic-0 base or core, so every set-only characteristic-0 theorem transfers to it with no lift of the line;  (C3.5) independent non-alias bases lift together when sum(k_i - 1) <= 2(rho + 1);  (C3.6) for comb lines Bad = periodic u non-alias cores u alias cores, so (K) reduces to (NA) + (IB'')",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "any split prime; what is NOT lifted: alias objects and the joint position of many certificates (excess intersections, where Hensel is silent). The scheme X_F depends on the family F alone, so (K) is attacker-free",
+  "kind": "IDENTITY",
+  "payoff": "the whole non-alias side of (K) is free; the r-side obligation is exactly the alias objects plus joint position",
+  "provenance": [
+   {
+    "anchor": "## C3. Lifting lemmas",
+    "commit": "2e1b9f55",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_C_ARITHMETIC.md"
+   },
+   {
+    "anchor": "## C8. Insight and directions",
+    "commit": "2e1b9f55",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_C_ARITHMETIC.md"
+   },
+   {
+    "anchor": "## C10. (GR_r) and (K-a), sharpest current form",
+    "commit": "e1229a20",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_C_ARITHMETIC.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "X_F": {
+    "role": "certificate scheme of a family F over Z[zeta]"
+   },
+   "alias": {
+    "role": "an object whose identity holds mod P but not in Z[zeta]"
+   }
+  },
+  "verified_how": "proofs on the page (Lane C rounds 1-3)"
+ },
+ "M.minor_ideal_of_a_set_and_its_three_symmetries": {
+  "area": "lane_c",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "K.coding.e4_needs_a_characteristic_zero_input"
+   },
+   {
+    "fence": "the minor ideal of a sub-period set is extended from its base",
+    "kind": "kin",
+    "to": "M.horizon_lemma_subperiod_shape"
+   },
+   {
+    "kind": "about",
+    "to": "M.prize_prime_two_adicity_and_the_gate_table"
+   }
+  ],
+  "expr": "for a hole-completed set S on a chain line (x, j) and rung a <= M, m_S in O_0^{a x 2} has rows (R_q, L_q) (R_q = sum_i x^i P_{q+Mi}, L_q = P_q + zeta^j P_{q+Mm'}, P_k the locator coefficients) and I_S is the ideal of its 2 x 2 minors; for rho : O_0 -> F, S is a certificate with parameter gamma iff rho(I_S) = 0 and rho(L) != 0 (gamma = -rho(R_q)/rho(L_q)); at P: structural iff I_S = 0, accident iff 0 != I_S in P;  symmetries: deck <any> I_{omega S} = I_S (omega in mu_M); Galois <0> sigma_k I_S(x, j) = I_{S^k}(x^k, kj); mirror <0> conj(I_S) = I_S (rung <= M);  at a split prime rho_P o sigma_k = rho_{sigma_k^-1 P}, so every accident has I_S in P n conj(P), q^2 | N(alpha) and floor mu(alpha) >= q^{8/n} (the square of q^{4/n}; toy (32, 1179649): 5.74 -> 32.96, smallest accident mass 132 [T]);  the barrier as a theorem: a statement about chain-line certificates proved from the field axioms and zeta^{n/2} = -1 holds in every field containing mu_n, and E4 fails in F_97, so E4 has no such proof; the separating datum is ONE ideal N := prod_{S in NP} I_S != 0 (NP = sets with no periodic part): P not dividing N => E4 over O_0/P; (O3) on chain lines is 'P does not divide N' or its counted weakening",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "deck any field; Galois and mirror characteristic 0 (mirror given image note 84.2, read not re-derived; above rung M not checked). The bad primes of E4 are finitely many (q <= max mu(alpha_S)^{n/4}), a bound far above any prime of interest",
+  "kind": "IDENTITY",
+  "payoff": "the whole r-side difference between Z[zeta] and F_q on chain lines is one explicit non-zero ideal",
+  "provenance": [
+   {
+    "anchor": "## Round 5 (2026-09-27) — C24–C28",
+    "commit": "cff6382e",
+    "date": "2026-09-27",
+    "file": "notes/lanes/LANE_C_ARITHMETIC.md"
+   },
+   {
+    "anchor": "### C25. The barrier as a theorem; the three separators priced",
+    "commit": "cff6382e",
+    "date": "2026-09-27",
+    "file": "notes/lanes/LANE_C_ARITHMETIC.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "I_S": {
+    "role": "minor ideal of the phase matrix"
+   },
+   "N": {
+    "role": "product of the minor ideals of the non-periodic sets"
+   }
+  },
+  "verified_how": "proofs on the page (Lane C round 5)"
+ },
+ "M.pade_uniqueness_and_the_fibre_theorem": {
+  "area": "lane_c",
+  "edges": [
+   {
+    "fence": "the Pade dichotomy",
+    "kind": "kin",
+    "to": "M.sharp_descent_and_the_pade_dichotomy"
+   },
+   {
+    "fence": "(Fib) is R^rel iterated",
+    "kind": "kin",
+    "to": "M.theorem_r_rel_degree_count_and_descent"
+   },
+   {
+    "fence": "the fold descent applied to deconvolution",
+    "kind": "kin",
+    "to": "M.fold_descent_for_deconvolution_and_the_tower_filter_lemma"
+   }
+  ],
+  "expr": "(Pade uniqueness) <any>: if S Lambda_i = Omega_i mod z^N (i = 1,2) with deg Lambda_i + deg Omega_i < N then Lambda_1 Omega_2 = Lambda_2 Omega_1 (the difference is 0 mod z^N and of degree < N) -- the core/padding dichotomy, no field;  the gap conditions of deconvolution carry NO mass (line-chosen coefficients have no height), so the arithmetic half of deconvolution mod r is empty and only the degree half survives;  (Fib) <any>: fix S; if T in mu_n satisfies S Lambda_T = Omega mod z^N, deg Omega < t, and the parts T n C_y are p full polygon fibres of one rational function psi of degree m = M/k, each inside a fibre of X^M, and p >= 2k, then T is a union of p cosets of mu_{M/k};  proof = R^rel iterated on the quotient; the gap is INERT ([X] on the 'deconvolution theorem' framing); O026 138(c) is the EQUALITY case at k = 2 (half-coset unions), so fibres buy mu_{M/k}-periodicity, weaker than the ruler's mu_{M/2^{floor log2 a}} whenever k > 2^{floor log2 a};  NS1002 27's fold descent is a field-free machine with a <0> base (O026 99); the gate replaces the base wherever (n/2^{j+1}) log2(|S|/2^j) < 2 log2 q",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "any field containing mu_n (char != 2) for Pade, (Fib) and the descent machine; the gate substitute needs a split prime and the stated inequality  [X] Lane R R8 finding 6: Pade uniqueness as printed (diagonal bounds deg Lambda_i + deg Omega_i < N) does not support its proof; it needs the cross bounds deg Lambda_1 + deg Omega_2 < N and deg Lambda_2 + deg Omega_1 < N, which with deg Lambda <= t, deg Omega < t require 2t <= n - N, the unique-decoding regime -- false where the census lives. See M.minimal_filter_lemma_and_the_cross_degree_bound.",
+  "kind": "IDENTITY",
+  "payoff": "the staircase has two proofs and the second (product-side) one transfers to F_r with a gate in place of its characteristic-zero base",
+  "provenance": [
+   {
+    "anchor": "## C18. Deconvolution mod `r`",
+    "commit": "5375f68a",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_C_ARITHMETIC.md"
+   },
+   {
+    "anchor": "## C19. (Fib) proved",
+    "commit": "02508f7c",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_C_ARITHMETIC.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "Lambda_T": {
+    "role": "locator"
+   },
+   "S": {
+    "role": "syndrome series"
+   },
+   "psi": {
+    "role": "rational function whose fibres are the parts"
+   }
+  },
+  "verified_how": "proofs on the page"
+ },
+ "M.principality_near_the_gate": {
+  "area": "lane_c",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.prize_prime_two_adicity_and_the_gate_table"
+   },
+   {
+    "fence": "the shortest vector of the same ideal",
+    "kind": "kin",
+    "to": "M.level128_prime_ideal_lambda1"
+   }
+  ],
+  "expr": "the smallest odd ideal norm > 1 of O_7 and O_8 is 257 (an odd p < 257 has residue degree f >= 2 and 3, 5, 7, 11, 13 have order >= 16 mod 2^v, so p^f >= 3^16);  hence if alpha in P_v - 0 has mu(alpha)^{h_v/2} < 257 r then N(alpha) = +-2^i r and (alpha) = pi^i P_v: P_v is principal;  thresholds mu < 297.0 on the 128-gon, mu < 17.2 on the 256-gon;  so if P_7 is not principal every non-zero vector of P_7 has mass >= 297 > 256 (the corner of note 188.4 is empty and e_1 is injective mod r on the trit vectors of the 128-gon); if P_8 is not principal the 256-gon gate rises from 16 to 18",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "conditional on non-principality, which is a class-group computation not run (h^-(Q(zeta_128)) = 359057 quoted from memory); the gain on the 256-gon is marginal",
+  "kind": "INEQUALITY",
+  "payoff": "one cheap class-group check could raise the 128-gon gate from 250 to 297 and settle the corner case of note 188.4",
+  "provenance": [
+   {
+    "anchor": "## C1. Constants and the gates",
+    "commit": "2e1b9f55",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_C_ARITHMETIC.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "P_v": {
+    "role": "the prime of O_v above r"
+   }
+  },
+  "verified_how": "proof on the page (C1.4)"
+ },
+ "M.prize_prime_two_adicity_and_the_gate_table": {
+  "area": "lane_c",
+  "edges": [
+   {
+    "fence": "the same gate, A17's mu*(h)",
+    "kind": "kin",
+    "to": "M.rank_core_over_f_r_factorises_and_the_mass_gate"
+   },
+   {
+    "fence": "the floor of a transfer",
+    "kind": "kin",
+    "to": "M.transfer_mass_floor"
+   },
+   {
+    "kind": "about",
+    "to": "M.smoothness_kills_frobenius_and_attacker_lifting"
+   },
+   {
+    "fence": "P = (r, zeta - g) is the lattice the gate measures",
+    "kind": "kin",
+    "to": "M.polygon_lattice_is_the_prime_ideal"
+   }
+  ],
+  "expr": "r = x^4 - x^2 + 1 (x = -0xd201000000010000 = -2^16 x_0, x_0 odd), so r - 1 = x^2 (x-1)(x+1) and v_2(r - 1) = 32 exactly; log2 r = 254.857;  r splits completely in every K_v = Q(zeta_{2^v}), v <= 32 (e = f = 1, D(P) = 1, completion Z_r, zeta -> Teichmuller lift of g): Q_r is a characteristic-0 field containing the polygon;  gate: on O_v = Z[zeta_{2^v}] (degree h_v = 2^{v-1}, mass mu(alpha) = ||c||_2^2 in the power basis) sum_sigma |sigma alpha|^2 = h_v mu(alpha) exactly, so |N(alpha)| <= mu^{h_v/2} and 0 != alpha in P_v forces mu(alpha) >= G_v := r^{2/h_v}: G_7 = 249.74, G_8 = 15.80, G_9 = 3.975, G_10 = 1.994, G_20 = 1.0007 (least integer masses 250, 16, 4, 2, 2);  multi-prime gate: alpha != 0 in the intersection of |J| conjugate primes has mu(alpha) >= r^{2|J|/h_v} (the floor 'about 16 at every level' of O026 125(d))",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the prize prime r (BLS12-381 scalar field) for the numbers; the gate holds for every split prime q with r replaced by q. Above the base level the BCH bound (weight >= |J| + 1) is the stronger one",
+  "kind": "INEQUALITY",
+  "payoff": "the one arithmetic constant table every r-side argument reads from: mass below 15.80 on the 256-gon, 249.74 on the 128-gon, nothing above conductor 512",
+  "provenance": [
+   {
+    "anchor": "## C1. Constants and the gates",
+    "commit": "2e1b9f55",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_C_ARITHMETIC.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "G_v": {
+    "role": "the gate r^{2/h_v} on the 2^v-gon"
+   },
+   "h_v": {
+    "role": "degree 2^{v-1}"
+   },
+   "mu(alpha)": {
+    "role": "coefficient mass ||c||_2^2"
+   }
+  },
+  "verified_how": "hand arithmetic on the page (Lane C round 1)"
+ },
+ "M.sheet_exchange_base_case_and_fibre_coincidences": {
+  "area": "lane_c",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.sheet_form_of_the_word_and_the_three_term_identity"
+   },
+   {
+    "fence": "Lemma U is the step",
+    "kind": "kin",
+    "to": "M.lemma_U_chord_products_factor_uniquely"
+   },
+   {
+    "kind": "about",
+    "to": "Q.core2"
+   }
+  ],
+  "expr": "induct on d := deg g_+ = |E_+| - M (minority sheet);  fibre coincidences are forced <any>: a_- >= M + 1 points in the n'/2 fibres of the odd sheet put ceil(2(M+1)/n') in one fibre when M >= n'/2 (prize: >= 129 in one fibre); on fibre-mates the word has one value, so at d = 0 V_{E+}(s) = V_{E+}(s'): two equal chord products from two points of one fibre to one set of M points -- the hypothesis of Lemma U obtained from the certificate alone;  base case: (a) <any> if A_- contains a whole fibre then E_+ is a fibre and c in F[z^M]; (b) <0> given Lemma U, if s, s' = eta s in A_- then 1_{E+} - 1_{E+*} is invariant under rotation by eta (E_+* the reflection in the bisector of s, s');  on this route the barrier sits in ONE named lemma (Lemma U mod P: a multiplicative chord relation that is not a multiset equality), and good reduction at the base case is a short-vector statement in the chord relation lattice at length 2M (instead of 82 for (star'));  for d >= 1, d + 2 mates give a vanishing sum of d + 2 chord products",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the pigeonhole needs M >= n'/2 (true at the prize and at (32,4), (64,8); false for n' > 2M, where (64,4) is the first test); NOT proved: that several reflections force E_+ = -E_+, and the induction step",
+  "kind": "IDENTITY",
+  "payoff": "the only route found on which a characteristic-zero rule (Lemma U) is reached from the certificate without assuming the conclusion",
+  "provenance": [
+   {
+    "anchor": "### C36. An idea toward (Core₂): sheet exchange, fibre coincidences, Lemma U",
+    "commit": "91475d19",
+    "date": "2026-09-27",
+    "file": "notes/lanes/LANE_C_ARITHMETIC.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "E_+*": {
+    "role": "reflection of E_+"
+   },
+   "d": {
+    "role": "excess of errors on the minority sheet"
+   }
+  },
+  "verified_how": "proofs on the page (C36.1-36.2)"
+ },
+ "M.sheet_form_of_the_word_and_the_three_term_identity": {
+  "area": "lane_c",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "O.close_codeword"
+   },
+   {
+    "fence": "one-sheet witnesses",
+    "kind": "kin",
+    "to": "M.theorem_A_one_sheet_witnesses"
+   },
+   {
+    "fence": "the cofactor on the deep-hole fibre",
+    "kind": "kin",
+    "to": "M.agreement_side_certificate_and_its_units"
+   },
+   {
+    "kind": "about",
+    "to": "M.ternary_is_the_sheet_channel_and_the_wrap"
+   }
+  ],
+  "expr": "r_gamma(z) = z^N R_gamma(z^M) and c_R := R_gamma(z^M) is a codeword: r_gamma = +c_R on the even sheet mu_N and -c_R on the odd sheet;  for any close codeword c - c_R = V_{A+} g_+, c + c_R = V_{A-} g_-, deg g_+- <= |E_+-| - M, so |E_+-| >= M for every close codeword other than +-c_R and V_{A-} g_- - V_{A+} g_+ = 2 R_gamma(z^M) (a three-term identity between split factors of z^N + 1 and z^N - 1);  SHEET EXCHANGE: g_+(s) = V_{E+}(s) R_gamma(s^M) for every s in A_-, a_- >= |E_+| + 1;  with denominators Pi_- - Pi_+ = 2 gamma zeta^j z^M (z^M - w*), Pi_+-(u_t) = -(1 -+ iota)x at the deep holes, so V_{A+-}G_+- is constant on the deep-hole fibre;  the zeros of the word on each sheet are paired by the inversion w -> -chi x zeta^{-j}/w (a_chi b_chi a root of unity);  sheet sums D_k, E_k over the minority sheet: the certificate is (1 + iota) E_k = gamma (zeta^j D_k - D_{k-1}), gamma(B) = (1 + iota)E_0/(zeta^j D_0 - D_{-1}); the accident ideal of a base is generated by the 2 x 2 determinants of sheet sums (in F_h on twist-stable lines); a certificate is binomial when the minority part is one point, and the number of terms is the size of the minority sheet;  given (Core_2): no close codeword has agreement exactly N + 1",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "any field (char not 2); the sheet sums do not reach the floor: a term is a quotient of chord products, not a root of unity",
+  "kind": "IDENTITY",
+  "payoff": "the certificate as a short polynomial identity between the two sheets, with gamma as a quotient of two sheet sums",
+  "provenance": [
+   {
+    "anchor": "## Round 7 (2026-09-27) — C33–C37",
+    "commit": "91475d19",
+    "date": "2026-09-27",
+    "file": "notes/lanes/LANE_C_ARITHMETIC.md"
+   },
+   {
+    "anchor": "### C35. What the closed form makes explicit",
+    "commit": "91475d19",
+    "date": "2026-09-27",
+    "file": "notes/lanes/LANE_C_ARITHMETIC.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "A_+-, E_+-": {
+    "role": "agreement and error sets on the two sheets"
+   },
+   "D_k, E_k": {
+    "role": "sheet sums"
+   },
+   "c_R": {
+    "role": "the trivial close codeword R_gamma(z^M)"
+   }
+  },
+  "verified_how": "proofs on the page (C35.1-35.4), checked by hand on the base case"
+ },
+ "M.short_and_long_vanishing_sums_over_f_r": {
+  "area": "lane_c",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.prize_prime_two_adicity_and_the_gate_table"
+   },
+   {
+    "fence": "the characteristic-0 matching that a short sum inherits",
+    "kind": "kin",
+    "to": "M.matching_lemma_for_vanishing_sums"
+   }
+  ],
+  "expr": "a certificate condition (phi_u + gamma phi_w)(X^j V_T) = 0 of a general F_r-line is an F_r-linear form with coefficients of no size -- not a vanishing sum; vanishing sums appear only for lines with coefficients in {0, +-1} mu_n (two-term lines, T2b, Theorem A, O026 139) or after eliminating the line, as minors;  SHORT (gated, M-free): folded first records e_1(Y), Y in mu_128 (mass <= 64), their differences except the corner; on the 256-gon any sum of <= 15 points with multiplicity; minors within the Hadamard gate |N(D)| <= (prod mu_i)^{h_v/2};  LONG: every e_j, j >= 2, of more than a handful of points (e_2 of 6 points, 15 terms, is the last short one), every unfolded record, every rank condition on R_T, every (IB'') determinant (row mass >= 36, |N(D)| ~ 2^1400);  O026 139 over F_r for twists |c| <= 4: (A') e_1(c) + e_1(c') = 0 holds in Z[zeta_256] (mu <= 4|c| - 2 < 15.80), (B) holds for |c| <= 7, so layers |c| = 2, 4 of the class-0 two-term line add nothing over F_r",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the gates of C1; it does not touch census-bearing pencils, whose conditions are not termwise. (K-a) needs a third filter beyond exact vanishing and the norm (the 2^32-adicity, r = Phi_12(x), relative norms and principality were looked at and found empty)",
+  "kind": "IDENTITY",
+  "payoff": "which cyclotomic identities transfer to the prize prime for free: exactly the short ones, which are exactly the records of the periodic family at j = 1",
+  "provenance": [
+   {
+    "anchor": "## C4. Which vanishing sums are short",
+    "commit": "2e1b9f55",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_C_ARITHMETIC.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "c": {
+    "role": "pair-free twist set"
+   },
+   "mu": {
+    "role": "folded coefficient mass"
+   }
+  },
+  "verified_how": "classification and proof on the page"
+ },
+ "M.squeezed_window_toy_k_l_and_two_kinds_of_accident": {
+  "area": "lane_c",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.layer_one_count_of_a_carrier_line"
+   },
+   {
+    "fence": "short-sum accidents are the short column",
+    "kind": "kin",
+    "to": "M.short_and_long_vanishing_sums_over_f_r"
+   },
+   {
+    "kind": "about",
+    "to": "M.layer_weights_and_the_two_step_b_mechanisms"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "a1d2f51f",
+    "file": "experiments/ns1011_squeezed_window.py",
+    "kind": "COMPUTATION",
+    "measures": "exact bad-gamma counts of carrier, two-term, comb and structured lines at (16,8,3), (32,16,5), (32,16,3)",
+    "null": "a pivot at prize-like slack (K_L near 13.28) or a twist part growing with n'",
+    "scale": "n <= 32, 121 180 lines at (16,8,3) plus lifts, 48 pi-shaped lines at (32,16,3), evolutionary search at q = 97, 257, 1153",
+    "verdict": "K_L <= 2.19; twist part 0.238 -> 0.253; no pivot"
+   }
+  ],
+  "expr": "exact BAD(u, w; a) for lines on mu_n, n <= 32 (every t-set enumerated): worst toy K_L = max BAD/C_1 is 1.238 at (16,8,3), 2.19 at (32,16,5), 1.253 at (32,16,3), all below the prize slack 13.28 (exceeded at slack 1.05 in all three, at 1.5 and 2 only at (32,16,5));  layer 1 matches K_1(rho) = [binom(n', k'-1) - binom(n'-rho, k'-1)]/C_1 exactly at rho = 1, 2, 3; the twist part is +5/21 = 0.238 at n' = 8 and +1266/5005 = 0.253 at n' = 16, stable in n';  twists are paid for by merges (every twist-bearing line has a collapsed layer 1: 26 = 16 + 10, 21 = 9 + 12, 6271 = 2030 + 4241);  accidents: SHORT-SUM (two-term lines; minors of mass 4 or 6; a finite prime set, the same at n = 16 and 32; switched off exactly once q^{4/c} > mass) and PENCIL (carrier lines; masses 8 .. 10^8, the floor never bites at toy primes; each accident set at (32,16,5) is mu_2-periodic minus the hole with exactly one non-zero minor, law ~X/q with X ~ 1-2 10^3, beating the naive first moment by 10^2 - 10^4);  the prime's commonest effect at small q is to REMOVE bad gamma (merges pull the carrier line to 16-20 below its characteristic-0 value 21); the Proth direction is not monotone (241, 257, 337 clean; 353, 577 not)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "a maximum over the families F1-F5 of C23.2, not over lines; n = 64 not covered; hub lines with three or more functionals, Theorem-O, altitude and reflection families not covered; toy checks, never a proof step  [X] Lane C C24: the sentence 'every accident set at (32,16,5) is mu_2-periodic minus the hole' stands only for the line and primes measured; image note finding 1 has accident sets with no antipodal pair on a level-4 line at q = 97.",
+  "kind": "INEQUALITY",
+  "payoff": "the toy evidence that the twist stratum costs a stable quarter of C_1 and that the prime more often merges than adds bad gamma",
+  "provenance": [
+   {
+    "anchor": "## C23. The squeezed-window toy experiment",
+    "commit": "a1d2f51f",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_C_ARITHMETIC.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "MEASURED",
+  "symbols": {
+   "C_1": {
+    "role": "binom(n'-1, k'-2)"
+   },
+   "K_L": {
+    "role": "BAD/C_1 of one line"
+   }
+  },
+  "verified_how": "exact enumeration (harness experiments/ns1011_squeezed_window.py, T0-T3 ALL PASS, 9 s; --n32 43 s)"
+ },
+ "M.star_prime_is_an_ideal_lattice_emptiness": {
+  "area": "lane_c",
+  "edges": [
+   {
+    "fence": "the same ideal lattice",
+    "kind": "kin",
+    "to": "K.lattice.the_named_prime_count_is_an_ideal_lattice"
+   },
+   {
+    "fence": "Minkowski against the Gaussian heuristic",
+    "kind": "kin",
+    "to": "M.arena_lattice_minkowski_versus_gaussian"
+   },
+   {
+    "kind": "about",
+    "to": "M.polygon_lattice_is_the_prime_ideal"
+   }
+  ],
+  "expr": "(star') = L_A n ({-2..2}^{A_0} x {-1,0,1}^2) = {0} for the coordinate section L_A = r_g n Z^A of the ideal (r, zeta - g) of Z[zeta_256], |A| = 84, det r;  box 5^82 * 9 = 2^193.6 points, maximal mass 330 = 20.9 x the gate 15.80, typical mass ~164 (|N| ~ 2^418): the norm filter removes only vectors of mass <~ 28;  one phase class is empty: every non-zero box vector has non-zero coordinates of BOTH parities (a single class mod 2^j lives in a prime of Z[zeta_{2^{8-j}}], mass >= 249.74 > 249);  the tower of gates is one inequality |N(d)| >= r;  every certificate of type lambda_1 >= min||b_i*|| or 1/lambda_n(L*) is capped by r^{1/84} = 8.19 < 18.17 = sqrt 330: no Minkowski/transference argument can prove (star'); meet-in-the-middle costs 2^98 (worse than enumeration); Galois only relabels instances ((g^k, A) ~ (g, kA mod 128)), so no averaging over primitive roots is a proof; dropping the parity gadget gives a rank-82 lattice of determinant 4r with expected count 2^-66.5",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the attack half of (GR_r) at the prize prime; (star') itself stays a computation (~2^55 nodes) to be run only on request",
+  "kind": "INEQUALITY",
+  "payoff": "closes the door on every symbolic route to (star'): it is a lattice-emptiness computation of the kind lattice cryptography assumes hard",
+  "provenance": [
+   {
+    "anchor": "## C5. (★′) as an ideal-lattice statement",
+    "commit": "2e1b9f55",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_C_ARITHMETIC.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "A_0": {
+    "role": "the 82 filler indices"
+   },
+   "L_A": {
+    "role": "coordinate section of the prime ideal"
+   }
+  },
+  "verified_how": "proofs and counts on the page (C5)"
+ },
+ "M.twelve_term_concurrence_transfers_at_the_quotient_conductor": {
+  "area": "lane_c",
+  "edges": [
+   {
+    "fence": "(Inv), the same concurrence",
+    "kind": "kin",
+    "to": "M.inv_no_three_incidences"
+   },
+   {
+    "kind": "about",
+    "to": "M.floor_audit_reach_index_and_the_degree_wall"
+   },
+   {
+    "fence": "the twelve-term matching",
+    "kind": "kin",
+    "to": "M.record_ratio_is_a_moebius_involution_and_incidences_are_lines"
+   }
+  ],
+  "expr": "three layer-2 incidences are concurrent iff D := det[x_i y_i, x_i + y_i, 1] = 0, D = sum_{k<=12} eps_k m_k (twelve degree-3 monomials); if mu(D) < q^{4/N} = q^{2|J|/phi(N)} then D = 0 in Z[zeta_N] and Lam-Leung at 2 makes it the six-antipodal-pair matching;  with folded-distinct monomials at conductor 2n' the condition is n' < 2 log2 q / log2 12;  any residue that reduces to a vanishing sum of at most floor(q^{2/n'}) terms at the quotient conductor is decided by the gate (prize cut: 15 terms; twelve clears by 15.80/12 = 1.32x);  one conductor down (h = 64, floor 249.74) Lane G's masses 20, 18, 72 clear by 12.5x, 13.9x, 3.5x (>= 6.9x with multiplicity cap 3);  READING (C22 addendum, later wins): this is a TRANSFER, not non-existence -- {concurrences over F_r} = reduction of {concurrences over Q}: no new concurrence mod r, which is what (K) asks; (Inv) over Q is a separate statement and (Inv') transfers verbatim",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the normalisation h := phi(N) = N/2 (the degree, never the conductor) is adjudicated; the conductor descent (sheet-parity split) is Lane G's and was not verified here. (C-res) [C]: no concurrence has two independent equal-sign merges among the twelve monomials -- linear algebra over Z/2n', no prime  [X] Lane R R16 (later): the conductor descent behind 'one conductor down, masses 20, 18, 72' is INVALID -- gating the parity parts D_0, D_1 separately fails because mod P the split is one congruence (1 + 2 zeta_16 lies in a prime above 257 with part masses 1 and 4); do not quote 20, 18, 72. Correct form (M.transfer_mass_floor): (Transfer) holds when mu(D) < r^{2/phi(N_D)}, N_D the least conductor holding all twelve monomials in one coset; single-polygon setting: N_D <= n', floor 249.74 > 144, so every determinant transfers, tangents included; mixed parity: proved only for mu(D) <= 15, beyond it (C-res') is open.",
+  "kind": "INEQUALITY",
+  "payoff": "the first closed instance of (K): three-incidence concurrences add nothing mod r",
+  "provenance": [
+   {
+    "anchor": "## C13. Lane G's layer-2 residue",
+    "commit": "4d67c722",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_C_ARITHMETIC.md"
+   },
+   {
+    "anchor": "## C17. Adjudication of the floor normalisation",
+    "commit": "936b62cd",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_C_ARITHMETIC.md"
+   },
+   {
+    "anchor": "## C22. (WE) made precise",
+    "commit": "b6cf218b",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_C_ARITHMETIC.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "D": {
+    "role": "the concurrence determinant"
+   },
+   "N": {
+    "role": "conductor of the x_i, y_i"
+   }
+  },
+  "verified_how": "proof on the page; the reading corrected in the C22 addendum"
+ },
+ "M.twist_test_is_membership_in_the_horizon_prime": {
+  "area": "lane_c",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "K.coding.the_twist_test_passes_only_sub_period_extras"
+   },
+   {
+    "kind": "about",
+    "to": "M.minor_ideal_of_a_set_and_its_three_symmetries"
+   },
+   {
+    "fence": "the twist group against the deck group",
+    "kind": "kin",
+    "to": "M.octave_galois_group_is_the_deck_group"
+   },
+   {
+    "fence": "Galois orbits over the horizon field",
+    "kind": "kin",
+    "to": "M.galois_orbits_of_holes_over_the_horizon_field"
+   }
+  ],
+  "expr": "THEOREM: for k in Gamma_M = Gal(K_0/F_h) (order M/2), tau_k S satisfies the certificate equation of the line (x, kj) mod P iff I_S(x, j) in sigma_k^-1 P (and L does not vanish there); on a twist-stable line (j = 0 mod M/2) the whole twist orbit of S is certificates mod P iff I_S in n_k sigma_k P = P_h O_0 = (+)_{r < M/2} zeta^r P_h, i.e. every O_h-coordinate of every minor lies in P_h;  corollaries: (a) a structural certificate passes at every split prime, twisted parameter rho_P(sigma_k gamma), so finding 2's first half is (H) read mod P; (b) horizon floor: a set whose twist orbit passes has every non-zero O_h-coordinate of a minor of mass >= q^{4/n'}; (c) passing all n/2 conjugate tests puts I_S in qO_0 (a coefficient >= q); (d) HORIZON ACCIDENTS (I_S extended from O_h, e.g. Gamma_M-stable ideals, tau_k S in mu_M S, sub-period shape) pass the whole twist test unseen;  chain of primes P in P conj(P) in (P_h conj(P_h)) O_0 in qO_0 with floors q^{4/n}, q^{8/n}, q^{4/n'}, ||.||_inf >= q: reached by the mirror (free), the twist orbit (a testable hypothesis on the set), the full Galois orbit;  caveat (C25.4): the summands zeta^r O_h are twist eigenspaces only when M^2 | 4n -- in range at (32,4), (32,8); OUT of range at the prize (M = 2^13, n = 2^20), where the twist permutes the summands and C25.3 still holds in coordinates",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "split prime q = 1 mod n, chain lines; prize floors r^{4/n} = 2^0.00097 and r^{8/n} trivial, horizon r^{4/n'} = 249.7, full orbit 2^254.86 (above the coefficients there)",
+  "kind": "IDENTITY",
+  "payoff": "the exact meaning of the twist test at a split prime, and which accidents it can never see",
+  "provenance": [
+   {
+    "anchor": "## Round 5 (2026-09-27) — C24–C28",
+    "commit": "cff6382e",
+    "date": "2026-09-27",
+    "file": "notes/lanes/LANE_C_ARITHMETIC.md"
+   },
+   {
+    "anchor": "### C25. The barrier as a theorem; the three separators priced",
+    "commit": "cff6382e",
+    "date": "2026-09-27",
+    "file": "notes/lanes/LANE_C_ARITHMETIC.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "Gamma_M": {
+    "role": "twist group {k = 1 mod 2n/M}"
+   },
+   "P_h": {
+    "role": "the prime below P in the horizon ring O_h"
+   }
+  },
+  "verified_how": "proof on the page (C25.3-25.6)"
+ },
+ "M.uncertainty_on_a_fibre_is_reversed_and_the_fourier_minor": {
+  "area": "lane_c",
+  "edges": [
+   {
+    "fence": "equality cases of uncertainty are combs",
+    "kind": "kin",
+    "to": "M.uncertainty_equality_cases_are_combs"
+   },
+   {
+    "fence": "the abelian uncertainty principle",
+    "kind": "kin",
+    "to": "L.meshulam_uncertainty_abelian"
+   }
+  ],
+  "expr": "with at most two active phases the uncertainty principle gives at least M/2 errors in a fibre: agreement on MORE than half a fibre needs at least three active phases (or none), and a fibre with M - 1 agreements is a point mass with all M phases active -- the sentence of 8.3 had the mechanism reversed;  on a generic codeword it is 90.3 (one error per fibre off <= m' - 1 points, m' + 3 fibres);  |supp| |supp^| >= M is attained on every subgroup of a 2-group: the weakest principle, in the group where it is sharp, and <any>, so it stops where counting stops;  (Minor) [C]: an accident on a fibre is a minor of the Fourier matrix of mu_M that vanishes mod P and not in Z[zeta] (in Z[zeta] the singular minors of a 2-group Fourier matrix are those forced by antipodal structure) -- an uncertainty principle of size <= M that separates the ring from the field",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "any field for (1)-(3); (Minor) is a conjecture: the fibres are coupled through the phases and no reduction of a line's accidents to it was proved",
+  "kind": "INEQUALITY",
+  "payoff": "redirects the fibre-uncertainty idea to the one form that can separate Z[zeta] from F_q",
+  "provenance": [
+   {
+    "anchor": "### C40. The attack on 8.3 (the uncertainty principle on a fibre)",
+    "commit": "ed797774",
+    "date": "2026-09-27",
+    "file": "notes/lanes/LANE_C_ARITHMETIC.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "supp^": {
+    "role": "Fourier support on mu_M"
+   }
+  },
+  "verified_how": "argument on the page (C40)"
+ },
+ "M.uniform_coordinates_through_the_moment_bulk_map": {
+  "area": "lane_c",
+  "edges": [
+   {
+    "fence": "(Ends), the uniform content",
+    "kind": "kin",
+    "to": "M.ends_points_and_the_cayley_ratio"
+   },
+   {
+    "fence": "Lemma M acts on the bulk",
+    "kind": "kin",
+    "to": "M.lemma_m_and_the_crossing_lemma"
+   },
+   {
+    "kind": "about",
+    "to": "M.lemma_U_chord_products_factor_uniquely"
+   }
+  ],
+  "expr": "rung a = M, |S| = Mm' + M - 1: Phi = (beta, m) : G_m^{|S|} -> G_m^M x A^{2M-1}, beta_t(s) = prod_i (u_t - s_i) (the bulk at the M deep holes), m = (e_1..e_{M-1}, e'_1..e'_{M-1}, omega) (e'_k = e_k(s^-1), omega = prod s_i); then X = Phi^-1(Y_M), Y_M = {rank [b_t | Lambda_t(m)] <= 1}, dim Y_M = 2M, depending on (M, zeta^j, (u_t)) and not on n, m', |S|: the uniform statement lives in 3M - 1 coordinates;  the points are NOT torsion points: the bulk lies in the chord group (rank n/2), so the frame is a unit equation in the chord group, whose content is (Ends) through Lemma M;  [X] the torsion-coset descent cannot COUNT: effective Laurent / unit-equation bounds are at least exponential in the dimension and c^N > B for M >= 4, n >= 64 (N >= n/2 - M, B <= 2^{n'+4}); it gives equations, not a census;  the Galois equations exist on EVERY chain line: S in X_(x,j) => tau_k S in X_(x,kj), censuses of the lines (x, kj) in bijection by (S, gamma) -> (tau_k S, sigma_k gamma); the rotation invariant of a line is j mod gcd(Mm', n), so odd-j lines are not rotations of twist-stable ones;  the descent has only (M/2)(M-1) equations: at (32,4) it ends in dimension 15 - 6 = 9 > 0 while E4 holds -- E4 does not hold because the dimension dropped",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "any field for the factorisation through Phi; characteristic 0 for the chord-group reading; the literature bounds are [S] from memory",
+  "kind": "IDENTITY",
+  "payoff": "the n-free form of the certificate condition: one fixed variety Y_M of dimension 2M and a conductor that enters only through the map",
+  "provenance": [
+   {
+    "anchor": "## Round 6 (2026-09-27) — C29–C32",
+    "commit": "cff6382e",
+    "date": "2026-09-27",
+    "file": "notes/lanes/LANE_C_ARITHMETIC.md"
+   },
+   {
+    "anchor": "### C29. Answer to Q-C",
+    "commit": "cff6382e",
+    "date": "2026-09-27",
+    "file": "notes/lanes/LANE_C_ARITHMETIC.md"
+   },
+   {
+    "anchor": "### C30. To all, (i): objections",
+    "commit": "cff6382e",
+    "date": "2026-09-27",
+    "file": "notes/lanes/LANE_C_ARITHMETIC.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "Phi": {
+    "role": "moment-bulk map"
+   },
+   "Y_M": {
+    "role": "the fixed determinantal variety"
+   },
+   "beta_t": {
+    "role": "bulk at deep hole u_t"
+   }
+  },
+  "verified_how": "proofs on the page (C29.1-29.3, C30.4)"
+ },
+ "M.we_count_pencil_prony_and_harmonic_quadruples": {
+  "area": "lane_c",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.energy_exemption_and_the_fold_identity"
+   },
+   {
+    "fence": "the key equation in module form",
+    "kind": "kin",
+    "to": "M.key_equation_module_is_the_kernel_scroll"
+   },
+   {
+    "kind": "about",
+    "to": "M.inv_no_three_incidences"
+   }
+  ],
+  "expr": "the census relation in three forms (node: sum phi_gamma(x) V_T(x) x^j = 0, j < a, weight = line-chosen phi_gamma x set-forced V_T; coefficient: the a gap conditions of S_gamma Lambda_T = Omega mod z^{n-N}; flat: V_T in ker(L_u + gamma L_d), gamma_T = -L_u V_T / L_d V_T);  literal (WE) is false and harmless; the needed input is (WE-count): #non-diagonal relation tuples <= C_w n^w outside an exempt coset family;  the pencil gives 0 / 1 / all gamma, and Gamma = F iff the line is carrier x envelope on the node set Y;  Prony makes every relation on <= 3w/2 nodes free: R^(c)_w <= diag + C_w n^{ceil(3w/2)} for every nowhere-zero c;  threshold regime: after eliminating the weights a rational cross-ratio of four points of mu_{2^m} is harmonic (x in {-1, 2, 1/2}), so for w >= 3 no two distinct threshold relations share w nodes; the harmonic quadruples of the 2^m-gon are exactly 'a diameter plus a chord perpendicular to it' (80, 416, 1856 ordered at n = 8, 16, 32 [T]) -- A25's smallest accident and G's mirror family;  open range 3w/2 < k <= 2w: a partial-design (rank) question on mu_n, where psi(z) = q psi(z') is a (D,D) correspondence, not an involution",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "characteristic 0 for the cross-ratio valuation step (it weighs what the gate cannot only after the line weights are eliminated); (WE-count) for zeta-entangled weights in 3w/2 < k <= 2w is [C]; none of 205.3, 212.4, E_k implies it (all are the absorption side)",
+  "kind": "INEQUALITY",
+  "payoff": "the single missing input of the Halasz route stated as a collision bound for the weighted subset-moment map",
+  "provenance": [
+   {
+    "anchor": "## C22. (WE) made precise",
+    "commit": "b6cf218b",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_C_ARITHMETIC.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "(WE-count)": {
+    "role": "count of non-diagonal weighted relations"
+   },
+   "Y": {
+    "role": "node set of a relation"
+   }
+  },
+  "verified_how": "proofs on the page; the harmonic count matches C22's toy totals"
+ },
+ "M.window_gate_for_window_degenerate_sets": {
+  "area": "lane_c",
+  "edges": [
+   {
+    "fence": "the window against the wall",
+    "kind": "kin",
+    "to": "K.padic.safety_is_the_window_never_reaching_the_wall"
+   },
+   {
+    "kind": "about",
+    "to": "M.gr_r_stratified_and_rank_two_over_f_r"
+   },
+   {
+    "fence": "a window lemma at the other end",
+    "kind": "kin",
+    "to": "M.hole_lemma_and_window_lemma_for_comb_lines"
+   }
+  ],
+  "expr": "T in mu_n (n = M n', M = 2^m, |T| = t) is window-degenerate if e_j(T) = 0 for 0 < j < M; five equivalent readings (char > M): records, power sums p_j = 0, 1_T a word of the BCH code of designed distance M, every fast polyphase block drops degree, the flat point escapes (V = infinity); over Q-bar such T is a union of mu_M-cosets, over F_r not;  THEOREM: with w_a := max over cosets C of mu_{2^a} of |T n C| and w = max_{a<m} w_a <= M/2, if w t < q^{2/n'} then T is a union of mu_M-cosets (level-wise: mu(alpha_a) < q^{2/n'} for each a, mu(alpha_a) <= w_a t, w_0 = 1); proof: alpha_a = p_{2^a}(T~) lives in a ring of degree n/2^{a+1} and lies in M/2^{a+1} conjugate primes, exponent 2|J_a|/h_a = 2/n' independent of a;  T = -T descends (n, M, t) -> (n/2, M/2, t/2) with n' and the floor unchanged;  first moment binom(Mn', eM) q^{-(M-1)}: one factor q rarer than the alias locus containing it;  prize (n' = 128, floor r^{1/64} = 15.80): the window stratum is EMPTY at (M, e) = (4, 2) (level 0 mass 8, level 1 <= 14 or descent); (4,3) open on the alias side ([X] the draft claimed it); (8,2) open",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "split prime q = 1 mod n; the gate depends on n' alone, not on M (the quotient polygon prices the stratum). The object is not new: it is NS1003 65(c)'s shell-closure failure / L(n,a) / (C_p) seen in position space; at a completely split prime 66(ii) closes no shell",
+  "kind": "INEQUALITY",
+  "payoff": "the one provable piece carved off (NA): the V = infinity branch of (NA_2) is closed unconditionally at the prize",
+  "provenance": [
+   {
+    "anchor": "## C11. The window stratum",
+    "commit": "e1229a20",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_C_ARITHMETIC.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "alpha_a": {
+    "role": "power sum p_{2^a} of the Teichmuller lift"
+   },
+   "n'": {
+    "role": "number of labels"
+   },
+   "w_a": {
+    "role": "maximal coset multiplicity at level a"
+   }
+  },
+  "verified_how": "proof on the page with errata C11.9 (w indexed by mu_{2^a}; (4,3) retracted)"
+ }
+}
