@@ -236,6 +236,12 @@ simply transitively on the `n` primes above a split `p`), so `T`, `T^s` are join
 fixed by `κ·(x ↦ x^s)` then `(D(T))` is `σ_s`-stable and an accident at one prime forces all `ord(s)` conjugates: **`p^{ord(s)} | N(D(T))`**.
 Reflection-symmetric families (`κ/T = T`) have accident rate `≈ |𝓕|/p²`; at the prize the Klein family expects `2^{143 − 510}` accidents. A
 polarization selection rule: symmetric configurations respond only to probes matched in every conjugate channel.
+**`[X]` the rate claims of G1 (same night).** For `T` fixed by `κ·(x ↦ x^s)`, `D(T)` lies (up to a root of unity) in the fixed subring of
+`⟨σ_s⟩`, and `D(T) ∈ 𝔭 ⟺ D(T) ∈ 𝔭 ∩ Z[ζ]^{⟨σ_s⟩}`, a degree-one prime of the fixed field of index `p` in that subring. So `p^{ord(s)} | N(D(T))`
+is automatic and **the accident rate stays `≈ |𝓕|/p`**, not `|𝓕|/p²`; the Klein-family "no accidents" reading is withdrawn. What G1 keeps:
+rotations correlate accidents within one prime ideal; Galois maps permute the ideals above `p`, so a Galois-related pair `(T, T^s)` of
+non-symmetric sets is jointly an accident at one ideal at rate `≈ 1/p²`; symmetric sets live in a lattice of rank `n/ord(s)`, which changes
+the protection inequality to `σ ≫ p^{ord(s)/n}`, not the rate.
 *(G2) Fold factorization `[P]`.* `T = A ∪ S`, `A` antipodally closed, `E_T(z) = F_A(z²)E_S(z)`, `E_S = E⁺(z²) + zE⁻(z²)`; in
 `D = [z^jw^{j′+1}](w − z)E_T(z)E_T(w)` the parity class of `(j, j′+1)` selects `(e,e)`: `w²E⁺_zE⁻_w − z²E⁻_zE⁺_w`; `(o,o)`: `zw(E⁻_zE⁺_w − E⁺_zE⁻_w)`;
 `(e,o)`: `w(E⁺_zE⁺_w − z²E⁻_zE⁻_w)`; `(o,e)`: `z(w²E⁻_zE⁻_w − E⁺_zE⁺_w)`. For `S = {x, y}` and `j + j′` odd the `xy`-terms cancel:
