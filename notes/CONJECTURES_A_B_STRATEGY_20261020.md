@@ -410,6 +410,8 @@ rung:* by §174(b) the list of `RS[k+1]` at `u` is the union over `γ` of the li
 notch up plus line decodability gives MCA for every line; so working at the list rung is legitimate and turns the quadric into a linear
 space at every level, but the list problem has the same tower (product words lift, §175) and the same two inductive pieces.
 
+**Banked: round note §190 (harness `o026uz`), 2026-10-20 night.** The gcd structure (G1–G4) with the core–quotient factorisation `[P]`, the mirror law `[P]` (reflections lock accidents for self-complementary shapes — the source of lane L's reflection associates), G1's rate claim and the literal G4 `[X]`, and **G4′ `[C]`**: unrelated pairs (no `κx^s` map between them, no shared bulk or defect in the collapse range) share prime factors only at the chance rate — the gcd form of the far-pair input `Ξ_ind ≤ s²` (§183).
+
 ## 3. What A without B gives, and what B is worth
 
 Attack side (no conjecture): `δ* ≤ 1 − ρ − 2/N*(b, λ)`, `N* = 2^{⌈log₂(2(b−λ)/log₂3)⌉}` for `ρ ∈ [⅓, ⅔]` — proved via the height lemma
