@@ -110,7 +110,8 @@ carries a bad challenge over `F_p` iff the incidence holds in `Z[ζ_N]/𝔭_p`, 
 enters only through one prime ideal**; the **characteristic-zero zero set** `Z₀(line)` is field-independent and the **excess zeros** modulo
 `𝔭_p` are `Z(line) mod 𝔭_p ∖ Z₀(line)`. (Chebotarev's theorem on roots of unity: `Z₀ = ∅` for prime `N` and coordinate planes; for
 `N = 2^k` a column shape admits exact zeros iff it is non-uniform across the cosets of some divisor — Alexeev–Cahill–Mixon 2012, Thm 9
-`[D]` — and the shapes of margins `≥ 2` are such.)
+(⇒ for all `N`, ⇐ for prime powers; peer lane S verbatim) — and **each entry's column set must be checked**: e.g. `K = {0,1,2,3,5}` at `N = 8`
+is uniform over every divisor and has no exact zero; the margin-2 shape at `N = 256`, rate ½, is non-uniform at `d = 2, 4` (lane I `[T]`).)
 
 ### Statement 3½ — `\lemOnePoint`: adding one error point `[P]` ⟨any MDS code, any line, any field⟩ (peer session f8, verified)
 
@@ -198,16 +199,36 @@ drop is the induction.
 
 *`\lemSlice` and `\lemFlanders` — the strong clause at density one `[P]` modulo one standard theorem.* **Slice lemma:** a polynomial in
 `e₀, …, e_{t′}` of degree `≤ d` in each root (a quadratic form in the `e`'s has `d = 2`) that vanishes on all `t′`-subsets of `μ_{N′}` vanishes
-identically, provided `N′ ≥ t′ + d + 1` (fix all roots but one; the univariate polynomial of degree `≤ d` has `≥ N′ − t′ + 1 ≥ d + 1` admissible
-zeros; induct; numerically no quadratic identity for `N′ ≥ t′ + 2` up to `N′ = 16`, one for `N′ = 2, t′ = 1`). Let a syndrome plane `Π` be
+identically, provided `N′ ≥ t′ + d` (fix all roots but one; the univariate polynomial of degree `≤ d` has `≥ N′ − t′ + 1 ≥ d + 1` admissible
+zeros; induct; numerically no quadratic identity for `N′ ≥ t′ + 2` up to `N′ = 16`, one for `N′ = 2, t′ = 1`; bound as corrected by peer lane G). Let a syndrome plane `Π` be
 incident with the secant flat of **every** union of `μ_M`-cosets of size `Mt′`, `N/M ≥ t′ + 2`. For coset unions the window map is
 `L_T = Σ_{m′} ±e_{m′}(T^M)·S_{Mm′}` (window shifts by multiples of `M`), so the rank conditions are quadratic forms in `λ = e(T^M)`; by the slice
 lemma they vanish identically in `λ`, so the **linear space** `{Σ_{m′}λ_{m′}S_{Mm′}|_Π}` consists of maps `Π → F^a` of rank `≤ 1`, and by
 Flanders–Atkinson (a linear space of rank-`≤ 1` maps has a common image line or a common kernel) either a member of `Π` is killed by every
 shift — the `γ = 0` case — or every `v ∈ Π` restricted to each residue class mod `M` is a multiple of one vector `ℓ` of length `a ≤ M`:
-**`Π = ℓ(x)·(pull-back of a plane along x ↦ x^M)` on the visible residues** (with `a < M` the window sees only residues `j..j+a−1 mod M`).
-This is the **density-one case** of the strong clause; an attack line is incident with `2^{127}` of `2^{252}` sets, exponentially many but
+**`Π = ℓ(x)·(pull-back of a plane along x ↦ x^M)` on the visible residues** (peer lane G, seven cells at two primes: with `a < M` the
+window sees only residues `j..j+a−1 mod M`, the `(M − a)t′` invisible classes are unconstrained and can add challenges — so the gap exists
+iff `a < M`, i.e. `ρN ≡ M − a (mod M)`; **at rate ½ `M | t` forces `a = M` and there is no gap**; only `deg ℓ < M` is a line invariant, the
+coset-constant-ratio criterion being representative-dependent). This is the **density-one case** of the strong clause; an attack line is incident with `2^{127}` of `2^{252}` sets, exponentially many but
 exponentially sparse, and there Schwartz–Zippel gives nothing — the old L1 no-go in its sharp form (peer review B.2).
+
+*The strong clause, reduced to `A_pos` and `A_spor` `[D]` (2026-10-20, late).* The exponential families are not sparse sets of isolated zeros:
+a κ-symmetric set with `d` free pairs is a torsion point of a `d`-dimensional torsion coset `{(θ_i, κ/θ_i)}` of `G_m^t`, and **every** torsion
+point of that coset is a zero (the identity holds on the coset). So let `V_Π ⊂ G_m^t` be the incidence variety of a syndrome plane `Π` (the
+quadrics of `Q(Π)` in the `e`'s, symmetric, over `Q(ζ_N)`), `Z₀(Π)` its `N`-torsion points with distinct coordinates. (1) Laurent: the torsion
+points of `V_Π` lie on finitely many maximal torsion cosets `x₀H ⊂ V_Π`. (2) A coset of dimension `d` carries `≤ c·N^d` `N`-torsion points, so if
+`|Z₀(Π)| ≥ 2^{hN}` and the maximal cosets of dimension `< d₀` number `2^{o(N)}` (**`A_spor′`**, the coset form of `A_spor`: sporadic zeros are
+dimension-**zero** cosets), some coset in `V_Π` has dimension `d ≥ d₀ ≈ hN/(2log₂N)` (`≥ 18` at `N = 256`). (3) `A_pos`: it is of pair or coset
+type. (4) **Span lemma `[P]` for the two basic types:** the λ-image of such a coset is Zariski-dense in a *linear* space `W` — the `F[x^M]`-module
+for coset unions; the twisted palindromic space `{λ_{t−i} = μκ^{−i}λ_i}` for κ-symmetric sets, because every twisted-palindromic polynomial
+factors as `Π(1 + κx² − s_hx)` with the `s_h` free (slice lemma, `d = 2` per `s_h`, `N/2 ≥ d + 2`). (5) `\lemFlanders`: `L_λ = Σ_iλ_iS_i` is linear in
+`λ`, so `{L_λ|_Π : λ ∈ W}` is a linear space of rank-`≤ 1` maps; common kernel (the `γ = 0` case) or common image line `ℓ`, and the latter is a
+linear symmetry of every syndrome in `Π` *up to the direction `ℓ`*: for `W = F[x^M]`, `Π = ℓ(x)·(pull-back)`; for `W` twisted palindromic, the
+syndromes of `Π` are κ-anti-self-reciprocal modulo `ℓ` — the lines that evaluate the polyphase components at a point, with `ℓ` the direction
+of `R(w)`. Hence **strong clause ⟸ Laurent + `A_pos` + `A_spor′` + span lemma + rank-one pencils**: the "exponentially many but sparse"
+gap is closed by the dimension count, and the old L1 is no longer a separate statement. Checks owed (lane G): the λ-images of κ-symmetric
+sets span the twisted palindromic space at `N = 16, 32`, and the Klein-four-group line satisfies (5) with `ℓ = R(w)`'s direction on the span,
+not only on the torsion points.
 
 *`\lemRowId` — row identities are symmetries of the word's syndrome (A2); two cases proved, one family complete.* With `û` the DFT of `u`
 and `σ_T = Σ_i λ_ix^i`, the key equation gives the rows `R_j(u;T) = Σ_{i=0}^{t} λ_i(T)·û_{j+i}`, `j = k, …, k + a − 1`; a row is **killed on a family
@@ -251,7 +272,8 @@ Klein-four-group family is **not**: its value is a **ratio** of minors (draft §
 (minor height `2^{117}`, framework §376), so the height lemma allows `≈ 118` primes per pair and an exceptional set `≈ 2^{293} ≫ 2^{241}`
 admissible primes — **its attack at `(256, 3)` is a characteristic-zero set count; distinctness in values modulo `𝔭_r` is the birthday
 heuristic (`≈ 2^{31}` collisions expected among `2^{143}`), `[C]` at `r`** (peer review B.4). What would certify it: a subfamily of size `≥ 2^{127}`
-whose values are **products of cyclotomic units** (certifiable by multiplicity vectors, no exceptional prime); the antipodally closed part of
+whose values are **products of cyclotomic units** (certifiable by multiplicity vectors, no exceptional prime; the independence is Washington Thm 8.2 read modulo `±` with the `(1 − ζ)`-adic
+valuation carrying the total exponent); the antipodally closed part of
 the margin-3 family has unit-type values up to a denominator but size `≈ 2^{100}` at `N = 256`, and the margin-5 even family is `≈ 2^{98}` there.
 (ii) **Upper-bound strata whose only field input is a finite list** of characteristic-zero nonzero elements of bounded height transfer by the
 same lemma (`E_lin` for the linear-type stratum of margin-2 incidences at the deployed margin; `E = ∅` for the coordinate line's multi-place
@@ -288,9 +310,10 @@ question on the attack side: *is there a row mechanism with `c(a) ≥ 0.991·a` 
 `n/b` at `λ = b/2` (`c_Elias = ½` in this normalisation).
 
 **The upper-bound frontier, parametric, all lines, all fields `[P]` (external).** Johnson: `δ_J(ρ) = 1 − √ρ − η` with `Λ_mca ≤ n·poly(1/η)`
-(BCHKS25, Hab25), so an upper bound whenever `n·poly(1/η) ≤ 2^{b−λ}`. Beyond Johnson at every characteristic (DKT, ePrint 2026/2056,
-Thm 1.1/5.8): agreement `a₁(ρ) + η₁` with `a₁(ρ) = (3ρ + 2√(ρ(5−ρ)(2−ρ)))/(8 − ρ)` for `ρ ≥ 11 − 3√13`, exceptional count `O_ρ(n²/η₁⁴)`, list
-`O_ρ(n/η₁²)`, under `p > max(k − 1, O_ρ(1/η₁))`; so `δ_1(ρ) = 1 − a₁(ρ)` is an upper bound whenever that count is `≤ 2^{b−λ}`. Above `δ_1(ρ)`
+(BCHKS25, Hab25), so an upper bound whenever `n·poly(1/η) ≤ 2^{b−λ}`. Beyond Johnson in characteristic 0 or `p > max(k − 1, B_∂)` (DKT, ePrint 2026/2056,
+Thm 1.1/5.8, **`[D]` until the PDF is in `refs/`** — the abstract requires "sufficiently large characteristic"; the formula and counts rest on
+lane I's transcription): agreement `a₁(ρ) + η₁` with `a₁(ρ) = (3ρ + 2√(ρ(5−ρ)(2−ρ)))/(8 − ρ)` for `ρ ≥ 11 − 3√13`, exceptional count
+`O_ρ(n²/η₁⁴)`, list `O_ρ(n/η₁²)`, `B_∂ = O_ρ(1/η₁)`; so `δ_1(ρ) = 1 − a₁(ρ)` is an upper bound whenever that count is `≤ 2^{b−λ}`. Above `δ_1(ρ)`
 nothing field-free is known.
 
 ---
@@ -418,3 +441,7 @@ rounding: `2048`. Toy-protocol reading (ABF26 §6): at `δ = 0.4922`, `t = 131` 
 | (H) | the conjectured **square-root bound on the excess zeros** modulo `𝔭_r`, over all error sets of the entry |
 | (SP1), (SP2) | **Conjecture A** (structure), **Conjecture B / B′** (reduction / multiplicativity) |
 | general-first | **from the general to the special** |
+| window (again) | also: the **key-equation residual**, the syndrome modulo the `t`-secant flat; its Plücker coordinates `s_λ·V` (Macdonald I.3; Kac–Raina Lect. 6) |
+| pull-back line (again) | a line in the **`μ_M`-invariant subcode** `RS[μ_{n/M}, k/M]`; components = **polyphase decomposition** (the FRI "fold") |
+| bad challenge (again) | BCHKS25's **exceptional** `z`; warning: BCHKS25's `a` is the exceptional *count*, not our margin |
+| coset union (again) | a **`μ_M`-periodic** set (Lam–Leung's "symmetric") |
