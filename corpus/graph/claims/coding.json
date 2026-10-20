@@ -5898,6 +5898,53 @@
   "status": "DERIV",
   "verified_how": "The statement is isolated with its sizes: about 2^251.5 twisted sets, roughly 122 designable incidences, and an expected accident rate of about 2^-3.5. Each of the six techniques is followed to where it stops rather than merely listed."
  },
+ "K.coding.small_field_extras_without_symmetry_exceed_the_q_cubed_rate": {
+  "concepts": [
+   "C.aliasing"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "K.coding.the_twist_test_passes_only_sub_period_extras"
+   },
+   {
+    "kind": "about",
+    "to": "K.coding.e4_needs_a_characteristic_zero_input"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "61373eef",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md",
+    "kind": "COMPUTATION",
+    "measures": "small-field extras by stabiliser type on two level-4 lines",
+    "null": "rate q^-(M-1) times binom(32,12) for trivial stabiliser",
+    "scale": "n = 32, M = 4, six primes 97 .. 577",
+    "verdict": "matches on j = 3; several times above on j = 6, with padding estimated rather than counted"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.line",
+  "payoff": "a calibration of the accident rate by symmetry type; the right test classifies the error support",
+  "provenance": [
+   {
+    "anchor": "## 91. Induction from the singularity along the fold",
+    "commit": "61373eef",
+    "date": "2026-09-27",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Round 7 predicts small-field extras with trivial stabiliser at rate q^-(M-1); on the level-4 line j = 3 (no reflection), rung 4, the extras with no symmetry are 282, 19, 13, 6, 5, 1 at q = 97 to 577 against binom(32,12)/q^3 = 247, 31, 13, 5.1, 2.5, 1.2. On the twist-condition line j = 6 the unpadded count is several times the prediction at the larger primes, unexplained.",
+  "status": "MEASURED",
+  "verified_how": "scratch run stabiliser_types.py; the set, not its error support, classified"
+ },
  "K.coding.strata_not_lines_are_related_across_octaves": {
   "concepts": [
    "C.induction_over_octaves"
@@ -6048,6 +6095,47 @@
   "statement": "Superseded is not wrong: the second-tier results were proved and their COVERAGE stands; what changed is that a later, shorter instrument reaches the same ground. Eighteen such findings are filed by the link they serve, each with a verdict.",
   "status": "PROVED",
   "verified_how": "the normative document files all eighteen with load-bearing / superseded verdicts and the link each serves"
+ },
+ "K.coding.symmetry_kills_rows_and_the_field_fills_the_rest": {
+  "concepts": [
+   "C.aliasing"
+  ],
+  "domains": [
+   "D.coding",
+   "D.cyclotomic"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.reflection_needs_one_inversion_orbit"
+   },
+   {
+    "kind": "about",
+    "to": "K.coding.superpositions_break_field_freeness"
+   },
+   {
+    "kind": "about",
+    "to": "M.superposition_pin_equation"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.line",
+  "payoff": "why random lines are empty and superposed lines have an excess: the deck group pays for all rows but one, and one generic equation over 5005 blocks is solved about 5005/q times",
+  "provenance": [
+   {
+    "anchor": "## 71. What the superposition test means for the elementary object",
+    "commit": "096012c1",
+    "date": "2026-09-25",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "A rung-a certificate is a - 1 equations. A symmetry of the weights and the wave removes rows; each row left costs 1/q unless it equates roots of unity: free rotation 0 rows, pinned rotation of one atom 1 (field-free), pinned rotation of a superposition 1 (rate 1/q), reflection on one orbit 0, no symmetry a - 1. Random folded lines carry exactly the 5005 cliques; random unfolded lines carry 0.",
+  "status": "DERIV",
+  "verified_how": "row-count table on the page; censuses exact at (32,16,3)"
  },
  "K.coding.terminal_chain_machine_checked": {
   "concepts": [],
@@ -7364,6 +7452,42 @@
   "statement": "THE_PROOF's s4 gap condition e_1 = ... = e_{a-1} = 0 is exactly an (G, r, a-1)-useful family in [ABF26] Def C.3's language, and the same object is the moment subset sum problem. Saying so gives the whole s4 normal form a published name in one sentence.",
   "status": "PROVED",
   "verified_how": "[L] Def C.3 read at source, and the moment-subset-sum paper identified on the undigested shelf"
+ },
+ "K.coding.the_inductive_invariant_is_the_phase_not_the_atom": {
+  "concepts": [
+   "C.induction_over_octaves"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.weighted_wave_harmonics_certificate"
+   },
+   {
+    "kind": "about",
+    "to": "K.coding.strata_not_lines_are_related_across_octaves"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.line",
+  "payoff": "an induction across octaves must carry phases; the question left for the prize is whether some line leaves a single generic row over enough blocks (Step B)",
+  "provenance": [
+   {
+    "anchor": "## 71. What the superposition test means for the elementary object",
+    "commit": "096012c1",
+    "date": "2026-09-25",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The fold transports only the deck-group structure (spectral support mod M) across octaves; reflection and field-freeness belong to one atom at one octave, not to lines. The elementary object is the pair (pole divisor of the weights, circle symmetry preserving it), and a gap has a reason only when the wave is an eigenfunction of that symmetry with matching eigenvalues (the pin).",
+  "status": "DERIV",
+  "verified_how": "the framing on the page, after the superposition test"
  },
  "K.coding.the_interaction_term_is_load_bearing": {
   "concepts": [
@@ -8869,6 +8993,58 @@
   "statement": "Pure reflection closes a certificate only at M = 2: at M >= 4 the mirror identity leaves M/2 - 1 phase agreements met only by periodic sets; reflection survives only as a symmetry of a periodic defect. On carrier lines the twist stratum (layer two) is an M = 2 object, and non-clique certificates at the prize rung would be periodic-plus-defect, C_1-shaped. Proved at n = 32; conjecture beyond.",
   "status": "DERIV",
   "verified_how": "M = 4 mirror census exact (harness o026dw); the reason proved on the page"
+ },
+ "K.coding.the_twist_test_passes_only_sub_period_extras": {
+  "concepts": [
+   "C.certify_absence"
+  ],
+  "domains": [
+   "D.coding",
+   "D.cyclotomic"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "K.coding.e4_needs_a_characteristic_zero_input"
+   },
+   {
+    "kind": "about",
+    "to": "M.octave_galois_group_is_the_deck_group"
+   },
+   {
+    "kind": "about",
+    "to": "M.horizon_lemma_subperiod_shape"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "934623fe",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md",
+    "kind": "COMPUTATION",
+    "measures": "twist and deck images of every small-field extra certificate",
+    "null": "a structural certificate's twist image is a certificate with the same gamma (on twist-stable lines)",
+    "scale": "n = 32, M = 4, primes 97 .. 577",
+    "verdict": "1208 extras, all pass deck, 37 pass twist, all 37 of sub-period shape"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.line",
+  "payoff": "the Galois twist separates the characteristic-zero census from small-field extras, but filters reduction rather than proving it",
+  "provenance": [
+   {
+    "anchor": "## 89. The barrier and the twist test",
+    "commit": "934623fe",
+    "date": "2026-09-27",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Over F_97 to F_577 the level-4 lines carry 1208 small-field extras beyond the characteristic-zero census; all pass the deck test and 37 pass the Galois twist test. Exactly those 37 have defect_2 <= 1 with twist image a deck rotation (accidents of the base one level down), so the barrier is carried by the other 1171. The twist test is necessary for a structural certificate, not sufficient.",
+  "status": "MEASURED",
+  "verified_how": "six (line, rung) pairs at six primes (harness o026fe; scratch run)"
  },
  "K.coding.the_two_challenges_are_different_questions": {
   "concepts": [

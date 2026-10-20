@@ -8840,3 +8840,41 @@ Before these batches, only 19 corpus nodes cited `notes/THE_IMAGE_AND_THE_INDUCT
   - the FRI fold is a line through the two quadratures (`M.fri_fold_zero_survives_one_challenge`).
 - **Update:** `M.gap_theorem_for_augmented_multisets` ((O2Z)) now records that its set-level reading fails on the level-2 structured line (image note 59.4); the census-in-γ reading is untouched.
 - **Payoffs:** the six batch-126 formulas now have them.
+
+## Batches 128–129 — the image note's §§71–91, from the superposition test to the error side (synthesis scan, 2026-10-20)
+
+Already in the corpus before these batches: the fold on the error side, the orbit principle, the singularity tower, the twist defect, the answer-point horizon, Lemma U, the barrier, and the rung induction (`M.rung_is_one_phase`, now attested with §72).
+
+- **128 (§§71–78):**
+  - reflection needs one inversion orbit (the evaluation divisor must be two points; one reason for §63 and §68);
+  - symmetry kills rows and the field fills the rest (claim);
+  - the inductive invariant is the phase, not the atom (claim);
+  - the rung-M census closed form and the transfer to rung M+1;
+  - the four γ-collision laws on free bases, with the unexplained residue as a question;
+  - the level-M/2 reading is two antipodal atoms;
+  - the reflection lift in matrix form (symmetry iff ζ^{2j} = x^{2m′}; zero further agreements iff M = 2);
+  - the twist sweep and the minus-twist negation;
+  - the pool formula behind every rotation census;
+  - the residual rule ω(A)X(R) = ζ^j Y(R) and the dense criterion arg X ∈ (2π/64)ℤ, with the dense-core law as a question;
+  - the ends points and the Cayley ratio.
+- **129 (§§79–91, with §88's erratum applied wherever it bears):**
+  - the Cayley chart (free and dihedral are the two ends poles);
+  - the moment form (z^M − x) | P_S + γL_S, which in characteristic zero *is* the certificate;
+  - the code and syndrome bands and the total wave;
+  - Cotes, with γ^M in closed form on every stratum and the Thales/Apollonius equivalence;
+  - rung-2 accidents are prime-specific (seven primes, disjoint accident sets; "accidents stop" kept as [D]);
+  - the locator mirror and the phase law;
+  - a complete periodic family forces a carrier line (marked [X] on novelty: it is O026 §147(a) + §124(a));
+  - the octave Galois group is the deck group (Kummer grading, 1/γ integral away from 2), with (H) as a question;
+  - γ in half-angles and the sign law;
+  - the twist test passes only sub-period extras (claim);
+  - pulled-back words, lists and stars;
+  - close codewords over the horizon field are even when M ≥ 2m′ (conditional on (H));
+  - small-field extras by stabiliser type (claim).
+- **Links found:**
+  - the γ-map's Möbius merges ↔ `M.moebius_rigidity_of_the_record_ratio`;
+  - the level-M/2 reading ↔ `M.horizon_lemma_subperiod_shape`;
+  - the Cayley chart ↔ `K.cyclotomic.the_atom_generates_every_ground` and `M.four_hole_law`;
+  - the octave Galois group ↔ `C.deck_descent`;
+  - Cotes ↔ `M.coset_cosine_product_collapses`;
+  - accidents ↔ `C.aliasing`.

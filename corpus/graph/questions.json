@@ -316,6 +316,34 @@
   ],
   "settled_by": "an odd-run bound below 2^12 on a proper smooth domain at a 256-bit prime. STATUS 2026-10-17 (INDEPENDENT 19-62): the only prime-free bound is L <= M/2 - 2 = 2^18 - 2 (M.sign_cut_bound); halving inductions fail at the next fold (K.coding.no_halving_induction_bounds_the_odd_run); characters never give odd zeros (M.character_sign_patterns_have_no_odd_zero); the count of sheets meets the budget exactly at L = 4096 under square-root cancellation (Q.odd_run_square_root_cancellation). Open."
  },
+ "Q.bad_gamma_lies_in_the_horizon_field_H": {
+  "asks": "(H): on a twist-stable carrier line at level M >= 4, does every bad gamma that holds in Z[zeta] lie in the horizon field F_h = Q(zeta_{2n/M})? Equivalent up to a sign to Res(L_S, z^M - x) in F_h (Lane A). Its n = 32 evidence is implied by the shape classification (88.2); the first test that is not implied is a period-M' < M/2 stratum, first at (n, M) = (64, 8).",
+  "buys": "the splitting of every certificate row by grade: M/2 times as many equations, each a vanishing sum in one graded piece",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.octave_galois_group_is_the_deck_group"
+   },
+   {
+    "kind": "about",
+    "to": "Q.core2"
+   }
+  ],
+  "provenance": [
+   {
+    "anchor": "## 86. One group, two actions",
+    "commit": "2dbee3c2",
+    "date": "2026-09-27",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   },
+   {
+    "anchor": "## 88. Erratum to §79–§87",
+    "commit": "934623fe",
+    "date": "2026-09-27",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   }
+  ]
+ },
  "Q.birth_tick_lemma_L2": {
   "about": [
    "M.sigma_profile_convexity"
@@ -837,6 +865,30 @@
   ],
   "settled_by": "Known (2026-10-19): true at every crystal prime with zero noise (M.crystal_prime_theorem); true on average over primes for the horizon family (M.mass_theorem_horizon_average) and for F = p_k, k odd, at all but 2^-24.7 of primes (M.strong_linear_theorem); exact at the orbit level at every model prime tested (M.orbit_level_poisson_law_at_model); reducible at any prime to (C12) or the incidence form. FALSE over F_{p^2} (field-uniformity) and false for hyperplanes at Fermat primes in the other direction (fewer zeros, M.fermat_prime_first_moment_exact), so (G0) must exclude linear V at digital primes; the (G1) local rule needs the decomposition-type refinement of fold-clock 37.1. The kernel-based error-term constants of the first statement (10.7(ii)) are retracted."
  },
+ "Q.dense_core_law_at_level_two": {
+  "asks": "On the level-2 structured line, what is the law of the dense cores (residuals with all mirror pairs about -x removed) of size >= 3 -- about a sixth of the dense certificates? At size 5 the admissible residuals outside the (-x pairs + point) family are Q u {sigma_{-x}(q)}, Q mirror about an even axis, q in Q, admissible for 66 of 288 configurations at every even axis, with no single congruence deciding it.",
+  "buys": "the level-2 census over mu_128, which the prize needs right to 2-3 bits",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.residual_rule_and_dense_criterion"
+   }
+  ],
+  "provenance": [
+   {
+    "anchor": "## 77. Every number of the day against its formula",
+    "commit": "372b883a",
+    "date": "2026-09-25",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   },
+   {
+    "anchor": "## 78. The ends points",
+    "commit": "3582bce5",
+    "date": "2026-09-25",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   }
+  ]
+ },
  "Q.does_reduction_cure_the_wall_pair_tie": {
   "about": [
    "O.wall_pair",
@@ -1269,6 +1321,24 @@
    }
   ],
   "settled_by": "first test proposed: a census of relation lattices with defect >= g at conductors 32-64 (does any non-periodic lattice reach the defect?) -- not done in this chunk; later attacked through arcs and Schur functions (§292-§293), the rank theorem (§316) and the first-turn count (§317-§319). STATUS 2026-10-15: open (STATE 'THE PROOF PLAN' step 2a)."
+ },
+ "Q.gamma_collision_residue": {
+  "asks": "On the level-2 line the four proved gamma-collision mechanisms (pinned Moebius merge, antipodal Moebius merge, even-block sheet swap, twist reflection) leave a residue of structural collisions between bases overlapping in 3 or 4 points with no rigid relation (7358 components against 6281 classes at j = 0, 3336 against 2800 at j = 7). What is their law?",
+  "buys": "the free census in gamma rather than in bases in the dense regime, where the prize's C(128,62) lives",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.gamma_collision_mechanisms_on_free_bases"
+   }
+  ],
+  "provenance": [
+   {
+    "anchor": "## 76. The census as a function of the twist phase",
+    "commit": "fa7cb3c1",
+    "date": "2026-09-25",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   }
+  ]
  },
  "Q.ib_incidence_bound_at_conductor_256": {
   "asks": "(IB/IB') Do fewer than 2^128 - C(128,62) ~ 2^127.9 members of the attacker's pencil of hyperplanes through a codimension-2 K_phi in F_p^63 contain the even/odd plane Pi_{T''} of a twisted 124-subset T'' of the 256-gon (pair-free part of even size >= 2), beyond the incidences a quadratic pencil forces? Equivalently (S1) at rung 2 for decimated F_p-words at conductor 256. Sizes: 2^251.5 twisted sets, <= ~122 designable incidences, expected accidental incidences 2^251.5/p ~ 2^-3.5 at BLS12-381.",
