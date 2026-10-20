@@ -8706,3 +8706,16 @@ Incremental, one commit. Banked:
 
 Effect on the atlas: `X.proof0825.list` compiles BROKEN, because its only route rested on the superseded claim. That is the intended
 reading: at 8193 it no longer holds. `X.answers0816.list_m` compiles PROVED.
+
+## Batch 119 — the list follows MCA after all (round note §175, 1de01998), 2026-10-20
+
+This corrects batch 118, same day.
+- New: `K.coding.product_words_attack_the_list_through_a_star_minus_two` (PROVED). It **supersedes** batch 118's
+  `K.coding.the_list_does_not_follow_mca_one_rung_later_at_8193` (killed_by 1de01998).
+  - The in-between periodic check found the product word: one residue class mod B, one window row made a product condition.
+  - It attacks the list through rung a*_MCA − 2 at every rate.
+- `M.list_pays_one_more_condition`: batch 118's fence is withdrawn in `holds_when` (RESTORED note); R536 stands.
+- `K.coding.interleaving_is_free_for_the_list_in_the_prize_range` is unaffected.
+- `X.proof0825.list` gains a route. The attack direction is the new claim; the safety direction leaves a gap: CA safety of RS[n/2−1]
+  at a*_MCA, the neighbouring-dimension (RB). The step now compiles OPEN, not BROKEN, which is the honest status: the attack is proved
+  and the safety is (RB)-shaped.

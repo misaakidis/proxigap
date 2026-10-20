@@ -28,7 +28,7 @@ Each chain keeps its own steps and words; nothing is normalised. Status is compu
 | `X.safetychain0901` | 2026-09-01 | `SAFETY_CHAIN.md` | Safety(3): for every pair-free T, |T| >= 3, the triple-sum counts are never h-periodic mod 4 -- 'the whole prize obligation on the safety side' | ⬜ `X.safetychain0901.safety3` |
 | `X.digital0825` | 2026-08-25 | `THE_DIGITAL_PROOF.md` | the FRI challenge is a receipt; soundness at capacity is its audit; delta* = 1 - rho - a*/n off the exact ladder | ⬜ `X.digital0825.answer`, ✅ `X.digital0825.vacuity` |
 | `X.lean0825` | 2026-08-25 | `notes/LEAN_THE_PROOF_20260825.md` | THE_PROOF's elementary lemmas machine-checked in terminal-lean (Chain/*): 3034 jobs, 0 sorries, axioms-clean | ✅ `X.lean0825.antichain`, ✅ `X.lean0825.bridge`, ✅ `X.lean0825.chart`, ✅ `X.lean0825.fold`, ✅ `X.lean0825.gap`, ✅ `X.lean0825.gate`, ✅ `X.lean0825.pinpay`, ✅ `X.lean0825.slack` |
-| `X.proof0825` | 2026-08-25 | `THE_PROOF.md` | delta* = 1 - rho - a*/n two-sided, a* = 2^{s*-1} + 1 = 4097 at n = 2^20 (s* = ceil(log2(c n/A)), c = log2(3)/2) | ❌ `X.proof0825.list`, ⬜ `X.proof0825.menu`, ❌ `X.proof0825.theorem` |
+| `X.proof0825` | 2026-08-25 | `THE_PROOF.md` | delta* = 1 - rho - a*/n two-sided, a* = 2^{s*-1} + 1 = 4097 at n = 2^20 (s* = ceil(log2(c n/A)), c = log2(3)/2) | ⬜ `X.proof0825.list`, ⬜ `X.proof0825.menu`, ❌ `X.proof0825.theorem` |
 | `X.beautiful0824` | 2026-08-24 | `THE_BEAUTIFUL_CHAIN.md` | FRI is sound at capacity iff its own fold collapses more than it creates: |Bad| <= sum_t |F^(t)|/fibre(t), a* = max(2, least rung whose census fits) | ⬜ `X.beautiful0824.chain` |
 | `X.paper0823` | 2026-08-23 | `CHAIN_PAPER.md` | Theorem A (attack, unconditional) and Theorem B (safety at the answer point, modulo the census law and cleanness) | ⬜ `X.paper0823.prize` |
 | `X.landing0820` | 2026-08-20 | `LANDING_DIGITAL.md` | delta* = (n - kappa - 2)/n (rung a = 2); the attack side finished; the safety side reduced to the Keystone (K1), (K2) and TIV(n, p) | ⬜ `X.landing0820.theorem` |
@@ -1056,9 +1056,10 @@ Each chain keeps its own steps and words; nothing is normalised. Status is compu
 *File:* `THE_PROOF.md`  
 *Note:* six steps, one chart, one determinant, one budget; revised through R538 (2026-08-30). Supersedes THE_DIGITAL_PROOF as the presentation (R518). S041 (08-30): the operative safety gap moved to SAFETY.md 7 / THE_PROTOCOL 9. The corpus later moved the safety half one bracket, to a* = 8193 (K.coding.the_safety_half_was_a_bracket_too_optimistic), so the theorem as written is refuted on its safety side; its mechanisms stand
 
-- ❌ **the list half (R536)** `X.proof0825.list` — chain: *[P], verified both directions*
+- ⬜ **the list half (R536)** `X.proof0825.list` — chain: *[P], verified both directions*
   MCA pays a-1, the list pays a: MCA binds at every rate, the list follows one rung later, DEEP comes free
   - route ❌ *one condition longer*: proved by `K.coding.the_list_is_not_a_second_open_problem` (PROVED/SUPERSEDED)
+  - route ⬜ *product words (attack, §175) + monomial identity and [CS25] Thm 2 (safety, partner RS[n/2-1])*: partial: `K.coding.product_words_attack_the_list_through_a_star_minus_two` (PROVED/LIVE); gap: the safety direction rests on CA safety of RS[n/2-1] at a*_MCA, the neighbouring-dimension form of (RB)
   - ↔ same_role `X.paper0823.listside` — THE_PROOF closes the monomial-family list half; the universal/interleaved half stays in its open item 5
 - ⬜ **open 4: the menu** `X.proof0825.menu` — chain: *open*
   a*(rho) per row, the 1/8 instantiation at M = 2048, the intermediate-rung attack at rates below 1/2
@@ -2056,7 +2057,7 @@ flowchart TD
     X_proof0825_fold["✅ 5 step two: the fold preserves the gap"]
     X_proof0825_gap["✅ 4 step one: a lie is a gapped locator"]
     X_proof0825_gate["⬜ 8 step five: the gate (the staircase is Lucas)"]
-    X_proof0825_list["❌ the list half (R536)"]
+    X_proof0825_list["⬜ the list half (R536)"]
     X_proof0825_menu["⬜ open 4: the menu"]
     X_proof0825_pinpay["✅ 6 step three: pin or pay"]
     X_proof0825_residue["⬜ open 1: the safety residue"]

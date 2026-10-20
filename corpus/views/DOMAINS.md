@@ -13,7 +13,7 @@ curves, divisors, Riemann-Roch, Brill-Noether, Prym varieties, isogenies and tor
 
 Reed-Solomon codes, list decoding, proximity gaps, FRI. The program's home domain and where the prize is posed.
 
-- 359 claim(s)
+- 360 claim(s)
 
 ## `D.combinatorics` — combinatorics
 

@@ -4939,6 +4939,42 @@
   "status": "DERIV",
   "verified_how": "[P] evaluated across the whole rate menu: n = 256 is the answer-point ceiling at EVERY rate and n = 512 exceeds n_max at all four, hence is provably unsafe throughout. The margins at n = 256 run 2.85, 25.2, 58 and 82.9 bits at rho = 1/2, 1/4, 1/8, 1/16 -- so RATE 1/2 IS THE ONLY HARD RATE and cleanness only matters there"
  },
+ "K.coding.product_words_attack_the_list_through_a_star_minus_two": {
+  "concepts": [
+   "C.list_decoding"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.list_pays_one_more_condition"
+   },
+   {
+    "kind": "about",
+    "to": "K.coding.interleaving_is_free_for_the_list_in_the_prize_range"
+   }
+  ],
+  "holds_in": [
+   "G.prize_deployed"
+  ],
+  "object": "O.delta_star.LD",
+  "payoff": "the list challenge is MCA's one rung later: its answer is a*_MCA - 1 given CA safety of RS[n/2-1] at a*_MCA; no separate list problem",
+  "provenance": [
+   {
+    "anchor": "THE LIST FOLLOWS MCA ONE RUNG LATER AFTER ALL",
+    "commit": "1de01998",
+    "date": "2026-10-20",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "A word on one residue class mod B (B <= a < 2B) whose single remaining window row is a product condition has a list of at least C(n/B-b,h)/(n/B) codewords in every field; at n=2^20 this attacks the list through rung a*_MCA-2 at every rate (8191; 4095 at rate 1/16), so the list follows MCA one rung later.",
+  "status": "PROVED",
+  "verified_how": "[P] construction, distinctness by inverse-Vandermonde coefficients, pigeonhole over the target sum; [T] o026uh: exhaustive at n=16 and (scratch C, notes/o026_scripts/list_exhaustive.c) n=32 list = family; n=64,128 family = exact subset-sum count; prize lists >= 2^242.65 / 2^196.71 / 2^129.98 / 2^163.68"
+ },
  "K.coding.prony_rank_conjecture_refuted": {
   "concepts": [],
   "domains": [
@@ -7369,6 +7405,7 @@
   "holds_in": [
    "G.prize_deployed"
   ],
+  "killed_by": "1de01998",
   "object": "O.delta_star.LD",
   "payoff": "the list challenge is a second open problem: its safety half is a list bound for smooth RS between the counting threshold 4114 and 8191, not a corollary of MCA",
   "provenance": [
@@ -7380,10 +7417,12 @@
    }
   ],
   "read_depth": "NOTE",
-  "standing": "LIVE",
+  "standing": "SUPERSEDED",
   "statement": "At 8193 the list does not follow MCA one rung later: the two-term bracket is bought by the free certificate, which a list pays (e_M(T)=0, at most C(128,63)=2^124.15 at rung 8192), and counting attacks the list only at rungs <= 4113 (BLS12-381, rate 1/2). List safety at rung a follows from CA safety of RS[n/2-1] at a+1; the answer rung lies in [4114, 8192] given that.",
   "status": "PROVED",
-  "verified_how": "[P] monomial identity + [CS25] Thm 2 + exact average list; [T] o026ug(b)-(e): identity over F_17, average over F_5, two-term word lists at n=64 mod 998244353 (497 pierced, 7 listed), odd dimension k'=31. The conjecture that the answer is the counting threshold 4114 is [C] and not part of this claim."
+  "superseded_by": "K.coding.product_words_attack_the_list_through_a_star_minus_two",
+  "verified_how": "[P] monomial identity + [CS25] Thm 2 + exact average list; [T] o026ug(b)-(e): identity over F_17, average over F_5, two-term word lists at n=64 mod 998244353 (497 pierced, 7 listed), odd dimension k'=31. The conjecture that the answer is the counting threshold 4114 is [C] and not part of this claim.",
+  "why_closed": "Its attack-direction conclusion was drawn from the two-term word only. Product words attack the list through rung 8191 (a*_MCA - 2) at every rate, so the list follows MCA one rung later and R536 stands. Its true parts (monomial identity, safety partner RS[n/2-1], counting thresholds as counting thresholds) live in round note §174(b),(c)."
  },
  "K.coding.the_list_half_is_not_optional": {
   "concepts": [

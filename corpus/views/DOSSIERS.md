@@ -1415,7 +1415,7 @@
 |---|---|---|
 | Q.answer_point_independence | Are the two triples of routes to the answer point the same three routes? The chain's audit says it is forced three independent ways -- geometry, arithmetic, dynamics -- while the digital landing document gives three derivations named linear geometry, tree and spectrum. | the difference between three independent confirmations and six, or between three and fewer than three. This is the exact failure the corpus was rebuilt to prevent: 'eight independent routes' that all stopped at the same bound because they were not eight routes |
 
-**Not read yet** — 4207 mention(s) of 'code C = RS[F, mu_n, kappa]', 'code' across 912 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 4209 mention(s) of 'code C = RS[F, mu_n, kappa]', 'code' across 912 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
@@ -1886,7 +1886,7 @@
 - **NOT** the MCA capacity O.delta_star, which is STRICTLY SMALLER. Conflating them is the error that cost the earlier corpus a factor of 2^128.8: the list threshold is not an MCA threshold.
 - definition: `WORKING` at `65d41199` THE_ANSWERS.md
 - kin: O.delta_star — separation: exactly one rung, per R142's THE_ANSWERS
-- **9 live · 1 closed · 1 step(s) · 0 bridge(s) · 1 review(s) · 0 question(s)**
+- **9 live · 2 closed · 1 step(s) · 0 bridge(s) · 1 review(s) · 0 question(s)**
 
 **Live**
 
@@ -1894,7 +1894,7 @@
 |---|---|---|---|---|
 | K.coding.both_challenges_are_needed | Both Grand Challenges are needed, and the reason is out-of-domain sampling: correlated agreement buys the batching round, the list size buys the out-of-domain round, and every deployed past-Johnson system runs one -- DEEP-FRI, STIR, WHIR, ARC, TensorSwitch twice, S-two's DEEP round. | PROVED | LIVE | NOTE |
 | K.coding.interleaving_is_free_for_the_list_in_the_prize_range | A random combination of the m rows keeps L0 interleaved list members distinct unless it hits one of C(L0,2) hyperplanes, so whenever eps*^2\\|F\\| < 1 (exactly \\|F\\| < 2^256 at eps* = 2^-128) the list challenge has the same answer for every interleaving degree m, for every F-linear code. | PROVED | LIVE | NOTE |
-| K.coding.the_list_does_not_follow_mca_one_rung_later_at_8193 | At 8193 the list does not follow MCA one rung later: the two-term bracket is bought by the free certificate, which a list pays (e_M(T)=0, at most C(128,63)=2^124.15 at rung 8192), and counting attacks the list only at rungs <= 4113 (BLS12-381, rate 1/2). List safety at rung a follows from CA safety of RS[n/2-1] at a+1; the answer rung lies in [4114, 8192] given that. | PROVED | LIVE | NOTE |
+| K.coding.product_words_attack_the_list_through_a_star_minus_two | A word on one residue class mod B (B <= a < 2B) whose single remaining window row is a product condition has a list of at least C(n/B-b,h)/(n/B) codewords in every field; at n=2^20 this attacks the list through rung a*_MCA-2 at every rate (8191; 4095 at rate 1/16), so the list follows MCA one rung later. | PROVED | LIVE | NOTE |
 | K.coding.the_list_half_is_not_optional | The soundness of the AIR-to-proximity reduction is 'truly governed by the list-decodability of C (for list size q)' -- the paper's own phrase, backed by Thm 1.17's attack, which uses a bad list-decoding centre to reach Omega(1/n) success. That is the sharpest statement in this corpus of why the list half of the prize is not optional. | PROVED | LIVE | NOTE |
 | K.coding.the_two_challenges_are_different_questions | The two Grand Challenges have different answers, exactly one rung apart. The list threshold is strictly larger than the MCA capacity, so a bound proved for one does not transfer to the other. | PROVED | LIVE | COMMIT |
 | M.list_pays_one_more_condition | MCA pays a - 1 conditions, the list pays a -- the same bill, one line longer.   MCA BINDS AT EVERY RATE, so delta* is set by MCA and the list follows;  DEEP comes free | PROVED | LIVE | NOTE |
@@ -1906,6 +1906,7 @@
 
 | id | statement / expr | status | standing | read |
 |---|---|---|---|---|
+| K.coding.the_list_does_not_follow_mca_one_rung_later_at_8193 | At 8193 the list does not follow MCA one rung later: the two-term bracket is bought by the free certificate, which a list pays (e_M(T)=0, at most C(128,63)=2^124.15 at rung 8192), and counting attacks the list only at rungs <= 4113 (BLS12-381, rate 1/2). List safety at rung a follows from CA safety of RS[n/2-1] at a+1; the answer rung lies in [4114, 8192] given that. | PROVED | SUPERSEDED | NOTE |
 | K.coding.the_list_is_not_a_second_open_problem | MCA binds at every rate, so delta* is set by MCA and the list follows one condition later; DEEP comes free. Both bounds are verified, so the list half is a corollary here rather than a second open problem. | PROVED | SUPERSEDED | NOTE |
 
 **Derivation steps**
@@ -3036,13 +3037,13 @@
 | Q.ladder_rungs | The fold ladder gives e_j(pi^t T) = 0 mod 2 at every level t. Rung 1 is 416-A and rung 2 is 418-E. What do rungs 3..k-1 give? | Answered: nothing, and that is the finding. The range was already covered by one law rather than by k-3 separate ones, so the zero downstream count was correct rather than a gap. Its value now is the terminology warning it carries. |
 | Q.pinned_converse | Is the converse true — is every solution at j = 1 mod 4 cell-closed, not merely counted by the same number? | closes a quarter of the pencils outright |
 
-**Not read yet** — 8311 mention(s) of 'family F_j', 'family' across 1573 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 8315 mention(s) of 'family F_j', 'family' across 1573 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
 | 714 | Proxigap/Domain/ROUTES.md |
 | 240 | notes/RADIX2_DFT_FRAMEWORK_20261009.md |
-| 196 | notes/PRIZE_PROOF_O026_20260902.md |
+| 199 | notes/PRIZE_PROOF_O026_20260902.md |
 | 174 | notes/THE_ORTHOCENTRE_THEOREM_20260918.md |
 | 165 | notes/FOLD_CLOCK_FRAMING_20261018.md |
 | 145 | notes/KUMMER_TRACE_POINT_FORM_20261011.md |
@@ -3051,7 +3052,7 @@
 | 75 | refs/cho26_universal_caps_v12.txt |
 | 74 | notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md |
 | 67 | notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md |
-| 61 | THE_BOOLEAN_CHART.md |
+| 62 | THE_BOOLEAN_CHART.md |
 
 ## `O.fold_plane` — the fold plane: one rung of the tower as a quadratic space
 
@@ -3751,7 +3752,7 @@
 | Q.reduction_adds_nothing_K | (K) over F_r: does reduction modulo the named prime add no certificates at the worst line -- every certificate of an F_r-line lifts to characteristic 0? Sub-goal (K-a): any bound <= 2^100 on certificates of an F_r-line that do not lift together (first moment ~257). | the field half of the prize: with the junction and (star'), the prize. Same family as Q.K3_cleanness and Q.tiv (a structured element of small mass lying in a prime above r). |
 | Q.rich_lines_conjecture_III | Conjecture III: is a line with many bad parameters a pull-back (proved above the count thresholds G3_Omega, G4, G5), and does its horizon pencil lie in an eigenspace of its linear stabiliser? Lane G's form: a line is rich only by symmetry; its bad parameters come in layers, one per polygon symmetry mapping the pencil to itself by a scalar; rotations give the pull-back, each reflection adds an equal layer. | step 6 of the chain (all lines), so the structure theorem on structured lines covers every rich line, including the non-carrier lines that the budget B_1 must count. |
 
-**Not read yet** — 7702 mention(s) of 'line {u + gamma v}', 'line' across 1667 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 7703 mention(s) of 'line {u + gamma v}', 'line' across 1667 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
@@ -4763,7 +4764,7 @@ the ceiling the survey's own Table 9 states. NOT the Elias-Bassalygo bound: it i
 | Q.which_level_does_G_prize_describe | Since SPINE-REVISION 2, G.prize (n = 256, rung 2) is the base of the prize's fold tower and G.prize_deployed (n = 2^20, a* = 8193) is the deployed instance. For each of the ~85 nodes filed under G.prize, is it a base-level statement (conductor 256, horizon mu_128) or a deployed-level one (block length 2^20, rung 8193, margins in C_1 = binom(127,62))? | removes a level conflation from the corpus's most-queried regime: 'what holds at the prize?' currently mixes the base problem and the deployed instance. |
 | Q.which_margin_holds_at_the_answer_point | Is the margin at the answer point a* = 8193 equal to 3.8 bits or to 2.78 bits before the later families, and what accounts for the difference? The banked claim gives 3.8 bits from the counts 2^254, 2^195 and 2^124.2 at the menu rungs; the 2026-09-11 reproduction gives 1.00 x C(128,62) = 2^124.08 against 2^126.857, i.e. 2.78 bits, at section 123 and says it matches the scoreboard to rounding. | The margin is the number that decides whether the answer point survives. A bit and a half of discrepancy is a third of the remaining slack, and the trajectory 2.78 to 2.34 means the difference between the two figures is larger than everything the last three rounds of family-finding consumed. |
 
-**Not read yet** — 6419 mention(s) of 'rung a', 'rung' across 941 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 6425 mention(s) of 'rung a', 'rung' across 941 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
@@ -4771,7 +4772,7 @@ the ceiling the survey's own Table 9 states. NOT the Elias-Bassalygo bound: it i
 | 194 | notes/lanes/drafts/DRAFT_refl4_20261002.md |
 | 151 | notes/PRIZE_PROOF_NS1003_20260907.md |
 | 150 | Proxigap/Domain/ROUTES.md |
-| 94 | THE_BOOLEAN_CHART.md |
+| 95 | THE_BOOLEAN_CHART.md |
 | 85 | 2026-09-19-114156-chat-log.txt |
 | 60 | CHAIN_PAPER.md |
 | 57 | session_log_R168_R171.txt |
@@ -4969,16 +4970,16 @@ the ceiling the survey's own Table 9 states. NOT the Elias-Bassalygo bound: it i
 | Q.sr_square_root_lemma | (SR): for every level N >= 256 and every j < N/128, does every fibre of the (j+1)-st adjacent window minor on Z_j (pair-poor configurations of level N on which the first j minors vanish mod p) have at most 2^c \\|Z_j\\|^{1/2} elements outside the exact zero set? Sufficient form: pairs E != E' in Z_j with equal next minor number at most (2^{2c} - 1)\\|Z_j\\| (near-injectivity in L^2). | the field half of every one-class line (the monomial pencil of offset 2^14) at every level: with c <= 8 the per-level target is met after ceil(log2(N/126)) <= 14 of the N/128 minors; at level 256 one minor suffices if c <= 0.15 (BN254) or 1.83 (BLS12-381), and two minors leave ~2^63 of room. |
 | Q.which_margin_holds_at_the_answer_point | Is the margin at the answer point a* = 8193 equal to 3.8 bits or to 2.78 bits before the later families, and what accounts for the difference? The banked claim gives 3.8 bits from the counts 2^254, 2^195 and 2^124.2 at the menu rungs; the 2026-09-11 reproduction gives 1.00 x C(128,62) = 2^124.08 against 2^126.857, i.e. 2.78 bits, at section 123 and says it matches the scoreboard to rounding. | The margin is the number that decides whether the answer point survives. A bit and a half of discrepancy is a third of the remaining slack, and the trajectory 2.78 to 2.34 means the difference between the two figures is larger than everything the last three rounds of family-finding consumed. |
 
-**Not read yet** — 2131 mention(s) of 'safety(j) — the safety half of the prize', 'safety' across 628 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
+**Not read yet** — 2136 mention(s) of 'safety(j) — the safety half of the prize', 'safety' across 628 file(s) the corpus does not cite. *Absence from the sections above is UNSEARCHED, not absent.*
 
 | hits | file |
 |---|---|
 | 48 | CHAIN.md |
 | 47 | THE_GENERAL_CHAIN.md |
-| 35 | PRIZE_GRAPH.md |
+| 36 | PRIZE_GRAPH.md |
 | 31 | THE_SYNTHESIS.md |
+| 26 | STATE.md |
 | 25 | notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md |
-| 25 | STATE.md |
 | 24 | SAFETY_2ADIC.md |
 | 19 | notes/THE_ORTHOCENTRE_THEOREM_20260918.md |
 | 19 | notes/LITREV_20260830_techniques.md |
@@ -8502,7 +8503,7 @@ the point at which the zeros of a partition function pinch the real axis and a s
 
 the radius beyond which a ball holds many codewords. The capacity transition is a LIST-SIZE transition, not a possibility one -- which is what [KKH26], [DG25] and [CS25] actually prove -- and every known generator analysis is capped by it ([BCGM25] s1)
 
-- **8 live · 1 closed · 0 step(s) · 0 bridge(s) · 13 review(s) · 0 question(s)**
+- **8 live · 2 closed · 0 step(s) · 0 bridge(s) · 13 review(s) · 0 question(s)**
 
 **Live**
 
@@ -8512,8 +8513,8 @@ the radius beyond which a ball holds many codewords. The capacity transition is 
 | K.coding.classical_deconvolution_dies_at_unique_decoding | Every classical deconvolution tool (lacunary series, minimal filters, Padé and linear-complexity arguments) dies exactly at the unique-decoding radius, which is where the census begins; the pointwise form is false because a filter of degree exactly a exists for every split locator. What survives is a law in the excess e = L - q, a Toeplitz rank deficiency. | PROVED | LIVE | NOTE |
 | K.coding.horizon_to_infinity_is_the_hard_direction | Along the tower (fibre to infinity, horizon fixed) every tool strengthens: the free orbit has M members and the octave group has order M/2. Horizon to infinity at fixed level is the hard direction: the excess is the bounded M while the density tends to 1/2, the Nyquist threshold, so no argument that sees densities sees the statement. | DERIV | LIVE | NOTE |
 | K.coding.interleaving_is_free_for_the_list_in_the_prize_range | A random combination of the m rows keeps L0 interleaved list members distinct unless it hits one of C(L0,2) hyperplanes, so whenever eps*^2\\|F\\| < 1 (exactly \\|F\\| < 2^256 at eps* = 2^-128) the list challenge has the same answer for every interleaving degree m, for every F-linear code. | PROVED | LIVE | NOTE |
+| K.coding.product_words_attack_the_list_through_a_star_minus_two | A word on one residue class mod B (B <= a < 2B) whose single remaining window row is a product condition has a list of at least C(n/B-b,h)/(n/B) codewords in every field; at n=2^20 this attacks the list through rung a*_MCA-2 at every rate (8191; 4095 at rate 1/16), so the list follows MCA one rung later. | PROVED | LIVE | NOTE |
 | K.coding.the_barrier_stated_in_the_fields_own_words | [BCGM25] states the barrier in one sentence, from 2026: 'all known analyses that establish distance preservation for generators (including those in this paper) are limited by the list-decoding bound of the given code C.' That is the sentence for the introduction. | PROVED | LIVE | NOTE |
-| K.coding.the_list_does_not_follow_mca_one_rung_later_at_8193 | At 8193 the list does not follow MCA one rung later: the two-term bracket is bought by the free certificate, which a list pays (e_M(T)=0, at most C(128,63)=2^124.15 at rung 8192), and counting attacks the list only at rungs <= 4113 (BLS12-381, rate 1/2). List safety at rung a follows from CA safety of RS[n/2-1] at a+1; the answer rung lies in [4114, 8192] given that. | PROVED | LIVE | NOTE |
 | K.coding.the_list_half_is_not_optional | The soundness of the AIR-to-proximity reduction is 'truly governed by the list-decodability of C (for list size q)' -- the paper's own phrase, backed by Thm 1.17's attack, which uses a bad list-decoding centre to reach Omega(1/n) success. That is the sharpest statement in this corpus of why the list half of the prize is not optional. | PROVED | LIVE | NOTE |
 | K.coding.three_statements_of_one_open_problem | The question 'must a proximity gap be proved through list decoding?' is stated independently three times -- [BCIKS20] Remark 5.1 and [Hab25] footnote 2 from the algebraic side, [YZ26] s1 from the probabilistic side -- in 2020, 2025 and 2026. Framing the contribution as the STRUCTURED answer to it is precise and immediately legible. | PROVED | LIVE | NOTE |
 
@@ -8521,6 +8522,7 @@ the radius beyond which a ball holds many codewords. The capacity transition is 
 
 | id | statement / expr | status | standing | read |
 |---|---|---|---|---|
+| K.coding.the_list_does_not_follow_mca_one_rung_later_at_8193 | At 8193 the list does not follow MCA one rung later: the two-term bracket is bought by the free certificate, which a list pays (e_M(T)=0, at most C(128,63)=2^124.15 at rung 8192), and counting attacks the list only at rungs <= 4113 (BLS12-381, rate 1/2). List safety at rung a follows from CA safety of RS[n/2-1] at a+1; the answer rung lies in [4114, 8192] given that. | PROVED | SUPERSEDED | NOTE |
 | K.coding.the_list_is_not_a_second_open_problem | MCA binds at every rate, so delta* is set by MCA and the list follows one condition later; DEEP comes free. Both bounds are verified, so the list half is a corollary here rather than a second open problem. | PROVED | SUPERSEDED | NOTE |
 
 **Literature**
