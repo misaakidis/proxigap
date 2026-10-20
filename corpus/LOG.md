@@ -8996,3 +8996,24 @@ Links worth knowing:
   - G41's fusion lemma and `M.census_as_a_sum_over_the_pointwise_stabiliser`;
   - G51's time reversal and the image note's locator mirror (§84);
   - G23's scroll and the image note's directrix lemma (§25).
+
+## Batches 139–140 — Lane A (algebra), A1–A48 (synthesis scan, 2026-10-20)
+
+`notes/lanes/LANE_A_ALGEBRA.md` had one corpus citation. New shard: `formulas/lane_a.json`.
+
+- **139:**
+  - the hole lemma and the window lemma for comb lines (one criterion, every rung M..2M−1);
+  - Theorem C⁺, rank one, and **the depth filter** (holes are free below the depth of a base; only primitive bases are constrained);
+  - the punctured-window lemma, with [X] on orthocentre §205.3's F_r claim for interior residues;
+  - the anti-periodicity of rank-two bases (separable records; (Rank₂) is the window theorem at its boundary);
+  - **the layer weights and the two Step B mechanisms**: hub Θ(1) against constant-term Θ(n′), crossing at n′ = 44.6, so the campaign's checks were on the wrong side; exclusivity; the direction lemma;
+  - Step B-2 in bits (0.45 bits short at the mean; 2.98 bits to sharpness);
+  - claim: a census constant needs its power of n′.
+- **140:**
+  - **the matching lemma (Match)** (vanishing sums are involutions; m-free stabilisation);
+  - (Rank-core) over F_r factorises, and the mass gate μ < r^{2/φ(h)} (15.80 at conductor 256, about 1 at the bottom of the tower);
+  - hub rigidity from e₄ (hub multiplicity is 1, over Q and at r);
+  - the fold descent for deconvolution and the tower-filter lemma (the 818 exceptional sets at n = 32 are two-scale products);
+  - Lemma M and the crossing lemma (a family of certificates with frozen ends moves only periodic material);
+  - the agreement-side certificate and its units;
+  - Conjecture I in inertia form, with tower invariance as a counting test.

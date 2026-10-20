@@ -1,0 +1,691 @@
+{
+ "M.agreement_side_certificate_and_its_units": {
+  "area": "lane_a",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.pulled_back_word_lists_and_stars"
+   },
+   {
+    "kind": "about",
+    "to": "M.orbit_principle"
+   },
+   {
+    "fence": "chords from a deep hole are associates of pi",
+    "kind": "kin",
+    "to": "M.octave_galois_group_is_the_deck_group"
+   }
+  ],
+  "expr": "with F := Den c - Num for a close codeword c (char not dividing 2n): F = P_A H on the agreement set A, deg H <= 2M - 1, and three conditions (0) F = gamma x mod z^M, (x) F = -2x mod (z^M - x), (infinity) F = -gamma zeta^j z^{N+2M} + lower;  then P_A(u_t) H(u_t) = -2x, so H(u_t) = (unit) pi^{n - |A|} at every deep hole: the cofactor takes {2}-unit values of one valuation on the whole fibre;  the odd part: F(z) - F(-z) = 2 Den c_o, so at order zero the units see nothing of it; the single points carry it: prod_{a in A_s}(u_t - a)/(u_t + a) = (-1)^sigma H(-u_t)/H(u_t);  symmetries of the list: a non-even close codeword has a free deck orbit; the mirror maps the list of gamma to that of gamma' over Q; on twist-condition lines the reflections act on every list over any field",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "any field for (0), (x), (infinity) and the odd-part identity; characteristic 0 for the unit statement (chords are associates of pi = 1 - zeta_{2n}). (Three-place) [C]: such an F with |A| >= N + 1 forces c even at M >= 4 -- (Core_2) read at three places of the word",
+  "kind": "IDENTITY",
+  "payoff": "(Core_2) as a statement about one polynomial F at three places, with the unit structure on the deep-hole fibre explicit",
+  "provenance": [
+   {
+    "anchor": "## A38. The certificate on the agreement side",
+    "commit": "91475d19",
+    "date": "2026-09-27",
+    "file": "notes/lanes/LANE_A_ALGEBRA.md"
+   },
+   {
+    "anchor": "## A39. What the units see of the odd part",
+    "commit": "91475d19",
+    "date": "2026-09-27",
+    "file": "notes/lanes/LANE_A_ALGEBRA.md"
+   },
+   {
+    "anchor": "## A40. Symmetries of the list, and 6.3 sharpened",
+    "commit": "91475d19",
+    "date": "2026-09-27",
+    "file": "notes/lanes/LANE_A_ALGEBRA.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "A_s": {
+    "role": "single (unpaired) agreement points"
+   },
+   "F": {
+    "role": "Den c - Num"
+   },
+   "H": {
+    "role": "cofactor"
+   }
+  },
+  "verified_how": "proofs on the page (Lane A round 7)"
+ },
+ "M.anti_periodicity_of_rank_two_bases": {
+  "area": "lane_a",
+  "edges": [
+   {
+    "fence": "T1, the record window theorem",
+    "kind": "kin",
+    "to": "M.orthocentre_window_theorem"
+   },
+   {
+    "fence": "the window theorem by octaves",
+    "kind": "kin",
+    "to": "M.window_theorem_by_octaves_and_overfull_octaves"
+   }
+  ],
+  "expr": "normal form (A7.1, char 0): a rank-two base V_T = G(X^M) + F(X) c(X^M) has E_T(z) = A(z^M) + Phi(z) C(z^M), i.e. e_{iM+j}(T) = C_i e_j(T) for 0 < j < M, 0 <= i < e (SEPARABLE RECORDS); the base is primitive iff e_1(T) != 0, its depth is min{j : e_j(T) != 0}, and T avoids the cliques over the roots of c;  anti-periodicity (A7.2): a rank-two base of depth M' contains at most M - M'' points in full cosets of mu_{M''} for every M' < M'' <= M (a primitive one has at most M - 2 points in antipodal pairs): the primitive form of a rank-two base is nearly coset-free at every scale;  window form (A7.3): with Xi the e - 1 virtual cliques over the roots of c, the signed multiset T - Xi has e_j = 0 for every j > M, M not dividing j: (Rank_2) is the window theorem at its boundary d = a' = M (T1 needs a' > 2d), repeated in every block",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "characteristic 0. A7.2 is load-bearing at M = 4 (it gives p_a <= 1 in orthocentre 224.4). Lucas, the mirror, Kronecker and Lam-Leung were each checked against (Rank_2) and none decides it: the separability relations have unbounded length for a primitive base. Open (Rank_2-W): e_j(T - Xi) = 0 for all j > M, M not dividing j, forces e_j(T) = 0 for 0 < j < M/2",
+  "kind": "IDENTITY",
+  "payoff": "the sharpest form of (Rank_2): a boundary case of the record window theorem",
+  "provenance": [
+   {
+    "anchor": "## A7. (Rank₂): what each algebraic tool gives",
+    "commit": "2e1b9f55",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_A_ALGEBRA.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "C_i": {
+    "role": "block ratios"
+   },
+   "Xi": {
+    "role": "virtual cliques over the roots of c"
+   }
+  },
+  "verified_how": "proofs on the page"
+ },
+ "M.conjecture_i_inertia_form_and_tower_invariance": {
+  "area": "lane_a",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "Q.symmetry_conjecture_I"
+   },
+   {
+    "fence": "(No doublet), Lane G's corepresentation form of the same conjecture",
+    "kind": "kin",
+    "to": "M.time_reversal_fixes_every_close_codeword"
+   },
+   {
+    "kind": "about",
+    "to": "Q.core2"
+   }
+  ],
+  "expr": "Conjecture I, inertia form [C]: the symmetry group of the word acts on every list through its abelianisation -- every active phase of a close codeword has full inertia group, a close codeword has no induced constituent (Clifford's theorem for the rotations inside the dihedral group D: a constituent extends a rotation character or is induced from one; the claim is 'close => extended'); the lost bit is the rotation bit of the abelianisation, the unique non-trivial real character of the deck group, u_t -> u_t^{M/2}/sqrt x;  tower invariance [C], one direction [P]: Conjecture I <=> c' -> c'(z^{M/2}) is a bijection L_{(2n', 2)}(gamma) -> L_{(n, M)}(gamma): over a fixed horizon, folded point and twist, each gamma's list, its length and #Bad at rung M do not depend on the level M >= 2; test by counting only: the hole-free lists of (32, 4; x, zeta^j) against (16, 2; x, zeta^j), both over mu_8",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "injectivity and closeness of the lift are [P] by the fold lemma. Every list is a set with a four-group action of orbit sizes 1, 2, 4 given Conjecture I. One gamma with a longer list at (32, 4) refutes Conjecture I; one with a shorter list refutes the fold lemma or a harness. The published tables are for lines with holes, which break the deck symmetry",
+  "kind": "EQUATION",
+  "payoff": "Conjecture I reduced to an invariance of lists across the tower, testable by counting at one conductor",
+  "provenance": [
+   {
+    "anchor": "## A44. The idea: inertia",
+    "commit": "ed797774",
+    "date": "2026-09-27",
+    "file": "notes/lanes/LANE_A_ALGEBRA.md"
+   },
+   {
+    "anchor": "## A45. What it predicts at `n = 32`",
+    "commit": "ed797774",
+    "date": "2026-09-27",
+    "file": "notes/lanes/LANE_A_ALGEBRA.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "CONJ",
+  "symbols": {
+   "L_{(n, M)}(gamma)": {
+    "role": "list of close codewords at level M"
+   }
+  },
+  "verified_how": "conjecture and test design on the page (Lane A round 8)"
+ },
+ "M.fold_descent_for_deconvolution_and_the_tower_filter_lemma": {
+  "area": "lane_a",
+  "edges": [
+   {
+    "fence": "the transparent-filter descent (A27.1) and the mixed descent",
+    "kind": "kin",
+    "to": "M.sharp_descent_and_the_pade_dichotomy"
+   },
+   {
+    "fence": "deconvolution",
+    "kind": "kin",
+    "to": "K.coding.classical_deconvolution_dies_at_unique_decoding"
+   },
+   {
+    "kind": "about",
+    "to": "M.vanishing_records_structural_intra_and_interference"
+   }
+  ],
+  "expr": "deconvolution (A21-A22): the lacunary literature bounds in terms of the number of terms with conclusion 'cyclotomic part x bounded degree' -- its conclusion is our hypothesis; the fold descent for a product A Lambda_T (T = P u Q, P the antipodal pairs) descends to (n/2, fold(P), (A Lambda_Q)_e or _o, floor(a/2)): the pair-free part ENLARGES the filter; the half-coset union is the descent's self-similar orbit; telescoped 2^j q_j <= q + def_{2^j}(T); (Deconv') [C]: a gap of length L in A Lambda_T with L >~ q + def_M(T) + M forces a full mu_M-coset and mu_M-periodicity up to the defect;  transport (A24): e_j(T) = 0 for 1 <= j <= e implies p_j(T) = 0 for 1 <= j <= e, so a window anchored at j = 1 upgrades to mu_M-periodicity (M >= (e+1)/2); a shifted window is the whole difficulty;  proper symmetric GAPs in Z/2^m have odd size, so are never subgroups: 2-group approximate-subgroup rigidity is not 'GAP = coset';  tower-filter lemma (A26): at n = 32 the 34042 filter-free gapped sets outside the periodic class are 33224 'a gapped set times a point' plus 818 in 10 affine orbits, each a two-scale product E_T(z) = A_B(z) E_{T'}(z), A_B = prod_{b in B}(1 - b^2 z^2) over non-squares b^2 of mu_N: a q = 0 gap at conductor 2N is a filtered gap at conductor N with q_ext = 2|B|",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the descent, the transport and the tower-filter lemma over any field (odd characteristic); the n = 32 genealogy exact; (Deconv') and the general tower-filter dichotomy (TF) conjectured. The tower-filter lemma is why 'filter-free' is not closed under the tower (image note 5) and is the dual of the transparent-filter descent",
+  "kind": "IDENTITY",
+  "payoff": "why deconvolution cannot be borrowed from the literature, and the exact two-scale structure of every exceptional gapped set at n = 32",
+  "provenance": [
+   {
+    "anchor": "## A21. Deconvolution: the corpus asked it twice",
+    "commit": "5375f68a",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_A_ALGEBRA.md"
+   },
+   {
+    "anchor": "## A22. The fold descent for gaps (NS1002 §27) applied to deconvolution",
+    "commit": "02508f7c",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_A_ALGEBRA.md"
+   },
+   {
+    "anchor": "## A23. `[X]` The sign of `q`",
+    "commit": "02508f7c",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_A_ALGEBRA.md"
+   },
+   {
+    "anchor": "## A24. From §28(a) to structure",
+    "commit": "9ad3e52e",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_A_ALGEBRA.md"
+   },
+   {
+    "anchor": "## A26. The `n = 32` refutation explained",
+    "commit": "3f434c69",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_A_ALGEBRA.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "A_B": {
+    "role": "tower filter"
+   },
+   "def_M(T)": {
+    "role": "mu_M-defect"
+   }
+  },
+  "verified_how": "proofs on the page; census exact at n = 32"
+ },
+ "M.hole_lemma_and_window_lemma_for_comb_lines": {
+  "area": "lane_a",
+  "edges": [
+   {
+    "fence": "Lane G's hole lemma: the error polynomial of a disagreeing clique",
+    "kind": "kin",
+    "to": "M.split_locator_dictionary_and_the_hole_lemma"
+   },
+   {
+    "fence": "the phase matrix form of (I)",
+    "kind": "kin",
+    "to": "M.phase_matrix_certificate_equation"
+   }
+  ],
+  "expr": "hole lemma (A1, any line): for l = V_Z l^0 (|Z| = s) and T disjoint from Z: T in Cert_gamma(l; RS_N, rung a + s) iff T u Z in Cert_gamma(l^0; RS_{N-s}, rung a + s) iff T u Z in Cert_gamma(l^0; RS_N, rung a) with an agreeing codeword of degree < N - s -- the chain note's two contractions ('N -> N-1 at fixed a' and 'multiply the syndrome series by (1 - x_0 z) at fixed N') are the two sides of one identity;  window lemma (A2): for a comb line u = c U(X^M), w = c W(X^M), deg c <= M - 1, rung a = M + s, put G := c V_T; then T is a certificate at gamma iff (I) lambda_gamma(G^{(rho)}) = 0 for 0 <= rho <= M-1 and (II) lambda_gamma(Y G^{(rho)}) = 0 for M - s <= rho <= M - 1 -- every polyphase component of G and of X^s G lies in the hyperplane H_gamma; equivalently sum_y beta_y R^G_y = 0 and deg sum_y y beta_y R^G_y < M - s",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "any field. Unifies O026 143 (unaligned sets) and 150 (aligned sets) in position space with no alignment hypothesis, every s; (II) is 'the agreeing codeword has degree < N - s'. Hand check at (n, N, M, s) = (8, 4, 2, 1). Hole-blind certificates (a carrier root inside T) are an open sub-case; they do not occur in rank one",
+  "kind": "IDENTITY",
+  "payoff": "one criterion for every comb-line certificate at every rung between M and 2M",
+  "provenance": [
+   {
+    "anchor": "## A1. The hole lemma — any line",
+    "commit": "2e1b9f55",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_A_ALGEBRA.md"
+   },
+   {
+    "anchor": "## A2. The window lemma — comb lines with any carrier",
+    "commit": "2e1b9f55",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_A_ALGEBRA.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "G": {
+    "role": "c V_T"
+   },
+   "G^{(rho)}": {
+    "role": "polyphase components"
+   },
+   "lambda_gamma": {
+    "role": "lambda_U + gamma lambda_W"
+   }
+  },
+  "verified_how": "proofs on the page (Lane A round 1)"
+ },
+ "M.hub_rigidity_from_e4": {
+  "area": "lane_a",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.layer_weights_and_the_two_step_b_mechanisms"
+   },
+   {
+    "kind": "about",
+    "to": "M.rank_core_over_f_r_factorises_and_the_mass_gate"
+   },
+   {
+    "fence": "hubs and ideal pencils",
+    "kind": "kin",
+    "to": "M.ideal_pencils_mu_curve_and_hubs"
+   }
+  ],
+  "expr": "pair-free 5-subsets F, F' of mu_{2n'} with e_4(F) = e_4(F') satisfy F = omega F' with omega = e_5(F)/e_5(F'): for unimodular sets e_4 = e_5 conj(e_1), so e_1(F) = omega e_1(F') is a vanishing sum of 10 roots of unity of 2-power order, which pairs antipodally; if also e_2(F) = e_2(F') != 0 (two hubs on one ideal pencil) then omega^2 = 1, F' = +-F, the same certificate classes: HUB MULTIPLICITY IS 1;  the quantity e_4(F) - e_4(F') has mass 10, so the statement transfers to F_r through the mass gate",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "characteristic 0 and F_r (the second closed instance of (K)). Closes the two-hub question that A12.4(ii) and A13.4 had left open, so the hub mechanism's Theta(1) C_0 census stands at multiplicity one",
+  "kind": "IDENTITY",
+  "payoff": "the hub mechanism is closed: one hub per ideal pencil, over Q and at the prize prime",
+  "provenance": [
+   {
+    "anchor": "## A19. The two-hub question, closed by `e_4` alone",
+    "commit": "4b9929ff",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_A_ALGEBRA.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "B_F": {
+    "role": "the hub's quadratic"
+   },
+   "F": {
+    "role": "minimal hub (5 points)"
+   }
+  },
+  "verified_how": "proof on the page"
+ },
+ "M.layer_weights_and_the_two_step_b_mechanisms": {
+  "area": "lane_a",
+  "edges": [
+   {
+    "fence": "the pi-pencil margin",
+    "kind": "kin",
+    "to": "M.answer_point_margin_pi_pencil"
+   },
+   {
+    "fence": "the census with the hole placed",
+    "kind": "kin",
+    "to": "M.answer_point_margin_hole_placed"
+   },
+   {
+    "fence": "ideal pencils and hubs",
+    "kind": "kin",
+    "to": "M.ideal_pencils_mu_curve_and_hubs"
+   },
+   {
+    "kind": "about",
+    "to": "Q.fold_loses_nothing_and_step_B"
+   }
+  ],
+  "expr": "at rung M_h + 1 (s = 1, carrier rooted in every clique), a certificate is a pair part of r - j antipodal pairs plus a pair-free twist of 2j points: census(P)/C_0 = sum_j w_j N_j(P), C_0 = binom(n', r), w_j = binom(n' - 2j, r - j)/binom(n', r) = (r)_j (n' - r)_j/(n')_{2j} ~ (rho sigma)^j (= 4^{-j} at rate 1/2, maximal there), N_0 = 1 for every line;  two mechanisms: the HUB pencil (K = q F[Y]_{<=r-2} an ideal, q = B_F, minimal hub 2 codim K + 1 = 5 points by a degree count) gives census (2h + 1) w_h + v_{h+1} ~ (2h + 3/2) 4^{-h} = Theta(1) C_0 (0.3485 at h = 2); the CONSTANT-TERM (pi-) pencil gives ~ n' rho^3 sigma^2/4 = Theta(n') C_0 (0.9527 at the prize); they cross at n'_x = 44.6 -- so O026's exhaustive checks at n' = 16, 32, 64 sit on the wrong side of the crossover, which is why 'five-set extremal' was carried to the prize;  exclusivity (any field): an ideal pencil with separable q (r >= 4) carries no functional of coefficient support <= 2, so the two mechanisms cannot share a pencil; on an ideal pencil the Theta(n'^2) linear-type fibre is structurally unavailable; direction lemma: all forced directions of one mechanism contain one common vector (g = B_F for a hub, g = Y + tau_S for the constant-term family)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "weights and exclusivity any field; the hub criterion 'exists x with q | (A_c - x B_c)' proved conductor-free; only the ENUMERATION of polygon hubs is [T] at n' <= 32. Corrections owned: the chain's 2.62 C_1 for the five-set pencil was a unit conversion that never placed the hole's clique (1.348 / 1.643 / 2.740 C_1 by carrier); the pi-pencil, not the five-set pencil, is the known extremal line (about 1.95 C_0 = 3.97 C_1)",
+  "kind": "EQUATION",
+  "payoff": "why the margin at the prize is thin: the constant-term mechanism grows linearly in n' and reaches the free base unit exactly at n' = 128",
+  "provenance": [
+   {
+    "anchor": "## A5. The census per base at `a = M+1`, in units of `C_1`",
+    "commit": "2e1b9f55",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_A_ALGEBRA.md"
+   },
+   {
+    "anchor": "## A12. Step B, parametrically",
+    "commit": "e1229a20",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_A_ALGEBRA.md"
+   },
+   {
+    "anchor": "## A13. The hub classification re-derived parametrically",
+    "commit": "4d67c722",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_A_ALGEBRA.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "C_0": {
+    "role": "binom(n', r) = (n'/(n'-r)) C_1"
+   },
+   "rho": {
+    "role": "r/n'"
+   },
+   "sigma": {
+    "role": "1 - rho"
+   },
+   "w_j": {
+    "role": "layer weight"
+   }
+  },
+  "verified_how": "proofs on the page (Lane A rounds 1-3)"
+ },
+ "M.lemma_m_and_the_crossing_lemma": {
+  "area": "lane_a",
+  "edges": [
+   {
+    "fence": "Lemma U, its input",
+    "kind": "kin",
+    "to": "M.lemma_U_chord_products_factor_uniquely"
+   },
+   {
+    "fence": "a certificate seen from the fibre as its ends points",
+    "kind": "kin",
+    "to": "M.ends_points_and_the_cayley_ratio"
+   },
+   {
+    "kind": "about",
+    "to": "Q.core2"
+   }
+  ],
+  "expr": "Lemma M (A30.2, char 0, from Lemma U): for a signed polygon multiset f and M >= 2, |P_f(u_t)| = |P_f(u_0)| for all deep holes u_t of one fibre iff (i) f is mu_{M/2}-periodic and (ii) f-hat(k) = -zeta^{-kd} f-hat(-k) for k = M/2 mod M (the antipodally odd part of the folded f is symmetric in the diameter perpendicular to the one through +-u^{M/2});  consequences: transparent sets are classified; a certificate is determined modulo mu_{M/2}-periodic signed sets by its M ends values; E4 holds where the ends split;  crossing lemma (A35, any field): on a one-parameter torsion coset C = {(s_i lambda^{w_i})} inside the certificate variety X, not null, gamma(lambda) = -P(u_t)/L(u_t) is one rational function and div_lambda P_{s(lambda)}(u_t) - div_lambda L_{s(lambda)}(u_t) is independent of t: whenever a moving point crosses a deep hole, with frozen ends every deep hole of the fibre is crossed with the same multiplicity, and with Lemma M the moving set is mu_{M/2}-periodic -- a family of certificates that leaves the ends alone moves only periodic material",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "Lemma M characteristic 0 (it rests on Lemma U, archimedean, false over every finite field); the crossing lemma any field. Not proved: the crossing lemma without frozen ends ((Toric-cross) [C]: every moving point but boundedly many is periodic)",
+  "kind": "IDENTITY",
+  "payoff": "product-side rigidity: the modulus of a locator on a deep-hole fibre detects periodicity, and torsion cosets of certificates move only periodic material",
+  "provenance": [
+   {
+    "anchor": "## A30. The product side: chord products factor uniquely",
+    "commit": "cff6382e",
+    "date": "2026-09-27",
+    "file": "notes/lanes/LANE_A_ALGEBRA.md"
+   },
+   {
+    "anchor": "## A35. The crossing lemma",
+    "commit": "cff6382e",
+    "date": "2026-09-27",
+    "file": "notes/lanes/LANE_A_ALGEBRA.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "u_t": {
+    "role": "deep holes of the fibre"
+   },
+   "w_i": {
+    "role": "weights of the moving points"
+   }
+  },
+  "verified_how": "proofs on the page (Lane A rounds 5-6)"
+ },
+ "M.matching_lemma_for_vanishing_sums": {
+  "area": "lane_a",
+  "edges": [
+   {
+    "fence": "Lam-Leung on vanishing sums",
+    "kind": "kin",
+    "to": "K.combinatorics.416A_is_lam_leung"
+   },
+   {
+    "fence": "a signed sum vanishes only by same-angle partners",
+    "kind": "kin",
+    "to": "M.ternary_is_the_sheet_channel_and_the_wrap"
+   },
+   {
+    "fence": "the twelve-term matching",
+    "kind": "kin",
+    "to": "M.record_ratio_is_a_moebius_involution_and_incidences_are_lines"
+   }
+  ],
+  "expr": "(Match): finitely many points of mu_n (n = 2^m) with exponent vectors A_k (entries bounded by D) and signs eps_k: sum_{k <= K} eps_k zeta^{<A_k, b>} = 0 iff there is a fixed-point-free involution pi of the K monomials with <A_k - A_{pi(k)}, b> = (n/2) [eps_k = eps_{pi(k)}] mod n for every k;  the solution set is a union of at most (K - 1)!! cosets of ker_{Z/n} L_pi (L_pi the integer matrix of rows A_k - A_{pi(k)}, ||L_pi|| <= 2D);  m-free stabilisation: |ker L_pi| = n^{N - rho_pi} prod gcd(n, d_i) and by Hadamard sum log2 d_i <= rho_pi log2(2D sqrt(rho_pi)), so above m_0 = rho log2(2D sqrt rho) the whole solution structure is independent of m; dichotomy rho_pi >= N => sporadic, at most (2D sqrt N)^N solutions",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "characteristic 0 (the {zeta^a}_{a < n/2} are a Z-basis of Z[zeta]; Lam-Leung at p = 2). One lemma behind four statements: (Inv), the two-hub question, hub multiplicity and (Rank_2-flat) at M = 4, each reduced to a finite, conductor-free matching in Z/n. Over F_r with n | r - 1 the relation module is everything (cosets are singletons): no analogue at the prize",
+  "kind": "IDENTITY",
+  "payoff": "every vanishing-sum question at 2-power conductor becomes linear algebra over Z/n with a conductor-free solution structure",
+  "provenance": [
+   {
+    "anchor": "## A14. The matching lemma",
+    "commit": "4d67c722",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_A_ALGEBRA.md"
+   },
+   {
+    "anchor": "## A17. (Rank-core) and (K): the same sentence at two places",
+    "commit": "1d8c3b7f",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_A_ALGEBRA.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "pi": {
+    "role": "the pairing involution"
+   },
+   "rho_pi": {
+    "role": "rank of L_pi"
+   }
+  },
+  "verified_how": "proof on the page (Lane A round 4)"
+ },
+ "M.punctured_window_lemma": {
+  "area": "lane_a",
+  "edges": [
+   {
+    "fence": "Lucas parity of records",
+    "kind": "kin",
+    "to": "M.lucas_criterion"
+   },
+   {
+    "fence": "the Lucas criterion",
+    "kind": "kin",
+    "to": "K.combinatorics.the_lucas_criterion_needs_no_hypothesis"
+   }
+  ],
+  "expr": "for distinct x_1 .. x_w in mu_{2^infinity}, w < M = 2^j, and 0 <= i_0 <= M - 1: if sum_l g_l x_l^i = 0 for every i in [0, M-1] \\ {i_0}, then g = 0 (characteristic 0); over an arbitrary field only w >= max(M - i_0, i_0 + 1) follows (two BCH runs);  proof: a nonzero g means delta = M - w consecutive vanishing records of a w-set, and by Lucas (e_q(W) = binom(M - delta, q) mod pi, odd iff bits(q) n bits(delta - 1) = empty) every delta consecutive integers contain a q with e_q(W) a pi-adic unit -- a run of vanishing records of an (M - delta)-set has length <= delta - 1 (M4 of the chain at scale M);  consequence: for carrier c = V_Z X^{e_0} the spread inequality holds on T u Z in characteristic 0; over F_r only (k - 1/2)M - 1",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "characteristic 0 for the full lemma; any field for the weak form. [X] correction to orthocentre 205.3: its 'it holds over F_r' is proved only for e_0 in {0, M-1}; for the other residues it is characteristic 0. Open: non-monomial reduced carriers in characteristic 0",
+  "kind": "INEQUALITY",
+  "payoff": "a window with one missing moment still forces zero weights on fewer than M roots of unity, in characteristic zero",
+  "provenance": [
+   {
+    "anchor": "## A4. What survives of note §204–§206 at a carrier with roots",
+    "commit": "2e1b9f55",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_A_ALGEBRA.md"
+   },
+   {
+    "anchor": "## A6. Precisions and errors found in the notes",
+    "commit": "2e1b9f55",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_A_ALGEBRA.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "delta": {
+    "role": "M - w"
+   },
+   "i_0": {
+    "role": "the puncture"
+   }
+  },
+  "verified_how": "proof on the page"
+ },
+ "M.rank_core_over_f_r_factorises_and_the_mass_gate": {
+  "area": "lane_a",
+  "edges": [
+   {
+    "fence": "the same gate",
+    "kind": "kin",
+    "to": "M.transfer_mass_floor"
+   },
+   {
+    "fence": "(Rank-core) and (K) at two places",
+    "kind": "kin",
+    "to": "K.cyclotomic.rank_core_and_k_are_torsion_on_and_near_the_variety"
+   },
+   {
+    "kind": "about",
+    "to": "Q.reduction_adds_nothing_K"
+   }
+  ],
+  "expr": "reduction is a bijection mu_n(Z[zeta]) -> mu_n(F_r) (smoothness), so with an ALIAS core = a core over F_r whose identity holds mod P but not in Z[zeta]: (Rank-core)_r <=> (Rank-core)_0 restricted to the stratum AND no alias cores there; strictly stronger than (Rank-core)_0|stratum and strictly weaker than (K);  the mass gate: an alias needs alpha != 0 in P with |N(alpha)| <= mu^{phi(h)/2} (mu the coefficient mass at conductor h), so there are no aliases if mu < mu*(h) := r^{2/phi(h)}: mu* = 2^{31.9} at h = 64, 249.3 at h = 128, 15.80 at h = 256 = 2n', about 1.0007 at h = n = 2^20 (nothing transfers at the bottom of the tower)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "any field for the factorisation; [X] the first (norm) gate of A17.3, K < r^{1/phi(h)}, was a square too weak and is replaced by the mass gate. Two closed instances of (K) via the gate: the hub rigidity of A19 and (Inv) over F_r (Lane G G22)",
+  "kind": "INEQUALITY",
+  "payoff": "the exact sense in which a characteristic-zero identity transfers to the prize prime: below a mass that shrinks to 1 down the tower",
+  "provenance": [
+   {
+    "anchor": "## A17. (Rank-core) and (K): the same sentence at two places",
+    "commit": "1d8c3b7f",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_A_ALGEBRA.md"
+   },
+   {
+    "anchor": "## A18. `[X]` The norm gate was a square too weak",
+    "commit": "936b62cd",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_A_ALGEBRA.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "mu": {
+    "role": "coefficient mass of the identity"
+   },
+   "mu*(h)": {
+    "role": "critical mass r^{2/phi(h)}"
+   }
+  },
+  "verified_how": "proofs on the page"
+ },
+ "M.step_b2_gap_in_bits": {
+  "area": "lane_a",
+  "edges": [
+   {
+    "fence": "O026 169's unconditional 1/(N + 1 - n) capture",
+    "kind": "kin",
+    "to": "M.shift_recursion_linear_capture"
+   },
+   {
+    "fence": "the three-incidence obstruction",
+    "kind": "kin",
+    "to": "M.moebius_rigidity_of_the_record_ratio"
+   },
+   {
+    "kind": "about",
+    "to": "M.layer_weights_and_the_two_step_b_mechanisms"
+   }
+  ],
+  "expr": "(Step B-2), corrected: the pi-pencil's captured fraction is f_pi = (r - 2)/n'^2 ~ rho/n' (2^{-8.07} at the prize: y_3 in S AND pi_S = pi_0, two conditions); safety at layer 2 needs f <= 2^{-5.54} (mean multiplier) or 2^{-7.40} (maximum multiplier); O026 169 gives f <= 2/(n' - r + 3) = 2^{-5.09} unconditionally;  so the gap is 0.45 bits for safety at the mean, 2.32 bits at the maximum, and 2.98 bits (= log2 of 2/(rho sigma) = 7.900) to prove the pi-pencil extremal; it closes if the quadratic Q_{S''} of O026 169 has on average at most one polygon root (then f halves to 2^{-6.09});  obstruction: Moebius record maps with >= 3 polygon incidences that are not dihedral -- an accident count (two conditions per locus, 8n'^6 loci, heuristically 2^{-470}), the same species as (star')",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the arithmetic proved; the statement conditional on O026 170's characteristic-0 rigidity lemma (stated, not proved there) and on the F_r count. Parametrically safety needs a factor rho^2 sigma n'/(2 beta) (1.44, growing like n') and sharpness needs 2/(rho sigma). Later (Lane G G27) the (Inv) step became Theorem O with Theta(n'^3) non-dihedral loci",
+  "kind": "INEQUALITY",
+  "payoff": "Step B at layer 2 in bits: what O026 169 already gives, and the one root-count statement that would close it",
+  "provenance": [
+   {
+    "anchor": "## A13. The hub classification re-derived parametrically",
+    "commit": "4d67c722",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_A_ALGEBRA.md"
+   },
+   {
+    "anchor": "## A15. Corrections to A13 called by the §228/§229 review",
+    "commit": "49af28c7",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_A_ALGEBRA.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "beta": {
+    "role": "budget in C_0 units minus base and higher layers"
+   },
+   "f": {
+    "role": "captured fraction of pair parts"
+   }
+  },
+  "verified_how": "arithmetic on the page; review corrections A15"
+ },
+ "M.theorem_c_plus_rank_one_and_the_depth_filter": {
+  "area": "lane_a",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.hole_lemma_and_window_lemma_for_comb_lines"
+   },
+   {
+    "fence": "sub-period shapes and their holes",
+    "kind": "kin",
+    "to": "M.horizon_lemma_subperiod_shape"
+   }
+  ],
+  "expr": "rank one (A3): rank R_G = 1 iff T = (pi^{-1}(Y_1) \\ Z_1) u I with |Y_1| = r, Z_1 inside the carrier's roots, |I| = |Z_1| - s islands; then the conditions are lambda_gamma(V_{Y_1}) = 0 -- islands are slack, and with exactly s polygon roots no hole-blind certificate has rank one;  Theorem C+ (A4.1, any field): there is no base with e = 1, and a certificate with r - 1 cliques full up to holes that is not of rank one has gamma in Bad(2M) with the periodic certificate pi^{-1}(Y_f): it is a PADDING, never a core;  depth filter (A4.5): if the polyphase span of G lies in F[X^{M'}] and s < M', condition (II) is empty -- HOLES ARE FREE BELOW THE DEPTH of the base (a mu_{M'}-periodic certificate with M' > s only needs the hole to sit in it), and T u Z is a pull-back of a full-window certificate at period M/M';  rank two (A4.6): a rank-two base at rung M + s is a full-window rank-two base of depth M' > s, or of kind (B), which needs e >= 3 and costs 3 conditions",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "any field for rank one, Theorem C+ and the depth filter; the rank-two dichotomy's periodicity step is characteristic 0 (the mirror). At the prize (s = 1) the depth filter covers every non-primitive base, in particular all level-k unions with k <= 12; only primitive bases are constrained by (II)",
+  "kind": "IDENTITY",
+  "payoff": "which comb-line certificates can matter at rung M + s: primitive bases only; everything periodic is a padding or hole-free",
+  "provenance": [
+   {
+    "anchor": "## A3. Rank one, contraction, bases",
+    "commit": "2e1b9f55",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_A_ALGEBRA.md"
+   },
+   {
+    "anchor": "## A4. What survives of note §204–§206 at a carrier with roots",
+    "commit": "2e1b9f55",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_A_ALGEBRA.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "M'": {
+    "role": "depth of the base"
+   },
+   "e": {
+    "role": "number of missing cliques"
+   }
+  },
+  "verified_how": "proofs on the page"
+ }
+}

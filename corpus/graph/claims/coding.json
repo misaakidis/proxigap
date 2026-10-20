@@ -10973,6 +10973,49 @@
   "status": "MEASURED",
   "verified_how": "exhaustive enumeration at each prime (draft section 1); not searched: codewords fixed by no reflection, lines with theta != 0."
  },
+ "K.method.a_census_constant_needs_its_power_of_n_prime": {
+  "concepts": [
+   "C.certify_absence"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.layer_weights_and_the_two_step_b_mechanisms"
+   },
+   {
+    "fence": "measurements at small sizes misleading at the prize",
+    "kind": "kin",
+    "to": "K.method.two_sizes_are_not_a_trend"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.line",
+  "payoff": "a standing rule: every census constant carries its power of n', its conductor of verification and a crossover estimate",
+  "provenance": [
+   {
+    "anchor": "## A13. The hub classification re-derived parametrically",
+    "commit": "4d67c722",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_A_ALGEBRA.md"
+   },
+   {
+    "anchor": "## A15. Corrections to A13 called by the §228/§229 review",
+    "commit": "49af28c7",
+    "date": "2026-09-20",
+    "file": "notes/lanes/LANE_A_ALGEBRA.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "A census constant measured at n'_0 and quoted at n' is safe only if its power of n' is derived. The crossover between the hub (Theta(1)) and constant-term (Theta(n')) mechanisms is n'_x = 44.6, between the campaign's conductors 16, 32, 64 and the prize's 128, so measurements there misled. Two of six census constants were n'^0 by assumption; the prize conductor later settled both.",
+  "status": "PROVED",
+  "verified_how": "the crossover sweep and its review corrections"
+ },
  "K.method.a_commit_said_retracted_while_it_banked": {
   "concepts": [
    "C.naming_guard",
