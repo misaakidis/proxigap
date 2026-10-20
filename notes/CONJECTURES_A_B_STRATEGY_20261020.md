@@ -460,6 +460,15 @@ definition of "family". *Peer idea:* the square-root term is the `L²` (far-pair
 added point, so after removing the constant core lines there are no distance-1 collisions, and collisions at distance `m < a` need a
 rank-deficient core Hankel window: an induction on the margin, with the far-pair energy as the one open piece.
 
+**Far-pair energy, exact (2026-10-21, `[T]`; lane K, `…/c8845839-…/scratchpad/lanes/K/DRAFT_far_pair_energy.md`, `k11_far_pair_energy.py`).** No
+counterexample to §183's open input. `N = 16`, 9761 admissible primes `< 10^6`, the 11 independent minor classes: `ΣΞ_ind / Σ(M/p)² = 0.50`; one class
+(`(3,1)/(5,3)`) reaches 1.68 through extra accidents at `p = 17` and `113` (tails 0.037, 0.016) with no extra clustering (`Ξ_ind/(A² − 16A) = 0.95`); above `10^4`
+every structured minor has `Ξ_ind = 0` (the norm wall) and the generic line is at random (80 against 79). The G4″ ties remove `≈ 10^5` pairs from the
+self-complementary and coordinate classes; the generic collapse criterion misses small-bulk ties, the exact one makes mirror partners agree prime by
+prime. `N = 32` (lane B's sweep, `λ′ = (8, 5)`, 600 primes `≤ 4·10^6`): `A² − 32A` bounds `Ξ_ind` and is within 2 % of random (1.019 raw, 0.994–1.014 against the
+fitted null); the largest per-prime excesses are not significant (tail `≥ 0.0047`, × 600 = 2.8). Limit: the sparse regime of the instance is reached only at
+`N = 16`, where the norm wall dominates.
+
 ## 3. What A without B gives, and what B is worth
 
 Attack side (no conjecture): `δ* ≤ 1 − ρ − 2/N*(b, λ)`, `N* = 2^{⌈log₂(2(b−λ)/log₂3)⌉}` for `ρ ∈ [⅓, ⅔]` — proved via the height lemma
