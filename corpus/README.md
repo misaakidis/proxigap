@@ -7,12 +7,12 @@ October notes: the radix-2 framework, places, Kummer, fold-clock and closing-pro
 
 | | |
 |---|---|
-| **claims** | 533 — one per *finding*, ≤3 sentences |
-| **formulas** | 1349 identities, equations and relations, fine-grained |
+| **claims** | 558 — one per *finding*, ≤3 sentences |
+| **formulas** | 1439 identities, equations and relations, fine-grained |
 | **derivation steps** | 473, each with its own provenance and standing |
 | **objects / concepts / domains / regimes** | 71 / 162 / 12 / 5 |
 | **bridges** | 46 cross-domain links |
-| **questions** | 88 open obligations, each with what would settle it |
+| **questions** | 103 open obligations, each with what would settle it |
 | **literature** | 100 reviews, indexed by subject |
 | **closed** | 118 refuted / superseded / terminal, each with its killing commit |
 | **quarantined** | 8 items awaiting adjudication (one is a live challenge to the answer point) |

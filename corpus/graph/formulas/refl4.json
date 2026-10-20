@@ -384,6 +384,57 @@
   },
   "verified_how": "on the page; harness experiments/o026la_shear_and_seed_regime.py (about 10 s); CORE2 cites a sympy free-variable check (s39.1)"
  },
+ "M.binary_trigonometry_in_the_fold_plane": {
+  "area": "refl4",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.five_point_pell_law"
+   },
+   {
+    "fence": "the fold as angle doubling",
+    "kind": "kin",
+    "to": "M.logistic_chord_doubling"
+   },
+   {
+    "kind": "about",
+    "to": "M.skeleton_dilation_law"
+   }
+  ],
+  "expr": "for chiral points k_a, k_b with centre c = (k_a + k_b)/2 and half-difference a = (k_b - k_a)/2: e_1 = C 2cos(alpha), e_2 = C^2 - 2 + 2cos(2alpha) (C = 2cos(phi) the centre cosine) -- every pair is a half-angle split of its centre; v(2cos alpha) = 2^{v_2(k_b - k_a)} is the pair energy and v(C) = 2; antipodal pairs are pure scalars;  a QUARTER-TURN pair (alpha = pi/4) is the hole split: e_1 = sqrt2 C, e_2 = C^2 - 2, Pell factor C(C - sqrt2 Y); in the Pell algebra it acts as one virtual point of cosine C/sqrt2, and its hole ratio W_-/W_+ = -cot^2(phi/2) is a perfect square one level up (C -+ 2 = (y -+ 1/y)^2), so modulo squares the pair is invisible in the half-angle field;  the orientation bit of a quarter-turn pair is bit M - 1 of (centre + 1) mod n;  the fold 2cos 2theta = (2cos theta)^2 - 2 strips the outermost radical and the dilation k -> 2k - 1 inserts the innermost one: fold and dilation are the two binary shifts;  [T] along the towers every scaling quantity is a sum of special half-angle depths (pi/4, pi/8, pi/16) plus constants -12, -8, 0 (linear fits through levels 64, 128, 256; the identification is [D] per the M20 review)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "characteristic 0 (2-adic valuations of nested radicals); [X] per M20: using both hole labels is necessary but not sufficient for a newborn, and the binary-ladder count is 11 of 17 splits at +8, with six deviations, five at pi/32",
+  "kind": "IDENTITY",
+  "payoff": "reads every 2-adic quantity of a configuration as a half-angle depth of its binary tree, with the hole as the bottom radical",
+  "provenance": [
+   {
+    "anchor": "## M6. Binary trigonometry in the fold plane",
+    "commit": "c82f408d",
+    "date": "2026-10-11",
+    "file": "notes/MOD_FOLD_PLANE_20261011.md"
+   },
+   {
+    "anchor": "## M20. The audit of M1–M19",
+    "commit": "52b15676",
+    "date": "2026-10-11",
+    "file": "notes/MOD_FOLD_PLANE_20261011.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "C": {
+    "role": "centre cosine 2cos(phi)"
+   },
+   "alpha": {
+    "role": "half-angle of the pair"
+   }
+  },
+  "verified_how": "proofs on the page (claims 1-4), harness o026ld; review corrections in M20"
+ },
  "M.blocking_edges_are_deep_relations": {
   "area": "refl4",
   "edges": [
@@ -4280,6 +4331,67 @@
   },
   "verified_how": "none -- extrapolated from two maxima, retracted on the page (review M23)",
   "why_closed": "M23 review: extrapolated from two maxima; four-pair seeds at N = 9 have u = 0; replaced by u <= e n/2 + 4, e = (5 - s)/2, uniform in N"
+ },
+ "M.lift_part_lives_below_one_turn": {
+  "area": "refl4",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.committee_expansion_with_spectator_weights"
+   },
+   {
+    "kind": "about",
+    "to": "M.five_point_odd_part_lemma"
+   },
+   {
+    "kind": "about",
+    "to": "M.excess_bound_r_one_carry"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "c003113d",
+    "file": "notes/MOD_FOLD_PLANE_20261011.md",
+    "kind": "COMPUTATION",
+    "measures": "the valuation of the committee expansion against the certificate, and the phase agreement of five-point units",
+    "null": "the committee expansion misses part of the excess; five-point units are roots of unity to within one turn",
+    "scale": "240 certificates (60 class sets x 4 lift patterns) at level 64; 60 random five-point sets",
+    "verdict": "v(X) = v(G) on all 240; units agree with a phase only 6 ticks beyond leading on 47 of 60"
+   }
+  ],
+  "expr": "the committee expansion X = sum_S G_5(S) w_S, w_S = prod_{k not in S}(x_k^{-2} - x_k^2), has v(X) = v(G) on all 240 tested certificates at level 64 (the remainder G - X lies 96 to 208 ticks above the floor) -- the 21 committee terms decide the whole excess, skeleton and lift part ([T]; an identity in the exact Pfaffian committee form);  the five-point units are NOT phases: G_5(S) = Vand(eta_S) 2U_S agrees with +-2 zeta^a Vand(eta_S) for the best a only 6 ticks beyond the leading term on 47 of 60 random five-point sets;  LIFTS ARE INVISIBLE IN CHARACTERISTIC 2 [P]: a lift x -> -x multiplies by (1 + pi)^n = -1 = 1 mod 2, so any binary rule computes only the lift-independent skeleton; lifts act through the units' digits below one turn, moving G_5 at relative depth n - e* (e* the point's deepest chord of odd multiplicity); u = 4 mod 8 on skeletons = 4 mod 8 and u <= n + 4 in all data (attained, 68, on the 110 orbit)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "level 64 for the committee and phase measurements; the lift-invisibility is proved; a general rule for u needs the Witt-length-2 normalisation of H = G/2 ([X] per M20: 172's seed formula covers the skeleton only)",
+  "kind": "INEQUALITY",
+  "payoff": "locates the lift part of the excess: invisible to every binary rule, it lives in the second 2-adic layer of the five-point units",
+  "provenance": [
+   {
+    "anchor": "## M17. Where the lift part lives",
+    "commit": "c003113d",
+    "date": "2026-10-11",
+    "file": "notes/MOD_FOLD_PLANE_20261011.md"
+   },
+   {
+    "anchor": "## M20. The audit of M1–M19",
+    "commit": "52b15676",
+    "date": "2026-10-11",
+    "file": "notes/MOD_FOLD_PLANE_20261011.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "MEASURED",
+  "symbols": {
+   "e*": {
+    "role": "deepest chord of odd multiplicity at the point"
+   },
+   "u": {
+    "role": "lift part of the excess"
+   }
+  },
+  "verified_how": "harness o026ma and scratch committee_u.py, fivepoint_phase.py"
  },
  "M.lift_part_order_bound": {
   "area": "refl4",

@@ -9224,3 +9224,15 @@ Source: `notes/FOLD_CLOCK_FRAMING_20261018.md`. The shard `formulas/foldclock.js
 - **The local rule (G1) tested at conductor 16** (MEASURED). It holds generically. There is a never-accidental 2-smooth family. The ⟨3⟩ class needs the decomposition types of the primes as its invariant. The Hankel profile has a large exact half of its own.
 
 **Claim:** order is proved by construction, disorder by counting — the field half is a derandomisation.
+
+## Batch 148 — mod-fold plane gaps (synthesis scan, 2026-10-20)
+
+Source: `notes/MOD_FOLD_PLANE_20261011.md` M6 and M17, together with the M20 audit's corrections. Added 2 formulas in the `refl4` shard.
+
+- **Binary trigonometry in the fold plane.**
+  - Every pair is a half-angle split of its centre.
+  - A quarter-turn pair is the hole split, a virtual point whose hole ratio is a square one level up.
+  - Fold and dilation are the two binary shifts.
+- **The lift part lives below one turn** (MEASURED). The committee expansion carries the whole depth, and the five-point units are not phases. Lifts are invisible in characteristic 2 [P].
+
+The places and phase-matrix notes were checked: their uncited sections are expository or already banked under other anchors, and one is withdrawn (M.rung_complex_uct_and_tor_reading_of_orphans).

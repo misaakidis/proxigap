@@ -7,31 +7,31 @@
 
 curves, divisors, Riemann-Roch, Brill-Noether, Prym varieties, isogenies and torsion points on subvarieties of tori (Manin-Mumford / Lang-Laurent). Reached for from 2026-09-20 when the census was read as speciality of a divisor and certificates as torsion points on a hypersurface.
 
-- 16 claim(s)
+- 17 claim(s)
 
 ## `D.coding` — coding theory
 
 Reed-Solomon codes, list decoding, proximity gaps, FRI. The program's home domain and where the prize is posed.
 
-- 389 claim(s)
+- 395 claim(s)
 
 ## `D.combinatorics` — combinatorics
 
 binomial parity (Lucas, Kummer), symmetric functions, vanishing sums of roots of unity, subset counting.
 
-- 101 claim(s)
+- 102 claim(s)
 
 ## `D.complexity` — computational complexity
 
 NP membership, decidability, genericity-vs-hardness.
 
-- 35 claim(s)
+- 36 claim(s)
 
 ## `D.cyclotomic` — cyclotomic arithmetic
 
 Z[zeta_n], ramification, valuations, ideal factorisation. Supplies the metric the program actually lives in.
 
-- 204 claim(s)
+- 207 claim(s)
 
 ## `D.dynamics` — dynamical systems / arithmetic chaos
 

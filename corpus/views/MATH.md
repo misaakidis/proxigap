@@ -1295,6 +1295,18 @@ E_Y(w) = prod(1 + y w), H_Y(w) = prod(1 - y w)^{-1}:  H_X(z) = prod_{s>=0} E_{X^
 - verified: on the page (one line); no harness
 - `ce7382a5` notes/SMOOTH_DOMAIN_TECHNIQUES_20261009.md
 
+### `M.binary_trigonometry_in_the_fold_plane`
+
+```
+for chiral points k_a, k_b with centre c = (k_a + k_b)/2 and half-difference a = (k_b - k_a)/2: e_1 = C 2cos(alpha), e_2 = C^2 - 2 + 2cos(2alpha) (C = 2cos(phi) the centre cosine) -- every pair is a half-angle split of its centre; v(2cos alpha) = 2^{v_2(k_b - k_a)} is the pair energy and v(C) = 2; antipodal pairs are pure scalars;  a QUARTER-TURN pair (alpha = pi/4) is the hole split: e_1 = sqrt2 C, e_2 = C^2 - 2, Pell factor C(C - sqrt2 Y); in the Pell algebra it acts as one virtual point of cosine C/sqrt2, and its hole ratio W_-/W_+ = -cot^2(phi/2) is a perfect square one level up (C -+ 2 = (y -+ 1/y)^2), so modulo squares the pair is invisible in the half-angle field;  the orientation bit of a quarter-turn pair is bit M - 1 of (centre + 1) mod n;  the fold 2cos 2theta = (2cos theta)^2 - 2 strips the outermost radical and the dilation k -> 2k - 1 inserts the innermost one: fold and dilation are the two binary shifts;  [T] along the towers every scaling quantity is a sum of special half-angle depths (pi/4, pi/8, pi/16) plus constants -12, -8, 0 (linear fits through levels 64, 128, 256; the identification is [D] per the M20 review)
+```
+- IDENTITY, PROVED
+- holds when: characteristic 0 (2-adic valuations of nested radicals); [X] per M20: using both hole labels is necessary but not sufficient for a newborn, and the binary-ladder count is 11 of 17 splits at +8, with six deviations, five at pi/32
+- regimes: G.smooth
+- verified: proofs on the page (claims 1-4), harness o026ld; review corrections in M20
+- `c82f408d` notes/MOD_FOLD_PLANE_20261011.md
+- `52b15676` notes/MOD_FOLD_PLANE_20261011.md
+
 ### `M.binomial_form`
 
 ```
@@ -5418,7 +5430,7 @@ excess <= 2n - 16 for every N at every level (the depth target read as: the cert
 a filter of degree q annihilating L consecutive coefficients of Lambda_T <=> a plateau of length e = L - q in the linear complexity profile <=> a non-normal Pade block of size >= e; the law reads (Pade block size of Lambda_T) + def_M(T) <= M - 1 [C] -- a split locator cannot be both far from periodic and low in linear complexity; equality cases check: a full coset (complexity 0, e = M - 1, def 0), a coset minus a hole (Lambda_j = x_0^j geometric, complexity 1, e = M - 2, def 1); scope: needs M the PRIMITIVE period (a mu_{2M}-periodic T gives e = 2M - 1, def_M = 0);  three Z/2s of different type: parity (an ELEMENT, the half-turn, quotient = the fold), mirror (an AUTOMORPHISM x -> x^-1, fixed points = self-inversive locators), sign/spin (a TORSOR, the sheet group of sections of x -> x^2); they coincide at depth 0 and separate one digit per level;  the sheet obstruction is the extension class of 1 -> mu_2 -> mu_n -> mu_{n/2} -> 1 in H^2(mu_{n/2}; mu_2) = Z/2, non-zero, with cocycle the binary carry c(b, b') = 2^{m-1}[b + b' >= 2^{m-1}] -- a THIRD carry (H^2), distinct from the Galois-position carry kappa_g (H^1) and NS1003's split-pair carry; 'spin' is a correct picture and an incorrect attribution;  e_1(T) = sum_{y in T^2} eps_y sqrt(y): Littlewood-Offord's signs ARE the sheet variables
 ```
 - IDENTITY, PROVED
-- holds when: any field for the dictionary and the cohomology; the block + defect law is a conjecture, with the split q >= def_M and L <= M - 1 offered as two easier halves
+- holds when: any field for the dictionary and the cohomology; the block + defect law is a conjecture, with the split q >= def_M and L <= M - 1 offered as two easier halves  Attribution (Lane S S15.2): three carry types, seven names -- the H^2 extension carry is O026 38's wrap and NS1003 51(e)'s q = floor(sum/h); the H^1 Galois carry is O026 39's cocycle ratio and 56's sampler coboundary; what is new is only the identification with the extension class of 1 -> mu_2 -> mu_n -> mu_{n/2} -> 1 and its non-vanishing.
 - regimes: G.smooth
 - verified: proofs on the page (I16)
 - `02508f7c` notes/lanes/LANE_I_CODING.md
@@ -6180,7 +6192,7 @@ deconvolution (A21-A22): the lacunary literature bounds in terms of the number o
 with w = z^2, S = S_0(w) + zS_1(w) etc., S Lambda = Omega mod z^N becomes [[S_0, wS_1],[S_1, S_0]] (Lambda_0, Lambda_1) = (Omega_0, Omega_1) mod w^{N/2}: multiplication by S in the regular representation of F[z] over F[w] -- a 2 x 2 matrix key equation / vector Hermite-Pade problem solved by an order basis (Beckermann-Labahn), i.e. multisequence Berlekamp-Massey (folding IS interleaving);  DESCENT LAW: the rank doubles (2 -> 4, free module with a triangular basis of determinant w^N) and sum eps = N (the McMillan/Forney degree) is conserved -- after k levels 2^{k+1} minimal indices summing to N, min eps <= N/2^{k+1}; the invariant is the Hilbert function, leading term 2D - N;  splitness becomes a NORM: Lambda_0^2 - w Lambda_1^2 = Lambda_T(z) Lambda_{-T}(z) = Lambda_{T^2}(w), split over mu_{n/2} with multiplicities |T n {+-sqrt y}|, and the fibre of the descent is the sheet group (Z/2)^{|T^2|};  the excess 2t - N and the boundary 2t < N are exactly conserved: the descent is a relabelling, no linear gain toward uniqueness
 ```
 - IDENTITY, PROVED
-- holds when: any field (char != 2); the half-coset unions of O026 138(c) are admitted (nothing here asserts rigidity)
+- holds when: any field (char != 2); the half-coset unions of O026 138(c) are admitted (nothing here asserts rigidity)  Attribution (Lane S S15.1): the norm descent ('splitness descends as a norm') is R21's U1-U3 (2026-08-15, SESSION_SYNTHESIS_20260815); Kronecker minimal indices and their sum are banked in R21, SYSTEMATIZATION_410_430 and NS1001 8. New in I15/247 is the exact conservation law sum eps = N at every level with the rank doubling.
 - regimes: G.smooth
 - verified: proofs on the page (I15)
 - `02508f7c` notes/lanes/LANE_I_CODING.md
@@ -6300,6 +6312,19 @@ fold-fibre backgrounds have  e_1 = w^{h/2} pbar,  e_2 = (1 + w^{h/2}) F(pbar),  
 - regimes: G.smooth
 - verified: section 33, proved; harness o026ac_fold_law.py
 - `c426586` THE_BOOLEAN_CHART.md
+
+### `M.fold_of_a_committee_sum_tie_lemma_and_area_form`
+
+```
+FOLD: in F_2((t)), t^2 = T, sqrt(sigma_r(K)) = sum_{|B| = r} prod_{a<b in B} [(y(pa) + y(pb)) + t (D_a + D_b)/T] (p the parent map) -- one fold is one square root and moves every class to its parent; inside a ball (D_a + D_b)/T = (y(pa) + y(pb)) D_{(a+b)/2}/(T C_{pa+pb}), so one fold multiplies each chord by 1 + t (relative twist) of t-order 2^{v_2(a+b)} - 1 (the induction unit is the SINGLE fold: [T] on 600 sets, skeleton(R) = 2^d skeleton(R') or 2^d skeleton(R') + 2^d - 1);  TIE LEMMA: for distinct s_1..s_k (k even), m_i = 2s_i + 1, sum phi(m_i) = sum 1/Y_i is the residue mass of k points on the unit circle, of T-order >= 2^{D*} - 1 where D* is the shallowest split bit of the 2-adic tree of {s_i} separating its points into two ODD groups, with coefficient the number of such nodes mod 2 ([X] 'distinct half-sums give a unique minimal defect' is false; the right hypothesis is an odd number of minimal odd/odd splits);  AREA FORM (nine points): sigma_5 = V(J) h^2, h = Delta_0 Delta_2 + Delta_1^2 = sum_{i<j} lambda_i lambda_j sqrt(y_i y_j)(y_i + y_j)^2 = sum_{v,w} sqrt(delta_v delta_w) H(R_v, R_w): dipole x dipole x squared distance
+```
+- IDENTITY, PROVED
+- holds when: characteristic 2; harness experiments/o026qh_nine_point_fold.py (about 3 min) for the sanity checks
+- regimes: G.smooth
+- verified: proofs on the page (Lemmas 27.1-27.2, area form)
+- `d846cb86` notes/KUMMER_TRACE_POINT_FORM_20261011.md
+- `d846cb86` notes/KUMMER_TRACE_POINT_FORM_20261011.md
+- `d846cb86` notes/KUMMER_TRACE_POINT_FORM_20261011.md
 
 ### `M.fold_of_a_line_is_a_conic`
 
@@ -7154,6 +7179,18 @@ halves of even size with v(e_1(A)), v(e_1(B)) >= 2   =>   v(e3bar(T)) <= h+5
 - derivations: 1 path(s), **1 independent**
   - [M.kill_closed_form] via C.ultrametric
 - `c426586` THE_BOOLEAN_CHART.md
+
+### `M.generic_order_of_the_committee_sum_and_twin_products`
+
+```
+GENERIC ORDER: with an orthogonal basis u_1..u_6 (distinct orders t_1 < ... < t_6) of the F_2-span of the differences y_a - y_0 and P_M = s_4321(0, MX), g = min <alpha, t> over the support: ord S >= g with equality iff the minimal face has odd size (GP); g and the face depend only on the valuated code; collapsing a pair gives g <= B_pq = sum max(w(ab), w(abpq)); tree lemmas give B_u <= e_min + W - 1, so on every GP configuration skeleton <= W - 1 for every F_2[[T]]-realisation of the code;  [T] GP holds on about 93% of deep configurations and every equality case found is non-GP; the bare realisation (1 + T)^j with the same code and face VIOLATES the law on 12 of 19 non-GP configurations -- the code alone cannot prove the law; the boxcar digits (the odd halves) are what stop the cancellation at W - 1;  TWIN PRODUCTS (N = 7): S V(J - {x,y}) = sum_{z not in {x,y}} V(J - {x,z}) V(J - {y,z}), i.e. M^2 = S M for M_ab = V(J - {a,b}); with Psi(z) = 2 deg z + c(x,y) - c(x,z) - c(y,z), an odd number of maximisers gives ord S = e(J) - Psi_max exactly, and on non-accidental configurations (x, y in a cheapest committee, Psi with a unique maximiser) skeleton = kappa_max - Psi_max <= 2^{b_max} - 1 <= W - 1 (86% of deep configurations)
+```
+- INEQUALITY, PROVED
+- holds when: characteristic 2; tree lemma (ii), (iv) harness-checked on every 7-leaf trie with depths < 7 (scratch: depths < 10, 37374 tries); the 93% and 86% coverages are [T]
+- regimes: G.smooth
+- verified: proofs on the page (Lemmas 21.1-21.3, Theorem 21.4, Lemma 22.1, Theorem 22.2)
+- `c7f0f0e8` notes/KUMMER_TRACE_POINT_FORM_20261011.md
+- `c7f0f0e8` notes/KUMMER_TRACE_POINT_FORM_20261011.md
 
 ### `M.gl_m_no_go_and_the_coset_lemma`
 
@@ -8186,6 +8223,17 @@ G_n = F_k(zeta_{2n} - 1);  F_k = 2^mu P(T) U(T) (P distinguished of degree lambd
 - `6cc085ea` notes/SMOOTH_DOMAIN_TECHNIQUES_20261009.md
 - `b25c2253` notes/FOLD_CALCULUS_20261009.md
 
+### `M.jacobi_sum_signs_pinned_at_r`
+
+```
+the lattice method gives each Jacobi sum up to an associate +-zeta^e; the (1 - zeta)-adic distance to -1 singles out the classical normalisation: J(chi, psi) = chi(4) J(chi, chi) (psi quadratic) satisfies J(chi, psi) = -1 mod 2(1 - zeta)^2, and the diagonal sum is pinned exactly by this congruence (orders 32 and 256 at small primes: v(J(chi,psi) + 1) = 18-26 and 130-134 against 4-8 and 4-32 for the other associates);  at r: over the 512 associates of the order-256 vector the valuation v(u J_0 + 1) is maximal (150) at exactly one element u = zeta^96 (runner-up 128), so J(chi, psi) = zeta^96 J_0 = -1 mod 2(1 - zeta)^22 and J(chi, chi) = zeta^{-160} J(chi, psi) = zeta^192 J_0 EXACTLY (ind(2) = 80, chi(4) = zeta^160);  at every level N = 4, 8, ..., 256 the maximal valuation (32, 14, 22, 46, 54, 86, 150) is attained at exactly one associate: every diagonal J(chi_N, chi_N) of the r-table is pinned exactly; at N = 4 this is r = a^2 + b^2 with 2^16 | b and a = -1 mod 2^16, a consequence of 2^32 | r - 1
+```
+- IDENTITY, MEASURED
+- holds when: the normalisation law is classical [P]; the identification at r is an exact computation [T]; off-diagonal sums are pinned by the three-term Jacobi relations up to coboundaries, reduced to a finite check
+- regimes: G.smooth
+- verified: exact computation (scratch jacobi_signs.py, jacobi_signs_r.py, jacobi_signs_table.py)
+- `6b48481c` notes/FOLD_CLOCK_FRAMING_20261018.md
+
 ### `M.jacobi_sums_generate_p_r`
 
 ```
@@ -8452,6 +8500,17 @@ B_J(zeta_{2n}) = 0 <=> Phi_{2n} | B_J, which needs a segment of slope exactly -1
 - `5cd39142` notes/KUMMER_TRACE_POINT_FORM_20261011.md
 - `5cd39142` notes/KUMMER_TRACE_POINT_FORM_20261011.md
 - `0ca6d312` notes/KUMMER_TRACE_POINT_FORM_20261011.md
+
+### `M.klein_cross_ratio_and_the_tensor_tie_law`
+
+```
+Klein cross-ratio: for two separated complete quads with crossings a_1, a_2 and chi the cross-ratio of their four cherries, ord(1 + chi) >= 2^{a_1+1} + 2^{a_2+1}, so the Klein sum has order exactly e + ord s_1 + ord s_2;  TENSOR-TIE LAW (separated quads): for a minimal face of k independent binary choices, V(c)/V(0) = prod r_i^{c_i} prod chi_ij^{c_i c_j} (no triple terms), and with even and odd digits eps_i, o_i = 2^{a_i+1} - 1: ord(face) = e + sum_i min(eps_i, o_i) (excess ADDS); the face is odd-led iff #{i : o_i < eps_i} is odd; generic faces give the sum of the crossing digits plus a run of ones under the smallest;  [X] hence the cherry-floor law with W - 1 FAILS at N = 17: J = {0, 2, ..., 30} u {1} has e_C = 44, W = 24 and ord sigma_5 = 68 = e_C + W (two engines, 20 fillings); a second failure {0,4,...,28} u {3,7,...,31} u {1} has excess 26 = W + 2; [T] W - 1 holds on every trie with depths <= 5 at N = 11, 13, 15 and fails on 2 of 2546 at N = 17 -- [P] a pure two-slot face needs at least eight cherries plus a point, so N >= 17; repaired by W_even (the uniform law)
+```
+- IDENTITY, PROVED
+- holds when: characteristic 2; the N = 17 failure is [T] (harness) and the repair is the conjecture M.uniform_law_W_even
+- regimes: G.smooth
+- verified: proofs on the page (27.5d) with harness confirmation
+- `e5d7715b` notes/KUMMER_TRACE_POINT_FORM_20261011.md
 
 ### `M.klein_free_receded_factors_nonvanish` — **REFUTED**
 
@@ -9225,6 +9284,18 @@ u <= (p - 1) n/2 + 4  (p = number of quarter-turn pairs)   [SUPERSEDED: extrapol
 - `57e188a5` notes/KUMMER_TRACE_POINT_FORM_20261011.md
 - `015e443b` notes/RADIX2_DFT_FRAMEWORK_20261009.md
 
+### `M.lift_part_lives_below_one_turn`
+
+```
+the committee expansion X = sum_S G_5(S) w_S, w_S = prod_{k not in S}(x_k^{-2} - x_k^2), has v(X) = v(G) on all 240 tested certificates at level 64 (the remainder G - X lies 96 to 208 ticks above the floor) -- the 21 committee terms decide the whole excess, skeleton and lift part ([T]; an identity in the exact Pfaffian committee form);  the five-point units are NOT phases: G_5(S) = Vand(eta_S) 2U_S agrees with +-2 zeta^a Vand(eta_S) for the best a only 6 ticks beyond the leading term on 47 of 60 random five-point sets;  LIFTS ARE INVISIBLE IN CHARACTERISTIC 2 [P]: a lift x -> -x multiplies by (1 + pi)^n = -1 = 1 mod 2, so any binary rule computes only the lift-independent skeleton; lifts act through the units' digits below one turn, moving G_5 at relative depth n - e* (e* the point's deepest chord of odd multiplicity); u = 4 mod 8 on skeletons = 4 mod 8 and u <= n + 4 in all data (attained, 68, on the 110 orbit)
+```
+- INEQUALITY, MEASURED
+- holds when: level 64 for the committee and phase measurements; the lift-invisibility is proved; a general rule for u needs the Witt-length-2 normalisation of H = G/2 ([X] per M20: 172's seed formula covers the skeleton only)
+- regimes: G.smooth
+- verified: harness o026ma and scratch committee_u.py, fivepoint_phase.py
+- `c003113d` notes/MOD_FOLD_PLANE_20261011.md
+- `52b15676` notes/MOD_FOLD_PLANE_20261011.md
+
 ### `M.lift_part_order_bound` — **REFUTED**
 
 ```
@@ -9722,6 +9793,17 @@ query complexity  =  lambda / (-log(1 - delta^2))      (TensorSwitch)
 - `02508f7c` notes/lanes/LANE_G_GEOMETRY.md
 - `02508f7c` notes/lanes/LANE_G_GEOMETRY.md
 - `02508f7c` notes/lanes/LANE_G_GEOMETRY.md
+
+### `M.local_rule_g1_tested_at_conductor_16`
+
+```
+all 8008 hole sets of size 6 in mu_16 classified by the stabiliser G_T <= (Z/16)^x of the ideal (D(T)), with exact accident counts at every prime below 3000 by residue degree, against the rule's rate p^{-f'}, f' = |Dec|/|Dec n G_T|: (i) the generic class at split primes and the classes <7>, <15>, {1,7,9,15} at degree 2 follow the rule (degree 1 trivial 704/675; degree 2 <7> 80/89, {1,7,9,15} 16/16); (ii) the fully Galois-stable class (2032 sets) NEVER hits an odd prime -- its minors are units times powers of 1 - zeta, a provable never-accidental 2-smooth family (0.063% at conductor 32, negligible at the horizon); (iii) the class <3> hits only primes whose decomposition group EQUALS its stabiliser, so the right invariant is the set of decomposition types of the primes that can divide the minor, finer than the stabiliser; (iv) the generic class at degree-2 primes is 1.7x the rate 1/p^2 at this model because the minors' norms are comparable to p^2 (the small-norm regime);  the Hankel profile of the power sums (conductor 32, p = 100129) has a large exact half of its own: zeros for k = 1..7 exceed the random 4708 by 2.0 ... 97.6 after removing the 11440 antipodal unions, concentrated on many-pair configurations -- the window minor (Schur s_221, exact half = the pairing lemma) is the right object because its exact half is the smallest
+```
+- INEQUALITY, MEASURED
+- holds when: (G1) is confirmed in its generic stratum and where the stabiliser fixes the residue degree, and must be restated with the allowed decomposition types, the 2-smooth family excluded and the small-norm regime excluded; never contradicted at a split prime by anything but small-norm configurations, which cannot be accidental at r
+- regimes: G.smooth
+- verified: exact counts (scratch local_rule_c16.py, hankel_profile_c32.rs)
+- `017e6f57` notes/FOLD_CLOCK_FRAMING_20261018.md
 
 ### `M.localization_theorem`
 
@@ -15983,6 +16065,18 @@ pull back along w = z^M with carrier c = prod_{x in Z}(X - x), |Z| = s <= M - 1 
 - verified: proof on the page (image note 18.1)
 - `100f16b8` notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md
 
+### `M.theta_calculus_and_the_fold_cascade`
+
+```
+on F_2((T)) the Euler operator theta = x d/dx = T d/dT kills squares: for f = A^2 + T B^2, theta f = T B^2 (the odd half), and with def f := ord theta f, ord f = min(2 ord A, def f) -- the two Frobenius halves never cancel; theta log is additive;  chord angles: theta log(y_a + y_b) = phi(2(a+b)+1) + phi(1), phi(m) = x^m/(1 + x^m);  PAIR RULE: for odd m != m', phi(m) + phi(m') has order o(k) = 2^k - 1, k = v_2((m - m')/2), so o(k+1) = 2 o(k) + 1;  FOLD CASCADE: R(f) = C_{m+f}/C_m satisfies R(f) = 1 + D_{f/2} R(f/2), so def R(f) = 2^a - 1 for v_2 f = a -- each fold doubles the defect (Frobenius) and adds one (the new sqrt T): the binary all-ones string behind every '-1' of the square-wave law;  PARALLELOGRAM: f(X) + f(Xu) + f(Xv) + f(Xuv) = X(1+u)(1+v)(1+X^2uv)/prod(1 + X..) for f = X/(1+X), so a four-angle sum has order c(x,y) + c(z_1,z) + 2^{v_2(x+y+z_1+z+1)} - 2;  QUAD LEMMA: for a complete quad with v_2 e = b > v_2 eps = a >= 1, Omega = V(y_p', y_q, y_q')/sigma_Q has order 2^a and its odd half starts exactly at 2^{a+1} - 1 -- a single point at the midpoint depth cancels the quad's even half and can never touch the odd half
+```
+- IDENTITY, PROVED
+- holds when: characteristic 2 (F_2((T)), the residue picture of the 2-adic circle); the quad lemma's f != 0 case moves Omega only at orders >= 2^b
+- regimes: G.smooth
+- verified: proofs on the page (Lemmas 19.1-19.3, 20.1)
+- `c7f0f0e8` notes/KUMMER_TRACE_POINT_FORM_20261011.md
+- `c7f0f0e8` notes/KUMMER_TRACE_POINT_FORM_20261011.md
+
 ### `M.theta_first_stratum`
 
 ```
@@ -17767,6 +17861,18 @@ h(v) = #{T : D(T) = v mod p}, S(t) = sum_T e(t D(T)/p):  sum_t |S(t)|^2 = p sum_
 - regimes: G.general
 - verified: orthogonality on the page; checked to the unit at the model (fold-clock 53.1); Weyl sums real and Gaussian at the model over all 471 435 600 hole sets (fold-clock 30.2, Rust acc_count_c32_hist.rs)
 - `4ca8b1b4` notes/FOLD_CLOCK_FRAMING_20261018.md
+- `b15657d8` notes/FOLD_CLOCK_FRAMING_20261018.md
+
+### `M.weyl_sums_of_the_minor_are_real_with_random_signs`
+
+```
+at the model (p = 100129, all 471435600 hole sets, conductor 32): h(v) = h(cv) for c in mu_32 and -1 in mu_32, so every Weyl sum S'(t) = sum_{T not exact} e(t D(T)/p) is REAL and S'(ct) = S'(t) -- (p - 1)/32 = 3129 independent real numbers, each a sum of Gauss periods of the polygon at the dilated minor values (2^247 such sums at the horizon);  flat: mean |S'|^2/|X'| = 1.06, maximum 16.6|X'|; at orbit level Gaussian (skew 0.000, kurtosis 3.0, largest 3.96 against 4.01 expected), half positive (0.489), no correlation t ~ t+1 (0.004) or t ~ 2t (0.012); the identity (1/p) sum S'(t) = acc_exc - |X'|/p holds to the digit;  the multiplicative spectrum (character sums sum_T chi(D(T))) is non-zero only on the 3128 characters trivial on mu_32 (forced by rotation) and flat there (mean 1.06 x 32|X'|, max 9.2x) -- additive and multiplicative sign structures are one dataset (Mellin), both random;  the sign function t -> sgn S(t) has no structure: additive spectrum mean 0.999 (max 16.5), multiplicative 1.000 (max 6.7), autocorrelations -0.0015 and 0.032, sign-magnitude correlation -0.0035, balance -0.025 against random +-0.018
+```
+- IDENTITY, MEASURED
+- holds when: the reality and rotation invariance are [P] (the half-turn); the statistics are measurements at one model prime; the sign balance is the count itself (M.weyl_sum_count_identities), so the cancellation needed is genuine
+- regimes: G.smooth
+- verified: exhaustive histogram (scratch acc_count_c32_hist.rs) and sign-spectrum measurements
+- `6b48481c` notes/FOLD_CLOCK_FRAMING_20261018.md
 - `b15657d8` notes/FOLD_CLOCK_FRAMING_20261018.md
 
 ### `M.winding_ring_form`
