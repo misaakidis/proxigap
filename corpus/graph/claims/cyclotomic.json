@@ -4546,6 +4546,55 @@
   "status": "DERIV",
   "verified_how": "definitions compared on the page (fold-clock 38, 62.1) against O.crystal's defined_at"
  },
+ "K.method.two_laws_are_called_mirror_and_two_are_called_corner": {
+  "concepts": [
+   "C.naming_guard"
+  ],
+  "domains": [
+   "D.cyclotomic"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.two_missing_cliques_are_periodic_by_the_mirror"
+   },
+   {
+    "kind": "about",
+    "to": "M.slack_law"
+   },
+   {
+    "kind": "about",
+    "to": "M.corner_law"
+   },
+   {
+    "kind": "about",
+    "to": "M.gate_sign_law_and_carry_free_corners"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "payoff": "a citation of 'the mirror law' or 'the corner law' must name which",
+  "provenance": [
+   {
+    "anchor": "| §204 | blocks",
+    "commit": "807e2ee2",
+    "date": "2026-09-20",
+    "file": "notes/HANDOFF_20260920_CHAIN.md"
+   },
+   {
+    "anchor": "## 8. Step five — the gate: the staircase is Lucas",
+    "commit": "c82faf80",
+    "date": "2026-08-25",
+    "file": "THE_PROOF.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "'The mirror law' names the self-inversive coefficient symmetry e_{t-j} = e_t conj(e_j) (proved; the 09-20 Theorem D rests on it) and a refuted September conjecture (M.mirror_law, false at h = 32). 'The corner' names THE_PROOF's corner theorem (V = X^a + c, a coset) and the 3-adic corner law M.corner_law.",
+  "status": "PROVED",
+  "verified_how": "read in the notes during the 2026-10-20 banking"
+ },
  "K.method.two_results_are_called_excess": {
   "concepts": [
    "C.naming_guard"

@@ -65,6 +65,18 @@
     "commit": "988838d",
     "date": "2026-08-25",
     "file": "SYNTHESIS_SESSION_517_536_20260825.md"
+   },
+   {
+    "anchor": "**Case Low.**",
+    "commit": "a5bce214",
+    "date": "2026-08-13",
+    "file": "notes/CHAIN_entropy_energy_geometry_20260813.md"
+   },
+   {
+    "anchor": "**Theorem B′ is a height bound on it:**",
+    "commit": "9c83cdc7",
+    "date": "2026-08-13",
+    "file": "notes/PFREE_universal_discriminant_20260813.md"
    }
   ],
   "read_depth": "NOTE",
@@ -127,6 +139,81 @@
    "crystal": "O.crystal"
   },
   "verified_how": "[P] immediate from the divisibility form"
+ },
+ "M.class_count_as_ternary_lattice_sum": {
+  "area": "lattice",
+  "edges": [],
+  "expr": "N(lambda) = sum_{u in (L + t_lambda) cap {-1,0,1}^h,  k(u) = s mod 2} W(k(u))",
+  "holds_in": [
+   "G.prize"
+  ],
+  "holds_when": "S subset mu_n, |S| = s: sum_{v in S} v = sum_i u_i(S) alpha^i with u_i = [alpha^i in S] - [-alpha^i in S]; only weights k = s mod 2 matter and W(k)/W(0) ~ 2^{-k}. Called 'Theorem A (R111-A)' in THE_REDUCTION -- not the other Theorems A",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "anchor": "> **Theorem A (R111-A).**",
+    "commit": "8b697e12",
+    "date": "2026-08-16",
+    "file": "THE_REDUCTION.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "N(lambda)": {
+    "role": "the size of the syndrome class lambda"
+   },
+   "W(k)": {
+    "role": "the number of completions of a weight-k ternary vector"
+   }
+  },
+  "verified_how": "on the page; verified class by class at 44 primes, zero mismatches"
+ },
+ "M.class_count_banaszczyk_bound": {
+  "area": "lattice",
+  "edges": [
+   {
+    "kind": "derives-from",
+    "provenance": [
+     {
+      "anchor": "> **Theorem B (R111-B).**",
+      "commit": "8b697e12",
+      "date": "2026-08-16",
+      "file": "THE_REDUCTION.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.class_count_as_ternary_lattice_sum",
+    "verified_how": "bound each term by the Gaussian mass"
+   }
+  ],
+  "expr": "max_lambda N(lambda) <= C(h, s/2) . rho_sigma(L) = crystal . sum_{r in L} q^{||r||^2}   (q = 0.5052, sigma = 2.1450 at the prize)",
+  "holds_in": [
+   "G.prize"
+  ],
+  "holds_when": "Banaszczyk on cosets. Called 'Theorem B (R111-B)' in THE_REDUCTION -- not the other Theorems B",
+  "kind": "INEQUALITY",
+  "provenance": [
+   {
+    "anchor": "> **Theorem B (R111-B).**",
+    "commit": "8b697e12",
+    "date": "2026-08-16",
+    "file": "THE_REDUCTION.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "N(lambda)": {
+    "role": "size of the syndrome class lambda"
+   },
+   "rho_sigma": {
+    "role": "Gaussian mass of the lattice"
+   }
+  },
+  "verified_how": "on the page; verified in 25 rows at n = 16; Banaszczyk measured at 1.000000 over 3 078 cosets"
  },
  "M.cube_below_smoothing_scale": {
   "area": "lattice",
@@ -726,6 +813,18 @@
     "commit": "9fc5b3c",
     "date": "2026-08-25",
     "file": "notes/PRIZE_PROOF_ROUND528_20260825.md"
+   },
+   {
+    "anchor": "theorem oddHalf_eval_ne_zero",
+    "commit": "f36c517c",
+    "date": "2026-08-25",
+    "file": "terminal-lean/TerminalLean/Chain/Polyphase.lean"
+   },
+   {
+    "anchor": "## 3. The chart: everything is `1 + small` `[P]`",
+    "commit": "c82faf80",
+    "date": "2026-08-25",
+    "file": "THE_PROOF.md"
    }
   ],
   "read_depth": "NOTE",

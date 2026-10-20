@@ -1,4 +1,71 @@
 {
+ "M.cho26_tangent_layer": {
+  "area": "literature",
+  "edges": [
+   {
+    "fence": "both make the bad set an explicit list; this one only below half the distance",
+    "kind": "kin",
+    "to": "M.bridge_census_is_error"
+   }
+  ],
+  "expr": "below half the minimum distance, every MCA-bad slope of a column-close pair is one of <= floor(delta n) explicit tangent ratios -e_{1j}/e_{2j}, and every other MCA-bad slope is CA-bad with the same witness",
+  "holds_in": [
+   "G.general"
+  ],
+  "holds_when": "external: Cho26 Theorem 10.1 (DIGEST_cho26_universal_caps 5); verified exact at the programme's cells (exp6)",
+  "kind": "INEQUALITY",
+  "provenance": [
+   {
+    "anchor": "**Link 5 — the tangent layer: mutual = correlated up to half the distance.**",
+    "commit": "26198ceb",
+    "date": "2026-08-14",
+    "file": "notes/PROOF_CHAIN_20260814.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "THM",
+  "symbols": {
+   "delta": {
+    "range": "below half the minimum distance",
+    "role": "radius"
+   }
+  },
+  "verified_how": "external theorem, cited; zero violations at the cells tested"
+ },
+ "M.cho26_universal_cap": {
+  "area": "literature",
+  "edges": [
+   {
+    "fence": "the corrected answer point sits below this cap",
+    "kind": "kin",
+    "to": "M.answer_point_corrected"
+   }
+  ],
+  "expr": "delta*(2^{-128}) <= 1 - rho - 2^{-9}  at every prize field",
+  "holds_in": [
+   "G.prize_deployed"
+  ],
+  "holds_when": "external: Cho26's universal cap, link 9 of the 08-14 chain; consistent with today's delta* = 1/2 - 8193/2^20",
+  "kind": "INEQUALITY",
+  "provenance": [
+   {
+    "anchor": "**Link 9 — the sandwich.**",
+    "commit": "26198ceb",
+    "date": "2026-08-14",
+    "file": "notes/PROOF_CHAIN_20260814.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "THM",
+  "symbols": {
+   "delta*": {
+    "role": "the MCA capacity at eps* = 2^-128"
+   }
+  },
+  "verified_how": "external theorem, cited"
+ },
  "M.lit.aggz25_linear_alphabet": {
   "area": "literature",
   "expr": "q >= n + k * 2^{10 L / eps}      ([AGGZ25])",
@@ -876,5 +943,70 @@
    "eps_star": "O.eps_star"
   },
   "verified_how": "[L] read from the commitment-layer entry"
+ },
+ "M.mca_is_interleaving_invariant": {
+  "area": "literature",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "L.jo26_interleaving"
+   }
+  ],
+  "expr": "eps_mca(C^{=d}, delta) = eps_mca(C, delta)  for every F-additive code C and every interleaving degree d",
+  "holds_in": [
+   "G.general"
+  ],
+  "holds_when": "external: [Jo26] Theorem 4.7 (ePrint 2026/891), quoted in LANDING 2.2 and as CHAIN C15. The list challenge is NOT interleaving-invariant ([GGR11] Lemma 2.10). THE_ANSWERS (08-16) kept [Jo26] off the critical path as unreviewed",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "anchor": "**C15 · Interleaving** `[P]`",
+    "commit": "9f14d695",
+    "date": "2026-08-20",
+    "file": "CHAIN.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "THM",
+  "symbols": {
+   "C^{=d}": {
+    "role": "the d-fold interleaved code"
+   }
+  },
+  "verified_how": "external theorem, cited; not re-proved here"
+ },
+ "M.three_term_subgroup_relations_are_few": {
+  "area": "literature",
+  "edges": [
+   {
+    "fence": "the same subgroup bound in another normalisation",
+    "kind": "kin",
+    "to": "M.voloch_is_corvaja_zannier"
+   }
+  ],
+  "expr": "#{P_U : deg P_U = 3, e_1(P_U) = 0, gcd(P_U(x), P_U(-x)) = 1}  <<  n . n^{2/3}  =  O(n^{5/3})",
+  "holds_in": [
+   "G.general"
+  ],
+  "holds_when": "over F_p with mu_n a subgroup: the roots satisfy u + v + w = 0; after scaling 1 + a + b = 0 in mu_n x mu_n, whose solutions number << n^{2/3} (Garcia-Voloch / Heath-Brown-Konyagin). Section 3 of the elementary chain (08-13): degree 3 is closed",
+  "kind": "INEQUALITY",
+  "provenance": [
+   {
+    "anchor": "## 3. Degree 3 is a curve  **[literature]**",
+    "commit": "a5bce214",
+    "date": "2026-08-13",
+    "file": "notes/PROOFCHAIN_elementary_20260813.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "THM",
+  "symbols": {
+   "P_U": {
+    "role": "a cubic unpaired factor"
+   }
+  },
+  "verified_how": "literature bound (Garcia-Voloch, Heath-Brown-Konyagin), applied on the page"
  }
 }

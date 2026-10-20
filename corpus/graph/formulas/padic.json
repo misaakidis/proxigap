@@ -710,6 +710,43 @@
   },
   "verified_how": "Measured at h = 32 over heights 0-4 with one, two and three simultaneous errors, 50 trials per cell, all exact; and the witness-sign resolution of the level-0 pair measured separately at 300/300. Only sparse errors in the lift at one conductor; not a claim about decoding to a radius."
  },
+ "M.frobenius_identity_as_alternating_norms": {
+  "area": "padic",
+  "edges": [
+   {
+    "fence": "the convolution form of the same Frobenius identity, whose minimal terms tie",
+    "kind": "kin",
+    "to": "K.padic.the_two_lemma_proof_shape_is_dead"
+   }
+  ],
+  "expr": "sum_{p=0}^{2J} (-1)^p N(e_p(T)) = (-1)^J zeta^{-sigma} e_J(V)   (|T| = 2J, V = T mod h the fold, sigma = sigma(T))",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "fold-injective T of even size; every term on the left is totally non-negative and palindromy N(e_p) = N(e_{2J-p}) gives the corner lemma in two lines. Y5 of THE_SYMBOLIC_CHAIN (09-17), which calls it M.frobenius_identity rewritten -- no node of that id exists",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "anchor": "## Y5 — the Frobenius identity is an alternating sum of norms `[P]`",
+    "commit": "61a9e11e",
+    "date": "2026-09-17",
+    "file": "notes/THE_SYMBOLIC_CHAIN_20260917.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "T": {
+    "range": "|T| = 2J",
+    "role": "a fold-injective set"
+   },
+   "V": {
+    "role": "the fold T mod h"
+   }
+  },
+  "verified_how": "verified exactly on every fold-injective even-size case"
+ },
  "M.frobenius_identity_minimal_terms_always_tie": {
   "area": "padic",
   "expr": "(-1)^j e_j(T)^2 + 2 Phi_j(T) = (-1)^j e_j^{(h)}(V),   and the minimal-valuation terms of Phi_j ALWAYS tie",

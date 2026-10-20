@@ -68,6 +68,68 @@
   },
   "verified_how": "[P as marked] at R502, with its conditions enumerated; the deployed-scale hole was found at R503 and is recorded there"
  },
+ "M.band_stack_full_row_rank": {
+  "area": "chain",
+  "edges": [
+   {
+    "kind": "derives-from",
+    "provenance": [
+     {
+      "anchor": "## 5. Step two — the fold preserves the gap `[P]`",
+      "commit": "c82faf80",
+      "date": "2026-08-25",
+      "file": "THE_PROOF.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.two_determinants",
+    "verified_how": "coprimality of the polyphase halves is the nonzero resultant"
+   },
+   {
+    "fence": "the step theorem counts the slots the stack touches; this is the rank statement it rests on",
+    "kind": "kin",
+    "to": "M.step_theorem"
+   }
+  ],
+  "expr": "for pair-free U, (A_U, B_U) coprime (Res = +-prod (u_i + u_j) != 0):  p B_U + q A_U = 0 with deg p < deg A_U forces p = q = 0.  So the truncated band stack has full row rank at every truncation: the gap's a - 1 conditions transfer onto the half-length shared locator, the certificate riding along as its next coefficient",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "THE_PROOF 5 ('the fold preserves the gap'); the lemma never mentions the rung, so every rung is rigid by the same resultant",
+  "kind": "EQUATION",
+  "provenance": [
+   {
+    "anchor": "## 5. Step two — the fold preserves the gap `[P]`",
+    "commit": "c82faf80",
+    "date": "2026-08-25",
+    "file": "THE_PROOF.md"
+   },
+   {
+    "anchor": "theorem no_row_dependency",
+    "commit": "93ed32d5",
+    "date": "2026-08-25",
+    "file": "terminal-lean/TerminalLean/Chain/Transfer.lean"
+   },
+   {
+    "anchor": "theorem polyphase_no_row_dependency",
+    "commit": "93ed32d5",
+    "date": "2026-08-25",
+    "file": "terminal-lean/TerminalLean/Chain/Transfer.lean"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "A_U": {
+    "role": "even polyphase half of D_U"
+   },
+   "B_U": {
+    "role": "odd polyphase half of D_U"
+   }
+  },
+  "verified_how": "two lines on the page; machine-checked in Lean (Chain/Transfer.no_row_dependency, polyphase_no_row_dependency); the project was rebuilt from scratch on 2026-10-20 with no sorry"
+ },
  "M.base_constant_bracket": {
   "area": "chain",
   "edges": [
@@ -248,6 +310,12 @@
     "commit": "988838d",
     "date": "2026-08-25",
     "file": "SYNTHESIS_SESSION_517_536_20260825.md"
+   },
+   {
+    "anchor": "theorem mcaBadSet_eq_image",
+    "commit": "64b80f88",
+    "date": "2026-08-25",
+    "file": "terminal-lean/TerminalLean/Chain/Bridge.lean"
    }
   ],
   "read_depth": "NOTE",
@@ -259,6 +327,109 @@
    "witness": "O.witness"
   },
   "verified_how": "[P] R525, two lines of rank algebra, stated as an equality and used as one"
+ },
+ "M.carry_tree_factorization": {
+  "area": "chain",
+  "edges": [
+   {
+    "kind": "derives-from",
+    "provenance": [
+     {
+      "anchor": "## 4. Step one — a lie is a gapped locator `[P]`",
+      "commit": "c82faf80",
+      "date": "2026-08-25",
+      "file": "THE_PROOF.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.folded_times_squarefree",
+    "verified_how": "iterating the one-level split"
+   },
+   {
+    "fence": "the October framework's one-level descent F_E = F_{-P}(X^2) F_U(X) is one step of this tree; nothing about witnesses is deduced here",
+    "kind": "kin",
+    "to": "M.polyphase_descent"
+   }
+  ],
+  "expr": "V_T(X) = prod_b D_{U_b}(X^{2^b}),  U_b pair-free at each level b,  mass numeral m = sum_b 2^b |U_b|",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "every T subset mu_n, n = 2^k: iterate the one-level split (fully paired cells times a square-free unpaired part) down the binary tree of the involutions x -> -x. THE_PROOF 4 and THE_DIGITAL_PROOF item 1 ('a lie is a tree'); terminal-lean proves one level (Chain/Stratum.gen_carry)",
+  "kind": "IDENTITY",
+  "payoff": "a disagreement set IS its carry tree: every later step of THE_PROOF reads this factorization",
+  "provenance": [
+   {
+    "anchor": "## 4. Step one — a lie is a gapped locator `[P]`",
+    "commit": "c82faf80",
+    "date": "2026-08-25",
+    "file": "THE_PROOF.md"
+   },
+   {
+    "anchor": "**1 · A lie is a tree.**",
+    "commit": "8e75270a",
+    "date": "2026-08-25",
+    "file": "THE_DIGITAL_PROOF.md"
+   },
+   {
+    "anchor": "theorem gen_carry",
+    "commit": "5027816e",
+    "date": "2026-08-25",
+    "file": "terminal-lean/TerminalLean/Chain/Stratum.lean"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "U_b": {
+    "role": "the pair-free carry word at tree level b"
+   },
+   "V_T": {
+    "role": "the locator of the disagreement set T"
+   },
+   "m": {
+    "range": "m = |T|",
+    "role": "mass"
+   }
+  },
+  "verified_how": "on the page (iteration of M.folded_times_squarefree); one level machine-checked in Lean (Chain/Stratum.gen_carry); the project was rebuilt from scratch on 2026-10-20 with no sorry"
+ },
+ "M.certificate_is_scalar_times_resultant_twist": {
+  "area": "chain",
+  "edges": [
+   {
+    "fence": "the same resultant, here as the twist factor of the certificate",
+    "kind": "kin",
+    "to": "M.two_determinants"
+   }
+  ],
+  "expr": "eliminating the fold's conditions pins the window to a line:  gamma = (one level-down scalar) x (twist of the carry word), the twist carrying Res(A_U, B_U) = +-prod_{i<j}(u_i + u_j)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "verified symbolically at (a, u) = (3, 3), (4, 4) only; the general elimination is asserted 'mechanical' and not written. THE_DIGITAL_PROOF item 4, superseded as presentation by THE_PROOF (R518)",
+  "kind": "EQUATION",
+  "provenance": [
+   {
+    "anchor": "**4 · The window pins: certificate = scalar × resultant twist.**",
+    "commit": "8e75270a",
+    "date": "2026-08-25",
+    "file": "THE_DIGITAL_PROOF.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "DERIV",
+  "symbols": {
+   "gamma": {
+    "role": "the certificate"
+   },
+   "u_i": {
+    "role": "carry points"
+   }
+  },
+  "verified_how": "symbolic at two strata; general case asserted"
  },
  "M.collision_law": {
   "area": "chain",
@@ -285,6 +456,75 @@
    "T": "O.T"
   },
   "verified_how": "[M] exact at the deepest strata; the dichotomy is [P+M] sharp in both directions with no dihedral collisions"
+ },
+ "M.coset_lines_pierced_iff_union_of_mu_2_floor_log_cosets": {
+  "area": "chain",
+  "edges": [],
+  "expr": "coset lines:  pierced at rung a  <=>  T is a union of mu_{2^{floor(log2 a)+1}}-cosets  (all rungs and conductors)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "AS WRITTEN in PROOF_CHAIN_PROPOSAL_20260908 L1 (rung = gap + 1, the note's own convention, its line 187). True when a is not a power of two (floor(log2 a)+1 = ceil(log2 a), E4). FALSE at a = 2^k: the pierced sets are unions of mu_{2^k}-cosets with pair-free image (E4, E6) -- at n = 16, a = 4 the four pierced sets of the coordinate line are single mu_4-cosets, none a union of mu_8-cosets",
+  "killed_by": "c5fe874a",
+  "kind": "EQUATION",
+  "provenance": [
+   {
+    "anchor": "| **L1** `(S/ℚ̄)`, coset lines |",
+    "commit": "7bae7b54",
+    "date": "2026-09-08",
+    "file": "notes/PROOF_CHAIN_PROPOSAL_20260908.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "REFUTED",
+  "status": "PROVED",
+  "superseded_by": "M.top_gap_forces_coset_union",
+  "symbols": {
+   "T": {
+    "role": "the pierced set"
+   },
+   "a": "O.rung"
+  },
+  "verified_how": "checked 2026-10-20 by exhaustive enumeration at n = 16, a = 4 against E4 and E6",
+  "why_closed": "one octave too strong at a = 2^k: E4 (THE_EXTERIOR_CHAIN, 09-16) gives mu_{2^{ceil(log2 a)}}-cosets, and the rate-1/2 coordinate census E6 exhibits pierced sets with pair-free image; checked at n = 16, a = 4"
+ },
+ "M.cyclotomic_line_piercing_is_a_gap": {
+  "area": "chain",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "K.combinatorics.a_gap_has_four_equivalent_forms_and_none_counts"
+   },
+   {
+    "fence": "the monomial-pair case of the same normal form",
+    "kind": "kin",
+    "to": "M.gapped_locator_normal_form"
+   }
+  ],
+  "expr": "for a cyclotomic line X^m E_D at rung a:  T pierces  <=>  E_{T u D} has a - 1 consecutive vanishing coefficients (a gap of length a - 1)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "cyclotomic lines only (the 09-11 audit: the gap normal form is derived only for them; general lines need the open general-line bridge). O026 116(e), 117(d); THE_COMPLETE_CHAIN 2",
+  "kind": "EQUATION",
+  "provenance": [
+   {
+    "anchor": "## 2. `(S)` over `\\barℚ`: piercing is a gap",
+    "commit": "12bafaca",
+    "date": "2026-09-07",
+    "file": "THE_COMPLETE_CHAIN.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "E_D": {
+    "role": "the cyclotomic factor of the line"
+   },
+   "a": "O.rung"
+  },
+  "verified_how": "on the page (O026 116-117)"
  },
  "M.depth_recursion": {
   "area": "chain",
@@ -504,6 +744,140 @@
   },
   "verified_how": "[P] R533; F was fitted to eight data points before this and is now derived"
  },
+ "M.gapped_locator_normal_form": {
+  "area": "chain",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "K.coding.the_gap_condition_has_a_published_name"
+   },
+   {
+    "fence": "the bridge makes the bad set the image of S -> gamma_S for every pair; this is its form for the monomial pair, where gamma_S = +-e_a",
+    "kind": "kin",
+    "to": "M.bridge_census_is_error"
+   }
+  ],
+  "expr": "monomial pair at rung a:  a rung-a failure of correlated agreement  <=>  e_1(T) = ... = e_{a-1}(T) = 0  (the gap),  certificate gamma = +-e_a(T);   rung = gap + 1, and rung 1 is always attacked (e_1 is alive at every mass)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the monomial pair, through the locator dictionary (CHAIN A9). RUNG CONVENTION: here rung = gap + 1 (THE_PROOF, THE_DIGITAL_PROOF, E4); the 09-08 proposal also uses it. For general lines the gap form is derived only for cyclotomic lines (M.cyclotomic_line_piercing_is_a_gap)",
+  "kind": "EQUATION",
+  "provenance": [
+   {
+    "anchor": "## 4. Step one — a lie is a gapped locator `[P]`",
+    "commit": "c82faf80",
+    "date": "2026-08-25",
+    "file": "THE_PROOF.md"
+   },
+   {
+    "anchor": "**2 · The challenge is a gap-window.**",
+    "commit": "8e75270a",
+    "date": "2026-08-25",
+    "file": "THE_DIGITAL_PROOF.md"
+   },
+   {
+    "anchor": "theorem binomial_line_witness",
+    "commit": "c308b798",
+    "date": "2026-08-20",
+    "file": "terminal-lean/TerminalLean/Chain/BinomialLine.lean"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "a": "O.rung",
+   "e_j": {
+    "role": "elementary symmetric functions of the disagreement set T"
+   }
+  },
+  "verified_how": "on the page; the monomial-pair witness machine-checked in Lean (Chain/BinomialLine.binomial_line_witness); the project was rebuilt from scratch on 2026-10-20 with no sorry"
+ },
+ "M.gapped_sets_are_a_linear_section": {
+  "area": "chain",
+  "edges": [
+   {
+    "fence": "the count it rewrites as a linear section",
+    "kind": "kin",
+    "to": "M.mca_bounded_by_gapped_set_count"
+   }
+  ],
+  "expr": "N(p; n, j, h) = #(L_h cap Z_n)(F_p):  L_h = V(e_1, ..., e_h), a linear subspace of the monic degree-j polynomials, and Z_n the squarefree degree-j divisors of x^n - 1 (finite etale of rank C(n, j) over Z[1/n])",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "Vieta; step 1 of the AG chain (08-13)",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "anchor": "## Step 1 — Vieta: the gap is a linear subspace  **[ID, derived]**",
+    "commit": "a5bce214",
+    "date": "2026-08-13",
+    "file": "notes/PROOFCHAIN_ag_20260813.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "L_h": {
+    "role": "the linear subspace V(e_1, ..., e_h)"
+   },
+   "Z_n": {
+    "role": "squarefree degree-j divisors of x^n - 1"
+   }
+  },
+  "verified_how": "Vieta, on the page"
+ },
+ "M.gate_sign_law_and_carry_free_corners": {
+  "area": "chain",
+  "edges": [
+   {
+    "fence": "the other two laws of the same gate",
+    "kind": "kin",
+    "to": "M.lucas_gate_runs_and_windows"
+   }
+  ],
+  "expr": "live masses are even and the sign bit C(m-2, d-1) then forces d odd (the live eliminations are exactly the odd-d ones);  a corner m = a is carry-free iff a = 2^k",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "THE_PROOF 8, the sign and corner-carry laws. NAME: not M.corner_law (the 3-adic law that leaves of size 1, 2, 4 give 3-units)",
+  "kind": "EQUATION",
+  "provenance": [
+   {
+    "anchor": "## 8. Step five — the gate: the staircase is Lucas",
+    "commit": "c82faf80",
+    "date": "2026-08-25",
+    "file": "THE_PROOF.md"
+   },
+   {
+    "anchor": "theorem sign_law",
+    "commit": "3336637e",
+    "date": "2026-08-25",
+    "file": "terminal-lean/TerminalLean/Chain/Gate.lean"
+   },
+   {
+    "anchor": "theorem corner_carry_free",
+    "commit": "3336637e",
+    "date": "2026-08-25",
+    "file": "terminal-lean/TerminalLean/Chain/Gate.lean"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "d": {
+    "role": "elimination index"
+   },
+   "m": {
+    "role": "mass"
+   }
+  },
+  "verified_how": "on the page; machine-checked in Lean (Chain/Gate.sign_law, corner_carry_free); the project was rebuilt from scratch on 2026-10-20 with no sorry"
+ },
  "M.kernel_functional_law": {
   "area": "chain",
   "expr": "a kernel support B is exactly a SMALLER-GRADE FAMILY DEGENERACY, so the kernel law is RENORMALIZATION-CLOSED",
@@ -530,6 +904,262 @@
    "e_j": "O.e_j"
   },
   "verified_how": "[P] at the first two strata; the general induction's depth bookkeeping is the single named obstacle"
+ },
+ "M.level_freeze_height_bound": {
+  "area": "chain",
+  "edges": [
+   {
+    "fence": "the same Parseval + AM-GM norm bound, used per level",
+    "kind": "kin",
+    "to": "M.accident_is_divisibility"
+   }
+  ],
+  "expr": "if ceil(h_l/2) . b > (m/4)(log2(m/2) + 2l)  then  d_l = 0  for every configuration dark to depth h",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "level l of the fold tower (m = n/2^l, h_l = floor(h/2^l), imbalance d_l in [-2^l, 2^l]^{m/2}), b = log2 p, any admissible field. Proof: distinct odd j give distinct degree-one primes dividing alpha = sum d_c zeta_m^c, so p^{ceil(h_l/2)} | N(alpha); Parseval + AM-GM bound N(alpha). 'Lemma F1' / Theorem P1 of PRIZE_ASSEMBLY (08-13)",
+  "kind": "INEQUALITY",
+  "provenance": [
+   {
+    "anchor": "## 1. Theorem P1 — the freeze flank, self-contained",
+    "commit": "7f4aca1a",
+    "date": "2026-08-13",
+    "file": "notes/PRIZE_ASSEMBLY_20260813.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "b": {
+    "role": "log2 p"
+   },
+   "d_l": {
+    "role": "level-l imbalance vector"
+   },
+   "h_l": {
+    "role": "floor(h/2^l)"
+   },
+   "l": {
+    "role": "fold level"
+   }
+  },
+  "verified_how": "on the page; constants by exact integer arithmetic (experiments/prize_assembly_20260813.py)"
+ },
+ "M.locator_dictionary": {
+  "area": "chain",
+  "edges": [
+   {
+    "fence": "the dictionary is general; the gapped normal form is its monomial-pair reading",
+    "kind": "kin",
+    "to": "M.gapped_locator_normal_form"
+   }
+  ],
+  "expr": "R_S(f) = the top a coefficients (degrees n-1, ..., n-a) of V_T(x) f^(x) mod Z_D(x):  certification is one convolution of the word with its error locator;  on the smooth domain Z_D = x^n - 1 and the convolution is cyclic",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "RS over any domain D with Z_D = prod_{d in D}(x - d) = V_S V_T; called A9 in CHAIN.md and item 9 in CHAIN_PAPER; line 2 ('ONE DICTIONARY') of THE_BEAUTIFUL_CHAIN",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "anchor": "**A9 · The locator dictionary** `[P]`",
+    "commit": "9f14d695",
+    "date": "2026-08-20",
+    "file": "CHAIN.md"
+   },
+   {
+    "anchor": "2  ONE DICTIONARY",
+    "commit": "c0eb17ec",
+    "date": "2026-08-20",
+    "file": "THE_BEAUTIFUL_CHAIN.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "R_S": {
+    "role": "the syndrome of f on S"
+   },
+   "V_T": {
+    "role": "the error locator"
+   },
+   "Z_D": {
+    "role": "the domain polynomial"
+   }
+  },
+  "verified_how": "on the page: f agrees with c on S <=> V_S | (f^ - c) <=> V_T f^ = V_T c mod Z_D, two lines"
+ },
+ "M.lucas_gate_runs_and_windows": {
+  "area": "chain",
+  "edges": [
+   {
+    "kind": "uses",
+    "to": "C.lucas"
+   },
+   {
+    "fence": "the alive bits are the digital theorem's C(m - 1, j - 1) read along a window",
+    "kind": "kin",
+    "to": "M.digital_theorem"
+   }
+  ],
+  "expr": "alive readouts at mass m are the odd entries of Pascal row m - 1, in runs of length EXACTLY 2^{v_2(m)};  the rung-a window (gap + certificate) is fully alive  <=>  2^{ceil(log2 a)} | m",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "THE_PROOF 8 ('the gate'), the row and window laws. THE_PROOF's 'union-domination' clause in the same section is not part of this node (it rides measured entry factors)",
+  "kind": "EQUATION",
+  "provenance": [
+   {
+    "anchor": "## 8. Step five — the gate: the staircase is Lucas",
+    "commit": "c82faf80",
+    "date": "2026-08-25",
+    "file": "THE_PROOF.md"
+   },
+   {
+    "anchor": "theorem run_law",
+    "commit": "93ed32d5",
+    "date": "2026-08-25",
+    "file": "terminal-lean/TerminalLean/Chain/Gate.lean"
+   },
+   {
+    "anchor": "theorem window_law",
+    "commit": "93ed32d5",
+    "date": "2026-08-25",
+    "file": "terminal-lean/TerminalLean/Chain/Gate.lean"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "a": "O.rung",
+   "m": {
+    "role": "mass"
+   }
+  },
+  "verified_how": "three-line arithmetic (Lucas); machine-checked in Lean (Chain/Gate.run_law, window_law); the project was rebuilt from scratch on 2026-10-20 with no sorry"
+ },
+ "M.mca_bounded_by_gapped_set_count": {
+  "area": "chain",
+  "edges": [
+   {
+    "fence": "the bridge (08-25) is the exact per-line equality; this is the earlier upper bound through the model case",
+    "kind": "kin",
+    "to": "M.bridge_census_is_error"
+   }
+  ],
+  "expr": "eps(delta) <= max_j N(p; n, j, h) . poly(n),   N(p; n, j, h) = #{A subset mu_n : |A| = j, e_1(A) = ... = e_h(A) = 0 over F_p}",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "by the tube reduction (DELTA_SANDWICH step 1): translate the line so the model case is f_1 = x^j; the poly(n) counts the lines realising one agreement set (PRIZE_SYSTEMATIZATION N4). Called T1 in the elementary chain and step 0 in the AG chain (08-13)",
+  "kind": "INEQUALITY",
+  "provenance": [
+   {
+    "anchor": "## Step 0 — MCA is a fibre count  **[PROVEN]**",
+    "commit": "a5bce214",
+    "date": "2026-08-13",
+    "file": "notes/PROOFCHAIN_ag_20260813.md"
+   },
+   {
+    "anchor": "──T1──►",
+    "commit": "a5bce214",
+    "date": "2026-08-13",
+    "file": "notes/PROOFCHAIN_elementary_20260813.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "N(p;n,j,h)": {
+    "role": "number of j-sets with a gap of length h over F_p"
+   },
+   "h": {
+    "role": "gap length"
+   }
+  },
+  "verified_how": "stated as proven in both 08-13 chains, citing DELTA_SANDWICH step 1"
+ },
+ "M.piercing_is_a_spectral_window_match": {
+  "area": "chain",
+  "edges": [
+   {
+    "fence": "the next link: a spectral hole forces a period",
+    "kind": "kin",
+    "to": "M.spectral_gap_theorem_on_a_cyclic_two_group"
+   }
+  ],
+  "expr": "T pierced  <=>  the Fourier transform of 1_T matches a prescribed function on a window of L = d - 1 consecutive frequencies, modulo r <= d - a free points",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "the star through x^k only (O026 133(a)); link 4 of THE_TERNARY_CHAIN (09-16)",
+  "kind": "EQUATION",
+  "provenance": [
+   {
+    "anchor": "| 4 | `T` pierced ⟺",
+    "commit": "a553f689",
+    "date": "2026-09-16",
+    "file": "notes/THE_TERNARY_CHAIN_20260916.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "L": {
+    "range": "L = d - 1",
+    "role": "window length"
+   },
+   "r": {
+    "range": "r <= d - a",
+    "role": "free points"
+   }
+  },
+  "verified_how": "on the page (O026 133(a))"
+ },
+ "M.pigeonhole_accidents_above_the_freeze_flank": {
+  "area": "chain",
+  "edges": [
+   {
+    "fence": "the matching lower side: P1 freezes a level, P4 shows the next level cannot be frozen",
+    "kind": "kin",
+    "to": "M.level_freeze_height_bound"
+   }
+  ],
+  "expr": "if (m/2) log2(2^{l+1} + 1) > ceil(h_l/2) . b  then a NONZERO admissible imbalance d_l meeting all its odd demands exists, for every admissible field",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "Theorem P4 of PRIZE_ASSEMBLY (08-13): at (rho, b) = (1/2, 255) the flank is sharp against pigeonhole to one bit, so no per-level rigidity argument closes the strip",
+  "kind": "INEQUALITY",
+  "provenance": [
+   {
+    "anchor": "## 2. Theorem P4 — irreducibility: the strip cannot be closed pointwise",
+    "commit": "7f4aca1a",
+    "date": "2026-08-13",
+    "file": "notes/PRIZE_ASSEMBLY_20260813.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "b": {
+    "role": "log2 p"
+   },
+   "d_l": {
+    "role": "level-l imbalance vector"
+   },
+   "l": {
+    "role": "fold level"
+   }
+  },
+  "verified_how": "pigeonhole on the syndrome map; exact constants in the script"
  },
  "M.powers_cost_log_l": {
   "area": "chain",
@@ -683,6 +1313,18 @@
     "commit": "d4484d1",
     "date": "2026-08-25",
     "file": "SYNTHESIS_SESSION_470_516_20260825.md"
+   },
+   {
+    "anchor": "theorem slack_renormalization",
+    "commit": "181f03c8",
+    "date": "2026-08-25",
+    "file": "terminal-lean/TerminalLean/Chain/Slack.lean"
+   },
+   {
+    "anchor": "theorem corner_coset",
+    "commit": "93ed32d5",
+    "date": "2026-08-25",
+    "file": "terminal-lean/TerminalLean/Chain/Corner.lean"
    }
   ],
   "read_depth": "NOTE",
@@ -778,6 +1420,12 @@
     "commit": "d4484d1",
     "date": "2026-08-25",
     "file": "SYNTHESIS_SESSION_470_516_20260825.md"
+   },
+   {
+    "anchor": "theorem free_payment_eq_carry",
+    "commit": "181f03c8",
+    "date": "2026-08-25",
+    "file": "terminal-lean/TerminalLean/Chain/Slack.lean"
    }
   ],
   "read_depth": "NOTE",
@@ -799,6 +1447,52 @@
    }
   },
   "verified_how": "[P] R515, computed; the general case is the same two lines"
+ },
+ "M.subtraction_lemma": {
+  "area": "chain",
+  "edges": [
+   {
+    "kind": "uses",
+    "to": "C.subtraction"
+   },
+   {
+    "fence": "A7's 'MCA is an image count' is the rank-1 clause of the bridge",
+    "kind": "kin",
+    "to": "M.bridge_census_is_error"
+   }
+  ],
+  "expr": "if two distinct members of a line agree with C on one set S, the pair agrees on S;  hence cert : Wit_s(f_1, f_2) -> F is a partial FUNCTION and Bad_s = im(cert)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "any linear code, any line. CHAIN A6 ('the only lemma') and A7; line 1 ('ONE LEMMA') of THE_BEAUTIFUL_CHAIN",
+  "kind": "EQUATION",
+  "provenance": [
+   {
+    "anchor": "**A6 · Subtraction — the only lemma** `[P]`",
+    "commit": "9f14d695",
+    "date": "2026-08-20",
+    "file": "CHAIN.md"
+   },
+   {
+    "anchor": "1  ONE LEMMA",
+    "commit": "c0eb17ec",
+    "date": "2026-08-20",
+    "file": "THE_BEAUTIFUL_CHAIN.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "Bad_s": {
+    "role": "the bad parameters at agreement s"
+   },
+   "cert": {
+    "role": "the certificate map"
+   }
+  },
+  "verified_how": "on the page (part1 lem:two-members)"
  },
  "M.telescoping_unique_decoding": {
   "area": "chain",
@@ -917,6 +1611,70 @@
    "e_j": "O.e_j"
   },
   "verified_how": "[P] an identity"
+ },
+ "M.top_gap_forces_coset_union": {
+  "area": "chain",
+  "edges": [
+   {
+    "kind": "specializes",
+    "provenance": [
+     {
+      "anchor": "**(E4) THE DESCENT THEOREM.**",
+      "commit": "c5fe874a",
+      "date": "2026-09-16",
+      "file": "notes/THE_EXTERIOR_CHAIN_20260916.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.orthocentre_window_theorem",
+    "verified_how": "take d = 0 in the window theorem"
+   },
+   {
+    "kind": "about",
+    "to": "K.coding.e4_needs_a_characteristic_zero_input"
+   },
+   {
+    "fence": "the crystal is the a = 2 count C(n/2, n/4 - 1) at rate 1/2",
+    "kind": "kin",
+    "to": "M.crystal_count"
+   }
+  ],
+  "expr": "over Qbar:  e_1(T) = ... = e_{a-1}(T) = 0  <=>  T is a disjoint union of mu_{2^L}-cosets,  L = ceil(log2 a);  so 2^L | t, e_a(T) = 0 unless 2^L | a, and the j-sets with that gap number C(n/2^L, j/2^L)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "CHARACTERISTIC 0 (false over F_97 and F_193: K.coding.e4_needs_a_characteristic_zero_input). The d = 0 case of the orthocentre window theorem. Names: 'Theorem A' of STEP_char0 / the AG chain (08-13, with M = 2^{ceil(log2(h+1))}, h = a - 1), 'E4, the descent theorem' of THE_EXTERIOR_CHAIN (09-16). It is NS1003 65's gap theorem made one octave sharp on the top window",
+  "kind": "EQUATION",
+  "provenance": [
+   {
+    "anchor": "**(E4) THE DESCENT THEOREM.**",
+    "commit": "c5fe874a",
+    "date": "2026-09-16",
+    "file": "notes/THE_EXTERIOR_CHAIN_20260916.md"
+   },
+   {
+    "anchor": "## Step 2 — characteristic 0: the intersection is the crystal  **[PROVEN]**",
+    "commit": "a5bce214",
+    "date": "2026-08-13",
+    "file": "notes/PROOFCHAIN_ag_20260813.md"
+   },
+   {
+    "anchor": "| `ker Φ = crystal` over `ℚ` | Theorem A, one identity |",
+    "commit": "a5bce214",
+    "date": "2026-08-13",
+    "file": "notes/CHAIN_entropy_energy_geometry_20260813.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "a": "O.rung",
+   "t": {
+    "role": "|T|"
+   }
+  },
+  "verified_how": "[P] with exhaustive checks over all (t, a) at n = 8, 16 (harness) and n = 32 (scratch run), zero mismatches"
  },
  "M.transport_isometry": {
   "area": "chain",

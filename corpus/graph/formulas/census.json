@@ -586,6 +586,12 @@
     "commit": "e4fe7e9",
     "date": "2026-08-23",
     "file": "notes/PRIZE_PROOF_ROUND461_20260823.md"
+   },
+   {
+    "anchor": "4  ONE COLLAPSE",
+    "commit": "c0eb17ec",
+    "date": "2026-08-20",
+    "file": "THE_BEAUTIFUL_CHAIN.md"
    }
   ],
   "read_depth": "NOTE",
@@ -621,6 +627,74 @@
    "condensate": "O.condensate"
   },
   "verified_how": "measured across the moment ladder r = 2..5, with the tail suppressed more than the variance"
+ },
+ "M.coordinate_line_census_at_rate_half": {
+  "area": "census",
+  "edges": [
+   {
+    "kind": "generalizes",
+    "provenance": [
+     {
+      "anchor": "**(E6) THE RATE-1/2 CENSUS THEOREM.**",
+      "commit": "c5fe874a",
+      "date": "2026-09-16",
+      "file": "notes/THE_EXTERIOR_CHAIN_20260916.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.ladder_count",
+    "verified_how": "at a = 2 the census is (3^{n/4} - 1)/2"
+   },
+   {
+    "kind": "derives-from",
+    "provenance": [
+     {
+      "anchor": "**(E6) THE RATE-1/2 CENSUS THEOREM.**",
+      "commit": "c5fe874a",
+      "date": "2026-09-16",
+      "file": "notes/THE_EXTERIOR_CHAIN_20260916.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.top_gap_forces_coset_union",
+    "verified_how": "descend by E4, then count pair-free images"
+   },
+   {
+    "fence": "the same line at the named prime",
+    "kind": "kin",
+    "to": "M.conjugacy_lever_coordinate_line"
+   }
+  ],
+  "expr": "n = 2^k, rate 1/2, coordinate line X^a, t = n/2 - a:   census(n, a) = (3^{n/(2a)} - 1)/2 if a is a power of two, and 0 otherwise",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "characteristic 0 (the exhaustive char-0 census). After the descent a certificate is a pair-free subset of mu_{n/a} (three states per antipodal pair; the -1 and /2 are the parity split); a odd forces t odd and e_1(T) = 0 forces |T| even. So census(2^20, 8193) = 0: nothing pierces the coordinate line at the prize in characteristic 0 (at r the conjugacy lever certifies it from rung 39 088). 'E6' of THE_EXTERIOR_CHAIN (09-16)",
+  "kind": "EQUATION",
+  "provenance": [
+   {
+    "anchor": "**(E6) THE RATE-1/2 CENSUS THEOREM.**",
+    "commit": "c5fe874a",
+    "date": "2026-09-16",
+    "file": "notes/THE_EXTERIOR_CHAIN_20260916.md"
+   },
+   {
+    "anchor": "> **`a*` is not a power of two, so `census(2^20, 8193) = 0`",
+    "commit": "c5fe874a",
+    "date": "2026-09-16",
+    "file": "notes/THE_EXTERIOR_CHAIN_20260916.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "a": "O.rung",
+   "n": {
+    "role": "domain size, a power of two"
+   }
+  },
+  "verified_how": "[P][T]: reproduces the exhaustive characteristic-zero census at every rung of n = 4, 8, 16"
  },
  "M.critical_line_occupancy_one": {
   "area": "census",
@@ -1000,6 +1074,12 @@
     "commit": "5940b46d",
     "date": "2026-08-20",
     "file": "notes/PRIZE_PROOF_ROUND429_20260820.md"
+   },
+   {
+    "anchor": "## 1. Factor off pairs  **[ELEM]**",
+    "commit": "a5bce214",
+    "date": "2026-08-13",
+    "file": "notes/PROOFCHAIN_elementary_20260813.md"
    }
   ],
   "read_depth": "NOTE",
@@ -1051,6 +1131,53 @@
    }
   },
   "verified_how": "rates 1/2 and 1/4 census-limited (~262, ~313); 1/8 and 1/16 attack-limited (323), where the ceiling is PROVED rather than measured"
+ },
+ "M.free_image_law": {
+  "area": "census",
+  "edges": [
+   {
+    "fence": "the building telescope; this is the verifying (root-side) one",
+    "kind": "kin",
+    "to": "M.family_telescope"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "7dba3a7f",
+    "file": "notes/PRIZE_PROOF_ROUND464_20260823.md",
+    "kind": "COMPUTATION",
+    "measures": "the free level image J_i(M, p) at M = 4, 8, 16, 32 (the last over all 565 722 720 subsets)",
+    "null": "no law; J could track the crystal",
+    "scale": "M <= 32",
+    "verdict": "J = 4, 20, 2004, 66 581 060; ratio to 2^M/(2M) = 2.00, 1.25, 0.979, 0.992"
+   }
+  ],
+  "expr": "J(M) := #{e_i(P) : P subset mu_M, |P| = p} at the crystal pencil  ~  2^M/(2M)  (within 2% at M = 16, 32), so J/crystal ~ 0.63/sqrt M",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "a FIT to four exact points (M = 4, 8, 16, 32). THE_BEAUTIFUL_CHAIN line 8 tags it [P]; its source (R464) and R472 / PRIZE_STATUS 08-24 keep it [M]",
+  "kind": "ASYMPTOTIC",
+  "provenance": [
+   {
+    "anchor": "### `J(M) ≈ 2^M/(2M)`",
+    "commit": "7dba3a7f",
+    "date": "2026-08-23",
+    "file": "notes/PRIZE_PROOF_ROUND464_20260823.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "MEASURED",
+  "symbols": {
+   "J(M)": {
+    "role": "the free level image at level M"
+   },
+   "M": {
+    "role": "level, a power of two"
+   }
+  },
+  "verified_how": "four exact computations; the law is fitted"
  },
  "M.graham_sloane_window": {
   "area": "census",

@@ -2585,6 +2585,12 @@
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "SAFETY.md"
+   },
+   {
+    "anchor": "## 5. THE SAFETY CRITERION `[P]` — safety is one forcing",
+    "commit": "9d600788",
+    "date": "2026-09-01",
+    "file": "SAFETY_CHAIN.md"
    }
   ],
   "read_depth": "NOTE",

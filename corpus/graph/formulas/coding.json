@@ -1,4 +1,45 @@
 {
+ "M.cell_closed_injection_bound": {
+  "area": "coding",
+  "edges": [
+   {
+    "fence": "the bound is the crystal",
+    "kind": "kin",
+    "to": "M.crystal_count"
+   },
+   {
+    "fence": "the other rigidity statement of the same section",
+    "kind": "kin",
+    "to": "M.movable"
+   }
+  ],
+  "expr": "for a line with no correlated agreement:  #{gamma bad via a cell-closed witness} <= C(n/2, kappa/2 + 1)  (the crystal)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "on a cell-closed witness the annihilator of C|_S is spanned by two divided differences, so a bad gamma is unique unless all four functionals vanish -- correlated agreement, the other horn. LANDING_DIGITAL 9",
+  "kind": "INEQUALITY",
+  "provenance": [
+   {
+    "anchor": "## 9. Rigidity [P; verified `n = 16`]",
+    "commit": "c3d7995a",
+    "date": "2026-08-20",
+    "file": "LANDING_DIGITAL.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "kappa": {
+    "role": "code dimension"
+   },
+   "n": {
+    "role": "domain size"
+   }
+  },
+  "verified_how": "on the page; verified at n = 16"
+ },
  "M.five_set_identity": {
   "area": "coding",
   "expr": "A_{F\\x} - x*B_{F\\x} = B_F  for any five points F and x in F  (A, B = even/odd parts of the locator; B_F = Y^2 + e_2(F) Y + e_4(F))",
@@ -83,6 +124,119 @@
   },
   "verified_how": "Exhaustive over all 2^n subsets at n = 8 and n = 16; 0 sets below the certificate at any attained gap length. Scratch run explore192.py, recorded in the note."
  },
+ "M.list_agreement_is_a_divisor_on_a_hyperplane": {
+  "area": "coding",
+  "edges": [
+   {
+    "fence": "the MCA-side count as a linear section (08-13); this is the list side (08-10)",
+    "kind": "kin",
+    "to": "M.gapped_sets_are_a_linear_section"
+   }
+  ],
+  "expr": "w agrees with f on A (|A| = k'+1)  <=>  e_A(f) = (1/u) sum_{x in mu_u} f(x) x V^_B(x) = 0  <=>  [z^{b+1}] C(z) Lambda_B(z) = 0:  one linear equation in the coefficients of the squarefree divisor Lambda_B of z^u - 1 (B the complement), syndromes only",
+  "holds_in": [
+   "G.general"
+  ],
+  "holds_when": "RS[F_p, mu_u, k'], b = u - k' - 1; the five-link compression chain of ORCH_the_elementary_chain (08-10). The naive bound N(c) <= 2^128 on one hyperplane was falsified the same hour (a weight-1 error puts ~2^250 subsets on it); the repaired object is the stratified count",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "anchor": "## 1. THE COMPRESSION CHAIN — five links, each elementary",
+    "commit": "7e3e6fe7",
+    "date": "2026-08-10",
+    "file": "notes/ORCH_the_elementary_chain.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "Lambda_B": {
+    "role": "the error locator of the complement B"
+   },
+   "e_A(f)": {
+    "role": "the top Lagrange coefficient of f on A"
+   }
+  },
+  "verified_how": "machine-verified 200/200 at u = 8, p = 17"
+ },
+ "M.locator_correspondence_list_is_a_fibre": {
+  "area": "coding",
+  "edges": [
+   {
+    "fence": "the same correspondence, read as one linear equation per agreement set",
+    "kind": "kin",
+    "to": "M.list_agreement_is_a_divisor_on_a_hyperplane"
+   }
+  ],
+  "expr": "Lambda_max(m) = max_z X_z  and  X_z = |Lambda(f_z, delta)| EXACTLY:  fixing E_w(M) = z fixes the top w locator coefficients, the message R = sigma_M - T agrees with f = -T on exactly M, and no degree-<m message agrees on more than m points",
+  "holds_in": [
+   "G.general"
+  ],
+  "holds_when": "domain-agnostic (any finite domain); the list side. Step 1 of the July conditional chain",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "anchor": "| 1 | **Locator correspondence.**",
+    "commit": "d4fbf49a",
+    "date": "2026-07-21",
+    "file": "notes/conditional_chain.md"
+   },
+   {
+    "anchor": "theorem locator_agreement_eq",
+    "commit": "ef326137",
+    "date": "2026-07-19",
+    "file": "Proxigap/Locator.lean"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "E_w": {
+    "role": "the top-w symmetric data of an m-set"
+   },
+   "X_z": {
+    "role": "the fibre of E_w over z"
+   }
+  },
+  "verified_how": "machine-checked in Lean (Proxigap/Locator.lean); the project was rebuilt from scratch on 2026-10-20 with no sorry"
+ },
+ "M.mca_lower_half_from_dg25": {
+  "area": "coding",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "L.dg25_random_words"
+   }
+  ],
+  "expr": "for every delta > 1 - rho - H(rho)/log2|F|:  eps_mca >= eps_ca > 2^{-128}  ([DG25] Lemma 4.20 + the annealed volume, Bonferroni tight)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "assembled from a published lemma and two banked computations; the crossing h* = 0.0039066 vs 1/256 carries a [verify] flag. Consistent with today's answer point (delta* = 0.49219 < 0.49609)",
+  "kind": "INEQUALITY",
+  "provenance": [
+   {
+    "anchor": "## 2. THE MCA LOWER HALF IS ALREADY PROVABLE — Lemma 4.20 closes it",
+    "commit": "a6bbacde",
+    "date": "2026-08-10",
+    "file": "notes/ORCH_the_proof_architecture.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "DERIV",
+  "symbols": {
+   "H": {
+    "role": "binary entropy"
+   },
+   "delta": {
+    "role": "radius"
+   }
+  },
+  "verified_how": "assembled on the page; one constant flagged [verify]"
+ },
  "M.parity_imbalance_rectangle": {
   "area": "coding",
   "evidence": [
@@ -147,6 +301,63 @@
    }
   },
   "verified_how": "Proved in the note in four lines. The exhibited counterexamples: 13 of 13 cells at h = 16, 32, 64 produce a pair-free S and a polynomial H of degree q &lt; |S| with H(0) nonzero for which E_S . H is lacunary at the forbidden width. Harness experiments/ns1003cr_toe_refuted.py (3 s), full write-up notes/TOE_REFUTED_20260911.md, banked in the same commit."
+ },
+ "M.product_word_attack": {
+  "area": "coding",
+  "edges": [
+   {
+    "fence": "both are explicit two-term constructions; this one (08-20) attacks rung 2 with the product word, THE_PROOF's (08-25) the answer rung with spread numerals",
+    "kind": "kin",
+    "to": "M.monomial_attack"
+   },
+   {
+    "fence": "this is the attack that puts capacity at rung >= 2",
+    "kind": "kin",
+    "to": "M.answer_point_rung"
+   }
+  ],
+  "expr": "w = x^{n-1} + x^kappa has |Lambda(C, delta, w)| = C(n, s)/n EXACTLY at threshold s = kappa + 1 (equivariance of the product map);  its quotient line f_1 = w/(x - z), f_2 = 1/(x - z), z off the domain, has no correlated agreement and one bad challenge -q(z) per list element.  If C(n, kappa+1)/n > 2^{A+1} and E >= log2 kappa + 2 then delta*_mca, delta*_list <= 1 - (kappa+2)/n",
+  "holds_in": [
+   "G.general",
+   "G.smooth"
+  ],
+  "holds_when": "unconditional; every rate; every field containing mu_n. Called 'Theorem A' in CHAIN C6 and CHAIN_PAPER item 66 (not the other Theorems A: see K.method.two_results_are_called_theorem_A). At (n, rho) = (256, 1/2): C(256,129)/256 = 2^{243.66}, the list attack of THE_ANSWERS (08-16)",
+  "kind": "INEQUALITY",
+  "provenance": [
+   {
+    "anchor": "**C6 · Theorem A — the attack** `[P]`",
+    "commit": "9f14d695",
+    "date": "2026-08-20",
+    "file": "CHAIN.md"
+   },
+   {
+    "anchor": "**66 · Theorem A (the attack).**",
+    "commit": "3314cf88",
+    "date": "2026-08-23",
+    "file": "CHAIN_PAPER.md"
+   },
+   {
+    "anchor": "**Attack side (`δ > 126/256`): PROVED.**",
+    "commit": "65d41199",
+    "date": "2026-08-16",
+    "file": "THE_ANSWERS.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "A": {
+    "role": "allowance in bits"
+   },
+   "kappa": {
+    "role": "code dimension"
+   },
+   "s": {
+    "role": "agreement threshold"
+   }
+  },
+  "verified_how": "on the page (part3 thm:listattack, thm:mcaattack); 715 list elements verified at n = 16 (THE_ANSWERS)"
  },
  "M.reflection_twist_line": {
   "area": "coding",

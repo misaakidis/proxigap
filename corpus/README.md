@@ -7,19 +7,19 @@ October notes: the radix-2 framework, places, Kummer, fold-clock and closing-pro
 
 | | |
 |---|---|
-| **claims** | 502 — one per *finding*, ≤3 sentences |
-| **formulas** | 1148 identities, equations and relations, fine-grained |
+| **claims** | 505 — one per *finding*, ≤3 sentences |
+| **formulas** | 1207 identities, equations and relations, fine-grained |
 | **derivation steps** | 473, each with its own provenance and standing |
 | **objects / concepts / domains / regimes** | 71 / 162 / 12 / 5 |
 | **bridges** | 46 cross-domain links |
 | **questions** | 76 open obligations, each with what would settle it |
 | **literature** | 100 reviews, indexed by subject |
-| **closed** | 114 refuted / superseded / terminal, each with its killing commit |
+| **closed** | 115 refuted / superseded / terminal, each with its killing commit |
 | **quarantined** | 8 items awaiting adjudication (one is a live challenge to the answer point) |
 
 **The chain atlas** (`views/CHAIN_ATLAS.md`, MCP `chains` / `chain_step`) holds the repository's proof
 chains as written, compiled against the graph, with every parallel route and closed attempt per step:
-39 chains from 2026-07-21 to 10-18, 292 steps, 29 `same_statement` clusters. Each step is compiled to
+39 chains from 2026-07-21 to 10-18, 292 steps, 29 `same_statement` clusters; every step the chains prove has a node (banked 2026-10-20). Each step is compiled to
 PROVED, LEAN (machine-checked; the Lean projects were rebuilt to check), CONDITIONAL, ASSUMED,
 UNBANKED (proved in its note, no corpus node), OPEN or BROKEN (rests on, or is refuted by, the graph).
 

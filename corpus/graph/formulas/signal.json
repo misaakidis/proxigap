@@ -1,0 +1,44 @@
+{
+ "M.uncertainty_equality_cases_are_combs": {
+  "area": "signal",
+  "edges": [
+   {
+    "fence": "combs are the coset-aligned objects L3 wants large lists to be",
+    "kind": "kin",
+    "to": "M.clique_agreement_is_row_agreement"
+   }
+  ],
+  "expr": "Donoho-Stark on Z/N: |supp f| . |supp f^| >= N, with equality for single points and additive characters (combs)",
+  "holds_in": [
+   "G.general"
+  ],
+  "holds_when": "the equality cases; the stability version over Z/2^a that the 08-10 architecture's L3 wants is NOT proved",
+  "kind": "INEQUALITY",
+  "provenance": [
+   {
+    "anchor": "**L3 — THE ALIGNMENT THEOREM (A1): large lists are crystals**",
+    "commit": "a6bbacde",
+    "date": "2026-08-10",
+    "file": "notes/ORCH_the_proof_architecture.md"
+   },
+   {
+    "anchor": "theorem uncertainty_eq_of_addChar",
+    "commit": "9d72a24f",
+    "date": "2026-07-29",
+    "file": "Proxigap/Domain/Uncertainty.lean"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "f": {
+    "role": "a nonzero function on Z/N"
+   },
+   "f^": {
+    "role": "its DFT"
+   }
+  },
+  "verified_how": "machine-checked in Lean (Proxigap/Domain/Uncertainty.lean); the project was rebuilt from scratch on 2026-10-20 with no sorry"
+ }
+}

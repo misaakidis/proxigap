@@ -771,6 +771,42 @@
   },
   "verified_how": "Proved from the fold's coefficient identity; F4 checks 728 corner cells. Harness experiments/ns1003dg_fold.py, banked in the same commit."
  },
+ "M.coset_cosine_product_collapses": {
+  "area": "cyclotomic",
+  "edges": [
+   {
+    "fence": "Lam-Leung at a prime power, read through cosines",
+    "kind": "kin",
+    "to": "M.balance_theorem_prime_power_polygon"
+   }
+  ],
+  "expr": "prod_{r<m} 2cos(psi + r pi/m) = 2cos(m psi + (m-1) pi/2):  a coset's cosine product is a single sinusoid, so its mean is zero;  at H = 2^k every collapsing coset family contains the quadrature pair that fold-injectivity forbids",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "Y7 of THE_SYMBOLIC_CHAIN (09-17): the trigonometric face of Lam-Leung at p = 2",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "anchor": "## Y7 — the coset collapse, and why it has no input at a two-power conductor `[P]`",
+    "commit": "61a9e11e",
+    "date": "2026-09-17",
+    "file": "notes/THE_SYMBOLIC_CHAIN_20260917.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "m": {
+    "role": "the coset size"
+   },
+   "psi": {
+    "role": "phase"
+   }
+  },
+  "verified_how": "verified m = 1..8; the parity claim verified at H = 6, 8, 10, 12, 16, 24, 32"
+ },
  "M.crystalline_parity_split": {
   "area": "cyclotomic",
   "edges": [
@@ -1507,6 +1543,42 @@
   },
   "verified_how": "experiments/ns1003ex_klein.py: 0 violations over 9632 self-conjugate sets at (h,J) = (8,2), (8,4), (16,2), (16,4); the underlying identity sigma(U) = m - h verified on all 3552 self-conjugate sets; the refinement, that C(2J,J) = 2 M_O2 mod 4 on the rt-fixed orbit so s_2(J) pins that parity exactly, verified on 73 cases."
  },
+ "M.kronecker_flat_units_are_roots_of_unity": {
+  "area": "cyclotomic",
+  "edges": [
+   {
+    "kind": "uses",
+    "to": "C.kronecker_endgame"
+   },
+   {
+    "kind": "about",
+    "to": "K.coding.endgame_kills_have_one_shape"
+   }
+  ],
+  "expr": "an algebraic integer all of whose conjugates have modulus <= 1 is 0 or a root of unity;  so the only units of Z[zeta] flat at every archimedean place are roots of unity, and the symmetries of the problem are exactly its valuation-neutral moves",
+  "holds_in": [
+   "G.general"
+  ],
+  "holds_when": "Kronecker's theorem (classical); line 7 ('ONE IMPOSSIBILITY') of THE_BEAUTIFUL_CHAIN reads it as 'binding is the product formula'",
+  "kind": "EQUATION",
+  "provenance": [
+   {
+    "anchor": "7  ONE IMPOSSIBILITY",
+    "commit": "c0eb17ec",
+    "date": "2026-08-20",
+    "file": "THE_BEAUTIFUL_CHAIN.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "THM",
+  "symbols": {
+   "alpha": {
+    "role": "an algebraic integer"
+   }
+  },
+  "verified_how": "classical theorem, cited"
+ },
  "M.master_equation_for_every_record": {
   "area": "cyclotomic",
   "expr": "e_j(T) = (-1)^j sum_{F subset F_0} 2^{|F|} zeta^{sum F} Delta_{W_0 union F}[x^{|W_0|-2} Lambda_j],   Lambda_j(x) = sum_{t &lt;= j} (-1)^t zeta^{C(t,2)} [h;t]_zeta x^{j+1-t}",
@@ -1899,6 +1971,51 @@
   },
   "verified_how": "experiments/ns1003fv_derivation.py (PASS V9, part of V1-V10, 150 s, stdlib, exact integer arithmetic): v(T) = 2 min(v_h alpha, v_h beta) at every conductor tested; v_h(alpha) = 15h/8 - 5 exact at h = 64, 128, 256, 512, 1024; v_h(beta) = 13h/8 - 6 exact at h = 256, 512, 1024; beta binding at all five."
  },
+ "M.root_of_unity_differences_have_two_power_norm": {
+  "area": "cyclotomic",
+  "edges": [
+   {
+    "kind": "implies",
+    "provenance": [
+     {
+      "anchor": "## 3. Why 2-power domains: the Vandermonde is a unit away from 2 **[P]**",
+      "commit": "30b64c1d",
+      "date": "2026-08-11",
+      "file": "notes/ORCH_the_proof_from_the_book.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.good_reduction_away_from_2",
+    "verified_how": "a discriminant is a product of root differences, so its norm is a power of 2"
+   }
+  ],
+  "expr": "for 2-power roots of unity, omega^a - omega^b = omega^b(zeta^m - 1) and N(zeta^m - 1) is a power of 2;  so every Lagrange / Forney denominator on mu_{2^kappa} is a unit at every odd prime and the interpolation calculus is integral away from 2",
+  "holds_in": [
+   "G.general"
+  ],
+  "holds_when": "the 2-power cyclotomic field is ramified only at 2. ORCH_the_proof_from_the_book 3 (08-11): 'why the prize specifies smooth 2-power cosets'",
+  "kind": "EQUATION",
+  "provenance": [
+   {
+    "anchor": "## 3. Why 2-power domains: the Vandermonde is a unit away from 2 **[P]**",
+    "commit": "30b64c1d",
+    "date": "2026-08-11",
+    "file": "notes/ORCH_the_proof_from_the_book.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "N": {
+    "role": "the field norm"
+   },
+   "omega": {
+    "role": "a 2-power root of unity"
+   }
+  },
+  "verified_how": "classical; verified exhaustively at u = 8, 16, 32, every m"
+ },
  "M.runner_up_descent_inequality": {
   "area": "cyclotomic",
   "edges": [
@@ -2220,6 +2337,52 @@
   },
   "verified_how": "Proved in five lines; checked on all 65 536 zero-one functions at n = 16, every window, and samples at n = 32. Harness experiments/ns1003ai_gap_theorem.py. The campaign's earlier gap theorem is the special case of an indicator function in the top window."
  },
+ "M.spectral_gap_theorem_on_a_cyclic_two_group": {
+  "area": "cyclotomic",
+  "edges": [
+   {
+    "fence": "E4 is the top-window case made one octave sharper (09-16)",
+    "kind": "kin",
+    "to": "M.top_gap_forces_coset_union"
+   },
+   {
+    "kind": "uses",
+    "to": "C.galois_fixed_field"
+   }
+  ],
+  "expr": "f : Z/n -> Q, n = 2^m:  (i) f^(i) = 0 => f^(bi) = 0 for every odd b (shell closure);  (ii) if f^ vanishes on a consecutive nonzero frequencies anywhere, f has period n/2^{floor(log2 a)}, and n/2^{floor(log2 a)+1} when the window contains a multiple of 2^{floor(log2 a)} of exact valuation (as the top window [1, a] does)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "Galois, five lines; it stops at the named prime (65(c): over F_p a zero propagates to a DIFFERENT prime above p). Here a is the LENGTH of the window; a gap of length a - 1 is meant when the rung is a in the gap + 1 convention. NS1003 65; link 6 of the ternary chain (09-16)",
+  "kind": "EQUATION",
+  "provenance": [
+   {
+    "anchor": "> **(ii) Gap theorem.**",
+    "commit": "d0417d29",
+    "date": "2026-09-08",
+    "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   },
+   {
+    "anchor": "| 6 | spectral hole of length `L` ⟹",
+    "commit": "a553f689",
+    "date": "2026-09-16",
+    "file": "notes/THE_TERNARY_CHAIN_20260916.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "a": {
+    "role": "window length"
+   },
+   "f": {
+    "role": "a Q-valued function on Z/n, n = 2^m"
+   }
+  },
+  "verified_how": "proved on the page; harness ns1003ai_gap_theorem.py (all 65 536 0/1 functions at n = 16, every window)"
+ },
  "M.the_one_equation_with_three_costs": {
   "area": "cyclotomic",
   "expr": "prod_s (A_s + c B_s) = sum_S c^{|S|} prod_{s in S} B_s prod_{s not in S} A_s",
@@ -2339,6 +2502,42 @@
    }
   },
   "verified_how": "Proved in three lines. The column it closes is verified exhaustively at h = 8 (all 64 sections, both layers) and h = 16 (all 2^14 sections, 212 992 interior records, none vanishing), sampled at h = 32 and 64. Harness experiments/ns1003cn_ladder.py."
+ },
+ "M.value_is_a_receipt": {
+  "area": "cyclotomic",
+  "edges": [
+   {
+    "fence": "the same distribution relation, read as a product over a subgroup",
+    "kind": "kin",
+    "to": "M.doubling_evaluates_the_linear_coefficient"
+   }
+  ],
+  "expr": "value = root-unit x prod of emitted twists;  each twist u_i + u_j = unit . (1 - zeta^e);  one fold acts on receipts by the distribution relation (1 - zeta_{2N}^e)(1 + zeta_{2N}^e) = 1 - zeta_N^e;  the relation calculus (distribution + Galois + units) is complete (Bass / Ennola)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "THE_DIGITAL_PROOF item 5, tagged [P structure + C]: the structure is proved, completeness is the classical citation. THE_PROOF (R518) keeps it as the value half",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "anchor": "**5 · Iterating: the value is a receipt.**",
+    "commit": "8e75270a",
+    "date": "2026-08-25",
+    "file": "THE_DIGITAL_PROOF.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "DERIV",
+  "symbols": {
+   "e": {
+    "role": "emission exponent"
+   },
+   "zeta_N": {
+    "role": "primitive N-th root of unity"
+   }
+  },
+  "verified_how": "structure on the page; completeness by citation (Bass, Ennola), not re-derived"
  },
  "M.wall_pair_escape_stratum": {
   "area": "cyclotomic",

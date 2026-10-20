@@ -106,6 +106,120 @@
   },
   "verified_how": "orthocentre 216 (4226d7a2), conditional on the staircase; it is M.answer_point_corrected (a* = 8193 = n/128 + 1) rewritten as 'capacity minus symmetry'."
  },
+ "M.carrier_transport_of_bad_parameters": {
+  "area": "orthocentre",
+  "edges": [
+   {
+    "fence": "which lines are carrier lines (10-19); this is what their bad parameters are",
+    "kind": "kin",
+    "to": "M.carrier_line_ratio_characterisation"
+   }
+  ],
+  "expr": "deg c < M, u = c(X) U(X^M), w = c(X) W(X^M):  gamma_{J'} = -U[J']/W[J'] is bad at rung a = M + #(Z(c) minus pi^{-1}(J')) for every (N/M + 1)-set J' of labels;  holes are the polygon roots of the carrier, a <= 2M - 1, islands are slack",
+  "holds_in": [
+   "G.general"
+  ],
+  "holds_when": "<any>. T2 of THE_PROOF_CHAIN_20260920 (orthocentre 198.2; construction O026 123)",
+  "kind": "EQUATION",
+  "provenance": [
+   {
+    "anchor": "**T2 — transport**",
+    "commit": "7523d387",
+    "date": "2026-09-20",
+    "file": "notes/THE_PROOF_CHAIN_20260920.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "J'": {
+    "role": "a set of labels"
+   },
+   "c": {
+    "range": "deg c < M",
+    "role": "the carrier"
+   }
+  },
+  "verified_how": "on the page"
+ },
+ "M.clique_agreement_is_row_agreement": {
+  "area": "orthocentre",
+  "edges": [
+   {
+    "kind": "uses",
+    "to": "C.interleaved_code"
+   }
+  ],
+  "expr": "f = sum_{k<M} X^k f^_k(X^M) uniquely;  f is a codeword iff every f^_k has degree < k';  f agrees with a codeword on a whole clique (a mu_M-coset) iff all M rows agree at its label",
+  "holds_in": [
+   "G.general"
+  ],
+  "holds_when": "any field. T3(a) of THE_PROOF_CHAIN_20260920 ('interleaving'); the 08-10 architecture's L1 'fibre-Vandermonde lemma' (there sketched, 'provable now', with a [verify] flag) is the same statement",
+  "kind": "EQUATION",
+  "provenance": [
+   {
+    "anchor": "**T3 — the folded problem**",
+    "commit": "7523d387",
+    "date": "2026-09-20",
+    "file": "notes/THE_PROOF_CHAIN_20260920.md"
+   },
+   {
+    "anchor": "**L1 — the fibre-Vandermonde lemma**",
+    "commit": "a6bbacde",
+    "date": "2026-08-10",
+    "file": "notes/ORCH_the_proof_architecture.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "M": {
+    "role": "the clique size, a power of two"
+   },
+   "f^_k": {
+    "role": "the k-th polyphase row of f"
+   }
+  },
+  "verified_how": "on the page (the fibre Vandermonde is invertible on distinct points)"
+ },
+ "M.comb_criterion": {
+  "area": "orthocentre",
+  "edges": [
+   {
+    "fence": "the vanishing-sum form of the same comb",
+    "kind": "kin",
+    "to": "M.balance_theorem_prime_power_polygon"
+   }
+  ],
+  "expr": "for a signed multiset f on mu_n and M = 2^j:  p_k(f) = 0 for all M not dividing k  <=>  f is constant on the cosets of mu_M  <=>  f in (nu_M),  nu_M = prod_{i<j}(1 + R^{n/2^{i+1}})",
+  "holds_in": [
+   "G.general"
+  ],
+  "holds_when": "<any> field of characteristic not dividing n: Poisson summation on Z/n (M2 of THE_PROOF_CHAIN_20260920)",
+  "kind": "EQUATION",
+  "provenance": [
+   {
+    "anchor": "**M2 — the comb**",
+    "commit": "7523d387",
+    "date": "2026-09-20",
+    "file": "notes/THE_PROOF_CHAIN_20260920.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "f": {
+    "role": "a signed multiset on mu_n"
+   },
+   "nu_M": {
+    "role": "the comb element of the group ring"
+   }
+  },
+  "verified_how": "on the page (Fourier inversion)"
+ },
  "M.contracted_two_term_lines": {
   "area": "orthocentre",
   "expr": "Theorem A: line l_D with syndrome series S_gamma(z) = (1 + gamma z^M) Lambda_D(z), |D| = s <= M - 1; at rung a = M + s its certificates are exactly T' = pi^{-1}(Y) minus D with Y containing pi(D), |Y| = N/M - 1, and gamma = -L_t / L_{t-M} read on Lambda_{pi^{-1}(Y)} = G(z^M)",
@@ -369,6 +483,78 @@
   "verified_how": "refuted symbolically (the circle lemma) with exact witnesses, orthocentre note 252 item 2 (geometry lane G27, reviewer R14).",
   "why_closed": "A Mobius involution with three incidences on the unit circle is real, hence the Fregier involution of a point P: its pairs are the chords through P, so 'three incidences' = 'three concurrent chords' = the hypothesis of Theorem O, whose census contains the altitude and mirror families, Theta(n'^3) loci. Explicit witnesses in mu_16, chords (0,12),(1,10),(3,6) and (0,8),(1,4),(15,12), with the twelve-term determinant vanishing exactly in Z[zeta_16]; the relations are monomial, so they reduce modulo every prime. What is true is the multiplicity bound (Inv')."
  },
+ "M.kernel_scroll_singular_pencil": {
+  "area": "orthocentre",
+  "edges": [
+   {
+    "fence": "T3(a), the same folded problem",
+    "kind": "kin",
+    "to": "M.clique_agreement_is_row_agreement"
+   }
+  ],
+  "expr": "a union of k'+1 cliques is an agreement set for gamma iff (U^ + gamma W^) delta_{J'} = 0 in F^M;  more than n' - k' such gamma force a singular pencil with column indices eps_i, sum(eps_i + 1) <= n' - k' (the index-0 block is the correlated part)",
+  "holds_in": [
+   "G.general"
+  ],
+  "holds_when": "<any>. T3(c) of THE_PROOF_CHAIN_20260920, with the holes as corrected in 200",
+  "kind": "EQUATION",
+  "provenance": [
+   {
+    "anchor": "**T3 — the folded problem**",
+    "commit": "7523d387",
+    "date": "2026-09-20",
+    "file": "notes/THE_PROOF_CHAIN_20260920.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "U^, W^": {
+    "role": "the folded words as M x n' matrices"
+   },
+   "eps_i": {
+    "role": "column indices of the singular pencil"
+   }
+  },
+  "verified_how": "on the page"
+ },
+ "M.one_missing_clique_adds_no_parameter": {
+  "area": "orthocentre",
+  "edges": [],
+  "expr": "comb line with monomial carrier at full window:  if a certificate T at gamma has at least r - 1 full cliques and is not periodic, then gamma has a periodic certificate pi^{-1}(Y_f u {y}), y the label of a partial clique of T",
+  "holds_in": [
+   "G.general"
+  ],
+  "holds_when": "<any> field, including F_r: no Galois, no conjugation, no parity. 'Theorem C' of the orthocentre note 204 (09-20) -- not M.theorem_C_kronecker_row of the October framework",
+  "kind": "EQUATION",
+  "provenance": [
+   {
+    "anchor": "**2. Theorem C — one missing clique creates no new parameter",
+    "commit": "f557d06f",
+    "date": "2026-09-20",
+    "file": "notes/THE_ORTHOCENTRE_THEOREM_20260918.md"
+   },
+   {
+    "anchor": "| §204 | blocks",
+    "commit": "807e2ee2",
+    "date": "2026-09-20",
+    "file": "notes/HANDOFF_20260920_CHAIN.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "Y_f": {
+    "role": "labels of the full cliques"
+   },
+   "r": {
+    "role": "number of cliques in the full window"
+   }
+  },
+  "verified_how": "on the page (symbolic; nothing computed)"
+ },
  "M.orthocentre_window_theorem": {
   "area": "orthocentre",
   "expr": "e_d(T) != 0, e_i(T) = 0 for d < i < d + a', a' > 2d  =>  T = D u P, P a union of cosets of mu_M (M the power of two >= d + a'), D exactly d islands in cosets P does not meet, d = t mod M;  hence every certificate of the two-term line at a rung 2M/3 < a <= M is (M - a) islands plus cosets of mu_M",
@@ -410,6 +596,111 @@
    }
   },
   "verified_how": "orthocentre 192 (ba0fc231) with the parity theorem of 198; restated as T1 in the proof chain note."
+ },
+ "M.rank_one_forces_carrier_times_envelope": {
+  "area": "orthocentre",
+  "edges": [
+   {
+    "fence": "the carriers it forces",
+    "kind": "kin",
+    "to": "M.carrier_transport_of_bad_parameters"
+   }
+  ],
+  "expr": "where certificates are quadric-dense in a flat and gamma varies:  U^ = c (x) lambda_1,  W^ = c (x) lambda_2 -- carrier x envelope is forced",
+  "holds_in": [
+   "G.general"
+  ],
+  "holds_when": "<any>. T3(d) of THE_PROOF_CHAIN_20260920 (orthocentre 190.2; for classes O026 124)",
+  "kind": "EQUATION",
+  "provenance": [
+   {
+    "anchor": "**T3 — the folded problem**",
+    "commit": "7523d387",
+    "date": "2026-09-20",
+    "file": "notes/THE_PROOF_CHAIN_20260920.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "lambda_1, lambda_2": {
+    "role": "envelope functionals"
+   }
+  },
+  "verified_how": "on the page"
+ },
+ "M.reversed_reduced_carrier_is_the_row_direction": {
+  "area": "orthocentre",
+  "edges": [
+   {
+    "fence": "the row-space reading of the same carrier lines",
+    "kind": "kin",
+    "to": "M.carrier_transport_of_bad_parameters"
+   }
+  ],
+  "expr": "c = V_Z c_1 (Z the polygon roots of c, s = |Z|):  phi_u(X^k V) = (c_1)_{M-1-k} . U[J'] for s <= k <= M - 1 and 0 for the other k < M + s;  the row-space direction is the reversed reduced carrier, supported in the window [a - M, M - 1], and lambda_1(V) = U[J']",
+  "holds_in": [
+   "G.general"
+  ],
+  "holds_when": "<any>. T3(b) of THE_PROOF_CHAIN_20260920, called there the 'bridge lemma' -- not THE_PROOF's census-is-the-error bridge, nor the general-line bridge",
+  "kind": "EQUATION",
+  "provenance": [
+   {
+    "anchor": "**T3 — the folded problem**",
+    "commit": "7523d387",
+    "date": "2026-09-20",
+    "file": "notes/THE_PROOF_CHAIN_20260920.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "Z": {
+    "role": "polygon roots of c"
+   },
+   "c_1": {
+    "role": "c / V_Z, the reduced carrier"
+   }
+  },
+  "verified_how": "on the page"
+ },
+ "M.rung_one_is_free": {
+  "area": "orthocentre",
+  "edges": [
+   {
+    "fence": "rung one is always attacked",
+    "kind": "kin",
+    "to": "M.answer_point_rung"
+   }
+  ],
+  "expr": "at a = 1 every (N+1)-set J with (u[J], w[J]) != (0,0) is an agreement set for exactly one parameter  gamma_J = -u[J]/w[J]  (g[J] = sum_{y in J} g(y)/V_J'(y), the N-th divided difference)",
+  "holds_in": [
+   "G.general"
+  ],
+  "holds_when": "<any>. M5 of THE_PROOF_CHAIN_20260920: no line is special at rung one",
+  "kind": "EQUATION",
+  "provenance": [
+   {
+    "anchor": "**M5 — rung one is free**",
+    "commit": "7523d387",
+    "date": "2026-09-20",
+    "file": "notes/THE_PROOF_CHAIN_20260920.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "J": {
+    "role": "an (N+1)-set"
+   },
+   "u[J]": {
+    "role": "the N-th divided difference of u on J"
+   }
+  },
+  "verified_how": "on the page"
  },
  "M.staircase_junction": {
   "area": "orthocentre",
@@ -454,6 +745,46 @@
    "delta*": "O.delta_star"
   },
   "verified_how": "proof chain note section 3, conditional on the two named open statements; the attack-side numbers are O026's (2^129.96 from 3^82 ternary vectors, O026 157) and Lane A's corrected 2.74 C_1."
+ },
+ "M.symmetries_act_on_every_list": {
+  "area": "orthocentre",
+  "edges": [
+   {
+    "fence": "the affine maps, written on certificates",
+    "kind": "kin",
+    "to": "M.twist_defect_is_the_phase_angle"
+   },
+   {
+    "kind": "about",
+    "to": "O.deck_group"
+   }
+  ],
+  "expr": "the deck group mu_M; the reflections z -> kappa/z when zeta^{2 theta} = 1; the mirror, gamma/conj(gamma) = zeta^{-theta}; and the affine maps s -> zeta^c s^k, theta -> k theta  act on every list",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "deck and reflections <any>, the rest <0>. Step 2 of the MASTER_PLAN (09-27): G45, 84, 90.5",
+  "kind": "EQUATION",
+  "provenance": [
+   {
+    "anchor": "| **2 Symmetry** |",
+    "commit": "70905ece",
+    "date": "2026-09-27",
+    "file": "notes/MASTER_PLAN_20260927.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "kappa": {
+    "role": "reflection parameter"
+   },
+   "theta": {
+    "role": "the twist angle"
+   }
+  },
+  "verified_how": "on the page (image note G45, 84, 90.5)"
  },
  "M.theorem_O": {
   "area": "orthocentre",
@@ -560,6 +891,43 @@
   },
   "verified_how": "orthocentre 183 (Theorem R, R'), 193 (R+), symbolic; closes NS1001 15(d)/19(e); the chain note lists it as T3(e). Ungated by the review lane (the lanes began 2026-09-20)."
  },
+ "M.three_twist_and_mirror_generate": {
+  "area": "orthocentre",
+  "edges": [
+   {
+    "fence": "the rigidity step",
+    "kind": "kin",
+    "to": "M.kronecker_flat_units_are_roots_of_unity"
+   },
+   {
+    "kind": "uses",
+    "to": "C.frobenius"
+   }
+  ],
+  "expr": "p_{gk}(T) = sigma_g p_k(T) for odd g;  (Z/2^m)^x = <-1> x <3>, so the mirror and the 3-twist generate the Galois action;  an equivariant finite family has monomial branches with torsion coefficients (Kronecker)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "<0>. M3 of THE_PROOF_CHAIN_20260920 (orthocentre 193, 196.1)",
+  "kind": "EQUATION",
+  "provenance": [
+   {
+    "anchor": "**M3 — the twist, and rigidity**",
+    "commit": "7523d387",
+    "date": "2026-09-20",
+    "file": "notes/THE_PROOF_CHAIN_20260920.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "sigma_g": {
+    "role": "the Galois automorphism zeta -> zeta^g"
+   }
+  },
+  "verified_how": "on the page"
+ },
  "M.transfer_mass_floor": {
   "area": "orthocentre",
   "evidence": [
@@ -632,5 +1000,47 @@
    }
   },
   "verified_how": "symbolic (orthocentre note 253 item 1, correcting 252 item 4 within the day); the descent's refutation is the explicit element 1 + 2 zeta_16."
+ },
+ "M.two_missing_cliques_are_periodic_by_the_mirror": {
+  "area": "orthocentre",
+  "edges": [
+   {
+    "fence": "the e = 1 case of the same block calculus",
+    "kind": "kin",
+    "to": "M.one_missing_clique_adds_no_parameter"
+   }
+  ],
+  "expr": "the locator on the circle is self-inversive, V_j = V_0 conj(V_{t-j}), so the fast parts satisfy a SECOND relation sum conj(mu_{e-1-i}) C_i^+ = 0;  for e = 2 missing cliques T is periodic unless |mu_0| = |mu_1|, and on that circle V_T = G(X^M) + F(X) c(X^M)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "<0> (uses the real structure of the circle). 'Theorem D' of the orthocentre note 204 (09-20) -- not M.theorem_D_twist_coordinates. Its 'mirror law' is the self-inversive coefficient symmetry, NOT the refuted M.mirror_law of SAFETY.md (09-05)",
+  "kind": "EQUATION",
+  "provenance": [
+   {
+    "anchor": "**3. Theorem D — two missing cliques: periodic, by the mirror law",
+    "commit": "f557d06f",
+    "date": "2026-09-20",
+    "file": "notes/THE_ORTHOCENTRE_THEOREM_20260918.md"
+   },
+   {
+    "anchor": "| §204 | blocks",
+    "commit": "807e2ee2",
+    "date": "2026-09-20",
+    "file": "notes/HANDOFF_20260920_CHAIN.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "C_i^+": {
+    "role": "fast part of the i-th block"
+   },
+   "mu_i": {
+    "role": "lambda_gamma(Y^i V_{Y_f})"
+   }
+  },
+  "verified_how": "on the page (symbolic)"
  }
 }

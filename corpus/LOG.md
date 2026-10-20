@@ -8599,3 +8599,93 @@ it only as bibliography (`L.spine_b_arithmetic`), so it stays ASSUMED with a not
 
 **The mapping is complete.** Every chain-shaped document named in the plan is ingested. `LANDING.md` (a survey) and the ~200 other
 ORCH notes (rounds, not chains) are not. Nothing banked; lint 0 problems.
+
+---
+
+## Batch 117 — 2026-10-20: banking the chain atlas's missing steps
+
+**What.** Every step the chain atlas showed as UNBANKED (71) or LEAN (9), plus 2 open steps with a missing node. Each was read in its
+note before anything was minted. Totals:
+
+| action | count |
+|---|---|
+| formulas minted | 59 (one refuted on arrival) |
+| claims minted | 3 |
+| attestations onto existing nodes | 10 |
+| chain steps pointed at their nodes | 81 |
+
+The atlas now has **no UNBANKED step and no LEAN-only step**. Step statuses moved as follows:
+
+| move | steps |
+|---|---|
+| UNBANKED → PROVED | 60 |
+| LEAN → PROVED | 9 |
+| UNBANKED → OPEN | 9 |
+| UNBANKED → BROKEN | 1 |
+
+Corpus: 505 claims, 1207 formulas, 115 closed. Lint 0 problems.
+
+**Attest before mint.** Ten steps restated nodes the corpus already held under other names:
+- THE_PROOF's antichain resultant = `M.two_determinants`;
+- the chart's Pascal clause = `M.digital_theorem`;
+- the 08-13 pair factorization = `M.folded_times_squarefree`;
+- Theorem B′ (PFREE, 08-13) = `M.accident_is_divisibility`;
+- the general chain's eigen-law = `M.newton_e3_criterion`;
+- the safety criterion = `M.safety_criterion`;
+- Lean pin-or-pay and slack = `M.step_theorem`, `M.slack_law`;
+- the Lean bridge = `M.bridge_census_is_error`.
+
+The Lean declarations were attached as provenance. Their anchors are the `theorem` lines, at the commits that introduced them. Both
+Lean projects were rebuilt on 2026-10-20 with no `sorry`.
+
+**One statement, several chains: one node.**
+
+| node | chains that state it |
+|---|---|
+| `M.top_gap_forces_coset_union` | the 08-13 AG chain ("Theorem A"); the entropy chain; THE_EXTERIOR_CHAIN's E4 (09-16) |
+| `M.product_word_attack` | CHAIN C6 ("Theorem A"); CHAIN_PAPER 66; THE_ANSWERS' list attack 2^{243.66}; the beautiful chain's line 3 |
+| `M.unpaired_part_is_empty_or_at_least_three` | Proposition U (08-13 AG chain); Proposition U′ (08-13 elementary chain) |
+| `M.clique_agreement_is_row_agreement` | the Y's T3(a) (09-20); the 08-10 architecture's L1, there only sketched |
+| `M.spectral_gap_theorem_on_a_cyclic_two_group` | NS1003 §65; the ternary chain's link 6 |
+| `M.coordinate_line_census_at_rate_half` | E6; the coordinate-line corollary census(2^20, 8193) = 0 (characteristic zero) |
+
+**Status as the corpus can support it, not as tagged.**
+- **The free-image law** J(M) ≈ 2^M/(2M): MEASURED. The beautiful chain's line 8 tags it [P]; its source R464, R472 and
+  PRIZE_STATUS keep it [M] (a fit to four points).
+- **DERIV:** the digital proof's certificate pinning (computed at two strata only) and its receipt calculus (completeness by the
+  Bass/Ennola citation); the DG25 MCA lower half (one constant flagged [verify]); the 08-11 ledger wall N(p) ≤ 1023 (COMMIT depth;
+  the ledger not re-read).
+- **The safety criterion:** the corpus holds it DERIV, while SAFETY_CHAIN tags it [P, S144]. Left as DERIV; listed for adjudication.
+- **THM (external):** [Jo26] Thm 4.7, Cho26's tangent layer and cap, Garcia–Voloch/HBK, Kronecker.
+
+**A refutation found while banking.** The 09-08 proposal's L1 reads: "coset lines: pierced at rung a ⟺ union of
+μ_{2^{⌊log₂a⌋+1}}-cosets, all rungs".
+- It is **one octave too strong at a = 2^k**, in the note's own rung convention (rung = gap + 1, its line 187).
+- E4 gives μ_{2^k}-cosets, and E6 exhibits pierced sets with pair-free image.
+- Exhaustive check: at n = 16, a = 4, the four pierced sets of the coordinate line are single μ₄-cosets, none a union of μ₈-cosets.
+- It is correct for every a that is not a power of two.
+
+Banked as a tombstone (`M.coset_lines_pierced_iff_union_of_mu_2_floor_log_cosets`, REFUTED, killed_by c5fe874a, superseded by E4). The
+step carries `refuted_by`, so the proposal's chain root compiles BROKEN. The break is that one octave, not its other links.
+
+**Names (the user's warning).**
+- Every new node states its source label in `holds_when`, and ids are by content.
+- Three disambiguation claims:
+  - `K.method.the_early_chains_reuse_theorem_and_link_labels`: "Theorem A" names five results, "Theorem B" two, "L1" four, and
+    Theorems C/D two each.
+  - `K.method.the_rung_is_counted_two_ways`: rung = gap + 1 versus window length, which moves periodicity statements by one octave at
+    powers of two.
+  - `K.method.two_laws_are_called_mirror_and_two_are_called_corner`: the proved self-inversive mirror law versus the refuted
+    `M.mirror_law`; THE_PROOF's corner theorem versus the 3-adic `M.corner_law`.
+- Also recorded: the 09-17 symbolic chain cites `M.frobenius_identity`, which does not exist. Its identity is banked as
+  `M.frobenius_identity_as_alternating_norms`.
+
+**Left open on purpose (9).**
+- THE_PROOF's gate: union-domination rides measured entry factors.
+- Digital proof items 4 and 5 (DERIV).
+- Beautiful line 8 (MEASURED).
+- The 08-11 ledger (DERIV).
+- The DG25 lower half (DERIV).
+- The 08-14 season identity (COMMIT depth).
+- The safety criterion (DERIV).
+- CHAIN_PARAMETRIC Parts I–V (a superseded whole with two known errors).

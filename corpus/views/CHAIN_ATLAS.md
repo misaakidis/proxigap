@@ -13,21 +13,21 @@ Each chain keeps its own steps and words; nothing is normalised. Status is compu
 | `X.foldclock1019` | 2026-10-19 | `notes/FOLD_CLOCK_FRAMING_20261018.md` | assume (A_r) [(A1) square-root discrepancy at the degree-one prime of r, (A2) r divides no named census integer]: the structured census at delta* = 1/2 - 8193/2^20 fits, leaving finitely many characteristic-zero statements | ⬜ `X.foldclock1019.theorem`, ✅ `X.foldclock1019.uncond` |
 | `X.closing` | 2026-10-18 | `notes/CLOSING_PROOF_ASSEMBLY_20261018.md` | delta*_C = 1/2 - 8193/2^20 at BLS12-381: the attack half is a theorem there, the safety half reduces by proved links to (RB) | ⬜ `X.closing.theorem` |
 | `X.master` | 2026-09-27 | `notes/MASTER_PLAN_20260927.md` | the safety half through the core problem: which codewords of degree <= N - M agree with the pulled-back word r_gamma on N + 1 points | ⬜ `X.master.chain` |
-| `X.handoff0920` | 2026-09-20 | `notes/HANDOFF_20260920_CHAIN.md` | the Y of THE_PROOF_CHAIN_20260920 with the half-session's theorems; open: (star)/(F), Step B, (K), (star') | 📄 `X.handoff0920.CD`, ✅ `X.handoff0920.R`, ⬜ `X.handoff0920.open`, ✅ `X.handoff0920.window` |
+| `X.handoff0920` | 2026-09-20 | `notes/HANDOFF_20260920_CHAIN.md` | the Y of THE_PROOF_CHAIN_20260920 with the half-session's theorems; open: (star)/(F), Step B, (K), (star') | ✅ `X.handoff0920.CD`, ✅ `X.handoff0920.R`, ⬜ `X.handoff0920.open`, ✅ `X.handoff0920.window` |
 | `X.y0920` | 2026-09-20 | `notes/THE_PROOF_CHAIN_20260920.md` | the prize = an attack branch and a safety branch meeting at the staircase; open: (star)/(F), Step B, (K), (star') | ✅ `X.y0920.T1`, ⬜ `X.y0920.prize`, ✅ `X.y0920.thmA`, ⬜ `X.y0920.thmB` |
 | `X.statement0918` | 2026-09-18 | `notes/THE_STATEMENT_20260918.md` | by (E0) the prize is the census of one linear form on the pierced family: (C) how many distinct certificates is proved; (S) which T pierce is the whole remaining content | ⬜ `X.statement0918.SC` |
 | `X.symbolic0917` | 2026-09-17 | `notes/THE_SYMBOLIC_CHAIN_20260917.md` | (K1) at the middle layer reformulated: one real number M(T) is nonzero (not closed) | ⬜ `X.symbolic0917.K1mid` |
-| `X.exterior0916` | 2026-09-16 | `notes/THE_EXTERIOR_CHAIN_20260916.md` | on the coordinate line the census is (3^{n/2a} - 1)/2 at a power of two and 0 otherwise; at the prize a* = 8193 nothing pierces the coordinate line | 📄 `X.exterior0916.coordinate`, ⬜ `X.exterior0916.middle` |
+| `X.exterior0916` | 2026-09-16 | `notes/THE_EXTERIOR_CHAIN_20260916.md` | on the coordinate line the census is (3^{n/2a} - 1)/2 at a power of two and 0 otherwise; at the prize a* = 8193 nothing pierces the coordinate line | ✅ `X.exterior0916.coordinate`, ⬜ `X.exterior0916.middle` |
 | `X.ternary0916` | 2026-09-16 | `notes/THE_TERNARY_CHAIN_20260916.md` | a ternary vector whose spectrum has a hole of length L is periodic; so the certificate count is the census of a tiny family and delta* is where it crosses the budget | ⬜ `X.ternary0916.chain` |
 | `X.crystalline0911` | 2026-09-11 | `notes/CRYSTALLINE_SAFETY_PLAN_20260911.md` | binding at the ramified place already holds at 3 log2 h digits (a theorem); left: (2D) two-digit binding (a census) and (NP) the named-prime count | ⬜ `X.crystalline0911.2D`, ⬜ `X.crystalline0911.NP`, ✅ `X.crystalline0911.binding` |
 | `X.octave0911` | 2026-09-11 | `THE_OCTAVE_CHAIN.md` | (K1) on the wall-pair family V_d, every section, every layer: proved on all but one (a, b) class per a; the residue is one valuation coincidence | ⬜ `X.octave0911.K1wall` |
-| `X.proposal0908` | 2026-09-08 | `notes/PROOF_CHAIN_PROPOSAL_20260908.md` | the arithmetic of Z[zeta_n] at its three places: Galois decides (S/Q-bar) for coset lines, the ramified prime decides (K1) by bounded depth, the split primes decide (O2p)/(Cp) | ⬜ `X.proposal0908.chain` |
+| `X.proposal0908` | 2026-09-08 | `notes/PROOF_CHAIN_PROPOSAL_20260908.md` | the arithmetic of Z[zeta_n] at its three places: Galois decides (S/Q-bar) for coset lines, the ramified prime decides (K1) by bounded depth, the split primes decide (O2p)/(Cp) | ❌ `X.proposal0908.chain` |
 | `X.complete0907` | 2026-09-07 | `THE_COMPLETE_CHAIN.md` | assume (K1) and (K2): delta*_C = 1 - rho - a*/n two-sided, a* = 8193 at rate 1/2 (BLS12-381) | ⬜ `X.complete0907.theorem` |
 | `X.general` | 2026-09-05 | `THE_GENERAL_CHAIN.md` | the safety side is Z-safety(3) (links 1-4, proved) plus TIV, the count of p-silent records against the budget (open) | ⬜ `X.general.mod4`, ⬜ `X.general.safety`, ⬜ `X.general.zsafety_j` |
 | `X.geometric0905` | 2026-09-05 | `THE_GEOMETRIC_PROOF.md` | no pair-free set of >= 3 vertices of the 2h-gon has its triple-angle unit vectors summing to zero (Z-safety(3)), with four geometric tools | ✅ `X.geometric0905.theorem` |
 | `X.safetychain0901` | 2026-09-01 | `SAFETY_CHAIN.md` | Safety(3): for every pair-free T, |T| >= 3, the triple-sum counts are never h-periodic mod 4 -- 'the whole prize obligation on the safety side' | ⬜ `X.safetychain0901.safety3` |
 | `X.digital0825` | 2026-08-25 | `THE_DIGITAL_PROOF.md` | the FRI challenge is a receipt; soundness at capacity is its audit; delta* = 1 - rho - a*/n off the exact ladder | ⬜ `X.digital0825.answer`, ✅ `X.digital0825.vacuity` |
-| `X.lean0825` | 2026-08-25 | `notes/LEAN_THE_PROOF_20260825.md` | THE_PROOF's elementary lemmas machine-checked in terminal-lean (Chain/*): 3034 jobs, 0 sorries, axioms-clean | 🔷 `X.lean0825.antichain`, 🔷 `X.lean0825.bridge`, 🔷 `X.lean0825.chart`, 🔷 `X.lean0825.fold`, ⬜ `X.lean0825.gap`, 🔷 `X.lean0825.gate`, 🔷 `X.lean0825.pinpay`, 🔷 `X.lean0825.slack` |
+| `X.lean0825` | 2026-08-25 | `notes/LEAN_THE_PROOF_20260825.md` | THE_PROOF's elementary lemmas machine-checked in terminal-lean (Chain/*): 3034 jobs, 0 sorries, axioms-clean | ✅ `X.lean0825.antichain`, ✅ `X.lean0825.bridge`, ✅ `X.lean0825.chart`, ✅ `X.lean0825.fold`, ✅ `X.lean0825.gap`, ✅ `X.lean0825.gate`, ✅ `X.lean0825.pinpay`, ✅ `X.lean0825.slack` |
 | `X.proof0825` | 2026-08-25 | `THE_PROOF.md` | delta* = 1 - rho - a*/n two-sided, a* = 2^{s*-1} + 1 = 4097 at n = 2^20 (s* = ceil(log2(c n/A)), c = log2(3)/2) | ✅ `X.proof0825.list`, ⬜ `X.proof0825.menu`, ❌ `X.proof0825.theorem` |
 | `X.beautiful0824` | 2026-08-24 | `THE_BEAUTIFUL_CHAIN.md` | FRI is sound at capacity iff its own fold collapses more than it creates: |Bad| <= sum_t |F^(t)|/fibre(t), a* = max(2, least rung whose census fits) | ⬜ `X.beautiful0824.chain` |
 | `X.paper0823` | 2026-08-23 | `CHAIN_PAPER.md` | Theorem A (attack, unconditional) and Theorem B (safety at the answer point, modulo the census law and cleanness) | ⬜ `X.paper0823.prize` |
@@ -38,7 +38,7 @@ Each chain keeps its own steps and words; nothing is normalised. Status is compu
 | `X.reduction0816` | 2026-08-16 | `THE_REDUCTION.md` | (old target n = 256, delta* = 1 - rho - 2/n) the attack half reduced to one number rho_sigma(p minus 0) <= 6.2147, closed by semistability + the RSD conjecture; the safety half untouched | ⬜ `X.reduction0816.attack`, ⬜ `X.reduction0816.safety` |
 | `X.links0814` | 2026-08-14 | `notes/PROOF_CHAIN_20260814.md` | eps_mca <= poly(n)/q uniformly in q, closing the 128-bit budget with ~83 bits to spare; with Cho26's cap the threshold is pinned in [1 - rho - 2^-7.99, 1 - rho - 2^-9] | ⬜ `X.links0814.prize` |
 | `X.ag0813` | 2026-08-13 | `notes/PROOFCHAIN_ag_20260813.md` | eps(delta) = Theta~(max(L(delta), C(n, (1-delta)n)/p^h)), delta* = min(r_E, delta_rung) at the four rates, modulo Lemma K | ⬜ `X.ag0813.prize` |
-| `X.assembly0813` | 2026-08-13 | `notes/PRIZE_ASSEMBLY_20260813.md` | an unconditional two-sided pin delta* in [0.40625, 0.496078] at n = 2^20, b = 255; the strip between is irreducibly a counting problem | 📄 `X.assembly0813.P3`, 📄 `X.assembly0813.P4`, ⬜ `X.assembly0813.residue` |
+| `X.assembly0813` | 2026-08-13 | `notes/PRIZE_ASSEMBLY_20260813.md` | an unconditional two-sided pin delta* in [0.40625, 0.496078] at n = 2^20, b = 255; the strip between is irreducibly a counting problem | ✅ `X.assembly0813.P3`, ✅ `X.assembly0813.P4`, ⬜ `X.assembly0813.residue` |
 | `X.elementary0813` | 2026-08-13 | `notes/PROOFCHAIN_elementary_20260813.md` | eps_mca = #{P | x^n - 1 squarefree with a gap h}, bounded by polynomial arithmetic; the last line (mixed at the first 2-collision) is the prize's bound side | ⬜ `X.elementary0813.bound` |
 | `X.entropy0813` | 2026-08-13 | `notes/CHAIN_entropy_energy_geometry_20260813.md` | residual kernel points of Phi_h are crystal (zero occupancy entropy), height-bounded defects (low), or annealed-empty (high); FB* forbids the middle | ⬜ `X.entropy0813.chain` |
 | `X.summary0813` | 2026-08-13 | `notes/SUMMARY_elementary_chain_20260813.md` | the bound side on the strip (delta_B, r_E): the elementary chain's last line, the mixed cell, split three ways | ⬜ `X.summary0813.mixed` |
@@ -75,7 +75,7 @@ Each chain keeps its own steps and words; nothing is normalised. Status is compu
 **Cluster 4.**
 - ✅ `X.closing.exact_identity` — *2.2 / 3.1 exact identity* (2026-10-18; chain says: [P]<any>) — eps_mca(C, 1 - rho - a/n) = max_l |Cert_a(l)|/|F|
 - ✅ `X.complete0907.E0` — *1 (E0)* (2026-09-07; chain says: [P] NS1001 6) — eps_mca(C, 1 - rho - a/n) = max_l |Cert_a(l)|/|F| exactly
-- 🔷 `X.lean0825.bridge` — *2 3/4 the bridge, every pair* (2026-08-25; chain says: P (Lean)) — Bad(L) = image(S -> gamma_S); the bad count is the cardinality of the image; the rank trichotomy
+- ✅ `X.lean0825.bridge` — *2 3/4 the bridge, every pair* (2026-08-25; chain says: P (Lean)) — Bad(L) = image(S -> gamma_S); the bad count is the cardinality of the image; the rank trichotomy
 - ✅ `X.proof0825.bridge` — *2 3/4 the bridge: the census is the error* (2026-08-25; chain says: [P - R525, B128]) — rank M(S) = 0 <=> CA on S; rank 1 <=> exactly one bad challenge; Bad(L) = image(S -> gamma_S), an equality
 
 **Cluster 5.**
@@ -112,12 +112,12 @@ Each chain keeps its own steps and words; nothing is normalised. Status is compu
 
 **Cluster 11.**
 - ✅ `X.landing0820.digital` — *7 the digital theorem: half the pencils vanish* (2026-08-20; chain says: [P]) — e_j(T) = C(m,j) mod q; at rate 1/2 the family is empty for every even j
-- 🔷 `X.lean0825.chart` — *3 the chart: Pascal is the leading theory* (2026-08-25; chain says: P (Lean)) — e_j(T) = C(m, j) mod q; which j survive (Lucas); m = 2^r - 2 => even j die
+- ✅ `X.lean0825.chart` — *3 the chart: Pascal is the leading theory* (2026-08-25; chain says: P (Lean)) — e_j(T) = C(m, j) mod q; which j survive (Lucas); m = 2^r - 2 => even j die
 - ✅ `X.paper0823.digital` — *23 the digital theorem* (2026-08-23; chain says: [P0]) — e_j(T) = C(m, j) mod q for every T
 
 **Cluster 12.**
-- 📄 `X.ag0813.s4` — *step 4 the unpaired trichotomy (Proposition U)* (2026-08-13; chain says: [ELEM, proved here]) — unpaired size is 0 or at least 3 (not 1 or 2)
-- 📄 `X.elementary0813.U` — *2 unpaired degree is 0 or at least 3* (2026-08-13; chain says: [ELEM]) — deg P_U = 0 or >= 3; degree 0 recurses on H | y^{n/2} - 1 to the crystal / Theorem A
+- ✅ `X.ag0813.s4` — *step 4 the unpaired trichotomy (Proposition U)* (2026-08-13; chain says: [ELEM, proved here]) — unpaired size is 0 or at least 3 (not 1 or 2)
+- ✅ `X.elementary0813.U` — *2 unpaired degree is 0 or at least 3* (2026-08-13; chain says: [ELEM]) — deg P_U = 0 or >= 3; degree 0 recurses on H | y^{n/2} - 1 to the crystal / Theorem A
 
 **Cluster 13.**
 - ✅ `X.beautiful0824.l5` — *5 ONE TREE* (2026-08-24; chain says: [P]) — two directions: commit (families) and verify (images); certificates exposed at every level
@@ -136,8 +136,8 @@ Each chain keeps its own steps and words; nothing is normalised. Status is compu
 - ✅ `X.paper0823.vacuity` — *15, 15' the vacuity theorems* (2026-08-23; chain says: [P]) — pigeonhole and overlap counting are provably vacuous; the certificate is a unit, so no depth bound can work
 
 **Cluster 17.**
-- 📄 `X.digital0825.window` — *2 the challenge is a gap-window* (2026-08-25; chain says: [P]) — agreement kappa + a forces a-1 vanishing locator coefficients; gamma is the next one; rung 1 is the attack
-- 📄 `X.proof0825.gap` — *4 step one: a lie is a gapped locator* (2026-08-25; chain says: [P]) — V_T = prod_b D_{U_b}(X^{2^b}); a rung-a failure is e_1 = ... = e_{a-1} = 0 with certificate +-e_a
+- ✅ `X.digital0825.window` — *2 the challenge is a gap-window* (2026-08-25; chain says: [P]) — agreement kappa + a forces a-1 vanishing locator coefficients; gamma is the next one; rung 1 is the attack
+- ✅ `X.proof0825.gap` — *4 step one: a lie is a gapped locator* (2026-08-25; chain says: [P]) — V_T = prod_b D_{U_b}(X^{2^b}); a rung-a failure is e_1 = ... = e_{a-1} = 0 with certificate +-e_a
 
 **Cluster 18.**
 - ⬜ `X.elementary0813.mixed` — *the last line: mixed at the first 2-collision* (2026-08-13; chain says: [OPEN]) — few chords: |D| = 1 strip, p_k(C) = -(1 + i^k) d^k with |C| >= h + 1; many chords: two large fragments
@@ -160,20 +160,20 @@ Each chain keeps its own steps and words; nothing is normalised. Status is compu
 - ✅ `X.y0920.T1` — *T1 the window theorem* (2026-09-20; chain says: [P]<0>) — e_d(T) != 0, e_i(T) = 0 for d < i < d + a', a' > 2d => T = D u P, P a union of mu_M-cosets
 
 **Cluster 23.**
-- 🔷 `X.lean0825.fold` — *5 the fold preserves the gap* (2026-08-25; chain says: P (Lean)) — full row rank of the band stack: from pB + qA = 0, coprimality and deg p < deg A force p = q = 0; the Pell coupling
-- 📄 `X.proof0825.fold` — *5 step two: the fold preserves the gap* (2026-08-25; chain says: [P]) — the truncated band stack of the coprime pair (A_U, B_U) has full row rank at every truncation, so the gap transfers to the half-length shared locator
+- ✅ `X.lean0825.fold` — *5 the fold preserves the gap* (2026-08-25; chain says: P (Lean)) — full row rank of the band stack: from pB + qA = 0, coprimality and deg p < deg A force p = q = 0; the Pell coupling
+- ✅ `X.proof0825.fold` — *5 step two: the fold preserves the gap* (2026-08-25; chain says: [P]) — the truncated band stack of the coprime pair (A_U, B_U) has full row rank at every truncation, so the gap transfers to the half-length shared locator
 
 **Cluster 24.**
-- 🔷 `X.lean0825.pinpay` — *6 pin or pay* (2026-08-25; chain says: P (Lean)) — pinned => the rung does not grow; the free branch pays exactly the carry
+- ✅ `X.lean0825.pinpay` — *6 pin or pay* (2026-08-25; chain says: P (Lean)) — pinned => the rung does not grow; the free branch pays exactly the carry
 - ✅ `X.proof0825.pinpay` — *6 step three: pin or pay* (2026-08-25; chain says: [P - derived at R533, B136]) — prod(1 - tz) = A(z) B(z^2): A's odd coefficients vanish to order a, the even half descends at rung ceil(a/2); u = 0 or u >= a; F = (u - a)/2
 
 **Cluster 25.**
-- 🔷 `X.lean0825.slack` — *7 the slack law, the corner, overshoot* (2026-08-25; chain says: P (Lean)) — sigma' = sigma/2 - u and termination; V = X^a + c is a mu_a-coset (0 < a); overshoot => empty
+- ✅ `X.lean0825.slack` — *7 the slack law, the corner, overshoot* (2026-08-25; chain says: P (Lean)) — sigma' = sigma/2 - u and termination; V = X^a + c is a mu_a-coset (0 < a); overshoot => empty
 - ✅ `X.proof0825.slack` — *7 step four: the slack law* (2026-08-25; chain says: [P]) — sigma' = sigma/2 - u: every telescope ends at the corner (a coset) or overshoots (empty)
 
 **Cluster 26.**
-- 📄 `X.ledger0820.thmA` — *C6 Theorem A, the attack* (2026-08-20; chain says: [P] unconditional) — the product word x^{n-1} + x^kappa has C(n, s)/n list elements; its quotient line gives as many bad challenges: delta*_mca, delta*_list <= 1 - (kappa+2)/n
-- 📄 `X.paper0823.thmA` — *66 Theorem A (the attack)* (2026-08-23; chain says: unconditional; every rate; every field containing mu_n) — if C(n, kappa+1)/n > 2^{A+1} and E >= log2 kappa + 2 then delta*_mca, delta*_list <= 1 - (kappa+2)/n: capacity is at rung >= 2
+- ✅ `X.ledger0820.thmA` — *C6 Theorem A, the attack* (2026-08-20; chain says: [P] unconditional) — the product word x^{n-1} + x^kappa has C(n, s)/n list elements; its quotient line gives as many bad challenges: delta*_mca, delta*_list <= 1 - (kappa+2)/n
+- ✅ `X.paper0823.thmA` — *66 Theorem A (the attack)* (2026-08-23; chain says: unconditional; every rate; every field containing mu_n) — if C(n, kappa+1)/n > 2^{A+1} and E >= log2 kappa + 2 then delta*_mca, delta*_list <= 1 - (kappa+2)/n: capacity is at rung >= 2
 
 **Cluster 27.**
 - ❌ `X.octave0911.ceiling` — *the ceiling (K1++)* (2026-09-11; chain says: [M] conjecture) — max_F v(e_j(T)) in [2h, 5h/2 - 6], which with 5h/2 - 6 < 3h gives (K1) at every conductor
@@ -487,9 +487,9 @@ Each chain keeps its own steps and words; nothing is normalised. Status is compu
     - ✅ **step 1 object** `X.master.s1` — chain: *[P]<any> proved*
       line -> word r_gamma = chi c_R; certificate = close codeword; the certificates of gamma are stars over the error supports of a short list
       - route ✅ *image note 90.1-91.1*: proved by `M.phase_matrix_certificate_equation` (PROVED/LIVE)
-    - 📄 **step 2 symmetry** `X.master.s2` — chain: *[P] proved*
+    - ✅ **step 2 symmetry** `X.master.s2` — chain: *[P] proved*
       the deck group mu_M, the reflections z -> kappa/z when zeta^{2 theta} = 1, the mirror, the affine maps act on every list
-      - route 📄 *image note 84, 90.5; G45*: partial: `M.orbit_principle` (PROVED/LIVE); gap: the list of symmetries is not banked as one node; Lane R (8): the octave acting on ONE list is (H), [C]
+      - route ✅ *image note 84, 90.5; G45*: proved by `M.symmetries_act_on_every_list` (PROVED/LIVE); partial: `M.orbit_principle` (PROVED/LIVE); gap: the list of symmetries is not banked as one node; Lane R (8): the octave acting on ONE list is (H), [C]
     - ⬜ **step 3 fold** `X.master.s3` — chain: *[P]<any> proved under that hypothesis*
       error support is a union of mu_P-cosets iff c in F[z^P]; with (Core_2) at every level, c in F[z^{M/2}], provided the twist stays in the class
       - route ⬜ *the fold on the error side*
@@ -533,9 +533,9 @@ Each chain keeps its own steps and words; nothing is normalised. Status is compu
 *File:* `notes/HANDOFF_20260920_CHAIN.md`  
 *Note:* a handoff, superseded after 204 by HANDOFF_20260920_LANES; read with X.y0920. Its 'mirror law' (e_{t-j} = e_t conj(e_j), self-inversive locators) is not the refuted M.mirror_law of SAFETY.md (09-05): same name, different statements
 
-- 📄 **204 Theorems C and D** `X.handoff0920.CD` — chain: *[P]*
+- ✅ **204 Theorems C and D** `X.handoff0920.CD` — chain: *[P]*
   C <any>: at most one missing clique => no new parameter (valid over F_r); D <0>: the mirror law gives a second relation; two missing cliques => periodic unless |mu_0| = |mu_1|
-  - route 📄 *degree counts + the mirror law*
+  - route ✅ *degree counts + the mirror law*: proved by `M.one_missing_clique_adds_no_parameter` (PROVED/LIVE), `M.two_missing_cliques_are_periodic_by_the_mirror` (PROVED/LIVE)
   - ↔ same_role `X.y0920.F` — Theorem C is the first <any> statement of type (F)
 - ✅ **183 Theorem R** `X.handoff0920.R` — chain: *[P]*
   a degree-M rational function with k full polygon fibres has k <= 14(1 - |Gamma|/M); k >= 14 => X^M or dihedral; (R'), (R+)
@@ -586,27 +586,27 @@ Each chain keeps its own steps and words; nothing is normalised. Status is compu
     - ✅ **M1 the diameter** `X.y0920.M1` — chain: *[P]<0>*
       sum_b m_b zeta^b = 0 iff m_b = m_{b+n/2}: a polynomial vanishes at a polygon point iff its support has a signed perfect matching by diameters
       - route ✅ *Lam-Leung*: proved by `K.combinatorics.416A_is_lam_leung` (PROVED/LIVE)
-    - 📄 **M2 the comb** `X.y0920.M2` — chain: *[P]<any>*
+    - ✅ **M2 the comb** `X.y0920.M2` — chain: *[P]<any>*
       p_k(f) = 0 for all M not dividing k iff f is constant on the cosets of mu_M iff f in (nu_M): Poisson summation on Z/n
-      - route 📄 *Fourier inversion on Z/n*: gap: no corpus node for the comb lemma as stated
-    - 📄 **M3 the twist, and rigidity** `X.y0920.M3` — chain: *[P]<0>*
+      - route ✅ *Fourier inversion on Z/n*: proved by `M.comb_criterion` (PROVED/LIVE); gap: no corpus node for the comb lemma as stated
+    - ✅ **M3 the twist, and rigidity** `X.y0920.M3` — chain: *[P]<0>*
       p_{gk}(T) = s_g p_k(T) for odd g; the 3-twist and the mirror generate; equivariance + integrality give roots of unity (Kronecker)
-      - route 📄 *Galois + Kronecker*: gap: not banked as one node (orthocentre 193, 196.1)
+      - route ✅ *Galois + Kronecker*: proved by `M.three_twist_and_mirror_generate` (PROVED/LIVE); gap: not banked as one node (orthocentre 193, 196.1)
     - ✅ **M4 parity** `X.y0920.M4` — chain: *[P]<0>*
       e_j(T) = C(t, j) mod pi, and t is the bitwise complement of a - 1: a run of a - 1 vanishing records is pinned in a block of M_i cells
       - route ✅ *Lucas mod pi*: proved by `M.digital_theorem` (PROVED/LIVE), `M.lucas_gap_theorem` (PROVED/LIVE)
 - ⬜ **the prize (3, junction)** `X.y0920.prize` — chain: *not proved*
   junction + (K) + (star'), the last two over F_r
   - route ⬜ *attack branch + safety branch*
-    - 📄 **attack branch** `X.y0920.attack` — chain: *(star') finite, not run (at this date)*
+    - ✅ **attack branch** `X.y0920.attack` — chain: *(star') finite, not run (at this date)*
       M5 -> T2 -> T2b -> (star'): the two-term line with M = 4096 at a = 8192, 3^82 ternary vectors, distinct mod r
-      - route 📄 *M5 -> T2 -> T2b -> (star')*
-        - 📄 **M5 rung one is free** `X.y0920.M5` — chain: *[P]<any>*
+      - route ✅ *M5 -> T2 -> T2b -> (star')*: proved by `M.rung_one_is_free` (PROVED/LIVE), `M.carrier_transport_of_bad_parameters` (PROVED/LIVE), `M.monomial_attack` (PROVED/LIVE), `M.ca_fails_by_degree_count` (PROVED/LIVE), `M.star_prime_distinctness_at_bls12_381` (PROVED/LIVE)
+        - ✅ **M5 rung one is free** `X.y0920.M5` — chain: *[P]<any>*
           at a = 1 every (N+1)-set J is an agreement set for exactly one parameter gamma_J = -u[J]/w[J]
-          - route 📄 *divided differences*: gap: not banked (orthocentre 199.1)
-        - 📄 **T2 transport** `X.y0920.T2` — chain: *[P]<any>*
+          - route ✅ *divided differences*: proved by `M.rung_one_is_free` (PROVED/LIVE); gap: not banked (orthocentre 199.1)
+        - ✅ **T2 transport** `X.y0920.T2` — chain: *[P]<any>*
           carrier lines u = c U(X^M), w = c W(X^M): gamma_J' = -U[J']/W[J'] is bad at rung M + #holes; holes are the polygon roots of the carrier; a <= 2M - 1
-          - route 📄 *pull back along X^M*: partial: `M.carrier_line_ratio_characterisation` (PROVED/LIVE); gap: transport itself has no node; the ratio characterisation is its line-side form
+          - route ✅ *pull back along X^M*: proved by `M.carrier_transport_of_bad_parameters` (PROVED/LIVE); partial: `M.carrier_line_ratio_characterisation` (PROVED/LIVE); gap: transport itself has no node; the ratio characterisation is its line-side form
         - ✅ **T2b rung two on the quotient** `X.y0920.T2b` — chain: *construction [P]<any>, distinctness [P]<0>, <r> open*
           at a = 2M the two-term line (e_0, e_M) has the unions of N/2M - 1 diameters of the (n/M)-gon as certificates (the ternary family)
           - route ✅ *O026 115-116, 157*: proved by `M.monomial_attack` (PROVED/LIVE), `M.ca_fails_by_degree_count` (PROVED/LIVE)
@@ -622,9 +622,9 @@ Each chain keeps its own steps and words; nothing is normalised. Status is compu
           for every line, the bad gamma without a certificate of the fold's shape (cliques of mu_{M_h} or a dihedral quotient, minus error-polynomial roots, with a bounded pair-free twist) number at most E_F
           - asked as `Q.fold_loses_nothing_and_step_B`
           - route ⬜ *C0 -> T3*: partial: `M.contracted_two_term_lines` (PROVED/LIVE), `M.orthocentre_window_theorem` (PROVED/LIVE); gap: a mechanism for lines whose certificate conditions are not termwise; (S1-rec) for a non-empty pair-free twist
-            - 📄 **T3 the folded problem** `X.y0920.T3` — chain: *(a)-(d) [P]<any>, (e) [P]<0>*
+            - ✅ **T3 the folded problem** `X.y0920.T3` — chain: *(a)-(d) [P]<any>, (e) [P]<0>*
               (a) interleaving, (b) bridge lemma, (c) kernel scroll with holes, (d) rank-one lemma, (e) rich pencils are folds
-              - route 📄 *a-e*: partial: `M.confinement_lemma_interleaved` (PROVED/LIVE), `M.theorem_R_rich_pencils_are_folds` (PROVED/LIVE); gap: the bridge lemma, the kernel scroll and the rank-one lemma have no corpus node
+              - route ✅ *a-e*: proved by `M.clique_agreement_is_row_agreement` (PROVED/LIVE), `M.reversed_reduced_carrier_is_the_row_direction` (PROVED/LIVE), `M.kernel_scroll_singular_pencil` (PROVED/LIVE), `M.rank_one_forces_carrier_times_envelope` (PROVED/LIVE), `M.theorem_R_rich_pencils_are_folds` (PROVED/LIVE); partial: `M.confinement_lemma_interleaved` (PROVED/LIVE), `M.theorem_R_rich_pencils_are_folds` (PROVED/LIVE); gap: the bridge lemma, the kernel scroll and the rank-one lemma have no corpus node
           - route ⬜ *Theorems C, D, E, E_k, spread inequality (orthocentre 204-206)*: gap: proved for comb lines with monomial carrier only (no corpus node); (Rank_2) / (Rank-core) open
           - ↔ same_statement `X.closing.L2` — the closing assembly's (L2) is 'the chain's Step B and (star)/(F)' (4.2)
         - ⬜ **Step B the exact maximum of the folded problem** `X.y0920.stepB` — chain: *[C]<0>*
@@ -693,32 +693,32 @@ Each chain keeps its own steps and words; nothing is normalised. Status is compu
     - ✅ **Y4 the record is one real cosine mean** `X.symbolic0917.Y4` — chain: *[P]*
       e_J(T) = 2^{2J} zeta_{2H}^{sigma(T)} M(T), M(T) = mean_psi prod_t cos(psi + pi t/H); fold-injectivity = no two cosine factors in quadrature
       - route ✅ *half-angle factorisation*: proved by `M.middle_record_is_one_real_cosine_mean` (PROVED/LIVE)
-    - 📄 **Y7 coset collapse** `X.symbolic0917.Y7` — chain: *[P]*
+    - ✅ **Y7 coset collapse** `X.symbolic0917.Y7` — chain: *[P]*
       prod_{r<m} 2cos(psi + r pi/m) = 2cos(m psi + (m-1)pi/2): a coset's cosine product is one sinusoid, mean zero; at H = 2^k every collapsing family contains a quadrature pair
-      - route 📄 *trigonometric Lam-Leung*: partial: `M.vanishing_elementary_functions_of_polygon_sets` (PROVED/LIVE)
+      - route ✅ *trigonometric Lam-Leung*: proved by `M.coset_cosine_product_collapses` (PROVED/LIVE); partial: `M.vanishing_elementary_functions_of_polygon_sets` (PROVED/LIVE)
       - ↔ same_method `X.y0920.M1` — Lam-Leung at p = 2 in trigonometric form vs the diameter matching
   - route ⬜ *sign-definite alternating sum of norms (Y5)*: gap: Y5 is not sign-definite; the alternation is forced
-    - 📄 **Y5 Frobenius identity as alternating norms** `X.symbolic0917.Y5` — chain: *[P]*
+    - ✅ **Y5 Frobenius identity as alternating norms** `X.symbolic0917.Y5` — chain: *[P]*
       sum_p (-1)^p N(e_p(T)) = (-1)^J zeta^{-sigma} e_J(V)
-      - route 📄 *palindromy*: gap: M.frobenius_identity is cited by the note but not a corpus node
+      - route ✅ *palindromy*: proved by `M.frobenius_identity_as_alternating_norms` (PROVED/LIVE); gap: M.frobenius_identity is cited by the note but not a corpus node
 
 ### `X.exterior0916` — The exterior-algebra chain, and the rate-1/2 census in closed form (2026-09-16)
 
 *Target:* on the coordinate line the census is (3^{n/2a} - 1)/2 at a power of two and 0 otherwise; at the prize a* = 8193 nothing pierces the coordinate line  
 *File:* `notes/THE_EXTERIOR_CHAIN_20260916.md`
 
-- 📄 **the coordinate-line stratum at the prize** `X.exterior0916.coordinate` — chain: *[P] (a narrow piece of O2)*
+- ✅ **the coordinate-line stratum at the prize** `X.exterior0916.coordinate` — chain: *[P] (a narrow piece of O2)*
   census(2^20, 8193) = 0: a* odd => t* odd => e_1(T) = 0 impossible
-  - route 📄 *E1-E6*
-    - 📄 **E4 the descent theorem** `X.exterior0916.E4` — chain: *[P] [T]*
+  - route ✅ *E1-E6*: proved by `M.coordinate_line_census_at_rate_half` (PROVED/LIVE)
+    - ✅ **E4 the descent theorem** `X.exterior0916.E4` — chain: *[P] [T]*
       e_1 = ... = e_{a-1} = 0 iff T is a disjoint union of mu_{2^L}-cosets, L = ceil(log2 a)
-      - route 📄 *E1 multiplicativity + E2 antipodal balance + E3 descent*: partial: `M.fold_descent_is_tight` (MEASURED/LIVE), `M.vanishing_elementary_functions_of_polygon_sets` (PROVED/LIVE)
+      - route ✅ *E1 multiplicativity + E2 antipodal balance + E3 descent*: proved by `M.top_gap_forces_coset_union` (PROVED/LIVE); partial: `M.fold_descent_is_tight` (MEASURED/LIVE), `M.vanishing_elementary_functions_of_polygon_sets` (PROVED/LIVE)
       - ↔ same_method `X.y0920.T1` — descent from a vanishing window to coset unions: the exterior chain's prefix descent and the window theorem
       - ↔ same_method `X.ternary0916.link6` — a hole (window of vanishing) forces periodicity
-    - 📄 **E6 the rate-1/2 census theorem** `X.exterior0916.E6` — chain: *[P] [T]*
+    - ✅ **E6 the rate-1/2 census theorem** `X.exterior0916.E6` — chain: *[P] [T]*
       census(n, a) = (3^{n/(2a)} - 1)/2 if a is a power of two, else 0
-      - route 📄 *three states per antipodal pair*: partial: `M.ladder_count` (PROVED/LIVE)
-        - 📄 **E4 the descent theorem** `X.exterior0916.E4` — chain: *[P] [T]* *(see above)*
+      - route ✅ *three states per antipodal pair*: proved by `M.coordinate_line_census_at_rate_half` (PROVED/LIVE); partial: `M.ladder_count` (PROVED/LIVE)
+        - ✅ **E4 the descent theorem** `X.exterior0916.E4` — chain: *[P] [T]* *(see above)*
 - ⬜ **the middle window (general lines, S2)** `X.exterior0916.middle` — chain: *[P] sufficiency; [X] exhaustiveness; S2 unowned*
   e_{t/2}(T) = 0: three families proved sufficient (antipodal, coset, reflective = (RSC)); exhaustiveness REFUTED at (32, 8): 384 unexplained
   - route ⬜ *classify the middle window*: gap: a fourth unidentified stratum at (32, 8); the locus is a census, not a theorem
@@ -733,15 +733,15 @@ Each chain keeps its own steps and words; nothing is normalised. Status is compu
 - ⬜ **links 1-9** `X.ternary0916.chain` — chain: *links 1,3,6-9 [P]/definitional; 2 [D]; 4 star only; 5 residue*
   safety <=> census <= budget (E0) ... attacked <=> cen(n/a, ...) > eps*|F|; both halves the same count
   - route ⬜ *links 1-9*
-    - 📄 **link 4 piercing is a window match** `X.ternary0916.link4` — chain: *[P] O026 133(a), star through x^k only*
+    - ✅ **link 4 piercing is a window match** `X.ternary0916.link4` — chain: *[P] O026 133(a), star through x^k only*
       T pierced iff the transform of 1_T matches a prescribed function on a window of L = d - 1 frequencies, modulo r <= d - a free points
-      - route 📄 *O026 133(a)*: gap: proved only for the star of lines through x^k
+      - route ✅ *O026 133(a)*: proved by `M.piercing_is_a_spectral_window_match` (PROVED/LIVE); gap: proved only for the star of lines through x^k
     - ⬜ **R1 the free points (link 5)** `X.ternary0916.R1` — chain: *residue, untested*
       the hole needs the two free parts to cancel; at r = 0 the chain closes outright: this is S2, general lines, a rank question
       - route ⬜ *test r = 0, 1, 2 at small conductors*: gap: never tested
-    - 📄 **link 6 a spectral hole forces a period** `X.ternary0916.link6` — chain: *[P] NS1003 65*
+    - ✅ **link 6 a spectral hole forces a period** `X.ternary0916.link6` — chain: *[P] NS1003 65*
       a spectral hole of length L => period n/2^{floor log2 L}
-      - route 📄 *five-line Galois argument*: partial: `M.fold_descent_is_tight` (MEASURED/LIVE)
+      - route ✅ *five-line Galois argument*: proved by `M.spectral_gap_theorem_on_a_cyclic_two_group` (PROVED/LIVE); partial: `M.fold_descent_is_tight` (MEASURED/LIVE)
     - ✅ **link 8 the census of distinct values** `X.ternary0916.link8` — chain: *[P] NS1003 31(b)*
       #{distinct values} = cen(h, s) = sum_{u >= d} C(h, u) 2^{h-u}
       - route ✅ *NS1003 31*: proved by `K.coding.both_halves_of_the_prize_are_one_count` (PROVED/LIVE)
@@ -803,12 +803,13 @@ Each chain keeps its own steps and words; nothing is normalised. Status is compu
 *Target:* the arithmetic of Z[zeta_n] at its three places: Galois decides (S/Q-bar) for coset lines, the ramified prime decides (K1) by bounded depth, the split primes decide (O2p)/(Cp)  
 *File:* `notes/PROOF_CHAIN_PROPOSAL_20260908.md`
 
-- ⬜ **1 the chain, L1-L7** `X.proposal0908.chain` — chain: *L1, L3, half of L2 proved; L5 one computation; L6 closed for coordinate-section lines*
+- ❌ **1 the chain, L1-L7** `X.proposal0908.chain` — chain: *L1, L3, half of L2 proved; L5 one computation; L6 closed for coordinate-section lines*
   (E0) + L1 ... L7
-  - route ⬜ *L1-L7*
-    - 📄 **L1 (S/Q-bar) coset lines** `X.proposal0908.L1` — chain: *proved*
+  - route ❌ *L1-L7*
+    - ❌ **L1 (S/Q-bar) coset lines** `X.proposal0908.L1` — chain: *proved*
       pierced at rung a iff union of mu_{2^{floor log2 a + 1}}-cosets, by shell closure (NS1003 65)
-      - route 📄 *shell closure*: partial: `M.fold_descent_is_tight` (MEASURED/LIVE)
+      - route ⬜ *shell closure*: partial: `M.fold_descent_is_tight` (MEASURED/LIVE), `M.spectral_gap_theorem_on_a_cyclic_two_group` (PROVED/LIVE)
+      - refuted ✗ by `M.top_gap_forces_coset_union` (PROVED/LIVE), `M.coordinate_line_census_at_rate_half` (PROVED/LIVE)
     - ⬜ **L2 (S/Q-bar) general lines** `X.proposal0908.L2` — chain: *open: (Theta1), s' != 1*
       block rigidity: affine branch proved; first branch <= s' != 1; non-lacunarity <= (Theta1)
       - route ⬜ *(Theta1) bounded depth*: gap: and s' != 1
@@ -846,9 +847,9 @@ Each chain keeps its own steps and words; nothing is normalised. Status is compu
       eps_mca(C, 1 - rho - a/n) = max_l |Cert_a(l)|/|F| exactly
       - route ✅ *NS1001 6*: proved by `M.E0_mca_is_the_certificate_census` (PROVED/LIVE)
       - ↔ same_statement `X.closing.exact_identity` — (E0)
-    - 📄 **2 (S) over Q-bar: piercing is a gap** `X.complete0907.gap` — chain: *[P] for cyclotomic lines only (audit)*
+    - ✅ **2 (S) over Q-bar: piercing is a gap** `X.complete0907.gap` — chain: *[P] for cyclotomic lines only (audit)*
       for a cyclotomic line X^m E_D at rung a: T pierces iff E_{T u D} has a - 1 consecutive vanishing coefficients
-      - route 📄 *O026 116(e), 117(d)*: gap: scoped to cyclotomic lines by the audit
+      - route ✅ *O026 116(e), 117(d)*: proved by `M.cyclotomic_line_piercing_is_a_gap` (PROVED/LIVE); gap: scoped to cyclotomic lines by the audit
     - ✅ **3 (C) over Q-bar** `X.complete0907.C` — chain: *[P] NS1003 31*
       the census is a distinct-subset-sums count (Lam-Leung)
       - route ✅ *NS1003 31*: proved by `K.coding.both_halves_of_the_prize_are_one_count` (PROVED/LIVE)
@@ -865,7 +866,7 @@ Each chain keeps its own steps and words; nothing is normalised. Status is compu
       - ↔ same_role `X.general.tiv` — the modular keystone vs TIV as a count
   - route ⬜ *as audited: + propagation + s' != 1 + general-line bridge*
     - ✅ **1 (E0)** `X.complete0907.E0` — chain: *[P] NS1001 6* *(see above)*
-    - 📄 **2 (S) over Q-bar: piercing is a gap** `X.complete0907.gap` — chain: *[P] for cyclotomic lines only (audit)* *(see above)*
+    - ✅ **2 (S) over Q-bar: piercing is a gap** `X.complete0907.gap` — chain: *[P] for cyclotomic lines only (audit)* *(see above)*
     - ✅ **3 (C) over Q-bar** `X.complete0907.C` — chain: *[P] NS1003 31* *(see above)*
     - ⬜ **(K1) the Q-bar keystone** `X.complete0907.K1` — chain: *open* *(see above)*
     - ⬜ **(K2) the modular keystone** `X.complete0907.K2` — chain: *open* *(see above)*
@@ -901,12 +902,12 @@ Each chain keeps its own steps and words; nothing is normalised. Status is compu
             - ✅ **link 3 the mass bound** `X.general.link3` — chain: *[P]*
               an exact zero is small at every conductor: |T| <= C(j) (12 at rung 3; 57, 483, 5581 at rungs 4-6), uniform in h
               - route ✅ *Holder against link 1*: proved by `M.mass_bound` (PROVED/LIVE)
-                - 📄 **link 1 flatness** `X.general.link1` — chain: *[P]*
+                - ✅ **link 1 flatness** `X.general.link1` — chain: *[P]*
                   pair-freeness = fold-injectivity, so the dilates' power sums are flat in the mean: sum_c |e_1(w^c)|^2 = h|T|, sum_c |p_l|^2 <= kappa_l h |T|
-                  - route 📄 *Parseval on the fold*: partial: `M.flatness_bound` (PROVED/LIVE); gap: the mean-flatness inequality itself has no corpus node (O026 75(a), 80(c), 81(d))
-                - 📄 **link 2 the eigen-law** `X.general.link2` — chain: *[P]*
+                  - route ✅ *Parseval on the fold*: proved by `M.pair_free_dilates_have_flat_power_sums` (PROVED/LIVE); partial: `M.flatness_bound` (PROVED/LIVE); gap: the mean-flatness inequality itself has no corpus node (O026 75(a), 80(c), 81(d))
+                - ✅ **link 2 the eigen-law** `X.general.link2` — chain: *[P]*
                   Newton-Girard turns e_j(T) = 0 into a relation among power sums of dilates with leading term f^j; at j = 3, 2p_3 = f(3p_2 - f^2)
-                  - route 📄 *Newton-Girard*: gap: not banked as a node (O026 60, 80(a), 81(d))
+                  - route ✅ *Newton-Girard*: proved by `M.newton_e3_criterion` (PROVED/LIVE); gap: not banked as a node (O026 60, 80(a), 81(d))
           - route ⬜ *at every prime p (84-86)*: partial: `M.prime_choice_principle` (PROVED/LIVE); gap: fold-injective safety(3) at p = 3, 5, 7, 11 exhaustive only at small N
       - ↔ same_role `X.closing.L2` — the characteristic-zero (exact) half in two eras: Z-safety(3) of records vs Step B for lines
       - ↔ weaker_than `X.statement0918.K1` — Z-safety(3) is (K1) at rung 3
@@ -941,9 +942,9 @@ Each chain keeps its own steps and words; nothing is normalised. Status is compu
     - ✅ **step 3 count the sides** `X.geometric0905.s3` — chain: *[P]*
       Kummer + closed-polygon sieve + unit vectors kill every split but (4,6), (5,5), (6,6)
       - route ✅ *Lam-Leung as closed polygons*: proved by `K.combinatorics.416A_is_lam_leung` (PROVED/LIVE)
-    - 📄 **step 5 lengths (Pell)** `X.geometric0905.s5` — chain: *[P] O026 79*
+    - ✅ **step 5 lengths (Pell)** `X.geometric0905.s5` — chain: *[P] O026 79*
       (5,5): N = 5 +- sqrt 24, but the only surd on the 2^m-gon is sqrt 2
-      - route 📄 *the real quadratic subfield*
+      - route ✅ *the real quadratic subfield*: proved by `M.surviving_mass_must_be_a_pell_number` (PROVED/LIVE)
       - costumes: `M.pell_conic_tower` (DERIV/LIVE)
   - route ✅ *simplification 98: energy, parity, polygon counts, hexagon, Pell (five steps)*: proved by `M.safety3` (PROVED/LIVE)
   - ↔ same_statement `X.general.zsafety3` — Z-safety(3), proved geometrically: a parallel route
@@ -957,9 +958,9 @@ Each chain keeps its own steps and words; nothing is normalised. Status is compu
 - ⬜ **0 Safety(3) (mod 4)** `X.safetychain0901.safety3` — chain: *mod-4 form open; Z-form proved 09-05*
   the triple-sum counts of a pair-free set are never h-periodic mod 4
   - route ⬜ *safety <=> (MK) (the safety criterion)*
-    - 📄 **5 the safety criterion** `X.safetychain0901.criterion` — chain: *[P]*
+    - ⬜ **5 the safety criterion** `X.safetychain0901.criterion` — chain: *[P]*
       safety(3) <=> (MK): no mixed-parity member is dark, for kappa >= 4
-      - route 📄 *S lane*: partial: `M.safety_criterion` (DERIV/LIVE)
+      - route ⬜ *S lane*: partial: `M.safety_criterion` (DERIV/LIVE); gap: the corpus holds the criterion as DERIV (SAFETY.md, 09-05) although SAFETY_CHAIN tags it [P, S144]: for adjudication
     - ⬜ **6 (MK) on mixed members, the kill digit** `X.safetychain0901.MK` — chain: *open (bypassed by the mass theorem for the Z-form)*
       the one open gate: G1 on v(e_1(S)) = 2 and G2 on v(e_1(S)) = 1
       - route ⬜ *G1 + G2*: asked as `Q.G2_odd_odd`; gap: G1 (Q.G1_shallow) and G2 open; bypassed, not solved, by the mass bound
@@ -977,21 +978,21 @@ Each chain keeps its own steps and words; nothing is normalised. Status is compu
 - ⬜ **9 the answer** `X.digital0825.answer` — chain: *[P given 7-8]*
   delta* = 1 - rho - a*/n off the exact ladder whose base is the boundary-layer evaluation; the field enters once, as (star)
   - route ⬜ *items 1-8 + (star)*
-    - 📄 **1 a lie is a tree** `X.digital0825.tree` — chain: *[P]*
+    - ✅ **1 a lie is a tree** `X.digital0825.tree` — chain: *[P]*
       V_T = prod_b D_{U_b}(X^{2^b}), mass m = sum 2^b |U_b|
-      - route 📄 *the carry tree*: partial: `M.carry_formula` (PROVED/LIVE)
-    - 📄 **2 the challenge is a gap-window** `X.digital0825.window` — chain: *[P]*
+      - route ✅ *the carry tree*: proved by `M.carry_tree_factorization` (PROVED/LIVE); partial: `M.carry_formula` (PROVED/LIVE)
+    - ✅ **2 the challenge is a gap-window** `X.digital0825.window` — chain: *[P]*
       agreement kappa + a forces a-1 vanishing locator coefficients; gamma is the next one; rung 1 is the attack
-      - route 📄 *the locator dictionary*
+      - route ✅ *the locator dictionary*: proved by `M.gapped_locator_normal_form` (PROVED/LIVE)
     - ✅ **3 one fold splits the gap and shares a locator** `X.digital0825.split` — chain: *[P]*
       the gap splits by parity across the polyphase channels, which share one half-length locator; (a, w) -> (a + w)/2^tau
       - route ✅ *renormalization + the Pell norm on-domain*: proved by `M.renormalization` (PROVED/LIVE), `M.transfer_determinant` (THM/LIVE)
-    - 📄 **4 the window pins: certificate = scalar x resultant twist** `X.digital0825.pin` — chain: *[P at the computed strata; general elimination mechanical]*
+    - ⬜ **4 the window pins: certificate = scalar x resultant twist** `X.digital0825.pin` — chain: *[P at the computed strata; general elimination mechanical]*
       gamma = (level-down scalar) x (twist of the carry word), the twist carrying Res(A_U, B_U)
-      - route 📄 *symbolic at (a,u) = (3,3), (4,4)*: gap: general elimination unwritten
-    - 📄 **5 the value is a receipt** `X.digital0825.receipt` — chain: *[P structure + C]*
+      - route ⬜ *symbolic at (a,u) = (3,3), (4,4)*: partial: `M.certificate_is_scalar_times_resultant_twist` (DERIV/LIVE); gap: general elimination unwritten; banked DERIV: two strata computed, general elimination unwritten
+    - ⬜ **5 the value is a receipt** `X.digital0825.receipt` — chain: *[P structure + C]*
       value = root-unit x prod of emitted twists; one fold acts by the distribution relation; the relation calculus is complete (Bass/Ennola)
-      - route 📄 *cyclotomic-unit calculus*: gap: the epsilon-denominators' coupling across levels is classical-anchored, not written
+      - route ⬜ *cyclotomic-unit calculus*: partial: `M.value_is_a_receipt` (DERIV/LIVE); gap: the epsilon-denominators' coupling across levels is classical-anchored, not written; banked DERIV: completeness rests on the Bass/Ennola citation
     - ⬜ **6 equality is bisimilarity** `X.digital0825.bisim` — chain: *[P structure]*
       two seeds have equal values iff their descents match with equal receipts up to units; collisions are generated by grain x strata re-bookings x adjacent-family moves
       - route ⬜ *two evaluation orders of one Bellman recursion*: partial: `M.bellman_seam` (PROVED/LIVE), `M.telescoping_unique_decoding` (DERIV/LIVE); gap: the failure groupoid is DERIV in the corpus
@@ -1015,38 +1016,38 @@ Each chain keeps its own steps and words; nothing is normalised. Status is compu
 *File:* `notes/LEAN_THE_PROOF_20260825.md`  
 *Note:* Lean routes are checked by the corpus lint (declaration present, no sorry in the file); rebuilt 2026-10-20 in a fresh container (lean v4.32.0, mathlib v4.32.0): 3037 jobs, no sorry, LOG batch 115. Scope as the note states: the gapped locator for the monomial pair, the carry tree one level; the corner theorem needs 0 < a, which the prose omits
 
-- 🔷 **3 the antichain: the one determinant** `X.lean0825.antichain` — chain: *P (Lean)*
+- ✅ **3 the antichain: the one determinant** `X.lean0825.antichain` — chain: *P (Lean)*
   Res(A_U, B_U) = +-prod(u_i + u_j) != 0 for pair-free U (root by root)
-  - route 🔷 *terminal-lean Chain/**: Lean: `terminal-lean/TerminalLean/Chain/Polyphase.lean::two_mul_oddHalf_eval`, `terminal-lean/TerminalLean/Chain/Polyphase.lean::oddHalf_eval_ne_zero`
+  - route ✅ *terminal-lean Chain/**: proved by `M.two_determinants` (PROVED/LIVE); Lean: `terminal-lean/TerminalLean/Chain/Polyphase.lean::two_mul_oddHalf_eval`, `terminal-lean/TerminalLean/Chain/Polyphase.lean::oddHalf_eval_ne_zero`
   - ↔ weaker_than `X.proof0825.chart` — the one determinant, root by root -- one clause of section 3
-- 🔷 **2 3/4 the bridge, every pair** `X.lean0825.bridge` — chain: *P (Lean)*
+- ✅ **2 3/4 the bridge, every pair** `X.lean0825.bridge` — chain: *P (Lean)*
   Bad(L) = image(S -> gamma_S); the bad count is the cardinality of the image; the rank trichotomy
-  - route 🔷 *terminal-lean Chain/**: Lean: `terminal-lean/TerminalLean/Chain/Bridge.lean::mcaBadSet_eq_image`, `terminal-lean/TerminalLean/Chain/Bridge.lean::mcaBadCount_eq_ncard_image`, `terminal-lean/TerminalLean/Chain/Bridge.lean::set_trichotomy`
+  - route ✅ *terminal-lean Chain/**: proved by `M.bridge_census_is_error` (PROVED/LIVE); Lean: `terminal-lean/TerminalLean/Chain/Bridge.lean::mcaBadSet_eq_image`, `terminal-lean/TerminalLean/Chain/Bridge.lean::mcaBadCount_eq_ncard_image`, `terminal-lean/TerminalLean/Chain/Bridge.lean::set_trichotomy`
   - ↔ same_statement `X.proof0825.bridge`
-- 🔷 **3 the chart: Pascal is the leading theory** `X.lean0825.chart` — chain: *P (Lean)*
+- ✅ **3 the chart: Pascal is the leading theory** `X.lean0825.chart` — chain: *P (Lean)*
   e_j(T) = C(m, j) mod q; which j survive (Lucas); m = 2^r - 2 => even j die
-  - route 🔷 *terminal-lean Chain/**: Lean: `terminal-lean/TerminalLean/Chain/Digital.lean::digital_congruence`, `terminal-lean/TerminalLean/Chain/Lucas.lean::odd_choose_iff`, `terminal-lean/TerminalLean/Chain/Lucas.lean::even_family_empty`
+  - route ✅ *terminal-lean Chain/**: proved by `M.digital_theorem` (PROVED/LIVE), `K.combinatorics.416A_is_lam_leung` (PROVED/LIVE); Lean: `terminal-lean/TerminalLean/Chain/Digital.lean::digital_congruence`, `terminal-lean/TerminalLean/Chain/Lucas.lean::odd_choose_iff`, `terminal-lean/TerminalLean/Chain/Lucas.lean::even_family_empty`
   - ↔ weaker_than `X.proof0825.chart` — the Pascal / Lucas clause of section 3, without the antichain
   - ↔ same_statement `X.landing0820.digital` — the digital theorem and the even-j kill
-- 🔷 **5 the fold preserves the gap** `X.lean0825.fold` — chain: *P (Lean)*
+- ✅ **5 the fold preserves the gap** `X.lean0825.fold` — chain: *P (Lean)*
   full row rank of the band stack: from pB + qA = 0, coprimality and deg p < deg A force p = q = 0; the Pell coupling
-  - route 🔷 *terminal-lean Chain/**: Lean: `terminal-lean/TerminalLean/Chain/Transfer.lean::no_row_dependency`, `terminal-lean/TerminalLean/Chain/Transfer.lean::polyphase_no_row_dependency`, `terminal-lean/TerminalLean/Chain/Polyphase.lean::pell_gen`, `terminal-lean/TerminalLean/Chain/Polyphase.lean::isRelPrime_polyphase_gen`
+  - route ✅ *terminal-lean Chain/**: proved by `M.band_stack_full_row_rank` (PROVED/LIVE); Lean: `terminal-lean/TerminalLean/Chain/Transfer.lean::no_row_dependency`, `terminal-lean/TerminalLean/Chain/Transfer.lean::polyphase_no_row_dependency`, `terminal-lean/TerminalLean/Chain/Polyphase.lean::pell_gen`, `terminal-lean/TerminalLean/Chain/Polyphase.lean::isRelPrime_polyphase_gen`
   - ↔ same_statement `X.proof0825.fold`
-- ⬜ **4 a lie is a gapped locator** `X.lean0825.gap` — chain: *P (Lean)*
+- ✅ **4 a lie is a gapped locator** `X.lean0825.gap` — chain: *P (Lean)*
   the locator dictionary (A9) and the binomial-line witness; the carry tree V_T = prod_b D_{U_b}(X^{2^b})
-  - route ⬜ *terminal-lean Chain/**: Lean: `terminal-lean/TerminalLean/Chain/BinomialLine.lean::binomial_line_witness`, `terminal-lean/TerminalLean/Chain/Stratum.lean::gen_carry`; gap: the monomial pair; the carry tree at one level
+  - route ✅ *terminal-lean Chain/**: proved by `M.gapped_locator_normal_form` (PROVED/LIVE), `M.carry_tree_factorization` (PROVED/LIVE); Lean: `terminal-lean/TerminalLean/Chain/BinomialLine.lean::binomial_line_witness`, `terminal-lean/TerminalLean/Chain/Stratum.lean::gen_carry`; gap: the monomial pair; the carry tree at one level
   - ↔ weaker_than `X.proof0825.gap` — the monomial pair and one level of the carry tree, not the general locator
-- 🔷 **8 the gate: row, window, sign and corner-carry laws** `X.lean0825.gate` — chain: *P (Lean)*
+- ✅ **8 the gate: row, window, sign and corner-carry laws** `X.lean0825.gate` — chain: *P (Lean)*
   alive runs have length exactly 2^{v2(m)}; a rung-a window is alive iff 2^{ceil(log2 a)} | m; even mass => odd live index; a corner is carry-free iff a = 2^k
-  - route 🔷 *terminal-lean Chain/**: Lean: `terminal-lean/TerminalLean/Chain/Gate.lean::alive_run`, `terminal-lean/TerminalLean/Chain/Gate.lean::run_law`, `terminal-lean/TerminalLean/Chain/Gate.lean::window_law`, `terminal-lean/TerminalLean/Chain/Gate.lean::sign_law`, `terminal-lean/TerminalLean/Chain/Gate.lean::corner_carry_free`
+  - route ✅ *terminal-lean Chain/**: proved by `M.lucas_gate_runs_and_windows` (PROVED/LIVE), `M.gate_sign_law_and_carry_free_corners` (PROVED/LIVE); Lean: `terminal-lean/TerminalLean/Chain/Gate.lean::alive_run`, `terminal-lean/TerminalLean/Chain/Gate.lean::run_law`, `terminal-lean/TerminalLean/Chain/Gate.lean::window_law`, `terminal-lean/TerminalLean/Chain/Gate.lean::sign_law`, `terminal-lean/TerminalLean/Chain/Gate.lean::corner_carry_free`
   - ↔ weaker_than `X.proof0825.gate` — the row / window / sign / corner-carry laws; 'off-lattice masses land corner-early' is not formalised
-- 🔷 **6 pin or pay** `X.lean0825.pinpay` — chain: *P (Lean)*
+- ✅ **6 pin or pay** `X.lean0825.pinpay` — chain: *P (Lean)*
   pinned => the rung does not grow; the free branch pays exactly the carry
-  - route 🔷 *terminal-lean Chain/**: Lean: `terminal-lean/TerminalLean/Chain/Slack.lean::pinned_rung_le`, `terminal-lean/TerminalLean/Chain/Slack.lean::free_payment_eq_carry`, `terminal-lean/TerminalLean/Chain/Slack.lean::free_slack_eq`
+  - route ✅ *terminal-lean Chain/**: proved by `M.step_theorem` (PROVED/LIVE); Lean: `terminal-lean/TerminalLean/Chain/Slack.lean::pinned_rung_le`, `terminal-lean/TerminalLean/Chain/Slack.lean::free_payment_eq_carry`, `terminal-lean/TerminalLean/Chain/Slack.lean::free_slack_eq`
   - ↔ same_statement `X.proof0825.pinpay`
-- 🔷 **7 the slack law, the corner, overshoot** `X.lean0825.slack` — chain: *P (Lean)*
+- ✅ **7 the slack law, the corner, overshoot** `X.lean0825.slack` — chain: *P (Lean)*
   sigma' = sigma/2 - u and termination; V = X^a + c is a mu_a-coset (0 < a); overshoot => empty
-  - route 🔷 *terminal-lean Chain/**: Lean: `terminal-lean/TerminalLean/Chain/Slack.lean::slack_renormalization`, `terminal-lean/TerminalLean/Chain/Slack.lean::slack_terminates`, `terminal-lean/TerminalLean/Chain/Corner.lean::locator_corner`, `terminal-lean/TerminalLean/Chain/Corner.lean::corner_coset`, `terminal-lean/TerminalLean/Chain/Corner.lean::overshoot_empty`
+  - route ✅ *terminal-lean Chain/**: proved by `M.slack_law` (PROVED/LIVE); Lean: `terminal-lean/TerminalLean/Chain/Slack.lean::slack_renormalization`, `terminal-lean/TerminalLean/Chain/Slack.lean::slack_terminates`, `terminal-lean/TerminalLean/Chain/Corner.lean::locator_corner`, `terminal-lean/TerminalLean/Chain/Corner.lean::corner_coset`, `terminal-lean/TerminalLean/Chain/Corner.lean::overshoot_empty`
   - ↔ same_statement `X.proof0825.slack`
 
 ### `X.proof0825` — THE PROOF: unique decoding of smooth domains, and the prize point (2026-08-25)
@@ -1073,16 +1074,16 @@ Each chain keeps its own steps and words; nothing is normalised. Status is compu
           rank M(S) = 0 <=> CA on S; rank 1 <=> exactly one bad challenge; Bad(L) = image(S -> gamma_S), an equality
           - route ✅ *two lines of rank algebra, GRS dual*: proved by `M.bridge_census_is_error` (PROVED/LIVE), `K.coding.the_census_is_the_error` (PROVED/LIVE)
           - ↔ same_statement `X.complete0907.E0` — the MCA error is exactly the certificate census over |F| (per line; (E0) takes the max)
-        - 📄 **3 the chart: everything is 1 + small** `X.proof0825.chart` — chain: *[P]*
+        - ✅ **3 the chart: everything is 1 + small** `X.proof0825.chart` — chain: *[P]*
           every domain point is 1 + u, v(u) > 0; e_j(T) = C(m,j) mod q; for pair-free U, Res(A_U, B_U) = +-prod_{i<j}(u_i + u_j) != 0 (the one determinant)
-          - route 📄 *Pascal leading theory + the strong antichain*: partial: `M.digit1_law` (PROVED/LIVE), `M.transfer_determinant` (THM/LIVE); gap: the factored resultant Res = +-prod(u_i + u_j) has no corpus node
-        - 📄 **4 step one: a lie is a gapped locator** `X.proof0825.gap` — chain: *[P]*
+          - route ✅ *Pascal leading theory + the strong antichain*: proved by `M.digital_theorem` (PROVED/LIVE), `M.two_determinants` (PROVED/LIVE); partial: `M.digit1_law` (PROVED/LIVE), `M.transfer_determinant` (THM/LIVE); gap: the factored resultant Res = +-prod(u_i + u_j) has no corpus node
+        - ✅ **4 step one: a lie is a gapped locator** `X.proof0825.gap` — chain: *[P]*
           V_T = prod_b D_{U_b}(X^{2^b}); a rung-a failure is e_1 = ... = e_{a-1} = 0 with certificate +-e_a
-          - route 📄 *the carry tree + the locator dictionary (A9)*: partial: `K.coding.the_gap_condition_has_a_published_name` (PROVED/LIVE)
+          - route ✅ *the carry tree + the locator dictionary (A9)*: proved by `M.carry_tree_factorization` (PROVED/LIVE), `M.gapped_locator_normal_form` (PROVED/LIVE); partial: `K.coding.the_gap_condition_has_a_published_name` (PROVED/LIVE)
           - ↔ same_statement `X.digital0825.window` — the gap-window / gapped locator
-        - 📄 **5 step two: the fold preserves the gap** `X.proof0825.fold` — chain: *[P]*
+        - ✅ **5 step two: the fold preserves the gap** `X.proof0825.fold` — chain: *[P]*
           the truncated band stack of the coprime pair (A_U, B_U) has full row rank at every truncation, so the gap transfers to the half-length shared locator
-          - route 📄 *coprimality (Res != 0) forces p = q = 0*: partial: `M.transfer_determinant` (THM/LIVE)
+          - route ✅ *coprimality (Res != 0) forces p = q = 0*: proved by `M.band_stack_full_row_rank` (PROVED/LIVE); partial: `M.transfer_determinant` (THM/LIVE)
           - ↔ same_role `X.digital0825.split`
         - ✅ **6 step three: pin or pay** `X.proof0825.pinpay` — chain: *[P - derived at R533, B136]*
           prod(1 - tz) = A(z) B(z^2): A's odd coefficients vanish to order a, the even half descends at rung ceil(a/2); u = 0 or u >= a; F = (u - a)/2
@@ -1091,9 +1092,9 @@ Each chain keeps its own steps and words; nothing is normalised. Status is compu
         - ✅ **7 step four: the slack law** `X.proof0825.slack` — chain: *[P]*
           sigma' = sigma/2 - u: every telescope ends at the corner (a coset) or overshoots (empty)
           - route ✅ *the slack law*: proved by `M.slack_law` (PROVED/LIVE)
-        - 📄 **8 step five: the gate (the staircase is Lucas)** `X.proof0825.gate` — chain: *[P as marked] (R517)*
+        - ⬜ **8 step five: the gate (the staircase is Lucas)** `X.proof0825.gate` — chain: *[P as marked] (R517)*
           alive readouts are odd entries of Pascal row m-1, in runs of length 2^{v2(m)}; the rung-a window is alive iff 2^{ceil(log2 a)} | m; off-lattice masses land corner-early
-          - route 📄 *row / window / sign laws (Lucas, Kummer)*: gap: 'delayed => corner-sized' rides on measured entry factors (rung 3 about x3, rung 4 = 0); Lemma B (R521) closes it as assembled
+          - route ⬜ *row / window / sign laws (Lucas, Kummer)*: partial: `M.lucas_gate_runs_and_windows` (PROVED/LIVE), `M.gate_sign_law_and_carry_free_corners` (PROVED/LIVE); gap: 'delayed => corner-sized' rides on measured entry factors (rung 3 about x3, rung 4 = 0); Lemma B (R521) closes it as assembled; the row, window, sign and corner-carry laws are banked (and in Lean); 'off-lattice masses land corner-early' rides measured entry factors
           - ↔ same_role `X.digital0825.boundary` — item 8's boundary derived: rung 3 forced carry, rung 4 carry-free corner (B119(iv))
         - ✅ **9 step six: the staircase** `X.proof0825.staircase` — chain: *[P given 8's marked residues]; base corrected R532*
           beta(a, n) = beta_free(n / 2^{ceil(log2 a)}) + O(1), base beta_free(N) = log2 3^{N/2} exactly
@@ -1140,19 +1141,19 @@ Each chain keeps its own steps and words; nothing is normalised. Status is compu
 - ⬜ **5 the chain, in ten lines** `X.beautiful0824.chain` — chain: *'the prize is not proved'*
   lines 1-8 proved; line 9 the census, a bounded two-sided squeeze; line 10 the prime
   - route ⬜ *ten lines*
-    - 📄 **1 ONE LEMMA** `X.beautiful0824.l1` — chain: *[P]*
+    - ✅ **1 ONE LEMMA** `X.beautiful0824.l1` — chain: *[P]*
       subtraction: every reduction is a move
-      - route 📄 *the subtraction lemma*
-    - 📄 **2 ONE DICTIONARY** `X.beautiful0824.l2` — chain: *[P]*
+      - route ✅ *the subtraction lemma*: proved by `M.subtraction_lemma` (PROVED/LIVE)
+    - ✅ **2 ONE DICTIONARY** `X.beautiful0824.l2` — chain: *[P]*
       certification = convolution with the locator; configurations = divisors of x^n - 1
-      - route 📄 *A9*
-    - 📄 **3 ONE GEOMETRY** `X.beautiful0824.l3` — chain: *[P]*
+      - route ✅ *A9*: proved by `M.locator_dictionary` (PROVED/LIVE)
+    - ✅ **3 ONE GEOMETRY** `X.beautiful0824.l3` — chain: *[P]*
       codim 2 = the answer point; the attack is the horizon's own census, unconditional at every rate
-      - route 📄 *the horizon census*: gap: the 'answer at rung 2' reading was later put over the allowance (CHAIN_PAPER 67)
+      - route ✅ *the horizon census*: proved by `M.answer_point_rung` (PROVED/LIVE), `M.product_word_attack` (PROVED/LIVE); gap: the 'answer at rung 2' reading was later put over the allowance (CHAIN_PAPER 67)
       - ↔ same_role `X.paper0823.thmA`
-    - 📄 **4 ONE COLLAPSE** `X.beautiful0824.l4` — chain: *[P]*
+    - ✅ **4 ONE COLLAPSE** `X.beautiful0824.l4` — chain: *[P]*
       mod q the domain is a point; digits are derivatives; the certificate is a carry-free positional numeral
-      - route 📄 *the digit calculus*: partial: `M.digit1_law` (PROVED/LIVE), `M.certificate_is_a_unit` (PROVED/LIVE)
+      - route ✅ *the digit calculus*: proved by `M.digital_theorem` (PROVED/LIVE), `M.certificate_is_a_unit` (PROVED/LIVE); partial: `M.digit1_law` (PROVED/LIVE), `M.certificate_is_a_unit` (PROVED/LIVE)
       - ↔ same_role `X.paper0823.digital`
     - ✅ **5 ONE TREE** `X.beautiful0824.l5` — chain: *[P]*
       two directions: commit (families) and verify (images); certificates exposed at every level
@@ -1161,12 +1162,12 @@ Each chain keeps its own steps and words; nothing is normalised. Status is compu
       the polyphase product; det M_U = the carry locator V_Ubar; exceptions = poles
       - route ✅ *the transfer determinant*: proved by `M.transfer_determinant` (THM/LIVE)
       - ↔ same_method `X.proof0825.fold` — the polyphase determinant / the factored resultant
-    - 📄 **7 ONE IMPOSSIBILITY** `X.beautiful0824.l7` — chain: *[P]*
+    - ✅ **7 ONE IMPOSSIBILITY** `X.beautiful0824.l7` — chain: *[P]*
       Kronecker: symmetries are exactly the valuation-neutral moves; binding is the product formula
-      - route 📄 *Kronecker*
-    - 📄 **8 ONE RECURSION** `X.beautiful0824.l8` — chain: *[P]*
+      - route ✅ *Kronecker*: proved by `M.kronecker_flat_units_are_roots_of_unity` (THM/LIVE)
+    - ⬜ **8 ONE RECURSION** `X.beautiful0824.l8` — chain: *[P]*
       two telescopes; the free-image law J(M) ~ 2^M/(2M) fixes the minimal stratum
-      - route 📄 *the family telescope*: partial: `M.family_telescope` (DERIV/LIVE)
+      - route ⬜ *the family telescope*: partial: `M.family_telescope` (DERIV/LIVE), `M.free_image_law` (MEASURED/LIVE); gap: line 8 tags the free-image law [P]; it is a fit to four points ([M]), and the family telescope is DERIV
     - ⬜ **9 ONE SQUEEZE** `X.beautiful0824.l9` — chain: *[O]*
       both ends of the strata closed, leaving a finite middle interval with budget 2^{7.0} at the instance
       - route ⬜ *squeeze from both ends*: partial: `M.census_identity` (PROVED/LIVE); gap: the middle strata; rev 2's abundance reading retracted by R470; tried: `M.bad_le_family` (DERIV/REFUTED), `K.coding.safety_needs_collision_abundance` (DERIV/REFUTED)
@@ -1185,9 +1186,9 @@ Each chain keeps its own steps and words; nothing is normalised. Status is compu
 - ⬜ **69 sufficiency, once** `X.paper0823.prize` — chain: *'the prize is not proved'*
   [the census] + [the certificate] => Theorems B and C at rate 1/2 at a named instance; + [the menu] => the menu; + [the list side] => the list challenge
   - route ⬜ *Theorem A + Theorem B + menu + list side*
-    - 📄 **66 Theorem A (the attack)** `X.paper0823.thmA` — chain: *unconditional; every rate; every field containing mu_n*
+    - ✅ **66 Theorem A (the attack)** `X.paper0823.thmA` — chain: *unconditional; every rate; every field containing mu_n*
       if C(n, kappa+1)/n > 2^{A+1} and E >= log2 kappa + 2 then delta*_mca, delta*_list <= 1 - (kappa+2)/n: capacity is at rung >= 2
-      - route 📄 *items 48, 3: the horizon's own census*
+      - route ✅ *items 48, 3: the horizon's own census*: proved by `M.product_word_attack` (PROVED/LIVE)
     - ⬜ **67 Theorem B (safety at the answer point)** `X.paper0823.thmB` — chain: *modulo 68 and 62; answer bracketed, not pinned (R453)*
       delta*_mca = 1 - rho - a*/n, a* the least admissible rung whose census fits, modulo the census law (68) and cleanness (62)
       - route ⬜ *exact identity + stratified census + cleanness*
@@ -1238,9 +1239,9 @@ Each chain keeps its own steps and words; nothing is normalised. Status is compu
           dead / pinned / free quarters; the census target is the crystal C(n/2, n/4 - 1), not the ladder (3^{n/4} +- 1)/2; honest margin ~2.4 bits at n = 256
           - route ⬜ *ladder and crystal counts + the measured law*: partial: `M.ladder_count` (PROVED/LIVE), `M.crystal_count` (PROVED/LIVE), `K.coding.census_target_is_crystal` (MEASURED/LIVE); gap: the maximum tracks the crystal by measurement (n <= 32), not proof
           - ↔ same_role `X.beautiful0824.l9`
-        - 📄 **9 rigidity: the cell-closed injection** `X.landing0820.rigidity` — chain: *[P; verified n = 16]*
+        - ✅ **9 rigidity: the cell-closed injection** `X.landing0820.rigidity` — chain: *[P; verified n = 16]*
           on a cell-closed witness a bad gamma is unique unless CA holds, so cell-closed bad gammas number at most the crystal
-          - route 📄 *move dictionary, frozen tower, balance identity*: partial: `K.coding.crystal_classified_unconditionally` (PROVED/LIVE)
+          - route ✅ *move dictionary, frozen tower, balance identity*: proved by `M.movable` (PROVED/LIVE), `M.cell_closed_injection_bound` (PROVED/LIVE); partial: `K.coding.crystal_classified_unconditionally` (PROVED/LIVE)
         - ⬜ **10.1 the Keystone (K1), (K2)** `X.landing0820.keystone` — chain: *[O; domain-only, prime-free]*
           bound |F_j| for odd j: (K1) the number of horizon-passing cell-sets, (K2) a lower bound on the sign-rank rho(C); both must be identities
           - route ⬜ *blocks 0, 1, 2 of the q-adic expansion*: partial: `K.coding.keystone_must_be_exact` (DERIV/LIVE); gap: a Prouhet-Tarry-Escott coincidence in characteristic 2; tried: `K.coding.lossy_keystone_suffices` (DERIV/SUPERSEDED)
@@ -1262,9 +1263,9 @@ Each chain keeps its own steps and words; nothing is normalised. Status is compu
 - ⬜ **C16 what the chain establishes** `X.ledger0820.C16` — chain: *[P, as scoped]*
   Theorem A outright; Theorem B modulo K1 + K3 + the quotient collapse; Theorem C for a named prime
   - route ⬜ *A + B + C*
-    - 📄 **C6 Theorem A, the attack** `X.ledger0820.thmA` — chain: *[P] unconditional*
+    - ✅ **C6 Theorem A, the attack** `X.ledger0820.thmA` — chain: *[P] unconditional*
       the product word x^{n-1} + x^kappa has C(n, s)/n list elements; its quotient line gives as many bad challenges: delta*_mca, delta*_list <= 1 - (kappa+2)/n
-      - route 📄 *product word + quotient line*
+      - route ✅ *product word + quotient line*: proved by `M.product_word_attack` (PROVED/LIVE)
       - ↔ same_statement `X.paper0823.thmA` — CHAIN C6 = CHAIN_PAPER item 66
     - ⬜ **Theorem B (rung 2, in the band)** `X.ledger0820.thmB` — chain: *modulo K1 + K3 + the quotient collapse*
       at a clean prime, modulo K1: delta*_mca = 1 - rho - 2/n for n in the band C10
@@ -1283,9 +1284,9 @@ Each chain keeps its own steps and words; nothing is normalised. Status is compu
           decidable per instance; unconditional above the weight floor; no averaging over primes
           - route ⬜ *C2, C4, C5*: partial: `M.accident_is_divisibility` (PROVED/LIVE), `K.lattice.cleanness_is_single_level` (PROVED/LIVE); gap: the computation
           - ↔ same_statement `X.paper0823.clean`
-        - 📄 **C15 interleaving** `X.ledger0820.C15` — chain: *[P]*
+        - ✅ **C15 interleaving** `X.ledger0820.C15` — chain: *[P]*
           eps_mca(C^{=d}, delta) = eps_mca(C, delta) for every F-additive code and degree d
-          - route 📄 *LANDING 2.2 / [Jo26] Thm 4.7*
+          - route ✅ *LANDING 2.2 / [Jo26] Thm 4.7*: proved by `M.mca_is_interleaving_invariant` (THM/LIVE)
       - ↔ same_role `X.paper0823.thmB`
     - ⬜ **K4 the list side's universal half** `X.ledger0820.K4` — chain: *[O]*
       every word, not only the monomials of B6
@@ -1305,9 +1306,9 @@ Each chain keeps its own steps and words; nothing is normalised. Status is compu
 - ⬜ **VI.3 the budget as a ratio** `X.parametric0820.soundness` — chain: *definitional + open K1-K3*
   soundness <=> X + log2(1 + Theta) <= A, Theta = sum_{t >= 1} Xi_t / Xi_0 the excess ratio
   - route ⬜ *Parts I-V + K1 + K2 + K3*
-    - 📄 **Parts I-V (the digital half)** `X.parametric0820.digital` — chain: *proved (Part VII)*
+    - ⬜ **Parts I-V (the digital half)** `X.parametric0820.digital` — chain: *proved (Part VII)*
       unconditional and instance-free; a = 2 derived as the fold's fixed point (V.6-V.7)
-      - route 📄 *digital names and empties strata*
+      - route ⬜ *digital names and empties strata*: partial: `M.digital_theorem` (PROVED/LIVE), `M.answer_point_rung` (PROVED/LIVE), `M.folded_times_squarefree` (PROVED/LIVE); gap: not banked as a whole: the file is superseded by CHAIN.md ('do not quote forward'), and its II.2 and II.6 were wrong as stated
     - ⬜ **K1 the excess beyond the descent stratum** `X.parametric0820.K1` — chain: *open*
       bound sum_{t >= 2} Xi_t / Xi_0
       - route ⬜ *V.9 gives its exact form*: gap: its measure is not bounded
@@ -1330,9 +1331,9 @@ Each chain keeps its own steps and words; nothing is normalised. Status is compu
 - ⬜ **2 the Grand List answer (m = 1): 126/256** `X.answers0816.list` — chain: *conditional*
   delta*_list = 126/256, one rung above the MCA answer
   - route ⬜ *attack above + safety at 126/256*
-    - 📄 **list attack side** `X.answers0816.list_attack` — chain: *[PROVED]*
+    - ✅ **list attack side** `X.answers0816.list_attack` — chain: *[PROVED]*
       the word x^{n-1} + x^k has 2^{243.66} distinct codewords at agreement 129
-      - route 📄 *R125's family*
+      - route ✅ *R125's family*: proved by `M.product_word_attack` (PROVED/LIVE)
     - ⬜ **list safety side** `X.answers0816.list_safety` — chain: *[RSD] structured, [OPEN] in full*
       |Lambda(C, 126/256)| <= 2^127: a list element needs two pinned symmetric conditions, ~2^61 under RSD, ~66 bits of margin
       - route ⬜ *two-pinned classes (Theorems A/B two-level, R140-141) + RSD*: gap: all words open
@@ -1376,12 +1377,12 @@ Each chain keeps its own steps and words; nothing is normalised. Status is compu
 - ⬜ **the attack half (old target)** `X.reduction0816.attack` — chain: *reduced to a named external conjecture*
   the ladder terminates at d = 1: max_lambda N(lambda) <= 2^127 at d = 2
   - route ⬜ *Theorems A, B, residual, semistability + RSD*
-    - 📄 **Theorem A (R111-A)** `X.reduction0816.thmA` — chain: *proved*
+    - ✅ **Theorem A (R111-A)** `X.reduction0816.thmA` — chain: *proved*
       N(lambda) = sum over ternary u in L + t_lambda with k(u) = s mod 2 of W(k(u))
-      - route 📄 *R111*: gap: verified class by class at 44 primes; no corpus node
-    - 📄 **Theorem B (R111-B)** `X.reduction0816.thmB` — chain: *proved*
+      - route ✅ *R111*: proved by `M.class_count_as_ternary_lattice_sum` (PROVED/LIVE); gap: verified class by class at 44 primes; no corpus node
+    - ✅ **Theorem B (R111-B)** `X.reduction0816.thmB` — chain: *proved*
       max_lambda N(lambda) <= C(h, s/2) rho_sigma(L) by Banaszczyk
-      - route 📄 *Banaszczyk*
+      - route ✅ *Banaszczyk*: proved by `M.class_count_banaszczyk_bound` (PROVED/LIVE)
     - ⬜ **the residual is one number** `X.reduction0816.residual` — chain: *exact restatement*
       rho_sigma(p minus 0) <= 6.2147 at q = 0.5052, sigma = 2.1450
       - route ⬜ *restatement*: partial: `K.lattice.residual_is_a_single_number` (DERIV/LIVE), `M.residual_is_one_number` (DERIV/LIVE); gap: best unconditional 2^{102.46} vs 2^{2.64} needed
@@ -1390,8 +1391,8 @@ Each chain keeps its own steps and words; nothing is normalised. Status is compu
       p^{-1/128} p is a stable lattice (Theorem 132-A, proved); the RSD conjecture then gives rho_sigma <= 0.0052, 10.22 bits of slack
       - route ⬜ *132-A + RSD*: partial: `M.semistable` (PROVED/LIVE); gap: the Regev-Stephens-Davidowitz Gaussian-mass conjecture, proved to rank 32 (unimodular)
   - route ⬜ *Conjecture 126-A (C = 2^{0.9h})*
-    - 📄 **Theorem A (R111-A)** `X.reduction0816.thmA` — chain: *proved* *(see above)*
-    - 📄 **Theorem B (R111-B)** `X.reduction0816.thmB` — chain: *proved* *(see above)*
+    - ✅ **Theorem A (R111-A)** `X.reduction0816.thmA` — chain: *proved* *(see above)*
+    - ✅ **Theorem B (R111-B)** `X.reduction0816.thmB` — chain: *proved* *(see above)*
     - ⬜ **Conjecture 126-A** `X.reduction0816.c126` — chain: *conjectured; superseded on the critical path*
       for integral balanced L of rank h: det(L) rho_q(L minus 0) <= C (theta(q)^h - 1); any C <= 2^{0.912h} closes
       - route ⬜ *open*: gap: needs a 139.8-bit gain over the trivial bound
@@ -1409,9 +1410,9 @@ Each chain keeps its own steps and words; nothing is normalised. Status is compu
 - ⬜ **links 8-9: assembly and the sandwich** `X.links0814.prize` — chain: *conditional on links 4, 6, 7*
   #bad <= floor(delta n) + base(telescope) + C . L_J per line, so eps_mca <= poly(n)/q, and Cho26's cap pins delta*
   - route ⬜ *route (a), per field: Lemmas A + B + C (bounded-height families)*
-    - 📄 **link 0 a torsion-coincidence count** `X.links0814.link0` — chain: *PROVED, exact identity*
+    - ⬜ **link 0 a torsion-coincidence count** `X.links0814.link0` — chain: *PROVED, exact identity*
       W(M,D) = p^{-D} sum_f prod_c 2cos(2 pi f(z_c) x_c / p): badness is a coincidence of character values at 2-power torsion
-      - route 📄 *season identity (F)*
+      - route ⬜ *season identity (F)*: partial: `M.dual_count_as_a_cosine_product` (PROVED/LIVE); gap: banked at COMMIT depth from the chain's statement; the season identity's note is not re-read
     - ✅ **link 1 characteristic zero classifies** `X.links0814.link1` — chain: *PROVED / CLASSICAL*
       for M = 2^a the minimal vanishing relations of M-th roots of unity are antipodal pairs, a lattice basis of the vanishing lattice
       - route ✅ *Lam-Leung at a prime power*: proved by `M.balance_theorem_prime_power_polygon` (PROVED/LIVE)
@@ -1421,15 +1422,15 @@ Each chain keeps its own steps and words; nothing is normalised. Status is compu
       - route ✅ *Parseval + AM-GM*: proved by `M.accident_is_divisibility` (PROVED/LIVE)
       - ↔ same_method `X.proof0825.residue` — Parseval + AM-GM: the flatness bound on the norm
       - ↔ same_role `X.landing0820.tiv` — accidents are policed by height: the field half
-    - 📄 **link 3 counts are quantized** `X.links0814.link3` — chain: *PROVED*
+    - ✅ **link 3 counts are quantized** `X.links0814.link3` — chain: *PROVED*
       the holomorph acts freely on nonzero ideal-cube vectors, so witness families are unions of size-M necklaces
-      - route 📄 *integrality*
+      - route ✅ *integrality*: proved by `M.witness_families_are_necklace_unions` (PROVED/LIVE)
     - ⬜ **link 4 / Lemma A torsion transfer** `X.links0814.lemA` — chain: *OPEN LEMMA A*
       for bounded-height t-sparse differences, the agreement set is <= C(t) cosets of mu_g plus <= E(t) points, for p outside an explicit finite set
       - route ⬜ *Mann / Conway-Jones + Liouville failure set*: gap: the uniform reduction; generic prize lines have no small-height lift
-    - 📄 **link 5 the tangent layer** `X.links0814.link5` — chain: *PROVED (Cho26 Thm 10.1)*
+    - ✅ **link 5 the tangent layer** `X.links0814.link5` — chain: *PROVED (Cho26 Thm 10.1)*
       below half the distance every MCA-bad slope of a column-close pair is one of <= floor(delta n) tangent ratios, or CA-bad with the same witness
-      - route 📄 *Cho26 Thm 10.1 (external)*
+      - route ✅ *Cho26 Thm 10.1 (external)*: proved by `M.cho26_tangent_layer` (THM/LIVE)
     - ⬜ **link 6 / Lemma B telescope at a rich rung** `X.links0814.lemB` — chain: *OPEN LEMMA B*
       for (n, k) -> (n/2, ceil(k/2)), k >= 4: the descent bijection of coset-witnessed bad slopes holds and the non-coset residual grows by at most a constant
       - route ⬜ *Cho26 Thm 9.4 (fibre-constant lines) + a k >= 4 list decoder*: gap: the residual comparison
@@ -1437,21 +1438,21 @@ Each chain keeps its own steps and words; nothing is normalised. Status is compu
     - ⬜ **link 7 / Lemma C residue count** `X.links0814.lemC` — chain: *OPEN LEMMA C*
       at Johnson-safe agreement, MCA-bad slopes of a line with only aperiodic witnesses number at most C . L_J(a)
       - route ⬜ *pair-interleaved Johnson double count (Cho26 Thm 9.14 / 10.4)*: gap: not written
-    - 📄 **link 9 the sandwich** `X.links0814.link9` — chain: *upper side PROVED (external)*
+    - ✅ **link 9 the sandwich** `X.links0814.link9` — chain: *upper side PROVED (external)*
       Cho26's universal cap gives delta*(2^-128) <= 1 - rho - 2^-9 at every prize field
-      - route 📄 *Cho26 universal cap (external)*
+      - route ✅ *Cho26 universal cap (external)*: proved by `M.cho26_universal_cap` (THM/LIVE)
   - route ⬜ *route (b), almost all fields + finite audits*
-    - 📄 **link 0 a torsion-coincidence count** `X.links0814.link0` — chain: *PROVED, exact identity* *(see above)*
+    - ⬜ **link 0 a torsion-coincidence count** `X.links0814.link0` — chain: *PROVED, exact identity* *(see above)*
     - ✅ **link 1 characteristic zero classifies** `X.links0814.link1` — chain: *PROVED / CLASSICAL* *(see above)*
     - ✅ **link 2 height polices the reduction** `X.links0814.link2` — chain: *PROVED + verified* *(see above)*
-    - 📄 **link 3 counts are quantized** `X.links0814.link3` — chain: *PROVED* *(see above)*
+    - ✅ **link 3 counts are quantized** `X.links0814.link3` — chain: *PROVED* *(see above)*
     - ⬜ **route (b) the averaging leg** `X.links0814.avg` — chain: *components proved at audited cells*
       parity + norm mass + Markov: the count for all but finitely many explicitly listed fields, then finite audits
       - route ⬜ *averaging over primes*: partial: `M.almost_all_primes_is_per_pencil_at_level_256` (PROVED/LIVE), `M.prime_averaged_accident_budget` (PROVED/LIVE); gap: 'all fields via a finite audit', not one argument
-    - 📄 **link 5 the tangent layer** `X.links0814.link5` — chain: *PROVED (Cho26 Thm 10.1)* *(see above)*
+    - ✅ **link 5 the tangent layer** `X.links0814.link5` — chain: *PROVED (Cho26 Thm 10.1)* *(see above)*
     - ⬜ **link 6 / Lemma B telescope at a rich rung** `X.links0814.lemB` — chain: *OPEN LEMMA B* *(see above)*
     - ⬜ **link 7 / Lemma C residue count** `X.links0814.lemC` — chain: *OPEN LEMMA C* *(see above)*
-    - 📄 **link 9 the sandwich** `X.links0814.link9` — chain: *upper side PROVED (external)* *(see above)*
+    - ✅ **link 9 the sandwich** `X.links0814.link9` — chain: *upper side PROVED (external)* *(see above)*
 
 ### `X.ag0813` — AN ALGEBRAIC-GEOMETRY PROOF CHAIN (2026-08-13)
 
@@ -1462,20 +1463,20 @@ Each chain keeps its own steps and words; nothing is normalised. Status is compu
 - ⬜ **step 8 assembly** `X.ag0813.prize` — chain: *the prize, modulo Lemma K*
   given Lemma K: N = N_cryst + N_res, N_cryst = C(n/M, j/M), N_res << n^C on the strip; eps <= poly(n) N; two-sided
   - route ⬜ *steps 0-7*
-    - 📄 **step 0 MCA is a fibre count** `X.ag0813.s0` — chain: *[PROVEN]*
+    - ✅ **step 0 MCA is a fibre count** `X.ag0813.s0` — chain: *[PROVEN]*
       gamma is MCA-bad iff some agreement set of size >= (1-delta)n carries f1 + gamma f2 but not the pair
-      - route 📄 *definition unfolded*
+      - route ✅ *definition unfolded*: proved by `M.mca_bounded_by_gapped_set_count` (PROVED/LIVE)
       - ↔ same_role `X.proof0825.bridge` — MCA as a fibre / certificate count
-    - 📄 **step 1 Vieta: the gap is a linear subspace** `X.ag0813.s1` — chain: *[ID, derived]*
+    - ✅ **step 1 Vieta: the gap is a linear subspace** `X.ag0813.s1` — chain: *[ID, derived]*
       N = #(L_h cap Z_n)
-      - route 📄 *Vieta*
-    - 📄 **step 2 characteristic 0: the intersection is the crystal** `X.ag0813.s2` — chain: *[PROVEN]*
+      - route ✅ *Vieta*: proved by `M.gapped_sets_are_a_linear_section` (PROVED/LIVE)
+    - ✅ **step 2 characteristic 0: the intersection is the crystal** `X.ag0813.s2` — chain: *[PROVEN]*
       Theorem A: N_cryst = C(n/M, j/M)
-      - route 📄 *Theorem A (STEP_char0_rigidity)*: partial: `M.crystal_count` (PROVED/LIVE)
+      - route ✅ *Theorem A (STEP_char0_rigidity)*: proved by `M.top_gap_forces_coset_union` (PROVED/LIVE); partial: `M.crystal_count` (PROVED/LIVE)
       - ↔ same_role `X.elementary0813.U` — the degree-0 branch recurses to Theorem A's crystal
-    - 📄 **step 4 the unpaired trichotomy (Proposition U)** `X.ag0813.s4` — chain: *[ELEM, proved here]*
+    - ✅ **step 4 the unpaired trichotomy (Proposition U)** `X.ag0813.s4` — chain: *[ELEM, proved here]*
       unpaired size is 0 or at least 3 (not 1 or 2)
-      - route 📄 *Proposition U*
+      - route ✅ *Proposition U*: proved by `M.unpaired_part_is_empty_or_at_least_three` (PROVED/LIVE)
       - ↔ same_statement `X.elementary0813.U` — Proposition U: unpaired size is 0 or >= 3
     - ⬜ **steps 5-6 complete intersection, reduction to a curve** `X.ag0813.s6` — chain: *[derived; bound not yet]*
       the residual scheme is a complete intersection on the unpaired torus; slicing gives n^{s-4/3}
@@ -1491,19 +1492,20 @@ Each chain keeps its own steps and words; nothing is normalised. Status is compu
 *File:* `notes/PRIZE_ASSEMBLY_20260813.md`  
 *Note:* audit flag in the file: the long-carried strip floor 0.46472 is not re-certified; 0.40625 is the number stood behind
 
-- 📄 **P3 the pin** `X.assembly0813.P3` — chain: *[P] as assembled*
+- ✅ **P3 the pin** `X.assembly0813.P3` — chain: *[P] as assembled*
   delta* in [0.40625, 0.496078]: lower end by P1, upper end by the banked attack side
-  - route 📄 *P1 + the attack flank*
-    - 📄 **P1 the freeze flank (Lemma F1)** `X.assembly0813.P1` — chain: *[P] self-contained*
+  - route ✅ *P1 + the attack flank*
+    - ✅ **P1 the freeze flank (Lemma F1)** `X.assembly0813.P1` — chain: *[P] self-contained*
       if ceil(h_l/2) b > (m/4)(log2(m/2) + 2l) then d_l = 0 for every configuration dark to depth h
-      - route 📄 *height at one level*
+      - route ✅ *height at one level*: proved by `M.level_freeze_height_bound` (PROVED/LIVE)
       - ↔ same_role `X.links0814.link2` — height as the policing mechanism
-    - 📄 **the other flank** `X.assembly0813.attack` — chain: *banked*
+    - ✅ **the other flank** `X.assembly0813.attack` — chain: *banked*
       above r_E' = 0.496078 the annealed bound and the banked ladder put eps_mca past the budget
-      - route 📄 *the banked ladder*
-- 📄 **P4 irreducibility** `X.assembly0813.P4` — chain: *[P]*
+      - route ⬜ *the banked ladder*
+      - route ✅ *a later, stronger attack: rung 8192 at every prime > 2^249 (corpus)*: proved by `M.free_row_pencil_distinct_ratios` (PROVED/LIVE)
+- ✅ **P4 irreducibility** `X.assembly0813.P4` — chain: *[P]*
   immediately above the flank accidents are guaranteed by a one-bit pigeonhole margin: no per-level rigidity argument closes the strip
-  - route 📄 *pigeonhole*
+  - route ✅ *pigeonhole*: proved by `M.pigeonhole_accidents_above_the_freeze_flank` (PROVED/LIVE)
 - ⬜ **4 the exact residue** `X.assembly0813.residue` — chain: *open*
   the average-over-fields count of completions of the P4-guaranteed deep accidents, at annealed order with subexponential loss
   - route ⬜ *average over the ~2^229 admissible fields*: gap: no moment method (W3), no height method (P1 sharp), no pointwise method (P4)
@@ -1518,27 +1520,27 @@ Each chain keeps its own steps and words; nothing is normalised. Status is compu
 - ⬜ **6 the chain, in one block** `X.elementary0813.bound` — chain: *everything above the last line elementary or fetched*
   #{P | x^n - 1, gap h} fits the budget on the strip
   - route ⬜ *T1, gcd, e_1, U', degree 0 / 3, D2, D3, G, U'(G)*
-    - 📄 **T1 eps_mca counts gapped divisors** `X.elementary0813.T1` — chain: *[PROVEN]*
+    - ✅ **T1 eps_mca counts gapped divisors** `X.elementary0813.T1` — chain: *[PROVEN]*
       eps_mca -> #{P | x^n - 1, gap h}
-      - route 📄 *DELTA_SANDWICH T1*
+      - route ✅ *DELTA_SANDWICH T1*: proved by `M.mca_bounded_by_gapped_set_count` (PROVED/LIVE)
       - ↔ same_role `X.complete0907.E0`
-    - 📄 **1 factor off pairs** `X.elementary0813.pairs` — chain: *[ELEM]*
+    - ✅ **1 factor off pairs** `X.elementary0813.pairs` — chain: *[ELEM]*
       P = H(x^2) P_U with gcd(P_U(x), P_U(-x)) = 1; e_1(P_U) = 0
-      - route 📄 *gcd*
+      - route ✅ *gcd*: proved by `M.folded_times_squarefree` (PROVED/LIVE)
       - ↔ same_role `X.proof0825.pinpay` — factor off pairs: P = H(x^2) P_U (08-13) / prod(1 - tz) = A(z) B(z^2) (08-26)
-    - 📄 **2 unpaired degree is 0 or at least 3** `X.elementary0813.U` — chain: *[ELEM]*
+    - ✅ **2 unpaired degree is 0 or at least 3** `X.elementary0813.U` — chain: *[ELEM]*
       deg P_U = 0 or >= 3; degree 0 recurses on H | y^{n/2} - 1 to the crystal / Theorem A
-      - route 📄 *Proposition U'*
+      - route ✅ *Proposition U'*: proved by `M.unpaired_part_is_empty_or_at_least_three` (PROVED/LIVE)
       - ↔ same_role `X.proof0825.pinpay` — unpaired degree 0 or >= 3 (08-13) / the carry dichotomy u = 0 or u >= a (08-26)
-    - 📄 **3 degree 3 is a curve** `X.elementary0813.deg3` — chain: *[literature] GV/HBK*
+    - ✅ **3 degree 3 is a curve** `X.elementary0813.deg3` — chain: *[literature] GV/HBK*
       u + v + w = 0 in mu_n^3: O(n^{5/3})
-      - route 📄 *Garcia-Voloch / Heath-Brown-Konyagin*
-    - 📄 **4 minimals, then excess** `X.elementary0813.minimals` — chain: *[PROVEN, D2 and D3]*
+      - route ✅ *Garcia-Voloch / Heath-Brown-Konyagin*: proved by `M.three_term_subgroup_relations_are_few` (THM/LIVE)
+    - ✅ **4 minimals, then excess** `X.elementary0813.minimals` — chain: *[PROVEN, D2 and D3]*
       reduce to minimals (D2); excess O(1) (D3): poly(n)
-      - route 📄 *D2, D3*
-    - 📄 **Proposition G: the square inherits half the gap** `X.elementary0813.G` — chain: *[ELEM]*
+      - route ✅ *D2, D3*: proved by `M.bounded_excess_is_polynomial` (PROVED/LIVE)
+    - ✅ **Proposition G: the square inherits half the gap** `X.elementary0813.G` — chain: *[ELEM]*
       P(x)P(-x) = G(x^2), gap floor(h/2), deg G = deg P; unpaired iterated log2 h times is empty on the strip; even is Theorem A
-      - route 📄 *the next involution is on the square*
+      - route ✅ *the next involution is on the square*: proved by `M.squaring_halves_the_gap` (PROVED/LIVE)
     - ⬜ **the last line: mixed at the first 2-collision** `X.elementary0813.mixed` — chain: *[OPEN]*
       few chords: |D| = 1 strip, p_k(C) = -(1 + i^k) d^k with |C| >= h + 1; many chords: two large fragments
       - route ⬜ *few chords: Pade, LC(p_k(C)) <= 2|D|*: gap: the |D| = 1 strip
@@ -1556,16 +1558,16 @@ Each chain keeps its own steps and words; nothing is normalised. Status is compu
 - ⬜ **5 the two-case argument** `X.entropy0813.chain` — chain: *a proof shape*
   occupancy entropy 0 -> crystal; small -> defect + height; typical -> mixing + S < T; in between forbidden by fold-balance
   - route ⬜ *zero / low / high + FB**
-    - 📄 **ker Phi = crystal over Q (Theorem A)** `X.entropy0813.crystal` — chain: *Theorem A*
+    - ✅ **ker Phi = crystal over Q (Theorem A)** `X.entropy0813.crystal` — chain: *Theorem A*
       zero occupancy entropy is the crystal, counted
-      - route 📄 *Theorem A*: partial: `M.crystal_count` (PROVED/LIVE)
+      - route ✅ *Theorem A*: proved by `M.top_gap_forces_coset_union` (PROVED/LIVE); partial: `M.crystal_count` (PROVED/LIVE)
       - ↔ same_role `X.ag0813.s2` — Theorem A, the crystal
-    - 🔷 **the energy identity** `X.entropy0813.energy` — chain: *Lean, 0 sorry*
+    - ✅ **the energy identity** `X.entropy0813.energy` — chain: *Lean, 0 sorry*
       additive energy = floor + gas (normalised pairs split into trivial and accidental)
-      - route 🔷 *Proxigap/EnergyIdentity.lean*: Lean: `Proxigap/EnergyIdentity.lean::T_eq_triv_add_acc`, `Proxigap/EnergyIdentity.lean::normalizedPairs_eq_triv_union_acc`
-    - 📄 **case Low: defect + height** `X.entropy0813.low` — chain: *Theorem B'*
+      - route ✅ *Proxigap/EnergyIdentity.lean*: proved by `M.additive_energy_forced_floor_identity` (PROVED/LIVE); Lean: `Proxigap/EnergyIdentity.lean::T_eq_triv_add_acc`, `Proxigap/EnergyIdentity.lean::normalizedPairs_eq_triv_union_acc`
+    - ✅ **case Low: defect + height** `X.entropy0813.low` — chain: *Theorem B'*
       A = pullback of a level-l configuration up to a small defect; Theorem B' on the defect bites
-      - route 📄 *height on small support*
+      - route ✅ *height on small support*: proved by `M.accident_is_divisibility` (PROVED/LIVE)
     - ⬜ **case High: mixing** `X.entropy0813.high` — chain: *h = 1 literature; general (h, m) open*
       Phi_h mixes on maxent families, so the kernel is exp(S - T) < 1 on the strip; mixing at h = 1, m = 2 is GV/HBK/Stepanov
       - route ⬜ *folded Stepanov at general (h, m)*: gap: open: the inductive step of Lemma E
@@ -1616,9 +1618,9 @@ Each chain keeps its own steps and words; nothing is normalised. Status is compu
       one extra evaluation condition cuts every pinned fibre below 2^108
       - route ⬜ *the minor / maximality program, level-2 ceiling 2^{117.15}*: gap: misses by 9.15 bits
       - ↔ same_role `X.architecture0810.L4`
-    - 📄 **3 the Vandermonde is a unit away from 2** `X.book0811.vandermonde` — chain: *[P], verified u = 8, 16, 32*
+    - ✅ **3 the Vandermonde is a unit away from 2** `X.book0811.vandermonde` — chain: *[P], verified u = 8, 16, 32*
       every Lagrange denominator on mu_{2^kappa} has 2-power norm, so interpolation is integral at every odd prime
-      - route 📄 *norm computation*
+      - route ✅ *norm computation*: proved by `M.root_of_unity_differences_have_two_power_norm` (PROVED/LIVE)
   - route ⬜ *second moment / Johnson and higher moments*: gap: KILLED: t^2/n - k < 0 at delta*, vacuous; higher moments reduce to pairwise
   - route ⬜ *pure set-theoretic packing*: gap: KILLED: allows 2^{~10^6} families
   - route ⬜ *threshold splitting across antipodal halves*: gap: KILLED: rate 1 on the half-domain
@@ -1634,9 +1636,9 @@ Each chain keeps its own steps and words; nothing is normalised. Status is compu
 - ⬜ **146 the proof tree** `X.tree0811.prize` — chain: *'proved modulo two hypotheses'*
   prize at field p <== N(p) <= 1023 (the ledger); all but <= 2^185.9 fields per band satisfy it; per-field closure = (BOT) + (BULK)
   - route ⬜ *ledger + per-field closure*
-    - 📄 **(L1) the ledger reduction** `X.tree0811.L1` — chain: *BANKED (30.6-bit ledger)*
+    - ⬜ **(L1) the ledger reduction** `X.tree0811.L1` — chain: *BANKED (30.6-bit ledger)*
       prize at field p <== N(p) <= 1023
-      - route 📄 *the 30.6-bit ledger*
+      - route ⬜ *the 30.6-bit ledger*: partial: `M.ledger_reduction_wall_1023` (DERIV/LIVE); gap: banked DERIV at COMMIT depth: the 30.6-bit ledger is not re-read
     - 🟨 **(BOT) the bottom strata** `X.tree0811.BOT` — chain: *reduced to (W) + (RIG)*
       strata w = 16, 17 carry <= 3 orbits
       - route 🟨 *unit-window ternary counting*
@@ -1650,10 +1652,10 @@ Each chain keeps its own steps and words; nothing is normalised. Status is compu
       - route ⬜ *a deterministic 4-point exclusion at typical weight*: gap: no tool in the catalogue; exact constraints: the k-point hierarchy (Thm 144)
       - ↔ same_role `X.answers0816.g1` — the typical-weight strata / the concentration gate
   - route ⬜ *ledger + the exceptional-set theorem (almost all fields)*: gap: an average: all but 2^-39.6 of fields, not every field
-    - 📄 **(L1) the ledger reduction** `X.tree0811.L1` — chain: *BANKED (30.6-bit ledger)* *(see above)*
-    - 📄 **145 the exceptional-set theorem** `X.tree0811.A` — chain: *[P]*
+    - ⬜ **(L1) the ledger reduction** `X.tree0811.L1` — chain: *BANKED (30.6-bit ledger)* *(see above)*
+    - ✅ **145 the exceptional-set theorem** `X.tree0811.A` — chain: *[P]*
       in any dyadic band [2^j, 2^{j+1}], j >= 224, at most (3^m - 1)/(m . 1024) = 2^185.9 primes violate the wall
-      - route 📄 *omega-free formula + one prime per vector + Markov*
+      - route ✅ *omega-free formula + one prime per vector + Markov*: proved by `M.exceptional_primes_per_dyadic_band` (PROVED/LIVE)
       - ↔ same_role `X.foldclock1019.horizon` — averaged-over-primes theorems: 2^-39.6 (08-11) ... 2^-103.8 (10-19)
 
 ### `X.architecture0810` — THE PROOF ARCHITECTURE: the prize factors into six lemmas (2026-08-10)
@@ -1665,16 +1667,16 @@ Each chain keeps its own steps and words; nothing is normalised. Status is compu
 - ⬜ **5 the shape of the finished proof** `X.architecture0810.proof` — chain: *none of L1-L6 claimed*
   L1 + L2 + L3 => reduce to u = 256; L4 => list upper half; C.7 + L5 => list lower half; DG25 => MCA lower half; L6 or L6' => MCA upper half
   - route ⬜ *six lemmas*
-    - 📄 **L1 the fibre-Vandermonde lemma** `X.architecture0810.L1` — chain: *elementary; provable now*
+    - ✅ **L1 the fibre-Vandermonde lemma** `X.architecture0810.L1` — chain: *elementary; provable now*
       coset-aligned agreement upstairs <=> interleaved column agreement downstairs, exactly
-      - route 📄 *Vandermonde on a fibre*
+      - route ✅ *Vandermonde on a fibre*: proved by `M.clique_agreement_is_row_agreement` (PROVED/LIVE)
     - ⬜ **L2 interleaving-freeness at the base** `X.architecture0810.L2` — chain: *partially proven*
       Lambda(C^{=m}, delta) = Lambda(C, delta)
       - route ⬜ *dim V = 1 reduction proved; max at dim 1 measured*: gap: the measured half
       - ↔ same_role `X.ledger0820.C15` — interleaving-freeness
     - ⬜ **L3 the alignment theorem (A1): large lists are crystals** `X.architecture0810.L3` — chain: *'the mountain'*
       any f with a list > 2^{eps u} at a quantized radius is coset-aligned up to a suppressed defect
-      - route ⬜ *uncertainty equality cases (Donoho-Stark) + Lam-Leung*: Lean: `Proxigap/Domain/Uncertainty.lean::uncertainty_eq_of_addChar`; gap: the equality case is in Lean; its stability version is not
+      - route ⬜ *uncertainty equality cases (Donoho-Stark) + Lam-Leung*: Lean: `Proxigap/Domain/Uncertainty.lean::uncertainty_eq_of_addChar`; partial: `M.uncertainty_equality_cases_are_combs` (PROVED/LIVE); gap: the equality case is in Lean; its stability version is not; the stability version of the equality case is open
       - route ⬜ *the all-or-nothing route*: gap: open
       - route ⬜ *the projective / dihedral route*: gap: weakest as a proof
     - ⬜ **L4 the finite base case** `X.architecture0810.L4` — chain: *open*
@@ -1689,9 +1691,9 @@ Each chain keeps its own steps and words; nothing is normalised. Status is compu
       - route ⬜ *line-decoding descent*: gap: same alignment perimeter
       - route ⬜ *L6' list => MCA without the square-root loss*: gap: open
       - ↔ same_role `X.proof0825.list` — list => MCA without loss (L6') / MCA binds and the list follows (R536)
-    - 📄 **2 the MCA lower half** `X.architecture0810.mcalower` — chain: *'already provable'*
+    - ⬜ **2 the MCA lower half** `X.architecture0810.mcalower` — chain: *'already provable'*
       Lemma 4.20 [DG25] + the annealed volume + pair suppression: eps_ca > 2^-128 for delta > 1 - rho - H(rho)/log2|F|
-      - route 📄 *[DG25] Lemma 4.20*
+      - route ⬜ *[DG25] Lemma 4.20*: partial: `M.mca_lower_half_from_dg25` (DERIV/LIVE); gap: banked DERIV: assembled, one constant flagged [verify]
 
 ### `X.compression0810` — THE ELEMENTARY CHAIN (08-10): the upper half as squarefree divisors of z^u - 1 in affine subspaces (2026-08-10)
 
@@ -1703,9 +1705,9 @@ Each chain keeps its own steps and words; nothing is normalised. Status is compu
   the stratified count fits the budget: level t lives on degree-(b+1-t) divisors in a codimension-t subspace
   - route ⬜ *N(c) <= 2^128 on one hyperplane*: gap: FALSIFIED the same hour: a weight-1 error puts C(255,126) ~ 2^250 subsets on one hyperplane
   - route ⬜ *the stratified count + the exact fold recursion N_u(c) = sum N_{u/2}(c(B_1))*: gap: the inductive dichotomy 'every functional is poor or near-parity'; the crystal-extremal clause killed by the product pin
-    - 📄 **1 the compression chain** `X.compression0810.count` — chain: *machine-verified at u = 8, p = 17*
+    - ✅ **1 the compression chain** `X.compression0810.count` — chain: *machine-verified at u = 8, p = 17*
       agreement sets = squarefree degree-b divisors of z^u - 1 on an affine hyperplane H_c
-      - route 📄 *degree-drop, full-domain identity, syndromes, key equation, divisors in a hyperplane*
+      - route ✅ *degree-drop, full-domain identity, syndromes, key equation, divisors in a hyperplane*: proved by `M.list_agreement_is_a_divisor_on_a_hyperplane` (PROVED/LIVE)
       - ↔ same_role `X.elementary0813.T1` — agreement sets as squarefree divisors of z^u - 1
 
 ### `X.fifth0809` — THE FIFTH-MOMENT ARCHITECTURE: Hoelder + a first moment over the prime family + cyclotomic gcd repulsion (2026-08-09)
@@ -1717,12 +1719,12 @@ Each chain keeps its own steps and words; nothing is normalised. Status is compu
 - ⬜ **the conditional theorem** `X.fifth0809.cond` — chain: *conditional on one lemma*
   assume GCD repulsion: for all but 2^-94.8 of p, Lambda_max <= 2^128
   - route ⬜ *Hoelder, collision expansion, divisor bound, pair term, GCD repulsion, Markov*
-    - 📄 **(1)-(3) Hoelder, collision expansion, the divisor bound** `X.fifth0809.holder` — chain: *[proved]*
+    - ✅ **(1)-(3) Hoelder, collision expansion, the divisor bound** `X.fifth0809.holder` — chain: *[proved]*
       Lambda_max(p) <= M_5(p)^{1/5}; M_5(p) = M_5(0) + excess(p); a nonzero difference is divisible by at most 4 primes of P
-      - route 📄 *elementary*
-    - 📄 **the pair term** `X.fifth0809.pair` — chain: *[P] unconditional*
+      - route ✅ *elementary*: proved by `M.fifth_moment_collision_expansion` (PROVED/LIVE)
+    - ✅ **the pair term** `X.fifth0809.pair` — chain: *[P] unconditional*
       E_p[excess on two-class patterns] <= 2^{545.2}, 86 bits below M_5(0)
-      - route 📄 *sum the divisor bound*
+      - route ✅ *sum the divisor bound*: proved by `M.fifth_moment_pair_term_bound` (PROVED/LIVE)
     - ⬜ **GCD repulsion** `X.fifth0809.gcd` — chain: *open*
       for r = 3, 4, 5 distinct classes, the gcd ideal admits a prime of P rarely enough: the (1^5) pattern's 2^{1031.8} improves to <= 2^620
       - route ⬜ *the ideal-norm ledger at toy scale*: gap: open at scale
@@ -1752,9 +1754,9 @@ Each chain keeps its own steps and words; nothing is normalised. Status is compu
 - ⬜ **the conditional theorem** `X.conditional0721.thm` — chain: *outcome (ii)*
   (N1)-(N6) => Lambda_max(m) <= n^{o(1)} in the interior band
   - route ⬜ *steps 1-7*
-    - 🔷 **1 the locator correspondence** `X.conditional0721.s1` — chain: *[THEOREM, Lean]*
+    - ✅ **1 the locator correspondence** `X.conditional0721.s1` — chain: *[THEOREM, Lean]*
       Lambda_max(m) = max_z X_z and X_z = |Lambda(f_z, delta)| exactly
-      - route 🔷 *Proxigap/Locator.lean*: Lean: `Proxigap/Locator.lean::locator_agreement_eq`, `Proxigap/Locator.lean::locator_sub_degree_lt`, `Proxigap/Locator.lean::agreement_card_le`
+      - route ✅ *Proxigap/Locator.lean*: proved by `M.locator_correspondence_list_is_a_fibre` (PROVED/LIVE); Lean: `Proxigap/Locator.lean::locator_agreement_eq`, `Proxigap/Locator.lean::locator_sub_degree_lt`, `Proxigap/Locator.lean::agreement_card_le`
       - ↔ same_role `X.proof0825.bridge` — the list is a fibre count (07-21, list side) / the MCA bad set is a certificate image (08-25)
     - ⬜ **3 the fibre second moment (N1, N2)** `X.conditional0721.s3` — chain: *the conjecture, restated*
       Vinogradov restatement and the distinct-entry normalisation
@@ -1778,17 +1780,17 @@ flowchart TD
   subgraph X_ag0813["X.ag0813 (2026-08-13)"]
     X_ag0813_lemK["⬜ step 7 Lemma K (Kummer descent of unpaired size)"]
     X_ag0813_prize["⬜ step 8 assembly"]
-    X_ag0813_s0["📄 step 0 MCA is a fibre count"]
-    X_ag0813_s1["📄 step 1 Vieta: the gap is a linear subspace"]
-    X_ag0813_s2["📄 step 2 characteristic 0: the intersection is the crystal"]
-    X_ag0813_s4["📄 step 4 the unpaired trichotomy (Proposition U)"]
+    X_ag0813_s0["✅ step 0 MCA is a fibre count"]
+    X_ag0813_s1["✅ step 1 Vieta: the gap is a linear subspace"]
+    X_ag0813_s2["✅ step 2 characteristic 0: the intersection is the crystal"]
+    X_ag0813_s4["✅ step 4 the unpaired trichotomy (Proposition U)"]
     X_ag0813_s6["⬜ steps 5-6 complete intersection, reduction to a curve"]
   end
   subgraph X_answers0816["X.answers0816 (2026-08-16)"]
     X_answers0816_g1["⬜ (G1) the concentration gate"]
     X_answers0816_g2["⬜ (G2) the unit-theta evaluation"]
     X_answers0816_list["⬜ 2 the Grand List answer (m = 1): 126/256"]
-    X_answers0816_list_attack["📄 list attack side"]
+    X_answers0816_list_attack["✅ list attack side"]
     X_answers0816_list_m["⬜ the list answer for constant m >= 2"]
     X_answers0816_list_safety["⬜ list safety side"]
     X_answers0816_mca["⬜ 1 the Grand MCA answer: 125/256"]
@@ -1797,40 +1799,40 @@ flowchart TD
     X_answers0816_rsd["🟪 [RSD] the stable-lattice conjecture"]
   end
   subgraph X_architecture0810["X.architecture0810 (2026-08-10)"]
-    X_architecture0810_L1["📄 L1 the fibre-Vandermonde lemma"]
+    X_architecture0810_L1["✅ L1 the fibre-Vandermonde lemma"]
     X_architecture0810_L2["⬜ L2 interleaving-freeness at the base"]
     X_architecture0810_L3["⬜ L3 the alignment theorem (A1): large lists are crystals"]
     X_architecture0810_L4["⬜ L4 the finite base case"]
     X_architecture0810_L5["⬜ L5 the step lemma"]
     X_architecture0810_L6["⬜ L6 the MCA upper half"]
-    X_architecture0810_mcalower["📄 2 the MCA lower half"]
+    X_architecture0810_mcalower["⬜ 2 the MCA lower half"]
     X_architecture0810_proof["⬜ 5 the shape of the finished proof"]
   end
   subgraph X_assembly0813["X.assembly0813 (2026-08-13)"]
-    X_assembly0813_P1["📄 P1 the freeze flank (Lemma F1)"]
-    X_assembly0813_P3["📄 P3 the pin"]
-    X_assembly0813_P4["📄 P4 irreducibility"]
-    X_assembly0813_attack["📄 the other flank"]
+    X_assembly0813_P1["✅ P1 the freeze flank (Lemma F1)"]
+    X_assembly0813_P3["✅ P3 the pin"]
+    X_assembly0813_P4["✅ P4 irreducibility"]
+    X_assembly0813_attack["✅ the other flank"]
     X_assembly0813_residue["⬜ 4 the exact residue"]
   end
   subgraph X_beautiful0824["X.beautiful0824 (2026-08-24)"]
     X_beautiful0824_chain["⬜ 5 the chain, in ten lines"]
-    X_beautiful0824_l1["📄 1 ONE LEMMA"]
+    X_beautiful0824_l1["✅ 1 ONE LEMMA"]
     X_beautiful0824_l10["⬜ 10 ONE CERTIFICATE"]
-    X_beautiful0824_l2["📄 2 ONE DICTIONARY"]
-    X_beautiful0824_l3["📄 3 ONE GEOMETRY"]
-    X_beautiful0824_l4["📄 4 ONE COLLAPSE"]
+    X_beautiful0824_l2["✅ 2 ONE DICTIONARY"]
+    X_beautiful0824_l3["✅ 3 ONE GEOMETRY"]
+    X_beautiful0824_l4["✅ 4 ONE COLLAPSE"]
     X_beautiful0824_l5["✅ 5 ONE TREE"]
     X_beautiful0824_l6["✅ 6 ONE MATRIX"]
-    X_beautiful0824_l7["📄 7 ONE IMPOSSIBILITY"]
-    X_beautiful0824_l8["📄 8 ONE RECURSION"]
+    X_beautiful0824_l7["✅ 7 ONE IMPOSSIBILITY"]
+    X_beautiful0824_l8["⬜ 8 ONE RECURSION"]
     X_beautiful0824_l9["⬜ 9 ONE SQUEEZE"]
   end
   subgraph X_book0811["X.book0811 (2026-08-11)"]
     X_book0811_I["⬜ Lemma I the inverse theorem at the shell"]
     X_book0811_II["⬜ Lemma II the fibre bound"]
     X_book0811_bound["⬜ 2 the union over the extra point"]
-    X_book0811_vandermonde["📄 3 the Vandermonde is a unit away from 2"]
+    X_book0811_vandermonde["✅ 3 the Vandermonde is a unit away from 2"]
   end
   subgraph X_c1plan0724["X.c1plan0724 (2026-07-24)"]
     X_c1plan0724_C1["⬜ C1 arithmetic self-averaging"]
@@ -1855,15 +1857,15 @@ flowchart TD
     X_complete0907_K1["⬜ (K1) the Q-bar keystone"]
     X_complete0907_K2["⬜ (K2) the modular keystone"]
     X_complete0907_bridge["⬜ the general-line bridge (added by the audit)"]
-    X_complete0907_gap["📄 2 (S) over Q-bar: piercing is a gap"]
+    X_complete0907_gap["✅ 2 (S) over Q-bar: piercing is a gap"]
     X_complete0907_theorem["⬜ 4 THEOREM (conditional)"]
   end
   subgraph X_compression0810["X.compression0810 (2026-08-10)"]
     X_compression0810_bound["⬜ the upper half as a divisor count"]
-    X_compression0810_count["📄 1 the compression chain"]
+    X_compression0810_count["✅ 1 the compression chain"]
   end
   subgraph X_conditional0721["X.conditional0721 (2026-07-21)"]
-    X_conditional0721_s1["🔷 1 the locator correspondence"]
+    X_conditional0721_s1["✅ 1 the locator correspondence"]
     X_conditional0721_s3["⬜ 3 the fibre second moment (N1, N2)"]
     X_conditional0721_s4["⬜ 4 l2 -> l-infinity (N3, N4)"]
     X_conditional0721_s5["⬜ 5 the interleaving boundary term (N5)"]
@@ -1880,43 +1882,43 @@ flowchart TD
     X_digital0825_bisim["⬜ 6 equality is bisimilarity"]
     X_digital0825_boundary["⬜ 8 the boundary layer is the base"]
     X_digital0825_foldlemma["⬜ 7 the fold lemma"]
-    X_digital0825_pin["📄 4 the window pins: certificate = scalar x resultant twist"]
-    X_digital0825_receipt["📄 5 the value is a receipt"]
+    X_digital0825_pin["⬜ 4 the window pins: certificate = scalar x resultant twist"]
+    X_digital0825_receipt["⬜ 5 the value is a receipt"]
     X_digital0825_split["✅ 3 one fold splits the gap and shares a locator"]
     X_digital0825_star["🟪 (star) the field hypothesis"]
-    X_digital0825_tree["📄 1 a lie is a tree"]
+    X_digital0825_tree["✅ 1 a lie is a tree"]
     X_digital0825_vacuity["✅ 10 why nothing cruder could work"]
-    X_digital0825_window["📄 2 the challenge is a gap-window"]
+    X_digital0825_window["✅ 2 the challenge is a gap-window"]
   end
   subgraph X_elementary0813["X.elementary0813 (2026-08-13)"]
-    X_elementary0813_G["📄 Proposition G: the square inherits half the gap"]
-    X_elementary0813_T1["📄 T1 eps_mca counts gapped divisors"]
-    X_elementary0813_U["📄 2 unpaired degree is 0 or at least 3"]
+    X_elementary0813_G["✅ Proposition G: the square inherits half the gap"]
+    X_elementary0813_T1["✅ T1 eps_mca counts gapped divisors"]
+    X_elementary0813_U["✅ 2 unpaired degree is 0 or at least 3"]
     X_elementary0813_bound["⬜ 6 the chain, in one block"]
-    X_elementary0813_deg3["📄 3 degree 3 is a curve"]
-    X_elementary0813_minimals["📄 4 minimals, then excess"]
+    X_elementary0813_deg3["✅ 3 degree 3 is a curve"]
+    X_elementary0813_minimals["✅ 4 minimals, then excess"]
     X_elementary0813_mixed["⬜ the last line: mixed at the first 2-collision"]
-    X_elementary0813_pairs["📄 1 factor off pairs"]
+    X_elementary0813_pairs["✅ 1 factor off pairs"]
   end
   subgraph X_entropy0813["X.entropy0813 (2026-08-13)"]
     X_entropy0813_FB["⬜ Lemma FB* no intermediate occupancy entropy"]
     X_entropy0813_chain["⬜ 5 the two-case argument"]
-    X_entropy0813_crystal["📄 ker Phi = crystal over Q (Theorem A)"]
-    X_entropy0813_energy["🔷 the energy identity"]
+    X_entropy0813_crystal["✅ ker Phi = crystal over Q (Theorem A)"]
+    X_entropy0813_energy["✅ the energy identity"]
     X_entropy0813_high["⬜ case High: mixing"]
-    X_entropy0813_low["📄 case Low: defect + height"]
+    X_entropy0813_low["✅ case Low: defect + height"]
   end
   subgraph X_exterior0916["X.exterior0916 (2026-09-16)"]
-    X_exterior0916_E4["📄 E4 the descent theorem"]
-    X_exterior0916_E6["📄 E6 the rate-1/2 census theorem"]
-    X_exterior0916_coordinate["📄 the coordinate-line stratum at the prize"]
+    X_exterior0916_E4["✅ E4 the descent theorem"]
+    X_exterior0916_E6["✅ E6 the rate-1/2 census theorem"]
+    X_exterior0916_coordinate["✅ the coordinate-line stratum at the prize"]
     X_exterior0916_middle["⬜ the middle window (general lines, S2)"]
   end
   subgraph X_fifth0809["X.fifth0809 (2026-08-09)"]
     X_fifth0809_cond["⬜ the conditional theorem"]
     X_fifth0809_gcd["⬜ GCD repulsion"]
-    X_fifth0809_holder["📄 (1)-(3) Hoelder, collision expansion, the divisor bound"]
-    X_fifth0809_pair["📄 the pair term"]
+    X_fifth0809_holder["✅ (1)-(3) Hoelder, collision expansion, the divisor bound"]
+    X_fifth0809_pair["✅ the pair term"]
   end
   subgraph X_foldclock1019["X.foldclock1019 (2026-10-19)"]
     X_foldclock1019_A["🟪 (A_r) arithmetic transversality at the square-root scale"]
@@ -1935,8 +1937,8 @@ flowchart TD
   end
   subgraph X_general["X.general (2026-09-05)"]
     X_general_link0["✅ 0 the only cancellation is the fibre"]
-    X_general_link1["📄 link 1 flatness"]
-    X_general_link2["📄 link 2 the eigen-law"]
+    X_general_link1["✅ link 1 flatness"]
+    X_general_link2["✅ link 2 the eigen-law"]
     X_general_link3["✅ link 3 the mass bound"]
     X_general_link4["✅ link 4 the finite step"]
     X_general_mod4["⬜ mod-4 safety(3) (Crystalline's binding at two digits)"]
@@ -1948,11 +1950,11 @@ flowchart TD
   subgraph X_geometric0905["X.geometric0905 (2026-09-05)"]
     X_geometric0905_s1["✅ step 1 triple-angle identity and energy"]
     X_geometric0905_s3["✅ step 3 count the sides"]
-    X_geometric0905_s5["📄 step 5 lengths (Pell)"]
+    X_geometric0905_s5["✅ step 5 lengths (Pell)"]
     X_geometric0905_theorem["✅ Theorem (Z-safety(3), geometric)"]
   end
   subgraph X_handoff0920["X.handoff0920 (2026-09-20)"]
-    X_handoff0920_CD["📄 204 Theorems C and D"]
+    X_handoff0920_CD["✅ 204 Theorems C and D"]
     X_handoff0920_F["⬜ (star)/(F) <0>"]
     X_handoff0920_K["⬜ (K) <r>"]
     X_handoff0920_R["✅ 183 Theorem R"]
@@ -1966,30 +1968,30 @@ flowchart TD
     X_landing0820_census["⬜ 8 the census: the target is the crystal"]
     X_landing0820_digital["✅ 7 the digital theorem: half the pencils vanish"]
     X_landing0820_keystone["⬜ 10.1 the Keystone (K1), (K2)"]
-    X_landing0820_rigidity["📄 9 rigidity: the cell-closed injection"]
+    X_landing0820_rigidity["✅ 9 rigidity: the cell-closed injection"]
     X_landing0820_safety["⬜ the safety side at delta*"]
     X_landing0820_theorem["⬜ the capacity at the answer point"]
     X_landing0820_tiv["⬜ 10.2 the field: TIV(n, p)"]
   end
   subgraph X_lean0825["X.lean0825 (2026-08-25)"]
-    X_lean0825_antichain["🔷 3 the antichain: the one determinant"]
-    X_lean0825_bridge["🔷 2 3/4 the bridge, every pair"]
-    X_lean0825_chart["🔷 3 the chart: Pascal is the leading theory"]
-    X_lean0825_fold["🔷 5 the fold preserves the gap"]
-    X_lean0825_gap["⬜ 4 a lie is a gapped locator"]
-    X_lean0825_gate["🔷 8 the gate: row, window, sign and corner-carry laws"]
-    X_lean0825_pinpay["🔷 6 pin or pay"]
-    X_lean0825_slack["🔷 7 the slack law, the corner, overshoot"]
+    X_lean0825_antichain["✅ 3 the antichain: the one determinant"]
+    X_lean0825_bridge["✅ 2 3/4 the bridge, every pair"]
+    X_lean0825_chart["✅ 3 the chart: Pascal is the leading theory"]
+    X_lean0825_fold["✅ 5 the fold preserves the gap"]
+    X_lean0825_gap["✅ 4 a lie is a gapped locator"]
+    X_lean0825_gate["✅ 8 the gate: row, window, sign and corner-carry laws"]
+    X_lean0825_pinpay["✅ 6 pin or pay"]
+    X_lean0825_slack["✅ 7 the slack law, the corner, overshoot"]
   end
   subgraph X_ledger0820["X.ledger0820 (2026-08-20)"]
-    X_ledger0820_C15["📄 C15 interleaving"]
+    X_ledger0820_C15["✅ C15 interleaving"]
     X_ledger0820_C16["⬜ C16 what the chain establishes"]
     X_ledger0820_K1["⬜ K1 the kernel law"]
     X_ledger0820_K3["⬜ K3 cleanness at the named prime"]
     X_ledger0820_K4["⬜ K4 the list side's universal half"]
     X_ledger0820_K5["⬜ K5 the interleaved list"]
     X_ledger0820_K6["⬜ K6 the fibre law"]
-    X_ledger0820_thmA["📄 C6 Theorem A, the attack"]
+    X_ledger0820_thmA["✅ C6 Theorem A, the attack"]
     X_ledger0820_thmB["⬜ Theorem B (rung 2, in the band)"]
   end
   subgraph X_links0814["X.links0814 (2026-08-14)"]
@@ -1997,12 +1999,12 @@ flowchart TD
     X_links0814_lemA["⬜ link 4 / Lemma A torsion transfer"]
     X_links0814_lemB["⬜ link 6 / Lemma B telescope at a rich rung"]
     X_links0814_lemC["⬜ link 7 / Lemma C residue count"]
-    X_links0814_link0["📄 link 0 a torsion-coincidence count"]
+    X_links0814_link0["⬜ link 0 a torsion-coincidence count"]
     X_links0814_link1["✅ link 1 characteristic zero classifies"]
     X_links0814_link2["✅ link 2 height polices the reduction"]
-    X_links0814_link3["📄 link 3 counts are quantized"]
-    X_links0814_link5["📄 link 5 the tangent layer"]
-    X_links0814_link9["📄 link 9 the sandwich"]
+    X_links0814_link3["✅ link 3 counts are quantized"]
+    X_links0814_link5["✅ link 5 the tangent layer"]
+    X_links0814_link9["✅ link 9 the sandwich"]
     X_links0814_prize["⬜ links 8-9: assembly and the sandwich"]
   end
   subgraph X_master["X.master (2026-09-27)"]
@@ -2010,7 +2012,7 @@ flowchart TD
     X_master_free["⬜ (Free) trivial stabiliser"]
     X_master_refl["⬜ (Refl) one reflection"]
     X_master_s1["✅ step 1 object"]
-    X_master_s2["📄 step 2 symmetry"]
+    X_master_s2["✅ step 2 symmetry"]
     X_master_s3["⬜ step 3 fold"]
     X_master_s3_fold["✅ step 3a the fold identity"]
     X_master_s3_twist["⬜ step 3b twist stays in the class"]
@@ -2035,7 +2037,7 @@ flowchart TD
     X_paper0823_listside["⬜ 69 the list side"]
     X_paper0823_menu["⬜ 69 the menu"]
     X_paper0823_prize["⬜ 69 sufficiency, once"]
-    X_paper0823_thmA["📄 66 Theorem A (the attack)"]
+    X_paper0823_thmA["✅ 66 Theorem A (the attack)"]
     X_paper0823_thmB["⬜ 67 Theorem B (safety at the answer point)"]
     X_paper0823_vacuity["✅ 15, 15' the vacuity theorems"]
   end
@@ -2043,16 +2045,16 @@ flowchart TD
     X_parametric0820_K1["⬜ K1 the excess beyond the descent stratum"]
     X_parametric0820_K2["⬜ K2 the per-stratum weight law"]
     X_parametric0820_K3["⬜ K3 the lattice input"]
-    X_parametric0820_digital["📄 Parts I-V (the digital half)"]
+    X_parametric0820_digital["⬜ Parts I-V (the digital half)"]
     X_parametric0820_soundness["⬜ VI.3 the budget as a ratio"]
   end
   subgraph X_proof0825["X.proof0825 (2026-08-25)"]
     X_proof0825_attack["✅ the attack, explicit (R523-R524)"]
     X_proof0825_bridge["✅ 2 3/4 the bridge: the census is the error"]
-    X_proof0825_chart["📄 3 the chart: everything is 1 + small"]
-    X_proof0825_fold["📄 5 step two: the fold preserves the gap"]
-    X_proof0825_gap["📄 4 step one: a lie is a gapped locator"]
-    X_proof0825_gate["📄 8 step five: the gate (the staircase is Lucas)"]
+    X_proof0825_chart["✅ 3 the chart: everything is 1 + small"]
+    X_proof0825_fold["✅ 5 step two: the fold preserves the gap"]
+    X_proof0825_gap["✅ 4 step one: a lie is a gapped locator"]
+    X_proof0825_gate["⬜ 8 step five: the gate (the staircase is Lucas)"]
     X_proof0825_list["✅ the list half (R536)"]
     X_proof0825_menu["⬜ open 4: the menu"]
     X_proof0825_pinpay["✅ 6 step three: pin or pay"]
@@ -2065,13 +2067,13 @@ flowchart TD
     X_proof0825_uniform["⬜ open 3: the uniform bound (general pairs)"]
   end
   subgraph X_proposal0908["X.proposal0908 (2026-09-08)"]
-    X_proposal0908_L1["📄 L1 (S/Q-bar) coset lines"]
+    X_proposal0908_L1["❌ L1 (S/Q-bar) coset lines"]
     X_proposal0908_L2["⬜ L2 (S/Q-bar) general lines"]
     X_proposal0908_L3["✅ L3 (C/Q-bar)"]
     X_proposal0908_L4["⬜ L4 propagation"]
     X_proposal0908_L5["✅ L5 (E1) attack"]
     X_proposal0908_L6["⬜ L6 (S/F_p) = (O2p)"]
-    X_proposal0908_chain["⬜ 1 the chain, L1-L7"]
+    X_proposal0908_chain["❌ 1 the chain, L1-L7"]
     X_proposal0908_theta1["⬜ (Theta1) the bounded-depth theorem"]
   end
   subgraph X_reduction0816["X.reduction0816 (2026-08-16)"]
@@ -2080,12 +2082,12 @@ flowchart TD
     X_reduction0816_residual["⬜ the residual is one number"]
     X_reduction0816_rsd["⬜ semistability + RSD/Dadush"]
     X_reduction0816_safety["⬜ the safety half (old target)"]
-    X_reduction0816_thmA["📄 Theorem A (R111-A)"]
-    X_reduction0816_thmB["📄 Theorem B (R111-B)"]
+    X_reduction0816_thmA["✅ Theorem A (R111-A)"]
+    X_reduction0816_thmB["✅ Theorem B (R111-B)"]
   end
   subgraph X_safetychain0901["X.safetychain0901 (2026-09-01)"]
     X_safetychain0901_MK["⬜ 6 (MK) on mixed members, the kill digit"]
-    X_safetychain0901_criterion["📄 5 the safety criterion"]
+    X_safetychain0901_criterion["⬜ 5 the safety criterion"]
     X_safetychain0901_safety3["⬜ 0 Safety(3) (mod 4)"]
   end
   subgraph X_statement0918["X.statement0918 (2026-09-18)"]
@@ -2105,22 +2107,22 @@ flowchart TD
   subgraph X_symbolic0917["X.symbolic0917 (2026-09-17)"]
     X_symbolic0917_K1mid["⬜ (K1) at the middle layer"]
     X_symbolic0917_Y4["✅ Y4 the record is one real cosine mean"]
-    X_symbolic0917_Y5["📄 Y5 Frobenius identity as alternating norms"]
-    X_symbolic0917_Y7["📄 Y7 coset collapse"]
+    X_symbolic0917_Y5["✅ Y5 Frobenius identity as alternating norms"]
+    X_symbolic0917_Y7["✅ Y7 coset collapse"]
   end
   subgraph X_ternary0916["X.ternary0916 (2026-09-16)"]
     X_ternary0916_R1["⬜ R1 the free points (link 5)"]
     X_ternary0916_R2["✅ R2 the named prime (link 9)"]
     X_ternary0916_chain["⬜ links 1-9"]
-    X_ternary0916_link4["📄 link 4 piercing is a window match"]
-    X_ternary0916_link6["📄 link 6 a spectral hole forces a period"]
+    X_ternary0916_link4["✅ link 4 piercing is a window match"]
+    X_ternary0916_link6["✅ link 6 a spectral hole forces a period"]
     X_ternary0916_link8["✅ link 8 the census of distinct values"]
   end
   subgraph X_tree0811["X.tree0811 (2026-08-11)"]
-    X_tree0811_A["📄 145 the exceptional-set theorem"]
+    X_tree0811_A["✅ 145 the exceptional-set theorem"]
     X_tree0811_BOT["🟨 (BOT) the bottom strata"]
     X_tree0811_BULK["⬜ (BULK) the typical strata"]
-    X_tree0811_L1["📄 (L1) the ledger reduction"]
+    X_tree0811_L1["⬜ (L1) the ledger reduction"]
     X_tree0811_RIG["🟪 (RIG) ternary rigidity"]
     X_tree0811_W["🟪 (W) Weber"]
     X_tree0811_prize["⬜ 146 the proof tree"]
@@ -2129,15 +2131,15 @@ flowchart TD
     X_y0920_F["⬜ (star)/(F) the fold loses nothing"]
     X_y0920_K["⬜ (K) reduction mod r adds nothing"]
     X_y0920_M1["✅ M1 the diameter"]
-    X_y0920_M2["📄 M2 the comb"]
-    X_y0920_M3["📄 M3 the twist, and rigidity"]
+    X_y0920_M2["✅ M2 the comb"]
+    X_y0920_M3["✅ M3 the twist, and rigidity"]
     X_y0920_M4["✅ M4 parity"]
-    X_y0920_M5["📄 M5 rung one is free"]
+    X_y0920_M5["✅ M5 rung one is free"]
     X_y0920_T1["✅ T1 the window theorem"]
-    X_y0920_T2["📄 T2 transport"]
+    X_y0920_T2["✅ T2 transport"]
     X_y0920_T2b["✅ T2b rung two on the quotient"]
-    X_y0920_T3["📄 T3 the folded problem"]
-    X_y0920_attack["📄 attack branch"]
+    X_y0920_T3["✅ T3 the folded problem"]
+    X_y0920_attack["✅ attack branch"]
     X_y0920_junction["⬜ junction: the staircase"]
     X_y0920_prize["⬜ the prize (3, junction)"]
     X_y0920_star_prime["✅ (star')"]

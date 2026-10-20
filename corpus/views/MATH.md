@@ -300,6 +300,8 @@ an accident is  p | N(v);  the norms are a fixed p-INDEPENDENT set, so accidents
 - regimes: G.prize
 - verified: [P] R534, with the bound verified attained
 - `988838d` SYNTHESIS_SESSION_517_536_20260825.md
+- `a5bce214` notes/CHAIN_entropy_energy_geometry_20260813.md
+- `9c83cdc7` notes/PFREE_universal_discriminant_20260813.md
 
 ### `M.accident_is_membership_in_an_index_p_hyperplane`
 
@@ -333,6 +335,18 @@ P_D(T) = prod_E (T - D(E)) over the dilation-stable family has integer coefficie
 - regimes: G.prize
 - verified: [P] immediate from the divisibility form
 - `b697e03` notes/PRIZE_PROOF_ROUND537_20260825.md
+
+### `M.additive_energy_forced_floor_identity`
+
+```
+E+(G) = #{x + y = z + w in G^4} = (3s^2 - 3s) + s . T_acc(G)   (= 3s^2 - 3s + 24 s V_4(G, p) under a generic stabiliser);  T = T_triv + T_acc, |T_triv| = 2s - 3
+```
+- IDENTITY, PROVED
+- holds when: G a finite multiplicative subgroup of F^x containing -1 (characteristic != 2), s = |G|. The 'energy identity = floor + gas' of the 08-13 entropy chain
+- regimes: G.general
+- verified: machine-checked in Lean (Proxigap/EnergyIdentity.lean); the project was rebuilt from scratch on 2026-10-20 with no sorry
+- `a5bce214` notes/CHAIN_entropy_energy_geometry_20260813.md
+- `47dccd73` Proxigap/EnergyIdentity.lean
 
 ### `M.address_ultrametric`
 
@@ -1032,6 +1046,19 @@ band(V_d) = 1 + 2 v_2(d)  for depth &lt;= 4;  band_{2h}(x) = (1/2) band_h(x + si
 - `cb47c2d3` notes/PRIZE_PROOF_NS1003_20260907.md
 - `629d7417` notes/PRIZE_PROOF_NS1003_20260907.md
 
+### `M.band_stack_full_row_rank`
+
+```
+for pair-free U, (A_U, B_U) coprime (Res = +-prod (u_i + u_j) != 0):  p B_U + q A_U = 0 with deg p < deg A_U forces p = q = 0.  So the truncated band stack has full row rank at every truncation: the gap's a - 1 conditions transfer onto the half-length shared locator, the certificate riding along as its next coefficient
+```
+- EQUATION, PROVED
+- holds when: THE_PROOF 5 ('the fold preserves the gap'); the lemma never mentions the rung, so every rung is rigid by the same resultant
+- regimes: G.smooth
+- verified: two lines on the page; machine-checked in Lean (Chain/Transfer.no_row_dependency, polyphase_no_row_dependency); the project was rebuilt from scratch on 2026-10-20 with no sorry
+- `c82faf80` THE_PROOF.md
+- `93ed32d5` terminal-lean/TerminalLean/Chain/Transfer.lean
+- `93ed32d5` terminal-lean/TerminalLean/Chain/Transfer.lean
+
 ### `M.base_constant_bracket` — **REFUTED**
 
 ```
@@ -1342,6 +1369,17 @@ for every REAL unit tau of K = Q_2(zeta_{n/2}) (e = n/4, d = zeta_{n/2}, pi a un
 - verified: on the page (framework section 71 claim 3, peer session); experiments/o026hl_boundary_chirality.py (30 s)
 - `15cbea02` notes/RADIX2_DFT_FRAMEWORK_20261009.md
 
+### `M.bounded_excess_is_polynomial`
+
+```
+every solution is a disjoint union of minimal solutions (D2);  a solution of degree s with gap h is determined by any s - h of its roots (D3), so  N_s <= C(n, s-h)/C(s, s-h) <= (n/s)^{s-h}
+```
+- INEQUALITY, PROVED
+- holds when: section 4 of the elementary chain (08-13): bounded excess e = s - h is poly(n)
+- regimes: G.smooth
+- verified: on the page
+- `a5bce214` notes/PROOFCHAIN_elementary_20260813.md
+
 ### `M.bounded_flip_weight_suffices` — **REFUTED**
 
 ```
@@ -1389,6 +1427,7 @@ for any line:  rank M(S) = 0  <=>  correlated agreement;  rank M(S) = 1  <=>  ex
 - regimes: G.general
 - verified: [P] R525, two lines of rank algebra, stated as an equality and used as one
 - `988838d` SYNTHESIS_SESSION_517_536_20260825.md
+- `64b80f88` terminal-lean/TerminalLean/Chain/Bridge.lean
 
 ### `M.bright_line_theorem`
 
@@ -1565,6 +1604,17 @@ line (u, w), ratio rho = u/w (census invariant under adding codewords, rescaling
 - verified: on the page (elementary)
 - `285748c4` notes/RATIO_FUNCTION_20261018.md
 
+### `M.carrier_transport_of_bad_parameters`
+
+```
+deg c < M, u = c(X) U(X^M), w = c(X) W(X^M):  gamma_{J'} = -U[J']/W[J'] is bad at rung a = M + #(Z(c) minus pi^{-1}(J')) for every (N/M + 1)-set J' of labels;  holes are the polygon roots of the carrier, a <= 2M - 1, islands are slack
+```
+- EQUATION, PROVED
+- holds when: <any>. T2 of THE_PROOF_CHAIN_20260920 (orthocentre 198.2; construction O026 123)
+- regimes: G.general
+- verified: on the page
+- `7523d387` notes/THE_PROOF_CHAIN_20260920.md
+
 ### `M.carries_jump_a_turn`
 
 ```
@@ -1666,6 +1716,19 @@ Phi_{lh}(1 + pi) = pi^{(l-1)h} + l S_l(pi), h = l^k (one turn = (l - 1)h): only 
 - `9cbd0630` notes/PLACES_AND_TRANSFORMS_20261014.md
 - `9cbd0630` notes/PLACES_AND_TRANSFORMS_20261014.md
 
+### `M.carry_tree_factorization`
+
+```
+V_T(X) = prod_b D_{U_b}(X^{2^b}),  U_b pair-free at each level b,  mass numeral m = sum_b 2^b |U_b|
+```
+- IDENTITY, PROVED
+- holds when: every T subset mu_n, n = 2^k: iterate the one-level split (fully paired cells times a square-free unpaired part) down the binary tree of the involutions x -> -x. THE_PROOF 4 and THE_DIGITAL_PROOF item 1 ('a lie is a tree'); terminal-lean proves one level (Chain/Stratum.gen_carry)
+- regimes: G.smooth
+- verified: on the page (iteration of M.folded_times_squarefree); one level machine-checked in Lean (Chain/Stratum.gen_carry); the project was rebuilt from scratch on 2026-10-20 with no sorry
+- `c82faf80` THE_PROOF.md
+- `8e75270a` THE_DIGITAL_PROOF.md
+- `5027816e` terminal-lean/TerminalLean/Chain/Stratum.lean
+
 ### `M.cascade_ceiling`
 
 ```
@@ -1700,6 +1763,17 @@ D_5 := det[ sum_k eta_k^i xi_k^j ]_{0<=i,j<=4} = sum_{|S|=5} Vand(eta_S) Vand(xi
 - `92311570` notes/RADIX2_DFT_FRAMEWORK_20261009.md
 - `154d86c7` notes/RADIX2_DFT_FRAMEWORK_20261009.md
 - `72fc32ca` notes/RADIX2_DFT_FRAMEWORK_20261009.md
+
+### `M.cell_closed_injection_bound`
+
+```
+for a line with no correlated agreement:  #{gamma bad via a cell-closed witness} <= C(n/2, kappa/2 + 1)  (the crystal)
+```
+- INEQUALITY, PROVED
+- holds when: on a cell-closed witness the annihilator of C|_S is spanned by two divided differences, so a bad gamma is unique unless all four functionals vanish -- correlated agreement, the other horn. LANDING_DIGITAL 9
+- regimes: G.smooth
+- verified: on the page; verified at n = 16
+- `c3d7995a` LANDING_DIGITAL.md
 
 ### `M.cell_inequality`
 
@@ -1918,6 +1992,7 @@ cert = +-e_{j+1}(T) = C(m, j+1) mod q,   so   v_q(cert) = 0 whenever C(m, j+1) i
 - regimes: G.smooth, G.rate_half
 - verified: [P] by the digital theorem plus Lucas, and measured at depth 0 on every alive pencil tested
 - `e4fe7e9` notes/PRIZE_PROOF_ROUND461_20260823.md
+- `c0eb17ec` THE_BEAUTIFUL_CHAIN.md
 
 ### `M.certificate_is_an_imaginary_part`
 
@@ -1944,6 +2019,17 @@ level 64, orbit base, 128 sheet patterns: the Walsh transform of the certificate
 - verified: harness experiments/o026si_sheet_cube.py (~2 min; exact Walsh transform and valuations).
 - `2a1f4578` notes/PLACES_AND_TRANSFORMS_20261014.md
 - `2a1f4578` notes/PLACES_AND_TRANSFORMS_20261014.md
+
+### `M.certificate_is_scalar_times_resultant_twist`
+
+```
+eliminating the fold's conditions pins the window to a line:  gamma = (one level-down scalar) x (twist of the carry word), the twist carrying Res(A_U, B_U) = +-prod_{i<j}(u_i + u_j)
+```
+- EQUATION, DERIV
+- holds when: verified symbolically at (a, u) = (3, 3), (4, 4) only; the general elimination is asserted 'mechanical' and not written. THE_DIGITAL_PROOF item 4, superseded as presentation by THE_PROOF (R518)
+- regimes: G.smooth
+- verified: symbolic at two strata; general case asserted
+- `8e75270a` THE_DIGITAL_PROOF.md
 
 ### `M.certificate_is_the_fundamental_bin`
 
@@ -2295,6 +2381,28 @@ v(zeta^u - zeta) = 2^{v_2(u - 1)} level units: modulo pi^2 only u mod 4 is visib
 - verified: proof on the page (FOLD_CALCULUS XVIII); harness experiments/o026qv_sign_as_sine.py (~2 s)
 - `7430cf28` notes/FOLD_CALCULUS_20261009.md
 
+### `M.cho26_tangent_layer`
+
+```
+below half the minimum distance, every MCA-bad slope of a column-close pair is one of <= floor(delta n) explicit tangent ratios -e_{1j}/e_{2j}, and every other MCA-bad slope is CA-bad with the same witness
+```
+- INEQUALITY, THM
+- holds when: external: Cho26 Theorem 10.1 (DIGEST_cho26_universal_caps 5); verified exact at the programme's cells (exp6)
+- regimes: G.general
+- verified: external theorem, cited; zero violations at the cells tested
+- `26198ceb` notes/PROOF_CHAIN_20260814.md
+
+### `M.cho26_universal_cap`
+
+```
+delta*(2^{-128}) <= 1 - rho - 2^{-9}  at every prize field
+```
+- INEQUALITY, THM
+- holds when: external: Cho26's universal cap, link 9 of the 08-14 chain; consistent with today's delta* = 1/2 - 8193/2^20
+- regimes: G.prize_deployed
+- verified: external theorem, cited
+- `26198ceb` notes/PROOF_CHAIN_20260814.md
+
 ### `M.chord_two_trees`
 
 ```
@@ -2357,6 +2465,40 @@ for a union of full circles G:   e_3(G) = e_1(G) = sum_r x^r w^{h-6},   e_2(G) =
   - [M.multiplicative_coordinates] via C.coinvariants
   - [M.complement_dual] via C.dense_sparse_duality
 - `c426586` THE_BOOLEAN_CHART.md
+
+### `M.class_count_as_ternary_lattice_sum`
+
+```
+N(lambda) = sum_{u in (L + t_lambda) cap {-1,0,1}^h,  k(u) = s mod 2} W(k(u))
+```
+- IDENTITY, PROVED
+- holds when: S subset mu_n, |S| = s: sum_{v in S} v = sum_i u_i(S) alpha^i with u_i = [alpha^i in S] - [-alpha^i in S]; only weights k = s mod 2 matter and W(k)/W(0) ~ 2^{-k}. Called 'Theorem A (R111-A)' in THE_REDUCTION -- not the other Theorems A
+- regimes: G.prize
+- verified: on the page; verified class by class at 44 primes, zero mismatches
+- `8b697e12` THE_REDUCTION.md
+
+### `M.class_count_banaszczyk_bound`
+
+```
+max_lambda N(lambda) <= C(h, s/2) . rho_sigma(L) = crystal . sum_{r in L} q^{||r||^2}   (q = 0.5052, sigma = 2.1450 at the prize)
+```
+- INEQUALITY, PROVED
+- holds when: Banaszczyk on cosets. Called 'Theorem B (R111-B)' in THE_REDUCTION -- not the other Theorems B
+- regimes: G.prize
+- verified: on the page; verified in 25 rows at n = 16; Banaszczyk measured at 1.000000 over 3 078 cosets
+- `8b697e12` THE_REDUCTION.md
+
+### `M.clique_agreement_is_row_agreement`
+
+```
+f = sum_{k<M} X^k f^_k(X^M) uniquely;  f is a codeword iff every f^_k has degree < k';  f agrees with a codeword on a whole clique (a mu_M-coset) iff all M rows agree at its label
+```
+- EQUATION, PROVED
+- holds when: any field. T3(a) of THE_PROOF_CHAIN_20260920 ('interleaving'); the 08-10 architecture's L1 'fibre-Vandermonde lemma' (there sketched, 'provable now', with a [verify] flag) is the same statement
+- regimes: G.general
+- verified: on the page (the fibre Vandermonde is invertible on distinct points)
+- `7523d387` notes/THE_PROOF_CHAIN_20260920.md
+- `a6bbacde` notes/ORCH_the_proof_architecture.md
 
 ### `M.clique_bound`
 
@@ -2535,6 +2677,17 @@ L(S) = { m with an overlapping representation from the zeta support }
 - derivations: 1 path(s), **1 independent**
   - [M.carry_automaton] via C.carry_automaton
 - `c426586` SAFETY.md
+
+### `M.comb_criterion`
+
+```
+for a signed multiset f on mu_n and M = 2^j:  p_k(f) = 0 for all M not dividing k  <=>  f is constant on the cosets of mu_M  <=>  f in (nu_M),  nu_M = prod_{i<j}(1 + R^{n/2^{i+1}})
+```
+- EQUATION, PROVED
+- holds when: <any> field of characteristic not dividing n: Poisson summation on Z/n (M2 of THE_PROOF_CHAIN_20260920)
+- regimes: G.general
+- verified: on the page (Fourier inversion)
+- `7523d387` notes/THE_PROOF_CHAIN_20260920.md
 
 ### `M.commas_birth`
 
@@ -2856,6 +3009,18 @@ Theorem A: line l_D with syndrome series S_gamma(z) = (1 + gamma z^M) Lambda_D(z
 - `7523d387` notes/THE_PROOF_CHAIN_20260920.md
 - `c845895d` notes/CLOSING_PROOF_ASSEMBLY_20261018.md
 
+### `M.coordinate_line_census_at_rate_half`
+
+```
+n = 2^k, rate 1/2, coordinate line X^a, t = n/2 - a:   census(n, a) = (3^{n/(2a)} - 1)/2 if a is a power of two, and 0 otherwise
+```
+- EQUATION, PROVED
+- holds when: characteristic 0 (the exhaustive char-0 census). After the descent a certificate is a pair-free subset of mu_{n/a} (three states per antipodal pair; the -1 and /2 are the parity split); a odd forces t odd and e_1(T) = 0 forces |T| even. So census(2^20, 8193) = 0: nothing pierces the coordinate line at the prize in characteristic 0 (at r the conjugacy lever certifies it from rung 39 088). 'E6' of THE_EXTERIOR_CHAIN (09-16)
+- regimes: G.smooth
+- verified: [P][T]: reproduces the exhaustive characteristic-zero census at every rung of n = 4, 8, 16
+- `c5fe874a` notes/THE_EXTERIOR_CHAIN_20260916.md
+- `c5fe874a` notes/THE_EXTERIOR_CHAIN_20260916.md
+
 ### `M.coordinate_theorem`
 
 ```
@@ -3138,6 +3303,17 @@ a full coset's polynomial is T^m - g^m, so e_1 = ... = e_{m-1} = 0;  unions of f
   - [M.depth_weight_bound] via C.coset_packet
 - `c426586` SAFETY.md
 
+### `M.coset_cosine_product_collapses`
+
+```
+prod_{r<m} 2cos(psi + r pi/m) = 2cos(m psi + (m-1) pi/2):  a coset's cosine product is a single sinusoid, so its mean is zero;  at H = 2^k every collapsing coset family contains the quadrature pair that fold-injectivity forbids
+```
+- IDENTITY, PROVED
+- holds when: Y7 of THE_SYMBOLIC_CHAIN (09-17): the trigonometric face of Lam-Leung at p = 2
+- regimes: G.smooth
+- verified: verified m = 1..8; the parity claim verified at H = 6, 8, 10, 12, 16, 24, 32
+- `61a9e11e` notes/THE_SYMBOLIC_CHAIN_20260917.md
+
 ### `M.coset_deficit_bound`
 
 ```
@@ -3161,6 +3337,17 @@ min over nonzero lambda and over primes p = 1 mod |H| of D(lambda) >= 4 ln p onc
 - regimes: G.smooth
 - verified: harness named in the note, experiments/o026sz_subgroup_deficit.py, is NOT in the repository (untracked; listed as untracked-but-cited by notes/CLOSING_PROOF_ASSEMBLY_20261018.md 5 item 4; the tracked o026sz_level128_lattice.py is a different script). The numbers are as stated on the page and cannot be recomputed from the tree.
 - `a18a4e5c` notes/INDEPENDENT_FOLD_OMEGA_20261016.md
+
+### `M.coset_lines_pierced_iff_union_of_mu_2_floor_log_cosets` — **REFUTED**
+
+```
+coset lines:  pierced at rung a  <=>  T is a union of mu_{2^{floor(log2 a)+1}}-cosets  (all rungs and conductors)
+```
+- EQUATION, PROVED
+- holds when: AS WRITTEN in PROOF_CHAIN_PROPOSAL_20260908 L1 (rung = gap + 1, the note's own convention, its line 187). True when a is not a power of two (floor(log2 a)+1 = ceil(log2 a), E4). FALSE at a = 2^k: the pierced sets are unions of mu_{2^k}-cosets with pair-free image (E4, E6) -- at n = 16, a = 4 the four pierced sets of the coordinate line are single mu_4-cosets, none a union of mu_8-cosets
+- regimes: G.smooth
+- verified: checked 2026-10-20 by exhaustive enumeration at n = 16, a = 4 against E4 and E6
+- `7bae7b54` notes/PROOF_CHAIN_PROPOSAL_20260908.md
 
 ### `M.coset_test_function_bound`
 
@@ -3426,6 +3613,17 @@ q = 2^m, x_i = zeta_q^{a_i}, P = sum_alpha c_alpha X^alpha, A_r := sum_{alpha.a 
 - verified: hand derivation on the page (Θ18.6 replacements); Lemma E hand proof with an exhaustive [T] check 0/1120 zeros for the 4-point residuals
 - `fedd4b2b` notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md
 - `3ac56d30` notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md
+
+### `M.cyclotomic_line_piercing_is_a_gap`
+
+```
+for a cyclotomic line X^m E_D at rung a:  T pierces  <=>  E_{T u D} has a - 1 consecutive vanishing coefficients (a gap of length a - 1)
+```
+- EQUATION, PROVED
+- holds when: cyclotomic lines only (the 09-11 audit: the gap normal form is derived only for them; general lines need the open general-line bridge). O026 116(e), 117(d); THE_COMPLETE_CHAIN 2
+- regimes: G.smooth
+- verified: on the page (O026 116-117)
+- `12bafaca` THE_COMPLETE_CHAIN.md
 
 ### `M.dark_equation`
 
@@ -3976,6 +4174,8 @@ e_j(T) = C(m, j) mod q, for EVERY T
   - [M.newton_flat_face] via C.kummer → [M.engine+M.kummer_mask] via C.kummer
   - [M.ord_u] via C.kummer → [M.engine+M.kummer_mask] via C.kummer
 - `bfc20210` LANDING_DIGITAL.md
+- `aeeb7b29` terminal-lean/TerminalLean/Chain/Digital.lean
+- `c82faf80` THE_PROOF.md
 
 ### `M.dihedral_band_laws`
 
@@ -4145,6 +4345,17 @@ F_H(lambda) = prod_{y in H}(1 + zeta^{lambda y}) = prod_{u in 2H}(1 - zeta^{lamb
 - verified: proof on the page (INDEPENDENT 3, a18a4e5c)
 - `a18a4e5c` notes/INDEPENDENT_FOLD_OMEGA_20261016.md
 - `a18a4e5c` notes/INDEPENDENT_FOLD_OMEGA_20261016.md
+
+### `M.dual_count_as_a_cosine_product`
+
+```
+W(M, D) = p^{-D} sum_{deg f < D} prod_c 2cos(2 pi f(z_c) x_c / p):  the dual count is a sum over the primal code, one term per codeword
+```
+- IDENTITY, PROVED
+- holds when: the season identity (F) (FROM_SCRATCH_GEOMETRY), link 0 of the 08-14 chain: badness as a coincidence of character values at the 2-power torsion packet on the moment curve. Symbols as in that note; not re-derived here
+- regimes: G.smooth
+- verified: stated as an exact identity in the 08-14 chain
+- `26198ceb` notes/PROOF_CHAIN_20260814.md
 
 ### `M.dual_is_the_locator`
 
@@ -4598,6 +4809,17 @@ Exc <= 512 n^{11/3} + O(n^2),  n >= 1024
   - [M.voloch_is_corvaja_zannier] via C.incidence
 - `0f598708` notes/GAP_LEDGER.md
 
+### `M.exceptional_primes_per_dyadic_band`
+
+```
+in any band [2^j, 2^{j+1}), j >= 224:  #{p : N(p) >= 1024} <= (3^m - 1)/(m . 1024) = 2^{185.9}  (m = 256);  against ~2^{225.5} admissible fields, all but a 2^{-39.6} fraction satisfy the wall
+```
+- INEQUALITY, PROVED
+- holds when: Theorem 145 of ORCH_the_proof_tree (08-11): the omega-free formula m N(p) = #{ternary v != 0 : p | N(v)}, each v has N(v) <= 2^448 < 2^{2j} so feeds at most one band prime, then Markov. An average: no refinement of this method removes the exceptional set (P2)
+- regimes: G.prize
+- verified: on the page
+- `c77c32ae` notes/ORCH_the_proof_tree.md
+
 ### `M.excess_at_most_one_carry_over_the_floor` — **REFUTED**
 
 ```
@@ -4897,6 +5119,28 @@ log2 p >= E + X_extremal + log2(1 + N_0) ~ 254.63 at N_0 = 3
 - derivations: 1 path(s), **1 independent**
   - [M.budget] via C.entropy_census
 - `d98f1006` notes/PRIZE_PROOF_ROUND425_20260820.md
+
+### `M.fifth_moment_collision_expansion`
+
+```
+Lambda_max(p) <= M_5(p)^{1/5},  M_5(p) = M_5(0) + excess(p) (excess >= 0: 5-tuples of classes, not all equal, mutually p-congruent);  a nonzero difference of two classes has |N| <= 258^{128} = 2^{1025.4}, so it is divisible by at most 4 primes of the window
+```
+- INEQUALITY, PROVED
+- holds when: the reduced instance (s, m, w) = (256, 129, 1), primes p in [2^255, 2^256], p = 1 mod 2^20 (|P| ~ 2^228.5). Steps (1)-(3) of ORCH_the_fifth_moment_architecture (08-09)
+- regimes: G.prize
+- verified: on the page; constants exact in experiments/orch_fifth_moment_architecture.py
+- `3cd45eec` notes/ORCH_the_fifth_moment_architecture.md
+
+### `M.fifth_moment_pair_term_bound`
+
+```
+E_{p in P}[excess restricted to two-class patterns] <= 5 M_4(0) l^1 4/|P| + 10 M_3(0) M_2(0) 4/|P| = 2^{545.2}, 86 bits below M_5(0) = 2^{631.24}
+```
+- INEQUALITY, PROVED
+- holds when: unconditional; bounds an AVERAGE of an excess, not Lambda_max; the passage to Lambda_max needs GCD repulsion (open)
+- regimes: G.prize
+- verified: one nonzero difference per tuple, summed against the divisor bound
+- `3cd45eec` notes/ORCH_the_fifth_moment_architecture.md
 
 ### `M.finite_field_equivalence_frobenius_is_quarter_turn`
 
@@ -5542,6 +5786,7 @@ splitting T into fully-paired cells P and unpaired points U, |T| = 2|P| + |U|:  
 - regimes: G.smooth
 - verified: [P] R429-G, exact
 - `5940b46d` notes/PRIZE_PROOF_ROUND429_20260820.md
+- `a5bce214` notes/PROOFCHAIN_elementary_20260813.md
 
 ### `M.forbidden_rotation_hypothesis`
 
@@ -5643,6 +5888,17 @@ z = q~_2 sigma(q_1) = T + zeta_n D, d = zeta_{n/2}:  kappa T = -d T, kappa D = -
 - `6fb8628f` notes/RADIX2_DFT_FRAMEWORK_20261009.md
 - `6fb8628f` notes/RADIX2_DFT_FRAMEWORK_20261009.md
 
+### `M.free_image_law`
+
+```
+J(M) := #{e_i(P) : P subset mu_M, |P| = p} at the crystal pencil  ~  2^M/(2M)  (within 2% at M = 16, 32), so J/crystal ~ 0.63/sqrt M
+```
+- ASYMPTOTIC, MEASURED
+- holds when: a FIT to four exact points (M = 4, 8, 16, 32). THE_BEAUTIFUL_CHAIN line 8 tags it [P]; its source (R464) and R472 / PRIZE_STATUS 08-24 keep it [M]
+- regimes: G.smooth
+- verified: four exact computations; the law is fitted
+- `7dba3a7f` notes/PRIZE_PROOF_ROUND464_20260823.md
+
 ### `M.free_layer_partition_function_is_a_unit`
 
 ```
@@ -5716,6 +5972,17 @@ err_t = eps_mca(C_t, delta) + |Lambda(C_t^{=2}, delta)|/|F|
 - derivations: 1 path(s), **1 independent**
   - [M.eps_mca_alphabet_invariant] via C.correlated_agreement
 - `a1a8503c` notes/PRIZE_PROOF_ROUND423_20260820.md
+
+### `M.frobenius_identity_as_alternating_norms`
+
+```
+sum_{p=0}^{2J} (-1)^p N(e_p(T)) = (-1)^J zeta^{-sigma} e_J(V)   (|T| = 2J, V = T mod h the fold, sigma = sigma(T))
+```
+- IDENTITY, PROVED
+- holds when: fold-injective T of even size; every term on the left is totally non-negative and palindromy N(e_p) = N(e_{2J-p}) gives the corner lemma in two lines. Y5 of THE_SYMBOLIC_CHAIN (09-17), which calls it M.frobenius_identity rewritten -- no node of that id exists
+- regimes: G.smooth
+- verified: verified exactly on every fold-injective even-size case
+- `61a9e11e` notes/THE_SYMBOLIC_CHAIN_20260917.md
 
 ### `M.frobenius_identity_minimal_terms_always_tie`
 
@@ -5921,6 +6188,43 @@ G(Y) = G(Z) intersect [0, H/2)  --  THE GAP SEQUENCE IS HEREDITARY: the whole to
   - [M.psi_as_coboundary_plus] via C.coinvariants → [M.gap_level_theorem] via C.one_ruler,C.fold
   - [M.lucas_basis_theorem] via C.lucas_basis
 - `c426586` SAFETY.md
+
+### `M.gapped_locator_normal_form`
+
+```
+monomial pair at rung a:  a rung-a failure of correlated agreement  <=>  e_1(T) = ... = e_{a-1}(T) = 0  (the gap),  certificate gamma = +-e_a(T);   rung = gap + 1, and rung 1 is always attacked (e_1 is alive at every mass)
+```
+- EQUATION, PROVED
+- holds when: the monomial pair, through the locator dictionary (CHAIN A9). RUNG CONVENTION: here rung = gap + 1 (THE_PROOF, THE_DIGITAL_PROOF, E4); the 09-08 proposal also uses it. For general lines the gap form is derived only for cyclotomic lines (M.cyclotomic_line_piercing_is_a_gap)
+- regimes: G.smooth
+- verified: on the page; the monomial-pair witness machine-checked in Lean (Chain/BinomialLine.binomial_line_witness); the project was rebuilt from scratch on 2026-10-20 with no sorry
+- `c82faf80` THE_PROOF.md
+- `8e75270a` THE_DIGITAL_PROOF.md
+- `c308b798` terminal-lean/TerminalLean/Chain/BinomialLine.lean
+
+### `M.gapped_sets_are_a_linear_section`
+
+```
+N(p; n, j, h) = #(L_h cap Z_n)(F_p):  L_h = V(e_1, ..., e_h), a linear subspace of the monic degree-j polynomials, and Z_n the squarefree degree-j divisors of x^n - 1 (finite etale of rank C(n, j) over Z[1/n])
+```
+- IDENTITY, PROVED
+- holds when: Vieta; step 1 of the AG chain (08-13)
+- regimes: G.smooth
+- verified: Vieta, on the page
+- `a5bce214` notes/PROOFCHAIN_ag_20260813.md
+
+### `M.gate_sign_law_and_carry_free_corners`
+
+```
+live masses are even and the sign bit C(m-2, d-1) then forces d odd (the live eliminations are exactly the odd-d ones);  a corner m = a is carry-free iff a = 2^k
+```
+- EQUATION, PROVED
+- holds when: THE_PROOF 8, the sign and corner-carry laws. NAME: not M.corner_law (the 3-adic law that leaves of size 1, 2, 4 give 3-units)
+- regimes: G.smooth
+- verified: on the page; machine-checked in Lean (Chain/Gate.sign_law, corner_carry_free); the project was rebuilt from scratch on 2026-10-20 with no sorry
+- `c82faf80` THE_PROOF.md
+- `3336637e` terminal-lean/TerminalLean/Chain/Gate.lean
+- `3336637e` terminal-lean/TerminalLean/Chain/Gate.lean
 
 ### `M.gauss_periods_are_eigenvalues`
 
@@ -6963,6 +7267,17 @@ K_n = < x,  1 + e_1(2^i Z/n)  (i <= m-2),  F^j(c_{n/2^j})  (j <= m-4) >,   c_n =
 - verified: section 41; membership [P], generation [M] to n = 128. Harness o026aj_kernel_generators.py
 - `c426586` THE_BOOLEAN_CHART.md
 
+### `M.kernel_scroll_singular_pencil`
+
+```
+a union of k'+1 cliques is an agreement set for gamma iff (U^ + gamma W^) delta_{J'} = 0 in F^M;  more than n' - k' such gamma force a singular pencil with column indices eps_i, sum(eps_i + 1) <= n' - k' (the index-0 block is the correlated part)
+```
+- EQUATION, PROVED
+- holds when: <any>. T3(c) of THE_PROOF_CHAIN_20260920, with the holes as corrected in 200
+- regimes: G.general
+- verified: on the page
+- `7523d387` notes/THE_PROOF_CHAIN_20260920.md
+
 ### `M.kernel_window`
 
 ```
@@ -7183,6 +7498,17 @@ N_1 = sum_S eps_S sigma(S) = B . K_{j-1}(f; m-1)  -  A . K_{j-1}(f-1; m-1),   A 
 - regimes: G.general, G.smooth
 - verified: KR4 checks the closed form. Harness experiments/ns1003dq_krawtchouk.py (4 s), banked in the same commit. The degrees-of-freedom reading that follows it is explicitly fenced in the note as a heuristic.
 - `8363a696` THE_OCTAVE_CHAIN.md
+
+### `M.kronecker_flat_units_are_roots_of_unity`
+
+```
+an algebraic integer all of whose conjugates have modulus <= 1 is 0 or a root of unity;  so the only units of Z[zeta] flat at every archimedean place are roots of unity, and the symmetries of the problem are exactly its valuation-neutral moves
+```
+- EQUATION, THM
+- holds when: Kronecker's theorem (classical); line 7 ('ONE IMPOSSIBILITY') of THE_BEAUTIFUL_CHAIN reads it as 'binding is the product formula'
+- regimes: G.general
+- verified: classical theorem, cited
+- `c0eb17ec` THE_BEAUTIFUL_CHAIN.md
 
 ### `M.kummer_mask`
 
@@ -7423,6 +7749,17 @@ real certificate Q at n = 8 2^k, action S_k(e) = e + 2^k v_2(Q_e):  d_n(Q) >= mi
 - `1e9150a8` notes/RADIX2_DFT_FRAMEWORK_20261009.md
 - `e958f3a7` notes/RADIX2_DFT_FRAMEWORK_20261009.md
 
+### `M.ledger_reduction_wall_1023`
+
+```
+the prize at field p  <==  N(p) <= 1023  (the 30.6-bit ledger: 20.6 forced + 10 slack)
+```
+- INEQUALITY, DERIV
+- holds when: the 08-11 framing (reading A, n = 2^20 flagship band); p-scaling outside the flagship band unresolved (bookkeeping). The ledger itself (Thm 113 and its rounds) is not re-read here
+- regimes: G.prize
+- verified: asserted as banked in the proof tree; not re-derived
+- `c77c32ae` notes/ORCH_the_proof_tree.md
+
 ### `M.lemma_F_for_odd_attainment_seed_births`
 
 ```
@@ -7585,6 +7922,17 @@ c(a) = a^e sum_{r <= D} delta_r (a - 1)^r, delta_r in Z[zeta_16], a a primitive 
 - verified: harness experiments/o026gk_level_free.py claim (1) [P]; the crossing bound rigor-checked by the parallel lane
 - `0c7530e4` notes/DISCUSSION_core_readings_20261006.md
 - `0c7530e4` notes/DISCUSSION_core_readings_20261006.md
+
+### `M.level_freeze_height_bound`
+
+```
+if ceil(h_l/2) . b > (m/4)(log2(m/2) + 2l)  then  d_l = 0  for every configuration dark to depth h
+```
+- INEQUALITY, PROVED
+- holds when: level l of the fold tower (m = n/2^l, h_l = floor(h/2^l), imbalance d_l in [-2^l, 2^l]^{m/2}), b = log2 p, any admissible field. Proof: distinct odd j give distinct degree-one primes dividing alpha = sum d_c zeta_m^c, so p^{ceil(h_l/2)} | N(alpha); Parseval + AM-GM bound N(alpha). 'Lemma F1' / Theorem P1 of PRIZE_ASSEMBLY (08-13)
+- regimes: G.smooth
+- verified: on the page; constants by exact integer arithmetic (experiments/prize_assembly_20260813.py)
+- `7f4aca1a` notes/PRIZE_ASSEMBLY_20260813.md
 
 ### `M.level_polynomial_is_the_iterated_fold`
 
@@ -7839,6 +8187,17 @@ gamma = e_j + 3 e_l in T with character chi = i^{2(k_j + 3 k_l)/n}:  chi in {i, 
   - [M.odd_rung_stone] via C.coset_witness,C.vanishing_sums → [M.closed_face_family+M.core2_is_parseval_on_the_type_coset] via C.coset_witness
 - `3aa36714` notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md
 - `3aa36714` notes/lanes/drafts/DRAFT_refl4_theorems_20261004.md
+
+### `M.list_agreement_is_a_divisor_on_a_hyperplane`
+
+```
+w agrees with f on A (|A| = k'+1)  <=>  e_A(f) = (1/u) sum_{x in mu_u} f(x) x V^_B(x) = 0  <=>  [z^{b+1}] C(z) Lambda_B(z) = 0:  one linear equation in the coefficients of the squarefree divisor Lambda_B of z^u - 1 (B the complement), syndromes only
+```
+- IDENTITY, PROVED
+- holds when: RS[F_p, mu_u, k'], b = u - k' - 1; the five-link compression chain of ORCH_the_elementary_chain (08-10). The naive bound N(c) <= 2^128 on one hyperplane was falsified the same hour (a weight-1 error puts ~2^250 subsets on it); the repaired object is the stratified count
+- regimes: G.general
+- verified: machine-verified 200/200 at u = 8, p = 17
+- `7e3e6fe7` notes/ORCH_the_elementary_chain.md
 
 ### `M.list_pays_one_more_condition`
 
@@ -8172,6 +8531,30 @@ digit_i = #{ triples of T : (a+b+c mod 2h) contains i bitwise } mod 2,   and it 
   - [M.boolean_fold_identity] via C.fold,C.carry_law → [M.record_vector_fold] via C.lucas
 - `c426586` THE_BOOLEAN_CHART.md
 
+### `M.locator_correspondence_list_is_a_fibre`
+
+```
+Lambda_max(m) = max_z X_z  and  X_z = |Lambda(f_z, delta)| EXACTLY:  fixing E_w(M) = z fixes the top w locator coefficients, the message R = sigma_M - T agrees with f = -T on exactly M, and no degree-<m message agrees on more than m points
+```
+- IDENTITY, PROVED
+- holds when: domain-agnostic (any finite domain); the list side. Step 1 of the July conditional chain
+- regimes: G.general
+- verified: machine-checked in Lean (Proxigap/Locator.lean); the project was rebuilt from scratch on 2026-10-20 with no sorry
+- `d4fbf49a` notes/conditional_chain.md
+- `ef326137` Proxigap/Locator.lean
+
+### `M.locator_dictionary`
+
+```
+R_S(f) = the top a coefficients (degrees n-1, ..., n-a) of V_T(x) f^(x) mod Z_D(x):  certification is one convolution of the word with its error locator;  on the smooth domain Z_D = x^n - 1 and the convolution is cyclic
+```
+- IDENTITY, PROVED
+- holds when: RS over any domain D with Z_D = prod_{d in D}(x - d) = V_S V_T; called A9 in CHAIN.md and item 9 in CHAIN_PAPER; line 2 ('ONE DICTIONARY') of THE_BEAUTIFUL_CHAIN
+- regimes: G.smooth
+- verified: on the page: f agrees with c on S <=> V_S | (f^ - c) <=> V_T f^ = V_T c mod Z_D, two lines
+- `9f14d695` CHAIN.md
+- `c0eb17ec` THE_BEAUTIFUL_CHAIN.md
+
 ### `M.locator_odd_moment_factorisation`
 
 ```
@@ -8300,6 +8683,19 @@ h = 2^K, 1 <= g <= h/2, t = h - g, m = g - 1:  t = (h - 1) XOR m, so a layer j <
 - `d7f5a963` notes/PLACES_AND_TRANSFORMS_20261014.md
 - `d7f5a963` notes/PLACES_AND_TRANSFORMS_20261014.md
 - `a06418fa` notes/PLACES_AND_TRANSFORMS_20261014.md
+
+### `M.lucas_gate_runs_and_windows`
+
+```
+alive readouts at mass m are the odd entries of Pascal row m - 1, in runs of length EXACTLY 2^{v_2(m)};  the rung-a window (gap + certificate) is fully alive  <=>  2^{ceil(log2 a)} | m
+```
+- EQUATION, PROVED
+- holds when: THE_PROOF 8 ('the gate'), the row and window laws. THE_PROOF's 'union-domination' clause in the same section is not part of this node (it rides measured entry factors)
+- regimes: G.smooth
+- verified: three-line arithmetic (Lucas); machine-checked in Lean (Chain/Gate.run_law, window_law); the project was rebuilt from scratch on 2026-10-20 with no sorry
+- `c82faf80` THE_PROOF.md
+- `93ed32d5` terminal-lean/TerminalLean/Chain/Gate.lean
+- `93ed32d5` terminal-lean/TerminalLean/Chain/Gate.lean
 
 ### `M.lucas_lehmer_fold_law`
 
@@ -8548,6 +8944,40 @@ the Grand MCA answer holds unconditionally for all but a 2^-101.7 fraction of ad
 - verified: Theorem 143-A
 - `6bef1bea` THE_ANSWERS.md
 - `6bef1bea` THE_ANSWERS.md
+
+### `M.mca_bounded_by_gapped_set_count`
+
+```
+eps(delta) <= max_j N(p; n, j, h) . poly(n),   N(p; n, j, h) = #{A subset mu_n : |A| = j, e_1(A) = ... = e_h(A) = 0 over F_p}
+```
+- INEQUALITY, PROVED
+- holds when: by the tube reduction (DELTA_SANDWICH step 1): translate the line so the model case is f_1 = x^j; the poly(n) counts the lines realising one agreement set (PRIZE_SYSTEMATIZATION N4). Called T1 in the elementary chain and step 0 in the AG chain (08-13)
+- regimes: G.smooth
+- verified: stated as proven in both 08-13 chains, citing DELTA_SANDWICH step 1
+- `a5bce214` notes/PROOFCHAIN_ag_20260813.md
+- `a5bce214` notes/PROOFCHAIN_elementary_20260813.md
+
+### `M.mca_is_interleaving_invariant`
+
+```
+eps_mca(C^{=d}, delta) = eps_mca(C, delta)  for every F-additive code C and every interleaving degree d
+```
+- IDENTITY, THM
+- holds when: external: [Jo26] Theorem 4.7 (ePrint 2026/891), quoted in LANDING 2.2 and as CHAIN C15. The list challenge is NOT interleaving-invariant ([GGR11] Lemma 2.10). THE_ANSWERS (08-16) kept [Jo26] off the critical path as unreviewed
+- regimes: G.general
+- verified: external theorem, cited; not re-proved here
+- `9f14d695` CHAIN.md
+
+### `M.mca_lower_half_from_dg25`
+
+```
+for every delta > 1 - rho - H(rho)/log2|F|:  eps_mca >= eps_ca > 2^{-128}  ([DG25] Lemma 4.20 + the annealed volume, Bonferroni tight)
+```
+- INEQUALITY, DERIV
+- holds when: assembled from a published lemma and two banked computations; the crossing h* = 0.0039066 vs 1/256 carries a [verify] flag. Consistent with today's answer point (delta* = 0.49219 < 0.49609)
+- regimes: G.smooth
+- verified: assembled on the page; one constant flagged [verify]
+- `a6bbacde` notes/ORCH_the_proof_architecture.md
 
 ### `M.mean_identity`
 
@@ -9046,6 +9476,7 @@ e_3(T) = 0  <=>  2*sigma_3(f) = f*(3*p_2 - f^2),   f = e_1(T)
 - verified: Newton's identity, elementary; the entry point of the archimedean argument
 - `034a8e6` SYNTHESIS_SESSION_O026_77_79_20260905.md
 - `cab6052` SYNTHESIS_SESSION_O026_54_70_20260904.md
+- `74c6d8f8` THE_GENERAL_CHAIN.md
 
 ### `M.newton_flat_face`
 
@@ -9577,6 +10008,18 @@ one free condition = one rung
 - verified: 278
 - `7c0f8fe8` notes/PRIZE_PROOF_ROUND278_20260818.md
 
+### `M.one_missing_clique_adds_no_parameter`
+
+```
+comb line with monomial carrier at full window:  if a certificate T at gamma has at least r - 1 full cliques and is not periodic, then gamma has a periodic certificate pi^{-1}(Y_f u {y}), y the label of a partial clique of T
+```
+- EQUATION, PROVED
+- holds when: <any> field, including F_r: no Galois, no conjugation, no parity. 'Theorem C' of the orthocentre note 204 (09-20) -- not M.theorem_C_kronecker_row of the October framework
+- regimes: G.general
+- verified: on the page (symbolic; nothing computed)
+- `f557d06f` notes/THE_ORTHOCENTRE_THEOREM_20260918.md
+- `807e2ee2` notes/HANDOFF_20260920_CHAIN.md
+
 ### `M.one_octave` — **UNVERIFIED**
 
 ```
@@ -9870,6 +10313,17 @@ d* <= 5 on every padding,  with the rule d* = 0/3/5 (4 for mono-parity Bbar) fro
 - `034a8e6` SYNTHESIS_SESSION_O026_77_79_20260905.md
 - `c426586` THE_BOOLEAN_CHART.md
 - `c426586` SAFETY.md
+
+### `M.pair_free_dilates_have_flat_power_sums`
+
+```
+T pair-free in Z/2h:  sum_c |e_1(omega^c)|^2 = h |T|,  and for l = 2^a m (m odd)  sum_c |p_l(omega^c)|^2 <= kappa_l h |T|,  kappa_l = 2^{max(a-1, 0)}
+```
+- INEQUALITY, PROVED
+- holds when: pair-freeness is injectivity of the fold on T; at a general conductor N = p^a the condition is fold-injectivity and the sum is the Ramanujan identity. Link 1 ('flatness') of THE_GENERAL_CHAIN (09-05); O026 75(a), 80(c), 81(d)
+- regimes: G.smooth
+- verified: on the page (O026 75, 80, 81)
+- `74c6d8f8` THE_GENERAL_CHAIN.md
 
 ### `M.pair_free_extreme_layers_nonvanishing`
 
@@ -10330,6 +10784,17 @@ word f = sum_j a_j x^j, (k + 1)-set S:  det[V_k(S) | f|_S] = V(S) sum_j a_j h_{j
 - `cdfb39d2` notes/RADIX2_DFT_FRAMEWORK_20261009.md
 - `c6d36cfe` notes/PLACES_AND_TRANSFORMS_20261014.md
 
+### `M.piercing_is_a_spectral_window_match`
+
+```
+T pierced  <=>  the Fourier transform of 1_T matches a prescribed function on a window of L = d - 1 consecutive frequencies, modulo r <= d - a free points
+```
+- EQUATION, PROVED
+- holds when: the star through x^k only (O026 133(a)); link 4 of THE_TERNARY_CHAIN (09-16)
+- regimes: G.smooth
+- verified: on the page (O026 133(a))
+- `a553f689` notes/THE_TERNARY_CHAIN_20260916.md
+
 ### `M.piercing_is_imbalance_vanishing_at_the_base`
 
 ```
@@ -10345,6 +10810,17 @@ configuration E, layer histograms A_r(E) on Z/N (the record is A^_r(zeta), the b
 - `aca2014e` notes/PLACES_AND_TRANSFORMS_20261014.md
 - `edfef28f` notes/PLACES_AND_TRANSFORMS_20261014.md
 - `edfef28f` notes/PLACES_AND_TRANSFORMS_20261014.md
+
+### `M.pigeonhole_accidents_above_the_freeze_flank`
+
+```
+if (m/2) log2(2^{l+1} + 1) > ceil(h_l/2) . b  then a NONZERO admissible imbalance d_l meeting all its odd demands exists, for every admissible field
+```
+- INEQUALITY, PROVED
+- holds when: Theorem P4 of PRIZE_ASSEMBLY (08-13): at (rho, b) = (1/2, 255) the flank is sharp against pigeonhole to one bit, so no per-level rigidity argument closes the strip
+- regimes: G.smooth
+- verified: pigeonhole on the syndrome map; exact constants in the script
+- `7f4aca1a` notes/PRIZE_ASSEMBLY_20260813.md
 
 ### `M.pinned_count`
 
@@ -10620,6 +11096,19 @@ sum_a log_2 |sigma_a(x)| = v(x) + log_2 m ;  |N(e_j(T))| &lt;= C(h, h/2)^h
 - verified: The product formula is machine-checked along with the band = (4/h) trace identity; the size bound is proved and removes the named prime exactly at conductors &lt;= 32 (log_2 = 49.0 and 218.4 at h = 8, 16 against 254.857) and NOT from conductor 64 (933.2). Harnesses experiments/ns1003bm_three_numbers.py and ns1003bq_landing.py.
 - `8a679752` notes/PRIZE_PROOF_NS1003_20260907.md
 - `78906640` notes/PRIZE_PROOF_NS1003_20260907.md
+
+### `M.product_word_attack`
+
+```
+w = x^{n-1} + x^kappa has |Lambda(C, delta, w)| = C(n, s)/n EXACTLY at threshold s = kappa + 1 (equivariance of the product map);  its quotient line f_1 = w/(x - z), f_2 = 1/(x - z), z off the domain, has no correlated agreement and one bad challenge -q(z) per list element.  If C(n, kappa+1)/n > 2^{A+1} and E >= log2 kappa + 2 then delta*_mca, delta*_list <= 1 - (kappa+2)/n
+```
+- INEQUALITY, PROVED
+- holds when: unconditional; every rate; every field containing mu_n. Called 'Theorem A' in CHAIN C6 and CHAIN_PAPER item 66 (not the other Theorems A: see K.method.two_results_are_called_theorem_A). At (n, rho) = (256, 1/2): C(256,129)/256 = 2^{243.66}, the list attack of THE_ANSWERS (08-16)
+- regimes: G.general, G.smooth
+- verified: on the page (part3 thm:listattack, thm:mcaattack); 715 list elements verified at n = 16 (THE_ANSWERS)
+- `9f14d695` CHAIN.md
+- `3314cf88` CHAIN_PAPER.md
+- `65d41199` THE_ANSWERS.md
 
 ### `M.projection_identity`
 
@@ -10909,6 +11398,17 @@ for every wall pair, every section, every conductor and every INTERIOR Toeplitz 
 - regimes: G.smooth
 - verified: Proved by Lucas in three lines; verified on 9900 interior windows at h = 8, 16, 32 with q at most 6, every wall, sampled sections. Harness experiments/ns1003cp_assignment.py, banked in the same commit. This makes section 29(e)'s "the mod-2 shadow is strictly weaker than the truth" exact and quantitative: the shadow carries two bits and no more.
 - `b3855b8a` THE_OCTAVE_CHAIN.md
+
+### `M.rank_one_forces_carrier_times_envelope`
+
+```
+where certificates are quadric-dense in a flat and gamma varies:  U^ = c (x) lambda_1,  W^ = c (x) lambda_2 -- carrier x envelope is forced
+```
+- EQUATION, PROVED
+- holds when: <any>. T3(d) of THE_PROOF_CHAIN_20260920 (orthocentre 190.2; for classes O026 124)
+- regimes: G.general
+- verified: on the page
+- `7523d387` notes/THE_PROOF_CHAIN_20260920.md
 
 ### `M.rank_one_incidence_for_mca`
 
@@ -11275,6 +11775,17 @@ k disjoint pairs {p_i, p_i'} with openings delta_i = y_{p_i'} + y_{p_i}:  S_N li
 - verified: proof on the page
 - `e41d0b26` notes/KUMMER_TRACE_POINT_FORM_20261011.md
 
+### `M.reversed_reduced_carrier_is_the_row_direction`
+
+```
+c = V_Z c_1 (Z the polygon roots of c, s = |Z|):  phi_u(X^k V) = (c_1)_{M-1-k} . U[J'] for s <= k <= M - 1 and 0 for the other k < M + s;  the row-space direction is the reversed reduced carrier, supported in the window [a - M, M - 1], and lambda_1(V) = U[J']
+```
+- EQUATION, PROVED
+- holds when: <any>. T3(b) of THE_PROOF_CHAIN_20260920, called there the 'bridge lemma' -- not THE_PROOF's census-is-the-error bridge, nor the general-line bridge
+- regimes: G.general
+- verified: on the page
+- `7523d387` notes/THE_PROOF_CHAIN_20260920.md
+
 ### `M.rich_lines_at_r_are_torus_lines`
 
 ```
@@ -11352,6 +11863,17 @@ tie case of the fold plane one rung down (T~^2 = -y (M~ - D^2), v(G) = n + 4 v_K
 - `e87600ce` notes/RADIX2_DFT_FRAMEWORK_20261009.md
 - `b9ac24b3` notes/RADIX2_DFT_FRAMEWORK_20261009.md
 - `b9ac24b3` notes/RADIX2_DFT_FRAMEWORK_20261009.md
+
+### `M.root_of_unity_differences_have_two_power_norm`
+
+```
+for 2-power roots of unity, omega^a - omega^b = omega^b(zeta^m - 1) and N(zeta^m - 1) is a power of 2;  so every Lagrange / Forney denominator on mu_{2^kappa} is a unit at every odd prime and the interpolation calculus is integral away from 2
+```
+- EQUATION, PROVED
+- holds when: the 2-power cyclotomic field is ramified only at 2. ORCH_the_proof_from_the_book 3 (08-11): 'why the prize specifies smooth 2-power cosets'
+- regimes: G.general
+- verified: classical; verified exhaustively at u = 8, 16, 32, every m
+- `30b64c1d` notes/ORCH_the_proof_from_the_book.md
 
 ### `M.rotation_pencil`
 
@@ -11530,6 +12052,17 @@ at the first odd rung the odd classes are fibres over a unit set R; the next run
 - derivations: 1 path(s), **1 independent**
   - [M.chebyshev_failure] via C.chebyshev_failure
 - `c426586` THE_BOOLEAN_CHART.md
+
+### `M.rung_one_is_free`
+
+```
+at a = 1 every (N+1)-set J with (u[J], w[J]) != (0,0) is an agreement set for exactly one parameter  gamma_J = -u[J]/w[J]  (g[J] = sum_{y in J} g(y)/V_J'(y), the N-th divided difference)
+```
+- EQUATION, PROVED
+- holds when: <any>. M5 of THE_PROOF_CHAIN_20260920: no line is special at rung one
+- regimes: G.general
+- verified: on the page
+- `7523d387` notes/THE_PROOF_CHAIN_20260920.md
 
 ### `M.rung_scale_cluster_cost_table`
 
@@ -11733,6 +12266,7 @@ safety(3)  <=>  (MK): no mixed-parity member is dark,  for kappa >= 4
 - derivations: 1 path(s), **1 independent**
   - [M.even_branch_mass] via C.pair_free,C.carry_law → [M.mass_quantization] via C.frobenius → [M.even_branch_mass] via C.pair_free,C.carry_law → [M.minimal_mass_safety+M.mass_quantization] via C.frobenius,C.pair_free
 - `c426586` SAFETY.md
+- `9d600788` SAFETY_CHAIN.md
 
 ### `M.safety_is_no_mixture`
 
@@ -12250,6 +12784,8 @@ sigma' = sigma/2 - u,   sigma = mass - rung.   Every telescope terminates within
 - regimes: G.smooth
 - verified: [P] R514; and it predicted a measured emptiness that had been treated as a possible small-size fluke
 - `d4484d1` SYNTHESIS_SESSION_470_516_20260825.md
+- `181f03c8` terminal-lean/TerminalLean/Chain/Slack.lean
+- `93ed32d5` terminal-lean/TerminalLean/Chain/Corner.lean
 
 ### `M.slater_is_unit`
 
@@ -12382,6 +12918,18 @@ fhat(i) = 0 =&gt; fhat(b i) = 0 for every odd b;  a gap of a consecutive nonzero
 - verified: Proved in five lines; checked on all 65 536 zero-one functions at n = 16, every window, and samples at n = 32. Harness experiments/ns1003ai_gap_theorem.py. The campaign's earlier gap theorem is the special case of an indicator function in the top window.
 - `d0417d29` notes/PRIZE_PROOF_NS1003_20260907.md
 - `a18a4e5c` notes/INDEPENDENT_FOLD_OMEGA_20261016.md
+
+### `M.spectral_gap_theorem_on_a_cyclic_two_group`
+
+```
+f : Z/n -> Q, n = 2^m:  (i) f^(i) = 0 => f^(bi) = 0 for every odd b (shell closure);  (ii) if f^ vanishes on a consecutive nonzero frequencies anywhere, f has period n/2^{floor(log2 a)}, and n/2^{floor(log2 a)+1} when the window contains a multiple of 2^{floor(log2 a)} of exact valuation (as the top window [1, a] does)
+```
+- EQUATION, PROVED
+- holds when: Galois, five lines; it stops at the named prime (65(c): over F_p a zero propagates to a DIFFERENT prime above p). Here a is the LENGTH of the window; a gap of length a - 1 is meant when the rung is a in the gap + 1 convention. NS1003 65; link 6 of the ternary chain (09-16)
+- regimes: G.smooth
+- verified: proved on the page; harness ns1003ai_gap_theorem.py (all 65 536 0/1 functions at n = 16, every window)
+- `d0417d29` notes/PRIZE_PROOF_NS1003_20260907.md
+- `a553f689` notes/THE_TERNARY_CHAIN_20260916.md
 
 ### `M.spectral_scale_criterion`
 
@@ -12573,6 +13121,17 @@ u = 1 + pi^j a (a a unit) in K = Q_2(zeta_{n/2}), e = n/4:  u^2 = 1 + pi^{2j} a^
 - `40af61e2` notes/RADIX2_DFT_FRAMEWORK_20261009.md
 - `4848bc6b` notes/DISCUSSION_core_readings_20261006.md
 
+### `M.squaring_halves_the_gap`
+
+```
+P(x) P(-x) = G(x^2) with deg G = deg P, and G inherits a gap of length floor(h/2)
+```
+- IDENTITY, PROVED
+- holds when: Proposition G of the 08-13 elementary chain (notes/PROP_G_gap_halve_20260813.md)
+- regimes: G.smooth
+- verified: on the page
+- `a5bce214` notes/PROOFCHAIN_elementary_20260813.md
+
 ### `M.squeeze_stabilises_to_char2`
 
 ```
@@ -12717,6 +13276,7 @@ the stack touches (a-1) + F slots with F = max(0, (u-a)/2).   F = 0: the window 
 - regimes: G.smooth
 - verified: [P] R515, computed; the general case is the same two lines
 - `d4484d1` SYNTHESIS_SESSION_470_516_20260825.md
+- `181f03c8` terminal-lean/TerminalLean/Chain/Slack.lean
 
 ### `M.stieltjes_implies_the_squeeze`
 
@@ -12879,6 +13439,18 @@ E = ⊔_j c_j P_j (patterns P_j in mu_N up to scale, c_j free), Hurwitz-type min
 - verified: harness notes/o026_scripts/fold_clock_20261018/exact/assembly.py: checked against direct evaluation on random assemblies; the three known families verified as identities in free (non-torsion) scalars
 - `a31dad6f` notes/FOLD_CLOCK_FRAMING_20261018.md
 
+### `M.subtraction_lemma`
+
+```
+if two distinct members of a line agree with C on one set S, the pair agrees on S;  hence cert : Wit_s(f_1, f_2) -> F is a partial FUNCTION and Bad_s = im(cert)
+```
+- EQUATION, PROVED
+- holds when: any linear code, any line. CHAIN A6 ('the only lemma') and A7; line 1 ('ONE LEMMA') of THE_BEAUTIFUL_CHAIN
+- regimes: G.smooth
+- verified: on the page (part1 lem:two-members)
+- `9f14d695` CHAIN.md
+- `c0eb17ec` THE_BEAUTIFUL_CHAIN.md
+
 ### `M.subword_split`
 
 ```
@@ -12903,6 +13475,17 @@ THE SURVIVAL LAW: for every phase member and every odd kernel move, the winding'
 - verified: none as a proof -- the boundary cases are theorems and the base is enumerated at two conductors, but the law itself is open
 - derivations: 0 path(s), **0 independent**
 - `c426586` SAFETY.md
+
+### `M.surviving_mass_must_be_a_pell_number`
+
+```
+in the (5,5) case the reflections give |a_c| |a_{3c}| = 1 and flatness gives N + N' = 10, so N = 5 +- sqrt 24 -- impossible, since the only surd on the 2^m-gon is sqrt 2;  in general the mass must be a Pell number, x^2 - 2y^2 = 1
+```
+- EQUATION, PROVED
+- holds when: step 5 of THE_GEOMETRIC_PROOF (09-05; O026 79, 92)
+- regimes: G.smooth
+- verified: on the page
+- `ea401835` THE_GEOMETRIC_PROOF.md
 
 ### `M.survivors_are_odd_classes`
 
@@ -12940,6 +13523,17 @@ e_2(B)*y^{-m} = rho + sum_{i<j} (y^{+-g_ij} + y^{+-d_ij}),  no exponent 0 or h/2
   - [M.rung_split] via C.pair_free → [M.inverse_set_identity] via C.reciprocity → [M.pair_equations+M.reciprocity] via C.reciprocity,C.kronecker_endgame
   - [M.newton_for_the_core] via C.angular_radial → [M.split_identity] via C.pair_free → [M.inverse_set_identity] via C.reciprocity → [M.pair_equations+M.reciprocity] via C.reciprocity,C.kronecker_endgame
 - `500003c` notes/PRIZE_PROOF_O026_20260902.md
+
+### `M.symmetries_act_on_every_list`
+
+```
+the deck group mu_M; the reflections z -> kappa/z when zeta^{2 theta} = 1; the mirror, gamma/conj(gamma) = zeta^{-theta}; and the affine maps s -> zeta^c s^k, theta -> k theta  act on every list
+```
+- EQUATION, PROVED
+- holds when: deck and reflections <any>, the rest <0>. Step 2 of the MASTER_PLAN (09-27): G45, 84, 90.5
+- regimes: G.smooth
+- verified: on the page (image note G45, 84, 90.5)
+- `70905ece` notes/MASTER_PLAN_20260927.md
 
 ### `M.syzygy_kernel`
 
@@ -13314,6 +13908,28 @@ a_k / 2 = m_k / 2 + wrap_k + L(epsilonhat)_k
   - [M.elementary_form] via C.lucas → [M.phase_transformed] via C.lucas,C.moment_method → [M.escape_digit_law] via C.square_zero_extension
 - `c426586` THE_BOOLEAN_CHART.md
 
+### `M.three_term_subgroup_relations_are_few`
+
+```
+#{P_U : deg P_U = 3, e_1(P_U) = 0, gcd(P_U(x), P_U(-x)) = 1}  <<  n . n^{2/3}  =  O(n^{5/3})
+```
+- INEQUALITY, THM
+- holds when: over F_p with mu_n a subgroup: the roots satisfy u + v + w = 0; after scaling 1 + a + b = 0 in mu_n x mu_n, whose solutions number << n^{2/3} (Garcia-Voloch / Heath-Brown-Konyagin). Section 3 of the elementary chain (08-13): degree 3 is closed
+- regimes: G.general
+- verified: literature bound (Garcia-Voloch, Heath-Brown-Konyagin), applied on the page
+- `a5bce214` notes/PROOFCHAIN_elementary_20260813.md
+
+### `M.three_twist_and_mirror_generate`
+
+```
+p_{gk}(T) = sigma_g p_k(T) for odd g;  (Z/2^m)^x = <-1> x <3>, so the mirror and the 3-twist generate the Galois action;  an equivariant finite family has monomial branches with torsion coefficients (Kronecker)
+```
+- EQUATION, PROVED
+- holds when: <0>. M3 of THE_PROOF_CHAIN_20260920 (orthocentre 193, 196.1)
+- regimes: G.smooth
+- verified: on the page
+- `7523d387` notes/THE_PROOF_CHAIN_20260920.md
+
 ### `M.tie_excess_is_one_turn_minus_twice_the_conductor`
 
 ```
@@ -13484,6 +14100,19 @@ Shat(S minus x) = Shat  symmetric-difference  down-set(x)
 - regimes: G.smooth
 - verified: [P] -- proved
 - `c426586` SAFETY.md
+
+### `M.top_gap_forces_coset_union`
+
+```
+over Qbar:  e_1(T) = ... = e_{a-1}(T) = 0  <=>  T is a disjoint union of mu_{2^L}-cosets,  L = ceil(log2 a);  so 2^L | t, e_a(T) = 0 unless 2^L | a, and the j-sets with that gap number C(n/2^L, j/2^L)
+```
+- EQUATION, PROVED
+- holds when: CHARACTERISTIC 0 (false over F_97 and F_193: K.coding.e4_needs_a_characteristic_zero_input). The d = 0 case of the orthocentre window theorem. Names: 'Theorem A' of STEP_char0 / the AG chain (08-13, with M = 2^{ceil(log2(h+1))}, h = a - 1), 'E4, the descent theorem' of THE_EXTERIOR_CHAIN (09-16). It is NS1003 65's gap theorem made one octave sharp on the top window
+- regimes: G.smooth
+- verified: [P] with exhaustive checks over all (t, a) at n = 8, 16 (harness) and n = 32 (scratch run), zero mismatches
+- `c5fe874a` notes/THE_EXTERIOR_CHAIN_20260916.md
+- `a5bce214` notes/PROOFCHAIN_ag_20260813.md
+- `a5bce214` notes/CHAIN_entropy_energy_geometry_20260813.md
 
 ### `M.top_layer_law`
 
@@ -13958,6 +14587,8 @@ TRANSFER:  Res(A_U, B_U) = +- prod (u_i + u_j),  a UNIT mod the prime ideal unco
 - regimes: G.prize
 - verified: [P] R528 s3, with the non-vanishing argued factor by factor
 - `9fc5b3c` notes/PRIZE_PROOF_ROUND528_20260825.md
+- `f36c517c` terminal-lean/TerminalLean/Chain/Polyphase.lean
+- `c82faf80` THE_PROOF.md
 
 ### `M.two_digit_affine_system`
 
@@ -14039,6 +14670,18 @@ merging leaves c_1 != c_2 gives the coefficient valuation profile ( 0, 2^{v_2(c_
 - regimes: G.smooth, G.general
 - verified: Proved in two lines; N1 checks it on 2576 cells including all four sign choices per pair. Harness experiments/ns1003dn_node.py, banked in the same commit.
 - `427e3b52` THE_OCTAVE_CHAIN.md
+
+### `M.two_missing_cliques_are_periodic_by_the_mirror`
+
+```
+the locator on the circle is self-inversive, V_j = V_0 conj(V_{t-j}), so the fast parts satisfy a SECOND relation sum conj(mu_{e-1-i}) C_i^+ = 0;  for e = 2 missing cliques T is periodic unless |mu_0| = |mu_1|, and on that circle V_T = G(X^M) + F(X) c(X^M)
+```
+- EQUATION, PROVED
+- holds when: <0> (uses the real structure of the circle). 'Theorem D' of the orthocentre note 204 (09-20) -- not M.theorem_D_twist_coordinates. Its 'mirror law' is the self-inversive coefficient symmetry, NOT the refuted M.mirror_law of SAFETY.md (09-05)
+- regimes: G.smooth
+- verified: on the page (symbolic)
+- `f557d06f` notes/THE_ORTHOCENTRE_THEOREM_20260918.md
+- `807e2ee2` notes/HANDOFF_20260920_CHAIN.md
 
 ### `M.two_orbits`
 
@@ -14164,6 +14807,18 @@ Delta(S) = sum_{i<j} 2^{v_2(a_i - a_j)} = v( prod_{i<j} (y^{a_i} + y^{a_j}) ),  
   - [M.descent_is_berlekamp_massey] via C.ultrametric_energy
 - `c426586` THE_BOOLEAN_CHART.md
 
+### `M.uncertainty_equality_cases_are_combs`
+
+```
+Donoho-Stark on Z/N: |supp f| . |supp f^| >= N, with equality for single points and additive characters (combs)
+```
+- INEQUALITY, PROVED
+- holds when: the equality cases; the stability version over Z/2^a that the 08-10 architecture's L3 wants is NOT proved
+- regimes: G.general
+- verified: machine-checked in Lean (Proxigap/Domain/Uncertainty.lean); the project was rebuilt from scratch on 2026-10-20 with no sorry
+- `a6bbacde` notes/ORCH_the_proof_architecture.md
+- `9d72a24f` Proxigap/Domain/Uncertainty.lean
+
 ### `M.uncertainty_relation`
 
 ```
@@ -14269,6 +14924,18 @@ U_i / U_{i+1} = F_2, so equal-valuation elements ALWAYS cancel one step;  the un
 - regimes: G.smooth
 - verified: [P] -- pure 2-adic
 - `c426586` SAFETY.md
+
+### `M.unpaired_part_is_empty_or_at_least_three`
+
+```
+if e_1(T) = 0 then the unpaired part U of T has |U| = 0 or |U| >= 3;  equivalently P = H(x^2) P_U with deg P_U = 0, or deg P_U >= 3, e_1(P_U) = 0 and gcd(P_U(x), P_U(-x)) = 1
+```
+- EQUATION, PROVED
+- holds when: any field of characteristic != 2 with T in mu_n: |U| = 1 gives e_1 = u != 0, |U| = 2 forces an antipodal pair. 'Proposition U' of the AG chain, 'Proposition U'' of the elementary chain (08-13)
+- regimes: G.general
+- verified: three lines on the page
+- `a5bce214` notes/PROOFCHAIN_ag_20260813.md
+- `a5bce214` notes/PROOFCHAIN_elementary_20260813.md
 
 ### `M.unreachable_digits`
 
@@ -14384,6 +15051,17 @@ v_p(level-l node) is a multiple of min(2^l, h);  the cap is real -- a rational i
 - holds when: Every node at every level of the crystalline tower. The level-l node lies in a subring whose uniformiser has ramification index 2^l in the big ring, so its valuations land in 2^l.Z -- but the index caps at h, because once the node is a rational integer m one has v_p(m) = h v_2(m), a multiple of h and not of 2^l > h. The uncapped form is FALSE at the root and was corrected before banking.
 - verified: Exact repeated division by p = (1 - X) in Z[X]/(X^h + 1) using the closed-form quotient; no floating point. 5525 nodes across h = 8, 16, 32, zero violations. Harness experiments/ns1003dw_subring.py part C, PASS.
 - `7714732b` experiments/ns1003dw_subring.py
+
+### `M.value_is_a_receipt`
+
+```
+value = root-unit x prod of emitted twists;  each twist u_i + u_j = unit . (1 - zeta^e);  one fold acts on receipts by the distribution relation (1 - zeta_{2N}^e)(1 + zeta_{2N}^e) = 1 - zeta_N^e;  the relation calculus (distribution + Galois + units) is complete (Bass / Ennola)
+```
+- IDENTITY, DERIV
+- holds when: THE_DIGITAL_PROOF item 5, tagged [P structure + C]: the structure is proved, completeness is the classical citation. THE_PROOF (R518) keeps it as the value half
+- regimes: G.smooth
+- verified: structure on the page; completeness by citation (Bass, Ennola), not re-derived
+- `8e75270a` THE_DIGITAL_PROOF.md
 
 ### `M.vandermonde_sum_law`
 
@@ -14635,6 +15313,17 @@ the Boolean phase is the pair mod 2 -- ONE object
 - regimes: G.smooth
 - verified: [T]; filed as load-bearing
 - `c426586` SAFETY.md
+
+### `M.witness_families_are_necklace_unions`
+
+```
+the signed-shift / holomorph action is free on nonzero ideal-cube vectors (zeta^k - 1 != 0 in a domain), so every witness family is a union of size-M necklaces and every A(p) is M-quantized:  A = 2Mf + Mt
+```
+- EQUATION, PROVED
+- holds when: link 3 of the 08-14 chain (EXACT_SHAPE 3, orbit_census)
+- regimes: G.smooth
+- verified: integrality, on the page
+- `26198ceb` notes/PROOF_CHAIN_20260814.md
 
 ### `M.witness_relations_and_overlap_lemma`
 

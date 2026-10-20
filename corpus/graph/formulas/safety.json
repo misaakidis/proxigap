@@ -1701,6 +1701,12 @@
     "commit": "cab6052",
     "date": "2026-09-04",
     "file": "SYNTHESIS_SESSION_O026_54_70_20260904.md"
+   },
+   {
+    "anchor": "> **Link 2 — the eigen-law `[P]`.**",
+    "commit": "74c6d8f8",
+    "date": "2026-09-05",
+    "file": "THE_GENERAL_CHAIN.md"
    }
   ],
   "read_depth": "NOTE",
@@ -1998,6 +2004,46 @@
    "e_3": "O.e_j"
   },
   "verified_how": "the j = 3 case of the rung split, verified over Z at h = 16, 32"
+ },
+ "M.pair_free_dilates_have_flat_power_sums": {
+  "area": "safety",
+  "edges": [
+   {
+    "kind": "uses",
+    "to": "C.pair_free"
+   },
+   {
+    "fence": "link 3's mass bound reads the eigen-law against this flatness",
+    "kind": "kin",
+    "to": "M.newton_e3_criterion"
+   }
+  ],
+  "expr": "T pair-free in Z/2h:  sum_c |e_1(omega^c)|^2 = h |T|,  and for l = 2^a m (m odd)  sum_c |p_l(omega^c)|^2 <= kappa_l h |T|,  kappa_l = 2^{max(a-1, 0)}",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "pair-freeness is injectivity of the fold on T; at a general conductor N = p^a the condition is fold-injectivity and the sum is the Ramanujan identity. Link 1 ('flatness') of THE_GENERAL_CHAIN (09-05); O026 75(a), 80(c), 81(d)",
+  "kind": "INEQUALITY",
+  "provenance": [
+   {
+    "anchor": "> **Link 1 — flatness `[P]`.**",
+    "commit": "74c6d8f8",
+    "date": "2026-09-05",
+    "file": "THE_GENERAL_CHAIN.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "kappa_l": {
+    "role": "2^{max(a-1,0)} for l = 2^a m"
+   },
+   "p_l": {
+    "role": "the l-th power sum, the dilate l.T"
+   }
+  },
+  "verified_how": "on the page (O026 75, 80, 81)"
  },
  "M.pair_hosts": {
   "area": "safety",
@@ -2612,6 +2658,38 @@
    }
   },
   "verified_how": "section 46, proved for all N; harness o026aq_structure_proof.py"
+ },
+ "M.surviving_mass_must_be_a_pell_number": {
+  "area": "safety",
+  "edges": [
+   {
+    "kind": "uses",
+    "to": "C.pell_ladder"
+   }
+  ],
+  "expr": "in the (5,5) case the reflections give |a_c| |a_{3c}| = 1 and flatness gives N + N' = 10, so N = 5 +- sqrt 24 -- impossible, since the only surd on the 2^m-gon is sqrt 2;  in general the mass must be a Pell number, x^2 - 2y^2 = 1",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "step 5 of THE_GEOMETRIC_PROOF (09-05; O026 79, 92)",
+  "kind": "EQUATION",
+  "provenance": [
+   {
+    "anchor": "**Step 5 — lengths (tools 1, 4).**",
+    "commit": "ea401835",
+    "date": "2026-09-05",
+    "file": "THE_GEOMETRIC_PROOF.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "N": {
+    "role": "the mass |a|^2 at a dilation"
+   }
+  },
+  "verified_how": "on the page"
  },
  "M.symmetric_half_identity": {
   "area": "safety",

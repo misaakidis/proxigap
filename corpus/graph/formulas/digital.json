@@ -87,6 +87,18 @@
     "commit": "bfc20210",
     "date": "2026-08-20",
     "file": "LANDING_DIGITAL.md"
+   },
+   {
+    "anchor": "theorem digital_congruence",
+    "commit": "aeeb7b29",
+    "date": "2026-08-20",
+    "file": "terminal-lean/TerminalLean/Chain/Digital.lean"
+   },
+   {
+    "anchor": "## 3. The chart: everything is `1 + small` `[P]`",
+    "commit": "c82faf80",
+    "date": "2026-08-25",
+    "file": "THE_PROOF.md"
    }
   ],
   "read_depth": "NOTE",

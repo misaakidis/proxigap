@@ -1,4 +1,83 @@
 {
+ "M.additive_energy_forced_floor_identity": {
+  "area": "combinatorics",
+  "edges": [
+   {
+    "fence": "the same additive energy, signed antipodally",
+    "kind": "kin",
+    "to": "K.coding.the_fourth_moment_bounds_the_mass_of_a_vanishing_record"
+   }
+  ],
+  "expr": "E+(G) = #{x + y = z + w in G^4} = (3s^2 - 3s) + s . T_acc(G)   (= 3s^2 - 3s + 24 s V_4(G, p) under a generic stabiliser);  T = T_triv + T_acc, |T_triv| = 2s - 3",
+  "holds_in": [
+   "G.general"
+  ],
+  "holds_when": "G a finite multiplicative subgroup of F^x containing -1 (characteristic != 2), s = |G|. The 'energy identity = floor + gas' of the 08-13 entropy chain",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "anchor": "| additive energy = floor + gas | Lean `EnergyIdentity`, 0 `sorry` |",
+    "commit": "a5bce214",
+    "date": "2026-08-13",
+    "file": "notes/CHAIN_entropy_energy_geometry_20260813.md"
+   },
+   {
+    "anchor": "theorem additiveEnergy_eq_forcedFloor_add_s_mul_Tacc",
+    "commit": "47dccd73",
+    "date": "2026-07-17",
+    "file": "Proxigap/EnergyIdentity.lean"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "G": {
+    "range": "s = |G|",
+    "role": "a finite multiplicative subgroup containing -1"
+   },
+   "T_acc": {
+    "role": "accidental normalised pairs"
+   }
+  },
+  "verified_how": "machine-checked in Lean (Proxigap/EnergyIdentity.lean); the project was rebuilt from scratch on 2026-10-20 with no sorry"
+ },
+ "M.bounded_excess_is_polynomial": {
+  "area": "combinatorics",
+  "edges": [
+   {
+    "fence": "the same chain's earlier exclusion",
+    "kind": "kin",
+    "to": "M.unpaired_part_is_empty_or_at_least_three"
+   }
+  ],
+  "expr": "every solution is a disjoint union of minimal solutions (D2);  a solution of degree s with gap h is determined by any s - h of its roots (D3), so  N_s <= C(n, s-h)/C(s, s-h) <= (n/s)^{s-h}",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "section 4 of the elementary chain (08-13): bounded excess e = s - h is poly(n)",
+  "kind": "INEQUALITY",
+  "provenance": [
+   {
+    "anchor": "## 4. Minimals, then excess  **[PROVEN, D2 and D3]**",
+    "commit": "a5bce214",
+    "date": "2026-08-13",
+    "file": "notes/PROOFCHAIN_elementary_20260813.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "h": {
+    "role": "gap length"
+   },
+   "s": {
+    "role": "degree of the solution"
+   }
+  },
+  "verified_how": "on the page"
+ },
  "M.galois_energy_is_a_pair_count": {
   "area": "combinatorics",
   "expr": "sum_{u in (Z/n)^*} |sigma_u(e_j(T))|^2 = (n/4) sum_v (N_j(v) - N_j(v+n/2))^2 = (n/2) (R_j - R'_j)",
@@ -360,6 +439,88 @@
    }
   },
   "verified_how": "Exhaustive at h = 8 over all 2 240 (wall, section, layer) triples and sampled at h = 16; the base case extended to 984 832 transversal-layer pairs and 3 194 880 wall-pair triples at h = 16, 32 in the amendment. Harness experiments/ns1003cl_rootsum.py."
+ },
+ "M.squaring_halves_the_gap": {
+  "area": "combinatorics",
+  "edges": [
+   {
+    "fence": "the root-squaring (Graeffe) transform, here read on the gap",
+    "kind": "kin",
+    "to": "M.graeffe"
+   }
+  ],
+  "expr": "P(x) P(-x) = G(x^2) with deg G = deg P, and G inherits a gap of length floor(h/2)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "Proposition G of the 08-13 elementary chain (notes/PROP_G_gap_halve_20260813.md)",
+  "kind": "IDENTITY",
+  "provenance": [
+   {
+    "anchor": "──G──►",
+    "commit": "a5bce214",
+    "date": "2026-08-13",
+    "file": "notes/PROOFCHAIN_elementary_20260813.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "G": {
+    "role": "its squared image, P(x)P(-x) = G(x^2)"
+   },
+   "P": {
+    "role": "a squarefree divisor of x^n - 1 with a gap of length h"
+   }
+  },
+  "verified_how": "on the page"
+ },
+ "M.unpaired_part_is_empty_or_at_least_three": {
+  "area": "combinatorics",
+  "edges": [
+   {
+    "fence": "THE_PROOF's carry dichotomy (u = 0 or u >= a, 08-25) is the same exclusion using the whole gap instead of e_1 alone",
+    "kind": "kin",
+    "to": "M.fold_generating_identity"
+   },
+   {
+    "kind": "about",
+    "to": "K.combinatorics.a_gap_has_four_equivalent_forms_and_none_counts"
+   }
+  ],
+  "expr": "if e_1(T) = 0 then the unpaired part U of T has |U| = 0 or |U| >= 3;  equivalently P = H(x^2) P_U with deg P_U = 0, or deg P_U >= 3, e_1(P_U) = 0 and gcd(P_U(x), P_U(-x)) = 1",
+  "holds_in": [
+   "G.general"
+  ],
+  "holds_when": "any field of characteristic != 2 with T in mu_n: |U| = 1 gives e_1 = u != 0, |U| = 2 forces an antipodal pair. 'Proposition U' of the AG chain, 'Proposition U'' of the elementary chain (08-13)",
+  "kind": "EQUATION",
+  "provenance": [
+   {
+    "anchor": "## Step 4 — unpaired trichotomy  **[ELEM, proved here]**",
+    "commit": "a5bce214",
+    "date": "2026-08-13",
+    "file": "notes/PROOFCHAIN_ag_20260813.md"
+   },
+   {
+    "anchor": "## 2. Unpaired degree is 0 or at least 3  **[ELEM]**",
+    "commit": "a5bce214",
+    "date": "2026-08-13",
+    "file": "notes/PROOFCHAIN_elementary_20260813.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "P_U": {
+    "role": "its locator"
+   },
+   "U": {
+    "role": "the unpaired part of T"
+   }
+  },
+  "verified_how": "three lines on the page"
  },
  "M.vanishing_equivalence_chain": {
   "area": "combinatorics",

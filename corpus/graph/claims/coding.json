@@ -10461,6 +10461,90 @@
   "status": "PROVED",
   "verified_how": "the note names the three rounds and the superseded figure explicitly"
  },
+ "K.method.the_early_chains_reuse_theorem_and_link_labels": {
+  "concepts": [
+   "C.naming_guard"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "fence": "the September-October instances of the same overloading",
+    "kind": "kin",
+    "to": "K.method.two_results_are_called_theorem_A"
+   },
+   {
+    "kind": "about",
+    "to": "M.top_gap_forces_coset_union"
+   },
+   {
+    "kind": "about",
+    "to": "M.class_count_as_ternary_lattice_sum"
+   },
+   {
+    "kind": "about",
+    "to": "M.product_word_attack"
+   },
+   {
+    "kind": "about",
+    "to": "M.class_count_banaszczyk_bound"
+   },
+   {
+    "kind": "about",
+    "to": "M.clique_agreement_is_row_agreement"
+   },
+   {
+    "kind": "about",
+    "to": "M.ledger_reduction_wall_1023"
+   },
+   {
+    "kind": "about",
+    "to": "M.one_missing_clique_adds_no_parameter"
+   },
+   {
+    "kind": "about",
+    "to": "M.two_missing_cliques_are_periodic_by_the_mirror"
+   },
+   {
+    "kind": "about",
+    "to": "M.theorem_C_kronecker_row"
+   },
+   {
+    "kind": "about",
+    "to": "M.theorem_D_twist_coordinates"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "payoff": "a reader meeting 'Theorem A' or 'L1' in an August note must map it by content, never by label",
+  "provenance": [
+   {
+    "anchor": "> **Theorem A (R111-A).**",
+    "commit": "8b697e12",
+    "date": "2026-08-16",
+    "file": "THE_REDUCTION.md"
+   },
+   {
+    "anchor": "**C6 · Theorem A — the attack** `[P]`",
+    "commit": "9f14d695",
+    "date": "2026-08-20",
+    "file": "CHAIN.md"
+   },
+   {
+    "anchor": "## Step 2 — characteristic 0: the intersection is the crystal  **[PROVEN]**",
+    "commit": "a5bce214",
+    "date": "2026-08-13",
+    "file": "notes/PROOFCHAIN_ag_20260813.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The early chains reuse labels for unrelated results. 'Theorem A' is also the top-gap crystal theorem (08-13), a ternary class sum (R111-A) and the product-word attack (CHAIN C6); 'Theorem B' is a Banaszczyk bound and a conditional safety theorem; 'L1' names four different steps; the keystones (K1)/(K2) and Theorems C/D each name two.",
+  "status": "PROVED",
+  "verified_how": "read in the notes during the 2026-10-20 banking; each node carries the disambiguation in its holds_when"
+ },
  "K.method.the_framework_reuses_theorem_letters": {
   "concepts": [
    "C.naming_guard"
@@ -10647,6 +10731,52 @@
   "statement": "Four working rules are recorded as having produced the mechanisms: identities never estimates; prove at the edge and telescope; when something looks ugly the elementary explanation exists at the horizon; falsify eagerly. Every dead end in the session became the next round's mechanism.",
   "status": "PROVED",
   "verified_how": "[L] stated in the synthesis's own closing section, with the fork each rule decided named in a table"
+ },
+ "K.method.the_rung_is_counted_two_ways": {
+  "concepts": [
+   "C.naming_guard"
+  ],
+  "domains": [
+   "D.coding",
+   "D.cyclotomic"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.coset_lines_pierced_iff_union_of_mu_2_floor_log_cosets"
+   },
+   {
+    "kind": "about",
+    "to": "M.spectral_gap_theorem_on_a_cyclic_two_group"
+   },
+   {
+    "kind": "about",
+    "to": "M.top_gap_forces_coset_union"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "payoff": "before comparing two periodicity statements, convert both to the gap length",
+  "provenance": [
+   {
+    "anchor": "| **L1** `(S/ℚ̄)`, coset lines |",
+    "commit": "7bae7b54",
+    "date": "2026-09-08",
+    "file": "notes/PROOF_CHAIN_PROPOSAL_20260908.md"
+   },
+   {
+    "anchor": "**(E4) THE DESCENT THEOREM.**",
+    "commit": "c5fe874a",
+    "date": "2026-09-16",
+    "file": "notes/THE_EXTERIOR_CHAIN_20260916.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Two rung conventions coexist: rung = gap + 1 (THE_PROOF, E4, the 09-08 proposal) and the length of a vanishing window (NS1003 65's gap theorem). Mixing them moves a periodicity statement by one octave exactly at powers of two, which is how the 09-08 proposal's L1 came out one octave too strong.",
+  "status": "PROVED",
+  "verified_how": "checked by enumeration at n = 16, a = 4 on 2026-10-20"
  },
  "K.method.two_places": {
   "concepts": [

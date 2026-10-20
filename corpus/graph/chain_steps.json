@@ -68,8 +68,10 @@
   ],
   "routes": [
    {
-    "name": "definition unfolded",
-    "unbanked": true
+    "discharged_by": [
+     "M.mca_bounded_by_gapped_set_count"
+    ],
+    "name": "definition unfolded"
    }
   ],
   "source": [
@@ -89,8 +91,10 @@
   "label": "step 1 Vieta: the gap is a linear subspace",
   "routes": [
    {
-    "name": "Vieta",
-    "unbanked": true
+    "discharged_by": [
+     "M.gapped_sets_are_a_linear_section"
+    ],
+    "name": "Vieta"
    }
   ],
   "source": [
@@ -117,11 +121,13 @@
   ],
   "routes": [
    {
+    "discharged_by": [
+     "M.top_gap_forces_coset_union"
+    ],
     "name": "Theorem A (STEP_char0_rigidity)",
     "partial": [
      "M.crystal_count"
-    ],
-    "unbanked": true
+    ]
    }
   ],
   "source": [
@@ -148,8 +154,10 @@
   ],
   "routes": [
    {
-    "name": "Proposition U",
-    "unbanked": true
+    "discharged_by": [
+     "M.unpaired_part_is_empty_or_at_least_three"
+    ],
+    "name": "Proposition U"
    }
   ],
   "source": [
@@ -267,8 +275,10 @@
   "label": "list attack side",
   "routes": [
    {
-    "name": "R125's family",
-    "unbanked": true
+    "discharged_by": [
+     "M.product_word_attack"
+    ],
+    "name": "R125's family"
    }
   ],
   "source": [
@@ -467,8 +477,10 @@
   "label": "L1 the fibre-Vandermonde lemma",
   "routes": [
    {
-    "name": "Vandermonde on a fibre",
-    "unbanked": true
+    "discharged_by": [
+     "M.clique_agreement_is_row_agreement"
+    ],
+    "name": "Vandermonde on a fibre"
    }
   ],
   "source": [
@@ -516,11 +528,14 @@
   "label": "L3 the alignment theorem (A1): large lists are crystals",
   "routes": [
    {
-    "gap": "the equality case is in Lean; its stability version is not",
+    "gap": "the equality case is in Lean; its stability version is not; the stability version of the equality case is open",
     "lean": [
      "Proxigap/Domain/Uncertainty.lean::uncertainty_eq_of_addChar"
     ],
-    "name": "uncertainty equality cases (Donoho-Stark) + Lam-Leung"
+    "name": "uncertainty equality cases (Donoho-Stark) + Lam-Leung",
+    "partial": [
+     "M.uncertainty_equality_cases_are_combs"
+    ]
    },
    {
     "gap": "open",
@@ -629,8 +644,11 @@
   "label": "2 the MCA lower half",
   "routes": [
    {
+    "gap": "banked DERIV: assembled, one constant flagged [verify]",
     "name": "[DG25] Lemma 4.20",
-    "unbanked": true
+    "partial": [
+     "M.mca_lower_half_from_dg25"
+    ]
    }
   ],
   "source": [
@@ -686,8 +704,10 @@
   ],
   "routes": [
    {
-    "name": "height at one level",
-    "unbanked": true
+    "discharged_by": [
+     "M.level_freeze_height_bound"
+    ],
+    "name": "height at one level"
    }
   ],
   "source": [
@@ -731,8 +751,10 @@
   "label": "P4 irreducibility",
   "routes": [
    {
-    "name": "pigeonhole",
-    "unbanked": true
+    "discharged_by": [
+     "M.pigeonhole_accidents_above_the_freeze_flank"
+    ],
+    "name": "pigeonhole"
    }
   ],
   "source": [
@@ -750,10 +772,16 @@
   "chain": "X.assembly0813",
   "kind": "LEMMA",
   "label": "the other flank",
+  "note": "banking 2026-10-20: discharged by a later, stronger attack: rung 8192 is attacked at every prime > 2^249, so delta* <= 0.49219 < r_E' = 0.496078",
   "routes": [
    {
-    "name": "the banked ladder",
-    "unbanked": true
+    "name": "the banked ladder"
+   },
+   {
+    "discharged_by": [
+     "M.free_row_pencil_distinct_ratios"
+    ],
+    "name": "a later, stronger attack: rung 8192 at every prime > 2^249 (corpus)"
    }
   ],
   "source": [
@@ -833,11 +861,13 @@
   "label": "1 ONE LEMMA",
   "routes": [
    {
+    "discharged_by": [
+     "M.subtraction_lemma"
+    ],
     "mechanisms": [
      "C.subtraction"
     ],
-    "name": "the subtraction lemma",
-    "unbanked": true
+    "name": "the subtraction lemma"
    }
   ],
   "source": [
@@ -888,8 +918,10 @@
   "label": "2 ONE DICTIONARY",
   "routes": [
    {
-    "name": "A9",
-    "unbanked": true
+    "discharged_by": [
+     "M.locator_dictionary"
+    ],
+    "name": "A9"
    }
   ],
   "source": [
@@ -915,9 +947,12 @@
   ],
   "routes": [
    {
+    "discharged_by": [
+     "M.answer_point_rung",
+     "M.product_word_attack"
+    ],
     "gap": "the 'answer at rung 2' reading was later put over the allowance (CHAIN_PAPER 67)",
-    "name": "the horizon census",
-    "unbanked": true
+    "name": "the horizon census"
    }
   ],
   "source": [
@@ -943,12 +978,15 @@
   ],
   "routes": [
    {
+    "discharged_by": [
+     "M.digital_theorem",
+     "M.certificate_is_a_unit"
+    ],
     "name": "the digit calculus",
     "partial": [
      "M.digit1_law",
      "M.certificate_is_a_unit"
-    ],
-    "unbanked": true
+    ]
    }
   ],
   "source": [
@@ -1021,8 +1059,10 @@
   "label": "7 ONE IMPOSSIBILITY",
   "routes": [
    {
-    "name": "Kronecker",
-    "unbanked": true
+    "discharged_by": [
+     "M.kronecker_flat_units_are_roots_of_unity"
+    ],
+    "name": "Kronecker"
    }
   ],
   "source": [
@@ -1042,11 +1082,12 @@
   "label": "8 ONE RECURSION",
   "routes": [
    {
+    "gap": "line 8 tags the free-image law [P]; it is a fit to four points ([M]), and the family telescope is DERIV",
     "name": "the family telescope",
     "partial": [
-     "M.family_telescope"
-    ],
-    "unbanked": true
+     "M.family_telescope",
+     "M.free_image_law"
+    ]
    }
   ],
   "source": [
@@ -1201,8 +1242,10 @@
   "label": "3 the Vandermonde is a unit away from 2",
   "routes": [
    {
-    "name": "norm computation",
-    "unbanked": true
+    "discharged_by": [
+     "M.root_of_unity_differences_have_two_power_norm"
+    ],
+    "name": "norm computation"
    }
   ],
   "source": [
@@ -1837,9 +1880,11 @@
   "label": "2 (S) over Q-bar: piercing is a gap",
   "routes": [
    {
+    "discharged_by": [
+     "M.cyclotomic_line_piercing_is_a_gap"
+    ],
     "gap": "scoped to cyclotomic lines by the audit",
-    "name": "O026 116(e), 117(d)",
-    "unbanked": true
+    "name": "O026 116(e), 117(d)"
    }
   ],
   "source": [
@@ -1940,8 +1985,10 @@
   ],
   "routes": [
    {
-    "name": "degree-drop, full-domain identity, syndromes, key equation, divisors in a hyperplane",
-    "unbanked": true
+    "discharged_by": [
+     "M.list_agreement_is_a_divisor_on_a_hyperplane"
+    ],
+    "name": "degree-drop, full-domain identity, syndromes, key equation, divisors in a hyperplane"
    }
   ],
   "source": [
@@ -1968,6 +2015,9 @@
   ],
   "routes": [
    {
+    "discharged_by": [
+     "M.locator_correspondence_list_is_a_fibre"
+    ],
     "lean": [
      "Proxigap/Locator.lean::locator_agreement_eq",
      "Proxigap/Locator.lean::locator_sub_degree_lt",
@@ -2309,9 +2359,11 @@
   "label": "4 the window pins: certificate = scalar x resultant twist",
   "routes": [
    {
-    "gap": "general elimination unwritten",
+    "gap": "general elimination unwritten; banked DERIV: two strata computed, general elimination unwritten",
     "name": "symbolic at (a,u) = (3,3), (4,4)",
-    "unbanked": true
+    "partial": [
+     "M.certificate_is_scalar_times_resultant_twist"
+    ]
    }
   ],
   "source": [
@@ -2331,9 +2383,11 @@
   "label": "5 the value is a receipt",
   "routes": [
    {
-    "gap": "the epsilon-denominators' coupling across levels is classical-anchored, not written",
+    "gap": "the epsilon-denominators' coupling across levels is classical-anchored, not written; banked DERIV: completeness rests on the Bass/Ennola citation",
     "name": "cyclotomic-unit calculus",
-    "unbanked": true
+    "partial": [
+     "M.value_is_a_receipt"
+    ]
    }
   ],
   "source": [
@@ -2392,11 +2446,13 @@
   "label": "1 a lie is a tree",
   "routes": [
    {
+    "discharged_by": [
+     "M.carry_tree_factorization"
+    ],
     "name": "the carry tree",
     "partial": [
      "M.carry_formula"
-    ],
-    "unbanked": true
+    ]
    }
   ],
   "source": [
@@ -2445,8 +2501,10 @@
   "label": "2 the challenge is a gap-window",
   "routes": [
    {
-    "name": "the locator dictionary",
-    "unbanked": true
+    "discharged_by": [
+     "M.gapped_locator_normal_form"
+    ],
+    "name": "the locator dictionary"
    }
   ],
   "source": [
@@ -2466,8 +2524,10 @@
   "label": "Proposition G: the square inherits half the gap",
   "routes": [
    {
-    "name": "the next involution is on the square",
-    "unbanked": true
+    "discharged_by": [
+     "M.squaring_halves_the_gap"
+    ],
+    "name": "the next involution is on the square"
    }
   ],
   "source": [
@@ -2493,8 +2553,10 @@
   ],
   "routes": [
    {
-    "name": "DELTA_SANDWICH T1",
-    "unbanked": true
+    "discharged_by": [
+     "M.mca_bounded_by_gapped_set_count"
+    ],
+    "name": "DELTA_SANDWICH T1"
    }
   ],
   "source": [
@@ -2521,8 +2583,10 @@
   ],
   "routes": [
    {
-    "name": "Proposition U'",
-    "unbanked": true
+    "discharged_by": [
+     "M.unpaired_part_is_empty_or_at_least_three"
+    ],
+    "name": "Proposition U'"
    }
   ],
   "source": [
@@ -2571,8 +2635,10 @@
   "label": "3 degree 3 is a curve",
   "routes": [
    {
-    "name": "Garcia-Voloch / Heath-Brown-Konyagin",
-    "unbanked": true
+    "discharged_by": [
+     "M.three_term_subgroup_relations_are_few"
+    ],
+    "name": "Garcia-Voloch / Heath-Brown-Konyagin"
    }
   ],
   "source": [
@@ -2592,8 +2658,10 @@
   "label": "4 minimals, then excess",
   "routes": [
    {
-    "name": "D2, D3",
-    "unbanked": true
+    "discharged_by": [
+     "M.bounded_excess_is_polynomial"
+    ],
+    "name": "D2, D3"
    }
   ],
   "source": [
@@ -2660,8 +2728,10 @@
   ],
   "routes": [
    {
-    "name": "gcd",
-    "unbanked": true
+    "discharged_by": [
+     "M.folded_times_squarefree"
+    ],
+    "name": "gcd"
    }
   ],
   "source": [
@@ -2747,11 +2817,13 @@
   ],
   "routes": [
    {
+    "discharged_by": [
+     "M.top_gap_forces_coset_union"
+    ],
     "name": "Theorem A",
     "partial": [
      "M.crystal_count"
-    ],
-    "unbanked": true
+    ]
    }
   ],
   "source": [
@@ -2771,6 +2843,9 @@
   "label": "the energy identity",
   "routes": [
    {
+    "discharged_by": [
+     "M.additive_energy_forced_floor_identity"
+    ],
     "lean": [
      "Proxigap/EnergyIdentity.lean::T_eq_triv_add_acc",
      "Proxigap/EnergyIdentity.lean::normalizedPairs_eq_triv_union_acc"
@@ -2814,10 +2889,13 @@
   "chain": "X.entropy0813",
   "kind": "LEMMA",
   "label": "case Low: defect + height",
+  "note": "banking 2026-10-20: Theorem B' (PFREE, 08-13) is the norm bound d_i(A) <= ||eps||_2^{n/2}, banked as M.accident_is_divisibility",
   "routes": [
    {
-    "name": "height on small support",
-    "unbanked": true
+    "discharged_by": [
+     "M.accident_is_divisibility"
+    ],
+    "name": "height on small support"
    }
   ],
   "source": [
@@ -2849,12 +2927,14 @@
   ],
   "routes": [
    {
+    "discharged_by": [
+     "M.top_gap_forces_coset_union"
+    ],
     "name": "E1 multiplicativity + E2 antipodal balance + E3 descent",
     "partial": [
      "M.fold_descent_is_tight",
      "M.vanishing_elementary_functions_of_polygon_sets"
-    ],
-    "unbanked": true
+    ]
    }
   ],
   "source": [
@@ -2877,11 +2957,13 @@
     "children": [
      "X.exterior0916.E4"
     ],
+    "discharged_by": [
+     "M.coordinate_line_census_at_rate_half"
+    ],
     "name": "three states per antipodal pair",
     "partial": [
      "M.ladder_count"
-    ],
-    "unbanked": true
+    ]
    }
   ],
   "source": [
@@ -2899,11 +2981,15 @@
   "chain": "X.exterior0916",
   "kind": "THEOREM",
   "label": "the coordinate-line stratum at the prize",
+  "note": "banking 2026-10-20: characteristic zero; at the named prime the coordinate line is certified only from rung 39 088 (M.conjugacy_lever_coordinate_line)",
   "routes": [
    {
     "children": [
      "X.exterior0916.E4",
      "X.exterior0916.E6"
+    ],
+    "discharged_by": [
+     "M.coordinate_line_census_at_rate_half"
     ],
     "name": "E1-E6"
    }
@@ -3006,8 +3092,10 @@
   "label": "(1)-(3) Hoelder, collision expansion, the divisor bound",
   "routes": [
    {
-    "name": "elementary",
-    "unbanked": true
+    "discharged_by": [
+     "M.fifth_moment_collision_expansion"
+    ],
+    "name": "elementary"
    }
   ],
   "source": [
@@ -3027,8 +3115,10 @@
   "label": "the pair term",
   "routes": [
    {
-    "name": "sum the divisor bound",
-    "unbanked": true
+    "discharged_by": [
+     "M.fifth_moment_pair_term_bound"
+    ],
+    "name": "sum the divisor bound"
    }
   ],
   "source": [
@@ -3464,12 +3554,14 @@
   "label": "link 1 flatness",
   "routes": [
    {
+    "discharged_by": [
+     "M.pair_free_dilates_have_flat_power_sums"
+    ],
     "gap": "the mean-flatness inequality itself has no corpus node (O026 75(a), 80(c), 81(d))",
     "name": "Parseval on the fold",
     "partial": [
      "M.flatness_bound"
-    ],
-    "unbanked": true
+    ]
    }
   ],
   "source": [
@@ -3489,9 +3581,11 @@
   "label": "link 2 the eigen-law",
   "routes": [
    {
+    "discharged_by": [
+     "M.newton_e3_criterion"
+    ],
     "gap": "not banked as a node (O026 60, 80(a), 81(d))",
-    "name": "Newton-Girard",
-    "unbanked": true
+    "name": "Newton-Girard"
    }
   ],
   "source": [
@@ -3804,8 +3898,10 @@
   "label": "step 5 lengths (Pell)",
   "routes": [
    {
-    "name": "the real quadratic subfield",
-    "unbanked": true
+    "discharged_by": [
+     "M.surviving_mass_must_be_a_pell_number"
+    ],
+    "name": "the real quadratic subfield"
    }
   ],
   "source": [
@@ -3873,8 +3969,11 @@
   ],
   "routes": [
    {
-    "name": "degree counts + the mirror law",
-    "unbanked": true
+    "discharged_by": [
+     "M.one_missing_clique_adds_no_parameter",
+     "M.two_missing_cliques_are_periodic_by_the_mirror"
+    ],
+    "name": "degree counts + the mirror law"
    }
   ],
   "source": [
@@ -4252,11 +4351,14 @@
   "label": "9 rigidity: the cell-closed injection",
   "routes": [
    {
+    "discharged_by": [
+     "M.movable",
+     "M.cell_closed_injection_bound"
+    ],
     "name": "move dictionary, frozen tower, balance identity",
     "partial": [
      "K.coding.crystal_classified_unconditionally"
-    ],
-    "unbanked": true
+    ]
    }
   ],
   "source": [
@@ -4378,6 +4480,9 @@
   ],
   "routes": [
    {
+    "discharged_by": [
+     "M.two_determinants"
+    ],
     "lean": [
      "terminal-lean/TerminalLean/Chain/Polyphase.lean::two_mul_oddHalf_eval",
      "terminal-lean/TerminalLean/Chain/Polyphase.lean::oddHalf_eval_ne_zero"
@@ -4408,6 +4513,9 @@
   ],
   "routes": [
    {
+    "discharged_by": [
+     "M.bridge_census_is_error"
+    ],
     "lean": [
      "terminal-lean/TerminalLean/Chain/Bridge.lean::mcaBadSet_eq_image",
      "terminal-lean/TerminalLean/Chain/Bridge.lean::mcaBadCount_eq_ncard_image",
@@ -4445,6 +4553,10 @@
   ],
   "routes": [
    {
+    "discharged_by": [
+     "M.digital_theorem",
+     "K.combinatorics.416A_is_lam_leung"
+    ],
     "lean": [
      "terminal-lean/TerminalLean/Chain/Digital.lean::digital_congruence",
      "terminal-lean/TerminalLean/Chain/Lucas.lean::odd_choose_iff",
@@ -4476,6 +4588,9 @@
   ],
   "routes": [
    {
+    "discharged_by": [
+     "M.band_stack_full_row_rank"
+    ],
     "lean": [
      "terminal-lean/TerminalLean/Chain/Transfer.lean::no_row_dependency",
      "terminal-lean/TerminalLean/Chain/Transfer.lean::polyphase_no_row_dependency",
@@ -4509,6 +4624,10 @@
   ],
   "routes": [
    {
+    "discharged_by": [
+     "M.gapped_locator_normal_form",
+     "M.carry_tree_factorization"
+    ],
     "gap": "the monomial pair; the carry tree at one level",
     "lean": [
      "terminal-lean/TerminalLean/Chain/BinomialLine.lean::binomial_line_witness",
@@ -4541,6 +4660,10 @@
   ],
   "routes": [
    {
+    "discharged_by": [
+     "M.lucas_gate_runs_and_windows",
+     "M.gate_sign_law_and_carry_free_corners"
+    ],
     "lean": [
      "terminal-lean/TerminalLean/Chain/Gate.lean::alive_run",
      "terminal-lean/TerminalLean/Chain/Gate.lean::run_law",
@@ -4574,6 +4697,9 @@
   ],
   "routes": [
    {
+    "discharged_by": [
+     "M.step_theorem"
+    ],
     "lean": [
      "terminal-lean/TerminalLean/Chain/Slack.lean::pinned_rung_le",
      "terminal-lean/TerminalLean/Chain/Slack.lean::free_payment_eq_carry",
@@ -4605,6 +4731,9 @@
   ],
   "routes": [
    {
+    "discharged_by": [
+     "M.slack_law"
+    ],
     "lean": [
      "terminal-lean/TerminalLean/Chain/Slack.lean::slack_renormalization",
      "terminal-lean/TerminalLean/Chain/Slack.lean::slack_terminates",
@@ -4632,8 +4761,10 @@
   "label": "C15 interleaving",
   "routes": [
    {
-    "name": "LANDING 2.2 / [Jo26] Thm 4.7",
-    "unbanked": true
+    "discharged_by": [
+     "M.mca_is_interleaving_invariant"
+    ],
+    "name": "LANDING 2.2 / [Jo26] Thm 4.7"
    }
   ],
   "source": [
@@ -4843,8 +4974,10 @@
   ],
   "routes": [
    {
-    "name": "product word + quotient line",
-    "unbanked": true
+    "discharged_by": [
+     "M.product_word_attack"
+    ],
+    "name": "product word + quotient line"
    }
   ],
   "source": [
@@ -4991,8 +5124,11 @@
   "label": "link 0 a torsion-coincidence count",
   "routes": [
    {
+    "gap": "banked at COMMIT depth from the chain's statement; the season identity's note is not re-read",
     "name": "season identity (F)",
-    "unbanked": true
+    "partial": [
+     "M.dual_count_as_a_cosine_product"
+    ]
    }
   ],
   "source": [
@@ -5077,8 +5213,10 @@
   "label": "link 3 counts are quantized",
   "routes": [
    {
-    "name": "integrality",
-    "unbanked": true
+    "discharged_by": [
+     "M.witness_families_are_necklace_unions"
+    ],
+    "name": "integrality"
    }
   ],
   "source": [
@@ -5098,8 +5236,10 @@
   "label": "link 5 the tangent layer",
   "routes": [
    {
-    "name": "Cho26 Thm 10.1 (external)",
-    "unbanked": true
+    "discharged_by": [
+     "M.cho26_tangent_layer"
+    ],
+    "name": "Cho26 Thm 10.1 (external)"
    }
   ],
   "source": [
@@ -5119,8 +5259,10 @@
   "label": "link 9 the sandwich",
   "routes": [
    {
-    "name": "Cho26 universal cap (external)",
-    "unbanked": true
+    "discharged_by": [
+     "M.cho26_universal_cap"
+    ],
+    "name": "Cho26 universal cap (external)"
    }
   ],
   "source": [
@@ -5284,12 +5426,14 @@
   "label": "step 2 symmetry",
   "routes": [
    {
+    "discharged_by": [
+     "M.symmetries_act_on_every_list"
+    ],
     "gap": "the list of symmetries is not banked as one node; Lane R (8): the octave acting on ONE list is (H), [C]",
     "name": "image note 84, 90.5; G45",
     "partial": [
      "M.orbit_principle"
-    ],
-    "unbanked": true
+    ]
    }
   ],
   "source": [
@@ -5843,8 +5987,10 @@
   "label": "66 Theorem A (the attack)",
   "routes": [
    {
-    "name": "items 48, 3: the horizon's own census",
-    "unbanked": true
+    "discharged_by": [
+     "M.product_word_attack"
+    ],
+    "name": "items 48, 3: the horizon's own census"
    }
   ],
   "source": [
@@ -6001,8 +6147,13 @@
   "label": "Parts I-V (the digital half)",
   "routes": [
    {
+    "gap": "not banked as a whole: the file is superseded by CHAIN.md ('do not quote forward'), and its II.2 and II.6 were wrong as stated",
     "name": "digital names and empties strata",
-    "unbanked": true
+    "partial": [
+     "M.digital_theorem",
+     "M.answer_point_rung",
+     "M.folded_times_squarefree"
+    ]
    }
   ],
   "source": [
@@ -6113,13 +6264,16 @@
   "label": "3 the chart: everything is 1 + small",
   "routes": [
    {
+    "discharged_by": [
+     "M.digital_theorem",
+     "M.two_determinants"
+    ],
     "gap": "the factored resultant Res = +-prod(u_i + u_j) has no corpus node",
     "name": "Pascal leading theory + the strong antichain",
     "partial": [
      "M.digit1_law",
      "M.transfer_determinant"
-    ],
-    "unbanked": true
+    ]
    }
   ],
   "source": [
@@ -6145,11 +6299,13 @@
   ],
   "routes": [
    {
+    "discharged_by": [
+     "M.band_stack_full_row_rank"
+    ],
     "name": "coprimality (Res != 0) forces p = q = 0",
     "partial": [
      "M.transfer_determinant"
-    ],
-    "unbanked": true
+    ]
    }
   ],
   "source": [
@@ -6176,11 +6332,14 @@
   ],
   "routes": [
    {
+    "discharged_by": [
+     "M.carry_tree_factorization",
+     "M.gapped_locator_normal_form"
+    ],
     "name": "the carry tree + the locator dictionary (A9)",
     "partial": [
      "K.coding.the_gap_condition_has_a_published_name"
-    ],
-    "unbanked": true
+    ]
    }
   ],
   "source": [
@@ -6207,9 +6366,12 @@
   ],
   "routes": [
    {
-    "gap": "'delayed => corner-sized' rides on measured entry factors (rung 3 about x3, rung 4 = 0); Lemma B (R521) closes it as assembled",
+    "gap": "'delayed => corner-sized' rides on measured entry factors (rung 3 about x3, rung 4 = 0); Lemma B (R521) closes it as assembled; the row, window, sign and corner-carry laws are banked (and in Lean); 'off-lattice masses land corner-early' rides measured entry factors",
     "name": "row / window / sign laws (Lucas, Kummer)",
-    "unbanked": true
+    "partial": [
+     "M.lucas_gate_runs_and_windows",
+     "M.gate_sign_law_and_carry_free_corners"
+    ]
    }
   ],
   "source": [
@@ -6590,13 +6752,18 @@
   "chain": "X.proposal0908",
   "kind": "LEMMA",
   "label": "L1 (S/Q-bar) coset lines",
+  "note": "banking 2026-10-20: as written, one octave too strong at a = 2^k (rung = gap + 1, the note's own line 187); correct for every other a",
+  "refuted_by": [
+   "M.top_gap_forces_coset_union",
+   "M.coordinate_line_census_at_rate_half"
+  ],
   "routes": [
    {
     "name": "shell closure",
     "partial": [
-     "M.fold_descent_is_tight"
-    ],
-    "unbanked": true
+     "M.fold_descent_is_tight",
+     "M.spectral_gap_theorem_on_a_cyclic_two_group"
+    ]
    }
   ],
   "source": [
@@ -6955,9 +7122,11 @@
   "label": "Theorem A (R111-A)",
   "routes": [
    {
+    "discharged_by": [
+     "M.class_count_as_ternary_lattice_sum"
+    ],
     "gap": "verified class by class at 44 primes; no corpus node",
-    "name": "R111",
-    "unbanked": true
+    "name": "R111"
    }
   ],
   "source": [
@@ -6977,8 +7146,10 @@
   "label": "Theorem B (R111-B)",
   "routes": [
    {
-    "name": "Banaszczyk",
-    "unbanked": true
+    "discharged_by": [
+     "M.class_count_banaszczyk_bound"
+    ],
+    "name": "Banaszczyk"
    }
   ],
   "source": [
@@ -7023,11 +7194,11 @@
   "label": "5 the safety criterion",
   "routes": [
    {
+    "gap": "the corpus holds the criterion as DERIV (SAFETY.md, 09-05) although SAFETY_CHAIN tags it [P, S144]: for adjudication",
     "name": "S lane",
     "partial": [
      "M.safety_criterion"
-    ],
-    "unbanked": true
+    ]
    }
   ],
   "source": [
@@ -7462,9 +7633,11 @@
   "label": "Y5 Frobenius identity as alternating norms",
   "routes": [
    {
+    "discharged_by": [
+     "M.frobenius_identity_as_alternating_norms"
+    ],
     "gap": "M.frobenius_identity is cited by the note but not a corpus node",
-    "name": "palindromy",
-    "unbanked": true
+    "name": "palindromy"
    }
   ],
   "source": [
@@ -7491,11 +7664,13 @@
   ],
   "routes": [
    {
+    "discharged_by": [
+     "M.coset_cosine_product_collapses"
+    ],
     "name": "trigonometric Lam-Leung",
     "partial": [
      "M.vanishing_elementary_functions_of_polygon_sets"
-    ],
-    "unbanked": true
+    ]
    }
   ],
   "source": [
@@ -7587,9 +7762,11 @@
   "label": "link 4 piercing is a window match",
   "routes": [
    {
+    "discharged_by": [
+     "M.piercing_is_a_spectral_window_match"
+    ],
     "gap": "proved only for the star of lines through x^k",
-    "name": "O026 133(a)",
-    "unbanked": true
+    "name": "O026 133(a)"
    }
   ],
   "source": [
@@ -7609,11 +7786,13 @@
   "label": "link 6 a spectral hole forces a period",
   "routes": [
    {
+    "discharged_by": [
+     "M.spectral_gap_theorem_on_a_cyclic_two_group"
+    ],
     "name": "five-line Galois argument",
     "partial": [
      "M.fold_descent_is_tight"
-    ],
-    "unbanked": true
+    ]
    }
   ],
   "source": [
@@ -7663,8 +7842,10 @@
   ],
   "routes": [
    {
-    "name": "omega-free formula + one prime per vector + Markov",
-    "unbanked": true
+    "discharged_by": [
+     "M.exceptional_primes_per_dyadic_band"
+    ],
+    "name": "omega-free formula + one prime per vector + Markov"
    }
   ],
   "source": [
@@ -7736,8 +7917,11 @@
   "label": "(L1) the ledger reduction",
   "routes": [
    {
+    "gap": "banked DERIV at COMMIT depth: the 30.6-bit ledger is not re-read",
     "name": "the 30.6-bit ledger",
-    "unbanked": true
+    "partial": [
+     "M.ledger_reduction_wall_1023"
+    ]
    }
   ],
   "source": [
@@ -7934,9 +8118,11 @@
   "label": "M2 the comb",
   "routes": [
    {
+    "discharged_by": [
+     "M.comb_criterion"
+    ],
     "gap": "no corpus node for the comb lemma as stated",
-    "name": "Fourier inversion on Z/n",
-    "unbanked": true
+    "name": "Fourier inversion on Z/n"
    }
   ],
   "source": [
@@ -7956,9 +8142,11 @@
   "label": "M3 the twist, and rigidity",
   "routes": [
    {
+    "discharged_by": [
+     "M.three_twist_and_mirror_generate"
+    ],
     "gap": "not banked as one node (orthocentre 193, 196.1)",
-    "name": "Galois + Kronecker",
-    "unbanked": true
+    "name": "Galois + Kronecker"
    }
   ],
   "source": [
@@ -8005,9 +8193,11 @@
   "label": "M5 rung one is free",
   "routes": [
    {
+    "discharged_by": [
+     "M.rung_one_is_free"
+    ],
     "gap": "not banked (orthocentre 199.1)",
-    "name": "divided differences",
-    "unbanked": true
+    "name": "divided differences"
    }
   ],
   "source": [
@@ -8056,12 +8246,14 @@
   "label": "T2 transport",
   "routes": [
    {
+    "discharged_by": [
+     "M.carrier_transport_of_bad_parameters"
+    ],
     "gap": "transport itself has no node; the ratio characterisation is its line-side form",
     "name": "pull back along X^M",
     "partial": [
      "M.carrier_line_ratio_characterisation"
-    ],
-    "unbanked": true
+    ]
    }
   ],
   "source": [
@@ -8112,13 +8304,19 @@
   "label": "T3 the folded problem",
   "routes": [
    {
+    "discharged_by": [
+     "M.clique_agreement_is_row_agreement",
+     "M.reversed_reduced_carrier_is_the_row_direction",
+     "M.kernel_scroll_singular_pencil",
+     "M.rank_one_forces_carrier_times_envelope",
+     "M.theorem_R_rich_pencils_are_folds"
+    ],
     "gap": "the bridge lemma, the kernel scroll and the rank-one lemma have no corpus node",
     "name": "a-e",
     "partial": [
      "M.confinement_lemma_interleaved",
      "M.theorem_R_rich_pencils_are_folds"
-    ],
-    "unbanked": true
+    ]
    }
   ],
   "source": [
@@ -8143,6 +8341,13 @@
      "X.y0920.T2",
      "X.y0920.T2b",
      "X.y0920.star_prime"
+    ],
+    "discharged_by": [
+     "M.rung_one_is_free",
+     "M.carrier_transport_of_bad_parameters",
+     "M.monomial_attack",
+     "M.ca_fails_by_degree_count",
+     "M.star_prime_distinctness_at_bls12_381"
     ],
     "name": "M5 -> T2 -> T2b -> (star')"
    }
