@@ -2497,6 +2497,47 @@
   "status": "PROVED",
   "verified_how": "Proved by Lagrange and checked for 2, 3 and 4 walls; v(Q(zeta^d)) = 3h/2 - 6 + v(1 - zeta^d) for 8 &lt;= v &lt;= h/4, the coincident value at 2h - 6 and the antipodal wall at 5h/2 - 6 by a tie; band digits 11, 12, 15, 16 at h = 64..512. Harness experiments/ns1003bk_wall.py. The archimedean picture (one cosine, Catalan's constant) gives the shape and no digits; section 96(f) records that the wall moments' Taylor series converges too slowly in the band."
  },
+ "K.cyclotomic.order_is_proved_by_construction_disorder_by_counting": {
+  "concepts": [
+   "C.certify_absence"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.complexity"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.mass_theorem_horizon_average"
+   },
+   {
+    "kind": "about",
+    "to": "M.weyl_sums_of_the_minor_are_real_with_random_signs"
+   },
+   {
+    "kind": "about",
+    "to": "K.cyclotomic.seven_vocabularies_for_the_degeneration_at_r"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.line",
+  "payoff": "names the kind of statement the field half is, and why averaging proves the family but never the instance",
+  "provenance": [
+   {
+    "anchor": "## 38. Meta-insight",
+    "commit": "e38e0bd1",
+    "date": "2026-10-19",
+    "file": "notes/FOLD_CLOCK_FRAMING_20261018.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Everything proved in the campaign is a mechanism (a symmetry, a conserved quantity, a carry, a subring); everything conjectured is an absence of mechanism, which mathematics proves only by counting. The field half asks that one explicit function, the minor mod r, fool one explicit test as a random function would: a derandomisation of the averaged theorem, like proving a specific number normal.",
+  "status": "DERIV",
+  "verified_how": "reading on the page (38.1)"
+ },
  "K.cyclotomic.rank_core_and_k_are_torsion_on_and_near_the_variety": {
   "concepts": [
    "C.manin_mumford"

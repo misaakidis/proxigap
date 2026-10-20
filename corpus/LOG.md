@@ -9213,3 +9213,14 @@ Source: `notes/KUMMER_TRACE_POINT_FORM_20261011.md`, the sections not yet in the
 - **The Klein cross-ratio and the tensor-tie law.** Independent ties add their crossing digits. [X] W − 1 fails at N = 17, repaired by W_even.
 
 **Claim:** what to do first if the work restarts — reflection in real form; the sheet-exchange base case; classify cores; n = 64.
+
+## Batch 147 — fold-clock note gaps (synthesis scan, 2026-10-20)
+
+Source: `notes/FOLD_CLOCK_FRAMING_20261018.md`. The shard `formulas/foldclock.json` already holds 41 of its results; most of the uncited sections are `[D]` discussion. Added 3 formulas and 1 claim.
+
+**Formulas:**
+- **The Jacobi-sum signs are pinned at r** (MEASURED). The 2-adic distance to −1 picks a unique associate at every level, so J(χ,χ) = ζ¹⁹²·J₀ exactly at order 256.
+- **The Weyl sums of the minor are real and their signs are random** (MEASURED). At the model: Gaussian, flat, and structureless in both the additive and the multiplicative spectrum.
+- **The local rule (G1) tested at conductor 16** (MEASURED). It holds generically. There is a never-accidental 2-smooth family. The ⟨3⟩ class needs the decomposition types of the primes as its invariant. The Hankel profile has a large exact half of its own.
+
+**Claim:** order is proved by construction, disorder by counting — the field half is a derandomisation.
