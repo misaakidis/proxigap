@@ -167,7 +167,9 @@ today that is Johnson unconditionally, and the candidate above Johnson is wherev
 6. Reviewer gate and harness gate on everything, the orchestrator's own derivations included.
 7. Lean follows the same skeleton: `terminal-lean` is already per-cell at `N = 256` (obligations at agreement 129/130/131 = cells
    `(256, 1), (256, 2), (256, 3)`); formalise Statement 2 once and parametrise the cell, and the deployed statement is a corollary.
-   `Proxigap/Challenges.lean` must be restated per code (its uniform quantifier over all smooth domains is degenerate by Lemma 4.16).
+   `Proxigap/Challenges.lean`'s uniform predicates are a different, degenerate statement (Lemma 4.16 at a small-index smooth domain);
+   the faithful per-code statements are `Proxigap.Domain.IsMCADeltaStar` / `IsDeltaStar` (grid versions for the "largest δ" clause,
+   Remark 4.2), named with the paper's regime in `Proxigap/PerCodeChallenge.lean` (added 2026-10-20).
 
 ## 5. Immediate work
 
