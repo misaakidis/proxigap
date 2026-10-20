@@ -427,6 +427,17 @@ the residue field has fewer roots at a nonzero point than nonzero coefficients; 
 polynomials in `x²` — the Frobenius square, the pull-back of Statement 2 — with Lucas's theorem (`(1 + x)^m` has `2^{s₂(m)}` nonzero
 coefficients; `M.digital_theorem`) as the replacement; `Z₀` is the set of configurations passing every level of the descent `[C]`.
 
+**`[X]` (2026-10-21, lane L, `…/c8845839-…/scratchpad/lanes/L/DRAFT_A_counterexamples.md`) on (M2) and on A_spor′.** *(M2) is false `[P]`:* at
+`N = 32`, in the window `e₇ = 0`, the 3-dimensional torsion coset `T = R ∪ Q·y` (`Π yᵢ = 1`, `Q = {6, 9, 10, 11}`, `R` with `e₄ = e₅ = e₆ = 0`) is affinely
+inseparable but not a mirror configuration — its characters form a weight-4 charge whose barycentre is the centre (verified in
+`Z[ζ₃₂][y^{±1}]`; 43 orbits per window). A charge lemma explains it: a gap of length `w − 1` in `e(R)` gives such a coset. Replacement
+**(M2′) `[C]`:** inseparable ⟹ barycentric charge, mirror pairs being `w = 2`; so "pair or coset type" must read "pair, coset or barycentric-charge
+type". *A_spor′ is false `[M]`:* sporadic zeros number `S(16) = 0`, 25 088 (set, window) incidences at `N = 32`, `≈ 1.2·10^7` (±40 %) in one window at
+`N = 64` — `S(N) ≈ 2^{0.36N}`, exponential, though below the largest family's `2^{0.455N}`. Consequences: Conjecture A's first clause survives in its
+inequality form (`|Z₀| ≤ N^{c}·max|𝓕|`); **the reduction of the strong clause to A_pos + A_spor′ fails** and needs another route; Conjecture AB survives
+because the sporadic exponent is below the square-root scale (`2^{0.36N}` against `C(N, t)^{1/2} ≈ 2^{0.5N}`), and in AB_θ sporadic zeros have saving
+`θ ≈ 0.64 > 1/4` at the horizon. Also `[P]`: windows with `j + j′` even are `(1 − ζ)`-adic units at rate ½ and never vanish.
+
 ### Statement 5 — `\conjReduction`: reduction modulo `𝔭_p` adds no more than an explicit exceptional set allows `[P]` for signed-sum families and two upper-bound strata, `[C]` in general ⟨`p ∉ E`⟩
 
 **The height lemma `[P]`.** Let `α ∈ Z[ζ_N] ∖ 0` have power-basis coefficient vector of squared Euclidean norm `≤ Q`. The power basis is

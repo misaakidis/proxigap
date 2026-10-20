@@ -434,6 +434,17 @@ is self-complementary; mirror-law partners `(λ, λ^∨)` are one test (conjugat
 and the low-rank fixed-singles values are a Galois-stability that the chance count already uses. A test of the structured strata needs
 `N ≥ 64` (at `N = 32` they have no split prime `≥ 2^{16}`).
 
+**`[X]` (2026-10-21, lane L, `…/c8845839-…/scratchpad/lanes/L/DRAFT_A_counterexamples.md`) on (M2) and on A_spor′.** *(M2) is false `[P]`:* at
+`N = 32`, in the window `e₇ = 0`, the 3-dimensional torsion coset `T = R ∪ Q·y` (`Π yᵢ = 1`, `Q = {6, 9, 10, 11}`, `R` with `e₄ = e₅ = e₆ = 0`) is affinely
+inseparable but not a mirror configuration — its characters form a weight-4 charge whose barycentre is the centre (verified in
+`Z[ζ₃₂][y^{±1}]`; 43 orbits per window). A charge lemma explains it: a gap of length `w − 1` in `e(R)` gives such a coset. Replacement
+**(M2′) `[C]`:** inseparable ⟹ barycentric charge, mirror pairs being `w = 2`; so "pair or coset type" must read "pair, coset or barycentric-charge
+type". *A_spor′ is false `[M]`:* sporadic zeros number `S(16) = 0`, 25 088 (set, window) incidences at `N = 32`, `≈ 1.2·10^7` (±40 %) in one window at
+`N = 64` — `S(N) ≈ 2^{0.36N}`, exponential, though below the largest family's `2^{0.455N}`. Consequences: Conjecture A's first clause survives in its
+inequality form (`|Z₀| ≤ N^{c}·max|𝓕|`); **the reduction of the strong clause to A_pos + A_spor′ fails** and needs another route; Conjecture AB survives
+because the sporadic exponent is below the square-root scale (`2^{0.36N}` against `C(N, t)^{1/2} ≈ 2^{0.5N}`), and in AB_θ sporadic zeros have saving
+`θ ≈ 0.64 > 1/4` at the horizon. Also `[P]`: windows with `j + j′` even are `(1 − ζ)`-adic units at rate ½ and never vanish.
+
 ## 3. What A without B gives, and what B is worth
 
 Attack side (no conjecture): `δ* ≤ 1 − ρ − 2/N*(b, λ)`, `N* = 2^{⌈log₂(2(b−λ)/log₂3)⌉}` for `ρ ∈ [⅓, ⅔]` — proved via the height lemma
