@@ -1,5 +1,8 @@
 # Direction: the horizon ladder and the symmetry principle (2026-10-20)
 
+> **Superseded the same day by `notes/DIRECTION_FIVE_STATEMENTS_20261020.md`** (the same content as five parametric statements, in
+> standard terminology, with a glossary). Kept unchanged as the record; the later note wins where they differ.
+
 A proposal for how the campaign should be organised from here, written after the day's review (`notes/THE_PROVED_SPINE_20261020.md`,
 `notes/SUBPROBLEM_MAP_20261020.md`, `notes/AGAINST_THE_PRIZE_PAPER_20261020.md`) and the mixed-stratum check at `n = 256`
 (spine §6.4). It states the core nature of the problem as I read it, one lemma, one conjecture, a reorganised chain, three
