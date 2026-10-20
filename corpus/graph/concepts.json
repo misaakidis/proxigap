@@ -559,6 +559,10 @@
   "gloss": "a family is spread if its members are pairwise far; the Spread Lemma caps any spread family, forcing the extremal family to be clustered",
   "name": "spread versus clustered families"
  },
+ "C.square_wave_model": {
+  "gloss": "recompute every quantity over F_2((pi)), x = 1 + pi (the field of norms of the cyclotomic tower), with the same integer exponents: x^k = sum over submasks s of k of pi^s (Lucas), so every binary digit of an exponent is a Rademacher square wave, a chord is a dilated square wave and a subcube is a pure power of pi. It agrees with Z_2[zeta] up to carries -- one turn absolutely, three quarters of a turn relative to the floor -- so every skeleton below 3n/4 is a characteristic-2 computation, while the certificate itself (G = 2H) and the lift term live one turn up",
+  "name": "the square-wave (carry-free) model of the 2-adic certificate"
+ },
  "C.square_zero_extension": {
   "gloss": "R_{2n} = R_n[W]/(W^2) with W = 1 + x^n = w^n, so a lift is s(g) + W eps and c(s(g) + W eps) = W(gamma(g) + g^2 eps + sigma_3 eps): phase is the first-order cancellation and the carry is the second-order term",
   "name": "the fold as a square-zero extension"

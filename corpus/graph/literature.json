@@ -1954,6 +1954,49 @@
   "summary": "The top rung of TABLE_3: state-restoration attacks, Thm 1.2 (IOP -> NIROP), Thm 1.5's tight binomial degradation -- WHY the field needs round-by-round -- CMS19 Defs 8.3-8.5, which is what every eps_pg / eps_ca / eps_mca finally refers to, and the quadratic quantum bound.",
   "verdict": "FOUND"
  },
+ "L.two_adic_depth_of_cyclotomic_sums_frames": {
+  "about": [
+   "Q.refl_depth_bound",
+   "C.newton_polygon",
+   "O.vandermonde_skeleton"
+  ],
+  "as_of": "2026-10-13",
+  "edges": [
+   {
+    "fence": "the Stickelberger direction gives floors only, consistent with that review",
+    "kind": "kin",
+    "to": "L.aubry_langevin_stickelberger_p2"
+   },
+   {
+    "fence": "Coleman / Iwasawa named again as frames for the tower, without a verdict on the depth",
+    "kind": "kin",
+    "to": "L.coleman_norm_operator"
+   }
+  ],
+  "provenance": [
+   {
+    "anchor": "**Literature map: what describes the heart, and in which direction**",
+    "commit": "adc03d2b",
+    "date": "2026-10-11",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "Yu for linear forms in `p`-adic logarithms) gives constants astronomically weaker than the one turn the data show",
+    "commit": "faddfe81",
+    "date": "2026-10-11",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "Ferrero and Washington proved `μ = 0` for abelian fields",
+    "commit": "eabc7b0f",
+    "date": "2026-10-13",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "scope": "Which classical theories describe the 2-adic depth of a signed sum of cyclotomic sine products (the skeleton of lemma (S), the certificate's turns), and in which direction do they bound it?",
+  "summary": "Recall on the page, no new search logged: Ferrero-Washington / Sinnott (mu = 0; rational functions in (1 + T)^c - 1 independent mod p) is an upper-bound, non-cancellation technique not yet tried; Tate-Voloch / Scanlon frame (Core_2) as a uniform effective bound for 2-power torsion near a hypersurface, but the qualitative theorem does not give it; Baker-Yu linear forms in p-adic logarithms give constants astronomically weaker than one turn; Stickelberger / Gross-Koblitz give floors only. None sees the skeleton.",
+  "verdict": "PARTIAL"
+ },
  "L.valuation_theorems_transplanted_to_the_reflection_certificate": {
   "about": [
    "O.refl_certificate",

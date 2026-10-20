@@ -525,6 +525,18 @@
     "commit": "433c7c68",
     "date": "2026-10-10",
     "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "explains only `R² = 0.34` of the variance (rms residual `10` ticks)",
+    "commit": "e1db866d",
+    "date": "2026-10-11",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "**Dead ends, to save others the time.**",
+    "commit": "ad9c0a44",
+    "date": "2026-10-11",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
    }
   ],
   "read_depth": "NOTE",
@@ -1813,6 +1825,12 @@
     "commit": "cbe28583",
     "date": "2026-10-17",
     "file": "notes/TRIANGLE_REPRESENTATIONS_20261017.md"
+   },
+   {
+    "anchor": "**Identification** `[P]`. `e_j(T) = Σ_I ζ^{ΣI}` with `ζ = 1 + π`:",
+    "commit": "b369bcb0",
+    "date": "2026-10-14",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
    }
   ],
   "read_depth": "COMMIT",

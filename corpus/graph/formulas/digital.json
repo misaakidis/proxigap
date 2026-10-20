@@ -314,6 +314,12 @@
     "commit": "c4486b58",
     "date": "2026-10-09",
     "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "P_X(T)·P_X(−T) = (−1)^N·P_{X²}(T² − 2)",
+    "commit": "ab33a1e5",
+    "date": "2026-10-11",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
    }
   ],
   "read_depth": "COMMIT",

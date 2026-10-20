@@ -892,6 +892,27 @@
    "returns": "a one-parameter family of words"
   }
  },
+ "O.lucas_order": {
+  "defined_at": {
+   "anchor": "**`2(j₀ − 4N) = e₁ + e₂ + e₃ + e₄ + e₅`.**",
+   "commit": "758d30e2",
+   "date": "2026-10-11",
+   "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+  },
+  "definition_quality": "FORMAL",
+  "kin": [
+   "O.refl_certificate",
+   "O.depth_excess"
+  ],
+  "name": "the Lucas order j_0 of the reflection certificate (its carry-free order)",
+  "signature": {
+   "NOT": "NOT the depth v(Psi) at a finite level n (equal to j_0 when j_0 < n by the one-turn lemma, otherwise off by a bounded accident or loss); NOT O.depth_excess (in the carry-free regime excess = j_0 - 4N - E_min, the offset over the energy floor); NOT the c-adic Lucas order j' = (j_0 - 12)/8 of Q = Psi/y_2 on the Chebyshev line; NOT C.lucas (the theorem the name comes from)",
+   "of": [
+    "an integer exponent vector k of N chiral points (a configuration with chosen lifts, O.refl_configuration)"
+   ],
+   "returns": "a non-negative integer j_0: the order at x = 1, in pi = x - 1 units with v(2) = n, of the halved certificate Psi = G/(2 i^N) reduced mod 2 -- equivalently the first odd coefficient (Weierstrass degree) of the series g_k(pi) = Psi((1 + pi)^{k_1}, ...), the carry-free order ord D(q_1 q_2) of the twist-free law v(G) = n + j_0, the depth at the infinite level; j_0 = 4N + a + b with the radii a, b the elementary divisors (a, a, b, b) of the alternating second-moment form of the 5 x 5 Gram matrix of moments (framework section 208); level-independent"
+  }
+ },
  "O.merge_polynomial": {
   "defined_at": {
    "anchor": "`P_{L,L'}(t) = M(L, tL')` is the merge as a function of the relative rotation",

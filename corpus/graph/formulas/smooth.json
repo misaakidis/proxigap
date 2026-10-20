@@ -404,6 +404,12 @@
     "commit": "bf64dcb6",
     "date": "2026-10-10",
     "file": "notes/SMOOTH_DOMAIN_TECHNIQUES_20261009.md"
+   },
+   {
+    "anchor": "`H(x²) = ω·H(x)²,   |H(x²)|₂ = |H(x)|₂²`",
+    "commit": "029e6d6b",
+    "date": "2026-10-11",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
    }
   ],
   "read_depth": "NOTE",

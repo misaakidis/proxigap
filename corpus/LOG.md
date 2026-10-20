@@ -7692,3 +7692,301 @@ label as MOD_FOLD's (W\*) in `Q.seed_excess_bound`. I did not check that they ar
 6. **The archimedean replacement of Descartes** for several vertices.
 
 The prize is not proved.
+
+---
+
+## Batch 107 — 2026-10-20: gap backfill 6, merge of banker B4 — the framework note §131 and §§135–249 (2026-10-11..14)
+
+**Coordinator decisions at merge.** (1) `M.lemma_S_skeleton_bound` CONJ → PROVED **for seven points only** (two live steps: Theorem U with the carry lemma, and the two-pair formula; the Kummer note calls the square-wave law "lemma (S) in its sharp form", `b661562b`). (2) B4's corrections to two batch-101 nodes are kept: `M.half_turn_law` is S148's wall-pair law refuted at S150, not a per-zero ceiling, so the overloaded name is recorded (`K.method.two_results_are_called_half_turn`). (3) The tombstone `M.per_zero_half_turn_ceiling` stands: §256 names it ("[X] retracted: the half-turn ceiling per zero (§233, §235)"), checked at source.
+
+
+**Source.** `notes/RADIX2_DFT_FRAMEWORK_20261009.md`, lines 5845–11605:
+- RX-E: §§188–249, written 2026-10-11 to 2026-10-14. Banked first, so that every correction was read before the text it corrects.
+- RX-D: §131 and §§135–187, written 2026-10-11, with two `[X]` annotations of 2026-10-12 (`015e443b`).
+
+All 242 digest anchors were re-resolved, and `apply_staging.py B4.json --anchors` exits 0 with no REPORT or LINT lines. A deliberately broken anchor was caught, so the check is live. Every node is `read_depth: NOTE`.
+
+I re-read the load-bearing sections in the note myself:
+- §154: the carry lemma, Schur, boxcar, census.
+- §156: the square-wave law.
+- §158: the butterfly.
+- §164 and §175: the octagon formula and the reduction lemma.
+- §§194, 196, 199, 200, 223, 226.
+- §§233, 235, 241, 244.
+- §256: the retraction that bears on this range.
+- The SAFETY.md and S148/S150 texts behind `M.half_turn_law`.
+
+The builder is `SCRATCH/work_B4/build.py`. Formula area: `framework`.
+
+**Dependency on batches 100–102.** B3 (framework §§250–348) was already merged as batch 101 when I wrote this, so its ids are linked directly:
+- `M.middle_record_count_law`;
+- `M.frobenius_lift_on_the_ramified_ring` (the §278 tombstone);
+- `M.carries_jump_a_turn`;
+- `M.rigid_fold_sections_even_mod_half_turn`.
+
+Two of this range's statements are read at their HEAD standing, which is set by B3's sections:
+- §256 (`3e1d22f5`) retracts the per-zero half-turn ceiling of §§233/235 and (K1⁺⁺) in the form `8 ∤ e_j(T)` of §249. I banked the ceiling as a tombstone (below). §249's (K1⁺⁺) is attested onto the existing tombstone `M.K1pp_ceiling`.
+- §278 (`9dbd4cff`) withdraws the δ-ring framing of §224 on the ramified ring. `M.certificate_witt_vector` is banked on the Laurent ring only, with a NOT line and a `kin` edge to B3's tombstone.
+
+**Reconciled after batches 100–106 merged.** At the coordinator's request the dry run was re-run against the live graph, which now includes B7 (Kummer note), B10 (framework §§0–65 and the toolkit) and B6. It is clean, exit 0.
+- The framework's §156 square-wave law is B7's `M.square_wave_law_seven_points` (Theorem U, PROVED). So I did not mint my own node. §§131, 156, 159 and §154's census were attested onto it.
+- With Theorem U, lemma (S) at seven points is proved. The Kummer note reads it so itself (`b661562b`: "It is lemma (S) in its sharp form, because W ≤ 3n/4 and the model is exact below 3n/4"). `M.lemma_S_skeleton_bound` was therefore set to PROVED by `update/set`, with a live step from Theorem U plus the carry lemma. This is a coordinator item (below).
+- Links were added to B7's `M.skeleton_dilation_law`, `M.fold_parent_square_plus_sine`, `M.lift_part_linear_birth_bound` (U_lin), `M.cherry_closed_floor`, `M.lift_flag_chain` and `M.excess_is_the_distance_to_one_root`. §167 was attested onto `M.atom_law_submask_expansion`, §173 onto `M.quarter_turn_pair_trichotomy`, and §178's U_lin text onto `M.lift_part_linear_birth_bound`. B7 refuted `M.lift_part_order_bound`, and its references here now point to U_lin.
+- `M.vandermonde_sum_law` is now PROVED by B7 (`M.cos_sin_gram_minus_skeleton_square`), which settles B5's pointer elsewhere.
+- B10's tombstones `M.excess_at_most_one_turn_plus_a_constant` (killed by §178's addendum `fe9ac92a`, which is in my range) and `M.excess_at_most_one_carry_over_the_floor` are linked by fenced `kin` from `M.conditional_linear_excess_bound`.
+- **B11 (places §§0–102) is staged and not merged.** Its `_deferred_after_B4` block attests onto and edges to my ids: `M.product_formula_at_the_torsion_point`, `M.per_zero_half_turn_ceiling`, `M.orbit_formula_depth_is_a_resultant`, the closed-routes claim, `M.radix_law_octave_chord_basis`, `M.euler_characteristic_depth_formula` and `M.piercing_determinant_h_transform`. An in-memory merge of B4, then B11, then B11's deferred block gives 0 REPORT and 0 LINT. **B4 must merge before B11's deferred block.**
+
+**Counts.** 1 object, 1 concept, 40 formulas, 6 claims, 2 questions, 1 literature record and 12 steps were minted.
+- Of the 40 formulas, 2 are tombstones minted REFUTED and 38 are LIVE: 30 PROVED, 6 MEASURED, 1 CONJ, 1 DERIV.
+- 51 attestations onto existing nodes.
+- 3 edges on existing nodes.
+- 10 updates: 5 STATUS or mechanism appends on formulas, one of which also sets `M.lemma_S_skeleton_bound` to PROVED; 3 question STATUS appends; and 2 corrections of mislabelled fields in batch 101.
+- No pre-existing node is closed. Nothing is quarantined.
+
+#### Banked
+
+- **Object `O.lucas_order`** (FORMAL, §208). This is `j₀`, the carry-free order of `Ψ = G/(2i^N)`. The same number appears under four other names:
+  - the first odd coefficient of `g_k`;
+  - the Weierstrass degree;
+  - `ord D(q₁q₂)`;
+  - `4N + a + b`.
+
+  §§200–244 reason about it constantly. Its NOT line separates it from the finite-level depth, from `O.depth_excess`, and from the c-adic order of `Q`.
+- **Concept `C.square_wave_model`.** This is the carry-free model over `F₂((π))`. No existing concept carried it.
+- **The square-wave lane (§§148–175).**
+  - `M.carry_lemma_three_quarter_turn`: the skeleton equals its F₂ model below `3n/4`.
+  - `M.committee_sum_is_staircase_schur`: `Σ Π(y_i+y_j) = s_{4321}`, together with the boxcar spectrum and Reed–Muller.
+  - The square-wave law `skeleton ≤ W − 4` is not minted: it is B7's `M.square_wave_law_seven_points`, onto which §§131, 156, 159 and §154's census are attested.
+  - `M.dilation_butterfly`.
+  - `M.two_pair_reduction_lemma`: `G(0,0) = δ²X²`, plus Moore, Φ and the three-pair form.
+  - `M.two_pair_seed_skeleton_formula`: PROVED for equidistant seeds, octagon included. The `−4` of `3n/4 − 4` comes from the odd side of a binomial parallelogram.
+  - `M.five_point_pell_law`: MEASURED.
+  - `M.level128_seven_point_census`: MEASURED.
+  - `M.lift_law_only_at_equality`: MEASURED.
+- **Fold-plane geometry.**
+  - `M.fold_plane_misses_its_right_angle_at_two`: §157 claim 2, with the Cayley chart and §55's retracted hypotenuse sentence.
+  - `M.angle_formula`: `G = uσ(z)(ρ+1)`, with the split-prime equivalence and the logistic map.
+  - `M.collision_clock`.
+  - `M.rotation_pencil`: §§147–151 in one node, since the programme stopped after §189.
+- **The induction over N.**
+  - `M.multi_pair_newborn_gap`: gap `≤ 5n/4 − 64` for every N, with the energy window. It `generalizes` `M.one_pair_newborn_excess`.
+  - `M.survivors_are_odd_classes`.
+  - `M.odd_tie_law`: PROVED given (D). It removes (U) as a separate link.
+  - `M.conditional_linear_excess_bound`: DERIV. Its holds_when carries the whole superseded chain from §166 to §187.
+- **Ties of openings.**
+  - `M.cube_law_tied_openings` (§§188, 192, 193, 195).
+  - `M.moment_formula_for_tied_openings` (§196, with §190's tie polynomial and its retracted uniform bound in holds_when).
+  - `M.link_D_affine_plane_identity` (§197).
+- **One series, the Chebyshev line, the radii.**
+  - `M.octave_inequality`.
+  - `M.power_series_zero_count`, which proves "newborn folds never gain".
+  - `M.certificate_mod_two_committee_expansion`.
+  - `M.chebyshev_line_collapse_factors`, which `implies` `M.refl4_lucas_lehmer_form` and adds the collapse factors.
+  - `M.lucas_order_is_gram_smith_form`.
+  - `M.root_approximation_at_the_seed_level`.
+  - `M.accident_is_distance_to_sampling_point`.
+  - `M.pascal_lift_law`.
+  - `M.certificate_witt_vector`.
+- **Turns.**
+  - `M.radix_law_octave_chord_basis`.
+  - `M.turn_conservation`: MEASURED, 91 harness readings and 192 scratch readings.
+  - `M.least_action_and_turn_unit_anomaly`: `v(u_n+1) = 3/2` turn exactly.
+  - `M.euler_characteristic_depth_formula`: MEASURED, 121/121.
+  - `M.lucas_row_staircase`: MEASURED. It is the floor of the asymmetric law.
+  - `M.orbit_formula_depth_is_a_resultant`.
+  - `M.product_formula_at_the_torsion_point`: with §245's budget, and the retracted "accident orbits are clean".
+- **Field side.**
+  - `M.subset_sum_design_identity`: strength `2n − 1` against the moment `p − 1`, plus §240's small-generator table.
+  - `M.piercing_determinant_h_transform`: with §243's "octaves add a bit".
+- **The open statement.** `M.tie_lemma_half_turn_cap` is CONJ and LIVE.
+- **Claims (6).**
+  - `K.cyclotomic.lemma_S_is_a_characteristic_two_statement`.
+  - `K.cyclotomic.the_orientation_free_half_of_the_seed_bound_is_proved`.
+  - `K.cyclotomic.the_octave_induction_needs_only_a_tie_cap_and_the_radii` (DERIV).
+  - `K.cyclotomic.the_level64_lift_accident_is_one_resonant_shape` (MEASURED).
+  - `K.cyclotomic.low_complexity_probes_cannot_see_the_accident` (MEASURED, five closed routes).
+  - `K.method.two_results_are_called_half_turn`.
+- **Questions.**
+  - `Q.octave_transfer`: (O) and (O-nv), with `about` edges to the inequality, the series and the H tombstone.
+  - `Q.lucas_order_radii_bound`: (G1).
+- **Literature.** `L.two_adic_depth_of_cyclotomic_sums_frames` (PARTIAL, as_of 2026-10-13) holds the §143/§148/§230 recall. No search was logged, so nothing in it is FOUND.
+- **Steps (11).**
+  - The butterfly, B7's `M.skeleton_dilation_law` and the carry lemma lead to `M.dilation_identity`.
+  - The reduction lemma and Schur lead to the two-pair formula.
+  - Two independent routes lead to `M.lemma_S_skeleton_bound`: the two-pair formula and the carry lemma (hypothesis: two-pair seeds only), and Theorem U (`M.square_wave_law_seven_points`) and the carry lemma (all seven-point configurations).
+  - The merge rule leads to the multi-pair gap.
+  - The open-pair decomposition and committee parity lead to the odd-tie law (hypothesis: (D)).
+  - The cube law leads to the moment formula.
+  - The twist-free transfer and the Frobenius lift lead to `M.octave_rule` (hypothesis: the law holds at X and X²) and to `M.octave_inequality`.
+  - The mod-2 expansion leads to the Gram/Smith form.
+  - The square-class dichotomy leads to root approximation.
+  - The Chebyshev line and `M.core2_lucas_lehmer` lead to the orbit formula.
+
+**Tombstones (2, both likely to be re-derived).**
+- `M.zero_confinement_conjecture_H`, killed by `ec01c6ae` (§205). Conjecture H says every zero sits at a level at most the finest chord, and it would have given (O) outright. The counterexample is `(25,57,137,149,173,225,233)` at 128, which has 56 zeros at level 56 > 32.
+- `M.per_zero_half_turn_ceiling`, killed by `3e1d22f5` (§256). It is the per-zero law (T4-ζ) of §§233, 235, 241 and 244.
+  - The `why_closed` field states that the counterexample is on the record side (content three of `e_63` at h = 128). §249 had identified the record side with the lane's ceiling.
+  - No Chebyshev-line reading at levels ≤ 256 violates the per-zero bound.
+  - The tie cap is not named in the [X].
+
+Every other in-range `[X]` is held in the `holds_when` of its surviving form:
+- §55's hypotenuse sentence;
+- §131's "top quad" sentence;
+- §147's octagon-only and ρ-list samples;
+- §190 claim 3 and the O–M addendum;
+- §212's first version;
+- §218's harness;
+- §§222–225's "accident at 128" labelling;
+- §231 claim 5;
+- §239's chat claim;
+- §245's clean orbits;
+- §247's two-charge tie;
+- §248's second-Witt hypothesis.
+
+§179's half-turn per fold is not re-minted: it is the existing tombstone `M.hidden_excess_half_turn_per_fold` (MOD_FOLD M24). §§179, 174, 178 and 194 were attested onto it.
+
+**Attested, not minted.**
+
+| existing node | restated at |
+|---|---|
+| `M.pell_fold_is_a_norm`, `M.graeffe` | §137 `P(√2)P(−√2) = Πη_{2k}`; §198 Graeffe–Chebyshev `P_X(T)P_X(−T) = (−1)^N P_{X²}(T²−2)` |
+| `M.hole_norm_is_the_floor`, `M.ladders_are_pell_coordinates` | §238 universal product formula `b + √(2s)a = Π(√(2s) − v_i)`, and §137 |
+| `M.fold_plane_norm_form_one_digit_from_euclidean` | §135 metric `g = diag(1,−1) − π_K e_D⊗e_D` |
+| `M.twist_free_transfer` | §194 (`G = i^N W`, 11,432/11,440), §178 addendum, §177 product rule, §165 Hilbert carry layers |
+| `M.frobenius_lift_octave_law` | §199 `Ψ(X²) = Ψ(X)² + 2δΨ(X)` (the note says it is M25 claim 2); §201 `δ(a+b) = δa + δb − ab` |
+| `M.octave_rule` | §§144, 151, 166, 168, 194 (exact conservation between collisions), plus a mechanism append and a step |
+| `M.mixed_term_depth` | §189 `v(M) = 2n + 28 + 2dl + 2d`, split `O_a + O_b + M`, cap μ; §§183–184 char-2 square |
+| `M.open_pair_decomposition` | §187 Möbius cube identity; §182 quarter-turn factor expansion (made exact by §187) |
+| `M.seed_order_of_zero` | §161 seed three-term split |
+| `M.five_pair_factorisation` | §199 `G₅ = 2iΠ(x_i+x_j)H₅` (452 terms, the same S); §155 quotient; §178 L1 |
+| `M.W_star_seed_cap`, `M.lift_part_order_bound`, `Q.seed_excess_bound` | §178 (ET)/(W*) and its addendum; §187 `u ≤ e·n/2 + 4`; §190 O–M retraction; §198 char-2 form |
+| `M.lemma_U_unit_bound`, `M.excess_bound_2n_minus_16_every_N` | §§146, 166, 178 (the `015e443b` [X] annotations), linked rather than re-minted, as B5 asked |
+| `M.lemma_S_skeleton_bound`, `M.maximal_skeleton_dilation_law`, `M.content_bound_one_turn_above_floor` | §131 census, §146, §159 |
+| `M.fold_basis_depth_frame` | §244 turn recursion `8d+4 = n·r + J_r` and §226's one-turn lemma, both the case `c < n` of that frame |
+| `M.horizon_valuation_reduced`; `K.padic.the_valuation_is_tie_free_hence_exact` | §210 series depth formula; §249 identification `v(e_j) = h·r + J_r` |
+| `M.certificate_in_horizon_field` | §243: the odd divisors of the norm are the split primes ±1 mod n/2 |
+| `M.odd_part_lemma` | §217 parity halves |
+| `M.halved_certificate_fold_agreement` | §151 fold polar `H(x²) = ωH(x)²` |
+| `M.two_fold_erasable_error_sets` | §206 Cayley phase `γ* = −x(1+ρ)/(1−ρ)`, the same erasing challenge |
+| others | §140 → `M.death_criterion`; §142 → `M.cauchy_binet_moment_determinant`; §143/§144 → `M.lucas_divisibility_angle_rule`; §145 → `M.depth_relation_determinant`; §148 → `M.tile_tree_adder`; §149 → `M.byte_law`, `M.imaginary_alphabet_turn_expansion`; §152 → `M.antipodal_merge_rule`; §153 → `M.certificate_is_an_imaginary_part`; §160 → `M.max_modulus_depth_bound`, `K.cyclotomic.archimedean_size_bounds_the_depth_only_linearly`; §§166/182/194 → `K.cyclotomic.the_depth_bound_reduces_to_seeds`; §§170/240 → `K.cyclotomic.two_is_the_only_prime_with_structure`; §§141/146 → `K.padic.committee_cancellation_is_a_whole_tree_phenomenon`; §§166/172 → `M.one_pair_newborn_excess`; §135/§154 → `M.level64_seven_point_excess_census`; §249 → `M.K1pp_ceiling` |
+
+**Confrontations that changed a decision.**
+1. **MOD_FOLD got there first.** The framework's §§189, 194, 199 and 178 are the same session as MOD_FOLD M23–M28. Four nodes were therefore attested, not re-minted:
+   - `M.mixed_term_depth`;
+   - `M.twist_free_transfer`;
+   - `M.frobenius_lift_octave_law`;
+   - `M.W_star_seed_cap` / `Q.seed_excess_bound`.
+
+   §194 contributes its numbers through a holds_when append on `M.twist_free_transfer`. Those numbers are the Wronskian `G = i^N W` [P], 11,432/11,440 with the 8 exceptions on the §110 orbit, and the `a22164a5` correction.
+2. **B5's pointer on §§154–159 holds only in part.** §158 makes the skeleton part of `M.dilation_identity` the radix-2 butterfly. The butterfly is [P]. Which half leads is [T] in the framework and proved in the Kummer note (`M.skeleton_dilation_law`). So the identity was given a step and a mechanism append. It stays MEASURED because its lift part is not covered.
+   - No section in my range proves `M.vandermonde_sum_law`; B7 has since proved it from the Kummer note.
+3. **The octave rule stays MEASURED.** §194 claim 4 proves conservation wherever the twist-free law holds at X and X². That law is [T], so the octave rule gains a step and a mechanism append, not a status change. The open part is `Q.octave_transfer`.
+4. **The two-pair formula is PROVED, with its scope written.** §175 proves the reduction for equidistant seeds, and §164 claims 1–5 are identities. So every octagon seed is a theorem in the square-wave model.
+   - By the carry lemma, those values (≤ 3n/4 − 4 < 3n/4) are true skeletons.
+   - Swapped and unequal-energy seeds rest on §181, with the corrections computed to 128. The holds_when says so.
+   - A step from the formula and the carry lemma to `M.lemma_S_skeleton_bound` carries the hypothesis "two-pair seeds only".
+5. **"Half-turn" is overloaded, and batch 101 mislabelled one node.** B3's fence on `M.rigid_fold_sections_even_mod_half_turn` and the holds_when of `M.carries_jump_a_turn` call `M.half_turn_law` "a per-zero ceiling refuted in §256". I read SAFETY.md at `c426586` and the commit texts of S148 (`62fb1d1e`) and S150 (`8be4fe03`).
+   - `M.half_turn_law` is the September wall-pair law that every phase set is half-turn closed (`S = S + h/2`). S150 refuted it with a phase set with `m_S² ≠ 0` at h = 16.
+   - Both fields were corrected by `update/set`. Each now points at the right tombstone, and the per-zero ceiling is its own node.
+   - The hazard is recorded in `K.method.two_results_are_called_half_turn`, which lists five results: SAFETY's law, the per-zero ceiling, the twisted model's half turn per fold, the tie lemma, and §257's half-turn lemma.
+6. **What §256 kills, and what it does not.** The [X] sentence names the per-zero ceiling (§§233, 235) and (K1⁺⁺). It does not name §223's tie cap or §226's turn conservation.
+   - The per-zero ceiling implies both, so killing it removes their proof route, not the statements.
+   - The tie cap is banked LIVE CONJ and turn conservation LIVE MEASURED. Each node's holds_when says this.
+7. **Other lanes' costumes, found by the confrontation.**
+   - The Kummer trace note (same day) holds the same objects:
+     - `M.char2_staircase_hankel_form` is the staircase committee sum in Hankel form;
+     - `M.certificate_mod2_is_a_pell_wronskian` is Ψ mod 2 as a Wronskian;
+     - `M.lemma_F_for_odd_attainment_seed_births` is odd attainment ⇒ G ≠ 0;
+     - `M.witt_split_of_the_committee_sum` and `Q.link_C_beyond_three_quarter_turn` are link (C) beyond 3n/4.
+   - Earlier framework sections hold `M.staircase_branching_and_virtual_antipodes` and `M.fold_plane_norm_form_one_digit_from_euclidean`.
+   - All of these are linked by fenced `kin` edges or attestation. None was duplicated.
+8. **Closed routes.** §141 attests `K.padic.committee_cancellation_is_a_whole_tree_phenomenon`. The new claim `K.cyclotomic.low_complexity_probes_cannot_see_the_accident` covers the probes that claim did not name:
+   - the diagonal (§138);
+   - two-word pencils (§246);
+   - the sheet basis (§247);
+   - odd mods (§248).
+
+   It carries three evidence records with nulls.
+
+**The same mechanism under several names.**
+
+| mechanism | costumes | link |
+|---|---|---|
+| fold = Graeffe on the Pell product | Pell fold (B5 §§66–134); §137 diagonal; §151 fold polar; §198 Graeffe–Chebyshev; MOD_FOLD hole norm; the digital-lane Graeffe | attestations ×5 |
+| the true certificate is one turn plus a carry-free derivative | MOD_FOLD M24–M28; framework §§177, 194, 199; Kummer note's Pell Wronskian mod 2 | attest + `kin` |
+| odd count of cheapest terms ⇒ no cancellation | committee parity (CORE2); floor law (B5 byte law); §149 zero-ISI; §176 openings; §187 odd-tie law; §204 committee expansion mod 2; Kummer lemma (F) | attest, `kin` ×3, one step |
+| merge rule / restriction rule | refl4 7.5, Θ41, framework §116 (B5, B9); §152 antipodal factor; §154 restriction `s_δ(y,t,t) = s_δ(y)`; §204 `Ψ̄(x,x,rest) = η⁴Ψ̄(rest)`; §182 p pairs | attest + `kin` + step to the multi-pair gap |
+| the fold conserves the excess between collisions | §144 phase invariant; §160 2-adic share; §168 58/58; §194 Frobenius of `D(q₁q₂)`; §200 zeros never gain; §226 turn conservation | attests on `M.octave_rule` + step + `M.power_series_zero_count` |
+| valuation = first nonzero digit in a basis of distinct valuations | Theorem C (Lucas L11); FOLD_CALCULUS fold basis; framework §§105, 210, 226 (octave-chord basis), 244 (turn recursion) | attests + `kin` from the radix law |
+| half a turn | five results (see above) | `K.method.two_results_are_called_half_turn` |
+| Schur functions of the configuration | rectangular minors (wall pair); staircase `s_4321` (§154); Hankel form (Kummer); `P_δ` branching (earlier framework) | `kin` ×3 |
+
+**Contradictions.** None between live nodes. The one wrong statement found was batch 101's description of `M.half_turn_law`. It is a labelling error, not a mathematical contradiction, and is corrected above.
+
+**Quarantine.** None.
+
+**Not banked, with the reason.**
+- §136 synthesis ("Frobenius coincidence of digit windows"): [D] framing; its content is in the square-wave nodes.
+- §§139/140 necklace object: a finite model at 64, superseded by the square-wave model. It is cited only inside `M.collision_clock`.
+- §141 translation covariance, §149 Cheung–Marks prediction, §150 Lagrange fair share, §152 nine-coefficient Hahn–Banach step, §153 cosine = sine and Hilbert defect, §155 full-horizon polygon (depth 3n): identities or data with no downstream use. The later chain replaced them.
+- §147 first-order tie, §159 defect knockouts, §161 Hasse tie, §167 epicycles, §173 dominated/cancelling dichotomy, §179 "letters are squares": evidence or anatomy absorbed into the formulas that explain them.
+- §191 fibre factorisation `1 − ω = Π(1 − x)`: classical.
+- §207 two-term pencil at the rung (attack side; subset sums of μ₁₆ have depth ≤ 7): a toy instance of `M.contracted_two_term_lines`'s shape.
+- §§219–220 four-moment form: a closed form with no downstream use.
+- §234 pole-order law: corrected as "not general" by §238.
+- §247 Gauss-sum phase [D]: named in `M.subset_sum_design_identity`'s holds_when. It is not a new question, because `Q.K3_cleanness` and `Q.tiv` already hold the field side.
+- Objects not minted (vocabulary, budget):
+  - opening and tied cube (§§182, 188);
+  - the §110 orbit;
+  - the Frobenius defect;
+  - the sampling polynomial;
+  - `g_k`;
+  - `Q = Ψ/y₂`.
+
+  Each is defined in the holds_when or symbols of the formula that uses it.
+
+**What the chunk says is open.**
+- The octave transfer (O)/(O-nv): `Q.octave_transfer`.
+- The orientation cap (W*): `Q.seed_excess_bound`, in fold form `M.tie_lemma_half_turn_cap`, with its base `M.root_approximation_at_the_seed_level`.
+- Link (D) beyond the proved cases.
+- The radii bound (G1): `Q.lucas_order_radii_bound`.
+- The field-side instance at the named prime.
+
+After §256, "the third turn is bounded" is false on the record side, and no proof of the prize can rest on it. The prize is not proved.
+
+**For the coordinator.**
+0. **Status change on a batch-99 node.** `M.lemma_S_skeleton_bound` is set from CONJ to PROVED, for seven points. The grounds:
+   - B7's Theorem U node, PROVED;
+   - the carry lemma;
+   - the Kummer note's explicit identification of the two (`b661562b`).
+
+   Two live steps support it: Theorem U with the carry lemma, and the two-pair formula, which covers two-pair seeds only. Neither note writes the words "(S) is proved". If you want that literal sentence before changing a status, drop the `set` and keep the step.
+1. I corrected two fields of batch-101 nodes by `update/set`:
+   - the `edges` of `M.rigid_fold_sections_even_mod_half_turn`, which gains a second fenced `kin` to the new ceiling tombstone;
+   - the `holds_when` of `M.carries_jump_a_turn`.
+
+   If you prefer batches not to edit each other's nodes, drop those two updates and make the fix yourself. The evidence is in confrontation 5.
+2. `M.per_zero_half_turn_ceiling` is closed on the strength of §256's explicit [X]. That counterexample is a record `e_j(T)`, not a Chebyshev-line certificate. If you read §249's identification [D] as too weak to transfer the refutation, the alternative is LIVE CONJ with a `contradicts`-free note. I followed the note's own retraction ("a later statement wins").
+3. Batch 99 (B5) and batch 98 (B9) both hold the antipodal merge rule (`M.antipodal_merge_rule`, `M.antipodal_pair_is_a_shear`). I attested §152 to the first only, so the two are still not linked to each other.
+4. These formulas carry their numbers from scratch runs that are not in the repository; the harnesses replay rows:
+   - `M.level128_seven_point_census` (census128g.py, 2.5 h);
+   - `M.two_pair_seed_skeleton_formula` (twopair3.py);
+   - `M.odd_tie_law` (census128g, census64_9).
+
+   Each `verified_how` says so.
+
+**Ids minted (for later bankers to link, not re-mint).**
+- **Object and concept:** O.lucas_order; C.square_wave_model.
+- **Formulas:**
+  - M.fold_plane_misses_its_right_angle_at_two, M.angle_formula, M.collision_clock, M.rotation_pencil
+  - M.carry_lemma_three_quarter_turn, M.committee_sum_is_staircase_schur, M.dilation_butterfly
+  - M.two_pair_reduction_lemma, M.two_pair_seed_skeleton_formula, M.five_point_pell_law, M.level128_seven_point_census, M.lift_law_only_at_equality
+  - M.multi_pair_newborn_gap, M.survivors_are_odd_classes, M.odd_tie_law, M.conditional_linear_excess_bound
+  - M.cube_law_tied_openings, M.moment_formula_for_tied_openings, M.link_D_affine_plane_identity
+  - M.octave_inequality, M.power_series_zero_count, M.zero_confinement_conjecture_H (REFUTED), M.certificate_mod_two_committee_expansion, M.chebyshev_line_collapse_factors
+  - M.lucas_order_is_gram_smith_form, M.root_approximation_at_the_seed_level, M.accident_is_distance_to_sampling_point, M.pascal_lift_law, M.tie_lemma_half_turn_cap, M.certificate_witt_vector
+  - M.radix_law_octave_chord_basis, M.turn_conservation, M.least_action_and_turn_unit_anomaly, M.euler_characteristic_depth_formula, M.lucas_row_staircase
+  - M.per_zero_half_turn_ceiling (REFUTED), M.orbit_formula_depth_is_a_resultant, M.product_formula_at_the_torsion_point, M.subset_sum_design_identity, M.piercing_determinant_h_transform
+- **Claims:** K.cyclotomic.lemma_S_is_a_characteristic_two_statement, K.cyclotomic.the_orientation_free_half_of_the_seed_bound_is_proved, K.cyclotomic.the_octave_induction_needs_only_a_tie_cap_and_the_radii, K.cyclotomic.the_level64_lift_accident_is_one_resonant_shape, K.cyclotomic.low_complexity_probes_cannot_see_the_accident, K.method.two_results_are_called_half_turn
+- **Questions:** Q.octave_transfer, Q.lucas_order_radii_bound
+- **Literature:** L.two_adic_depth_of_cyclotomic_sums_frames

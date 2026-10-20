@@ -596,6 +596,12 @@
     "commit": "bc365c8a",
     "date": "2026-10-10",
     "file": "notes/SMOOTH_DOMAIN_TECHNIQUES_20261009.md"
+   },
+   {
+    "anchor": "**The `2`-adic share is conserved.**",
+    "commit": "f7424e4e",
+    "date": "2026-10-11",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
    }
   ],
   "read_depth": "NOTE",
@@ -874,6 +880,12 @@
     "anchor": "`|N(G)| = ∏_{a} |σ_a(G)| ≤ (sup |G|)^n` over the `n` conjugates",
     "commit": "04808a9c",
     "date": "2026-10-10",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "The content bound is therefore not the right bound; (S) and (U) are.",
+    "commit": "8d6fb149",
+    "date": "2026-10-11",
     "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
    }
   ],
@@ -1548,6 +1560,85 @@
   "status": "PROVED",
   "verified_how": "top law and lemma (F) proved on the page (top law given the Pell-form degree structure, [T] on 15 sets); the census an exhaustive scratch run (c128all, about 3.3 h on 4 cores) recorded in the note"
  },
+ "K.cyclotomic.lemma_S_is_a_characteristic_two_statement": {
+  "concepts": [
+   "C.square_wave_model",
+   "C.kummer"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.combinatorics"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.carry_lemma_three_quarter_turn"
+   },
+   {
+    "kind": "about",
+    "to": "M.committee_sum_is_staircase_schur"
+   },
+   {
+    "kind": "about",
+    "to": "M.two_pair_seed_skeleton_formula"
+   },
+   {
+    "kind": "about",
+    "to": "M.lemma_S_skeleton_bound"
+   },
+   {
+    "kind": "about",
+    "to": "M.square_wave_law_seven_points"
+   },
+   {
+    "fence": "two-body and one-step inequalities are closed routes there; the characteristic-2 model is the route that worked, still on the whole tree",
+    "kind": "kin",
+    "to": "K.padic.committee_cancellation_is_a_whole_tree_phenomenon"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.vandermonde_skeleton",
+  "payoff": "Tells a proof of (S) where to work: characteristic 2, one variable, the top quad.",
+  "provenance": [
+   {
+    "anchor": "**The skeleton equals the square-wave skeleton whenever the latter is below `3n/4`**",
+    "commit": "1151d0a8",
+    "date": "2026-10-11",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "`Σ_{|B|=5} ∏_{i<j∈B}(y_i + y_j) = s_{(4,3,2,1)}(y₁, …, y_N)`   for every `N` with `N − 5` even, i.e. every odd `N`.",
+    "commit": "1151d0a8",
+    "date": "2026-10-11",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "It is lemma (S) in its sharp form, because `W ≤ 3n/4` and the model is exact below `3n/4`.",
+    "commit": "b661562b",
+    "date": "2026-10-11",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "the octagon case of lemma (S) is a theorem at every level in the square-wave model.",
+    "commit": "8a40f18b",
+    "date": "2026-10-11",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "The maximal excess is `72 = 9n/8`, below the seven-point `112 = 2n − 16`.",
+    "commit": "40919076",
+    "date": "2026-10-11",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Below three quarters of a turn the skeleton equals its carry-free model over F_2, so lemma (S) is a statement about one staircase Schur polynomial of boxcar spectra, with no carries. There the square-wave law is proved for every seven-point configuration and every two-pair seed has a closed formula, so (S) holds sharp at 3n/4 - 4. Nine points pass 3n/4, and the law fails there.",
+  "status": "PROVED",
+  "verified_how": "proofs read at source (framework sections 154, 164, 175; Kummer trace note section 25, Theorem U, and its line 'It is lemma (S) in its sharp form'); the nine-point maximum 72 > 44 exhaustive at 64 (scratch census64_9.py, harness o026lz)"
+ },
  "K.cyclotomic.level64_accidents_are_binary_rules": {
   "concepts": [
    "C.lucas",
@@ -1629,6 +1720,98 @@
   "statement": "At horizon 64 every accident of the seven-point reflection certificate is computed in binary without the certificate: an accident iff the cheapest-committee count is even, tree accidents by counting, digit accidents exactly on the top quads by bitmasks of relative digits, lifts through one handedness bit. At 128 the sizes become cascades, not XORs, so a uniform rule is the open part.",
   "status": "MEASURED",
   "verified_how": "harnesses experiments/o026ln_accident_taxonomy.py, o026lu_accident_predictor.py, o026mb_handedness_lift_law.py, o026mo_lift_law_128.py; exhaustive scratch runs archived in notes/o026_scripts/mod_fold_20261011/"
+ },
+ "K.cyclotomic.low_complexity_probes_cannot_see_the_accident": {
+  "concepts": [
+   "C.aliasing"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.signal"
+  ],
+  "edges": [
+   {
+    "fence": "two-body and one-step inequalities closed there; these probes closed here, for the same reason: the cancellation is a whole-tree phenomenon",
+    "kind": "kin",
+    "to": "K.padic.committee_cancellation_is_a_whole_tree_phenomenon"
+   },
+   {
+    "fence": "the sheet cube's Fourier side is too thin for the field statement there; its basis has massive ties for the 2-adic accident here",
+    "kind": "kin",
+    "to": "K.coding.fourier_on_the_sheet_cube_is_too_thin"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "fe97ee2a",
+    "file": "experiments/o026kb_not_the_diagonal.py",
+    "kind": "COMPUTATION",
+    "measures": "distance of class sets to the Pell diagonal against depth",
+    "null": "all class sets / 1,024 random configurations",
+    "scale": "all 11,440 seven-point class sets at 64",
+    "verdict": "no attraction or repulsion; a right angle is necessary, not sufficient"
+   },
+   {
+    "commit": "e1db866d",
+    "file": "experiments/o026ke_periodic_depth.py",
+    "kind": "COMPUTATION",
+    "measures": "variance of the skeleton explained by low-degree rotation-invariant tree statistics",
+    "null": "none needed: an exact fit",
+    "scale": "all 11,440 class sets at 64",
+    "verdict": "degree-2 fit R^2 = 0.34, rms residual 10 ticks"
+   },
+   {
+    "commit": "37f55295",
+    "file": "experiments/o026sh_pi_adic_decoder.py",
+    "kind": "COMPUTATION",
+    "measures": "piercing precision of two-word pencils on the orbit, its accidents and its loss",
+    "null": "random sets (1-4 turns)",
+    "scale": "12 monomial and 12 Chebyshev pencils at 64; KKH fibre unions at 32",
+    "verdict": "identical precision on accident and loss for every pencil; fibre unions pierced exactly"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.refl_certificate",
+  "payoff": "Closes five routes to the depth bound: the diagonal, low-degree tree statistics, two-word pencils, the sheet basis, odd mods.",
+  "provenance": [
+   {
+    "anchor": "The diagonal does not locate the accidents.",
+    "commit": "fe97ee2a",
+    "date": "2026-10-11",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "explains only `R² = 0.34` of the variance (rms residual `10` ticks)",
+    "commit": "e1db866d",
+    "date": "2026-10-11",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "the lane's accident lives in the chirality sheets of its real-form alternant,",
+    "commit": "37f55295",
+    "date": "2026-10-14",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "The chat idea \"accident = two-charge tie on the sheets\" is retracted `[X]`: the sheet",
+    "commit": "2a1f4578",
+    "date": "2026-10-14",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "The hypothesis that this order decides the third-turn deviation",
+    "commit": "e3afd9da",
+    "date": "2026-10-14",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "No low-complexity probe locates the reflection certificate's accidents: they do not lie on the Pell diagonal, a degree-2 tree fit explains a third of the skeleton, and every two-word pencil, monomial or Chebyshev, has the same piercing precision on the accident as on its neighbours. The sheet (Walsh) basis has massive ties, and odd-torsion zeros are collisions aliased onto a smaller polygon.",
+  "status": "MEASURED",
+  "verified_how": "measured (framework sections 138, 141, 246-248) against the nulls named in the evidence"
  },
  "K.cyclotomic.merge_rigidity_is_proved_for_block_balanced_and_two_block_families": {
   "concepts": [
@@ -2856,6 +3039,24 @@
     "commit": "4ceb628e",
     "date": "2026-10-10",
     "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "Then **for every `N` and every level `n`, every non-seed configuration has `excess < (5/2)n + B(n)` and a",
+    "commit": "c27a97f9",
+    "date": "2026-10-11",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "The rest has no antipodal pair at the fold level, so by (1), `0 ≤ gap ≤ 5n/4 − 64`, **for every `p` and every `N`**.",
+    "commit": "1f6bad64",
+    "date": "2026-10-11",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "**wherever claim 2 holds at `X` and at `X²`, `excess(X²) = excess(X)`.**",
+    "commit": "ab76451d",
+    "date": "2026-10-11",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
    }
   ],
   "read_depth": "NOTE",
@@ -3070,6 +3271,97 @@
   "status": "DERIV",
   "verified_how": "a reading of the depth bookkeeping on the page (section 5), with the forms proved in sections 2-4 and checked by experiments/o026qa_kummer_trace_point_form.py"
  },
+ "K.cyclotomic.the_level64_lift_accident_is_one_resonant_shape": {
+  "concepts": [
+   "C.ultrametric"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.padic"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.root_approximation_at_the_seed_level"
+   },
+   {
+    "kind": "about",
+    "to": "M.level64_seven_point_excess_census"
+   },
+   {
+    "kind": "about",
+    "to": "M.lift_law_only_at_equality"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "43c60923",
+    "file": "experiments/o026ob_squares_and_octagons.py",
+    "kind": "COMPUTATION",
+    "measures": "acc = v(G) - n - j_0 over edge choices of inscribed squares",
+    "null": "random three-square seeds (acc = 0)",
+    "scale": "64 edge choices of the orbit at 64; shape scans at 64; scaled shapes at 128, 256",
+    "verdict": "accidents only on the orbit shape at 64 (two squares never conspire); acc = 0 on every scaled shape"
+   },
+   {
+    "commit": "aabdfa57",
+    "file": "experiments/o026rx_phase_resonance.py",
+    "kind": "COMPUTATION",
+    "measures": "deviations from the Lucas order over phase combinations of a pair and a point added to a half-octagon",
+    "null": "the eight other phase combinations and random extras",
+    "scale": "64 + 416 + 112 + 192 + 128 readings at 32, 64",
+    "verdict": "exactly one resonant combination (16 deviations in 64 readings); none elsewhere"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.refl_configuration",
+  "payoff": "The hard case is a finite resonance between sub-polygons of consecutive sizes, not a generic phenomenon.",
+  "provenance": [
+   {
+    "anchor": "**the two lift bits of a pair are the choice of one of the four edges of its",
+    "commit": "43c60923",
+    "date": "2026-10-12",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "**`|A| = |B|` because `cos(3π/8) = sin(π/8)`**",
+    "commit": "d40f9d58",
+    "date": "2026-10-13",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "Of the nine combinations `f_p, f_q ∈ {4, 8, 12}`, exactly one is resonant:",
+    "commit": "aabdfa57",
+    "date": "2026-10-13",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "The naive dyadic extension of the orbit does not resonate one octave up",
+    "commit": "d1ec6739",
+    "date": "2026-10-13",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "**the orientation parity decides whether the certificate leaves its carry-free order",
+    "commit": "28100634",
+    "date": "2026-10-11",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "The §110 orbit `(1, 5, 9, 17, 33, 37, 49)` at `64` has three squares",
+    "commit": "43c60923",
+    "date": "2026-10-12",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "At level 64 the lift accidents and losses of seven points all sit on one shape, the section-110 orbit: two counter-rotating squares of one octagon, a single at an edge midpoint and a third square, decided by the parity of lifts on a half-octagon arc because cos(3 pi/8) = sin(pi/8). Random configurations never deviate, and the shape does not scale to level 128.",
+  "status": "MEASURED",
+  "verified_how": "measured exhaustively on the shape's edge choices and lifts (framework sections 212, 214, 236-238); the chirality identity proved on the page (section 236)"
+ },
  "K.cyclotomic.the_lift_part_is_no_determinant_carry_or_quadratic_form": {
   "concepts": [
    "C.sign_coherence",
@@ -3167,6 +3459,127 @@
   "states": "M.spectral_gap_theorem_on_a_cyclic_2group",
   "status": "PROVED",
   "verified_how": "Proved and sharp; exhaustive at n = 16 over five fields and sampled at n = 32; harness experiments/ns1003aj_frobenius_shells.py. The finite field loses exactly e(p) - 1 levels of the fold tower."
+ },
+ "K.cyclotomic.the_octave_induction_needs_only_a_tie_cap_and_the_radii": {
+  "concepts": [
+   "C.induction_over_octaves",
+   "C.frobenius"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.padic"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.tie_lemma_half_turn_cap"
+   },
+   {
+    "kind": "about",
+    "to": "M.radix_law_octave_chord_basis"
+   },
+   {
+    "kind": "about",
+    "to": "M.octave_inequality"
+   },
+   {
+    "kind": "about",
+    "to": "Q.lucas_order_radii_bound"
+   },
+   {
+    "fence": "the same induction read from the seeds upward there, from infinity downward here; seeds are the levels where ties occur",
+    "kind": "kin",
+    "to": "K.cyclotomic.the_depth_bound_reduces_to_seeds"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.lucas_order",
+  "payoff": "Names exactly two open statements for the 2-adic lane, both about one series.",
+  "provenance": [
+   {
+    "anchor": "3. *The tie lemma.* At a tie the gain is at most half a turn of the level entered: `v(Ψ² + δ) ≤ v(δ) + n/2`. `[C]`",
+    "commit": "c85eb057",
+    "date": "2026-10-13",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "**`⌊depth(n)/n⌋ = ⌊j₀/n⌋`: the depth completes exactly as many turns as the Lucas order.**",
+    "commit": "f8e06339",
+    "date": "2026-10-13",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "the half-turn ceiling per zero (§233, §235) and (K1++) in the form `8 ∤ e_j(T)` for pair-free `T`",
+    "commit": "3e1d22f5",
+    "date": "2026-10-14",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Read from infinity, the certificate's depth starts at its Lucas order 4N + a + b, is conserved or lost at every live fold, and gains only at a tie, so a half-turn cap at ties plus a bound on the radii a + b would give depth below the Lucas order plus one turn, uniformly in N. The per-zero form of that cap was retracted at conductor 256; the tie cap and the radii bound are open.",
+  "status": "DERIV",
+  "verified_how": "the assembly read at source (framework section 223: steps 1, 2, 4 proved, step 3 conjectured; section 226: one-turn lemma proved, turn conservation measured); the retraction read in section 256"
+ },
+ "K.cyclotomic.the_orientation_free_half_of_the_seed_bound_is_proved": {
+  "concepts": [
+   "C.square_wave_model",
+   "C.lucas"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.combinatorics"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.moment_formula_for_tied_openings"
+   },
+   {
+    "kind": "about",
+    "to": "M.cube_law_tied_openings"
+   },
+   {
+    "kind": "about",
+    "to": "Q.seed_excess_bound"
+   },
+   {
+    "kind": "about",
+    "to": "M.W_star_seed_cap"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.refl_seed",
+  "payoff": "Shrinks the seed bound to (W*), (D) and (O).",
+  "provenance": [
+   {
+    "anchor": "**`Σ_T φ` has order `e + min{cost(S) : m_S(T) odd}`**",
+    "commit": "f0950804",
+    "date": "2026-10-11",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "This exceeds `Σ_T f_s ≤ Σ_T α_s + α_min − 4` for every `T` with `|T| ≥ 2`",
+    "commit": "1c389c9a",
+    "date": "2026-10-11",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "exactly two singles to swap `S ↔ D′`",
+    "commit": "5c6fddef",
+    "date": "2026-10-11",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "In the square-wave model every even tie of minimal openings lands at its energy plus a unique cheapest odd square-wave moment, for one- and two-pair openings and every N, below n and 2n respectively. So the orientation-free half of (ET) is a theorem there, up to sketched near-pair corrections; what remains of the seed bound is the orientation cap (W*), link (D) and the octave transfer.",
+  "status": "PROVED",
+  "verified_how": "proofs read at source (framework sections 192, 193, 195, 196); exact on 34,548 one-pair and 3,000 two-pair tie sets at 128 (o026ng)"
  },
  "K.cyclotomic.the_pairing_lemma_closes_only_the_model_minor": {
   "concepts": [
@@ -3770,6 +4183,18 @@
     "commit": "531547b7",
     "date": "2026-10-12",
     "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "At `p = 641` the ratio `ρ(X²)/ρ(X)²` is a `2n`-th root of unity on `22%` of configurations",
+    "commit": "2cb70760",
+    "date": "2026-10-11",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "Among integers below `2000`: Goldilocks has `8` of order `64` and nothing deeper",
+    "commit": "5649fbe0",
+    "date": "2026-10-13",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
    }
   ],
   "read_depth": "NOTE",
@@ -4113,6 +4538,83 @@
   "statement": "'Excess' names four quantities: O.Exc, an accident count of the self-averaging programme; the a - 1 excess constraints of the rung; the refl4 lane's Steep excess v(G'') - w_0; and the framework's 2-adic depth of the reflection certificate over its floor 4N + n + E_min, which that note also takes over the tie. A citation must say which.",
   "status": "PROVED",
   "verified_how": "read at source: the framework definition (section 98) and its over-the-tie form (sections 75-77); the refl4 draft section 90.1; O.Exc and M.rung_is_excess_constraints as banked."
+ },
+ "K.method.two_results_are_called_half_turn": {
+  "concepts": [
+   "C.naming_guard"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.padic"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.half_turn_law"
+   },
+   {
+    "kind": "about",
+    "to": "M.per_zero_half_turn_ceiling"
+   },
+   {
+    "kind": "about",
+    "to": "M.hidden_excess_half_turn_per_fold"
+   },
+   {
+    "kind": "about",
+    "to": "M.tie_lemma_half_turn_cap"
+   },
+   {
+    "kind": "about",
+    "to": "M.rigid_fold_sections_even_mod_half_turn"
+   },
+   {
+    "fence": "the same naming hazard in the same lane",
+    "kind": "kin",
+    "to": "K.method.two_results_are_called_excess"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "payoff": "Batch 101 labelled M.half_turn_law 'a per-zero ceiling refuted in section 256'; it is the S148 wall-pair law (SAFETY.md, refuted at S150), a different statement -- corrected in this batch.",
+  "provenance": [
+   {
+    "anchor": "*For every live configuration and level and every zero `ρ` of the Pell product,",
+    "commit": "caaf4491",
+    "date": "2026-10-13",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "each fold hides at most half a turn",
+    "commit": "ab76451d",
+    "date": "2026-10-11",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "3. *The tie lemma.* At a tie the gain is at most half a turn of the level entered: `v(Ψ² + δ) ≤ v(δ) + n/2`. `[C]`",
+    "commit": "c85eb057",
+    "date": "2026-10-13",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "the half-turn ceiling per zero (§233, §235) and (K1++) in the form `8 ∤ e_j(T)` for pair-free `T`",
+    "commit": "3e1d22f5",
+    "date": "2026-10-14",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "promoted-without-probe and REFUTED at S150",
+    "commit": "c426586",
+    "date": "2026-09-05",
+    "file": "SAFETY.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "'Half-turn' names five results: the September law that every phase set is half-turn closed (M.half_turn_law, refuted); the per-zero ceiling of framework sections 233-244, refuted at conductor 256; the half turn hidden per fold of the twisted model, refuted in section 194; the open tie lemma; and the proved half-turn lemma for records. A citation must say which.",
+  "status": "PROVED",
+  "verified_how": "read at source: SAFETY.md at c426586 and the S148 / S150 commit texts (62fb1d1e, 8be4fe03: 'every phase set is half-turn closed', refuted by a phase set with m_S^2 != 0 at h = 16); framework sections 179/194, 223, 233-256, 257"
  },
  "K.method.two_results_are_called_skeleton": {
   "concepts": [

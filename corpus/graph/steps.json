@@ -8790,5 +8790,278 @@
   "via": [
    "C.anf_transform"
   ]
+ },
+ {
+  "from": [
+   "M.dilation_butterfly",
+   "M.skeleton_dilation_law",
+   "M.carry_lemma_three_quarter_turn"
+  ],
+  "introduces_hypothesis": "the skeleton part only, below 3n/4, for sigma_5 with an odd least-family count; the lift part u is not covered",
+  "provenance": [
+   {
+    "anchor": "`ord s(Y) = min(2·ord Q₀, 2·ord Q₁ + 1)`.",
+    "commit": "608aa22b",
+    "date": "2026-10-11",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.dilation_identity",
+  "verified_how": "o026kx on all 715 Galois orbits 64 -> 128 (skeleton part); which half leads proved in the Kummer note; the -4N of the identity is the one x^{-1} per point that does not double",
+  "via": [
+   "C.frobenius",
+   "C.square_wave_model"
+  ]
+ },
+ {
+  "from": [
+   "M.two_pair_reduction_lemma",
+   "M.committee_sum_is_staircase_schur"
+  ],
+  "introduces_hypothesis": "equidistant seeds proved; swapped and unequal-energy seeds rest on section 181 with the correction terms computed to level 128",
+  "provenance": [
+   {
+    "anchor": "It is exact on all `160` octagon seeds at `64`, all `2912` at `128` and `500` random ones at `256`.",
+    "commit": "5049da6f",
+    "date": "2026-10-11",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "the octagon case of lemma (S) is a theorem at every level in the square-wave model.",
+    "commit": "8a40f18b",
+    "date": "2026-10-11",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.two_pair_seed_skeleton_formula",
+  "verified_how": "framework sections 164 (claims 1-5, one-line identities) and 175 (the reduction lemma for equidistant seeds)",
+  "via": [
+   "C.square_wave_model",
+   "C.ultrametric"
+  ]
+ },
+ {
+  "from": [
+   "M.two_pair_seed_skeleton_formula",
+   "M.carry_lemma_three_quarter_turn"
+  ],
+  "introduces_hypothesis": "two-pair seeds only; three-pair seeds have the leading term of section 185 proved and the bound measured",
+  "provenance": [
+   {
+    "anchor": "the octagon case of lemma (S) is a theorem at every level in the square-wave model.",
+    "commit": "8a40f18b",
+    "date": "2026-10-11",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.lemma_S_skeleton_bound",
+  "verified_how": "every two-pair value is at most 3n/4 - 4 < 3n/4, so the square-wave skeleton is the true one (section 154 claim 1) and (S) holds",
+  "via": [
+   "C.square_wave_model"
+  ]
+ },
+ {
+  "from": [
+   "M.square_wave_law_seven_points",
+   "M.carry_lemma_three_quarter_turn"
+  ],
+  "introduces_hypothesis": "seven points only (the law fails at N = 9, 17)",
+  "provenance": [
+   {
+    "anchor": "It is lemma (S) in its sharp form, because `W ≤ 3n/4` and the model is exact below `3n/4`.",
+    "commit": "b661562b",
+    "date": "2026-10-11",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "> **Theorem U.** For every seven-point configuration",
+    "commit": "4c5b318f",
+    "date": "2026-10-11",
+    "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "**The skeleton equals the square-wave skeleton whenever the latter is below `3n/4`**",
+    "commit": "1151d0a8",
+    "date": "2026-10-11",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.lemma_S_skeleton_bound",
+  "verified_how": "Theorem U (Kummer trace note sections 25-26, two independent proofs) gives skeleton <= W - 4 <= 3n/4 - 4 in the square-wave model; framework section 154 claim 1 makes that the true skeleton below 3n/4; 3n/4 - 4 <= n - 20 for n >= 64",
+  "via": [
+   "C.square_wave_model",
+   "C.frobenius"
+  ]
+ },
+ {
+  "from": [
+   "M.antipodal_merge_rule"
+  ],
+  "provenance": [
+   {
+    "anchor": "The rest has no antipodal pair at the fold level, so by (1), `0 ≤ gap ≤ 5n/4 − 64`, **for every `p` and every `N`**.",
+    "commit": "1f6bad64",
+    "date": "2026-10-11",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.multi_pair_newborn_gap",
+  "verified_how": "the merge rule applied p times one fold down; the energy window proved and exhaustive at 32, 64",
+  "via": [
+   "C.peeling"
+  ]
+ },
+ {
+  "from": [
+   "M.open_pair_decomposition",
+   "M.committee_parity_law"
+  ],
+  "introduces_hypothesis": "link (D): the openings beyond the minimal ones lie deeper than the cheapest minimal term",
+  "provenance": [
+   {
+    "anchor": "**The law** `[P]` given true-model (D) (claim 1).",
+    "commit": "467bdb5b",
+    "date": "2026-10-11",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.odd_tie_law",
+  "verified_how": "an odd number of minimal openings of equal depth with unit residues cannot cancel in F_2 (section 187); five-point lemma prices each term at every lift",
+  "via": [
+   "C.ultrametric",
+   "C.exact_zero_opening"
+  ]
+ },
+ {
+  "from": [
+   "M.cube_law_tied_openings"
+  ],
+  "introduces_hypothesis": "near-pair corrections (n/2 deep) sketched in section 192, not written",
+  "provenance": [
+   {
+    "anchor": "**`Σ_T φ` has order `e + min{cost(S) : m_S(T) odd}`**",
+    "commit": "f0950804",
+    "date": "2026-10-11",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.moment_formula_for_tied_openings",
+  "verified_how": "section 196: level sets are balls or dipole balls, cheapest two-pair ties are products, digit costs injective, so the cube law expands to a unique cheapest odd moment",
+  "via": [
+   "C.lucas",
+   "C.square_wave_model"
+  ]
+ },
+ {
+  "from": [
+   "M.twist_free_transfer",
+   "M.frobenius_lift_octave_law"
+  ],
+  "introduces_hypothesis": "the twist-free law holds at X and at X^2: it fails at folds onto an antipodal pair (newborns) and onto three-pair configurations (transients)",
+  "provenance": [
+   {
+    "anchor": "**wherever claim 2 holds at `X` and at `X²`, `excess(X²) = excess(X)`.**",
+    "commit": "ab76451d",
+    "date": "2026-10-11",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "**`Ψ(X²) = Ψ(X)² + 2·δΨ(X)`**,",
+    "commit": "f498a04a",
+    "date": "2026-10-11",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.octave_rule",
+  "verified_how": "o026ne claim 4: 12 configurations at 128 with n/2 <= delta < n and no quarter-turn pair conserved (scratch 25 at 128, 5 at 256); section 168's 58/58 conserved fold steps",
+  "via": [
+   "C.frobenius"
+  ]
+ },
+ {
+  "from": [
+   "M.frobenius_lift_octave_law",
+   "M.twist_free_transfer"
+  ],
+  "provenance": [
+   {
+    "anchor": "**`Ψ(X²) = Ψ(X)² + 2·δΨ(X)`**,",
+    "commit": "f498a04a",
+    "date": "2026-10-11",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.octave_inequality",
+  "verified_how": "framework section 199 claim 1: the defect 2 deltaPsi decides whether the carry-free order survives the fold",
+  "via": [
+   "C.frobenius"
+  ]
+ },
+ {
+  "from": [
+   "M.certificate_mod_two_committee_expansion"
+  ],
+  "provenance": [
+   {
+    "anchor": "**`(Σ_S det H_S)² = Σ_S (det H_S)² = det(HᵀH)`,  hence  `Ψ̄_N² = e_N⁴·det G`,",
+    "commit": "758d30e2",
+    "date": "2026-10-11",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.lucas_order_is_gram_smith_form",
+  "verified_how": "in characteristic 2 the permanent of section 204's form is a determinant; Cauchy-Binet squares it into the Gram determinant",
+  "via": [
+   "C.lucas_basis"
+  ]
+ },
+ {
+  "from": [
+   "M.square_class_dichotomy"
+  ],
+  "provenance": [
+   {
+    "anchor": "a configuration is not \"a square\" or \"a non-square\", it becomes a square when it reaches the level",
+    "commit": "b9ac24b3",
+    "date": "2026-10-12",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.root_approximation_at_the_seed_level",
+  "verified_how": "Hensel's one-turn bound for non-squares forces M~ square at every level shorter than the angle; the two roots differ by 2m",
+  "via": [
+   "C.ultrametric"
+  ]
+ },
+ {
+  "from": [
+   "M.chebyshev_line_collapse_factors",
+   "M.core2_lucas_lehmer"
+  ],
+  "provenance": [
+   {
+    "anchor": "**`d_n(Q) = v₂ N(Q(c_n)) = v₂ Res(φ^k, Q) = Σ_{Q(ρ)=0} v₂(φ^k(ρ)) + 2^k·v₂(lead Q).`**",
+    "commit": "312b311b",
+    "date": "2026-10-13",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.orbit_formula_depth_is_a_resultant",
+  "verified_how": "N(c_n) = +-2 and phi^k(c) is the minimal polynomial of c_n, so the c-adic depth is v_2 of a resultant (section 241 claim 1)",
+  "via": [
+   "C.lucas_lehmer_fold"
+  ]
  }
 ]

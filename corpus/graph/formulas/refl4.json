@@ -37,6 +37,30 @@
     "commit": "759b316a",
     "date": "2026-10-11",
     "file": "notes/MOD_FOLD_PLANE_20261011.md"
+   },
+   {
+    "anchor": "`v(G) ≤ v(fully open piece) + n/2`. It is `[C]`, and `[T]` on `315` seed representatives at `64`",
+    "commit": "7770dc09",
+    "date": "2026-10-11",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "`M₀` = the XOR of `F₀` over the four open/closed corners of the two pairs.",
+    "commit": "568a5c4c",
+    "date": "2026-10-11",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "`v(G) − (4N + n + e_lead) ≤ κn + c`, with `κ`, `c` independent of `N`, `p` and the lift",
+    "commit": "004a033c",
+    "date": "2026-10-11",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "those ties are exactly where the deep orientation lives",
+    "commit": "569bc5f9",
+    "date": "2026-10-11",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
    }
   ],
   "read_depth": "NOTE",
@@ -643,6 +667,12 @@
     "commit": "cce0d2ae",
     "date": "2026-10-06",
     "file": "notes/DISCUSSION_core_readings_20261006.md"
+   },
+   {
+    "anchor": "> `v₂(N) log 2 + Σ_{p odd} v_p(N) log p = Σ_τ log|Q(τ)|_∞`,",
+    "commit": "cdfb39d2",
+    "date": "2026-10-14",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
    }
   ],
   "read_depth": "NOTE",
@@ -706,6 +736,12 @@
     "commit": "012a8724",
     "date": "2026-10-11",
     "file": "notes/MOD_FOLD_PLANE_20261011.md"
+   },
+   {
+    "anchor": "`G = q₁·σ(q̃₂) + q̃₂·σ(q₁) = 2⟨q₁, q̃₂⟩`",
+    "commit": "7bf5fe50",
+    "date": "2026-10-11",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
    }
   ],
   "read_depth": "NOTE",
@@ -2814,6 +2850,24 @@
     "commit": "abf4f765",
     "date": "2026-10-10",
     "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "G₅ = 2i·Π_{i<j}(x_i + x_j)·H₅",
+    "commit": "f498a04a",
+    "date": "2026-10-11",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "`v(H₅) = n + 20` exactly: **the five-point lemma says the quotient",
+    "commit": "e1b79434",
+    "date": "2026-10-11",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "| L1 | five-point lemma, `v(G₅) = n + 20 + E` | `[P]` | Theorems note, §59 | — |",
+    "commit": "72da7cf7",
+    "date": "2026-10-11",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
    }
   ],
   "read_depth": "NOTE",
@@ -2982,6 +3036,18 @@
     "commit": "b25c2253",
     "date": "2026-10-09",
     "file": "notes/FOLD_CALCULUS_20261009.md"
+   },
+   {
+    "anchor": "> `8d + 4 = n·r + J_r`, `2^r` the content of `R`, `J_r = ord_{t=1}(R/2^r mod 2)`,",
+    "commit": "4bab4525",
+    "date": "2026-10-14",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "**`⌊depth(n)/n⌋ = ⌊j₀/n⌋`: the depth completes exactly as many turns as the Lucas order.**",
+    "commit": "f8e06339",
+    "date": "2026-10-13",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
    }
   ],
   "read_depth": "NOTE",
@@ -3183,6 +3249,18 @@
     "commit": "11efa7e8",
     "date": "2026-10-11",
     "file": "notes/MOD_FOLD_PLANE_20261011.md"
+   },
+   {
+    "anchor": "**`Ψ(X²) = Ψ(X)² + 2·δΨ(X)`**,",
+    "commit": "f498a04a",
+    "date": "2026-10-11",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "δ(a + b) = δa + δb − ab`,   `δ(η) = −1`.",
+    "commit": "0f03c748",
+    "date": "2026-10-11",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
    }
   ],
   "read_depth": "NOTE",
@@ -3218,6 +3296,36 @@
     "commit": "11efa7e8",
     "date": "2026-10-11",
     "file": "notes/MOD_FOLD_PLANE_20261011.md"
+   },
+   {
+    "anchor": "`excess(X) − excess(X²) = min(δ, n) − min(δ, n/2)`",
+    "commit": "43c1f867",
+    "date": "2026-10-11",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "each fold hides at most half a turn",
+    "commit": "ab76451d",
+    "date": "2026-10-11",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "So the octave allowance `n` in this note's bounds (§§182, 187) is withdrawn.",
+    "commit": "7770dc09",
+    "date": "2026-10-11",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "the twisted model's drop is an artifact of the twist `I²`",
+    "commit": "ab76451d",
+    "date": "2026-10-11",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "`F(x, I)² = F(x², I²)` exactly.",
+    "commit": "2f288d17",
+    "date": "2026-10-11",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
    }
   ],
   "read_depth": "NOTE",
@@ -3343,6 +3451,18 @@
     "anchor": "**Hole potentials.** `√2 − η_i = −x_i^{−1}(x_i − ζ_8)(x_i − ζ_8^{7})`",
     "commit": "f4ddd08a",
     "date": "2026-10-09",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "**`b + √(2s)·a = Π_i (√(2s) − v_i)`:**",
+    "commit": "d1ec6739",
+    "date": "2026-10-13",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "`P(√2)·P(−√2) = ∏_k (η_k² − 2) = ∏_k η_{2k}`",
+    "commit": "262b8e8f",
+    "date": "2026-10-11",
     "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
    }
   ],
@@ -3713,6 +3833,12 @@
     "commit": "f1b76dce",
     "date": "2026-10-09",
     "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "**`v(Ψ) = min_j (n·v₂(c_j) + j)`,**",
+    "commit": "5ed46228",
+    "date": "2026-10-11",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
    }
   ],
   "read_depth": "NOTE",
@@ -3852,6 +3978,12 @@
     "commit": "b93ec01b",
     "date": "2026-10-13",
     "file": "notes/FOLD_CALCULUS_20261009.md"
+   },
+   {
+    "anchor": "**`b + √(2s)·a = Π_i (√(2s) − v_i)`:**",
+    "commit": "d1ec6739",
+    "date": "2026-10-13",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
    }
   ],
   "read_depth": "NOTE",
@@ -4145,6 +4277,12 @@
     "commit": "f4270f22",
     "date": "2026-10-11",
     "file": "notes/MOD_FOLD_PLANE_20261011.md"
+   },
+   {
+    "anchor": "Its conjectured bound `u ≤ e·n/2 + 4` at birth is uniform in `N`",
+    "commit": "467bdb5b",
+    "date": "2026-10-11",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
    }
   ],
   "read_depth": "NOTE",
@@ -4255,6 +4393,18 @@
     "commit": "fcff0874",
     "date": "2026-10-11",
     "file": "notes/MOD_FOLD_PLANE_20261011.md"
+   },
+   {
+    "anchor": "`S₁ = Σ_{|S|=5} x^{−w_S} · ∏_{i<j∈S} (x^{k_i − k_j} − 1)(x^{k_i + k_j} − 1)`",
+    "commit": "faddfe81",
+    "date": "2026-10-11",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "**the depth of a sine at a dyadic angle is the reciprocal of the 2-adic absolute value of its frequency.**",
+    "commit": "dcb729c9",
+    "date": "2026-10-11",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
    }
   ],
   "read_depth": "NOTE",
@@ -4457,6 +4607,11 @@
    {
     "kind": "uses",
     "to": "M.ladders_are_pell_coordinates"
+   },
+   {
+    "fence": "the d in v(M) = 2n + 28 + 2 d_l + 2d obeys that measured square-wave bound",
+    "kind": "kin",
+    "to": "M.five_point_pell_law"
    }
   ],
   "evidence": [
@@ -4501,6 +4656,36 @@
     "commit": "96c2ad02",
     "date": "2026-10-11",
     "file": "notes/MOD_FOLD_PLANE_20261011.md"
+   },
+   {
+    "anchor": "**`v(M) = 2n + 28 + 2·dl + 2d`.**",
+    "commit": "344f942f",
+    "date": "2026-10-11",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "where `O_a`, `O_b` are these two true five-point certificates times hole factors",
+    "commit": "344f942f",
+    "date": "2026-10-11",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "`C = δ²·(x̄_a x̄_b η_aη_b)²·(q₁⁽⁵⁾)²`",
+    "commit": "7d081d92",
+    "date": "2026-10-11",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "**`C` is a perfect square as a polynomial in the configuration**",
+    "commit": "1f6bad64",
+    "date": "2026-10-11",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "**`μ = n/2 + 3·dl + 2d − E(folded)`**",
+    "commit": "344f942f",
+    "date": "2026-10-11",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
    }
   ],
   "read_depth": "NOTE",
@@ -4780,6 +4965,12 @@
     "commit": "52b15676",
     "date": "2026-10-11",
     "file": "notes/MOD_FOLD_PLANE_20261011.md"
+   },
+   {
+    "anchor": "**`v(G) = min(n + c, d)` when `c = c′` (off the tie `d = n + c`);",
+    "commit": "420e488c",
+    "date": "2026-10-13",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
    }
   ],
   "read_depth": "NOTE",
@@ -5016,6 +5207,18 @@
     "commit": "208e7eb8",
     "date": "2026-10-12",
     "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "`G(S) = Σ_{I ⊆ P} Π_{j∉I} ε_j η(x_j⁴) · D_I G(r ∪ P_I)`",
+    "commit": "d8ef8973",
+    "date": "2026-10-11",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "`G(X) = ε·Π_j η(x_j⁴)·G(rest) + E`",
+    "commit": "27c32465",
+    "date": "2026-10-11",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
    }
   ],
   "read_depth": "NOTE",
@@ -6134,6 +6337,12 @@
     "commit": "61f059c7",
     "date": "2026-10-11",
     "file": "notes/MOD_FOLD_PLANE_20261011.md"
+   },
+   {
+    "anchor": "`S = Vand(r ∪ P_a) + Vand(r ∪ P_b) + M`",
+    "commit": "6e5e88b3",
+    "date": "2026-10-11",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
    }
   ],
   "read_depth": "NOTE",
@@ -6672,6 +6881,12 @@
     "commit": "61346d12",
     "date": "2026-10-11",
     "file": "notes/MOD_FOLD_PLANE_20261011.md"
+   },
+   {
+    "anchor": "**`E(B) = |B|² log₂M + Σ_{f≠0}(v₂(f) − 1)|1̂_B(f)|²`**",
+    "commit": "adc03d2b",
+    "date": "2026-10-11",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
    }
   ],
   "read_depth": "NOTE",
@@ -6796,7 +7011,7 @@
   "holds_in": [
    "G.smooth"
   ],
-  "holds_when": "the mod-4 congruence is [P] for every configuration (M28); the depth identity is [T] on two-pair seeds; where it holds the fold conserves the excess exactly (no hidden half turn per fold) and the two-pair lift part is a characteristic-2 computation in which a lift is x -> x(1 + pi^n); exceptions: 8 class sets of the section-110 orbit at the lifts where u reaches n + 4",
+  "holds_when": "the mod-4 congruence is [P] for every configuration (M28); the depth identity is [T] on two-pair seeds; where it holds the fold conserves the excess exactly (no hidden half turn per fold) and the two-pair lift part is a characteristic-2 computation in which a lift is x -> x(1 + pi^n); exceptions: 8 class sets of the section-110 orbit at the lifts where u reaches n + 4 Framework section 194 (2026-10-11): G = i^N W, W = q~_2(eta) q_1^-(y) - q_1(eta) q~_2^-(y) a Wronskian of the cosine Pell vector against the shifted one (y = eta - 2 xbar) [P]; the depth identity exact on 11,432 of 11,440 class sets at 64 (the 8 exceptions the section-110 orbit; the first version overclaimed, corrected in a22164a5), on 1000 two-pair seeds at 64, 128, on 400 + 80 random seven-point sets at 128 / 256, 400 + 150 nine-point sets, 198 of 200 eleven-point sets (exceptions with four quarter-turn pairs); excluded at antipodal pairs (newborn losses). The twisted model of sections 174-179 is exact iff delta < n.",
   "kind": "IDENTITY",
   "payoff": "Converts the lift part of two-pair seeds into a characteristic-2 statement and shows the fold conserves the excess.",
   "provenance": [
@@ -6811,6 +7026,30 @@
     "commit": "96c2ad02",
     "date": "2026-10-11",
     "file": "notes/MOD_FOLD_PLANE_20261011.md"
+   },
+   {
+    "anchor": "**`v(G) = n + ord D(q₁q₂)`**, where `D(q₁q₂) = A + B`",
+    "commit": "ab76451d",
+    "date": "2026-10-11",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "`G = i^N·W`, a Wronskian of the cosine Pell vector against the shifted one",
+    "commit": "7770dc09",
+    "date": "2026-10-11",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "**the carry-free certificate is the derivative of the cosine Pell product `q₁q₂` along the conjugate points**",
+    "commit": "8081cea2",
+    "date": "2026-10-11",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "So the certificate's leading digit is the one-carry term, and off equality everything about it",
+    "commit": "5049da6f",
+    "date": "2026-10-11",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
    }
   ],
   "read_depth": "NOTE",
@@ -6935,6 +7174,12 @@
     "commit": "cd6d294b",
     "date": "2026-10-11",
     "file": "notes/MOD_FOLD_PLANE_20261011.md"
+   },
+   {
+    "anchor": "**`γ* = −x·(1 + ρ)/(1 − ρ)`, `ρ = e(−x)/e(x)`,**",
+    "commit": "79fe9532",
+    "date": "2026-10-11",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
    }
   ],
   "read_depth": "NOTE",

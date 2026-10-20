@@ -26,6 +26,12 @@
     "commit": "3e1d22f5",
     "date": "2026-10-14",
     "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "**Identification** `[P]`. `e_j(T) = Σ_I ζ^{ΣI}` with `ζ = 1 + π`:",
+    "commit": "b369bcb0",
+    "date": "2026-10-14",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
    }
   ],
   "read_depth": "NOTE",

@@ -127,6 +127,12 @@
     "commit": "7a981e7f",
     "date": "2026-10-11",
     "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "`ord_T a_i = i` exactly: for bare points `a_i = T^i`, and for cosines §154 claim 3.",
+    "commit": "6a9cd91e",
+    "date": "2026-10-11",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
    }
   ],
   "read_depth": "NOTE",
@@ -1745,6 +1751,11 @@
     "fence": "B5 narrowed (U) to N <= 9; (U_lin) is its surviving form for every N",
     "kind": "kin",
     "to": "M.lemma_U_unit_bound"
+   },
+   {
+    "fence": "the lift part lives on even ties only; on odd ties u = 0 at every lift",
+    "kind": "kin",
+    "to": "M.odd_tie_law"
    }
   ],
   "evidence": [
@@ -1789,6 +1800,12 @@
     "commit": "57e188a5",
     "date": "2026-10-12",
     "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "Link (U) as stated, `u ≤ n + 4`, holds for `N ≤ 9` only",
+    "commit": "015e443b",
+    "date": "2026-10-12",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
    }
   ],
   "read_depth": "NOTE",
@@ -2131,6 +2148,12 @@
     "commit": "6895dda0",
     "date": "2026-10-12",
     "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "- **dominated**: some one-pair value strictly dominates, `v(G − h₀) > v(h₀)`, so `G ≠ 0` and `v(G) = v(h₀)`.",
+    "commit": "40919076",
+    "date": "2026-10-11",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
    }
   ],
   "read_depth": "NOTE",
@@ -2478,6 +2501,36 @@
     "commit": "e5d7715b",
     "date": "2026-10-11",
     "file": "notes/KUMMER_TRACE_POINT_FORM_20261011.md"
+   },
+   {
+    "anchor": "**`skeleton ≤ W(A) − 4`**,",
+    "commit": "0a4cdffb",
+    "date": "2026-10-11",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "`x^k = ∏_{b ∈ bits(k)} (1 + π^{2^b}) = Σ_{s ⊆ k} π^s` (Lucas)",
+    "commit": "0a4cdffb",
+    "date": "2026-10-11",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "At `256`, all `34 220` class sets through the top ball `{0, 16, 32, 48}` have `skT ∈ {32, 40, 44, 47}`",
+    "commit": "bf7780ca",
+    "date": "2026-10-11",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "| class sets | 3584 | 1536 | 3456 | 1344 | 560 | 512 | 448 |",
+    "commit": "1151d0a8",
+    "date": "2026-10-11",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "Conjecture `[C]`: `skeleton ≤ max(4w(A) − 4, n/2 − 8)`.",
+    "commit": "1151d0a8",
+    "date": "2026-10-11",
+    "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
    }
   ],
   "read_depth": "NOTE",
