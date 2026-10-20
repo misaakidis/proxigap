@@ -1,3 +1,23 @@
+## 2026-10-20 (late, session proxigap-05) — §178 banked; the Klein-four-group family is a product torsion coset; the strong-clause reduction's lemmas proved
+
+**Read first:** `notes/DIRECTION_FIVE_STATEMENTS_20261020.md` Statement 4 (`\lemBilinear`, `\lemRatio`, `\lemScalar`, the (β₁) test, the slice
+lemma with one class condition, "Conjecture A tested") and Statement 5 (lane C's prime sweeps), then round note §178 (harness `o026um`).
+**Banked:** §178 — height lemma; `E_fam` at `(256, 2)` of density `≤ 2^{−35.9}` with the exact per-octave form; the `(256, 3)` transfer at all
+but `2^{−91.5}` of admissible primes given the characteristic-zero count, with **proved** house bounds (replaces `2^{−81.2}`); `E_lin` stays `[D]`.
+**Proved (direction note):** the bilinear form of Flanders' theorem (common image / common kernel / separable), so the frozen-factor lemma is
+closed; on each torsion coset the bad challenge is one linear-fractional function of `e(T)`; the antipodal-scalar lemma: an antipodally
+closed part enters the window only through `q(y), q_0, q_m`, so the class congruence is the linear hyperplane `q_m = κ^m q_0` and the
+Klein-four-group family on the level-2 line is **one product coset per even size** (lane G: rank 1 at all random non-torsion points of the
+charged hyperplane at `N = 16, 32`, rank 2 off it, odd sizes empty) — `A_spor′` holds outright for it; the slice lemma with one class condition
+(`N/2 ≥ 2m + 2d`); the list version of the pull-back lemma. **Lane results:** Conjecture A survives at `N = 16` on all 349 440 sparse lines
+and both margins, zero sets all torsion cosets read on cores, the margin-2 two-term line's zero set exactly the charge coset with 448
+challenges (lane T); Conjecture B's zero count equals the characteristic-zero count at every prime above the height at `N = 16, 32`, the
+exceptional primes exactly the norm divisors (lane C); `(64, 32, 3)`: certificates `3 865 732 032 = 2^{31.85}` exact, distinct count bracketed
+`[2^{29.6}, 2^{31.85}]`, final count still running (lane X); `f₂(32, ½) = 5 992 353` per class. **Withdrawn:** my "mixed types add no
+challenges" and the homogeneity argument for frozen cosets (both in the note with `[X]`). **Next:** read lane X's count and settle `8193`;
+general lines: Conjecture A′ (peer's (M1), (M2), sporadic count) — the mechanism to generalise is `\lemScalar` (which syndrome shapes make a
+subgroup part act by scalars); Lean agreement-131 arm. Next free: round note §180, harness letter `uo`. The prize is not proved.
+
 ## 2026-10-20 (night, session f8) — Conjectures A and B strategy note; §179 banked; owed items
 
 **Read first:** `notes/CONJECTURES_A_B_STRATEGY_20261020.md` (B with the random term `|X|/p^{a−1} + C√|X|`, six forms, refutation regimes,

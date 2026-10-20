@@ -318,9 +318,14 @@ applies with `W₂^{(c)} = {q_m = κ^m q_0}` and lands in case (i). **Test (lane
 has rank 1, every other charge rank 2 (12, 18 090, all), 20 of 20 random non-torsion `(p, q) ∈ W₁ × W₂^{(c)}` rank 1, 20 of 20 random
 `(p, q) ∈ W₁ × W₂` rank 2 (one accident modulo 97); odd `m` is empty on this line (no charge gives rank 1 for `m = 1, 3`). So the Klein-four-group
 family on this line is **one product coset per even `m`**, at most `t/4` of them, each of positive dimension — `A_spor′` holds for it outright,
-and the strong clause on this line reduces to the span and slice lemmas (the slice lemma with one class condition: fix all roots but one of the
-charged part, the last being determined by the product, a Laurent polynomial of degree `≤ 2d` per free root, so `N/2 ≥ m + 2d` suffices `[D]`),
-Flanders–Atkinson and `\lemBilinear`, all proved. If instead `ℓ`
+and the strong clause on this line reduces to the span and slice lemmas, Flanders–Atkinson and `\lemBilinear`, all proved. *Slice lemma
+with one class condition `[P]`:* let `f` be a polynomial in `e_1, …, e_{m−1}` of the squares `θ_i = x_i²`, of degree `≤ d` in each root, vanishing
+on every `m`-subset of `μ_{N/2}` with `Πθ_i = c`. Substituting `θ_m = c/(θ_1⋯θ_{m−1})` makes `f` a Laurent polynomial of degree in `[−d, d]` in
+each free root; for fixed admissible `θ_2, …, θ_{m−1}` the admissible values of `θ_1` (distinct from the others and making `θ_m` distinct from
+all) number `≥ N/2 − 2m + 1`, so if **`N/2 ≥ 2m + 2d`** the polynomial `θ_1^d f` of degree `≤ 2d` has more zeros than its degree and vanishes
+identically; inducting over the free roots, `f` vanishes on the whole charged subtorus `{Πθ_i = c}`, whose image under `e` is Zariski-dense in
+the affine hyperplane `{e_m = c}`. For window quadrics `d = 2`, so every charged coset with `m ≤ N/4 − 2` antipodal pairs is covered — the
+extreme sizes it misses have a symmetric part of bounded dimension and do not carry the count. If instead `ℓ`
 were supported on one end only, no charge would arise and the family would be the full product `H₁ × H₂` (`c′` free). The lemma is general:
 on any line of this syndrome shape, antipodally closed parts enter the window only through the three scalars `q(y)`, `q_0`, `q_m`.
 
