@@ -308,8 +308,18 @@ norm bound, which holds from a margin `a_cert(n, b) ≈ n·log₂(n/2)/(2b)`). (
 Markov over the primes in a window bounds the excess zeros for all but a fraction `≈ 2^{−(b−λ)+(first moment)}` of admissible primes
 (`M.mass_theorem_horizon_average`) — per line, hence evidence only.
 
-> **Conjecture B (reduction).** For every `(N, a)` and every line of Conjecture A's strong form, the excess zeros modulo `𝔭_p` number at most
-> `√|X|`, `X` the set of all error sets of the entry, for every `p ∉ E(N, a)` with `E` explicit. **Conjecture B′ (multiplicativity):** on an orbit
+> **Conjecture B (reduction), parametric form with the random term** (peer session f8; the `√|X|` form is its case `p ≈ |X|`, `a = 2`, and is
+> false at small `p` without the random term): for every `(N, a)` and every line of Conjecture A's strong form,
+> `#{T ∈ X : D(T) ≡ 0 (mod 𝔭_p)} ≤ |Z₀| + |X|/p^{a−1} + C·√|X|` for every `p ∉ E(N, a)` with `E` explicit. Equivalent or neighbouring forms:
+> square-root cancellation of `Σ_T ψ(D(T))`, `ψ ≠ 1` (sufficient); collisions `≤ K(|X|²/p + |X|)`, i.e. the window minor is a condenser losing
+> `≤ b/2` bits of min-entropy; no degree-one prime of norm `≥ 2^b` divides more than `√|X|` of the nonzero `{D(T)}`; equidistribution of the
+> `F_p`-points of `{D = 0} ⊂ G_m^t` in the cosets of `μ_N^t` — a subgroup of index `≫ √p` per coordinate, so Weil–Deligne is vacuous and only
+> sum-product applies at `p^{−ε}` against the `2^{−126}` needed (the sharpest statement of the difficulty); the coding form: the
+> `(k+2)`-dimensional code `C + ⟨u, w⟩` has no more weight-`t` words than structured ones plus `C(N, t)/p^{a−1}`. Proof levels: all primes but a
+> density set (Markov, done); B′ on orbit families (non-vanishing only, not distinctness); a named prime (must beat Weil in the small-subgroup
+> regime — one mechanism-level idea: an aliasing lemma for the second moment, bounding the characters `a` for which `a·D` is well approximated
+> by a function constant on cosets of a sublattice, by geometry of numbers; unproved). Cheap untested regimes at conductor 32: the collision
+> statistic `K(p) = Coll·p/|X|²` over all admissible `p`; small-`ω` primes dividing `Φ_N(y)` for `y` below the height (the digital regime). **Conjecture B′ (multiplicativity):** on an orbit
 > family the minors factor over the orbits into local factors of bounded height (prototype: a coset of a rotation subgroup gives a product of
 > `q`-integers with 2-power norm, fold-clock §80; the margin-5 even family's values are products of cyclotomic units), so a minor lies in
 > `𝔭_p` only when one of finitely many small algebraic integers does, and `E` is a finite explicit list. **Conjecture G (genericity, the
