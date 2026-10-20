@@ -242,10 +242,10 @@ and the latter is a linear symmetry of every syndrome in `Π` *up to the directi
 κ-palindromic, the syndromes of `Π` are κ-anti-self-reciprocal modulo `ℓ` — the lines that evaluate the polyphase components at a point, with
 `ℓ` the direction of `R(w)`. **For a mixed-type coset the step as written fails:** the λ-image of `σ_Σ ⋆ q_A(x²)` has Zariski closure the
 product variety `{p ⋆ q}`, not its linear span, and a quadric vanishing on a variety need not vanish on its span (`xy` on the two axes);
-`\lemRowId` could use the span because row-killing is linear in `λ`, the rank condition is quadratic. The fix: freeze `q` (then
-`p ↦ L_{p⋆q}|_Π` is linear), apply the rank-`≤ 1` theorem for each `q` to get `ℓ_q` or a kernel `v_q`, and control the dependence of `ℓ_q` on `q`
-over the Zariski-dense set of `q` — where the step-2 geometric law should enter; **a lemma to prove, `[D]`**. Hence
-**strong clause ⟸ Laurent + `A_pos` + `A_spor′` + span lemma + the rank-`≤ 1` space theorem (+ the frozen-factor lemma for mixed types)**:
+`\lemRowId` could use the span because row-killing is linear in `λ`, the rank condition is quadratic. The fix is the bilinear form of
+Flanders' theorem, proved below (`\lemBilinear`), which adds exactly one alternative — a *separable* structure — and that alternative
+does not enlarge the challenge count. Hence
+**strong clause ⟸ Laurent + `A_pos` + `A_spor′` + span lemma + the rank-`≤ 1` space theorem + `\lemBilinear`**, the last three proved:
 the "exponentially many but sparse" gap is closed by the dimension count, and the old L1 is no longer a separate statement. **Checks done
 (lane G) `[T]`:** at `N = 16, 32`, for `κ ∈ {ζ, ζ²}` and `t ∈ {6, 8, 10}`, three primes `≡ 1 (mod N)`, the λ-images of the κ-symmetric sets span
 exactly `V_{κ,μ}` per class (dimensions `t/2 + 1` and `t/2`; one class when κ is not a square, two classes with `V₊ ⊕ V₋ = F^{t+1}` when it is),
@@ -256,6 +256,72 @@ row identically zero, for all sets and both conductors; and the rank-one identit
 not only at the torsion points. So on this line (5) is the first Flanders alternative with a field-free `ℓ`, and the row identity is a property
 of the syndrome of `u` alone (`\lemRowId`), independent of the hole. Spanning is not Zariski density; density follows from the triangularity
 `λ_i = (−1)^i e_i(s) + lower` in the trace variables with the slice lemma, `N/2 ≥ t/2 + 2`.
+
+*`\lemBilinear` — the frozen-factor lemma `[P]` ⟨any infinite field `F`; applied over `Q(ζ_N)`, never over `F_p` directly⟩.* Let `W₁, W₂, U, V` be
+`F`-vector spaces and `B : W₁ × W₂ → Hom(U, V)` bilinear with `rank B(p, q) ≤ 1` for all `(p, q)` (a closed condition, so it suffices on a
+Zariski-dense subset of `W₁ × W₂`; and since the `2 × 2` minors are homogeneous in each argument, it suffices on `W₁ × A₂` for an affine
+subspace `A₂` not through `0`, the condition then holding on `W₁ × span(A₂)`). Then one of: **(i)** a common image line `ℓ ⊂ V` with
+`im B(p, q) ⊂ ℓ` for all `p, q`; **(ii)** a common kernel hyperplane `K ⊂ U` with `B(p, q)K = 0` for all `p, q`; **(iii)** a separable form
+`B(p, q) = ℓ(q) ⊗ ω(p)` with `ℓ : W₂ → V` and `ω : W₁ → U*` linear, or the same with the roles of `p` and `q` exchanged. In cases (i) and (ii)
+the *linear span* of `B(W₁ × W₂)` consists of rank-`≤ 1` maps; in case (iii) it does not (the product `xy` on the two axes). *Proof.* For fixed
+`q` the set `S_q = {B(p, q) : p ∈ W₁}` is a linear space of rank-`≤ 1` maps, so by Flanders–Atkinson it has a common image line `ℓ_q` or a
+common kernel hyperplane; let `Q_I`, `Q_K ⊂ W₂` be the sets of `q` of each kind. Both are Zariski-closed (`q ∈ Q_I` iff the linear map
+`W₁ ⊗ U → V`, `p ⊗ u ↦ B(p, q)u`, which depends linearly on `q`, has rank `≤ 1`; dually for `Q_K`), and `Q_I ∪ Q_K = W₂` is irreducible, so one of
+them is all of `W₂`; likewise `P_I` or `P_K` is all of `W₁`. If `Q_I = W₂` and `P_I = W₁`: on the open set `O = {B(p, q) ≠ 0}` we have
+`ℓ_q = im B(p, q) = ℓ_p`; a function on an open subset of a product that depends only on `q` and only on `p` is constant (connect any two
+points through a common `q′` in the intersection of their nonempty open fibres), hence (i). If `Q_K = W₂` and `P_K = W₁`: the same argument on
+the kernels gives (ii). If `Q_I = W₂` and `P_K = W₁`: for each `q`, `B(p, q) = ℓ̂_q ⊗ ω_q(p)` with `ω_q : W₁ → U*` linear, and `ker ω_q(p) = K_p` is
+independent of `q` whenever `ω_q(p) ≠ 0`. If some `ω_{q₀}` has rank `≥ 2`, then every `ω_q` is a scalar multiple `s(q)·ω_{q₀}` (two linear maps
+to `U*` that are pointwise proportional on a dense set, one of rank `≥ 2`, are proportional: compare on `p, p′, p + p′` with independent
+images), so `B(p, q) = (s(q)ℓ̂_q) ⊗ ω_{q₀}(p)`, and `q ↦ s(q)ℓ̂_q` is linear because `B(p, ·)` is; this is (iii). If every `ω_q` has rank `≤ 1`,
+`ω_q(p) = f_q(p)·ω̂^{(q)}` and `K_p = ker ω̂^{(q)}` on the dense set `f_q ≠ 0`, so all `ω̂^{(q)}` share one kernel `K`, killed by every
+`B(p, q)`: (ii). The case `Q_K = W₂`, `P_I = W₁` is symmetric. ∎
+
+*Use in the reduction (as corrected by lane R).* The torsion-coset families of the zero set are of two shapes, and the lemma covers
+only the first. **(α) Product cosets:** `σ_T = p·q` with `(p, q)` ranging over the torsion points of a product `H₁ × H₂` of positive-dimensional
+subtori whose image is Zariski-dense in `W₁ × W₂` (κ-palindromic space × `F[x^M]_{≤ t₂}`, density of each factor by the slice lemma at
+`N/2 ≥ t₁/2 + 2` and `N/M ≥ t₂/M + 2`, disjointness of the parts removing a proper closed subset) — *provided the identity holds on the whole
+product*, i.e. the coset `H₁ × H₂ ⊂ V_Π`. Then `\lemBilinear` applies to `B(p, q) = L_{pq}|_Π`: (i) the common image direction of the pure
+case; (ii) one fixed bad challenge; (iii) the separable form, image from one factor and kernel from the other. **(β) Charged unions, which is
+what the Klein-four-group family is:** a union over coset parts `A` (unions of antipodal pairs) *satisfying the class congruence* of the pure
+reflection cosets `{A} × {κ-symmetric sets on the complement of A}`. Here the coset part is frozen — a 0-dimensional factor — and the
+congruence selects *which* `A` occur; the identity does **not** hold on the product torus (if it held on the affine slice `{e_{|A|}(A) = c}`,
+homogeneity would extend it to every `A`, against the computed count, which is `1/N` of the pattern sets), so the family is not one
+product coset but exponentially many pure cosets, one per admissible `A`, each of dimension `(t − |A|)/2` and each contained in `V_Π`
+(ordinary Flanders–Atkinson in `p` for fixed `q_A`, the span lemma giving density in `p`). This is consistent with `A_pos` (each coset is of
+pair type on a sub-domain) and with `A_spor′` (the cosets have dimension linear in `N`), and it locates the torsion-specific content of
+Conjecture A precisely: **the selection of the frozen parts by the class congruence** — the pattern list and the charge — not the identity
+on each coset. The margin-2 two-term line is the extreme case with `H₂` trivial (lane T, below): its zero set is exactly the charge coset
+`{T : e_t(T) = ∓ε}`, coset type with `M = 1`.
+
+*`\lemRatio` — on each torsion coset of the zero set the bad challenge is one linear-fractional function of the error-locator coefficients
+`[P]`.* Write `Π = {v₀ + γv₁}` (challenge `γ` in the affine coordinate of the line). On a coset whose λ-image is dense in a linear space `W`,
+Flanders–Atkinson gives either one constant challenge (kernel type) or `L_λ|_Π = ℓ ⊗ φ_λ` with `φ_λ ∈ Π*` linear in `λ` (image type), and then
+the killed challenge is `γ(T) = −φ_{λ(T)}(v₀)/φ_{λ(T)}(v₁)` wherever `φ_{λ(T)}(v₁) ≠ 0` (otherwise the challenge is the point at infinity of the
+line and `T` carries no bad `γ`): the ratio of two fixed linear forms in `λ(T) = (coefficients of σ_T)`, i.e. in `e(T)`. On a product coset the
+forms are bilinear in `(p, q)`, hence linear in `λ(T) = p·q`; in the separable case they depend on one factor only. On a charged union (β) the
+forms `(A_A, B_A)` depend on the frozen part `A`. Consequently the number of bad challenges of a line is `Σ_{cosets} #{distinct values of
+A(e(T))/B(e(T))}`, so **the characteristic-zero distinct count `|V|` of Statement 5 and the collision condition of Conjecture B
+(`A(e(T))B(e(T′)) − A(e(T′))B(e(T)) ∈ 𝔭_p`) are statements about finitely many linear-fractional functions fixed by the line** — `\lemSubgroup`'s
+ratio of two `e_m(T^M)`, the margin-2 value `γ = ∓1/(εe₁(T))` and the Klein-four-group ratio at margin 3 are the computed instances. `[X]` An
+earlier consequence "(b): mixed types never raise the challenge count above the pure types" is withdrawn: it applied only to product cosets of
+shape (α), and read on the Klein-four-group family (shape β) it would cap the challenges near `2^{N/2}` against the computed `2^{0.56N}`.
+
+**Conjecture A tested (lane T) `[T]`.** Formulation checked against the certificate engine (the `(16, 8, 3)` structured line: 138 certificates,
+26 challenges, Plücker-sum form = rank form). At `N = 16`: all 28 monomial lines at `a = 2` (`|Z₀| ∈ {0, 56, 296, 392}`, the maximum decomposing
+exactly as 56 antipodal + 240 `μ₄`-coset-plus-two-singles + 96 reflection quadruples, 40 challenges) and at `a = 3` (`|Z₀| ∈ {0, 48}`, one
+`μ₄`-coset plus one single, 4 challenges); **all 349 440 sparse decomposable lines** at `a = 2` and `a = 3`; 1 000 random dense lines (no zeros);
+and the structured line at `N = 16, 32` (138 / 26 and 55 310 / 6 271, with exact error supports — cores — 28 and 9 824, all of Klein-four-group
+profile, every other certificate a padded core with a removable point, `\lemOnePoint`): **no zero set outside the torsion-coset types read on
+cores, no sporadic zero, no excess zero at either prime.** The one line beating the monomial maximum at `a = 2` is the two-term line
+`(e₇ | e₀ + εe₆)`, i.e. `(x^k | x^{k+1} + εx^{N−1})`: 504 sets and **448 challenges** (against 40), zero set exactly `{T : Π_{x∈T}x = ∓ε}` `[P]`
+(window `(0, ±1)` over `(±e_t ± ε, ±εe₁)`, `γ = ∓1/(εe₁(T))`), a codimension-one torsion coset with trivial subgroup and one charge; 256 of its
+504 sets fall outside the pair / coset / κ / mixed *pattern* lists, so the strong form's list must include the charge-only coset, which is a
+torsion coset all the same. At `a = 3` the maximum over sparse lines is 78 sets with **one** challenge (padded stars of 4-point cores).
+`N = 32` monomial sweep at `a = 2` unfinished. Verdict: Conjecture A survives at `N ≤ 16` for every sparse line and at `N = 32` on the structured
+line, in the form *patterns + charge, read on cores and challenges*; the set count of the margin-2 charge coset is `≈ C(N, t)/N`, its challenge
+count is the distinct-value count of `e₁` on it (`≤ 3^{N/2}`, the antipodal-pair bound), which is why `f₂(N, ρ)` and not the set count enters
+the table.
 
 *`\lemRowId` — row identities are symmetries of the word's syndrome (A2); two cases proved, one family complete.* With `û` the DFT of `u`
 and `σ_T = Σ_i λ_ix^i`, the key equation gives the rows `R_j(u;T) = Σ_{i=0}^{t} λ_i(T)·û_{j+i}`, `j = k, …, k + a − 1`; a row is **killed on a family
@@ -300,9 +366,13 @@ are **algebraic integers**; a genuine ratio occurs only at `a = 3` in the pinned
 product over a dipole sum over the mirror sheets — and the family lives entirely there; heights: house `≤ 2^{23}` sampled, worst `2^{63}`, i.e.
 3 to 36 primes per pair (an earlier "`≈ 118`" used the minor height `2^{117}` retracted in framework §403). Pairwise transfer is vacuous
 (`2^{290}` pair–prime incidences against `2^{229}` admissible primes), but the **Markov form of the height lemma** (any family of bounded-house
-ratios) gives: outside a fraction `2^{−81.2}` of the primes `p ≡ 1 (mod 2^{20})` in the octave, at least half of the characteristic-zero values stay
-distinct modulo `𝔭_p`. So, **conditional only on the characteristic-zero distinct count `|V| ≥ 2^{128}` at `(256, 3)`, the entry is attacked at
-all but a `2^{−81}` fraction of admissible primes `[P | count]`; at `r` itself `[D]`** (birthday: `≈ 2^{30}` collisions expected, harmless, but no
+ratios) gives — round note §178, harness `o026um`, with **proved** house bounds (chord-product numerator `≤ 2^{t′}`, dipole-sum denominator
+`≤ t′`, `t′ = 126`, so a cross term `α_iβ_j − α_jβ_i` has house `≤ 2^{133.98}`, norm `≤ 2^{17150}`, and lies in at most 68 prime ideals of norm
+`≥ 2^{252}`; a prime at which fewer than half of `2^{128}` chosen values stay distinct has `≥ 2^{127}` colliding pairs; Markov over the
+`2^{225.55}` admissible primes of the octave): outside a fraction `2^{−91.5}` of the primes `p ≡ 1 (mod 2^{20})` in the octave `[2^{252}, 2^{253})`,
+at least half of any `2^{128}` characteristic-zero values stay distinct modulo `𝔭_p` (an earlier `2^{−81.2}` rested on a sampled house bound).
+So, **conditional only on the characteristic-zero distinct count `|V| ≥ 2^{128}` at `(256, 3)`, the entry is attacked at
+all but a `2^{−91.5}` fraction of admissible primes `[P | count]`; at `r` itself `[D]`** (birthday: `≈ 2^{30}` collisions expected, harmless, but no
 feasible certificate: the dipole box is `5^{128}·256 = 2^{305} > r`, any subfamily above `√r` collides, the largest single fibre is `≈ 2^{108}`).
 `[X]` An earlier suggestion that a unit-product subfamily would be certifiable "by multiplicity vectors with no exceptional prime" is
 retracted: a unit never lies in `𝔭_p`, so **non-vanishing** of unit-type values needs no exceptional prime (the remark on the even family in
@@ -325,9 +395,20 @@ Markov over the primes in a window bounds the excess zeros for all but a fractio
 > `(k+2)`-dimensional code `C + ⟨u, w⟩` has no more weight-`t` words than structured ones plus `C(N, t)/p^{a−1}`. Proof levels: all primes but a
 > density set (Markov, done); B′ on orbit families (non-vanishing only, not distinctness); a named prime (must beat Weil in the small-subgroup
 > regime — one mechanism-level idea: an aliasing lemma for the second moment, bounding the characters `a` for which `a·D` is well approximated
-> by a function constant on cosets of a sublattice, by geometry of numbers; unproved). Cheap untested regimes at conductor 32: the collision
-> statistic `K(p) = Coll·p/|X|²` over all admissible `p`; small-`ω` primes dividing `Φ_N(y)` for `y` below the height (the digital regime). **Conjecture B′ (multiplicativity):** on an orbit
-> family the minors factor over the orbits into local factors of bounded height (prototype: a coset of a rotation subgroup gives a product of
+> by a function constant on cosets of a sublattice, by geometry of numbers; unproved). Tested at conductors 16 and 32 (lane C) `[T]`: at
+> `N = 32`, margin 2, `t = 14`, `|X| = 471 435 600`, `√|X| = 21 713`, over 32 primes `≡ 1 (mod 32)` from `1.5·10^6` to `2·10^{18}`, the zero
+> count equals the characteristic-zero count `Z₀` at 26 of them (all primes `≥ 5.45·10^9`, smallest agreeing prime `94 437 281`), the largest
+> excess anywhere is `448` (at `p = 2 013 313`), every excess is a multiple of `32` (whole rotation orbits) and within Poisson of
+> `(|X| − Z₀)/p`; at `N = 16`, over all `18 597` primes `≡ 1 (mod 16)` up to `2·10^6` and all eight identifications of `ζ`, the primes with excess
+> zeros are **exactly** the primes dividing some norm `N(D(T))` (observed = predicted for all four minors; norms `≤ 19` bits), only `p = 17`
+> exceeds `√|X|`, and the exceptional-prime density of the signed-pair-sum collisions is `536/18 597 = 0.0288`, identical for all eight
+> identifications, with no short-vector signature in the prime ideal (`λ₁/GH` `1.373` exceptional vs `1.367` control). So the random term
+> is `0` at every prime above the height and the exceptional set is the finite list of norm divisors `[T]` at these conductors; untested:
+> `K(p)` as a function of `p`. **Conjecture B′ (multiplicativity):** on an orbit
+> family the minors factor over the orbits into local factors of bounded height (exact instance `[T]`, lane C: for `T = A ∪ {u, v}` with `A` a
+> union of antipodal pairs and `u, v` single points, two bases and two single pairs, all disjoint, satisfy
+> `D(A ∪ {u,v})·D(A′ ∪ {u′,v′}) = ±ζ^j·D(A′ ∪ {u,v})·D(A ∪ {u′,v′})` in `Z[ζ_N]`, all 150 quadruples at each of `N = 16, 32`, model and true
+> minors; the norms on that family have no odd prime above `10^6` in 598 sets at `N = 32`, against 149–168 of 200 random sets) (prototype: a coset of a rotation subgroup gives a product of
 > `q`-integers with 2-power norm, fold-clock §80; the margin-5 even family's values are products of cyclotomic units), so a minor lies in
 > `𝔭_p` only when one of finitely many small algebraic integers does, and `E` is a finite explicit list. **Conjecture G (genericity, the
 > statement left over if the induction of Statement 4 is run over `F_p` with the gap base certified by the ideal lattice's `λ₁`):** the
@@ -369,7 +450,7 @@ nothing field-free is known.
 | entry `(N, a)` | MCA lower bound | MCA upper bound | list lower bound |
 |---|---|---|---|
 | `(N, 1)` | trivial (`min(C(N, k+1), |F|)`) | — | antipodal unions, `C(N/2, ⌊(k+1)/2⌋)`-type (KKH26 C.7); product words one margin below the MCA frontier (O026 §175) |
-| `(N, 2)` | antipodal-pair family `f₂(N, ρ)` ⟦owed: closed form in `(N, ρ)`; at rate ½ `3^{N/2 − O(log N)}`, with a certified-distinct subfamily set by the box⟧, transfer for `p ∉ E_fam` | — | `≥` the same |
+| `(N, 2)` | antipodal-pair family `f₂(N, ρ)`: distinct values per sign class `449` at `N = 16`, `5 992 353 = 2^{22.51}` at `N = 32` `[T]`; `3^{N/2}/N ≤ f₂ ≤ (3^{N/2} + 1)/2 − 2^{N/2}` at rate ½ `[P]` (ratio to the upper bound `0.148 → 0.279`); general `ρ`: `f₂ ≤ Σ_{u ≡ y (2), u ≤ min(y, N−y)} C(N/2, u)2^u`, `y = (1−ρ)N − 2` `[D]`; transfer for `p ∉ E_fam` | — | `≥` the same |
 | `(N, 3)` | Klein-four-group family: coefficient of the orbit generating function ⟦owed at general `ρ`⟧ `[C]` beyond the measured domains; distinctness mod `𝔭_p` heuristic | partial strata only (coset-union, linear-type) | |
 | `(N, a ≥ 4)` | not examined | — | |
 | `δ ≤ δ_J(ρ)` | — | field-free (Johnson) | — |
@@ -409,10 +490,14 @@ nothing field-free is known.
 
 1. The orbit generating functions per margin with `ρ` as a parameter, derived from the row identities and verified at `N = 16, 32` (lane A,
    banked for `a ≤ 8` at rate ½ in round note §177); the closed form `f₂(N, ρ)` of the antipodal-pair family with its box, hence `E_fam(N, ρ, b)` (lane C).
-2. Conjecture A's refutation test at `N ≤ 64` in the explicit-constant form (lane T, running); Conjectures B/B′ across all primes `≡ 1 (mod N)`
-   up to `2·10^6` at `N = 16, 32` (lane C, running); the exact Klein-four-group count at `(64, 32, 3)` (lane X, running); the extension-graph
+2. Conjecture A's refutation test at `N ≤ 64` in the explicit-constant form (lane T: done at `N = 16` for all sparse lines, Statement 4; `N = 32` monomial sweep unfinished); Conjectures B/B′ across all primes `≡ 1 (mod N)`
+   up to `2·10^6` at `N = 16, 32` (lane C, done, Statement 5); the exact Klein-four-group count at `(64, 32, 3)` (lane X: the certificate
+   count is exact, `3 865 732 032 = 2^{31.85}`, with no non-certificate and no degenerate leaf, so pin sufficiency is exhaustive `[T]`; the
+   distinct count `|V|` is bracketed `2^{29.6} [M] ≤ |V| ≤ 2^{31.85} [T]`, final count pending; at `(32, 16, 3)` `1760` certificates, `1030`
+   distinct, `s = 1.71` `[T]`; the lower bound at `(128, 64, 3)` is now exact, `492.184·C₁ = 2^{68.521}` `[T]`; the verdict rule for `8193` is
+   `s(128) ≤ 2^{16.2}`); the extension-graph
    tabulation and the Newton-polytope test of `A_pos` at `N = 16` (peer lanes K, L).
-3. Bank: the height lemma and `E_fam`, `E_lin` with a harness; the list version of Statement 2; the DKT frontier row; Statement 3½ in its
+3. Bank: ~~the height lemma and `E_fam`~~ (done, §178, `o026um`; `E_lin` still `[D]`, its lists are not on file); the list version of Statement 2; the DKT frontier row; Statement 3½ in its
    MDS form; `\lemRowId`.
 4. A2 for `H = μ_M ⋊ ⟨reflection⟩`; then `A_pos` by the Newton-polytope criterion; `A_spor` by census at `N = 32`.
 
@@ -438,9 +523,9 @@ challenge is `m`-free. Regime (I). Units: `C₁ = C(127, 62) = 2^{123.13}`.
 | entry | `δ` | deployed margin | MCA lower bound | MCA upper bound | list lower bound | status |
 |---|---|---|---|---|---|---|
 | `(256, 2)` | `0.4922` | `8192` | `3^{82} = 2^{129.97}` (pull-back of the line `X^{129} + εX^{255}, X^{128}` on `μ_{256}`); `E_fam ∩ [2^{252}, 2^{256})` of density `≤ 2^{−35.9}` (`s = 84`, `Q = 330`, `64·log₂330 = 535.44` bits, two primes per box vector, `2^{192.57}` boxes); `r ∉ E(g₀)` certified | — | `≥` the same | **attacked** `[P]`; refutes `terminal-lean` T4 |
-| `(256, 3)` | `0.4883` | `12288` | Klein-four-group family **set count** `≥ 2^{143.08}/s` `[C]`; membership rule exact on 68 000 samples, no collisions, per-orbit law confirmed at `N = 128` `[M]`; exact count at `N = 64` running; **attacked at all but `2^{−81}` of admissible primes given the characteristic-zero count `[P \| count]`; at `r` `[D]`** (ratio values, no feasible certificate) | partial strata at the deployed margin: coset-union `2.03·C₁`, linear-type margin-2 incidences `≤ 11.42·C₁` for `p ≥ 2^{254.64}`, `p ∉ E_lin` (density `≤ 2^{−139}`) | | **decisive, open** |
+| `(256, 3)` | `0.4883` | `12288` | Klein-four-group family **set count** `≥ 2^{143.08}/s` `[C]`; membership rule exact on 68 000 samples, no collisions, per-orbit law confirmed at `N = 128` `[M]`; exact certificate count at `N = 64` `2^{31.85}` `[T]`, distinct count pending (`≥ 2^{29.6}` `[M]`), `s(32) = 1.71` `[T]`; **attacked at all but `2^{−91.5}` of admissible primes given the characteristic-zero count `[P \| count]` (§178, `o026um`); at `r` `[D]`** (ratio values, no feasible certificate) | partial strata at the deployed margin: coset-union `2.03·C₁`, linear-type incidences with two unpaired points (O026 "layer 2") `≤ 11.42·C₁` for `p ≥ 2^{254.64}`, `p ∉ E_lin` (density `≤ 2^{−139}`) | | **decisive, open** |
 | `(256, a ≥ 4)` | `≤ 0.484375` | `≥ 16384` | not examined | — | | open |
-| `(128, 3)` | `0.4766` | `24576` | `≈ 492·C₁(64) = 2^{68.52}` | — | | below allowance `[T]`/`[M]` |
+| `(128, 3)` | `0.4766` | `24576` | `492.184·C₁(64) = 2^{68.521}` exact lower bound `[T]` | — | | below allowance `[T]` |
 | `(512, 1)` | `0.498` | `2048` | trivial | — | `C(255, 128) = 2^{250.67}` | attacked (list) `[P]`; dominated by product words at margin 8191 |
 | `δ ≤ 0.2929` | Johnson | — | — | field-free | — | **upper bound** `[P]` |
 | `δ ≤ ≈ 0.31` | DKT first order | — | — | `a₁(½) = 0.6899`; scaled certificate: error `≈ 2^{−193}`, list `2^{30}` (lane I `[D]`) | — | **upper bound** (external) |
@@ -450,7 +535,7 @@ Reach of structured attacks at this instance (`c = 2a·h`, crossing with power-o
 `8192`; `a = 5`: `N* = 512` (at `256` the even family is `≈ 2^{98}`, 29 bits short), margin `10 240`, `δ = 0.4902`; `a = 6`: `512`, `12 288`;
 `a = 7, 8`: `1024`. **The window `[0.4842, 0.4883]` (unrounded lower end `½ − 2/126.857 = 0.48423`; the deepest 2-power entry inside is `(256, 4)` at
 `0.484375`) is conditional on every side:** its lower end on Conjectures A **and B** (through `c(a) ≤ 3.96` and the excess zeros) and the absence
-of a new row mechanism; its upper end on the `(256, 3)` attack — at all but `2^{−81}` of admissible primes given the characteristic-zero count
+of a new row mechanism; its upper end on the `(256, 3)` attack — at all but `2^{−91.5}` of admissible primes given the characteristic-zero count
 `[P | count]`, at `r` `[D]`; none of its endpoints is asserted by a harness. **Unconditional today:
 `0.31 ≤ δ*_mca < 0.4922`, and `0.31 ≤ δ*_list < 0.4922 + 2^{−20}` for every `m`.** Elias, size only: margin `4112`; KKH's list family after
 rounding: `2048`. Toy-protocol reading (ABF26 §6): at `δ = 0.4922`, `t = 131` queries and `≈ 90 KiB`; at Johnson `t = 257`, `≈ 177 KiB`.
