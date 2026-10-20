@@ -10,6 +10,8 @@ derived reading, `[X]` retracted. **The prize is not proved.**
 > citations). *Evening 2:* **the body is now parametric** in the code class, the rate `ρ`, the subgroup domain `N`, the agreement margin
 > `a`, the field size `b = log₂|F|`, and the target `ε* = 2^{−λ}`; every instance value lives only in §7. Two parametric formulas are
 > owed (marked ⟦owed⟧): the size of the margin-2 pairing family at general rate, and the Klein generating function at general rate.
+> *Evening 3:* canonical target `λ = b/2` and the two length regimes (§0); the maximal margin `a_max` (Statement 1); **Statement 3½**,
+> the one-point step (quadratic extension, degenerate locus, the inductive form of Conjecture A); the reach at `λ = b/2`.
 
 ---
 
@@ -20,6 +22,14 @@ domain `μ_N ⊂ F^×` of `N`-th roots of unity, `N` a power of two); the rate `
 `t = ⌈(1 − δ)N⌉` is the agreement, so that the radius is `δ = 1 − ρ − a/N` (the round note's "rung" convention, rung = gap + 1; NS1003
 §65 counts window length — spine §8); the field `F` with `b = log₂|F|`, assumed to contain `μ_N`; the target error `ε* = 2^{−λ}`, so that
 the **allowance** is `ε*|F| = 2^{b−λ}`; the interleaving `m`. The dihedral group of `μ_N` is `Dih_N`.
+
+**Canonical target.** `λ = b/2`, i.e. `ε* = |F|^{−1/2}` and allowance `√|F|`: the square-root scale on every side (birthday scale for
+collisions of challenge values, the Weil scale, the conjectured `√|X|` for excess zeros with `|X| ≈ |F|` at the horizon, and the paper's
+own `2^{−128}` against `|F| < 2^{256}`). `λ` is kept in the formulas; the parametric prize is the function `δ*(ρ, b)` at `λ = b/2`.
+
+**Regimes in the length.** For a fixed line every witness count is `≤ 2^n`, so if `b − λ ≥ n` the allowance exceeds every count and
+`δ* = 1 − ρ − 1/n` trivially. The problem is non-trivial only for **`n ≫ b`**, and there the threshold is a horizon statement: the
+crossing domain `N* ≈ (b − λ)/h` of Statement 5 is far smaller than `n`.
 
 **Quantities** (ABF26 Def. 4.3 and Def. 2.8), both counts:
 
@@ -42,7 +52,10 @@ concrete instance; outside this chain, to be treated separately. Everything belo
 
 `ε_mca(C, δ) = max_ℓ #bad(ℓ)/|F|`, no union bound, no square-root loss; on a line the bad challenges are distinct values, at most one per
 agreement set (`M.bridge_census_is_error`, `TerminalLean.MCA.mcaBadCount_le_ncard_witness`). Monotone in `δ`: bad at margin `a` ⇒ bad
-at every margin `≤ a` (`M.one_rung`). Interleaving leaves `ε_mca` unchanged (Jo26 Thm 4.7). For the list: with `L₀ := ⌊2^{b−λ}⌋ + 1`, a
+at every margin `≤ a` (`M.one_rung`); so each bad `γ` has a **maximal margin** `a_max(γ)` (the largest agreement of `u + γw` with a
+codeword, minus `k`, over agreement sets without correlated agreement) and **`Λ_mca(N, a) = #{γ : a_max(γ) ≥ a}`** — a column of the
+count table is the tail distribution of one integer-valued function on the bad set of the worst line. Interleaving leaves `ε_mca`
+unchanged (Jo26 Thm 4.7). For the list: with `L₀ := ⌊2^{b−λ}⌋ + 1`, a
 uniformly random projection `F^m → F` identifies two distinct interleaved codewords with probability `≤ 1/|F|`, so if `C(L₀, 2) < |F|` —
 i.e. **`b < 2λ + 1`** up to rounding — then `Λ_list(C^{≡m}) ≤ 2^{b−λ} ⟺ Λ_list(C) ≤ 2^{b−λ}` for every `m` (O026 §174(a)). Outside that range
 the interleaved list is a separate question (Lemma 2.10 of the paper).
@@ -82,6 +95,23 @@ about a fixed line are made in `Z[ζ_N]` and reduced; **the field enters only th
 `Z₀(line)` is field-independent; the **excess zeros** modulo `𝔭_p` are `Z(line) mod 𝔭_p ∖ Z₀(line)`. (For prime `N` and one-class lines
 `Z₀ = ∅` — Chebotarev; for `N = 2^k` a column shape admits exact zeros iff it is non-uniform across the cosets of some divisor —
 Alexeev–Cahill–Mixon 2012 Thm 9 `[D]` — and the shapes of margins `≥ 2` are such.)
+
+### Statement 3½ — the one-point step: the induction on the number of error points `[P]` for pull-back lines, `[D]` in general ⟨any field with `μ_N ⊂ F`⟩
+
+Adding one point `x` to an error set changes every elementary symmetric polynomial by `e_j(T₀ ∪ {x}) = e_j(T₀) + x·e_{j−1}(T₀)`, so each
+`2 × 2` minor of the window is a **quadratic in `x`**: `D(T₀ ∪ {x}) = D(T₀) + x·A(T₀) + x²·B(T₀)` with `A, B` minors of the core `T₀` one
+position over (fold-clock §76 `[P]`, e.g. `A = e₂² − e₄`, `B = e₁e₂ − e₃` for the horizon window). Hence, for a fixed core, either **at most two**
+points `x` extend it to a certificate, or `A(T₀) = B(T₀) = 0` and **every** point does — the **degenerate** cores. Counting the zero set at
+size `t` over cores of size `t − 1`:
+
+> `|Z₀|_t ≤ 2·#{non-degenerate cores} + N·#{degenerate cores}`, and the degeneracy conditions `A = B = 0` are conditions of the same
+> type on the core — so the recursion closes on itself: exponentially many certificates at size `t` require exponentially many
+> degenerate cores at size `t − 1`, and so on down.
+
+This is the induction that connects the margin to Statement 4: the degenerate locus is where the next equation holds identically,
+which is what a symmetry provides (§80: the antipodal unions are the degenerate locus of the pair step `D(T ∪ {x, −x}) = D(T) − x²e₃ + x⁴e₁`).
+Conjecture A in inductive form reads: *the degenerate cores at every size are patterned.* For general lines the same step holds
+with the Plücker combination of minors (each minor quadratic in `x`, hence the combination too) `[D]`.
 
 ### Statement 4 — the characteristic-zero zero set is orbit-patterned `[C]`, provable by one induction ⟨0⟩, parametric in `(N, a, ρ)`
 
@@ -140,7 +170,7 @@ limit exists; Conjecture A says it is a growth constant of an orbit generating f
 `N* = (b − λ)/h(a, ρ)`, rounded **up to a power of two**, and by Statement 2 attacks the deployed code at margin `a·n/N*`, i.e. radius
 
 > `δ_attack(a) = 1 − ρ − a/N*`, `N* = 2^{⌈log₂((b−λ)/h(a,ρ))⌉}`; without the rounding, `δ_attack(a) = 1 − ρ − c(a, ρ)/(b − λ)` with
-> **`c(a, ρ) := a·h(a, ρ)`**.
+> **`c(a, ρ) := a·h(a, ρ)`**; at the canonical target `λ = b/2`: **`δ_attack(a) = 1 − ρ − 2c(a, ρ)/b`**.
 
 The size-only (Elias) attack has `c = ρ`-independent `1·(…)`: it reaches margin `n/b` at `λ = b/2`, i.e. `c_Elias = ½` in this normalisation.
 The threshold is `δ* ≤ min_a δ_attack(a)`; whether `c(a, ρ)` grows with `a`, peaks, or saturates is the open parametric question.
@@ -207,6 +237,11 @@ lines cannot be averaged away. Restored by this note: the prime (→ `E`), the m
 one; two owed), the target (→ `λ`), the polynomial (→ the `2 × a` window per cell, general lines by Plücker), the stratification (→ `H`
 and the charge), the length (→ Statement 2 for attacks). Not restorable by writing: safety for all lines above `δ_1(ρ)` — that is
 Conjecture A's strong form.
+
+**The inductions the chain uses**, each general: in the margin (monotone; the tail of `a_max`, Statement 1); in the number of error
+points (the one-point quadratic step and its degenerate locus, Statement 3½); in the conductor (pull-back, Statement 2, attacks only);
+in the `(1 − ζ)`-adic level (Frenkel's descent, Statement 4); in the field size (only through the allowance, Statement 5, with the two
+length regimes of §0).
 
 ---
 
