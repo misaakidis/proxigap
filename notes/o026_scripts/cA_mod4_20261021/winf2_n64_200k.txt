@@ -1,0 +1,241 @@
+  (29,30) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  (27,30) k1=0 k2=0  non-antipodal folds passing mod 2: 442 / 200000
+  (25,30) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  (23,30) k1=0 k2=0  non-antipodal folds passing mod 2: 1666 / 200000
+  (21,30) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  (19,30) k1=0 k2=0  non-antipodal folds passing mod 2: 458 / 200000
+  (17,30) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  (15,30) k1=0 k2=0  non-antipodal folds passing mod 2: 9544 / 200000
+  (13,30) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  (11,30) k1=0 k2=0  non-antipodal folds passing mod 2: 454 / 200000
+  ( 9,30) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  ( 7,30) k1=0 k2=0  non-antipodal folds passing mod 2: 1737 / 200000
+  ( 5,30) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  ( 3,30) k1=0 k2=0  non-antipodal folds passing mod 2: 466 / 200000
+  ( 1,30) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  (28,29) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  (26,29) k1=0 k2=0  non-antipodal folds passing mod 2: 460 / 200000
+  (24,29) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  (22,29) k1=0 k2=0  non-antipodal folds passing mod 2: 1600 / 200000
+  (20,29) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  (18,29) k1=0 k2=0  non-antipodal folds passing mod 2: 473 / 200000
+  (16,29) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  (14,29) k1=0 k2=0  non-antipodal folds passing mod 2: 9164 / 200000
+  (12,29) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  (10,29) k1=0 k2=0  non-antipodal folds passing mod 2: 454 / 200000
+  ( 8,29) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  ( 6,29) k1=0 k2=0  non-antipodal folds passing mod 2: 1619 / 200000
+  ( 4,29) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  ( 2,29) k1=0 k2=0  non-antipodal folds passing mod 2: 427 / 200000
+  ( 0,29) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  (27,28) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  (25,28) k1=0 k2=0  non-antipodal folds passing mod 2: 437 / 200000
+  (23,28) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  (21,28) k1=0 k2=0  non-antipodal folds passing mod 2: 1614 / 200000
+  (19,28) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  (17,28) k1=0 k2=0  non-antipodal folds passing mod 2: 433 / 200000
+  (15,28) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  (13,28) k1=0 k2=0  non-antipodal folds passing mod 2: 9162 / 200000
+  (11,28) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  ( 9,28) k1=0 k2=0  non-antipodal folds passing mod 2: 447 / 200000
+  ( 7,28) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  ( 5,28) k1=0 k2=0  non-antipodal folds passing mod 2: 1587 / 200000
+  ( 3,28) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  ( 1,28) k1=0 k2=0  non-antipodal folds passing mod 2: 463 / 200000
+  (26,27) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  (24,27) k1=0 k2=0  non-antipodal folds passing mod 2: 440 / 200000
+  (22,27) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  (20,27) k1=0 k2=0  non-antipodal folds passing mod 2: 1707 / 200000
+  (18,27) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  (16,27) k1=0 k2=0  non-antipodal folds passing mod 2: 467 / 200000
+  (14,27) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  (12,27) k1=0 k2=0  non-antipodal folds passing mod 2: 9151 / 200000
+  (10,27) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  ( 8,27) k1=0 k2=0  non-antipodal folds passing mod 2: 462 / 200000
+  ( 6,27) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  ( 4,27) k1=0 k2=0  non-antipodal folds passing mod 2: 1604 / 200000
+  ( 2,27) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  ( 0,27) k1=0 k2=0  non-antipodal folds passing mod 2: 459 / 200000
+  (25,26) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  (23,26) k1=0 k2=0  non-antipodal folds passing mod 2: 450 / 200000
+  (21,26) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  (19,26) k1=0 k2=0  non-antipodal folds passing mod 2: 1680 / 200000
+  (17,26) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  (15,26) k1=0 k2=0  non-antipodal folds passing mod 2: 495 / 200000
+  (13,26) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  (11,26) k1=0 k2=0  non-antipodal folds passing mod 2: 9600 / 200000
+  ( 9,26) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  ( 7,26) k1=0 k2=0  non-antipodal folds passing mod 2: 473 / 200000
+  ( 5,26) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  ( 3,26) k1=0 k2=0  non-antipodal folds passing mod 2: 1661 / 200000
+  ( 1,26) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  (24,25) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  (22,25) k1=0 k2=0  non-antipodal folds passing mod 2: 450 / 200000
+  (20,25) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  (18,25) k1=0 k2=0  non-antipodal folds passing mod 2: 1684 / 200000
+  (16,25) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  (14,25) k1=0 k2=0  non-antipodal folds passing mod 2: 423 / 200000
+  (12,25) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  (10,25) k1=0 k2=0  non-antipodal folds passing mod 2: 9414 / 200000
+  ( 8,25) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  ( 6,25) k1=0 k2=0  non-antipodal folds passing mod 2: 438 / 200000
+  ( 4,25) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  ( 2,25) k1=0 k2=0  non-antipodal folds passing mod 2: 1702 / 200000
+  ( 0,25) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  (23,24) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  (21,24) k1=0 k2=0  non-antipodal folds passing mod 2: 497 / 200000
+  (19,24) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  (17,24) k1=0 k2=0  non-antipodal folds passing mod 2: 1631 / 200000
+  (15,24) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  (13,24) k1=0 k2=0  non-antipodal folds passing mod 2: 481 / 200000
+  (11,24) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  ( 9,24) k1=0 k2=0  non-antipodal folds passing mod 2: 8990 / 200000
+  ( 7,24) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  ( 5,24) k1=0 k2=0  non-antipodal folds passing mod 2: 435 / 200000
+  ( 3,24) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  ( 1,24) k1=0 k2=0  non-antipodal folds passing mod 2: 1718 / 200000
+  (22,23) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  (20,23) k1=0 k2=0  non-antipodal folds passing mod 2: 463 / 200000
+  (18,23) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  (16,23) k1=0 k2=0  non-antipodal folds passing mod 2: 1641 / 200000
+  (14,23) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  (12,23) k1=0 k2=0  non-antipodal folds passing mod 2: 468 / 200000
+  (10,23) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  ( 8,23) k1=0 k2=0  non-antipodal folds passing mod 2: 9531 / 200000
+  ( 6,23) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  ( 4,23) k1=0 k2=0  non-antipodal folds passing mod 2: 454 / 200000
+  ( 2,23) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  ( 0,23) k1=0 k2=0  non-antipodal folds passing mod 2: 1709 / 200000
+  (21,22) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  (19,22) k1=0 k2=0  non-antipodal folds passing mod 2: 456 / 200000
+  (17,22) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  (15,22) k1=0 k2=0  non-antipodal folds passing mod 2: 1740 / 200000
+  (13,22) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  (11,22) k1=0 k2=0  non-antipodal folds passing mod 2: 456 / 200000
+  ( 9,22) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  ( 7,22) k1=0 k2=0  non-antipodal folds passing mod 2: 9587 / 200000
+  ( 5,22) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  ( 3,22) k1=0 k2=0  non-antipodal folds passing mod 2: 466 / 200000
+  ( 1,22) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  (20,21) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  (18,21) k1=0 k2=0  non-antipodal folds passing mod 2: 457 / 200000
+  (16,21) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  (14,21) k1=0 k2=0  non-antipodal folds passing mod 2: 1628 / 200000
+  (12,21) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  (10,21) k1=0 k2=0  non-antipodal folds passing mod 2: 458 / 200000
+  ( 8,21) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  ( 6,21) k1=0 k2=0  non-antipodal folds passing mod 2: 9032 / 200000
+  ( 4,21) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  ( 2,21) k1=0 k2=0  non-antipodal folds passing mod 2: 418 / 200000
+  ( 0,21) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  (19,20) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  (17,20) k1=0 k2=0  non-antipodal folds passing mod 2: 462 / 200000
+  (15,20) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  (13,20) k1=0 k2=0  non-antipodal folds passing mod 2: 1671 / 200000
+  (11,20) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  ( 9,20) k1=0 k2=0  non-antipodal folds passing mod 2: 455 / 200000
+  ( 7,20) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  ( 5,20) k1=0 k2=0  non-antipodal folds passing mod 2: 9091 / 200000
+  ( 3,20) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  ( 1,20) k1=0 k2=0  non-antipodal folds passing mod 2: 489 / 200000
+  (18,19) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  (16,19) k1=0 k2=0  non-antipodal folds passing mod 2: 417 / 200000
+  (14,19) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  (12,19) k1=0 k2=0  non-antipodal folds passing mod 2: 1597 / 200000
+  (10,19) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  ( 8,19) k1=0 k2=0  non-antipodal folds passing mod 2: 454 / 200000
+  ( 6,19) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  ( 4,19) k1=0 k2=0  non-antipodal folds passing mod 2: 9293 / 200000
+  ( 2,19) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  ( 0,19) k1=0 k2=0  non-antipodal folds passing mod 2: 462 / 200000
+  (17,18) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  (15,18) k1=0 k2=0  non-antipodal folds passing mod 2: 447 / 200000
+  (13,18) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  (11,18) k1=0 k2=0  non-antipodal folds passing mod 2: 1634 / 200000
+  ( 9,18) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  ( 7,18) k1=0 k2=0  non-antipodal folds passing mod 2: 458 / 200000
+  ( 5,18) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  ( 3,18) k1=0 k2=0  non-antipodal folds passing mod 2: 9484 / 200000
+  ( 1,18) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  (16,17) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  (14,17) k1=0 k2=0  non-antipodal folds passing mod 2: 455 / 200000
+  (12,17) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  (10,17) k1=0 k2=0  non-antipodal folds passing mod 2: 1630 / 200000
+  ( 8,17) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  ( 6,17) k1=0 k2=0  non-antipodal folds passing mod 2: 486 / 200000
+  ( 4,17) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  ( 2,17) k1=0 k2=0  non-antipodal folds passing mod 2: 8974 / 200000
+  ( 0,17) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  (15,16) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  (13,16) k1=0 k2=0  non-antipodal folds passing mod 2: 457 / 200000
+  (11,16) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  ( 9,16) k1=0 k2=0  non-antipodal folds passing mod 2: 1712 / 200000
+  ( 7,16) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  ( 5,16) k1=0 k2=0  non-antipodal folds passing mod 2: 473 / 200000
+  ( 3,16) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  ( 1,16) k1=0 k2=0  non-antipodal folds passing mod 2: 9098 / 200000
+  (14,15) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  (12,15) k1=0 k2=0  non-antipodal folds passing mod 2: 483 / 200000
+  (10,15) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  ( 8,15) k1=0 k2=0  non-antipodal folds passing mod 2: 1612 / 200000
+  ( 6,15) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  ( 4,15) k1=0 k2=0  non-antipodal folds passing mod 2: 488 / 200000
+  ( 2,15) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  ( 0,15) k1=0 k2=0  non-antipodal folds passing mod 2: 9562 / 200000
+  (13,14) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  (11,14) k1=0 k2=0  non-antipodal folds passing mod 2: 473 / 200000
+  ( 9,14) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  ( 7,14) k1=0 k2=0  non-antipodal folds passing mod 2: 1714 / 200000
+  ( 5,14) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  ( 3,14) k1=0 k2=0  non-antipodal folds passing mod 2: 436 / 200000
+  ( 1,14) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  (12,13) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  (10,13) k1=0 k2=0  non-antipodal folds passing mod 2: 426 / 200000
+  ( 8,13) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  ( 6,13) k1=0 k2=0  non-antipodal folds passing mod 2: 1663 / 200000
+  ( 4,13) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  ( 2,13) k1=0 k2=0  non-antipodal folds passing mod 2: 450 / 200000
+  ( 0,13) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  (11,12) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  ( 9,12) k1=0 k2=0  non-antipodal folds passing mod 2: 439 / 200000
+  ( 7,12) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  ( 5,12) k1=0 k2=0  non-antipodal folds passing mod 2: 1699 / 200000
+  ( 3,12) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  ( 1,12) k1=0 k2=0  non-antipodal folds passing mod 2: 444 / 200000
+  (10,11) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  ( 8,11) k1=0 k2=0  non-antipodal folds passing mod 2: 432 / 200000
+  ( 6,11) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  ( 4,11) k1=0 k2=0  non-antipodal folds passing mod 2: 1673 / 200000
+  ( 2,11) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  ( 0,11) k1=0 k2=0  non-antipodal folds passing mod 2: 425 / 200000
+  ( 9,10) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  ( 7,10) k1=0 k2=0  non-antipodal folds passing mod 2: 418 / 200000
+  ( 5,10) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  ( 3,10) k1=0 k2=0  non-antipodal folds passing mod 2: 1721 / 200000
+  ( 1,10) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  ( 8, 9) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  ( 6, 9) k1=0 k2=0  non-antipodal folds passing mod 2: 421 / 200000
+  ( 4, 9) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  ( 2, 9) k1=0 k2=0  non-antipodal folds passing mod 2: 1676 / 200000
+  ( 0, 9) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  ( 7, 8) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  ( 5, 8) k1=0 k2=0  non-antipodal folds passing mod 2: 433 / 200000
+  ( 3, 8) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  ( 1, 8) k1=0 k2=0  non-antipodal folds passing mod 2: 1667 / 200000
+  ( 6, 7) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  ( 4, 7) k1=0 k2=0  non-antipodal folds passing mod 2: 437 / 200000
+  ( 2, 7) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  ( 0, 7) k1=0 k2=0  non-antipodal folds passing mod 2: 1672 / 200000
+  ( 5, 6) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  ( 3, 6) k1=0 k2=0  non-antipodal folds passing mod 2: 435 / 200000
+  ( 1, 6) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  ( 4, 5) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  ( 2, 5) k1=0 k2=0  non-antipodal folds passing mod 2: 447 / 200000
+  ( 0, 5) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  ( 3, 4) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  ( 1, 4) k1=0 k2=0  non-antipodal folds passing mod 2: 463 / 200000
+  ( 2, 3) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  ( 0, 3) k1=0 k2=0  non-antipodal folds passing mod 2: 466 / 200000
+  ( 1, 2) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+  ( 0, 1) k1=1 k2=1  non-antipodal folds passing mod 2: 0 / 200000
+N=64: 240 odd windows, criterion true on 128; theorem-direction violations: none unless printed; criterion == (no passing fold) on 240

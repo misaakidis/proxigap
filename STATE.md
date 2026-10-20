@@ -1,3 +1,14 @@
+## 2026-10-21 (session wozniak, later) — CA5–CA7: Conjecture A modulo 4; the characteristic-2 descent theorem
+
+**Read:** `notes/CONJECTURE_A_SYMBOLIC_20261021.md` CA5–CA7 (harness `experiments/cA02_char2_descent.py`, about 2.5 min, helper `cA02_folds.c`;
+scratch logs `notes/o026_scripts/cA_mod4_20261021/`). **Proved:** `Z_0 ⊂ {D(T) ≡ 0 mod 4}`, the threshold modulus (`|Z[ζ_N]/4| = 2^N`), which splits
+into a fold condition in `F_2[Z/(N/2)]` and a condition affine over `F_2` in the signs of the singles. **Theorem (all `N`):** for `t` even and
+an odd two-column window `D_{j,j′}` with `κ₁ = C(t−1,j−2)C(t−1,j′+1) + C(t−1,j)C(t−1,j′−1) ≡ 1` and
+`κ₂ = [y^jz^{j′+1}](y²+z²)(1+yz)(1+y)^{t−2}(1+z)^{t−2} ≡ 1`, `D(T)` is odd for every non-antipodal `T`, so the zero set is exactly the `C(N/2, t/2)`
+antipodal sets (e.g. `e_j`, `j ≡ 1 mod 4`, at rate ½ and margin 2; 8/12, 32/56, 128/240 of the odd windows at `N = 16, 32, 64`). **Measured:** mod 4 is exact on
+all 12 odd windows at `N = 16` and on 6 of 9 tested at `N = 32`, within 25 % on the rest. **Open:** windows with `κ₁κ₂ = 0` (next `w`-digit of the
+same descent), odd `t`, general lines. Conjecture A is not proved in general. The prize is not proved.
+
 ## 2026-10-21 (session wozniak, new numbering CA*) — Conjecture A symbolically: coset-depth factorization, singles count, exact e_3 reduction
 
 **Read:** `notes/CONJECTURE_A_SYMBOLIC_20261021.md` (sections CA1–CA4; harness `experiments/cA01_depth_transfer.py`, about 6 s). Numbering CA* and

@@ -1,0 +1,22 @@
+N=32 t=14 window (1,10): exact 11440, mod4 11440
+   d= 0 exact     11440 mod4     11440
+N=32 t=14 window (2,9): exact 555600, mod4 568272
+   d= 0 exact     11440 mod4     11440
+   d= 2 exact     53280 mod4     54048
+   d= 4 exact    254336 mod4    266240
+   d= 6 exact    236544 mod4    236544
+N=32 t=14 window (3,6): exact 28048, mod4 28048
+   d= 0 exact     11440 mod4     11440
+   d= 2 exact     10080 mod4     10080
+   d= 4 exact      6528 mod4      6528
+N=32 t=14 window (4,7): exact 28048, mod4 28048
+   d= 0 exact     11440 mod4     11440
+   d= 2 exact     10080 mod4     10080
+   d= 4 exact      6528 mod4      6528
+N=32 t=14 window (5,8): exact 21776, mod4 23056
+   d= 0 exact     11440 mod4     11440
+   d= 2 exact     10080 mod4     10080
+   d= 4 exact       256 mod4       768
+   d= 8 exact         0 mod4       768
+N=32 t=14 window (6,7): exact 11440, mod4 11440
+   d= 0 exact     11440 mod4     11440
