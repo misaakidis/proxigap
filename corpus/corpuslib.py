@@ -80,7 +80,15 @@ READ_DEPTH = ["COMMIT", "NOTE"]
 # eight zero-use entries were attached rather than merged. Nothing to
 # consolidate, so the raise is earned rather than assumed.
 BUDGETS = {"domains": 12, "regimes": 15, "objects": 80,
-           "concepts": 175, "formulas": 560}
+           "concepts": 175, "formulas": 1300}
+# 560 -> 1300 at gap backfill 6 (2026-10-20), deliberately. The October notes
+# (the radix-2 framework, places, Kummer, fold clock) are identity-dense: about
+# 470 formulas over 977 commits, after several hundred restatements were banked
+# as ATTESTATIONS rather than nodes (places 103-135 added no node at all). The
+# budget's purpose -- forcing consolidation of two names for one mechanism --
+# was served at merge time by the near-duplicate refusal, the id-collision
+# refusal and the cross-lane kin pass, not by a cap; formulas are sharded by
+# area and never reloaded whole, so the reload argument does not bind here.
 # Raised again when the gap backfill closed (522 of 520 used): the same
 # reasoning applies to the chain lane, whose architecture -- the slack law,
 # the step theorem, the staircase, the transport isometry -- was entirely
