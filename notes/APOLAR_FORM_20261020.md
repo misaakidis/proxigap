@@ -118,9 +118,9 @@ rank-deficient core Hankel window: an induction on the margin, with the far-pair
 
 | piece | statement | status |
 |---|---|---|
-| translation | bad challenges ⟺ Waring decompositions on `D` (Sylvester) ⟺ divisors of `P_D` on the catalecticant locus | `[P]` classical |
-| rigidity | the locus meets each line `{(z − x)σ_{T₀}}` in `≤ 2` points or contains it; every linear code with `d(C) ≥ t+3` | `[P]` (§183(a)) |
-| pull-back / coset divisors | divisors in `F[z^M]` on the locus ⟺ the quotient problem; Littlewood's `M`-quotient theorem for their Schur values | `[P]` |
+| translation | bad challenges ⟺ Waring decompositions on `D` (Sylvester) ⟺ divisors of `P_D` on the catalecticant locus | `[P]` classical; **Lean** `Proxigap/ApolarWindow.lean` (`agreesOn_iff_syndrome`, `exists_badAt_iff`, `badAt_unique`, `hankel_key`, `grs_key_equation`), `Proxigap/RSParity.lean` (`rsCode_eq_grsCode`) |
+| rigidity | the locus meets each line `{(z − x)σ_{T₀}}` in `≤ 2` points or contains it; every linear code with `d(C) ≥ t+3` | `[P]` (§183(a)); **Lean** `one_point`, `one_point_dichotomy`, `padding` |
+| pull-back / coset divisors | divisors in `F[z^M]` on the locus ⟺ the quotient problem; Littlewood's `M`-quotient theorem for their Schur values | `[P]`; **Lean** `Proxigap/SubgroupLocator.lean` (`σ_T = expand_M σ_{T^M}`, `e_j(T) = 0` unless `M ∣ j`) |
 | positive-dimensional families | torsion cosets in the locus must tie coordinates (initial-form theorem); closed criteria for antipodal and coset cosets | `[P]` (§179); (M2) open |
 | strong clause at density one | a pencil whose locus contains every coset-union divisor is a pull-back pencil (slice lemma + rank-≤1 subspaces) | `[P]`; Statement S open |
 | attack | families of size `≥ 2^{b−λ}` give `δ* ≤ 1 − ρ − a/N*`; transfer of values to all primes outside an explicit set; certificates at named primes | `[P]` (§176, §180, `(256, 2)` at `r`) |
