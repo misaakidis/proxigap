@@ -1,0 +1,1038 @@
+{
+ "X.closing.L1": {
+  "chain": "X.closing",
+  "kind": "LEMMA",
+  "label": "4.1 (L1) structure over any field",
+  "links": [
+   {
+    "note": "the assembly identifies (L1) with Lane G's (0-i) and the master plan's Conjecture III",
+    "rel": "same_statement",
+    "source": [
+     {
+      "anchor": "This is Lane G's (0-i) and the master plan's",
+      "commit": "c845895d",
+      "date": "2026-10-18",
+      "file": "notes/CLOSING_PROOF_ASSEMBLY_20261018.md"
+     }
+    ],
+    "to": "X.master.s6"
+   }
+  ],
+  "open_as": "Q.rich_lines_conjecture_III",
+  "routes": [
+   {
+    "gap": "the same conclusion from many TWISTED (non-clique) certificates",
+    "name": "from clique certificates (Lane G)",
+    "partial": [
+     "M.carrier_line_ratio_characterisation",
+     "M.theorem_R_rich_pencils_are_folds"
+    ]
+   },
+   {
+    "gap": "covers pencils with full polygon fibres only",
+    "name": "rich pencils are folds (chain T3(e))",
+    "partial": [
+     "M.theorem_R_rich_pencils_are_folds"
+    ]
+   }
+  ],
+  "source": [
+   {
+    "anchor": "### 4.1 (L1) Structure over any field",
+    "commit": "c845895d",
+    "date": "2026-10-18",
+    "file": "notes/CLOSING_PROOF_ASSEMBLY_20261018.md"
+   }
+  ],
+  "statement": "every line over F_r with more than T_1 non-clique bad parameters at rung 8193 is a carrier line (a pull-back of a horizon pencil)",
+  "tag": "[C]<any>"
+ },
+ "X.closing.L2": {
+  "chain": "X.closing",
+  "costumes": [
+   "Q.core2"
+  ],
+  "kind": "LEMMA",
+  "label": "4.2 (L2) Step B, characteristic zero",
+  "links": [
+   {
+    "note": "(L2) / Step B contains the characteristic-zero structure the master plan builds in steps 3-5; the assembly lists (Core_2) among (L2)'s proved sub-cases",
+    "rel": "splits_into",
+    "to": "X.master.s4"
+   },
+   {
+    "note": "the base-of-the-tower census is the level-2 part of the characteristic-zero census",
+    "rel": "splits_into",
+    "to": "X.master.s5"
+   }
+  ],
+  "open_as": "Q.fold_loses_nothing_and_step_B",
+  "routes": [
+   {
+    "gap": "the census bound for general carrier lines, uniformly in the horizon pencil; known extremal 1.94 C_1 against about 11.2 C_1",
+    "name": "the known classes",
+    "partial": [
+     "M.contracted_two_term_lines",
+     "M.one_class_pencils_never_twist",
+     "M.rank_theorem_pair_free",
+     "K.cyclotomic.core2_is_proved_on_five_infinite_classes"
+    ]
+   },
+   {
+    "gap": "the chord lemma (mean <= 1 polygon point per projected line) gives the twisted layer <= 7.18 C_1",
+    "mechanisms": [
+     "C.conic_peeling"
+    ],
+    "name": "conic peeling + the chord lemma (398)",
+    "open_as": "Q.chord_lemma",
+    "partial": [
+     "M.quadratic_type_census_reduction"
+    ]
+   },
+   {
+    "gap": "linear-type layer done (<= 9.69 C_1); quadratic-type layer-2 incidences, layers >= 3, (L1), (SR) not covered",
+    "mechanisms": [
+     "C.peeling"
+    ],
+    "name": "steering allowed: pointed-base cap (400-402)",
+    "partial": [
+     "M.census_linear_type_layer_bound",
+     "M.linear_type_twisted_layer_cap"
+    ]
+   }
+  ],
+  "source": [
+   {
+    "anchor": "### 4.2 (L2) The census in characteristic zero — Step B",
+    "commit": "c845895d",
+    "date": "2026-10-18",
+    "file": "notes/CLOSING_PROOF_ASSEMBLY_20261018.md"
+   }
+  ],
+  "statement": "for carrier lines over a number field, the non-clique exact certificates number at most (K_L - 2.03) C_1 with K_L C_1 + E_F <= B",
+  "tag": "[C]<0>"
+ },
+ "X.closing.L3": {
+  "chain": "X.closing",
+  "kind": "LEMMA",
+  "label": "4.3 (L3) the field lemma at the named prime",
+  "links": [
+   {
+    "note": "the assembly identifies (L3) with the chain's (K) and the master plan's Conjecture IV",
+    "rel": "same_statement",
+    "source": [
+     {
+      "anchor": "This is the chain's (K), the master plan's Conjecture IV",
+      "commit": "c845895d",
+      "date": "2026-10-18",
+      "file": "notes/CLOSING_PROOF_ASSEMBLY_20261018.md"
+     }
+    ],
+    "to": "X.master.s7"
+   }
+  ],
+  "open_as": "Q.accident_budget_conjecture_IV",
+  "routes": [
+   {
+    "gap": "certifies only low-weight readings and gamma-free windows; nothing for general horizon pencils above the height horizon",
+    "name": "norm bound / conjugacy lever",
+    "partial": [
+     "M.transfer_mass_floor",
+     "M.level128_prime_ideal_lambda1"
+    ]
+   },
+   {
+    "gap": "one square root per level; measured with room at conductor 32 off the exact zero set",
+    "name": "(SR) for one-class lines (394)",
+    "open_as": "Q.sr_square_root_lemma",
+    "partial": [
+     "M.fold_telescope_distinct_ratios"
+    ]
+   },
+   {
+    "gap": "transfers to all p > P_0 with P_0 ineffective",
+    "name": "transfer from characteristic zero",
+    "open_as": "Q.reduction_adds_nothing_K"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "### 4.3 (L3) The field lemma at the named prime",
+    "commit": "c845895d",
+    "date": "2026-10-18",
+    "file": "notes/CLOSING_PROOF_ASSEMBLY_20261018.md"
+   }
+  ],
+  "statement": "for carrier lines over F_r, the non-clique bad parameters that are not exact certificates of a characteristic-zero lift, plus those of lines with no structured lift, stay within what (L2) leaves",
+  "tag": "[C]<r>",
+  "tried": [
+   "K.coding.sign_layer_anticoncentration_cannot_supply_sr",
+   "K.coding.moment_method_closed_with_an_exact_criterion",
+   "K.coding.fourier_on_the_sheet_cube_is_too_thin",
+   "K.coding.gram_and_sdp_list_bounds_are_vacuous_at_the_answer_point",
+   "K.coding.combinatorial_packing_route_is_dead"
+  ]
+ },
+ "X.closing.RB": {
+  "chain": "X.closing",
+  "kind": "LEMMA",
+  "label": "3.3 (RB)",
+  "open_as": "Q.rb_non_clique_bad_parameters",
+  "routes": [
+   {
+    "children": [
+     "X.closing.L1",
+     "X.closing.L2",
+     "X.closing.L3"
+    ],
+    "name": "three lemmas (4)"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "| 3.3 | **What remains is (RB)**",
+    "commit": "c845895d",
+    "date": "2026-10-18",
+    "file": "notes/CLOSING_PROOF_ASSEMBLY_20261018.md"
+   }
+  ],
+  "statement": "non-clique bad parameters of every line <= B - 2^124.15 = 2^126.62",
+  "tag": "[C]<r>"
+ },
+ "X.closing.attack": {
+  "chain": "X.closing",
+  "kind": "LEMMA",
+  "label": "2 the attack half",
+  "routes": [
+   {
+    "children": [
+     "X.closing.monotonicity",
+     "X.closing.exact_identity",
+     "X.closing.two_term_line",
+     "X.closing.star_prime"
+    ],
+    "name": "2.1-2.4"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "| 2.3 | **The two-term line**",
+    "commit": "c845895d",
+    "date": "2026-10-18",
+    "file": "notes/CLOSING_PROOF_ASSEMBLY_20261018.md"
+   }
+  ],
+  "statement": "rung 8192 is attacked at BLS12-381",
+  "tag": "complete"
+ },
+ "X.closing.clique": {
+  "chain": "X.closing",
+  "kind": "LEMMA",
+  "label": "3.2 the clique layer",
+  "routes": [
+   {
+    "discharged_by": [
+     "M.clique_layer_count"
+    ],
+    "mechanisms": [
+     "C.interleaved_code"
+    ],
+    "name": "Lane G G1.2 / framework 357 / 392.2 (interleaved code)"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "| 3.2 | **The clique layer is counted, for every line**",
+    "commit": "c845895d",
+    "date": "2026-10-18",
+    "file": "notes/CLOSING_PROOF_ASSEMBLY_20261018.md"
+   }
+  ],
+  "statement": "parameters certified by k'+1 full cliques of mu_8192 and a hole number at most C(128,63) = 2^124.15, every line",
+  "tag": "[P]<any>"
+ },
+ "X.closing.exact_identity": {
+  "chain": "X.closing",
+  "kind": "LEMMA",
+  "label": "2.2 / 3.1 exact identity",
+  "routes": [
+   {
+    "discharged_by": [
+     "M.E0_mca_is_the_certificate_census"
+    ],
+    "name": "NS1001 (E0)"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "| 2.2 | **Exact identity**",
+    "commit": "c845895d",
+    "date": "2026-10-18",
+    "file": "notes/CLOSING_PROOF_ASSEMBLY_20261018.md"
+   }
+  ],
+  "statement": "eps_mca(C, 1 - rho - a/n) = max_l |Cert_a(l)|/|F|",
+  "tag": "[P]<any>"
+ },
+ "X.closing.monotonicity": {
+  "chain": "X.closing",
+  "kind": "LEMMA",
+  "label": "2.1 / 3.1 monotonicity",
+  "routes": [
+   {
+    "discharged_by": [
+     "M.one_rung",
+     "K.coding.one_rung_suffices"
+    ],
+    "mechanisms": [
+     "C.antitonicity"
+    ],
+    "name": "antitonicity"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "| 2.1 | **Monotonicity**",
+    "commit": "c845895d",
+    "date": "2026-10-18",
+    "file": "notes/CLOSING_PROOF_ASSEMBLY_20261018.md"
+   }
+  ],
+  "statement": "a bad parameter at rung a is bad at a - 1; eps_mca is non-decreasing in delta",
+  "tag": "[P]<any>"
+ },
+ "X.closing.safety": {
+  "chain": "X.closing",
+  "kind": "LEMMA",
+  "label": "3 the safety half",
+  "routes": [
+   {
+    "children": [
+     "X.closing.monotonicity",
+     "X.closing.exact_identity",
+     "X.closing.clique",
+     "X.closing.RB"
+    ],
+    "name": "3.1-3.3"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "| 3.1 | 2.1 and 2.2: safety at",
+    "commit": "c845895d",
+    "date": "2026-10-18",
+    "file": "notes/CLOSING_PROOF_ASSEMBLY_20261018.md"
+   }
+  ],
+  "statement": "rung 8193 is safe: #Bad_8193(l) <= B = 2^126.857 for every line over F_r",
+  "tag": "reduced to (RB)"
+ },
+ "X.closing.star_prime": {
+  "chain": "X.closing",
+  "holds_in": [
+   "G.prize_deployed"
+  ],
+  "kind": "LEMMA",
+  "label": "2.4 (star')",
+  "routes": [
+   {
+    "discharged_by": [
+     "M.star_prime_distinctness_at_bls12_381"
+    ],
+    "name": "exact enumeration 2026-09-20..24 (BKZ-60, Holder cut)"
+   },
+   {
+    "discharged_by": [
+     "K.lattice.the_lower_half_is_proved_at_the_named_prime"
+    ],
+    "name": "NS1003 odd-complement family"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "| 2.4 | **(★′)**",
+    "commit": "c845895d",
+    "date": "2026-10-18",
+    "file": "notes/CLOSING_PROOF_ASSEMBLY_20261018.md"
+   }
+  ],
+  "statement": "the 3^82 certificates are pairwise distinct mod r (no lattice vector in the box)",
+  "tag": "[T]<r>"
+ },
+ "X.closing.theorem": {
+  "chain": "X.closing",
+  "kind": "THEOREM",
+  "label": "the theorem (1)",
+  "routes": [
+   {
+    "children": [
+     "X.closing.attack",
+     "X.closing.safety"
+    ],
+    "name": "attack + safety"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "**The attack half is a theorem at BLS12-381**",
+    "commit": "c845895d",
+    "date": "2026-10-18",
+    "file": "notes/CLOSING_PROOF_ASSEMBLY_20261018.md"
+   }
+  ],
+  "statement": "for RS[F_r, mu_{2^20}, 2^19] at eps* = 2^-128: delta*_C = 1/2 - 8193/n, i.e. safety at rung 8193 and attack at 8192",
+  "tag": "the attack half [P]; the safety half reduced to (RB), open"
+ },
+ "X.closing.two_term_line": {
+  "chain": "X.closing",
+  "kind": "LEMMA",
+  "label": "2.3 the two-term line",
+  "routes": [
+   {
+    "discharged_by": [
+     "M.monomial_attack",
+     "M.ca_fails_by_degree_count"
+    ],
+    "mechanisms": [
+     "C.two_monomial_witness",
+     "C.vanishing_sums"
+    ],
+    "name": "O026 115-116, 157",
+    "partial": [
+     "M.answer_point_corrected"
+    ]
+   }
+  ],
+  "source": [
+   {
+    "anchor": "| 2.3 | **The two-term line**",
+    "commit": "c845895d",
+    "date": "2026-10-18",
+    "file": "notes/CLOSING_PROOF_ASSEMBLY_20261018.md"
+   }
+  ],
+  "statement": "the line (e_0, e_4096) at rung 8192 has 3^82 ternary certificates (unions of diameters of the 256-gon), no correlated agreement",
+  "tag": "[P]<any>"
+ },
+ "X.general.link0": {
+  "chain": "X.general",
+  "kind": "LEMMA",
+  "label": "0 the only cancellation is the fibre",
+  "links": [
+   {
+    "note": "the additive input of the smooth domain (sums vanish only by antipodal pairs) is one of (Core_2)'s three <0> inputs (master plan 3.3)",
+    "rel": "same_method",
+    "to": "X.master.s4"
+   }
+  ],
+  "routes": [
+   {
+    "discharged_by": [
+     "K.combinatorics.416A_is_lam_leung"
+    ],
+    "mechanisms": [
+     "C.vanishing_sums",
+     "C.fold"
+    ],
+    "name": "Lam-Leung"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "**The only cancellation is the fibre.**",
+    "commit": "74c6d8f8",
+    "date": "2026-09-05",
+    "file": "THE_GENERAL_CHAIN.md"
+   }
+  ],
+  "statement": "a vanishing sum of 2-power roots of unity is a sum of antipodal pairs (Redei, de Bruijn, Lam-Leung): a pair-free T is a section of the fold",
+  "tag": "classical"
+ },
+ "X.general.link1": {
+  "chain": "X.general",
+  "kind": "LEMMA",
+  "label": "link 1 flatness",
+  "routes": [
+   {
+    "gap": "the mean-flatness inequality itself has no corpus node (O026 75(a), 80(c), 81(d))",
+    "name": "Parseval on the fold",
+    "partial": [
+     "M.flatness_bound"
+    ],
+    "unbanked": true
+   }
+  ],
+  "source": [
+   {
+    "anchor": "> **Link 1 — flatness `[P]`.**",
+    "commit": "74c6d8f8",
+    "date": "2026-09-05",
+    "file": "THE_GENERAL_CHAIN.md"
+   }
+  ],
+  "statement": "pair-freeness = fold-injectivity, so the dilates' power sums are flat in the mean: sum_c |e_1(w^c)|^2 = h|T|, sum_c |p_l|^2 <= kappa_l h |T|",
+  "tag": "[P]"
+ },
+ "X.general.link2": {
+  "chain": "X.general",
+  "kind": "LEMMA",
+  "label": "link 2 the eigen-law",
+  "routes": [
+   {
+    "gap": "not banked as a node (O026 60, 80(a), 81(d))",
+    "name": "Newton-Girard",
+    "unbanked": true
+   }
+  ],
+  "source": [
+   {
+    "anchor": "> **Link 2 — the eigen-law `[P]`.**",
+    "commit": "74c6d8f8",
+    "date": "2026-09-05",
+    "file": "THE_GENERAL_CHAIN.md"
+   }
+  ],
+  "statement": "Newton-Girard turns e_j(T) = 0 into a relation among power sums of dilates with leading term f^j; at j = 3, 2p_3 = f(3p_2 - f^2)",
+  "tag": "[P]"
+ },
+ "X.general.link3": {
+  "chain": "X.general",
+  "kind": "LEMMA",
+  "label": "link 3 the mass bound",
+  "routes": [
+   {
+    "children": [
+     "X.general.link1",
+     "X.general.link2"
+    ],
+    "discharged_by": [
+     "M.mass_bound"
+    ],
+    "name": "Holder against link 1"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "> **Link 3 — the mass bound `[P]`, at every rung, uniform in `h`.**",
+    "commit": "74c6d8f8",
+    "date": "2026-09-05",
+    "file": "THE_GENERAL_CHAIN.md"
+   }
+  ],
+  "statement": "an exact zero is small at every conductor: |T| <= C(j) (12 at rung 3; 57, 483, 5581 at rungs 4-6), uniform in h",
+  "tag": "[P]"
+ },
+ "X.general.link4": {
+  "chain": "X.general",
+  "kind": "LEMMA",
+  "label": "link 4 the finite step",
+  "routes": [
+   {
+    "children": [
+     "X.general.link3"
+    ],
+    "discharged_by": [
+     "M.safety3"
+    ],
+    "name": "endgame at rung 3 (O026 78-80)"
+   },
+   {
+    "gap": "fold-injective safety(3) at p = 3, 5, 7, 11 exhaustive only at small N",
+    "name": "at every prime p (84-86)",
+    "partial": [
+     "M.prime_choice_principle"
+    ]
+   }
+  ],
+  "source": [
+   {
+    "anchor": "> **Link 4 — the finite step `[P]` at `j = 3`; partial above.**",
+    "commit": "74c6d8f8",
+    "date": "2026-09-05",
+    "file": "THE_GENERAL_CHAIN.md"
+   }
+  ],
+  "statement": "with the mass bounded, the 2-adic digits leave finitely many half-splits T = 2A u (2B+1), each killed uniformly in h (pair equations + duality + Kronecker + Pell)",
+  "tag": "[P] at j = 3; partial above"
+ },
+ "X.general.mod4": {
+  "chain": "X.general",
+  "kind": "LEMMA",
+  "label": "mod-4 safety(3) (Crystalline's binding at two digits)",
+  "routes": [
+   {
+    "gap": "bypass, not a proof of the two-digit statement",
+    "name": "carry 3 log2 h digits instead",
+    "partial": [
+     "K.coding.crystalline_binding_is_an_efficiency_question"
+    ]
+   }
+  ],
+  "source": [
+   {
+    "anchor": "**Two statements with one name (§81).**",
+    "commit": "74c6d8f8",
+    "date": "2026-09-05",
+    "file": "THE_GENERAL_CHAIN.md"
+   }
+  ],
+  "statement": "the record is never h-periodic mod 4",
+  "tag": "[T-enum] h <= 16, [M] h = 32, [C] above"
+ },
+ "X.general.safety": {
+  "chain": "X.general",
+  "kind": "THEOREM",
+  "label": "reader one: the prize, safety side",
+  "links": [
+   {
+    "note": "the safety half; the general chain argues it before the answer point moved (a* from THE_PROOF.md), through the records e_3 of pair-free sets",
+    "rel": "same_role",
+    "to": "X.closing.safety"
+   }
+  ],
+  "routes": [
+   {
+    "children": [
+     "X.general.zsafety3",
+     "X.general.tiv"
+    ],
+    "name": "links 0-4 + TIV"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "| **the integral half of the residue**",
+    "commit": "74c6d8f8",
+    "date": "2026-09-05",
+    "file": "THE_GENERAL_CHAIN.md"
+   }
+  ],
+  "statement": "no pair-free configuration has a silent record over Z (Z-safety(3)), and the p-silent records are within the budget (TIV, as a count)",
+  "tag": "Z-safety(3) [P]; TIV main term [P as marked], error term [C]"
+ },
+ "X.general.tiv": {
+  "chain": "X.general",
+  "costumes": [
+   "Q.K3_cleanness"
+  ],
+  "kind": "LEMMA",
+  "label": "TIV, quantitative",
+  "links": [
+   {
+    "note": "the field half at the named prime in two eras: p-silent records of pair-free sets (wall-pair era, 09-05) vs non-lifting bad parameters of lines (10-18)",
+    "rel": "same_role",
+    "to": "X.closing.L3"
+   },
+   {
+    "note": "the per-prime budget of the chain in the wall-pair era vs the master plan's accident budget",
+    "rel": "same_role",
+    "to": "X.master.s7"
+   }
+  ],
+  "note": "7 [X->P]: the exact per-prime certificate p does not divide N(e_3(T)) is FALSE at deployment size; TIV is a count",
+  "open_as": "Q.tiv",
+  "routes": [
+   {
+    "gap": "gives a constant fraction <= 5/64, not the budget",
+    "name": "transfer identity + product formula (O026 100)",
+    "partial": [
+     "K.coding.safety3_and_tiv_are_one_integer"
+    ]
+   },
+   {
+    "gap": "holds in the dense regime L > 4 ln p; the prize's arena 3^L <= eps* p is sparse, where no sup-norm bound certifies (O026 103)",
+    "name": "class-product formula + BGK subgroup sums (O026 101-102)"
+   },
+   {
+    "gap": "a computation at the named prime, unrun at this date",
+    "name": "lattice: TIV is a short vector of an ideal lattice",
+    "partial": [
+     "M.tiv_counting_crossing"
+    ]
+   }
+  ],
+  "source": [
+   {
+    "anchor": "- **TIV — the one open mathematical object, and its shape.**",
+    "commit": "a08ecf46",
+    "date": "2026-09-05",
+    "file": "THE_GENERAL_CHAIN.md"
+   }
+  ],
+  "statement": "the count of p-silent pair-free configurations is within the budget eps*|F| (main term 3^L/p)",
+  "tag": "main term [P as marked]; error term [C]"
+ },
+ "X.general.zsafety3": {
+  "chain": "X.general",
+  "kind": "LEMMA",
+  "label": "Z-safety(3)",
+  "links": [
+   {
+    "note": "the characteristic-zero (exact) half in two eras: Z-safety(3) of records vs Step B for lines",
+    "rel": "same_role",
+    "to": "X.closing.L2"
+   }
+  ],
+  "routes": [
+   {
+    "children": [
+     "X.general.link0",
+     "X.general.link4"
+    ],
+    "discharged_by": [
+     "M.safety3",
+     "K.coding.safety3_bypasses_the_open_links"
+    ],
+    "name": "links 0-4"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "| **the integral half of the residue**",
+    "commit": "74c6d8f8",
+    "date": "2026-09-05",
+    "file": "THE_GENERAL_CHAIN.md"
+   }
+  ],
+  "statement": "no pair-free T subset Z/2h with |T| >= 3 has e_3(T) = 0 over Z, every h = 2^m",
+  "tag": "[P] (O026 79)"
+ },
+ "X.general.zsafety_j": {
+  "chain": "X.general",
+  "kind": "LEMMA",
+  "label": "Z-safety(j), j >= 4",
+  "open_as": "Q.safety_j",
+  "routes": [
+   {
+    "gap": "the finite step is open past a half of size 3 (the binomial wall, O026 80(e')); link 3 inside a half does not work",
+    "name": "uniform Galois descent at rung j"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "| ℤ-safety(`j`), `j ≥ 4` | `[C]`",
+    "commit": "74c6d8f8",
+    "date": "2026-09-05",
+    "file": "THE_GENERAL_CHAIN.md"
+   }
+  ],
+  "statement": "no pair-free T with |T| >= j has e_j(T) = 0",
+  "tag": "[C]"
+ },
+ "X.master.chain": {
+  "chain": "X.master",
+  "kind": "THEOREM",
+  "label": "2 the chain, steps 1-7",
+  "routes": [
+   {
+    "children": [
+     "X.master.s1",
+     "X.master.s2",
+     "X.master.s3",
+     "X.master.s4",
+     "X.master.s5",
+     "X.master.s6",
+     "X.master.s7"
+    ],
+    "name": "steps 1-7"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "| **1 Object** |",
+    "commit": "70905ece",
+    "date": "2026-09-27",
+    "file": "notes/MASTER_PLAN_20260927.md"
+   }
+  ],
+  "statement": "steps 1-3 done, step 4 is the mathematics, steps 5-7 are needed for the number",
+  "tag": "[D] plan"
+ },
+ "X.master.free": {
+  "chain": "X.master",
+  "kind": "LEMMA",
+  "label": "(Free) trivial stabiliser",
+  "routes": [
+   {
+    "gap": "open separately",
+    "name": "rung step"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "5. **(Free)**, by the rung step",
+    "commit": "70905ece",
+    "date": "2026-09-27",
+    "file": "notes/MASTER_PLAN_20260927.md"
+   }
+  ],
+  "statement": "no free orbit (M - 1 equations), by the rung step one moved point at a time",
+  "tag": "[C]"
+ },
+ "X.master.refl": {
+  "chain": "X.master",
+  "kind": "LEMMA",
+  "label": "(Refl) one reflection",
+  "open_as": "Q.vanishing_patterns_of_phi7",
+  "routes": [
+   {
+    "gap": "any proof must visibly fail at M = 2 (Lane R)",
+    "name": "(Refl) at M = 4 in its real form (mirror first)",
+    "partial": [
+     "K.cyclotomic.refl_holds_at_64_4_and_64_8",
+     "M.core2_lucas_lehmer"
+    ]
+   }
+  ],
+  "source": [
+   {
+    "anchor": "**(Refl)**: such a close codeword does not exist",
+    "commit": "70905ece",
+    "date": "2026-09-27",
+    "file": "notes/MASTER_PLAN_20260927.md"
+   }
+  ],
+  "statement": "a close codeword fixed by one reflection does not exist for M >= 4 (M/2 - 1 equations); first case M = 4: one minor nonzero in Z[zeta]",
+  "tag": "[C] first attack of Lanes G, A, R"
+ },
+ "X.master.s1": {
+  "chain": "X.master",
+  "kind": "LEMMA",
+  "label": "step 1 object",
+  "routes": [
+   {
+    "discharged_by": [
+     "M.phase_matrix_certificate_equation"
+    ],
+    "name": "image note 90.1-91.1"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "| **1 Object** |",
+    "commit": "70905ece",
+    "date": "2026-09-27",
+    "file": "notes/MASTER_PLAN_20260927.md"
+   }
+  ],
+  "statement": "line -> word r_gamma = chi c_R; certificate = close codeword; the certificates of gamma are stars over the error supports of a short list",
+  "tag": "[P]<any> proved"
+ },
+ "X.master.s2": {
+  "chain": "X.master",
+  "kind": "LEMMA",
+  "label": "step 2 symmetry",
+  "routes": [
+   {
+    "gap": "the list of symmetries is not banked as one node; Lane R (8): the octave acting on ONE list is (H), [C]",
+    "name": "image note 84, 90.5; G45",
+    "partial": [
+     "M.orbit_principle"
+    ],
+    "unbanked": true
+   }
+  ],
+  "source": [
+   {
+    "anchor": "| **2 Symmetry** |",
+    "commit": "70905ece",
+    "date": "2026-09-27",
+    "file": "notes/MASTER_PLAN_20260927.md"
+   }
+  ],
+  "statement": "the deck group mu_M, the reflections z -> kappa/z when zeta^{2 theta} = 1, the mirror, the affine maps act on every list",
+  "tag": "[P] proved"
+ },
+ "X.master.s3": {
+  "chain": "X.master",
+  "kind": "LEMMA",
+  "label": "step 3 fold",
+  "routes": [
+   {
+    "children": [
+     "X.master.s3_fold",
+     "X.master.s3_twist"
+    ],
+    "name": "the fold on the error side"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "| **3 Fold** |",
+    "commit": "70905ece",
+    "date": "2026-09-27",
+    "file": "notes/MASTER_PLAN_20260927.md"
+   }
+  ],
+  "statement": "error support is a union of mu_P-cosets iff c in F[z^P]; with (Core_2) at every level, c in F[z^{M/2}], provided the twist stays in the class",
+  "tag": "[P]<any> proved under that hypothesis"
+ },
+ "X.master.s3_fold": {
+  "chain": "X.master",
+  "kind": "LEMMA",
+  "label": "step 3a the fold identity",
+  "routes": [
+   {
+    "discharged_by": [
+     "M.fold_on_the_error_side"
+    ],
+    "mechanisms": [
+     "C.fold"
+    ],
+    "name": "image note 90.4"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "| **3 Fold** |",
+    "commit": "70905ece",
+    "date": "2026-09-27",
+    "file": "notes/MASTER_PLAN_20260927.md"
+   }
+  ],
+  "statement": "E a union of mu_P-cosets <=> c in F[z^P], at radius N - 1",
+  "tag": "[P]<any>"
+ },
+ "X.master.s3_twist": {
+  "chain": "X.master",
+  "kind": "LEMMA",
+  "label": "step 3b twist stays in the class",
+  "routes": [
+   {
+    "gap": "no general argument; Lane C (8): the 2-adic valuation of theta is the number of fold steps a pencil survives",
+    "name": "open"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "| **3 Fold** |",
+    "commit": "70905ece",
+    "date": "2026-09-27",
+    "file": "notes/MASTER_PLAN_20260927.md"
+   }
+  ],
+  "statement": "the twist stays in the class at each level (twist-stable lines), or (Core_2) holds for twists of higher order than the polygon",
+  "tag": "hypothesis (R20.5, 90.4)"
+ },
+ "X.master.s4": {
+  "chain": "X.master",
+  "costumes": [
+   "Q.symmetry_conjecture_I"
+  ],
+  "kind": "LEMMA",
+  "label": "step 4 (Core_2)",
+  "open_as": "Q.core2",
+  "routes": [
+   {
+    "children": [
+     "X.master.refl",
+     "X.master.free"
+    ],
+    "name": "by stabiliser: (Refl) + (Free)",
+    "partial": [
+     "M.singularity_tower",
+     "M.orbit_principle"
+    ]
+   },
+   {
+    "gap": "Lane A (8): no list-length conjecture -- false at (32, 4); and it must hold at levels 4..64 over mu_128",
+    "name": "a list bound < M (orbit principle)",
+    "partial": [
+     "M.orbit_principle"
+    ]
+   },
+   {
+    "gap": "finite and combinatorial after Lemma U; needs M >= n'/2",
+    "name": "sheet exchange: Lane C's induction, base case d = 0",
+    "partial": [
+     "M.lemma_U_chord_products_factor_uniquely"
+    ]
+   }
+  ],
+  "source": [
+   {
+    "anchor": "| **4 Core** | (Core₂)",
+    "commit": "70905ece",
+    "date": "2026-09-27",
+    "file": "notes/MASTER_PLAN_20260927.md"
+   }
+  ],
+  "statement": "for M >= 4 in characteristic zero every close codeword is even: the deck group has no free orbit on any list",
+  "tag": "[C]<0> missing",
+  "tried": [
+   "K.cyclotomic.generic_point_arguments_cannot_prove_core2"
+  ]
+ },
+ "X.master.s5": {
+  "chain": "X.master",
+  "costumes": [
+   "Q.mixed_stratum_reopens_the_answer_point"
+  ],
+  "kind": "LEMMA",
+  "label": "step 5 base of the tower",
+  "routes": [
+   {
+    "gap": "the closed form of the dense cores, the collision lemma at period 2; the 2026-10-05 mixed-stratum draft is this census and conjectures it exceeds the budget",
+    "name": "census of the level-2 list as a function of (n', theta)"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "| **5 Base of the tower** |",
+    "commit": "70905ece",
+    "date": "2026-09-27",
+    "file": "notes/MASTER_PLAN_20260927.md"
+   }
+  ],
+  "statement": "the list at level 2 over the horizon and its census in closed form (free, pinned, reflection, dense)",
+  "tag": "[T] at n = 32; [C] missing"
+ },
+ "X.master.s6": {
+  "chain": "X.master",
+  "kind": "LEMMA",
+  "label": "step 6 all lines",
+  "open_as": "Q.rich_lines_conjecture_III",
+  "routes": [
+   {
+    "gap": "residue (0-i), (0-ii); the eigenspace clause is a reading (G41, G45.3)",
+    "name": "Lane G G3_Omega, G4, G5",
+    "partial": [
+     "M.carrier_line_ratio_characterisation",
+     "M.theorem_R_rich_pencils_are_folds"
+    ]
+   }
+  ],
+  "source": [
+   {
+    "anchor": "| **6 All lines** |",
+    "commit": "70905ece",
+    "date": "2026-09-27",
+    "file": "notes/MASTER_PLAN_20260927.md"
+   }
+  ],
+  "statement": "a rich line is a general carrier line, and the sub-period layer of a general horizon pencil is within budget unless the pencil is in an eigenspace of its linear stabiliser",
+  "tag": "first half [P]<any> above the count thresholds; second half [C], a reading"
+ },
+ "X.master.s7": {
+  "chain": "X.master",
+  "kind": "LEMMA",
+  "label": "step 7 field and assembly",
+  "open_as": "Q.accident_budget_conjecture_IV",
+  "routes": [
+   {
+    "gap": "(O3) is its instance at the named prime",
+    "name": "the counted budget GR_r / B_1"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "| **7 Field and assembly** |",
+    "commit": "70905ece",
+    "date": "2026-09-27",
+    "file": "notes/MASTER_PLAN_20260927.md"
+   }
+  ],
+  "statement": "#Bad <= B_0 + B_1 (C26.1); B_1 the accident budget, sorted by stabiliser, non-carrier lines included; then n' = 128",
+  "tag": "[P] assembly; [C]<r> the budget"
+ }
+}

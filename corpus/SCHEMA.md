@@ -14,6 +14,8 @@
 ## Required at write time
 
 - **bridge** — `type`, `domains`, `provenance`
+- **chain** — `title`, `file`, `date`, `target`, `source`
+- **chain_step** — `chain`, `label`, `statement`, `kind`, `source`
 - **claim** — `statement`, `status`, `standing`, `domains`, `provenance`, `verified_how`, `read_depth`
 - **concept** — `name`
 - **domain** — `name`
@@ -23,6 +25,7 @@
 - **question** — `asks`
 - **regime** — `name`, `params`
 - **step** — `from`, `to`, `via`, `provenance`, `standing`
+- **topic** — `name`, `gloss`
 
 Everything else is enrichment, added in the sweeps.
 
@@ -37,4 +40,4 @@ A support edge onto a node whose standing is `REFUTED` / `SUPERSEDED` / `TERMINA
 
 - statement ≤ 400 chars, ≤ 3 sentences
 - near-duplicate threshold 0.72 (Jaccard)
-- registry budgets — concepts 100, domains 12, formulas 250, objects 80, regimes 15
+- registry budgets — concepts 175, domains 12, formulas 1300, objects 80, regimes 15

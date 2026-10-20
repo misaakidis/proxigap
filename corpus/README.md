@@ -17,6 +17,9 @@ October notes: the radix-2 framework, places, Kummer, fold-clock and closing-pro
 | **closed** | 114 refuted / superseded / terminal, each with its killing commit |
 | **quarantined** | 8 items awaiting adjudication (one is a live challenge to the answer point) |
 
+**The chain atlas** (`views/CHAIN_ATLAS.md`, MCP `chains` / `chain_step`) holds the repository's proof
+chains as written, compiled against the graph, with every parallel route and closed attempt per step.
+
 **Start at `HINTS_FOR_THE_PROVER.md` § "Read first — 2026-10-20"** for where the prize stands
 and the ranked frontier.
 

@@ -1,0 +1,53 @@
+{
+ "X.closing": {
+  "absorbs": [
+   "X.master"
+  ],
+  "date": "2026-10-18",
+  "file": "notes/CLOSING_PROOF_ASSEMBLY_20261018.md",
+  "holds_in": [
+   "G.prize_deployed"
+  ],
+  "note": "collects the September proof chain, the master plan, Lane G, framework 318-395 and O026 115-157; amended the same day with conic peeling (398) and steering (400-402)",
+  "source": [
+   {
+    "anchor": "**The attack half is a theorem at BLS12-381**",
+    "commit": "c845895d",
+    "date": "2026-10-18",
+    "file": "notes/CLOSING_PROOF_ASSEMBLY_20261018.md"
+   }
+  ],
+  "target": "delta*_C = 1/2 - 8193/2^20 at BLS12-381: the attack half is a theorem there, the safety half reduces by proved links to (RB)",
+  "title": "The closing proof, assembled from the repository"
+ },
+ "X.general": {
+  "date": "2026-09-05",
+  "file": "THE_GENERAL_CHAIN.md",
+  "note": "written after O026 77-81 (before the answer point moved on 2026-09-02 had propagated: it reads THE_PROOF.md's a* = 2^{s*-1}+1); ledgers 8-10 appended 2026-10-13..16 record the framework lane's status against it",
+  "source": [
+   {
+    "anchor": "| **the integral half of the residue**",
+    "commit": "74c6d8f8",
+    "date": "2026-09-05",
+    "file": "THE_GENERAL_CHAIN.md"
+   }
+  ],
+  "target": "the safety side is Z-safety(3) (links 1-4, proved) plus TIV, the count of p-silent records against the budget (open)",
+  "title": "THE GENERAL CHAIN: one proof chain for the smooth domain"
+ },
+ "X.master": {
+  "date": "2026-09-27",
+  "file": "notes/MASTER_PLAN_20260927.md",
+  "note": "signed by Lanes G, A, C, R (6); 7 restates it by mechanism (Conjectures I-IV), 8 the lanes' feedback on 7",
+  "source": [
+   {
+    "anchor": "> **(Core₂)** `[C]⟨0⟩`, `M ≥ 4`: every such `c` is even.",
+    "commit": "70905ece",
+    "date": "2026-09-27",
+    "file": "notes/MASTER_PLAN_20260927.md"
+   }
+  ],
+  "target": "the safety half through the core problem: which codewords of degree <= N - M agree with the pulled-back word r_gamma on N + 1 points",
+  "title": "Master plan: one parametric chain, built from the core problem"
+ }
+}

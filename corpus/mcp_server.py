@@ -753,6 +753,85 @@ def t_add_question(a):
 S = {"type": "object", "properties": {}}
 
 
+def _brief(ns, i):
+    v = ns.get(i, {})
+    return {"id": i, "type": v.get("_type"), "status": v.get("status"), "standing": v.get("standing"),
+            "text": " ".join(str(v.get("expr") or v.get("statement") or v.get("asks") or v.get("scope") or "").split())}
+
+
+def t_chains(a):
+    """The chain atlas. Without `id`: every proof chain (date, target, root
+    status) and the same_statement clusters. With `id` = X.<chain>: that chain's
+    steps as a tree, each with its computed status beside the chain's own tag."""
+    g = C.load()
+    X, S = g.get("chains", {}), g.get("chain_steps", {})
+    res = C.compile_chains(g)
+    st = res["steps"]
+    if not a.get("id"):
+        return {"chains": [{"id": k, "date": v.get("date"), "file": v.get("file"), "target": v.get("target"),
+                            "roots": {r: st[r]["status"] for r in C.chain_roots(g, k)}}
+                           for k, v in sorted(X.items(), key=lambda kv: kv[1].get("date", ""), reverse=True)],
+                "clusters": [[{"step": s, "chain": S[s]["chain"], "label": S[s]["label"], "status": st[s]["status"]}
+                              for s in comp] for comp in C.chain_clusters(g)],
+                "statuses": "PROVED / CONDITIONAL / ASSUMED / UNBANKED / OPEN / BROKEN, computed against the corpus now"}
+    cid = a["id"]
+    if cid not in X:
+        return {"error": f"no chain {cid}", "chains": sorted(X)}
+
+    def tree(sid, seen):
+        v = S[sid]
+        node = {"step": sid, "label": v["label"], "status": st[sid]["status"], "chain_tag": v.get("tag"),
+                "statement": v["statement"]}
+        if sid in seen:
+            node["see_above"] = True
+            return node
+        seen.add(sid)
+        node["routes"] = [{"name": r["name"], "status": res["routes"].get((sid, i), {}).get("status"),
+                           "children": [tree(c, seen) for c in r.get("children") or []]}
+                          for i, r in enumerate(v.get("routes") or [])]
+        return node
+    seen = set()
+    return {"chain": cid, **X[cid], "roots": [tree(r, seen) for r in C.chain_roots(g, cid)]}
+
+
+def t_chain_step(a):
+    """One step of one chain, as a card: its statement and tag, every route
+    (proved by / partial / gap / tried), the step's costumes and closed
+    attempts, its links to steps of OTHER chains (with their status), and
+    everything else the corpus links to it that the step does not list."""
+    g = C.load()
+    S = g.get("chain_steps", {})
+    sid = a["id"]
+    if sid not in S:
+        return {"error": f"no chain step {sid}", "did_you_mean": [k for k in S if sid.split(".")[-1] in k][:10]}
+    ns = C.nodes(g)
+    res = C.compile_chains(g)
+    v = S[sid]
+    card = {"step": sid, "chain": v["chain"], "label": v["label"], "statement": v["statement"],
+            "chain_tag": v.get("tag"), "status": res["steps"][sid]["status"], "source": v.get("source"),
+            "open_as": _brief(ns, v["open_as"]) if v.get("open_as") else None,
+            "routes": [], "tried": [_brief(ns, x) for x in v.get("tried") or []],
+            "costumes": [_brief(ns, x) for x in v.get("costumes") or []],
+            "links": [{"rel": l["rel"], "to": l["to"], "to_chain": S[l["to"]]["chain"],
+                       "to_label": S[l["to"]]["label"], "to_status": res["steps"][l["to"]]["status"],
+                       "note": l.get("note")} for l in v.get("links") or []],
+            "linked_from": [{"rel": l["rel"], "from": k, "from_chain": w["chain"], "from_label": w["label"],
+                             "from_status": res["steps"][k]["status"]}
+                            for k, w in S.items() for l in w.get("links") or [] if l.get("to") == sid]}
+    for i, r in enumerate(v.get("routes") or []):
+        card["routes"].append({"name": r["name"], "status": res["routes"].get((sid, i), {}).get("status"),
+                               "children": r.get("children") or [],
+                               "proved_by": [_brief(ns, x) for x in r.get("discharged_by") or []],
+                               "partial": [_brief(ns, x) for x in r.get("partial") or []],
+                               "open_as": _brief(ns, r["open_as"]) if r.get("open_as") else None,
+                               "gap": r.get("gap"), "mechanisms": r.get("mechanisms") or [],
+                               "tried": [_brief(ns, x) for x in r.get("tried") or []]})
+    rel = C.chain_step_related(g, sid)
+    card["also_linked_in_the_corpus"] = {"live": [_brief(ns, x) for x in rel["live"]],
+                                         "closed": [_brief(ns, x) for x in rel["closed"]]}
+    return card
+
+
 def obj(**props):
     req = props.pop("_required", [])
     return {"type": "object",
@@ -770,6 +849,14 @@ PROV = {"type": "array", "items": ANY,
                        "verbatim in that file AT that commit."}
 
 TOOLS = [
+    ("chains", "THE CHAIN ATLAS: every proof chain in the repository, kept as written and compiled "
+     "against the corpus. No id: the chains, their targets and root statuses, and the clusters of steps "
+     "that state the same thing in different chains. id = X.<chain>: that chain's step tree.",
+     obj(id="string"), t_chains),
+    ("chain_step", "One step of one proof chain as a card: every route to it (proved by / partial / gap / "
+     "tried), its closed attempts, its costumes, its links to the parallel steps of OTHER chains, and "
+     "everything else in the corpus linked to it. Use it to compare routes and choose.",
+     obj(id="string", _required=["id"]), t_chain_step),
     ("ask", "THE ENTRY POINT. Free text -> a position, not a list: hits with "
      "their standing, what they rest on, what contradicts them, what is closed "
      "nearby, and whether the literature was searched.",

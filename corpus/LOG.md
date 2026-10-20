@@ -8362,3 +8362,34 @@ on the linear-type layer it is 0.18 bit (census ≤ 11.72 C₁), and the peel no
 **The prize is not proved.**
 
 **GAP BACKFILL 6 COMPLETE.** 12 batches (98–109) over the 977 commits from `c7b29765` (2026-10-04) to `5df40359` (2026-10-20). Totals moved from `{claims 425, formulas 676, steps 345, questions 38, bridges 42, objects 50, concepts 150, literature 83, closed 76}` to the counts in `STATE.json`. `STATE.json` → mode incremental, watermark `5df40359`; the open contradiction on the answer point is recorded there.
+
+---
+
+## Batch 110 — 2026-10-20: the chain atlas opens — the three newest proof chains ingested as written
+
+**What and why.** The repository holds about forty "proof chains" (root documents such as `THE_PROOF.md`, `THE_BEAUTIFUL_CHAIN.md`,
+`THE_GENERAL_CHAIN.md`, `SAFETY_CHAIN.md`, and some twenty-five in `notes/`). Each assembles the prize from steps, in its own
+vocabulary, at its own date, often for a target that has since moved. The user asked for a graph that links all of that work so a
+route can be chosen later — explicitly **without** a canonical decomposition now ("there is no canonical, we will decide this later").
+
+**Schema (`corpuslib`, linted).** `X.<chain>` records (file, date, target in the chain's words, anchored source); each chain's own
+steps `X.<chain>.<step>` (label, statement, kind, the chain's own tag, anchored source) with **routes** (ANY suffices; a route has
+children of the same chain — ALL needed — or corpus discharges, partials, an open question, a gap, closed attempts); and **typed links**
+between steps of different chains, the only place chains meet: `same_statement`, `same_role`, `same_method`, `stronger_than`,
+`weaker_than`, `splits_into`. Status is computed against the corpus now, beside the chain's tag: PROVED, CONDITIONAL, ASSUMED,
+**UNBANKED** (the chain proves it, the corpus has no node to check it against), OPEN, **BROKEN** (the chain relied on a node that has
+since died). `same_statement` clusters are computed — candidates for a canonical step, not chosen. Topics (`T.*`) are registered as an
+empty collection for later.
+
+**Ingested (newest first):** `X.closing` (`CLOSING_PROOF_ASSEMBLY_20261018.md`, 13 steps), `X.master` (`MASTER_PLAN_20260927.md`,
+12 steps), `X.general` (`THE_GENERAL_CHAIN.md`, 2026-09-05 with ledgers to 10-16, 9 steps); 9 cross-chain links, two of them sourced
+identifications by the assembly itself ((L1) = master step 6; (L3) = master step 7), giving the first two clusters.
+
+**What the compile shows.** The attack half is PROVED in `X.closing`, with two independent routes for (★′). Every chain's safety
+half is OPEN. Three steps that the chains call proved are UNBANKED — the general chain's flatness (link 1) and eigen-law (link 2), the
+master plan's step 2 — the corpus never banked them as nodes. `X.general`'s Z-safety(3) is PROVED and plays the role of `X.closing`'s
+(L2) (`same_role`): the exact half in two eras. No BROKEN step among the three — expected, since these are the newest chains.
+
+**Views and tools.** `views/CHAIN_ATLAS.md` (chains, clusters, cross-chain links, each chain's step tree with routes, a Mermaid
+diagram); MCP `chains` (atlas or one chain's tree) and `chain_step` (one step as a card: routes, tried, costumes, links to other chains
+with their status, and everything else in the corpus linked to it). Lint 0 problems.
