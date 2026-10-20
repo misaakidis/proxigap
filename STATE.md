@@ -1,3 +1,15 @@
+## 2026-10-21 (session wozniak, new numbering CA*) — Conjecture A symbolically: coset-depth factorization, singles count, exact e_3 reduction
+
+**Read:** `notes/CONJECTURE_A_SYMBOLIC_20261021.md` (sections CA1–CA4; harness `experiments/cA01_depth_transfer.py`, about 6 s). Numbering CA* and
+harness prefix `cA` are this session's, independent of round-note §§198+ (parallel session). **Proved:** every `T ⊂ μ_N` factors as
+`E_T(y) = Π_i E_{Σ_i}(±y^{2^i})` with `Σ_i ⊂ μ_{N/2^i}` pair-free (unions of `μ_M`-cosets with `M > j` are spectators for `e_j`); `e_j(T) = 0` iff a
+transferred window functional dies by depth `⌊log₂ j⌋ + 1`, the antipodal family being exactly death at depth 1; the singles count
+`#{T : d singles} = C(N/2, d)2^{N/2}`, so at rate ½ and bounded margin the **inequality form** of Conjecture A (the form §198 leaves standing) holds
+automatically for every family with `O(1)` singles or `O(1)` non-singles (including §198's main sporadic shape) and is a statement only about
+the balanced regime `d, t − d = Θ(N)`; for `e_3`, `Z(e_3) = 2^{N/2} + Σ_{admissible Σ_0} 2^{a(Σ_0)}` exactly (1 056 at `N = 16`), and integrality
+`e_1(Σ) | e_3(Σ)` forces the ideal `(e_1(Σ))` to be `σ_3`-invariant (Newton: `p | 2σ_3(p)`). **Open:** count pair-free sums with `σ_3`-invariant
+ideal in the balanced regime; the general-`j` integrality lemma. Conjecture A is not proved. The prize is not proved.
+
 ## 2026-10-20 (late night, session proxigap-05) — CHECKPOINT: Conjecture A assembled as the equivariant count; §§187–196 banked
 
 **Read first:** the direction note's Statement 4 paragraphs "The equivariant count" and "Programme for Statement 4, restated", then round
