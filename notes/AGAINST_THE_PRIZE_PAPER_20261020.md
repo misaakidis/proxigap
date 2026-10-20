@@ -44,9 +44,11 @@ both documents for unrelated reasons: there, the size of their field; here, the 
    ("size-only proofs refuted below `n/log₂ q_min(n)`"). Same tool, already in use.
 4. **Theorem 5.3 (CS25)** is what the map's §8 uses for the list's safety one rung after MCA. Already in use.
 5. **§7, "the effect of interleaving"** asks whether Lemma 2.10's blow-up is tight. The repository's
-   `K.coding.interleaving_is_free_for_the_list_in_the_prize_range` (a random projection is injective on a list of size `ε*|F|` when
-   `(m−1)(ε*|F|)² < |F|`) answers it in the prize regime: at their 186-bit field for every `m ≤ 2^{68}`; at BLS12-381 only for `m = 2`
-   (`2^{254} < 2^{254.86}`, 0.86 bits) `[D]` — the exact banked form should be checked against this arithmetic before it is quoted.
+   `K.coding.interleaving_is_free_for_the_list_in_the_prize_range` (O026 §174(a)) answers it in the prize regime: a random
+   projection `r ∈ F^m` identifies two distinct interleaved codewords only on one hyperplane, so a list of size `⌊ε*|F|⌋ + 1`
+   projects injectively whenever `ε*²|F| + ε* < 2`, i.e. `|F| < 2^{256}` at `ε* = 2^{−128}`, **for every `m` and every `F`-linear
+   code** — at BLS12-381 with 1.14 bits of room, at the paper's 186-bit field with 70. *(An earlier version of this line carried a
+   spurious factor `(m − 1)`; corrected on review, 2026-10-20.)*
 
 ## 3. Novelty — what the repository has that the paper does not
 
@@ -56,8 +58,12 @@ both documents for unrelated reasons: there, the size of their field; here, the 
 2. **A prime-field instance with the attack half proved, in general-first form.** Rung `8192` (`δ = ½ − 2^{−7}`) is attacked at
    BLS12-381 (`3^{82}` distinct certificates, `M.star_prime_distinctness_at_bls12_381`); and — lane C's derivation today, from the
    height of the certificate box `{−2..2}^{82}×{−1,0,1}^2` in `Z[ζ_{256}]` (norm `≤ 2^{535.4}`) — for every `p ≡ 1 (mod 2^{20})` with
-   `2^{222} ≲ p < 2^{257.96}` outside an explicit `E_att` of density `≤ 2^{−35.8}` among the `2^{229.43}` admissible primes in
-   `[2^{252}, 2^{256})`, with `r ∉ E_att` the certified `(★′)` `[D, pending review]`. The paper has no MCA or CA lower bound near
+   `p < 2^{257.97}` outside `E_all := {p : some degree-one prime above p contains a nonzero element of the box}` — of density
+   `≤ 2^{−35.9}` among the `2^{229.43}` admissible primes in `[2^{252}, 2^{256})` (per octave `b`: `≤ 2^{−(b − 215.8)}`, nontrivial
+   from `b ≈ 221`) — the attack holds for every identification `g`; at `r` it holds for the certified `g₀` of `(★′)`
+   (`M.star_prime_distinctness_at_bls12_381` certifies `r ∉ E(g₀)`, not `r ∉ E_all`). Steps (trace orthogonality of the power basis,
+   AM–GM `|N(α)| ≤ 330^{64} = 2^{535.44}`, at most two prime ideals of norm `≥ 2^{252}` per box element, `2^{192.57}` boxes up to sign)
+   reviewed `[P]`; the prime count is PNT in progressions `[D]`; harness owed (`o026ui`), so the claim is `[D]` until it is banked. The paper has no MCA or CA lower bound near
    capacity at a 255-bit prime field (its own §6.4 says it cannot apply KKH26 to its setting; Lemma C.2 needs `q > s^{s/2}`).
 3. **The parametric answer point.** With `ε* = |F|^{−1/2}` the attack gadget crosses the budget at `a_att(n, b) ≈ 1.585·n/(b − 55)`,
    `b = log₂|F|` (lane C `[D]`), i.e. `δ* ≈ 1 − ρ − 2/b` at rate `½` (fold-clock §72: `L* ≈ b`, `δ* = ½ − 2/b − 1/n`): **the field size,
@@ -69,8 +75,11 @@ both documents for unrelated reasons: there, the size of their field; here, the 
    language these classify the `(G, r, q)`-useful families with `λ = 0` (only coset unions) and bound the layers of any pencil.
 5. **Safety-half upper bounds beyond Johnson at the named prime** (partial): the coordinate line from rung `39 088` for every
    256-bit prime with no exceptional set (`M.conjugacy_lever_coordinate_line`); carrier lines of linear type `≤ 2^{126.64}` at rung
-   `8193` for `p ≥ 2^{254.64}` outside `E_lin` of density `≤ 2^{−140}` (lane C's reading of `M.census_linear_type_layer_bound`
-   `[D, pending review]`). The paper's upper bounds stop at Johnson.
+   `8193` for `p ≥ 2^{254.64}` outside `E_lin` of density `≤ 2^{−139}` — `E_lin` the union of the finite characteristic-zero-nonzero
+   lists the DP of §401–§402 takes as upper bounds (collinear triples, pair-plane lines, `τ`-fibres and their reflection
+   identification, `e₁(c) ≠ 0`, `B_c(y) ≠ 0`, distinct `E`-points, charge cosets; each of height `≤ 72^{128}`, at most `2^{88}` primes
+   per octave), reviewed `[P]` modulo the same harness; the DP never evaluates a configuration mod `r`. Scope unchanged: linear-type
+   layer 2 of carrier lines only. The paper's upper bounds stop at Johnson.
 6. **The reduction and its no-gos.** Safety ⟸ (RB) ⟸ L1 ∧ L2 ∧ L3 with 0.37 bits of room; the proof that every proof between
    `0.456` and `0.492` must use primality (`M.three_regimes_of_the_radius_at_r`); the averaged theorem (all but `2^{−103.8}` of
    admissible primes, per fixed pencil, `2^{−63}` over monomial pencils) — the dual of the paper's §7 "derandomise random-domain RS
