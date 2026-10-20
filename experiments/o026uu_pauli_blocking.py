@@ -150,6 +150,22 @@ def random_wave_h2():
             obs += len(key.get((te, target.astype(np.int64).tobytes()), []))
             pred += calib[te] * predicted(te, target)
         out[t] = (obs, round(pred))
+    # the survivors at t = 11, 15: neither parity class closed one level further down (subsets of mu_8)
+    def closed8(e):
+        st = set(e)
+        return bool(st) and all((x + 4) % 8 in st for x in st)
+    neither = 0
+    for t in (11, 15):
+        for to, Sv, target in rows:
+            te = t - to
+            if te < 2 or te > 14 or not Sv.any():
+                continue
+            for i in key.get((te, target.astype(np.int64).tobytes()), []):
+                ex = [a for a in range(16) if i >> a & 1]
+                Xe = [a // 2 for a in ex if a % 2 == 0]
+                Xo = [(a - 1) // 2 for a in ex if a % 2 == 1]
+                neither += not (closed8(Xe) or closed8(Xo))
+    out["survivors with neither class closed"] = neither
     return out
 
 
@@ -157,8 +173,11 @@ def main():
     print("(1) padding lemma: %d random cores and lines at N=16, %d at N=32" % (check_padding(16, 150), check_padding(32, 150)))
     print("(2) Bloch-sector rank formula: %d random coset unions at N=32" % check_bloch(32, 300))
     rw = random_wave_h2()
+    surv = rw.pop("survivors with neither class closed")
+    assert surv == 896, surv
     assert {t: v[0] for t, v in rw.items()} == {7: 0, 9: 0, 11: 192, 13: 0, 15: 704}, rw
     assert all(v[1] > 10 * max(v[0], 1) / 2 for v in rw.values()), rw
+    print("    all %d survivors have neither parity class antipodally symmetric one level down" % surv)
     print("(3) h_2 at N=32, closed odd class, S != 0: observed vs random-wave prediction:", rw)
     print("The prize is not proved.")
 

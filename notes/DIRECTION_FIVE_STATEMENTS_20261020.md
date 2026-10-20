@@ -342,6 +342,16 @@ ratio of two `e_m(T^M)`, the margin-2 value `γ = ∓1/(εe₁(T))` and the Klei
 earlier consequence "(b): mixed types never raise the challenge count above the pure types" is withdrawn: it applied only to product cosets of
 shape (α), and read on the Klein-four-group family (shape β) it would cap the challenges near `2^{N/2}` against the computed `2^{0.56N}`.
 
+*The equivariant count (round note §187, harness `o026uv`) — the current form of the programme.* Agreement margin `a = |S| − k` = codimension of
+the error set's secant flat = number of Hankel rows. **Polyphase reduction `[P]`:** a union of `μ_M`-cosets on a line in one polyphase class
+`x^ρF[x^M]` is bad iff its quotient set is bad for the quotient line on `RS[μ_{N/M}, ⌈(k − ρ)/M⌉]`, at agreement margin `a′` equal to the
+number of Hankel rows in that class; `a′ ≤ 1` is the subgroup mechanism, `a′ = 2` with a binomial quotient line is the class-congruence
+family, and the attack exponent is a pull-back invariant. **Existence `[P]`** (Alexeev–Cahill–Mixon, Thm 9): a margin-2 monomial line has
+bad sets iff its two frequencies leave a polyphase class mod some `2^i` short. **Conjecture A, equivariant form `[C]`:** every exponential
+family of bad sets of a line is, up to free single points and `2^{o(N)}` exceptions, the family of `H`-invariant sets for a subgroup
+`H ≤ D_N` preserving the line, at effective agreement margin `a_eff ≤ 2` (`a_eff ≤ 1`: all invariant sets; `a_eff = 2`: one quadric of the
+quotient). Translations are proved; reflections are being computed (lane G); the converse is the open content.
+
 *Free-fermion form (round note §186, harness `o026uu`, `notes/CONJECTURE_A_PHYSICS_20261020.md`).* Statement 3 is Pauli blocking: `T` is bad iff the
 two-fermion probe `c†_{s(u)}c†_{s(w)}` cannot be added to the Slater determinant of the band-projected position orbitals of `T`. Proved
 there: the padding lemma (a core plus free points is bad iff the core is, so free coordinates are spectators and every

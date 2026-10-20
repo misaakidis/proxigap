@@ -1,5 +1,7 @@
 # Conjecture A as a free-fermion problem (2026-10-20, night)
 
+**Gate corrections (lane R, round note §186 addendum):** Pauli blocking is equivalent to "bad, or correlated agreement, or `γ = ∞`" (a Schubert incidence); the padding lemma covers free single points only; the predicted random-wave numbers are a model `[D]`. Established names: Schubert incidence, bialternant, antipodally symmetric, `σ`-anti-invariant part, polyphase class.
+
 Read with `notes/DIRECTION_FIVE_STATEMENTS_20261020.md` (Statement 4 and its restated programme) and round note §186 (harness
 `experiments/o026uu_pauli_blocking.py`). Prior: the peer's one-line identification of margin-2 bad sets with lattice nodes of a Slater
 determinant (`notes/CONJECTURES_A_B_STRATEGY_20261020.md`, "Free fermions"), and the August note `notes/dirac_slater_wick_ncg_gc.md`.
