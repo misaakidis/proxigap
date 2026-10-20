@@ -512,6 +512,12 @@
     "commit": "d496af5",
     "date": "2026-08-24",
     "file": "notes/PROTOCOL_DICTIONARY_20260824.md"
+   },
+   {
+    "anchor": "`(number of bad γ) × (largest list) ≥ C(s, r)`",
+    "commit": "4bab4525",
+    "date": "2026-10-14",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
    }
   ],
   "read_depth": "NOTE",

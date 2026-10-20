@@ -645,6 +645,12 @@
     "commit": "69e93aa5",
     "date": "2026-09-09",
     "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   },
+   {
+    "anchor": "which has rank 10 on 62 columns: a subspace of dimension 52, density `2^{−10}`",
+    "commit": "d5405705",
+    "date": "2026-10-14",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
    }
   ],
   "read_depth": "COMMIT",
@@ -784,6 +790,69 @@
   "status": "PROVED",
   "verified_how": "426-J's valuation count"
  },
+ "K.padic.no_digit_step_between_two_and_p": {
+  "concepts": [
+   "C.total_ramification",
+   "C.ultrametric"
+  ],
+  "domains": [
+   "D.padic",
+   "D.cyclotomic"
+  ],
+  "edges": [
+   {
+    "fence": "the same limit read on the group ring F_p[Z/N]; this node reads it on the cokernel of one record",
+    "kind": "kin",
+    "to": "K.padic.the_two_adic_calculus_has_no_analogue_at_the_field_prime"
+   },
+   {
+    "fence": "the reflection lane's version: structure exists only at 2",
+    "kind": "kin",
+    "to": "K.cyclotomic.two_is_the_only_prime_with_structure"
+   },
+   {
+    "fence": "the total length that ties the two primary parts is the chord mass",
+    "kind": "kin",
+    "to": "M.product_formula_at_the_torsion_point"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.e_j",
+  "payoff": "Do not try a single-configuration induction between 2 and p (STATE do-not-repeat): depth at 2 and orphan status at p are independent, tied only through the total length (the chord mass).",
+  "provenance": [
+   {
+    "anchor": "and away from it, and **a finite module is the direct sum of",
+    "commit": "347cdf75",
+    "date": "2026-10-15",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
+   },
+   {
+    "anchor": "and at `p` the tree has no metric signature.**",
+    "commit": "d444e72c",
+    "date": "2026-10-15",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
+   },
+   {
+    "anchor": "§§64 and 66 said the fold \"eats the top bit\" and that \"the dive cannot come back\"",
+    "commit": "05e9117d",
+    "date": "2026-10-15",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
+   },
+   {
+    "anchor": "Depth at 2 and orphan status at `p` are independent, so there is no digit step between the places.",
+    "commit": "ea86ef6c",
+    "date": "2026-10-15",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "For one configuration the record's cokernel is a finite module whose 2-primary part is the depth and whose odd primary parts are the orphans, and a finite module is the direct sum of its primary parts, so no induction between 2 and p runs through one configuration. Along the tower the unfold is the quadratic formula; across places there is no way back: at p the torsion tree has no metric.",
+  "status": "DERIV",
+  "verified_how": "on the page: the primary decomposition is [P] (§57); 'one tree, three metrics' (§64) and the cross-place reading (§67, §68) are [D]. Gauss sums couple the primes only as Galois-equivariant sums over the whole field (§46, §57)."
+ },
  "K.padic.only_at_two_are_the_digits_of_a_vertex_the_digits_of_its_exponent": {
   "concepts": [
    "C.total_ramification",
@@ -840,6 +909,12 @@
     "anchor": "The prize's primes fix every sheet, so the field half has the same signs as the exact half",
     "commit": "dd3bdd01",
     "date": "2026-10-17",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
+   },
+   {
+    "anchor": "`(1 + T)^s ≡ Π_i (1 + T^{2^i})^{s_i}",
+    "commit": "c6d36cfe",
+    "date": "2026-10-14",
     "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
    }
   ],
@@ -1046,6 +1121,12 @@
     "commit": "e9dc2aa4",
     "date": "2026-09-07",
     "file": "notes/PRIZE_PROOF_NS1003_20260907.md"
+   },
+   {
+    "anchor": "**NS1003's exact law is the half-turn ceiling** `[D]`",
+    "commit": "69138bae",
+    "date": "2026-10-14",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
    }
   ],
   "read_depth": "COMMIT",
@@ -1174,6 +1255,47 @@
   "states": "M.band_law_and_the_two_speeds",
   "status": "MEASURED",
   "verified_how": "Measured at every odd multiplier and level tested; the recursive horizon is an exact Merkle sum over paths of q-binomials, parametric in form but not a shortcut."
+ },
+ "K.padic.the_fold_eats_the_top_bit": {
+  "concepts": [
+   "C.fold"
+  ],
+  "domains": [
+   "D.padic"
+  ],
+  "edges": [
+   {
+    "fence": "what the sentence should have said",
+    "kind": "kin",
+    "to": "K.padic.no_digit_step_between_two_and_p"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "killed_by": "05e9117d",
+  "object": "O.folded_multiset",
+  "provenance": [
+   {
+    "anchor": "it eats the top bit of the angle",
+    "commit": "d444e72c",
+    "date": "2026-10-15",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
+   },
+   {
+    "anchor": "What the dive cannot do is come back",
+    "commit": "d444e72c",
+    "date": "2026-10-15",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "SUPERSEDED",
+  "statement": "The fold halves the order of a vertex and eats the top bit of its angle, the sheet, so the dive down the tower cannot come back: a configuration is not recoverable from its fold.",
+  "status": "DERIV",
+  "superseded_by": "M.unfold_is_the_quadratic_formula",
+  "verified_how": "a reading on the page (§64, §66), corrected by the author at §67.",
+  "why_closed": "Places §67 (05e9117d) corrects §§64, 66: along the tower the unfold is the quadratic formula (M.unfold_is_the_quadratic_formula) -- fold plus even part plus one sign per point recovers the configuration, and the bit the fold removes is the sign of a square root. What does not exist is the way back ACROSS the places (K.padic.no_digit_step_between_two_and_p)."
  },
  "K.padic.the_frobenius_tower_moves_a_layer_to_a_conductor": {
   "concepts": [
@@ -1641,6 +1763,12 @@
     "commit": "f6298261",
     "date": "2026-10-17",
     "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
+   },
+   {
+    "anchor": "**the first `n` rows of Pascal are solid modulo `p`**",
+    "commit": "aa95ceb6",
+    "date": "2026-10-15",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
    }
   ],
   "read_depth": "NOTE",
@@ -1831,6 +1959,12 @@
     "commit": "b369bcb0",
     "date": "2026-10-14",
     "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "`v(Σ a_w β_w) = min_w (w + 2^k v₂(a_w))`",
+    "commit": "4bab4525",
+    "date": "2026-10-14",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
    }
   ],
   "read_depth": "COMMIT",

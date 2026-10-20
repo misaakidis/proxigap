@@ -399,6 +399,12 @@
     "commit": "3a36dc0c",
     "date": "2026-10-15",
     "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "the paper's own verdict on two primes is that they do not combine non-trivially",
+    "commit": "3a36dc0c",
+    "date": "2026-10-15",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
    }
   ],
   "scope": "Do Buium-Simanca's arithmetic PDEs (a prime as space, a formal variable as time) give an operator calculus for the fold of the 2-power polygon?",
@@ -417,6 +423,12 @@
     "commit": "4c0eacf2",
     "date": "2026-10-16",
     "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "**The sequences do not match.** Buzzard–Calegari's slopes of `U_2` on weight-zero forms are",
+    "commit": "4c0eacf2",
+    "date": "2026-10-16",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
    }
   ],
   "scope": "Is the lane's turn theory the spectral theory of U_2 on 2-adic overconvergent weight-0 forms (Buzzard-Calegari slopes)?",
@@ -501,13 +513,19 @@
     "commit": "a4b4f522",
     "date": "2026-10-09",
     "file": "notes/SMOOTH_DOMAIN_TECHNIQUES_20261009.md"
+   },
+   {
+    "anchor": "The system `(Q(c_n))_n` is Coleman's power series `f(T) = Q(2 + T²/(1 + T))`",
+    "commit": "4bab4525",
+    "date": "2026-10-14",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
    }
   ],
   "queries": [
    "Coleman norm operator division values in local fields cyclotomic Z_p tower Coates Sujatha proposition 2.2.3"
   ],
   "scope": "Is NS1003 s54's relative-norm identity Coleman's norm operator, and does Iwasawa/Coleman theory bound the valuation along the tower?",
-  "summary": "Coleman 1979 (Division values in local fields, Invent. Math. 53), as printed in Coates-Sujatha, Cyclotomic Fields and Zeta Values (2006), Def. 2.2.1 / Prop. 2.2.3. CONFIRMED letter-for-letter: NS1003 s54's identity E_T(-Y^2) = E_T~(Y)E_T~(-Y), i.e. (N g)((1+U)^2-1) = g(U)g(-2-U), is the p=2 case of Coleman's norm operator for the formal group Ghat_m; verified independently by specialising Anderson's Lubin-Tate formula (arXiv math/0510355). The 'Nf = f vs f^phi' ambiguity resolves to Nf = f, no twist, since k = H = Q_2 has no unramified part. SCOPE CAVEAT: Coleman's interpolation theorem (norm-coherent UNIT sequences <-> fixed points of N) does not apply to our records, which are generically not units -- their positive valuation is what s58 measures. Open and newly askable: is any family (e.g. T_h) norm-coherent up the tower? Separately NEGATIVE: s58's law v = 5h/2 - 6 (h = 2^a) is NOT of Iwasawa shape mu*p^a + lambda*a + nu (5/2 is not an integer, and there is no linear-in-a term); Weierstrass preparation over Z_2[[T]] transcribed from two primaries. Also: the standard structure theory of local units assumes p odd at the load-bearing step, and Kummer's lemma has no clean p=2 analogue found. [X] CORRECTED (NS1003 s60(e), 2026-09-08): the FORMULA matches Coleman's operator, but the norm in s54's identity is taken in the evaluation variable Y (the involution Y -> -Y), not in the tower parameter zeta - 1: E_T~(-Y) is the Galois conjugate of E_T~(Y) only when every element of T~ is odd (3 of 4 test sets differ, ns1003ac). Coleman's theorem's setting does not transfer, and the 'norm-coherent family' lead is withdrawn as posed.",
+  "summary": "Coleman 1979 (Division values in local fields, Invent. Math. 53), as printed in Coates-Sujatha, Cyclotomic Fields and Zeta Values (2006), Def. 2.2.1 / Prop. 2.2.3. CONFIRMED letter-for-letter: NS1003 s54's identity E_T(-Y^2) = E_T~(Y)E_T~(-Y), i.e. (N g)((1+U)^2-1) = g(U)g(-2-U), is the p=2 case of Coleman's norm operator for the formal group Ghat_m; verified independently by specialising Anderson's Lubin-Tate formula (arXiv math/0510355). The 'Nf = f vs f^phi' ambiguity resolves to Nf = f, no twist, since k = H = Q_2 has no unramified part. SCOPE CAVEAT: Coleman's interpolation theorem (norm-coherent UNIT sequences <-> fixed points of N) does not apply to our records, which are generically not units -- their positive valuation is what s58 measures. Open and newly askable: is any family (e.g. T_h) norm-coherent up the tower? Separately NEGATIVE: s58's law v = 5h/2 - 6 (h = 2^a) is NOT of Iwasawa shape mu*p^a + lambda*a + nu (5/2 is not an integer, and there is no linear-in-a term); Weierstrass preparation over Z_2[[T]] transcribed from two primaries. Also: the standard structure theory of local units assumes p odd at the load-bearing step, and Kummer's lemma has no clean p=2 analogue found. [X] CORRECTED (NS1003 s60(e), 2026-09-08): the FORMULA matches Coleman's operator, but the norm in s54's identity is taken in the evaluation variable Y (the involution Y -> -Y), not in the tower parameter zeta - 1: E_T~(-Y) is the Galois conjugate of E_T~(Y) only when every element of T~ is odd (3 of 4 test sets differ, ns1003ac). Coleman's theorem's setting does not transfer, and the 'norm-coherent family' lead is withdrawn as posed. STATUS 2026-10-14 (places §3.1-3.2, harness o026se): for the reflection certificate as a polynomial Q in the Chebyshev coordinate, evaluated at the tower points c_n = 2cos(4 pi/n), the norm IS taken in the tower parameter (-c_{2n} is the conjugate of c_{2n} over Q(c_n)), so (FQ)(c^2 - 2) = Q(c)Q(-c) is Coleman's norm operator for G^_m mod +-1 and (Q(c_n))_n is Coleman's series f(T) = Q(2 + T^2/(1 + T)): the depth folds, the Lucas order is a tower invariant, and the depth is v_2 of the constant term of F^k Q (M.certificate_fold_is_colemans_norm_operator). The first question is answered YES for the certificate; the 2026-09-08 correction stands for NS1003 s54's identity on records, normed in the evaluation variable. The second stays NO: the interpolation theorem needs units, and nothing bounds the depth along the tower (places §27: content three at 256; §51: Weierstrass preparation is the turn recursion, v = h mu + lambda, and extremal sections are not one fixed Iwasawa element).",
   "verdict": "PARTIAL"
  },
  "L.coulangeon_designs": {
@@ -1547,6 +1565,24 @@
   "scope": "What is the best published support/uncertainty inequality on Z/2^m, and is it coset-free?",
   "summary": "R. Meshulam, An uncertainty inequality for finite abelian groups, European J. Combin. 27 (2006) 63-67 (arXiv:math/0312407); read in full. For consecutive divisors d1 < d2 of n with d1 <= |supp f| <= d2: |supp fhat| >= (n/(d1 d2))(d1 + d2 - |supp f|). Sharp -- Delvaux-Van Barel Thm 10 attains it at every prime power -- and valid on every finite abelian group including Z/2^m. It bounds SUPPORT SIZES under a divisor-lattice hypothesis, not individual e_j under 'no antipodal pair', so it is the benchmark any statement of (K1) must say what it adds to, not a proof of it.",
   "verdict": "FOUND"
+ },
+ "L.mestre_two_adic_agm": {
+  "about": [
+   "M.unfold_is_the_quadratic_formula",
+   "K.padic.no_digit_step_between_two_and_p"
+  ],
+  "as_of": "2026-10-15",
+  "provenance": [
+   {
+    "anchor": "**The literature's one cross-place AGM, and why it does not apply.**",
+    "commit": "05e9117d",
+    "date": "2026-10-15",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
+   }
+  ],
+  "scope": "Does a cross-place AGM (Mestre's 2-adic AGM: Landen on a canonical lift) transport the fold calculus from the prime 2 to the field prime p?",
+  "summary": "Mestre's 2-adic AGM counts points of curves over F_{2^n} by iterating Landen on a 2-adic canonical lift and reading a Frobenius trace: the AGM's place equals the field's characteristic. For the prize the field has odd characteristic, the fold's AGM lives at 2, the polygon's lift is the trivial Teichmueller lift and Frobenius is trivial on mu_n in F_p, so it does not apply; a p-adic AGM would need the polygon's tower to ramify at p, which it does not. Cited from memory on the page, not fetched.",
+  "verdict": "NOT-FOUND"
  },
  "L.mmp_singularities": {
   "about": [

@@ -9063,5 +9063,143 @@
   "via": [
    "C.lucas_lehmer_fold"
   ]
+ },
+ {
+  "from": [
+   "M.level_polynomial_is_the_iterated_fold"
+  ],
+  "provenance": [
+   {
+    "anchor": "`(F Q)(c² − 2) = Q(c) Q(−c)`",
+    "commit": "4bab4525",
+    "date": "2026-10-14",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.certificate_fold_is_colemans_norm_operator",
+  "verified_how": "the tower is Lubin-Tate for 2 and [2] is the fold; the k-th norm's constant term is the absolute norm Res(phi^k, Q); checked by o026se",
+  "via": [
+   "C.lucas_lehmer_fold",
+   "C.total_ramification"
+  ]
+ },
+ {
+  "from": [
+   "K.padic.the_valuation_is_tie_free_hence_exact"
+  ],
+  "provenance": [
+   {
+    "anchor": "**(K1⁺⁺) is a turn recursion** `[P]`/`[T]` (`o026sk`)",
+    "commit": "b369bcb0",
+    "date": "2026-10-14",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.record_turn_recursion",
+  "verified_how": "the tie-free minimum in the Hasse-derivative basis, written as content plus order of the reduced imbalance; o026sk",
+  "via": [
+   "C.mahler_moments"
+  ]
+ },
+ {
+  "from": [
+   "M.record_turn_recursion",
+   "M.carry_polynomial_and_q_adic_turn_laws"
+  ],
+  "provenance": [
+   {
+    "anchor": "`R/2 ≡ K + P₁ + t^{h/2}·Q₀",
+    "commit": "ef35d989",
+    "date": "2026-10-14",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.turn_to_turn_formula",
+  "verified_how": "divide out one turn: t^h + 1 = (t + 1)^h - 2S with S = t^{h/2} mod 2 (Kummer), so the next digit gains the square-rotated raw digit; exact on 32 readings (o026sn)",
+  "via": [
+   "C.kummer"
+  ]
+ },
+ {
+  "from": [
+   "M.descent_equations"
+  ],
+  "provenance": [
+   {
+    "anchor": "E(±X) = P ± √(P² − N),   P² − N = X²·R(X²)².",
+    "commit": "665fa788",
+    "date": "2026-10-14",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.unfold_is_the_quadratic_formula",
+  "verified_how": "E(X)E(-X) = P^2 - X^2 R^2 solved for the sheets as the roots of Z^2 - 2PZ + N; middle-layer form checked by o026sq",
+  "via": [
+   "C.graeffe"
+  ]
+ },
+ {
+  "from": [
+   "M.balance_theorem_prime_power_polygon",
+   "M.polygon_lattice_is_the_prime_ideal"
+  ],
+  "provenance": [
+   {
+    "anchor": "is an integer combination of the histograms. **`E` pierces the point iff",
+    "commit": "edfef28f",
+    "date": "2026-10-15",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.piercing_is_imbalance_vanishing_at_the_base",
+  "verified_how": "Step 1 is the balance theorem on the window strings, Step 2 the butterfly, Step 3 the prime ideal as the balanced lattice plus the new carries; on the page",
+  "via": [
+   "C.vanishing_sums",
+   "C.butterfly"
+  ]
+ },
+ {
+  "from": [
+   "M.flip_jet_expansion"
+  ],
+  "provenance": [
+   {
+    "anchor": "**the Boolean layer sum is the Frobenius trace of",
+    "commit": "e84e03f2",
+    "date": "2026-10-15",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.fold_pushforward_couplings",
+  "verified_how": "the flip jet in Boolean coordinates is the Hamiltonian with couplings (-2)^{|J|}; Fourier inversion modulo 2^r counts the content-r patterns",
+  "via": [
+   "C.spin_form"
+  ]
+ },
+ {
+  "from": [
+   "M.level_polynomial_is_the_iterated_fold"
+  ],
+  "provenance": [
+   {
+    "anchor": "depth at `2` · log 2 + `Σ_{p odd} v_p(N)` log `p` = `Σ_τ log|Q(τ)|_∞`",
+    "commit": "cdfb39d2",
+    "date": "2026-10-14",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
+   }
+  ],
+  "standing": "LIVE",
+  "to": "M.product_formula_at_the_torsion_point",
+  "verified_how": "the product formula applied to the one integer N = Res(phi^k, Q) whose local logarithms the orbit formula gives at every place",
+  "via": [
+   "C.archimedean_growth",
+   "C.lucas_lehmer_fold"
+  ]
  }
 ]

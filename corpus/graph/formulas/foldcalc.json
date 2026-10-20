@@ -297,6 +297,12 @@
     "commit": "a18a4e5c",
     "date": "2026-10-17",
     "file": "notes/INDEPENDENT_FOLD_OMEGA_20261016.md"
+   },
+   {
+    "anchor": "At 2, `v₂(C(2^k, j)) = k − v₂(j)`",
+    "commit": "aa95ceb6",
+    "date": "2026-10-15",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
    }
   ],
   "read_depth": "NOTE",

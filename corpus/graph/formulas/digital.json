@@ -23,6 +23,12 @@
     "commit": "6a8ac017",
     "date": "2026-08-16",
     "file": "GEOMETRIC_PRIZE.md"
+   },
+   {
+    "anchor": "**a FFT stage is the fold** `μ_n → μ_{n/2}`",
+    "commit": "cdfb39d2",
+    "date": "2026-10-14",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
    }
   ],
   "read_depth": "COMMIT",

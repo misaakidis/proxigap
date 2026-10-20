@@ -911,6 +911,12 @@
     "commit": "65f831f9",
     "date": "2026-08-16",
     "file": "notes/PRIZE_PROOF_ROUND101_20260816.md"
+   },
+   {
+    "anchor": "At `|F| = 2^256` that error is `2^128 = ε*|F|`",
+    "commit": "4bab4525",
+    "date": "2026-10-14",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
    }
   ],
   "read_depth": "COMMIT",

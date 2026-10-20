@@ -437,6 +437,58 @@
   "status": "DERIV",
   "verified_how": "The hypothesis is characterised intrinsically: the product with the conjugate is conjugation-fixed and its embeddings are the squared absolute values, so an algebraic integer whose conjugates all coincide is rational. The campaign's records have no such flatness. The companion literature note records that a hash on literally this ring exists but proves the opposite direction."
  },
+ "K.lattice.goldilocks_is_lattice_generic_at_every_two_power_level": {
+  "concepts": [
+   "C.prime_selection"
+  ],
+  "domains": [
+   "D.lattice"
+  ],
+  "edges": [
+   {
+    "fence": "the radix relation measured here is that node's short vector at the radix level",
+    "kind": "kin",
+    "to": "M.radix_levels_are_two_power_torsion_of_two"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "e521a2cf",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md",
+    "kind": "COMPUTATION",
+    "measures": "norm of Goldilocks' radix relation against the Gaussian heuristic sqrt(N/2 pi e) p^{1/N}",
+    "null": "Gaussian heuristic for a lattice of determinant p in dimension N",
+    "scale": "levels N = 16, 64, 256, 1024 (radix relation only); toy p = 241",
+    "verdict": "radix relation 256.5 vs 15.5 at 16 and 4.6 vs 3.9 at 64: not shorter; toy excess x1.4, x1.6 at supports 3, 4"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "killed_by": "c0dbbc6a",
+  "object": "O.prime_ideal_lattice",
+  "provenance": [
+   {
+    "anchor": "At no 2-power level is the radix relation shorter than generic",
+    "commit": "e521a2cf",
+    "date": "2026-10-15",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
+   },
+   {
+    "anchor": "lattice-generic at every 2-power level by the Gaussian heuristic",
+    "commit": "43cbac1c",
+    "date": "2026-10-15",
+    "file": "STATE.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "SUPERSEDED",
+  "statement": "Goldilocks is lattice-generic at every 2-power level: the radix relations of p in the polygon's generators (2^12 at level 16, 8 at level 64) are no shorter than the Gaussian heuristic for the polygon lattice, and the one resonant object is the odd 6-gon <2^32>, so the alarm of places section 53 reduces to a modest expected excess.",
+  "status": "MEASURED",
+  "superseded_by": "M.level128_prime_ideal_lambda1",
+  "verified_how": "scratch Gaussian-heuristic comparison on the page (no committed harness); STATE checkpoint 9 repeats it.",
+  "why_closed": "Framework §353 (c0dbbc6a, harness o026sz, fpylll) computes lambda_1 of the level-128 prime ideal: sqrt 7 for Goldilocks (the four-term sum -r^31 + 2r^36 + r^58 - r^63 = 0 mod p) and for BabyBear, below the Gaussian heuristic 3.9 -- both small STARK fields ARE resonant at level 128, which §55 never computed (it compared only the radix relation, at levels 16, 64, 256, 1024). The toy calibration at 241 is unaffected."
+ },
  "K.lattice.norm_route_saturated": {
   "concepts": [
    "C.canonical_embedding"

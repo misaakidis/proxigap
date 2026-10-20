@@ -881,6 +881,12 @@
     "commit": "06fd4c9a",
     "date": "2026-10-17",
     "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
+   },
+   {
+    "anchor": "`e_j^{(N)}(S̃) = e_j^{(2N)}(S̃)² + 2(−1)^j Σ_{i<j} (−1)^i e_i^{(2N)}(S̃) e_{2j−i}^{(2N)}(S̃)`",
+    "commit": "ef35d989",
+    "date": "2026-10-14",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
    }
   ],
   "read_depth": "NOTE",
@@ -1490,7 +1496,7 @@
   "holds_in": [
    "G.smooth"
   ],
-  "holds_when": "promoted without a probe, and refuted two rounds later",
+  "holds_when": "promoted without a probe, and refuted two rounds later IDENTIFIED (S148 62fb1d1e, S150 8be4fe03): S148's law 'every phase set is half-turn closed, S = S + h/2, equivalently m_S^2 = 0 (every member a packet B + {0, h/2})', refuted at S150 by S = {0,1,2,4,5,6,8,10,12,14} at h = 16 (m_S^2 = y^2 + y^10). NOT the October per-zero certificate ceiling d <= j + half turn of framework §§233-244 / places §0.5, §3.5 (withdrawn at §256 / places §27), and NOT the LIVE two-term tie gain (M.carries_jump_a_turn).",
   "killed_by": "c426586",
   "kind": "EQUATION",
   "provenance": [
@@ -1499,6 +1505,12 @@
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "SAFETY.md"
+   },
+   {
+    "anchor": "THE HALF-TURN LAW IS FALSE — refuted by its own proof machinery",
+    "commit": "8be4fe03",
+    "date": "2026-09-01",
+    "file": "notes/PRIZE_PROOF_S150_20260901.md"
    }
   ],
   "read_depth": "NOTE",

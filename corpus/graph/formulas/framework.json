@@ -56,6 +56,12 @@
     "commit": "182b56cb",
     "date": "2026-10-16",
     "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
+   },
+   {
+    "anchor": "e_j(T_s) = Σ_{J ⊂ V} (−2)^{|J|} · x_J · e_{j−|J|}(V ∖ J) · b_J",
+    "commit": "b77f17ec",
+    "date": "2026-10-15",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
    }
   ],
   "read_depth": "NOTE",
@@ -341,6 +347,12 @@
     "commit": "27fddf06",
     "date": "2026-10-14",
     "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "Σ_{i=0}^{n} (−1)^i |e_i(T)|² = (−1)^j ω̄ · e_j^{(h)}(T²)",
+    "commit": "fc407cad",
+    "date": "2026-10-14",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
    }
   ],
   "read_depth": "NOTE",
@@ -783,6 +795,12 @@
     "commit": "38fc8ca5",
     "date": "2026-10-15",
     "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "A weighted subset of the `q^K`-gon balances at the centre iff it is invariant under the rotation by `2π/q`",
+    "commit": "38fc8ca5",
+    "date": "2026-10-15",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
    }
   ],
   "read_depth": "NOTE",
@@ -952,6 +970,12 @@
     "commit": "e02b225e",
     "date": "2026-10-15",
     "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "AIR is the shift, FRI is the fold",
+    "commit": "95ad5c03",
+    "date": "2026-10-15",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
    }
   ],
   "read_depth": "NOTE",
@@ -1162,6 +1186,12 @@
     "commit": "8e4b2474",
     "date": "2026-10-16",
     "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "So below one turn there are no carries at all, and every digit of a sum is the parity of the number of summands",
+    "commit": "8e4b2474",
+    "date": "2026-10-16",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
    }
   ],
   "read_depth": "NOTE",
@@ -1291,6 +1321,24 @@
     "commit": "fcfe053b",
     "date": "2026-10-16",
     "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "`S = Σ_{0<i<n} (C(n, i)/2)·t^i ≡ t^{n/2} (mod 2)`",
+    "commit": "4bab4525",
+    "date": "2026-10-14",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
+   },
+   {
+    "anchor": "and the **carry polynomial** `S_ℓ mod ℓ` has a support independent of `k`",
+    "commit": "9cbd0630",
+    "date": "2026-10-14",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
+   },
+   {
+    "anchor": "The prediction \"`1/ℓ` of a turn, carry the `ℓ`-gon\" of §19 is corrected",
+    "commit": "9cbd0630",
+    "date": "2026-10-14",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
    }
   ],
   "read_depth": "NOTE",
@@ -1396,6 +1444,18 @@
     "commit": "cdf0d2cf",
     "date": "2026-10-15",
     "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "every bad `γ` is an evaluator ratio on a jointly-good periodic set of the descended pencil at some level of the tower",
+    "commit": "cdf0d2cf",
+    "date": "2026-10-15",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
+   },
+   {
+    "anchor": "the bad `γ`'s at level `n` are at most the common-`γ` bad `γ`'s of the double sub-pencil at level `h`",
+    "commit": "ea86ef6c",
+    "date": "2026-10-15",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
    }
   ],
   "read_depth": "NOTE",
@@ -2428,6 +2488,12 @@
     "commit": "f41382a1",
     "date": "2026-10-17",
     "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "For a monomial pencil the minors are skew Schur functions of two-column shapes",
+    "commit": "fd45bed7",
+    "date": "2026-10-15",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
    }
   ],
   "read_depth": "NOTE",
@@ -3759,6 +3825,12 @@
     "commit": "e958f3a7",
     "date": "2026-10-13",
     "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "`d_n(Q) = min_r ( r + 2^k v₂(Q_r(−2)) )`",
+    "commit": "4bab4525",
+    "date": "2026-10-14",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
    }
   ],
   "read_depth": "NOTE",
@@ -4721,6 +4793,18 @@
     "commit": "bade3b38",
     "date": "2026-10-16",
     "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
+   },
+   {
+    "anchor": "`e_j(T_s) = e_j(V) − 2Σ_{v∈s} F_v + 4Σ_{u<v∈s} G_{uv} (mod 8)`",
+    "commit": "d5405705",
+    "date": "2026-10-14",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
+   },
+   {
+    "anchor": "e_j(T_s) = Σ_{J ⊂ V} (−2)^{|J|} · x_J · e_{j−|J|}(V ∖ J) · b_J",
+    "commit": "b77f17ec",
+    "date": "2026-10-15",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
    }
   ],
   "read_depth": "NOTE",
@@ -5096,6 +5180,12 @@
     "commit": "4aaeb080",
     "date": "2026-10-15",
     "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "orphan count of the full sheet cube is `(2^N + N·Tr u)/p`, an integer",
+    "commit": "5b7dcb7e",
+    "date": "2026-10-15",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
    }
   ],
   "read_depth": "NOTE",
@@ -5302,6 +5392,12 @@
     "commit": "9dbd4cff",
     "date": "2026-10-15",
     "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "`ζ ↦ ζ²` is not a ring map on `Z[ζ_{2^K}]` (it would send `−1` to `1`)",
+    "commit": "9dbd4cff",
+    "date": "2026-10-15",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
    }
   ],
   "read_depth": "NOTE",
@@ -5735,6 +5831,12 @@
     "commit": "545e1e8c",
     "date": "2026-10-15",
     "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "For `n = 2^K` the quotient has order `2^{n−1}`, exponent `n`, and `n/2` cyclic summands (§282).",
+    "commit": "4eb049b3",
+    "date": "2026-10-15",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
    }
   ],
   "read_depth": "NOTE",
@@ -6053,6 +6155,12 @@
     "commit": "b040e9ef",
     "date": "2026-10-15",
     "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "At layer 2 it is a Gauss sum, because `e_2 = (e_1² − p_2)/2` with `p_2` a fold invariant",
+    "commit": "b040e9ef",
+    "date": "2026-10-15",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
    }
   ],
   "read_depth": "NOTE",
@@ -6810,6 +6918,12 @@
     "commit": "34811fe9",
     "date": "2026-10-15",
     "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "§36 said a mixed pencil's single-twist MCA count is twice a list count one fold down.",
+    "commit": "a7a3ca7d",
+    "date": "2026-10-15",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
    }
   ],
   "read_depth": "NOTE",
@@ -7331,6 +7445,18 @@
     "commit": "545d5b74",
     "date": "2026-10-14",
     "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "h_j(E) = 2 · Σ_{t on one sheet} Res_{x=t} x^{e/2−1} / Π_{k∈E}(x − t_k)",
+    "commit": "545d5b74",
+    "date": "2026-10-14",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
+   },
+   {
+    "anchor": "A first draft identified one-sheet sets with \"non-pair-free\"",
+    "commit": "545d5b74",
+    "date": "2026-10-14",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
    }
   ],
   "read_depth": "NOTE",
@@ -7409,6 +7535,24 @@
     "commit": "3e1d22f5",
     "date": "2026-10-14",
     "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "32 of the 256 mod-8-periodic sections of the rigid fold have",
+    "commit": "3e1d22f5",
+    "date": "2026-10-14",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
+   },
+   {
+    "anchor": "The maximal valuation over all sections is **`160 = 5h/2` exactly**, `J₂ = h/2`",
+    "commit": "95b46caa",
+    "date": "2026-10-14",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
+   },
+   {
+    "anchor": "At conductor 128, layer 31, the third digit on the content-two kernel (rank 10, dimension 52) is a quadric",
+    "commit": "27fddf06",
+    "date": "2026-10-14",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
    }
   ],
   "read_depth": "NOTE",
@@ -7783,6 +7927,12 @@
     "commit": "1ad309f5",
     "date": "2026-10-15",
     "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "No pair-free set of size at most 8 in the 32-gon has a vanishing record at any layer, exactly",
+    "commit": "1ad309f5",
+    "date": "2026-10-15",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
    }
   ],
   "read_depth": "NOTE",
@@ -8414,6 +8564,12 @@
     "commit": "bfd7ba6a",
     "date": "2026-10-15",
     "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "a pierced set is a `g`-fold coincidence of one rational function on torsion points",
+    "commit": "1a3d57a1",
+    "date": "2026-10-15",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
    }
   ],
   "read_depth": "NOTE",
@@ -8584,6 +8740,12 @@
     "commit": "2eb5d513",
     "date": "2026-10-15",
     "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "So a pair-free set of size at least two never has a vanishing second record, at",
+    "commit": "2eb5d513",
+    "date": "2026-10-15",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
    }
   ],
   "read_depth": "NOTE",
@@ -9119,6 +9281,24 @@
     "commit": "3e1d22f5",
     "date": "2026-10-14",
     "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "`d ≤ j + half turn` holds on all 106 readings at 64",
+    "commit": "cdfb39d2",
+    "date": "2026-10-14",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
+   },
+   {
+    "anchor": "The proof should be: one Pascal carry per turn, and it is the square `[C]`.",
+    "commit": "4bab4525",
+    "date": "2026-10-14",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
+   },
+   {
+    "anchor": "The half-turn ceiling per zero, \"the third turn is bounded\", (K1++) as `8 ∤ e_j(T)` for pair-free `T`",
+    "commit": "3e1d22f5",
+    "date": "2026-10-14",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
    }
   ],
   "read_depth": "NOTE",
@@ -9182,6 +9362,12 @@
     "commit": "cdfb39d2",
     "date": "2026-10-14",
     "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "`det[V_k(S) | f] = V(S) Σ_j a_j h_{j−k}(S)`",
+    "commit": "c6d36cfe",
+    "date": "2026-10-14",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
    }
   ],
   "read_depth": "NOTE",
@@ -9234,6 +9420,12 @@
     "commit": "6b1ccfa9",
     "date": "2026-10-15",
     "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "so **the antipodal carry is inherited at `p`**",
+    "commit": "aca2014e",
+    "date": "2026-10-15",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
    }
   ],
   "read_depth": "NOTE",
@@ -9412,6 +9604,12 @@
     "commit": "842d3758",
     "date": "2026-10-15",
     "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "at the level where the rung is two, at most `2^{27}` accidental witnesses of a fixed integer pencil",
+    "commit": "842d3758",
+    "date": "2026-10-15",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
    }
   ],
   "read_depth": "NOTE",
@@ -9451,7 +9649,7 @@
   "holds_in": [
    "G.smooth"
   ],
-  "holds_when": "live configurations; exact (checked in 300-digit arithmetic). [T] the odd divisors are split primes: of 164 odd prime factors at level 64, 163 are +-1 mod 32 (one 17 mod 32, squared); at 128 all six are +-1 mod 64 (106 readings at 64; log_2 |N| between 20 and 51). Factor structure [T] (section 245): Q = (c - 2)(c + 2)^4 (c^2 - 2)(c^4 - 4c^2 + 2)^2 (exact 2-power torsion: 2-adic mass = degree = 15) x odd-torsion factors (mass 0 at every place) x one irreducible core carrying the Lucas remainder, the accident and the odd leak (7.6-21.3 bits); the conjecture 'accident orbits are clean' is RETRACTED there. The ceiling restated: odd bits >= log_2 |N|_inf - j - n/2, a lower bound on the split primes' share that the archimedean side alone does not prove. Reading the archimedean mass off float roots of a degree-300 Q is wrong (1700 bits against an exact 39, section 243)",
+  "holds_when": "live configurations; exact (checked in 300-digit arithmetic). [T] the odd divisors are split primes: of 164 odd prime factors at level 64, 163 are +-1 mod 32 (one 17 mod 32, squared); at 128 all six are +-1 mod 64 (106 readings at 64; log_2 |N| between 20 and 51). Factor structure [T] (section 245): Q = (c - 2)(c + 2)^4 (c^2 - 2)(c^4 - 4c^2 + 2)^2 (exact 2-power torsion: 2-adic mass = degree = 15) x odd-torsion factors (mass 0 at every place) x one irreducible core carrying the Lucas remainder, the accident and the odd leak (7.6-21.3 bits); the conjecture 'accident orbits are clean' is RETRACTED there. The ceiling restated: odd bits >= log_2 |N|_inf - j - n/2, a lower bound on the split primes' share that the archimedean side alone does not prove. Reading the archimedean mass off float roots of a degree-300 Q is wrong (1700 bits against an exact 39, section 243) PLACES §7.1, §13 (4bab4525, 2a1f4578): [T] o026sg: the orbit's chord mass is 31.57 = 20 + log2 3041 (pierced at exactly one odd prime), and no seven-point set at level 64 is pierced above 2^31; [T] o026si: three-subset sums of mu_16 collide over Z on 115 of 60,000 pairs, largest odd norm part 4097 = 17*241, so the exact budget is 19 bits tighter than KKH's s^{s/2} = 2^32. Corollary (places §0.4): below the level where 2^k sum_rho g(rho) crosses log p no pair-free configuration is pierced at p (KKH's Lemma 1 with the certificate); above it only averages over primes survive (M.prime_averaged_accident_budget). Its all-places form is M.level_polynomial_is_the_iterated_fold.",
   "kind": "IDENTITY",
   "payoff": "The 2-adic accident and the piercing primes compete for one Euclidean budget.",
   "provenance": [
@@ -9478,6 +9676,42 @@
     "commit": "cdfb39d2",
     "date": "2026-10-14",
     "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "depth at `2` · log 2 + `Σ_{p odd} v_p(N)` log `p` = `Σ_τ log|Q(τ)|_∞`",
+    "commit": "cdfb39d2",
+    "date": "2026-10-14",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
+   },
+   {
+    "anchor": "**The field-side wall is a number.**",
+    "commit": "cdfb39d2",
+    "date": "2026-10-14",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
+   },
+   {
+    "anchor": "**chord mass** `= Σ_a log₂|Q(τ_a)|` `=` **depth** `+ Σ_{p : S pierced at p} log₂ p`",
+    "commit": "4bab4525",
+    "date": "2026-10-14",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
+   },
+   {
+    "anchor": "115 of 60,000 pairs collide exactly over `Z`",
+    "commit": "2a1f4578",
+    "date": "2026-10-14",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
+   },
+   {
+    "anchor": "exactly **one core**, irreducible, of degree `81, 149, 146, 219, 141`",
+    "commit": "4bab4525",
+    "date": "2026-10-14",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
+   },
+   {
+    "anchor": "the chat conjecture of this session that an accident orbit leaks nothing is refuted `[X]`",
+    "commit": "4bab4525",
+    "date": "2026-10-14",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
    }
   ],
   "read_depth": "NOTE",
@@ -9546,6 +9780,12 @@
     "commit": "f8e06339",
     "date": "2026-10-13",
     "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "`v(Σ a_w β_w) = min_w (w + 2^k v₂(a_w))`",
+    "commit": "4bab4525",
+    "date": "2026-10-14",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
    }
   ],
   "read_depth": "NOTE",
@@ -9632,6 +9872,12 @@
     "commit": "e4ce660e",
     "date": "2026-10-16",
     "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
+   },
+   {
+    "anchor": "and with a prime `p` iff `p | Φ_m(2)`",
+    "commit": "5dacb034",
+    "date": "2026-10-14",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
    }
   ],
   "read_depth": "NOTE",
@@ -9694,6 +9940,12 @@
     "commit": "760f1337",
     "date": "2026-10-15",
     "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "One count: the points of a degree-`8193` scroll among the squarefree divisors of `X^n − 1`",
+    "commit": "760f1337",
+    "date": "2026-10-15",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
    }
   ],
   "read_depth": "NOTE",
@@ -9945,6 +10197,12 @@
     "commit": "27fddf06",
     "date": "2026-10-14",
     "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "`e_m ≡ [m even] mod π^{h/2}`, sharp",
+    "commit": "27fddf06",
+    "date": "2026-10-14",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
    }
   ],
   "read_depth": "NOTE",
@@ -10329,6 +10587,12 @@
     "commit": "6caf3659",
     "date": "2026-10-14",
     "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "`#{s : e_j(T_s) = 0} ≡ 2^m − Σ_s e_j(T_s)^{p−1} ≡ 2^m(1 − M_{p−1}(T²)) mod p`",
+    "commit": "6caf3659",
+    "date": "2026-10-14",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
    }
   ],
   "read_depth": "NOTE",
@@ -11774,6 +12038,18 @@
     "commit": "686cd7b9",
     "date": "2026-10-15",
     "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "So MCA at `(n, g)` with single twists is MCA at `(n, g−1)` on periodic sets plus `2(q+1)` times the interleaved list of",
+    "commit": "ea7975dd",
+    "date": "2026-10-15",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
+   },
+   {
+    "anchor": "**The twist is a small matrix.** Take a configuration with `u` pair-free points and its closure by their mirror points.",
+    "commit": "758bf30d",
+    "date": "2026-10-15",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
    }
   ],
   "read_depth": "NOTE",
@@ -11819,6 +12095,12 @@
     "commit": "f11b7b16",
     "date": "2026-10-15",
     "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "phase of degree at most the shorter length, so at most that many gaps have a vanishing record",
+    "commit": "f11b7b16",
+    "date": "2026-10-15",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
    }
   ],
   "read_depth": "NOTE",

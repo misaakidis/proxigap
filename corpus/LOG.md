@@ -7990,3 +7990,212 @@ After §256, "the third turn is bounded" is false on the record side, and no pro
 - **Claims:** K.cyclotomic.lemma_S_is_a_characteristic_two_statement, K.cyclotomic.the_orientation_free_half_of_the_seed_bound_is_proved, K.cyclotomic.the_octave_induction_needs_only_a_tie_cap_and_the_radii, K.cyclotomic.the_level64_lift_accident_is_one_resonant_shape, K.cyclotomic.low_complexity_probes_cannot_see_the_accident, K.method.two_results_are_called_half_turn
 - **Questions:** Q.octave_transfer, Q.lucas_order_radii_bound
 - **Literature:** L.two_adic_depth_of_cyclotomic_sums_frames
+
+---
+
+## Batch 108 — 2026-10-20: gap backfill 6, merge of banker B11 — the places note §§0–102 (2026-10-14/16), and its deferred links into batch 107
+
+
+**Source.** `notes/PLACES_AND_TRANSFORMS_20261014.md` §0–§102, through the digest PL-A. The note was written as the intuition companion of RADIX2_DFT_FRAMEWORK §§243–302. Each places section shares its commit with a framework section, so the same blob pair carries both.
+
+**Framework coverage at the time of this batch.**
+- Framework §§250–302 is already banked in batch 101 (B3), and §§349–402 in batch 100 (B2). Their logs were read in full and every id was checked against the live graph.
+- Framework §§188–249 belongs to B4, which is **staged but not merged**. B4.json appeared while this batch was being built and mints several places §0–§16 twins from the shared commits.
+- Those duplicates were dropped from this batch. Their places provenance is carried under `_deferred_after_B4` (see the reconciliation section below).
+- Batches 102–106 were merged during the build (B1, B8, B7, B10, B6). The final dry run is against that graph.
+
+**Reading.** Read at source in the note:
+- §0, §3 (all of it), §5, §7, §9, §11.2, §13, §14, §16–§21, §27–§28, §36–§37, §41–§47, §55, §57, §63–§68, §74–§81, §88.
+
+Everything else was banked from the reader's verified anchors, opened where the decision depended on the wording.
+
+**Anchors.** Every places anchor (116) was re-resolved by first appearance in the note's history. The S150 note and STATE.md anchors were checked by hand.
+
+**Dry run.** `apply_staging.py B11.json --anchors` against the live graph after batch 106: exit 0, with no REPORT and no LINT lines. A simulated merge of B4.json, then B11 with its deferred block applied, is also clean (0 REPORT, 0 LINT; `work_B11/sim.py`). Builder: `SCRATCH/work_B11/build.py`. Formula area `places`.
+
+**Counts.**
+- 15 formulas: 12 LIVE (10 PROVED, 2 MEASURED) and 3 tombstones (2 REFUTED, 1 SUPERSEDED).
+- 3 claims: 1 LIVE and 2 SUPERSEDED.
+- 1 question, 1 literature record, 6 steps.
+- 57 attestations onto live nodes, including §75 onto B6's `M.pascal_matrix_is_the_base_change` and `M.ruler_of_the_two_power_row`, as the coordinator asked.
+- 5 updates, 0 closures of pre-existing nodes, 0 quarantine.
+- Deferred until B4 merges: 7 attestations, 6 edges, 1 step and 1 update.
+
+Most of the chunk restates batch 101, so most of the work is attestation. That is the expected outcome for a companion note.
+
+### What was minted, and why it was not an attestation
+
+| id | places § | what it adds that the corpus lacked |
+|---|---|---|
+| `M.level_polynomial_is_the_iterated_fold` | §0.2–0.3, §3.1 | `Π(c − τ) = φ^k(c)`, and `log\|N\|_v` at **every** place: one orbit read at three absolute values. Kronecker/Jensen make the archimedean mass linear in the level (o026sd). |
+| `M.certificate_fold_is_colemans_norm_operator` | §3.2 | (FQ)(c²−2) = Q(c)Q(−c): the depth folds, the Lucas order is a tower invariant, and the depth is v₂ of the constant term of F^kQ (o026se). |
+| `M.certificate_is_even_on_the_sheet_cube` | §13 | MEASURED (o026si). The certificate is even in the sheet signs, and its depth over the cube follows the law of a random element's valuation. |
+| `M.odd_torsion_zeros_are_collisions_mod_4m` | §14 | MEASURED (o026sj). An odd-torsion zero occurs exactly when the configuration collides mod 4m. |
+| `M.record_turn_recursion` | §16, §51 | v = h·r + J_r for the **records** e_j(T). Gives (K1) ⟺ Δ_j ≠ 0 and (K1⁺⁺) ⟺ r ≤ 2. Reproduces the NS1003 conductor-128 census, 3843 records (o026sk). |
+| `M.turn_to_turn_formula` | §21 | R/2 ≡ K + P₁ + t^{h/2}Q₀ and the loss/tie/accident rule (o026sn, 32/32). B3 had banked §252's tower identity only. |
+| `M.unfold_is_the_quadratic_formula` | §25, §67, §4.1 | E(±X) = P ± √(P²−N): the sheet is the sign of a square root, and the fold is one AGM step. This is the correction §67 rests on. Framework §255, which B3 left unbanked. |
+| `M.macwilliams_agreement_form` | §35 | Exact Fourier/Laplace/slice/Padé forms of the list and pencil counts (places-only). |
+| `M.davenport_hasse_is_graeffe_for_gauss_sums` | §46 | Duplication as the signature move at p; the Jacobi sums of 2-power order are p's digits in the polygon's ring. |
+| `M.piercing_is_imbalance_vanishing_at_the_base` | §74, §76 | STATE's "proof in digit form", Steps 1–3: exact piercing ⟺ Δ_i = 0, and piercing at p ⟺ Δ̂_i(ω) = 0. The antipodal carry is inherited at p; the new carries are L_ω ∖ (x^{N/2}+1). |
+| `M.three_stabilisers_rooted_at_the_antipode` | §81 | Set, pencil and bad-γ-set stabilisers, and which proof step needs which (beyond B3's Burnside node). |
+| `M.fold_pushforward_couplings` | §60, §63, §65 | Boolean layer sum = Frobenius trace of the fold-pushforward. Couplings (−2)^{\|J\|} are weak at 2 and strong at p. Content r counts are Gauss sums of degree r−1. Traces are signed counts and the prize is an unsigned sup. |
+| `K.padic.no_digit_step_between_two_and_p` | §57, §64, §67, §68 | The surviving form of "§64 torsion dynamics": a finite module splits into primary parts, so no single-configuration induction runs between 2 and p. |
+| `Q.stickelberger_for_boolean_layers` | §46, §51 | "the first new theorem to aim for". No existing question asked it. |
+| `L.mestre_two_adic_agm` | §67 | NOT-FOUND: the one cross-place AGM needs the AGM's place to be the field's characteristic. Cited from memory on the page. |
+
+**Steps (6).** A seventh step, orbit formula → product formula, is deferred until B4 merges.
+- Orbit formula → Coleman norm.
+- Tie-free valuation → record turn recursion.
+- Turn recursion + carry polynomial → turn-to-turn formula.
+- Descent equations → quadratic formula.
+- Balance theorem + prime-ideal lattice → piercing is imbalance vanishing.
+- Flip jet → pushforward couplings.
+
+### Confrontations that changed a decision
+
+1. **The certificate's turn recursion is already banked: attest, do not mint.** B4 reached the same verdict independently and attests framework §244 onto `M.fold_basis_depth_frame`, the content form v = n·m + c. I attest §3.5 onto that node too, and put the §3.5 census there. The brief asked for 8d + 4 = n·r + J_r (§3.5 / framework §244) to be minted if no §244 node existed. None does. But `M.horizon_valuation_reduced` (refl4 lane) is literally the same law, for the same certificate at the same point t = ζ_{2n} after the same reduction mod t^n + 1: v = n·s(k) + ω, with s = the content and ω the first index of minimal 2-adic valuation, which is J_r.
+   - The §3.5 anchor is attested onto that node, and the §3.5 census (79/79 one-turn exact, 17/17 third-turn deviations, o026sf) is appended to `M.fold_basis_depth_frame`'s holds_when.
+   - What is new in §16 is the **records** form, with (K1) ⟺ Δ_j ≠ 0 and (K1⁺⁺) ⟺ r ≤ 2. That is minted as `M.record_turn_recursion` and linked `kin` to the certificate form.
+2. **The carry polynomial for every prime is B3's.** §20 and framework §251 share commit 9cbd0630, and `M.carry_polynomial_and_q_adic_turn_laws` already holds Φ_{ℓh}(1+π) = π^{(ℓ−1)h} + ℓS_ℓ, the ℓ²-gon gain, the 3-adic no-turn census, and §19's retracted prediction. So §3.5's "the carry across a turn is the square" (the ℓ = 2 case) and §20 attest that node. The §20 retraction stays in its holds_when, where B3 put it; I minted no tombstone.
+3. **§27 (content three) is `M.middle_record_count_law`.** It is attested together with §18 (160 = 5h/2 at h = 64) and §24 (the conductor-128 certificate). The §27 retraction text is attested onto the tombstone `M.K1pp_ceiling`.
+   - The **certificate** form of the ceiling, d ≤ j + half turn (§0.5/§3.3/§3.5, measured on 106 readings), is B4's tombstone `M.per_zero_half_turn_ceiling`. A tombstone of my own was dropped; the three places anchors are deferred attestations onto B4's node.
+4. **`M.exact_growth_law_depth_saturates` was LIVE with a wrong scope.** Its holds_when calls M(h) "the maximal record valuation of the worst family", but §18 and §27 show that the maximum over sections is (k−1)h/2. Reading the recurrence showed both laws in one formula:
+   - **the uncapped recurrence** h/2 + 2M(h/2) is exactly (k−1)h/2, the periodic-section maximum;
+   - **the cap** 5h/2 − 6 is the base section, whose corrections stop at 4h − 12.
+
+   Scope appended, §24 anchor attested, node left LIVE (it is true of the base section). The coordinator may prefer SUPERSEDED, in line with `K.padic.the_depth_saturates_at_two`. That node is attested with §17, which re-asserted "the depth saturates at characteristic 8" on 2026-10-14, the same day §27 refuted it. That is the evidence that the wrong reading recurs.
+5. **§55 is overturned by a later computation.** §55 says "Goldilocks is lattice-generic at every 2-power level", and STATE checkpoint 9 repeats it. Framework §353 (c0dbbc6a, o026sz) finds λ₁ = √7 at level 128 for Goldilocks and BabyBear, below the Gaussian heuristic 3.9: both small STARK fields **are** resonant there. §55 only compared the radix relation, at levels 16, 64, 256 and 1024. Later wins: the claim is banked SUPERSEDED by `M.level128_prime_ideal_lambda1`, killed by c0dbbc6a. The 241-toy excess (×1.4, ×1.6) is unaffected.
+6. **`M.half_turn_law` was mis-described in the corpus.** B3's holds_when on `M.carries_jump_a_turn` calls it "a per-zero ceiling refuted in §256". At source (S148 62fb1d1e, S150 8be4fe03) it is something else: "every phase set is half-turn closed, m_S² = 0". Three LIVE or dead results now share the name:
+   - S148's law, which is refuted;
+   - the per-zero certificate ceiling, which is withdrawn;
+   - the two-term tie gain ≤ h/2, which is LIVE (§102).
+
+   B4 independently minted `K.method.two_results_are_called_half_turn` ("five results") and resets `M.carries_jump_a_turn`'s holds_when itself. So my naming claim and my edit to that node were dropped. The S150 and §102 anchors are deferred attestations onto B4's claim. What remains here: the S150 anchor attested onto `M.half_turn_law`, and its content appended to that node's holds_when (it had none). **No support edge** touches `M.half_turn_law`.
+7. **The Coleman question is answered.** `L.coleman_norm_operator` (09-08) found the formula to match Coleman's operator but withdrew the setting: NS1003 s54's involution acts on the evaluation variable. §3.2 works with the certificate as a polynomial in c, evaluated at the tower points c_n. There −c_{2n} *is* the Galois conjugate of c_{2n}, so the norm is in the tower parameter: Coleman's setting holds, and (Q(c_n)) is Coleman's series. The record's first question is now YES for the certificate. The second stays NO: there are no units, and the depth along the tower is unbounded. STATUS appended, verdict kept PARTIAL.
+8. **§5 image × fibre is `M.census_identity`**, attested. (#bad γ)·(largest list) ≥ C(s, r) is the census identity's partition, with max ≥ mean.
+9. **§4.4 is `M.sqrt_barrier`**, attested: Weil error 2^128 = ε*|F|.
+10. **§1.1 is `K.combinatorics.safety_is_chebotarev_at_prime_power_order`**, attested: vanishing DFT minors at 2-power order versus Chebotarev at a prime.
+11. **§7.3 is `M.ladders_are_pell_coordinates`**, attested.
+12. **(Twist) §33 and (E) §76 are `Q.fold_loses_nothing_and_step_B`**, attested, as B3 decided. **(F) §76 is `Q.accident_budget_conjecture_IV`**, attested with a STATUS appended. **§86 is `K.coding.e_is_a_count_not_a_structure_theorem`**. **§77 attests the tombstone `M.frobenius_lift_on_the_ramified_ring`**, and §71 attests `L.buium_simanca_arithmetic_pde`.
+13. **§88's 2^−93 is `M.prime_averaged_accident_budget`**, attested. §387's narrowing is already in its holds_when. "One integer per level" attests `Q.prime_does_not_divide_the_resonance_integer`.
+14. **Objects.** None registered (61/80).
+    - `obj-polygon-lattice-L-omega` is B2's `O.prime_ideal_lattice` in the full Z^N embedding (L_ω/B = 𝔭, `M.polygon_lattice_is_the_prime_ideal`).
+    - The sheet cube is the fibre of B3's `O.folded_multiset`.
+    - Content r is the content of the imbalance (`O.reduced_imbalance`'s analogue).
+    - The rigid fold, the core and the count K(W) live in `holds_when`.
+
+### Tensions respected
+
+- **§9 against §44.** §9's table puts the polygon at 2 "in the exp part, ζ = 1 + π, except the pair". §44 says that "2-adically the logarithm kills torsion: log ζ = 0 for every polygon vertex". §44 is right as a statement about the unit group of Q₂(ζ): every vertex is torsion. §9's row is true only as a coordinate statement: the binomial digits of (1+π)^s, where the calculus works. Neither row is banked as a formula. The surviving content is in `M.carries_jump_a_turn` (digits of a vertex are Lucas) and in the new `K.padic.no_digit_step_between_two_and_p`.
+- **§64 against §67.** "The fold eats the top bit / the dive cannot come back" is wrong *along* the tower: the unfold is the quadratic formula. It is right *across* places. The tombstone `K.padic.the_fold_eats_the_top_bit` (SUPERSEDED by `M.unfold_is_the_quadratic_formula`, killed by 05e9117d) holds the wrong half; the claim `K.padic.no_digit_step_between_two_and_p` holds the right half.
+
+### Retractions in the chunk, and how each is held
+
+| retracted | killed by | held as |
+|---|---|---|
+| §0.5/§3.5 per-zero certificate ceiling; §27 "third turn bounded", (K1⁺⁺) | 3e1d22f5 | B4's tombstone `M.per_zero_half_turn_ceiling` (deferred attest); attest on `M.K1pp_ceiling` |
+| §7.2 "accident orbits leak nothing" (a chat idea) | 4bab4525 | B4's `M.product_formula_at_the_torsion_point` holds_when (deferred attest of §7.2) |
+| §13 "two-charge tie on the sheets" | 2a1f4578 | holds_when of `M.certificate_is_even_on_the_sheet_cube` |
+| §14 the order of the second Witt coordinate decides the third turn (STATE do-not-repeat) | e3afd9da | tombstone `M.second_witt_coordinate_order_decides_the_third_turn` |
+| §19/§20 "1/ℓ of a turn, the ℓ-gon" | 9cbd0630 | already in B3's `M.carry_polynomial_and_q_adic_turn_laws` holds_when (attested) |
+| §25 degree-two certificate; "odd layers drop out" | 665fa788/3e1d22f5 | holds_when of `M.unfold_is_the_quadratic_formula` |
+| §30 one-sheet = non-pair-free | 545d5b74 | already in `M.middle_layer_residue_balance` (attested with that anchor) |
+| §32 cusps create lists | 5b7dcb7e | log only (B3 carried framework §261's in holds_when) |
+| §36/§37 "MCA of a mixed pencil = twice a list count" | a7a3ca7d | tombstone `M.mixed_pencil_mca_is_twice_a_list_count`; standing form = `M.twist_theorem` (attested with §41) |
+| §54/§55 rung-complex UCT; §57 the Tor reading of orphans (STATE do-not-repeat) | e521a2cf, 347cdf75 | tombstone `M.rung_complex_uct_and_tor_reading_of_orphans`, SUPERSEDED by `M.relation_complex_three_places` |
+| §55 "Goldilocks lattice-generic at every level" | c0dbbc6a (framework §353) | `K.lattice.goldilocks_is_lattice_generic_at_every_two_power_level`, SUPERSEDED |
+| §64/§66 "the fold eats the top bit" | 05e9117d | `K.padic.the_fold_eats_the_top_bit`, SUPERSEDED |
+| §70–§72 Buium δ₂ / Frobenius lift at 2 | 9dbd4cff | existing tombstone `M.frobenius_lift_on_the_ramified_ring` (attested) |
+| §76 (E) as a structure theorem | 74a88522 | existing `K.coding.e_is_a_count_not_a_structure_theorem` (attested) |
+| §88's 2^−93 scope | framework §387 | existing holds_when of `M.prime_averaged_accident_budget` |
+
+### The same mechanism under several names
+
+| mechanism | here (places) | other frames already in the corpus |
+|---|---|---|
+| depth = content + order of t = 1 (no ties) | §3.5 8d + 4 = n·r + J_r; §16 v = h·r + J_r; §51 (μ, λ) | `M.horizon_valuation_reduced`, `M.fold_basis_depth_frame` (refl4); `K.padic.the_valuation_is_tie_free_hence_exact` (NS1003); `M.record_turn_recursion` (new) |
+| the fold is the Graeffe / Coleman norm | §3.2 Coleman; §21 Frobenius tower; §25/§67 quadratic formula; §4.1 Landen/AGM; §46 Davenport–Hasse | `M.descent_equations`, `M.graeffe`, `L.coleman_norm_operator`, `M.alternating_energy_is_the_folded_middle_record` |
+| the carry across a turn is the square (Kummer's central coefficient) | §3.5, §11.1 alias −2 = C(2^k, 2^{k−1}) mod 8, §20, §21 carry ladder | `M.carry_polynomial_and_q_adic_turn_laws`, `M.squaring_carry_one_turn` (B5), `M.carries_jump_a_turn`, `M.kummer_mask` |
+| the product formula as a budget | §0.4, §7.1, §46, §88 | `K.cyclotomic.content_bound_is_core2_not_a_step`, `M.relation_complex_three_places`, `M.prime_averaged_accident_budget` |
+| a turn is a Boolean degree | §22, §60, §65 | `M.flip_jet_expansion`, `M.a_turn_is_a_degree`, `M.flip_ladder_degree`, `M.product_form_and_the_witt_ladder` |
+| piercing is antipodal balance | §34, §74, §76 | `M.balance_theorem_prime_power_polygon`, `K.combinatorics.safety_is_a_balance_condition`, `K.combinatorics.416A_is_lam_leung` |
+| resonance = a short vector of the prime ideal | §15, §55, §74 | `M.radix_levels_are_two_power_torsion_of_two`, `M.polygon_lattice_is_the_prime_ideal`, `M.level128_prime_ideal_lambda1` |
+| structure only at 2 | §44, §57, §64, §67, §68, §75 | `K.padic.the_two_adic_calculus_has_no_analogue_at_the_field_prime`, `K.cyclotomic.two_is_the_only_prime_with_structure`, `K.padic.no_digit_step_between_two_and_p` (new) |
+
+### Not banked (log only)
+
+- **§0.5 Dobrowolski route.** v₂ Res(Q, Q∘φ), "Not done". Its target is withdrawn, and it is noted in the tombstone's holds_when.
+- **§1.3 "the attack is aliasing".** A reading; `C.aliasing` and `K.coding.the_attack_is_two_monomials` cover it.
+- **§2.2 divided difference.** Its use is held by `M.bad_parameter_divided_difference_and_sparse_recovery` (foldclock). Framework §242's form is B4's.
+- **§4 theta/Landen.** Folded into the unfold node.
+- **§11.1 alias weights.** −2 = C(2^k, 2^{k−1}) mod 8 needs k ≥ 2.
+- **§12, §15 solenoid/adeles.** Readings.
+- **§17.** Corrected by §27; attested onto the superseded saturation node.
+- **§19 master law.** Partly retracted; the surviving parts are in the turn-recursion nodes.
+- **§30's field null "1/p ~ 0.3"**, which does not match 1/97 (reader's flag).
+- **§§38–40, §44–§45, §48–§50, §52–§54, §56, §59, §61–§62, §66, §69–§73, §83, §85, §87, §89–§90, §92, §95, §97–§100.** Dictionaries, maps and readings with nothing to hold beyond the nodes above.
+- **§83 "pairing selects torsion, never adds any".** B3 treated framework §283 as vocabulary, and I kept that decision.
+- **§58 check B.** Scratch only; already on `K.lattice.two_kinds_of_resonance_certificate`.
+
+### For the coordinator: reconciliation
+
+**With B4 (framework §§188–249, staged).** B4 mints, from the same commits, five things this batch had also minted:
+- the product formula, with the §245 factor structure in its holds_when;
+- the per-zero ceiling tombstone (`M.per_zero_half_turn_ceiling`);
+- the low-complexity-probes claim (decoder, sheet ties, odd zeros);
+- the half-turn naming claim;
+- the §226, §229 and §242 formulas.
+
+My copies were dropped. The staging key `_deferred_after_B4` (ignored by the apply script) holds what to apply **after B4 merges**:
+- **Attestations:**
+  - `M.product_formula_at_the_torsion_point` ← places §0.4, §7.1, §7.2, §13;
+  - `M.per_zero_half_turn_ceiling` ← §0.5, §3.5, §27;
+  - `K.cyclotomic.low_complexity_probes_cannot_see_the_accident` ← §11.2, §13, §14;
+  - `K.method.two_results_are_called_half_turn` ← S150, §102;
+  - `M.radix_law_octave_chord_basis` ← §3.2;
+  - `M.euler_characteristic_depth_formula` ← §3.3;
+  - `M.piercing_determinant_h_transform` ← §2.2.
+- **Update:** B4's product-formula node gets the o026sg orbit budget (31.57 = 20 + log₂ 3041), the o026si 16-gon budget and the §0.4 corollary. Its holds_when lacks these.
+- **Edges:**
+  - `M.level_polynomial_is_the_iterated_fold —generalizes→ M.orbit_formula_depth_is_a_resultant`;
+  - `kin` from the Coleman node to the orbit formula, and from `K.padic.no_digit_step_between_two_and_p` to the product formula;
+  - `kin` from the sheet-cube and odd-torsion formulas to B4's probes claim;
+  - `kin` from `M.record_turn_recursion` to the per-zero ceiling.
+- **Step:** orbit formula → product formula.
+- **One judgement differs from B4.** B4 attests §249 onto the claim `K.padic.the_valuation_is_tie_free_hence_exact`. I minted the records' formula `M.record_turn_recursion`: v = h·r + J_r, Δ_j, and (K1⁺⁺) ⟺ r ≤ 2, with the o026sk census. The rule is that an equation is a formula. Both can stand.
+
+**With B6 (places §§103–135, merged in batch 106).** Per the coordinator, places §75 (aa95ceb6) is attested onto B6's `M.pascal_matrix_is_the_base_change` (the Pascal change of base) and `M.ruler_of_the_two_power_row` (v₂ C(2^k, j) = k − v₂ j); nothing is minted for §75. The ids minted here, for later links:
+- **Formulas:**
+  - `M.level_polynomial_is_the_iterated_fold`, `M.certificate_fold_is_colemans_norm_operator`;
+  - `M.certificate_is_even_on_the_sheet_cube`, `M.odd_torsion_zeros_are_collisions_mod_4m`;
+  - `M.second_witt_coordinate_order_decides_the_third_turn` (REFUTED);
+  - `M.record_turn_recursion`, `M.turn_to_turn_formula`, `M.unfold_is_the_quadratic_formula`, `M.macwilliams_agreement_form`;
+  - `M.mixed_pencil_mca_is_twice_a_list_count` (REFUTED);
+  - `M.davenport_hasse_is_graeffe_for_gauss_sums`, `M.piercing_is_imbalance_vanishing_at_the_base`, `M.three_stabilisers_rooted_at_the_antipode`, `M.fold_pushforward_couplings`;
+  - `M.rung_complex_uct_and_tor_reading_of_orphans` (SUPERSEDED).
+- **Claims:**
+  - `K.padic.no_digit_step_between_two_and_p`;
+  - `K.padic.the_fold_eats_the_top_bit` (SUPERSEDED);
+  - `K.lattice.goldilocks_is_lattice_generic_at_every_two_power_level` (SUPERSEDED).
+- **Question:** `Q.stickelberger_for_boolean_layers`.
+- **Literature:** `L.mestre_two_adic_agm`.
+- **Where B6's material meets these ids:**
+  - §106 "digits to p" and §§107–108 resonant primes meet `M.piercing_is_imbalance_vanishing_at_the_base` and the Goldilocks supersession.
+  - §110 "a turn is a degree" is `M.a_turn_is_a_degree` (B3), which this batch attests with §60.
+
+**Decisions.**
+- Whether to close `M.exact_growth_law_depth_saturates` (decision 4).
+- Whether B3's sentence in `M.carries_jump_a_turn` should be edited rather than corrected by the appended text (decision 6).
+
+### What the chunk says is open
+
+1. **(Twist) = (E) + (F)** at twist > rung. (E) is a count in characteristic 0, (F) is equidistribution at the base ω. Held by `Q.fold_loses_nothing_and_step_B` and `Q.accident_budget_conjecture_IV`.
+2. **The count-law tie** (`Q.count_law_tie`).
+3. **The Freiman step** (`Q.freiman_step_large_defect_is_periodic`).
+4. **The (EQ) citation** for sparse odd polynomials on μ_{2^K} (`Q.eq_sparse_odd_polynomials_equidistribute_on_mu_n`).
+5. **The Stickelberger-type formula for Boolean layers ≥ 3** (`Q.stickelberger_for_boolean_layers`, new).
+6. **Middle layers of "pair-free has no vanishing record"** (`Q.safety_j`).
+7. **The inverse theorem** "many bad γ ⇒ near-symmetric pencil" (`Q.rich_lines_conjecture_III`).
+8. **The residue (§94):** the points of a degree-8193 scroll among the squarefree divisors of X^n − 1. No theorem relates a degree to a torus.
+
+**The prize is not proved.**

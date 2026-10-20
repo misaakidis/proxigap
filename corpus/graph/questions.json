@@ -172,9 +172,15 @@
     "commit": "c845895d",
     "date": "2026-10-18",
     "file": "notes/CLOSING_PROOF_ASSEMBLY_20261018.md"
+   },
+   {
+    "anchor": "(F) *Unbalanced imbalances equidistribute at the base:* as `E` ranges over the",
+    "commit": "edfef28f",
+    "date": "2026-10-15",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
    }
   ],
-  "settled_by": "[T] for, on the line without reflections at (32, 4); [T] AGAINST on the line with reflections (j = 6 at rung 4 exceeds candidates/q^3 several times at the larger primes) unless the count of equations is taken after the reflections act. The reflection lane's form: the roots of the core are equidistributed in F_q^x, and the dyadic rung series m/2^V distributes them (Lucas L14.4, L15.4); at the prize this is an exponential sum over a multiplicative subgroup of size ~q^{1/4}, the Bourgain-Glibichuk-Konyagin regime. STATUS 2026-10-18: this is (L3) of the closing-proof assembly together with the chain's (K) (Q.reduction_adds_nothing_K) and, for one-class lines, framework 394's (SR) (Q.sr_square_root_lemma). Proved: the norm bound and its multi-place form (M.level128_prime_ideal_lambda1, M.conjugacy_lever_coordinate_line); elementary defects are units; characteristic-zero proofs transfer for p > P_0 ineffectively. Measured: (SR) in the level-256 model. Closed routes: sign-layer anti-concentration, moments beyond the square root, Fourier on the moment cube, metric/SDP, symmetry alone (K.cyclotomic.one_prime_offers_only_size_and_conjugates)."
+  "settled_by": "[T] for, on the line without reflections at (32, 4); [T] AGAINST on the line with reflections (j = 6 at rung 4 exceeds candidates/q^3 several times at the larger primes) unless the count of equations is taken after the reflections act. The reflection lane's form: the roots of the core are equidistributed in F_q^x, and the dyadic rung series m/2^V distributes them (Lucas L14.4, L15.4); at the prize this is an exponential sum over a multiplicative subgroup of size ~q^{1/4}, the Bourgain-Glibichuk-Konyagin regime. STATUS 2026-10-18: this is (L3) of the closing-proof assembly together with the chain's (K) (Q.reduction_adds_nothing_K) and, for one-class lines, framework 394's (SR) (Q.sr_square_root_lemma). Proved: the norm bound and its multi-place form (M.level128_prime_ideal_lambda1, M.conjugacy_lever_coordinate_line); elementary defects are units; characteristic-zero proofs transfer for p > P_0 ineffectively. Measured: (SR) in the level-256 model. Closed routes: sign-layer anti-concentration, moments beyond the square root, Fourier on the moment cube, metric/SDP, symmetry alone (K.cyclotomic.one_prime_offers_only_size_and_conjugates). STATUS 2026-10-15 (places §§74, 76): in the digit framing this is (F) -- as E ranges over the configurations with nonzero imbalance, the vectors (Delta^_i(E)(omega))_i hit zero no more often than p^{1-g} plus the resonant correction, i.e. the new carries of base omega are long (M.piercing_is_imbalance_vanishing_at_the_base)."
  },
  "Q.answer_point_independence": {
   "about": [
@@ -959,6 +965,12 @@
     "commit": "000f3e56",
     "date": "2026-10-15",
     "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "every Boolean layer is a complete exponential sum in",
+    "commit": "000f3e56",
+    "date": "2026-10-15",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
    }
   ],
   "settled_by": "an exact citation with hypotheses for exponents 1, 3, ..., j on mu_{2^K} -- 'not verified here' (STATE 'THE PROOF PLAN' step 3); dense syndromes involve the middle layers where the Weil loss p^{N/2} swamps 2^N and are untouched. STATUS 2026-10-15: open; at the prize mu_n = p^{1/32} is below the known ranges (M.subgroup_below_gauss_range)."
@@ -1150,6 +1162,18 @@
     "commit": "760f1337",
     "date": "2026-10-15",
     "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "and (Twist) says it costs more conditions than it",
+    "commit": "e02b225e",
+    "date": "2026-10-15",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
+   },
+   {
+    "anchor": "(E) *Balanced means periodic:* the configurations with `Δ_i(E) = 0` for all `i` are,",
+    "commit": "edfef28f",
+    "date": "2026-10-15",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
    }
   ],
   "settled_by": "proved for two-term lines at 2M_i/3 < a <= M_i (window theorem), contracted two-term lines at every M < a <= 2M - 1 (M.contracted_two_term_lines), pencils, rational families, coverings and small-span flats; open in general. By 2026-09-27 the same statement reappears on the error side as (Core_2) / Conjecture I (Q.core2) and as (O2Z); by 2026-09-21 as h^1 = 0 off symmetry (K.alggeom.six_vocabularies_for_one_wall). STATUS 2026-10-18: this is (L2) of the closing-proof assembly (component of Q.rb_non_clique_bad_parameters). Proved since: (F) with equality for contracted two-term lines including 8193; the monomial (one-class) pencils completely at rung 8193 (M.answer_rung_level_ladder; exact half silent below the pair threshold, M.sr_measured_in_the_level256_model); the inverse theorem reduced to the rank theorem plus a finite first-turn count; (Core_2) closed on infinite classes (Theta115); conic peeling (M.conic_peeling_two_completions); the linear-type layer 2 for every pencil (M.linear_type_twisted_layer_cap, 9.69 C_1). Missing: the census for general carrier lines uniformly in the horizon pencil (known extremal 1.94 C_1 against an allowance ~11.2 C_1). The framework's quantitative (E) (373: no pencil has more exact witnesses with distinct ratios than 1.35 C(128,62); scroll form M.one_point_family_matrix_pencil) is this question for one-point families; its qualitative form is M.richness_theorem_symmetric_functions.  STATUS 2026-10-15/17 (framework §262-§298, §334): the same open statement in the key-equation basis is (Twist) -- pair-free parts of size >= 2 cost more conditions than they free, up to C(n,t)p^{1-g} -- split as (E) exact over Z[zeta] (a COUNT, not a structure theorem: K.coding.e_is_a_count_not_a_structure_theorem) plus (F) equidistribution at p, and reduced to one residue (H): #{gamma : the Pade module of s1 + gamma s2 contains a squarefree divisor of X^n - 1 with no antipodal pair} <= 2^128 minus the paired census, an incidence of a degree-g scroll with the divisor set (M.rank_one_incidence_for_mca). Bottom form (§334): no pencil quadric over F_p vanishes on more points of V_128 than the structured families -- (a) an exact statement over Q(zeta_128), (b) p does not divide R_N (Q.prime_does_not_divide_the_resonance_integer). Smallest form: Q.quadric_on_the_divisor_set_is_torus_invariant."
@@ -1943,6 +1967,12 @@
     "commit": "f6298261",
     "date": "2026-10-17",
     "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "**One integer per level.** The product of the rung-two minor over all sheet patterns of a level",
+    "commit": "842d3758",
+    "date": "2026-10-15",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
    }
   ],
   "settled_by": "for all but a 2^-93 fraction of primes at level 256 for ONE fixed integer pencil, by prime averaging (M.prime_averaged_accident_budget; scope narrowed by framework §387); for F_p-pencils the lift has height 2^256 and averaging says nothing. Bottom form (§334): (E) at conductor 128 splits into (a) an exact statement over Q(zeta_128) and (b) this question. STATUS 2026-10-17: open."
@@ -2602,6 +2632,43 @@
    }
   ],
   "settled_by": "one exact box enumeration (~2^55 nodes; a rigorous Hoelder cut brings it to ~2^39, orthocentre 214; resumable run in notes/o026_scripts/star/, started 2026-09-20, result not banked); expected count 2^-61. STATUS 2026-10-18 (closing-proof assembly, c845895d): ANSWERED at BLS12-381 -- the exact enumeration finished on 2026-09-24, COMPLETE (145,534 jobs, ~2^41.3 nodes, Hoelder cut + BKZ-60 basis), no nonzero vector in the box; banked by harness o026tx (M.star_prime_distinctness_at_bls12_381). The corpus, STATE and PRIZE_GRAPH lagged the finished run. BN254 needs its own run (same code, the BN254 lattice; Q.bn254_rung_8193_attack_candidate)."
+ },
+ "Q.stickelberger_for_boolean_layers": {
+  "asks": "Is there a duplication (Davenport-Hasse-type) formula for the layer-j Boolean sums S_j(lambda) = sum_s psi(lambda e_j(T_s)) with j >= 3, and a Stickelberger-type digit-sum formula for their p-adic valuation -- an exact passage from the polygon's 2-adic digits to p-adic values beyond layer 2?",
+  "buys": "an exact induction between 2 and p for the middle layers, where the field half lives (the Newton-above-Hodge statement of places §§38, 40).",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.davenport_hasse_is_graeffe_for_gauss_sums"
+   },
+   {
+    "kind": "about",
+    "to": "M.layer_two_is_a_gauss_sum"
+   },
+   {
+    "kind": "about",
+    "to": "M.jacobi_sums_generate_p_r"
+   },
+   {
+    "kind": "about",
+    "to": "L.aubry_langevin_stickelberger_p2"
+   }
+  ],
+  "provenance": [
+   {
+    "anchor": "That formula is the first new theorem to aim for",
+    "commit": "35e50944",
+    "date": "2026-10-15",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
+   },
+   {
+    "anchor": "- **Weierstrass preparation is the turn recursion** `[P]`",
+    "commit": "59e28484",
+    "date": "2026-10-15",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
+   }
+  ],
+  "settled_by": "a theorem of Stickelberger's kind, not Weil's. Layer 2 is a Gauss sum and obeys Davenport-Hasse exactly (M.davenport_hasse_is_graeffe_for_gauss_sums, M.layer_two_is_a_gauss_sum); layers >= 3 are interacting (couplings of order >= 4 have no closed Gauss-sum form, M.fold_pushforward_couplings). STATUS 2026-10-15 (places §46, §51, §63): open; named 'the first new theorem to aim for'."
  },
  "Q.symmetry_conjecture_I": {
   "about": [

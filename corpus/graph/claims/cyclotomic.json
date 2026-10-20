@@ -1805,6 +1805,30 @@
     "commit": "e3afd9da",
     "date": "2026-10-14",
     "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "all 560 unions of three pairs are pierced exactly",
+    "commit": "37f55295",
+    "date": "2026-10-14",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
+   },
+   {
+    "anchor": "**The lane's accidents are invisible to two-word pencils.**",
+    "commit": "37f55295",
+    "date": "2026-10-14",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
+   },
+   {
+    "anchor": "so monodromy does not isolate the accident as a two-term cancellation `[X]`",
+    "commit": "2a1f4578",
+    "date": "2026-10-14",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
+   },
+   {
+    "anchor": "**exactly when the configuration read modulo `4m` has a collision**",
+    "commit": "e3afd9da",
+    "date": "2026-10-14",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
    }
   ],
   "read_depth": "NOTE",
@@ -3124,6 +3148,12 @@
     "commit": "27fddf06",
     "date": "2026-10-14",
     "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "`E(X)E(−X) = (1 − X^{2h})/(1 − X⁴)`",
+    "commit": "27fddf06",
+    "date": "2026-10-14",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
    }
   ],
   "read_depth": "COMMIT",
@@ -4608,6 +4638,18 @@
     "commit": "c426586",
     "date": "2026-09-05",
     "file": "SAFETY.md"
+   },
+   {
+    "anchor": "THE HALF-TURN LAW IS FALSE — refuted by its own proof machinery",
+    "commit": "8be4fe03",
+    "date": "2026-09-01",
+    "file": "notes/PRIZE_PROOF_S150_20260901.md"
+   },
+   {
+    "anchor": "So below one turn there are no carries at all, and every digit of a sum is the parity of the number of summands",
+    "commit": "8e4b2474",
+    "date": "2026-10-16",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
    }
   ],
   "read_depth": "NOTE",

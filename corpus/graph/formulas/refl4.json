@@ -2979,7 +2979,7 @@
   "holds_in": [
    "G.smooth"
   ],
-  "holds_when": "any X in Z[zeta_{2n}], n = 2^M; restated from FOLD_CALCULUS s II and the framework's s105; multiplication in the basis is binary addition with carry pi_{i+1} = pi_i(2 - pi_i), the fold (1 - y)(1 + y) = 1 - y^2; mod 2 (x + 1)^c is Pascal row c, by Lucas the cube prod_{2^j in bits(c)} (1 + x^{2^j}); an accident is a ROW SKIP (the leading pattern cancels mod 2: one turn) or a COLUMN DOUBLING (an extra factor 1 + x^{2^j}; 1 + x^{n/2} = 1 + i is half a turn)",
+  "holds_when": "any X in Z[zeta_{2n}], n = 2^M; restated from FOLD_CALCULUS s II and the framework's s105; multiplication in the basis is binary addition with carry pi_{i+1} = pi_i(2 - pi_i), the fold (1 - y)(1 + y) = 1 - y^2; mod 2 (x + 1)^c is Pascal row c, by Lucas the cube prod_{2^j in bits(c)} (1 + x^{2^j}); an accident is a ROW SKIP (the leading pattern cancels mod 2: one turn) or a COLUMN DOUBLING (an extra factor 1 + x^{2^j}; 1 + x^{n/2} = 1 + i is half a turn) PLACES §3.5 (4bab4525, = framework §244, harness o026sf): the content form v = n m + c written 8d + 4 = n r + J_r, 2^r the content of R = Psi mod (t^n + 1), J_r = ord_{t=1}(R/2^r mod 2), the (t - 1)^m coordinates being the binomial transform of the aliased frequency coefficients (Lucas mod 2, Granville mod 4). [T] level 64, 96 readings: depth = Lucas order on all 79 with J_raw < 3n (one-turn lemma: J_raw = 8j + 4 < n forces it), and every reading at the third turn deviates (17, as an accident or a loss). The records' version is M.record_turn_recursion.",
   "kind": "IDENTITY",
   "payoff": "The depth frame in which every later section works: the certificate's 2-adic depth is one binary number, accidents are row skips or column doublings.",
   "provenance": [
@@ -3048,6 +3048,12 @@
     "commit": "f8e06339",
     "date": "2026-10-13",
     "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "`8d + 4 = n·r + J_r`,  `2^r` the content of the reduced certificate",
+    "commit": "4bab4525",
+    "date": "2026-10-14",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
    }
   ],
   "read_depth": "NOTE",
@@ -3720,6 +3726,12 @@
     "commit": "ba16d187",
     "date": "2026-10-07",
     "file": "notes/DISCUSSION_core_readings_20261006.md"
+   },
+   {
+    "anchor": "`d_n(Q) = min_r ( r + 2^k v₂(Q_r(−2)) )`",
+    "commit": "4bab4525",
+    "date": "2026-10-14",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
    }
   ],
   "read_depth": "NOTE",
@@ -3839,6 +3851,12 @@
     "commit": "5ed46228",
     "date": "2026-10-11",
     "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "`8d + 4 = n·r + J_r`,  `2^r` the content of the reduced certificate",
+    "commit": "4bab4525",
+    "date": "2026-10-14",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
    }
   ],
   "read_depth": "NOTE",
@@ -3984,6 +4002,12 @@
     "commit": "d1ec6739",
     "date": "2026-10-13",
     "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "`b + √2 a = Π_a (√2 − η_a)`",
+    "commit": "4bab4525",
+    "date": "2026-10-14",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
    }
   ],
   "read_depth": "NOTE",

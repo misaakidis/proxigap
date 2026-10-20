@@ -32,6 +32,12 @@
     "commit": "b369bcb0",
     "date": "2026-10-14",
     "file": "notes/RADIX2_DFT_FRAMEWORK_20261009.md"
+   },
+   {
+    "anchor": "The half-turn ceiling per zero, \"the third turn is bounded\", (K1++) as `8 ∤ e_j(T)` for pair-free `T`",
+    "commit": "3e1d22f5",
+    "date": "2026-10-14",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
    }
   ],
   "read_depth": "NOTE",

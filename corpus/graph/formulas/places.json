@@ -1,4 +1,512 @@
 {
+ "M.certificate_fold_is_colemans_norm_operator": {
+  "area": "places",
+  "edges": [
+   {
+    "fence": "the same Graeffe norm E(X)E(-X) on records, but normed in the evaluation variable; here the certificate is normed in the tower variable",
+    "kind": "kin",
+    "to": "M.descent_equations"
+   },
+   {
+    "fence": "both compute the certificate's depth in O_L = Z_2[c_n] down the quadratic tower",
+    "kind": "kin",
+    "to": "M.horizon_valuation_eisenstein_tree"
+   },
+   {
+    "kind": "about",
+    "to": "L.coleman_norm_operator"
+   },
+   {
+    "fence": "the Coleman power series that record names is, for the certificate, f(T) = Q(2 + T^2/(1 + T)); no bound follows",
+    "kind": "kin",
+    "to": "L.iwasawa_tools_for_forbidden_rotations_recollection"
+   },
+   {
+    "fence": "item (3), d = v_2((F^k Q)(0)) = v_2 Res(phi^k, Q), is the orbit formula read as an iterated norm",
+    "kind": "kin",
+    "to": "M.orbit_formula_depth_is_a_resultant"
+   }
+  ],
+  "expr": "(F Q)(c^2 - 2) = Q(c) Q(-c), i.e. (F Q)(y) = Q_e(y + 2)^2 - (y + 2) Q_o(y + 2)^2 for Q = Q_e(c^2) + c Q_o(c^2):  F is the relative norm, N_{Q(c_{2n})/Q(c_n)} Q(c_{2n}) = (F Q)(c_n);  (1) d_{2n}(Q) = d_n(F Q);  (2) F Q = Q mod 2 (the Lucas order is a tower invariant);  (3) d_{8*2^k}(Q) = v_2((F^k Q)(0)) = v_2 Res(phi^k, Q);  (Q(c_n))_n is Coleman's power series f(T) = Q(2 + T^2/(1 + T)), T = zeta_{n/2} - 1, for G^_m modulo +-1 with [2](T) = (1 + T)^2 - 1 the fold",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "⟨0⟩ Q in Z[c] the real certificate, level n = 8*2^k, c_n = 2cos(4 pi/n), c_{2n}^2 - 2 = c_n with conjugate -c_{2n} over Q(c_n); level 8 is the hole c_8 = 0. The norm is taken in the TOWER parameter, so this is Coleman's setting -- unlike NS1003 s54's identity on records, whose involution is in the evaluation variable (the 2026-09-08 correction in L.coleman_norm_operator). Coleman's interpolation theorem (norm-coherent UNIT systems) still does not apply: Q(c_n) is generically not a unit. Radix law on the Lubin-Tate basis beta_w = prod phi^i(c)^{w_i}: v(sum a_w beta_w) = min_w (w + 2^k v_2(a_w)), no ties (= framework §226, K.padic.the_valuation_is_tie_free_hence_exact).",
+  "kind": "IDENTITY",
+  "payoff": "Gives the depth tower its classical home: depth is the 2-adic valuation of the constant term of an iterated norm, and the radix law is the ultrametric inequality on the Lubin-Tate integral basis.",
+  "provenance": [
+   {
+    "anchor": "`(F Q)(c² − 2) = Q(c) Q(−c)`",
+    "commit": "4bab4525",
+    "date": "2026-10-14",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
+   },
+   {
+    "anchor": "The system `(Q(c_n))_n` is Coleman's power series `f(T) = Q(2 + T²/(1 + T))`",
+    "commit": "4bab4525",
+    "date": "2026-10-14",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
+   },
+   {
+    "anchor": "`v(Σ a_w β_w) = min_w (w + 2^k v₂(a_w))`",
+    "commit": "4bab4525",
+    "date": "2026-10-14",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "F": {
+    "range": "Z[c] -> Z[c]",
+    "role": "the norm operator (fold of the certificate)"
+   },
+   "Q": "O.refl_certificate",
+   "c_n": "O.horizon_field",
+   "d_n": {
+    "range": "2-adic valuation of Q(c_n)",
+    "role": "depth of Q at level n"
+   }
+  },
+  "verified_how": "harness experiments/o026se_coleman_norm.py (<1 min; exponents < 128; the orbit, its lift and three random live sets; exact valuations)."
+ },
+ "M.certificate_is_even_on_the_sheet_cube": {
+  "area": "places",
+  "edges": [
+   {
+    "fence": "both read the sheet cube; the replica identity gives the exact moments of records, this the certificate's measured depth law",
+    "kind": "kin",
+    "to": "M.sheet_cube_replica_identity"
+   },
+   {
+    "fence": "tie-freeness is basis-dependent: the Hasse-derivative basis has none, the Walsh basis massive ones",
+    "kind": "kin",
+    "to": "K.padic.the_valuation_is_tie_free_hence_exact"
+   },
+   {
+    "fence": "the measured sheet-cube law behind that claim's 'the Walsh basis has massive ties'",
+    "kind": "kin",
+    "to": "K.cyclotomic.low_complexity_probes_cannot_see_the_accident"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "2a1f4578",
+    "file": "experiments/o026si_sheet_cube.py",
+    "kind": "COMPUTATION",
+    "measures": "depth of the certificate over the 128 sheet patterns of the orbit base",
+    "null": "law of the 2-adic valuation of a uniformly random element (weights 2^-m)",
+    "scale": "level 64, 128 patterns",
+    "verdict": "matched exactly: 64, 32, 16, 8, 8 patterns at excess 0, 4, 6, 7, 8"
+   }
+  ],
+  "expr": "level 64, orbit base, 128 sheet patterns: the Walsh transform of the certificate over the sheet cube is supported in degrees 0, 2, 4, 6 (1, 21, 35, 7 coefficients) -- the sheets enter only through products s_u s_v;  depths over the cube 164, 196, 212, 220, 228 pi-units on 64, 32, 16, 8, 8 patterns (excess 0, 4, 6, 7, 8 c-units with weights 1/2, 1/4, 1/8, 1/16, 1/16) = the law of the 2-adic valuation of a uniformly random element",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "level 64, the orbit base only (128 patterns, all live). [X] in the section: 'the accident is a two-charge tie on the sheets' is retracted -- the sheet (Walsh) basis is a basis of massive ties: every pattern's depth exceeds the minimal charge (68 pi-units, eight pair-characters) by 96-160, and pairs of minimal charges agree to 32, 48 or 56, never less than the half turn. Twin of framework §247 (outside B3's range) -- reconcile.",
+  "kind": "IDENTITY",
+  "payoff": "Depth over the sheet cube behaves like the valuation of a random element, and sheets enter in pairs: no two-term tie isolates the accident.",
+  "provenance": [
+   {
+    "anchor": "the certificate is an **even function of the sheet signs**",
+    "commit": "2a1f4578",
+    "date": "2026-10-14",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
+   },
+   {
+    "anchor": "so monodromy does not isolate the accident as a two-term cancellation `[X]`",
+    "commit": "2a1f4578",
+    "date": "2026-10-14",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "MEASURED",
+  "symbols": {
+   "Q": "O.refl_certificate",
+   "s_u": {
+    "range": "+-1",
+    "role": "sheet sign"
+   }
+  },
+  "verified_how": "harness experiments/o026si_sheet_cube.py (~2 min; exact Walsh transform and valuations)."
+ },
+ "M.davenport_hasse_is_graeffe_for_gauss_sums": {
+  "area": "places",
+  "edges": [
+   {
+    "fence": "the same Jacobi sums, used there to describe the prime above r at conductor 256",
+    "kind": "kin",
+    "to": "M.jacobi_sums_generate_p_r"
+   },
+   {
+    "fence": "the layer this identity carries exactly",
+    "kind": "kin",
+    "to": "M.layer_two_is_a_gauss_sum"
+   },
+   {
+    "fence": "same shape: a square at level n equals a phase times the fold",
+    "kind": "kin",
+    "to": "M.alternating_energy_is_the_folded_middle_record"
+   }
+  ],
+  "expr": "g(chi) g(chi rho) = conj(chi)(4) g(rho) g(chi^2), equivalently g(chi)^2 = J(chi, chi) g(chi^2) (Davenport-Hasse duplication):  chi and chi rho are the two sheets over chi^2, the fold is chi -> chi^2, g(rho) = sqrt(+-p) is the half turn at p, conj(chi)(4) = conj(chi)(2)^2 is the antipodal chord 2;  the Jacobi sums J(chi_{2^k}, chi_{2^k}) lie in Z[zeta_{2^k}], have |J| = sqrt p, and generate the primes above p with Stickelberger digit-sum exponents (p = J Jbar at k = 2)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "characters of F_p^x of 2-power order, rho quadratic; exact (classical). Layer 2 of the sheet cube is a Gauss sum (M.layer_two_is_a_gauss_sum), so at layer 2 the induction between 2 and p is exactly this classical theory. The reading 'the signature move for Gauss sums' is [D]; the same shape as the records' identity sum (-1)^i |e_i|^2 = +-conj(omega) e_{n/2}(T^2), with a torsion phase in place of a Jacobi sum. Layers j >= 3 are open (Q.stickelberger_for_boolean_layers).",
+  "kind": "IDENTITY",
+  "payoff": "The one exact passage known between the polygon's 2-adic structure and values at p: the Jacobi sums of 2-power order are the digits of p in the polygon's ring.",
+  "provenance": [
+   {
+    "anchor": "g(χ) g(χρ) = χ̄(4) g(ρ) g(χ²)",
+    "commit": "35e50944",
+    "date": "2026-10-15",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "J": {
+    "range": "Z[zeta_{2^k}]",
+    "role": "Jacobi sum"
+   },
+   "chi": {
+    "range": "F_p^x -> mu_{2^k}",
+    "role": "multiplicative character of 2-power order"
+   },
+   "g": {
+    "range": "Z[zeta_p, zeta_{2^k}]",
+    "role": "Gauss sum"
+   },
+   "rho": {
+    "range": "+-1",
+    "role": "quadratic character"
+   }
+  },
+  "verified_how": "classical (Davenport-Hasse), cited on the page, not re-derived; the dictionary is a reading [D]."
+ },
+ "M.fold_pushforward_couplings": {
+  "area": "places",
+  "edges": [
+   {
+    "fence": "turns are Boolean degree: the r-th digit is the order-r coupling",
+    "kind": "kin",
+    "to": "M.a_turn_is_a_degree"
+   },
+   {
+    "fence": "r = 3 is the Arf/Brown order; the route through it is closed",
+    "kind": "kin",
+    "to": "M.arf_route_closed"
+   },
+   {
+    "kind": "uses",
+    "to": "C.spin_form"
+   }
+  ],
+  "expr": "fold pi: G_m^N -> G_m^N, x -> x^2, finite etale Galois with group the sheet cube C = mu_2^N:  S_j(lambda) = sum_{s in C} psi(lambda e_j(s.x)) = Tr(Frob | pi_* L_psi(lambda e_j))_V, and the orphan count is the trivial-Walsh (gauge-invariant) projection;  e_j(s.x) = sum_J c_J b_J with c_J = (-2)^{|J|} x_J e_{j-|J|}(V minus J) (a Z/2 spin system with |J|-body couplings);  #{b : H(b) = 0 mod 2^r} = 2^{-r} sum_{lambda in Z/2^r} sum_b e(lambda H_r(b)/2^r) with H_r of Boolean degree r - 1: r = 2 affine (2^{N - rank} or 0), r = 3 a Z/4 quadratic form (Brown's Gauss sum, a Pin^- invariant), r >= 4 no closed form",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "p = 1 mod 2h for the trace identification. At 2 the d-body coupling carries 2^d (d turns): weakly coupled, perturbation orders are the digits. At p, (-2)^d is a unit: strongly coupled, no expansion, and the pushforward's value at the special base V is the open problem. The content-three ceiling and its failure at 256 are the first non-Gaussian order (r = 4). Traces are signed counts (the Witten index of the orphan theory is the Boolean Chevalley-Warning sum_b (-1)^{|b|} g(b) = (-1)^N [b_1...b_N] g, §60) while the prize is an unsigned cardinality: no trace or TQFT framework bounds it (§63).",
+  "kind": "IDENTITY",
+  "payoff": "Names the field half precisely: the strong-coupling limit of a hierarchical Z/2 gauge theory at the polygon, perturbative only at 2.",
+  "provenance": [
+   {
+    "anchor": "**the Boolean layer sum is the Frobenius trace of",
+    "commit": "e84e03f2",
+    "date": "2026-10-15",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
+   },
+   {
+    "anchor": "**At `p` it is strongly coupled**",
+    "commit": "e84e03f2",
+    "date": "2026-10-15",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
+   },
+   {
+    "anchor": "the prize is an unsigned cardinality, a 0-categorical quantity that no higher invariant protects",
+    "commit": "9a45828f",
+    "date": "2026-10-15",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "H": {
+    "range": "Z[zeta]",
+    "role": "the record as a Boolean Hamiltonian"
+   },
+   "V": {
+    "range": "G_m^N(F_p)",
+    "role": "base (fold image)"
+   },
+   "b": {
+    "range": "F_2^N",
+    "role": "sheet bits"
+   },
+   "lambda": {
+    "range": "F_p or Z/2^r",
+    "role": "frequency"
+   }
+  },
+  "verified_how": "on the page (places §§60, 63, 65); the Boolean expansion of the coupling is the identity checked by o026so (M.flip_jet_expansion)."
+ },
+ "M.level_polynomial_is_the_iterated_fold": {
+  "area": "places",
+  "edges": [
+   {
+    "fence": "the level polynomial is the k-fold root-squaring of c; shared mechanism, no deduction recorded",
+    "kind": "kin",
+    "to": "M.graeffe"
+   },
+   {
+    "fence": "the same iteration c -> c^2 - 2 on the horizon field; here read at every place",
+    "kind": "kin",
+    "to": "M.lucas_lehmer_fold_law"
+   },
+   {
+    "kind": "generalizes",
+    "provenance": [
+     {
+      "anchor": "`log|N|_v = Σ_ρ log|φ^k(ρ)|_v + 2^k log|lead Q|_v`  at **every** place `v`",
+      "commit": "cdfb39d2",
+      "date": "2026-10-14",
+      "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
+     }
+    ],
+    "standing": "LIVE",
+    "to": "M.orbit_formula_depth_is_a_resultant",
+    "verified_how": "the orbit formula is the v = 2 reading of log|N|_v = sum log|phi^k(rho)|_v + 2^k log|lead Q|_v"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "cdfb39d2",
+    "file": "experiments/o026sd_product_formula_places.py",
+    "kind": "COMPUTATION",
+    "measures": "log2|N|_inf of the real certificate at levels 64 and 128",
+    "null": "none (exact integer census)",
+    "scale": "level 64: 106 readings (degree 100-370); level 128: the orbit and its lifts",
+    "verdict": "20-51 bits at 64, 82-86 bits at 128: linear in the level; four resonant readings have N = 2^d exactly"
+   }
+  ],
+  "expr": "c = 2cos(theta), phi(c) = c^2 - 2:  prod_{tau} (c - tau) = phi^k(c) = 2cos(2^k theta), tau over the 2^k points 2cos((2a+1) pi/2^{k+1}) of the level polygon;  for the real certificate Q and N = Res(phi^k, Q) = prod_tau Q(tau):  log|N|_v = sum_{Q(rho) = 0} log|phi^k(rho)|_v + 2^k log|lead Q|_v at EVERY place v (v = 2: the depth; v = p split: the collisions at p; v = infinity: the archimedean size);  log|phi^k(rho)|_v = 2^k lambda_v(rho) + O(1), and the sum over places and conjugates is 2^k deg h^(rho) >= 0, = 0 iff rho is preperiodic (torsion; Kronecker)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "⟨any⟩ every place; level n = 8*2^k, phi^k the minimal polynomial of c_n = 2cos(4 pi/n) (O.horizon_field), Q in Z[c]. It is [2^k](T) = (1 + T)^{2^k} - 1 = prod((1 + T) - zeta) of the Lubin-Tate tower read in c = x + 1/x (places §3.1). Archimedean side: int_0^{2pi} log|2cos t - 2cos phi| dt/2pi = 0 (Jensen; Mahler measure of a cyclotomic polynomial is 0), so a full Galois orbit carries no archimedean mass and log2|N|_inf ~ 2^k sum_rho g(rho)/log 2 is linear in the level (g the Green's function of [-2, 2]); [T] o026sd: 20-51 bits on 106 readings at level 64, 82-86 bits at 128. The v = 2 instance is framework §241's orbit formula (B4: M.orbit_formula_depth_is_a_resultant); the product formula over all places is B4's M.product_formula_at_the_torsion_point. Reading [D] (§0.1): even moduli are the preperiodic tail (ramified, digits), odd moduli are cycles of length ord_m(2) (unramified Frobenius, units with no depth).",
+  "kind": "IDENTITY",
+  "payoff": "Depth, odd leak and archimedean size are three absolute values of ONE integer N: the zeros of the certificate under c -> c^2 - 2, read at 2, at the split primes and at infinity.",
+  "provenance": [
+   {
+    "anchor": "`Π_τ (c − τ) = φ^k(c) = 2cos(2^k θ)`",
+    "commit": "cdfb39d2",
+    "date": "2026-10-14",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
+   },
+   {
+    "anchor": "`log|N|_v = Σ_ρ log|φ^k(ρ)|_v + 2^k log|lead Q|_v`  at **every** place `v`",
+    "commit": "cdfb39d2",
+    "date": "2026-10-14",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
+   },
+   {
+    "anchor": "**Structural = torsion** is the structural half of the fundamental theorem, proved",
+    "commit": "cdfb39d2",
+    "date": "2026-10-14",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
+   },
+   {
+    "anchor": "### 3.1 The tower is Lubin–Tate for the prime 2",
+    "commit": "4bab4525",
+    "date": "2026-10-14",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "Q": "O.refl_certificate",
+   "c": {
+    "range": "[-2, 2] on the circle",
+    "role": "Chebyshev coordinate x + 1/x"
+   },
+   "c_n": "O.horizon_field",
+   "k": {
+    "range": "level n = 8*2^k",
+    "role": "octave"
+   },
+   "phi": {
+    "range": "Z[c]",
+    "role": "the fold c -> c^2 - 2 (Chebyshev T_2)"
+   },
+   "rho": {
+    "range": "algebraic",
+    "role": "zero of Q"
+   },
+   "v": {
+    "range": "2, odd p, infinity",
+    "role": "place"
+   }
+  },
+  "verified_how": "on the page (classical: the 2^k-torsion polynomial of G^_m read in c; Jensen); numbers from harness experiments/o026sd_product_formula_places.py (~1 min, exact Bareiss determinant against the product over zeros)."
+ },
+ "M.macwilliams_agreement_form": {
+  "area": "places",
+  "edges": [
+   {
+    "fence": "MacWilliams is one of the six techniques; these are its exact forms for lists and pencils",
+    "kind": "kin",
+    "to": "K.coding.six_named_techniques_do_not_reach_the_field_statement"
+   }
+  ],
+  "expr": "linear code C of dimension k over F_p, s = k + g:  sum_{c in C} C(n - d(f, c), s) = p^{-g} sum_{u in C^perp} psi(<f, u>) C(n - wt u, s - wt u) (the u = 0 term is the random count; dual shells k + 1 <= wt u <= s);  Laplace form sum_c beta^{d(f, c)} = p^{-m} sum_{deg R < m} prod_x psi(f(x) x R(x)) kappa_beta(R(x));  pencil slice: sum_gamma N_s(f1 + gamma f2) = p^{1-g} sum_{u in C^perp, u perp f2} psi(<f1, u>) C(n - wt u, s - wt u);  Pade: S_f - S_c = Omega_E/Lambda_E (torsion denominators = Berlekamp-Massey convergents)",
+  "holds_in": [
+   "G.general"
+  ],
+  "holds_when": "⟨any⟩ over F_p; exact identities (Poisson summation on the code), stated on the page and not run. Each form moves the difficulty into the same polygon phase sums -- the dual shells -- so none is a bound by itself.",
+  "kind": "IDENTITY",
+  "payoff": "Exact Fourier-side forms of the list size and the pencil's agreement count, in one place to reach for.",
+  "provenance": [
+   {
+    "anchor": "Σ_{c∈C} C(n − d(f,c), s) = p^{−g} Σ_{u∈C^⊥} ψ(⟨f,u⟩) · C(n − wt u, s − wt u)",
+    "commit": "0bcc6c2d",
+    "date": "2026-10-15",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "C": "O.code",
+   "f": {
+    "range": "F_p^n",
+    "role": "received word"
+   },
+   "psi": {
+    "range": "F_p -> C^x",
+    "role": "additive character"
+   },
+   "s": {
+    "range": "k + g",
+    "role": "agreement size"
+   }
+  },
+  "verified_how": "on the page (classical MacWilliams/Poisson; no harness)."
+ },
+ "M.mixed_pencil_mca_is_twice_a_list_count": {
+  "area": "places",
+  "edges": [
+   {
+    "fence": "the standing count that replaces it",
+    "kind": "kin",
+    "to": "M.twist_theorem"
+   },
+   {
+    "fence": "the gamma-map that the retraction wrote down",
+    "kind": "kin",
+    "to": "M.linear_floor_from_proportional_folded_words"
+   }
+  ],
+  "expr": "[RETRACTED] for a mixed pencil (one word even, one odd), the single-twist MCA count at level n = 2 x the list count at level n/2",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "Stated at places §36 (framework §264).",
+  "killed_by": "a7a3ca7d",
+  "kind": "EQUATION",
+  "provenance": [
+   {
+    "anchor": "MCA for a mixed pencil at level `n` is twice a list count at level",
+    "commit": "34811fe9",
+    "date": "2026-10-15",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
+   },
+   {
+    "anchor": "§36 said a mixed pencil's single-twist MCA count is twice a list count one fold down.",
+    "commit": "a7a3ca7d",
+    "date": "2026-10-15",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "REFUTED",
+  "status": "CONJ",
+  "symbols": {
+   "n": {
+    "range": "2^K",
+    "role": "level"
+   }
+  },
+  "verified_how": "on the page (§37 correction).",
+  "why_closed": "Places §37 (a7a3ca7d, framework §265): that counts pierced sets up to a factor q + 1, not bad gammas -- each common error set Ebar lifts in 2|Ebar| ways and the gamma of a lift is +-sqrt(X0) C1(X0)/C2(X0), a rational function of the chosen point; proportional folded words give a coset of mu_h only (the linear floor n, M.linear_floor_from_proportional_folded_words). Standing form (§41, framework §267): single-twist MCA at (n, g) <= MCA at (n, g - 1) on periodic sets + 2(q + 1) x the interleaved list at (n/2, (g - 1)/2) (M.twist_theorem). STATE checkpoint 9 lists it as retracted."
+ },
+ "M.odd_torsion_zeros_are_collisions_mod_4m": {
+  "area": "places",
+  "edges": [
+   {
+    "fence": "consistent readings: odd torsion is never 2-adic depth",
+    "kind": "kin",
+    "to": "K.cyclotomic.odd_torsion_lives_in_the_pencil_not_the_configuration"
+   },
+   {
+    "kind": "uses",
+    "to": "C.aliasing"
+   },
+   {
+    "fence": "the collision criterion behind that claim's 'odd-torsion zeros are collisions aliased onto a smaller polygon'",
+    "kind": "kin",
+    "to": "K.cyclotomic.low_complexity_probes_cannot_see_the_accident"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "e3afd9da",
+    "file": "experiments/o026sj_odd_resonance.py",
+    "kind": "COMPUTATION",
+    "measures": "zeros of the certificate at odd-order torsion and collisions of the configuration mod 4m",
+    "null": "none (exhaustive per set)",
+    "scale": "level 64, nine sets, odd m < 40",
+    "verdict": "collision criterion exact on every set"
+   }
+  ],
+  "expr": "Q(2cos(2 pi a/m)) = 0 at the m-gon's cosine (m odd)  <=>  the configuration read modulo 4m has a collision: two exponents coincident, conjugate (a + b = 0) or antipodal (a - b = 2m) mod 4m",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "level 64, chiral seven-point configurations, nine sets, every odd m < 40: every odd-torsion zero explained, none unexplained (orbit m = 3, 13; a random set 3, 5, 9, 11, 33). The zeros are neutral at every place (no 2-adic, archimedean or odd mass): odd mods enter the prize only through p - 1 and these neutral zeros. Twin of framework §248 (outside B3's range) -- reconcile.",
+  "kind": "EQUATION",
+  "payoff": "Resonance across odd mods is aliasing of the configuration onto a smaller polygon where it dies -- a closed source of depth.",
+  "provenance": [
+   {
+    "anchor": "**exactly when the configuration read modulo `4m` has a collision**",
+    "commit": "e3afd9da",
+    "date": "2026-10-14",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "MEASURED",
+  "symbols": {
+   "Q": "O.refl_certificate",
+   "m": {
+    "range": "3..39",
+    "role": "odd modulus"
+   }
+  },
+  "verified_how": "harness experiments/o026sj_odd_resonance.py (~2 min; needs sympy; nine sets, exhaustive per set)."
+ },
  "M.pascal_matrix_is_the_base_change": {
   "area": "places",
   "edges": [
@@ -46,6 +554,12 @@
     "commit": "cbe28583",
     "date": "2026-10-17",
     "file": "notes/TRIANGLE_REPRESENTATIONS_20261017.md"
+   },
+   {
+    "anchor": "**Pascal is the change of base from ζ-ary to π-ary** `[P]`",
+    "commit": "aa95ceb6",
+    "date": "2026-10-15",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
    }
   ],
   "read_depth": "NOTE",
@@ -82,6 +596,441 @@
    }
   },
   "verified_how": "proof on the page (TRIANGLE 1-2, cbe28583, symbolic only, no harness); the staircase it feeds is what experiments/o026sk_k1_turn_recursion.py computes"
+ },
+ "M.piercing_is_imbalance_vanishing_at_the_base": {
+  "area": "places",
+  "edges": [
+   {
+    "fence": "the single-record case of Step 1",
+    "kind": "kin",
+    "to": "K.combinatorics.safety_is_a_balance_condition"
+   },
+   {
+    "kind": "about",
+    "to": "Q.fold_loses_nothing_and_step_B"
+   },
+   {
+    "kind": "about",
+    "to": "Q.accident_budget_conjecture_IV"
+   },
+   {
+    "fence": "the imbalance form of the flip jet acts on the same Delta",
+    "kind": "kin",
+    "to": "M.flip_jet_expansion"
+   }
+  ],
+  "expr": "configuration E, layer histograms A_r(E) on Z/N (the record is A^_r(zeta), the base-zeta number with digit string A_r), window strings W_i(E) = sum_r a'_{i,r} A_r(E), imbalance Delta_i(E)(m) = W_i(E)(m) - W_i(E)(m + N/2):  Step 1: E pierces exactly <=> Delta_i(E) = 0 for all i (the only carry of base zeta over Z[zeta] is antipodal annihilation);  Step 2: balance at level n is balance of the even- and odd-position substrings at level n/2 -- periodic sets descend with no condition, a twist ties the halves by the twiddle A(w^2) = -w B(w^2), the bottom is the ternary family 3^{N/2}/N;  Step 3: E pierces modulo the prime above p <=> Delta^_i(E)(omega) = 0 in F_p for all i (the antipodal carry is inherited since omega^{N/2} = -1; the new carries are the vectors of L_omega outside (x^{N/2} + 1))",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "⟨any⟩ any pencil point with integer window coefficients, 2-power conductor N, p = 1 mod N (omega a primitive N-th root mod p). Steps 1-3 [P] on the page (framework §§262-263, 273-274). Step 4 is the two open lemmas: (E) for the vanishing of Delta (Q.fold_loses_nothing_and_step_B; to be proved as a COUNT, K.coding.e_is_a_count_not_a_structure_theorem) and (F) for its value at the base (Q.accident_budget_conjecture_IV); with both, #bad gamma <= periodic-plus-single-point census + C(n, t) p^{1-g}(1 + o(1)). §77: no Frobenius lift is used, and §76 is the final form.",
+  "kind": "EQUATION",
+  "payoff": "'The proof in digit form': safety reduced to two statements about one vector per configuration -- whether it vanishes over Z[zeta], and whether its value at the base omega is random.",
+  "provenance": [
+   {
+    "anchor": "so **the antipodal carry is inherited at `p`**",
+    "commit": "aca2014e",
+    "date": "2026-10-15",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
+   },
+   {
+    "anchor": "**The field half is the statement that all new carries are long**",
+    "commit": "aca2014e",
+    "date": "2026-10-15",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
+   },
+   {
+    "anchor": "is an integer combination of the histograms. **`E` pierces the point iff",
+    "commit": "edfef28f",
+    "date": "2026-10-15",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
+   },
+   {
+    "anchor": "So `E` pierces modulo `𝔭` iff `Δ̂_i(E)(ω) ≡ 0` for all `i`",
+    "commit": "edfef28f",
+    "date": "2026-10-15",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "Delta_i": {
+    "range": "Z^{Z/(N/2)}",
+    "role": "imbalance of the i-th window string"
+   },
+   "E": {
+    "range": "subset of mu_N",
+    "role": "configuration (error support)"
+   },
+   "L_omega": "O.prime_ideal_lattice",
+   "omega": {
+    "range": "primitive N-th root in F_p",
+    "role": "image of zeta mod the prime above p"
+   }
+  },
+  "verified_how": "on the page (places §§74, 76; framework §§273-274); STATE checkpoint 9 records §76 as the final form, untested by harness."
+ },
+ "M.record_turn_recursion": {
+  "area": "places",
+  "edges": [
+   {
+    "fence": "the same content/order law n s(k) + omega for the reflection certificate G''; here for the records e_j(T)",
+    "kind": "kin",
+    "to": "M.horizon_valuation_reduced"
+   },
+   {
+    "fence": "(K1++) is the statement r <= 2 in this language; refuted",
+    "kind": "kin",
+    "to": "M.K1pp_ceiling"
+   },
+   {
+    "kind": "about",
+    "to": "Q.keystone.K1"
+   },
+   {
+    "fence": "(content, J_r) = (mu, lambda) by Weierstrass preparation; that record asks for a uniform bound on lambda",
+    "kind": "kin",
+    "to": "L.iwasawa_tools_for_forbidden_rotations_recollection"
+   },
+   {
+    "fence": "(K1++) <=> r <= 2 is the record form of the same withdrawn ceiling (framework §249 identified them)",
+    "kind": "kin",
+    "to": "M.per_zero_half_turn_ceiling"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "b369bcb0",
+    "file": "experiments/o026sk_k1_turn_recursion.py",
+    "kind": "COMPUTATION",
+    "measures": "turn histogram of NS1003 §61(iii)'s defect census",
+    "null": "none (exhaustive census)",
+    "scale": "conductor 128, 3843 records",
+    "verdict": "reproduced exactly; v = h r + J_r on every record"
+   }
+  ],
+  "expr": "T subset Z/2h, h = 2^k, zeta = zeta_{2h} = 1 + pi:  e_j(T) = sum_{|I| = j} zeta^{sum I}, whose pi-adic coefficients are the binomial moments sum_I C(sum I, m) of the subset sums;  reduction mod t^h + 1 is the antipodal imbalance Delta_j(m) = #{I : sum I = m} - #{I : sum I = m + h};  v_pi(e_j(T)) = h r + J_r, 2^r the content of Delta_j, J_r = ord_{t=1}(Delta_j/2^r mod 2);  hence (K1) <=> Delta_j != 0 and (K1++) [8 does not divide e_j(T)] <=> r <= 2",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "⟨0⟩ any T subset Z/2h, any layer j; exact, no ties (the (t - 1)^m basis has distinct valuations). The certificate's instance 8d + 4 = n r + J_r (places §3.5, framework §244) is M.horizon_valuation_reduced. In Iwasawa language r = mu, J_r = lambda (Weierstrass preparation, places §51). [T] o026sk reproduces NS1003 §61(iii)'s conductor-128 defect census exactly: 3843 records, turns {0: 3794, 1: 48, 2: 1}, the one two-turn record (w, j) = (32, 31) at v = 154 = 5h/2 - 6. (K1++) itself is FALSE (content three at conductor 256, places §27): the equivalence stands, the ceiling does not. Twin of framework §249 (outside B3's range) -- reconcile.",
+  "kind": "IDENTITY",
+  "payoff": "One language for the records and the certificate: depth in turns is the content of the imbalance, the partial turn its order at t = 1.",
+  "provenance": [
+   {
+    "anchor": "**(K1⁺⁺) is a turn recursion** `[P]`/`[T]` (`o026sk`)",
+    "commit": "b369bcb0",
+    "date": "2026-10-14",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
+   },
+   {
+    "anchor": "3843 records, turn histogram",
+    "commit": "b369bcb0",
+    "date": "2026-10-14",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
+   },
+   {
+    "anchor": "- **Weierstrass preparation is the turn recursion** `[P]`",
+    "commit": "59e28484",
+    "date": "2026-10-15",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "Delta_j": {
+    "range": "Z^{Z/h}",
+    "role": "antipodal imbalance of the j-subset sums (the records' analogue of O.reduced_imbalance)"
+   },
+   "J_r": {
+    "range": "[0, h)",
+    "role": "order of t = 1 of the primitive part mod 2 (the partial turn)"
+   },
+   "T": {
+    "range": "subset of Z/2h",
+    "role": "configuration"
+   },
+   "e_j": "O.e_j",
+   "r": {
+    "range": "r >= 0",
+    "role": "content (number of full turns)"
+   }
+  },
+  "verified_how": "harness experiments/o026sk_k1_turn_recursion.py (~1 min; v = h r + J_r on every record at conductor 128)."
+ },
+ "M.rung_complex_uct_and_tor_reading_of_orphans": {
+  "area": "places",
+  "edges": [
+   {
+    "fence": "the one-place repair",
+    "kind": "kin",
+    "to": "M.relation_complex_three_places"
+   }
+  ],
+  "expr": "[WITHDRAWN] (a) the universal coefficient theorem on a rung-graded chain complex of the record map relates exact and accidental piercing;  (b) the orphan lattice at one prime is the Tor term C[p] of 0 -> K (x) F_p -> ker(phi (x) F_p) -> C[p] -> 0",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "Proposed at places §54 for the record map phi: Z^(sets) -> Z[zeta].",
+  "killed_by": "347cdf75",
+  "kind": "EQUATION",
+  "provenance": [
+   {
+    "anchor": "**A retraction of a suggestion.** §54 proposed a rung-graded chain complex",
+    "commit": "e521a2cf",
+    "date": "2026-10-15",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
+   },
+   {
+    "anchor": "The sentence in §54 identifying the orphan lattice of §38 with the Tor extension is withdrawn",
+    "commit": "347cdf75",
+    "date": "2026-10-15",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "SUPERSEDED",
+  "status": "CONJ",
+  "superseded_by": "M.relation_complex_three_places",
+  "symbols": {
+   "phi": {
+    "range": "Z^(sets) -> Z[zeta]",
+    "role": "record map"
+   }
+  },
+  "verified_how": "on the page (§55, §57 corrections).",
+  "why_closed": "(a) Places §55 (e521a2cf): the UCT compares coefficients on ONE complex, while exact and accidental piercing are two complexes (the lifted pencil's and the reduced pencil's). (b) Places §57 (347cdf75): the sequence is right for phi (x) F_p, whose target is all degree-one primes above p at once, so C[p] governs only Galois-invariant accidents; an orphan at one prime is the kernel of the composite to one factor, an index-p sublattice -- a hyperplane phenomenon, not Tor. The repair is the UCT over O = Z[zeta] at ONE place (framework §§282-285, M.relation_complex_three_places). STATE do-not-repeat (checkpoints 9-10)."
+ },
+ "M.second_witt_coordinate_order_decides_the_third_turn": {
+  "area": "places",
+  "edges": [
+   {
+    "fence": "where the third-turn deviation actually lives",
+    "kind": "kin",
+    "to": "M.turn_to_turn_formula"
+   }
+  ],
+  "expr": "[RETRACTED] the (t + 1)-adic order mod 2 of the second Witt coordinate delta(Psi) = (Psi(t^2) - Psi(t)^2)/2 decides whether the certificate deviates at the third turn",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "Chat hypothesis tested at level 64 (places §14, framework §248). The ceiling it was meant to decide is the withdrawn per-zero half-turn ceiling (framework §§233-244, places §0.5).",
+  "killed_by": "e3afd9da",
+  "kind": "EQUATION",
+  "provenance": [
+   {
+    "anchor": "The chat hypothesis that the order of one Witt coordinate decides the",
+    "commit": "e3afd9da",
+    "date": "2026-10-14",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "REFUTED",
+  "status": "CONJ",
+  "symbols": {
+   "Psi": "O.refl_certificate",
+   "t": {
+    "range": "level 64",
+    "role": "zeta_{2n}"
+   }
+  },
+  "verified_how": "harness experiments/o026sj_odd_resonance.py (~2 min).",
+  "why_closed": "Places §14 (e3afd9da) [T] o026sj: delta(Psi) has order 264 mod 2 on the orbit (d = 20), the accident (d = 28) and the loss (d = 24) alike, and its two parts mod 2 always have equal order (8, 24, 40, ...); the deviation lives in the carries of the reduction by t^n + 1 (M.turn_to_turn_formula), not in delta(Psi). STATE do-not-repeat."
+ },
+ "M.three_stabilisers_rooted_at_the_antipode": {
+  "area": "places",
+  "edges": [
+   {
+    "fence": "the Burnside count that uses the pencil's stabiliser",
+    "kind": "kin",
+    "to": "M.burnside_census_of_symmetric_pencils"
+   },
+   {
+    "fence": "the missing inverse theorem: many bad parameters force a stabiliser",
+    "kind": "kin",
+    "to": "Q.rich_lines_conjecture_III"
+   },
+   {
+    "fence": "a stabiliser statement for close codewords",
+    "kind": "kin",
+    "to": "Q.symmetry_conjecture_I"
+   }
+  ],
+  "expr": "shift group mu_n, n = 2^K:  Stab(E) = mu_{2^j} = the set's periodicity depth (folds survived without twist); -1 in Stab(E) iff E = -E (paired), and a pair-free set has trivial stabiliser;  Stab(pencil) = the largest mu_M with both words eigenvectors of rotation by zeta_M (each word's frequencies in one class mod M); -1 stabilises iff both words have a definite parity: one-class / mixed / general;  Stab(bad-gamma set) = the image under the Moebius action: trivial (one-class), gamma -> -gamma (mixed), cosets of a subgroup of mu_M (general)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "2-power polygon; a pencil is two words. The descent needs no stabiliser (E cup -E is an agreement complement whenever twist <= rung); the Burnside count needs the PENCIL's (M.burnside_census_of_symmetric_pencils); (E) and (F) concern witnesses with trivial stabiliser while the pencil's is arbitrary. Generic pencil: trivial stabiliser and spectrum not concentrated on a class mod any M >= 2 -- safe by counting (about C(n, t) p^{1-g}); the attacks sit at the opposite end (mu_4096 for the two-term line). The inverse theorem (many bad gammas => close to a symmetric pencil) is unproved.",
+  "kind": "DEFINITION",
+  "payoff": "Says exactly which symmetry each step of the proof uses -- the set's, the pencil's or none -- and where symmetry stops giving structure.",
+  "provenance": [
+   {
+    "anchor": "a set is stabilised by `−1` iff it is paired, `E = −E`, and a pair-free set has trivial stabiliser",
+    "commit": "efb634cc",
+    "date": "2026-10-15",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
+   },
+   {
+    "anchor": "The stabiliser of a *pencil* is the largest `μ_M` such that both words are eigenvectors of rotation by `ζ_M`",
+    "commit": "efb634cc",
+    "date": "2026-10-15",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
+   },
+   {
+    "anchor": "**Generic pencils.**",
+    "commit": "efb634cc",
+    "date": "2026-10-15",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "E": {
+    "range": "subset of mu_n",
+    "role": "configuration"
+   },
+   "M": {
+    "range": "2^j | n",
+    "role": "rotation order"
+   }
+  },
+  "verified_how": "on the page (places §§80-81; framework §281)."
+ },
+ "M.turn_to_turn_formula": {
+  "area": "places",
+  "edges": [
+   {
+    "fence": "a carry lands one turn down in both; there for units squared in K, here for records reduced mod t^h + 1",
+    "kind": "kin",
+    "to": "M.squaring_carry_one_turn"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "ef35d989",
+    "file": "experiments/o026sn_digit_induction.py",
+    "kind": "COMPUTATION",
+    "measures": "next-digit order J1 against the turn-to-turn prediction",
+    "null": "none (exhaustive over the readings)",
+    "scale": "conductor 128, 32 single-turn readings",
+    "verdict": "exact on all 32 (6 no-accident, 9 losses, 4 ties)"
+   }
+  ],
+  "expr": "reduced record R = P mod (t^h + 1) even, P = P0 + 2 P1, Q0 = P0/(t^h + 1) over F_2, K = (P0 - (t + 1)^h Q0)/2:  R/2 = K + P1 + t^{h/2} Q0 (mod 2, (t + 1)^h);  with J0 = J - h the order of Q0: J1 = J0 if ord(K + P1) > J0; J1 = ord(K + P1) < J0 (a loss); a tie ord(K + P1) = J0 is the accident, J1 = min(ord(K + P1 - Q0), J0 + h/2) unless the two coincide;  carry ladder: S = sum_{0<i<h} C(h, i)/2 t^i has v_2(S_i) = k - 1 - v_2(i)",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "h = 2^k; the next digit is the raw data plus the square-rotated raw digit (the carry across a turn is t^{h/2}, M.carry_polynomial_and_q_adic_turn_laws at l = 2); the accident sizes 1/2, 1/4, 3/8 of a turn are the digits of the one polynomial S. [T] o026sn: exact on all 32 single-turn readings at conductor 128 (rigid fold with 13 sections, a defect with 6, four layers): 6 no-accident, 9 losses, 4 ties with J1 = 12, 14, 16, 38 against J0 + h/2 = 42, 42, 42, 66, no double coincidence. The third-digit analogue is 'the lemma that remains' (§21). Framework §252 (B3 banked only its tower identity, as M.descent_equations).",
+  "kind": "RECURRENCE",
+  "payoff": "The next-digit rule: an accident is the raw second digit agreeing with the square-rotated first digit, and nothing in one reduction supplies more than half a turn.",
+  "provenance": [
+   {
+    "anchor": "`R/2 ≡ K + P₁ + t^{h/2}·Q₀",
+    "commit": "ef35d989",
+    "date": "2026-10-14",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
+   },
+   {
+    "anchor": "**Induction across digits is induction across octaves of the integer lift**",
+    "commit": "ef35d989",
+    "date": "2026-10-14",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "J": {
+    "range": "pi-units",
+    "role": "order at t = 1"
+   },
+   "R": {
+    "range": "Z[t]/(t^h + 1)",
+    "role": "reduced record"
+   },
+   "h": {
+    "range": "2^k",
+    "role": "half-conductor"
+   }
+  },
+  "verified_how": "harness experiments/o026sn_digit_induction.py (~10 s; exact on all 32 single-turn readings)."
+ },
+ "M.unfold_is_the_quadratic_formula": {
+  "area": "places",
+  "edges": [
+   {
+    "fence": "the same Graeffe norm; this node adds its inverse (the quadratic formula)",
+    "kind": "kin",
+    "to": "M.descent_equations"
+   },
+   {
+    "fence": "root-squaring, with its inverse written down",
+    "kind": "kin",
+    "to": "M.graeffe"
+   },
+   {
+    "fence": "the middle-layer identity is the seed of the count law",
+    "kind": "kin",
+    "to": "M.alternating_energy_is_the_folded_middle_record"
+   }
+  ],
+  "expr": "E(X) = P(X^2) + X R(X^2):  the fold N(X^2) = E(X)E(-X) = P^2 - X^2 R^2 (Graeffe);  the two sheets' locators are the roots of Z^2 - 2 P Z + N: E(+-X) = P +- sqrt(P^2 - N), P^2 - N = X^2 R(X^2)^2, the sign of the square root being the sheet;  P is the arithmetic mean of the sheets, sqrt N the geometric mean, X R the gap (one Landen/AGM step);  rigid fold, middle layer: e_j^2/2 = h/4 + sum_m d_{2m} + sum_{m<m'} d_{2m} d_{2m'} - sum_{a<b, a+b = h/2-2} e_{2a+1} e_{2b+1} (exact), content two <=> RHS = 0 mod pi^{3h}, content three <=> mod pi^{5h}",
+  "holds_in": [
+   "G.smooth"
+  ],
+  "holds_when": "⟨any⟩ the identities hold in Z[zeta], hence at every place. At 2 the conversion factor 2 = pi^h is one turn, so the unfold is filtered (digits, perturbative); at infinity it is the half-angle formula 2cos(theta/2) = +-sqrt(2 + 2cos theta); at p the square root is a unit choice, no digits. So the way back ALONG the tower exists -- fold + even part + one sign per point recovers the configuration -- and the way back ACROSS the places does not (§67). [T] o026sq checks the middle-layer identity exactly and caught a first draft claiming the odd layers drop out [X]. Framework §255 (B3 range, not banked there).",
+  "kind": "IDENTITY",
+  "payoff": "Corrects 'the fold eats the top bit': the bit the fold removes is the sign of a square root and fold calculus carries it; depth doubles per fold off ties as AGM quadratic convergence.",
+  "provenance": [
+   {
+    "anchor": "E(±X) = P ± √(P² − N),   P² − N = X²·R(X²)².",
+    "commit": "665fa788",
+    "date": "2026-10-14",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
+   },
+   {
+    "anchor": "§§64 and 66 said the fold \"eats the top bit\" and that \"the dive cannot come back\"",
+    "commit": "05e9117d",
+    "date": "2026-10-15",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
+   },
+   {
+    "anchor": "**The fold is one Landen step; the FFT and the Coleman norm are the arithmetic",
+    "commit": "4bab4525",
+    "date": "2026-10-14",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "status": "PROVED",
+  "symbols": {
+   "E": {
+    "range": "Z[zeta][X]",
+    "role": "locator of a configuration"
+   },
+   "N": {
+    "range": "Z[zeta][X]",
+    "role": "fold (Graeffe norm)"
+   },
+   "P": {
+    "range": "Z[zeta][X]",
+    "role": "even part (arithmetic mean of the sheets)"
+   },
+   "R": {
+    "range": "Z[zeta][X]",
+    "role": "odd part (half the gap)"
+   }
+  },
+  "verified_how": "on the page (places §25, §67); the middle-layer identity by harness experiments/o026sq_galois_move.py (~20 s, exact)."
  },
  "M.unsigned_row_window_is_never_rank_one": {
   "area": "places",

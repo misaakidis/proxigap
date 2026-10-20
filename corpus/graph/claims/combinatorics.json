@@ -611,6 +611,12 @@
     "commit": "381ddbd3",
     "date": "2026-10-09",
     "file": "notes/SMOOTH_DOMAIN_TECHNIQUES_20261009.md"
+   },
+   {
+    "anchor": "**The structural collisions of the prize are the vanishing minors of the DFT matrix of a 2-power cyclic group** `[D]`",
+    "commit": "cdfb39d2",
+    "date": "2026-10-14",
+    "file": "notes/PLACES_AND_TRANSFORMS_20261014.md"
    }
   ],
   "read_depth": "COMMIT",
