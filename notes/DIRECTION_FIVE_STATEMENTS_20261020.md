@@ -352,7 +352,7 @@ family of bad sets of a line is, up to free single points and `2^{o(N)}` excepti
 `H ≤ D_N` preserving the line, cut by class congruences to a locator span `L` with **`a_eff(L) = dim(R_u(L) + R_w(L)) ≤ 1`** (round note §188;
 translations: rows in the polyphase class; reflections: `⌈a/2⌉` or `⌊a/2⌋` by the central sign; congruences count only when they remove an
 escaping direction). Translations and reflections are proved; the converse is the open content, and every zero of a margin-2 monomial
-line is unbalanced at some 2-adic scale (Alexeev–Cahill–Mixon). Open on the characteristic-zero side: `A_spor′` and M1/M2.
+line is unbalanced at some 2-adic scale (Alexeev–Cahill–Mixon). Open on the characteristic-zero side: `A_spor′` and M1/M2. **Census at `N = 32` (§191):** the equivariant count explains 77 % of the minimal supports of margin-2 monomial lines; the residue concentrates on lines whose condition is one elementary symmetric function, `e₇(T) = 0` for 14 points on the dominant line, so the first open case of `A_spor′` is the vanishing of `e_j` on subsets of `μ_{2^m}` without symmetry.
 
 *Free-fermion form (round note §186, harness `o026uu`, `notes/CONJECTURE_A_PHYSICS_20261020.md`).* Statement 3 is Pauli blocking: `T` is bad iff the
 two-fermion probe `c†_{s(u)}c†_{s(w)}` cannot be added to the Slater determinant of the band-projected position orbitals of `T`. Proved
