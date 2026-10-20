@@ -8719,3 +8719,37 @@ This corrects batch 118, same day.
 - `X.proof0825.list` gains a route. The attack direction is the new claim; the safety direction leaves a gap: CA safety of RS[n/2−1]
   at a*_MCA, the neighbouring-dimension (RB). The step now compiles OPEN, not BROKEN, which is the honest status: the attack is proved
   and the safety is (RB)-shaped.
+
+## Batches 120–121 — the round note's §§103–124, never banked (synthesis scan, 2026-10-20)
+
+**Why.** A coverage audit mapped each section of `notes/PRIZE_PROOF_O026_20260902.md` to the commit that added it. 104 of its 176
+sections came from commits the corpus never cites, and the pencil arc (§§103–171, 2026-09-05/06) was almost entirely absent. Those
+sections hold the tools that L1–L3 need. These batches bank §§103–124 from the note itself (read in full, anchors = section headings).
+
+**Batch 120 (§§103–114), 13 formulas, 4 claims, new shards `tiv_arena`, `o2_closed_form`:**
+- The TIV count as the rung-1 class product, and the dense-regime count (BGK).
+- Fourier cannot certify TIV-freeness in the sparse regime (kin to the horizon's amplitude no-go).
+- Minkowski against Gaussian at the arena: certified ranks per field; the small fields are TIV-free by enumeration.
+- Cleanness ⟸ λ₁² > 64 at a cost of 2^84 nodes.
+- The syndromes are windows of the high part.
+- **The fold sends a line to a conic** (why the descent proves only coordinate lines), and the conditional Bézout bound.
+- The integral/modular split.
+- **TIV-freeness is the trace of one unit of the Gauss-period field**.
+- The sporadic flat sets are Barker words.
+- A tombstone for the census-5 "non-extremality" (a modular accident of F_97).
+
+**Batch 121 (§§116–124), 17 formulas, 2 claims, 2 questions, 2 attestations:**
+- Lines pierced by every periodic set; the augmentation principle; ground truth (the periodic family is extremal over all lines at conductor 16).
+- Reciprocal duality collapse; the gap theorem for augmented multisets (CONJ).
+- The coordinate descent ends at one silent record; **the terminal family is binomial, 2^{0.52N}** (refuting (L2)'s 3^{N/4}).
+- The mirror theorem (a THIRD "mirror", linked to the naming claim).
+- Cleanness search is cheap but certification is not.
+- **The decimation lemma** (descent on the line, not the set).
+- **Piercing is a linear recurrence, and the annihilators form a two-generated module** (Massey: the window is too short for an ideal).
+- Agreement sets of a rational function; cyclotomic Waring decompositions (apolarity).
+- **Distinct certificates force |T ∩ T'| ≤ t − a** (the bracket is the minimum distance).
+- **The energy-defect theorem** (silent low records force antipodal symmetry up to O(√t)).
+- Census-bearing mechanisms are unit relations.
+- A pencil is its Bézoutian; the rank-one lemma; **the pencils-on-a-class theorem** (with ND₂ by pair variation).
+- Questions: (SPLIT) and the 14-classes form of (S1), each pointed at what superseded it.
+- Attested: `M.top_gap_forces_coset_union` (the Galois-shell proof) and `M.free_row_pencil_closed_form` (its §123 origin).

@@ -6410,11 +6410,11 @@
     "name": "one condition longer"
    },
    {
+    "gap": "the safety direction rests on CA safety of RS[n/2-1] at a*_MCA, the neighbouring-dimension form of (RB)",
     "name": "product words (attack, §175) + monomial identity and [CS25] Thm 2 (safety, partner RS[n/2-1])",
     "partial": [
      "K.coding.product_words_attack_the_list_through_a_star_minus_two"
-    ],
-    "gap": "the safety direction rests on CA safety of RS[n/2-1] at a*_MCA, the neighbouring-dimension form of (RB)"
+    ]
    }
   ],
   "source": [

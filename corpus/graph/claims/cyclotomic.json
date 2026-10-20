@@ -732,6 +732,50 @@
   "status": "PROVED",
   "verified_how": "R219's unified chain; R221 identifies both completions as the Chambert-Loir setting, and the synthesis of 187-211 counts twenty-six proved reductions ending there"
  },
+ "K.cyclotomic.census_bearing_mechanisms_are_unit_relations": {
+  "concepts": [
+   "C.vanishing_sums"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.mirror_theorem_silent_middle_record"
+   },
+   {
+    "kind": "about",
+    "to": "M.top_gap_forces_coset_union"
+   },
+   {
+    "kind": "about",
+    "to": "M.energy_defect_theorem"
+   },
+   {
+    "kind": "about",
+    "to": "M.augmentation_principle"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "payoff": "names the technique the structure half (L1/L2) asks for: classify unit relations among records and prove they force symmetry",
+  "provenance": [
+   {
+    "anchor": "## 122. TARGETING (SPLIT)",
+    "commit": "6d7e4ae1",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Every census-bearing mechanism found (two-term line, top-record cancellation, anti-palindromes) is a relation between records through roots of unity, never through size, so the archimedean place is blind to it and the ramified place sees one digit at a time. The inverse theorem needed is a unit-relation calculus over Z[zeta]; the shell and mirror theorems are its two proved directions.",
+  "status": "DERIV",
+  "verified_how": "reading of round notes 115-121 on the page"
+ },
  "K.cyclotomic.coarse_statistics_blind": {
   "concepts": [
    "C.total_ramification"

@@ -1457,6 +1457,44 @@
   "status": "PROVED",
   "verified_how": "the correction is recorded with the promoting round, the refuting round, and the location of the falsifier"
  },
+ "K.coding.coordinate_line_extremality_at_rate_half_was_a_modular_accident": {
+  "concepts": [],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.coordinate_line_census_at_rate_half"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "killed_by": "75b550e",
+  "object": "O.line",
+  "payoff": "small-prime scans manufacture fake extremal lines; test integrality before reading a census",
+  "provenance": [
+   {
+    "anchor": "## 110. WHY THE CHAIN STOPS AT COORDINATE LINES",
+    "commit": "8b751318",
+    "date": "2026-09-05",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   },
+   {
+    "anchor": "## 112. THE INTEGRAL/MODULAR DICHOTOMY OF LINES",
+    "commit": "75b550ee",
+    "date": "2026-09-05",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "REFUTED",
+  "statement": "Tombstone: a three-term line at (16, 8, 3) over F_97 with census 5 against the coordinate line's 4 was read as a counterexample to coordinate-line extremality at rate 1/2. Over C those lines pierce nothing and at p >= 1000 their census is <= 1; F_97 is so small that every element has height <= 10.",
+  "status": "PROVED",
+  "verified_how": "retracted the same session by round note 112 (harness o026cv)",
+  "why_closed": "round note 112: the census-5 lines are modular accidents of p = 97"
+ },
  "K.coding.corrections_are_forward_linked": {
   "concepts": [
    "C.retraction_ledger",
@@ -7102,6 +7140,38 @@
   "statement": "The field is routing around the problem the prize poses: Blaze's RAA codes, SwitchFold's quasi-Abelian codes and Bolt's 'proof-system friendly' code are three new families in eighteen months, introduced because Reed-Solomon proximity theory is the bottleneck -- at the cost of codes whose own proximity properties are unproven.",
   "status": "PROVED",
   "verified_how": "[L] three families identified with their dates and their motivations as stated by their authors"
+ },
+ "K.coding.the_fold_descent_proves_only_coordinate_lines": {
+  "concepts": [
+   "C.fold"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.fold_of_a_line_is_a_conic"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.line",
+  "payoff": "a general-line proof must fold the pair (G_e, G_o) (the interleaved form FRI actually folds) or find a record-side condition the shadow law transports",
+  "provenance": [
+   {
+    "anchor": "## 110. WHY THE CHAIN STOPS AT COORDINATE LINES",
+    "commit": "8b751318",
+    "date": "2026-09-05",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The fold descent (fold the gap, halve the mass, telescope) needs a line at every level, and the fold sends a line to a conic unless the line's word is a monomial. So the descent proves exactly the coordinate lines; the bound for every other line (O2) is a different statement, not a harder instance of the same one.",
+  "status": "PROVED",
+  "verified_how": "from M.fold_of_a_line_is_a_conic"
  },
  "K.coding.the_fourth_moment_bounds_the_mass_of_a_vanishing_record": {
   "concepts": [

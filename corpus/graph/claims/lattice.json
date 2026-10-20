@@ -205,6 +205,42 @@
   "status": "PROVED",
   "verified_how": "harith track, in dimensions 16 and 32"
  },
+ "K.lattice.a_structural_tiv_proof_needs_merit_factor_or_ideal_svp": {
+  "concepts": [
+   "C.certify_absence"
+  ],
+  "domains": [
+   "D.lattice"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.arena_lattice_minkowski_versus_gaussian"
+   },
+   {
+    "kind": "about",
+    "to": "K.lattice.cleanness_is_single_level"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.TIV",
+  "payoff": "names the only three routes to the arena residue",
+  "provenance": [
+   {
+    "anchor": "## 104. TIV-FREENESS, STRUCTURALLY `[P]`",
+    "commit": "e8c16857",
+    "date": "2026-09-05",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "A structural proof of TIV-freeness at the arena would need one of three things: a flatness (merit-factor) theorem for ternary sequences, which is the open Golay-Littlewood problem; a certification that the shortest vectors of one specific prime ideal are not ternary, an ideal-SVP certification; or a design change (L <= 64 at 256-bit fields, or the dense regime). The arena is where none applies.",
+  "status": "PROVED",
+  "verified_how": "argued on the page from the Minkowski/Gaussian comparison"
+ },
  "K.lattice.absence_not_hardness": {
   "concepts": [],
   "domains": [
@@ -342,6 +378,53 @@
   "status": "PROVED",
   "verified_how": "[P] THEOREM 1 of the round: the weight floor strengthens down the tower and the arithmetic condition is discharged at every level below the top, so only n_0 is open"
  },
+ "K.lattice.cleanness_search_is_cheap_but_certification_is_not": {
+  "concepts": [
+   "C.certify_absence"
+  ],
+  "domains": [
+   "D.lattice"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.cleanness_reduces_to_lambda1_above_64"
+   },
+   {
+    "kind": "about",
+    "to": "K.lattice.cleanness_is_single_level"
+   }
+  ],
+  "evidence": [
+   {
+    "commit": "8fa195dc",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md",
+    "kind": "COMPUTATION",
+    "measures": "BKZ shortest vectors and simulated enumeration cost on the rank-128 basis of (r, zeta_256 - g)",
+    "null": "a ternary vector of weight <= 64 present (density 0.79 would let BKZ-100 find it)",
+    "scale": "BLS12-381 r, conductor 256, dimension 128; calibration at dimensions 16, 32",
+    "verdict": "LLL/BKZ-20/30/40 shortest 1143/787/542/341 (not ternary, 2.9x GH); certified enumeration 2^84.2 nodes after BKZ-40, 2^67.6 after simulated BKZ-110"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.prime_ideal_lattice",
+  "payoff": "a negative BKZ run proves nothing for the named prime; budget 2^68 nodes for a certificate",
+  "provenance": [
+   {
+    "anchor": "## 120. THE LATTICE COST RECONCILED",
+    "commit": "8fa195dc",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "At BLS12-381's r the cleanness instance has density 0.79, so a short ternary vector, if one existed, would be found by lattice reduction at block size about 100 (a search, feasible). Certifying absence is an enumeration of 2^68 nodes after BKZ-110-strength preprocessing (2^84.2 after BKZ-40), out of reach. 'Decided' in the corpus means searchable, not certified.",
+  "status": "MEASURED",
+  "verified_how": "BKZ runs and simulated preprocessing at r, dimension 128 (bkz128.py, simcost.py, calib.py)"
+ },
  "K.lattice.dichotomy_theorem": {
   "concepts": [
    "C.pair_free"
@@ -436,6 +519,49 @@
   "states": "M.parseval_is_the_ramified_residue",
   "status": "DERIV",
   "verified_how": "The hypothesis is characterised intrinsically: the product with the conjugate is conjugation-fixed and its embeddings are the squared absolute values, so an algebraic integer whose conjugates all coincide is rational. The campaign's records have no such flatness. The companion literature note records that a hash on literally this ring exists but proves the opposite direction."
+ },
+ "K.lattice.fourier_cannot_certify_tiv_freeness_in_the_sparse_regime": {
+  "concepts": [
+   "C.large_values",
+   "C.dense_sparse_duality"
+  ],
+  "domains": [
+   "D.lattice",
+   "D.cyclotomic"
+  ],
+  "edges": [
+   {
+    "fence": "the same Parseval obstruction, there for the horizon minor (fold-clock 2026-10-19), here for the rung-1 TIV count (2026-09-05)",
+    "kind": "kin",
+    "to": "K.cyclotomic.amplitude_methods_cannot_reach_the_horizon"
+   },
+   {
+    "kind": "about",
+    "to": "M.tiv_count_is_the_rung_one_class_product"
+   },
+   {
+    "kind": "about",
+    "to": "M.tiv_count_in_the_dense_regime"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.TIV",
+  "payoff": "do not try amplitude/large-sieve bounds on the arena residue; the obstruction is integrality, not the subgroup size",
+  "provenance": [
+   {
+    "anchor": "## 103. THE AUDIT `[P]`",
+    "commit": "2737f0d8",
+    "date": "2026-09-05",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "At the prize arena (3^L < p) no sup-norm bound on the class products can certify TIV-freeness: Parseval forces their average size to be at least 3^{L/2}, while the main term 3^L/p is below one, so the error term carries the whole count. The real target is the exact cancellation sum_{lambda != 0} G^(lambda) = p - 3^L, an integrality statement.",
+  "status": "PROVED",
+  "verified_how": "Parseval on the page; demonstrated at p = 257, L = 4 (main term 0.315, Fourier error +0.685, zero TIVs)"
  },
  "K.lattice.goldilocks_is_lattice_generic_at_every_two_power_level": {
   "concepts": [
