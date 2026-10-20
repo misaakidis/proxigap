@@ -8878,3 +8878,40 @@ Already in the corpus before these batches: the fold on the error side, the orbi
   - the octave Galois group ↔ `C.deck_descent`;
   - Cotes ↔ `M.coset_cosine_product_collapses`;
   - accidents ↔ `C.aliasing`.
+
+## Batches 130–131 — the image note's octave arc, §§1–25 (synthesis scan, 2026-10-20)
+
+None of §§1–25 had a corpus node. The new formulas live in a new shard, `formulas/image_octaves.json`.
+
+- **130 (§§1–13):**
+  - the fold in six coordinates;
+  - the checkerboard rank of the folded syndrome matrix (the odd block's rank is the pair-free part);
+  - a residue is one eigenvalue of an integer matrix (claim);
+  - the layer-one count of a carrier line (K₁ ≤ n′/(k′−1));
+  - the three windows at the prize (combinatorial 13.275, statistical B/√r = 2^−0.57, arithmetic r^{4/128} = 249.74);
+  - the octave decomposition and profiles (hole/island/twist as three profiles; (F-oct) [C]);
+  - the anchored ruler by dyadic power sums;
+  - the supercharge and the Dirichlet kernel of a holed clique;
+  - the census of vanishing records (structural / intra-octave / interference; 0 intra-octave at n ≤ 32);
+  - **the sharp descent and the Padé dichotomy**, with the mixed descent (one octave of the chain note's Theorem B, "attempted, not proved" there) and the transparent-filter form (comb lines are filter-free below the horizon);
+  - the window theorem by octaves (interference needs an overfull octave);
+  - the window spectrum (plateau and defect levels);
+  - the generalised diameter lemma in finiteness form, with its bounded cases and free zone as a question.
+- **131 (§§14–25):**
+  - GDL as a gcd with Φ_n, where accidents are momenta (none at the prize prime for d = 1, u = 3);
+  - momenta by octaves (momenta see defects additively, records multiplicatively);
+  - structure is pairing within an octave (claim);
+  - δ* as a right triangle;
+  - **Theorem L**: #Bad ≤ C(n′, k′+1) + D + ΣX_s for *every* line, so layer one needs no comb-line domination;
+  - Theorem U with distinctness by counting;
+  - a FRI round is a line, and δ* buys 131 queries (claim);
+  - the three error terms reduced (D is a horizon list size 10.3 bits from the packing bound; no octave-by-octave count can close);
+  - twists are mirror certificates, and symmetries descend (conditional comb-line bound 4.03 C₁ against the π-pencil's 3.97 C₁);
+  - restriction against norm (the norm keeps the points and loses the equations);
+  - the certificate-scroll directrix lemma ("boundedly many rational curves" is false as posed).
+- **Links found:**
+  - the mixed descent ↔ X.y0920.thmB (chain note Theorem B, the Padé window);
+  - the dyadic ruler ↔ `M.top_gap_forces_coset_union` and `M.orthocentre_window_theorem`;
+  - Theorem U ↔ `M.carrier_transport_of_bad_parameters` and `M.free_row_pencil_distinct_ratios`;
+  - the scroll ↔ `M.rank_one_incidence_for_mca` and `M.link_dichotomy_segre`;
+  - the two push-downs ↔ `M.two_functors` and `C.manin_mumford`.

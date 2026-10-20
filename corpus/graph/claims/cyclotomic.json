@@ -334,6 +334,50 @@
   "status": "PROVED",
   "verified_how": "Proved and checked on random sections of two-, three- and four-wall sets; harness experiments/ns1003bw_complement.py. The note also records what the language still lacks: transversality is not a theorem in it."
  },
+ "K.cyclotomic.a_residue_is_one_eigenvalue_of_an_integer_matrix": {
+  "concepts": [
+   "C.aliasing"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "Q.reduction_adds_nothing_K"
+   },
+   {
+    "fence": "an accident is a nonzero integer whose fingerprint at the chosen prime is zero",
+    "kind": "kin",
+    "to": "M.rung_two_accidents_are_prime_specific"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.line",
+  "payoff": "why every characteristic-zero tool (size, conjugates, valuations) must be replaced through (K) at the prize prime",
+  "provenance": [
+   {
+    "anchor": "## 1. The image",
+    "commit": "c0b77ef5",
+    "date": "2026-09-20",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   },
+   {
+    "anchor": "## 3. The induction: each rung is the horizon after a fold",
+    "commit": "c0b77ef5",
+    "date": "2026-09-20",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "An element alpha of Z[zeta] is the integer matrix alpha(C) (C = multiplication by zeta): its eigenvalues are the conjugates over C and the residues alpha(g^a) over F_r, and N(alpha) = det alpha(C). The value in F_r is one eigenvalue, a fingerprint: identities survive; size, 2-adic valuation, Galois symmetry and positivity do not. Only metric remnant: reduction is injective below mass r^{4/h}.",
+  "status": "PROVED",
+  "verified_how": "standard; the injectivity radius is orthocentre 253 item 1"
+ },
  "K.cyclotomic.amplitude_methods_cannot_reach_the_horizon": {
   "concepts": [
    "C.large_values",
@@ -2801,6 +2845,48 @@
   "statement": "The deepest fold-plane cancellations at horizon 64 (the square class) are not approximations of torsion: each harmonic ratio lies only 24 to 56 ticks from the nearest root of unity of its coset, while their product is 60 to 76 ticks from 1. The cancellation is between two non-torsion units, so Tate-Voloch or Laurent torsion-approximation statements do not see it.",
   "status": "MEASURED",
   "verified_how": "scratch torsion64.py (4.6 s) recorded on the page; sample of the 120 two-pair seeds of M1, depth list corrected in M20; no committed harness"
+ },
+ "K.cyclotomic.structure_is_pairing_and_an_accident_finds_its_partner_an_octave_away": {
+  "concepts": [
+   "C.fold"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.vanishing_records_structural_intra_and_interference"
+   },
+   {
+    "kind": "about",
+    "to": "M.gdl_as_a_gcd_and_accidents_as_momenta"
+   },
+   {
+    "fence": "chord products as the safe factorisation",
+    "kind": "kin",
+    "to": "M.lemma_U_chord_products_factor_uniquely"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.line",
+  "payoff": "a diagnostic for which records can vanish by accident at the prize prime",
+  "provenance": [
+   {
+    "anchor": "## 16. The `±` principle",
+    "commit": "4bc0dd44",
+    "date": "2026-09-20",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Every mechanism of the image is half of a pair whose product or sum lives one octave away (chord and antipodal chord, cos and sin parts, island and hole, records and momenta). Structure is pairing within an octave; an accident is a plus that finds its minus one octave away (xy - u^2 = 0). Over F_r a record is safe at every odd prime exactly when it factors into chords, each a {2}-unit.",
+  "status": "DERIV",
+  "verified_how": "the table and diagnostic on the page; the model case is image note 14.2(iii)"
  },
  "K.cyclotomic.the_atom_generates_every_ground": {
   "concepts": [

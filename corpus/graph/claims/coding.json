@@ -149,6 +149,54 @@
   "verified_how": "386-D, by per-size Markov with budgets proportional to C(128,f)2^f",
   "why_closed": "TRUE and verified, but it leads nowhere for the question actually asked. The prize intends reading A -- a GIVEN field (K.coding.the_prize_intends_reading_A) -- and LANDING_DIGITAL retires prime-counting Markov arguments outright: they say NOTHING about a NAMED prime. Cite it freely as a density result; never build the safety argument on it."
  },
+ "K.coding.a_fri_round_is_a_line_and_delta_star_is_its_soundness_parameter": {
+  "concepts": [
+   "C.fold"
+  ],
+  "domains": [
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.delta_star_as_a_right_triangle"
+   },
+   {
+    "fence": "bits per query in deployed FRI",
+    "kind": "kin",
+    "to": "M.lit.stwo_bits_per_query"
+   },
+   {
+    "fence": "an unpaired zero survives exactly one challenge",
+    "kind": "kin",
+    "to": "M.fri_fold_zero_survives_one_challenge"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "object": "O.line",
+  "payoff": "the induction across octaves is FRI's own recursion; delta* is the per-round MCA soundness threshold",
+  "provenance": [
+   {
+    "anchor": "## 20. The FRI and AIR polynomials in the image",
+    "commit": "2d7c6c2d",
+    "date": "2026-09-20",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   },
+   {
+    "anchor": "## 20. The FRI/AIR dictionary: a fold round *is* a line",
+    "commit": "32a97a19",
+    "date": "2026-09-20",
+    "file": "notes/THE_IMAGE_AND_THE_INDUCTION_20260920.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "One FRI round f -> f_e + alpha f_o is a line u + gamma w with gamma = alpha in the 2-interleaved code; a cheating prover wins exactly at the line's bad parameters, and an unpaired error is cancelled exactly by alpha = -x. For 2^-128 at rate 1/2 FRI needs 309 queries at unique decoding, 256 at Johnson, 131 at the conjectured delta* = 0.4922, 128 at capacity.",
+  "status": "DERIV",
+  "verified_how": "standard protocol facts; the dictionary is a reading"
+ },
  "K.coding.a_library_bug_claimed_the_wrong_law": {
   "concepts": [
    "C.retraction_ledger",
