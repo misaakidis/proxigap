@@ -547,6 +547,11 @@ nothing field-free is known.
 
 ---
 
+*The structured count in closed form (round note §189, harness `o026ux`).* Translation part `[P]`: `Λ_trans(N, a; ρ) = max_{M = 2^j ≤ k}
+max([a ≤ M]·C(N/M, (1 − ρ)N/M − 1), [a ≤ 2M]·f₂(N/M, (1 − ρ)N/M − 2))`, exact against every small entry. All families `[D]`: a variational formula
+over the translation, reflection and Klein families pulled back by `M`; it reproduces the rate-½ exponents and gives, at the other prize
+rates, the predicted attack frontiers `(512, 5)` (rate ¼), `(256, 2)` (⅛), `(1024, 5)` (1/16); the instance numbers are in §7.
+
 ## 3. What the parametric form removes
 
 * L1/L2/L3 and the margin table → one function `Λ(N, a; ρ, F)` with a lower and an upper bound per entry; L1 = the strong form of A; L2 = the
