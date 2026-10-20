@@ -13,7 +13,7 @@ lines whose condition is one `e_j = 0`; on the dominant line (`e₇` of 14 point
 **Open:** M1/M2 (completeness of selection rules, now including support-based reductions of special lines); `A_spor′` = growth of the
 isolated `e_j` zeros and of the recursive layer with `N`. **Next:** the recursive mechanism as a lemma across degrees; isolated `e₇` zeros vs
 `N = 64` sampling; binomial-line existence (only the safe direction holds). Two sessions write sections concurrently: check the last
-heading and `ls experiments/o026v*` immediately before writing; letter `va` is used twice. §197 (`o026ve`): the tie lemma closes the recursion in the class of linear systems on elementary symmetric functions. Next free: §198, letter `vf`. The prize is not proved.
+heading and `ls experiments/o026v*` immediately before writing; letter `va` is used twice. §197 (`o026ve`): the tie lemma reduces `A_spor′` for single-`e_j` windows to counting isolated solutions of linear systems on a core's elementary symmetric functions; for general windows the induced systems are quadratic, and finiteness is not settled (gate, lane R). Next free: §198, letter `vf`. The prize is not proved.
 
 ## 2026-10-20 (evening, session proxigap-05) — §181 and §182 banked; the 8193 test passed; the 2-adic descent for the sporadic part
 

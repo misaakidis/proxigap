@@ -21,7 +21,8 @@ Claims.
     mirror pair of fixed product c, {x y, c/(x y)} (v = (1, -1)):  e_{j-1}(B) = 0 and e_j(B) + c e_{j-2}(B) = 0  (round note §196(c))
     m mirror pairs about one centre c:         e_{j-m+i}(B) = -c^i e_{j-m-i}(B), i = 0..m (a c-anti-palindromic window; m + 1 conditions)
     two mirror pairs about distinct centres c1 != c2: e_{j-1} = e_{j-2} = e_{j-3} = 0 and e_j + c1 c2 e_{j-4} = 0 (4 conditions, against 3 for one
-    centre): a second centre costs one more vanishing on the core.
+    centre): a second centre costs one more vanishing on the core.  The m-pair and two-centre rows assume independent weights (no
+    collisions among subset weights); both have constructed positive cores with perturbed controls.
 (3) [D] So the recursion closes in one class: linear systems on the elementary symmetric functions of a core.  Positive-dimensional
     families are towers of ties; the open counting question (A_spor') is the number of isolated cores satisfying the induced systems,
     summed over the levels of the tower: G's single target Z(N', t', j) generalised to Z(N', t', L) for a linear system L.
@@ -87,10 +88,9 @@ def main():
         c2 = complex(rng.normal(), rng.normal())
         x2 = complex(rng.normal(), rng.normal())
         for cc2, expect in ((c, 3), (c2, 4)):
-            C = coeffs_in_y(B, [x, c / x, x2, cc2 / x2], [1, -1, 2, -2], j)
-            # each C_m is a linear form in (E(j), ..., E(j-4)); rank of the system = number of independent conditions
-            # symbolic coefficients of C_m in the core's e's for two pairs (x, c/x) and (x2, cc2/x2) with weights (1,-1), (2,-2)
-            pts = [(x, 1), (c / x, -1), (x2, 2), (cc2 / x2, -2)]
+            # rank of the linear system in (e_j, ..., e_{j-4}) for two pairs (x, c/x), (x2, cc2/x2) with independent weights
+            # (1, -1), (3, -3) (no collisions among subset weights)
+            pts = [(x, 1), (c / x, -1), (x2, 3), (cc2 / x2, -3)]
             coef = {}
             for r in range(5):
                 for S in itertools.combinations(range(4), r):
@@ -127,6 +127,20 @@ def main():
             C = coeffs_in_y(Bb, xs, vs, jj)
             identically = all(abs(v) < 1e-6 * (1 + max(abs(u) for u in C.values())) for v in C.values())
             assert identically == positive, (mm, positive)
+        # two distinct centres: a constructed core satisfying the 4-condition system, and a perturbed control
+        tb = int(rng.integers(6, 10))
+        jj = int(rng.integers(4, tb + 1))
+        ec = np.concatenate([[1.0 + 0j], rng.normal(size=tb) + 1j * rng.normal(size=tb)])
+        ec[jj - 1] = ec[jj - 2] = ec[jj - 3] = 0
+        ec[jj] = -c * c2 * ec[jj - 4]
+        for positive in (True, False):
+            e2 = ec.copy()
+            if not positive:
+                e2[jj - 2] += 0.5
+            Bb = list(-1 / np.roots(e2[::-1]))
+            C = coeffs_in_y(Bb, [x, c / x, x2, c2 / x2], [1, -1, 3, -3], jj)
+            ident = all(abs(v) < 1e-6 * (1 + max(abs(u) for u in C.values())) for v in C.values())
+            assert ident == positive, ("two centres", positive)
         n += 1
     print("(1)-(2) tie lemma and the condition formulas checked on %d random cores and tie data" % n)
     print("        one centre: 3 conditions, two distinct centres: 4 conditions on the core")
