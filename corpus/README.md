@@ -26,6 +26,9 @@ UNBANKED (proved in its note, no corpus node), OPEN or BROKEN (rests on, or is r
 **The proved spine** (`notes/THE_PROVED_SPINE_20261020.md`) reads the repository from the definitions to the prize's reduction,
 keeping only what is proved and naming the corpus node for every link; what remains is its §6.
 
+**The subproblem map** (`notes/SUBPROBLEM_MAP_20261020.md`) lays out what remains as four subproblems (R, L1, L2, L3):
+how they connect, each one's lineage across the chains, what was tried, and a technique × subproblem table.
+
 **Start at `HINTS_FOR_THE_PROVER.md` § "Read first — 2026-10-20"** for where the prize stands
 and the ranked frontier.
 
