@@ -8753,3 +8753,55 @@ sections hold the tools that L1–L3 need. These batches bank §§103–124 from
 - A pencil is its Bézoutian; the rank-one lemma; **the pencils-on-a-class theorem** (with ND₂ by pair variation).
 - Questions: (SPLIT) and the 14-classes form of (S1), each pointed at what superseded it.
 - Attested: `M.top_gap_forces_coset_union` (the Galois-shell proof) and `M.free_row_pencil_closed_form` (its §123 origin).
+
+## Batches 122–125 — the round note's §§125–171, the rest of the pencil arc (synthesis scan, 2026-10-20)
+
+All read in the note and anchored to section headings. 39 formulas, 6 claims, 2 questions, 2 attestations.
+- **122 (§§125–133):**
+  - the even/odd descent of the coordinate line (the shell theorem without Galois);
+  - **the TIV level conjunction** (every level has density 0.79 and floor 16; only the base is computable; TIV^(k) is a BCH code with no ternary codeword);
+  - the pencil descent onto the pair-base;
+  - the Kummer law of a line;
+  - the records as Fourier coefficients of the chord product (the circle decides three records per end, and additive energy governs the middle);
+  - the augmentation principle for every line;
+  - the transfer determinant is a 2-unit;
+  - the odd shell has no archimedean shadow;
+  - **the twist condition as a Wronskian degree** (kin to the October "four forms of a gap");
+  - **the fibre theorem** (swap classes), the distance dichotomy and cores;
+  - pierced sets as torsion points (the first appearance, 09-06, of the October subtorus framing);
+  - **free points** (kin to the framework's spectral-window match).
+- **123 (§§134–148):**
+  - Galois-equivariant free points (PTE for general r);
+  - Galois–norm compatibility;
+  - **the block theorem**, with the self-piercing criterion (and the tombstone of Claim A inside it);
+  - the finer layer closes over the ring;
+  - the Plücker incidence of half-coset twists;
+  - the one-free-point augmentation lemma;
+  - **every designable twist family is a quadratic pencil**;
+  - unaligned sets add no certificate;
+  - level-k twists and the polyphase form;
+  - **the locator-spanning theorem**;
+  - the link dichotomy (Segre quadric).
+  - Questions: (A1′) (flagged as NOT the fold clock's (A1)) and (IB)/(IB′) at conductor 256.
+- **124 (§§149–160):**
+  - the valuation method;
+  - the block theorem for every rank-one word;
+  - the pair split of a silent record (the ring side is a count; twisted certificates exist, ≥ 2^35.2 for (e_0, e_3));
+  - the ten-step chain;
+  - the attack's fibre constants. **Link:** `M.hard_cap`'s v₀ = π²/9 is the variance of log|1 + 2cos 2πx|;
+  - the 82-pair gadget behind (★′) (and an attestation on the (★′) node);
+  - the |c| = 4 point–line incidence (its twist point contains the horizon minor D);
+  - the coset-invariance and upward-tower lemmas;
+  - smoothness kills Frobenius, and the attacker lifts with covering radius about 11;
+  - the finite place gives only size against r.
+- **125 (§§161–171):**
+  - the layer theorem and allowance equation (with the ineffective-transfer theorem);
+  - the twist invariants at conductor 256 (I = (e₂e₃ − e₁e₄)/e₁ has all fibres of size 4);
+  - the layer-2 geometric form;
+  - μ-curves and hubs;
+  - the induced small pencil;
+  - **the shift recursion** (unconditional 1/(N+1−n) anti-concentration);
+  - **Möbius rigidity of the record ratio**;
+  - signed relation counts with the Halász moment inequality.
+
+With batches 120–121, the pencil arc (§§103–171) is now in the corpus. What remains unbanked in the round note is the 2-adic arc §§0–45 (O1, closed in Z-form).

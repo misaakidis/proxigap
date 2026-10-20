@@ -56,6 +56,43 @@
   "status": "DERIV",
   "verified_how": "the checkable instances by finite computation at r (R_3 = 3; pair-plane lines) with harnesses o026uc and o026ud; the principle itself is a reading (Elekes-Szabo type)"
  },
+ "K.alggeom.pierced_sets_are_torsion_points_on_a_gap_variety": {
+  "concepts": [
+   "C.manin_mumford"
+  ],
+  "domains": [
+   "D.alggeom",
+   "D.cyclotomic"
+  ],
+  "edges": [
+   {
+    "fence": "the same Laurent framing, re-derived for the true horizon minor in October",
+    "kind": "kin",
+    "to": "K.alggeom.the_exact_half_is_a_subtorus_classification"
+   },
+   {
+    "kind": "about",
+    "to": "M.fibre_theorem_swap_classes"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "payoff": "the first appearance (09-06) of the subtorus-classification framing that the October notes adopt",
+  "provenance": [
+   {
+    "anchor": "## 132. ALTERNATIVES TO COUNTING",
+    "commit": "15bc0129",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "A t-set of mu_n is an n-torsion point of the torus G_m^t, and 'pierced by F' is a subvariety of codimension <= a - 1; by Laurent's theorem its torsion points lie on finitely many torsion cosets, and the periodic classes are the block-indicator cosets. So the safety half's right shape is a classification of maximal torsion cosets, which are graded antipodal balancings.",
+  "status": "DERIV",
+  "verified_how": "framing on the page (2026-09-06); quantitative Bombieri-Zannier/Aliev-Smyth constants are exponential in t and useless at the prize"
+ },
  "K.alggeom.six_vocabularies_for_one_wall": {
   "concepts": [
    "C.speciality",

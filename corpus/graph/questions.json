@@ -1238,6 +1238,45 @@
   ],
   "settled_by": "first test proposed: a census of relation lattices with defect >= g at conductors 32-64 (does any non-periodic lattice reach the defect?) -- not done in this chunk; later attacked through arcs and Schur functions (§292-§293), the rank theorem (§316) and the first-turn count (§317-§319). STATUS 2026-10-15: open (STATE 'THE PROOF PLAN' step 2a)."
  },
+ "Q.ib_incidence_bound_at_conductor_256": {
+  "asks": "(IB/IB') Do fewer than 2^128 - C(128,62) ~ 2^127.9 members of the attacker's pencil of hyperplanes through a codimension-2 K_phi in F_p^63 contain the even/odd plane Pi_{T''} of a twisted 124-subset T'' of the 256-gon (pair-free part of even size >= 2), beyond the incidences a quadratic pencil forces? Equivalently (S1) at rung 2 for decimated F_p-words at conductor 256. Sizes: 2^251.5 twisted sets, <= ~122 designable incidences, expected accidental incidences 2^251.5/p ~ 2^-3.5 at BLS12-381.",
+  "buys": "the field side of the census-bearing free-row pencils at 8193 (round note 145's map)",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.half_coset_twist_plucker_incidence"
+   },
+   {
+    "kind": "about",
+    "to": "K.coding.every_designable_twist_family_is_a_quadratic_pencil"
+   },
+   {
+    "kind": "about",
+    "to": "Q.no_resonance_at_the_horizon_H"
+   }
+  ],
+  "provenance": [
+   {
+    "anchor": "## 142. ONE FREE POINT, TWO SILENT RECORDS",
+    "commit": "ebe7abb7",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   },
+   {
+    "anchor": "## 145. THE FIELD STATEMENT, ISOLATED",
+    "commit": "ace8d96d",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   },
+   {
+    "anchor": "## 146. THE QUADRATIC PENCILS FORCE TWISTS",
+    "commit": "64cdd6e7",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "settled_by": "open; by 145(c) no symbolic tool reaches it (Galois/Kronecker need an automorphism; character sums need density; subspace-design degree arguments are defeated because K_phi meets W~ F[Y]_{<=2} for dimension reasons). Later recast in the closing assembly as part of (L3)/(H)"
+ },
  "Q.keystone": {
   "about": [
    "O.family",
@@ -2660,6 +2699,35 @@
    }
   ],
   "settled_by": "a proof of (W*) for all p, or of (ET) directly. STATUS 2026-10-11: (W*) holds [T] on all 315 seed representatives at 64 and 7,500 sampled certificates at 128, exhaustively for two pairs (7,168 at 64, 177,152 at 128); two pairs: the same-handed half is proved given (K) (M27), the opposite-handed half reduces to one F_2 cell -- column ord M of Theta, [T] 0 at every tie computed (M29); the mixed wall (R) is proved in the carry-free model (M26) and rests on (T194^2) in the true ring; three pairs and uniformity in N open (the corner route gives only v(G) <= v(Delta_full) + (p - e) n/2). The framework notes keep (ET)/(W*) open through 2026-10-18. STATUS 2026-10-12 (KUMMER_TRACE_POINT_FORM section 27.8): the (W*) inequality holds on kinks with a least odd offset o* <= n/2 (M.half_turn_parity_lemma); the birth-level excess passes 2n - 16 from eleven points on (184 at (64, 11), >= 344 at (128, 27)), so the uniform lift cap u <= n + 4 is refuted (M.lift_part_order_bound closed) and only a birth bound linear in n is hoped for: (U_lin) u <= c n on half-byte seeds (M.lift_part_linear_birth_bound); the skeleton half is <= 2n - 36 wherever the uniform law is proved (M.uniform_law_W_even); u = 0 on byte-aligned skeletons [T].  STATUS 2026-10-11..13 (framework sections 176-213): the orientation-free part of (ET) is PROVED in the square-wave model for one- and two-pair openings and every N (M.moment_formula_for_tied_openings: an even tie lands at e + its unique cheapest odd square-wave moment, < n resp. < 2n); u = 0 on odd ties (M.odd_tie_law, given (D)); link (D) proved for two- and three-pair seven-point seeds and, as an identity, for three-single seeds of every N (M.link_D_affine_plane_identity); (W*) at two-pair seeds is a characteristic-2 power-series inequality ord F_0(S) <= ord M_0 + n/2 at an O-M tie (section 198 addendum) and, in fold form, the tie cap (M.tie_lemma_half_turn_cap); its root-approximation base is open (M.root_approximation_at_the_seed_level). Maximal chiral configurations at 128 have birth excess 208 = 13n/8 (N = 31)."
+ },
+ "Q.self_pierced_twists_are_finer_aligned_A1_prime": {
+  "asks": "(A1') of round note 138/144: is every coset-free U in mu_n with |U| = qM, q < M, whose polyphase matrix [u_{kappa + jM}] has rank <= q, a level-k union (2^k q sub-cosets of mu_{M/2^k}) up to f(q) points? NOT the fold clock's (A1) of the closing assembly's L1 (a rank-drop reading); same letter, different statement.",
+  "buys": "closes the sporadic self-pierced twists on the ring side of the census-bearing pencils",
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.self_piercing_lacunary_criterion"
+   },
+   {
+    "kind": "about",
+    "to": "M.level_k_twists_and_polyphase_self_piercing"
+   }
+  ],
+  "provenance": [
+   {
+    "anchor": "## 138. THE SELF-PIERCED TWISTS ARE THE FINER LAYER",
+    "commit": "5fea03f1",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   },
+   {
+    "anchor": "## 144. THE DEEPER LEVELS AND THE POLYPHASE FORM",
+    "commit": "298277c6",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "settled_by": "open; the level-k unions show the conclusion cannot be mu_M-symmetry; random sets have rank q + 1; Lam-Leung applies coordinatewise once the dependency coefficients are known cyclotomic"
  },
  "Q.split_completely_split_members_of_a_two_generated_module": {
   "asks": "(SPLIT) For a two-generated module {A u_1 + B u_2} of degree-t polynomials with gcd(u_1, u_2) = 1, how many monic members split completely over mu_n with simple roots, counted by the predicted-slot functional? Is the extremal module {A(X^t - eps) + B X^{a-M}}? Equivalently (round note 122): which binary forms of degree t + a - 2 have more than 2^A cyclotomic Waring decompositions of length t?",

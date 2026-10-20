@@ -2367,6 +2367,54 @@
   "status": "MEASURED",
   "verified_how": "the falsifier run, with the control rate priced beside it; still [M], and the calibration against the programme's own record is stated -- two earlier laws died at the first conductor past their evidence base"
  },
+ "K.coding.every_designable_twist_family_is_a_quadratic_pencil": {
+  "concepts": [
+   "C.monomial_pencil"
+  ],
+  "domains": [
+   "D.coding",
+   "D.alggeom"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.quadratic_pencils_force_twists"
+   },
+   {
+    "kind": "about",
+    "to": "M.locator_spanning_theorem"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "payoff": "what remains on the field side is accidental incidence only ((IB')); structured attacks are enumerated",
+  "provenance": [
+   {
+    "anchor": "## 142. ONE FREE POINT, TWO SILENT RECORDS",
+    "commit": "ebe7abb7",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   },
+   {
+    "anchor": "## 146. THE QUADRATIC PENCILS FORCE TWISTS",
+    "commit": "64cdd6e7",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   },
+   {
+    "anchor": "## 147. THE LOCATOR-SPANNING THEOREM",
+    "commit": "f92cebdc",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "An attacker can force incidences for whole families only three ways: a bigger defect (main family C(128-|A|, 62-|A|), smaller), a correlated line (whole-line, not census), or a quadratic pencil K_phi = q F[Y]_{<=60}, which forces exactly the twists with q | A_c - y B_c. By the locator-spanning theorem a twist forced on any (m+2)-label sub-polygon is forced everywhere, so the list is complete.",
+  "status": "PROVED",
+  "verified_how": "round notes 142(d) (with its [X] corrected by 146), 146(d), 147(b)"
+ },
  "K.coding.every_domain_axiom_is_load_bearing": {
   "concepts": [
    "C.naming_guard",
@@ -8652,6 +8700,46 @@
   "statement": "The classification is a surgery programme: an index given by the charge residue, three block moves -- lift, packet, parity-coset -- one anomaly-matching lemma per move, and an enumerated base. Two moves are closed and the third has exact counts.",
   "status": "DERIV",
   "verified_how": "the lift move is [T] -- a lifted phase member is dark iff its base is, verified for every twist; the packet move is [T] end to end; the parity-coset counts are [T]. Open in order: connectivity, the sum rule, the quotient bookkeeping, the tower collision, multiset scope"
+ },
+ "K.coding.the_ten_step_chain_ends_in_two_conditions_on_the_prime": {
+  "concepts": [
+   "C.certify_absence"
+  ],
+  "domains": [
+   "D.coding",
+   "D.lattice"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "K.lattice.the_two_counts_as_conditions_on_the_prime"
+   },
+   {
+    "kind": "about",
+    "to": "M.quadratic_pencils_force_twists"
+   },
+   {
+    "kind": "about",
+    "to": "M.star_prime_distinctness_at_bls12_381"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "payoff": "the 09-06 state of the safety half in ten steps; the closing assembly (10-18) is its successor",
+  "provenance": [
+   {
+    "anchor": "## 155. THE CHAIN IN FINAL FORM, WITH THE BUDGET CORRECTED",
+    "commit": "9f4e46bf",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Round note 155's chain: certificates, periodic classes, twists, descent to conductor 256, unaligned sets, forcing, local accident structure and the characteristic-0 count are theorems; the answer point 8193 then rests on two properties of the ideal (r, zeta_256 - g): a short-vector count for the attack and a generalized-weight bound for the safety. The budget is r/2^128 = 2^126.857, not 2^128.",
+  "status": "PROVED",
+  "verified_how": "assembled on the page from round notes 109-154"
  },
  "K.coding.the_two_challenges_are_different_questions": {
   "concepts": [

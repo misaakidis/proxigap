@@ -3163,6 +3163,42 @@
   "status": "DERIV",
   "verified_how": "argued on the page (framework section 121 claims 1-2) from the odd-part margin (section 112), the five-point odd-part lemma (114), the merge rule (116) and the measured octave rule; experiments/o026jk_reduction_to_seeds.py (15 s) with tables from o026jj; section 124 addendum (o026jn, 74 event classes) for the independence of (S) and (U)."
  },
+ "K.cyclotomic.the_descent_cannot_shrink_the_field_statement_below_conductor_256": {
+  "concepts": [
+   "C.fold"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.coding"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "Q.ib_incidence_bound_at_conductor_256"
+   },
+   {
+    "kind": "about",
+    "to": "M.pencil_descent_on_the_pair_base"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "payoff": "do not descend below the horizon looking for an easier field statement",
+  "provenance": [
+   {
+    "anchor": "## 142. ONE FREE POINT, TWO SILENT RECORDS",
+    "commit": "ebe7abb7",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The pencil descent is self-similar: at every level the pair-only sets are unconstrained (the main family C(128,62) has no window at conductor 128) while each twisted set carries one incidence. So the field-side bound must be proved at conductor 256 for twisted sets; folding further does not produce a smaller field statement.",
+  "status": "PROVED",
+  "verified_how": "round note 142(e)"
+ },
  "K.cyclotomic.the_energy_gate_closes_every_layer_but_one": {
   "domains": [
    "D.cyclotomic",
@@ -3236,6 +3272,47 @@
   "states": "M.fold_forgets_the_section",
   "status": "PROVED",
   "verified_how": "Proved, with q-Legendre energies of the free modes and the resummation (1 - zeta^d) e_j(V) = e_j(V_0) - zeta^d e_j(V_d), both one-wall records units. Harness experiments/ns1003bf_waves.py. Recorded negative in the same section: the bounce expansion is exact but totally overlapping in Z[zeta_8], so it gives no digits."
+ },
+ "K.cyclotomic.the_finite_place_gives_only_size_against_r": {
+  "concepts": [
+   "C.adelic_prohibition"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.lattice"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.two_functors"
+   },
+   {
+    "fence": "the same verdict in the NS lane's words",
+    "kind": "kin",
+    "to": "K.cyclotomic.one_prime_offers_only_size_and_conjugates"
+   },
+   {
+    "kind": "about",
+    "to": "Q.ib_incidence_bound_at_conductor_256"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "payoff": "the attack can be certified by computation; the safety half needs an accumulation theorem nobody has",
+  "provenance": [
+   {
+    "anchor": "## 159. THE PROBLEM FROM ALL ITS FACES",
+    "commit": "e5c028ed",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "Every open obligation after the pencil arc is one coincidence: a polygon-derived vector lies in an attacker-chosen subspace. At the finite place the only tool is the size of a family against r, so the attack closes (a 2^194 family against 2^255) and the safety does not (2^251.5 vectors, subspace free). The radial functor (fold) survives reduction mod r; the angular one (Galois) does not.",
+  "status": "DERIV",
+  "verified_how": "the map on the page"
  },
  "K.cyclotomic.the_galois_energy_and_the_ramified_residue_are_one": {
   "concepts": [
@@ -3626,6 +3703,53 @@
   "statement": "Read from infinity, the certificate's depth starts at its Lucas order 4N + a + b, is conserved or lost at every live fold, and gains only at a tie, so a half-turn cap at ties plus a bound on the radii a + b would give depth below the Lucas order plus one turn, uniformly in N. The per-zero form of that cap was retracted at conductor 256; the tie cap and the radii bound are open.",
   "status": "DERIV",
   "verified_how": "the assembly read at source (framework section 223: steps 1, 2, 4 proved, step 3 conjectured; section 226: one-turn lemma proved, turn conservation measured); the retraction read in section 256"
+ },
+ "K.cyclotomic.the_odd_shell_has_no_archimedean_shadow": {
+  "concepts": [
+   "C.adelic_prohibition"
+  ],
+  "domains": [
+   "D.cyclotomic",
+   "D.lattice"
+  ],
+  "edges": [
+   {
+    "kind": "about",
+    "to": "M.tiv_level_conjunction"
+   },
+   {
+    "kind": "about",
+    "to": "M.transfer_determinant_is_a_two_unit"
+   },
+   {
+    "fence": "the archimedean tools stop at the same place",
+    "kind": "kin",
+    "to": "K.cyclotomic.amplitude_methods_cannot_reach_the_horizon"
+   }
+  ],
+  "holds_in": [
+   "G.smooth"
+  ],
+  "payoff": "the twist count needs a finite-place argument; archimedean volume does not exist mod p",
+  "provenance": [
+   {
+    "anchor": "## 129. THE PLACES OF THE DESCENT",
+    "commit": "95d70033",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   },
+   {
+    "anchor": "## 130. THE TWIST CONDITION, DIRECTLY",
+    "commit": "d5b3b784",
+    "date": "2026-09-06",
+    "file": "notes/PRIZE_PROOF_O026_20260902.md"
+   }
+  ],
+  "read_depth": "NOTE",
+  "standing": "LIVE",
+  "statement": "The twist condition of the descent lives only at the finite place: over Z[zeta] every odd frequency of a nonempty pair-free set is nonzero (Lam-Leung), and the norm transfer reaches only weight < 16 at every level of the prize's tower (one or all conjugate primes). Do not repeat any norm or product-formula argument on the tower.",
+  "status": "PROVED",
+  "verified_how": "round note 129(b)-(c) with the correction 130(a)"
  },
  "K.cyclotomic.the_orientation_free_half_of_the_seed_bound_is_proved": {
   "concepts": [
