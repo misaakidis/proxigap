@@ -326,7 +326,8 @@ def view_chain_atlas(g):
            "as it stands now, beside the chain's own tag: "
            + " · ".join(f"{_ICON[k]} {k}" for k in ("PROVED", "CONDITIONAL", "ASSUMED", "UNBANKED", "OPEN", "BROKEN"))
            + ". UNBANKED = the chain proves it but the corpus has no node to check it against; BROKEN = the chain "
-           "relied on a node that has since died. Steps of different chains meet only through typed links; "
+           "relied on a node that has since died, or a live corpus node shows the statement as written is false "
+           "(`refuted_by`). Steps of different chains meet only through typed links; "
            "clusters of `same_statement` links are the candidates for a canonical step (not chosen here).",
            "", "## The chains", "",
            "| chain | date | file | target (as the chain states it) | roots |",
@@ -388,6 +389,8 @@ def view_chain_atlas(g):
                            + (": " + "; ".join(bits) if bits else ""))
                 for ch in r.get("children") or []:
                     walk(ch, depth + 2)
+            if v.get("refuted_by"):
+                out.append(f"{pad}  - refuted ✗ by " + ", ".join(nid(x) for x in v["refuted_by"]))
             if v.get("tried"):
                 out.append(f"{pad}  - tried ✗ " + ", ".join(nid(x) for x in v["tried"]))
             if v.get("costumes"):

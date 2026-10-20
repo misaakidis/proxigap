@@ -1,4 +1,19 @@
 {
+ "X.beautiful0824": {
+  "date": "2026-08-24",
+  "file": "THE_BEAUTIFUL_CHAIN.md",
+  "note": "revision 3 of 2026-08-24 (rounds R431-R470; the file was first committed 08-20); rev 2 corrected rev 1 (binding is an attack statement), rev 3 corrected rev 2 (abundance is not the mechanism; the carry grading is). Superseded as narrative by THE_DIGITAL_PROOF (08-25)",
+  "source": [
+   {
+    "anchor": "## 5. The chain, in ten lines",
+    "commit": "c0eb17ec",
+    "date": "2026-08-20",
+    "file": "THE_BEAUTIFUL_CHAIN.md"
+   }
+  ],
+  "target": "FRI is sound at capacity iff its own fold collapses more than it creates: |Bad| <= sum_t |F^(t)|/fibre(t), a* = max(2, least rung whose census fits)",
+  "title": "THE BEAUTIFUL CHAIN: the proof as it wants to be written (rev 3)"
+ },
  "X.closing": {
   "absorbs": [
    "X.master"
@@ -48,6 +63,21 @@
   ],
   "target": "binding at the ramified place already holds at 3 log2 h digits (a theorem); left: (2D) two-digit binding (a census) and (NP) the named-prime count",
   "title": "How to prove Crystalline safety: the route, with the reductions already made"
+ },
+ "X.digital0825": {
+  "date": "2026-08-25",
+  "file": "THE_DIGITAL_PROOF.md",
+  "note": "superseded as presentation by THE_PROOF.md (R518) the same day: the receipt thesis survives as the value half; item 7's confluence target dissolved into the step theorem (B117); item 8's boundary derived (rung 3 forced carry, rung 4 carry-free corner)",
+  "source": [
+   {
+    "anchor": "## The thesis, in one sentence",
+    "commit": "8e75270a",
+    "date": "2026-08-25",
+    "file": "THE_DIGITAL_PROOF.md"
+   }
+  ],
+  "target": "the FRI challenge is a receipt; soundness at capacity is its audit; delta* = 1 - rho - a*/n off the exact ladder",
+  "title": "THE DIGITAL PROOF: the receipt, the fold, and the audit (v2)"
  },
  "X.exterior0916": {
   "date": "2026-09-16",
@@ -121,6 +151,36 @@
   ],
   "target": "(K1) on the wall-pair family V_d, every section, every layer: proved on all but one (a, b) class per a; the residue is one valuation coincidence",
   "title": "THE OCTAVE CHAIN: (K1) on the wall-pair family"
+ },
+ "X.paper0823": {
+  "date": "2026-08-23",
+  "file": "CHAIN_PAPER.md",
+  "note": "the forward-only spine, carrying no history; CHAIN.md is its ledger. Item 69 lists what remains",
+  "source": [
+   {
+    "anchor": "## Part VI — The theorems",
+    "commit": "3314cf88",
+    "date": "2026-08-23",
+    "file": "CHAIN_PAPER.md"
+   }
+  ],
+  "target": "Theorem A (attack, unconditional) and Theorem B (safety at the answer point, modulo the census law and cleanness)",
+  "title": "CHAIN_PAPER: the proof chain, final form (69 items)"
+ },
+ "X.proof0825": {
+  "date": "2026-08-25",
+  "file": "THE_PROOF.md",
+  "note": "six steps, one chart, one determinant, one budget; revised through R538 (2026-08-30). Supersedes THE_DIGITAL_PROOF as the presentation (R518). S041 (08-30): the operative safety gap moved to SAFETY.md 7 / THE_PROTOCOL 9. The corpus later moved the safety half one bracket, to a* = 8193 (K.coding.the_safety_half_was_a_bracket_too_optimistic), so the theorem as written is refuted on its safety side; its mechanisms stand",
+  "source": [
+   {
+    "anchor": "## 2. The proof in one breath",
+    "commit": "c82faf80",
+    "date": "2026-08-25",
+    "file": "THE_PROOF.md"
+   }
+  ],
+  "target": "delta* = 1 - rho - a*/n two-sided, a* = 2^{s*-1} + 1 = 4097 at n = 2^20 (s* = ceil(log2(c n/A)), c = log2(3)/2)",
+  "title": "THE PROOF: unique decoding of smooth domains, and the prize point"
  },
  "X.proposal0908": {
   "date": "2026-09-08",

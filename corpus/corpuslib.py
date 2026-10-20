@@ -1153,7 +1153,8 @@ def compile_chains(g):
     from its children (ALL: the worst child decides); else UNBANKED when it is
     marked `unbanked` (the chain proves it, the corpus holds no node for it);
     else BROKEN when its discharge rests on a dead node; else OPEN.  A step
-    takes its best route (ANY)."""
+    takes its best route (ANY), and is BROKEN outright when a LIVE corpus node
+    in its `refuted_by` shows the statement as written is false."""
     S = g.get("chain_steps", {})
     ns = nodes(g)
     steps, routes = {}, {}
@@ -1217,6 +1218,9 @@ def compile_chains(g):
                     for x in rs:
                         v["open"] = v["open"] | x["open"]
                         v["broken"] = v["broken"] | x["broken"]
+        # the statement itself is refuted by a standing corpus node, whatever its routes say
+        if any(i in ns and ns[i].get("standing") == "LIVE" for i in rec.get("refuted_by") or []):
+            v = dict(v, status="BROKEN", broken=v["broken"] | {sid})
         steps[sid] = v
         return v
 
@@ -1289,6 +1293,7 @@ def lint_chains(g, deep=True, anchors=False):
             if v.get(f) and v[f] not in g["questions"]:
                 p.append(f"{k}: {f} {v[f]} is not a registered question")
         exist(k, "costume", v.get("costumes"))
+        exist(k, "refuted_by", v.get("refuted_by"))
         for i, r in enumerate(v.get("routes") or []):
             w = f"{k}#{i} ({r.get('name', '?')})"
             if not r.get("name"):

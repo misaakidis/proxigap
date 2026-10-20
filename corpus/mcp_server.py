@@ -811,6 +811,7 @@ def t_chain_step(a):
             "chain_tag": v.get("tag"), "status": res["steps"][sid]["status"], "source": v.get("source"),
             "open_as": _brief(ns, v["open_as"]) if v.get("open_as") else None,
             "routes": [], "tried": [_brief(ns, x) for x in v.get("tried") or []],
+            "refuted_by": [_brief(ns, x) for x in v.get("refuted_by") or []],
             "costumes": [_brief(ns, x) for x in v.get("costumes") or []],
             "links": [{"rel": l["rel"], "to": l["to"], "to_chain": S[l["to"]]["chain"],
                        "to_label": S[l["to"]]["label"], "to_status": res["steps"][l["to"]]["status"],

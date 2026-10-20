@@ -8440,3 +8440,30 @@ closing assembly's exact identity; the general chain's link 3 = geometric step 1
 
 **Unbanked, newly seen:** the complete chain's gap lemma (proved for cyclotomic lines per the audit), proposal L1, the safety criterion,
 geometric step 5. Nothing banked; lint 0 problems.
+
+---
+
+## Batch 113 — 2026-10-20: the chain atlas, fourth sitting — the four August chains (08-23 .. 08-30)
+
+**Ingested, as written:** `X.paper0823` (`CHAIN_PAPER.md`, the 69-item forward-only spine: Theorem A, Theorem B modulo the census
+law 68 and cleanness 62, the exact safety identity, the vacuity theorems, the digital theorem, the menu, the list side),
+`X.beautiful0824` (`THE_BEAUTIFUL_CHAIN.md` rev 3: the ten lines), `X.digital0825` (`THE_DIGITAL_PROOF.md` v2: items 1–10 and
+hypothesis (★)), `X.proof0825` (`THE_PROOF.md` through R538: the bridge, the chart, the six steps, the explicit attack, the list half
+and open items 1–4). 48 steps; 27 cross-chain links. Totals: 19 chains, 158 steps; twenty `same_statement` clusters.
+
+**Schema: `refuted_by`.** A step may now name LIVE corpus nodes that show its statement, as written, is false; it then compiles
+BROKEN whatever its routes say. Used once: THE_PROOF's theorem and its safety half at a* = 2^{s*−1}+1 = 4097 are refuted by
+`K.coding.the_safety_half_was_a_bracket_too_optimistic` (the safety half moved one bracket, to 8193). Their mechanisms stay PROVED:
+the bridge, pin-or-pay, the slack law, the staircase's census, the attack, the list half. Shown in the atlas ("refuted ✗ by") and on
+the MCP `chain_step` card.
+
+**What the atlas now shows.** The August-to-October lineage of four statements is visible as clusters. The census-is-the-error bridge
+= (E0) = the closing assembly's exact identity. THE_PROOF's open item 3 (the uniform bound: extremality or a section-free bound) = the
+09-07 general-line bridge = proposal L4 = the 09-18 remainder: one open statement carried unchanged through four chains. THE_PROOF's
+safety residue = CHAIN_PAPER's cleanness = the beautiful chain's line 10, `same_role` with the closing assembly's (L3) and with (TIV).
+The menu (THE_PROOF 4 = CHAIN_PAPER 69) is open in both.
+
+**For adjudication, not changed:** `M.staircase` is LIVE/PROVED and still states "hence a* = 2^{s*−1}+1", the clause that
+`M.answer_point_corrected` supersedes. **Unbanked, newly seen:** THE_PROOF's chart (the factored resultant ±∏(u_i+u_j)), the gapped
+locator, the fold's full-rank transfer, the gate; the digital proof's carry tree, window, pinning, receipt calculus; the beautiful
+chain's lines 1–4, 7, 8; CHAIN_PAPER's Theorem A. Nothing banked; lint 0 problems.
