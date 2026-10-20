@@ -8,6 +8,8 @@ THE_PROOF 2026-08-26 · SAFETY 2026-08-29/30 · THE_PROTOCOL 2026-08-30 · **SAF
 2026-08-31** (the mechanism capstone of the safety half). This file is the campaign
 scoreboard; update it at every wave gate.
 
+> ## **2026-10-20 update (round note §174, o026ug): the list challenge at `8193`.** **O6 is closed in the prize's range:** a random projection `π_r(V) = Σr_jV_j` keeps `L_0` interleaved list members distinct unless `r` hits one of `C(L_0,2)` hyperplanes, so for `ε^{*2}|𝔽| < 1` (exactly `|𝔽| < 2^{256}` at `ε^* = 2^{−128}`) the list answer is the same for every `m`. **R536 is `[X]` at `8193` in its attack direction:** the two-term bracket is bought by the free certificate, which a list pays (`e_M(T) = 0`); the list is attacked by counting at every rung `≤ 4113` (BLS12-381, rate ½) and is safe at rung `a` whenever `RS[n/2−1]` is CA-safe at `a+1` (monomial identity + [CS25] Thm 2). The list challenge's answer is rung `∈ [4114, 8192]` given that, `[C]` `4114`; its safety half between them is a second open problem, not a corollary of MCA. The prize is not proved.
+
 > ## **2026-09-05 update (O026 §§77–108; the safety campaign and its aftermath).**
 > **(O1) is closed in the ℤ-form.** O026 §79 proves ℤ-safety(3) on every `2^m`-gon and §86 on every `p^a`-gon (fold-injective
 > sets): `e₃(T) ≠ 0` over `ℤ`. *Precision (O026 §81):* the four-line chain's item 4 and the O1 row below state the **mod-4**
@@ -132,9 +134,11 @@ PRIZE  (both challenges, two-sided, ε* = 2^{−128})
 │        ρ=½ field-size hypothesis (log₂|𝔽| ≥ 255.893); intermediate-rung attacks below ½
 │
 └─ LIST CHALLENGE ............................ follows MCA (R536 [P]) except:
+    │   [X] 2026-10-20 (§174): "follows MCA one rung later" fails at 8193 (the two-term bracket does not transfer);
+    │       counting attacks rung ≤ 4113; safe at a ⟸ RS[n/2−1] CA-safe at a+1; answer rung ∈ [4114, 8192], [C] 4114
     ├─ K4 universal half (every word, not only monomials) ....... verify absorbed by
     │     R536 + the census at the Wave-4 gate; else OPEN inside (O6)
-    └─ K5/interleaving C^{≡m} ................................... OPEN (O6)
+    └─ K5/interleaving C^{≡m} ................................... OPEN (O6)  → CLOSED in the prize range (§174(a): projection, ε*²|𝔽| < 1)
           ([GGR11] route pays (b+r choose r)|Λ|^r strictly inside the distance only —
            the attack band sits at the boundary; direct interleaved bound may be needed)
 ```
@@ -192,7 +196,7 @@ buried as a confirmation.
 | **O3** | cleanness/TIV at the named prime — **identified (O026 §113): `1 + \#\mathrm{TIV} = (3^L + 2L\,\mathrm{Tr}_{K/ℚ}(u_0))/p` with `u_0 = ζ^{−Σx}σ_3(η)/η` a unit of the Gauss-period field; characterized 2026-09-05 (O026 §§104, 108): weight `≤ 15` certified; the rest = exact enumeration at radius² 64 in rank 128, `≈ 2^{84}` nodes; TIV count a theorem in the dense regime (§§101–102)** | Wave 5 | finite per prime; dichotomy + computation; structured-instance fence; **= the split-prime face of `χ₋₂`** (S104; SAFETY_2ADIC §4: Goldilocks `≡ 1 mod 8` splits the field of the free bit — ramified gauge = safety, split certificate = O3; the certificate is unchanged as a computation) | **Cost reconciled (§120): the corpus's one-BKZ-run decision is a search (a witness is found from `β ≈ 100`), certified absence is `2^{68}`–`2^{84}` enumeration nodes.** **Located exactly (§125): the mod-`p` content of the coordinate line's safety at rung `a` is one ternary-vector statement per level `k < ⌈\log_2 a⌉` — no ternary vector in the intersection of `⌊a/2^{k+1}⌋` conjugate primes at conductor `n/2^k` — all of density `0.79` and weight floor `16`; O3 is the last level, the least clean (`2^{−52}` expected) and the only computable one; the higher levels are unlisted and heuristically vacuous (`2^{−104}` and beyond).**
 | **O4** | ★ distinctness at the named prime — at BLS12-381 `r` not elementary (no integer `< 2^{191}` of order 256, O026 §107) | Wave 5 | instant per menu prime (Goldilocks: `r = 8`-family); else N₂-certificate |
 | **O5** | the menu (a*(ρ) rows; ρ=1/16 fix; ρ=½ hypothesis; intermediate rungs) | Wave 5 | bookkeeping + attack instantiations |
-| **O6** | list side: interleaving (K5) [+ K4 absorption check] | Wave 5 | write-out + one verification gate |
+| **O6** | list side: interleaving (K5) [+ K4 absorption check] — **CLOSED in the prize range 2026-10-20 (round note §174(a)): `|Λ(C^{≡m},δ)| ≤ ε^*|𝔽| ⟺ |Λ(C,δ)| ≤ ε^*|𝔽|` for every `m` when `ε^{*2}|𝔽| < 1`; the m = 1 list itself is reopened (§174(e)): counting attacks it at rung `≤ 4113`, safety at `4114`–`8191` is its own problem** | Wave 5 | write-out + one verification gate |
 
 ### Scoreboard note (NS1002 §§21–25, 2026-09-06) — **block rigidity in the affine branch is proved at the prize**
 

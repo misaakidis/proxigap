@@ -331,6 +331,10 @@ list pays `a`** — same bill, one line longer — so `a_{\mathrm{list}} = H_2(1
 by MCA and the list follows, and **DEEP comes free** (its error `\mathrm{list}/|𝔽|` lands at the
 same rung). Both bounds verified in both directions — the attack word's list **is** the `e_1`
 fibre. *The list is not a second open problem: closing the safety residue closes both.*
+`[X]` *2026-10-20 (round note §174):* at the corrected answer point `8193` the attack direction fails — the two-term bracket is bought by the free
+certificate, which a list pays (`e_M(T) = 0`); the list is attacked by counting only at rungs `≤ 4113` (BLS12-381, rate ½; R536's `4096/3323/2226` become
+`4114/3359/2261`), and the list challenge is a second open problem between `4114` and `8191`. The safety direction stands as list safety at rung `a` ⟸ CA
+safety of `RS[n/2−1]` at `a+1`; interleaving is free in the prize range.
 
 **The residue located at R537–R538 (B140, B141):** by orthogonality the free-strata count is
 `\frac1p\sum_λ\prod_{i<L}\big(1+2\cos(2πλω^i/p)\big)`, whose main term is `3^L/p` and whose error

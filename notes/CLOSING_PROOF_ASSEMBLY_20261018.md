@@ -150,7 +150,7 @@ Fourier on the moment cube (§296), metric/SDP (§268, `K.coding.combinatorial_p
   empty") is weakened by framework §385: the one-bracket-up certificate covers the base term only; the coordinate line is certified from
   rung `39 282` (BN254).
 - *The list challenge.* R536 ("MCA pays `a − 1`, the list pays `a`") was computed at the old answer point `4097`; the relation (one rung,
-  `[CS25]` Thm 2) stands, the numbers need re-reading at `8193`; the interleaved list `C^{≡m}` is O6, open.
+  `[CS25]` Thm 2) stands, the numbers need re-reading at `8193`; the interleaved list `C^{≡m}` is O6, open. *[Re-read 2026-10-20, round note §174: the safety direction stands with partner `RS[n/2−1]`; the attack direction is `[X]` at `8193` (counting threshold `4114`, the two-term bracket does not transfer); O6 closes in the prize range by projection.]*
 - *The formal statement.* `Proxigap/Challenges.lean` quantifies over all sufficiently large fields (field-uniform); [ABF26] states the
   challenge per code.
 - *A withdrawn citation.* Framework §390.2 cites [JLR26] among the folded-RS capacity proofs; the corpus records it as withdrawn by its
