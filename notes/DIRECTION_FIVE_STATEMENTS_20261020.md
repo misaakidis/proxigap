@@ -347,8 +347,9 @@ by the parity of the exponents. The branching rule gives `s_λ(T) = Σ_μ ζ^{|�
 `N/2` on two bilinear equations, the even and odd components over `Q(ζ_{N/2})`. For `h₂`: `h₂(T) = h₂(T_e) + ζ_{N/2}h₂(T_o) + ζp₁(T_e)p₁(T_o)`,
 the odd component is a product, and by antipodal balance every zero has an antipodally closed parity class, the other class solving
 the same equation with an inhomogeneous term one level down; the exotic zeros at `N = 16` (fold-clock §82.3) are of this kind. The next
-step is a product of two subset sums equal to a given subset sum; the conjecture that it has `M^{O(1)}` solutions up to antipodal pairs
-gives the sporadic count `N^{O(log N)} = 2^{o(N)}` for this window, and its bilinear analogue is the general step. This is the π-adic
+step is a product of two subset sums equal to a given subset sum; the conjecture that it has `2^{o(M)}` solutions up to antipodal pairs
+gives the sporadic count `2^{o(N)}` for this window, the top level dominating, and its bilinear analogue is the general step (the
+`M^{O(1)}` form is refuted: the `{0, ±1}` power-basis vectors that are units number `24, 304, 13 920` at `M = 8, 16, 32` `[T]`). This is the π-adic
 half of the proof shape; the initial-form theorem of §179 is the torus half.
 
 **Conjecture A tested (lane T) `[T]`.** Formulation checked against the certificate engine (the `(16, 8, 3)` structured line: 138 certificates,

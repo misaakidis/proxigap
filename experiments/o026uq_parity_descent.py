@@ -2,7 +2,7 @@
 """
 o026uq — the parity (polyphase) descent of a window equation on a 2-power evaluation domain (round note §182).
 
-Runtime: about 1 min.  numpy only; exact integer arithmetic in Z[zeta_N] = Z[x]/(x^{N/2} + 1).
+Runtime: about 1.5 min.  numpy only; exact integer arithmetic in Z[zeta_N] = Z[x]/(x^{N/2} + 1).
 
 Setting.  N = 2^k >= 4, zeta = zeta_N, K = Q(zeta_N), K' = Q(zeta_{N/2}), [K : K'] = 2 with K'-basis {1, zeta}.  An error set
 T ⊂ mu_N splits by the parity of its exponents as T = T_e ⊔ zeta·T_o with T_e, T_o ⊂ mu_{N/2} (identify zeta^{2b} = zeta_{N/2}^b).
@@ -23,6 +23,11 @@ Claims.
 (4) [T] Counts at N = 16: 303 zeros of h_2 among the nonempty subsets, by size {3: 16, 4: 20, 7: 80, 8: 70, 11: 48, 12: 52, 15: 16,
     16: 1}; the even class alone is closed for 144, the odd class alone for 144, both for 15; 288 of the 303 are not antipodally closed
     as sets.  At N = 32, 72 zeros among the subsets of size <= 6.
+
+(5) [T] Units among the power-basis vectors with entries in {0, ±1} (= sums of pair-free signed subsets of mu_M, by (1)):
+    24 of 81 at M = 8, 304 of 6561 at M = 16, 13 920 of 43 046 721 at M = 32 (log2 4.58, 8.25, 13.76).  A unit factors only into
+    units, so these bound the factorisation counts of the open step from below at s = 1: the M^{O(1)} form of the conjecture in
+    §182(e) is false on this evidence; log2(units)/(M/log2 M) = 1.72, 2.06, 2.15, consistent with 2^{O(M/log M)} = 2^{o(M)}.
 
 The prize is not proved.
 """
@@ -151,6 +156,23 @@ def main():
     assert cnt == 72, cnt
     print("(3) N=32: %d zeros of h_2 among subsets of size <= 6, every one with a closed parity class" % cnt)
     print("(3) identity checked on %d random (T) at N=32 and %d at N=64" % (check_identity(32, 2000), check_identity(64, 500)))
+    # (5) units among {0, ±1} power-basis vectors
+    got = []
+    for M in (8, 16, 32):
+        h = M // 2
+        ks = np.arange(1, M, 2)[: h // 2]
+        E = np.exp(2j * np.pi * np.outer(np.arange(h), ks) / M)
+        k_lo = min(h, 8)
+        lo = np.array(list(itertools.product((0, 1, -1), repeat=k_lo)), dtype=np.float64) @ E[:k_lo]
+        rest = list(itertools.product((0, 1, -1), repeat=h - k_lo)) if h > k_lo else [()]
+        nunit = 0
+        for r in rest:
+            vals = lo + (np.array(r, dtype=np.float64) @ E[k_lo:] if r else 0)
+            nm = np.exp(2 * np.sum(np.log(np.abs(vals) + 1e-300), axis=1))
+            nunit += int((np.abs(nm - 1) < 1e-6).sum())
+        got.append(nunit)
+    assert got == [24, 304, 13920], got
+    print("(5) units among {0,±1} power-basis vectors at M = 8, 16, 32:", got, "(super-polynomial in M)")
     print("The prize is not proved.")
 
 
