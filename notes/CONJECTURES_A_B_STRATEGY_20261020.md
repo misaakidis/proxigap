@@ -159,6 +159,34 @@ dark fringe needs enough total intensity across the channels. The linear statist
 *Tests.* Speckle contrast `C = σ_I/⟨I⟩` on random `θ` (prediction 1), grain size vs `1/W`, gradient search for unexplained peaks, Fano scans
 across a family ridge (lane B, conductor 32).
 
+**Physics formulas for B (2026-10-20 night).** `n = N/2`, `c(T) ∈ Z^n`, `X′ = X ∖ Z₀`, `M = |X′|`, `μ̂(q) = Σ_{X′} e^{2πi⟨q,c(T)⟩}`.
+* Structure factor and Patterson function: `S(q) = |μ̂(q)|²/M = M^{−1}Σ_m r(m)e^{2πi⟨q,m⟩}`, `r(m) = #{(T,T′): c(T) − c(T′) = m}`; sum rule `∫S = Coll(0)/M`.
+* Poisson summation over the probe `[P]`: `#{c(T) ∈ 𝔭_p} = p^{−1}Σ_{q ∈ 𝔭_p^*/Z^n} μ̂(q)`, `Coll(p) = Σ_{m∈𝔭_p} r(m) = (M/p)Σ_q S(q)`.
+* Laue `[P]`: `S(q) = M` iff `q ∈ Λ_C^*`. Debye–Waller `[D]`: `S(q* + δ) ≈ M·exp(−4π²δᵀΣδ)` (`Σ` = covariance of `c(T)`), FWHM `√(ln 2)/(πσ_e)`
+  (Scherrer). Probe leakage `≤ M·exp(−4π²λ_min(Σ)(pN𝔞)^{−2/n})` by the norm bound.
+* Speckle `[D]` (Goodman): `P(I) = e^{−I/⟨I⟩}/⟨I⟩`, `⟨I⟩ = Coll(0)`, contrast 1, `max I ≈ ⟨I⟩ ln P` (Gumbel); van Cittert–Zernike:
+  `g¹(δ) = Coll(0)^{−1}Σ_v n_v²e^{−2πi⟨δ,v⟩}`; Siegert `g² = 1 + |g¹|²`. Probe differences are probe points, so `‖q_a − q_b‖ ≥ p^{−1/n}` and
+  grains are independent iff `2π²λ_min(Σ)p^{−2/n} ≫ ln p`. Then `Var A(p) ≈ Coll(0)/p ≈ M/p` (Poisson) and `K(p) = (Coll(p) − Coll(0))p/M² → 1`.
+* **Phase-matching dichotomy `[P]`.** For `Y ⊆ X′` with `c(Y) ⊂ v₀ + L_Y` (`L_Y` the span of differences) and `π_p(m) = m(ω) mod p`:
+  `π_p(L_Y) ∈ {0, F_p}`. If `L_Y ⊂ 𝔭_p` (phase-matched) every element of `Y` is an accident or none is; otherwise no probe point lies on
+  `Y`'s ridge `L_Y^⊥`. Phase-matched primes `≥ 2^b` number `≤ log₂N(m₁)/b` for any nonzero `m₁ ∈ L_Y` — an explicit exceptional set per
+  family. Coherent build-up `|Σ_{a<p}e^{2πiak/p}|² = p²·1(p | k)` is the discrete phase-matching function (`L²sinc²(ΔkL/2)`).
+  Near-matching: the probe approaches the ridge within `≍ p^{−1/r}` (`r = rank L_Y`), the ridge width is `≍ 1/σ_Y`; a hit needs
+  `σ_Y ≲ p^{1/r}`, i.e. `≲ p` distinct values on `Y` — the value-multiplicity condition.
+* Fano `[D]`: near a ridge `I(δ) = |F(δ) + B|²`, `F = |Y|φ_Y(δ)e^{2πi⟨δ,v̄_Y⟩+iφ₀}`, `B ~ CN(0, Coll(0))`; asymmetry parameter `q_F = |Y|/√Coll(0)`.
+* Polarization `[P]` per embedding: coherency matrix `J` of the window rows `ū, w̄ ∈ C^a`; `S₀² − |S⃗|² = 4 det J = 4Σ_{i<j}|ū_iw̄_j − ū_jw̄_i|²`
+  (Lagrange identity), degree of polarization `P = √(1 − 4 det J/(tr J)²)`. Bad error set ⟺ `P = 1` with `w̄ ≠ 0` in every embedding; `γ` is
+  the Jones ratio (stereographic point of the Poincaré sphere); the norm wall: an accident needs `p | Π_σ` of the unpolarized amplitudes.
+* Babinet `[P]`: `p_k(T) + p_k(T^c) = N·1(N | k)` (grating equation of `μ_N`) — the complement identity `σ_Tσ_{T^c} = 1 − x^N` in log form.
+* Free fermions `[P]`: `s_λ(T)V(T) = det[x^{k}]_{x∈T, k∈K}` is a Slater determinant of `t` fermions on the `N`-site ring with momenta `K`;
+  `V(T)` is the Fermi sea; `D(T) = Ψ_K(T)/Ψ_FS(T)`. Margin-2 bad error sets = lattice configurations on the nodal surface of `Ψ_K`;
+  Chebotarev = no lattice nodes on a prime ring; Conjecture A = lattice nodes are symmetric configurations; B = no excess nodes mod `p`.
+* Stealth: on minor arcs `S_{e₁}(q) = |e_t(e^{2πiq_j})|²/M = e^{o(N)}/M ≪ 1` (Jensen) — the linear statistic is stealthy hyperuniform, the
+  quadratic minor is ideal-gas-like (`S ≈ 1`).
+* Second moment over primes (Chebyshev): `#{p : |A(p) − M/p| ≥ s} ≤ s^{−2}Σ_p(A(p) − M/p)²`; the diagonal is the Markov sum, the
+  off-diagonal is `Σ_{T≠T′}#{p : D(T), D(T′) ∈ 𝔭_p}` — two-minor coprimality (fold-clock §54). If the off-diagonal is random-sized, the
+  averaged exceptional density improves by the factor `s = 2^{b−λ}`.
+
 ## 3. What A without B gives, and what B is worth
 
 Attack side (no conjecture): `δ* ≤ 1 − ρ − 2/N*(b, λ)`, `N* = 2^{⌈log₂(2(b−λ)/log₂3)⌉}` for `ρ ∈ [⅓, ⅔]` — proved via the height lemma
