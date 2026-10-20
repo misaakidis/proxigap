@@ -205,6 +205,24 @@ of size `2^{143} ≪ |X| = 2^{252}`. *Consistency check:* the protection inequal
 (`σ ≈ 1 < p^{1/n} ≈ 4`) and holds for the quadratic minor (`σ ≈ 2^{40}`) — which is exactly why layer one is lattice-driven with resonant
 primes and the bulk is Poisson (framework §370/§373).
 
+**The large sieve for squares, adapted (2026-10-20 night).** *Formulation `[P]`.* Sample set `ℛ = ∪_{𝔭 ∈ 𝒫_b}(𝔭^*/Z^n ∖ 0)`, `R = |ℛ| ≈ #𝒫_b·P`;
+large-sieve constant `Δ(C) = max_{‖a‖=1}Σ_{θ∈ℛ}|Σ_T a_T e(⟨θ, c(T)⟩)|²`, so that `Σ_𝔭 pΣ_{r ∈ F_p}(Z(𝔭, r) − M/p)² ≤ Δ·M`. `Δ ≥ R` (point masses);
+Huxley's bound is `≈ W^n`, vacuous; the sparse conjecture (the squares analogue) is `Δ ≤ (R + M)N^{O(1)}`. *Lesson `[P]`:* even the conjectured
+`Δ` gives only `(A(𝔭) − M/p)² ≲ M` on average — B's own `√|X|` scale, with a constant fraction of primes possibly bad — because the large
+sieve sums over all `p` residue classes and cannot see that class `0` is one of them; the Poisson truth for one class is `M/p`. **B is a
+single-class statement: the right object is the class-0 second moment (§181), the dual of Turán–Kubilius, not the large sieve.**
+*What transfers from the squares proof.* (i) Duality and Farey spacing: differences of sample points are dual points of composite ideals
+`𝔭𝔭′`, separated by the norm bound — Huxley's spacing. (ii) **Factorization of differences** `n² − m² = (n − m)(n + m)` ↔ the one-point step
+`D(U∪{x}) − D(U∪{x′}) = (x − x′)(A + (x + x′)B)`, and iterated along a chain of cores: **`d`-point rigidity** — bad pairs with
+`|T ∩ T′| = t − d` are bounded by first moments times `≈ (Nt)^d`, at every field (lane K, §181(a′)). So all pairs at bounded Johnson
+distance are proved; the open input is the far pairs (typical `|T ∩ T′| ≈ t/2`), the analogue of the part of the squares problem that
+needs Gauss sums. (iii) The missing input is a complete-sum bound: for squares `Σ_{n mod q}e(an²/q)` is a Gauss sum of size `√q` because `n`
+runs over a full residue system; ours runs over `t`-subsets of a subgroup of size `N ≈ b`, so the complete sum is a sum over `μ_N^t` —
+no Gauss-sum gain (the small-subgroup barrier). (iv) Gallagher's larger sieve (heights of differences) is unconditional:
+`Σ_𝔭 log N𝔭·(Coll(𝔭) − M) ≤ Σ_{T≠T′} log N(D(T) − D(T′))`; at the instance it gives an average collision excess `≈ 2^{21}×` random, against
+the `≲ 10×` (C12) needs. (v) For squares the class-0 count is trivial (`p | n² ⟺ p | n`); our analogue holds only where `D` factorizes —
+the orbit families with unit or product values (B′).
+
 ## 3. What A without B gives, and what B is worth
 
 Attack side (no conjecture): `δ* ≤ 1 − ρ − 2/N*(b, λ)`, `N* = 2^{⌈log₂(2(b−λ)/log₂3)⌉}` for `ρ ∈ [⅓, ⅔]` — proved via the height lemma
