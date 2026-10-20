@@ -49,7 +49,7 @@ instance; outside this chain. Everything below is regime (I).
 
 **Short names** (LaTeX macros): `\thmCount` (1), `\lemPullback` (2), `\lemSecant` (3), `\lemOnePoint` (3½), `\conjStructure` (A, parts
 `A_pos`, `A_spor`), `\conjReduction` (B), `\conjMult` (B′), `\conjCoprime` (B″), `\conjGeneric` (G); lemmas `\lemSubgroup`, `\lemMirror`,
-`\lemTwoPos`, `\lemReach`, `\lemSlice`, `\lemFlanders` (rank-one pencils), `\lemRowId` (A2), `\lemGapBase` (Lam–Leung); sets `\Eatt`, `\Elin`,
+`\lemTwoPos`, `\lemReach`, `\lemSlice`, `\lemFlanders` (spaces of matrices of rank `≤ 1`: Schur; Flanders; Atkinson–Lloyd), `\lemRowId` (A2), `\lemGapBase` (Lam–Leung); sets `\Eatt`, `\Elin`,
 `\Eentry{N}{a}`; quantities `\Lmca`, `\Llist`, `\allow`.
 
 ---
@@ -99,7 +99,7 @@ flat** at `T`, and its Plücker coordinates — the maximal minors of `H_T`, Van
 Vandermonde determinant (bialternant formula; dual Jacobi–Trudi gives them as minors in the elementary symmetric polynomials `e_j(T)` of the
 error-locator polynomial `σ_T(x) = Π_{τ∈T}(1 − τx)`). For a line whose syndrome plane is spanned by two coordinate vectors (two frequencies —
 the pull-back of a line on a subgroup domain) the incidence condition is the vanishing of the `2 × 2` minors in two consecutive rows of the
-**syndrome window**, i.e. of fixed Schur polynomials: **margin 2 — one minor** (at `N = 256`, rate ½, on 126-subsets, the one-class minor is
+**syndrome window**, i.e. of fixed Schur polynomials: **margin 2 — one minor** (at `N = 256`, rate ½, on 126-subsets, the pull-back minor is
 `D_n = e_{2n}e_{2n−3} − e_{2n−4}e_{2n+1}`, framework §389; the "model minor" of §§381–383 is not it); **margin `a` — rank exactly one of a
 `2 × a` window, i.e. all `C(a, 2)` minors** (the consecutive ones do not suffice when an interior column vanishes) and the second row nonzero
 (framework §392.4 for margin 3). For a general line the conditions are the Plücker-linear combinations `Σ_{i<j} p_{ij}M_{ij}(T) = 0` with
@@ -110,29 +110,39 @@ carries a bad challenge over `F_p` iff the incidence holds in `Z[ζ_N]/𝔭_p`, 
 enters only through one prime ideal**; the **characteristic-zero zero set** `Z₀(line)` is field-independent and the **excess zeros** modulo
 `𝔭_p` are `Z(line) mod 𝔭_p ∖ Z₀(line)`. (Chebotarev's theorem on roots of unity: `Z₀ = ∅` for prime `N` and coordinate planes; for
 `N = 2^k` a column shape admits exact zeros iff it is non-uniform across the cosets of some divisor — Alexeev–Cahill–Mixon 2012, Thm 9
-(⇒ for all `N`, ⇐ for prime powers; peer lane S verbatim) — and **each entry's column set must be checked**: e.g. `K = {0,1,2,3,5}` at `N = 8`
-is uniform over every divisor and has no exact zero; the margin-2 shape at `N = 256`, rate ½, is non-uniform at `d = 2, 4` (lane I `[T]`).)
+(⇒ for all `N`, ⇐ for prime powers) — and **each entry's column set must be checked**: e.g. `K = {0,1,2,3,5}` at `N = 8`
+is uniform over every divisor and has no exact zero; the margin-2 shape at `N = 256`, rate ½, is non-uniform at `d = 2, 4` `[T]`.)
 
-### Statement 3½ — `\lemOnePoint`: adding one error point `[P]` ⟨any MDS code, any line, any field⟩ (peer session f8, verified)
+### Statement 3½ — `\lemOnePoint`: adding one error point `[P]` ⟨any field, any linear code with minimum distance `d(C) ≥ t + 3`, any line⟩ (peer session f8, verified)
 
 Adding a point: `col(H_{T₀∪{x}}) = col(H_{T₀}) + ⟨h_x⟩`, so `V_{T₀∪{x}} = V_{T₀}/⟨h̄_x⟩`. Let `M₀ = [ū₀ w̄₀]` be the line's image in `V_{T₀}`.
 If `rank M₀ ≤ 1`, every `x` keeps rank `≤ 1`: the core `T₀` is itself bad, or in correlated agreement, at agreement one higher. If
 `rank M₀ = 2` with image plane `P ⊂ V_{T₀}`, then `x` extends to a rank-`≤ 1` set iff `h̄_x ∈ P`, i.e. iff `h_x ∈ W := col(H_{T₀}) + P̃`, a
-`(t + 1)`-dimensional subspace containing the `t − 1` columns of `T₀`; by the MDS property (`t + 1 ≤ n − k`, equivalently dual distance
-`≥ t + 2`) `W` holds at most two further columns. Therefore
+`(t + 1)`-dimensional subspace containing the `t − 1` columns of `T₀`; three further columns in `W` would be `t + 2` dependent columns of `H`, so
+if **any `t + 2` columns of `H` are independent — minimum distance `d(C) ≥ t + 3`; for Reed–Solomon `t + 2 ≤ n − k`, i.e. margin `a ≥ 2`** —
+`W` holds at most two further columns (sharp: at `a = 1` every `x` extends a rank-2 core, the trivial attack; a planted dependency `h₂ = h₀ + h₁`
+or the binary `[7,4,3]` Hamming code give rank-2 cores with three extensions at `d = t + 2`). Therefore
 
 > **a core has at most two extensions to a rank-`≤ 1` set, or all of them, and "all" happens iff the core is bad or correlated one margin
-> up** (rigidity: three extensions force the extended quotient to have rank `≤ 1`). A certificate needs in addition rank exactly one with
-> `w̄ ≠ 0`, which only lowers the count.
+> up** (rigidity: three extensions force the extended quotient to have rank `≤ 1`). Refined by rank of the core's image: rank `0` — no bad
+> extension; rank `1` — every extension except at most one (the `x` with `h̄_x ∈ ⟨w̄₀⟩`) is bad, all with the core's own challenge
+> (monotonicity, same `γ`); rank `2` — at most two extensions, with distinct challenges. A bad challenge needs rank exactly one with `w̄ ≠ 0`
+> (rank one with `w̄ = 0` is the challenge at infinity).
 
 In Vandermonde coordinates this is the computation that every window minor is a quadratic in the added point `x` whose `x²`-coefficient
 is the minor one position down and whose `x`-coefficient is the mixed minor (`D(T₀ ∪ {x}) = D + xA + x²B`, with `A = e₂² − e₄`, `B = e₁e₂ − e₃`
 for the `N = 256` window, fold-clock §76). The count recursion `|Z₀(a)|_t ≤ 2·#{non-degenerate cores with an extension} + N·|Z₀(a+1)|_{t−1}`
-is true and **vacuous as a count** (its first term is `t·|Z₀(a)|_t` in disguise); what the lemma gives is structure: zeros are cones over
-higher-margin certificates plus a part of degree `≤ 2` over cores. Iterating degeneracy to the bottom row forces the top gap
-`e₁ = … = e_{δ−1} = 0` (Lam–Leung: a union of cosets, `M.top_gap_forces_coset_union`) together with `e_{δj+r} = e_δ^j e_r`, which leaves at most a
-single coset: the exponential families are degenerate only to bounded depth, and the gap theorem is the base case of that depth recursion.
-Whether exact zeros are mostly cones over higher-margin certificates is being tabulated at `N = 16, 32` (peer lane K).
+is true and **vacuous as a count** (its first term is `t·|Z₀(a)|_t` in disguise); what the lemma gives is structure, and new distinct challenges at margin `a` come only from rank-2 cores (the degenerate branch
+carries the core's own challenge). The extension-graph data (`N = 16` exact in `Z[ζ₁₆]`, `N = 32` at two primes, totals equal to `o026ul`'s):
+coordinate and two-monomial lines have no degenerate cores at any `(N, a)` and only single-extension cores; the Klein-four-group line has
+83–94 % of its bad sets containing a bad core; never three extensions without degeneracy. So the picture "zeros are cones over
+higher-margin bad error sets" is refuted for the pull-back lines — and a degenerate core is **not** the signature of a positive-dimensional
+torsion coset: the two-monomial line's zero set is a `(t − 1)`-dimensional coset (the class hypersurface `Πx_i = const`) on which every core
+has exactly one extension, because the relation ties each coordinate to all the others. Iterating degeneracy to the bottom row forces `e₁ = … = e_{δ−1} = 0` (Lam–Leung: a union of cosets,
+`M.top_gap_forces_coset_union`) together with `e_{δj+r} = e_δ^j e_r`. `[X]` An earlier version concluded "at most a single coset"; that is false:
+the geometric coefficients make the locator a **truncated geometric series** `σ_T = Σ_{j≤m}(−e_δ)^jx^{δj} = (1 − (−e_δx^δ)^{m+1})/(1 + e_δx^δ)`, whose
+roots are a coset of `μ_{(m+1)δ}` minus a coset of `μ_δ` — e.g. `T = μ_{16} ∖ μ_4` with `σ_T = 1 + x⁴ + x⁸ + x¹²`. The fully degenerate locus is
+the **coset-difference family**, of polynomial size; Lam–Leung's theorem is the base case of the depth recursion.
 
 ### Statement 4 — `\conjStructure`: the characteristic-zero zero set is a union of torsion cosets of pair or coset type `[C]` ⟨0⟩, parametric in `(N, a, ρ)`
 
@@ -149,7 +159,7 @@ into **`A_pos`** — every positive-dimensional torsion coset in the incidence v
 coset type, `O(1)` exceptional coordinates), attackable by the torsion-coset criterion in Newton-polytope form (a vertex of `Newt(D)` that
 projects alone cannot cancel; fold-clock §83 for all relation lattices) — and **`A_spor`** — the isolated torsion points number `2^{o(N)}`,
 for which no general tool exists (Laurent gives finiteness with no uniformity in `t`; Aliev–Smyth counts are exponential in `t`) and which
-only a census can refute (the six seven-point sets of fold-clock §82.3 at `N = 16` are the known instances).
+only an exhaustive count can refute (the six seven-point sets of fold-clock §82.3 at `N = 16` are the known instances).
 
 **Orbit families.** Fix `H ≤ Dih_N`; its orbits on `μ_N` fall into finitely many types. An **orbit family** `𝓕(H; patterns; class)` consists of
 the error sets whose intersection with every `H`-orbit is one of a prescribed list of subsets (per orbit type, up to the stabiliser) and whose
@@ -168,9 +178,11 @@ antipodal pair / full orbit, class the signed-offset sum mod `N`; generating fun
 so `e_j(T) = 0` unless `M | j` and `e_{Mm}(T) = e_m(T^M)`, the elementary symmetric polynomials of the quotient set on `μ_{N/M}`. For a window of
 width `a ≤ M` with rows at positions `p` and `p + δ`: if `δ ≢ 0 (mod M)` the rows have disjoint supports and coset unions yield at most the
 single challenge `γ = 0`; if `δ ≡ 0 (mod M)` and the window contains a multiple of `M`, each row has one nonzero entry, in the same column, so
-**every coset union whose second-row entry `e_m(T^M)` is nonzero is a certificate**, with value a ratio of two `e_m(T^M)` — the problem
+**every coset union whose second-row entry `e_m(T^M)` is nonzero carries a bad challenge**, with value a ratio of two `e_m(T^M)` (coset
+unions of size `t` exist only if `M | t`; at rate ½, `M | N/2` then forces `M | a`, i.e. `a = M` for `a ≤ M`) — the problem
 transported to the quotient domain; for `a > M` the condition is the quotient problem at margin `⌈a/M⌉` (framework §392.3). This is a
-consequence of `M.carrier_line_ratio_characterisation` (spine item 18), consistent with `M.rank_one_forces_carrier_times_envelope`; its count
+consequence of `M.carrier_line_ratio_characterisation`, and the same dichotomy as `M.rank_one_forces_carrier_times_envelope` under a
+stronger density hypothesis; its count
 `C(N/M, t/M)` is the coset-union stratum of every line over every field; and the polyphase decomposition and the pull-back lemma are one
 recursion seen from its two ends (the `μ₂`-invariant stratum of the pull-back is the polyphase step). **`\lemMirror` `[P]`:** if `T = κ/T`
 (κ ∈ μ_N) then `e_{t−j}(T) = e_t(T)·κ^{−j}·e_j(T)`, a palindromic `e`-sequence up to a geometric factor; it does not by itself make a general
@@ -178,24 +190,24 @@ window rank-one, but it kills one polyphase row of a line that evaluates the pol
 is why reflection families are line-specific while coset families are universal `[D]`. With one class congruence these are, so far, the only
 sources of exponential families; Conjecture A says they are the only ones.
 
-*`\lemTwoPos` and `\lemReach` — why the exponents are bounded (two-position lemma `[P]`, reach `[D]`).* Standing hypothesis: the interior
-coefficients `e_i(T)` (the half-coefficients on a κ-symmetric family) are algebraically free on the family, so "depends on `T` only through
-the end coefficients" has no cancellations (part of step (i) below). On an orbit family the rank-one condition must hold identically in the
-free choices; a condition on the interior coefficients is a genuine equation, while a condition on the **end coefficients** `e₀ = 1`,
-`e_t = ζ^{ΣT}` (the class), `e₁`, `e_{t−1} = e_t·ē₁` is met by one congruence. **Two-position lemma:** for any word `w` and window of width
-`a ≤ t − 2`, at most two window positions `j` have `R_j(w;T) = Σ_i(−1)^ie_i(T)w̃_{j−i}` depending on `T` only through the end coefficients
-(the dependence runs over `i ∈ {j − c : c ∈ supp w̃}`; confinement to `{0, 1, t−1, t}` forces `j ∈ {c, c+1, c+t−1, c+t}`, of which a width-`a`
-window holds at most two). Hence a symmetry that makes `R(u;T)` vanish identically on all but every other position (the reflection
-identity on a line evaluating the polyphase components at a point) sustains an exponential family only if `⌊a/2⌋ ≤ 2`, i.e. **`a ≤ 5`**, with
-intersections the κ-symmetric and antipodally closed subsets at `a = 3` (six, five effective: `P₃ = 1 + 3Y + Y²`) and the antipodally closed
-ones at `a = 5` (`P₅ = 1 + Y + Y²`), and nothing at `a = 4` beyond a bounded set (the two controlled positions `{c, c+1}` have opposite parity)
-— round note §177's observations derived. The subgroup mechanism reaches `a ≤ M` with two choices per coset, `c ≤ 2`; pull-backs preserve `c`.
-Therefore, conditionally, `c(a) ≤ max(2, 2·3·log₂6/4, 2·5·log₂3/4) = 3.96` for every margin — `[C]` given Conjecture A — provided `[D]`: (i)
-the only row-killing identities a two-row line can carry are those of `\lemRowId` below, and (ii) the subfamily on which an extra interior
-equation holds identically has a smaller list of allowed intersections. (ii) is Conjecture A's inductive step one level down — **not** a
-counting lemma: by Schwartz–Zippel one equation on a product family may cut only a constant fraction, and the value `0` can be popular
-(`e₁ ≡ 0` on antipodal unions). So the reach lemma proves that beyond margin 5 a further interior equation is required, and the exponent
-drop is the induction.
+*`\lemTwoPos` `[X]`, replaced by the support lemma; `\lemReach` `[D]`.* **Retraction.** The two-position lemma ("for any word `w` at most two
+window positions depend on `T` only through the end coefficients") is false as stated: its proof required `j − c ∈ {0, 1, t−1, t}` for *every*
+support point `c` of the syndrome, but a term whose index falls outside `[0, t]` is simply absent, so a syndrome supported at both ends of the
+range gives `R(w;T) = (e_{t−1}, e_t, 0, …, 0, e_0, e_1)` — four end-only positions and `a − 4` identically-zero ones (`[T]` at `N = 32`, `a = 3..6`);
+identically-zero positions are vacuous constraints and must be counted, and `e_1 = 0` is a genuine equation, not a congruence. **Support lemma
+`[P]`, line-specific:** on the line that evaluates the polyphase components at a point, with `w` of two-end syndrome support, the second row is
+`R(w) = (e_{t−1}, e_t, 0^{a−4}, e_0, e_1)`; a reflection or evenness kills one parity class of the first row; rank one therefore forces the first row
+to vanish on the `a − 4` interior zero positions, which is possible identically on an exponential family only if those positions miss the
+surviving parity class — **`a ≤ 5`** — and for `a ≥ 6` the line has **no** bad challenge (`(0, 0)` at `(32, 6)`, `(32, 7)` `[T]`). On this line the
+lists of allowed intersections at `a = 3` (κ-symmetric and antipodally closed subsets, `P₃ = 1 + 3Y + Y²`) and `a = 5` (antipodally closed,
+`P₅ = 1 + Y + Y²`) are `[T]` at `N ≤ 32` and `[D]` in general; at `a = 4` there is no interior zero position, so a one-parity kill forces `e_0 = 0` or
+`e_t = 0` and only a bounded set survives `[M]`. The subgroup mechanism reaches `a ≤ M` with two choices per coset, `c ≤ 2`; pull-backs preserve
+`c`. **Consequently "`c(a) ≤ 3.96` for every margin" is a statement inside Conjecture A**, resting in addition on: (i) that the only row-killing
+identities a two-row line can carry are those of `\lemRowId` (with the freeness of the half-coefficients, quantitatively doubtful at rate ½),
+(ii) Conjecture A's inductive step (the subfamily on which a further interior equation holds identically has a smaller list of intersections —
+by Schwartz–Zippel one equation on a product family may cut only a constant fraction, and `0` can be popular, `e₁ ≡ 0` on antipodal unions),
+(iii) the value collapse at `a = 5` (set exponent 5, proved 3 on one line), and (iv) maximality of the `a = 2` family; `c(6), c(7), c(8)` are
+lower bounds only.
 
 *`\lemSlice` and `\lemFlanders` — the strong clause at density one `[P]` modulo one standard theorem.* **Slice lemma:** a polynomial in
 `e₀, …, e_{t′}` of degree `≤ d` in each root (a quadratic form in the `e`'s has `d = 2`) that vanishes on all `t′`-subsets of `μ_{N′}` vanishes
@@ -205,29 +217,37 @@ incident with the secant flat of **every** union of `μ_M`-cosets of size `Mt′
 `L_T = Σ_{m′} ±e_{m′}(T^M)·S_{Mm′}` (window shifts by multiples of `M`), so the rank conditions are quadratic forms in `λ = e(T^M)`; by the slice
 lemma they vanish identically in `λ`, so the **linear space** `{Σ_{m′}λ_{m′}S_{Mm′}|_Π}` consists of maps `Π → F^a` of rank `≤ 1`, and by
 Flanders–Atkinson (a linear space of rank-`≤ 1` maps has a common image line or a common kernel) either a member of `Π` is killed by every
-shift — the `γ = 0` case — or every `v ∈ Π` restricted to each residue class mod `M` is a multiple of one vector `ℓ` of length `a ≤ M`:
-**`Π = ℓ(x)·(pull-back of a plane along x ↦ x^M)` on the visible residues** (peer lane G, seven cells at two primes: with `a < M` the
+shift — one fixed challenge `γ₀` ("`γ = 0`" after re-basing) — or every `v ∈ Π` restricted to each residue class mod `M` is a multiple of one vector `ℓ` of length `a ≤ M`:
+**`Π = ℓ(x)·(pull-back of a plane along x ↦ x^M)` on the visible residues** (checked at seven entries at two primes: with `a < M` the
 window sees only residues `j..j+a−1 mod M`, the `(M − a)t′` invisible classes are unconstrained and can add challenges — so the gap exists
 iff `a < M`, i.e. `ρN ≡ M − a (mod M)`; **at rate ½ `M | t` forces `a = M` and there is no gap**; only `deg ℓ < M` is a line invariant, the
 coset-constant-ratio criterion being representative-dependent). This is the **density-one case** of the strong clause; an attack line is incident with `2^{127}` of `2^{252}` sets, exponentially many but
-exponentially sparse, and there Schwartz–Zippel gives nothing — the old L1 no-go in its sharp form (peer review B.2).
+exponentially sparse, and there Schwartz–Zippel gives nothing — the old L1 obstruction in its sharp form.
 
 *The strong clause, reduced to `A_pos` and `A_spor` `[D]` (2026-10-20, late).* The exponential families are not sparse sets of isolated zeros:
 a κ-symmetric set with `d` free pairs is a torsion point of a `d`-dimensional torsion coset `{(θ_i, κ/θ_i)}` of `G_m^t`, and **every** torsion
 point of that coset is a zero (the identity holds on the coset). So let `V_Π ⊂ G_m^t` be the incidence variety of a syndrome plane `Π` (the
 quadrics of `Q(Π)` in the `e`'s, symmetric, over `Q(ζ_N)`), `Z₀(Π)` its `N`-torsion points with distinct coordinates. (1) Laurent: the torsion
 points of `V_Π` lie on finitely many maximal torsion cosets `x₀H ⊂ V_Π`. (2) A coset of dimension `d` carries `≤ c·N^d` `N`-torsion points, so if
-`|Z₀(Π)| ≥ 2^{hN}` and the maximal cosets of dimension `< d₀` number `2^{o(N)}` (**`A_spor′`**, the coset form of `A_spor`: sporadic zeros are
-dimension-**zero** cosets), some coset in `V_Π` has dimension `d ≥ d₀ ≈ hN/(2log₂N)` (`≥ 18` at `N = 256`). (3) `A_pos`: it is of pair or coset
+`|Z₀(Π)| ≥ 2^{hN}` and the maximal cosets of dimension `< d₀` number `2^{o(N)}` (**`A_spor′`** — strictly stronger than `A_spor`, which bounds
+isolated points only: it bounds the number of maximal cosets of every small dimension, and it is the conjecture this step actually consumes;
+the bound `N^d` per `d`-dimensional coset is exact for `N`-torsion, `g·H[N]`), some coset in `V_Π` has dimension `d ≥ (hN − o(N))/log₂N`
+(`≥ 18` at `N = 256`). The empirical test of this step is the relation lattice of the zero set (which multiplicative relations `x^α = root of unity`
+hold on the zeros), not the extension graph. (3) `A_pos`: it is of pair or coset
 type. (4) **Span lemma `[P]` for the two basic types:** the λ-image of such a coset is Zariski-dense in a *linear* space `W` — the `F[x^M]`-module
-for coset unions; the twisted palindromic space `{λ_{t−i} = μκ^{−i}λ_i}` for κ-symmetric sets, because every twisted-palindromic polynomial
+for coset unions; the κ-palindromic space `{λ_{t−i} = μκ^{−i}λ_i}` for κ-symmetric sets, because every κ-palindromic polynomial
 factors as `Π(1 + κx² − s_hx)` with the `s_h` free (slice lemma, `d = 2` per `s_h`, `N/2 ≥ d + 2`). (5) `\lemFlanders`: `L_λ = Σ_iλ_iS_i` is linear in
-`λ`, so `{L_λ|_Π : λ ∈ W}` is a linear space of rank-`≤ 1` maps; common kernel (the `γ = 0` case) or common image line `ℓ`, and the latter is a
-linear symmetry of every syndrome in `Π` *up to the direction `ℓ`*: for `W = F[x^M]`, `Π = ℓ(x)·(pull-back)`; for `W` twisted palindromic, the
-syndromes of `Π` are κ-anti-self-reciprocal modulo `ℓ` — the lines that evaluate the polyphase components at a point, with `ℓ` the direction
-of `R(w)`. Hence **strong clause ⟸ Laurent + `A_pos` + `A_spor′` + span lemma + rank-one pencils**: the "exponentially many but sparse"
-gap is closed by the dimension count, and the old L1 is no longer a separate statement. Checks owed (lane G): the λ-images of κ-symmetric
-sets span the twisted palindromic space at `N = 16, 32`, and the Klein-four-group line satisfies (5) with `ℓ = R(w)`'s direction on the span,
+`λ`, so **for a pure type** `{L_λ|_Π : λ ∈ W}` is a linear space of rank-`≤ 1` maps; common kernel (one fixed challenge) or common image line `ℓ`,
+and the latter is a linear symmetry of every syndrome in `Π` *up to the direction `ℓ`*: for `W = F[x^M]`, `Π = ℓ(x)·(pull-back)`; for `W`
+κ-palindromic, the syndromes of `Π` are κ-anti-self-reciprocal modulo `ℓ` — the lines that evaluate the polyphase components at a point, with
+`ℓ` the direction of `R(w)`. **For a mixed-type coset the step as written fails:** the λ-image of `σ_Σ ⋆ q_A(x²)` has Zariski closure the
+product variety `{p ⋆ q}`, not its linear span, and a quadric vanishing on a variety need not vanish on its span (`xy` on the two axes);
+`\lemRowId` could use the span because row-killing is linear in `λ`, the rank condition is quadratic. The fix: freeze `q` (then
+`p ↦ L_{p⋆q}|_Π` is linear), apply the rank-`≤ 1` theorem for each `q` to get `ℓ_q` or a kernel `v_q`, and control the dependence of `ℓ_q` on `q`
+over the Zariski-dense set of `q` — where the step-2 geometric law should enter; **a lemma to prove, `[D]`**. Hence
+**strong clause ⟸ Laurent + `A_pos` + `A_spor′` + span lemma + the rank-`≤ 1` space theorem (+ the frozen-factor lemma for mixed types)**:
+the "exponentially many but sparse" gap is closed by the dimension count, and the old L1 is no longer a separate statement. Checks owed (lane G): the λ-images of κ-symmetric
+sets span the κ-palindromic space at `N = 16, 32`, and the Klein-four-group line satisfies (5) with `ℓ = R(w)`'s direction on the span,
 not only on the torsion points.
 
 *`\lemRowId` — row identities are symmetries of the word's syndrome (A2); two cases proved, one family complete.* With `û` the DFT of `u`
@@ -237,15 +257,15 @@ and `σ_T = Σ_i λ_ix^i`, the key equation gives the rows `R_j(u;T) = Σ_{i=0}^
 `μ = (−κ)^t/e_t`, and `λ_i = (−1)^ie_i(s) + (lower e's)` is triangular with unit diagonal, so `λ₀..λ_{⌊t/2⌋}` are linearly independent
 multilinear polynomials in the `s_h`; by `\lemSlice` (`d = 1`, `N/2 ≥ t/2 + 2`) no linear relation among them holds on the family, and pairing
 `i` with `t − i`: **row `j` is killed on the κ-symmetric `t`-sets of a class iff `û_{j+t−i} = −μ^{−1}κ^{i}û_{j+i}` for all `i`** — the syndrome
-anti-self-reciprocal about the centre `j + t/2` with twist `κ`, the class entering through `μ`. **Antipodal pairs `[P]`:**
+anti-self-reciprocal about the centre `j + t/2` with the reflection's parameter `κ` as geometric factor, the class entering through `μ`. **Antipodal pairs `[P]`:**
 `R_j(u; T ∪ {±τ}) = R_j(u;T) − τ²R_{j+2}(u;T)`, so pairs act by the scalar `(1 − τ²y)` on every `T` iff `û_{m+2} = y·û_m` on the window — a
-geometric syndrome, an evaluation-type word. **The Klein-four-group family `[P]`:** its sets are `T = Σ ∪ A` with `Σ` κ-symmetric and `A`
+geometric syndrome, an evaluation-type word. **The Klein-four-group family `[P]` under a quantitative freeness proviso, else `[D]`:** its sets are `T = Σ ∪ A` with `Σ` κ-symmetric and `A`
 antipodally closed on disjoint orbits, so `λ(T) = λ(Σ) ⋆ q_A(x²)`; the even polynomials `q_A` span (slice lemma on the squares), hence a row is
 killed on the family iff it is killed on the κ-symmetric family at every even shift — the reflection identity about one centre **together
 with** the step-2 geometric law: the annihilator is generated by exactly these two (with the proviso that enough orbits are free). Two
-killed rows with different centres compose to a twisted periodicity; so every row identity is an element of the twisted dihedral symmetry
-group of the syndrome sequence `[D]` until the spans of the remaining intersection types are computed — for `H = μ_M ⋊ ⟨reflection⟩`, coset
-intersections span an `F[x^M]`-module, reflection intersections the twisted anti-palindromic space, and "no other identities" is the
+killed rows with different centres compose to a periodicity with a geometric factor; so every row identity is an element of the
+reflection–translation symmetry group of the syndrome sequence `[D]` until the spans of the remaining intersection types are computed — for `H = μ_M ⋊ ⟨reflection⟩`, coset
+intersections span an `F[x^M]`-module, reflection intersections the κ-anti-palindromic space, and "no other identities" is the
 statement that the annihilator has no further elements, decided by triangularity plus the slice lemma per `H`. (A third way to kill a row is
 the subgroup mechanism on that row alone — its positions avoiding the multiples of `M`.)
 
@@ -268,16 +288,23 @@ sums of roots of unity on `s` positions with coefficients `|·| ≤ h` (differen
 
 *Consequences.* (i) **Attack transfer.** A family of `|𝓕|` signed-sum challenge values at `(N, a)` gives `Λ_mca(N, a; ρ, F_p) ≥ |𝓕|` for all
 `p ∉ E_fam`, an attack at `δ = 1 − ρ − a/N` whenever `|𝓕| ≥ 2^{b−λ}`. The antipodal-pair family at margin 2 is of this type (`γ = e₁(Y)`). The
-Klein-four-group family is **not**: its value is a **ratio** of minors (draft §58.1); cross-multiplied differences have squared height `≈ 2^{470}`
-(minor height `2^{117}`, framework §376), so the height lemma allows `≈ 118` primes per pair and an exceptional set `≈ 2^{293} ≫ 2^{241}`
-admissible primes — **its attack at `(256, 3)` is a characteristic-zero set count; distinctness in values modulo `𝔭_r` is the birthday
-heuristic (`≈ 2^{31}` collisions expected among `2^{143}`), `[C]` at `r`** (peer review B.4). What would certify it: a subfamily of size `≥ 2^{127}`
-whose values are **products of cyclotomic units** (certifiable by multiplicity vectors, no exceptional prime; the independence is Washington Thm 8.2 read modulo `±` with the `(1 − ζ)`-adic
-valuation carrying the total exponent); the antipodally closed part of
-the margin-3 family has unit-type values up to a denominator but size `≈ 2^{100}` at `N = 256`, and the margin-5 even family is `≈ 2^{98}` there.
+Klein-four-group family is **not** of this type. Its values `[P]` ⟨any⟩ (from the window, checked at `(16, 32) × (3, 4, 5)`): for `a ≥ 4` they
+are **algebraic integers**; a genuine ratio occurs only at `a = 3` in the pinned class, `γ = x₀^{−1}V_{T′}(x₀)/(e_{t′}·Σ_{τ∈T′}τ^{−1})` — a chord
+product over a dipole sum over the mirror sheets — and the family lives entirely there; heights: house `≤ 2^{23}` sampled, worst `2^{63}`, i.e.
+3 to 36 primes per pair (an earlier "`≈ 118`" used the minor height `2^{117}` retracted in framework §403). Pairwise transfer is vacuous
+(`2^{290}` pair–prime incidences against `2^{229}` admissible primes), but the **Markov form of the height lemma** (any family of bounded-house
+ratios) gives: outside a fraction `2^{−81.2}` of the primes `p ≡ 1 (mod 2^{20})` in the octave, at least half of the characteristic-zero values stay
+distinct modulo `𝔭_p`. So, **conditional only on the characteristic-zero distinct count `|V| ≥ 2^{128}` at `(256, 3)`, the entry is attacked at
+all but a `2^{−81}` fraction of admissible primes `[P | count]`; at `r` itself `[D]`** (birthday: `≈ 2^{30}` collisions expected, harmless, but no
+feasible certificate: the dipole box is `5^{128}·256 = 2^{305} > r`, any subfamily above `√r` collides, the largest single fibre is `≈ 2^{108}`).
+`[X]` An earlier suggestion that a unit-product subfamily would be certifiable "by multiplicity vectors with no exceptional prime" is
+retracted: a unit never lies in `𝔭_p`, so **non-vanishing** of unit-type values needs no exceptional prime (the remark on the even family in
+Conjecture B′ stands), but **distinctness** is not free — two unit products collide iff their ratio is `≡ 1 (mod 𝔭_p)`, and the reduction of
+the rank-`N/4 − 1` unit group into the cyclic `F_p^×` has a large kernel (`r − 1` is `2^{28}`-smooth, the relations are decidable, rank 65, and do
+not reach the allowance). No family's distinct-value count at `r` is certified by its value type.
 (ii) **Upper-bound strata whose only field input is a finite list** of characteristic-zero nonzero elements of bounded height transfer by the
-same lemma (`E_lin` for the linear-type stratum of margin-2 incidences at the deployed margin; `E = ∅` for the coordinate line's multi-place
-norm bound, which holds from a margin `a_cert(n, b) ≈ n·log₂(n/2)/(2b)`). (iii) **Excess zeros, per line.** For a one-class line at `N = 256`,
+same lemma (`E_lin` for the stratum of margin-2 incidences of linear type at the deployed margin, O026 §162(d)(β); `E = ∅` for the coordinate line's multi-place
+norm bound, which holds from a margin `a_cert(n, b) ≈ n·log₂(n/2)/(2b)`). (iii) **Excess zeros, per line.** For a pull-back line at `N = 256`,
 Markov over the primes in a window bounds the excess zeros for all but a fraction `≈ 2^{−(b−λ)+(first moment)}` of admissible primes
 (`M.mass_theorem_horizon_average`) — per line, hence evidence only.
 
@@ -298,7 +325,7 @@ two**, and by Statement 2 attacks the deployed code at margin `a·n/N*`, i.e. ra
 
 **The known mechanisms and their exponents** (round note §177; formulas `[P]` as row algebra, counts `[T]` at `N = 16, 32, 64` at two primes,
 growth constants `[D]`). Every family comes from an identity between the two rows: a top gap with one class congruence (the two-monomial
-lines `x^{k+M} + εx^{N−(a−M)}, x^k`; certificates the `μ_M`-periodic sets of a class, `γ = ±e_M(T)`, at rate ½ only at `a = 2M`), or the
+lines `x^{k+M} + εx^{N−(a−M)}, x^k`; bad error sets the `μ_M`-periodic sets of a class, `γ = ±e_M(T)`, at rate ½ only at `a = 2M`), or the
 reflection, the antipodal scalar and evenness on a line evaluating the polyphase components at a point, with one class congruence surviving.
 The lists of allowed intersections are **rate-free**; `ρ` enters only through the extracted degree, `h(a, ρ) = ¼·log₂ min_{Y>0} P_a(Y)/Y^{2(1−ρ)}`.
 Per-orbit polynomials: `a = 2`: `3^{N/2}` per class (`h = ½log₂3` for `ρ ∈ [⅓, ⅔]`); `a = 3`: `P₃ = 1 + 3Y + Y²`; `a = 5` (the even family:
@@ -312,7 +339,7 @@ question on the attack side: *is there a row mechanism with `c(a) ≥ 0.991·a` 
 **The upper-bound frontier, parametric, all lines, all fields `[P]` (external).** Johnson: `δ_J(ρ) = 1 − √ρ − η` with `Λ_mca ≤ n·poly(1/η)`
 (BCHKS25, Hab25), so an upper bound whenever `n·poly(1/η) ≤ 2^{b−λ}`. Beyond Johnson in characteristic 0 or `p > max(k − 1, B_∂)` (DKT, ePrint 2026/2056,
 Thm 1.1/5.8, **`[D]` until the PDF is in `refs/`** — the abstract requires "sufficiently large characteristic"; the formula and counts rest on
-lane I's transcription): agreement `a₁(ρ) + η₁` with `a₁(ρ) = (3ρ + 2√(ρ(5−ρ)(2−ρ)))/(8 − ρ)` for `ρ ≥ 11 − 3√13`, exceptional count
+a transcription): agreement `a₁(ρ) + η₁` with `a₁(ρ) = (3ρ + 2√(ρ(5−ρ)(2−ρ)))/(8 − ρ)` for `ρ ≥ 11 − 3√13`, exceptional count
 `O_ρ(n²/η₁⁴)`, list `O_ρ(n/η₁²)`, `B_∂ = O_ρ(1/η₁)`; so `δ_1(ρ) = 1 − a₁(ρ)` is an upper bound whenever that count is `≤ 2^{b−λ}`. Above `δ_1(ρ)`
 nothing field-free is known.
 
@@ -394,8 +421,8 @@ challenge is `m`-free. Regime (I). Units: `C₁ = C(127, 62) = 2^{123.13}`.
 | entry | `δ` | deployed margin | MCA lower bound | MCA upper bound | list lower bound | status |
 |---|---|---|---|---|---|---|
 | `(256, 2)` | `0.4922` | `8192` | `3^{82} = 2^{129.97}` (pull-back of the line `X^{129} + εX^{255}, X^{128}` on `μ_{256}`); `E_fam ∩ [2^{252}, 2^{256})` of density `≤ 2^{−35.9}` (`s = 84`, `Q = 330`, `64·log₂330 = 535.44` bits, two primes per box vector, `2^{192.57}` boxes); `r ∉ E(g₀)` certified | — | `≥` the same | **attacked** `[P]`; refutes `terminal-lean` T4 |
-| `(256, 3)` | `0.4883` | `12288` | Klein-four-group family **set count** `≥ 2^{143.08}/s` `[C]`; membership rule exact on 68 000 samples, no collisions, per-orbit law confirmed at `N = 128` `[M]`; exact count at `N = 64` running; **distinct values mod `𝔭_r`: birthday heuristic, `[C]`** (ratio values, no height certificate) | partial strata at the deployed margin: coset-union `2.03·C₁`, linear-type margin-2 incidences `≤ 11.42·C₁` for `p ≥ 2^{254.64}`, `p ∉ E_lin` (density `≤ 2^{−139}`) | | **decisive, open** |
-| `(256, a ≥ 4)` | `≤ 0.4844` | `≥ 16384` | not examined | — | | open |
+| `(256, 3)` | `0.4883` | `12288` | Klein-four-group family **set count** `≥ 2^{143.08}/s` `[C]`; membership rule exact on 68 000 samples, no collisions, per-orbit law confirmed at `N = 128` `[M]`; exact count at `N = 64` running; **attacked at all but `2^{−81}` of admissible primes given the characteristic-zero count `[P \| count]`; at `r` `[D]`** (ratio values, no feasible certificate) | partial strata at the deployed margin: coset-union `2.03·C₁`, linear-type margin-2 incidences `≤ 11.42·C₁` for `p ≥ 2^{254.64}`, `p ∉ E_lin` (density `≤ 2^{−139}`) | | **decisive, open** |
+| `(256, a ≥ 4)` | `≤ 0.484375` | `≥ 16384` | not examined | — | | open |
 | `(128, 3)` | `0.4766` | `24576` | `≈ 492·C₁(64) = 2^{68.52}` | — | | below allowance `[T]`/`[M]` |
 | `(512, 1)` | `0.498` | `2048` | trivial | — | `C(255, 128) = 2^{250.67}` | attacked (list) `[P]`; dominated by product words at margin 8191 |
 | `δ ≤ 0.2929` | Johnson | — | — | field-free | — | **upper bound** `[P]` |
@@ -404,8 +431,10 @@ challenge is `m`-free. Regime (I). Units: `C₁ = C(127, 62) = 2^{123.13}`.
 Reach of structured attacks at this instance (`c = 2a·h`, crossing with power-of-two rounding): `a = 2`: `N* = 256`, `+76` bits, margin `8192`;
 `a = 3`: `N* = 256`, `+16.2` bits, margin `12 288` (if the set count holds *and* the values are distinct mod `𝔭_r`); `a = 4`: `N* = 512`, margin
 `8192`; `a = 5`: `N* = 512` (at `256` the even family is `≈ 2^{98}`, 29 bits short), margin `10 240`, `δ = 0.4902`; `a = 6`: `512`, `12 288`;
-`a = 7, 8`: `1024`. **The window `[0.4843, 0.4883]` is conditional twice:** its lower end on Conjecture A (through `c(a) ≤ 3.96`) and the absence
-of a new row mechanism; its upper end on the `(256, 3)` attack holding in distinct values modulo `𝔭_r`. **Unconditional today:
+`a = 7, 8`: `1024`. **The window `[0.4842, 0.4883]` (unrounded lower end `½ − 2/126.857 = 0.48423`; the deepest 2-power entry inside is `(256, 4)` at
+`0.484375`) is conditional on every side:** its lower end on Conjectures A **and B** (through `c(a) ≤ 3.96` and the excess zeros) and the absence
+of a new row mechanism; its upper end on the `(256, 3)` attack — at all but `2^{−81}` of admissible primes given the characteristic-zero count
+`[P | count]`, at `r` `[D]`; none of its endpoints is asserted by a harness. **Unconditional today:
 `0.31 ≤ δ*_mca < 0.4922`, and `0.31 ≤ δ*_list < 0.4922 + 2^{−20}` for every `m`.** Elias, size only: margin `4112`; KKH's list family after
 rounding: `2048`. Toy-protocol reading (ABF26 §6): at `δ = 0.4922`, `t = 131` queries and `≈ 90 KiB`; at Johnson `t = 257`, `≈ 177 KiB`.
 
