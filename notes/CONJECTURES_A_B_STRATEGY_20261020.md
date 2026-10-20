@@ -354,6 +354,24 @@ on orbits, so Statement S may be stated per orbit. The FFT/FRI fold is the polyp
 *What none of them gives:* the field enters only through `|F|`; one-point rigidity and every Schwartz–Zippel-type count are field-free and
 cap at density `≈ 2/(N − t)`; exponential smallness must use the field size (the field-free no-go), so the single-field term of AB stays the core.
 
+**Transfers to easier domains (2026-10-20 night) `[D]`, one `[P]` remark.** *Why the core does not transfer.* The horizon principle (Statement 2)
+pins the decisive cell at `C(N, t) ≈ |F|`, i.e. a subgroup of size `N ≈ log|F|`, at one field, with structured (subgroup) points. Each solved
+regime drops exactly one of the three features, and its proof uses that feature: large subgroups (`|D| ≥ |F|^{1/2+ε}`: complete sums, Weil,
+the Li–Wan sieve); random evaluation points (BGM, Guo–Zhang, AGL: independence); varying primes (Chebotarev, Markov §180/§183: averaging);
+fixed `N` with `|F| → ∞` (the crystal theorem: heights separate). The prize is the intersection. Moving to a larger domain does not help
+either: pull-back transports every horizon attack upward, so safety on `F_r^×` or on `μ_{2^{32}}` is at least as hard as at `μ_{256}`.
+*The only averaging at a fixed prime `[P]`:* the counts at the `n = N/2` degree-one ideals above `p` are equal (Galois), so
+`A(𝔭) = n^{−1}Σ_{𝔭|p}A(𝔭) ≤ n^{−1}Σ_T log_p N(D(T))` — about `12/128` of the trivial bound at the instance with typical heights; far from
+enough, and it shows a single-field proof needs an exact identity (the analogue of the theta transformation behind square-root bounds for
+quadratic Weyl sums, here for the quadratic form `D = Q(e(T))` on the split locus), not averaging.
+*Partial transfers that work.* (i) The multiplicative part to the smooth group `Z/(r − 1)` (Pohlig–Hellman): product-valued structures
+become linear algebra over small cyclic groups — certificates at `r`. (ii) The characteristic-0 structure to the representation theory of
+`GL_t` (`D(T)` is a character value at a torus element of order `N`; Littlewood's quotients, Murnaghan–Nakayama cores) and to the GM-MDS
+framework (lane S). (iii) The count to "polynomials in a fixed codimension-2 space `W ⊂ F[z]_{≤t+a−1}` with `t` roots in `μ_N`" — classical,
+same difficulty. (iv) **The small-field laboratory:** at `b ≈ 30–64` the horizon is `N = 32–64`, where the whole count table, Conjecture AB's
+constant `K` and the exponents `c(a, ρ)` are exactly computable; the parametric formulas carry them to `b = 255` as a derived reading, not a
+proof.
+
 ## 3. What A without B gives, and what B is worth
 
 Attack side (no conjecture): `δ* ≤ 1 − ρ − 2/N*(b, λ)`, `N* = 2^{⌈log₂(2(b−λ)/log₂3)⌉}` for `ρ ∈ [⅓, ⅔]` — proved via the height lemma
