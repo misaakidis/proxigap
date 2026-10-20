@@ -18,6 +18,9 @@ derived reading, `[X]` retracted. **The prize is not proved.**
 > *Evening 5:* the subgroup mechanism as a general lemma (coset unions are certificates iff the window offset is `≡ 0 mod M`; the
 > problem transports to the quotient circle; carrier lines, clique layer and fold recovered) and the reflection mechanism (mirror law);
 > the fully degenerate locus corrected to "contained in" the coset unions.
+> *Evening 6:* the reach lemma — a congruence controls at most two window positions of the second row, so a row-killing identity sustains
+> an exponential family only up to margin 5, and `c(a) ≤ 3.96` for all `a` follows modulo two linear-algebra statements; Conjecture C
+> (alphabet) replaced by it.
 
 ---
 
@@ -152,6 +155,21 @@ pull-back is the fold). **Reflection mechanism:** if `T = κ/T` then `e_{t−j}(
 that evaluates at a fixed point (round note §177.1, `A′(y) = 0` or `B′(y) = 0`), which is why reflection families are line-specific while
 coset families are universal `[D]`. With a class congruence (the charge) these are, so far, the only sources of exponential families;
 Conjecture A says they are the only ones.
+
+*The reach lemma (why the exponents are bounded) `[P]`/`[D]`.* On a patterned family the rank-one condition must hold identically in the
+free pattern choices; a condition on the **interior** coefficients `e_i(T)` is a genuine equation and cuts the family exponentially, while a
+condition on the **end** coefficients `e₀ = 1`, `e_t = ζ^{ΣT}`, `e₁`, `e_{t−1} = e_t·ē₁` is met by one congruence (the charge). **Two-position
+lemma `[P]`:** for any word `w` and window of width `a ≤ t − 2`, at most two window positions `j` have `R(w;T)_j = Σ_i(−1)^ie_i(T)w̃_{j−i}`
+depending on `T` only through the end coefficients (the dependence runs over `i ∈ {j − c : c ∈ supp w̃}`; confinement to `{0, 1, t−1, t}`
+forces `j ∈ {c, c+1, c+t−1, c+t}`, of which a width-`a` window holds at most two). Hence: a symmetry that makes `R(u;T)` vanish identically on
+all but every other position (the reflection identity on a polyphase-evaluation line) sustains an exponential family only if
+`⌊a/2⌋ ≤ 2`, i.e. **`a ≤ 5`**, with alphabet the κ-symmetric and antipodally closed patterns at `a = 3` (six, five effective:
+`P₃ = 1 + 3Y + Y²`) and the antipodally closed ones at `a = 5` (`B′ ≡ 0` forced: `P₅ = 1 + Y + Y²`), and nothing at `a = 4` beyond a bounded
+zoo (the two controlled positions `{c, c+1}` have opposite parity) — round note §177's observations derived. The subgroup mechanism reaches
+`a ≤ M` with two patterns per coset, `c ≤ 2`; pull-backs preserve `c`. Therefore
+**`c(a) ≤ max(2, 2·3·log₂6/4, 2·5·log₂3/4) = 3.96` for every margin**, the hypothesis of the frontier window, provided `[D]`: (i) the only
+row-killing identities a two-row line can carry are of this polyphase-reflection type, and (ii) an interior equation cuts a patterned
+family exponentially. Both are statements about two rows and one window, not about families.
 
 *Proof engine (one induction) `[D]`.* Frenkel's proof of Chebotarev reduces modulo the ramified prime `(1 − ζ)` and descends
 `(1 − ζ)`-adically, using that a polynomial of degree `< N` over the residue field has fewer roots at a nonzero point than nonzero
