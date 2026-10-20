@@ -106,6 +106,29 @@ at `N = 16` the norms satisfy `|N(D(T))| ≤ 2^{16}` (median 544), so only the s
 `𝔭_p ∩ Λ_C ∩ Box(2H)` does not distinguish them (≈ 17–19k vectors at every prime). A Poisson test of B needs `log|N(D)| ≫ log p`, i.e.
 conductor 32 (lane M's run, interrupted by the usage limit; partial output in its lane directory).
 
+**The circle-method form of B (2026-10-20 night) — reduction `[P]`, inverse theorem `[C]`.** Notation: `n = N/2`, `c(T) ∈ Z^n` the
+power-basis coefficients of `D(T)`, `μ = Σ_{T ∈ X∖Z₀} δ_{c(T)}`, `μ̂(θ) = Σ e(⟨c(T), θ⟩)` on `R^n/Z^n`, `W` the spread of `c(T)`.
+*(R1) Sampling identity.* `#{T : D(T) ∈ 𝔭_p} = |Z₀| + p^{−1}Σ_{a ∈ F_p} μ̂(θ_a)`, `θ_a = a(1, ω, …, ω^{n−1})/p`, and `{θ_a} = 𝔭_p^*/Z^n` where the
+coefficient-dual of an ideal is the coefficient lattice of `𝔞̄^{−1}` (power basis trace-orthogonal, different `(n)`).
+*(R2) Major arcs are never sampled `[P]` ⟨every `p`⟩.* For every ideal `𝔞` coprime to `p` and `a ≠ 0`, `dist(θ_a, 𝔞^*) ≥ (p·N𝔞)^{−1/n}`
+(a nonzero element of `(𝔭̄_p𝔞̄)^{−1}` has norm `≥ 1/(pN𝔞)`; AM–GM on the embeddings gives `‖c‖ ≥ |N|^{1/n}`); sharp up to `√n` (Minkowski).
+*(IT) Inverse theorem `[C]`, field-free.* `|μ̂(θ)| ≥ K√|X|` (`K = N^{O(1)}`) only within `r₀ ≍ 1/W` of (a) `𝔞^*` for an ideal of norm
+`≤ Q` (arithmetic: the bias of `D` modulo small ideals, e.g. the `(1 − ζ)`-adic congruences, `Λ_C = (1 − ζ)³` at `N = 16`), or (b) the
+annihilator subtorus `M_𝓕^⊥` of the value lattice of an orbit family `𝓕` with `|𝓕| ≥ √|X|` (symmetry).
+*Corollary `[P]` given (IT).* If `1/W ≪ (pQ)^{−1/n}` (at the prize `2^{−40}` against `2^{−2}`), B holds at every prime of the octave outside
+the explicit set where `L_p` meets a family subtorus (heights of `M_𝓕`'s generators — Conjecture B′). The prime is gone: (IT) is a
+statement about one trigonometric polynomial on `T^n`, the Fourier-side twin of Conjecture A (coherent sets of every character are
+arithmetic or patterned), and equivalent in strength to "D is equidistributed with square-root error modulo every ideal of norm in `[Q, W^n]`".
+*Necessary conditions:* characteristic-zero value multiplicities `≤ K√|X|` and `Coll(0) ≲ K²|X|`.
+*What is provable:* (R1), (R2); the major-arc bumps (a local limit theorem for `c(T)` on its lattice coset, via symmetric-function moments);
+the family subtori (B′). *Open core:* the minor-arc bound at square-root strength. One-point differencing (Statement 3½ in coordinates)
+gives `|μ̂| ≲ |X|·N^{−1/2}` per step — a power saving, `2^4` against the `2^{126}` needed; classical analogue: square-root minor-arc bounds are
+known for quadratic Weyl sums (theta transformation) and open in higher degree, and `D` has degree `≈ t` in the indicator variables.
+*Tests.* (1) The running conductor-32 sweep: the comb teeth should disappear once `1/W ≪ (8p)^{−1/16}` — a prediction of (R2), with the cutoff
+prime computable from `W(32)`. (2) Field-free: `μ̂` at random `θ ∈ T^{16}` (Rayleigh law with `σ² = Coll(0)/|X|`) and gradient ascent of `|μ̂|²`
+from many starts; classify every large value as (a), (b) or unexplained — an unexplained one refutes (IT) and names the primes whose `L_p`
+pass near it. (3) Bump profiles at `𝔞 = (1 − ζ)^j`, `j ≤ 6`, and small split primes: heights = biases of `D mod 𝔞`, widths vs `1/W`.
+
 ## 3. What A without B gives, and what B is worth
 
 Attack side (no conjecture): `δ* ≤ 1 − ρ − 2/N*(b, λ)`, `N* = 2^{⌈log₂(2(b−λ)/log₂3)⌉}` for `ρ ∈ [⅓, ⅔]` — proved via the height lemma
