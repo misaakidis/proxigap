@@ -1,4 +1,466 @@
 {
+ "X.ag0813.lemK": {
+  "chain": "X.ag0813",
+  "kind": "LEMMA",
+  "label": "step 7 Lemma K (Kummer descent of unpaired size)",
+  "links": [
+   {
+    "note": "the corrected last line: the difficulty is large unpaired size, not s <= 3",
+    "rel": "same_role",
+    "to": "X.elementary0813.mixed"
+   }
+  ],
+  "routes": [
+   {
+    "gap": "review 08-13: a configuration not a union of pairs keeps unpaired size a positive fraction of n after a typical fold; the strip is the large-s residual",
+    "name": "Kummer descent"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "> **Lemma K (Kummer descent of residual unpaired size).**",
+    "commit": "a5bce214",
+    "date": "2026-08-13",
+    "file": "notes/PROOFCHAIN_ag_20260813.md"
+   }
+  ],
+  "statement": "every residual point has unpaired size s_l <= 3 at some level l with 2^l <= h and n/2^l <= p^{3/4}",
+  "tag": "[OPEN] -- withdrawn as the wrong target the same day"
+ },
+ "X.ag0813.prize": {
+  "chain": "X.ag0813",
+  "kind": "THEOREM",
+  "label": "step 8 assembly",
+  "routes": [
+   {
+    "children": [
+     "X.ag0813.s0",
+     "X.ag0813.s1",
+     "X.ag0813.s2",
+     "X.ag0813.s4",
+     "X.ag0813.s6",
+     "X.ag0813.lemK"
+    ],
+    "name": "steps 0-7"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "## Step 8 — assembly  **[the prize, modulo Lemma K]**",
+    "commit": "a5bce214",
+    "date": "2026-08-13",
+    "file": "notes/PROOFCHAIN_ag_20260813.md"
+   }
+  ],
+  "statement": "given Lemma K: N = N_cryst + N_res, N_cryst = C(n/M, j/M), N_res << n^C on the strip; eps <= poly(n) N; two-sided",
+  "tag": "the prize, modulo Lemma K"
+ },
+ "X.ag0813.s0": {
+  "chain": "X.ag0813",
+  "kind": "LEMMA",
+  "label": "step 0 MCA is a fibre count",
+  "links": [
+   {
+    "note": "MCA as a fibre / certificate count",
+    "rel": "same_role",
+    "to": "X.proof0825.bridge"
+   }
+  ],
+  "routes": [
+   {
+    "name": "definition unfolded",
+    "unbanked": true
+   }
+  ],
+  "source": [
+   {
+    "anchor": "## Step 0 — MCA is a fibre count  **[PROVEN]**",
+    "commit": "a5bce214",
+    "date": "2026-08-13",
+    "file": "notes/PROOFCHAIN_ag_20260813.md"
+   }
+  ],
+  "statement": "gamma is MCA-bad iff some agreement set of size >= (1-delta)n carries f1 + gamma f2 but not the pair",
+  "tag": "[PROVEN]"
+ },
+ "X.ag0813.s1": {
+  "chain": "X.ag0813",
+  "kind": "LEMMA",
+  "label": "step 1 Vieta: the gap is a linear subspace",
+  "routes": [
+   {
+    "name": "Vieta",
+    "unbanked": true
+   }
+  ],
+  "source": [
+   {
+    "anchor": "## Step 1 — Vieta: the gap is a linear subspace  **[ID, derived]**",
+    "commit": "a5bce214",
+    "date": "2026-08-13",
+    "file": "notes/PROOFCHAIN_ag_20260813.md"
+   }
+  ],
+  "statement": "N = #(L_h cap Z_n)",
+  "tag": "[ID, derived]"
+ },
+ "X.ag0813.s2": {
+  "chain": "X.ag0813",
+  "kind": "LEMMA",
+  "label": "step 2 characteristic 0: the intersection is the crystal",
+  "links": [
+   {
+    "note": "the degree-0 branch recurses to Theorem A's crystal",
+    "rel": "same_role",
+    "to": "X.elementary0813.U"
+   }
+  ],
+  "routes": [
+   {
+    "name": "Theorem A (STEP_char0_rigidity)",
+    "partial": [
+     "M.crystal_count"
+    ],
+    "unbanked": true
+   }
+  ],
+  "source": [
+   {
+    "anchor": "## Step 2 — characteristic 0: the intersection is the crystal  **[PROVEN]**",
+    "commit": "a5bce214",
+    "date": "2026-08-13",
+    "file": "notes/PROOFCHAIN_ag_20260813.md"
+   }
+  ],
+  "statement": "Theorem A: N_cryst = C(n/M, j/M)",
+  "tag": "[PROVEN]"
+ },
+ "X.ag0813.s4": {
+  "chain": "X.ag0813",
+  "kind": "LEMMA",
+  "label": "step 4 the unpaired trichotomy (Proposition U)",
+  "links": [
+   {
+    "note": "Proposition U: unpaired size is 0 or >= 3",
+    "rel": "same_statement",
+    "to": "X.elementary0813.U"
+   }
+  ],
+  "routes": [
+   {
+    "name": "Proposition U",
+    "unbanked": true
+   }
+  ],
+  "source": [
+   {
+    "anchor": "## Step 4 — unpaired trichotomy  **[ELEM, proved here]**",
+    "commit": "a5bce214",
+    "date": "2026-08-13",
+    "file": "notes/PROOFCHAIN_ag_20260813.md"
+   }
+  ],
+  "statement": "unpaired size is 0 or at least 3 (not 1 or 2)",
+  "tag": "[ELEM, proved here]"
+ },
+ "X.ag0813.s6": {
+  "chain": "X.ag0813",
+  "kind": "LEMMA",
+  "label": "steps 5-6 complete intersection, reduction to a curve",
+  "routes": [
+   {
+    "gap": "the slice bound does not sum over s",
+    "name": "Garcia-Voloch on slices"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "## Step 6 — reduction to a curve, at the cost of a slice  **[derived; bound not yet]**",
+    "commit": "a5bce214",
+    "date": "2026-08-13",
+    "file": "notes/PROOFCHAIN_ag_20260813.md"
+   }
+  ],
+  "statement": "the residual scheme is a complete intersection on the unpaired torus; slicing gives n^{s-4/3}",
+  "tag": "[derived; bound not yet]"
+ },
+ "X.answers0816.g1": {
+  "chain": "X.answers0816",
+  "kind": "LEMMA",
+  "label": "(G1) the concentration gate",
+  "routes": [
+   {
+    "gap": "about 37 bits wide on the resonant stratum",
+    "name": "refined packing (R226-C), N_16 <= 2^{105.2} proved, unbanked"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "> **(G1) The concentration gate**",
+    "commit": "81c3153f",
+    "date": "2026-08-17",
+    "file": "THE_ANSWERS.md"
+   }
+  ],
+  "statement": "no nonzero coset of the crystal band contains 2^68-grade divisors (N_16 <= 2^68)",
+  "tag": "open; N_16 <= 2^{105.2} proved"
+ },
+ "X.answers0816.g2": {
+  "chain": "X.answers0816",
+  "kind": "LEMMA",
+  "label": "(G2) the unit-theta evaluation",
+  "routes": [
+   {
+    "gap": "not run",
+    "name": "(G2-given): finite certification"
+   },
+   {
+    "gap": "at R211's knife edge (1.93 vs 1.97)",
+    "name": "(G2-uniform)"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "> **(G2) The unit-theta evaluation**",
+    "commit": "81c3153f",
+    "date": "2026-08-17",
+    "file": "THE_ANSWERS.md"
+   }
+  ],
+  "statement": "the log-unit-lattice theta at t' = 4.6 is below log 7.18 at its Hecke point (given field / uniform)",
+  "tag": "open"
+ },
+ "X.answers0816.list": {
+  "chain": "X.answers0816",
+  "kind": "THEOREM",
+  "label": "2 the Grand List answer (m = 1): 126/256",
+  "links": [
+   {
+    "note": "the list answer one rung above MCA (08-16) / MCA binds and the list follows one condition later (08-26)",
+    "rel": "same_role",
+    "to": "X.proof0825.list"
+   }
+  ],
+  "routes": [
+   {
+    "children": [
+     "X.answers0816.list_attack",
+     "X.answers0816.list_safety"
+    ],
+    "name": "attack above + safety at 126/256"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "### Answer (m = 1): `δ*_list = 126/256 = 0.4921875`",
+    "commit": "65d41199",
+    "date": "2026-08-16",
+    "file": "THE_ANSWERS.md"
+   }
+  ],
+  "statement": "delta*_list = 126/256, one rung above the MCA answer",
+  "tag": "conditional"
+ },
+ "X.answers0816.list_attack": {
+  "chain": "X.answers0816",
+  "kind": "LEMMA",
+  "label": "list attack side",
+  "routes": [
+   {
+    "name": "R125's family",
+    "unbanked": true
+   }
+  ],
+  "source": [
+   {
+    "anchor": "**Attack side (`δ > 126/256`): PROVED.**",
+    "commit": "65d41199",
+    "date": "2026-08-16",
+    "file": "THE_ANSWERS.md"
+   }
+  ],
+  "statement": "the word x^{n-1} + x^k has 2^{243.66} distinct codewords at agreement 129",
+  "tag": "[PROVED]"
+ },
+ "X.answers0816.list_m": {
+  "chain": "X.answers0816",
+  "kind": "LEMMA",
+  "label": "the list answer for constant m >= 2",
+  "links": [
+   {
+    "note": "interleaving degree m >= 2",
+    "rel": "same_role",
+    "to": "X.paper0823.listside"
+   }
+  ],
+  "routes": [
+   {
+    "gap": "R331: GGR11 evidence provably insufficient at the prize point",
+    "name": "fold embedding (a,b) -> a(x^2) + x b(x^2) + [GGR11] Lemma 2.10"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "### Answer (constant m ≥ 2): conjecturally the same `δ* = 126/256`. [OPEN]",
+    "commit": "65d41199",
+    "date": "2026-08-16",
+    "file": "THE_ANSWERS.md"
+   }
+  ],
+  "statement": "conjecturally the same 126/256",
+  "tag": "[OPEN]"
+ },
+ "X.answers0816.list_safety": {
+  "chain": "X.answers0816",
+  "kind": "LEMMA",
+  "label": "list safety side",
+  "routes": [
+   {
+    "children": [
+     "X.answers0816.rsd"
+    ],
+    "gap": "all words open",
+    "name": "two-pinned classes (Theorems A/B two-level, R140-141) + RSD"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "**Safety side (`|Λ(𝒞, 126/256)| ≤ 2^{127}`): [RSD] on the structured side, [OPEN] in full",
+    "commit": "65d41199",
+    "date": "2026-08-16",
+    "file": "THE_ANSWERS.md"
+   }
+  ],
+  "statement": "|Lambda(C, 126/256)| <= 2^127: a list element needs two pinned symmetric conditions, ~2^61 under RSD, ~66 bits of margin",
+  "tag": "[RSD] structured, [OPEN] in full"
+ },
+ "X.answers0816.mca": {
+  "chain": "X.answers0816",
+  "kind": "THEOREM",
+  "label": "1 the Grand MCA answer: 125/256",
+  "links": [
+   {
+    "note": "125/256 (rung 3) on 08-16; the R331 candidate 126/256; LANDING's rung 2 = 126/256 on 08-20",
+    "rel": "same_role",
+    "to": "X.landing0820.theorem"
+   }
+  ],
+  "routes": [
+   {
+    "children": [
+     "X.answers0816.mca_attack",
+     "X.answers0816.mca_safety"
+    ],
+    "name": "attack above + safety at 125/256"
+   },
+   {
+    "children": [
+     "X.answers0816.g1",
+     "X.answers0816.g2"
+    ],
+    "name": "(G1) + (G2) (R217)"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "### Answer: `δ*_mca = 125/256 = 0.48828125`",
+    "commit": "65d41199",
+    "date": "2026-08-16",
+    "file": "THE_ANSWERS.md"
+   }
+  ],
+  "statement": "delta*_mca = 125/256 = 0.48828125 (rung 3 at n = 256)",
+  "tag": "conditional; attack tag withdrawn by R331"
+ },
+ "X.answers0816.mca_attack": {
+  "chain": "X.answers0816",
+  "kind": "LEMMA",
+  "label": "MCA attack side",
+  "routes": [
+   {
+    "gap": "R331: under [ABF26] Def 4.3 each agreement set certifies at most one gamma for one fixed pair; the family attacks 127/256, not 126/256 (R333: eps_mca(127/256) >= 2^-12.38 unconditionally)",
+    "name": "the C.5/C.7 ladder family at t = 2"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "**Attack side (`δ > 125/256` ⟹ `ε_mca > ε*`): essentially PROVED.**",
+    "commit": "65d41199",
+    "date": "2026-08-16",
+    "file": "THE_ANSWERS.md"
+   }
+  ],
+  "statement": "delta > 125/256 => eps_mca > eps*: the t = 2 ladder family, 2^{251.66} size-129 sets sharing a syndrome",
+  "tag": "'essentially PROVED' -- withdrawn by the R331 audit"
+ },
+ "X.answers0816.mca_safety": {
+  "chain": "X.answers0816",
+  "kind": "LEMMA",
+  "label": "MCA safety side",
+  "links": [
+   {
+    "note": "max over classes of N(lambda) at n = 256; THE_REDUCTION calls this side 'the attack half (old target)'",
+    "rel": "same_role",
+    "to": "X.reduction0816.attack"
+   }
+  ],
+  "routes": [
+   {
+    "children": [
+     "X.answers0816.rsd"
+    ],
+    "gap": "the all-words quantifier: that no unstructured word beats the classes",
+    "name": "Theorem B + Theorem 132-A + RSD on syndrome classes",
+    "partial": [
+     "M.semistable"
+    ]
+   },
+   {
+    "gap": "structured side only; a given field still needs RSD",
+    "name": "Theorem 143-A: all but 2^-101.7 of admissible fields",
+    "partial": [
+     "M.mca_almost_all_fields"
+    ]
+   }
+  ],
+  "source": [
+   {
+    "anchor": "**Safety side (`ε_mca(125/256) ≤ ε*`): [RSD] on classes, [OPEN] in full.**",
+    "commit": "65d41199",
+    "date": "2026-08-16",
+    "file": "THE_ANSWERS.md"
+   }
+  ],
+  "statement": "eps_mca(125/256) <= eps*: max_lambda N_3(lambda) <= C(128,65) . 1.0052 = 2^{124.16}, margin 2.85 bits",
+  "tag": "[RSD] on classes, [OPEN] in full"
+ },
+ "X.answers0816.rsd": {
+  "chain": "X.answers0816",
+  "kind": "ASSUMPTION",
+  "label": "[RSD] the stable-lattice conjecture",
+  "links": [
+   {
+    "note": "K3 is a disjunction: the RSD input, or a direct bound on rho_sigma(p minus 0)",
+    "rel": "same_role",
+    "to": "X.parametric0820.K3"
+   },
+   {
+    "note": "the same external conjecture closes THE_REDUCTION's residual",
+    "rel": "same_role",
+    "to": "X.reduction0816.rsd"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "**[RSD]** (conditional on the Regev–Stephens-Davidowitz stable-lattice",
+    "commit": "65d41199",
+    "date": "2026-08-16",
+    "file": "THE_ANSWERS.md"
+   }
+  ],
+  "statement": "Regev-Stephens-Davidowitz: the reverse-Minkowski bound for stable lattices, applicable by Theorem 132-A",
+  "tag": "external conjecture; proved through rank 32 unimodular"
+ },
  "X.beautiful0824.chain": {
   "chain": "X.beautiful0824",
   "kind": "THEOREM",
@@ -1289,6 +1751,206 @@
   "statement": "agreement kappa + a forces a-1 vanishing locator coefficients; gamma is the next one; rung 1 is the attack",
   "tag": "[P]"
  },
+ "X.elementary0813.G": {
+  "chain": "X.elementary0813",
+  "kind": "LEMMA",
+  "label": "Proposition G: the square inherits half the gap",
+  "routes": [
+   {
+    "name": "the next involution is on the square",
+    "unbanked": true
+   }
+  ],
+  "source": [
+   {
+    "anchor": "──G──►",
+    "commit": "a5bce214",
+    "date": "2026-08-13",
+    "file": "notes/PROOFCHAIN_elementary_20260813.md"
+   }
+  ],
+  "statement": "P(x)P(-x) = G(x^2), gap floor(h/2), deg G = deg P; unpaired iterated log2 h times is empty on the strip; even is Theorem A",
+  "tag": "[ELEM]"
+ },
+ "X.elementary0813.T1": {
+  "chain": "X.elementary0813",
+  "kind": "LEMMA",
+  "label": "T1 eps_mca counts gapped divisors",
+  "links": [
+   {
+    "rel": "same_role",
+    "to": "X.complete0907.E0"
+   }
+  ],
+  "routes": [
+   {
+    "name": "DELTA_SANDWICH T1",
+    "unbanked": true
+   }
+  ],
+  "source": [
+   {
+    "anchor": "──T1──►",
+    "commit": "a5bce214",
+    "date": "2026-08-13",
+    "file": "notes/PROOFCHAIN_elementary_20260813.md"
+   }
+  ],
+  "statement": "eps_mca -> #{P | x^n - 1, gap h}",
+  "tag": "[PROVEN]"
+ },
+ "X.elementary0813.U": {
+  "chain": "X.elementary0813",
+  "kind": "LEMMA",
+  "label": "2 unpaired degree is 0 or at least 3",
+  "links": [
+   {
+    "note": "unpaired degree 0 or >= 3 (08-13) / the carry dichotomy u = 0 or u >= a (08-26)",
+    "rel": "same_role",
+    "to": "X.proof0825.pinpay"
+   }
+  ],
+  "routes": [
+   {
+    "name": "Proposition U'",
+    "unbanked": true
+   }
+  ],
+  "source": [
+   {
+    "anchor": "## 2. Unpaired degree is 0 or at least 3  **[ELEM]**",
+    "commit": "a5bce214",
+    "date": "2026-08-13",
+    "file": "notes/PROOFCHAIN_elementary_20260813.md"
+   }
+  ],
+  "statement": "deg P_U = 0 or >= 3; degree 0 recurses on H | y^{n/2} - 1 to the crystal / Theorem A",
+  "tag": "[ELEM]"
+ },
+ "X.elementary0813.bound": {
+  "chain": "X.elementary0813",
+  "kind": "THEOREM",
+  "label": "6 the chain, in one block",
+  "routes": [
+   {
+    "children": [
+     "X.elementary0813.T1",
+     "X.elementary0813.pairs",
+     "X.elementary0813.U",
+     "X.elementary0813.deg3",
+     "X.elementary0813.minimals",
+     "X.elementary0813.G",
+     "X.elementary0813.mixed"
+    ],
+    "name": "T1, gcd, e_1, U', degree 0 / 3, D2, D3, G, U'(G)"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "## 6. The chain, in one block",
+    "commit": "a5bce214",
+    "date": "2026-08-13",
+    "file": "notes/PROOFCHAIN_elementary_20260813.md"
+   }
+  ],
+  "statement": "#{P | x^n - 1, gap h} fits the budget on the strip",
+  "tag": "everything above the last line elementary or fetched"
+ },
+ "X.elementary0813.deg3": {
+  "chain": "X.elementary0813",
+  "kind": "LEMMA",
+  "label": "3 degree 3 is a curve",
+  "routes": [
+   {
+    "name": "Garcia-Voloch / Heath-Brown-Konyagin",
+    "unbanked": true
+   }
+  ],
+  "source": [
+   {
+    "anchor": "## 3. Degree 3 is a curve  **[literature]**",
+    "commit": "a5bce214",
+    "date": "2026-08-13",
+    "file": "notes/PROOFCHAIN_elementary_20260813.md"
+   }
+  ],
+  "statement": "u + v + w = 0 in mu_n^3: O(n^{5/3})",
+  "tag": "[literature] GV/HBK"
+ },
+ "X.elementary0813.minimals": {
+  "chain": "X.elementary0813",
+  "kind": "LEMMA",
+  "label": "4 minimals, then excess",
+  "routes": [
+   {
+    "name": "D2, D3",
+    "unbanked": true
+   }
+  ],
+  "source": [
+   {
+    "anchor": "## 4. Minimals, then excess  **[PROVEN, D2 and D3]**",
+    "commit": "a5bce214",
+    "date": "2026-08-13",
+    "file": "notes/PROOFCHAIN_elementary_20260813.md"
+   }
+  ],
+  "statement": "reduce to minimals (D2); excess O(1) (D3): poly(n)",
+  "tag": "[PROVEN, D2 and D3]"
+ },
+ "X.elementary0813.mixed": {
+  "chain": "X.elementary0813",
+  "kind": "LEMMA",
+  "label": "the last line: mixed at the first 2-collision",
+  "routes": [
+   {
+    "gap": "the |D| = 1 strip",
+    "name": "few chords: Pade, LC(p_k(C)) <= 2|D|"
+   },
+   {
+    "gap": "two large fragments",
+    "name": "many chords"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "## 5. Why the remaining cell is one polynomial identity",
+    "commit": "a5bce214",
+    "date": "2026-08-13",
+    "file": "notes/PROOFCHAIN_elementary_20260813.md"
+   }
+  ],
+  "statement": "few chords: |D| = 1 strip, p_k(C) = -(1 + i^k) d^k with |C| >= h + 1; many chords: two large fragments",
+  "tag": "[OPEN]"
+ },
+ "X.elementary0813.pairs": {
+  "chain": "X.elementary0813",
+  "kind": "LEMMA",
+  "label": "1 factor off pairs",
+  "links": [
+   {
+    "note": "factor off pairs: P = H(x^2) P_U (08-13) / prod(1 - tz) = A(z) B(z^2) (08-26)",
+    "rel": "same_role",
+    "to": "X.proof0825.pinpay"
+   }
+  ],
+  "routes": [
+   {
+    "name": "gcd",
+    "unbanked": true
+   }
+  ],
+  "source": [
+   {
+    "anchor": "## 1. Factor off pairs  **[ELEM]**",
+    "commit": "a5bce214",
+    "date": "2026-08-13",
+    "file": "notes/PROOFCHAIN_elementary_20260813.md"
+   }
+  ],
+  "statement": "P = H(x^2) P_U with gcd(P_U(x), P_U(-x)) = 1; e_1(P_U) = 0",
+  "tag": "[ELEM]"
+ },
  "X.exterior0916.E4": {
   "chain": "X.exterior0916",
   "kind": "LEMMA",
@@ -1840,6 +2502,546 @@
   ],
   "statement": "e_3(T) != 0 for pair-free T, |T| >= 3, h = 2^m >= 4",
   "tag": "[P]"
+ },
+ "X.landing0820.answer": {
+  "chain": "X.landing0820",
+  "kind": "LEMMA",
+  "label": "2 the answer point: rung 2",
+  "links": [
+   {
+    "note": "codim 2 = the answer point",
+    "rel": "same_role",
+    "to": "X.beautiful0824.l3"
+   }
+  ],
+  "routes": [
+   {
+    "discharged_by": [
+     "M.answer_point_rung"
+    ],
+    "name": "linear geometry / tree / spectrum"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "## 2. The answer point [P]",
+    "commit": "c3d7995a",
+    "date": "2026-08-20",
+    "file": "LANDING_DIGITAL.md"
+   }
+  ],
+  "statement": "a line always meets a hyperplane (a = 1, an attack at every rate) and generically misses a codimension-2 subspace; three derivations",
+  "tag": "[P]"
+ },
+ "X.landing0820.census": {
+  "chain": "X.landing0820",
+  "kind": "LEMMA",
+  "label": "8 the census: the target is the crystal",
+  "links": [
+   {
+    "rel": "same_role",
+    "to": "X.beautiful0824.l9"
+   }
+  ],
+  "routes": [
+   {
+    "gap": "the maximum tracks the crystal by measurement (n <= 32), not proof",
+    "name": "ladder and crystal counts + the measured law",
+    "partial": [
+     "M.ladder_count",
+     "M.crystal_count",
+     "K.coding.census_target_is_crystal"
+    ]
+   }
+  ],
+  "source": [
+   {
+    "anchor": "## 8. The census",
+    "commit": "c3d7995a",
+    "date": "2026-08-20",
+    "file": "LANDING_DIGITAL.md"
+   }
+  ],
+  "statement": "dead / pinned / free quarters; the census target is the crystal C(n/2, n/4 - 1), not the ladder (3^{n/4} +- 1)/2; honest margin ~2.4 bits at n = 256",
+  "tag": "[P + M]"
+ },
+ "X.landing0820.digital": {
+  "chain": "X.landing0820",
+  "kind": "LEMMA",
+  "label": "7 the digital theorem: half the pencils vanish",
+  "links": [
+   {
+    "note": "e_j(T) = C(m, j) mod q",
+    "rel": "same_statement",
+    "to": "X.paper0823.digital"
+   }
+  ],
+  "routes": [
+   {
+    "discharged_by": [
+     "M.digit1_law",
+     "K.combinatorics.416A_is_lam_leung"
+    ],
+    "name": "Lucas"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "## 7. The digital theorem [P]",
+    "commit": "c3d7995a",
+    "date": "2026-08-20",
+    "file": "LANDING_DIGITAL.md"
+   }
+  ],
+  "statement": "e_j(T) = C(m,j) mod q; at rate 1/2 the family is empty for every even j",
+  "tag": "[P]"
+ },
+ "X.landing0820.keystone": {
+  "chain": "X.landing0820",
+  "kind": "LEMMA",
+  "label": "10.1 the Keystone (K1), (K2)",
+  "links": [
+   {
+    "note": "the combinatorial residue: the Keystone (08-20) -> the collision law / census (08-23); K.coding.residue_was_renamed_not_eliminated",
+    "rel": "same_role",
+    "to": "X.paper0823.census"
+   },
+   {
+    "note": "NAME CLASH: LANDING's (K1)/(K2) count horizon cell-sets / bound a sign rank; THE_COMPLETE_CHAIN's (K1)/(K2) are the Q-bar and modular keystones",
+    "rel": "same_role",
+    "to": "X.complete0907.K1"
+   }
+  ],
+  "routes": [
+   {
+    "gap": "a Prouhet-Tarry-Escott coincidence in characteristic 2",
+    "name": "blocks 0, 1, 2 of the q-adic expansion",
+    "partial": [
+     "K.coding.keystone_must_be_exact"
+    ],
+    "tried": [
+     "K.coding.lossy_keystone_suffices"
+    ]
+   }
+  ],
+  "source": [
+   {
+    "anchor": "### 10.1 The Keystone — bound `|ℱ_j|` for **odd** `j` [O; domain-only, prime-free]",
+    "commit": "c3d7995a",
+    "date": "2026-08-20",
+    "file": "LANDING_DIGITAL.md"
+   }
+  ],
+  "statement": "bound |F_j| for odd j: (K1) the number of horizon-passing cell-sets, (K2) a lower bound on the sign-rank rho(C); both must be identities",
+  "tag": "[O; domain-only, prime-free]"
+ },
+ "X.landing0820.rigidity": {
+  "chain": "X.landing0820",
+  "kind": "LEMMA",
+  "label": "9 rigidity: the cell-closed injection",
+  "routes": [
+   {
+    "name": "move dictionary, frozen tower, balance identity",
+    "partial": [
+     "K.coding.crystal_classified_unconditionally"
+    ],
+    "unbanked": true
+   }
+  ],
+  "source": [
+   {
+    "anchor": "## 9. Rigidity [P; verified `n = 16`]",
+    "commit": "c3d7995a",
+    "date": "2026-08-20",
+    "file": "LANDING_DIGITAL.md"
+   }
+  ],
+  "statement": "on a cell-closed witness a bad gamma is unique unless CA holds, so cell-closed bad gammas number at most the crystal",
+  "tag": "[P; verified n = 16]"
+ },
+ "X.landing0820.safety": {
+  "chain": "X.landing0820",
+  "kind": "LEMMA",
+  "label": "the safety side at delta*",
+  "routes": [
+   {
+    "children": [
+     "X.landing0820.digital",
+     "X.landing0820.census",
+     "X.landing0820.rigidity",
+     "X.landing0820.keystone",
+     "X.landing0820.tiv"
+    ],
+    "name": "digital theorem + census + rigidity + keystone + field"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "## 10. What is open, digitally",
+    "commit": "c3d7995a",
+    "date": "2026-08-20",
+    "file": "LANDING_DIGITAL.md"
+   }
+  ],
+  "statement": "the bad set of every rung-2 pencil fits eps*|F|",
+  "tag": "what remains"
+ },
+ "X.landing0820.theorem": {
+  "chain": "X.landing0820",
+  "kind": "THEOREM",
+  "label": "the capacity at the answer point",
+  "links": [
+   {
+    "note": "rung 2 on 08-20; on 08-23 rung 2 is put over the allowance at the instance and a* >= 3 (125/256 again)",
+    "rel": "same_role",
+    "to": "X.paper0823.thmB"
+   }
+  ],
+  "routes": [
+   {
+    "children": [
+     "X.landing0820.answer",
+     "X.landing0820.safety"
+    ],
+    "name": "answer point + safety side"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "**The attack side is finished** [P]",
+    "commit": "c3d7995a",
+    "date": "2026-08-20",
+    "file": "LANDING_DIGITAL.md"
+   }
+  ],
+  "statement": "capacity = (n - kappa - 2)/n: attack above, safety at rung 2",
+  "tag": "attack [P]; safety open"
+ },
+ "X.landing0820.tiv": {
+  "chain": "X.landing0820",
+  "kind": "LEMMA",
+  "label": "10.2 the field: TIV(n, p)",
+  "links": [
+   {
+    "note": "cleanness = not-TIV",
+    "rel": "same_statement",
+    "to": "X.paper0823.clean"
+   },
+   {
+    "rel": "same_role",
+    "to": "X.crystalline0911.NP"
+   }
+  ],
+  "routes": [
+   {
+    "gap": "compute it; do not assume it",
+    "name": "decide it for the instance",
+    "partial": [
+     "K.complexity.tiv_in_np",
+     "K.lattice.dichotomy_theorem",
+     "M.accident_is_divisibility"
+    ]
+   }
+  ],
+  "source": [
+   {
+    "anchor": "### 10.2 The field — one NP problem [O; ideal-only]",
+    "commit": "c3d7995a",
+    "date": "2026-08-20",
+    "file": "LANDING_DIGITAL.md"
+   }
+  ],
+  "statement": "does p contain a nonzero {0, +-1} vector of weight <= n/4? cleanness is not-TIV; NP, Ring-SIS-shaped; unconditional above w >= p^{2/d}",
+  "tag": "[O; ideal-only]"
+ },
+ "X.links0814.avg": {
+  "chain": "X.links0814",
+  "kind": "LEMMA",
+  "label": "route (b) the averaging leg",
+  "routes": [
+   {
+    "gap": "'all fields via a finite audit', not one argument",
+    "name": "averaging over primes",
+    "partial": [
+     "M.almost_all_primes_is_per_pencil_at_level_256",
+     "M.prime_averaged_accident_budget"
+    ]
+   }
+  ],
+  "source": [
+   {
+    "anchor": "- **Route (b), almost-all-fields + audits (the proven-machinery route).**",
+    "commit": "26198ceb",
+    "date": "2026-08-14",
+    "file": "notes/PROOF_CHAIN_20260814.md"
+   }
+  ],
+  "statement": "parity + norm mass + Markov: the count for all but finitely many explicitly listed fields, then finite audits",
+  "tag": "components proved at audited cells"
+ },
+ "X.links0814.lemA": {
+  "chain": "X.links0814",
+  "kind": "LEMMA",
+  "label": "link 4 / Lemma A torsion transfer",
+  "routes": [
+   {
+    "gap": "the uniform reduction; generic prize lines have no small-height lift",
+    "name": "Mann / Conway-Jones + Liouville failure set"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "> **LEMMA A (torsion transfer).**",
+    "commit": "26198ceb",
+    "date": "2026-08-14",
+    "file": "notes/PROOF_CHAIN_20260814.md"
+   }
+  ],
+  "statement": "for bounded-height t-sparse differences, the agreement set is <= C(t) cosets of mu_g plus <= E(t) points, for p outside an explicit finite set",
+  "tag": "OPEN LEMMA A"
+ },
+ "X.links0814.lemB": {
+  "chain": "X.links0814",
+  "kind": "LEMMA",
+  "label": "link 6 / Lemma B telescope at a rich rung",
+  "links": [
+   {
+    "note": "the telescope at a rich rung (08-14) / the fold lemma Bad(n, a) = units . Bad(n/2, ceil(a/2)) (08-25)",
+    "rel": "same_role",
+    "to": "X.digital0825.foldlemma"
+   }
+  ],
+  "routes": [
+   {
+    "gap": "the residual comparison",
+    "name": "Cho26 Thm 9.4 (fibre-constant lines) + a k >= 4 list decoder"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "> **LEMMA B (telescope at a rich rung).**",
+    "commit": "26198ceb",
+    "date": "2026-08-14",
+    "file": "notes/PROOF_CHAIN_20260814.md"
+   }
+  ],
+  "statement": "for (n, k) -> (n/2, ceil(k/2)), k >= 4: the descent bijection of coset-witnessed bad slopes holds and the non-coset residual grows by at most a constant",
+  "tag": "OPEN LEMMA B"
+ },
+ "X.links0814.lemC": {
+  "chain": "X.links0814",
+  "kind": "LEMMA",
+  "label": "link 7 / Lemma C residue count",
+  "routes": [
+   {
+    "gap": "not written",
+    "name": "pair-interleaved Johnson double count (Cho26 Thm 9.14 / 10.4)"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "> **LEMMA C (residue count).**",
+    "commit": "26198ceb",
+    "date": "2026-08-14",
+    "file": "notes/PROOF_CHAIN_20260814.md"
+   }
+  ],
+  "statement": "at Johnson-safe agreement, MCA-bad slopes of a line with only aperiodic witnesses number at most C . L_J(a)",
+  "tag": "OPEN LEMMA C"
+ },
+ "X.links0814.link0": {
+  "chain": "X.links0814",
+  "kind": "LEMMA",
+  "label": "link 0 a torsion-coincidence count",
+  "routes": [
+   {
+    "name": "season identity (F)",
+    "unbanked": true
+   }
+  ],
+  "source": [
+   {
+    "anchor": "**Link 0 — the object is a torsion-coincidence count.**",
+    "commit": "26198ceb",
+    "date": "2026-08-14",
+    "file": "notes/PROOF_CHAIN_20260814.md"
+   }
+  ],
+  "statement": "W(M,D) = p^{-D} sum_f prod_c 2cos(2 pi f(z_c) x_c / p): badness is a coincidence of character values at 2-power torsion",
+  "tag": "PROVED, exact identity"
+ },
+ "X.links0814.link1": {
+  "chain": "X.links0814",
+  "kind": "LEMMA",
+  "label": "link 1 characteristic zero classifies",
+  "links": [
+   {
+    "note": "characteristic zero classifies: Lam-Leung",
+    "rel": "same_role",
+    "to": "X.complete0907.C"
+   }
+  ],
+  "routes": [
+   {
+    "discharged_by": [
+     "M.balance_theorem_prime_power_polygon"
+    ],
+    "name": "Lam-Leung at a prime power"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "**Link 1 — structure: characteristic zero classifies the coincidences.**",
+    "commit": "26198ceb",
+    "date": "2026-08-14",
+    "file": "notes/PROOF_CHAIN_20260814.md"
+   }
+  ],
+  "statement": "for M = 2^a the minimal vanishing relations of M-th roots of unity are antipodal pairs, a lattice basis of the vanishing lattice",
+  "tag": "PROVED / CLASSICAL"
+ },
+ "X.links0814.link2": {
+  "chain": "X.links0814",
+  "kind": "LEMMA",
+  "label": "link 2 height polices the reduction",
+  "links": [
+   {
+    "note": "Parseval + AM-GM: the flatness bound on the norm",
+    "rel": "same_method",
+    "to": "X.proof0825.residue"
+   },
+   {
+    "note": "accidents are policed by height: the field half",
+    "rel": "same_role",
+    "to": "X.landing0820.tiv"
+   }
+  ],
+  "routes": [
+   {
+    "discharged_by": [
+     "M.accident_is_divisibility"
+    ],
+    "name": "Parseval + AM-GM"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "**Link 2 — finiteness: height polices the reduction.**",
+    "commit": "26198ceb",
+    "date": "2026-08-14",
+    "file": "notes/PROOF_CHAIN_20260814.md"
+   }
+  ],
+  "statement": "a mod-p-only coincidence is a nonzero algebraic integer bounded archimedeanly; |Norm| <= s^{phi(M)/2} (flatness); finite listed spectra per cell",
+  "tag": "PROVED + verified"
+ },
+ "X.links0814.link3": {
+  "chain": "X.links0814",
+  "kind": "LEMMA",
+  "label": "link 3 counts are quantized",
+  "routes": [
+   {
+    "name": "integrality",
+    "unbanked": true
+   }
+  ],
+  "source": [
+   {
+    "anchor": "**Link 3 — symmetry: the counts are quantized before they are counted.**",
+    "commit": "26198ceb",
+    "date": "2026-08-14",
+    "file": "notes/PROOF_CHAIN_20260814.md"
+   }
+  ],
+  "statement": "the holomorph acts freely on nonzero ideal-cube vectors, so witness families are unions of size-M necklaces",
+  "tag": "PROVED"
+ },
+ "X.links0814.link5": {
+  "chain": "X.links0814",
+  "kind": "LEMMA",
+  "label": "link 5 the tangent layer",
+  "routes": [
+   {
+    "name": "Cho26 Thm 10.1 (external)",
+    "unbanked": true
+   }
+  ],
+  "source": [
+   {
+    "anchor": "**Link 5 — the tangent layer: mutual = correlated up to half the distance.**",
+    "commit": "26198ceb",
+    "date": "2026-08-14",
+    "file": "notes/PROOF_CHAIN_20260814.md"
+   }
+  ],
+  "statement": "below half the distance every MCA-bad slope of a column-close pair is one of <= floor(delta n) tangent ratios, or CA-bad with the same witness",
+  "tag": "PROVED (Cho26 Thm 10.1)"
+ },
+ "X.links0814.link9": {
+  "chain": "X.links0814",
+  "kind": "LEMMA",
+  "label": "link 9 the sandwich",
+  "routes": [
+   {
+    "name": "Cho26 universal cap (external)",
+    "unbanked": true
+   }
+  ],
+  "source": [
+   {
+    "anchor": "**Link 9 — the sandwich.**",
+    "commit": "26198ceb",
+    "date": "2026-08-14",
+    "file": "notes/PROOF_CHAIN_20260814.md"
+   }
+  ],
+  "statement": "Cho26's universal cap gives delta*(2^-128) <= 1 - rho - 2^-9 at every prize field",
+  "tag": "upper side PROVED (external)"
+ },
+ "X.links0814.prize": {
+  "chain": "X.links0814",
+  "kind": "THEOREM",
+  "label": "links 8-9: assembly and the sandwich",
+  "routes": [
+   {
+    "children": [
+     "X.links0814.link0",
+     "X.links0814.link1",
+     "X.links0814.link2",
+     "X.links0814.link3",
+     "X.links0814.lemA",
+     "X.links0814.link5",
+     "X.links0814.lemB",
+     "X.links0814.lemC",
+     "X.links0814.link9"
+    ],
+    "name": "route (a), per field: Lemmas A + B + C (bounded-height families)"
+   },
+   {
+    "children": [
+     "X.links0814.link0",
+     "X.links0814.link1",
+     "X.links0814.link2",
+     "X.links0814.link3",
+     "X.links0814.avg",
+     "X.links0814.link5",
+     "X.links0814.lemB",
+     "X.links0814.lemC",
+     "X.links0814.link9"
+    ],
+    "name": "route (b), almost all fields + finite audits"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "**Link 8 — assembly: the budget closes.**",
+    "commit": "26198ceb",
+    "date": "2026-08-14",
+    "file": "notes/PROOF_CHAIN_20260814.md"
+   }
+  ],
+  "statement": "#bad <= floor(delta n) + base(telescope) + C . L_J per line, so eps_mca <= poly(n)/q, and Cho26's cap pins delta*",
+  "tag": "conditional on links 4, 6, 7"
  },
  "X.master.chain": {
   "chain": "X.master",
@@ -2570,6 +3772,139 @@
   ],
   "statement": "pigeonhole and overlap counting are provably vacuous; the certificate is a unit, so no depth bound can work",
   "tag": "[P]"
+ },
+ "X.parametric0820.K1": {
+  "chain": "X.parametric0820",
+  "kind": "LEMMA",
+  "label": "K1 the excess beyond the descent stratum",
+  "links": [
+   {
+    "note": "the excess beyond the descent stratum",
+    "rel": "same_role",
+    "to": "X.paper0823.census"
+   }
+  ],
+  "routes": [
+   {
+    "gap": "its measure is not bounded",
+    "name": "V.9 gives its exact form"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "K1.  Σ_{t ≥ 2} Ξ_t / Ξ₀",
+    "commit": "5fd59efd",
+    "date": "2026-08-20",
+    "file": "notes/CHAIN_PARAMETRIC.md"
+   }
+  ],
+  "statement": "bound sum_{t >= 2} Xi_t / Xi_0",
+  "tag": "open"
+ },
+ "X.parametric0820.K2": {
+  "chain": "X.parametric0820",
+  "kind": "LEMMA",
+  "label": "K2 the per-stratum weight law",
+  "links": [
+   {
+    "rel": "same_role",
+    "to": "X.beautiful0824.l9"
+   }
+  ],
+  "routes": [
+   {
+    "gap": "a theorem is needed",
+    "name": "measurement"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "K2.  VI.5 as a theorem rather than a measurement.",
+    "commit": "5fd59efd",
+    "date": "2026-08-20",
+    "file": "notes/CHAIN_PARAMETRIC.md"
+   }
+  ],
+  "statement": "W(2t)/W(0) ~ 2^{-2t} as a theorem",
+  "tag": "measured, not proved"
+ },
+ "X.parametric0820.K3": {
+  "chain": "X.parametric0820",
+  "kind": "LEMMA",
+  "label": "K3 the lattice input",
+  "links": [
+   {
+    "note": "a direct bound on rho_sigma(p minus 0)",
+    "rel": "same_statement",
+    "to": "X.reduction0816.residual"
+   }
+  ],
+  "routes": [
+   {
+    "gap": "RSD is an external conjecture",
+    "name": "Banaszczyk on cosets + RSD (reverse Minkowski)",
+    "partial": [
+     "M.semistable"
+    ]
+   }
+  ],
+  "source": [
+   {
+    "anchor": "K3.  VI.9's [RSD] input, or a direct bound on ρ_σ(𝔭∖0).",
+    "commit": "5fd59efd",
+    "date": "2026-08-20",
+    "file": "notes/CHAIN_PARAMETRIC.md"
+   }
+  ],
+  "statement": "VI.9's [RSD] input, or a direct bound on rho_sigma(p minus 0)",
+  "tag": "[RSD]-conditional"
+ },
+ "X.parametric0820.digital": {
+  "chain": "X.parametric0820",
+  "kind": "LEMMA",
+  "label": "Parts I-V (the digital half)",
+  "routes": [
+   {
+    "name": "digital names and empties strata",
+    "unbanked": true
+   }
+  ],
+  "source": [
+   {
+    "anchor": "## Part VII — Status of each item",
+    "commit": "5fd59efd",
+    "date": "2026-08-20",
+    "file": "notes/CHAIN_PARAMETRIC.md"
+   }
+  ],
+  "statement": "unconditional and instance-free; a = 2 derived as the fold's fixed point (V.6-V.7)",
+  "tag": "proved (Part VII)"
+ },
+ "X.parametric0820.soundness": {
+  "chain": "X.parametric0820",
+  "kind": "THEOREM",
+  "label": "VI.3 the budget as a ratio",
+  "routes": [
+   {
+    "children": [
+     "X.parametric0820.digital",
+     "X.parametric0820.K1",
+     "X.parametric0820.K2",
+     "X.parametric0820.K3"
+    ],
+    "name": "Parts I-V + K1 + K2 + K3"
+   }
+  ],
+  "source": [
+   {
+    "anchor": "## Part VI — Accounting",
+    "commit": "5fd59efd",
+    "date": "2026-08-20",
+    "file": "notes/CHAIN_PARAMETRIC.md"
+   }
+  ],
+  "statement": "soundness <=> X + log2(1 + Theta) <= A, Theta = sum_{t >= 1} Xi_t / Xi_0 the excess ratio",
+  "tag": "definitional + open K1-K3"
  },
  "X.proof0825.attack": {
   "chain": "X.proof0825",

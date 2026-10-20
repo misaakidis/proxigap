@@ -28,20 +28,27 @@ Each chain keeps its own steps and words; nothing is normalised. Status is compu
 | `X.proof0825` | 2026-08-25 | `THE_PROOF.md` | delta* = 1 - rho - a*/n two-sided, a* = 2^{s*-1} + 1 = 4097 at n = 2^20 (s* = ceil(log2(c n/A)), c = log2(3)/2) | ✅ `X.proof0825.list`, ⬜ `X.proof0825.menu`, ❌ `X.proof0825.theorem` |
 | `X.beautiful0824` | 2026-08-24 | `THE_BEAUTIFUL_CHAIN.md` | FRI is sound at capacity iff its own fold collapses more than it creates: |Bad| <= sum_t |F^(t)|/fibre(t), a* = max(2, least rung whose census fits) | ⬜ `X.beautiful0824.chain` |
 | `X.paper0823` | 2026-08-23 | `CHAIN_PAPER.md` | Theorem A (attack, unconditional) and Theorem B (safety at the answer point, modulo the census law and cleanness) | ⬜ `X.paper0823.prize` |
+| `X.landing0820` | 2026-08-20 | `LANDING_DIGITAL.md` | delta* = (n - kappa - 2)/n (rung a = 2); the attack side finished; the safety side reduced to the Keystone (K1), (K2) and TIV(n, p) | ⬜ `X.landing0820.theorem` |
+| `X.parametric0820` | 2026-08-20 | `notes/CHAIN_PARAMETRIC.md` | soundness <=> X + log2(1 + Theta) <= A, X = log2 C(h, m/2): Parts I-V unconditional and instance-free; K1-K3 open | ⬜ `X.parametric0820.soundness` |
+| `X.answers0816` | 2026-08-16 | `THE_ANSWERS.md` | at RS[F, mu_256, 128], eps* = 2^-128, p ~ 2^255: delta*_mca = 125/256, delta*_list = 126/256 (m = 1), conditionally | ⬜ `X.answers0816.list`, ⬜ `X.answers0816.list_m`, ⬜ `X.answers0816.mca` |
 | `X.reduction0816` | 2026-08-16 | `THE_REDUCTION.md` | (old target n = 256, delta* = 1 - rho - 2/n) the attack half reduced to one number rho_sigma(p minus 0) <= 6.2147, closed by semistability + the RSD conjecture; the safety half untouched | ⬜ `X.reduction0816.attack`, ⬜ `X.reduction0816.safety` |
+| `X.links0814` | 2026-08-14 | `notes/PROOF_CHAIN_20260814.md` | eps_mca <= poly(n)/q uniformly in q, closing the 128-bit budget with ~83 bits to spare; with Cho26's cap the threshold is pinned in [1 - rho - 2^-7.99, 1 - rho - 2^-9] | ⬜ `X.links0814.prize` |
+| `X.ag0813` | 2026-08-13 | `notes/PROOFCHAIN_ag_20260813.md` | eps(delta) = Theta~(max(L(delta), C(n, (1-delta)n)/p^h)), delta* = min(r_E, delta_rung) at the four rates, modulo Lemma K | ⬜ `X.ag0813.prize` |
+| `X.elementary0813` | 2026-08-13 | `notes/PROOFCHAIN_elementary_20260813.md` | eps_mca = #{P | x^n - 1 squarefree with a gap h}, bounded by polynomial arithmetic; the last line (mixed at the first 2-collision) is the prize's bound side | ⬜ `X.elementary0813.bound` |
 
 ## Clusters — the same statement in several chains
 
 **Cluster 1.**
+- ⬜ `X.beautiful0824.l10` — *10 ONE CERTIFICATE* (2026-08-24; chain says: [decidable]) — the named prime, per-instance by necessity, with the flatness membrane as its boundary
+- ⬜ `X.landing0820.tiv` — *10.2 the field: TIV(n, p)* (2026-08-20; chain says: [O; ideal-only]) — does p contain a nonzero {0, +-1} vector of weight <= n/4? cleanness is not-TIV; NP, Ring-SIS-shaped; unconditional above w >= p^{2/d}
+- ⬜ `X.paper0823.clean` — *62 the accident is one decidable question (cleanness)* (2026-08-23; chain says: [D]; a finite computation) — cleanness at the named prime: a finite per-instance computation (forced per-instance by 63), unconditional above the weight floor (61)
+- ⬜ `X.proof0825.residue` — *open 1: the safety residue* (2026-08-25; chain says: open: a dichotomy, one named prime) — does p divide the norm of a flat-ish ternary vector of weight >= 16 (effectively about 29) at rank 128? MCA holds at delta* unless it does
+
+**Cluster 2.**
 - ⬜ `X.complete0907.bridge` — *the general-line bridge (added by the audit)* (2026-09-07; chain says: open, unowned) — (A) extremality of the coordinate section (retracted on measurement) or (B) a section-free uniform bound
 - ⬜ `X.proof0825.uniform` — *open 3: the uniform bound (general pairs)* (2026-08-25; chain says: open; general extremality retracted R527) — (A) coordinate-section extremality in the deployed regime, or (B) a section-free bound on configurations meeting a-1 independent conditions
 - ⬜ `X.proposal0908.L4` — *L4 propagation* (2026-09-08; chain says: open, untouched) — the fold tower transports piercing between conductors (NS1001 14(b),(e))
 - ⬜ `X.statement0918.rest` — *(K2), propagation, s' != 1, the general-line bridge* (2026-09-18; chain says: open) — the other inputs of the cyclotomic-line route (audit 2026-09-11 (f)); (A) extremality retracted on measurement
-
-**Cluster 2.**
-- ⬜ `X.beautiful0824.l10` — *10 ONE CERTIFICATE* (2026-08-24; chain says: [decidable]) — the named prime, per-instance by necessity, with the flatness membrane as its boundary
-- ⬜ `X.paper0823.clean` — *62 the accident is one decidable question (cleanness)* (2026-08-23; chain says: [D]; a finite computation) — cleanness at the named prime: a finite per-instance computation (forced per-instance by 63), unconditional above the weight floor (61)
-- ⬜ `X.proof0825.residue` — *open 1: the safety residue* (2026-08-25; chain says: open: a dichotomy, one named prime) — does p divide the norm of a flat-ish ternary vector of weight >= 16 (effectively about 29) at rank 128? MCA holds at delta* unless it does
 
 **Cluster 3.**
 - ⬜ `X.closing.L2` — *4.2 (L2) Step B, characteristic zero* (2026-10-18; chain says: [C]<0>) — for carrier lines over a number field, the non-clique exact certificates number at most (K_L - 2.03) C_1 with K_L C_1 + E_F <= B
@@ -79,53 +86,75 @@ Each chain keeps its own steps and words; nothing is normalised. Status is compu
 - ⬜ `X.safetychain0901.safety3` — *0 Safety(3) (mod 4)* (2026-09-01; chain says: mod-4 form open; Z-form proved 09-05) — the triple-sum counts of a pair-free set are never h-periodic mod 4
 
 **Cluster 10.**
+- 📄 `X.ag0813.s4` — *step 4 the unpaired trichotomy (Proposition U)* (2026-08-13; chain says: [ELEM, proved here]) — unpaired size is 0 or at least 3 (not 1 or 2)
+- 📄 `X.elementary0813.U` — *2 unpaired degree is 0 or at least 3* (2026-08-13; chain says: [ELEM]) — deg P_U = 0 or >= 3; degree 0 recurses on H | y^{n/2} - 1 to the crystal / Theorem A
+
+**Cluster 11.**
 - ✅ `X.beautiful0824.l5` — *5 ONE TREE* (2026-08-24; chain says: [P]) — two directions: commit (families) and verify (images); certificates exposed at every level
 - ⬜ `X.digital0825.bisim` — *6 equality is bisimilarity* (2026-08-25; chain says: [P structure]) — two seeds have equal values iff their descents match with equal receipts up to units; collisions are generated by grain x strata re-bookings x adjacent-family moves
 
-**Cluster 11.**
+**Cluster 12.**
 - ⬜ `X.closing.L1` — *4.1 (L1) structure over any field* (2026-10-18; chain says: [C]<any>) — every line over F_r with more than T_1 non-clique bad parameters at rung 8193 is a carrier line (a pull-back of a horizon pencil)
 - ⬜ `X.master.s6` — *step 6 all lines* (2026-09-27; chain says: first half [P]<any> above the count thresholds; second half [C], a reading) — a rich line is a general carrier line, and the sub-period layer of a general horizon pencil is within budget unless the pencil is in an eigenspace of its linear stabiliser
 
-**Cluster 12.**
+**Cluster 13.**
 - ✅ `X.closing.two_term_line` — *2.3 the two-term line* (2026-10-18; chain says: [P]<any>) — the line (e_0, e_4096) at rung 8192 has 3^82 ternary certificates (unions of diameters of the 256-gon), no correlated agreement
 - ✅ `X.y0920.T2b` — *T2b rung two on the quotient* (2026-09-20; chain says: construction [P]<any>, distinctness [P]<0>, <r> open) — at a = 2M the two-term line (e_0, e_M) has the unions of N/2M - 1 diameters of the (n/M)-gon as certificates (the ternary family)
 
-**Cluster 13.**
+**Cluster 14.**
 - ⬜ `X.crystalline0911.NP` — *(NP) the named-prime count (TIV)* (2026-09-11; chain says: quantitative, open for general lines) — p-silent records against the budget; 72 gives 2^75.2 vs 2^126.857 on the coordinate-section family
 - ⬜ `X.general.tiv` — *TIV, quantitative* (2026-09-05; chain says: main term [P as marked]; error term [C]) — the count of p-silent pair-free configurations is within the budget eps*|F| (main term 3^L/p)
 
-**Cluster 14.**
+**Cluster 15.**
 - ✅ `X.digital0825.vacuity` — *10 why nothing cruder could work* (2026-08-25; chain says: [P]) — partitioned geometry, lossless medium, sign-blind residue: the seven vacuity results are one sentence
 - ✅ `X.paper0823.vacuity` — *15, 15' the vacuity theorems* (2026-08-23; chain says: [P]) — pigeonhole and overlap counting are provably vacuous; the certificate is a unit, so no depth bound can work
 
-**Cluster 15.**
+**Cluster 16.**
 - 📄 `X.digital0825.window` — *2 the challenge is a gap-window* (2026-08-25; chain says: [P]) — agreement kappa + a forces a-1 vanishing locator coefficients; gamma is the next one; rung 1 is the attack
 - 📄 `X.proof0825.gap` — *4 step one: a lie is a gapped locator* (2026-08-25; chain says: [P]) — V_T = prod_b D_{U_b}(X^{2^b}); a rung-a failure is e_1 = ... = e_{a-1} = 0 with certificate +-e_a
 
-**Cluster 16.**
+**Cluster 17.**
 - ⬜ `X.exterior0916.middle` — *the middle window (general lines, S2)* (2026-09-16; chain says: [P] sufficiency; [X] exhaustiveness; S2 unowned) — e_{t/2}(T) = 0: three families proved sufficient (antipodal, coset, reflective = (RSC)); exhaustiveness REFUTED at (32, 8): 384 unexplained
 - ⬜ `X.ternary0916.R1` — *R1 the free points (link 5)* (2026-09-16; chain says: residue, untested) — the hole needs the two free parts to cancel; at r = 0 the chain closes outright: this is S2, general lines, a rank question
 
-**Cluster 17.**
+**Cluster 18.**
 - ✅ `X.general.link3` — *link 3 the mass bound* (2026-09-05; chain says: [P]) — an exact zero is small at every conductor: |T| <= C(j) (12 at rung 3; 57, 483, 5581 at rungs 4-6), uniform in h
 - ✅ `X.geometric0905.s1` — *step 1 triple-angle identity and energy* (2026-09-05; chain says: [P] O026 77) — an exact zero has at most twelve points: n <= 2 + 3 sqrt(delta) <= 12
 
-**Cluster 18.**
+**Cluster 19.**
 - ✅ `X.general.zsafety3` — *Z-safety(3)* (2026-09-05; chain says: [P] (O026 79)) — no pair-free T subset Z/2h with |T| >= 3 has e_3(T) = 0 over Z, every h = 2^m
 - ✅ `X.geometric0905.theorem` — *Theorem (Z-safety(3), geometric)* (2026-09-05; chain says: [P]) — e_3(T) != 0 for pair-free T, |T| >= 3, h = 2^m >= 4
 
-**Cluster 19.**
+**Cluster 20.**
+- ✅ `X.landing0820.digital` — *7 the digital theorem: half the pencils vanish* (2026-08-20; chain says: [P]) — e_j(T) = C(m,j) mod q; at rate 1/2 the family is empty for every even j
+- ✅ `X.paper0823.digital` — *23 the digital theorem* (2026-08-23; chain says: [P0]) — e_j(T) = C(m, j) mod q for every T
+
+**Cluster 21.**
 - ❌ `X.octave0911.ceiling` — *the ceiling (K1++)* (2026-09-11; chain says: [M] conjecture) — max_F v(e_j(T)) in [2h, 5h/2 - 6], which with 5h/2 - 6 < 3h gives (K1) at every conductor
 - ⬜ `X.proposal0908.theta1` — *(Theta1) the bounded-depth theorem* (2026-09-08; chain says: conjecture; the proposed proof shape [X] NS1003 74) — 8 does not divide e_j(T) for fold-injective T: depth <= 2 (the 2-power Chebotarev)
 
-**Cluster 20.**
+**Cluster 22.**
 - ⬜ `X.paper0823.menu` — *69 the menu* (2026-08-23; chain says: [O]) — the intermediate-rung attack: at rates below 1/2 every non-dyadic rung in the bracket must be attacked
 - ⬜ `X.proof0825.menu` — *open 4: the menu* (2026-08-25; chain says: open) — a*(rho) per row, the 1/8 instantiation at M = 2048, the intermediate-rung attack at rates below 1/2
+
+**Cluster 23.**
+- ⬜ `X.parametric0820.K3` — *K3 the lattice input* (2026-08-20; chain says: [RSD]-conditional) — VI.9's [RSD] input, or a direct bound on rho_sigma(p minus 0)
+- ⬜ `X.reduction0816.residual` — *the residual is one number* (2026-08-16; chain says: exact restatement) — rho_sigma(p minus 0) <= 6.2147 at q = 0.5052, sigma = 2.1450
 
 ## Cross-chain links
 
 | from | relation | to | note |
 |---|---|---|---|
+| `X.ag0813.lemK` | same_role | `X.elementary0813.mixed` | the corrected last line: the difficulty is large unpaired size, not s <= 3 |
+| `X.ag0813.s0` | same_role | `X.proof0825.bridge` | MCA as a fibre / certificate count |
+| `X.ag0813.s2` | same_role | `X.elementary0813.U` | the degree-0 branch recurses to Theorem A's crystal |
+| `X.ag0813.s4` | same_statement | `X.elementary0813.U` | Proposition U: unpaired size is 0 or >= 3 |
+| `X.answers0816.list` | same_role | `X.proof0825.list` | the list answer one rung above MCA (08-16) / MCA binds and the list follows one condition later (08-26) |
+| `X.answers0816.list_m` | same_role | `X.paper0823.listside` | interleaving degree m >= 2 |
+| `X.answers0816.mca` | same_role | `X.landing0820.theorem` | 125/256 (rung 3) on 08-16; the R331 candidate 126/256; LANDING's rung 2 = 126/256 on 08-20 |
+| `X.answers0816.mca_safety` | same_role | `X.reduction0816.attack` | max over classes of N(lambda) at n = 256; THE_REDUCTION calls this side 'the attack half (old target)' |
+| `X.answers0816.rsd` | same_role | `X.parametric0820.K3` | K3 is a disjunction: the RSD input, or a direct bound on rho_sigma(p minus 0) |
+| `X.answers0816.rsd` | same_role | `X.reduction0816.rsd` | the same external conjecture closes THE_REDUCTION's residual |
 | `X.beautiful0824.l10` | same_statement | `X.paper0823.clean` | the certificate at the named prime |
 | `X.beautiful0824.l3` | same_role | `X.paper0823.thmA` |  |
 | `X.beautiful0824.l4` | same_role | `X.paper0823.digital` |  |
@@ -145,6 +174,9 @@ Each chain keeps its own steps and words; nothing is normalised. Status is compu
 | `X.crystalline0911.NP` | same_statement | `X.general.tiv` | TIV as a count |
 | `X.digital0825.bisim` | same_statement | `X.beautiful0824.l5` | building and verifying are two evaluations of one Bellman recursion |
 | `X.digital0825.vacuity` | same_statement | `X.paper0823.vacuity` |  |
+| `X.elementary0813.T1` | same_role | `X.complete0907.E0` |  |
+| `X.elementary0813.U` | same_role | `X.proof0825.pinpay` | unpaired degree 0 or >= 3 (08-13) / the carry dichotomy u = 0 or u >= a (08-26) |
+| `X.elementary0813.pairs` | same_role | `X.proof0825.pinpay` | factor off pairs: P = H(x^2) P_U (08-13) / prod(1 - tz) = A(z) B(z^2) (08-26) |
 | `X.exterior0916.E4` | same_method | `X.y0920.T1` | descent from a vanishing window to coset unions: the exterior chain's prefix descent and the window theorem |
 | `X.exterior0916.E4` | same_method | `X.ternary0916.link6` | a hole (window of vanishing) forces periodicity |
 | `X.exterior0916.middle` | same_statement | `X.ternary0916.R1` | both name general lines (S2) as the residue the coordinate/star case misses |
@@ -157,8 +189,23 @@ Each chain keeps its own steps and words; nothing is normalised. Status is compu
 | `X.general.zsafety3` | weaker_than | `X.statement0918.K1` | Z-safety(3) is (K1) at rung 3 |
 | `X.geometric0905.s1` | same_statement | `X.general.link3` | the mass bound |
 | `X.geometric0905.theorem` | same_statement | `X.general.zsafety3` | Z-safety(3), proved geometrically: a parallel route |
+| `X.landing0820.answer` | same_role | `X.beautiful0824.l3` | codim 2 = the answer point |
+| `X.landing0820.census` | same_role | `X.beautiful0824.l9` |  |
+| `X.landing0820.digital` | same_statement | `X.paper0823.digital` | e_j(T) = C(m, j) mod q |
+| `X.landing0820.keystone` | same_role | `X.paper0823.census` | the combinatorial residue: the Keystone (08-20) -> the collision law / census (08-23); K.coding.residue_was_renamed_not_eliminated |
+| `X.landing0820.keystone` | same_role | `X.complete0907.K1` | NAME CLASH: LANDING's (K1)/(K2) count horizon cell-sets / bound a sign rank; THE_COMPLETE_CHAIN's (K1)/(K2) are the Q-bar and modular keystones |
+| `X.landing0820.theorem` | same_role | `X.paper0823.thmB` | rung 2 on 08-20; on 08-23 rung 2 is put over the allowance at the instance and a* >= 3 (125/256 again) |
+| `X.landing0820.tiv` | same_statement | `X.paper0823.clean` | cleanness = not-TIV |
+| `X.landing0820.tiv` | same_role | `X.crystalline0911.NP` |  |
+| `X.links0814.lemB` | same_role | `X.digital0825.foldlemma` | the telescope at a rich rung (08-14) / the fold lemma Bad(n, a) = units . Bad(n/2, ceil(a/2)) (08-25) |
+| `X.links0814.link1` | same_role | `X.complete0907.C` | characteristic zero classifies: Lam-Leung |
+| `X.links0814.link2` | same_method | `X.proof0825.residue` | Parseval + AM-GM: the flatness bound on the norm |
+| `X.links0814.link2` | same_role | `X.landing0820.tiv` | accidents are policed by height: the field half |
 | `X.octave0911.K1wall` | weaker_than | `X.complete0907.K1` | (K1) restricted to the wall-pair family |
 | `X.octave0911.ceiling` | same_statement | `X.proposal0908.theta1` | (K1++) depth <= 2 is (Theta1)'s bounded depth in the wall-pair window |
+| `X.parametric0820.K1` | same_role | `X.paper0823.census` | the excess beyond the descent stratum |
+| `X.parametric0820.K2` | same_role | `X.beautiful0824.l9` |  |
+| `X.parametric0820.K3` | same_statement | `X.reduction0816.residual` | a direct bound on rho_sigma(p minus 0) |
 | `X.proof0825.attack` | same_role | `X.closing.attack` | two monomials in August; the two-term line in October |
 | `X.proof0825.attack` | same_role | `X.paper0823.thmA` |  |
 | `X.proof0825.bridge` | same_statement | `X.complete0907.E0` | the MCA error is exactly the certificate census over |F| (per line; (E0) takes the max) |
@@ -916,6 +963,116 @@ Each chain keeps its own steps and words; nothing is normalised. Status is compu
       the universal half for every word and every interleaving degree
       - route ⬜ *the same law with more windows (items 29, 33)*: gap: open
 
+### `X.landing0820` — LANDING_DIGITAL: the capacity of smooth domains, in its fundamental form (2026-08-20)
+
+*Target:* delta* = (n - kappa - 2)/n (rung a = 2); the attack side finished; the safety side reduced to the Keystone (K1), (K2) and TIV(n, p)  
+*File:* `LANDING_DIGITAL.md`  
+*Note:* a re-founding document; omits dissolved machinery on purpose. Its own 11: safety at rung 2 is false at n = 512, so the answer is scoped below the rung-2 ceiling n ~ 323 (K.coding.deployed_n_is_above_the_rung2_ceiling)
+
+- ⬜ **the capacity at the answer point** `X.landing0820.theorem` — chain: *attack [P]; safety open*
+  capacity = (n - kappa - 2)/n: attack above, safety at rung 2
+  - route ⬜ *answer point + safety side*
+    - ✅ **2 the answer point: rung 2** `X.landing0820.answer` — chain: *[P]*
+      a line always meets a hyperplane (a = 1, an attack at every rate) and generically misses a codimension-2 subspace; three derivations
+      - route ✅ *linear geometry / tree / spectrum*: proved by `M.answer_point_rung` (PROVED/LIVE)
+      - ↔ same_role `X.beautiful0824.l3` — codim 2 = the answer point
+    - ⬜ **the safety side at delta*** `X.landing0820.safety` — chain: *what remains*
+      the bad set of every rung-2 pencil fits eps*|F|
+      - route ⬜ *digital theorem + census + rigidity + keystone + field*
+        - ✅ **7 the digital theorem: half the pencils vanish** `X.landing0820.digital` — chain: *[P]*
+          e_j(T) = C(m,j) mod q; at rate 1/2 the family is empty for every even j
+          - route ✅ *Lucas*: proved by `M.digit1_law` (PROVED/LIVE), `K.combinatorics.416A_is_lam_leung` (PROVED/LIVE)
+          - ↔ same_statement `X.paper0823.digital` — e_j(T) = C(m, j) mod q
+        - ⬜ **8 the census: the target is the crystal** `X.landing0820.census` — chain: *[P + M]*
+          dead / pinned / free quarters; the census target is the crystal C(n/2, n/4 - 1), not the ladder (3^{n/4} +- 1)/2; honest margin ~2.4 bits at n = 256
+          - route ⬜ *ladder and crystal counts + the measured law*: partial: `M.ladder_count` (PROVED/LIVE), `M.crystal_count` (PROVED/LIVE), `K.coding.census_target_is_crystal` (MEASURED/LIVE); gap: the maximum tracks the crystal by measurement (n <= 32), not proof
+          - ↔ same_role `X.beautiful0824.l9`
+        - 📄 **9 rigidity: the cell-closed injection** `X.landing0820.rigidity` — chain: *[P; verified n = 16]*
+          on a cell-closed witness a bad gamma is unique unless CA holds, so cell-closed bad gammas number at most the crystal
+          - route 📄 *move dictionary, frozen tower, balance identity*: partial: `K.coding.crystal_classified_unconditionally` (PROVED/LIVE)
+        - ⬜ **10.1 the Keystone (K1), (K2)** `X.landing0820.keystone` — chain: *[O; domain-only, prime-free]*
+          bound |F_j| for odd j: (K1) the number of horizon-passing cell-sets, (K2) a lower bound on the sign-rank rho(C); both must be identities
+          - route ⬜ *blocks 0, 1, 2 of the q-adic expansion*: partial: `K.coding.keystone_must_be_exact` (DERIV/LIVE); gap: a Prouhet-Tarry-Escott coincidence in characteristic 2; tried: `K.coding.lossy_keystone_suffices` (DERIV/SUPERSEDED)
+          - ↔ same_role `X.paper0823.census` — the combinatorial residue: the Keystone (08-20) -> the collision law / census (08-23); K.coding.residue_was_renamed_not_eliminated
+          - ↔ same_role `X.complete0907.K1` — NAME CLASH: LANDING's (K1)/(K2) count horizon cell-sets / bound a sign rank; THE_COMPLETE_CHAIN's (K1)/(K2) are the Q-bar and modular keystones
+        - ⬜ **10.2 the field: TIV(n, p)** `X.landing0820.tiv` — chain: *[O; ideal-only]*
+          does p contain a nonzero {0, +-1} vector of weight <= n/4? cleanness is not-TIV; NP, Ring-SIS-shaped; unconditional above w >= p^{2/d}
+          - route ⬜ *decide it for the instance*: partial: `K.complexity.tiv_in_np` (PROVED/LIVE), `K.lattice.dichotomy_theorem` (DERIV/LIVE), `M.accident_is_divisibility` (PROVED/LIVE); gap: compute it; do not assume it
+          - ↔ same_statement `X.paper0823.clean` — cleanness = not-TIV
+          - ↔ same_role `X.crystalline0911.NP`
+  - ↔ same_role `X.paper0823.thmB` — rung 2 on 08-20; on 08-23 rung 2 is put over the allowance at the instance and a* >= 3 (125/256 again)
+
+### `X.parametric0820` — The proof chain, parametrized (2026-08-20)
+
+*Target:* soundness <=> X + log2(1 + Theta) <= A, X = log2 C(h, m/2): Parts I-V unconditional and instance-free; K1-K3 open  
+*File:* `notes/CHAIN_PARAMETRIC.md`  
+*Note:* SUPERSEDED the same day by CHAIN.md ('do not quote this file forward'); known errors in II.2 and II.6 corrected there (CHAIN B9, B8)
+
+- ⬜ **VI.3 the budget as a ratio** `X.parametric0820.soundness` — chain: *definitional + open K1-K3*
+  soundness <=> X + log2(1 + Theta) <= A, Theta = sum_{t >= 1} Xi_t / Xi_0 the excess ratio
+  - route ⬜ *Parts I-V + K1 + K2 + K3*
+    - 📄 **Parts I-V (the digital half)** `X.parametric0820.digital` — chain: *proved (Part VII)*
+      unconditional and instance-free; a = 2 derived as the fold's fixed point (V.6-V.7)
+      - route 📄 *digital names and empties strata*
+    - ⬜ **K1 the excess beyond the descent stratum** `X.parametric0820.K1` — chain: *open*
+      bound sum_{t >= 2} Xi_t / Xi_0
+      - route ⬜ *V.9 gives its exact form*: gap: its measure is not bounded
+      - ↔ same_role `X.paper0823.census` — the excess beyond the descent stratum
+    - ⬜ **K2 the per-stratum weight law** `X.parametric0820.K2` — chain: *measured, not proved*
+      W(2t)/W(0) ~ 2^{-2t} as a theorem
+      - route ⬜ *measurement*: gap: a theorem is needed
+      - ↔ same_role `X.beautiful0824.l9`
+    - ⬜ **K3 the lattice input** `X.parametric0820.K3` — chain: *[RSD]-conditional*
+      VI.9's [RSD] input, or a direct bound on rho_sigma(p minus 0)
+      - route ⬜ *Banaszczyk on cosets + RSD (reverse Minkowski)*: partial: `M.semistable` (PROVED/LIVE); gap: RSD is an external conjecture
+      - ↔ same_statement `X.reduction0816.residual` — a direct bound on rho_sigma(p minus 0)
+
+### `X.answers0816` — THE ANSWERS: the programme's answers to the two Grand Challenges (2026-08-16)
+
+*Target:* at RS[F, mu_256, 128], eps* = 2^-128, p ~ 2^255: delta*_mca = 125/256, delta*_list = 126/256 (m = 1), conditionally  
+*File:* `THE_ANSWERS.md`  
+*Note:* companion to THE_REDUCTION. Audit R331 (08-19), in the file: the MCA attack-side tag does not survive [ABF26] Def 4.3; candidate correction delta*_mca = 126/256 = delta*_list. R217 (08-17) compresses both answers to two gates (G1), (G2)
+
+- ⬜ **2 the Grand List answer (m = 1): 126/256** `X.answers0816.list` — chain: *conditional*
+  delta*_list = 126/256, one rung above the MCA answer
+  - route ⬜ *attack above + safety at 126/256*
+    - 📄 **list attack side** `X.answers0816.list_attack` — chain: *[PROVED]*
+      the word x^{n-1} + x^k has 2^{243.66} distinct codewords at agreement 129
+      - route 📄 *R125's family*
+    - ⬜ **list safety side** `X.answers0816.list_safety` — chain: *[RSD] structured, [OPEN] in full*
+      |Lambda(C, 126/256)| <= 2^127: a list element needs two pinned symmetric conditions, ~2^61 under RSD, ~66 bits of margin
+      - route ⬜ *two-pinned classes (Theorems A/B two-level, R140-141) + RSD*: gap: all words open
+        - 🟪 **[RSD] the stable-lattice conjecture** `X.answers0816.rsd` — chain: *external conjecture; proved through rank 32 unimodular*
+          Regev-Stephens-Davidowitz: the reverse-Minkowski bound for stable lattices, applicable by Theorem 132-A
+          - ↔ same_role `X.parametric0820.K3` — K3 is a disjunction: the RSD input, or a direct bound on rho_sigma(p minus 0)
+          - ↔ same_role `X.reduction0816.rsd` — the same external conjecture closes THE_REDUCTION's residual
+  - ↔ same_role `X.proof0825.list` — the list answer one rung above MCA (08-16) / MCA binds and the list follows one condition later (08-26)
+- ⬜ **the list answer for constant m >= 2** `X.answers0816.list_m` — chain: *[OPEN]*
+  conjecturally the same 126/256
+  - route ⬜ *fold embedding (a,b) -> a(x^2) + x b(x^2) + [GGR11] Lemma 2.10*: gap: R331: GGR11 evidence provably insufficient at the prize point
+  - ↔ same_role `X.paper0823.listside` — interleaving degree m >= 2
+- ⬜ **1 the Grand MCA answer: 125/256** `X.answers0816.mca` — chain: *conditional; attack tag withdrawn by R331*
+  delta*_mca = 125/256 = 0.48828125 (rung 3 at n = 256)
+  - route ⬜ *attack above + safety at 125/256*
+    - ⬜ **MCA attack side** `X.answers0816.mca_attack` — chain: *'essentially PROVED' -- withdrawn by the R331 audit*
+      delta > 125/256 => eps_mca > eps*: the t = 2 ladder family, 2^{251.66} size-129 sets sharing a syndrome
+      - route ⬜ *the C.5/C.7 ladder family at t = 2*: gap: R331: under [ABF26] Def 4.3 each agreement set certifies at most one gamma for one fixed pair; the family attacks 127/256, not 126/256 (R333: eps_mca(127/256) >= 2^-12.38 unconditionally)
+    - ⬜ **MCA safety side** `X.answers0816.mca_safety` — chain: *[RSD] on classes, [OPEN] in full*
+      eps_mca(125/256) <= eps*: max_lambda N_3(lambda) <= C(128,65) . 1.0052 = 2^{124.16}, margin 2.85 bits
+      - route ⬜ *Theorem B + Theorem 132-A + RSD on syndrome classes*: partial: `M.semistable` (PROVED/LIVE); gap: the all-words quantifier: that no unstructured word beats the classes
+        - 🟪 **[RSD] the stable-lattice conjecture** `X.answers0816.rsd` — chain: *external conjecture; proved through rank 32 unimodular* *(see above)*
+      - route ⬜ *Theorem 143-A: all but 2^-101.7 of admissible fields*: partial: `M.mca_almost_all_fields` (PROVED/LIVE); gap: structured side only; a given field still needs RSD
+      - ↔ same_role `X.reduction0816.attack` — max over classes of N(lambda) at n = 256; THE_REDUCTION calls this side 'the attack half (old target)'
+  - route ⬜ *(G1) + (G2) (R217)*
+    - ⬜ **(G1) the concentration gate** `X.answers0816.g1` — chain: *open; N_16 <= 2^{105.2} proved*
+      no nonzero coset of the crystal band contains 2^68-grade divisors (N_16 <= 2^68)
+      - route ⬜ *refined packing (R226-C), N_16 <= 2^{105.2} proved, unbanked*: gap: about 37 bits wide on the resonant stratum
+    - ⬜ **(G2) the unit-theta evaluation** `X.answers0816.g2` — chain: *open*
+      the log-unit-lattice theta at t' = 4.6 is below log 7.18 at its Hecke point (given field / uniform)
+      - route ⬜ *(G2-given): finite certification*: gap: not run
+      - route ⬜ *(G2-uniform)*: gap: at R211's knife edge (1.93 vs 1.97)
+  - ↔ same_role `X.landing0820.theorem` — 125/256 (rung 3) on 08-16; the R331 candidate 126/256; LANDING's rung 2 = 126/256 on 08-20
+
 ### `X.reduction0816` — THE REDUCTION: from the Proximity Prize to a single lattice theta inequality (2026-08-16)
 
 *Target:* (old target n = 256, delta* = 1 - rho - 2/n) the attack half reduced to one number rho_sigma(p minus 0) <= 6.2147, closed by semistability + the RSD conjecture; the safety half untouched  
@@ -949,10 +1106,151 @@ Each chain keeps its own steps and words; nothing is normalised. Status is compu
   no theorem above 1 - sqrt(rho); safety is a max-to-mean bound, 2^{385.37} at rung 2
   - route ⬜ *a past-Johnson list bound for smooth domains*: gap: R125's incidence criterion is an upper bound attained on the code: closed unless w not in C is imposed
 
+### `X.links0814` — THE PROOF CHAIN: the elegant route to the prize, link by link (nine links) (2026-08-14)
+
+*Target:* eps_mca <= poly(n)/q uniformly in q, closing the 128-bit budget with ~83 bits to spare; with Cho26's cap the threshold is pinned in [1 - rho - 2^-7.99, 1 - rho - 2^-9]  
+*File:* `notes/PROOF_CHAIN_20260814.md`  
+*Note:* the master architecture of 08-14: three open lemmas A, B, C. The later corpus finds the census at the answer point is an exactly realised exponential count (K.coding.the_census_is_tight_not_a_bound; ~2^124 at level 256), so a poly(n) budget cannot hold there
+
+- ⬜ **links 8-9: assembly and the sandwich** `X.links0814.prize` — chain: *conditional on links 4, 6, 7*
+  #bad <= floor(delta n) + base(telescope) + C . L_J per line, so eps_mca <= poly(n)/q, and Cho26's cap pins delta*
+  - route ⬜ *route (a), per field: Lemmas A + B + C (bounded-height families)*
+    - 📄 **link 0 a torsion-coincidence count** `X.links0814.link0` — chain: *PROVED, exact identity*
+      W(M,D) = p^{-D} sum_f prod_c 2cos(2 pi f(z_c) x_c / p): badness is a coincidence of character values at 2-power torsion
+      - route 📄 *season identity (F)*
+    - ✅ **link 1 characteristic zero classifies** `X.links0814.link1` — chain: *PROVED / CLASSICAL*
+      for M = 2^a the minimal vanishing relations of M-th roots of unity are antipodal pairs, a lattice basis of the vanishing lattice
+      - route ✅ *Lam-Leung at a prime power*: proved by `M.balance_theorem_prime_power_polygon` (PROVED/LIVE)
+      - ↔ same_role `X.complete0907.C` — characteristic zero classifies: Lam-Leung
+    - ✅ **link 2 height polices the reduction** `X.links0814.link2` — chain: *PROVED + verified*
+      a mod-p-only coincidence is a nonzero algebraic integer bounded archimedeanly; |Norm| <= s^{phi(M)/2} (flatness); finite listed spectra per cell
+      - route ✅ *Parseval + AM-GM*: proved by `M.accident_is_divisibility` (PROVED/LIVE)
+      - ↔ same_method `X.proof0825.residue` — Parseval + AM-GM: the flatness bound on the norm
+      - ↔ same_role `X.landing0820.tiv` — accidents are policed by height: the field half
+    - 📄 **link 3 counts are quantized** `X.links0814.link3` — chain: *PROVED*
+      the holomorph acts freely on nonzero ideal-cube vectors, so witness families are unions of size-M necklaces
+      - route 📄 *integrality*
+    - ⬜ **link 4 / Lemma A torsion transfer** `X.links0814.lemA` — chain: *OPEN LEMMA A*
+      for bounded-height t-sparse differences, the agreement set is <= C(t) cosets of mu_g plus <= E(t) points, for p outside an explicit finite set
+      - route ⬜ *Mann / Conway-Jones + Liouville failure set*: gap: the uniform reduction; generic prize lines have no small-height lift
+    - 📄 **link 5 the tangent layer** `X.links0814.link5` — chain: *PROVED (Cho26 Thm 10.1)*
+      below half the distance every MCA-bad slope of a column-close pair is one of <= floor(delta n) tangent ratios, or CA-bad with the same witness
+      - route 📄 *Cho26 Thm 10.1 (external)*
+    - ⬜ **link 6 / Lemma B telescope at a rich rung** `X.links0814.lemB` — chain: *OPEN LEMMA B*
+      for (n, k) -> (n/2, ceil(k/2)), k >= 4: the descent bijection of coset-witnessed bad slopes holds and the non-coset residual grows by at most a constant
+      - route ⬜ *Cho26 Thm 9.4 (fibre-constant lines) + a k >= 4 list decoder*: gap: the residual comparison
+      - ↔ same_role `X.digital0825.foldlemma` — the telescope at a rich rung (08-14) / the fold lemma Bad(n, a) = units . Bad(n/2, ceil(a/2)) (08-25)
+    - ⬜ **link 7 / Lemma C residue count** `X.links0814.lemC` — chain: *OPEN LEMMA C*
+      at Johnson-safe agreement, MCA-bad slopes of a line with only aperiodic witnesses number at most C . L_J(a)
+      - route ⬜ *pair-interleaved Johnson double count (Cho26 Thm 9.14 / 10.4)*: gap: not written
+    - 📄 **link 9 the sandwich** `X.links0814.link9` — chain: *upper side PROVED (external)*
+      Cho26's universal cap gives delta*(2^-128) <= 1 - rho - 2^-9 at every prize field
+      - route 📄 *Cho26 universal cap (external)*
+  - route ⬜ *route (b), almost all fields + finite audits*
+    - 📄 **link 0 a torsion-coincidence count** `X.links0814.link0` — chain: *PROVED, exact identity* *(see above)*
+    - ✅ **link 1 characteristic zero classifies** `X.links0814.link1` — chain: *PROVED / CLASSICAL* *(see above)*
+    - ✅ **link 2 height polices the reduction** `X.links0814.link2` — chain: *PROVED + verified* *(see above)*
+    - 📄 **link 3 counts are quantized** `X.links0814.link3` — chain: *PROVED* *(see above)*
+    - ⬜ **route (b) the averaging leg** `X.links0814.avg` — chain: *components proved at audited cells*
+      parity + norm mass + Markov: the count for all but finitely many explicitly listed fields, then finite audits
+      - route ⬜ *averaging over primes*: partial: `M.almost_all_primes_is_per_pencil_at_level_256` (PROVED/LIVE), `M.prime_averaged_accident_budget` (PROVED/LIVE); gap: 'all fields via a finite audit', not one argument
+    - 📄 **link 5 the tangent layer** `X.links0814.link5` — chain: *PROVED (Cho26 Thm 10.1)* *(see above)*
+    - ⬜ **link 6 / Lemma B telescope at a rich rung** `X.links0814.lemB` — chain: *OPEN LEMMA B* *(see above)*
+    - ⬜ **link 7 / Lemma C residue count** `X.links0814.lemC` — chain: *OPEN LEMMA C* *(see above)*
+    - 📄 **link 9 the sandwich** `X.links0814.link9` — chain: *upper side PROVED (external)* *(see above)*
+
+### `X.ag0813` — AN ALGEBRAIC-GEOMETRY PROOF CHAIN (2026-08-13)
+
+*Target:* eps(delta) = Theta~(max(L(delta), C(n, (1-delta)n)/p^h)), delta* = min(r_E, delta_rung) at the four rates, modulo Lemma K  
+*File:* `notes/PROOFCHAIN_ag_20260813.md`  
+*Note:* same-day review: Lemma K puts the difficulty in the wrong case (small unpaired size is easy; the strip is large unpaired size); steps 0-4 and Proposition U survive; corrected chain: PROOFCHAIN_elementary_20260813
+
+- ⬜ **step 8 assembly** `X.ag0813.prize` — chain: *the prize, modulo Lemma K*
+  given Lemma K: N = N_cryst + N_res, N_cryst = C(n/M, j/M), N_res << n^C on the strip; eps <= poly(n) N; two-sided
+  - route ⬜ *steps 0-7*
+    - 📄 **step 0 MCA is a fibre count** `X.ag0813.s0` — chain: *[PROVEN]*
+      gamma is MCA-bad iff some agreement set of size >= (1-delta)n carries f1 + gamma f2 but not the pair
+      - route 📄 *definition unfolded*
+      - ↔ same_role `X.proof0825.bridge` — MCA as a fibre / certificate count
+    - 📄 **step 1 Vieta: the gap is a linear subspace** `X.ag0813.s1` — chain: *[ID, derived]*
+      N = #(L_h cap Z_n)
+      - route 📄 *Vieta*
+    - 📄 **step 2 characteristic 0: the intersection is the crystal** `X.ag0813.s2` — chain: *[PROVEN]*
+      Theorem A: N_cryst = C(n/M, j/M)
+      - route 📄 *Theorem A (STEP_char0_rigidity)*: partial: `M.crystal_count` (PROVED/LIVE)
+      - ↔ same_role `X.elementary0813.U` — the degree-0 branch recurses to Theorem A's crystal
+    - 📄 **step 4 the unpaired trichotomy (Proposition U)** `X.ag0813.s4` — chain: *[ELEM, proved here]*
+      unpaired size is 0 or at least 3 (not 1 or 2)
+      - route 📄 *Proposition U*
+      - ↔ same_statement `X.elementary0813.U` — Proposition U: unpaired size is 0 or >= 3
+    - ⬜ **steps 5-6 complete intersection, reduction to a curve** `X.ag0813.s6` — chain: *[derived; bound not yet]*
+      the residual scheme is a complete intersection on the unpaired torus; slicing gives n^{s-4/3}
+      - route ⬜ *Garcia-Voloch on slices*: gap: the slice bound does not sum over s
+    - ⬜ **step 7 Lemma K (Kummer descent of unpaired size)** `X.ag0813.lemK` — chain: *[OPEN] -- withdrawn as the wrong target the same day*
+      every residual point has unpaired size s_l <= 3 at some level l with 2^l <= h and n/2^l <= p^{3/4}
+      - route ⬜ *Kummer descent*: gap: review 08-13: a configuration not a union of pairs keeps unpaired size a positive fraction of n after a typical fold; the strip is the large-s residual
+      - ↔ same_role `X.elementary0813.mixed` — the corrected last line: the difficulty is large unpaired size, not s <= 3
+
+### `X.elementary0813` — THE ELEMENTARY CHAIN: lacunary cyclotomic divisors (2026-08-13)
+
+*Target:* eps_mca = #{P | x^n - 1 squarefree with a gap h}, bounded by polynomial arithmetic; the last line (mixed at the first 2-collision) is the prize's bound side  
+*File:* `notes/PROOFCHAIN_elementary_20260813.md`  
+*Note:* the review of PROOFCHAIN_ag the same day, with the difficulty moved to large unpaired size
+
+- ⬜ **6 the chain, in one block** `X.elementary0813.bound` — chain: *everything above the last line elementary or fetched*
+  #{P | x^n - 1, gap h} fits the budget on the strip
+  - route ⬜ *T1, gcd, e_1, U', degree 0 / 3, D2, D3, G, U'(G)*
+    - 📄 **T1 eps_mca counts gapped divisors** `X.elementary0813.T1` — chain: *[PROVEN]*
+      eps_mca -> #{P | x^n - 1, gap h}
+      - route 📄 *DELTA_SANDWICH T1*
+      - ↔ same_role `X.complete0907.E0`
+    - 📄 **1 factor off pairs** `X.elementary0813.pairs` — chain: *[ELEM]*
+      P = H(x^2) P_U with gcd(P_U(x), P_U(-x)) = 1; e_1(P_U) = 0
+      - route 📄 *gcd*
+      - ↔ same_role `X.proof0825.pinpay` — factor off pairs: P = H(x^2) P_U (08-13) / prod(1 - tz) = A(z) B(z^2) (08-26)
+    - 📄 **2 unpaired degree is 0 or at least 3** `X.elementary0813.U` — chain: *[ELEM]*
+      deg P_U = 0 or >= 3; degree 0 recurses on H | y^{n/2} - 1 to the crystal / Theorem A
+      - route 📄 *Proposition U'*
+      - ↔ same_role `X.proof0825.pinpay` — unpaired degree 0 or >= 3 (08-13) / the carry dichotomy u = 0 or u >= a (08-26)
+    - 📄 **3 degree 3 is a curve** `X.elementary0813.deg3` — chain: *[literature] GV/HBK*
+      u + v + w = 0 in mu_n^3: O(n^{5/3})
+      - route 📄 *Garcia-Voloch / Heath-Brown-Konyagin*
+    - 📄 **4 minimals, then excess** `X.elementary0813.minimals` — chain: *[PROVEN, D2 and D3]*
+      reduce to minimals (D2); excess O(1) (D3): poly(n)
+      - route 📄 *D2, D3*
+    - 📄 **Proposition G: the square inherits half the gap** `X.elementary0813.G` — chain: *[ELEM]*
+      P(x)P(-x) = G(x^2), gap floor(h/2), deg G = deg P; unpaired iterated log2 h times is empty on the strip; even is Theorem A
+      - route 📄 *the next involution is on the square*
+    - ⬜ **the last line: mixed at the first 2-collision** `X.elementary0813.mixed` — chain: *[OPEN]*
+      few chords: |D| = 1 strip, p_k(C) = -(1 + i^k) d^k with |C| >= h + 1; many chords: two large fragments
+      - route ⬜ *few chords: Pade, LC(p_k(C)) <= 2|D|*: gap: the |D| = 1 strip
+      - route ⬜ *many chords*: gap: two large fragments
+
 ## Diagram
 
 ```mermaid
 flowchart TD
+  subgraph X_ag0813["X.ag0813 (2026-08-13)"]
+    X_ag0813_lemK["⬜ step 7 Lemma K (Kummer descent of unpaired size)"]
+    X_ag0813_prize["⬜ step 8 assembly"]
+    X_ag0813_s0["📄 step 0 MCA is a fibre count"]
+    X_ag0813_s1["📄 step 1 Vieta: the gap is a linear subspace"]
+    X_ag0813_s2["📄 step 2 characteristic 0: the intersection is the crystal"]
+    X_ag0813_s4["📄 step 4 the unpaired trichotomy (Proposition U)"]
+    X_ag0813_s6["⬜ steps 5-6 complete intersection, reduction to a curve"]
+  end
+  subgraph X_answers0816["X.answers0816 (2026-08-16)"]
+    X_answers0816_g1["⬜ (G1) the concentration gate"]
+    X_answers0816_g2["⬜ (G2) the unit-theta evaluation"]
+    X_answers0816_list["⬜ 2 the Grand List answer (m = 1): 126/256"]
+    X_answers0816_list_attack["📄 list attack side"]
+    X_answers0816_list_m["⬜ the list answer for constant m >= 2"]
+    X_answers0816_list_safety["⬜ list safety side"]
+    X_answers0816_mca["⬜ 1 the Grand MCA answer: 125/256"]
+    X_answers0816_mca_attack["⬜ MCA attack side"]
+    X_answers0816_mca_safety["⬜ MCA safety side"]
+    X_answers0816_rsd["🟪 [RSD] the stable-lattice conjecture"]
+  end
   subgraph X_beautiful0824["X.beautiful0824 (2026-08-24)"]
     X_beautiful0824_chain["⬜ 5 the chain, in ten lines"]
     X_beautiful0824_l1["📄 1 ONE LEMMA"]
@@ -1007,6 +1305,16 @@ flowchart TD
     X_digital0825_vacuity["✅ 10 why nothing cruder could work"]
     X_digital0825_window["📄 2 the challenge is a gap-window"]
   end
+  subgraph X_elementary0813["X.elementary0813 (2026-08-13)"]
+    X_elementary0813_G["📄 Proposition G: the square inherits half the gap"]
+    X_elementary0813_T1["📄 T1 eps_mca counts gapped divisors"]
+    X_elementary0813_U["📄 2 unpaired degree is 0 or at least 3"]
+    X_elementary0813_bound["⬜ 6 the chain, in one block"]
+    X_elementary0813_deg3["📄 3 degree 3 is a curve"]
+    X_elementary0813_minimals["📄 4 minimals, then excess"]
+    X_elementary0813_mixed["⬜ the last line: mixed at the first 2-collision"]
+    X_elementary0813_pairs["📄 1 factor off pairs"]
+  end
   subgraph X_exterior0916["X.exterior0916 (2026-09-16)"]
     X_exterior0916_E4["📄 E4 the descent theorem"]
     X_exterior0916_E6["📄 E6 the rate-1/2 census theorem"]
@@ -1030,6 +1338,29 @@ flowchart TD
     X_geometric0905_s3["✅ step 3 count the sides"]
     X_geometric0905_s5["📄 step 5 lengths (Pell)"]
     X_geometric0905_theorem["✅ Theorem (Z-safety(3), geometric)"]
+  end
+  subgraph X_landing0820["X.landing0820 (2026-08-20)"]
+    X_landing0820_answer["✅ 2 the answer point: rung 2"]
+    X_landing0820_census["⬜ 8 the census: the target is the crystal"]
+    X_landing0820_digital["✅ 7 the digital theorem: half the pencils vanish"]
+    X_landing0820_keystone["⬜ 10.1 the Keystone (K1), (K2)"]
+    X_landing0820_rigidity["📄 9 rigidity: the cell-closed injection"]
+    X_landing0820_safety["⬜ the safety side at delta*"]
+    X_landing0820_theorem["⬜ the capacity at the answer point"]
+    X_landing0820_tiv["⬜ 10.2 the field: TIV(n, p)"]
+  end
+  subgraph X_links0814["X.links0814 (2026-08-14)"]
+    X_links0814_avg["⬜ route (b) the averaging leg"]
+    X_links0814_lemA["⬜ link 4 / Lemma A torsion transfer"]
+    X_links0814_lemB["⬜ link 6 / Lemma B telescope at a rich rung"]
+    X_links0814_lemC["⬜ link 7 / Lemma C residue count"]
+    X_links0814_link0["📄 link 0 a torsion-coincidence count"]
+    X_links0814_link1["✅ link 1 characteristic zero classifies"]
+    X_links0814_link2["✅ link 2 height polices the reduction"]
+    X_links0814_link3["📄 link 3 counts are quantized"]
+    X_links0814_link5["📄 link 5 the tangent layer"]
+    X_links0814_link9["📄 link 9 the sandwich"]
+    X_links0814_prize["⬜ links 8-9: assembly and the sandwich"]
   end
   subgraph X_master["X.master (2026-09-27)"]
     X_master_chain["⬜ 2 the chain, steps 1-7"]
@@ -1064,6 +1395,13 @@ flowchart TD
     X_paper0823_thmA["📄 66 Theorem A (the attack)"]
     X_paper0823_thmB["⬜ 67 Theorem B (safety at the answer point)"]
     X_paper0823_vacuity["✅ 15, 15' the vacuity theorems"]
+  end
+  subgraph X_parametric0820["X.parametric0820 (2026-08-20)"]
+    X_parametric0820_K1["⬜ K1 the excess beyond the descent stratum"]
+    X_parametric0820_K2["⬜ K2 the per-stratum weight law"]
+    X_parametric0820_K3["⬜ K3 the lattice input"]
+    X_parametric0820_digital["📄 Parts I-V (the digital half)"]
+    X_parametric0820_soundness["⬜ VI.3 the budget as a ratio"]
   end
   subgraph X_proof0825["X.proof0825 (2026-08-25)"]
     X_proof0825_attack["✅ the attack, explicit (R523-R524)"]
@@ -1149,6 +1487,20 @@ flowchart TD
     X_y0920_thmA["✅ Theorem A contracted two-term lines"]
     X_y0920_thmB["⬜ Theorem B a Pade window (attempted)"]
   end
+  X_ag0813_prize --> X_ag0813_s0
+  X_ag0813_prize --> X_ag0813_s1
+  X_ag0813_prize --> X_ag0813_s2
+  X_ag0813_prize --> X_ag0813_s4
+  X_ag0813_prize --> X_ag0813_s6
+  X_ag0813_prize --> X_ag0813_lemK
+  X_answers0816_list --> X_answers0816_list_attack
+  X_answers0816_list --> X_answers0816_list_safety
+  X_answers0816_list_safety --> X_answers0816_rsd
+  X_answers0816_mca --> X_answers0816_mca_attack
+  X_answers0816_mca --> X_answers0816_mca_safety
+  X_answers0816_mca --> X_answers0816_g1
+  X_answers0816_mca --> X_answers0816_g2
+  X_answers0816_mca_safety --> X_answers0816_rsd
   X_beautiful0824_chain --> X_beautiful0824_l1
   X_beautiful0824_chain --> X_beautiful0824_l2
   X_beautiful0824_chain --> X_beautiful0824_l3
@@ -1192,6 +1544,13 @@ flowchart TD
   X_digital0825_answer --> X_digital0825_foldlemma
   X_digital0825_answer --> X_digital0825_boundary
   X_digital0825_answer --> X_digital0825_star
+  X_elementary0813_bound --> X_elementary0813_T1
+  X_elementary0813_bound --> X_elementary0813_pairs
+  X_elementary0813_bound --> X_elementary0813_U
+  X_elementary0813_bound --> X_elementary0813_deg3
+  X_elementary0813_bound --> X_elementary0813_minimals
+  X_elementary0813_bound --> X_elementary0813_G
+  X_elementary0813_bound --> X_elementary0813_mixed
   X_exterior0916_E6 --> X_exterior0916_E4
   X_exterior0916_coordinate --> X_exterior0916_E4
   X_exterior0916_coordinate --> X_exterior0916_E6
@@ -1205,6 +1564,31 @@ flowchart TD
   X_geometric0905_theorem --> X_geometric0905_s1
   X_geometric0905_theorem --> X_geometric0905_s3
   X_geometric0905_theorem --> X_geometric0905_s5
+  X_landing0820_safety --> X_landing0820_digital
+  X_landing0820_safety --> X_landing0820_census
+  X_landing0820_safety --> X_landing0820_rigidity
+  X_landing0820_safety --> X_landing0820_keystone
+  X_landing0820_safety --> X_landing0820_tiv
+  X_landing0820_theorem --> X_landing0820_answer
+  X_landing0820_theorem --> X_landing0820_safety
+  X_links0814_prize --> X_links0814_link0
+  X_links0814_prize --> X_links0814_link1
+  X_links0814_prize --> X_links0814_link2
+  X_links0814_prize --> X_links0814_link3
+  X_links0814_prize --> X_links0814_lemA
+  X_links0814_prize --> X_links0814_link5
+  X_links0814_prize --> X_links0814_lemB
+  X_links0814_prize --> X_links0814_lemC
+  X_links0814_prize --> X_links0814_link9
+  X_links0814_prize --> X_links0814_link0
+  X_links0814_prize --> X_links0814_link1
+  X_links0814_prize --> X_links0814_link2
+  X_links0814_prize --> X_links0814_link3
+  X_links0814_prize --> X_links0814_avg
+  X_links0814_prize --> X_links0814_link5
+  X_links0814_prize --> X_links0814_lemB
+  X_links0814_prize --> X_links0814_lemC
+  X_links0814_prize --> X_links0814_link9
   X_master_chain --> X_master_s1
   X_master_chain --> X_master_s2
   X_master_chain --> X_master_s3
@@ -1230,6 +1614,10 @@ flowchart TD
   X_paper0823_thmB --> X_paper0823_digital
   X_paper0823_thmB --> X_paper0823_census
   X_paper0823_thmB --> X_paper0823_clean
+  X_parametric0820_soundness --> X_parametric0820_digital
+  X_parametric0820_soundness --> X_parametric0820_K1
+  X_parametric0820_soundness --> X_parametric0820_K2
+  X_parametric0820_soundness --> X_parametric0820_K3
   X_proof0825_safety --> X_proof0825_bridge
   X_proof0825_safety --> X_proof0825_chart
   X_proof0825_safety --> X_proof0825_gap
@@ -1286,6 +1674,16 @@ flowchart TD
   X_y0920_prize --> X_y0920_attack
   X_y0920_prize --> X_y0920_junction
   X_y0920_prize --> X_y0920_K
+  X_ag0813_lemK -. same_role .- X_elementary0813_mixed
+  X_ag0813_s0 -. same_role .- X_proof0825_bridge
+  X_ag0813_s2 -. same_role .- X_elementary0813_U
+  X_ag0813_s4 -. same_statement .- X_elementary0813_U
+  X_answers0816_list -. same_role .- X_proof0825_list
+  X_answers0816_list_m -. same_role .- X_paper0823_listside
+  X_answers0816_mca -. same_role .- X_landing0820_theorem
+  X_answers0816_mca_safety -. same_role .- X_reduction0816_attack
+  X_answers0816_rsd -. same_role .- X_parametric0820_K3
+  X_answers0816_rsd -. same_role .- X_reduction0816_rsd
   X_beautiful0824_l10 -. same_statement .- X_paper0823_clean
   X_beautiful0824_l3 -. same_role .- X_paper0823_thmA
   X_beautiful0824_l4 -. same_role .- X_paper0823_digital
@@ -1305,6 +1703,9 @@ flowchart TD
   X_crystalline0911_NP -. same_statement .- X_general_tiv
   X_digital0825_bisim -. same_statement .- X_beautiful0824_l5
   X_digital0825_vacuity -. same_statement .- X_paper0823_vacuity
+  X_elementary0813_T1 -. same_role .- X_complete0907_E0
+  X_elementary0813_U -. same_role .- X_proof0825_pinpay
+  X_elementary0813_pairs -. same_role .- X_proof0825_pinpay
   X_exterior0916_E4 -. same_method .- X_y0920_T1
   X_exterior0916_E4 -. same_method .- X_ternary0916_link6
   X_exterior0916_middle -. same_statement .- X_ternary0916_R1
@@ -1317,8 +1718,23 @@ flowchart TD
   X_general_zsafety3 -. weaker_than .- X_statement0918_K1
   X_geometric0905_s1 -. same_statement .- X_general_link3
   X_geometric0905_theorem -. same_statement .- X_general_zsafety3
+  X_landing0820_answer -. same_role .- X_beautiful0824_l3
+  X_landing0820_census -. same_role .- X_beautiful0824_l9
+  X_landing0820_digital -. same_statement .- X_paper0823_digital
+  X_landing0820_keystone -. same_role .- X_paper0823_census
+  X_landing0820_keystone -. same_role .- X_complete0907_K1
+  X_landing0820_theorem -. same_role .- X_paper0823_thmB
+  X_landing0820_tiv -. same_statement .- X_paper0823_clean
+  X_landing0820_tiv -. same_role .- X_crystalline0911_NP
+  X_links0814_lemB -. same_role .- X_digital0825_foldlemma
+  X_links0814_link1 -. same_role .- X_complete0907_C
+  X_links0814_link2 -. same_method .- X_proof0825_residue
+  X_links0814_link2 -. same_role .- X_landing0820_tiv
   X_octave0911_K1wall -. weaker_than .- X_complete0907_K1
   X_octave0911_ceiling -. same_statement .- X_proposal0908_theta1
+  X_parametric0820_K1 -. same_role .- X_paper0823_census
+  X_parametric0820_K2 -. same_role .- X_beautiful0824_l9
+  X_parametric0820_K3 -. same_statement .- X_reduction0816_residual
   X_proof0825_attack -. same_role .- X_closing_attack
   X_proof0825_attack -. same_role .- X_paper0823_thmA
   X_proof0825_bridge -. same_statement .- X_complete0907_E0

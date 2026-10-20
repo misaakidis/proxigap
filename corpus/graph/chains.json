@@ -1,4 +1,34 @@
 {
+ "X.ag0813": {
+  "date": "2026-08-13",
+  "file": "notes/PROOFCHAIN_ag_20260813.md",
+  "note": "same-day review: Lemma K puts the difficulty in the wrong case (small unpaired size is easy; the strip is large unpaired size); steps 0-4 and Proposition U survive; corrected chain: PROOFCHAIN_elementary_20260813",
+  "source": [
+   {
+    "anchor": "## Step 8 — assembly  **[the prize, modulo Lemma K]**",
+    "commit": "a5bce214",
+    "date": "2026-08-13",
+    "file": "notes/PROOFCHAIN_ag_20260813.md"
+   }
+  ],
+  "target": "eps(delta) = Theta~(max(L(delta), C(n, (1-delta)n)/p^h)), delta* = min(r_E, delta_rung) at the four rates, modulo Lemma K",
+  "title": "AN ALGEBRAIC-GEOMETRY PROOF CHAIN"
+ },
+ "X.answers0816": {
+  "date": "2026-08-16",
+  "file": "THE_ANSWERS.md",
+  "note": "companion to THE_REDUCTION. Audit R331 (08-19), in the file: the MCA attack-side tag does not survive [ABF26] Def 4.3; candidate correction delta*_mca = 126/256 = delta*_list. R217 (08-17) compresses both answers to two gates (G1), (G2)",
+  "source": [
+   {
+    "anchor": "## 1. The Grand MCA Challenge",
+    "commit": "65d41199",
+    "date": "2026-08-16",
+    "file": "THE_ANSWERS.md"
+   }
+  ],
+  "target": "at RS[F, mu_256, 128], eps* = 2^-128, p ~ 2^255: delta*_mca = 125/256, delta*_list = 126/256 (m = 1), conditionally",
+  "title": "THE ANSWERS: the programme's answers to the two Grand Challenges"
+ },
  "X.beautiful0824": {
   "date": "2026-08-24",
   "file": "THE_BEAUTIFUL_CHAIN.md",
@@ -79,6 +109,21 @@
   "target": "the FRI challenge is a receipt; soundness at capacity is its audit; delta* = 1 - rho - a*/n off the exact ladder",
   "title": "THE DIGITAL PROOF: the receipt, the fold, and the audit (v2)"
  },
+ "X.elementary0813": {
+  "date": "2026-08-13",
+  "file": "notes/PROOFCHAIN_elementary_20260813.md",
+  "note": "the review of PROOFCHAIN_ag the same day, with the difficulty moved to large unpaired size",
+  "source": [
+   {
+    "anchor": "## 6. The chain, in one block",
+    "commit": "a5bce214",
+    "date": "2026-08-13",
+    "file": "notes/PROOFCHAIN_elementary_20260813.md"
+   }
+  ],
+  "target": "eps_mca = #{P | x^n - 1 squarefree with a gap h}, bounded by polynomial arithmetic; the last line (mixed at the first 2-collision) is the prize's bound side",
+  "title": "THE ELEMENTARY CHAIN: lacunary cyclotomic divisors"
+ },
  "X.exterior0916": {
   "date": "2026-09-16",
   "file": "notes/THE_EXTERIOR_CHAIN_20260916.md",
@@ -121,6 +166,36 @@
   ],
   "target": "no pair-free set of >= 3 vertices of the 2h-gon has its triple-angle unit vectors summing to zero (Z-safety(3)), with four geometric tools",
   "title": "THE GEOMETRIC PROOF: safety(3) on the regular 2^m-gon with circles, triangles and one tree"
+ },
+ "X.landing0820": {
+  "date": "2026-08-20",
+  "file": "LANDING_DIGITAL.md",
+  "note": "a re-founding document; omits dissolved machinery on purpose. Its own 11: safety at rung 2 is false at n = 512, so the answer is scoped below the rung-2 ceiling n ~ 323 (K.coding.deployed_n_is_above_the_rung2_ceiling)",
+  "source": [
+   {
+    "anchor": "## 2. The answer point [P]",
+    "commit": "c3d7995a",
+    "date": "2026-08-20",
+    "file": "LANDING_DIGITAL.md"
+   }
+  ],
+  "target": "delta* = (n - kappa - 2)/n (rung a = 2); the attack side finished; the safety side reduced to the Keystone (K1), (K2) and TIV(n, p)",
+  "title": "LANDING_DIGITAL: the capacity of smooth domains, in its fundamental form"
+ },
+ "X.links0814": {
+  "date": "2026-08-14",
+  "file": "notes/PROOF_CHAIN_20260814.md",
+  "note": "the master architecture of 08-14: three open lemmas A, B, C. The later corpus finds the census at the answer point is an exactly realised exponential count (K.coding.the_census_is_tight_not_a_bound; ~2^124 at level 256), so a poly(n) budget cannot hold there",
+  "source": [
+   {
+    "anchor": "## 0. The chain in one sentence",
+    "commit": "26198ceb",
+    "date": "2026-08-14",
+    "file": "notes/PROOF_CHAIN_20260814.md"
+   }
+  ],
+  "target": "eps_mca <= poly(n)/q uniformly in q, closing the 128-bit budget with ~83 bits to spare; with Cho26's cap the threshold is pinned in [1 - rho - 2^-7.99, 1 - rho - 2^-9]",
+  "title": "THE PROOF CHAIN: the elegant route to the prize, link by link (nine links)"
  },
  "X.master": {
   "date": "2026-09-27",
@@ -166,6 +241,21 @@
   ],
   "target": "Theorem A (attack, unconditional) and Theorem B (safety at the answer point, modulo the census law and cleanness)",
   "title": "CHAIN_PAPER: the proof chain, final form (69 items)"
+ },
+ "X.parametric0820": {
+  "date": "2026-08-20",
+  "file": "notes/CHAIN_PARAMETRIC.md",
+  "note": "SUPERSEDED the same day by CHAIN.md ('do not quote this file forward'); known errors in II.2 and II.6 corrected there (CHAIN B9, B8)",
+  "source": [
+   {
+    "anchor": "## Part VIII — What the chain leaves open, parametrically",
+    "commit": "5fd59efd",
+    "date": "2026-08-20",
+    "file": "notes/CHAIN_PARAMETRIC.md"
+   }
+  ],
+  "target": "soundness <=> X + log2(1 + Theta) <= A, X = log2 C(h, m/2): Parts I-V unconditional and instance-free; K1-K3 open",
+  "title": "The proof chain, parametrized"
  },
  "X.proof0825": {
   "date": "2026-08-25",

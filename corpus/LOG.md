@@ -8467,3 +8467,42 @@ The menu (THE_PROOF 4 = CHAIN_PAPER 69) is open in both.
 `M.answer_point_corrected` supersedes. **Unbanked, newly seen:** THE_PROOF's chart (the factored resultant ±∏(u_i+u_j)), the gapped
 locator, the fold's full-rank transfer, the gate; the digital proof's carry tree, window, pinning, receipt calculus; the beautiful
 chain's lines 1–4, 7, 8; CHAIN_PAPER's Theorem A. Nothing banked; lint 0 problems.
+
+---
+
+## Batch 114 — 2026-10-20: the chain atlas, fifth sitting — six mid-August chains (08-13 .. 08-20)
+
+**Ingested, as written:**
+- `X.answers0816` (`THE_ANSWERS.md` with its R331–R333 audit and R217 two-gate form: δ*_mca = 125/256, δ*_list = 126/256, RSD as an
+  assumption, gates (G1), (G2));
+- `X.landing0820` (`LANDING_DIGITAL.md`: the answer at rung 2, the digital theorem, the crystal census, rigidity, the Keystone (K1)/(K2),
+  TIV(n, 𝔭));
+- `X.parametric0820` (`notes/CHAIN_PARAMETRIC.md`, superseded by CHAIN.md the same day: the budget as a ratio, open K1–K3);
+- `X.links0814` (`notes/PROOF_CHAIN_20260814.md`: links 0–9, Lemmas A, B, C, routes (a) and (b));
+- `X.ag0813` (`notes/PROOFCHAIN_ag_20260813.md`, with its same-day review withdrawing Lemma K);
+- `X.elementary0813` (`notes/PROOFCHAIN_elementary_20260813.md`: lacunary cyclotomic divisors, the mixed last line).
+
+49 steps; 28 cross-chain links. Totals: 25 chains, 207 steps; 23 `same_statement` clusters.
+
+**What the atlas now shows.**
+- **The answer at n = 256 moves four times in a week.** 125/256 (rung 3, 08-16) → the R331 candidate 126/256 (08-19) → LANDING's
+  rung 2 = 126/256 (08-20) → CHAIN_PAPER puts rung 2 over the allowance, a* ≥ 3 (08-23). This is visible as a chain of `same_role`
+  links between the four theorem steps.
+- **The field half is one cluster across four documents:** THE_PROOF's residue = CHAIN_PAPER's cleanness = the beautiful chain's
+  line 10 = LANDING's TIV(n, 𝔭).
+- **The lattice input** (CHAIN_PARAMETRIC K3) is the same statement as THE_REDUCTION's residual ρ_σ(𝔭∖0) ≤ 6.2147. The RSD assumption
+  is linked to both only by role, because K3 is a disjunction.
+- **Proposition U** (unpaired size 0 or ≥ 3) appears in both 08-13 chains. It is linked by role to THE_PROOF's carry dichotomy
+  (u = 0 or u ≥ a).
+
+**Name clash recorded.** LANDING's (K1)/(K2) and THE_COMPLETE_CHAIN's (K1)/(K2) are different statements under one name. They are
+linked `same_role` with a note, never `same_statement`.
+
+**Unbanked, newly seen:**
+- THE_ANSWERS: the list attack (2^{243.66}) and the N₁₆ ≤ 2^{105.2} packing bound;
+- LANDING: rigidity;
+- the 08-14 links 0, 3, 5, 9;
+- most of the two 08-13 chains.
+
+The 08-14 chain's "poly(n)/q, 83 bits to spare" carries a note: the later census is exponential at the answer point
+(`K.coding.the_census_is_tight_not_a_bound`). Nothing banked; lint 0 problems.
