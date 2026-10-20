@@ -1,3 +1,11 @@
+## 2026-10-21 (session wozniak, night) — CA8: odd t and every margin; the descent decides 50–75 % of monomial lines
+
+**Read:** `notes/CONJECTURE_A_SYMBOLIC_20261021.md` CA8 (harness `experiments/cA03_margins.py`, about 45 s). **Proved:** for odd `t`, a window with
+`(K, κ₁) ≠ (0,0)`, `K = C(t,j−1)C(t,j′+1) + C(t,j)C(t,j′)`, is odd at every `T` (no zeros); at any margin a monomial line is decided by its consecutive minors.
+At `N = 256`: margin 2, 1/2 of the lines have no bad set and 1/4 only antipodal ones; margin 3, 5/8 have no bad set; margins 4–6, 57–69 % decided. Every line
+with a family larger than the antipodal one is in the open part. **Next:** the next `w`-digit for the open windows. Conjecture A is not proved in general.
+The prize is not proved.
+
 ## 2026-10-21 (session wozniak, later) — CA5–CA7: Conjecture A modulo 4; the characteristic-2 descent theorem
 
 **Read:** `notes/CONJECTURE_A_SYMBOLIC_20261021.md` CA5–CA7 (harness `experiments/cA02_char2_descent.py`, about 2.5 min, helper `cA02_folds.c`;

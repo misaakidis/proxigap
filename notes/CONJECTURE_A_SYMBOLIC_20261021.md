@@ -230,3 +230,36 @@ Conjecture A is not proved. The prize is not proved.
 **Status.** CA5(a)(b) and CA6 `[P]`; CA5(c) and the extent counts `[T]`, harness `experiments/cA02_char2_descent.py`; CA7 `[D]`. Conjecture A is
 not proved in general. The prize is not proved.
 
+## CA8. Odd `t` and every margin: which monomial lines the descent decides `[P]`, extent `[T]`
+
+**(a) Odd `t` `[P]`.** Let `|T| = t` be odd and `D = D_{j,j′}` any window. Put `K = C(t, j−1)C(t, j′+1) + C(t, j)C(t, j′)` and `κ₁` as in CA6 (mod 2). If
+`(K, κ₁) ≠ (0, 0)` then **`D(T)` is odd for every `t`-subset `T ⊂ μ_N`**, so `D` has no characteristic-0 zero at all.
+*Proof.* `|S1| ≡ t` is odd, so the imbalance is at level 0. In `A_1 = F_2[w]/w²`, write `m_0, m_1` for the folded multiplicities of the even and odd
+residues. Then `(1 + gy)^{m_1} = (1 + y)^{m_1} + m_1wy(1 + y)^{m_1−1}`, so `Ē(y) = (1+y)^t + m_1wy(1+y)^{t−1}`, and
+`D̄ ≡ K + m_1κ₁w (mod w²)`, by the same identity `y/(1+y) + z/(1+z) = (y+z)/((1+y)(1+z))`. If `K = 1` we are done. If `K = 0` and `m_1` is odd we are done.
+If `K = 0` and `m_1` is even, then `m_0 = t − m_1` is odd. Multiplying `T` by `ζ` swaps the parity classes and multiplies `D` by the unit `ζ^{j+j′}`,
+which reduces to the first case. ∎ Checked over all folds at `N = 16` (`t = 5, 7`) and `N = 32` (`t = 13, 11`).
+
+**(b) Every margin `[P]`.** At margin `a` the bad sets of the monomial line `(x^{k+c₁}, x^{k+c₂})` kill all consecutive `2 × 2` minors of the window,
+`D_{t−c₂+1+s, t−c₁+s}` for `s = 0, …, a−2`. Hence:
+* `t` odd: one minor with `(K, κ₁) ≠ (0, 0)` means **no bad set**;
+* `t` even: one even minor with `K = 1` means **no bad set** (it is a 2-adic unit, §198.1(a) for every even `t`); one odd minor with
+  `κ₁ = κ₂ = 1` means **only antipodal bad sets** (CA6).
+Checked against exact bad-set counts for all 28 lines at `N = 16`, margins 3 and 4.
+
+**(c) Extent `[T]`** (pure binomial parity, harness `experiments/cA03_margins.py`, about 45 s). At rate ½ the decided fractions are the same at
+`N = 128, …, 1024`. At the prize horizon `N = 256` (8128 coordinate lines per margin):
+
+| margin `a` | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|
+| no bad set | 4096 (1/2) | 5120 (5/8) | 3072 (3/8) | 5632 (11/16) | 3072 (3/8) |
+| only antipodal | 2048 (1/4) | 0 | 2560 (5/16) | 0 | 1536 (3/16) |
+| open | 1984 | 3008 | 2496 | 2496 | 3520 |
+
+**(d) What is left, read correctly `[D]`.** A decided line has `|Z_0| ≤ C(N/2, t/2)`. So every line carrying a family larger than the antipodal
+one lies in the open part by necessity: the `e_7`-type windows with sporadic zeros, the reflection and Klein lines. The descent has
+removed the lines whose zeros the first two 2-adic digits already decide, and Conjecture A is now a statement about the open
+quarter, in the one form where every remaining family lives.
+
+**Status.** (a), (b) `[P]`; (c) `[T]`; (d) `[D]`. Conjecture A is not proved in general. The prize is not proved.
+
