@@ -412,6 +412,17 @@ space at every level, but the list problem has the same tower (product words lif
 
 **Banked: round note §190 (harness `o026uz`), 2026-10-20 night.** The gcd structure (G1–G4) with the core–quotient factorisation `[P]`, the mirror law `[P]` (reflections lock accidents for self-complementary shapes — the source of lane L's reflection associates), G1's rate claim and the literal G4 `[X]`, and **G4′ `[C]`**: unrelated pairs (no `κx^s` map between them, no shared bulk or defect in the collapse range) share prime factors only at the chance rate — the gcd form of the far-pair input `Ξ_ind ≤ s²` (§183).
 
+**The list transfer, results (2026-10-20 night; lane B, `…/lanes/B/DRAFT_list_transfer.md`).** *AB_list* has exponent `A`, not `A − 1`:
+`L(u, A) ≤ Σ|𝓕| + C(N, t)q^{−A} + K√C(N, t)`, and the containment family `{T ⊇ S}` (catalecticant rank `< A`) is counted as a family. *Coset part in
+closed form `[P]`:* for the two-term word `x^{k+M} + εx^{N−M}` at `A = 2M` the list is `e₁ = ⋯ = e_M = 0` with `e_t = −ε(−1)^t`, i.e. `μ_{M′}`-coset unions,
+numbering `N_r(n, z) = n^{−1}Σ_{d|(n,z)} c_d(r)(−1)^{(z/d)(d+1)}C(n/d, z/d)` (Ramanujan sums `c_d`); exact at `N = 16` (7/1) and `N = 32` (715/7), no
+accidents at `p ≈ 2^{30}`. *The Li–Wan route is closed at the horizon `[P]`:* its proof needs `sup_χ|Σ_{x∈μ_N}χ(1 + xt)| ≤ 0.155N` at `(256, 126)`, and
+pigeonhole over the `q^m` characters gives some `χ` with `|S| > 0.623N` for `m ≥ 3`; any proof of this type must be a mean value over characters,
+i.e. the far-pair input `Ξ_ind`. (The sieve's cycle terms are repeated roots, not power maps.) *Possible gap in G4′:* fixed-singles
+subfamilies have low-rank values `D = (x₁ + x₂)x₁x₂Δ(Y)` (rank 8), so pairs sharing their singles may share primes structurally; lane K's test
+stratifies them. *Proof idea (lane B):* a Stepanov auxiliary polynomial on `μ_N^t` using `x_i^N = 1` in every coordinate — it would give savings in
+powers of `N`, so it bears on the structure statements above the horizon rather than on the single-field count.
+
 ## 3. What A without B gives, and what B is worth
 
 Attack side (no conjecture): `δ* ≤ 1 − ρ − 2/N*(b, λ)`, `N* = 2^{⌈log₂(2(b−λ)/log₂3)⌉}` for `ρ ∈ [⅓, ⅔]` — proved via the height lemma
